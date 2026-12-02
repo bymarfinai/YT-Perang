@@ -155,3 +155,21 @@ Kalau kredit ElevenLabs habis: `tts.txt` → `tools/estimate-words.mjs` → `wor
 Aset detail siap pakai: `PK.plane`, `PK.dozer`, `PK.wheel`, `PK.compressor`, `PK.fieldGun`, `PK.landingCraft`, `PK.winch`,
 `PK.beachHut`, `PK.umbrella`, `PK.deckChair` (+ helper `PK.rodGeo`, `PK.stripeTex`). Aset baru yang mungkin dipakai lagi ditambahkan ke sini,
 lalu dicek dengan `npm run qa:props [nama]`.
+
+Tambahan prop (episode 004–013): `PK.cipherSculpture`, `archiveShelf`, `gavel`, `flag`, `galleon`, `nutmeg`, `balance` (`setTilt`), `dutchHouse`,
+`windmill`, `skyscraper`, `oldCannon`, `truck30s`, `lewisGun`, `homestead`, `windpump`, `wheatClump`, `drillShip`, `trawler`, `submarine`, `claw`,
+`stiltHouse`, `tent`, `helicopter`, `patrolBoat`, `loudspeaker`, `reelRecorder`, `palm`, `jungleTree`, `fern`, `stealthJet` (`bay(a)`, `gear`),
+`samMissile`, `samLauncher` (`yaw`, `elev`, `missiles`), `radarVan` (`head`), `mainframe` (`reels`, `lights`), `shelter`, `parachute`, `bat` (`flap(a)`),
+`batCanister` (`open(a)`), `fuelTank`, `barracks`, `dentalChair`, `classicBuilding`, `u2` (`glint`, `gear`), `airliner` (`props`), `suburbHouse` (`windows`),
+`streetLamp` (`bulb`), `hangar`, `pentagonBld` (`lights`), `watchtower` (`light`), `barbedFence(len)`, `gameBoard` (`open(a)`, `map`, `compass`, `saw`, `cash`),
+`silkMap` (`wave(t,amp)`), `printPress` (`rollers`, `wheel`), `parcel`. Helper geometri: `loftGeo` (cincin per stasiun x → kulit bersegi), `plate` (pelat extrude + bevel).
+
+## 12. Arsitektur `story.js` (episode 004 ke atas)
+- File `episodes/NNN-slug/story.js` dengan empat bagian `//@@SET`, `//@@STORY`, `//@@SFX`, `//@@UPDATE`, disuntik ke `engine/story-template.html`.
+- SET: sembunyikan `TOWN`, bangun set berjauhan (origin untuk spot Opa, x/z ±40–120 untuk set lain). STORY: `MUSIC_MODE`, `PRESET_B`, `S`, `HOST_SHOTS`,
+  `CAP_HIDE`, `DIPS`, `FLASHES`, `IMPACTS`, `rig(t)`. SFX: `SFX_EVENTS`, `ambience`. UPDATE: pakai `shS`/`ltS`, `sid` tersedia.
+- Spot Opa: (2,7, 0, 9); kamera `[3.9,1.8,14.4]` → look `[3.5,2.0,8.4]`; card pendamping di (3,7, 1,9, 7,4) dengan `popCard(...,.8)`.
+- Card statis wajib `redraw(card,{})` sekali. Pose objek yang diikuti kamera dihitung di fungsi bersama yang dipanggil di awal `rig()` (rig jalan sebelum UPDATE).
+- Teks 3D hanya di setengah atas layar dan lebih dekat ke kamera daripada card transparan.
+- Nama variabel story jangan bentrok dengan template (`sh`, `lt`, `beam`, …).
+- Topik sensitif: tanpa wajah tokoh nyata, logo, atau ledakan di permukiman; pakai dokumen, stempel, peta meja, miniatur. Merek dagang → versi generik.
