@@ -82,6 +82,10 @@
       coat: ['#6a7a5a', '#4f5c42'], coatLen: 560, hat: null, glasses: '#3a3436', strap: '#5a4330', bag: true, belt: null,
       boots: ['#3a2c26', '#1e1715'], pockets: true, buttons: '#e8e2d0', hair: '#3a2a22',
     },
+    dentist: { // 1940s dentist: white coat, head mirror, glasses
+      coat: ['#f4f2ec', '#d6d2c6'], coatLen: 620, hat: null, glasses: '#3a3436', headMirror: true, buttons: '#bfb9aa',
+      scarf: null, strap: null, belt: null, boots: ['#3a2c26', '#1e1715'], pockets: true, hair: '#6a5a4a', tie: '#3d6fb0',
+    },
     tourist: { // 1940s holidaymaker: straw sun hat, striped shirt
       coat: ['#e9e4d6', '#c9c2b0'], coatLen: 520, hat: 'sunhat', hatC: ['#e6cf8a', '#c4ab62'], stripes: '#3d6fb0',
       glasses: false, scarf: null, strap: null, belt: '#6b4a2e', boots: ['#8a6a4a', '#3a2a1e'], pockets: false,
@@ -411,6 +415,7 @@
     const ey = top + .53 * hh;
     eyes(g, cx, ey, hw, s);
     if (L.glasses && s.expr !== 'shock') glasses(g, cx, ey, hw, typeof L.glasses === 'string' ? L.glasses : null);
+    if (L.headMirror) { g.save(); g.lineWidth = 7; g.strokeStyle = INK; g.beginPath(); g.moveTo(cx - hw * .9, ey - 58); g.quadraticCurveTo(cx, ey - 92, cx + hw * .9, ey - 58); g.stroke(); g.beginPath(); g.arc(cx + 18, ey - 74, 26, 0, 7); g.fillStyle = '#dfe6ea'; g.fill(); outline(g, 6); g.beginPath(); g.arc(cx + 18, ey - 74, 8, 0, 7); g.fillStyle = '#1b1519'; g.fill(); g.beginPath(); g.arc(cx + 8, ey - 84, 6, 0, 7); g.fillStyle = '#fff'; g.fill(); g.restore(); }
     brows(g, cx, top + .36 * hh, hw, L.browC ? { ...s, _browC: L.browC } : s);
     if (L.old) { g.lineWidth = 3; g.strokeStyle = 'rgba(27,21,25,.45)'; [-1, 1].forEach(k => { g.beginPath(); g.moveTo(cx + k * .44 * hw, top + .5 * hh); g.quadraticCurveTo(cx + k * .47 * hw, top + .56 * hh, cx + k * .43 * hw, top + .6 * hh); g.stroke(); });
       g.beginPath(); g.moveTo(cx - 26, top + .27 * hh); g.quadraticCurveTo(cx, top + .25 * hh, cx + 28, top + .27 * hh); g.stroke(); }

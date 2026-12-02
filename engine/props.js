@@ -954,6 +954,156 @@
       add(g, new THREE.TorusGeometry(rr, .03, 4, 24).rotateX(Math.PI / 2), std('#c9581a', .8), 0, ry, 0); return g;
     }
 
-    return { loftGeo, plate, stealthJet, samMissile, samLauncher, radarVan, mainframe, shelter, parachute, cipherSculpture, archiveShelf, gavel, flag, galleon, nutmeg, balance, dutchHouse, windmill, skyscraper, oldCannon, truck30s, lewisGun, homestead, windpump, wheatClump, drillShip, trawler, submarine, claw, stiltHouse, tent, helicopter, patrolBoat, loudspeaker, reelRecorder, palm, jungleTree, fern, wheel, plane, dozer, compressor, fieldGun, landingCraft, winch, beachHut, umbrella, deckChair, rodGeo, stripeTex };
+    /* ---------------- bat (x = nose, z = span). userData.flap(a), optional tiny incendiary ---------------- */
+    function bat(o = {}) {
+      const g = new THREE.Group(), fur = std(o.fur || '#4a3428', .95), mem = std(o.wing || '#3a2a24', .85, 0, { side: THREE.DoubleSide }), bone = std('#241a16', .8);
+      add(g, new THREE.SphereGeometry(1, 10, 8).scale(.17, .1, .09), fur); add(g, new THREE.SphereGeometry(.075, 10, 8), fur, .16, .03, 0);
+      merged(g, [-1, 1].map(k => at(new THREE.ConeGeometry(.03, .09, 6), .15, .11, k * .04)), fur, false); add(g, new THREE.ConeGeometry(.02, .05, 6).rotateZ(-Math.PI / 2), fur, .24, .02, 0);
+      merged(g, [-1, 1].map(k => at(new THREE.SphereGeometry(.012, 6, 4), .215, .05, k * .028)), std('#f2d36a', .3), false);
+      const wings = [-1, 1].map(k => { const w = new THREE.Group(); w.position.set(.02, .02, k * .07); g.add(w);
+        const pts = [[.1, 0], [.14, .26], [.05, .5], [-.02, .42], [-.09, .45], [-.12, .3], [-.18, .26], [-.14, .1], [-.16, 0]];
+        const sh = plate(pts, .004, .002); sh.rotateX(Math.PI / 2); if (k < 0) sh.scale(1, 1, -1); add(w, sh, mem);
+        merged(w, [[.12, .13], [.14, .26], [.05, .5], [-.09, .45], [-.18, .26]].map(([x, z]) => rodGeo(V(.02, 0, 0), V(x, .004, z * k), .006, 4)), bone, false); return [w, k]; });
+      merged(g, [-1, 1].map(k => at(cyl(.008, .07, 'x', 4), -.2, -.02, k * .03)), bone, false);
+      if (o.bomb) { add(g, cyl(.028, .14, 'x', 8), std('#8a8f96', .4, .15), -.02, -.1, 0); add(g, cyl(.006, .05, 'y', 4), std('#d23a2a', .5), -.08, -.1, 0); merged(g, [-1, 1].map(k => at(new THREE.TorusGeometry(.04, .006, 4, 10, Math.PI).rotateY(Math.PI / 2), -.02 + k * .03, -.07, 0)), std('#c9a46a', .6), false); }
+      g.userData.flap = a => wings.forEach(([w, k]) => w.rotation.x = -k * a); return g;
+    }
+    /* ---------------- bat bomb canister: split shell, stacked "ice-tray" decks ---------------- */
+    function batCanister() {
+      const g = new THREE.Group(), sh = painted('#7c8466', .6), dk = std('#3a3c38', .7), tray = std('#d8cfb4', .8), batM = std('#3e2c24', .95);
+      const halves = [-1, 1].map(k => { const h = new THREE.Group(); g.add(h); const c = new THREE.CylinderGeometry(.42, .42, 2.0, 24, 1, true, k > 0 ? 0 : Math.PI, Math.PI); c.rotateZ(-Math.PI / 2);
+        add(h, c, new THREE.MeshStandardMaterial({ map: oliveTex, color: '#7c8466', roughness: .6, metalness: .06, side: THREE.DoubleSide }));
+        merged(h, [-.8, -.2, .4].map(x => { const t = new THREE.TorusGeometry(.425, .012, 4, 24, Math.PI); t.rotateY(Math.PI / 2); if (k < 0) t.rotateX(Math.PI); return at(t, x, 0, 0); }), dk, false); return [h, k]; });
+      add(g, new THREE.SphereGeometry(.42, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2).rotateZ(-Math.PI / 2).scale(1.5, 1, 1), sh, 1.0, 0, 0);
+      add(g, cyl(.42, .3, 'x', 20, .25), sh, -1.15, 0, 0); merged(g, [0, 1, 2, 3].map(i => at(plate([[0, 0], [-.5, 0], [-.6, .45], [-.3, .45]], .02, .01), -1.0, .2, 0).rotateX(i * Math.PI / 2 + Math.PI / 4)), sh);
+      add(g, new THREE.TorusGeometry(.12, .02, 6, 12), steel, .3, .45, 0); add(g, cyl(.02, .16, 'y', 6), steel, .3, .36, 0);
+      const trays = new THREE.Group(); g.add(trays); const tp = [], walls = [], bats = [];
+      for (let i = 0; i < 9; i++) { const x = -.85 + i * .2; tp.push(at(cyl(.38, .02, 'x', 20), x, 0, 0));
+        for (let r = -2; r <= 2; r++) { walls.push(at(new THREE.BoxGeometry(.005 + .07, .7 - Math.abs(r) * .1, .008), x + .045, 0, r * .14).rotateX(0)); walls.push(at(new THREE.BoxGeometry(.075, .008, .7 - Math.abs(r) * .1), x + .045, r * .14, 0)); }
+        for (let a = 0; a < 9; a++) { const yy = (a % 3 - 1) * .14, zz = (Math.floor(a / 3) - 1) * .14; bats.push(at(new THREE.SphereGeometry(.045, 6, 4).scale(.6, .8, 1), x + .05, yy, zz)); } }
+      merged(trays, tp, tray); merged(trays, walls, tray, false); merged(trays, bats, batM, false);
+      g.userData.open = a => halves.forEach(([h, k]) => h.position.z = k * a * .7); g.userData.trays = trays; return g;
+    }
+    /* ---------------- fuel tank on saddles: ladder, catwalk, pipes, valve, seams ---------------- */
+    function fuelTank(o = {}) {
+      const g = new THREE.Group(), L = o.l || 7, R = o.r || 1.5, skin = std(o.color || '#d8d6cf', .45, .1), dk = std('#56544e', .6, .1), conc = std('#9b978d', .9);
+      add(g, cyl(R, L, 'x', 28), skin, 0, R + .6, 0); [-1, 1].forEach(k => add(g, new THREE.SphereGeometry(R, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2).scale(.35, 1, 1).rotateZ(-k * Math.PI / 2), skin, k * L / 2, R + .6, 0));
+      merged(g, [-L * .3, 0, L * .3].map(x => at(new THREE.BoxGeometry(.4, .9, R * 1.6), x, .45, 0)), conc);
+      merged(g, [-L * .35, -L * .12, L * .12, L * .35].map(x => { const t = new THREE.TorusGeometry(R + .01, .025, 4, 28); t.rotateY(Math.PI / 2); return at(t, x, R + .6, 0); }), dk, false);
+      merged(g, [-1, 1].map(k => at(new THREE.BoxGeometry(.04, 2 * R + .8, .04), L / 2 + .55, R + .2, k * .22)), steel); merged(g, [...Array(9)].map((_, i) => at(new THREE.BoxGeometry(.03, .03, .44), L / 2 + .55, .3 + i * .33, 0)), steel, false);
+      add(g, new THREE.BoxGeometry(L * .6, .05, .5), steel, 0, 2 * R + .62, 0); merged(g, [...Array(7)].map((_, i) => at(cyl(.02, .5, 'y', 4), -L * .3 + i * L * .1, 2 * R + .87, .24)), steel, false); add(g, cyl(.02, L * .6, 'x', 4), steel, 0, 2 * R + 1.1, .24);
+      merged(g, [rodGeo(V(-L / 2 + .3, .6 + .3, R * .7), V(-L / 2 + .3, .25, R + .8), .09), rodGeo(V(-L / 2 + .3, .25, R + .8), V(-L / 2 - 2, .25, R + .8), .09)], dk);
+      add(g, new THREE.TorusGeometry(.18, .025, 6, 16), std('#b3262c', .5), -L / 2 + .3, .55, R + .82); add(g, new THREE.BoxGeometry(L * .4, .5, .02), std('#b3262c', .6), 0, R + .9, R * .99 + .01);
+      return g;
+    }
+    /* ---------------- wooden barracks: siding, raised piers, windows, door + steps, chimney ---------------- */
+    function barracks(o = {}) {
+      const g = new THREE.Group(), L = o.l || 12, W = 4, H = 2.8, wood = new THREE.MeshStandardMaterial({ map: rep(TX.wood, 4, 2), color: o.color || '#c8b48c', roughness: .85 }), trim = std('#f1ece0', .7), roof = new THREE.MeshStandardMaterial({ map: rep(TX.roof, 6, 2), color: '#6a6e72', roughness: .8 });
+      add(g, new THREE.BoxGeometry(L, H, W), wood, 0, .6 + H / 2, 0); merged(g, [...Array(Math.round(L / 2) + 1)].map((_, i) => at(new THREE.BoxGeometry(.4, .6, .4), -L / 2 + .2 + i * (L - .4) / Math.round(L / 2), .3, 0)), std('#8e8a80', .9));
+      merged(g, [...Array(12)].map((_, i) => at(new THREE.BoxGeometry(L + .02, .025, W + .02), 0, .7 + i * .22, 0)), std('#a8946c', .9), false);
+      const rf = prof([[-W / 2 - .3, 0], [W / 2 + .3, 0], [0, 1.4]], L + .4, .04); rf.rotateY(Math.PI / 2); add(g, rf, roof, 0, .6 + H, 0);
+      const wins = [], fr = []; for (let i = 0; i < 5; i++) [-1, 1].forEach(k => { const x = -L / 2 + 1.4 + i * (L - 2.8) / 4; if (k > 0 && i === 2) return; wins.push(at(new THREE.BoxGeometry(.9, .8, .02), x, 2.1, k * (W / 2 + .01))); fr.push(at(new THREE.BoxGeometry(1.05, .08, .06), x, 2.5, k * (W / 2 + .02)), at(new THREE.BoxGeometry(1.05, .08, .06), x, 1.7, k * (W / 2 + .02)), at(new THREE.BoxGeometry(.06, .8, .06), x, 2.1, k * (W / 2 + .03))); });
+      merged(g, wins, glass, false); merged(g, fr, trim, false);
+      add(g, new THREE.BoxGeometry(1.1, 2.0, .06), std('#7a5536', .7), 0, 1.6, W / 2 + .03); merged(g, [0, 1, 2].map(i => at(new THREE.BoxGeometry(1.4, .2, .35), 0, .1 + i * .2, W / 2 + .9 - i * .3)), wood);
+      add(g, cyl(.15, 1.4, 'y', 10), steelD, L / 2 - 1.5, .6 + H + 1.1, -.6); add(g, cyl(.22, .1, 'y', 10), steelD, L / 2 - 1.5, .6 + H + 1.8, -.6);
+      return g;
+    }
+    /* ---------------- 1940s dental chair: pedestal, tilted back, headrest, lamp arm, tray ---------------- */
+    function dentalChair() {
+      const g = new THREE.Group(), cream = std('#e8e2d2', .5, .05), leather = std('#2f6a6a', .55), chromeM = chrome, dk = steelD;
+      add(g, cyl(.45, .08, 'y', 20), cream, 0, .04, 0); add(g, cyl(.14, .55, 'y', 12), chromeM, 0, .35, 0);
+      add(g, new THREE.BoxGeometry(.7, .14, .6), leather, 0, .68, 0); const back = add(g, new THREE.BoxGeometry(.14, .9, .56), leather, -.4, 1.1, 0); back.rotation.z = .3;
+      add(g, new THREE.BoxGeometry(.18, .22, .3), leather, -.58, 1.62, 0).rotation.z = .3; add(g, new THREE.BoxGeometry(.6, .1, .5), leather, .55, .45, 0).rotation.z = -.5;
+      merged(g, [-1, 1].map(k => at(new THREE.BoxGeometry(.5, .06, .1), .05, .9, k * .33)), cream); merged(g, [-1, 1].map(k => at(cyl(.025, .2, 'y', 6), -.15, .8, k * .33)), chromeM, false);
+      merged(g, [rodGeo(V(-.3, .6, -.5), V(-.3, 2.1, -.5), .035), rodGeo(V(-.3, 2.1, -.5), V(.4, 2.1, -.2), .03), rodGeo(V(.4, 2.1, -.2), V(.4, 1.9, -.05), .025)], chromeM);
+      const lamp = add(g, cyl(.16, .14, 'y', 16, .08), cream, .4, 1.82, -.05); const bulb = mesh(new THREE.CircleGeometry(.13, 16).rotateX(Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#fff7d8' }), false); bulb.position.set(.4, 1.745, -.05); bulb.layers.set(L_FX); g.add(bulb);
+      merged(g, [rodGeo(V(.2, .6, .5), V(.2, 1.2, .5), .03), rodGeo(V(.2, 1.2, .5), V(.6, 1.2, .4), .025)], chromeM); add(g, new THREE.BoxGeometry(.4, .03, .3), cream, .7, 1.22, .4);
+      merged(g, [...Array(5)].map((_, i) => at(cyl(.008, .2, 'x', 4), .7, 1.25, .3 + i * .045)), chromeM, false);
+      add(g, cyl(.2, .1, 'y', 16, .12), cream, -.1, 1.0, .6); add(g, cyl(.04, .4, 'y', 8), cream, -.1, .75, .6); return g;
+    }
+    /* ---------------- neoclassical government building: portico, columns, pediment ---------------- */
+    function classicBuilding(o = {}) {
+      const g = new THREE.Group(), W = o.w || 20, wht = new THREE.MeshStandardMaterial({ map: rep(TX.plaster || TX.stone, 4, 2), color: '#f2efe6', roughness: .8 }), win = std('#4a5868', .3, .05), trim = std('#dcd6c8', .7);
+      add(g, new THREE.BoxGeometry(W, 7, 9), wht, 0, 3.5, 0); add(g, new THREE.BoxGeometry(W + .4, .4, 9.4), trim, 0, 7.2, 0); add(g, new THREE.BoxGeometry(W + .2, .5, 9.2), trim, 0, 2.6, 0);
+      merged(g, [...Array(20)].map((_, i) => at(new THREE.BoxGeometry(.32, .7, .1), -W / 2 + .5 + i * (W - 1) / 19, 7.75, 4.6)), trim, false);
+      const wl = [], wt = []; for (let r = 0; r < 2; r++) for (let i = 0; i < 9; i++) { const x = -W / 2 + 1.4 + i * (W - 2.8) / 8; if (Math.abs(x) < 3.4) continue; wl.push(at(new THREE.BoxGeometry(1, 1.7, .05), x, 1.5 + r * 3, 4.52)); wt.push(at(new THREE.BoxGeometry(1.3, .14, .2), x, 2.45 + r * 3, 4.55), at(new THREE.BoxGeometry(1.2, .1, .2), x, .6 + r * 3, 4.55)); }
+      merged(g, wl, win, false); merged(g, wt, trim, false);
+      const cols = []; for (let i = 0; i < 6; i++) { const x = -3 + i * 1.2; cols.push(at(cyl(.28, 5.6, 'y', 14, .32), x, 3.6, 6.4), at(new THREE.BoxGeometry(.8, .3, .8), x, .95, 6.4), at(new THREE.BoxGeometry(.75, .3, .75), x, 6.5, 6.4)); } merged(g, cols, wht);
+      add(g, new THREE.BoxGeometry(7.6, .6, 2.6), trim, 0, 6.95, 5.8); const ped = prof([[-3.9, 0], [3.9, 0], [0, 1.6]], 2.6, .06); add(g, ped, wht, 0, 7.25, 5.8);
+      merged(g, [0, 1, 2, 3].map(i => at(new THREE.BoxGeometry(8 - i * .2, .2, 1.2), 0, .1 + i * .2, 8.6 - i * .35)), trim);
+      add(g, cyl(.05, 4, 'y', 6), steel, 0, 10, 0); return g;
+    }
+
+    /* ---------------- U-2 style high-altitude spy plane (generic). x = nose, z = span ---------------- */
+    function u2(o = {}) {
+      const g = new THREE.Group(), skin = std(o.color || '#c9ccd0', .32, .15), dk = std('#4a4d52', .5, .1), line = std('#8a8e94', .5, .1), canopyM = std('#7fa8c4', .1, .1, { transparent: true, opacity: .85 });
+      const pf = [[-3.3, .05], [-3.1, .16], [-2.2, .26], [-.8, .32], [.6, .34], [2.0, .3], [2.8, .2], [3.2, .06]];
+      const fus = new THREE.LatheGeometry(pf.map(([x, r]) => new THREE.Vector2(r, x)), 20); fus.rotateZ(-Math.PI / 2); add(g, fus, skin);
+      add(g, new THREE.SphereGeometry(.22, 14, 10, 0, Math.PI * 2, 0, Math.PI / 2).scale(1.9, 1, 1), canopyM, 2.0, .26, 0); add(g, new THREE.TorusGeometry(.215, .02, 4, 16, Math.PI).rotateY(Math.PI / 2).scale(1, 1, 1), dk, 2.0, .26, 0);
+      merged(g, [-1, 1].map(k => at(new THREE.SphereGeometry(.16, 10, 8).scale(1.6, .8, .7), 1.0, .1, k * .3)), skin); merged(g, [-1, 1].map(k => at(cyl(.11, .05, 'x', 10), 1.25, .1, k * .32)), std('#1b1b1d', .9), false);
+      const W = [[.8, 0], [-.2, 5.2], [-.55, 5.2], [-.85, 0]]; [-1, 1].forEach(k => { const w = plate(W.map(([x, z]) => [x, z * k]), .05, .03); w.rotateX(Math.PI / 2); add(g, w, skin, 0, 0, 0); });
+      merged(g, [-1, 1].flatMap(k => [1.2, 2.4, 3.6].map(z => at(new THREE.BoxGeometry(.5, .008, .015), -.45, .045, k * z))), line, false);
+      merged(g, [-1, 1].map(k => at(new THREE.BoxGeometry(.5, .14, .04), -.35, -.08, k * 5.15)), dk, false);
+      add(g, plate([[0, 0], [-1.0, 0], [-1.25, 1.3], [-.85, 1.3]], .04, .03), skin, -2.1, .2, 0);
+      [-1, 1].forEach(k => { const st = plate([[0, 0], [-.55, 0], [-.7, 1.2], [-.45, 1.2]].map(([x, z]) => [x, z * k]), .03, .02); st.rotateX(Math.PI / 2); add(g, st, skin, -2.55, .1, 0); });
+      add(g, cyl(.07, .25, 'x', 10), dk, -3.3, .02, 0);
+      const gear = new THREE.Group(); g.add(gear); [[1.3, .26], [-2.4, .16]].forEach(([x, r]) => { const w = wheel(r, .12); w.position.set(x, -.34 - r * .5, 0); gear.add(w); });
+      [-1, 1].forEach(k => { merged(gear, [at(cyl(.025, .5, 'y', 6), -.3, -.25, k * 3.2)], steel); const w = wheel(.12, .07); w.position.set(-.3, -.55, k * 3.2); gear.add(w); });
+      const glint = new THREE.Mesh(new THREE.SphereGeometry(1, 12, 8), new THREE.MeshBasicMaterial({ color: '#fff1c8', transparent: true, opacity: .0, depthWrite: false, blending: THREE.AdditiveBlending })); glint.layers.set(L_FX); g.add(glint);
+      g.userData.gear = gear; g.userData.glint = glint; return g;
+    }
+    /* ---------------- 1950s four-engine airliner (generic). x = nose ---------------- */
+    function airliner(o = {}) {
+      const g = new THREE.Group(), skin = std('#d9dbde', .4, .12), stripe = std(o.trim || '#2b5fa0', .5), dk = std('#2b2d31', .6), win = std('#2b3440', .2);
+      const pf = [[-4.4, .08], [-3.6, .32], [-2.2, .46], [2.4, .48], [3.4, .42], [3.95, .26], [4.2, .05]]; const fus = new THREE.LatheGeometry(pf.map(([x, r]) => new THREE.Vector2(r, x)), 22); fus.rotateZ(-Math.PI / 2); add(g, fus, skin);
+      merged(g, [-1, 1].map(k => at(new THREE.BoxGeometry(7.2, .09, .02), -.1, .06, k * .475)), stripe, false);
+      merged(g, [-1, 1].flatMap(k => [...Array(16)].map((_, i) => at(new THREE.BoxGeometry(.12, .14, .02), -2.6 + i * .34, .2, k * .47))), win, false);
+      merged(g, [[3.75, .2, .12], [3.75, .2, -.12], [3.85, .16, 0]].map(([x, y, z]) => at(new THREE.BoxGeometry(.16, .1, .12), x, y, z)), win, false);
+      [-1, 1].forEach(k => { const w = plate([[1.0, 0], [.6, 4.6], [.1, 4.6], [-.4, 0]].map(([x, z]) => [x, z * k]), .07, .04); w.rotateX(Math.PI / 2); add(g, w, skin, 0, -.18, 0); });
+      add(g, plate([[0, 0], [-1.1, 0], [-1.5, 1.6], [-.95, 1.6]], .05, .03), skin, -3.0, .3, 0); add(g, new THREE.BoxGeometry(.9, .2, .02), stripe, -3.9, 1.0, .05);
+      [-1, 1].forEach(k => { const st = plate([[0, 0], [-.7, 0], [-.9, 1.6], [-.5, 1.6]].map(([x, z]) => [x, z * k]), .04, .02); st.rotateX(Math.PI / 2); add(g, st, skin, -3.4, .2, 0); });
+      const props = []; [-1, 1].forEach(k => [1.4, 2.9].forEach(z => { add(g, cyl(.2, 1.3, 'x', 14, .16), skin, .55, -.2, k * z); add(g, cyl(.21, .1, 'x', 14), dk, 1.2, -.2, k * z);
+        const pr = new THREE.Group(); pr.position.set(1.28, -.2, k * z); g.add(pr); add(pr, new THREE.ConeGeometry(.08, .18, 10).rotateZ(-Math.PI / 2), dk, .07, 0, 0); merged(pr, [0, 1, 2].map(i => at(new THREE.BoxGeometry(.02, .9, .08), 0, .45, 0).rotateX(i * 2.094)), dk, false); props.push(pr); }));
+      g.userData.props = props; return g;
+    }
+    /* ---------------- 1950s suburban house: gable roof, porch, shutters, chimney, TV aerial ---------------- */
+    function suburbHouse(o = {}) {
+      const g = new THREE.Group(), wall = new THREE.MeshStandardMaterial({ map: rep(TX.plaster || TX.stone, 3, 2), color: o.color || '#e7d9b8', roughness: .85 }), roof = new THREE.MeshStandardMaterial({ map: rep(TX.roof, 4, 2), color: o.roof || '#5a4a44', roughness: .8 }), trim = std('#f4f1ea', .7), shut = std(o.shutter || '#3d6a4a', .7);
+      const lit = new THREE.MeshBasicMaterial({ color: '#ffd98a' });
+      add(g, new THREE.BoxGeometry(6, 3, 5), wall, 0, 1.5, 0); const rf = prof([[-3.4, 0], [3.4, 0], [0, 1.8]], 5.6, .04); rf.rotateY(Math.PI / 2); add(g, rf, roof, 0, 3, 0);
+      const gab = prof([[-2.5, 0], [2.5, 0], [0, 1.7]], 6, .02); gab.rotateY(Math.PI / 2); add(g, gab, wall, 0, 3, 0);
+      const wins = [[-1.8, 1.6], [1.8, 1.6]].map(([x, y]) => { const m = mesh(new THREE.BoxGeometry(1.1, 1.1, .04), lit, false); m.position.set(x, y, 2.51); g.add(m); return m; });
+      const aw = mesh(new THREE.BoxGeometry(.9, .6, .04), lit, false); aw.position.set(0, 3.7, 2.31); g.add(aw); wins.push(aw);
+      merged(g, [[-1.8, 1.6], [1.8, 1.6]].flatMap(([x, y]) => [at(new THREE.BoxGeometry(1.25, .1, .1), x, y + .6, 2.53), at(new THREE.BoxGeometry(1.25, .1, .14), x, y - .6, 2.55), at(new THREE.BoxGeometry(.05, 1.1, .06), x, y, 2.54), at(new THREE.BoxGeometry(1.1, .05, .06), x, y, 2.54)]), trim, false);
+      merged(g, [[-1.8, 1.6], [1.8, 1.6]].flatMap(([x, y]) => [-1, 1].map(k => at(new THREE.BoxGeometry(.4, 1.2, .05), x + k * .8, y, 2.53))), shut, false);
+      add(g, new THREE.BoxGeometry(.9, 2, .06), std(o.door || '#8a3a2a', .6), 0, 1.0, 2.52); add(g, cyl(.04, .05, 'z', 8), chrome, .3, 1.0, 2.57);
+      add(g, new THREE.BoxGeometry(3, .12, 1.6), trim, 0, 2.6, 3.3); merged(g, [-1, 1].map(k => at(cyl(.07, 2.5, 'y', 8), k * 1.35, 1.35, 4.0)), trim); add(g, new THREE.BoxGeometry(3, .2, 1.6), std('#9b978d', .9), 0, .1, 3.3);
+      add(g, new THREE.BoxGeometry(.6, 1.6, .6), new THREE.MeshStandardMaterial({ map: rep(TX.brick, 1, 2), color: '#b56a4e' }), 2.2, 4.2, -1);
+      merged(g, [rodGeo(V(-1.5, 3.9, -.5), V(-1.5, 5.6, -.5), .02), rodGeo(V(-2.1, 5.3, -.5), V(-.9, 5.3, -.5), .015), rodGeo(V(-1.9, 5.0, -.5), V(-1.1, 5.0, -.5), .015), rodGeo(V(-1.5, 5.45, -.9), V(-1.5, 5.45, -.1), .015)], steel, false);
+      merged(g, [...Array(13)].map((_, i) => at(new THREE.BoxGeometry(.08, .8, .04), -3 + i * .5 - (i > 5 ? -.5 : 0), .4, 5.6)).filter((_, i) => i !== 6), trim, false); merged(g, [-1, 1].map(k => at(new THREE.BoxGeometry(2.5, .06, .04), k * 1.85, .55, 5.6)), trim, false);
+      add(g, cyl(.04, 1.0, 'y', 6), steelD, 2.6, .5, 5.9); add(g, new THREE.BoxGeometry(.4, .25, .2), std('#3a5a8a', .5), 2.6, 1.1, 5.9);
+      g.userData.windows = wins; return g;
+    }
+    /* ---------------- street lamp: cast pole, arm, glass head, bulb ---------------- */
+    function streetLamp(h = 4.5) {
+      const g = new THREE.Group(), iron = std('#2f3236', .6, .1);
+      add(g, cyl(.18, .5, 'y', 10, .22), iron, 0, .25, 0); add(g, cyl(.07, h, 'y', 8, .09), iron, 0, h / 2, 0); merged(g, [rodGeo(V(0, h - .2, 0), V(.9, h + .1, 0), .04), rodGeo(V(0, h - .6, 0), V(.6, h + .05, 0), .025)], iron);
+      add(g, new THREE.ConeGeometry(.35, .3, 12, 1, true), iron, .95, h + .1, 0); const b = mesh(new THREE.SphereGeometry(.13, 10, 8), new THREE.MeshBasicMaterial({ color: '#ffe6a0' }), false); b.position.set(.95, h - .05, 0); b.layers.set(L_FX); g.add(b);
+      g.userData.bulb = b; return g;
+    }
+    /* ---------------- 1950s hangar: arched corrugated roof, side walls, open sliding doors ---------------- */
+    function hangar(o = {}) {
+      const g = new THREE.Group(), W = o.w || 16, L = o.l || 18, H = o.h || 5, cor = stripeTex('#b9bcc0', '#9fa3a8', 24, true); cor.repeat.set(6, 1);
+      const met = new THREE.MeshStandardMaterial({ map: cor, color: '#ffffff', roughness: .55, metalness: .1, side: THREE.DoubleSide });
+      add(g, new THREE.BoxGeometry(.25, H, L), met, -W / 2, H / 2, 0); add(g, new THREE.BoxGeometry(.25, H, L), met, W / 2, H / 2, 0); add(g, new THREE.BoxGeometry(W, H + 2.2, .25), met, 0, (H + 2.2) / 2, -L / 2);
+      const arc = new THREE.CylinderGeometry(W * .62, W * .62, L, 24, 1, true, -.9, 1.8); arc.rotateX(-Math.PI / 2); arc.rotateZ(0); const am = add(g, arc, met, 0, H - W * .62 * Math.cos(.9) , 0); am.rotation.z = 0;
+      merged(g, [...Array(7)].map((_, i) => { const t = new THREE.TorusGeometry(W * .62 + .05, .08, 4, 20, 1.8); t.rotateZ(Math.PI / 2 - .9); return at(t, 0, H - W * .62 * Math.cos(.9), -L / 2 + i * L / 6); }), steelD);
+      [-1, 1].forEach(k => add(g, new THREE.BoxGeometry(W * .3, H, .2), met, k * (W / 2 + W * .14), H / 2, L / 2 - .2));
+      add(g, new THREE.BoxGeometry(W + .4, .3, .3), steelD, 0, H, L / 2);
+      const ls = []; for (let i = 0; i < 4; i++) { const l = mesh(new THREE.BoxGeometry(1.2, .1, .3), new THREE.MeshBasicMaterial({ color: '#fff3d6' }), false); l.position.set(-W * .3 + i * W * .2, H + 1.2, 0); l.layers.set(L_FX); g.add(l); }
+      return g;
+    }
+
+    return { u2, airliner, suburbHouse, streetLamp, hangar, bat, batCanister, fuelTank, barracks, dentalChair, classicBuilding, loftGeo, plate, stealthJet, samMissile, samLauncher, radarVan, mainframe, shelter, parachute, cipherSculpture, archiveShelf, gavel, flag, galleon, nutmeg, balance, dutchHouse, windmill, skyscraper, oldCannon, truck30s, lewisGun, homestead, windpump, wheatClump, drillShip, trawler, submarine, claw, stiltHouse, tent, helicopter, patrolBoat, loudspeaker, reelRecorder, palm, jungleTree, fern, wheel, plane, dozer, compressor, fieldGun, landingCraft, winch, beachHut, umbrella, deckChair, rodGeo, stripeTex };
   };
 })(typeof window !== 'undefined' ? window : globalThis);
