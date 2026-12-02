@@ -43,5 +43,13 @@
     "pertahanan",
     "presiden",
     "kennedy"
-  ]
+  ],
+  "engage": {
+    "badge": "OPA JENDERAL · #012",
+    "question": "Menurutmu, kenapa dokumen ini tidak dimusnahkan?",
+    "cta": "💬 tulis pendapatmu",
+    "dur": 3.8,
+    "pin_comment": "Rencana ini ditolak, tapi disimpan puluhan tahun. Kenapa ya?",
+    "title": "Rencana Rahasia Pentagon yang Ditolak Presiden"
+  }
 }

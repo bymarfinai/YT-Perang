@@ -1,8 +1,9 @@
 // 009 — F-117 Nighthawk: a stealth jet built from flat panels because 1970s computers couldn't do curves.
 //@@SET
+ENVOPT={indoor:[[-80,0,12]],particles:'dust',birds:0,wind:.9,cloudN:10};
 TOWN.forEach(o=>o.visible=false);
 // ---- airbase (origin): desert, runway, hardened shelter, parked jet ----
-{const gnd=mesh(new THREE.PlaneGeometry(400,400).rotateX(-Math.PI/2),M(rep(TX.sand,60,60),'#a8946c'),false,true);scene.add(gnd);
+{makeGround({kind:'desert',amp:1.4,hill:20,pads:[[0,0,26],[-80,0,14],[80,0,34],[0,-100,46]],flatZ:[[16,9,-90,90]],tufts:900,rocks:110,seed:9});
   const rw=mesh(new THREE.PlaneGeometry(160,14).rotateX(-Math.PI/2),M(rep(TX.road,40,4),'#56575a'),false,true);rw.position.set(0,.03,16);scene.add(rw);
   const ap=mesh(new THREE.PlaneGeometry(18,10).rotateX(-Math.PI/2),M(rep(TX.concrete,6,4),'#8d8a84'),false,true);ap.position.set(0,.025,4);scene.add(ap);
   const dash=[];for(let i=-38;i<=38;i++)dash.push(new THREE.PlaneGeometry(2,.25).rotateX(-Math.PI/2).translate(i*2.2,.04,16));scene.add(mesh(mergeGeos(dash),new THREE.MeshBasicMaterial({color:'#efe9d6'}),false,false));
@@ -90,6 +91,7 @@ const S=[[0,'h1'],[A('karena',1),'h2'],[A('menghitung',1),'h3'],
   [A('untungnya'),'scope'],[A('cuma'),'marble'],[A('sialnya'),'sial'],[A('tahun',2),'y99'],[A('satu'),'launch'],[A('tua'),'old'],[A('komandannya'),'cmd'],[A('sebentar-sebentar'),'blink'],
   [A('tepat'),'bay'],[A('bayangkan'),'hide'],[A('ketahuan'),'sneeze'],[A('pilotnya'),'chute'],[A('tetap',2),'legend'],[A('karena',4),'final1'],[A('kalah'),'final2'],[END+5,'end']];
 const HOST_SHOTS=['h3','sol','sial','hide','sneeze','final1','final2'];
+const GLIDE={curved:0.8,panel:0.8,gem:0.8,stable:0.8,marble:0.8,sial:0.8,launch:0.8,cmd:0.8,blink:0.8,sneeze:0.8};
 CAP_HIDE.push([A('tahun',1),A('70-an',1,true)],[A('f-117',1),A('nighthawk',1,true)],[A('tahun',2),A('1999',1,true)],[A('era'),A('60-an',1,true)]);
 const DIPS=[[A('tahun',1),'#ffffff',.22],[A('tahun',2),'#000000',.25],[A('bayangkan'),'#ffffff',.2]];
 const FLASHES=[[A('jatuh')+.25,.35,.5]];

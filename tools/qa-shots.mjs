@@ -1,6 +1,7 @@
 // QA per shot: renders the middle frame of every shot (plus its length) into qa/<slug>/shots.html.
 //   npm run qa:shots 003
-// Flags any shot longer than 3.2 s (pacing rule).
+// Pacing: a 'cut' = a shot plus the GLIDE beats that follow it without a cut. Cuts should vary 1.5–5 s
+// (hook cuts ≤ 2.5 s). Flags cuts > 5.2 s and prints the rhythm.
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -36,13 +37,21 @@ for (let i = 0; i < shots.length - 1; i++) {
   rows.push([id, t0, t1 - t0, f]);
   process.stdout.write('.');
 }
+const glide = new Set(await page.evaluate('window.__GLIDE || []'));
 await browser.close();
-const long = rows.filter(r => r[2] > 3.2);
+// group beats into cuts
+const cuts = []; rows.forEach(r => { if (glide.has(r[0]) && cuts.length) { const c = cuts[cuts.length - 1]; c.ids.push(r[0]); c.d += r[2]; } else cuts.push({ ids: [r[0]], t0: r[1], d: r[2] }); });
+const cutOf = {}; cuts.forEach((c, i) => c.ids.forEach(id => cutOf[id] = [i, c.d]));
+const long = cuts.filter(c => c.d > 5.2);
 fs.writeFileSync(path.join(dir, 'shots.html'), `<!doctype html><meta charset="utf-8"><title>Shots ${slug}</title>
 <style>body{margin:0;background:#111;color:#ddd;font:13px system-ui}h1{font-size:16px;padding:12px}
 .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;padding:0 12px 12px}
 figure{margin:0}img{width:100%;display:block;border-radius:6px}figcaption{padding:4px 2px}.bad{color:#ff6b5b}</style>
-<h1>${slug} — ${rows.length} shot · ${long.length} terlalu panjang</h1><div class="g">${rows.map(([id, t0, d, f]) => `<figure>${f ? `<a href="${f}"><img src="${f}"></a>` : ''}<figcaption class="${d > 3.2 ? 'bad' : ''}">${id} · ${t0.toFixed(2)}s · ${d.toFixed(2)}s</figcaption></figure>`).join('')}</div>`);
+<h1>${slug} — ${rows.length} beat · ${cuts.length} cut · ${long.length} cut &gt; 5,2 s</h1><div class="g">${rows.map(([id, t0, d, f]) => `<figure>${f ? `<a href="${f}"><img src="${f}"></a>` : ''}<figcaption class="${cutOf[id][1] > 5.2 ? 'bad' : ''}">${glide.has(id) ? '↪ ' : ''}${id} · ${t0.toFixed(2)}s · ${d.toFixed(2)}s · cut#${cutOf[id][0]} ${cutOf[id][1].toFixed(1)}s</figcaption></figure>`).join('')}</div>`);
 console.log(`\n✔ ${path.join(dir, 'shots.html')}`);
-rows.forEach(([id, t0, d]) => { if (d > 3.2 || d <= 0) console.log(`⚠ shot ${id} @${t0.toFixed(2)}s durasi ${d.toFixed(2)}s`); });
+rows.forEach(([id, t0, d]) => { if (d <= 0) console.log(`⚠ beat ${id} @${t0.toFixed(2)}s durasi 0`); });
+cuts.forEach(c => { if (c.d > 5.2) console.log(`⚠ cut ${c.ids.join('+')} @${c.t0.toFixed(2)}s ${c.d.toFixed(2)}s`); });
+const hist = [0, 0, 0, 0, 0]; cuts.forEach(c => hist[Math.min(4, Math.floor(c.d))]++);
+console.log(`ritme: ${cuts.length} cut · <1s:${hist[0]} 1–2s:${hist[1]} 2–3s:${hist[2]} 3–4s:${hist[3]} ≥4s:${hist[4]}`);
+console.log('cut: ' + cuts.map(c => c.d.toFixed(1)).join(' '));
 if (errors.length) console.log('⚠ Error di halaman:', errors.join(' | '));

@@ -1,5 +1,6 @@
 // 007 — Pulau Run ditukar Manhattan (Treaty of Breda, 1667). Banda Sea, galleons, New Amsterdam → Manhattan.
 //@@SET
+ENVOPT={particles:'leaves',birds:6,wind:1,cloudN:18};
 TOWN.forEach(o=>o.visible=false);
 // ---- ocean ----
 const oceanG=new THREE.PlaneGeometry(1600,900,120,70).rotateX(-Math.PI/2);oceanG.translate(300,0,0);const oceanBase=oceanG.attributes.position.array.slice();
@@ -84,6 +85,7 @@ const S=[[0,'h1'],[A('demi',1),'h2'],[A('di',1),'h3'],
   [A('sialnya'),'smug1'],[A('ditanam'),'smug2'],[A('dan',2),'crash'],[A('bayangkan'),'stock1'],[A('demi',2),'stock2'],
   [A('hari'),'today1'],[A('pusat'),'today2'],[A('run',3),'quiet'],[A('karena'),'final1'],[A('sesuatu'),'final2'],[A('tergantung'),'final3'],[END+5,'end']];
 const HOST_SHOTS=['h3','dark3','stock1','stock2','final1','final2','final3'];
+const GLIDE={gold:0.8,dark2:0.8,keep1:0.8,stock1:0.8,final2:0.8};
 CAP_HIDE.push([A('abad'),A('ke-17',1,true)],[A('pulau',3),A('run',1,true)],[A('tiga'),A('kilometer',1,true)],[A('tahun',1),A('1664',1,true)],[A('nieuw'),A('amsterdam',1,true)],[A('tahun',2),A('1667',1,true)]);
 const DIPS=[[A('penduduk'),'#000000',.3],[A('di',3),'#ffffff',.3],[A('hari'),'#ffffff',.3]];
 const FLASHES=[];

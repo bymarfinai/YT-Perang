@@ -1,5 +1,6 @@
 // 005 — Project Azorian: Glomar Explorer, the claw "Clementine", and K-129.
 //@@SET
+ENVOPT={indoor:[[-90,0,16]],particles:'marine',birds:3,wind:.8,cloudN:12};
 TOWN.forEach(o=>o.visible=false);
 const SEA_Y=0,BED_Y=-60;
 // ---- ocean surface (animated waves, seen from above and below) ----
@@ -79,6 +80,7 @@ const S=[[0,'h1'],[A('buat'),'h2'],[A('dari',1),'h3'],
   [A('bayangkan'),'machine1'],[A('dengan',1),'machine2'],[A('biayanya'),'cost'],[A('saat'),'press1'],[A('kalimat'),'press2'],[A('kami'),'quote1'],[A('atau'),'quote2'],
   [A('karena'),'final1'],[A('rahasia'),'final2'],[A('disembunyikan'),'final3'],[END+5,'end']];
 const HOST_SHOTS=['h3','problem','machine1','machine2','final1','final2','final3'];
+const GLIDE={problem:0.8,mining2:0.8,clem:0.8,strain:0.8,machine2:0.8,press2:0.8,quote2:0.8,final2:0.8};
 CAP_HIDE.push([A('1968'),A('1968',1,true)],[A('lima'),A('kilometer',1,true)],[A('hughes',2),A('explorer',1,true)],[A('clementine'),A('clementine',1,true)],[A('juli'),A('1974',1,true)],[A('delapan'),A('dolar',1,true)],[A('kami'),A('membantah',1,true)]);
 const DIPS=[[A('tahun'),'#000000',.2],[A('kedalamannya'),'#03101c',.3],[A('juli'),'#ffffff',.3],[A('saat'),'#000000',.25]];
 const FLASHES=[];

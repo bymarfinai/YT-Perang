@@ -1,8 +1,9 @@
 // 010 — Bat Bomb: incendiary bats that set their own test base on fire (Carlsbad, 1943).
 //@@SET
+ENVOPT={indoor:[[-80,0,9]],particles:'dust',birds:3,wind:1.1};
 TOWN.forEach(o=>o.visible=false);
 // ---- Carlsbad test base (origin): desert, fuel tank, barracks, trucks, far mesas ----
-{const gnd=mesh(new THREE.PlaneGeometry(500,500).rotateX(-Math.PI/2),M(rep(TX.sand,70,70),'#cdb488'),false,true);scene.add(gnd);
+{makeGround({kind:'desert',size:480,amp:1.4,hill:22,pads:[[0,2,28],[-80,0,12],[80,-20,42],[0,90,20],[-60,-60,18]],flatZ:[[3,4,-30,30]],tufts:900,rocks:120,seed:10});
   const rd=mesh(new THREE.PlaneGeometry(60,5).rotateX(-Math.PI/2),M(rep(TX.road,14,1),'#9a8f7c'),false,true);rd.position.set(0,.03,3);scene.add(rd);
   const mm=new THREE.MeshStandardMaterial({color:'#b0805a',roughness:1,flatShading:true});const ms=[];const r=rng(4);for(let i=0;i<12;i++){const h=new THREE.CylinderGeometry(10+r()*12,16+r()*14,6+r()*10,7);h.translate((r()-.5)*260,3,-90-r()*60);ms.push(h)}scene.add(mesh(mergeGeos(ms),mm,false,true));
   const sb=[];const r2=rng(8);for(let i=0;i<60;i++){const x=(r2()-.5)*80,z=(r2()-.5)*60;if(Math.abs(x)<20&&Math.abs(z)<16)continue;sb.push([x,0,z,r2()*6,.5+r2()*.6])}scatter(PK.wheatClump(),sb)}
@@ -122,6 +123,7 @@ const S=[[0,'h1'],[A('pakai'),'h2'],
   [A('bayangkan'),'dog'],[A('menangkap'),'thief'],[A('malah'),'bite'],[A('proyeknya'),'navy'],[A('proyek',1),'xray'],[A('tes'),'mock'],[A('tahun',2),'y44'],[A('dibatalkan'),'cancel'],[A('proyek',2),'atom'],
   [A('karena'),'final1'],[A('justru'),'final2'],[END+5,'end']];
 const HOST_SHOTS=['idea','odd','sial','dog','thief','bite','final1','final2'];
+const GLIDE={letter:0.8,burnplan:0.8,odd:0.8,tray:0.8,loose:0.8,hide:0.8,tank:0.8,ignite:0.8,sial:0.8,dog:0.8,bite:0.8,xray:0.8,cancel:0.8,final1:0.8};
 CAP_HIDE.push([A('tahun',1),A('1942',1,true)],[A('mei'),A('1943',1,true)],[A('tahun',2),A('1944',1,true)],[A('disetujui'),A('disetujui',1,true)],[A('proyek',1),A('x-ray',1,true)],[A('efektif'),A('efektif',1,true)],[A('dibatalkan'),A('dibatalkan',1,true)],[A('proyek',2),A('lain',1,true)]);
 const DIPS=[[A('tahun',1),'#ffffff',.22],[A('mei'),'#ffffff',.22],[A('tahun',2),'#000000',.22]];
 const FLASHES=[[A('membakar',2)-.1,.25,.35]];

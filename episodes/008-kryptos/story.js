@@ -1,8 +1,9 @@
 // 008 — Kryptos: the cipher sculpture whose last answer turned up in an archive box.
 //@@SET
+ENVOPT={indoor:[[-60,0,12],[60,0,16],[-60,40,13]],particles:'leaves',birds:3,wind:.8};
 TOWN.forEach(o=>o.visible=false);
 // ---- courtyard (origin) ----
-{const lawn=mesh(new THREE.PlaneGeometry(200,200).rotateX(-Math.PI/2),M(rep(TX.grass,40,40),'#6f9a4a'),false,true);scene.add(lawn);
+{makeGround({kind:'grass',amp:1.1,hill:14,pads:[[0,0,30],[-60,0,14],[60,0,18],[-60,40,15]],tufts:1500,rocks:40,seed:8});
   const plaza=mesh(new THREE.PlaneGeometry(26,18).rotateX(-Math.PI/2),M(rep(TX.stone,10,7),'#b9b2a4'),false,true);plaza.position.set(0,.02,2);scene.add(plaza);
   const bld=PK.skyscraper({w:44,d:12,h:16,tiers:1,color:'#b8bec8'});bld.position.set(0,0,-22);scene.add(bld);
   const bld2=PK.skyscraper({w:14,d:30,h:20,tiers:1,color:'#a9b0bb'});bld2.position.set(-30,0,-8);scene.add(bld2);
@@ -70,6 +71,7 @@ const S=[[0,'h1'],[A('lalu',1),'h2'],[A('di',1),'h3'],
   [A('sialnya'),'sial'],[A('rahasianya'),'leak'],[A('arsip',3),'seal'],[A('tahun',5),'y75'],[A('bayangkan'),'cw1'],[A('lalu',3),'cw2'],
   [A('lelangnya'),'auction'],[A('hampir'),'usd'],[A('dan',2),'k5'],[A('karena'),'final1'],[A('kuat'),'final2'],[A('kertas'),'final3'],[END+5,'end']];
 const HOST_SHOTS=['h3','sial','cw1','cw2','final1','final2','final3'];
+const GLIDE={sc1:0.8,name:0.8,letters:0.8,solved1:0.8,n97:0.8,try1:0.8,plan:0.8,museum:0.8,found2:0.8,seal:0.8,usd:0.8,final1:0.8};
 CAP_HIDE.push([A('tiga'),A('tahun',1,true)],[A('tahun',2),A('1990',1,true)],[A('kryptos'),A('kryptos',1,true)],[A('k4',1),A('k4',1,true)],[A('sembilan'),A('huruf',3,true)],[A('tahun',4),A('2025',1,true)],[A('tahun',5),A('2075',1,true)],[A('hampir'),A('dolar',1,true)],[A('k5'),A('k5',1,true)]);
 const DIPS=[[A('tahun',2),'#ffffff',.25],[A('tahun',4),'#000000',.25],[A('bayangkan'),'#ffffff',.2]];
 const FLASHES=[];

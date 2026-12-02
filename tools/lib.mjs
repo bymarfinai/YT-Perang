@@ -64,7 +64,8 @@ export function buildEpisode(slug) {
   // function replacers: the inserted code may contain "$&"-style sequences
   const chars = fs.readFileSync(path.join(ROOT, 'engine', 'chars.js'), 'utf8');
   const props = fs.readFileSync(path.join(ROOT, 'engine', 'props.js'), 'utf8');
-  html = html.replace('__WORDS__', () => words).replace('__VOICE__', () => voice).replace('__THREE__', () => three).replace('__CHARS__', () => chars).replace('__PROPS__', () => props);
+  let engage = 'null'; try { const m = JSON.parse(fs.readFileSync(path.join(dir, 'meta.json'), 'utf8')); if (m.engage) engage = JSON.stringify({ badge: m.engage.badge, question: m.engage.question, cta: m.engage.cta, dur: m.engage.dur }); } catch {}
+  html = html.replace('__ENGAGE__', () => engage).replace('__WORDS__', () => words).replace('__VOICE__', () => voice).replace('__THREE__', () => three).replace('__CHARS__', () => chars).replace('__PROPS__', () => props);
   fs.mkdirSync(DIST_DIR, { recursive: true });
   const out = path.join(DIST_DIR, slug + '.html');
   fs.writeFileSync(out, html);

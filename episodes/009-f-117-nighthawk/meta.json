@@ -31,5 +31,13 @@
     "f-117",
     "nighthawk",
     "serbia"
-  ]
+  ],
+  "engage": {
+    "badge": "OPA JENDERAL · #009",
+    "question": "Lebih keren mana: F-117 kotak-kotak atau siluman modern?",
+    "cta": "💬 pilih F-117 / MODERN",
+    "dur": 3.8,
+    "pin_comment": "Bentuk kotak karena komputernya lemah. Setuju ini justru jenius?",
+    "title": "Pesawat Siluman Kotak-Kotak Karena Komputer Lemah"
+  }
 }

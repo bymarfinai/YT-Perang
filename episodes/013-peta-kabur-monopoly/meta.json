@@ -40,5 +40,13 @@
     "waddingtons",
     "palang",
     "merah"
-  ]
+  ],
+  "engage": {
+    "badge": "OPA JENDERAL · #013",
+    "question": "Barang apa lagi yang cocok buat selundupkan peta kabur?",
+    "cta": "💬 tulis idemu",
+    "dur": 3.8,
+    "pin_comment": "Ide penyelundupan paling kreatif dapat pin 📌",
+    "title": "Peta Kabur Disembunyikan di Papan Permainan"
+  }
 }

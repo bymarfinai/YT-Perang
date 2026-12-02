@@ -10,7 +10,7 @@ Contoh jadi: **Czech Hedgehog** (67 detik, narasi Bahasa Indonesia). Mesinnya ad
   1. Aksi paling dramatis, biasanya *flash-forward* ke klimaks cerita (`simTime()` memetakan waktu hook ke momen klimaks), lengkap dengan gerak cepat ke arah kamera, benturan, flip-shake, dan SFX.
   2. Akibatnya, misalnya terangkat, meledak, atau jatuh, plus reaksi karakter.
   3. Opa Jenderal *pop-in* dengan ekspresi atau gestur yang memancing rasa penasaran. Setelah itu **kilatan putih**, lalu cerita dimulai dari awal.
-- **Tidak ada shot lebih dari ±3,2 detik** (target 1,5–2,5 detik). Setiap kalimat atau frasa narasi = sudut kamera baru. Shot panjang dipecah jadi sub-shot (`major1/2/3`, `beams1/2/3`, dst.) dengan variasi wide, close-up, low-angle, high-angle, dan punch-in.
+- **Tempo bervariasi 3–5 detik per cut** (aturan baru 3 Des 2026, menggantikan batas ±3,2 detik). Hook tetap cut cepat 0,7–2 detik. Di badan cerita, momen yang perlu dicerna (angka besar, analogi, ironi, reveal) dibiarkan 4–5 detik dengan kamera yang meluncur antar-beat (`GLIDE`); kejutan dan penekanan tetap cut 1–2 detik. Jangan seragam. Beat naratif tetap dipecah per frasa, tapi beat di set yang sama digabung jadi satu cut bergerak.
 - Variasikan tipe shot berurutan, jangan dua shot dengan framing yang sama berturut-turut. Pakai punch-in (creep cepat + shake kecil) pada kata penekanan.
 - Setiap kemunculan card/efek (angka tahun, dokumen, reticle, kartu analogi) diberi animasi *pop* dan SFX.
 
@@ -173,3 +173,11 @@ Tambahan prop (episode 004–013): `PK.cipherSculpture`, `archiveShelf`, `gavel`
 - Teks 3D hanya di setengah atas layar dan lebih dekat ke kamera daripada card transparan.
 - Nama variabel story jangan bentrok dengan template (`sh`, `lt`, `beam`, …).
 - Topik sensitif: tanpa wajah tokoh nyata, logo, atau ledakan di permukiman; pakai dokumen, stempel, peta meja, miniatur. Merek dagang → versi generik.
+
+## 13. Lingkungan hidup, terrain & kedalaman (engine, sejak 3 Des 2026)
+- **Render:** ambient occlusion layar (16 tap, deterministik) di pass komposit + rim light dari belakang subjek ke arah kamera. Uniform `aoAmt` (0,55) dan `aoR` (0,7 m).
+- **Terrain:** `makeGround({kind,pads,flatZ,seaZ,dips,amp,hill,tufts,rocks,pebbles,ridges})`. Kind: grass, meadow, jungle, sand, desert, seabed. `pads` = area datar untuk set `[x,z,r]`, `flatZ` = jalur datar `[z,lebar,x0,x1]` (jalan, landasan, sungai), `seaZ` menurunkan tanah ke bawah laut. Warna vertex berlapis (petak tanah, lereng berbatu, cekungan lebih gelap), batu bersegi, kerikil, rumput yang bergoyang, dan punggung bukit jauh. `scatter()` dengan y=0 otomatis mengikuti tinggi tanah.
+- **Angin:** `windify(material, tinggi)`; prop dengan `userData.wind` (jungleTree, palm, fern, wheatClump) otomatis bergoyang saat di-`scatter`. Semua dihitung dari `t` (deterministik untuk render MP4).
+- **Kehidupan latar:** `ENVOPT={particles:'leaves'|'dust'|'fireflies'|'marine'|'snow'|'ash'|'petals', birds:n, wind:k, cloudN:n, indoor:[[x,z,r],...]}` di awal SET. Awan bergerak, burung, partikel di sekitar titik `look`. Di dalam ruangan (`indoor`) dan saat kamera tinggi (>60 m) awan/burung/partikel disembunyikan.
+- **Ritme:** `node tools/auto-glide.mjs NNN --write` menggabungkan beat yang kameranya berdekatan menjadi cut 3–5 detik (menulis `GLIDE`). Beat yang wajib cut: `// noglide: id1 id2` di story.js. `qa:shots` sekarang mencetak ritme per cut dan menandai cut > 5,2 detik.
+- **Engagement:** `meta.json` → `engage {badge, question, cta, dur, pin_comment, title}`. Engine menampilkan kartu pertanyaan + badge "OPA JENDERAL · #NNN" di 3,8 detik terakhir. Strategi lengkap: dokumen "Strategi Engagement YT-Perang".

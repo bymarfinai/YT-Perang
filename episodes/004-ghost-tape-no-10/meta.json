@@ -32,5 +32,13 @@
     "tape",
     "nomor",
     "sepuluh"
-  ]
+  ],
+  "engage": {
+    "badge": "OPA JENDERAL · #004",
+    "question": "Kalau kamu prajurit malam itu, kamu KABUR atau tetap JAGA?",
+    "cta": "💬 tulis KABUR / JAGA",
+    "dur": 3.8,
+    "pin_comment": "Rekaman hantu ini bikin satu batalion kabur. Kamu bakal kabur juga?",
+    "title": "Operasi Hantu: Amerika Menakuti Musuh Pakai Kaset"
+  }
 }

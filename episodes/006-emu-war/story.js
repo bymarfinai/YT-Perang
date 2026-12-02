@@ -1,9 +1,9 @@
 // 006 — The Emu War (Western Australia, 1932). Golden wheat country, a 1930s truck, Lewis guns, very fast birds.
 //@@SET
+ENVOPT={particles:'dust',birds:5,wind:1.2};
 TOWN.forEach(o=>o.visible=false);
 const FIELD=new THREE.Group();scene.add(FIELD);
-{const gr=new THREE.PlaneGeometry(400,400,60,60).rotateX(-Math.PI/2);const p=gr.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i);p.setY(i,Math.max(0,(Math.hypot(x,z)-45)/40)*(Math.sin(x*.03)+Math.cos(z*.04))*3)}gr.computeVertexNormals();
-  FIELD.add(mesh(gr,M(rep(TX.sand,60,60),'#d9bf86'),false,true));
+{makeGround({kind:'sand',amp:1.2,hill:18,pads:[[0,-18,52]],flatZ:[[6,4]],tufts:1400,rocks:60,seed:6,padColor:'#d4b97e'});
   const road=mesh(new THREE.PlaneGeometry(400,5).rotateX(-Math.PI/2),M(rep(TX.road,80,1),'#b08a5a'),false,true);road.position.set(0,.03,6);FIELD.add(road);
   // ruts + bumps on the road
   for(let i=0;i<40;i++){const b=mesh(new THREE.SphereGeometry(.6,8,6),M(null,'#9c7a4c'));b.scale.set(1.2,.18,1);b.position.set(-60+i*3+Math.sin(i)*1,0,6+(i%2?.9:-.9));FIELD.add(b)}
@@ -62,6 +62,7 @@ const S=[[0,'h1'],[A('burung'),'h2'],[A('kalah'),'h3'],
   [A('desember'),'dec'],[A('pasukan',2),'retreat'],[A('laporan'),'report'],[A('sembilan'),'n986'],[A('hampir'),'n10k'],[A('sekitar',2),'per'],
   [A('karena'),'final1'],[A('adalah'),'final2'],[A('tahu'),'final3'],[END+5,'end']];
 const HOST_SHOTS=['h3','lucky','yard1','yard2','final1','final2','final3'];
+const GLIDE={horde:0.8,major:0.8,ammo:0.8,b1:0.8,wait:0.8,jam:0.8,truck2:0.8,many:0.8,army1:0.8,yard2:0.8,report:0.8,n10k:0.8,final1:0.8,final3:0.8};
 CAP_HIDE.push([A('1932',1),A('1932',1,true)],[A('dua',1),A('emu',1,true)],[A('sepuluh',1),A('peluru',1,true)],[A('desember'),A('1932',2,true)],[A('sembilan'),A('emu',6,true)],[A('hampir'),A('peluru',3,true)],[A('sepuluh',3),A('ekor',1,true)]);
 const DIPS=[[A('desember'),'#ffd9a8',.3]];
 const FLASHES=[];

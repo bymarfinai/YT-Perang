@@ -26,6 +26,10 @@
     const mirrorZ = geo => flip(geo.clone().scale(1, 1, -1));
     // many small parts of one material → one draw call
     function merged(g, parts, mat, cast = true) { const m = mesh(mergeGeos(parts), mat, cast); g.add(m); return m; }
+    // fake AO: darker low/inside, lighter on top (needs its own material)
+    function shadeY(m, y0, y1, lo = .5, hi = 1.12, cx = 0, cz = 0, rad = 0) { const g = m.geometry, p = g.attributes.position, c = new Float32Array(p.count * 3);
+      for (let i = 0; i < p.count; i++) { let k = Math.min(1, Math.max(0, (p.getY(i) - y0) / (y1 - y0))); if (rad) k *= .65 + .35 * Math.min(1, Math.hypot(p.getX(i) - cx, p.getZ(i) - cz) / rad); const v = lo + (hi - lo) * k; c[i * 3] = c[i * 3 + 1] = c[i * 3 + 2] = v; }
+      g.setAttribute('color', new THREE.BufferAttribute(c, 3)); m.material = m.material.clone(); m.material.vertexColors = true; return m; }
     const cyl = (r, l, axis = 'y', seg = 10, r2) => { const c = new THREE.CylinderGeometry(r2 ?? r, r, l, seg); if (axis === 'x') c.rotateZ(-Math.PI / 2); if (axis === 'z') c.rotateX(Math.PI / 2); return c; };
     const at = (geo, x, y, z) => geo.translate(x, y, z);
     // rod between two points
@@ -490,7 +494,7 @@
         for (let j = 0; j < p.count; j++) { const x = p.getX(j) + 1.6, y = p.getY(j); p.setXYZ(j, x, -x * x * .09 + Math.abs(y) * .2, y * (1 - x / 3.6)); }
         fr.computeVertexNormals(); const m = add(g, fr, leaf, top.x, top.y, top.z, 0, a, -.15 + (i % 3) * .1); }
       merged(g, [0, 1, 2, 3].map(i => at(new THREE.SphereGeometry(.13, 8, 6), top.x + Math.cos(i * 1.6) * .25, top.y - .25, top.z + Math.sin(i * 1.6) * .25)), std('#5a4a2a', .8), false);
-      return g;
+      g.userData.wind = h; return g;
     }
     function jungleTree(h = 9, o = {}) {
       const g = new THREE.Group(), bark = std(o.bark || '#5a4a38', .95), leaf = std(o.leaf || '#2f5a2a', .9, 0, { flatShading: true });
@@ -499,17 +503,19 @@
       const br = []; [[.3, .65, 1.2], [-1, .72, -.6], [.2, .8, -1.1]].forEach(([x, f, z]) => br.push(rodGeo(V(0, h * f * .9, 0), V(x * 1.6, h * f + .6, z * 1.4), .12, 6)));
       merged(g, br, bark);
       const blobs = [[0, h, 0, 2.6], [1.8, h * .82, 1.2, 1.9], [-1.7, h * .86, -.8, 2.0], [.6, h * .9, -1.8, 1.7], [-.6, h * 1.08, .9, 1.6]];
-      merged(g, blobs.map(([x, y, z, r]) => { const s = new THREE.IcosahedronGeometry(r, 1); s.scale(1, .62, 1); return at(s, x, y, z); }), leaf);
+      const lb = merged(g, blobs.map(([x, y, z, r]) => { const s = new THREE.IcosahedronGeometry(r, 1); s.scale(1, .62, 1); return at(s, x, y, z); }), leaf); shadeY(lb, h * .72, h * 1.2, .48, 1.15, 0, 0, 2.6);
+      const sub = []; const rr = (n => () => (n = (n * 16807) % 2147483647) / 2147483647)(Math.round(h * 13)); blobs.forEach(([x, y, z, r]) => { for (let i = 0; i < 4; i++) { const a = rr() * 6.28, e = rr() * 1.2; const s = new THREE.IcosahedronGeometry(r * (.32 + rr() * .18), 0); s.scale(1, .7, 1); sub.push(at(s, x + Math.cos(a) * r * .9, y + (e - .4) * r * .45, z + Math.sin(a) * r * .9)); } });
+      const sb = merged(g, sub, std(o.leaf2 || o.leaf || '#3a6a30', .9, 0, { flatShading: true })); shadeY(sb, h * .7, h * 1.2, .55, 1.2);
       // hanging vines
       merged(g, [-1.4, .4, 1.6].map((x, i) => rodGeo(V(x, h * .85, (i - 1) * .9), V(x * 1.05, h * .4, (i - 1) * .95), .025, 4)), std('#3b5a2a', .9), false);
-      return g;
+      g.userData.wind = h * 1.1; return g;
     }
     function fern(o = {}) {
       const g = new THREE.Group(), leaf = std(o.leaf || '#3d6b30', .9, 0, { side: THREE.DoubleSide });
       for (let i = 0; i < 7; i++) { const a = i / 7 * Math.PI * 2; const fr = new THREE.PlaneGeometry(1.3, .35, 6, 1); const p = fr.attributes.position;
         for (let j = 0; j < p.count; j++) { const x = p.getX(j) + .65, y = p.getY(j); p.setXYZ(j, x, .5 * x - x * x * .45, y * (1 - x / 1.5)); }
         fr.computeVertexNormals(); add(g, fr, leaf, 0, .05, 0, 0, a, 0); }
-      return g;
+      g.userData.wind = 1.0; return g;
     }
 
 
@@ -701,7 +707,7 @@
       const g = new THREE.Group(), stem = std('#d9b45a', .9), ear = std('#c9963a', .85, 0, { flatShading: true }); const r = (n => () => (n = (n * 16807) % 2147483647) / 2147483647)(7);
       const st = [], ea = []; for (let i = 0; i < 14; i++) { const a = r() * 6.28, d = r() * .22, h = .55 + r() * .22, lean = (r() - .5) * .2; const top = V(Math.cos(a) * d + lean, h, Math.sin(a) * d);
         st.push(rodGeo(V(Math.cos(a) * d * .5, 0, Math.sin(a) * d * .5), top, .008, 3)); const e = new THREE.CapsuleGeometry(.022, .1, 2, 5); e.translate(top.x, top.y + .05, top.z); ea.push(e); }
-      merged(g, st, stem, false); merged(g, ea, ear, false); return g;
+      merged(g, st, stem, false); merged(g, ea, ear, false); g.userData.wind = .7; return g;
     }
 
 

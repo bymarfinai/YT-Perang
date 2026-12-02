@@ -43,5 +43,13 @@
     "manhattan",
     "perjanjian",
     "kepulauan"
-  ]
+  ],
+  "engage": {
+    "badge": "OPA JENDERAL · #007",
+    "question": "Kalau kamu VOC, pilih Pulau Run atau Manhattan?",
+    "cta": "💬 tulis RUN / MANHATTAN",
+    "dur": 3.8,
+    "pin_comment": "Tukar pulau pala dengan Manhattan: untung atau rugi?",
+    "title": "Belanda Tukar Manhattan dengan Pulau Pala"
+  }
 }

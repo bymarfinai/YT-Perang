@@ -1,8 +1,9 @@
 // 012 — Operation Northwoods: a signed 1962 plan for fake attacks, rejected and declassified in 1997.
 //@@SET
+ENVOPT={indoor:[[-100,0,11],[100,0,9],[100,40,13]],particles:'leaves',birds:4,wind:.9};
 TOWN.forEach(o=>o.visible=false);
 // ---- HQ exterior (origin): lawn in front, five-sided HQ behind ----
-{const gnd=mesh(new THREE.PlaneGeometry(400,400).rotateX(-Math.PI/2),M(rep(TX.grass,60,60),'#5f7d4a'),false,true);scene.add(gnd);
+{makeGround({kind:'grass',amp:1.1,hill:16,pads:[[0,4,26],[0,-82,52],[-100,0,13],[100,0,11],[100,40,15],[0,118,30]],seaZ:134,seaD:4,tufts:1500,rocks:50,seed:12});
   const pv=mesh(new THREE.PlaneGeometry(40,4).rotateX(-Math.PI/2),M(rep(TX.concrete,12,1),'#b5b0a4'),false,true);pv.position.set(0,.04,3);scene.add(pv);
   scatter(PK.jungleTree(6,{leaf:'#4f7a3e',bark:'#5a4a3a'}),[[-12,0,-4,0,.9],[-20,0,2,1,.8],[14,0,-5,2,.9],[22,0,1,3,.85],[-8,0,-12,4,.7],[9,0,-13,5,.75]])}
 const hq=PK.pentagonBld({r:40,h:7});hq.position.set(0,0,-82);scene.add(hq);
@@ -97,6 +98,7 @@ const S=[[0,'h1'],[A('ke',1),'h2'],
   [A('sialnya'),'sial'],[A('dokumen',2),'real'],[A('dan',2),'archive'],[A('beberapa'),'months'],[A('ketuanya'),'fired'],[A('bayangkan'),'sick1'],[A('tapi',2),'sick2'],[A('tahun',3),'y97'],[A('dokumen',3),'public'],
   [A('karena'),'final1'],[A('paling'),'final2'],[A('ditulis'),'final3'],[END+5,'end']];
 const HOST_SHOTS=['reason','sial','sick1','sick2','final1','final2','final3'];
+const GLIDE={cuba:0.8,doc:0.8,op:0.8,flip:0.8,city:0.8,months:0.8,public:0.8,final2:0.8};
 CAP_HIDE.push([A('tahun',1),A('1962',1,true)],[A('northwoods'),A('northwoods',1,true)],[A('maret'),A('1962',2,true)],[A('tahun',3),A('1997',1,true)]);
 const DIPS=[[A('tahun',1),'#ffffff',.22],[A('maret'),'#ffffff',.2],[A('tahun',3),'#000000',.22]];
 const FLASHES=[];

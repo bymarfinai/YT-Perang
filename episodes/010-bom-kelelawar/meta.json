@@ -46,5 +46,13 @@
     "laut",
     "proyek",
     "x-ray"
-  ]
+  ],
+  "engage": {
+    "badge": "OPA JENDERAL · #010",
+    "question": "Ide militer paling absurd yang pernah kamu dengar?",
+    "cta": "💬 ceritakan di komentar",
+    "dur": 3.8,
+    "pin_comment": "Ide paling gila dari kalian bisa jadi episode berikutnya 👀",
+    "title": "Amerika Pernah Bikin Bom Kelelawar"
+  }
 }

@@ -1,8 +1,9 @@
 // 013 — MI9's escape maps hidden in board games sent to POW camps.
 //@@SET
+ENVOPT={indoor:[[-80,0,8],[80,0,8],[80,40,13],[-80,40,13]],particles:'leaves',birds:5,wind:1};
 TOWN.forEach(o=>o.visible=false);
 // ---- POW camp (origin): fence line, huts, towers ----
-{const gnd=mesh(new THREE.PlaneGeometry(400,400).rotateX(-Math.PI/2),M(rep(TX.grass,60,60),'#6b7d4a'),false,true);scene.add(gnd);
+{makeGround({kind:'meadow',amp:1.2,hill:16,pads:[[0,-8,38],[-80,0,10],[80,0,10],[80,40,14],[-80,40,14]],tufts:1700,rocks:60,seed:13});
   const yard=mesh(new THREE.PlaneGeometry(60,30).rotateX(-Math.PI/2),M(rep(TX.sand,16,8),'#a8956c'),false,true);yard.position.set(0,.03,-10);scene.add(yard);
   scatter(PK.jungleTree(8,{leaf:'#3f5a35',bark:'#4a3a2e'}),[...Array(18)].map((_,i)=>{const r=rng(i+2);return[(r()-.5)*120,0,-40-r()*30,r()*6,.8+r()*.5]}))}
 [-20,0,20].forEach(x=>{const f=PK.barbedFence(20);f.position.set(x,0,4);scene.add(f)});[-1,1].forEach(k=>{const f=PK.barbedFence(28);f.rotation.y=Math.PI/2;f.position.set(k*30,0,-10);scene.add(f)});
@@ -83,6 +84,7 @@ const S=[[0,'h1'],[A('di',1),'h2'],
   [A('maka'),'special'],[A('di',6),'inside'],[A('kompas'),'compass'],[A('gergaji'),'saw'],[A('dan',3),'money'],[A('paket',1),'charity'],[A('supaya'),'safe'],[A('penandanya'),'marker'],[A('titik'),'dot'],
   [A('untungnya'),'play'],[A('sialnya'),'sial'],[A('mainannya'),'tools'],[A('bayangkan'),'cake'],[A('isinya'),'key'],[A('rahasia',2),'secret'],[A('karena'),'final1'],[A('kartu'),'card'],[A('itu',2),'final2'],[END+5,'end']];
 const HOST_SHOTS=['noisy','tear','wet','marker','sial','cake','key','final1','card','final2'];
+const GLIDE={mi9:0.8,tear:0.8,wet:0.8,inside:0.8,saw:0.8,money:0.8,key:0.8,card:0.8};
 CAP_HIDE.push([A('mi9'),A('mi9',1,true)],[A('waddingtons'),A('waddingtons',1,true)],[A('lembaga'),A('palsu',1,true)],[A('kartu'),A('penjara',1,true)]);
 const DIPS=[[A('perang',1),'#ffffff',.22],[A('maka'),'#ffffff',.2]];
 const FLASHES=[];

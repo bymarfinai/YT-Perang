@@ -31,5 +31,13 @@
     "meredith",
     "lewis",
     "desember"
-  ]
+  ],
+  "engage": {
+    "badge": "OPA JENDERAL · #006",
+    "question": "Siapa pemenang sebenarnya: TENTARA atau EMU?",
+    "cta": "💬 ketik 🪖 atau 🐦",
+    "dur": 3.8,
+    "pin_comment": "Tim tentara atau tim emu? Pilih di bawah 👇",
+    "title": "Tentara Kalah Perang Melawan Burung"
+  }
 }

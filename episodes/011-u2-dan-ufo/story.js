@@ -1,8 +1,9 @@
 // 011 — U-2 & UFO: sunlit spy-plane wings at dusk made half the 1950s–60s UFO reports.
 //@@SET
+ENVOPT={indoor:[[-100,0,10],[-100,40,11]],particles:'leaves',birds:4,wind:.9};
 TOWN.forEach(o=>o.visible=false);
 // ---- 1950s town (origin): street, houses, lamps ----
-{const gnd=mesh(new THREE.PlaneGeometry(400,400).rotateX(-Math.PI/2),M(rep(TX.grass,60,60),'#5f7d4a'),false,true);scene.add(gnd);
+{makeGround({kind:'grass',amp:1.2,hill:16,pads:[[0,6,34],[120,0,58],[-100,0,12],[-100,40,13]],flatZ:[[0,6,-60,60]],tufts:1600,rocks:50,seed:11});
   const rd=mesh(new THREE.PlaneGeometry(120,6).rotateX(-Math.PI/2),M(rep(TX.road,30,2),'#55565a'),false,true);rd.position.set(0,.03,0);scene.add(rd);
   const sw=[];[-1,1].forEach(k=>sw.push(new THREE.BoxGeometry(120,.12,1.6).translate(0,.06,k*3.8)));scene.add(mesh(mergeGeos(sw),M(rep(TX.concrete,40,1),'#b5b0a4'),false,true))}
 const HOUSES=[];[[-14,'#e7d9b8','#3d6a4a'],[-4,'#cfe0e6','#8a3a2a'],[6,'#f0d2c0','#2b4a6a'],[16,'#e2e6c8','#5a4a44']].forEach(([x,c,s],i)=>{const h=PK.suburbHouse({color:c,shutter:s,door:i%2?'#2b4a6a':'#8a3a2a'});h.position.set(x,0,-10.2);scene.add(h);HOUSES.push(h)});
@@ -88,6 +89,7 @@ const S=[[0,'h1'],[A('ternyata',1),'h2'],
   [A('kristal'),'excuse'],[A('bayangkan'),'attic1'],[A('lampu'),'attic2'],[A('padahal'),'attic3'],[A('rahasia',2),'study'],[A('tahun',3),'y97'],[A('lebih',2),'pie'],[A('akhir'),'recap'],[A('ternyata',2),'reveal'],
   [A('karena'),'final1'],[A('adalah'),'final2'],[END+5,'end']];
 const HOST_SHOTS=['sial','excuse','attic1','attic2','attic3','final1','final2'];
+const GLIDE={surge:0.8,match:0.8,sched:0.8,hush:0.8,attic1:0.8,attic3:0.8,y97:0.8};
 CAP_HIDE.push([A('tahun',2),A('1955',1,true)],[A('delapan'),A('kilometer',1,true)],[A('sembilan'),A('kilometer',2,true)],[A('laporan',2),A('ufo',2,true)],[A('kristal'),A('alam',1,true)],[A('tahun',3),A('1997',1,true)],[A('lebih',2),A('separuh',2,true)]);
 const DIPS=[[A('tahun',2),'#ffffff',.22],[A('tahun',3),'#000000',.22],[A('bayangkan'),'#ffffff',.2]];
 const FLASHES=[[A('maka')+.4,.12,.4],[A('maka')+1.1,.12,.35]];

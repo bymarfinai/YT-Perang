@@ -39,5 +39,13 @@
     "juli",
     "amerika",
     "k-129"
-  ]
+  ],
+  "engage": {
+    "badge": "OPA JENDERAL · #005",
+    "question": "Menurutmu CIA dapat apa dari kapal selam itu?",
+    "cta": "💬 tebak di komentar",
+    "dur": 3.8,
+    "pin_comment": "CIA bilang 'tidak bisa mengonfirmasi maupun menyangkal'. Tebakanmu apa?",
+    "title": "CIA Curi Kapal Selam Soviet dari Dasar Laut"
+  }
 }

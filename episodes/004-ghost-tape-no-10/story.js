@@ -1,10 +1,10 @@
 // 004 — Ghost Tape No. 10 (Operation Wandering Soul). Night jungle, psyops tent, village shrine, museum.
 //@@SET
+ENVOPT={indoor:[[-60,40,14],[-60,0,9]],particles:'fireflies',birds:0,wind:.6,cloudN:10};
 TOWN.forEach(o=>o.visible=false);
 // ---- night jungle at the origin: floor, river, trees, ferns, mist ----
 const JG=new THREE.Group();scene.add(JG);
-{const fl=new THREE.PlaneGeometry(240,240,60,60).rotateX(-Math.PI/2);const p=fl.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i);p.setY(i,(Math.sin(x*.21)+Math.cos(z*.17))*.12+Math.max(0,(Math.hypot(x,z)-30)/30)*Math.sin(x*.05)*2)}fl.computeVertexNormals();
-  JG.add(mesh(fl,M(rep(TX.grass,50,50),'#5d7a46'),false,true));
+{makeGround({kind:'jungle',amp:1.3,hill:12,pads:[[0,2,17],[-60,0,14],[60,0,42],[-60,40,13]],flatZ:[[-16,6]],tufts:1900,rocks:70,seed:4});
   const riv=mesh(new THREE.PlaneGeometry(240,9).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({color:'#1f3a44',roughness:.15,metalness:.1}),false,true);riv.position.set(0,.06,-16);JG.add(riv);
   [-11.6,-20.4].forEach(z=>{const b=mesh(new THREE.BoxGeometry(240,.25,1.2),M(rep(TX.road,60,1),'#6b5a40'));b.position.set(0,.02,z);JG.add(b)})}
 {const trees=[],palms=[],ferns=[];const r=rng(404);
@@ -87,6 +87,7 @@ const S=[[0,'h1'],[A('pakai'),'h2'],[A('hantu'),'h3'],
   [A('bayangkan'),'film1'],[A('tapi',1),'film2'],[A('hasilnya'),'result'],[A('tapi',2),'museum'],
   [A('karena'),'final1'],[A('bukan'),'final2'],[A('tapi',3),'final3'],[END+5,'end']];
 const HOST_SHOTS=['h3','shrine','film1','film2','result','final1','final2','final3'];
+const GLIDE={tunnel:0.8,psy2:0.8,soul1:0.8,soul3:0.8,tape2:0.8,tape3:0.8,tape4:0.8,title:0.8,tree1:0.8,tree2:0.8,scared2:0.8,aware1:0.8,film1:0.8,final2:0.8};
 CAP_HIDE.push([A('tahun'),A('60-an',1,true)],[A('ghost'),A('sepuluh',1,true)]);
 const DIPS=[[A('lalu'),'#000000',.25],[A('dalam'),'#ffd9a8',.3],[A('maka'),'#000000',.25],[A('tapi',2),'#ffffff',.3]];
 const FLASHES=[];
@@ -122,8 +123,8 @@ function rig(t){
     case 'heli1': r.pos=P3([h.x-12,5,h.z+12],[h.x-10,5.4,h.z+11],sp);r.look=V(h.x,h.y,h.z);r.fov=44;break;
     case 'heli2': r.pos=V(h.x+5.5,h.y-1.3,h.z+3.2);r.look=V(h.x+.2,h.y-.4,h.z+1);r.fov=40;r.roll=6;break;
     case 'boat': r.pos=P3([-4,2.4,-10.5],[-5,2.2,-10.8],sp);r.look=V(-10,2.6,-16);r.fov=42;break;
-    case 'tree1': r.pos=P3([.8,1.0,1.4],[.5,1.0,1.0],sp);r.look=V(-3,1.8,-2.2);r.fov=40;r.dof=.4;r.focus=V(-3.2,2,-2.2);break;
-    case 'tree2': r.pos=P3([-.2,2.2,.4],[-.4,2.2,0],sp);r.look=V(-3.3,2.0,-2.3);r.fov=38;r.dof=.6;r.focus=V(-3.2,2.3,-2.2);r.creep=.004;break;
+    case 'tree1': r.pos=P3([.8,1.0,1.4],[.5,1.0,1.0],sp);r.look=V(-3,1.8,-2.2);r.fov=40;r.dof=.4;r.focus=V(-3.2,2,-2.2);r.fill=1.8;break;
+    case 'tree2': r.pos=P3([-.2,2.2,.4],[-.4,2.2,0],sp);r.look=V(-3.3,2.0,-2.3);r.fov=38;r.dof=.6;r.focus=V(-3.2,2.3,-2.2);r.creep=.004;r.fill=2;break;
     case 'scared1': r.pos=P3([6,1.5,-1.5],[5.6,1.5,-1.9],sp);r.look=V(2,1.3,-5);r.fov=42;break;
     case 'scared2': r.pos=P3([3.2,1.4,-2.2],[3.0,1.4,-2.6],sp);r.look=V(1.2,1.5,-5);r.fov=36;r.dof=.5;r.focus=V(1.2,1.4,-5);r.roll=-5;break;
     case 'aware1': r.pos=P3([.4,1.5,-1.6],[.2,1.5,-2.0],sp);r.look=V(-1.2,1.5,-4.8);r.fov=40;break;
