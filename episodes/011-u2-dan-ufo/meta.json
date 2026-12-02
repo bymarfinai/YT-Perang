@@ -1,0 +1,37 @@
+{
+  "no": 11,
+  "slug": "011-u2-dan-ufo",
+  "title": "U-2: Pesawat Mata-Mata yang Dikira UFO",
+  "status": "script",
+  "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
+  "duration": null,
+  "sources": [
+    "https://www.cia.gov/resources/csi/static/cia-role-study-UFOs.pdf",
+    "https://sgp.fas.org/library/ciaufo.html",
+    "https://irp.fas.org/news/1997/cia_-_ufo.htm"
+  ],
+  "caption": "UFO 50-an? Banyak yang ternyata pesawat mata-mata. #OpaJenderal",
+  "hashtags": [
+    "#ufo",
+    "#u2",
+    "#perangdingin",
+    "#cia",
+    "#shorts"
+  ],
+  "vo_pending": true,
+  "note": "VO belum ada (kredit ElevenLabs habis). voice.mp3 = placeholder hening, words.json = timing ESTIMASI dari narasi.txt. Saat VO siap: generate tts.txt dengan Tigor, 1 take -> ganti voice.mp3 + words.json (Scribe) -> npm run qa:shots NNN -> status ready.",
+  "fix": {
+    "yu": "U-",
+    "tu.": "2.",
+    "tu": "2",
+    "tu,": "2,"
+  },
+  "proper": [
+    "ufo",
+    "amerika",
+    "u-2",
+    "angkatan",
+    "udara",
+    "cia"
+  ]
+}

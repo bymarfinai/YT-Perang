@@ -46,6 +46,22 @@
       coat: ['#7f877a', '#5d6458'], coatLen: 590, hat: 'fieldcap', hatC: ['#727a6c', '#525849'],
       glasses: false, scarf: null, strap: '#3a2f26', belt: '#2b2622', boots: ['#2c2622', '#141110'], pockets: true, binoculars: true,
     },
+    nva: {     // generic jungle infantry of the period: pith helmet, green tunic (no insignia)
+      coat: ['#6b7650', '#4f5838'], coatLen: 560, hat: 'pith', hatC: ['#8a8a5e', '#64653f'],
+      glasses: false, scarf: null, strap: '#4a3a26', belt: '#3a2e20', boots: ['#3a3428', '#1e1a14'], pockets: true,
+    },
+    pilot: {   // generic helicopter/aircraft pilot: flight helmet with visor, flight suit
+      coat: ['#6d7458', '#50563f'], coatLen: 600, hat: 'flighthelmet', hatC: ['#5e6346', '#41452f'],
+      glasses: false, scarf: null, strap: null, belt: '#2f2a24', boots: ['#2e2a27', '#151312'], pockets: true,
+    },
+    suit: {    // civilian official / businessman: dark suit, white shirt, tie, fedora (generic)
+      coat: ['#3b3f4a', '#272a32'], coatLen: 600, hat: 'fedora', hatC: ['#4a4038', '#2f2924'], tie: '#9a2a2a',
+      glasses: false, scarf: null, strap: null, belt: null, boots: ['#1e1b1b', '#0e0c0c'], pockets: false, buttons: '#1b1519',
+    },
+    reporter: { // press: rolled sleeves, vest, flat cap
+      coat: ['#b7a98a', '#8f8266'], coatLen: 540, hat: 'flatcap', hatC: ['#6e655a', '#4e4740'], tie: '#3a4a6a',
+      glasses: '#3a3436', scarf: null, strap: '#3a2a1e', belt: '#3a2a1e', boots: ['#3a2c26', '#1e1715'], pockets: true,
+    },
     tourist: { // 1940s holidaymaker: straw sun hat, striped shirt
       coat: ['#e9e4d6', '#c9c2b0'], coatLen: 520, hat: 'sunhat', hatC: ['#e6cf8a', '#c4ab62'], stripes: '#3d6fb0',
       glasses: false, scarf: null, strap: null, belt: '#6b4a2e', boots: ['#8a6a4a', '#3a2a1e'], pockets: false,
@@ -198,7 +214,22 @@
       celFill(g, p, c1, c2, [cx - .65 * w, top - 30, cx + .65 * w, top + 34]); p(); outline(g, 6);
       g.beginPath(); g.moveTo(cx - .44 * w, top + 30); g.quadraticCurveTo(cx + .1 * w, top + 52, cx + .7 * w, top + 30); g.lineTo(cx + .6 * w, top + 26); g.lineTo(cx - .4 * w, top + 26); g.closePath(); g.fillStyle = c2; g.fill(); outline(g, 5);
     }
-    else if (L.hat === 'sunhat') {
+    else if (L.hat === 'fedora') {
+      g.beginPath(); g.ellipse(cx + 2, top + 24, .9 * w, 18, -.04, 0, 7); g.fillStyle = c2; g.fill(); outline(g, 6);
+      const p = () => { g.beginPath(); g.moveTo(cx - .5 * w, top + 24); g.quadraticCurveTo(cx - .54 * w, top - 34, cx - .1 * w, top - 30); g.quadraticCurveTo(cx, top - 14, cx + .1 * w, top - 30); g.quadraticCurveTo(cx + .54 * w, top - 34, cx + .5 * w, top + 24); g.closePath(); };
+      celFill(g, p, c1, c2, [cx - .55 * w, top - 36, cx + .55 * w, top + 26]); p(); outline(g, 6);
+      g.beginPath(); g.rect(cx - .5 * w, top + 6, w, 14); g.fillStyle = '#1b1519'; g.fill();
+    } else if (L.hat === 'pith') {
+      g.beginPath(); g.ellipse(cx + 2, top + 30, .92 * w, 20, 0, 0, 7); g.fillStyle = c2; g.fill(); outline(g, 6);
+      const p = () => { g.beginPath(); g.moveTo(cx - .62 * w, top + 30); g.quadraticCurveTo(cx - .64 * w, top - 40, cx + 2, top - 42); g.quadraticCurveTo(cx + .66 * w, top - 40, cx + .64 * w, top + 30); g.closePath(); };
+      celFill(g, p, c1, c2, [cx - .66 * w, top - 44, cx + .66 * w, top + 32]); p(); outline(g, 6);
+      g.beginPath(); g.arc(cx + 2, top - 40, 9, 0, 7); g.fillStyle = c2; g.fill(); outline(g, 3);
+      g.lineWidth = 3; g.strokeStyle = 'rgba(27,21,25,.35)'; g.beginPath(); g.moveTo(cx - .58 * w, top + 8); g.quadraticCurveTo(cx, top + 18, cx + .6 * w, top + 8); g.stroke();
+    } else if (L.hat === 'flighthelmet') {
+      const p = () => { g.beginPath(); g.moveTo(cx - .64 * w, top + .5 * h); g.quadraticCurveTo(cx - .7 * w, top - 30, cx + 2, top - 30); g.quadraticCurveTo(cx + .72 * w, top - 30, cx + .64 * w, top + .5 * h); g.lineTo(cx + .5 * w, top + .5 * h); g.quadraticCurveTo(cx, top + .12 * h, cx - .5 * w, top + .5 * h); g.closePath(); };
+      celFill(g, p, c1, c2, [cx - .7 * w, top - 32, cx + .7 * w, top + .5 * h]); p(); outline(g, 7);
+      g.beginPath(); g.moveTo(cx - .5 * w, top + 4); g.quadraticCurveTo(cx, top - 14, cx + .52 * w, top + 4); g.lineTo(cx + .5 * w, top + 26); g.quadraticCurveTo(cx, top + 10, cx - .48 * w, top + 26); g.closePath(); g.fillStyle = '#3c3f46'; g.fill(); outline(g, 5);
+    } else if (L.hat === 'sunhat') {
       g.beginPath(); g.ellipse(cx, top + 22, .95 * w, 22, 0, 0, 7); g.fillStyle = c1; g.fill(); outline(g, 6);
       const p = () => { g.beginPath(); g.moveTo(cx - .5 * w, top + 22); g.quadraticCurveTo(cx - .52 * w, top - 30, cx, top - 32); g.quadraticCurveTo(cx + .52 * w, top - 30, cx + .5 * w, top + 22); g.closePath(); };
       celFill(g, p, c1, c2, [cx - .55 * w, top - 34, cx + .55 * w, top + 24]); p(); outline(g, 6);
@@ -299,6 +330,7 @@
     g.lineWidth = 4; g.strokeStyle = 'rgba(27,21,25,.6)'; g.beginPath(); g.moveTo(cx + 4, shY + 8); g.lineTo(cx + 6, hem - 4); g.stroke();
     if (L.buttons) { g.fillStyle = L.buttons; for (let i = 0; i < 5; i++) { const y = shY + 30 + i * ((hem - shY - 60) / 4); [-14, 22].forEach(o => { g.beginPath(); g.arc(cx + o, y, 5, 0, 7); g.fill(); g.lineWidth = 2.5; g.strokeStyle = INK; g.stroke(); }); } }
     if (L.pockets) [-1, 1].forEach(k => { const px = cx + k * 40 - 22, py = shY + 52; g.beginPath(); g.rect(px, py, 44, 40); g.lineWidth = 4; g.strokeStyle = 'rgba(27,21,25,.55)'; g.stroke(); g.beginPath(); g.moveTo(px - 2, py); g.lineTo(px + 46, py); g.lineTo(px + 40, py + 12); g.lineTo(px + 4, py + 12); g.closePath(); g.fillStyle = k < 0 ? L.coat[0] : L.coat[1]; g.fill(); g.stroke(); });
+    if (L.tie) { g.beginPath(); g.moveTo(cx - 6, shY + 8); g.lineTo(cx + 14, shY + 8); g.lineTo(cx + 18, shY + 120); g.lineTo(cx + 4, shY + 140); g.lineTo(cx - 10, shY + 120); g.closePath(); g.fillStyle = L.tie; g.fill(); outline(g, 4); }
     if (L.stripes) { g.save(); coat(); g.clip(); g.fillStyle = L.stripes; for (let y = shY + 6; y < hem; y += 26) g.fillRect(cx - 120, y, 240, 10); g.restore(); coat(); outline(g, 7); }
     if (L.paint) [['#d94a3a', -30, 90], ['#3a7fd2', 40, 140], ['#f2c230', -10, 200], ['#3aa05a', 50, 60]].forEach(([c, ox, oy]) => { g.beginPath(); g.ellipse(cx + ox, shY + oy, 9, 6, ox, 0, 7); g.fillStyle = c; g.fill(); });
     if (L.belt) { const by = shY + 158; g.beginPath(); g.rect(cx - 84, by, 170, 18); g.fillStyle = L.belt; g.fill(); outline(g, 5); g.beginPath(); g.rect(cx - 10, by - 2, 22, 22); g.fillStyle = '#c9a44f'; g.fill(); outline(g, 4); }

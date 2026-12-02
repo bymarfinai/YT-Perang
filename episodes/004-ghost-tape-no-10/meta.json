@@ -1,0 +1,36 @@
+{
+  "no": 4,
+  "slug": "004-ghost-tape-no-10",
+  "title": "Ghost Tape No. 10: Tentara yang Menyerang Pakai Suara Hantu",
+  "status": "built",
+  "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
+  "duration": null,
+  "sources": [
+    "https://en.wikipedia.org/wiki/Operation_Wandering_Soul",
+    "https://www.twz.com/42927/ghosts-stories-were-used-by-the-u-s-in-vietnam-to-spook-the-enemy",
+    "https://psywarrior.com/wanderingsoul.html",
+    "https://foreignpolicy.com/2023/09/16/vietnam-war-psyops-ghosts/"
+  ],
+  "caption": "Perang psikologis paling seram: kaset hantu di hutan Vietnam. #OpaJenderal",
+  "hashtags": [
+    "#sejarah",
+    "#perangvietnam",
+    "#psyops",
+    "#horor",
+    "#shorts"
+  ],
+  "vo_pending": true,
+  "note": "VO belum ada (kredit ElevenLabs habis). voice.mp3 = placeholder hening, words.json = timing ESTIMASI dari narasi.txt. Saat VO siap: generate tts.txt dengan Tigor, 1 take -> ganti voice.mp3 + words.json (Scribe) -> npm run qa:shots NNN -> status ready.",
+  "fix": {
+    "goust": "Ghost",
+    "teip": "Tape"
+  },
+  "proper": [
+    "vietnam",
+    "amerika",
+    "ghost",
+    "tape",
+    "nomor",
+    "sepuluh"
+  ]
+}

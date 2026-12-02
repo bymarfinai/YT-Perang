@@ -1,0 +1,42 @@
+{
+  "no": 8,
+  "slug": "008-kryptos",
+  "title": "Kryptos: Kode CIA yang Jawabannya Ketemu di Arsip",
+  "status": "script",
+  "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
+  "duration": null,
+  "sources": [
+    "https://www.scientificamerican.com/article/a-solution-to-the-cias-kryptos-code-is-found-after-35-years/",
+    "https://content.rrauction.com/kryptos-k4-discovered-not-solved-heres-what-actually-happened/",
+    "https://www.rrauction.com/jim-sanborn-kryptos-k4-solution-auction/",
+    "https://en.wikipedia.org/wiki/Kryptos"
+  ],
+  "caption": "35 tahun tak terpecahkan. Jawabannya terselip di arsip museum. #OpaJenderal",
+  "hashtags": [
+    "#misteri",
+    "#cia",
+    "#kryptos",
+    "#sandi",
+    "#shorts"
+  ],
+  "vo_pending": true,
+  "note": "VO belum ada (kredit ElevenLabs habis). voice.mp3 = placeholder hening, words.json = timing ESTIMASI dari narasi.txt. Saat VO siap: generate tts.txt dengan Tigor, 1 take -> ganti voice.mp3 + words.json (Scribe) -> npm run qa:shots NNN -> status ready.",
+  "fix": {
+    "senborn": "Sanborn",
+    "senborn,": "Sanborn,",
+    "kriptos.": "Kryptos.",
+    "kriptos": "Kryptos",
+    "smitsonian.": "Smithsonian.",
+    "smitsonian": "Smithsonian"
+  },
+  "proper": [
+    "jim",
+    "sanborn",
+    "cia",
+    "kryptos",
+    "k4",
+    "k5",
+    "smithsonian",
+    "s"
+  ]
+}

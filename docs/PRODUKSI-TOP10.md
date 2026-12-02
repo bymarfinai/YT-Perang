@@ -1,0 +1,23 @@
+# Produksi Top 10 (dari IDE-EPISODE.md) — catatan kerja
+
+Permintaan user (2 Des 2026): bikin animasi 10 ide peringkat teratas. Kredit ElevenLabs habis → semua "VO menyusul"
+(narasi + animasi + timing estimasi, voice.mp3 hening, meta vo_pending:true, status built).
+
+Arsitektur baru: episode = `episodes/NNN-*/story.js` (bagian //@@SET //@@STORY //@@SFX //@@UPDATE) yang digabung
+otomatis dengan `engine/story-template.html` oleh `buildEpisode` (lib.mjs → composeStory). Template menyediakan:
+TOWN (array objek kota, sembunyikan untuk set lain), PRESET_B / r.pb ('golden','night','dusk','desert','sea','storm'),
+MUSIC_MODE ('march','eerie','spy','comic'), SFX tambahan (gun, wail, beep, splash, jet, click, type, static, squawk, creak),
+helper addTo/twins/shadowAt/cardPaper/backOut/pop3D/popCard, fitFrame, CAP_HIDE, DIPS, FLASHES, PK (props.js), Y (teks 3D).
+
+| No | Slug | Ide | Mood musik | Status |
+|---|---|---|---|---|
+| 004 | ghost-tape-no-10 | Operation Wandering Soul | eerie | built (VO menyusul) |
+| 005 | project-azorian | Glomar Explorer & K-129 | spy | built (VO menyusul) |
+| 006 | emu-war | Emu War 1932 | comic | |
+| 007 | pulau-run-manhattan | Run ditukar Manhattan | march | |
+| 008 | kryptos | Patung sandi CIA | spy | |
+| 009 | f-117-nighthawk | Pesawat siluman kotak-kotak | march | |
+| 010 | bom-kelelawar | Project X-Ray | comic | |
+| 011 | u2-dan-ufo | U-2 dikira UFO | eerie | |
+| 012 | operation-northwoods | Rencana false flag 1962 | spy | |
+| 013 | peta-kabur-monopoly | MI9 & Monopoly | march | |

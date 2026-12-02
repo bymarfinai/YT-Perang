@@ -42,12 +42,22 @@ export function loadWords(file) {
     .map(x => Array.isArray(x) ? x : [x.text, +x.start.toFixed(3), +x.end.toFixed(3)]);
 }
 
+/** story.js (sections //@@SET //@@STORY //@@SFX //@@UPDATE) + engine/story-template.html → full episode HTML */
+export function composeStory(src) {
+  const parts = {}; let cur = null;
+  for (const line of src.split('\n')) { const m = line.match(/^\/\/@@(SET|STORY|SFX|UPDATE)\b/); if (m) { cur = m[1]; parts[cur] = []; continue; } if (cur) parts[cur].push(line); }
+  let html = fs.readFileSync(path.join(ROOT, 'engine', 'story-template.html'), 'utf8');
+  for (const k of ['SET', 'STORY', 'SFX', 'UPDATE']) { if (!parts[k]) throw new Error('story.js: bagian //@@' + k + ' belum ada'); html = html.replace('/*@' + k + '@*/', () => parts[k].join('\n')); }
+  return html;
+}
+
 /** Inlines words + narration + three.js into one offline HTML file: dist/<slug>.html */
 export function buildEpisode(slug) {
   const dir = path.join(EP_DIR, slug);
-  const need = ['episode.html', 'words.json', 'voice.mp3'];
+  const story = path.join(dir, 'story.js');
+  const need = [fs.existsSync(story) ? 'story.js' : 'episode.html', 'words.json', 'voice.mp3'];
   for (const f of need) if (!fs.existsSync(path.join(dir, f))) throw new Error(`${slug}: file ${f} belum ada`);
-  let html = fs.readFileSync(path.join(dir, 'episode.html'), 'utf8');
+  let html = fs.existsSync(story) ? composeStory(fs.readFileSync(story, 'utf8')) : fs.readFileSync(path.join(dir, 'episode.html'), 'utf8');
   const words = JSON.stringify(loadWords(path.join(dir, 'words.json')));
   const voice = 'data:audio/mpeg;base64,' + fs.readFileSync(path.join(dir, 'voice.mp3')).toString('base64');
   const three = fs.readFileSync(path.join(ROOT, 'engine', 'three.iife.min.js'), 'utf8');

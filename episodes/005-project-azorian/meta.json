@@ -1,0 +1,43 @@
+{
+  "no": 5,
+  "slug": "005-project-azorian",
+  "title": "Project Azorian: Kapal Tambang Palsu Pencuri Kapal Selam",
+  "status": "built",
+  "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
+  "duration": null,
+  "sources": [
+    "https://en.wikipedia.org/wiki/Project_Azorian",
+    "https://www.cia.gov/stories/story/the-exposing-of-project-azorian",
+    "https://www.usni.org/magazines/proceedings/2010/december/wake-sunken-soviet-submarine"
+  ],
+  "caption": "Kapal tambang palsu, capit raksasa, dan kapal selam Soviet. #OpaJenderal",
+  "hashtags": [
+    "#sejarah",
+    "#perangdingin",
+    "#cia",
+    "#kapalselam",
+    "#shorts"
+  ],
+  "vo_pending": true,
+  "note": "VO belum ada (kredit ElevenLabs habis). voice.mp3 = placeholder hening, words.json = timing ESTIMASI dari narasi.txt. Saat VO siap: generate tts.txt dengan Tigor, 1 take -> ganti voice.mp3 + words.json (Scribe) -> npm run qa:shots NNN -> status ready.",
+  "fix": {
+    "hawerd": "Howard",
+    "hyuz": "Hughes",
+    "eksplorer": "Explorer",
+    "klementain": "Clementine"
+  },
+  "proper": [
+    "cia",
+    "soviet",
+    "samudra",
+    "pasifik",
+    "howard",
+    "hughes",
+    "glomar",
+    "explorer",
+    "clementine",
+    "juli",
+    "amerika",
+    "k-129"
+  ]
+}

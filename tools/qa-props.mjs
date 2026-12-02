@@ -26,8 +26,8 @@ function grime(geo,y0=.35,y1=1.35,mud='#6e5d47'){const p=geo.attributes.position
 function prof(pts,depth,bev=.04){const sh=new THREE.Shape();sh.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)sh.lineTo(pts[i][0],pts[i][1]);sh.closePath();const g=new THREE.ExtrudeGeometry(sh,{depth:depth-2*bev,bevelEnabled:true,bevelThickness:bev,bevelSize:bev,bevelSegments:2});g.translate(0,0,-(depth-2*bev)/2);return g}
 const P=YTProps(THREE,{mesh,M,TX,rep,oliveTex:TX.olive,grime,prof,mergeGeos,L_FX:3});
 const list={plane:()=>P.plane({body:'#8b938c'}),dozer:()=>P.dozer(),compressor:()=>P.compressor(),fieldGun:()=>P.fieldGun(),wheel:()=>P.wheel(.5,.3),
-  landingCraft:()=>P.landingCraft(),winch:()=>P.winch(),beachHut:()=>P.beachHut(),umbrella:()=>P.umbrella(),deckChair:()=>P.deckChair()};
-window.names=Object.keys(list).filter(n=>n.toLowerCase().includes(${JSON.stringify(only.toLowerCase())}));
+  landingCraft:()=>P.landingCraft(),winch:()=>P.winch(),beachHut:()=>P.beachHut(),umbrella:()=>P.umbrella(),deckChair:()=>P.deckChair(),helicopter:()=>P.helicopter(),patrolBoat:()=>P.patrolBoat(),loudspeaker:()=>P.loudspeaker(4),reelRecorder:()=>P.reelRecorder(),palm:()=>P.palm(),jungleTree:()=>P.jungleTree(),fern:()=>P.fern(),drillShip:()=>P.drillShip(),trawler:()=>P.trawler(),submarine:()=>P.submarine(),claw:()=>P.claw(),stiltHouse:()=>P.stiltHouse(),tent:()=>P.tent()};
+window.names=Object.keys(list).filter(n=>${JSON.stringify(only.toLowerCase())}.split(",").some(q=>n.toLowerCase().includes(q)));
 const scene=new THREE.Scene();scene.background=new THREE.Color('#cfe0ee');
 scene.add(new THREE.HemisphereLight('#ffffff','#7a8aa8',1.4));const sun=new THREE.DirectionalLight('#fff4e0',2.2);sun.position.set(6,10,7);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-8,right:8,top:8,bottom:-8});scene.add(sun);
 const ground=mesh(new THREE.PlaneGeometry(60,60).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({color:'#d8cfb8'}));scene.add(ground);

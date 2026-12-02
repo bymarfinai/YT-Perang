@@ -1,0 +1,47 @@
+{
+  "no": 7,
+  "slug": "007-pulau-run-manhattan",
+  "title": "Pulau Run: Ditukar dengan Manhattan",
+  "status": "script",
+  "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
+  "duration": null,
+  "sources": [
+    "https://en.wikipedia.org/wiki/Run_(island)",
+    "https://upfront.scholastic.com/issues/2024-25/120924/a-tale-of-two-islands.html",
+    "https://www.historic-uk.com/HistoryUK/HistoryofEngland/Founding-New-York/"
+  ],
+  "caption": "Pala pernah lebih mahal dari emas. Sampai New York ditukar. #OpaJenderal",
+  "hashtags": [
+    "#sejarahindonesia",
+    "#banda",
+    "#pala",
+    "#perangdagang",
+    "#shorts"
+  ],
+  "vo_pending": true,
+  "note": "VO belum ada (kredit ElevenLabs habis). voice.mp3 = placeholder hening, words.json = timing ESTIMASI dari narasi.txt. Saat VO siap: generate tts.txt dengan Tigor, 1 take -> ganti voice.mp3 + words.json (Scribe) -> npm run qa:shots NNN -> status ready.",
+  "fix": {
+    "nyu": "New",
+    "niu": "Nieuw",
+    "menhetten": "Manhattan",
+    "menhetten.": "Manhattan.",
+    "menhetten,": "Manhattan,"
+  },
+  "proper": [
+    "belanda",
+    "new",
+    "york",
+    "maluku",
+    "banda",
+    "voc",
+    "inggris",
+    "pulau",
+    "run",
+    "nieuw",
+    "amsterdam",
+    "breda",
+    "manhattan",
+    "perjanjian",
+    "kepulauan"
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "no": 10,
+  "slug": "010-bom-kelelawar",
+  "title": "Bom Kelelawar: Pangkalan Sendiri yang Terbakar",
+  "status": "script",
+  "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
+  "duration": null,
+  "sources": [
+    "https://en.wikipedia.org/wiki/Bat_bomb",
+    "https://www.army.mil/article/6993/bats_over_tokyo",
+    "https://taskandpurpose.com/history/bat-bombs-burned-base/"
+  ],
+  "caption": "Bom kelelawar: ide gila yang (hampir) berhasil. #OpaJenderal",
+  "hashtags": [
+    "#sejarah",
+    "#perangduniakedua",
+    "#batbomb",
+    "#faktaunik",
+    "#shorts"
+  ],
+  "vo_pending": true,
+  "note": "VO belum ada (kredit ElevenLabs habis). voice.mp3 = placeholder hening, words.json = timing ESTIMASI dari narasi.txt. Saat VO siap: generate tts.txt dengan Tigor, 1 take -> ganti voice.mp3 + words.json (Scribe) -> npm run qa:shots NNN -> status ready.",
+  "fix": {
+    "laitel": "Lytle",
+    "edems": "Adams",
+    "karlsbed,": "Carlsbad,",
+    "karlsbed": "Carlsbad",
+    "nyu": "New",
+    "meksiko.": "Mexico.",
+    "meksiko": "Mexico",
+    "eks": "X-",
+    "rei,": "Ray,"
+  },
+  "proper": [
+    "amerika",
+    "lytle",
+    "adams",
+    "gedung",
+    "putih",
+    "jepang",
+    "mei",
+    "carlsbad",
+    "new",
+    "mexico",
+    "angkatan",
+    "laut",
+    "proyek",
+    "x-ray"
+  ]
+}

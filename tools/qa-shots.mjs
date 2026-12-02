@@ -20,8 +20,9 @@ for (const channel of ['chrome', 'msedge', undefined]) { try { browser = await c
 const page = await browser.newPage({ viewport: { width: 540, height: 960 } });
 const errors = [];
 page.on('pageerror', e => errors.push(String(e)));
+page.on('console', m => { if ((m.type() === 'error' || m.type() === 'warning') && !/GL Driver|GPU stall/.test(m.text())) errors.push(m.text()); });
 await page.goto(pathToFileURL(html).href + '?render=1');
-await page.waitForFunction('window.__ready === true', null, { timeout: 120000 });
+try { await page.waitForFunction('window.__ready === true', null, { timeout: 120000 }); } catch (e) { console.error('Halaman tidak siap:', errors.join(' | ')); process.exit(1); }
 const END = await page.evaluate('window.__END');
 const shots = await page.evaluate('window.__SHOTS');
 const rows = [];
