@@ -146,3 +146,12 @@ Kerumunan: satu kartu sumber + `twins(card, n)` (tekstur dibagi, hemat memori).
 Kalau kredit ElevenLabs habis: `tts.txt` → `tools/estimate-words.mjs` → `words.json` estimasi, `voice.mp3` hening,
 `meta.json` `"vo_pending": true`. Bangun + QA seperti biasa. Saat VO datang (Tigor, 1 take): ganti `voice.mp3` + `words.json`
 (Scribe), hapus `vo_pending`, `npm run qa:shots NNN`, status `ready`. Shot ikut timing baru otomatis (anchor `A('kata', n)`).
+
+## 10. Teks 3D & caption
+- Caption tidak boleh dobel dengan teks 3D: `CAP_HIDE.push([A('kata1',n), A('kataAkhir',n,true)])` untuk setiap angka/judul 3D.
+- Teks 3D selalu lewat `numFx` → `fitFrame(obj)` (tetap di dalam frame dan di atas pita caption), lalu animasi pop. Sebelum kata pemicu, teks disembunyikan.
+
+## 11. Prop kit `engine/props.js`
+Aset detail siap pakai: `PK.plane`, `PK.dozer`, `PK.wheel`, `PK.compressor`, `PK.fieldGun`, `PK.landingCraft`, `PK.winch`,
+`PK.beachHut`, `PK.umbrella`, `PK.deckChair` (+ helper `PK.rodGeo`, `PK.stripeTex`). Aset baru yang mungkin dipakai lagi ditambahkan ke sini,
+lalu dicek dengan `npm run qa:props [nama]`.
