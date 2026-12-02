@@ -52,7 +52,8 @@ export function buildEpisode(slug) {
   const voice = 'data:audio/mpeg;base64,' + fs.readFileSync(path.join(dir, 'voice.mp3')).toString('base64');
   const three = fs.readFileSync(path.join(ROOT, 'engine', 'three.iife.min.js'), 'utf8');
   // function replacers: the inserted code may contain "$&"-style sequences
-  html = html.replace('__WORDS__', () => words).replace('__VOICE__', () => voice).replace('__THREE__', () => three);
+  const chars = fs.readFileSync(path.join(ROOT, 'engine', 'chars.js'), 'utf8');
+  html = html.replace('__WORDS__', () => words).replace('__VOICE__', () => voice).replace('__THREE__', () => three).replace('__CHARS__', () => chars);
   fs.mkdirSync(DIST_DIR, { recursive: true });
   const out = path.join(DIST_DIR, slug + '.html');
   fs.writeFileSync(out, html);

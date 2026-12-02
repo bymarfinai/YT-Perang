@@ -5,6 +5,25 @@ Contoh jadi: **Czech Hedgehog** (67 detik, narasi Bahasa Indonesia). Mesinnya ad
 
 ---
 
+## 0. Aturan pacing (WAJIB, berlaku untuk semua episode)
+- **Hook 0–5 detik harus "meledak".** Tidak boleh dibuka dengan shot diam atau pemandangan. Buka dengan 2–3 beat cepat (±1,5–2 detik per beat):
+  1. Aksi paling dramatis, biasanya *flash-forward* ke klimaks cerita (`simTime()` memetakan waktu hook ke momen klimaks), lengkap dengan gerak cepat ke arah kamera, benturan, flip-shake, dan SFX.
+  2. Akibatnya, misalnya terangkat, meledak, atau jatuh, plus reaksi karakter.
+  3. Opa Jenderal *pop-in* dengan ekspresi atau gestur yang memancing rasa penasaran. Setelah itu **kilatan putih**, lalu cerita dimulai dari awal.
+- **Tidak ada shot lebih dari ±3,2 detik** (target 1,5–2,5 detik). Setiap kalimat atau frasa narasi = sudut kamera baru. Shot panjang dipecah jadi sub-shot (`major1/2/3`, `beams1/2/3`, dst.) dengan variasi wide, close-up, low-angle, high-angle, dan punch-in.
+- Variasikan tipe shot berurutan, jangan dua shot dengan framing yang sama berturut-turut. Pakai punch-in (creep cepat + shake kecil) pada kata penekanan.
+- Setiap kemunculan card/efek (angka tahun, dokumen, reticle, kartu analogi) diberi animasi *pop* dan SFX.
+
+## 0b. Host: Opa Jenderal
+- Pensiunan jenderal bintang 3 **fiktif**, narator semua episode. Jangan dikaitkan dengan tokoh nyata, dan jangan pakai panggilan "Bang Ali" atau "Opung".
+- Palet khas **navy · merah tua · emas**, supaya tidak pernah tertukar dengan prajurit (zaitun/khaki/abu-abu):
+  - Kepala: baret merah tua + lencana + 3 bintang, kacamata bulat bingkai emas, alis dan kumis handlebar putih.
+  - Badan: mantel navy berkancing emas, epolet dan tali kur emas, pita jasa, syal sutra putih berujung merah, teropong.
+  - Properti: tongkat komando.
+- Muncul ±20–30% durasi: di **akhir hook, momen penjelasan (analogi), momen ironi/serius, dan penutup** (menunjuk lalu wink). Mulutnya lip-sync dengan narasi.
+- Untuk topik kelam (korban sipil, tragedi), Opa tampil serius atau tidak muncul.
+- Kit karakter ada di `engine/chars.js` (`drawChar(g, 'host'|'officer'|'tanker', state)`). Tokoh baru dibuat sebagai entri `LOOKS` dengan anatomi yang sama.
+
 ## 1. Konsep inti
 - **Karakter kartun 2D datar di dunia 3D yang dilukis.** Vertikal 9:16, durasi 55–70 detik.
 - Ini satu short per cerita sejarah atau fakta nyata. Cerita, karakter, dan narasi harus **orisinal**. Referensi hanya memengaruhi *look*, bukan plot, dan maskot kreator lain tidak boleh disalin.
