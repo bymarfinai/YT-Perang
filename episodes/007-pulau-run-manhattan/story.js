@@ -1,0 +1,201 @@
+// 007 — Pulau Run ditukar Manhattan (Treaty of Breda, 1667). Banda Sea, galleons, New Amsterdam → Manhattan.
+//@@SET
+TOWN.forEach(o=>o.visible=false);
+// ---- ocean ----
+const oceanG=new THREE.PlaneGeometry(1600,900,120,70).rotateX(-Math.PI/2);oceanG.translate(300,0,0);const oceanBase=oceanG.attributes.position.array.slice();
+const ocean=mesh(oceanG,new THREE.MeshStandardMaterial({color:'#2a8bb0',roughness:.25,metalness:.05}),false,true);scene.add(ocean);
+function waves(t){const p=oceanG.attributes.position;for(let i=0;i<p.count;i++){const x=oceanBase[i*3],z=oceanBase[i*3+2];p.setY(i,Math.sin(x*.07+t*1.0)*.25+Math.sin(z*.09+t*.8)*.2)}p.needsUpdate=true;oceanG.computeVertexNormals()}
+// ---- islands ----
+function island(r,h,o={}){const g=new THREE.Group();const geo=new THREE.CylinderGeometry(r*.25,r,h,28,6);const p=geo.attributes.position;const rr=rng(o.seed||1);
+  for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i),y=p.getY(i);const n=1+(Math.sin(Math.atan2(z,x)*5+o.seed)*.08)+(rr()-.5)*.05;p.setX(i,x*n);p.setZ(i,z*n);if(y>h/2-.01)p.setY(i,y+(rr()-.5)*.4)}geo.computeVertexNormals();
+  g.add(mesh(geo.translate(0,h/2-1,0),M(rep(TX.grass,6,3),o.green||'#5f8a3e'),false,true));
+  const beach=mesh(new THREE.CylinderGeometry(r*1.08,r*1.18,1.4,32).translate(0,-.5,0),M(rep(TX.sand,8,2),'#ead9a6'),false,true);g.add(beach);return g}
+const RUN=V(0,0,0);const runIs=island(14,5,{seed:3});runIs.position.copy(RUN);scene.add(runIs);
+{const r=rng(707),palms=[],trees=[];for(let i=0;i<26;i++){const a=r()*6.28,d=4+r()*8;if(Math.hypot(Math.cos(a)*d-2,Math.sin(a)*d-4)<7)continue;(i%2?palms:trees).push([Math.cos(a)*d,4+Math.max(0,(8-d))*.15-1,Math.sin(a)*d,r()*6,.6+r()*.3])}
+  scatter(PK.palm(7),palms);scatter(PK.jungleTree(6,{leaf:'#2f6b34'}),trees)}
+const volcano=new THREE.Group();{const g=new THREE.CylinderGeometry(4,26,30,32,8,true);const p=g.attributes.position;for(let i=0;i<p.count;i++){const y=p.getY(i);const n=1+Math.sin(Math.atan2(p.getZ(i),p.getX(i))*7)*.05;p.setX(i,p.getX(i)*n);p.setZ(i,p.getZ(i)*n)}g.computeVertexNormals();
+  volcano.add(mesh(g.translate(0,14,0),M(rep(TX.grass,8,8),'#4f7a3a'),false,true));volcano.add(mesh(new THREE.CircleGeometry(4,20).rotateX(-Math.PI/2).translate(0,29,0),new THREE.MeshStandardMaterial({color:'#3a2e2a'})));volcano.position.set(-70,-1,-70);scene.add(volcano)}
+const neira=island(16,4,{seed:7});neira.position.set(55,0,-40);scene.add(neira);
+const VIL=[];[[-4,-3,.3],[2,-6,-.4],[6,-1,.8],[-2,3,1.2]].forEach(([x,z,r])=>{const h=PK.stiltHouse();h.position.set(55+x,3,-40+z);h.rotation.y=r;scene.add(h);VIL.push(h)});
+// English fort on Run: palisade ring + flag + two cannons
+const fort=new THREE.Group();{const w=new THREE.MeshStandardMaterial({color:'#7a5a3a',roughness:.95});const posts=[];for(let i=0;i<40;i++){const a=i/40*Math.PI*2;posts.push(new THREE.CylinderGeometry(.18,.2,2.6,6).translate(Math.cos(a)*4.5,1.3,Math.sin(a)*4.5))}fort.add(mesh(mergeGeos(posts),w));
+  fort.add(mesh(new THREE.CylinderGeometry(.08,.08,7,6).translate(0,3.5,0),w));const fl=PK.flag('en',2.2,1.4);fl.position.set(0,6.4,0);fort.add(fl);fort.userData.flag=fl;
+  [-1,1].forEach(k=>{const c=PK.oldCannon();c.position.set(k*2.5,0,3.2);c.rotation.y=-Math.PI/2+k*.3;fort.add(c)});fort.position.set(2,4,4);scene.add(fort)}
+// ships
+const dutchShips=[PK.galleon({flag:'nl'}),PK.galleon({flag:'nl'}),PK.galleon({flag:'nl',trim:'#d9b45a'})];dutchShips.forEach(s=>scene.add(s));
+const engShip=PK.galleon({flag:'en',trim:'#d8d0c0'});scene.add(engShip);
+const engShips2=[PK.galleon({flag:'en'}),PK.galleon({flag:'en'})];engShips2.forEach(s=>scene.add(s));
+const SMOKE=[...Array(40)].map(()=>{const m=new THREE.Mesh(new THREE.IcosahedronGeometry(1,1),new THREE.MeshStandardMaterial({color:'#e8e4dc',transparent:true,opacity:.6,depthWrite:false,roughness:1}));m.layers.set(L_FX);m.visible=false;scene.add(m);return m});
+let _sm=0;function smoke(p,s,op=.55){if(_sm>=SMOKE.length)return;const m=SMOKE[_sm++];m.visible=true;m.position.copy(p);m.scale.setScalar(s);m.material.opacity=op}
+// giant nutmeg + balance with gold bars (a "showcase" on a plinth at x=-200)
+const SHOW=V(-200,0,0);{const fl=mesh(new THREE.CircleGeometry(30,40).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({color:'#2b2228',roughness:.6}),false,true);fl.position.copy(SHOW).setY(.6);scene.add(fl);
+  const pl=mesh(new THREE.CylinderGeometry(1.6,1.8,1.0,24),new THREE.MeshStandardMaterial({color:'#e8e2d6',roughness:.6}));pl.position.copy(SHOW).setY(1.1);scene.add(pl)}
+const showLight=new THREE.SpotLight('#fff2d8',200,30,.55,.5,1.2);showLight.position.set(SHOW.x+3,12,SHOW.z+6);showLight.target.position.set(SHOW.x,2,SHOW.z);scene.add(showLight,showLight.target);
+const nut=PK.nutmeg();nut.position.set(SHOW.x,3.4,SHOW.z);scene.add(nut);
+const bal=PK.balance();bal.position.set(SHOW.x+6,.6,SHOW.z);bal.scale.setScalar(1.3);scene.add(bal);
+const goldM=new THREE.MeshStandardMaterial({color:'#e3bf55',roughness:.25,metalness:.6});const gold=new THREE.Group();[[0,0],[.5,0],[.25,.22]].forEach(([x,y])=>gold.add(mesh(prof([[-.22,0],[.22,0],[.16,.2],[-.16,.2]],.7,.02).translate(x-.25,y,0),goldM)));bal.userData.pans[0].add(gold);gold.position.y=-1.18;
+const smallNut=PK.nutmeg();smallNut.scale.setScalar(.35);smallNut.position.y=-.85;bal.userData.pans[1].add(smallNut);
+// ---- New Amsterdam (x=300) → Manhattan ----
+const NA=V(300,0,0);const naLand=mesh(new THREE.BoxGeometry(90,3,60),M(rep(TX.grass,16,10),'#6f8f4a'),false,true);naLand.position.set(NA.x,.4,NA.z-12);scene.add(naLand);
+const naShore=mesh(new THREE.BoxGeometry(92,1.4,2),M(rep(TX.stone,30,1),'#9a8f80'));naShore.position.set(NA.x,1.2,NA.z+18.6);scene.add(naShore);
+const NAH=new THREE.Group();scene.add(NAH);const cols=['#b56a4e','#9a5a40','#c98a5a','#8a4a38','#b87a5a'];
+for(let i=0;i<9;i++){const h=PK.dutchHouse({color:cols[i%5]});h.position.set(NA.x-20+i*4.2,1.9,NA.z+8);h.scale.setScalar(.85);NAH.add(h)}
+for(let i=0;i<6;i++){const h=PK.dutchHouse({color:cols[(i+2)%5]});h.position.set(NA.x-14+i*4.6,1.9,NA.z-6);h.rotation.y=Math.PI;h.scale.setScalar(.8);NAH.add(h)}
+const mill=PK.windmill();mill.position.set(NA.x+24,1.9,NA.z+2);NAH.add(mill);
+const naFort=new THREE.Group();{const st=M(rep(TX.stone,8,1),'#a89c88');[[0,-8,16,1],[0,8,16,1],[-8,0,1,16],[8,0,1,16]].forEach(([x,z,w,d])=>naFort.add(mesh(new THREE.BoxGeometry(w,2.4,d).translate(x,1.2,z),st)));
+  [[-8,-8],[8,-8],[-8,8],[8,8]].forEach(([x,z])=>naFort.add(mesh(new THREE.CylinderGeometry(2,2.2,2.8,5).translate(x,1.4,z),st)));naFort.add(mesh(new THREE.CylinderGeometry(.08,.08,8,6).translate(0,4,0),new THREE.MeshStandardMaterial({color:'#5a4a3a'})));
+  const fN=PK.flag('nl',2.4,1.5),fE=PK.flag('en',2.4,1.5);fN.position.set(0,7.3,0);fE.position.set(0,7.3,0);naFort.add(fN,fE);naFort.userData={fN,fE};naFort.position.set(NA.x+10,1.9,NA.z+8);NAH.add(naFort)}
+const SKY=new THREE.Group();scene.add(SKY);{const r=rng(77);for(let i=0;i<34;i++){const h=18+r()*55,b=PK.skyscraper({w:4+r()*4,d:4+r()*4,h,tiers:2+Math.floor(r()*2),spire:r()<.15,color:['#7c8ea6','#8f9aa8','#6e7d96','#a3aab6'][i%4]});b.position.set(NA.x-34+(i%9)*8+r()*2,1.9,NA.z+12-Math.floor(i/9)*9-r()*2);SKY.add(b)}}
+// ---- hook diorama (x=600): two miniature islands swapping places ----
+const DIO=V(600,0,0);const dioMan=new THREE.Group(),dioRun=new THREE.Group();scene.add(dioMan,dioRun);
+{const base=mesh(new THREE.CylinderGeometry(6,6.6,1.6,24),M(rep(TX.stone,6,1),'#8a8f96'));base.position.y=.2;dioMan.add(base);const r=rng(9);for(let i=0;i<14;i++){const b=PK.skyscraper({w:1+r(),d:1+r(),h:5+r()*12,tiers:2,spire:i===3});b.position.set((r()-.5)*8,1,(r()-.5)*7);dioMan.add(b)}
+  const ri=island(4,2.2,{seed:5});dioRun.add(ri);const pl=PK.palm(3);pl.position.set(.5,1.2,0);dioRun.add(pl);const pl2=PK.palm(2.6);pl2.position.set(-1.2,1.2,.8);dioRun.add(pl2)}
+const stageDeck=new THREE.Group();{const w=new THREE.MeshStandardMaterial({map:rep(TX.wood,4,2),color:'#8a6a44',roughness:.9});stageDeck.add(mesh(new THREE.BoxGeometry(9,.6,5).translate(0,.7,0),w));
+  for(let i=0;i<6;i++)stageDeck.add(mesh(new THREE.CylinderGeometry(.15,.15,3,8).translate(-4+i*1.6,-.6,(i%2?2.2:-2.2)),w));stageDeck.position.set(DIO.x+.6,0,15);scene.add(stageDeck)}
+const dioFlags=[];[[dioRun,'nl',[.5,2.2,-1.5]],[dioMan,'en',[0,1,-3.2]]].forEach(([isl,k,[x,y,z]])=>{const pole=mesh(new THREE.CylinderGeometry(.05,.05,4,6).translate(x,y+2,z),new THREE.MeshStandardMaterial({color:'#5a4a3a'}));isl.add(pole);const f=PK.flag(k,1.6,1);f.position.set(x,y+3.5,z);isl.add(f);dioFlags.push([pole,f])});
+// ---- people + cards ----
+const merchant=charCard('dutch17',1.9),captain=charCard('english17',1.9);[merchant,captain].forEach(c=>scene.add(c));
+const treatyCard=cardMesh(440,580,1.8,(g,s)=>{const k=s.k||0;g.beginPath();g.roundRect(24,20,392,540,14);g.fillStyle='#efe2c0';g.fill();g.lineWidth=8;g.strokeStyle='#1b1519';g.stroke();
+  g.fillStyle='#1b1519';g.textAlign='center';g.font='900 36px Poppins, Arial';g.fillText('PERJANJIAN',220,96);g.fillText('BREDA',220,140);g.font='700 22px Poppins, Arial';g.fillText('31 JULI 1667',220,176);
+  g.fillStyle='rgba(27,21,25,.45)';for(let i=0;i<7;i++)g.fillRect(64,210+i*26,312-(i%3)*40,8);
+  g.font='800 24px Poppins, Arial';g.fillStyle='#21468b';g.fillText('RUN → BELANDA',220,430);g.fillStyle='#c8102e';g.fillText('MANHATTAN → INGGRIS',220,466);
+  if(k>0){g.globalAlpha=Math.min(1,k*2);g.beginPath();g.arc(330,510,34,0,7);g.fillStyle='#b3262c';g.fill();g.lineWidth=6;g.strokeStyle='#1b1519';g.stroke();g.globalAlpha=1}});
+const priceCard=cardMesh(520,420,1.8,(g,s)=>{const k=s.k||0;cardPaper(g,520,420);g.fillStyle='#1b1519';g.font='900 32px Poppins, Arial';g.fillText('HARGA PALA',40,70);
+  g.strokeStyle='rgba(27,21,25,.25)';g.lineWidth=3;for(let i=0;i<4;i++){g.beginPath();g.moveTo(40,110+i*70);g.lineTo(480,110+i*70);g.stroke()}
+  g.strokeStyle='#e23b2e';g.lineWidth=10;g.lineJoin='round';g.beginPath();const pts=[[40,120],[120,110],[190,125],[260,118],[330,170],[400,280],[470,360]];const n=Math.max(2,Math.round(k*pts.length));pts.slice(0,n).forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.stroke()});
+const stockCard=cardMesh(560,460,2.0,(g,s)=>{const k=s.k||0;cardPaper(g,560,460);g.fillStyle='#1b1519';g.font='900 28px Poppins, Arial';g.fillText('SAHAM RINTISAN',40,64);
+  g.strokeStyle='#2fa05a';g.lineWidth=10;g.beginPath();const n=Math.max(2,Math.round(Math.min(1,k*1.6)*8));for(let i=0;i<n;i++){const x=50+i*28,y=330-Math.pow(i/7,2.4)*230;i?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();
+  if(k>.5){g.font='900 60px Poppins, Arial';g.fillText('⇄',300,260)}if(k>.55){g.save();g.translate(430,300);g.fillStyle='#c9a46a';g.beginPath();g.moveTo(-60,60);g.lineTo(60,60);g.lineTo(50,-40);g.quadraticCurveTo(0,-70,-50,-40);g.closePath();g.fill();g.lineWidth=6;g.stroke();g.fillStyle='#1b1519';g.font='800 20px Poppins, Arial';g.textAlign='center';g.fillText('BUMBU',0,20);g.restore()}});
+[treatyCard,priceCard,stockCard].forEach(c=>{c.visible=false;scene.add(c)});
+const sap=new THREE.Group();{sap.add(mesh(new THREE.CylinderGeometry(.35,.25,.5,14).translate(0,.25,0),new THREE.MeshStandardMaterial({color:'#a05a3a',roughness:.8})));sap.add(mesh(new THREE.CylinderGeometry(.03,.04,1.0,6).translate(0,1.0,0),new THREE.MeshStandardMaterial({color:'#5a4a2a'})));
+  for(let i=0;i<6;i++){const l=mesh(new THREE.SphereGeometry(.22,8,6),new THREE.MeshStandardMaterial({color:'#3f7a34',roughness:.8,flatShading:true}));l.scale.set(1,.3,.55);l.position.set(Math.cos(i)*.2,1.2+i*.1,Math.sin(i)*.2);l.rotation.y=i;sap.add(l)}scene.add(sap)}
+Object.assign(Y,{abad:makeYear('ABAD 17'),run:makeYear('PULAU RUN'),km:makeYear('3 KM'),y64:makeYear('1664'),na:makeYear('NIEUW AMSTERDAM'),y67:makeYear('1667')});
+//@@STORY
+MUSIC_MODE='march';PRESET_B='golden';
+const PROPER=new Set(['belanda','new','york','maluku','banda','voc','inggris','pulau','run','nieuw','amsterdam','breda','manhattan','perjanjian','kepulauan']);
+const FIX={'nyu':'New','niu':'Nieuw','menhetten':'Manhattan'};
+const t_hookEnd=A('abad');
+const S=[[0,'h1'],[A('demi',1),'h2'],[A('di',1),'h3'],
+  [A('abad'),'spice'],[A('berharga'),'gold'],[A('dan',1),'banda1'],[A('kepulauan'),'banda2'],[A('belanda',2),'voc1'],[A('menguasai'),'voc2'],
+  [A('masalahnya'),'eng1'],[A('memegang'),'eng2'],[A('pulau',3),'run'],[A('panjangnya'),'size'],[A('perebutannya'),'battle'],
+  [A('penduduk'),'dark1'],[A('korban'),'dark2'],[A('sejarah'),'dark3'],
+  [A('di',3),'world'],[A('tahun',1),'na1'],[A('inggris',2),'capture'],[A('nieuw'),'na2'],[A('lalu'),'y67'],[A('perjanjian'),'treaty'],
+  [A('masing-masing'),'keep1'],[A('belanda',4),'keep2'],[A('inggris',3),'keep3'],[A('untungnya'),'mono'],
+  [A('sialnya'),'smug1'],[A('ditanam'),'smug2'],[A('dan',2),'crash'],[A('bayangkan'),'stock1'],[A('demi',2),'stock2'],
+  [A('hari'),'today1'],[A('pusat'),'today2'],[A('run',3),'quiet'],[A('karena'),'final1'],[A('sesuatu'),'final2'],[A('tergantung'),'final3'],[END+5,'end']];
+const HOST_SHOTS=['h3','dark3','stock1','stock2','final1','final2','final3'];
+CAP_HIDE.push([A('abad'),A('ke-17',1,true)],[A('pulau',3),A('run',1,true)],[A('tiga'),A('kilometer',1,true)],[A('tahun',1),A('1664',1,true)],[A('nieuw'),A('amsterdam',1,true)],[A('tahun',2),A('1667',1,true)]);
+const DIPS=[[A('penduduk'),'#000000',.3],[A('di',3),'#ffffff',.3],[A('hari'),'#ffffff',.3]];
+const FLASHES=[];
+const IMPACTS=[[.05,.04],[A('demi',1)+.4,.06],[A('di',1),.05],[t_hookEnd,.04],[A('emas'),.05],[A('run',1),.06],[A('berdarah'),.08],[A('merebut'),.07],[A('breda'),.05],[A('runtuh'),.07],[A('zamannya'),.04]];
+function rig(t){
+  const s=shotAt(t),lt=t-s.t0,p=seg(t,s.t0,s.t1),g=smoother(clamp(lt/1.0)),sp=smoother(p);
+  let r={fov:40,roll:0,dof:0,focus:null,preset:0,pb:'golden',creep:.0022,pos:V(0,0,0),look:V(0,0,0)};
+  const O=(o,a,b,l)=>{r.pos=P3([o.x+a[0],a[1],o.z+a[2]],[o.x+b[0],b[1],o.z+b[2]],sp);r.look=V(o.x+l[0],l[1],o.z+l[2])};
+  switch(s.id){
+    case 'h1': O(DIO,[-4,3,30],[-2,4,20],[-6,5,0]);r.fov=44;r.creep=.004;break;
+    case 'h2': O(DIO,[0,10,26],[0,12,24],[0,2,0]);r.fov=48;break;
+    case 'h3': O(DIO,[3.2,1.7,19],[2.9,1.7,18.6],[.6,1.8,15]);r.fov=40;r.dof=.5;r.focus=V(DIO.x+.6,1.5,15);break;
+    case 'spice': O(SHOW,[5,4.6,8.5],[4.4,4.4,7.6],[0,3.8,0]);r.fov=36;r.preset=1;r.pb='night';r.dof=.4;r.focus=V(SHOW.x,3.4,0);r.creep=.004;break;
+    case 'gold': O(SHOW,[10.5,3.6,8.5],[10,3.5,7.8],[6,3.0,0]);r.fov=40;r.preset=1;r.pb='night';break;
+    case 'banda1': r.pos=P3([60,40,90],[50,36,80],sp);r.look=V(-10,4,-20);r.fov=50;r.creep=0;break;
+    case 'banda2': r.pos=P3([30,6,50],[26,6,46],sp);r.look=V(-40,12,-50);r.fov=46;break;
+    case 'voc1': r.pos=P3([60,4,40],[55,4,36],sp);r.look=V(30,6,12);r.fov=44;break;
+    case 'voc2': r.pos=V(16,4.5,16);r.look=V(25.6,3.2,5.2);r.fov=30;break;
+    case 'eng1': r.pos=P3([-30,3,34],[-27,3,31],sp);r.look=V(-14,6,16);r.fov=44;break;
+    case 'eng2': r.pos=P3([10,6.5,17],[9,6.4,16],sp);r.look=V(2,7,4);r.fov=42;break;
+    case 'run': r.pos=P3([-30,24,40],[-24,20,34],sp);r.look=V(0,3,0);r.fov=46;r.creep=0;break;
+    case 'size': r.pos=V(0,70,1);r.look=V(0,0,0);r.fov=44;r.creep=.003;break;
+    case 'battle': r.pos=P3([-6,3,30],[-4,3.4,28],sp);r.look=V(-14,4,16);r.fov=44;r.roll=-4;break;
+    case 'dark1': r.pos=P3([70,8,-16],[66,7,-20],sp);r.look=V(55,4,-40);r.fov=44;r.preset=1;r.pb='night';break;
+    case 'dark2': r.pos=P3([60,5,-28],[59,5,-30],sp);r.look=V(55,5,-40);r.fov=38;r.preset=1;r.pb='night';break;
+    case 'dark3': r.pos=P3([61.5,5.7,-26],[61.2,5.7,-26.4],sp);r.look=V(58.6,5.6,-30.4);r.fov=40;r.preset=1;r.pb='night';r.dof=.5;r.focus=V(58.6,5.4,-30.4);break;
+    case 'world': r.pos=P3([NA.x-60,40,80],[NA.x-50,35,70],sp);r.look=V(NA.x,4,0);r.fov=48;r.preset=.3;r.creep=0;break;
+    case 'na1': O(NA,[-30,14,46],[-26,12,42],[0,6,0]);r.fov=46;r.preset=.3;break;
+    case 'capture': O(NA,[-12,5,52],[-9,5.2,48],[14,5,14]);r.fov=44;r.preset=.3;break;
+    case 'na2': O(NA,[14,4,28],[13,4.2,26],[10,8,8]);r.fov=42;r.preset=.3;break;
+    case 'y67': O(NA,[0,18,60],[0,16,54],[0,8,0]);r.fov=46;r.preset=.6;break;
+    case 'treaty': O(DIO,[2.6,1.8,19.6],[2.4,1.8,19.2],[.9,1.9,15.2]);r.fov=40;break;
+    case 'keep1': O(DIO,[0,12,24],[0,11,22],[0,2,0]);r.fov=46;break;
+    case 'keep2': O(DIO,[15,5,13],[14,5,12],[8,2.5,0]);r.fov=40;break;
+    case 'keep3': O(DIO,[-22,12,24],[-20,11,22],[-8,6,0]);r.fov=40;break;
+    case 'mono': r.pos=P3([16,4.5,16],[16.6,4.5,15.4],sp);r.look=V(25.6,3.2,5.2);r.fov=30;r.fov=38;break;
+    case 'smug1': r.pos=P3([-25,5.5,27],[-24,5.4,26],sp);r.look=V(-16,3,16);r.fov=38;r.preset=1;r.pb='night';break;
+    case 'smug2': r.pos=P3([-6,6.2,12],[-6.4,6,11.4],sp);r.look=V(-6,4.6,6);r.fov=38;r.preset=.6;break;
+    case 'crash': O(DIO,[2.6,1.9,19.8],[2.4,1.9,19.3],[.9,1.9,15.2]);r.fov=40;break;
+    case 'stock1': O(DIO,[3.0,1.9,20.4],[2.8,1.9,20.0],[1.5,1.9,14.8]);r.fov=44;break;
+    case 'stock2': O(DIO,[2.6,2.0,19.4],[2.5,2.0,19.1],[1.8,2.0,14.6]);r.fov=40;r.creep=.004;break;
+    case 'today1': O(NA,[-40,10,60],[-34,12,54],[0,20,0]);r.fov=48;r.preset=1;r.pb='dusk';r.creep=0;break;
+    case 'today2': O(NA,[10,3,40],[8,5,36],[0,30,0]);r.fov=50;r.preset=1;r.pb='dusk';break;
+    case 'quiet': r.pos=P3([14,8,24],[12,8.4,22],sp);r.look=V(0,5,0);r.fov=44;r.preset=1;r.pb='golden';break;
+    case 'final1': O(DIO,[2.8,1.8,19.8],[2.6,1.8,19.4],[.6,1.7,15]);r.fov=40;r.preset=1;r.dof=.5;r.focus=V(DIO.x+.6,1.5,15);break;
+    case 'final2': O(DIO,[1.6,1.8,18.2],[1.5,1.8,17.9],[.6,1.8,15]);r.fov=36;r.preset=1;r.creep=.004;break;
+    default: O(DIO,[2.8,2,19.8],[6,5,26],[0,2,8]);r.fov=44;r.preset=1;r.creep=0;
+  }
+  r.fov*=Math.max(.72,1-r.creep*lt*FPS);
+  return {...r,shot:s};
+}
+//@@SFX
+const SFX_EVENTS=[
+  [0,(S,w)=>S.whoosh(w)],[A('demi',1)+.4,(S,w)=>{S.whoosh(w);S.thud(w+.3,.6)}],[A('di',1),(S,w)=>S.pop(w)],[t_hookEnd-.05,(S,w)=>S.whoosh(w)],[A('ke-17'),(S,w)=>S.timpani(w)],
+  [A('emas'),(S,w)=>S.clang(w,1200,.5)],[A('banda',1),(S,w)=>S.whoosh(w)],[A('voc',1),(S,w)=>S.timpani(w)],[A('inggris',1),(S,w)=>S.pop(w)],[A('run',1),(S,w)=>S.timpani(w)],[A('tiga'),(S,w)=>S.pop(w)],
+  [A('berdarah')-.3,(S,w)=>{S.thud(w,1);S.thud(w+.4,.8)}],[A('penduduk'),(S,w)=>S.wail(w,1.6,.25)],[A('di',3),(S,w)=>S.whoosh(w)],[A('1664'),(S,w)=>S.timpani(w)],[A('merebut'),(S,w)=>{S.thud(w,1);S.thud(w+.5,.8)}],
+  [A('1667'),(S,w)=>S.timpani(w)],[A('breda'),(S,w)=>S.thud(w,.6)],[A('run',2),(S,w)=>S.pop(w)],[A('manhattan',1),(S,w)=>S.pop(w)],[A('aman'),(S,w)=>S.clang(w,1400,.4)],
+  [A('diselundupkan'),(S,w)=>S.click(w)],[A('runtuh'),(S,w)=>S.thud(w,.9)],[A('bayangkan'),(S,w)=>S.pop(w)],[A('hari'),(S,w)=>S.whoosh(w)],[A('run',3),(S,w)=>S.pop(w)],[A('karena')-.15,(S,w)=>S.whoosh(w)],
+];
+function ambience(t){return{engine:0,strain:0}}
+//@@UPDATE
+  const shS=shotAt(t),ltS=t-shS.t0;_sm=0;SMOKE.forEach(m=>m.visible=false);
+  waves(t);
+  // ships: Dutch fleet sailing in, English ship off Run
+  dutchShips.forEach((s2,i)=>{const k=sid==='voc1'?seg(t,shS.t0,shS.t1):1;s2.position.set(30+i*9-k*6,-.4+Math.sin(t+i)*.12,8+i*7-k*4);s2.rotation.set(0,Math.PI*.8,Math.sin(t*.8+i)*.03);s2.userData.flags.forEach(f=>f.userData.wave(t+i))});
+  engShip.visible=sid!=='quiet';engShip.position.set(-14,-.4+Math.sin(t*1.1)*.12,16);engShip.rotation.set(0,.4,Math.sin(t*.7)*.03);engShip.userData.flags.forEach(f=>f.userData.wave(t));
+  engShips2.forEach((s2,i)=>{s2.position.set(NA.x+26+i*12,-.4,NA.z+34+i*6);s2.rotation.set(0,Math.PI*.6,Math.sin(t*.8+i)*.03);s2.userData.flags.forEach(f=>f.userData.wave(t+i));s2.visible=['capture','na1','na2','world'].includes(sid)});
+  fort.userData.flag.userData.wave(t);naFort.userData.fN.userData.wave(t);naFort.userData.fE.userData.wave(t);
+  const naEng=t>A('merebut')+.4;naFort.userData.fN.visible=!naEng;naFort.userData.fE.visible=naEng;
+  if(sid==='battle'){for(let i=0;i<12;i++){const ph=(t*.8+i/12)%1;smoke(V(-14+(i%3)*1.4,2+ph*3,16+(i%4)*.6-1),.6+ph*1.6,.5*(1-ph))}for(let i=0;i<8;i++){const ph=(t*.8+i/8)%1;smoke(V(26+(i%3)*2,2+ph*3,14),.6+ph*1.6,.5*(1-ph))}}
+  if(sid==='capture'){for(let i=0;i<14;i++){const ph=(t*.8+i/14)%1;smoke(V(NA.x+16+(i%2)*10,2+ph*3,NA.z+38),.8+ph*2,.5*(1-ph))}}
+  if(['dark1','dark2','dark3'].includes(sid)){for(let i=0;i<16;i++){const ph=(t*.3+i/16)%1;const h=VIL[i%4].position;smoke(V(h.x+Math.sin(i)*1.5,h.y+3+ph*8,h.z),1+ph*2.4,.4*(1-ph))}}
+  // giant nutmeg spin + balance tips toward the nutmeg
+  nut.rotation.y=t*.6;bal.userData.setTilt(sid==='gold'?lerp(0,-.22,smoother(seg(t,shS.t0+.2,shS.t0+1.2))):0);
+  // New Amsterdam → Manhattan
+  const modern=['today1','today2'].includes(sid);NAH.visible=!modern;SKY.visible=modern;
+  if(modern){const k=sid==='today1'?smoother(seg(t,shS.t0,shS.t0+1.6)):1;SKY.children.forEach((b,i)=>b.scale.set(1,Math.max(.01,clamp(k*1.4-i*.01)),1))}
+  mill.userData.hub.rotation.z=t*.8;
+  // diorama swap: hook (Manhattan → Run) and keep (status quo)
+  const sw=(()=>{if(sid==='h1')return 0;if(sid==='h2')return smoother(seg(t,shS.t0+.2,shS.t1-.1));if(['keep1','keep2','keep3'].includes(sid))return sid==='keep1'?1-smoother(seg(t,shS.t0+.2,shS.t1)):0;return 1})();
+  dioMan.position.set(DIO.x+lerp(-8,8,sw),Math.sin(Math.PI*sw)*3,DIO.z);dioRun.position.set(DIO.x+lerp(8,-8,sw),Math.sin(Math.PI*sw)*3,DIO.z);
+  dioFlags.forEach(([p2,f],i)=>{const on=['keep2','keep3','quiet'].includes(sid)||t>A('belanda',4);p2.visible=f.visible=on;f.userData.wave(t)});
+  // smuggled sapling
+  sap.visible=['smug1','smug2'].includes(sid);if(sid==='smug1')sap.position.set(-16,2.4,16);if(sid==='smug2')sap.position.set(-6,4,6);
+  // people
+  [merchant,captain].forEach(c=>c.visible=false);
+  if(['voc2','mono'].includes(sid)){merchant.visible=true;merchant.position.copy(dutchShips[0].localToWorld(V(-2,2.3,0)));billboardY(merchant);redraw(merchant,{expr:sid==='mono'?'grin':'smirk',armL:[1.6,.5],handL:sid==='mono'?'open':'point',blink:blinkAt(t)})}
+  if(sid==='eng2'){captain.visible=true;captain.position.set(4.6,4,7.4);billboardY(captain);redraw(captain,{expr:'stern',armR:[2.4,2.2],handR:'open',blink:blinkAt(t)})}
+  if(sid==='smug1'){captain.visible=true;captain.position.set(-16.8,2.3,16.6);billboardY(captain);redraw(captain,{expr:'smirk',armL:[1.2,1.6],armR:[1.2,1.6],look:-1})}
+  // cards on the diorama stage
+  treatyCard.visible=sid==='treaty';if(treatyCard.visible){treatyCard.position.set(DIO.x+.9,1.0,15.2);billboardY(treatyCard);popCard(treatyCard,t,shS.t0);redraw(treatyCard,{k:+clamp((t-shS.t0-.6)/.4).toFixed(2)})}
+  priceCard.visible=sid==='crash';if(priceCard.visible){priceCard.position.set(DIO.x+.9,1.0,15.2);billboardY(priceCard);popCard(priceCard,t,shS.t0);redraw(priceCard,{k:+seg(t,shS.t0,shS.t1).toFixed(2)})}
+  stockCard.visible=sid==='stock1'||sid==='stock2';if(stockCard.visible){stockCard.position.set(DIO.x+2.4,1.0,14.2);billboardY(stockCard);popCard(stockCard,t,A('bayangkan'));redraw(stockCard,{k:+seg(t,A('bayangkan'),A('hari')).toFixed(2)})}
+  const stage=['h3','treaty','crash','stock1','stock2','final1','final2','final3'].includes(sid);stageDeck.visible=stage||['keep1','keep2','keep3','h1','h2'].includes(sid);
+  // Opa
+  const showH=HOST_SHOTS.includes(sid);host.visible=showH;hostShadow.visible=showH;
+  if(showH){let hp=[DIO.x+.6,15],hy=1.0,st={expr:'smirk'};
+    if(sid==='h3')st={expr:'grin',armL:[1.5,.1],handL:'point',armR:[.25,.2],handR:'baton',look:-.5};
+    if(sid==='dark3'){hp=[58.6,-30.4];hy=3.9;st={expr:'sad',armR:[.25,.2],handR:'baton'}}
+    if(sid==='stock1')st={expr:'grin',armR:[1.4,.5],handR:'open',armL:[.25,.2],handL:'baton'};
+    if(sid==='stock2')st={expr:'deadpan',armR:[1.8,.1],handR:'point',armL:[.25,.2],handL:'baton'};
+    if(sid==='final1')st={expr:'smirk',armL:[1.45,.1],handL:'point',armR:[.25,.2],handR:'baton'};
+    if(sid==='final2')st={expr:'deadpan',armR:[.25,.2],handR:'baton'};
+    if(sid==='final3')st={expr:'wink',armR:[1.6,1.6],handR:'fist',armL:[.2,.2]};
+    const cont=['stock2','final2','final3'].includes(sid);const pop=cont?1:backOut((t-shS.t0)/.3);
+    host.scale.setScalar(Math.max(.05,pop));host.position.set(hp[0],hy,hp[1]);hostShadow.position.set(hp[0]+.12,hy+.08,hp[1]);hostShadow.scale.set(1.1*pop,.42*pop,1);
+    const talk=speaking(t)?+(.25+.75*Math.abs(Math.sin(t*15.7))).toFixed(1):0;
+    redraw(host,{...st,talk,blink:blinkAt(t+1.7),bob:Math.round(Math.sin(t*3)*3),wind:+(Math.sin(t*1.7)*.8).toFixed(2)});billboardY(host)}
+  // 3D text
+  pop3D(Y.abad,t,A('abad'),[SHOW.x,6.4,0],1.0,0,sid==='spice');
+  pop3D(Y.run,t,A('pulau',3),[0,12,0],2.4,0,sid==='run');
+  pop3D(Y.km,t,A('tiga'),[0,18,0],2.6,0,sid==='size');
+  pop3D(Y.y64,t,A('1664'),[NA.x,18,NA.z],2.6,0,sid==='na1');
+  pop3D(Y.na,t,A('nieuw'),[NA.x+10,14,NA.z+8],1.4,0,sid==='na2');
+  pop3D(Y.y67,t,A('1667'),[NA.x,20,NA.z],3,0,sid==='y67');

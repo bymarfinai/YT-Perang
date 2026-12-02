@@ -13,8 +13,8 @@ helper addTo/twins/shadowAt/cardPaper/backOut/pop3D/popCard, fitFrame, CAP_HIDE,
 |---|---|---|---|---|
 | 004 | ghost-tape-no-10 | Operation Wandering Soul | eerie | built (VO menyusul) |
 | 005 | project-azorian | Glomar Explorer & K-129 | spy | built (VO menyusul) |
-| 006 | emu-war | Emu War 1932 | comic | |
-| 007 | pulau-run-manhattan | Run ditukar Manhattan | march | |
+| 006 | emu-war | Emu War 1932 | comic | built (VO menyusul) |
+| 007 | pulau-run-manhattan | Run ditukar Manhattan | march | built (VO menyusul) |
 | 008 | kryptos | Patung sandi CIA | spy | |
 | 009 | f-117-nighthawk | Pesawat siluman kotak-kotak | march | |
 | 010 | bom-kelelawar | Project X-Ray | comic | |
