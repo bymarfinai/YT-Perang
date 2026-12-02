@@ -93,8 +93,8 @@ Resepnya sama untuk aset apa pun: riset siluet asli → geometri primer yang tep
 - Kalau ukuran objek berubah, sesuaikan titik kontak dan tinggi terangkat di `choreo()`, serta posisi card karakter yang menempel di objek. Selalu cek close-up di QA pada ukuran penuh.
 
 ## 4. Audio
-- **Narasi**: ElevenLabs `eleven_v4`, suara **Tigor** (`sxYRUJ3RFLJ2dEsIEqsa`, pria Indonesia, dalam, natural). Satu nada yang stabil. Generate 2 take (±950 kredit/take untuk 65 detik), lalu pilih take dengan jeda dramatis paling banyak (cek `ffmpeg silencedetect`).
-- **Timing kata**: pin take terpilih dengan `creative_add_flow_asset_node` → `creative_transcribe_audio` (Scribe, gratis) → unduh `words.json`.
+- **Narasi**: ElevenLabs `eleven_v4`, suara **Tigor** (`sxYRUJ3RFLJ2dEsIEqsa`, pria Indonesia, dalam, natural). Satu nada yang stabil. **Hanya 1 take** (`generations_count: 1`, ±950–1.050 kredit untuk 65–70 detik). Jangan generate ulang tanpa izin user.
+- **Timing kata**: pin take itu dengan `creative_add_flow_asset_node` → `creative_transcribe_audio` (Scribe, gratis) → unduh `words.json`.
 - **Musik**: mars orisinal yang disintesis WebAudio (±112 BPM, oom-pah tuba, snare, stab brass, melodi 8 bar). **Di-duck** ke ±0,22 saat ada suara narasi.
 - **SFX** sintetis yang terikat ke kata: dentang baja, deru mesin tank, thud, scrape, whoosh di tiap cut, pop untuk card, timpani untuk angka besar.
 
