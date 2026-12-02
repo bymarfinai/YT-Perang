@@ -1,0 +1,104 @@
+# Motion Shorts 3D: Style Guide & Pipeline
+
+Referensi gaya: reel IG *segmentzerostories* (faceless 3D Shorts yang dibuat dengan Claude Code), satu genre dengan skill publik *claude-animated-shorts*.
+Contoh jadi: **Czech Hedgehog** (67 detik, narasi Bahasa Indonesia). Mesinnya ada di `claude/motion-shorts/engine-template.html`.
+
+---
+
+## 1. Konsep inti
+- **Karakter kartun 2D datar di dunia 3D yang dilukis.** Vertikal 9:16, durasi 55–70 detik.
+- Ini satu short per cerita sejarah atau fakta nyata. Cerita, karakter, dan narasi harus **orisinal**. Referensi hanya memengaruhi *look*, bukan plot, dan maskot kreator lain tidak boleh disalin.
+- Topik sejarah atau perang diperlakukan edukatif. Tidak boleh mengglorifikasi tokoh atau ideologi, dan tidak ada simbol/insignia rezim.
+
+## 2. Struktur naskah (beat formula)
+1. **Hook**: fakta absurd dalam satu kalimat. Langsung diikuti **kilatan putih**.
+2. **Setting**: tahun, tempat, dan kebanggaan.
+3. **Aksi**: 3–4 beat yang makin memuncak (mis. "satu batang… lalu satu lagi… lalu satu lagi").
+4. **Snap**: titik patah atau kejadian kunci.
+5. **Kalimat datar ganda**: "Untungnya… / Sialnya…".
+6. **Analogi sehari-hari**, ditampilkan sebagai *effect card* 2D.
+7. **Konsekuensi**.
+8. **Konteks sejarah** (golden hour, angka tahun 3D besar).
+9. **Twist** yang menyambung ke hook di akhir.
+- Tempo sekitar 3–3,7 kata/detik dan ±130–180 kata. Pakai jeda "..." untuk efek deadpan.
+- Fakta wajib dicek di web dulu (catat sumbernya). Tulis nama asing secara fonetis di naskah TTS (mis. "Frantisyek Kasyik"), lalu perbaiki ejaannya di caption lewat map `FIX`.
+
+## 3. Visual
+**Karakter (card 2D billboard, digambar di canvas):**
+- Kepala bentuk kacang (tinggi/lebar ≈ 0,94, dagu menyempit, ubun-ubun agak runcing). Wajah krem pucat #f2ece1, mata titik, tanpa blush atau highlight.
+- Tangan dan kaki berupa garis tinta (tebal ±0,055 × lebar kepala). Tangan berupa titik tinta.
+- Proporsi dewasa ±3,5 kepala, kaki ±1,4 kepala.
+- Tinta ungu tua **#241726**, lebih tebal di sisi bayangan.
+- Kedip setiap 0,5–2,3 detik selama 4 frame. Ekspresi: neutral, proud, smug, stern, shock, dizzy.
+- Card menghadap kamera di sumbu Y, punya contact shadow elips, dan **tidak pernah kena tinta dunia** (dirender di pass terpisah).
+
+**Dunia 3D:**
+- Kota Eropa bergaya lukisan: dinding bata redup, krem, oker, terakota. Rumah lengkap dengan plinth, cornice, ambang jendela, cerobong, dan atap pelana. Pohon musim gugur low-poly.
+- Tekstur "painted" dibuat prosedural dari sapuan elips di canvas. Material iron/steel gelap dan tidak jenuh.
+- **Garis tinta** pakai post-process (edge dari depth + normal). Warnanya hampir hitam #030303, ±3–3,6 px pada lebar 1080. Hanya untuk siluet, lompatan kedalaman, dan lipatan. Pudar di kejauhan (55→95 m) supaya cakrawala tidak ikut bergaris.
+- **Langit dan kabut**: shader gradien jenuh, dan warna kabut = warna cakrawala.
+- **Preset cahaya:**
+  - *Day*: matahari azimut 75°, elevasi 48°. Langit atas #3e7fd2, cakrawala #b9dcf7. Bayangan biru dingin dari hemisphere (#cfe3ff / #5b6f9c).
+  - *Golden*: backlight rendah (azimut 6°, elevasi 7°), cakrawala peach #ffd08a, bayangan ungu-biru, tidak pernah cokelat.
+- **Grade**: neutral tonemap, saturasi ±1,05, vignette tipis, tanpa grain.
+
+**Kamera:**
+- Cut keras hanya untuk lompatan besar. Selebihnya *glide* smootherstep (±18–40 frame).
+- Tidak pernah statis: saat hold, kamera tetap mendekat 0,15–0,35%/frame, atau 0,6%/frame pada kata penekanan.
+- Benturan pakai *flip-shake*: arah berganti tiap frame dan meluruh dalam 7 frame.
+- Roll 4–5° di beberapa shot. **Tanpa handheld float.**
+- DOF di ±1/3 durasi (close-up dan medium, fokus ke karakter atau objek utama). Shot lebar dan establishing tetap tajam.
+- Taruh properti foreground di ±1/3 shot (pagar, atap, pohon).
+- Transisi waktu/tempat pakai *dip* 0,3 detik (peach untuk golden, putih untuk montase). Akhiri dengan fade ke hitam.
+
+**Caption (gaya reel IG):**
+- Satu kata per tampilan. Kata ≤3 huruf digabung dengan kata berikutnya.
+- Font Poppins 900, kuning #ffd21f, stroke hitam tebal, sedikit drop shadow, animasi *pop*. Posisi ±61% dari atas.
+- Huruf kecil kecuali nama diri. Tanda baca dipertahankan ("tanah." / "1938,").
+- Sinkron dengan timing per kata dari ElevenLabs Scribe.
+
+**Angka besar** (tahun, statistik): kartu teks berlapis 16 plane yang makin gelap ke belakang, sehingga tampak di-*extrude* di dalam dunia 3D.
+
+**Semua aset 3D (kendaraan, pesawat, kapal, mesin, senjata, bangunan, properti penting) wajib detail, tidak boleh kotak-kotak flat.**
+Resepnya sama untuk aset apa pun: riset siluet asli → geometri primer yang tepat → detail sekunder (10–20 komponen) → detail tersier (baut/rivet/garis panel) → bagian bergerak → weathering → QA close-up.
+- Geometri primer: badan bulat memanjang (pesawat, torpedo, cerobong) pakai `LatheGeometry`. Sayap, sirip, dan baling-baling pakai planform yang di-extrude tipis dengan bevel, plus dihedral.
+- Bentuk bersudut dibuat dari profil samping `ExtrudeGeometry` dengan bevel 2 segmen. Komponen cor (turret, kubah) pakai bevel besar (±0,13, 4 segmen) supaya membulat.
+- Lapisi dengan komponen kecil: pelat miring, palka, baut, rel pegangan, lampu, kait derek, knalpot, kisi mesin, perkakas, antena, dan blok periskop. Komponen di permukaan miring ditaruh dalam group yang dirotasi ke sudut permukaan itu.
+- Bagian bergerak benar-benar bergerak (termasuk baling-baling dengan disk blur, bidang kendali, bank/pitch pesawat, dan ayunan kapal):
+  - Rantai tank berupa `InstancedMesh` mata rantai (±0,16 m per link, dengan gerigi dan horn) yang berjalan di `CurvePath` (garis + `EllipseCurve` mengelilingi sprocket/idler).
+  - Roda berputar = jarak tempuh / jari-jari.
+  - Ada guncangan suspensi ringan saat melaju.
+- Weathering: vertex color lumpur #6e5d47 dari bawah (y 0,35 → 1,35), dikalikan dengan tekstur sapuan olive. Logam gelap pakai metalness 0,4–0,45.
+- Tetap generik: tanpa lambang, nomor, atau insignia.
+- Acuannya blok "TANK (detailed WW2-style" di `engine-template.html` (`prof()`, `grime()`, `mergeGeos()`, `updateTracks()`, `spinParts`). Fungsi-fungsi ini bisa dipakai ulang untuk truk, pesawat, kapal, meriam, dll.
+- Kalau ukuran objek berubah, sesuaikan titik kontak dan tinggi terangkat di `choreo()`, serta posisi card karakter yang menempel di objek. Selalu cek close-up di QA pada ukuran penuh.
+
+## 4. Audio
+- **Narasi**: ElevenLabs `eleven_v4`, suara **Tigor** (`sxYRUJ3RFLJ2dEsIEqsa`, pria Indonesia, dalam, natural). Satu nada yang stabil. Generate 2 take (±950 kredit/take untuk 65 detik), lalu pilih take dengan jeda dramatis paling banyak (cek `ffmpeg silencedetect`).
+- **Timing kata**: pin take terpilih dengan `creative_add_flow_asset_node` → `creative_transcribe_audio` (Scribe, gratis) → unduh `words.json`.
+- **Musik**: mars orisinal yang disintesis WebAudio (±112 BPM, oom-pah tuba, snare, stab brass, melodi 8 bar). **Di-duck** ke ±0,22 saat ada suara narasi.
+- **SFX** sintetis yang terikat ke kata: dentang baja, deru mesin tank, thud, scrape, whoosh di tiap cut, pop untuk card, timpani untuk angka besar.
+
+## 5. Teknis (WAJIB)
+- **Satu file HTML self-contained.** Three.js r170 di-*inline* sebagai IIFE global, bukan importmap/ES module dari CDN, karena viewer di app memblokirnya dan memunculkan "Script error". Narasi ditanam sebagai data URI base64.
+- Render pipeline per frame:
+  1. Warna dunia (layer 0 + sky layer 2 + FX layer 3) ke RT ×1,5 supersample.
+  2. Normal (override `MeshNormalMaterial`, layer 0 saja).
+  3. Composite: tinta + DOF + grade, dengan menulis `gl_FragDepth`.
+  4. Card 2D (layer 1) dengan depth-test.
+- `shadowMap.autoUpdate=false`, dan `needsUpdate=true` sekali per frame.
+- Timeline mengikuti `audio.currentTime` (koreksi drift >60 ms). Shot dan event di-anchor ke kata lewat `A('kata', n)`, jadi tidak pakai detik hard-code.
+- Audio dan play hanya dimulai dari ketukan (overlay "KETUK UNTUK PUTAR").
+- Ada kotak error merah di layar untuk debugging di HP.
+- **Hindari kamera menembus rumah.** Kosongkan alun-alun di sekitar spot utama (bagian depan rumah di |z| = 7, area bebas di x ±14), dan cek setiap posisi kamera.
+- Performa: sekitar 750 draw call per frame (tank detail menambah ±150 mesh; rantai cukup 2 instanced draw). Kalau perlu lebih ringan di HP, gabungkan mesh statis per material.
+
+## 6. Pipeline per episode
+1. Riset fakta (web search) lalu tulis naskah sesuai beat formula.
+2. ElevenLabs: buat flow → generate speech (Tigor, v4) → unduh mp3 → pin take → transcribe → unduh words.json.
+3. Salin `engine-template.html`, lalu ganti bagian cerita: dunia/set, karakter, card analogi, `S` (shot list), `K` (momen kunci), `rig()` (kamera per shot), `choreo()` (aksi), `SFX`.
+4. `python3 build.py engine-template.html words.json voice.mp3 out.html`
+5. `python3 qa_render.py out.html <20+ timestamp> shots/` → cek contact sheet: kamera tidak di dalam objek, karakter tidak terpotong, tinta terlihat, caption sinkron.
+6. Tes offline (playwright `offline=True`) dan pastikan tanpa error.
+7. Kirim: publish artifact (dari file, icon "video") + kirim file HTML.
+8. Opsional: render MP4 1080×1920 30 fps frame per frame + mux audio.

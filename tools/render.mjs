@@ -1,0 +1,126 @@
+// Render episodes to MP4 (1080x1920, 30 fps, H.264 + AAC), frame by frame.
+//
+//   npm run render 001                    -> output/001-czech-hedgehog.mp4
+//   npm run render -- 001 002 003         -> several episodes
+//   npm run render:all                    -> every episode with status "ready" that has no MP4 yet
+//   npm run preview 001                   -> fast low-res check (540x960, 15 fps)
+//
+// Options:  --from 10 --to 20   render only part of the timeline (seconds)
+//           --fps 30            frame rate
+//           --force             re-render even if the MP4 exists
+//           --headed            run a visible browser window (use if GPU isn't picked up headless)
+//           --keep-wav          keep the rendered audio mix next to the MP4
+// Output folder: ./output, or set OUTPUT_DIR (e.g. a Google Drive folder) to write there.
+import fs from 'node:fs';
+import path from 'node:path';
+import { spawn } from 'node:child_process';
+import { once } from 'node:events';
+import { pathToFileURL } from 'node:url';
+import { chromium } from 'playwright';
+import ffmpegPath from 'ffmpeg-static';
+import { listEpisodes, resolveEpisode, readMeta, writeMeta, buildEpisode, OUT_DIR, fmtTime } from './lib.mjs';
+
+// ---------- args ----------
+const argv = process.argv.slice(2);
+const VALUE_OPTS = new Set(['from', 'to', 'fps']);
+const opts = {}, positional = [];
+for (let i = 0; i < argv.length; i++) {
+  const a = argv[i];
+  if (a.startsWith('--')) { const k = a.slice(2); if (VALUE_OPTS.has(k)) opts[k] = argv[++i]; else opts[k] = true; }
+  else positional.push(a);
+}
+const PREVIEW = !!opts.preview;
+const FPS = +(opts.fps || (PREVIEW ? 15 : 30));
+const W = PREVIEW ? 540 : 1080, H = PREVIEW ? 960 : 1920;
+
+let slugs;
+if (opts.all) {
+  slugs = listEpisodes().filter(s => {
+    const m = readMeta(s);
+    return m.status === 'ready' && (opts.force || !fs.existsSync(path.join(OUT_DIR, s + '.mp4')));
+  });
+} else slugs = positional.map(resolveEpisode);
+if (!slugs.length) {
+  console.log(opts.all ? 'Tidak ada episode berstatus "ready" yang belum di-render.' : 'Pakai: npm run render 001   (lihat README)');
+  process.exit(0);
+}
+fs.mkdirSync(OUT_DIR, { recursive: true });
+
+// ---------- browser ----------
+async function launch() {
+  const args = ['--ignore-gpu-blocklist', '--enable-gpu-rasterization', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'];
+  const headless = !opts.headed;
+  for (const channel of ['chrome', 'msedge', undefined]) {   // installed Chrome/Edge usually gives real GPU
+    try { return await chromium.launch({ channel, headless, args }); } catch { /* try next */ }
+  }
+  throw new Error('Browser tidak bisa dijalankan. Jalankan: npm run setup');
+}
+
+async function renderOne(browser, slug) {
+  const t0 = Date.now();
+  console.log(`\n▶ ${slug}`);
+  const html = buildEpisode(slug);
+  const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
+  const errors = [];
+  page.on('pageerror', e => errors.push(String(e)));
+  await page.goto(pathToFileURL(html).href + '?render=1');
+  await page.waitForFunction('window.__ready === true', null, { timeout: 120000 });
+  if (errors.length) throw new Error('Error di halaman: ' + errors.join(' | '));
+  const gpu = await page.evaluate('window.__gpu');
+  console.log('  GPU:', gpu);
+  if (/swiftshader|llvmpipe|software/i.test(gpu)) console.log('  ⚠ Render pakai CPU (lambat). Coba tambahkan --headed, atau pastikan Google Chrome terpasang.');
+
+  const END = await page.evaluate('window.__END');
+  const from = Math.max(0, +(opts.from || 0)), to = Math.min(END, opts.to != null ? +opts.to : END);
+  const base = slug + (PREVIEW ? '.preview' : '') + (opts.from || opts.to ? `.${from}-${to}` : '');
+  const wav = path.join(OUT_DIR, base + '.wav'), mp4 = path.join(OUT_DIR, base + '.mp4');
+
+  // 1) audio: narration + march + sfx, rendered offline (sample-exact, independent of PC speed)
+  process.stdout.write('  audio… ');
+  const b64 = await page.evaluate(() => window.__renderAudio());
+  fs.writeFileSync(wav, Buffer.from(b64, 'base64'));
+  console.log('ok');
+
+  // 2) video: draw each frame at an exact timestamp, screenshot, pipe JPEGs into ffmpeg
+  const ff = spawn(ffmpegPath, [
+    '-y', '-loglevel', 'error',
+    '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-',
+    '-ss', String(from), '-i', wav,
+    '-map', '0:v', '-map', '1:a',
+    '-c:v', 'libx264', '-preset', 'veryfast', '-crf', PREVIEW ? '26' : '18', '-pix_fmt', 'yuv420p', '-r', String(FPS),
+    '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', mp4,
+  ], { stdio: ['pipe', 'inherit', 'inherit'] });
+  const N = Math.ceil((to - from) * FPS);
+  const tStart = Date.now();
+  for (let i = 0; i < N; i++) {
+    const t = from + i / FPS;
+    await page.evaluate(tt => window.__drawFrame(tt), t);
+    const jpg = await page.screenshot({ type: 'jpeg', quality: PREVIEW ? 85 : 95 });
+    if (!ff.stdin.write(jpg)) await once(ff.stdin, 'drain');
+    if (i % FPS === 0 || i === N - 1) {
+      const done = i + 1, el = (Date.now() - tStart) / 1000, eta = el / done * (N - done);
+      process.stdout.write(`\r  video ${done}/${N} frame  (${(done / el).toFixed(1)} fps, sisa ~${fmtTime(eta)})   `);
+    }
+  }
+  ff.stdin.end();
+  const [code] = await once(ff, 'close');
+  await page.close();
+  if (code !== 0) throw new Error('ffmpeg gagal (kode ' + code + ')');
+  if (!opts['keep-wav']) fs.rmSync(wav, { force: true });
+  console.log(`\n  ✔ ${mp4}  (${fmtTime((Date.now() - t0) / 1000)})`);
+
+  if (!PREVIEW && !opts.from && !opts.to) {
+    const m = readMeta(slug);
+    Object.assign(m, { status: m.status === 'posted' ? 'posted' : 'rendered', duration: +END.toFixed(2), renderedAt: new Date().toISOString() });
+    writeMeta(slug, m);
+  }
+}
+
+const browser = await launch();
+let ok = 0;
+for (const s of slugs) {
+  try { await renderOne(browser, s); ok++; }
+  catch (e) { console.log(`\n  ✖ ${s}: ${e.message}`); }
+}
+await browser.close();
+console.log(`\nSelesai: ${ok}/${slugs.length} episode.`);

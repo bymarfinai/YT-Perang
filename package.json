@@ -1,0 +1,21 @@
+{
+  "name": "motion-shorts",
+  "private": true,
+  "type": "module",
+  "description": "Faceless 3D motion shorts (2D cards in a painted 3D world, Three.js) — episode sources + MP4 renderer",
+  "scripts": {
+    "setup": "npx playwright install chromium",
+    "new": "node tools/new-episode.mjs",
+    "build": "node tools/build.mjs",
+    "qa": "node tools/qa.mjs",
+    "preview": "node tools/render.mjs --preview",
+    "render": "node tools/render.mjs",
+    "render:all": "node tools/render.mjs --all",
+    "status": "node tools/status.mjs"
+  },
+  "dependencies": {
+    "ffmpeg-static": "5.2.0",
+    "playwright": "1.49.1"
+  },
+  "engines": { "node": ">=18" }
+}

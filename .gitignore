@@ -1,0 +1,7 @@
+node_modules/
+dist/
+output/
+qa/
+*.wav
+.DS_Store
+Thumbs.db

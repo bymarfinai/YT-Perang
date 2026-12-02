@@ -1,0 +1,71 @@
+// Shared helpers: episode discovery, metadata, and the self-contained HTML build.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+export const EP_DIR = path.join(ROOT, 'episodes');
+export const DIST_DIR = path.join(ROOT, 'dist');
+export const OUT_DIR = process.env.OUTPUT_DIR ? path.resolve(process.env.OUTPUT_DIR) : path.join(ROOT, 'output');
+export const STATUSES = ['idea', 'script', 'voiced', 'built', 'ready', 'rendered', 'posted'];
+
+export function listEpisodes() {
+  if (!fs.existsSync(EP_DIR)) return [];
+  return fs.readdirSync(EP_DIR)
+    .filter(d => /^\d{3}-/.test(d) && fs.statSync(path.join(EP_DIR, d)).isDirectory())
+    .sort();
+}
+
+/** Accepts "001", "1", "czech-hedgehog" or the full folder name. */
+export function resolveEpisode(q) {
+  const all = listEpisodes();
+  const n = /^\d+$/.test(q) ? String(+q).padStart(3, '0') : null;
+  const hit = all.find(d => d === q) || (n && all.find(d => d.startsWith(n + '-'))) || all.find(d => d.includes(q));
+  if (!hit) throw new Error(`Episode "${q}" tidak ditemukan di episodes/`);
+  return hit;
+}
+
+export function readMeta(slug) {
+  const p = path.join(EP_DIR, slug, 'meta.json');
+  return fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, 'utf8')) : { slug, status: 'idea' };
+}
+export function writeMeta(slug, meta) {
+  fs.writeFileSync(path.join(EP_DIR, slug, 'meta.json'), JSON.stringify(meta, null, 2) + '\n');
+}
+
+/** Normalises ElevenLabs Scribe output (or an already-compact list) to [[text,start,end],...]. */
+export function loadWords(file) {
+  const w = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const list = Array.isArray(w) ? w : w.words;
+  return list
+    .filter(x => Array.isArray(x) || (x.type || 'word') === 'word')
+    .map(x => Array.isArray(x) ? x : [x.text, +x.start.toFixed(3), +x.end.toFixed(3)]);
+}
+
+/** Inlines words + narration + three.js into one offline HTML file: dist/<slug>.html */
+export function buildEpisode(slug) {
+  const dir = path.join(EP_DIR, slug);
+  const need = ['episode.html', 'words.json', 'voice.mp3'];
+  for (const f of need) if (!fs.existsSync(path.join(dir, f))) throw new Error(`${slug}: file ${f} belum ada`);
+  let html = fs.readFileSync(path.join(dir, 'episode.html'), 'utf8');
+  const words = JSON.stringify(loadWords(path.join(dir, 'words.json')));
+  const voice = 'data:audio/mpeg;base64,' + fs.readFileSync(path.join(dir, 'voice.mp3')).toString('base64');
+  const three = fs.readFileSync(path.join(ROOT, 'engine', 'three.iife.min.js'), 'utf8');
+  // function replacers: the inserted code may contain "$&"-style sequences
+  html = html.replace('__WORDS__', () => words).replace('__VOICE__', () => voice).replace('__THREE__', () => three);
+  fs.mkdirSync(DIST_DIR, { recursive: true });
+  const out = path.join(DIST_DIR, slug + '.html');
+  fs.writeFileSync(out, html);
+  return out;
+}
+
+export function slugify(s) {
+  return s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 48);
+}
+
+export function fmtTime(sec) {
+  sec = Math.max(0, Math.round(sec));
+  const m = Math.floor(sec / 60), s = sec % 60;
+  return `${m}m${String(s).padStart(2, '0')}s`;
+}
