@@ -121,3 +121,28 @@ Resepnya sama untuk aset apa pun: riset siluet asli → geometri primer yang tep
 6. Tes offline (playwright `offline=True`) dan pastikan tanpa error.
 7. Kirim: publish artifact (dari file, icon "video") + kirim file HTML.
 8. Opsional: render MP4 1080×1920 30 fps frame per frame + mux audio.
+
+## 7. Pemeran pendukung (`engine/chars.js` → `LOOKS`)
+
+| look | dipakai untuk |
+|---|---|
+| `host` | Opa Jenderal (hook, analogi, penutup) |
+| `officer`, `admiral` | petinggi darat / laut (generik, tanpa lambang negara) |
+| `gi`, `tanker`, `scout` | prajurit, awak tank, pengintai |
+| `artist`, `tech`, `engineer` | seniman, teknisi radio, insinyur senjata |
+| `photog` | fotografer/kameramen (tangan `camera`) |
+| `tourist`, `lady` | warga sipil / turis 1940-an |
+
+Kerumunan: satu kartu sumber + `twins(card, n)` (tekstur dibagi, hemat memori).
+
+## 8. Gotcha teknis
+
+- `obj.visible` harus **boolean**. Three.js cek `visible === false`; nilai `0` tetap ter-render.
+- Material logam tanpa env map jadi hitam: pakai `metalness` ≤ 0,15.
+- Kamera jangan di dalam aset (rumah, pondok pantai); cek dengan `npm run qa:shots NNN`.
+
+## 9. VO menyusul
+
+Kalau kredit ElevenLabs habis: `tts.txt` → `tools/estimate-words.mjs` → `words.json` estimasi, `voice.mp3` hening,
+`meta.json` `"vo_pending": true`. Bangun + QA seperti biasa. Saat VO datang (Tigor, 1 take): ganti `voice.mp3` + `words.json`
+(Scribe), hapus `vo_pending`, `npm run qa:shots NNN`, status `ready`. Shot ikut timing baru otomatis (anchor `A('kata', n)`).
