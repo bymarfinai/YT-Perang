@@ -44,6 +44,7 @@ window.addEventListener('error',function(e){var d=document.getElementById('errbo
 </script>
 <script>__THREE__</script>
 <script>__CHARS__</script>
+<script>__PROPS__</script>
 <script>
 (function(){
 
@@ -364,6 +365,7 @@ function grime(geo,y0=.35,y1=1.35,mud='#6e5d47'){const p=geo.attributes.position
 function prof(pts,depth,bev=.04){const sh=new THREE.Shape();sh.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)sh.lineTo(pts[i][0],pts[i][1]);sh.closePath();
   const g=new THREE.ExtrudeGeometry(sh,{depth:depth-2*bev,bevelEnabled:true,bevelThickness:bev,bevelSize:bev,bevelSegments:2});g.translate(0,0,-(depth-2*bev)/2);return g}
 const oliveTex=rep(TX.olive,.7,.7);
+const PK=YTProps(THREE,{mesh,M,TX,rep,oliveTex,grime,prof,mergeGeos,L_FX});  // detailed prop kit (engine/props.js)
 const oliveV=new THREE.MeshStandardMaterial({map:oliveTex,vertexColors:true,roughness:.82,metalness:.06});
 const oliveM=new THREE.MeshStandardMaterial({map:oliveTex,roughness:.82,metalness:.06});
 const oliveD=new THREE.MeshStandardMaterial({map:oliveTex,color:'#b9bba6',roughness:.8,metalness:.08});
@@ -524,15 +526,18 @@ const debris=[];{const wood=M(rep(TX.wood,.4,.4),'#a57d4c'),st=new THREE.MeshSta
   for(let i=0;i<26;i++){const geo=i%3==0?new THREE.BoxGeometry(.14,1.2,.14):i%3==1?new THREE.CylinderGeometry(.075,.075,.7,8):new THREE.BoxGeometry(.6,.08,.5);
     const d=mesh(geo,i%3==0?wood:i%3==1?rk:st);d.visible=false;scene.add(d);debris.push({m:d,v:V((R()-.5)*14,6+R()*9,(R()-.5)*14),w:V(R()*9,R()*9,R()*9)})}}
 // landing craft
-const craft=new THREE.Group();{const gm=new THREE.MeshStandardMaterial({map:oliveTex,color:'#8d949a',roughness:.6,metalness:.3});
-  addTo(craft,grime(prof([[-5,.2],[4,.2],[4.6,1.6],[-5.4,1.8]],4.2,.06),-.5,1.6,'#4d4a44'),new THREE.MeshStandardMaterial({map:oliveTex,vertexColors:true,color:'#8d949a',roughness:.6,metalness:.3}));
-  const ramp=addTo(craft,new THREE.BoxGeometry(.2,1.6,3.6),gm,4.5,.6,0);ramp.rotation.z=-1.2;
-  addTo(craft,new THREE.BoxGeometry(1.4,1.2,1.6),gm,-4.2,2.3,0);
-  craft.position.set(-2,-.2,SHORE-6.5);craft.rotation.y=-Math.PI/2;scene.add(craft)}
+const craft=PK.landingCraft();craft.position.set(-2,-.2,SHORE-6.5);craft.rotation.y=-Math.PI/2;scene.add(craft);
 // "Atlantic Wall" replica target (concrete, 3 m high, 2 m thick)
-const wall=new THREE.Group();{const cm=M(rep(TX.concrete,6,1.2),'#d6d0c4');
-  addTo(wall,new THREE.BoxGeometry(24,3,2),cm,0,1.5,0);for(let i=0;i<8;i++)addTo(wall,new THREE.BoxGeometry(.9,.12,2.1),new THREE.MeshStandardMaterial({color:'#a39c90'}),-10.5+i*3,3.05,0);
-  for(let i=0;i<9;i++){const t=addTo(wall,new THREE.ConeGeometry(.55,1.1,4),cm,-10+i*2.5,.55,-2.4);t.rotation.y=Math.PI/4}
+const wall=new THREE.Group();{const cm=M(rep(TX.concrete,6,1.2),'#d6d0c4'),cd=M(rep(TX.concrete,2,1),'#b9b2a4'),dk=new THREE.MeshStandardMaterial({color:'#4a463f',roughness:.9});
+  wall.add(mesh(grime(new THREE.BoxGeometry(24,3,2).translate(0,1.5,0),0,1.2,'#8f8676'),new THREE.MeshStandardMaterial({map:rep(TX.concrete,6,1.2),vertexColors:true,color:'#ece6da',emissive:'#3a3630',roughness:.95})));
+  addTo(wall,new THREE.BoxGeometry(24.3,.18,2.3),cd,0,3.09,0);
+  const seams=[],holes=[];[-1,1].forEach(k=>{[.75,1.5,2.25].forEach(y=>seams.push(new THREE.BoxGeometry(24,.03,.02).translate(0,y,k*1.01)));for(let i=-11;i<=11;i+=2)seams.push(new THREE.BoxGeometry(.03,3,.02).translate(i,1.5,k*1.01));
+    for(let i=-11.5;i<12;i+=1)for(const y of [.4,1.15,1.9,2.6])holes.push(new THREE.CylinderGeometry(.03,.03,.03,6).rotateX(Math.PI/2).translate(i,y,k*1.015))});
+  wall.add(mesh(mergeGeos(seams),dk,false));wall.add(mesh(mergeGeos(holes),dk,false));
+  for(let i=0;i<6;i++)addTo(wall,prof([[0,0],[1.2,0],[0,2.6]],.5,.04),cm,-10+i*4,0,0).rotation.y=-Math.PI/2,wall.children[wall.children.length-1].position.set(-10+i*4,0,1.0);
+  const reb=[];for(let i=0;i<30;i++)reb.push(new THREE.CylinderGeometry(.02,.02,.35,5).translate(-11.5+i*.8,3.33,(i%3-1)*.6));wall.add(mesh(mergeGeos(reb),new THREE.MeshStandardMaterial({color:'#6b3f2a',roughness:.8}),false));
+  for(let i=0;i<7;i++){const b=mesh(new THREE.DodecahedronGeometry(.25+R()*.2,0),cm);b.position.set(-11+R()*22,.15,-1.4-R()*.6);b.rotation.set(R()*3,R()*3,R()*3);wall.add(b)}
+  for(let i=0;i<9;i++){const tt=addTo(wall,new THREE.ConeGeometry(.55,1.1,4),cm,-10+i*2.5,.55,-2.4);tt.rotation.y=Math.PI/4}
   wall.position.set(34,0,WALLZ-4);scene.add(wall)}
 // dimension markers
 const dimM=new THREE.MeshBasicMaterial({color:'#ffd21f'});const dims=new THREE.Group();
@@ -541,25 +546,16 @@ dims.layers.set(L_FX);dims.traverse(o=>o.layers.set(L_FX));dims.position.set(21.
 // beach dressing: huts, deck chairs, umbrellas, bunting
 const beachSet=new THREE.Group();
 {const cols=[['#d94a3a','#f4f1ea'],['#3d6fb0','#f4f1ea'],['#e9b949','#f4f1ea'],['#3aa05a','#f4f1ea'],['#e07a9a','#f4f1ea']];
-  for(let i=0;i<7;i++){const x=-40+i*4.2;const [a,b]=cols[i%5];const h=new THREE.Group();
-    const c=document.createElement('canvas');c.width=64;c.height=64;const g=c.getContext('2d');for(let k=0;k<8;k++){g.fillStyle=k%2?a:b;g.fillRect(k*8,0,8,64)}const tx=new THREE.CanvasTexture(c);tx.colorSpace=THREE.SRGBColorSpace;
-    addTo(h,new THREE.BoxGeometry(2.0,2.2,1.8),new THREE.MeshStandardMaterial({map:tx,roughness:.9}),0,1.1,0);
-    const sh=new THREE.Shape();sh.moveTo(-1.2,0);sh.lineTo(1.2,0);sh.lineTo(0,.9);sh.closePath();const rg=new THREE.ExtrudeGeometry(sh,{depth:2.1,bevelEnabled:false});rg.translate(0,0,-1.05);addTo(h,rg,new THREE.MeshStandardMaterial({color:a,roughness:.8}),0,2.2,0);
-    addTo(h,new THREE.BoxGeometry(.9,1.5,.05),new THREE.MeshStandardMaterial({color:'#5a3a24'}),0,.75,.92);
-    h.position.set(x,0,-102.4);h.rotation.y=Math.PI;beachSet.add(h)}
-  for(let i=0;i<8;i++){const x=-36+i*3.4+(R()-.5)*.6;if(x>-19)continue;const z=-112+(i%3)*2.6;const [a]=cols[i%5];
-    const u=new THREE.Group();addTo(u,new THREE.CylinderGeometry(.04,.04,2.4,6),new THREE.MeshStandardMaterial({color:'#efe7d6'}),0,1.2,0);
-    const cone=addTo(u,new THREE.ConeGeometry(1.3,.6,10,1,true),new THREE.MeshStandardMaterial({color:a,roughness:.8,side:THREE.DoubleSide}),0,2.35,0);
-    const ch=new THREE.Group();ch.position.set(.8,0,.6);u.add(ch);addTo(ch,new THREE.BoxGeometry(.6,.05,1.2),new THREE.MeshStandardMaterial({color:a}),0,.4,0).rotation.x=-.5;
-    [-.28,.28].forEach(o=>addTo(ch,new THREE.BoxGeometry(.04,.5,.04),new THREE.MeshStandardMaterial({color:'#8a6038'}),o,.25,.2));
-    u.position.set(x,0,z);beachSet.add(u)}
+  for(let i=0;i<7;i++){const x=-40+i*4.2;const [a,b]=cols[i%5];const h=PK.beachHut(a,b);h.position.set(x,0,-101.6);h.rotation.y=Math.PI;beachSet.add(h)}
+  for(let i=0;i<8;i++){const x=-36+i*3.4+(R()-.5)*.6;if(x>-19)continue;const z=-112+(i%3)*2.6;const [a,b]=cols[i%5];
+    const u=PK.umbrella(a,b);u.position.set(x,0,z);beachSet.add(u);const ch=PK.deckChair(cols[(i+2)%5][0],b);ch.position.set(x+.9,0,z+.7);ch.rotation.y=-.6+i*.3;beachSet.add(ch)}
   scene.add(beachSet)}
 // pebble ridge for the generals to dive behind
 const ridge=new THREE.Group();{const pm=new THREE.MeshStandardMaterial({color:'#9a948a',roughness:1,flatShading:true});for(let i=0;i<40;i++){const r=mesh(new THREE.IcosahedronGeometry(.35+R()*.35,0),pm);r.position.set(10+i*.32,.2+R()*.2,-108.4+(R()-.5)*.8);r.scale.y=.7;ridge.add(r)}ridge.position.z=4.4;scene.add(ridge)}
 // steering cable (rebuilt each frame while visible)
 const cableMat=new THREE.MeshStandardMaterial({color:'#2a2624',roughness:.6,metalness:.4});let cableMesh=null;
 function setCable(pts){if(cableMesh){scene.remove(cableMesh);cableMesh.geometry.dispose()}cableMesh=mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),40,.04,6),cableMat,false,false);scene.add(cableMesh)}
-const winch=new THREE.Group();{const st=new THREE.MeshStandardMaterial({color:'#7a7d84',roughness:.5,metalness:.1});addTo(winch,new THREE.CylinderGeometry(.45,.45,1.2,16).rotateX(Math.PI/2),st,0,.7,0);addTo(winch,new THREE.BoxGeometry(1.4,.3,1.6),new THREE.MeshStandardMaterial({color:'#6b4a2e'}),0,.15,0);winch.position.set(-6,0,-112);scene.add(winch)}
+const winch=PK.winch();winch.position.set(-6,0,-112);scene.add(winch);
 
 // ---- 2D cards ----
 function cardPaper(g,w,h){g.beginPath();g.roundRect(14,14,w-28,h-28,26);g.fillStyle='#fbf4e4';g.fill();g.lineWidth=8;g.strokeStyle='#1b1519';g.stroke()}
@@ -651,6 +647,20 @@ function makeYear(text){
     m.position.z=i*.028;m.layers.set(L_CARD);grp.add(m)}
   grp.visible=false;scene.add(grp);return grp;
 }
+
+// keep 3D text inside the frame (and above the caption band) — scales down / slides it in camera space
+const _fb=new THREE.Box3(),_fv=new THREE.Vector3(),_fr=new THREE.Vector3(),_fu=new THREE.Vector3(),_fd=new THREE.Vector3();
+function fitFrame(obj,mx=.86,yTop=.9,yBot=-.06){
+  camera.updateMatrixWorld();obj.updateMatrixWorld(true);
+  const ext=()=>{_fb.setFromObject(obj);let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(let i=0;i<8;i++){_fv.set(i&1?_fb.max.x:_fb.min.x,i&2?_fb.max.y:_fb.min.y,i&4?_fb.max.z:_fb.min.z).project(camera);x0=Math.min(x0,_fv.x);x1=Math.max(x1,_fv.x);y0=Math.min(y0,_fv.y);y1=Math.max(y1,_fv.y)}return[x0,x1,y0,y1]};
+  let [x0,x1,y0,y1]=ext();const s=Math.min(1,2*mx/Math.max(1e-3,x1-x0),(yTop-yBot)/Math.max(1e-3,y1-y0));
+  if(s<1){obj.scale.multiplyScalar(s);obj.updateMatrixWorld(true);[x0,x1,y0,y1]=ext()}
+  let dx=0,dy=0;if(x0<-mx)dx=-mx-x0;else if(x1>mx)dx=mx-x1;if(y1>yTop)dy=yTop-y1;else if(y0<yBot)dy=yBot-y0;
+  if(dx||dy){camera.getWorldDirection(_fd);const d=_fv.copy(obj.position).sub(camera.position).dot(_fd);const hh=d*Math.tan(THREE.MathUtils.degToRad(camera.fov/2));
+    _fr.setFromMatrixColumn(camera.matrixWorld,0);_fu.setFromMatrixColumn(camera.matrixWorld,1);obj.position.addScaledVector(_fr,dx*hh*camera.aspect).addScaledVector(_fu,dy*hh)}
+}
+// captions are hidden while the same words are on screen as 3D text: CAP_HIDE.push([A('w1',n), A('w2',n,true)])
+const CAP_HIDE=[];
 const year1938=makeYear('1938'),year1935=makeYear('1935');
 const Y={y43:makeYear('1943'),m3:makeYear('3 M'),m2:makeYear('2 M'),ton:makeYear('2 TON'),t1:makeYear('THE GREAT'),t2:makeYear('PANJANDRUM'),m3b:makeYear('3 M'),y44:makeYear('1944')};
 // target reticle ("sasaran empuk")
@@ -753,6 +763,7 @@ function shotAt(t){for(let i=S.length-2;i>=0;i--)if(t>=S[i][0])return{id:S[i][1]
 const GOLDEN=[];
 const HOST_SHOTS=['h3b','rc1','rc2','cancel','final1','final2','final3'];
 // test run (story) and the final demo, as seconds since launch
+CAP_HIDE.push([A('1943'),A('1943',1,true)],[A('tiga',1),A('meter',1,true)],[A('dua',1),A('meter',2,true)],[A('tiga',2),A('meter',3,true)],[A('dua',3),A('ton',1,true)],[A('de'),A('panjandrum',1,true)],[A('1944'),A('1944',1,true)]);
 const T_RUN=A('roket',2)+.35,T_FAIL=A('mati')+.1,T_DEMO=A('januari')+.4,T_LOOSE=A('lepas'),T_TURN=A('berbalik'),T_BOOM=A('hancur')-.05;
 const K={y43:A('1943'),y44:A('1944'),snap:A('putus'),rc:A('lempar')};
 function runA(tt){ // straight up the beach, then the right-hand rockets die and it veers toward the crowd
@@ -851,6 +862,7 @@ for(let i=0;i<CAPS.length;i++){const nx=CAPS[i+1];CAPS[i].hold=nx?Math.min(nx.s,
 const capEl=document.getElementById('cap');let lastCap=-1;
 function captions(t){
   let idx=-1;for(let i=0;i<CAPS.length;i++){if(t>=CAPS[i].s&&t<CAPS[i].hold){idx=i;break}}
+  if(idx>=0&&CAP_HIDE.some(([h0,h1])=>CAPS[idx].s>=h0-.02&&CAPS[idx].s<h1))idx=-1;
   if(idx!==lastCap){lastCap=idx;capEl.innerHTML=idx>=0?`<span>${CAPS[idx].txt}</span>`:'';
     const sp=capEl.firstChild;if(sp){const fit=capEl.clientWidth*.96/Math.max(1,sp.offsetWidth);
       if(fit<1)sp.style.fontSize=(parseFloat(getComputedStyle(sp).fontSize)*fit).toFixed(2)+'px'}}
@@ -1015,7 +1027,7 @@ function update(t){
   dims.visible=sid==='wall2'||sid==='reveal2';if(sid==='reveal2')dims.position.set(.4,0,SHORE+1);else dims.position.set(21.4,0,WALLZ-2.6);
   // steering cables (mods3 / snap)
   const cabOn=['mods3','snap'].includes(sid);winch.visible=cabOn||sid==='mods2';
-  if(cabOn){const hub=V(-2,1.5,SHORE+1.0),wv=V(-6,.9,-112);let pts=[];
+  if(cabOn){const hub=V(-2,1.5,SHORE+1.0),wv=V(-6,1.03,-112);let pts=[];
     for(let i=0;i<=8;i++){const k=i/8;const p=hub.clone().lerp(wv,k);p.y=lerp(hub.y,wv.y,k)-Math.sin(Math.PI*k)*.35;pts.push(p)}
     if(sid==='snap'&&t>K.snap){const w=(t-K.snap);pts=pts.map((p,i)=>{const k=i/8;const amp=Math.max(0,1.8-w)*Math.sin(k*9-w*14)*k*1.4;return V(p.x+amp,Math.max(.05,p.y+amp*.6-w*.8*k),p.z)})}
     setCable(pts);cableMesh.visible=true}else if(cableMesh)cableMesh.visible=false;
@@ -1060,7 +1072,8 @@ function update(t){
     const talk=speaking(t)?+(.25+.75*Math.abs(Math.sin(t*15.7))).toFixed(1):0;
     redraw(host,{...st,talk,blink:blinkAt(t+1.7),bob:Math.round(Math.sin(t*3)*3),wind:+(Math.sin(t*1.7)*.8).toFixed(2)});billboardY(host)}
   // ---- big numbers / title ----
-  const numFx=(obj,t0,pos,sc,yaw=0)=>{const k=smoother(seg(t,t0-.05,t0+.45));obj.position.set(pos[0],lerp(pos[1]-2.4,pos[1],k),pos[2]);obj.scale.setScalar(sc*(lerp(.3,1,k)+Math.sin(Math.PI*k)*.12));obj.lookAt(camera.position);obj.rotateY(yaw)};
+  const numFx=(obj,t0,pos,sc,yaw=0)=>{const k=smoother(seg(t,t0-.05,t0+.45));if(k<=0){obj.visible=false;return}obj.position.set(pos[0],pos[1],pos[2]);obj.scale.setScalar(sc);obj.lookAt(camera.position);obj.rotateY(yaw);fitFrame(obj);
+    obj.scale.multiplyScalar(lerp(.3,1,k)+Math.sin(Math.PI*k)*.12);obj.position.y-=(1-k)*2.4};
   Y.y43.visible=sid==='y1943';if(Y.y43.visible)numFx(Y.y43,K.y43,[-18,6,-106],.75,0);
   Y.m3.visible=sid==='wall2';if(Y.m3.visible)numFx(Y.m3,A('tiga',1),[21.4,3.8,WALLZ-2.6],.32,0);
   Y.m2.visible=sid==='wall3';if(Y.m2.visible)numFx(Y.m2,A('dua',1),[34,5.4,WALLZ-4],.6,0);

@@ -12,7 +12,8 @@
     "render": "node tools/render.mjs",
     "render:all": "node tools/render.mjs --all",
     "status": "node tools/status.mjs",
-    "qa:shots": "node tools/qa-shots.mjs"
+    "qa:shots": "node tools/qa-shots.mjs",
+    "qa:props": "node tools/qa-props.mjs"
   },
   "dependencies": {
     "ffmpeg-static": "5.2.0",

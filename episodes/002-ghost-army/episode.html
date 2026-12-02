@@ -44,6 +44,7 @@ window.addEventListener('error',function(e){var d=document.getElementById('errbo
 </script>
 <script>__THREE__</script>
 <script>__CHARS__</script>
+<script>__PROPS__</script>
 <script>
 (function(){
 
@@ -364,6 +365,7 @@ function grime(geo,y0=.35,y1=1.35,mud='#6e5d47'){const p=geo.attributes.position
 function prof(pts,depth,bev=.04){const sh=new THREE.Shape();sh.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)sh.lineTo(pts[i][0],pts[i][1]);sh.closePath();
   const g=new THREE.ExtrudeGeometry(sh,{depth:depth-2*bev,bevelEnabled:true,bevelThickness:bev,bevelSize:bev,bevelSegments:2});g.translate(0,0,-(depth-2*bev)/2);return g}
 const oliveTex=rep(TX.olive,.7,.7);
+const PK=YTProps(THREE,{mesh,M,TX,rep,oliveTex,grime,prof,mergeGeos,L_FX});  // detailed prop kit (engine/props.js)
 const oliveV=new THREE.MeshStandardMaterial({map:oliveTex,vertexColors:true,roughness:.82,metalness:.06});
 const oliveM=new THREE.MeshStandardMaterial({map:oliveTex,roughness:.82,metalness:.06});
 const oliveD=new THREE.MeshStandardMaterial({map:oliveTex,color:'#b9bba6',roughness:.8,metalness:.08});
@@ -498,44 +500,16 @@ const flatTank=cloneTank(); flatTank.position.set(CAMP.x-8.8,0,-3.2);
 const rowTanks=[];for(let i=0;i<6;i++){const r=cloneTank();r.position.set(84+(i%3)*8.5,0,-6+Math.floor(i/3)*10+(i%3)*.6);r.rotation.y=(i%2?.08:-.05);rowTanks.push(r)}
 
 // --- inflatable field gun ---
-const cannon=new THREE.Group();{const m=olive('#767a4b',.55,0),d=new THREE.MeshStandardMaterial({color:'#2a2826',roughness:.9});
-  [-1,1].forEach(k=>{const w=new THREE.Group();w.position.set(0,.55,k*.95);w.rotation.x=Math.PI/2;cannon.add(w);w.add(mesh(new THREE.CylinderGeometry(.55,.55,.22,20),d));w.add(mesh(new THREE.CylinderGeometry(.42,.42,.25,16),m));w.add(mesh(new THREE.CylinderGeometry(.12,.12,.32,10),m))});
-  addTo(cannon,new THREE.BoxGeometry(.18,.18,2.0),m,0,.55,0);
-  addTo(cannon,prof([[-.1,.4],[.15,.4],[.25,1.6],[-.05,1.75]],1.9,.03),m,.35,0,0);
-  const b=addTo(cannon,new THREE.CylinderGeometry(.09,.13,2.6,14).rotateZ(-Math.PI/2),m,1.4,1.05,0);b.rotation.z=.08;
-  addTo(cannon,new THREE.CylinderGeometry(.16,.16,.5,14).rotateZ(-Math.PI/2),m,.45,1.0,0);
-  [-1,1].forEach(k=>{const tr=addTo(cannon,new THREE.BoxGeometry(2.6,.14,.16),m,-1.3,.32,k*.35);tr.rotation.z=.2;tr.rotation.y=k*.18});
-  cannon.position.set(CAMP.x+1,0,3.6);cannon.rotation.y=-.4;scene.add(cannon)}
+const cannon=PK.fieldGun(olive('#767a4b',.55,0));cannon.position.set(CAMP.x+1,0,3.6);cannon.rotation.y=-.4;scene.add(cannon);
 
 // --- generic WW2 single-engine plane (recon = grey, inflatable = olive) ---
-function makePlane(c1,c2){
-  const g=new THREE.Group(),m=new THREE.MeshStandardMaterial({map:oliveTex,color:c1,roughness:.6,metalness:.15}),m2=new THREE.MeshStandardMaterial({color:c2,roughness:.6,metalness:.15}),glass=new THREE.MeshStandardMaterial({color:'#9cc4d8',roughness:.15,metalness:.3,transparent:true,opacity:.85});
-  const pts=[[0.02,-4.4],[.22,-4.1],[.42,-2.6],[.66,-.6],[.78,1.4],[.76,3.0],[.62,3.7],[.02,3.75]].map(([r,y])=>new THREE.Vector2(r,y));
-  const fus=new THREE.LatheGeometry(pts,18);fus.rotateZ(-Math.PI/2);addTo(g,fus,m);
-  const wing=(span,root,tip,sweep)=>{const sh=new THREE.Shape();sh.moveTo(root*.6,0);sh.lineTo(tip*.6-sweep,span);sh.lineTo(-tip*.4-sweep,span);sh.lineTo(-root*.4,0);sh.lineTo(-tip*.4-sweep,-span);sh.lineTo(tip*.6-sweep,-span);sh.closePath();
-    const geo=new THREE.ExtrudeGeometry(sh,{depth:.12,bevelEnabled:true,bevelThickness:.04,bevelSize:.04,bevelSegments:2});geo.rotateX(Math.PI/2);return geo};
-  const w=addTo(g,wing(5.6,2.1,1.0,.25),m,.7,-.35,0);w.rotation.x=0;
-  [-1,1].forEach(k=>{const tipW=addTo(g,new THREE.BoxGeometry(.9,.06,.06),m2,.55,-.3,k*5.55)});
-  addTo(g,wing(2.0,1.1,.6,.15),m,-3.75,.05,0);
-  const fin=new THREE.Shape();fin.moveTo(.4,0);fin.lineTo(-.2,1.25);fin.lineTo(-.7,1.25);fin.lineTo(-.8,0);fin.closePath();
-  const fg=new THREE.ExtrudeGeometry(fin,{depth:.08,bevelEnabled:true,bevelThickness:.03,bevelSize:.03,bevelSegments:1});fg.translate(0,0,-.04);addTo(g,fg,m,-3.55,.2,0);
-  addTo(g,new THREE.CylinderGeometry(.8,.74,.7,20).rotateZ(-Math.PI/2),m2,3.35,0,0);
-  for(let i=0;i<8;i++){const a=i/8*Math.PI*2;const ex=addTo(g,new THREE.CylinderGeometry(.05,.05,.35,6).rotateZ(Math.PI/2),m2,2.8,Math.cos(a)*.7,Math.sin(a)*.7)}
-  const can=addTo(g,new THREE.SphereGeometry(.5,16,10),glass,.7,.62,0);can.scale.set(1.9,.75,.85);
-  const frame=new THREE.MeshStandardMaterial({color:c2,roughness:.6});[0.15,.75,1.35].forEach(x=>addTo(g,new THREE.TorusGeometry(.38,.03,5,14,Math.PI).rotateY(Math.PI/2),frame,x,.62,0));
-  const prop=new THREE.Group();prop.position.set(3.82,0,0);g.add(prop);addTo(prop,new THREE.ConeGeometry(.28,.5,14).rotateZ(-Math.PI/2),m2,.18,0,0);
-  for(let i=0;i<3;i++){const bl=addTo(prop,new THREE.BoxGeometry(.06,1.55,.2),new THREE.MeshStandardMaterial({color:'#2a2624',roughness:.7}),0,0,0);bl.geometry.translate(0,.78,0);bl.rotation.x=i/3*Math.PI*2}
-  const disc=mesh(new THREE.CircleGeometry(1.65,28).rotateY(Math.PI/2),new THREE.MeshBasicMaterial({color:'#222',transparent:true,opacity:.18,depthWrite:false}),false,false);disc.position.x=.05;disc.layers.set(L_FX);prop.add(disc);
-  [-1,1].forEach(k=>{addTo(g,new THREE.CylinderGeometry(.05,.05,1.0,6),m2,1.1,-.85,k*1.4);const wh=addTo(g,new THREE.CylinderGeometry(.3,.3,.14,14).rotateX(Math.PI/2),new THREE.MeshStandardMaterial({color:'#222',roughness:.9}),1.1,-1.4,k*1.4)});
-  addTo(g,new THREE.CylinderGeometry(.11,.11,.08,10).rotateX(Math.PI/2),new THREE.MeshStandardMaterial({color:'#222'}),-3.9,-.3,0);
-  g.userData.prop=prop;g.userData.disc=disc;return g;
-}
+function makePlane(c1,c2){return PK.plane({body:c1,trim:c2})}
 const recon=makePlane('#8b938c','#5f6660');recon.scale.setScalar(1);scene.add(recon);
-const rubberPlane=makePlane('#7a7e4d','#5a5c3a');rubberize(rubberPlane,'#7c7f4c');rubberPlane.position.set(CAMP.x+7,1.42,-4.5);rubberPlane.rotation.y=2.6;scene.add(rubberPlane);
+const rubberPlane=makePlane('#7a7e4d','#5a5c3a');rubberize(rubberPlane,'#7c7f4c');rubberPlane.position.set(CAMP.x+7,1.7,-4.5);rubberPlane.rotation.y=2.6;scene.add(rubberPlane);
 
 // --- sound truck with loudspeaker horns ---
 const truck=new THREE.Group();const speakerMouths=[];
-{const m=olive('#6c6e45'),d=new THREE.MeshStandardMaterial({color:'#2a2826',roughness:.9}),st=new THREE.MeshStandardMaterial({color:'#3b3834',roughness:.6,metalness:.45}),glass=new THREE.MeshStandardMaterial({color:'#2c3548',roughness:.3,metalness:.2});
+{const m=olive('#6c6e45'),d=new THREE.MeshStandardMaterial({color:'#2a2826',roughness:.9}),st=new THREE.MeshStandardMaterial({color:'#3b3834',roughness:.6,metalness:.12}),glass=new THREE.MeshStandardMaterial({color:'#2c3548',roughness:.3,metalness:.2});
   addTo(truck,new THREE.BoxGeometry(6.4,.25,1.5),st,0,.78,0);
   addTo(truck,grime(prof([[1.55,.9],[2.9,.9],[3.05,1.55],[2.95,1.75],[1.55,1.85]],1.7,.05)),new THREE.MeshStandardMaterial({map:oliveTex,vertexColors:true,color:'#6c6e45',roughness:.8}));
   addTo(truck,new THREE.BoxGeometry(.06,.6,1.1),st,3.08,1.25,0);for(let i=0;i<6;i++)addTo(truck,new THREE.BoxGeometry(.05,.55,.04),d,3.1,1.25,-.45+i*.18);
@@ -556,38 +530,28 @@ const truck=new THREE.Group();const speakerMouths=[];
     const horn=mesh(new THREE.CylinderGeometry(.62*s,.16*s,1.4*s,20,1,true).rotateZ(-Math.PI/2),new THREE.MeshStandardMaterial({color:'#5e6040',roughness:.6,metalness:.2,side:THREE.DoubleSide}));horn.position.x=.75*s;hg.add(horn);
     const dk=mesh(new THREE.CircleGeometry(.58*s,20).rotateY(Math.PI/2),new THREE.MeshBasicMaterial({color:'#141414'}),false,false);dk.position.x=1.38*s;dk.rotation.y=Math.PI;hg.add(dk);
     speakerMouths.push(hg)});
-  [[2.35,.5],[-1.0,.5],[-2.1,.5]].forEach(([x])=>[-1,1].forEach(k=>{const w=new THREE.Group();w.position.set(x,.5,k*.92);w.rotation.x=Math.PI/2;truck.add(w);w.add(mesh(new THREE.CylinderGeometry(.5,.5,.32,18),d));w.add(mesh(new THREE.CylinderGeometry(.28,.28,.35,12),st))}));
+  [[2.35],[-1.0],[-2.1]].forEach(([x])=>[-1,1].forEach(k=>{const w=PK.wheel(.5,.32);w.position.set(x,.5,k*.92);truck.add(w)}));
+  // bumper + winch, headlight guards, mirrors, running boards, fuel tank, spare wheel, jerrycans, tail lights, exhaust, tarp bows
+  addTo(truck,new THREE.BoxGeometry(.18,.2,2.1),st,3.2,.72,0);addTo(truck,new THREE.CylinderGeometry(.14,.14,.7,14).rotateX(Math.PI/2),st,3.35,.92,0);
+  [-1,1].forEach(k=>{addTo(truck,new THREE.TorusGeometry(.15,.015,5,12).rotateY(Math.PI/2),st,3.12,1.62,k*.6);
+    truck.add(mesh(PK.rodGeo(V(1.55,2.15,k*1.08),V(1.65,2.35,k*1.35),.015),st));addTo(truck,new THREE.BoxGeometry(.04,.22,.16),glass,1.66,2.42,k*1.38);
+    addTo(truck,new THREE.BoxGeometry(1.2,.05,.32),st,1.0,.62,k*1.0);addTo(truck,new THREE.BoxGeometry(.12,.12,.06),new THREE.MeshStandardMaterial({color:'#b3262c',roughness:.4}),-3.18,1.0,k*.85)});
+  addTo(truck,new THREE.CylinderGeometry(.22,.22,.7,16).rotateZ(Math.PI/2),m,.6,.62,-1.0);
+  {const sp=PK.wheel(.5,.32);sp.position.set(1.15,1.6,.0);sp.rotation.y=Math.PI/2;sp.scale.setScalar(.92);truck.add(sp)}
+  [0,1,2].forEach(i=>{addTo(truck,new THREE.BoxGeometry(.35,.48,.16),m,-2.6+i*.4,1.6,1.16);addTo(truck,new THREE.BoxGeometry(.04,.4,.17),st,-2.6+i*.4,1.6,1.16).rotation.x=.6});
+  addTo(truck,new THREE.CylinderGeometry(.04,.04,1.4,8),st,.15,1.6,-.95);
+  [-2.9,-1.4,-.2].forEach(x=>{const b=new THREE.TorusGeometry(1.08,.03,5,20,Math.PI);b.rotateY(Math.PI/2);addTo(truck,b,st,x,1.3,0)});
   truck.position.set(CAMP.x-24,0,0);truck.rotation.y=0;scene.add(truck)}
 // sound rings
 const rings=[];for(let i=0;i<9;i++){const r=new THREE.Mesh(new THREE.TorusGeometry(1,.06,6,40),new THREE.MeshBasicMaterial({color:'#fff6d6',transparent:true,opacity:0,depthWrite:false}));r.layers.set(L_FX);scene.add(r);rings.push(r)}
 
 // --- bulldozer + fake track marks ---
-const dozer=new THREE.Group();
-{const m=olive('#6f7046'),d=new THREE.MeshStandardMaterial({color:'#2a2826',roughness:.9}),st=new THREE.MeshStandardMaterial({color:'#3b3834',roughness:.6,metalness:.45});
-  const tc=document.createElement('canvas');tc.width=64;tc.height=16;{const c=tc.getContext('2d');c.fillStyle='#2b2a28';c.fillRect(0,0,64,16);c.fillStyle='#4a4743';for(let i=0;i<8;i++)c.fillRect(i*8,0,4,16)}
-  const tt=new THREE.CanvasTexture(tc);tt.wrapS=THREE.RepeatWrapping;tt.repeat.set(6,1);dozer.userData.tt=tt;
-  const tm=new THREE.MeshStandardMaterial({map:tt,roughness:.9});
-  [-1,1].forEach(k=>{addTo(dozer,new THREE.BoxGeometry(3.0,.7,.55),[tm,tm,tm,tm,d,d],0,.35,k*.95);for(let i=0;i<4;i++){const w=addTo(dozer,new THREE.CylinderGeometry(.22,.22,.6,12).rotateX(Math.PI/2),st,-1.1+i*.73,.33,k*.95)}});
-  addTo(dozer,grime(prof([[-1.4,.65],[1.3,.65],[1.3,1.35],[.2,1.45],[-1.4,1.45]],1.5,.05)),new THREE.MeshStandardMaterial({map:oliveTex,vertexColors:true,color:'#6f7046',roughness:.8}));
-  addTo(dozer,new THREE.CylinderGeometry(.07,.08,.9,8),st,.8,1.9,.35);
-  for(let i=0;i<4;i++)addTo(dozer,new THREE.CylinderGeometry(.04,.04,1.1,6),st,-1.2+(i%2)*1.0,2.0,(i<2?-1:1)*.6);
-  addTo(dozer,new THREE.BoxGeometry(1.2,.08,1.4),m,-.7,2.55,0);
-  addTo(dozer,new THREE.BoxGeometry(.5,.3,.5),d,-.7,1.6,0);
-  const blade=addTo(dozer,new THREE.CylinderGeometry(1.2,1.2,2.7,18,1,true,-.7,1.4).rotateX(Math.PI/2),new THREE.MeshStandardMaterial({map:oliveTex,color:'#666840',roughness:.7,side:THREE.DoubleSide}),1.0,.95,0);
-  [-1,1].forEach(k=>{const a=addTo(dozer,new THREE.BoxGeometry(1.4,.12,.12),st,1.3,.75,k*1.1);a.rotation.z=.25});
-  scene.add(dozer)}
+const dozer=PK.dozer();scene.add(dozer);
 const trackMarks=[-1.05,-.85,.85,1.05].map(z=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(1,.34).rotateX(-Math.PI/2).translate(.5,0,0),new THREE.MeshBasicMaterial({color:'#5a4a35',transparent:true,opacity:.55,depthWrite:false}));m.userData.z=z;m.layers.set(L_FX);scene.add(m);return m});
 const DOZ={x0:CAMP.x+10,x1:CAMP.x+28,z:9.5};
 
 // --- air compressor + hose to the flat tank ---
-const compressor=new THREE.Group();
-{const m=olive('#6f7046'),st=new THREE.MeshStandardMaterial({color:'#3b3834',roughness:.6,metalness:.45}),red=new THREE.MeshStandardMaterial({color:'#a8322c',roughness:.6});
-  addTo(compressor,new THREE.CylinderGeometry(.32,.32,1.3,16).rotateZ(Math.PI/2),red,0,.55,0);
-  addTo(compressor,new THREE.BoxGeometry(.7,.45,.6),m,.1,1.05,0);
-  addTo(compressor,new THREE.CylinderGeometry(.12,.12,.1,12),st,.1,1.32,0);
-  [-1,1].forEach(k=>addTo(compressor,new THREE.CylinderGeometry(.2,.2,.1,12).rotateX(Math.PI/2),st,-.45,.2,k*.35));
-  addTo(compressor,new THREE.BoxGeometry(.05,.6,.05),st,-.75,.75,0);
-  compressor.position.set(CAMP.x-11,0,.6);scene.add(compressor)}
+const compressor=PK.compressor();compressor.position.set(CAMP.x-11,0,.6);scene.add(compressor);
 const hose=mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V(CAMP.x-10.5,.55,.6),V(CAMP.x-9.6,.05,.4),V(CAMP.x-8.4,.05,-.6),V(CAMP.x-7.4,.25,-1.6)]),30,.06,8),new THREE.MeshStandardMaterial({color:'#1e1c1b',roughness:.9}));scene.add(hose);
 
 // --- gold medal (generic design) ---
@@ -716,6 +680,20 @@ function makeYear(text){
     m.position.z=i*.028;m.layers.set(L_CARD);grp.add(m)}
   grp.visible=false;scene.add(grp);return grp;
 }
+
+// keep 3D text inside the frame (and above the caption band) — scales down / slides it in camera space
+const _fb=new THREE.Box3(),_fv=new THREE.Vector3(),_fr=new THREE.Vector3(),_fu=new THREE.Vector3(),_fd=new THREE.Vector3();
+function fitFrame(obj,mx=.86,yTop=.9,yBot=-.06){
+  camera.updateMatrixWorld();obj.updateMatrixWorld(true);
+  const ext=()=>{_fb.setFromObject(obj);let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(let i=0;i<8;i++){_fv.set(i&1?_fb.max.x:_fb.min.x,i&2?_fb.max.y:_fb.min.y,i&4?_fb.max.z:_fb.min.z).project(camera);x0=Math.min(x0,_fv.x);x1=Math.max(x1,_fv.x);y0=Math.min(y0,_fv.y);y1=Math.max(y1,_fv.y)}return[x0,x1,y0,y1]};
+  let [x0,x1,y0,y1]=ext();const s=Math.min(1,2*mx/Math.max(1e-3,x1-x0),(yTop-yBot)/Math.max(1e-3,y1-y0));
+  if(s<1){obj.scale.multiplyScalar(s);obj.updateMatrixWorld(true);[x0,x1,y0,y1]=ext()}
+  let dx=0,dy=0;if(x0<-mx)dx=-mx-x0;else if(x1>mx)dx=mx-x1;if(y1>yTop)dy=yTop-y1;else if(y0<yBot)dy=yBot-y0;
+  if(dx||dy){camera.getWorldDirection(_fd);const d=_fv.copy(obj.position).sub(camera.position).dot(_fd);const hh=d*Math.tan(THREE.MathUtils.degToRad(camera.fov/2));
+    _fr.setFromMatrixColumn(camera.matrixWorld,0);_fu.setFromMatrixColumn(camera.matrixWorld,1);obj.position.addScaledVector(_fr,dx*hh*camera.aspect).addScaledVector(_fu,dy*hh)}
+}
+// captions are hidden while the same words are on screen as 3D text: CAP_HIDE.push([A('w1',n), A('w2',n,true)])
+const CAP_HIDE=[];
 const year1938=makeYear('1938'),year1935=makeYear('1935');
 const Y={y44:makeYear('1944'),n11:makeYear('1.100'),title:makeYear('GHOST ARMY'),km:makeYear('24 KM'),n40:makeYear('40.000'),y96:makeYear('1996'),y22:makeYear('2022')};
 // target reticle ("sasaran empuk")
@@ -818,6 +796,7 @@ const S=[
 function shotAt(t){for(let i=S.length-2;i>=0;i--)if(t>=S[i][0])return{id:S[i][1],t0:S[i][0],t1:S[i+1][0],i};return{id:'h1',t0:0,t1:S[1][0],i:0}}
 const GOLDEN=['secret1','secret2','open','y1996'];
 const HOST_SHOTS=['h3b','theater1','theater2','secret1','medal','final1','final2','final3'];
+CAP_HIDE.push([A('1944'),A('1944',1,true)],[A('seribu'),A('seratus',1,true)],[A('ghost'),A('army',1,true)],[A('dua',1),A('kilometer',1,true)],[A('empat',3),A('ribu',1,true)],[A('1996'),A('1996',1,true)],[A('2022'),A('2022',1,true)]);
 const K={lift0:A('empat'),lift1:A('mengangkatnya')+.2,inflate0:A('tinggal'),inflate1:A('jadi',1)+.15,
   plane0:A('sialnya')-.1,plane1:A('tank',4),deflate:A('imajinasi')-.1,
   y44:A('1944'),n11:A('seribu',1),n40:A('empat',3),y96:A('1996'),y22:A('2022'),dz0:A('buldoser'),dz1:A('palsu')+.4};
@@ -906,6 +885,7 @@ for(let i=0;i<CAPS.length;i++){const nx=CAPS[i+1];CAPS[i].hold=nx?Math.min(nx.s,
 const capEl=document.getElementById('cap');let lastCap=-1;
 function captions(t){
   let idx=-1;for(let i=0;i<CAPS.length;i++){if(t>=CAPS[i].s&&t<CAPS[i].hold){idx=i;break}}
+  if(idx>=0&&CAP_HIDE.some(([h0,h1])=>CAPS[idx].s>=h0-.02&&CAPS[idx].s<h1))idx=-1;
   if(idx!==lastCap){lastCap=idx;capEl.innerHTML=idx>=0?`<span>${CAPS[idx].txt}</span>`:'';
     const sp=capEl.firstChild;if(sp){const fit=capEl.clientWidth*.96/Math.max(1,sp.offsetWidth);
       if(fit<1)sp.style.fontSize=(parseFloat(getComputedStyle(sp).fontSize)*fit).toFixed(2)+'px'}}
@@ -1058,7 +1038,7 @@ function update(t){
   [flatTank,...rowTanks,cannon,rubberPlane,compressor,hose,truck,dozer].forEach(o=>o.visible=camp);
   setInflate(flatTank,t<K.inflate0?0:seg(t,K.inflate0+.25,K.inflate1));
   setInflate(cannon,sid==='meriamK'?.06:1);cannon.scale.y=sid==='meriamK'?.06:1;
-  rubberPlane.scale.set(1,sid==='pesawatK'?.06:1,1);rubberPlane.position.y=sid==='pesawatK'?.06:1.42;
+  rubberPlane.scale.set(1,sid==='pesawatK'?.06:1,1);rubberPlane.position.y=sid==='pesawatK'?.06:1.7;
   // squad lineup
   const sqOn=['unit','n1100'].includes(sid);squad.forEach((m,i)=>{m.visible=sqOn;if(!sqOn)return;const x=C-19+(i%5)*1.5+(Math.floor(i/5)%2)*.75,z=Math.floor(i/5)*-1.6+2.2;m.position.set(x,0,z);billboardY(m);shadowAt(x,z)});
   if(sqOn)redraw(giCard,{expr:'smirk',armL:[.15,.1],armR:[.15,.1],blink:blinkAt(t),bob:Math.round(Math.sin(t*2.6)*2)});
@@ -1088,7 +1068,7 @@ function update(t){
   recon.userData.prop.rotation.x=t*60;
   photo.visible=sid==='photo';if(photo.visible){photo.position.set(C+13,1.8,6.6);billboardY(photo);redraw(photo,{k:+clamp((t-A('nggak',1))/1.0).toFixed(2)})}
   // bulldozer making fake track marks
-  const dk=seg(t,K.dz0-.6,K.dz1);const dx=lerp(DOZ.x0,DOZ.x1,dk);dozer.position.set(dx,0,DOZ.z);dozer.rotation.y=0;dozer.userData.tt.offset.x=-dx*.3;
+  const dk=seg(t,K.dz0-.6,K.dz1);const dx=lerp(DOZ.x0,DOZ.x1,dk);dozer.position.set(dx,0,DOZ.z);dozer.rotation.y=0;dozer.userData.track(dx);
   trackMarks.forEach(m=>{m.visible=camp&&dk>0;m.position.set(DOZ.x0-1.4,.035,DOZ.z+m.userData.z);m.scale.x=Math.max(.001,dx-DOZ.x0)});
   dozer.position.y=Math.abs(Math.sin(t*9))*.02;
   // theater card + Opa
@@ -1122,7 +1102,8 @@ function update(t){
     redraw(host,{...st,talk,blink:blinkAt(t+1.7),bob:Math.round(Math.sin(t*3)*3),wind:+(Math.sin(t*1.7)*.8).toFixed(2)});billboardY(host);
   }
   // big numbers / title
-  const numFx=(obj,t0,pos,sc,yaw=0)=>{const k=smoother(seg(t,t0-.05,t0+.45));obj.position.set(pos[0],lerp(pos[1]-2.4,pos[1],k),pos[2]);obj.scale.setScalar(sc*(lerp(.3,1,k)+Math.sin(Math.PI*k)*.12));obj.lookAt(camera.position);obj.rotateY(yaw)};
+  const numFx=(obj,t0,pos,sc,yaw=0)=>{const k=smoother(seg(t,t0-.05,t0+.45));if(k<=0){obj.visible=false;return}obj.position.set(pos[0],pos[1],pos[2]);obj.scale.setScalar(sc);obj.lookAt(camera.position);obj.rotateY(yaw);fitFrame(obj);
+    obj.scale.multiplyScalar(lerp(.3,1,k)+Math.sin(Math.PI*k)*.12);obj.position.y-=(1-k)*2.4};
   Y.y44.visible=sid==='y1944';if(Y.y44.visible)numFx(Y.y44,K.y44,[-12,7.6,6],.7,0);
   Y.n11.visible=sid==='n1100';if(Y.n11.visible)numFx(Y.n11,K.n11,[C-15,3.6,1.0],.62,0);
   Y.title.visible=sid==='title';if(Y.title.visible)numFx(Y.title,A('ghost'),[C-13,5.0,3],.8,.06);

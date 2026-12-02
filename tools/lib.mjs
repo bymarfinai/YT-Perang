@@ -53,7 +53,8 @@ export function buildEpisode(slug) {
   const three = fs.readFileSync(path.join(ROOT, 'engine', 'three.iife.min.js'), 'utf8');
   // function replacers: the inserted code may contain "$&"-style sequences
   const chars = fs.readFileSync(path.join(ROOT, 'engine', 'chars.js'), 'utf8');
-  html = html.replace('__WORDS__', () => words).replace('__VOICE__', () => voice).replace('__THREE__', () => three).replace('__CHARS__', () => chars);
+  const props = fs.readFileSync(path.join(ROOT, 'engine', 'props.js'), 'utf8');
+  html = html.replace('__WORDS__', () => words).replace('__VOICE__', () => voice).replace('__THREE__', () => three).replace('__CHARS__', () => chars).replace('__PROPS__', () => props);
   fs.mkdirSync(DIST_DIR, { recursive: true });
   const out = path.join(DIST_DIR, slug + '.html');
   fs.writeFileSync(out, html);

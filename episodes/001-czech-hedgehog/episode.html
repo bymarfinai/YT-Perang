@@ -44,6 +44,7 @@ window.addEventListener('error',function(e){var d=document.getElementById('errbo
 </script>
 <script>__THREE__</script>
 <script>__CHARS__</script>
+<script>__PROPS__</script>
 <script>
 (function(){
 
@@ -364,6 +365,7 @@ function grime(geo,y0=.35,y1=1.35,mud='#6e5d47'){const p=geo.attributes.position
 function prof(pts,depth,bev=.04){const sh=new THREE.Shape();sh.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)sh.lineTo(pts[i][0],pts[i][1]);sh.closePath();
   const g=new THREE.ExtrudeGeometry(sh,{depth:depth-2*bev,bevelEnabled:true,bevelThickness:bev,bevelSize:bev,bevelSegments:2});g.translate(0,0,-(depth-2*bev)/2);return g}
 const oliveTex=rep(TX.olive,.7,.7);
+const PK=YTProps(THREE,{mesh,M,TX,rep,oliveTex,grime,prof,mergeGeos,L_FX});  // detailed prop kit (engine/props.js)
 const oliveV=new THREE.MeshStandardMaterial({map:oliveTex,vertexColors:true,roughness:.82,metalness:.06});
 const oliveM=new THREE.MeshStandardMaterial({map:oliveTex,roughness:.82,metalness:.06});
 const oliveD=new THREE.MeshStandardMaterial({map:oliveTex,color:'#b9bba6',roughness:.8,metalness:.08});
@@ -543,6 +545,20 @@ function makeYear(text){
     m.position.z=i*.028;m.layers.set(L_CARD);grp.add(m)}
   grp.visible=false;scene.add(grp);return grp;
 }
+
+// keep 3D text inside the frame (and above the caption band) — scales down / slides it in camera space
+const _fb=new THREE.Box3(),_fv=new THREE.Vector3(),_fr=new THREE.Vector3(),_fu=new THREE.Vector3(),_fd=new THREE.Vector3();
+function fitFrame(obj,mx=.86,yTop=.9,yBot=-.06){
+  camera.updateMatrixWorld();obj.updateMatrixWorld(true);
+  const ext=()=>{_fb.setFromObject(obj);let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(let i=0;i<8;i++){_fv.set(i&1?_fb.max.x:_fb.min.x,i&2?_fb.max.y:_fb.min.y,i&4?_fb.max.z:_fb.min.z).project(camera);x0=Math.min(x0,_fv.x);x1=Math.max(x1,_fv.x);y0=Math.min(y0,_fv.y);y1=Math.max(y1,_fv.y)}return[x0,x1,y0,y1]};
+  let [x0,x1,y0,y1]=ext();const s=Math.min(1,2*mx/Math.max(1e-3,x1-x0),(yTop-yBot)/Math.max(1e-3,y1-y0));
+  if(s<1){obj.scale.multiplyScalar(s);obj.updateMatrixWorld(true);[x0,x1,y0,y1]=ext()}
+  let dx=0,dy=0;if(x0<-mx)dx=-mx-x0;else if(x1>mx)dx=mx-x1;if(y1>yTop)dy=yTop-y1;else if(y0<yBot)dy=yBot-y0;
+  if(dx||dy){camera.getWorldDirection(_fd);const d=_fv.copy(obj.position).sub(camera.position).dot(_fd);const hh=d*Math.tan(THREE.MathUtils.degToRad(camera.fov/2));
+    _fr.setFromMatrixColumn(camera.matrixWorld,0);_fu.setFromMatrixColumn(camera.matrixWorld,1);obj.position.addScaledVector(_fr,dx*hh*camera.aspect).addScaledVector(_fu,dy*hh)}
+}
+// captions are hidden while the same words are on screen as 3D text: CAP_HIDE.push([A('w1',n), A('w2',n,true)])
+const CAP_HIDE=[];
 const year1938=makeYear('1938'),year1935=makeYear('1935');
 // target reticle ("sasaran empuk")
 const reticle=cardMesh(400,400,1.6,(g,s)=>{const r=s.r||1;g.translate(200,200);g.rotate(s.rot||0);
@@ -642,6 +658,7 @@ const HOST_SHOTS=['h3','analogy1','y1938d','final2','final3'];
 const TANK_HIDDEN=['h3','establish','e1935','town','border','field','beach','kyiv'];
 
 // key moments
+CAP_HIDE.push([A('1938'),A('1938',1,true)],[A('1935'),A('1935',1,true)]);
 const K={
   beam1:A('siku'),beam2:A('lagi',1)+.1,beam3:A('lagi',2)+.1,
   asm0:A('silangkan')+.05,asm1:A('selesai'),
@@ -746,6 +763,7 @@ for(let i=0;i<CAPS.length;i++){const nx=CAPS[i+1];CAPS[i].hold=nx?Math.min(nx.s,
 const capEl=document.getElementById('cap');let lastCap=-1;
 function captions(t){
   let idx=-1;for(let i=0;i<CAPS.length;i++){if(t>=CAPS[i].s&&t<CAPS[i].hold){idx=i;break}}
+  if(idx>=0&&CAP_HIDE.some(([h0,h1])=>CAPS[idx].s>=h0-.02&&CAPS[idx].s<h1))idx=-1;
   if(idx!==lastCap){lastCap=idx;capEl.innerHTML=idx>=0?`<span>${CAPS[idx].txt}</span>`:'';
     const sp=capEl.firstChild;if(sp){const fit=capEl.clientWidth*.96/Math.max(1,sp.offsetWidth);
       if(fit<1)sp.style.fontSize=(parseFloat(getComputedStyle(sp).fontSize)*fit).toFixed(2)+'px'}}
@@ -964,11 +982,11 @@ function update(t){
   if(treaty.visible){const k=clamp((t-shotAt(t).t0)/.3);treaty.position.set(2.4,lerp(.4,1.2,smoother(k)),-7.0);billboardY(treaty);redraw(treaty,{})}
   // year numbers
   year1938.visible=sid==='y1938a'&&t>=K.year-.05;
-  if(year1938.visible){const k=smoother(seg(t,K.year-.05,K.year+.45));year1938.position.set(.2,lerp(.8,3.7,k),-1.2);year1938.scale.setScalar(.6*(lerp(.3,1,k)+Math.sin(Math.PI*k)*.12));
-    year1938.lookAt(camera.position);year1938.rotateY(-.35)}
+  if(year1938.visible){const k=smoother(seg(t,K.year-.05,K.year+.45));year1938.position.set(.2,3.7,-1.2);year1938.scale.setScalar(.6);year1938.lookAt(camera.position);year1938.rotateY(-.35);fitFrame(year1938);
+    year1938.scale.multiplyScalar(lerp(.3,1,k)+Math.sin(Math.PI*k)*.12);year1938.position.y-=(1-k)*2.9}
   year1935.visible=sid==='e1935';
-  if(year1935.visible){const k=smoother(seg(t,K.y35-.05,K.y35+.45));year1935.position.set(6.0,lerp(1.6,4.2,k),-4.0);year1935.scale.setScalar(.42*(lerp(.3,1,k)+Math.sin(Math.PI*k)*.12));
-    year1935.lookAt(camera.position);year1935.rotateY(.3)}
+  if(year1935.visible){const k=smoother(seg(t,K.y35-.05,K.y35+.45));year1935.position.set(6.0,4.2,-4.0);year1935.scale.setScalar(.42);year1935.lookAt(camera.position);year1935.rotateY(.3);fitFrame(year1935);
+    year1935.scale.multiplyScalar(lerp(.3,1,k)+Math.sin(Math.PI*k)*.12);year1935.position.y-=(1-k)*2.6}
 
   // set dressing per shot
   kyivRow.forEach(h=>h.visible=sid==='kyiv');sandbags.visible=sid==='kyiv';
