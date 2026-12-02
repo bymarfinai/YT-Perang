@@ -1,6 +1,6 @@
 # Daftar Episode
 
-Target: **360 episode** · dibuat: **13** · idea: 0 · script: 6 · voiced: 0 · built: 5 · ready: 2 · rendered: 0 · posted: 0
+Target: **360 episode** · dibuat: **13** · idea: 0 · script: 0 · voiced: 0 · built: 11 · ready: 2 · rendered: 0 · posted: 0
 
 Status: `idea` → `script` → `voiced` → `built` → `ready` → `rendered` → `posted`
 
@@ -13,9 +13,9 @@ Status: `idea` → `script` → `voiced` → `built` → `ready` → `rendered` 
 | 005 | `005-project-azorian` | Project Azorian: Kapal Tambang Palsu Pencuri Kapal Selam | built · VO menyusul |  |  |
 | 006 | `006-emu-war` | Emu War: Australia Perang Lawan Burung dan Kalah | built · VO menyusul |  |  |
 | 007 | `007-pulau-run-manhattan` | Pulau Run: Ditukar dengan Manhattan | built · VO menyusul |  |  |
-| 008 | `008-kryptos` | Kryptos: Kode CIA yang Jawabannya Ketemu di Arsip | script · VO menyusul |  |  |
-| 009 | `009-f-117-nighthawk` | F-117: Pesawat Siluman Kotak-Kotak | script · VO menyusul |  |  |
-| 010 | `010-bom-kelelawar` | Bom Kelelawar: Pangkalan Sendiri yang Terbakar | script · VO menyusul |  |  |
-| 011 | `011-u2-dan-ufo` | U-2: Pesawat Mata-Mata yang Dikira UFO | script · VO menyusul |  |  |
-| 012 | `012-operation-northwoods` | Operation Northwoods: Rencana Serangan Palsu 1962 | script · VO menyusul |  |  |
-| 013 | `013-peta-kabur-monopoly` | Monopoly: Peta Kabur untuk Tawanan Perang | script · VO menyusul |  |  |
+| 008 | `008-kryptos` | Kryptos: Kode CIA yang Jawabannya Ketemu di Arsip | built · VO menyusul |  |  |
+| 009 | `009-f-117-nighthawk` | F-117: Pesawat Siluman Kotak-Kotak | built · VO menyusul |  |  |
+| 010 | `010-bom-kelelawar` | Bom Kelelawar: Pangkalan Sendiri yang Terbakar | built · VO menyusul |  |  |
+| 011 | `011-u2-dan-ufo` | U-2: Pesawat Mata-Mata yang Dikira UFO | built · VO menyusul |  |  |
+| 012 | `012-operation-northwoods` | Operation Northwoods: Rencana Serangan Palsu 1962 | built · VO menyusul |  |  |
+| 013 | `013-peta-kabur-monopoly` | Monopoly: Peta Kabur untuk Tawanan Perang | built · VO menyusul |  |  |

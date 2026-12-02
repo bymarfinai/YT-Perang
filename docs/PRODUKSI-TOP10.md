@@ -20,4 +20,4 @@ helper addTo/twins/shadowAt/cardPaper/backOut/pop3D/popCard, fitFrame, CAP_HIDE,
 | 010 | bom-kelelawar | Project X-Ray | comic | built (VO menyusul) |
 | 011 | u2-dan-ufo | U-2 dikira UFO | eerie | built (VO menyusul) |
 | 012 | operation-northwoods | Rencana false flag 1962 | spy | built (VO menyusul) |
-| 013 | peta-kabur-monopoly | MI9 & Monopoly | march | |
+| 013 | peta-kabur-monopoly | MI9 & Monopoly | march | built (VO menyusul) |

@@ -1145,6 +1145,64 @@
       return g;
     }
 
-    return { pentagonBld, watchtower, barbedFence, u2, airliner, suburbHouse, streetLamp, hangar, bat, batCanister, fuelTank, barracks, dentalChair, classicBuilding, loftGeo, plate, stealthJet, samMissile, samLauncher, radarVan, mainframe, shelter, parachute, cipherSculpture, archiveShelf, gavel, flag, galleon, nutmeg, balance, dutchHouse, windmill, skyscraper, oldCannon, truck30s, lewisGun, homestead, windpump, wheatClump, drillShip, trawler, submarine, claw, stiltHouse, tent, helicopter, patrolBoat, loudspeaker, reelRecorder, palm, jungleTree, fern, wheel, plane, dozer, compressor, fieldGun, landingCraft, winch, beachHut, umbrella, deckChair, rodGeo, stripeTex };
+    /* ---------------- generic property-trading board game with a secret cavity ---------------- */
+    function boardTex(o = {}) {
+      const c = document.createElement('canvas'); c.width = c.height = 1024; const g = c.getContext('2d'); g.fillStyle = '#d9ead3'; g.fillRect(0, 0, 1024, 1024); const S = 1024, k = 130, n = 9, w = (S - 2 * k) / n;
+      g.strokeStyle = '#1b1519'; g.lineWidth = 4; g.strokeRect(2, 2, S - 4, S - 4); g.strokeRect(k, k, S - 2 * k, S - 2 * k);
+      const cols = ['#8a4a2a', '#9ad0f0', '#d0508a', '#f09a2a', '#d23a2a', '#f2d23a', '#2e9a4a', '#2b4a9a'];
+      for (let side = 0; side < 4; side++) for (let i = 0; i < n; i++) { g.save(); g.translate(S / 2, S / 2); g.rotate(side * Math.PI / 2); g.translate(-S / 2, -S / 2); const x = k + i * w; g.strokeRect(x, S - k, w, k);
+        if (i % 3 !== 1) { g.fillStyle = cols[(side * 2 + (i > 4 ? 1 : 0)) % 8]; g.fillRect(x + 2, S - k + 2, w - 4, 30); g.strokeRect(x, S - k, w, 32); } g.fillStyle = 'rgba(27,21,25,.5)'; g.fillRect(x + 12, S - k + 60, w - 24, 8); g.fillRect(x + 18, S - k + 90, w - 36, 8); g.restore(); }
+      g.font = '900 24px Poppins, Arial'; g.fillStyle = '#1b1519'; g.textAlign = 'center';
+      const corner = (x, y, a, l1, l2, col) => { g.save(); g.translate(x, y); g.rotate(a); g.fillStyle = col; g.fillRect(-k / 2 + 6, -k / 2 + 6, k - 12, k - 12); g.fillStyle = '#1b1519'; g.fillText(l1, 0, -6); g.fillText(l2, 0, 22); g.restore(); };
+      corner(S - k / 2, S - k / 2, -Math.PI / 4, 'MULAI', '→', '#f4e6c0'); corner(k / 2, S - k / 2, Math.PI / 4, 'PENJARA', '', '#f0c9a0'); corner(k / 2, k / 2, Math.PI * .75, 'PARKIR', 'BEBAS', '#f4e6c0'); corner(S - k / 2, k / 2, -Math.PI * .75, 'MASUK', 'PENJARA', '#f0c9a0');
+      if (o.dot) { g.fillStyle = '#d0141a'; g.beginPath(); g.arc(k / 2 + 30, k / 2 + 34, 6, 0, 7); g.fill(); }
+      g.save(); g.translate(S / 2, S / 2); g.rotate(-Math.PI / 4); g.fillStyle = '#c0262c'; g.fillRect(-300, -60, 600, 120); g.strokeRect(-300, -60, 600, 120); g.fillStyle = '#fff'; g.font = '900 64px Poppins, Arial'; g.fillText('PAPAN DAGANG', 0, 22); g.restore();
+      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+    }
+    function silkMapTex() {
+      const c = document.createElement('canvas'); c.width = 512; c.height = 384; const g = c.getContext('2d'); g.fillStyle = '#efe3c8'; g.fillRect(0, 0, 512, 384); g.strokeStyle = 'rgba(120,90,60,.25)'; g.lineWidth = 1; for (let i = 0; i < 40; i++) { g.beginPath(); g.moveTo(0, i * 10); g.lineTo(512, i * 10 + 4); g.stroke(); }
+      g.fillStyle = '#9fc2a4'; g.beginPath(); g.moveTo(40, 300); g.bezierCurveTo(120, 200, 200, 260, 260, 180); g.bezierCurveTo(320, 100, 420, 140, 480, 60); g.lineTo(500, 360); g.lineTo(30, 360); g.closePath(); g.fill();
+      g.strokeStyle = '#3d6fb0'; g.lineWidth = 4; g.beginPath(); g.moveTo(60, 40); g.bezierCurveTo(160, 120, 140, 220, 260, 260); g.bezierCurveTo(340, 290, 400, 250, 470, 330); g.stroke();
+      g.strokeStyle = '#c0262c'; g.lineWidth = 3; g.setLineDash([10, 7]); g.beginPath(); g.moveTo(90, 330); g.lineTo(200, 240); g.lineTo(300, 200); g.lineTo(430, 90); g.stroke(); g.setLineDash([]);
+      g.fillStyle = '#1b1519'; [[90, 330], [200, 240], [300, 200], [430, 90]].forEach(([x, y]) => { g.beginPath(); g.arc(x, y, 6, 0, 7); g.fill(); }); g.font = '700 18px Georgia, serif'; g.fillText('→ PERBATASAN', 360, 70);
+      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+    }
+    function silkMap(o = {}) { const g = new THREE.Group(), W = o.w || 1.2, H = W * .75, geo = new THREE.PlaneGeometry(W, H, 20, 14); const base = geo.attributes.position.array.slice();
+      const m = mesh(geo, new THREE.MeshStandardMaterial({ map: silkMapTex(), roughness: .35, metalness: .05, side: THREE.DoubleSide }), true); g.add(m);
+      g.userData.wave = (t, amp = .06, fold = 0) => { const p = geo.attributes.position; for (let i = 0; i < p.count; i++) { const x = base[i * 3], y = base[i * 3 + 1]; const f = Math.max(0, fold); const xs = x * (1 - f * .85); p.setX(i, xs); p.setZ(i, Math.sin(x * 4 + t * 3) * amp + Math.cos(y * 5 + t * 2.3) * amp * .6 + (f > 0 ? Math.abs(Math.sin(x * 12)) * f * .08 : 0)); } p.needsUpdate = true; geo.computeVertexNormals(); };
+      g.userData.wave(0); return g; }
+    function gameBoard(o = {}) {
+      const g = new THREE.Group(), S = o.s || 1.0, boxM = std('#7a1e22', .6), card = std('#efe6cf', .8), dk = std('#2a2326', .7);
+      const base = new THREE.Group(); g.add(base); add(base, new THREE.BoxGeometry(S, .05, S), boxM, 0, .025, 0); merged(base, [-1, 1].flatMap(k => [at(new THREE.BoxGeometry(S, .06, .02), 0, .05, k * (S / 2 - .01)), at(new THREE.BoxGeometry(.02, .06, S), k * (S / 2 - .01), .05, 0)]), boxM, false);
+      const items = new THREE.Group(); base.add(items);
+      const mp = silkMap({ w: S * .5 }); mp.rotation.x = -Math.PI / 2; mp.position.set(-S * .15, .062, -S * .12); mp.scale.set(1, 1, 1); items.add(mp);
+      const cp = new THREE.Group(); cp.position.set(S * .28, .06, -S * .22); items.add(cp); add(cp, cyl(.06, .025, 'y', 20), std('#b8862a', .35, .15)); add(cp, cyl(.05, .005, 'y', 20), std('#f4f0e4', .5), 0, .014, 0); const nd = add(cp, new THREE.ConeGeometry(.008, .08, 4).rotateZ(-Math.PI / 2), std('#c0262c', .4), 0, .02, 0); cp.userData.needle = nd;
+      const saw = new THREE.Group(); saw.position.set(S * .25, .062, S * .08); items.add(saw); add(saw, new THREE.BoxGeometry(.32, .006, .025), steel); merged(saw, [...Array(14)].map((_, i) => at(new THREE.ConeGeometry(.006, .012, 3).rotateZ(Math.PI), -.15 + i * .022, 0, .016)), steel, false); add(saw, new THREE.BoxGeometry(.08, .02, .03), std('#6b4a30', .7), -.19, 0, 0);
+      const cash = new THREE.Group(); cash.position.set(-S * .12, .06, S * .25); items.add(cash); const bn = std('#9fb88a', .8), bn2 = std('#e8d6b0', .8); for (let i = 0; i < 6; i++) { add(cash, new THREE.BoxGeometry(.22, .004, .11), i < 3 ? bn : bn2, i * .01, i * .005, i * .008).rotation.y = i * .05; }
+      const top = new THREE.Group(); top.position.y = .06; g.add(top); const tm = mesh(new THREE.BoxGeometry(S * .98, .025, S * .98), [card, card, new THREE.MeshStandardMaterial({ map: boardTex(o), roughness: .7 }), card, card, card]); tm.position.y = .012; top.add(tm);
+      g.userData.top = top; g.userData.items = items; g.userData.map = mp; g.userData.compass = cp; g.userData.saw = saw; g.userData.cash = cash;
+      g.userData.open = a => { items.visible = a > .02; top.position.y = .06 + a * .5; top.rotation.x = -a * .5; top.position.z = -a * .25; }; g.userData.open(0); return g;
+    }
+    /* ---------------- printing press: frame, ink rollers, feed table, silk sheet ---------------- */
+    function printPress() {
+      const g = new THREE.Group(), iron = std('#3a3d42', .5, .12), green = painted('#4a5a4a', .6), brass = std('#b8862a', .35, .15), ink = std('#1b1519', .4);
+      merged(g, [-1, 1].map(k => at(new THREE.BoxGeometry(2.4, 1.8, .14), 0, .9, k * .8)), green); add(g, new THREE.BoxGeometry(2.6, .2, 1.8), iron, 0, .1, 0);
+      const rollers = [[0, 1.3, .32], [-.6, 1.1, .2], [.6, 1.1, .2], [0, .8, .26]].map(([x, y, r]) => { const m = add(g, cyl(r, 1.5, 'z', 20), ink, x, y, 0); return m; });
+      merged(g, rollers.map(m => at(cyl(.05, 1.8, 'z', 8), m.position.x, m.position.y, 0)), brass, false);
+      add(g, new THREE.BoxGeometry(1.4, .06, 1.4), iron, 1.8, .95, 0); add(g, new THREE.BoxGeometry(1.4, .06, 1.4), iron, -1.8, .95, 0); merged(g, [[1.8, .5], [-1.8, .5]].flatMap(([x]) => [-1, 1].flatMap(a => [-1, 1].map(b => at(new THREE.BoxGeometry(.08, .95, .08), x + a * .6, .47, b * .6)))), iron);
+      const wh = add(g, new THREE.TorusGeometry(.5, .05, 6, 20), iron, 0, 1.0, 1.0); merged(g, [0, 1, 2].map(i => at(new THREE.BoxGeometry(.9, .04, .04), 0, 1.0, 1.0).rotateZ(0)), iron, false); add(g, cyl(.08, .2, 'z', 10), brass, 0, 1.0, 1.0);
+      const sheet = mesh(new THREE.PlaneGeometry(1.2, .9, 10, 6), new THREE.MeshStandardMaterial({ map: silkMapTex(), roughness: .35, side: THREE.DoubleSide }), false); sheet.rotation.x = -Math.PI / 2; sheet.position.set(-1.8, .99, 0); g.add(sheet);
+      g.userData.rollers = rollers; g.userData.wheel = wh; g.userData.sheet = sheet; return g;
+    }
+    /* ---------------- relief parcel: cardboard box, twine cross, label, wax seal ---------------- */
+    function parcel(o = {}) {
+      const g = new THREE.Group(), W = o.w || .6, H = o.h || .35, D = o.d || .45, card = std(o.color || '#c9a46a', .95), tw = std('#d8c9a0', .9);
+      add(g, new THREE.BoxGeometry(W, H, D), card, 0, H / 2, 0); add(g, new THREE.BoxGeometry(W * 1.01, .04, .03), std('#8a6a3a', .8), 0, H - .01, 0);
+      merged(g, [at(new THREE.BoxGeometry(W + .01, H + .01, .015), 0, H / 2, 0), at(new THREE.BoxGeometry(.015, H + .01, D + .01), 0, H / 2, 0), at(new THREE.BoxGeometry(W + .01, .015, .015), 0, H + .005, 0)], tw, false);
+      add(g, new THREE.TorusGeometry(.04, .01, 4, 10).rotateX(Math.PI / 2), tw, 0, H + .01, 0); const lab = mesh(new THREE.PlaneGeometry(W * .45, H * .45), new THREE.MeshStandardMaterial({ color: '#f4f0e4', roughness: .8 }), false); lab.position.set(-W * .2, H * .5, D / 2 + .002); g.add(lab);
+      add(g, cyl(.035, .01, 'z', 12), std('#9a1e22', .5), W * .3, H * .3, D / 2 + .004); g.userData.label = lab; return g;
+    }
+
+    return { gameBoard, silkMap, printPress, parcel, pentagonBld, watchtower, barbedFence, u2, airliner, suburbHouse, streetLamp, hangar, bat, batCanister, fuelTank, barracks, dentalChair, classicBuilding, loftGeo, plate, stealthJet, samMissile, samLauncher, radarVan, mainframe, shelter, parachute, cipherSculpture, archiveShelf, gavel, flag, galleon, nutmeg, balance, dutchHouse, windmill, skyscraper, oldCannon, truck30s, lewisGun, homestead, windpump, wheatClump, drillShip, trawler, submarine, claw, stiltHouse, tent, helicopter, patrolBoat, loudspeaker, reelRecorder, palm, jungleTree, fern, wheel, plane, dozer, compressor, fieldGun, landingCraft, winch, beachHut, umbrella, deckChair, rodGeo, stripeTex };
   };
 })(typeof window !== 'undefined' ? window : globalThis);
