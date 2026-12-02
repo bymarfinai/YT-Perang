@@ -1104,6 +1104,47 @@
       return g;
     }
 
-    return { u2, airliner, suburbHouse, streetLamp, hangar, bat, batCanister, fuelTank, barracks, dentalChair, classicBuilding, loftGeo, plate, stealthJet, samMissile, samLauncher, radarVan, mainframe, shelter, parachute, cipherSculpture, archiveShelf, gavel, flag, galleon, nutmeg, balance, dutchHouse, windmill, skyscraper, oldCannon, truck30s, lewisGun, homestead, windpump, wheatClump, drillShip, trawler, submarine, claw, stiltHouse, tent, helicopter, patrolBoat, loudspeaker, reelRecorder, palm, jungleTree, fern, wheel, plane, dozer, compressor, fieldGun, landingCraft, winch, beachHut, umbrella, deckChair, rodGeo, stripeTex };
+    /* ---------------- five-sided defence HQ: concentric rings, window bands, courtyard ---------------- */
+    function pentagonBld(o = {}) {
+      const g = new THREE.Group(), R = o.r || 40, H = o.h || 7;
+      const c = document.createElement('canvas'); c.width = 256; c.height = 64; const x = c.getContext('2d'); x.fillStyle = '#d9d3c4'; x.fillRect(0, 0, 256, 64); x.fillStyle = '#4a5462';
+      for (let r = 0; r < 4; r++) for (let i = 0; i < 16; i++) x.fillRect(4 + i * 16, 6 + r * 15, 9, 9); const wt = new THREE.CanvasTexture(c); wt.colorSpace = THREE.SRGBColorSpace; wt.wrapS = wt.wrapT = THREE.RepeatWrapping; wt.repeat.set(.06, .14);
+      const wall = new THREE.MeshStandardMaterial({ map: wt, roughness: .8 }), roof = std('#8e9196', .85), lit = new THREE.MeshBasicMaterial({ color: '#ffe2a0' });
+      const pent = r => [...Array(5)].map((_, i) => { const a = i / 5 * Math.PI * 2 + Math.PI / 2; return new THREE.Vector2(Math.cos(a) * r, Math.sin(a) * r); });
+      [[R, R * .84, H], [R * .78, R * .62, H + .4], [R * .56, R * .42, H + .8]].forEach(([ro, ri, h]) => { const sh = new THREE.Shape(pent(ro)); sh.holes.push(new THREE.Path(pent(ri).reverse()));
+        const e = new THREE.ExtrudeGeometry(sh, { depth: h, bevelEnabled: false }); e.rotateX(-Math.PI / 2); add(g, e, wall);
+        const rs = new THREE.Shape(pent(ro + .3)); rs.holes.push(new THREE.Path(pent(ri - .3).reverse())); const rg = new THREE.ExtrudeGeometry(rs, { depth: .3, bevelEnabled: false }); rg.rotateX(-Math.PI / 2); add(g, rg, roof, 0, h, 0); });
+      const cy = mesh(new THREE.CircleGeometry(R * .4, 5).rotateX(-Math.PI / 2).rotateY(Math.PI / 10), std('#6f9a4a', .9), false, true); cy.position.y = .05; g.add(cy);
+      add(g, cyl(1.6, 2, 'y', 12), std('#e8e2d2', .7), 0, 1, 0); add(g, new THREE.ConeGeometry(2.2, 1.4, 12), std('#5a6a5a', .7), 0, 2.7, 0);
+      const pk = mesh(new THREE.PlaneGeometry(R * 2.6, R * 2.6).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ map: rep(TX.road, 30, 30), color: '#6a6b6e', roughness: .9 }), false, true); pk.position.y = .02; g.add(pk);
+      const lw = []; for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2 + Math.PI / 2 + Math.PI / 5; for (let k = -3; k <= 3; k++) { const b = new THREE.BoxGeometry(2.2, .8, .1); b.translate(k * 5, H * .5, 0); b.rotateY(-a + Math.PI / 2); b.translate(Math.cos(a) * R * .81 * 1.0, 0, -Math.sin(a) * R * .81); lw.push(b); } }
+      const lights = mesh(mergeGeos(lw), lit, false); lights.layers.set(L_FX); lights.visible = false; g.add(lights); g.userData.lights = lights; return g;
+    }
+    /* ---------------- guard watchtower: braced legs, platform, hut, ladder, searchlight ---------------- */
+    function watchtower(o = {}) {
+      const g = new THREE.Group(), H = o.h || 6, wood = new THREE.MeshStandardMaterial({ map: rep(TX.wood, 1, 3), color: o.color || '#8a6a46', roughness: .85 }), roofM = std('#4a4440', .8);
+      const L = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([x, z]) => [x * 1.4, z * 1.4]);
+      merged(g, L.map(([x, z]) => rodGeo(V(x * 1.25, 0, z * 1.25), V(x, H, z), .1, 6)), wood);
+      const br = []; for (let lv = 0; lv < 3; lv++) { const y0 = lv * H / 3 + .3, y1 = (lv + 1) * H / 3 - .2, f0 = 1.25 - .25 * lv / 3, f1 = 1.25 - .25 * (lv + 1) / 3;
+        for (let i = 0; i < 4; i++) { const [ax, az] = L[i], [bx, bz] = L[(i + 1) % 4]; br.push(rodGeo(V(ax * f0, y0, az * f0), V(bx * f1, y1, bz * f1), .05, 4), rodGeo(V(bx * f0, y0, bz * f0), V(ax * f1, y1, az * f1), .05, 4)); } }
+      merged(g, br, wood, false); add(g, new THREE.BoxGeometry(3.4, .15, 3.4), wood, 0, H, 0);
+      merged(g, [-1, 1].flatMap(k => [at(new THREE.BoxGeometry(3.4, .9, .08), 0, H + .5, k * 1.66), at(new THREE.BoxGeometry(.08, .9, 3.4), k * 1.66, H + .5, 0)]), wood);
+      merged(g, [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([x, z]) => at(new THREE.BoxGeometry(.1, 2.2, .1), x * 1.6, H + 1.1, z * 1.6)), wood);
+      const rf = new THREE.ConeGeometry(2.7, 1.1, 4); rf.rotateY(Math.PI / 4); add(g, rf, roofM, 0, H + 2.7, 0);
+      merged(g, [...Array(Math.round(H / .4))].map((_, i) => at(new THREE.BoxGeometry(.6, .05, .05), 0, .3 + i * .4, 1.9 + (H - i * .4) * .0)), wood, false); merged(g, [-1, 1].map(k => rodGeo(V(k * .3, 0, 2.3), V(k * .3, H, 1.72), .04, 4)), wood, false);
+      const sl = new THREE.Group(); sl.position.set(1.2, H + 1.2, 1.2); g.add(sl); add(sl, cyl(.25, .4, 'z', 12, .3), std('#3a3c40', .5, .1), 0, 0, .1); const lens = mesh(new THREE.CircleGeometry(.24, 12), new THREE.MeshBasicMaterial({ color: '#fff6d0' }), false); lens.position.z = .31; lens.layers.set(L_FX); sl.add(lens);
+      g.userData.light = sl; g.userData.lens = lens; return g;
+    }
+    /* ---------------- barbed-wire fence (along x): posts, wires, barbs, concertina coil ---------------- */
+    function barbedFence(len = 20, o = {}) {
+      const g = new THREE.Group(), post = new THREE.MeshStandardMaterial({ map: rep(TX.wood, 1, 2), color: '#7a5a3a', roughness: .9 }), wire = std('#5a5a58', .5, .15); const n = Math.round(len / 2.5);
+      merged(g, [...Array(n + 1)].map((_, i) => at(cyl(.07, 2.4, 'y', 6), -len / 2 + i * len / n, 1.2, 0)), post);
+      merged(g, [.4, .9, 1.4, 1.9].map(y => at(cyl(.012, len, 'x', 4), 0, y, 0)), wire, false);
+      const b = []; for (let i = 0; i < len * 2; i++) [.4, .9, 1.4, 1.9].forEach(y => { const x = -len / 2 + i * .5 + .25; b.push(at(new THREE.BoxGeometry(.012, .1, .012).rotateX(.8), x, y, 0), at(new THREE.BoxGeometry(.012, .1, .012).rotateX(-.8), x, y, 0)); });
+      merged(g, b, wire, false); if (o.coil !== false) { const cs = []; for (let i = 0; i < len * 3; i++) { const t = new THREE.TorusGeometry(.28, .01, 3, 10); t.rotateY(Math.PI / 2 + .25); cs.push(at(t, -len / 2 + i / 3, 2.6, 0)); } merged(g, cs, wire, false); }
+      return g;
+    }
+
+    return { pentagonBld, watchtower, barbedFence, u2, airliner, suburbHouse, streetLamp, hangar, bat, batCanister, fuelTank, barracks, dentalChair, classicBuilding, loftGeo, plate, stealthJet, samMissile, samLauncher, radarVan, mainframe, shelter, parachute, cipherSculpture, archiveShelf, gavel, flag, galleon, nutmeg, balance, dutchHouse, windmill, skyscraper, oldCannon, truck30s, lewisGun, homestead, windpump, wheatClump, drillShip, trawler, submarine, claw, stiltHouse, tent, helicopter, patrolBoat, loudspeaker, reelRecorder, palm, jungleTree, fern, wheel, plane, dozer, compressor, fieldGun, landingCraft, winch, beachHut, umbrella, deckChair, rodGeo, stripeTex };
   };
 })(typeof window !== 'undefined' ? window : globalThis);
