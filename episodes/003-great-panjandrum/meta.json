@@ -1,0 +1,24 @@
+{
+  "no": 3,
+  "slug": "003-great-panjandrum",
+  "title": "Great Panjandrum: roda roket yang lepas kendali",
+  "status": "built",
+  "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
+  "duration": 70.4,
+  "sources": [
+    "https://en.wikipedia.org/wiki/Panjandrum",
+    "https://the-past.com/shorts/ideas/back-to-the-drawing-board-the-great-panjandrum/",
+    "https://www.amusingplanet.com/2024/07/panjandrum-wacky-ww2-era-failed-weapon.html"
+  ],
+  "caption": "Senjata rahasia Inggris ini dibuat untuk menembus Tembok Atlantik… tapi malah mengejar penontonnya sendiri 🎡🚀",
+  "hashtags": [
+    "#sejarah",
+    "#perangduniakedua",
+    "#ww2",
+    "#panjandrum",
+    "#senjatagagal",
+    "#3danimation"
+  ],
+  "vo_pending": true,
+  "note": "VO belum ada (kredit ElevenLabs habis). voice.mp3 = placeholder hening, words.json = timing ESTIMASI (tools/estimate-words.mjs). Saat VO siap: generate tts.txt dengan Tigor, 1 take -> ganti voice.mp3 + words.json (Scribe) -> npm run qa:shots 003 -> status ready."
+}

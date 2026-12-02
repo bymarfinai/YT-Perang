@@ -90,3 +90,16 @@ Langkah 2–5 dikerjakan oleh Claude (skill `motion-shorts-3d`, proyek "Motion g
 
 - Narasi dan musik dibuat orisinal (musik mars disintesis WebAudio). Aset 3D generik, tanpa lambang atau insignia rezim. Konten bersifat edukatif.
 - Halaman episode juga bisa dibuka langsung di browser (`dist\NNN-....html`) lalu ketuk untuk memutar.
+
+## Episode tanpa VO dulu ("VO menyusul")
+
+Kalau kredit ElevenLabs habis, animasi tetap bisa dibangun:
+
+1. Tulis `tts.txt`, lalu `node tools/estimate-words.mjs episodes/NNN-.../tts.txt > episodes/NNN-.../words.json` (estimasi rata-rata meleset ±0,6 s).
+2. Pasang `voice.mp3` hening sebagai placeholder dan set `meta.json`: `"status": "built", "vo_pending": true`.
+3. Bangun animasi + `npm run qa:shots NNN` (cek frame tengah tiap shot, shot > 3,2 s ditandai).
+4. Saat kredit ada: generate `tts.txt` dengan suara Tigor, **1 take**, ganti `voice.mp3`, transkrip Scribe → `words.json`,
+   hapus `vo_pending`, jalankan `npm run qa:shots NNN` lagi, lalu set status `ready`. Semua shot ikut timing baru otomatis
+   karena anchor memakai `A('kata', n)`.
+
+`npm run render` menolak episode `vo_pending` kecuali `--preview`.

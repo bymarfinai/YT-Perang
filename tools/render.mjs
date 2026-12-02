@@ -40,6 +40,11 @@ if (opts.all) {
     return m.status === 'ready' && (opts.force || !fs.existsSync(path.join(OUT_DIR, s + '.mp4')));
   });
 } else slugs = positional.map(resolveEpisode);
+slugs = slugs.filter(s => {
+  if (!readMeta(s).vo_pending || opts.preview) return true;
+  console.log(`⚠ ${s}: VO belum ada (voice.mp3 masih placeholder hening). Pakai --preview untuk cek gambar saja.`);
+  return false;
+});
 if (!slugs.length) {
   console.log(opts.all ? 'Tidak ada episode berstatus "ready" yang belum di-render.' : 'Pakai: npm run render 001   (lihat README)');
   process.exit(0);

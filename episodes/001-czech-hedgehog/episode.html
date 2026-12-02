@@ -1028,7 +1028,7 @@ function loop(){
 }
 if(RENDER){
   startEl.style.display='none';
-  window.__END=END;window.__FPS=FPS;
+  window.__END=END;window.__FPS=FPS;window.__SHOTS=S.map(s=>[s[0],s[1]]);
   window.__drawFrame=t=>{drawFrame(t);return true};
   window.__gpu=(()=>{const gl=renderer.getContext();const e=gl.getExtension('WEBGL_debug_renderer_info');return e?gl.getParameter(e.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER)})();
   window.__renderAudio=async()=>{const sr=48000;const oc=new OfflineAudioContext(2,Math.ceil(sr*END),sr);const vb=await decodeVoice(oc);buildMix(oc,0,vb);const buf=await oc.startRendering();return wavBase64(buf)};
