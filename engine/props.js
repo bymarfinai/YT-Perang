@@ -804,6 +804,156 @@
       g.userData.muzzle = V(1.4, 1.05, 0); return g;
     }
 
-    return { flag, galleon, nutmeg, balance, dutchHouse, windmill, skyscraper, oldCannon, truck30s, lewisGun, homestead, windpump, wheatClump, drillShip, trawler, submarine, claw, stiltHouse, tent, helicopter, patrolBoat, loudspeaker, reelRecorder, palm, jungleTree, fern, wheel, plane, dozer, compressor, fieldGun, landingCraft, winch, beachHut, umbrella, deckChair, rodGeo, stripeTex };
+
+    /* ---------------- S-shaped copper cipher screen + petrified log + granite slabs (generic) ---------------- */
+    function cipherSculpture(o = {}) {
+      const g = new THREE.Group(); const c = document.createElement('canvas'); c.width = 1024; c.height = 512; const x2 = c.getContext('2d');
+      x2.fillStyle = '#9a5a32'; x2.fillRect(0, 0, 1024, 512); for (let i = 0; i < 900; i++) { x2.fillStyle = `rgba(${60 + Math.random() * 40},${140 + Math.random() * 60},${120 + Math.random() * 40},${Math.random() * .25})`; x2.fillRect(Math.random() * 1024, Math.random() * 512, 30, 6); }
+      x2.font = '700 26px "Courier New", monospace'; x2.fillStyle = '#1a0f0a'; const A2 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'; let rs = 12345; const rnd = () => (rs = (rs * 16807) % 2147483647) / 2147483647;
+      for (let y = 30; y < 512; y += 30) { let line = ''; for (let i = 0; i < 62; i++) line += A2[Math.floor(rnd() * 26)]; x2.fillText(line, 12, y); }
+      const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 4;
+      const W = 6.5, H = 3.2, pg = new THREE.PlaneGeometry(W, H, 48, 8); const p = pg.attributes.position;
+      for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i); const f = x / W; p.setZ(i, Math.sin(f * Math.PI * 2) * .9 + Math.sin((y / H) * Math.PI) * .15 * f); p.setY(i, y + H / 2 + .5); }
+      pg.computeVertexNormals(); const cu = new THREE.MeshStandardMaterial({ map: tx, roughness: .45, metalness: .25, side: THREE.DoubleSide }); const sheet = add(g, pg, cu);
+      const edge = y => { const pts = []; for (let i = 0; i <= 48; i++) { const x = -W / 2 + W * i / 48, f = x / W; pts.push(V(x, y, Math.sin(f * Math.PI * 2) * .9 + Math.sin((y - .5) / H * Math.PI) * .15 * f)); } return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 60, .045, 6); };
+      merged(g, [edge(.5), edge(.5 + H)], std('#6e3e22', .5, .2), false);
+      add(g, new THREE.BoxGeometry(W + .6, .5, 2.4), std('#8a8d92', .7), 0, .25, 0);
+      const log = add(g, cyl(.55, 3.6, 'x', 14), std('#a08a6a', .9, 0, { flatShading: true }), -1.4, .95, 1.8); log.rotation.y = .25; add(g, cyl(.56, .05, 'x', 14), std('#c9a46a', .6), .4, .95, 2.2).rotation.y = .25;
+      merged(g, [[3.8, -1.2, .3], [4.6, 1.4, -.2], [-4.4, -1.6, .5]].map(([x, z, r]) => { const b = new THREE.BoxGeometry(.5, 2.2 + r, 1.4); b.rotateY(r); return at(b, x, 1.1, z); }), std('#7a7e84', .8));
+      g.userData.sheet = sheet; g.userData.tex = tx; g.userData.canvas = c; return g;
+    }
+    /* ---------------- archive shelving with document boxes ---------------- */
+    function archiveShelf(o = {}) {
+      const g = new THREE.Group(), st = std('#9aa0a8', .5, .1), box = std('#c9b08a', .85), lab = std('#f2ece1', .8); const W = o.w || 4, L = o.levels || 5;
+      merged(g, [[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([x, z]) => at(new THREE.BoxGeometry(.06, L * .5 + .2, .06), x * W / 2, (L * .5 + .2) / 2, z * .32)), st);
+      merged(g, [...Array(L + 1)].map((_, i) => at(new THREE.BoxGeometry(W, .03, .66), 0, .08 + i * .5, 0)), st);
+      const bx = [], lb = []; let r = 7; const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647;
+      for (let l = 0; l < L; l++) { let x = -W / 2 + .05; while (x < W / 2 - .4) { const w = .3 + rnd() * .12; if (rnd() > .08) { bx.push(at(new THREE.BoxGeometry(w - .03, .32, .5), x + w / 2, .1 + l * .5 + .16, 0)); lb.push(at(new THREE.BoxGeometry(w * .6, .08, .01), x + w / 2, .1 + l * .5 + .2, .26)); } x += w; } }
+      merged(g, bx, box); merged(g, lb, lab, false); return g;
+    }
+    /* ---------------- auction gavel + sound block ---------------- */
+    function gavel() {
+      const g = new THREE.Group(), wood = std('#6b3f26', .5);
+      add(g, cyl(.18, .08, 'y', 20), wood, 0, .04, 0); const hd = new THREE.Group(); hd.position.set(0, .35, 0); g.add(hd);
+      add(hd, cyl(.08, .3, 'x', 14), wood); merged(hd, [-1, 1].map(k => at(new THREE.TorusGeometry(.08, .012, 5, 14).rotateY(Math.PI / 2), k * .12, 0, 0)), std('#c9a03a', .4, .2), false);
+      add(hd, cyl(.025, .6, 'z', 8), wood, 0, 0, .32); hd.position.set(0, .2, -.15); g.userData.head = hd; return g;
+    }
+
+    /* ---------------- loft helper: rings of [y,z] at x stations → faceted shell ---------------- */
+    function loftGeo(st, close = true) { const pos = []; const P = (x, q) => [x, q[0], q[1]];
+      for (let i = 0; i < st.length - 1; i++) { const A = st[i], B = st[i + 1], n = A.r.length; const m = close ? n : n - 1;
+        for (let j = 0; j < m; j++) { const a0 = P(A.x, A.r[j]), a1 = P(A.x, A.r[(j + 1) % n]), b0 = P(B.x, B.r[j]), b1 = P(B.x, B.r[(j + 1) % n]); pos.push(...a0, ...b0, ...a1, ...a1, ...b0, ...b1); } }
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.computeVertexNormals(); return g; }
+    function plate(pts, t = .06, bev = .05) { const sh = new THREE.Shape(pts.map(([x, y]) => new THREE.Vector2(x, y))); const g = new THREE.ExtrudeGeometry(sh, { depth: t, bevelEnabled: true, bevelThickness: bev, bevelSize: bev * 1.4, bevelSegments: 1, curveSegments: 1 }); g.translate(0, 0, -t / 2); return g; }
+    /* ---------------- faceted stealth jet (generic F-117 style). x = nose, y = up, z = span ---------------- */
+    function stealthJet(o = {}) {
+      const g = new THREE.Group(), skin = std(o.color || '#3d424a', .55, .1, { flatShading: true, side: THREE.DoubleSide }), seam = std('#24272c', .7), glassG = std('#6a5a2e', .18, .15, { flatShading: true });
+      const W = [[2.6, 0], [-2.6, 4.3], [-3.35, 4.05], [-2.45, 2.3], [-4.6, 1.25], [-3.95, 0], [-4.6, -1.25], [-2.45, -2.3], [-3.35, -4.05], [-2.6, -4.3]];
+      const wing = plate(W, .05, .06); wing.rotateX(Math.PI / 2); add(g, wing, skin, 0, .05, 0);
+      const S = [[5.0, 0, 0], [4.0, .34, .26], [2.8, .7, .58], [1.6, 1.0, .84], [.2, 1.35, .9], [-1.5, 1.5, .76], [-3.2, 1.3, .46], [-4.35, .85, .12]];
+      const ring = (w, h) => w === 0 ? [[.06, 0], [.06, 0], [.06, 0], [.06, 0], [.06, 0], [.06, 0], [.06, 0]] : [[-.06, -w * .85], [h * .33, -w], [h * .8, -w * .45], [h, 0], [h * .8, w * .45], [h * .33, w], [-.06, w * .85]];
+      const fus = loftGeo(S.map(([x, w, h]) => ({ x, r: ring(w, h) }))); add(g, fus, skin);
+      const hAt = x => { for (let i = 1; i < S.length; i++) if (x >= S[i][0]) { const a = S[i - 1], b = S[i], k = (x - a[0]) / (b[0] - a[0]); return [a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k]; } return [.85, .12]; };
+      const cs = [3.5, 2.7, 1.9].map((x, i) => { const [w, h] = hAt(x), e = [.02, .1, .03][i]; return { x, r: [[h * .8 + .01, -w * .46], [h * .93 + e, -w * .2], [h + e + .02, 0], [h * .93 + e, w * .2], [h * .8 + .01, w * .46]] }; });
+      add(g, loftGeo(cs, false), glassG, 0, 0, 0);
+      merged(g, [2.7, 1.9].map(x => { const [w, h] = hAt(x); return at(new THREE.BoxGeometry(.04, .05, w * .9), x, h + .06, 0); }), seam, false);
+      // intakes with grilles, exhaust slots
+      [-1, 1].forEach(k => { const ib = add(g, new THREE.BoxGeometry(.9, .32, .46), skin, .45, .62, k * .98, 0, 0, -k * .0); ib.rotation.x = k * .5;
+        const gr = []; for (let i = 0; i < 7; i++) gr.push(at(new THREE.BoxGeometry(.02, .3, .44), .9 + .01, 0, 0).translate(0, 0, 0)); const grl = merged(g, [...Array(6)].map((_, i) => at(new THREE.BoxGeometry(.03, .03, .42), .91, .52 + i * .045, k * .98)), seam, false);
+        add(g, new THREE.BoxGeometry(.02, .26, .4), std('#121315', .9), .905, .64, k * .98);
+        add(g, new THREE.BoxGeometry(.9, .07, .62), std('#16171a', .8), -4.1, .2, k * .62, 0, k * .12, 0); add(g, new THREE.BoxGeometry(.95, .03, .7), seam, -4.1, .25, k * .62, 0, k * .12, 0); });
+      // V tails
+      [-1, 1].forEach(k => { const t = plate([[0, 0], [-1.25, 0], [-1.65, 1.5], [-1.05, 1.5]], .04, .04); t.rotateY(0); const m = add(g, t, skin, -3.0, .4, k * .55); m.rotation.x = -k * .7; });
+      // pitot probes, nav lights, seams
+      merged(g, [[0, .18, 0], [0, .1, .16], [0, .1, -.16], [0, .04, 0]].map(([_, y, z]) => rodGeo(V(4.7, y, z), V(5.35, y, z), .015, 6)), steel, false);
+      [[-1, '#ff3b30'], [1, '#34e07a']].forEach(([k, c]) => { const l = add(g, new THREE.SphereGeometry(.06, 8, 6), new THREE.MeshBasicMaterial({ color: c }), -2.7, .08, k * 4.25); l.layers.set(L_FX); });
+      const zz = []; [[-1.2, 1.1], [-1.2, -1.1]].forEach(([x, z]) => { for (let i = 0; i < 6; i++) zz.push(at(new THREE.BoxGeometry(.24, .01, .02), x + (i % 2) * .1, .135, z + i * .12 * Math.sign(z)).rotateY(0)); });
+      [[0, 2.2], [0, -2.2], [-1, 3.2], [-1, -3.2]].forEach(([x, z]) => zz.push(at(new THREE.BoxGeometry(1.2, .012, .02), x, .085, z)));
+      merged(g, zz, seam, false);
+      // bomb bay (doors hinge outboard) + gear
+      add(g, new THREE.BoxGeometry(2.4, .2, 1.0), std('#16181b', .8), 0, -.02, 0);
+      const doors = [-1, 1].map(k => { const d = new THREE.Group(); d.position.set(0, -.07, k * .52); g.add(d); add(d, new THREE.BoxGeometry(2.4, .03, .5), skin, 0, 0, -k * .25);
+        merged(d, [...Array(5)].map((_, i) => at(new THREE.BoxGeometry(.18, .032, .04).rotateY(.8), -1.0 + i * .5, 0, -k * .5)), seam, false); return [d, k]; });
+      const bomb = new THREE.Group(); add(bomb, cyl(.13, 1.5, 'x', 10), std('#6b6f4a', .6), 0, 0, 0); add(bomb, new THREE.ConeGeometry(.13, .4, 10).rotateZ(-Math.PI / 2), std('#6b6f4a', .6), .95, 0, 0);
+      merged(bomb, [0, 1, 2, 3].map(i => at(new THREE.BoxGeometry(.3, .01, .2), -.65, 0, 0).rotateX(i * Math.PI / 2)), seam, false); bomb.position.set(0, -.08, 0); g.add(bomb); bomb.visible = false;
+      g.userData.bay = a => { doors.forEach(([d, k]) => d.rotation.x = k * a * 1.4); bomb.visible = a > .3; };
+      const gear = new THREE.Group(); g.add(gear); [[3.0, 0], [-1.0, 1.1], [-1.0, -1.1]].forEach(([x, z]) => { merged(gear, [at(cyl(.05, .75, 'y', 8), x, -.42, z)], steel); const w = wheel(.2, .14); w.position.set(x, -.78, z); gear.add(w); });
+      g.userData.gear = gear; g.userData.seam = seam; return g;
+    }
+    /* ---------------- SAM missile (generic S-125 style). x = nose ---------------- */
+    function samMissile() {
+      const g = new THREE.Group(), wht = painted('#dcdccd', .55), ol = painted('#5e6a4a', .7);
+      add(g, cyl(.2, 2.6, 'x', 16), wht, .9, 0, 0); add(g, new THREE.ConeGeometry(.2, .9, 16).rotateZ(-Math.PI / 2), wht, 2.65, 0, 0);
+      add(g, cyl(.31, 1.7, 'x', 16), ol, -1.25, 0, 0); add(g, cyl(.31, .12, 'x', 16, .2), ol, -.36, 0, 0); add(g, cyl(.24, .18, 'x', 12, .3), steelD, -2.15, 0, 0);
+      const f = [], c = [], m = []; for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2 + Math.PI / 4;
+        f.push(at(plate([[0, 0], [-.8, 0], [-.9, .75], [-.55, .75]], .03, .02), -1.25, .25, 0).rotateX(a)); m.push(at(plate([[0, 0], [-.9, 0], [-.9, .32], [-.4, .32]], .025, .015), .2, .18, 0).rotateX(a)); c.push(at(plate([[0, 0], [-.3, 0], [-.3, .16]], .02, .01), 2.1, .18, 0).rotateX(a)); }
+      merged(g, f, ol); merged(g, [...m, ...c], wht); merged(g, [-.3, 1.0, 2.0].map(x => { const t = new THREE.TorusGeometry(.205, .01, 4, 20); t.rotateY(Math.PI / 2); return at(t, x, 0, 0); }), steelD, false);
+      return g;
+    }
+    /* ---------------- SAM launcher: outriggers, turntable, elevating arm with 2 missiles ---------------- */
+    function samLauncher() {
+      const g = new THREE.Group(), ol = painted('#59654a', .75), olD = painted('#46503a', .8);
+      merged(g, [0, 1, 2, 3].map(i => { const b = new THREE.BoxGeometry(2.6, .18, .26); b.translate(1.3, .12, 0); b.rotateY(i * Math.PI / 2 + Math.PI / 4); return b; }), olD);
+      merged(g, [0, 1, 2, 3].map(i => { const a = i * Math.PI / 2 + Math.PI / 4; return at(cyl(.22, .12, 'y', 12), Math.cos(a) * 2.5, .06, -Math.sin(a) * 2.5); }), steelD);
+      add(g, cyl(1.0, .5, 'y', 20), olD, 0, .45, 0); const yaw = new THREE.Group(); yaw.position.y = .7; g.add(yaw);
+      add(yaw, cyl(.9, .3, 'y', 20), ol, 0, .15, 0); add(yaw, new THREE.BoxGeometry(.8, .7, .6), ol, -.5, .6, .7); add(yaw, new THREE.BoxGeometry(.35, .3, .02), glass, -.3, .7, 1.01);
+      merged(yaw, [-1, 1].map(k => at(new THREE.BoxGeometry(.6, 1.2, .14), .2, .9, k * .55)), ol);
+      const el = new THREE.Group(); el.position.set(.2, 1.4, 0); yaw.add(el); add(el, cyl(.12, 1.3, 'z', 10), steelD);
+      const ms = [-1, 1].map(k => { add(el, new THREE.BoxGeometry(5.2, .12, .16), ol, .6, .12, k * .55); merged(el, [-1.2, .4, 2.0].map(x => at(new THREE.BoxGeometry(.12, .3, .12), x, .3, k * .55)), steel, false); const m = samMissile(); m.position.set(.4, .62, k * .55); el.add(m); return m; });
+      merged(yaw, [...Array(6)].map((_, i) => at(new THREE.BoxGeometry(.05, .05, .5), -.95, .2 + i * .18, .7)), steel, false);
+      g.userData.yaw = yaw; g.userData.elev = el; g.userData.missiles = ms; return g;
+    }
+    /* ---------------- radar van: box body on wheels + rotating dish head ---------------- */
+    function radarVan() {
+      const g = new THREE.Group(), ol = painted('#56634a', .75), olD = painted('#444e38', .8);
+      add(g, new THREE.BoxGeometry(5.2, .2, 2.2), olD, 0, .75, 0); add(g, new THREE.BoxGeometry(4.6, 1.9, 2.2), ol, -.3, 1.8, 0);
+      merged(g, [-1.8, -.6, .6, 1.8].map(x => at(new THREE.BoxGeometry(.04, 1.8, 2.24), x - .3, 1.8, 0)), olD, false);
+      add(g, new THREE.BoxGeometry(.8, 1.4, .05), olD, 1.2, 1.5, 1.11); add(g, cyl(.03, .1, 'z', 6), chrome, .9, 1.5, 1.16);
+      merged(g, [[-1.7, 1.12], [1.4, 1.12], [-1.7, -1.12], [1.4, -1.12]].map(([x, z]) => at(new THREE.BoxGeometry(.9, .1, .1), x, .45, z)), steelD, false);
+      [[-1.7, 1], [1.4, 1], [-1.7, -1], [1.4, -1]].forEach(([x, z]) => { const w = wheel(.45, .32); w.position.set(x, .45, z * 1.05); g.add(w); });
+      add(g, new THREE.BoxGeometry(.9, .2, .2), steelD, 2.9, .6, 0); merged(g, [...Array(3)].map((_, i) => at(cyl(.04, .9, 'y', 6), 2.0 + i * .02, .3, -.95 + i * .95)), steel, false);
+      const head = new THREE.Group(); head.position.set(-.3, 2.75, 0); g.add(head); add(head, cyl(.25, .5, 'y', 12), steelD, 0, .25, 0);
+      const dish = new THREE.LatheGeometry([...Array(9)].map((_, i) => new THREE.Vector2(i * .16, (i * .16) ** 2 * .45)), 24); dish.rotateZ(Math.PI / 2);
+      const dm = std('#cfd2cc', .5, .05, { side: THREE.DoubleSide }); add(head, dish, dm, .1, 1.2, 0);
+      merged(head, [0, 1, 2].map(i => rodGeo(V(.1, 1.2 + Math.cos(i * 2.1) * 1.2, Math.sin(i * 2.1) * 1.2), V(-.55, 1.2, 0), .025)), steel); add(head, cyl(.1, .25, 'x', 8), steelD, -.6, 1.2, 0);
+      add(head, new THREE.BoxGeometry(.2, .6, 2.4), ol, .2, .5, 0); merged(head, [...Array(8)].map((_, i) => at(new THREE.BoxGeometry(.22, .04, .02), .2, .3 + i * .06, -1.1 + i * .3)), steel, false);
+      g.userData.head = head; return g;
+    }
+    /* ---------------- 1970s mainframe row: tape cabinets, light panels, console + CRT ---------------- */
+    function mainframe(n = 4) {
+      const g = new THREE.Group(), cab = std('#d9d2bd', .6), blu = std('#3b5d8a', .6), dk = std('#2a2c30', .7), reels = [], lights = [];
+      for (let i = 0; i < n; i++) { const x = (i - (n - 1) / 2) * 1.05, tape = i % 2 === 0;
+        add(g, new THREE.BoxGeometry(1, 2, .8), cab, x, 1, 0); add(g, new THREE.BoxGeometry(1.02, .22, .82), blu, x, 1.92, 0); add(g, new THREE.BoxGeometry(1.02, .1, .82), dk, x, .05, 0);
+        if (tape) { add(g, new THREE.BoxGeometry(.8, .95, .02), std('#9fb4c4', .15, .05, { transparent: true, opacity: .45 }), x, 1.3, .42);
+          [1.55, 1.05].forEach(y => { const r = new THREE.Group(); r.position.set(x, y, .4); g.add(r); add(r, cyl(.2, .04, 'z', 20), std('#e8e4da', .4), 0, 0, 0); add(r, cyl(.12, .05, 'z', 16), std('#4a3a2a', .7)); merged(r, [0, 1, 2].map(k => at(new THREE.BoxGeometry(.03, .34, .01), 0, 0, .03).rotateZ(k * 2.09)), dk, false); reels.push(r); });
+          add(g, new THREE.BoxGeometry(.6, .2, .05), dk, x, .55, .41); }
+        else { const lm = []; for (let r = 0; r < 6; r++) for (let c = 0; c < 6; c++) { const l = mesh(new THREE.BoxGeometry(.06, .06, .03), new THREE.MeshBasicMaterial({ color: (r + c) % 3 ? '#ff5a3a' : '#ffd24a' }), false); l.position.set(x - .28 + c * .11, 1.65 - r * .11, .41); l.layers.set(L_FX); g.add(l); lights.push(l); }
+          merged(g, [...Array(5)].map((_, k) => at(new THREE.BoxGeometry(.8, .02, .02), x, .4 + k * .12, .41)), dk, false); merged(g, [...Array(6)].map((_, k) => at(cyl(.025, .03, 'z', 8), x - .3 + k * .12, .95, .41)), chrome, false); } }
+      const con = new THREE.Group(); con.position.set(0, 0, 1.6); g.add(con); add(con, new THREE.BoxGeometry(1.8, .75, .8), cab, 0, .375, 0); add(con, new THREE.BoxGeometry(1.8, .05, .85), blu, 0, .77, 0);
+      add(con, new THREE.BoxGeometry(.9, .06, .3), dk, 0, .82, .15).rotation.x = .12; merged(con, [...Array(30)].map((_, k) => at(new THREE.BoxGeometry(.06, .03, .06), -.4 + (k % 10) * .09, .86, .07 + Math.floor(k / 10) * .08)), std('#ece7da', .5), false);
+      add(con, new THREE.BoxGeometry(.6, .5, .5), cab, -.4, 1.05, -.15); const scr = mesh(new THREE.PlaneGeometry(.44, .34), new THREE.MeshBasicMaterial({ color: '#3cff7a' }), false); scr.position.set(-.4, 1.07, .105); scr.layers.set(L_FX); con.add(scr);
+      g.userData.reels = reels; g.userData.lights = lights; g.userData.screen = scr; return g;
+    }
+    /* ---------------- hardened aircraft shelter: concrete half-barrel, ribs, back wall, doors ---------------- */
+    function shelter(o = {}) {
+      const g = new THREE.Group(), R = o.r || 6.5, L = o.l || 16, con = new THREE.MeshStandardMaterial({ map: rep(TX.stone, 4, 3), color: '#a8a59c', roughness: .9, side: THREE.DoubleSide });
+      const sh = new THREE.CylinderGeometry(R, R, L, 28, 1, true, -Math.PI / 2, Math.PI); sh.rotateX(-Math.PI / 2); add(g, sh, con, 0, 0, 0);
+      const sh2 = new THREE.CylinderGeometry(R + .6, R + .6, L, 28, 1, true, -Math.PI / 2, Math.PI); sh2.rotateX(-Math.PI / 2); add(g, sh2, con, 0, 0, 0);
+      merged(g, [-L / 2, L / 2].map(z => at(new THREE.RingGeometry(R, R + .6, 28, 1, 0, Math.PI), 0, 0, z)), con);
+      const back = new THREE.CircleGeometry(R, 28, 0, Math.PI); add(g, back, con, 0, 0, -L / 2 + .02);
+      merged(g, [...Array(6)].map((_, i) => at(new THREE.TorusGeometry(R + .62, .1, 4, 28, Math.PI), 0, 0, -L / 2 + 1.5 + i * (L - 3) / 5)), std('#8e8b83', .9));
+      merged(g, [-1, 1].map(k => at(new THREE.BoxGeometry(.8, R + .4, .8), k * (R + .3), (R + .4) / 2, L / 2 + .2)), con);
+      const lm = []; for (let i = 0; i < 5; i++) { const l = mesh(new THREE.BoxGeometry(.3, .12, .12), new THREE.MeshBasicMaterial({ color: '#ffe9a8' }), false); l.position.set(-R * .6 + i * R * .3, R * .9 - Math.abs(i - 2) * .6, -L / 2 + .3); l.layers.set(L_FX); g.add(l); lm.push(l); }
+      return g;
+    }
+    /* ---------------- parachute: striped canopy + shroud lines ---------------- */
+    function parachute(o = {}) {
+      const g = new THREE.Group(), tx = stripeTex(o.a || '#f07a2a', o.b || '#f4efe4', 12, true); tx.repeat.set(1, 1);
+      const cg = new THREE.SphereGeometry(2, 24, 8, 0, Math.PI * 2, 0, Math.PI / 2.6); add(g, cg, new THREE.MeshStandardMaterial({ map: tx, roughness: .8, side: THREE.DoubleSide }), 0, 0, 0);
+      const rr = 2 * Math.sin(Math.PI / 2.6), ry = 2 * Math.cos(Math.PI / 2.6); merged(g, [...Array(12)].map((_, i) => { const a = i / 12 * Math.PI * 2; return rodGeo(V(Math.cos(a) * rr, ry, Math.sin(a) * rr), V(0, -2.4, 0), .008, 4); }), std('#e8e2d6', .8), false);
+      add(g, new THREE.TorusGeometry(rr, .03, 4, 24).rotateX(Math.PI / 2), std('#c9581a', .8), 0, ry, 0); return g;
+    }
+
+    return { loftGeo, plate, stealthJet, samMissile, samLauncher, radarVan, mainframe, shelter, parachute, cipherSculpture, archiveShelf, gavel, flag, galleon, nutmeg, balance, dutchHouse, windmill, skyscraper, oldCannon, truck30s, lewisGun, homestead, windpump, wheatClump, drillShip, trawler, submarine, claw, stiltHouse, tent, helicopter, patrolBoat, loudspeaker, reelRecorder, palm, jungleTree, fern, wheel, plane, dozer, compressor, fieldGun, landingCraft, winch, beachHut, umbrella, deckChair, rodGeo, stripeTex };
   };
 })(typeof window !== 'undefined' ? window : globalThis);

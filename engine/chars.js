@@ -78,6 +78,10 @@
       coat: ['#9a2a2a', '#6e1e1e'], coatLen: 640, hat: 'cavalier', hatC: ['#3a2e28', '#241c18'], ruff: true, buttons: '#e3bf55',
       glasses: false, scarf: null, strap: '#6b4a2e', crossStrap: true, belt: '#3a2a1e', boots: ['#3a2c26', '#1e1715'], pockets: false, moustache: '#4a3a2e',
     },
+    scholar: { // researcher / writer: cardigan, glasses, satchel
+      coat: ['#6a7a5a', '#4f5c42'], coatLen: 560, hat: null, glasses: '#3a3436', strap: '#5a4330', bag: true, belt: null,
+      boots: ['#3a2c26', '#1e1715'], pockets: true, buttons: '#e8e2d0', hair: '#3a2a22',
+    },
     tourist: { // 1940s holidaymaker: straw sun hat, striped shirt
       coat: ['#e9e4d6', '#c9c2b0'], coatLen: 520, hat: 'sunhat', hatC: ['#e6cf8a', '#c4ab62'], stripes: '#3d6fb0',
       glasses: false, scarf: null, strap: null, belt: '#6b4a2e', boots: ['#8a6a4a', '#3a2a1e'], pockets: false,
@@ -197,7 +201,7 @@
   }
 
   function hat(g, L, cx, top, w, h, s) {
-    const [c1, c2] = L.hatC;
+    const [c1, c2] = L.hatC || ['#000', '#000'];
     if (L.hat === 'beret') {
       const p = () => { g.beginPath(); g.ellipse(cx - 12, top + 10, .64 * w, .2 * h, -.16, 0, 7); };
       celFill(g, p, c1, c2, [cx - .7 * w, top - 30, cx + .6 * w, top + 50], .55); p(); outline(g, 7);
