@@ -1,0 +1,50 @@
+{
+  "no": 15,
+  "slug": "015-wojtek-beruang-tentara",
+  "title": "Wojtek: Beruang yang Jadi Tentara",
+  "status": "built",
+  "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
+  "duration": null,
+  "sources": [
+    "https://en.wikipedia.org/wiki/Wojtek_(bear)",
+    "https://www.britannica.com/topic/Wojtek-the-Bear",
+    "https://www.snopes.com/articles/464800/wojtek-the-bear-wwii-polish-soldier/",
+    "https://time.com/4731787/wojtek-the-bear-history/"
+  ],
+  "caption": "Pangkat kopral, berat dua kuintal, suka madu. #OpaJenderal",
+  "hashtags": [
+    "#sejarah",
+    "#perangduniakedua",
+    "#wojtek",
+    "#hewanpahlawan",
+    "#shorts"
+  ],
+  "vo_pending": true,
+  "note": "VO belum ada (kredit ElevenLabs habis). voice.mp3 = placeholder hening, words.json = timing ESTIMASI dari narasi.txt. Saat VO siap: generate tts.txt dengan Tigor, 1 take -> ganti voice.mp3 + words.json (Scribe) -> npm run qa:shots NNN -> status ready.",
+  "fix": {
+    "voytek.": "Wojtek.",
+    "voytek": "Wojtek",
+    "kasino.": "Cassino.",
+    "kasino": "Cassino",
+    "edinbra.": "Edinburgh."
+  },
+  "proper": [
+    "iran",
+    "polandia",
+    "soviet",
+    "wojtek",
+    "italia",
+    "mei",
+    "monte",
+    "cassino",
+    "edinburgh"
+  ],
+  "engage": {
+    "badge": "OPA JENDERAL · #015",
+    "question": "Kalau Wojtek satu unit sama kamu, kamu kasih tugas apa?",
+    "cta": "💬 kasih tugas buat Wojtek",
+    "dur": 3.8,
+    "pin_comment": "Kopral Wojtek butuh tugas baru. Usulanmu apa?",
+    "title": "Beruang yang Jadi Tentara di Perang Dunia II"
+  }
+}

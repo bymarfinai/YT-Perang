@@ -21,3 +21,8 @@ helper addTo/twins/shadowAt/cardPaper/backOut/pop3D/popCard, fitFrame, CAP_HIDE,
 | 011 | u2-dan-ufo | U-2 dikira UFO | eerie | built (VO menyusul) |
 | 012 | operation-northwoods | Rencana false flag 1962 | spy | built (VO menyusul) |
 | 013 | peta-kabur-monopoly | MI9 & Monopoly | march | built (VO menyusul) |
+| 014 | project-pigeon | Merpati pemandu bom (B.F. Skinner) | comic | built (VO menyusul) |
+| 015 | wojtek-beruang-tentara | Beruang jadi kopral Polandia | march | built (VO menyusul) |
+| 016 | chicken-tax | Tarif ayam 1963 → pikap 25% | comic | built (VO menyusul) |
+| 017 | sr71-blackbird | Pesawat yang bocor bensin | march | built (VO menyusul) |
+| 018 | project-habakkuk | Kapal induk dari es (pykrete) | march | built (VO menyusul) |

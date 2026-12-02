@@ -714,6 +714,12 @@
     /* ---------------- 17th-century East-Indiaman / galleon — x = bow. o.flag: 'nl' | 'en' ---------------- */
     function flagTex(kind) { const c = document.createElement('canvas'); c.width = 120; c.height = 80; const g = c.getContext('2d');
       if (kind === 'nl') { ['#c8102e', '#ffffff', '#21468b'].forEach((col, i) => { g.fillStyle = col; g.fillRect(0, i * 80 / 3, 120, 80 / 3 + 1); }); }
+      else if (kind === 'pl') { g.fillStyle = '#ffffff'; g.fillRect(0, 0, 120, 40); g.fillStyle = '#d4213d'; g.fillRect(0, 40, 120, 40); }
+      else if (kind === 'us') { for (let i = 0; i < 13; i++) { g.fillStyle = i % 2 ? '#ffffff' : '#b22234'; g.fillRect(0, i * 80 / 13, 120, 80 / 13 + 1); } g.fillStyle = '#3c3b6e'; g.fillRect(0, 0, 50, 43); g.fillStyle = '#fff'; for (let y = 0; y < 5; y++) for (let x = 0; x < 6; x++) g.fillRect(4 + x * 8, 4 + y * 8, 2.4, 2.4); }
+      else if (kind === 'de') { ['#111111', '#dd0000', '#ffce00'].forEach((col, i) => { g.fillStyle = col; g.fillRect(0, i * 80 / 3, 120, 80 / 3 + 1); }); }
+      else if (kind === 'fr') { ['#002395', '#ffffff', '#ed2939'].forEach((col, i) => { g.fillStyle = col; g.fillRect(i * 40, 0, 41, 80); }); }
+      else if (kind === 'uk') { g.fillStyle = '#012169'; g.fillRect(0, 0, 120, 80); g.strokeStyle = '#fff'; g.lineWidth = 16; g.beginPath(); g.moveTo(0, 0); g.lineTo(120, 80); g.moveTo(120, 0); g.lineTo(0, 80); g.stroke(); g.strokeStyle = '#c8102e'; g.lineWidth = 6; g.stroke(); g.fillStyle = '#fff'; g.fillRect(48, 0, 24, 80); g.fillRect(0, 28, 120, 24); g.fillStyle = '#c8102e'; g.fillRect(53, 0, 14, 80); g.fillRect(0, 33, 120, 14); }
+      else if (kind === 'ca') { g.fillStyle = '#d52b1e'; g.fillRect(0, 0, 120, 80); g.fillStyle = '#fff'; g.fillRect(30, 0, 60, 80); g.fillStyle = '#d52b1e'; g.beginPath(); g.moveTo(60, 14); g.lineTo(68, 30); g.lineTo(78, 26); g.lineTo(72, 46); g.lineTo(82, 44); g.lineTo(60, 62); g.lineTo(38, 44); g.lineTo(48, 46); g.lineTo(42, 26); g.lineTo(52, 30); g.closePath(); g.fill(); g.fillRect(58, 58, 4, 12); }
       else if (kind === 'en') { g.fillStyle = '#ffffff'; g.fillRect(0, 0, 120, 80); g.fillStyle = '#c8102e'; g.fillRect(50, 0, 20, 80); g.fillRect(0, 30, 120, 20); }
       else { g.fillStyle = kind || '#e8e2d0'; g.fillRect(0, 0, 120, 80); }
       const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
@@ -1209,6 +1215,163 @@
       add(g, cyl(.035, .01, 'z', 12), std('#9a1e22', .5), W * .3, H * .3, D / 2 + .004); g.userData.label = lab; return g;
     }
 
-    return { gameBoard, silkMap, printPress, parcel, pentagonBld, watchtower, barbedFence, u2, airliner, suburbHouse, streetLamp, hangar, bat, batCanister, fuelTank, barracks, dentalChair, classicBuilding, loftGeo, plate, stealthJet, samMissile, samLauncher, radarVan, mainframe, shelter, parachute, cipherSculpture, archiveShelf, gavel, flag, galleon, nutmeg, balance, dutchHouse, windmill, skyscraper, oldCannon, truck30s, lewisGun, homestead, windpump, wheatClump, drillShip, trawler, submarine, claw, stiltHouse, tent, helicopter, patrolBoat, loudspeaker, reelRecorder, palm, jungleTree, fern, wheel, plane, dozer, compressor, fieldGun, landingCraft, winch, beachHut, umbrella, deckChair, rodGeo, stripeTex };
+    /* ---------------- "Pelican" glide bomb with 3-pigeon nose (generic). x = nose ---------------- */
+    function pelicanBomb() {
+      const g = new THREE.Group(), skin = painted('#8a9178', .6), dk = std('#2a2b2e', .6), glassM = std('#9ad0e8', .1, .05, { transparent: true, opacity: .55 });
+      add(g, cyl(.5, 3.0, 'x', 20), skin, -.4, 0, 0); add(g, cyl(.5, .7, 'x', 20, .32), skin, -2.25, 0, 0);
+      merged(g, [-1.6, -.6, .4].map(x => { const t = new THREE.TorusGeometry(.505, .015, 4, 24); t.rotateY(Math.PI / 2); return at(t, x, 0, 0); }), dk, false);
+      merged(g, [0, 1, 2, 3].map(i => at(plate([[0, 0], [-.6, 0], [-.75, .75], [-.4, .75]], .03, .02), -2.0, .3, 0).rotateX(i * Math.PI / 2 + Math.PI / 4)), skin);
+      [-1, 1].forEach(k => { const w = plate([[.5, 0], [.2, 1.8], [-.2, 1.8], [-.4, 0]].map(([x, z]) => [x, z * k]), .05, .03); w.rotateX(Math.PI / 2); add(g, w, skin, -.3, 0, 0); });
+      const nose = new THREE.Group(); nose.position.x = 1.1; g.add(nose);
+      const shellM = std('#8a9178', .6, 0, { transparent: true, opacity: 1, side: THREE.DoubleSide });
+      const shellG = new THREE.LatheGeometry([...Array(9)].map((_, i) => new THREE.Vector2(.5 - .2 * Math.pow(i / 8, 1.6), i / 8 * .85)), 24); shellG.rotateZ(-Math.PI / 2); add(nose, shellG, shellM);
+      add(nose, new THREE.CircleGeometry(.3, 24).rotateY(Math.PI / 2), std('#5f6650', .7), .851, 0, 0);
+      const slots = []; [[.17, 0], [-.09, .15], [-.09, -.15]].forEach(([y, z]) => { add(nose, cyl(.085, .04, 'x', 16), glassM, .86, y, z); add(nose, new THREE.TorusGeometry(.088, .016, 4, 16).rotateY(Math.PI / 2), dk, .875, y, z); slots.push(V(.45, y * 1.2, z * 1.3)); });
+      const bays = new THREE.Group(); nose.add(bays); bays.visible = false;
+      slots.forEach(v => { add(bays, new THREE.BoxGeometry(.34, .015, .22), std('#c9b892', .8), v.x, v.y - .1, v.z); add(bays, new THREE.BoxGeometry(.015, .2, .22), std('#b8a882', .8), v.x - .17, v.y, v.z); const sc = mesh(new THREE.PlaneGeometry(.12, .1), new THREE.MeshBasicMaterial({ color: '#7dffaa' }), false); sc.position.set(v.x + .175, v.y, v.z); sc.rotation.y = Math.PI / 2; sc.layers.set(L_FX); bays.add(sc); });
+      const top = { set visible(v) { shellM.opacity = v ? 1 : .22; shellM.depthWrite = !!v; } };
+      g.userData.open = a => { top.visible = a < .5; bays.visible = a >= .5; }; g.userData.slots = slots.map(v => v.clone().add(V(1.1, 0, 0))); g.userData.nose = nose; return g;
+    }
+    /* ---------------- operant chamber ("Skinner box") on a lab bench ---------------- */
+    function skinnerBox() {
+      const g = new THREE.Group(), wood = new THREE.MeshStandardMaterial({ map: rep(TX.wood, 1, 1), color: '#8a6a46', roughness: .8 }), alu = std('#b8bcc0', .4, .12), glassM = std('#bfe0f0', .1, .05, { transparent: true, opacity: .3, depthWrite: false });
+      add(g, new THREE.BoxGeometry(.7, .03, .5), wood, 0, .015, 0); [-1, 1].forEach(k => add(g, new THREE.BoxGeometry(.02, .45, .5), alu, k * .34, .25, 0)); add(g, new THREE.BoxGeometry(.7, .45, .02), alu, 0, .25, -.24); add(g, new THREE.BoxGeometry(.7, .02, .5), alu, 0, .47, 0);
+      add(g, new THREE.BoxGeometry(.7, .45, .01), glassM, 0, .25, .245); const scr = mesh(new THREE.PlaneGeometry(.22, .16), new THREE.MeshBasicMaterial({ color: '#7dffaa' }), false); scr.position.set(0, .3, -.228); scr.layers.set(L_FX); g.add(scr);
+      add(g, new THREE.BoxGeometry(.1, .08, .06), alu, .2, .08, -.2); add(g, cyl(.04, .14, 'y', 10, .02), alu, .2, .6, -.2); add(g, cyl(.005, .2, 'y', 4), steel, .2, .4, -.2);
+      merged(g, [...Array(9)].map((_, i) => at(new THREE.SphereGeometry(.008, 4, 3), .17 + (i % 3) * .02, .06, -.2 + Math.floor(i / 3) * .02)), std('#d9b45a', .8), false);
+      g.userData.screen = scr; return g;
+    }
+    /* ---------------- 25-pdr shell + wooden ammo crate ---------------- */
+    function shell25() { const g = new THREE.Group(); add(g, cyl(.044, .26, 'y', 14), std('#c9a24a', .35, .15), 0, .13, 0); add(g, cyl(.045, .02, 'y', 14), std('#b06a3a', .4, .1), 0, .27, 0); add(g, new THREE.ConeGeometry(.044, .16, 14), std('#6a6e60', .5, .1), 0, .36, 0); add(g, cyl(.05, .015, 'y', 14), std('#a8803a', .4, .1), 0, .007, 0); return g; }
+    function ammoCrate(o = {}) {
+      const g = new THREE.Group(), w = new THREE.MeshStandardMaterial({ map: rep(TX.wood, 1, 1), color: o.color || '#8a6a3e', roughness: .85 }), dk = std('#5e4628', .85), rope = std('#c9b07a', .9);
+      add(g, new THREE.BoxGeometry(.75, .32, .42), w, 0, .16, 0); merged(g, [-.3, .3].map(x => at(new THREE.BoxGeometry(.05, .34, .44), x, .16, 0)), dk); add(g, new THREE.BoxGeometry(.77, .04, .44), dk, 0, .33, 0);
+      merged(g, [-1, 1].map(k => { const t = new THREE.TorusGeometry(.05, .012, 4, 10, Math.PI); t.rotateY(Math.PI / 2); return at(t, k * .39, .2, 0); }), rope, false);
+      const lab = mesh(new THREE.PlaneGeometry(.3, .12), new THREE.MeshBasicMaterial({ color: '#e8d6a0' }), false); lab.position.set(0, .17, .212); g.add(lab);
+      merged(g, [...Array(3)].map((_, i) => at(new THREE.BoxGeometry(.04, .02, .02), -.09 + i * .09, .17, .214)), dk, false); return g;
+    }
+    /* ---------------- hilltop monastery (generic), intact or ruined ---------------- */
+    function abbeyRuins(o = {}) {
+      const g = new THREE.Group(), ruined = o.ruined ?? true, stone = new THREE.MeshStandardMaterial({ map: rep(TX.stone, 4, 2), color: '#d8cfbe', roughness: .9 }), roof = new THREE.MeshStandardMaterial({ map: rep(TX.roof, 4, 2), color: '#a86048' }), dk = std('#3a332e', .9);
+      const R = (n => () => (n = (n * 16807) % 2147483647) / 2147483647)(o.seed || 5); const wall = (x, z, len, rotY, h) => { const parts = [], n = Math.round(len / 2); for (let i = 0; i < n; i++) { const hh = ruined ? h * (.35 + R() * .65) : h; parts.push(at(new THREE.BoxGeometry(len / n + .02, hh, 1.2), -len / 2 + (i + .5) * len / n, hh / 2, 0)); } const m = merged(g, parts, stone); m.position.set(x, 0, z); m.rotation.y = rotY;
+        const win = []; for (let i = 0; i < n; i += 2) win.push(at(new THREE.BoxGeometry(.9, 1.6, 1.25), -len / 2 + (i + .5) * len / n, h * .45, 0)); const wm = merged(g, win, dk, false); wm.position.copy(m.position); wm.rotation.y = rotY; };
+      wall(0, -12, 36, 0, 9); wall(0, 12, 36, 0, 9); wall(-18, 0, 24, Math.PI / 2, 9); wall(18, 0, 24, Math.PI / 2, 9); wall(0, 0, 24, Math.PI / 2, 12);
+      if (!ruined) { const rf = prof([[-13, 0], [13, 0], [0, 4]], 36, .05); rf.rotateY(Math.PI / 2); add(g, rf, roof, 0, 9, 0); }
+      const tw = merged(g, [at(new THREE.BoxGeometry(4, ruined ? 11 : 18, 4), 0, ruined ? 5.5 : 9, 0)], stone); tw.position.set(-14, 0, -8); if (!ruined) add(g, new THREE.ConeGeometry(3.2, 4, 4).rotateY(Math.PI / 4), roof, -14, 20, -8);
+      if (ruined) { const rb = []; for (let i = 0; i < 60; i++) { const s = new THREE.IcosahedronGeometry(.4 + R() * 1.1, 0); rb.push(at(s, (R() - .5) * 40, R() * .6, (R() - .5) * 28)); } merged(g, rb, std('#c9bfae', .95, 0, { flatShading: true })); }
+      return g;
+    }
+    /* ---------------- cargo / troop / car-carrier ship. x = bow ---------------- */
+    function cargoShip(o = {}) {
+      const g = new THREE.Group(), L = o.l || 40, hullC = painted(o.hull || '#3a4a5a', .7), red = painted('#8a2a22', .7), wht = std(o.house || '#e8e4da', .6), dk = std('#2a2b2e', .7), steelM = std('#7a7e84', .5, .1);
+      const hp = prof([[-L / 2, 0], [L / 2 - 4, 0], [L / 2, 4.2], [L / 2 - 2, 4.6], [-L / 2 + .6, 4.6], [-L / 2, 3]], 8, .1); hp.translate(0, 0, -4); add(g, hp, hullC, 0, -1.6, 0);
+      const bt = prof([[-L / 2 + .2, 0], [L / 2 - 4, 0], [L / 2 - 2.6, 1.2], [-L / 2 + .2, 1.2]], 8.06, .05); bt.translate(0, 0, -4.03); add(g, bt, red, 0, -1.6, 0);
+      add(g, new THREE.BoxGeometry(L - 3, .1, 7.6), std('#6a5a48', .9), -.5, 3.02, 0);
+      if (o.kind === 'roro') { add(g, new THREE.BoxGeometry(L * .85, 9, 7.8), std(o.house || '#e8e4da', .6), -L * .03, 7.5, 0); merged(g, [...Array(6)].map((_, i) => at(new THREE.BoxGeometry(L * .85 + .02, .08, 7.82), -L * .03, 3.6 + i * 1.5, 0)), std('#c9c4b8', .7), false); add(g, new THREE.BoxGeometry(3, 2, 7.9), wht, L * .3, 13, 0); add(g, new THREE.BoxGeometry(3.05, .5, 7.95), glass, L * .3, 13.3, 0); }
+      else { const hs = [-.25, 0, .25].map(f => at(new THREE.BoxGeometry(5, .9, 5.6), f * L, 3.5, 0)); merged(g, hs, steelM);
+        const house = new THREE.Group(); house.position.set(-L * .38, 3, 0); g.add(house); add(house, new THREE.BoxGeometry(6, 5, 7), wht, 0, 2.5, 0); add(house, new THREE.BoxGeometry(4, 1.6, 7.4), wht, .5, 5.8, 0);
+        merged(house, [...Array(5)].flatMap((_, i) => [-1, 1].map(k => at(new THREE.BoxGeometry(.6, .5, .05), -2 + i, 3.2, k * 3.52))), glass, false); add(house, new THREE.BoxGeometry(4.05, .5, 7.45), glass, .5, 6, 0);
+        add(house, cyl(1, 4, 'y', 14), std('#2a2b2e', .7), -1.5, 7, 0); add(house, cyl(1.02, .8, 'y', 14), red, -1.5, 8.2, 0);
+        merged(g, [-.1, .2].map(f => at(cyl(.18, 9, 'y', 8), f * L, 7.5, 0)), steelM); merged(g, [-.1, .2].flatMap(f => [-1, 1].map(k => rodGeo(V(f * L, 5, 0), V(f * L + 5.5, 7.5, k * .5), .08, 5))), steelM);
+        if (o.kind === 'troop') merged(g, [...Array(8)].map((_, i) => at(cyl(.4, .6, 'z', 10), -L * .2 + i * 2.4, 3.8, 3.7)), std('#d8d0b8', .7)); }
+      merged(g, [...Array(Math.round(L / 1.2))].map((_, i) => at(cyl(.03, .9, 'y', 4), -L / 2 + 1 + i * 1.2, 3.5, 3.85)), steelM, false); add(g, cyl(.03, L - 2, 'x', 4), steelM, 0, 3.95, 3.85);
+      add(g, new THREE.BoxGeometry(.5, .5, .5), dk, L / 2 - 1.5, 3.4, 0); return g;
+    }
+    /* ---------------- port gantry crane + shipping container ---------------- */
+    function portCrane() {
+      const g = new THREE.Group(), y = painted('#d6a42a', .6), dk = std('#2a2b2e', .7);
+      [-1, 1].forEach(a => [-1, 1].forEach(b => add(g, new THREE.BoxGeometry(.8, 22, .8), y, a * 7, 11, b * 5)));
+      merged(g, [-1, 1].flatMap(b => [8, 15, 21.5].map(h => at(new THREE.BoxGeometry(14.8, .7, .7), 0, h, b * 5))), y); merged(g, [-1, 1].map(a => at(new THREE.BoxGeometry(.7, .7, 10.8), a * 7, 21.5, 0)), y);
+      merged(g, [-1, 1].flatMap(b => [-1, 1].map(a => rodGeo(V(a * 7, 2, b * 5), V(-a * 7, 14, b * 5), .2, 5))), y);
+      add(g, new THREE.BoxGeometry(44, 1.4, 2.4), y, 8, 23, 0); merged(g, [...Array(10)].map((_, i) => rodGeo(V(-12 + i * 4.4, 22.3, 0), V(-10 + i * 4.4, 23.7, 0), .12, 4)), y, false);
+      add(g, new THREE.BoxGeometry(3, 2.4, 2.6), std('#e8e4da', .6), 2, 21.2, 0); add(g, new THREE.BoxGeometry(3.05, .9, 2.65), glass, 2, 21.4, 0);
+      const trol = new THREE.Group(); trol.position.set(16, 22, 0); g.add(trol); add(trol, new THREE.BoxGeometry(2, .8, 2.6), dk); merged(trol, [-.6, .6].map(z => at(cyl(.03, 8, 'y', 4), 0, -4, z)), steel, false); add(trol, new THREE.BoxGeometry(2.6, .4, 1.6), y, 0, -8.2, 0);
+      [-1, 1].forEach(a => [-1, 1].forEach(b => merged(g, [-.4, .4].map(x => at(cyl(.4, .4, 'z', 10), a * 7 + x, .4, b * 5)), dk)));
+      g.userData.trolley = trol; return g;
+    }
+    function container(col = '#2b5fa0') { const g = new THREE.Group(), m = new THREE.MeshStandardMaterial({ map: stripeTex(col, new THREE.Color(col).multiplyScalar(.8).getStyle(), 28, true), roughness: .7 });
+      add(g, new THREE.BoxGeometry(6, 2.6, 2.4), m, 0, 1.3, 0); merged(g, [-1, 1].flatMap(k => [at(new THREE.BoxGeometry(6.04, .12, .12), 0, k > 0 ? 2.55 : .05, 1.2), at(new THREE.BoxGeometry(6.04, .12, .12), 0, k > 0 ? 2.55 : .05, -1.2)]), std('#2a2b2e', .7), false);
+      merged(g, [-.5, -.2, .2, .5].map(z => at(cyl(.025, 2.4, 'y', 4), 3.03, 1.3, z * 2)), steel, false); return g; }
+    /* ---------------- 1960s cab-forward pickup (generic). x = front ---------------- */
+    function pickup60s(o = {}) {
+      const g = new THREE.Group(), c1 = std(o.color || '#6a9ab0', .42, .18), c2 = std(o.color2 || '#efe9da', .45, .1), dk = std('#2a2b2e', .7), chromeM = chrome;
+      const cab = prof([[0, 0], [1.6, 0], [1.75, .5], [1.7, 1.55], [1.3, 1.85], [0, 1.85]], 1.8, .12); cab.translate(0, 0, -.9); add(g, cab, c1, .6, .45, 0);
+      const vee = new THREE.Group(); add(vee, new THREE.BoxGeometry(.04, .55, 1.4), c2, 0, 0, 0); vee.position.set(2.36, .95, 0); g.add(vee);
+      merged(g, [-1, 1].map(k => at(new THREE.BoxGeometry(.04, .5, .62), 2.3, 1.75, k * .38)), glass, false); add(g, new THREE.BoxGeometry(.04, .55, .06), c1, 2.31, 1.75, 0);
+      merged(g, [-1, 1].map(k => at(new THREE.BoxGeometry(.7, .5, .04), 1.3, 1.7, k * .92)), glass, false);
+      merged(g, [-1, 1].map(k => at(new THREE.BoxGeometry(1.78, .32, .04), 1.45, .78, k * 1.03)), c2, false); add(g, new THREE.BoxGeometry(.04, .32, 1.9), c2, 2.39, .78, 0); merged(g, [-1, 1].flatMap(k => [1.8, -1.2].map(x => { const t = new THREE.TorusGeometry(.42, .06, 4, 14, Math.PI); return at(t, x, .33, k * 1.02); })), std('#2a2b2e', .7), false);
+      add(g, new THREE.BoxGeometry(.12, .12, 1.7), chromeM, 2.4, .62, 0); merged(g, [-1, 1].map(k => at(cyl(.11, .05, 'x', 12), 2.38, 1.05, k * .62)), std('#fff6d0', .2), false);
+      add(g, new THREE.BoxGeometry(2.4, .12, 1.9), dk, -.7, .55, 0); merged(g, [-1, 1].map(k => at(new THREE.BoxGeometry(2.4, .5, .06), -.7, .85, k * .92)), c1); add(g, new THREE.BoxGeometry(.06, .5, 1.9), c1, -1.9, .85, 0);
+      merged(g, [...Array(5)].map((_, i) => at(new THREE.BoxGeometry(2.3, .03, .04), -.7, .62, -.7 + i * .35)), steel, false);
+      [[1.8, 1], [1.8, -1], [-1.2, 1], [-1.2, -1]].forEach(([x, k]) => { const w = wheel(.33, .2); w.position.set(x, .33, k * .86); g.add(w); }); return g;
+    }
+    /* ---------------- modern compact van with removable rear seats. x = front ---------------- */
+    function compactVan(o = {}) {
+      const g = new THREE.Group(), c1 = std(o.color || '#e8e8ea', .38, .2), dk = std('#2a2b2e', .7);
+      const body = prof([[0, 0], [4.3, 0], [4.4, .5], [4.2, .95], [3.4, 1.55], [3.1, 1.85], [.1, 1.85], [0, 1.6]], 1.8, .14); body.translate(0, 0, -.9); add(g, body, c1, -2.2, .35, 0);
+      add(g, new THREE.BoxGeometry(1.02, .04, 1.6), glass, 1.62, 1.64, 0).rotation.z = 2.498; merged(g, [-1, 1].map(k => at(new THREE.BoxGeometry(.75, .45, .04), .65, 1.82, k * 1.05)), glass, false);
+      const rearWin = merged(g, [-1, 1].map(k => at(new THREE.BoxGeometry(1.7, .5, .04), -.9, 1.82, k * 1.05)), glass, false); const rearPanel = merged(g, [-1, 1].map(k => at(new THREE.BoxGeometry(1.72, .52, .05), -.9, 1.82, k * 1.055)), c1, false); rearPanel.visible = false;
+      add(g, new THREE.BoxGeometry(.2, .2, 1.8), dk, 2.15, .5, 0); add(g, new THREE.BoxGeometry(.06, .35, 1.2), dk, 2.17, .8, 0); merged(g, [-1, 1].map(k => at(new THREE.BoxGeometry(.06, .18, .32), 2.17, .98, k * .66)), std('#fff6d0', .2), false);
+      const seats = new THREE.Group(); g.add(seats); const sm = std('#3a3c44', .9); add(seats, new THREE.BoxGeometry(.5, .18, 1.5), sm, -.9, .75, 0); add(seats, new THREE.BoxGeometry(.14, .6, 1.5), sm, -1.15, 1.1, 0);
+      [[1.4, 1], [1.4, -1], [-1.4, 1], [-1.4, -1]].forEach(([x, k]) => { const w = wheel(.32, .2); w.position.set(x, .32, k * .86); g.add(w); });
+      g.userData.seats = seats; g.userData.setCargo = c => { seats.visible = !c; rearWin.visible = !c; rearPanel.visible = !!c; }; return g;
+    }
+    /* ---------------- SR-71 style Mach-3 spy plane (generic). x = nose ---------------- */
+    function sr71() {
+      const g = new THREE.Group(), blk = std('#1e2128', .55, .12, { flatShading: false }), blk2 = std('#2a2e36', .5, .12), dk = std('#0e0f12', .6), glassM = std('#6a7a8a', .1, .1);
+      const ring = (w, h, c) => [[-.05, -w], [h * .25, -w * .97], [h * .7, -w * .45], [h, 0], [h * .7, w * .45], [h * .25, w * .97], [-.05, w], [-h * .2, w * .3], [-h * .2, -w * .3]].map(([y, z]) => [y, z]);
+      const S = [[9.5, .02, .02], [8, .45, .25], [6, .95, .45], [4, 1.35, .6], [2, 1.7, .62], [0, 1.9, .6], [-2.5, 1.9, .55], [-5, 1.5, .45], [-6.5, .9, .35]];
+      add(g, loftGeo(S.map(([x, w, h]) => ({ x, r: ring(w, h) }))), blk);
+      add(g, new THREE.SphereGeometry(.3, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2).scale(2.4, .8, 1), glassM, 5.4, .55, 0); add(g, new THREE.SphereGeometry(.28, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2).scale(1.8, .7, 1), glassM, 3.9, .58, 0);
+      [-1, 1].forEach(k => { const w = plate([[2, 1.6], [-5.6, 5.2], [-6.6, 5.2], [-6.6, 1.4]].map(([x, z]) => [x, z * k]), .07, .05); w.rotateX(Math.PI / 2); add(g, w, blk2, 0, 0, 0);
+        const nz = 3.0 * k; add(g, cyl(.62, 7.5, 'x', 18), blk, -2.6, .02, nz); add(g, new THREE.ConeGeometry(.42, 1.8, 18).rotateZ(-Math.PI / 2), std('#3a3d44', .4, .12), 1.9, .02, nz); add(g, new THREE.TorusGeometry(.63, .05, 6, 18).rotateY(Math.PI / 2), dk, 1.15, .02, nz);
+        add(g, cyl(.56, .3, 'x', 18, .62), dk, -6.5, .02, nz); const ex = mesh(new THREE.CircleGeometry(.48, 18), new THREE.MeshBasicMaterial({ color: '#3a1a0a' }), false); ex.rotation.y = -Math.PI / 2; ex.position.set(-6.66, .02, nz); g.add(ex); ex.userData.k = k;
+        const fin = plate([[0, 0], [-1.6, 0], [-2.1, 2.2], [-1.2, 2.2]], .05, .04); const fm = add(g, fin, blk2, -4.3, .5, nz); fm.rotation.x = -k * .26;
+        merged(g, [...Array(8)].map((_, i) => at(new THREE.BoxGeometry(.6, .012, .03), -3.5 + i * .5, .645, nz)), dk, false); });
+      merged(g, [...Array(14)].map((_, i) => at(new THREE.BoxGeometry(.02, .012, 2.6), 1.5 - i * .5, .07, 0)), dk, false);
+      const heat = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 8).scale(8.5, .9, 2.4), new THREE.MeshBasicMaterial({ color: '#ff6a2a', transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending })); heat.position.set(1, .2, 0); heat.layers.set(L_FX); g.add(heat);
+      const flames = [-1, 1].map(k => { const f = mesh(new THREE.ConeGeometry(.45, 2.6, 14, 1, true).rotateZ(Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#ffb05a', transparent: true, opacity: .8, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide }), false); f.position.set(-8.0, .02, 3 * k); f.layers.set(L_FX); f.visible = false; g.add(f); return f; });
+      const gear = new THREE.Group(); g.add(gear); [[6, 0, .28], [-2.6, 2.1, .4], [-2.6, -2.1, .4]].forEach(([x, z, r]) => { merged(gear, [at(cyl(.06, 1.2, 'y', 8), x, -.65, z)], steel); const w = wheel(r, .22); w.position.set(x, -1.3 + (.4 - r), z); gear.add(w); });
+      g.userData.heat = heat; g.userData.flames = flames; g.userData.gear = gear; g.userData.drips = [[2, 1.5], [-1, -1.6], [-3, 1.8], [0, .4], [-4.5, -2.4]]; return g;
+    }
+    /* ---------------- jet tanker with refuelling boom (generic). x = nose ---------------- */
+    function jetTanker() {
+      const g = new THREE.Group(), skin = std('#bfc4ca', .4, .12), dk = std('#2a2b2e', .6), win = std('#2b3440', .2);
+      const pf = [[-9, .1], [-8, .5], [-6, .95], [6, 1.0], [7.5, .85], [8.6, .45], [9.1, .05]]; const fus = new THREE.LatheGeometry(pf.map(([x, r]) => new THREE.Vector2(r, x)), 22); fus.rotateZ(-Math.PI / 2); add(g, fus, skin);
+      merged(g, [-1, 1].flatMap(k => [...Array(14)].map((_, i) => at(new THREE.BoxGeometry(.18, .2, .02), -4 + i * .7, .35, k * .97))), win, false);
+      [-1, 1].forEach(k => { const w = plate([[2.2, 0], [-2.4, 8.6], [-3.6, 8.6], [-1.6, 0]].map(([x, z]) => [x, z * k]), .1, .05); w.rotateX(Math.PI / 2); add(g, w, skin, 0, -.4, 0);
+        [3.2, 6].forEach(z => { const ex = 1.4 - z * .48; add(g, cyl(.38, 2.4, 'x', 14, .32), skin, ex - .4, -1.0, k * z); add(g, new THREE.TorusGeometry(.38, .04, 4, 14).rotateY(Math.PI / 2), dk, ex + .8, -1.0, k * z); add(g, new THREE.BoxGeometry(1.2, .5, .12), skin, ex - .2, -.68, k * z); }); });
+      add(g, plate([[0, 0], [-2.2, 0], [-3, 3.6], [-2, 3.6]], .08, .05), skin, -6.4, .6, 0);
+      [-1, 1].forEach(k => { const st = plate([[0, 0], [-1.6, 0], [-2.2, 3.4], [-1.4, 3.4]].map(([x, z]) => [x, z * k]), .06, .03); st.rotateX(Math.PI / 2); add(g, st, skin, -6.8, .4, 0); });
+      const boom = new THREE.Group(); boom.position.set(-8.2, -.7, 0); g.add(boom); add(boom, cyl(.12, 6, 'x', 10), skin, -3, 0, 0); [-1, 1].forEach(k => add(boom, plate([[0, 0], [-.6, 0], [-.7, .7], [-.4, .7]].map(([x, z]) => [x, z * k]), .02, .01).rotateX(Math.PI / 2), skin, -1.2, 0, 0)); add(boom, cyl(.05, 1.2, 'x', 8), steel, -6.4, 0, 0);
+      boom.rotation.z = .55; g.userData.boom = boom; return g;
+    }
+    /* ---------------- pykrete / ice blocks (with shatter shards) ---------------- */
+    function pykreteTex() { const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'); x.fillStyle = '#cfd6d4'; x.fillRect(0, 0, 256, 256);
+      for (let i = 0; i < 900; i++) { const a = (i * 137.5) % 256, b = (i * 59.3 + (i % 7) * 31) % 256; x.fillStyle = i % 3 ? 'rgba(150,120,80,.55)' : 'rgba(200,170,120,.5)'; x.fillRect(a, b, 2 + (i % 4), 1 + (i % 2)); }
+      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; }
+    function iceBlock(kind = 'ice') { const g = new THREE.Group(); const geo = new THREE.BoxGeometry(.6, .6, .6, 2, 2, 2); const m = kind === 'ice' ? std('#bfe4f6', .08, .05, { transparent: true, opacity: .78 }) : new THREE.MeshStandardMaterial({ map: pykreteTex(), roughness: .7 });
+      const b = add(g, geo, m, 0, .3, 0); const shards = new THREE.Group(); g.add(shards); shards.visible = false; const R = (n => () => (n = (n * 16807) % 2147483647) / 2147483647)(kind === 'ice' ? 11 : 17);
+      for (let i = 0; i < 18; i++) { const sm = mesh(new THREE.TetrahedronGeometry(.08 + R() * .12, 0), m, false); sm.userData.v = V(R() - .5, R() * .8 + .2, R() - .5).normalize(); sm.userData.r = V(R(), R(), R()); shards.add(sm); }
+      g.userData.block = b; g.userData.shatter = k => { b.visible = k <= 0; shards.visible = k > 0; shards.children.forEach(sm => { sm.position.copy(sm.userData.v).multiplyScalar(k * 1.6).add(V(0, .3 - k * k * .6, 0)); sm.rotation.set(sm.userData.r.x * k * 9, sm.userData.r.y * k * 9, 0); }); };
+      g.userData.chip = k => { b.scale.setScalar(1 - k * .03); }; return g; }
+    /* ---------------- Habakkuk ice carrier (generic) ---------------- */
+    function iceCarrier(o = {}) {
+      const g = new THREE.Group(), L = o.l || 120, W = 20, ice = new THREE.MeshStandardMaterial({ map: pykreteTex(), color: '#e6eef0', roughness: .6 }); ice.map.repeat.set(L / 6, 3);
+      const hp = prof([[-L / 2, 0], [L / 2 - 8, 0], [L / 2, 6], [L / 2 - 1, 9], [-L / 2 + 1, 9], [-L / 2, 7]], W, .4); hp.translate(0, 0, -W / 2); add(g, hp, ice, 0, -5, 0);
+      merged(g, [...Array(Math.round(L / 6))].map((_, i) => at(new THREE.BoxGeometry(.12, 9.2, W + .2), -L / 2 + 3 + i * 6, -.4, 0)), std('#b8c4c6', .7), false);
+      merged(g, [...Array(4)].map((_, i) => at(new THREE.BoxGeometry(L - 2, .12, W + .2), 0, -3.5 + i * 2, 0)), std('#b8c4c6', .7), false);
+      add(g, new THREE.BoxGeometry(L - 4, .3, W - 1), std('#5e6268', .8), 0, 4.15, 0); merged(g, [...Array(9)].map((_, i) => at(new THREE.BoxGeometry(3, .02, .3), -L / 2 + 10 + i * 11, 4.32, 0)), std('#f2efe6', .6), false);
+      const isl = new THREE.Group(); isl.position.set(L * .1, 4.3, W / 2 - 3); g.add(isl); add(isl, new THREE.BoxGeometry(10, 6, 3), ice, 0, 3, 0); add(isl, new THREE.BoxGeometry(6, 2, 3.2), std('#5e6268', .7), 1, 6.6, 0); add(isl, new THREE.BoxGeometry(6.05, .7, 3.25), glass, 1, 6.8, 0); add(isl, cyl(.12, 5, 'y', 6), steel, 2, 9.5, 0);
+      merged(g, [...Array(Math.round(L / 3))].map((_, i) => at(cyl(.18, W + .4, 'z', 6), -L / 2 + 2 + i * 3, -1.8, 0)), std('#8a9096', .4, .12), false);
+      return g;
+    }
+    /* ---------------- 1943 lake prototype: boathouse over a pykrete block ---------------- */
+    function protoHut() { const g = new THREE.Group(), wood = new THREE.MeshStandardMaterial({ map: rep(TX.wood, 4, 2), color: '#8a6a46', roughness: .85 }), roofM = std('#5a5a58', .8), ice = new THREE.MeshStandardMaterial({ map: pykreteTex(), roughness: .7 });
+      add(g, new THREE.BoxGeometry(18, 2.2, 9), ice, 0, .2, 0); add(g, new THREE.BoxGeometry(17, 3.2, 8.4), wood, 0, 2.9, 0); const rf = prof([[-4.6, 0], [4.6, 0], [0, 2.2]], 18.4, .05); rf.rotateY(Math.PI / 2); add(g, rf, roofM, 0, 4.5, 0);
+      merged(g, [...Array(5)].map((_, i) => at(new THREE.BoxGeometry(1.2, .9, .05), -6 + i * 3, 3.1, 4.22)), glass, false); merged(g, [...Array(4)].map((_, i) => at(new THREE.BoxGeometry(1.2, .9, .9), -6 + i * 4, 5.6, -2)), std('#7a7e84', .5, .1));
+      merged(g, [...Array(9)].map((_, i) => at(cyl(.08, 9.2, 'z', 6), -8 + i * 2, 1.3, 0)), std('#9a9ea2', .4, .12), false); return g; }
+
+    return { pelicanBomb, skinnerBox, shell25, ammoCrate, abbeyRuins, cargoShip, portCrane, container, pickup60s, compactVan, sr71, jetTanker, iceBlock, iceCarrier, protoHut, gameBoard, silkMap, printPress, parcel, pentagonBld, watchtower, barbedFence, u2, airliner, suburbHouse, streetLamp, hangar, bat, batCanister, fuelTank, barracks, dentalChair, classicBuilding, loftGeo, plate, stealthJet, samMissile, samLauncher, radarVan, mainframe, shelter, parachute, cipherSculpture, archiveShelf, gavel, flag, galleon, nutmeg, balance, dutchHouse, windmill, skyscraper, oldCannon, truck30s, lewisGun, homestead, windpump, wheatClump, drillShip, trawler, submarine, claw, stiltHouse, tent, helicopter, patrolBoat, loudspeaker, reelRecorder, palm, jungleTree, fern, wheel, plane, dozer, compressor, fieldGun, landingCraft, winch, beachHut, umbrella, deckChair, rodGeo, stripeTex };
   };
 })(typeof window !== 'undefined' ? window : globalThis);

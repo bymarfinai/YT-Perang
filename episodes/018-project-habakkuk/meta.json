@@ -1,0 +1,55 @@
+{
+  "no": 18,
+  "slug": "018-project-habakkuk",
+  "title": "Project Habakkuk: Kapal Induk dari Es",
+  "status": "built",
+  "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
+  "duration": null,
+  "sources": [
+    "https://en.wikipedia.org/wiki/Project_Habakkuk",
+    "https://en.wikipedia.org/wiki/Pykrete",
+    "https://www.defensemedianetwork.com/stories/project-habakkuk-breaks-the-ice-at-the-quebec-conference/",
+    "https://cabinetmagazine.org/issues/7/collins.php"
+  ],
+  "caption": "Es campur serbuk kayu, tahan peluru, hampir jadi kapal induk. #OpaJenderal",
+  "hashtags": [
+    "#sejarah",
+    "#perangduniakedua",
+    "#kapalinduk",
+    "#faktaunik",
+    "#shorts"
+  ],
+  "vo_pending": true,
+  "note": "VO belum ada (kredit ElevenLabs habis). voice.mp3 = placeholder hening, words.json = timing ESTIMASI dari narasi.txt. Saat VO siap: generate tts.txt dengan Tigor, 1 take -> ganti voice.mp3 + words.json (Scribe) -> npm run qa:shots NNN -> status ready.",
+  "fix": {
+    "jefri": "Geoffrey",
+    "paik": "Pyke",
+    "paikrit.": "pykrete.",
+    "paikrit...": "pykrete...",
+    "kebek.": "Quebec.",
+    "mauntbeten": "Mountbatten"
+  },
+  "proper": [
+    "inggris",
+    "jerman",
+    "sekutu",
+    "samudra",
+    "atlantik",
+    "geoffrey",
+    "pyke",
+    "agustus",
+    "quebec",
+    "lord",
+    "mountbatten",
+    "amerika",
+    "kanada"
+  ],
+  "engage": {
+    "badge": "OPA JENDERAL · #018",
+    "question": "Menurutmu kapal induk es ini bakal BERHASIL atau MENCAIR?",
+    "cta": "💬 tulis BERHASIL / MENCAIR",
+    "dur": 3.8,
+    "pin_comment": "Kapal dari es campur serbuk kayu. Kamu berani naik?",
+    "title": "Inggris Mau Bikin Kapal Induk dari Es"
+  }
+}
