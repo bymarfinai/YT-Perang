@@ -170,7 +170,7 @@ function ambience(t){return{engine:0,strain:0}}
      const dk=smoother(seg(t,A('laci')-.3,A('laci')+.3));drawer.position.z=.05+dk*.3;keyGlow.material.opacity=.55*dk*(.8+.2*Math.sin(t*6))}
    pop3D(Y.key,t,A('laci')+.2,SD.localToWorld(V(.25,1.0,.4)).toArray(),.06,-.5,sid==='cw2')}
   cwCard.visible=false;if(0){cwCard.position.set(3.4,1.3,4.8);billboardY(cwCard);popCard(cwCard,t,A('bayangkan'));redraw(cwCard,{k:+seg(t,A('bayangkan'),A('lalu',3)).toFixed(2),drawer:sid==='cw2'&&t>A('laci')-.2})}
-  pop3D(Y.k5q,t,A('masih'),[0,4.3,1.2],.9,0,sid==='k5');
+  Y.k5q.visible=false;
   k5Card.visible=false;if(0){k5Card.position.set(-.8,1.5,3.2);billboardY(k5Card);popCard(k5Card,t,A('masih'),.65)}
   // Opa
   const showH=HOST_SHOTS.includes(sid);host.visible=showH;hostShadow.visible=showH;
