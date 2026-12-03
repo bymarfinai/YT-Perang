@@ -31,12 +31,13 @@ const cityPins=[[.36,.28],[.33,.18],[.42,.12],[.28,.08]].map(([u,v])=>{const p=P
 const cubaPin=PIN('#2b5fa0');cubaPin.position.copy(MP(.47,.66));const gitPin=PIN('#f2c94c');gitPin.position.copy(MP(.74,.73));
 const pof=new THREE.Mesh(new THREE.IcosahedronGeometry(.18,1),new THREE.MeshStandardMaterial({color:'#e8e2d6',transparent:true,opacity:.8,roughness:1}));pof.layers.set(L_FX);scene.add(pof);
 // ---- office (x=100): desk, chair, lamp, phone, blinds, door ----
-const OF=V(100,0,0);{const fl=mesh(new THREE.PlaneGeometry(16,16).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({color:'#6b2e2a',roughness:.8}),false,true);fl.position.copy(OF).setY(.02);scene.add(fl);
-  const wm=new THREE.MeshStandardMaterial({map:rep(TX.plaster,4,2),color:'#d8d2bf',roughness:.9});const w1=mesh(new THREE.BoxGeometry(16,5,.3),wm);w1.position.set(OF.x,2.5,OF.z-3);scene.add(w1);const w2=mesh(new THREE.BoxGeometry(.3,5,16),wm);w2.position.set(OF.x+5,2.5,OF.z+5);scene.add(w2);
-  const bl=[];for(let i=0;i<14;i++)bl.push(new THREE.BoxGeometry(2.2,.08,.04).translate(OF.x-2.5,1.6+i*.13,OF.z-2.82));scene.add(mesh(mergeGeos(bl),new THREE.MeshStandardMaterial({color:'#efe9d6'}),false));
-  const wg=mesh(new THREE.PlaneGeometry(2.2,1.9),new THREE.MeshBasicMaterial({color:'#9cc7ea'}),false,false);wg.position.set(OF.x-2.5,2.5,OF.z-2.84);scene.add(wg);
+const OFOLD=new THREE.Group();scene.add(OFOLD);OFOLD.visible=false;   /* old flat office, replaced by the Forma room kit below */
+const OF=V(100,0,0);{const fl=mesh(new THREE.PlaneGeometry(16,16).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({color:'#6b2e2a',roughness:.8}),false,true);fl.position.copy(OF).setY(.02);OFOLD.add(fl);
+  const wm=new THREE.MeshStandardMaterial({map:rep(TX.plaster,4,2),color:'#d8d2bf',roughness:.9});const w1=mesh(new THREE.BoxGeometry(16,5,.3),wm);w1.position.set(OF.x,2.5,OF.z-3);OFOLD.add(w1);const w2=mesh(new THREE.BoxGeometry(.3,5,16),wm);w2.position.set(OF.x+5,2.5,OF.z+5);OFOLD.add(w2);
+  const bl=[];for(let i=0;i<14;i++)bl.push(new THREE.BoxGeometry(2.2,.08,.04).translate(OF.x-2.5,1.6+i*.13,OF.z-2.82));OFOLD.add(mesh(mergeGeos(bl),new THREE.MeshStandardMaterial({color:'#efe9d6'}),false));
+  const wg=mesh(new THREE.PlaneGeometry(2.2,1.9),new THREE.MeshBasicMaterial({color:'#9cc7ea'}),false,false);wg.position.set(OF.x-2.5,2.5,OF.z-2.84);OFOLD.add(wg);
   const df=[];[[0,.98],[0,-.98],[-.62,0],[.62,0]].forEach(([x,y],i)=>df.push(new THREE.BoxGeometry(i<2?1.4:.14,i<2?.14:2.1,.14).translate(OF.x+5-.1,1.05+y,OF.z+1.5+x).rotateY(0)));
-  const door=mesh(new THREE.BoxGeometry(.08,2.1,1.2),new THREE.MeshStandardMaterial({map:rep(TX.wood,1,2),color:'#6b4a30'}));door.position.set(OF.x+4.82,1.05,OF.z+1.5);scene.add(door)}
+  const door=mesh(new THREE.BoxGeometry(.08,2.1,1.2),new THREE.MeshStandardMaterial({map:rep(TX.wood,1,2),color:'#6b4a30'}));door.position.set(OF.x+4.82,1.05,OF.z+1.5);OFOLD.add(door)}
 const odesk=new THREE.Group();{const w=new THREE.MeshStandardMaterial({map:rep(TX.wood,1,1),color:'#4a3022',roughness:.6});odesk.add(mesh(new THREE.BoxGeometry(2.6,.1,1.2).translate(0,.88,0),w));odesk.add(mesh(new THREE.BoxGeometry(2.5,.8,.08).translate(0,.45,.55),w));[-1,1].forEach(k=>odesk.add(mesh(new THREE.BoxGeometry(.8,.8,1.1).translate(k*.85,.43,0),w)));
   odesk.add(mesh(new THREE.BoxGeometry(.5,.004,.36).translate(-.4,.94,.1),new THREE.MeshStandardMaterial({color:'#2e7a4a'})));const ph=new THREE.Group();ph.add(mesh(new THREE.BoxGeometry(.26,.1,.22).translate(0,.99,0),new THREE.MeshStandardMaterial({color:'#1e1e20',roughness:.4})));ph.add(mesh(new THREE.CylinderGeometry(.035,.035,.28,8).rotateZ(Math.PI/2).translate(0,1.08,0),new THREE.MeshStandardMaterial({color:'#1e1e20',roughness:.4})));ph.position.set(.8,0,-.2);odesk.add(ph);
   odesk.add(mesh(new THREE.CylinderGeometry(.1,.12,.04,12).translate(-.9,.95,-.3),new THREE.MeshStandardMaterial({color:'#c9a03a',metalness:.15,roughness:.3})));odesk.add(mesh(new THREE.CylinderGeometry(.015,.015,.4,6).translate(-.9,1.15,-.3),new THREE.MeshStandardMaterial({color:'#c9a03a',metalness:.15,roughness:.3})));
@@ -44,6 +45,13 @@ const odesk=new THREE.Group();{const w=new THREE.MeshStandardMaterial({map:rep(T
   const ch=new THREE.Group();const lm=new THREE.MeshStandardMaterial({color:'#5a2a22',roughness:.5});ch.add(mesh(new THREE.BoxGeometry(.7,.14,.7).translate(0,.55,0),lm));ch.add(mesh(new THREE.BoxGeometry(.7,1,.14).translate(0,1.1,-.32),lm));ch.add(mesh(new THREE.CylinderGeometry(.05,.05,.5,8).translate(0,.25,0),new THREE.MeshStandardMaterial({color:'#333'})));ch.position.set(0,0,-.9);odesk.add(ch);
   odesk.position.set(OF.x,0,OF.z-.6);scene.add(odesk)}
 const ofL=new THREE.PointLight('#fff0d0',40,14,1.3);ofL.position.set(OF.x,4,OF.z+3);scene.add(ofL);
+/* Forma room kit: panelled office with recessed window, crown moulding, beams, door, furniture */
+{const sh=formaActor('ruang-kantor12',{seed:12});sh.position.set(OF.x,.012,OF.z+.15);scene.add(sh);
+ const xf=mesh(new THREE.PlaneGeometry(16,16).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({map:rep(TX.wood,10,10),color:'#a07a52',roughness:.75}),false,true);xf.position.set(OF.x,.006,OF.z+5);scene.add(xf);
+ const F=(k,x,z,ry=0,y=0)=>{const a=formaActor('perabot-'+k,{seed:x*7+z});a.position.set(OF.x+x,y,OF.z+z);a.rotation.y=ry;scene.add(a);return a};
+ F('lemari-buku',-4.1,-2.55);F('lemari-buku',-2.95,-2.55);F('arsip',3.9,-2.45);F('arsip',3.35,-2.45);F('radio',3.62,-2.45,0,1.3);F('peta-dinding',1.4,-2.82,0,2.15);F('jam-dinding',-.2,-2.82,0,2.6);
+ F('karpet',0,-.3);F('lampu-gantung',0,-.4,0,3.4);F('gantungan',4.1,.6);F('kursi',1.6,.55,Math.PI*.85);F('kursi',-1.5,.6,-Math.PI*.85);
+ const lampL=new THREE.PointLight('#ffd9a0',8,7,1.5);lampL.position.set(OF.x,2.4,OF.z-.4);scene.add(lampL);const winL=new THREE.SpotLight('#dfe9ff',30,12,.6,.6,1.2);winL.position.set(OF.x-2.5,2.6,OF.z-4.5);winL.target.position.set(OF.x-1,0,OF.z+.5);scene.add(winL,winL.target)}
 // ---- archive (x=100,z=40) ----
 const AR=V(100,0,40);{const fl=mesh(new THREE.PlaneGeometry(24,24).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({color:'#7a766e',roughness:.8}),false,true);fl.position.copy(AR).setY(.02);scene.add(fl)}
 for(let r=0;r<4;r++)for(let c=0;c<2;c++){const s=PK.archiveShelf({w:4.4,levels:5});s.position.set(AR.x-3+c*6,0,AR.z-8+r*2.4);scene.add(s)}

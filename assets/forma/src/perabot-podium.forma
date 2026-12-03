@@ -1,0 +1,4 @@
+# Perabot YT-Perang — "podium" (dibuat oleh tools/forma/kit-ruang.mjs)
+body = box(0.7,0.5,1.1) | bevel(vertical,0.04) | move(0,0,0.55) | mat("oak", color=(0.36,0.22,0.12), roughness=0.55, metallic=0)
+top = box(0.8,0.6,0.06) | rot(-15,0,0) | move(0,0,1.15) | mat("oak2", color=(0.42,0.27,0.15), roughness=0.5, metallic=0)
+mic = cyl(0.008,0.3) | rot(-20,0,0) | add(sphere(0.035), at=[(0,-0.05,0.15)]) | move(0,-0.2,1.32) | mat("black", color=(0.08,0.08,0.09), roughness=0.4, metallic=0.3)

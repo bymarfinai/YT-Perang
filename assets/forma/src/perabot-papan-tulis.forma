@@ -1,0 +1,5 @@
+# Perabot YT-Perang — "papan-tulis" (dibuat oleh tools/forma/kit-ruang.mjs)
+board = box(2.2,0.05,1.2) | move(0,0,1.5) | mat("green", color=(0.12,0.22,0.18), roughness=0.85, metallic=0)
+frame = box(2.3,0.07,0.08) | add(box(2.3,0.07,0.08), at=[(0,0,1.2)]) | add(box(0.08,0.07,1.25), at=[(-1.12,0,0.6),(1.12,0,0.6)]) | move(0,0,0.9) | mat("oak", color=(0.36,0.22,0.12), roughness=0.55, metallic=0)
+tray = box(2.2,0.15,0.03) | move(0,-0.08,0.88) | mat("oak", color=(0.36,0.22,0.12), roughness=0.55, metallic=0)
+legs = box(0.06,0.5,2.2) | add(box(0.06,0.5,2.2), at=[(2.4,0,0)]) | move(-1.2,0,1.1) | mat("oak", color=(0.36,0.22,0.12), roughness=0.55, metallic=0)

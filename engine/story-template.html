@@ -435,12 +435,14 @@ function formaDress(root,o={}){const rnd=rng(o.seed??1),groups=new Map(),inv=new
     if(!groups.has(key))groups.set(key,{mat,name,tx,list:[]});groups.get(key).list.push(geo)});
   while(root.children.length)root.remove(root.children[0]);const U=root.userData;U.litMats=[];
   groups.forEach((gr,key)=>{let m;const col=gr.mat.color.clone();if(o.tint&&/plaster|stone|siding/.test(gr.name))col.multiply(new THREE.Color(o.tint));
-    if(gr.name==='glass'){m=new THREE.MeshStandardMaterial({color:'#28323d',roughness:.06,metalness:.35,emissive:new THREE.Color(o.litCol||'#ffb35a'),emissiveIntensity:0});if(key.endsWith('lit'))U.litMats.push(m)}
+    if(gr.name==='skyglass'){m=new THREE.MeshStandardMaterial({color:gr.mat.color,emissive:gr.mat.color.clone(),emissiveIntensity:o.sky??1.1,roughness:.2})}
+    else if(gr.name==='glass'){m=new THREE.MeshStandardMaterial({color:'#28323d',roughness:.06,metalness:.35,emissive:new THREE.Color(o.litCol||'#ffb35a'),emissiveIntensity:0});if(key.endsWith('lit'))U.litMats.push(m)}
     else if(gr.tx){const t=TX[gr.tx[0]].clone();t.wrapS=t.wrapT=THREE.RepeatWrapping;t.needsUpdate=true;const c=col.clone().multiplyScalar(gr.name==='brick'||gr.name==='tiles'?1.0:1.35);m=new THREE.MeshStandardMaterial({map:t,color:c,roughness:gr.mat.roughness??.85,metalness:gr.mat.metalness??0})}
     else m=new THREE.MeshStandardMaterial({color:col,roughness:gr.mat.roughness??.8,metalness:gr.mat.metalness??0});
     const x=new THREE.Mesh(mergeGeos(gr.list),m);x.castShadow=x.receiveShadow=true;x.name=gr.name;root.add(x)});
   U.night=k=>U.litMats.forEach(m=>m.emissiveIntensity=1.6*k);if(o.night)U.night(o.night);return root}
-function formaActor(key,o={}){const g=glbActor(key,o);GLB_READY.then(()=>{if(g.children[0])formaDress(g.children[0],o);g.userData.night=k=>g.children[0]?.userData.night?.(k)});g.userData.night=()=>{};return g}
+function formaActor(key,o={}){const g=glbActor(key,o);if(/^ruang-/.test(key))g.userData.room=true;   /* hollow shell: furniture inside is expected, qa-clip skips it */
+  GLB_READY.then(()=>{if(g.children[0])formaDress(g.children[0],o);g.userData.night=k=>g.children[0]?.userData.night?.(k)});g.userData.night=()=>{};return g}
 function glbActor(key,o={}){const g=new THREE.Group();const U=g.userData;U.ready=false;
   GLB_READY.then(()=>{const src=GLB[key];if(!src)return;const m=THREE.SkeletonUtils.clone(src.scene);
     m.traverse(n=>{if(n.isMesh){n.castShadow=true;n.receiveShadow=true;n.frustumCulled=false;n.material=n.material.clone();if(o.palette&&n.geometry.attributes.color){const c=n.geometry.attributes.color,cs=o.palette.map(([a,b])=>[new THREE.Color(a),new THREE.Color(b)]),tmp=new THREE.Color();for(let i=0;i<c.count;i++){tmp.setRGB(c.getX(i),c.getY(i),c.getZ(i));let best=null,bd=1e9;cs.forEach(([a,b])=>{const d=(a.r-tmp.r)**2+(a.g-tmp.g)**2+(a.b-tmp.b)**2;if(d<bd){bd=d;best=b}});if(best&&bd<.02)c.setXYZ(i,best.r,best.g,best.b)}c.needsUpdate=true}}});

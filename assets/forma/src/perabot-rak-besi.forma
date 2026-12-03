@@ -1,0 +1,4 @@
+# Perabot YT-Perang — "rak-besi" (dibuat oleh tools/forma/kit-ruang.mjs)
+posts = box(0.04,0.04,2.0) | add(box(0.04,0.04,2.0), at=[(1.2,0,0),(0,0.5,0),(1.2,0.5,0)]) | move(-0.6,-0.25,1.0) | mat("iron", color=(0.42,0.46,0.42), roughness=0.5, metallic=0.5)
+shelves = box(1.24,0.54,0.03) | array(4,(0,0,0.6)) | move(0,0,0.2) | mat("iron", color=(0.42,0.46,0.42), roughness=0.5, metallic=0.5)
+boxes = box(0.4,0.4,0.3) | add(box(0.45,0.4,0.35), at=[(0.6,0,0.02),(0.2,0,0.6),(-0.1,0,1.2)]) | move(-0.35,0,0.37) | mat("canvas", color=(0.6,0.48,0.32), roughness=0.9, metallic=0)

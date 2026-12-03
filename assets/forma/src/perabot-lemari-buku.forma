@@ -1,0 +1,4 @@
+# Perabot YT-Perang — "lemari-buku" (dibuat oleh tools/forma/kit-ruang.mjs)
+case = box(1.1,0.35,2.1) | cut(box(1.0,0.4,0.42), at=[(0,-0.05,-0.75),(0,-0.05,-0.27),(0,-0.05,0.21),(0,-0.05,0.69)]) | move(0,0,1.05) | mat("oak", color=(0.36,0.22,0.12), roughness=0.55, metallic=0)
+books = box(0.06,0.24,0.32) | array(11,(0.085,0,0)) | add(box(0.06,0.24,0.3) | array(10,(0.09,0,0)), at=[(0.01,0,0.47)]) | add(box(0.07,0.24,0.34) | array(9,(0.1,0,0)), at=[(0.02,0,0.96)]) | add(box(0.05,0.24,0.28) | array(12,(0.075,0,0)), at=[(0,0,1.43)]) | move(-0.45,0,0.46) | mat("books", color=(0.55,0.2,0.16), roughness=0.8, metallic=0)
+books2 = box(0.06,0.24,0.3) | array(5,(0.17,0,0)) | add(box(0.06,0.24,0.33) | array(4,(0.2,0,0)), at=[(0.05,0,0.96)]) | move(-0.4,0,0.45) | mat("books", color=(0.2,0.3,0.45), roughness=0.8, metallic=0)

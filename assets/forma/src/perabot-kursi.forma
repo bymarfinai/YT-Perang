@@ -1,0 +1,4 @@
+# Perabot YT-Perang — "kursi" (dibuat oleh tools/forma/kit-ruang.mjs)
+seat = box(0.48,0.46,0.05) | move(0,0,0.46) | mat("oak", color=(0.36,0.22,0.12), roughness=0.55, metallic=0)
+back = box(0.48,0.05,0.5) | move(0,0.21,0.75) | mat("oak", color=(0.36,0.22,0.12), roughness=0.55, metallic=0)
+legs = cyl(0.022,0.45) | add(cyl(0.022,0.45), at=[(0.42,0,0),(0,0.4,0),(0.42,0.4,0)]) | move(-0.21,-0.2,0.22) | mat("oak", color=(0.36,0.22,0.12), roughness=0.55, metallic=0)

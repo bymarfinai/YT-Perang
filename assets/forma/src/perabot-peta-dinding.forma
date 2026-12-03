@@ -1,0 +1,4 @@
+# Perabot YT-Perang — "peta-dinding" (dibuat oleh tools/forma/kit-ruang.mjs)
+frame = box(1.4,0.04,0.95) | mat("oak", color=(0.25,0.15,0.08), roughness=0.5, metallic=0)
+map = box(1.28,0.02,0.83) | move(0,-0.02,0) | mat("canvas", color=(0.85,0.8,0.62), roughness=0.9, metallic=0)
+land = box(0.5,0.01,0.3) | add(box(0.35,0.01,0.25), at=[(0.55,0,-0.25)]) | move(-0.2,-0.035,0.1) | mat("canvas", color=(0.55,0.68,0.45), roughness=0.9, metallic=0)
