@@ -106,7 +106,7 @@ function rig(t){
     case 'targets': {const L=DM.clone().add(V(0,.05,0));r.pos=CAM.iso(L,lerp(24,16,sp),42,lerp(1.5,1.3,sp));r.look=L;r.fov=9;DIM();r.fill=1.6;r.focus=L;r.fstop=2.8}break;   /* target map on the session desk */
     case 'luck': {const L=DM.clone().add(V(.1,.35,-.5));r.pos=CAM.iso(L,lerp(14,20,sp),16,lerp(2.6,2.4,sp));r.look=L;DIM();r.fill=1.6;r.fov=9;r.focus=DM.clone();r.fstop=2.8}break;
     case 'game1': {const L=DM.clone().add(V(0,.06,0));r.pos=CAM.iso(L,lerp(28,20,sp),32,lerp(1.05,.85,sp));r.look=L;r.fov=9;DIM();r.fill=1.6;r.focus=L;r.fstop=2.8}break;
-    case 'game2': {const k=smoother(seg(t,A('belum')-.2,s.t1+.1)),K=key.getWorldPosition(V(0,0,0)),L=K.clone().lerp(DM.clone().add(V(.1,.4,-.6)),k);r.pos=CAM.iso(L,lerp(20,16,k),lerp(34,16,k),lerp(.45,2.6,k));r.look=L;r.fov=9;DIM();r.fill=1.6;r.focus=K;r.fstop=2.8}break;
+    case 'game2': {const k=smoother(seg(t,A('belum')-.2,s.t1+.1)),K=key.getWorldPosition(V(0,0,0)),L=K.clone().lerp(DM.clone().add(V(.1,.4,-.6)),k);r.pos=CAM.iso(L,lerp(20,16,k),lerp(34,16,k),lerp(.45,3.1,k));r.look=L;r.fov=9;DIM();r.fill=1.6;r.focus=K;r.fstop=2.8}break;
     default: hostCam(r,O,['concept','targets','luck','game1','game2'].includes(s.id));
   }
   r.pos.add(CAM.hand(t,r.pos,r.look,.003,s.i));
