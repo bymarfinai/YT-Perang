@@ -27,7 +27,7 @@ const SY=-200,SE=V(0,SY,0);const sea=makeSea({pos:SE,color:'#2e5068'});
 const tanks=[0,1,2,3].map(i=>{const f=PK.fuelTank();f.scale.setScalar(2.2);f.position.set(SE.x-26+i*18,SE.y+.4,SE.z-46-(i%2)*9);scene.add(f);return f});
 const usub=PK.submarine({hull:'#2e3236'});usub.position.set(SE.x+6,SE.y+.1,SE.z+14);usub.rotation.y=.2;scene.add(usub);
 // ---- press room (podium) at x=-80 ----
-const PR=V(-80,0,0);makeRoom({pos:PR,w:12,d:10,h:4.4,wall:'#c9c2ae',wains:'#4a4036',floor:'#5e4a3a'});
+const PR=V(-80,0,0);makeRoom({pos:PR,w:12,d:10,h:4.4,wall:'#c9c2ae',wains:'#4a4036',floor:'#5e4a3a',kit:'mr-024-0'});
 const pod=mesh(new THREE.BoxGeometry(1,1.2,.6),new THREE.MeshStandardMaterial({color:'#5a3a26'}));pod.position.set(PR.x,.6,PR.z-2);scene.add(pod);
 const knox=charCard('suit',1.85);scene.add(knox);const press=[charCard('reporter',1.8),charCard('photog',1.8),charCard('reporter',1.78)];press.forEach(c=>scene.add(c));
 const crew=[charCard('gi',1.82),charCard('gi',1.8),charCard('officer',1.84)];crew.forEach(c=>scene.add(c));const civ=[charCard('lady',1.7),charCard('farmer',1.8),charCard('tourist',1.78)];civ.forEach(c=>scene.add(c));

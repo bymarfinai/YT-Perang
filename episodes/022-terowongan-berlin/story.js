@@ -28,14 +28,14 @@ const ES=V(100,0,-10);{const rd=mesh(new THREE.PlaneGeometry(14,80).rotateX(-Mat
 const pit=mesh(new THREE.CylinderGeometry(1.6,1.6,.2,18),new THREE.MeshStandardMaterial({color:'#2a1e16'}),false,false);pit.position.set(ES.x,.06,ES.z+4);scene.add(pit);
 const elamps=[0,1].map(i=>{const l=PK.searchlight();l.position.set(ES.x-4+i*8,0,ES.z+9);l.userData.head.rotation.z=-.5;l.userData.beam.scale.set(1,8,1);scene.add(l);return l});
 // ---- offices (x=-40 London/CIA planning + recording; x=40 Soviet office) ----
-const RM=V(-40,0,0);makeRoom({pos:RM,w:12,d:10,h:4.2,wall:'#c8c2b0',wains:'#4a3e34',floor:'#5e4a3a'});
+const RM=V(-40,0,0);makeRoom({pos:RM,w:12,d:10,h:4.2,wall:'#c8c2b0',wains:'#4a3e34',floor:'#5e4a3a',kit:'mr-022-0'});
 const tbl=new THREE.Group();tbl.add(mesh(new THREE.BoxGeometry(4,.1,2).translate(0,.85,0),new THREE.MeshStandardMaterial({color:'#4a3426'})));[[-1.8,-.8],[1.8,-.8],[-1.8,.8],[1.8,.8]].forEach(([x,z])=>tbl.add(mesh(new THREE.BoxGeometry(.1,.85,.1).translate(x,.42,z),new THREE.MeshStandardMaterial({color:'#3a2a1e'}))));tbl.position.set(RM.x,0,RM.z-1.5);scene.add(tbl);
 const map=cardMesh(700,420,1.8,(g,s)=>{g.fillStyle='#e9e0c8';g.fillRect(0,0,700,420);g.strokeStyle='#8a7a5a';g.lineWidth=2;for(let i=0;i<14;i++){g.beginPath();g.moveTo(i*50,0);g.lineTo(i*50+30,420);g.stroke()}g.strokeStyle='#c0302f';g.lineWidth=8;g.setLineDash([18,12]);g.beginPath();g.moveTo(380,0);g.lineTo(360,420);g.stroke();g.setLineDash([]);
   g.fillStyle='#1b1519';g.font='900 34px Poppins, Arial';g.fillText('BARAT',120,60);g.fillText('TIMUR',520,60);g.strokeStyle='#2c5aa0';g.lineWidth=10;g.beginPath();g.moveTo(150,260);g.lineTo(150+(s.k||0)*330,260);g.stroke();g.fillStyle='#2a2a2a';g.fillRect(470,180,26,160)});
 map.visible=false;scene.add(map);
 const recs=[0,1,2,3].map(i=>{const r=PK.reelRecorder();r.scale.setScalar(1.0);r.position.set(RM.x-4.6+i*1.4,.9,RM.z-3.6);scene.add(r);return r});
 const recDesk=mesh(new THREE.BoxGeometry(6,.9,.9),new THREE.MeshStandardMaterial({color:'#5a5a52'}));recDesk.position.set(RM.x-2.5,.45,RM.z-3.6);scene.add(recDesk);
-const SO=V(40,0,0);makeRoom({pos:SO,w:12,d:10,h:4.2,wall:'#b8b49a',wains:'#3e3a2a',floor:'#5a4a38'});const sdesk=PK.desk({wood:'#3a2a1e'});sdesk.scale.setScalar(1.3);sdesk.position.set(SO.x,0,SO.z-1.6);scene.add(sdesk);
+const SO=V(40,0,0);makeRoom({pos:SO,w:12,d:10,h:4.2,wall:'#b8b49a',wains:'#3e3a2a',floor:'#5a4a38',kit:'mr-022-1'});const sdesk=PK.desk({wood:'#3a2a1e'});sdesk.scale.setScalar(1.3);sdesk.position.set(SO.x,0,SO.z-1.6);scene.add(sdesk);
 const file=cardMesh(500,360,.7,(g,s)=>{g.fillStyle='#d8c89a';g.fillRect(0,0,500,360);g.strokeStyle='#1b1519';g.lineWidth=5;g.strokeRect(10,10,480,340);g.fillStyle='#c0302f';g.font='900 46px Poppins, Arial';g.fillText('СЕКРЕТНО',90,80);g.strokeStyle='#2c5aa0';g.lineWidth=8;g.beginPath();g.moveTo(60,240);g.lineTo(440,240);g.stroke();g.fillStyle='#1b1519';g.font='800 28px Poppins, Arial';g.fillText('terowongan · 450 m',120,310)});file.visible=false;scene.add(file);
 // ---- people ----
 const blake=charCard('suit',1.84);scene.add(blake);const cia=[charCard('suit',1.85),charCard('officer',1.84),charCard('scholar',1.8)];cia.forEach(c=>scene.add(c));

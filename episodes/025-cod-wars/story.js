@@ -23,7 +23,7 @@ const KB=V(-50,0,-10);const kh=PK.hangar({w:24,l:22,h:9});kh.position.set(KB.x,0
 const jets=[0,1].map(i=>{const p=PK.plane({body:'#9aa2a6'});p.scale.setScalar(1.2);p.position.set(KB.x-10+i*17,1.6,KB.z+4);p.rotation.y=-Math.PI/2+.3;scene.add(p);return p});
 {const rw=mesh(new THREE.PlaneGeometry(120,12).rotateX(-Math.PI/2),M(rep(TX.road,20,2),'#5a5a5e'),false,true);rw.position.set(KB.x,.05,KB.z+12);scene.add(rw)}
 // ---- negotiation room (x=-90) ----
-const RM=V(-90,0,0);makeRoom({pos:RM,w:12,d:10,h:4.4,wall:'#cfc6b2',wains:'#4a3e34',floor:'#5e4a3a'});
+const RM=V(-90,0,0);makeRoom({pos:RM,w:12,d:10,h:4.4,wall:'#cfc6b2',wains:'#4a3e34',floor:'#5e4a3a',kit:'mr-025-0'});
 const tbl=mesh(new THREE.BoxGeometry(4,.1,1.6),new THREE.MeshStandardMaterial({color:'#4a3426'}));tbl.position.set(RM.x,.85,RM.z-1.6);scene.add(tbl);
 // ---- people ----
 const fish=[charCard('fisher',1.8),charCard('fisher',1.76)];fish.forEach(c=>scene.add(c));const cgo=charCard('coastguard',1.84);scene.add(cgo);const adm=charCard('admiral',1.86);scene.add(adm);

@@ -56,5 +56,8 @@
   "style": {
     "lens": true,
     "fstop": 2
+  },
+  "glb": {
+    "mr-019-0": "assets/forma/mr-019-0.glb"
   }
 }

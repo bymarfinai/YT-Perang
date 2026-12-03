@@ -21,7 +21,7 @@ const hull=PK.galleon();hull.scale.setScalar(3);hull.position.set(0,UY+8.6,0);hu
 const uwL=new THREE.PointLight('#9ad0e0',220,40,1.2);uwL.position.set(2,UY+4,6);scene.add(uwL);
 const tur2=PK.turtleSub();scene.add(tur2);const TURY=KEELY-tur2.userData.drillTop-.02;
 // ---- Saybrook workshop (x=-40) ----
-const RM=V(-40,0,0);makeRoom({pos:RM,w:12,d:10,h:4.6,wall:'#a8906a',wains:'#5a4430',floor:'#6a5034'});
+const RM=V(-40,0,0);makeRoom({pos:RM,w:12,d:10,h:4.6,wall:'#a8906a',wains:'#5a4430',floor:'#6a5034',kit:'mr-028-0'});
 const tur3=PK.turtleSub();tur3.position.set(RM.x+.6,0,RM.z-1.6);scene.add(tur3);
 const bench=PK.desk({wood:'#6a4a30'});bench.scale.setScalar(1.2);bench.position.set(RM.x-3,0,RM.z-3);scene.add(bench);
 const modernSub=PK.submarine();scene.add(modernSub);

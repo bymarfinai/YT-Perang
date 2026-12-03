@@ -5,7 +5,7 @@ ENVOPT={particles:'leaves',birds:3,wind:1,indoor:[[-40,0,9],[40,0,9]],clouds:fal
 TOWN.forEach(o=>o.visible=false);
 makeGround({kind:'meadow',amp:1,hill:18,pads:[[0,0,24],[-40,0,12],[40,0,12],[70,-10,22]],tufts:1200,rocks:40,seed:23});
 // ---- viewing room (x=-40): dim, desk + lamp, viewer + monitor ----
-const RM=V(-40,0,0);const room=makeRoom({pos:RM,w:11,d:9,h:4,wall:'#8a8f86',wains:'#3e3a34',floor:'#4e4640',window:false,lampI:10,lampCol:'#ffd8a0'});
+const RM=V(-40,0,0);const room=makeRoom({pos:RM,w:11,d:9,h:4,wall:'#8a8f86',wains:'#3e3a34',floor:'#4e4640',window:false,lampI:10,lampCol:'#ffd8a0',kit:'mr-023-0'});
 const dsk=PK.desk({wood:'#4a3426'});dsk.scale.setScalar(1.3);dsk.position.set(RM.x,0,RM.z-1);scene.add(dsk);
 const dl=new THREE.PointLight('#ffd89a',16,6,1.4);dl.position.set(RM.x-.6,1.9,RM.z-1.2);scene.add(dl);
 const paper=cardMesh(420,560,.42,(g,s)=>{g.fillStyle='#f4efe2';g.fillRect(0,0,420,560);g.strokeStyle='#2a2a32';g.lineWidth=4;g.lineCap='round';const k=s.k||0,w=s.what||0;
@@ -17,7 +17,7 @@ const paper=cardMesh(420,560,.42,(g,s)=>{g.fillStyle='#f4efe2';g.fillRect(0,0,42
 paper.visible=false;scene.add(paper);
 const env=cardMesh(420,300,.4,(g,s)=>{g.fillStyle='#d8c08a';g.fillRect(0,0,420,300);g.strokeStyle='#8a6a3a';g.lineWidth=6;g.beginPath();g.moveTo(0,0);g.lineTo(210,150);g.lineTo(420,0);g.stroke();g.fillStyle='#c0302f';g.beginPath();g.arc(210,150,26,0,7);g.fill();g.fillStyle='#2a2a32';g.font='800 30px Poppins, Arial';g.fillText('KOORDINAT: 37°N 55°E',30,270)});env.visible=false;scene.add(env);
 // ---- Soviet lab rumour (x=40) ----
-const SO=V(40,0,0);makeRoom({pos:SO,w:11,d:9,h:4,wall:'#b9b4a0',wains:'#46423a',floor:'#5a5048'});const sdesk=PK.desk({wood:'#3a2a1e'});sdesk.scale.setScalar(1.3);sdesk.position.set(SO.x,0,SO.z-1.4);scene.add(sdesk);
+const SO=V(40,0,0);makeRoom({pos:SO,w:11,d:9,h:4,wall:'#b9b4a0',wains:'#46423a',floor:'#5a5048',kit:'mr-023-1'});const sdesk=PK.desk({wood:'#3a2a1e'});sdesk.scale.setScalar(1.3);sdesk.position.set(SO.x,0,SO.z-1.4);scene.add(sdesk);
 const main=PK.mainframe?PK.mainframe():null;if(main){main.position.set(SO.x-3,0,SO.z-3.4);scene.add(main)}
 // ---- old wooden barracks HQ (x=70) ----
 const BX=V(70,0,-10);const bar=PK.barracks();bar.position.copy(BX);scene.add(bar);

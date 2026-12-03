@@ -12,7 +12,7 @@ const kmSat=PK.ekranoplan({scale:.25});kmSat.position.set(SE.x+30,SE.y+.9,SE.z-5
 const jumbo=PK.airliner?PK.airliner():null;if(jumbo){jumbo.position.set(SE.x+30,SE.y+.4,SE.z-62);jumbo.rotation.y=.4;scene.add(jumbo)}
 const FX=fxPool(70);
 // ---- CIA photo room (x=-40) ----
-const RM=V(-40,0,0);makeRoom({pos:RM,w:12,d:10,h:4.2,wall:'#b9c0b4',wains:'#4a5048',floor:'#5a5048',lampCol:'#fff4dc'});
+const RM=V(-40,0,0);makeRoom({pos:RM,w:12,d:10,h:4.2,wall:'#b9c0b4',wains:'#4a5048',floor:'#5a5048',lampCol:'#fff4dc',kit:'mr-021-0'});
 const dsk=PK.desk({wood:'#4a3a2c'});dsk.scale.setScalar(1.3);dsk.position.set(RM.x,0,RM.z-1.6);scene.add(dsk);
 const an=[charCard('suit',1.84),charCard('scholar',1.8),charCard('engineer',1.8)];an.forEach(c=>scene.add(c));
 const photo=cardMesh(700,520,1.1,(g,s)=>{g.fillStyle='#9a9a94';g.fillRect(0,0,700,520);const r=rng(5);for(let i=0;i<3000;i++){const v=110+r()*90|0;g.fillStyle=`rgb(${v},${v},${v-4})`;g.fillRect(r()*700,r()*520,3,3)}

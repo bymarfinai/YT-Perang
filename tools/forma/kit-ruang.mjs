@@ -15,7 +15,7 @@ const OAK = M('oak', [.36, .22, .12], .55), OAK2 = M('oak2', [.42, .27, .15], .5
 function room(o) {
   const S = Object.assign({ w: 6, d: 5, h: 3.2, wall: 'plaster', wallCol: '#c8bd9e', floor: 'planks', floorCol: '#73502e',
     wains: true, wainsCol: '#5c3820', crown: true, beams: 0, ceiling: true, wins: [{ wall: 'B', x: .6, w: 1.6, h: 1.7, z: 1.75 }],
-    doors: [{ wall: 'L', x: -.9 }], pilasters: 0, pipes: false, tiles: false }, o);
+    doors: [{ wall: 'L', x: -.9 }], pilasters: 0, pipes: false, tiles: false, walls: ['B', 'L', 'R'] }, o);
   const { w, d, h } = S, L = [], T = .2;
   const wallM = M(S.wall, hex(S.wallCol), .9);
   L.push(`floor = box(${f(w)},${f(d)},0.1) | move(0,0,-0.05) | ${M(S.floor, hex(S.floorCol), .7)}`);
@@ -26,10 +26,10 @@ function room(o) {
   const bx = (wall, a, t, hh) => wall === 'B' ? `box(${f(a)},${f(t)},${f(hh)})` : `box(${f(t)},${f(a)},${f(hh)})`;
   S.wins.forEach(o => W[o.wall].push(`cut(${bx(o.wall, o.w, T * 3, o.h)}, at=[${pos(o.wall, o.x, o.z)}])`));
   S.doors.forEach(o => W[o.wall].push(`cut(${bx(o.wall, 1.0, T * 3, 2.15)}, at=[${pos(o.wall, o.x, 1.07)}])`));
-  for (const k of ['B', 'L', 'R']) L.push(`wall${k} = ${W[k].join(' | ')} | ${wallM}`);
+  for (const k of S.walls) L.push(`wall${k} = ${W[k].join(' | ')} | ${wallM}`);
   const inner = (wall, x, z, t, a, hh, off = 0) => `${bx(wall, a, t, hh)} | move${pos(wall, x, z, -T / 2 - t / 2 + off)}`;
   // trims (back + both sides)
-  const runs = [['B', 0, w], ['L', 0, d], ['R', 0, d]];
+  const runs = [['B', 0, w], ['L', 0, d], ['R', 0, d]].filter(r => S.walls.includes(r[0]));
   runs.forEach(([k, x, a]) => {
     L.push(`base${k} = ${inner(k, x, .075, .05, a, .15)} | ${OAK}`);
     if (S.wains) {

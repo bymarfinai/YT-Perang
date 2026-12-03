@@ -5,7 +5,7 @@ ENVOPT={particles:'leaves',birds:4,wind:1,indoor:[[-40,0,9]],clouds:false};
 TOWN.forEach(o=>o.visible=false);
 makeGround({kind:'meadow',amp:1,hill:20,pads:[[0,0,24],[-40,0,12],[40,-10,30]],tufts:900,rocks:40,seed:19});
 // ---- Spaso House study (x=-40): wood floor, papered walls, desk, seal on the back wall ----
-const RM=V(-40,0,0);const room=makeRoom({pos:RM,w:13,d:11,h:4.6,wall:'#6f7684',wains:'#3a2618',floor:'#6e4c30'});
+const RM=V(-40,0,0);const room=makeRoom({pos:RM,w:13,d:11,h:4.6,wall:'#6f7684',wains:'#3a2618',floor:'#6e4c30',kit:'mr-019-0'});
 {const wp=mesh(new THREE.PlaneGeometry(12.6,3.3),new THREE.MeshStandardMaterial({map:rep(TX.detail,8,3),color:'#3c4250',roughness:.9,transparent:true,opacity:.4}),false,false);wp.position.set(RM.x,2.9,RM.z-5.36);scene.add(wp)}
 const dsk=PK.desk({wood:'#5a3a22'});dsk.scale.setScalar(1.25);dsk.position.set(RM.x+1.4,0,RM.z-2.6);scene.add(dsk);
 const chair=new THREE.Group();{const cm=new THREE.MeshStandardMaterial({color:'#6a2a24',roughness:.7});chair.add(mesh(new THREE.BoxGeometry(.7,.12,.7).translate(0,.55,0),cm));chair.add(mesh(new THREE.BoxGeometry(.7,.9,.1).translate(0,1,-.32),cm));[[-.3,-.3],[.3,-.3],[-.3,.3],[.3,.3]].forEach(([x,z])=>chair.add(mesh(new THREE.BoxGeometry(.06,.55,.06).translate(x,.27,z),new THREE.MeshStandardMaterial({color:'#3a2418'}))))}

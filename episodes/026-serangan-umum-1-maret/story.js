@@ -29,7 +29,7 @@ const radio=new THREE.Group();{const bm=new THREE.MeshStandardMaterial({color:'#
   [-.25,0,.25].forEach(x=>radio.add(mesh(new THREE.CylinderGeometry(.05,.05,.05,10).rotateX(Math.PI/2).translate(x,1.15,.26),new THREE.MeshStandardMaterial({color:'#d8c27a',metalness:.5}))))}
 radio.position.set(JG.x+9,0,JG.z-3);scene.add(radio);
 // ---- UN Security Council style chamber (x=-90): horseshoe table, generic delegates ----
-const UN=V(-90,0,0);makeRoom({pos:UN,w:14,d:11,h:5,wall:'#c6d2d6',wains:'#3e4a52',floor:'#3a4a5a',lampCol:'#eef4ff'});
+const UN=V(-90,0,0);makeRoom({pos:UN,w:14,d:11,h:5,wall:'#c6d2d6',wains:'#3e4a52',floor:'#3a4a5a',lampCol:'#eef4ff',kit:'mr-026-0'});
 const hs=mesh(new THREE.BoxGeometry(4.2,.12,1),new THREE.MeshStandardMaterial({color:'#6a5a44'}));hs.position.set(UN.x,.85,UN.z-2.2);scene.add(hs);
 // ---- people ----
 const tni=[...Array(6)].map((_,i)=>{const c=charCard(i%3===2?'farmer':'tni',1.76);scene.add(c);return c});
