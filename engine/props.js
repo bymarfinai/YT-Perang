@@ -858,7 +858,67 @@
       const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.computeVertexNormals(); return g; }
     function plate(pts, t = .06, bev = .05) { const sh = new THREE.Shape(pts.map(([x, y]) => new THREE.Vector2(x, y))); const g = new THREE.ExtrudeGeometry(sh, { depth: t, bevelEnabled: true, bevelThickness: bev, bevelSize: bev * 1.4, bevelSegments: 1, curveSegments: 1 }); g.translate(0, 0, -t / 2); return g; }
     /* ---------------- faceted stealth jet (generic F-117 style). x = nose, y = up, z = span ---------------- */
+    /* ---------------- F-117A Nighthawk, rebuilt 1:1 from published dimensions (then scaled ×0.5 to fit the sets).
+       Real: length 20.09 m, span 13.21 m, height 3.78 m, leading-edge sweep 67.5° from the nose apex, faceted body,
+       forward-swept trailing edge with exhaust deck between, V-tail canted outboard, gold-tinted faceted canopy. x = nose. */
     function stealthJet(o = {}) {
+      const root = new THREE.Group(), g = new THREE.Group(); g.scale.setScalar(o.scale || .5); root.add(g);
+      const skin = std(o.color || '#3b3f47', .5, .12, { flatShading: true, side: THREE.DoubleSide }), seam = std('#23262b', .7), glassG = std('#7a6630', .15, .45, { flatShading: true, side: THREE.DoubleSide }), dark = std('#141518', .85);
+      const NOSE = 10.05, TAN = Math.tan(67.5 * Math.PI / 180), wLE = x => Math.max(0, (NOSE - x) / TAN);
+      const lerpT = (T, x) => { for (let i = 1; i < T.length; i++) if (x >= T[i][0]) { const a = T[i - 1], b = T[i], k = (x - a[0]) / (b[0] - a[0]); return a[1] + (b[1] - a[1]) * k; } return T[T.length - 1][1]; };
+      const BODY = [[NOSE, 0], [4.5, 2.3], [-5.6, 2.3], [-7.9, 2.2], [-10.05, 1.95]], TOP = [[NOSE, 0], [8.5, .42], [7.0, .92], [6.0, 1.5], [4.0, 1.62], [2.0, 1.52], [-1, 1.32], [-4, 1.08], [-6, .92], [-8, .7], [-10.05, .42]],
+            LOW = [[NOSE, 0], [8, .34], [5, .58], [0, .64], [-5, .6], [-8, .46], [-10.05, .3]];
+      const wB = x => Math.min(wLE(x), lerpT(BODY, x)), yTop = x => lerpT(TOP, x), yLow = x => lerpT(LOW, x);
+      const ring = x => { const w = wB(x), h = yTop(x), l = yLow(x); if (w < .001) return [...Array(8)].map(() => [0, 0]);
+        const zs = Math.min(w * .58, 1.35), ys = h * (x > 2 ? .66 : .6);
+        return [[h, 0], [ys, zs], [.04, w], [-l * .55, w * .72], [-l, 0], [-l * .55, -w * .72], [.04, -w], [ys, -zs], [h, 0], [h, 0]].slice(0, 8); };
+      const XS = [NOSE, 9.4, 8.5, 7.6, 7.0, 6.0, 5.0, 4.5, 3.0, 2.0, .5, -1, -2.5, -4, -5.6, -6.8, -7.9, -9, -10.05];
+      add(g, loftGeo(XS.map(x => ({ x, r: ring(x) }))), skin);
+      // tail cap
+      { const r = ring(-10.05); const sh = new THREE.Shape(r.map(([y, z]) => new THREE.Vector2(z, y))); const cap = new THREE.ShapeGeometry(sh); cap.rotateY(Math.PI / 2); add(g, cap, skin, -10.05, 0, 0); }
+      // wings: faceted panels outboard of the body (sharp leading edge, ridge at ~40% chord, forward-swept trailing edge)
+      [-1, 1].forEach(k => { const rLE = [4.5, 0, 2.3], tLE = [NOSE - 6.6 * TAN, 0, 6.6], tTE = [-7.9, 0, 6.6], rTE = [-5.6, 0, 2.3];
+        const rR = [rLE[0] + (rTE[0] - rLE[0]) * .4, .55, 2.3], tR = [tLE[0] + (tTE[0] - tLE[0]) * .45, .09, 6.6], lo = y => -y;
+        const rLo = [rLE[0] + (rTE[0] - rLE[0]) * .4, -.12, 2.3], tLo = [tR[0], -.03, 6.6];
+        const tri = [rLE, tLE, tR, rLE, tR, rR, rR, tR, tTE, rR, tTE, rTE, rLE, rLo, tLo, rLE, tLo, tLE, rLo, rTE, tTE, rLo, tTE, tLo, tLE, tLo, tR, tR, tLo, tTE];
+        const pos = []; tri.forEach(([x, y, z]) => pos.push(x, y, z * k)); const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.computeVertexNormals();
+        add(g, geo, skin);
+        // serrated panel seams on the wing upper facets
+        const zz = []; for (let i = 0; i < 9; i++) { const t = .12 + i * .09; const x = rR[0] + (tR[0] - rR[0]) * t, z = (2.3 + (6.6 - 2.3) * t) * k, y = .55 + (.09 - .55) * t; zz.push(at(new THREE.BoxGeometry(.5, .02, .04).rotateY(i % 2 ? .6 : -.6), x - .6, y + .01, z)); }
+        merged(g, zz, seam, false);
+        const nav = add(g, new THREE.SphereGeometry(.09, 8, 6), new THREE.MeshBasicMaterial({ color: k > 0 ? '#34e07a' : '#ff3b30' }), -6.8, .02, k * 6.62); nav.layers.set(L_FX); });
+      // canopy: gold-tinted faceted windscreen + side windows, with dark frames
+      const cX = [7.15, 6.0, 4.9, 3.9], cs = cX.map((x, i) => { const w = wB(x), h = yTop(x), zs = Math.min(w * .58, 1.35), ys = h * .66, e = .025;
+        return { x, r: [[ys + e + .02, -zs * .78], [h * .92 + e, -zs * .38], [h + e, 0], [h * .92 + e, zs * .38], [ys + e + .02, zs * .78]] }; });
+      add(g, loftGeo(cs, false), glassG);
+      merged(g, [6.0, 4.9].map(x => at(new THREE.BoxGeometry(.08, .06, wB(x) * .95), x, yTop(x) + .07, 0)), seam, false);
+      merged(g, [-1, 1].map(k => rodGeo(V(7.1, yTop(7.1) * .7, k * .3), V(4.0, yTop(4.0) + .04, k * .55), .03, 4)), seam, false);
+      // intakes (grilled) on the upper body behind the cockpit
+      [-1, 1].forEach(k => { const ig = new THREE.Group(); ig.position.set(2.6, .92, k * 1.62); ig.rotation.x = k * .62; g.add(ig);
+        add(ig, new THREE.BoxGeometry(1.9, .62, .08), dark, 0, 0, 0); merged(ig, [...Array(9)].map((_, i) => at(new THREE.BoxGeometry(.04, .6, .1), -.8 + i * .2, 0, k * .01)), seam, false);
+        merged(ig, [...Array(4)].map((_, i) => at(new THREE.BoxGeometry(1.86, .03, .1), 0, -.24 + i * .16, k * .01)), seam, false); });
+      // exhaust deck: wide slot + serrated lip
+      add(g, new THREE.BoxGeometry(1.7, .06, 3.0), dark, -9.0, yTop(-9) - .02, 0);
+      { const tz = []; for (let i = 0; i < 8; i++) { const z = -1.75 + i * .5; const sh = new THREE.Shape([new THREE.Vector2(0, 0), new THREE.Vector2(.5, 0), new THREE.Vector2(.25, .55)]); const tg = new THREE.ShapeGeometry(sh); tg.rotateX(-Math.PI / 2); tg.rotateY(-Math.PI / 2); tz.push(at(tg, -10.05, .3, z)); } merged(g, tz, skin, false); }
+      // V-tail (ruddervators): swept, canted 40° outboard
+      [-1, 1].forEach(k => { const t = plate([[0, 0], [-4.1, 0], [-4.7, 3.0], [-2.9, 3.0]], .1, .06); const m = add(g, t, skin, -5.0, yTop(-5.0) - .05, k * .85); m.rotation.x = k * (50 * Math.PI / 180); if (k < 0) m.position.z -= .1; });
+      // pitot probes on the nose apex
+      merged(g, [[.18, 0], [.06, .26], [.06, -.26], [-.08, 0]].map(([y, z]) => rodGeo(V(NOSE - .4, y, z), V(NOSE + .9, y, z), .022, 6)), steel, false);
+      // bomb bay with outboard-hinged doors + bomb (API: bay(a))
+      add(g, new THREE.BoxGeometry(4.6, .3, 1.9), std('#16181b', .8), -1.2, -yLow(-1.2) + .14, 0);
+      const doors = [-1, 1].map(k => { const d = new THREE.Group(); d.position.set(-1.2, -yLow(-1.2) - .02, k * .96); g.add(d); add(d, new THREE.BoxGeometry(4.6, .05, .95), skin, 0, 0, -k * .48);
+        merged(d, [...Array(7)].map((_, i) => at(new THREE.BoxGeometry(.34, .055, .06).rotateY(.8), -2.0 + i * .66, 0, -k * .95)), seam, false); return [d, k]; });
+      const bomb = new THREE.Group(); add(bomb, cyl(.25, 2.8, 'x', 12), std('#6b6f4a', .6)); add(bomb, new THREE.ConeGeometry(.25, .7, 12).rotateZ(-Math.PI / 2), std('#6b6f4a', .6), 1.75, 0, 0);
+      merged(bomb, [0, 1, 2, 3].map(i => at(new THREE.BoxGeometry(.55, .02, .38), -1.2, 0, 0).rotateX(i * Math.PI / 2)), seam, false); bomb.position.set(-1.2, -yLow(-1.2) - .2, 0); g.add(bomb); bomb.visible = false;
+      root.userData.bay = a => { doors.forEach(([d, k]) => d.rotation.x = k * a * 1.4); bomb.visible = a > .3; };
+      // landing gear (tricycle), wheels touch y = -1.96 (= -0.98 after ×0.5 scale)
+      const gear = new THREE.Group(); g.add(gear);
+      [[5.6, 0, .34], [-2.3, 2.0, .44], [-2.3, -2.0, .44]].forEach(([x, z, r]) => { const top = -yLow(x) + .05; merged(gear, [at(cyl(.09, (top - (-1.96 + r)), 'y', 8), x, (top + (-1.96 + r)) / 2, z), at(new THREE.BoxGeometry(.5, .05, .05), x - .2, -1.0, z)], steel);
+        const w = wheel(r, .28); w.position.set(x, -1.96 + r, z); gear.add(w);
+        add(gear, new THREE.BoxGeometry(1.2, .04, .5), skin, x, -yLow(x) - .2, z + (z ? Math.sign(z) * .34 : .34)).rotation.x = (z ? Math.sign(z) : 1) * 1.2; });
+      root.userData.gear = gear; root.userData.seam = seam; return root;
+    }
+    function stealthJetV1(o = {}) {
       const g = new THREE.Group(), skin = std(o.color || '#3d424a', .55, .1, { flatShading: true, side: THREE.DoubleSide }), seam = std('#24272c', .7), glassG = std('#6a5a2e', .18, .15, { flatShading: true });
       const W = [[2.6, 0], [-2.6, 4.3], [-3.35, 4.05], [-2.45, 2.3], [-4.6, 1.25], [-3.95, 0], [-4.6, -1.25], [-2.45, -2.3], [-3.35, -4.05], [-2.6, -4.3]];
       const wing = plate(W, .05, .06); wing.rotateX(Math.PI / 2); add(g, wing, skin, 0, .05, 0);
@@ -1372,6 +1432,6 @@
       merged(g, [...Array(5)].map((_, i) => at(new THREE.BoxGeometry(1.2, .9, .05), -6 + i * 3, 3.1, 4.22)), glass, false); merged(g, [...Array(4)].map((_, i) => at(new THREE.BoxGeometry(1.2, .9, .9), -6 + i * 4, 5.6, -2)), std('#7a7e84', .5, .1));
       merged(g, [...Array(9)].map((_, i) => at(cyl(.08, 9.2, 'z', 6), -8 + i * 2, 1.3, 0)), std('#9a9ea2', .4, .12), false); return g; }
 
-    return { pelicanBomb, skinnerBox, shell25, ammoCrate, abbeyRuins, cargoShip, portCrane, container, pickup60s, compactVan, sr71, jetTanker, iceBlock, iceCarrier, protoHut, gameBoard, silkMap, printPress, parcel, pentagonBld, watchtower, barbedFence, u2, airliner, suburbHouse, streetLamp, hangar, bat, batCanister, fuelTank, barracks, dentalChair, classicBuilding, loftGeo, plate, stealthJet, samMissile, samLauncher, radarVan, mainframe, shelter, parachute, cipherSculpture, archiveShelf, gavel, flag, galleon, nutmeg, balance, dutchHouse, windmill, skyscraper, oldCannon, truck30s, lewisGun, homestead, windpump, wheatClump, drillShip, trawler, submarine, claw, stiltHouse, tent, helicopter, patrolBoat, loudspeaker, reelRecorder, palm, jungleTree, fern, wheel, plane, dozer, compressor, fieldGun, landingCraft, winch, beachHut, umbrella, deckChair, rodGeo, stripeTex };
+    return { stealthJetV1, pelicanBomb, skinnerBox, shell25, ammoCrate, abbeyRuins, cargoShip, portCrane, container, pickup60s, compactVan, sr71, jetTanker, iceBlock, iceCarrier, protoHut, gameBoard, silkMap, printPress, parcel, pentagonBld, watchtower, barbedFence, u2, airliner, suburbHouse, streetLamp, hangar, bat, batCanister, fuelTank, barracks, dentalChair, classicBuilding, loftGeo, plate, stealthJet, samMissile, samLauncher, radarVan, mainframe, shelter, parachute, cipherSculpture, archiveShelf, gavel, flag, galleon, nutmeg, balance, dutchHouse, windmill, skyscraper, oldCannon, truck30s, lewisGun, homestead, windpump, wheatClump, drillShip, trawler, submarine, claw, stiltHouse, tent, helicopter, patrolBoat, loudspeaker, reelRecorder, palm, jungleTree, fern, wheel, plane, dozer, compressor, fieldGun, landingCraft, winch, beachHut, umbrella, deckChair, rodGeo, stripeTex };
   };
 })(typeof window !== 'undefined' ? window : globalThis);

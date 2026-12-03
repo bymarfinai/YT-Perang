@@ -36,7 +36,7 @@ window.show=(name,view)=>{if(cur)scene.remove(cur);cur=new THREE.Group();const o
   const b=new THREE.Box3().setFromObject(o);o.position.y-=Math.min(0,b.min.y);
   o.traverse(m=>{if(m.isMesh&&!m.isInstancedMesh&&m.layers.mask===1){const e=new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry,35),new THREE.LineBasicMaterial({color:'#1b1519'}));m.add(e)}});
   scene.add(cur);const bb=new THREE.Box3().setFromObject(cur),c=bb.getCenter(new THREE.Vector3()),s=bb.getSize(new THREE.Vector3()).length();
-  const dirs=[[1,.45,.9],[-1,.35,-.6],[.15,.25,1.3]];const d=new THREE.Vector3(...dirs[view]).normalize().multiplyScalar(s*1.25);cam.position.copy(c).add(d);cam.lookAt(c);r.render(scene,cam)};
+  const dirs=[[1,.45,.9],[-1,.35,-.6],[.15,.25,1.3],[0,1,.001],[0,.02,1],[1,.08,.001]];const d=new THREE.Vector3(...dirs[view]).normalize().multiplyScalar(s*1.25);cam.position.copy(c).add(d);cam.lookAt(c);r.render(scene,cam)};
 </script></body></html>`;
 const f = path.join(dir, 'viewer.html'); fs.writeFileSync(f, html);
 let browser; for (const channel of ['chrome', 'msedge', undefined]) { try { browser = await chromium.launch({ channel, args: ['--ignore-gpu-blocklist', '--enable-unsafe-swiftshader'] }); break; } catch {} }
@@ -45,7 +45,7 @@ const errors = []; page.on('pageerror', e => errors.push(String(e)));
 await page.goto(pathToFileURL(f).href);
 const names = await page.evaluate('window.names');
 const shots = [];
-for (const n of names) for (let v = 0; v < 3; v++) { try { await page.evaluate(([n, v]) => window.show(n, v), [n, v]); } catch (e) { errors.push(n + ': ' + e.message); break; } const p = `${n}-${v}.png`; await page.screenshot({ path: path.join(dir, p) }); shots.push(p); }
+for (const n of names) for (let v = 0; v < (process.env.VIEWS ? +process.env.VIEWS : 3); v++) { try { await page.evaluate(([n, v]) => window.show(n, v), [n, v]); } catch (e) { errors.push(n + ': ' + e.message); break; } const p = `${n}-${v}.png`; await page.screenshot({ path: path.join(dir, p) }); shots.push(p); }
 await browser.close();
 fs.writeFileSync(path.join(dir, 'index.html'), `<!doctype html><body style="background:#111;color:#ddd;font:13px system-ui"><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">${shots.map(s => `<figure style="margin:0"><img src="${s}" style="width:100%"><figcaption>${s}</figcaption></figure>`).join('')}</div>`);
 console.log(`✔ ${shots.length} gambar → qa/props/index.html`);
