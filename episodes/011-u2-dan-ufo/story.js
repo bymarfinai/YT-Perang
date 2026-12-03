@@ -1,6 +1,7 @@
 // 011 — U-2 & UFO: sunlit spy-plane wings at dusk made half the 1950s–60s UFO reports.
 //@@SET
-ENVOPT={indoor:[[-100,0,10],[-100,40,11]],particles:'leaves',birds:4,wind:.9};
+CINE={light:{sun:1.5,hemi:.55,fill:.85,el:[8,22],exp:1.1},bloom:{amt:.5,th:.95},grade:{split:.5,warm:.55,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.4,cool:.35},flash:'#ffe2b0',noHookFlash:true};
+ENVOPT={indoor:[[-100,0,10],[-100,40,11]],particles:'leaves',birds:4,wind:.9,clouds:false};
 TOWN.forEach(o=>o.visible=false);
 // ---- 1950s town (origin): street, houses, lamps ----
 {makeGround({kind:'grass',amp:1.2,hill:16,pads:[[0,6,34],[120,0,58],[-100,0,12],[-100,40,13]],flatZ:[[0,6,-60,60]],tufts:1600,rocks:50,seed:11});
@@ -77,7 +78,27 @@ const studyCard=cardMesh(540,680,2.1,(g,s)=>{g.beginPath();g.roundRect(14,14,512
 const pieCard=cardMesh(600,600,2.0,(g,s)=>{cardPaper(g,600,600);const k=s.k??1;g.lineWidth=8;g.strokeStyle='#1b1519';g.fillStyle='#d6d2c6';g.beginPath();g.arc(300,300,200,0,7);g.fill();g.stroke();
   g.fillStyle='#2b5fa0';g.beginPath();g.moveTo(300,300);g.arc(300,300,200,-Math.PI/2,-Math.PI/2+Math.PI*2*.56*k);g.closePath();g.fill();g.stroke();g.font='900 64px Poppins, Arial';g.textAlign='center';g.fillStyle='#fff';g.fillText('> ½',360,330);
   g.font='900 34px Poppins, Arial';g.fillStyle='#1b1519';g.fillText('= U-2 & pengintai',300,560)});pieCard.visible=false;scene.add(pieCard);
-Object.assign(Y,{y55:makeYear('1955'),k18:makeYear('18 KM'),k9:makeYear('9 KM'),y97:makeYear('1997')});
+makeMist([{c:V(0,0,-140),r:[260,50],n:22,s:[40,80],y:[1,8],op:.26},{c:V(0,0,-60),r:[380,300],n:20,s:[60,120],y:[70,110],op:.38,drift:3}],{seed:11});
+const sm=c=>new THREE.MeshStandardMaterial({color:c,roughness:.6});
+// ---- street explainers next to Opa: a report-count bar chart, a desk with the file (RAHASIA → DIAKUI), a 3D pie ----
+const UB=[...Array(6)].map((_,i)=>{const m=mesh(new THREE.BoxGeometry(.28,1,.28).translate(0,.5,0),sm(i>=4?'#d23a2a':'#5a7aa0'));m.position.set(3.0+i*.36,0,7.0);scene.add(m);m.visible=false;return m});
+const FD=PK.desk();FD.position.set(3.55,0,7.2);FD.rotation.y=-.25;scene.add(FD);FD.visible=false;
+const fdoc=mesh(new THREE.PlaneGeometry(.3,.4).rotateX(-Math.PI/2),sm('#f4efe2'));fdoc.position.set(-.05,.805,.05);FD.add(fdoc);
+const fstamp=new THREE.Group();{fstamp.add(mesh(new THREE.BoxGeometry(.16,.04,.09).translate(0,.02,0),sm('#2a2a2a')));fstamp.add(mesh(new THREE.CylinderGeometry(.025,.035,.12,10).translate(0,.1,0),sm('#6a3a20')));fstamp.add(mesh(new THREE.SphereGeometry(.045,12,10).translate(0,.19,0),sm('#6a3a20')))}FD.add(fstamp);
+const fink=mesh(new THREE.PlaneGeometry(.18,.08).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:'#c0262c'}));fink.position.set(-.04,.808,.1);fink.rotation.y=.2;FD.add(fink);
+const PIE=new THREE.Group();{const a=Math.PI*2*.55;const u=mesh(new THREE.CylinderGeometry(.34,.34,.07,40,1,false,0,a),sm('#d23a2a'));u.name='u2';PIE.add(u);PIE.add(mesh(new THREE.CylinderGeometry(.34,.34,.05,40,1,false,a,Math.PI*2-a),sm('#9aa0a8')))}
+PIE.position.set(0,.86,0);FD.add(PIE);
+// ---- attic analogy: a dormer on the house behind Opa with a wandering flashlight; then inside the attic ----
+const DORM=new THREE.Group();{const w=sm('#f0d2c0');DORM.add(mesh(new THREE.BoxGeometry(1.0,.8,.9).translate(0,.4,0),w));const rf=mesh(new THREE.BoxGeometry(1.15,.06,1.05),sm('#5a4a44'));rf.position.set(0,.86,0);rf.rotation.x=.35;DORM.add(rf)}
+const dwin=mesh(new THREE.PlaneGeometry(.6,.5),new THREE.MeshBasicMaterial({color:'#141a28',toneMapped:false}));dwin.position.set(0,.42,.46);DORM.add(dwin);
+const dspot=mesh(new THREE.CircleGeometry(.16,20),new THREE.MeshBasicMaterial({color:'#fff6c8',transparent:true,opacity:1,toneMapped:false,depthWrite:false}),false,false);dspot.position.set(0,.42,.47);dspot.layers.set(L_FX);DORM.add(dspot);
+DORM.position.set(6,3.25,-7.95);scene.add(DORM);DORM.visible=false;
+const ATT=V(-60,20,80);const ATTIC=new THREE.Group();ATTIC.position.copy(ATT);scene.add(ATTIC);ATTIC.visible=false;
+{const wd=new THREE.MeshStandardMaterial({map:rep(TX.wood,3,3),color:'#6a4a30',roughness:.8});ATTIC.add(mesh(new THREE.BoxGeometry(5,.1,5),wd));[-1,1].forEach(k=>{const p=mesh(new THREE.BoxGeometry(3.4,.08,5),wd);p.position.set(k*1.2,1.2,0);p.rotation.z=-k*.75;ATTIC.add(p)});ATTIC.add(mesh(new THREE.BoxGeometry(5,3,.1).translate(0,1.2,-2.4),wd));[-2.45,2.45].forEach(x=>ATTIC.add(mesh(new THREE.BoxGeometry(.1,3,5).translate(x,1.2,0),wd)));{const al=new THREE.PointLight('#ffd9a0',4,8,1.2);al.position.set(0,2.2,1.5);ATTIC.add(al)}
+ const cb=sm('#b8915a'),r=rng(111);for(let i=0;i<11;i++){const s2=.3+r()*.25;const b=mesh(new THREE.BoxGeometry(s2,s2*.8,s2).translate(0,s2*.4,0),cb);b.position.set(-1.6+r()*3.2,.05+(i>7?.3:0),-1.9+r()*1.2);b.rotation.y=r();ATTIC.add(b)}}
+const attL=new THREE.SpotLight('#fff0c0',30,8,.35,.5,1.2);scene.add(attL,attL.target);attL.visible=false;
+const torchBeam=mesh(new THREE.ConeGeometry(.5,2.2,18,1,true).translate(0,-1.1,0),new THREE.MeshBasicMaterial({color:'#fff3c0',transparent:true,opacity:.12,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,toneMapped:false}),false,false);torchBeam.layers.set(L_FX);scene.add(torchBeam);torchBeam.visible=false;
+Object.assign(Y,{ufoR:makeYear('LAPORAN UFO'),secret:makeYear('RAHASIA'),ack:makeYear('DIAKUI 1997'),pctU:makeYear('> 50% = U-2'),ex1:makeYear('KRISTAL ES'),ex2:makeYear('INVERSI SUHU'),ex3:makeYear('FENOMENA ALAM'),ex4:makeYear('(KATANYA...)'),box:makeYear('...KARDUS MANA YA?'),y55:makeYear('1955'),k18:makeYear('18 KM'),k9:makeYear('9 KM'),y97:makeYear('1997')});
 //@@STORY
 MUSIC_MODE='eerie';PRESET_B='night';
 const PROPER=new Set(['ufo','amerika','u-2','angkatan','udara','cia']);
@@ -88,10 +109,11 @@ const S=[[0,'h1'],[A('ternyata',1),'h2'],
   [A('pilot'),'pilot'],[A('warga'),'warga'],[A('laporan',2),'surge'],[A('untungnya'),'office'],[A('mencocokkan'),'match'],[A('jadwal'),'sched'],[A('sialnya'),'sial'],[A('mereka'),'hush'],[A('maka'),'press'],
   [A('kristal'),'excuse'],[A('bayangkan'),'attic1'],[A('lampu'),'attic2'],[A('padahal'),'attic3'],[A('rahasia',2),'study'],[A('tahun',3),'y97'],[A('lebih',2),'pie'],[A('akhir'),'recap'],[A('ternyata',2),'reveal'],
   [A('karena'),'final1'],[A('adalah'),'final2'],[END+5,'end']];
-const HOST_SHOTS=['sial','excuse','attic1','attic2','attic3','final1','final2'];
+const HOST_SHOTS=['sial','excuse','attic1','final1','final2'];
 const GLIDE={surge:0.8,match:0.8,sched:0.8,hush:0.8,attic1:0.8,attic3:0.8,y97:0.8};
 CAP_HIDE.push([A('tahun',2),A('1955',1,true)],[A('delapan'),A('kilometer',1,true)],[A('sembilan'),A('kilometer',2,true)],[A('laporan',2),A('o',2,true)],[A('kristal'),A('alam',1,true)],[A('tahun',3),A('1997',1,true)],[A('lebih',2),A('separuh',2,true)]);
-const DIPS=[[A('tahun',2),'#ffffff',.22],[A('tahun',3),'#000000',.22],[A('bayangkan'),'#ffffff',.2]];
+const DIPS=[[A('tahun',2),'#0b0d14',.22],[A('tahun',3),'#000000',.22]];
+const IRIS=[[A('bayangkan'),.5],[A('karena'),.5]];
 const FLASHES=[[A('maka')+.4,.12,.4],[A('maka')+1.1,.12,.35]];
 const IMPACTS=[[.05,.04],[A('ternyata',1),.06],[t_hookEnd,.04],[A('melonjak'),.06],[A('bilang'),.05],[A('kardus'),.06],[A('1997'),.05],[A('negara'),.05]];
 function upos(t,sid){ // spy-plane + airliner pose per shot (used by rig AND update)
@@ -123,16 +145,19 @@ function rig(t){
     case 'glow': O(Z,[2,1.6,6],[2.1,1.6,5.8],[12,40,-80]);r.fov=22;r.creep=.004;break;
     case 'pilot': r.pos=LN.clone().add(V(9,1.2,9));r.look=LN.clone().add(V(3,.4,0));r.pb='dusk';r.fov=44;r.creep=0;break;
     case 'warga': O(Z,[1,1.7,10],[.8,1.7,9.4],[0,2.0,3]);r.fov=46;break;
-    case 'surge': case 'hush': O(Z,[3.3,1.9,13.6],[3.3,1.9,13.2],[3.3,2.0,8.4]);r.fov=38;r.preset=.9;break;
+    case 'surge': O(Z,[3.9,1.7,12.6],[3.85,1.7,12.2],[3.9,1.2,7.0]);r.fov=40;r.preset=.9;break;
+    case 'hush': O(Z,[3.7,1.75,9.3],[3.65,1.72,9.1],[3.55,.95,7.2]);r.fov=40;r.preset=.9;break;
     case 'office': O(OF,[3.4,2.2,6.6],[3,2.2,6.0],[-.6,1.6,-.8]);r.preset=.2;r.pb='golden';r.fov=46;break;
     case 'match': case 'sched': O(OF,[.4,1.9,3.4],[.3,1.9,3.0],[0,2.2,-2.6]);r.preset=.2;r.pb='golden';r.fov=44;r.creep=.003;break;
     case 'press': O(PR,[2.6,1.6,6.4],[2.2,1.7,5.6],[0,1.6,-1]);r.preset=.2;r.pb='golden';r.fov=44;break;
-    case 'study': O(Z,[3.3,1.9,13.6],[3.3,1.9,13.2],[3.3,2.0,8.4]);r.fov=38;r.preset=.9;break;
+    case 'study': O(Z,[3.7,1.75,9.3],[3.65,1.72,9.1],[3.55,.95,7.2]);r.fov=40;r.preset=.9;break;
     case 'y97': O(Z,[-6,4,26],[-5,4.2,23],[0,6,-10]);r.fov=48;r.creep=0;break;
-    case 'pie': O(Z,[3.3,1.9,13.6],[3.3,1.9,13.2],[3.3,2.0,8.4]);r.fov=38;r.preset=.9;break;
+    case 'pie': O(Z,[3.8,1.9,9.4],[3.75,1.85,9.15],[3.55,.95,7.2]);r.fov=40;r.preset=.9;break;
     case 'recap': r.pos=SP.clone().add(V(-10,-3,14));r.look=SP.clone();r.pb='golden';r.fov=44;r.creep=0;break;
     case 'reveal': O(AB,[5,2.2,12],[4,2.0,10],[0,1.4,-3]);r.fov=44;r.creep=0;break;
-    case 'sial': case 'excuse': case 'attic1': case 'attic2': case 'attic3': case 'final1': HOSTCAM();if(s.id==='attic2')r.fov=36;break;
+    case 'sial': case 'excuse': case 'attic1': case 'final1': HOSTCAM();if(s.id==='attic1'){r.look=V(4.4,2.9,2);r.pos=V(3.3,1.7,15.2)}break;
+    case 'attic2': r.pos=P3([7.0,3.3,-1.2],[6.8,3.45,-2.0],sp);r.look=V(6,3.7,-7.5);r.fov=36;r.preset=1;break;   /* the dormer window */
+    case 'attic3': r.pos=ATT.clone().add(V(.5,1.4,3.9));r.look=ATT.clone().add(V(-.1,.95,-.8));r.fov=42;r.preset=.6;r.fill=1.6;break;   /* inside: it's you, looking for a box */
     case 'final2': O(Z,[3.3,1.85,12.2],[3.25,1.85,12.0],[2.95,1.95,9.0]);r.fov=36;r.creep=.004;break;
     default: O(Z,[3.6,1.9,14],[8,6,24],[1,3,0]);r.fov=46;r.creep=0;
   }
@@ -176,13 +201,18 @@ function ambience(t){return{engine:0,strain:0}}
   const show=(card,on,pos,t0,base=1,st)=>{card.visible=on;if(!on)return;card.position.copy(pos);billboardY(card);popCard(card,t,t0,base);if(st)redraw(card,st)};
   const CP=V(3.3,1.0,7.6);
   show(bubble,sid==='pilot'||sid==='warga',sid==='pilot'?liner.position.clone().add(V(4,.9,.6)):V(.4,2.6,4.2),shS.t0+.15,sid==='pilot'?1.4:.9,{txt:sid==='pilot'?'UFO?!':'LIHAT!!'});
-  show(graphCard,sid==='surge',CP,shS.t0,.85,{k:+seg(t,shS.t0,A('melonjak')+.3).toFixed(2)});
+  graphCard.visible=false;
+  UB.forEach((b,i)=>{b.visible=sid==='surge';if(b.visible){const k=clamp((t-shS.t0-.1-i*.12)/.35);b.scale.y=Math.max(.01,backOut(k)*(i<4?.35+i*.12:(i===4?1.2:2.1)*(t>A('melonjak')?1:.4)))}});pop3D(Y.ufoR,t,shS.t0+.1,[3.9,2.75,7.0],.18,0,sid==='surge');
+  {const on=['hush','study','pie'].includes(sid);FD.visible=on;if(on){fdoc.visible=fstamp.visible=sid!=='pie';PIE.visible=sid==='pie';const ts=sid==='hush'?A('bilang'):A('diakui');const sk=smoother(seg(t,ts-.35,ts)),su=smoother(seg(t,ts+.25,ts+.6));fstamp.position.set(-.04,lerp(1.25,.81,sk)+su*.3,.1);fink.visible=sid!=='pie'&&t>ts;fink.material.color.set(sid==='study'?'#2e9a4a':'#c0262c');
+     if(sid==='pie'){const k=smoother(seg(t,shS.t0,shS.t0+.8));PIE.scale.setScalar(Math.max(.01,backOut(k)));PIE.rotation.y=t*.4;PIE.getObjectByName('u2').position.y=.03*smoother(seg(t,A('lebih',2)+.3,A('lebih',2)+.7))}}
+   pop3D(Y.secret,t,A('bilang'),FD.localToWorld(V(0,1.25,0)).toArray(),.11,-.25,sid==='hush');pop3D(Y.ack,t,A('diakui'),FD.localToWorld(V(0,1.25,0)).toArray(),.1,-.25,sid==='study');pop3D(Y.pctU,t,A('lebih',2)+.3,FD.localToWorld(V(0,1.3,0)).toArray(),.1,-.25,sid==='pie')}
+  {const on=sid==='excuse';[[Y.ex1,A('kristal'),2.75],[Y.ex2,A('inversi'),2.4],[Y.ex3,A('fenomena'),2.05],[Y.ex4,A('fenomena')+.7,1.72]].forEach(([y,t0,h])=>pop3D(y,t,t0,[3.75,h,7.6],.2,0,on))}
+  {const on=['attic1','attic2'].includes(sid);DORM.visible=on||sid==='attic3';if(DORM.visible){dspot.position.set(Math.sin(t*2.3)*.2,.42+Math.sin(t*3.1)*.12,.47);dspot.visible=on;dwin.material.color.set(on?'#3a3a2a':'#141a28')}
+   const in3=sid==='attic3';ATTIC.visible=attL.visible=torchBeam.visible=in3;if(in3){const tp=ATT.clone().add(V(.35,1.45,-.2)),a=Math.sin(t*1.6)*.6;attL.position.copy(tp);attL.target.position.copy(ATT).add(V(-.4+Math.sin(t*1.6)*.8,.3,-1.8));torchBeam.position.copy(tp);torchBeam.lookAt(attL.target.position);torchBeam.rotateX(Math.PI/2);
+     fC.visible=true;fC.position.copy(ATT).add(V(.3,.05,-.1));billboardY(fC);redraw(fC,{expr:'worried',armR:[1.4,.6],handR:'fist',armL:[.4,.3],look:-1,blink:blinkAt(t)})}
+   pop3D(Y.box,t,A('kardus')-.2,ATT.clone().add(V(-.2,2.0,-.6)).toArray(),.11,0,in3)}
   show(boardCard,['office','match','sched'].includes(sid),V(OF.x,1.0,OF.z-2.8),-9,1,{st:sid==='office'?'reports':sid==='match'?'match':'sched',n:sid==='sched'?Math.floor((t-shS.t0)*6):0});boardCard.rotation.y=0;
-  show(hushCard,sid==='hush',CP,shS.t0,.85,{k:+clamp((t-A('bilang'))/.25).toFixed(2)});
-  show(excuseCard,sid==='excuse',V(3.7,1.9,7.4),shS.t0+.1,.8,{n:t>A('fenomena')?3:t>A('inversi')?2:t>A('kristal')?1:0});
-  if(['attic1','attic2','attic3'].includes(sid))show(atticCard,true,V(3.7,1.9,7.4),A('bayangkan'),.8,{st:sid==='attic3'?'you':sid==='attic2'?'light':'panic',f:Math.floor(t*6)});else atticCard.visible=false;
-  show(studyCard,sid==='study',CP,shS.t0,.8,{k:+clamp((t-A('diakui'))/.25).toFixed(2)});
-  show(pieCard,sid==='pie',CP,shS.t0,.85,{k:+seg(t,shS.t0,shS.t0+1).toFixed(2)});
+  hushCard.visible=excuseCard.visible=atticCard.visible=studyCard.visible=pieCard.visible=false;
   // Opa
   const showH=HOST_SHOTS.includes(sid);host.visible=showH;hostShadow.visible=showH;
   if(showH){let hp=[2.7,9.0],st={expr:'smirk'};
