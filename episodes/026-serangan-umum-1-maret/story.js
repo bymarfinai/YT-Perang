@@ -8,7 +8,7 @@ makeGround({kind:'grass',amp:1,hill:16,pads:[[0,0,24],[60,-10,40],[-40,0,18],[-9
 const YG=V(60,0,-10);
 {const rd=mesh(new THREE.PlaneGeometry(12,90).rotateX(-Math.PI/2),M(rep(TX.road,3,18),'#6a6660'),false,true);rd.position.set(YG.x,.05,YG.z);scene.add(rd);
  const rd2=mesh(new THREE.PlaneGeometry(80,10).rotateX(-Math.PI/2),M(rep(TX.road,16,2),'#6a6660'),false,true);rd2.position.set(YG.x,.06,YG.z-14);scene.add(rd2)}
-const blds=[[-14,-2,0],[14,-2,Math.PI],[-14,-30,0],[14,-30,Math.PI]].map(([dx,dz,ry])=>{const b=PK.classicBuilding({w:16});b.position.set(YG.x+dx,0,YG.z+dz);b.rotation.y=ry+Math.PI/2;scene.add(b);return b});
+const blds=[[-17,-2,0],[17,-2,Math.PI],[-17,-30,0],[17,-30,Math.PI]].map(([dx,dz,ry])=>{const b=formaActor('fasad-kolonial',{seed:260+Math.round(dz),lit:.3,tint:['#ffffff','#fff4e4','#f4fff0','#fff0f0'][Math.abs(dz)%4]});b.position.set(YG.x+dx,0,YG.z+dz);b.rotation.y=ry+Math.PI/2;b.scale.setScalar(.9);scene.add(b);return b});
 const tugu=new THREE.Group();{const wm=new THREE.MeshStandardMaterial({color:'#f2efe6',roughness:.7}),gm=new THREE.MeshStandardMaterial({color:'#d8b45a',roughness:.35,metalness:.6});
   tugu.add(mesh(new THREE.BoxGeometry(3,1.2,3).translate(0,.6,0),wm));tugu.add(mesh(new THREE.BoxGeometry(2.2,3,2.2).translate(0,2.7,0),wm));tugu.add(mesh(new THREE.CylinderGeometry(.6,1,7,8).translate(0,7.7,0),wm));
   for(let i=0;i<10;i++)tugu.add(mesh(new THREE.TorusGeometry(.55-i*.04,.08,6,12).rotateX(Math.PI/2).translate(0,11.4+i*.28,0),gm));tugu.add(mesh(new THREE.ConeGeometry(.25,1.2,10).translate(0,14.6,0),gm))}

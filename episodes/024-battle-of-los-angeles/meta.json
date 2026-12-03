@@ -58,6 +58,9 @@
     "fstop": 2
   },
   "glb": {
-    "mr-024-0": "assets/forma/mr-024-0.glb"
+    "mr-024-0": "assets/forma/mr-024-0.glb",
+    "fasad-amerika50": "assets/forma/fasad-amerika50.glb",
+    "fasad-amerika50b": "assets/forma/fasad-amerika50b.glb",
+    "fasad-amerika50c": "assets/forma/fasad-amerika50c.glb"
   }
 }

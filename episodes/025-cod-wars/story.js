@@ -8,7 +8,7 @@ makeGround({kind:'meadow',amp:1.4,hill:20,pads:[[0,0,24],[-50,-10,30],[-90,0,12]
 const SY=-200,SE=V(0,SY,0);const sea=makeSea({pos:SE,color:'#2a4a5e'});
 {const sh=mesh(new THREE.PlaneGeometry(240,50).rotateX(-Math.PI/2),M(rep(TX.stone,30,6),'#7a7c74'),false,true);sh.position.set(SE.x,SE.y+1.2,SE.z-75);scene.add(sh);
   const quay=mesh(new THREE.BoxGeometry(60,2.4,6),M(rep(TX.concrete,12,1),'#8a8a84'));quay.position.set(SE.x,SE.y+.2,SE.z-50);scene.add(quay)}
-const vill=['#c0302f','#e3bf55','#2c5aa0','#f2efe8','#2f7a4a','#c0302f'].map((c,i)=>{const h=PK.suburbHouse({color:c});h.position.set(SE.x-24+i*9,SE.y+1.2,SE.z-64);scene.add(h);return h});
+const vill=['#ff5a50','#ffd860','#6a9aff','#ffffff','#70c088','#ff6a5a'].map((c,i)=>{const h=formaActor(i%2?'fasad-amerika50b':'fasad-amerika50',{seed:250+i,lit:.5,tint:c});h.position.set(SE.x-24+i*9,SE.y+1.2,SE.z-64);h.scale.setScalar(.85);scene.add(h);return h});
 const crates=[];for(let i=0;i<14;i++)crates.push(new THREE.BoxGeometry(1,.5,.7).translate(SE.x-6+(i%7)*1.1,SE.y+1.65+Math.floor(i/7)*.5,SE.z-51));const crateM=mesh(mergeGeos(crates),new THREE.MeshStandardMaterial({color:'#8a6a44'}));scene.add(crateM);
 const trw=[PK.trawler(),PK.trawler({hull:'#6a3a2e'}),PK.trawler({hull:'#3a4a5a'})];trw.forEach(t=>{t.scale.setScalar(.9);scene.add(t)});
 const frig=PK.warship({kind:'frigate',scale:.32});scene.add(frig);

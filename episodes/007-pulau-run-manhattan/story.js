@@ -41,8 +41,8 @@ const smallNut=PK.nutmeg();smallNut.scale.setScalar(.35);smallNut.position.y=-.8
 const NA=V(300,0,0);const naLand=mesh(new THREE.BoxGeometry(90,3,60),M(rep(TX.grass,16,10),'#6f8f4a'),false,true);naLand.position.set(NA.x,.4,NA.z-12);scene.add(naLand);
 const naShore=mesh(new THREE.BoxGeometry(92,1.4,2),M(rep(TX.stone,30,1),'#9a8f80'));naShore.position.set(NA.x,1.2,NA.z+18.6);scene.add(naShore);
 const NAH=new THREE.Group();scene.add(NAH);const cols=['#b56a4e','#9a5a40','#c98a5a','#8a4a38','#b87a5a'];
-for(let i=0;i<9;i++){const h=PK.dutchHouse({color:cols[i%5]});h.position.set(NA.x-20+i*4.2,1.9,NA.z+8);h.scale.setScalar(.85);NAH.add(h)}
-for(let i=0;i<6;i++){const h=PK.dutchHouse({color:cols[(i+2)%5]});h.position.set(NA.x-14+i*4.6,1.9,NA.z-6);h.rotation.y=Math.PI;h.scale.setScalar(.8);NAH.add(h)}
+for(let i=0;i<9;i++){const h=formaActor('fasad-belanda-kecil',{seed:70+i,lit:.25,tint:['#ffd8c8','#ffe8c0','#f0d0c8','#ffffff','#e8c8b8'][i%5]});h.position.set(NA.x-20+i*4.2,1.9,NA.z+8);h.scale.setScalar(.66);NAH.add(h)}
+for(let i=0;i<6;i++){const h=formaActor('fasad-belanda-kecil',{seed:80+i,lit:.25,tint:['#ffd8c8','#ffe8c0','#f0d0c8','#ffffff','#e8c8b8'][(i+2)%5]});h.position.set(NA.x-14+i*4.6,1.9,NA.z-6);h.rotation.y=Math.PI;h.scale.setScalar(.64);NAH.add(h)}
 const mill=PK.windmill();mill.position.set(NA.x+24,1.9,NA.z+2);NAH.add(mill);
 const naFort=new THREE.Group();{const st=M(rep(TX.stone,8,1),'#a89c88');[[0,-8,16,1],[0,8,16,1],[-8,0,1,16],[8,0,1,16]].forEach(([x,z,w,d])=>naFort.add(mesh(new THREE.BoxGeometry(w,2.4,d).translate(x,1.2,z),st)));
   [[-8,-8],[8,-8],[-8,8],[8,8]].forEach(([x,z])=>naFort.add(mesh(new THREE.CylinderGeometry(2,2.2,2.8,5).translate(x,1.4,z),st)));naFort.add(mesh(new THREE.CylinderGeometry(.08,.08,8,6).translate(0,4,0),new THREE.MeshStandardMaterial({color:'#5a4a3a'})));

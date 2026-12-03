@@ -53,6 +53,7 @@
     "fstop": 2
   },
   "glb": {
-    "mr-026-0": "assets/forma/mr-026-0.glb"
+    "mr-026-0": "assets/forma/mr-026-0.glb",
+    "fasad-kolonial": "assets/forma/fasad-kolonial.glb"
   }
 }

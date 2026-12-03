@@ -13,7 +13,7 @@ const PUFF=[...Array(40)].map(()=>{const m=new THREE.Mesh(new THREE.IcosahedronG
 let _pN=0;function puff(p,s,op,col){if(_pN>=PUFF.length)return;const m=PUFF[_pN++];m.visible=true;m.position.copy(p);m.scale.setScalar(s);m.material.opacity=op;m.material.color.set(col||'#e8e0d0')}
 // ---- Europe plaza (-80,0) ----
 const EU=V(-80,0,0);{const fl=mesh(new THREE.PlaneGeometry(40,26).rotateX(-Math.PI/2),M(rep(TX.stone,12,8),'#b8ab98'),false,true);fl.position.set(EU.x,.04,EU.z-2);scene.add(fl)}
-[[-9,-9,'#b56a4e'],[-5.6,-9,'#8a5a4a'],[-2.2,-9,'#c98a5a'],[1.2,-9,'#a8604e'],[4.6,-9,'#b87a5a'],[8,-9,'#946a52']].forEach(([x,z,c],i)=>{const h=PK.dutchHouse({color:c});h.position.set(EU.x+x,0,EU.z+z);scene.add(h)});
+[[-9,-9,'#b56a4e'],[-5.6,-9,'#8a5a4a'],[-2.2,-9,'#c98a5a'],[1.2,-9,'#a8604e'],[4.6,-9,'#b87a5a'],[8,-9,'#946a52']].forEach(([x,z,c],i)=>{const h=formaActor('fasad-belanda-kecil',{seed:160+i,lit:.2,tint:c.replace('#','#').length?['#ffd8c8','#ffe8c0','#f0d0c8','#ffffff','#e8c8b8','#ffe0d0'][i]:null});h.position.set(EU.x+x,0,EU.z+z);h.scale.setScalar(.62);scene.add(h)});
 const stall=new THREE.Group();{const w=new THREE.MeshStandardMaterial({map:rep(TX.wood,2,1),color:'#8a6a46',roughness:.8});stall.add(mesh(new THREE.BoxGeometry(3.2,.9,1.2).translate(0,.45,0),w));
   const aw=mesh(new THREE.BoxGeometry(3.6,.06,1.8),new THREE.MeshStandardMaterial({map:PK.stripeTex('#d23a2a','#f4efe4',10),roughness:.8}));aw.position.set(0,2.4,.2);aw.rotation.x=.2;stall.add(aw);
   [[-1.55,-.5],[1.55,-.5],[-1.55,.5],[1.55,.5]].forEach(([x,z])=>stall.add(mesh(new THREE.CylinderGeometry(.04,.04,2.4,6).translate(x,1.2,z),w)))}
