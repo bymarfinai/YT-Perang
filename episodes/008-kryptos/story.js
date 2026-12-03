@@ -1,6 +1,7 @@
 // 008 — Kryptos: the cipher sculpture whose last answer turned up in an archive box.
 //@@SET
-ENVOPT={indoor:[[-60,0,12],[60,0,16],[-60,40,13]],particles:'leaves',birds:3,wind:.8};
+CINE={light:{sun:1.6,hemi:.5,fill:.85,el:[12,26],exp:1.1},bloom:{amt:.4,th:1},grade:{split:.5,warm:.5,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.4,cool:.3},flash:'#ffe2b0',noHookFlash:true};
+ENVOPT={indoor:[[-60,0,12],[60,0,16],[-60,40,13]],particles:'leaves',birds:3,wind:.8,clouds:false};
 TOWN.forEach(o=>o.visible=false);
 // ---- courtyard (origin) ----
 {makeGround({kind:'grass',amp:1.1,hill:14,pads:[[0,0,30],[-60,0,14],[60,0,18],[-60,40,15]],tufts:1500,rocks:40,seed:8});
@@ -58,7 +59,18 @@ const cwCard=cardMesh(540,540,2.0,(g,s)=>{const k=s.k||0;cardPaper(g,540,540);co
     g.fillStyle='#b3262c';g.font='900 30px Poppins, Arial';g.textAlign='center';g.fillText('KUNCI JAWABAN',0,6);g.restore()}});
 cwCard.visible=false;scene.add(cwCard);
 const k5Card=cardMesh(380,380,1.4,(g)=>{g.beginPath();g.roundRect(14,14,352,352,24);g.fillStyle='#1b1519';g.fill();g.fillStyle='#f2c94c';g.font='900 150px Poppins, Arial';g.textAlign='center';g.textBaseline='middle';g.fillText('?',190,200)});k5Card.visible=false;scene.add(k5Card);redraw(k5Card,{});
-Object.assign(Y,{n35:makeYear('35 TAHUN'),y90:makeYear('1990'),kry:makeYear('KRYPTOS'),k4:makeYear('K4'),n97:makeYear('97 HURUF'),y25:makeYear('2025'),y75:makeYear('2075'),usd:makeYear('≈ $1 JUTA'),k5:makeYear('K5')});
+makeMist([{c:V(0,0,-120),r:[220,50],n:20,s:[30,60],y:[1,6],op:.22},{c:V(0,0,-60),r:[320,280],n:18,s:[60,120],y:[70,110],op:.35,drift:3}],{seed:8});
+// ---- analogy in the courtyard: a school desk with the crossword; the teacher's drawer slides open with the answer key ----
+const SD=PK.desk();SD.position.set(3.55,0,4.3);SD.rotation.y=-.5;scene.add(SD);SD.visible=false;
+const cwPaper=new THREE.Mesh(new THREE.PlaneGeometry(.36,.36).rotateX(-Math.PI/2),cwCard.material);cwPaper.position.set(-.18,.807,.06);cwPaper.rotation.y=.12;SD.add(cwPaper);
+const pencil=mesh(new THREE.CylinderGeometry(.006,.006,.17,6).rotateZ(Math.PI/2).rotateY(.6),new THREE.MeshStandardMaterial({color:'#f2c94c'}));pencil.position.set(.05,.812,.12);SD.add(pencil);
+const drawer=new THREE.Group();{const w=new THREE.MeshStandardMaterial({map:rep(TX.wood,1,1),color:'#7a5536',roughness:.7});drawer.add(mesh(new THREE.BoxGeometry(.5,.03,.32).translate(0,-.06,0),w));
+ [[-.25,0],[.25,0]].forEach(([x])=>drawer.add(mesh(new THREE.BoxGeometry(.02,.12,.32).translate(x,0,0),w)));drawer.add(mesh(new THREE.BoxGeometry(.5,.12,.02).translate(0,0,-.16),w));drawer.add(mesh(new THREE.BoxGeometry(.54,.15,.025).translate(0,0,.17),w));
+ drawer.add(mesh(new THREE.BoxGeometry(.08,.02,.02).translate(0,0,.19),new THREE.MeshStandardMaterial({color:'#c9a03a',metalness:.6,roughness:.3})));
+ const key=mesh(new THREE.PlaneGeometry(.3,.2).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:'#fff6d8',toneMapped:false}));key.position.set(0,-.04,0);drawer.add(key)}
+drawer.position.set(.25,.68,.05);SD.add(drawer);
+const keyGlow=mesh(new THREE.PlaneGeometry(.5,.36).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:'#ffe58a',transparent:true,opacity:.0,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false}),false,false);keyGlow.position.set(0,-.03,0);keyGlow.layers.set(L_FX);drawer.add(keyGlow);
+Object.assign(Y,{key:makeYear('KUNCI JAWABAN'),k5q:makeYear('?'),n35:makeYear('35 TAHUN'),y90:makeYear('1990'),kry:makeYear('KRYPTOS'),k4:makeYear('K4'),n97:makeYear('97 HURUF'),y25:makeYear('2025'),y75:makeYear('2075'),usd:makeYear('≈ $1 JUTA'),k5:makeYear('K5')});
 //@@STORY
 MUSIC_MODE='spy';PRESET_B='night';
 const PROPER=new Set(['jim','sanborn','cia','kryptos','k4','k5','smithsonian','s']);
@@ -73,7 +85,8 @@ const S=[[0,'h1'],[A('lalu',1),'h2'],[A('di',1),'h3'],
 const HOST_SHOTS=['h3','sial','cw1','cw2','final1','final2','final3'];
 const GLIDE={sc1:0.8,name:0.8,letters:0.8,solved1:0.8,n97:0.8,try1:0.8,plan:0.8,museum:0.8,found2:0.8,seal:0.8,usd:0.8,final1:0.8};
 CAP_HIDE.push([A('tiga'),A('tahun',1,true)],[A('tahun',2),A('1990',1,true)],[A('kryptos'),A('kryptos',1,true)],[A('ka',1),A('empat',2,true)],[A('sembilan'),A('huruf',3,true)],[A('tahun',4),A('2025',1,true)],[A('tahun',5),A('2075',1,true)],[A('hampir'),A('dolar',1,true)],[A('ka',3),A('lima',2,true)]);
-const DIPS=[[A('tahun',2),'#ffffff',.25],[A('tahun',4),'#000000',.25],[A('bayangkan'),'#ffffff',.2]];
+const DIPS=[[A('tahun',2),'#0b0d14',.25],[A('tahun',4),'#000000',.25]];
+const IRIS=[[A('bayangkan'),.5],[A('karena'),.5]];
 const FLASHES=[];
 const IMPACTS=[[.05,.04],[A('lalu',1)+.3,.07],[A('di',1),.05],[t_hookEnd,.04],[A('kryptos'),.06],[A('ka',1),.06],[A('gagal'),.06],[A('disegel'),.08],[A('lelangnya')+.3,.07],[A('ka',3),.05]];
 function rig(t){
@@ -109,8 +122,8 @@ function rig(t){
     case 'leak': O(AR,[3,3.2,7],[2.6,3.4,6.4],[0,2.2,3]);r.preset=0;r.fov=44;r.roll=-4;break;
     case 'seal': O(AR,[12,1.6,-4.6],[12,1.7,-5.2],[12,2,-9.8]);r.preset=0;r.fov=42;r.creep=.005;break;
     case 'y75': O(AR,[12,2.2,-2],[12,2.4,-2.8],[12,3.2,-9.8]);r.preset=0;r.fov=46;break;
-    case 'cw1': O(Z,[4.4,1.7,10],[4.2,1.7,9.6],[2.6,1.9,5.6]);r.preset=.3;r.fov=42;break;
-    case 'cw2': O(Z,[3.8,2.0,8.8],[3.7,2.0,8.5],[3.2,2.0,5.2]);r.preset=.3;r.fov=38;r.creep=.004;break;
+    case 'cw1': O(Z,[4.2,1.9,10.4],[4.1,1.85,9.9],[3.15,1.3,4.9]);r.preset=.3;r.fov=44;break;   /* Opa + the school desk */
+    case 'cw2': {const k=smoother(seg(t,A('laci')-.5,A('laci')+.4));const L=SD.localToWorld(V(.05,.75,.1));r.look=L.clone().lerp(SD.localToWorld(V(.25,.62,.35)),k);r.pos=L.clone().add(V(.55,1.0,1.15)).lerp(SD.localToWorld(V(.6,1.35,1.15)),k);r.preset=.3;r.fov=40;r.creep=0}break;   /* paper → drawer */
     case 'auction': O(AU,[1.6,1.6,3.4],[1.5,1.6,3.0],[.3,1.3,-.9]);r.preset=0;r.fov=38;break;
     case 'usd': O(AU,[0,2.4,9],[0,2.6,8],[0,3.2,0]);r.preset=0;r.fov=46;break;
     case 'k5': O(Z,[-2,2.0,8],[-1.8,2.0,7.4],[0,2.2,0]);r.preset=1;r.fov=44;break;
@@ -153,8 +166,12 @@ function ambience(t){return{engine:0,strain:0}}
   if(['plan','auction','usd'].includes(sid)){put(auct,AU.x-.2,AU.z-1.5,{expr:sid==='auction'?'grin':'smirk',talk:speaking(t)?+(.3+.6*Math.abs(Math.sin(t*13))).toFixed(1):0,armR:[1.2,.5],handR:'point'});
     if(sid!=='plan')[[-2.4,3],[-.6,3.6],[1.4,3.4]].forEach(([x,z],i)=>{const c=bidders[i];put(c,AU.x+x,AU.z+z)})}
   // cards
-  cwCard.visible=sid==='cw1'||sid==='cw2';if(cwCard.visible){cwCard.position.set(3.4,1.3,4.8);billboardY(cwCard);popCard(cwCard,t,A('bayangkan'));redraw(cwCard,{k:+seg(t,A('bayangkan'),A('lalu',3)).toFixed(2),drawer:sid==='cw2'&&t>A('laci')-.2})}
-  k5Card.visible=sid==='k5';if(k5Card.visible){k5Card.position.set(-.8,1.5,3.2);billboardY(k5Card);popCard(k5Card,t,A('masih'),.65)}
+  {const on=sid==='cw1'||sid==='cw2';SD.visible=on;if(on){SD.scale.setScalar(Math.max(.01,backOut(clamp((t-A('bayangkan'))/.3))));redraw(cwCard,{k:+seg(t,A('bayangkan'),A('lalu',3)).toFixed(2)});pencil.position.x=.05+Math.sin(t*14)*.02*(t<A('lalu',3)?1:0);
+     const dk=smoother(seg(t,A('laci')-.3,A('laci')+.3));drawer.position.z=.05+dk*.3;keyGlow.material.opacity=.55*dk*(.8+.2*Math.sin(t*6))}
+   pop3D(Y.key,t,A('laci')+.2,SD.localToWorld(V(.25,1.0,.4)).toArray(),.06,-.5,sid==='cw2')}
+  cwCard.visible=false;if(0){cwCard.position.set(3.4,1.3,4.8);billboardY(cwCard);popCard(cwCard,t,A('bayangkan'));redraw(cwCard,{k:+seg(t,A('bayangkan'),A('lalu',3)).toFixed(2),drawer:sid==='cw2'&&t>A('laci')-.2})}
+  pop3D(Y.k5q,t,A('masih'),[0,4.3,1.2],.9,0,sid==='k5');
+  k5Card.visible=false;if(0){k5Card.position.set(-.8,1.5,3.2);billboardY(k5Card);popCard(k5Card,t,A('masih'),.65)}
   // Opa
   const showH=HOST_SHOTS.includes(sid);host.visible=showH;hostShadow.visible=showH;
   if(showH){let hp=[2.4,5.4],st={expr:'smirk'};
