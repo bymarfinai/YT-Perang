@@ -1,6 +1,7 @@
 // 015 — Wojtek, the bear who enlisted in the Polish II Corps.
 //@@SET
-ENVOPT={particles:'dust',birds:4,wind:1,indoor:[[0,-200,60]]};
+CINE={light:{sun:1.6,hemi:.5,fill:.85,el:[10,24],exp:1.1},bloom:{amt:.4,th:1},grade:{split:.5,warm:.55,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.4,cool:.3},flash:'#ffe2b0',noHookFlash:true};
+ENVOPT={particles:'dust',birds:4,wind:1,indoor:[[0,-200,60]],clouds:false};
 TOWN.forEach(o=>o.visible=false);
 // ---- terrain: dry Persian plain (camp + Opa) and a rocky Cassino hill to the east ----
 const CA=V(90,0,0),HILL=[90,-58];
@@ -98,7 +99,17 @@ const officeCard=cardMesh(620,640,2.1,(g,s)=>{cardPaper(g,620,640);g.lineWidth=9
     g.fillStyle='#d23a2a';g.font='900 56px Poppins, Arial';g.fillText('200 KG',310,130)}
   else{g.save();g.translate(220,470);g.fillStyle='#9aa0b0';g.beginPath();g.arc(0,-150,46,0,7);g.fill();g.stroke();g.fillRect(-55,-100,110,110);g.strokeRect(-55,-100,110,110);g.restore();g.fillStyle='#1b1519';g.font='900 44px Poppins, Arial';g.textAlign='center';g.fillText('RAJIN ⭐',310,130)}});
 officeCard.visible=false;scene.add(officeCard);
-Object.assign(Y,{y42:makeYear('1942'),y44:makeYear('1944'),m44:makeYear('MEI 1944'),kg:makeYear('± 45 KG'),kop:makeYear('KOPRAL'),wj:makeYear('WOJTEK')});
+makeMist([{c:V(0,0,-140),r:[260,50],n:22,s:[40,80],y:[1,8],op:.26},{c:V(0,0,-60),r:[380,300],n:20,s:[60,120],y:[70,110],op:.36,drift:3}],{seed:15});
+// ---- next to Opa: enlistment papers on a crate (stamp), the company badge; the office desk whose hardest worker is a bear ----
+const ES=new THREE.Group();ES.position.set(3.65,0,7.7);ES.rotation.y=-.35;scene.add(ES);ES.visible=false;
+{const w=new THREE.MeshStandardMaterial({map:rep(TX.wood,1,1),color:'#6a5a3a',roughness:.85});ES.add(mesh(new THREE.BoxGeometry(.7,.6,.55).translate(0,.3,0),w));ES.add(mesh(new THREE.BoxGeometry(.6,.6,.5).translate(.02,.9,0),w));ES.add(mesh(new THREE.BoxGeometry(.5,.3,.42).translate(-.02,1.35,0),w))}
+const enlist=new THREE.Mesh(new THREE.PlaneGeometry(.34,.38),docCard.material);enlist.position.set(0,1.72,0);enlist.rotation.x=-.3;ES.add(enlist);
+const badge=new THREE.Group();{badge.add(mesh(new THREE.CylinderGeometry(.24,.24,.03,40).rotateX(Math.PI/2),new THREE.MeshStandardMaterial({color:'#c9a03a',metalness:.6,roughness:.3})));const f=new THREE.Mesh(new THREE.CircleGeometry(.21,40),embCard.material);f.position.z=.017;badge.add(f)}badge.position.set(0,1.78,0);ES.add(badge);
+const OFD=PK.desk();OFD.position.set(3.55,0,7.75);OFD.rotation.y=-.25;scene.add(OFD);OFD.visible=false;
+{const pp=new THREE.MeshStandardMaterial({color:'#f4efe2',roughness:.8});for(let i=0;i<6;i++){const p=mesh(new THREE.BoxGeometry(.22,.012,.3),pp);p.position.set(-.3+(i%2)*.04,.81+i*.013,.05);OFD.add(p)}
+ const jar=new THREE.Group();jar.add(mesh(new THREE.CylinderGeometry(.06,.06,.12,16).translate(0,.06,0),new THREE.MeshStandardMaterial({color:'#e8a830',transparent:true,opacity:.85,roughness:.2})));jar.add(mesh(new THREE.CylinderGeometry(.065,.065,.025,16).translate(0,.13,0),new THREE.MeshStandardMaterial({color:'#c0402a'})));jar.position.set(.25,.8,.05);OFD.add(jar)}
+const OBEAR=PK.bear();OBEAR.scale.setScalar(.85);scene.add(OBEAR);OBEAR.visible=false;
+Object.assign(Y,{rsm:makeYear('RESMI: PRAJURIT'),kom:makeYear('22 KOMPI ARTILERI'),kg:makeYear('200 KG + MADU'),y42:makeYear('1942'),y44:makeYear('1944'),m44:makeYear('MEI 1944'),kg:makeYear('± 45 KG'),kop:makeYear('KOPRAL'),wj:makeYear('WOJTEK')});
 //@@STORY
 MUSIC_MODE='march';PRESET_B='desert';
 const PROPER=new Set(['iran','polandia','soviet','wojtek','italia','mei','monte','cassino','edinburgh']);
@@ -112,7 +123,8 @@ const S=[[0,'h1'],[A('padahal'),'h2'],
 const HOST_SHOTS=['sol','sial','game1','game2','final1','final2'];
 const GLIDE={nodrop:0.8};
 CAP_HIDE.push([A('tahun',1),A('1942',1,true)],[A('tahun',2),A('1944',1,true)],[A('mei'),A('1944',2,true)],[A('empat'),A('kilo',1,true)],[A('kopral'),A('kopral',1,true)],[A('namanya'),A('wojtek',1,true)]);
-const DIPS=[[A('tahun',1),'#ffffff',.22],[A('mei'),'#ffffff',.2],[A('bayangkan'),'#ffffff',.18]];
+const DIPS=[[A('tahun',1),'#0b0d14',.22],[A('mei'),'#0b0d14',.2]];
+const IRIS=[[A('bayangkan'),.5],[A('karena'),.5]];
 const FLASHES=[];
 const IMPACTS=[[.05,.08],[.9,.06],[2.2,.07],[A('beruang',1),.06],[A('kapal'),.04],[A('tentara',3),.05],[A('cassino'),.06],[A('dentuman'),.08],[A('jatuh'),.05],[A('kopral'),.06],[A('edinburgh'),.03]];
 const BOOMS=[.05,.9,2.2,3.3,A('beruang',1)-.1,A('cassino')-.2,A('dentuman'),A('artileri',2)+.3,A('wojtek',3)+.4,A('peti',2),A('empat')+.2,A('kilo',1)+.3,A('konon')];
@@ -120,6 +132,7 @@ function rig(t){
   const s=shotAt(t),lt=t-s.t0,p=seg(t,s.t0,s.t1),sp=smoother(p);
   let r={fov:40,roll:0,dof:0,focus:null,preset:1,pb:'desert',creep:.0022,pos:V(0,0,0),look:V(0,0,0)};
   const O=(o,a,b,l)=>{r.pos=P3([o.x+a[0],o.y+a[1],o.z+a[2]],[o.x+b[0],o.y+b[1],o.z+b[2]],sp);r.look=V(o.x+l[0],o.y+l[1],o.z+l[2])};const Z=V(0,0,0);
+  const XCAM=()=>{r.pos=P3([3.25,1.8,12.6],[3.22,1.8,12.1],sp);r.look=V(3.1,1.6,8.2);r.fov=44;r.dof=.3;r.focus=V(3.3,1.5,8.2)};
   const HOSTCAM=(card)=>{O(Z,[card?3.9:3.2,1.8,14.4],[card?3.8:3.15,1.8,14.0],[card?3.5:2.85,card?2.2:2.0,8.4]);r.dof=.35;r.focus=V(2.7,1.6,9)};
   const shake=a=>{let m=0;for(const b of BOOMS){const e=t-b;if(e>=0&&e<.5)m=Math.max(m,(1-e/.5)*a)}r.pos.x+=Math.sin(t*61)*m;r.pos.y+=Math.sin(t*47)*m*.6;r.roll+=Math.sin(t*37)*m*8};
   switch(s.id){
@@ -132,17 +145,17 @@ function rig(t){
     case 'play': O(CP,[.4,1.3,5.6],[.35,1.3,5.0],[.2,1.0,0]);r.fov=44;break;
     case 'ship': O(SE,[26,9,30],[20,7,24],[0,4,0]);r.preset=.9;r.pb='sea';r.fov=46;r.creep=0;break;
     case 'ban': {r.pos=P3([DK.x+3.2,DK.y+1.7,DK.z+3.6],[DK.x+2.8,DK.y+1.7,DK.z+3.2],sp);r.look=V(DK.x-.3,DK.y+1.3,DK.z);r.pb='sea';r.fov=42;break}
-    case 'doc': O(Z,[3.3,1.9,13.6],[3.3,1.9,13.0],[3.3,2.0,8.4]);r.creep=.0012;break;
+    case 'doc': O(Z,[3.85,2.0,9.4],[3.82,1.98,9.2],[3.7,1.7,7.75]);r.creep=.0012;r.fov=40;break;
     case 'y44b': O(CA,[26,19,30],[22,19,26],[0,28,-58]);r.fov=48;r.creep=0;r.pb='storm';r.preset=.8;break;
     case 'carry': {const c=bearPos(t);r.pos=P3([c.x+2.2,1.4,c.z+3.6],[c.x+2,1.45,c.z+3.2],sp);r.look=c.clone().add(V(-.4,1.2,0));r.fov=42;r.pb='storm';r.preset=.8;shake(.06);break}
     case 'kg': {const c=bearPos(t);r.pos=P3([c.x+1.3,1.6,c.z+3.4],[c.x+1.1,1.65,c.z+3.0],sp);r.look=c.clone().add(V(0,1.3,0));r.fov=38;r.pb='storm';r.preset=.8;shake(.05);break}
     case 'nodrop': O(CA,[-.2,1.6,5.4],[.2,1.65,4.8],[1.4,1.0,0]);r.fov=44;r.pb='golden';shake(.04);break;
     case 'promo': O(CA,[.6,1.6,5.4],[.5,1.6,4.8],[.2,1.5,0]);r.fov=42;r.pb='golden';r.creep=.003;break;
-    case 'emblem': O(Z,[3.3,1.9,13.6],[3.3,1.9,13.0],[3.3,2.0,8.4]);r.creep=.0012;break;
+    case 'emblem': O(Z,[3.85,1.95,9.5],[3.82,1.92,9.25],[3.7,1.75,7.75]);r.creep=.0012;r.fov=40;break;
     case 'exile': O(CP,[5,1.8,9],[4.2,1.8,8],[-.6,1.6,-1]);r.pb='dusk';r.preset=.7;r.fov=44;break;
     case 'zoo': O(ZO,[.6,2.2,9.4],[.5,2.1,8.8],[-.3,1.0,1.2]);r.pb='day';r.fov=42;break;
     case 'final2': O(Z,[3.3,1.85,12.2],[3.25,1.85,12.0],[2.95,1.95,9.0]);r.fov=36;r.creep=.004;break;
-    default: HOSTCAM(['sol','game1','game2'].includes(s.id));
+    default: if(['sol','game1','game2'].includes(s.id))XCAM();else HOSTCAM(false);
   }
   r.fov*=Math.max(.72,1-r.creep*lt*FPS);
   return {...r,shot:s};
@@ -156,6 +169,7 @@ const SFX_EVENTS=[
   [A('1944',1),(S,w)=>{S.timpani(w);S.horn?S.horn(w+.4):S.thud(w+.4,.6)}],[A('dilarang'),(S,w)=>S.clang(w,400,.3)],[A('didaftarkan'),(S,w)=>S.pop(w)],[A('prajurit',2),(S,w)=>S.click(w)],[A('nomor'),(S,w)=>S.click(w)],[A('makan'),(S,w)=>{S.click(w);S.thud(w+.4,.7)}],
   [A('1944',2),(S,w)=>{S.timpani(w);S.thud(w+.3,.8)}],[A('dentuman'),(S,w)=>S.thud(w,1)],[A('artileri',2)+.3,(S,w)=>S.thud(w,.8)],[A('wojtek',3)+.4,(S,w)=>S.thud(w,.7)],[A('kilo',1),(S,w)=>S.thud(w,1)],[A('jatuh'),(S,w)=>S.pop(w)],
   [A('kopral'),(S,w)=>{S.timpani(w);S.pop(w+.2)}],[A('lambang'),(S,w)=>S.clang(w,700,.3)],[A('sialnya'),(S,w)=>S.whoosh(w)],[A('edinburgh'),(S,w)=>S.beep(w,900,.2)],[A('bayangkan'),(S,w)=>S.pop(w)],[A('madu'),(S,w)=>S.pop(w)],[A('karena')-.15,(S,w)=>S.whoosh(w)],
+  /*explainer-sfx*/...[[A('resmi'),(S,w)=>S.stamp(w)],[A('lambang'),(S,w)=>S.clang(w,900,.35)],[A('bayangkan')+.1,(S,w)=>{S.paper(w,.5);S.type(w+.4,6)}],[A('ternyata'),(S,w)=>S.growl(w+.2,.7)],[A('madu'),(S,w)=>S.pop(w,.6)]].filter(e=>e[0]>.3),
 ];
 /* ambience beds per location (camera position → set) */
 function ambBeds(t){let p;try{p=rig(t).pos}catch(e){return {wind:.4,birds:.2}}if(!p)return {wind:.4,birds:.2};if(p.y>80)return {wind:.5};const R=[[ZO,20,{birds:.4,crowd:.25}],[CA,30,{wind:.35,crowd:.2}],[CP,25,{wind:.3,birds:.25,crowd:.2}]];for(const [c,r,b] of R){const dx=p.x-c.x,dz=p.z-c.z;if(dx*dx+dz*dz<r*r)return b}return {wind:.4,birds:.2}}
@@ -205,9 +219,11 @@ function ambience0(t){return{engine:0,strain:0}}
   const show=(card,on,pos,t0,base=1,st)=>{card.visible=on;if(!on)return;card.position.copy(pos);billboardY(card);popCard(card,t,t0,base);if(st)redraw(card,st)};
   const HC=V(3.7,1.9,7.4),CPc=V(3.3,1.0,7.6);
   const dn=t>A('makan')?3:t>A('nomor')?2:t>A('prajurit',2)?1:0;
-  if(sid==='sol')show(docCard,true,HC,A('wojtek',2),.8,{n:0,stamp:t>A('resmi')?1:0});else if(sid==='doc')show(docCard,true,CPc,shS.t0,1,{n:dn,stamp:1});else docCard.visible=false;
-  show(embCard,sid==='emblem',CPc,shS.t0,1);
-  if(['game1','game2'].includes(sid))show(officeCard,true,HC,A('bayangkan'),.8,{bear:sid==='game2'?1:0});else officeCard.visible=false;
+  docCard.visible=embCard.visible=officeCard.visible=false;
+  {const dc=sid==='sol'||sid==='doc',em=sid==='emblem';ES.visible=dc||em;if(ES.visible){ES.scale.setScalar(Math.max(.01,backOut(clamp((t-(sid==='sol'?A('wojtek',2):shS.t0))/.3))));enlist.visible=dc;badge.visible=em;if(dc)redraw(docCard,sid==='sol'?{n:0,stamp:t>A('resmi')?1:0}:{n:dn,stamp:1});if(em)badge.rotation.y=Math.sin(t*1.2)*.25}
+   pop3D(Y.rsm,t,A('resmi'),ES.localToWorld(V(0,2.15,0)).toArray(),.11,-.35,sid==='sol');pop3D(Y.kom,t,A('lambang'),ES.localToWorld(V(0,2.15,0)).toArray(),.1,-.35,em)}
+  {const on=['game1','game2'].includes(sid);OFD.visible=on;OBEAR.visible=on&&sid==='game2';if(on){OFD.scale.setScalar(Math.max(.01,backOut(clamp((t-A('bayangkan'))/.3))));if(OBEAR.visible){const k=smoother(seg(t,shS.t0,shS.t0+.5));OBEAR.position.copy(OFD.localToWorld(V(-.2,0,-.55)));OBEAR.position.y=-.4+k*.4;OBEAR.rotation.y=OFD.rotation.y;OBEAR.userData.pose({pose:'sit',expr:'happy'})}}
+   pop3D(Y.kg,t,A('dua',1),OFD.localToWorld(V(0,2.25,0)).toArray(),.12,-.4,sid==='game2')}
   // Opa
   const showH=HOST_SHOTS.includes(sid);host.visible=showH;hostShadow.visible=showH;
   if(showH){let hp=[2.7,9.0],st={expr:'smirk'};
