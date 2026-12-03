@@ -2,7 +2,7 @@
   "no": 17,
   "slug": "017-sr71-blackbird",
   "title": "SR-71 Blackbird: Pesawat yang Sengaja Bocor",
-  "status": "uji-gaya",
+  "status": "uji-bokeh",
   "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
   "duration": null,
   "sources": [
@@ -40,15 +40,8 @@
     "title": "Pesawat yang Sengaja Dibuat Bocor"
   },
   "style": {
-    "mode": "sz",
-    "wm": "© OPA JENDERAL",
-    "cta": {
-      "a": "KOMEN",
-      "kw": "OPA",
-      "sub": "Tim CEPAT atau tim SILUMAN? Opa balas satu-satu",
-      "dur": 2.6
-    },
-    "bloom": 0.55,
-    "bloomThr": 0.95
+    "bokeh": 0.55,
+    "bokehRad": 24,
+    "bokehHi": 1
   }
 }
