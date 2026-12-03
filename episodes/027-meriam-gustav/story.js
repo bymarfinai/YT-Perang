@@ -78,7 +78,31 @@ const dTruck=PK.truck30s({body:'#b8452e'});dTruck.scale.setScalar(.13);dTruck.po
 const kardus=mesh(new THREE.BoxGeometry(.42,.34,.42),new THREE.MeshStandardMaterial({color:'#c9a06a',roughness:.9}));kardus.position.set(-1.7,1.45,0);dTruck.add(kardus);
 const kuliSrc=charCard('worker',1.8);redraw(kuliSrc,{expr:'deadpan',armR:[2.6,1.3],handR:'fist',look:1});kuliSrc.visible=false;
 const KULI=twins(kuliSrc,100);KULI.forEach(m=>m.scale.setScalar(.1));
-Object.assign(Y,{k100:makeYear('100 KULI'),kd:makeYear('1 KARDUS')});
+Object.assign(Y,{k100:makeYear('100 KULI'),kd:makeYear('1 KARDUS'),dlw:makeYear('DILEWATI'),bj:makeYear('BELUM JADI'),m30:makeYear('30+ MENIT')});
+// maquette content 2 — "benteng sudah dilewati": a line of bunkers, a red arrow that grows around its end, tiny tanks riding the arrow, the gun still in scaffolding
+const dioF=new THREE.Group();dio.add(dioF);
+{const cm=new THREE.MeshStandardMaterial({map:rep(TX.concrete,1,1),color:'#a8a49a',roughness:.9});for(let i=0;i<7;i++){const x=-1.25+i*.3;dioF.add(mesh(new THREE.BoxGeometry(.2,.09,.13).translate(x,TOP+.045,-.12),cm));dioF.add(mesh(new THREE.CylinderGeometry(.04,.045,.05,10).translate(x-.03,TOP+.115,-.12),cm))}
+ const wm=new THREE.MeshStandardMaterial({color:'#4a3c2c'});for(let i=0;i<40;i++)dioF.add(mesh(new THREE.BoxGeometry(.008,.03,.008).translate(-1.35+i*.05,TOP+.015,.0),wm));
+ const sc=new THREE.MeshStandardMaterial({color:'#6b5338'});const ug=new THREE.Group();ug.add(mesh(new THREE.CylinderGeometry(.035,.03,.75,14).rotateZ(Math.PI/2).translate(0,.1,0),new THREE.MeshStandardMaterial({color:'#7a7c72',roughness:.5,metalness:.1})));
+ [[-.3,0],[0,0],[.3,0]].forEach(([x])=>{ug.add(mesh(new THREE.BoxGeometry(.05,.07,.09).translate(x,.035,0),sc));});for(let i=0;i<4;i++){ug.add(mesh(new THREE.BoxGeometry(.008,.32,.008).translate(-.36+i*.24,.16,.07),sc));ug.add(mesh(new THREE.BoxGeometry(.008,.32,.008).translate(-.36+i*.24,.16,-.07),sc))}
+ ug.add(mesh(new THREE.BoxGeometry(.78,.008,.16).translate(0,.3,0),sc));ug.position.set(.95,TOP,.62);dioF.add(ug);}
+const BYC=new THREE.CatmullRomCurve3([[-1.25,.65],[0,.6],[1.05,.35],[1.45,-.05],[1.2,-.5],[.4,-.72],[-.4,-.7]].map(([x,z])=>V(x,TOP+.03,z)));
+const bArrow=mesh(new THREE.TubeGeometry(BYC,120,.028,8,false),new THREE.MeshStandardMaterial({color:'#c0302f',emissive:'#5a0a08',roughness:.5}));dioF.add(bArrow);
+const bHead=mesh(new THREE.ConeGeometry(.07,.16,12).rotateZ(-Math.PI/2),bArrow.material);dioF.add(bHead);
+const minTank=()=>{const g=new THREE.Group(),m=new THREE.MeshStandardMaterial({color:'#6a6a58',roughness:.7});g.add(mesh(new THREE.BoxGeometry(.13,.04,.08).translate(0,.03,0),m));g.add(mesh(new THREE.CylinderGeometry(.03,.034,.03,10).translate(-.01,.065,0),m));g.add(mesh(new THREE.CylinderGeometry(.006,.006,.08,6).rotateZ(Math.PI/2).translate(.05,.066,0),m));return g};
+const bTanks=[0,1,2].map(()=>{const k=minTank();dioF.add(k);return k});
+// maquette content 3 — "satu tembakan = setengah jam lebih": mini Gustav with its crew and a table clock whose red sector fills
+const dioC=new THREE.Group();dio.add(dioC);
+const mGun=PK.railGun({scale:.028,track:60});mGun.position.set(-.35,TOP,-.3);dioC.add(mGun);
+const clk=new THREE.Group();{const fm=new THREE.MeshStandardMaterial({color:'#fbf4e4',roughness:.6}),dk=new THREE.MeshStandardMaterial({color:'#2a2522',roughness:.5});
+ clk.add(mesh(new THREE.CylinderGeometry(.34,.34,.07,48).rotateX(Math.PI/2),dk));clk.add(mesh(new THREE.CircleGeometry(.3,48).translate(0,0,.037),fm));
+ for(let i=0;i<12;i++){const a=i/12*Math.PI*2;clk.add(mesh(new THREE.BoxGeometry(.016,i%3?.04:.07,.01).translate(0,.25,.04).applyMatrix4(new THREE.Matrix4().makeRotationZ(a)),dk))}
+ [[-.2,-.36],[.2,-.36]].forEach(([x,y])=>clk.add(mesh(new THREE.CylinderGeometry(.03,.04,.06,10).translate(x,y,0),dk)));clk.add(mesh(new THREE.TorusGeometry(.06,.014,8,16,Math.PI).translate(0,.36,0),dk));}
+const clkSec=new THREE.Mesh(new THREE.CircleGeometry(.29,64,Math.PI/2,Math.PI*2),new THREE.MeshBasicMaterial({color:'#e2665a',side:THREE.DoubleSide,toneMapped:false}));clkSec.scale.x=-1;clkSec.position.z=.039;clk.add(clkSec);
+const clkHand=mesh(new THREE.BoxGeometry(.018,.24,.01).translate(0,.11,.045),new THREE.MeshStandardMaterial({color:'#1b1519'}));clk.add(clkHand);
+clk.position.set(.95,TOP+.4,.35);clk.rotation.y=.62;dioC.add(clk);
+const cKuli=twins(kuliSrc,10);cKuli.forEach(m=>m.scale.setScalar(.1));
+const ON={game1:'T',game2:'T',prob:'F',clock:'C'};
 // warm work lights for the low golden-hour angles
 const camp1=new THREE.PointLight('#ffcf8a',90,30,1.3);camp1.position.copy(GL(-40,4,16));scene.add(camp1);
 //@@STORY
@@ -95,7 +119,7 @@ const GLIDE={};
 CAP_HIDE.push([A('akhir',1),A('30-an',1,true)],[A('delapan'),A('sentimeter',1,true)],[A('sekitar',1),A('ton',1,true)],[A('sekitar',2),A('ton',2,true)],[A('tahun',2),A('sevastopol',1,true)],[A('empat'),A('tembakan',2,true)]);
 const DIPS=[[A('akhir',1),'#0b0d14',.25],[A('maka'),'#0b0d14',.3]];   // time jumps = dip to dark (no white flashes)
 const WHIPS=[[A('hasilnya'),1,.4]];
-const IRIS=[[A('bayangkan'),.5],[A('menjelang'),.5]];   // zoom-ring into / out of the explainer maquette
+const IRIS=[[A('masalahnya'),.5],[A('satu',2),.5],[A('untungnya'),.5],[A('bayangkan'),.5],[A('menjelang'),.5]];   // zoom-ring into / out of the explainer maquette
 const FLASHES=[[.15,.16,.35],[A('menghantam')+.2,.16,.25],[A('dihancurkan')+.3,.2,.3]];
 const IMPACTS=[[.15,.14],[A('puluhan'),.05],[A('gustav'),.06],[A('ton',1),.05],[A('sekaligus'),.04],[A('menghantam'),.07],[A('aus'),.04],[A('dihancurkan'),.1]];
 const FIRE_T=[.15,A('menghantam')-1.2];
@@ -145,6 +169,8 @@ function rig(t){
     case 'hit': K([[0,[-38,20,10],[60,6,0],46,0],[.55,[60,24,16],[185,6,0],44,0],[1.1,[150,14,24],[190,6,0],42,0]]);break;   // follow the shell down the axis to the fortress
     case 'worn': K([[-.1,m42.clone().add(LV(7,-1,8)),m42.clone().add(LV(-7,-2.5,0)),42,0],[1.1,m42.clone().add(LV(3,-.6,6.5)),m42.clone().add(LV(-7,-2.4,0)),40,0]],1);r.focus=m42;r.fstop=2.4;r.pb='dusk';break;
     case 'bomber': r.pos=P3(GL(12,1.6,16).toArray(),GL(10,1.4,14).toArray(),sp);r.look=BOMB(t).lerp(GL(10,10,0),.35);r.fov=50;r.roll=-2;break;
+    case 'prob': {const L=DZ.clone().add(V(.05,TOP+.4,-.4));r.pos=CAM.iso(L,lerp(40,33,sp),lerp(22,18,sp),lerp(4.1,3.7,sp));r.look=L;r.fov=9;r.fstop=1.4;r.focus=DZ.clone().add(V(0,TOP,0));r.pb='day';r.elR=[38,50]}break;   // maquette wide, Opa presenting behind it
+    case 'clock': {const k=smoother(seg(t,s.t0+1.1,s.t1+.2)),c=clk.getWorldPosition(V(0,0,0)),L=DZ.clone().add(V(.05,TOP+.4,-.4)).lerp(c,k);r.pos=CAM.iso(L,lerp(36,40,k),lerp(18,12,k),lerp(4.1,1.5,k));r.look=L;r.fov=9;r.fstop=1.4;r.focus=c;r.pb='day';r.elR=[38,50]}break;   // push from the whole maquette into the clock
     case 'game1': {const L=DZ.clone().add(V(.05,TOP-.25,0));r.pos=CAM.iso(L,lerp(52,44,sp),30,lerp(5.6,4.9,sp));r.look=L;r.fov=9;r.fstop=1.4;r.focus=L;r.pb='day';r.elR=[38,50]}break;   // isometric maquette
     case 'game2': {const T1=A('satu',3),kw=kardus.getWorldPosition?null:null;dTruck.updateMatrixWorld(true);const K=kardus.getWorldPosition(V(0,0,0)),L0=DZ.clone().add(V(0,TOP-.15,0)),L2=DZ.clone().add(V(.3,TOP+.1,-1.0));
       if(t<T1){const k=smoother(seg(t,s.t0,T1));const L=L0.clone().lerp(K,k);r.pos=CAM.iso(L,lerp(44,36,k),30,lerp(4.9,.75,k));r.look=L}else{const k=CAM.ease.inOut(seg(t,T1+.2,s.t1-.3));const L=K.clone().lerp(L2,k);r.pos=CAM.iso(L,lerp(36,30,k),lerp(30,16,k),lerp(.75,5.2,k));r.look=L}
@@ -198,17 +224,24 @@ function ambience(t){const s=shotAt(t).id;const field=['h1','h2','name','cal','w
   if(sid==='worn'){putC(off,GN.x+33,GN.z+8.2,{expr:'sad',armR:[1.6,.4],handR:'point',look:1},t)}
   // cards: beside Opa in screen space (right of him, a bit toward the camera)
   const cardAt=id=>{const hp=hostAt(id,t,shS);if(!hp)return HC;camera.updateMatrixWorld();const d=camera.position.distanceTo(hp)*.72,dir=V(-.24,.3,.5).unproject(camera).sub(camera.position).normalize();return camera.position.clone().add(dir.multiplyScalar(d))};
-  showC(bypassCard,sid==='prob',cardAt(sid),t,shS.t0+.1,.55,{k:+clamp((t-shS.t0)/1.6).toFixed(2)});
-  showC(clockCard,sid==='clock',cardAt(sid),t,shS.t0+.1,.55,{k:+clamp((t-shS.t0)/2.4).toFixed(2)});
+  bypassCard.visible=clockCard.visible=false;
+  {const c=ON[sid];dio.visible=!!c;dTruck.visible=c==='T';dioF.visible=c==='F';dioC.visible=c==='C';
+   if(c==='F'){const k=CAM.ease.inOut(seg(t,A('benteng',2)-.2,A('dilewati')+.5)),n=Math.max(1,Math.floor(k*120))*8*6;bArrow.geometry.setDrawRange(0,n);const u=Math.max(.001,k),p=BYC.getPointAt(u),d=BYC.getTangentAt(u);
+     bHead.position.copy(p).addScaledVector(d,.05);bHead.rotation.set(0,Math.atan2(-d.z,d.x),0);bHead.visible=k>.02;
+     bTanks.forEach((m,i)=>{const q=clamp(u-.06-i*.08);m.visible=q>.01;const pp=BYC.getPointAt(Math.max(q,.001)),dd=BYC.getTangentAt(Math.max(q,.001));m.position.set(pp.x+(i%2?.06:-.06)*dd.z,TOP,pp.z-(i%2?.06:-.06)*dd.x);m.rotation.y=Math.atan2(-dd.z,dd.x)});
+     pop3D(Y.dlw,t,A('dilewati'),[DZ.x+.55,TOP+.7,DZ.z-.2],.22,0,true);pop3D(Y.bj,t,A('sebelum')+.2,[DZ.x+.95,TOP+.55,DZ.z+.62],.14,0,true)}else{Y.dlw.visible=false;Y.bj.visible=false}
+   if(c==='C'){const k=clamp((t-A('makan'))/(A('lebih',2)+.3-A('makan')));clkSec.geometry.setDrawRange(0,Math.floor(k*.5*64)*3);clkHand.rotation.z=-k*Math.PI;
+     cKuli.forEach((m,i)=>{m.visible=true;const w=dio.localToWorld(V(-1.05+i*.13,TOP+(i%3===1?.05:0),-.3+(i%2?.2:-.2)));m.position.set(w.x,w.y+Math.abs(Math.sin(t*6+i))*.01,w.z);billboardY(m)});
+     pop3D(Y.m30,t,A('setengah'),[DZ.x+.95,TOP+.95,DZ.z+.38],.18,0,true)}else{cKuli.forEach(m=>m.visible=false);Y.m30.visible=false}}
   truckCard.visible=false;
-  {const on=['game1','game2'].includes(sid);dio.visible=on;KULI.forEach((m,i)=>{m.visible=on;if(!on)return;const cx=i%10,cz=Math.floor(i/10);const w=dio.localToWorld(V(-1.42+cx*.1+(cz%2)*.045,TOP,-.86+cz*.095));
+  {const on=['game1','game2'].includes(sid);KULI.forEach((m,i)=>{m.visible=on;if(!on)return;const cx=i%10,cz=Math.floor(i/10);const w=dio.localToWorld(V(-1.42+cx*.1+(cz%2)*.045,TOP,-.86+cz*.095));
      m.position.set(w.x,w.y+Math.abs(Math.sin(t*7+i*1.3))*.012,w.z);billboardY(m)});
    dTruck.position.x=-.2+.85*smoother(seg(t,A('bayangkan'),A('tronton')+.6));dTruck.userData.wheels&&dTruck.userData.wheels.forEach(w=>w.rotation.z=-dTruck.position.x/.06);
    pop3D(Y.k100,t,A('seratus'),[DZ.x-.9,TOP+.75,DZ.z-.2],.2,0,sid==='game1'||(sid==='game2'&&t<A('satu',3)));
    {const k=kardus.getWorldPosition(V(0,0,0));pop3D(Y.kd,t,A('kardus')-.1,[k.x+.1,k.y+.55,k.z+.3],.24,0,sid==='game2'&&t>A('satu',3))}}
   const ST={h3:'hook',prob:'point',clock:'worried',sial:'sad',game1:'point',game2:'shock',final1:'open',final2:'wink'};
-  {const hp=hostAt(sid,t,shS);const dioHost=sid==='game2'&&t>=A('satu',3)+.3;
-   if(dioHost){const hs={A:shotAt(t).t0};hostDo(t,{t0:A('satu',3)+.3},true,{expr:'grin',armR:[1.9,1.1],handR:'point',armL:[.25,.2],handL:'baton',look:-1},false,[DZ.x+.25,DZ.z-1.75,0])}
+  {const hp=hostAt(sid,t,shS);const dioHost=(sid==='game2'&&t>=A('satu',3)+.3)||sid==='prob'||sid==='clock';
+   if(dioHost){const g2=sid==='game2';hostDo(t,{t0:g2?A('satu',3)+.3:shS.t0},true,g2?{expr:'grin',armR:[1.9,1.1],handR:'point',armL:[.25,.2],handL:'baton',look:-1}:(ST[sid]||'point'),false,[DZ.x+(g2?.25:-1.25),DZ.z-1.75,0])}
    else hostDo(t,shS,HOST_SHOTS.includes(sid)&&!['game1','game2'].includes(sid),ST[sid]||'point',['final2'].includes(sid),hp?[hp.x,hp.z,hp.y]:undefined)}
   // 3D text
   pop3D(Y.y30,t,A('30-an'),[FC.x,11,FC.z-10],3,0,sid==='y30');
