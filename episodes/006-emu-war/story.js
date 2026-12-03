@@ -33,8 +33,9 @@ const DUST=[...Array(40)].map(()=>{const m=new THREE.Mesh(new THREE.IcosahedronG
 let _dustN=0;function dust(p,s,op=.4){if(_dustN>=DUST.length)return;const m=DUST[_dustN++];m.visible=true;m.position.copy(p);m.scale.setScalar(s);m.material.opacity=op}
 // ---- characters ----
 const emuDraw=(g,s)=>YTChars.drawEmu(g,s);
-const emuA=cardMesh(560,840,2.0,emuDraw),emuB=cardMesh(560,840,2.0,emuDraw),emuHero=cardMesh(560,840,2.0,emuDraw);[emuA,emuB,emuHero].forEach(c=>{c.material.side=THREE.DoubleSide;scene.add(c)});
-const flockA=twins(emuA,9),flockB=twins(emuB,9);const FLOCK=[emuA,...flockA,emuB,...flockB];
+// 3D emu (1:1, PK.emu): every bird has its own rig and pose
+const emuA=PK.emu(),emuB=PK.emu(),emuHero=PK.emu();[emuA,emuB,emuHero].forEach(e=>scene.add(e));
+const flockA=[...Array(9)].map(()=>{const e=PK.emu();scene.add(e);return e}),flockB=[...Array(9)].map(()=>{const e=PK.emu();scene.add(e);return e});const FLOCK=[emuA,...flockA,emuB,...flockB];
 const flockOff=FLOCK.map((_,i)=>{const r=rng(900+i);return[(r()-.5)*14,(r()-.5)*10,r()]});
 const major=charCard('officer',1.9),dig1=charCard('digger',1.8),dig2=charCard('digger',1.8),farmer=charCard('farmer',1.8);[major,dig1,dig2,farmer].forEach(c=>scene.add(c));
 // ---- effect cards ----
@@ -164,14 +165,14 @@ function ambience(t){const sid=shotAt(t).id;return{engine:['gov','truck1','truck
       if(F.scatter){const a=rr*Math.PI*2,k=seg(t,A('lalu',1),A('pertempuran',2));p.x+=Math.cos(a)*k*14;p.z+=Math.sin(a)*k*14}
       if(F.march){p.x=F.c.x-4+(i%5)*2;p.z=F.c.z+Math.floor(i/5)*2.4;p.x+=Math.sin(t*2)*.1}
       if(sid==='h1'){p.z+=rr*3}
-      m.visible=true;m.position.copy(p);billboardY(m);if(sid!=='scatter'&&sid!=='far')shadowAt(p.x,p.z,.9);
+      m.visible=true;m.position.copy(p);m.rotation.y=F.march?0:Math.atan2(-F.dir.z,F.dir.x||1e-4)+(F.run||F.walk?0:(rr-.5)*2.4);if(sid!=='scatter'&&sid!=='far')shadowAt(p.x,p.z,.9);
       // face direction: flip card when moving left/away
-      m.scale.x=(F.dir.x<0)?-1:1;
+      m.userData._i=i;
       if(F.run&&i%3===0)dust(p.clone().add(V(-F.dir.x*.6,.2,-F.dir.z*.6)),.5,.3)});
     const q=v=>Math.floor(v*8)/8;const ph=q((t*2.6)%1);
     const st=F.run?{running:true,run:ph,expr:sid==='h1'?'angry':'smug'}:F.walk?{running:true,run:q((t*1.2)%1),expr:'smug'}:F.march?{running:true,run:q((t*1.6)%1),helmet:true,expr:'angry'}:{peck:sid==='crops'?+(Math.abs(Math.sin(t*3))).toFixed(1):0,expr:'smug',blink:blinkAt(t)};
-    redraw(emuA,st);redraw(emuB,{...st,run:st.run!==undefined?q(((st.run||0)+.5)%1):undefined})}
-  if(['lucky','praise','report','final1','final2','final3','yard1','yard2','h3','major','per'].includes(sid)){emuHero.visible=['praise','final3','per'].includes(sid);if(emuHero.visible){emuHero.position.set(-1.4,0,2.6);billboardY(emuHero);shadowAt(-1.4,2.6);redraw(emuHero,{expr:sid==='final3'?'smug':'neutral',look:1,blink:blinkAt(t+.5)})}}
+    FLOCK.slice(0,n).forEach((m,i)=>{const r=flockOff[i][2];m.userData.pose({...st,run:st.run!==undefined?((t*(F.run?2.6:F.march?1.6:1.2)+r)%1):undefined,angry:st.expr==='angry',helmet:!!st.helmet,peck:st.peck?(Math.abs(Math.sin(t*3+r*6))>.6?1:0):0})})}
+  if(['lucky','praise','report','final1','final2','final3','yard1','yard2','h3','major','per'].includes(sid)){emuHero.visible=['praise','final3','per'].includes(sid);if(emuHero.visible){emuHero.position.set(-1.4,0,2.6);emuHero.rotation.y=Math.atan2(camera.position.x+1.4,camera.position.z-2.6)-Math.PI/2+.5;shadowAt(-1.4,2.6);emuHero.userData.pose({expr:sid==='final3'?'smug':'neutral',look:1,blink:blinkAt(t+.5)})}}
   // people
   [major,dig1,dig2,farmer].forEach(c=>c.visible=false);
   const put=(c,x,z,st,y=0)=>{c.visible=true;c.position.set(x,y,z);billboardY(c);if(y<.5)shadowAt(x,z);if(st)redraw(c,{...st,blink:st.blink??blinkAt(t+x)})};

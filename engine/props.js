@@ -373,6 +373,177 @@
       g.userData.pose({}); return g;
     }
 
+    /* ---- Rock pigeon (Columba livia), 3D, 1:1 in metres. Real: length 0.29–0.37 m, wingspan 0.62–0.72 m, ~300 g.
+       Plump smooth body, small head, iridescent green/purple neck, white cere, orange eye, two black wing bars,
+       dark terminal tail band, short pink-red legs. x = forward. API: userData.pose({peck, flap:0..1 phase, fly, look, focus, cap:'pilot'}) */
+    function pigeon(o = {}) {
+      const g = new THREE.Group(), body = new THREE.Group(); g.add(body); body.position.y = .145;
+      const grey = std('#7f8698', .6), greyD = std('#5f6678', .65), slate = std('#4c5264', .6), bar = std('#1f1e24', .7), neckG = std('#3f7c66', .35, .15), neckP = std('#6a4a8c', .35, .15), legM = std('#cf5f6c', .55), beakM = std('#3a3538', .5), cere = std('#efece4', .6);
+      add(body, new THREE.SphereGeometry(1, 18, 12).scale(.13, .075, .075), grey, -.01, 0, 0).rotation.z = .18;
+      add(body, new THREE.SphereGeometry(1, 16, 12).scale(.075, .075, .068), grey, .06, .02, 0);
+      // tail fan with dark band
+      const tail = new THREE.Group(); tail.position.set(-.11, -.01, 0); tail.rotation.z = .15; body.add(tail);
+      const tp = plate([[0, -.035], [-.12, -.05], [-.125, .05], [0, .035]], .006, .003); tp.rotateX(Math.PI / 2); add(tail, tp, slate);
+      const tb = plate([[-.095, -.048], [-.128, -.052], [-.13, .052], [-.097, .048]], .007, .003); tb.rotateX(Math.PI / 2); add(tail, tb, bar, 0, .001, 0);
+      // neck + head
+      const nk = new THREE.Group(); nk.position.set(.07, .05, 0); body.add(nk);
+      add(nk, new THREE.CapsuleGeometry(.04, .05, 4, 12).translate(0, .025, 0), neckG); add(nk, new THREE.SphereGeometry(1, 12, 8).scale(.046, .03, .05), neckP, -.004, -.004, 0);
+      const hd = new THREE.Group(); hd.position.set(.012, .075, 0); nk.add(hd);
+      add(hd, new THREE.SphereGeometry(1, 14, 10).scale(.04, .036, .034), slate, 0, 0, 0);
+      add(hd, new THREE.ConeGeometry(.007, .028, 8).rotateZ(-Math.PI / 2), beakM, .05, -.006, 0); add(hd, new THREE.SphereGeometry(1, 10, 6).scale(.012, .007, .01), cere, .038, .002, 0);
+      const brows = []; [-1, 1].forEach(k => { add(hd, new THREE.SphereGeometry(.0085, 10, 8), std('#e8781e', .3), .018, .01, k * .03); add(hd, new THREE.SphereGeometry(.0045, 8, 6), std('#0e0b0b', .2), .022, .01, k * .035);
+        brows.push(add(hd, new THREE.BoxGeometry(.018, .003, .004), slate, .018, .022, k * .031)); });
+      const cap = new THREE.Group(); hd.add(cap); cap.visible = false;
+      add(cap, new THREE.SphereGeometry(.043, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2), std('#7a5434', .7), -.004, .004, 0); [-1, 1].forEach(k => { add(cap, new THREE.TorusGeometry(.011, .0025, 6, 12), std('#2a2a2a', .5), .02, .03, k * .016).rotation.y = Math.PI / 2; add(cap, cyl(.009, .002, 'x', 12), glass, .021, .03, k * .016); });
+      // wings: built pointing outward (+z*k); fold = swing back along the body
+      const wings = [-1, 1].map(k => { const w = new THREE.Group(); w.position.set(.04, .04, k * .055); body.add(w);
+        const sh = (pts, y = 0) => { const p = plate(pts.map(([x, z]) => [x, z * k * .86]), .006, .003); p.rotateX(Math.PI / 2); return p; };
+        add(w, sh([[.03, 0], [.02, .12], [-.04, .3], [-.09, .33], [-.1, .2], [-.08, 0]]), greyD);
+        add(w, sh([[-.04, .2], [-.04, .3], [-.09, .34], [-.12, .3], [-.11, .2]]), slate, 0, -.001, 0);
+        [[-.035, -.015], [-.06, -.04]].forEach(([a, b]) => [.004, -.004].forEach(y => add(w, sh([[a, .02], [a + .01, .13], [b, .13], [b - .005, .02]]), bar, 0, y, 0)));
+        return [w, k]; });
+      // legs
+      const legs = [-1, 1].map(k => { const L = new THREE.Group(); L.position.set(.0, -.05, k * .025); body.add(L); add(L, cyl(.005, .06, 'y', 6).translate(0, -.03, 0), legM);
+        [[.03, 0], [.025, .4], [.025, -.4], [.02, Math.PI]].forEach(([l, a]) => add(L, cyl(.003, l, 'x', 5).translate(l / 2, 0, 0), legM, 0, -.062, 0).rotation.y = a); return L; });
+      g.userData.pose = (s = {}) => { const pk = s.peck || 0, fly = !!s.fly, ph = (s.flap || 0) * Math.PI * 2;
+        body.rotation.z = fly ? .1 : -pk * .55; nk.rotation.z = -pk * .9 + (fly ? -.6 : 0); hd.rotation.z = pk * .2 + (fly ? .5 : 0); hd.rotation.y = (s.look || 0) * .5;
+        wings.forEach(([w, k]) => { const spread = fly ? 1 : (s.spread || 0); w.rotation.y = -k * (1 - spread) * 1.42; w.rotation.x = fly ? -k * Math.sin(ph) * .9 : -k * 1.2 * (1 - spread); w.rotation.z = (1 - spread) * -.1; });
+        legs.forEach(L => { L.rotation.z = fly ? 1.2 : 0; }); brows.forEach((b, i) => b.rotation.y = s.focus ? (i ? -.4 : .4) : 0); cap.visible = s.cap === 'pilot'; };
+      g.userData.pose({}); if (o.scale) g.scale.setScalar(o.scale); return g;
+    }
+
+    /* ---- Chicken (Gallus gallus domesticus), 3D, 1:1 in metres. White Leghorn hen by default: standing ≈ 0.45 m, body ≈ 0.38 m long,
+       single comb (5 points), red wattles, white ear-lobe, yellow beak, orange eye, upright fanned tail, yellow scaled shanks, 3+1 toes.
+       o.breed 'red' = Rhode Island Red (mahogany body, green-black tail, red lobe). API: userData.pose({running, run, peck, angry, talk, t, look}) */
+    function chicken(o = {}) {
+      const red = o.breed === 'red', g = new THREE.Group(), body = new THREE.Group(); g.add(body);
+      const F = std(red ? '#9c4622' : '#f3efe4', .85), FD = std(red ? '#6e2c14' : '#d9d0bc', .85), TL = std(red ? '#203029' : '#ece6d6', .7), CM = std('#d23a2c', .55), BK = std('#efb230', .5), LG = std('#eeb23a', .55), lobe = std(red ? '#d0503c' : '#f4efe6', .5);
+      add(body, new THREE.SphereGeometry(1, 18, 12).scale(.17, .12, .11), F, 0, 0, 0).rotation.z = -.2;
+      add(body, new THREE.SphereGeometry(1, 14, 10).scale(.1, .1, .1), F, .08, .02, 0);
+      // folded wing (layered plates) each side
+      [-1, 1].forEach(k => { const w = new THREE.Group(); w.position.set(.05, .03, k * .1); w.rotation.set(-k * .15, 0, .25); body.add(w);
+        [[0, F], [.012, FD], [.024, F]].forEach(([d, m], i) => add(w, new THREE.SphereGeometry(1, 12, 8).scale(.14 - i * .025, .07 - i * .012, .015), m, -.07 - i * .03, -.01 - i * .012, k * d * .3)); });
+      // tail: upright fan of pointed feathers
+      const tail = new THREE.Group(); tail.position.set(-.14, .06, 0); body.add(tail);
+      const TF = []; for (let i = 0; i < 9; i++) { const a = -.2 + i * .14, len = .16 + (i % 3) * .03; const f = new THREE.SphereGeometry(1, 8, 6).scale(.03, len / 2, .012); f.translate(0, len / 2, 0); f.rotateZ(a); f.rotateY((i - 4) * .06); TF.push(f); } merged(tail, TF, TL);
+      tail.rotation.z = .55;
+      // neck + hackles + head
+      const nk = new THREE.Group(); nk.position.set(.13, .07, 0); body.add(nk);
+      add(nk, new THREE.CapsuleGeometry(.05, .08, 4, 12).translate(0, .04, 0), F); add(nk, new THREE.ConeGeometry(.075, .09, 12, 1, true).translate(0, -.0, 0), FD, -.005, .02, 0).rotation.z = .1;
+      const hd = new THREE.Group(); hd.position.set(.02, .12, 0); nk.add(hd);
+      add(hd, new THREE.SphereGeometry(1, 14, 10).scale(.05, .042, .038), F, 0, 0, 0);
+      const cs = new THREE.Shape(); cs.moveTo(-.04, 0); [[-.045, .03], [-.03, .02], [-.02, .05], [-.005, .028], [.008, .055], [.02, .028], [.032, .045], [.04, .018], [.05, .025], [.05, 0]].forEach(([x, y]) => cs.lineTo(x, y)); cs.lineTo(-.04, 0);
+      const cg = new THREE.ExtrudeGeometry(cs, { depth: .01, bevelEnabled: true, bevelThickness: .003, bevelSize: .003, bevelSegments: 2 }); cg.translate(0, 0, -.005); add(hd, cg, CM, 0, .03, 0);
+      const ub = add(hd, new THREE.ConeGeometry(.012, .04, 8).rotateZ(-Math.PI / 2).scale(1, .8, 1), BK, .062, -.004, 0); const lb = new THREE.Group(); lb.position.set(.045, -.012, 0); hd.add(lb); add(lb, new THREE.ConeGeometry(.008, .03, 8).rotateZ(-Math.PI / 2).scale(1, .6, 1), BK, .015, 0, 0);
+      [-1, 1].forEach(k => { add(hd, new THREE.SphereGeometry(1, 10, 8).scale(.012, .02, .008), CM, .04, -.045, k * .008); add(hd, new THREE.SphereGeometry(1, 8, 6).scale(.01, .012, .004), lobe, -.005, -.012, k * .036); });
+      const brows = []; [-1, 1].forEach(k => { add(hd, new THREE.SphereGeometry(.01, 10, 8), std('#e08a2a', .3), .022, .008, k * .033); add(hd, new THREE.SphereGeometry(.005, 8, 6), std('#0e0b0b', .2), .026, .008, k * .039);
+        brows.push(add(hd, new THREE.BoxGeometry(.022, .004, .005), FD, .022, .022, k * .034)); });
+      // legs: feathered thigh, yellow scaled shank, 3 front toes + hind toe; IK
+      const mk = (r, m) => { const x = mesh(cyl(1, 1, 'y', 8).translate(0, .5, 0), m); x.userData.r = r; g.add(x); return x; };
+      const legs = [-1, 1].map(k => { const tib = mk(.022, LG), tar = mk(.014, LG), th = mesh(new THREE.SphereGeometry(1, 10, 8).scale(.05, .06, .045), F), foot = new THREE.Group();
+        [[.05, 0], [.045, .45], [.045, -.45], [.025, Math.PI]].forEach(([l, a]) => add(foot, cyl(.006, l, 'x', 5).translate(l / 2, 0, 0), LG, 0, .006, 0).rotation.y = a);
+        [th, foot].forEach(o => g.add(o)); return { k, tib, tar, th, foot }; });
+      const place = (m, a, b) => { const d = b.clone().sub(a), l = d.length(); m.position.copy(a); m.quaternion.setFromUnitVectors(V(0, 1, 0), d.normalize()); m.scale.set(m.userData.r, l, m.userData.r); };
+      const A = .085, B = .085;
+      g.userData.pose = (s = {}) => { const run = !!s.running, ph = (s.run || 0) * Math.PI * 2, bob = run ? Math.abs(Math.sin(ph)) * .025 : 0, pk = s.peck || 0;
+        body.position.y = .235 + bob; body.rotation.z = run ? -.25 : -pk * .5; nk.rotation.z = run ? -.45 : -pk * 1.1; hd.rotation.z = run ? .45 : pk * .3 + (s.angry ? -.1 : 0); hd.rotation.y = (s.look || 0) * .5;
+        const op = Math.max(s.talk ? (.5 + .5 * Math.sin((s.t || 0) * 22)) : 0, s.angry ? .6 : 0); lb.rotation.z = -op * .45;
+        brows.forEach((b, i) => { b.rotation.z = s.angry ? -.6 : 0; b.position.y = s.angry ? .018 : .022; });
+        legs.forEach(L => { const o = L.k > 0 ? 0 : Math.PI, a = run ? Math.sin(ph + o) : 0, lift = run ? Math.max(0, Math.cos(ph + o)) * .07 : 0;
+          const H = V(-.01, body.position.y - .07, L.k * .05), Fp = V(.01 + a * .085, .012 + lift, L.k * .055);
+          const d = Math.min(Fp.distanceTo(H), A + B - .001), dir = Fp.clone().sub(H).normalize(), ca = (A * A + d * d - B * B) / (2 * A * d), sa = Math.sqrt(Math.max(0, 1 - ca * ca));
+          const side = new THREE.Vector3().crossVectors(dir, V(0, 0, 1)).normalize(); const K = H.clone().add(dir.clone().multiplyScalar(A * ca)).add(side.multiplyScalar(-A * sa)); if (K.x > H.x) K.x = 2 * H.x - K.x;
+          place(L.tib, H, K); place(L.tar, K, Fp); L.th.position.copy(H).add(V(.01, .02, 0)); L.foot.position.copy(Fp).setY(Fp.y - .008); L.foot.rotation.z = lift > .02 ? -.7 : 0; }); };
+      g.userData.pose({}); if (o.scale) g.scale.setScalar(o.scale); return g;
+    }
+    /* ---- frozen whole broiler, plucked, breast up, legs trussed up, on a foam tray in shrink-wrap with a yellow 'USA · FROZEN' label.
+       Real: dressed broiler ≈ 0.25 × 0.18 × 0.12 m on a 0.30 × 0.22 m tray. */
+    function frozenChicken(o = {}) {
+      const g = new THREE.Group(), SK = std('#efc29a', .55), SKD = std('#d9a173', .6), BONE = std('#f6ead6', .5), tray = std('#eef0ec', .8);
+      add(g, new THREE.BoxGeometry(.3, .025, .22), tray, 0, .0125, 0); merged(g, [-1, 1].map(k => at(new THREE.BoxGeometry(.3, .025, .012), 0, .03, k * .104)).concat([-1, 1].map(k => at(new THREE.BoxGeometry(.012, .025, .22), k * .144, .03, 0))), tray);
+      add(g, new THREE.SphereGeometry(1, 18, 12).scale(.12, .065, .085), SK, 0, .085, 0);
+      add(g, new THREE.BoxGeometry(.2, .006, .01), SKD, .0, .148, 0);
+      [-1, 1].forEach(k => { add(g, new THREE.CapsuleGeometry(.032, .07, 4, 10).rotateZ(.9), SK, -.07, .11, k * .045); add(g, new THREE.SphereGeometry(.014, 10, 8), BONE, -.1, .16, k * .045); add(g, new THREE.SphereGeometry(.014, 10, 8), BONE, -.11, .155, k * .055);
+        add(g, new THREE.SphereGeometry(1, 10, 8).scale(.05, .02, .025), SKD, .04, .06, k * .085); });
+      const wrap = new THREE.MeshStandardMaterial({ color: '#d8ecf8', roughness: .08, metalness: .1, transparent: true, opacity: .28, depthWrite: false });
+      add(g, new THREE.SphereGeometry(1, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2).scale(.16, .14, .12), wrap, 0, .03, 0);
+      const c = document.createElement('canvas'); c.width = 256; c.height = 128; const x = c.getContext('2d'); x.fillStyle = '#ffd21f'; x.fillRect(0, 0, 256, 128); x.lineWidth = 10; x.strokeStyle = '#1b1519'; x.strokeRect(5, 5, 246, 118);
+      x.fillStyle = '#1b1519'; x.textAlign = 'center'; x.font = '900 70px Arial'; x.fillText('USA', 128, 78); x.font = '800 26px Arial'; x.fillText('FROZEN', 128, 112); const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace;
+      const lab = mesh(new THREE.PlaneGeometry(.1, .05), new THREE.MeshStandardMaterial({ map: tx, roughness: .6 })); lab.rotation.x = -Math.PI / 2 + .35; lab.position.set(.03, .16, 0); g.add(lab);
+      if (o.scale) g.scale.setScalar(o.scale); return g;
+    }
+
+    /* ---- Wojtek: Syrian brown bear (Ursus arctos syriacus), 3D, 1:1 in metres.
+       Real (Wojtek grown): ≈ 1.8 m standing upright, ≈ 220 kg; on all fours: shoulder ≈ 0.95–1.0 m, body ≈ 1.5 m; pale sandy-tan coat,
+       shoulder hump, long straight muzzle, small round ears, long pale claws. o.cub = 4-month cub (scaled 0.36, bigger head ratio).
+       API: userData.pose({pose:'stand'|'walk'|'sit', run, carry:'crate'|'shell'|'bottle'|null, wave, cap, expr:'happy'|'proud'|'shock'|'sleepy'|..., look, t})
+       Rig: spine group (x = forward along the back) pitched up for 'stand'/'sit'; 4 limbs solved with 2-bone IK every pose(). x = forward. */
+    function bear(o = {}) {
+      const cubK = o.cub ? .36 : 1, g = new THREE.Group(), body = new THREE.Group(); g.add(body); body.scale.setScalar(cubK);
+      const FUR = std('#b88b5c', .9), FURD = std('#a07a50', .9), FURL = std('#d2ae80', .9), MUZ = std('#d9be97', .85), PAW = std('#5a3d27', .85), CLAW = std('#efe4cc', .5), NOSE = std('#1b1519', .4);
+      const spine = new THREE.Group(); body.add(spine);
+      add(spine, new THREE.SphereGeometry(1, 24, 16).scale(.68, .37, .34), FUR, .52, .02, 0);
+      add(spine, new THREE.SphereGeometry(1, 16, 12).scale(.3, .26, .3), FUR, .86, .1, 0);              // shoulder hump
+      add(spine, new THREE.SphereGeometry(1, 16, 12).scale(.3, .3, .3), FUR, .14, .0, 0);            // rump
+      add(spine, new THREE.SphereGeometry(1, 16, 12).scale(.42, .26, .26), FURL, .62, -.13, 0);          // pale belly/chest
+      // short coat strands over the torso
+      const rnd = (() => { let s = 11; return () => (s = (s * 16807) % 2147483647) / 2147483647; })(), q = new THREE.Quaternion(), mtx = new THREE.Matrix4(), one = V(1, 1, 1), FS = [[], [], []];
+      for (let i = 0; i < 700; i++) { const th = Math.acos(1 - 2 * rnd()), ph = rnd() * Math.PI * 2, n = V(Math.cos(th), Math.sin(th) * Math.cos(ph), Math.sin(th) * Math.sin(ph));
+        const p = V(.55 + n.x * .62, n.y * .36, n.z * .33), nn = V(n.x / .62, n.y / .36, n.z / .33).normalize(), want = V(-1, -.35, 0), tg = want.clone().sub(nn.clone().multiplyScalar(want.dot(nn))).normalize().add(nn.clone().multiplyScalar(.07)).normalize();
+        const len = .05 + rnd() * .05, c = new THREE.ConeGeometry(.035 + rnd() * .015, len, 4); c.translate(0, len / 2, 0); c.scale(1, 1, .4); q.setFromUnitVectors(V(0, 1, 0), tg); c.applyMatrix4(mtx.compose(p, q, one)); FS[rnd() < .6 ? 0 : rnd() < .5 ? 1 : 2].push(c); }
+      [merged(spine, FS[0], FUR), merged(spine, FS[1], FURD), merged(spine, FS[2], FURL)].forEach(m => m.layers.set(L_FX)); // coat texture without ink scribble
+      // head (child of spine, counter-rotated to stay level)
+      const hd = new THREE.Group(); hd.position.set(1.15, .2, 0); spine.add(hd); const hs = o.cub ? 1.35 : 1; hd.scale.setScalar(hs);
+      add(hd, new THREE.SphereGeometry(1, 16, 12).scale(.2, .17, .18), FUR, 0, 0, 0);
+      add(hd, new THREE.SphereGeometry(1, 14, 10).scale(.18, .09, .1), MUZ, .2, -.05, 0);
+      add(hd, new THREE.SphereGeometry(1, 12, 8).scale(.04, .032, .045), NOSE, .37, -.03, 0);
+      [-1, 1].forEach(k => { add(hd, new THREE.SphereGeometry(1, 10, 8, 0, Math.PI * 2, 0, Math.PI / 2).scale(.07, .07, .03), FUR, -.06, .15, k * .12).rotation.set(k * .3, 0, -.2); add(hd, new THREE.SphereGeometry(1, 8, 6).scale(.04, .04, .01), PAW, -.055, .16, k * .125).rotation.set(k * .3, 0, -.2); });
+      const eyeL = [], lids = [], brows = []; [-1, 1].forEach(k => { eyeL.push(add(hd, new THREE.SphereGeometry(.022, 10, 8), NOSE, .13, .05, k * .1)); add(hd, new THREE.SphereGeometry(.007, 6, 4), std('#ffffff', .3), .145, .058, k * .105);
+        lids.push(add(hd, new THREE.SphereGeometry(.025, 10, 8, 0, Math.PI * 2, 0, Math.PI / 2), FUR, .132, .05, k * .1)); brows.push(add(hd, new THREE.BoxGeometry(.07, .018, .03), FURL, .12, .09, k * .1)); });
+      const jaw = new THREE.Group(); jaw.position.set(.12, -.1, 0); hd.add(jaw); add(jaw, new THREE.SphereGeometry(1, 12, 8).scale(.15, .04, .08), MUZ, .1, -.01, 0); add(jaw, new THREE.SphereGeometry(1, 10, 6).scale(.1, .02, .06), std('#7a2a2a', .6), .12, .025, 0);
+      const cap = new THREE.Group(); cap.position.set(-.01, .13, 0); hd.add(cap); add(cap, new THREE.SphereGeometry(1, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2).scale(.2, .1, .19), std('#6d7448', .75)); add(cap, new THREE.SphereGeometry(.022, 8, 6), std('#d8b440', .4), .14, .06, 0);
+      // limbs: cylinder + joint spheres, paws with claws; IK
+      const seg = (r, m) => { const x = mesh(cyl(1, 1, 'y', 22).translate(0, .5, 0), m); x.userData.r = r; body.add(x); return x; }, joint = (r, m) => { const x = mesh(new THREE.SphereGeometry(r, 20, 14), m); body.add(x); return x; };
+      const pawG = () => { const p = new THREE.Group(); add(p, new THREE.SphereGeometry(1, 12, 8).scale(.11, .055, .09), PAW, .02, .03, 0); merged(p, [-1.5, -.5, .5, 1.5].map(i => at(new THREE.ConeGeometry(.012, .06, 5).rotateZ(-Math.PI / 2 - .4), .13, .01, i * .035)), CLAW, false); body.add(p); return p; };
+      const LIMBS = { lf: { a: [.98, -.12, .2], L: [.4, .38], r: [.11, .085], bend: 1, front: 1 }, rf: { a: [.98, -.12, -.2], L: [.4, .38], r: [.11, .085], bend: 1, front: 1 }, lh: { a: [.1, -.12, .2], L: [.42, .4], r: [.13, .09], bend: -1 }, rh: { a: [.1, -.12, -.2], L: [.42, .4], r: [.13, .09], bend: -1 } };
+      Object.values(LIMBS).forEach(l => { l.u = seg(l.r[0], FUR); l.d = seg(l.r[1], FUR); l.j0 = joint(l.r[0], FUR); l.j1 = joint(l.r[1] * 1.05, FUR); l.p = pawG(); });
+      const place = (m, a, b) => { const d = b.clone().sub(a), len = d.length(); m.position.copy(a); m.quaternion.setFromUnitVectors(V(0, 1, 0), d.normalize()); m.scale.set(m.userData.r, len, m.userData.r); };
+      const ik = (l, A0, T, bendSign) => { const [a, b] = l.L, d = Math.min(T.distanceTo(A0), a + b - .001), dir = T.clone().sub(A0).normalize(), ca = (a * a + d * d - b * b) / (2 * a * d), sa = Math.sqrt(Math.max(0, 1 - ca * ca));
+        const side = new THREE.Vector3().crossVectors(dir, V(0, 0, 1)).normalize().multiplyScalar(bendSign); const K = A0.clone().add(dir.clone().multiplyScalar(a * ca)).add(side.multiplyScalar(a * sa)); return K; };
+      const crate = new THREE.Group(), shell = new THREE.Group(), bottle = new THREE.Group(); body.add(crate, shell, bottle);
+      if (o.ammoCrate) crate.add(o.ammoCrate); if (o.shell) shell.add(o.shell);
+      add(bottle, cyl(.03, .14, 'y', 10), std('#eef4f6', .15, 0, { transparent: true, opacity: .8 }), 0, .07, 0); add(bottle, cyl(.022, .05, 'y', 10), std('#e8d8a0', .6), 0, .15, 0);
+      const tmp = new THREE.Vector3();
+      g.userData.pose = (s = {}) => { const P = s.pose || 'stand', ph = (s.run || 0) * Math.PI * 2, E = s.expr || 'happy';
+        // spine placement
+        if (P === 'walk') { spine.position.set(-.55, .82 + Math.abs(Math.sin(ph)) * .03, 0); spine.rotation.set(0, 0, .04); }
+        else if (P === 'sit') { spine.position.set(-.2, .3, 0); spine.rotation.set(0, 0, 1.05); }
+        else { spine.position.set(.05, .74, 0); spine.rotation.set(0, 0, Math.PI / 2 - .12); }
+        hd.rotation.set((s.look || 0) * .25, (s.look || 0) * .35, -spine.rotation.z + (P === 'stand' && E === 'proud' ? .12 : 0) + (P === 'walk' ? -.1 : 0));
+        spine.updateMatrix(); body.updateMatrixWorld(true);
+        const anchor = k => { const a = LIMBS[k].a; return V(a[0], a[1], a[2]).applyMatrix4(spine.matrix); };
+        const targets = {};
+        if (P === 'walk') { ['lf', 'rh', 'rf', 'lh'].forEach((k, i) => { const o2 = (i % 2) * Math.PI, sw = Math.sin(ph + o2) * .3, lift = Math.max(0, Math.cos(ph + o2)) * .12, A0 = anchor(k); targets[k] = V(A0.x + sw + (LIMBS[k].front ? .02 : 0), .05 + lift, A0.z * 1.05); }); }
+        else if (P === 'sit') { ['lh', 'rh'].forEach(k => { const A0 = anchor(k); targets[k] = V(A0.x + .55, .08, A0.z * 1.3); }); }
+        else { ['lh', 'rh'].forEach((k, i) => { const A0 = anchor(k), st = s.step ? Math.sin(ph + i * Math.PI) * .16 : 0, lf = s.step ? Math.max(0, Math.cos(ph + i * Math.PI)) * .08 : 0; targets[k] = V(A0.x + .05 + st, .05 + lf, A0.z * 1.1); }); }
+        // arms
+        const ch = anchor('lf').add(anchor('rf')).multiplyScalar(.5);
+        crate.visible = s.carry === 'crate' && !!o.ammoCrate; shell.visible = s.carry === 'shell' && !!o.shell; bottle.visible = s.carry === 'bottle';
+        if (P === 'walk') {} else if (s.carry === 'crate') { const c = ch.clone().add(V(.38, -.38, 0)); crate.position.copy(c).add(V(0, -.16, 0)); crate.rotation.set(0, Math.PI / 2, 0); targets.lf = c.clone().add(V(-.02, .02, .36)); targets.rf = c.clone().add(V(-.02, .02, -.36)); }
+        else if (s.carry === 'shell') { const c = ch.clone().add(V(.3, -.32, 0)); shell.position.copy(c).add(V(0, -.2, 0)); shell.rotation.set(0, 0, -.25); targets.lf = c.clone().add(V(.04, .14, .12)); targets.rf = c.clone().add(V(.06, -.1, -.1)); }
+        else if (s.carry === 'bottle') { const c = ch.clone().add(V(.32, .02, 0)); bottle.position.copy(c).add(V(0, -.08, 0)); bottle.rotation.set(0, 0, .9); targets.lf = c.clone().add(V(0, -.02, .07)); targets.rf = c.clone().add(V(0, -.02, -.07)); }
+        else if (P === 'sit') { ['lf', 'rf'].forEach(k => { const A0 = anchor(k); targets[k] = V(A0.x + .3, .06, A0.z * 1.2); }); }
+        else { ['lf', 'rf'].forEach(k => { const A0 = anchor(k); targets[k] = V(A0.x + .14, A0.y - .7, A0.z * 1.5); }); }
+        if (s.wave && P !== 'walk') { const A0 = anchor('rf'); targets.rf = V(A0.x + .15, A0.y + .55 + Math.sin((s.t || 0) * 9) * .06, A0.z - .25); }
+        Object.entries(LIMBS).forEach(([k, l]) => { const A0 = anchor(k), T = targets[k] || A0.clone().add(V(0, -.6, 0)); const bs = l.front ? (P === 'walk' ? 1 : -1) : (P === 'walk' ? -1 : 1);
+          const K = ik(l, A0, T, l.front ? -bs : bs); place(l.u, A0, K); place(l.d, K, T); l.j0.position.copy(A0); l.j1.position.copy(K); l.p.position.copy(T); l.p.rotation.set(0, 0, (P === 'walk' || !l.front) ? 0 : 1.2); });
+        // face
+        const shut = s.blink || E === 'sleepy'; lids.forEach(l => { l.rotation.z = shut ? Math.PI : 0; l.visible = shut; }); eyeL.forEach(e => e.scale.setScalar(E === 'shock' ? 1.3 : 1));
+        brows.forEach((b, i) => { b.rotation.x = 0; b.rotation.z = E === 'angry' || E === 'stern' ? -.4 : E === 'shock' ? .35 : 0; b.position.y = E === 'shock' ? .11 : .09; });
+        jaw.rotation.z = -(E === 'shock' ? .5 : E === 'happy' ? .22 : (s.talk ? (.5 + .5 * Math.sin((s.t || 0) * 20)) * .35 : 0)); cap.visible = !!s.cap; };
+      g.userData.pose({}); return g;
+    }
+
     /* ---------------- landing craft (tank landing type) ---------------- */
     function landingCraft(o = {}) {
       const g = new THREE.Group(), grey = o.grey || '#8d949a', hull = new THREE.MeshStandardMaterial({ map: oliveTex, vertexColors: true, color: grey, roughness: .7, metalness: .05 }), deck = painted('#6e7377'), dk = std('#2b2e31', .6);
@@ -1451,12 +1622,12 @@
       const slots = []; [[.17, 0], [-.09, .15], [-.09, -.15]].forEach(([y, z]) => { add(nose, cyl(.085, .04, 'x', 16), glassM, .86, y, z); add(nose, new THREE.TorusGeometry(.088, .016, 4, 16).rotateY(Math.PI / 2), dk, .875, y, z); slots.push(V(.45, y * 1.2, z * 1.3)); });
       const bays = new THREE.Group(); nose.add(bays); bays.visible = false;
       slots.forEach(v => { add(bays, new THREE.BoxGeometry(.34, .015, .22), std('#c9b892', .8), v.x, v.y - .1, v.z); add(bays, new THREE.BoxGeometry(.015, .2, .22), std('#b8a882', .8), v.x - .17, v.y, v.z); const sc = mesh(new THREE.PlaneGeometry(.12, .1), new THREE.MeshBasicMaterial({ color: '#7dffaa' }), false); sc.position.set(v.x + .175, v.y, v.z); sc.rotation.y = Math.PI / 2; sc.layers.set(L_FX); bays.add(sc); });
-      const top = { set visible(v) { shellM.opacity = v ? 1 : .22; shellM.depthWrite = !!v; } };
+      const top = { set visible(v) { shellM.opacity = v ? 1 : .08; shellM.depthWrite = !!v; } };
       g.userData.open = a => { top.visible = a < .5; bays.visible = a >= .5; }; g.userData.slots = slots.map(v => v.clone().add(V(1.1, 0, 0))); g.userData.nose = nose; return g;
     }
     /* ---------------- operant chamber ("Skinner box") on a lab bench ---------------- */
     function skinnerBox() {
-      const g = new THREE.Group(), wood = new THREE.MeshStandardMaterial({ map: rep(TX.wood, 1, 1), color: '#8a6a46', roughness: .8 }), alu = std('#b8bcc0', .4, .12), glassM = std('#bfe0f0', .1, .05, { transparent: true, opacity: .3, depthWrite: false });
+      const g = new THREE.Group(), wood = new THREE.MeshStandardMaterial({ map: rep(TX.wood, 1, 1), color: '#8a6a46', roughness: .8 }), alu = std('#b8bcc0', .4, .12), glassM = std('#bfe0f0', .1, .05, { transparent: true, opacity: .12, depthWrite: false });
       add(g, new THREE.BoxGeometry(.7, .03, .5), wood, 0, .015, 0); [-1, 1].forEach(k => add(g, new THREE.BoxGeometry(.02, .45, .5), alu, k * .34, .25, 0)); add(g, new THREE.BoxGeometry(.7, .45, .02), alu, 0, .25, -.24); add(g, new THREE.BoxGeometry(.7, .02, .5), alu, 0, .47, 0);
       add(g, new THREE.BoxGeometry(.7, .45, .01), glassM, 0, .25, .245); const scr = mesh(new THREE.PlaneGeometry(.22, .16), new THREE.MeshBasicMaterial({ color: '#7dffaa' }), false); scr.position.set(0, .3, -.228); scr.layers.set(L_FX); g.add(scr);
       add(g, new THREE.BoxGeometry(.1, .08, .06), alu, .2, .08, -.2); add(g, cyl(.04, .14, 'y', 10, .02), alu, .2, .6, -.2); add(g, cyl(.005, .2, 'y', 4), steel, .2, .4, -.2);
@@ -1696,6 +1867,6 @@
       merged(g, [...Array(5)].map((_, i) => at(new THREE.BoxGeometry(1.2, .9, .05), -6 + i * 3, 3.1, 4.22)), glass, false); merged(g, [...Array(4)].map((_, i) => at(new THREE.BoxGeometry(1.2, .9, .9), -6 + i * 4, 5.6, -2)), std('#7a7e84', .5, .1));
       merged(g, [...Array(9)].map((_, i) => at(cyl(.08, 9.2, 'z', 6), -8 + i * 2, 1.3, 0)), std('#9a9ea2', .4, .12), false); return g; }
 
-    return { stealthJetV1, pelicanBomb, skinnerBox, shell25, ammoCrate, abbeyRuins, cargoShip, portCrane, container, pickup60s, pickup60sV1, pickupUS, kombi, compactVan, sr71, jetTanker, iceBlock, iceCarrier, iceCarrierV1, protoHut, gameBoard, silkMap, printPress, parcel, pentagonBld, watchtower, barbedFence, u2, airliner, suburbHouse, streetLamp, hangar, bat, batV1, batCanister, fuelTank, barracks, dentalChair, classicBuilding, loftGeo, plate, stealthJet, samMissile, samLauncher, radarVan, mainframe, shelter, parachute, cipherSculpture, archiveShelf, gavel, flag, galleon, nutmeg, balance, dutchHouse, windmill, skyscraper, oldCannon, truck30s, lewisGun, homestead, windpump, wheatClump, drillShip, trawler, submarine, claw, stiltHouse, tent, helicopter, patrolBoat, patrolBoatV1, loudspeaker, reelRecorder, palm, jungleTree, fern, wheel, plane, dozer, compressor, fieldGun, gun25pdr, emu, landingCraft, winch, beachHut, umbrella, deckChair, rodGeo, stripeTex };
+    return { stealthJetV1, pelicanBomb, skinnerBox, shell25, ammoCrate, abbeyRuins, cargoShip, portCrane, container, pickup60s, pickup60sV1, pickupUS, kombi, compactVan, sr71, jetTanker, iceBlock, iceCarrier, iceCarrierV1, protoHut, gameBoard, silkMap, printPress, parcel, pentagonBld, watchtower, barbedFence, u2, airliner, suburbHouse, streetLamp, hangar, bat, batV1, batCanister, fuelTank, barracks, dentalChair, classicBuilding, loftGeo, plate, stealthJet, samMissile, samLauncher, radarVan, mainframe, shelter, parachute, cipherSculpture, archiveShelf, gavel, flag, galleon, nutmeg, balance, dutchHouse, windmill, skyscraper, oldCannon, truck30s, lewisGun, homestead, windpump, wheatClump, drillShip, trawler, submarine, claw, stiltHouse, tent, helicopter, patrolBoat, patrolBoatV1, loudspeaker, reelRecorder, palm, jungleTree, fern, wheel, plane, dozer, compressor, fieldGun, gun25pdr, emu, pigeon, chicken, frozenChicken, bear, landingCraft, winch, beachHut, umbrella, deckChair, rodGeo, stripeTex };
   };
 })(typeof window !== 'undefined' ? window : globalThis);

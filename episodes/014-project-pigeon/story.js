@@ -37,9 +37,10 @@ const pel=PK.pelicanBomb();pel.position.set(WS.x,1.3,WS.z);pel.rotation.y=-.5;sc
 {const cr=new THREE.Group();const cm=new THREE.MeshStandardMaterial({color:'#5a5e62',roughness:.6,metalness:.1});[-1,1].forEach(k=>{cr.add(mesh(new THREE.BoxGeometry(.3,.8,1.4).translate(k*1.2,.4,0),cm));cr.add(mesh(new THREE.CylinderGeometry(.55,.55,.3,16,1,true,0,Math.PI).rotateZ(Math.PI/2).rotateX(Math.PI).translate(k*1.2,1.0,0),cm))});cr.position.set(WS.x,0,WS.z);cr.rotation.y=-.5;scene.add(cr)}
 const wsL=new THREE.SpotLight('#fff2d6',140,26,.6,.5,1.2);wsL.position.set(WS.x+2,8,WS.z+6);wsL.target.position.set(WS.x,1,WS.z);scene.add(wsL,wsL.target);
 const pigeonDraw=(g,s)=>YTChars.drawPigeon(g,s);
-const bayPig=[0,1,2].map(()=>{const c=cardMesh(560,840,.34,pigeonDraw);c.material.side=THREE.DoubleSide;scene.add(c);return c});
-const labPig=cardMesh(560,840,.75,pigeonDraw);scene.add(labPig);
-const flyPig=[...Array(6)].map(()=>{const c=cardMesh(560,840,.9,pigeonDraw);c.material.side=THREE.DoubleSide;scene.add(c);return c});
+// 3D rock pigeons (PK.pigeon, 1:1; lab and flight birds scaled up to read on screen)
+const bayPig=[0,1,2].map(()=>{const c=PK.pigeon({scale:1.05});scene.add(c);return c});
+const labPig=PK.pigeon({scale:2.3});scene.add(labPig);
+const flyPig=[...Array(6)].map(()=>{const c=PK.pigeon({scale:2.6});scene.add(c);return c});
 // ---- museum (x=-80,z=40) ----
 const MU=V(-80,0,40);{const fl=mesh(new THREE.PlaneGeometry(16,16).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({color:'#3a3436',roughness:.4}),false,true);fl.position.copy(MU).setY(.02);scene.add(fl);
   const wl=mesh(new THREE.BoxGeometry(16,5,.3),new THREE.MeshStandardMaterial({color:'#2b3a4a',roughness:.9}));wl.position.set(MU.x,2.5,MU.z-3);scene.add(wl);
@@ -129,14 +130,14 @@ function ambience(t){return{engine:0,strain:0}}
       else{const q=e-1.6;if(q<2.5){for(let j=0;j<8;j++){const a=j*.8;puff(land.clone().add(V(Math.cos(a)*q*1.6,.5+q*1.2+j*.15,Math.sin(a)*q*1.6)),1+q*1.4,Math.max(0,.65-q*.25),j%3?'#9a8a6a':'#5a5450')}
         if(q<.3){flash.visible=true;flash.position.copy(land).setY(1);flash.scale.setScalar(3+q*12);flash.material.opacity=1-q*3}}}})}
   // lab: pigeon in box pecks; reward grain; screen target drifts
-  labPig.visible=['skinner','train','reward'].includes(sid);if(labPig.visible){labPig.position.set(LB.x+.15,1.0,LB.z-1.55);billboardY(labPig);const pk=Math.max(0,Math.sin(t*9))>.6?1:0;redraw(labPig,{peck:sid==='skinner'?0:pk*.6,expr:sid==='reward'?'smug':'focus',blink:blinkAt(t)})}
+  labPig.visible=['skinner','train','reward'].includes(sid);if(labPig.visible){labPig.position.set(LB.x+.15,1.0,LB.z-1.55);labPig.rotation.y=Math.PI/2+.5;const pk=Math.max(0,Math.sin(t*9))>.6?1:0;labPig.userData.pose({peck:sid==='skinner'?0:pk*.7,focus:sid!=='reward',look:sid==='reward'?.6:0})}
   shipScreen.position.set(LB.x,1.32,LB.z-2.05);shipScreen.rotation.y=0;redraw(shipScreen,{ox:Math.round(Math.sin(t*1.3)*30)});
   // pigeons in the nose bays
   const bayOn=['h2','three','test','orcon'].includes(sid);pel.userData.open(bayOn?1:0);pel.updateMatrixWorld(true);
-  bayPig.forEach((c,i)=>{c.visible=bayOn;if(!bayOn)return;const sl=pel.userData.slots[i].clone().applyMatrix4(pel.matrixWorld);c.position.copy(sl).add(V(0,-.1,0));billboardY(c);const pk=Math.max(0,Math.sin(t*10+i*2))>.5?.7:0;redraw(c,{peck:pk,expr:'focus',cap:sid==='h2'&&i===0?'pilot':null,blink:blinkAt(t+i)})});
+  bayPig.forEach((c,i)=>{c.visible=bayOn;if(!bayOn)return;const sl=pel.userData.slots[i].clone().applyMatrix4(pel.matrixWorld);c.position.copy(sl).add(V(0,-.1,0));c.rotation.y=pel.rotation.y;const pk=Math.max(0,Math.sin(t*10+i*2))>.5?.7:0;c.userData.pose({peck:pk,focus:true,cap:sid==='h2'&&i===0?'pilot':null})});
   if(sid==='test'){pel.position.y=1.3+Math.sin(t*31)*.015;ringFx(t,pel.position.clone().add(V(0,1,0)),V(0,1,0),3,1.4,'#ffe2a0',2)}else pel.position.y=1.3;
   // pigeons flying away
-  flyPig.forEach((c,i)=>{c.visible=sid==='free';if(!c.visible)return;const k=t-shS.t0;const r=rng(i+7);const a=r()*6.28;c.position.set(WS.x+Math.cos(a)*(1+k*3),1.5+k*(1.5+r()*1.5),WS.z+Math.sin(a)*k*2-2);billboardY(c);redraw(c,{flap:Math.sin(t*18+i)>0?.8:0,expr:'smug',blink:blinkAt(t+i)})});
+  flyPig.forEach((c,i)=>{c.visible=sid==='free';if(!c.visible)return;const k=t-shS.t0;const r=rng(i+7);const a=r()*6.28;c.position.set(WS.x+Math.cos(a)*(1+k*3),1.5+k*(1.5+r()*1.5),WS.z+Math.sin(a)*k*2-2);c.rotation.set(0,Math.atan2(-Math.sin(a)*2,Math.cos(a)*3),.25);c.userData.pose({fly:true,flap:(t*4.5+i*.37)%1})});
   // characters
   [skin1,gen1,gen2,gen3,adm].forEach(c=>c.visible=false);
   const put=(c,x,z,st)=>{c.visible=true;c.position.set(x,0,z);billboardY(c);shadowAt(x,z);if(st)redraw(c,{...st,blink:st.blink??blinkAt(t+x)})};

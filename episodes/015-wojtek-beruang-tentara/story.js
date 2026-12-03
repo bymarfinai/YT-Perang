@@ -44,8 +44,10 @@ scatter(PK.jungleTree(8,{leaf:'#4e7a3a'}),[[ZO.x-11,0,ZO.z-6,0,.9],[ZO.x+11,0,ZO
 const zooSign=cardMesh(520,220,.7,(g)=>{g.fillStyle='#2e4a2a';g.fillRect(0,0,520,220);g.lineWidth=8;g.strokeStyle='#e8dcb0';g.strokeRect(10,10,500,200);g.fillStyle='#f4ecd0';g.textAlign='center';g.font='900 54px Georgia, serif';g.fillText('WOJTEK',260,95);g.font='italic 30px Georgia, serif';g.fillText('Edinburgh Zoo',260,155)});redraw(zooSign,{});scene.add(zooSign);
 // ---- characters + cards ----
 const bearDraw=(g,s)=>YTChars.drawBear(g,s);
-const bear=cardMesh(560,840,1.9,bearDraw);scene.add(bear);
-const cub=cardMesh(560,840,1.5,bearDraw);scene.add(cub);
+// Wojtek in 3D (PK.bear, 1:1 Syrian brown bear rig); the ID card, emblem and office card keep the 2D drawing
+const _sh=PK.shell25();_sh.scale.setScalar(1.5);const bear=PK.bear({ammoCrate:PK.ammoCrate(),shell:_sh});scene.add(bear);
+const cub=PK.bear({cub:1});scene.add(cub);
+const faceCam=(o,off=.55)=>Math.atan2(camera.position.x-o.position.x,camera.position.z-o.position.z)-Math.PI/2+off;
 const sol=['gi','gi','gi','officer','gi'].map((l,i)=>{const c=charCard(l,[1.85,1.8,1.9,1.95,1.82][i]);scene.add(c);return c});
 const boy=charCard('farmer',1.25);scene.add(boy);
 const vis=[charCard('tourist',1.8),charCard('lady',1.75)];vis.forEach(c=>scene.add(c));
@@ -144,14 +146,14 @@ function ambience(t){return{engine:0,strain:0}}
   heldCrate.visible=false;if(heldCrate.visible){const c=carryPos(t);heldCrate.position.copy(c).add(V(0,1.05+Math.abs(Math.sin(t*5))*.06,0));heldCrate.rotation.set(Math.sin(t*5)*.04,-.2,Math.sin(t*2.5)*.05)}
   // Wojtek
   bear.visible=false;cub.visible=false;
-  const B=(pos,st,sc=1)=>{bear.visible=true;bear.position.copy(pos);bear.scale.setScalar(sc);billboardY(bear);shadowAt(pos.x,pos.z);redraw(bear,{blink:blinkAt(t+.5),...st})};
-  if(sid==='h2'||sid==='h1')B(carryPos(t).add(V(0,Math.abs(Math.sin(t*5))*.04,0)),{pose:'stand',carry:'crate',expr:'happy'});
-  if(sid==='carry'||sid==='kg')B(bearPos(t).add(V(0,Math.abs(Math.sin(t*5))*.04,0)),{pose:'stand',carry:sid==='kg'?'shell':'crate',expr:sid==='kg'?'proud':'happy',cap:1});
-  if(sid==='nodrop')B(V(CA.x+.6+ltS*.4,Math.abs(Math.sin(t*5))*.04,CA.z+1.2),{pose:'stand',carry:'crate',expr:'proud',cap:1});
+  const B=(pos,st,sc=1,yaw)=>{bear.visible=true;bear.position.copy(pos);bear.scale.setScalar(sc*.86);bear.rotation.y=yaw??faceCam(bear,.45);shadowAt(pos.x,pos.z,1.3);bear.userData.pose({blink:blinkAt(t+.5)>.5,t,...st})};
+  if(sid==='h2'||sid==='h1')B(carryPos(t),{pose:'stand',carry:'crate',expr:'happy',step:1,run:(t*.8)%1});
+  if(sid==='carry'||sid==='kg')B(bearPos(t),{pose:'stand',carry:sid==='kg'?'shell':'crate',expr:sid==='kg'?'proud':'happy',cap:1,step:1,run:(t*.8)%1});
+  if(sid==='nodrop')B(V(CA.x+.6+ltS*.4,0,CA.z+1.2),{pose:'stand',carry:'crate',expr:'proud',cap:1,step:1,run:(t*.7)%1});
   if(sid==='promo')B(V(CA.x+.2,0,CA.z),{pose:'stand',expr:'proud',cap:1,wave:t>A('kopral')?1:0});
   if(sid==='ban')B(V(DK.x-.6,DK.y,DK.z+.6),{pose:'stand',expr:'shock',look:1},.85);
   if(sid==='zoo')B(V(ZO.x-.4,_gY(ZO.x,ZO.z),ZO.z+1.4),{pose:t>A('hidup')?'sit':'walk',run:(t*.8)%1,expr:t>A('edinburgh')?'sleepy':'happy'});
-  const CUB=(pos,st)=>{cub.visible=true;cub.position.copy(pos);billboardY(cub);shadowAt(pos.x,pos.z);redraw(cub,{cub:1,blink:blinkAt(t),...st})};
+  const CUB=(pos,st)=>{cub.visible=true;cub.position.copy(pos);cub.rotation.y=faceCam(cub,.7);shadowAt(pos.x,pos.z,.5);cub.userData.pose({blink:blinkAt(t)>.5,t,...st})};
   if(sid==='buy')CUB(V(CP.x+.3,0,CP.z+.6),{pose:'sit',expr:t>A('bocah')?'happy':'shock',look:-1});
   if(sid==='name')CUB(V(CP.x+.2,0,CP.z),{pose:'sit',carry:'bottle',expr:'happy'});
   if(sid==='play')CUB(V(CP.x+.35+Math.sin(t*4)*.15,0,CP.z+.3),{pose:t>A('bergulat')?'walk':'sit',run:(t*2)%1,expr:t>A('bergulat')?'happy':'sleepy',blink:t<A('bergulat')?1:blinkAt(t)});

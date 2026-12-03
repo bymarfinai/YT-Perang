@@ -55,7 +55,8 @@ const SEATS=[0,1].map(()=>{const g=new THREE.Group();const sm=new THREE.MeshStan
 const portL=new THREE.PointLight('#fff1d6',60,30,1.2);portL.position.set(PT.x+2,QY+8,PT.z+8);scene.add(portL);
 // ---- characters + cards ----
 const chickDraw=(g,s)=>YTChars.drawChicken(g,s);
-const CHK=[...Array(10)].map(()=>{const c=cardMesh(560,840,.9,chickDraw);c.material.side=THREE.DoubleSide;scene.add(c);return c});
+// 3D chickens (PK.chicken / PK.frozenChicken, 1:1 geometry, scaled per shot to read on screen)
+const CHK=[...Array(4)].map((_,i)=>{const c=PK.chicken({breed:i%2?'red':'white'});scene.add(c);return c}),FRZ=[...Array(10)].map(()=>{const c=PK.frozenChicken();scene.add(c);return c});
 const farm=[charCard('farmer',1.8),charCard('farmer',1.85),charCard('digger',1.8)];farm.forEach(c=>scene.add(c));
 const lbj=charCard('suit',1.95);scene.add(lbj);const aide=charCard('suit',1.85);scene.add(aide);
 const workers=[charCard('engineer',1.8),charCard('tech',1.82),charCard('engineer',1.78)];workers.forEach(c=>scene.add(c));
@@ -139,12 +140,13 @@ function ambience(t){return{engine:0,strain:0}}
   SEATS.forEach((sg,i)=>{sg.visible=sid==='rip'&&t>A('dicopot');if(!sg.visible)return;const k=clamp((t-A('dicopot')-i*.4)/1.2);const a=V(PT.x+1-1.2,QY+.8,PT.z+1+i*.2),b=V(PT.x+5.6,QY+2.2,PT.z-3);const pp=a.clone().lerp(b,k);pp.y+=Math.sin(k*Math.PI)*1.2;if(t>A('dihancurkan')+i*.3)pp.y=lerp(QY+2.2,QY+1.2,clamp((t-A('dihancurkan')-i*.3)/.6));sg.position.copy(pp);sg.rotation.set(k*1.5,0,k*.6)});
   if(sid==='rip'&&t>A('dihancurkan')){for(let j=0;j<8;j++){const q=((t*2+j/8)%1);puff(V(PT.x+5.6+Math.sin(j*2.3)*q*1.2,QY+2+q*2,PT.z-3+Math.cos(j*2.3)*q),.25+q*.5,.6*(1-q),j%2?'#3a3c44':'#d8d0c0')}}
   // chickens
-  CHK.forEach(c=>c.visible=false);
-  const C=(i,pos,st,sc=1)=>{const c=CHK[i];c.visible=true;c.position.copy(pos);c.scale.setScalar(sc);billboardY(c);redraw(c,{blink:blinkAt(t+i),...st})};
+  CHK.forEach(c=>c.visible=false);FRZ.forEach(c=>c.visible=false);
+  const C=(i,pos,st,sc=1,yaw=0)=>{if(st.frozen){const c=FRZ[i];c.visible=true;c.position.copy(pos);c.scale.setScalar(sc*1.5);const air=pos.y-(sid==='h1'?QY:0)>.25?1:0;c.rotation.set(air*Math.sin(t*4+i)*.7,i*1.3+.4,air*Math.cos(t*3+i)*.5);return}
+    const c=CHK[i];c.visible=true;c.position.copy(pos);c.scale.setScalar(sc*1.2);c.rotation.set(0,yaw,0);c.userData.pose({running:!!st.running,run:st.run,angry:st.expr==='angry',talk:st.talk,t:st.t})};
   if(sid==='h1'){for(let i=0;i<6;i++){const k=clamp((t-i*.12)/1.1);C(i,V(PT.x-6+(i%3-1)*.7,QY+3.2-k*2.1+(i>2?.3:0),PT.z-1.4+(i>2?-.6:0)),{frozen:1},1.2)}}
   if(sid==='y60'){for(let i=0;i<10;i++){const r=rng(i+3);const k=clamp((t-shS.t0-i*.18)/1.2);C(i,V(EU.x-3+r()*6,lerp(6,0,k*k)+(k>=1?.95+Math.floor(i/4)*.3:0)*0,EU.z-1+r()*2.4),{frozen:1},1)}}
-  if(sid==='protest'){for(let i=0;i<4;i++)C(i,V(EU.x-1.6+i*1.1+Math.sin(t*3+i)*.3,0,EU.z+1.1+Math.cos(t*2+i)*.3),{running:1,run:(t*2+i*.3)%1,expr:'angry'},.9)}
-  if(sid==='name'){C(0,V(DT.x-.8,0,DT.z+5.4),{expr:'angry',talk:1,t},1.5);C(1,V(DT.x+.85,0,DT.z+5.6),{frozen:1},1.5)}
+  if(sid==='protest'){for(let i=0;i<4;i++)C(i,V(EU.x-1.6+i*1.1+Math.sin(t*3+i)*.3,0,EU.z+1.1+Math.cos(t*2+i)*.3),{running:1,run:(t*2.4+i*.3)%1,expr:'angry'},.9,Math.atan2(.6*Math.sin(t*2+i),.9*Math.cos(t*3+i)))}
+  if(sid==='name'){C(0,V(DT.x-.8,0,DT.z+5.4),{expr:'angry',talk:1,t},1.5,-Math.PI/2+.7);C(1,V(DT.x+.9,0,DT.z+6.2),{frozen:1},2.4)}
   vwPick.visible=vwBus.visible=sid!=='protest';
   // cars
   hookPick.visible=['h1','h2'].includes(sid);
