@@ -183,6 +183,8 @@ Tambahan prop (episode 004–013): `PK.cipherSculpture`, `archiveShelf`, `gavel`
 - **Engagement:** `meta.json` → `engage {badge, question, cta, dur, pin_comment, title}`. Engine menampilkan kartu pertanyaan + badge "OPA JENDERAL · #NNN" di 3,8 detik terakhir. Strategi lengkap: dokumen "Strategi Engagement YT-Perang".
 
 ## 14. Studi referensi @segmentzerostories (3 Des 2026)
+> **Arsip, tidak dipakai.** Uji gaya ini (karakter 3D, tanpa tinta, glow, caption putih, CTA kata kunci) ditolak user pada 3 Des 2026 dan seluruh kodenya (`engine/chars3d.js`, mode `style.mode='sz'`) sudah dihapus dari engine. Catatan di bawah hanya sebagai referensi riset.
+
 Dibedah frame demi frame dari 2 reel 2 Des 2026: "AI takeover" (63 dtk) dan "Simo Häyhä / White Death" (71 dtk). Pipeline mereka (codedshorts.com/segment-zero): Claude Code + three.js untuk render, Remotion untuk edit, ffmpeg, ElevenLabs, musik Epidemic Sound. Karakter mereka **3D** (12 siap pakai + 75 lainnya, proporsi tetap, 18 ekspresi, pustaka gerak). Aset: 76 material dan 42 langit. Kamera: satu kamera kontinu dengan focus pull di setiap shot, dan ada pengecekan otomatis cut/fokus sebelum render.
 
 **Yang terlihat di layar:**

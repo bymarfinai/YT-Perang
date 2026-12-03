@@ -66,8 +66,7 @@ export function buildEpisode(slug) {
   const props = fs.readFileSync(path.join(ROOT, 'engine', 'props.js'), 'utf8');
   let engage = 'null'; try { const m = JSON.parse(fs.readFileSync(path.join(dir, 'meta.json'), 'utf8')); if (m.engage) engage = JSON.stringify({ badge: m.engage.badge, question: m.engage.question, cta: m.engage.cta, dur: m.engage.dur }); } catch {}
   let style = 'null'; try { const m = JSON.parse(fs.readFileSync(path.join(dir, 'meta.json'), 'utf8')); if (m.style) style = JSON.stringify(m.style); } catch {}
-  const chars3d = fs.existsSync(path.join(ROOT, 'engine', 'chars3d.js')) ? fs.readFileSync(path.join(ROOT, 'engine', 'chars3d.js'), 'utf8') : '';
-  html = html.replace('__STYLE__', () => style).replace('__CHARS3D__', () => chars3d);
+  html = html.replace('__STYLE__', () => style);
   html = html.replace('__ENGAGE__', () => engage).replace('__WORDS__', () => words).replace('__VOICE__', () => voice).replace('__THREE__', () => three).replace('__CHARS__', () => chars).replace('__PROPS__', () => props);
   fs.mkdirSync(DIST_DIR, { recursive: true });
   const out = path.join(DIST_DIR, slug + '.html');
