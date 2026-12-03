@@ -288,6 +288,33 @@
       return g;
     }
 
+    /* ---- Ordnance QF 25-pounder Mk II on Carriage Mk I (the gun Wojtek's 22nd Artillery Supply Company fed).
+       Real: barrel 2.47 m (87.6 mm), total length ≈ 4.6 m in action, width ≈ 2.13 m, wheels ≈ 1.1 m dia, single box trail,
+       round firing platform (≈ 2.3 m) under the wheels, flat shield with sloped top wings, muzzle brake. x = muzzle. */
+    function gun25pdr(o = {}) {
+      const g = new THREE.Group(), m = painted(o.color || '#6e7448'), d = steelD;
+      // firing platform (round, slightly dished) and the gun sitting on it
+      add(g, cyl(1.15, .08, 'y', 28), d, 0, .04, 0); merged(g, [...Array(12)].map((_, i) => { const a = i / 12 * Math.PI * 2; return at(new THREE.BoxGeometry(.24, .05, .06).rotateY(-a), Math.cos(a) * 1.1, .1, Math.sin(a) * 1.1); }), d, false);
+      [-1, 1].forEach(k => { const w = wheel(.56, .24, { rim: m }); w.position.set(0, .64, k * .93); g.add(w); }); add(g, cyl(.07, 1.9, 'z'), m, 0, .64, 0);
+      // shield: centre plate with sight slot + angled wing plates
+      const sp = (pts) => { const sh = new THREE.Shape(pts.map(([z, y]) => new THREE.Vector2(z, y))); const geo = new THREE.ExtrudeGeometry(sh, { depth: .03, bevelEnabled: false }); geo.rotateY(Math.PI / 2); return geo; };
+      add(g, sp([[-.72, 0], [.72, 0], [.72, .78], [.16, .78], [.16, .62], [-.04, .62], [-.04, .78], [-.72, .78]]), m, .42, .72, 0);
+      [-1, 1].forEach(k => { const w = add(g, sp([[0, 0], [.4 * k, 0], [.4 * k, .62], [0, .78]]), m, .42, .72, .72 * k); w.rotation.y = -k * .5; });
+      add(g, new THREE.BoxGeometry(.03, .34, 1.5), m, .44, .52, 0, 0, 0, .25);
+      // cradle, recuperator under the barrel, barrel, muzzle brake, breech ring
+      add(g, new THREE.BoxGeometry(1.2, .24, .3), m, .1, 1.08, 0); add(g, cyl(.09, 1.6, 'x', 14), m, .6, .95, 0);
+      add(g, cyl(.075, 2.3, 'x', 18, .085), m, 1.45, 1.12, 0); add(g, cyl(.11, .3, 'x', 14), m, 2.68, 1.12, 0); merged(g, [-1, 1].map(k => at(new THREE.BoxGeometry(.2, .1, .04), 2.7, 1.12, k * .12)), d, false);
+      add(g, new THREE.BoxGeometry(.38, .32, .32), m, -.55, 1.1, 0); add(g, new THREE.BoxGeometry(.1, .06, .2), d, -.76, 1.18, 0);
+      [[-.15, .92, .3], [-.1, .8, -.3]].forEach(([x, y, z]) => { add(g, new THREE.TorusGeometry(.11, .014, 6, 16), d, x, y, z); }); add(g, new THREE.BoxGeometry(.2, .14, .1), d, .0, 1.34, .22);
+      // single box trail down to the spade, with handspike + trail eye
+      const tr = new THREE.Group(); tr.position.set(-.2, .62, 0); tr.rotation.z = .2; g.add(tr);
+      add(tr, new THREE.BoxGeometry(2.9, .26, .34), m, -1.45, 0, 0); add(tr, new THREE.BoxGeometry(.08, .5, .7), d, -2.85, -.2, 0); add(tr, new THREE.TorusGeometry(.1, .02, 6, 12), d, -3.0, .06, 0);
+      add(tr, new THREE.BoxGeometry(.05, .05, .9), d, -2.5, .2, 0);
+      // a few ready rounds in their cases
+      merged(g, [0, 1, 2].map(i => at(cyl(.045, .5, 'x', 10), -1.0 - i * .02, .15, .7 + i * .1)), std('#c9a46a', .4, .3), false);
+      return g;
+    }
+
     /* ---------------- landing craft (tank landing type) ---------------- */
     function landingCraft(o = {}) {
       const g = new THREE.Group(), grey = o.grey || '#8d949a', hull = new THREE.MeshStandardMaterial({ map: oliveTex, vertexColors: true, color: grey, roughness: .7, metalness: .05 }), deck = painted('#6e7377'), dk = std('#2b2e31', .6);
@@ -438,7 +465,7 @@
     }
 
     /* ---------------- river patrol boat (Swift-type, generic) — x = bow ---------------- */
-    function patrolBoat(o = {}) {
+    function patrolBoatV1(o = {}) {
       const g = new THREE.Group(), hullM = new THREE.MeshStandardMaterial({ map: oliveTex, vertexColors: true, color: o.hull || '#8a9196', roughness: .7, metalness: .05 }), dk = std('#2b2e31', .6), deck = painted('#6e7377');
       const sh = new THREE.Shape(); sh.moveTo(-7.2, .0); sh.lineTo(5.6, .0); sh.quadraticCurveTo(7.4, .6, 7.6, 1.7); sh.lineTo(-7.2, 1.6); sh.closePath();
       [-1, 1].forEach(k => { const w = new THREE.ExtrudeGeometry(sh, { depth: .12, bevelEnabled: true, bevelThickness: .03, bevelSize: .03, bevelSegments: 1 }); w.translate(0, 0, -.06); grime(w, .15, .6, '#262626');
@@ -456,6 +483,47 @@
       [-1, 1].forEach(k => { [-5, -2, 1, 4].forEach(x => add(g, cyl(.11, .5, 'x', 10), rubber, x, .95, k * 1.6)); });
       const ring = new THREE.Group(); ring.position.set(-2.2, 2.3, 1.2); g.add(ring); for (let i = 0; i < 4; i++) add(ring, new THREE.TorusGeometry(.22, .05, 6, 8, Math.PI / 2), std(i % 2 ? '#f4f1ea' : '#d9412e', .6), 0, 0, 0, 0, 0, i * Math.PI / 2);
       g.userData.mastTop = V(-.8, 4.9, 0); return g;
+    }
+
+    /* ---- PCF "Swift Boat" Mk I (US Navy, Vietnam), rebuilt from published dimensions.
+       Real: LOA 15.24 m (50 ft), beam 3.99 m (13 ft 1 in), all-aluminium hull with flared raked bow and hard chines,
+       pilothouse forward of midships with sloped windscreen and twin .50 gun tub on its roof, low cabin aft of it, mast with radar,
+       open after-deck with over-under .50 cal / 81 mm mortar on a pedestal. Haze grey. Model in metres, x = bow. API: userData.mastTop */
+    function patrolBoat(o = {}) {
+      const g = new THREE.Group(), hullM = new THREE.MeshStandardMaterial({ map: oliveTex, color: o.hull || '#8a9196', roughness: .62, metalness: .12, side: THREE.DoubleSide }), sup = painted(o.sup || '#9aa1a5', .6), dk = std('#2b2e31', .6), deck = painted('#6e7377');
+      // hull loft: [y,z] rings (deck centre → deck edge → chine → keel → mirror). deck sheer rises to the bow; bow flares above the chine.
+      const ST = [[-7.62, 1.42, 1.95, .32, 1.92, .02], [-5, 1.42, 1.99, .3, 1.94, -.02], [-1, 1.46, 2.0, .26, 1.86, -.08], [2, 1.52, 1.96, .26, 1.66, -.1], [4.2, 1.6, 1.78, .38, 1.24, -.02],
+        [5.8, 1.7, 1.42, .6, .78, .2], [6.9, 1.8, .86, .95, .34, .6], [7.62, 1.88, .06, 1.6, .02, 1.5]];
+      const ring = ([x, dy, dz, cy, cz, ky]) => ({ x, r: [[dy, 0], [dy, dz], [cy, cz], [ky, 0], [cy, -cz], [dy, -dz]] });
+      add(g, loftGeo(ST.map(ring)), hullM);
+      { const [x, dy, dz, cy, cz, ky] = ST[0]; const sh = new THREE.Shape([[0, dy], [dz, dy], [cz, cy], [0, ky], [-cz, cy], [-dz, dy]].map(([z, y]) => new THREE.Vector2(z, y))); const tr = new THREE.ShapeGeometry(sh); tr.rotateY(-Math.PI / 2); add(g, tr, hullM, x, 0, 0); }
+      // spray rail along the chine + boot-top
+      [-1, 1].forEach(k => merged(g, ST.slice(0, -1).map((s, i) => rodGeo(V(s[0], s[3] + .02, k * (s[4] + .03)), V(ST[i + 1][0], ST[i + 1][3] + .02, k * (ST[i + 1][4] + .03)), .045, 4)), dk, false));
+      // deck
+      const dsh = new THREE.Shape(); dsh.moveTo(-7.6, -1.93); ST.forEach(s => dsh.lineTo(s[0], -s[2] + .03)); for (let i = ST.length - 1; i >= 0; i--) dsh.lineTo(ST[i][0], ST[i][2] - .03);
+      const dg = new THREE.ShapeGeometry(dsh); dg.rotateX(Math.PI / 2); dg.scale(1, -1, 1); add(g, dg, deck, 0, 1.47, 0).rotation.x = 0;
+      // pilothouse (sloped windscreen) + low after cabin
+      add(g, prof([[-1.5, 1.45], [1.6, 1.45], [2.05, 2.25], [1.7, 3.15], [-1.5, 3.15]], 2.7, .05), sup);
+      add(g, prof([[-4.4, 1.45], [-1.5, 1.45], [-1.5, 2.45], [-4.2, 2.45]], 2.5, .04), sup);
+      merged(g, [-.9, -.3, .3, .9].map(z => at(new THREE.BoxGeometry(.05, .5, .5).rotateZ(.55), 1.9, 2.75, z)), glass, false);
+      merged(g, [-1, 1].flatMap(k => [-1.0, -.1, .8].map(x => at(new THREE.BoxGeometry(.7, .45, .04), x, 2.7, k * 1.37))), glass, false);
+      merged(g, [-1, 1].flatMap(k => [-3.8, -2.6].map(x => at(new THREE.BoxGeometry(.5, .32, .04), x, 2.1, k * 1.27))), glass, false);
+      // roof gun tub with twin .50s
+      add(g, cyl(.62, .55, 'y', 18, .62), sup, .5, 3.45, 0); add(g, cyl(.5, .56, 'y', 18), dk, .5, 3.47, 0);
+      merged(g, [-.12, .12].map(z => at(cyl(.035, 1.5, 'x', 6), 1.15, 3.85, z)), steelD, false); add(g, new THREE.BoxGeometry(.5, .25, .4), steelD, .5, 3.82, 0);
+      // mast + radar
+      add(g, cyl(.07, 2.6), dk, -1.25, 4.35, 0); add(g, new THREE.BoxGeometry(.06, .06, 1.2), dk, -1.25, 5.0, 0);
+      add(g, new THREE.SphereGeometry(.32, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, .6, 1), std('#e8e8e2', .5), -1.25, 5.62, 0); add(g, cyl(.32, .12), std('#e8e8e2', .5), -1.25, 5.58, 0);
+      // after-deck over-under .50 / 81 mm mortar on pedestal
+      add(g, cyl(.16, .9), steelD, -6.0, 1.9, 0); add(g, cyl(.07, 1.3, 'x', 8), steelD, -5.5, 2.45, 0).rotation.z = -.35; add(g, cyl(.035, 1.2, 'x', 6), steelD, -5.5, 2.25, 0).rotation.z = -.15;
+      // rails, fenders, life ring, bow cleat
+      const rl = []; [-1, 1].forEach(k => { rl.push(rodGeo(V(-7.4, 2.15, k * 1.88), V(-4.5, 2.15, k * 1.9), .025)); for (let x = -7.4; x <= -4.5; x += .97) rl.push(rodGeo(V(x, 1.47, k * 1.88), V(x, 2.15, k * 1.88), .02));
+        rl.push(rodGeo(V(2.2, 2.05, k * 1.7), V(6.6, 2.35, k * .8), .025)); [2.2, 3.7, 5.2].forEach((x, i) => rl.push(rodGeo(V(x, 1.5 + i * .1, k * (1.7 - i * .3)), V(x, 2.05 + i * .1, k * (1.7 - i * .3)), .02))); });
+      merged(g, rl, dk, false);
+      [-1, 1].forEach(k => [-5.5, -3, -.5, 2].forEach(x => add(g, cyl(.12, .55, 'x', 10), rubber, x, 1.05, k * 2.0)));
+      const lr = new THREE.Group(); lr.position.set(-3, 2.0, 1.27); g.add(lr); for (let i = 0; i < 4; i++) add(lr, new THREE.TorusGeometry(.22, .05, 6, 8, Math.PI / 2), std(i % 2 ? '#f4f1ea' : '#d9412e', .6), 0, 0, 0, 0, 0, i * Math.PI / 2);
+      add(g, new THREE.BoxGeometry(.3, .08, .12), dk, 6.6, 1.82, 0);
+      g.userData.mastTop = V(-1.25, 5.9, 0); return g;
     }
 
     /* ---------------- loudspeaker cluster (psyops) — horns face +x ---------------- */
@@ -1313,8 +1381,11 @@
       const g = new THREE.Group(), skin = painted('#8a9178', .6), dk = std('#2a2b2e', .6), glassM = std('#9ad0e8', .1, .05, { transparent: true, opacity: .55 });
       add(g, cyl(.5, 3.0, 'x', 20), skin, -.4, 0, 0); add(g, cyl(.5, .7, 'x', 20, .32), skin, -2.25, 0, 0);
       merged(g, [-1.6, -.6, .4].map(x => { const t = new THREE.TorusGeometry(.505, .015, 4, 24); t.rotateY(Math.PI / 2); return at(t, x, 0, 0); }), dk, false);
-      merged(g, [0, 1, 2, 3].map(i => at(plate([[0, 0], [-.6, 0], [-.75, .75], [-.4, .75]], .03, .02), -2.0, .3, 0).rotateX(i * Math.PI / 2 + Math.PI / 4)), skin);
-      [-1, 1].forEach(k => { const w = plate([[.5, 0], [.2, 1.8], [-.2, 1.8], [-.4, 0]].map(([x, z]) => [x, z * k]), .05, .03); w.rotateX(Math.PI / 2); add(g, w, skin, -.3, 0, 0); });
+      // Bat/Pelican airframe (span ≈ 0.83 × length): high-mounted straight-tapered wing, H-tail with endplate fins top and bottom
+      [-1, 1].forEach(k => { const w = plate([[.55, .3], [.3, 1.95], [-.2, 1.95], [-.45, .3]].map(([x, z]) => [x, z * k]), .07, .03); w.rotateX(Math.PI / 2); add(g, w, skin, -.25, .38, 0).rotation.x = k * -.04;
+        const st = plate([[0, .2], [-.12, .85], [-.5, .85], [-.55, .2]].map(([x, z]) => [x, z * k]), .045, .02); st.rotateX(Math.PI / 2); add(g, st, skin, -2.0, .05, 0);
+        add(g, plate([[0, -.42], [.12, -.3], [.12, .55], [-.06, .62], [-.5, .62], [-.5, -.42]], .04, .02), skin, -2.05, .05, k * .86); });
+      merged(g, [-1, 1].map(k => at(new THREE.BoxGeometry(1.2, .05, .06), -.3, .45, k * .3)), dk, false);
       const nose = new THREE.Group(); nose.position.x = 1.1; g.add(nose);
       const shellM = std('#8a9178', .6, 0, { transparent: true, opacity: 1, side: THREE.DoubleSide });
       const shellG = new THREE.LatheGeometry([...Array(9)].map((_, i) => new THREE.Vector2(.5 - .2 * Math.pow(i / 8, 1.6), i / 8 * .85)), 24); shellG.rotateZ(-Math.PI / 2); add(nose, shellG, shellM);
@@ -1386,7 +1457,7 @@
       add(g, new THREE.BoxGeometry(6, 2.6, 2.4), m, 0, 1.3, 0); merged(g, [-1, 1].flatMap(k => [at(new THREE.BoxGeometry(6.04, .12, .12), 0, k > 0 ? 2.55 : .05, 1.2), at(new THREE.BoxGeometry(6.04, .12, .12), 0, k > 0 ? 2.55 : .05, -1.2)]), std('#2a2b2e', .7), false);
       merged(g, [-.5, -.2, .2, .5].map(z => at(cyl(.025, 2.4, 'y', 4), 3.03, 1.3, z * 2)), steel, false); return g; }
     /* ---------------- 1960s cab-forward pickup (generic). x = front ---------------- */
-    function pickup60s(o = {}) {
+    function pickup60sV1(o = {}) {
       const g = new THREE.Group(), c1 = std(o.color || '#6a9ab0', .42, .18), c2 = std(o.color2 || '#efe9da', .45, .1), dk = std('#2a2b2e', .7), chromeM = chrome;
       const cab = prof([[0, 0], [1.6, 0], [1.75, .5], [1.7, 1.55], [1.3, 1.85], [0, 1.85]], 1.8, .12); cab.translate(0, 0, -.9); add(g, cab, c1, .6, .45, 0);
       const vee = new THREE.Group(); add(vee, new THREE.BoxGeometry(.04, .55, 1.4), c2, 0, 0, 0); vee.position.set(2.36, .95, 0); g.add(vee);
@@ -1397,6 +1468,74 @@
       add(g, new THREE.BoxGeometry(2.4, .12, 1.9), dk, -.7, .55, 0); merged(g, [-1, 1].map(k => at(new THREE.BoxGeometry(2.4, .5, .06), -.7, .85, k * .92)), c1); add(g, new THREE.BoxGeometry(.06, .5, 1.9), c1, -1.9, .85, 0);
       merged(g, [...Array(5)].map((_, i) => at(new THREE.BoxGeometry(2.3, .03, .04), -.7, .62, -.7 + i * .35)), steel, false);
       [[1.8, 1], [1.8, -1], [-1.2, 1], [-1.2, -1]].forEach(([x, k]) => { const w = wheel(.33, .2); w.position.set(x, .33, k * .86); g.add(w); }); return g;
+    }
+    /* ---- shared: rounded-box loft for car bodies. station = [x, halfWidth, yBottom, yTop, roundTop, roundBottom] ---- */
+    function carLoft(ST) { const ring = ([x, w, y0, y1, rt, rb]) => { const pts = []; const arc = (cx, cy, r, a0, a1, n = 3) => { for (let i = 0; i <= n; i++) { const a = a0 + (a1 - a0) * i / n; pts.push([cy + Math.sin(a) * r, cx + Math.cos(a) * r]); } };
+        arc(w - rt, y1 - rt, rt, Math.PI / 2, 0); arc(w - rb, y0 + rb, rb, 0, -Math.PI / 2); arc(-w + rb, y0 + rb, rb, -Math.PI / 2, -Math.PI); arc(-w + rt, y1 - rt, rt, Math.PI, Math.PI / 2); return { x, r: pts.reverse() }; };
+      return loftGeo(ST.map(ring)); }
+    const carWheels = (g, xs, tz, r = .36, w = .19, bw) => xs.forEach(x => [-1, 1].forEach(k => { const wl = wheel(r, w, { rim: std('#e8e6e0', .35, .25) }); wl.position.set(x, r, k * tz); g.add(wl);
+      if (bw) { const well = new THREE.CircleGeometry(r * 1.18, 20, 0, Math.PI); if (k < 0) well.rotateY(Math.PI); add(g, well, std('#121214', .9), x, r, k * (bw + .004)); } }));
+    const capEnd = (g, ST, i, mat, dir) => { const s = ST[i], w = s[1], y0 = s[2], y1 = s[3]; add(g, new THREE.BoxGeometry(.02, y1 - y0 - .1, w * 2 - .1), mat, s[0] + dir * .005, (y0 + y1) / 2, 0); };
+    /* ---- VW Type 2 (T1) "Kombi", 1950–67. Real: L 4.28 m, W 1.75 m, H 1.94 m, wheelbase 2.40 m.
+       Rounded loaf body, split (two-pane) windscreen, V-shaped two-tone front, round headlights low, four side windows a side,
+       rear engine louvres. No badges. x = front. API matches compactVan: userData.seats, setCargo(c). */
+    function kombi(o = {}) {
+      const g = new THREE.Group(), c1 = std(o.color || '#c9a24a', .42, .12), c2 = std(o.color2 || '#efe9da', .42, .08), dk = std('#2a2b2e', .7);
+      const LO = [[-2.14, .82, .3, 1.15, .1, .12], [-2.08, .87, .28, 1.15, .1, .12], [1.98, .87, .28, 1.15, .1, .12], [2.12, .8, .32, 1.15, .1, .14]];
+      const UP = [[-2.12, .8, 1.15, 1.9, .3, .02], [-2.04, .86, 1.15, 1.96, .34, .02], [1.86, .86, 1.15, 1.96, .34, .02], [2.08, .8, 1.15, 1.86, .3, .02], [2.13, .72, 1.15, 1.72, .26, .02]];
+      add(g, carLoft(LO), c1); add(g, carLoft(UP), c2); capEnd(g, LO, 0, c1, -1); capEnd(g, LO, 3, c1, 1); capEnd(g, UP, 0, c2, -1); capEnd(g, UP, 4, c2, 1);
+      // V on the front: colour-2 wedge pointing down into the lower body
+      const v = new THREE.Shape([[-.62, 1.15], [.62, 1.15], [0, .62]].map(([z, y]) => new THREE.Vector2(z, y))); const vg = new THREE.ShapeGeometry(v); vg.rotateY(Math.PI / 2); add(g, vg, c2, 2.135, 0, 0);
+      // split windscreen, side windows (4 a side), rear window
+      merged(g, [-1, 1].map(k => at(new THREE.BoxGeometry(.03, .5, .66).rotateZ(-.16), 2.1, 1.5, k * .36)), glass, false); add(g, new THREE.BoxGeometry(.05, .55, .06), c2, 2.12, 1.5, 0);
+      merged(g, [-1, 1].flatMap(k => [1.25, .4, -.45, -1.3].map(x => at(new THREE.BoxGeometry(.72, .42, .03), x, 1.55, k * .875))), glass, false);
+      const rearWin = merged(g, [-1, 1].flatMap(k => [.4, -.45, -1.3].map(x => at(new THREE.BoxGeometry(.72, .42, .035), x, 1.55, k * .878))), glass, false);
+      const rearPanel = merged(g, [-1, 1].flatMap(k => [.4, -.45, -1.3].map(x => at(new THREE.BoxGeometry(.74, .44, .04), x, 1.55, k * .88))), c2, false); rearPanel.visible = false;
+      add(g, new THREE.BoxGeometry(.03, .34, 1.0), glass, -2.13, 1.55, 0);
+      // headlights, bumpers, louvres, door seams, wheel arches
+      merged(g, [-1, 1].map(k => at(cyl(.1, .06, 'x', 14), 2.13, .88, k * .58)), std('#fff6d0', .2), false); merged(g, [-1, 1].map(k => at(new THREE.TorusGeometry(.105, .018, 4, 14).rotateY(Math.PI / 2), 2.15, .88, k * .58)), chrome, false);
+      merged(g, [2.22, -2.2].map(x => at(new THREE.BoxGeometry(.08, .1, 1.72), x, .42, 0)), chrome, false);
+      merged(g, [-1, 1].flatMap(k => [0, 1, 2, 3, 4].map(i => at(new THREE.BoxGeometry(.3, .025, .02), -1.85, .9 + i * .045, k * .885))), dk, false);
+      merged(g, [-1, 1].flatMap(k => [.85, -.1, 1.75].map(x => at(new THREE.BoxGeometry(.012, .82, .012), x, .75, k * .885))), dk, false);
+      carWheels(g, [1.2, -1.2], .8, .36, .19, .87);
+      const seats = new THREE.Group(); g.add(seats); const sm = std('#3a3c44', .9); add(seats, new THREE.BoxGeometry(.5, .18, 1.4), sm, -.7, .75, 0); add(seats, new THREE.BoxGeometry(.14, .6, 1.4), sm, -.95, 1.1, 0);
+      g.userData.seats = seats; g.userData.setCargo = c => { seats.visible = !c; rearWin.visible = !c; rearPanel.visible = !!c; }; return g;
+    }
+    /* ---- VW Type 2 (T1) single-cab pickup ("Pritsche"). Real: L 4.29 m, W 1.75 m, wheelbase 2.40 m; T1 cab front, flat drop-side bed.
+       API kept from pickup60s: o.color, o.color2. x = front */
+    function pickup60s(o = {}) {
+      const g = new THREE.Group(), c1 = std(o.color || '#6a9ab0', .42, .12), c2 = std(o.color2 || '#efe9da', .42, .08), dk = std('#2a2b2e', .7);
+      const LO = [[-2.14, .84, .3, .75, .06, .1], [.6, .87, .28, 1.15, .1, .12], [1.98, .87, .28, 1.15, .1, .12], [2.12, .8, .32, 1.15, .1, .14]];
+      const CAB = [[.62, .84, 1.15, 1.92, .3, .02], [.7, .86, 1.15, 1.96, .34, .02], [1.86, .86, 1.15, 1.96, .34, .02], [2.08, .8, 1.15, 1.86, .3, .02], [2.13, .72, 1.15, 1.72, .26, .02]];
+      add(g, carLoft(LO.slice(1)), c1); add(g, carLoft(CAB), c2); capEnd(g, LO, 1, c1, -1); capEnd(g, LO, 3, c1, 1); capEnd(g, CAB, 0, c2, -1); capEnd(g, CAB, 4, c2, 1);
+      // lower body under the bed (lockers) + flat bed with drop sides
+      add(g, new THREE.BoxGeometry(2.7, .5, 1.72), c1, -.75, .55, 0); add(g, new THREE.BoxGeometry(2.74, .06, 1.76), dk, -.75, .82, 0);
+      merged(g, [-1, 1].map(k => at(new THREE.BoxGeometry(2.74, .36, .04), -.75, 1.0, k * .88)), c1); add(g, new THREE.BoxGeometry(.04, .36, 1.76), c1, -2.12, 1.0, 0); add(g, new THREE.BoxGeometry(.04, .36, 1.76), c1, .6, 1.0, 0);
+      merged(g, [...Array(5)].map((_, i) => at(new THREE.BoxGeometry(2.6, .02, .04), -.75, .86, -.7 + i * .35)), steel, false);
+      const v = new THREE.Shape([[-.62, 1.15], [.62, 1.15], [0, .62]].map(([z, y]) => new THREE.Vector2(z, y))); const vg = new THREE.ShapeGeometry(v); vg.rotateY(Math.PI / 2); add(g, vg, c2, 2.135, 0, 0);
+      merged(g, [-1, 1].map(k => at(new THREE.BoxGeometry(.03, .5, .66).rotateZ(-.16), 2.1, 1.5, k * .36)), glass, false); add(g, new THREE.BoxGeometry(.05, .55, .06), c2, 2.12, 1.5, 0);
+      merged(g, [-1, 1].map(k => at(new THREE.BoxGeometry(.7, .42, .03), 1.3, 1.55, k * .875)), glass, false); add(g, new THREE.BoxGeometry(.03, .3, 1.1), glass, .61, 1.55, 0);
+      merged(g, [-1, 1].map(k => at(cyl(.1, .06, 'x', 14), 2.13, .88, k * .58)), std('#fff6d0', .2), false); merged(g, [2.22, -2.18].map(x => at(new THREE.BoxGeometry(.08, .1, 1.72), x, .42, 0)), chrome, false);
+      const vee = new THREE.Group(); g.add(vee);
+      carWheels(g, [1.2, -1.2], .8, .36, .19, .87); return g;
+    }
+    /* ---- US full-size pickup, early 1960s (Ford F-100 "Styleside" proportions; no badges). Real: L ≈ 4.9 m, W ≈ 2.0 m, H ≈ 1.75 m, wheelbase 2.92 m.
+       Long flat hood, wraparound windscreen, slab sides with integrated bed, quad-style grille with twin round headlights, chrome bumpers. x = front */
+    function pickupUS(o = {}) {
+      const g = new THREE.Group(), c1 = std(o.color || '#2b5fa0', .4, .14), c2 = std(o.color2 || '#e8e4da', .42, .08), dk = std('#2a2b2e', .7);
+      const BODY = [[-.2, 1.0, .36, 1.08, .05, .08], [1.95, 1.0, .36, 1.12, .08, .08], [2.38, .98, .4, 1.1, .1, .1], [2.45, .94, .44, 1.02, .08, .1]];
+      add(g, carLoft(BODY), c1); capEnd(g, BODY, 3, c1, 1);
+      // open Styleside bed: floor, double-wall sides flush with the cab, tailgate
+      add(g, new THREE.BoxGeometry(2.3, .3, 2.0), c1, -1.35, .51, 0); add(g, new THREE.BoxGeometry(2.24, .04, 1.7), std('#3a3a3c', .8), -1.35, .68, 0);
+      merged(g, [-1, 1].map(k => at(new THREE.BoxGeometry(2.3, .42, .15), -1.35, .87, k * .925)), c1); add(g, new THREE.BoxGeometry(.1, .42, 2.0), c1, -2.45, .87, 0); add(g, new THREE.BoxGeometry(.1, .42, 2.0), c1, -.25, .87, 0);
+      const CAB = [[-.15, .92, 1.08, 1.68, .14, .02], [-.05, .94, 1.08, 1.74, .16, .02], [.5, .94, 1.08, 1.74, .16, .02], [.95, .96, 1.08, 1.12, .04, .02]];
+      add(g, carLoft(CAB), c2); capEnd(g, CAB, 0, c2, -1);
+      add(g, new THREE.BoxGeometry(.03, .58, 1.7).rotateZ(.85), glass, .74, 1.42, 0); merged(g, [-1, 1].map(k => at(new THREE.BoxGeometry(.5, .38, .03), .22, 1.45, k * .945)), glass, false); add(g, new THREE.BoxGeometry(.03, .3, 1.2), glass, -.16, 1.45, 0);
+      add(g, new THREE.BoxGeometry(.04, .34, 1.4), std('#cfd2d4', .3, .3), 2.46, .8, 0); merged(g, [-1, 1].map(k => at(cyl(.12, .06, 'x', 14), 2.47, .8, k * .72)), std('#fff6d0', .2), false);
+      merged(g, [0, 1, 2].map(i => at(new THREE.BoxGeometry(.02, .02, 1.3), 2.48, .7 + i * .1, 0)), dk, false);
+      merged(g, [2.55, -2.52].map(x => at(new THREE.BoxGeometry(.1, .14, 1.96), x, .48, 0)), chrome, false);
+      merged(g, [-1, 1].map(k => at(new THREE.BoxGeometry(4.6, .03, .02), .05, .9, k * 1.006)), c2, false);
+      carWheels(g, [1.55, -1.4], .92, .38, .22, 1.0); return g;
     }
     /* ---------------- modern compact van with removable rear seats. x = front ---------------- */
     function compactVan(o = {}) {
@@ -1449,7 +1588,7 @@
       g.userData.block = b; g.userData.shatter = k => { b.visible = k <= 0; shards.visible = k > 0; shards.children.forEach(sm => { sm.position.copy(sm.userData.v).multiplyScalar(k * 1.6).add(V(0, .3 - k * k * .6, 0)); sm.rotation.set(sm.userData.r.x * k * 9, sm.userData.r.y * k * 9, 0); }); };
       g.userData.chip = k => { b.scale.setScalar(1 - k * .03); }; return g; }
     /* ---------------- Habakkuk ice carrier (generic) ---------------- */
-    function iceCarrier(o = {}) {
+    function iceCarrierV1(o = {}) {
       const g = new THREE.Group(), L = o.l || 120, W = 20, ice = new THREE.MeshStandardMaterial({ map: pykreteTex(), color: '#e6eef0', roughness: .6 }); ice.map.repeat.set(L / 6, 3);
       const hp = prof([[-L / 2, 0], [L / 2 - 8, 0], [L / 2, 6], [L / 2 - 1, 9], [-L / 2 + 1, 9], [-L / 2, 7]], W, .4); hp.translate(0, 0, -W / 2); add(g, hp, ice, 0, -5, 0);
       merged(g, [...Array(Math.round(L / 6))].map((_, i) => at(new THREE.BoxGeometry(.12, 9.2, W + .2), -L / 2 + 3 + i * 6, -.4, 0)), std('#b8c4c6', .7), false);
@@ -1459,12 +1598,46 @@
       merged(g, [...Array(Math.round(L / 3))].map((_, i) => at(cyl(.18, W + .4, 'z', 6), -L / 2 + 2 + i * 3, -1.8, 0)), std('#8a9096', .4, .12), false);
       return g;
     }
+    /* ---- Habakkuk II (Pyke / Admiralty design, 1943), rebuilt from the published design figures.
+       Design: length 610 m (2,000 ft), beam 91 m (300 ft) → beam/length ≈ 0.15, pykrete walls ~12 m thick, flat flight deck,
+       ship-shaped pointed bow, island on the starboard side, 26 electric motors in separate nacelles along both sides (13 a side).
+       Never built — only the 1943 Patricia Lake model existed. Units: L given (default 120), deck top at y≈4.3. */
+    function iceCarrier(o = {}) {
+      const g = new THREE.Group(), L = o.l || 120, B = L * .15, h = B / 2, ice = new THREE.MeshStandardMaterial({ map: pykreteTex(), color: '#e6eef0', roughness: .6, side: THREE.DoubleSide }); ice.map.repeat.set(1, 1);
+      const DY = 4.1, KY = -12, X0 = -L / 2, X1 = L / 2;
+      const ST = [[X0, .78], [X0 + 2, .9], [X0 + 10, 1], [X1 - L * .22, 1], [X1 - L * .12, .82], [X1 - L * .05, .48], [X1 - .5, .04]];
+      const ring = ([x, k]) => { const bowRise = Math.max(0, (x - (X1 - L * .12)) / (L * .12)), ky = KY + bowRise * 6;
+        return { x, r: [[DY, 0], [DY, h * k], [DY - 3, h * k * 1.0], [-6, h * k * .96], [ky + 2, h * k * .7], [ky, 0], [ky + 2, -h * k * .7], [-6, -h * k * .96], [DY - 3, -h * k], [DY, -h * k]] }; };
+      const hull = loftGeo(ST.map(ring)); { const p = hull.attributes.position, uv = new Float32Array(p.count * 2); for (let i = 0; i < p.count; i++) { uv[i * 2] = p.getX(i) / 9; uv[i * 2 + 1] = (p.getY(i) + Math.abs(p.getZ(i))) / 9; } hull.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); }
+      add(g, hull, ice);
+      { const r = ring(ST[0]).r; const sh = new THREE.Shape(r.map(([y, z]) => new THREE.Vector2(z, y))); const cap = new THREE.ShapeGeometry(sh); cap.rotateY(-Math.PI / 2); add(g, cap, ice, X0, 0, 0); }
+      // ice-block coursing on the sides (darker joints)
+      const jm = std('#b8c4c6', .7); [-1, 1].forEach(k => merged(g, [0, 1, 2].map(i => at(new THREE.BoxGeometry(L * .66, .14, .2), -L * .06, DY - 1.4 - i * 2.6, k * (h + .02))), jm, false));
+      // flight deck: dark surface, white edge stripes + centre-line dashes
+      const dsh = new THREE.Shape(); dsh.moveTo(X0 + 1, -h * .76); ST.slice(1).forEach(([x, k]) => dsh.lineTo(x, -h * k + .6)); for (let i = ST.length - 1; i >= 1; i--) dsh.lineTo(ST[i][0], h * ST[i][1] - .6); dsh.lineTo(X0 + 1, h * .76);
+      const dg = new THREE.ShapeGeometry(dsh); dg.rotateX(-Math.PI / 2); add(g, dg, std('#5e6268', .8), 0, DY + .06, 0);
+      merged(g, [...Array(Math.round(L / 11))].map((_, i) => at(new THREE.BoxGeometry(3, .03, .35), X0 + 10 + i * 11, DY + .1, 0)), std('#f2efe6', .6), false);
+      merged(g, [-1, 1].map(k => at(new THREE.BoxGeometry(L * .7, .03, .3), -L * .05, DY + .1, k * (h - 2.2))), std('#f2efe6', .6), false);
+      // island (starboard): pykrete base, bridge, funnel, mast
+      const isl = new THREE.Group(); isl.position.set(L * .08, DY, h - B * .14); g.add(isl);
+      add(isl, new THREE.BoxGeometry(L * .1, 5, B * .14), ice, 0, 2.5, 0); add(isl, new THREE.BoxGeometry(L * .055, 2.2, B * .15), std('#5e6268', .7), L * .01, 6.1, 0);
+      merged(isl, [...Array(6)].map((_, i) => at(new THREE.BoxGeometry(.8, .7, .05), L * .01 - L * .02 + i * L * .008, 6.3, -B * .075 - .01)), glass, false);
+      add(isl, cyl(1.1, 3.4, 'y', 14), std('#4a4e54', .7), -L * .025, 7.4, 0); add(isl, cyl(.15, 7), std('#2b2e31', .6), L * .02, 10.4, 0); add(isl, new THREE.BoxGeometry(.2, .2, 3), std('#2b2e31', .6), L * .02, 12.6, 0);
+      // 26 motor nacelles (13 a side) along the lower hull, each with a propeller
+      const nm = std('#8a9096', .4, .15), pm = std('#4a4c50', .5, .2), NC = [], PR = [];
+      [-1, 1].forEach(k => { for (let i = 0; i < 13; i++) { const x = X0 + L * .1 + i * L * .055, z = k * (h * .97 + 1.6), y = -7.5; NC.push(at(cyl(1.3, 6, 'x', 12), x, y, z), at(new THREE.SphereGeometry(1.3, 10, 6).scale(1.4, 1, 1), x + 3, y, z), at(new THREE.BoxGeometry(3, 1.5, 1.8), x, y + 1.2, z - k * 1.2));
+        PR.push(at(new THREE.BoxGeometry(.3, 3.6, .5), x - 3.2, y, z), at(new THREE.BoxGeometry(.3, .5, 3.6), x - 3.2, y, z)); } });
+      merged(g, NC, nm, false); merged(g, PR, pm, false);
+      // AA gun sponsons along the deck edge
+      merged(g, [-1, 1].flatMap(k => [-.36, -.18, .2, .32].map(f => at(cyl(1.4, 1.2, 'y', 12), L * f, DY - .8, k * (h + .9)))), std('#b8c4c6', .7));
+      return g;
+    }
     /* ---------------- 1943 lake prototype: boathouse over a pykrete block ---------------- */
     function protoHut() { const g = new THREE.Group(), wood = new THREE.MeshStandardMaterial({ map: rep(TX.wood, 4, 2), color: '#8a6a46', roughness: .85 }), roofM = std('#5a5a58', .8), ice = new THREE.MeshStandardMaterial({ map: pykreteTex(), roughness: .7 });
       add(g, new THREE.BoxGeometry(18, 2.2, 9), ice, 0, .2, 0); add(g, new THREE.BoxGeometry(17, 3.2, 8.4), wood, 0, 2.9, 0); const rf = prof([[-4.6, 0], [4.6, 0], [0, 2.2]], 18.4, .05); rf.rotateY(Math.PI / 2); add(g, rf, roofM, 0, 4.5, 0);
       merged(g, [...Array(5)].map((_, i) => at(new THREE.BoxGeometry(1.2, .9, .05), -6 + i * 3, 3.1, 4.22)), glass, false); merged(g, [...Array(4)].map((_, i) => at(new THREE.BoxGeometry(1.2, .9, .9), -6 + i * 4, 5.6, -2)), std('#7a7e84', .5, .1));
       merged(g, [...Array(9)].map((_, i) => at(cyl(.08, 9.2, 'z', 6), -8 + i * 2, 1.3, 0)), std('#9a9ea2', .4, .12), false); return g; }
 
-    return { stealthJetV1, pelicanBomb, skinnerBox, shell25, ammoCrate, abbeyRuins, cargoShip, portCrane, container, pickup60s, compactVan, sr71, jetTanker, iceBlock, iceCarrier, protoHut, gameBoard, silkMap, printPress, parcel, pentagonBld, watchtower, barbedFence, u2, airliner, suburbHouse, streetLamp, hangar, bat, batV1, batCanister, fuelTank, barracks, dentalChair, classicBuilding, loftGeo, plate, stealthJet, samMissile, samLauncher, radarVan, mainframe, shelter, parachute, cipherSculpture, archiveShelf, gavel, flag, galleon, nutmeg, balance, dutchHouse, windmill, skyscraper, oldCannon, truck30s, lewisGun, homestead, windpump, wheatClump, drillShip, trawler, submarine, claw, stiltHouse, tent, helicopter, patrolBoat, loudspeaker, reelRecorder, palm, jungleTree, fern, wheel, plane, dozer, compressor, fieldGun, landingCraft, winch, beachHut, umbrella, deckChair, rodGeo, stripeTex };
+    return { stealthJetV1, pelicanBomb, skinnerBox, shell25, ammoCrate, abbeyRuins, cargoShip, portCrane, container, pickup60s, pickup60sV1, pickupUS, kombi, compactVan, sr71, jetTanker, iceBlock, iceCarrier, iceCarrierV1, protoHut, gameBoard, silkMap, printPress, parcel, pentagonBld, watchtower, barbedFence, u2, airliner, suburbHouse, streetLamp, hangar, bat, batV1, batCanister, fuelTank, barracks, dentalChair, classicBuilding, loftGeo, plate, stealthJet, samMissile, samLauncher, radarVan, mainframe, shelter, parachute, cipherSculpture, archiveShelf, gavel, flag, galleon, nutmeg, balance, dutchHouse, windmill, skyscraper, oldCannon, truck30s, lewisGun, homestead, windpump, wheatClump, drillShip, trawler, submarine, claw, stiltHouse, tent, helicopter, patrolBoat, patrolBoatV1, loudspeaker, reelRecorder, palm, jungleTree, fern, wheel, plane, dozer, compressor, fieldGun, gun25pdr, landingCraft, winch, beachHut, umbrella, deckChair, rodGeo, stripeTex };
   };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -20,7 +20,7 @@ stall.position.set(EU.x,0,EU.z-1.4);scene.add(stall);
 const flagDE=PK.flag('de',1.4,.9),flagFR=PK.flag('fr',1.4,.9),flagUS=PK.flag('us',2,1.3),flagUS2=PK.flag('us',2,1.3);
 [[flagDE,EU.x-5,5,EU.z-6],[flagFR,EU.x+5,5,EU.z-6]].forEach(([f,x,y,z])=>{f.position.set(x,y,z);scene.add(f);const p=mesh(new THREE.CylinderGeometry(.05,.06,5.4,8),M(null,'#4a4a4a'));p.position.set(x-.05,2.7,z);scene.add(p)});
 const vwPick=PK.pickup60s({color:'#6a9ab0',color2:'#efe9da'});vwPick.position.set(EU.x+1.25,0,EU.z+2.8);vwPick.rotation.y=-Math.PI/2+.35;scene.add(vwPick);
-const vwBus=PK.compactVan({color:'#c9a24a'});vwBus.scale.setScalar(.95);vwBus.position.set(EU.x-1.25,0,EU.z+2.2);vwBus.rotation.y=-Math.PI/2-.3;scene.add(vwBus);
+const vwBus=PK.kombi({color:'#c9a24a'});vwBus.scale.setScalar(.95);vwBus.position.set(EU.x-1.25,0,EU.z+2.2);vwBus.rotation.y=-Math.PI/2-.3;scene.add(vwBus);
 // ---- Washington (80,0): white building + flag + podium ----
 const WA=V(80,0,0);const capitol=PK.classicBuilding({w:24});capitol.position.set(WA.x,0,WA.z-12);scene.add(capitol);
 flagUS.position.set(WA.x+6,6.2,WA.z-4);scene.add(flagUS);{const p=mesh(new THREE.CylinderGeometry(.06,.07,7,8),M(null,'#d8d8d8'));p.position.set(WA.x+5.95,3.5,WA.z-4);scene.add(p)}
@@ -30,7 +30,7 @@ desk.position.set(WA.x,0,WA.z);scene.add(desk);
 // ---- Detroit lot (80,44): rows of pickups + factory ----
 const DT=V(80,0,44);const fac=PK.hangar({w:26,l:16,h:8});fac.position.set(DT.x,0,DT.z-28);scene.add(fac);
 {const lot=mesh(new THREE.PlaneGeometry(36,22).rotateX(-Math.PI/2),M(rep(TX.concrete,10,6),'#9a968c'),false,true);lot.position.set(DT.x,.05,DT.z);scene.add(lot)}
-const PCOL=['#b22234','#2b5fa0','#2e7a4a','#e8e4da','#1b1519','#c97a2a'];const lotPicks=[];for(let i=0;i<12;i++){const p=PK.pickup60s({color:PCOL[i%6],color2:'#e8e4da'});p.position.set(DT.x-12+(i%6)*4.6,0,DT.z-3+Math.floor(i/6)*5.5);p.rotation.y=Math.PI/2;scene.add(p);lotPicks.push(p)}
+const PCOL=['#b22234','#2b5fa0','#2e7a4a','#e8e4da','#1b1519','#c97a2a'];const lotPicks=[];for(let i=0;i<12;i++){const p=PK.pickupUS({color:PCOL[i%6],color2:'#e8e4da'});p.position.set(DT.x-12+(i%6)*4.6,0,DT.z-3+Math.floor(i/6)*5.5);p.rotation.y=Math.PI/2;scene.add(p);lotPicks.push(p)}
 flagUS2.position.set(DT.x+14,6.2,DT.z-6);scene.add(flagUS2);{const p=mesh(new THREE.CylinderGeometry(.06,.07,7,8),M(null,'#d8d8d8'));p.position.set(DT.x+13.95,3.5,DT.z-6);scene.add(p)}
 // ---- Turkish assembly hall (-80,40): Transit-style van with seats ----
 const TK=V(-80,0,40);const hall=PK.hangar({w:16,l:18,h:6});hall.position.set(TK.x,0,TK.z-4);scene.add(hall);

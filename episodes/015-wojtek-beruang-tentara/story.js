@@ -17,7 +17,7 @@ const crates=new THREE.Group();[[0,0,0],[.8,0,.1],[.4,.34,0],[-.9,0,-.3],[1.7,0,
 const crates2=crates.clone();crates2.position.set(CA.x-3.2,0,CA.z-2.2);crates2.rotation.y=.6;scene.add(crates2);
 // ---- Monte Cassino: ruined abbey on the hill + guns ----
 const abbey=PK.abbeyRuins({ruined:true,seed:9});abbey.scale.setScalar(.75);abbey.position.set(HILL[0],_gY(HILL[0],HILL[1])-.5,HILL[1]);abbey.rotation.y=.25;scene.add(abbey);
-const guns=[[CA.x-7,CA.z-5,.4],[CA.x+8,CA.z-7,-.3]].map(([x,z,r])=>{const g=PK.fieldGun();g.position.set(x,_gY(x,z),z);g.rotation.y=Math.PI/2+r;scene.add(g);return g});
+const guns=[[CA.x-7,CA.z-5,.4],[CA.x+8,CA.z-7,-.3]].map(([x,z,r])=>{const g=PK.gun25pdr();g.position.set(x,_gY(x,z),z);g.rotation.y=Math.PI/2+r;scene.add(g);return g});
 const holeM=new THREE.MeshBasicMaterial({color:'#3a3026',transparent:true,opacity:.55,depthWrite:false});[[CA.x+5,CA.z-14,2.4],[CA.x-12,CA.z-18,3],[CA.x+14,CA.z+4,2]].forEach(([x,z,r])=>{const h=mesh(new THREE.CircleGeometry(r,20).rotateX(-Math.PI/2),holeM,false,false);h.position.set(x,_gY(x,z)+.06,z);scene.add(h)});
 const PUFF=[...Array(70)].map(()=>{const m=new THREE.Mesh(new THREE.IcosahedronGeometry(1,1),new THREE.MeshStandardMaterial({color:'#b8a888',transparent:true,opacity:.6,depthWrite:false,roughness:1}));m.layers.set(L_FX);m.visible=false;scene.add(m);return m});
 let _pN=0;function puff(p,s,op,col){if(_pN>=PUFF.length)return;const m=PUFF[_pN++];m.visible=true;m.position.copy(p);m.scale.setScalar(s);m.material.opacity=op;m.material.color.set(col||'#b8a888')}
