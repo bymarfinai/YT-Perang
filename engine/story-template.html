@@ -63,6 +63,7 @@
 window.addEventListener('error',function(e){var d=document.getElementById('errbox');if(!d){d=document.createElement('div');d.id='errbox';d.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:99;background:#300;color:#fff;font:12px/1.4 monospace;padding:8px;border-radius:6px;white-space:pre-wrap';document.body.appendChild(d)}d.textContent+='Error: '+(e.message||e)+(e.lineno?' @'+e.lineno+':'+e.colno:'')+'\n';});
 </script>
 <script>__THREE__</script>
+<script>__GLTF__</script>
 <script>__CHARS__</script>
 <script>__PROPS__</script>
 <script>
@@ -397,6 +398,20 @@ function prof(pts,depth,bev=.04){const sh=new THREE.Shape();sh.moveTo(pts[0][0],
   const g=new THREE.ExtrudeGeometry(sh,{depth:depth-2*bev,bevelEnabled:true,bevelThickness:bev,bevelSize:bev,bevelSegments:2});g.translate(0,0,-(depth-2*bev)/2);return g}
 const oliveTex=rep(TX.olive,.7,.7);
 const PK=YTProps(THREE,{mesh,M,TX,rep,oliveTex,grime,prof,mergeGeos,L_FX});  // detailed prop kit (engine/props.js)
+// ---- GLB actors (meta.json "glb"): parsed once, cloned per actor; clips are posed deterministically from t
+const GLB_DATA=__GLB__||{},GLB={};
+const GLB_READY=(async()=>{if(!Object.keys(GLB_DATA).length||!THREE.GLTFLoader)return;const L=new THREE.GLTFLoader();for(const [k,b64] of Object.entries(GLB_DATA)){const bin=Uint8Array.from(atob(b64),c=>c.charCodeAt(0)).buffer;GLB[k]=await new Promise((res,rej)=>L.parse(bin,'',res,rej))}})();
+function glbActor(key,o={}){const g=new THREE.Group();const U=g.userData;U.ready=false;
+  GLB_READY.then(()=>{const src=GLB[key];if(!src)return;const m=THREE.SkeletonUtils.clone(src.scene);
+    m.traverse(n=>{if(n.isMesh){n.castShadow=true;n.receiveShadow=true;n.frustumCulled=false;n.material=n.material.clone();if(o.palette&&n.geometry.attributes.color){const c=n.geometry.attributes.color,cs=o.palette.map(([a,b])=>[new THREE.Color(a),new THREE.Color(b)]),tmp=new THREE.Color();for(let i=0;i<c.count;i++){tmp.setRGB(c.getX(i),c.getY(i),c.getZ(i));let best=null,bd=1e9;cs.forEach(([a,b])=>{const d=(a.r-tmp.r)**2+(a.g-tmp.g)**2+(a.b-tmp.b)**2;if(d<bd){bd=d;best=b}});if(best&&bd<.02)c.setXYZ(i,best.r,best.g,best.b)}c.needsUpdate=true}}});
+    if(o.scale)m.scale.setScalar(o.scale);g.add(m);U.nodes={};U.bones={};m.traverse(n=>{if(n.name)U.nodes[n.name]=n;if(n.isBone)U.bones[n.name]=n});
+    // clips are sampled directly (no AnimationMixer): every frame is a pure function of t, and pose() offsets never accumulate
+    U.clips={};src.animations.forEach(c=>U.clips[c.name]={dur:c.duration,tr:c.tracks.map(tr=>{const i=tr.name.lastIndexOf('.');return {node:U.nodes[tr.name.slice(0,i)],prop:tr.name.slice(i+1),ip:tr.createInterpolant()}}).filter(x=>x.node)});U.ready=true});
+  U.play=(name,t)=>{if(!U.ready)return;const c=U.clips[name];if(!c)return;const tt=((t%c.dur)+c.dur)%c.dur;c.tr.forEach(x=>{const v=x.ip.evaluate(tt);if(x.prop==='quaternion')x.node.quaternion.fromArray(v);else if(x.prop==='position')x.node.position.fromArray(v);else if(x.prop==='scale')x.node.scale.fromArray(v)})};
+  // extra pose on top of a clip: {Bone:[dx,dy,dz]} added to the clip's rotations; lift moves the model root (metres, before scale)
+  U.pose=(rot={},lift=0)=>{if(!U.ready)return;Object.entries(rot).forEach(([k,[x,y,z]])=>{const b=U.bones[k];if(b){b.rotation.x+=x;b.rotation.y+=y;b.rotation.z+=z}});g.children[0].position.y=lift*g.children[0].scale.y;g.updateMatrixWorld(true)};
+  U.world=(bone)=>{const b=U.bones[bone];return b?b.getWorldPosition(new THREE.Vector3()):g.position.clone()};
+  return g}
 const oliveV=new THREE.MeshStandardMaterial({map:oliveTex,vertexColors:true,roughness:.82,metalness:.06});
 const oliveM=new THREE.MeshStandardMaterial({map:oliveTex,roughness:.82,metalness:.06});
 const oliveD=new THREE.MeshStandardMaterial({map:oliveTex,color:'#b9bba6',roughness:.8,metalness:.08});
@@ -1104,7 +1119,7 @@ if(RENDER){
   window.__drawFrame=t=>{drawFrame(t);return true};
   window.__gpu=(()=>{const gl=renderer.getContext();const e=gl.getExtension('WEBGL_debug_renderer_info');return e?gl.getParameter(e.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER)})();
   window.__renderAudio=async()=>{const sr=48000;const oc=new OfflineAudioContext(2,Math.ceil(sr*END),sr);const vb=await decodeVoice(oc);buildMix(oc,0,vb);const buf=await oc.startRendering();return wavBase64(buf)};
-  (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(()=>{drawFrame(0);window.__ready=true},300));
+  Promise.all([document.fonts?document.fonts.ready:Promise.resolve(),GLB_READY]).then(()=>setTimeout(()=>{drawFrame(0);window.__ready=true},300));
 }else requestAnimationFrame(loop);
 })();
 </script>

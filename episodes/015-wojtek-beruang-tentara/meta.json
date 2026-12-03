@@ -46,5 +46,11 @@
     "dur": 3.8,
     "pin_comment": "Kopral Wojtek butuh tugas baru. Usulanmu apa?",
     "title": "Beruang yang Jadi Tentara di Perang Dunia II"
-  }
+  },
+  "glb": {
+    "bear": "assets/polyfork/bear-base.glb"
+  },
+  "credits": [
+    "Bear by Polyfork (https://polyfork.dev/asset/bear-base), CC BY 4.0"
+  ]
 }

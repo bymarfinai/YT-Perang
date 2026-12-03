@@ -49,6 +49,33 @@ const _sh=PK.shell25();_sh.scale.setScalar(1.5);const bear=PK.bearSoft({ammoCrat
 const cub=PK.bearSoft({cub:1});scene.add(cub);
 // upright, human-like actions (carrying, waving, drinking) stay on the 2D kit card: a real bear rig reads wrong standing like a person
 const bearC=cardMesh(560,840,1.9,bearDraw);scene.add(bearC);const cubC=cardMesh(560,840,1.5,bearDraw);scene.add(cubC);
+// Polyfork low-poly brown bear (CC BY 4.0, credit in meta.json) for the natural four-legged shots, recoloured to a sandy Syrian brown bear
+const PF_PAL=[['#503A2B','#9e7449'],['#342820','#86603c'],['#191816','#4e3824'],['#B99A70','#c9a476'],['#2B211B','#6e5034']];
+const pfBear=glbActor('bear',{palette:PF_PAL,scale:.78});scene.add(pfBear);const pfCub=glbActor('bear',{palette:PF_PAL,scale:.3});scene.add(pfCub);
+// bone poses on top of the Idle clip (bear model faces +z; Hips pitch −1.2 = standing on the hind legs)
+const PF_UP={Hips:[-1.2,0,0],LeftHindUpLeg:[1.2,0,0],RightHindUpLeg:[1.2,0,0],Neck:[.5,0,0],Head:[.45,0,0]};
+const PF_SIT={Hips:[-.75,0,0],LeftHindUpLeg:[-.6,0,-.2],RightHindUpLeg:[-.6,0,.2],LeftHindLeg:[.9,0,0],RightHindLeg:[.9,0,0],Neck:[.25,0,0],Head:[.3,0,0],LeftFrontUpLeg:[.6,0,0],RightFrontUpLeg:[.6,0,0]};
+const addRot=(...ds)=>{const o={};ds.forEach(d=>Object.entries(d).forEach(([k,v])=>{o[k]=(o[k]||[0,0,0]).map((x,i)=>x+v[i])}));return o};
+const crate3=PK.ammoCrate();scene.add(crate3);const shell3=PK.shell25();shell3.scale.setScalar(1.5);scene.add(shell3);
+const bottle3=new THREE.Group();bottle3.add(mesh(new THREE.CylinderGeometry(.035,.035,.16,12).translate(0,.08,0),new THREE.MeshStandardMaterial({color:'#eef4f6',roughness:.15,transparent:true,opacity:.85})));bottle3.add(mesh(new THREE.CylinderGeometry(.026,.026,.05,12).translate(0,.18,0),new THREE.MeshStandardMaterial({color:'#e8d8a0',roughness:.6})));scene.add(bottle3);
+const pfCap=new THREE.Group();pfCap.add(mesh(new THREE.SphereGeometry(1,20,10,0,Math.PI*2,0,Math.PI/2).scale(.17,.08,.16),new THREE.MeshStandardMaterial({color:'#6d7448',roughness:.75})));pfCap.add(mesh(new THREE.SphereGeometry(.02,8,6),new THREE.MeshStandardMaterial({color:'#d8b440',roughness:.4})).translateZ(.13).translateY(.05));scene.add(pfCap);
+function pfAct(A,pos,yaw,st,sc=1){const t=st.t||0;A.visible=true;A.position.copy(pos);A.rotation.y=yaw+Math.PI/2;A.scale.setScalar(sc);const P=st.pose||'stand',ph=(st.run||0)*Math.PI*2;
+  if(P==='walk'){A.userData.play('Walk',t);A.userData.pose({});}
+  else{A.userData.play('Idle',t);let R=P==='sit'?PF_SIT:PF_UP;
+    if(P==='stand'&&st.step)R=addRot(R,{LeftHindUpLeg:[Math.sin(ph)*.25,0,0],RightHindUpLeg:[-Math.sin(ph)*.25,0,0]});
+    if(st.carry==='shell')R=addRot(R,{LeftFrontUpLeg:[-.25,0,.25],RightFrontUpLeg:[-.1,0,-.35]});
+    if(st.carry==='bottle')R=addRot(R,{LeftFrontUpLeg:[-1.1,0,.2],RightFrontUpLeg:[-1.1,0,-.2],Head:[-.35,0,0]});
+    if(st.wave)R=addRot(R,{RightFrontUpLeg:[-1.6+Math.sin(t*9)*.15,0,.3],RightFrontLeg:[.4,0,0]});
+    const ex=st.expr||'happy';R=addRot(R,{Jaw:[ex==='shock'?.45:ex==='happy'?.18:st.talk?(.5+.5*Math.sin(t*20))*.3:0,0,0]});
+    A.userData.pose(R,P==='sit'?-.44:0)}
+  shadowAt(pos.x,pos.z,1.2*sc);return A}
+function pfProps(A,st,cap){crate3.visible=shell3.visible=bottle3.visible=false;pfCap.visible=false;if(!A.userData.ready)return;const l=A.userData.world('LeftFrontFoot'),r=A.userData.world('RightFrontFoot'),mid=l.clone().add(r).multiplyScalar(.5),fw=V(Math.cos(A.rotation.y-Math.PI/2),0,-Math.sin(A.rotation.y-Math.PI/2));
+  if(st.carry==='crate'){crate3.visible=true;crate3.position.copy(mid).add(fw.clone().multiplyScalar(.05)).add(V(0,-.2,0));crate3.rotation.y=A.rotation.y}
+  if(st.carry==='shell'){shell3.visible=true;shell3.position.copy(mid).add(V(0,-.35,0));shell3.rotation.set(0,A.rotation.y,-.15)}
+  if(st.carry==='bottle'){bottle3.visible=true;bottle3.position.copy(mid.clone().lerp(A.userData.world('Jaw'),.75));bottle3.rotation.set(0,A.rotation.y,0);bottle3.rotateZ(1.0)}
+  if(cap){pfCap.visible=true;const h=A.userData.bones.Head;h.add(pfCap);pfCap.position.set(0,.2,.02);pfCap.rotation.set(0,0,0);pfCap.scale.setScalar(1/(.78*A.scale.x))}}
+
+
 const faceCam=(o,off=.55)=>Math.atan2(camera.position.x-o.position.x,camera.position.z-o.position.z)-Math.PI/2+off;
 const sol=['gi','gi','gi','officer','gi'].map((l,i)=>{const c=charCard(l,[1.85,1.8,1.9,1.95,1.82][i]);scene.add(c);return c});
 const boy=charCard('farmer',1.25);scene.add(boy);
@@ -147,15 +174,15 @@ function ambience(t){return{engine:0,strain:0}}
   // the carried crate (hook: crate only, no bear yet)
   heldCrate.visible=false;if(heldCrate.visible){const c=carryPos(t);heldCrate.position.copy(c).add(V(0,1.05+Math.abs(Math.sin(t*5))*.06,0));heldCrate.rotation.set(Math.sin(t*5)*.04,-.2,Math.sin(t*2.5)*.05)}
   // Wojtek
-  bear.visible=false;cub.visible=false;bearC.visible=false;cubC.visible=false;
-  const B=(pos,st,sc=1,yaw)=>{if(false){bearC.visible=true;bearC.position.copy(pos).add(V(0,Math.abs(Math.sin(t*5))*.04,0));bearC.scale.setScalar(sc);billboardY(bearC);shadowAt(pos.x,pos.z);redraw(bearC,{blink:blinkAt(t+.5),...st,step:undefined,run:undefined});return}bear.visible=true;bear.position.copy(pos);bear.scale.setScalar(sc*.86);bear.rotation.y=yaw??faceCam(bear,.45);shadowAt(pos.x,pos.z,1.3);bear.userData.pose({blink:blinkAt(t+.5)>.5,t,...st})};
+  bear.visible=false;cub.visible=false;bearC.visible=false;cubC.visible=false;pfBear.visible=false;pfCub.visible=false;crate3.visible=shell3.visible=bottle3.visible=false;
+  const B=(pos,st,sc=1,yaw)=>{if(true){pfBear.position.copy(pos);pfAct(pfBear,pos,yaw??faceCam(pfBear,.45),{...st,t},sc);pfProps(pfBear,st,st.cap);return}if(false){bearC.visible=true;bearC.position.copy(pos).add(V(0,Math.abs(Math.sin(t*5))*.04,0));bearC.scale.setScalar(sc);billboardY(bearC);shadowAt(pos.x,pos.z);redraw(bearC,{blink:blinkAt(t+.5),...st,step:undefined,run:undefined});return}bear.visible=true;bear.position.copy(pos);bear.scale.setScalar(sc*.86);bear.rotation.y=yaw??faceCam(bear,.45);shadowAt(pos.x,pos.z,1.3);bear.userData.pose({blink:blinkAt(t+.5)>.5,t,...st})};
   if(sid==='h2'||sid==='h1')B(carryPos(t),{pose:'stand',carry:'crate',expr:'happy',step:1,run:(t*.8)%1});
   if(sid==='carry'||sid==='kg')B(bearPos(t),{pose:'stand',carry:sid==='kg'?'shell':'crate',expr:sid==='kg'?'proud':'happy',cap:1,step:1,run:(t*.8)%1});
   if(sid==='nodrop')B(V(CA.x+.6+ltS*.4,0,CA.z+1.2),{pose:'stand',carry:'crate',expr:'proud',cap:1,step:1,run:(t*.7)%1});
   if(sid==='promo')B(V(CA.x+.2,0,CA.z),{pose:'stand',expr:'proud',cap:1,wave:t>A('kopral')?1:0});
   if(sid==='ban')B(V(DK.x-.6,DK.y,DK.z+.6),{pose:'stand',expr:'shock',look:1},.85);
   if(sid==='zoo')B(V(ZO.x-.4,_gY(ZO.x,ZO.z),ZO.z+1.4),{pose:t>A('hidup')?'sit':'walk',run:(t*.55)%1,expr:t>A('edinburgh')?'sleepy':'happy'});
-  const CUB=(pos,st)=>{if(false){cubC.visible=true;cubC.position.copy(pos);billboardY(cubC);shadowAt(pos.x,pos.z);redraw(cubC,{cub:1,blink:blinkAt(t),...st});return}cub.visible=true;cub.position.copy(pos);cub.rotation.y=faceCam(cub,.7);shadowAt(pos.x,pos.z,.5);cub.userData.pose({blink:blinkAt(t)>.5,t,...st})};
+  const CUB=(pos,st)=>{if(true){pfCub.position.copy(pos);pfAct(pfCub,pos,faceCam(pfCub,.7),{...st,t,pose:st.pose==='walk'?'walk':'sit'});if(st.carry==='bottle')pfProps(pfCub,st);return}if(false){cubC.visible=true;cubC.position.copy(pos);billboardY(cubC);shadowAt(pos.x,pos.z);redraw(cubC,{cub:1,blink:blinkAt(t),...st});return}cub.visible=true;cub.position.copy(pos);cub.rotation.y=faceCam(cub,.7);shadowAt(pos.x,pos.z,.5);cub.userData.pose({blink:blinkAt(t)>.5,t,...st})};
   if(sid==='buy')CUB(V(CP.x+.3,0,CP.z+.6),{pose:'sit',expr:t>A('bocah')?'happy':'shock',look:-1});
   if(sid==='name')CUB(V(CP.x+.2,0,CP.z),{pose:'sit',carry:'bottle',expr:'happy'});
   if(sid==='play')CUB(V(CP.x+.35+Math.sin(t*4)*.15,0,CP.z+.3),{pose:t>A('bergulat')?'walk':'sit',run:(t*2)%1,expr:t>A('bergulat')?'happy':'sleepy',blink:t<A('bergulat')?1:blinkAt(t)});
