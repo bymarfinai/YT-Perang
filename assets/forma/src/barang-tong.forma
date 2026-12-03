@@ -1,0 +1,7 @@
+# Barang YT-Perang — "tong" (dibuat oleh tools/forma/kit-barang.mjs)
+body = revolve([(0,0),(0.24,0),(0.259,0.09),(0.275,0.18),(0.289,0.27),(0.297,0.36),(0.3,0.45),(0.297,0.54),(0.289,0.63),(0.275,0.72),(0.259,0.81),(0.24,0.9),(0,0.9)], segs=18) | mat("planks", color=(0.5,0.36,0.22), roughness=0.85, metallic=0)
+hoop0 = torus(0.255,0.012,segs=18) | move(0,0,0.054) | mat("iron", color=(0.22,0.22,0.23), roughness=0.55, metallic=0.12)
+hoop1 = torus(0.288,0.012,segs=18) | move(0,0,0.234) | mat("iron", color=(0.22,0.22,0.23), roughness=0.55, metallic=0.12)
+hoop2 = torus(0.288,0.012,segs=18) | move(0,0,0.666) | mat("iron", color=(0.22,0.22,0.23), roughness=0.55, metallic=0.12)
+hoop3 = torus(0.255,0.012,segs=18) | move(0,0,0.846) | mat("iron", color=(0.22,0.22,0.23), roughness=0.55, metallic=0.12)
+head = cyl(0.225,0.02,segs=24) | move(0,0,0.875) | mat("oak2", color=(0.4,0.28,0.17), roughness=0.8, metallic=0)

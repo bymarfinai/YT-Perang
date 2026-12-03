@@ -6,7 +6,7 @@ TOWN.forEach(o=>o.visible=false);
 const SEA_Y=0,BED_Y=-60;
 // ---- ocean surface (animated waves, seen from above and below) ----
 const oceanG=new THREE.PlaneGeometry(600,600,90,90).rotateX(-Math.PI/2);const oceanBase=oceanG.attributes.position.array.slice();
-const ocean=mesh(oceanG,new THREE.MeshStandardMaterial({color:'#2f6f9e',roughness:.25,metalness:.05,side:THREE.DoubleSide}),false,true);scene.add(ocean);
+const ocean=mesh(oceanG,new THREE.MeshStandardMaterial({color:'#2f6f9e',roughness:.62,metalness:.05,side:THREE.DoubleSide}),false,true);scene.add(ocean);
 function waves(t,amp=1){const p=oceanG.attributes.position;for(let i=0;i<p.count;i++){const x=oceanBase[i*3],z=oceanBase[i*3+2];p.setY(i,(Math.sin(x*.08+t*1.1)*.35+Math.sin(z*.11+t*.8)*.3+Math.sin((x+z)*.21+t*1.7)*.12)*amp)}p.needsUpdate=true;oceanG.computeVertexNormals()}
 const foamM=new THREE.MeshBasicMaterial({color:'#eef6f8',transparent:true,opacity:.7,depthWrite:false});
 // ---- sea bed ----
@@ -51,6 +51,7 @@ const pier=new THREE.Group();{const w=new THREE.MeshStandardMaterial({map:rep(TX
   [[-2.8,-1.8],[2.8,-1.8],[-2.8,1.8],[2.8,1.8],[0,-1.8],[0,1.8]].forEach(([x,z])=>pier.add(mesh(new THREE.CylinderGeometry(.16,.16,3,8).translate(x,-.3,z),w)));
   [[-2.6,-1.6],[2.6,-1.6]].forEach(([x,z])=>pier.add(mesh(new THREE.CylinderGeometry(.12,.14,.4,10).translate(x,1.2,z),new THREE.MeshStandardMaterial({color:'#2b2e31'}))));
   const rope=mesh(new THREE.TorusGeometry(.35,.06,6,14).rotateX(Math.PI/2).translate(1.8,1.05,1.2),new THREE.MeshStandardMaterial({color:'#c9bc96',roughness:.9}));pier.add(rope);
+  [[-2.3,-1.4,'drum',0],[-1.7,-1.55,'drum-merah',.6],[-2.05,-.9,'drum',1.2],[2.1,-1.35,'peti',.3],[2.55,-.6,'peti-kecil',-.4],[1.6,-1.6,'tali',0]].forEach(([x,z,k,r],i)=>barang(k,{parent:pier,pos:[x,1.0,z],ry:r,seed:600+i}));
   pier.position.set(.6,0,20);scene.add(pier)}
 // ---- characters ----
 const tycoon=charCard('suit',1.85),spoke=charCard('suit',1.85),scoutC=charCard('scout',1.8),rep1=charCard('reporter',1.75);[tycoon,spoke,scoutC,rep1].forEach(c=>scene.add(c));

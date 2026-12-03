@@ -61,6 +61,13 @@
     ]
   },
   "glb": {
-    "fasad-belanda-kecil": "assets/forma/fasad-belanda-kecil.glb"
+    "fasad-belanda-kecil": "assets/forma/fasad-belanda-kecil.glb",
+    "barang-peti": "assets/forma/barang-peti.glb",
+    "barang-peti-kecil": "assets/forma/barang-peti-kecil.glb",
+    "barang-peti-tumpuk": "assets/forma/barang-peti-tumpuk.glb",
+    "barang-tong": "assets/forma/barang-tong.glb",
+    "barang-karung": "assets/forma/barang-karung.glb",
+    "barang-peti-rempah": "assets/forma/barang-peti-rempah.glb",
+    "barang-tali": "assets/forma/barang-tali.glb"
   }
 }

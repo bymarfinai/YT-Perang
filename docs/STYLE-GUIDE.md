@@ -336,3 +336,15 @@ Bangunan dan ruangan lama terlalu flat: dinding kotak polos, jendela tempelan ta
 - `makeRoom({...,kit:'mr-NNN-i'})` otomatis memakai cangkang Forma (dinding belakang + kiri, jendela, panel, lis, balok) dan tetap memakai penutup satu sisi, lampu, dan cahaya jendela bawaan `makeRoom`.
 - Aturan Forma yang perlu diingat: `add(x, at=[...])` menaruh salinan di posisi dalam frame saat itu, jadi `move()` harus ditulis SETELAH semua `add`; `inset()` cuma bisa di sisi yang cukup lebar.
 - Cangkang ruangan diberi `userData.room` supaya `qa-clip` tidak menganggap perabot di dalamnya "tembus".
+
+## 20. Barang kecil dari kit Forma + audit episode awal (4 Des 2026)
+User: "item kecil kaya box masih kotak-kotak", dan episode awal belum ikut skill terbaru. Hasil audit dan perbaikannya:
+- **Kit barang** `tools/forma/kit-barang.mjs` → `barang-*.glb` (27 item, ukuran asli): peti, peti-besar, peti-kecil, peti-tumpuk, drum, drum-merah, drum-olive, tong, karung, karung-rebah, karung-pasir, palet, amunisi, jerigen, lentera, ember, kardus, kardus-buka, peti-rempah, tali, jangkar, pagar, pagar-putih, tangga, bangku, rak, gerobak.
+- **Di story**: `barang('drum',{pos:[x,y,z],ry,s,seed,parent})` (= `formaActor('barang-drum',{texScale:.4})`). Lalu `node tools/forma/sync-glb.mjs NNN` untuk mendaftarkan GLB-nya di `meta.json` (juga menangkap `barang(k,…)` di dalam loop).
+- **Pakai untuk set dressing** di zona yang tertangkap kamera (sekitar spot Opa, dek, dermaga, lapangan), bukan di area yang tertutup gandum/vegetasi. Jangan ganti box yang dianimasikan (laci, tutup kardus) kalau API-nya dipakai story.
+- **Warna Forma = linear**, jadi tampil lebih terang dari hex di skrip. Warna cat (olive, dll.) ditulis lebih gelap dari target.
+- **Punggung bukit jauh** di `makeGround` sekarang berupa kubah memanjang searah cakrawala dengan puncak bergelombang, bukan kerucut (dulu terlihat seperti piramida putih). Ini berlaku untuk semua episode.
+- **Laut**: roughness laut buatan story (`ocean`) juga wajib ±.62. Nilai .2–.25 di 005, 007, 015, 016, dan 018 memunculkan kolom silau putih di tengah bawah layar.
+- **Galleon 1:1**: `PK.galleon` sekarang retourschip VOC dari rekonstruksi Batavia (dek ±45 m, 56,6 m dengan bowsprit, lebar 10,5 m, draft 5,1 m, air draught 30,5 m), diskala ×0,36 supaya pas dengan set lama. Isinya: lambung loft dengan tumblehome, spiegel (buritan datar) dengan jendela dan lentera, quarter gallery, 4 dek, wale hitam, 12 port meriam per sisi dengan tutup merah, beakhead + figurehead singa generik, 3 tiang + bowsprit, layar menggembung, shroud + ratline. Versi lama: `PK.galleonV1`. Bendera baru `'gb'` (Union Flag 1707) untuk kapal Inggris abad 18 (028).
+- **Pulau 007**: `isle()` (heightfield + pantai + warna berlapis + pads), menggantikan pulau silinder dan tanah kotak.
+- **Sisa audit (belum dikerjakan)**: port 001–003 ke `story.js`; aset 1:1 untuk pala, gedung Manhattan/`skyscraper` (007/008/024), kapal bor/pukat/kapal selam/capit (005); gedung CIA dan ruang lelang di 008; shot malam yang terlalu gelap (004, 007 smug).

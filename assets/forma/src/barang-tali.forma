@@ -1,0 +1,6 @@
+# Barang YT-Perang — "tali" (dibuat oleh tools/forma/kit-barang.mjs)
+coil0 = torus(0.25,0.022,segs=16) | move(0,0,0.022) | mat("rope", color=(0.62,0.52,0.34), roughness=0.95, metallic=0)
+coil1 = torus(0.205,0.022,segs=16) | move(0,0,0.032) | mat("rope", color=(0.62,0.52,0.34), roughness=0.95, metallic=0)
+coil2 = torus(0.16,0.022,segs=16) | move(0,0,0.022) | mat("rope", color=(0.62,0.52,0.34), roughness=0.95, metallic=0)
+coil3 = torus(0.115,0.022,segs=16) | move(0,0,0.032) | mat("rope", color=(0.62,0.52,0.34), roughness=0.95, metallic=0)
+end = tube([(0.25,0,0.03),(0.33,0.12,0.02),(0.42,0.1,0.02)], r=0.02) | mat("rope", color=(0.62,0.52,0.34), roughness=0.95, metallic=0)

@@ -47,5 +47,14 @@
       267.47
     ]
   },
-  "credits": []
+  "credits": [],
+  "glb": {
+    "barang-peti-tumpuk": "assets/forma/barang-peti-tumpuk.glb",
+    "barang-peti-kecil": "assets/forma/barang-peti-kecil.glb",
+    "barang-drum-olive": "assets/forma/barang-drum-olive.glb",
+    "barang-drum-merah": "assets/forma/barang-drum-merah.glb",
+    "barang-jerigen": "assets/forma/barang-jerigen.glb",
+    "barang-karung-rebah": "assets/forma/barang-karung-rebah.glb",
+    "barang-tong": "assets/forma/barang-tong.glb"
+  }
 }

@@ -443,6 +443,8 @@ function formaDress(root,o={}){const rnd=rng(o.seed??1),groups=new Map(),inv=new
   U.night=k=>U.litMats.forEach(m=>m.emissiveIntensity=1.6*k);if(o.night)U.night(o.night);return root}
 function formaActor(key,o={}){const g=glbActor(key,o);if(/^ruang-/.test(key))g.userData.room=true;   /* hollow shell: furniture inside is expected, qa-clip skips it */
   GLB_READY.then(()=>{if(g.children[0])formaDress(g.children[0],o);g.userData.night=k=>g.children[0]?.userData.night?.(k)});g.userData.night=()=>{};return g}
+/* small props from the Forma kit: barang('drum',{pos:[x,y,z],ry,s,parent}) — key resolves to 'barang-<key>' in meta.json glb */
+function barang(key,o={}){const g=formaActor('barang-'+key,{texScale:.4,seed:o.seed??1,...o});if(o.pos)g.position.set(...o.pos);if(o.ry)g.rotation.y=o.ry;if(o.s)g.scale.setScalar(o.s);(o.parent||scene).add(g);return g}
 function glbActor(key,o={}){const g=new THREE.Group();const U=g.userData;U.ready=false;
   GLB_READY.then(()=>{const src=GLB[key];if(!src)return;const m=THREE.SkeletonUtils.clone(src.scene);
     m.traverse(n=>{if(n.isMesh){n.castShadow=true;n.receiveShadow=true;n.frustumCulled=false;n.material=n.material.clone();if(o.palette&&n.geometry.attributes.color){const c=n.geometry.attributes.color,cs=o.palette.map(([a,b])=>[new THREE.Color(a),new THREE.Color(b)]),tmp=new THREE.Color();for(let i=0;i<c.count;i++){tmp.setRGB(c.getX(i),c.getY(i),c.getZ(i));let best=null,bd=1e9;cs.forEach(([a,b])=>{const d=(a.r-tmp.r)**2+(a.g-tmp.g)**2+(a.b-tmp.b)**2;if(d<bd){bd=d;best=b}});if(best&&bd<.02)c.setXYZ(i,best.r,best.g,best.b)}c.needsUpdate=true}}});
@@ -734,7 +736,10 @@ function makeGround(o={}){
     im.count=k;scene.add(im);out.tufts=im}
   // far ridges: layered silhouettes for depth
   if(o.ridges!==false){const rm=new THREE.MeshStandardMaterial({color:o.ridgeCol||K.c[0],roughness:1,flatShading:true});const rs=[];for(let i=0;i<26;i++){const a=i/26*Math.PI*2+hash2(i,1)*.2,r=S*(.55+hash2(i,2)*.25);const h=18+hash2(i,4)*38;
-      const cg=new THREE.ConeGeometry(28+hash2(i,6)*30,h,7,3);const cp=cg.attributes.position;for(let j=0;j<cp.count;j++){const yy=cp.getY(j);cp.setX(j,cp.getX(j)*(1+(hash2(j,i)-.5)*.25));cp.setY(j,yy+(hash2(i,j)-.5)*3*(yy<h/2-.1?1:0))}cg.computeVertexNormals();cg.translate(cx+Math.cos(a)*r,h/2-6+y0,cz+Math.sin(a)*r);rs.push(cg)}
+      /* rolling ridge, not a pyramid: half-dome stretched along the horizon ring, lumpy crest */
+      const rr=34+hash2(i,6)*30,cg=new THREE.SphereGeometry(rr,12,5,0,Math.PI*2,0,Math.PI/2);const cp=cg.attributes.position;
+      for(let j=0;j<cp.count;j++){const x=cp.getX(j),y=cp.getY(j),z=cp.getZ(j),k=1+(Math.sin(x*.09+i)*.5+Math.sin(z*.13+i*2)*.5)*.16;cp.setXYZ(j,x*k,y*k,z*k)}
+      cg.scale(2.3+hash2(i,7)*.9,h*.75/rr,1);cg.rotateY(-(a+Math.PI/2));cg.computeVertexNormals();cg.translate(cx+Math.cos(a)*r,y0-5,cz+Math.sin(a)*r);rs.push(cg)}
     const rdg=mesh(mergeGeos(rs),rm,false,false);scene.add(rdg);out.ridges=rdg}
   return out}
 /* ============ AMBIENT LIFE: clouds, birds, floating particles ============ */

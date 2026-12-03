@@ -62,6 +62,11 @@
     "perabot-lampu-gantung": "assets/forma/perabot-lampu-gantung.glb",
     "perabot-jam-dinding": "assets/forma/perabot-jam-dinding.glb",
     "perabot-meja-rapat": "assets/forma/perabot-meja-rapat.glb",
-    "perabot-telepon": "assets/forma/perabot-telepon.glb"
+    "perabot-telepon": "assets/forma/perabot-telepon.glb",
+    "barang-peti": "assets/forma/barang-peti.glb",
+    "barang-peti-kecil": "assets/forma/barang-peti-kecil.glb",
+    "barang-drum": "assets/forma/barang-drum.glb",
+    "barang-drum-merah": "assets/forma/barang-drum-merah.glb",
+    "barang-tali": "assets/forma/barang-tali.glb"
   }
 }

@@ -45,6 +45,8 @@ const doorsG=new THREE.Group();{const d=new THREE.MeshStandardMaterial({color:'#
   const lock=mesh(new THREE.BoxGeometry(.4,.45,.15).translate(0,1.7,.28),new THREE.MeshStandardMaterial({color:'#c9a03a',roughness:.35,metalness:.3}));doorsG.add(lock);doorsG.add(mesh(new THREE.TorusGeometry(.13,.04,6,14,Math.PI).translate(0,1.95,.28),ch));
   doorsG.position.set(AR.x+12,0,AR.z-9.8);scene.add(doorsG)}
 // ---- auction room (x=-60,z=40) ----
+/* set dressing (Forma kit): archive cartons stacked on the floor + a trolley-side crate */
+[[-1.8,1.6,'kardus',.2],[-2.3,2.1,'kardus',-.3],[-1.95,1.85,'kardus-buka',.9],[2.2,1.8,'kardus',.5],[2.6,1.3,'peti-kecil',-.2],[-6.5,-1.0,'kardus',0],[-6.3,-1.4,'kardus',.4],[6.4,-1.2,'palet',.1],[6.4,-1.2,'kardus',.0]].forEach(([x,z,k,r],i)=>barang(k,{pos:[AR.x+x,k==='kardus'&&i===8?.144:0,AR.z+z],ry:r,seed:500+i}));
 const AU=V(-60,0,40);{const fl=mesh(new THREE.PlaneGeometry(24,24).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({color:'#5a2a2a',roughness:.7}),false,true);fl.position.copy(AU).setY(.02);scene.add(fl);
   const dr=mesh(new THREE.BoxGeometry(14,6,.2),new THREE.MeshStandardMaterial({color:'#2a3a5a',roughness:.9}));dr.position.set(AU.x,3,AU.z-3);dr.scale.set(.8,.82,1);scene.add(dr)}
 const lect=mesh(prof([[-.6,0],[.6,0],[.5,1.15],[-.5,1.15]],.6,.03),new THREE.MeshStandardMaterial({map:rep(TX.wood,1,1),color:'#7a5536',roughness:.8}));lect.position.set(AU.x,0,AU.z-1);scene.add(lect);

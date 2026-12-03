@@ -1,0 +1,6 @@
+# Barang YT-Perang — "amunisi" (dibuat oleh tools/forma/kit-barang.mjs)
+can = box(0.3,0.16,0.16) | bevel(vertical,0.01) | move(0,0,0.08) | mat("olive", color=(0.235,0.259,0.161), roughness=0.6, metallic=0.05)
+lid = box(0.312,0.172,0.035) | bevel(sharp,0.006) | move(0,0,0.172) | mat("olive", color=(0.263,0.29,0.18), roughness=0.6, metallic=0.05)
+ribs = box(0.304,0.006,0.01) | add(box(0.304,0.006,0.01), at=[(0,0.164,0)]) | move(0,-0.082,0.04) | mat("olive", color=(0.235,0.259,0.161), roughness=0.6, metallic=0.05)
+latch = box(0.016,0.02,0.07) | move(0.156,0,0.145) | mat("iron", color=(0.22,0.22,0.23), roughness=0.55, metallic=0.12)
+handle = arc_tube(center=(0,0,0.2), rx=0.06, rz=0.035, start=-80, end=80, r=0.007) | mat("iron", color=(0.22,0.22,0.23), roughness=0.55, metallic=0.12)

@@ -38,7 +38,7 @@ const trail=mesh(new THREE.CylinderGeometry(.008,.008,1,4),new THREE.MeshBasicMa
 // ---- Atlantic (separate level y=-200) ----
 const SY=-200,SE=V(0,SY,0);
 const oceanG=new THREE.PlaneGeometry(600,600,80,80).rotateX(-Math.PI/2);const oB=oceanG.attributes.position.array.slice();
-const ocean=mesh(oceanG,new THREE.MeshStandardMaterial({color:'#2a5a7a',roughness:.2,metalness:.06}),false,true);ocean.position.y=SY;scene.add(ocean);
+const ocean=mesh(oceanG,new THREE.MeshStandardMaterial({color:'#2a5a7a',roughness:.62,metalness:.06}),false,true);ocean.position.y=SY;scene.add(ocean);
 function waves(t,a=1){const p=oceanG.attributes.position;for(let i=0;i<p.count;i++){const x=oB[i*3],z=oB[i*3+2];p.setY(i,(Math.sin(x*.06+t*1.1)*.6+Math.sin(z*.09+t*.8)*.5+Math.sin((x+z)*.18+t*1.7)*.18)*a)}p.needsUpdate=true;oceanG.computeVertexNormals()}
 const carrier=PK.iceCarrier({l:200});carrier.position.set(SE.x,SY,SE.z);carrier.rotation.y=.15;scene.add(carrier);
 const deckPlanes=[0,1,2].map(i=>{const p=PK.plane({body:'#5a6a7a'});p.scale.setScalar(1.6);p.position.set(SE.x-40+i*16,SY+4.5+1.1,SE.z-3+i*2);p.rotation.y=.15;scene.add(p);return p});

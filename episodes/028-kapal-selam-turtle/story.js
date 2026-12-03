@@ -8,8 +8,8 @@ makeGround({kind:'meadow',amp:1,hill:16,pads:[[0,0,24],[-40,0,12]],tufts:900,roc
 const SY=-200,SE=V(0,SY,0);const sea=makeSea({pos:SE,color:'#24465a'});
 {const sh=mesh(new THREE.PlaneGeometry(260,50).rotateX(-Math.PI/2),M(rep(TX.grass,30,6),'#5a7a4a'),false,true);sh.position.set(SE.x,SE.y+1,SE.z-110);scene.add(sh)}
 [...Array(7)].forEach((_,i)=>{const h=PK.dutchHouse?PK.dutchHouse():PK.suburbHouse();h.position.set(SE.x-40+i*12,SE.y+1,SE.z-100);scene.add(h)});
-const EG=V(SE.x+10,SE.y+.4,SE.z-30);const eagle=PK.galleon({trim:'#c9a03a'});eagle.scale.setScalar(3);eagle.position.copy(EG);eagle.rotation.y=.35;scene.add(eagle);
-const fleet=[[-40,-60,.2],[40,-70,-.3],[-88,-25,.5],[92,-30,-.1]].map(([dx,dz,ry])=>{const g=PK.galleon();g.scale.setScalar(2.4);g.position.set(SE.x+dx,SE.y+.4,SE.z+dz);g.rotation.y=ry;scene.add(g);return g});
+const EG=V(SE.x+10,SE.y+.4,SE.z-30);const eagle=PK.galleon({trim:'#c9a03a',flag:'gb'});eagle.scale.setScalar(3);eagle.position.copy(EG);eagle.rotation.y=.35;scene.add(eagle);
+const fleet=[[-40,-60,.2],[40,-70,-.3],[-88,-25,.5],[92,-30,-.1]].map(([dx,dz,ry])=>{const g=PK.galleon({flag:'gb'});g.scale.setScalar(2.4);g.position.set(SE.x+dx,SE.y+.4,SE.z+dz);g.rotation.y=ry;scene.add(g);return g});
 const lanterns=[];[[EG.x-8,EG.y+12,EG.z],[EG.x+14,EG.y+10,EG.z+4],[EG.x,EG.y+30,EG.z-3]].forEach(p=>{const l=new THREE.PointLight('#ffc878',0,26,1.5);l.position.set(...p);scene.add(l);lanterns.push(l)});
 const tur=PK.turtleSub();scene.add(tur);
 // ---- underwater set (UY=-400): ship's keel above, murky water ----
@@ -17,7 +17,7 @@ const UY=-400,UW=V(0,UY,0);
 {const surf=mesh(new THREE.PlaneGeometry(200,200).rotateX(Math.PI/2),new THREE.MeshBasicMaterial({color:'#3f6f86',side:THREE.DoubleSide,transparent:true,opacity:.92}),false,false);surf.position.set(0,UY+8,0);scene.add(surf);
  const bed=mesh(new THREE.PlaneGeometry(200,200).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({map:rep(TX.sand,20,20),color:'#3a4a3e',roughness:1}),false,true);bed.position.set(0,UY-8,0);scene.add(bed);
  const r=rng(8);const rocks=[];for(let i=0;i<40;i++)rocks.push(new THREE.IcosahedronGeometry(.6+r()*1.4,0).translate((r()-.5)*80,UY-7.6,(r()-.5)*60));scene.add(mesh(mergeGeos(rocks),new THREE.MeshStandardMaterial({color:'#2e3a32',flatShading:true})))}
-const hull=PK.galleon();hull.scale.setScalar(3);hull.position.set(0,UY+8.6,0);hull.rotation.y=Math.PI/2;scene.add(hull);hull.updateMatrixWorld(true);const KEELY=(()=>{let m=1e9;hull.traverse(o=>{if(o.isMesh){const b=new THREE.Box3().setFromObject(o),c=b.getCenter(V(0,0,0));if(Math.abs(c.x)<3&&Math.abs(c.z)<6)m=Math.min(m,b.min.y)}});return m<1e8?m:UY+6.5})();
+const hull=PK.galleon({flag:'gb'});hull.scale.setScalar(3);hull.position.set(0,UY+8.6,0);hull.rotation.y=Math.PI/2;scene.add(hull);hull.updateMatrixWorld(true);const KEELY=(()=>{let m=1e9;hull.traverse(o=>{if(o.isMesh){const b=new THREE.Box3().setFromObject(o),c=b.getCenter(V(0,0,0));if(Math.abs(c.x)<3&&Math.abs(c.z)<6)m=Math.min(m,b.min.y)}});return m<1e8?m:UY+6.5})();
 const uwL=new THREE.PointLight('#9ad0e0',220,40,1.2);uwL.position.set(2,UY+4,6);scene.add(uwL);
 const tur2=PK.turtleSub();scene.add(tur2);const TURY=KEELY-tur2.userData.drillTop-.02;
 // ---- Saybrook workshop (x=-40) ----
@@ -46,7 +46,7 @@ const aq=new THREE.Group();aq.position.copy(BM);scene.add(aq);aq.visible=false;
 {aq.add(mesh(new THREE.BoxGeometry(.8,.03,.34).translate(0,.015,0),new THREE.MeshStandardMaterial({map:rep(TX.sand,2,1),color:'#a89a72'})));
  const wt=mesh(new THREE.BoxGeometry(.8,.3,.34).translate(0,.18,0),new THREE.MeshStandardMaterial({color:'#2f6f8a',transparent:true,opacity:.5,roughness:.4,depthWrite:false}),false,false);aq.add(wt);
  const fr=new THREE.MeshStandardMaterial({color:'#3a2a1e'});[[-.4,0],[.4,0]].forEach(([x])=>{aq.add(mesh(new THREE.BoxGeometry(.015,.34,.35).translate(x,.17,0),fr))})}
-const mShip=PK.galleon();{const b=new THREE.Box3().setFromObject(mShip);mShip.scale.setScalar(.34/Math.max(.01,b.max.x-b.min.x))}mShip.position.set(.1,.33,0);aq.add(mShip);
+const mShip=PK.galleon({flag:'gb'});{const b=new THREE.Box3().setFromObject(mShip);mShip.scale.setScalar(.34/Math.max(.01,b.max.x-b.min.x))}mShip.position.set(.1,.33,0);aq.add(mShip);
 const mTur=PK.turtleSub();{const b=new THREE.Box3().setFromObject(mTur);mTur.scale.setScalar(.05/Math.max(.01,b.max.y-b.min.y))}aq.add(mTur);
 const kos=new THREE.Group();kos.position.copy(BM);scene.add(kos);kos.visible=false;
 {const wd=new THREE.MeshStandardMaterial({map:rep(TX.wood,1,2),color:'#7a5232',roughness:.8});kos.add(mesh(new THREE.BoxGeometry(.4,.02,.3).translate(0,.01,0),wd));[[-.19,0],[.19,0]].forEach(([x])=>kos.add(mesh(new THREE.BoxGeometry(.02,.46,.3).translate(x,.24,0),wd)));kos.add(mesh(new THREE.BoxGeometry(.4,.02,.3).translate(0,.47,0),wd));kos.add(mesh(new THREE.BoxGeometry(.4,.46,.02).translate(0,.24,-.14),wd));

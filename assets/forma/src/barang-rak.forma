@@ -1,0 +1,4 @@
+# Barang YT-Perang — "rak" (dibuat oleh tools/forma/kit-barang.mjs)
+uprights = box(0.06,0.06,2.2) | add(box(0.06,0.06,2.2), at=[(2,0,0),(0,0.6,0),(2,0.6,0)]) | move(-1,-0.3,1.1) | mat("paint", color=(0.184,0.29,0.416), roughness=0.6, metallic=0.05)
+beams = box(2,0.05,0.09) | move(0,0,0.15) | add(box(2,0.05,0.09), at=[(0,0,0.9)]) | add(box(2,0.05,0.09), at=[(0,0,1.65)]) | add(box(2,0.05,0.09) | move(0,0.6,0.15)) | add(box(2,0.05,0.09) | move(0,0.6,0.9)) | add(box(2,0.05,0.09) | move(0,0.6,1.65)) | move(0,-0.3,0) | mat("paint", color=(0.769,0.416,0.141), roughness=0.6, metallic=0.05)
+decks = box(2,0.6,0.025) | array(3,(0,0,0.75)) | move(0,0,0.2) | mat("planks", color=(0.5,0.36,0.22), roughness=0.85, metallic=0)

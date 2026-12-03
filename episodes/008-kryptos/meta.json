@@ -66,6 +66,10 @@
     "perabot-kursi": "assets/forma/perabot-kursi.glb",
     "perabot-radio": "assets/forma/perabot-radio.glb",
     "perabot-mesin-tik": "assets/forma/perabot-mesin-tik.glb",
-    "perabot-peta-dinding": "assets/forma/perabot-peta-dinding.glb"
+    "perabot-peta-dinding": "assets/forma/perabot-peta-dinding.glb",
+    "barang-peti-kecil": "assets/forma/barang-peti-kecil.glb",
+    "barang-palet": "assets/forma/barang-palet.glb",
+    "barang-kardus": "assets/forma/barang-kardus.glb",
+    "barang-kardus-buka": "assets/forma/barang-kardus-buka.glb"
   }
 }

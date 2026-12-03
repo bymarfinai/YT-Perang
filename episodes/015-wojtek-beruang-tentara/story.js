@@ -28,7 +28,7 @@ const heldCrate=PK.ammoCrate();scene.add(heldCrate);
 // ---- the troop ship (separate sea level, y=-200) ----
 const SY=-200,SE=V(0,SY,0);
 const oceanG=new THREE.PlaneGeometry(420,420,70,70).rotateX(-Math.PI/2);const oB=oceanG.attributes.position.array.slice();
-const ocean=mesh(oceanG,new THREE.MeshStandardMaterial({color:'#2f6f9e',roughness:.22,metalness:.06}),false,true);ocean.position.y=SY;scene.add(ocean);
+const ocean=mesh(oceanG,new THREE.MeshStandardMaterial({color:'#2f6f9e',roughness:.62,metalness:.06}),false,true);ocean.position.y=SY;scene.add(ocean);
 function waves(t){const p=oceanG.attributes.position;for(let i=0;i<p.count;i++){const x=oB[i*3],z=oB[i*3+2];p.setY(i,Math.sin(x*.08+t*1.1)*.35+Math.sin(z*.11+t*.8)*.3+Math.sin((x+z)*.21+t*1.7)*.12)}p.needsUpdate=true;oceanG.computeVertexNormals()}
 const ship=PK.cargoShip({kind:'troop',hull:'#5a6470',l:44});ship.position.set(SE.x,SY,SE.z);scene.add(ship);
 const ship2=PK.cargoShip({kind:'troop',hull:'#4a525c',l:38});ship2.position.set(SE.x-70,SY,SE.z-90);ship2.rotation.y=.2;scene.add(ship2);

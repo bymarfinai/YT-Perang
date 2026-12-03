@@ -24,8 +24,11 @@ const tgun=PK.lewisGun();tgun.position.set(-1.9,2.05,0);tgun.scale.setScalar(1.2
 const gun=PK.lewisGun();gun.position.set(3.4,.72,-1.0);gun.rotation.y=Math.PI/2+.25;gun.scale.setScalar(1.3);scene.add(gun);
 const gunPos=V(3.4,.72,-1.0);
 // ammo crates + casings
-const crates=new THREE.Group();{const w=new THREE.MeshStandardMaterial({map:rep(TX.wood,1,1),color:'#7a6a44',roughness:.9});[[0,0,0],[.9,0,.1],[.45,.5,.05]].forEach(([x,y,z])=>{crates.add(mesh(new THREE.BoxGeometry(.8,.48,.5).translate(x,y+.24,z),w));crates.add(mesh(new THREE.BoxGeometry(.82,.06,.52).translate(x,y+.3,z),new THREE.MeshStandardMaterial({color:'#4a3a2a'})))});
+const crates=new THREE.Group();{barang('peti-tumpuk',{parent:crates,seed:61});barang('peti-kecil',{parent:crates,pos:[.45,1.0,.02],ry:.25,seed:62});
+  barang('peti-kecil',{parent:crates,pos:[1.95,0,.35],ry:.5,seed:64});barang('tong',{parent:crates,pos:[-.85,0,.3],seed:65});
   crates.position.set(2.2,0,.2);scene.add(crates)}
+/* set dressing (Forma kit) in the gun clearing: fuel drums, jerrycans, a sack */
+barang('drum-olive',{pos:[6.7,0,-3.3],seed:71});barang('drum-merah',{pos:[7.25,0,-2.75],ry:.7,seed:72});barang('jerigen',{pos:[6.35,0,-2.55],ry:.3,seed:73});barang('jerigen',{pos:[6.75,0,-2.3],ry:-.4,seed:74});barang('karung-rebah',{pos:[1.3,0,-3.2],ry:.4,seed:75});
 const casingsList=[];{const r=rng(66);for(let i=0;i<220;i++)casingsList.push([4.3+(r()-.5)*1.4,.03,-.6+(r()-.5)*1.0,r()*6,1])}
 const casG=new THREE.Group();casG.add(mesh(new THREE.CylinderGeometry(.012,.012,.07,6).rotateZ(Math.PI/2),new THREE.MeshStandardMaterial({color:'#d8b25a',roughness:.3,metalness:.3})));const casings=scatter(casG,casingsList);
 // FX: muzzle flash, dust puffs, smoke puff (jam)

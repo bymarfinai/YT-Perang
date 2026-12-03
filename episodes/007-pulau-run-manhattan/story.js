@@ -5,22 +5,38 @@ ENVOPT={particles:'leaves',birds:6,wind:1,clouds:false,_cn:18};
 TOWN.forEach(o=>o.visible=false);
 // ---- ocean ----
 const oceanG=new THREE.PlaneGeometry(1600,900,120,70).rotateX(-Math.PI/2);oceanG.translate(300,0,0);const oceanBase=oceanG.attributes.position.array.slice();
-const ocean=mesh(oceanG,new THREE.MeshStandardMaterial({color:'#2a8bb0',roughness:.25,metalness:.05}),false,true);scene.add(ocean);
+const ocean=mesh(oceanG,new THREE.MeshStandardMaterial({color:'#2a8bb0',roughness:.62,metalness:.05}),false,true);scene.add(ocean);
 function waves(t){const p=oceanG.attributes.position;for(let i=0;i<p.count;i++){const x=oceanBase[i*3],z=oceanBase[i*3+2];p.setY(i,Math.sin(x*.07+t*1.0)*.25+Math.sin(z*.09+t*.8)*.2)}p.needsUpdate=true;oceanG.computeVertexNormals()}
 // ---- islands ----
-function island(r,h,o={}){const g=new THREE.Group();const geo=new THREE.CylinderGeometry(r*.25,r,h,28,6);const p=geo.attributes.position;const rr=rng(o.seed||1);
-  for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i),y=p.getY(i);const n=1+(Math.sin(Math.atan2(z,x)*5+o.seed)*.08)+(rr()-.5)*.05;p.setX(i,x*n);p.setZ(i,z*n);if(y>h/2-.01)p.setY(i,y+(rr()-.5)*.4)}geo.computeVertexNormals();
-  g.add(mesh(geo.translate(0,h/2-1,0),M(rep(TX.grass,6,3),o.green||'#5f8a3e'),false,true));
-  const beach=mesh(new THREE.CylinderGeometry(r*1.08,r*1.18,1.4,32).translate(0,-.5,0),M(rep(TX.sand,8,2),'#ead9a6'),false,true);g.add(beach);return g}
-const RUN=V(0,0,0);const runIs=island(14,5,{seed:3});runIs.position.copy(RUN);scene.add(runIs);
-{const r=rng(707),palms=[],trees=[];for(let i=0;i<26;i++){const a=r()*6.28,d=4+r()*8;if(Math.hypot(Math.cos(a)*d-2,Math.sin(a)*d-4)<7)continue;(i%2?palms:trees).push([Math.cos(a)*d,4+Math.max(0,(8-d))*.15-1,Math.sin(a)*d,r()*6,.6+r()*.3])}
-  scatter(PK.palm(7),palms);scatter(PK.jungleTree(6,{leaf:'#2f6b34'}),trees)}
+function island(r,h,o={}){return isle({rx:r,rz:r*(o.rz??1),h,seed:o.seed||1,pads:o.pads,plat:o.plat,sq:o.sq,green:o.green})}
+/* heightfield island: sandy shore ring, layered grass/forest colours, lumpy outline; pads = [[x,z,r,y]] flattened spots (local) */
+function isle(o){const {rx,rz,h,seed=1}=o,sq=o.sq||2,plat=o.plat??.5,pads=o.pads||[],NX=Math.round(clamp(rx/1.3,40,110)),NZ=Math.round(clamp(rz/1.3,40,90));
+  const g=new THREE.PlaneGeometry(rx*2.5,rz*2.5,NX,NZ).rotateX(-Math.PI/2),p=g.attributes.position,col=new Float32Array(p.count*3),c=new THREE.Color();
+  const sand=new THREE.Color('#e6d39c'),wet=new THREE.Color('#bfa877'),gr=new THREE.Color(o.green||'#5f8f3e'),gr2=new THREE.Color('#3f6f32'),rock=new THREE.Color('#8a8272');
+  const H=(x,z)=>{const a=Math.atan2(z/rz,x/rx),e=Math.pow(Math.pow(Math.abs(x/rx),sq)+Math.pow(Math.abs(z/rz),sq),1/sq)*(1+(fbm(Math.cos(a)*2+seed,Math.sin(a)*2+seed*.7,3)-.5)*.34);
+    let y=h*(1-sstep(plat,1.0,e))+(fbm(x*.09+seed,z*.09-seed,3)-.5)*h*.35*(1-sstep(.7,1,e))-2.2*sstep(.92,1.25,e)+.9*(1-sstep(.86,1.02,e))*sstep(.7,.9,e)*0;
+    for(const [px,pz,pr,py] of pads){const d=Math.hypot(x-px,z-pz),k=1-sstep(pr*.7,pr*1.35,d);y=lerp(y,py,k)}return y};
+  for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i),y=H(x,z);p.setY(i,y);const n=fbm(x*.21+3,z*.21+seed,2);
+    if(y<.25)c.copy(wet);else if(y<.75)c.copy(sand).lerp(wet,clamp((.75-y)*1.2)*.3);else{c.copy(gr).lerp(gr2,clamp(n*1.3-.2));c.lerp(sand,clamp((1.2-y)/.45))}
+    col[i*3]=c.r;col[i*3+1]=c.g;col[i*3+2]=c.b}
+  g.setAttribute('color',new THREE.BufferAttribute(col,3));g.computeVertexNormals();const nr=g.attributes.normal;
+  for(let i=0;i<p.count;i++){if(nr.getY(i)<.72&&p.getY(i)>.9){c.setRGB(col[i*3],col[i*3+1],col[i*3+2]).lerp(rock,.65);col[i*3]=c.r;col[i*3+1]=c.g;col[i*3+2]=c.b}}
+  const m=mesh(g,new THREE.MeshStandardMaterial({map:rep(TX.grass,rx/3,rz/3),vertexColors:true,roughness:.95}),false,true);m.userData.noclip=1;
+  const grp=new THREE.Group();grp.add(m);grp.userData.H=H;return grp}
+const RUN=V(0,0,0);const runIs=island(15,4.6,{seed:3,pads:[[2,4,6.2,4]],plat:.42});runIs.position.copy(RUN);scene.add(runIs);
+{const r=rng(707),palms=[],trees=[];for(let i=0;i<26;i++){const a=r()*6.28,d=4+r()*8;if(Math.hypot(Math.cos(a)*d-2,Math.sin(a)*d-4)<7)continue;{const x=Math.cos(a)*d,z=Math.sin(a)*d;(i%2?palms:trees).push([x,runIs.userData.H(x,z)-.05,z,r()*6,.6+r()*.3])}}
+  scatter(PK.palm(7),palms);scatter(PK.jungleTree(6,{leaf:'#3f8a46'}),trees)}
 const volcano=new THREE.Group();{const g=new THREE.CylinderGeometry(4,26,30,32,8,true);const p=g.attributes.position;for(let i=0;i<p.count;i++){const y=p.getY(i);const n=1+Math.sin(Math.atan2(p.getZ(i),p.getX(i))*7)*.05;p.setX(i,p.getX(i)*n);p.setZ(i,p.getZ(i)*n)}g.computeVertexNormals();
   volcano.add(mesh(g.translate(0,14,0),M(rep(TX.grass,8,8),'#4f7a3a'),false,true));volcano.add(mesh(new THREE.CircleGeometry(4,20).rotateX(-Math.PI/2).translate(0,29,0),new THREE.MeshStandardMaterial({color:'#3a2e2a'})));volcano.position.set(-70,-1,-70);scene.add(volcano)}
-const neira=island(16,4,{seed:7});neira.position.set(55,0,-40);scene.add(neira);
+const neira=island(17,3.6,{seed:7,rz:.8,pads:[[1,-3,9,3]],plat:.45});neira.position.set(55,0,-40);scene.add(neira);
 const VIL=[];[[-4,-3,.3],[2,-6,-.4],[6,-1,.8],[-2,3,1.2]].forEach(([x,z,r])=>{const h=PK.stiltHouse();h.position.set(55+x,3,-40+z);h.rotation.y=r;scene.add(h);VIL.push(h)});
 // English fort on Run: palisade ring + flag + two cannons
-const fort=new THREE.Group();{const w=new THREE.MeshStandardMaterial({color:'#7a5a3a',roughness:.95});const posts=[];for(let i=0;i<40;i++){const a=i/40*Math.PI*2;posts.push(new THREE.CylinderGeometry(.18,.2,2.6,6).translate(Math.cos(a)*4.5,1.3,Math.sin(a)*4.5))}fort.add(mesh(mergeGeos(posts),w));
+const fort=new THREE.Group();{const w=new THREE.MeshStandardMaterial({color:'#5a4430',roughness:.95});const posts=[],tips=[],rails=[],rr=rng(41);for(let i=0;i<56;i++){const a=i/56*Math.PI*2;if(Math.abs(a-Math.PI*.5)<.22)continue;const hh=2.3+rr()*.5,R=4.5+(rr()-.5)*.12,x=Math.cos(a)*R,z=Math.sin(a)*R;
+    posts.push(new THREE.CylinderGeometry(.16,.19,hh,7).rotateZ((rr()-.5)*.06).translate(x,hh/2,z));tips.push(new THREE.ConeGeometry(.17,.45,7).translate(x,hh+.22,z))}
+  for(let i=0;i<28;i++){const a0=i/28*Math.PI*2,a1=(i+1)/28*Math.PI*2;if(Math.abs((a0+a1)/2-Math.PI*.5)<.25)continue;[.7,1.8].forEach(y=>rails.push(PK.rodGeo(V(Math.cos(a0)*4.25,y,Math.sin(a0)*4.25),V(Math.cos(a1)*4.25,y,Math.sin(a1)*4.25),.07,5)))}
+  fort.add(mesh(mergeGeos(posts),M(rep(TX.wood,1,3),'#7a5e40')));fort.add(mesh(mergeGeos(tips),new THREE.MeshStandardMaterial({color:'#5e4630',roughness:.95})));fort.add(mesh(mergeGeos(rails),new THREE.MeshStandardMaterial({color:'#4e3a26',roughness:.95})));
+  [-1,1].forEach(k=>fort.add(mesh(new THREE.CylinderGeometry(.22,.24,3.4,7).translate(k*.75,1.7,4.5),new THREE.MeshStandardMaterial({color:'#4e3a26'}))));
+  [[-2.6,-1.8,'peti'],[-2.1,-2.5,'tong'],[2.8,-1.2,'karung'],[3.1,-.6,'karung'],[2.4,-2.2,'peti-kecil'],[-.6,-2.9,'tali']].forEach(([x,z,k],i)=>barang(k,{parent:fort,pos:[x,0,z],ry:i*.9,seed:400+i}));
   fort.add(mesh(new THREE.CylinderGeometry(.08,.08,7,6).translate(0,3.5,0),w));const fl=PK.flag('en',2.2,1.4);fl.position.set(0,6.4,0);fort.add(fl);fort.userData.flag=fl;
   [-1,1].forEach(k=>{const c=PK.oldCannon();c.position.set(k*2.5,0,3.2);c.rotation.y=-Math.PI/2+k*.3;fort.add(c)});fort.position.set(2,4,4);scene.add(fort)}
 // ships
@@ -38,7 +54,7 @@ const bal=PK.balance();bal.position.set(SHOW.x+6,.6,SHOW.z);bal.scale.setScalar(
 const goldM=new THREE.MeshStandardMaterial({color:'#e3bf55',roughness:.25,metalness:.6});const gold=new THREE.Group();[[0,0],[.5,0],[.25,.22]].forEach(([x,y])=>gold.add(mesh(prof([[-.22,0],[.22,0],[.16,.2],[-.16,.2]],.7,.02).translate(x-.25,y,0),goldM)));bal.userData.pans[0].add(gold);gold.position.y=-1.18;
 const smallNut=PK.nutmeg();smallNut.scale.setScalar(.35);smallNut.position.y=-.85;bal.userData.pans[1].add(smallNut);
 // ---- New Amsterdam (x=300) → Manhattan ----
-const NA=V(300,0,0);const naLand=mesh(new THREE.BoxGeometry(90,3,60),M(rep(TX.grass,16,10),'#6f8f4a'),false,true);naLand.position.set(NA.x,.4,NA.z-12);scene.add(naLand);
+const NA=V(300,0,0);const naLand=isle({rx:47,rz:32,h:1.9,seed:11,sq:5,plat:.86,green:'#6f9a4a'});naLand.position.set(NA.x,0,NA.z-12);scene.add(naLand);
 const naShore=mesh(new THREE.BoxGeometry(92,1.4,2),M(rep(TX.stone,30,1),'#9a8f80'));naShore.position.set(NA.x,1.2,NA.z+18.6);scene.add(naShore);
 const NAH=new THREE.Group();scene.add(NAH);const cols=['#b56a4e','#9a5a40','#c98a5a','#8a4a38','#b87a5a'];
 for(let i=0;i<9;i++){const h=formaActor('fasad-belanda-kecil',{seed:70+i,lit:.25,tint:['#ffd8c8','#ffe8c0','#f0d0c8','#ffffff','#e8c8b8'][i%5]});h.position.set(NA.x-20+i*4.2,1.9,NA.z+8);h.scale.setScalar(.66);NAH.add(h)}
@@ -51,7 +67,7 @@ const SKY=new THREE.Group();scene.add(SKY);{const r=rng(77);for(let i=0;i<34;i++
 // ---- hook diorama (x=600): two miniature islands swapping places ----
 const DIO=V(600,0,0);const dioMan=new THREE.Group(),dioRun=new THREE.Group();scene.add(dioMan,dioRun);
 {const base=mesh(new THREE.CylinderGeometry(6,6.6,1.6,24),M(rep(TX.stone,6,1),'#8a8f96'));base.position.y=.2;dioMan.add(base);const r=rng(9);for(let i=0;i<14;i++){const b=PK.skyscraper({w:1+r(),d:1+r(),h:5+r()*12,tiers:2,spire:i===3});b.position.set((r()-.5)*8,1,(r()-.5)*7);dioMan.add(b)}
-  const ri=island(4,2.2,{seed:5});dioRun.add(ri);const pl=PK.palm(3);pl.position.set(.5,1.2,0);dioRun.add(pl);const pl2=PK.palm(2.6);pl2.position.set(-1.2,1.2,.8);dioRun.add(pl2)}
+  const ri=island(4,1.3,{seed:5,plat:.5});dioRun.add(ri);const pl=PK.palm(3);pl.position.set(.5,1.2,0);dioRun.add(pl);const pl2=PK.palm(2.6);pl2.position.set(-1.2,1.2,.8);dioRun.add(pl2)}
 const stageDeck=new THREE.Group();{const w=new THREE.MeshStandardMaterial({map:rep(TX.wood,4,2),color:'#8a6a44',roughness:.9});stageDeck.add(mesh(new THREE.BoxGeometry(9,.6,5).translate(0,.7,0),w));
   for(let i=0;i<6;i++)stageDeck.add(mesh(new THREE.CylinderGeometry(.15,.15,3,8).translate(-4+i*1.6,-.6,(i%2?2.2:-2.2)),w));stageDeck.position.set(DIO.x+.6,0,15);scene.add(stageDeck)}
 const dioFlags=[];[[dioRun,'nl',[.5,2.2,-1.5]],[dioMan,'en',[0,1,-3.2]]].forEach(([isl,k,[x,y,z]])=>{const pole=mesh(new THREE.CylinderGeometry(.05,.05,4,6).translate(x,y+2,z),new THREE.MeshStandardMaterial({color:'#5a4a3a'}));isl.add(pole);const f=PK.flag(k,1.6,1);f.position.set(x,y+3.5,z);isl.add(f);dioFlags.push([pole,f])});
@@ -72,6 +88,9 @@ const stockCard=cardMesh(560,460,2.0,(g,s)=>{const k=s.k||0;cardPaper(g,560,460)
 makeMist([{c:V(0,0,-160),r:[300,50],n:22,s:[40,80],y:[1,8],op:.28},{c:V(200,0,-60),r:[600,300],n:22,s:[60,120],y:[70,110],op:.4,drift:3}],{seed:7});
 const DK=DIO.clone().add(V(.6,1.0,15));   /* top of the stage deck */
 // ---- treaty: a signing desk on the deck, the treaty on it, a wax seal comes down ----
+/* set dressing (Forma kit): spice cargo on the stage deck + the New Amsterdam quay */
+[[-3.4,-1.7,'peti-rempah',.3],[-3.9,-.5,'karung',0],[-3.5,-.15,'karung',1],[3.65,-1.75,'tong',0],[3.05,-1.95,'tong',1],[3.7,1.55,'tali',0]].forEach(([x,z,k,r],i)=>barang(k,{pos:DK.clone().add(V(x,0,z)).toArray(),ry:r,seed:300+i}));
+[[-17,'tong'],[-16.2,'tong'],[-12,'peti-tumpuk'],[-4,'karung'],[-3.4,'karung'],[3,'peti'],[8.5,'tong'],[15,'peti-rempah'],[19,'tali']].forEach(([x,k],i)=>barang(k,{pos:[NA.x+x,1.9,NA.z+14.2+(i%2)*.6],ry:i*.7,seed:320+i,parent:NAH}));
 const TD=PK.desk();TD.position.copy(DK).add(V(1.55,0,.6));TD.rotation.y=-.3;scene.add(TD);TD.visible=false;
 const tPaper=new THREE.Mesh(new THREE.PlaneGeometry(.34,.45).rotateX(-Math.PI/2),treatyCard.material);tPaper.position.set(0,.81,.02);TD.add(tPaper);
 const seal=new THREE.Group();{const b=new THREE.MeshStandardMaterial({color:'#6a3a20',roughness:.6});seal.add(mesh(new THREE.CylinderGeometry(.035,.045,.05,16).translate(0,.025,0),new THREE.MeshStandardMaterial({color:'#c9a03a',metalness:.6,roughness:.3})));seal.add(mesh(new THREE.CylinderGeometry(.02,.03,.16,10).translate(0,.13,0),b));seal.add(mesh(new THREE.SphereGeometry(.035,12,10).translate(0,.23,0),b))}TD.add(seal);

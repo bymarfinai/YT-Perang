@@ -41,7 +41,7 @@ const tkL=new THREE.SpotLight('#fff2d6',140,22,.6,.5,1.2);tkL.position.set(TK.x+
 // ---- Baltimore port (separate level y=-200) ----
 const SY=-200,PT=V(0,SY,0),QY=SY+2;
 const oceanG=new THREE.PlaneGeometry(420,420,60,60).rotateX(-Math.PI/2);const oB=oceanG.attributes.position.array.slice();
-const ocean=mesh(oceanG,new THREE.MeshStandardMaterial({color:'#2f5f7e',roughness:.22,metalness:.06}),false,true);ocean.position.set(0,SY,60);scene.add(ocean);
+const ocean=mesh(oceanG,new THREE.MeshStandardMaterial({color:'#2f5f7e',roughness:.62,metalness:.06}),false,true);ocean.position.set(0,SY,60);scene.add(ocean);
 function waves(t){const p=oceanG.attributes.position;for(let i=0;i<p.count;i++){const x=oB[i*3],z=oB[i*3+2];p.setY(i,Math.sin(x*.08+t*1.1)*.22+Math.sin(z*.11+t*.8)*.2)}p.needsUpdate=true;oceanG.computeVertexNormals()}
 const quay=mesh(new THREE.BoxGeometry(160,6,60),M(rep(TX.concrete,40,16),'#a8a49a'));quay.position.set(0,QY-3,-24);scene.add(quay);
 {const edge=mesh(new THREE.BoxGeometry(160,.3,.5),M(null,'#d8c040'));edge.position.set(0,QY+.15,5.8);scene.add(edge)}
