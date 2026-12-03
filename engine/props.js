@@ -315,6 +315,64 @@
       return g;
     }
 
+    /* ---- Emu (Dromaius novaehollandiae), 3D, built 1:1 in metres from field-guide figures.
+       Real: standing height 1.5–1.9 m (head), back ≈ 1.25–1.35 m, body ≈ 0.95 m long × 0.45 m wide, neck ≈ 0.6 m,
+       tarsus ≈ 0.45 m, three forward toes, shaggy drooping double-shafted plumage (brown-grey, darker tips), dark head,
+       bluish skin showing on the throat, short broad dark bill, reddish-brown eye. x = forward, y = up.
+       API: userData.pose({run:0..1 phase, running, peck:0..1, look, angry, helmet}) — legs are solved by 2-bone IK each call. */
+    function emu(o = {}) {
+      const g = new THREE.Group(), fea = std('#7d6a58', .95), feaD = std('#4f4238', .95), feaL = std('#a08a74', .95), skin = std('#5f78a8', .6), head = std('#3b3534', .9), bill = std('#2a2526', .5), leg = std('#8a857b', .75), claw = std('#2a2626', .4);
+      const body = new THREE.Group(); body.position.y = 1.02; g.add(body);
+      // core volume: a tilted egg (rump low, chest high), then shaggy drooping blades hung over it
+      add(body, new THREE.SphereGeometry(1, 20, 14).scale(.5, .34, .25), fea, 0, .02, 0).rotation.z = .12;
+      const rnd = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
+      const L = [], D = [], LL = [], q = new THREE.Quaternion(), mtx = new THREE.Matrix4(), one = V(1, 1, 1);
+      // hair-like drooping strands over the whole egg (top ones sweep back, side ones hang): the emu 'mop'
+      for (let i = 0; i < 620; i++) { const th = Math.acos(1 - 2 * rnd()), ph = rnd() * Math.PI * 2; const n = V(Math.cos(th), Math.sin(th) * Math.cos(ph), Math.sin(th) * Math.sin(ph));
+        if (n.y < -.55) continue; const p = V(n.x * .48, n.y * .32 + .02, n.z * .24);
+        const nn = V(n.x / .48, n.y / .32, n.z / .24).normalize(), want = V(-.7, -1, 0), tg = want.clone().sub(nn.clone().multiplyScalar(want.dot(nn)));
+        const dir = tg.normalize().add(nn.clone().multiplyScalar(.12 + (n.y < 0 ? .22 : 0))).normalize(); const len = .14 + rnd() * .12 + (n.y < .1 ? .1 : 0);
+        const bl = new THREE.ConeGeometry(.04 + rnd() * .025, len, 4); bl.translate(0, -len / 2, 0); bl.scale(1, 1, .3);
+        q.setFromUnitVectors(V(0, -1, 0), dir); bl.applyMatrix4(mtx.compose(p, q, one)); const r = rnd(); (r < .28 ? D : r < .42 ? LL : L).push(bl); }
+      merged(body, L, fea); merged(body, D, feaD); merged(body, LL, feaL);
+      // neck: 4 segments (shared pivot chain) — base at the chest, curving up to the head
+      const nk = [], nb = new THREE.Group(); nb.position.set(.36, .2, 0); body.add(nb); let par = nb;
+      const segL = [.17, .16, .15, .13], segR = [.07, .056, .048, .042];
+      segL.forEach((l, i) => { const s = new THREE.Group(); s.position.y = i ? segL[i - 1] : 0; par.add(s); add(s, new THREE.CapsuleGeometry(segR[i], l, 4, 10).translate(0, l / 2, 0), i < 1 ? fea : head); if (i >= 1) add(s, new THREE.CapsuleGeometry(segR[i] * .7, l * .9, 4, 8).translate(0, l / 2, 0), skin, segR[i] * .42, 0, 0); nk.push(s); par = s; });
+      merged(nk[0], [...Array(16)].map((_, i) => { const c = new THREE.ConeGeometry(.03, .16, 4); c.translate(0, -.08, 0); c.rotateZ(Math.PI - .4 + (i % 4) * .1); c.rotateY(i / 16 * Math.PI * 2); return at(c, 0, .12, 0); }), fea);
+      // head + bill + eye + brow
+      const hd = new THREE.Group(); hd.position.y = segL[3]; par.add(hd);
+      add(hd, new THREE.SphereGeometry(1, 14, 10).scale(.085, .06, .055), head, .02, .03, 0);
+      const bl = new THREE.SphereGeometry(1, 12, 6).scale(.075, .016, .026); add(hd, bl, bill, .11, .02, 0); add(hd, new THREE.SphereGeometry(1, 12, 6).scale(.07, .012, .022), bill, .105, .002, 0);
+      const eyes = []; [-1, 1].forEach(k => { add(hd, new THREE.SphereGeometry(.016, 10, 8), std('#b4532a', .3), .05, .05, k * .048); add(hd, new THREE.SphereGeometry(.008, 8, 6), std('#0e0b0b', .2), .058, .052, k * .058);
+        const br = add(hd, new THREE.BoxGeometry(.05, .008, .012), head, .05, .072, k * .05); eyes.push(br); });
+      const helm = new THREE.Group(); hd.add(helm); helm.visible = !!o.helmet; helm.position.set(.02, .085, 0);
+      add(helm, new THREE.SphereGeometry(.08, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, .7, 1), std('#6b6e4e', .7)); add(helm, cyl(.13, .012, 'y', 18), std('#5a5d40', .7), 0, .005, 0);
+      // legs: thigh 'drumstick' (feathered, hidden), tibiotarsus, ankle, tarsometatarsus, 3 toes. IK each pose().
+      const mkSeg = (r1, r2, mat) => { const m = mesh(cyl(1, 1, 'y', 10).translate(0, .5, 0), mat); m.userData.r = [r1, r2]; g.add(m); return m; };
+      const legs = [-1, 1].map(k => { const tib = mkSeg(.062, .05, leg), tar = mkSeg(.038, .032, leg), ank = mesh(new THREE.SphereGeometry(.045, 10, 8), leg), thigh = mesh(new THREE.SphereGeometry(1, 12, 10).scale(.12, .17, .1), fea);
+        const foot = new THREE.Group(); [[.13, 0], [.11, .05], [.11, -.05]].forEach(([l, z]) => { add(foot, cyl(.018, l, 'x', 6).translate(l / 2, 0, 0), leg, 0, .015, 0).rotation.y = -z * 6; add(foot, new THREE.ConeGeometry(.012, .03, 5).rotateZ(-Math.PI / 2), claw, Math.cos(z * 6) * l + .012, .012, Math.sin(z * 6) * l); });
+        [ank, thigh, foot].forEach(o => g.add(o)); return { k, tib, tar, ank, thigh, foot }; });
+      const place = (m, a, b) => { const d = b.clone().sub(a), l = d.length(); m.position.copy(a); m.quaternion.setFromUnitVectors(V(0, 1, 0), d.normalize()); m.scale.set(m.userData.r[0] / 1, l, m.userData.r[0]); };
+      const A = .5, B = .47;
+      g.userData.pose = (s = {}) => {
+        const run = !!s.running, ph = (s.run || 0) * Math.PI * 2, bob = run ? Math.abs(Math.sin(ph)) * .07 : 0, pk = s.peck || 0;
+        body.position.y = 1.02 + bob; body.rotation.z = run ? -.08 : -pk * .18;
+        // neck: upright S at rest; forward when running; down when pecking
+        const nr = run ? [.9, -.2, -.25, -.15] : [.55 + pk * 1.0, -.35 + pk * .3, -.25 + pk * .25, -.1 + pk * .1];
+        nk.forEach((sg, i) => sg.rotation.z = -nr[i]); nb.rotation.z = 0; hd.rotation.z = nr.reduce((a, b) => a + b, 0) - pk * .5; hd.rotation.y = (s.look || 0) * .5;
+        eyes.forEach((b, i) => { b.rotation.z = s.angry ? (i ? .5 : .5) : 0; b.position.y = s.angry ? .066 : .072; }); helm.visible = !!s.helmet;
+        legs.forEach(L => { const o = L.k > 0 ? 0 : Math.PI, a = run ? Math.sin(ph + o) : 0, lift = run ? Math.max(0, Math.cos(ph + o)) * .24 : 0;
+          const H = V(-.04, body.position.y - .12, L.k * .11), F = V(.02 + a * .32, .06 + lift, L.k * .13);
+          // 2-bone IK, ankle bends backward (−x)
+          const d = Math.min(F.distanceTo(H), A + B - .001), dir = F.clone().sub(H).normalize(), ca = (A * A + d * d - B * B) / (2 * A * d), sa = Math.sqrt(Math.max(0, 1 - ca * ca));
+          const side = new THREE.Vector3().crossVectors(dir, V(0, 0, 1)).normalize(); const K = H.clone().add(dir.clone().multiplyScalar(A * ca)).add(side.multiplyScalar(A * sa * -1));
+          if (K.x > H.x) K.x = H.x - (K.x - H.x);
+          place(L.tib, H, K); place(L.tar, K, F); L.ank.position.copy(K); L.thigh.position.copy(H).add(V(.02, .05, 0)); L.foot.position.copy(F).setY(F.y - .05); L.foot.rotation.z = lift > .05 ? -.6 : 0; });
+      };
+      g.userData.pose({}); return g;
+    }
+
     /* ---------------- landing craft (tank landing type) ---------------- */
     function landingCraft(o = {}) {
       const g = new THREE.Group(), grey = o.grey || '#8d949a', hull = new THREE.MeshStandardMaterial({ map: oliveTex, vertexColors: true, color: grey, roughness: .7, metalness: .05 }), deck = painted('#6e7377'), dk = std('#2b2e31', .6);
@@ -1638,6 +1696,6 @@
       merged(g, [...Array(5)].map((_, i) => at(new THREE.BoxGeometry(1.2, .9, .05), -6 + i * 3, 3.1, 4.22)), glass, false); merged(g, [...Array(4)].map((_, i) => at(new THREE.BoxGeometry(1.2, .9, .9), -6 + i * 4, 5.6, -2)), std('#7a7e84', .5, .1));
       merged(g, [...Array(9)].map((_, i) => at(cyl(.08, 9.2, 'z', 6), -8 + i * 2, 1.3, 0)), std('#9a9ea2', .4, .12), false); return g; }
 
-    return { stealthJetV1, pelicanBomb, skinnerBox, shell25, ammoCrate, abbeyRuins, cargoShip, portCrane, container, pickup60s, pickup60sV1, pickupUS, kombi, compactVan, sr71, jetTanker, iceBlock, iceCarrier, iceCarrierV1, protoHut, gameBoard, silkMap, printPress, parcel, pentagonBld, watchtower, barbedFence, u2, airliner, suburbHouse, streetLamp, hangar, bat, batV1, batCanister, fuelTank, barracks, dentalChair, classicBuilding, loftGeo, plate, stealthJet, samMissile, samLauncher, radarVan, mainframe, shelter, parachute, cipherSculpture, archiveShelf, gavel, flag, galleon, nutmeg, balance, dutchHouse, windmill, skyscraper, oldCannon, truck30s, lewisGun, homestead, windpump, wheatClump, drillShip, trawler, submarine, claw, stiltHouse, tent, helicopter, patrolBoat, patrolBoatV1, loudspeaker, reelRecorder, palm, jungleTree, fern, wheel, plane, dozer, compressor, fieldGun, gun25pdr, landingCraft, winch, beachHut, umbrella, deckChair, rodGeo, stripeTex };
+    return { stealthJetV1, pelicanBomb, skinnerBox, shell25, ammoCrate, abbeyRuins, cargoShip, portCrane, container, pickup60s, pickup60sV1, pickupUS, kombi, compactVan, sr71, jetTanker, iceBlock, iceCarrier, iceCarrierV1, protoHut, gameBoard, silkMap, printPress, parcel, pentagonBld, watchtower, barbedFence, u2, airliner, suburbHouse, streetLamp, hangar, bat, batV1, batCanister, fuelTank, barracks, dentalChair, classicBuilding, loftGeo, plate, stealthJet, samMissile, samLauncher, radarVan, mainframe, shelter, parachute, cipherSculpture, archiveShelf, gavel, flag, galleon, nutmeg, balance, dutchHouse, windmill, skyscraper, oldCannon, truck30s, lewisGun, homestead, windpump, wheatClump, drillShip, trawler, submarine, claw, stiltHouse, tent, helicopter, patrolBoat, patrolBoatV1, loudspeaker, reelRecorder, palm, jungleTree, fern, wheel, plane, dozer, compressor, fieldGun, gun25pdr, emu, landingCraft, winch, beachHut, umbrella, deckChair, rodGeo, stripeTex };
   };
 })(typeof window !== 'undefined' ? window : globalThis);
