@@ -164,6 +164,8 @@ Tambahan prop (episode 004–013): `PK.cipherSculpture`, `archiveShelf`, `gavel`
 `streetLamp` (`bulb`), `hangar`, `pentagonBld` (`lights`), `watchtower` (`light`), `barbedFence(len)`, `gameBoard` (`open(a)`, `map`, `compass`, `saw`, `cash`),
 `silkMap` (`wave(t,amp)`), `printPress` (`rollers`, `wheel`), `parcel`. Helper geometri: `loftGeo` (cincin per stasiun x → kulit bersegi), `plate` (pelat extrude + bevel).
 
+**Hewan = kartu 2D dengan bahasa desain kit karakter (3 Des 2026).** Garis tinta #1b1519 yang sama, cel-shading 2 tone (cahaya dari kiri atas, `celFill`), mata setengah tertutup + alis tebal dan mulut dari kit manusia supaya bisa berakting. Siluet diambil dari hewan aslinya (bukan boneka): contoh `YTChars.drawBear` = beruang cokelat Suriah (bulu pasir, punuk bahu, moncong panjang, telinga kecil, cakar). Kaki/lengan dibuat ruas agar langkah dan pose bisa dianimasikan. Versi lama disimpan sebagai `drawBearV1`.
+
 ## 12. Arsitektur `story.js` (episode 004 ke atas)
 - File `episodes/NNN-slug/story.js` dengan empat bagian `//@@SET`, `//@@STORY`, `//@@SFX`, `//@@UPDATE`, disuntik ke `engine/story-template.html`.
 - SET: sembunyikan `TOWN`, bangun set berjauhan (origin untuk spot Opa, x/z ±40–120 untuk set lain). STORY: `MUSIC_MODE`, `PRESET_B`, `S`, `HOST_SHOTS`,

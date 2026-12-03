@@ -467,7 +467,128 @@
 
 
   // ---------- BEAR (Wojtek-style soldier bear): pose 'stand'|'walk'|'sit', carry 'crate'|'shell'|'bottle'|null, cub, cap ----------
+  /* ---------- BEAR (Wojtek: Syrian brown bear) — same design language as the human kit:
+     warm-black outline, two-tone cel shading lit from upper-left, half-lidded eyes + thick brows, toothy mouths.
+     Silhouette from the real animal: sandy coat, shoulder hump, long muzzle, small rounded ears, heavy clawed paws.
+     state: pose 'stand'|'walk'|'sit', carry 'crate'|'shell'|'bottle', cub, cap, wave, expr, run (0..1 gait phase), look, blink, face (-1 = mirror) */
   function drawBear(g, s = {}) {
+    const LIT = '#bf9160', SH = '#8f6438', BLAZE = '#dcbd8e', BLAZE_SH = '#b8956a', PAW = '#5c3c24', CLAW = '#efe2c4', MUZ = '#e2c7a0', MUZ_SH = '#c2a27a';
+    const pose = s.pose || 'stand', ph = (s.run || 0) * Math.PI * 2, E0 = s.expr || 'happy';
+    const E = { happy: 'grin', proud: 'smirk', sleepy: 'deadpan', angry: 'stern' }[E0] || E0;
+    g.save();
+    if (s.cub) { g.translate(280, 818); g.scale(.6, .6); g.translate(-280, -818); }
+    if (s.face < 0) { g.translate(560, 0); g.scale(-1, 1); }
+    const cel = (pathFn, lit, sh, bb, cut, lw = 8) => { celFill(g, pathFn, lit, sh, bb, cut); pathFn(); outline(g, lw); };
+    // thick limb segment with outline + cel shade stripe
+    const limb = (x1, y1, x2, y2, w, lit = LIT, sh = SH) => { g.lineCap = 'round';
+      g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.lineWidth = w + 15; g.strokeStyle = INK; g.stroke();
+      g.lineWidth = w; g.strokeStyle = sh; g.stroke();
+      const nx = -(y2 - y1), ny = x2 - x1, L = Math.hypot(nx, ny) || 1, o = w * .22; g.beginPath(); g.moveTo(x1 - nx / L * o, y1 - ny / L * o); g.lineTo(x2 - nx / L * o, y2 - ny / L * o); g.lineWidth = w * .58; g.strokeStyle = lit; g.stroke(); };
+    const paw = (x, y, r, ang = 0, claws = 1) => { g.save(); g.translate(x, y); g.rotate(ang);
+      g.beginPath(); g.ellipse(0, 0, r * 1.15, r * .82, 0, 0, 7); g.fillStyle = PAW; g.fill(); outline(g, 7);
+      if (claws) { g.lineCap = 'round'; for (let i = 0; i < 4; i++) { const cx = -r * .7 + i * r * .47; g.beginPath(); g.moveTo(cx, r * .55); g.lineTo(cx + 2, r * .95); g.lineWidth = 9; g.strokeStyle = INK; g.stroke(); g.lineWidth = 4.5; g.strokeStyle = CLAW; g.stroke(); } }
+      g.restore(); };
+    const tufts = (pts) => { g.lineWidth = 5; g.strokeStyle = INK; g.lineCap = 'round'; pts.forEach(([x, y, a]) => { g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * 16, y + Math.sin(a) * 16); g.stroke(); }); };
+    // ---- head (3/4 view facing right): skull, ears, long muzzle, nose, half-lidded eyes, brows, mouth
+    const head = (hx, hy, sc = 1, tilt = 0) => {
+      g.save(); g.translate(hx, hy); g.rotate(tilt + (E0 === 'proud' ? -.08 : 0)); g.scale(sc, sc);
+      // ears
+      [[-62, -78, .95], [34, -92, .8]].forEach(([x, y, k]) => { g.beginPath(); g.ellipse(x, y, 30 * k, 27 * k, 0, 0, 7); g.fillStyle = SH; g.fill(); outline(g, 7); g.beginPath(); g.ellipse(x + 2, y + 3, 14 * k, 12 * k, 0, 0, 7); g.fillStyle = PAW; g.fill(); });
+      // skull
+      const sk = () => { g.beginPath(); g.moveTo(-96, -6); g.bezierCurveTo(-104, -84, -30, -112, 20, -104); g.bezierCurveTo(78, -96, 108, -46, 100, 6); g.bezierCurveTo(94, 64, 40, 92, -14, 90); g.bezierCurveTo(-70, 88, -100, 50, -96, -6); g.closePath(); };
+      cel(sk, LIT, SH, [-104, -112, 108, 92], .6, 9);
+      tufts([[-98, 22, Math.PI * .95], [-94, 44, Math.PI * .85], [-84, 64, Math.PI * .75]]);
+      // muzzle (long, pointing to the right)
+      const mz = () => { g.beginPath(); g.moveTo(-6, 6); g.bezierCurveTo(8, -26, 96, -30, 132, -8); g.bezierCurveTo(152, 4, 150, 38, 128, 50); g.bezierCurveTo(92, 72, 18, 74, -2, 50); g.bezierCurveTo(-14, 36, -14, 20, -6, 6); g.closePath(); };
+      cel(mz, MUZ, MUZ_SH, [-14, -30, 152, 74], .62, 8);
+      // nose
+      g.beginPath(); g.moveTo(118, -14); g.bezierCurveTo(140, -22, 160, -10, 156, 6); g.bezierCurveTo(152, 20, 128, 20, 118, 8); g.bezierCurveTo(112, 0, 112, -8, 118, -14); g.closePath(); g.fillStyle = INK; g.fill();
+      g.beginPath(); g.ellipse(132, -10, 8, 4.5, -.3, 0, 7); g.fillStyle = 'rgba(255,255,255,.75)'; g.fill();
+      // mouth (human kit mouth, sized to the muzzle)
+      g.save(); g.translate(92, 44); g.scale(.72, .72); mouth(g, 0, 0, { expr: E === 'sleepy' ? 'deadpan' : E, talk: s.talk }); g.restore();
+      // eyes: near eye bigger, far eye smaller (3/4), half-lidded like the human kit
+      const lk = (s.look || 0) * 4;
+      [[-36, -30, .86, SH], [26, -36, 1, LIT]].forEach(([ex, ey, k, cover]) => {
+        g.save(); g.translate(ex, ey); g.scale(k, k);
+        if (s.blink || E0 === 'sleepy') { g.lineWidth = 7; g.strokeStyle = INK; g.beginPath(); g.moveTo(-18, 2); g.quadraticCurveTo(0, 9, 18, 2); g.stroke(); g.restore(); return; }
+        if (E === 'shock') { g.beginPath(); g.arc(0, 0, 16, 0, 7); g.fillStyle = '#fff'; g.fill(); outline(g, 5); g.beginPath(); g.arc(lk * .6, 1, 4.5, 0, 7); g.fillStyle = INK; g.fill(); g.restore(); return; }
+        if (E0 === 'happy' || E0 === 'proud') { g.lineWidth = 7; g.strokeStyle = INK; g.beginPath(); g.moveTo(-17, 5); g.quadraticCurveTo(0, -10, 17, 5); g.stroke(); g.restore(); return; }
+        g.beginPath(); g.arc(lk, 3, 8, 0, 7); g.fillStyle = INK; g.fill(); g.beginPath(); g.arc(lk + 2.5, .5, 2.4, 0, 7); g.fillStyle = '#fff'; g.fill();
+        const lid = { neutral: .22, smirk: .5, deadpan: .62, stern: .45, sad: .45, worried: .2 }[E] ?? .28, tl = { stern: -8, sad: 8, worried: 7 }[E] ?? 0, ly = -12 + lid * 16;
+        g.beginPath(); g.moveTo(-24, ly - 30); g.lineTo(24, ly - 30); g.lineTo(24, ly + tl * .5); g.quadraticCurveTo(0, ly - 3, -24, ly - tl * .5); g.closePath(); g.fillStyle = cover; g.fill();
+        g.beginPath(); g.moveTo(-22, ly - tl * .5); g.quadraticCurveTo(0, ly - 4, 22, ly + tl * .5); g.lineWidth = 6.5; g.strokeStyle = INK; g.stroke(); g.restore(); });
+      // brows: lighter fur tufts with ink edge (carry the acting)
+      const B = { grin: [-4, -6], smirk: [4, -8], deadpan: [3, 3], shock: [-16, -12], stern: [10, -6], sad: [-8, 6], worried: [-12, 4] }[E] || [0, 0];
+      [[-36, -58, .86, -1], [26, -64, 1, 1]].forEach(([bx, by, k, side]) => { g.beginPath(); g.moveTo(bx - 17 * k, by + (side < 0 ? B[1] : B[0])); g.lineTo(bx + 19 * k, by + (side < 0 ? B[0] : B[1]));
+        g.lineCap = 'round'; g.lineWidth = 15 * k; g.strokeStyle = INK; g.stroke(); g.lineWidth = 8 * k; g.strokeStyle = BLAZE; g.stroke(); });
+      // field cap (Polish 2nd Corps style, generic: no national eagle)
+      if (s.cap) { const cp = () => { g.beginPath(); g.moveTo(-84, -70); g.bezierCurveTo(-70, -128, 40, -136, 70, -96); g.lineTo(78, -78); g.bezierCurveTo(20, -88, -40, -80, -84, -70); g.closePath(); };
+        cel(cp, '#6d7448', '#4f5533', [-84, -136, 78, -70], .55, 7); g.beginPath(); g.arc(-6, -104, 8, 0, 7); g.fillStyle = '#d8b440'; g.fill(); outline(g, 4); }
+      g.restore();
+    };
+    // ---- upright torso (pear with shoulder hump + light chest blaze)
+    const torso = (by, sx = 1) => { const T = () => { g.beginPath(); g.moveTo(178, by - 190); g.bezierCurveTo(150, by - 270, 250, by - 300, 312, by - 262); g.bezierCurveTo(372, by - 250, 404, by - 214, 396, by - 170);
+        g.bezierCurveTo(438, by - 90, 430, by + 70, 382, by + 140); g.bezierCurveTo(332, by + 196, 224, by + 196, 182, by + 140); g.bezierCurveTo(134, by + 70, 128, by - 90, 178, by - 190); g.closePath(); };
+      cel(T, LIT, SH, [128, by - 300, 438, by + 196], .6, 9);
+      g.save(); T(); g.clip(); const bl = () => { g.beginPath(); g.ellipse(300, by + 10, 86, 150, -.06, 0, 7); }; celFill(g, bl, BLAZE, BLAZE_SH, [214, by - 140, 386, by + 160], .58);
+        g.lineWidth = 4; g.strokeStyle = 'rgba(27,21,25,.28)'; for (let i = 0; i < 9; i++) { const x = 250 + (i * 37) % 110, y = by - 80 + (i * 53) % 200; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + 7, y + 12, x - 1, y + 24); g.stroke(); } g.restore();
+      tufts([[150, by + 20, Math.PI], [146, by + 50, Math.PI * .9], [160, by + 110, Math.PI * .8], [420, by + 40, 0], [414, by + 90, .2]]); };
+    const legs = (by, st = 0) => { const sw = Math.sin(st) * 26, lift = Math.max(0, Math.cos(st)) * 10;
+      limb(220, by + 120, 214 - sw, by + 270 - lift, 72); limb(340, by + 120, 350 + sw, by + 270 - (st ? Math.max(0, -Math.cos(st)) * 10 : 0), 72);
+      paw(208 - sw, by + 286 - lift, 44, 0, 1); paw(358 + sw, by + 288, 44, 0, 1); };
+    if (pose === 'walk' && !s.carry) {
+      // quadruped side view facing right, diagonal-pair gait
+      g.translate(-58, 0); const by = 600 + Math.sin(ph * 2) * 5;
+      const leg = (hx, hy, a, bend, near) => { const L1 = 82, L2 = 78, kx = hx + Math.sin(a) * L1, ky = hy + Math.cos(a) * L1, fx = kx + Math.sin(a - bend) * L2, fy = ky + Math.cos(a - bend) * L2;
+        const lit = near ? LIT : SH, sh = near ? SH : '#6e4a2a'; limb(hx, hy, kx, ky, near ? 78 : 68, lit, sh); limb(kx, ky, fx, fy, near ? 64 : 56, lit, sh); paw(fx + 8, fy + 10, near ? 34 : 30, 0, near); };
+      const gaitA = p => Math.sin(p) * .42, gaitB = p => Math.max(0, Math.cos(p)) * .7;
+      leg(200, by + 40, gaitA(ph), gaitB(ph), false); leg(372, by + 34, gaitA(ph + Math.PI), gaitB(ph + Math.PI), false);
+      const B = () => { g.beginPath(); g.moveTo(120, by - 10); g.bezierCurveTo(118, by - 90, 200, by - 120, 290, by - 112); g.bezierCurveTo(340, by - 150, 410, by - 136, 432, by - 86);
+        g.bezierCurveTo(450, by - 40, 440, by + 40, 410, by + 70); g.bezierCurveTo(330, by + 104, 190, by + 106, 140, by + 70); g.bezierCurveTo(116, by + 50, 112, by + 20, 120, by - 10); g.closePath(); };
+      cel(B, LIT, SH, [112, by - 150, 450, by + 106], .62, 9);
+      g.save(); B(); g.clip(); g.beginPath(); g.ellipse(300, by + 80, 170, 50, 0, 0, 7); g.fillStyle = 'rgba(70,40,20,.22)'; g.fill(); g.restore();
+      tufts([[126, by + 30, Math.PI], [132, by + 56, Math.PI * .85], [434, by + 20, 0]]);
+      g.beginPath(); g.ellipse(108, by - 24, 22, 18, 0, 0, 7); g.fillStyle = SH; g.fill(); outline(g, 6);
+      leg(232, by + 46, gaitA(ph + Math.PI), gaitB(ph + Math.PI), true); leg(392, by + 40, gaitA(ph), gaitB(ph), true);
+      head(452, by - 70 + Math.sin(ph * 2) * 4, .82, .22);
+    } else {
+      const sit = pose === 'sit', by = sit ? 600 : 470, stride = pose === 'walk' ? ph : 0;
+      if (sit) { limb(200, by + 120, 150, by + 200, 80); limb(350, by + 120, 410, by + 196, 80);
+        [[140, by + 214], [420, by + 210]].forEach(([x, y]) => { g.beginPath(); g.ellipse(x, y, 46, 40, 0, 0, 7); g.fillStyle = PAW; g.fill(); outline(g, 7); g.beginPath(); g.ellipse(x, y + 6, 22, 18, 0, 0, 7); g.fillStyle = '#8a6a50'; g.fill(); [-1, 0, 1].forEach(k => { g.beginPath(); g.arc(x + k * 20, y - 20, 8, 0, 7); g.fillStyle = '#8a6a50'; g.fill(); }); }); }
+      else legs(by, stride);
+      const c = s.carry, sh0 = [186, by - 170], sh1 = [392, by - 164];
+      // arms behind the load (upper arms)
+      if (c === 'crate') { limb(sh0[0], sh0[1], 150, by - 40, 66); limb(sh1[0], sh1[1], 430, by - 46, 66); }
+      torso(by);
+      if (c === 'crate') {
+        g.save(); g.translate(290, by + 10); g.rotate(-.03);
+        const cr = () => { g.beginPath(); g.rect(-132, -84, 264, 168); }; cel(cr, '#9a7646', '#7a5a32', [-132, -84, 132, 84], .6, 8);
+        g.fillStyle = '#6e5230'; [-46, 46].forEach(y => g.fillRect(-132, y - 6, 264, 12)); g.lineWidth = 5; g.strokeStyle = INK; [-46, 46].forEach(y => g.strokeRect(-132, y - 6, 264, 12));
+        g.fillStyle = '#2a2b2e'; g.font = '900 30px Arial'; g.textAlign = 'center'; g.fillText('AMMO', 0, 12); g.restore();
+        limb(150, by - 40, 168, by + 30, 58); limb(430, by - 46, 414, by + 24, 58); paw(166, by + 34, 34, -.5); paw(414, by + 28, 34, .5);
+      } else if (c === 'shell') {
+        limb(sh1[0], sh1[1], 404, by - 222, 62); // arm up to the shoulder-borne shell
+        g.save(); g.translate(312, by - 96); g.rotate(.5);
+        const shl = () => { g.beginPath(); g.moveTo(-34, 150); g.lineTo(-34, -40); g.quadraticCurveTo(0, -160, 34, -40); g.lineTo(34, 150); g.closePath(); }; cel(shl, '#d4ac54', '#a8823a', [-34, -160, 34, 150], .55, 8);
+        g.beginPath(); g.moveTo(-34, -40); g.quadraticCurveTo(0, -160, 34, -40); g.closePath(); g.fillStyle = '#7c8072'; g.fill(); outline(g, 7);
+        g.fillStyle = '#9a7432'; g.fillRect(-34, 120, 68, 20); g.strokeStyle = INK; g.lineWidth = 6; g.strokeRect(-34, 120, 68, 20); g.restore();
+        paw(400, by - 226, 34, .8); limb(sh0[0], sh0[1], 226, by + 30, 62); paw(240, by + 40, 34, -.2);
+      } else if (c === 'bottle') {
+        limb(sh0[0], sh0[1], 250, by - 120, 60); limb(sh1[0], sh1[1], 330, by - 124, 60);
+        g.save(); g.translate(292, by - 168); g.rotate(-1.2); const bt = () => { g.beginPath(); g.roundRect(-24, -64, 48, 104, 10); }; cel(bt, '#f6f2e8', '#d6d0c4', [-24, -64, 24, 40], .6, 6);
+        g.fillStyle = '#e9e3d4'; g.fillRect(-20, 0, 40, 34); g.beginPath(); g.roundRect(-12, -92, 24, 30, 8); g.fillStyle = '#d4a05a'; g.fill(); outline(g, 5); g.restore();
+        paw(252, by - 116, 30, -.4); paw(332, by - 122, 30, .4);
+      } else {
+        const wv = s.wave ? Math.sin((s.t || 0) * 10) * .3 : 0;
+        limb(sh0[0], sh0[1], 150, by - 40, 64); limb(150, by - 40, 168, by + 40, 56); paw(168, by + 50, 34, -.3);
+        if (s.wave) { limb(sh1[0], sh1[1], 470, by - 260, 64); limb(470, by - 260, 490 + wv * 40, by - 380, 56); paw(494 + wv * 40, by - 394, 34, .2); }
+        else { limb(sh1[0], sh1[1], 430, by - 40, 64); limb(430, by - 40, 416, by + 40, 56); paw(414, by + 50, 34, .3); }
+      }
+      head(sit ? 282 : 290, by - (sit ? 300 : 340), sit ? 1.08 : 1);
+    }
+    g.restore();
+  }
+  function drawBearV1(g, s = {}) {
     const FUR = '#7a4a2c', FUR2 = '#5e3720', MUZ = '#c99a68', pose = s.pose || 'stand', run = (s.run || 0) * Math.PI * 2, E = s.expr || 'happy';
     g.save(); if (s.cub) { g.translate(280, 812); g.scale(.58, .58); g.translate(-280, -812); }
     const limb = (x1, y1, x2, y2, w, col) => { g.lineCap = 'round'; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.lineWidth = w + 14; g.strokeStyle = INK; g.stroke(); g.lineWidth = w; g.strokeStyle = col; g.stroke(); };
@@ -551,5 +672,5 @@
     else { g.beginPath(); g.arc(ex, ey, E === 'shock' ? 16 : 12, 0, 7); g.fillStyle = '#fff'; g.fill(); outline(g, 4); g.beginPath(); g.arc(ex + 3, ey, 6, 0, 7); g.fillStyle = INK; g.fill(); if (E === 'angry') { g.beginPath(); g.moveTo(ex - 18, ey - 22); g.lineTo(ex + 16, ey - 10); g.lineWidth = 7; g.stroke(); } }
   }
 
-  root.YTChars = { drawEmu, drawBear, drawPigeon, drawChicken, drawChar, LOOKS, INK, W: 560, H: 840 };
+  root.YTChars = { drawEmu, drawBear, drawBearV1, drawPigeon, drawChicken, drawChar, LOOKS, INK, W: 560, H: 840 };
 })(typeof window !== 'undefined' ? window : globalThis);
