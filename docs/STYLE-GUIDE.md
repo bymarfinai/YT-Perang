@@ -296,3 +296,11 @@ CINE={light:{sun:1.7,hemi:.45,fill:.9,el:[10,20],exp:1.12},bloom:{amt:.5,th:1},
 - `SUBJ={shotId: titik[] | ()=>titik[] | Object3D}` di story. `qa-shots` lalu menandai subjek yang `kepotong`, `mepet tepi` (di luar x 0,12–0,88), atau `kecil`. Frame whip dan awal reveal memang sengaja kepotong.
 - `node tools/qa-at.mjs NNN 11.5,22 ["ekspresi"]`: render detik tertentu + bbox subjek + evaluasi variabel story (tidak menghapus `qa/`).
 - Jebakan yang sudah kejadian: komentar `//` di tengah baris menelan sisa kode, jadi pakai `/* */`. Kamera jauh + kabut lama = subjek hilang (naikkan `fog.k`). Punggung bukit di tepi peta bisa menutupi target jauh (perbesar `size`/`cx` ground dan tambah `pads` di sepanjang garis pandang).
+
+## 17. Explainer = maket isometrik, bukan kartu kertas (contoh di 027 "Bayangkan…", 3 Des 2026)
+Kartu kertas penjelas (bentuk dasar, statis, teks kecil) dinilai jelek. Analogi sekarang dibangun sebagai **maket di atas meja di dalam world**, pakai aset yang sudah ada dengan tinta, cahaya, dan kabut yang sama (bukan gaya kedua).
+- **Masuk/keluar** lewat lingkaran zoom: `IRIS=[[t,durasi]]` (lingkaran menutup di shot lama, cut, lalu membuka di shot baru dengan tepi tipis bercahaya; tanpa layar putih).
+- **Kamera isometrik** `CAM.iso(look,az,el,H,fov=9)`: telephoto ≈ ortografik, elevasi 30°, `H` = tinggi frame dalam meter. Mulai lebar (seluruh maket + tanah berlapis + meja), dorong ke benda kunci, lalu tarik mundur sampai Opa kelihatan "raksasa" berdiri di belakang maket sebagai punchline. `r.fstop` 1,4 bikin latar blur, jadi maket terpisah dari dunia.
+- **Cahaya maket** lebih tinggi dan terang dari cerita utama (`r.pb='day'`, `r.elR=[38,50]`), supaya terasa sebagai "dunia bayangan".
+- **Maket:** alas tanah terpotong dengan strata di sisinya (rumput → tanah → lempung → kerikil → batu), jalan, pohon kerucut, peti kecil, aset `PK.*` diskala 0,1–0,13, kerumunan = `twins()` kartu ×0,1 yang bergoyang. Angka/label pakai `makeYear` + `pop3D` di atas maket.
+- Konsep abstrak (waktu, grafik) dibuat sebagai benda di maket (jam meja 3D, tumpukan, timbangan), bukan kartu.

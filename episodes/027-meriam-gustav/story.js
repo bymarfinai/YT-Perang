@@ -4,7 +4,7 @@
 CINE={light:{sun:1.7,hemi:.45,fill:.9,el:[10,20],exp:1.12},bloom:{amt:.5,th:1},grade:{split:.55,warm:.55,grain:.05,ca:.003,con:.35},softFx:true,fog:{k:1.8,cool:.45},flash:'#ffd9a0',noHookFlash:true};
 ENVOPT={particles:'dust',birds:4,wind:1,indoor:[[-60,0,14]],clouds:false};   // soft stratus billboards below instead of faceted clouds
 TOWN.forEach(o=>o.visible=false);
-const GRD=makeGround({kind:'grass',size:560,cx:90,amp:1.4,hill:26,pads:[[0,0,24],[60,-10,62],[-60,0,18],[244,-57,34],[121,-26,36],[183,-41,36],[150,-33,36],[213,-49,36]],flatZ:[[-10,8,0,200]],tufts:900,rocks:160,seed:27});
+const GRD=makeGround({kind:'grass',size:560,cx:90,amp:1.4,hill:26,pads:[[0,0,24],[60,-10,62],[-60,0,18],[244,-57,34],[121,-26,36],[183,-41,36],[150,-33,36],[213,-49,36],[30,72,12]],flatZ:[[-10,8,0,200]],tufts:900,rocks:160,seed:27});
 // ---- the gun on its double track (x=60, firing toward +x/-z) ----
 GRD.mesh.material.color.set('#d9c89c');['tufts'].forEach(k=>{const o=GRD[k];o&&o.traverse&&o.traverse(m=>{if(m.material&&m.material.color)m.material.color.multiply(new THREE.Color('#d9c89c'))})});   // late-summer field: warm, not neon green
 const GN=V(60,0,-10);const gun=PK.railGun({scale:1,track:90,color:'#808576'});const MZ=(e,ext=0)=>V(-1+(24+ext)*Math.cos(e),8.3+(24+ext)*Math.sin(e),0).applyAxisAngle(V(0,1,0),.25);const GL=(x,y,z)=>V(x,y,z).applyAxisAngle(V(0,1,0),.25).add(GN);gun.position.copy(GN);gun.rotation.y=.25;scene.add(gun);   // 1:1 — 47 m long
@@ -62,6 +62,23 @@ const flak=[[34,-33],[-14,40]].map(([x,z])=>{const g=PLACE(PK.aaGun(),x,z);g.use
 {const pl=[];for(let x=-60;x<=40;x+=12){const w=GL(x,0,12.5);pl.push(new THREE.CylinderGeometry(.12,.16,8,6).translate(w.x,4,w.z),new THREE.BoxGeometry(1.6,.12,.12).translate(w.x,7.4,w.z))}const pm=mesh(mergeGeos(pl),new THREE.MeshStandardMaterial({color:'#4a3c2c'}));pm.userData.noclip=1;scene.add(pm)}
 // rolling mist in 3 layers: far behind the position (depth), mid along the cutting, a thin low layer on the camera side
 makeMist([{c:GL(-10,0,-170),r:[240,60],n:30,s:[40,80],y:[1,8],op:.34,drift:1.4},{c:GL(-10,0,-40),r:[90,10],n:16,s:[12,22],y:[.3,3],op:.2},{c:GL(0,0,-60),r:[420,320],n:30,s:[60,130],y:[70,115],op:.5,drift:3},{c:GL(-10,0,30),r:[90,10],n:12,s:[8,14],y:[.3,2.2],op:.14}],{seed:27});
+// ---- EXPLAINER DIORAMA ("Bayangkan..."): a cut-away maquette on a table, seen isometric; Opa stands behind it at full scale ----
+const DZ=V(30,0,72),TOP=1.22,dio=new THREE.Group();dio.position.copy(DZ);scene.add(dio);
+{const tw=new THREE.MeshStandardMaterial({map:rep(TX.wood,3,2),color:'#8a6a48',roughness:.8});dio.add(mesh(new THREE.BoxGeometry(3.6,.08,2.4).translate(0,.86,0),tw));
+ [[-1.65,-1.05],[1.65,-1.05],[-1.65,1.05],[1.65,1.05]].forEach(([x,z])=>dio.add(mesh(new THREE.BoxGeometry(.1,.82,.1).translate(x,.41,z),tw)));
+ // strata on the cut faces: grass skin, topsoil, clay, gravel, rock
+ const c=document.createElement('canvas');c.width=256;c.height=64;const g=c.getContext('2d'),rr=rng(5);[[0,6,'#5d7a3a'],[6,18,'#6b4a32'],[18,34,'#8a6444'],[34,48,'#a08a6c'],[48,64,'#6e675c']].forEach(([a,b,col])=>{g.fillStyle=col;g.fillRect(0,a,256,b-a)});
+ for(let i=0;i<260;i++){g.fillStyle=rr()<.5?'rgba(0,0,0,.18)':'rgba(255,255,255,.12)';g.beginPath();g.ellipse(rr()*256,8+rr()*56,1+rr()*3,1+rr()*2,0,0,7);g.fill()}
+ const st=new THREE.CanvasTexture(c);st.colorSpace=THREE.SRGBColorSpace;const sm=new THREE.MeshStandardMaterial({map:st,roughness:.95}),gm=new THREE.MeshStandardMaterial({map:rep(TX.grass,4,3),color:'#e2e6a8',roughness:.95});
+ dio.add(mesh(new THREE.BoxGeometry(3.2,.32,2.0).translate(0,1.06,0),[sm,sm,gm,sm,sm,sm]));
+ dio.add(mesh(new THREE.BoxGeometry(3.2,.012,.42).translate(0,TOP+.006,.45),new THREE.MeshStandardMaterial({map:rep(TX.road,8,1),roughness:.95})));
+ const pine=new THREE.MeshStandardMaterial({color:'#3f5a34',roughness:.9,flatShading:true});[[1.3,-.7],[1.45,-.45],[1.2,-.35],[-1.45,.75],[1.42,.8]].forEach(([x,z],i)=>{dio.add(mesh(new THREE.ConeGeometry(.07,.26+i%2*.08,7).translate(x,TOP+.14,z),pine))});
+ [[.9,-.6],[1.0,-.75],[.8,-.78]].forEach(([x,z])=>dio.add(mesh(new THREE.BoxGeometry(.06,.05,.06).translate(x,TOP+.025,z),new THREE.MeshStandardMaterial({color:'#b08a58'}))));}
+const dTruck=PK.truck30s({body:'#b8452e'});dTruck.scale.setScalar(.13);dTruck.position.set(-.4,TOP,.45);dio.add(dTruck);
+const kardus=mesh(new THREE.BoxGeometry(.42,.34,.42),new THREE.MeshStandardMaterial({color:'#c9a06a',roughness:.9}));kardus.position.set(-1.7,1.45,0);dTruck.add(kardus);
+const kuliSrc=charCard('worker',1.8);redraw(kuliSrc,{expr:'deadpan',armR:[2.6,1.3],handR:'fist',look:1});kuliSrc.visible=false;
+const KULI=twins(kuliSrc,100);KULI.forEach(m=>m.scale.setScalar(.1));
+Object.assign(Y,{k100:makeYear('100 KULI'),kd:makeYear('1 KARDUS')});
 // warm work lights for the low golden-hour angles
 const camp1=new THREE.PointLight('#ffcf8a',90,30,1.3);camp1.position.copy(GL(-40,4,16));scene.add(camp1);
 //@@STORY
@@ -77,7 +94,8 @@ const HOST_SHOTS=['h3','prob','clock','sial','game1','game2','final1','final2'];
 const GLIDE={};
 CAP_HIDE.push([A('akhir',1),A('30-an',1,true)],[A('delapan'),A('sentimeter',1,true)],[A('sekitar',1),A('ton',1,true)],[A('sekitar',2),A('ton',2,true)],[A('tahun',2),A('sevastopol',1,true)],[A('empat'),A('tembakan',2,true)]);
 const DIPS=[[A('akhir',1),'#0b0d14',.25],[A('maka'),'#0b0d14',.3]];   // time jumps = dip to dark (no white flashes)
-const WHIPS=[[A('hasilnya'),1,.4],[A('bayangkan'),-1,.36],[A('menjelang'),1,.4]];
+const WHIPS=[[A('hasilnya'),1,.4]];
+const IRIS=[[A('bayangkan'),.5],[A('menjelang'),.5]];   // zoom-ring into / out of the explainer maquette
 const FLASHES=[[.15,.16,.35],[A('menghantam')+.2,.16,.25],[A('dihancurkan')+.3,.2,.3]];
 const IMPACTS=[[.15,.14],[A('puluhan'),.05],[A('gustav'),.06],[A('ton',1),.05],[A('sekaligus'),.04],[A('menghantam'),.07],[A('aus'),.04],[A('dihancurkan'),.1]];
 const FIRE_T=[.15,A('menghantam')-1.2];
@@ -127,6 +145,10 @@ function rig(t){
     case 'hit': K([[0,[-38,20,10],[60,6,0],46,0],[.55,[60,24,16],[185,6,0],44,0],[1.1,[150,14,24],[190,6,0],42,0]]);break;   // follow the shell down the axis to the fortress
     case 'worn': K([[-.1,m42.clone().add(LV(7,-1,8)),m42.clone().add(LV(-7,-2.5,0)),42,0],[1.1,m42.clone().add(LV(3,-.6,6.5)),m42.clone().add(LV(-7,-2.4,0)),40,0]],1);r.focus=m42;r.fstop=2.4;r.pb='dusk';break;
     case 'bomber': r.pos=P3(GL(12,1.6,16).toArray(),GL(10,1.4,14).toArray(),sp);r.look=BOMB(t).lerp(GL(10,10,0),.35);r.fov=50;r.roll=-2;break;
+    case 'game1': {const L=DZ.clone().add(V(.05,TOP-.25,0));r.pos=CAM.iso(L,lerp(52,44,sp),30,lerp(5.6,4.9,sp));r.look=L;r.fov=9;r.fstop=1.4;r.focus=L;r.pb='day';r.elR=[38,50]}break;   // isometric maquette
+    case 'game2': {const T1=A('satu',3),kw=kardus.getWorldPosition?null:null;dTruck.updateMatrixWorld(true);const K=kardus.getWorldPosition(V(0,0,0)),L0=DZ.clone().add(V(0,TOP-.15,0)),L2=DZ.clone().add(V(.3,TOP+.1,-1.0));
+      if(t<T1){const k=smoother(seg(t,s.t0,T1));const L=L0.clone().lerp(K,k);r.pos=CAM.iso(L,lerp(44,36,k),30,lerp(4.9,.75,k));r.look=L}else{const k=CAM.ease.inOut(seg(t,T1+.2,s.t1-.3));const L=K.clone().lerp(L2,k);r.pos=CAM.iso(L,lerp(36,30,k),lerp(30,16,k),lerp(.75,5.2,k));r.look=L}
+      r.fov=9;r.fstop=1.4;r.focus=K;r.pb='day';r.elR=[38,50]}break;   // push into the truck bed: one box... then pull back to Opa behind the maquette
     case 'scuttle': F([[-.1,[.74,.14,.66],[0,6,0],46,-2,.82],[1.1,[.6,.34,.73],[0,6,0],46,0,.56]],GUNPTS('scuttle'));r.pb='storm';break;                // crane back from the blast
     default: {const h=HSPOT[s.id];if(h){const hp=hostAt(s.id,t,s);if(h.az!=null){const a=h.az*Math.PI/180,d=h.d[0]+(h.d[1]-h.d[0])*sp;r.pos=hp.clone().add(V(Math.cos(a)*d,h.h,Math.sin(a)*d));const rt=V(-Math.sin(a),0,Math.cos(a));r.look=hp.clone().add(V(0,h.ly,0)).addScaledVector(rt,h.side??d*.08)}/* Opa right of centre: the world behind him stays readable, the card goes upper-left */else{r.pos=P3(GL(...h.c0).toArray(),GL(...h.c1).toArray(),sp);r.look=GL(...h.l)}r.fov=h.fov;r.roll=h.roll||0;r.creep=.0015;r.focus=hp.clone().add(V(0,1.6,0));r.fstop=s.id==='final2'?1.6:2.2}else hostCam(r,O,['prob','clock','game1','game2'].includes(s.id));}
   }
@@ -178,9 +200,16 @@ function ambience(t){const s=shotAt(t).id;const field=['h1','h2','name','cal','w
   const cardAt=id=>{const hp=hostAt(id,t,shS);if(!hp)return HC;camera.updateMatrixWorld();const d=camera.position.distanceTo(hp)*.72,dir=V(-.24,.3,.5).unproject(camera).sub(camera.position).normalize();return camera.position.clone().add(dir.multiplyScalar(d))};
   showC(bypassCard,sid==='prob',cardAt(sid),t,shS.t0+.1,.55,{k:+clamp((t-shS.t0)/1.6).toFixed(2)});
   showC(clockCard,sid==='clock',cardAt(sid),t,shS.t0+.1,.55,{k:+clamp((t-shS.t0)/2.4).toFixed(2)});
-  showC(truckCard,['game1','game2'].includes(sid),cardAt(sid),t,A('bayangkan'),.55,{box:sid==='game2'?1:0});
+  truckCard.visible=false;
+  {const on=['game1','game2'].includes(sid);dio.visible=on;KULI.forEach((m,i)=>{m.visible=on;if(!on)return;const cx=i%10,cz=Math.floor(i/10);const w=dio.localToWorld(V(-1.42+cx*.1+(cz%2)*.045,TOP,-.86+cz*.095));
+     m.position.set(w.x,w.y+Math.abs(Math.sin(t*7+i*1.3))*.012,w.z);billboardY(m)});
+   dTruck.position.x=-.2+.85*smoother(seg(t,A('bayangkan'),A('tronton')+.6));dTruck.userData.wheels&&dTruck.userData.wheels.forEach(w=>w.rotation.z=-dTruck.position.x/.06);
+   pop3D(Y.k100,t,A('seratus'),[DZ.x-.9,TOP+.75,DZ.z-.2],.2,0,sid==='game1'||(sid==='game2'&&t<A('satu',3)));
+   {const k=kardus.getWorldPosition(V(0,0,0));pop3D(Y.kd,t,A('kardus')-.1,[k.x+.1,k.y+.55,k.z+.3],.24,0,sid==='game2'&&t>A('satu',3))}}
   const ST={h3:'hook',prob:'point',clock:'worried',sial:'sad',game1:'point',game2:'shock',final1:'open',final2:'wink'};
-  {const hp=hostAt(sid,t,shS);hostDo(t,shS,HOST_SHOTS.includes(sid),ST[sid]||'point',['game2','final2'].includes(sid),hp?[hp.x,hp.z,hp.y]:undefined)}
+  {const hp=hostAt(sid,t,shS);const dioHost=sid==='game2'&&t>=A('satu',3)+.3;
+   if(dioHost){const hs={A:shotAt(t).t0};hostDo(t,{t0:A('satu',3)+.3},true,{expr:'grin',armR:[1.9,1.1],handR:'point',armL:[.25,.2],handL:'baton',look:-1},false,[DZ.x+.25,DZ.z-1.75,0])}
+   else hostDo(t,shS,HOST_SHOTS.includes(sid)&&!['game1','game2'].includes(sid),ST[sid]||'point',['final2'].includes(sid),hp?[hp.x,hp.z,hp.y]:undefined)}
   // 3D text
   pop3D(Y.y30,t,A('30-an'),[FC.x,11,FC.z-10],3,0,sid==='y30');
   pop3D(Y.nm,t,A('gustav'),[GN.x+4,22,GN.z],8,0,sid==='name');
