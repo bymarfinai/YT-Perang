@@ -1,6 +1,7 @@
 // 006 — The Emu War (Western Australia, 1932). Golden wheat country, a 1930s truck, Lewis guns, very fast birds.
 //@@SET
-ENVOPT={particles:'dust',birds:5,wind:1.2};
+CINE={light:{sun:1.7,hemi:.5,fill:.85,el:[12,26],exp:1.1},bloom:{amt:.4,th:1},grade:{split:.5,warm:.55,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.4,cool:.3},flash:'#ffe2b0',noHookFlash:true};
+ENVOPT={particles:'dust',birds:5,wind:1.2,clouds:false};
 TOWN.forEach(o=>o.visible=false);
 const FIELD=new THREE.Group();scene.add(FIELD);
 {makeGround({kind:'sand',amp:1.2,hill:18,pads:[[0,-18,52]],flatZ:[[6,4]],tufts:1400,rocks:60,seed:6,padColor:'#d4b97e'});
@@ -38,6 +39,18 @@ const emuA=PK.emu(),emuB=PK.emu(),emuHero=PK.emu();[emuA,emuB,emuHero].forEach(e
 const flockA=[...Array(9)].map(()=>{const e=PK.emu();scene.add(e);return e}),flockB=[...Array(9)].map(()=>{const e=PK.emu();scene.add(e);return e});const FLOCK=[emuA,...flockA,emuB,...flockB];
 const flockOff=FLOCK.map((_,i)=>{const r=rng(900+i);return[(r()-.5)*14,(r()-.5)*10,r()]});
 const major=charCard('officer',1.9),dig1=charCard('digger',1.8),dig2=charCard('digger',1.8),farmer=charCard('farmer',1.8);[major,dig1,dig2,farmer].forEach(c=>scene.add(c));
+makeMist([{c:V(0,0,-120),r:[220,50],n:20,s:[30,60],y:[1,6],op:.22},{c:V(0,0,-60),r:[320,280],n:18,s:[60,120],y:[70,110],op:.35,drift:3}],{seed:6});
+// ---- analogy 1:1 on the road: a hen chased by a 1930s fire engine ----
+const HEN=PK.chicken({breed:'white'});scene.add(HEN);HEN.visible=false;
+const FT=PK.truck30s();scene.add(FT);FT.visible=false;
+{const red=new THREE.MeshStandardMaterial({color:'#c4262a',roughness:.45});FT.traverse(o=>{if(o.isMesh&&o.material&&o.material.color&&!o.material.transparent){const c=o.material.color,l=(c.r+c.g+c.b)/3;if(l>.06&&l<.8)o.material=red}});
+ const st=new THREE.MeshStandardMaterial({color:'#d8d8d8',metalness:.6,roughness:.3});[-.32,.32].forEach(z=>FT.add(mesh(new THREE.BoxGeometry(3.4,.06,.06).translate(-.6,2.72,z),st)));for(let i=0;i<10;i++)FT.add(mesh(new THREE.CylinderGeometry(.025,.025,.64,6).rotateX(Math.PI/2).translate(-2.2+i*.35,2.72,0),st));
+ FT.add(mesh(new THREE.SphereGeometry(.14,12,10,0,7,0,1.7).translate(1.6,2.35,.55),new THREE.MeshStandardMaterial({color:'#e8b840',metalness:.6,roughness:.3})));
+ FT.add(mesh(new THREE.CylinderGeometry(.05,.07,.6,8).rotateZ(-1.1).translate(1.25,2.75,0),st))}
+const DROP=[...Array(26)].map(()=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.09,8,6),new THREE.MeshBasicMaterial({color:'#7cc4ff',transparent:true,opacity:.75,depthWrite:false,toneMapped:false}));m.layers.set(L_FX);m.visible=false;scene.add(m);return m});
+const henX=t=>lerp(-1.2,7,smoother(seg(t,A('halaman')-.2,A('desember')))),ftX=t=>henX(t)-lerp(14,4.4,smoother(seg(t,A('mobil')-.4,A('mobil')+.9)));
+// ---- field desk with the official report (report) ----
+const RDESK=PK.desk();RDESK.position.set(1.05,0,4.7);RDESK.rotation.y=-.25;scene.add(RDESK);RDESK.visible=false;
 // ---- effect cards ----
 const yardCard=cardMesh(560,460,2.1,(g,s)=>{const k=s.k||0;cardPaper(g,560,460,'#fbf4e4');g.fillStyle='#8fc46a';g.fillRect(40,260,480,150);
   g.save();g.translate(150+k*40,300);g.fillStyle='#f4f1ea';g.beginPath();g.ellipse(0,0,40,30,0,0,7);g.fill();g.lineWidth=6;g.strokeStyle='#1b1519';g.stroke();g.beginPath();g.arc(32,-30,16,0,7);g.fill();g.stroke();g.fillStyle='#e23b2e';g.beginPath();g.moveTo(26,-46);g.lineTo(34,-56);g.lineTo(40,-44);g.fill();g.fillStyle='#e8a23a';g.beginPath();g.moveTo(46,-30);g.lineTo(58,-26);g.lineTo(46,-22);g.fill();g.restore();
@@ -49,7 +62,7 @@ const reportCard=cardMesh(420,560,1.7,(g,s)=>{const k=s.k||0;g.beginPath();g.rou
   g.fillStyle='rgba(27,21,25,.45)';for(let i=0;i<8;i++)g.fillRect(64,170+i*30,292-(i%3)*50,10);
   if(k>0){g.save();g.translate(210,440);g.rotate(-.15);g.globalAlpha=Math.min(1,k*2);g.lineWidth=10;g.strokeStyle='#b3262c';g.strokeRect(-150,-44,300,88);g.fillStyle='#b3262c';g.font='900 46px Poppins, Arial';g.textBaseline='middle';g.fillText('DITARIK',0,4);g.restore()}});
 [yardCard,reportCard].forEach(c=>{c.visible=false;scene.add(c)});
-Object.assign(Y,{y32:makeYear('1932'),n20:makeYear('20.000 EMU'),n10:makeYear('10.000 PELURU'),des:makeYear('DES 1932'),n986:makeYear('986 EMU'),n10b:makeYear('±10.000 PELURU'),p1:makeYear('10 PELURU'),p2:makeYear('PER EKOR')});
+Object.assign(Y,{dit:makeYear('DITARIK'),y32:makeYear('1932'),n20:makeYear('20.000 EMU'),n10:makeYear('10.000 PELURU'),des:makeYear('DES 1932'),n986:makeYear('986 EMU'),n10b:makeYear('±10.000 PELURU'),p1:makeYear('10 PELURU'),p2:makeYear('PER EKOR')});
 //@@STORY
 MUSIC_MODE='comic';PRESET_B='desert';
 const PROPER=new Set(['australia','barat','mayor','meredith','lewis','desember']);
@@ -62,10 +75,11 @@ const S=[[0,'h1'],[A('burung'),'h2'],[A('kalah'),'h3'],
   [A('meredith',2),'praise'],[A('kalau'),'army1'],[A('kita'),'army2'],[A('bayangkan'),'yard1'],[A('pakai'),'yard2'],
   [A('desember'),'dec'],[A('pasukan',2),'retreat'],[A('laporan'),'report'],[A('sembilan'),'n986'],[A('hampir'),'n10k'],[A('sekitar',2),'per'],
   [A('karena'),'final1'],[A('adalah'),'final2'],[A('tahu'),'final3'],[END+5,'end']];
-const HOST_SHOTS=['h3','lucky','yard1','yard2','final1','final2','final3'];
+const HOST_SHOTS=['h3','lucky','yard1','final1','final2','final3'];
 const GLIDE={horde:0.8,major:0.8,ammo:0.8,b1:0.8,wait:0.8,jam:0.8,truck2:0.8,many:0.8,army1:0.8,yard2:0.8,report:0.8,n10k:0.8,final1:0.8,final3:0.8};
 CAP_HIDE.push([A('1932',1),A('1932',1,true)],[A('dua',1),A('emu',1,true)],[A('sepuluh',1),A('peluru',1,true)],[A('desember'),A('1932',2,true)],[A('sembilan'),A('emu',6,true)],[A('hampir'),A('peluru',3,true)],[A('sepuluh',3),A('ekor',1,true)]);
-const DIPS=[[A('desember'),'#ffd9a8',.3]];
+const DIPS=[[A('desember'),'#2a1a10',.3]];
+const IRIS=[[A('bayangkan'),.5],[A('karena'),.5]];
 const FLASHES=[];
 const K={jam:A('macet'),trk:A('mereka',2)};
 const IMPACTS=[[.05,.05],[A('burung')+.3,.06],[A('kalah'),.05],[t_hookEnd,.04],[A('1932',1),.05],[A('lewis'),.04],[A('peluru',1),.05],[K.jam,.08],[A('bergelombang'),.06],[A('bergelombang')+.4,.05],[A('sembilan'),.05],[A('ekor'),.05]];
@@ -117,11 +131,11 @@ function rig(t){
     case 'praise': r.pos=P3([2.8,1.6,7.8],[2.6,1.6,7.4],sp);r.look=V(.4,1.6,4.4);r.fov=40;r.dof=.4;r.focus=V(.4,1.5,4.4);break;
     case 'army1': r.pos=P3([3,1.2,-4],[2.6,1.2,-4.6],sp);r.look=V(-1,1.4,-14);r.fov=44;r.preset=.4;r.pb='golden';break;
     case 'army2': r.pos=P3([-3,1.2,-8],[-3.4,1.2,-8.4],sp);r.look=V(0,1.8,-14);r.fov=40;r.roll=5;r.preset=.4;r.pb='golden';break;
-    case 'yard1': r.pos=P3([2.6,1.7,7.6],[2.4,1.7,7.2],sp);r.look=V(.9,1.8,3.2);r.fov=42;break;
-    case 'yard2': r.pos=P3([2.0,2.0,7.0],[1.9,2.0,6.7],sp);r.look=V(1.3,2.3,2.9);r.fov=36;r.creep=.004;break;
+    case 'yard1': r.pos=P3([3.6,1.55,14.2],[3.4,1.55,13.6],sp);r.look=V(.6,1.3,6.5);r.fov=44;break;   /* Opa by the road, hen + fire engine behind */
+    case 'yard2': {const hx=henX(t);r.pos=V(hx+4.2,1.1,11.2);r.look=V(hx-1.4,.9,6);r.fov=40;r.creep=0;r.roll=-3}break;   /* tracking the chase */
     case 'dec': r.pos=P3([20,10,24],[16,9,20],sp);r.look=V(0,3,-6);r.fov=46;r.preset=1;r.pb='golden';r.creep=0;break;
     case 'retreat': r.pos=P3([8,1.5,1],[7.6,1.5,.4],sp);r.look=V(-6,1.6,6);r.fov=44;r.preset=1;r.pb='golden';break;
-    case 'report': r.pos=P3([2.4,1.7,7.4],[2.2,1.7,7.0],sp);r.look=V(.8,1.8,3.4);r.fov=40;r.preset=.8;r.pb='golden';break;
+    case 'report': r.pos=P3([2.9,1.9,8.2],[2.7,1.85,7.7],sp);r.look=V(1.0,1.3,4.6);r.fov=40;r.preset=.8;r.pb='golden';break;
     case 'n986': r.pos=P3([4,2.2,-2],[4.2,2.4,-2.6],sp);r.look=V(-4,2.6,-14);r.fov=46;r.preset=.8;r.pb='golden';break;
     case 'n10k': r.pos=P3([4.6,1.6,2.6],[4.4,1.8,2.2],sp);r.look=V(2.6,1.6,-1);r.fov=44;r.preset=.8;r.pb='golden';break;
     case 'per': r.pos=P3([2.8,1.8,8],[2.6,1.8,7.4],sp);r.look=V(.6,2.6,3);r.fov=46;r.preset=.9;r.pb='golden';break;
@@ -186,14 +200,18 @@ function ambience(t){const sid=shotAt(t).id;return{engine:['gov','truck1','truck
   if(sid==='retreat'){dig2.visible=true;dig2.position.copy(truck.localToWorld(V(-2.4,1.0,.3)));billboardY(dig2);redraw(dig2,{expr:'sad',armL:[.3,.2],armR:[.3,.2]})}
   if(sid==='lucky'){put(dig1,-1.2,3.8,{expr:'grin',armR:[2.6,1.6],handR:'fist'});put(dig2,2.0,3.6,{expr:'grin',armL:[2.6,1.6],handL:'fist'})}
   // cards
-  yardCard.visible=sid==='yard1'||sid==='yard2';if(yardCard.visible){yardCard.position.set(1.3,1.7,2.9);billboardY(yardCard);popCard(yardCard,t,A('bayangkan'));redraw(yardCard,{k:+seg(t,A('bayangkan'),A('desember')).toFixed(2)})}
-  reportCard.visible=sid==='report';if(reportCard.visible){reportCard.position.set(1.0,1.5,3.0);billboardY(reportCard);popCard(reportCard,t,shS.t0);redraw(reportCard,{k:+clamp((t-shS.t0-.4)/.4).toFixed(2)})}
+  {const on=sid==='yard1'||sid==='yard2';HEN.visible=on;FT.visible=on&&t>A('mobil')-.4;DROP.forEach(d=>d.visible=false);if(on){const hx=henX(t);HEN.position.set(hx,0,6.1+Math.sin(t*9)*.15);HEN.scale.setScalar(1.6);HEN.rotation.set(0,0,0);HEN.userData.pose({running:t>A('halaman'),run:t*2.6,angry:t>A('kebakaran')});
+     const fx=ftX(t);FT.position.set(fx,Math.abs(Math.sin(t*8))*.03,6);FT.rotation.set(0,0,Math.sin(t*7)*.006);
+     if(t>A('kebakaran')){const n=FT.localToWorld(V(1.5,2.95,0)),tg=V(hx,.4,6.1);DROP.forEach((d,i)=>{const ph=((t*1.6)+i/DROP.length)%1;d.visible=true;d.position.lerpVectors(n,tg,ph);d.position.y+=Math.sin(ph*Math.PI)*1.4;d.scale.setScalar(.7+ph*.8)})}}}
+  yardCard.visible=false;if(0){yardCard.position.set(1.3,1.7,2.9);billboardY(yardCard);popCard(yardCard,t,A('bayangkan'));redraw(yardCard,{k:+seg(t,A('bayangkan'),A('desember')).toFixed(2)})}
+  {const on=sid==='report';RDESK.visible=on;pop3D(Y.dit,t,shS.t0+.5,[1.0,2.05,4.75],.32,-.25,on)}
+  reportCard.visible=false;if(0){reportCard.position.set(1.0,1.5,3.0);billboardY(reportCard);popCard(reportCard,t,shS.t0);redraw(reportCard,{k:+clamp((t-shS.t0-.4)/.4).toFixed(2)})}
   // Opa
   const showH=HOST_SHOTS.includes(sid);host.visible=showH;hostShadow.visible=showH;
   if(showH){let hp=[.4,3.6],st={expr:'smirk'};
     if(sid==='h3')st={expr:'grin',armL:[1.5,.1],handL:'point',armR:[.25,.2],handR:'baton',look:-.5};
     if(sid==='lucky')st={expr:'grin',armR:[2.6,1.6],handR:'fist',armL:[.25,.2],handL:'baton'};
-    if(sid==='yard1')st={expr:'grin',armR:[1.4,.5],handR:'open',armL:[.25,.2],handL:'baton'};
+    if(sid==='yard1'){hp=[1.7,9.2];st={expr:'grin',armL:[1.4,.5],handL:'open',armR:[.25,.2],handR:'baton',look:-1}}
     if(sid==='yard2')st={expr:'deadpan',armR:[1.8,.1],handR:'point',armL:[.25,.2],handL:'baton'};
     if(sid==='final1')st={expr:'smirk',armL:[1.45,.1],handL:'point',armR:[.25,.2],handR:'baton'};
     if(sid==='final2')st={expr:'deadpan',armR:[.25,.2],handR:'baton',look:-1};
