@@ -1,6 +1,7 @@
 // 021 — Ekranoplan KM, the "Caspian Sea Monster" (1966–1980).
 //@@SET
-ENVOPT={particles:'dust',birds:4,wind:1,indoor:[[-40,0,9]],cloudN:14};
+CINE={light:{sun:1.6,hemi:.5,fill:.85,el:[10,22],exp:1.1},bloom:{amt:.45,th:1},grade:{split:.5,warm:.5,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.6,cool:.4},flash:'#ffe2b0',noHookFlash:true};
+ENVOPT={particles:'dust',birds:4,wind:1,indoor:[[-40,0,9]],clouds:false};
 TOWN.forEach(o=>o.visible=false);
 makeGround({kind:'sand',amp:.8,hill:14,pads:[[0,0,24],[-40,0,12]],tufts:400,rocks:80,seed:21});
 // ---- Caspian Sea (SY=-200) with a shore strip for the size comparison ----
@@ -29,7 +30,27 @@ const radarCard=cardMesh(640,640,2.2,(g,s)=>{g.fillStyle='#08140c';g.fillRect(0,
 const surfCard=cardMesh(660,700,2.3,(g,s)=>{cardPaper(g,660,700);g.textAlign='center';g.fillStyle='#2f7a4a';g.fillRect(60,380,540,200);g.strokeStyle='#f4f1ea';g.lineWidth=5;g.strokeRect(80,400,500,160);g.beginPath();g.moveTo(330,400);g.lineTo(330,560);g.stroke();
   g.save();g.translate(330,380);g.rotate(-.05);g.fillStyle='#e3bf55';g.strokeStyle='#1b1519';g.lineWidth=8;g.beginPath();g.ellipse(0,0,260,44,0,0,7);g.fill();g.stroke();g.restore();
   g.fillStyle='#1b1519';g.font='900 42px Poppins, Arial';g.fillText(s.fast?'... SECEPAT PESAWAT ✈️':'PAPAN SELANCAR = LAPANGAN',330,110);if(s.fast){g.strokeStyle='#1b1519';g.lineWidth=6;for(let i=0;i<4;i++){g.beginPath();g.moveTo(40,300+i*20);g.lineTo(140,300+i*20);g.stroke()}}});surfCard.visible=false;scene.add(surfCard);
-Object.assign(Y,{y67:makeYear('1967'),m92:makeYear('92 M'),ekr:makeYear('EKRANOPLAN'),t544:makeYear('544 TON'),mon:makeYear('MONSTER LAUT KASPIA'),y80:makeYear('1980')});
+Object.assign(Y,{y67:makeYear('1967'),m92:makeYear('92 M'),ekr:makeYear('EKRANOPLAN'),t544:makeYear('544 TON'),mon:makeYear('MONSTER LAUT KASPIA'),y80:makeYear('1980'),cus:makeYear('BANTALAN UDARA'),few:makeYear('BEBERAPA METER'),under:makeYear('DI BAWAH RADAR')});
+makeMist([{c:V(0,SY,-180),r:[260,50],n:26,s:[40,80],y:[1,8],op:.3,drift:1.5},{c:V(0,SY,40),r:[140,12],n:12,s:[12,22],y:[.3,2.5],op:.14},{c:V(0,SY,-60),r:[380,300],n:24,s:[60,120],y:[70,110],op:.45,drift:3}],{seed:21});
+// ---- shore spot for Opa (Caspian beach) + coastal radar ----
+const SH=V(SE.x-10,SE.y+.35,SE.z-42);
+const rdm=PK.radome();rdm.scale.setScalar(.7);rdm.position.set(SE.x+34,SE.y+.35,SE.z-52);scene.add(rdm);
+const rBeam=mesh(new THREE.CylinderGeometry(.2,4,1,24,1,true).translate(0,.5,0),new THREE.MeshBasicMaterial({color:'#7dffaa',transparent:true,opacity:.2,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}),false,false);rBeam.layers.set(L_FX);scene.add(rBeam);rBeam.visible=false;
+// ---- ground-effect diagram under the real wing: compressed-air cushion + arrows + height bar ----
+const cush=mesh(new THREE.BoxGeometry(14,1,10),new THREE.MeshBasicMaterial({color:'#8fd8ff',transparent:true,opacity:.22,depthWrite:false,toneMapped:false}),false,false);cush.layers.set(L_FX);scene.add(cush);cush.visible=false;
+const arM=new THREE.MeshBasicMaterial({color:'#ffd21f',toneMapped:false});const ARR=[...Array(10)].map(()=>{const g=new THREE.Group();g.add(new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,.8,8).translate(0,.4,0),arM));g.add(new THREE.Mesh(new THREE.ConeGeometry(.2,.35,10).translate(0,.95,0),arM));g.traverse(o=>o.layers.set(L_FX));scene.add(g);g.visible=false;return g});
+const hBar=new THREE.Group();{const w=new THREE.MeshBasicMaterial({color:'#ffffff',toneMapped:false});hBar.add(new THREE.Mesh(new THREE.BoxGeometry(.08,1,.08).translate(0,.5,0),w));[0,1].forEach(y=>hBar.add(new THREE.Mesh(new THREE.BoxGeometry(.6,.08,.08).translate(0,y,0),w)));hBar.traverse(o=>o.layers.set(L_FX));scene.add(hBar);hBar.visible=false}
+// ---- analogy: a surfboard the size of a football field, skimming as fast as a plane — Opa rides it ----
+const BLEN=26,board=new THREE.Group();{const sh=new THREE.Shape();const N=40;for(let i=0;i<=N;i++){const a=i/N*Math.PI*2,x=Math.cos(a)*BLEN/2,z=Math.sin(a)*3.6*(x>0?Math.pow(1-x/(BLEN/2),.55):1);i?sh.lineTo(x,z):sh.moveTo(x,z)}
+ const geo=new THREE.ExtrudeGeometry(sh,{depth:.5,bevelEnabled:true,bevelSize:.2,bevelThickness:.15,bevelSegments:2});geo.rotateX(Math.PI/2);
+ const c=document.createElement('canvas');c.width=1024;c.height=300;const g=c.getContext('2d');g.fillStyle='#3f8a3c';g.fillRect(0,0,1024,300);for(let i=0;i<10;i++){g.fillStyle=i%2?'#468f42':'#3a823a';g.fillRect(i*102,0,102,300)}
+ g.strokeStyle='#f4f1ea';g.lineWidth=6;g.strokeRect(120,40,784,220);g.beginPath();g.moveTo(512,40);g.lineTo(512,260);g.stroke();g.beginPath();g.arc(512,150,50,0,7);g.stroke();g.strokeRect(120,95,90,110);g.strokeRect(814,95,90,110);
+ const tx=new THREE.CanvasTexture(c);tx.colorSpace=THREE.SRGBColorSpace;geo.computeBoundingBox();const bb=geo.boundingBox,uv=geo.attributes.uv,ps=geo.attributes.position;for(let i=0;i<uv.count;i++)uv.setXY(i,(ps.getX(i)-bb.min.x)/(bb.max.x-bb.min.x),(ps.getZ(i)-bb.min.z)/(bb.max.z-bb.min.z));
+ const bm=mesh(geo,[new THREE.MeshStandardMaterial({map:tx,roughness:.7}),new THREE.MeshStandardMaterial({color:'#f2efe6',roughness:.5})]);bm.position.y=.65;board.add(bm);
+ board.add(mesh(new THREE.BoxGeometry(BLEN*.8,.12,.3).translate(-1,.03,0),new THREE.MeshStandardMaterial({color:'#c8452e',roughness:.5})))}
+scene.add(board);board.visible=false;
+const bP=t=>V(SE.x-40+(t-A('bayangkan'))*24,SE.y+.25,SE.z+10);
+
 //@@STORY
 MUSIC_MODE='spy';PRESET_B='sea';
 const PROPER=new Set(['soviet','cia','laut','kaspia','rostislav','alekseyev','km','monster','barat']);
@@ -43,13 +64,19 @@ const S=[[0,'h1'],[A('bukan',1),'h2'],[A('pesawat',1),'h3'],
 const HOST_SHOTS=['h3','secret','cushion','radar','sial','game1','game2','final1','final2'];
 const GLIDE={final1:0.8};
 CAP_HIDE.push([A('tahun',1),A('1967',1,true)],[A('sembilan'),A('meter',1,true)],[A('lima'),A('ton',1,true)],[A('monster',2),A('kaspia',2,true)],[A('tahun',2),A('1980',1,true)]);
-const DIPS=[[A('tahun',1),'#ffffff',.22],[A('bayangkan'),'#ffffff',.18]];
-const FLASHES=[[A('monster',3)+.5,.3,.35]];
+const DIPS=[[A('tahun',1),'#0b0d14',.25]];
+const IRIS=[[A('bayangkan'),.5],[A('karena',2),.5]];
+const WHIPS=[[A('rahasianya'),1,.36]];
+const FLASHES=[[A('monster',3)+.5,.2,.25]];
 const IMPACTS=[[.05,.05],[A('pesawat',1),.06],[A('raksasa'),.04],[A('ton'),.06],[A('radar'),.04],[A('jatuh'),.09]];
 const kmP=(t,id)=>{const sp=id==='fast'||id==='h1'?28:16;const x=SE.x-60+((t*sp)%160);let y=SE.y+1.6,yaw=0,roll=0;
   if(id==='turn'){roll=-clamp((t-A('berbelok')+.6)/1.2)*.35;yaw=clamp((t-A('berbelok')+.6)/1.2)*.25}
   if(id==='crash'){const k=clamp((t-A('monster',3))/2.2);roll=-.35-k*.5;y=SE.y+1.6-k*k*3.2;yaw=.25+k*.4}
   return{p:V(x,y,SE.z),yaw,roll}};
+// Opa on the Caspian beach (no more empty desert): camera c→c1, look l relative to SH
+const HS={h3:{c:[-1.5,1.5,-6.4],c1:[-1.2,1.5,-5.7],l:[1.7,1.9,6],fov:44,roll:3},secret:{c:[1.7,1.6,-6.2],c1:[1.4,1.6,-5.5],l:[-1.7,1.9,6],fov:44,roll:-3},
+  sial:{c:[-1.3,1.6,-5.6],c1:[-1.1,1.6,-5.1],l:[1.5,2.0,6],fov:42,roll:-3},final1:{c:[1.6,1.65,-6.0],c1:[1.35,1.7,-5.4],l:[-1.5,2.0,6],fov:42,roll:2},final2:{c:[.5,1.85,-3.3],c1:[.45,1.85,-2.9],l:[-.35,1.95,4],fov:36,roll:0}};   /* camera on the sand, Opa in front, the sea (and the ekranoplan) behind him */
+const SL=a=>V(SH.x+a[0],SH.y+a[1],SH.z+a[2]);
 function rig(t){
   const s=shotAt(t),lt=t-s.t0,p=seg(t,s.t0,s.t1),sp=smoother(p);
   let r={fov:40,roll:0,dof:0,focus:null,preset:1,pb:'sea',creep:.0022,pos:V(0,0,0),look:V(0,0,0)};
@@ -71,9 +98,14 @@ function rig(t){
     case 'monster': O(K,[16,12,32],[22,13,36],[0,1,0]);r.pb='golden';r.fov=48;r.creep=0;break;
     case 'turn': O(K,[-22,4,18],[-16,3.6,16],[0,1,0]);r.pb='golden';r.fov=44;r.creep=0;break;
     case 'crash': O(K,[-24,4,22],[-27,4.4,25],[2,.4,0]);r.pb='storm';r.fov=48;r.creep=0;break;
-    case 'final2': O(V(0,0,0),[3.3,1.85,12.2],[3.25,1.85,12.0],[2.95,1.95,9.0]);r.pb='day';r.fov=36;r.creep=.004;break;
+    case 'h3': case 'secret': case 'sial': case 'final1': case 'final2': {const h=HS[s.id];r.pos=P3(SL(h.c).toArray(),SL(h.c1).toArray(),sp);r.look=SL(h.l);r.fov=h.fov;r.roll=h.roll;r.creep=.0012;r.focus=SH.clone().add(V(0,1.6,0));r.fstop=2.2}break;
+    case 'cushion': {const k=K;r.pos=k.clone().add(V(lerp(17,14,sp),.75,lerp(7,5.5,sp)));r.look=k.clone().add(V(-1,.55,0));r.fov=40;r.roll=-2;r.creep=0;r.noBokeh=1}break;   /* low, bow-quartering: the gap under the wing */
+    case 'radar': {r.pos=K.clone().add(V(lerp(-6,-2,sp),5,30));r.look=K.clone().add(V(2,5,-14));r.fov=46;r.creep=0;r.noBokeh=1;r.roll=-2}break;   /* radar dome in the foreground, its beam sweeps over the low monster */
+    case 'game1': {const b=bP(t);r.pos=b.clone().add(V(lerp(-20,-12,sp),lerp(16,12,sp),lerp(22,18,sp)));r.look=b.clone().add(V(2,1,0));r.fov=44;r.creep=0;r.noBokeh=1}break;
+    case 'game2': {const b=bP(t);r.pos=b.clone().add(V(lerp(18,4,sp),1.2,lerp(9,7,sp))).add(CAM.shake(t,.08,1.5,4));r.look=b.clone().add(V(0,1.6,0));r.fov=lerp(50,42,sp);r.roll=-4;r.creep=0;r.noBokeh=1}break;
     default: hostCam(r,O,['secret','cushion','radar','game1','game2'].includes(s.id));r.pb='day';
   }
+  r.pos.add(CAM.hand(t,r.pos,r.look,.003,s.i));
   r.fov*=Math.max(.72,1-r.creep*lt*FPS);
   return {...r,shot:s};
 }
@@ -92,8 +124,8 @@ function ambience(t){const s=shotAt(t).id;const atSea=!['room','confused','secre
   return{engine:flying?.3:0,strain:flying?1:0,beds:{sea:atSea?.55:0,wind:atSea?.35:.12,gulls:['sat','len','design'].includes(s)?.7:0,room:['room','confused'].includes(s)?.5:0,typing:['room','confused'].includes(s)?.4:0,storm:s==='crash'?.5:0}}}
 //@@UPDATE
   const shS=shotAt(t),ltS=t-shS.t0;FX.reset();
-  const atSea=!['room','confused','secret','cushion','radar','sial','game1','game2','final1','final2','h3'].includes(sid);sea.visible=atSea;if(atSea)sea.userData.waves(t,sid==='crash'?.8:.35);
-  const flying=['h1','h2','wing','name','skim','ton','fast','km','monster','turn','crash'].includes(sid);km.visible=flying;
+  const atSea=!['room','confused'].includes(sid);sea.visible=atSea;if(atSea)sea.userData.waves(t,sid==='crash'?.8:.35);
+  const flying=['h1','h2','wing','name','skim','ton','fast','km','monster','turn','crash','h3','secret','cushion','radar','sial','final1'].includes(sid);km.visible=flying;
   if(flying){const P=kmP(t,sid);km.position.copy(P.p);km.rotation.set(P.roll,P.yaw,0);
     const sc=km.userData.inner.scale.x;const back=sid==='crash'?0:1;for(let j=0;j<22;j++){const q=(t*1.8+j/22)%1;const side=(j%2?1:-1);FX.puff(km.position.clone().add(V(-q*14-2,-1.3+q*.9,side*(1.6+q*4))),.35+q*1.6,.55*(1-q)*back,'#f2f8fa')}
     for(let j=0;j<8;j++){const q=(t*3+j/8)%1;FX.puff(km.position.clone().add(V(28*sc-q*6,1+q*.4,(j%2?1:-1)*1.3)),.2+q*.6,.25*(1-q),'#c8c4bc')}
@@ -105,11 +137,17 @@ function ambience(t){const s=shotAt(t).id;const atSea=!['room','confused','secre
     putC(an[0],RM.x-1.2,RM.z-.6,{expr:sid==='confused'?'dizzy':'shock',armL:[2.4,.4],handL:'open',look:1},t);putC(an[1],RM.x+1.3,RM.z-.5,{expr:'focus',armR:[1.6,.3],handR:'point',look:-1},t);if(sid==='confused')putC(an[2],RM.x+.1,RM.z-3,{expr:'worried',armR:[2.6,1.6],handR:'open'},t)}
   if(sid==='design'){putC(an[2],kmSat.position.x-4,kmSat.position.z+8,{expr:'proud',armR:[1.8,.6],handR:'point',look:1},t,SE.y+.35)}
   // cards
-  showC(geCard,['secret','cushion'].includes(sid),HC,t,shS.t0+.1,.8,{short:sid==='cushion'?1:0,k:+((t*.8)%1).toFixed(2)});
-  showC(radarCard,sid==='radar',HC,t,shS.t0+.1,.8,{a:+(t*3%6.283).toFixed(2)});
-  showC(surfCard,['game1','game2'].includes(sid),HC,t,A('bayangkan'),.8,{fast:sid==='game2'?1:0});
+  geCard.visible=radarCard.visible=surfCard.visible=false;
+  {const on=sid==='cushion',K0=kmP(t,sid).p;cush.visible=on&&t>A('udara');hBar.visible=on;ARR.forEach(a=>a.visible=false);
+   if(on){const k=smoother(seg(t,A('udara'),A('udara')+.6)),wy=K0.y+.3,sy=SE.y+.05;cush.position.set(K0.x,(wy+sy)/2,K0.z);cush.scale.set(1,Math.max(.05,(wy-sy)*k),1);cush.material.opacity=.16+.08*Math.sin(t*8);
+     ARR.forEach((a,i)=>{a.visible=t>A('udara');const ph=(t*1.6+i*.37)%1;a.position.set(K0.x-6+(i%5)*3,sy+ph*(wy-sy-1.1),K0.z-3.6+Math.floor(i/5)*7.2);a.scale.setScalar(.8*(1-ph*.4))});
+     hBar.position.set(K0.x+4.5,sy,K0.z+5.2);hBar.scale.set(1,wy-sy,1);pop3D(Y.cus,t,A('bantalan'),[K0.x+1,K0.y+3.6,K0.z+4],1.1,0,true);pop3D(Y.few,t,A('beberapa'),[K0.x+4.5,K0.y+2.3,K0.z+5.4],.75,0,t<A('udara'))}else{Y.cus.visible=false;Y.few.visible=false}}
+  {const on=sid==='radar';rBeam.visible=on;if(on){const o=rdm.position.clone().add(V(0,10.4*.7,0)),K1=kmP(t,sid).p,d=K1.clone().add(V(Math.sin(t*2)*6,8.5,4)).sub(o).normalize();   /* the beam always passes ~8 m above the monster */rBeam.position.copy(o);rBeam.quaternion.setFromUnitVectors(V(0,1,0),d);rBeam.scale.set(1,140,1);
+     const K0=kmP(t,sid).p;pop3D(Y.under,t,A('sulit'),[K0.x+2,K0.y+7.5,K0.z-2],1.6,0,true)}else Y.under.visible=false}
+  {const on=['game1','game2'].includes(sid);board.visible=on;if(on){const b=bP(t);board.position.copy(b);board.rotation.set(0,0,Math.sin(t*2)*.01);for(let j=0;j<8;j++){const q=((t*2.2+j/8)%1);FX.puff(b.clone().add(V(-BLEN/2-q*14,.4+q*2.5,(j%2?1:-1)*(1.6+q*3))),.9+q*2.6,(1-q)*.75,'#f4f6f8')}}}
   const ST={h3:'hook',secret:'point',cushion:'point',radar:'worried',sial:'sad',game1:'point',game2:'shock',final1:'open',final2:'wink'};
-  hostDo(t,shS,HOST_SHOTS.includes(sid),ST[sid]||'point',['cushion','game2','final2'].includes(sid));
+  {const onB=['game1','game2'].includes(sid),onS=!!HS[sid];const hp=onS?[SH.x,SH.z,SH.y]:(onB?(()=>{const b=bP(t);return [b.x+2,b.z,b.y+1.05]})():null);
+   hostDo(t,shS,!!hp,onB?(sid==='game2'?'shock':'hook'):(ST[sid]||'point'),['game2','final2'].includes(sid),hp||undefined)}
   // 3D text
   const kp=km.position;
   pop3D(Y.y67,t,A('1967'),[kmSat.position.x,kmSat.position.y+12,kmSat.position.z],7,0,sid==='sat');
