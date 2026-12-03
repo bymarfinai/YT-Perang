@@ -181,3 +181,19 @@ Tambahan prop (episode 004–013): `PK.cipherSculpture`, `archiveShelf`, `gavel`
 - **Kehidupan latar:** `ENVOPT={particles:'leaves'|'dust'|'fireflies'|'marine'|'snow'|'ash'|'petals', birds:n, wind:k, cloudN:n, indoor:[[x,z,r],...]}` di awal SET. Awan bergerak, burung, partikel di sekitar titik `look`. Di dalam ruangan (`indoor`) dan saat kamera tinggi (>60 m) awan/burung/partikel disembunyikan.
 - **Ritme:** `node tools/auto-glide.mjs NNN --write` menggabungkan beat yang kameranya berdekatan menjadi cut 3–5 detik (menulis `GLIDE`). Beat yang wajib cut: `// noglide: id1 id2` di story.js. `qa:shots` sekarang mencetak ritme per cut dan menandai cut > 5,2 detik.
 - **Engagement:** `meta.json` → `engage {badge, question, cta, dur, pin_comment, title}`. Engine menampilkan kartu pertanyaan + badge "OPA JENDERAL · #NNN" di 3,8 detik terakhir. Strategi lengkap: dokumen "Strategi Engagement YT-Perang".
+
+## 14. Studi referensi @segmentzerostories (3 Des 2026)
+Dibedah frame demi frame dari 2 reel 2 Des 2026: "AI takeover" (63 dtk) dan "Simo Häyhä / White Death" (71 dtk). Pipeline mereka (codedshorts.com/segment-zero): Claude Code + three.js untuk render, Remotion untuk edit, ffmpeg, ElevenLabs, musik Epidemic Sound. Karakter mereka **3D** (12 siap pakai + 75 lainnya, proporsi tetap, 18 ekspresi, pustaka gerak). Aset: 76 material dan 42 langit. Kamera: satu kamera kontinu dengan focus pull di setiap shot, dan ada pengecekan otomatis cut/fokus sebelum render.
+
+**Yang terlihat di layar:**
+- **Caption:** putih (bukan kuning), sans tebal membulat ala Poppins ExtraBold, outline/bayangan gelap tipis. 1–3 kata per potongan, di tengah agak bawah (±65–70% tinggi frame). Ukuran sedang, sekitar 4–5% tinggi frame. Tidak ada highlight warna.
+- **Watermark:** "© SEGMENT ZERO" kecil di kiri atas.
+- **Karakter:** bentuk "kacang" (kepala bulat besar, badan lonjong berwarna, kaki lidi). Ekspresi kartun tebal, dan karakter kena cahaya serta bayangan scene. Tidak ada host/narator di layar.
+- **Lingkungan:** 3D stylized yang halus dan padat detail (jendela kota menyala, rak server, kabin kayu, salju dengan bayangan panjang), tanpa garis tinta di lingkungan. Ada bloom, emissive, neon, genangan memantul, kabut kedalaman, dan grading hangat-dingin (golden hour, cahaya bulan, lentera).
+- **Depth of field kuat:** shot makro (peluru, pelatuk) dengan latar blur pekat, dan focus pull antar subjek.
+- **Kosakata shot:** POV tangan memegang HP, bidikan pejera (iron sight) gaya FPS, view teropong dengan vignette lingkaran hitam, insert prop makro (termometer −40, stempel APPROVED, label harga, monitor detak jantung, buku dengan kalimat digarisbawahi merah), koran/dokumen bergambar sketsa, aerial top-down kota, dan billboard "YEAR 1/3/5/7" sebagai penanda bab. Ada motion blur pada kamera cepat dan peluru slow-mo.
+- **Tempo:** rata-rata cut 1,1–1,4 dtk (AI: 57 cut/63 dtk; Simo: 51 cut/71 dtk). Hook 0–2,6 dtk berisi 4–5 micro-cut 0,4 dtk dengan aksi + motion blur. Setelah itu shot 1,5–5 dtk, dan momen penting ditahan 3–5 dtk.
+- **Penutup:** kalimat terakhir menyambung ke kalimat pertama (loop). Di caption IG tertulis "Watch to the end, then watch the first sentence again". 1,5 dtk terakhir menampilkan teks besar "COMMENT ZERO" (oranye/putih) di atas frame terakhir, yaitu funnel komentar kata kunci → DM.
+- **Caption postingan:** "Comment ZERO and I'll send you…", lalu 1 paragraf cerita dengan pertanyaan, label "3D animated … built in code with Claude", lalu 5 hashtag.
+
+**Selisih dengan engine kita (bahan keputusan, belum diterapkan):** caption kuning besar vs putih sedang; karakter kartu 2D vs karakter 3D; garis tinta lukisan vs 3D halus + bloom; DOF ringan vs makro + focus pull; tempo 3–5 dtk vs rata-rata ±1,3 dtk; kartu pertanyaan vs CTA kata kunci "COMMENT …"; ada host Opa vs tanpa host.
