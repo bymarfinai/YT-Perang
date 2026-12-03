@@ -1,6 +1,7 @@
 // 009 — F-117 Nighthawk: a stealth jet built from flat panels because 1970s computers couldn't do curves.
 //@@SET
-ENVOPT={indoor:[[-80,0,12]],particles:'dust',birds:0,wind:.9,cloudN:10};
+CINE={light:{sun:1.6,hemi:.5,fill:.85,el:[10,24],exp:1.1},bloom:{amt:.45,th:1},grade:{split:.5,warm:.5,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.4,cool:.3},flash:'#ffe2b0',noHookFlash:true};
+ENVOPT={indoor:[[-80,0,12]],particles:'dust',birds:0,wind:.9,clouds:false,_cn:10};
 TOWN.forEach(o=>o.visible=false);
 // ---- airbase (origin): desert, runway, hardened shelter, parked jet ----
 {makeGround({kind:'desert',amp:1.4,hill:20,pads:[[0,0,26],[-80,0,14],[80,0,34],[0,-100,46]],flatZ:[[16,9,-90,90]],tufts:900,rocks:110,seed:9});
@@ -79,7 +80,30 @@ const hideCard=cardMesh(640,640,2.2,(g,s)=>{cardPaper(g,640,640);g.lineWidth=9;g
   g.lineWidth=9;g.fillStyle='#e8a33a';g.fillRect(470,250,90,220);g.strokeRect(470,250,90,220);g.fillStyle='#fbf4e4';g.beginPath();g.arc(515,215,40,0,7);g.fill();g.stroke();g.fillStyle='#1b1519';g.fillRect(478,200,74,16);
   if(sn){g.font='900 66px Poppins, Arial';g.textAlign='center';g.fillStyle='#d23a2a';g.save();g.translate(330,150);g.rotate(-.12);g.fillText('HATCHI!',0,0);g.restore();g.lineWidth=5;[[-30,-10],[0,-24],[30,-10]].forEach(([dx,dy])=>{g.beginPath();g.moveTo(440+dx*.3,330+dy*.3);g.lineTo(440+dx*1.6,330+dy*1.6);g.stroke()});g.font='900 70px Poppins, Arial';g.fillStyle='#1b1519';g.fillText('!',515,160)}});
 hideCard.visible=false;scene.add(hideCard);
-Object.assign(Y,{y70:makeYear('70-AN'),f117:makeYear('F-117'),y99:makeYear('1999'),e60:makeYear('ERA 60-AN')});
+makeMist([{c:V(0,0,-160),r:[260,50],n:22,s:[40,80],y:[1,8],op:.26},{c:V(0,0,-60),r:[380,300],n:20,s:[60,120],y:[70,110],op:.38,drift:3}],{seed:9});
+// ---- curved vs flat: a smooth sphere the 70s computer chokes on, and a faceted one it can solve ----
+function makePair(){const g=new THREE.Group();const sm=mesh(new THREE.SphereGeometry(.26,40,28),new THREE.MeshStandardMaterial({color:'#c94a4a',roughness:.25,metalness:.1}));sm.position.x=-.36;g.add(sm);
+ const ring=mesh(new THREE.TorusGeometry(.36,.018,8,40,4.4),new THREE.MeshBasicMaterial({color:'#ffd21f',toneMapped:false}),false,false);ring.position.copy(sm.position);ring.name='spin';g.add(ring);
+ const fc=mesh(new THREE.IcosahedronGeometry(.27,0),new THREE.MeshStandardMaterial({color:'#3a3d44',roughness:.5,metalness:.35,flatShading:true}));fc.position.x=.36;fc.name='fc';g.add(fc);return g}
+const pairA=makePair();pairA.position.set(3.85,1.85,7.4);scene.add(pairA);pairA.visible=false;
+const pairB=makePair();pairB.position.set(LB.x+.3,1.75,LB.z+.2);scene.add(pairB);pairB.visible=false;
+// ---- "hopeless diamond": a faceted gem that wobbles and sinks ----
+const gem=mesh(new THREE.OctahedronGeometry(.42,0),new THREE.MeshStandardMaterial({color:'#bfe6ff',roughness:.08,metalness:.25,flatShading:true,transparent:true,opacity:.9}));gem.scale.set(1.35,1,.8);gem.position.set(3.75,2.0,7.6);scene.add(gem);gem.visible=false;
+// ---- radar console at the airbase: the jet is a marble-sized blip; a real marble on the bezel ----
+const rcC=document.createElement('canvas');rcC.width=rcC.height=256;const rcG=rcC.getContext('2d'),rcT=new THREE.CanvasTexture(rcC);rcT.colorSpace=THREE.SRGBColorSpace;
+function drawScope(a,blip){const g=rcG;g.fillStyle='#03140a';g.fillRect(0,0,256,256);g.strokeStyle='rgba(80,220,140,.35)';g.lineWidth=2;[40,80,118].forEach(r=>{g.beginPath();g.arc(128,128,r,0,7);g.stroke()});g.beginPath();g.moveTo(128,8);g.lineTo(128,248);g.moveTo(8,128);g.lineTo(248,128);g.stroke();
+  const gr=g.createConicGradient?g.createConicGradient(a-1.2,128,128):null;if(gr){gr.addColorStop(0,'rgba(90,255,150,0)');gr.addColorStop(.19,'rgba(90,255,150,.45)');gr.addColorStop(.2,'rgba(90,255,150,0)');g.fillStyle=gr;g.beginPath();g.arc(128,128,120,0,7);g.fill()}
+  g.strokeStyle='#8affb8';g.lineWidth=3;g.beginPath();g.moveTo(128,128);g.lineTo(128+Math.cos(a)*120,128+Math.sin(a)*120);g.stroke();if(blip>0){g.fillStyle=`rgba(255,240,120,${blip})`;g.beginPath();g.arc(176,70,4,0,7);g.fill()}rcT.needsUpdate=true}
+const rcon=new THREE.Group();{const bm=new THREE.MeshStandardMaterial({color:'#3a4038',roughness:.6});rcon.add(mesh(new THREE.BoxGeometry(.8,1.0,.6).translate(0,.5,0),bm));rcon.add(mesh(new THREE.BoxGeometry(.7,.55,.1).translate(0,1.25,-.15).rotateX(-.25),bm));
+ const scr=new THREE.Mesh(new THREE.CircleGeometry(.22,40),new THREE.MeshBasicMaterial({map:rcT,toneMapped:false}));scr.position.set(0,1.3,-.07);scr.rotation.x=-.25;rcon.add(scr);rcon.userData.scr=scr;
+ const gl=new THREE.PointLight('#5dff9a',3,3,1.6);gl.position.set(0,1.3,.3);rcon.add(gl);
+ rcon.add(mesh(new THREE.BoxGeometry(.7,.04,.18).translate(0,1.02,.2),bm))}
+rcon.position.set(3.5,0,9.6);scene.add(rcon);rcon.visible=false;
+const marble=mesh(new THREE.SphereGeometry(.016,20,14),new THREE.MeshStandardMaterial({color:'#5ab0ff',roughness:.05,metalness:.1,transparent:true,opacity:.85}));marble.position.set(.17,1.06,.2);rcon.add(marble);
+// ---- hide-and-seek 1:1 at the airbase: someone hides behind oil drums… and sneezes ----
+const drums=new THREE.Group();{const cs=['#7a2a24','#4a5a3a','#7a2a24'];[[0,0,0],[.62,0,.1],[.3,0,-.5]].forEach(([x,y,z],i)=>{const d=mesh(new THREE.CylinderGeometry(.29,.29,.9,18).translate(0,.45,0),new THREE.MeshStandardMaterial({color:cs[i],roughness:.5,metalness:.3}));d.position.set(x,y,z);drums.add(d);[.12,.78].forEach(h=>drums.add(mesh(new THREE.TorusGeometry(.295,.012,6,24).rotateX(Math.PI/2).translate(x,h,z),new THREE.MeshStandardMaterial({color:'#2a2a2a'}))))})}
+drums.position.set(3.7,0,7.3);scene.add(drums);drums.visible=false;
+Object.assign(Y,{lk:makeYear('LENGKUNG'),dt:makeYear('DATAR'),gemT:makeYear('HOPELESS DIAMOND'),mrb:makeYear('SEBESAR KELERENG'),hachi:makeYear('HACHII!'),y70:makeYear('70-AN'),f117:makeYear('F-117'),y99:makeYear('1999'),e60:makeYear('ERA 60-AN')});
 //@@STORY
 MUSIC_MODE='spy';PRESET_B='night';
 const PROPER=new Set(['lockheed','f-117','nighthawk','serbia']);
@@ -93,7 +117,8 @@ const S=[[0,'h1'],[A('karena',1),'h2'],[A('menghitung',1),'h3'],
 const HOST_SHOTS=['h3','sol','sial','hide','sneeze','final1','final2'];
 const GLIDE={curved:0.8,panel:0.8,gem:0.8,stable:0.8,marble:0.8,sial:0.8,launch:0.8,cmd:0.8,blink:0.8,sneeze:0.8};
 CAP_HIDE.push([A('tahun',1),A('70-an',1,true)],[A('ef',1),A('nighthawk',1,true)],[A('tahun',2),A('1999',1,true)],[A('era'),A('60-an',1,true)]);
-const DIPS=[[A('tahun',1),'#ffffff',.22],[A('tahun',2),'#000000',.25],[A('bayangkan'),'#ffffff',.2]];
+const DIPS=[[A('tahun',1),'#0b0d14',.22],[A('tahun',2),'#000000',.25]];
+const IRIS=[[A('bayangkan'),.5],[A('karena',4),.5]];
 const FLASHES=[[A('jatuh')+.25,.35,.5]];
 const IMPACTS=[[.05,.05],[.9,.06],[A('karena',1),.04],[t_hookEnd,.04],[A('ef',1),.06],[A('aneh'),.05],[A('kelereng'),.05],[A('jatuh')+.25,.12],[A('terbuka'),.06],[A('bersin'),.07],[A('kesabaran'),.05]];
 // flight path helpers
@@ -113,7 +138,7 @@ function rig(t){
   switch(s.id){
     case 'h1': r.pos=V(0,1.4,26);r.look=J.clone().lerp(V(0,4,16),.15);r.fov=46;r.creep=0;r.roll=-4+lt*3;break;
     case 'h2': O(LB,[2.6,1.5,4.2],[2.2,1.5,3.8],[0,1.4,-2]);r.preset=.25;r.fov=40;break;
-    case 'h3': O(Z,[3.9,1.8,14.2],[3.8,1.8,13.8],[3.5,2.0,8.4]);r.fov=40;r.dof=.4;r.focus=V(2.9,1.6,9);break;
+    case 'h3': O(Z,[3.5,1.8,14.2],[3.45,1.8,13.8],[3.3,1.9,8.4]);r.fov=40;r.dof=.4;r.focus=V(2.9,1.6,9);break;
     case 'y70': O(Z,[-12,5,26],[-9,4.6,23],[0,3.4,-2]);r.fov=48;r.creep=0;break;
     case 'mission': O(DH,[-9,2.2,22],[-8,2.4,21],[-16,3,10]);r.fov=44;r.look=V(DH.x-15,3.4,DH.z+9);break;
     case 'formula': O(LB,[-2,1.8,5],[-2.4,1.8,4.6],[-6.6,1.8,2.4]);r.preset=.25;r.fov=42;break;
@@ -123,11 +148,12 @@ function rig(t){
     case 'flat': {const a=.6+lt*.35;r.pos=V(DH.x+Math.cos(a)*11,4.2,DH.z+Math.sin(a)*11);r.look=V(DH.x,1.6,DH.z);r.fov=44;r.creep=0;break}
     case 'panel': O(DH,[5.2,4.4,5.4],[4.8,4.2,5.0],[.8,1.9,.5]);r.fov=36;r.creep=.004;break;
     case 'bounce': O(DH,[7,4.4,13],[6.4,4.6,12.4],[-2.4,2.8,2.4]);r.fov=50;r.creep=0;break;
-    case 'notback': O(DH,[-12.6,2.0,15.6],[-12.6,2.0,15.2],[-13.4,2.0,11]);r.fov=40;break;
+    case 'notback': O(DH,[-12.7,1.75,13.6],[-12.75,1.72,13.3],[-13.4,1.3,11]);r.fov=40;break;
     case 'name': O(Z,[7,1.4,15],[6,1.6,13],[0,2.4,3]);r.fov=46;r.creep=0;break;
     case 'gem': O(Z,[3.9,1.8,14.2],[3.8,1.8,13.9],[3.6,2.1,8.4]);r.fov=40;r.creep=.003;break;
     case 'weird': case 'fbw': case 'stable': {const off=s.id==='weird'?V(-12,3,10):s.id==='fbw'?V(6,2.2,6):V(-4,-6,14);r.pos=J.clone().add(off);r.look=J.clone();r.fov=s.id==='fbw'?40:46;r.creep=0;r.roll=s.id==='weird'?Math.sin(t*5)*6:0;break}
-    case 'scope': case 'marble': O(Z,[3.6,1.9,13.4],[3.6,1.95,13.0],[3.5,2.0,9.0]);r.fov=s.id==='marble'?30:40;r.creep=s.id==='marble'?.004:.002;break;
+    case 'scope': O(Z,[3.9,1.75,11.9],[3.8,1.72,11.6],[3.5,1.25,9.6]);r.fov=40;r.creep=.002;break;
+    case 'marble': {const L=rcon.localToWorld(V(.08,1.17,.05));r.pos=L.clone().add(V(.1,.16,.85));r.look=L;r.fov=38;r.creep=.004}break;   /* blip and marble side by side */
     case 'sial': O(Z,[3.4,1.8,13.2],[3.3,1.8,12.9],[3.0,1.9,8.4]);r.fov=38;break;
     case 'y99': O(SB,[-6,9,22],[-5,8.4,19],[0,9,-12]);r.fov=50;r.creep=0;break;
     case 'launch': O(SB,[6,1.2,12],[5.6,1.4,11],[0,7,-2]);r.look=mfly.visible?mfly.position.clone().lerp(V(SB.x,4,SB.z),.3):V(SB.x,4,SB.z);r.fov=56;r.creep=0;break;
@@ -135,7 +161,7 @@ function rig(t){
     case 'cmd': O(SB,[10.4,1.8,6.4],[10.1,1.8,6.0],[7.9,1.6,.6]);r.fov=40;r.dof=.4;r.focus=V(SB.x+7.6,1.5,SB.z+.6);break;
     case 'blink': O(SB,[13,2.4,7.6],[12.6,2.5,7.2],[8.6,2.4,-1.4]);r.fov=40;break;
     case 'bay': r.pos=J.clone().add(V(-6,-12,18));r.look=J.clone().add(V(0,-.5,0));r.fov=44;r.creep=0;break;
-    case 'hide': case 'sneeze': O(Z,[3.9,1.8,14.2],[3.8,1.8,13.9],[3.6,2.1,8.4]);r.fov=40;break;
+    case 'hide': case 'sneeze': O(Z,[3.5,1.8,14.0],[3.45,1.8,13.7],[3.35,1.7,8.4]);r.fov=40;break;
     case 'chute': {const c=chute.position;r.pos=c.clone().add(V(4,-2.2,8));r.look=c.clone().add(V(0,-1.6,0));r.fov=42;r.creep=0;break}
     case 'legend': O(DH,[9,2.4,10],[8,2.6,9],[0,1.8,0]);r.fov=44;r.creep=0;break;
     case 'final1': O(Z,[3.6,1.8,14.4],[3.5,1.8,14.0],[3.0,1.9,8.4]);r.fov=42;r.dof=.4;r.focus=V(2.9,1.6,9);break;
@@ -199,10 +225,17 @@ function ambience(t){return{engine:0,strain:0}}
   if(sid==='cmd'||sid==='blink')put(cmdr,SB.x+7.6,0,SB.z+.6,{expr:sid==='cmd'?'stern':'smirk',armR:[1.5,.6],handR:'point',look:-1});
   if(sid==='chute')put(pilotC,chute.position.x,chute.position.y-3.6,chute.position.z,{expr:'shock',armL:[2.8,.2],armR:[2.8,.2],handL:'fist',handR:'fist'});
   // cards
-  curveCard.visible=['h3','curved'].includes(sid);if(curveCard.visible){if(sid==='h3'){curveCard.position.set(3.7,1.9,7.4);popCard(curveCard,t,A('menghitung',1)+.1,.8)}else{curveCard.position.set(LB.x+.3,.8,LB.z+1.4);popCard(curveCard,t,shS.t0)}billboardY(curveCard);redraw(curveCard,{mode:sid==='curved'?'load':'cmp',k:sid==='curved'?+Math.min(.04,ltS*.01).toFixed(3):0})}
-  scopeCard.visible=['notback','scope','marble'].includes(sid);if(scopeCard.visible){if(sid==='notback')scopeCard.position.set(DH.x-13.4,1.0,DH.z+11);else scopeCard.position.set(3.5,1.0,9.0);billboardY(scopeCard);popCard(scopeCard,t,sid==='marble'?A('untungnya'):shS.t0);redraw(scopeCard,{sw:+((t*2.4)%(Math.PI*2)).toFixed(2),blip:sid==='notback'?'none':sid==='marble'&&t>A('kelereng')-.2?'marble':'tiny'})}
-  gemCard.visible=sid==='gem';if(gemCard.visible){gemCard.position.set(3.7,1.9,7.4);billboardY(gemCard);popCard(gemCard,t,A('dijuluki')-.1,.8)}
-  hideCard.visible=sid==='hide'||sid==='sneeze';if(hideCard.visible){hideCard.position.set(3.7,1.9,7.4);billboardY(hideCard);popCard(hideCard,t,A('main'),.8);redraw(hideCard,{sneeze:t>A('bersin')-.1})}
+  {const on=sid==='h3',onB=sid==='curved';pairA.visible=on;pairB.visible=onB;[[pairA,on,A('menghitung',1)],[pairB,onB,shS.t0+.2]].forEach(([g,v,t0])=>{if(!v)return;g.scale.setScalar(Math.max(.01,backOut(clamp((t-t0)/.3))));g.getObjectByName('spin').rotation.z=-t*6;g.getObjectByName('fc').rotation.y=t*.8;g.children[0].rotation.y=t*.3});
+   pop3D(Y.lk,t,onB?shS.t0+.4:A('lengkungan'),(onB?pairB:pairA).localToWorld(V(-.36,.45,0)).toArray(),.09,0,on||onB);pop3D(Y.dt,t,onB?shS.t0+.6:A('lengkungan')+.2,(onB?pairB:pairA).localToWorld(V(.36,.45,0)).toArray(),.09,0,on||onB)}
+  curveCard.visible=false;if(0)if(curveCard.visible){if(sid==='h3'){curveCard.position.set(3.7,1.9,7.4);popCard(curveCard,t,A('menghitung',1)+.1,.8)}else{curveCard.position.set(LB.x+.3,.8,LB.z+1.4);popCard(curveCard,t,shS.t0)}billboardY(curveCard);redraw(curveCard,{mode:sid==='curved'?'load':'cmp',k:sid==='curved'?+Math.min(.04,ltS*.01).toFixed(3):0})}
+  {const on=sid==='scope'||sid==='marble'||sid==='notback';rcon.visible=on;marble.visible=sid!=='notback';if(sid==='notback')rcon.position.set(DH.x-13.4,0,DH.z+11);else rcon.position.set(3.5,0,9.6);if(on){drawScope((t*2.4)%6.283,sid==='notback'?0:(sid==='marble'||t>A('cuma')?1:.6))}pop3D(Y.mrb,t,A('kelereng'),rcon.localToWorld(V(.06,1.62,0)).toArray(),.06,0,sid==='marble')}
+  scopeCard.visible=false;if(0)if(scopeCard.visible){if(sid==='notback')scopeCard.position.set(DH.x-13.4,1.0,DH.z+11);else scopeCard.position.set(3.5,1.0,9.0);billboardY(scopeCard);popCard(scopeCard,t,sid==='marble'?A('untungnya'):shS.t0);redraw(scopeCard,{sw:+((t*2.4)%(Math.PI*2)).toFixed(2),blip:sid==='notback'?'none':sid==='marble'&&t>A('kelereng')-.2?'marble':'tiny'})}
+  {const on=sid==='gem';gem.visible=on;if(on){const k=smoother(seg(t,A('harapan'),A('harapan')+.8));gem.scale.set(1.35,1,.8).multiplyScalar(Math.max(.01,backOut(clamp((t-A('dijuluki')+.1)/.3))));gem.position.set(3.75,2.0-k*.55+Math.sin(t*3)*.05*(1-k),7.6);gem.rotation.set(Math.sin(t*2.2)*.25+k*.6,t*.9,Math.sin(t*1.7)*.2+k*.5)}
+   pop3D(Y.gemT,t,A('berlian'),[3.75,2.8,7.6],.2,0,on)}
+  gemCard.visible=false;if(0){gemCard.position.set(3.7,1.9,7.4);billboardY(gemCard);popCard(gemCard,t,A('dijuluki')-.1,.8)}
+  {const on=sid==='hide'||sid==='sneeze';drums.visible=on;if(on){const up=smoother(seg(t,A('bersin')-.05,A('bersin')+.2));eng.visible=true;eng.position.set(4.05,lerp(-.95,-.25,up),6.85);billboardY(eng);redraw(eng,{expr:up>.5?'shock':'smirk',armL:[.4,.3],armR:[.4,.3],blink:up>.5,look:-.5});}
+   pop3D(Y.hachi,t,A('bersin'),[4.05,2.2,7.0],.17,0,sid==='sneeze')}
+  hideCard.visible=false;if(0){hideCard.position.set(3.7,1.9,7.4);billboardY(hideCard);popCard(hideCard,t,A('main'),.8);redraw(hideCard,{sneeze:t>A('bersin')-.1})}
   // Opa
   const showH=HOST_SHOTS.includes(sid);host.visible=showH;hostShadow.visible=showH;
   if(showH){let hp=[2.7,9.0],st={expr:'smirk'};
