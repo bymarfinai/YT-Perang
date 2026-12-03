@@ -260,3 +260,11 @@ Penyebab aset kurang detail di batch 019–028: 15 aset baru dibuat sekaligus ta
 - Versi lama tetap ada: `railGunV1`, `ekranoplanV1`, `warshipV1`, `turtleSubV1`, `greatSealV1`, `aaGunV1`, `searchlightV1`.
 - `qa-clip`: CHAR/CAM sekarang memakai kotak berorientasi (lokal mesh), jadi objek panjang yang diputar tidak lagi salah lapor; mesh detail tipis hasil merge diberi `userData.noclip`.
 - Teks 3D panjang: jangan beri `yaw` (AABB melebar → `fitFrame` mengecilkannya jadi sangat kecil).
+
+## 15. Pilot "world-first" + Opa di dalam world (027, 3 Des 2026)
+- Urutan baru: aset 1:1 → **world per episode** (geografi utuh dalam frame lokal aset utama, helper `GL(x,y,z)` + `PLACE(obj,lx,lz,ly,ry)`) → **scouting** → shot list.
+- `tools/scout.mjs NNN shotId x,y,z [dist] [fov]`: render 28 kandidat kamera (8 azimut × rendah/mata/tinggi + 4 lensa panjang) ke `qa/NNN-*/scout-<shot>.jpg` + `candidates.json`. Template punya hook `window.__camOv={pos,look,fov,roll}`.
+- Opa di dalam world: `HSPOT[shot]={p:[lx,lz,y], az, d:[d0,d1], h, ly, fov, roll}` (kamera hasil scouting, azimut dunia dari posisi Opa) atau `c0/c1/l` lokal; `walk:[x0,x1]` untuk walk-and-talk. `hostDo(..., [x,z,y])` sekarang menerima ketinggian (mis. Opa di dek meriam).
+- Kartu analogi di-anchor di ruang layar (`V(-.24,.3,.5).unproject(camera)`, jarak 0,72× jarak Opa) supaya selalu utuh di frame, `base` .55.
+- Properti set baru: `gantryCrane`, `steamLoco`, `flatWagon({load})`, `camoNet`. Visibilitas per beat (mis. gantry hanya saat fase perakitan).
+- `qa-clip` PROP dikonfirmasi di ruang berorientasi (kotak lokal B → ruang lokal A).

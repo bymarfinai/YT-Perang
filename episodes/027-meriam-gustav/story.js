@@ -2,14 +2,14 @@
 //@@SET
 ENVOPT={particles:'dust',birds:4,wind:1,indoor:[[-60,0,14]],cloudN:16};
 TOWN.forEach(o=>o.visible=false);
-makeGround({kind:'grass',amp:1.4,hill:26,pads:[[0,0,24],[60,-10,60],[-60,0,18],[150,-120,30]],flatZ:[[-10,8,0,200]],tufts:900,rocks:160,seed:27});
+makeGround({kind:'grass',amp:1.4,hill:26,pads:[[0,0,24],[60,-10,62],[-60,0,18],[244,-57,34]],flatZ:[[-10,8,0,200]],tufts:900,rocks:160,seed:27});
 // ---- the gun on its double track (x=60, firing toward +x/-z) ----
 const GN=V(60,0,-10);const gun=PK.railGun({scale:1,track:90});const MZ=(e,ext=0)=>V(-1+(24+ext)*Math.cos(e),8.3+(24+ext)*Math.sin(e),0).applyAxisAngle(V(0,1,0),.25);const GL=(x,y,z)=>V(x,y,z).applyAxisAngle(V(0,1,0),.25).add(GN);gun.position.copy(GN);gun.rotation.y=.25;scene.add(gun);   // 1:1 — 47 m long
 const gunL=new THREE.PointLight('#fff0d0',0,60,1.2);gunL.position.set(GN.x+30,14,GN.z+10);scene.add(gunL);
 // spur line extension (being laid in 'build')
-const rails2=[];for(let i=0;i<40;i++)rails2.push(new THREE.BoxGeometry(.25,.14,10).translate(GN.x-40-i*1.4,0,GN.z));const sleepers=mesh(mergeGeos(rails2),new THREE.MeshStandardMaterial({color:'#4a3a2a'}));sleepers.rotation.y=.25;scene.add(sleepers);
+const rails2=[];for(let i=0;i<46;i++)rails2.push(new THREE.BoxGeometry(.26,.15,10).translate(-46-i*1.2,.08,0));const sleepers=mesh(mergeGeos(rails2),new THREE.MeshStandardMaterial({color:'#4a3a2a'}));sleepers.position.copy(GN);sleepers.rotation.y=.25;scene.add(sleepers);
 // ---- target fortress far away (x=150,z=-120) ----
-const FT=V(150,0,-120);const fort=new THREE.Group();{const cm=new THREE.MeshStandardMaterial({map:rep(TX.concrete,4,2),color:'#9a968a',roughness:.9});[[0,0,22,6,14],[-16,4,10,4,8],[14,-6,12,5,10]].forEach(([x,z,w,h,d])=>fort.add(mesh(new THREE.BoxGeometry(w,h,d).translate(x,h/2,z),cm)));
+const FT=V(244,0,-57);/* on the horizon, in line with the barrel */const fort=new THREE.Group();{const cm=new THREE.MeshStandardMaterial({map:rep(TX.concrete,4,2),color:'#9a968a',roughness:.9});[[0,0,22,6,14],[-16,4,10,4,8],[14,-6,12,5,10]].forEach(([x,z,w,h,d])=>fort.add(mesh(new THREE.BoxGeometry(w,h,d).translate(x,h/2,z),cm)));
   [-6,6].forEach(x=>fort.add(mesh(new THREE.CylinderGeometry(2,2.4,3,12).translate(x,7.5,0),cm)))}fort.position.copy(FT);scene.add(fort);
 // ---- French line bunker (for "benteng beton Prancis") at x=-20,z=-60 ----
 const BK=V(-20,0,-60);const bunker=new THREE.Group();{const cm=new THREE.MeshStandardMaterial({map:rep(TX.concrete,3,1),color:'#a8a49a',roughness:.9});bunker.add(mesh(new THREE.BoxGeometry(14,4,8).translate(0,2,0),cm));bunker.add(mesh(new THREE.CylinderGeometry(2.4,2.6,2.2,14).translate(-3,5.1,0),cm));
@@ -34,6 +34,31 @@ const clockCard=cardMesh(620,700,2.3,(g,s)=>{cardPaper(g,620,700);g.textAlign='c
 const truckCard=cardMesh(660,700,2.3,(g,s)=>{cardPaper(g,660,700);g.textAlign='center';g.fillStyle='#c0302f';g.strokeStyle='#1b1519';g.lineWidth=8;g.fillRect(60,300,420,170);g.strokeRect(60,300,420,170);g.fillRect(480,350,110,120);g.strokeRect(480,350,110,120);[130,250,400,540].forEach(x=>{g.fillStyle='#2a2a2a';g.beginPath();g.arc(x,490,36,0,7);g.fill()});
   if(s.box){g.fillStyle='#c9a06a';g.fillRect(240,250,70,52);g.strokeRect(240,250,70,52)}g.fillStyle='#1b1519';g.font='900 42px Poppins, Arial';g.fillText(s.box?'... buat SATU kardus 📦':'TRONTON + 100 KULI',330,110);if(!s.box)for(let i=0;i<8;i++){g.fillStyle='#f2ece1';g.beginPath();g.arc(80+i*70,620,22,0,7);g.fill();g.stroke()}});truckCard.visible=false;scene.add(truckCard);
 Object.assign(Y,{y30:makeYear('AKHIR 30-AN'),nm:makeYear('SCHWERER GUSTAV'),cm:makeYear('80 CM'),t7:makeYear('± 7 TON'),t1350:makeYear('± 1.350 TON'),y42:makeYear('1942 · SEVASTOPOL'),n47:makeYear('± 47 TEMBAKAN')});
+
+// ================= WORLD (pilot "world-first"): the Gustav firing position as one coherent place =================
+// local frame of the gun: x along the track (+ = muzzle), z across (+ = camera side). GL(x,y,z) → world.
+const PLACE=(o,lx,lz,ly=0,ry=0)=>{const w=GL(lx,ly,lz);o.position.copy(w);o.rotation.y=.25+ry;scene.add(o);return o};
+// cutting wall on the far side (earth embankment) + low berm stubs on the near side
+{const em=new THREE.MeshStandardMaterial({map:rep(TX.sand,10,2),color:'#7d6a4c',roughness:.95}),gm=new THREE.MeshStandardMaterial({map:rep(TX.grass,10,2),color:'#6a7f45',roughness:.95});
+ const cut=prof([[-8,0],[-3.5,5.2],[4.5,5.2],[9,0]],104,.3);cut.rotateY(Math.PI/2);const cw=PLACE(mesh(cut,em),-6,-19);
+ const top=new THREE.BoxGeometry(104,.25,8);PLACE(mesh(top,gm),-6,-19.5,5.25).userData.noclip=1;
+ }
+// two assembly gantry cranes straddling the twin track behind the gun
+const gantries=[-64,-80].map((x,i)=>PLACE(PK.gantryCrane({span:16,h:19,trolley:i?2:-1,drop:i?11:7}),x,0,0,0));
+// ammunition siding parallel to the gun: loco + shell & charge wagons
+const SZ=26;{const rl=[];for(let i=0;i<110;i++)rl.push(new THREE.BoxGeometry(.24,.15,2.6).translate(-70+i*.75,.08,0));const sl=mesh(mergeGeos(rl),new THREE.MeshStandardMaterial({color:'#4a3a2a'}));PLACE(sl,0,SZ);
+ const rr=mesh(mergeGeos([-.72,.72].map(d=>new THREE.BoxGeometry(82,.12,.07).translate(-29,.22,d))),new THREE.MeshStandardMaterial({color:'#7a7670',roughness:.4,metalness:.15}));PLACE(rr,0,SZ)}
+const loco=PLACE(PK.steamLoco(),-14,SZ,.1);const wagons=[['shells',-36],['charges',-49],['shells',-62]].map(([k,x])=>PLACE(PK.flatWagon({load:k}),x,SZ,.1));
+// camouflage nets over the siding and the rear of the position
+const nets=[[-52,SZ+1,26,12,7.5]].map(([x,z,w,l,h])=>PLACE(PK.camoNet({w,l,h}),x,z));
+// crew camp, watch tower on the cutting, flak cover, telephone poles
+const camp=[[-46,-31],[-40,-37],[-52,-37]].map(([x,z],i)=>PLACE(PK.tent(),x,z,0,i*.4));
+const wtw=PLACE(PK.watchtower(),-8,-21,5.2);
+const flak=[[34,-33],[-14,40]].map(([x,z])=>{const g=PLACE(PK.aaGun(),x,z);g.userData.yaw.rotation.y=-.6;g.userData.barrel.rotation.z=.75;
+  {const sb=[];for(let i=0;i<22;i++){const a=i/22*Math.PI*2;sb.push(new THREE.SphereGeometry(.5,8,6).scale(1,.55,.75).translate(Math.cos(a)*4.4,.3,Math.sin(a)*4.4),new THREE.SphereGeometry(.5,8,6).scale(1,.55,.75).translate(Math.cos(a+.14)*4.4,.75,Math.sin(a+.14)*4.4))}const m=mesh(mergeGeos(sb),new THREE.MeshStandardMaterial({color:'#a89470',roughness:.95}));m.userData.noclip=1;m.position.copy(g.position);scene.add(m)}return g});
+{const pl=[];for(let x=-60;x<=40;x+=12){const w=GL(x,0,12.5);pl.push(new THREE.CylinderGeometry(.12,.16,8,6).translate(w.x,4,w.z),new THREE.BoxGeometry(1.6,.12,.12).translate(w.x,7.4,w.z))}const pm=mesh(mergeGeos(pl),new THREE.MeshStandardMaterial({color:'#4a3c2c'}));pm.userData.noclip=1;scene.add(pm)}
+// warm work lights for the low golden-hour angles
+const camp1=new THREE.PointLight('#ffcf8a',90,30,1.3);camp1.position.copy(GL(-40,4,16));scene.add(camp1);
 //@@STORY
 MUSIC_MODE='march';PRESET_B='day';
 const PROPER=new Set(['jerman','prancis','schwerer','gustav','sevastopol','krimea']);
@@ -50,6 +75,18 @@ const DIPS=[[A('akhir',1),'#ffffff',.22],[A('bayangkan'),'#ffffff',.18]];
 const FLASHES=[[.15,.2,.6],[A('menghantam')+.2,.2,.4],[A('dihancurkan')+.3,.25,.5]];
 const IMPACTS=[[.15,.14],[A('puluhan'),.05],[A('gustav'),.06],[A('ton',1),.05],[A('sekaligus'),.04],[A('menghantam'),.07],[A('aus'),.04],[A('dihancurkan'),.1]];
 const FIRE_T=[.15,A('menghantam')-1.2];
+
+// Opa inside the world: per-shot spot p=[x,z,y] (local), camera from c0→c1, look l, plus fov/roll; walk:[x0,x1] moves him along the track
+const HSPOT={   // az/d/h = scouted camera (tools/scout.mjs): world azimuth (deg) from Opa, distance d0→d1, height; ly = look height above his feet
+  h3:{p:[6,6.4,0],az:135,d:[7,6.1],h:.85,ly:2.7,fov:50,roll:3},
+  prob:{p:[-66,11.5,0],az:135,d:[6.4,5.7],h:1,ly:1.95,fov:48,roll:-3},
+  clock:{p:[-16.2,1.3,6.45],c0:[-11.4,8.1,.7],c1:[-11.9,8.1,.6],l:[-17.5,8.1,1.1],fov:50,roll:2},
+  sial:{p:[23,5.6,0],az:0,d:[6.2,5.3],h:.8,ly:2.7,fov:48,roll:-3},
+  game1:{p:[-38,21.8,0],az:225,d:[6.3,5.6],h:1.7,ly:1.75,fov:48,roll:0},
+  game2:{p:[-38,21.8,0],az:315,d:[5.6,5.1],h:1.65,ly:1.8,fov:46,roll:3},
+  final1:{p:[-4,6.6,0],walk:[-4,3],az:135,d:[6,6],h:1.55,ly:1.75,fov:46,roll:0},
+  final2:{p:[4.2,6.6,0],az:135,d:[3.5,3.1],h:1.75,ly:1.85,fov:36,roll:0}};
+const hostAt=(id,t,s)=>{const h=HSPOT[id];if(!h)return null;let x=h.p[0];if(h.walk){const k=smoother(seg(t,s.t0,s.t1));x=h.walk[0]+(h.walk[1]-h.walk[0])*k}return GL(x,h.p[2],h.p[1])};
 function rig(t){
   const s=shotAt(t),lt=t-s.t0,p=seg(t,s.t0,s.t1),sp=smoother(p);
   let r={fov:40,roll:0,dof:0,focus:null,preset:1,pb:'day',creep:.0022,pos:V(0,0,0),look:V(0,0,0)};
@@ -65,14 +102,13 @@ function rig(t){
     case 'weight': O(GN,[-36,2,40],[-26,1.6,34],[4,7,0]);r.fill=1.6;r.pb='golden';r.fov=50;r.creep=0;break;
     case 'rails': O(GN,[-44,1.1,16],[-36,1,13],[-8,2.2,2]);r.pos.add(CAM.shake(t,.03,1,3));r.fill=1.7;r.pb='golden';r.fov=44;r.roll=-3;r.creep=0;break;
     case 'y42': O(GN,[-50,6,30],[-42,6,26],[0,6,0]);r.pb='dusk';r.fov=48;r.creep=0;break;
-    case 'build': O(GN,[-60,4,20],[-54,3.6,16],[-50,1,0]);r.fov=46;break;
+    case 'build': r.pos=P3(GL(-49,2.1,10).toArray(),GL(-53,1.9,9).toArray(),sp);r.look=GL(-72,1.3,0);r.fill=1.4;r.pb='golden';r.fov=46;r.roll=-3;break;
     case 'crew': O(GN,[-30,7.1,27],[-28,7.3,24.5],[-18.2,7.9,0]);r.fill=1.4;r.pb='golden';r.fov=52;r.roll=3;break;
     case 'hit': O(FT,[-34,30,46],[-28,27,40],[0,6,0]);r.pb='golden';r.fov=46;r.creep=0;break;
     case 'worn': {const m=MZ(.42,-3);O(GN,[m.x+8,m.y-1,m.z+9],[m.x+6.5,m.y-.6,m.z+7.5],[m.x-4,m.y-1.5,m.z])}r.pb='dusk';r.fov=40;r.creep=0;break;
     case 'bomber': O(GN,[-10,4,40],[-6,4.4,36],[10,18,0]);r.pb='golden';r.fov=50;r.creep=0;break;
     case 'scuttle': O(GN,[34,8,50],[28,7,46],[0,6,0]);r.pb='storm';r.fov=48;r.creep=0;break;
-    case 'final2': O(V(0,0,0),[3.3,1.85,12.2],[3.25,1.85,12.0],[2.95,1.95,9.0]);r.fov=36;r.creep=.004;break;
-    default: hostCam(r,O,['prob','clock','game1','game2'].includes(s.id));
+    default: {const h=HSPOT[s.id];if(h){const hp=hostAt(s.id,t,s);if(h.az!=null){const a=h.az*Math.PI/180,d=h.d[0]+(h.d[1]-h.d[0])*sp;r.pos=hp.clone().add(V(Math.cos(a)*d,h.h-hp.y+hp.y,Math.sin(a)*d));r.look=hp.clone().add(V(0,h.ly,0))}else{r.pos=P3(GL(...h.c0).toArray(),GL(...h.c1).toArray(),sp);r.look=GL(...h.l)}r.fov=h.fov;r.roll=h.roll||0;r.pb='golden';r.fill=1.5;r.creep=.0015;r.focus=hp.clone().add(V(0,1.6,0));r.fstop=s.id==='final2'?1.6:2.2}else hostCam(r,O,['prob','clock','game1','game2'].includes(s.id));}
   }
   r.fov*=Math.max(.72,1-r.creep*lt*FPS);
   return {...r,shot:s};
@@ -102,6 +138,7 @@ function ambience(t){const s=shotAt(t).id;const field=['h1','h2','name','cal','w
   if(sid==='hit'){const T0=A('menghantam');if(t>T0)for(let j=0;j<24;j++){const q=((t-T0)*.4+j/24)%1;FX.puff(FT.clone().add(V(Math.sin(j*2)*8,4+q*24,Math.cos(j*1.3)*6)),3+q*7,.85*(1-q),j%4?'#5a524a':'#ffb24a',j%4?null:'#a04000')}}
   // scuttle: blast + tilt
   if(sid==='scuttle'){const T0=A('dihancurkan');const k=clamp((t-T0)/1.6);ud.inner.rotation.z=-.06*k;ud.inner.rotation.x=.05*k;if(t>T0)for(let j=0;j<22;j++){const q=((t-T0)*.45+j/22)%1;FX.puff(GN.clone().add(V(-6+Math.sin(j)*10,4+q*20,Math.cos(j)*6)),3+q*8,.8*(1-q),j%3?'#3a3430':'#ff9a3a',j%3?null:'#a03a00')}}else{ud.inner.rotation.set(0,0,0)}
+  gantries.forEach(g=>g.visible=['prob','y42','build','crew','h2'].includes(sid));
   // spur track grows in 'build'
   sleepers.visible=['build','y42'].includes(sid);if(sid==='build')sleepers.scale.set(1,1,1);
   // bomber pass
@@ -112,15 +149,16 @@ function ambience(t){const s=shotAt(t).id;const field=['h1','h2','name','cal','w
   if(sid==='y30'){WK.slice(0,5).forEach((c,i)=>putC(c,FC.x-12+i*6,FC.z-5,{expr:i===2?'proud':'focus',armR:[1.8,.6],handR:'point',look:i%2?1:-1},t))}
   if(sid==='cal'){putC(off,GN.x+35,GN.z+8.6,{expr:'shock',armL:[2.4,.4],handL:'open',look:1},t)}
   if(sid==='shell'){putC(WK[0],CMP.x-2.6,CMP.z+1,{expr:'shock',armL:[2.4,.4],handL:'open',look:1},t)}
-  if(sid==='build'){WK.forEach((c,i)=>putC(c,GN.x-48-(i%7)*4.2,GN.z+2+Math.floor(i/7)*3.2,{expr:'deadpan',armR:[2.8,1.2+Math.sin(t*6+i)*.4],handR:'fist',look:i%2?1:-1},t))}
+  if(sid==='build'){WK.forEach((c,i)=>{const q=GL(-56-(i%7)*4.2,0,(Math.floor(i/7)?3.4:-3.4)+Math.sin(i)*.6);putC(c,q.x,q.z,{expr:'deadpan',armR:[2.8,1.2+Math.sin(t*6+i)*.4],handR:'fist',look:i%2?1:-1},t)})}
   if(sid==='crew'){WK.slice(0,6).forEach((c,i)=>{const q=GL(-21.8+i*1.2,0,i%2?1.1:-1.1);putC(c,q.x,q.z,{expr:'focus',armR:[2.6,1.5],handR:'fist',look:1},t,gun.userData.deckY)})}
   if(sid==='worn'){putC(off,GN.x+33,GN.z+8.2,{expr:'sad',armR:[1.6,.4],handR:'point',look:1},t)}
-  // cards
-  showC(bypassCard,sid==='prob',HC,t,shS.t0+.1,.8,{k:+clamp((t-shS.t0)/1.6).toFixed(2)});
-  showC(clockCard,sid==='clock',HC,t,shS.t0+.1,.8,{k:+clamp((t-shS.t0)/2.4).toFixed(2)});
-  showC(truckCard,['game1','game2'].includes(sid),HC,t,A('bayangkan'),.8,{box:sid==='game2'?1:0});
+  // cards: beside Opa in screen space (right of him, a bit toward the camera)
+  const cardAt=id=>{const hp=hostAt(id,t,shS);if(!hp)return HC;camera.updateMatrixWorld();const d=camera.position.distanceTo(hp)*.72,dir=V(-.24,.3,.5).unproject(camera).sub(camera.position).normalize();return camera.position.clone().add(dir.multiplyScalar(d))};
+  showC(bypassCard,sid==='prob',cardAt(sid),t,shS.t0+.1,.55,{k:+clamp((t-shS.t0)/1.6).toFixed(2)});
+  showC(clockCard,sid==='clock',cardAt(sid),t,shS.t0+.1,.55,{k:+clamp((t-shS.t0)/2.4).toFixed(2)});
+  showC(truckCard,['game1','game2'].includes(sid),cardAt(sid),t,A('bayangkan'),.55,{box:sid==='game2'?1:0});
   const ST={h3:'hook',prob:'point',clock:'worried',sial:'sad',game1:'point',game2:'shock',final1:'open',final2:'wink'};
-  hostDo(t,shS,HOST_SHOTS.includes(sid),ST[sid]||'point',['game2','final2'].includes(sid));
+  {const hp=hostAt(sid,t,shS);hostDo(t,shS,HOST_SHOTS.includes(sid),ST[sid]||'point',['game2','final2'].includes(sid),hp?[hp.x,hp.z,hp.y]:undefined)}
   // 3D text
   pop3D(Y.y30,t,A('30-an'),[FC.x,11,FC.z-10],3,0,sid==='y30');
   pop3D(Y.nm,t,A('gustav'),[GN.x+4,22,GN.z],8,0,sid==='name');

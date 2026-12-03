@@ -54,7 +54,13 @@ for (let i = 0; i < shots.length - 1; i++) {
     for (let a = 0; a < inF.length; a++) for (let c = a + 1; c < inF.length; c++) {
       const A = inF[a], B = inF[c]; if (A.tp === B.tp) continue; const veg = q => /tree|palm|fern|bush|shrub|reed/i.test(q.name || ''); if (veg(A.tp) && veg(B.tp)) continue; const key = A.tp.uuid < B.tp.uuid ? A.tp.uuid + B.tp.uuid : B.tp.uuid + A.tp.uuid; if (seen.has(key)) continue;
       const I = A.bx.clone().intersect(B.bx); if (I.isEmpty()) continue; const iv = I.getSize(new T.Vector3()); const vol = iv.x * iv.y * iv.z;
-      const va = A.s.x * A.s.y * A.s.z, vb = B.s.x * B.s.y * B.s.z; if (vol > .25 * Math.min(va, vb) && vol > .02) { seen.add(key); out.push('PROP ' + name(A.tp) + ' × ' + name(B.tp)); }
+      const va = A.s.x * A.s.y * A.s.z, vb = B.s.x * B.s.y * B.s.z; if (!(vol > .25 * Math.min(va, vb) && vol > .02)) continue;
+      // confirm in oriented space: B's local box corners → A's local frame, intersect with A's local box (kills false hits from rotated long meshes)
+      const lb = o => { if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); return o.geometry.boundingBox; };
+      const la = lb(A.o), lbB = lb(B.o), inv = new T.Matrix4().copy(A.o.matrixWorld).invert(), bb = new T.Box3();
+      for (let k = 0; k < 8; k++) bb.expandByPoint(new T.Vector3(k & 1 ? lbB.max.x : lbB.min.x, k & 2 ? lbB.max.y : lbB.min.y, k & 4 ? lbB.max.z : lbB.min.z).applyMatrix4(B.o.matrixWorld).applyMatrix4(inv));
+      const J = la.clone().intersect(bb); if (J.isEmpty()) continue; const js = J.getSize(new T.Vector3()), jv = js.x * js.y * js.z, sa = la.getSize(new T.Vector3()), sb = bb.getSize(new T.Vector3());
+      if (jv > .25 * Math.min(sa.x * sa.y * sa.z, sb.x * sb.y * sb.z)) { seen.add(key); out.push('PROP ' + name(A.tp) + ' × ' + name(B.tp)); }
     }
     return [...new Set(out)].slice(0, 12);
   });

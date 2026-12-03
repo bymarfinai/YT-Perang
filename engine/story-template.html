@@ -588,7 +588,7 @@ function showC(card,on,pos,t,t0,base=1,st){card.visible=on;if(!on)return;card.po
 const HOSTST={point:{expr:'smirk',armL:[1.5,.1],handL:'point',armR:[.25,.2],handR:'baton',look:-1},worried:{expr:'worried',armL:[1.5,.1],handL:'point',armR:[.25,.2],handR:'baton',look:-1},
   sad:{expr:'sad',armR:[.25,.2],handR:'baton'},shock:{expr:'shock',armL:[2.4,.4],handL:'open',armR:[.25,.2],handR:'baton',look:-1},open:{expr:'smirk',armR:[1.4,.5],handR:'open',armL:[.25,.2],handL:'baton'},
   wink:{expr:'wink',armR:[1.6,1.6],handR:'fist',armL:[.2,.2]},stern:{expr:'stern',armR:[.25,.2],handR:'baton'},hook:{expr:'smirk',armR:[2.6,1.6],handR:'point',armL:[.25,.2],handL:'baton',look:1},proud:{expr:'proud',armR:[1.6,1.6],handR:'fist',armL:[.25,.2],handL:'baton'}};
-function hostDo(t,shS,on,st,cont,hp=[2.7,9.0]){host.visible=on;hostShadow.visible=on;if(!on)return;const pop=cont?1:backOut((t-shS.t0)/.3);host.scale.setScalar(Math.max(.05,pop));host.position.set(hp[0],0,hp[1]);hostShadow.position.set(hp[0]+.12,.08,hp[1]);hostShadow.scale.set(1.1*pop,.42*pop,1);
+function hostDo(t,shS,on,st,cont,hp=[2.7,9.0]){host.visible=on;hostShadow.visible=on;if(!on)return;const pop=cont?1:backOut((t-shS.t0)/.3);host.scale.setScalar(Math.max(.05,pop));const hy=hp[2]||0;host.position.set(hp[0],hy,hp[1]);hostShadow.position.set(hp[0]+.12,hy+.08,hp[1]);hostShadow.scale.set(1.1*pop,.42*pop,1);
   const talk=speaking(t)?+(.25+.75*Math.abs(Math.sin(t*15.7))).toFixed(1):0;redraw(host,{...(typeof st==='string'?HOSTST[st]:st),talk,blink:blinkAt(t+1.7),bob:Math.round(Math.sin(t*3)*3),wind:+(Math.sin(t*1.7)*.8).toFixed(2)});billboardY(host)}
 // standard Opa camera at the origin pad (card=true leaves room for a card at HC)
 const HC=V(3.7,1.9,7.4);
@@ -1167,6 +1167,7 @@ function billboardY(o){const p=o.getWorldPosition(tmpV);o.rotation.y=Math.atan2(
 
 function update(t){
   const R0=rigG(t),sid=R0.shot.id;
+  if(window.__camOv){const o=window.__camOv;R0.pos=V(o.pos[0],o.pos[1],o.pos[2]);R0.look=V(o.look[0],o.look[1],o.look[2]);if(o.fov)R0.fov=o.fov;R0.roll=o.roll||0;if(o.fill)R0.fill=o.fill;R0.dof=0;R0.focus=null}
   // camera
   const sh=shakeAt(t);
   camera.position.copy(R0.pos);camera.up.set(0,1,0);camera.lookAt(R0.look);
