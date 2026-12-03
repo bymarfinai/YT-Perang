@@ -103,7 +103,7 @@ function rig(t){
     case 'verdict': O(V(SO.x,1.05,SO.z-1.2),[0,1.0,.6],[0,.9,.5],[0,0,-.04]);r.preset=.5;r.pb='golden';r.fill=1.4;r.fov=36;r.creep=0;break;
     case 'eval': O(SO,[0,1.5,6.2],[0,1.5,5.4],[0,1.3,-1.6]);r.preset=.5;r.pb='golden';r.fill=1.5;r.fov=48;r.focus=V(SO.x,1.05,SO.z-1.2);break;
     case 'h3': case 'concept': case 'sial': case 'final1': case 'final2': {const h=HS[s.id];r.pos=P3(OL(h.c).toArray(),OL(h.c1).toArray(),sp);r.look=OL(h.l);r.fov=h.fov;r.roll=h.roll;r.pb=s.id==='sial'?'storm':'day';r.creep=.0012;r.focus=OP.clone().add(V(0,1.6,0));r.fstop=2.2}break;
-    case 'targets': {const L=DM.clone().add(V(0,.05,0));r.pos=CAM.iso(L,lerp(24,16,sp),42,lerp(1.5,1.3,sp));r.look=L;r.fov=9;DIM();r.fill=1.6;r.focus=L;r.fstop=2.8}break;   /* target map on the session desk */
+    case 'targets': {const L=DM.clone().add(V(-.04,.05,0));r.pos=CAM.iso(L,lerp(24,16,sp),42,lerp(1.75,1.55,sp));r.look=L;r.fov=9;DIM();r.fill=1.6;r.focus=L;r.fstop=2.8}break;   /* target map on the session desk */
     case 'luck': {const L=DM.clone().add(V(.1,.35,-.5));r.pos=CAM.iso(L,lerp(14,20,sp),16,lerp(2.6,2.4,sp));r.look=L;DIM();r.fill=1.6;r.fov=9;r.focus=DM.clone();r.fstop=2.8}break;
     case 'game1': {const L=DM.clone().add(V(0,.06,0));r.pos=CAM.iso(L,lerp(28,20,sp),32,lerp(1.05,.85,sp));r.look=L;r.fov=9;DIM();r.fill=1.6;r.focus=L;r.fstop=2.8}break;
     case 'game2': {const k=smoother(seg(t,A('belum')-.2,s.t1+.1)),K=key.getWorldPosition(V(0,0,0)),L=K.clone().lerp(DM.clone().add(V(.1,.4,-.6)),k);r.pos=CAM.iso(L,lerp(20,16,k),lerp(34,16,k),lerp(.45,3.1,k));r.look=L;r.fov=9;DIM();r.fill=1.6;r.focus=K;r.fstop=2.8}break;

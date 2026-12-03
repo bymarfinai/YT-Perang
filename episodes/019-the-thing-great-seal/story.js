@@ -160,7 +160,7 @@ function ambience(t){const s=shotAt(t).id;const night=NIGHT.includes(s),inRoom=[
   // cards
   const CPc=V(3.6,1.9,7.2);
   bugCard.visible=cardEm.visible=false;
-  {const on=sid==='nobat',B=BUG(),bug=seal.userData.bug,P=[[.011,0,.012],[.016,-.004,0],[0,-.075,0]].map(([x,y,z])=>bug.localToWorld(V(x,y,z))),T=[V(-.06,.085,.12),V(.065,.045,.12),V(.06,-.1,.12)].map(o=>B.clone().add(o)),T0=[A('tanpa',1),A('baterai'),A('tanpa',2)];
+  {const on=sid==='nobat',B=BUG(),bug=seal.userData.bug,P=[[.011,0,.012],[.016,-.004,0],[0,-.075,0]].map(([x,y,z])=>bug.localToWorld(V(x,y,z))),T=[V(-.015,.09,.12),V(.075,.045,.12),V(.06,-.085,.12)].map(o=>B.clone().add(o)),T0=[A('tanpa',1),A('baterai'),A('tanpa',2)];
    [Y.lm,Y.lr,Y.la].forEach((y,i)=>{pop3D(y,t,T0[i],T[i].toArray(),.0155,0,on);setLbl(LBL[i],T[i].clone().add(V(0,-.01,0)),P[i],on?smoother(seg(t,T0[i],T0[i]+.3)):0)})}
   {const on=['game1','game2'].includes(sid);mk.visible=on;if(on){const g2=sid==='game2';ecard.visible=reader.visible=!g2;mSeal.visible=mVan.visible=mBeam.visible=g2;
     const tap=A('dibaca',1);const k=smoother(seg(t,A('bayangkan')+.3,tap));ecard.position.set(lerp(-.2,.17,k),lerp(.09,.07,k),lerp(.12,.0,k));ecard.rotation.set(lerp(.5,0,k),0,lerp(-.3,0,k));

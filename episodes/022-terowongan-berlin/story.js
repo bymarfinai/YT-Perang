@@ -154,7 +154,7 @@ function ambience(t){const s=shotAt(t).id;const tun=['h1','tap','tour'].includes
      peeper.position.copy(PT).add(V(-.07,.03,0));billboardY(peeper);redraw(peeper,{expr:'focus',armR:[1.2,.4],handR:'open',look:1,blink:blinkAt(t)});
      neigh.position.copy(PT).add(V(.2,.03,.05));billboardY(neigh);redraw(neigh,{expr:g2?'smirk':'neutral',armR:g2?[2.6,1.6]:[.3,.2],handR:g2?'open':'fist',look:-1,blink:blinkAt(t+.7)});
      const a=PT.clone().add(V(-.04,.17,0)),b=PT.clone().add(V(.2,.15,.05));const d=b.clone().sub(a);eyeLine.position.copy(a);eyeLine.quaternion.setFromUnitVectors(V(0,1,0),d.clone().normalize());eyeLine.scale.set(1,d.length()*smoother(seg(t,A('mengintip'),A('lewat'))),1);
-     pop3D(Y.peek,t,A('mengintip'),PT.clone().add(V(-.25,.42,.05)).toArray(),.06,0,!g2);pop3D(Y.knew,t,A('tahu',3),PT.clone().add(V(.22,.42,.05)).toArray(),.07,0,g2&&t>A('tahu',3))}else{Y.peek.visible=Y.knew.visible=false}}
+     pop3D(Y.peek,t,A('mengintip'),PT.clone().add(V(-.25,.42,.05)).toArray(),.06,0,!g2);pop3D(Y.knew,t,A('tahu',3),PT.clone().add(V(.12,.42,.05)).toArray(),.07,0,g2&&t>A('tahu',3))}else{Y.peek.visible=Y.knew.visible=false}}
   const ST={h3:'hook',prob:'worried',sial:'sad',game1:'point',game2:'shock',final1:'open',final2:'wink'};
   {const h=HS[sid],g2O=sid==='game2'&&t>A('membiarkan')-.4;const hp=h?[OP.x,OP.z,0]:(sid==='prob'?[RM.x+.4,RM.z-3.1,0]:(g2O?[RM.x+.55,RM.z-3.0,0]:null));
    hostDo(t,g2O?{t0:A('membiarkan')-.4}:shS,!!hp,g2O?'shock':(ST[sid]||'point'),['final2'].includes(sid),hp||undefined)}

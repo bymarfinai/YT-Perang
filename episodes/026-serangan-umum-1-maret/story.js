@@ -1,6 +1,7 @@
 // 026 — Serangan Umum 1 Maret 1949: six hours that proved the Republic still existed. Tone: proud, respectful (no graphic violence).
 //@@SET
-ENVOPT={particles:'leaves',birds:8,wind:1,indoor:[[-90,0,9]],cloudN:14};
+CINE={light:{sun:1.6,hemi:.5,fill:.85,el:[10,22],exp:1.1},bloom:{amt:.45,th:1},grade:{split:.5,warm:.5,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.6,cool:.35},flash:'#ffe2b0',noHookFlash:true};
+ENVOPT={particles:'leaves',birds:8,wind:1,indoor:[[-90,0,9]],clouds:false,_cn:14};
 TOWN.forEach(o=>o.visible=false);
 makeGround({kind:'grass',amp:1,hill:16,pads:[[0,0,24],[60,-10,40],[-40,0,18],[-90,0,12]],tufts:1400,rocks:30,seed:26});
 // ---- Yogyakarta 1949 street (x=60): colonial blocks, a white monument, street lamps, trees ----
@@ -44,7 +45,35 @@ const relayCard=cardMesh(660,700,2.3,(g,s)=>{cardPaper(g,660,700);g.fillStyle='#
   P.forEach(([x,y,n])=>{g.fillStyle='#1b1519';g.beginPath();g.arc(x,y,12,0,7);g.fill();g.font='900 26px Poppins, Arial';g.textAlign='center';g.fillText(n,x,y-22)});g.font='900 44px Poppins, Arial';g.fillText('📻 ESTAFET RADIO',330,100)});relayCard.visible=false;scene.add(relayCard);
 const shopCard=cardMesh(660,700,2.3,(g,s)=>{cardPaper(g,660,700);g.textAlign='center';g.fillStyle='#8a5a3a';g.fillRect(150,260,360,300);g.fillStyle='#c0302f';g.fillRect(130,220,400,60);g.fillStyle=s.open?'#ffe9a8':'#3a3a3a';g.fillRect(220,360,220,200);
   g.fillStyle='#1b1519';g.font='900 44px Poppins, Arial';g.fillText(s.open?'BUKA! RAMAI! 📸':'"TOKONYA BANGKRUT"',330,120);if(s.open){for(let i=0;i<5;i++){g.fillStyle='#f2ece1';g.strokeStyle='#1b1519';g.lineWidth=5;g.beginPath();g.arc(110+i*110,630,30,0,7);g.fill();g.stroke()}}});shopCard.visible=false;scene.add(shopCard);
-Object.assign(Y,{y48:makeYear('DESEMBER 1948'),ada:makeYear('TNI MASIH ADA'),y49:makeYear('1 MARET 1949 · 06.00'),j6:makeYear('± 6 JAM')});
+Object.assign(Y,{y48:makeYear('DESEMBER 1948'),ada:makeYear('TNI MASIH ADA'),y49:makeYear('1 MARET 1949 · 06.00'),j6:makeYear('± 6 JAM'),hoax:makeYear('"REPUBLIK SUDAH TIDAK ADA"'),lY:makeYear('YOGYAKARTA'),lS:makeYear('SUMATRA'),lI:makeYear('INDIA'),lP:makeYear('PBB'),bk:makeYear('BANGKRUT?'),buka:makeYear('BUKA! RAMAI!')});
+makeMist([{c:V(60,0,-120),r:[220,50],n:22,s:[30,60],y:[1,7],op:.28},{c:V(0,0,-60),r:[320,280],n:22,s:[60,120],y:[70,110],op:.42,drift:3}],{seed:26});
+// ---- field map table at the guerrilla HQ on the jungle edge ----
+const FT=V(JG.x+4,.86,JG.z-1),ftab=new THREE.Group();ftab.position.set(FT.x,0,FT.z);scene.add(ftab);
+{const wd=new THREE.MeshStandardMaterial({map:rep(TX.wood,2,1),color:'#7a5a3a',roughness:.85});ftab.add(mesh(new THREE.BoxGeometry(1.9,.06,1.15).translate(0,.83,0),wd));[[-.85,-.5],[.85,-.5],[-.85,.5],[.85,.5]].forEach(([x,z])=>ftab.add(mesh(new THREE.BoxGeometry(.07,.8,.07).translate(x,.4,z),wd)));
+ const lp=new THREE.PointLight('#ffcf8a',5,4,1.5);lp.position.set(.6,1.5,.3);ftab.add(lp);ftab.add(mesh(new THREE.CylinderGeometry(.06,.07,.16,10).translate(.75,.94,-.4),new THREE.MeshStandardMaterial({color:'#3a3026'})));ftab.add(mesh(new THREE.SphereGeometry(.05,10,8).translate(.75,.99,-.4),new THREE.MeshBasicMaterial({color:'#ffd27a',toneMapped:false})))}
+// (a) Yogyakarta maquette: blocks, a tiny Tugu, arrows from several directions
+const yog=new THREE.Group();yog.position.copy(FT);scene.add(yog);yog.visible=false;
+{const g=new THREE.MeshStandardMaterial({color:'#9a9a6a',roughness:.95});yog.add(mesh(new THREE.BoxGeometry(1.3,.015,.85).translate(0,.008,0),g));const rd=new THREE.MeshStandardMaterial({color:'#6a6660'});yog.add(mesh(new THREE.BoxGeometry(.05,.004,.8).translate(0,.017,0),rd));yog.add(mesh(new THREE.BoxGeometry(1.2,.004,.05).translate(0,.017,-.1),rd));
+ const bm=new THREE.MeshStandardMaterial({color:'#e8e0cc',roughness:.8}),rm=new THREE.MeshStandardMaterial({color:'#8a3a2a'});const R=rng(9);for(let i=0;i<22;i++){const x=(R()-.5)*.9,z=(R()-.5)*.6;if(Math.abs(x)<.06||Math.abs(z+.1)<.06)continue;const w=.04+R()*.05;yog.add(mesh(new THREE.BoxGeometry(w,.03+R()*.03,w).translate(x,.035,z),bm));yog.add(mesh(new THREE.ConeGeometry(w*.75,.025,4).rotateY(Math.PI/4).translate(x,.075,z),rm))}
+ yog.add(mesh(new THREE.CylinderGeometry(.008,.014,.12,8).translate(0,.075,-.1),new THREE.MeshStandardMaterial({color:'#f2efe6'})))}
+const arM=new THREE.MeshStandardMaterial({color:'#c0302f',emissive:'#3a0806',roughness:.5});const ATK=[[-.62,.38],[.62,.36],[-.6,-.4],[.6,-.42],[0,.45]].map(([x,z])=>{const c=new THREE.QuadraticBezierCurve3(V(x,.02,z),V(x*.5,.06,z*.5+.02),V(x*.08,.03,-.1+z*.08));const g=new THREE.TubeGeometry(c,30,.012,6,false);const m=mesh(g,arM,false,false);yog.add(m);const h=mesh(new THREE.ConeGeometry(.028,.06,10),arM,false,false);yog.add(h);return {m,h,c}});
+// (b) relay map: Nusantara → India → PBB, little transmitter masts that light up in turn
+const rel=new THREE.Group();rel.position.copy(FT);scene.add(rel);rel.visible=false;
+{const c=document.createElement('canvas');c.width=640;c.height=400;const g=c.getContext('2d');g.fillStyle='#2f5f7a';g.fillRect(0,0,640,400);g.fillStyle='#c9b88a';const blob=(pts)=>{g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fill()};
+ blob([[300,250],[350,300],[400,330],[380,345],[330,320],[290,280]]);blob([[390,355],[470,360],[520,365],[510,375],[440,375],[392,368]]);blob([[440,250],[500,240],[520,290],[480,320],[440,300]]);blob([[100,40],[220,60],[230,130],[180,200],[140,150],[90,90]]);
+ g.strokeStyle='rgba(255,255,255,.12)';for(let i=0;i<640;i+=40){g.beginPath();g.moveTo(i,0);g.lineTo(i,400);g.stroke()}for(let j=0;j<400;j+=40){g.beginPath();g.moveTo(0,j);g.lineTo(640,j);g.stroke()}
+ const tx=new THREE.CanvasTexture(c);tx.colorSpace=THREE.SRGBColorSpace;rel.add(mesh(new THREE.BoxGeometry(1.5,.012,.94).translate(0,.006,0),[0,1,2,3,4,5].map(i=>i===2?new THREE.MeshStandardMaterial({map:tx,roughness:.85}):new THREE.MeshStandardMaterial({color:'#5a4a36'}))))}
+const RP=[[.17,.4],[-.05,.11],[-.42,-.28],[-.7,-.42]].map(([x,z])=>V(x,.012,z));   /* Yogya, Sumatra, India, off-map toward the UN */
+const MST=RP.map((p,i)=>{const g=new THREE.Group();g.add(mesh(new THREE.CylinderGeometry(.003,.005,.12,6).translate(0,.06,0),new THREE.MeshStandardMaterial({color:'#3a3a3a'})));const b=mesh(new THREE.SphereGeometry(.012,10,8).translate(0,.125,0),new THREE.MeshBasicMaterial({color:'#4a1a12',toneMapped:false}),false,false);g.add(b);g.userData.b=b;g.position.copy(p);rel.add(g);return g});
+const RL=[0,1,2].map(i=>{const a=RP[i].clone().setY(.13),b=RP[i+1].clone().setY(.13),m=a.clone().lerp(b,.5).setY(.24);const c=new THREE.QuadraticBezierCurve3(a,m,b);const mm=mesh(new THREE.TubeGeometry(c,40,.004,6,false),new THREE.MeshBasicMaterial({color:'#ffd21f',toneMapped:false}),false,false);rel.add(mm);return mm});
+// (c) the 'toko' analogy acted out on the real Yogyakarta street: a shuttered shophouse that opens, a crowd comes
+const shop=new THREE.Group();{const wm=new THREE.MeshStandardMaterial({map:rep(TX.plaster,2,1),color:'#e8dcc0'}),aw=new THREE.MeshStandardMaterial({color:'#c0302f',roughness:.7});
+ shop.add(mesh(new THREE.BoxGeometry(6,4.2,4).translate(0,2.1,0),wm));shop.add(mesh(new THREE.BoxGeometry(6.4,.15,1.6).translate(0,3.2,2.6).rotateX(0),aw));
+ const sh=mesh(new THREE.BoxGeometry(4.2,2.6,.08),new THREE.MeshStandardMaterial({color:'#6a6a66',roughness:.6}));sh.position.set(0,1.3,2.05);shop.add(sh);shop.userData.sh=sh;
+ const inside=mesh(new THREE.PlaneGeometry(4.1,2.5),new THREE.MeshBasicMaterial({color:'#ffd98a',toneMapped:false}));inside.position.set(0,1.3,2.01);shop.add(inside);shop.userData.in=inside;
+ shop.add(mesh(new THREE.BoxGeometry(3,.6,.1).translate(0,3.75,2.05),new THREE.MeshStandardMaterial({color:'#2a5a3a'})))}
+shop.position.set(YG.x+12,0,YG.z+16);shop.rotation.y=-Math.PI/2;scene.add(shop);
+const CROWD=[...Array(12)].map((_,i)=>{const c=charCard(['farmer','lady','tourist','scholar','engineer','lady'][i%6],1.75);scene.add(c);c.visible=false;return c});
 //@@STORY
 MUSIC_MODE='march';PRESET_B='golden';
 const PROPER=new Set(['yogyakarta','belanda','desember','republik','indonesia','dewan','keamanan','pbb','tni','maret']);
@@ -57,10 +86,16 @@ const S=[[0,'h1'],[A('tapi',1),'h2'],[A('membungkam'),'h3'],
 const HOST_SHOTS=['h3','prop','need','relay','game1','game2','final1','final2'];
 const GLIDE={};
 CAP_HIDE.push([A('desember'),A('1948',1,true)],[A('masih'),A('ada',2,true)],[A('maret'),A('pagi',1,true)],[A('sekitar'),A('jam',3,true)]);
-const DIPS=[[A('desember'),'#ffffff',.22],[A('maret'),'#ffffff',.2],[A('bayangkan'),'#ffffff',.18]];
+const DIPS=[[A('desember'),'#0b0d14',.25],[A('maret'),'#0b0d14',.25]];
+const IRIS=[[A('bayangkan'),.5],[A('perundingan'),.5]];
 const FLASHES=[];
 const IMPACTS=[[.05,.04],[A('menyerbu',1),.05],[A('ditangkap'),.04],[A('habis'),.04],[A('berbunyi'),.05],[A('arah'),.05],[A('kaget'),.06],[A('runtuh'),.05]];
 const NIGHTISH=['plan','signal'];
+// Opa on the Yogyakarta street, the Tugu behind him
+const OP=V(YG.x+4.5,0,YG.z-4);
+const HS={h3:{c:[3.2,1.5,7],c1:[2.9,1.5,6.3],l:[-1.6,2.6,-7],fov:44,roll:3},prop:{c:[-3.4,1.6,6.8],c1:[-3.1,1.6,6.2],l:[1.2,2.6,-7],fov:44,roll:-3},need:{c:[2.4,1.5,6.6],c1:[2.2,1.55,6.0],l:[-2,2.6,-7],fov:42,roll:2},
+  final1:{c:[-2.8,1.65,6.8],c1:[-2.5,1.7,6.2],l:[1.0,2.6,-7],fov:42,roll:-2},final2:{c:[.9,1.85,3.2],c1:[.8,1.85,2.7],l:[-.1,1.95,0],fov:36,roll:0}};
+const OL=a=>V(OP.x+a[0],a[1],OP.z+a[2]);
 function rig(t){
   const s=shotAt(t),lt=t-s.t0,p=seg(t,s.t0,s.t1),sp=smoother(p);
   let r={fov:40,roll:0,dof:0,focus:null,preset:1,pb:'golden',creep:.0022,pos:V(0,0,0),look:V(0,0,0)};
@@ -71,15 +106,19 @@ function rig(t){
     case 'y48': O(YG,[-7,1.4,34],[-5,1.6,30],[0,6,-12]);r.pb='storm';r.fill=1.6;r.noBokeh=1;r.fov=46;r.creep=0;break;
     case 'caught': O(YG,[4,1.0,12],[3.4,1.05,10.6],[-1,1.8,2]);r.pb='storm';r.fill=1.6;r.roll=-4;r.fov=42;break;
     case 'un': case 'sial': case 'talks': {const v={un:[[-3.6,1.1,3.4],[-3,1.15,2.8],[.2,1.6,-3]],sial:[[.9,1.3,1.6],[.7,1.35,1.2],[0,1.65,-3]],talks:[[3.4,1.2,3.6],[2.9,1.25,3],[-.3,1.6,-3]]}[s.id];O(UN,...v);r.preset=.55;r.pb='golden';r.fill=1.5;r.fov=s.id==='sial'?36:46;r.roll=s.id==='un'?3:(s.id==='talks'?-3:0);r.focus=V(UN.x+(s.id==='sial'?0:(s.id==='un'?-1.15:1.15)),1.6,UN.z-3);r.fstop=s.id==='sial'?1.8:2.4;break}break;
-    case 'plan': O(JG,[9,1.1,7.4],[9,1.15,6.4],[9,1.5,-2.4]);r.preset=.4;r.pb='night';r.fill=1.8;r.fov=48;r.focus=V(JG.x+9,1.4,JG.z-2.4);break;
+    case 'plan': {const L=FT.clone().add(V(0,.04,0));r.pos=CAM.iso(L,lerp(30,20,sp),lerp(40,32,sp),lerp(1.7,1.35,sp));r.look=L;r.fov=9;r.preset=.4;r.pb='night';r.fill=1.8;r.focus=L;r.fstop=2.8}break;   /* tactical map on the guerrilla HQ table */
     case 'y49': O(YG,[-4,3,30],[-2,3.4,26],[0,6,-14]);r.pb='golden';r.fov=48;r.creep=0;break;
     case 'signal': O(JG,[1.2,.9,12.5],[.6,1,10.5],[0,1.8,0]);r.pb='golden';r.fill=1.5;r.fov=48;r.roll=-3;break;
     case 'shock': O(YG,[4,1.7,0],[3.4,1.7,-1.2],[-1,1.6,-8]);r.pb='golden';r.fov=40;r.creep=0;break;
     case 'hold': O(YG,[0,2.2,-17],[-1,2.6,-19],[-6,6.5,-28]);r.pb='day';r.fov=46;r.creep=0;break;
     case 'retreat': O(YG,[8,1,6],[7.6,1.1,3],[5.5,1.8,-26]);r.pos.add(CAM.shake(t,.04,1.2,4));r.pb='golden';r.fill=1.5;r.roll=4;r.fov=46;break;
-    case 'final2': O(V(0,0,0),[3.3,1.85,12.2],[3.25,1.85,12.0],[2.95,1.95,9.0]);r.pb='golden';r.fov=36;r.creep=.004;break;
+    case 'h3': case 'prop': case 'need': case 'final1': case 'final2': {const h=HS[s.id];r.pos=P3(OL(h.c).toArray(),OL(h.c1).toArray(),sp);r.look=OL(h.l);r.fov=h.fov;r.roll=h.roll;r.pb='golden';r.creep=.0012;r.focus=OP.clone().add(V(0,1.6,0));r.fstop=2.2}break;
+    case 'relay': {const L=FT.clone().add(V(-.15,.62,-.75));r.pos=CAM.iso(L,lerp(-30,-22,sp),26,lerp(3.5,3.25,sp));r.look=L;r.fov=9;r.pb='day';r.fill=1.3;r.focus=FT.clone();r.fstop=2.8}break;   /* relay map, Opa behind the table */
+    case 'game1': O(V(shop.position.x,0,shop.position.z),[-14,2.2,-6],[-12,2.1,-4.5],[0,2,0]);r.pb='golden';r.fov=44;r.creep=0;break;
+    case 'game2': O(V(shop.position.x,0,shop.position.z),[-12,3.2,6],[-10,3,4.6],[0,1.8,0]);r.pb='golden';r.fov=48;r.creep=0;break;
     default: hostCam(r,O,['prop','relay','game1','game2'].includes(s.id));r.pb='golden';
   }
+  r.pos.add(CAM.hand(t,r.pos,r.look,.003,s.i));
   r.fov*=Math.max(.72,1-r.creep*lt*FPS);
   return {...r,shot:s};
 }
@@ -115,11 +154,18 @@ function ambience(t){const s=shotAt(t).id;const town=['h1','y48','caught','y49',
   if(sid==='retreat'){tni.forEach((c,i)=>{const run=((t*.5+i*.15)%1);putC(c,YG.x+4+(i%3)*1.6,YG.z-10-run*14,{expr:'deadpan',look:-1},t)})}
   if(['h2','radio'].includes(sid)){putC(opr,JG.x+9.8,JG.z-2.2,{expr:'focus',armR:[1.4,.4],handR:'fist',look:-1},t)}
   // cards
-  showC(newsCard,['prop','game1'].includes(sid)&&sid==='prop',HC,t,shS.t0+.1,.8,{});
-  showC(relayCard,sid==='relay',HC,t,shS.t0+.1,.8,{k:+clamp((t-shS.t0)/2.6).toFixed(2)});
-  showC(shopCard,['game1','game2'].includes(sid),HC,t,A('bayangkan'),.8,{open:sid==='game2'?1:0});
+  newsCard.visible=relayCard.visible=shopCard.visible=false;
+  pop3D(Y.hoax,t,A('berkampanye'),OP.clone().add(V(-.6,3.4,.6)).toArray(),.42,0,sid==='prop');
+  {const on=sid==='plan';yog.visible=on;if(on){const T0=[A('merebut'),A('kota',3),A('selamanya'),A('membuktikan',1),A('satu',1)];ATK.forEach((a,i)=>{const k=smoother(clamp((t-T0[i])/.8));a.m.geometry.setDrawRange(0,Math.floor(k*30)*6*6);const p=a.c.getPoint(Math.max(.01,k)),d=a.c.getTangent(Math.max(.01,k));a.h.position.copy(p);a.h.quaternion.setFromUnitVectors(V(0,1,0),d);a.h.visible=k>.02});
+     pop3D(Y.ada,t,A('ada',2)-.1,FT.clone().add(V(0,.4,.1)).toArray(),.11,0,t>A('ada',2)-.2)}}
+  {const on=sid==='relay';rel.visible=on;const T0=[A('disiarkan')-.4,A('berpindah'),A('pemancar',2),A('luar',2)];if(on){MST.forEach((m,i)=>{const lit=t>T0[i];m.userData.b.material.color.set(lit?'#ffd21f':'#4a1a12')});RL.forEach((l,i)=>{const k=smoother(clamp((t-T0[i])/.6));l.geometry.setDrawRange(0,Math.floor(k*40)*6*6);l.visible=t>T0[i]})}
+   [Y.lY,Y.lS,Y.lI,Y.lP].forEach((y,i)=>{const p=FT.clone().add(RP[i]);pop3D(y,t,T0[i],[p.x,p.y+.22,p.z],.045,0,on)})}
+  {const on=['game1','game2'].includes(sid),g2=sid==='game2';const op=g2?smoother(seg(t,A('buka'),A('buka')+.6)):0;shop.userData.sh.position.y=1.3+op*2.4;shop.userData.sh.scale.y=1-op*.9;
+   CROWD.forEach((c,i)=>{c.visible=on&&g2&&t>A('ramai')-.3+i*.05;if(!c.visible)return;const k=smoother(clamp((t-A('ramai')+.3-i*.05)/1.2)),a=i/12*Math.PI-.2,R=3.2+(i%3)*1.1;const sp=shop.position;
+     const x=sp.x-lerp(10,2.8+Math.sin(a)*1.6,k)-(i%3)*1.2,z=sp.z+Math.cos(a)*R*.9;putC(c,x,z,{expr:i%2?'grin':'shock',armR:[1.6+Math.sin(t*6+i)*.5,1],handR:'open',look:1},t)});
+   pop3D(Y.bk,t,A('bangkrut'),[shop.position.x-3.2,5.2,shop.position.z],.5,-Math.PI/2+1.2,on&&!g2);pop3D(Y.buka,t,A('ramai'),[shop.position.x-3.2,5.4,shop.position.z],.55,-Math.PI/2+1.2,g2&&t>A('ramai')-.2)}
   const ST={h3:'proud',prop:'worried',need:'stern',relay:'point',game1:'point',game2:'proud',final1:'open',final2:'wink'};
-  hostDo(t,shS,HOST_SHOTS.includes(sid),ST[sid]||'point',['game2','final2'].includes(sid));
+  {const h=HS[sid];const hp=h?[OP.x,OP.z,0]:(sid==='relay'?[FT.x+.3,FT.z-1.15,0]:null);hostDo(t,shS,!!hp,ST[sid]||'point',['final2'].includes(sid),hp||undefined)}
   // 3D text
   pop3D(Y.y48,t,A('1948'),[YG.x,13,YG.z-6],5,0,sid==='y48');
   pop3D(Y.ada,t,A('masih'),[JG.x+8.6,3.2,JG.z-4],1.2,0,sid==='plan');
