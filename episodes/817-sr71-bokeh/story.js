@@ -62,7 +62,7 @@ const takeA=A('jadi',2),ngA=A('cara');
 function bbPose(t,id){ // returns {pos, yaw, pitch, mode}
   if(['h1','h2','gaps'].includes(id))return{pos:V(RW.x,1.72,RW.z),yaw:0,pitch:0,mode:'ground'};
   if(id==='takeoff'){const k=Math.max(0,t-takeA);const x=RW.x-30+k*k*5.2;const lift=Math.max(0,k-1.8);return{pos:V(x,1.72+lift*lift*1.6,RW.z),yaw:0,pitch:Math.min(.22,lift*.18),mode:'take'}}
-  const boost=id==='ngebut'?Math.pow(Math.max(0,t-A('ngebut')),2)*30:0;
+  const boost=0;
   return{pos:V(SKY.x-60+t*10+boost,SKY.y+Math.sin(t*.4)*.6,SKY.z),yaw:0,pitch:0,mode:'sky'};
 }
 function tkPos(t){const p=bbPose(t,'refuel').pos;return p.clone().add(V(17.4,5.1,0))}
@@ -75,46 +75,26 @@ function rig(t){
   let r={fov:40,roll:0,dof:0,focus:null,preset:1,pb:'desert',creep:.0022,pos:V(0,0,0),look:V(0,0,0)};
   const O=(o,a,b,l)=>{r.pos=P3([o.x+a[0],o.y+a[1],o.z+a[2]],[o.x+b[0],o.y+b[1],o.z+b[2]],sp);r.look=V(o.x+l[0],o.y+l[1],o.z+l[2])};const Z=V(0,0,0);
   const HOSTCAM=(card)=>{O(Z,[card?3.9:3.2,1.8,14.4],[card?3.8:3.15,1.8,14.0],[card?3.5:2.85,card?2.2:2.0,8.4]);r.focus=V(2.7,1.6,9)};
-  const P=bbPose(t,s.id).pos;
+  const P=bbPose(t,s.id).pos;const B=(a,b,l,fov)=>{r.pos=P3([P.x+a[0],P.y+a[1],P.z+a[2]],[P.x+b[0],P.y+b[1],P.z+b[2]],sp);r.look=V(P.x+l[0],P.y+l[1],P.z+l[2]);if(fov)r.fov=fov};
   switch(s.id){
-    case 'h1': { // kamera di aspal menengadah: tetesan jatuh ke arah lensa, fokus pindah ke perut pesawat
-      r.pos=V(P.x+2.9-lt*.18,.2,P.z+3.6-lt*.2);r.look=V(P.x+1.4,1.15,P.z+1.0);r.fov=54;r.creep=0;r.fstop=1.8;
-      r.focus=CAM.rack(t,s.t0+.9,s.t0+2.1,V(P.x+2,.55,P.z+1.5),V(P.x+.5,1.35,P.z+.4));break}
-    case 'h2': { // crash zoom ke pilot yang senyum
-      const pl=V(RW.x+5,1.55,RW.z+5.2);r.pos=V(pl.x+2.2,1.35,pl.z+11);r.look=pl.clone().add(V(0,.05,0));r.fov=CAM.crash(t,A('disengaja')-.08,48,15,.2);r.creep=0;r.focus=pl;r.fstop=2.8;break}
-    case 'y60': { // crane turun + dorong masuk hangar
-      r.pos=V(HG.x+lerp(7,3,sp),CAM.rise(p,9,1.1),HG.z+lerp(17,8,sp));r.look=V(HG.x,lerp(1.2,2.3,sp),HG.z-4);r.preset=.45;r.fov=46;r.creep=0;r.focus=bbH.position;r.fstop=4;break}
-    case 'mach': { // fly-by: kamera diam di udara, pesawat menyambar lewat
-      const Pm=bbPose(s.t0+1.5,'mach').pos;r.pos=Pm.clone().add(V(3,-2.2,11)).add(CAM.shake(t,.05,1.4));r.look=P.clone().add(V(1,0,0));r.fov=36;r.pb='golden';r.creep=0;r.roll=-6;r.focus=P;r.fstop=2.8;break}
-    case 'alt': { // dolly zoom: pesawat tetap, lautan awan "melar" di belakang
-      const dz=CAM.dollyZoom(P,V(.45,.55,1),12,58,52,CAM.ease.inOut(p));r.pos=dz.pos;r.fov=dz.fov;r.look=P.clone();r.pb='golden';r.creep=0;r.focus=P;r.fstop=4;break}
-    case 'heat': { // orbit mengelilingi hidung yang memanas
-      const c=P.clone().add(V(4,0,0));r.pos=CAM.orbit(c,8.5,1.2,.5,2.3,sp);r.look=c;r.fov=36;r.pb='golden';r.creep=0;r.focus=c;r.fstop=2;break}
-    case 'expand': { // overhead god's-eye + crash zoom di "memanjang"
-      r.pos=V(P.x+lerp(-3,3,p),P.y+46,P.z+7);r.look=P.clone();r.fov=CAM.crash(t,A('memanjang')-.05,40,26,.3);r.pb='golden';r.creep=0;r.focus=P;r.fstop=5.6;r.roll=lerp(-8,8,p);break}
-    case 'gaps': { // makro di aspal: fokus pindah dari tetesan ke kru
-      const dr=V(RW.x+2,.75,RW.z+1.5),cr=V(RW.x-3.4,1.35,RW.z+3.6);r.pos=V(RW.x+3.8-lt*.08,.42,RW.z+.95);r.look=cr.clone().lerp(dr,.25);r.fov=38;r.creep=0;r.fstop=1.6;
-      r.focus=CAM.rack(t,A('menetes')-.3,A('menetes')+.5,dr,cr);break}
+    case 'h1': B([4.6,-1.05,6.4],[3.6,-1.1,5.2],[0,-.5,0],40);r.creep=0;r.dof=.3;r.focus=P.clone().add(V(0,-1.2,1.5));break;
+    case 'h2': B([16,1.6,16],[19,3.2,20],[-1,.4,0],44);r.creep=0;break;
+    case 'y60': O(HG,[9,2.4,14],[7,2.6,11],[0,2,-4]);r.preset=.45;r.fov=46;r.creep=0;break;
+    case 'mach': B([-18,3,10],[-6,2.5,10],[2,0,0],46);r.pb='golden';r.creep=0;r.roll=-6+p*6;break;
+    case 'alt': B([10,14,22],[12,16,26],[0,-2,0],48);r.pb='golden';r.creep=0;break;
+    case 'heat': B([7,2,9],[5.5,1.6,7.5],[0,0,0],40);r.pb='golden';r.creep=.003;break;
+    case 'expand': B([0,7,44],[0,6.5,40],[0,.5,0],40);r.pb='golden';r.creep=0;break;
+    case 'gaps': B([-2.4,-.5,6.4],[-3,-.6,5.4],[-1.4,-.9,0],36);r.creep=0;r.dof=.3;r.focus=P.clone().add(V(-1,-1.2,1.8));break;
     case 'seal': { // follow cam dari bawah-belakang + getaran
       r.pos=P.clone().add(V(-13+lt*.5,-2.6,5)).add(CAM.shake(t,.07,1.2,3));r.look=P.clone().add(V(4,.3,0));r.fov=40;r.pb='golden';r.creep=0;r.focus=P;r.fstop=2.8;r.roll=-4;break}
     case 'jp7': O(Z,[3.3,1.9,13.6],[3.3,1.9,13.0],[3.3,2.0,8.4]);r.fov=CAM.crash(t,s.t0,50,40,.25);r.creep=.0012;break;
     case 'takeoff': { // kamera di landasan, pesawat menderu lewat di atas
       r.pos=V(RW.x+30,.55,RW.z+3.2);const d=r.pos.distanceTo(P);r.pos.add(CAM.shake(t,.18*clamp(1-d/45),2.2,5));r.look=P.clone().add(V(0,.6,0));r.fov=44;r.creep=0;r.focus=P;r.fstop=4;break}
-    case 'refuel': { // kamera menempel di samping sambungan selang, fokus pindah dari selang ke kokpit
-      r.pos=CAM.orbit(P.clone().add(V(8,2.5,0)),24,2,.35,.75,sp).add(CAM.shake(t,.04,1,7));r.look=P.clone().add(V(8,2.6,0));r.fov=42;r.pb='golden';r.creep=0;r.fstop=2.8;
-      r.focus=CAM.rack(t,s.t0+.8,s.t0+2,P.clone().add(V(3.6,3.6,0)),P.clone().add(V(5.5,.8,0)));break}
-    case 'speed': { // hero shot dari depan-bawah, lalu whip pan
-      const Pe=bbPose(s.t1,'speed').pos;r.pos=Pe.clone().add(V(14,-3.2,4.5));r.look=P.clone().add(V(2,.4,0));r.fov=38;r.pb='golden';r.creep=0;r.focus=P;r.fstop=2.8;
-      r.look=CAM.yawLook(r.pos,r.look,CAM.whip(t,s.t0,s.t1,1,.25));break}
-    case 'sam': { // missile cam: ikut di belakang rudal
-      const m=missPos(1,t);r.pos=m.pos.clone().addScaledVector(m.dir,-9).add(V(0,2.2,0)).add(CAM.shake(t,.09,1.6,9));r.look=m.pos.clone().addScaledVector(m.dir,22);r.fov=50;r.pb='golden';r.creep=0;r.focus=m.pos;r.fstop=2.8;
-      r.look=CAM.yawLook(r.pos,r.look,CAM.whip(t,s.t0,s.t0+9,1,.25));break}
-    case 'ngebut': { // crash zoom ke afterburner, pesawat melesat pergi
-      const P0=bbPose(s.t0,'ngebut').pos;r.pos=P0.clone().add(V(-12,.8,5)).add(CAM.shake(t,.08,2,11));r.look=P.clone().add(V(-7,0,0));r.fov=CAM.crash(t,A('ngebut')-.05,42,20,.18);r.pb='golden';r.creep=0;r.focus=P;r.fstop=2.8;break}
-    case 'sial': { // dolly zoom ke Opa (efek Vertigo)
-      const subj=V(2.7,1.65,9);const dz=CAM.dollyZoom(subj,V(.32,.04,1),3.4,8,40,CAM.ease.inOut(p));r.pos=dz.pos;r.fov=dz.fov;r.look=subj;r.creep=0;r.focus=subj;r.fstop=2;break}
-    case 'retire': { // crane turun lewat tali pembatas, lampu meredup
-      r.pos=V(HG.x+.6,CAM.rise(p,4.2,1.0),HG.z+lerp(10,6.2,sp));r.look=V(HG.x,1.6,HG.z-4);r.preset=.45;r.fov=42;r.creep=0;r.focus=bbH.position;r.fstop=2.8;break}
+    case 'refuel': {const T=tkPos(t);r.pos=P3([P.x-26,P.y-6,P.z+9],[P.x-22,P.y-5,P.z+8],sp);r.look=P.clone().lerp(T,.45);r.focus=P.clone().add(V(3,0,0));r.fstop=4;r.fov=46;r.pb='golden';r.creep=0;break}
+    case 'speed': B([14,1.5,-9],[10,1,-8],[0,0,0],44);r.pb='golden';r.roll=5;break;
+    case 'sam': B([-52,-32,30],[-48,-29,28],[-22,-12,0],50);r.pb='golden';r.creep=0;break;
+    case 'ngebut': B([-14,.6,6],[-26,.8,9],[0,0,0],42);r.pb='golden';r.creep=0;r.roll=Math.sin(t*30)*.6;break;
+    case 'retire': O(HG,[0,2.2,15],[0,2.3,13],[0,1.8,-4]);r.preset=.45;r.fov=44;break;
     case 'final2': O(Z,[3.3,1.85,12.2],[3.25,1.85,12.0],[2.95,1.95,9.0]);r.fov=36;r.creep=.004;break;
     default: HOSTCAM(['sol','prob','game1','game2'].includes(s.id));
   }
