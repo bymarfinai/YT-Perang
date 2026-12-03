@@ -180,8 +180,12 @@ const SFX_EVENTS=[
   [A('pipa'),(S,w)=>S.creak(w,1.4)],[K.grip,(S,w)=>{S.clang(w,220,1);S.thud(w,.6)}],[K.lift0,(S,w)=>S.creak(w,1.6)],[A('sialnya'),(S,w)=>S.creak(w,1)],
   [K.snap,(S,w)=>{S.clang(w,900,1);S.clang(w+.05,600,.8);S.thud(w,1)}],[A('dasar',3)+.4,(S,w)=>S.thud(w,1.2)],[A('bayangkan'),(S,w)=>S.pop(w)],[A('biayanya'),(S,w)=>S.timpani(w)],
   [A('saat'),(S,w)=>{S.click(w);S.click(w+.3);S.click(w+.7)}],[A('kami'),(S,w)=>S.thud(w,.6)],[A('membantah'),(S,w)=>S.thud(w,.8)],[A('karena')-.15,(S,w)=>S.whoosh(w)],
+  /*explainer-sfx*/...[[A('amerika'),(S,w)=>{S.ping(w+.1);S.ping(w+.9,.6)}],[A('miliarder')+.2,(S,w)=>S.pop(w,.6)],[A('bayangkan')+.1,(S,w)=>{S.beep(w,900,.4);S.crank(w+.1,5,.45)}],[A('mesin')+.3,(S,w)=>S.click(w)],[A('dengan',1)-.6,(S,w)=>S.crank(w,4,.4)],[A('dingin')-.15,(S,w)=>S.thud(w,.45)],[A('kami'),(S,w)=>S.pop(w,.6)],[A('atau'),(S,w)=>S.pop(w,.6)]].filter(e=>e[0]>.3),
 ];
-function ambience(t){const sid=shotAt(t).id;return{engine:['lift','strain','pipe','arrive','reveal'].includes(sid)?.22:0,strain:['lift','strain'].includes(sid)?1:0}}
+/* ambience beds per location (camera position → set) */
+function ambBeds(t){let p;try{p=rig(t).pos}catch(e){return {sea:.5,wind:.3,gulls:.2}}if(!p)return {sea:.5,wind:.3,gulls:.2};if(p.y>40)return {wind:.5};const R=[[PR,15,{room:.4,crowd:.25}]];for(const [c,r,b] of R){const dx=p.x-c.x,dz=p.z-c.z;if(dx*dx+dz*dz<r*r)return b}return {sea:.5,wind:.3,gulls:.2}}
+function ambience(t){const a=ambience0(t)||{};return{...a,beds:{...ambBeds(t),...(a.beds||{})}}}
+function ambience0(t){const sid=shotAt(t).id;return{engine:['lift','strain','pipe','arrive','reveal'].includes(sid)?.22:0,strain:['lift','strain'].includes(sid)?1:0}}
 //@@UPDATE
   const shS=shotAt(t),ltS=t-shS.t0;
   const underwater=camera.position.y<SEA_Y-.5;workL.visible=['pool','clem','pipe'].includes(sid);

@@ -179,8 +179,12 @@ const SFX_EVENTS=[
   [A('aneh'),(S,w)=>S.wail(w,.8,.3)],[A('stabil'),(S,w)=>S.jet(w,1.8)],[A('kelereng'),(S,w)=>S.beep(w,1600,.3)],[A('sialnya'),(S,w)=>S.whoosh(w)],[A('1999'),(S,w)=>S.timpani(w)],
   [A('satu')+.1,(S,w)=>{S.whoosh(w);S.jet(w,1.2)}],[A('jatuh')+.25,(S,w)=>{S.thud(w,1);S.timpani(w+.05)}],[A('60-an'),(S,w)=>S.clang(w,400,.4)],[A('menyalakan'),(S,w)=>S.click(w)],[A('sebentar-sebentar'),(S,w)=>{S.beep(w,1000,.15);S.beep(w+.45,1000,.15)}],
   [A('terbuka'),(S,w)=>{S.creak(w,.5);S.beep(w+.2,1400)}],[A('bayangkan'),(S,w)=>S.pop(w)],[A('bersin'),(S,w)=>S.squawk(w)],[A('selamat'),(S,w)=>S.whoosh(w)],[A('karena',4)-.15,(S,w)=>S.whoosh(w)],
+  /*explainer-sfx*/...[[A('menghitung',1),(S,w)=>{S.pop(w);S.beep(w+.3,600,.3)}],[A('dijuluki'),(S,w)=>S.pop(w)],[A('harapan'),(S,w)=>S.whoosh(w)],[A('untungnya'),(S,w)=>S.ping(w,.5)],[A('kelereng'),(S,w)=>S.click(w,.6)],[A('bersin'),(S,w)=>{S.static(w,.25);S.pop(w+.05);S.clang(w+.1,260,.25)}]].filter(e=>e[0]>.3),
 ];
-function ambience(t){return{engine:0,strain:0}}
+/* ambience beds per location (camera position → set) */
+function ambBeds(t){let p;try{p=rig(t).pos}catch(e){return {wind:.4,night:.35}}if(!p)return {wind:.4,night:.35};if(p.y>40)return {wind:.6};const R=[[LB,12,{room:.3,hum:.4,typing:.2}],[DH,30,{room:.4,hum:.3}],[SB,60,{night:.4,wind:.35}]];for(const [c,r,b] of R){const dx=p.x-c.x,dz=p.z-c.z;if(dx*dx+dz*dz<r*r)return b}return {wind:.4,night:.35}}
+function ambience(t){const a=ambience0(t)||{};return{...a,beds:{...ambBeds(t),...(a.beds||{})}}}
+function ambience0(t){return{engine:0,strain:0}}
 //@@UPDATE
   const shS=shotAt(t),ltS=t-shS.t0;
   _pN=0;PUFF.forEach(m=>m.visible=false);flash.visible=false;mfly.visible=false;

@@ -157,7 +157,10 @@ const SFX_EVENTS=[
   [A('1944',2),(S,w)=>{S.timpani(w);S.thud(w+.3,.8)}],[A('dentuman'),(S,w)=>S.thud(w,1)],[A('artileri',2)+.3,(S,w)=>S.thud(w,.8)],[A('wojtek',3)+.4,(S,w)=>S.thud(w,.7)],[A('kilo',1),(S,w)=>S.thud(w,1)],[A('jatuh'),(S,w)=>S.pop(w)],
   [A('kopral'),(S,w)=>{S.timpani(w);S.pop(w+.2)}],[A('lambang'),(S,w)=>S.clang(w,700,.3)],[A('sialnya'),(S,w)=>S.whoosh(w)],[A('edinburgh'),(S,w)=>S.beep(w,900,.2)],[A('bayangkan'),(S,w)=>S.pop(w)],[A('madu'),(S,w)=>S.pop(w)],[A('karena')-.15,(S,w)=>S.whoosh(w)],
 ];
-function ambience(t){return{engine:0,strain:0}}
+/* ambience beds per location (camera position → set) */
+function ambBeds(t){let p;try{p=rig(t).pos}catch(e){return {wind:.4,birds:.2}}if(!p)return {wind:.4,birds:.2};if(p.y>80)return {wind:.5};const R=[[ZO,20,{birds:.4,crowd:.25}],[CA,30,{wind:.35,crowd:.2}],[CP,25,{wind:.3,birds:.25,crowd:.2}]];for(const [c,r,b] of R){const dx=p.x-c.x,dz=p.z-c.z;if(dx*dx+dz*dz<r*r)return b}return {wind:.4,birds:.2}}
+function ambience(t){const a=ambience0(t)||{};return{...a,beds:{...ambBeds(t),...(a.beds||{})}}}
+function ambience0(t){return{engine:0,strain:0}}
 //@@UPDATE
   const shS=shotAt(t),ltS=t-shS.t0;
   _pN=0;PUFF.forEach(m=>m.visible=false);FL.forEach(f=>f.visible=false);gunL.intensity=0;

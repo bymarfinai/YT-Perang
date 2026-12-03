@@ -124,7 +124,10 @@ const SFX_EVENTS=[
   [A('memantul')-.2,(S,w)=>{S.gun(w);S.clang(w+.05,2400,.15);S.whoosh(w+.1)}],[A('kaki'),(S,w)=>S.squawk(w)],[A('terbukti'),(S,w)=>S.pop(w)],[A('sialnya'),(S,w)=>S.whoosh(w)],[A('atlantik',2),(S,w)=>S.jet(w,1.5)],
   [A('dibekukan'),(S,w)=>{S.thud(w,.9);S.clang(w+.1,300,.4)}],[A('bayangkan'),(S,w)=>S.pop(w)],[A('peluru'),(S,w)=>S.clang(w,2000,.15)],[A('panas'),(S,w)=>S.splash(w)],[A('karena')-.15,(S,w)=>S.whoosh(w)],
 ];
-function ambience(t){return{engine:0,strain:0}}
+/* ambience beds per location (camera position → set) */
+function ambBeds(t){let p;try{p=rig(t).pos}catch(e){return {wind:.5,sea:.3}}if(!p)return {wind:.5,sea:.3};if(p.y>60)return {wind:.6};const R=[[LB,10,{room:.35,hum:.25}],[QB,12,{room:.3,crowd:.25}],[CR,10,{room:.3,hum:.35}],[LK,60,{wind:.5}]];for(const [c,r,b] of R){const dx=p.x-c.x,dz=p.z-c.z;if(dx*dx+dz*dz<r*r)return b}return {wind:.5,sea:.3}}
+function ambience(t){const a=ambience0(t)||{};return{...a,beds:{...ambBeds(t),...(a.beds||{})}}}
+function ambience0(t){return{engine:0,strain:0}}
 //@@UPDATE
   const shS=shotAt(t),ltS=t-shS.t0;
   _pN=0;PUFF.forEach(m=>m.visible=false);boomF.visible=false;muzzle.visible=false;bullet.visible=false;trail.visible=false;

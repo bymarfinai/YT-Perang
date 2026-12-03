@@ -220,8 +220,12 @@ const SFX_EVENTS=[
   [A('1943'),(S,w)=>S.timpani(w)],[A('lepas'),(S,w)=>{S.creak(w-.3,.4);S.squawk(w);S.squawk(w+.2)}],[A('terbang'),(S,w)=>S.whoosh(w)],[A('tangki'),(S,w)=>S.pop(w)],[A('barak'),(S,w)=>S.pop(w)],
   [A('membakar',2)-.1,(S,w)=>{S.thud(w,1);S.timpani(w+.05)}],[A('sialnya'),(S,w)=>S.whoosh(w)],[A('terbakar',2),(S,w)=>{S.thud(w,.8);S.wail(w+.2,1.6,.4)}],[A('bayangkan'),(S,w)=>S.pop(w)],[A('menggigit'),(S,w)=>S.squawk(w)],
   [A('eks',1),(S,w)=>S.pop(w)],[A('efektif'),(S,w)=>{S.thud(w,.7);S.beep(w+.1,1500)}],[A('1944'),(S,w)=>S.timpani(w)],[A('dibatalkan'),(S,w)=>{S.thud(w,1);S.clang(w,300,.6)}],[A('atom'),(S,w)=>S.timpani(w)],[A('karena')-.15,(S,w)=>S.whoosh(w)],
+  /*explainer-sfx*/...[[A('kota-kota')+.1,(S,w)=>S.pop(w,.6)],[A('kelelawar',3),(S,w)=>{S.squawk(w,.5);S.squawk(w+.3,.4)}],[A('disetujui'),(S,w)=>S.stamp(w)],[A('tidur'),(S,w)=>S.hum(w,1.6,.3)],[A('es'),(S,w)=>S.tick(w,6,.4)],[A('bayangkan')+.5,(S,w)=>S.dog(w)],[A('malah'),(S,w)=>{S.dog(w,.8);S.growl(w+.4)}],[A('proyek',1),(S,w)=>S.paper(w)],[A('dibatalkan'),(S,w)=>S.stamp(w)]].filter(e=>e[0]>.3),
 ];
-function ambience(t){return{engine:0,strain:0}}
+/* ambience beds per location (camera position → set) */
+function ambBeds(t){let p;try{p=rig(t).pos}catch(e){return {wind:.45,birds:.2}}if(!p)return {wind:.45,birds:.2};if(p.y>25)return {wind:.6};const R=[[DO,9,{room:.4,clock:.3}],[GB,40,{city:.3,birds:.3}],[CV,30,{tunnel:.5,wind:.2}],[MV,25,{wind:.4,birds:.15}]];for(const [c,r,b] of R){const dx=p.x-c.x,dz=p.z-c.z;if(dx*dx+dz*dz<r*r)return b}return {wind:.45,birds:.2}}
+function ambience(t){const a=ambience0(t)||{};return{...a,beds:{...ambBeds(t),...(a.beds||{})}}}
+function ambience0(t){return{engine:0,strain:0}}
 //@@UPDATE
   const shS=shotAt(t),ltS=t-shS.t0;
   _fN=0;_sN=0;FLM.forEach(m=>m.visible=false);SMK.forEach(m=>m.visible=false);

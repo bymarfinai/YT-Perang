@@ -116,7 +116,10 @@ const SFX_EVENTS=[
   [A('jago'),(S,w)=>S.beep(w,1800,.2)],[A('bising'),(S,w)=>S.static(w,1)],[A('sialnya'),(S,w)=>S.whoosh(w)],[A('tertawa'),(S,w)=>{S.squawk(w);S.squawk(w+.3)}],[A('1944'),(S,w)=>{S.timpani(w);S.thud(w+.5,.8)}],
   [A('bayangkan'),(S,w)=>S.pop(w)],[A('burung'),(S,w)=>S.squawk(w)],[A('orcon'),(S,w)=>S.timpani(w)],[A('dibatalkan'),(S,w)=>{S.whoosh(w);S.squawk(w+.2)}],[A('smithsonian'),(S,w)=>S.beep(w,1100,.2)],[A('karena',2)-.15,(S,w)=>S.whoosh(w)],
 ];
-function ambience(t){return{engine:0,strain:0}}
+/* ambience beds per location (camera position → set) */
+function ambBeds(t){let p;try{p=rig(t).pos}catch(e){return {wind:.4,birds:.3}}if(!p)return {wind:.4,birds:.3};if(p.y>50)return {wind:.6};const R=[[LB,10,{room:.35,hum:.25}],[WS,12,{room:.3,hum:.2}],[MU,10,{room:.4}]];for(const [c,r,b] of R){const dx=p.x-c.x,dz=p.z-c.z;if(dx*dx+dz*dz<r*r)return b}return {wind:.4,birds:.3}}
+function ambience(t){const a=ambience0(t)||{};return{...a,beds:{...ambBeds(t),...(a.beds||{})}}}
+function ambience0(t){return{engine:0,strain:0}}
 //@@UPDATE
   const shS=shotAt(t),ltS=t-shS.t0;
   _pN=0;PUFF.forEach(m=>m.visible=false);flash.visible=false;

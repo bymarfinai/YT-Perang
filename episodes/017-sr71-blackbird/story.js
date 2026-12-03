@@ -103,7 +103,10 @@ const SFX_EVENTS=[
   [A('jadi',2),(S,w)=>{S.jet(w,3);S.whoosh(w+1.4)}],[A('tanker'),(S,w)=>S.clang(w,400,.3)],[A('senjata'),(S,w)=>S.timpani(w)],[A('rudal'),(S,w)=>{S.whoosh(w);S.whoosh(w+.4)}],[A('kena'),(S,w)=>S.thud(w,.8)],
   [A('ngebut'),(S,w)=>{S.jet(w,1.8);S.whoosh(w)}],[A('sialnya'),(S,w)=>S.whoosh(w)],[A('pensiun'),(S,w)=>S.thud(w,.6)],[A('bayangkan'),(S,w)=>S.pop(w)],[A('maraton'),(S,w)=>S.pop(w)],[A('karena')-.15,(S,w)=>S.whoosh(w)],
 ];
-function ambience(t){const s=shotAt(t).id;return{engine:['mach','alt','heat','expand','seal','takeoff','refuel','speed','sam','ngebut'].includes(s)?.35:0,strain:0}}
+/* ambience beds per location (camera position → set) */
+function ambBeds(t){let p;try{p=rig(t).pos}catch(e){return {wind:.4}}if(!p)return {wind:.4};if(p.y>80)return {wind:.6};const R=[[HG,20,{room:.35,hum:.3}],[RW,60,{wind:.45}]];for(const [c,r,b] of R){const dx=p.x-c.x,dz=p.z-c.z;if(dx*dx+dz*dz<r*r)return b}return {wind:.4}}
+function ambience(t){const a=ambience0(t)||{};return{...a,beds:{...ambBeds(t),...(a.beds||{})}}}
+function ambience0(t){const s=shotAt(t).id;return{engine:['mach','alt','heat','expand','seal','takeoff','refuel','speed','sam','ngebut'].includes(s)?.35:0,strain:0}}
 //@@UPDATE
   const shS=shotAt(t),ltS=t-shS.t0;
   _pN=0;PUFF.forEach(m=>m.visible=false);

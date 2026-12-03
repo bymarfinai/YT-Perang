@@ -172,8 +172,12 @@ const SFX_EVENTS=[
   [A('sialnya'),(S,w)=>S.whoosh(w)],[A('bilang'),(S,w)=>{S.thud(w,.9);S.clang(w,600,.3)}],[A('maka')+.4,(S,w)=>S.click(w)],[A('maka')+1.1,(S,w)=>S.click(w)],[A('es'),(S,w)=>S.pop(w)],[A('suhu'),(S,w)=>S.pop(w)],[A('alam'),(S,w)=>S.pop(w)],
   [A('bayangkan'),(S,w)=>S.pop(w)],[A('loteng'),(S,w)=>S.wail(w,1,.25)],[A('kardus'),(S,w)=>S.creak(w,.4)],[A('diakui'),(S,w)=>{S.thud(w,.8);S.clang(w,800,.3)}],[A('1997'),(S,w)=>S.timpani(w)],[A('separuh',2),(S,w)=>S.pop(w)],
   [A('pengintai'),(S,w)=>S.jet(w,1.6)],[A('karena')-.15,(S,w)=>S.whoosh(w)],
+  /*explainer-sfx*/...[[A('laporan',2),(S,w)=>S.tick(w,6,.5)],[A('melonjak'),(S,w)=>S.pop(w)],[A('bilang'),(S,w)=>S.stamp(w)],[A('kristal'),(S,w)=>S.pop(w,.6)],[A('inversi'),(S,w)=>S.pop(w,.6)],[A('fenomena'),(S,w)=>S.pop(w,.6)],[A('lampu'),(S,w)=>S.creak(w,1)],[A('kardus')-.3,(S,w)=>{S.paper(w,.8);S.thud(w+.4,.3)}],[A('diakui'),(S,w)=>S.stamp(w)],[A('lebih',2),(S,w)=>S.pop(w)]].filter(e=>e[0]>.3),
 ];
-function ambience(t){return{engine:0,strain:0}}
+/* ambience beds per location (camera position → set) */
+function ambBeds(t){let p;try{p=rig(t).pos}catch(e){return {night:.3,birds:.15,wind:.2}}if(!p)return {night:.3,birds:.15,wind:.2};if(p.y>60)return {wind:.6};const R=[[OF,10,{room:.35,typing:.35,radio:.15}],[PR,11,{room:.3,crowd:.3}],[ATT,6,{room:.3,clock:.25}],[AB,60,{wind:.45}]];for(const [c,r,b] of R){const dx=p.x-c.x,dz=p.z-c.z;if(dx*dx+dz*dz<r*r)return b}return {night:.3,birds:.15,wind:.2}}
+function ambience(t){const a=ambience0(t)||{};return{...a,beds:{...ambBeds(t),...(a.beds||{})}}}
+function ambience0(t){return{engine:0,strain:0}}
 //@@UPDATE
   const shS=shotAt(t),ltS=t-shS.t0;upos(t,sid);
   // night lights in town

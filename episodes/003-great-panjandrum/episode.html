@@ -45,6 +45,7 @@ window.addEventListener('error',function(e){var d=document.getElementById('errbo
 <script>__THREE__</script>
 <script>__CHARS__</script>
 <script>__PROPS__</script>
+<script>__SFX__</script>
 <script>
 (function(){
 
@@ -897,7 +898,8 @@ const SFX_EVENTS=[
   [A('karena')-.15,(S,w)=>S.whoosh(w)],[A('sendiri',2),(S,w)=>S.pop(w)],
 ];
 // engine rumble level (0..1) and "strain" (0..1) at timeline time t
-function ambience(t){const q=panjAt(t);const burning=q.fire&&!q.idle&&!q.boom;return{engine:burning?.42:0,strain:burning?1:0}}
+function ambience(t){const a=ambience0(t);return{...a,beds:{sea:.45,gulls:.28,wind:.35}}}
+function ambience0(t){const q=panjAt(t);const burning=q.fire&&!q.idle&&!q.boom;return{engine:burning?.42:0,strain:burning?1:0}}
 
 function buildMix(ctx,T0,voiceBuf){
   const out=ctx.createGain();out.gain.value=.9;
@@ -930,6 +932,8 @@ function buildMix(ctx,T0,voiceBuf){
     pop:t=>{const o=tone(t,500,.12,'sine',.25,sfxBus,8000,.004);o.frequency.setValueAtTime(420,t);o.frequency.exponentialRampToValueAtTime(1100,t+.1)},
     timpani:t=>{const o=tone(t,82,1.2,'sine',.6,sfxBus,800,.005);o.frequency.setValueAtTime(95,t);o.frequency.exponentialRampToValueAtTime(78,t+.5);noise(t,.2,'lowpass',300,.7,.3)},
   };
+  // sample-level synth kit (engine/sfx.js) + ambience beds
+  const XS=(typeof YTSfx==='function')?YTSfx(ctx,{out:sfxBus,T0,END,ambience}):null;if(XS){Object.assign(S,XS.S);XS.beds()}
   SFX_EVENTS.forEach(([t,f])=>{if(t>=0&&t<END)f(S,T0+t)});
   // engine rumble with automation
   {const o=ctx.createOscillator();o.type='sawtooth';o.frequency.value=38;const o2=ctx.createOscillator();o2.type='square';o2.frequency.value=19;

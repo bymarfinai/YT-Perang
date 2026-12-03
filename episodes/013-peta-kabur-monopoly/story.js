@@ -132,7 +132,10 @@ const SFX_EVENTS=[
   [A('palsu'),(S,w)=>{S.thud(w,.7);S.clang(w,700,.3)}],[A('aman'),(S,w)=>S.beep(w,1400)],[A('titik'),(S,w)=>S.pop(w)],[A('bermain'),(S,w)=>{S.pop(w);S.pop(w+.3)}],[A('sialnya'),(S,w)=>S.whoosh(w)],
   [A('peralatan'),(S,w)=>{S.clang(w,900,.2);S.clang(w+.15,1100,.2);S.clang(w+.3,700,.2)}],[A('bayangkan'),(S,w)=>S.pop(w)],[A('kunci'),(S,w)=>S.clang(w,1400,.3)],[A('dijaga'),(S,w)=>S.creak(w,.6)],[A('karena')-.15,(S,w)=>S.whoosh(w)],[A('kartu'),(S,w)=>S.pop(w)],
 ];
-function ambience(t){return{engine:0,strain:0}}
+/* ambience beds per location (camera position → set) */
+function ambBeds(t){let p;try{p=rig(t).pos}catch(e){return {wind:.3,birds:.25}}if(!p)return {wind:.3,birds:.25};if(p.y>40)return {wind:.5};const R=[[HU,8,{room:.35,wind:.2}],[OF,8,{room:.35,typing:.3}],[PW,13,{wind:.4,crowd:.15}],[PD,13,{room:.3}]];for(const [c,r,b] of R){const dx=p.x-c.x,dz=p.z-c.z;if(dx*dx+dz*dz<r*r)return b}return {wind:.3,birds:.25}}
+function ambience(t){const a=ambience0(t)||{};return{...a,beds:{...ambBeds(t),...(a.beds||{})}}}
+function ambience0(t){return{engine:0,strain:0}}
 //@@UPDATE
   const shS=shotAt(t),ltS=t-shS.t0;
   // board state

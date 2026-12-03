@@ -141,8 +141,12 @@ const SFX_EVENTS=[
   [A('berhasil'),(S,w)=>{S.beep(w,1500);S.beep(w+.2,1800)}],[A('ka',1),(S,w)=>S.beep(w,300,1.2)],[A('tujuh'),(S,w)=>S.pop(w)],[A('gagal'),(S,w)=>S.thud(w,.7)],
   [A('2025'),(S,w)=>S.timpani(w)],[A('membuka'),(S,w)=>S.creak(w,.6)],[A('terselip'),(S,w)=>S.timpani(w)],[A('sialnya'),(S,w)=>S.whoosh(w)],[A('disegel'),(S,w)=>{S.clang(w,300,1);S.thud(w,.8)}],[A('2075'),(S,w)=>S.timpani(w)],
   [A('bayangkan'),(S,w)=>S.pop(w)],[A('laci'),(S,w)=>S.creak(w,.4)],[A('lelangnya')+.3,(S,w)=>{S.thud(w,.9);S.clang(w,900,.4)}],[A('hampir'),(S,w)=>S.timpani(w)],[A('ka',3),(S,w)=>S.wail(w,1.2,.3)],[A('karena')-.15,(S,w)=>S.whoosh(w)],
+  /*explainer-sfx*/...[[A('bayangkan')+.3,(S,w)=>S.pen(w,1.6,.6)],[A('laci')-.3,(S,w)=>{S.scrape(w,.5);S.pop(w+.5,.7)}]].filter(e=>e[0]>.3),
 ];
-function ambience(t){return{engine:0,strain:0}}
+/* ambience beds per location (camera position → set) */
+function ambBeds(t){let p;try{p=rig(t).pos}catch(e){return {city:.3,birds:.25,wind:.2}}if(!p)return {city:.3,birds:.25,wind:.2};if(p.y>40)return {wind:.4};const R=[[CB,12,{room:.35,typing:.3,clock:.2}],[AR,16,{room:.4,hum:.2}],[AU,13,{room:.3,crowd:.35}]];for(const [c,r,b] of R){const dx=p.x-c.x,dz=p.z-c.z;if(dx*dx+dz*dz<r*r)return b}return {city:.3,birds:.25,wind:.2}}
+function ambience(t){const a=ambience0(t)||{};return{...a,beds:{...ambBeds(t),...(a.beds||{})}}}
+function ambience0(t){return{engine:0,strain:0}}
 //@@UPDATE
   const shS=shotAt(t),ltS=t-shS.t0;
   // sculpture overlay state

@@ -122,6 +122,7 @@ const SFX_EVENTS=[
   [A('sialnya'),(S,w)=>S.drill(w,1.4,1)],[A('mentok'),(S,w)=>{S.clang(w,1100,1);S.screech(w+.05,.4,.7)}],[A('menancap'),(S,w)=>S.drill(w,.8,.8)],[A('udara',1),(S,w)=>{S.bubbles(w,8,.6);S.crank(w+.6,8,.6)}],
   [A('bomnya'),(S,w)=>S.tick(w,3,.6)],[A('meledak'),(S,w)=>{S.boom(w,1,.3);S.splashBig(w+.2,1)}],[A('bayangkan'),(S,w)=>S.pop(w)],[A('menyetir',2),(S,w)=>S.bubbles(w,6,.6)],
   [A('gagal'),(S,w)=>{S.horn(w+.8,1.4,.5)}],[A('karena')-.15,(S,w)=>S.whoosh(w)],[A('memulai'),(S,w)=>S.pop(w+.2)],
+  /*explainer-sfx*/...[[A('diam-diam'),(S,w)=>S.pop(w,.6)],[A('menyelam'),(S,w)=>S.bubbles(w,6,.5)],[A('setengah'),(S,w)=>S.pop(w,.6)],[A('menempel'),(S,w)=>S.clang(w,380,.35)],[A('mengebor'),(S,w)=>S.drill(w,1.2,.5)],[A('memasang'),(S,w)=>S.tick(w,4,.5)],[A('menyetir',2)-.2,(S,w)=>{S.bubbles(w,10,.7);S.underwater(w,1.5,.4)}]].filter(e=>e[0]>.3),
 ];
 function ambience(t){const s=shotAt(t).id;const uw=UWS.includes(s),harbor=['y75','fleet','dive','retreat','y76','eagle','boom','legacy'].includes(s),ws=['h2','crank','bush','name','shape'].includes(s);
   return{engine:0,strain:0,beds:{underwater:uw?.7:(s==='dive'?.3:0),sea:harbor?.5:0,harbor:harbor?.3:0,gulls:['fleet','retreat','legacy'].includes(s)?.6:0,night:['y76','eagle'].includes(s)?.5:0,room:ws?.4:0,clock:ws?.25:0,wind:harbor?.2:.1}}}

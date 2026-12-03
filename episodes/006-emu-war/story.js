@@ -155,8 +155,12 @@ const SFX_EVENTS=[
   [A('untungnya'),(S,w)=>S.pop(w)],[A('sialnya'),(S,w)=>S.clang(w,2400,.3)],[A('menang'),(S,w)=>S.squawk(w)],[A('memuji'),(S,w)=>S.pop(w)],[A('kalau'),(S,w)=>S.timpani(w)],
   [A('bayangkan'),(S,w)=>S.pop(w)],[A('kebakaran'),(S,w)=>S.whoosh(w)],[A('desember'),(S,w)=>S.timpani(w)],[A('laporan'),(S,w)=>S.pop(w)],[A('sembilan'),(S,w)=>S.timpani(w)],[A('hampir'),(S,w)=>S.timpani(w)],[A('ekor'),(S,w)=>S.squawk(w)],
   [A('karena')-.15,(S,w)=>S.whoosh(w)],[A('berperang'),(S,w)=>S.squawk(w,.6)],
+  /*explainer-sfx*/...[[A('halaman'),(S,w)=>{S.squawk(w);S.squawk(w+.35,.7)}],[A('mobil')-.4,(S,w)=>{S.siren(w,2.4,.45);S.engineProp(w,2.4,.4)}],[A('kebakaran'),(S,w)=>{S.splash(w,.6);S.steam(w,1.2,.5);S.squawk(w+.2)}],[A('laporan')+.5,(S,w)=>S.stamp(w)]].filter(e=>e[0]>.3),
 ];
-function ambience(t){const sid=shotAt(t).id;return{engine:['gov','truck1','truck2','fast','retreat'].includes(sid)?.28:0,strain:sid==='truck2'?1:0}}
+/* ambience beds per location (camera position → set) */
+function ambBeds(t){let p;try{p=rig(t).pos}catch(e){return {wind:.5,birds:.35}}if(!p)return {wind:.5,birds:.35};if(p.y>30)return {wind:.6};const R=[];for(const [c,r,b] of R){const dx=p.x-c.x,dz=p.z-c.z;if(dx*dx+dz*dz<r*r)return b}return {wind:.5,birds:.35}}
+function ambience(t){const a=ambience0(t)||{};return{...a,beds:{...ambBeds(t),...(a.beds||{})}}}
+function ambience0(t){const sid=shotAt(t).id;return{engine:['gov','truck1','truck2','fast','retreat'].includes(sid)?.28:0,strain:sid==='truck2'?1:0}}
 //@@UPDATE
   const shS=shotAt(t),ltS=t-shS.t0;_dustN=0;DUST.forEach(m=>m.visible=false);
   pump.userData.fan.rotation.x=t*2.4;

@@ -158,8 +158,12 @@ const SFX_EVENTS=[
   [A('berdarah')-.3,(S,w)=>{S.thud(w,1);S.thud(w+.4,.8)}],[A('penduduk'),(S,w)=>S.wail(w,1.6,.25)],[A('di',3),(S,w)=>S.whoosh(w)],[A('1664'),(S,w)=>S.timpani(w)],[A('merebut'),(S,w)=>{S.thud(w,1);S.thud(w+.5,.8)}],
   [A('1667'),(S,w)=>S.timpani(w)],[A('breda'),(S,w)=>S.thud(w,.6)],[A('run',2),(S,w)=>S.pop(w)],[A('manhattan',1),(S,w)=>S.pop(w)],[A('aman'),(S,w)=>S.clang(w,1400,.4)],
   [A('diselundupkan'),(S,w)=>S.click(w)],[A('runtuh'),(S,w)=>S.thud(w,.9)],[A('bayangkan'),(S,w)=>S.pop(w)],[A('hari'),(S,w)=>S.whoosh(w)],[A('run',3),(S,w)=>S.pop(w)],[A('karena')-.15,(S,w)=>S.whoosh(w)],
+  /*explainer-sfx*/...[[A('perjanjian')+.9,(S,w)=>S.stamp(w)],[A('runtuh')-.4,(S,w)=>{S.creak(w,1);S.clang(w+.6,520,.4)}],[A('saham'),(S,w)=>S.tick(w,7,.5)],[A('karung'),(S,w)=>S.thud(w,.5)]].filter(e=>e[0]>.3),
 ];
-function ambience(t){return{engine:0,strain:0}}
+/* ambience beds per location (camera position → set) */
+function ambBeds(t){let p;try{p=rig(t).pos}catch(e){return {sea:.4,birds:.3,wind:.25}}if(!p)return {sea:.4,birds:.3,wind:.25};if(p.y>60)return {wind:.5,sea:.2};const R=[[SHOW,25,{room:.3}],[NA,60,{harbor:.35,gulls:.3,birds:.2}],[DIO,40,{sea:.35,wind:.25,gulls:.2}]];for(const [c,r,b] of R){const dx=p.x-c.x,dz=p.z-c.z;if(dx*dx+dz*dz<r*r)return b}return {sea:.4,birds:.3,wind:.25}}
+function ambience(t){const a=ambience0(t)||{};return{...a,beds:{...ambBeds(t),...(a.beds||{})}}}
+function ambience0(t){return{engine:0,strain:0}}
 //@@UPDATE
   const shS=shotAt(t),ltS=t-shS.t0;_sm=0;SMOKE.forEach(m=>m.visible=false);
   waves(t);

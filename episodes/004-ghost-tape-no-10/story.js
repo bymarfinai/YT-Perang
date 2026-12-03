@@ -162,8 +162,12 @@ const SFX_EVENTS=[
   [A('ghost'),(S,w)=>S.timpani(w)],[A('malam'),(S,w)=>S.whoosh(w)],[A('kapal'),(S,w)=>S.whoosh(w)],[A('diselundupkan'),(S,w)=>S.click(w)],
   [A('untungnya'),(S,w)=>S.wail(w,1.4,.7)],[A('sialnya'),(S,w)=>S.static(w,.7)],[A('rekaman'),(S,w)=>S.click(w)],[A('bayangkan'),(S,w)=>S.pop(w)],[A('pojok'),(S,w)=>S.pop(w)],
   [A('hasilnya'),(S,w)=>S.pop(w)],[A('tapi',2),(S,w)=>S.whoosh(w)],[A('karena')-.15,(S,w)=>S.whoosh(w)],[A('cerita'),(S,w)=>S.wail(w,1.6,.5)],
+  /*explainer-sfx*/...[[A('bayangkan'),(S,w)=>{S.creak(w,.6);S.hum(w+.2,2.2,.35)}],[A('speakernya'),(S,w)=>{S.static(w-.1,.5);S.pop(w)}],[A('hasilnya'),(S,w)=>S.pop(w)]].filter(e=>e[0]>.3),
 ];
-function ambience(t){const sid=shotAt(t).id;return{engine:['h1','heli1','heli2'].includes(sid)?.3:(sid==='boat'?.2:0),strain:0}}
+/* ambience beds per location (camera position → set) */
+function ambBeds(t){let p;try{p=rig(t).pos}catch(e){return {jungle:.5,night:.45}}if(!p)return {jungle:.5,night:.45};if(p.y>8)return {wind:.45,night:.3};const R=[[PSY,9,{room:.3,hum:.3,jungle:.2,night:.2}],[MUS,12,{room:.5}],[VIL,30,{jungle:.4,night:.35}]];for(const [c,r,b] of R){const dx=p.x-c.x,dz=p.z-c.z;if(dx*dx+dz*dz<r*r)return b}return {jungle:.5,night:.45}}
+function ambience(t){const a=ambience0(t)||{};return{...a,beds:{...ambBeds(t),...(a.beds||{})}}}
+function ambience0(t){const sid=shotAt(t).id;return{engine:['h1','heli1','heli2'].includes(sid)?.3:(sid==='boat'?.2:0),strain:0}}
 //@@UPDATE
   const shS=shotAt(t),ltS=t-shS.t0;WISPS.forEach(w=>w.visible=false);
   spkTree.visible=treeSpk.visible=spkCable.visible=sid!=='h1';
