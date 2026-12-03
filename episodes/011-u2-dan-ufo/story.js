@@ -32,7 +32,7 @@ const parked=PK.u2();parked.position.set(AB.x,.82,AB.z-3);parked.rotation.y=-Mat
 const hgL=new THREE.SpotLight('#fff2d6',120,30,.6,.5,1.2);hgL.position.set(AB.x,9,AB.z+4);hgL.target.position.set(AB.x,.5,AB.z-4);scene.add(hgL,hgL.target);
 // ---- Air Force office (x=-100) + press room (x=-100,z=40) ----
 const OF=V(-100,0,0);{const fl=mesh(new THREE.PlaneGeometry(18,18).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({map:rep(TX.stone,8,8),color:'#9aa4a0',roughness:.8}),false,true);fl.position.copy(OF).setY(.02);scene.add(fl);
-  const wm=new THREE.MeshStandardMaterial({map:rep(TX.plaster,4,2),color:'#c9d0c4',roughness:.9});const w1=mesh(new THREE.BoxGeometry(18,5,.3),wm);w1.position.set(OF.x,2.5,OF.z-3);scene.add(w1);const w2=mesh(new THREE.BoxGeometry(.3,5,18),wm);w2.position.set(OF.x-6,2.5,OF.z+6);scene.add(w2);
+  const wm=new THREE.MeshStandardMaterial({map:rep(TX.plaster,4,2),color:'#c9d0c4',roughness:.9});const w1=mesh(new THREE.BoxGeometry(18,5,.3),wm);w1.position.set(OF.x,2.5,OF.z-3);w1.visible=false;scene.add(w1);const w2=mesh(new THREE.BoxGeometry(.3,5,18),wm);w2.position.set(OF.x-6,2.5,OF.z+6);w2.visible=false;scene.add(w2);
   const dw=new THREE.MeshStandardMaterial({map:rep(TX.wood,1,1),color:'#5a4030',roughness:.7});const dk=new THREE.Group();dk.add(mesh(new THREE.BoxGeometry(2.2,.08,1).translate(0,.85,0),dw));dk.add(mesh(new THREE.BoxGeometry(.7,.8,.9).translate(-.7,.42,0),dw));dk.add(mesh(new THREE.BoxGeometry(.7,.8,.9).translate(.7,.42,0),dw));
   const pp=[];for(let i=0;i<8;i++)pp.push(new THREE.BoxGeometry(.3,.004,.4).translate(-.3+i*.08,.9+i*.01,(i%2)*.05).rotateY(i*.1));dk.add(mesh(mergeGeos(pp),new THREE.MeshStandardMaterial({color:'#f4f0e4'}),false));
   dk.add(mesh(new THREE.BoxGeometry(.25,.12,.2).translate(.7,.95,-.2),new THREE.MeshStandardMaterial({color:'#1e1e20'})));dk.position.set(OF.x+1.5,0,OF.z+.8);scene.add(dk);
@@ -43,6 +43,11 @@ const PR=V(-100,0,40);{const fl=mesh(new THREE.PlaneGeometry(20,20).rotateX(-Mat
 const pod=mesh(prof([[-.7,0],[.7,0],[.55,1.2],[-.55,1.2]],.6,.03),new THREE.MeshStandardMaterial({map:rep(TX.wood,1,1),color:'#6b4a30',roughness:.8}));pod.position.set(PR.x,0,PR.z-1);scene.add(pod);
 {const mics=[];[-.25,0,.25].forEach((x,i)=>{mics.push(new THREE.CylinderGeometry(.012,.012,.45,6).rotateX(.5).translate(PR.x+x,1.35,PR.z-.85),new THREE.SphereGeometry(.05,8,6).scale(1,1.4,1).translate(PR.x+x,1.55,PR.z-.72))});scene.add(mesh(mergeGeos(mics),new THREE.MeshStandardMaterial({color:'#2b2b2e',roughness:.4}),false))}
 const prL=new THREE.PointLight('#fff1d6',45,18,1.3);prL.position.set(PR.x,4,PR.z+3);scene.add(prL);
+/* Forma room kit: the Blue Book office and the press room */
+{const FA=(k,P,x,y,z,ry=0)=>{const a=formaActor(k,{seed:Math.round(Math.abs(P.x+x*7+z))});a.position.set(P.x+x,y,P.z+z);a.rotation.y=ry;scene.add(a);return a};
+ FA('ruang-kantor-lebar',OF,0,.025,.65);FA('perabot-lemari-buku',OF,-5.1,0,-2.5);FA('perabot-lemari-buku',OF,-3.95,0,-2.5);FA('perabot-jam-dinding',OF,1.6,2.75,-2.82);
+ FA('perabot-gantungan',OF,5.3,0,1.5);FA('perabot-lampu-gantung',OF,1.5,3.4,.8);FA('perabot-lampu-gantung',OF,-2.5,3.4,.8);FA('perabot-radio',OF,-5.3,0,.6,Math.PI/2);FA('perabot-kursi',OF,1.5,0,1.65,Math.PI);
+ FA('ruang-aula-lebar',PR,0,.025,3.3);FA('perabot-jam-dinding',PR,5.5,3.4,-3.05);[-4,0,4].forEach(x=>FA('perabot-lampu-gantung',PR,x,4.8,1));for(let rr=0;rr<2;rr++)for(let i=0;i<4;i++){FA('perabot-kursi',PR,-6.6+i*.7,0,2.0+rr*1.1,Math.PI);FA('perabot-kursi',PR,4.4+i*.7,0,2.0+rr*1.1,Math.PI)}}
 const flashB=new THREE.Mesh(new THREE.SphereGeometry(.3,8,6),new THREE.MeshBasicMaterial({color:'#ffffff',transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));flashB.layers.set(L_FX);scene.add(flashB);
 // ---- characters + cards ----
 const fA=charCard('farmer',1.8),fB=charCard('lady',1.75),fC=charCard('tourist',1.75),fD=charCard('suit',1.85),afo=charCard('officer',1.9),rep1=charCard('reporter',1.8),ph1=charCard('photog',1.8);[fA,fB,fC,fD,afo,rep1,ph1].forEach(c=>scene.add(c));const reps=twins(rep1,2);

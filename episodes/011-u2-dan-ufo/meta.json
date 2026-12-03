@@ -53,6 +53,17 @@
   "glb": {
     "fasad-amerika50": "assets/forma/fasad-amerika50.glb",
     "fasad-amerika50b": "assets/forma/fasad-amerika50b.glb",
-    "fasad-amerika50c": "assets/forma/fasad-amerika50c.glb"
+    "fasad-amerika50c": "assets/forma/fasad-amerika50c.glb",
+    "ruang-kantor-lebar": "assets/forma/ruang-kantor-lebar.glb",
+    "ruang-aula-lebar": "assets/forma/ruang-aula-lebar.glb",
+    "perabot-lemari-buku": "assets/forma/perabot-lemari-buku.glb",
+    "perabot-jam-dinding": "assets/forma/perabot-jam-dinding.glb",
+    "perabot-lampu-gantung": "assets/forma/perabot-lampu-gantung.glb",
+    "perabot-kursi": "assets/forma/perabot-kursi.glb",
+    "perabot-peta-dinding": "assets/forma/perabot-peta-dinding.glb",
+    "perabot-radio": "assets/forma/perabot-radio.glb",
+    "perabot-mesin-tik": "assets/forma/perabot-mesin-tik.glb",
+    "perabot-gantungan": "assets/forma/perabot-gantungan.glb",
+    "perabot-telepon": "assets/forma/perabot-telepon.glb"
   }
 }

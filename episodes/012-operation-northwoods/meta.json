@@ -70,6 +70,9 @@
     "perabot-lampu-gantung": "assets/forma/perabot-lampu-gantung.glb",
     "perabot-gantungan": "assets/forma/perabot-gantungan.glb",
     "perabot-radio": "assets/forma/perabot-radio.glb",
-    "perabot-kursi": "assets/forma/perabot-kursi.glb"
+    "perabot-kursi": "assets/forma/perabot-kursi.glb",
+    "ruang-ruang-perang": "assets/forma/ruang-ruang-perang.glb",
+    "ruang-arsip-besar": "assets/forma/ruang-arsip-besar.glb",
+    "perabot-telepon": "assets/forma/perabot-telepon.glb"
   }
 }
