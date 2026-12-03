@@ -20,7 +20,7 @@ let kryKey='';function paintKry(state){const key=JSON.stringify(state);if(key===
 const upL=[[-2.5,.6,3],[2.5,.6,3]].map(([x,y,z])=>{const l=new THREE.SpotLight('#ffe2b0',90,14,.7,.6,1.3);l.position.set(x,y,z);l.target.position.set(x*.4,2.2,0);scene.add(l,l.target);return l});
 // ---- codebreakers' room (x=-60) ----
 const CB=V(-60,0,0);{const fl=mesh(new THREE.PlaneGeometry(20,20).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({color:'#6b5a4a',roughness:.8}),false,true);fl.position.copy(CB).setY(.02);scene.add(fl);
-  const wl=mesh(new THREE.BoxGeometry(20,6,.3),new THREE.MeshStandardMaterial({color:'#c9c2b0',roughness:.9}));wl.position.set(CB.x,3,CB.z-3);scene.add(wl)}
+  const wl=mesh(new THREE.BoxGeometry(20,6,.3),new THREE.MeshStandardMaterial({color:'#c9c2b0',roughness:.9}));wl.position.set(CB.x,3,CB.z-3);wl.visible=false;scene.add(wl)}
 const board=cardMesh(900,500,2.6,(g,s)=>{g.fillStyle='#24382c';g.fillRect(0,0,900,500);g.lineWidth=18;g.strokeStyle='#6b4a2e';g.strokeRect(0,0,900,500);g.font='700 30px "Courier New", monospace';g.fillStyle='rgba(240,240,230,.85)';
   const A2='OBKRUOXOGHULBSOLIFBBWFLRVQQPRNGKSSOTWTQSJQSSEKZZWATJKLUDIAWINFBNYPVTTMZFPKWGDKZXTJCDIGKUHUAUEKCAR';for(let i=0;i<9;i++)g.fillText(A2.slice(i*9,i*9+24),40,60+i*48);g.strokeStyle='#f2c94c';g.lineWidth=6;g.beginPath();g.arc(640,300,120,0,7);g.stroke();
   g.font='900 120px Poppins, Arial';g.fillStyle='#ff6b5b';g.fillText('?',600,345)});redraw(board,{});board.position.set(CB.x,1.3,CB.z-2.8);scene.add(board);
@@ -31,7 +31,7 @@ const desk=new THREE.Group();{const w=new THREE.MeshStandardMaterial({map:rep(TX
 const cbLight=new THREE.PointLight('#ffe2a8',50,16,1.4);cbLight.position.set(CB.x,3.5,CB.z+2);scene.add(cbLight);
 // ---- archive (x=60) ----
 const AR=V(60,0,0);{const fl=mesh(new THREE.PlaneGeometry(30,30).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({color:'#8a8478',roughness:.7}),false,true);fl.position.copy(AR).setY(.02);scene.add(fl);
-  const wl=mesh(new THREE.BoxGeometry(30,6,.3),new THREE.MeshStandardMaterial({color:'#d8d2c4',roughness:.9}));wl.position.set(AR.x,3,AR.z-10);scene.add(wl)}
+  const wl=mesh(new THREE.BoxGeometry(30,6,.3),new THREE.MeshStandardMaterial({color:'#d8d2c4',roughness:.9}));wl.position.set(AR.x,3,AR.z-10);wl.visible=false;scene.add(wl)}
 const shelves=[];for(let r=0;r<4;r++)for(let c=0;c<2;c++){const sh2=PK.archiveShelf({w:4.4,levels:5});sh2.position.set(AR.x-5+c*10,0,AR.z-8+r*2.4);scene.add(sh2);shelves.push(sh2)}
 const arTable=new THREE.Group();{const w=new THREE.MeshStandardMaterial({color:'#5a4a3a',roughness:.8});arTable.add(mesh(new THREE.BoxGeometry(2,.08,1).translate(0,.9,0),w));[[-.9,-.4],[.9,-.4],[-.9,.4],[.9,.4]].forEach(([x,z])=>arTable.add(mesh(new THREE.BoxGeometry(.06,.9,.06).translate(x,.45,z),w)));
   const bx=mesh(new THREE.BoxGeometry(.5,.32,.4).translate(0,1.1,0),new THREE.MeshStandardMaterial({color:'#c9b08a',roughness:.85}));arTable.add(bx);const lid=mesh(new THREE.BoxGeometry(.52,.03,.42),new THREE.MeshStandardMaterial({color:'#b89a72'}));lid.position.set(0,1.27,-.2);arTable.add(lid);arTable.userData.lid=lid;
@@ -46,10 +46,16 @@ const doorsG=new THREE.Group();{const d=new THREE.MeshStandardMaterial({color:'#
   doorsG.position.set(AR.x+12,0,AR.z-9.8);scene.add(doorsG)}
 // ---- auction room (x=-60,z=40) ----
 const AU=V(-60,0,40);{const fl=mesh(new THREE.PlaneGeometry(24,24).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({color:'#5a2a2a',roughness:.7}),false,true);fl.position.copy(AU).setY(.02);scene.add(fl);
-  const dr=mesh(new THREE.BoxGeometry(14,6,.2),new THREE.MeshStandardMaterial({color:'#2a3a5a',roughness:.9}));dr.position.set(AU.x,3,AU.z-3);scene.add(dr)}
+  const dr=mesh(new THREE.BoxGeometry(14,6,.2),new THREE.MeshStandardMaterial({color:'#2a3a5a',roughness:.9}));dr.position.set(AU.x,3,AU.z-3);dr.scale.set(.8,.82,1);scene.add(dr)}
 const lect=mesh(prof([[-.6,0],[.6,0],[.5,1.15],[-.5,1.15]],.6,.03),new THREE.MeshStandardMaterial({map:rep(TX.wood,1,1),color:'#7a5536',roughness:.8}));lect.position.set(AU.x,0,AU.z-1);scene.add(lect);
 const gav=PK.gavel();gav.position.set(AU.x+.25,1.18,AU.z-.9);gav.scale.setScalar(1.2);scene.add(gav);
 const auLight=new THREE.PointLight('#fff1d6',50,18,1.4);auLight.position.set(AU.x,4,AU.z+3);scene.add(auLight);
+/* Forma room kit: codebreakers' office, the archive vault, the auction hall */
+{const FA=(k,P,x,y,z,ry=0)=>{const a=formaActor(k,{seed:Math.round(P.x+x*7+z)});a.position.set(P.x+x,y,P.z+z);a.rotation.y=ry;scene.add(a);return a};
+ FA('ruang-kantor12',CB,0,.025,.15);FA('perabot-lemari-buku',CB,-4.0,0,-2.5);FA('perabot-lemari-buku',CB,3.95,0,-2.5);FA('perabot-arsip',CB,2.95,0,-2.45);FA('perabot-radio',CB,2.95,1.3,-2.45);FA('perabot-jam-dinding',CB,-2.6,2.7,-2.82);
+ FA('perabot-lampu-gantung',CB,0,3.4,.5);FA('perabot-kursi',CB,-.8,0,1.4,Math.PI);FA('perabot-kursi',CB,.8,0,1.4,Math.PI);FA('perabot-mesin-tik',CB,-1.0,1.06,.45,0);
+ FA('ruang-arsip-besar',AR,0,.025,-1.85);[-8,0,8].forEach(x=>FA('perabot-lampu-gantung',AR,x,5.2,-2));
+ FA('ruang-aula-pers',AU,0,.025,3.3);FA('perabot-jam-dinding',AU,4,3.3,-3.05);[-3,0,3].forEach(x=>FA('perabot-lampu-gantung',AU,x,4.6,1));for(let rr=0;rr<2;rr++)for(let i=0;i<4;i++){FA('perabot-kursi',AU,-5.2+i*.7,0,1.8+rr*1.1,Math.PI);FA('perabot-kursi',AU,3.1+i*.7,0,1.8+rr*1.1,Math.PI)}}
 // ---- characters + cards ----
 const artistC=charCard('artist',1.85),sch1=charCard('scholar',1.8),sch2=charCard('reporter',1.8),cbC=charCard('tech',1.8),auct=charCard('suit',1.85);[artistC,sch1,sch2,cbC,auct].forEach(c=>scene.add(c));
 const fans=twins(sch1,4),bidders=twins(sch2,3);

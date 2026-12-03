@@ -62,6 +62,8 @@ export const ROOMS = {
   kantor12: { w: 9, d: 6, h: 3.4, beams: 3, wallCol: '#cfc6ac', wins: [{ wall: 'B', x: -2.5, w: 2.2, h: 1.9, z: 2.0 }], doors: [{ wall: 'R', x: -1.4 }] },
   lab: { w: 7, d: 6, h: 3.4, wall: 'plaster', wallCol: '#d8d6cc', tiles: true, floor: 'tile', floorCol: '#9a9a92', crown: false, beams: 0, wins: [{ wall: 'B', x: -1.6, w: 1.6, h: 1.8, z: 1.9 }, { wall: 'B', x: 1.6, w: 1.6, h: 1.8, z: 1.9 }], doors: [{ wall: 'R', x: -1.2 }] },
   aula: { w: 10, d: 8, h: 4.2, wallCol: '#cfc3a4', beams: 0, pilasters: 4, wins: [{ wall: 'B', x: -3, w: 1.5, h: 2.6, z: 2.3 }, { wall: 'B', x: 3, w: 1.5, h: 2.6, z: 2.3 }, { wall: 'L', x: 0, w: 1.5, h: 2.6, z: 2.3 }], doors: [{ wall: 'R', x: 1.5 }] },
+  'aula-pers': { w: 12, d: 13, h: 4.6, wallCol: '#cbbf9f', beams: 0, pilasters: 0, wins: [{ wall: 'L', x: 1, w: 1.5, h: 2.8, z: 2.4 }, { wall: 'L', x: -3, w: 1.5, h: 2.8, z: 2.4 }, { wall: 'R', x: 1, w: 1.5, h: 2.8, z: 2.4 }], doors: [{ wall: 'R', x: -3.5 }] },
+  'arsip-besar': { w: 26, d: 16, h: 5.2, wallCol: '#d2ccbe', wains: false, crown: true, pilasters: 6, wins: [], doors: [] },
   bunker: { w: 8, d: 7, h: 3.0, wall: 'concrete', wallCol: '#8d8a82', floor: 'concrete', floorCol: '#6e6c66', wains: false, crown: false, beams: 0, wins: [], doors: [{ wall: 'L', x: 1.5 }], pipes: true },
 };
 

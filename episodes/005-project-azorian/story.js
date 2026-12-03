@@ -34,12 +34,17 @@ const doors=[-1,1].map(k=>{const d=mesh(new THREE.BoxGeometry(10,.3,1.7),new THR
 // ---- press room (x=-90): floor, back drape, podium with mics ----
 const PR=V(-90,0,0);{const fl=mesh(new THREE.PlaneGeometry(30,30).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({color:'#5a3a2a',roughness:.6}),false,true);fl.position.copy(PR).setY(.02);scene.add(fl);
   const c=document.createElement('canvas');c.width=256;c.height=64;const g=c.getContext('2d');for(let i=0;i<32;i++){g.fillStyle=i%2?'#1f3a6a':'#2a4a80';g.fillRect(i*8,0,8,64)}const tx=new THREE.CanvasTexture(c);tx.colorSpace=THREE.SRGBColorSpace;
-  const dr=mesh(new THREE.BoxGeometry(14,6,.2),new THREE.MeshStandardMaterial({map:tx,roughness:.9}));dr.position.set(PR.x,3,PR.z-3);scene.add(dr)}
+  const dr=mesh(new THREE.BoxGeometry(14,6,.2),new THREE.MeshStandardMaterial({map:tx,roughness:.9}));dr.position.set(PR.x,3,PR.z-3);dr.scale.set(.8,.82,1);scene.add(dr)}
 const podium=new THREE.Group();{const w=new THREE.MeshStandardMaterial({map:rep(TX.wood,1,1),color:'#7a5536',roughness:.8});podium.add(mesh(prof([[-.6,0],[.6,0],[.5,1.2],[-.5,1.2]],.6,.03),w));
   addTo(podium,new THREE.BoxGeometry(1.3,.08,.75),w,0,1.22,0).rotation.x=-.2;const mm=new THREE.MeshStandardMaterial({color:'#222',roughness:.5});
   for(let i=0;i<5;i++){const a=(i-2)*.25;const st=addTo(podium,new THREE.CylinderGeometry(.012,.012,.45,6),mm,Math.sin(a)*.3,1.45,.15);st.rotation.z=-a*.6;addTo(podium,new THREE.CapsuleGeometry(.035,.08,4,8),mm,Math.sin(a)*.42,1.66,.18)}
   podium.position.set(PR.x,0,PR.z-1);podium.scale.set(1,.78,1);scene.add(podium)}
 const pressLight=new THREE.PointLight('#fff1d6',60,20,1.4);pressLight.position.set(PR.x,4,PR.z+3);scene.add(pressLight);
+/* Forma room kit: press hall with tall windows, panelling, crown; the drape is the backdrop on its back wall */
+{const sh=formaActor('ruang-aula-pers',{seed:5});sh.position.set(PR.x,.025,PR.z+3.3);scene.add(sh);
+ const F=(k,x,z,ry=0,y=0)=>{const a=formaActor('perabot-'+k,{seed:x*7+z});a.position.set(PR.x+x,y,PR.z+z);a.rotation.y=ry;scene.add(a);return a};
+ for(let r=0;r<2;r++)for(let i=0;i<3;i++){F('kursi',-5.2+i*.7,1.6+r*1.1,Math.PI);F('kursi',3.8+i*.7,1.6+r*1.1,Math.PI)}
+ F('meja-rapat',-4.3,-1.6);F('telepon',-4.9,-1.7,.3,.79);F('jam-dinding',4,-3.05,0,3.3);[-3,0,3].forEach(x=>F('lampu-gantung',x,1,0,4.6))}
 const FLASH=[...Array(4)].map(()=>{const m=new THREE.Mesh(new THREE.CircleGeometry(.35,16),new THREE.MeshBasicMaterial({color:'#ffffff',transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending}));m.layers.set(L_FX);scene.add(m);return m});
 // ---- wooden pier platform where Opa stands (in front of the ship) ----
 const pier=new THREE.Group();{const w=new THREE.MeshStandardMaterial({map:rep(TX.wood,3,2),color:'#8a6a44',roughness:.9});pier.add(mesh(new THREE.BoxGeometry(6,.3,4).translate(0,.85,0),w));

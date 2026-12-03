@@ -55,5 +55,13 @@
       201.87
     ]
   },
-  "credits": []
+  "credits": [],
+  "glb": {
+    "ruang-aula-pers": "assets/forma/ruang-aula-pers.glb",
+    "perabot-kursi": "assets/forma/perabot-kursi.glb",
+    "perabot-lampu-gantung": "assets/forma/perabot-lampu-gantung.glb",
+    "perabot-jam-dinding": "assets/forma/perabot-jam-dinding.glb",
+    "perabot-meja-rapat": "assets/forma/perabot-meja-rapat.glb",
+    "perabot-telepon": "assets/forma/perabot-telepon.glb"
+  }
 }
