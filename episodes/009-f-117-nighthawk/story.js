@@ -83,7 +83,7 @@ Object.assign(Y,{y70:makeYear('70-AN'),f117:makeYear('F-117'),y99:makeYear('1999
 //@@STORY
 MUSIC_MODE='spy';PRESET_B='night';
 const PROPER=new Set(['lockheed','f-117','nighthawk','serbia']);
-const FIX={'lokhid':'Lockheed','naithok':'Nighthawk'};
+const FIX={'ef':'F','lokhid':'Lockheed','naithok':'Nighthawk'};
 const t_hookEnd=A('tahun',1);
 const S=[[0,'h1'],[A('karena',1),'h2'],[A('menghitung',1),'h3'],
   [A('tahun',1),'y70'],[A('pesawat',2),'mission'],[A('rumus'),'formula'],[A('masalahnya'),'weak'],[A('menghitung',2),'curved'],[A('solusinya'),'sol'],[A('bidang-bidang'),'flat'],
@@ -92,10 +92,10 @@ const S=[[0,'h1'],[A('karena',1),'h2'],[A('menghitung',1),'h3'],
   [A('tepat'),'bay'],[A('bayangkan'),'hide'],[A('ketahuan'),'sneeze'],[A('pilotnya'),'chute'],[A('tetap',2),'legend'],[A('karena',4),'final1'],[A('kalah'),'final2'],[END+5,'end']];
 const HOST_SHOTS=['h3','sol','sial','hide','sneeze','final1','final2'];
 const GLIDE={curved:0.8,panel:0.8,gem:0.8,stable:0.8,marble:0.8,sial:0.8,launch:0.8,cmd:0.8,blink:0.8,sneeze:0.8};
-CAP_HIDE.push([A('tahun',1),A('70-an',1,true)],[A('f-117',1),A('nighthawk',1,true)],[A('tahun',2),A('1999',1,true)],[A('era'),A('60-an',1,true)]);
+CAP_HIDE.push([A('tahun',1),A('70-an',1,true)],[A('ef',1),A('nighthawk',1,true)],[A('tahun',2),A('1999',1,true)],[A('era'),A('60-an',1,true)]);
 const DIPS=[[A('tahun',1),'#ffffff',.22],[A('tahun',2),'#000000',.25],[A('bayangkan'),'#ffffff',.2]];
 const FLASHES=[[A('jatuh')+.25,.35,.5]];
-const IMPACTS=[[.05,.05],[.9,.06],[A('karena',1),.04],[t_hookEnd,.04],[A('f-117',1),.06],[A('aneh'),.05],[A('kelereng'),.05],[A('jatuh')+.25,.12],[A('terbuka'),.06],[A('bersin'),.07],[A('kesabaran'),.05]];
+const IMPACTS=[[.05,.05],[.9,.06],[A('karena',1),.04],[t_hookEnd,.04],[A('ef',1),.06],[A('aneh'),.05],[A('kelereng'),.05],[A('jatuh')+.25,.12],[A('terbuka'),.06],[A('bersin'),.07],[A('kesabaran'),.05]];
 // flight path helpers
 function poseJet(t,sid){jetF.visible=true;jetF.userData.bay(0);jetF.rotation.set(0,0,0);
   if(sid==='h1'){const k=seg(t,0,A('karena',1));jetF.position.set(lerp(-14,16,k),lerp(4.2,5.6,k),15);jetF.rotation.set(0,0,lerp(.05,-.1,k))}
@@ -149,7 +149,7 @@ function rig(t){
 const SFX_EVENTS=[
   [0,(S,w)=>{S.jet(w,2.6);S.whoosh(w+.8)}],[A('karena',1),(S,w)=>{S.type(w,10);S.beep(w+.4,700);S.beep(w+.8,500)}],[A('menghitung',1),(S,w)=>S.pop(w)],[t_hookEnd-.05,(S,w)=>S.whoosh(w)],[A('70-an'),(S,w)=>S.timpani(w)],
   [A('pesawat',2),(S,w)=>{S.beep(w,900);S.beep(w+.9,900)}],[A('rumus'),(S,w)=>S.scrape(w,.4)],[A('lemah'),(S,w)=>{S.beep(w,300,.6);S.thud(w+.2,.4)}],[A('solusinya'),(S,w)=>S.pop(w)],[A('datar'),(S,w)=>S.clang(w,500,.5)],
-  [A('gelombang'),(S,w)=>{S.beep(w,1200);S.beep(w+.5,1200);S.beep(w+1,1200)}],[A('tidak'),(S,w)=>S.static(w,1.2)],[A('f-117',1),(S,w)=>{S.timpani(w);S.jet(w,1.4)}],[A('berlian'),(S,w)=>S.pop(w)],
+  [A('gelombang'),(S,w)=>{S.beep(w,1200);S.beep(w+.5,1200);S.beep(w+1,1200)}],[A('tidak'),(S,w)=>S.static(w,1.2)],[A('ef',1),(S,w)=>{S.timpani(w);S.jet(w,1.4)}],[A('berlian'),(S,w)=>S.pop(w)],
   [A('aneh'),(S,w)=>S.wail(w,.8,.3)],[A('stabil'),(S,w)=>S.jet(w,1.8)],[A('kelereng'),(S,w)=>S.beep(w,1600,.3)],[A('sialnya'),(S,w)=>S.whoosh(w)],[A('1999'),(S,w)=>S.timpani(w)],
   [A('satu')+.1,(S,w)=>{S.whoosh(w);S.jet(w,1.2)}],[A('jatuh')+.25,(S,w)=>{S.thud(w,1);S.timpani(w+.05)}],[A('60-an'),(S,w)=>S.clang(w,400,.4)],[A('menyalakan'),(S,w)=>S.click(w)],[A('sebentar-sebentar'),(S,w)=>{S.beep(w,1000,.15);S.beep(w+.45,1000,.15)}],
   [A('terbuka'),(S,w)=>{S.creak(w,.5);S.beep(w+.2,1400)}],[A('bayangkan'),(S,w)=>S.pop(w)],[A('bersin'),(S,w)=>S.squawk(w)],[A('selamat'),(S,w)=>S.whoosh(w)],[A('karena',4)-.15,(S,w)=>S.whoosh(w)],
@@ -219,6 +219,6 @@ function ambience(t){return{engine:0,strain:0}}
     redraw(host,{...st,talk,blink:blinkAt(t+1.7),bob:Math.round(Math.sin(t*3)*3),wind:+(Math.sin(t*1.7)*.8).toFixed(2)});billboardY(host)}
   // 3D text
   pop3D(Y.y70,t,A('70-an'),[0,9.5,-6],2.0,0,sid==='y70');
-  pop3D(Y.f117,t,A('f-117',1),[0,5.2,1],1.4,0,sid==='name');
+  pop3D(Y.f117,t,A('ef',1),[0,5.2,1],1.4,0,sid==='name');
   pop3D(Y.y99,t,A('1999'),[0,12,-14+SB.z],2.6,0,sid==='y99');
   pop3D(Y.e60,t,A('era'),[0,5.6,1.2+SB.z],.9,0,sid==='old');

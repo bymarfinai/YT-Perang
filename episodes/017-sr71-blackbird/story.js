@@ -44,7 +44,7 @@ Object.assign(Y,{y60:makeYear('60-AN'),bird:makeYear('BLACKBIRD'),m3:makeYear('M
 //@@STORY
 MUSIC_MODE='march';PRESET_B='desert';
 const PROPER=new Set(['lockheed','sr-71','blackbird','jp-7']);
-const FIX={'blekberd':'Blackbird','lokhid':'Lockheed'};
+const FIX={'es':'S','ar':'R','je':'J','pe':'P','blekberd':'Blackbird','lokhid':'Lockheed'};
 const t_hookEnd=A('tahun',1);
 const S=[[0,'h1'],[A('dan',1),'h2'],
   [A('tahun',1),'y60'],[A('terbang'),'mach'],[A('di',2),'alt'],[A('masalahnya'),'prob'],[A('memanaskan'),'heat'],[A('logam'),'expand'],

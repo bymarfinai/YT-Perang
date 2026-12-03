@@ -89,7 +89,8 @@ const R=rng(11);
 const V=(x,y,z)=>new THREE.Vector3(x,y,z);
 const norm=s=>s.toLowerCase().replace(/[.,:;!?…]+/g,'').replace(/\.\.\./g,'');
 const W=WORDS.map(([w,s,e])=>({w,s,e,n:norm(w)}));
-function A(word,occ=1,useEnd=false){let k=0;for(const x of W){if(x.n===word){k++;if(k===occ)return useEnd?x.e:x.s}}console.warn('anchor?',word);return 0}
+// anchors also match the story's display spelling (FIX: spoken 'goust' → 'Ghost'), so A('ghost') finds the word the VO says
+function A(word,occ=1,useEnd=false){let k=0;const al=n=>{try{return FIX[n]?norm(FIX[n]):null}catch(e){return null}};for(const x of W){if(x.n===word||al(x.n)===word){k++;if(k===occ)return useEnd?x.e:x.s}}console.warn('anchor?',word);return 0}
 const VOICE_END=W[W.length-1].e;
 const END=VOICE_END+2.2;
 const FPS=30;

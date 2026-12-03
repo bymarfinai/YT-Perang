@@ -2,7 +2,7 @@
   "no": 16,
   "slug": "016-chicken-tax",
   "title": "Chicken Tax: Perang Ayam yang Bikin Pikap Mahal",
-  "status": "built",
+  "status": "ready",
   "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
   "duration": null,
   "sources": [
@@ -19,7 +19,6 @@
     "#otomotif",
     "#shorts"
   ],
-  "vo_pending": true,
   "note": "VO belum ada (kredit ElevenLabs habis). voice.mp3 = placeholder hening, words.json = timing ESTIMASI dari narasi.txt. Saat VO siap: generate tts.txt dengan Tigor, 1 take -> ganti voice.mp3 + words.json (Scribe) -> npm run qa:shots NNN -> status ready.",
   "fix": {
     "lindon": "Lyndon",
@@ -58,5 +57,14 @@
     "dur": 3.8,
     "pin_comment": "Tarif umur 60 tahun ini masih jalan. Adil atau tidak?",
     "title": "Perang Ayam yang Bikin Pikap Mahal Sampai Sekarang"
+  },
+  "vo": {
+    "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
+    "model": "eleven_v4",
+    "take": "take4.mp3",
+    "cut": [
+      76.76,
+      149.87
+    ]
   }
 }

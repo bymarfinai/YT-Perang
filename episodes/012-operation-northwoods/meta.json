@@ -2,7 +2,7 @@
   "no": 12,
   "slug": "012-operation-northwoods",
   "title": "Operation Northwoods: Rencana Serangan Palsu 1962",
-  "status": "built",
+  "status": "ready",
   "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
   "duration": null,
   "sources": [
@@ -18,7 +18,6 @@
     "#kuba",
     "#shorts"
   ],
-  "vo_pending": true,
   "note": "VO belum ada (kredit ElevenLabs habis). voice.mp3 = placeholder hening, words.json = timing ESTIMASI dari narasi.txt. Saat VO siap: generate tts.txt dengan Tigor, 1 take -> ganti voice.mp3 + words.json (Scribe) -> npm run qa:shots NNN -> status ready.",
   "fix": {
     "nortwuds.": "Northwoods.",
@@ -51,5 +50,14 @@
     "dur": 3.8,
     "pin_comment": "Rencana ini ditolak, tapi disimpan puluhan tahun. Kenapa ya?",
     "title": "Rencana Rahasia Pentagon yang Ditolak Presiden"
+  },
+  "vo": {
+    "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
+    "model": "eleven_v4",
+    "take": "take3.mp3",
+    "cut": [
+      72.669,
+      138.03
+    ]
   }
 }

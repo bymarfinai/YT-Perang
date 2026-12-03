@@ -102,7 +102,7 @@ Object.assign(Y,{y42:makeYear('1942'),y44:makeYear('1944'),m44:makeYear('MEI 194
 //@@STORY
 MUSIC_MODE='march';PRESET_B='desert';
 const PROPER=new Set(['iran','polandia','soviet','wojtek','italia','mei','monte','cassino','edinburgh']);
-const FIX={'voytek.':'Wojtek.','voytek':'Wojtek','kasino.':'Cassino.','kasino':'Cassino','edinbra.':'Edinburgh.'};
+const FIX={'edinbra':'Edinburgh','voytek.':'Wojtek.','voytek':'Wojtek','kasino.':'Cassino.','kasino':'Cassino','edinbra.':'Edinburgh.'};
 const t_hookEnd=A('tahun',1);
 const S=[[0,'h1'],[A('padahal'),'h2'],
   [A('tahun',1),'y42'],[A('tentara',1),'camp'],[A('membeli'),'buy'],[A('namanya'),'name'],[A('tidur'),'play'],

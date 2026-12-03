@@ -74,7 +74,7 @@ Object.assign(Y,{abad:makeYear('ABAD 17'),run:makeYear('PULAU RUN'),km:makeYear(
 //@@STORY
 MUSIC_MODE='march';PRESET_B='golden';
 const PROPER=new Set(['belanda','new','york','maluku','banda','voc','inggris','pulau','run','nieuw','amsterdam','breda','manhattan','perjanjian','kepulauan']);
-const FIX={'nyu':'New','niu':'Nieuw','menhetten':'Manhattan'};
+const FIX={'fe':'V','se':'C','nyu':'New','niu':'Nieuw','menhetten':'Manhattan'};
 const t_hookEnd=A('abad');
 const S=[[0,'h1'],[A('demi',1),'h2'],[A('di',1),'h3'],
   [A('abad'),'spice'],[A('berharga'),'gold'],[A('dan',1),'banda1'],[A('kepulauan'),'banda2'],[A('belanda',2),'voc1'],[A('menguasai'),'voc2'],
@@ -140,7 +140,7 @@ function rig(t){
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>S.whoosh(w)],[A('demi',1)+.4,(S,w)=>{S.whoosh(w);S.thud(w+.3,.6)}],[A('di',1),(S,w)=>S.pop(w)],[t_hookEnd-.05,(S,w)=>S.whoosh(w)],[A('ke-17'),(S,w)=>S.timpani(w)],
-  [A('emas'),(S,w)=>S.clang(w,1200,.5)],[A('banda',1),(S,w)=>S.whoosh(w)],[A('voc',1),(S,w)=>S.timpani(w)],[A('inggris',1),(S,w)=>S.pop(w)],[A('run',1),(S,w)=>S.timpani(w)],[A('tiga'),(S,w)=>S.pop(w)],
+  [A('emas'),(S,w)=>S.clang(w,1200,.5)],[A('banda',1),(S,w)=>S.whoosh(w)],[A('fe',1),(S,w)=>S.timpani(w)],[A('inggris',1),(S,w)=>S.pop(w)],[A('run',1),(S,w)=>S.timpani(w)],[A('tiga'),(S,w)=>S.pop(w)],
   [A('berdarah')-.3,(S,w)=>{S.thud(w,1);S.thud(w+.4,.8)}],[A('penduduk'),(S,w)=>S.wail(w,1.6,.25)],[A('di',3),(S,w)=>S.whoosh(w)],[A('1664'),(S,w)=>S.timpani(w)],[A('merebut'),(S,w)=>{S.thud(w,1);S.thud(w+.5,.8)}],
   [A('1667'),(S,w)=>S.timpani(w)],[A('breda'),(S,w)=>S.thud(w,.6)],[A('run',2),(S,w)=>S.pop(w)],[A('manhattan',1),(S,w)=>S.pop(w)],[A('aman'),(S,w)=>S.clang(w,1400,.4)],
   [A('diselundupkan'),(S,w)=>S.click(w)],[A('runtuh'),(S,w)=>S.thud(w,.9)],[A('bayangkan'),(S,w)=>S.pop(w)],[A('hari'),(S,w)=>S.whoosh(w)],[A('run',3),(S,w)=>S.pop(w)],[A('karena')-.15,(S,w)=>S.whoosh(w)],

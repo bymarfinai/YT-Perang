@@ -71,7 +71,7 @@ Object.assign(Y,{y42:makeYear('1942'),m600:makeYear('± 600 M'),pyk:makeYear('PY
 //@@STORY
 MUSIC_MODE='march';PRESET_B='storm';
 const PROPER=new Set(['inggris','jerman','sekutu','samudra','atlantik','geoffrey','pyke','pykrete','agustus','quebec','lord','mountbatten','amerika','kanada']);
-const FIX={'paik':'Pyke','paikrit':'pykrete','pykrit':'pykrete','mountbaten':'Mountbatten','kuebek':'Quebec'};
+const FIX={'jefri':'Geoffrey','mauntbeten':'Mountbatten','kebek':'Quebec','paik':'Pyke','paikrit':'pykrete','pykrit':'pykrete','mountbaten':'Mountbatten','kuebek':'Quebec'};
 const t_hookEnd=A('tahun');
 const S=[[0,'h1'],
   [A('tahun'),'y42'],[A('menenggelamkan'),'sink'],[A('jauh',1),'gap'],[A('lalu',1),'pyke'],[A('pulau'),'idea'],[A('masalahnya'),'crack'],[A('maka'),'recipe'],[A('namanya'),'name'],

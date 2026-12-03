@@ -73,7 +73,7 @@ const PROPER=new Set(['cia','soviet','samudra','pasifik','howard','hughes','glom
 const FIX={'hawerd':'Howard','hyuz':'Hughes','eksplorer':'Explorer','klementain':'Clementine'};
 const t_hookEnd=A('tahun');
 const S=[[0,'h1'],[A('buat'),'h2'],[A('dari',1),'h3'],
-  [A('tahun'),'y68'],[A('k-129'),'sink'],[A('samudra'),'pac'],[A('kedalamannya'),'depth'],[A('soviet',3),'search'],[A('amerika'),'found'],
+  [A('tahun'),'y68'],[A('ka'),'sink'],[A('samudra'),'pac'],[A('kedalamannya'),'depth'],[A('soviet',3),'search'],[A('amerika'),'found'],
   [A('masalahnya'),'problem'],[A('jawabannya'),'reveal'],[A('miliarder'),'tycoon'],[A('membangun'),'mining'],[A('nodul'),'mining2'],[A('namanya'),'title'],
   [A('di',3),'pool'],[A('capit',1),'clem'],[A('juli'),'y74'],[A('kapal',5),'arrive'],[A('sementara'),'watch'],[A('mengawasi'),'watch2'],
   [A('pipa'),'pipe'],[A('capit',2),'grab'],[A('untungnya'),'lift'],[A('sialnya'),'strain'],[A('sebagian',1),'snap'],[A('sebagian',2),'fall'],

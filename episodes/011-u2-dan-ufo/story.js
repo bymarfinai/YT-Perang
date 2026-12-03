@@ -81,7 +81,7 @@ Object.assign(Y,{y55:makeYear('1955'),k18:makeYear('18 KM'),k9:makeYear('9 KM'),
 //@@STORY
 MUSIC_MODE='eerie';PRESET_B='night';
 const PROPER=new Set(['ufo','amerika','u-2','angkatan','udara','cia']);
-const FIX={};
+const FIX={'yu':'U','tu':'2','ef':'F','si':'C','ai':'I','ei':'A'};
 const t_hookEnd=A('tahun',2);
 const S=[[0,'h1'],[A('ternyata',1),'h2'],
   [A('tahun',2),'y55'],[A('amerika'),'takeoff'],[A('tingginya'),'alt'],[A('pesawat',3),'airliner'],[A('sembilan'),'k9'],[A('jadi'),'sunset'],[A('orang'),'ground'],[A('tapi'),'wing'],[A('dari',2),'below'],[A('benda'),'glow'],
@@ -90,7 +90,7 @@ const S=[[0,'h1'],[A('ternyata',1),'h2'],
   [A('karena'),'final1'],[A('adalah'),'final2'],[END+5,'end']];
 const HOST_SHOTS=['sial','excuse','attic1','attic2','attic3','final1','final2'];
 const GLIDE={surge:0.8,match:0.8,sched:0.8,hush:0.8,attic1:0.8,attic3:0.8,y97:0.8};
-CAP_HIDE.push([A('tahun',2),A('1955',1,true)],[A('delapan'),A('kilometer',1,true)],[A('sembilan'),A('kilometer',2,true)],[A('laporan',2),A('ufo',2,true)],[A('kristal'),A('alam',1,true)],[A('tahun',3),A('1997',1,true)],[A('lebih',2),A('separuh',2,true)]);
+CAP_HIDE.push([A('tahun',2),A('1955',1,true)],[A('delapan'),A('kilometer',1,true)],[A('sembilan'),A('kilometer',2,true)],[A('laporan',2),A('o',2,true)],[A('kristal'),A('alam',1,true)],[A('tahun',3),A('1997',1,true)],[A('lebih',2),A('separuh',2,true)]);
 const DIPS=[[A('tahun',2),'#ffffff',.22],[A('tahun',3),'#000000',.22],[A('bayangkan'),'#ffffff',.2]];
 const FLASHES=[[A('maka')+.4,.12,.4],[A('maka')+1.1,.12,.35]];
 const IMPACTS=[[.05,.04],[A('ternyata',1),.06],[t_hookEnd,.04],[A('melonjak'),.06],[A('bilang'),.05],[A('kardus'),.06],[A('1997'),.05],[A('negara'),.05]];

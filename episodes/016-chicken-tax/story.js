@@ -80,7 +80,7 @@ Object.assign(Y,{p25:makeYear('25%'),y60:makeYear('60-AN'),y63:makeYear('1963'),
 //@@STORY
 MUSIC_MODE='comic';PRESET_B='day';
 const PROPER=new Set(['amerika','eropa','jerman','prancis','presiden','lyndon','johnson','volkswagen','chicken','tax','detroit','ford','transit','connect','turki','baltimore','desember']);
-const FIX={'cicken':'Chicken','taks':'Tax','folkswagen':'Volkswagen','baltimor':'Baltimore'};
+const FIX={'ciken':'Chicken','teks':'Tax','ditroit':'Detroit','boltimor':'Baltimore','lindon':'Lyndon','jonson':'Johnson','trensit':'Transit','konek':'Connect','cicken':'Chicken','taks':'Tax','folkswagen':'Volkswagen','baltimor':'Baltimore'};
 const t_hookEnd=A('awal');
 const S=[[0,'h1'],[A('pikap',1),'h2'],
   [A('awal'),'y60'],[A('peternak'),'protest'],[A('lalu',1),'eu'],[A('amerika',4),'y63'],[A('presiden'),'lbj'],[A('tepung'),'list'],[A('sasaran'),'vw'],
@@ -103,7 +103,7 @@ function rig(t){
     case 'h2': r.pos=P3([HP.x+5.4,QY+2.2,HP.z+6.4],[HP.x+6.6,QY+3.4,HP.z+8.6],sp);r.look=V(HP.x,QY+1.8,HP.z);r.fov=44;r.creep=0;break;
     case 'y60': O(EU,[6,5,16],[4.6,4,13],[0,2.6,-3]);r.fov=48;r.creep=0;break;
     case 'protest': O(EU,[.4,1.7,6.4],[.3,1.7,5.6],[0,1.3,0]);r.fov=44;break;
-    case 'y63': O(WA,[-8,2,18],[-6,2.4,15],[0,5,-6]);r.fov=48;r.creep=0;break;
+    case 'y63': O(WA,[-9,1.6,7],[-7.5,2,5.8],[0,7.2,-8]);r.fov=54;r.creep=0;break;
     case 'lbj': O(WA,[.6,1.7,4.6],[.5,1.65,4.0],[0,1.3,0]);r.fov=42;r.creep=.003;break;
     case 'list': O(Z,[3.3,1.9,13.6],[3.3,1.9,13.0],[3.3,2.0,8.4]);r.creep=.0012;break;
     case 'vw': O(EU,[-.6,1.7,11.4],[.4,1.75,10.6],[0,1.1,2.5]);r.fov=44;break;

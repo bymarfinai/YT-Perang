@@ -2,7 +2,7 @@
   "no": 5,
   "slug": "005-project-azorian",
   "title": "Project Azorian: Kapal Tambang Palsu Pencuri Kapal Selam",
-  "status": "built",
+  "status": "ready",
   "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
   "duration": null,
   "sources": [
@@ -18,8 +18,6 @@
     "#kapalselam",
     "#shorts"
   ],
-  "vo_pending": true,
-  "note": "VO belum ada (kredit ElevenLabs habis). voice.mp3 = placeholder hening, words.json = timing ESTIMASI dari narasi.txt. Saat VO siap: generate tts.txt dengan Tigor, 1 take -> ganti voice.mp3 + words.json (Scribe) -> npm run qa:shots NNN -> status ready.",
   "fix": {
     "hawerd": "Howard",
     "hyuz": "Hughes",
@@ -47,5 +45,15 @@
     "dur": 3.8,
     "pin_comment": "CIA bilang 'tidak bisa mengonfirmasi maupun menyangkal'. Tebakanmu apa?",
     "title": "CIA Curi Kapal Selam Soviet dari Dasar Laut"
-  }
+  },
+  "vo": {
+    "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
+    "model": "eleven_v4",
+    "take": "take1.mp3",
+    "cut": [
+      129.4,
+      201.87
+    ]
+  },
+  "credits": []
 }

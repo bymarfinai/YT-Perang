@@ -62,7 +62,7 @@ Object.assign(Y,{n35:makeYear('35 TAHUN'),y90:makeYear('1990'),kry:makeYear('KRY
 //@@STORY
 MUSIC_MODE='spy';PRESET_B='night';
 const PROPER=new Set(['jim','sanborn','cia','kryptos','k4','k5','smithsonian','s']);
-const FIX={'senborn':'Sanborn','kriptos':'Kryptos','smitsonian':'Smithsonian'};
+const FIX={'ka':'K','senborn':'Sanborn','kriptos':'Kryptos','smitsonian':'Smithsonian'};
 const t_hookEnd=A('tahun',2);
 const S=[[0,'h1'],[A('lalu',1),'h2'],[A('di',1),'h3'],
   [A('tahun',2),'y90'],[A('seniman',1),'artist'],[A('patung'),'sc1'],[A('halaman'),'sc2'],[A('namanya'),'name'],[A('permukaannya'),'letters'],[A('terbagi'),'parts'],
@@ -72,10 +72,10 @@ const S=[[0,'h1'],[A('lalu',1),'h2'],[A('di',1),'h3'],
   [A('lelangnya'),'auction'],[A('hampir'),'usd'],[A('dan',2),'k5'],[A('karena'),'final1'],[A('kuat'),'final2'],[A('kertas'),'final3'],[END+5,'end']];
 const HOST_SHOTS=['h3','sial','cw1','cw2','final1','final2','final3'];
 const GLIDE={sc1:0.8,name:0.8,letters:0.8,solved1:0.8,n97:0.8,try1:0.8,plan:0.8,museum:0.8,found2:0.8,seal:0.8,usd:0.8,final1:0.8};
-CAP_HIDE.push([A('tiga'),A('tahun',1,true)],[A('tahun',2),A('1990',1,true)],[A('kryptos'),A('kryptos',1,true)],[A('k4',1),A('k4',1,true)],[A('sembilan'),A('huruf',3,true)],[A('tahun',4),A('2025',1,true)],[A('tahun',5),A('2075',1,true)],[A('hampir'),A('dolar',1,true)],[A('k5'),A('k5',1,true)]);
+CAP_HIDE.push([A('tiga'),A('tahun',1,true)],[A('tahun',2),A('1990',1,true)],[A('kryptos'),A('kryptos',1,true)],[A('ka',1),A('empat',2,true)],[A('sembilan'),A('huruf',3,true)],[A('tahun',4),A('2025',1,true)],[A('tahun',5),A('2075',1,true)],[A('hampir'),A('dolar',1,true)],[A('ka',3),A('lima',2,true)]);
 const DIPS=[[A('tahun',2),'#ffffff',.25],[A('tahun',4),'#000000',.25],[A('bayangkan'),'#ffffff',.2]];
 const FLASHES=[];
-const IMPACTS=[[.05,.04],[A('lalu',1)+.3,.07],[A('di',1),.05],[t_hookEnd,.04],[A('kryptos'),.06],[A('k4',1),.06],[A('gagal'),.06],[A('disegel'),.08],[A('lelangnya')+.3,.07],[A('k5'),.05]];
+const IMPACTS=[[.05,.04],[A('lalu',1)+.3,.07],[A('di',1),.05],[t_hookEnd,.04],[A('kryptos'),.06],[A('ka',1),.06],[A('gagal'),.06],[A('disegel'),.08],[A('lelangnya')+.3,.07],[A('ka',3),.05]];
 function rig(t){
   const s=shotAt(t),lt=t-s.t0,p=seg(t,s.t0,s.t1),g=smoother(clamp(lt/1.0)),sp=smoother(p);
   let r={fov:40,roll:0,dof:0,focus:null,preset:0,pb:'night',creep:.0022,pos:V(0,0,0),look:V(0,0,0)};
@@ -125,9 +125,9 @@ function rig(t){
 const SFX_EVENTS=[
   [0,(S,w)=>{S.whoosh(w);S.type(w+.2,10)}],[A('lalu',1)+.3,(S,w)=>{S.creak(w,.5);S.timpani(w+.2)}],[A('di',1),(S,w)=>S.pop(w)],[t_hookEnd-.05,(S,w)=>S.whoosh(w)],[A('1990'),(S,w)=>S.timpani(w)],
   [A('patung'),(S,w)=>S.clang(w,600,.4)],[A('kryptos'),(S,w)=>S.timpani(w)],[A('acak'),(S,w)=>S.type(w,8)],[A('empat'),(S,w)=>{S.beep(w,900);S.beep(w+.15,1100);S.beep(w+.3,1300);S.beep(w+.45,800)}],
-  [A('berhasil'),(S,w)=>{S.beep(w,1500);S.beep(w+.2,1800)}],[A('k4',1),(S,w)=>S.beep(w,300,1.2)],[A('tujuh'),(S,w)=>S.pop(w)],[A('gagal'),(S,w)=>S.thud(w,.7)],
+  [A('berhasil'),(S,w)=>{S.beep(w,1500);S.beep(w+.2,1800)}],[A('ka',1),(S,w)=>S.beep(w,300,1.2)],[A('tujuh'),(S,w)=>S.pop(w)],[A('gagal'),(S,w)=>S.thud(w,.7)],
   [A('2025'),(S,w)=>S.timpani(w)],[A('membuka'),(S,w)=>S.creak(w,.6)],[A('terselip'),(S,w)=>S.timpani(w)],[A('sialnya'),(S,w)=>S.whoosh(w)],[A('disegel'),(S,w)=>{S.clang(w,300,1);S.thud(w,.8)}],[A('2075'),(S,w)=>S.timpani(w)],
-  [A('bayangkan'),(S,w)=>S.pop(w)],[A('laci'),(S,w)=>S.creak(w,.4)],[A('lelangnya')+.3,(S,w)=>{S.thud(w,.9);S.clang(w,900,.4)}],[A('hampir'),(S,w)=>S.timpani(w)],[A('k5'),(S,w)=>S.wail(w,1.2,.3)],[A('karena')-.15,(S,w)=>S.whoosh(w)],
+  [A('bayangkan'),(S,w)=>S.pop(w)],[A('laci'),(S,w)=>S.creak(w,.4)],[A('lelangnya')+.3,(S,w)=>{S.thud(w,.9);S.clang(w,900,.4)}],[A('hampir'),(S,w)=>S.timpani(w)],[A('ka',3),(S,w)=>S.wail(w,1.2,.3)],[A('karena')-.15,(S,w)=>S.whoosh(w)],
 ];
 function ambience(t){return{engine:0,strain:0}}
 //@@UPDATE
@@ -173,9 +173,9 @@ function ambience(t){return{engine:0,strain:0}}
   pop3D(Y.n35,t,A('tiga'),[0,5.6,1],1.2,0,sid==='h1');
   pop3D(Y.y90,t,A('1990'),[0,8,-4],2.2,0,sid==='y90');
   pop3D(Y.kry,t,A('kryptos'),[0,5.4,0],1.4,0,sid==='name');
-  pop3D(Y.k4,t,A('k4',1),[2.4,4.2,2.4],.5,0,sid==='k4');
+  pop3D(Y.k4,t,A('ka',1),[2.4,4.2,2.4],.5,0,sid==='k4');
   pop3D(Y.n97,t,A('sembilan'),[2.3,3.5,1.4],.9,0,sid==='n97');
   pop3D(Y.y25,t,A('2025'),[AU.x,4.6,AU.z-1],1.4,0,sid==='y25');
   pop3D(Y.y75,t,A('2075'),[AR.x+12,5.0,AR.z-9.4],1.2,0,sid==='y75');
   pop3D(Y.usd,t,A('hampir'),[AU.x,4.4,AU.z-1],1.4,0,sid==='usd');
-  pop3D(Y.k5,t,A('k5'),[0,4.6,1],1.0,0,sid==='k5');
+  pop3D(Y.k5,t,A('ka',3),[0,4.6,1],1.0,0,sid==='k5');

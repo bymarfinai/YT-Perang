@@ -114,7 +114,7 @@ Object.assign(Y,{y42:makeYear('1942'),y43:makeYear('MEI 1943'),y44:makeYear('194
 //@@STORY
 MUSIC_MODE='comic';PRESET_B='desert';
 const PROPER=new Set(['amerika','lytle','adams','gedung','putih','jepang','carlsbad','new','mexico','angkatan','laut','proyek','x-ray']);
-const FIX={'laitel':'Lytle','edems':'Adams','karlsbed':'Carlsbad','nyu':'New','meksiko':'Mexico'};
+const FIX={'eks':'X','rei':'Ray','laitel':'Lytle','edems':'Adams','karlsbed':'Carlsbad','nyu':'New','meksiko':'Mexico'};
 const t_hookEnd=A('tahun',1);
 const S=[[0,'h1'],[A('pakai'),'h2'],
   [A('tahun',1),'y42'],[A('seorang'),'dentist'],[A('menulis'),'letter'],[A('gedung'),'gov'],[A('idenya',1),'idea'],[A('bom',1),'strap'],[A('jutaan'),'swarm'],[A('lalu',1),'drop'],
@@ -124,7 +124,7 @@ const S=[[0,'h1'],[A('pakai'),'h2'],
   [A('karena'),'final1'],[A('justru'),'final2'],[END+5,'end']];
 const HOST_SHOTS=['idea','odd','sial','dog','thief','bite','final1','final2'];
 const GLIDE={letter:0.8,burnplan:0.8,odd:0.8,tray:0.8,loose:0.8,hide:0.8,tank:0.8,ignite:0.8,sial:0.8,dog:0.8,bite:0.8,xray:0.8,cancel:0.8,final1:0.8};
-CAP_HIDE.push([A('tahun',1),A('1942',1,true)],[A('mei'),A('1943',1,true)],[A('tahun',2),A('1944',1,true)],[A('disetujui'),A('disetujui',1,true)],[A('proyek',1),A('x-ray',1,true)],[A('efektif'),A('efektif',1,true)],[A('dibatalkan'),A('dibatalkan',1,true)],[A('proyek',2),A('lain',1,true)]);
+CAP_HIDE.push([A('tahun',1),A('1942',1,true)],[A('mei'),A('1943',1,true)],[A('tahun',2),A('1944',1,true)],[A('disetujui'),A('disetujui',1,true)],[A('proyek',1),A('rei',1,true)],[A('efektif'),A('efektif',1,true)],[A('dibatalkan'),A('dibatalkan',1,true)],[A('proyek',2),A('lain',1,true)]);
 const DIPS=[[A('tahun',1),'#ffffff',.22],[A('mei'),'#ffffff',.22],[A('tahun',2),'#000000',.22]];
 const FLASHES=[[A('membakar',2)-.1,.25,.35]];
 const IMPACTS=[[.05,.05],[A('pakai'),.05],[t_hookEnd,.04],[A('disetujui'),.07],[A('lepas'),.05],[A('membakar',2),.08],[A('sendiri',2),.06],[A('sandal'),.06],[A('dibatalkan'),.08],[A('atom'),.05]];
@@ -183,7 +183,7 @@ const SFX_EVENTS=[
   [A('terbakar',1),(S,w)=>S.whoosh(w)],[A('disetujui'),(S,w)=>{S.thud(w,.9);S.clang(w,700,.3)}],[A('gua'),(S,w)=>S.squawk(w)],[A('tidur'),(S,w)=>S.pop(w)],[A('bersusun'),(S,w)=>S.creak(w,.5)],
   [A('1943'),(S,w)=>S.timpani(w)],[A('lepas'),(S,w)=>{S.creak(w-.3,.4);S.squawk(w);S.squawk(w+.2)}],[A('terbang'),(S,w)=>S.whoosh(w)],[A('tangki'),(S,w)=>S.pop(w)],[A('barak'),(S,w)=>S.pop(w)],
   [A('membakar',2)-.1,(S,w)=>{S.thud(w,1);S.timpani(w+.05)}],[A('sialnya'),(S,w)=>S.whoosh(w)],[A('terbakar',2),(S,w)=>{S.thud(w,.8);S.wail(w+.2,1.6,.4)}],[A('bayangkan'),(S,w)=>S.pop(w)],[A('menggigit'),(S,w)=>S.squawk(w)],
-  [A('x-ray'),(S,w)=>S.pop(w)],[A('efektif'),(S,w)=>{S.thud(w,.7);S.beep(w+.1,1500)}],[A('1944'),(S,w)=>S.timpani(w)],[A('dibatalkan'),(S,w)=>{S.thud(w,1);S.clang(w,300,.6)}],[A('atom'),(S,w)=>S.timpani(w)],[A('karena')-.15,(S,w)=>S.whoosh(w)],
+  [A('eks',1),(S,w)=>S.pop(w)],[A('efektif'),(S,w)=>{S.thud(w,.7);S.beep(w+.1,1500)}],[A('1944'),(S,w)=>S.timpani(w)],[A('dibatalkan'),(S,w)=>{S.thud(w,1);S.clang(w,300,.6)}],[A('atom'),(S,w)=>S.timpani(w)],[A('karena')-.15,(S,w)=>S.whoosh(w)],
 ];
 function ambience(t){return{engine:0,strain:0}}
 //@@UPDATE

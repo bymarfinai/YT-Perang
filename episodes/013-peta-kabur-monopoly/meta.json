@@ -2,7 +2,7 @@
   "no": 13,
   "slug": "013-peta-kabur-monopoly",
   "title": "Monopoly: Peta Kabur untuk Tawanan Perang",
-  "status": "built",
+  "status": "ready",
   "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
   "duration": null,
   "sources": [
@@ -18,7 +18,6 @@
     "#monopoly",
     "#shorts"
   ],
-  "vo_pending": true,
   "note": "VO belum ada (kredit ElevenLabs habis). voice.mp3 = placeholder hening, words.json = timing ESTIMASI dari narasi.txt. Saat VO siap: generate tts.txt dengan Tigor, 1 take -> ganti voice.mp3 + words.json (Scribe) -> npm run qa:shots NNN -> status ready.",
   "fix": {
     "monopoli.": "Monopoly.",
@@ -48,5 +47,14 @@
     "dur": 3.8,
     "pin_comment": "Ide penyelundupan paling kreatif dapat pin 📌",
     "title": "Peta Kabur Disembunyikan di Papan Permainan"
+  },
+  "vo": {
+    "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
+    "model": "eleven_v4",
+    "take": "take3.mp3",
+    "cut": [
+      139.56,
+      199.71
+    ]
   }
 }

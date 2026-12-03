@@ -2,7 +2,7 @@
   "no": 4,
   "slug": "004-ghost-tape-no-10",
   "title": "Ghost Tape No. 10: Tentara yang Menyerang Pakai Suara Hantu",
-  "status": "built",
+  "status": "ready",
   "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
   "duration": null,
   "sources": [
@@ -19,8 +19,6 @@
     "#horor",
     "#shorts"
   ],
-  "vo_pending": true,
-  "note": "VO belum ada (kredit ElevenLabs habis). voice.mp3 = placeholder hening, words.json = timing ESTIMASI dari narasi.txt. Saat VO siap: generate tts.txt dengan Tigor, 1 take -> ganti voice.mp3 + words.json (Scribe) -> npm run qa:shots NNN -> status ready.",
   "fix": {
     "goust": "Ghost",
     "teip": "Tape"
@@ -40,5 +38,15 @@
     "dur": 3.8,
     "pin_comment": "Rekaman hantu ini bikin satu batalion kabur. Kamu bakal kabur juga?",
     "title": "Operasi Hantu: Amerika Menakuti Musuh Pakai Kaset"
-  }
+  },
+  "vo": {
+    "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
+    "model": "eleven_v4",
+    "take": "take1.mp3",
+    "cut": [
+      69.869,
+      128.483
+    ]
+  },
+  "credits": []
 }
