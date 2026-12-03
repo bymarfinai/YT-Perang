@@ -1,0 +1,54 @@
+{
+  "no": 17,
+  "slug": "017-sr71-blackbird",
+  "title": "SR-71 Blackbird: Pesawat yang Sengaja Bocor",
+  "status": "uji-gaya",
+  "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
+  "duration": null,
+  "sources": [
+    "https://en.wikipedia.org/wiki/Lockheed_SR-71_Blackbird",
+    "https://migflug.com/afterburner/sr-71-blackbird-titanium-fuel-leak-design-jp-7/",
+    "https://nationalsecurityjournal.org/?p=43107"
+  ],
+  "caption": "Bocor di darat, rapat di Mach 3. Disengaja. #OpaJenderal",
+  "hashtags": [
+    "#alutsista",
+    "#sr71",
+    "#blackbird",
+    "#pesawattempur",
+    "#shorts"
+  ],
+  "vo_pending": true,
+  "note": "VO belum ada (kredit ElevenLabs habis). voice.mp3 = placeholder hening, words.json = timing ESTIMASI dari narasi.txt. Saat VO siap: generate tts.txt dengan Tigor, 1 take -> ganti voice.mp3 + words.json (Scribe) -> npm run qa:shots NNN -> status ready.",
+  "fix": {
+    "lokhid": "Lockheed",
+    "blekberd.": "Blackbird.",
+    "je": "JP-7"
+  },
+  "proper": [
+    "lockheed",
+    "sr-71",
+    "blackbird",
+    "jp-7"
+  ],
+  "engage": {
+    "badge": "OPA JENDERAL · #017",
+    "question": "Lebih keren mana: CEPAT kayak SR-71 atau TAK TERLIHAT kayak F-117?",
+    "cta": "💬 pilih CEPAT / SILUMAN",
+    "dur": 3.8,
+    "pin_comment": "Tim ngebut atau tim siluman? Debat di sini 👇",
+    "title": "Pesawat yang Sengaja Dibuat Bocor"
+  },
+  "style": {
+    "mode": "sz",
+    "wm": "© OPA JENDERAL",
+    "cta": {
+      "a": "KOMEN",
+      "kw": "OPA",
+      "sub": "Tim CEPAT atau tim SILUMAN? Opa balas satu-satu",
+      "dur": 2.6
+    },
+    "bloom": 0.55,
+    "bloomThr": 0.95
+  }
+}
