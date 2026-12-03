@@ -1,6 +1,7 @@
 // 013 — MI9's escape maps hidden in board games sent to POW camps.
 //@@SET
-ENVOPT={indoor:[[-80,0,8],[80,0,8],[80,40,13],[-80,40,13]],particles:'leaves',birds:5,wind:1};
+CINE={light:{sun:1.5,hemi:.55,fill:.85,el:[10,24],exp:1.1},bloom:{amt:.4,th:1},grade:{split:.5,warm:.45,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.4,cool:.35},flash:'#ffe2b0',noHookFlash:true};
+ENVOPT={indoor:[[-80,0,8],[80,0,8],[80,40,13],[-80,40,13]],particles:'leaves',birds:5,wind:1,clouds:false};
 TOWN.forEach(o=>o.visible=false);
 // ---- POW camp (origin): fence line, huts, towers ----
 {makeGround({kind:'meadow',amp:1.2,hill:16,pads:[[0,-8,38],[-80,0,10],[80,0,10],[80,40,14],[-80,40,14]],tufts:1700,rocks:60,seed:13});
@@ -73,7 +74,23 @@ const freeCard=cardMesh(440,620,1.9,(g,s)=>{g.beginPath();g.roundRect(14,14,412,
   g.font='900 52px Poppins, Arial';g.textAlign='center';g.fillStyle='#1b1519';g.fillText('BEBAS',220,140);g.font='900 34px Poppins, Arial';g.fillText('DARI PENJARA',220,190);
   g.save();g.translate(220,380);g.fillStyle='#8a8f96';for(let i=0;i<5;i++){g.fillRect(-90+i*42,-110,14,200)}g.strokeRect(-100,-120,200,220);g.fillStyle='#fbf4e4';g.beginPath();g.arc(130,-10,34,0,7);g.fill();g.stroke();g.fillStyle='#1b1519';g.beginPath();g.arc(122,-16,5,0,7);g.arc(140,-16,5,0,7);g.fill();g.beginPath();g.arc(131,0,12,.2,Math.PI-.2);g.stroke();g.restore();
   g.font='800 26px Poppins, Arial';g.fillStyle='#c0262c';g.fillText('(sungguhan)',220,560)});freeCard.visible=false;scene.add(freeCard);redraw(freeCard,{});
-Object.assign(Y,{ww:makeYear('1939–1945'),mi9:makeYear('MI9'),wd:makeYear('WADDINGTONS')});
+makeMist([{c:V(0,0,-140),r:[260,50],n:22,s:[40,80],y:[1,8],op:.28},{c:V(0,0,-60),r:[380,300],n:20,s:[60,120],y:[70,110],op:.38,drift:3}],{seed:13});
+const sm3=c=>new THREE.MeshStandardMaterial({color:c,roughness:.6});
+// ---- crate stand next to Opa: the paper map (rustles, tears, drowns), the birthday cake (with a key inside), the card ----
+const CS=new THREE.Group();CS.position.set(3.65,0,7.7);CS.rotation.y=-.35;scene.add(CS);CS.visible=false;
+{const w=new THREE.MeshStandardMaterial({map:rep(TX.wood,1,1),color:'#8a6a44',roughness:.85});CS.add(mesh(new THREE.BoxGeometry(.7,.6,.55).translate(0,.3,0),w));CS.add(mesh(new THREE.BoxGeometry(.6,.6,.5).translate(.02,.9,0),w));CS.add(mesh(new THREE.BoxGeometry(.5,.3,.42).translate(-.02,1.35,0),w))}
+const mapTex=(()=>{const c=document.createElement('canvas');c.width=320;c.height=240;const g=c.getContext('2d');g.fillStyle='#efe3c8';g.fillRect(0,0,320,240);g.strokeStyle='#5a8a6a';g.lineWidth=4;g.beginPath();g.moveTo(20,200);g.bezierCurveTo(90,120,160,190,300,60);g.stroke();g.strokeStyle='#3a6aa0';g.lineWidth=3;g.beginPath();g.moveTo(40,30);g.quadraticCurveTo(140,110,280,200);g.stroke();
+ g.strokeStyle='#c0262c';g.setLineDash([8,6]);g.lineWidth=3;g.beginPath();g.moveTo(60,190);g.lineTo(150,120);g.lineTo(260,80);g.stroke();g.setLineDash([]);g.strokeStyle='rgba(0,0,0,.15)';[107,213].forEach(x=>{g.beginPath();g.moveTo(x,0);g.lineTo(x,240);g.stroke()});g.beginPath();g.moveTo(0,120);g.lineTo(320,120);g.stroke();
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t})();
+const MAPH=[0,1].map(k=>{const g=new THREE.PlaneGeometry(.28,.4,6,6);const uv=g.attributes.uv;for(let i=0;i<uv.count;i++)uv.setX(i,uv.getX(i)*.5+k*.5);const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({map:mapTex,roughness:.9,side:THREE.DoubleSide}));CS.add(m);return m});
+const DRIP=[...Array(14)].map(()=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.018,8,6),new THREE.MeshBasicMaterial({color:'#7cc4ff',transparent:true,opacity:.8,depthWrite:false}));m.layers.set(L_FX);CS.add(m);m.visible=false;return m});
+const CAKE=new THREE.Group();{const a=.85;const body=mesh(new THREE.CylinderGeometry(.2,.2,.16,32,1,false,a,Math.PI*2-a).translate(0,.08,0),sm3('#f4e6d8'));CAKE.add(body);CAKE.add(mesh(new THREE.CylinderGeometry(.205,.205,.04,32,1,false,a,Math.PI*2-a).translate(0,.17,0),sm3('#e86a8a')));
+ const wd=new THREE.Group();wd.name='wedge';wd.add(mesh(new THREE.CylinderGeometry(.2,.2,.16,12,1,false,0,a).translate(0,.08,0),sm3('#f4e6d8')));wd.add(mesh(new THREE.CylinderGeometry(.205,.205,.04,12,1,false,0,a).translate(0,.17,0),sm3('#e86a8a')));CAKE.add(wd);
+ for(let i=0;i<5;i++){const an=a+.5+i*1.0;const c=mesh(new THREE.CylinderGeometry(.008,.008,.07,6).translate(Math.sin(an)*.12,.225,Math.cos(an)*.12),sm3(['#5a9ad1','#f2c94c','#7ad17a'][i%3]));CAKE.add(c);const fl=mesh(new THREE.SphereGeometry(.012,8,6).translate(Math.sin(an)*.12,.27,Math.cos(an)*.12),new THREE.MeshBasicMaterial({color:'#ffd060',toneMapped:false}),false,false);fl.layers.set(L_FX);CAKE.add(fl)}
+ const key=new THREE.Group();key.name='key';const gm=new THREE.MeshStandardMaterial({color:'#e8b840',metalness:.7,roughness:.25});key.add(mesh(new THREE.TorusGeometry(.03,.009,8,16),gm));key.add(mesh(new THREE.BoxGeometry(.11,.014,.01).translate(.08,0,0),gm));key.add(mesh(new THREE.BoxGeometry(.01,.03,.01).translate(.12,-.015,0),gm));key.position.set(Math.sin(a/2)*.09,.08,Math.cos(a/2)*.09);key.rotation.y=a/2-Math.PI/2;CAKE.add(key)}
+CAKE.position.set(0,1.5,0);CS.add(CAKE);
+const fcard=new THREE.Mesh(new THREE.PlaneGeometry(.22,.31),freeCard.material);fcard.position.set(0,1.67,-.05);fcard.rotation.x=-.25;CS.add(fcard);
+Object.assign(Y,{kre:makeYear('KRESEK!'),srek:makeYear('SREK!'),bsh:makeYear('HANCUR...'),amal:makeYear('LEMBAGA AMAL'),pals:makeYear('(PALSU)'),aman:makeYear('PALANG MERAH: AMAN'),kunci:makeYear('KUNCI SEREP!'),ww:makeYear('1939–1945'),mi9:makeYear('MI9'),wd:makeYear('WADDINGTONS')});
 //@@STORY
 MUSIC_MODE='march';PRESET_B='golden';
 const PROPER=new Set(['inggris','monopoly','perang','dunia','kedua','sekutu','jerman','mi9','waddingtons','palang','merah']);
@@ -86,7 +103,8 @@ const S=[[0,'h1'],[A('di',1),'h2'],
 const HOST_SHOTS=['noisy','tear','wet','marker','sial','cake','key','final1','card','final2'];
 const GLIDE={mi9:0.8,tear:0.8,wet:0.8,inside:0.8,saw:0.8,money:0.8,key:0.8,card:0.8};
 CAP_HIDE.push([A('mi9'),A('mi9',1,true)],[A('waddingtons'),A('waddingtons',1,true)],[A('lembaga'),A('palsu',1,true)],[A('kartu'),A('penjara',1,true)]);
-const DIPS=[[A('perang',1),'#ffffff',.22],[A('maka'),'#ffffff',.2]];
+const DIPS=[[A('perang',1),'#0b0d14',.22],[A('maka'),'#0b0d14',.2]];
+const IRIS=[[A('bayangkan'),.5],[A('karena'),.5]];
 const FLASHES=[];
 const IMPACTS=[[.05,.04],[A('di',1),.05],[t_hookEnd,.04],[A('mi9'),.05],[A('robek'),.06],[A('sutra',1),.04],[A('khusus'),.05],[A('palsu'),.05],[A('bebas',1),.05],[A('kabur',3),.06],[A('serep'),.06],[A('sungguhan'),.06]];
 const BP=V(HU.x,.94,HU.z); // board centre on the hut table
@@ -94,6 +112,7 @@ function rig(t){
   const s=shotAt(t),lt=t-s.t0,p=seg(t,s.t0,s.t1),sp=smoother(p);
   let r={fov:40,roll:0,dof:0,focus:null,preset:1,pb:'golden',creep:.0022,pos:V(0,0,0),look:V(0,0,0)};
   const O=(o,a,b,l)=>{r.pos=P3([o.x+a[0],a[1],o.z+a[2]],[o.x+b[0],b[1],o.z+b[2]],sp);r.look=V(o.x+l[0],l[1],o.z+l[2])};const Z=V(0,0,0);
+  const XCAM=()=>{r.pos=P3([3.25,1.8,12.6],[3.22,1.8,12.1],sp);r.look=V(3.1,1.6,8.2);r.fov=44;r.dof=.3;r.focus=V(3.3,1.5,8.2)};
   const HOSTCAM=(card)=>{O(Z,[card?3.9:3.2,1.8,14.4],[card?3.8:3.15,1.8,14.0],[card?3.5:2.85,card?2.2:2.0,8.4]);r.dof=.35;r.focus=V(2.7,1.6,9)};
   board.updateMatrixWorld(true);
   const NEAR=(dx,dy,dz,lx=0,ly=0,lz=0)=>{r.pos=P3([BP.x+dx,BP.y+dy,BP.z+dz],[BP.x+dx*.85,BP.y+dy*.9,BP.z+dz*.85],sp);r.look=V(BP.x+lx,BP.y+ly,BP.z+lz);r.preset=.25;r.pb='night'};
@@ -119,7 +138,7 @@ function rig(t){
     case 'tools': NEAR(.6,.9,1.15,0,.32,0);r.fov=44;break;
     case 'secret': O(PD,[6.4,2.2,5.6],[6.0,2.0,5.0],[4,.6,2]);r.preset=.2;r.fov=42;break;
     case 'final2': O(Z,[3.3,1.85,12.2],[3.25,1.85,12.0],[2.95,1.95,9.0]);r.fov=36;r.creep=.004;break;
-    default: HOSTCAM(['noisy','tear','wet','cake','key','card'].includes(s.id));
+    default: if(['noisy','tear','wet','cake','key','card'].includes(s.id))XCAM();else HOSTCAM(false);
   }
   r.fov*=Math.max(.72,1-r.creep*lt*FPS);
   return {...r,shot:s};
@@ -131,6 +150,7 @@ const SFX_EVENTS=[
   [A('waddingtons'),(S,w)=>S.timpani(w)],[A('khusus'),(S,w)=>S.pop(w)],[A('tersembunyi'),(S,w)=>S.creak(w,.5)],[A('kompas'),(S,w)=>S.click(w)],[A('gergaji'),(S,w)=>S.scrape(w,.3)],[A('asli'),(S,w)=>S.pop(w)],
   [A('palsu'),(S,w)=>{S.thud(w,.7);S.clang(w,700,.3)}],[A('aman'),(S,w)=>S.beep(w,1400)],[A('titik'),(S,w)=>S.pop(w)],[A('bermain'),(S,w)=>{S.pop(w);S.pop(w+.3)}],[A('sialnya'),(S,w)=>S.whoosh(w)],
   [A('peralatan'),(S,w)=>{S.clang(w,900,.2);S.clang(w+.15,1100,.2);S.clang(w+.3,700,.2)}],[A('bayangkan'),(S,w)=>S.pop(w)],[A('kunci'),(S,w)=>S.clang(w,1400,.3)],[A('dijaga'),(S,w)=>S.creak(w,.6)],[A('karena')-.15,(S,w)=>S.whoosh(w)],[A('kartu'),(S,w)=>S.pop(w)],
+  /*explainer-sfx*/...[[A('berisik'),(S,w)=>S.paper(w,.6)],[A('robek'),(S,w)=>{S.paper(w,.3);S.scrape(w,.25)}],[A('basah'),(S,w)=>S.splash(w,.4)],[A('lembaga'),(S,w)=>S.stamp(w+.2,.7)],[A('aman'),(S,w)=>S.pop(w)],[A('bayangkan')+.1,(S,w)=>S.pop(w,.6)],[A('isinya'),(S,w)=>{S.scrape(w,.3);S.clang(w+.35,1400,.3)}],[A('kartu'),(S,w)=>S.paper(w,.4)]].filter(e=>e[0]>.3),
 ];
 /* ambience beds per location (camera position → set) */
 function ambBeds(t){let p;try{p=rig(t).pos}catch(e){return {wind:.3,birds:.25}}if(!p)return {wind:.3,birds:.25};if(p.y>40)return {wind:.5};const R=[[HU,8,{room:.35,wind:.2}],[OF,8,{room:.35,typing:.3}],[PW,13,{wind:.4,crowd:.15}],[PD,13,{room:.3}]];for(const [c,r,b] of R){const dx=p.x-c.x,dz=p.z-c.z;if(dx*dx+dz*dz<r*r)return b}return {wind:.3,birds:.25}}
@@ -165,11 +185,16 @@ function ambience0(t){return{engine:0,strain:0}}
   // cards
   const show=(card,on,pos,t0,base=1,st)=>{card.visible=on;if(!on)return;card.position.copy(pos);billboardY(card);popCard(card,t,t0,base);if(st)redraw(card,st)};
   const HC=V(3.7,1.9,7.4);
-  if(['noisy','tear','wet'].includes(sid))show(paperCard,true,HC,A('masalahnya'),.8,{st:sid});else paperCard.visible=false;
-  show(amalCard,sid==='charity',V(PD.x,1.3,PD.z+.7),shS.t0+.2,.42,{k:+clamp((t-A('palsu'))/.25).toFixed(2)});
-  show(okCard,sid==='safe',V(PD.x+.6,1.5,PD.z+.4),A('aman')-.1,.5);
-  if(['cake','key'].includes(sid))show(cakeCard,true,HC,A('bayangkan'),.8,{st:sid});else cakeCard.visible=false;
-  show(freeCard,sid==='card',HC,A('kartu'),.8);
+  paperCard.visible=false;
+  {const mp=['noisy','tear','wet'].includes(sid),ck=['cake','key'].includes(sid),cd=sid==='card';CS.visible=mp||ck||cd;if(CS.visible){CS.scale.setScalar(Math.max(.01,backOut(clamp((t-(mp?A('masalahnya'):ck?A('bayangkan'):A('kartu')))/.3))));
+     MAPH.forEach((m,k)=>{m.visible=mp;if(!mp)return;const tr=sid==='wet'?1:smoother(seg(t,A('robek')-.05,A('robek')+.35))*(sid==='tear'?1:0);const sh=sid==='noisy'?Math.sin(t*40)*.04*clamp((t-A('berisik')+.2)/.2):0;
+       const wt=sid==='wet'?smoother(seg(t,A('basah'),A('basah')+1.2)):0;m.position.set((k?.14:-.14)+(k?1:-1)*tr*.08,1.72-wt*.12,0);m.rotation.set(-.3+wt*.9+sh,0,(k?1:-1)*tr*.25+sh);m.material.color.setRGB(1-wt*.45,1-wt*.35,1-wt*.15)});
+     DRIP.forEach((d,i)=>{d.visible=sid==='wet';if(d.visible){const ph=(t*1.3+i/DRIP.length)%1;d.position.set(Math.sin(i*2.3)*.25,2.2-ph*.8,Math.cos(i*1.7)*.1)}});
+     CAKE.visible=ck;if(ck){const wk=sid==='key'?smoother(seg(t,A('isinya')-.1,A('isinya')+.4)):0;const wd=CAKE.getObjectByName('wedge');wd.position.set(Math.sin(.42)*wk*.22,0,Math.cos(.42)*wk*.22);const ky=CAKE.getObjectByName('key');ky.visible=sid==='key';ky.position.y=.08+wk*.12;ky.rotation.x=wk*.6}
+     fcard.visible=cd}
+   pop3D(Y.kre,t,A('berisik'),CS.localToWorld(V(0,2.12,0)).toArray(),.12,-.35,sid==='noisy');pop3D(Y.srek,t,A('robek'),CS.localToWorld(V(0,2.12,0)).toArray(),.12,-.35,sid==='tear');pop3D(Y.bsh,t,A('basah')+.3,CS.localToWorld(V(0,2.12,0)).toArray(),.12,-.35,sid==='wet');pop3D(Y.kunci,t,A('kunci'),CS.localToWorld(V(0,2.0,0)).toArray(),.12,-.35,sid==='key')}
+  amalCard.visible=okCard.visible=false;pop3D(Y.amal,t,shS.t0+.2,[PD.x-.4,1.6,PD.z+.1],.16,0,sid==='charity');pop3D(Y.pals,t,A('palsu'),[PD.x-.4,1.35,PD.z+.1],.14,0,sid==='charity');pop3D(Y.aman,t,A('aman')-.1,[PD.x+.6,1.65,PD.z+.3],.15,0,sid==='safe');
+  cakeCard.visible=freeCard.visible=false;
   // Opa
   const showH=HOST_SHOTS.includes(sid);host.visible=showH;hostShadow.visible=showH;
   if(showH){let hp=[2.7,9.0],st={expr:'smirk'};
