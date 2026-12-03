@@ -110,6 +110,23 @@ const clkHand=mesh(new THREE.BoxGeometry(.018,.24,.01).translate(0,.11,.045),new
 clk.position.set(.95,TOP+.4,.35);clk.rotation.y=.62;dioC.add(clk);
 const cKuli=twins(kuliSrc,10);cKuli.forEach(m=>m.scale.setScalar(.1));
 const ON={game1:'T',game2:'T',prob:'F',clock:'C'};
+// ---- "Opa di dalam laras" (kaliber 80 cm): the bore mesh is solid, so the muzzle gets a painted porthole — dark rifled bore, Opa peeking out at true scale ----
+const bustC=document.createElement('canvas');bustC.width=bustC.height=512;const bustG=bustC.getContext('2d'),chC=document.createElement('canvas');chC.width=YTChars.W;chC.height=YTChars.H;const chG=chC.getContext('2d');
+const bustT=new THREE.CanvasTexture(bustC);bustT.colorSpace=THREE.SRGBColorSpace;
+const boreD=new THREE.Mesh(new THREE.CircleGeometry(.4,48),new THREE.MeshBasicMaterial({map:bustT,toneMapped:false,fog:false}));boreD.layers.set(L_FX);boreD.visible=false;scene.add(boreD);
+const dimBar=new THREE.Group();{const ym=new THREE.MeshBasicMaterial({color:'#ffd21f',toneMapped:false}),km=new THREE.MeshBasicMaterial({color:'#0b0b0b',toneMapped:false});
+ dimBar.add(mesh(new THREE.BoxGeometry(.84,.05,.01).translate(0,0,.012),km));dimBar.add(mesh(new THREE.BoxGeometry(.8,.026,.01).translate(0,0,.02),ym));[-.4,.4].forEach(x=>{dimBar.add(mesh(new THREE.BoxGeometry(.05,.16,.01).translate(x,0,.012),km));dimBar.add(mesh(new THREE.BoxGeometry(.026,.13,.01).translate(x,0,.02),ym))})}
+dimBar.position.set(0,-.18,0);boreD.add(dimBar);dimBar.traverse(o=>o.layers.set(L_FX));
+let bustKey='';function drawBust(st){const k=JSON.stringify(st);if(k===bustKey)return;bustKey=k;const g=bustG;
+  const rg=g.createRadialGradient(256,256,30,256,256,256);rg.addColorStop(0,'#030303');rg.addColorStop(.72,'#17130f');rg.addColorStop(1,'#4a4238');g.fillStyle=rg;g.fillRect(0,0,512,512);
+  g.strokeStyle='rgba(140,122,100,.32)';g.lineWidth=4;for(let i=0;i<18;i++){const a=i/18*Math.PI*2;g.beginPath();g.moveTo(256+Math.cos(a)*110,256+Math.sin(a)*110);g.lineTo(256+Math.cos(a+.3)*256,256+Math.sin(a+.3)*256);g.stroke()}   /* rifling grooves */
+  chG.clearRect(0,0,chC.width,chC.height);YTChars.drawChar(chG,'host',st);
+  g.save();g.beginPath();g.arc(256,256,248,0,7);g.clip();g.drawImage(chC,40,0,480,460,-20,70,552,529);g.restore();
+  const vg=g.createRadialGradient(256,256,170,256,256,256);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.75)');g.fillStyle=vg;g.fillRect(0,0,512,512);bustT.needsUpdate=true}
+// ---- "47 tembakan" montage: rapid firing that speeds up, counter 1→47, sky cycling day↔dusk ----
+const NW=47,wA=()=>A('setelah')+.15,wT=()=>A('aus')-.35-wA(),wFire=i=>wA()+wT()*Math.sqrt(i/NW);
+const cnt=cardMesh(640,360,3.4,(g,s)=>{g.clearRect(0,0,640,360);g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';g.font='900 230px Poppins, Arial Black, sans-serif';g.lineWidth=30;g.strokeStyle='#0b0b0b';g.strokeText(s.n,320,140);g.fillStyle='#ffd21f';g.fillText(s.n,320,140);
+  g.font='900 70px Poppins, Arial Black, sans-serif';g.lineWidth=16;const L=s.aus?'LARAS AUS':'TEMBAKAN';g.strokeText(L,320,305);g.fillStyle=s.aus?'#ff6a55':'#ffffff';g.fillText(L,320,305)});cnt.visible=false;scene.add(cnt);
 // warm work lights for the low golden-hour angles
 const camp1=new THREE.PointLight('#ffcf8a',90,30,1.3);camp1.position.copy(GL(-40,4,16));scene.add(camp1);
 //@@STORY
@@ -166,7 +183,7 @@ function rig(t){
     case 'y30': K([[-.1,[FC.x+12,2.4,FC.z+3],[FC.x-8,3,FC.z-8],50,-2],[1.1,[FC.x+8,2.8,FC.z+2],[FC.x-8,3.4,FC.z-8],46,0]],1);r.pb='golden';break;   // low along the barrel in the hall
     case 'fort': F([[-.1,[.75,.07,.66],[BK.x-1,2.4,BK.z],40,-3,.72],[1.1,[.62,.1,.78],[BK.x-1,2.6,BK.z],40,-1,.8]],SUBJ.fort(),1);r.pb='storm';break;
     case 'name': {const G=GUNPTS('name');const a=CAM.fit(G,GL(0,8,0),LV(.72,.42,.56),46,.72);K([[-.1,[30,2,24],[12,7,0],50,-3],[.45,[44,9,36],[6,8,0],48,-1],[1.15,a.toArray(),GL(0,8,0).toArray(),46,0]].map((k,i)=>i<2?[k[0],GL(...k[1]).toArray(),GL(...k[2]).toArray(),k[3],k[4]]:k),1)}break;   // crane reveal: low front → high 3/4, whole gun
-    case 'cal': K([[-.1,m25.clone().add(LV(7,-2,6)),m25.clone().add(LV(-7,-2.6,0)),42,2],[1.1,m25.clone().add(LV(5,-1.4,4.5)),m25.clone().add(LV(-7,-2.4,0)),40,0]],1);r.focus=m25;r.fstop=2.4;break;
+    case 'cal': {const e=.25,ax=LV(Math.cos(e),Math.sin(e),0).normalize(),sd=LV(0,0,1),m=MUZ(e),d=lerp(4.6,3.1,sp);r.pos=m.clone().addScaledVector(ax,d).addScaledVector(sd,d*.26).add(V(0,-.2,0));r.look=m.clone().add(V(0,.12,0));r.fov=38;r.roll=lerp(3,1,sp);r.focus=m;r.fstop=2.8}break;   /* into the muzzle: Opa peeks out of the 80 cm bore */
     case 'shell': F([[-.1,[-.36,.3,.88],[CMP.x+5.5,1.3,CMP.z],42,2,.74],[1.1,[-.12,.27,.96],[CMP.x+5.5,1.4,CMP.z],40,0,.78]],SUBJ.shell(),1);break;
     case 'weight': F([[-.1,[.86,.3,.42],[-1,7,0],46,0,.72],[.5,[.66,.34,.67],[-1,7,0],46,0,.72],[1.1,[.42,.36,.83],[-1,7,0],46,0,.72]],GUNPTS('weight'));break;   // slow orbit, whole gun
     case 'rails': K([[-.1,[-42,1.0,7],[-12,2.2,0],46,-3],[1.1,[-35,1.2,6.4],[-10,2.4,0],44,-2]]);r.pos.add(CAM.shake(t,.03,1,3));break;
@@ -174,7 +191,7 @@ function rig(t){
     case 'build': K([[-.1,[-40,9,22],[-66,2,0],48,-2],[1.1,[-48,7.5,18],[-70,2,0],48,0]]);break;
     case 'crew': K([[-.1,[-4,11,20],[-18,7.5,0],50,2],[1.1,[-9,9.5,15],[-19,7.6,0],50,0]]);break;
     case 'hit': K([[0,[-38,20,10],[60,6,0],46,0],[.55,[60,24,16],[185,6,0],44,0],[1.1,[150,14,24],[190,6,0],42,0]]);break;   // follow the shell down the axis to the fortress
-    case 'worn': K([[-.1,m42.clone().add(LV(7,-1,8)),m42.clone().add(LV(-7,-2.5,0)),42,0],[1.1,m42.clone().add(LV(3,-.6,6.5)),m42.clone().add(LV(-7,-2.4,0)),40,0]],1);r.focus=m42;r.fstop=2.4;r.pb='dusk';break;
+    case 'worn': K([[-.1,[46,12,40],[8,11,0],46,0],[1.1,[38,10.5,33],[9,11.5,0],44,0]]);r.pb='dusk';r.preset=.55+.45*Math.cos(Math.PI*4*clamp((t-wA())/wT()));break;   /* timelapse: the sky cycles while it fires 47 times */
     case 'bomber': r.pos=P3(GL(12,1.6,16).toArray(),GL(10,1.4,14).toArray(),sp);r.look=BOMB(t).lerp(GL(10,10,0),.35);r.fov=50;r.roll=-2;break;
     case 'prob': {const L=DLV(V(.05,TOP+.4,-.4));r.pos=CAM.iso(L,AZ0+lerp(40,33,sp),lerp(22,18,sp),lerp(4.1,3.7,sp));r.look=L;r.fov=9;r.fstop=1.4;r.focus=DLV(V(0,TOP,0));r.elR=[24,32]}break;   // maquette wide, Opa presenting behind it
     case 'clock': {const k=smoother(seg(t,s.t0+1.1,s.t1+.2)),c=clk.getWorldPosition(V(0,0,0)),L=DLV(V(.05,TOP+.4,-.4)).lerp(c,k);r.pos=CAM.iso(L,AZ0+lerp(36,40,k),lerp(18,12,k),lerp(4.1,1.5,k));r.look=L;r.fov=9;r.fstop=1.4;r.focus=c;r.elR=[24,32]}break;   // push from the whole maquette into the clock
@@ -196,7 +213,7 @@ const SFX_EVENTS=[
   [A('kalibernya'),(S,w)=>S.clang(w,140,.6)],[A('ton',1),(S,w)=>S.thud(w,1)],[A('bobot'),(S,w)=>S.rumble(w,2.4,.9)],[A('rel'),(S,w)=>S.train(w,2,.7)],
   [A('masalahnya'),(S,w)=>S.whoosh(w)],[A('dilewati'),(S,w)=>S.zap(w)],[A('maka'),(S,w)=>{S.timpani(w);S.train(w+.4,2.4,.8);S.steam(w+1.2,.8)}],
   [A('untuk',2),(S,w)=>{S.dig(w,5,.8);for(let i=0;i<5;i++)S.clang(w+.3+i*.5,500,.25)}],[A('ratusan'),(S,w)=>{S.crank(w,10,.7);S.crowd(w,2,.4)}],[A('satu',2),(S,w)=>S.tick(w,6,.8)],
-  [A('untungnya'),(S,w)=>S.bigGun(w+.1,.8)],[A('menghantam'),(S,w)=>{S.whistle(w-1.2,1.2,.6);S.boom(w,1.1,.6)}],[A('sialnya'),(S,w)=>S.whoosh(w)],[A('aus'),(S,w)=>{S.creak(w,1);S.steam(w+.3,1)}],
+  [A('untungnya'),(S,w)=>S.bigGun(w+.1,.8)],[A('menghantam'),(S,w)=>{S.whistle(w-1.2,1.2,.6);S.boom(w,1.1,.6)}],[A('sialnya'),(S,w)=>S.whoosh(w)],[A('aus'),(S,w)=>{S.creak(w,1);S.steam(w+.3,1)}],...[1,2,3,5,8,12,18,26,36,47].map(i=>[wFire(i),(S,w)=>S.bigGun(w,.35+.4*(1-i/47))]),
   [A('pesawat'),(S,w)=>{S.engineProp(w,3,1.1);S.jet(w+.5,2,.4)}],[A('bayangkan'),(S,w)=>S.pop(w)],[A('kardus'),(S,w)=>S.thud(w,.4)],
   [A('menjelang'),(S,w)=>{S.boom(w+.5,1.2,.2);S.crash(w+.9,.8);S.rumble(w+.6,2.4,.8)}],[A('karena')-.15,(S,w)=>S.whoosh(w)],[A('gunanya'),(S,w)=>S.pop(w)],
 ];
@@ -207,7 +224,8 @@ function ambience(t){const s=shotAt(t).id;const field=['h1','h2','name','cal','w
   const ud=gun.userData,inner=ud.inner;
   // elevation + firing recoil
   const elev=ELEV(sid);ud.barrel.rotation.z=elev;
-  const fireAt=sid==='h1'?.15:(sid==='hit'?A('untungnya')+.1:-99);const kf=t-fireAt;ud.recoil.position.x=(kf>0&&kf<1.2)?-Math.sin(Math.min(1,kf/.15)*Math.PI/2)*1.6*(1-kf/1.2):0;
+  const wi=sid==='worn'?Math.min(NW,Math.floor(NW*Math.pow(clamp((t-wA())/wT()),2))):0;
+  const fireAt=sid==='h1'?.15:(sid==='hit'?A('untungnya')+.1:(sid==='worn'&&wi>0?wFire(wi):-99));const kf=t-fireAt;ud.recoil.position.x=(kf>0&&kf<1.2)?-Math.sin(Math.min(1,kf/.15)*Math.PI/2)*1.6*(1-kf/1.2):0;
   if(kf>0&&kf<6){const mz=ud.recoil.localToWorld(V(ud.muzzleX,0,0));for(let j=0;j<20;j++){const q=clamp(kf/5+j*.012);FX.puff(mz.clone().add(V(Math.cos(j)*q*18,q*10+Math.sin(j*2)*q*5,Math.sin(j)*q*14)),2+q*10,(1-q)*.8,kf<.3&&j<6?'#ffd27a':'#d8d2c8',kf<.3&&j<6?'#ff8a2a':null)}}
   gunL.intensity=(kf>0&&kf<.3)?400:0;
   // hit on the fortress
@@ -224,11 +242,13 @@ function ambience(t){const s=shotAt(t).id;const field=['h1','h2','name','cal','w
   WK.forEach(c=>c.visible=false);off.visible=false;
   if(sid==='h2'){WK.forEach((c,i)=>putC(c,GN.x-16+(i%7)*4.6,GN.z+15+Math.floor(i/7)*4,{expr:'focus',armR:[2.6,1.3+Math.sin(t*4+i)*.3],handR:'fist',look:i%2?1:-1},t))}
   if(sid==='y30'){WK.slice(0,5).forEach((c,i)=>putC(c,FC.x-12+i*6,FC.z-5,{expr:i===2?'proud':'focus',armR:[1.8,.6],handR:'point',look:i%2?1:-1},t))}
-  if(sid==='cal'){putC(off,GN.x+35,GN.z+8.6,{expr:'shock',armL:[2.4,.4],handL:'open',look:1},t)}
+  boreD.visible=sid==='cal';if(boreD.visible){const e=.25,ax=LV(Math.cos(e),Math.sin(e),0).normalize();boreD.position.copy(MUZ(e)).addScaledVector(ax,.04);boreD.lookAt(boreD.position.clone().add(ax));
+    drawBust({expr:t<A('delapan')+.4?'shock':'grin',armR:[2.6,1.7],handR:'open',armL:[2.2,1.2],handL:'point',talk:speaking(t)?+(.25+.75*Math.abs(Math.sin(t*15.7))).toFixed(1):0,blink:blinkAt(t+1.7),look:-1});
+    dimBar.scale.x=Math.max(.001,smoother(seg(t,A('delapan'),A('delapan')+.6)))}
   if(sid==='shell'){putC(WK[0],CMP.x-2.6,CMP.z+1,{expr:'shock',armL:[2.4,.4],handL:'open',look:1},t)}
   if(sid==='build'){WK.forEach((c,i)=>{const q=GL(-56-(i%7)*4.2,0,(Math.floor(i/7)?3.4:-3.4)+Math.sin(i)*.6);putC(c,q.x,q.z,{expr:'deadpan',armR:[2.8,1.2+Math.sin(t*6+i)*.4],handR:'fist',look:i%2?1:-1},t)})}
   if(sid==='crew'){WK.slice(0,6).forEach((c,i)=>{const q=GL(-21.8+i*1.2,0,i%2?1.1:-1.1);putC(c,q.x,q.z,{expr:'focus',armR:[2.6,1.5],handR:'fist',look:1},t,gun.userData.deckY)})}
-  if(sid==='worn'){putC(off,GN.x+33,GN.z+8.2,{expr:'sad',armR:[1.6,.4],handR:'point',look:1},t)}
+  cnt.visible=sid==='worn'&&wi>0;if(cnt.visible){camera.updateMatrixWorld();cnt.position.copy(camera.position).addScaledVector(V(-.05,.5,.5).unproject(camera).sub(camera.position).normalize(),30);billboardY(cnt);redraw(cnt,{n:String(wi),aus:t>A('aus')-.1?1:0});const pk=clamp((t-wFire(wi))/.12),pa=t>A('aus')-.1?backOut(clamp((t-A('aus')+.1)/.3)):1;cnt.scale.setScalar(1.55*(1+.18*(1-pk))*(t>A('aus')-.1?(.85+.15*pa):1))}
   // cards: beside Opa in screen space (right of him, a bit toward the camera)
   const cardAt=id=>{const hp=hostAt(id,t,shS);if(!hp)return HC;camera.updateMatrixWorld();const d=camera.position.distanceTo(hp)*.72,dir=V(-.24,.3,.5).unproject(camera).sub(camera.position).normalize();return camera.position.clone().add(dir.multiplyScalar(d))};
   bypassCard.visible=clockCard.visible=false;
@@ -253,8 +273,8 @@ function ambience(t){const s=shotAt(t).id;const field=['h1','h2','name','cal','w
   // 3D text
   pop3D(Y.y30,t,A('30-an'),[FC.x,11,FC.z-10],3,0,sid==='y30');
   pop3D(Y.nm,t,A('gustav'),[GN.x+4,22,GN.z],8,0,sid==='name');
-  {const m=MUZ(.25).add(LV(-1.5,3.3,3));pop3D(Y.cm,t,A('delapan'),[m.x,m.y,m.z],2,0,sid==='cal')}
+  {const e=.25,ax=LV(Math.cos(e),Math.sin(e),0).normalize(),m=MUZ(e).addScaledVector(ax,.7).add(V(0,.72,0));pop3D(Y.cm,t,A('delapan'),[m.x,m.y,m.z],.34,0,sid==='cal')}
   pop3D(Y.t7,t,A('tujuh'),[CMP.x+5,5,CMP.z],2.6,0,sid==='shell');
   pop3D(Y.t1350,t,A('seribu'),[GN.x,22,GN.z],8,0,sid==='weight');
   pop3D(Y.y42,t,A('1942'),[GN.x,20,GN.z],8,0,sid==='y42');
-  {const m=MUZ(.42).add(LV(-2,2.6,3.2));pop3D(Y.n47,t,A('empat'),[m.x,m.y,m.z],1.6,0,sid==='worn')}
+  Y.n47.visible=false;

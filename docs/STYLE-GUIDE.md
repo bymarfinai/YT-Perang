@@ -308,3 +308,18 @@ Kartu kertas penjelas (bentuk dasar, statis, teks kecil) dinilai jelek. Analogi 
 - **Opa presenter** berdiri di belakang meja (y 0, z meja −1,75). Hitung posisi layar kasar `x·cos(az) − z·sin(az)` supaya Opa tidak tertutup benda tinggi di maket (jam).
 - **Meja maket wajib di lokasi cerita**, bukan di padang kosong (koreksi user 3 Des 2026: "tempat explainer hijau semua"). Di 027 meja berdiri di samping jalur rel amunisi (`DZ=GL(-34,0,31.5)`, diputar sama dengan meriam). Dengan kamera iso elevasi 18–30°, yang kelihatan di belakang meja adalah tanah 2–10 m di belakangnya, jadi taruh properti set di situ (rel, gerbong, peti, jaring kamuflase) supaya latar yang di-blur terbaca sebagai tempatnya. Permukaan maket ikut tanah episode (027: stepa khaki `TX.sand` `#a3987a`), cahaya ikut preset dunia (`r.elR=[24,32]`, bukan `day`). Hiasan di sekitar meja: peti, peluru di dudukan, lentera.
 - Posisi benda di maket yang dibaca kamera harus fungsi murni dari `t` (mis. `truckX(t)`), karena `rig()` jalan sebelum UPDATE.
+
+## 18. Teknik explainer selain maket (contoh di 027, 3 Des 2026)
+Satu episode memakai **maksimal 3 jenis** explainer, dan jenis yang sama tidak boleh dua kali berturut-turut. Pilih sesuai jenis informasinya:
+
+| Informasi | Teknik |
+|---|---|
+| Ukuran/berat | skala dunia nyata (benda pembanding + crane mundur), Opa sebagai patokan skala, tumpukan benda |
+| Cara kerja | sinar-X/potongan objek asli |
+| Strategi/rute | meja peta taktik |
+| Nama bagian | waktu dibekukan + label titik-garis |
+| Hitungan/waktu | montase berulang (timelapse) |
+| Analogi sehari-hari | maket isometrik (§17) |
+
+- **Opa sebagai patokan skala** (027 "kaliber 80 cm"): mesh laras padat, jadi mulut laras diberi piringan bergambar `CircleGeometry(r_bore)`, di-`lookAt` sepanjang sumbu laras. Isinya laras gelap dengan alur ulir + Opa dari `YTChars.drawChar` (kanvas offscreen, crop kepala-bahu, skala asli), dengan ekspresi dan mulut bicara diperbarui per frame. Garis ukur kuning bertepi hitam melintang di lubang dan tumbuh di kata angkanya. Kamera di dekat sumbu laras, sedikit serong.
+- **Montase berulang** (027 "47 tembakan, larasnya aus"): waktu tembakan ke-i = `a + T·√(i/N)` (awalnya jarang lalu makin rapat), dan jumlah tembakan sampai saat t = `⌊N·((t−a)/T)²⌋`. Recoil, kilat, asap, dan SFX mengikuti tembakan terakhir. Langit berputar siang↔senja (`r.preset = .55+.45·cos(4π·p)`). Angka penghitung = `cardMesh` yang di-redraw per angka, dikunci di tengah atas layar (`unproject`), berdenyut tiap tembakan, dan labelnya berganti ("LARAS AUS") di kata kuncinya.
