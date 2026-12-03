@@ -1,6 +1,7 @@
 // 010 — Bat Bomb: incendiary bats that set their own test base on fire (Carlsbad, 1943).
 //@@SET
-ENVOPT={indoor:[[-80,0,9]],particles:'dust',birds:3,wind:1.1};
+CINE={light:{sun:1.6,hemi:.5,fill:.85,el:[10,24],exp:1.1},bloom:{amt:.45,th:1},grade:{split:.5,warm:.5,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.4,cool:.3},flash:'#ffe2b0',noHookFlash:true};
+ENVOPT={indoor:[[-80,0,9]],particles:'dust',birds:3,wind:1.1,clouds:false};
 TOWN.forEach(o=>o.visible=false);
 // ---- Carlsbad test base (origin): desert, fuel tank, barracks, trucks, far mesas ----
 {makeGround({kind:'desert',size:480,amp:1.4,hill:22,pads:[[0,2,28],[-80,0,12],[80,-20,42],[0,90,20],[-60,-60,18]],flatZ:[[3,4,-30,30]],tufts:900,rocks:120,seed:10});
@@ -110,7 +111,41 @@ const atomCard=cardMesh(620,520,2.0,(g,s)=>{g.lineWidth=9;g.strokeStyle='#1b1519
   g.save();g.translate(310,345);g.strokeStyle='#1b1519';g.lineWidth=8;[0,1,2].forEach(i=>{g.save();g.rotate(i*Math.PI/3+(s.a||0));g.beginPath();g.ellipse(0,0,110,38,0,0,7);g.stroke();g.restore()});g.fillStyle='#d23a2a';g.beginPath();g.arc(0,0,20,0,7);g.fill();g.stroke();g.restore();
   g.save();g.translate(470,110);g.rotate(.2);g.fillStyle='#c0262c';g.font='900 34px Poppins, Arial';g.fillText('PRIORITAS',0,0);g.restore()});
 atomCard.visible=false;scene.add(atomCard);
-Object.assign(Y,{y42:makeYear('1942'),y43:makeYear('MEI 1943'),y44:makeYear('1944')});
+makeMist([{c:V(0,0,-160),r:[260,50],n:22,s:[40,80],y:[1,8],op:.26},{c:V(0,0,-60),r:[380,300],n:20,s:[60,120],y:[70,110],op:.38,drift:3}],{seed:10});
+const bmat=c=>new THREE.MeshStandardMaterial({color:c,roughness:.7});
+// ---- planning table at the base: miniature wooden town → bats on the roofs → roofs on fire; then approval, cooling, the "ice tray" ----
+const MT=new THREE.Group();MT.position.set(3.4,0,7.2);scene.add(MT);MT.visible=false;
+{const w=new THREE.MeshStandardMaterial({map:rep(TX.wood,2,1),color:'#7a5536',roughness:.7});MT.add(mesh(new THREE.BoxGeometry(1.5,.06,.9).translate(0,.87,0),w));[[-.68,-.38],[.68,-.38],[-.68,.38],[.68,.38]].forEach(([x,z])=>MT.add(mesh(new THREE.BoxGeometry(.06,.84,.06).translate(x,.42,z),w)))}
+const TOWNM=new THREE.Group();MT.add(TOWNM);const ROOFS=[];
+{TOWNM.add(mesh(new THREE.BoxGeometry(1.3,.02,.75).translate(0,.91,0),bmat('#8a9a6a')));const r=rng(1010);for(let i=0;i<14;i++){const x=-.55+(i%5)*.27+(r()-.5)*.05,z=-.25+Math.floor(i/5)*.25;const h=mesh(new THREE.BoxGeometry(.13,.07,.1).translate(0,.955,0),bmat('#c9a46a'));h.position.set(x,0,z);TOWNM.add(h);
+  const rf=mesh(new THREE.CylinderGeometry(.075,.075,.15,3).rotateZ(Math.PI/2).translate(0,1.02,0),bmat('#4a3a32'));rf.scale.set(1,.55,.8);rf.position.set(x,0,z);TOWNM.add(rf);ROOFS.push(V(x,1.05,z))}}
+const MB=ROOFS.slice(0,8).map(()=>{const b=PK.bat();b.scale.setScalar(.09);MT.add(b);return b});
+const MFIRE=ROOFS.map(p=>{const f=mesh(new THREE.ConeGeometry(.04,.12,8).translate(0,.06,0),new THREE.MeshBasicMaterial({color:'#ffb040',toneMapped:false}),false,false);f.position.copy(p);f.layers.set(L_FX);MT.add(f);return f});
+const mFireL=new THREE.PointLight('#ff8a3a',0,2.5,1.4);mFireL.position.set(0,1.4,0);MT.add(mFireL);
+const doc=mesh(new THREE.PlaneGeometry(.3,.4).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({color:'#f4efe2',roughness:.8}));doc.position.set(0,.905,0);MT.add(doc);
+const stamp=new THREE.Group();{stamp.add(mesh(new THREE.BoxGeometry(.16,.04,.09).translate(0,.02,0),new THREE.MeshStandardMaterial({color:'#2a2a2a'})));stamp.add(mesh(new THREE.CylinderGeometry(.025,.035,.12,10).translate(0,.1,0),bmat('#6a3a20')));stamp.add(mesh(new THREE.SphereGeometry(.045,12,10).translate(0,.19,0),bmat('#6a3a20')))}MT.add(stamp);
+const mInk=mesh(new THREE.PlaneGeometry(.17,.1).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:'#2f8a3a',transparent:true,opacity:.85}));mInk.position.set(.02,.907,.08);mInk.rotation.y=.15;MT.add(mInk);
+const icebox=new THREE.Group();{const wm=new THREE.MeshStandardMaterial({color:'#e8eef2',roughness:.4});icebox.add(mesh(new THREE.BoxGeometry(.5,.04,.34).translate(0,.92,0),wm));[[-.25,0],[.25,0]].forEach(([x])=>icebox.add(mesh(new THREE.BoxGeometry(.03,.3,.34).translate(x,1.05,0),wm)));icebox.add(mesh(new THREE.BoxGeometry(.5,.3,.03).translate(0,1.05,-.17),wm));icebox.add(mesh(new THREE.BoxGeometry(.5,.3,.03).translate(0,1.05,.17),wm));
+ const lid=mesh(new THREE.BoxGeometry(.52,.03,.36).translate(0,0,-.18),wm);lid.position.set(0,1.2,.17);lid.rotation.x=-1.9;icebox.add(lid);icebox.add(mesh(new THREE.BoxGeometry(.44,.25,.28).translate(0,1.05,0),new THREE.MeshBasicMaterial({color:'#bfe6ff',transparent:true,opacity:.35,depthWrite:false})))}
+const IBATS=[-.12,0,.12].map(x=>{const b=PK.bat();b.scale.setScalar(.1);b.position.set(x,1.12,0);b.rotation.z=Math.PI/2;icebox.add(b);return b});MT.add(icebox);
+const tray=new THREE.Group();{const tm=new THREE.MeshStandardMaterial({color:'#dfe6ea',roughness:.35});tray.add(mesh(new THREE.BoxGeometry(.66,.02,.3).translate(0,.91,0),tm));for(let i=0;i<=6;i++)tray.add(mesh(new THREE.BoxGeometry(.012,.05,.3).translate(-.33+i*.11,.94,0),tm));for(let j=0;j<=2;j++)tray.add(mesh(new THREE.BoxGeometry(.66,.05,.012).translate(0,.94,-.15+j*.15),tm));
+ for(let i=0;i<6;i++)for(let j=0;j<2;j++){const b=PK.bat();b.scale.setScalar(.075);b.position.set(-.275+i*.11,.93,-.075+j*.15);b.rotation.y=Math.PI/2;b.name='tb';tray.add(b)}}tray.position.set(-.3,0,0);MT.add(tray);
+const mCan=PK.batCanister();mCan.scale.setScalar(.17);mCan.position.set(.45,.99,0);MT.add(mCan);
+// ---- the dog analogy 1:1 next to Opa: a trained dog, a thief tiptoeing by… and the dog chews the owner's sandal ----
+const DOG=new THREE.Group();{const fur=new THREE.MeshStandardMaterial({color:'#d09a58',roughness:.6,emissive:'#3a2410'}),dk=bmat('#6a4424'),blk=new THREE.MeshStandardMaterial({color:'#141414',roughness:.4});
+ DOG.add(mesh(new THREE.CapsuleGeometry(.15,.38,6,14).rotateZ(Math.PI/2).translate(0,.45,0),fur));const hd=new THREE.Group();hd.position.set(.33,.62,0);DOG.add(hd);hd.name='head';
+ hd.add(mesh(new THREE.SphereGeometry(.13,16,12),fur));hd.add(mesh(new THREE.BoxGeometry(.13,.08,.1).translate(.12,-.03,0),fur));hd.add(mesh(new THREE.SphereGeometry(.025,8,6).translate(.19,-.0,0),blk));
+ [-1,1].forEach(k=>{hd.add(mesh(new THREE.SphereGeometry(.022,8,6).translate(.08,.05,k*.06),blk));const e=mesh(new THREE.ConeGeometry(.05,.12,6).rotateX(Math.PI).translate(-.02,.02,k*.1),dk);e.rotation.x=k*.3;hd.add(e)});
+ [[.2,.08],[.2,-.08],[-.2,.08],[-.2,-.08]].forEach(([x,z])=>DOG.add(mesh(new THREE.CylinderGeometry(.035,.03,.34,8).translate(x,.17,z),fur)));
+ const tl=new THREE.Group();tl.position.set(-.33,.52,0);tl.add(mesh(new THREE.CylinderGeometry(.02,.012,.22,6).translate(0,.11,0).rotateZ(.7),fur));tl.name='tail';DOG.add(tl);
+ const sd=new THREE.Group();sd.add(mesh(new THREE.BoxGeometry(.26,.02,.1),bmat('#2f6fb0')));sd.add(mesh(new THREE.TorusGeometry(.04,.008,6,12,Math.PI).translate(.03,.01,0),bmat('#e8e2d0')));sd.name='sandal';DOG.add(sd)}
+scene.add(DOG);DOG.visible=false;const SANDAL0=V(3.15,.01,9.55);
+// ---- admiral's desk: the X-Ray folder; then the atom ----
+const ADESK=PK.desk();ADESK.position.set(13.15,0,8.0);ADESK.rotation.y=-.2;scene.add(ADESK);ADESK.visible=false;
+{const fd=mesh(new THREE.BoxGeometry(.3,.02,.22),bmat('#d9b26a'));fd.position.set(.15,.81,.05);ADESK.add(fd)}
+const ATOM=new THREE.Group();{ATOM.add(mesh(new THREE.SphereGeometry(.09,16,12),new THREE.MeshBasicMaterial({color:'#ffb040',toneMapped:false})));[0,1.05,2.1].forEach(a=>{const g=new THREE.Group();g.rotation.y=a;const o=mesh(new THREE.TorusGeometry(.3,.008,6,48),new THREE.MeshBasicMaterial({color:'#9fe8ff',toneMapped:false}));o.rotation.x=1.2;g.add(o);ATOM.add(g)})}
+ATOM.position.set(13.15,2.05,8.0);ATOM.traverse(o=>o.layers.set(L_FX));scene.add(ATOM);ATOM.visible=false;
+Object.assign(Y,{ok:makeYear('DISETUJUI'),zz:makeYear('Zzz'),xr:makeYear('PROYEK X-RAY'),eff:makeYear('EFEKTIF'),cx:makeYear('DIBATALKAN'),atm:makeYear('BOM ATOM'),y42:makeYear('1942'),y43:makeYear('MEI 1943'),y44:makeYear('1944')});
 //@@STORY
 MUSIC_MODE='comic';PRESET_B='desert';
 const PROPER=new Set(['amerika','lytle','adams','gedung','putih','jepang','carlsbad','new','mexico','angkatan','laut','proyek','x-ray']);
@@ -125,7 +160,8 @@ const S=[[0,'h1'],[A('pakai'),'h2'],
 const HOST_SHOTS=['idea','odd','sial','dog','thief','bite','final1','final2'];
 const GLIDE={letter:0.8,burnplan:0.8,odd:0.8,tray:0.8,loose:0.8,hide:0.8,tank:0.8,ignite:0.8,sial:0.8,dog:0.8,bite:0.8,xray:0.8,cancel:0.8,final1:0.8};
 CAP_HIDE.push([A('tahun',1),A('1942',1,true)],[A('mei'),A('1943',1,true)],[A('tahun',2),A('1944',1,true)],[A('disetujui'),A('disetujui',1,true)],[A('proyek',1),A('rei',1,true)],[A('efektif'),A('efektif',1,true)],[A('dibatalkan'),A('dibatalkan',1,true)],[A('proyek',2),A('lain',1,true)]);
-const DIPS=[[A('tahun',1),'#ffffff',.22],[A('mei'),'#ffffff',.22],[A('tahun',2),'#000000',.22]];
+const DIPS=[[A('tahun',1),'#0b0d14',.22],[A('mei'),'#0b0d14',.22],[A('tahun',2),'#000000',.22]];
+const IRIS=[[A('bayangkan'),.5],[A('karena'),.5]];
 const FLASHES=[[A('membakar',2)-.1,.25,.35]];
 const IMPACTS=[[.05,.05],[A('pakai'),.05],[t_hookEnd,.04],[A('disetujui'),.07],[A('lepas'),.05],[A('membakar',2),.08],[A('sendiri',2),.06],[A('sandal'),.06],[A('dibatalkan'),.08],[A('atom'),.05]];
 function rig(t){
@@ -144,15 +180,15 @@ function rig(t){
     case 'strap': O(DO,[-1.3,1.55,2.9],[-1.4,1.5,2.6],[-2.5,1.15,.6]);r.preset=0;r.fov=36;r.creep=.005;r.dof=.6;r.focus=V(DO.x-2.5,1.1,.6);break;
     case 'swarm': O(Z,[0,1.5,18],[0,1.6,17],[0,20,-14]);r.pb='dusk';r.fov=56;r.creep=0;break;
     case 'drop': {const b=V(DS.x+(t-s.t0)*9,DS.y,DS.z);const tr=A('lepaskan')-.5,e=Math.max(0,t-tr);const cp=V(DS.x+(tr-s.t0)*9+e*6,DS.y-1.4-e*e*3,DS.z);r.pos=b.clone().add(V(-4,-5,18));r.look=b.clone().lerp(cp,.6);r.pb='dusk';r.fov=50;r.creep=0;break}
-    case 'plan': O(Z,[3.3,1.9,14.2],[3.3,1.9,13.8],[3.3,2.1,8.4]);r.fov=42;break;
-    case 'roof': O(Z,[3.3,1.95,12.8],[3.3,1.95,12.4],[3.3,2.1,8.4]);r.fov=36;r.creep=.003;break;
-    case 'burnplan': O(Z,[3.3,2.0,12.4],[3.3,2.0,12.2],[3.3,2.0,8.4]);r.fov=34;break;
+    case 'plan': O(Z,[3.45,2.3,9.8],[3.4,2.15,9.4],[3.4,.95,7.2]);r.fov=40;break;
+    case 'roof': O(Z,[3.75,1.75,8.75],[3.7,1.7,8.5],[3.4,.98,7.2]);r.fov=40;r.creep=.003;break;
+    case 'burnplan': O(Z,[3.1,1.65,8.6],[3.15,1.6,8.4],[3.4,.98,7.2]);r.fov=38;break;
     case 'odd': HOSTCAM();break;
-    case 'stamp': O(Z,[3.3,1.9,13.6],[3.3,1.9,13.3],[3.3,2.0,8.4]);r.fov=38;break;
+    case 'stamp': O(Z,[3.55,1.75,8.6],[3.5,1.7,8.4],[3.4,.95,7.2]);r.fov=40;break;
     case 'cave': O(CV,[-6,3,24],[-5,3.2,22],[0,4,-2]);r.pb='dusk';r.preset=.6;r.fov=48;break;
-    case 'cool': O(Z,[3.3,1.9,13.6],[3.3,1.9,13.2],[3.3,2.0,8.4]);r.fov=38;break;
+    case 'cool': O(Z,[3.6,1.7,8.6],[3.55,1.66,8.4],[3.4,1.02,7.2]);r.fov=40;break;
     case 'tray': O(V(-13,0,13),[3.2,2.6,3.8],[2.8,2.4,3.4],[0,1.4,0]);r.fov=40;break;
-    case 'ice': O(Z,[3.3,1.9,13.6],[3.3,1.9,13.2],[3.3,2.0,8.4]);r.fov=38;break;
+    case 'ice': O(Z,[3.5,1.8,8.7],[3.45,1.75,8.45],[3.45,.95,7.2]);r.fov=40;break;
     case 'y43': O(Z,[-10,4,26],[-8,4,23],[0,4.6,-4]);r.fov=48;r.creep=0;break;
     case 'test': O(Z,[3.2,1.8,9.4],[2.9,1.8,8.8],[.3,1.3,1.6]);r.fov=42;break;
     case 'loose': O(Z,[2.6,1.3,7.4],[2.3,1.5,6.8],[0,1.9,1]);r.fov=48;r.creep=0;break;
@@ -163,12 +199,12 @@ function rig(t){
     case 'ignite': O(Z,[-1,1.8,9],[-.6,2,8],[-6,2.4,-2.4]);r.pb='dusk';r.preset=lerp(.3,1,sp);r.fov=44;break;
     case 'sial': HOSTCAM();r.pb='dusk';break;
     case 'burn': O(Z,[0,3,20],[-1,3.6,18],[0,3,-3]);r.pb='dusk';r.fov=50;r.creep=0;r.roll=-3;break;
-    case 'dog': case 'thief': case 'bite': HOSTCAM();r.pb='dusk';break;
+    case 'dog': case 'thief': case 'bite': O(Z,[3.5,1.6,14.0],[3.45,1.6,13.6],[3.4,1.2,8.4]);r.pb='dusk';r.fov=40;break;
     case 'navy': O(Z,[14.6,1.7,13.2],[14.4,1.7,12.8],[12.6,1.7,8.6]);r.fov=40;r.preset=.4;break;
-    case 'xray': O(Z,[12.7,1.9,14.2],[12.65,1.9,13.9],[12.6,2.0,8.6]);r.fov=38;r.preset=.4;break;
+    case 'xray': O(Z,[12.9,1.8,13.4],[12.85,1.8,13.0],[12.5,1.55,8.4]);r.fov=40;r.preset=.4;break;
     case 'mock': O(MV,[10,3,18],[8,3.4,16],[2,2,0]);r.fov=46;r.creep=0;break;
     case 'y44': O(Z,[0,3,22],[0,3.4,20],[0,5,-4]);r.preset=.4;r.fov=48;r.creep=0;break;
-    case 'cancel': case 'atom': O(Z,[12.7,1.9,14.2],[12.65,1.9,13.9],[12.6,2.0,8.6]);r.fov=38;r.preset=.4;break;
+    case 'cancel': case 'atom': O(Z,[13.0,1.9,13.8],[12.95,1.9,13.4],[12.7,1.8,8.4]);r.fov=40;r.preset=.4;break;
     case 'final1': HOSTCAM();r.preset=.4;break;
     case 'final2': O(Z,[3.3,1.85,12.2],[3.25,1.85,12.0],[2.95,1.95,9.0]);r.fov=36;r.creep=.004;r.preset=.4;break;
     default: O(Z,[3.6,1.9,14],[8,6,24],[1,2,0]);r.preset=.4;r.fov=46;r.creep=0;
@@ -236,13 +272,19 @@ function ambience(t){return{engine:0,strain:0}}
   show(letterCard,sid==='letter',V(DO.x-2.2,1.0,DO.z+.9),shS.t0,1,{k:+seg(t,shS.t0,A('putih')).toFixed(2)});
   envCard.visible=sid==='gov';if(envCard.visible){const k=seg(t,shS.t0,shS.t1);envCard.position.set(GB.x+lerp(-6,0,k),lerp(4,3,k),GB.z+lerp(20,9,k));envCard.rotation.set(0,0,Math.sin(t*6)*.2);envCard.scale.setScalar(1+Math.sin(t*9)*.05)}
   const CP=V(3.3,1.0,7.6);
-  show(planCard,['plan','roof','burnplan'].includes(sid),CP,A('kota-kota'),.8,{st:sid==='plan'?'plan':sid==='roof'?'roof':'fire'});
-  show(stampCard,sid==='stamp',CP,shS.t0,.9,{k:+clamp((t-A('disetujui'))/.25).toFixed(2)});
-  show(coolCard,sid==='cool',CP,shS.t0,.9,{z:+seg(t,A('tidur')-.2,A('tidur')+.8).toFixed(2)});
-  show(iceCard,sid==='ice',CP,shS.t0,.9,{bats:t>A('es')});
-  if(['dog','thief','bite'].includes(sid))show(dogCard,true,V(3.7,1.9,7.4),A('bayangkan'),.8,{st:sid==='dog'?'train':sid});else dogCard.visible=false;
-  show(folderCard,['xray','cancel'].includes(sid),V(12.9,1.0,8.4),A('proyek',1),.72,{ok:sid==='cancel'||t>A('efektif'),cancel:sid==='cancel'?+clamp((t-A('dibatalkan'))/.25).toFixed(2):0});
-  show(atomCard,sid==='atom',V(12.9,1.0,8.4),shS.t0,.72,{a:+(t*.8).toFixed(2)});
+  {const st=['plan','roof','burnplan','stamp','cool','ice'].includes(sid);MT.visible=st;if(st){const tw=['plan','roof','burnplan'].includes(sid);TOWNM.visible=tw;MB.forEach((b,i)=>{const k=sid==='plan'?0:smoother(clamp((t-A('kelelawar',3)-i*.08)/.5));b.visible=tw&&k>0;if(b.visible){const p=ROOFS[i];b.position.set(p.x+(1-k)*.4,p.y+(1-k)*.5+.01,p.z+(1-k)*.2);b.rotation.y=t*2*(1-k)}});
+     MFIRE.forEach((f,i)=>{const k=clamp((t-A('terbakar')-i*.05)/.3);f.visible=sid==='burnplan'&&k>0;if(f.visible)f.scale.set(1,Math.max(.01,k*(1+.3*Math.sin(t*18+i*2))),1)});mFireL.intensity=sid==='burnplan'?2.5*clamp((t-A('terbakar'))/.4):0;
+     doc.visible=stamp.visible=sid==='stamp';const sk=smoother(seg(t,A('disetujui')-.35,A('disetujui'))),su=smoother(seg(t,A('disetujui')+.25,A('disetujui')+.6));stamp.position.set(.02,lerp(1.25,.91,sk)+su*.3,.08);mInk.visible=sid==='stamp'&&t>A('disetujui');
+     icebox.visible=sid==='cool';IBATS.forEach((b,i)=>b.position.y=1.12+Math.sin(t*2+i)*.005);tray.visible=mCan.visible=sid==='ice';tray.children.forEach((b,i)=>{if(b.name==='tb')b.visible=t>A('es')-.3+i*.02})}
+   pop3D(Y.ok,t,A('disetujui'),MT.localToWorld(V(0,1.3,0)).toArray(),.09,0,sid==='stamp');pop3D(Y.zz,t,A('tidur'),MT.localToWorld(V(.1,1.4,0)).toArray(),.08,0,sid==='cool')}
+  {const on=['dog','thief','bite'].includes(sid);DOG.visible=on;if(on){const bk=smoother(seg(t,A('malah')-.1,A('malah')+.5));DOG.position.set(lerp(3.75,3.35,bk),0,lerp(8.6,9.35,bk));DOG.rotation.y=lerp(.3,2.2,bk);const hd=DOG.getObjectByName('head');hd.rotation.set(bk*Math.sin(t*16)*.35,0,-bk*.35);DOG.getObjectByName('tail').rotation.x=Math.sin(t*(sid==='dog'?8:14))*.6;
+     const sd=DOG.getObjectByName('sandal');if(bk>.5){hd.add(sd);sd.position.set(.2,-.06,0);sd.rotation.set(0,0,.3)}else{DOG.add(sd);sd.position.copy(DOG.worldToLocal(SANDAL0.clone()));sd.rotation.set(0,-DOG.rotation.y+.5,0)}
+     const th=sid!=='dog';boss.visible=false;if(th){const k=seg(t,A('menangkap'),shS.t1+1.5);put(gi1,lerp(4.3,5.6,k),6.9,{expr:'smirk',armL:[2.3,1.2],armR:[2.3,1.2],handL:'open',handR:'open',bob:Math.round(Math.sin(t*10)*3)})}}}
+  planCard.visible=stampCard.visible=coolCard.visible=iceCard.visible=false;
+  dogCard.visible=false;
+  folderCard.visible=atomCard.visible=false;
+  {const on=['xray','cancel','atom'].includes(sid);ADESK.visible=on;if(on){ATOM.visible=sid==='atom';if(ATOM.visible){ATOM.scale.setScalar(Math.max(.01,backOut(clamp((t-shS.t0)/.35))));ATOM.children.forEach((o,i)=>{if(i)o.rotation.z=t*(1.5+i*.4)})}}
+   const D=V(13.15,0,8.0);pop3D(Y.xr,t,A('proyek',1),[D.x,1.55,D.z],.13,0,sid==='xray');pop3D(Y.eff,t,A('efektif'),[D.x,1.3,D.z],.11,0,sid==='xray'&&t>A('efektif')-.05);pop3D(Y.cx,t,A('dibatalkan'),[D.x,1.5,D.z],.15,0,sid==='cancel');pop3D(Y.atm,t,A('atom'),[D.x,2.55,D.z],.13,0,sid==='atom')}
   if(sid==='mock'){folderCard.visible=false}
   // Opa
   const showH=HOST_SHOTS.includes(sid);host.visible=showH;hostShadow.visible=showH;
