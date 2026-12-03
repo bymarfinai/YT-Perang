@@ -46,6 +46,16 @@
   #cta .a{color:#fff;font-size:calc(var(--fw)*.105);font-weight:900;letter-spacing:.02em;-webkit-text-stroke:calc(var(--fw)*.008) #0b0b0b;paint-order:stroke fill;text-shadow:0 calc(var(--fw)*.01) calc(var(--fw)*.02) rgba(0,0,0,.5)}
   #cta .k{color:#ff9d1c;font-size:calc(var(--fw)*.2);font-weight:900;-webkit-text-stroke:calc(var(--fw)*.01) #0b0b0b;paint-order:stroke fill;text-shadow:0 calc(var(--fw)*.012) calc(var(--fw)*.025) rgba(0,0,0,.5)}
   #cta .s{color:#fff;font-size:calc(var(--fw)*.044);font-weight:800;margin-top:calc(var(--fw)*.02);line-height:1.2;text-shadow:0 2px 6px rgba(0,0,0,.7)}
+  /* ---- kontrol pemutar: tombol kembali + bar play/pause + geser waktu ---- */
+  #back{position:absolute;left:3.5%;top:2.6%;width:calc(var(--fw)*.105);height:calc(var(--fw)*.105);border-radius:50%;border:none;background:rgba(0,0,0,.5);
+    color:#fff;font-size:calc(var(--fw)*.06);line-height:1;display:flex;align-items:center;justify-content:center;z-index:6;cursor:pointer;padding:0}
+  #ctl{position:absolute;left:3%;right:3%;bottom:2.4%;display:flex;align-items:center;gap:calc(var(--fw)*.025);z-index:6;opacity:0;transition:opacity .25s;pointer-events:none;
+    background:rgba(0,0,0,.42);border-radius:999px;padding:calc(var(--fw)*.012) calc(var(--fw)*.025)}
+  #ctl.on{opacity:1;pointer-events:auto}
+  #ctl button{flex:none;width:calc(var(--fw)*.09);height:calc(var(--fw)*.09);border-radius:50%;border:none;background:#ffd21f;color:#0b0b0b;font-size:calc(var(--fw)*.042);font-weight:900;cursor:pointer;padding:0;line-height:1}
+  #ctl input{flex:1;min-width:0;accent-color:#ffd21f;height:calc(var(--fw)*.06);cursor:pointer;margin:0}
+  #ctl .tm{flex:none;color:#fff;font-size:calc(var(--fw)*.03);font-weight:800;font-variant-numeric:tabular-nums}
+  .render #back,.render #ctl{display:none!important}
 </style>
 </head>
 <body>
@@ -57,6 +67,8 @@
   <div id="cta"><div class="a"></div><div class="k"></div><div class="s"></div></div>
   <div id="eng"><div class="w"><span class="ep"></span></div><div class="q"></div><div class="w"><span class="c"></span></div></div>
   <div id="start"><div class="b"><i></i></div><div class="t">KETUK UNTUK PUTAR</div><div class="s">nyalakan suara 🔊</div></div>
+  <button id="back" title="Kembali ke daftar">‹</button>
+  <div id="ctl"><button class="pp">▶</button><input type="range" min="0" max="1" step="0.01" value="0"><span class="tm">0:00</span></div>
 </div>
 
 <script>
@@ -963,19 +975,43 @@ const RENDER=QS.has('render');
 let AC=null,mixOut=null,T0=0,voiceBuf=null,playing=false,frozen=QS.has('t')?parseFloat(QS.get('t')):null;
 window.__seek=v=>{frozen=v};
 const startEl=document.getElementById('start'),flashEl=document.getElementById('flash'),dipEl=document.getElementById('dip');
-function play(){
-  if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();
-  AC.resume();
-  startEl.classList.add('hide');
-  (async()=>{
-    if(!voiceBuf)voiceBuf=await decodeVoice(AC);
-    if(mixOut)try{mixOut.disconnect()}catch(e){}
-    T0=AC.currentTime+.12;mixOut=buildMix(AC,T0,voiceBuf);
-    lastCap=-1;frozen=null;playing=true;
-  })();
+// ---- player: the whole mix is rendered once offline, then played as one buffer (so seeking is exact) ----
+let mixBuf=null,mixLoading=null,src=null,pausedAt=0,started=false,ended=false,dragging=false,wasPlaying=false,uiAt=-1e9;
+const ctlEl=document.getElementById('ctl'),ppEl=ctlEl.querySelector('.pp'),rngEl=ctlEl.querySelector('input'),tmEl=ctlEl.querySelector('.tm'),backEl=document.getElementById('back');
+const fmt=x=>{x=Math.max(0,Math.floor(x));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')};
+function getMix(){if(mixBuf)return Promise.resolve(mixBuf);if(mixLoading)return mixLoading;
+  mixLoading=(async()=>{const sr=44100;const oc=new OfflineAudioContext(2,Math.ceil(sr*(END+.3)),sr);const vb=await decodeVoice(oc);buildMix(oc,0,vb);mixBuf=await oc.startRendering();return mixBuf})();return mixLoading}
+function stopSrc(){if(src){try{src.onended=null;src.stop()}catch(e){}try{src.disconnect()}catch(e){}src=null}if(mixOut){try{mixOut.disconnect()}catch(e){}mixOut=null}}
+function ensureAC(){if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();AC.resume()}
+async function startAt(off){
+  ensureAC();off=clamp(off,0,END-.05);
+  if(!mixBuf&&off<.05){ // first play from the start: schedule the live mix right away (no waiting)
+    if(!voiceBuf)voiceBuf=await decodeVoice(AC);stopSrc();T0=AC.currentTime+.12;mixOut=buildMix(AC,T0,voiceBuf);
+    lastCap=-1;frozen=null;playing=true;started=true;ended=false;startEl.classList.add('hide');showCtl();return}
+  if(!mixBuf){startEl.classList.remove('hide');startEl.querySelector('.t').textContent='MEMUAT…';frozen=off}
+  const b=await getMix();stopSrc();
+  src=AC.createBufferSource();src.buffer=b;src.connect(AC.destination);src.start(0,off);
+  T0=AC.currentTime-off;lastCap=-1;frozen=null;playing=true;started=true;ended=false;startEl.classList.add('hide');showCtl();
 }
-if(!RENDER){frame.addEventListener('click',play);addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();play()}})}
-
+function pause(){if(!playing)return;pausedAt=clamp(AC.currentTime-T0,0,END);stopSrc();playing=false;frozen=pausedAt;showCtl()}
+function play(){ensureAC();if(playing)pause();else startAt(ended?0:(started?(frozen??pausedAt):0))}
+function showCtl(){uiAt=performance.now();ctlEl.classList.add('on')}
+if(!RENDER){
+  frame.addEventListener('click',e=>{if(e.target.closest('#ctl')||e.target.closest('#back'))return;play()});
+  addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();play()}
+    if(e.code==='ArrowRight'||e.code==='ArrowLeft'){const cur=playing?AC.currentTime-T0:(frozen??0);const nt=clamp(cur+(e.code==='ArrowRight'?5:-5),0,END-.05);if(playing)startAt(nt);else{frozen=nt;pausedAt=nt;started=true}showCtl()}});
+  ppEl.addEventListener('click',e=>{e.stopPropagation();play()});
+  rngEl.max=END.toFixed(2);
+  const seekStart=()=>{if(dragging)return;dragging=true;wasPlaying=playing;if(playing){pause()}showCtl()};
+  rngEl.addEventListener('pointerdown',seekStart);rngEl.addEventListener('touchstart',seekStart,{passive:true});
+  rngEl.addEventListener('input',e=>{e.stopPropagation();seekStart();const v=parseFloat(rngEl.value);frozen=v;pausedAt=v;started=true;ended=false;startEl.classList.add('hide');lastCap=-1;showCtl()});
+  rngEl.addEventListener('change',e=>{e.stopPropagation();const v=parseFloat(rngEl.value);dragging=false;if(wasPlaying)startAt(v);else{frozen=v;pausedAt=v}});
+  rngEl.addEventListener('click',e=>e.stopPropagation());
+  backEl.addEventListener('click',e=>{e.stopPropagation();stopSrc();playing=false;
+    const up=location.href.replace(/[^/]*$/,'').replace(/ep\/$/,'');
+    if(document.referrer&&history.length>1)history.back();else location.href=/\/ep\/[^/]*$/.test(location.pathname)?'../index.html':up+'index.html'});
+  getMix(); // start rendering the audio in the background right away
+}
 const tmpM=new THREE.Matrix4(),tmpQ=new THREE.Quaternion(),tmpV=V(0,0,0),camQ=new THREE.Quaternion();
 function billboardY(o){const p=o.getWorldPosition(tmpV);o.rotation.y=Math.atan2(camera.position.x-p.x,camera.position.z-p.z)+(o.userData.turn||0)}
 
@@ -1047,13 +1083,15 @@ function loop(){
   let t;
   if(frozen!=null)t=frozen;
   else if(playing&&AC){t=Math.max(0,AC.currentTime-T0);
-    if(t>=END){t=END;playing=false;startEl.querySelector('.t').textContent='KETUK UNTUK ULANG';startEl.classList.remove('hide')}}
+    if(t>=END){t=END;playing=false;ended=true;stopSrc();frozen=END;startEl.querySelector('.t').textContent='KETUK UNTUK ULANG';startEl.classList.remove('hide');showCtl()}}
   else t=.8;
+  if(!RENDER){if(!dragging)rngEl.value=t.toFixed(2);tmEl.textContent=fmt(t)+' / '+fmt(END);ppEl.textContent=playing?'❚❚':'▶';
+    if(playing&&!dragging&&performance.now()-uiAt>2600)ctlEl.classList.remove('on');if(!started&&!playing)ctlEl.classList.remove('on')}
   drawFrame(t);
   requestAnimationFrame(loop);
 }
 if(RENDER){
-  startEl.style.display='none';
+  startEl.style.display='none';frame.classList.add('render');
   window.__END=END;window.__FPS=FPS;window.__SHOTS=S.map(s=>[s[0],s[1]]);window.__GLIDE=(typeof GLIDE!=='undefined')?Object.keys(GLIDE):[];window.__rig=t=>{const r=rig(t);return [r.pos.x,r.pos.y,r.pos.z,r.look.x,r.look.y,r.look.z]};window.__hookEnd=t_hookEnd;
   window.__drawFrame=t=>{drawFrame(t);return true};
   window.__gpu=(()=>{const gl=renderer.getContext();const e=gl.getExtension('WEBGL_debug_renderer_info');return e?gl.getParameter(e.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER)})();

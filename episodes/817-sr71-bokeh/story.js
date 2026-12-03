@@ -84,7 +84,7 @@ function rig(t){
     case 'seal': B([6,3,10],[4,2.6,8.6],[0,.2,0],40);r.pb='golden';break;
     case 'jp7': O(Z,[3.3,1.9,13.6],[3.3,1.9,13.0],[3.3,2.0,8.4]);r.creep=.0012;break;
     case 'takeoff': B([-14,1.6,12],[-10,2.2,13],[2,.6,0],48);r.creep=0;break;
-    case 'refuel': {const T=tkPos(t);r.pos=P3([P.x-26,P.y-6,P.z+9],[P.x-22,P.y-5,P.z+8],sp);r.look=P.clone().lerp(T,.45);r.focus=P.clone().add(V(3,0,0));r.fov=46;r.pb='golden';r.creep=0;break}
+    case 'refuel': {const T=tkPos(t);r.pos=P3([P.x-26,P.y-6,P.z+9],[P.x-22,P.y-5,P.z+8],sp);r.look=P.clone().lerp(T,.45);r.noBokeh=true;r.fov=46;r.pb='golden';r.creep=0;break}
     case 'speed': B([14,1.5,-9],[10,1,-8],[0,0,0],44);r.pb='golden';r.roll=5;break;
     case 'sam': B([-52,-32,30],[-48,-29,28],[-22,-12,0],50);r.pb='golden';r.creep=0;break;
     case 'ngebut': B([-14,.6,6],[-26,.8,9],[0,0,0],42);r.pb='golden';r.creep=0;r.roll=Math.sin(t*30)*.6;break;
