@@ -420,6 +420,27 @@ Object.keys(PK).forEach(k=>{const f=PK[k];if(typeof f==='function')PK[k]=(...a)=
 // ---- GLB actors (meta.json "glb"): parsed once, cloned per actor; clips are posed deterministically from t
 const GLB_DATA=__GLB__||{},GLB={};
 const GLB_READY=(async()=>{if(!Object.keys(GLB_DATA).length||!THREE.GLTFLoader)return;const L=new THREE.GLTFLoader();for(const [k,b64] of Object.entries(GLB_DATA)){const bin=Uint8Array.from(atob(b64),c=>c.charCodeAt(0)).buffer;GLB[k]=await new Promise((res,rej)=>L.parse(bin,'',res,rej))}})();
+// ---- Forma kit (assets/forma/*.glb from tools/forma/*): texture by material name, merge per material, seeded lit windows.
+// formaActor('fasad-eropa',{seed:3,lit:.35,tint:'#e8d8c0'}) → Group; U.night(k) fades lit windows in (0..1). Front faces +z.
+const FORMA_TX={plaster:['plaster',1.6],stone:['stone',1.1],brick:['brick',.9],tiles:['roof',1.1],shingle:['roof',.7],siding:['wood',1.4],planks:['wood',1.4],
+  wood:['wood',1.2],oak:['wood',1.0],oak2:['wood',1.0],door:['wood',.9],shutter:['wood',1.2],concrete:['concrete',2.2],canvas:['ochre',1.5],rug:['ochre',.8],felt:['olive',1],books:['ochre',.4]};
+function formaDress(root,o={}){const rnd=rng(o.seed??1),groups=new Map(),inv=new THREE.Matrix4();root.updateMatrixWorld(true);inv.copy(root.matrixWorld).invert();
+  const lit=o.lit??.3,v=new THREE.Vector3(),n=new THREE.Vector3(),meshes=[];root.traverse(m=>{if(m.isMesh)meshes.push(m)});
+  meshes.forEach(m=>{const mat=m.material,name=(mat.name||'').toLowerCase().replace(/[^a-z0-9].*$/,'');let geo=(m.geometry.index?m.geometry.toNonIndexed():m.geometry.clone());
+    geo.applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv,m.matrixWorld));geo.computeVertexNormals();
+    const tx=FORMA_TX[name];if(tx){const P=geo.attributes.position,N=geo.attributes.normal,uv=new Float32Array(P.count*2),sc=tx[1]*(o.texScale??1);
+      for(let i=0;i<P.count;i++){v.fromBufferAttribute(P,i);n.fromBufferAttribute(N,i);const ax=Math.abs(n.x),ay=Math.abs(n.y),az=Math.abs(n.z);let a,b;if(ay>ax&&ay>az){a=v.x;b=v.z}else if(ax>az){a=v.z;b=v.y}else{a=v.x;b=v.y}uv[i*2]=a/sc;uv[i*2+1]=b/sc}
+      geo.setAttribute('uv',new THREE.BufferAttribute(uv,2))}
+    let key=name+'|'+mat.color.getHexString();if(name==='glass')key+=rnd()<lit?'|lit':'|dark';
+    if(!groups.has(key))groups.set(key,{mat,name,tx,list:[]});groups.get(key).list.push(geo)});
+  while(root.children.length)root.remove(root.children[0]);const U=root.userData;U.litMats=[];
+  groups.forEach((gr,key)=>{let m;const col=gr.mat.color.clone();if(o.tint&&/plaster|stone|siding/.test(gr.name))col.multiply(new THREE.Color(o.tint));
+    if(gr.name==='glass'){m=new THREE.MeshStandardMaterial({color:'#28323d',roughness:.06,metalness:.35,emissive:new THREE.Color(o.litCol||'#ffb35a'),emissiveIntensity:0});if(key.endsWith('lit'))U.litMats.push(m)}
+    else if(gr.tx){const t=TX[gr.tx[0]].clone();t.wrapS=t.wrapT=THREE.RepeatWrapping;t.needsUpdate=true;const c=col.clone().multiplyScalar(gr.name==='brick'||gr.name==='tiles'?1.0:1.35);m=new THREE.MeshStandardMaterial({map:t,color:c,roughness:gr.mat.roughness??.85,metalness:gr.mat.metalness??0})}
+    else m=new THREE.MeshStandardMaterial({color:col,roughness:gr.mat.roughness??.8,metalness:gr.mat.metalness??0});
+    const x=new THREE.Mesh(mergeGeos(gr.list),m);x.castShadow=x.receiveShadow=true;x.name=gr.name;root.add(x)});
+  U.night=k=>U.litMats.forEach(m=>m.emissiveIntensity=1.6*k);if(o.night)U.night(o.night);return root}
+function formaActor(key,o={}){const g=glbActor(key,o);GLB_READY.then(()=>{if(g.children[0])formaDress(g.children[0],o);g.userData.night=k=>g.children[0]?.userData.night?.(k)});g.userData.night=()=>{};return g}
 function glbActor(key,o={}){const g=new THREE.Group();const U=g.userData;U.ready=false;
   GLB_READY.then(()=>{const src=GLB[key];if(!src)return;const m=THREE.SkeletonUtils.clone(src.scene);
     m.traverse(n=>{if(n.isMesh){n.castShadow=true;n.receiveShadow=true;n.frustumCulled=false;n.material=n.material.clone();if(o.palette&&n.geometry.attributes.color){const c=n.geometry.attributes.color,cs=o.palette.map(([a,b])=>[new THREE.Color(a),new THREE.Color(b)]),tmp=new THREE.Color();for(let i=0;i<c.count;i++){tmp.setRGB(c.getX(i),c.getY(i),c.getZ(i));let best=null,bd=1e9;cs.forEach(([a,b])=>{const d=(a.r-tmp.r)**2+(a.g-tmp.g)**2+(a.b-tmp.b)**2;if(d<bd){bd=d;best=b}});if(best&&bd<.02)c.setXYZ(i,best.r,best.g,best.b)}c.needsUpdate=true}}});

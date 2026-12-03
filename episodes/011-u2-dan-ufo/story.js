@@ -7,8 +7,9 @@ TOWN.forEach(o=>o.visible=false);
 {makeGround({kind:'grass',amp:1.2,hill:16,pads:[[0,6,34],[120,0,58],[-100,0,12],[-100,40,13]],flatZ:[[0,6,-60,60]],tufts:1600,rocks:50,seed:11});
   const rd=mesh(new THREE.PlaneGeometry(120,6).rotateX(-Math.PI/2),M(rep(TX.road,30,2),'#55565a'),false,true);rd.position.set(0,.03,0);scene.add(rd);
   const sw=[];[-1,1].forEach(k=>sw.push(new THREE.BoxGeometry(120,.12,1.6).translate(0,.06,k*3.8)));scene.add(mesh(mergeGeos(sw),M(rep(TX.concrete,40,1),'#b5b0a4'),false,true))}
-const HOUSES=[];[[-14,'#e7d9b8','#3d6a4a'],[-4,'#cfe0e6','#8a3a2a'],[6,'#f0d2c0','#2b4a6a'],[16,'#e2e6c8','#5a4a44']].forEach(([x,c,s],i)=>{const h=PK.suburbHouse({color:c,shutter:s,door:i%2?'#2b4a6a':'#8a3a2a'});h.position.set(x,0,-10.2);scene.add(h);HOUSES.push(h)});
-[[-10,'#dfe8d0'],[0,'#efe0c8'],[10,'#d8d0e8']].forEach(([x,c])=>{const h=PK.suburbHouse({color:c});h.position.set(x,0,24);h.rotation.y=Math.PI;scene.add(h);HOUSES.push(h)});
+/* Forma kit houses (tools/forma/kit-fasad.mjs): real recessed windows, frames, sills, siding, porches */
+const HOUSES=[];[[-14,'#fff4e0','fasad-amerika50'],[-4,'#e4f2ff','fasad-amerika50b'],[6,'#ffe6dc','fasad-amerika50'],[16,'#f2ffe0','fasad-amerika50c']].forEach(([x,c,k],i)=>{const h=formaActor(k,{seed:11+i,lit:.6,tint:c});h.position.set(x,0,-11.7);scene.add(h);HOUSES.push(h)});
+[[-10,'#f2ffe8','fasad-amerika50c'],[0,'#fff0dc','fasad-amerika50b'],[10,'#efe8ff','fasad-amerika50']].forEach(([x,c,k],i)=>{const h=formaActor(k,{seed:21+i,lit:.6,tint:c});h.position.set(x,0,32);h.rotation.y=Math.PI;scene.add(h);HOUSES.push(h)});
 const LAMPS=[-18,-6,6,18].map(x=>{const l=PK.streetLamp(4.4);l.position.set(x,0,4.6);l.rotation.y=Math.PI/2;scene.add(l);return l});
 const lampL=LAMPS.map(l=>{const p=new THREE.PointLight('#ffd78a',0,12,1.4);p.position.copy(l.position).add(V(0,4,-.9));scene.add(p);return p});
 scatter(PK.jungleTree(6,{leaf:'#4f7a3e',bark:'#5a4a3a'}),[[-20,0,-16,0,.9],[-9,0,-17,1,.8],[1,0,-18,2,.95],[11,0,-17,3,.85],[22,0,-15,4,.9],[-26,0,-8,5,.8],[27,0,-6,1,.8]]);
@@ -92,7 +93,7 @@ PIE.position.set(0,.86,0);FD.add(PIE);
 const DORM=new THREE.Group();{const w=sm('#f0d2c0');DORM.add(mesh(new THREE.BoxGeometry(1.0,.8,.9).translate(0,.4,0),w));const rf=mesh(new THREE.BoxGeometry(1.15,.06,1.05),sm('#5a4a44'));rf.position.set(0,.86,0);rf.rotation.x=.35;DORM.add(rf)}
 const dwin=mesh(new THREE.PlaneGeometry(.6,.5),new THREE.MeshBasicMaterial({color:'#141a28',toneMapped:false}));dwin.position.set(0,.42,.46);DORM.add(dwin);
 const dspot=mesh(new THREE.CircleGeometry(.16,20),new THREE.MeshBasicMaterial({color:'#fff6c8',transparent:true,opacity:1,toneMapped:false,depthWrite:false}),false,false);dspot.position.set(0,.42,.47);dspot.layers.set(L_FX);DORM.add(dspot);
-DORM.position.set(6,3.25,-7.95);scene.add(DORM);DORM.visible=false;
+DORM.position.set(6,3.75,-9.05);scene.add(DORM);DORM.visible=false;
 const ATT=V(-60,20,80);const ATTIC=new THREE.Group();ATTIC.position.copy(ATT);scene.add(ATTIC);ATTIC.visible=false;
 {const wd=new THREE.MeshStandardMaterial({map:rep(TX.wood,3,3),color:'#6a4a30',roughness:.8});ATTIC.add(mesh(new THREE.BoxGeometry(5,.1,5),wd));[-1,1].forEach(k=>{const p=mesh(new THREE.BoxGeometry(3.4,.08,5),wd);p.position.set(k*1.2,1.2,0);p.rotation.z=-k*.75;ATTIC.add(p)});ATTIC.add(mesh(new THREE.BoxGeometry(5,3,.1).translate(0,1.2,-2.4),wd));[-2.45,2.45].forEach(x=>ATTIC.add(mesh(new THREE.BoxGeometry(.1,3,5).translate(x,1.2,0),wd)));{const al=new THREE.PointLight('#ffd9a0',4,8,1.2);al.position.set(0,2.2,1.5);ATTIC.add(al)}
  const cb=sm('#b8915a'),r=rng(111);for(let i=0;i<11;i++){const s2=.3+r()*.25;const b=mesh(new THREE.BoxGeometry(s2,s2*.8,s2).translate(0,s2*.4,0),cb);b.position.set(-1.6+r()*3.2,.05+(i>7?.3:0),-1.9+r()*1.2);b.rotation.y=r();ATTIC.add(b)}}
@@ -183,7 +184,7 @@ function ambience0(t){return{engine:0,strain:0}}
   // night lights in town
   const nightT=['h1','ground','below','glow','warga','sial','excuse','attic1','attic2','attic3','final1','final2','surge','hush','study','pie','y97'].includes(sid);
   lampL.forEach(l=>l.intensity=nightT?22:sid==='sunset'?8*seg(t,shS.t0,shS.t1):0);LAMPS.forEach(l=>l.userData.bulb.visible=nightT||sid==='sunset');
-  HOUSES.forEach(h=>h.userData.windows.forEach(w=>w.visible=nightT||sid==='sunset'));
+  HOUSES.forEach(h=>h.userData.night(nightT||sid==='sunset'?1:0));
   // sun disc: only on the sunset shot (sinking)
   sunDisc.visible=sid==='sunset';if(sunDisc.visible){const k=seg(t,shS.t0,shS.t1);sunDisc.position.set(-6,30-k*16,-150);sunDisc.lookAt(camera.position)}
   // mystery glow
