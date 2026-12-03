@@ -1,6 +1,7 @@
 // 022 — Operation Gold: the Berlin tunnel the Soviets knew about from day one (1954–1956).
 //@@SET
-ENVOPT={particles:'dust',birds:3,wind:1,indoor:[[-40,0,9],[40,0,9]],cloudN:12};
+CINE={light:{sun:1.6,hemi:.5,fill:.85,el:[10,22],exp:1.1},bloom:{amt:.45,th:1},grade:{split:.5,warm:.5,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.6,cool:.4},flash:'#ffe2b0',noHookFlash:true};
+ENVOPT={particles:'dust',birds:3,wind:1,indoor:[[-40,0,9],[40,0,9]],clouds:false};
 TOWN.forEach(o=>o.visible=false);
 makeGround({kind:'grass',amp:.8,hill:16,pads:[[0,0,24],[-40,0,12],[40,0,12]],tufts:900,rocks:30,seed:22});
 // ---- underground diorama (UY=-120): earth slab cut open, West warehouse, border fence, East road with Soviet cables ----
@@ -47,7 +48,17 @@ const peepCard=cardMesh(660,700,2.3,(g,s)=>{cardPaper(g,660,700);g.fillStyle='#c
   g.fillStyle='#f2ece1';g.beginPath();g.ellipse(200,360,70,80,0,0,7);g.fill();g.stroke();g.fillStyle='#1b1519';g.beginPath();g.arc(240,350,8,0,7);g.fill();
   g.fillStyle='#f2ece1';g.beginPath();g.ellipse(470,360,70,80,0,0,7);g.fill();g.stroke();g.fillStyle='#1b1519';if(s.knew){g.beginPath();g.arc(445,345,8,0,7);g.arc(490,345,8,0,7);g.fill();g.lineWidth=7;g.beginPath();g.arc(468,380,26,.2,Math.PI-.2);g.stroke();g.font='900 40px Poppins, Arial';g.textAlign='center';g.fillText('"udah tahu kok 😏"',330,90)}
   else{g.beginPath();g.arc(450,350,8,0,7);g.arc(492,350,8,0,7);g.fill();g.font='900 40px Poppins, Arial';g.textAlign='center';g.fillText('NGINTIP...',330,90)}});peepCard.visible=false;scene.add(peepCard);
-Object.assign(Y,{y54:makeYear('1954'),m450:makeYear('± 450 M'),y55:makeYear('MEI 1955'),y56:makeYear('APRIL 1956'),radar:makeYear('"STASIUN RADAR"')});
+Object.assign(Y,{y54:makeYear('1954'),m450:makeYear('± 450 M'),y55:makeYear('MEI 1955'),y56:makeYear('APRIL 1956'),radar:makeYear('"STASIUN RADAR"'),peek:makeYear('NGINTIP...'),knew:makeYear('DIA UDAH TAHU!')});
+makeMist([{c:V(80,0,-140),r:[200,50],n:24,s:[30,60],y:[1,7],op:.3},{c:V(80,0,-60),r:[260,240],n:22,s:[60,120],y:[70,110],op:.45,drift:3}],{seed:22});
+// ---- analogy maquette on the CIA planning table: two rooms, a hole in the wall, the neighbour already knows ----
+const PT=V(RM.x,.9,RM.z-1.5),peep=new THREE.Group();peep.position.copy(PT);scene.add(peep);peep.visible=false;
+{const wd=new THREE.MeshStandardMaterial({map:rep(TX.wood,2,1),color:'#8a6a48',roughness:.8}),pl=new THREE.MeshStandardMaterial({map:rep(TX.plaster,1,1),color:'#d9cdb2',roughness:.9}),pl2=new THREE.MeshStandardMaterial({map:rep(TX.plaster,1,1),color:'#b7c2c9',roughness:.9});
+ peep.add(mesh(new THREE.BoxGeometry(1.0,.03,.56).translate(0,.015,0),wd));peep.add(mesh(new THREE.BoxGeometry(.5,.28,.02).translate(-.25,.17,-.27),pl));peep.add(mesh(new THREE.BoxGeometry(.5,.28,.02).translate(.25,.17,-.27),pl2));
+ /* dividing wall with a peephole at y .17 */[[0,.03,.25,.31,.02],[0,.03,.25,-.09,.31]].forEach(()=>{});
+ const wall=(y0,y1,z0,z1)=>peep.add(mesh(new THREE.BoxGeometry(.025,y1-y0,z1-z0).translate(0,(y0+y1)/2,(z0+z1)/2),pl));wall(.03,.155,-.26,.28);wall(.185,.31,-.26,.28);wall(.155,.185,-.26,-.015);wall(.155,.185,.015,.28);
+ peep.add(mesh(new THREE.BoxGeometry(.1,.06,.06).translate(-.35,.06,-.15),wd));peep.add(mesh(new THREE.BoxGeometry(.14,.05,.09).translate(.32,.055,-.12),new THREE.MeshStandardMaterial({color:'#6a2a24'})))}
+const peeper=charCard('suit',1.8),neigh=charCard('soviet',1.8);[peeper,neigh].forEach(c=>{c.scale.setScalar(.1);scene.add(c);c.visible=false});
+const eyeLine=mesh(new THREE.CylinderGeometry(.002,.012,1,8,1,true).translate(0,.5,0),new THREE.MeshBasicMaterial({color:'#ffd21f',transparent:true,opacity:.6,toneMapped:false,depthWrite:false,side:THREE.DoubleSide}),false,false);eyeLine.layers.set(L_FX);scene.add(eyeLine);eyeLine.visible=false;
 //@@STORY
 MUSIC_MODE='spy';PRESET_B='day';
 const PROPER=new Set(['cia','soviet','berlin','timur','barat','inggris','mei','george','blake','april']);
@@ -61,10 +72,16 @@ const S=[[0,'h1'],[A('menyadap'),'h2'],[A('sejak'),'h3'],
 const HOST_SHOTS=['h3','prob','sial','game1','game2','final1','final2'];
 const GLIDE={spy:0.8};
 CAP_HIDE.push([A('tahun'),A('1954',1,true)],[A('empat'),A('meter',1,true)],[A('mei'),A('1955',1,true)],[A('april'),A('1956',1,true)]);
-const DIPS=[[A('tahun'),'#ffffff',.22],[A('dia',1),'#c0302f',.25],[A('bayangkan'),'#ffffff',.18]];
-const FLASHES=[[A('mengundang')+.4,.15,.5],[A('mengundang')+1.3,.15,.5],[A('wartawan')+.5,.15,.5]];
+const DIPS=[[A('tahun'),'#0b0d14',.25],[A('dia',1),'#5a0f0c',.25]];
+const IRIS=[[A('bayangkan'),.5],[A('karena',2),.5]];
+const FLASHES=[[A('mengundang')+.4,.12,.3],[A('mengundang')+1.3,.12,.3],[A('wartawan')+.5,.12,.3]];   /* press camera flashes, warm and short */
 const IMPACTS=[[.05,.05],[A('awal',1),.05],[A('dua'),.05],[A('blake',1),.04],[A('soviet',4),.06],[A('menemukan'),.06],[A('bocor'),.05]];
 const digK=t=>clamp((t-A('gali'))/2.8);
+// Opa stands ON the cut-away Berlin diorama: the tunnel runs under his feet
+const OP=V(WH.x+15,0,WH.z+22);   /* Opa in the yard of the fake 'radar station' that hid the tunnel */
+const HS={h3:{c:[3.4,1.5,6.6],c1:[3.1,1.5,6.0],l:[-1.6,2.1,-6],fov:44,roll:3},sial:{c:[-3.6,1.6,6.2],c1:[-3.3,1.6,5.7],l:[1.6,2.1,-6],fov:44,roll:-3},
+  final1:{c:[2.6,1.65,6.6],c1:[2.3,1.7,6.0],l:[-1.3,2.1,-6],fov:42,roll:2},final2:{c:[1.0,1.85,3.2],c1:[.9,1.85,2.7],l:[.1,1.95,0],fov:36,roll:0}};   /* low, from the front: Opa on top, the tunnel tube in the cut below him */
+const OL=a=>V(OP.x+a[0],OP.y+a[1],OP.z+a[2]);
 function rig(t){
   const s=shotAt(t),lt=t-s.t0,p=seg(t,s.t0,s.t1),sp=smoother(p);
   let r={fov:40,roll:0,dof:0,focus:null,preset:1,pb:'day',creep:.0022,pos:V(0,0,0),look:V(0,0,0)};
@@ -86,9 +103,13 @@ function rig(t){
     case 'spy': O(RM,[.2,1.5,2.4],[0,1.55,1.8],[-.6,1.75,-.2]);IN();r.fov=36;r.creep=0;r.roll=-4;r.focus=V(RM.x-.6,1.7,RM.z-.2);r.fstop=1.8;break;
     case 'found': O(ES,[7,1.3,13],[5.5,1.2,10.5],[0,1.3,3]);r.pos.add(CAM.shake(t,.03,1,3));r.pb='night';r.fill=1.9;r.fov=46;r.creep=0;break;
     case 'tour': O(T,[10,1.2,.8],[13,1.2,.6],[22,1.3,0]);r.preset=.4;r.pb='night';r.fov=46;break;
-    case 'final2': O(V(0,0,0),[3.3,1.85,12.2],[3.25,1.85,12.0],[2.95,1.95,9.0]);r.fov=36;r.creep=.004;break;
+    case 'h3': case 'sial': case 'final1': case 'final2': {const h=HS[s.id];r.pos=P3(OL(h.c).toArray(),OL(h.c1).toArray(),sp);r.look=OL(h.l);r.fov=h.fov;r.roll=h.roll;r.creep=.0012;r.focus=OP.clone().add(V(0,1.6,0));r.fstop=2.4}break;
+    case 'prob': O(RM,[2.4,1.6,3.2],[2.1,1.6,2.6],[-.4,1.5,-2.2]);IN();r.fov=44;r.roll=-2;r.focus=V(RM.x+.4,1.5,RM.z-3.1);r.fstop=2.2;break;   /* Opa at the planning table */
+    case 'game1': {const L=PT.clone().add(V(0,.12,0));r.pos=CAM.iso(L,lerp(-30,-22,sp),30,lerp(1.4,1.1,sp));r.look=L;r.fov=9;IN();r.focus=L;r.fstop=2.8}break;
+    case 'game2': {const k=smoother(seg(t,A('membiarkan')-.4,s.t1+.1)),L=PT.clone().add(V(.1,.12,0)).lerp(PT.clone().add(V(.3,.6,-.9)),k);r.pos=CAM.iso(L,lerp(-22,-8,k),lerp(30,14,k),lerp(1.0,3.0,k));r.look=L;r.fov=9;IN();r.focus=PT.clone();r.fstop=2.8}break;
     default: hostCam(r,O,['game1','game2'].includes(s.id));
   }
+  r.pos.add(CAM.hand(t,r.pos,r.look,.003,s.i));
   r.fov*=Math.max(.72,1-r.creep*lt*FPS);
   return {...r,shot:s};
 }
@@ -128,9 +149,15 @@ function ambience(t){const s=shotAt(t).id;const tun=['h1','tap','tour'].includes
   elamps.forEach(l=>l.visible=false);
   if(sid==='tour'){putC(press[0],15.5,0,{expr:'grin',armR:[1.6,.5],handR:'fist',look:1},t,TY+.4);putC(press[1],17.4,.1,{expr:'shock',armL:[2.4,.4],handL:'open',look:1},t,TY+.4);putC(digs[0],19.4,0,{expr:'smirk',armR:[2,.6],handR:'open',look:-1},t,TY+.4)}
   // cards
-  showC(peepCard,['game1','game2'].includes(sid),HC,t,A('bayangkan'),.8,{knew:sid==='game2'?1:0});
+  peepCard.visible=false;
+  {const on=['game1','game2'].includes(sid),g2=sid==='game2';peep.visible=peeper.visible=neigh.visible=eyeLine.visible=on;if(on){map.visible=false;
+     peeper.position.copy(PT).add(V(-.07,.03,0));billboardY(peeper);redraw(peeper,{expr:'focus',armR:[1.2,.4],handR:'open',look:1,blink:blinkAt(t)});
+     neigh.position.copy(PT).add(V(.2,.03,.05));billboardY(neigh);redraw(neigh,{expr:g2?'smirk':'neutral',armR:g2?[2.6,1.6]:[.3,.2],handR:g2?'open':'fist',look:-1,blink:blinkAt(t+.7)});
+     const a=PT.clone().add(V(-.04,.17,0)),b=PT.clone().add(V(.2,.15,.05));const d=b.clone().sub(a);eyeLine.position.copy(a);eyeLine.quaternion.setFromUnitVectors(V(0,1,0),d.clone().normalize());eyeLine.scale.set(1,d.length()*smoother(seg(t,A('mengintip'),A('lewat'))),1);
+     pop3D(Y.peek,t,A('mengintip'),PT.clone().add(V(-.25,.42,.05)).toArray(),.06,0,!g2);pop3D(Y.knew,t,A('tahu',3),PT.clone().add(V(.22,.42,.05)).toArray(),.07,0,g2&&t>A('tahu',3))}else{Y.peek.visible=Y.knew.visible=false}}
   const ST={h3:'hook',prob:'worried',sial:'sad',game1:'point',game2:'shock',final1:'open',final2:'wink'};
-  hostDo(t,shS,HOST_SHOTS.includes(sid),ST[sid]||'point',['game2','final2'].includes(sid));
+  {const h=HS[sid],g2O=sid==='game2'&&t>A('membiarkan')-.4;const hp=h?[OP.x,OP.z,0]:(sid==='prob'?[RM.x+.4,RM.z-3.1,0]:(g2O?[RM.x+.55,RM.z-3.0,0]:null));
+   hostDo(t,g2O?{t0:A('membiarkan')-.4}:shS,!!hp,g2O?'shock':(ST[sid]||'point'),['final2'].includes(sid),hp||undefined)}
   // 3D text
   pop3D(Y.y54,t,A('1954'),[80,14,-10],6,0,sid==='y54');
   pop3D(Y.m450,t,A('empat'),[0,UY+4.5,-4],3.2,0,sid==='len');
