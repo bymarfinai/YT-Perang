@@ -478,7 +478,7 @@
        shoulder hump, long straight muzzle, small round ears, long pale claws. o.cub = 4-month cub (scaled 0.36, bigger head ratio).
        API: userData.pose({pose:'stand'|'walk'|'sit', run, carry:'crate'|'shell'|'bottle'|null, wave, cap, expr:'happy'|'proud'|'shock'|'sleepy'|..., look, t})
        Rig: spine group (x = forward along the back) pitched up for 'stand'/'sit'; 4 limbs solved with 2-bone IK every pose(). x = forward. */
-    function bear(o = {}) {
+    function bearV2(o = {}) {
       const cubK = o.cub ? .36 : 1, g = new THREE.Group(), body = new THREE.Group(); g.add(body); body.scale.setScalar(cubK);
       const FUR = std('#b88b5c', .9), FURD = std('#a07a50', .9), FURL = std('#d2ae80', .9), MUZ = std('#d9be97', .85), PAW = std('#5a3d27', .85), CLAW = std('#efe4cc', .5), NOSE = std('#1b1519', .4);
       const spine = new THREE.Group(); body.add(spine);
@@ -541,6 +541,80 @@
         const shut = s.blink || E === 'sleepy'; lids.forEach(l => { l.rotation.z = shut ? Math.PI : 0; l.visible = shut; }); eyeL.forEach(e => e.scale.setScalar(E === 'shock' ? 1.3 : 1));
         brows.forEach((b, i) => { b.rotation.x = 0; b.rotation.z = E === 'angry' || E === 'stern' ? -.4 : E === 'shock' ? .35 : 0; b.position.y = E === 'shock' ? .11 : .09; });
         jaw.rotation.z = -(E === 'shock' ? .5 : E === 'happy' ? .22 : (s.talk ? (.5 + .5 * Math.sin((s.t || 0) * 20)) * .35 : 0)); cap.visible = !!s.cap; };
+      g.userData.pose({}); return g;
+    }
+
+    /* ---- Wojtek: Syrian brown bear (Ursus arctos syriacus), 3D, 1:1 in metres (v3, sculpted).
+       Field-guide figures: head-and-body ≈ 1.6 m, shoulder height on all fours ≈ 0.9–1.0 m, ≈ 1.8 m standing upright,
+       hind-foot ≈ 0.26 m (plantigrade), front claws 5–8 cm. Identifiers: muscle hump over the shoulders, rump lower than the hump,
+       dished (concave) face with a long muzzle, small round ears set wide, bulky body on short thick legs, sandy-tan coat with darker legs.
+       Torso = one lofted volume; limbs = tapered columns with flat plantigrade feet; head = loft with dished profile. API as before. */
+    function bear(o = {}) {
+      const cubK = o.cub ? .38 : 1, g = new THREE.Group(), body = new THREE.Group(); g.add(body); body.scale.setScalar(cubK);
+      const FUR = std('#b98e5f', .92), FURD = std('#7e5a39', .92), FURL = std('#d6b386', .92), MUZ = std('#cfb08a', .88), PAD = std('#2e221b', .8), CLAW = std('#d9cdb4', .5), NOSE = std('#141014', .35);
+      const ellRing = (cy, w, top, bot, n = 14) => { const r = []; for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2, s = Math.sin(a), c = Math.cos(a); r.push([cy + (c >= 0 ? top : bot) * c, w * s * (1 - .12 * Math.abs(c))]); } return r; };
+      const spine = new THREE.Group(); body.add(spine);
+      // torso loft along spine x (0 = tail, + = head). [x, halfWidth, centreY, top, bottom]
+      const TS = [[-.08, .02, .02, .02, .02], [-.03, .16, .02, .14, .14], [.06, .27, .02, .27, .26], [.22, .32, .0, .33, .33], [.45, .33, -.02, .31, .37], [.68, .34, .0, .36, .38], [.86, .33, .04, .46, .36], [1.0, .3, .06, .43, .32], [1.1, .24, .08, .33, .26], [1.2, .18, .1, .22, .19], [1.26, .15, .1, .17, .16]];
+      add(spine, loftGeo(TS.map(([x, w, cy, t, b]) => ({ x, r: ellRing(cy, w, t, b, 22) }))), FUR);
+      add(spine, new THREE.SphereGeometry(1, 16, 12).scale(.34, .16, .24), FURL, .58, -.24, 0);                 // pale belly
+      add(spine, new THREE.SphereGeometry(1, 12, 8).scale(.06, .05, .05), FUR, -.07, .06, 0);                 // stubby tail
+      // shaggy ruff along hump/neck and belly fringe (no ink)
+      const rnd = (() => { let s = 23; return () => (s = (s * 16807) % 2147483647) / 2147483647; })(), q = new THREE.Quaternion(), mtx = new THREE.Matrix4(), one = V(1, 1, 1), S1 = [], S2 = [];
+      for (let i = 0; i < 260; i++) { const x = rnd() * 1.2, row = TS.find((r, j) => TS[j + 1] && TS[j + 1][0] > x) || TS[0], a = rnd() * Math.PI * 2, belly = rnd() < .35;
+        const ang = belly ? Math.PI + (rnd() - .5) * 1.2 : (rnd() - .5) * 2.6, y = row[2] + (Math.cos(ang) >= 0 ? row[3] : row[4]) * Math.cos(ang) * .97, z = row[1] * Math.sin(ang) * .97;
+        const p = V(x, y, z), n = V(0, Math.cos(ang), Math.sin(ang)), dir = V(-.8, belly ? -1 : -.25, 0).add(n.clone().multiplyScalar(.15)).normalize(), len = belly ? .08 + rnd() * .06 : .05 + rnd() * .05;
+        const c = new THREE.ConeGeometry(.035, len, 4); c.translate(0, len / 2, 0); c.scale(1, 1, .45); q.setFromUnitVectors(V(0, 1, 0), dir); c.applyMatrix4(mtx.compose(p, q, one)); (rnd() < .5 ? S1 : S2).push(c); }
+      if (o.ruff) [merged(spine, S1, FUR), merged(spine, S2, FURL)].forEach(m => m.layers.set(L_FX));
+      // head: dished profile loft (cranium → stop → straight muzzle), nose pad, small round ears set wide
+      const hd = new THREE.Group(); hd.position.set(1.26, .1, 0); spine.add(hd); hd.scale.setScalar(o.cub ? 1.3 : 1);
+      const HS = [[-.07, .06, .04, .05, .05], [-.04, .13, .04, .1, .1], [.02, .17, .05, .15, .13], [.1, .18, .04, .15, .13], [.17, .15, .02, .11, .11], [.22, .105, -.01, .075, .08], [.3, .088, -.02, .062, .066], [.36, .072, -.025, .052, .056], [.395, .05, -.025, .036, .04]];
+      add(hd, loftGeo(HS.map(([x, w, cy, t, b]) => ({ x, r: ellRing(cy, w, t, b, 18) }))), FUR);
+      add(hd, new THREE.SphereGeometry(1, 14, 10).scale(.1, .055, .074), MUZ, .3, -.04, 0);
+      add(hd, new THREE.SphereGeometry(1, 12, 8).scale(.032, .03, .042), NOSE, .395, -.012, 0);
+      [-1, 1].forEach(k => { const e = add(hd, new THREE.SphereGeometry(1, 14, 10).scale(.05, .055, .03), FUR, -.01, .16, k * .14); e.rotation.set(k * .45, 0, 0); add(hd, new THREE.SphereGeometry(1, 10, 8).scale(.03, .033, .012), FURD, .012, .165, k * .145).rotation.set(k * .45, 0, 0); });
+      const eyes = [], lids = [], brows = []; [-1, 1].forEach(k => { eyes.push(add(hd, new THREE.SphereGeometry(.017, 10, 8), NOSE, .165, .07, k * .1)); add(hd, new THREE.SphereGeometry(.005, 6, 4), std('#ffffff', .3), .178, .075, k * .102);
+        const l = add(hd, new THREE.SphereGeometry(.02, 10, 8, 0, Math.PI * 2, 0, Math.PI / 2), FUR, .167, .071, k * .1); l.visible = false; lids.push(l); brows.push(add(hd, new THREE.BoxGeometry(.055, .016, .03), FURL, .158, .1, k * .1)); });
+      const jaw = new THREE.Group(); jaw.position.set(.2, -.075, 0); hd.add(jaw); add(jaw, new THREE.SphereGeometry(1, 12, 8).scale(.13, .03, .055), MUZ, .08, -.005, 0); add(jaw, new THREE.SphereGeometry(1, 10, 6).scale(.09, .015, .04), std('#7a2a2a', .6), .1, .018, 0);
+      const cap = new THREE.Group(); cap.position.set(.06, .13, 0); hd.add(cap); add(cap, new THREE.SphereGeometry(1, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2).scale(.17, .08, .15), std('#6d7448', .75)); add(cap, new THREE.SphereGeometry(.02, 8, 6), std('#d8b440', .4), .12, .05, 0);
+      // limbs: thick tapered columns (+ fat upper joint blending into the torso), flat plantigrade feet, long front claws
+      const col = (r0, r1, m) => { const x = mesh(new THREE.CylinderGeometry(r1, r0, 1, 18).translate(0, .5, 0), m); body.add(x); return x; };
+      const ball = (r, m, sy = 1) => { const x = mesh(new THREE.SphereGeometry(r, 18, 12).scale(1, sy, 1), m); body.add(x); return x; };
+      const foot = (front) => { const p = new THREE.Group(); body.add(p); const L = front ? .2 : .27;
+        add(p, new THREE.SphereGeometry(1, 14, 10).scale(L / 2, .055, .085), FURD, L / 2 - .05, .05, 0); add(p, new THREE.BoxGeometry(L * .9, .012, .14), PAD, L / 2 - .05, .006, 0);
+        merged(p, [-2, -1, 0, 1, 2].map(i => at(new THREE.ConeGeometry(.011, front ? .075 : .045, 5).rotateZ(-Math.PI / 2 - .3), L - .03 + (front ? .03 : 0), .03, i * .03)), CLAW, false); return p; };
+      const LIMBS = { lf: { a: [.92, -.18, .19], L: [.36, .34], r: [.13, .1, .085], front: 1 }, rf: { a: [.92, -.18, -.19], L: [.36, .34], r: [.13, .1, .085], front: 1 },
+        lh: { a: [.18, -.14, .2], L: [.4, .34], r: [.17, .11, .09] }, rh: { a: [.18, -.14, -.2], L: [.4, .34], r: [.17, .11, .09] } };
+      Object.values(LIMBS).forEach(l => { l.u = col(l.r[0], l.r[1], FUR); l.d = col(l.r[1], l.r[2], FURD); l.j0 = ball(l.r[0] * .98, FUR, 1.1); l.j1 = ball(l.r[1] * 1.02, FUR); l.ft = foot(l.front); });
+      const place = (m, a, b) => { const d = b.clone().sub(a), len = d.length(); m.position.copy(a); m.quaternion.setFromUnitVectors(V(0, 1, 0), d.normalize()); m.scale.set(1, len, 1); };
+      const ik = (l, A0, T, bend) => { const [a, b] = l.L, d = Math.min(T.distanceTo(A0), a + b - .001), dir = T.clone().sub(A0).normalize(), ca = (a * a + d * d - b * b) / (2 * a * d), sa = Math.sqrt(Math.max(0, 1 - ca * ca));
+        const side = new THREE.Vector3().crossVectors(dir, V(0, 0, 1)).normalize().multiplyScalar(bend); return A0.clone().add(dir.clone().multiplyScalar(a * ca)).add(side.multiplyScalar(a * sa)); };
+      const crate = new THREE.Group(), shell = new THREE.Group(), bottle = new THREE.Group(); body.add(crate, shell, bottle);
+      if (o.ammoCrate) crate.add(o.ammoCrate); if (o.shell) shell.add(o.shell);
+      add(bottle, cyl(.03, .14, 'y', 10), std('#eef4f6', .15, 0, { transparent: true, opacity: .8 }), 0, .07, 0); add(bottle, cyl(.022, .05, 'y', 10), std('#e8d8a0', .6), 0, .15, 0);
+      g.userData.pose = (s = {}) => { const P = s.pose || 'stand', ph = (s.run || 0) * Math.PI * 2, E = s.expr || 'happy';
+        if (P === 'walk') { spine.position.set(-.6, .84 + Math.abs(Math.sin(ph * 2)) * .02, 0); spine.rotation.set(0, 0, .03); }
+        else if (P === 'sit') { spine.position.set(-.25, .34, 0); spine.rotation.set(0, 0, 1.12); }
+        else { spine.position.set(-.02, .74, 0); spine.rotation.set(0, 0, Math.PI / 2 - .2); }
+        hd.rotation.set((s.look || 0) * .2, (s.look || 0) * .35, -spine.rotation.z + (P === 'walk' ? -.25 : P === 'sit' ? -.1 : .05) + (E === 'proud' ? .1 : 0));
+        spine.updateMatrix(); const anchor = k => { const a = LIMBS[k].a; return V(a[0], a[1], a[2]).applyMatrix4(spine.matrix); };
+        const T = {}; const ground = (k, dx, lift = 0) => { const A0 = anchor(k); return V(A0.x + dx, .085 + lift, A0.z * 1.05); };
+        if (P === 'walk') ['lf', 'rh', 'rf', 'lh'].forEach((k, i) => { const o2 = (i % 2) * Math.PI; T[k] = ground(k, Math.sin(ph + o2) * .26 + (LIMBS[k].front ? .03 : -.02), Math.max(0, Math.cos(ph + o2)) * .1); });
+        else if (P === 'sit') { T.lh = ground('lh', .55); T.rh = ground('rh', .55); T.lh.z *= 1.3; T.rh.z *= 1.3; }
+        else ['lh', 'rh'].forEach((k, i) => { T[k] = ground(k, .04 + (s.step ? Math.sin(ph + i * Math.PI) * .14 : 0), s.step ? Math.max(0, Math.cos(ph + i * Math.PI)) * .07 : 0); });
+        const ch = anchor('lf').add(anchor('rf')).multiplyScalar(.5); crate.visible = s.carry === 'crate' && !!o.ammoCrate; shell.visible = s.carry === 'shell' && !!o.shell; bottle.visible = s.carry === 'bottle';
+        if (P !== 'walk') { if (s.carry === 'crate') { const c = ch.clone().add(V(.36, -.3, 0)); crate.position.copy(c).add(V(0, -.16, 0)); crate.rotation.set(0, Math.PI / 2, 0); T.lf = c.clone().add(V(-.04, 0, .34)); T.rf = c.clone().add(V(-.04, 0, -.34)); }
+          else if (s.carry === 'shell') { const c = ch.clone().add(V(.3, -.28, 0)); shell.position.copy(c).add(V(0, -.24, 0)); shell.rotation.set(0, 0, -.2); T.lf = c.clone().add(V(.06, .12, .1)); T.rf = c.clone().add(V(.08, -.12, -.08)); }
+          else if (s.carry === 'bottle') { const c = ch.clone().add(V(.3, .05, 0)); bottle.position.copy(c).add(V(0, -.08, 0)); bottle.rotation.set(0, 0, .9); T.lf = c.clone().add(V(0, -.02, .07)); T.rf = c.clone().add(V(0, -.02, -.07)); }
+          else if (P === 'sit') { T.lf = ground('lf', .25); T.rf = ground('rf', .25); }
+          else ['lf', 'rf'].forEach(k => { const A0 = anchor(k); T[k] = V(A0.x + .12, A0.y - .62, A0.z * 1.25); });
+          if (s.wave) { const A0 = anchor('rf'); T.rf = V(A0.x + .1, A0.y + .5 + Math.sin((s.t || 0) * 9) * .06, A0.z - .22); } }
+        Object.entries(LIMBS).forEach(([k, l]) => { const A0 = anchor(k), Tg = T[k] || A0.clone().add(V(0, -.6, 0)); const bend = l.front ? (P === 'walk' ? 1 : (s.carry || P === 'sit' ? 1 : 1)) : (P === 'walk' ? -1 : -1);
+          const K = ik(l, A0, Tg, l.front ? bend : bend); place(l.u, A0, K); place(l.d, K, Tg); l.j0.position.copy(A0); l.j1.position.copy(K);
+          l.ft.position.copy(Tg).add(V(0, -.085, 0)); l.ft.rotation.set(0, 0, 0); if (l.front && P !== 'walk' && !(P === 'sit' && !s.carry)) { l.ft.position.copy(Tg).add(V(-.02, -.06, 0)); l.ft.rotation.set(0, 0, s.wave && k === 'rf' ? 1.6 : 1.3); } });
+        const shut = s.blink || E === 'sleepy'; lids.forEach(l => l.visible = !!shut); eyes.forEach(e => e.scale.setScalar(E === 'shock' ? 1.35 : 1));
+        brows.forEach(b => { b.rotation.z = E === 'angry' || E === 'stern' ? -.4 : E === 'shock' ? .35 : 0; b.position.y = E === 'shock' ? .11 : .095; });
+        jaw.rotation.z = -(E === 'shock' ? .45 : E === 'happy' ? .2 : (s.talk ? (.5 + .5 * Math.sin((s.t || 0) * 20)) * .3 : 0)); cap.visible = !!s.cap; };
       g.userData.pose({}); return g;
     }
 
@@ -1867,6 +1941,6 @@
       merged(g, [...Array(5)].map((_, i) => at(new THREE.BoxGeometry(1.2, .9, .05), -6 + i * 3, 3.1, 4.22)), glass, false); merged(g, [...Array(4)].map((_, i) => at(new THREE.BoxGeometry(1.2, .9, .9), -6 + i * 4, 5.6, -2)), std('#7a7e84', .5, .1));
       merged(g, [...Array(9)].map((_, i) => at(cyl(.08, 9.2, 'z', 6), -8 + i * 2, 1.3, 0)), std('#9a9ea2', .4, .12), false); return g; }
 
-    return { stealthJetV1, pelicanBomb, skinnerBox, shell25, ammoCrate, abbeyRuins, cargoShip, portCrane, container, pickup60s, pickup60sV1, pickupUS, kombi, compactVan, sr71, jetTanker, iceBlock, iceCarrier, iceCarrierV1, protoHut, gameBoard, silkMap, printPress, parcel, pentagonBld, watchtower, barbedFence, u2, airliner, suburbHouse, streetLamp, hangar, bat, batV1, batCanister, fuelTank, barracks, dentalChair, classicBuilding, loftGeo, plate, stealthJet, samMissile, samLauncher, radarVan, mainframe, shelter, parachute, cipherSculpture, archiveShelf, gavel, flag, galleon, nutmeg, balance, dutchHouse, windmill, skyscraper, oldCannon, truck30s, lewisGun, homestead, windpump, wheatClump, drillShip, trawler, submarine, claw, stiltHouse, tent, helicopter, patrolBoat, patrolBoatV1, loudspeaker, reelRecorder, palm, jungleTree, fern, wheel, plane, dozer, compressor, fieldGun, gun25pdr, emu, pigeon, chicken, frozenChicken, bear, landingCraft, winch, beachHut, umbrella, deckChair, rodGeo, stripeTex };
+    return { stealthJetV1, pelicanBomb, skinnerBox, shell25, ammoCrate, abbeyRuins, cargoShip, portCrane, container, pickup60s, pickup60sV1, pickupUS, kombi, compactVan, sr71, jetTanker, iceBlock, iceCarrier, iceCarrierV1, protoHut, gameBoard, silkMap, printPress, parcel, pentagonBld, watchtower, barbedFence, u2, airliner, suburbHouse, streetLamp, hangar, bat, batV1, batCanister, fuelTank, barracks, dentalChair, classicBuilding, loftGeo, plate, stealthJet, samMissile, samLauncher, radarVan, mainframe, shelter, parachute, cipherSculpture, archiveShelf, gavel, flag, galleon, nutmeg, balance, dutchHouse, windmill, skyscraper, oldCannon, truck30s, lewisGun, homestead, windpump, wheatClump, drillShip, trawler, submarine, claw, stiltHouse, tent, helicopter, patrolBoat, patrolBoatV1, loudspeaker, reelRecorder, palm, jungleTree, fern, wheel, plane, dozer, compressor, fieldGun, gun25pdr, emu, pigeon, chicken, frozenChicken, bear, bearV2, landingCraft, winch, beachHut, umbrella, deckChair, rodGeo, stripeTex };
   };
 })(typeof window !== 'undefined' ? window : globalThis);
