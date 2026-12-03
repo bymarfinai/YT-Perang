@@ -1,6 +1,7 @@
 // 023 — Project Stargate: two decades of US "psychic spies" (c. 1978–1995).
 //@@SET
-ENVOPT={particles:'leaves',birds:3,wind:1,indoor:[[-40,0,9],[40,0,9]],cloudN:14};
+CINE={light:{sun:1.6,hemi:.5,fill:.85,el:[10,22],exp:1.1},bloom:{amt:.45,th:1},grade:{split:.5,warm:.5,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.6,cool:.4},flash:'#ffe2b0',noHookFlash:true};
+ENVOPT={particles:'leaves',birds:3,wind:1,indoor:[[-40,0,9],[40,0,9]],clouds:false,_cn:14};
 TOWN.forEach(o=>o.visible=false);
 makeGround({kind:'meadow',amp:1,hill:18,pads:[[0,0,24],[-40,0,12],[40,0,12],[70,-10,22]],tufts:1200,rocks:40,seed:23});
 // ---- viewing room (x=-40): dim, desk + lamp, viewer + monitor ----
@@ -39,7 +40,28 @@ const tgtCard=cardMesh(660,700,2.3,(g,s)=>{cardPaper(g,660,700);g.textAlign='cen
 const keyCard=cardMesh(660,700,2.3,(g,s)=>{cardPaper(g,660,700);g.textAlign='center';g.fillStyle='#1b1519';g.font='900 44px Poppins, Arial';g.fillText(s.y20?'20 TAHUN KEMUDIAN...':'CARI KUNCI MOTOR 🔮',330,90);
   g.fillStyle='#e3bf55';g.strokeStyle='#1b1519';g.lineWidth=8;g.beginPath();g.arc(250,360,70,0,7);g.fill();g.stroke();g.fillRect(310,345,200,30);g.strokeRect(310,345,200,30);g.fillRect(450,375,24,40);g.fillRect(490,375,20,30);
   g.font='900 110px Poppins, Arial';g.fillStyle=s.y20?'#c0302f':'#7a3ac0';g.fillText(s.y20?'❓':'✨',330,600)});keyCard.visible=false;scene.add(keyCard);
-Object.assign(Y,{y20:makeYear('20 TAHUN'),y70:makeYear('70-AN'),sg:makeYear('STARGATE'),y95:makeYear('1995'),usd:makeYear('± $20 JUTA')});
+Object.assign(Y,{y20:makeYear('20 TAHUN'),y70:makeYear('70-AN'),sg:makeYear('STARGATE'),y95:makeYear('1995'),usd:makeYear('± $20 JUTA'),rv:makeYear('REMOTE VIEWING'),tS:makeYear('SANDERA'),tP:makeYear('PANGKALAN'),tK:makeYear('KAPAL SELAM'),mirip:makeYear('MIRIP?')});
+makeMist([{c:V(70,0,-120),r:[200,50],n:24,s:[30,60],y:[1,7],op:.3},{c:V(40,0,-60),r:[300,260],n:22,s:[60,120],y:[70,110],op:.45,drift:3}],{seed:23});
+// ---- maquettes on the session desk: target map → "lucky" sketch vs the real thing → the lost motorbike key ----
+const DT=1.05,DM=V(RM.x+.25,DT,RM.z-1);
+const tgt=new THREE.Group();tgt.position.copy(DM);scene.add(tgt);tgt.visible=false;
+{const c=document.createElement('canvas');c.width=512;c.height=320;const g=c.getContext('2d');g.fillStyle='#3f6f8a';g.fillRect(0,0,512,320);g.fillStyle='#b8a878';g.beginPath();g.moveTo(0,40);g.bezierCurveTo(160,20,240,140,330,110);g.bezierCurveTo(420,80,470,180,512,160);g.lineTo(512,0);g.lineTo(0,0);g.fill();
+ g.beginPath();g.moveTo(0,320);g.lineTo(0,250);g.bezierCurveTo(120,210,170,290,260,270);g.lineTo(260,320);g.fill();g.strokeStyle='rgba(40,40,50,.25)';g.lineWidth=1;for(let i=0;i<512;i+=32){g.beginPath();g.moveTo(i,0);g.lineTo(i,320);g.stroke()}for(let j=0;j<320;j+=32){g.beginPath();g.moveTo(0,j);g.lineTo(512,j);g.stroke()}
+ const tx=new THREE.CanvasTexture(c);tx.colorSpace=THREE.SRGBColorSpace;tgt.add(mesh(new THREE.BoxGeometry(.9,.012,.56).translate(0,.006,0),[0,1,2,3,4,5].map(i=>i===2?new THREE.MeshStandardMaterial({map:tx,roughness:.9}):new THREE.MeshStandardMaterial({color:'#6a5a44'}))))}
+const pinM=new THREE.MeshStandardMaterial({color:'#d8382c',roughness:.4}),PINS=[[-.28,-.15],[.08,-.17],[.25,.15]].map(([x,z])=>{const g=new THREE.Group();g.add(mesh(new THREE.CylinderGeometry(.003,.003,.07,6).translate(0,.035,0),new THREE.MeshStandardMaterial({color:'#bbb'})));g.add(mesh(new THREE.SphereGeometry(.012,10,8).translate(0,.072,0),pinM));g.position.set(x,.012,z);tgt.add(g);return g});
+{const hm=new THREE.MeshStandardMaterial({color:'#cdb894'}),rf=new THREE.MeshStandardMaterial({color:'#8a3a2a'});tgt.add(mesh(new THREE.BoxGeometry(.05,.035,.04).translate(-.28,.03,-.08),hm));tgt.add(mesh(new THREE.ConeGeometry(.04,.03,4).rotateY(Math.PI/4).translate(-.28,.062,-.08),rf));
+ [0,1].forEach(i=>tgt.add(mesh(new THREE.BoxGeometry(.05,.025,.035).translate(.05+i*.06,.024,-.1),new THREE.MeshStandardMaterial({color:'#8a9088'}))))}
+const mSub=PK.submarine();{const b=new THREE.Box3().setFromObject(mSub);const L=b.max.x-b.min.x||1;mSub.scale.setScalar(.14/L)}mSub.position.set(.25,.014,.22);tgt.add(mSub);
+const peaks=new THREE.Group();peaks.add(mesh(new THREE.ConeGeometry(.09,.16,5).translate(-.05,.08,0),new THREE.MeshStandardMaterial({color:'#7a8a6a',flatShading:true})));peaks.add(mesh(new THREE.ConeGeometry(.07,.12,5).translate(.08,.06,.02),new THREE.MeshStandardMaterial({color:'#6a7a5a',flatShading:true})));peaks.position.set(DM.x+.18,DT,DM.z+.05);scene.add(peaks);peaks.visible=false;
+const room2=new THREE.Group();room2.position.copy(DM);scene.add(room2);room2.visible=false;
+{const fl=new THREE.MeshStandardMaterial({map:rep(TX.wood,2,1),color:'#a07a52'}),wl=new THREE.MeshStandardMaterial({color:'#c9bfa6'});room2.add(mesh(new THREE.BoxGeometry(.9,.02,.56).translate(0,.01,0),fl));room2.add(mesh(new THREE.BoxGeometry(.9,.3,.02).translate(0,.16,-.27),wl));room2.add(mesh(new THREE.BoxGeometry(.02,.3,.56).translate(-.44,.16,0),wl));
+ room2.add(mesh(new THREE.BoxGeometry(.5,.012,.3).translate(.05,.026,.02),new THREE.MeshStandardMaterial({color:'#8a2a3a',roughness:.95})));
+ const sf=new THREE.MeshStandardMaterial({color:'#4a6a8a',roughness:.8});room2.add(mesh(new THREE.BoxGeometry(.36,.05,.12).translate(.05,.06,-.18),sf));room2.add(mesh(new THREE.BoxGeometry(.36,.1,.04).translate(.05,.1,-.23),sf));[-.17,.17].forEach(x=>room2.add(mesh(new THREE.BoxGeometry(.03,.07,.12).translate(.05+x,.07,-.18),sf)));
+ [[-.12,-.24],[.22,-.24],[-.12,-.12],[.22,-.12]].forEach(([x,z])=>room2.add(mesh(new THREE.BoxGeometry(.012,.035,.012).translate(x,.03,z),new THREE.MeshStandardMaterial({color:'#2a2522'}))))}
+const key=new THREE.Group();{const gm=new THREE.MeshStandardMaterial({color:'#e3bf55',roughness:.3,metalness:.6,emissive:'#3a2a05'});key.add(mesh(new THREE.TorusGeometry(.012,.004,8,16).rotateX(Math.PI/2),gm));key.add(mesh(new THREE.BoxGeometry(.04,.004,.008).translate(.03,0,0),gm));key.add(mesh(new THREE.BoxGeometry(.006,.004,.01).translate(.045,0,.008),gm))}key.position.set(.02,.036,-.085);key.rotation.y=.5;   /* half under the sofa: the audience sees it, the 'psychic' doesn't */room2.add(key);
+const dukun=charCard('viewer',1.8);dukun.scale.setScalar(.1);scene.add(dukun);dukun.visible=false;
+const yrs=cardMesh(640,360,3.4,(g,s)=>{g.clearRect(0,0,640,360);g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';g.font='900 220px Poppins, Arial Black, sans-serif';g.lineWidth=30;g.strokeStyle='#0b0b0b';g.strokeText(s.n,320,140);g.fillStyle='#ffd21f';g.fillText(s.n,320,140);
+  g.font='900 70px Poppins, Arial Black, sans-serif';g.lineWidth=16;g.strokeText('TAHUN',320,305);g.fillStyle='#ffffff';g.fillText('TAHUN',320,305)});yrs.visible=false;scene.add(yrs);
 //@@STORY
 MUSIC_MODE='eerie';PRESET_B='day';
 const PROPER=new Set(['amerika','soviet','stargate']);
@@ -53,10 +75,16 @@ const S=[[0,'h1'],[A('untuk'),'h2'],[A('selama'),'h3'],
 const HOST_SHOTS=['h3','concept','targets','luck','sial','game1','game2','final1','final2'];
 const GLIDE={env:0.8,sial:0.8,final1:0.8};
 CAP_HIDE.push([A('dua',1),A('tahun',1,true)],[A('tahun',2),A('70-an',1,true)],[A('tahun',3),A('1995',1,true)],[A('dua',2),A('dolar',1,true)]);
-const DIPS=[[A('tahun',2),'#ffffff',.22],[A('sialnya'),'#000000',.2],[A('bayangkan'),'#ffffff',.18]];
+const DIPS=[[A('tahun',2),'#0b0d14',.25],[A('sialnya'),'#000000',.2]];
+const IRIS=[[A('bayangkan'),.5],[A('karena'),.5]];
 const FLASHES=[];
 const IMPACTS=[[.05,.04],[A('soviet',1),.05],[A('tahun',1),.05],[A('stargate'),.05],[A('bocor'),.05],[A('berguna'),.07],[A('ditutup'),.06]];
 const subP=t=>V(-6+t*.6,SY+.2,0);
+// Opa at the HQ: the leaky old wooden barracks (front face z≈-6.9)
+const OP=V(68.5,0,-2.4);
+const HS={h3:{c:[3.2,1.5,6.4],c1:[2.9,1.5,5.8],l:[-1.5,2.2,-6],fov:44,roll:3},concept:{c:[-3.4,1.6,6.2],c1:[-3.1,1.6,5.6],l:[1.6,2.2,-6],fov:44,roll:-3},
+  sial:{c:[3.0,1.6,6.2],c1:[2.7,1.6,5.7],l:[-1.4,2.2,-6],fov:42,roll:-3},final1:{c:[-2.6,1.65,6.4],c1:[-2.3,1.7,5.8],l:[1.3,2.2,-6],fov:42,roll:2},final2:{c:[1.0,1.85,3.2],c1:[.9,1.85,2.7],l:[.1,1.95,0],fov:36,roll:0}};
+const OL=a=>V(OP.x+a[0],a[1],OP.z+a[2]);
 function rig(t){
   const s=shotAt(t),lt=t-s.t0,p=seg(t,s.t0,s.t1),sp=smoother(p);
   let r={fov:40,roll:0,dof:0,focus:null,preset:1,pb:'day',creep:.0022,pos:V(0,0,0),look:V(0,0,0)};
@@ -74,9 +102,14 @@ function rig(t){
     case 'sub': O(subP(t),[-16,.7,16],[-11,.6,12],[0,1.8,0]);r.pos.add(CAM.shake(t,.04,1.1,5));r.pb='sea';r.preset=.5;r.fill=1.8;r.fov=44;r.creep=0;break;
     case 'verdict': O(V(SO.x,1.05,SO.z-1.2),[0,1.0,.6],[0,.9,.5],[0,0,-.04]);r.preset=.5;r.pb='golden';r.fill=1.4;r.fov=36;r.creep=0;break;
     case 'eval': O(SO,[0,1.5,6.2],[0,1.5,5.4],[0,1.3,-1.6]);r.preset=.5;r.pb='golden';r.fill=1.5;r.fov=48;r.focus=V(SO.x,1.05,SO.z-1.2);break;
-    case 'final2': O(V(0,0,0),[3.3,1.85,12.2],[3.25,1.85,12.0],[2.95,1.95,9.0]);r.fov=36;r.creep=.004;break;
+    case 'h3': case 'concept': case 'sial': case 'final1': case 'final2': {const h=HS[s.id];r.pos=P3(OL(h.c).toArray(),OL(h.c1).toArray(),sp);r.look=OL(h.l);r.fov=h.fov;r.roll=h.roll;r.pb=s.id==='sial'?'storm':'day';r.creep=.0012;r.focus=OP.clone().add(V(0,1.6,0));r.fstop=2.2}break;
+    case 'targets': {const L=DM.clone().add(V(0,.05,0));r.pos=CAM.iso(L,lerp(24,16,sp),42,lerp(1.5,1.3,sp));r.look=L;r.fov=9;DIM();r.fill=1.6;r.focus=L;r.fstop=2.8}break;   /* target map on the session desk */
+    case 'luck': {const L=DM.clone().add(V(.1,.35,-.5));r.pos=CAM.iso(L,lerp(14,20,sp),16,lerp(2.6,2.4,sp));r.look=L;DIM();r.fill=1.6;r.fov=9;r.focus=DM.clone();r.fstop=2.8}break;
+    case 'game1': {const L=DM.clone().add(V(0,.06,0));r.pos=CAM.iso(L,lerp(28,20,sp),32,lerp(1.05,.85,sp));r.look=L;r.fov=9;DIM();r.fill=1.6;r.focus=L;r.fstop=2.8}break;
+    case 'game2': {const k=smoother(seg(t,A('belum')-.2,s.t1+.1)),K=key.getWorldPosition(V(0,0,0)),L=K.clone().lerp(DM.clone().add(V(.1,.4,-.6)),k);r.pos=CAM.iso(L,lerp(20,16,k),lerp(34,16,k),lerp(.45,2.6,k));r.look=L;r.fov=9;DIM();r.fill=1.6;r.focus=K;r.fstop=2.8}break;
     default: hostCam(r,O,['concept','targets','luck','game1','game2'].includes(s.id));
   }
+  r.pos.add(CAM.hand(t,r.pos,r.look,.003,s.i));
   r.fov*=Math.max(.72,1-r.creep*lt*FPS);
   return {...r,shot:s};
 }
@@ -111,11 +144,17 @@ function ambience(t){const s=shotAt(t).id;const vr=['h1','h2','sit','env','mind'
   if(['eval','verdict'].includes(sid)){eva.forEach((c,i)=>sid==='eval'&&putC(c,SO.x-1+i*2,SO.z-2.4,{expr:sid==='verdict'?(i?'smug':'deadpan'):'focus',look:i?-1:1},t));paper.visible=true;paper.position.set(SO.x,1.05,SO.z-1.2);paper.rotation.set(-Math.PI/2,0,0);redraw(paper,{k:1,what:2,stamp:sid==='verdict'&&t>A('berguna')?1:0})}
   if(sid==='closed'){putC(mon,BX.x-2,BX.z+6,{expr:'sad',armR:[2.6,.4],handR:'open',look:1},t)}
   // cards
-  showC(rvCard,['concept'].includes(sid),HC,t,shS.t0+.1,.8,{k:+((t*.7)%1).toFixed(2)});
-  showC(tgtCard,['targets','luck'].includes(sid),HC,t,shS.t0+.1,.8,{cmp:sid==='luck'?1:0,k:+clamp((t-shS.t0)/2.2).toFixed(2)});
-  showC(keyCard,['game1','game2'].includes(sid),HC,t,A('bayangkan'),.8,{y20:sid==='game2'?1:0});
+  rvCard.visible=tgtCard.visible=keyCard.visible=false;
+  pop3D(Y.rv,t,A('remote'),OP.clone().add(V(.2,3.1,.6)).toArray(),.55,0,sid==='concept');
+  {const onT=sid==='targets',onL=sid==='luck',onG=['game1','game2'].includes(sid);tgt.visible=onT||onL;room2.visible=onG;peaks.visible=onL;dukun.visible=onG;
+   const T0=[A('sandera'),A('pangkalan'),A('kapal',2)];PINS.forEach((p,i)=>{const k=onL?1:clamp((t-T0[i])/.25);p.visible=k>0;p.position.y=.012+(1-backOut(k))*.12});
+   [Y.tS,Y.tP,Y.tK].forEach((y,i)=>{const p=PINS[i].getWorldPosition(V(0,0,0));pop3D(y,t,T0[i],[p.x,p.y+.13,p.z],.038,0,onT)});
+   if(onL){paper.visible=true;paper.position.set(DM.x-.12,DT+.01,DM.z+.05);billboardY(paper);redraw(paper,{k:1,what:2});pop3D(Y.mirip,t,A('mirip'),[DM.x+.03,DT+.42,DM.z+.1],.06,0,true)}else Y.mirip.visible=false;
+   if(onG){dukun.position.set(DM.x-.25,DT+.02,DM.z+.05);billboardY(dukun);redraw(dukun,{expr:'focus',armR:[2.6,1.7],handR:'open',armL:[2.3,1.6],handL:'open',look:1,blink:blinkAt(t)});
+     const yn=sid==='game2'?Math.max(1,Math.min(20,Math.floor(1+19*clamp((t-A('dua',3))/(A('kuncinya')-A('dua',3)))))):0;yrs.visible=yn>0;if(yrs.visible){camera.updateMatrixWorld();const dd=camera.position.distanceTo(V(DM.x,DT,DM.z))*.5,hf=2*dd*Math.tan(THREE.MathUtils.degToRad(camera.fov)/2);yrs.position.copy(camera.position).addScaledVector(V(-.05,.5,.5).unproject(camera).sub(camera.position).normalize(),dd);billboardY(yrs);redraw(yrs,{n:String(yn)});yrs.scale.setScalar(hf*.24/3.4)}   /* sized to the lens: ~24% of frame height */}else yrs.visible=false}
   const ST={h3:'hook',concept:'point',targets:'point',luck:'open',sial:'sad',game1:'point',game2:'shock',final1:'open',final2:'wink'};
-  hostDo(t,shS,HOST_SHOTS.includes(sid),ST[sid]||'point',['luck','game2','final2'].includes(sid));
+  {const h=HS[sid],atDesk=sid==='luck'||(sid==='game2'&&t>A('belum')-.2);const hp=h?[OP.x,OP.z,0]:(atDesk?[RM.x+.6,RM.z-2.3,0]:null);
+   hostDo(t,(sid==='game2')?{t0:A('belum')-.2}:shS,!!hp,ST[sid]||'point',['final2'].includes(sid),hp||undefined)}
   // 3D text
   pop3D(Y.y20,t,A('dua',1),[0,4.6,0],1.4,0,sid==='h3');
   pop3D(Y.y70,t,A('70-an'),[SO.x,3.2,SO.z-3],1.1,0,sid==='y70');
