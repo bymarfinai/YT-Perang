@@ -40,8 +40,9 @@
     "title": "Pesawat yang Sengaja Dibuat Bocor"
   },
   "style": {
-    "bokeh": 0.55,
-    "bokehRad": 24,
+    "lens": true,
+    "fstop": 2,
+    "maxBlur": 0.024,
     "bokehHi": 1
   }
 }

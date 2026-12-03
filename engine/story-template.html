@@ -766,11 +766,13 @@ const normalMat=new THREE.MeshNormalMaterial();
 const post=new THREE.ShaderMaterial({
   uniforms:{tColor:{value:null},tDepth:{value:null},tNormal:{value:null},res:{value:new THREE.Vector2(1,1)},cNear:{value:.1},cFar:{value:600},
     inkPx:{value:2},inkCol:{value:new THREE.Color('#030303')},dofFocus:{value:5},dofAmt:{value:0},flash:{value:0},exposure:{value:1},
-    sat:{value:1.05},vign:{value:.35},aoAmt:{value:.55},aoR:{value:.7},focal:{value:800},dbg:{value:+(new URLSearchParams(location.search).get('dbg')||0)},inkFade:{value:new THREE.Vector2(55,95)},inkAmt:{value:1},bloom:{value:0},bloomThr:{value:.82},dofRad:{value:14},dofTaps:{value:16},bokehHi:{value:0}},
+    sat:{value:1.05},vign:{value:.35},aoAmt:{value:.55},aoR:{value:.7},focal:{value:800},dbg:{value:+(new URLSearchParams(location.search).get('dbg')||0)},inkFade:{value:new THREE.Vector2(55,95)},inkAmt:{value:1},bloom:{value:0},bloomThr:{value:.82},dofRad:{value:14},dofTaps:{value:16},bokehHi:{value:0},phys:{value:0},aper:{value:.03},flen:{value:.05},maxPx:{value:40}},
   depthTest:true,depthWrite:true,depthFunc:THREE.AlwaysDepth,
   vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}`,
   fragmentShader:`
-  uniform sampler2D tColor,tDepth,tNormal;uniform vec2 res;uniform float cNear,cFar,inkPx,dofFocus,dofAmt,flash,exposure,sat,vign,aoAmt,aoR,focal;uniform vec3 inkCol;uniform vec2 inkFade;uniform float dbg,inkAmt,bloom,bloomThr,dofRad,dofTaps,bokehHi;
+  uniform sampler2D tColor,tDepth,tNormal;uniform vec2 res;uniform float cNear,cFar,inkPx,dofFocus,dofAmt,flash,exposure,sat,vign,aoAmt,aoR,focal;uniform vec3 inkCol;uniform vec2 inkFade;uniform float dbg,inkAmt,bloom,bloomThr,dofRad,dofTaps,bokehHi,phys,aper,flen,maxPx;
+  // circle of confusion in RT pixels: thin lens (phys) or the old artistic curve
+  float CPX(float z){if(phys>.5)return min(aper*abs(z-dofFocus)/(max(z,.05)*max(dofFocus-flen,.01))*res.y,maxPx);return clamp(abs(z-dofFocus)/max(z,.3)*1.6,0.,1.)*dofAmt*dofRad;}
   varying vec2 vUv;
   float lin(float d){float z=d*2.-1.;return 2.*cNear*cFar/(cFar+cNear-z*(cFar-cNear));}
   float Z(vec2 uv){return lin(texture2D(tDepth,uv).r);}
@@ -792,10 +794,10 @@ const post=new THREE.ShaderMaterial({
     // depth of field (gather)
     vec3 col=texture2D(tColor,vUv).rgb;float coc=0.;
     if(dofAmt>.001){
-      coc=clamp(abs(z0-dofFocus)/max(z0,.3)*1.6,0.,1.)*dofAmt;
-      if(coc>.02){vec3 acc=col;float wsum=1.;float rad=coc*dofRad;float nT=sqrt(dofTaps);
+      float cp=CPX(z0);float cmax=phys>.5?maxPx:dofRad;coc=cp/cmax;
+      if(cp>1.2){vec3 acc=col;float wsum=1.;float rad=cp/1.8;float nT=sqrt(dofTaps);
         for(int i=0;i<40;i++){if(float(i)>=dofTaps)break;float a=float(i)*2.39996;float r=sqrt(float(i)+.5)/nT;vec2 uv=vUv+vec2(cos(a),sin(a))*r*rad/res*1.8;
-          float zi=Z(uv);float ci=clamp(abs(zi-dofFocus)/max(zi,.3)*1.6,0.,1.)*dofAmt;float w=ci>.05||zi>z0-.2?1.:.15;vec3 sc=texture2D(tColor,uv).rgb;
+          float zi=Z(uv);float ci=CPX(zi)/cmax;float w=ci>.05||zi>z0-.2?1.:.15;vec3 sc=texture2D(tColor,uv).rgb;
           w*=1.+bokehHi*max(dot(sc,vec3(.2126,.7152,.0722))-.7,0.)*6.;acc+=sc*w;wsum+=w;}
         col=acc/wsum;}
     }
@@ -824,6 +826,7 @@ const post=new THREE.ShaderMaterial({
     gl_FragDepth=d0;
   }`
 });
+if(STYLE.lens){post.uniforms.dofTaps.value=40;post.uniforms.bokehHi.value=STYLE.bokehHi??1}
 if(STYLE.bokeh){post.uniforms.dofRad.value=STYLE.bokehRad??24;post.uniforms.dofTaps.value=36;post.uniforms.bokehHi.value=STYLE.bokehHi??1}
 if(SZ){post.uniforms.inkAmt.value=0;post.uniforms.bloom.value=STYLE.bloom??.9;post.uniforms.bloomThr.value=STYLE.bloomThr??.82;post.uniforms.sat.value=STYLE.sat??1.12;post.uniforms.vign.value=.55;post.uniforms.aoAmt.value=.42}
 const postQuad=new THREE.Mesh(new THREE.PlaneGeometry(2,2),post);postQuad.frustumCulled=false;
@@ -1028,7 +1031,10 @@ function update(t){
   post.uniforms.exposure.value=exposure;
   // DOF
   {let dA=R0.dof*(SZ?1.5:1),fo=R0.focus;
-   if(STYLE.bokeh){const B=STYLE.bokeh;dA=Math.max(dA*(1+B*.5),R0.noBokeh?0:B);if(!fo)fo=R0.look}
+   if(STYLE.lens){ // thin-lens depth of field: blur from focal length (fov), f-stop and focus distance
+     if(!fo)fo=R0.look;const f=.036/(2*Math.tan(THREE.MathUtils.degToRad(camera.fov)/2));const N=R0.fstop||STYLE.fstop||2;
+     post.uniforms.phys.value=1;post.uniforms.flen.value=f;post.uniforms.aper.value=f*f/N/.036;post.uniforms.maxPx.value=(STYLE.maxBlur??.024)*post.uniforms.res.value.y;dA=R0.noBokeh?0:1}
+   else if(STYLE.bokeh){const B=STYLE.bokeh;dA=Math.max(dA*(1+B*.5),R0.noBokeh?0:B);if(!fo)fo=R0.look}
    post.uniforms.dofAmt.value=dA;if(fo)post.uniforms.dofFocus.value=camera.position.distanceTo(fo)}
   post.uniforms.cNear.value=camera.near;post.uniforms.cFar.value=camera.far;
   post.uniforms.focal.value=H0/(2*Math.tan(THREE.MathUtils.degToRad(camera.fov)/2));
