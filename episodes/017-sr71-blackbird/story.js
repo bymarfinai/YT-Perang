@@ -1,6 +1,7 @@
 // 017 — SR-71 Blackbird: the spy plane that leaked fuel on purpose.
 //@@SET
-ENVOPT={particles:'dust',birds:3,wind:1,indoor:[[-60,-40,16]],cloudN:14};
+CINE={light:{sun:1.6,hemi:.5,fill:.85,el:[10,24],exp:1.1},bloom:{amt:.4,th:1},grade:{split:.5,warm:.5,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.4,cool:.3},flash:'#ffe2b0',noHookFlash:true};
+ENVOPT={particles:'dust',birds:3,wind:1,indoor:[[-60,-40,16]],clouds:false,_cn:14};
 TOWN.forEach(o=>o.visible=false);
 // ---- terrain: high desert; runway band at z=-40; hangar at (-60,-40) ----
 makeGround({kind:'desert',amp:1.2,hill:22,pads:[[0,0,24],[-60,-40,20]],flatZ:[[-40,16,-200,200]],tufts:700,rocks:160,seed:17});
@@ -40,7 +41,18 @@ const jpCard=cardMesh(620,700,2.3,(g,s)=>{cardPaper(g,620,700);g.lineWidth=9;g.s
   if(k>=1){g.fillStyle='#1b1519';g.font='900 46px Poppins, Arial';g.fillText('...pssst. padam.',310,120)}});jpCard.visible=false;scene.add(jpCard);
 const pantsCard=cardMesh(620,640,2.1,(g,s)=>{cardPaper(g,620,640);g.lineWidth=10;g.strokeStyle='#1b1519';const w=s.fit?1:1.45;g.save();g.translate(310,330);g.scale(w,1);g.fillStyle='#3a5a8a';g.beginPath();g.moveTo(-110,-170);g.lineTo(110,-170);g.lineTo(130,200);g.lineTo(20,200);g.lineTo(0,-40);g.lineTo(-20,200);g.lineTo(-130,200);g.closePath();g.fill();g.restore();g.save();g.translate(310,330);g.scale(w,1);g.beginPath();g.moveTo(-110,-170);g.lineTo(110,-170);g.lineTo(130,200);g.lineTo(20,200);g.lineTo(0,-40);g.lineTo(-20,200);g.lineTo(-130,200);g.closePath();g.restore();g.stroke();
   g.fillStyle='#1b1519';g.font='900 42px Poppins, Arial';g.textAlign='center';g.fillText(s.fit?'🏃 42 KM → PAS!':'KEBESARAN?',310,100)});pantsCard.visible=false;scene.add(pantsCard);
-Object.assign(Y,{y60:makeYear('60-AN'),bird:makeYear('BLACKBIRD'),m3:makeYear('MACH 3+'),km:makeYear('24 KM'),deg:makeYear('± 300°C'),cm:makeYear('+ BEBERAPA CM'),n4k:makeYear('4.000+'),zero:makeYear('0 KENA')});
+Object.assign(Y,{hot:makeYear('MEMUAI!'),gp:makeYear('CELAH → MENETES'),ps:makeYear('PSSST... PADAM'),kb:makeYear('KEBESARAN?'),pas:makeYear('42 KM → PAS!'),y60:makeYear('60-AN'),bird:makeYear('BLACKBIRD'),m3:makeYear('MACH 3+'),km:makeYear('24 KM'),deg:makeYear('± 300°C'),cm:makeYear('+ BEBERAPA CM'),n4k:makeYear('4.000+'),zero:makeYear('0 KENA')});
+makeMist([{c:V(0,0,-140),r:[260,50],n:22,s:[40,80],y:[1,8],op:.26},{c:V(0,0,-60),r:[380,300],n:20,s:[60,120],y:[70,110],op:.36,drift:3}],{seed:17});
+const mS=c=>new THREE.MeshStandardMaterial({color:c,roughness:.55});
+const XST=new THREE.Group();XST.position.set(3.5,0,8.0);XST.rotation.y=-.3;scene.add(XST);XST.visible=false;
+{const w=new THREE.MeshStandardMaterial({map:rep(TX.wood,1,1),color:'#7a5a3a',roughness:.8});XST.add(mesh(new THREE.BoxGeometry(.9,1.2,.6).translate(0,.6,0),w));XST.add(mesh(new THREE.BoxGeometry(.95,.04,.65).translate(0,1.22,0),mS('#e8e2d0')))}
+const XY=1.24;const XP=a=>XST.localToWorld(V(...a)).toArray();
+const XPAN=[...Array(5)].map((_,i)=>{const m=mesh(new THREE.BoxGeometry(.14,.04,.4).translate(0,.02,0),new THREE.MeshStandardMaterial({color:'#2a2e36',roughness:.35,metalness:.5,emissive:'#000000'}));m.position.set(-.34+i*.17,XY+.06,0);XST.add(m);return m});
+const XDRP=[...Array(8)].map((_,i)=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.012,8,6),new THREE.MeshStandardMaterial({color:'#c9b46a',roughness:.1,transparent:true,opacity:.9}));XST.add(m);m.visible=false;return m});
+const XPUD=mesh(new THREE.CircleGeometry(.18,24).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({color:'#8a7a4a',roughness:.05,transparent:true,opacity:.6}));XPUD.position.set(0,XY+.003,.05);XST.add(XPUD);
+const XTRAY=new THREE.Group();{XTRAY.add(mesh(new THREE.CylinderGeometry(.2,.18,.08,28).translate(0,.04,0),mS('#8a8f96')));XTRAY.add(mesh(new THREE.CylinderGeometry(.185,.185,.01,28).translate(0,.07,0),new THREE.MeshStandardMaterial({color:'#5a4a20',roughness:.05,metalness:.2})))}XTRAY.position.set(0,XY,0);XST.add(XTRAY);
+const XMATCH=new THREE.Group();{XMATCH.add(mesh(new THREE.CylinderGeometry(.005,.005,.1,6),mS('#e8d8b0')));XMATCH.add(mesh(new THREE.SphereGeometry(.009,8,6).translate(0,.05,0),mS('#c0262c')));const f=mesh(new THREE.SphereGeometry(.025,10,8).translate(0,.075,0),new THREE.MeshBasicMaterial({color:'#ffb040',toneMapped:false}),false,false);f.scale.set(.7,1.4,.7);f.name='fl';f.layers.set(L_FX);XMATCH.add(f)}XST.add(XMATCH);
+const XPANTS=new THREE.Group();{const m=mS('#3a5a8a');XPANTS.add(mesh(new THREE.BoxGeometry(.3,.08,.12).translate(0,.62,0),m));[-1,1].forEach(k=>{const l=mesh(new THREE.CylinderGeometry(.07,.055,.56,12).translate(0,.3,0),m);l.position.x=k*.075;XPANTS.add(l)})}XPANTS.position.set(0,XY,0);XST.add(XPANTS);
 //@@STORY
 MUSIC_MODE='march';PRESET_B='desert';
 const PROPER=new Set(['lockheed','sr-71','blackbird','jp-7']);
@@ -54,7 +66,8 @@ const S=[[0,'h1'],[A('dan',1),'h2'],
 const HOST_SHOTS=['prob','sol','sial','game1','game2','final1','final2'];
 const GLIDE={};
 CAP_HIDE.push([A('tahun',1),A('60-an',1,true)],[A('tiga'),A('suara',1,true)],[A('dua'),A('kilometer',1,true)],[A('empat',2),A('ribu',1,true)]);
-const DIPS=[[A('tahun',1),'#ffffff',.2],[A('terbang'),'#ffffff',.16],[A('bayangkan'),'#ffffff',.18]];
+const DIPS=[[A('tahun',1),'#0b0d14',.2],[A('terbang'),'#0b0d14',.16]];
+const IRIS=[[A('bayangkan'),.5],[A('karena'),.5]];
 const FLASHES=[];
 const IMPACTS=[[.05,.05],[A('disengaja'),.06],[A('blackbird'),.05],[A('suara'),.06],[A('derajat'),.05],[A('longgar'),.05],[A('terbakar'),.04],[A('kena'),.07],[A('ngebut'),.08],[A('pensiun'),.04]];
 // ---- poses (computed from t; used by both rig and update) ----
@@ -70,6 +83,7 @@ function rig(t){
   const s=shotAt(t),lt=t-s.t0,p=seg(t,s.t0,s.t1),sp=smoother(p);
   let r={fov:40,roll:0,dof:0,focus:null,preset:1,pb:'desert',creep:.0022,pos:V(0,0,0),look:V(0,0,0)};
   const O=(o,a,b,l)=>{r.pos=P3([o.x+a[0],o.y+a[1],o.z+a[2]],[o.x+b[0],o.y+b[1],o.z+b[2]],sp);r.look=V(o.x+l[0],o.y+l[1],o.z+l[2])};const Z=V(0,0,0);
+  const XCAM=()=>{r.pos=P3([3.05,1.8,12.9],[3.03,1.8,12.4],sp);r.look=V(3.05,1.55,8.2);r.fov=44;r.dof=.3;r.focus=V(3.3,1.5,8.2)};
   const HOSTCAM=(card)=>{O(Z,[card?3.9:3.2,1.8,14.4],[card?3.8:3.15,1.8,14.0],[card?3.5:2.85,card?2.2:2.0,8.4]);r.dof=.35;r.focus=V(2.7,1.6,9)};
   const P=bbPose(t,s.id).pos;const B=(a,b,l,fov)=>{r.pos=P3([P.x+a[0],P.y+a[1],P.z+a[2]],[P.x+b[0],P.y+b[1],P.z+b[2]],sp);r.look=V(P.x+l[0],P.y+l[1],P.z+l[2]);if(fov)r.fov=fov};
   switch(s.id){
@@ -82,7 +96,7 @@ function rig(t){
     case 'expand': B([0,7,44],[0,6.5,40],[0,.5,0],40);r.pb='golden';r.creep=0;break;
     case 'gaps': B([-2.4,-.5,6.4],[-3,-.6,5.4],[-1.4,-.9,0],36);r.creep=0;r.dof=.3;r.focus=P.clone().add(V(-1,-1.2,1.8));break;
     case 'seal': B([6,3,10],[4,2.6,8.6],[0,.2,0],40);r.pb='golden';break;
-    case 'jp7': O(Z,[3.3,1.9,13.6],[3.3,1.9,13.0],[3.3,2.0,8.4]);r.creep=.0012;break;
+    case 'jp7': O(Z,[3.75,1.85,10.6],[3.72,1.83,10.3],[3.5,1.45,8.0]);r.creep=.0012;r.fov=40;break;
     case 'takeoff': B([-14,1.6,12],[-10,2.2,13],[2,.6,0],48);r.creep=0;break;
     case 'refuel': {const T=tkPos(t);r.pos=P3([P.x-26,P.y-6,P.z+9],[P.x-22,P.y-5,P.z+8],sp);r.look=P.clone().lerp(T,.45);r.fov=46;r.pb='golden';r.creep=0;break}
     case 'speed': B([14,1.5,-9],[10,1,-8],[0,0,0],44);r.pb='golden';r.roll=5;break;
@@ -90,7 +104,7 @@ function rig(t){
     case 'ngebut': B([-14,.6,6],[-26,.8,9],[0,0,0],42);r.pb='golden';r.creep=0;r.roll=Math.sin(t*30)*.6;break;
     case 'retire': O(HG,[0,2.2,15],[0,2.3,13],[0,1.8,-4]);r.preset=.45;r.fov=44;break;
     case 'final2': O(Z,[3.3,1.85,12.2],[3.25,1.85,12.0],[2.95,1.95,9.0]);r.fov=36;r.creep=.004;break;
-    default: HOSTCAM(['sol','prob','game1','game2'].includes(s.id));
+    default: if(['sol','prob','game1','game2'].includes(s.id))XCAM();else HOSTCAM(false);
   }
   r.fov*=Math.max(.72,1-r.creep*lt*FPS);
   return {...r,shot:s};
@@ -102,6 +116,7 @@ const SFX_EVENTS=[
   [A('memuai'),(S,w)=>S.creak(w,.6)],[A('longgar'),(S,w)=>S.clang(w,700,.2)],[A('menetes'),(S,w)=>{S.splash(w);S.click(w+.3)}],[A('sempurna'),(S,w)=>S.clang(w,900,.3)],[A('terbakar'),(S,w)=>S.pop(w)],
   [A('jadi',2),(S,w)=>{S.jet(w,3);S.whoosh(w+1.4)}],[A('tanker'),(S,w)=>S.clang(w,400,.3)],[A('senjata'),(S,w)=>S.timpani(w)],[A('rudal'),(S,w)=>{S.whoosh(w);S.whoosh(w+.4)}],[A('kena'),(S,w)=>S.thud(w,.8)],
   [A('ngebut'),(S,w)=>{S.jet(w,1.8);S.whoosh(w)}],[A('sialnya'),(S,w)=>S.whoosh(w)],[A('pensiun'),(S,w)=>S.thud(w,.6)],[A('bayangkan'),(S,w)=>S.pop(w)],[A('maraton'),(S,w)=>S.pop(w)],[A('karena')-.15,(S,w)=>S.whoosh(w)],
+  /*explainer-sfx*/...[[A('memuai'),(S,w)=>S.creak(w,.8)],[A('menetes'),(S,w)=>{S.bubbles(w,4,.3)}],[A('sulit'),(S,w)=>{S.splash(w,.25);S.steam(w+.1,.6,.4)}],[A('bayangkan')+.1,(S,w)=>S.pop(w,.6)],[A('maraton'),(S,w)=>{S.steps(w-.6,4,.3,.4);S.pop(w+.4)}]].filter(e=>e[0]>.3),
 ];
 /* ambience beds per location (camera position → set) */
 function ambBeds(t){let p;try{p=rig(t).pos}catch(e){return {wind:.4}}if(!p)return {wind:.4};if(p.y>80)return {wind:.6};const R=[[HG,20,{room:.35,hum:.3}],[RW,60,{wind:.45}]];for(const [c,r,b] of R){const dx=p.x-c.x,dz=p.z-c.z;if(dx*dx+dz*dz<r*r)return b}return {wind:.4}}
@@ -139,9 +154,13 @@ function ambience0(t){const s=shotAt(t).id;return{engine:['mach','alt','heat','e
   // cards
   const show=(card,on,pos,t0,base=1,st)=>{card.visible=on;if(!on)return;card.position.copy(pos);billboardY(card);popCard(card,t,t0,base);if(st)redraw(card,st)};
   const HC=V(3.7,1.9,7.4),CPc=V(3.3,1.0,7.6);
-  if(sid==='sol')show(panelCard,true,HC,shS.t0+.1,.8,{hot:0,k:+((t*.8)%1).toFixed(2)});else if(sid==='prob')show(panelCard,true,HC,shS.t0+.1,.8,{hot:1});else panelCard.visible=false;
-  show(jpCard,sid==='jp7',CPc,shS.t0,1,{k:+clamp((t-A('sulit'))/1.2).toFixed(2)});
-  if(['game1','game2'].includes(sid))show(pantsCard,true,HC,A('bayangkan'),.8,{fit:sid==='game2'?1:0});else pantsCard.visible=false;
+  panelCard.visible=jpCard.visible=pantsCard.visible=false;
+  {const pn=sid==='prob'||sid==='sol',jp=sid==='jp7',gm=['game1','game2'].includes(sid);XST.visible=pn||jp||gm;if(XST.visible){XST.scale.setScalar(Math.max(.01,backOut(clamp((t-(gm?A('bayangkan'):shS.t0+.1))/.3))));
+     const hot=sid==='prob'?smoother(seg(t,A('memanaskan'),A('memuai')+.6)):0;XPAN.forEach((m,i)=>{m.visible=pn;m.position.x=(-.34+i*.17)*(1-hot*.12);m.scale.x=1+hot*.12;m.material.emissive.setRGB(hot*.7,hot*.2,0)});
+     XDRP.forEach((d,i)=>{d.visible=sid==='sol';if(d.visible){const ph=(t*1.4+i/8)%1;d.position.set(-.255+(i%4)*.17,XY+.05-ph*.0,0);d.position.y=XY+.06-ph*.05;d.scale.setScalar(1-ph*.5)}});XPUD.visible=sid==='sol';XPUD.scale.setScalar(.5+.5*clamp((t-shS.t0)/2));
+     XTRAY.visible=XMATCH.visible=jp;if(jp){const k=smoother(seg(t,A('sulit')-.3,A('sulit')+.3));XMATCH.position.set(.02,XY+lerp(.45,.1,k),0);XMATCH.rotation.z=k*1.2;const fl=XMATCH.getObjectByName('fl');fl.visible=k<.95;fl.scale.set(.7,1.4+Math.sin(t*30)*.2,.7)}
+     XPANTS.visible=gm;if(gm){const fit=sid==='game2'?smoother(seg(t,A('maraton')-.2,A('maraton')+.6)):0;XPANTS.scale.set(lerp(1.5,1,fit),1,lerp(1.4,1,fit))}}
+   pop3D(Y.hot,t,A('memuai'),XP([0,1.75,0]),.12,-.3,sid==='prob');pop3D(Y.gp,t,A('menetes'),XP([0,1.65,0]),.12,-.3,sid==='sol');pop3D(Y.ps,t,A('sulit')+.5,XP([0,1.75,0]),.12,-.3,jp);pop3D(Y.kb,t,A('kebesaran'),XP([0,2.15,0]),.12,-.3,sid==='game1');pop3D(Y.pas,t,A('maraton'),XP([0,2.15,0]),.12,-.3,sid==='game2')}
   // Opa
   const showH=HOST_SHOTS.includes(sid);host.visible=showH;hostShadow.visible=showH;
   if(showH){let hp=[2.7,9.0],st={expr:'smirk'};
