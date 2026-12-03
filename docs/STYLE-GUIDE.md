@@ -168,6 +168,8 @@ Tambahan prop (episode 004–013): `PK.cipherSculpture`, `archiveShelf`, `gavel`
 
 **Aset utama yang sudah dibangun ulang mendekati aslinya (3 Des 2026):** `patrolBoat` = PCF Swift Boat Mk I (15,24 × 3,99 m; lama `patrolBoatV1`), `pelicanBomb` = rangka Bat/Pelican (sayap tinggi, ekor H dengan sirip ujung), `iceCarrier` = Habakkuk II (rasio lebar/panjang 0,15, lambung kapal, pulau di kanan, 26 nacelle motor; lama `iceCarrierV1`), `kombi` = VW T1 (4,28 m, kaca depan terbelah, muka V dua warna), `pickup60s` = pikap T1 (lama `pickup60sV1`), `pickupUS` = pikap AS awal 60-an (proporsi F-100 Styleside), `gun25pdr` = QF 25-pounder dengan platform tembak bundar. Helper bodi mobil: `carLoft()` + `carWheels()` (lubang roda gelap). Semua tanpa logo/insignia.
 
+**Hewan 3D 1:1 (3 Des 2026, contoh `PK.emu`):** model dalam meter dari data ukuran asli; badan elipsoid + ratusan helai bulu pipih yang mengikuti tangen permukaan (di-merge per warna); leher/ekor = rantai `CapsuleGeometry`, kepala dijaga datar; kaki 2 ruas dengan IK di `userData.pose({running, run, peck, look, angry, helmet})`; tiap ekor punya rig sendiri dan menghadap arah gerak. Uji dulu di episode 9xx (contoh `906-emu-25d`) sebelum mengganti episode asli. Kartu 2D tetap untuk close-up berekspresi; gaya 2.5D berlapis sudah diuji dan tidak dipakai.
+
 ## 12. Arsitektur `story.js` (episode 004 ke atas)
 - File `episodes/NNN-slug/story.js` dengan empat bagian `//@@SET`, `//@@STORY`, `//@@SFX`, `//@@UPDATE`, disuntik ke `engine/story-template.html`.
 - SET: sembunyikan `TOWN`, bangun set berjauhan (origin untuk spot Opa, x/z ±40–120 untuk set lain). STORY: `MUSIC_MODE`, `PRESET_B`, `S`, `HOST_SHOTS`,
