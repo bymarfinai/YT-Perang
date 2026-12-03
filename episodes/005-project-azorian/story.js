@@ -1,6 +1,7 @@
 // 005 — Project Azorian: Glomar Explorer, the claw "Clementine", and K-129.
 //@@SET
-ENVOPT={indoor:[[-90,0,16]],particles:'marine',birds:3,wind:.8,cloudN:12};
+CINE={light:{sun:1.6,hemi:.5,fill:.85,el:[10,22],exp:1.1},bloom:{amt:.45,th:1},grade:{split:.5,warm:.5,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.5,cool:.35},flash:'#ffe2b0',noHookFlash:true};
+ENVOPT={indoor:[[-90,0,16]],particles:'marine',birds:3,wind:.8,clouds:false,_cn:12};
 TOWN.forEach(o=>o.visible=false);
 const SEA_Y=0,BED_Y=-60;
 // ---- ocean surface (animated waves, seen from above and below) ----
@@ -66,7 +67,35 @@ const machineCard=cardMesh(440,600,2.2,(g,s)=>{const k=s.k||0;g.beginPath();g.ro
 const glomarCard=cardMesh(640,360,1.5,(g,s)=>{const k=s.k||0;cardPaper(g,640,360,'#f3e8cc');g.fillStyle='#1b1519';g.textAlign='center';g.font='900 44px Poppins, Arial';g.fillText('KAMI TIDAK BISA',320,120);g.fillText('MEMBENARKAN...',320,175);
   if(k>0){g.globalAlpha=Math.min(1,k*2);g.fillStyle='#b3262c';g.fillText('...ATAU MEMBANTAH',320,250);g.globalAlpha=1}g.font='700 22px Poppins, Arial';g.fillStyle='rgba(27,21,25,.6)';g.fillText('— jawaban resmi, 1975',320,310)});
 [sonarCard,blueCard,machineCard,glomarCard].forEach(c=>{c.visible=false;scene.add(c)});
-Object.assign(Y,{y68:makeYear('1968'),km:makeYear('5 KM'),t1:makeYear('GLOMAR'),t2:makeYear('EXPLORER'),cl:makeYear('CLEMENTINE'),y74:makeYear('1974'),usd:makeYear('$800 JUTA')});
+makeMist([{c:V(0,0,-160),r:[260,50],n:22,s:[40,80],y:[1,8],op:.3},{c:V(0,0,-60),r:[380,300],n:20,s:[60,120],y:[70,110],op:.4,drift:3}],{seed:5});
+const fxB=(c,o=1)=>new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:o,depthWrite:false,toneMapped:false,side:THREE.DoubleSide});
+// ---- sonar sweep laid on the sea (found) ----
+const SON=new THREE.Group();SON.position.set(0,.45,6);scene.add(SON);SON.visible=false;
+{[2.2,4.4,6.6].forEach(rr=>SON.add(new THREE.Mesh(new THREE.RingGeometry(rr-.06,rr+.06,64).rotateX(-Math.PI/2),fxB('#5aff96',.55))));
+ const sw=new THREE.Mesh(new THREE.CircleGeometry(6.6,32,0,.7).rotateX(-Math.PI/2),fxB('#5aff96',.28));sw.name='sweep';SON.add(sw);
+ const pg=new THREE.Mesh(new THREE.SphereGeometry(.35,16,12),fxB('#ffef5a'));pg.name='ping';pg.position.set(3.2,.2,-2.4);SON.add(pg);
+ const pr=new THREE.Mesh(new THREE.RingGeometry(.5,.62,40).rotateX(-Math.PI/2),fxB('#ffef5a',.8));pr.name='pr';pr.position.copy(pg.position);SON.add(pr)}
+SON.traverse(o=>{o.layers.set(L_FX);o.renderOrder=15});
+// ---- press room: model of the "mining ship" on a display stand next to Hughes (tycoon) ----
+const MODEL=new THREE.Group();MODEL.position.set(PR.x+.75,0,PR.z+.6);scene.add(MODEL);MODEL.visible=false;
+{const w=new THREE.MeshStandardMaterial({map:rep(TX.wood,1,1),color:'#6a4a30',roughness:.7});MODEL.add(mesh(new THREE.BoxGeometry(1.3,.95,.6).translate(0,.475,0),w));
+ MODEL.add(mesh(new THREE.BoxGeometry(1.25,.05,.55).translate(0,.97,0),new THREE.MeshStandardMaterial({color:'#2f5f9a',roughness:.4})));
+ const sm=PK.drillShip();sm.scale.setScalar(1.15/38.8);sm.position.set(0,1.02,0);sm.name='mship';MODEL.add(sm)}
+// ---- claw machine on the pier (analogy): the prize is a tiny K-129 ----
+const CM=new THREE.Group();CM.position.set(1.95,1.0,19.1);CM.rotation.y=-.35;scene.add(CM);CM.visible=false;
+{const red=new THREE.MeshStandardMaterial({color:'#d8324e',roughness:.45}),dk=new THREE.MeshStandardMaterial({color:'#1b1519',roughness:.6}),gold=new THREE.MeshStandardMaterial({color:'#e8b840',metalness:.5,roughness:.35});
+ CM.add(mesh(new THREE.BoxGeometry(.78,.82,.78).translate(0,.41,0),red));CM.add(mesh(new THREE.BoxGeometry(.8,.04,.8).translate(0,.84,0),gold));
+ CM.add(mesh(new THREE.BoxGeometry(.78,.2,.78).translate(0,1.72,0),red));CM.add(mesh(new THREE.BoxGeometry(.8,.04,.8).translate(0,1.6,0),gold));
+ [[-.37,-.37],[.37,-.37],[-.37,.37],[.37,.37]].forEach(([x,z])=>CM.add(mesh(new THREE.BoxGeometry(.04,.78,.04).translate(x,1.22,z),gold)));
+ const gl=mesh(new THREE.BoxGeometry(.74,.76,.74).translate(0,1.22,0),new THREE.MeshStandardMaterial({color:'#bfe6ff',transparent:true,opacity:.14,roughness:.05,depthWrite:false}),false,false);CM.add(gl);
+ CM.add(mesh(new THREE.BoxGeometry(.5,.06,.2).translate(0,.86,.33),dk));CM.add(mesh(new THREE.CylinderGeometry(.012,.012,.12,6).translate(-.1,.95,.33),dk));CM.add(mesh(new THREE.SphereGeometry(.035,10,8).translate(-.1,1.02,.33),new THREE.MeshStandardMaterial({color:'#e8222e'})));
+ CM.add(mesh(new THREE.CylinderGeometry(.035,.035,.02,14).rotateX(Math.PI/2).translate(.1,.88,.42),new THREE.MeshStandardMaterial({color:'#f2c94c'})));
+ const pc=['#f2c94c','#7ad17a','#a07ad1','#f28c4c','#5a9ad1','#e86a8a'],r=rng(55);for(let i=0;i<16;i++){const b=mesh(new THREE.SphereGeometry(.06+r()*.03,12,10),new THREE.MeshStandardMaterial({color:pc[i%6],roughness:.8}));b.position.set((r()-.5)*.6,.9+r()*.07,(r()-.5)*.6);if(Math.hypot(b.position.x+.05,b.position.z)<.16)continue;CM.add(b)}}
+{const L=new THREE.PointLight('#fff2d0',6,1.6,1.2);L.position.set(0,1.5,.2);CM.add(L);const ml=mesh(new THREE.BoxGeometry(.6,.1,.02).translate(0,1.72,.4),new THREE.MeshBasicMaterial({color:'#ffd21f',toneMapped:false}));CM.add(ml)}
+const cmClaw=PK.claw();cmClaw.scale.setScalar(.14/8);CM.add(cmClaw);
+const cmWire=mesh(new THREE.CylinderGeometry(.004,.004,1,4).translate(0,-.5,0),new THREE.MeshStandardMaterial({color:'#2a2a2a'}));CM.add(cmWire);
+const cmSub=PK.submarine();cmSub.scale.setScalar(.36/20.1);CM.add(cmSub);
+Object.assign(Y,{q1:makeYear('TIDAK MEMBENARKAN...'),q2:makeYear('...ATAU MEMBANTAH'),k129:makeYear('K-129'),mine:makeYear('PENAMBANG NODUL?'),y68:makeYear('1968'),km:makeYear('5 KM'),t1:makeYear('GLOMAR'),t2:makeYear('EXPLORER'),cl:makeYear('CLEMENTINE'),y74:makeYear('1974'),usd:makeYear('$800 JUTA')});
 //@@STORY
 MUSIC_MODE='spy';PRESET_B='sea';
 const PROPER=new Set(['cia','soviet','samudra','pasifik','howard','hughes','glomar','explorer','clementine','juli','amerika','k-129']);
@@ -82,7 +111,8 @@ const S=[[0,'h1'],[A('buat'),'h2'],[A('dari',1),'h3'],
 const HOST_SHOTS=['h3','problem','machine1','machine2','final1','final2','final3'];
 const GLIDE={problem:0.8,mining2:0.8,clem:0.8,strain:0.8,machine2:0.8,press2:0.8,quote2:0.8,final2:0.8};
 CAP_HIDE.push([A('1968'),A('1968',1,true)],[A('lima'),A('kilometer',1,true)],[A('hughes',2),A('explorer',1,true)],[A('clementine'),A('clementine',1,true)],[A('juli'),A('1974',1,true)],[A('delapan'),A('dolar',1,true)],[A('kami'),A('membantah',1,true)]);
-const DIPS=[[A('tahun'),'#000000',.2],[A('kedalamannya'),'#03101c',.3],[A('juli'),'#ffffff',.3],[A('saat'),'#000000',.25]];
+const DIPS=[[A('tahun'),'#000000',.2],[A('kedalamannya'),'#03101c',.3],[A('juli'),'#0b0d14',.3],[A('saat'),'#000000',.25]];
+const IRIS=[[A('bayangkan'),.5],[A('karena'),.5]];
 const FLASHES=[];
 const K={grip:A('mencengkeram'),lift0:A('untungnya'),snap:A('patah'),fall:A('jatuh')};
 const IMPACTS=[[.05,.05],[A('buat')+.3,.08],[A('dari',1),.05],[t_hookEnd,.04],[A('tenggelam'),.06],[A('glomar'),.06],[A('clementine'),.06],[K.grip,.08],[K.snap,.12],[A('dasar',3)+.4,.08],[A('membantah'),.06]];
@@ -108,7 +138,7 @@ function rig(t){
     case 'pac': r.pos=P3([-60,40,60],[-50,36,50],sp);r.look=V(0,0,0);r.fov=50;r.preset=0;r.creep=0;break;
     case 'depth': deep();r.pos=P3([6,-8,6],[6,-48,6],sp);r.look=P3([0,-14,0],[0,BED_Y,0],sp);r.fov=50;r.creep=0;break;
     case 'search': r.pos=P3([-20,8,40],[-19,8.5,37],sp);r.look=V(-36,2,20);r.fov=42;r.pb='night';r.preset=1;break;
-    case 'found': r.pos=P3([2,2.0,24.6],[1.8,2.0,24.0],sp);r.look=V(.3,2.1,19.6);r.fov=44;r.pb='dusk';r.preset=.6;break;
+    case 'found': r.pos=P3([6,10,30],[5,9,28],sp);r.look=V(.5,0,5);r.fov=44;r.pb='dusk';r.preset=.6;break;
     case 'problem': r.pos=P3([3.0,1.7,24.4],[2.7,1.7,24.0],sp);r.look=V(.4,1.6,20);r.fov=40;r.pb='dusk';r.preset=.6;break;
     case 'reveal': r.pos=P3([60,14,40],[48,10,32],sp);r.look=V(0,6,0);r.fov=44;break;
     case 'tycoon': r.pos=P3([PR.x+2.6,1.7,PR.z+4.2],[PR.x+2.2,1.7,PR.z+3.8],sp);r.look=V(PR.x+.2,1.6,PR.z+.6);r.fov=40;r.dof=.4;r.focus=V(PR.x-.6,1.4,PR.z+.6);break;
@@ -127,8 +157,8 @@ function rig(t){
     case 'strain': deep();r.pos=V(11,c.y-2.5,13);r.look=V(-2,c.y-3,0);r.fov=40;r.roll=-6;r.creep=.005;break;
     case 'snap': deep();r.pos=V(-13,c.y-3,11);r.look=V(-3,c.y-4,0);r.fov=44;r.roll=5;break;
     case 'fall': {deep();const a=aftAt(t);r.pos=V(a.x+9,Math.max(BED_Y+3,a.y+5),a.z+12);r.look=a;r.fov=48;}break;
-    case 'machine1': r.pos=P3([3.0,1.7,24.4],[2.7,1.7,24.0],sp);r.look=V(1.0,1.8,19.4);r.fov=42;r.pb='dusk';r.preset=.6;break;
-    case 'machine2': r.pos=P3([2.4,2.1,23.6],[2.3,2.1,23.3],sp);r.look=V(1.6,2.0,19.2);r.fov=38;r.pb='dusk';r.preset=.6;break;
+    case 'machine1': r.pos=P3([1.35,1.8,26.4],[1.3,1.8,25.8],sp);r.look=V(1.3,1.7,19.6);r.fov=42;r.pb='dusk';r.preset=.6;break;
+    case 'machine2': r.pos=P3([2.65,2.35,21.1],[2.55,2.3,20.8],sp);r.look=V(1.95,2.15,19.1);r.fov=38;r.creep=.002;r.pb='dusk';r.preset=.6;break;
     case 'cost': r.pos=P3([-20,10,26],[-16,8,22],sp);r.look=V(0,7,0);r.fov=46;r.pb='dusk';r.preset=.8;break;
     case 'press1': r.pos=P3([PR.x+4.8,1.9,PR.z+7],[PR.x+4.4,1.9,PR.z+6.4],sp);r.look=V(PR.x,1.6,PR.z-1);r.fov=42;break;
     case 'press2': r.pos=P3([PR.x+.6,1.7,PR.z+2.6],[PR.x+.5,1.7,PR.z+2.2],sp);r.look=V(PR.x,1.7,PR.z-1.2);r.fov=36;r.dof=.5;r.focus=V(PR.x,1.6,PR.z-1.3);break;
@@ -195,10 +225,19 @@ function ambience(t){const sid=shotAt(t).id;return{engine:['lift','strain','pipe
   if(['press1','press2','quote1','quote2'].includes(sid)){put(spoke,PR.x,PR.z-1.5,{expr:sid.startsWith('quote')?'deadpan':'stern',talk:speaking(t)?+(.3+.6*Math.abs(Math.sin(t*13))).toFixed(1):0,armL:[.4,.3],armR:[.4,.3]});
     if(sid==='press1'){[[-3.2,2.4],[-1.8,3.4],[1.8,3.4],[3.2,2.4]].forEach(([x,z],i)=>{const c=i?reps[i-1]:rep1;if(c){put(c,PR.x+x,PR.z+z,i?null:{expr:'grin',armR:[2.2,.6],handR:'camera'})}})}}
   // effect cards
-  sonarCard.visible=sid==='found';if(sonarCard.visible){sonarCard.position.set(.2,2.3,19.4);billboardY(sonarCard);popCard(sonarCard,t,shS.t0);redraw(sonarCard,{k:+seg(t,shS.t0,shS.t1).toFixed(2)})}
-  blueCard.visible=sid==='tycoon';if(blueCard.visible){blueCard.position.set(PR.x+1.0,1.9,PR.z-.2);billboardY(blueCard);popCard(blueCard,t,A('pura-pura'))}
-  machineCard.visible=sid==='machine1'||sid==='machine2';if(machineCard.visible){machineCard.position.set(1.6,1.9,19.2);billboardY(machineCard);popCard(machineCard,t,A('bayangkan'));redraw(machineCard,{k:+seg(t,A('bayangkan'),A('dingin')).toFixed(2)})}
-  glomarCard.visible=sid==='quote1'||sid==='quote2';if(glomarCard.visible){glomarCard.position.set(PR.x+.2,2.9,PR.z-.6);billboardY(glomarCard);popCard(glomarCard,t,A('kami'));redraw(glomarCard,{k:+clamp((t-A('atau'))/.4).toFixed(2)})}
+  sonarCard.visible=blueCard.visible=machineCard.visible=glomarCard.visible=false;
+  {const on=sid==='found';SON.visible=on;if(on){const k=seg(t,shS.t0,shS.t1);SON.scale.setScalar(Math.max(.01,backOut(clamp((t-shS.t0)/.4))));SON.getObjectByName('sweep').rotation.y=-k*Math.PI*4;const pk=clamp((t-shS.t0-.6)/.3);const pg=SON.getObjectByName('ping'),pr=SON.getObjectByName('pr');pg.visible=pr.visible=pk>0;pg.scale.setScalar(Math.max(.01,backOut(pk)*(1+.15*Math.sin(t*12))));const ph=(t*1.2)%1;pr.scale.setScalar(1+ph*3);pr.material.opacity=.8*(1-ph)}
+   pop3D(Y.k129,t,shS.t0+.7,[3.2,3.4,3.6],1.8,0,on)}
+  {const on=sid==='tycoon';MODEL.visible=on;if(on){const k=clamp((t-shS.t0-.2)/.3);MODEL.scale.setScalar(Math.max(.01,backOut(k)));MODEL.getObjectByName('mship').rotation.y=(t-shS.t0)*.5}pop3D(Y.mine,t,A('pura-pura'),[PR.x+.75,1.75,PR.z+.6],.16,0,on)}
+  {const on=sid==='machine1'||sid==='machine2';CM.visible=on;if(on){const t0=A('bayangkan')+.2,tg=A('mesin')+.3,tl=A('dengan',1),td=A('dingin')-.6;
+     const dn=smoother(seg(t,t0,tg)),up=smoother(seg(t,tg+.15,tl)),cy=1.5-.42*dn+.32*up,g=smoother(seg(t,tg-.1,tg+.15));
+     cmClaw.position.set(-.05+.05*Math.sin(t*2)*(1-dn),cy,0);cmClaw.userData.setGrip(t>td?0:g);cmWire.position.set(cmClaw.position.x,1.6,0);cmWire.scale.y=Math.max(.01,1.6-cy-.06);
+     const fall=smoother(seg(t,td,td+.45));const held=t>tg&&t<td;cmSub.position.set(t<tg?-.05:cmClaw.position.x,t<tg?.93:(held?cy-.13:lerp(cy-.13,.93,fall*fall)),0);cmSub.rotation.z=t>=td?-fall*.5:0;
+     CM.scale.setScalar(Math.max(.01,backOut(clamp((t-A('bayangkan'))/.3))))}}if(sonarCard.visible){sonarCard.position.set(.2,2.3,19.4);billboardY(sonarCard);popCard(sonarCard,t,shS.t0);redraw(sonarCard,{k:+seg(t,shS.t0,shS.t1).toFixed(2)})}
+  if(0){blueCard.position.set(PR.x+1.0,1.9,PR.z-.2);billboardY(blueCard);popCard(blueCard,t,A('pura-pura'))}
+  if(0){machineCard.position.set(1.6,1.9,19.2);billboardY(machineCard);popCard(machineCard,t,A('bayangkan'));redraw(machineCard,{k:+seg(t,A('bayangkan'),A('dingin')).toFixed(2)})}
+  pop3D(Y.q1,t,A('kami'),[PR.x+.1,3.6,PR.z-1.3],.42,0,sid==='quote1'||sid==='quote2');pop3D(Y.q2,t,A('atau'),[PR.x+.1,3.05,PR.z-1.3],.42,0,sid==='quote1'||sid==='quote2');
+  if(0){glomarCard.position.set(PR.x+.2,2.9,PR.z-.6);billboardY(glomarCard);popCard(glomarCard,t,A('kami'));redraw(glomarCard,{k:+clamp((t-A('atau'))/.4).toFixed(2)})}
   // Opa Jenderal on the deck of the ship at dusk (z≈20: on a small pier platform in front)
   const showH=HOST_SHOTS.includes(sid);host.visible=showH;hostShadow.visible=showH;
   if(showH){let hp=[.6,20],st={expr:'smirk'};
