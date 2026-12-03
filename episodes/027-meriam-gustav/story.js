@@ -1,10 +1,13 @@
 // 027 — Schwerer Gustav: the 1,350-tonne railway gun that fired only a few dozen times. No insignia; educational tone.
 //@@SET
-ENVOPT={particles:'dust',birds:4,wind:1,indoor:[[-60,0,14]],cloudN:16};
+// mode sinematik (resep Motion-Format diterjemahkan ke engine kita): satu kunci cahaya rendah + fill dingin, bloom, split-tone, grain, asap lembut
+CINE={light:{sun:1.7,hemi:.45,fill:.9,el:[10,20],exp:1.12},bloom:{amt:.5,th:1},grade:{split:.55,warm:.55,grain:.05,ca:.003,con:.35},softFx:true,fog:{k:1.8,cool:.45},flash:'#ffd9a0',noHookFlash:true};
+ENVOPT={particles:'dust',birds:4,wind:1,indoor:[[-60,0,14]],clouds:false};   // soft stratus billboards below instead of faceted clouds
 TOWN.forEach(o=>o.visible=false);
-makeGround({kind:'grass',amp:1.4,hill:26,pads:[[0,0,24],[60,-10,62],[-60,0,18],[244,-57,34]],flatZ:[[-10,8,0,200]],tufts:900,rocks:160,seed:27});
+const GRD=makeGround({kind:'grass',size:560,cx:90,amp:1.4,hill:26,pads:[[0,0,24],[60,-10,62],[-60,0,18],[244,-57,34],[121,-26,36],[183,-41,36],[150,-33,36],[213,-49,36]],flatZ:[[-10,8,0,200]],tufts:900,rocks:160,seed:27});
 // ---- the gun on its double track (x=60, firing toward +x/-z) ----
-const GN=V(60,0,-10);const gun=PK.railGun({scale:1,track:90});const MZ=(e,ext=0)=>V(-1+(24+ext)*Math.cos(e),8.3+(24+ext)*Math.sin(e),0).applyAxisAngle(V(0,1,0),.25);const GL=(x,y,z)=>V(x,y,z).applyAxisAngle(V(0,1,0),.25).add(GN);gun.position.copy(GN);gun.rotation.y=.25;scene.add(gun);   // 1:1 — 47 m long
+GRD.mesh.material.color.set('#d9c89c');['tufts'].forEach(k=>{const o=GRD[k];o&&o.traverse&&o.traverse(m=>{if(m.material&&m.material.color)m.material.color.multiply(new THREE.Color('#d9c89c'))})});   // late-summer field: warm, not neon green
+const GN=V(60,0,-10);const gun=PK.railGun({scale:1,track:90,color:'#808576'});const MZ=(e,ext=0)=>V(-1+(24+ext)*Math.cos(e),8.3+(24+ext)*Math.sin(e),0).applyAxisAngle(V(0,1,0),.25);const GL=(x,y,z)=>V(x,y,z).applyAxisAngle(V(0,1,0),.25).add(GN);gun.position.copy(GN);gun.rotation.y=.25;scene.add(gun);   // 1:1 — 47 m long
 const gunL=new THREE.PointLight('#fff0d0',0,60,1.2);gunL.position.set(GN.x+30,14,GN.z+10);scene.add(gunL);
 // spur line extension (being laid in 'build')
 const rails2=[];for(let i=0;i<46;i++)rails2.push(new THREE.BoxGeometry(.26,.15,10).translate(-46-i*1.2,.08,0));const sleepers=mesh(mergeGeos(rails2),new THREE.MeshStandardMaterial({color:'#4a3a2a'}));sleepers.position.copy(GN);sleepers.rotation.y=.25;scene.add(sleepers);
@@ -57,6 +60,8 @@ const wtw=PLACE(PK.watchtower(),-8,-21,5.2);
 const flak=[[34,-33],[-14,40]].map(([x,z])=>{const g=PLACE(PK.aaGun(),x,z);g.userData.yaw.rotation.y=-.6;g.userData.barrel.rotation.z=.75;
   {const sb=[];for(let i=0;i<22;i++){const a=i/22*Math.PI*2;sb.push(new THREE.SphereGeometry(.5,8,6).scale(1,.55,.75).translate(Math.cos(a)*4.4,.3,Math.sin(a)*4.4),new THREE.SphereGeometry(.5,8,6).scale(1,.55,.75).translate(Math.cos(a+.14)*4.4,.75,Math.sin(a+.14)*4.4))}const m=mesh(mergeGeos(sb),new THREE.MeshStandardMaterial({color:'#a89470',roughness:.95}));m.userData.noclip=1;m.position.copy(g.position);scene.add(m)}return g});
 {const pl=[];for(let x=-60;x<=40;x+=12){const w=GL(x,0,12.5);pl.push(new THREE.CylinderGeometry(.12,.16,8,6).translate(w.x,4,w.z),new THREE.BoxGeometry(1.6,.12,.12).translate(w.x,7.4,w.z))}const pm=mesh(mergeGeos(pl),new THREE.MeshStandardMaterial({color:'#4a3c2c'}));pm.userData.noclip=1;scene.add(pm)}
+// rolling mist in 3 layers: far behind the position (depth), mid along the cutting, a thin low layer on the camera side
+makeMist([{c:GL(-10,0,-170),r:[240,60],n:30,s:[40,80],y:[1,8],op:.34,drift:1.4},{c:GL(-10,0,-40),r:[90,10],n:16,s:[12,22],y:[.3,3],op:.2},{c:GL(0,0,-60),r:[420,320],n:30,s:[60,130],y:[70,115],op:.5,drift:3},{c:GL(-10,0,30),r:[90,10],n:12,s:[8,14],y:[.3,2.2],op:.14}],{seed:27});
 // warm work lights for the low golden-hour angles
 const camp1=new THREE.PointLight('#ffcf8a',90,30,1.3);camp1.position.copy(GL(-40,4,16));scene.add(camp1);
 //@@STORY
@@ -71,8 +76,9 @@ const S=[[0,'h1'],[A('ribuan',1),'h2'],[A('cuma',1),'h3'],
 const HOST_SHOTS=['h3','prob','clock','sial','game1','game2','final1','final2'];
 const GLIDE={};
 CAP_HIDE.push([A('akhir',1),A('30-an',1,true)],[A('delapan'),A('sentimeter',1,true)],[A('sekitar',1),A('ton',1,true)],[A('sekitar',2),A('ton',2,true)],[A('tahun',2),A('sevastopol',1,true)],[A('empat'),A('tembakan',2,true)]);
-const DIPS=[[A('akhir',1),'#ffffff',.22],[A('bayangkan'),'#ffffff',.18]];
-const FLASHES=[[.15,.2,.6],[A('menghantam')+.2,.2,.4],[A('dihancurkan')+.3,.25,.5]];
+const DIPS=[[A('akhir',1),'#0b0d14',.25],[A('maka'),'#0b0d14',.3]];   // time jumps = dip to dark (no white flashes)
+const WHIPS=[[A('hasilnya'),1,.4],[A('bayangkan'),-1,.36],[A('menjelang'),1,.4]];
+const FLASHES=[[.15,.16,.35],[A('menghantam')+.2,.16,.25],[A('dihancurkan')+.3,.2,.3]];
 const IMPACTS=[[.15,.14],[A('puluhan'),.05],[A('gustav'),.06],[A('ton',1),.05],[A('sekaligus'),.04],[A('menghantam'),.07],[A('aus'),.04],[A('dihancurkan'),.1]];
 const FIRE_T=[.15,A('menghantam')-1.2];
 
@@ -87,29 +93,44 @@ const HSPOT={   // az/d/h = scouted camera (tools/scout.mjs): world azimuth (deg
   final1:{p:[-4,6.6,0],walk:[-4,3],az:135,d:[6,6],h:1.55,ly:1.75,fov:46,roll:0},
   final2:{p:[4.2,6.6,0],az:135,d:[3.5,3.1],h:1.75,ly:1.85,fov:36,roll:0}};
 const hostAt=(id,t,s)=>{const h=HSPOT[id];if(!h)return null;let x=h.p[0];if(h.walk){const k=smoother(seg(t,s.t0,s.t1));x=h.walk[0]+(h.walk[1]-h.walk[0])*k}return GL(x,h.p[2],h.p[1])};
+// ---- cinematic camera (Motion-Format recipe in our engine): keyframes in the gun's local frame, 3/4 views, object whole ----
+PRESETS.cine27={top:'#3a66a6',hor:'#efc29a',az:302,el:14,sun:'#ffc58c',si:3.6,hs:'#a9b8da',hg:'#4a4036',hi:1.1,glow:1,exp:1.0,fn:34,ff:300,gc:'#ffd2a0'};   // low sun from behind-left of the gun → its camera side is lit at a grazing angle, the muzzle face stays dark
+const LV=(x,y,z)=>V(x,y,z).applyAxisAngle(V(0,1,0),.25);            // local offset → world offset
+const MUZ=e=>GN.clone().add(MZ(e));                                   // muzzle tip (world) at elevation e
+const LK=(s,keys,W)=>keys.map(([f,p,l,fov,roll])=>[s.t0+f*(s.t1-s.t0),W?(p.isVector3?p.toArray():p):GL(...p).toArray(),W?(l.isVector3?l.toArray():l):GL(...l).toArray(),fov,roll]);
+const ELEV=id=>['h1','hit','worn','name','weight','y42','crew','bomber'].includes(id)?.42:(id==='scuttle'?.1:.25);
+const GUNPTS=(id)=>[[-24,0,-4.5],[-24,11,4.5],[-24,0,4.5],[20,0,-4.5],[20,11,4.5],[20,0,4.5]].map(p=>GL(...p)).concat([MUZ(ELEV(id||shotAt(0).id))]);
+const SUBJ={name:GUNPTS,weight:GUNPTS,scuttle:GUNPTS,fort:()=>[[-7.5,0,-4.5],[7.5,6.3,4.5],[-7.5,6.3,4.5],[7.5,0,-4.5]].map(([x,y,z])=>V(BK.x+x,y,BK.z+z)),
+  shell:()=>[[-2.6,0,-3],[14,0,3],[-2.6,3.4,3],[14,3.4,-3]].map(([x,y,z])=>V(CMP.x+x,y,CMP.z+z))};
+const BOMB=t=>V(GN.x-50+(t-shotAt(t).t0)*22,34,GN.z+6);
 function rig(t){
   const s=shotAt(t),lt=t-s.t0,p=seg(t,s.t0,s.t1),sp=smoother(p);
-  let r={fov:40,roll:0,dof:0,focus:null,preset:1,pb:'day',creep:.0022,pos:V(0,0,0),look:V(0,0,0)};
+  let r={fov:44,roll:0,dof:0,focus:null,preset:1,pb:'cine27',creep:0,pos:V(0,0,0),look:V(0,0,0)};
   const O=(o,a,b,l)=>{r.pos=P3([o.x+a[0],o.y+a[1],o.z+a[2]],[o.x+b[0],o.y+b[1],o.z+b[2]],sp);r.look=V(o.x+l[0],o.y+l[1],o.z+l[2])};
+  // F: like K but the camera distance is solved so the subject fits (dir/look in the gun's local frame unless W)
+  const F=(keys,pts,W)=>K(keys.map(([f,dir,look,fov,roll,fill,lift])=>{const L=W?V(...look):GL(...look),d=W?V(...dir):LV(...dir);const p=CAM.fit(pts,L,d,fov,fill);return[f,p.toArray(),L.toArray(),fov,roll]}),1);
+  const K=(keys,W)=>{const k=CAM.keys(t,LK(s,keys,W));r.pos=k.pos;r.look=k.look;if(k.fov)r.fov=k.fov;if(k.roll!=null)r.roll=k.roll};   // keys span -0.1..1.1 of the shot → still moving at the cut
+  const m25=MUZ(.25),m42=MUZ(.42);
   switch(s.id){
-    case 'h1': O(GN,[64,1.6,46],[56,1.4,42],[16,13,-3]);r.fill=1.4;r.pb='golden';r.fov=48;r.creep=0;r.roll=-4+lt*2;break;
-    case 'h2': O(GN,[-30,26,60],[-20,22,52],[0,4,0]);r.pb='golden';r.fov=48;r.creep=0;break;
-    case 'y30': O(FC,[16,1.2,20],[12,1.2,17],[0,3,-8]);r.preset=.55;r.pb='golden';r.fill=1.6;r.fov=46;r.creep=0;break;
-    case 'fort': O(BK,[16,1.1,20],[12,1,16],[0,3,0]);r.pb='storm';r.fill=1.5;r.roll=-3;r.fov=44;r.creep=0;break;
-    case 'name': O(GN,[44,6,44],[30,6,48],[0,7,0]);r.pb='golden';r.fov=48;r.creep=0;break;
-    case 'cal': {const m=MZ(.25);O(GN,[m.x+6,m.y+.6,m.z+7],[m.x+4.6,m.y+.4,m.z+5.4],[m.x,m.y,m.z]);r.focus=GN.clone().add(m);r.fstop=2.4}r.fill=1.5;r.fov=40;r.creep=0;break;
-    case 'shell': O(CMP,[5,1,10],[4.2,1,8.6],[3.4,1.3,0]);r.fill=1.5;r.fov=44;r.roll=3;r.focus=V(CMP.x+3.4,1.2,CMP.z);r.fstop=2.4;break;
-    case 'weight': O(GN,[-36,2,40],[-26,1.6,34],[4,7,0]);r.fill=1.6;r.pb='golden';r.fov=50;r.creep=0;break;
-    case 'rails': O(GN,[-44,1.1,16],[-36,1,13],[-8,2.2,2]);r.pos.add(CAM.shake(t,.03,1,3));r.fill=1.7;r.pb='golden';r.fov=44;r.roll=-3;r.creep=0;break;
-    case 'y42': O(GN,[-50,6,30],[-42,6,26],[0,6,0]);r.pb='dusk';r.fov=48;r.creep=0;break;
-    case 'build': r.pos=P3(GL(-49,2.1,10).toArray(),GL(-53,1.9,9).toArray(),sp);r.look=GL(-72,1.3,0);r.fill=1.4;r.pb='golden';r.fov=46;r.roll=-3;break;
-    case 'crew': O(GN,[-30,7.1,27],[-28,7.3,24.5],[-18.2,7.9,0]);r.fill=1.4;r.pb='golden';r.fov=52;r.roll=3;break;
-    case 'hit': O(FT,[-34,30,46],[-28,27,40],[0,6,0]);r.pb='golden';r.fov=46;r.creep=0;break;
-    case 'worn': {const m=MZ(.42,-3);O(GN,[m.x+8,m.y-1,m.z+9],[m.x+6.5,m.y-.6,m.z+7.5],[m.x-4,m.y-1.5,m.z])}r.pb='dusk';r.fov=40;r.creep=0;break;
-    case 'bomber': O(GN,[-10,4,40],[-6,4.4,36],[10,18,0]);r.pb='golden';r.fov=50;r.creep=0;break;
-    case 'scuttle': O(GN,[34,8,50],[28,7,46],[0,6,0]);r.pb='storm';r.fov=48;r.creep=0;break;
-    default: {const h=HSPOT[s.id];if(h){const hp=hostAt(s.id,t,s);if(h.az!=null){const a=h.az*Math.PI/180,d=h.d[0]+(h.d[1]-h.d[0])*sp;r.pos=hp.clone().add(V(Math.cos(a)*d,h.h-hp.y+hp.y,Math.sin(a)*d));r.look=hp.clone().add(V(0,h.ly,0))}else{r.pos=P3(GL(...h.c0).toArray(),GL(...h.c1).toArray(),sp);r.look=GL(...h.l)}r.fov=h.fov;r.roll=h.roll||0;r.pb='golden';r.fill=1.5;r.creep=.0015;r.focus=hp.clone().add(V(0,1.6,0));r.fstop=s.id==='final2'?1.6:2.2}else hostCam(r,O,['prob','clock','game1','game2'].includes(s.id));}
+    case 'h1': K([[-.1,[34,1.3,21],[6,11,0],54,-5],[1.1,[29,1.0,17],[9,12.5,0],48,-2]]);break;                       // hook: low, under the barrel as it fires
+    case 'h2': K([[-.1,[-34,15,42],[-6,3,12],46,0],[1.1,[-26,11,36],[-4,3,10],46,2]]);break;                         // crane over the crowd of workers, gun behind
+    case 'y30': K([[-.1,[FC.x+12,2.4,FC.z+3],[FC.x-8,3,FC.z-8],50,-2],[1.1,[FC.x+8,2.8,FC.z+2],[FC.x-8,3.4,FC.z-8],46,0]],1);r.pb='golden';break;   // low along the barrel in the hall
+    case 'fort': F([[-.1,[.75,.07,.66],[BK.x-1,2.4,BK.z],40,-3,.72],[1.1,[.62,.1,.78],[BK.x-1,2.6,BK.z],40,-1,.8]],SUBJ.fort(),1);r.pb='storm';break;
+    case 'name': {const G=GUNPTS('name');const a=CAM.fit(G,GL(0,8,0),LV(.72,.42,.56),46,.72);K([[-.1,[30,2,24],[12,7,0],50,-3],[.45,[44,9,36],[6,8,0],48,-1],[1.15,a.toArray(),GL(0,8,0).toArray(),46,0]].map((k,i)=>i<2?[k[0],GL(...k[1]).toArray(),GL(...k[2]).toArray(),k[3],k[4]]:k),1)}break;   // crane reveal: low front → high 3/4, whole gun
+    case 'cal': K([[-.1,m25.clone().add(LV(7,-2,6)),m25.clone().add(LV(-7,-2.6,0)),42,2],[1.1,m25.clone().add(LV(5,-1.4,4.5)),m25.clone().add(LV(-7,-2.4,0)),40,0]],1);r.focus=m25;r.fstop=2.4;break;
+    case 'shell': F([[-.1,[-.36,.3,.88],[CMP.x+5.5,1.3,CMP.z],42,2,.74],[1.1,[-.12,.27,.96],[CMP.x+5.5,1.4,CMP.z],40,0,.78]],SUBJ.shell(),1);break;
+    case 'weight': F([[-.1,[.86,.3,.42],[-1,7,0],46,0,.72],[.5,[.66,.34,.67],[-1,7,0],46,0,.72],[1.1,[.42,.36,.83],[-1,7,0],46,0,.72]],GUNPTS('weight'));break;   // slow orbit, whole gun
+    case 'rails': K([[-.1,[-42,1.0,7],[-12,2.2,0],46,-3],[1.1,[-35,1.2,6.4],[-10,2.4,0],44,-2]]);r.pos.add(CAM.shake(t,.03,1,3));break;
+    case 'y42': K([[-.1,[12,2.6,19],[-50,9,-6],46,-2],[1.1,[6,3.4,17],[-52,9.5,-6],46,0]]);r.pb='dusk';break;   // dusk, against the low sun: gun + gantries as rim-lit silhouettes
+    case 'build': K([[-.1,[-40,9,22],[-66,2,0],48,-2],[1.1,[-48,7.5,18],[-70,2,0],48,0]]);break;
+    case 'crew': K([[-.1,[-4,11,20],[-18,7.5,0],50,2],[1.1,[-9,9.5,15],[-19,7.6,0],50,0]]);break;
+    case 'hit': K([[0,[-38,20,10],[60,6,0],46,0],[.55,[60,24,16],[185,6,0],44,0],[1.1,[150,14,24],[190,6,0],42,0]]);break;   // follow the shell down the axis to the fortress
+    case 'worn': K([[-.1,m42.clone().add(LV(7,-1,8)),m42.clone().add(LV(-7,-2.5,0)),42,0],[1.1,m42.clone().add(LV(3,-.6,6.5)),m42.clone().add(LV(-7,-2.4,0)),40,0]],1);r.focus=m42;r.fstop=2.4;r.pb='dusk';break;
+    case 'bomber': r.pos=P3(GL(12,1.6,16).toArray(),GL(10,1.4,14).toArray(),sp);r.look=BOMB(t).lerp(GL(10,10,0),.35);r.fov=50;r.roll=-2;break;
+    case 'scuttle': F([[-.1,[.74,.14,.66],[0,6,0],46,-2,.82],[1.1,[.6,.34,.73],[0,6,0],46,0,.56]],GUNPTS('scuttle'));r.pb='storm';break;                // crane back from the blast
+    default: {const h=HSPOT[s.id];if(h){const hp=hostAt(s.id,t,s);if(h.az!=null){const a=h.az*Math.PI/180,d=h.d[0]+(h.d[1]-h.d[0])*sp;r.pos=hp.clone().add(V(Math.cos(a)*d,h.h,Math.sin(a)*d));const rt=V(-Math.sin(a),0,Math.cos(a));r.look=hp.clone().add(V(0,h.ly,0)).addScaledVector(rt,h.side??d*.08)}/* Opa right of centre: the world behind him stays readable, the card goes upper-left */else{r.pos=P3(GL(...h.c0).toArray(),GL(...h.c1).toArray(),sp);r.look=GL(...h.l)}r.fov=h.fov;r.roll=h.roll||0;r.creep=.0015;r.focus=hp.clone().add(V(0,1.6,0));r.fstop=s.id==='final2'?1.6:2.2}else hostCam(r,O,['prob','clock','game1','game2'].includes(s.id));}
   }
+  r.pos.add(CAM.hand(t,r.pos,r.look,.003,s.i));
   r.fov*=Math.max(.72,1-r.creep*lt*FPS);
   return {...r,shot:s};
 }
@@ -130,7 +151,7 @@ function ambience(t){const s=shotAt(t).id;const field=['h1','h2','name','cal','w
   const shS=shotAt(t),ltS=t-shS.t0;FX.reset();
   const ud=gun.userData,inner=ud.inner;
   // elevation + firing recoil
-  const elev=['h1','hit','worn','name','weight','y42','crew','bomber'].includes(sid)?.42:(sid==='scuttle'?.1:.25);ud.barrel.rotation.z=elev;
+  const elev=ELEV(sid);ud.barrel.rotation.z=elev;
   const fireAt=sid==='h1'?.15:(sid==='hit'?A('untungnya')+.1:-99);const kf=t-fireAt;ud.recoil.position.x=(kf>0&&kf<1.2)?-Math.sin(Math.min(1,kf/.15)*Math.PI/2)*1.6*(1-kf/1.2):0;
   if(kf>0&&kf<6){const mz=ud.recoil.localToWorld(V(ud.muzzleX,0,0));for(let j=0;j<20;j++){const q=clamp(kf/5+j*.012);FX.puff(mz.clone().add(V(Math.cos(j)*q*18,q*10+Math.sin(j*2)*q*5,Math.sin(j)*q*14)),2+q*10,(1-q)*.8,kf<.3&&j<6?'#ffd27a':'#d8d2c8',kf<.3&&j<6?'#ff8a2a':null)}}
   gunL.intensity=(kf>0&&kf<.3)?400:0;
@@ -138,6 +159,7 @@ function ambience(t){const s=shotAt(t).id;const field=['h1','h2','name','cal','w
   if(sid==='hit'){const T0=A('menghantam');if(t>T0)for(let j=0;j<24;j++){const q=((t-T0)*.4+j/24)%1;FX.puff(FT.clone().add(V(Math.sin(j*2)*8,4+q*24,Math.cos(j*1.3)*6)),3+q*7,.85*(1-q),j%4?'#5a524a':'#ffb24a',j%4?null:'#a04000')}}
   // scuttle: blast + tilt
   if(sid==='scuttle'){const T0=A('dihancurkan');const k=clamp((t-T0)/1.6);ud.inner.rotation.z=-.06*k;ud.inner.rotation.x=.05*k;if(t>T0)for(let j=0;j<22;j++){const q=((t-T0)*.45+j/22)%1;FX.puff(GN.clone().add(V(-6+Math.sin(j)*10,4+q*20,Math.cos(j)*6)),3+q*8,.8*(1-q),j%3?'#3a3430':'#ff9a3a',j%3?null:'#a03a00')}}else{ud.inner.rotation.set(0,0,0)}
+  hall.visible=barrel.visible=sid==='y30';bunker.visible=sid==='fort';
   gantries.forEach(g=>g.visible=['prob','y42','build','crew','h2'].includes(sid));
   // spur track grows in 'build'
   sleepers.visible=['build','y42'].includes(sid);if(sid==='build')sleepers.scale.set(1,1,1);
@@ -162,8 +184,8 @@ function ambience(t){const s=shotAt(t).id;const field=['h1','h2','name','cal','w
   // 3D text
   pop3D(Y.y30,t,A('30-an'),[FC.x,11,FC.z-10],3,0,sid==='y30');
   pop3D(Y.nm,t,A('gustav'),[GN.x+4,22,GN.z],8,0,sid==='name');
-  pop3D(Y.cm,t,A('delapan'),[GN.x+36,15.4,GN.z+6],2,0,sid==='cal');
+  {const m=MUZ(.25).add(LV(-1.5,3.3,3));pop3D(Y.cm,t,A('delapan'),[m.x,m.y,m.z],2,0,sid==='cal')}
   pop3D(Y.t7,t,A('tujuh'),[CMP.x+5,5,CMP.z],2.6,0,sid==='shell');
   pop3D(Y.t1350,t,A('seribu'),[GN.x,22,GN.z],8,0,sid==='weight');
   pop3D(Y.y42,t,A('1942'),[GN.x,20,GN.z],8,0,sid==='y42');
-  pop3D(Y.n47,t,A('empat'),[GN.x+44,14.2,GN.z+8.4],.9,0,sid==='worn');
+  {const m=MUZ(.42).add(LV(-2,2.6,3.2));pop3D(Y.n47,t,A('empat'),[m.x,m.y,m.z],1.6,0,sid==='worn')}

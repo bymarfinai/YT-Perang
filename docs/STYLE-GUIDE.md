@@ -268,3 +268,31 @@ Penyebab aset kurang detail di batch 019–028: 15 aset baru dibuat sekaligus ta
 - Kartu analogi di-anchor di ruang layar (`V(-.24,.3,.5).unproject(camera)`, jarak 0,72× jarak Opa) supaya selalu utuh di frame, `base` .55.
 - Properti set baru: `gantryCrane`, `steamLoco`, `flatWagon({load})`, `camoNet`. Visibilitas per beat (mis. gantry hanya saat fase perakitan).
 - `qa-clip` PROP dikonfirmasi di ruang berorientasi (kotak lokal B → ruang lokal A).
+
+## 16. Mode sinematik `CINE` + kamera keyframe (pilot 027, 3 Des 2026)
+Diadopsi dari prinsip sinematografi yang kita pelajari (ditulis ulang sendiri, tanpa menyalin kode luar). Opsional per episode: `CINE=null` = perilaku lama, jadi 003–026 tidak berubah.
+
+**Nyalakan** di baris pertama `//@@SET`:
+```js
+CINE={light:{sun:1.7,hemi:.45,fill:.9,el:[10,20],exp:1.12},bloom:{amt:.5,th:1},
+  grade:{split:.55,warm:.55,grain:.05,ca:.003,con:.35},softFx:true,fog:{k:1.8,cool:.45},flash:'#ffd9a0',noHookFlash:true};
+```
+- `light`: satu kunci cahaya yang jelas. Matahari rendah (elevasi dijepit 10–20°) dan kuat, cahaya langit (hemi) lemah, plus fill dingin kebiruan dari sisi gelap, jadi satu sisi objek harus lebih gelap. Arah matahari dipilih **menyamping terhadap arah kamera utama**, jangan dari belakang kamera (itu yang bikin golden lama datar). Buat preset sendiri per episode, contohnya `PRESETS.cine27`.
+- `bloom` (sorot terang berpendar), `grade` (sorot hangat + bayangan teal, kurva-S, grain, fringe lensa tipis). Tilt-shift tidak dipakai karena bikin dunia kelihatan seperti mainan.
+- `softFx`: asap `FX.puff` jadi billboard bertekstur lembut, bukan bola transparan bertumpuk.
+- `fog.k` menipiskan kabut buat shot lebar; `fog.cool` mendinginkan warna kabut.
+- `noHookFlash` + `flash`: tanpa kilatan putih. Kilatan meriam pakai warna hangat dan singkat.
+
+**Kabut 3 lapis** `makeMist([{c,r:[rx,rz],n,s:[min,max],y:[min,max],op,drift}])`: belakang (jauh di balik subjek, memberi kedalaman), tengah (di antara subjek dan latar), depan tipis. Kabut otomatis memudar ke tanah dan di dekat kamera. Lapisan tinggi (y 70–115, `ENVOPT.clouds:false`) dipakai sebagai awan stratus lembut pengganti awan low-poly.
+
+**Kamera keyframe** `CAM.keys(t,K)`, dengan `K=[[t,[pos],[look],fov,roll],...]`: jalur catmull-rom yang di-ease di awal/akhir dan mengalir lewat kunci tengah. Kunci dibuat dari -0,1 sampai 1,1 durasi shot supaya kamera masih bergerak saat cut. `CAM.hand()` = drift genggam sangat halus (0,3% jarak) supaya frame tidak pernah beku.
+**Auto-framing** `CAM.fit(pts,look,dir,fov,fill)`: jarak kamera dihitung sampai semua titik subjek masuk lebar `fill` di tengah frame 9:16. Dipakai untuk shot "objek utuh" (reveal, angka berat, penghancuran).
+**Urutan shot objek utama**: hook rendah dengan foreground → crane reveal sampai objek **utuh** dari serong 3/4 agak tinggi (objek panjang jangan dari samping lurus) → orbit pelan → dolly/close-up detail → event → crane mundur.
+
+**Transisi**: lompatan waktu/tempat = dip ke gelap (`DIPS` warna `#0b0d14`). Ganti topik dengan energi = whip pan `WHIPS=[[t,arah,durasi]]` (yaw cepat + blur horizontal). Kilatan putih dilarang.
+**Opa di dalam world**: Opa sedikit kanan dari tengah (`look` digeser `d*0,08` ke kiri kamera), kartu di kiri atas, supaya subjek di belakangnya tetap terbaca.
+
+**QA**:
+- `SUBJ={shotId: titik[] | ()=>titik[] | Object3D}` di story. `qa-shots` lalu menandai subjek yang `kepotong`, `mepet tepi` (di luar x 0,12–0,88), atau `kecil`. Frame whip dan awal reveal memang sengaja kepotong.
+- `node tools/qa-at.mjs NNN 11.5,22 ["ekspresi"]`: render detik tertentu + bbox subjek + evaluasi variabel story (tidak menghapus `qa/`).
+- Jebakan yang sudah kejadian: komentar `//` di tengah baris menelan sisa kode, jadi pakai `/* */`. Kamera jauh + kabut lama = subjek hilang (naikkan `fog.k`). Punggung bukit di tepi peta bisa menutupi target jauh (perbesar `size`/`cx` ground dan tambah `pads` di sepanjang garis pandang).

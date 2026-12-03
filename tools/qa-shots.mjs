@@ -27,10 +27,23 @@ try { await page.waitForFunction('window.__ready === true', null, { timeout: 120
 const END = await page.evaluate('window.__END');
 const shots = await page.evaluate('window.__SHOTS');
 const rows = [];
+const framing = [];
 for (let i = 0; i < shots.length - 1; i++) {
   const [t0, id] = shots[i], t1 = Math.min(shots[i + 1][0], END);
   if (t1 <= t0) { rows.push([id, t0, 0, null]); continue; }
   const t = (t0 + t1) / 2;
+  await page.evaluate(tt => window.__drawFrame(tt), t);
+  // framing (only for shots listed in SUBJ): subject cut by the frame edge / too small / ends outside x 0.18–0.84
+  for (const tt of [t0 + .05, t, t1 - .05]) {
+    await page.evaluate(x => window.__drawFrame(x), tt);
+    const fc = await page.evaluate(x => window.__frameChk ? window.__frameChk(x) : null, tt);
+    if (!fc) continue;
+    const why = [];
+    if (fc.behind || fc.x0 < -.02 || fc.x1 > 1.02 || fc.y0 < -.02 || fc.y1 > 1.02) why.push('kepotong');
+    else if (fc.x0 < .12 || fc.x1 > .88) why.push('mepet tepi');
+    if (fc.x1 - fc.x0 < .3 && fc.y1 - fc.y0 < .2) why.push('kecil');
+    if (why.length) framing.push(`${id}@${tt.toFixed(1)} ${why.join('+')} x ${fc.x0.toFixed(2)}–${fc.x1.toFixed(2)} y ${fc.y0.toFixed(2)}–${fc.y1.toFixed(2)}`);
+  }
   await page.evaluate(tt => window.__drawFrame(tt), t);
   const f = `s${String(i).padStart(2, '0')}-${id}.png`;
   await page.screenshot({ path: path.join(dir, f) });
@@ -54,4 +67,5 @@ cuts.forEach(c => { if (c.d > 5.2) console.log(`⚠ cut ${c.ids.join('+')} @${c.
 const hist = [0, 0, 0, 0, 0]; cuts.forEach(c => hist[Math.min(4, Math.floor(c.d))]++);
 console.log(`ritme: ${cuts.length} cut · <1s:${hist[0]} 1–2s:${hist[1]} 2–3s:${hist[2]} 3–4s:${hist[3]} ≥4s:${hist[4]}`);
 console.log('cut: ' + cuts.map(c => c.d.toFixed(1)).join(' '));
+framing.forEach(x => console.log('⚠ framing ' + x));
 if (errors.length) console.log('⚠ Error di halaman:', errors.join(' | '));
