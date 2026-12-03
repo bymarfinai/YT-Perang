@@ -53,6 +53,7 @@
   <div class="ov" id="flash"></div>
   <div class="ov" id="dip"></div>
   <div class="ov" id="iris"></div>
+  <div class="ov" id="scope"></div>
   <div id="cap"></div>
   <div id="eng"><div class="w"><span class="ep"></span></div><div class="q"></div><div class="w"><span class="c"></span></div></div>
   <div id="start"><div class="b"><i></i></div><div class="t">KETUK UNTUK PUTAR</div><div class="s">nyalakan suara 🔊</div></div>
@@ -1254,7 +1255,7 @@ function update(t){
   camera.rotateZ(THREE.MathUtils.degToRad(R0.roll));
   camera.fov=R0.fov;camera.updateProjectionMatrix();
   sky.position.copy(camera.position);
-  applyPreset(R0.preset,R0.look,R0.pb,R0.elR);hemi.intensity*=R0.fill||1;
+  applyPreset(R0.preset,R0.look,R0.pb,R0.elR);hemi.intensity*=R0.fill||1;if(R0.fogMul){scene.fog.near*=R0.fogMul;scene.fog.far*=R0.fogMul}
   post.uniforms.exposure.value=exposure;
   // DOF
   {let dA=R0.dof,fo=R0.focus;
@@ -1290,6 +1291,10 @@ function update(t){
      const fw=frame.clientWidth,fh=frame.clientHeight,R=Math.hypot(fw,fh)*.55,k=u<0?CAM.ease.inOut(-u):CAM.ease.out(u),r=Math.max(0,R*k),w=Math.max(2,fw*.008);
      el.style.background=`radial-gradient(circle at 50% 50%, rgba(0,0,0,0) ${r-w*3}px, rgba(255,226,170,.55) ${r-w}px, #fff4dc ${r}px, #fff4dc ${r+w}px, rgba(255,210,140,.5) ${r+w*2}px, #0b0d14 ${r+w*4}px)`}}
    if(!on)el.style.background='none'}
+  // SCOPE=[[t0,t1]]: periscope/binocular POV — black outside a round lens, thin crosshair with ticks (real 3D view inside)
+  {const el=document.getElementById('scope');let on=false;if(typeof SCOPE!=='undefined')for(const [a,b] of SCOPE)if(t>=a&&t<b)on=true;
+   if(on){const fw=frame.clientWidth,fh=frame.clientHeight,r=fw*.46,c='rgba(12,14,16,.85)';
+     el.style.background=`linear-gradient(${c},${c}) 50% 50%/${r*1.8}px 2px no-repeat,linear-gradient(${c},${c}) 50% 50%/2px ${r*1.8}px no-repeat,`+[-3,-2,-1,1,2,3].map(i=>`linear-gradient(${c},${c}) ${fw/2+i*r*.22-1}px ${fh/2-7}px/2px 14px no-repeat`).join(',')+`,radial-gradient(circle ${r}px at 50% 50%, rgba(0,0,0,0) ${r*.86}px, rgba(0,0,0,.55) ${r*.97}px, #050607 ${r}px)`}else el.style.background='none'}
   // engagement card: question to the viewer over the last seconds (deterministic pop)
   if(ENG&&ENG.question){const el=document.getElementById('eng');const t0=END-(ENG.dur||3.8);const k=clamp((t-t0)/.35);
     if(!el.dataset.ok){el.querySelector('.q').textContent=ENG.question;el.querySelector('.c').textContent=ENG.cta||'💬 jawab di komentar';el.querySelector('.ep').textContent=ENG.badge||'';if(!ENG.badge)el.querySelector('.ep').style.display='none';el.dataset.ok=1}
