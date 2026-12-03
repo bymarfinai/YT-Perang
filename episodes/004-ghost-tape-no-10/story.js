@@ -1,6 +1,7 @@
 // 004 — Ghost Tape No. 10 (Operation Wandering Soul). Night jungle, psyops tent, village shrine, museum.
 //@@SET
-ENVOPT={indoor:[[-60,40,14],[-60,0,9]],particles:'fireflies',birds:0,wind:.6,cloudN:10};
+CINE={light:{sun:1.3,hemi:.6,fill:.8,el:[12,24],exp:1.0},bloom:{amt:.4,th:1.05},grade:{split:.5,warm:.4,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.4,cool:.4},flash:'#ffe2b0',noHookFlash:true};
+ENVOPT={indoor:[[-60,40,14],[-60,0,9]],particles:'fireflies',birds:0,wind:.6,clouds:false,_cn:10};
 TOWN.forEach(o=>o.visible=false);
 // ---- night jungle at the origin: floor, river, trees, ferns, mist ----
 const JG=new THREE.Group();scene.add(JG);
@@ -72,7 +73,19 @@ const filmCard=cardMesh(560,460,2.1,(g,s)=>{const k=s.k||0;g.beginPath();g.round
   g.fillStyle='#e8e2d0';g.font='900 40px Poppins, Arial';g.textAlign='center';g.fillText('FILM HOROR',280,400)});
 filmCard.visible=false;scene.add(filmCard);
 const qCard=cardMesh(360,360,1.3,(g)=>{cardPaper(g,360,360);g.fillStyle='#e23b2e';g.font='900 220px Poppins, Arial';g.textAlign='center';g.textBaseline='middle';g.fillText('?',180,196)});qCard.visible=false;scene.add(qCard);
-Object.assign(Y,{y60:makeYear('60-AN'),t1:makeYear('GHOST TAPE'),t2:makeYear('No. 10')});
+Object.assign(Y,{y60:makeYear('60-AN'),t1:makeYear('GHOST TAPE'),t2:makeYear('No. 10'),qm:makeYear('?'),unp:makeYear('TAK TERBUKTI')});
+makeMist([{c:V(0,0,-40),r:[160,40],n:24,s:[20,45],y:[.5,5],op:.32},{c:V(0,0,-60),r:[320,280],n:20,s:[60,120],y:[70,110],op:.35,drift:3}],{seed:4});
+// ---- jungle "layar tancap": a sheet strung between two poles, the horror film projected on it, the loudspeaker in plain sight ----
+const SCR=new THREE.Group();SCR.position.set(1.05,0,-2.4);SCR.rotation.y=-.2;scene.add(SCR);SCR.visible=false;
+const scrTex=(()=>{const c=document.createElement('canvas');c.width=512;c.height=320;const g=c.getContext('2d');const gr=g.createLinearGradient(0,0,0,320);gr.addColorStop(0,'#0c1430');gr.addColorStop(1,'#1a2a3a');g.fillStyle=gr;g.fillRect(0,0,512,320);
+  g.fillStyle='#10241a';for(let i=0;i<10;i++){g.beginPath();g.arc(20+i*55,320,70,Math.PI,0);g.fill()}g.globalAlpha=.95;g.drawImage(wispTex.image,190,30,130,200);g.globalAlpha=1;
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t})();
+{const pm=new THREE.MeshStandardMaterial({map:rep(TX.wood,1,3),color:'#5a4330',roughness:.9});[-1.25,1.25].forEach(x=>{const p=mesh(new THREE.CylinderGeometry(.05,.06,2.9,8).translate(0,1.45,0),pm);p.position.x=x;SCR.add(p)});
+ SCR.add(mesh(new THREE.CylinderGeometry(.015,.015,2.6,6).rotateZ(Math.PI/2).translate(0,2.75,0),new THREE.MeshStandardMaterial({color:'#2a2522'})));
+ const sh=mesh(new THREE.PlaneGeometry(2.3,1.45,8,4),new THREE.MeshBasicMaterial({map:scrTex,toneMapped:false,side:THREE.DoubleSide}));sh.position.set(0,1.95,0);sh.geometry.attributes.position.array.forEach((v,j,a)=>{if(j%3===2)a[j]=Math.sin(a[j-2]*2.4)*.03});SCR.add(sh)}
+const scrSpk=PK.loudspeaker(1);scrSpk.position.set(.85,.95,.35);scrSpk.rotation.y=-Math.PI/2+.3;scrSpk.scale.setScalar(.75);SCR.add(scrSpk);
+const spkRing=mesh(new THREE.TorusGeometry(.2,.018,8,40),new THREE.MeshBasicMaterial({color:'#ff4a3a',toneMapped:false,depthTest:false}),false,false);spkRing.renderOrder=20;spkRing.layers.set(L_FX);spkRing.position.set(.9,.95,.55);SCR.add(spkRing);
+const scrBeam=mesh(new THREE.ConeGeometry(1.5,7,24,1,true).rotateX(-Math.PI/2).translate(0,0,3.5),new THREE.MeshBasicMaterial({color:'#cfe4ff',transparent:true,opacity:.07,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,toneMapped:false}),false,false);scrBeam.layers.set(L_FX);scrBeam.position.set(0,1.95,.05);SCR.add(scrBeam);
 //@@STORY
 MUSIC_MODE='eerie';PRESET_B='night';
 const PROPER=new Set(['amerika','vietnam','ghost','tape','nomor','sepuluh']);
@@ -89,7 +102,8 @@ const S=[[0,'h1'],[A('pakai'),'h2'],[A('hantu'),'h3'],
 const HOST_SHOTS=['h3','shrine','film1','film2','result','final1','final2','final3'];
 const GLIDE={tunnel:0.8,psy2:0.8,soul1:0.8,soul3:0.8,tape2:0.8,tape3:0.8,tape4:0.8,title:0.8,tree1:0.8,tree2:0.8,scared2:0.8,aware1:0.8,film1:0.8,final2:0.8};
 CAP_HIDE.push([A('tahun'),A('60-an',1,true)],[A('ghost'),A('sepuluh',1,true)]);
-const DIPS=[[A('lalu'),'#000000',.25],[A('dalam'),'#ffd9a8',.3],[A('maka'),'#000000',.25],[A('tapi',2),'#ffffff',.3]];
+const DIPS=[[A('lalu'),'#000000',.25],[A('dalam'),'#2a1a10',.3],[A('maka'),'#000000',.25],[A('tapi',2),'#0b0d14',.3]];
+const IRIS=[[A('bayangkan'),.5],[A('karena'),.5]];
 const FLASHES=[];
 const IMPACTS=[[.05,.05],[A('pakai'),.06],[A('hantu')+.1,.07],[t_hookEnd,.04],[A('ghost')+.2,.06],[A('malam'),.04],[A('untungnya'),.05],[A('sialnya'),.04],[A('cerita'),.05]];
 // helicopter path over the canopy (story time)
@@ -129,9 +143,9 @@ function rig(t){
     case 'scared2': r.pos=P3([3.2,1.4,-2.2],[3.0,1.4,-2.6],sp);r.look=V(1.2,1.5,-5);r.fov=36;r.dof=.5;r.focus=V(1.2,1.4,-5);r.roll=-5;break;
     case 'aware1': r.pos=P3([.4,1.5,-1.6],[.2,1.5,-2.0],sp);r.look=V(-1.2,1.5,-4.8);r.fov=40;break;
     case 'aware2': r.pos=P3([.4,2.0,1.2],[.2,2.0,.8],sp);r.look=V(-3.2,2.1,-2.2);r.fov=36;r.dof=.5;r.focus=V(-3.2,2.2,-2.2);break;
-    case 'film1': r.pos=P3([2.0,1.6,5.4],[1.8,1.6,5.0],sp);r.look=V(.2,1.5,-.6);r.fov=40;r.dof=.4;r.focus=V(.2,1.6,.4);break;
-    case 'film2': r.pos=P3([.9,1.7,1.6],[.85,1.65,1.3],sp);r.look=V(.6,1.5,-.6);r.fov=34;r.creep=.005;break;
-    case 'result': r.pos=P3([1.6,1.6,4.0],[1.4,1.6,3.6],sp);r.look=V(-.3,1.6,.2);r.fov=40;r.dof=.5;r.focus=V(-.3,1.5,.2);break;
+    case 'film1': r.pos=P3([.15,1.6,6.9],[.2,1.6,6.2],sp);r.look=V(.2,1.55,-1);r.fov=42;r.dof=.3;r.focus=V(-.3,1.6,.2);break;   /* Opa + jungle screen */
+    case 'film2': {const S2=SCR.localToWorld(V(.85,.95,.4)),k=smoother(seg(t,A('speakernya')-.4,A('speakernya')+.6));r.look=V(.7,1.65,-1.6).lerp(S2,k);r.pos=V(.5,1.65,3.9).lerp(S2.clone().add(V(.15,.25,2.3)),k);r.fov=40;r.creep=0}break;   /* push from the screen to the speaker in the corner */
+    case 'result': r.pos=P3([.6,1.6,4.6],[.5,1.6,4.1],sp);r.look=V(-.3,1.6,.2);r.fov=40;r.dof=.5;r.focus=V(-.3,1.5,.2);break;
     case 'museum': r.pos=P3([MUS.x+3.4,2.3,MUS.z+5.6],[MUS.x+2.8,2.1,MUS.z+4.8],sp);r.look=V(MUS.x,1.2,MUS.z);r.fov=44;r.preset=1;r.pb='dusk';break;
     case 'final1': r.pos=P3([1.4,1.7,3.4],[1.2,1.7,3.0],sp);r.look=V(-.4,1.6,.2);r.fov=40;r.dof=.6;r.focus=V(-.4,1.5,.2);break;
     case 'final2': r.pos=P3([.4,1.6,2.4],[.3,1.6,2.2],sp);r.look=V(-.4,1.7,.2);r.fov=36;r.creep=.004;break;
@@ -189,8 +203,9 @@ function ambience(t){const sid=shotAt(t).id;return{engine:['h1','heli1','heli2']
     put(nvaTw[0],2.6,-5.8);put(nvaTw[1],-.2,-6.2)}
   if(sid==='aware1'||sid==='aware2'){put(nvaCard,-1.2,-4.8,{expr:'deadpan',armR:[2.2,.2],handR:'point',look:-1});put(nvaTw[0],.4,-5.4)}
   // effect cards
-  filmCard.visible=sid==='film1'||sid==='film2';if(filmCard.visible){filmCard.position.set(.5,1.55,-.9);billboardY(filmCard);popCard(filmCard,t,A('bayangkan'));redraw(filmCard,{k:+clamp((t-A('speakernya'))/.4).toFixed(2)})}
-  qCard.visible=sid==='result';if(qCard.visible){qCard.position.set(.9,2.4,-.2);billboardY(qCard);popCard(qCard,t,shS.t0)}
+  filmCard.visible=qCard.visible=false;
+  {const on=sid==='film1'||sid==='film2';SCR.visible=on;if(on){const k=clamp((t-A('bayangkan'))/.5);SCR.scale.set(.85,.85*(backOut(k)||.01),.85);scrBeam.material.opacity=.07*(.8+.2*Math.sin(t*23));const rk=clamp((t-A('speakernya'))/.3);spkRing.visible=rk>0;spkRing.scale.setScalar(Math.max(.01,backOut(rk)*(1+.06*Math.sin(t*9))))}}
+  pop3D(Y.qm,t,shS.t0,[.75,2.25,.1],.95,0,sid==='result');pop3D(Y.unp,t,A('terbukti'),[.7,1.25,.3],.22,0,sid==='result');
   // Opa Jenderal
   const showH=HOST_SHOTS.includes(sid);host.visible=showH;hostShadow.visible=showH;
   if(showH){let hp=[-.6,.2],st={expr:'smirk'};
