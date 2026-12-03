@@ -45,8 +45,8 @@ const zooSign=cardMesh(520,220,.7,(g)=>{g.fillStyle='#2e4a2a';g.fillRect(0,0,520
 // ---- characters + cards ----
 const bearDraw=(g,s)=>YTChars.drawBear(g,s);
 // Wojtek in 3D (PK.bear, 1:1 Syrian brown bear rig); the ID card, emblem and office card keep the 2D drawing
-const _sh=PK.shell25();_sh.scale.setScalar(1.5);const bear=PK.bear({ammoCrate:PK.ammoCrate(),shell:_sh});scene.add(bear);
-const cub=PK.bear({cub:1});scene.add(cub);
+const _sh=PK.shell25();_sh.scale.setScalar(1.5);const bear=PK.bearSoft({ammoCrate:PK.ammoCrate(),shell:_sh});scene.add(bear);
+const cub=PK.bearSoft({cub:1});scene.add(cub);
 // upright, human-like actions (carrying, waving, drinking) stay on the 2D kit card: a real bear rig reads wrong standing like a person
 const bearC=cardMesh(560,840,1.9,bearDraw);scene.add(bearC);const cubC=cardMesh(560,840,1.5,bearDraw);scene.add(cubC);
 const faceCam=(o,off=.55)=>Math.atan2(camera.position.x-o.position.x,camera.position.z-o.position.z)-Math.PI/2+off;
@@ -148,14 +148,14 @@ function ambience(t){return{engine:0,strain:0}}
   heldCrate.visible=false;if(heldCrate.visible){const c=carryPos(t);heldCrate.position.copy(c).add(V(0,1.05+Math.abs(Math.sin(t*5))*.06,0));heldCrate.rotation.set(Math.sin(t*5)*.04,-.2,Math.sin(t*2.5)*.05)}
   // Wojtek
   bear.visible=false;cub.visible=false;bearC.visible=false;cubC.visible=false;
-  const B=(pos,st,sc=1,yaw)=>{if(st.pose==='stand'){bearC.visible=true;bearC.position.copy(pos).add(V(0,Math.abs(Math.sin(t*5))*.04,0));bearC.scale.setScalar(sc);billboardY(bearC);shadowAt(pos.x,pos.z);redraw(bearC,{blink:blinkAt(t+.5),...st,step:undefined,run:undefined});return}bear.visible=true;bear.position.copy(pos);bear.scale.setScalar(sc*.86);bear.rotation.y=yaw??faceCam(bear,.45);shadowAt(pos.x,pos.z,1.3);bear.userData.pose({blink:blinkAt(t+.5)>.5,t,...st})};
+  const B=(pos,st,sc=1,yaw)=>{if(false){bearC.visible=true;bearC.position.copy(pos).add(V(0,Math.abs(Math.sin(t*5))*.04,0));bearC.scale.setScalar(sc);billboardY(bearC);shadowAt(pos.x,pos.z);redraw(bearC,{blink:blinkAt(t+.5),...st,step:undefined,run:undefined});return}bear.visible=true;bear.position.copy(pos);bear.scale.setScalar(sc*.86);bear.rotation.y=yaw??faceCam(bear,.45);shadowAt(pos.x,pos.z,1.3);bear.userData.pose({blink:blinkAt(t+.5)>.5,t,...st})};
   if(sid==='h2'||sid==='h1')B(carryPos(t),{pose:'stand',carry:'crate',expr:'happy',step:1,run:(t*.8)%1});
   if(sid==='carry'||sid==='kg')B(bearPos(t),{pose:'stand',carry:sid==='kg'?'shell':'crate',expr:sid==='kg'?'proud':'happy',cap:1,step:1,run:(t*.8)%1});
   if(sid==='nodrop')B(V(CA.x+.6+ltS*.4,0,CA.z+1.2),{pose:'stand',carry:'crate',expr:'proud',cap:1,step:1,run:(t*.7)%1});
   if(sid==='promo')B(V(CA.x+.2,0,CA.z),{pose:'stand',expr:'proud',cap:1,wave:t>A('kopral')?1:0});
   if(sid==='ban')B(V(DK.x-.6,DK.y,DK.z+.6),{pose:'stand',expr:'shock',look:1},.85);
-  if(sid==='zoo')B(V(ZO.x-.4,_gY(ZO.x,ZO.z),ZO.z+1.4),{pose:'walk',run:(t*.55)%1,expr:t>A('edinburgh')?'sleepy':'happy'});
-  const CUB=(pos,st)=>{if(st.carry==='bottle'){cubC.visible=true;cubC.position.copy(pos);billboardY(cubC);shadowAt(pos.x,pos.z);redraw(cubC,{cub:1,blink:blinkAt(t),...st});return}cub.visible=true;cub.position.copy(pos);cub.rotation.y=faceCam(cub,.7);shadowAt(pos.x,pos.z,.5);cub.userData.pose({blink:blinkAt(t)>.5,t,...st})};
+  if(sid==='zoo')B(V(ZO.x-.4,_gY(ZO.x,ZO.z),ZO.z+1.4),{pose:t>A('hidup')?'sit':'walk',run:(t*.55)%1,expr:t>A('edinburgh')?'sleepy':'happy'});
+  const CUB=(pos,st)=>{if(false){cubC.visible=true;cubC.position.copy(pos);billboardY(cubC);shadowAt(pos.x,pos.z);redraw(cubC,{cub:1,blink:blinkAt(t),...st});return}cub.visible=true;cub.position.copy(pos);cub.rotation.y=faceCam(cub,.7);shadowAt(pos.x,pos.z,.5);cub.userData.pose({blink:blinkAt(t)>.5,t,...st})};
   if(sid==='buy')CUB(V(CP.x+.3,0,CP.z+.6),{pose:'sit',expr:t>A('bocah')?'happy':'shock',look:-1});
   if(sid==='name')CUB(V(CP.x+.2,0,CP.z),{pose:'sit',carry:'bottle',expr:'happy'});
   if(sid==='play')CUB(V(CP.x+.35+Math.sin(t*4)*.15,0,CP.z+.3),{pose:t>A('bergulat')?'walk':'sit',run:(t*2)%1,expr:t>A('bergulat')?'happy':'sleepy',blink:t<A('bergulat')?1:blinkAt(t)});
