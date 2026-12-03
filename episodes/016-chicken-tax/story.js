@@ -107,7 +107,7 @@ function rig(t){
     case 'list': O(Z,[3.3,1.9,13.6],[3.3,1.9,13.0],[3.3,2.0,8.4]);r.creep=.0012;break;
     case 'vw': O(EU,[-.6,1.7,11.4],[.4,1.75,10.6],[0,1.1,2.5]);r.fov=44;break;
     case 'stay': O(DT,[-6,1.6,9],[-6.6,1.7,8.2],[-12,1.3,-3]);r.fov=42;r.creep=.002;break;
-    case 'name': O(DT,[0,3.4,14],[0,3.8,12.6],[0,4.2,0]);r.fov=46;r.creep=0;break;
+    case 'name': O(DT,[0,1.5,14],[0,1.7,12.8],[0,3.9,0]);r.fov=46;r.creep=0;break;
     case 'detroit': O(DT,[18,9,20],[14,8,16],[0,1,-2]);r.fov=46;r.creep=0;break;
     case 'transit': O(TK,[5.4,2.5,10.2],[4.5,2.4,9.2],[0,1.0,0]);r.fov=42;r.preset=.35;break;
     case 'port': O(PT,[44,11,5],[38,9.5,4],[0,2,2]);r.pb='sea';r.fov=46;r.creep=0;break;
@@ -143,8 +143,9 @@ function ambience(t){return{engine:0,strain:0}}
   const C=(i,pos,st,sc=1)=>{const c=CHK[i];c.visible=true;c.position.copy(pos);c.scale.setScalar(sc);billboardY(c);redraw(c,{blink:blinkAt(t+i),...st})};
   if(sid==='h1'){for(let i=0;i<6;i++){const k=clamp((t-i*.12)/1.1);C(i,V(PT.x-6+(i%3-1)*.7,QY+3.2-k*2.1+(i>2?.3:0),PT.z-1.4+(i>2?-.6:0)),{frozen:1},1.2)}}
   if(sid==='y60'){for(let i=0;i<10;i++){const r=rng(i+3);const k=clamp((t-shS.t0-i*.18)/1.2);C(i,V(EU.x-3+r()*6,lerp(6,0,k*k)+(k>=1?.95+Math.floor(i/4)*.3:0)*0,EU.z-1+r()*2.4),{frozen:1},1)}}
-  if(sid==='protest'){for(let i=0;i<4;i++)C(i,V(EU.x-1.6+i*1.1+Math.sin(t*3+i)*.3,0,EU.z+2+Math.cos(t*2+i)*.3),{running:1,run:(t*2+i*.3)%1,expr:'angry'},.9)}
-  if(sid==='name'){C(0,V(DT.x-.9,0,DT.z+4),{expr:'angry'},1.4);C(1,V(DT.x+1.1,0,DT.z+4.4),{frozen:1},1.3)}
+  if(sid==='protest'){for(let i=0;i<4;i++)C(i,V(EU.x-1.6+i*1.1+Math.sin(t*3+i)*.3,0,EU.z+1.1+Math.cos(t*2+i)*.3),{running:1,run:(t*2+i*.3)%1,expr:'angry'},.9)}
+  if(sid==='name'){C(0,V(DT.x-.8,0,DT.z+5.4),{expr:'angry',talk:1,t},1.5);C(1,V(DT.x+.85,0,DT.z+5.6),{frozen:1},1.5)}
+  vwPick.visible=vwBus.visible=sid!=='protest';
   // cars
   hookPick.visible=['h1','h2'].includes(sid);
   // characters
