@@ -1,0 +1,45 @@
+{
+  "no": 23,
+  "slug": "023-project-stargate",
+  "title": "Project Stargate: Mata-Mata Paranormal Amerika",
+  "status": "built",
+  "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
+  "duration": null,
+  "sources": [
+    "https://en.wikipedia.org/wiki/Stargate_Project_(U.S._Army_unit)",
+    "https://irp.fas.org/program/collect/stargate.htm",
+    "https://www.cia.gov/readingroom/print/304505",
+    "https://www.newsweek.com/2015/11/20/meet-former-pentagon-scientist-who-says-psychics-can-help-american-spies-393004.html"
+  ],
+  "caption": "20 tahun, 20 juta dolar, mata-mata pakai pikiran. #OpaJenderal",
+  "hashtags": [
+    "#spionase",
+    "#perangdingin",
+    "#konspirasi",
+    "#faktaunik",
+    "#shorts"
+  ],
+  "vo_pending": true,
+  "music": "eerie",
+  "note": "VO menyusul: voice.mp3 = hening, words.json = timing ESTIMASI dari narasi.txt. Saat VO siap: tools/vo-cut.mjs lalu qa:shots, status ready.",
+  "fix": {
+    "stargeit": "Stargate",
+    "stargeit.": "Stargate.",
+    "rimot": "remote",
+    "viwing": "viewing",
+    "viwing.": "viewing."
+  },
+  "proper": [
+    "amerika",
+    "soviet",
+    "stargate"
+  ],
+  "engage": {
+    "badge": "OPA JENDERAL · #023",
+    "question": "Kalau kamu yang pegang anggaran: LANJUT atau STOP program ini?",
+    "cta": "💬 tulis LANJUT / STOP",
+    "dur": 3.8,
+    "pin_comment": "Mata-mata pakai pikiran, 20 juta dolar. Kamu percaya bisa berhasil?",
+    "title": "Amerika Pernah Bayar Paranormal untuk Memata-matai Soviet"
+  }
+}

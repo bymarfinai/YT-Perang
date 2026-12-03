@@ -1,0 +1,52 @@
+{
+  "no": 21,
+  "slug": "021-ekranoplan",
+  "title": "Ekranoplan: Monster Laut Kaspia",
+  "status": "built",
+  "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
+  "duration": null,
+  "sources": [
+    "https://en.wikipedia.org/wiki/Caspian_Sea_Monster",
+    "https://www.muckrock.com/news/archives/2017/jun/05/cias-caspian-sea-monster/",
+    "https://migflug.com/afterburner/caspian-sea-monster-ekranoplan/",
+    "https://www.historicmysteries.com/history/caspian-sea-monster/26217/"
+  ],
+  "caption": "Bukan kapal, bukan pesawat. CIA sampai bingung. #OpaJenderal",
+  "hashtags": [
+    "#alutsista",
+    "#perangdingin",
+    "#ekranoplan",
+    "#faktaunik",
+    "#shorts"
+  ],
+  "vo_pending": true,
+  "music": "spy",
+  "note": "VO menyusul: voice.mp3 = hening, words.json = timing ESTIMASI dari narasi.txt. Saat VO siap: tools/vo-cut.mjs lalu qa:shots, status ready.",
+  "fix": {
+    "aleksiyef": "Alekseyev",
+    "si": "C",
+    "ai": "I",
+    "ei": "A",
+    "ka": "K",
+    "em": "M"
+  },
+  "proper": [
+    "soviet",
+    "cia",
+    "laut",
+    "kaspia",
+    "rostislav",
+    "alekseyev",
+    "km",
+    "monster",
+    "barat"
+  ],
+  "engage": {
+    "badge": "OPA JENDERAL · #021",
+    "question": "Menurutmu ekranoplan itu KAPAL atau PESAWAT?",
+    "cta": "💬 tulis KAPAL / PESAWAT",
+    "dur": 3.8,
+    "pin_comment": "Monster 544 ton yang terbang mepet air. Kamu masukkan kategori apa?",
+    "title": "Monster Laut Kaspia: Bukan Kapal, Bukan Pesawat"
+  }
+}

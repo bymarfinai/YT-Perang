@@ -18,6 +18,34 @@
   const SKIN = '#f6f3ec', SKIN_SH = '#d8d2c6';
 
   const LOOKS = {
+    soviet: {  // generic 1940s–50s Soviet-bloc officer (no insignia): peaked cap, khaki-brown tunic
+      coat: ['#7d6e4c', '#5c5136'], coatLen: 600, hat: 'peaked', hatC: ['#6c5f42', '#4b412c'], strap: '#4a3a26', crossStrap: true, belt: '#3a2c1e',
+      boots: ['#2a2420', '#141110'], pockets: true, buttons: '#c9b27a', glasses: false, scarf: null,
+    },
+    pioneer: { // schoolchild with red neckerchief (no badges)
+      coat: ['#f2efe8', '#d6d2c6'], coatLen: 430, hat: null, scarf: ['#c0302f', '#8e1f22'], strap: null, belt: '#2a3a5a', boots: ['#2a2a32', '#16161c'], pockets: false, glasses: false,
+    },
+    tni: {     // Indonesian republican soldier 1949: black peci-style cap, olive shirt (no insignia)
+      coat: ['#6f7a4e', '#525c38'], coatLen: 540, hat: 'garrison', hatC: ['#2a2626', '#151313'], strap: '#4a3a26', belt: '#3a2e20', boots: ['#3a3428', '#1e1a14'], pockets: true, glasses: false, scarf: null,
+    },
+    dutch49: { // generic colonial-era soldier 1949 (no insignia): steel helmet, jungle-green
+      coat: ['#5e6a4e', '#454f38'], coatLen: 560, hat: 'm1', hatC: ['#55604a', '#3c4434'], strap: '#3a2f26', belt: '#2b2622', boots: ['#2c2622', '#141110'], pockets: true, glasses: false, scarf: null,
+    },
+    coastguard: { // 1970s coast-guard officer: navy peaked cap, navy jacket
+      coat: ['#2c3a5a', '#1c2640'], coatLen: 580, hat: 'peaked', hatC: ['#1f2a44', '#141b2e'], buttons: '#e3bf55', belt: null, boots: ['#1e1b1b', '#0e0c0c'], pockets: false, glasses: false, scarf: null,
+    },
+    fisher: {  // trawlerman: yellow oilskins, sou'wester-like sun hat
+      coat: ['#e8c23a', '#c29a20'], coatLen: 580, hat: 'sunhat', hatC: ['#e0b830', '#b28e1c'], belt: null, boots: ['#2a2a2a', '#121212'], pockets: false, glasses: false, scarf: null,
+    },
+    colonial: { // 1776 continental soldier: tricorne-like hat, blue coat
+      coat: ['#2f4370', '#1f2d4e'], coatLen: 640, hat: 'widebrim', hatC: ['#2a2622', '#161412'], buttons: '#e3bf55', belt: '#e8e2d2', boots: ['#2a2420', '#141110'], pockets: false, glasses: false, scarf: null,
+    },
+    viewer: {  // civilian analyst / psychic: cardigan, no hat
+      coat: ['#8a5a3a', '#6a4430'], coatLen: 560, hat: null, glasses: '#3a3436', belt: null, boots: ['#2a2420', '#141110'], pockets: false, scarf: null, strap: null,
+    },
+    worker: {  // labourer: flat cap, blue work jacket
+      coat: ['#4f6276', '#3a4a5c'], coatLen: 560, hat: 'flatcap', hatC: ['#4a4640', '#33302c'], belt: '#2a2420', boots: ['#3a3428', '#1e1a14'], pockets: true, glasses: false, scarf: null,
+    },
     host: {   // "Opa Jenderal" — fictional retired 3-star general, narrator of YT-Perang
       // signature palette navy / crimson / gold so he never blends in with olive-khaki soldiers
       coat: ['#34497a', '#233356'], coatLen: 570, hat: 'beret', hatC: ['#c0302f', '#8e1f22'], stars: 3, badge: true,
