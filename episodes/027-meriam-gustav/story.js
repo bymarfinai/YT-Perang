@@ -4,7 +4,7 @@ ENVOPT={particles:'dust',birds:4,wind:1,indoor:[[-60,0,14]],cloudN:16};
 TOWN.forEach(o=>o.visible=false);
 makeGround({kind:'grass',amp:1.4,hill:26,pads:[[0,0,24],[60,-10,60],[-60,0,18],[150,-120,30]],flatZ:[[-10,8,0,200]],tufts:900,rocks:160,seed:27});
 // ---- the gun on its double track (x=60, firing toward +x/-z) ----
-const GN=V(60,0,-10);const gun=PK.railGun({scale:1});gun.position.copy(GN);gun.rotation.y=.25;scene.add(gun);   // 1:1 — 47 m long
+const GN=V(60,0,-10);const gun=PK.railGun({scale:1,track:90});const MZ=(e,ext=0)=>V(-1+(24+ext)*Math.cos(e),8.3+(24+ext)*Math.sin(e),0).applyAxisAngle(V(0,1,0),.25);const GL=(x,y,z)=>V(x,y,z).applyAxisAngle(V(0,1,0),.25).add(GN);gun.position.copy(GN);gun.rotation.y=.25;scene.add(gun);   // 1:1 — 47 m long
 const gunL=new THREE.PointLight('#fff0d0',0,60,1.2);gunL.position.set(GN.x+30,14,GN.z+10);scene.add(gunL);
 // spur line extension (being laid in 'build')
 const rails2=[];for(let i=0;i<40;i++)rails2.push(new THREE.BoxGeometry(.25,.14,10).translate(GN.x-40-i*1.4,0,GN.z));const sleepers=mesh(mergeGeos(rails2),new THREE.MeshStandardMaterial({color:'#4a3a2a'}));sleepers.rotation.y=.25;scene.add(sleepers);
@@ -55,20 +55,20 @@ function rig(t){
   let r={fov:40,roll:0,dof:0,focus:null,preset:1,pb:'day',creep:.0022,pos:V(0,0,0),look:V(0,0,0)};
   const O=(o,a,b,l)=>{r.pos=P3([o.x+a[0],o.y+a[1],o.z+a[2]],[o.x+b[0],o.y+b[1],o.z+b[2]],sp);r.look=V(o.x+l[0],o.y+l[1],o.z+l[2])};
   switch(s.id){
-    case 'h1': O(GN,[64,8,46],[56,7,42],[26,17,4]);r.pb='golden';r.fov=48;r.creep=0;r.roll=-4+lt*2;break;
+    case 'h1': O(GN,[64,1.6,46],[56,1.4,42],[16,13,-3]);r.fill=1.4;r.pb='golden';r.fov=48;r.creep=0;r.roll=-4+lt*2;break;
     case 'h2': O(GN,[-30,26,60],[-20,22,52],[0,4,0]);r.pb='golden';r.fov=48;r.creep=0;break;
     case 'y30': O(FC,[16,1.2,20],[12,1.2,17],[0,3,-8]);r.preset=.55;r.pb='golden';r.fill=1.6;r.fov=46;r.creep=0;break;
     case 'fort': O(BK,[16,1.1,20],[12,1,16],[0,3,0]);r.pb='storm';r.fill=1.5;r.roll=-3;r.fov=44;r.creep=0;break;
     case 'name': O(GN,[44,6,44],[30,6,48],[0,7,0]);r.pb='golden';r.fov=48;r.creep=0;break;
-    case 'cal': O(GN,[42,13,14],[40,12.6,11],[34,12,4]);r.fill=1.5;r.fov=40;r.creep=0;break;
+    case 'cal': {const m=MZ(.25);O(GN,[m.x+6,m.y+.6,m.z+7],[m.x+4.6,m.y+.4,m.z+5.4],[m.x,m.y,m.z]);r.focus=GN.clone().add(m);r.fstop=2.4}r.fill=1.5;r.fov=40;r.creep=0;break;
     case 'shell': O(CMP,[5,1,10],[4.2,1,8.6],[3.4,1.3,0]);r.fill=1.5;r.fov=44;r.roll=3;r.focus=V(CMP.x+3.4,1.2,CMP.z);r.fstop=2.4;break;
     case 'weight': O(GN,[-36,2,40],[-26,1.6,34],[4,7,0]);r.fill=1.6;r.pb='golden';r.fov=50;r.creep=0;break;
     case 'rails': O(GN,[-44,1.1,16],[-36,1,13],[-8,2.2,2]);r.pos.add(CAM.shake(t,.03,1,3));r.fill=1.7;r.pb='golden';r.fov=44;r.roll=-3;r.creep=0;break;
     case 'y42': O(GN,[-50,6,30],[-42,6,26],[0,6,0]);r.pb='dusk';r.fov=48;r.creep=0;break;
     case 'build': O(GN,[-60,4,20],[-54,3.6,16],[-50,1,0]);r.fov=46;break;
-    case 'crew': O(GN,[-35,10.4,21],[-31,10.6,19],[-18,9.9,2]);r.fill=1.4;r.pb='golden';r.fov=46;r.roll=3;break;
+    case 'crew': O(GN,[-30,7.1,27],[-28,7.3,24.5],[-18.2,7.9,0]);r.fill=1.4;r.pb='golden';r.fov=52;r.roll=3;break;
     case 'hit': O(FT,[-34,30,46],[-28,27,40],[0,6,0]);r.pb='golden';r.fov=46;r.creep=0;break;
-    case 'worn': O(GN,[46,12,10],[44,12.4,8],[30,11,3]);r.pb='dusk';r.fov=40;r.creep=0;break;
+    case 'worn': {const m=MZ(.42,-3);O(GN,[m.x+8,m.y-1,m.z+9],[m.x+6.5,m.y-.6,m.z+7.5],[m.x-4,m.y-1.5,m.z])}r.pb='dusk';r.fov=40;r.creep=0;break;
     case 'bomber': O(GN,[-10,4,40],[-6,4.4,36],[10,18,0]);r.pb='golden';r.fov=50;r.creep=0;break;
     case 'scuttle': O(GN,[34,8,50],[28,7,46],[0,6,0]);r.pb='storm';r.fov=48;r.creep=0;break;
     case 'final2': O(V(0,0,0),[3.3,1.85,12.2],[3.25,1.85,12.0],[2.95,1.95,9.0]);r.fov=36;r.creep=.004;break;
@@ -96,7 +96,7 @@ function ambience(t){const s=shotAt(t).id;const field=['h1','h2','name','cal','w
   // elevation + firing recoil
   const elev=['h1','hit','worn','name','weight','y42','crew','bomber'].includes(sid)?.42:(sid==='scuttle'?.1:.25);ud.barrel.rotation.z=elev;
   const fireAt=sid==='h1'?.15:(sid==='hit'?A('untungnya')+.1:-99);const kf=t-fireAt;ud.recoil.position.x=(kf>0&&kf<1.2)?-Math.sin(Math.min(1,kf/.15)*Math.PI/2)*1.6*(1-kf/1.2):0;
-  if(kf>0&&kf<6){const mz=ud.recoil.localToWorld(V(33,0,0));for(let j=0;j<20;j++){const q=clamp(kf/5+j*.012);FX.puff(mz.clone().add(V(Math.cos(j)*q*18,q*10+Math.sin(j*2)*q*5,Math.sin(j)*q*14)),2+q*10,(1-q)*.8,kf<.3&&j<6?'#ffd27a':'#d8d2c8',kf<.3&&j<6?'#ff8a2a':null)}}
+  if(kf>0&&kf<6){const mz=ud.recoil.localToWorld(V(ud.muzzleX,0,0));for(let j=0;j<20;j++){const q=clamp(kf/5+j*.012);FX.puff(mz.clone().add(V(Math.cos(j)*q*18,q*10+Math.sin(j*2)*q*5,Math.sin(j)*q*14)),2+q*10,(1-q)*.8,kf<.3&&j<6?'#ffd27a':'#d8d2c8',kf<.3&&j<6?'#ff8a2a':null)}}
   gunL.intensity=(kf>0&&kf<.3)?400:0;
   // hit on the fortress
   if(sid==='hit'){const T0=A('menghantam');if(t>T0)for(let j=0;j<24;j++){const q=((t-T0)*.4+j/24)%1;FX.puff(FT.clone().add(V(Math.sin(j*2)*8,4+q*24,Math.cos(j*1.3)*6)),3+q*7,.85*(1-q),j%4?'#5a524a':'#ffb24a',j%4?null:'#a04000')}}
@@ -113,7 +113,7 @@ function ambience(t){const s=shotAt(t).id;const field=['h1','h2','name','cal','w
   if(sid==='cal'){putC(off,GN.x+35,GN.z+8.6,{expr:'shock',armL:[2.4,.4],handL:'open',look:1},t)}
   if(sid==='shell'){putC(WK[0],CMP.x-2.6,CMP.z+1,{expr:'shock',armL:[2.4,.4],handL:'open',look:1},t)}
   if(sid==='build'){WK.forEach((c,i)=>putC(c,GN.x-48-(i%7)*4.2,GN.z+2+Math.floor(i/7)*3.2,{expr:'deadpan',armR:[2.8,1.2+Math.sin(t*6+i)*.4],handR:'fist',look:i%2?1:-1},t))}
-  if(sid==='crew'){WK.slice(0,6).forEach((c,i)=>putC(c,GN.x-22+i*1.6,GN.z+2.4,{expr:'focus',armR:[2.6,1.5],handR:'fist',look:1},t,9.15))}
+  if(sid==='crew'){WK.slice(0,6).forEach((c,i)=>{const q=GL(-21.8+i*1.2,0,i%2?1.1:-1.1);putC(c,q.x,q.z,{expr:'focus',armR:[2.6,1.5],handR:'fist',look:1},t,gun.userData.deckY)})}
   if(sid==='worn'){putC(off,GN.x+33,GN.z+8.2,{expr:'sad',armR:[1.6,.4],handR:'point',look:1},t)}
   // cards
   showC(bypassCard,sid==='prob',HC,t,shS.t0+.1,.8,{k:+clamp((t-shS.t0)/1.6).toFixed(2)});

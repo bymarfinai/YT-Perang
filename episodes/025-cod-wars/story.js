@@ -129,5 +129,5 @@ function ambience(t){const s=shotAt(t).id;const atSea=['h1','h2','trawl','navy',
   hostDo(t,shS,HOST_SHOTS.includes(sid),ST[sid]||'point',['game2','final2'].includes(sid));
   // 3D text
   pop3D(Y.isl,t,A('islandia',1),[SE.x,SE.y+14,SE.z-64],6,0,sid==='isl');
-  pop3D(Y.kef,t,A('keflavik'),[KB.x,14,KB.z-14],5,0,sid==='base');
+  pop3D(Y.kef,t,A('keflavik'),[KB.x-8,9,KB.z+14],3.2,-.4,sid==='base');
   pop3D(Y.y76,t,A('tahun'),[3.3,4.4,7],.9,0,sid==='y76');

@@ -248,3 +248,15 @@ Dibedah frame demi frame dari 2 reel 2 Des 2026: "AI takeover" (63 dtk) dan "Sim
 - Default shot: kamera rendah (0,6–1,4 m) melihat sedikit ke atas, `CAM.shake` halus di aksi, `r.fill` 1,4–1,9 untuk backlit/malam, roll 3–6°, `r.focus/fstop` di close-up, `meta.style {lens:true,fstop:2}`.
 - Target kamera wajib fungsi murni dari `t` (`lt` = detik sejak awal shot, `sp` = progres 0..1).
 - Teks 3D harus lebih dekat ke kamera daripada tiang/layar/rigging.
+
+## 14. Aset utama 019–028 dibangun ulang 1:1 (3 Des 2026)
+Penyebab aset kurang detail di batch 019–028: 15 aset baru dibuat sekaligus tanpa langkah "data resmi → 6 sudut → disetujui". Sekarang:
+- `railGun` = Schwerer Gustav 1:1 (47,3 × 7,1 × 11,6 m, laras 32,5 m, 8 bogie × 5 gandar, 2 jalur rel). `userData.muzzleX/deckY/trunnion`, opsi `track` (panjang rel).
+- `ekranoplan` = KM 1:1 (92 m, bentang 37,6 m, ekor 37 m, tinggi 21,8 m, 8+2 VD-7). Tanpa `oliveTex` (abu-abu).
+- `warship` = dazzle: kapal kargo tiga-pulau 122 m; frigate: Leander 113,4 m; coastguard: Ægir 70 m. Garis air y=0.
+- `turtleSub` = Turtle 1:1 (≈1,9 m × 0,9 m). `userData.drillY/drillTop/hullTop` (jangan hard-code tinggi bor).
+- `greatSeal` = ukiran 0,6 m dengan elang relief, perisai, zaitun 13 daun, 13 panah, pita motto, glory 13 bintang.
+- `aaGun` = 3-inch M3 di M2A2; `searchlight` = Sperry 60 inci di trailer. `aaGun.userData.muzzle` dipakai untuk kilat moncong.
+- Versi lama tetap ada: `railGunV1`, `ekranoplanV1`, `warshipV1`, `turtleSubV1`, `greatSealV1`, `aaGunV1`, `searchlightV1`.
+- `qa-clip`: CHAR/CAM sekarang memakai kotak berorientasi (lokal mesh), jadi objek panjang yang diputar tidak lagi salah lapor; mesh detail tipis hasil merge diberi `userData.noclip`.
+- Teks 3D panjang: jangan beri `yaw` (AABB melebar → `fitFrame` mengecilkannya jadi sangat kecil).

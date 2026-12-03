@@ -16,7 +16,7 @@ const FX=fxPool(60);
 // ---- Wilkinson's studio (x=-40) ----
 const RM=V(-40,0,0);makeRoom({pos:RM,w:12,d:10,h:4.4,wall:'#d9d2c2',wains:'#5a4a3a',floor:'#7a6048'});
 const tbl=PK.desk({wood:'#6a4a30'});tbl.scale.setScalar(1.2);tbl.position.set(RM.x+.6,0,RM.z-2.2);scene.add(tbl);
-const model=PK.warship({kind:'dazzle',seed:3,scale:.009});model.position.set(RM.x+.6,.98,RM.z-2.2);model.rotation.y=.5;scene.add(model);
+const model=PK.warship({kind:'dazzle',seed:3,scale:.009});model.position.set(RM.x+.6,.98+7.5*.009,RM.z-2.2);model.rotation.y=.5;scene.add(model);
 const easel=new THREE.Group();{const wm=new THREE.MeshStandardMaterial({color:'#7a5634',roughness:.7});[[-.4,0],[.4,0],[0,-.4]].forEach(([x,z])=>{const l=mesh(new THREE.BoxGeometry(.06,2.2,.06),wm);l.position.set(x,1.05,z);l.rotation.x=z?.25:-.12;easel.add(l)});
   const cv=mesh(new THREE.PlaneGeometry(1.2,.8),new THREE.MeshStandardMaterial({map:PK.dazzleTex(41),roughness:.8}));cv.position.set(0,1.5,.12);cv.rotation.x=-.12;easel.add(cv)}
 easel.position.set(RM.x-2.4,0,RM.z-1.6);easel.rotation.y=.5;scene.add(easel);

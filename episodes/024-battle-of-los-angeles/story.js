@@ -13,7 +13,7 @@ const winG=[];{const r=rng(24);for(let i=0;i<260;i++){const tw=[[-14,-8,1.1],[-4
   for(let i=0;i<16;i++)winG.push(new THREE.PlaneGeometry(1,.9).translate(CT.x-24+(i>>1)*7+((i%2)?1.4:-1.4),1.6,CT.z+22+((i>>1)%2)*2-3.6))}
 const winM=new THREE.MeshBasicMaterial({color:'#ffd98a'});const wins=mesh(mergeGeos(winG),winM,false,false);wins.userData.noclip=1;scene.add(wins);
 // ---- AA battery in a park (x=-40) ----
-const AB=V(-40,0,-10);const guns=[[-4,0],[3,-2],[9,1]].map(([dx,dz])=>{const g=PK.aaGun();g.position.set(AB.x+dx,0,AB.z+dz);g.userData.yaw.rotation.y=-.4;scene.add(g);return g});
+const AB=V(-40,0,-10);const abFill=new THREE.PointLight('#a8b8ff',140,40,1.2);abFill.position.set(AB.x+2,5,AB.z+12);scene.add(abFill);const abFlash=new THREE.PointLight('#ffb35a',0,30,1.4);abFlash.position.set(AB.x+3,4,AB.z+2);scene.add(abFlash);const guns=[[-4,0],[3,-2],[9,1]].map(([dx,dz])=>{const g=PK.aaGun();g.position.set(AB.x+dx,0,AB.z+dz);g.userData.yaw.rotation.y=-.4;scene.add(g);return g});
 const sls=[[-8,6],[14,5],[22,-6],[-16,-6]].map(([dx,dz],i)=>{const l=PK.searchlight();l.position.set(AB.x+dx,0,AB.z+dz);l.userData.beam.scale.set(1,70,1);scene.add(l);return l});
 {const sb=[];for(let i=0;i<26;i++){const a=i/26*Math.PI*2;sb.push(new THREE.SphereGeometry(.45,8,6).scale(1,.5,.7).translate(AB.x+Math.cos(a)*3.2-4,.25,AB.z+Math.sin(a)*3.2))}{const m=mesh(mergeGeos(sb),new THREE.MeshStandardMaterial({color:'#a89470',roughness:.95}));m.userData.noclip=1;scene.add(m)}}
 sls.push(...[[-22,8],[22,6],[2,-36]].map(([dx,dz],i)=>{const l=PK.searchlight();l.position.set(CT.x+dx,0,CT.z+dz);l.userData.beam.scale.set(1,70,1);scene.add(l);return l}));
@@ -78,7 +78,7 @@ function rig(t){
     case 'final2': O(V(0,0,0),[3.3,1.85,12.2],[3.25,1.85,12.0],[2.95,1.95,9.0]);r.pb='dusk';r.fov=36;r.creep=.004;break;
     default: hostCam(r,O,['game1','game2','ufo'].includes(s.id));r.pb='dusk';
   }
-  r.fov*=Math.max(.72,1-r.creep*lt*FPS);
+  if(r.pb==='night'&&!(r.fill>1))r.fill=1.8;r.fov*=Math.max(.72,1-r.creep*lt*FPS);
   return {...r,shot:s};
 }
 //@@SFX
@@ -106,8 +106,8 @@ function ambience(t){const s=shotAt(t).id;const battle=['h1','h2','fire1','fire2
   sls.forEach((l,i)=>{l.visible=swing||sid==='black';l.userData.beam.visible=swing;l.userData.fork.rotation.y=Math.sin(t*.35+i*1.7)*.7+i;l.userData.head.rotation.z=1.0+Math.sin(t*.5+i)*.25});
   // guns recoil + flak bursts (bright puffs in the beams)
   const firing=['h1','fire1','fire2','illusion','more','count','h2'].includes(sid)&&(sid!=='fire1'||t>A('menyalak')-.1);
-  guns.forEach((g,i)=>{g.userData.barrel.rotation.z=.95+Math.sin(i)*.1;const ph=(t*1.6+i*.33)%1;g.userData.barrel.position.x=firing&&ph<.15?-.25:0;
-    if(firing&&ph<.12){const m=g.userData.barrel.localToWorld(V(4.8,0,0));FX.puff(m,.6,.9,'#ffd27a','#ff9a2a')}});
+  abFlash.intensity=0;guns.forEach((g,i)=>{g.userData.barrel.rotation.z=.95+Math.sin(i)*.1;const ph=(t*1.6+i*.33)%1;if(firing&&ph<.12)abFlash.intensity+=260*(1-ph/.12);g.userData.barrel.position.x=firing&&ph<.15?-.25:0;
+    if(firing&&ph<.12){const m=g.userData.barrel.localToWorld(g.userData.muzzle.clone());FX.puff(m,.6,.9,'#ffd27a','#ff9a2a')}});
   if(firing){const n=sid==='more'?28:(sid==='count'?24:14);for(let j=0;j<n;j++){const q=(t*.7+j/n)%1;const a=j*2.39;const C0=['h2','count'].includes(sid)?V(CT.x,28,CT.z-8):V(AB.x+5,16,AB.z-18);const c=C0.clone().add(V(Math.cos(a)*16,((j*37)%16)-6,Math.sin(a)*10));FX.puff(c,2+q*3.4,(1-q)*.9,q<.15?'#ffcf7a':'#5a5450',q<.15?'#ff7a1a':null)}}
   // coast: deck gun flashes + refinery hit
   if(sid==='sub'){const k=(t*1.2)%1;if(k<.12)FX.puff(usub.position.clone().add(V(4,3,0)),.8,.9,'#ffd27a','#ff9a2a');const T0=A('minyak');if(t>T0)for(let j=0;j<12;j++){const q=((t-T0)*.5+j/12)%1;FX.puff(tanks[1].position.clone().add(V(Math.sin(j)*2,4+q*10,Math.cos(j)*2)),1.4+q*3,.6*(1-q),j%3?'#2a2624':'#ff8a2a',j%3?null:'#a03a00')}}

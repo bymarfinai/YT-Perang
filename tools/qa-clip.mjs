@@ -24,10 +24,11 @@ for (let i = 0; i < shots.length - 1; i++) {
     const top = o => { let q = o; while (q.parent && q.parent !== sc) q = q.parent; return q; };
     const skipTop = q => q.userData.room || q.userData.noclip || q.userData.hollow || q.name === 'room' || /sky|ground/i.test(q.name || '');
     const props = [], chars = [];
+    const inLocal = (P, v, m) => { if (!P.o.geometry.boundingBox) P.o.geometry.computeBoundingBox(); const lb = P.o.geometry.boundingBox.clone(); const sz = lb.getSize(new T.Vector3()); if (Math.min(sz.x, sz.y, sz.z) < 2 * m + .02) return false; lb.expandByScalar(-m); return lb.containsPoint(P.o.worldToLocal(v.clone())); };
     sc.traverse(o => {
       if (!o.isMesh || !vis(o)) return; if (o.layers.mask & (1 << LF)) return;
       if (o.layers.mask & (1 << LC)) { const tp = top(o); if (tp.userData && tp.userData.isChar || o.userData.isChar) chars.push(o); return; }
-      const tp = top(o); if (skipTop(tp)) return; if (o.material && (o.material.transparent && o.material.opacity < .35)) return;
+      const tp = top(o); if (skipTop(tp) || o.userData.noclip) return; if (o.material && (o.material.transparent && o.material.opacity < .35)) return;
       const bx = new T.Box3().setFromObject(o); const s = bx.getSize(new T.Vector3());
       if (s.x > 120 || s.z > 120) return;                    // ground / sea / big backdrops
       const thin = Math.min(s.x, s.y, s.z); if (thin < .03) return;                       // wires, lines, decals
@@ -36,7 +37,7 @@ for (let i = 0; i < shots.length - 1; i++) {
     const name = q => (q.name || q.type) + '@' + q.position.toArray().map(v => v.toFixed(0)).join(',');
     const out = [];
     const cp = cam.position;
-    for (const P of props) { const bx = P.bx.clone().expandByScalar(-.05); if (bx.containsPoint(cp) && P.s.x * P.s.y * P.s.z > .2) out.push('CAM  in ' + name(P.tp)); }
+    for (const P of props) { if (inLocal(P, cp, .05) && P.s.x * P.s.y * P.s.z > .2) out.push('CAM  in ' + name(P.tp)); }
     for (const c of chars) {
       c.updateMatrixWorld(true); const base = c.getWorldPosition(new T.Vector3()); const h = (c.geometry.boundingBox || (c.geometry.computeBoundingBox(), c.geometry.boundingBox)).getSize(new T.Vector3()).y * c.scale.y;
       if (h < .2) continue;
@@ -45,7 +46,7 @@ for (let i = 0; i < shots.length - 1; i++) {
       const pts = [new T.Vector3(base.x, box.max.y - .02, base.z), new T.Vector3(base.x, box.min.y + .05, base.z)].map(v => v.project(cam));
       const hx = new T.Vector3(base.x, box.max.y - (box.max.y - box.min.y) * .12, base.z).project(cam); if (hx.z < 1 && (pts[0].y > 1.0 || Math.abs(hx.x) > .97)) out.push('EDGE ' + c.name + ' kepala terpotong frame');
       const probes = [.12, .35, .55].map(k => new T.Vector3(base.x, box.min.y + (box.max.y - box.min.y) * k, base.z));
-      for (const P of props) { if (P.s.y < .25) continue; const bx = P.bx.clone().expandByScalar(-.06); const hit = probes.filter(v => bx.containsPoint(v)).length; if (hit >= 2) { out.push('CHAR ' + c.name + ' menembus ' + name(P.tp)); break; } }
+      for (const P of props) { if (P.s.y < .25) continue; const hit = probes.filter(v => inLocal(P, v, .06)).length; if (hit >= 2) { out.push('CHAR ' + c.name + ' menembus ' + name(P.tp) + ' [' + P.s.toArray().map(v => v.toFixed(1)).join('x') + ']'); break; } }
     }
     // prop-prop overlap between different top-level objects, inside the frustum
     const inF = props.filter(P => fr.intersectsBox(P.bx) && P.s.x * P.s.y * P.s.z > .05);
