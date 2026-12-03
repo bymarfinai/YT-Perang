@@ -433,7 +433,7 @@
 
 
   // EMU card (560x840): s.run = stride phase 0..1 (0 = standing), s.peck 0..1, s.expr 'neutral'|'smug'|'shock'|'angry', s.helmet, s.look -1..1, s.blink
-  function drawEmu(g, s = {}) {
+  function drawEmuV1(g, s = {}) {
     const run = s.run || 0, ph = run * Math.PI * 2, moving = !!s.running, bob = moving ? Math.abs(Math.sin(ph)) * -14 : 0;
     const cx = 300, by = 430 + bob;
     // legs (two-segment, backward knee), feet with 3 toes
@@ -634,7 +634,7 @@
     g.restore();
   }
   // ---------- PIGEON: peck, flap, cap ('pilot'), expr ----------
-  function drawPigeon(g, s = {}) {
+  function drawPigeonV1(g, s = {}) {
     const cx = 280, cy = 520, pk = s.peck || 0, fl = s.flap || 0, E = s.expr || 'neutral';
     g.lineCap = 'round'; [[-1, 0], [1, 0]].forEach(([k]) => { g.beginPath(); g.moveTo(cx + k * 30, cy + 110); g.lineTo(cx + k * 34, cy + 230); g.lineWidth = 20; g.strokeStyle = INK; g.stroke(); g.lineWidth = 11; g.strokeStyle = '#d0707a'; g.stroke();
       [-.6, 0, .6].forEach(o => { g.beginPath(); g.moveTo(cx + k * 34, cy + 230); g.lineTo(cx + k * 34 + Math.sin(o) * 40, cy + 246); g.lineWidth = 9; g.strokeStyle = INK; g.stroke(); }); });
@@ -670,6 +670,114 @@
     g.beginPath(); g.moveTo(hx + 50, hy - 6); g.lineTo(hx + 100, hy + 6); g.lineTo(hx + 50, hy + 20); g.closePath(); g.fillStyle = '#f0b030'; g.fill(); outline(g, 4); g.beginPath(); g.ellipse(hx + 50, hy + 44, 14, 22, 0, 0, 7); g.fillStyle = '#d63a2a'; g.fill(); outline(g, 4);
     const ex = hx + 18, ey = hy - 16, E = s.expr || 'neutral'; if (s.blink) { g.beginPath(); g.moveTo(ex - 12, ey); g.lineTo(ex + 12, ey); g.lineWidth = 6; g.strokeStyle = INK; g.stroke(); }
     else { g.beginPath(); g.arc(ex, ey, E === 'shock' ? 16 : 12, 0, 7); g.fillStyle = '#fff'; g.fill(); outline(g, 4); g.beginPath(); g.arc(ex + 3, ey, 6, 0, 7); g.fillStyle = INK; g.fill(); if (E === 'angry') { g.beginPath(); g.moveTo(ex - 18, ey - 22); g.lineTo(ex + 16, ey - 10); g.lineWidth = 7; g.stroke(); } }
+  }
+
+  // ---- shared bird helpers (kit style: amber iris, half lid, feather brow)
+  function birdEye(g, ex, ey, s, E, lidCol, browCol, iris = '#f2a637', R0 = 14) {
+    const lk = (s.look || 0) * 3;
+    if (s.blink || s.expr === 'sleepy') { g.lineWidth = 6.5; g.strokeStyle = INK; g.beginPath(); g.moveTo(ex - R0, ey + 2); g.quadraticCurveTo(ex, ey + 9, ex + R0, ey + 2); g.stroke(); }
+    else if (E === 'grin') { g.lineWidth = 6.5; g.strokeStyle = INK; g.beginPath(); g.moveTo(ex - R0, ey + 5); g.quadraticCurveTo(ex, ey - 9, ex + R0, ey + 5); g.stroke(); }
+    else { const R = E === 'shock' ? R0 * 1.2 : R0; g.beginPath(); g.arc(ex, ey, R, 0, 7); g.fillStyle = iris; g.fill(); outline(g, 5); g.beginPath(); g.arc(ex + 2 + lk, ey + 1, E === 'shock' ? R * .35 : R * .5, 0, 7); g.fillStyle = INK; g.fill(); g.beginPath(); g.arc(ex + 4 + lk, ey - 3, 2.4, 0, 7); g.fillStyle = '#fff'; g.fill();
+      if (E !== 'shock') { const lid = { neutral: .22, smirk: .5, deadpan: .62, stern: .48, focus: .45, sad: .45, worried: .2 }[E] ?? .28, t = { stern: 9, focus: 8, sad: -8, worried: -7 }[E] ?? 0, ly = ey - R0 + lid * R0 * 1.3;
+        g.beginPath(); g.moveTo(ex - R0 - 6, ly - 26); g.lineTo(ex + R0 + 6, ly - 26); g.lineTo(ex + R0 + 6, ly + t * .5); g.quadraticCurveTo(ex, ly - 3, ex - R0 - 6, ly - t * .5); g.closePath(); g.fillStyle = lidCol; g.fill();
+        g.beginPath(); g.moveTo(ex - R0 - 4, ly - t * .5); g.quadraticCurveTo(ex, ly - 4, ex + R0 + 4, ly + t * .5); g.lineWidth = 6; g.strokeStyle = INK; g.stroke(); } }
+    const B = { grin: [-4, -6], smirk: [4, -6], deadpan: [3, 3], shock: [-16, -14], stern: [-8, 12], focus: [-6, 10], sad: [10, -6], worried: [6, -10] }[E] || [0, 0];
+    g.beginPath(); g.moveTo(ex - R0 - 4, ey - R0 - 16 + B[0]); g.lineTo(ex + R0 + 4, ey - R0 - 16 + B[1]); g.lineCap = 'round'; g.lineWidth = 13; g.strokeStyle = INK; g.stroke(); g.lineWidth = 6; g.strokeStyle = browCol; g.stroke();
+  }
+  function birdKit(g) {
+    const cel = (pathFn, lit, sh, bb, cut, lw = 7) => { celFill(g, pathFn, lit, sh, bb, cut); pathFn(); outline(g, lw); };
+    const limb = (x1, y1, x2, y2, w, lit, sh) => { g.lineCap = 'round'; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.lineWidth = w + 12; g.strokeStyle = INK; g.stroke(); g.lineWidth = w; g.strokeStyle = sh; g.stroke();
+      const nx = -(y2 - y1), ny = x2 - x1, L = Math.hypot(nx, ny) || 1, o = w * .2; g.beginPath(); g.moveTo(x1 - nx / L * o, y1 - ny / L * o); g.lineTo(x2 - nx / L * o, y2 - ny / L * o); g.lineWidth = w * .5; g.strokeStyle = lit; g.stroke(); };
+    const fth = (x0, y0, x1, y1, w, bend, lit, sh, lw = 6) => { const mx = (x0 + x1) / 2, my = (y0 + y1) / 2, nx = -(y1 - y0), ny = x1 - x0, L = Math.hypot(nx, ny) || 1;
+      const p = () => { g.beginPath(); g.moveTo(x0, y0); g.quadraticCurveTo(mx + nx / L * (w + bend), my + ny / L * (w + bend), x1, y1); g.quadraticCurveTo(mx - nx / L * (w * .5 - bend), my - ny / L * (w * .5 - bend), x0, y0); g.closePath(); };
+      cel(p, lit, sh, [Math.min(x0, x1) - w, Math.min(y0, y1) - w, Math.max(x0, x1) + w, Math.max(y0, y1) + w], .5, lw); };
+    return { cel, limb, fth };
+  }
+
+  // ---- Emu (Dromaius novaehollandiae): kit-style card, profile facing right.
+  // shaggy drooping double-shafted plumage, dark head, blue throat skin, short broad bill, long grey scaled legs, 3 thick toes.
+  // state: running+run, peck, helmet, expr, blink, look, face
+  function drawEmu(g, s = {}) {
+    const { cel, limb } = birdKit(g);
+    const LIT = '#8f7a67', SH = '#5f4f43', HD = '#3f393a', HDL = '#5a5354', BLU = '#7192c8', BLUS = '#4f6ba0', LEG = '#a29e93', LEGS = '#706c64', BK = '#2e2a2b';
+    const E0 = s.expr || 'neutral', E = { happy: 'grin', proud: 'smirk', smug: 'smirk', angry: 'stern' }[E0] || E0;
+    const runOn = !!s.running, ph = (s.run || 0) * Math.PI * 2, bob = runOn ? -Math.abs(Math.sin(ph)) * 18 : 0, pk = s.peck || 0;
+    g.save(); if (s.face < 0) { g.translate(560, 0); g.scale(-1, 1); } g.translate(-(runOn ? 40 : 0) - pk * 110, 0);
+    const leg = (hx, o, near) => { const a = runOn ? Math.sin(ph + o) * .62 : (near ? .04 : -.04), lift = runOn ? Math.max(0, Math.cos(ph + o)) * 46 : 0, c = near ? [LEG, LEGS] : [LEGS, '#55524b'];
+      const hy = 540 + bob, ax = hx - 24 + Math.sin(a) * 112, ay = hy + Math.cos(a) * 112 - lift * .4, b = a * 1.15 + .16 + (lift > 10 ? -.5 : 0), fx = ax + Math.sin(b) * 150, fy = Math.min(800, ay + Math.cos(b) * 150) - lift * .6;
+      limb(ax, ay, fx, fy, 23, ...c); limb(hx, hy, ax, ay, 40, ...c);
+      g.lineWidth = 3; g.strokeStyle = 'rgba(27,21,25,.5)'; for (let i = 1; i < 6; i++) { const x = ax + (fx - ax) * i / 6, y = ay + (fy - ay) * i / 6; g.beginPath(); g.moveTo(x - 10, y); g.lineTo(x + 10, y + 3); g.stroke(); }
+      const cu = lift > 12 ? .6 : 0; [[56, 8], [44, -4], [36, 20]].forEach(([dx, dy]) => { const tx = fx + dx * (1 - cu * .5), ty = fy + dy + 12 + Math.abs(dx) * cu * .6; limb(fx, fy + 6, tx, ty, 14, ...c); g.beginPath(); g.arc(tx + 7, ty + 2, 5, 0, 7); g.fillStyle = BK; g.fill(); }); };
+    leg(258, Math.PI, false); leg(300, 0, true);
+    g.save(); g.translate(0, bob); g.translate(270, 520); g.rotate(runOn ? .08 : pk * .15); g.translate(-270, -520);
+    // body: drooping mop
+    const body = () => { g.beginPath(); g.moveTo(112, 452); g.bezierCurveTo(98, 330, 220, 262, 330, 272); g.bezierCurveTo(408, 280, 440, 340, 428, 412);
+      const tips = [[414, 470], [398, 512], [380, 478], [360, 540], [338, 500], [314, 556], [290, 512], [262, 560], [240, 514], [214, 552], [192, 506], [166, 538], [148, 494], [124, 516]];
+      tips.forEach(([x, y]) => g.lineTo(x, y + (runOn ? Math.sin(ph * 2 + x * .05) * 6 : 0))); g.quadraticCurveTo(104, 490, 112, 452); g.closePath(); };
+    cel(body, LIT, SH, [98, 262, 440, 560], .58, 8);
+    g.save(); body(); g.clip(); g.lineCap = 'round'; g.lineWidth = 4; g.strokeStyle = 'rgba(27,21,25,.32)';
+    for (let i = 0; i < 34; i++) { const x = 130 + (i * 53) % 290, y = 300 + ((i * 37) % 200); g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x - 8, y + 26, x - 22, y + 44); g.stroke(); }
+    g.lineWidth = 3; g.strokeStyle = 'rgba(255,240,220,.25)'; for (let i = 0; i < 14; i++) { const x = 150 + (i * 61) % 220, y = 300 + ((i * 41) % 110); g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x - 6, y + 20, x - 16, y + 32); g.stroke(); } g.restore();
+    // neck + head (peck / running = forward)
+    g.save(); g.translate(366, 312); g.rotate(pk * 1.3 + (runOn ? .2 + Math.sin(ph * 2) * .04 : 0)); g.translate(-366, -312);
+    const nk = () => { g.beginPath(); g.moveTo(340, 300); g.bezierCurveTo(352, 230, 392, 190, 404, 128); g.lineTo(450, 136); g.bezierCurveTo(446, 196, 412, 250, 410, 330); g.closePath(); };
+    cel(nk, HDL, HD, [340, 128, 450, 330], .55, 8);
+    g.save(); nk(); g.clip(); const th = () => { g.beginPath(); g.moveTo(452, 150); g.bezierCurveTo(436, 200, 418, 240, 418, 300); g.lineTo(396, 300); g.bezierCurveTo(400, 240, 420, 196, 430, 150); g.closePath(); }; celFill(g, th, BLU, BLUS, [396, 150, 452, 300], .5);
+    g.lineWidth = 3; g.strokeStyle = 'rgba(27,21,25,.45)'; for (let i = 0; i < 10; i++) { const y = 150 + i * 17, x = 372 + i * -2 + (i % 2) * 8; g.beginPath(); g.moveTo(x, y); g.lineTo(x - 6, y + 12); g.stroke(); } g.restore();
+    const hd = () => { g.beginPath(); g.ellipse(436, 116, 48, 38, -.1, 0, 7); }; cel(hd, HDL, HD, [388, 78, 484, 154], .55, 8);
+    g.lineWidth = 3; g.strokeStyle = 'rgba(255,255,255,.18)'; [[408, 96], [420, 86], [400, 112]].forEach(([x, y]) => { g.beginPath(); g.moveTo(x, y); g.lineTo(x - 8, y - 10); g.stroke(); });
+    const ub = () => { g.beginPath(); g.moveTo(474, 104); g.quadraticCurveTo(512, 104, 534, 122); g.quadraticCurveTo(528, 130, 514, 128); g.lineTo(476, 128); g.closePath(); }; cel(ub, '#4a4446', BK, [474, 104, 534, 130], .5, 6);
+    g.beginPath(); g.moveTo(478, 130); g.quadraticCurveTo(506, 134, 516, 132); g.quadraticCurveTo(500, 142, 478, 140); g.closePath(); g.fillStyle = BK; g.fill(); outline(g, 5);
+    g.beginPath(); g.ellipse(500, 112, 5, 2.5, 0, 0, 7); g.fillStyle = INK; g.fill();
+    birdEye(g, 448, 108, s, E, HDL, '#9a9090', '#c8642c', 13);
+    if (s.helmet) { const hm = () => { g.beginPath(); g.moveTo(376, 94); g.quadraticCurveTo(390, 34, 440, 34); g.quadraticCurveTo(490, 34, 500, 94); g.closePath(); }; cel(hm, '#717454', '#4f5236', [376, 34, 500, 94], .55, 7);
+      const br = () => { g.beginPath(); g.ellipse(438, 94, 82, 12, -.05, 0, 7); }; cel(br, '#5e6243', '#45482f', [356, 82, 520, 106], .5, 6); g.beginPath(); g.moveTo(400, 92); g.quadraticCurveTo(392, 130, 420, 150); g.lineWidth = 4; g.strokeStyle = INK; g.stroke(); }
+    g.restore(); g.restore();
+    g.restore();
+  }
+
+  // ---- Rock pigeon (Columba livia): kit-style card, profile facing right.
+  // plump grey body, two black wing bars, dark tail band, iridescent green/purple neck, white cere, orange eye, pink legs.
+  // state: peck, flap (0..1), expr ('focus'|'smug'|'shock'|...), cap:'pilot', blink, look, face
+  function drawPigeon(g, s = {}) {
+    const { cel, limb, fth } = birdKit(g);
+    const LIT = '#b4bac8', SH = '#878ea0', WL = '#9ca3b3', WS = '#737a8c', HD = '#7d859a', HDS = '#5d6479', BAR = '#2b2a30', LEG = '#d9707a', LEGS = '#a84c58';
+    const E0 = s.expr || 'neutral', E = { happy: 'grin', proud: 'smirk', smug: 'smirk', angry: 'stern' }[E0] || E0, pk = s.peck || 0, fl = s.flap || 0;
+    g.save(); if (s.face < 0) { g.translate(560, 0); g.scale(-1, 1); }
+    // far wing when flapping
+    if (fl > .2) { g.save(); g.translate(330, 486); g.rotate(fl * 1.15 + .1); g.translate(-330, -486); for (let i = 0; i < 4; i++) fth(318 - i * 20, 492, 120 - i * 22, 520 - i * 10, 22, 8, i % 2 ? WS : '#666d7e', '#555b6a'); g.restore(); }
+    // legs
+    [[252, false], [298, true]].forEach(([hx, nr]) => { const c = nr ? [LEG, LEGS] : [LEGS, '#8a3c46']; limb(hx, 640, hx + 4, 736, 16, ...c);
+      [[34, 10], [26, -2], [20, 20], [-20, 8]].forEach(([dx, dy]) => limb(hx + 4, 740, hx + 4 + dx, 748 + dy, 8, ...c)); });
+    g.save(); g.translate(270, 640); g.rotate(pk * .22); g.translate(-270, -640);
+    // tail with dark terminal band
+    const tl = () => { g.beginPath(); g.moveTo(150, 540); g.lineTo(46, 580); g.quadraticCurveTo(24, 626, 52, 666); g.lineTo(160, 616); g.closePath(); }; cel(tl, WS, '#5d6476', [30, 548, 156, 648], .5, 7);
+    g.save(); tl(); g.clip(); g.beginPath(); g.moveTo(84, 560); g.lineTo(20, 600); g.lineTo(40, 680); g.lineTo(98, 650); g.closePath(); g.fillStyle = BAR; g.fill(); g.restore(); tl(); outline(g, 7);
+    // body
+    const bd = () => { g.beginPath(); g.moveTo(132, 556); g.bezierCurveTo(150, 456, 286, 424, 360, 452); g.bezierCurveTo(432, 478, 444, 590, 384, 640); g.bezierCurveTo(330, 682, 214, 680, 166, 640); g.bezierCurveTo(138, 618, 126, 590, 132, 556); g.closePath(); };
+    cel(bd, LIT, SH, [126, 424, 444, 682], .58, 8);
+    // folded wing with 2 black bars; raised when flapping
+    g.save(); g.translate(336, 486); g.rotate(fl * 1.3); g.translate(-336, -486);
+    if (fl > .2) for (let i = 0; i < 4; i++) fth(318 - i * 20, 500 + i * 4, 104 - i * 20, 540 + i * 8, 24, 8, i % 2 ? '#5e6577' : '#6c7385', '#4f5566');
+    const wg = () => { g.beginPath(); g.moveTo(344, 474); g.bezierCurveTo(396, 494, 384, 572, 320, 600); g.bezierCurveTo(260, 624, 160, 626, 92, 606); g.bezierCurveTo(150, 584, 236, 500, 344, 474); g.closePath(); };
+    cel(wg, WL, WS, [92, 474, 396, 626], .55, 7);
+    g.save(); wg(); g.clip(); g.beginPath(); g.moveTo(190, 580); g.lineTo(92, 616); g.lineTo(80, 640); g.lineTo(220, 640); g.closePath(); g.fillStyle = '#5c6274'; g.fill();
+    g.lineCap = 'round'; g.lineWidth = 15; g.strokeStyle = BAR; [[300, 500, 262, 610], [256, 516, 222, 616]].forEach(([a, b, c, d]) => { g.beginPath(); g.moveTo(a, b); g.quadraticCurveTo((a + c) / 2 - 18, (b + d) / 2, c, d); g.stroke(); }); g.restore(); wg(); outline(g, 7);
+    g.restore();
+    // neck + head (peck)
+    g.save(); g.translate(352, 472); g.rotate(pk * 1.25); g.translate(-352, -472);
+    const nk = () => { g.beginPath(); g.moveTo(300, 470); g.bezierCurveTo(310, 420, 350, 390, 380, 382); g.lineTo(446, 410); g.bezierCurveTo(446, 450, 430, 486, 410, 512); g.bezierCurveTo(380, 520, 330, 506, 300, 470); g.closePath(); };
+    cel(nk, HD, HDS, [300, 382, 446, 520], .55, 8);
+    g.save(); nk(); g.clip(); const ir = (col, dx, dy, rx, ry, rot) => { g.beginPath(); g.ellipse(dx, dy, rx, ry, rot, 0, 7); g.fillStyle = col; g.fill(); };
+    ir('#4fa07c', 392, 452, 46, 28, -.6); ir('#9a5ab0', 368, 486, 40, 18, -.5); ir('rgba(255,255,255,.28)', 404, 438, 22, 7, -.7); g.restore();
+    const hd = () => { g.beginPath(); g.ellipse(424, 396, 46, 42, -.1, 0, 7); }; cel(hd, HD, HDS, [378, 354, 470, 438], .55, 8);
+    const bk = () => { g.beginPath(); g.moveTo(462, 392); g.quadraticCurveTo(494, 394, 508, 412); g.quadraticCurveTo(494, 420, 462, 416); g.closePath(); }; cel(bk, '#4a4549', '#2e2a2d', [462, 392, 508, 420], .5, 5);
+    g.beginPath(); g.ellipse(466, 392, 13, 9, -.2, 0, 7); g.fillStyle = '#f1eee6'; g.fill(); outline(g, 4);
+    birdEye(g, 432, 388, s, E, HD, '#c8ccd8', '#ee7a1e', 13);
+    if (s.cap === 'pilot') { const cp = () => { g.beginPath(); g.moveTo(376, 400); g.quadraticCurveTo(380, 340, 430, 340); g.quadraticCurveTo(470, 342, 474, 384); g.quadraticCurveTo(430, 370, 376, 400); g.closePath(); }; cel(cp, '#7a5434', '#563a22', [376, 340, 474, 400], .55, 6);
+      [[408, 360], [448, 360]].forEach(([x, y]) => { g.beginPath(); g.arc(x, y, 15, 0, 7); g.fillStyle = '#9ad0e8'; g.fill(); outline(g, 5); g.beginPath(); g.arc(x - 4, y - 4, 4, 0, 7); g.fillStyle = '#fff'; g.fill(); }); g.beginPath(); g.moveTo(423, 360); g.lineTo(433, 360); g.lineWidth = 5; g.strokeStyle = INK; g.stroke(); }
+    g.restore(); g.restore();
+    g.restore();
   }
 
   // ---- Ayam: kartu 2D bergaya kit karakter (tinta + cel 2 tone), siluet ayam asli (profil menghadap kanan).
@@ -736,8 +844,8 @@
     // fluffy thigh "pants"
     [[244, 640], [300, 646]].forEach(([x, y]) => { g.beginPath(); g.arc(x, y + 10, 30, Math.PI * 1.1, Math.PI * 1.9, true); g.stroke(); }); g.restore();
     // wing (folded, opens up on flap)
-    g.save(); g.translate(318, 486); g.rotate(-flap * .9); g.translate(-318, -486);
-    if (flap > .25) [[0, 1], [1, .9], [2, .8]].forEach(([i, k]) => fth(296 - i * 22, 520 + i * 8, 180 - i * 22 - flap * 50, 600 + i * 24 - flap * 120 * k, 30, 8, i % 2 ? WS : WL, WS));
+    g.save(); g.translate(318, 486); g.rotate(flap * .9); g.translate(-318, -486);
+    if (flap > .25) [[0, 1], [1, .9], [2, .8]].forEach(([i, k]) => fth(296 - i * 22, 520 + i * 8, 170 - i * 24, 600 + i * 16 - flap * 30 * k, 30, 8, i % 2 ? WS : WL, WS));
     const wg = () => { g.beginPath(); g.moveTo(312, 470); g.bezierCurveTo(372, 474, 380, 548, 336, 584); g.bezierCurveTo(300, 612, 232, 622, 186, 606); g.bezierCurveTo(222, 582, 252, 512, 312, 470); g.closePath(); };
     cel(wg, WL, WS, [186, 470, 380, 622], .55, 7);
     g.lineWidth = 3.5; g.strokeStyle = 'rgba(27,21,25,.4)'; [[0, 0], [1, 0], [2, 0]].forEach(([i]) => { g.beginPath(); g.moveTo(330 - i * 18, 520 + i * 14); g.quadraticCurveTo(300 - i * 20, 560 + i * 12, 220 - i * 10, 600 + i * 2); g.stroke(); });
@@ -784,5 +892,5 @@
     g.restore();
   }
 
-  root.YTChars = { drawEmu, drawBear, drawBearV1, drawPigeon, drawChicken, drawChickenV1, drawChar, LOOKS, INK, W: 560, H: 840 };
+  root.YTChars = { drawEmu, drawEmuV1, drawPigeonV1, drawBear, drawBearV1, drawPigeon, drawChicken, drawChickenV1, drawChar, LOOKS, INK, W: 560, H: 840 };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -201,7 +201,7 @@ function ambience(t){return{engine:0,strain:0}}
   can.userData.open(sid==='tray'?smoother(seg(t,shS.t0+.3,shS.t0+1.4)):0);
   // hero bat
   heroBat.visible=['h2','strap'].includes(sid);if(heroBat.visible){if(sid==='h2'){const k=seg(t,shS.t0,shS.t1);heroBat.position.set(lerp(-1.2,1.6,k),lerp(3.2,2.7,k),lerp(2,10.4,k));heroBat.rotation.set(0,-Math.PI/2-.25,Math.sin(t*3)*.1);heroBat.scale.setScalar(4)}
-    else{heroBat.position.set(DO.x-2.5,1.05,DO.z+.6);heroBat.rotation.set(0,-.6,0);heroBat.scale.setScalar(2.6)}heroBat.userData.flap(Math.sin(t*(sid==='h2'?22:8))*.7)}
+    else{heroBat.position.set(DO.x-2.45,1.2,DO.z+.75);heroBat.rotation.set(0,-2.0,0);heroBat.scale.setScalar(1.15)}heroBat.userData.flap(sid==='h2'?Math.sin(t*22)*.7:.35+Math.sin(t*5)*.1)}
   // bats per shot
   BATS.forEach(b=>b.visible=false);
   const flyB=(i,b,p,yaw)=>{b.visible=true;b.scale.setScalar(['h1','burn','sial','ignite','drop'].includes(sid)?2.2:1.4);b.userData.wings.forEach(w=>w.scale.set(1,1,1));b.position.copy(p);b.rotation.set(0,yaw,Math.sin(t*4+i)*.15);flapB(b,Math.sin(t*20+i*1.7)*.8)};

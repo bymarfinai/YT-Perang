@@ -1027,7 +1027,7 @@
     }
 
     /* ---------------- bat (x = nose, z = span). userData.flap(a), optional tiny incendiary ---------------- */
-    function bat(o = {}) {
+    function batV1(o = {}) {
       const g = new THREE.Group(), fur = std(o.fur || '#4a3428', .95), mem = std(o.wing || '#3a2a24', .85, 0, { side: THREE.DoubleSide }), bone = std('#241a16', .8);
       add(g, new THREE.SphereGeometry(1, 10, 8).scale(.17, .1, .09), fur); add(g, new THREE.SphereGeometry(.075, 10, 8), fur, .16, .03, 0);
       merged(g, [-1, 1].map(k => at(new THREE.ConeGeometry(.03, .09, 6), .15, .11, k * .04)), fur, false); add(g, new THREE.ConeGeometry(.02, .05, 6).rotateZ(-Math.PI / 2), fur, .24, .02, 0);
@@ -1037,6 +1037,39 @@
         const sh = plate(pts, .004, .002); sh.rotateX(Math.PI / 2); if (k < 0) sh.scale(1, 1, -1); add(w, sh, mem);
         merged(w, [[.12, .13], [.14, .26], [.05, .5], [-.09, .45], [-.18, .26]].map(([x, z]) => rodGeo(V(.02, 0, 0), V(x, .004, z * k), .006, 4)), bone, false); return [w, k]; });
       merged(g, [-1, 1].map(k => at(cyl(.008, .07, 'x', 4), -.2, -.02, k * .03)), bone, false);
+      if (o.bomb) { add(g, cyl(.028, .14, 'x', 8), std('#8a8f96', .4, .15), -.02, -.1, 0); add(g, cyl(.006, .05, 'y', 4), std('#d23a2a', .5), -.08, -.1, 0); merged(g, [-1, 1].map(k => at(new THREE.TorusGeometry(.04, .006, 4, 10, Math.PI).rotateY(Math.PI / 2), -.02 + k * .03, -.07, 0)), std('#c9a46a', .6), false); }
+      g.userData.flap = a => wings.forEach(([w, k]) => w.rotation.x = -k * a); return g;
+    }
+    /* ---- Mexican free-tailed bat (Tadarida brasiliensis), as used by Project X-Ray.
+       real: head-body ~9 cm, span ~30 cm (×0.3 span/body ≈ 3.3), long narrow pointed wings (molossid), big forward ears joined at the brow,
+       wrinkled lip, short snout, tail running free past the tail membrane. Model units: body length .3 → span ~1.0. API: flap(a), wings = child Groups. */
+    function bat(o = {}) {
+      const g = new THREE.Group(), fur = std(o.fur || '#4e392b', .95), furD = std('#33241b', .95), mem = std(o.wing || '#3b2b25', .8, 0, { side: THREE.DoubleSide }), bone = std('#2a1e19', .8), skin = std('#4a3830', .7);
+      // body: tapered torso, belly a touch lighter
+      add(g, new THREE.SphereGeometry(1, 14, 10).scale(.15, .085, .075), fur, -.01, 0, 0);
+      add(g, new THREE.SphereGeometry(1, 12, 8).scale(.11, .05, .06), std('#7a5a40', .95), .0, -.03, 0);
+      // head + snout + wrinkled lip
+      add(g, new THREE.SphereGeometry(.068, 12, 10).scale(1.05, .9, 1), fur, .155, .03, 0);
+      add(g, new THREE.SphereGeometry(.036, 10, 8).scale(1.3, .8, 1), skin, .215, .012, 0);
+      merged(g, [-1, 1].map(k => at(new THREE.TorusGeometry(.016, .004, 4, 8, Math.PI).rotateX(Math.PI / 2).rotateY(Math.PI / 2), .222, .0, k * .012)), furD, false);
+      add(g, new THREE.SphereGeometry(.007, 6, 4), std('#1b1519', .4), .262, .018, 0);
+      // eyes: small, dark, glossy
+      merged(g, [-1, 1].map(k => at(new THREE.SphereGeometry(.011, 8, 6), .2, .05, k * .033)), std('#120d0c', .15), false);
+      merged(g, [-1, 1].map(k => at(new THREE.SphereGeometry(.0035, 4, 3), .208, .056, k * .036)), std('#ffffff', .2), false);
+      // ears: broad, rounded, tipped forward, meeting over the brow
+      [-1, 1].forEach(k => { const e = add(g, new THREE.SphereGeometry(1, 10, 6, 0, Math.PI * 2, 0, Math.PI * .5).scale(.05, .04, .01), skin, .175, .085, k * .032);
+        e.rotation.order = 'YXZ'; e.rotation.set(k * .35, k * .5, -1.05); });
+      // wings: narrow, pointed; leading edge shoulder→wrist→tip, trailing edge scallops between fingers to ankle
+      const wings = [-1, 1].map(k => { const w = new THREE.Group(); w.position.set(.03, .025, k * .065); g.add(w);
+        const pts = [[.05, 0], [.1, .2], [.06, .33], [-.03, .54], [-.06, .44], [-.08, .37], [-.1, .28], [-.13, .19], [-.15, .1], [-.19, .02], [-.12, 0]];
+        const sh = plate(pts, .004, .002); sh.rotateX(Math.PI / 2); if (k < 0) sh.scale(1, 1, -1); add(w, sh, mem);
+        const wr = V(.1, .004, .2 * k);
+        merged(w, [rodGeo(V(.03, .004, 0), wr, .009, 5), rodGeo(wr, V(-.03, .004, .54 * k), .005, 4), rodGeo(wr, V(-.075, .004, .385 * k), .005, 4), rodGeo(wr, V(-.12, .004, .2 * k), .005, 4), rodGeo(wr, V(.125, .004, .23 * k), .007, 4)], bone, false);
+        return [w, k]; });
+      // legs + tail membrane + free tail
+      merged(g, [-1, 1].map(k => rodGeo(V(-.13, -.02, k * .04), V(-.2, -.02, k * .05), .008, 4)), bone, false);
+      const um = plate([[-.13, -.045], [-.2, -.05], [-.25, 0], [-.2, .05], [-.13, .045]], .003, .001); um.rotateX(Math.PI / 2); add(g, um, mem, 0, -.02, 0);
+      add(g, rodGeo(V(-.14, -.018, 0), V(-.32, -.03, 0), .007, 5), skin);
       if (o.bomb) { add(g, cyl(.028, .14, 'x', 8), std('#8a8f96', .4, .15), -.02, -.1, 0); add(g, cyl(.006, .05, 'y', 4), std('#d23a2a', .5), -.08, -.1, 0); merged(g, [-1, 1].map(k => at(new THREE.TorusGeometry(.04, .006, 4, 10, Math.PI).rotateY(Math.PI / 2), -.02 + k * .03, -.07, 0)), std('#c9a46a', .6), false); }
       g.userData.flap = a => wings.forEach(([w, k]) => w.rotation.x = -k * a); return g;
     }
@@ -1432,6 +1465,6 @@
       merged(g, [...Array(5)].map((_, i) => at(new THREE.BoxGeometry(1.2, .9, .05), -6 + i * 3, 3.1, 4.22)), glass, false); merged(g, [...Array(4)].map((_, i) => at(new THREE.BoxGeometry(1.2, .9, .9), -6 + i * 4, 5.6, -2)), std('#7a7e84', .5, .1));
       merged(g, [...Array(9)].map((_, i) => at(cyl(.08, 9.2, 'z', 6), -8 + i * 2, 1.3, 0)), std('#9a9ea2', .4, .12), false); return g; }
 
-    return { stealthJetV1, pelicanBomb, skinnerBox, shell25, ammoCrate, abbeyRuins, cargoShip, portCrane, container, pickup60s, compactVan, sr71, jetTanker, iceBlock, iceCarrier, protoHut, gameBoard, silkMap, printPress, parcel, pentagonBld, watchtower, barbedFence, u2, airliner, suburbHouse, streetLamp, hangar, bat, batCanister, fuelTank, barracks, dentalChair, classicBuilding, loftGeo, plate, stealthJet, samMissile, samLauncher, radarVan, mainframe, shelter, parachute, cipherSculpture, archiveShelf, gavel, flag, galleon, nutmeg, balance, dutchHouse, windmill, skyscraper, oldCannon, truck30s, lewisGun, homestead, windpump, wheatClump, drillShip, trawler, submarine, claw, stiltHouse, tent, helicopter, patrolBoat, loudspeaker, reelRecorder, palm, jungleTree, fern, wheel, plane, dozer, compressor, fieldGun, landingCraft, winch, beachHut, umbrella, deckChair, rodGeo, stripeTex };
+    return { stealthJetV1, pelicanBomb, skinnerBox, shell25, ammoCrate, abbeyRuins, cargoShip, portCrane, container, pickup60s, compactVan, sr71, jetTanker, iceBlock, iceCarrier, protoHut, gameBoard, silkMap, printPress, parcel, pentagonBld, watchtower, barbedFence, u2, airliner, suburbHouse, streetLamp, hangar, bat, batV1, batCanister, fuelTank, barracks, dentalChair, classicBuilding, loftGeo, plate, stealthJet, samMissile, samLauncher, radarVan, mainframe, shelter, parachute, cipherSculpture, archiveShelf, gavel, flag, galleon, nutmeg, balance, dutchHouse, windmill, skyscraper, oldCannon, truck30s, lewisGun, homestead, windpump, wheatClump, drillShip, trawler, submarine, claw, stiltHouse, tent, helicopter, patrolBoat, loudspeaker, reelRecorder, palm, jungleTree, fern, wheel, plane, dozer, compressor, fieldGun, landingCraft, winch, beachHut, umbrella, deckChair, rodGeo, stripeTex };
   };
 })(typeof window !== 'undefined' ? window : globalThis);
