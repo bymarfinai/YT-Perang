@@ -43,5 +43,9 @@
     "dur": 3.8,
     "pin_comment": "Kapal belang-belang biar musuh pusing. Jenius atau konyol?",
     "title": "Kapal Perang yang Sengaja Dicat Belang"
+  },
+  "style": {
+    "lens": true,
+    "fstop": 2
   }
 }

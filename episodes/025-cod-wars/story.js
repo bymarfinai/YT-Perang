@@ -19,7 +19,7 @@ const net=mesh(new THREE.ConeGeometry(2.6,7,12,1,true).rotateZ(Math.PI/2),new TH
 const usub=PK.submarine();scene.add(usub);
 // ---- Keflavik air base (x=-50) ----
 const KB=V(-50,0,-10);const kh=PK.hangar({w:24,l:22,h:9});kh.position.set(KB.x,0,KB.z-14);scene.add(kh);const rd=PK.radome();rd.position.set(KB.x+18,0,KB.z-6);scene.add(rd);
-const jets=[0,1].map(i=>{const p=PK.plane({body:'#9aa2a6'});p.scale.setScalar(1.2);p.position.set(KB.x-8+i*12,1.6,KB.z+4);p.rotation.y=-Math.PI/2+.3;scene.add(p);return p});
+const jets=[0,1].map(i=>{const p=PK.plane({body:'#9aa2a6'});p.scale.setScalar(1.2);p.position.set(KB.x-10+i*17,1.6,KB.z+4);p.rotation.y=-Math.PI/2+.3;scene.add(p);return p});
 {const rw=mesh(new THREE.PlaneGeometry(120,12).rotateX(-Math.PI/2),M(rep(TX.road,20,2),'#5a5a5e'),false,true);rw.position.set(KB.x,.05,KB.z+12);scene.add(rw)}
 // ---- negotiation room (x=-90) ----
 const RM=V(-90,0,0);makeRoom({pos:RM,w:12,d:10,h:4.4,wall:'#cfc6b2',wains:'#4a3e34',floor:'#5e4a3a'});
@@ -63,7 +63,7 @@ function rig(t){
     case 'h1': case 'snap': O(C,[-10,3.2,12],[-12,2.8,10],[-19,.4,0]);r.pb='sea';r.fov=40;r.creep=0;r.roll=Math.sin(t*2)*3;break;
     case 'h2': case 'ram': O(C,[16,6,30],[12,5,26],[8,2,-8]);r.pb='storm';r.fov=46;r.creep=0;r.roll=Math.sin(t*1.6)*4;break;
     case 'isl': O(V(SE.x,SE.y,SE.z-64),[-30,24,70],[-24,20,60],[0,2,0]);r.fov=48;r.creep=0;break;
-    case 'cod': case 'sial': O(V(SE.x,SE.y+1.6,SE.z-51),[4,1.6,10],[3,1.6,8.6],[-2,.6,0]);r.pb=s.id==='sial'?'storm':'day';r.fov=44;break;
+    case 'cod': case 'sial': O(V(SE.x,SE.y+1.6,SE.z-51),[1.4,.9,11],[1.1,.95,9.6],[0,.9,0]);r.pos.add(CAM.shake(t,.03,.8,3));r.pb=s.id==='sial'?'storm':'golden';r.fill=1.5;r.roll=s.id==='sial'?-5:3;r.fov=48;break;
     case 'trawl': O(T,[-16,6,26],[-12,5,22],[0,1,0]);r.fov=46;r.creep=0;break;
     case 'navy': O(F,[-26,7,30],[-20,6,26],[4,2,6]);r.pb='sea';r.fov=48;r.creep=0;break;
     case 'cg': O(C,[14,5,26],[10,4.6,22],[0,2,0]);r.pb='sea';r.fov=46;r.creep=0;break;
@@ -117,7 +117,7 @@ function ambience(t){const s=shotAt(t).id;const atSea=['h1','h2','trawl','navy',
   // people
   [...fish,cgo,adm,...diplo].forEach(c=>c.visible=false);
   if(sid==='cod'){fish.forEach((c,i)=>putC(c,SE.x-3+i*2.4,SE.z-50.4,{expr:'grin',armR:[2.6,1.4],handR:'fist',look:i?-1:1},t,SE.y+1.4))}
-  if(sid==='sial'){fish.forEach((c,i)=>putC(c,SE.x-2+i*2.8,SE.z-50.4,{expr:'sad',look:i?-1:1},t,SE.y+1.4))}
+  if(sid==='sial'){fish.forEach((c,i)=>putC(c,SE.x-1.4+i*2.2,SE.z-50.4,{expr:'sad',look:i?-1:1},t,SE.y+1.4))}
   if(sid==='cutter'){putC(cgo,C.x-10,C.z+1.6,{expr:'smirk',armR:[2.2,.6],handR:'point',look:-1},t,C.y+2.9)}
   if(sid==='navy'){putC(adm,F.x+2,F.z+2.6,{expr:'stern',armR:[1.6,.4],handR:'fist',look:-1},t,F.y+2.9)}
   if(sid==='luck'){putC(diplo[0],RM.x-1,RM.z-1,{expr:'proud',armR:[1.6,.4],handR:'open',look:1},t);putC(diplo[1],RM.x+1,RM.z-1,{expr:'deadpan',armL:[1.6,.4],handL:'open',look:-1},t)}

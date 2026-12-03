@@ -2103,7 +2103,7 @@
       merged(g, [-1, 1].map(k => at(cyl(.04, L, 'x', 6), 0, R + .5, k * .7)).concat([at(cyl(.06, L, 'x', 8), 0, R + .85, .1)]), cab);
       const lamps = []; for (let x = -L / 2 + 2; x < L / 2; x += 4) { lamps.push(add(g, new THREE.SphereGeometry(.06, 8, 6), lampM, x, R + .8, 0)); }
       merged(g, [...Array(Math.floor(L / 2.2))].map((_, i) => at(new THREE.BoxGeometry(.5, .25, .3), -L / 2 + 1 + i * 2.2, .5, .55)), painted('#8a7a5a'));
-      g.userData = { lamps, R }; return g;
+      g.userData = { lamps, R }; g.userData.hollow=1;return g;
     }
     /* ---------------- tap chamber end: three thick Soviet trunk cables with clamp taps and leads ---------------- */
     function cableTap() { const g = new THREE.Group(), lead = std('#2a2a2a', .5, .2), clamp = std('#a8a39a', .4, .4), wire = std('#c8302a', .6);

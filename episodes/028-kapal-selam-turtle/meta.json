@@ -59,5 +59,9 @@
     "dur": 3.8,
     "pin_comment": "Satu orang, satu engkol, di bawah kapal musuh. Kamu sanggup?",
     "title": "Kapal Selam Pertama yang Digerakkan Engkol Tangan"
+  },
+  "style": {
+    "lens": true,
+    "fstop": 2
   }
 }

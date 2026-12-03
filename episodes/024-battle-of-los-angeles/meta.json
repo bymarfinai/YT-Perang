@@ -52,5 +52,9 @@
     "dur": 3.8,
     "pin_comment": "1.400 peluru ke langit kosong. Kamu tim UFO atau tim panik?",
     "title": "Los Angeles Menembaki Musuh yang Tidak Pernah Ada"
+  },
+  "style": {
+    "lens": true,
+    "fstop": 2
   }
 }

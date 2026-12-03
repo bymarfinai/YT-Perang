@@ -48,5 +48,9 @@
     "dur": 3.8,
     "pin_comment": "Monster 544 ton yang terbang mepet air. Kamu masukkan kategori apa?",
     "title": "Monster Laut Kaspia: Bukan Kapal, Bukan Pesawat"
+  },
+  "style": {
+    "lens": true,
+    "fstop": 2
   }
 }

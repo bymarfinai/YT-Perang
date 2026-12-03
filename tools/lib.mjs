@@ -64,6 +64,7 @@ export function buildEpisode(slug) {
   // function replacers: the inserted code may contain "$&"-style sequences
   const chars = fs.readFileSync(path.join(ROOT, 'engine', 'chars.js'), 'utf8');
   const props = fs.readFileSync(path.join(ROOT, 'engine', 'props.js'), 'utf8');
+  const sfxp = path.join(ROOT, 'engine', 'sfx.js'), sfx = fs.existsSync(sfxp) ? fs.readFileSync(sfxp, 'utf8') : '';
   let engage = 'null'; try { const m = JSON.parse(fs.readFileSync(path.join(dir, 'meta.json'), 'utf8')); if (m.engage) engage = JSON.stringify({ badge: m.engage.badge, question: m.engage.question, cta: m.engage.cta, dur: m.engage.dur }); } catch {}
   let style = 'null'; try { const m = JSON.parse(fs.readFileSync(path.join(dir, 'meta.json'), 'utf8')); if (m.style) style = JSON.stringify(m.style); } catch {}
   // GLB assets (meta.json "glb": {"key": "assets/…/file.glb"}) are embedded as base64 and parsed by GLTFLoader at startup
@@ -71,7 +72,7 @@ export function buildEpisode(slug) {
   const gltf = glb === 'null' ? '' : fs.readFileSync(path.join(ROOT, 'engine', 'three-gltf.iife.min.js'), 'utf8');
   html = html.replace('__GLTF__', () => gltf).replace('__GLB__', () => glb);
   html = html.replace('__STYLE__', () => style);
-  html = html.replace('__ENGAGE__', () => engage).replace('__WORDS__', () => words).replace('__VOICE__', () => voice).replace('__THREE__', () => three).replace('__CHARS__', () => chars).replace('__PROPS__', () => props);
+  html = html.replace('__ENGAGE__', () => engage).replace('__WORDS__', () => words).replace('__VOICE__', () => voice).replace('__THREE__', () => three).replace('__CHARS__', () => chars).replace('__PROPS__', () => props).replace('__SFX__', () => sfx);
   fs.mkdirSync(DIST_DIR, { recursive: true });
   const out = path.join(DIST_DIR, slug + '.html');
   fs.writeFileSync(out, html);

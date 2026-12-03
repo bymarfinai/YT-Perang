@@ -5,13 +5,13 @@ TOWN.forEach(o=>o.visible=false);
 makeGround({kind:'grass',amp:.8,hill:16,pads:[[0,0,24],[-40,0,12],[40,0,12]],tufts:900,rocks:30,seed:22});
 // ---- underground diorama (UY=-120): earth slab cut open, West warehouse, border fence, East road with Soviet cables ----
 const UY=-120,UD=V(0,UY,0);
-{const earth=new THREE.MeshStandardMaterial({map:rep(TX.sand,12,3),color:'#7a5a3c',roughness:.95});const slab=mesh(new THREE.BoxGeometry(90,40,10),earth);slab.position.set(0,UY-20,-5);scene.add(slab);
-  const strata=[];for(let i=0;i<5;i++)strata.push(new THREE.BoxGeometry(64,.12,.05).translate(0,UY-1.5-i*2.1,.01));scene.add(mesh(mergeGeos(strata),new THREE.MeshStandardMaterial({color:'#5a3e28'}),false,false));
-  const top=mesh(new THREE.BoxGeometry(64,.3,10),new THREE.MeshStandardMaterial({map:rep(TX.grass,12,2),color:'#6a8a4a'}));top.position.set(0,UY+.15,-5);scene.add(top);
-  const rd=mesh(new THREE.BoxGeometry(14,.32,10),new THREE.MeshStandardMaterial({map:rep(TX.road,4,2),color:'#5a5a5e'}));rd.position.set(22,UY+.18,-5);scene.add(rd)}
-const dioL=new THREE.PointLight('#fff2d8',380,70,1.1);dioL.position.set(0,UY-1,16);scene.add(dioL);
+{const earth=new THREE.MeshStandardMaterial({map:rep(TX.sand,12,3),color:'#7a5a3c',roughness:.95});const slab=mesh(new THREE.BoxGeometry(90,40,10),earth);slab.position.set(0,UY-20,-5);slab.userData.noclip=1;scene.add(slab);
+  const strata=[];for(let i=0;i<5;i++)strata.push(new THREE.BoxGeometry(64,.12,.05).translate(0,UY-1.5-i*2.1,.01));{const sm=mesh(mergeGeos(strata),new THREE.MeshStandardMaterial({color:'#5a3e28'}),false,false);sm.userData.noclip=1;scene.add(sm)}
+  const top=mesh(new THREE.BoxGeometry(64,.3,10),new THREE.MeshStandardMaterial({map:rep(TX.grass,12,2),color:'#6a8a4a'}));top.position.set(0,UY+.15,-5);top.userData.noclip=1;scene.add(top);
+  const rd=mesh(new THREE.BoxGeometry(14,.32,10),new THREE.MeshStandardMaterial({map:rep(TX.road,4,2),color:'#5a5a5e'}));rd.position.set(22,UY+.18,-5);rd.userData.noclip=1;scene.add(rd)}
+const dioL=new THREE.PointLight('#fff2d8',420,80,1.1);dioL.position.set(-6,UY+2,18);scene.add(dioL);{const dk=new THREE.PointLight('#ffd49a',260,70,1.2);dk.position.set(-20,UY+14,8);scene.add(dk)}
 const whD=PK.hangar({w:10,l:8,h:4});whD.scale.setScalar(.8);whD.position.set(-22,UY+.3,-5);scene.add(whD);
-const domeD=PK.radome();domeD.scale.setScalar(.35);domeD.position.set(-19,UY+.3,-3);scene.add(domeD);
+const domeD=PK.radome();domeD.scale.setScalar(.35);domeD.position.set(-14.5,UY+.3,-3);scene.add(domeD);
 const fenceD=PK.barbedFence(10);fenceD.rotation.y=Math.PI/2;fenceD.position.set(8,UY+.3,-5);scene.add(fenceD);
 const CABY=UY-2.2;const cablesD=mesh(mergeGeos([-.5,0,.5].map(z=>new THREE.CylinderGeometry(.22,.22,10.8,10).rotateX(Math.PI/2).translate(22+z*1.6,CABY,-4.6))),new THREE.MeshStandardMaterial({color:'#2a2a2a',emissive:'#3a2a00',roughness:.5}));scene.add(cablesD);
 const TUBY=UY-3.2;const tube=mesh(new THREE.CylinderGeometry(.9,.9,1,16).rotateZ(Math.PI/2).translate(.5,0,0),new THREE.MeshStandardMaterial({color:'#d8b878',emissive:'#5a4420',roughness:.7}),false,false);tube.position.set(-22,TUBY,.05);scene.add(tube);
@@ -32,7 +32,7 @@ const tbl=new THREE.Group();tbl.add(mesh(new THREE.BoxGeometry(4,.1,2).translate
 const map=cardMesh(700,420,1.8,(g,s)=>{g.fillStyle='#e9e0c8';g.fillRect(0,0,700,420);g.strokeStyle='#8a7a5a';g.lineWidth=2;for(let i=0;i<14;i++){g.beginPath();g.moveTo(i*50,0);g.lineTo(i*50+30,420);g.stroke()}g.strokeStyle='#c0302f';g.lineWidth=8;g.setLineDash([18,12]);g.beginPath();g.moveTo(380,0);g.lineTo(360,420);g.stroke();g.setLineDash([]);
   g.fillStyle='#1b1519';g.font='900 34px Poppins, Arial';g.fillText('BARAT',120,60);g.fillText('TIMUR',520,60);g.strokeStyle='#2c5aa0';g.lineWidth=10;g.beginPath();g.moveTo(150,260);g.lineTo(150+(s.k||0)*330,260);g.stroke();g.fillStyle='#2a2a2a';g.fillRect(470,180,26,160)});
 map.visible=false;scene.add(map);
-const recs=[0,1,2,3].map(i=>{const r=PK.reelRecorder();r.scale.setScalar(1.3);r.position.set(RM.x-4.6+i*1.4,.0,RM.z-3.6);scene.add(r);return r});
+const recs=[0,1,2,3].map(i=>{const r=PK.reelRecorder();r.scale.setScalar(1.0);r.position.set(RM.x-4.6+i*1.4,.9,RM.z-3.6);scene.add(r);return r});
 const recDesk=mesh(new THREE.BoxGeometry(6,.9,.9),new THREE.MeshStandardMaterial({color:'#5a5a52'}));recDesk.position.set(RM.x-2.5,.45,RM.z-3.6);scene.add(recDesk);
 const SO=V(40,0,0);makeRoom({pos:SO,w:12,d:10,h:4.2,wall:'#b8b49a',wains:'#3e3a2a',floor:'#5a4a38'});const sdesk=PK.desk({wood:'#3a2a1e'});sdesk.scale.setScalar(1.3);sdesk.position.set(SO.x,0,SO.z-1.6);scene.add(sdesk);
 const file=cardMesh(500,360,.7,(g,s)=>{g.fillStyle='#d8c89a';g.fillRect(0,0,500,360);g.strokeStyle='#1b1519';g.lineWidth=5;g.strokeRect(10,10,480,340);g.fillStyle='#c0302f';g.font='900 46px Poppins, Arial';g.fillText('СЕКРЕТНО',90,80);g.strokeStyle='#2c5aa0';g.lineWidth=8;g.beginPath();g.moveTo(60,240);g.lineTo(440,240);g.stroke();g.fillStyle='#1b1519';g.font='800 28px Poppins, Arial';g.fillText('terowongan · 450 m',120,310)});file.visible=false;scene.add(file);
@@ -59,7 +59,7 @@ const S=[[0,'h1'],[A('menyadap'),'h2'],[A('sejak'),'h3'],
   [A('untungnya'),'luck'],[A('sialnya'),'sial'],[A('april'),'found'],[A('mengundang'),'tour'],
   [A('bayangkan'),'game1'],[A('ternyata'),'game2'],[A('karena',2),'final1'],[A('bocor'),'final2'],[END+5,'end']];
 const HOST_SHOTS=['h3','prob','sial','game1','game2','final1','final2'];
-const GLIDE={dig:true};
+const GLIDE={spy:0.8};
 CAP_HIDE.push([A('tahun'),A('1954',1,true)],[A('empat'),A('meter',1,true)],[A('mei'),A('1955',1,true)],[A('april'),A('1956',1,true)]);
 const DIPS=[[A('tahun'),'#ffffff',.22],[A('dia',1),'#c0302f',.25],[A('bayangkan'),'#ffffff',.18]];
 const FLASHES=[[A('mengundang')+.4,.15,.5],[A('mengundang')+1.3,.15,.5],[A('wartawan')+.5,.15,.5]];
@@ -69,21 +69,22 @@ function rig(t){
   const s=shotAt(t),lt=t-s.t0,p=seg(t,s.t0,s.t1),sp=smoother(p);
   let r={fov:40,roll:0,dof:0,focus:null,preset:1,pb:'day',creep:.0022,pos:V(0,0,0),look:V(0,0,0)};
   const O=(o,a,b,l)=>{r.pos=P3([o.x+a[0],o.y+a[1],o.z+a[2]],[o.x+b[0],o.y+b[1],o.z+b[2]],sp);r.look=V(o.x+l[0],o.y+l[1],o.z+l[2])};
-  const T=V(0,TY,0),IN=()=>{r.preset=.45;r.pb='dusk'};
+  const T=V(0,TY,0),IN=()=>{r.preset=.45;r.pb='golden';r.fill=1.4};
   switch(s.id){
     case 'h1': r.pos=V(-16+lt*7,TY+1.15,0);r.look=V(22,TY+1.3,0);r.fov=50;r.preset=.3;r.pb='night';r.creep=0;r.roll=Math.sin(lt*6)*1.5;break;
     case 'h2': case 'know': O(SO,[1.6,1.5,3.4],[1.2,1.5,2.8],[0,1.2,-1.4]);IN();r.fov=40;break;
     case 'y54': O(V(80,0,-10),[-30,26,40],[-24,22,34],[0,2,-10]);r.fov=50;r.creep=0;break;
-    case 'cable': O(UD,[18,-1,16],[19,-1.2,12],[22,-2.4,-2]);r.fov=42;r.creep=0;break;
-    case 'plan': O(RM,[1.6,2.6,4.6],[1.2,2.8,3.8],[0,.9,-1.5]);IN();r.fov=44;break;
-    case 'dig': case 'len': O(UD,[0,-3,40],[0,-2.4,36],[0,-4.5,-4]);r.fov=50;r.creep=0;break;
+    case 'cable': O(UD,[31,2.6,15],[27,1.4,11],[21,-2.2,-4.6]);r.fill=1.3;r.fov=44;r.creep=0;r.focus=V(22,CABY,-4.6);r.fstop=2.8;break;
+    case 'plan': O(RM,[-.2,1.5,8],[-.2,1.55,7],[-.2,1.2,-1.4]);IN();r.fov=48;r.focus=V(RM.x,1,RM.z-1.5);break;
+    case 'dig': O(UD,[-31,4.5,22],[-27,3.2,18.5],[-18,-1.6,-4]);r.fill=1.3;r.fov=46;r.roll=-3;r.creep=0;r.focus=V(-22,TUBY,0);r.fstop=2.8;break;
+    case 'len': {const k=sp;r.pos=V(-26+k*44,UY+3.4,21);r.look=V(-20+k*42,UY-2.4,-4);r.fill=1.3;r.fov=46;r.roll=3;r.creep=0;r.noBokeh=1}break;
     case 'cover': O(WH,[-26,6,40],[-20,5,34],[2,4,0]);r.fov=46;r.creep=0;break;
     case 'soil': O(WH,[-12,2.4,16],[-10,2.2,13],[-2,1,4]);r.fov=44;break;
     case 'tap': O(T,[11,1.2,.4],[13,1.2,.3],[22,1.8,0]);r.preset=.3;r.pb='night';r.fov=44;r.creep=0;break;
-    case 'rec': case 'luck': O(RM,[-.6,1.7,3.4],[-1,1.7,2.8],[-2.6,1.2,-3.6]);IN();r.fov=44;break;
-    case 'blake': O(RM,[2.2,1.9,4.4],[1.6,1.9,3.6],[-.4,1.3,-1.2]);IN();r.fov=44;break;
-    case 'spy': O(RM,[-.2,1.7,2],[-.3,1.7,1.5],[-.6,1.7,-.6]);IN();r.fov=34;r.creep=0;break;
-    case 'found': O(ES,[10,3,18],[8,2.6,15],[0,.8,4]);r.pb='night';r.fov=46;r.creep=0;break;
+    case 'rec': case 'luck': O(RM,[-1.6,1.25,4.8],[-1.9,1.3,4.1],[-2.8,1.3,-2.8]);IN();r.fov=48;r.focus=V(RM.x-2.4,1.4,RM.z-2.6);break;
+    case 'blake': O(RM,[.6,1.3,7.4],[.3,1.35,6.6],[-.3,1.45,-1.2]);IN();r.fov=50;r.roll=3;break;
+    case 'spy': O(RM,[.2,1.5,2.4],[0,1.55,1.8],[-.6,1.75,-.2]);IN();r.fov=36;r.creep=0;r.roll=-4;r.focus=V(RM.x-.6,1.7,RM.z-.2);r.fstop=1.8;break;
+    case 'found': O(ES,[7,1.3,13],[5.5,1.2,10.5],[0,1.3,3]);r.pos.add(CAM.shake(t,.03,1,3));r.pb='night';r.fill=1.9;r.fov=46;r.creep=0;break;
     case 'tour': O(T,[10,1.2,.8],[13,1.2,.6],[22,1.3,0]);r.preset=.4;r.pb='night';r.fov=46;break;
     case 'final2': O(V(0,0,0),[3.3,1.85,12.2],[3.25,1.85,12.0],[2.95,1.95,9.0]);r.fov=36;r.creep=.004;break;
     default: hostCam(r,O,['game1','game2'].includes(s.id));
@@ -118,7 +119,7 @@ function ambience(t){const s=shotAt(t).id;const tun=['h1','tap','tour'].includes
   // people
   [blake,...cia,tech,sov,...digs,...press,...wk].forEach(c=>c.visible=false);map.visible=false;file.visible=false;spot.intensity=0;
   if(['plan','blake','spy'].includes(sid)){map.visible=true;map.position.set(RM.x,.91,RM.z-1.5);map.rotation.set(-Math.PI/2,0,0);redraw(map,{k:sid==='plan'?+clamp((t-A('gali'))/1.5).toFixed(2):1});
-    putC(cia[0],RM.x+1.8,RM.z-.2,{expr:'focus',armR:[1.6,.4],handR:'point',look:-1},t);putC(cia[1],RM.x-2.2,RM.z-2.6,{expr:'proud',look:1},t);putC(cia[2],RM.x+.9,RM.z-2.8,{expr:'grin',look:-1},t);
+    if(sid!=='spy')putC(cia[0],RM.x+1.3,RM.z-.4,{expr:'focus',armR:[1.6,.4],handR:'point',look:-1},t);putC(cia[1],RM.x-1.7,RM.z-2.7,{expr:'proud',look:1},t);putC(cia[2],RM.x+.9,RM.z-2.8,{expr:'grin',look:-1},t);
     putC(blake,RM.x-.6,RM.z-.2,{expr:sid==='spy'?'smirk':'deadpan',look:1,glasses:1},t);if(sid!=='plan'){spot.intensity=sid==='spy'?60:30}}
   if(['soil'].includes(sid)){wk.forEach((c,i)=>putC(c,WH.x-6+i*3.4+Math.sin(t*2+i)*.6,WH.z+7,{expr:'deadpan',armR:[2.6,1.4],handR:'fist',armL:[2.6,1.4],handL:'fist',look:i?-1:1},t))}
   if(['rec','luck'].includes(sid)){putC(tech,RM.x-2.4,RM.z-2.6,{expr:sid==='luck'?'grin':'focus',armR:[1.4,.4],handR:'fist',look:-1},t);putC(cia[2],RM.x-4,RM.z-2.4,{expr:'focus',look:1},t)}

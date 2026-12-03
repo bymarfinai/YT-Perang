@@ -42,5 +42,9 @@
     "dur": 3.8,
     "pin_comment": "1.350 ton cuma buat 47 tembakan. Sepadan nggak?",
     "title": "Meriam Terbesar Sepanjang Sejarah yang Cuma Menembak Puluhan Kali"
+  },
+  "style": {
+    "lens": true,
+    "fstop": 2
   }
 }

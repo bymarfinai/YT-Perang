@@ -47,5 +47,9 @@
     "dur": 3.8,
     "pin_comment": "Cuma 6 jam, tapi mengubah meja perundingan. Strategi terbaik?",
     "title": "Enam Jam yang Membungkam Belanda di Depan Dunia"
+  },
+  "style": {
+    "lens": true,
+    "fstop": 2
   }
 }

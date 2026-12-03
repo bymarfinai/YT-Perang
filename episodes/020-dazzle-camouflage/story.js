@@ -66,14 +66,14 @@ function rig(t){
   switch(s.id){
     case 'h1': O(D,[-16,1.2,22],[-9,1.0,16],[-3,.2,6]);r.fov=42;r.creep=0;r.roll=-4+lt*3;break;
     case 'h2': case 'scope1': case 'scope2': O(V(0,0,0),[3.3,1.9,13.6],[3.3,1.9,13.0],[3.3,2.0,8.4]);r.creep=.0012;r.pb='day';break;
-    case 'y17': O(G,[30,6,40],[24,5,34],[0,3,0]);r.pb='dusk';r.fov=46;r.creep=0;break;
-    case 'hunt': O(scopeP(t),[-3,1.2,5],[-2.2,1.1,4],[8,1.4,-6]);r.fov=40;r.creep=0;break;
-    case 'sink': O(G,[22,4,26],[18,3.6,22],[0,2,0]);r.pb='storm';r.fov=46;r.creep=0;break;
+    case 'y17': O(G,[26,1.1,30],[20,1.3,25],[0,4,0]);r.pb='golden';r.fill=1.6;r.fov=44;r.roll=3;r.noBokeh=1;r.creep=0;break;
+    case 'hunt': O(scopeP(t),[-3,.6,5],[-2.2,.7,4],[8,1.8,-6]);r.pos.add(CAM.shake(t,.03,1,3));r.fill=1.4;r.fov=40;r.focus=scopeP(t);r.fstop=2.8;r.creep=0;break;
+    case 'sink': O(G,[16,.7,18],[12,.9,14],[0,3.2,0]);r.pos.add(CAM.shake(t,.06,1.1,7));r.pb='storm';r.fill=1.5;r.fov=44;r.roll=-6;r.creep=0;break;
     case 'open': O(G,[-10,26,34],[-6,30,38],[0,0,0]);r.fov=50;r.creep=0;break;
     case 'artist': O(RM,[1.6,1.8,5.4],[1.2,1.8,4.6],[-1.4,1.4,-1.6]);r.preset=.5;r.pb='golden';r.fov=44;break;
-    case 'paint': O(V(RM.x+.6,1.05,RM.z-2.2),[.9,.5,1.5],[.5,.35,1.1],[0,0,0]);r.preset=.5;r.pb='golden';r.fov=34;r.creep=0;r.dof=.3;r.focus=V(RM.x+.6,1.05,RM.z-2.2);break;
-    case 'hero': O(D,[30,3,12],[4,2.4,18],[0,2.6,0]);r.fov=44;r.creep=0;break;
-    case 'miss': O(D,[-20,2.4,14],[-17,2.2,11],[-8,0,2]);r.fov=44;r.creep=0;break;
+    case 'paint': O(V(RM.x+.6,1.05,RM.z-2.2),[.9,.5,1.5],[.5,.35,1.1],[0,0,0]);r.preset=.5;r.pb='golden';r.fill=1.5;r.fov=36;r.creep=0;r.focus=V(RM.x+.6,1.05,RM.z-2.2);r.fstop=1.8;break;
+    case 'hero': O(D,[30,1.2,12],[4,1.0,18],[0,3.4,0]);r.fill=1.4;r.fov=44;r.roll=-3;r.creep=0;break;
+    case 'miss': {const _d=dzP(t),_k=(t-A('salah',2))/2.6,T=V(_d.x-27,SE.y+.05,_d.z+16-_k*32);r.pos=V(T.x-2.2,SE.y+1.1,T.z+7).add(CAM.shake(t,.05,1.4,6));r.look=T.clone().lerp(V(_d.x,SE.y+3,_d.z),.55);r.fov=42;r.roll=4;r.creep=0;r.pb='sea';r.preset=.3;r.focus=T.clone();r.fstop=2.8;break}
     case 'fleet': O(D,[34,14,40],[24,11,32],[0,1,-14]);r.fov=48;r.creep=0;break;
     case 'usa': O(dz3P(t),[14,3,-16],[10,2.6,-13],[0,3,0]);r.fov=44;break;
     case 'debate': O(RM,[-.6,1.8,5.6],[-.4,1.8,4.8],[.4,1.4,-1.8]);r.preset=.5;r.pb='golden';r.fov=44;break;
@@ -109,12 +109,12 @@ function ambience(t){const s=shotAt(t).id;const atSea=['h1','y17','hunt','sink',
   [[dz,dz.visible],[grey,grey.visible&&sid!=='sink'],[dz3,dz3.visible]].forEach(([o,on])=>{if(!on)return;const a=o.userData.smokeAt.clone().multiplyScalar(o.userData.inner.scale.x).add(o.position);for(let j=0;j<6;j++){const q=(t*.5+j/6)%1;FX.puff(a.clone().add(V(-q*5,q*2.2,q*.6)),.4+q*1.4,.35*(1-q),'#4a4644')}});
   // periscope + torpedo
   scope.visible=['hunt'].includes(sid);if(scope.visible){scope.position.copy(scopeP(t));for(let j=0;j<3;j++){const q=(t*1.4+j/3)%1;FX.puff(scope.position.clone().add(V(-.3-q*1.4,1.5,0)),.12+q*.3,.5*(1-q),'#e8f0f4')}}
-  torp.visible=['h1','miss'].includes(sid);if(torp.visible){const k=sid==='h1'?t/2.2:(t-A('salah',2))/2.6;const z0=dz.position.z+16;torp.position.set(dz.position.x-9+(sid==='h1'?6:0),SE.y+.05,z0-k*32);torp.rotation.y=Math.PI/2;torp.userData.prop.rotation.x=t*40;
+  torp.visible=['h1','miss'].includes(sid);if(torp.visible){const k=sid==='h1'?t/2.2:(t-A('salah',2))/2.6;const z0=dz.position.z+16;torp.position.set(dz.position.x-27+(sid==='h1'?6:0),SE.y+.05,z0-k*32);torp.rotation.y=Math.PI/2;torp.userData.prop.rotation.x=t*40;
     for(let j=0;j<14;j++){const q=(t*2+j/14)%1;FX.puff(torp.position.clone().add(V(Math.sin(j*3)*.3,.25+q*.2,2.5+q*9)),.25+q*.7,.75*(1-q),'#f4fbff')}}
   // studio people
   [artist,...sch,capt].forEach(c=>c.visible=false);
   if(sid==='artist'){putC(artist,RM.x-1.6,RM.z-.8,{expr:'focus',armR:[2.2,1.1],handR:'point',look:-1},t);putC(capt,RM.x+1.8,RM.z-.4,{expr:'deadpan',look:-1},t)}
-  if(sid==='paint'){putC(artist,RM.x+1.5,RM.z-1.9,{expr:'grin',armR:[1.8,.6],handR:'point',look:-1},t)}
+  if(sid==='paint'){}
   if(sid==='debate'){putC(sch[0],RM.x-.6,RM.z-1,{expr:'angry',talk:speaking(t)?1:0,armR:[2.3,1],handR:'point',look:1},t);putC(sch[1],RM.x+1.4,RM.z-1,{expr:'smug',armL:[2,.6],handL:'open',look:-1},t)}
   // cards
   const CP=V(3.3,1.0,7.6);

@@ -66,6 +66,7 @@ window.addEventListener('error',function(e){var d=document.getElementById('errbo
 <script>__GLTF__</script>
 <script>__CHARS__</script>
 <script>__PROPS__</script>
+<script>__SFX__</script>
 <script>
 (function(){
 
@@ -399,6 +400,7 @@ function prof(pts,depth,bev=.04){const sh=new THREE.Shape();sh.moveTo(pts[0][0],
   const g=new THREE.ExtrudeGeometry(sh,{depth:depth-2*bev,bevelEnabled:true,bevelThickness:bev,bevelSize:bev,bevelSegments:2});g.translate(0,0,-(depth-2*bev)/2);return g}
 const oliveTex=rep(TX.olive,.7,.7);
 const PK=YTProps(THREE,{mesh,M,TX,rep,oliveTex,grime,prof,mergeGeos,L_FX});  // detailed prop kit (engine/props.js)
+Object.keys(PK).forEach(k=>{const f=PK[k];if(typeof f==='function')PK[k]=(...a)=>{const o=f(...a);if(o&&o.isObject3D&&!o.name)o.name=k;return o}});  // name props for QA audits
 // ---- GLB actors (meta.json "glb"): parsed once, cloned per actor; clips are posed deterministically from t
 const GLB_DATA=__GLB__||{},GLB={};
 const GLB_READY=(async()=>{if(!Object.keys(GLB_DATA).length||!THREE.GLTFLoader)return;const L=new THREE.GLTFLoader();for(const [k,b64] of Object.entries(GLB_DATA)){const bin=Uint8Array.from(atob(b64),c=>c.charCodeAt(0)).buffer;GLB[k]=await new Promise((res,rej)=>L.parse(bin,'',res,rej))}})();
@@ -557,18 +559,27 @@ function ringFx(t,o,dir,n=3,speed=1,col,dist=2.6){for(let i=0;i<n&&_ringN<RINGS.
 // pop a card in at the start of its shot (scale back-out)
 function popCard(card,t,t0,base=1){const e=backOut((t-t0)/.25);card.scale.setScalar(Math.max(.01,e*base))}
 // ---- story kit v2 (batch 019+, 3 Des 2026): rooms, sea, fx pool, char/card/host helpers ----
-function makeRoom(o={}){const g=new THREE.Group(),W=o.w||12,D=o.d||10,H=o.h||4.4;
+function makeRoom(o={}){const g=new THREE.Group();g.name='room';g.userData.room=1;const W=o.w||12,D=o.d||10,H=o.h||4.4;
   const fl=mesh(new THREE.PlaneGeometry(W,D).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({map:rep(TX.wood,W/2,D/2),color:o.floor||'#7a5a3a',roughness:.8}),false,true);fl.position.y=.03;g.add(fl);
   const wm=new THREE.MeshStandardMaterial({map:rep(TX.plaster,W/4,H/3),color:o.wall||'#d8c9a8',roughness:.9});const bw=mesh(new THREE.BoxGeometry(W,H,.25),wm);bw.position.set(0,H/2,-D/2);g.add(bw);
   const lw=mesh(new THREE.BoxGeometry(.25,H,D),wm);lw.position.set(-W/2,H/2,0);g.add(lw);
+  // one-sided closers (culled when the camera is outside): right wall, front wall, ceiling -> no sky leaking into interiors
+  if(o.closed!==false){const wm1=wm.clone();wm1.side=THREE.FrontSide;
+    const rw=mesh(new THREE.PlaneGeometry(D,H).rotateY(-Math.PI/2),wm1,false,false);rw.position.set(W/2,H/2,0);g.add(rw);
+    const fw=mesh(new THREE.PlaneGeometry(W,H).rotateY(Math.PI),wm1,false,false);fw.position.set(0,H/2,D/2);g.add(fw);
+    const cm=new THREE.MeshStandardMaterial({color:o.ceil||'#efe6d2',roughness:.95});const ce=mesh(new THREE.PlaneGeometry(W,D).rotateX(Math.PI/2),cm,false,false);ce.position.set(0,H,0);g.add(ce)}
   const wn=new THREE.MeshStandardMaterial({map:rep(TX.wood,4,1),color:o.wains||'#5a3e2a',roughness:.7});[[W,1.1,.08,0,.55,-D/2+.16],[.08,1.1,D,-W/2+.16,.55,0]].forEach(([a,b,c,x,y,z])=>{const m=mesh(new THREE.BoxGeometry(a,b,c),wn);m.position.set(x,y,z);g.add(m)});
   [[W,.16,.14,0,H-.08,-D/2+.18],[.14,.16,D,-W/2+.18,H-.08,0]].forEach(([a,b,c,x,y,z])=>{const m=mesh(new THREE.BoxGeometry(a,b,c),new THREE.MeshStandardMaterial({color:'#efe6d2',roughness:.6}));m.position.set(x,y,z);g.add(m)});
   if(o.window!==false){[-1,1].forEach(k=>{const z=k*D*.22;const f=mesh(new THREE.BoxGeometry(.12,2.2,1.4),new THREE.MeshStandardMaterial({color:'#efe6d2',roughness:.6}));f.position.set(-W/2+.16,2.3,z);g.add(f);
     const p=mesh(new THREE.PlaneGeometry(1.2,2).rotateY(Math.PI/2),new THREE.MeshStandardMaterial({color:o.night?'#22304e':'#cfe6ff',emissive:o.night?'#0a1022':'#9ab8d8',emissiveIntensity:o.night?.6:.7}),false,false);p.position.set(-W/2+.24,2.3,z);g.add(p)})}
   if(o.lamp!==false){const L=new THREE.PointLight(o.lampCol||'#ffe6bf',o.lampI||40,W*1.6,1.3);L.position.set(0,H-.6,0);g.add(L);g.userData.lamp=L}
+  // cinematic room lighting: warm key through the window (left wall), cool bounce fill low at the front, practical rim from the back
+  if(o.window!==false){const K=new THREE.SpotLight(o.night?'#8aa4d8':'#ffd9a0',o.night?40:150,W*2.2,.75,.65,1.2);K.position.set(-W/2+.6,2.6,0);K.target.position.set(W*.15,.8,-D*.15);g.add(K,K.target);g.userData.key=K}
+  {const F=new THREE.PointLight(o.night?'#5a6a9a':'#cfe0ff',o.night?6:12,W*1.4,1.6);F.position.set(W*.25,1.2,D*.45);g.add(F);g.userData.fill=F;
+   const R=new THREE.PointLight(o.rimCol||'#ffcf8a',o.night?10:14,D*1.2,1.6);R.position.set(W*.3,2.8,-D/2+.6);g.add(R);g.userData.rim=R}
   g.position.copy(o.pos||V(0,0,0));scene.add(g);return g}
 function makeSea(o={}){const S=o.size||600,N=o.seg||90,geo=new THREE.PlaneGeometry(S,S,N,N).rotateX(-Math.PI/2),base=geo.attributes.position.array.slice();
-  const m=mesh(geo,new THREE.MeshStandardMaterial({color:o.color||'#2a5a7a',roughness:.22,metalness:.06,side:THREE.DoubleSide}),false,true);m.position.copy(o.pos||V(0,0,0));scene.add(m);
+  const m=mesh(geo,new THREE.MeshStandardMaterial({color:o.color||'#2d6684',roughness:.62,metalness:0,envMapIntensity:.3,side:THREE.DoubleSide}),false,true);m.position.copy(o.pos||V(0,0,0));scene.add(m);
   m.userData.waves=(t,a=1)=>{const p=geo.attributes.position;for(let i=0;i<p.count;i++){const x=base[i*3],z=base[i*3+2];p.setY(i,(Math.sin(x*.06+t*1.1)*.6+Math.sin(z*.09+t*.8)*.5+Math.sin((x+z)*.18+t*1.7)*.18)*a)}p.needsUpdate=true;geo.computeVertexNormals()};return m}
 function fxPool(n=50){const P=[...Array(n)].map(()=>{const m=new THREE.Mesh(new THREE.IcosahedronGeometry(1,1),new THREE.MeshStandardMaterial({color:'#f0ece6',transparent:true,opacity:.6,depthWrite:false,roughness:1}));m.layers.set(L_FX);m.visible=false;scene.add(m);return m});let k=0;
   return {reset(){k=0;P.forEach(m=>m.visible=false)},puff(p,s,op,col,emi){if(k>=P.length)return;const m=P[k++];m.visible=true;m.position.copy(p);m.scale.setScalar(s);m.material.opacity=op;m.material.color.set(col||'#f0ece6');m.material.emissive.set(emi||'#000000')}}}
@@ -709,7 +720,7 @@ function inkPath(g,fill,lw,shadowSide=true){
   g.lineWidth=lw;g.stroke();
 }
 // ---- characters from the shared kit (engine/chars.js): Opa Jenderal (host), officer, tanker ----
-function charCard(look,hMeters){return cardMesh(YTChars.W,YTChars.H,hMeters,(g,st)=>YTChars.drawChar(g,look,st))}
+function charCard(look,hMeters){const c=cardMesh(YTChars.W,YTChars.H,hMeters,(g,st)=>YTChars.drawChar(g,look,st));c.name='char:'+look;c.userData.isChar=1;return c}
 function contactShadow(){const m=new THREE.Mesh(new THREE.CircleGeometry(.5,24),new THREE.MeshBasicMaterial({color:'#000',transparent:true,opacity:.28,depthWrite:false}));
   m.rotation.x=-Math.PI/2;m.scale.set(1.1,.42,1);m.layers.set(L_FX);scene.add(m);return m}
 const host=charCard('host',1.95);scene.add(host);const hostShadow=contactShadow();     // Opa Jenderal
@@ -1044,6 +1055,8 @@ function buildMix(ctx,T0,voiceBuf){
     dog:(t,v=1)=>{[0,.28].forEach(d=>{const o=osc(t+d,420,.12,'sawtooth',.12*v,1800,.01);o.o.frequency.exponentialRampToValueAtTime(260,t+d+.1);nz(t+d,.08,'bandpass',900,2,.15*v)})},
     engineProp:(t,dur=2,v=1)=>{const o=osc(t,62,dur,'sawtooth',.1*v,500,.3);const l=ctx.createOscillator();l.frequency.value=18;const lg=ctx.createGain();lg.gain.value=.06*v;l.connect(lg);lg.connect(o.g.gain);l.start(t);l.stop(t+dur+.4)},
   });
+  // ---- sample-level synth kit (engine/sfx.js) overrides every sound above with detailed, layered versions ----
+  const XS=(typeof YTSfx==='function')?YTSfx(ctx,{out:sfxBus,T0,END,ambience}):null;if(XS)Object.assign(S,XS.S);
   SFX_EVENTS.forEach(([t,f])=>{if(t>=0&&t<END)f(S,T0+t)});
   // engine rumble with automation
   {const o=ctx.createOscillator();o.type='sawtooth';o.frequency.value=38;const o2=ctx.createOscillator();o2.type='square';o2.frequency.value=19;
@@ -1055,7 +1068,7 @@ function buildMix(ctx,T0,voiceBuf){
    let lg0=-1,ls=-1;for(let t=0;t<END;t+=.1){const a=ambience(t);if(a.engine!==lg0){g.gain.setTargetAtTime(a.engine,T0+t,.15);lg0=a.engine}
      if(a.strain!==ls){o.frequency.setTargetAtTime(a.strain?52:38,T0+t,.2);f.frequency.setTargetAtTime(a.strain?420:260,T0+t,.2);ls=a.strain}}}
   // ---- ambience beds ("suara suasana"): ambience(t) may return beds:{sea:.6,wind:.3,...}; each bed runs the whole video, gain automated ----
-  {const mk=()=>{const g=ctx.createGain();g.gain.value=0;g.connect(sfxBus);return g};
+  if(!(XS&&XS.beds()))  {const mk=()=>{const g=ctx.createGain();g.gain.value=0;g.connect(sfxBus);return g};
    const loopN=(type,freq,q,lvl,dst,rate=1)=>{const s=ctx.createBufferSource();s.buffer=nb;s.loop=true;s.playbackRate.value=rate;const f=ctx.createBiquadFilter();f.type=type;f.frequency.value=freq;f.Q.value=q;const g=ctx.createGain();g.gain.value=lvl;s.connect(f);f.connect(g);g.connect(dst);s.start(T0);s.stop(T0+END+.5);return {f,g}};
    const lfoTo=(param,fr,depth,base)=>{const l=ctx.createOscillator();l.frequency.value=fr;const lg=ctx.createGain();lg.gain.value=depth;l.connect(lg);lg.connect(param);if(base!=null)param.value=base;l.start(T0);l.stop(T0+END+.5)};
    const sine=(f,lvl,dst)=>{const o=ctx.createOscillator();o.frequency.value=f;const g=ctx.createGain();g.gain.value=lvl;o.connect(g);g.connect(dst);o.start(T0);o.stop(T0+END+.5);return {o,g}};
@@ -1228,6 +1241,7 @@ function loop(){
 }
 if(RENDER){
   startEl.style.display='none';frame.classList.add('render');
+  window.__scene=scene;window.__camera=camera;window.__LCARD=L_CARD;window.__LFX=L_FX;
   window.__END=END;window.__FPS=FPS;window.__SHOTS=S.map(s=>[s[0],s[1]]);window.__GLIDE=(typeof GLIDE!=='undefined')?Object.keys(GLIDE):[];window.__rig=t=>{const r=rig(t);return [r.pos.x,r.pos.y,r.pos.z,r.look.x,r.look.y,r.look.z]};window.__hookEnd=t_hookEnd;
   window.__drawFrame=t=>{drawFrame(t);return true};
   window.__gpu=(()=>{const gl=renderer.getContext();const e=gl.getExtension('WEBGL_debug_renderer_info');return e?gl.getParameter(e.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER)})();

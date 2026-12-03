@@ -51,7 +51,7 @@ const S=[[0,'h1'],[A('untuk'),'h2'],[A('selama'),'h3'],
   [A('sialnya'),'sial'],[A('tahun',3),'eval'],[A('kesimpulannya'),'verdict'],[A('program',2),'closed'],
   [A('bayangkan'),'game1'],[A('kuncinya'),'game2'],[A('karena'),'final1'],[A('lahir'),'final2'],[END+5,'end']];
 const HOST_SHOTS=['h3','concept','targets','luck','sial','game1','game2','final1','final2'];
-const GLIDE={env:true,mind:true};
+const GLIDE={env:0.8,sial:0.8,final1:0.8};
 CAP_HIDE.push([A('dua',1),A('tahun',1,true)],[A('tahun',2),A('70-an',1,true)],[A('tahun',3),A('1995',1,true)],[A('dua',2),A('dolar',1,true)]);
 const DIPS=[[A('tahun',2),'#ffffff',.22],[A('sialnya'),'#000000',.2],[A('bayangkan'),'#ffffff',.18]];
 const FLASHES=[];
@@ -65,15 +65,15 @@ function rig(t){
   switch(s.id){
     case 'h1': O(RM,[-.8,1.6,1.8],[-.5,1.6,1.3],[-.4,1.5,-1.6]);DIM();r.fov=34;r.creep=0;r.roll=-4+lt*2;break;
     case 'h2': case 'draw': O(P0,[0,1.0,.6],[0,.9,.5],[0,0,-.04]);DIM();r.fov=36;r.creep=0;break;
-    case 'y70': O(SO,[2,1.9,5],[1.6,1.9,4.4],[0,1.4,-1.6]);r.preset=.5;r.pb='dusk';r.fov=44;break;
-    case 'race': O(SO,[-1,1.7,4.6],[-.6,1.7,4],[.4,1.3,-1.4]);r.preset=.5;r.pb='dusk';r.fov=44;break;
-    case 'name': case 'hq': case 'closed': O(BX,[-16,4,22],[-12,3.6,18],[0,2.4,0]);r.pb=s.id==='hq'?'storm':(s.id==='closed'?'dusk':'day');r.fov=46;r.creep=0;break;
+    case 'y70': O(SO,[.6,1.2,6.4],[.3,1.25,5.6],[.1,1.7,-1.6]);r.preset=.5;r.pb='golden';r.fill=1.5;r.fov=48;r.roll=-3;break;
+    case 'race': O(SO,[.2,1.15,6],[.2,1.2,5.2],[.2,1.5,-.8]);r.pos.add(CAM.shake(t,.025,1,3));r.preset=.5;r.pb='golden';r.fill=1.5;r.fov=48;r.roll=4;break;
+    case 'name': case 'hq': case 'closed': O(BX,s.id==='hq'?[16,1.2,20]:[-16,1.4,22],s.id==='hq'?[11,1.1,16]:[-12,1.3,18],[0,3,0]);r.pb=s.id==='hq'?'storm':(s.id==='closed'?'golden':'day');r.fill=1.5;r.roll=s.id==='closed'?-3:0;r.fov=46;r.creep=0;break;
     case 'sit': O(RM,[2.6,1.7,4.4],[2.2,1.7,3.8],[-.2,1.2,-1]);DIM();r.fov=42;break;
     case 'env': O(V(RM.x+.5,1.05,RM.z-.55),[.1,.6,.45],[.05,.5,.35],[0,0,0]);DIM();r.fov=34;r.creep=0;break;
     case 'mind': O(RM,[-1.6,1.6,2],[-1.2,1.6,1.6],[-.4,1.6,-1.6]);DIM();r.fov=36;break;
-    case 'sub': O(subP(t),[-18,5,22],[-12,4,18],[0,1.2,0]);r.pb='sea';r.fov=44;r.creep=0;break;
-    case 'verdict': O(V(SO.x,1.05,SO.z-1.2),[0,1.0,.6],[0,.9,.5],[0,0,-.04]);r.preset=.5;r.pb='dusk';r.fov=36;r.creep=0;break;
-    case 'eval': O(SO,[1.6,1.8,4.4],[1.2,1.8,3.8],[0,1.1,-1.4]);r.preset=.5;r.pb='dusk';r.fov=42;break;
+    case 'sub': O(subP(t),[-16,.7,16],[-11,.6,12],[0,1.8,0]);r.pos.add(CAM.shake(t,.04,1.1,5));r.pb='sea';r.preset=.5;r.fill=1.8;r.fov=44;r.creep=0;break;
+    case 'verdict': O(V(SO.x,1.05,SO.z-1.2),[0,1.0,.6],[0,.9,.5],[0,0,-.04]);r.preset=.5;r.pb='golden';r.fill=1.4;r.fov=36;r.creep=0;break;
+    case 'eval': O(SO,[0,1.5,6.2],[0,1.5,5.4],[0,1.3,-1.6]);r.preset=.5;r.pb='golden';r.fill=1.5;r.fov=48;r.focus=V(SO.x,1.05,SO.z-1.2);break;
     case 'final2': O(V(0,0,0),[3.3,1.85,12.2],[3.25,1.85,12.0],[2.95,1.95,9.0]);r.fov=36;r.creep=.004;break;
     default: hostCam(r,O,['concept','targets','luck','game1','game2'].includes(s.id));
   }
@@ -108,7 +108,7 @@ function ambience(t){const s=shotAt(t).id;const vr=['h1','h2','sit','env','mind'
   if(['h1','sit','mind'].includes(sid)){putC(viewer,RM.x-.4,RM.z-1.9,{expr:sid==='sit'?'focus':'dizzy',armR:[1.4,.5],handR:'fist',look:1},t);if(sid==='sit')putC(mon,RM.x+2,RM.z-.2,{expr:'deadpan',look:-1},t)}
   if(['y70'].includes(sid)){putC(sci,SO.x-1,SO.z-1,{expr:'smirk',armR:[2.4,1.4],handR:'point',look:1},t);putC(sci2,SO.x+1.2,SO.z-2.4,{expr:'focus',look:-1},t)}
   if(sid==='race'){putC(eva[0],SO.x-.8,SO.z-.6,{expr:'shock',armL:[2.4,.4],handL:'open',look:1},t);putC(mon,SO.x+1.2,SO.z-1,{expr:'stern',armR:[1.6,.4],handR:'fist',look:-1},t)}
-  if(['eval','verdict'].includes(sid)){eva.forEach((c,i)=>putC(c,SO.x-1.2+i*2.4,SO.z-2.4,{expr:sid==='verdict'?(i?'smug':'deadpan'):'focus',look:i?-1:1},t));paper.visible=true;paper.position.set(SO.x,1.05,SO.z-1.2);paper.rotation.set(-Math.PI/2,0,0);redraw(paper,{k:1,what:2,stamp:sid==='verdict'&&t>A('berguna')?1:0})}
+  if(['eval','verdict'].includes(sid)){eva.forEach((c,i)=>sid==='eval'&&putC(c,SO.x-1+i*2,SO.z-2.4,{expr:sid==='verdict'?(i?'smug':'deadpan'):'focus',look:i?-1:1},t));paper.visible=true;paper.position.set(SO.x,1.05,SO.z-1.2);paper.rotation.set(-Math.PI/2,0,0);redraw(paper,{k:1,what:2,stamp:sid==='verdict'&&t>A('berguna')?1:0})}
   if(sid==='closed'){putC(mon,BX.x-2,BX.z+6,{expr:'sad',armR:[2.6,.4],handR:'open',look:1},t)}
   // cards
   showC(rvCard,['concept'].includes(sid),HC,t,shS.t0+.1,.8,{k:+((t*.7)%1).toFixed(2)});

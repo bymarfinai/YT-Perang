@@ -41,7 +41,7 @@ const S=[[0,'h1'],[A('bukan',1),'h2'],[A('pesawat',1),'h3'],
   [A('huruf'),'km'],[A('monster',2),'monster'],[A('untungnya'),'confused'],[A('sialnya'),'sial'],[A('tahun',2),'turn'],[A('monster',3),'crash'],
   [A('bayangkan'),'game1'],[A('melaju',2),'game2'],[A('karena',2),'final1'],[A('justru'),'final2'],[END+5,'end']];
 const HOST_SHOTS=['h3','secret','cushion','radar','sial','game1','game2','final1','final2'];
-const GLIDE={};
+const GLIDE={final1:0.8};
 CAP_HIDE.push([A('tahun',1),A('1967',1,true)],[A('sembilan'),A('meter',1,true)],[A('lima'),A('ton',1,true)],[A('monster',2),A('kaspia',2,true)],[A('tahun',2),A('1980',1,true)]);
 const DIPS=[[A('tahun',1),'#ffffff',.22],[A('bayangkan'),'#ffffff',.18]];
 const FLASHES=[[A('monster',3)+.5,.3,.35]];
@@ -56,15 +56,15 @@ function rig(t){
   const O=(o,a,b,l)=>{r.pos=P3([o.x+a[0],o.y+a[1],o.z+a[2]],[o.x+b[0],o.y+b[1],o.z+b[2]],sp);r.look=V(o.x+l[0],o.y+l[1],o.z+l[2])};
   const K=kmP(t,s.id).p;
   switch(s.id){
-    case 'h1': O(K,[40,1.4,-10],[28,1.1,-8],[0,1,0]);r.fov=44;r.creep=0;r.roll=4-lt*2;break;
-    case 'h2': O(K,[-10,2,20],[6,2.2,20],[2,1.4,0]);r.fov=42;r.creep=0;break;
+    case 'h1': O(K,[-62,1.8,30],[-46,1.4,24],[4,3,0]);r.pos.add(CAM.shake(t,.08,1.3,6));r.fill=1.4;r.fov=46;r.creep=0;r.roll=4-lt*2;break;
+    case 'h2': O(K,[34,.6,5],[16,.6,3],[0,2.2,0]);r.pos.add(CAM.shake(t,.1,1.6,7));r.fill=1.4;r.fov=50;r.roll=-5;r.creep=0;break;
     case 'sat': O(kmSat.position,[0,60,1],[0,52,1],[0,0,0]);r.pb='day';r.fov=36;r.creep=0;break;
-    case 'room': case 'confused': O(RM,[1.8,1.9,5.6],[1.4,1.9,4.8],[0,1.2,-1.6]);r.preset=.45;r.pb='dusk';r.fov=44;break;
+    case 'room': case 'confused': O(RM,[.6,1.2,8.2],[.3,1.25,7.2],[.1,1.6,-1.4]);r.preset=.45;r.pb='golden';r.fill=1.5;r.fov=48;r.roll=s.id==='confused'?-5:0;break;
     case 'len': O(kmSat.position,[10,6,34],[4,6.6,30],[-2,2,-6]);r.pb='day';r.fov=48;r.creep=0;break;
-    case 'wing': O(K,[4,7,14],[0,6,13],[-1,0,3]);r.fov=40;break;
-    case 'name': O(K,[22,4,26],[12,3.4,28],[0,1.5,0]);r.fov=44;r.creep=0;break;
+    case 'wing': O(K,[14,1,36],[6,.9,31],[0,2.2,0]);r.fill=1.4;r.fov=42;r.focus=K.clone();r.fstop=2.8;break;
+    case 'name': O(K,[40,1.2,40],[26,1.1,44],[0,2.6,0]);r.fill=1.3;r.fov=44;r.roll=3;r.creep=0;break;
     case 'design': O(kmSat.position,[-6,1.8,14],[-5,1.8,12],[-1,1.6,4]);r.pb='day';r.fov=42;break;
-    case 'skim': O(K,[2,.9,17],[0,.8,15],[0,.8,0]);r.fov=40;r.creep=0;r.roll=Math.sin(t*20)*.4;break;
+    case 'skim': O(K,[6,.5,44],[-4,.5,38],[0,2.2,0]);r.pos.add(CAM.shake(t,.05,1.2,5));r.fill=1.4;r.fov=40;r.creep=0;r.roll=Math.sin(t*20)*.4;break;
     case 'ton': O(K,[-16,12,24],[-10,10,21],[0,1,0]);r.fov=46;r.creep=0;break;
     case 'fast': O(K,[-34,2,12],[-46,2.2,14],[0,1,0]);r.fov=48;r.creep=0;r.roll=Math.sin(t*30)*.6;break;
     case 'km': O(K,[3.5,.6,5],[3.6,.6,4.2],[3.5,.5,0]);r.fov=36;r.creep=0;break;

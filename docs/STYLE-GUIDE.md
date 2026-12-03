@@ -231,3 +231,20 @@ Dibedah frame demi frame dari 2 reel 2 Des 2026: "AI takeover" (63 dtk) dan "Sim
 - **Anchor kata**: jangan anchor ke singkatan/nama yang diucapkan beberapa token (CIA, TNI, PBB, UFO, KM); anchor ke kata Indonesia di dekatnya supaya tetap cocok setelah VO asli.
 - Aset baru (props.js): `warship({kind:'dazzle'|'frigate'|'coastguard'})` + `dazzleTex(seed)`, `greatSeal`, `ekranoplan` (KM 1:1), `tunnel`, `cableTap`, `railGun` (Gustav 1:1, 47 m), `turtleSub`, `searchlight`, `aaGun`, `netCutter`, `radome`, `desk`, `periscope`, `torpedo`, `sirenPole`; bendera `id` & `is`. Karakter baru: `soviet, pioneer, tni, dutch49, coastguard, fisher, colonial, viewer, worker`.
 - `tools/qa-audio.mjs <dist.html> [out.wav]` merender mix audio offline (cek error + loudness).
+
+## 13. SFX synth (engine/sfx.js) & quality pass sinematik — 3 Des 2026
+**SFX dibuat sepenuhnya dengan code (tanpa file audio)** — `engine/sfx.js` (`YTSfx(ctx,{out,T0,END,ambience})`) disuntik lewat `__SFX__`, lalu menimpa semua `S.*` dengan nama/argumen yang sama (story.js lama tetap jalan):
+- Primitif DSP sample-level: noise putih/pink/brown, biquad RBJ time-varying, oscillator polyBLEP, mode resonansi (logam/kayu/membran), model gelembung Van den Doel, gesekan stick-slip, babble suara (formant), dekorelasi stereo allpass, saturasi tanh.
+- 3 reverb IR buatan sendiri: `room` (0,75 s), `hall` (3,2 s + slap-back 230 ms untuk luar ruang), `water` (redup). Tiap suara pilih `wet`/`rev`.
+- Tiap panggilan di-seed dari waktunya → variasi alami tapi deterministik.
+- Bed suasana = loop 12 s mulus (crossfade 2 s), hanya bed yang dipakai episode yang di-generate (scan `ambience()`).
+- Demo semua suara: `node tools/sfx-demo.mjs out.wav [nama,nama]` (+ `out.txt` daftar timestamp).
+- Render mix 024: 23 s (kit lama 70 s). Peak mix ±0,54–0,66.
+
+**Kamera/lighting standar baru (dari QA 019–028):**
+- `tools/qa-clip.mjs NNN` wajib 0 temuan (kecuali EDGE host di shot card, itu layout rumah). `userData.noclip` / `userData.hollow` untuk benda yang sengaja tumpang tindih (irisan diorama, terowongan); vegetasi×vegetasi diabaikan.
+- `makeRoom` sekarang punya key light jendela (SpotLight hangat), fill dingin, rim praktikal, plus dinding kanan/depan/plafon satu sisi (tak terlihat dari luar, menutup langit bocor). Pad tanah wajib di lokasi room.
+- Laut: roughness .62 (tak ada kolom silau matahari).
+- Default shot: kamera rendah (0,6–1,4 m) melihat sedikit ke atas, `CAM.shake` halus di aksi, `r.fill` 1,4–1,9 untuk backlit/malam, roll 3–6°, `r.focus/fstop` di close-up, `meta.style {lens:true,fstop:2}`.
+- Target kamera wajib fungsi murni dari `t` (`lt` = detik sejak awal shot, `sp` = progres 0..1).
+- Teks 3D harus lebih dekat ke kamera daripada tiang/layar/rigging.

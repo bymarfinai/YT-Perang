@@ -45,5 +45,9 @@
     "dur": 3.8,
     "pin_comment": "Negara tanpa tentara menang lewat posisi tawar. Setuju caranya?",
     "title": "Negara Tanpa Tentara Mengalahkan Angkatan Laut Inggris"
+  },
+  "style": {
+    "lens": true,
+    "fstop": 2
   }
 }

@@ -4,8 +4,8 @@ ENVOPT={particles:'leaves',birds:4,wind:1,indoor:[[-40,0,9]],cloudN:10};
 TOWN.forEach(o=>o.visible=false);
 makeGround({kind:'meadow',amp:1,hill:20,pads:[[0,0,24],[-40,0,12],[40,-10,30]],tufts:900,rocks:40,seed:19});
 // ---- Spaso House study (x=-40): wood floor, papered walls, desk, seal on the back wall ----
-const RM=V(-40,0,0);const room=makeRoom({pos:RM,w:13,d:11,h:4.6,wall:'#cdbb94',wains:'#4e3424',floor:'#6e4c30'});
-{const wp=mesh(new THREE.PlaneGeometry(12.6,3.3),new THREE.MeshStandardMaterial({map:rep(TX.detail,8,3),color:'#b9a27a',roughness:.9,transparent:true,opacity:.35}),false,false);wp.position.set(RM.x,2.9,RM.z-5.36);scene.add(wp)}
+const RM=V(-40,0,0);const room=makeRoom({pos:RM,w:13,d:11,h:4.6,wall:'#5f7f7a',wains:'#3a2618',floor:'#6e4c30'});
+{const wp=mesh(new THREE.PlaneGeometry(12.6,3.3),new THREE.MeshStandardMaterial({map:rep(TX.detail,8,3),color:'#2f4a46',roughness:.9,transparent:true,opacity:.45}),false,false);wp.position.set(RM.x,2.9,RM.z-5.36);scene.add(wp)}
 const dsk=PK.desk({wood:'#5a3a22'});dsk.scale.setScalar(1.25);dsk.position.set(RM.x+1.4,0,RM.z-2.6);scene.add(dsk);
 const chair=new THREE.Group();{const cm=new THREE.MeshStandardMaterial({color:'#6a2a24',roughness:.7});chair.add(mesh(new THREE.BoxGeometry(.7,.12,.7).translate(0,.55,0),cm));chair.add(mesh(new THREE.BoxGeometry(.7,.9,.1).translate(0,1,-.32),cm));[[-.3,-.3],[.3,-.3],[-.3,.3],[.3,.3]].forEach(([x,z])=>chair.add(mesh(new THREE.BoxGeometry(.06,.55,.06).translate(x,.27,z),new THREE.MeshStandardMaterial({color:'#3a2418'}))))}
 chair.position.set(RM.x+1.4,0,RM.z-3.7);scene.add(chair);
@@ -51,7 +51,7 @@ const S=[[0,'h1'],[A('hadiah'),'h2'],[A('isinya'),'h3'],
   [A('karena',1),'sweep'],[A('untungnya'),'y52'],[A('menemukannya',2)-.3,'found'],
   [A('sialnya'),'sial'],[A('tergantung'),'seven'],[A('bayangkan'),'game1'],[A('cara'),'game2'],[A('dijuluki'),'thing'],[A('karena',2),'final1'],[A('adalah'),'final2'],[END+5,'end']];
 const HOST_SHOTS=['h3','sial','game1','game2','final1','final2'];
-const GLIDE={close:.8,seven:true};
+const GLIDE={harr:0.8,nobat:0.8};
 CAP_HIDE.push([A('the'),A('thing',1,true)],[A('agustus'),A('1945',1,true)],[A('tahun',1),A('1952',1,true)],[A('sekitar'),A('tahun',2,true)]);
 const DIPS=[[A('agustus'),'#ffffff',.22],[A('untungnya'),'#ffffff',.16],[A('bayangkan'),'#ffffff',.18]];
 const FLASHES=[[A('sampai',1)+.3,.25,.25],[A('menemukannya',2),.3,.35]];
@@ -61,25 +61,25 @@ function rig(t){
   const s=shotAt(t),lt=t-s.t0,p=seg(t,s.t0,s.t1),sp=smoother(p);
   let r={fov:40,roll:0,dof:0,focus:null,preset:1,pb:'day',creep:.0022,pos:V(0,0,0),look:V(0,0,0)};
   const O=(o,a,b,l)=>{r.pos=P3([o.x+a[0],o.y+a[1],o.z+a[2]],[o.x+b[0],o.y+b[1],o.z+b[2]],sp);r.look=V(o.x+l[0],o.y+l[1],o.z+l[2])};
-  const IN=()=>{r.preset=.42;r.pb='dusk'};
+  const IN=()=>{r.preset=.45;r.pb='golden';r.fill=1.3};
   switch(s.id){
-    case 'h1': O(SEALW,[1.6,-.4,3.2],[.4,-.1,1.6],[0,0,0]);IN();r.fov=38;r.creep=0;r.roll=-6+lt*3;r.dof=.3;r.focus=SEALW.clone();break;
-    case 'h2': O(EX,[-24,2,26],[-20,2.6,22],[-6,4,4]);r.pb='night';r.fov=44;r.creep=0;break;
-    case 'y45': O(EX,[-8,3,34],[-4,4,30],[0,5,-4]);r.fov=48;r.creep=0;break;
-    case 'gift': O(RM,[2.6,1.6,6.4],[2.2,1.6,5.6],[.6,1.2,0]);IN();r.fov=44;break;
+    case 'h1': O(SEALW,[1.8,-.6,3.4],[.3,-.15,1.4],[0,0,0]);IN();r.fov=CAM.crash(t,s.t0,52,38,.3);r.creep=0;r.roll=-6+lt*3;r.focus=SEALW.clone();r.fstop=1.8;r.pos.add(CAM.shake(t,.02,1.4,2));break;
+    case 'h2': {const vp=van.position;r.pos=V(vp.x-3.2,.45,vp.z+3.4).add(CAM.shake(t,.03,1,4));r.look=WIN.clone();r.fov=46;r.pb='night';r.fill=1.6;r.creep=0;r.focus=vp.clone().add(V(0,2,0));r.fstop=2.8;r.roll=4;break}
+    case 'y45': O(EX,[-10,.8,34],[-5,1.2,28],[0,7,-6]);r.pb='golden';r.fill=1.5;r.fov=46;r.creep=0;r.noBokeh=1;break;
+    case 'gift': O(RM,[.9,1.0,10.6],[.6,1.05,9.6],[.25,1.35,.4]);IN();r.fill=1.5;r.fov=48;r.focus=V(RM.x+.6,1.2,RM.z+.8);break;
     case 'close': O(V(RM.x+.9,1.0,RM.z+1.45),[.7,.25,1.9],[.45,.15,1.35],[0,0,0]);IN();r.fov=36;r.creep=0;r.dof=.3;r.focus=V(RM.x+.9,1.0,RM.z+1.45);break;
-    case 'harr': O(RM,[-2.4,1.7,4.2],[-2,1.7,3.6],[1.2,1.5,.6]);IN();r.fov=40;break;
+    case 'harr': O(RM,[-1.2,1.25,4.6],[-.9,1.3,4.1],[1.4,1.55,.4]);IN();r.fill=1.5;r.fov=38;r.focus=V(RM.x+1.6,1.6,RM.z+.4);r.fstop=2;break;
     case 'hang': O(SEALW,[-1.6,-.9,6.6],[-1,-.8,5.4],[0,-.4,0]);IN();r.fov=42;r.creep=0;break;
     case 'xray': O(SEALW,[.5,0,2.6],[.2,0,1.8],[0,0,0]);IN();r.fov=34;r.creep=0;r.dof=.3;r.focus=SEALW.clone();break;
     case 'name': case 'nobat': case 'game1': case 'game2': case 'sial': case 'final1': hostCam(r,O,['name','nobat','game1','game2'].includes(s.id));break;
-    case 'quiet': O(SEALW,[2.4,-1.4,5],[2,-1.3,4.4],[0,-.2,0]);r.pb='night';r.preset=.3;r.fov=44;break;
-    case 'van': O(EX,[-22,1.4,20],[-20,1.6,17],[-6,3,6]);r.pb='night';r.fov=46;r.creep=0;break;
-    case 'talk': O(RM,[3.2,1.8,5.8],[2.6,1.8,5],[.6,1.8,-2.2]);IN();r.fov=46;break;
-    case 'sweep': O(RM,[-3.6,1.5,4],[-2.8,1.5,3.6],[.8,1.4,-2]);IN();r.fov=44;break;
+    case 'quiet': O(SEALW,[2.4,-1.6,5],[1.8,-1.5,4.2],[0,-.1,0]);r.pb='night';r.preset=.3;r.fill=1.3;r.fov=42;r.focus=SEALW.clone();break;
+    case 'van': O(EX,[-24,.7,16],[-21,.9,14],[-9,2.4,8]);r.pb='night';r.fill=1.6;r.fov=44;r.creep=0;r.roll=-3;break;
+    case 'talk': O(RM,[2.4,1.5,4.8],[2,1.5,4.2],[1.2,1.6,-2]);IN();r.fill=1.5;r.fov=46;r.focus=V(RM.x+.4,1.6,RM.z-2.2);break;
+    case 'sweep': O(RM,[-3.4,1.2,6.6],[-2.6,1.2,6],[.2,1.4,-1.2]);IN();r.fill=1.5;r.fov=50;break;
     case 'y52': O(RM,[0,2.4,7.6],[0,2.6,6.8],[1,2.2,-3]);IN();r.fov=48;r.creep=0;break;
-    case 'found': O(V(RM.x+1.4,1.05,RM.z-2.6),[1.2,.9,1.6],[.8,.7,1.1],[0,0,0]);IN();r.fov=36;r.creep=0;r.dof=.3;r.focus=V(RM.x+1.4,1.05,RM.z-2.6);break;
+    case 'found': O(V(RM.x+1.4,1.05,RM.z-2.6),[1.8,1.1,2.4],[1.2,.9,1.7],[.2,.1,0]);IN();r.fill=1.5;r.fov=38;r.creep=0;r.focus=V(RM.x+1.4,1.1,RM.z-2.6);r.fstop=2;break;
     case 'seven': O(SEALW,[-2.4,-1.2,6],[2.4,-1.1,6],[0,-.4,0]);IN();r.fov=44;r.creep=0;break;
-    case 'thing': O(SEALW,[0,-.2,3.2],[0,-.1,2.4],[0,.15,0]);IN();r.fov=40;r.creep=0;break;
+    case 'thing': O(SEALW,[.5,-.5,3.4],[0,-.2,2.3],[0,.1,0]);IN();r.fill=1.4;r.fov=40;r.creep=0;r.focus=SEALW.clone();r.fstop=1.8;break;
     case 'final2': O(V(0,0,0),[3.3,1.85,12.2],[3.25,1.85,12.0],[2.95,1.95,9.0]);r.fov=36;r.creep=.004;break;
     default: hostCam(r,O,false);
   }
@@ -106,20 +106,20 @@ function ambience(t){const s=shotAt(t).id;const night=NIGHT.includes(s),inRoom=[
   const lit=['h1','quiet','talk','thing'].includes(sid)&&(sid!=='h1'||t>.6);sealGlow.position.copy(SEALW).add(V(0,0,.1));sealGlow.material.opacity=lit?.55+Math.sin(t*14)*.2:0;sealGlow.scale.setScalar(lit?1.4+Math.sin(t*9)*.3:1);
   if(lit)ringFx(t,SEALW.clone().add(V(0,0,.2)),V(0,0,1),3,1.4,'#7dffaa',2.4);
   // the inspection table copy
-  seal2.visible=['found','gift','close'].includes(sid);if(['gift','close'].includes(sid)){seal2.userData.bug.visible=false;seal2.position.set(RM.x+.9,1.0,RM.z+1.45);seal2.rotation.set(-.1,.15,0);seal2.scale.setScalar(1.4)}else if(seal2.visible){seal2.userData.bug.visible=true;seal2.position.set(RM.x+1.4,1.02,RM.z-2.6);seal2.rotation.set(-Math.PI/2+.25,0,0);const k=clamp((t-A('menemukannya',2)+.3)/.6);seal2.userData.bug.position.set(0,0,.02+k*.18);seal2.userData.bug.scale.setScalar(1+k*.8)}
+  seal2.visible=['found','gift','close'].includes(sid);if(['gift','close'].includes(sid)){seal2.userData.bug.visible=false;seal2.position.set(RM.x+.9,1.0,RM.z+1.45);seal2.rotation.set(-.1,.15,0);seal2.scale.setScalar(1.4)}else if(seal2.visible){seal2.userData.bug.visible=true;seal2.position.set(RM.x+1.4,1.09,RM.z-2.6);seal2.rotation.set(-Math.PI/2+.25,0,0);const k=clamp((t-A('menemukannya',2)+.3)/.6);seal2.userData.bug.position.set(0,0,.02+k*.18);seal2.userData.bug.scale.setScalar(1+k*.8)}
   // exterior van beam
   const beamOn=['h2','van'].includes(sid)&&(sid==='h2'||t>A('menembakkan')-.2);vBeam.visible=beamOn;
   if(beamOn){const a=van.position.clone().add(V(0,2.6,0)),b=WIN;const d=b.clone().sub(a);vBeam.position.copy(a);vBeam.scale.set(1,d.length(),1);vBeam.quaternion.setFromUnitVectors(V(0,1,0),d.clone().normalize());vBeam.material.opacity=.14+Math.sin(t*20)*.05;ringFx(t,a,d.clone().normalize(),4,1.6,'#7dffaa',d.length()*.95)}
   room.userData.lamp.intensity=['quiet'].includes(sid)?8:40;chand.visible=true;
   // people
   [...kids,amb,aide,sov,tech,op].forEach(c=>c.visible=false);
-  if(sid==='gift'){putC(amb,RM.x+2.2,RM.z+.4,{expr:'grin',armR:[1.4,.4],handR:'open',look:-1},t);kids.forEach((k,i)=>putC(k,RM.x-.4+i*.6,RM.z+.9+(i%2)*.3,{expr:i===1?'proud':'grin',armR:[1.9,.5],handR:'open',look:1},t));putC(sov,RM.x-1.8,RM.z+.2,{expr:'smirk',look:1},t)}
-  if(sid==='close'){kids.forEach((k,i)=>putC(k,RM.x+.4+i*.55,RM.z+.9,{expr:'grin',armR:[1.9,.5],handR:'open',look:1},t))}
+  if(sid==='gift'){putC(amb,RM.x+1.8,RM.z+.4,{expr:'grin',armR:[1.4,.4],handR:'open',look:-1},t);kids.forEach((k,i)=>putC(k,RM.x-.4+i*.6,RM.z+.9+(i%2)*.3,{expr:i===1?'proud':'grin',armR:[1.9,.5],handR:'open',look:1},t));putC(sov,RM.x-1.3,RM.z+.2,{expr:'smirk',look:1},t)}
+  if(sid==='close'){}
   if(sid==='harr'){putC(amb,RM.x+1.6,RM.z+.4,{expr:'proud',armR:[2.2,.6],handR:'open',armL:[1.2,.3],handL:'open',look:-1},t);putC(kids[1],RM.x+.6,RM.z+1,{expr:'grin',armR:[1.9,.5],handR:'open',look:1},t)}
-  if(sid==='talk'){putC(amb,RM.x+.4,RM.z-2.2,{expr:'focus',talk:speaking(t)?1:0,armR:[1.4,.4],handR:'open',look:1},t);putC(aide,RM.x+2.6,RM.z-1.8,{expr:'deadpan',look:-1},t);ringFx(t,V(RM.x+1.4,1.7,RM.z-2),V(0,.35,-1).normalize(),3,1.2,'#ffd21f',3)}
+  if(sid==='talk'){putC(amb,RM.x+.4,RM.z-2.2,{expr:'focus',talk:speaking(t)?1:0,armR:[1.4,.4],handR:'open',look:1},t);putC(aide,RM.x+3.4,RM.z-2.4,{expr:'deadpan',look:-1},t);ringFx(t,V(RM.x+1.4,1.7,RM.z-2),V(0,.35,-1).normalize(),3,1.2,'#ffd21f',3)}
   if(sid==='sweep'){const k=Math.sin(t*2.2);putC(tech,RM.x+k*1.2,RM.z-1,{expr:'focus',armR:[1.6,.5],handR:'fist',look:k>0?1:-1},t);putC(amb,RM.x-3,RM.z+.6,{expr:'deadpan'},t)}
   if(sid==='y52'){putC(tech,RM.x+2.6,RM.z-1.6,{expr:'focus',armR:[2.2,1.4],handR:'point',look:-1},t)}
-  if(sid==='found'){putC(tech,RM.x+2.7,RM.z-2,{expr:'shock',armL:[2.4,.4],handL:'open',look:-1},t)}
+  if(sid==='found'){putC(tech,RM.x+.5,RM.z-4.1,{expr:'shock',armL:[2.4,.4],handL:'open',look:-1},t)}
   if(sid==='van'){putC(op,van.position.x+2.2,van.position.z+1.4,{expr:'smirk',tech:1,armR:[1.5,.4],handR:'fist',look:1},t)}
   if(sid==='seven'){const who=Math.floor((t-shS.t0)/1.1)%3;const c=[amb,aide,sov][who];putC(c,RM.x-1.1,RM.z-3.3,{expr:who===2?'smirk':'deadpan',look:-1},t)}
   // cards

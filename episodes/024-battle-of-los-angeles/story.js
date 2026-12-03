@@ -2,7 +2,7 @@
 //@@SET
 ENVOPT={particles:'dust',birds:0,wind:1,indoor:[],cloudN:12};
 TOWN.forEach(o=>o.visible=false);
-makeGround({kind:'grass',amp:.8,hill:14,pads:[[0,0,24],[-40,-10,18],[60,-20,40]],tufts:700,rocks:30,seed:24});
+makeGround({kind:'grass',amp:.8,hill:14,pads:[[0,0,24],[-40,-10,18],[60,-20,40],[-80,0,12]],tufts:700,rocks:30,seed:24});
 // ---- downtown + suburbs (x=60) with switchable window lights ----
 const CT=V(60,0,-30);
 const towers=[[-14,-8,1.1],[-4,-14,1.6],[8,-10,1.2],[18,-16,1],[2,-24,1.3]].map(([dx,dz,s])=>{const b=PK.skyscraper?PK.skyscraper({h:Math.round(28*s),w:7,d:7,color:'#8a8f9a'}):PK.classicBuilding({w:12});b.position.set(CT.x+dx,0,CT.z+dz);scene.add(b);return b});
@@ -11,11 +11,11 @@ const subHouses=[...Array(8)].map((_,i)=>{const h=PK.suburbHouse();h.position.se
 const lampsS=[...Array(6)].map((_,i)=>{const l=PK.streetLamp(4.5);l.position.set(CT.x-20+i*8,0,CT.z+16);scene.add(l);return l});
 const winG=[];{const r=rng(24);for(let i=0;i<260;i++){const tw=[[-14,-8,1.1],[-4,-14,1.6],[8,-10,1.2],[18,-16,1],[2,-24,1.3]][i%5];winG.push(new THREE.PlaneGeometry(.9,1.1).translate(CT.x+tw[0]-3+r()*6,2+r()*20*tw[2],CT.z+tw[1]+4.2))}
   for(let i=0;i<16;i++)winG.push(new THREE.PlaneGeometry(1,.9).translate(CT.x-24+(i>>1)*7+((i%2)?1.4:-1.4),1.6,CT.z+22+((i>>1)%2)*2-3.6))}
-const winM=new THREE.MeshBasicMaterial({color:'#ffd98a'});const wins=mesh(mergeGeos(winG),winM,false,false);scene.add(wins);
+const winM=new THREE.MeshBasicMaterial({color:'#ffd98a'});const wins=mesh(mergeGeos(winG),winM,false,false);wins.userData.noclip=1;scene.add(wins);
 // ---- AA battery in a park (x=-40) ----
 const AB=V(-40,0,-10);const guns=[[-4,0],[3,-2],[9,1]].map(([dx,dz])=>{const g=PK.aaGun();g.position.set(AB.x+dx,0,AB.z+dz);g.userData.yaw.rotation.y=-.4;scene.add(g);return g});
 const sls=[[-8,6],[14,5],[22,-6],[-16,-6]].map(([dx,dz],i)=>{const l=PK.searchlight();l.position.set(AB.x+dx,0,AB.z+dz);l.userData.beam.scale.set(1,70,1);scene.add(l);return l});
-{const sb=[];for(let i=0;i<26;i++){const a=i/26*Math.PI*2;sb.push(new THREE.SphereGeometry(.45,8,6).scale(1,.5,.7).translate(AB.x+Math.cos(a)*3.2-4,.25,AB.z+Math.sin(a)*3.2))}scene.add(mesh(mergeGeos(sb),new THREE.MeshStandardMaterial({color:'#a89470',roughness:.95})))}
+{const sb=[];for(let i=0;i<26;i++){const a=i/26*Math.PI*2;sb.push(new THREE.SphereGeometry(.45,8,6).scale(1,.5,.7).translate(AB.x+Math.cos(a)*3.2-4,.25,AB.z+Math.sin(a)*3.2))}{const m=mesh(mergeGeos(sb),new THREE.MeshStandardMaterial({color:'#a89470',roughness:.95}));m.userData.noclip=1;scene.add(m)}}
 sls.push(...[[-22,8],[22,6],[2,-36]].map(([dx,dz],i)=>{const l=PK.searchlight();l.position.set(CT.x+dx,0,CT.z+dz);l.userData.beam.scale.set(1,70,1);scene.add(l);return l}));
 sls.forEach(l=>l.userData.beam.material.opacity=.09);
 const rvan=PK.radarVan();rvan.position.set(AB.x+16,0,AB.z+12);rvan.rotation.y=-.6;scene.add(rvan);
@@ -23,7 +23,7 @@ const siren=PK.sirenPole();siren.position.set(CT.x-30,0,CT.z+14);scene.add(siren
 // ---- California coast + refinery + submarine (SY=-200) ----
 const SY=-200,SE=V(0,SY,0);const sea=makeSea({pos:SE,color:'#2e5068'});
 {const sh=mesh(new THREE.PlaneGeometry(220,60).rotateX(-Math.PI/2),M(rep(TX.sand,30,8),'#bfae86'),false,true);sh.position.set(SE.x,SE.y+.4,SE.z-60);scene.add(sh)}
-const tanks=[0,1,2,3].map(i=>{const f=PK.fuelTank();f.scale.setScalar(2.2);f.position.set(SE.x-12+i*8,SE.y+.4,SE.z-46-(i%2)*6);scene.add(f);return f});
+const tanks=[0,1,2,3].map(i=>{const f=PK.fuelTank();f.scale.setScalar(2.2);f.position.set(SE.x-26+i*18,SE.y+.4,SE.z-46-(i%2)*9);scene.add(f);return f});
 const usub=PK.submarine({hull:'#2e3236'});usub.position.set(SE.x+6,SE.y+.1,SE.z+14);usub.rotation.y=.2;scene.add(usub);
 // ---- press room (podium) at x=-80 ----
 const PR=V(-80,0,0);makeRoom({pos:PR,w:12,d:10,h:4.4,wall:'#c9c2ae',wains:'#4a4036',floor:'#5e4a3a'});
@@ -51,7 +51,7 @@ const S=[[0,'h1'],[A('kota'),'h2'],[A('musuh',1),'h3'],
   [A('pukul'),'fire1'],[A('lalu',2),'fire2'],[A('ledakan'),'illusion'],[A('makin'),'more'],[A('sekitar'),'count'],
   [A('untungnya'),'luck'],[A('sialnya'),'sial'],[A('menteri'),'press'],[A('bayangkan'),'game1'],[A('lalu',3),'game2'],[A('sampai'),'ufo'],[A('karena'),'final1'],[A('adalah'),'final2'],[END+5,'end']];
 const HOST_SHOTS=['h3','luck','game1','game2','ufo','final1','final2'];
-const GLIDE={fire2:true,more:true};
+const GLIDE={};
 CAP_HIDE.push([A('februari'),A('1942',1,true)],[A('lebih',2),A('peluru',3,true)],[A('alarm'),A('palsu',1,true)]);
 const DIPS=[[A('februari'),'#ffffff',.22],[A('seluruh'),'#000000',.3],[A('sialnya'),'#000000',.25],[A('bayangkan'),'#ffffff',.18]];
 const FLASHES=[[A('pukul')+.5,.12,.4],[A('menyalak'),.12,.45],[A('palsu'),.15,.4]];
@@ -67,14 +67,14 @@ function rig(t){
     case 'y42': O(CT,[-6,10,64],[-2,12,56],[0,10,-10]);r.fov=50;r.creep=0;break;
     case 'tense': O(CT,[-6,2.2,40],[-5,2.2,37],[-6,2.4,29]);r.fov=44;break;
     case 'sub': O(usub.position,[-20,4,22],[-14,3.6,18],[-2,2,-16]);r.pb='dusk';r.fov=46;r.creep=0;break;
-    case 'radar': O(rvan.position,[6,2,8],[4.6,1.9,6.6],[0,1.6,0]);r.fov=42;break;
+    case 'radar': O(rvan.position,[6,1.2,8],[4.6,1.1,6.6],[0,2,0]);r.fill=1.9;r.fov=44;r.roll=4;break;
     case 'siren': O(siren.position,[3,4,8],[2.4,4.6,6.6],[0,6.6,0]);r.fov=42;r.creep=0;break;
     case 'black': O(CT,[-10,6,48],[-8,6.4,44],[0,8,-8]);r.fov=48;r.creep=0;break;
     case 'fire2': case 'more': O(AB,[18,2,22],[10,3,26],[0,8,-10]);r.fov=52;r.creep=0;break;
     case 'illusion': O(AB,[2,1.5,10],[1,1.4,9],[4,40,-30]);r.fov=56;r.creep=0;break;
     case 'count': O(CT,[-36,8,70],[-30,9,64],[-4,20,-10]);r.fov=54;r.creep=0;break;
-    case 'sial': O(CT,[-8,4,50],[-6,4.4,46],[0,12,-10]);r.pb='dusk';r.fov=50;r.creep=0;break;
-    case 'press': O(PR,[1.4,1.7,5],[1,1.7,4.4],[0,1.5,-1.4]);r.preset=.5;r.pb='dusk';r.fov=44;break;
+    case 'sial': O(CT,[-7,1.6,44],[-6,1.7,40],[-6,9,-10]);r.pb='night';r.fill=1.7;r.fov=52;r.roll=-3;r.creep=0;break;
+    case 'press': O(PR,[1.2,1.2,4.4],[.9,1.25,3.8],[0,1.7,-2]);r.preset=.5;r.pb='golden';r.fill=1.5;r.fov=48;r.focus=V(PR.x+.2,1.6,PR.z-2.7);r.fstop=2;break;
     case 'final2': O(V(0,0,0),[3.3,1.85,12.2],[3.25,1.85,12.0],[2.95,1.95,9.0]);r.pb='dusk';r.fov=36;r.creep=.004;break;
     default: hostCam(r,O,['game1','game2','ufo'].includes(s.id));r.pb='dusk';
   }
@@ -116,7 +116,7 @@ function ambience(t){const s=shotAt(t).id;const battle=['h1','h2','fire1','fire2
   if(['h1','fire1'].includes(sid)){crew.forEach((c,i)=>putC(c,AB.x-6+i*3.2,AB.z+3.5,{expr:i===2?'angry':'shock',armR:[2.6,1.6],handR:i===2?'point':'fist',look:1},t))}
   if(sid==='tense'||sid==='black'){civ.forEach((c,i)=>putC(c,CT.x-8.4+i*1.6,CT.z+30,{expr:sid==='black'?'shock':'worried',armL:[2.4,.4],handL:'open',look:i%2?1:-1},t))}
   if(sid==='radar'){putC(crew[2],rvan.position.x+2.6,rvan.position.z+2,{expr:'shock',armR:[1.6,.4],handR:'point',look:-1},t)}
-  if(sid==='sial'){civ.forEach((c,i)=>putC(c,CT.x-10+i*2.6,CT.z+28,{expr:'sad',look:i%2?1:-1},t))}
+  if(sid==='sial'){civ.forEach((c,i)=>putC(c,CT.x-9+i*2.2,CT.z+28,{expr:'sad',look:i%2?1:-1},t))}
   if(sid==='press'){putC(knox,PR.x+.2,PR.z-2.7,{expr:'deadpan',talk:speaking(t)?1:0,armR:[1.4,.4],handR:'open'},t);press.forEach((c,i)=>putC(c,PR.x+[-2.2,2.4,-1.3][i],PR.z+[.4,.6,1.7][i],{expr:'focus',armR:[1.6,.6],handR:'fist',look:i<1?1:-1},t))}
   // cards
   showC(radarCard,sid==='radar',V(rvan.position.x+1.4,2.2,rvan.position.z+3.6),t,shS.t0+.2,.9,{a:+(t*3%6.283).toFixed(2)});
@@ -127,5 +127,5 @@ function ambience(t){const s=shotAt(t).id;const battle=['h1','h2','fire1','fire2
   // 3D text
   pop3D(Y.y42,t,A('februari'),[CT.x,30,CT.z-6],7,0,sid==='y42');
   pop3D(Y.n14,t,A('lebih',2),[CT.x-4,36,CT.z-10],8,0,sid==='count');
-  pop3D(Y.zero,t,A('satu',3),[CT.x,26,CT.z-6],7,0,sid==='sial');
+  pop3D(Y.zero,t,A('satu',3),[CT.x-6,12,CT.z+6],5,0,sid==='sial');
   pop3D(Y.fake,t,A('alarm'),[PR.x,3.3,PR.z-3],1.2,0,sid==='press');

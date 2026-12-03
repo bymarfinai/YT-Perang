@@ -17,7 +17,7 @@ const BK=V(-20,0,-60);const bunker=new THREE.Group();{const cm=new THREE.MeshSta
 // ---- factory hall (x=-60): barrel under construction ----
 const FC=V(-60,0,0);const hall=PK.hangar({w:30,l:40,h:14});hall.position.set(FC.x,0,FC.z-10);scene.add(hall);
 const barrel=mesh(new THREE.CylinderGeometry(1.15,.95,32,24).rotateZ(Math.PI/2),new THREE.MeshStandardMaterial({color:'#6a6a64',roughness:.45,metalness:.3}));barrel.position.set(FC.x,2.2,FC.z-8);scene.add(barrel);
-[-12,0,12].forEach(dx=>{const st=mesh(new THREE.BoxGeometry(1,2,3),new THREE.MeshStandardMaterial({color:'#3a3a36'}));st.position.set(FC.x+dx,1,FC.z-8);scene.add(st)});
+[-12,0,12].forEach(dx=>{const st=mesh(new THREE.BoxGeometry(1,1.02,3),new THREE.MeshStandardMaterial({color:'#3a3a36'}));st.position.set(FC.x+dx,.51,FC.z-8);scene.add(st)});
 const hallL=new THREE.PointLight('#ffe6c0',60,40,1.2);hallL.position.set(FC.x,10,FC.z-4);scene.add(hallL);
 // ---- comparison: the shell beside two trucks (x=-20,z=40) ----
 const CMP=V(-20,0,40);const shellBig=new THREE.Group();shellBig.add(mesh(new THREE.CylinderGeometry(.4,.4,3.6,20).rotateZ(Math.PI/2),new THREE.MeshStandardMaterial({color:'#7a6a3a',roughness:.5,metalness:.3})));shellBig.add(mesh(new THREE.ConeGeometry(.4,1.2,20).rotateZ(-Math.PI/2).translate(2.4,0,0),new THREE.MeshStandardMaterial({color:'#7a6a3a',roughness:.5,metalness:.3})));
@@ -44,7 +44,7 @@ const S=[[0,'h1'],[A('ribuan',1),'h2'],[A('cuma',1),'h3'],
   [A('masalahnya'),'prob'],[A('maka'),'y42'],[A('untuk',2),'build'],[A('ratusan'),'crew'],[A('satu',2),'clock'],[A('untungnya'),'hit'],
   [A('sialnya'),'sial'],[A('setelah'),'worn'],[A('pesawat'),'bomber'],[A('bayangkan'),'game1'],[A('cuma',2),'game2'],[A('menjelang'),'scuttle'],[A('karena'),'final1'],[A('makin',2),'final2'],[END+5,'end']];
 const HOST_SHOTS=['h3','prob','clock','sial','game1','game2','final1','final2'];
-const GLIDE={rails:true};
+const GLIDE={};
 CAP_HIDE.push([A('akhir',1),A('30-an',1,true)],[A('delapan'),A('sentimeter',1,true)],[A('sekitar',1),A('ton',1,true)],[A('sekitar',2),A('ton',2,true)],[A('tahun',2),A('sevastopol',1,true)],[A('empat'),A('tembakan',2,true)]);
 const DIPS=[[A('akhir',1),'#ffffff',.22],[A('bayangkan'),'#ffffff',.18]];
 const FLASHES=[[.15,.2,.6],[A('menghantam')+.2,.2,.4],[A('dihancurkan')+.3,.25,.5]];
@@ -57,16 +57,16 @@ function rig(t){
   switch(s.id){
     case 'h1': O(GN,[64,8,46],[56,7,42],[26,17,4]);r.pb='golden';r.fov=48;r.creep=0;r.roll=-4+lt*2;break;
     case 'h2': O(GN,[-30,26,60],[-20,22,52],[0,4,0]);r.pb='golden';r.fov=48;r.creep=0;break;
-    case 'y30': O(FC,[16,4,24],[12,3.6,20],[0,3,-8]);r.preset=.55;r.pb='dusk';r.fov=46;r.creep=0;break;
-    case 'fort': O(BK,[16,3,20],[12,2.6,16],[0,2.4,0]);r.pb='storm';r.fov=44;r.creep=0;break;
+    case 'y30': O(FC,[16,1.2,20],[12,1.2,17],[0,3,-8]);r.preset=.55;r.pb='golden';r.fill=1.6;r.fov=46;r.creep=0;break;
+    case 'fort': O(BK,[16,1.1,20],[12,1,16],[0,3,0]);r.pb='storm';r.fill=1.5;r.roll=-3;r.fov=44;r.creep=0;break;
     case 'name': O(GN,[44,6,44],[30,6,48],[0,7,0]);r.pb='golden';r.fov=48;r.creep=0;break;
-    case 'cal': O(GN,[42,13,14],[40,12.6,11],[34,12,4]);r.fov=40;r.creep=0;break;
-    case 'shell': O(CMP,[4,2.6,12],[3.4,2.4,10],[4,1,0]);r.fov=44;break;
-    case 'weight': O(GN,[-36,10,40],[-26,9,34],[4,5,0]);r.fov=50;r.creep=0;break;
-    case 'rails': O(GN,[-18,2.6,18],[-10,2.4,16],[2,1.2,0]);r.fov=44;r.creep=0;break;
+    case 'cal': O(GN,[42,13,14],[40,12.6,11],[34,12,4]);r.fill=1.5;r.fov=40;r.creep=0;break;
+    case 'shell': O(CMP,[5,1,10],[4.2,1,8.6],[3.4,1.3,0]);r.fill=1.5;r.fov=44;r.roll=3;r.focus=V(CMP.x+3.4,1.2,CMP.z);r.fstop=2.4;break;
+    case 'weight': O(GN,[-36,2,40],[-26,1.6,34],[4,7,0]);r.fill=1.6;r.pb='golden';r.fov=50;r.creep=0;break;
+    case 'rails': O(GN,[-44,1.1,16],[-36,1,13],[-8,2.2,2]);r.pos.add(CAM.shake(t,.03,1,3));r.fill=1.7;r.pb='golden';r.fov=44;r.roll=-3;r.creep=0;break;
     case 'y42': O(GN,[-50,6,30],[-42,6,26],[0,6,0]);r.pb='dusk';r.fov=48;r.creep=0;break;
     case 'build': O(GN,[-60,4,20],[-54,3.6,16],[-50,1,0]);r.fov=46;break;
-    case 'crew': O(GN,[-30,9,14],[-26,9.4,12],[-18,9,0]);r.fov=44;break;
+    case 'crew': O(GN,[-35,10.4,21],[-31,10.6,19],[-18,9.9,2]);r.fill=1.4;r.pb='golden';r.fov=46;r.roll=3;break;
     case 'hit': O(FT,[-34,30,46],[-28,27,40],[0,6,0]);r.pb='golden';r.fov=46;r.creep=0;break;
     case 'worn': O(GN,[46,12,10],[44,12.4,8],[30,11,3]);r.pb='dusk';r.fov=40;r.creep=0;break;
     case 'bomber': O(GN,[-10,4,40],[-6,4.4,36],[10,18,0]);r.pb='golden';r.fov=50;r.creep=0;break;
@@ -108,7 +108,7 @@ function ambience(t){const s=shotAt(t).id;const field=['h1','h2','name','cal','w
   bomber.visible=sid==='bomber';if(bomber.visible){bomber.position.set(GN.x-50+(t-shS.t0)*22,34,GN.z+6);bomber.rotation.set(0,0,0);if(bomber.userData.prop)bomber.userData.prop.rotation.x=t*60}
   // people
   WK.forEach(c=>c.visible=false);off.visible=false;
-  if(sid==='h2'){WK.forEach((c,i)=>putC(c,GN.x-20+(i%7)*6,GN.z+8+Math.floor(i/7)*5,{expr:'focus',armR:[2.6,1.3+Math.sin(t*4+i)*.3],handR:'fist',look:i%2?1:-1},t))}
+  if(sid==='h2'){WK.forEach((c,i)=>putC(c,GN.x-16+(i%7)*4.6,GN.z+15+Math.floor(i/7)*4,{expr:'focus',armR:[2.6,1.3+Math.sin(t*4+i)*.3],handR:'fist',look:i%2?1:-1},t))}
   if(sid==='y30'){WK.slice(0,5).forEach((c,i)=>putC(c,FC.x-12+i*6,FC.z-5,{expr:i===2?'proud':'focus',armR:[1.8,.6],handR:'point',look:i%2?1:-1},t))}
   if(sid==='cal'){putC(off,GN.x+35,GN.z+8.6,{expr:'shock',armL:[2.4,.4],handL:'open',look:1},t)}
   if(sid==='shell'){putC(WK[0],CMP.x-2.6,CMP.z+1,{expr:'shock',armL:[2.4,.4],handL:'open',look:1},t)}
