@@ -837,6 +837,35 @@ addEventListener('resize',resize);resize();
 /* =====================================================================
    STORY — shots driven by the narration's word timings
    ===================================================================== */
+/* ============ KAMUS KAMERA (sinematografi siap pakai untuk rig()) ============
+   Semua fungsi murni dari t (deterministik untuk render MP4).
+   CAM.ease.*                      kurva gerak
+   CAM.dollyZoom(subj,dir,d0,d1,fov0,p)  efek Vertigo: kamera mundur/maju, FOV dikoreksi agar subjek tetap sama besar → {pos,fov}
+   CAM.crash(t,t0,f0,f1,dur)       snap/crash zoom (ease-out expo) → fov
+   CAM.orbit(c,r,h,a0,a1,p)        memutari titik c (radius r, tinggi h, sudut a0→a1 rad) → pos
+   CAM.low(subj,yaw,dist,h)        sudut rendah "hero": kamera dekat tanah menengadah ke subjek → pos
+   CAM.top(subj,h,yaw)             overhead / god's-eye → pos (look = subj)
+   CAM.shake(t,amp,freq,seed)      getaran handheld halus (jumlah sinus, bukan acak) → Vector3 offset
+   CAM.whip(t,t0,t1,side,w)        whip pan di akhir/awal shot → sudut yaw tambahan (rad), pakai CAM.yawLook()
+   CAM.yawLook(pos,look,ang)       putar titik look mengelilingi kamera
+   CAM.rack(t,t0,t1,a,b)           pergantian fokus (rack focus) dari titik a ke b → Vector3
+   CAM.ramp(t,t0,t1,slow)          speed ramp: waktu efektif cepat→lambat (slow-mo) di [t0,t1]
+   CAM.rise(p,h0,h1)               crane naik/turun
+*/
+const CAM={
+  ease:{out:k=>1-Math.pow(1-k,3),inOut:k=>k*k*k*(k*(k*6-15)+10),expo:k=>k>=1?1:1-Math.pow(2,-10*k),back:k=>{const c=1.70158;return 1+(c+1)*Math.pow(k-1,3)+c*Math.pow(k-1,2)}},
+  dollyZoom(subj,dir,d0,d1,fov0,p){const d=lerp(d0,d1,p);const fov=2*Math.atan(Math.tan(THREE.MathUtils.degToRad(fov0)/2)*d0/d)*180/Math.PI;return{pos:subj.clone().addScaledVector(dir.clone().normalize(),d),fov}},
+  crash(t,t0,f0,f1,dur=.22){const k=clamp((t-t0)/dur);return lerp(f0,f1,CAM.ease.expo(k))},
+  orbit(c,r,h,a0,a1,p){const a=lerp(a0,a1,p);return V(c.x+Math.sin(a)*r,c.y+h,c.z+Math.cos(a)*r)},
+  low(subj,yaw,dist,h=.35){return V(subj.x+Math.sin(yaw)*dist,h,subj.z+Math.cos(yaw)*dist)},
+  top(subj,h,yaw=0){return V(subj.x+Math.sin(yaw)*.01,subj.y+h,subj.z+Math.cos(yaw)*.01)},
+  shake(t,amp=.03,freq=1,seed=0){const f=freq;return V((Math.sin(t*13.1*f+seed)+Math.sin(t*7.3*f+seed*2.1)*.6)*amp,(Math.sin(t*11.7*f+seed*1.3)+Math.sin(t*5.9*f+seed*.7)*.6)*amp*.7,0)},
+  whip(t,t0,t1,side=1,w=.22){if(t>t1-w)return side*CAM.ease.out(clamp((t-(t1-w))/w))*1.1;if(t<t0+w)return -side*(1-CAM.ease.out(clamp((t-t0)/w)))*1.1;return 0},
+  yawLook(pos,look,ang){if(!ang)return look;const d=look.clone().sub(pos);const c=Math.cos(ang),s=Math.sin(ang);return V(pos.x+d.x*c-d.z*s,look.y,pos.z+d.x*s+d.z*c)},
+  rack(t,t0,t1,a,b){return a.clone().lerp(b,CAM.ease.inOut(clamp((t-t0)/Math.max(.01,t1-t0))))},
+  ramp(t,t0,t1,slow=.25){if(t<t0)return t;const mid=t0+(t1-t0)*.35;if(t<mid)return t;return mid+(Math.min(t,t1)-mid)*slow+Math.max(0,t-t1)},
+  rise(p,h0,h1){return lerp(h0,h1,CAM.ease.inOut(p))},
+};
 /*@STORY@*/
 // generic shot lookup (story defines S = [[t0,'id'],...,[END+5,'end']])
 function shotAt(t){for(let i=S.length-2;i>=0;i--)if(t>=S[i][0])return{id:S[i][1],t0:S[i][0],t1:S[i+1][0],i};return{id:S[0][1],t0:0,t1:S[1][0],i:0}}

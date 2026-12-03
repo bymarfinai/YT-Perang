@@ -197,3 +197,16 @@ Dibedah frame demi frame dari 2 reel 2 Des 2026: "AI takeover" (63 dtk) dan "Sim
 - **Caption postingan:** "Comment ZERO and I'll send you…", lalu 1 paragraf cerita dengan pertanyaan, label "3D animated … built in code with Claude", lalu 5 hashtag.
 
 **Selisih dengan engine kita (bahan keputusan, belum diterapkan):** caption kuning besar vs putih sedang; karakter kartu 2D vs karakter 3D; garis tinta lukisan vs 3D halus + bloom; DOF ringan vs makro + focus pull; tempo 3–5 dtk vs rata-rata ±1,3 dtk; kartu pertanyaan vs CTA kata kunci "COMMENT …"; ada host Opa vs tanpa host.
+
+## 15. Lensa & kamera dramatis (engine, sejak 3 Des 2026)
+**Blur lensa asli** — `meta.json` → `"style": {"lens": true, "fstop": 2}`. Blur dihitung seperti lensa tipis: focal length dari FOV (sensor 36 mm vertikal), f-stop, dan jarak fokus. Close-up/shot karakter otomatis bokeh, shot lebar/langit tetap tajam, benda di depan lensa ikut blur. Per shot: `r.fstop` (1.6–5.6), `r.focus` (titik fokus; default = `r.look`), `r.noBokeh=true` untuk mematikan. Titik terang jadi bulatan bokeh (`bokehHi`).
+**Kamus kamera `CAM.*`** (tersedia di `rig()`):
+- `CAM.crash(t,t0,f0,f1,dur)` crash/snap zoom pada kata penekanan → fov.
+- `CAM.dollyZoom(subj,dir,d0,d1,fov0,p)` efek Vertigo (momen "Sialnya…", reveal ketinggian) → {pos,fov}.
+- `CAM.orbit(c,r,h,a0,a1,p)` memutari objek yang sedang "dipamerkan".
+- `CAM.low(subj,yaw,dist,h)` sudut rendah hero; `CAM.top(subj,h)` overhead god's-eye.
+- `CAM.rack(t,t0,t1,a,b)` rack focus (pindah fokus dekat→jauh).
+- `CAM.shake(t,amp,freq,seed)` getaran handheld halus untuk follow cam/lepas landas/ledakan.
+- `CAM.whip(t,t0,t1,side)` + `CAM.yawLook(pos,look,ang)` whip pan di awal/akhir shot.
+- `CAM.rise(p,h0,h1)` crane naik/turun; `CAM.ramp(t,t0,t1,slow)` speed ramp (slow-mo).
+**Resep shot dramatis** (contoh lengkap di `episodes/817-sr71-bokeh/story.js`): kamera di tanah menengadah + rack focus (hook), crash zoom ke wajah (punchline), crane turun masuk set (establishing), fly-by kamera diam (kecepatan), dolly zoom (skala/ketinggian/"Sialnya"), orbit (objek kunci), overhead + crash zoom (perubahan bentuk), makro rack focus (detail → reaksi tokoh), follow cam + shake (aksi), kamera di jalur objek yang lewat di atas (lepas landas), missile cam (pengejaran), whip pan (transisi cepat). Hindari dua shot berurutan dengan teknik yang sama.
