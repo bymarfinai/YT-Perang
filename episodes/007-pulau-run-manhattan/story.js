@@ -1,6 +1,7 @@
 // 007 — Pulau Run ditukar Manhattan (Treaty of Breda, 1667). Banda Sea, galleons, New Amsterdam → Manhattan.
 //@@SET
-ENVOPT={particles:'leaves',birds:6,wind:1,cloudN:18};
+CINE={light:{sun:1.6,hemi:.5,fill:.85,el:[10,24],exp:1.1},bloom:{amt:.45,th:1},grade:{split:.5,warm:.5,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.4,cool:.35},flash:'#ffe2b0',noHookFlash:true};
+ENVOPT={particles:'leaves',birds:6,wind:1,clouds:false,_cn:18};
 TOWN.forEach(o=>o.visible=false);
 // ---- ocean ----
 const oceanG=new THREE.PlaneGeometry(1600,900,120,70).rotateX(-Math.PI/2);oceanG.translate(300,0,0);const oceanBase=oceanG.attributes.position.array.slice();
@@ -68,9 +69,21 @@ const stockCard=cardMesh(560,460,2.0,(g,s)=>{const k=s.k||0;cardPaper(g,560,460)
   g.strokeStyle='#2fa05a';g.lineWidth=10;g.beginPath();const n=Math.max(2,Math.round(Math.min(1,k*1.6)*8));for(let i=0;i<n;i++){const x=50+i*28,y=330-Math.pow(i/7,2.4)*230;i?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();
   if(k>.5){g.font='900 60px Poppins, Arial';g.fillText('⇄',300,260)}if(k>.55){g.save();g.translate(430,300);g.fillStyle='#c9a46a';g.beginPath();g.moveTo(-60,60);g.lineTo(60,60);g.lineTo(50,-40);g.quadraticCurveTo(0,-70,-50,-40);g.closePath();g.fill();g.lineWidth=6;g.stroke();g.fillStyle='#1b1519';g.font='800 20px Poppins, Arial';g.textAlign='center';g.fillText('BUMBU',0,20);g.restore()}});
 [treatyCard,priceCard,stockCard].forEach(c=>{c.visible=false;scene.add(c)});
+makeMist([{c:V(0,0,-160),r:[300,50],n:22,s:[40,80],y:[1,8],op:.28},{c:V(200,0,-60),r:[600,300],n:22,s:[60,120],y:[70,110],op:.4,drift:3}],{seed:7});
+const DK=DIO.clone().add(V(.6,1.0,15));   /* top of the stage deck */
+// ---- treaty: a signing desk on the deck, the treaty on it, a wax seal comes down ----
+const TD=PK.desk();TD.position.copy(DK).add(V(1.55,0,.6));TD.rotation.y=-.3;scene.add(TD);TD.visible=false;
+const tPaper=new THREE.Mesh(new THREE.PlaneGeometry(.34,.45).rotateX(-Math.PI/2),treatyCard.material);tPaper.position.set(0,.81,.02);TD.add(tPaper);
+const seal=new THREE.Group();{const b=new THREE.MeshStandardMaterial({color:'#6a3a20',roughness:.6});seal.add(mesh(new THREE.CylinderGeometry(.035,.045,.05,16).translate(0,.025,0),new THREE.MeshStandardMaterial({color:'#c9a03a',metalness:.6,roughness:.3})));seal.add(mesh(new THREE.CylinderGeometry(.02,.03,.16,10).translate(0,.13,0),b));seal.add(mesh(new THREE.SphereGeometry(.035,12,10).translate(0,.23,0),b))}TD.add(seal);
+const wax=mesh(new THREE.CylinderGeometry(.04,.04,.006,20),new THREE.MeshStandardMaterial({color:'#b3262c',roughness:.4}));wax.position.set(.1,.815,.16);TD.add(wax);
+// ---- analogy: a growing startup chart vs one sack of spice, on the deck ----
+const STKB=[...Array(7)].map((_,i)=>{const m=mesh(new THREE.BoxGeometry(.16,1,.16).translate(0,.5,0),new THREE.MeshStandardMaterial({color:'#2fa05a',roughness:.5}));m.position.copy(DK).add(V(.95+i*.21,0,-.6));scene.add(m);m.visible=false;return m});
+const sack=new THREE.Group();{const pts=[[0,0],[.2,.01],[.27,.12],[.26,.35],[.2,.5],[.08,.56],[.06,.62],[.1,.68],[0,.7]].map(([x,y])=>new THREE.Vector2(x,y));sack.add(mesh(new THREE.LatheGeometry(pts,18),new THREE.MeshStandardMaterial({map:rep(TX.sand,2,2),color:'#b08a5a',roughness:1})));
+ sack.add(mesh(new THREE.TorusGeometry(.07,.012,6,14).rotateX(Math.PI/2).translate(0,.6,0),new THREE.MeshStandardMaterial({color:'#6a5030'})));for(let i=0;i<5;i++){const n=PK.nutmeg();n.scale.setScalar(.05);n.position.set(.3+Math.cos(i*1.3)*.1,.04,.15+Math.sin(i*1.3)*.1);sack.add(n)}}
+sack.position.copy(DK).add(V(.6,0,.05));scene.add(sack);sack.visible=false;
 const sap=new THREE.Group();{sap.add(mesh(new THREE.CylinderGeometry(.35,.25,.5,14).translate(0,.25,0),new THREE.MeshStandardMaterial({color:'#a05a3a',roughness:.8})));sap.add(mesh(new THREE.CylinderGeometry(.03,.04,1.0,6).translate(0,1.0,0),new THREE.MeshStandardMaterial({color:'#5a4a2a'})));
   for(let i=0;i<6;i++){const l=mesh(new THREE.SphereGeometry(.22,8,6),new THREE.MeshStandardMaterial({color:'#3f7a34',roughness:.8,flatShading:true}));l.scale.set(1,.3,.55);l.position.set(Math.cos(i)*.2,1.2+i*.1,Math.sin(i)*.2);l.rotation.y=i;sap.add(l)}scene.add(sap)}
-Object.assign(Y,{abad:makeYear('ABAD 17'),run:makeYear('PULAU RUN'),km:makeYear('3 KM'),y64:makeYear('1664'),na:makeYear('NIEUW AMSTERDAM'),y67:makeYear('1667')});
+Object.assign(Y,{breda:makeYear('BREDA 1667'),crash:makeYear('HARGA RUNTUH'),stk:makeYear('SAHAM ↗'),pala:makeYear('1 KARUNG PALA'),abad:makeYear('ABAD 17'),run:makeYear('PULAU RUN'),km:makeYear('3 KM'),y64:makeYear('1664'),na:makeYear('NIEUW AMSTERDAM'),y67:makeYear('1667')});
 //@@STORY
 MUSIC_MODE='march';PRESET_B='golden';
 const PROPER=new Set(['belanda','new','york','maluku','banda','voc','inggris','pulau','run','nieuw','amsterdam','breda','manhattan','perjanjian','kepulauan']);
@@ -87,7 +100,8 @@ const S=[[0,'h1'],[A('demi',1),'h2'],[A('di',1),'h3'],
 const HOST_SHOTS=['h3','dark3','stock1','stock2','final1','final2','final3'];
 const GLIDE={gold:0.8,dark2:0.8,keep1:0.8,stock1:0.8,final2:0.8};
 CAP_HIDE.push([A('abad'),A('ke-17',1,true)],[A('pulau',3),A('run',1,true)],[A('tiga'),A('kilometer',1,true)],[A('tahun',1),A('1664',1,true)],[A('nieuw'),A('amsterdam',1,true)],[A('tahun',2),A('1667',1,true)]);
-const DIPS=[[A('penduduk'),'#000000',.3],[A('di',3),'#ffffff',.3],[A('hari'),'#ffffff',.3]];
+const DIPS=[[A('penduduk'),'#000000',.3],[A('di',3),'#0b0d14',.3],[A('hari'),'#0b0d14',.3]];
+const IRIS=[[A('bayangkan'),.5],[A('karena'),.5]];
 const FLASHES=[];
 const IMPACTS=[[.05,.04],[A('demi',1)+.4,.06],[A('di',1),.05],[t_hookEnd,.04],[A('emas'),.05],[A('run',1),.06],[A('berdarah'),.08],[A('merebut'),.07],[A('breda'),.05],[A('runtuh'),.07],[A('zamannya'),.04]];
 function rig(t){
@@ -117,16 +131,16 @@ function rig(t){
     case 'capture': O(NA,[-12,5,52],[-9,5.2,48],[14,5,14]);r.fov=44;r.preset=.3;break;
     case 'na2': O(NA,[14,4,28],[13,4.2,26],[10,8,8]);r.fov=42;r.preset=.3;break;
     case 'y67': O(NA,[0,18,60],[0,16,54],[0,8,0]);r.fov=46;r.preset=.6;break;
-    case 'treaty': O(DIO,[2.6,1.8,19.6],[2.4,1.8,19.2],[.9,1.9,15.2]);r.fov=40;break;
+    case 'treaty': {const L=TD.localToWorld(V(0,.82,0));r.pos=L.clone().add(V(lerp(.45,.35,sp),lerp(1.05,.9,sp),lerp(1.1,.9,sp)));r.look=L;r.fov=40;r.creep=0}break;   /* down onto the treaty as the seal lands */
     case 'keep1': O(DIO,[0,12,24],[0,11,22],[0,2,0]);r.fov=46;break;
     case 'keep2': O(DIO,[15,5,13],[14,5,12],[8,2.5,0]);r.fov=40;break;
     case 'keep3': O(DIO,[-22,12,24],[-20,11,22],[-8,6,0]);r.fov=40;break;
     case 'mono': r.pos=P3([16,4.5,16],[16.6,4.5,15.4],sp);r.look=V(25.6,3.2,5.2);r.fov=30;r.fov=38;break;
     case 'smug1': r.pos=P3([-25,5.5,27],[-24,5.4,26],sp);r.look=V(-16,3,16);r.fov=38;r.preset=1;r.pb='night';break;
     case 'smug2': r.pos=P3([-6,6.2,12],[-6.4,6,11.4],sp);r.look=V(-6,4.6,6);r.fov=38;r.preset=.6;break;
-    case 'crash': O(DIO,[2.6,1.9,19.8],[2.4,1.9,19.3],[.9,1.9,15.2]);r.fov=40;break;
-    case 'stock1': O(DIO,[3.0,1.9,20.4],[2.8,1.9,20.0],[1.5,1.9,14.8]);r.fov=44;break;
-    case 'stock2': O(DIO,[2.6,2.0,19.4],[2.5,2.0,19.1],[1.8,2.0,14.6]);r.fov=40;r.creep=.004;break;
+    case 'crash': O(SHOW,[11.5,3.6,8.5],[10.8,3.4,7.8],[6,2.4,0]);r.fov=44;r.preset=1;r.pb='night';break;   /* back to the nutmeg-vs-gold balance: now gold wins */
+    case 'stock1': O(DIO,[1.45,1.9,21.8],[1.45,1.9,21.2],[1.45,1.6,14.8]);r.fov=46;break;
+    case 'stock2': O(DIO,[2.2,1.8,19.6],[2.1,1.8,19.2],[1.65,1.45,15]);r.fov=40;r.creep=.003;break;
     case 'today1': O(NA,[-40,10,60],[-34,12,54],[0,20,0]);r.fov=48;r.preset=1;r.pb='dusk';r.creep=0;break;
     case 'today2': O(NA,[10,3,40],[8,5,36],[0,30,0]);r.fov=50;r.preset=1;r.pb='dusk';break;
     case 'quiet': r.pos=P3([14,8,24],[12,8.4,22],sp);r.look=V(0,5,0);r.fov=44;r.preset=1;r.pb='golden';break;
@@ -159,7 +173,7 @@ function ambience(t){return{engine:0,strain:0}}
   if(sid==='capture'){for(let i=0;i<14;i++){const ph=(t*.8+i/14)%1;smoke(V(NA.x+16+(i%2)*10,2+ph*3,NA.z+38),.8+ph*2,.5*(1-ph))}}
   if(['dark1','dark2','dark3'].includes(sid)){for(let i=0;i<16;i++){const ph=(t*.3+i/16)%1;const h=VIL[i%4].position;smoke(V(h.x+Math.sin(i)*1.5,h.y+3+ph*8,h.z),1+ph*2.4,.4*(1-ph))}}
   // giant nutmeg spin + balance tips toward the nutmeg
-  nut.rotation.y=t*.6;bal.userData.setTilt(sid==='gold'?lerp(0,-.22,smoother(seg(t,shS.t0+.2,shS.t0+1.2))):0);
+  nut.rotation.y=t*.6;
   // New Amsterdam → Manhattan
   const modern=['today1','today2'].includes(sid);NAH.visible=!modern;SKY.visible=modern;
   if(modern){const k=sid==='today1'?smoother(seg(t,shS.t0,shS.t0+1.6)):1;SKY.children.forEach((b,i)=>b.scale.set(1,Math.max(.01,clamp(k*1.4-i*.01)),1))}
@@ -176,9 +190,13 @@ function ambience(t){return{engine:0,strain:0}}
   if(sid==='eng2'){captain.visible=true;captain.position.set(4.6,4,7.4);billboardY(captain);redraw(captain,{expr:'stern',armR:[2.4,2.2],handR:'open',blink:blinkAt(t)})}
   if(sid==='smug1'){captain.visible=true;captain.position.set(-16.8,2.3,16.6);billboardY(captain);redraw(captain,{expr:'smirk',armL:[1.2,1.6],armR:[1.2,1.6],look:-1})}
   // cards on the diorama stage
-  treatyCard.visible=sid==='treaty';if(treatyCard.visible){treatyCard.position.set(DIO.x+.9,1.0,15.2);billboardY(treatyCard);popCard(treatyCard,t,shS.t0);redraw(treatyCard,{k:+clamp((t-shS.t0-.6)/.4).toFixed(2)})}
-  priceCard.visible=sid==='crash';if(priceCard.visible){priceCard.position.set(DIO.x+.9,1.0,15.2);billboardY(priceCard);popCard(priceCard,t,shS.t0);redraw(priceCard,{k:+seg(t,shS.t0,shS.t1).toFixed(2)})}
-  stockCard.visible=sid==='stock1'||sid==='stock2';if(stockCard.visible){stockCard.position.set(DIO.x+2.4,1.0,14.2);billboardY(stockCard);popCard(stockCard,t,A('bayangkan'));redraw(stockCard,{k:+seg(t,A('bayangkan'),A('hari')).toFixed(2)})}
+  {const on=sid==='treaty';TD.visible=on;if(on){if(!tPaper.userData.d){redraw(treatyCard,{k:1});tPaper.userData.d=1}const k=smoother(seg(t,shS.t0+.5,shS.t0+.9)),u=smoother(seg(t,shS.t0+1.2,shS.t0+1.6));seal.position.set(.1,lerp(1.15,.815,k)+u*.25,.16);wax.visible=k>=1}pop3D(Y.breda,t,shS.t0+.95,TD.localToWorld(V(0,1.12,0)).toArray(),.07,-.3,on)}
+  {const on=sid==='crash';bal.userData.setTilt(on?lerp(-.22,.3,smoother(seg(t,shS.t0+.2,shS.t1))):(sid==='gold'?lerp(0,-.22,smoother(seg(t,shS.t0+.2,shS.t0+1.2))):0));pop3D(Y.crash,t,A('runtuh'),[SHOW.x+6,5.2,SHOW.z],.9,0,on)}
+  {const on=sid==='stock1'||sid==='stock2';STKB.forEach((b,i)=>{b.visible=on;if(on){const k=clamp((t-A('saham')-i*.12)/.5);b.scale.y=Math.max(.01,backOut(k)*(.12+Math.pow(i/6,2.4)*1.6))}});sack.visible=on&&t>A('karung')-.2;if(sack.visible)sack.scale.setScalar(Math.max(.01,backOut(clamp((t-A('karung')+.2)/.3))));
+   pop3D(Y.stk,t,A('saham'),DK.clone().add(V(1.6,1.95,-.6)).toArray(),.16,0,on);pop3D(Y.pala,t,A('karung'),DK.clone().add(V(.6,.95,.05)).toArray(),.11,0,on)}
+  treatyCard.visible=false;if(0){treatyCard.position.set(DIO.x+.9,1.0,15.2);billboardY(treatyCard);popCard(treatyCard,t,shS.t0);redraw(treatyCard,{k:+clamp((t-shS.t0-.6)/.4).toFixed(2)})}
+  priceCard.visible=false;if(0){priceCard.position.set(DIO.x+.9,1.0,15.2);billboardY(priceCard);popCard(priceCard,t,shS.t0);redraw(priceCard,{k:+seg(t,shS.t0,shS.t1).toFixed(2)})}
+  stockCard.visible=false;if(0){stockCard.position.set(DIO.x+2.4,1.0,14.2);billboardY(stockCard);popCard(stockCard,t,A('bayangkan'));redraw(stockCard,{k:+seg(t,A('bayangkan'),A('hari')).toFixed(2)})}
   const stage=['h3','treaty','crash','stock1','stock2','final1','final2','final3'].includes(sid);stageDeck.visible=stage||['keep1','keep2','keep3','h1','h2'].includes(sid);
   // Opa
   const showH=HOST_SHOTS.includes(sid);host.visible=showH;hostShadow.visible=showH;
