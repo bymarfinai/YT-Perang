@@ -16,7 +16,8 @@
     "qa:props": "node tools/qa-props.mjs",
     "check": "node tools/check-001.mjs",
     "gate": "node tools/gate.mjs",
-    "ready": "node tools/ready.mjs"
+    "ready": "node tools/ready.mjs",
+    "storyboard": "node tools/storyboard.mjs"
   },
   "dependencies": {
     "ffmpeg-static": "5.2.0",

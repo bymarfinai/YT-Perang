@@ -8,6 +8,12 @@ Contoh jadi: **Czech Hedgehog** (67 detik, narasi Bahasa Indonesia). Mesinnya ad
 ## ★ STANDAR 001 (WAJIB, disetujui user 5 Des 2026; mengalahkan aturan lain yang bertentangan)
 Episode 001 (Czech Hedgehog) adalah patokan mutu. Uji ulang 015 Wojtek dengan ritme 001 (episode uji `915-wojtek-uji-001`) dinilai user jelas lebih enak, dengan narasi yang sama persis. Jadi yang membuat 001 enak ditonton adalah **penyutradaraan gambar**, bukan naskahnya saja.
 
+**Urutan kerja wajib: storyboard → cek → perbaiki → disetujui user → baru animasi.**
+1. Tulis `episodes/NNN-*/storyboard.md` (format di kepala `tools/storyboard.mjs`; contoh `episodes/915-wojtek-uji-001/storyboard.md`): satu baris per shot = `id | mulai (kata) | say (kata yang diwakili gambar) | layar (benda yang tampil) | kamera | lokasi | catatan (opa · glide · flash-forward · teks · kartu)`. Cukup pakai `words.json` estimasi kalau VO belum ada.
+2. `npm run storyboard NNN` mengecek STANDAR 001 dari storyboard saja (ritme, hook, glide, Opa, layar bersih, kata `say` jatuh di shot-nya, lokasi, kamera berulang), lalu menulis `storyboard.review.md` (tabel narasi yang terdengar vs layar, untuk dibaca user di HP) dan `storyboard.gen.js` (kerangka `S`, `HOST_SHOTS`, `GLIDE`, `SUBJ`, exposure sheet).
+3. Perbaiki sampai lulus, kirim `storyboard.review.md` ke user. **Animasi baru dibangun setelah user setuju.**
+4. Setelah animasi jadi, gerbang di bawah mengecek frame yang sebenarnya (apakah benda di storyboard benar-benar tampil besar dan utuh). Render final dilakukan user di laptop.
+
 **Gerbang mutu otomatis (5 Des 2026; aturan di bawah DIPAKSA alat, bukan cuma ditulis):**
 - `npm run check NNN [NNN…]` = cek cepat gerbang 1 + 2. `npm run gate NNN` = ketiga gerbang. `npm run ready NNN` = jalankan ketiganya, dan hanya kalau lulus status jadi `ready` (+ `meta.gate` berisi skor dan hash `story.js`).
 - `npm run render NNN` (final, bukan `--preview`/`--from`/`--to`) **menolak** episode yang belum lulus. Hasil `ready` dipakai selama `story.js` tidak berubah; kalau berubah, gerbang dijalankan ulang. Darurat: `--skip-gate` (dicatat di `meta.gate_skipped`).

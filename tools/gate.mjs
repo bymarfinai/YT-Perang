@@ -91,7 +91,7 @@ export async function checkEpisode(browser, slug) {
   for (const b of story) {
     const info = subjInfo[b.id];
     const row = { id: b.id, t0: b.t0, problems: [] };
-    if (!info) { row.problems.push('SUBJ belum diisi'); subj.push(row); continue; }
+    if (!info) { row.problems.push('SUBJ belum diisi'); row.d = b.d; subj.push(row); continue; }
     if (!info.say) row.problems.push('say (kata narasi) belum diisi');
     const settle = b.t0 + (glideMap[b.id] || 0) + .05; // kamera glide baru sampai setelah durasi GLIDE
     const clampT = x => Math.min(b.t1 - .05, Math.max(settle, x));
@@ -100,6 +100,7 @@ export async function checkEpisode(browser, slug) {
       if (info.tw == null || info.tw < b.t0 - .05 || info.tw >= b.t1) row.problems.push(`kata "${info.say}" tidak diucapkan di shot ini (${info.tw ? info.tw.toFixed(1) + 's' : 'tak ketemu'})`);
       else tCheck = [clampT(info.tw + .1), clampT((b.t0 + b.t1) / 2)];
     }
+    row.tShow = tCheck[0]; row.say = info.say; row.d = b.d;
     for (const t of tCheck) {
       await page.evaluate(x => window.__drawFrame(x), t);
       const fc = await page.evaluate(x => window.__frameChk ? window.__frameChk(x) : null, t);
@@ -121,7 +122,7 @@ export async function checkEpisode(browser, slug) {
   }
   await page.close();
   const subjBad = subj.filter(r => r.problems.length);
-  return { slug, qaOk, score, checks: C, subj, subjOk: subjBad.length === 0 && subj.length > 0, subjPass: subj.length - subjBad.length, subjTotal: subj.length, host };
+  return { slug, qaOk, beats, END, score, checks: C, subj, subjOk: subjBad.length === 0 && subj.length > 0, subjPass: subj.length - subjBad.length, subjTotal: subj.length, host };
 }
 
 // ---- gerbang 3: qa-clip (proses terpisah) ----
