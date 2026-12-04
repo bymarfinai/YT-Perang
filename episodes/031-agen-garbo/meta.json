@@ -1,0 +1,36 @@
+{
+  "no": 31,
+  "slug": "031-agen-garbo",
+  "title": "Agen Garbo: Mata-mata yang Dapat Medali dari Dua Pihak",
+  "status": "built",
+  "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
+  "duration": null,
+  "sources": [
+    "https://www.mi5.gov.uk/agent-garbo",
+    "https://en.wikipedia.org/wiki/Juan_Pujol_Garc%C3%ADa",
+    "https://muse.jhu.edu/article/490406/summary",
+    "https://www.nationalww2museum.org/war/articles/d-day-spies",
+    "https://engines.egr.uh.edu/episode/3133"
+  ],
+  "caption": "Ditolak tiga kali, dapat medali dua kali. #OpaJenderal",
+  "hashtags": [
+    "#sejarah",
+    "#agengarbo",
+    "#dday",
+    "#matamata",
+    "#shorts"
+  ],
+  "vo_pending": true,
+  "music": "spy",
+  "note": "VO menyusul: voice.mp3 = hening, words.json = timing ESTIMASI dari tts.txt. Saat VO siap: tools/vo-cut.mjs lalu qa:shots, status ready.",
+  "glb": {
+    "perabot-kursi": "assets/forma/perabot-kursi.glb",
+    "perabot-mesin-tik": "assets/forma/perabot-mesin-tik.glb",
+    "fasad-bunker": "assets/forma/fasad-bunker.glb",
+    "mr-031-0": "assets/forma/mr-031-0.glb",
+    "mr-031-1": "assets/forma/mr-031-1.glb"
+  },
+  "style": {
+    "lens": true
+  }
+}
