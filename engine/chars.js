@@ -94,6 +94,9 @@
       coat: ['#a08a5c', '#7d6a44'], coatLen: 560, hat: 'slouch', hatC: ['#8a7550', '#665536'],
       glasses: false, scarf: null, strap: '#5a4330', belt: '#4a3626', boots: ['#3a2c26', '#1e1715'], pockets: true, buttons: '#c9a44f',
     },
+    alri: {    // Indonesian navy sailor/officer 1960s: white uniform, white peaked cap (no insignia)
+      coat: ['#f4f4f0', '#d4d4cc'], coatLen: 560, hat: 'peaked', hatC: ['#f4f4f0', '#c8c8c0'], buttons: '#d8b45a', belt: null, boots: ['#1e1b1b', '#0e0c0c'], pockets: true, glasses: false, scarf: null, strap: null,
+    },
     astro: {   // 1969 moon-walker: white suit + white helmet (generic, no flags/patches)
       coat: ['#f2f1ec', '#cfcdc6'], coatLen: 600, hat: 'm1', hatC: ['#f4f4f0', '#c8c8c4'], strap: '#9a9a96', belt: '#b8b6ae', boots: ['#e8e6e0', '#b8b6ae'], pockets: true, glasses: false, scarf: null,
     },
