@@ -10,6 +10,11 @@
 //           --force             re-render even if the MP4 exists
 //           --headed            run a visible browser window (use if GPU isn't picked up headless)
 //           --keep-wav          keep the rendered audio mix next to the MP4
+//           --skip-gate         render final tanpa gerbang mutu STANDAR 001 (darurat; dicatat di meta.json)
+//
+// Gerbang mutu: render final (bukan --preview, bukan --from/--to) hanya jalan kalau episode lulus
+// tools/gate.mjs (skor 001 ≥ 7/8, Narasi→Layar, qa-clip 0). Hasil `npm run ready NNN` dipakai
+// selama story.js belum berubah; kalau berubah, gerbang dijalankan ulang di sini.
 // Output folder: ./output, or set OUTPUT_DIR (e.g. a Google Drive folder) to write there.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -18,6 +23,7 @@ import { once } from 'node:events';
 import { pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
 import ffmpegPath from 'ffmpeg-static';
+import { launchBrowser as gateBrowser, fullGate, printGate, storyHash, MIN_SCORE } from './gate.mjs';
 import { listEpisodes, resolveEpisode, readMeta, writeMeta, buildEpisode, OUT_DIR, fmtTime } from './lib.mjs';
 
 // ---------- args ----------
@@ -118,6 +124,27 @@ async function renderOne(browser, slug) {
     const m = readMeta(slug);
     Object.assign(m, { status: m.status === 'posted' ? 'posted' : 'rendered', duration: +END.toFixed(2), renderedAt: new Date().toISOString() });
     writeMeta(slug, m);
+  }
+}
+
+// ---------- gerbang mutu (STANDAR 001) ----------
+if (!PREVIEW && !opts.from && !opts.to) {
+  if (opts['skip-gate']) {
+    console.log('⚠ --skip-gate: render tanpa gerbang mutu STANDAR 001.');
+    for (const s of slugs) { const m = readMeta(s); m.gate_skipped = new Date().toISOString().slice(0, 10); writeMeta(s, m); }
+  } else {
+    const gb = await gateBrowser(); const pass = [];
+    for (const s of slugs) {
+      const g = readMeta(s).gate;
+      if (g && g.hash && g.hash === storyHash(s) && g.score >= MIN_SCORE) { pass.push(s); continue; }
+      console.log(`\n⏳ Gerbang mutu ${s}...`);
+      const r = await fullGate(gb, s); printGate(r, { verbose: true });
+      if (r.pass) { const m = readMeta(s); m.gate = { score: r.score, subj: `${r.subjPass}/${r.subjTotal}`, clip: r.clip.findings.length, hash: r.hash, date: new Date().toISOString().slice(0, 10) }; writeMeta(s, m); pass.push(s); }
+      else console.log(`  ✖ ${s} tidak di-render. Perbaiki dulu (npm run check ${s.slice(0, 3)}), atau --skip-gate kalau darurat.`);
+    }
+    await gb.close();
+    slugs = pass;
+    if (!slugs.length) { console.log('\nTidak ada episode yang lulus gerbang mutu.'); process.exit(1); }
   }
 }
 

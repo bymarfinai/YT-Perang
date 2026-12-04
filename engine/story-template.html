@@ -93,6 +93,9 @@ const V=(x,y,z)=>new THREE.Vector3(x,y,z);
 const norm=s=>s.toLowerCase().replace(/[.,:;!?…]+/g,'').replace(/\.\.\./g,'');
 const W=WORDS.map(([w,s,e])=>({w,s,e,n:norm(w)}));
 // anchors also match the story's display spelling (FIX: spoken 'goust' → 'Ghost'), so A('ghost') finds the word the VO says
+// SUBJ helper (STANDAR 001, Narasi→Layar): subjBox(obj1,obj2,...) → fungsi titik sudut kotak gabungan benda yang sedang tampil ('hidden' kalau tak satu pun tampil)
+function subjShown(o){for(let x=o;x;x=x.parent)if(x.visible===false)return false;return true}
+function subjBox(...os){return ()=>{const b=new THREE.Box3();let n=0;os.forEach(o=>{if(!o||!subjShown(o))return;o.updateMatrixWorld(true);b.expandByObject(o);n++});if(!n)return 'hidden';return [0,1,2,3,4,5,6,7].map(i=>[i&1?b.max.x:b.min.x,i&2?b.max.y:b.min.y,i&4?b.max.z:b.min.z])}}
 function A(word,occ=1,useEnd=false){let k=0;const al=n=>{try{return FIX[n]?norm(FIX[n]):null}catch(e){return null}};for(const x of W){if(x.n===word||al(x.n)===word){k++;if(k===occ)return useEnd?x.e:x.s}}console.warn('anchor?',word);return 0}
 const VOICE_END=W[W.length-1].e;
 const END=VOICE_END+2.2;
@@ -1410,11 +1413,11 @@ function loop(){
 if(RENDER){
   startEl.style.display='none';frame.classList.add('render');
   window.__scene=scene;window.__camera=camera;window.__LCARD=L_CARD;window.__LFX=L_FX;
-  window.__END=END;window.__FPS=FPS;window.__SHOTS=S.map(s=>[s[0],s[1]]);window.__GLIDE=(typeof GLIDE!=='undefined')?Object.keys(GLIDE):[];window.__rig=t=>{const r=rig(t);return [r.pos.x,r.pos.y,r.pos.z,r.look.x,r.look.y,r.look.z]};window.__hookEnd=t_hookEnd;
+  window.__END=END;window.__FPS=FPS;window.__SHOTS=S.map(s=>[s[0],s[1]]);window.__subjInfo=ids=>{const o={};const SJ=(typeof SUBJ!=='undefined')?SUBJ:{};for(const id of ids){const v=SJ[id];if(!v){o[id]=null;continue}const w=!v.isObject3D&&!Array.isArray(v)&&typeof v==='object'&&'at' in v;let tw=null;if(w&&v.say){try{tw=A(v.say,v.n||1)}catch(e){}if(tw===0&&!(W[0]&&(W[0].n===v.say)&&(v.n||1)===1))tw=null}o[id]={say:w?v.say||null:null,n:w?v.n||1:1,tw}}return o};window.__HOST=(typeof HOST_SHOTS!=='undefined')?HOST_SHOTS:null;window.__QAOK=(typeof QA_OK!=='undefined')?QA_OK:{};window.__GLIDEMAP=(typeof GLIDE!=='undefined')?Object.fromEntries(Object.entries(GLIDE).map(([k,v])=>[k,v===true?.9:+v||0])):{};window.__GLIDE=(typeof GLIDE!=='undefined')?Object.keys(GLIDE):[];window.__rig=t=>{const r=rig(t);return [r.pos.x,r.pos.y,r.pos.z,r.look.x,r.look.y,r.look.z]};window.__hookEnd=t_hookEnd;
   window.__drawFrame=t=>{drawFrame(t);return true};
   window.__eval=e=>{try{return eval(e)}catch(x){return String(x)}};   // QA only (qa-at.mjs): inspect story values
-  // framing check: SUBJ={shotId: Object3D | [[x,y,z],...] | (t)=>points} → screen bbox of the subject (0..1, y down)
-  window.__frameChk=t=>{if(typeof SUBJ==='undefined')return null;const s=shotAt(t),v=SUBJ[s.id];if(!v)return null;let pts=typeof v==='function'?v(t):v;
+  // framing check: SUBJ={shotId: Object3D | [[x,y,z],...] | (t)=>points | {say:'kata',n,at:<salah satu bentuk tadi>}} (say = kata narasi yang benda ini wakili; dipakai tools/gate.mjs) → screen bbox of the subject (0..1, y down)
+  window.__frameChk=t=>{if(typeof SUBJ==='undefined')return null;const s=shotAt(t);let v=SUBJ[s.id];if(v&&!v.isObject3D&&!Array.isArray(v)&&typeof v==='object'&&'at' in v)v=v.at;if(!v)return null;let pts=typeof v==='function'?v(t):v;if(pts==='hidden'||(pts&&pts.isObject3D&&!subjShown(pts)))return{id:s.id,hidden:1,x0:0,x1:0,y0:0,y1:0,behind:0};
     if(pts&&pts.isObject3D){const b=new THREE.Box3().setFromObject(pts);pts=[0,1,2,3,4,5,6,7].map(i=>[i&1?b.max.x:b.min.x,i&2?b.max.y:b.min.y,i&4?b.max.z:b.min.z])}
     camera.updateMatrixWorld();let x0=9,x1=-9,y0=9,y1=-9,behind=0;pts.forEach(p=>{const q=(p.isVector3?p.clone():V(...p)).project(camera);if(q.z>1)behind++;const x=(q.x+1)/2,y=(1-q.y)/2;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)});
     return{id:s.id,x0,x1,y0,y1,behind}};
