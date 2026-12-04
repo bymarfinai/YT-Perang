@@ -103,6 +103,12 @@
     whiteofc: { // 1890s naval officer (generic): white tunic, white peaked cap
       coat: ['#f2f0ea', '#d0cec6'], coatLen: 580, hat: 'peaked', hatC: ['#f2f0ea', '#c8c6be'], buttons: '#d8b45a', belt: null, boots: ['#1e1b1b', '#0e0c0c'], pockets: true, glasses: false, scarf: null, strap: null,
     },
+    commando: { // Indonesian commando 1981 (generic): maroon beret, green field uniform, no insignia
+      coat: ['#4e5a3a', '#3a4428'], coatLen: 560, hat: 'beret', hatC: ['#7a1f2a', '#561520'], strap: '#2a2a22', belt: '#2a2620', boots: ['#1e1b18', '#0e0c0a'], pockets: true, glasses: false, scarf: null,
+    },
+    pilot81: { // 1981 airline captain (generic): navy jacket, white peaked cap with dark band, no logos
+      coat: ['#1f2a44', '#141b2e'], coatLen: 580, hat: 'peaked', hatC: ['#f2f0ea', '#1f2a44'], buttons: '#d8b45a', belt: null, boots: ['#1e1b1b', '#0e0c0c'], pockets: false, glasses: false, scarf: null, strap: null,
+    },
     astro: {   // 1969 moon-walker: white suit + white helmet (generic, no flags/patches)
       coat: ['#f2f1ec', '#cfcdc6'], coatLen: 600, hat: 'm1', hatC: ['#f4f4f0', '#c8c8c4'], strap: '#9a9a96', belt: '#b8b6ae', boots: ['#e8e6e0', '#b8b6ae'], pockets: true, glasses: false, scarf: null,
     },

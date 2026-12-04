@@ -1,0 +1,35 @@
+{
+  "no": 37,
+  "slug": "037-operasi-woyla",
+  "title": "Operasi Woyla: Tiga Menit di Bangkok",
+  "status": "built",
+  "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
+  "duration": null,
+  "sources": [
+    "https://en.wikipedia.org/wiki/Garuda_Indonesian_Airways_Flight_206",
+    "https://news.detik.com/detikx/d-3313187/tiga-menit-lumpuhkan-pembajak-garuda",
+    "https://voi.id/en/news/215773",
+    "https://www.inews.id/regional/yogya/hebat-meski-kakinya-patah-perwira-kopassus-ini-mampu-tumpas-teroris-dalam-3-menit/all",
+    "https://special-ops.org/hijacking-of-garuda-indonesia-flight-206",
+    "https://www.liputan6.com/global/read/2468868/28-3-1981-pembajakan-berdarah-pesawat-garuda-indonesia"
+  ],
+  "caption": "Tiga menit di Bangkok. Dua nama yang gak boleh dilupain. #OpaJenderal",
+  "hashtags": [
+    "#sejarah",
+    "#operasiwoyla",
+    "#kopassus",
+    "#garuda",
+    "#shorts"
+  ],
+  "vo_pending": true,
+  "music": "eerie",
+  "tone": "serius",
+  "note": "VO menyusul: voice.mp3 = hening, words.json = timing ESTIMASI dari tts.txt. Saat VO siap: tools/vo-cut.mjs lalu qa:shots, status ready.",
+  "glb": {
+    "fasad-toko": "assets/forma/fasad-toko.glb",
+    "mr-037-0": "assets/forma/mr-037-0.glb"
+  },
+  "style": {
+    "lens": true
+  }
+}
