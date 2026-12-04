@@ -26,7 +26,9 @@
   "tone": "serius",
   "note": "VO menyusul: voice.mp3 = hening, words.json = timing ESTIMASI dari tts.txt. Saat VO siap: tools/vo-cut.mjs lalu qa:shots, status ready.",
   "glb": {
-    "mr-030-0": "assets/forma/mr-030-0.glb"
+    "mr-030-0": "assets/forma/mr-030-0.glb",
+    "fasad-eropa": "assets/forma/fasad-eropa.glb",
+    "fasad-eropa2": "assets/forma/fasad-eropa2.glb"
   },
   "style": {
     "lens": true

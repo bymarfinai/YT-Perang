@@ -28,7 +28,9 @@
     "perabot-mesin-tik": "assets/forma/perabot-mesin-tik.glb",
     "fasad-bunker": "assets/forma/fasad-bunker.glb",
     "mr-031-0": "assets/forma/mr-031-0.glb",
-    "mr-031-1": "assets/forma/mr-031-1.glb"
+    "mr-031-1": "assets/forma/mr-031-1.glb",
+    "fasad-eropa": "assets/forma/fasad-eropa.glb",
+    "fasad-eropa2": "assets/forma/fasad-eropa2.glb"
   },
   "style": {
     "lens": true

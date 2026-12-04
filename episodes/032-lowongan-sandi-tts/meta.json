@@ -28,7 +28,8 @@
     "fasad-ceko2": "assets/forma/fasad-ceko2.glb",
     "fasad-eropa2": "assets/forma/fasad-eropa2.glb",
     "fasad-barak-kayu": "assets/forma/fasad-barak-kayu.glb",
-    "mr-032-0": "assets/forma/mr-032-0.glb"
+    "mr-032-0": "assets/forma/mr-032-0.glb",
+    "fasad-eropa": "assets/forma/fasad-eropa.glb"
   },
   "style": {
     "lens": true
