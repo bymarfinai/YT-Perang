@@ -5,12 +5,47 @@ Contoh jadi: **Czech Hedgehog** (67 detik, narasi Bahasa Indonesia). Mesinnya ad
 
 ---
 
+## ★ STANDAR 001 (WAJIB, disetujui user 5 Des 2026; mengalahkan aturan lain yang bertentangan)
+Episode 001 (Czech Hedgehog) adalah patokan mutu. Uji ulang 015 Wojtek dengan ritme 001 (episode uji `915-wojtek-uji-001`) dinilai user jelas lebih enak, dengan narasi yang sama persis. Jadi yang membuat 001 enak ditonton adalah **penyutradaraan gambar**, bukan naskahnya saja.
+
+**Cek otomatis:** `node tools/check-001.mjs NNN` (bisa beberapa nomor sekaligus). Target **≥ 7/8**; di bawah 6/8 jangan dirilis.
+Hasil audit 5 Des 2026: 001 = 8/8 · 002–003 = 7/8 · 004–013 = 4–6/8 (kecuali 011 = 2/8) · **014–038 = 0–2/8**. Penurunan dimulai di 014, bersamaan dengan aturan "tempo 3–5 detik per cut" + `auto-glide` (3 Des), yang sekarang dicabut.
+
+| # | Cek | Patokan 001 |
+|---|---|---|
+| 1 | Jumlah shot | ≥ 30 untuk ±65 dtk (001: 34) |
+| 2 | Rata-rata panjang shot | ≤ 2,2 dtk (001: 1,98) |
+| 3 | Shot terpanjang (di luar penutup) | ≤ 3,2 dtk |
+| 4 | Hook 0–5 dtk | ≥ 3 shot, ditutup Opa *pop-in* (ekspresi/gestur) |
+| 5 | Flash-forward | hook memutar cuplikan klimaks lewat `simTime()`, lalu transisi (dip gelap/IRIS; kilatan putih sudah dilarang §16) dan cerita mulai dari awal |
+| 6 | Kamera mengalir | ≥ 6 `GLIDE` antar-beat di set yang sama, tidak ada cut > 5,2 dtk |
+| 7 | Layar bersih | teks besar (`makeYear`) + kartu (`cardMesh`) ≤ 4. 001 memakai 0: cerita dibawa gambar + narasi + caption |
+| 8 | Porsi Opa | 15–35% durasi (001: 18%), di akhir hook, momen penjelasan/ironi, dan penutup |
+
+**Cek manual (tidak terukur, wajib dilihat di contact sheet `npm run qa:shots NNN`):**
+- **Yang diomongin = yang dilihat (aturan nomor satu).** Keluhan user: "narasinya bahas tank, tapi kameranya nyorot benda lain". Setiap shot memperlihatkan benda/tokoh/aksi yang sedang disebut narasi di detik itu, besar dan terbaca (bukan latar, tepi, atau buram). Exposure sheet wajib punya kolom `Narasi → Layar` per shot; kalau kolom Layar tidak bisa diisi dengan benda yang disebut, ganti subjeknya atau pecah shot di kata itu. Isi `SUBJ` supaya `qa-shots` menandai subjek yang kepotong/kecil, dan saat QA bandingkan caption di tiap frame contact sheet dengan isi gambarnya.
+- **Satu frasa = satu gambar.** Kata penting di narasi harus terlihat di layar saat diucapkan (benda, tokoh, aksi). Kalau satu kalimat punya 2–3 informasi, pecah jadi 2–3 shot dari sudut berbeda di set yang sama, lalu sambung dengan `GLIDE`.
+- **Variasi sudut berurutan:** lebar → dekat rendah → punch-in ke benda → reaksi tokoh. Jangan dua framing sama berturut-turut.
+- **Satu lokasi utama + satu benda utama (hero object).** Benda utama sering di-close-up dan harus terbaca jelas. Kartu/dokumen yang perlu dibaca: `r.noBokeh=1` (blur lensa membuat kartu buram separuh karena kartu tidak menulis depth).
+- **Topik konkret:** ada tokoh, benda dan kejadian yang bisa digambar. Topik abstrak (konsep, strategi umum) harus dicarikan satu benda/kejadian sebagai pusat cerita.
+- **Penutup:** satu pertanyaan ke penonton, bukan rangkuman.
+- **Waktu produksi:** setiap episode di-QA per shot dan framing yang lemah diperbaiki (kosong, tokoh terpotong, objek kecil, kartu buram). Jangan batch 10 episode tanpa QA per shot.
+
+**Cara merombak episode lama ke standar 001** (contoh lengkap: `episodes/915-wojtek-uji-001/story.js`):
+1. Pecah beat panjang jadi sub-shot per frasa (`[A('kata'),'idBaru']`). Tambahkan `const BASE={idBaru:'idAsal',…}` dan di awal UPDATE `const bid=BASE[sid]||sid;`, lalu ganti `sid` → `bid` di UPDATE supaya tokoh/benda sub-shot sama dengan shot asalnya.
+2. Tulis `case 'idBaru'` di `rig()` dengan sudut berbeda (close rendah, punch-in ke benda, high angle, sisi lain).
+3. Tambahkan shot Opa pop-in di akhir hook (`HOST_SHOTS`) + pose di blok host.
+4. `GLIDE` hanya untuk sub-shot di set yang sama (6–10 buah). **Jangan** pakai `auto-glide.mjs --write`.
+5. `npm run qa:shots NNN` → perbaiki framing → `node tools/check-001.mjs NNN`.
+
+---
+
 ## 0. Aturan pacing (WAJIB, berlaku untuk semua episode)
 - **Hook 0–5 detik harus "meledak".** Tidak boleh dibuka dengan shot diam atau pemandangan. Buka dengan 2–3 beat cepat (±1,5–2 detik per beat):
   1. Aksi paling dramatis, biasanya *flash-forward* ke klimaks cerita (`simTime()` memetakan waktu hook ke momen klimaks), lengkap dengan gerak cepat ke arah kamera, benturan, flip-shake, dan SFX.
   2. Akibatnya, misalnya terangkat, meledak, atau jatuh, plus reaksi karakter.
   3. Opa Jenderal *pop-in* dengan ekspresi atau gestur yang memancing rasa penasaran. Setelah itu **kilatan putih**, lalu cerita dimulai dari awal.
-- **Tempo bervariasi 3–5 detik per cut** (aturan baru 3 Des 2026, menggantikan batas ±3,2 detik). Hook tetap cut cepat 0,7–2 detik. Di badan cerita, momen yang perlu dicerna (angka besar, analogi, ironi, reveal) dibiarkan 4–5 detik dengan kamera yang meluncur antar-beat (`GLIDE`); kejutan dan penekanan tetap cut 1–2 detik. Jangan seragam. Beat naratif tetap dipecah per frasa, tapi beat di set yang sama digabung jadi satu cut bergerak.
+- ~~Tempo bervariasi 3–5 detik per cut~~ **Dicabut 5 Des 2026, diganti STANDAR 001 di atas** (rata-rata ≤ 2,2 dtk, maks 3,2 dtk per shot). Hook tetap cut cepat 0,7–2 detik; momen yang perlu dicerna dibuat dari 2–3 sub-shot yang mengalir (`GLIDE`), bukan satu shot diam yang panjang.
 - Variasikan tipe shot berurutan, jangan dua shot dengan framing yang sama berturut-turut. Pakai punch-in (creep cepat + shake kecil) pada kata penekanan.
 - Setiap kemunculan card/efek (angka tahun, dokumen, reticle, kartu analogi) diberi animasi *pop* dan SFX.
 
@@ -187,7 +222,7 @@ Tambahan prop (episode 004–013): `PK.cipherSculpture`, `archiveShelf`, `gavel`
 - **Terrain:** `makeGround({kind,pads,flatZ,seaZ,dips,amp,hill,tufts,rocks,pebbles,ridges})`. Kind: grass, meadow, jungle, sand, desert, seabed. `pads` = area datar untuk set `[x,z,r]`, `flatZ` = jalur datar `[z,lebar,x0,x1]` (jalan, landasan, sungai), `seaZ` menurunkan tanah ke bawah laut. Warna vertex berlapis (petak tanah, lereng berbatu, cekungan lebih gelap), batu bersegi, kerikil, rumput yang bergoyang, dan punggung bukit jauh. `scatter()` dengan y=0 otomatis mengikuti tinggi tanah.
 - **Angin:** `windify(material, tinggi)`; prop dengan `userData.wind` (jungleTree, palm, fern, wheatClump) otomatis bergoyang saat di-`scatter`. Semua dihitung dari `t` (deterministik untuk render MP4).
 - **Kehidupan latar:** `ENVOPT={particles:'leaves'|'dust'|'fireflies'|'marine'|'snow'|'ash'|'petals', birds:n, wind:k, cloudN:n, indoor:[[x,z,r],...]}` di awal SET. Awan bergerak, burung, partikel di sekitar titik `look`. Di dalam ruangan (`indoor`) dan saat kamera tinggi (>60 m) awan/burung/partikel disembunyikan.
-- **Ritme:** `node tools/auto-glide.mjs NNN --write` menggabungkan beat yang kameranya berdekatan menjadi cut 3–5 detik (menulis `GLIDE`). Beat yang wajib cut: `// noglide: id1 id2` di story.js. `qa:shots` sekarang mencetak ritme per cut dan menandai cut > 5,2 detik.
+- **Ritme:** ~~`node tools/auto-glide.mjs NNN --write`~~ **jangan dipakai lagi** (5 Des 2026): menggabungkan beat jadi cut 3–5 detik adalah penyebab ritme melambat sejak 014. Pakai STANDAR 001 + `node tools/check-001.mjs NNN`. `qa:shots` tetap dipakai untuk contact sheet, ritme per cut, dan cek framing.
 - **Engagement:** `meta.json` → `engage {badge, question, cta, dur, pin_comment, title}`. Engine menampilkan kartu pertanyaan + badge "OPA JENDERAL · #NNN" di 3,8 detik terakhir. Strategi lengkap: dokumen "Strategi Engagement YT-Perang".
 
 ## 14. Studi referensi @segmentzerostories (3 Des 2026)
