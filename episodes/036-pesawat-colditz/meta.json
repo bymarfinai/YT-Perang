@@ -1,0 +1,35 @@
+{
+  "no": 36,
+  "slug": "036-pesawat-colditz",
+  "title": "Pesawat Colditz: Kabur Lewat Atap Penjara",
+  "status": "built",
+  "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
+  "duration": null,
+  "sources": [
+    "https://en.wikipedia.org/wiki/Colditz_Cock",
+    "https://www.pbs.org/wgbh/nova/naziprison/glid_building.html",
+    "https://www.warhistoryonline.com/world-war-ii/colditz-cock.html",
+    "https://phys.org/news/2012-08-colditz.pdf",
+    "https://en.wikipedia.org/wiki/Colditz_Castle"
+  ],
+  "caption": "Tawanannya gak jadi kabur. Pesawatnya... akhirnya lolos. #OpaJenderal",
+  "hashtags": [
+    "#sejarah",
+    "#colditz",
+    "#pesawatlayang",
+    "#kabur",
+    "#shorts"
+  ],
+  "vo_pending": true,
+  "music": "comic",
+  "note": "VO menyusul: voice.mp3 = hening, words.json = timing ESTIMASI dari tts.txt. Saat VO siap: tools/vo-cut.mjs lalu qa:shots, status ready.",
+  "glb": {
+    "fasad-eropa": "assets/forma/fasad-eropa.glb",
+    "fasad-eropa2": "assets/forma/fasad-eropa2.glb",
+    "barang-lentera": "assets/forma/barang-lentera.glb",
+    "mr-036-0": "assets/forma/mr-036-0.glb"
+  },
+  "style": {
+    "lens": true
+  }
+}
