@@ -1,6 +1,7 @@
 // 006 — The Emu War (Western Australia, 1932). Golden wheat country, a 1930s truck, Lewis guns, very fast birds.
 //@@SET
 CINE={light:{sun:1.7,hemi:.5,fill:.85,el:[12,26],exp:1.1},bloom:{amt:.4,th:1},grade:{split:.5,warm:.55,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.4,cool:.3},flash:'#ffe2b0',noHookFlash:true};
+DIRECT={antic:true,eye:1};   // arahan DIRECT (STYLE-GUIDE §23), diuji 4 Des 2026
 ENVOPT={particles:'dust',birds:5,wind:1.2,clouds:false};
 TOWN.forEach(o=>o.visible=false);
 const FIELD=new THREE.Group();scene.add(FIELD);
@@ -158,6 +159,13 @@ const SFX_EVENTS=[
   [A('untungnya'),(S,w)=>S.pop(w)],[A('sialnya'),(S,w)=>S.clang(w,2400,.3)],[A('menang'),(S,w)=>S.squawk(w)],[A('memuji'),(S,w)=>S.pop(w)],[A('kalau'),(S,w)=>S.timpani(w)],
   [A('bayangkan'),(S,w)=>S.pop(w)],[A('kebakaran'),(S,w)=>S.whoosh(w)],[A('desember'),(S,w)=>S.timpani(w)],[A('laporan'),(S,w)=>S.pop(w)],[A('sembilan'),(S,w)=>S.timpani(w)],[A('hampir'),(S,w)=>S.timpani(w)],[A('ekor'),(S,w)=>S.squawk(w)],
   [A('karena')-.15,(S,w)=>S.whoosh(w)],[A('berperang'),(S,w)=>S.squawk(w,.6)],
+  /* DIRECT: kolom Suara — setiap aksi fisik punya bunyi */
+  [A('mereka',1)+.2,(S,w)=>S.steps(w,4,.38,.3)],                                         // wait: emu berjalan mendekat
+  [A('lalu',2),(S,w)=>S.steps(w,12,.12,.35)],                                             // jam: emu lari (derap cepat)
+  [K.jam+.35,(S,w)=>S.click(w)],[K.jam+.6,(S,w)=>S.click(w,.8)],[K.jam+.85,(S,w)=>S.crank(w,3,.7)],   // macet: klik kosong 2x, coba kokang
+  [K.trk,(S,w)=>{S.rumble(w,5,.35);S.steps(w,16,.11,.3)}],                              // truk: gemuruh mesin + derap emu
+  [A('tapi'),(S,w)=>S.steps(w,14,.1,.35)],[A('dan',3),(S,w)=>{S.steps(w,14,.09,.4);S.squawk(w+.3,.7)}],
+  [A('untungnya')+.02,(S,w)=>S.whoosh(w)],                                               // gestur Opa (swish)
   /*explainer-sfx*/...[[A('halaman'),(S,w)=>{S.squawk(w);S.squawk(w+.35,.7)}],[A('mobil')-.4,(S,w)=>{S.siren(w,2.4,.45);S.engineProp(w,2.4,.4)}],[A('kebakaran'),(S,w)=>{S.splash(w,.6);S.steam(w,1.2,.5);S.squawk(w+.2)}],[A('laporan')+.5,(S,w)=>S.stamp(w)]].filter(e=>e[0]>.3),
 ];
 /* ambience beds per location (camera position → set) */

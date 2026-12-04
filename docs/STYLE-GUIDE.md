@@ -360,3 +360,15 @@ User: "item kecil kaya box masih kotak-kotak", dan episode awal belum ikut skill
 - `formaBarracks({l,color})` (engine) = fasad Forma `barak-kayu` menggantikan `PK.barracks` di 010/012/013/023 (tapak sama: sumbu panjang x, pintu di +z). `sync-glb` otomatis menambah `fasad-barak-kayu`.
 - Pohon kota default (template `tree()`): batang meruncing + dahan bercabang + kanopi bergumpal dengan noise dan gradasi warna (gelap di bawah). `mergeGeos` sekarang ikut menggabung atribut `color` kalau semua geometri punya.
 - Set dressing barang Forma di 015 (jerigen, drum, karung pasir) dan 027 (jalur amunisi).
+
+## 23. Arahan `DIRECT`: gerak, cahaya, suara (disetujui user 4 Des 2026)
+Sumber: dua reel "direction" (getkeyframes, science_in_8bit). Video murah lahir dari ribuan tebakan aman; video yang diarahkan memutuskan dulu gerak, cahaya, dan suara sebelum frame pertama. Diuji di 006 detik 22–35 (episode uji lokal 906 = DIRECT, 907 = DIRECT + on twos) lalu disetujui.
+- **Exposure sheet dulu.** Sebelum menulis `S`/`rig`/`update`, tulis komentar per shot di atas `S`: `// id | Aksi | Suara | Kamera | Subjek (titik terang) | Momen puncak`. Satu shot = satu momen puncak dengan alur ancang-ancang → lepas → tenang, ditaruh di kata kunci narasi.
+- **`DIRECT={antic:true,eye:1}`** di SET tepat setelah `CINE` (wajib untuk episode baru; `null` = perilaku lama).
+  - `antic`: setiap pergantian pose card karakter (expr, arm, hand, look) memakai kurva ancang-ancang (−14 %) → overshoot → settle dalam 0,42 s (`poseBlend`, deterministik). Opa: badan menekuk turun sebelum gestur lalu memantul, syal/mantel berayun ±2 s setelah pop atau gestur (follow-through), pop-in squash-stretch. Kamera: setiap `IMPACTS` dengan amp ≥ 0,05 mendapat "tarik napas" (fov +3,5 % selama 0,3 s sebelum) lalu punch-in −5,5 % yang memantul kembali.
+  - `eye`: subjek = titik paling terang. Target: `r.eye` → wajah Opa kalau tampil → `r.focus` → `r.look`. Sekitar subjek +12 %, pinggir −34 % (menggantikan vignette tengah). Per shot bisa diubah dengan `r.eyeAmt` (0 = mati, mis. establishing yang lebar).
+  - `twos:true` (opsional, bukan default): gambar card karakter di-update tiap 2 frame, kamera dan dunia tetap 30 fps. Pakai hanya kalau user minta nuansa gambar tangan.
+- **Kolom Suara wajib terisi:** setiap aksi fisik di `update()` punya SFX di `SFX_EVENTS`, bukan hanya kata di narasi. Contoh: hewan/orang berjalan atau lari = `S.steps(w,n,rate,v)` (lari: rate 0,09–0,12), kendaraan = `S.rumble`/`engineProp`, senjata macet = `S.click` ×2 + `S.crank`, mendarat/jatuh = `S.thud`, gestur Opa = `S.whoosh`. QA: cocokkan daftar aksi di exposure sheet dengan `SFX_EVENTS`.
+- **Palet inti 3–4 warna per episode** (tulis di komentar SET, mis. `// palet: gandum emas · langit pucat · navy Opa · merah tua`). Aset dan efek baru mengikuti palet; jangan menambah warna cerah acak.
+- **Loop:** komposisi frame terakhir (final3) dibuat menyambung ke frame pertama hook (subjek, arah, warna mirip) supaya penonton tak sadar video mengulang.
+- **Hindari:** layar memutih (sudah dilarang, `noHookFlash`) dan gambar datar yang hanya di-pan.

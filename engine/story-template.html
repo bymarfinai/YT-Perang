@@ -203,6 +203,12 @@ let PRESET_B='golden',MUSIC_MODE='march';
    {light:{sun,hemi,fill,el:[min,max]}, bloom:{amt,th}, grade:{split,warm,grain,ca}, softFx:true, flash:'#ffd9a0'|null}
    null = perilaku lama (episode 003–026 tidak berubah). */
 let CINE=null;
+/* DIRECT (opsional, per episode; uji 4 Des 2026 dari 2 reel 'direction'): arahan gerak/cahaya.
+   {antic:true  -> pose Opa: ancang-ancang → aksi → overshoot → settle; syal/mantel follow-through; pop squash-stretch; kamera 'tarik napas' sebelum IMPACT lalu punch-in & settle
+    eye:.8      -> 'mata ke titik paling terang': subjek (r.eye || r.focus || r.look) sedikit lebih terang, sisanya gelap pelan (ganti vignette tengah)
+    twos:true   -> gambar card karakter di-update tiap 2 frame (on twos); kamera & dunia tetap 30 fps}
+   null = perilaku lama. */
+let DIRECT=null,_frN=0,_tNow=0;
 const fillL=new THREE.DirectionalLight('#7f9cc8',0);scene.add(fillL,fillL.target);
 function applyPreset(k,focus,pb,elR){
   const a=PRESETS.day,b=PRESETS[pb||PRESET_B]||PRESETS.golden;
@@ -669,8 +675,24 @@ function showC(card,on,pos,t,t0,base=1,st){card.visible=on;if(!on)return;card.po
 const HOSTST={point:{expr:'smirk',armL:[1.5,.1],handL:'point',armR:[.25,.2],handR:'baton',look:-1},worried:{expr:'worried',armL:[1.5,.1],handL:'point',armR:[.25,.2],handR:'baton',look:-1},
   sad:{expr:'sad',armR:[.25,.2],handR:'baton'},shock:{expr:'shock',armL:[2.4,.4],handL:'open',armR:[.25,.2],handR:'baton',look:-1},open:{expr:'smirk',armR:[1.4,.5],handR:'open',armL:[.25,.2],handL:'baton'},
   wink:{expr:'wink',armR:[1.6,1.6],handR:'fist',armL:[.2,.2]},stern:{expr:'stern',armR:[.25,.2],handR:'baton'},hook:{expr:'smirk',armR:[2.6,1.6],handR:'point',armL:[.25,.2],handL:'baton',look:1},proud:{expr:'proud',armR:[1.6,1.6],handR:'fist',armL:[.25,.2],handL:'baton'}};
-function hostDo(t,shS,on,st,cont,hp=[2.7,9.0]){host.visible=on;hostShadow.visible=on;if(!on)return;const pop=cont?1:backOut((t-shS.t0)/.3);host.scale.setScalar(Math.max(.05,pop));const hy=hp[2]||0;host.position.set(hp[0],hy,hp[1]);hostShadow.position.set(hp[0]+.12,hy+.08,hp[1]);hostShadow.scale.set(1.1*pop,.42*pop,1);
-  const talk=speaking(t)?+(.25+.75*Math.abs(Math.sin(t*15.7))).toFixed(1):0;redraw(host,{...(typeof st==='string'?HOSTST[st]:st),talk,blink:blinkAt(t+1.7),bob:Math.round(Math.sin(t*3)*3),wind:+(Math.sin(t*1.7)*.8).toFixed(2)});billboardY(host)}
+/* DIRECT.antic: pose blend with anticipation (dip −14%) → overshoot → settle, deterministic per card */
+const _poseMem=new WeakMap(),POSE_KEYS=['expr','armL','armR','handL','handR','look'];
+function anticK(u){if(u<=0)return 0;if(u>=1)return 1;if(u<.22){const k=u/.22;return -.14*k*k*(3-2*k)}return -.14+1.14*backOut((u-.22)/.78)}
+function lerpPose(a,b,k){const o={...b};for(const key of POSE_KEYS){const va=a[key],vb=b[key];
+  if(Array.isArray(va)&&Array.isArray(vb)&&va.length===vb.length&&typeof vb[0]==='number')o[key]=vb.map((x,i)=>+(va[i]+(x-va[i])*k).toFixed(3));
+  else if(typeof va==='number'&&typeof vb==='number')o[key]=+(va+(vb-va)*k).toFixed(3);else if(va!==undefined&&k<.3)o[key]=va}return o}
+/* idempotent per frame: same (card,t,state) → same result, so hostDo can peek 'since' and redraw can blend */
+function poseBlend(card,t,st,dur=.42){let m=_poseMem.get(card);const P={};POSE_KEYS.forEach(k=>{if(st[k]!==undefined)P[k]=st[k]});const key=JSON.stringify(P);
+  if(!m||t<m.t0||t<m.tl-.5||t>m.tl+.5){m={key,cur:P,prev:P,t0:-99,tl:t};_poseMem.set(card,m)}
+  if(key!==m.key){m.prev=m.cur;m.key=key;m.t0=t}m.tl=t;
+  const u=(t-m.t0)/dur,cur=u>=1?P:lerpPose(m.prev,P,anticK(u));if(t!==m.tc){m.cur=cur;m.tc=t}return{pose:{...st,...cur},since:t-m.t0}}
+function hostDo(t,shS,on,st,cont,hp=[2.7,9.0]){host.visible=on;hostShadow.visible=on;if(!on)return;const D=DIRECT||{};const pop=cont?1:backOut((t-shS.t0)/.3);
+  if(D.antic&&!cont){const dt=t-shS.t0,w=dt>.3?Math.exp(-(dt-.3)*7)*Math.sin((dt-.3)*24)*.07:0;host.scale.set(Math.max(.05,pop*(1-w)),Math.max(.05,pop*(1+w)),1)}else host.scale.setScalar(Math.max(.05,pop));const hy=hp[2]||0;host.position.set(hp[0],hy,hp[1]);hostShadow.position.set(hp[0]+.12,hy+.08,hp[1]);hostShadow.scale.set(1.1*pop,.42*pop,1);
+  let pose=typeof st==='string'?HOSTST[st]:st,since=99,bob=Math.sin(t*3)*3,wind=Math.sin(t*1.7)*.8;
+  if(D.antic){since=poseBlend(host,t,pose).since;const dt=Math.min(since,cont?99:t-shS.t0);
+    if(since<.6)bob+=since<.09?since/.09*8:8*Math.exp(-(since-.09)*8)*Math.cos((since-.09)*20);   // squash down before the gesture, spring back
+    if(dt<2.2)wind+=1.7*Math.exp(-dt*2.8)*Math.sin(dt*10+.5)}                                          // scarf/coat keep swinging after pop / gesture
+  const talk=speaking(t)?+(.25+.75*Math.abs(Math.sin(t*15.7))).toFixed(1):0;redraw(host,{...pose,talk,blink:blinkAt(t+1.7),bob:Math.round(bob),wind:+wind.toFixed(2)});billboardY(host)}
 // standard Opa camera at the origin pad (card=true leaves room for a card at HC)
 const HC=V(3.7,1.9,7.4);
 function hostCam(r,O,card){O(V(0,0,0),[card?3.9:3.2,1.8,14.4],[card?3.8:3.15,1.8,14.0],[card?3.5:2.85,card?2.2:2.0,8.4]);r.dof=.35;r.focus=V(2.7,1.6,9)}
@@ -795,6 +817,8 @@ function cardMesh(cw,ch,hMeters,draw){
   m.userData={c,g,tex,draw,key:''};return m;
 }
 function redraw(card,state){
+  if(DIRECT&&DIRECT.twos&&card.userData.key&&(_frN&1))return;   // on twos: hold the drawing for 2 frames
+  if(DIRECT&&DIRECT.antic&&card.userData.isChar)state=poseBlend(card,_tNow,state).pose;   // gestures: anticipation → overshoot → settle
   const key=JSON.stringify(state);if(key===card.userData.key)return;card.userData.key=key;
   const {g,c}=card.userData;g.clearRect(0,0,c.width,c.height);card.userData.draw(g,state);card.userData.tex.needsUpdate=true;
 }
@@ -888,11 +912,11 @@ const post=new THREE.ShaderMaterial({
   uniforms:{tColor:{value:null},tDepth:{value:null},tNormal:{value:null},res:{value:new THREE.Vector2(1,1)},cNear:{value:.1},cFar:{value:600},
     inkPx:{value:2},inkCol:{value:new THREE.Color('#030303')},dofFocus:{value:5},dofAmt:{value:0},flash:{value:0},exposure:{value:1},
     sat:{value:1.05},vign:{value:.35},aoAmt:{value:.55},aoR:{value:.7},focal:{value:800},dbg:{value:+(new URLSearchParams(location.search).get('dbg')||0)},inkFade:{value:new THREE.Vector2(55,95)},dofRad:{value:14},dofTaps:{value:16},bokehHi:{value:0},phys:{value:0},aper:{value:.03},flen:{value:.05},maxPx:{value:40},
-    tBloom:{value:null},bloomAmt:{value:0},con:{value:0},split:{value:0},warm:{value:0},grain:{value:0},seed:{value:0},ca:{value:0},whip:{value:0},flashCol:{value:new THREE.Color('#ffffff')}},
+    tBloom:{value:null},bloomAmt:{value:0},con:{value:0},split:{value:0},warm:{value:0},grain:{value:0},seed:{value:0},ca:{value:0},whip:{value:0},flashCol:{value:new THREE.Color('#ffffff')},eyeC:{value:new THREE.Vector2(.5,.5)},eyeAmt:{value:0}},
   depthTest:true,depthWrite:true,depthFunc:THREE.AlwaysDepth,
   vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}`,
   fragmentShader:`
-  uniform sampler2D tColor,tDepth,tNormal;uniform vec2 res;uniform float cNear,cFar,inkPx,dofFocus,dofAmt,flash,exposure,sat,vign,aoAmt,aoR,focal;uniform vec3 inkCol;uniform vec2 inkFade;uniform float dbg,dofRad,dofTaps,bokehHi,phys,aper,flen,maxPx;uniform sampler2D tBloom;uniform float con,bloomAmt,split,warm,grain,seed,ca,whip;uniform vec3 flashCol;
+  uniform sampler2D tColor,tDepth,tNormal;uniform vec2 res;uniform float cNear,cFar,inkPx,dofFocus,dofAmt,flash,exposure,sat,vign,aoAmt,aoR,focal;uniform vec3 inkCol;uniform vec2 inkFade;uniform float dbg,dofRad,dofTaps,bokehHi,phys,aper,flen,maxPx;uniform sampler2D tBloom;uniform float con,bloomAmt,split,warm,grain,seed,ca,whip;uniform vec2 eyeC;uniform float eyeAmt;uniform vec3 flashCol;
   // circle of confusion in RT pixels: thin lens (phys) or the old artistic curve
   float CPX(float z){if(phys>.5)return min(aper*abs(z-dofFocus)/(max(z,.05)*max(dofFocus-flen,.01))*res.y,maxPx);return clamp(abs(z-dofFocus)/max(z,.3)*1.6,0.,1.)*dofAmt*dofRad;}
   varying vec2 vUv;
@@ -936,7 +960,7 @@ const post=new THREE.ShaderMaterial({
     col=neutral(col);
     col=mix(col,inkCol,edge*.95);
     float l=dot(col,vec3(.2126,.7152,.0722));col=mix(vec3(l),col,sat);
-    vec2 q=vUv-.5;col*=1.-vign*dot(q,q)*1.4;
+    vec2 q=vUv-.5;if(eyeAmt>0.){vec2 e=(vUv-eyeC)*vec2(res.x/res.y,1.);float d=length(e);col*=mix(1.+.12*eyeAmt,1.-.34*eyeAmt,smoothstep(.10,.60,d));col*=1.-vign*.5*dot(q,q)*1.4;}else col*=1.-vign*dot(q,q)*1.4;
     col=srgb(clamp(col,0.,1.));
     if(con>0.)col=mix(col,col*col*(3.-2.*col),con);   // gentle S-curve
     if(split>0.){float L=dot(col,vec3(.299,.587,.114));col*=mix(vec3(1.),vec3(1.05,1.,.92),warm*L);col=mix(col,col*vec3(.9,1.01,1.07),(1.-L)*split);}   // warm highlights, teal shadows
@@ -1287,14 +1311,17 @@ const tmpM=new THREE.Matrix4(),tmpQ=new THREE.Quaternion(),tmpV=V(0,0,0),camQ=ne
 function billboardY(o){const p=o.getWorldPosition(tmpV);o.rotation.y=Math.atan2(camera.position.x-p.x,camera.position.z-p.z)}
 
 function update(t){
-  const R0=rigG(t),sid=R0.shot.id;
+  _tNow=t;const R0=rigG(t),sid=R0.shot.id;
   if(window.__camOv){const o=window.__camOv;R0.pos=V(o.pos[0],o.pos[1],o.pos[2]);R0.look=V(o.look[0],o.look[1],o.look[2]);if(o.fov)R0.fov=o.fov;R0.roll=o.roll||0;if(o.fill)R0.fill=o.fill;R0.dof=0;R0.focus=null}
   // camera
   const sh=shakeAt(t);
   camera.position.copy(R0.pos);camera.up.set(0,1,0);camera.lookAt(R0.look);
   camera.translateX(sh.x);camera.translateY(sh.y);
   camera.rotateZ(THREE.MathUtils.degToRad(R0.roll));
-  camera.fov=R0.fov;camera.updateProjectionMatrix();
+  camera.fov=R0.fov;_frN=Math.round(t*FPS);
+  if(DIRECT&&DIRECT.antic){let f=1;for(const [ti,amp] of IMPACTS){if(amp<.05)continue;const a=t-ti;   // breathe out before the hit, punch in on it, settle
+    if(a>-.3&&a<0){const k=1+a/.3;f*=1+.035*k*k}else if(a>=0&&a<.7)f*=1-.055*Math.exp(-a*6)*Math.cos(a*13)}camera.fov=R0.fov*f}
+  camera.updateProjectionMatrix();
   sky.position.copy(camera.position);
   applyPreset(R0.preset,R0.look,R0.pb,R0.elR);hemi.intensity*=R0.fill||1;if(R0.fogMul){scene.fog.near*=R0.fogMul;scene.fog.far*=R0.fogMul}
   post.uniforms.exposure.value=exposure;
@@ -1315,6 +1342,10 @@ function update(t){
 
   shadows.forEach(m=>{m.userData.used=false;m.visible=false});ringsReset();
   /*@UPDATE@*/
+  // DIRECT.eye: the subject is the brightest spot — r.eye, else Opa's face when he is on screen, else r.focus / r.look
+  {const ea=DIRECT&&DIRECT.eye?(R0.eyeAmt??DIRECT.eye):0;post.uniforms.eyeAmt.value=ea;
+   if(ea){camera.updateMatrixWorld(true);const tg=R0.eye||(host.visible?host.position.clone().add(V(0,1.45*host.scale.y,0)):(R0.focus||R0.look));const p=tg.clone().project(camera);
+     post.uniforms.eyeC.value.set(clamp(p.x*.5+.5,.12,.88),clamp(p.y*.5+.5,.12,.88))}}
   // flag
   const fp=flagGeo.attributes.position;for(let i=0;i<fp.count;i++){const x=flagBase[i*3];fp.setZ(i,Math.sin(x*3+t*4.5)*.14*(x+1.05))}
   fp.needsUpdate=true;flagGeo.computeVertexNormals();
