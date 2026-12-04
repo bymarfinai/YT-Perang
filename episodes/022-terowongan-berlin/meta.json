@@ -1,0 +1,63 @@
+{
+  "no": 22,
+  "slug": "022-terowongan-berlin",
+  "title": "Operation Gold: Terowongan Sadap yang Sudah Ketahuan dari Awal",
+  "status": "built",
+  "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
+  "duration": null,
+  "sources": [
+    "https://www.cia.gov/stories/story/berlin-tunnel-americas-ear-behind-the-iron-curtain",
+    "https://en.wikipedia.org/wiki/Operation_Gold",
+    "https://www.cia.gov/resources/csi/static/BetrayalinBerlin.pdf",
+    "https://themoscowtimes.com/archive/cold-war-spy-tunnel-under-berlin-found-after-56-years"
+  ],
+  "caption": "Menggali 450 meter, padahal lawannya sudah tahu. #OpaJenderal",
+  "hashtags": [
+    "#spionase",
+    "#perangdingin",
+    "#berlin",
+    "#cia",
+    "#shorts"
+  ],
+  "vo_pending": true,
+  "music": "spy",
+  "note": "VO menyusul: voice.mp3 = hening, words.json = timing ESTIMASI dari narasi.txt. Saat VO siap: tools/vo-cut.mjs lalu qa:shots, status ready.",
+  "fix": {
+    "jorj": "George",
+    "bleik": "Blake",
+    "bleik.": "Blake.",
+    "si": "C",
+    "ai": "I",
+    "ei": "A"
+  },
+  "proper": [
+    "cia",
+    "soviet",
+    "berlin",
+    "timur",
+    "barat",
+    "inggris",
+    "mei",
+    "george",
+    "blake",
+    "april"
+  ],
+  "engage": {
+    "badge": "OPA JENDERAL · #022",
+    "question": "Kalau kamu Soviet: BONGKAR terowongannya cepat atau BIARKAN demi lindungi mata-mata?",
+    "cta": "💬 tulis BONGKAR / BIARKAN",
+    "dur": 3.8,
+    "pin_comment": "Soviet tahu dari awal tapi diam saja. Langkah cerdas atau rugi?",
+    "title": "CIA Menggali Terowongan, Soviet Sudah Tahu dari Awal"
+  },
+  "style": {
+    "lens": true,
+    "fstop": 2
+  },
+  "glb": {
+    "mr-022-0": "assets/forma/mr-022-0.glb",
+    "mr-022-1": "assets/forma/mr-022-1.glb"
+  },
+  "hold": true,
+  "hold_note": "Ditahan user 5 Des 2026: kualitas kurang bagus. Jangan di-VO, jangan diunggah sampai diperbaiki."
+}

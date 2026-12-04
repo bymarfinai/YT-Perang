@@ -1,0 +1,91 @@
+// Shared helpers: episode discovery, metadata, and the self-contained HTML build.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+export const EP_DIR = path.join(ROOT, 'episodes');
+export const DIST_DIR = path.join(ROOT, 'dist');
+export const OUT_DIR = process.env.OUTPUT_DIR ? path.resolve(process.env.OUTPUT_DIR) : path.join(ROOT, 'output');
+export const STATUSES = ['idea', 'script', 'voiced', 'built', 'ready', 'rendered', 'posted'];
+
+export function listEpisodes() {
+  if (!fs.existsSync(EP_DIR)) return [];
+  return fs.readdirSync(EP_DIR)
+    .filter(d => /^\d{3}-/.test(d) && fs.statSync(path.join(EP_DIR, d)).isDirectory())
+    .sort();
+}
+
+/** Accepts "001", "1", "czech-hedgehog" or the full folder name. */
+export function resolveEpisode(q) {
+  const all = listEpisodes();
+  const n = /^\d+$/.test(q) ? String(+q).padStart(3, '0') : null;
+  const hit = all.find(d => d === q) || (n && all.find(d => d.startsWith(n + '-'))) || all.find(d => d.includes(q));
+  if (!hit) throw new Error(`Episode "${q}" tidak ditemukan di episodes/`);
+  return hit;
+}
+
+export function readMeta(slug) {
+  const p = path.join(EP_DIR, slug, 'meta.json');
+  return fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, 'utf8')) : { slug, status: 'idea' };
+}
+export function writeMeta(slug, meta) {
+  fs.writeFileSync(path.join(EP_DIR, slug, 'meta.json'), JSON.stringify(meta, null, 2) + '\n');
+}
+
+/** Normalises ElevenLabs Scribe output (or an already-compact list) to [[text,start,end],...]. */
+export function loadWords(file) {
+  const w = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const list = Array.isArray(w) ? w : w.words;
+  return list
+    .filter(x => Array.isArray(x) || (x.type || 'word') === 'word')
+    .map(x => Array.isArray(x) ? x : [x.text, +x.start.toFixed(3), +x.end.toFixed(3)]);
+}
+
+/** story.js (sections //@@SET //@@STORY //@@SFX //@@UPDATE) + engine/story-template.html → full episode HTML */
+export function composeStory(src) {
+  const parts = {}; let cur = null;
+  for (const line of src.split('\n')) { const m = line.match(/^\/\/@@(SET|STORY|SFX|UPDATE)\b/); if (m) { cur = m[1]; parts[cur] = []; continue; } if (cur) parts[cur].push(line); }
+  let html = fs.readFileSync(path.join(ROOT, 'engine', 'story-template.html'), 'utf8');
+  for (const k of ['SET', 'STORY', 'SFX', 'UPDATE']) { if (!parts[k]) throw new Error('story.js: bagian //@@' + k + ' belum ada'); html = html.replace('/*@' + k + '@*/', () => parts[k].join('\n')); }
+  return html;
+}
+
+/** Inlines words + narration + three.js into one offline HTML file: dist/<slug>.html */
+export function buildEpisode(slug) {
+  const dir = path.join(EP_DIR, slug);
+  const story = path.join(dir, 'story.js');
+  const need = [fs.existsSync(story) ? 'story.js' : 'episode.html', 'words.json', 'voice.mp3'];
+  for (const f of need) if (!fs.existsSync(path.join(dir, f))) throw new Error(`${slug}: file ${f} belum ada`);
+  let html = fs.existsSync(story) ? composeStory(fs.readFileSync(story, 'utf8')) : fs.readFileSync(path.join(dir, 'episode.html'), 'utf8');
+  const words = JSON.stringify(loadWords(path.join(dir, 'words.json')));
+  const voice = 'data:audio/mpeg;base64,' + fs.readFileSync(path.join(dir, 'voice.mp3')).toString('base64');
+  const three = fs.readFileSync(path.join(ROOT, 'engine', 'three.iife.min.js'), 'utf8');
+  // function replacers: the inserted code may contain "$&"-style sequences
+  const chars = fs.readFileSync(path.join(ROOT, 'engine', 'chars.js'), 'utf8');
+  const props = fs.readFileSync(path.join(ROOT, 'engine', 'props.js'), 'utf8');
+  const sfxp = path.join(ROOT, 'engine', 'sfx.js'), sfx = fs.existsSync(sfxp) ? fs.readFileSync(sfxp, 'utf8') : '';
+  let engage = 'null'; try { const m = JSON.parse(fs.readFileSync(path.join(dir, 'meta.json'), 'utf8')); if (m.engage) engage = JSON.stringify({ badge: m.engage.badge, question: m.engage.question, cta: m.engage.cta, dur: m.engage.dur }); } catch {}
+  let style = 'null'; try { const m = JSON.parse(fs.readFileSync(path.join(dir, 'meta.json'), 'utf8')); if (m.style) style = JSON.stringify(m.style); } catch {}
+  // GLB assets (meta.json "glb": {"key": "assets/…/file.glb"}) are embedded as base64 and parsed by GLTFLoader at startup
+  let glb = 'null'; try { const m = JSON.parse(fs.readFileSync(path.join(dir, 'meta.json'), 'utf8')); if (m.glb) glb = JSON.stringify(Object.fromEntries(Object.entries(m.glb).map(([k, f]) => [k, fs.readFileSync(path.join(ROOT, f)).toString('base64')]))); } catch (e) { if (e.code === 'ENOENT' && !String(e.path).endsWith('meta.json')) throw e; }
+  const gltf = glb === 'null' ? '' : fs.readFileSync(path.join(ROOT, 'engine', 'three-gltf.iife.min.js'), 'utf8');
+  html = html.replace('__GLTF__', () => gltf).replace('__GLB__', () => glb);
+  html = html.replace('__STYLE__', () => style);
+  html = html.replace('__ENGAGE__', () => engage).replace('__WORDS__', () => words).replace('__VOICE__', () => voice).replace('__THREE__', () => three).replace('__CHARS__', () => chars).replace('__PROPS__', () => props).replace('__SFX__', () => sfx);
+  fs.mkdirSync(DIST_DIR, { recursive: true });
+  const out = path.join(DIST_DIR, slug + '.html');
+  fs.writeFileSync(out, html);
+  return out;
+}
+
+export function slugify(s) {
+  return s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 48);
+}
+
+export function fmtTime(sec) {
+  sec = Math.max(0, Math.round(sec));
+  const m = Math.floor(sec / 60), s = sec % 60;
+  return `${m}m${String(s).padStart(2, '0')}s`;
+}

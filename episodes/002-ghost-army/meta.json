@@ -1,0 +1,33 @@
+{
+  "no": 2,
+  "slug": "002-ghost-army",
+  "title": "Ghost Army: tank karet yang menipu musuh",
+  "status": "ready",
+  "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
+  "duration": 70.68,
+  "sources": [
+    "https://en.wikipedia.org/wiki/Ghost_Army",
+    "https://www.nationalww2museum.org/war/articles/wwii-museum-exhibit-ghost-army",
+    "https://www.history.com/news/ghost-army-world-war-ii",
+    "https://99percentinvisible.org/episode/show-of-force/transcript/",
+    "https://www.army.mil/article/247350"
+  ],
+  "caption": "Tank ini kelihatannya puluhan ton… tapi 4 orang bisa mengangkatnya. Kisah Ghost Army, pasukan seniman yang menipu musuh pakai karet 🎈",
+  "hashtags": [
+    "#sejarah",
+    "#perangduniakedua",
+    "#ww2",
+    "#ghostarmy",
+    "#faktaunik",
+    "#3danimation"
+  ],
+  "style": {
+    "lens": true,
+    "fstop": 2.4
+  },
+  "glb": {
+    "fasad-ceko": "assets/forma/fasad-ceko.glb",
+    "fasad-ceko2": "assets/forma/fasad-ceko2.glb",
+    "barang-peti": "assets/forma/barang-peti.glb"
+  }
+}

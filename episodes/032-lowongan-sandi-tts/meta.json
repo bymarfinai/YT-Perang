@@ -1,0 +1,37 @@
+{
+  "no": 32,
+  "slug": "032-lowongan-sandi-tts",
+  "title": "Lowongan Pemecah Sandi Lewat TTS Koran",
+  "status": "built",
+  "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
+  "duration": null,
+  "sources": [
+    "https://www.newstalk.com/news/how-crossword-puzzles-won-the-second-world-war-685215",
+    "https://www.futilitycloset.com/2019/05/19/audition-3/",
+    "https://review.gale.com/2016/01/27/cracking-the-enigma-code-the-daily-telegraphs-crossword-challenge/",
+    "https://winstonchurchill.org/?p=5417",
+    "https://blog.oup.com/?p=87521"
+  ],
+  "caption": "Lomba TTS di koran... ternyata lowongan kerja paling rahasia. #OpaJenderal",
+  "hashtags": [
+    "#sejarah",
+    "#bletchleypark",
+    "#enigma",
+    "#tts",
+    "#shorts"
+  ],
+  "vo_pending": true,
+  "music": "spy",
+  "note": "VO menyusul: voice.mp3 = hening, words.json = timing ESTIMASI dari tts.txt. Saat VO siap: tools/vo-cut.mjs lalu qa:shots, status ready.",
+  "glb": {
+    "perabot-jam-dinding": "assets/forma/perabot-jam-dinding.glb",
+    "fasad-ceko2": "assets/forma/fasad-ceko2.glb",
+    "fasad-eropa2": "assets/forma/fasad-eropa2.glb",
+    "fasad-barak-kayu": "assets/forma/fasad-barak-kayu.glb",
+    "mr-032-0": "assets/forma/mr-032-0.glb",
+    "fasad-eropa": "assets/forma/fasad-eropa.glb"
+  },
+  "style": {
+    "lens": true
+  }
+}

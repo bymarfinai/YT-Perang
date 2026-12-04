@@ -1,0 +1,60 @@
+{
+  "no": 27,
+  "slug": "027-meriam-gustav",
+  "title": "Schwerer Gustav: Meriam Raksasa yang Cuma Menembak Puluhan Kali",
+  "status": "built",
+  "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
+  "duration": null,
+  "sources": [
+    "https://en.wikipedia.org/wiki/Schwerer_Gustav",
+    "https://thedebrief.org/THEDEBRIEF/defense/this-secret-nazi-railgun-was-an-epic-machine-and-an-epic-hassle",
+    "https://www.forcesnews.com/heritage/wwii/super-gun-hitlers-most-powerful-cannon-was-used-battle-against-russia",
+    "https://www.historyofwar.org/articles/weapons_80cm_kanone_eisenbahn.html"
+  ],
+  "caption": "1.350 ton, ribuan pekerja, puluhan tembakan. #OpaJenderal",
+  "hashtags": [
+    "#alutsista",
+    "#perangduniakedua",
+    "#artileri",
+    "#faktaunik",
+    "#shorts"
+  ],
+  "vo_pending": true,
+  "music": "march",
+  "note": "VO menyusul: voice.mp3 = hening, words.json = timing ESTIMASI dari narasi.txt. Saat VO siap: tools/vo-cut.mjs lalu qa:shots, status ready.",
+  "fix": {
+    "syverer": "Schwerer",
+    "gustaf": "Gustav",
+    "gustaf.": "Gustav."
+  },
+  "proper": [
+    "jerman",
+    "prancis",
+    "schwerer",
+    "gustav",
+    "sevastopol",
+    "krimea"
+  ],
+  "engage": {
+    "badge": "OPA JENDERAL · #027",
+    "question": "Menurutmu meriam raksasa ini JENIUS atau MUBAZIR?",
+    "cta": "💬 tulis JENIUS / MUBAZIR",
+    "dur": 3.8,
+    "pin_comment": "1.350 ton cuma buat 47 tembakan. Sepadan nggak?",
+    "title": "Meriam Terbesar Sepanjang Sejarah yang Cuma Menembak Puluhan Kali"
+  },
+  "style": {
+    "lens": true,
+    "fstop": 2
+  },
+  "glb": {
+    "barang-peti": "assets/forma/barang-peti.glb",
+    "barang-peti-besar": "assets/forma/barang-peti-besar.glb",
+    "barang-peti-kecil": "assets/forma/barang-peti-kecil.glb",
+    "barang-peti-tumpuk": "assets/forma/barang-peti-tumpuk.glb",
+    "barang-drum-merah": "assets/forma/barang-drum-merah.glb",
+    "barang-drum-olive": "assets/forma/barang-drum-olive.glb",
+    "barang-palet": "assets/forma/barang-palet.glb",
+    "barang-kardus": "assets/forma/barang-kardus.glb"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "no": 25,
+  "slug": "025-cod-wars",
+  "title": "Cod Wars: Islandia Menang Lawan Angkatan Laut Inggris",
+  "status": "built",
+  "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
+  "duration": null,
+  "sources": [
+    "https://en.wikipedia.org/wiki/Cod_Wars",
+    "https://www.atlasobscura.com/articles/what-were-cod-wars",
+    "https://cimsec.org/the-cod-wars-and-today-lessons-from-an-almost-war/44945",
+    "https://grapevine.is/?p=9939815"
+  ],
+  "caption": "Tanpa tentara, menang lawan Royal Navy. Senjatanya gunting jaring. #OpaJenderal",
+  "hashtags": [
+    "#perangdagang",
+    "#strategi",
+    "#sejarah",
+    "#islandia",
+    "#shorts"
+  ],
+  "vo_pending": true,
+  "music": "comic",
+  "note": "VO menyusul: voice.mp3 = hening, words.json = timing ESTIMASI dari narasi.txt. Saat VO siap: tools/vo-cut.mjs lalu qa:shots, status ready.",
+  "fix": {
+    "nato": "NATO",
+    "nato.": "NATO.",
+    "nato,": "NATO,"
+  },
+  "proper": [
+    "angkatan",
+    "laut",
+    "inggris",
+    "islandia",
+    "atlantik",
+    "utara",
+    "nato",
+    "keflavik",
+    "soviet"
+  ],
+  "engage": {
+    "badge": "OPA JENDERAL · #025",
+    "question": "Siapa yang lebih pantas menang: ISLANDIA atau INGGRIS?",
+    "cta": "💬 tulis ISLANDIA / INGGRIS",
+    "dur": 3.8,
+    "pin_comment": "Negara tanpa tentara menang lewat posisi tawar. Setuju caranya?",
+    "title": "Negara Tanpa Tentara Mengalahkan Angkatan Laut Inggris"
+  },
+  "style": {
+    "lens": true,
+    "fstop": 2
+  },
+  "glb": {
+    "mr-025-0": "assets/forma/mr-025-0.glb",
+    "fasad-amerika50": "assets/forma/fasad-amerika50.glb",
+    "fasad-amerika50b": "assets/forma/fasad-amerika50b.glb"
+  }
+}

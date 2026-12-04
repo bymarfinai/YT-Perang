@@ -1,0 +1,59 @@
+{
+  "no": 26,
+  "slug": "026-serangan-umum-1-maret",
+  "title": "Serangan Umum 1 Maret 1949: Enam Jam yang Membungkam Belanda",
+  "status": "built",
+  "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
+  "duration": null,
+  "sources": [
+    "https://en.wikipedia.org/wiki/General_Offensive_of_1_March_1949",
+    "https://www.kompas.tv/bbc/270869/serangan-umum-1-maret-1949-siapa-penggagasnya",
+    "https://koran-jakarta.com/2023-03-01/sejarah-1-maret-serangan-umum-1-maret-1949-pertahankan-kedaulatan-indonesia/amp",
+    "https://www.gramedia.com/literasi/sejarah-serangan-umum-1-maret/"
+  ],
+  "caption": "Enam jam yang membuktikan Republik masih ada. #OpaJenderal",
+  "hashtags": [
+    "#sejarahindonesia",
+    "#seranganumum1maret",
+    "#yogyakarta",
+    "#kemerdekaan",
+    "#shorts"
+  ],
+  "vo_pending": true,
+  "music": "march",
+  "note": "VO menyusul: voice.mp3 = hening, words.json = timing ESTIMASI dari narasi.txt. Saat VO siap: tools/vo-cut.mjs lalu qa:shots, status ready.",
+  "fix": {
+    "pe": "P",
+    "be": "B",
+    "te": "T",
+    "en": "N"
+  },
+  "proper": [
+    "yogyakarta",
+    "belanda",
+    "desember",
+    "republik",
+    "indonesia",
+    "dewan",
+    "keamanan",
+    "pbb",
+    "tni",
+    "maret"
+  ],
+  "engage": {
+    "badge": "OPA JENDERAL · #026",
+    "question": "Menurutmu kunci sukses serangan ini: KEJUTAN atau SIARAN RADIO-nya?",
+    "cta": "💬 tulis KEJUTAN / RADIO",
+    "dur": 3.8,
+    "pin_comment": "Cuma 6 jam, tapi mengubah meja perundingan. Strategi terbaik?",
+    "title": "Enam Jam yang Membungkam Belanda di Depan Dunia"
+  },
+  "style": {
+    "lens": true,
+    "fstop": 2
+  },
+  "glb": {
+    "mr-026-0": "assets/forma/mr-026-0.glb",
+    "fasad-kolonial": "assets/forma/fasad-kolonial.glb"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "no": 24,
+  "slug": "024-battle-of-los-angeles",
+  "title": "Battle of Los Angeles: Perang Lawan Musuh yang Tidak Ada",
+  "status": "built",
+  "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
+  "duration": null,
+  "sources": [
+    "https://en.wikipedia.org/wiki/Battle_of_Los_Angeles",
+    "https://www.history.com/news/world-war-iis-bizarre-battle-of-los-angeles",
+    "https://www.smithsonianmag.com/history/great-los-angeles-air-raid-terrified-citizenseven-though-no-bombs-were-dropped-180967890/",
+    "https://www.militarymuseum.org/BattleofLA.html"
+  ],
+  "caption": "1.400 peluru, nol musuh. #OpaJenderal",
+  "hashtags": [
+    "#sejarah",
+    "#perangduniakedua",
+    "#misteri",
+    "#ufo",
+    "#shorts"
+  ],
+  "vo_pending": true,
+  "music": "eerie",
+  "note": "VO menyusul: voice.mp3 = hening, words.json = timing ESTIMASI dari narasi.txt. Saat VO siap: tools/vo-cut.mjs lalu qa:shots, status ready.",
+  "fix": {
+    "perl": "Pearl",
+    "enjeles": "Angeles",
+    "enjeles.": "Angeles.",
+    "kalifornia.": "California.",
+    "kalifornia": "California",
+    "yu": "U",
+    "ef": "F"
+  },
+  "proper": [
+    "februari",
+    "pearl",
+    "harbor",
+    "amerika",
+    "jepang",
+    "california",
+    "los",
+    "angeles",
+    "menteri",
+    "angkatan",
+    "laut",
+    "ufo"
+  ],
+  "engage": {
+    "badge": "OPA JENDERAL · #024",
+    "question": "Menurutmu malam itu ada SESUATU atau cuma PANIK?",
+    "cta": "💬 tulis SESUATU / PANIK",
+    "dur": 3.8,
+    "pin_comment": "1.400 peluru ke langit kosong. Kamu tim UFO atau tim panik?",
+    "title": "Los Angeles Menembaki Musuh yang Tidak Pernah Ada"
+  },
+  "style": {
+    "lens": true,
+    "fstop": 2
+  },
+  "glb": {
+    "mr-024-0": "assets/forma/mr-024-0.glb",
+    "fasad-amerika50": "assets/forma/fasad-amerika50.glb",
+    "fasad-amerika50b": "assets/forma/fasad-amerika50b.glb",
+    "fasad-amerika50c": "assets/forma/fasad-amerika50c.glb"
+  }
+}

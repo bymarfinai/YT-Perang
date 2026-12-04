@@ -1,0 +1,70 @@
+{
+  "no": 28,
+  "slug": "028-kapal-selam-turtle",
+  "title": "Turtle 1775: Kapal Selam Pertama yang Digerakkan Engkol",
+  "status": "built",
+  "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
+  "duration": null,
+  "sources": [
+    "https://en.wikipedia.org/wiki/Turtle_(submersible)",
+    "https://history.navy.mil/research/histories/ship-histories/danfs/t/turtle-i.html",
+    "https://www.americanheritage.com/1776-225-years-ago-0",
+    "https://www.smithsonianmag.com/history/to-defeat-the-royal-navy-during-the-american-revolution-a-rebel-inventor-designed-a-secret-weapon-a-bomb-carrying-submarine-180989400/"
+  ],
+  "caption": "Kapal selam tempur pertama: satu orang, satu engkol, satu bom. #OpaJenderal",
+  "hashtags": [
+    "#sejarah",
+    "#kapalselam",
+    "#alutsista",
+    "#faktaunik",
+    "#shorts"
+  ],
+  "vo_pending": true,
+  "music": "comic",
+  "note": "VO menyusul: voice.mp3 = hening, words.json = timing ESTIMASI dari narasi.txt. Saat VO siap: tools/vo-cut.mjs lalu qa:shots, status ready.",
+  "fix": {
+    "nyu": "New",
+    "yeil": "Yale",
+    "defid": "David",
+    "busnel": "Bushnell",
+    "tertel": "Turtle",
+    "tertel.": "Turtle.",
+    "li": "Lee",
+    "ha": "H",
+    "em": "M",
+    "es": "S",
+    "igel": "Eagle",
+    "igel.": "Eagle."
+  },
+  "proper": [
+    "amerika",
+    "inggris",
+    "new",
+    "york",
+    "yale",
+    "david",
+    "bushnell",
+    "turtle",
+    "september",
+    "sersan",
+    "ezra",
+    "lee",
+    "hms",
+    "eagle"
+  ],
+  "engage": {
+    "badge": "OPA JENDERAL · #028",
+    "question": "Kalau kamu Ezra Lee, BERANI masuk Turtle atau NOPE?",
+    "cta": "💬 tulis BERANI / NOPE",
+    "dur": 3.8,
+    "pin_comment": "Satu orang, satu engkol, di bawah kapal musuh. Kamu sanggup?",
+    "title": "Kapal Selam Pertama yang Digerakkan Engkol Tangan"
+  },
+  "style": {
+    "lens": true,
+    "fstop": 2
+  },
+  "glb": {
+    "mr-028-0": "assets/forma/mr-028-0.glb"
+  }
+}

@@ -1,0 +1,4 @@
+# Perabot YT-Perang — "gantungan" (dibuat oleh tools/forma/kit-ruang.mjs)
+pole = cyl(0.025,1.8) | add(cyl(0.18,0.03), at=[(0,0,-0.89)]) | move(0,0,0.9) | mat("oak", color=(0.36,0.22,0.12), roughness=0.55, metallic=0)
+pegs = cyl(0.012,0.3,axis=x) | rot(0,30,0) | add(cyl(0.012,0.3,axis=x) | rot(0,-30,0), at=[(-0.2,0,0)]) | move(0.1,0,1.7) | mat("oak", color=(0.36,0.22,0.12), roughness=0.55, metallic=0)
+coat = box(0.4,0.12,0.9) | move(0.08,-0.05,1.2) | mat("canvas", color=(0.35,0.32,0.22), roughness=0.9, metallic=0)

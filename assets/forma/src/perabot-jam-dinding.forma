@@ -1,0 +1,4 @@
+# Perabot YT-Perang — "jam-dinding" (dibuat oleh tools/forma/kit-ruang.mjs)
+face = cyl(0.18,0.05,axis=y) | mat("paint", color=(0.94,0.92,0.86), roughness=0.4, metallic=0)
+rim = torus(0.18,0.02) | rot(90,0,0) | move(0,-0.03,0) | mat("brass", color=(0.75,0.6,0.3), roughness=0.3, metallic=0.8)
+hands = box(0.01,0.01,0.13) | add(box(0.1,0.01,0.01), at=[(0.04,0,-0.05)]) | move(0,-0.04,0.05) | mat("black", color=(0.08,0.08,0.09), roughness=0.4, metallic=0.3)

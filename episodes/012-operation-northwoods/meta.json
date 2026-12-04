@@ -1,0 +1,83 @@
+{
+  "no": 12,
+  "slug": "012-operation-northwoods",
+  "title": "Operation Northwoods: Rencana Serangan Palsu 1962",
+  "status": "ready",
+  "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
+  "duration": null,
+  "sources": [
+    "https://en.wikipedia.org/wiki/Operation_Northwoods",
+    "https://abcnews.go.com/US/story?id=92662",
+    "https://maryferrell.org/pages/Operation_Northwoods.html"
+  ],
+  "caption": "Dokumen asli, ditandatangani, lalu ditolak presiden. #OpaJenderal",
+  "hashtags": [
+    "#sejarah",
+    "#perangdingin",
+    "#konspirasi",
+    "#kuba",
+    "#shorts"
+  ],
+  "note": "VO belum ada (kredit ElevenLabs habis). voice.mp3 = placeholder hening, words.json = timing ESTIMASI dari narasi.txt. Saat VO siap: generate tts.txt dengan Tigor, 1 take -> ganti voice.mp3 + words.json (Scribe) -> npm run qa:shots NNN -> status ready.",
+  "fix": {
+    "nortwuds.": "Northwoods.",
+    "nortwuds": "Northwoods",
+    "kenedi": "Kennedy"
+  },
+  "proper": [
+    "pentagon",
+    "kuba",
+    "fidel",
+    "castro",
+    "soviet",
+    "amerika",
+    "kepala",
+    "staf",
+    "gabungan",
+    "operasi",
+    "northwoods",
+    "guantanamo",
+    "maret",
+    "menteri",
+    "pertahanan",
+    "presiden",
+    "kennedy"
+  ],
+  "engage": {
+    "badge": "OPA JENDERAL · #012",
+    "question": "Menurutmu, kenapa dokumen ini tidak dimusnahkan?",
+    "cta": "💬 tulis pendapatmu",
+    "dur": 3.8,
+    "pin_comment": "Rencana ini ditolak, tapi disimpan puluhan tahun. Kenapa ya?",
+    "title": "Rencana Rahasia Pentagon yang Ditolak Presiden"
+  },
+  "vo": {
+    "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
+    "model": "eleven_v4",
+    "take": "take3.mp3",
+    "cut": [
+      72.669,
+      138.03
+    ]
+  },
+  "glb": {
+    "ruang-kantor12": "assets/forma/ruang-kantor12.glb",
+    "perabot-lemari-buku": "assets/forma/perabot-lemari-buku.glb",
+    "perabot-arsip": "assets/forma/perabot-arsip.glb",
+    "perabot-peta-dinding": "assets/forma/perabot-peta-dinding.glb",
+    "perabot-jam-dinding": "assets/forma/perabot-jam-dinding.glb",
+    "perabot-karpet": "assets/forma/perabot-karpet.glb",
+    "perabot-lampu-gantung": "assets/forma/perabot-lampu-gantung.glb",
+    "perabot-gantungan": "assets/forma/perabot-gantungan.glb",
+    "perabot-radio": "assets/forma/perabot-radio.glb",
+    "perabot-kursi": "assets/forma/perabot-kursi.glb",
+    "ruang-ruang-perang": "assets/forma/ruang-ruang-perang.glb",
+    "ruang-arsip-besar": "assets/forma/ruang-arsip-besar.glb",
+    "perabot-telepon": "assets/forma/perabot-telepon.glb",
+    "fasad-barak-kayu": "assets/forma/fasad-barak-kayu.glb"
+  },
+  "style": {
+    "lens": true,
+    "fstop": 2.4
+  }
+}

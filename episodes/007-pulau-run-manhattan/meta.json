@@ -1,0 +1,77 @@
+{
+  "no": 7,
+  "slug": "007-pulau-run-manhattan",
+  "title": "Pulau Run: Ditukar dengan Manhattan",
+  "status": "ready",
+  "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
+  "duration": null,
+  "sources": [
+    "https://en.wikipedia.org/wiki/Run_(island)",
+    "https://upfront.scholastic.com/issues/2024-25/120924/a-tale-of-two-islands.html",
+    "https://www.historic-uk.com/HistoryUK/HistoryofEngland/Founding-New-York/"
+  ],
+  "caption": "Pala pernah lebih mahal dari emas. Sampai New York ditukar. #OpaJenderal",
+  "hashtags": [
+    "#sejarahindonesia",
+    "#banda",
+    "#pala",
+    "#perangdagang",
+    "#shorts"
+  ],
+  "note": "VO belum ada (kredit ElevenLabs habis). voice.mp3 = placeholder hening, words.json = timing ESTIMASI dari narasi.txt. Saat VO siap: generate tts.txt dengan Tigor, 1 take -> ganti voice.mp3 + words.json (Scribe) -> npm run qa:shots NNN -> status ready.",
+  "fix": {
+    "nyu": "New",
+    "niu": "Nieuw",
+    "menhetten": "Manhattan",
+    "menhetten.": "Manhattan.",
+    "menhetten,": "Manhattan,"
+  },
+  "proper": [
+    "belanda",
+    "new",
+    "york",
+    "maluku",
+    "banda",
+    "voc",
+    "inggris",
+    "pulau",
+    "run",
+    "nieuw",
+    "amsterdam",
+    "breda",
+    "manhattan",
+    "perjanjian",
+    "kepulauan"
+  ],
+  "engage": {
+    "badge": "OPA JENDERAL · #007",
+    "question": "Kalau kamu VOC, pilih Pulau Run atau Manhattan?",
+    "cta": "💬 tulis RUN / MANHATTAN",
+    "dur": 3.8,
+    "pin_comment": "Tukar pulau pala dengan Manhattan: untung atau rugi?",
+    "title": "Belanda Tukar Manhattan dengan Pulau Pala"
+  },
+  "vo": {
+    "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
+    "model": "eleven_v4",
+    "take": "take2.mp3",
+    "cut": [
+      0,
+      67.55
+    ]
+  },
+  "glb": {
+    "fasad-belanda-kecil": "assets/forma/fasad-belanda-kecil.glb",
+    "barang-peti": "assets/forma/barang-peti.glb",
+    "barang-peti-kecil": "assets/forma/barang-peti-kecil.glb",
+    "barang-peti-tumpuk": "assets/forma/barang-peti-tumpuk.glb",
+    "barang-tong": "assets/forma/barang-tong.glb",
+    "barang-karung": "assets/forma/barang-karung.glb",
+    "barang-peti-rempah": "assets/forma/barang-peti-rempah.glb",
+    "barang-tali": "assets/forma/barang-tali.glb"
+  },
+  "style": {
+    "lens": true,
+    "fstop": 2.4
+  }
+}

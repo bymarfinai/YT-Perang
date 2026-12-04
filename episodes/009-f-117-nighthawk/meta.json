@@ -1,0 +1,55 @@
+{
+  "no": 9,
+  "slug": "009-f-117-nighthawk",
+  "title": "F-117: Pesawat Siluman Kotak-Kotak",
+  "status": "ready",
+  "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
+  "duration": null,
+  "sources": [
+    "https://en.wikipedia.org/wiki/Lockheed_F-117_Nighthawk",
+    "https://www.airspacemag.com/military-aviation/unconventional-weapon-23371597/",
+    "https://www.aljazeera.com/news/2005/10/26/when-low-tech-beat-stealth"
+  ],
+  "caption": "Siluman, tapi kotak-kotak. Alasannya: komputer kentang. #OpaJenderal",
+  "hashtags": [
+    "#alutsista",
+    "#f117",
+    "#stealth",
+    "#pesawattempur",
+    "#shorts"
+  ],
+  "note": "VO belum ada (kredit ElevenLabs habis). voice.mp3 = placeholder hening, words.json = timing ESTIMASI dari narasi.txt. Saat VO siap: generate tts.txt dengan Tigor, 1 take -> ganti voice.mp3 + words.json (Scribe) -> npm run qa:shots NNN -> status ready.",
+  "fix": {
+    "lokhid": "Lockheed",
+    "lokhid,": "Lockheed,",
+    "naithok.": "Nighthawk.",
+    "naithok": "Nighthawk"
+  },
+  "proper": [
+    "lockheed",
+    "f-117",
+    "nighthawk",
+    "serbia"
+  ],
+  "engage": {
+    "badge": "OPA JENDERAL · #009",
+    "question": "Lebih keren mana: F-117 kotak-kotak atau siluman modern?",
+    "cta": "💬 pilih F-117 / MODERN",
+    "dur": 3.8,
+    "pin_comment": "Bentuk kotak karena komputernya lemah. Setuju ini justru jenius?",
+    "title": "Pesawat Siluman Kotak-Kotak Karena Komputer Lemah"
+  },
+  "vo": {
+    "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
+    "model": "eleven_v4",
+    "take": "take2.mp3",
+    "cut": [
+      140.44,
+      206.51
+    ]
+  },
+  "style": {
+    "lens": true,
+    "fstop": 2.4
+  }
+}

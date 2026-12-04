@@ -1,0 +1,46 @@
+{
+  "no": 3,
+  "slug": "003-great-panjandrum",
+  "title": "Great Panjandrum: roda roket yang lepas kendali",
+  "status": "ready",
+  "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
+  "duration": 70.4,
+  "sources": [
+    "https://en.wikipedia.org/wiki/Panjandrum",
+    "https://the-past.com/shorts/ideas/back-to-the-drawing-board-the-great-panjandrum/",
+    "https://www.amusingplanet.com/2024/07/panjandrum-wacky-ww2-era-failed-weapon.html"
+  ],
+  "caption": "Senjata rahasia Inggris ini dibuat untuk menembus Tembok Atlantik… tapi malah mengejar penontonnya sendiri 🎡🚀",
+  "hashtags": [
+    "#sejarah",
+    "#perangduniakedua",
+    "#ww2",
+    "#panjandrum",
+    "#senjatagagal",
+    "#3danimation"
+  ],
+  "vo": {
+    "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
+    "model": "eleven_v4",
+    "take": "take1.mp3",
+    "cut": [
+      0,
+      68.43
+    ]
+  },
+  "credits": [],
+  "style": {
+    "lens": true,
+    "fstop": 2.4
+  },
+  "glb": {
+    "fasad-ceko": "assets/forma/fasad-ceko.glb",
+    "fasad-ceko2": "assets/forma/fasad-ceko2.glb",
+    "barang-karung-pasir": "assets/forma/barang-karung-pasir.glb",
+    "barang-peti-tumpuk": "assets/forma/barang-peti-tumpuk.glb",
+    "barang-drum": "assets/forma/barang-drum.glb",
+    "barang-drum-merah": "assets/forma/barang-drum-merah.glb",
+    "barang-tali": "assets/forma/barang-tali.glb",
+    "barang-peti-besar": "assets/forma/barang-peti-besar.glb"
+  }
+}

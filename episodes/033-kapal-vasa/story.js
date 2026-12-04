@@ -1,0 +1,174 @@
+// 033 — Vasa (Stockholm, 1628): the mightiest warship of its day sank before leaving the harbour. Tone: light, victims mentioned calmly (no drowning shown).
+// palet: biru-abu laut Baltik · kayu gelap + merah + emas ukiran · langit pucat · navy-merah Opa
+//@@SET
+CINE={light:{sun:1.5,hemi:.55,fill:.9,el:[10,26],exp:1.1},bloom:{amt:.45,th:1},grade:{split:.5,warm:.5,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.4,cool:.35},flash:'#ffe2b0',noHookFlash:true};
+DIRECT={antic:true,eye:1};
+ENVOPT={particles:'leaves',birds:6,wind:1.2,clouds:false};
+TOWN.forEach(o=>o.visible=false);
+makeGround({kind:'grass',amp:1,hill:12,pads:[[0,-100,60]],tufts:0,rocks:0,seed:33});
+const canvasTex=(w,h,draw)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');draw(g);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t};
+// ================= HARBOUR world below the land (SY): sea, quay, Stockholm 1628 =================
+const SY=-200,SE=V(0,SY,0);const sea=makeSea({pos:SE,color:'#3a6070'});
+const QY=SY+1.6,conc=new THREE.MeshStandardMaterial({map:rep(TX.plaster,20,3),color:'#8a8478',roughness:.95});
+{const q=mesh(new THREE.BoxGeometry(120,3.6,30).translate(0,-.2,0),conc);q.position.set(0,SY,23);scene.add(q)}
+[[-30,32,'#c8a070'],[-18,33,'#b88060'],[-6,34,'#d0b890'],[8,33,'#a87050'],[22,32,'#c0a080'],[36,33,'#b89070']].forEach(([x,z,c],i)=>{const b=formaActor(i%2?'fasad-belanda':'fasad-belanda-kecil',{seed:330+i,lit:.2,tint:c});b.position.set(x,QY,z);b.rotation.y=Math.PI;b.scale.setScalar(.9);scene.add(b)});
+for(let i=0;i<8;i++){const p=mesh(new THREE.CylinderGeometry(.18,.22,1.4,8).translate(0,.7,0),new THREE.MeshStandardMaterial({color:'#3a2a1e'}));p.position.set(-35+i*10,QY,8.6);scene.add(p)}
+// Vasa: Batavia-type hull at 1:1 (≈47 m hull), red + gold, two rows of gun ports with barrels
+function makeVasa(){const v=PK.galleon({scale:1.04,panel:'#8a2a22',trim:'#d8b04a'});const dk=new THREE.MeshStandardMaterial({color:'#15110d',roughness:.85}),br=new THREE.MeshStandardMaterial({color:'#2a2622',metalness:.5,roughness:.5}),gold=new THREE.MeshStandardMaterial({color:'#d8b04a',metalness:.5,roughness:.35});
+  const ports=[],guns=[],orn=[];[2.1,4.3].forEach((y,row)=>{for(let i=0;i<12;i++){const x=-13+i*2.3+row*.6;[-1,1].forEach(s=>{ports.push(new THREE.BoxGeometry(.75,.75,.25).translate(x,y,s*5.25));guns.push(new THREE.CylinderGeometry(.13,.16,1.3,8).rotateX(Math.PI/2).translate(x,y,s*5.75))})}});
+  for(let i=0;i<18;i++){[-1,1].forEach(s=>orn.push(new THREE.SphereGeometry(.22,6,5).scale(1,1.6,.5).translate(-20+i*.5,9+Math.sin(i)*1.2,s*4.2)))}
+  v.add(mesh(mergeGeos(ports),dk,false,false));v.add(mesh(mergeGeos(guns),br));v.add(mesh(mergeGeos(orn),gold));v.userData.ports=[2.1,4.3];return v}
+const VASA=makeVasa();scene.add(VASA);
+const crowd=[...Array(10)].map((_,i)=>{const c=charCard(['dutch17','tourist','lady','farmer','dutch17','lady','scholar','farmer','tourist','lady'][i],1.75);scene.add(c);return c});
+const sailors=[...Array(10)].map(()=>{const c=charCard('fisher',1.74);scene.add(c);return c});
+const king=charCard('dutch17',1.86),adm=charCard('english17',1.84),offs=[charCard('admiral',1.82),charCard('english17',1.8)];[king,adm,...offs].forEach(c=>scene.add(c));
+const kdoor=new THREE.Group();{kdoor.add(mesh(new THREE.BoxGeometry(2.4,3.6,.3).translate(0,1.8,0),new THREE.MeshStandardMaterial({color:'#4a2a1a',roughness:.7})));kdoor.add(mesh(new THREE.BoxGeometry(2.8,.4,.4).translate(0,3.8,0),new THREE.MeshStandardMaterial({color:'#d8b04a',metalness:.5,roughness:.35})))}kdoor.position.set(-24,QY,30.5);scene.add(kdoor);
+const buoy=new THREE.Group();{buoy.add(mesh(new THREE.CylinderGeometry(.5,.7,1.2,12).translate(0,.4,0),new THREE.MeshStandardMaterial({color:'#c0302f'})));buoy.add(mesh(new THREE.CylinderGeometry(.06,.06,2,6).translate(0,1.8,0),new THREE.MeshStandardMaterial({color:'#2a2a2a'})))}buoy.position.set(0,SY,-160);scene.add(buoy);
+const DEB=[...Array(8)].map((_,i)=>{const d=i%3?mesh(new THREE.BoxGeometry(2.4,.18,.35),new THREE.MeshStandardMaterial({color:'#5a4030'})):barang('tong',{seed:331+i});d.visible=false;if(!d.parent)scene.add(d);return d});
+// seabed (underwater) + wreck + lifting pontoons
+const bed=mesh(new THREE.PlaneGeometry(200,200).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({color:'#4a4a3e',roughness:1}),false,true);bed.position.set(0,SY-32,-120);scene.add(bed);
+const WRECK=makeVasa();WRECK.traverse(o=>{if(o.isMesh&&o.material&&o.material.color){o.material=o.material.clone();o.material.color.multiplyScalar(.55)}});scene.add(WRECK);
+const PON=[-1,1].map(s=>{const p=mesh(new THREE.BoxGeometry(18,3,5).translate(0,0,0),new THREE.MeshStandardMaterial({color:'#5a5a52',roughness:.8}));p.position.set(0,SY+.6,-120+s*9);scene.add(p);return p});
+const CAB=[...Array(6)].map(()=>{const c=mesh(new THREE.CylinderGeometry(.06,.06,1,5).translate(0,.5,0),new THREE.MeshStandardMaterial({color:'#2a2622'}),false,false);scene.add(c);return c});
+// Opa on the quay + display desk (toy motorbike with bicycle wheels)
+const OP=V(2.7,QY,18),DT=V(3.65,QY,16.9),HTOP=QY+.795;const dsk=PK.desk();dsk.position.copy(DT);scene.add(dsk);
+const moto=new THREE.Group();{const red=new THREE.MeshStandardMaterial({color:'#c0302f',roughness:.35,metalness:.3}),ch=new THREE.MeshStandardMaterial({color:'#c8ccd0',metalness:.8,roughness:.25}),blk=new THREE.MeshStandardMaterial({color:'#1b1b1b',roughness:.6});
+  moto.add(mesh(new THREE.BoxGeometry(.26,.07,.07).translate(0,.12,0),red));moto.add(mesh(new THREE.SphereGeometry(.06,14,10).scale(1.4,.8,.9).translate(.02,.17,0),red));moto.add(mesh(new THREE.BoxGeometry(.12,.03,.06).translate(-.08,.18,0),blk));
+  moto.add(mesh(new THREE.CylinderGeometry(.006,.006,.12,6).rotateX(Math.PI/2).translate(.12,.22,0),ch));moto.add(mesh(new THREE.CylinderGeometry(.006,.006,.12,6).rotateZ(.5).translate(.1,.17,0),ch));
+  moto.add(mesh(new THREE.CylinderGeometry(.015,.02,.1,8).rotateZ(Math.PI/2).translate(-.14,.09,.04),ch));[[.13,.035],[-.12,.035]].forEach(([x,y])=>moto.add(mesh(new THREE.TorusGeometry(.03,.004,6,20).translate(x,y,0),blk)))}
+scene.add(moto);
+// ================= MUSEUM (ground world, MU): dark hall, the raised Vasa, visitors =================
+const MU=V(0,0,-100);
+{const hall=mesh(new THREE.BoxGeometry(90,50,50).translate(0,25,0),new THREE.MeshStandardMaterial({color:'#2a2622',roughness:.95,side:THREE.BackSide}));hall.position.copy(MU);scene.add(hall);
+ const fl=mesh(new THREE.PlaneGeometry(90,50).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({color:'#3a332c',roughness:.9}),false,true);fl.position.set(MU.x,.06,MU.z);scene.add(fl);
+ [[-20,30,10],[20,30,10],[0,34,-10]].forEach(([x,y,z])=>{const s=new THREE.SpotLight('#ffe6c0',900,90,.6,.5,1.4);s.position.set(MU.x+x,y,MU.z+z);s.target.position.set(MU.x,8,MU.z);scene.add(s,s.target)})}
+const MVASA=makeVasa();MVASA.position.set(MU.x,1.5,MU.z-4);scene.add(MVASA);{[-12,0,12].forEach(x=>{const c=mesh(new THREE.BoxGeometry(1.2,1.6,8).translate(0,.8,0),new THREE.MeshStandardMaterial({color:'#4a4038'}));c.position.set(MU.x+x,0,MU.z-4);scene.add(c)})}
+const visitors=[...Array(8)].map((_,i)=>{const c=charCard(['tourist','lady','tourist','scholar','lady','tourist','farmer','lady'][i],1.74);scene.add(c);return c});
+const FX=fxPool(60);
+Object.assign(Y,{y28:makeYear('1628'),ag10:makeYear('10 AGUSTUS'),km:makeYear('1,3 KM'),payau:makeYear('DINGIN + PAYAU'),y333:makeYear('333 TAHUN'),p98:makeYear('98% ASLI'),jt:makeYear('JUTAAN ORANG')});
+//@@STORY
+MUSIC_MODE='march';PRESET_B='golden';
+const PROPER=new Set(['stockholm','swedia','agustus','vasa']);
+const FIX={};
+const t_hookEnd=A('pernah');
+/* EXPOSURE SHEET (DIRECT) — id | Aksi | Suara | Kamera | Subjek (titik terang) | Momen puncak
+   h1     | Vasa megah berlayar ke kamera lalu oleng besar | ombak + derit kayu + angin | rendah di permukaan air | haluan | oleng (1,6 s)
+   h2     | tiang-tiang tenggelam, gelembung | gelembung + splash | dekat air | tiang | "tenggelam"
+   h3     | Opa pop-in | pop | Opa di dermaga | Opa | "pelabuhan"
+   y28    | galangan Stockholm 1628, kapal di dermaga | palu + camar + timpani | crane | angka | "1628"
+   king   | raja menunjuk kapal dengan bangga | pop | medium | raja | "sangar"
+   decks  | dua deret lubang meriam + ukiran emas | dentang logam | close-up lambung | meriam | "ukiran"
+   heavy  | Opa: kebayang beratnya? | pop | Opa | Opa | "beratnya"
+   test1  | laksamana memberi aba-aba, 30 pelaut lari kiri-kanan di dek | langkah banyak + derit | di dek | pelaut | "bolak-balik"
+   test2  | wide: kapal goyang makin parah, laksamana menghentikan | derit keras + teriakan | wide samping | kapal miring | "dihentiin"
+   report | perwira di depan pintu raja, saling geleng | langkah + diam | medium | pintu | "enggak"
+   launch | penonton di dermaga, "10 AGUSTUS" | sorak | dari dermaga | penonton | "nonton"
+   depart | kapal berangkat, meriam menembak salam | dentum ×4 + asap | wide | asap | "salam"
+   wind   | pelampung "1,3 KM", angin bertiup, kapal miring | angin kencang + derit | wide samping | kapal | "miring"
+   flood  | air masuk lewat lubang meriam bawah | air menyembur | close-up lambung | lubang | "lubang"
+   sink   | kapal tenggelam, tiang terakhir | gelembung + gemuruh air | wide | tiang | "tenggelam"
+   quiet  | laut tenang, puing mengapung (hormat) | angin pelan + camar | statis | puing | "korban" (tenang)
+   game1  | Opa + motor mainan keren di meja | pop | XCAM | motor | "keren"
+   game2  | close-up ban sepeda kecil, motor belok → jatuh | derit + jatuh | close-up | motor | "jatuh"
+   lucky  | bangkai Vasa di dasar laut dingin | gelembung pelan | bawah air | bangkai | "dingin"
+   raise  | bangkai diangkat kabel ponton, "333 TAHUN" | derek + air | bawah→permukaan | kapal naik | "diangkat"
+   pct    | Vasa di museum gelap, "98% ASLI" | gema aula | crane | lambung | "asli"
+   final1 | Opa di museum | pop | medium | Opa | "dua kilometer"
+   final2 | LOOP: haluan Vasa dari bawah (= frame pertama hook), "JUTAAN ORANG" | gema + sorak pelan | rendah | haluan | akhir = awal */
+const S=[[0,'h1'],[A('tenggelam',1),'h2'],[A('sebelum',1),'h3'],[A('pernah'),'y28'],[A('rajanya'),'king'],[A('dua',1),'decks'],[A('kebayang'),'heavy'],[A('sebelum',2),'test1'],[A('eh'),'test2'],
+  [A('terus'),'report'],[A('sepuluh'),'launch'],[A('kapal',3),'depart'],[A('baru'),'wind'],[A('air'),'flood'],[A('dan',1),'sink'],[A('sekitar',2),'quiet'],[A('bayangin'),'game1'],[A('tapi'),'game2'],
+  [A('untungnya'),'lucky'],[A('tiga',4),'raise'],[A('sembilan'),'pct'],[A('kapal',4),'final1'],[A('sekarang'),'final2'],[END+5,'end']];
+const HOST_SHOTS=['h3','heavy','game1','final1'];
+const GLIDE={};
+CAP_HIDE.push([A('tahun',1),A('1628',1,true)],[A('sembilan'),A('persen',1,true)]);
+const DIPS=[[A('pernah'),'#0b0d14',.25],[A('untungnya'),'#0b0d14',.25]];
+const IRIS=[[A('bayangin'),.5]];
+const FLASHES=[];
+const T_STOP=A('dihentiin'),T_SAL=A('salam'),T_GUST=A('angin'),T_TILT=A('miring'),T_AIR=A('lubang'),T_SINK=A('tenggelam',2),T_FALL=A('jatuh'),T_UP=A('diangkat');
+const IMPACTS=[[1.6,.05],[A('tenggelam',1),.05],[A('1628'),.04],[A('ukiran'),.04],[A('parah'),.05],[T_STOP,.04],[A('enggak'),.04],[T_SAL,.06],[T_SAL+.35,.05],[T_GUST,.05],[T_AIR,.05],[T_SINK,.06],[T_FALL,.06],[T_UP,.04],[A('asli'),.04]];
+// ship state: position along the sail-out path, roll, sink depth
+function vasa(t,sid){let x=-6,z=1.5,ry=0,roll=0,sink=0,pitch=0;
+  if(['h1','h2'].includes(sid)){const u=t;ry=Math.PI/2;x=-4;z=-60+u*7;roll=u<1?Math.sin(u*2)*.04:-.42*smoother(clamp((u-1)/.8))+Math.sin(u*5)*.03;if(sid==='h2'){sink=Math.pow(Math.max(0,t-A('tenggelam',1)),1.6)*6;roll=-.6}}
+  else if(['test1','test2'].includes(sid)){const k=clamp((t-A('sebelum',2))/(T_STOP-A('sebelum',2)));roll=Math.sin(t*2.3)*(.04+k*.16)*(t>T_STOP?Math.exp(-(t-T_STOP)*1.2):1)}
+  else if(['depart','wind','flood','sink'].includes(sid)){const u=t-A('kapal',3);ry=Math.PI/2;x=-6+Math.min(u,12)*.6;z=1.5-u*6.5;const g=smoother(clamp((t-T_GUST)/1.2));roll=-g*.32-smoother(clamp((t-T_AIR)/2))*.25+Math.sin(t*1.7)*.02;sink=Math.pow(Math.max(0,t-T_SINK+.3),1.5)*5;pitch=sink>0?-.08:0}
+  return {x,z,ry,roll,sink,pitch}}
+function rig(t){
+  const s=shotAt(t),lt=t-s.t0,p=seg(t,s.t0,s.t1),sp=smoother(p);
+  let r={fov:40,roll:0,dof:0,focus:null,preset:1,pb:'golden',creep:.002,pos:V(0,0,0),look:V(0,0,0)};
+  const O=(o,a,b,l)=>{r.pos=P3([o.x+a[0],o.y+a[1],o.z+a[2]],[o.x+b[0],o.y+b[1],o.z+b[2]],sp);r.look=V(o.x+l[0],o.y+l[1],o.z+l[2])};
+  const OPC=(card)=>{O(OP,[card?1.2:.5,1.8,5.4],[card?1.1:.45,1.78,5.0],[card?.8:.15,2.0,-.6]);r.fov=40;r.dof=.35;r.focus=OP.clone().add(V(0,1.6,0))};
+  const XC=()=>{r.pos=P3([3.05,QY+1.8,21.9],[3.05,QY+1.78,21.5],sp);r.look=V(3.05,QY+1.55,17.2);r.fov=40;r.focus=V(DT.x+.3,QY+1,DT.z);r.fstop=2.4;r.eye=V(DT.x+.3,HTOP+.1,DT.z)};
+  const vs=vasa(t,s.id),SHIP=V(vs.x,SY,vs.z);
+  switch(s.id){
+    case 'h1': r.pos=P3([10,SY+1.6,-14],[9,SY+1.8,-16],sp);r.look=V(-4,SY+8,-52+t*7);r.fov=46;r.creep=0;r.roll=t>1?-4:0;r.eye=V(-4,SY+6,-52+t*7);break;
+    case 'h2': r.pos=V(6,SY+1.4,-22);r.look=V(-4,SY+9-vs.sink*.5,-44);r.fov=44;r.creep=0;r.roll=-5;break;
+    case 'y28': r.pos=P3([26,SY+12,-30],[22,SY+10,-26],sp);r.look=V(-6,SY+7,6);r.fov=46;r.creep=0;break;
+    case 'king': O(V(-8,QY,9.8),[2.4,1.4,4.6],[2.1,1.45,4],[-.4,2.4,-4]);r.fov=42;r.focus=V(-8,QY+1.6,9.8);break;
+    case 'decks': O(SHIP,[6,1.2,13],[3,1.6,12],[0,3.4,4]);r.fov=40;r.creep=0;r.eye=V(SHIP.x,SY+3.3,5.3);break;
+    case 'test1': O(SHIP,[-9,12.5,16],[-8,12.2,14.8],[1,7.4,0]);r.fov=48;r.roll=vs.roll*30;r.creep=0;break;
+    case 'test2': r.pos=P3([-6,SY+3,-30],[-6,SY+3.4,-28],sp);r.look=V(-6,SY+6,1);r.fov=40;r.creep=0;r.eye=V(-6,SY+8,1);break;
+    case 'report': O(V(-24,QY,30.5),[1.2,1.6,-6],[1,1.6,-5.2],[0,1.8,0]);r.fov=40;r.focus=V(-24,QY+1.8,30);break;
+    case 'launch': O(V(0,QY,14),[-10,1.7,4],[-9,1.8,3.4],[2,1.6,-1]);r.fov=44;break;
+    case 'depart': r.pos=P3([24,SY+4,8],[22,SY+5,6],sp);r.look=V(SHIP.x,SY+8,SHIP.z);r.fov=48;r.creep=0;r.eye=V(SHIP.x,SY+4,SHIP.z+3);break;
+    case 'wind': r.pos=P3([SHIP.x+34,SY+5,SHIP.z+18],[SHIP.x+32,SY+5,SHIP.z+16],sp);r.look=V(SHIP.x,SY+9,SHIP.z);r.fov=46;r.creep=0;if(t>T_GUST)r.pos.add(CAM.shake(t,.03,1,4));break;
+    case 'flood': r.pos=V(SHIP.x+14,SY+2.4,SHIP.z+10);r.look=V(SHIP.x+5.2,SY+2.4,SHIP.z);r.fov=40;r.creep=0;r.roll=-6;r.eye=r.look;break;
+    case 'sink': r.pos=P3([SHIP.x+40,SY+4,SHIP.z+30],[SHIP.x+38,SY+4.5,SHIP.z+28],sp);r.look=V(SHIP.x,SY+6,SHIP.z);r.fov=44;r.creep=0;break;
+    case 'quiet': r.pos=V(30,SY+3,-150);r.look=V(-2,SY+.8,-196);r.fov=44;r.creep=.001;r.pb='dusk';r.fill=1.3;break;
+    case 'game1': XC();break;
+    case 'game2': {const L=moto.position.clone().add(V(0,.08,0));r.pos=P3([L.x+.1,L.y+.22,L.z+.95],[L.x+.08,L.y+.2,L.z+.8],sp);r.look=L;r.fov=36;r.focus=L;r.fstop=2.2;r.eye=L}break;
+    case 'lucky': r.pos=P3([24,SY-24,-100],[20,SY-25,-104],sp);r.look=V(0,SY-28,-120);r.pb='deep';r.fill=1.3;r.fov=48;r.creep=0;break;
+    case 'raise': r.pos=P3([30,SY-6,-96],[28,SY-2,-98],sp);r.look=V(0,WRECK.position.y+6,-120);r.pb=WRECK.position.y>SY-6?'golden':'deep';r.fov=50;r.creep=0;break;
+    case 'pct': O(MU,[26,6,30],[20,9,26],[0,10,-4]);r.preset=.4;r.pb='night';r.fill=1.6;r.fov=48;r.creep=0;r.eye=V(MU.x,10,MU.z-4);break;
+    case 'final1': O(MU,[6.8,1.8,14.4],[6.5,1.8,13.8],[6.2,2,8.5]);r.preset=.4;r.pb='night';r.fill=1.6;r.fov=40;r.focus=V(MU.x+6.2,1.6,MU.z+9);break;
+    case 'final2': O(MU,[26,1.2,4],[25.5,1.3,3.5],[0,9,-4]);r.preset=.4;r.pb='night';r.fill=1.6;r.fov=46;r.creep=0;r.eye=V(MU.x+22,9,MU.z-4);break;
+    default: OPC(['h3'].includes(s.id));
+  }
+  r.pos.add(CAM.hand(t,r.pos,r.look,.003,s.i));
+  r.fov*=Math.max(.72,1-r.creep*lt*FPS);
+  return {...r,shot:s};
+}
+//@@SFX
+const SFX_EVENTS=[
+  [0,(S,w)=>{S.waves(w,3,.8);S.wind(w,2.6,.6);S.creak(w+.4,1)}],[1.6,(S,w)=>{S.creak(w,1.2);S.splash(w+.3,.6)}],[A('tenggelam',1),(S,w)=>{S.bubbles(w,1.4,.8);S.splashBig(w+.1)}],[A('sebelum',1),(S,w)=>S.pop(w)],
+  [A('1628'),(S,w)=>{S.timpani(w);S.gull(w+.5)}],[A('pernah'),(S,w)=>S.dig(w+.6,3,.4)],[A('rajanya'),(S,w)=>S.pop(w+.3)],[A('meriam',1),(S,w)=>S.clang(w,300,.4)],[A('ukiran'),(S,w)=>S.clang(w,1800,.25)],
+  [A('kebayang'),(S,w)=>S.pop(w)],[A('laksamananya'),(S,w)=>S.pop(w)],[A('lari'),(S,w)=>{S.steps(w,16,.13,.8,1);S.creak(w+.6,1.6)}],[A('parah'),(S,w)=>{S.creak(w,1.4);S.crowd(w+.2,1,.4)}],[T_STOP,(S,w)=>S.thud(w,.4)],
+  [A('terus'),(S,w)=>S.steps(w,4,.4,.5,1)],[A('enggak'),(S,w)=>S.pop(w)],[A('sepuluh'),(S,w)=>{S.cheer(w,3,.8);S.crowd(w+.5,3,.5)}],
+  [A('kapal',3),(S,w)=>S.creak(w,1.2)],[T_SAL,(S,w)=>{S.boom(w,.8,.5);S.boom(w+.35,.8,.5)}],[T_SAL+.7,(S,w)=>{S.boom(w,.7,.6);S.boom(w+.3,.7,.6)}],
+  [A('baru'),(S,w)=>S.waves(w,4,.6)],[T_GUST,(S,w)=>{S.wind(w,3.2,1.2);S.creak(w+.4,1.4)}],[T_TILT,(S,w)=>S.creak(w,1.2)],[T_AIR,(S,w)=>{S.splashBig(w);S.splash(w+.4,.8)}],
+  [T_SINK,(S,w)=>{S.bubbles(w,2.6,1);S.rumble(w,2,.4)}],[A('sekitar',2),(S,w)=>{S.wind(w,3,.4);S.gull(w+1.2)}],
+  [A('bayangin'),(S,w)=>S.pop(w)],[A('keren'),(S,w)=>S.engineProp(w,1.2,.4)],[A('belok')-.1,(S,w)=>S.scrape(w,.4)],[T_FALL,(S,w)=>{S.crash(w,.4);S.thud(w,.4)}],
+  [A('untungnya'),(S,w)=>S.bubbles(w,2,.5)],[T_UP,(S,w)=>{S.crank(w,6,.8);S.splashBig(w+1.4)}],[A('tiga',4),(S,w)=>S.timpani(w)],[A('asli'),(S,w)=>S.timpani(w)],[A('kapal',4),(S,w)=>S.pop(w)],[A('jutaan'),(S,w)=>S.crowd(w,2,.5)],
+];
+function ambience(t){const s=shotAt(t).id;const har=['h1','h2','h3','y28','king','decks','heavy','test1','test2','report','launch','depart','wind','flood','sink','quiet','game1','game2'].includes(s);
+  return{engine:0,strain:0,beds:{sea:har?.5:0,harbor:har?.35:0,gulls:har?.3:0,wind:['wind','flood','sink','quiet'].includes(s)?.6:.15,underwater:['lucky','raise'].includes(s)?.6:0,room:['pct','final1','final2'].includes(s)?.4:0,crowd:['launch','final2'].includes(s)?.35:0}}}
+//@@UPDATE
+  const shS=shotAt(t),ltS=t-shS.t0;FX.reset();
+  [...crowd,...sailors,king,adm,...offs,...visitors].forEach(c=>c.visible=false);
+  sea.userData.waves(t,.6);
+  // Vasa
+  {const vs=vasa(t,sid);VASA.position.set(vs.x,SY-vs.sink,vs.z);VASA.rotation.set(vs.roll,vs.ry,vs.pitch,'YXZ');VASA.visible=!['lucky','raise','pct','final1','final2','quiet'].includes(sid);
+   if(sid==='depart'&&t>T_SAL-.1)for(let i=0;i<8;i++){const ph=((t-T_SAL)*.6+i*.12)%1,k=i%4;FX.puff(VASA.localToWorld(V(-10+k*6,4.3,5.6+ph*3)),1+ph*3,.6*(1-ph),'#efe8dc')}
+   if(sid==='flood'||(sid==='wind'&&t>T_AIR-.2))for(let i=0;i<10;i++){const ph=(t*1.4+i*.1)%1;FX.puff(VASA.localToWorld(V(-12+(i%6)*2.3,2.1-ph*1.4,5.6+ph*.6)),.5+ph*.6,.75*(1-ph),'#d8eef4')}
+   if(['h2','sink'].includes(sid))for(let i=0;i<12;i++){const ph=(t*.9+i*.083)%1;FX.puff(V(VASA.position.x+(i%4-1.5)*5,SY+ph*.8,VASA.position.z+(Math.floor(i/4)-1)*6),.8+ph*1.6,.6*(1-ph),'#eef6f8')}}
+  // people
+  if(sid==='king'){putC(king,-8,9.8,{expr:'proud',armR:[2.2,1.2],handR:'point',look:-1},t,QY);putC(adm,-6.4,10.6,{expr:'worried',look:-1},t,QY)}
+  if(['test1','test2'].includes(sid)){const k=Math.sin(t*2.3);sailors.forEach((c,i)=>{const lx=-6+i*1.3,lz=k*3*(i%2?1:-1)*.9;putC(c,0,0,{expr:t>T_STOP?'shock':'grin',step:Math.sin(t*9+i)*.8,armL:[1.4,.8],armR:[1.4,.8],look:k>0?1:-1},t);c.position.copy(VASA.localToWorld(V(lx,7.0,lz)));billboardY(c)});
+    putC(adm,0,0,{expr:t>T_STOP-.2?'shock':'stern',armR:t>T_STOP-.2?[2.8,.3]:[1.6,.4],armL:t>T_STOP-.2?[2.8,.3]:[.3,.2],handR:'open',handL:'open',look:1},t);adm.position.copy(VASA.localToWorld(V(-13.5,8.6,0)));billboardY(adm)}
+  if(sid==='report'){offs.forEach((c,i)=>putC(c,-24.8+i*1.6,26.8,{expr:'worried',look:Math.sin(t*4+i)>0?1:-1},t,QY))}
+  if(sid==='launch'||sid==='depart')crowd.forEach((c,i)=>putC(c,-12+i*2.4,12.5+(i%2)*1.4,{expr:i%3?'grin':'proud',armR:[2.4+Math.sin(t*6+i)*.3,1.4],handR:'open',look:-1},t,QY));
+  pop3D(Y.y28,t,A('1628'),[-6,SY+16,-2],6,0,sid==='y28');pop3D(Y.ag10,t,A('sepuluh'),[-2,QY+4.6,6],2.4,0,sid==='launch');
+  // the 1.3 km buoy rides near the ship's path
+  buoy.visible=sid==='wind';if(buoy.visible){buoy.position.set(VASA.position.x-8,SY,VASA.position.z-6)}pop3D(Y.km,t,A('koma'),[VASA.position.x-8,SY+5,VASA.position.z-6],2.2,0,sid==='wind');
+  DEB.forEach((d,i)=>{d.visible=sid==='quiet';if(d.visible){d.position.set(-8+i*2.6,SY+.1+Math.sin(t*1.3+i)*.08,-196+(i%3)*2.4);d.rotation.y=i+t*.05}});
+  // toy motorbike with bicycle wheels: corners and falls
+  {const on=['game1','game2'].includes(sid);moto.visible=on;const k=sid==='game2'?smoother(clamp((t-A('belok')+.1)/.6)):0,f=sid==='game2'?smoother(clamp((t-T_FALL+.25)/.3)):0;moto.position.set(DT.x+.3,HTOP,DT.z+.05);moto.rotation.set(-f*1.35,k*.6,0,'YXZ')}
+  // seabed wreck, raised
+  {const on=['lucky','raise'].includes(sid);WRECK.visible=on;const up=sid==='raise'?smoother(clamp((t-T_UP+.4)/2.6)):0;WRECK.position.set(0,lerp(SY-30,SY-2.5,up),-120);WRECK.rotation.set(.12*(1-up),Math.PI/2,0,'YXZ');
+   PON.forEach(p=>p.visible=sid==='raise');CAB.forEach((c,i)=>{c.visible=sid==='raise';if(c.visible){const x=-12+(i%3)*12,s=i<3?-1:1,y0=WRECK.position.y+5,y1=SY+.6;c.position.set(x,y0,-120+s*5);c.scale.set(1,Math.max(.1,y1-y0),1)}})}
+  pop3D(Y.payau,t,A('dingin'),[0,SY-18,-112],4,0,sid==='lucky');pop3D(Y.y333,t,A('tiga',4),[0,SY+8,-118],5,0,sid==='raise');
+  // museum
+  if(['pct','final1','final2'].includes(sid))visitors.forEach((c,i)=>putC(c,MU.x-10+i*3+(i%2),MU.z+9+(i%3)*1.4,{expr:i%2?'shock':'grin',armR:i%3?[2.2,1.2]:[.3,.2],handR:'point',look:i%2?-1:1},t));
+  pop3D(Y.p98,t,A('sembilan'),[MU.x,22,MU.z-4],6,0,sid==='pct');pop3D(Y.jt,t,A('jutaan'),[MU.x+18,14,MU.z-4],5,0,sid==='final2');
+  // Opa: quay in the harbour, then the museum
+  const ST={h3:'hook',heavy:'worried',game1:'open',final1:'wink'};
+  hostDo(t,shS,HOST_SHOTS.includes(sid),ST[sid]||'point',false,sid==='final1'?[MU.x+6.2,MU.z+9,0]:[OP.x,OP.z,QY]);

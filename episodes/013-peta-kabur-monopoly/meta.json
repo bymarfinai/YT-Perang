@@ -1,0 +1,67 @@
+{
+  "no": 13,
+  "slug": "013-peta-kabur-monopoly",
+  "title": "Monopoly: Peta Kabur untuk Tawanan Perang",
+  "status": "ready",
+  "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
+  "duration": null,
+  "sources": [
+    "https://www.mylearning.org/stories/how-leeds-made-monopoly-helped-pows-escape-in-ww2",
+    "https://www.mentalfloss.com/fun/board-games/how-historys-most-popular-board-game-helped-defend-free-world",
+    "https://legacy.geog.ucsb.edu/monopoly-maps-and-the-great-escape/"
+  ],
+  "caption": "Kartu \"bebas dari penjara\" yang ternyata sungguhan. #OpaJenderal",
+  "hashtags": [
+    "#sejarah",
+    "#perangduniakedua",
+    "#mi9",
+    "#monopoly",
+    "#shorts"
+  ],
+  "note": "VO belum ada (kredit ElevenLabs habis). voice.mp3 = placeholder hening, words.json = timing ESTIMASI dari narasi.txt. Saat VO siap: generate tts.txt dengan Tigor, 1 take -> ganti voice.mp3 + words.json (Scribe) -> npm run qa:shots NNN -> status ready.",
+  "fix": {
+    "monopoli.": "Monopoly.",
+    "monopoli": "Monopoly",
+    "monopoli,": "Monopoly,",
+    "em": "MI9",
+    "wodingtons,": "Waddingtons,",
+    "wodingtons": "Waddingtons"
+  },
+  "proper": [
+    "inggris",
+    "monopoly",
+    "perang",
+    "dunia",
+    "kedua",
+    "sekutu",
+    "jerman",
+    "mi9",
+    "waddingtons",
+    "palang",
+    "merah"
+  ],
+  "engage": {
+    "badge": "OPA JENDERAL · #013",
+    "question": "Barang apa lagi yang cocok buat selundupkan peta kabur?",
+    "cta": "💬 tulis idemu",
+    "dur": 3.8,
+    "pin_comment": "Ide penyelundupan paling kreatif dapat pin 📌",
+    "title": "Peta Kabur Disembunyikan di Papan Permainan"
+  },
+  "vo": {
+    "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
+    "model": "eleven_v4",
+    "take": "take3.mp3",
+    "cut": [
+      139.56,
+      199.71
+    ]
+  },
+  "style": {
+    "lens": true,
+    "fstop": 2.4
+  },
+  "glb": {
+    "fasad-barak-kayu": "assets/forma/fasad-barak-kayu.glb"
+  }
+}

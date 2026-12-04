@@ -1,0 +1,5 @@
+# Barang YT-Perang — "drum" (dibuat oleh tools/forma/kit-barang.mjs)
+shell = cyl(0.2925,0.86,segs=24) | move(0,0,0.44) | mat("paint", color=(0.239,0.353,0.478), roughness=0.6, metallic=0.05)
+hoops = torus(0.2925,0.012,segs=24) | add(torus(0.2925,0.012,segs=24), at=[(0,0,0.299)]) | move(0,0,0.29) | mat("paint", color=(0.239,0.353,0.478), roughness=0.6, metallic=0.05)
+chime = torus(0.286,0.012,segs=24) | add(torus(0.286,0.012,segs=24), at=[(0,0,0.86)]) | move(0,0,0.01) | mat("iron", color=(0.22,0.22,0.23), roughness=0.55, metallic=0.12)
+bung = cyl(0.03,0.016) | move(0.161,0,0.88) | add(cyl(0.018,0.014) | move(-0.161,0,0.88)) | mat("iron", color=(0.22,0.22,0.23), roughness=0.55, metallic=0.12)

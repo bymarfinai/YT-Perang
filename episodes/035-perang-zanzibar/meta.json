@@ -1,0 +1,35 @@
+{
+  "no": 35,
+  "slug": "035-perang-zanzibar",
+  "title": "Perang Zanzibar: 38 Menit, Tagihannya Datang Belakangan",
+  "status": "built",
+  "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
+  "duration": null,
+  "sources": [
+    "https://www.britannica.com/event/Anglo-Zanzibar-War",
+    "https://en.wikipedia.org/wiki/Anglo-Zanzibar_War",
+    "https://history.howstuffworks.com/historical-events/worlds-shortest-war.htm",
+    "https://www.historic-uk.com/HistoryUK/HistoryofBritain/The-Shortest-War-in-History",
+    "https://www.history.org.uk/student/categories/107/resource/7950",
+    "https://www.worldatlas.com/articles/the-anglo-zanzibar-war.html",
+    "https://britannica.com/video/258533/anglo-zanzibar-war-august-27-1896"
+  ],
+  "caption": "Perang paling singkat dalam sejarah... tagihannya nyusul. #OpaJenderal",
+  "hashtags": [
+    "#sejarah",
+    "#zanzibar",
+    "#perangtersingkat",
+    "#faktaunik",
+    "#shorts"
+  ],
+  "vo_pending": true,
+  "music": "comic",
+  "note": "VO menyusul: voice.mp3 = hening, words.json = timing ESTIMASI dari tts.txt. Saat VO siap: tools/vo-cut.mjs lalu qa:shots, status ready.",
+  "glb": {
+    "fasad-kolonial": "assets/forma/fasad-kolonial.glb",
+    "fasad-eropa": "assets/forma/fasad-eropa.glb"
+  },
+  "style": {
+    "lens": true
+  }
+}

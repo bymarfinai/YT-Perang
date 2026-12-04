@@ -1,0 +1,6 @@
+import { chromium } from 'playwright';
+let b;for(const channel of ['chrome','msedge',undefined]){try{b=await chromium.launch({channel,args:['--ignore-gpu-blocklist','--enable-unsafe-swiftshader']});break}catch{}}const p=await b.newPage({viewport:{width:540,height:960}});p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.goto('file://'+process.argv[2]+'?render=1');try{await p.waitForFunction('window.__ready === true',null,{timeout:120000})}catch(e){console.log('notready',errs);process.exit(1)}
+const r=await p.evaluate(async()=>{const t0=performance.now();const b64=await window.__renderAudio();const bin=atob(b64);const n=(bin.length-44)/2;let pk=0,rms=0;for(let i=44;i<bin.length;i+=2){let v=bin.charCodeAt(i)|(bin.charCodeAt(i+1)<<8);if(v>32767)v-=65536;v/=32768;pk=Math.max(pk,Math.abs(v));rms+=v*v}return {ms:Math.round(performance.now()-t0),pk:+pk.toFixed(3),rms:+Math.sqrt(rms/n).toFixed(4),sec:+(n/2/48000).toFixed(1)}});
+if(process.argv[3]){const b64=await p.evaluate(()=>window.__renderAudio());(await import('fs')).writeFileSync(process.argv[3],Buffer.from(b64,'base64'))}
+console.log(JSON.stringify(r),errs.slice(0,3));await b.close();

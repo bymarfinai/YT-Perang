@@ -1,0 +1,4 @@
+# Perabot YT-Perang — "meja-rapat" (dibuat oleh tools/forma/kit-ruang.mjs)
+top = box(3.2,1.2,0.06) | bevel(sharp,0.02) | move(0,0,0.76) | mat("oak", color=(0.36,0.22,0.12), roughness=0.55, metallic=0)
+legs = box(0.1,0.1,0.73) | add(box(0.1,0.1,0.73), at=[(2.8,0,0),(0,0.9,0),(2.8,0.9,0)]) | move(-1.4,-0.45,0.36) | mat("oak", color=(0.36,0.22,0.12), roughness=0.55, metallic=0)
+papers = box(0.22,0.3,0.01) | array(4,(0.75,0,0)) | move(-1.1,-0.35,0.8) | mat("paint", color=(0.94,0.92,0.86), roughness=0.8, metallic=0)

@@ -1,0 +1,4 @@
+# Barang YT-Perang — "kardus-buka" (dibuat oleh tools/forma/kit-barang.mjs)
+box0 = box(0.45,0.35,0.3) | bevel(sharp,0.004) | move(0,0,0.15) | mat("cardboard", color=(0.66,0.5,0.32), roughness=0.95, metallic=0)
+flapA = box(0.45,0.004,0.175) | rot(-25,0,0) | move(0,-0.205,0.367) | mat("cardboard", color=(0.66,0.5,0.32), roughness=0.95, metallic=0)
+flapB = box(0.45,0.004,0.175) | rot(30,0,0) | move(0,0.205,0.367) | mat("cardboard", color=(0.66,0.5,0.32), roughness=0.95, metallic=0)

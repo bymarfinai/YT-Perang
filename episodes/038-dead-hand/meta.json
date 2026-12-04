@@ -1,0 +1,34 @@
+{
+  "no": 38,
+  "slug": "038-dead-hand",
+  "title": "Dead Hand: Sistem Kiamat yang Dirahasiakan",
+  "status": "built",
+  "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
+  "duration": null,
+  "sources": [
+    "https://jalopnik.com/the-soviets-made-a-real-doomsday-device-in-the-80s-and-1794225196",
+    "https://foreignpolicy.com/2009/09/22/missile-defense-didnt-win-the-cold-war/",
+    "https://www.military.com/history/russias-dead-hand-soviet-built-nuclear-doomsday-device.html",
+    "https://migflug.com/afterburner/?p=35910432",
+    "https://en.wikipedia.org/wiki/Dead_Hand"
+  ],
+  "caption": "Senjata buat bikin musuh takut... tapi musuhnya gak dikasih tahu. #OpaJenderal",
+  "hashtags": [
+    "#sejarah",
+    "#deadhand",
+    "#perangdingin",
+    "#nuklir",
+    "#shorts"
+  ],
+  "vo_pending": true,
+  "music": "eerie",
+  "note": "VO menyusul: voice.mp3 = hening, words.json = timing ESTIMASI dari tts.txt. Saat VO siap: tools/vo-cut.mjs lalu qa:shots, status ready.",
+  "glb": {
+    "ruang-bunker": "assets/forma/ruang-bunker.glb",
+    "perabot-kursi": "assets/forma/perabot-kursi.glb",
+    "fasad-ceko": "assets/forma/fasad-ceko.glb"
+  },
+  "style": {
+    "lens": true
+  }
+}
