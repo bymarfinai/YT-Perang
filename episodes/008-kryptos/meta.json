@@ -71,5 +71,9 @@
     "barang-palet": "assets/forma/barang-palet.glb",
     "barang-kardus": "assets/forma/barang-kardus.glb",
     "barang-kardus-buka": "assets/forma/barang-kardus-buka.glb"
+  },
+  "style": {
+    "lens": true,
+    "fstop": 2.4
   }
 }

@@ -979,7 +979,7 @@
 
 
     /* ---------------- deep-sea drill/recovery ship (Glomar-type, generic) — x = bow, length ~36 ---------------- */
-    function drillShip(o = {}) {
+    function drillShipV1(o = {}) {
       const g = new THREE.Group(), hullM = new THREE.MeshStandardMaterial({ map: oliveTex, vertexColors: true, color: o.hull || '#e8e4dc', roughness: .7, metalness: .05 }),
         red = std('#9a3a2e', .7), deck = painted('#7d8288'), dk = std('#2b2e31', .6), wh = std('#f2efe8', .6), ylw = std('#d9b23a', .6);
       const sh = new THREE.Shape(); sh.moveTo(-18, 0); sh.lineTo(15.5, 0); sh.quadraticCurveTo(19.5, 1.5, 19.6, 4.4); sh.lineTo(-18, 4.2); sh.closePath();
@@ -1034,7 +1034,7 @@
       g.userData.light = sl; return g;
     }
     /* ---------------- diesel ballistic-missile submarine (generic) — x = bow, length ~20 ---------------- */
-    function submarine(o = {}) {
+    function submarineV1(o = {}) {
       const g = new THREE.Group(), hullM = new THREE.MeshStandardMaterial({ map: oliveTex, vertexColors: true, color: o.hull || '#3c4248', roughness: .7 }), dk = std('#1e2124', .7), red = std('#6e2a26', .8), hullP = painted(o.hull || '#3c4248', .7);
       const pr = [[-10, .05], [-9.4, .5], [-8, 1.0], [-5, 1.35], [3, 1.4], [6.5, 1.3], [8.8, .95], [9.9, .4], [10.1, .05]];
       const hb = new THREE.LatheGeometry(pr.map(([x, r]) => new THREE.Vector2(r, x)), 24); hb.rotateZ(-Math.PI / 2); hb.scale(1, 1, .92); grime(hb, -1.4, -.2, '#6e2a26'); add(g, hb, hullM);
@@ -1053,7 +1053,7 @@
       g.userData.length = 20; return g;
     }
     /* ---------------- capture vehicle "claw" (generic recovery grab) — opens along x ---------------- */
-    function claw(o = {}) {
+    function clawV1(o = {}) {
       const g = new THREE.Group(), fr = std(o.color || '#c9a03a', .55, .08), dk = std('#2b2e31', .6), fingers = [];
       // strongback frame: two longitudinal box beams + cross beams + central lift fitting
       merged(g, [-1, 1].map(k => at(new THREE.BoxGeometry(14, .7, .6), 0, 0, k * 2.0)).concat([-5.5, -2, 2, 5.5].map(x => at(new THREE.BoxGeometry(.6, .6, 4.6), x, 0, 0))), fr);
@@ -1069,6 +1069,104 @@
     }
 
 
+    /* ---------------- Hughes Glomar Explorer 1:1 (then ×0.2): 188.6 m × 35.3 m, draught ±14 m, moon pool 199 × 75 ft amidships,
+       derrick >24 storeys on a gimballed platform, docking legs fore & aft of the well, pipe-handling gantry, bow house + aft house
+       (FAS/IRP; Wikipedia; Marine Technology). Frame: x = bow, waterline real 0 → local 0.6 → deck local 2.1 (userData.wellY). ---------------- */
+    function drillShip(o = {}) {
+      const root = new THREE.Group(), g = new THREE.Group(); g.scale.setScalar(.2); g.position.y = .6; root.add(g);
+      const hullM = std('#ffffff', .72, .04, { vertexColors: true }), wh = std('#ece9e1', .62), grey = std('#9aa0a6', .6), dk = std('#2b2e31', .6), red = std('#a8402e', .65),
+        orange = std('#d9772a', .6), deckM = std('#6f757b', .85), der = std('#d8d4c8', .55, .08), ylw = std('#d9b23a', .6), glassM = std('#1c2a36', .2, .1);
+      // hull: loft with raked bow, flat transom, bilge radius, slight flare forward
+      const ST = [[-94.3, 17.2, -10.5, 7.8], [-90, 17.6, -13.6, 7.6], [-60, 17.65, -14, 7.5], [50, 17.65, -14, 7.5], [66, 16.6, -14, 7.8], [76, 13.8, -13.6, 8.2], [84, 9.6, -12.4, 8.8], [90, 5.2, -9.5, 9.3], [94.3, .6, -4, 9.6]];
+      const sts = []; for (let i = 0; i < ST.length; i++) { const [x, b, bot, top] = ST[i], r = [], bil = Math.min(3.2, b * .5), flare = x > 60 ? (x - 60) / 34 * 1.6 : 0;
+        r.push([bot, 0]); for (let j = 0; j <= 6; j++) { const a = j / 6 * Math.PI / 2; r.push([bot + bil - Math.cos(a) * bil, b - bil + Math.sin(a) * bil]); } r.push([top, b + flare]);
+        const ring = [...r.map(([y, z]) => [y, z]), ...r.slice().reverse().map(([y, z]) => [y, -z])]; sts.push({ x, r: ring }); }
+      const hg = loftGeo(sts, false); { const p = hg.attributes.position, c = new Float32Array(p.count * 3), cl = new THREE.Color();
+        for (let i = 0; i < p.count; i++) { const y = p.getY(i); cl.set(y < -.4 ? '#7a2e24' : y < 5.6 ? (o.hull || '#3d4650') : '#e6e2d8'); if (y < 1 && y > -.4) cl.multiplyScalar(.85); c[i * 3] = cl.r; c[i * 3 + 1] = cl.g; c[i * 3 + 2] = cl.b; }
+        hg.setAttribute('color', new THREE.BufferAttribute(c, 3)); } add(g, hg, std('#ffffff', .72, .04, { vertexColors: true, side: THREE.DoubleSide }));
+      // transom plate + deck (with the moon-pool opening left dark)
+      { const tsh = new THREE.Shape(); tsh.moveTo(-17.2, -10.5); tsh.lineTo(17.2, -10.5); tsh.lineTo(17.6, 7.8); tsh.lineTo(-17.6, 7.8); tsh.closePath(); const tg = new THREE.ShapeGeometry(tsh); tg.rotateY(-Math.PI / 2); add(g, tg, std(o.hull || '#3d4650', .72, 0, { side: THREE.DoubleSide }), -94.3, 0, 0); }
+      { const dsh = new THREE.Shape(); dsh.moveTo(-94.3, -17.4); dsh.lineTo(60, -17.4); dsh.lineTo(76, -14); dsh.lineTo(90, -5.6); dsh.lineTo(94, 0); dsh.lineTo(90, 5.6); dsh.lineTo(76, 14); dsh.lineTo(60, 17.4); dsh.lineTo(-94.3, 17.4); dsh.closePath();
+        const ho = new THREE.Path(); ho.moveTo(-30.3, -11.4); ho.lineTo(30.3, -11.4); ho.lineTo(30.3, 11.4); ho.lineTo(-30.3, 11.4); ho.closePath(); dsh.holes.push(ho);
+        const dg = new THREE.ShapeGeometry(dsh); dg.rotateX(Math.PI / 2); add(g, dg, deckM, 0, 7.5, 0); add(g, new THREE.BoxGeometry(60.6, .3, 22.8), std('#0e1216', .95), 0, 1.2, 0); }
+      // moon-pool walls + coaming + sliding well gates (rails)
+      merged(g, [at(new THREE.BoxGeometry(60.6, 6.6, .4), 0, 4.3, -11.4), at(new THREE.BoxGeometry(60.6, 6.6, .4), 0, 4.3, 11.4), at(new THREE.BoxGeometry(.4, 6.6, 22.8), -30.3, 4.3, 0), at(new THREE.BoxGeometry(.4, 6.6, 22.8), 30.3, 4.3, 0)], std('#3a4048', .8));
+      merged(g, [-1, 1].map(k => at(new THREE.BoxGeometry(64, .9, 1.2), 0, 7.95, k * 12.2)).concat([-1, 1].map(k => at(new THREE.BoxGeometry(1.2, .9, 25.6), k * 32, 7.95, 0))), ylw);
+      // gimballed derrick platform on 4 columns straddling the well + lattice derrick (≈ 24 storeys) + crown block
+      merged(g, [[-12, -12], [12, -12], [12, 12], [-12, 12]].map(([x, z]) => at(new THREE.BoxGeometry(3, 12, 3), x, 13.5, z)), grey); add(g, new THREE.BoxGeometry(30, 3.2, 30), wh, 0, 21, 0); add(g, new THREE.TorusGeometry(10.5, .9, 8, 32).rotateX(Math.PI / 2), grey, 0, 22.8, 0);
+      const D = [], L = [[-9, -9], [9, -9], [9, 9], [-9, 9]], y0 = 22.6, y1 = 88, sc = y => 1 - (y - y0) / (y1 - y0) * .72; L.forEach(([x, z]) => D.push(rodGeo(V(x, y0, z), V(x * sc(y1), y1, z * sc(y1)), .55, 6)));
+      for (let i = 0; i < 12; i++) { const a = y0 + i * (y1 - y0) / 12, b = a + (y1 - y0) / 12; for (let k = 0; k < 4; k++) { const [ax, az] = L[k], [bx, bz] = L[(k + 1) % 4]; D.push(rodGeo(V(ax * sc(a), a, az * sc(a)), V(bx * sc(b), b, bz * sc(b)), .26, 4), rodGeo(V(bx * sc(a), a, bz * sc(a)), V(ax * sc(b), b, az * sc(b)), .26, 4), rodGeo(V(ax * sc(b), b, az * sc(b)), V(bx * sc(b), b, bz * sc(b)), .3, 4)); } }
+      merged(g, D, der); add(g, new THREE.BoxGeometry(8, 4, 8), der, 0, 90, 0); add(g, cyl(2.4, 1.6, 'z', 16), dk, 0, 93, 0); add(g, new THREE.BoxGeometry(6, 3, 6), red, 0, 26.5, 7.5);
+      // docking legs (fore & aft of the well) in guide towers
+      [-38, 38].forEach(x => { add(g, cyl(3.2, 62, 'y', 20), std('#c4c7ca', .5, .08), x, 25, 0); merged(g, [14, 30, 46].map(y => at(new THREE.CylinderGeometry(3.35, 3.35, 1.6, 20), x, y, 0)), orange); add(g, new THREE.CylinderGeometry(3.4, 3.4, 1.2, 20), dk, x, 56.4, 0);
+        const T = []; [[-5, -5], [5, -5], [5, 5], [-5, 5]].forEach(([a, b]) => T.push(at(new THREE.BoxGeometry(1.1, 30, 1.1), x + a, 22.5, b))); for (let y = 10; y <= 36; y += 6.5) T.push(at(new THREE.BoxGeometry(11, .7, .7), x, y, -5), at(new THREE.BoxGeometry(11, .7, .7), x, y, 5), at(new THREE.BoxGeometry(.7, .7, 11), x - 5, y, 0), at(new THREE.BoxGeometry(.7, .7, 11), x + 5, y, 0));
+        merged(g, T, grey); });
+      // pipe-handling gantry + pipe storage aft of the derrick
+      merged(g, [-1, 1].flatMap(k => [at(new THREE.BoxGeometry(1.8, 24, 1.8), -46, 19.5, k * 15), at(new THREE.BoxGeometry(1.8, 24, 1.8), -66, 19.5, k * 15)]).concat([at(new THREE.BoxGeometry(24, 2.4, 1.6), -56, 31.5, -15), at(new THREE.BoxGeometry(24, 2.4, 1.6), -56, 31.5, 15), at(new THREE.BoxGeometry(4, 3, 32), -52, 33, 0)]), ylw);
+      { const P = []; for (let r = 0; r < 4; r++) for (let c = 0; c < 9; c++) [-1, 1].forEach(k => P.push(at(cyl(.55, 18, 'x', 10), -62, 8.4 + r * 1.15, k * (2.5 + c * 1.2)))); merged(g, P, std('#8a8f96', .45, .1));
+        merged(g, [-70, -62, -54].flatMap(x => [-1, 1].map(k => at(new THREE.BoxGeometry(.8, 5, 12), x, 10, k * 8))), dk); }
+      // bow house (5 decks + bridge + wings), mast with radars
+      for (let i = 0; i < 5; i++) { const w = 30 - i * 2, len = 16 - i * 1.2, y = 7.5 + i * 3 + 1.5; add(g, new THREE.BoxGeometry(len, 3, w), wh, 74 - i * .4, y, 0);
+        merged(g, [-1, 1].flatMap(k => [...Array(Math.round(len / 2.2))].map((_, j) => at(new THREE.BoxGeometry(1.2, 1.1, .08), 74 - len / 2 + 1.4 + j * 2.2 - i * .4, y + .2, k * (w / 2 + .02)))).concat([...Array(Math.round(w / 2.2))].map((_, j) => at(new THREE.BoxGeometry(.08, 1.1, 1.2), 74 + len / 2 - i * .4 + .02, y + .2, -w / 2 + 1.4 + j * 2.2))), glassM, false); }
+      add(g, new THREE.BoxGeometry(8, 3, 34), wh, 73, 24.5, 0); merged(g, [...Array(14)].map((_, j) => at(new THREE.BoxGeometry(.1, 1.6, 1.6), 77.05, 24.8, -13 + j * 2)), glassM, false);
+      add(g, cyl(.45, 18), grey, 72, 34, 0); add(g, new THREE.BoxGeometry(6, .4, .8), dk, 72, 40, 0, 0, .5, 0); add(g, new THREE.BoxGeometry(5, .4, .7), dk, 72, 36.5, 0, 0, -.7, 0); add(g, cyl(1.2, .6, 'y', 12), wh, 72, 43.3, 0);
+      // aft house: 3 decks, twin funnels, helideck over the stern
+      for (let i = 0; i < 3; i++) add(g, new THREE.BoxGeometry(20 - i * 2, 3, 32 - i * 3), wh, -82 + i * .5, 9 + i * 3, 0);
+      [-1, 1].forEach(k => { add(g, cyl(2.1, 10, 'y', 14, 2.4), red, -78, 21, k * 6); add(g, new THREE.CylinderGeometry(2.2, 2.2, 1, 14), dk, -78, 26.5, k * 6); });
+      add(g, new THREE.BoxGeometry(22, .6, 26), std('#3a5a3a', .8), -86, 18.6, 0); add(g, new THREE.TorusGeometry(7, .3, 4, 32).rotateX(Math.PI / 2), wh, -86, 19, 0);
+      // deck cranes, lifeboats, rails
+      [[52, 13], [-30, -15], [-30, 15]].forEach(([x, z], i) => { add(g, cyl(1.4, 9, 'y', 12), ylw, x, 12, z); g.add(mesh(rodGeo(V(x, 15.5, z), V(x + (i ? -14 : 14) * .9, 30, z * .5), .8, 6), ylw)); });
+      [-1, 1].forEach(k => [62, -72].forEach(x => add(g, new THREE.CapsuleGeometry(1.6, 6.5, 6, 10).rotateZ(Math.PI / 2), std('#e86a2a', .6), x, 13, k * 18.4)));
+      const rl = []; [-1, 1].forEach(k => { rl.push(rodGeo(V(-94, 8.7, k * 17.5), V(62, 8.7, k * 17.5), .12)); for (let x = -93; x < 62; x += 4) rl.push(rodGeo(V(x, 7.5, k * 17.5), V(x, 8.7, k * 17.5), .08)); }); merged(g, rl, dk, false);
+      root.userData.wellY = 2.1; root.userData.real = { len: 188.6, beam: 35.3 }; return root;
+    }
+    /* ---------------- Golf II (Project 629A) diesel ballistic-missile submarine 1:1 (then ×0.2 → length 19.8):
+       98.9 m × 8.2 m, three missile tubes in the after part of the long sail (FAS; russianships.info). x = bow. ---------------- */
+    function submarine(o = {}) {
+      const root = new THREE.Group(), g = new THREE.Group(); g.scale.setScalar(.2); root.add(g);
+      const hullM = std('#ffffff', .62, .05, { vertexColors: true }), hullP = std(o.hull || '#34393f', .6, .05), dk = std('#16181b', .7), bronze = std('#8a6a3a', .4, .15);
+      // pressure hull + outer casing: lathe profile (blunt bow with sonar bulge, long parallel body, tapered stern)
+      const pr = [[-49.5, .2], [-47, 1.6], [-42, 3.0], [-34, 3.9], [-20, 4.1], [20, 4.1], [32, 3.95], [40, 3.6], [45, 2.9], [48.2, 1.9], [49.4, .4]];
+      const hb = new THREE.LatheGeometry(pr.map(([x, r]) => new THREE.Vector2(r, x)), 32); hb.rotateZ(-Math.PI / 2); hb.scale(1, 1.05, 1); { const p = hb.attributes.position, c = new Float32Array(p.count * 3), cl = new THREE.Color();
+        for (let i = 0; i < p.count; i++) { const y = p.getY(i); cl.set(o.hull || '#34393f'); if (y < -2.6) cl.lerp(new THREE.Color('#5e2a24'), .55); c[i * 3] = cl.r; c[i * 3 + 1] = cl.g; c[i * 3 + 2] = cl.b; } hb.setAttribute('color', new THREE.BufferAttribute(c, 3)); }
+      add(g, hb, hullM);
+      // flat-topped deck casing with limber (free-flood) holes along both sides
+      add(g, new THREE.BoxGeometry(78, 1.6, 4.2), hullP, -2, 4.3, 0).geometry.translate(0, 0, 0); add(g, new THREE.BoxGeometry(80, .2, 4.6), hullP, -2, 5.15, 0);
+      merged(g, [-1, 1].flatMap(k => [...Array(46)].map((_, i) => at(new THREE.BoxGeometry(.8, .45, .1), -38 + i * 1.65, 3.85, k * 2.13))), dk, false);
+      // long sail: bridge forward, three missile tubes in the after part (hatches on top), periscopes / snorkel / radar mast
+      const ss = new THREE.Shape(); ss.moveTo(-14, 0); ss.lineTo(17, 0); ss.quadraticCurveTo(18.4, 6.5, 14, 9.8); ss.lineTo(-11, 10.4); ss.quadraticCurveTo(-15, 6, -14, 0); ss.closePath();
+      const sg = new THREE.ExtrudeGeometry(ss, { depth: 4.6, bevelEnabled: true, bevelThickness: .5, bevelSize: .5, bevelSegments: 3, curveSegments: 10 }); sg.translate(0, 5, -2.3); add(g, sg, hullP);
+      merged(g, [-9.5, -4.5, .5].map(x => at(cyl(1.75, .6, 'y', 24), x, 15.7, 0)), dk); merged(g, [-9.5, -4.5, .5].map(x => at(new THREE.TorusGeometry(1.8, .22, 6, 24).rotateX(Math.PI / 2), x, 15.9, 0)), hullP);
+      add(g, new THREE.BoxGeometry(5, 1.2, 5.2), hullP, 12.5, 15.6, 0); merged(g, [-1, 0, 1].map(k => at(new THREE.BoxGeometry(.9, .5, .1), 15.4, 15.8, k * 1.3)), std('#2a3640', .2, .1), false);
+      merged(g, [[9.5, 6], [8, 5], [6.4, 7.5], [5, 4]].map(([x, h]) => at(cyl(.28, h), x, 15.2 + h / 2, 0)), dk); add(g, new THREE.BoxGeometry(2.4, .7, .5), dk, 6.4, 23.2, 0);
+      merged(g, [-1, 1].map(k => at(new THREE.BoxGeometry(5, .35, 3.2), 11, 11, k * 4.2)), hullP);
+      // bow planes, stern cruciform: rudder + stern planes, twin bronze screws on shafts
+      [-1, 1].forEach(k => { add(g, new THREE.BoxGeometry(4.2, .3, 3.4), hullP, 40, 1.2, k * 4.6); add(g, new THREE.BoxGeometry(5, .35, 4.2), hullP, -44.5, 0, k * 4.4);
+        add(g, cyl(.3, 4, 'x', 8), dk, -48.5, -.5, k * 2.2); const pp = new THREE.Group(); pp.position.set(-50.6, -.5, k * 2.2); g.add(pp); for (let i = 0; i < 4; i++) { const bl = new THREE.BoxGeometry(.3, 2.1, .9); bl.translate(0, 1.05, 0); const m = add(pp, bl, bronze); m.rotation.x = i * Math.PI / 2; m.rotation.y = .4; } add(pp, new THREE.SphereGeometry(.45, 10, 8), bronze); });
+      add(g, new THREE.BoxGeometry(5, 9, .4), hullP, -46, 0, 0); add(g, new THREE.BoxGeometry(2.2, .5, 1.4), dk, 46, 3.3, 0);
+      // capstans, hatches, rails along the casing
+      merged(g, [32, 24, -30, -36].map(x => at(cyl(.6, .3, 'y', 12), x, 5.4, 0)), dk); merged(g, [-1, 1].flatMap(k => [...Array(12)].map((_, i) => at(cyl(.05, .9), 22 + i * 1.2, 5.7, k * 1.9))), dk, false);
+      root.userData.length = 20; root.userData.real = { len: 98.9, beam: 8.2 }; return root;
+    }
+    /* ---------------- "Clementine" capture vehicle (Project Azorian) 1:1 (then ×0.2): ±54.6 m long strongback truss, 8 grabber
+       davits (4 a side) that close under the hull, 4 telescopic breakout legs at the corners, lights/camera pods. setGrip(0..1) kept. ---------------- */
+    function claw(o = {}) {
+      const root = new THREE.Group(), g = new THREE.Group(); g.scale.setScalar(.2); root.add(g);
+      const fr = std(o.color || '#c9a03a', .5, .08), dk = std('#2b2e31', .6), steelM = std('#8a9096', .45, .1), lamp = std('#fff2c8', .3, 0, { emissive: '#ffd27a', emissiveIntensity: 1.2 }), fingers = [];
+      // strongback: two deep Warren trusses + cross frames + central lift yoke on the pipe string
+      const T = []; [-1, 1].forEach(k => { const z = k * 9; for (const y of [-1.5, 1.5]) T.push(rodGeo(V(-27, y, z), V(27, y, z), .7, 6)); for (let x = -27; x < 27; x += 4.5) T.push(rodGeo(V(x, -1.5, z), V(x + 4.5, 1.5, z), .4, 4), rodGeo(V(x + 4.5, -1.5, z), V(x + 4.5, 1.5, z), .4, 4)); });
+      for (let x = -27; x <= 27.1; x += 9) T.push(rodGeo(V(x, 1.5, -9), V(x, 1.5, 9), .6, 6), rodGeo(V(x, -1.5, -9), V(x, -1.5, 9), .6, 6), rodGeo(V(x, -1.5, -9), V(x, 1.5, 9), .35, 4));
+      merged(g, T, fr); add(g, new THREE.BoxGeometry(10, 5, 10), fr, 0, 3.5, 0); add(g, cyl(2.4, 6), dk, 0, 8.5, 0); merged(g, [-1, 1].flatMap(k => [-14, 14].map(x => rodGeo(V(x, 1.5, k * 9), V(0, 7, k * 2.5), .6, 6))), fr);
+      // 8 davits: articulated tine arms with a wide curved shoe, hinged on the lower chord, each with its hydraulic ram
+      for (let i = 0; i < 8; i++) { const x = -22 + (i % 4) * 14.6, k = i < 4 ? -1 : 1; const f = new THREE.Group(); f.position.set(x, -1.8, k * 9.6); g.add(f); const arm = new THREE.Group(); f.add(arm);
+        const c = new THREE.CatmullRomCurve3([V(0, 0, 0), V(0, -6, k * 3.5), V(0, -14, k * 2.5), V(0, -19, -k * 3)]); arm.add(mesh(new THREE.TubeGeometry(c, 20, .9, 8), fr));
+        const shoe = new THREE.CylinderGeometry(4.2, 4.2, 4.5, 12, 1, true, 0, Math.PI * .5); shoe.rotateZ(Math.PI / 2); const sm = add(arm, shoe, std('#8a6a2a', .6, .05, { side: THREE.DoubleSide }), 0, -19.5, -k * 4.4); sm.rotation.x = k > 0 ? Math.PI * 1.1 : -Math.PI * .1;
+        arm.add(mesh(rodGeo(V(0, 1.5, -k * 2.5), V(0, -6, k * 3), .45, 6), steelM)); add(f, cyl(1.3, 2.4, 'x', 12), dk); fingers.push({ arm, k }); }
+      // breakout legs (telescopic, splayed) with seabed pads, lamp + camera pods
+      [[-26, -9], [26, -9], [-26, 9], [26, 9]].forEach(([x, z]) => { const a = V(x, -1.5, z), b = V(x * 1.04, -13, z * 1.15);   /* breakout legs retracted (they extend only at breakout) */ g.add(mesh(rodGeo(a, b, 1.1, 8), steelM)); g.add(mesh(rodGeo(a, a.clone().lerp(b, .5), 1.5, 8), fr)); add(g, cyl(3, .6, 'y', 14), dk, b.x, b.y, b.z); });
+      [[-27, 0], [27, 0], [0, -10], [0, 10]].forEach(([x, z]) => { add(g, new THREE.BoxGeometry(1.6, 1.6, 1.6), dk, x, -2.8, z); add(g, cyl(.6, .3, 'y', 10), lamp, x, -3.7, z); });
+      root.userData.fingers = fingers; root.userData.setGrip = a => fingers.forEach(({ arm, k }) => arm.rotation.x = -k * (.6 - a * .9)); root.userData.setGrip(0); return root;
+    }
     /* ---------------- 1930s flatbed truck — x = front ---------------- */
     function truck30s(o = {}) {
       const g = new THREE.Group(), body = painted(o.body || '#5a6a4a', .7), dk = std('#1e1c1b', .7), chromeM = chrome, wood = std('#8a6a44', .9);
@@ -1279,12 +1377,45 @@
       root.userData.flags = flags; root.userData.sails = sails; root.userData.real = { len: 56.6, beam: 10.5, draught: 5.1, air: 30.5 }; return root;
     }
     /* ---------------- nutmeg fruit split open: husk, red mace lattice, brown seed ---------------- */
-    function nutmeg() {
+    function nutmegV1() {
       const g = new THREE.Group(), husk = std('#e8c87a', .7), mace = std('#c8202a', .55), seed = std('#5a3a22', .6);
       const huskD = husk.clone(); huskD.side = THREE.DoubleSide; [-1, 1].forEach(k => { const h = new THREE.SphereGeometry(1, 24, 16, 0, Math.PI); h.scale(1, 1.15, 1); add(g, h, huskD, 0, -.1, k * .75, k * .45, k > 0 ? 0 : Math.PI, 0); });
       add(g, new THREE.SphereGeometry(.62, 20, 14), seed, 0, 0, 0).scale.set(1, 1.2, 1);
       merged(g, [...Array(9)].map((_, i) => { const a = i / 9 * Math.PI * 2; const c = new THREE.CatmullRomCurve3([V(0, -.72, 0), V(Math.cos(a) * .55, -.3, Math.sin(a) * .55), V(Math.cos(a + .4) * .66, .2, Math.sin(a + .4) * .66), V(Math.cos(a + .2) * .3, .7, Math.sin(a + .2) * .3)]); return new THREE.TubeGeometry(c, 12, .06, 5); }), mace);
       add(g, cyl(.05, .4), std('#4a3a22', .8), 0, 1.3, 0); add(g, new THREE.SphereGeometry(.5, 10, 6), std('#3f6b2a', .8, 0, { side: THREE.DoubleSide }), .4, 1.45, 0).scale.set(1, .12, .5);
+      return g;
+    }
+    /* ---------------- nutmeg fruit (Myristica fragrans) 1:1 in shape: pear-shaped yellow drupe ±6–9 cm that splits along its
+       suture into two fleshy valves, revealing a glossy brown seed wrapped in a scarlet lattice aril (mace); short woody stalk,
+       elliptic glossy leaves. Unit ≈ 3.2 cm, so the fruit is ≈2.3 units tall like V1. o.open = gape (rad, default .42). ---------------- */
+    function nutmeg(o = {}) {
+      const g = new THREE.Group(), open = o.open ?? .62;
+      const huskM = std('#e9c96e', .62, 0, { side: THREE.DoubleSide }), fleshM = std('#f3e6bf', .8), maceM = std('#c4161f', .42), seedM = std('#5b3820', .38), stalkM = std('#6a4a2e', .85), leafM = std('#2f5e2a', .35, 0, { side: THREE.DoubleSide });
+      const prof = [[0, -1.12], [.42, -1.06], [.74, -.86], [.93, -.52], [1.0, -.12], [.97, .26], [.86, .62], [.64, .92], [.36, 1.12], [.14, 1.22], [0, 1.24]];
+      const outline = prof.map(([r, y]) => new THREE.Vector2(r, y));
+      const half = side => { const piv = new THREE.Group(); piv.position.y = 1.2; const inner = new THREE.Group(); inner.position.y = -1.2; piv.add(inner);   /* hinge at the stalk: valves gape open at the bottom, as on the tree */
+        const lg = new THREE.LatheGeometry(outline, 28, side > 0 ? 0 : Math.PI, Math.PI); { const p = lg.attributes.position, c = new Float32Array(p.count * 3), col = new THREE.Color();
+          for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), n = Math.sin(x * 23 + y * 17) * Math.sin(z * 19 - y * 11); const k = 1 + n * .012; p.setXYZ(i, x * k, y, z * k);
+            col.set('#e9c96e').lerp(new THREE.Color('#c9a24a'), Math.max(0, n) * .5 + (y < -.7 ? .25 : 0)).lerp(new THREE.Color('#d8b862'), Math.abs(x) < .12 ? .6 : 0); c[i * 3] = col.r; c[i * 3 + 1] = col.g; c[i * 3 + 2] = col.b; }
+          lg.setAttribute('color', new THREE.BufferAttribute(c, 3)); lg.computeVertexNormals(); } const hm = huskM.clone(); hm.vertexColors = true; hm.color.set('#ffffff'); inner.add(mesh(lg, hm));
+        // flat cut face (cream flesh, ~1 cm thick ring) with the seed cavity
+        const sh = new THREE.Shape(); sh.moveTo(0, -1.12); prof.forEach(([r, y]) => sh.lineTo(r, y)); prof.slice().reverse().forEach(([r, y]) => sh.lineTo(-r, y)); const hole = new THREE.Path(); hole.absellipse(0, .04, .64, .82, 0, Math.PI * 2, false); sh.holes.push(hole);
+        const fg = new THREE.ShapeGeometry(sh, 16); fg.rotateY(side > 0 ? -Math.PI / 2 : Math.PI / 2); fg.translate(side > 0 ? .004 : -.004, 0, 0); inner.add(mesh(fg, fleshM));
+        piv.rotation.z = side * open * .8; g.add(piv); return piv; };
+      half(1); half(-1);
+      // seed: glossy brown ovoid with fine wrinkles
+      const sg = new THREE.SphereGeometry(.56, 28, 20); { const p = sg.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), k = 1 + Math.sin(y * 30 + Math.atan2(z, x) * 5) * .015; p.setXYZ(i, x * k, y * 1.24 * k, z * k); } sg.computeVertexNormals(); }
+      add(g, sg, seedM, 0, .02, 0);
+      // mace: scarlet lattice strands from the base, forking towards the top
+      const strands = []; const surf = (a, y) => { const ry = .56 * 1.24, rr = .56 * Math.sqrt(Math.max(0, 1 - (y / ry) ** 2)) * 1.05 + .015; return V(Math.cos(a) * rr, y + .02, Math.sin(a) * rr); };
+      for (let i = 0; i < 11; i++) { const a0 = i / 11 * Math.PI * 2, pts = []; for (let k = 0; k <= 8; k++) { const y = -.66 + k * .12; pts.push(surf(a0 + Math.sin(y * 5 + i) * .16, y)); }
+        strands.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 20, .045, 5));
+        [-1, 1].forEach(s => { const br = []; for (let k = 0; k <= 4; k++) { const y = .3 + k * .1; br.push(surf(a0 + s * k * .07 + Math.sin(y * 5 + i) * .16, Math.min(y, .64))); } strands.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(br), 8, .032, 5)); }); }
+      strands.forEach(t => t.scale(1, 1, 1)); merged(g, strands, maceM);
+      // stalk + two elliptic leaves
+      add(g, cyl(.06, .5, 'y', 8, .045), stalkM, 0, 1.45, 0); add(g, new THREE.SphereGeometry(.12, 8, 6), stalkM, 0, 1.22, 0).scale.set(1, .5, 1);
+      [[.55, .35], [-.5, -.5]].forEach(([dx, rz], i) => { const lf = new THREE.Shape(); lf.moveTo(0, 0); lf.quadraticCurveTo(.32, .55, 0, 1.25); lf.quadraticCurveTo(-.32, .55, 0, 0); const lg = new THREE.ShapeGeometry(lf, 10); const p = lg.attributes.position; for (let j = 0; j < p.count; j++) p.setZ(j, -Math.abs(p.getX(j)) * .35 + Math.sin(p.getY(j) * 2) * .05); lg.computeVertexNormals();
+        const m = add(g, lg, leafM, dx * .2, 1.62, 0); m.rotation.set(.5, i * 2.4, rz * 1.6); });
       return g;
     }
     /* ---------------- balance scale (brass) — left pan / right pan, userData.setTilt(a) ---------------- */
@@ -1323,7 +1454,7 @@
       g.userData.hub = hub; return g;
     }
     /* ---------------- modern skyscraper (window-grid texture, setbacks, spire option) ---------------- */
-    function skyscraper(o = {}) {
+    function skyscraperV1(o = {}) {
       const g = new THREE.Group(), w = o.w || 6, d = o.d || 6, h = o.h || 40;
       const c = document.createElement('canvas'); c.width = 64; c.height = 128; const x2 = c.getContext('2d'); x2.fillStyle = o.color || '#7c8ea6'; x2.fillRect(0, 0, 64, 128);
       for (let y = 0; y < 16; y++) for (let x = 0; x < 6; x++) { x2.fillStyle = (x * 7 + y * 3) % 5 === 0 ? '#ffe9a8' : '#2c3a52'; x2.fillRect(3 + x * 10, 3 + y * 8, 7, 5); }
@@ -1334,6 +1465,56 @@
         y0 += hh; ww *= .72; dd *= .72; }
       if (o.spire) { add(g, new THREE.ConeGeometry(ww * .5, h * .25, 8), std('#d8dde6', .3, .2), 0, y0 + h * .125, 0); add(g, cyl(.08, h * .15), std('#d8dde6', .3, .2), 0, y0 + h * .3, 0); }
       return g;
+    }
+    /* ---------------- skyscraper v2: real façade depth (piers, spandrels, cornices at every setback), three styles:
+       'deco' (1930s NYC setback tower, stepped crown + finial), 'modern' (glass curtain wall, mullions, mechanical penthouse),
+       'slab' (1950–60s office block: ribbon windows, floor-slab lips, pilotis). Lit windows go into an emissive map (glow at night,
+       not yellow squares in daylight). Rooftop water tanks on deco/modern (NYC). Units = metres; keeps V1 options (w,d,h,tiers,spire,color). */
+    const _skyTex = {};
+    function skyTex(style, col, seed) { const k = style + col + (seed % 4); if (_skyTex[k]) return _skyTex[k]; const c = document.createElement('canvas'), e = document.createElement('canvas'); c.width = e.width = 128; c.height = e.height = 256;
+      const g = c.getContext('2d'), ge = e.getContext('2d'); g.fillStyle = col; g.fillRect(0, 0, 128, 256); ge.fillStyle = '#000'; ge.fillRect(0, 0, 128, 256); let r = seed * 9301 + 49297; const rnd = () => (r = (r * 9301 + 49297) % 233280) / 233280;
+      if (style === 'slab') { for (let y = 0; y < 8; y++) { const yy = y * 32 + 10; const gr = g.createLinearGradient(0, yy, 0, yy + 16); gr.addColorStop(0, '#5f7590'); gr.addColorStop(1, '#2a3646'); g.fillStyle = gr; g.fillRect(0, yy, 128, 16);
+          g.fillStyle = 'rgba(30,36,44,.8)'; for (let x = 0; x < 128; x += 16) g.fillRect(x, yy, 2, 16); for (let x = 0; x < 8; x++) if (rnd() < .22) { ge.fillStyle = '#ffd08a'; ge.fillRect(x * 16 + 2, yy + 2, 14, 12); } } }
+      else { const cols = style === 'modern' ? 8 : 6, rows = style === 'modern' ? 16 : 14, cw = 128 / cols, rh = 256 / rows;
+        for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) { const px = x * cw + (style === 'modern' ? 1 : cw * .22), py = y * rh + (style === 'modern' ? 1 : rh * .2), w = style === 'modern' ? cw - 2 : cw * .56, h = style === 'modern' ? rh - 2 : rh * .58;
+          const gr = g.createLinearGradient(px, py, px + w, py + h); gr.addColorStop(0, style === 'modern' ? '#9cb6cc' : '#6c8299'); gr.addColorStop(1, style === 'modern' ? '#3b5168' : '#253142'); g.fillStyle = gr; g.fillRect(px, py, w, h);
+          if (style !== 'modern') { g.fillStyle = 'rgba(255,255,255,.18)'; g.fillRect(px + w / 2 - .5, py, 1, h); }
+          if (rnd() < .18) { ge.fillStyle = rnd() < .5 ? '#ffd08a' : '#ffe6b8'; ge.fillRect(px, py, w, h); } }
+        if (style === 'modern') { g.fillStyle = 'rgba(210,220,230,.9)'; for (let x = 0; x <= cols; x++) g.fillRect(x * cw - 1, 0, 2, 256); for (let y = 0; y <= rows; y++) g.fillRect(0, y * rh - 1, 128, 2); } }
+      const t = new THREE.CanvasTexture(c), te = new THREE.CanvasTexture(e); [t, te].forEach(x => { x.colorSpace = THREE.SRGBColorSpace; x.wrapS = x.wrapT = THREE.RepeatWrapping; }); return (_skyTex[k] = [t, te]); }
+    function skyscraper(o = {}) {
+      const g = new THREE.Group(), seed = o.seed ?? Math.round((o.w || 6) * 13 + (o.h || 40) * 7), style = o.style || (o.tiers === 1 && (o.w || 6) > (o.h || 40) * .8 ? 'slab' : (seed % 3 === 0 ? 'modern' : 'deco'));
+      const col = o.color || (style === 'deco' ? ['#c9b89a', '#b7a58a', '#d2c6ae', '#a99780'][seed % 4] : style === 'slab' ? '#c4c6c2' : '#8ea3b8'), [tx, txe] = skyTex(style, col, seed);
+      const trim = std(style === 'deco' ? '#ddd2bc' : '#d6dade', .6), dark = std('#2b2f36', .7), stone = std(col, .8);
+      const W = o.w || 6, D = o.d || 6, H = o.h || 40, tiers = style === 'slab' ? 1 : (o.tiers || (style === 'deco' ? 3 : 2)), floorH = style === 'slab' ? 3.6 : 3.4;
+      const facade = (w, h, d, y0) => { const mk = (fw) => { const m = new THREE.MeshStandardMaterial({ map: tx.clone(), emissiveMap: txe.clone(), emissive: '#ffcf8a', emissiveIntensity: o.lit ?? .22, roughness: style === 'modern' ? .25 : .7, metalness: style === 'modern' ? .12 : 0 });
+          const rx = fw / (style === 'slab' ? 16 : style === 'modern' ? 12 : 10), ry = h / (floorH * (style === 'slab' ? 8 : style === 'modern' ? 16 : 14)); m.map.repeat.set(rx, ry); m.emissiveMap.repeat.set(rx, ry); m.map.needsUpdate = m.emissiveMap.needsUpdate = true; return m; };
+        const box = new THREE.BoxGeometry(w, h, d); const mats = [mk(d), mk(d), stone, stone, mk(w), mk(w)]; const m = new THREE.Mesh(box, mats); m.position.y = y0 + h / 2; m.castShadow = m.receiveShadow = true; g.add(m); };
+      const ribs = [], caps = [];
+      let y0 = 0, w = W, d = D;
+      if (style === 'slab') { // pilotis ground floor + long body with floor-slab lips
+        const piH = 4.2; for (let x = -w / 2 + 2; x <= w / 2 - 2; x += 6) [-d / 2 + 1.2, d / 2 - 1.2].forEach(z => ribs.push(at(new THREE.BoxGeometry(.7, piH, .7), x, piH / 2, z)));
+        caps.push(at(new THREE.BoxGeometry(w * .7, piH - .4, d * .6), 0, (piH - .4) / 2, 0)); y0 = piH; const bh = H - piH; facade(w, bh, d, y0);
+        const nf = Math.round(bh / floorH); for (let i = 0; i <= nf; i++) caps.push(at(new THREE.BoxGeometry(w + .6, .28, d + .6), 0, y0 + i * bh / nf, 0));
+        for (let x = -w / 2; x <= w / 2 + .01; x += 6) [-1, 1].forEach(k => ribs.push(at(new THREE.BoxGeometry(.35, bh, .5), x, y0 + bh / 2, k * (d / 2 + .2))));
+        caps.push(at(new THREE.BoxGeometry(w * .22, 3.2, d * .5), w * .2, H + 1.6, 0)); }
+      else for (let i = 0; i < tiers; i++) { const hh = H * (i === 0 ? (tiers === 1 ? 1 : .58) : .42 / (tiers - 1)); facade(w, hh, d, y0);
+        const step = style === 'modern' ? 3 : 2.4; // vertical piers (deco: proud stone piers; modern: thin metal fins at the corners only)
+        if (style === 'deco') { for (let x = -w / 2; x <= w / 2 + .01; x += step) [-1, 1].forEach(k => ribs.push(at(new THREE.BoxGeometry(.42, hh, .36), x, y0 + hh / 2, k * (d / 2 + .12)))); for (let z = -d / 2 + step; z < d / 2 - .01; z += step) [-1, 1].forEach(k => ribs.push(at(new THREE.BoxGeometry(.36, hh, .42), k * (w / 2 + .12), y0 + hh / 2, z))); }
+        else [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => ribs.push(at(new THREE.BoxGeometry(.5, hh, .5), a * w / 2, y0 + hh / 2, b * d / 2)));
+        caps.push(at(new THREE.BoxGeometry(w + .7, .55, d + .7), 0, y0 + hh, 0)); if (style === 'deco') caps.push(at(new THREE.BoxGeometry(w + .35, .3, d + .35), 0, y0 + hh - .7, 0));
+        if (i === 0) { const lb = Math.min(4.2, H * .07); caps.push(at(new THREE.BoxGeometry(w + .5, lb, d + .5), 0, lb / 2, 0)); } // stone base / lobby
+        y0 += hh; w *= style === 'deco' ? .74 : .82; d *= style === 'deco' ? .74 : .82; }
+      // crown
+      if (style === 'deco') { let cw = w, cd = d, cy = y0; for (let i = 0; i < 3; i++) { const ch = 2.4 - i * .5; caps.push(at(new THREE.BoxGeometry(cw, ch, cd), 0, cy + ch / 2, 0)); cy += ch; cw *= .7; cd *= .7; }
+        if (o.spire || seed % 4 === 1) { add(g, new THREE.ConeGeometry(cw * .55, H * .18, 8), std('#cfd4da', .3, .15), 0, cy + H * .09, 0); add(g, cyl(.12, H * .1), std('#cfd4da', .3, .15), 0, cy + H * .22, 0); }
+        else { caps.push(at(new THREE.BoxGeometry(cw * .5, H * .06, cd * .5), 0, cy + H * .03, 0)); add(g, cyl(.08, H * .07), dark, 0, cy + H * .095, 0); } }
+      else if (style === 'modern') { caps.push(at(new THREE.BoxGeometry(w * .55, 3.4, d * .55), 0, y0 + 1.7, 0)); if (o.spire) add(g, cyl(.15, H * .2), std('#cfd4da', .3, .15), 0, y0 + 3.4 + H * .1, 0); }
+      // NYC rooftop water tank(s) on the first setback
+      if (style !== 'slab' && seed % 2 === 0) { const tank = new THREE.Group(); tank.add(mesh(cyl(1.1, 2.4, 'y', 12).translate(0, 3.6, 0), std('#7a5a3c', .9))); tank.add(mesh(new THREE.ConeGeometry(1.2, .9, 12).translate(0, 5.25, 0), std('#4a3a2a', .9)));
+        [[-.7, -.7], [.7, -.7], [-.7, .7], [.7, .7]].forEach(([x, z]) => tank.add(mesh(cyl(.08, 2.4).translate(x, 1.2, z), dark))); const ty = H * (tiers === 1 ? 1 : .58); tank.position.set(W * .28, ty, D * .22); g.add(tank); }
+      if (ribs.length) merged(g, ribs, style === 'deco' ? trim : std('#9aa3ad', .4, .15)); if (caps.length) merged(g, caps, trim);
+      const lm = []; g.traverse(m => { if (m.isMesh && Array.isArray(m.material)) m.material.forEach(x => x.emissiveMap && lm.push(x)); }); g.userData.style = style; g.userData.night = k => lm.forEach(x => x.emissiveIntensity = (o.lit ?? .22) + k * 1.1); return g;
     }
     /* ---------------- bronze muzzle-loading cannon on a naval truck carriage — x = muzzle ---------------- */
     function oldCannon() {
@@ -2775,6 +2956,6 @@
     function sirenPole() { const g = new THREE.Group(), P = std('#6a6c6a', .5, .3), dk = std('#2a2a2a', .6); add(g, cyl(.12, 7, 'y', 8, .16), painted('#6a5a4a'), 0, 3.5, 0);
       const h = new THREE.Group(); h.position.y = 7.1; g.add(h); add(h, cyl(.35, .5, 'y', 14), P); [0, 1, 2, 3].forEach(i => { const c = add(h, new THREE.ConeGeometry(.3, .7, 12, 1, true).rotateZ(-Math.PI / 2), std('#7a7c7a', .4, .3, { side: THREE.DoubleSide }), .55, 0, 0); c.parent.remove(c); const pv = new THREE.Group(); pv.rotation.y = i * Math.PI / 2; pv.add(c); h.add(pv); });
       add(h, new THREE.ConeGeometry(.4, .3, 14), dk, 0, .4, 0); g.userData = { head: h }; return g; }
-    return { gantryCrane, steamLoco, flatWagon, camoNet, warship, warshipV1, greatSeal, greatSealV1, ekranoplan, ekranoplanV1, tunnel, cableTap, railGun, railGunV1, turtleSub, turtleSubV1, searchlight, searchlightV1, aaGun, aaGunV1, netCutter, radome, desk, periscope, torpedo, sirenPole, dazzleTex, stealthJetV1, pelicanBomb, skinnerBox, shell25, ammoCrate, abbeyRuins, cargoShip, portCrane, container, pickup60s, pickup60sV1, pickupUS, kombi, compactVan, sr71, jetTanker, iceBlock, iceCarrier, iceCarrierV1, protoHut, gameBoard, silkMap, printPress, parcel, pentagonBld, watchtower, barbedFence, u2, airliner, suburbHouse, streetLamp, hangar, bat, batV1, batCanister, fuelTank, barracks, dentalChair, classicBuilding, loftGeo, plate, stealthJet, samMissile, samLauncher, radarVan, mainframe, shelter, parachute, cipherSculpture, archiveShelf, gavel, flag, galleon, galleonV1, nutmeg, balance, dutchHouse, windmill, skyscraper, oldCannon, truck30s, lewisGun, homestead, windpump, wheatClump, drillShip, trawler, submarine, claw, stiltHouse, tent, helicopter, patrolBoat, patrolBoatV1, loudspeaker, reelRecorder, palm, jungleTree, fern, wheel, plane, dozer, compressor, fieldGun, gun25pdr, emu, pigeon, chicken, frozenChicken, bear, bearV2, bearSoft, landingCraft, winch, beachHut, umbrella, deckChair, rodGeo, stripeTex };
+    return { gantryCrane, steamLoco, flatWagon, camoNet, warship, warshipV1, greatSeal, greatSealV1, ekranoplan, ekranoplanV1, tunnel, cableTap, railGun, railGunV1, turtleSub, turtleSubV1, searchlight, searchlightV1, aaGun, aaGunV1, netCutter, radome, desk, periscope, torpedo, sirenPole, dazzleTex, stealthJetV1, pelicanBomb, skinnerBox, shell25, ammoCrate, abbeyRuins, cargoShip, portCrane, container, pickup60s, pickup60sV1, pickupUS, kombi, compactVan, sr71, jetTanker, iceBlock, iceCarrier, iceCarrierV1, protoHut, gameBoard, silkMap, printPress, parcel, pentagonBld, watchtower, barbedFence, u2, airliner, suburbHouse, streetLamp, hangar, bat, batV1, batCanister, fuelTank, barracks, dentalChair, classicBuilding, loftGeo, plate, stealthJet, samMissile, samLauncher, radarVan, mainframe, shelter, parachute, cipherSculpture, archiveShelf, gavel, flag, galleon, galleonV1, nutmeg, nutmegV1, balance, dutchHouse, windmill, skyscraper, skyscraperV1, oldCannon, truck30s, lewisGun, homestead, windpump, wheatClump, drillShip, drillShipV1, trawler, submarine, submarineV1, claw, clawV1, stiltHouse, tent, helicopter, patrolBoat, patrolBoatV1, loudspeaker, reelRecorder, palm, jungleTree, fern, wheel, plane, dozer, compressor, fieldGun, gun25pdr, emu, pigeon, chicken, frozenChicken, bear, bearV2, bearSoft, landingCraft, winch, beachHut, umbrella, deckChair, rodGeo, stripeTex };
   };
 })(typeof window !== 'undefined' ? window : globalThis);

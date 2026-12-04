@@ -65,5 +65,9 @@
     "perabot-mesin-tik": "assets/forma/perabot-mesin-tik.glb",
     "perabot-gantungan": "assets/forma/perabot-gantungan.glb",
     "perabot-telepon": "assets/forma/perabot-telepon.glb"
+  },
+  "style": {
+    "lens": true,
+    "fstop": 2.4
   }
 }

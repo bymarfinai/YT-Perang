@@ -74,5 +74,9 @@
     "ruang-ruang-perang": "assets/forma/ruang-ruang-perang.glb",
     "ruang-arsip-besar": "assets/forma/ruang-arsip-besar.glb",
     "perabot-telepon": "assets/forma/perabot-telepon.glb"
+  },
+  "style": {
+    "lens": true,
+    "fstop": 2.4
   }
 }

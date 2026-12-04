@@ -56,5 +56,9 @@
     "barang-jerigen": "assets/forma/barang-jerigen.glb",
     "barang-karung-rebah": "assets/forma/barang-karung-rebah.glb",
     "barang-tong": "assets/forma/barang-tong.glb"
+  },
+  "style": {
+    "lens": true,
+    "fstop": 2.4
   }
 }

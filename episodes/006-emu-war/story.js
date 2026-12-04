@@ -24,7 +24,7 @@ const tgun=PK.lewisGun();tgun.position.set(-1.9,2.05,0);tgun.scale.setScalar(1.2
 const gun=PK.lewisGun();gun.position.set(3.4,.72,-1.0);gun.rotation.y=Math.PI/2+.25;gun.scale.setScalar(1.3);scene.add(gun);
 const gunPos=V(3.4,.72,-1.0);
 // ammo crates + casings
-const crates=new THREE.Group();{barang('peti-tumpuk',{parent:crates,seed:61});barang('peti-kecil',{parent:crates,pos:[.45,1.0,.02],ry:.25,seed:62});
+const crates=new THREE.Group();{barang('peti-tumpuk',{parent:crates,seed:61});
   barang('peti-kecil',{parent:crates,pos:[1.95,0,.35],ry:.5,seed:64});barang('tong',{parent:crates,pos:[-.85,0,.3],seed:65});
   crates.position.set(2.2,0,.2);scene.add(crates)}
 /* set dressing (Forma kit) in the gun clearing: fuel drums, jerrycans, a sack */

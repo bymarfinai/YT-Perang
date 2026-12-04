@@ -6,7 +6,7 @@ TOWN.forEach(o=>o.visible=false);
 makeGround({kind:'grass',amp:.8,hill:14,pads:[[0,0,24],[-40,-10,18],[60,-20,40],[-80,0,12]],tufts:700,rocks:30,seed:24});
 // ---- downtown + suburbs (x=60) with switchable window lights ----
 const CT=V(60,0,-30);
-const towers=[[-14,-8,1.1],[-4,-14,1.6],[8,-10,1.2],[18,-16,1],[2,-24,1.3]].map(([dx,dz,s])=>{const b=PK.skyscraper?PK.skyscraper({h:Math.round(28*s),w:7,d:7,color:'#8a8f9a'}):PK.classicBuilding({w:12});b.position.set(CT.x+dx,0,CT.z+dz);scene.add(b);return b});
+const towers=[[-14,-8,1.1],[-4,-14,1.6],[8,-10,1.2],[18,-16,1],[2,-24,1.3]].map(([dx,dz,s])=>{const b=PK.skyscraper?PK.skyscraper({h:Math.round(28*s),w:7,d:7,style:'deco',seed:Math.round(dx+dz+40),lit:.9}):PK.classicBuilding({w:12});b.position.set(CT.x+dx,0,CT.z+dz);scene.add(b);return b});
 const hall=PK.classicBuilding({w:18});hall.position.set(CT.x-2,0,CT.z+4);scene.add(hall);
 const subHouses=[...Array(8)].map((_,i)=>{const h=formaActor(['fasad-amerika50','fasad-amerika50b','fasad-amerika50c'][i%3],{seed:240+i,lit:.7,night:1,tint:['#fff4e0','#e4f2ff','#ffe6dc','#f2ffe0'][i%4]});h.position.set(CT.x-24+i*7,0,CT.z+24.5+(i%2)*2);h.rotation.y=Math.PI;h.scale.setScalar(.74);scene.add(h);return h});
 const lampsS=[...Array(6)].map((_,i)=>{const l=PK.streetLamp(4.5);l.position.set(CT.x-20+i*8,0,CT.z+16);scene.add(l);return l});

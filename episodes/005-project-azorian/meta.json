@@ -68,5 +68,9 @@
     "barang-drum": "assets/forma/barang-drum.glb",
     "barang-drum-merah": "assets/forma/barang-drum-merah.glb",
     "barang-tali": "assets/forma/barang-tali.glb"
+  },
+  "style": {
+    "lens": true,
+    "fstop": 2.4
   }
 }

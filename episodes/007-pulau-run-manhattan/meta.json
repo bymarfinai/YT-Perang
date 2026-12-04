@@ -69,5 +69,9 @@
     "barang-karung": "assets/forma/barang-karung.glb",
     "barang-peti-rempah": "assets/forma/barang-peti-rempah.glb",
     "barang-tali": "assets/forma/barang-tali.glb"
+  },
+  "style": {
+    "lens": true,
+    "fstop": 2.4
   }
 }

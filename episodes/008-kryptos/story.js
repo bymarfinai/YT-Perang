@@ -6,8 +6,8 @@ TOWN.forEach(o=>o.visible=false);
 // ---- courtyard (origin) ----
 {makeGround({kind:'grass',amp:1.1,hill:14,pads:[[0,0,30],[-60,0,14],[60,0,18],[-60,40,15]],tufts:1500,rocks:40,seed:8});
   const plaza=mesh(new THREE.PlaneGeometry(26,18).rotateX(-Math.PI/2),M(rep(TX.stone,10,7),'#b9b2a4'),false,true);plaza.position.set(0,.02,2);scene.add(plaza);
-  const bld=PK.skyscraper({w:44,d:12,h:16,tiers:1,color:'#b8bec8'});bld.position.set(0,0,-22);scene.add(bld);
-  const bld2=PK.skyscraper({w:14,d:30,h:20,tiers:1,color:'#a9b0bb'});bld2.position.set(-30,0,-8);scene.add(bld2);
+  const bld=PK.skyscraper({w:44,d:12,h:16,style:'slab',seed:3});bld.position.set(0,0,-22);scene.add(bld);
+  const bld2=PK.skyscraper({w:30,d:14,h:20,style:'slab',seed:4});bld2.rotation.y=Math.PI/2;bld2.position.set(-30,0,-8);scene.add(bld2);
   scatter(PK.jungleTree(7,{leaf:'#5f8f4a',bark:'#6b5a46'}),[[-12,0,8,0,.8],[13,0,7,1,.9],[-16,0,-6,2,.8],[17,0,-7,3,.85],[8,0,14,4,.7],[-9,0,15,5,.75]]);
   const pool=mesh(new THREE.CylinderGeometry(2.6,2.6,.3,28),new THREE.MeshStandardMaterial({color:'#3a7aa0',roughness:.15}));pool.position.set(-7,.15,-4);scene.add(pool);
   const rim=mesh(new THREE.TorusGeometry(2.7,.15,6,28).rotateX(Math.PI/2),M(null,'#9a958c'));rim.position.set(-7,.3,-4);scene.add(rim)}
@@ -48,7 +48,18 @@ const doorsG=new THREE.Group();{const d=new THREE.MeshStandardMaterial({color:'#
 /* set dressing (Forma kit): archive cartons stacked on the floor + a trolley-side crate */
 [[-1.8,1.6,'kardus',.2],[-2.3,2.1,'kardus',-.3],[-1.95,1.85,'kardus-buka',.9],[2.2,1.8,'kardus',.5],[2.6,1.3,'peti-kecil',-.2],[-6.5,-1.0,'kardus',0],[-6.3,-1.4,'kardus',.4],[6.4,-1.2,'palet',.1],[6.4,-1.2,'kardus',.0]].forEach(([x,z,k,r],i)=>barang(k,{pos:[AR.x+x,k==='kardus'&&i===8?.144:0,AR.z+z],ry:r,seed:500+i}));
 const AU=V(-60,0,40);{const fl=mesh(new THREE.PlaneGeometry(24,24).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({color:'#5a2a2a',roughness:.7}),false,true);fl.position.copy(AU).setY(.02);scene.add(fl);
-  const dr=mesh(new THREE.BoxGeometry(14,6,.2),new THREE.MeshStandardMaterial({color:'#2a3a5a',roughness:.9}));dr.position.set(AU.x,3,AU.z-3);dr.scale.set(.8,.82,1);scene.add(dr)}
+  /* pleated velvet curtain behind the rostrum (was a flat blue board) */
+  const cg=new THREE.PlaneGeometry(12,5.6,96,1),cp=cg.attributes.position;for(let i=0;i<cp.count;i++){const x=cp.getX(i);cp.setZ(i,Math.sin(x*5.2)*.11+Math.sin(x*1.3)*.05)}cg.computeVertexNormals();
+  const dr=mesh(cg,new THREE.MeshStandardMaterial({color:'#6e1c26',roughness:.82,side:THREE.DoubleSide}));dr.position.set(AU.x,2.8,AU.z-3);scene.add(dr);
+  const val=mesh(new THREE.PlaneGeometry(12.4,.7,96,1).translate(0,0,0),new THREE.MeshStandardMaterial({color:'#8a2230',roughness:.8,side:THREE.DoubleSide}));val.position.set(AU.x,5.4,AU.z-2.85);scene.add(val);
+  const gold=new THREE.MeshStandardMaterial({color:'#c9a03a',roughness:.35,metalness:.15});[-5.9,5.9].forEach(x=>{const tie=mesh(new THREE.TorusGeometry(.22,.05,6,12),gold);tie.position.set(AU.x+x*.92,1.6,AU.z-2.85);scene.add(tie)});
+  /* bidders' chairs facing the rostrum, rope stanchions, and the lot on a glass-topped pedestal */
+  for(let r=0;r<3;r++)for(let c=0;c<5;c++){const k=formaActor('perabot-kursi',{seed:700+r*5+c});k.position.set(AU.x-3.2+c*1.6+(r%2)*.15,0,AU.z+3.0+r*1.4);k.rotation.y=Math.PI;scene.add(k)}
+  [-2.2,2.2].forEach(x=>{const st=new THREE.Group();st.add(mesh(new THREE.CylinderGeometry(.18,.22,.06,14),gold));st.add(mesh(new THREE.CylinderGeometry(.035,.035,1,8).translate(0,.5,0),gold));st.add(mesh(new THREE.SphereGeometry(.06,8,6).translate(0,1.02,0),gold));st.position.set(AU.x+x,0,AU.z+1.6);scene.add(st)});
+  {const rope=mesh(new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(V(AU.x-2.2,.95,AU.z+1.6),V(AU.x,.55,AU.z+1.6),V(AU.x+2.2,.95,AU.z+1.6)),20,.035,6),new THREE.MeshStandardMaterial({color:'#8a1a22',roughness:.7}));scene.add(rope)}
+  {const ped=new THREE.Group();ped.add(mesh(new THREE.BoxGeometry(.7,1.0,.7).translate(0,.5,0),new THREE.MeshStandardMaterial({color:'#e8e2d6',roughness:.6})));ped.add(mesh(new THREE.BoxGeometry(.8,.06,.8).translate(0,1.03,0),gold));
+   ped.add(mesh(new THREE.BoxGeometry(.4,.01,.5).rotateX(-.35).translate(0,1.12,0),new THREE.MeshStandardMaterial({color:'#f2ecd8',roughness:.9})));ped.add(mesh(new THREE.BoxGeometry(.66,.42,.66).translate(0,1.27,0),new THREE.MeshStandardMaterial({color:'#cfe6f2',transparent:true,opacity:.18,roughness:.05,depthWrite:false}),false,false));
+   ped.position.set(AU.x+2.6,0,AU.z-1.6);scene.add(ped)}}
 const lect=mesh(prof([[-.6,0],[.6,0],[.5,1.15],[-.5,1.15]],.6,.03),new THREE.MeshStandardMaterial({map:rep(TX.wood,1,1),color:'#7a5536',roughness:.8}));lect.position.set(AU.x,0,AU.z-1);scene.add(lect);
 const gav=PK.gavel();gav.position.set(AU.x+.25,1.18,AU.z-.9);gav.scale.setScalar(1.2);scene.add(gav);
 const auLight=new THREE.PointLight('#fff1d6',50,18,1.4);auLight.position.set(AU.x,4,AU.z+3);scene.add(auLight);

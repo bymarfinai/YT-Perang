@@ -69,5 +69,9 @@
   },
   "glb": {
     "fasad-belanda-kecil": "assets/forma/fasad-belanda-kecil.glb"
+  },
+  "style": {
+    "lens": true,
+    "fstop": 2.4
   }
 }

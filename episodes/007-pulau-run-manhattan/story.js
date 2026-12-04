@@ -47,8 +47,8 @@ const SMOKE=[...Array(40)].map(()=>{const m=new THREE.Mesh(new THREE.Icosahedron
 let _sm=0;function smoke(p,s,op=.55){if(_sm>=SMOKE.length)return;const m=SMOKE[_sm++];m.visible=true;m.position.copy(p);m.scale.setScalar(s);m.material.opacity=op}
 // giant nutmeg + balance with gold bars (a "showcase" on a plinth at x=-200)
 const SHOW=V(-200,0,0);{const fl=mesh(new THREE.CircleGeometry(30,40).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({color:'#2b2228',roughness:.6}),false,true);fl.position.copy(SHOW).setY(.6);scene.add(fl);
-  const pl=mesh(new THREE.CylinderGeometry(1.6,1.8,1.0,24),new THREE.MeshStandardMaterial({color:'#e8e2d6',roughness:.6}));pl.position.copy(SHOW).setY(1.1);scene.add(pl)}
-const showLight=new THREE.SpotLight('#fff2d8',200,30,.55,.5,1.2);showLight.position.set(SHOW.x+3,12,SHOW.z+6);showLight.target.position.set(SHOW.x,2,SHOW.z);scene.add(showLight,showLight.target);
+  const pl=mesh(new THREE.CylinderGeometry(1.6,1.8,1.0,24),new THREE.MeshStandardMaterial({color:'#5e4a3a',roughness:.55}));pl.position.copy(SHOW).setY(1.1);scene.add(pl)}
+const showLight=new THREE.SpotLight('#fff2d8',125,30,.55,.5,1.2);showLight.position.set(SHOW.x+3,12,SHOW.z+6);showLight.target.position.set(SHOW.x,2,SHOW.z);scene.add(showLight,showLight.target);
 const nut=PK.nutmeg();nut.position.set(SHOW.x,3.4,SHOW.z);scene.add(nut);
 const bal=PK.balance();bal.position.set(SHOW.x+6,.6,SHOW.z);bal.scale.setScalar(1.3);scene.add(bal);
 const goldM=new THREE.MeshStandardMaterial({color:'#e3bf55',roughness:.25,metalness:.6});const gold=new THREE.Group();[[0,0],[.5,0],[.25,.22]].forEach(([x,y])=>gold.add(mesh(prof([[-.22,0],[.22,0],[.16,.2],[-.16,.2]],.7,.02).translate(x-.25,y,0),goldM)));bal.userData.pans[0].add(gold);gold.position.y=-1.18;
@@ -63,10 +63,10 @@ const mill=PK.windmill();mill.position.set(NA.x+24,1.9,NA.z+2);NAH.add(mill);
 const naFort=new THREE.Group();{const st=M(rep(TX.stone,8,1),'#a89c88');[[0,-8,16,1],[0,8,16,1],[-8,0,1,16],[8,0,1,16]].forEach(([x,z,w,d])=>naFort.add(mesh(new THREE.BoxGeometry(w,2.4,d).translate(x,1.2,z),st)));
   [[-8,-8],[8,-8],[-8,8],[8,8]].forEach(([x,z])=>naFort.add(mesh(new THREE.CylinderGeometry(2,2.2,2.8,5).translate(x,1.4,z),st)));naFort.add(mesh(new THREE.CylinderGeometry(.08,.08,8,6).translate(0,4,0),new THREE.MeshStandardMaterial({color:'#5a4a3a'})));
   const fN=PK.flag('nl',2.4,1.5),fE=PK.flag('en',2.4,1.5);fN.position.set(0,7.3,0);fE.position.set(0,7.3,0);naFort.add(fN,fE);naFort.userData={fN,fE};naFort.position.set(NA.x+10,1.9,NA.z+8);NAH.add(naFort)}
-const SKY=new THREE.Group();scene.add(SKY);{const r=rng(77);for(let i=0;i<34;i++){const h=18+r()*55,b=PK.skyscraper({w:4+r()*4,d:4+r()*4,h,tiers:2+Math.floor(r()*2),spire:r()<.15,color:['#7c8ea6','#8f9aa8','#6e7d96','#a3aab6'][i%4]});b.position.set(NA.x-34+(i%9)*8+r()*2,1.9,NA.z+12-Math.floor(i/9)*9-r()*2);SKY.add(b)}}
+const SKY=new THREE.Group();scene.add(SKY);{const r=rng(77);for(let i=0;i<34;i++){const h=18+r()*55,b=PK.skyscraper({w:4+r()*4,d:4+r()*4,h,tiers:2+Math.floor(r()*2),spire:r()<.15,seed:i});b.position.set(NA.x-34+(i%9)*8+r()*2,1.9,NA.z+12-Math.floor(i/9)*9-r()*2);SKY.add(b)}}
 // ---- hook diorama (x=600): two miniature islands swapping places ----
 const DIO=V(600,0,0);const dioMan=new THREE.Group(),dioRun=new THREE.Group();scene.add(dioMan,dioRun);
-{const base=mesh(new THREE.CylinderGeometry(6,6.6,1.6,24),M(rep(TX.stone,6,1),'#8a8f96'));base.position.y=.2;dioMan.add(base);const r=rng(9);for(let i=0;i<14;i++){const b=PK.skyscraper({w:1+r(),d:1+r(),h:5+r()*12,tiers:2,spire:i===3});b.position.set((r()-.5)*8,1,(r()-.5)*7);dioMan.add(b)}
+{const base=mesh(new THREE.CylinderGeometry(6,6.6,1.6,24),M(rep(TX.stone,6,1),'#8a8f96'));base.position.y=.2;dioMan.add(base);const r=rng(9);for(let i=0;i<14;i++){const b=PK.skyscraper({w:5+r()*5,d:5+r()*5,h:25+r()*60,tiers:2+(i%2),spire:i===3,seed:i+40});b.scale.setScalar(.2);b.position.set((r()-.5)*8,1,(r()-.5)*7);dioMan.add(b)}
   const ri=island(4,1.3,{seed:5,plat:.5});dioRun.add(ri);const pl=PK.palm(3);pl.position.set(.5,1.2,0);dioRun.add(pl);const pl2=PK.palm(2.6);pl2.position.set(-1.2,1.2,.8);dioRun.add(pl2)}
 const stageDeck=new THREE.Group();{const w=new THREE.MeshStandardMaterial({map:rep(TX.wood,4,2),color:'#8a6a44',roughness:.9});stageDeck.add(mesh(new THREE.BoxGeometry(9,.6,5).translate(0,.7,0),w));
   for(let i=0;i<6;i++)stageDeck.add(mesh(new THREE.CylinderGeometry(.15,.15,3,8).translate(-4+i*1.6,-.6,(i%2?2.2:-2.2)),w));stageDeck.position.set(DIO.x+.6,0,15);scene.add(stageDeck)}
@@ -91,6 +91,8 @@ const DK=DIO.clone().add(V(.6,1.0,15));   /* top of the stage deck */
 /* set dressing (Forma kit): spice cargo on the stage deck + the New Amsterdam quay */
 [[-3.4,-1.7,'peti-rempah',.3],[-3.9,-.5,'karung',0],[-3.5,-.15,'karung',1],[3.65,-1.75,'tong',0],[3.05,-1.95,'tong',1],[3.7,1.55,'tali',0]].forEach(([x,z,k,r],i)=>barang(k,{pos:DK.clone().add(V(x,0,z)).toArray(),ry:r,seed:300+i}));
 [[-17,'tong'],[-16.2,'tong'],[-12,'peti-tumpuk'],[-4,'karung'],[-3.4,'karung'],[3,'peti'],[8.5,'tong'],[15,'peti-rempah'],[19,'tali']].forEach(([x,k],i)=>barang(k,{pos:[NA.x+x,1.9,NA.z+14.2+(i%2)*.6],ry:i*.7,seed:320+i,parent:NAH}));
+/* night smuggling shots: ship's lantern + cool moon fill so the deck reads (was nearly black) */
+const smugL=new THREE.PointLight('#ffb862',38,16,1.3);smugL.position.set(-17.5,4.2,17.5);scene.add(smugL);const smugM=new THREE.PointLight('#9fb6ff',22,40,1.1);smugM.position.set(-26,12,26);scene.add(smugM);
 const TD=PK.desk();TD.position.copy(DK).add(V(1.55,0,.6));TD.rotation.y=-.3;scene.add(TD);TD.visible=false;
 const tPaper=new THREE.Mesh(new THREE.PlaneGeometry(.34,.45).rotateX(-Math.PI/2),treatyCard.material);tPaper.position.set(0,.81,.02);TD.add(tPaper);
 const seal=new THREE.Group();{const b=new THREE.MeshStandardMaterial({color:'#6a3a20',roughness:.6});seal.add(mesh(new THREE.CylinderGeometry(.035,.045,.05,16).translate(0,.025,0),new THREE.MeshStandardMaterial({color:'#c9a03a',metalness:.6,roughness:.3})));seal.add(mesh(new THREE.CylinderGeometry(.02,.03,.16,10).translate(0,.13,0),b));seal.add(mesh(new THREE.SphereGeometry(.035,12,10).translate(0,.23,0),b))}TD.add(seal);
@@ -101,7 +103,11 @@ const sack=new THREE.Group();{const pts=[[0,0],[.2,.01],[.27,.12],[.26,.35],[.2,
  sack.add(mesh(new THREE.TorusGeometry(.07,.012,6,14).rotateX(Math.PI/2).translate(0,.6,0),new THREE.MeshStandardMaterial({color:'#6a5030'})));for(let i=0;i<5;i++){const n=PK.nutmeg();n.scale.setScalar(.05);n.position.set(.3+Math.cos(i*1.3)*.1,.04,.15+Math.sin(i*1.3)*.1);sack.add(n)}}
 sack.position.copy(DK).add(V(.6,0,.05));scene.add(sack);sack.visible=false;
 const sap=new THREE.Group();{sap.add(mesh(new THREE.CylinderGeometry(.35,.25,.5,14).translate(0,.25,0),new THREE.MeshStandardMaterial({color:'#a05a3a',roughness:.8})));sap.add(mesh(new THREE.CylinderGeometry(.03,.04,1.0,6).translate(0,1.0,0),new THREE.MeshStandardMaterial({color:'#5a4a2a'})));
-  for(let i=0;i<6;i++){const l=mesh(new THREE.SphereGeometry(.22,8,6),new THREE.MeshStandardMaterial({color:'#3f7a34',roughness:.8,flatShading:true}));l.scale.set(1,.3,.55);l.position.set(Math.cos(i)*.2,1.2+i*.1,Math.sin(i)*.2);l.rotation.y=i;sap.add(l)}scene.add(sap)}
+  /* nutmeg seedling: glossy elliptic leaves on short petioles, alternate up the stem; soil + burlap wrap on the pot rim */
+  const lf=new THREE.Shape();lf.moveTo(0,0);lf.quadraticCurveTo(.13,.18,0,.42);lf.quadraticCurveTo(-.13,.18,0,0);const lg=new THREE.ShapeGeometry(lf,8);{const p=lg.attributes.position;for(let j=0;j<p.count;j++)p.setZ(j,-Math.abs(p.getX(j))*.5)}lg.computeVertexNormals();
+  const lm=new THREE.MeshStandardMaterial({color:'#2f6a2c',roughness:.35,side:THREE.DoubleSide}),lm2=new THREE.MeshStandardMaterial({color:'#4f8a3c',roughness:.4,side:THREE.DoubleSide});
+  for(let i=0;i<11;i++){const y=.62+i*.085,a=i*2.4,l=mesh(lg,i%3?lm:lm2);l.position.set(Math.cos(a)*.03,y,Math.sin(a)*.03);l.rotation.set(-1.05+i*.03,a,0,'YXZ');l.scale.setScalar(.75+((i*7)%5)*.08-i*.02);sap.add(l)}
+  sap.add(mesh(new THREE.CylinderGeometry(.33,.33,.04,14).translate(0,.48,0),new THREE.MeshStandardMaterial({color:'#3a2a1e',roughness:1})));sap.add(mesh(new THREE.TorusGeometry(.34,.04,6,16).rotateX(Math.PI/2).translate(0,.5,0),new THREE.MeshStandardMaterial({color:'#9a8058',roughness:1})));scene.add(sap)}
 Object.assign(Y,{breda:makeYear('BREDA 1667'),crash:makeYear('HARGA RUNTUH'),stk:makeYear('SAHAM ↗'),pala:makeYear('1 KARUNG PALA'),abad:makeYear('ABAD 17'),run:makeYear('PULAU RUN'),km:makeYear('3 KM'),y64:makeYear('1664'),na:makeYear('NIEUW AMSTERDAM'),y67:makeYear('1667')});
 //@@STORY
 MUSIC_MODE='march';PRESET_B='golden';
@@ -195,6 +201,8 @@ function ambience0(t){return{engine:0,strain:0}}
   if(sid==='battle'){for(let i=0;i<12;i++){const ph=(t*.8+i/12)%1;smoke(V(-14+(i%3)*1.4,2+ph*3,16+(i%4)*.6-1),.6+ph*1.6,.5*(1-ph))}for(let i=0;i<8;i++){const ph=(t*.8+i/8)%1;smoke(V(26+(i%3)*2,2+ph*3,14),.6+ph*1.6,.5*(1-ph))}}
   if(sid==='capture'){for(let i=0;i<14;i++){const ph=(t*.8+i/14)%1;smoke(V(NA.x+16+(i%2)*10,2+ph*3,NA.z+38),.8+ph*2,.5*(1-ph))}}
   if(['dark1','dark2','dark3'].includes(sid)){for(let i=0;i<16;i++){const ph=(t*.3+i/16)%1;const h=VIL[i%4].position;smoke(V(h.x+Math.sin(i)*1.5,h.y+3+ph*8,h.z),1+ph*2.4,.4*(1-ph))}}
+  {const on=['smug1','smug2'].includes(sid);smugL.visible=smugM.visible=on}
+  {const ev=['today1','today2'].includes(sid)?1:0;if(SKY.userData.ev!==ev){SKY.userData.ev=ev;SKY.children.forEach(b=>b.userData.night?.(ev))}}
   // giant nutmeg spin + balance tips toward the nutmeg
   nut.rotation.y=t*.6;
   // New Amsterdam → Manhattan

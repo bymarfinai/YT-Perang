@@ -48,5 +48,9 @@
       128.483
     ]
   },
-  "credits": []
+  "credits": [],
+  "style": {
+    "lens": true,
+    "fstop": 2.4
+  }
 }
