@@ -2996,6 +2996,56 @@
     function sirenPole() { const g = new THREE.Group(), P = std('#6a6c6a', .5, .3), dk = std('#2a2a2a', .6); add(g, cyl(.12, 7, 'y', 8, .16), painted('#6a5a4a'), 0, 3.5, 0);
       const h = new THREE.Group(); h.position.y = 7.1; g.add(h); add(h, cyl(.35, .5, 'y', 14), P); [0, 1, 2, 3].forEach(i => { const c = add(h, new THREE.ConeGeometry(.3, .7, 12, 1, true).rotateZ(-Math.PI / 2), std('#7a7c7a', .4, .3, { side: THREE.DoubleSide }), .55, 0, 0); c.parent.remove(c); const pv = new THREE.Group(); pv.rotation.y = i * Math.PI / 2; pv.add(c); h.add(pv); });
       add(h, new THREE.ConeGeometry(.4, .3, 14), dk, 0, .4, 0); g.userData = { head: h }; return g; }
-    return { gantryCrane, steamLoco, flatWagon, camoNet, warship, warshipV1, greatSeal, greatSealV1, ekranoplan, ekranoplanV1, tunnel, cableTap, railGun, railGunV1, turtleSub, turtleSubV1, searchlight, searchlightV1, aaGun, aaGunV1, netCutter, radome, desk, periscope, torpedo, sirenPole, dazzleTex, stealthJetV1, pelicanBomb, skinnerBox, shell25, ammoCrate, abbeyRuins, cargoShip, portCrane, container, pickup60s, pickup60sV1, pickupUS, kombi, compactVan, sr71, jetTanker, iceBlock, iceCarrier, iceCarrierV1, protoHut, gameBoard, silkMap, printPress, parcel, pentagonBld, watchtower, barbedFence, u2, airliner, suburbHouse, streetLamp, hangar, bat, batV1, batCanister, fuelTank, barracks, dentalChair, classicBuilding, loftGeo, plate, stealthJet, samMissile, samLauncher, radarVan, mainframe, shelter, parachute, cipherSculpture, archiveShelf, gavel, flag, galleon, galleonV1, nutmeg, nutmegV1, balance, dutchHouse, windmill, skyscraper, skyscraperV1, oldCannon, truck30s, lewisGun, homestead, windpump, wheatClump, drillShip, drillShipV1, trawler, trawlerV1, submarine, submarineV1, claw, clawV1, stiltHouse, tent, helicopter, patrolBoat, patrolBoatV1, loudspeaker, reelRecorder, palm, jungleTree, fern, wheel, plane, dozer, compressor, fieldGun, gun25pdr, emu, pigeon, chicken, frozenChicken, bear, bearV2, bearSoft, landingCraft, winch, beachHut, umbrella, deckChair, rodGeo, stripeTex };
+
+    /* ---------------- V-2 (A4) 1:1 in metres, y = up, nozzle exit at y=0 (14.0 m long, Ø1.65 m, fin span 3.56 m). Generic test-paint checker, no insignia. ---------------- */
+    function v2(o = {}) { const g = new THREE.Group();
+      const pr = [[0, .6], [.25, .68], [1.2, .76], [2.6, .81], [4.2, .825], [8.2, .825], [9.6, .79], [10.9, .66], [12.1, .46], [13.1, .24], [13.7, .09], [14, 0]];
+      const c = document.createElement('canvas'); c.width = 512; c.height = 512; const x = c.getContext('2d'); x.fillStyle = o.light || '#efece4'; x.fillRect(0, 0, 512, 512); x.fillStyle = o.dark || '#1d1c1b';
+      x.fillRect(0, 0, 128, 512); x.fillRect(256, 0, 128, 512); x.fillStyle = o.light || '#efece4'; x.fillRect(0, 0, 128, 70); x.fillRect(256, 0, 128, 70); x.fillStyle = o.dark || '#1d1c1b'; x.fillRect(128, 0, 128, 70); x.fillRect(384, 0, 128, 70);
+      const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace;
+      const body = new THREE.LatheGeometry(pr.map(([y, r]) => new THREE.Vector2(r, y)), 32); add(g, body, new THREE.MeshStandardMaterial({ map: tx, roughness: .55, metalness: .1 }));
+      // panel rings + rivet lines
+      merged(g, [2.6, 4.2, 6.2, 8.2, 9.6].map(y => at(new THREE.TorusGeometry(pr.find(p => p[0] >= y)[1] + .004, .012, 4, 32).rotateX(Math.PI / 2), 0, y, 0)), std('#5a5854', .5, .2), false);
+      // 4 fins (root along the tail, swept trailing edge), with a rudder hinge line and antenna fairing on the tip
+      const fs = new THREE.Shape(); fs.moveTo(.6, 3.3); fs.lineTo(.6, .15); fs.lineTo(1.78, -.18); fs.lineTo(1.78, .5); fs.lineTo(1.15, 2.1); fs.closePath();
+      const fg = new THREE.ExtrudeGeometry(fs, { depth: .07, bevelEnabled: true, bevelSize: .02, bevelThickness: .02, bevelSegments: 1 }); fg.translate(0, 0, -.035);
+      const finM = new THREE.MeshStandardMaterial({ color: o.dark || '#1d1c1b', roughness: .55 });
+      for (let i = 0; i < 4; i++) { const f = mesh(fg.clone(), finM); f.rotation.y = i * Math.PI / 2 + Math.PI / 4; g.add(f);
+        const tip = mesh(cyl(.05, 1.0, 'y', 8), std('#2a2a28', .5)); tip.position.set(Math.cos(-(i * Math.PI / 2 + Math.PI / 4)) * 1.8, .25, Math.sin(-(i * Math.PI / 2 + Math.PI / 4)) * 1.8); g.add(tip); }
+      // nozzle + 4 graphite jet vanes
+      add(g, new THREE.CylinderGeometry(.42, .55, .6, 20, 1, true), std('#3a3634', .6, .3, { side: THREE.DoubleSide }), 0, .1, 0);
+      merged(g, [0, 1, 2, 3].map(i => { const b = new THREE.BoxGeometry(.04, .35, .22); b.translate(0, -.1, .25); b.rotateY(i * Math.PI / 2); return b; }), std('#222', .8));
+      g.userData.h = 14; return g; }
+    /* ---------------- Saturn V 1:1 in metres, y = up, engine bell exits at y=0 (≈110 m, Ø10.1 m). Generic: no flags, no lettering. ---------------- */
+    function saturnV(o = {}) { const g = new THREE.Group(), white = '#f2f1ec', blk = '#1c1c1c';
+      const paint = (rows) => { const c = document.createElement('canvas'); c.width = 256; c.height = 512; const x = c.getContext('2d'); x.fillStyle = white; x.fillRect(0, 0, 256, 512);
+        rows.forEach(([v0, v1, q]) => { x.fillStyle = blk; const y0 = 512 * (1 - v1), h = 512 * (v1 - v0); if (q === 'all') x.fillRect(0, y0, 256, h); else { x.fillRect(0, y0, 64, h); x.fillRect(128, y0, 64, h); } });
+        x.globalAlpha = .08; for (let i = 0; i < 40; i++) { x.fillStyle = '#000'; x.fillRect(0, i * 13, 256, 1); } const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return new THREE.MeshStandardMaterial({ map: t, roughness: .45, metalness: .08 }); };
+      const R = 5.05;
+      const sec = (y0, y1, r0, r1, mat, seg = 40) => { const m = mesh(new THREE.CylinderGeometry(r1, r0, y1 - y0, seg, 1, true), mat); m.position.y = (y0 + y1) / 2; g.add(m); return m; };
+      sec(5.8, 47.9, R, R, paint([[0, .3, 'q'], [.82, .9, 'q'], [.96, 1, 'all']]));            // S-IC: roll pattern low + forward skirt
+      sec(47.9, 73.3, R, R, paint([[0, .06, 'all']]));                                           // S-II
+      sec(73.3, 77.3, R, 3.3, paint([]));                                                         // interstage taper
+      sec(77.3, 95, 3.3, 3.3, paint([[0, .45, 'q']]));                                            // S-IVB
+      sec(95, 95.9, 3.3, 3.3, std('#d9d6cc', .5, .2));                                             // IU
+      sec(95.9, 104.4, 3.3, 1.96, paint([]));                                                     // SLA
+      sec(104.4, 108.8, 1.96, 1.96, std('#d8d8d4', .35, .5));                                      // SM
+      const cm = mesh(new THREE.ConeGeometry(1.96, 3.5, 32), std('#e8e8e4', .3, .5)); cm.position.y = 110.55; g.add(cm);
+      // launch escape tower: truss + motor + nose
+      const tw = []; for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2 + .4; tw.push(rodGeo(V(Math.cos(a) * .9, 112, Math.sin(a) * .9), V(Math.cos(a) * .25, 115, Math.sin(a) * .25), .05, 5)); } merged(g, tw, std('#d33a2a', .5));
+      add(g, cyl(.32, 4.2, 'y', 14), std('#e8e8e4', .4, .3), 0, 117.1, 0); add(g, new THREE.ConeGeometry(.32, 1.4, 14), std('#e8e8e4', .4, .3), 0, 119.9, 0);
+      // ring frames on every joint
+      merged(g, [5.8, 26, 47.9, 73.3, 95, 95.9].map(y => at(new THREE.TorusGeometry(y > 77 ? 3.31 : R + .02, .07, 4, 40).rotateX(Math.PI / 2), 0, y, 0)), std('#a9a69e', .5, .3), false);
+      // thrust structure skirt, 5 F-1 engines with fairings + 4 fins
+      sec(4.2, 5.8, R + .15, R, std('#3a3936', .6, .3));
+      const bell = new THREE.LatheGeometry([[0, 1.85], [1.2, 1.5], [3, 1.0], [4.6, .62], [5.6, .55]].map(([y, r]) => new THREE.Vector2(r, y)), 24); const bellM = std('#2e2c2a', .55, .45, { side: THREE.DoubleSide });
+      const eng = []; [[0, 0], ...[0, 1, 2, 3].map(i => [Math.cos(i * Math.PI / 2 + Math.PI / 4) * 3.3, Math.sin(i * Math.PI / 2 + Math.PI / 4) * 3.3])].forEach(([x, z]) => { const b = bell.clone(); b.translate(x, -1.4, z); eng.push(b); });
+      merged(g, eng, bellM); g.userData.nozzles = [[0, 0], ...[0, 1, 2, 3].map(i => [Math.cos(i * Math.PI / 2 + Math.PI / 4) * 3.3, Math.sin(i * Math.PI / 2 + Math.PI / 4) * 3.3])];
+      const fair = [], fin = []; for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2 + Math.PI / 4, x = Math.cos(a) * 4.6, z = Math.sin(a) * 4.6;
+        const f = new THREE.CylinderGeometry(1.25, 1.75, 9, 16); f.translate(x, 6, z); fair.push(f); const nose = new THREE.ConeGeometry(1.25, 2.2, 16); nose.translate(x, 11.6, z); fair.push(nose);
+        const sh = new THREE.Shape(); sh.moveTo(0, 0); sh.lineTo(3.2, -.8); sh.lineTo(3.2, 1.8); sh.lineTo(0, 5.6); sh.closePath(); const fg = new THREE.ExtrudeGeometry(sh, { depth: .25, bevelEnabled: false }); fg.translate(0, 1.6, -.125); fg.rotateY(-a); fg.translate(Math.cos(a) * 5.6, 0, Math.sin(a) * 5.6); fin.push(fg); }
+      merged(g, fair, std(white, .45, .08)); merged(g, fin, std(blk, .5));
+      g.userData.h = 120.6; return g; }
+    return { v2, saturnV, gantryCrane, steamLoco, flatWagon, camoNet, warship, warshipV1, greatSeal, greatSealV1, ekranoplan, ekranoplanV1, tunnel, cableTap, railGun, railGunV1, turtleSub, turtleSubV1, searchlight, searchlightV1, aaGun, aaGunV1, netCutter, radome, desk, periscope, torpedo, sirenPole, dazzleTex, stealthJetV1, pelicanBomb, skinnerBox, shell25, ammoCrate, abbeyRuins, cargoShip, portCrane, container, pickup60s, pickup60sV1, pickupUS, kombi, compactVan, sr71, jetTanker, iceBlock, iceCarrier, iceCarrierV1, protoHut, gameBoard, silkMap, printPress, parcel, pentagonBld, watchtower, barbedFence, u2, airliner, suburbHouse, streetLamp, hangar, bat, batV1, batCanister, fuelTank, barracks, dentalChair, classicBuilding, loftGeo, plate, stealthJet, samMissile, samLauncher, radarVan, mainframe, shelter, parachute, cipherSculpture, archiveShelf, gavel, flag, galleon, galleonV1, nutmeg, nutmegV1, balance, dutchHouse, windmill, skyscraper, skyscraperV1, oldCannon, truck30s, lewisGun, homestead, windpump, wheatClump, drillShip, drillShipV1, trawler, trawlerV1, submarine, submarineV1, claw, clawV1, stiltHouse, tent, helicopter, patrolBoat, patrolBoatV1, loudspeaker, reelRecorder, palm, jungleTree, fern, wheel, plane, dozer, compressor, fieldGun, gun25pdr, emu, pigeon, chicken, frozenChicken, bear, bearV2, bearSoft, landingCraft, winch, beachHut, umbrella, deckChair, rodGeo, stripeTex };
   };
 })(typeof window !== 'undefined' ? window : globalThis);
