@@ -5,7 +5,7 @@ CINE={light:{sun:1.5,hemi:.55,fill:.9,el:[10,26],exp:1.1},bloom:{amt:.45,th:1},g
 DIRECT={antic:true,eye:1};
 ENVOPT={particles:'leaves',birds:6,wind:1.2,clouds:false};
 TOWN.forEach(o=>o.visible=false);
-makeGround({kind:'grass',amp:1,hill:12,pads:[[0,-100,60]],tufts:600,rocks:10,seed:33});
+makeGround({kind:'grass',amp:1,hill:12,pads:[[0,-100,60]],tufts:0,rocks:0,seed:33});
 const canvasTex=(w,h,draw)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');draw(g);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t};
 // ================= HARBOUR world below the land (SY): sea, quay, Stockholm 1628 =================
 const SY=-200,SE=V(0,SY,0);const sea=makeSea({pos:SE,color:'#3a6070'});

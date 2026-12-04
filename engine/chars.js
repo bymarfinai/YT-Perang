@@ -97,6 +97,12 @@
     alri: {    // Indonesian navy sailor/officer 1960s: white uniform, white peaked cap (no insignia)
       coat: ['#f4f4f0', '#d4d4cc'], coatLen: 560, hat: 'peaked', hatC: ['#f4f4f0', '#c8c8c0'], buttons: '#d8b45a', belt: null, boots: ['#1e1b1b', '#0e0c0c'], pockets: true, glasses: false, scarf: null, strap: null,
     },
+    sultan: {  // 1890s Zanzibar royal (generic): white turban, long white robe, dark open coat with gold trim
+      coat: ['#2a3a5a', '#1c2840'], coatLen: 640, hat: 'turban', hatC: ['#f4f2ec', '#d4d0c4'], buttons: '#d8b45a', belt: '#c0302f', boots: ['#4a3a2a', '#2a1e14'], pockets: false, glasses: false, scarf: null, strap: null,
+    },
+    whiteofc: { // 1890s naval officer (generic): white tunic, white peaked cap
+      coat: ['#f2f0ea', '#d0cec6'], coatLen: 580, hat: 'peaked', hatC: ['#f2f0ea', '#c8c6be'], buttons: '#d8b45a', belt: null, boots: ['#1e1b1b', '#0e0c0c'], pockets: true, glasses: false, scarf: null, strap: null,
+    },
     astro: {   // 1969 moon-walker: white suit + white helmet (generic, no flags/patches)
       coat: ['#f2f1ec', '#cfcdc6'], coatLen: 600, hat: 'm1', hatC: ['#f4f4f0', '#c8c8c4'], strap: '#9a9a96', belt: '#b8b6ae', boots: ['#e8e6e0', '#b8b6ae'], pockets: true, glasses: false, scarf: null,
     },
@@ -246,6 +252,10 @@
 
   function hat(g, L, cx, top, w, h, s) {
     const [c1, c2] = L.hatC || ['#000', '#000'];
+    if (L.hat === 'turban') {   // wrapped cloth turban: stacked rolls
+      for (let i = 0; i < 3; i++) { const p = () => { g.beginPath(); g.ellipse(cx, top + 30 - i * 22, (.62 - i * .1) * w, .2 * h, (i % 2 ? .08 : -.08), 0, 7); }; celFill(g, p, c1, c2, [cx - .7 * w, top - 40, cx + .6 * w, top + 60], .5); p(); outline(g, 6); }
+      g.beginPath(); g.moveTo(cx - .5 * w, top + 36); g.quadraticCurveTo(cx, top + 50, cx + .5 * w, top + 30); g.lineWidth = 5; g.strokeStyle = c2; g.stroke();
+    }
     if (L.hat === 'beret') {
       const p = () => { g.beginPath(); g.ellipse(cx - 12, top + 10, .64 * w, .2 * h, -.16, 0, 7); };
       celFill(g, p, c1, c2, [cx - .7 * w, top - 30, cx + .6 * w, top + 50], .55); p(); outline(g, 7);

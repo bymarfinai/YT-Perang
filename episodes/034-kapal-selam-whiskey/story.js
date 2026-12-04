@@ -5,7 +5,7 @@ CINE={light:{sun:1.6,hemi:.55,fill:.9,el:[12,30],exp:1.1},bloom:{amt:.45,th:1},g
 DIRECT={antic:true,eye:1};
 ENVOPT={particles:'leaves',birds:6,wind:1.1,clouds:false};
 TOWN.forEach(o=>o.visible=false);
-makeGround({kind:'grass',amp:1,hill:12,pads:[[0,0,30]],tufts:500,rocks:10,seed:34});
+makeGround({kind:'grass',amp:1,hill:12,pads:[[0,0,30]],tufts:0,rocks:0,seed:34});
 const canvasTex=(w,h,draw)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');draw(g);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t};
 // ================= SURABAYA naval base (harbour world below the land, SY) =================
 const SY=-200;const sea=makeSea({pos:V(0,SY,0),color:'#2f6478'});
