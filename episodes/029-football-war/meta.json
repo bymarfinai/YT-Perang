@@ -1,0 +1,41 @@
+{
+  "no": 29,
+  "slug": "029-football-war",
+  "title": "Football War: Perang Seratus Jam Gara-gara Bola?",
+  "status": "built",
+  "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
+  "duration": null,
+  "sources": [
+    "https://en.wikipedia.org/wiki/Football_War",
+    "https://www.si.com/soccer/2019/06/03/football-war-honduras-el-salvador",
+    "https://www.pastemagazine.com/soccer/throwback-thursday-el-salvador-vs-honduras-june-26",
+    "https://www.grunge.com/433188/the-100-hour-war-explained",
+    "https://adst.org/?p=7215",
+    "https://en.wikipedia.org/wiki/El_Salvador_at_the_FIFA_World_Cup"
+  ],
+  "caption": "Perang gara-gara sepak bola? Bolanya cuma korek apinya. #OpaJenderal",
+  "hashtags": [
+    "#sejarah",
+    "#footballwar",
+    "#pialadunia",
+    "#faktaunik",
+    "#shorts"
+  ],
+  "vo_pending": true,
+  "music": "comic",
+  "note": "VO menyusul: voice.mp3 = hening, words.json = timing ESTIMASI dari tts.txt. Saat VO siap: tools/vo-cut.mjs lalu qa:shots, status ready.",
+  "glb": {
+    "perabot-meja-rapat": "assets/forma/perabot-meja-rapat.glb",
+    "perabot-telepon": "assets/forma/perabot-telepon.glb",
+    "fasad-adobe": "assets/forma/fasad-adobe.glb",
+    "barang-gerobak": "assets/forma/barang-gerobak.glb",
+    "barang-karung": "assets/forma/barang-karung.glb",
+    "barang-karung-rebah": "assets/forma/barang-karung-rebah.glb",
+    "barang-jerigen": "assets/forma/barang-jerigen.glb",
+    "fasad-adobe2": "assets/forma/fasad-adobe2.glb",
+    "mr-029-0": "assets/forma/mr-029-0.glb"
+  },
+  "style": {
+    "lens": true
+  }
+}

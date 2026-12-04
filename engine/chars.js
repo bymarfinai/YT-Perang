@@ -94,6 +94,12 @@
       coat: ['#a08a5c', '#7d6a44'], coatLen: 560, hat: 'slouch', hatC: ['#8a7550', '#665536'],
       glasses: false, scarf: null, strap: '#5a4330', belt: '#4a3626', boots: ['#3a2c26', '#1e1715'], pockets: true, buttons: '#c9a44f',
     },
+    fbA: {     // footballer 1969, white kit with blue trim (generic, no badges)
+      coat: ['#f4f2ec', '#d2cec2'], coatLen: 400, hat: null, belt: null, boots: ['#1e1e1e', '#0c0c0c'], pockets: false, glasses: false, scarf: null, buttons: null, strap: null,
+    },
+    fbB: {     // footballer 1969, blue kit (generic, no badges)
+      coat: ['#2f62b8', '#1f4486'], coatLen: 400, hat: null, belt: null, boots: ['#1e1e1e', '#0c0c0c'], pockets: false, glasses: false, scarf: null, buttons: null, strap: null,
+    },
     farmer: {  // 1930s farmer: wide-brim hat, checked shirt
       coat: ['#9c4a3a', '#7a3a2c'], coatLen: 520, hat: 'sunhat', hatC: ['#b89a62', '#8f7448'], stripes: '#6e2a22',
       glasses: false, scarf: null, strap: null, belt: '#4a3626', boots: ['#4a3a2e', '#241c16'], pockets: true, moustache: '#5a4a3a',
