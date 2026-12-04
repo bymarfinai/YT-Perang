@@ -11,5 +11,20 @@
     "https://www.popsci.com/technology/czech-hedgehog-tank-trap-ukraine/"
   ],
   "caption": "Senjata anti-tank paling ampuh di PD II… nggak dipaku ke tanah sama sekali. Ini kisah Czech hedgehog 🦔",
-  "hashtags": ["#sejarah", "#perangduniakedua", "#ww2", "#czechhedgehog", "#faktaunik", "#3danimation"]
+  "hashtags": [
+    "#sejarah",
+    "#perangduniakedua",
+    "#ww2",
+    "#czechhedgehog",
+    "#faktaunik",
+    "#3danimation"
+  ],
+  "glb": {
+    "fasad-ceko": "assets/forma/fasad-ceko.glb",
+    "fasad-ceko2": "assets/forma/fasad-ceko2.glb"
+  },
+  "style": {
+    "lens": true,
+    "fstop": 2.4
+  }
 }

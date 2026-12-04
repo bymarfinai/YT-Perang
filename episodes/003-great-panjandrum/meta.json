@@ -28,5 +28,19 @@
       68.43
     ]
   },
-  "credits": []
+  "credits": [],
+  "style": {
+    "lens": true,
+    "fstop": 2.4
+  },
+  "glb": {
+    "fasad-ceko": "assets/forma/fasad-ceko.glb",
+    "fasad-ceko2": "assets/forma/fasad-ceko2.glb",
+    "barang-karung-pasir": "assets/forma/barang-karung-pasir.glb",
+    "barang-peti-tumpuk": "assets/forma/barang-peti-tumpuk.glb",
+    "barang-drum": "assets/forma/barang-drum.glb",
+    "barang-drum-merah": "assets/forma/barang-drum-merah.glb",
+    "barang-tali": "assets/forma/barang-tali.glb",
+    "barang-peti-besar": "assets/forma/barang-peti-besar.glb"
+  }
 }

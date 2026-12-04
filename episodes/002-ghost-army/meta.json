@@ -20,5 +20,14 @@
     "#ghostarmy",
     "#faktaunik",
     "#3danimation"
-  ]
+  ],
+  "style": {
+    "lens": true,
+    "fstop": 2.4
+  },
+  "glb": {
+    "fasad-ceko": "assets/forma/fasad-ceko.glb",
+    "fasad-ceko2": "assets/forma/fasad-ceko2.glb",
+    "barang-peti": "assets/forma/barang-peti.glb"
+  }
 }
