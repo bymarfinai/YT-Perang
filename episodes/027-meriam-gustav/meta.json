@@ -46,5 +46,15 @@
   "style": {
     "lens": true,
     "fstop": 2
+  },
+  "glb": {
+    "barang-peti": "assets/forma/barang-peti.glb",
+    "barang-peti-besar": "assets/forma/barang-peti-besar.glb",
+    "barang-peti-kecil": "assets/forma/barang-peti-kecil.glb",
+    "barang-peti-tumpuk": "assets/forma/barang-peti-tumpuk.glb",
+    "barang-drum-merah": "assets/forma/barang-drum-merah.glb",
+    "barang-drum-olive": "assets/forma/barang-drum-olive.glb",
+    "barang-palet": "assets/forma/barang-palet.glb",
+    "barang-kardus": "assets/forma/barang-kardus.glb"
   }
 }

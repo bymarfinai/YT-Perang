@@ -72,7 +72,7 @@ const GB=V(0,0,120);{const sea=mesh(new THREE.PlaneGeometry(300,120).rotateX(-Ma
   const bch=mesh(new THREE.PlaneGeometry(300,30).rotateX(-Math.PI/2),M(rep(TX.sand,40,4),'#e3cf9e'),false,true);bch.position.set(GB.x,.03,GB.z+5);scene.add(bch)}
 const tw=PK.watchtower({h:6});tw.position.set(GB.x+8,0,GB.z+4);scene.add(tw);
 [-14,6].forEach(x=>{const f=PK.barbedFence(20);f.position.set(GB.x+x,0,GB.z+8);scene.add(f)});
-const bar1=PK.barracks({l:10,color:'#e8e2d2'});bar1.position.set(GB.x-6,0,GB.z-4);scene.add(bar1);const bar2=PK.barracks({l:8,color:'#ddd6c4'});bar2.position.set(GB.x+10,0,GB.z-6);scene.add(bar2);
+const bar1=formaBarracks({l:10,color:'#e8e2d2'});bar1.position.set(GB.x-6,0,GB.z-4);scene.add(bar1);const bar2=formaBarracks({l:8,color:'#ddd6c4'});bar2.position.set(GB.x+10,0,GB.z-6);scene.add(bar2);
 scatter(PK.palm(7),[[GB.x-16,0,GB.z+12,0,1],[GB.x-2,0,GB.z+13,1,.9],[GB.x+18,0,GB.z+11,2,1.1],[GB.x+24,0,GB.z+2,3,.9]]);
 // ---- characters + cards ----
 const gen1=charCard('officer',1.95),gen2=charCard('officer',1.9),gen3=charCard('tanker',1.9),sec=charCard('suit',1.9),gi1=charCard('gi',1.8);[gen1,gen2,gen3,sec,gi1].forEach(c=>scene.add(c));

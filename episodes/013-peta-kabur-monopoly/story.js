@@ -8,7 +8,7 @@ TOWN.forEach(o=>o.visible=false);
   const yard=mesh(new THREE.PlaneGeometry(60,30).rotateX(-Math.PI/2),M(rep(TX.sand,16,8),'#a8956c'),false,true);yard.position.set(0,.03,-10);scene.add(yard);
   scatter(PK.jungleTree(8,{leaf:'#3f5a35',bark:'#4a3a2e'}),[...Array(18)].map((_,i)=>{const r=rng(i+2);return[(r()-.5)*120,0,-40-r()*30,r()*6,.8+r()*.5]}))}
 [-20,0,20].forEach(x=>{const f=PK.barbedFence(20);f.position.set(x,0,4);scene.add(f)});[-1,1].forEach(k=>{const f=PK.barbedFence(28);f.rotation.y=Math.PI/2;f.position.set(k*30,0,-10);scene.add(f)});
-const huts=[];[[-12,-6],[0,-6],[12,-6],[-12,-18],[0,-18],[12,-18]].forEach(([x,z],i)=>{const h=PK.barracks({l:9,color:i%2?'#8a7458':'#7d6a50'});h.position.set(x,0,z);scene.add(h);huts.push(h)});
+const huts=[];[[-12,-6],[0,-6],[12,-6],[-12,-18],[0,-18],[12,-18]].forEach(([x,z],i)=>{const h=formaBarracks({l:9,color:i%2?'#8a7458':'#7d6a50'});h.position.set(x,0,z);scene.add(h);huts.push(h)});
 const towers=[-26,26].map(x=>{const t=PK.watchtower({h:6});t.position.set(x,0,5.6);scene.add(t);return t});
 const sbeam=new THREE.Mesh(new THREE.ConeGeometry(4,26,20,1,true),new THREE.MeshBasicMaterial({color:'#fff6d0',transparent:true,opacity:.12,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide}));sbeam.layers.set(L_FX);scene.add(sbeam);
 const sbeamL=new THREE.SpotLight('#fff3cf',0,60,.25,.5,1.1);scene.add(sbeamL,sbeamL.target);

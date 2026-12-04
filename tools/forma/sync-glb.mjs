@@ -7,6 +7,7 @@ for (const d of eps) {
   for (const m of src.matchAll(/formaActor\(\s*'([\w-]+)'/g)) keys.add(m[1]);
   for (const m of src.matchAll(/barang\(\s*'([\w-]+)'/g)) keys.add('barang-' + m[1]);
   for (const m of src.matchAll(/kit\s*:\s*'([\w-]+)'/g)) keys.add(m[1]);
+  if (/\bformaBarracks\(/.test(src)) keys.add('fasad-barak-kayu');
   if (/\bbarang\(/.test(src)) for (const k of Object.keys(ITEMS)) if (new RegExp(`['"]${k}['"]`).test(src)) keys.add('barang-' + k);   // barang(k,...) inside loops
   if (!keys.size) continue;
   const mp = `episodes/${d}/meta.json`, meta = JSON.parse(fs.readFileSync(mp, 'utf8')); meta.glb = meta.glb || {};

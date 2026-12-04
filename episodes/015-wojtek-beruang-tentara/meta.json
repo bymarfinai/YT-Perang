@@ -47,7 +47,12 @@
     "title": "Beruang yang Jadi Tentara di Perang Dunia II"
   },
   "glb": {
-    "bear": "assets/polyfork/bear-base.glb"
+    "bear": "assets/polyfork/bear-base.glb",
+    "barang-karung-pasir": "assets/forma/barang-karung-pasir.glb",
+    "barang-peti": "assets/forma/barang-peti.glb",
+    "barang-drum-olive": "assets/forma/barang-drum-olive.glb",
+    "barang-karung": "assets/forma/barang-karung.glb",
+    "barang-jerigen": "assets/forma/barang-jerigen.glb"
   },
   "credits": [
     "Bear by Polyfork (https://polyfork.dev/asset/bear-base), CC BY 4.0"

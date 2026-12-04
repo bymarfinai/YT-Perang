@@ -63,6 +63,8 @@ const flak=[[34,-33],[-14,40]].map(([x,z])=>{const g=PLACE(PK.aaGun(),x,z);g.use
 // rolling mist in 3 layers: far behind the position (depth), mid along the cutting, a thin low layer on the camera side
 makeMist([{c:GL(-10,0,-170),r:[240,60],n:30,s:[40,80],y:[1,8],op:.34,drift:1.4},{c:GL(-10,0,-40),r:[90,10],n:16,s:[12,22],y:[.3,3],op:.2},{c:GL(0,0,-60),r:[420,320],n:30,s:[60,130],y:[70,115],op:.5,drift:3},{c:GL(-10,0,30),r:[90,10],n:12,s:[8,14],y:[.3,2.2],op:.14}],{seed:27});
 // ---- EXPLAINER DIORAMA ("Bayangkan..."): a cut-away maquette on a table, seen isometric; Opa stands behind it at full scale ----
+/* set dressing (Forma kit) on the gun's ammunition siding: crate stacks, pallets, oil drums */
+[[-30,26,'peti-tumpuk',.25],[-26.5,27.5,'palet',.25],[-26.5,27.5,'peti-besar',.25,.144],[-22,25.5,'drum-olive',0],[-21.3,25.9,'drum-olive',.5],[-21.7,25.1,'drum-merah',.9],[-38,29,'peti',.4],[-37,29.6,'peti-kecil',.1]].forEach(([x,z,k,r,y=0],i)=>{const q=GL(x,0,z);barang(k,{pos:[q.x,y,q.z],ry:.25+r,seed:270+i})});
 const DZ=GL(-34,0,31.5),TOP=1.22,dio=new THREE.Group();dio.position.copy(DZ);dio.rotation.y=.25;scene.add(dio);dio.updateMatrixWorld(true);
 const DLV=v=>dio.localToWorld(v.clone()),DL=(x,y,z)=>dio.localToWorld(V(x,y,z)),AZ0=14;   // maquette frame = gun frame (yaw .25 ≈ 14°)
 {const tw=new THREE.MeshStandardMaterial({map:rep(TX.wood,3,2),color:'#8a6a48',roughness:.8});dio.add(mesh(new THREE.BoxGeometry(3.6,.08,2.4).translate(0,.86,0),tw));

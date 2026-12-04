@@ -9,8 +9,8 @@ TOWN.forEach(o=>o.visible=false);
   const mm=new THREE.MeshStandardMaterial({color:'#b0805a',roughness:1,flatShading:true});const ms=[];const r=rng(4);for(let i=0;i<12;i++){const h=new THREE.CylinderGeometry(10+r()*12,16+r()*14,6+r()*10,7);h.translate((r()-.5)*260,3,-90-r()*60);ms.push(h)}scene.add(mesh(mergeGeos(ms),mm,false,true));
   const sb=[];const r2=rng(8);for(let i=0;i<60;i++){const x=(r2()-.5)*80,z=(r2()-.5)*60;if(Math.abs(x)<20&&Math.abs(z)<16)continue;sb.push([x,0,z,r2()*6,.5+r2()*.6])}scatter(PK.wheatClump(),sb)}
 const tank=PK.fuelTank({l:7,r:1.5});tank.position.set(-7,0,-3);scene.add(tank);
-const barA=PK.barracks({l:12});barA.position.set(7,0,-6);scene.add(barA);
-const barB=PK.barracks({l:10,color:'#bfa880'});barB.position.set(17,0,3);barB.rotation.y=-Math.PI/2;scene.add(barB);
+const barA=formaBarracks({l:12});barA.position.set(7,0,-6);scene.add(barA);
+const barB=formaBarracks({l:10,color:'#bfa880'});barB.position.set(17,0,3);barB.rotation.y=-Math.PI/2;scene.add(barB);
 const trk=PK.truck30s();trk.position.set(-15,0,7);trk.rotation.y=.6;scene.add(trk);
 const crate=new THREE.Group();{const w=new THREE.MeshStandardMaterial({map:rep(TX.wood,1,1),color:'#a8865a',roughness:.85});crate.add(mesh(new THREE.BoxGeometry(1.4,.8,1).translate(0,.4,0),w));
   const sl=[];for(let i=0;i<4;i++)sl.push(new THREE.BoxGeometry(1.42,.06,.02).translate(0,.1+i*.2,.51));crate.add(mesh(mergeGeos(sl),new THREE.MeshStandardMaterial({color:'#7a5a36'}),false));
@@ -46,7 +46,7 @@ const CV=V(0,0,90);{const rm=new THREE.MeshStandardMaterial({color:'#8a6a4e',rou
   const mouth=mesh(new THREE.CircleGeometry(4.2,24,0,Math.PI),new THREE.MeshBasicMaterial({color:'#0c0806'}),false,false);mouth.position.set(CV.x,0,CV.z-2.6);scene.add(mouth);
   scatter(PK.fern(),[[CV.x-5,0,CV.z+1,0,1],[CV.x+5.4,0,CV.z+.6,1,1.2],[CV.x-7,0,CV.z-1,2,1.1]])}
 // ---- mock village for the Navy test (x=-60,z=-60) ----
-const MV=V(-60,0,-60);const mockA=PK.barracks({l:8,color:'#c9b48a'});mockA.position.set(MV.x,0,MV.z);scene.add(mockA);const mockB=PK.barracks({l:6,color:'#b89d72'});mockB.position.set(MV.x+9,0,MV.z+4);mockB.rotation.y=.8;scene.add(mockB);
+const MV=V(-60,0,-60);const mockA=formaBarracks({l:8,color:'#c9b48a'});mockA.position.set(MV.x,0,MV.z);scene.add(mockA);const mockB=formaBarracks({l:6,color:'#b89d72'});mockB.position.set(MV.x+9,0,MV.z+4);mockB.rotation.y=.8;scene.add(mockB);
 // ---- drop sky (x=-150, high) ----
 const DS=V(-150,45,0);const bomber=PK.plane({body:'#8b938c'});bomber.scale.setScalar(1.6);scene.add(bomber);const bomberL=new THREE.PointLight('#ffd6b0',90,30,1.2);bomberL.position.set(2,-5,6);bomber.add(bomberL);const dropCan=PK.batCanister();scene.add(dropCan);
 // ---- bats ----

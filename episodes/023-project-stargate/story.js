@@ -20,7 +20,7 @@ const env=cardMesh(420,300,.4,(g,s)=>{g.fillStyle='#d8c08a';g.fillRect(0,0,420,3
 const SO=V(40,0,0);makeRoom({pos:SO,w:11,d:9,h:4,wall:'#b9b4a0',wains:'#46423a',floor:'#5a5048',kit:'mr-023-1'});const sdesk=PK.desk({wood:'#3a2a1e'});sdesk.scale.setScalar(1.3);sdesk.position.set(SO.x,0,SO.z-1.4);scene.add(sdesk);
 const main=PK.mainframe?PK.mainframe():null;if(main){main.position.set(SO.x-3,0,SO.z-3.4);scene.add(main)}
 // ---- old wooden barracks HQ (x=70) ----
-const BX=V(70,0,-10);const bar=PK.barracks();bar.position.copy(BX);scene.add(bar);
+const BX=V(70,0,-10);const bar=formaBarracks();bar.position.copy(BX);scene.add(bar);
 const DRIP=[...Array(24)].map(()=>{const d=mesh(new THREE.SphereGeometry(.05,6,4).scale(1,1.8,1),new THREE.MeshStandardMaterial({color:'#9ac0d8',roughness:.1,transparent:true,opacity:.8}),false,false);d.visible=false;scene.add(d);return d});
 // ---- sea with the "new Soviet submarine" (SY=-200) ----
 const SY=-200;const sea=makeSea({pos:V(0,SY,0),color:'#24485e'});const sub=PK.submarine();sub.position.set(0,SY+.2,0);scene.add(sub);

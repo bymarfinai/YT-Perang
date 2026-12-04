@@ -150,6 +150,8 @@ export const STYLES = {
   /* small Central-European town houses (Czech town in 001): 1–2 storeys, ridge parallel to the street, pastel render */
   ceko: { bays: 2, bayW: 2.3, floors: 1, groundH: 3.4, depth: 6, sideBays: 2, wallCol: '#e8dcc2', trimCol: '#c9bda4', shutterCol: '#4a6a4c', roof: 'gable', pitch: .95, roofCol: '#9a4a30', dormers: 1, quoins: true, bands: false },
   ceko2: { bays: 3, bayW: 2.2, floors: 2, floorH: 2.9, groundH: 3.2, depth: 6.5, sideBays: 2, wallCol: '#e9cfa8', trimCol: '#cdb48c', shutterCol: '#6a3a2a', roof: 'gable', frontGable: true, pitch: 1.05, roofCol: '#8a3a28', quoins: false },
+  /* single-storey wooden barracks/hut on piers (replaces PK.barracks in 010/012/013/023): 4 bays × 2.9 m, 4.6 m deep */
+  'barak-kayu': { bays: 4, bayW: 2.9, floors: 1, groundH: 2.9, depth: 4.6, sideBays: 1, wall: 'planks', wallCol: '#b9a27a', frameCol: '#efe8da', trimCol: '#8a7a62', shutters: false, quoins: false, bands: false, cornice: false, roof: 'gable', roofMat: 'shingle', roofCol: '#4a4038', pitch: .5, chimney: true, arch: false, winW: 1.0, winH: 1.1 },
   toko: { bays: 3, floors: 3, shop: true, wallCol: '#d9c39a', trimCol: '#a89c86', roof: 'flat', parapet: true, quoins: false, shutters: true, chimney: false, doorBay: 0, arch: false },
   bunker: { bays: 3, bayW: 2.6, floors: 1, groundH: 3.2, wall: 'concrete', wallCol: '#8f8c84', trimCol: '#77746c', lowWin: true, winW: 1.0, shutters: false, quoins: false, bands: false, roof: 'flat', parapet: true, chimney: false, cornice: false, sideBays: 1, arch: false, plinth: false },
 };

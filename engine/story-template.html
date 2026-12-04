@@ -307,13 +307,18 @@ for(let side of [-1,1]){
   g.position.set(-22,0,-16);scene.add(g);
 }
 // trees — autumn
-function tree(x,z,s=1){
-  const g=new THREE.Group();
-  const tr=mesh(new THREE.CylinderGeometry(.13*s,.2*s,1.9*s,6),M(rep(TX.wood,.4,1),'#6b4a30'));tr.position.y=.95*s;g.add(tr);
-  const cols=['#e07a2a','#efa531','#c9502a','#e7c247','#d8661f','#a8b041'];
-  const n=3+Math.floor(R()*3);
-  for(let i=0;i<n;i++){const f=mesh(new THREE.IcosahedronGeometry((.8+R()*.5)*s,1),new THREE.MeshStandardMaterial({color:cols[Math.floor(R()*cols.length)],roughness:.95,flatShading:true}));
-    f.position.set((R()-.5)*1.1*s,(2.1+R()*1.1)*s,(R()-.5)*1.1*s);f.scale.y=.85;g.add(f)}
+function tree(x,z,s=1){   /* autumn deciduous tree: tapered trunk + forked limbs, canopy of lumpy noise-displaced clusters, darker underneath */
+  const g=new THREE.Group(),bark=M(rep(TX.wood,.4,1),'#5e4330');
+  const H=(2.0+R()*.6)*s;g.add(mesh(new THREE.CylinderGeometry(.1*s,.22*s,H,7).translate(0,H/2,0),bark));
+  const fam=[['#d8692a','#f0a03a','#b84a22'],['#e4b23a','#f2cf5a','#b8862a'],['#a8b041','#d2c64e','#7d8a32'],['#c9502a','#e07a2a','#8e3420']][Math.floor(R()*4)];
+  const n=4+Math.floor(R()*3),ca=new THREE.Color(),cb=new THREE.Color(),geos=[];
+  for(let i=0;i<n;i++){const a=i/n*6.28+R()*.6,rr=(i===0?0:.55+R()*.35)*s,y=H+(.4+R()*.9)*s,r0=(.75+R()*.45)*s;
+    if(i>0){const A=V(0,H*.75,0),B=V(Math.cos(a)*rr*.8,y-.25*s,Math.sin(a)*rr*.8),d=B.clone().sub(A),L=d.length(),lg=new THREE.CylinderGeometry(.04*s,.07*s,L,5).translate(0,L/2,0);lg.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(V(0,1,0),d.normalize()));lg.translate(A.x,A.y,A.z);g.add(mesh(lg,bark))}
+    const ge=new THREE.IcosahedronGeometry(r0,2),p=ge.attributes.position,c=new Float32Array(p.count*3);ca.set(fam[0]);cb.set(fam[1]);const dk=new THREE.Color(fam[2]);
+    for(let k=0;k<p.count;k++){const vx=p.getX(k),vy=p.getY(k),vz=p.getZ(k),nn=1+Math.sin(vx*5.1+i)*.09+Math.sin(vy*6.3+i*2)*.08+Math.sin(vz*4.7)*.07;p.setXYZ(k,vx*nn,vy*nn*.82,vz*nn);
+      const u=(vy/r0+1)/2,col=dk.clone().lerp(ca,Math.min(1,u*1.4)).lerp(cb,Math.max(0,u-.55)*1.6);c[k*3]=col.r;c[k*3+1]=col.g;c[k*3+2]=col.b}
+    ge.setAttribute('color',new THREE.BufferAttribute(c,3));ge.computeVertexNormals();ge.translate(Math.cos(a)*rr,y,Math.sin(a)*rr);geos.push(ge)}
+  const cm=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.92});g.add(mesh(mergeGeos(geos),cm));
   g.position.set(x,0,z);scene.add(g);return g;
 }
 for(let i=0;i<120;i++){
@@ -407,7 +412,8 @@ const spinParts=[];   // [object, radius] — rotate with track travel
 function mergeGeos(list){ // non-indexed concat of position/normal/uv
   const gs=list.map(g=>{const n=g.index?g.toNonIndexed():g;if(!n.attributes.uv){n.setAttribute('uv',new THREE.Float32BufferAttribute(new Float32Array(n.attributes.position.count*2),2))}return n});
   const out=new THREE.BufferGeometry();
-  for(const [k,sz] of [['position',3],['normal',3],['uv',2]]){let len=0;gs.forEach(g=>len+=g.attributes[k].array.length);const arr=new Float32Array(len);let o=0;gs.forEach(g=>{arr.set(g.attributes[k].array,o);o+=g.attributes[k].array.length});out.setAttribute(k,new THREE.BufferAttribute(arr,sz))}
+  const KS=[['position',3],['normal',3],['uv',2]];if(gs.every(g=>g.attributes.color&&g.attributes.color.itemSize===3))KS.push(['color',3]);
+  for(const [k,sz] of KS){let len=0;gs.forEach(g=>len+=g.attributes[k].array.length);const arr=new Float32Array(len);let o=0;gs.forEach(g=>{arr.set(g.attributes[k].array,o);o+=g.attributes[k].array.length});out.setAttribute(k,new THREE.BufferAttribute(arr,sz))}
   return out;
 }
 function grime(geo,y0=.35,y1=1.35,mud='#6e5d47'){const p=geo.attributes.position,a=[],c=new THREE.Color(),m=new THREE.Color(mud),w=new THREE.Color('#ffffff');
@@ -434,7 +440,7 @@ function formaDress(root,o={}){const rnd=rng(o.seed??1),groups=new Map(),inv=new
     let key=name+'|'+mat.color.getHexString();if(name==='glass')key+=rnd()<lit?'|lit':'|dark';
     if(!groups.has(key))groups.set(key,{mat,name,tx,list:[]});groups.get(key).list.push(geo)});
   while(root.children.length)root.remove(root.children[0]);const U=root.userData;U.litMats=[];
-  groups.forEach((gr,key)=>{let m;const col=gr.mat.color.clone();if(o.tint&&/plaster|stone|siding/.test(gr.name))col.multiply(new THREE.Color(o.tint));
+  groups.forEach((gr,key)=>{let m;const col=gr.mat.color.clone();if(o.tint&&/plaster|stone|siding|planks/.test(gr.name))col.multiply(new THREE.Color(o.tint));
     if(gr.name==='skyglass'){m=new THREE.MeshStandardMaterial({color:gr.mat.color,emissive:gr.mat.color.clone(),emissiveIntensity:o.sky??1.1,roughness:.2})}
     else if(gr.name==='glass'){m=new THREE.MeshStandardMaterial({color:'#28323d',roughness:.06,metalness:.35,emissive:new THREE.Color(o.litCol||'#ffb35a'),emissiveIntensity:0});if(key.endsWith('lit'))U.litMats.push(m)}
     else if(gr.tx){const t=TX[gr.tx[0]].clone();t.wrapS=t.wrapT=THREE.RepeatWrapping;t.needsUpdate=true;const c=col.clone().multiplyScalar(gr.name==='brick'||gr.name==='tiles'?1.0:1.35);m=new THREE.MeshStandardMaterial({map:t,color:c,roughness:gr.mat.roughness??.85,metalness:gr.mat.metalness??0})}
@@ -443,6 +449,8 @@ function formaDress(root,o={}){const rnd=rng(o.seed??1),groups=new Map(),inv=new
   U.night=k=>U.litMats.forEach(m=>m.emissiveIntensity=1.6*k);if(o.night)U.night(o.night);return root}
 function formaActor(key,o={}){const g=glbActor(key,o);if(/^ruang-/.test(key))g.userData.room=true;   /* hollow shell: furniture inside is expected, qa-clip skips it */
   GLB_READY.then(()=>{if(g.children[0])formaDress(g.children[0],o);g.userData.night=k=>g.children[0]?.userData.night?.(k)});g.userData.night=()=>{};return g}
+/* Forma barracks/hut (replaces PK.barracks; same footprint: long axis x = o.l, door on +z) */
+function formaBarracks(o={}){const g=formaActor('fasad-barak-kayu',{seed:o.seed??Math.round((o.l||12)*7),lit:.1,tint:o.color?new THREE.Color(o.color).lerp(new THREE.Color('#ffffff'),.35).getStyle():null});g.scale.set((o.l||12)/12.2,1,1);return g}
 /* small props from the Forma kit: barang('drum',{pos:[x,y,z],ry,s,parent}) — key resolves to 'barang-<key>' in meta.json glb */
 function barang(key,o={}){const g=formaActor('barang-'+key,{texScale:.4,seed:o.seed??1,...o});if(o.pos)g.position.set(...o.pos);if(o.ry)g.rotation.y=o.ry;if(o.s)g.scale.setScalar(o.s);(o.parent||scene).add(g);return g}
 function glbActor(key,o={}){const g=new THREE.Group();const U=g.userData;U.ready=false;

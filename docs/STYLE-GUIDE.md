@@ -354,3 +354,9 @@ User: "item kecil kaya box masih kotak-kotak", dan episode awal belum ikut skill
 - Template default world = kota 001 (jalan, alun-alun, gereja, bukit bunker, pantai, landak baja, tank). Prop 001 yang diparkir template (landak, bunker, Kašík, komandan tank, angka tahun) dipulihkan sekali di awal UPDATE.
 - Kartu kertas lama jadi benda fisik: 001 analogi motor = maket skuter di atas polisi tidur (di meja), Perjanjian München = kertas + cap lilin di meja. 002: kanvas di easel kayu, mesin rekam `PK.reelRecorder` di atas peti, panggung teater mini (tirai beludru, lampu kaki, tank karet, penonton helm), foto udara dan map RAHASIA tergeletak di meja. Kanvas kartu lama dipakai ulang sebagai tekstur (`card.userData.tex`).
 - Gaya Forma baru `ceko` (1 lantai, atap pelana sejajar jalan) dan `ceko2` (2 lantai, gevel depan) untuk kota Eropa Tengah.
+
+## 22. Sisa audit (4 Des 2026)
+- `PK.trawler` = side trawler 1:1 dari Arctic Corsair (57 × 10,2 m): haluan tinggi + whaleback, dek sumur rendah, gallows trawl kanan + otter board, anjungan di belakang tengah, cerobong miring, tiang depan + mizzen (×0,3). V1 disimpan. Dipakai 005 & 025.
+- `formaBarracks({l,color})` (engine) = fasad Forma `barak-kayu` menggantikan `PK.barracks` di 010/012/013/023 (tapak sama: sumbu panjang x, pintu di +z). `sync-glb` otomatis menambah `fasad-barak-kayu`.
+- Pohon kota default (template `tree()`): batang meruncing + dahan bercabang + kanopi bergumpal dengan noise dan gradasi warna (gelap di bawah). `mergeGeos` sekarang ikut menggabung atribut `color` kalau semua geometri punya.
+- Set dressing barang Forma di 015 (jerigen, drum, karung pasir) dan 027 (jalur amunisi).

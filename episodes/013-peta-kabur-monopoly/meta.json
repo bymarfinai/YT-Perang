@@ -60,5 +60,8 @@
   "style": {
     "lens": true,
     "fstop": 2.4
+  },
+  "glb": {
+    "fasad-barak-kayu": "assets/forma/fasad-barak-kayu.glb"
   }
 }

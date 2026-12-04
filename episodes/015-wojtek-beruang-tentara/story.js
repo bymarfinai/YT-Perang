@@ -15,6 +15,9 @@ const plFlag2=PK.flag('pl',1.6,1);plFlag2.position.set(CA.x-6,4.5,CA.z-3);scene.
 scatter(PK.palm(7),[[-60,0,-30,0,1],[-56,0,-36,1,.85],[26,0,-40,2,.9],[-70,0,10,3,1]]);
 const truck=PK.truck30s({body:'#6a6a4a'});truck.position.set(CP.x-8,0,CP.z+4);truck.rotation.y=.8;scene.add(truck);
 const crates=new THREE.Group();[[0,0,0],[.8,0,.1],[.4,.34,0],[-.9,0,-.3],[1.7,0,-.1],[1.2,.34,0]].forEach(([x,y,z],i)=>{const c=PK.ammoCrate();c.position.set(x,y,z);c.rotation.y=(i%2)*.1;crates.add(c)});crates.position.set(CA.x+1.6,0,CA.z+.6);scene.add(crates);
+/* set dressing (Forma kit) around the supply dump: jerrycans, fuel drums, a sandbag wall, sacks */
+[[3.4,.2,'jerigen',.3],[3.75,.35,'jerigen',-.2],[4.1,.15,'jerigen',.6],[-2.2,-1.1,'drum-olive',0],[-2.75,-.8,'drum-olive',.7],[-1.9,1.6,'karung',.4],[-1.4,1.9,'karung',-.3]].forEach(([x,z,k,r],i)=>barang(k,{pos:[CA.x+1.6+x,0,CA.z+.6+z],ry:r,seed:150+i}));
+for(let i=0;i<6;i++)barang('karung-pasir',{pos:[CA.x-1.2+i*.62,i>2?.14:0,CA.z-2.9+(i>2?.02:0)].map((v,j)=>j===0&&i>2?CA.x-1.2+(i-3)*.62+.31:v),ry:(i%2)*.06,seed:160+i});
 const crates2=crates.clone();crates2.position.set(CA.x-3.2,0,CA.z-2.2);crates2.rotation.y=.6;scene.add(crates2);
 // ---- Monte Cassino: ruined abbey on the hill + guns ----
 const abbey=PK.abbeyRuins({ruined:true,seed:9});abbey.scale.setScalar(.75);abbey.position.set(HILL[0],_gY(HILL[0],HILL[1])-.5,HILL[1]);abbey.rotation.y=.25;scene.add(abbey);
