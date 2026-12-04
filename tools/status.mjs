@@ -15,7 +15,7 @@ Status: \`idea\` → \`script\` → \`voiced\` → \`built\` → \`ready\` → \
 
 | No | Episode | Judul | Status | Durasi | MP4 lokal |
 |---:|---|---|---|---:|:-:|
-${rows.map(r => `| ${String(r.no ?? '').padStart(3, '0')} | \`${r.slug}\` | ${r.title || ''} | ${r.status}${r.vo_pending ? " · VO menyusul" : ""} | ${r.duration ? r.duration.toFixed(1) + ' s' : ''} | ${r.mp4 ? '✅' : ''} |`).join('\n')}
+${rows.map(r => `| ${String(r.no ?? '').padStart(3, '0')} | \`${r.slug}\` | ${r.title || ''} | ${r.hold ? "⛔ DITAHAN · " : ""}${r.status}${r.vo_pending && !r.hold ? " · VO menyusul" : ""} | ${r.duration ? r.duration.toFixed(1) + ' s' : ''} | ${r.mp4 ? '✅' : ''} |`).join('\n')}
 `;
 fs.writeFileSync(path.join(ROOT, 'EPISODES.md'), md);
 console.log(`${rows.length}/${TARGET} episode  ·  ` + STATUSES.map(k => `${k}:${count[k]}`).join('  '));
