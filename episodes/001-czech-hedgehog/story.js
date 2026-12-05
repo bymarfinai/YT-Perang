@@ -106,7 +106,7 @@ function rig(t){
   const P=(a,b,k)=>V(lerp(a[0],b[0],k),lerp(a[1],b[1],k),lerp(a[2],b[2],k));
   switch(s.id){
     // ---- HOOK: 0–5.8 s, three hard-hitting beats ----
-    case 'h1': r.pos=P([2.6,.42,1.8],[1.4,.3,1.0],sp);r.look=V(-8,1.25,-.2);r.fov=46;r.creep=.004;break;                     // tank charges the lens
+    case 'h1': r.pos=P([7.4,.62,2.1],[6.6,.58,1.9],sp);r.look=V(-1.6,.85,0);r.fov=32;r.creep=.004;break;  /* landak baja utuh di depan, tank menyerbu di belakangnya */
     case 'h2': r.pos=P([.6,.95,8.6],[.3,1.05,7.0],sp);r.look=V(-1.0,1.3,0);r.fov=40;r.roll=5;break;                         // flash-forward: it's lifted
     case 'h3': r.pos=P([4.3,.95,6.5],[3.95,.9,6.0],sp);r.look=V(.95,1.05,.6);r.fov=42;r.dof=.8;r.focus=V(1.9,1.2,1.3);r.creep=.003;break; // Opa: "not bolted down"
     case 'establish': r.pos=P([-26,13,24],[-18,11,20.5],sp);r.look=P([-8,1.5,-3],[-5,1.8,-4.5],sp);r.fov=46;r.creep=0;break;
@@ -116,14 +116,14 @@ function rig(t){
     case 'major1': r.pos=V(-.6,1.55,6.2);r.look=V(-1.2,1.3,1.7);r.dof=1;r.focus=V(-1.25,1.4,1.7);r.fov=36;break;
     case 'major2': r.pos=P([1.0,1.7,4.6],[.8,1.7,4.3],g);r.look=V(-1.2,1.6,1.7);r.dof=.9;r.focus=V(-1.25,1.6,1.7);r.fov=34;break;
     case 'major3': r.pos=V(-1.0,1.85,3.9);r.look=V(-1.25,1.8,1.7);r.dof=1;r.focus=V(-1.25,1.8,1.7);r.fov=32;r.creep=.007;break;
-    case 'beams1': r.pos=P([.4,2.3,8.2],[.2,2.1,7.6],g);r.look=V(-.45,.8,1.0);r.fov=44;break;
-    case 'beams2': r.pos=P([1.3,.5,5.2],[1.1,.48,4.8],g);r.look=V(-.95,1.0,1.1);r.fov=44;r.roll=4;break;
+    case 'beams1': r.pos=P([2.0,.8,4.2],[1.8,.75,3.9],g);r.look=V(-1.0,.95,1.3);r.fov=44;r.focus=V(.1,.2,1.0);r.fstop=4;break;  /* batang baja di depan, Mayor di belakangnya */
+    case 'beams2': r.pos=P([2.3,.55,2.7],[2.1,.52,2.45],g);r.look=V(-1.0,.95,1.2);r.fov=44;r.roll=4;r.focus=V(.35,.2,.25);r.fstop=4;break;  /* batang kedua di depan, Mayor di belakang */
     case 'beams3': r.pos=P([1.6,4.8,4.6],[1.2,4.4,4.0],g);r.look=V(-.2,.3,.4);r.fov=44;break;
     case 'assemble': {const a=-.2+.5*sp;r.pos=V(Math.sin(a)*5.6,1.5,Math.cos(a)*5.6);r.look=V(-.3,.85,0);r.dof=.8;r.focus=V(0,.8,0);r.fov=38;break}
-    case 'arrive1': r.pos=P([3.2,1.0,3.2],[3.0,1.1,3.5],sp);r.look=V(lerp(-16,-6,sp),1.3,0);r.fov=40;r.creep=.0015;break;
-    case 'arrive2': r.pos=V(tx+3.2,3.1,4.2);r.look=V(tx-.6,2.6,.3);r.fov=38;r.dof=.7;r.focus=V(tx-.8,3.2,.35);break;
+    case 'arrive1': {const xr=c.xr;r.pos=V(xr+10.5,.7,3.2);r.look=V(xr+1.5,1.4,0);r.fov=42;r.creep=0;break}  /* kamera ikut tank yang datang, tank besar di frame */
+    case 'arrive2': r.pos=P([3.6,.7,-3.6],[3.2,.65,-3.2],sp);r.look=V(-1.6,1.1,0);r.fov=42;r.roll=-3;break;  /* tank + landak baja yang didorong */
     case 'push': r.pos=V(.2,1.45,11.5);r.look=V(-1.4,1.1,0);r.fov=38;break;
-    case 'roll1': r.pos=P([.4,1.5,11.2],[.6,1.6,10.0],sp);r.look=V(-.6,1.25,0);r.fov=38;r.roll=4;break;
+    case 'roll1': r.pos=P([3.3,.45,2.6],[2.9,.42,2.2],sp);r.look=V(-.8,1.1,0);r.fov=42;r.roll=4;break;  /* sudut rendah depan, beda dari push */
     case 'roll2': r.pos=P([2.8,.5,4.8],[2.5,.45,4.4],sp);r.look=V(-.2,1.3,.2);r.fov=40;r.roll=-3;break;
     case 'analogy1': r.pos=P([6.5,1.9,8.3],[6.1,1.8,7.8],sp);r.look=V(2.6,1.35,3.0);r.fov=40;r.focus=V(3.0,1.2,3.4);r.roll=-3;break;
     case 'analogy2': r.pos=P([2.95,1.42,3.75],[2.75,1.3,3.45],sp);r.look=V(1.9,.98,2.4);r.fov=30;r.focus=V(1.9,.98,2.4);r.fstop=1.6;break;   /* push into the maquette: scooter beached on the bump */
