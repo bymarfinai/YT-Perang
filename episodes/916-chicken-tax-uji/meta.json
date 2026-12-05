@@ -1,0 +1,78 @@
+{
+  "no": 916,
+  "slug": "916-chicken-tax-uji",
+  "title": "[UJI] Chicken Tax: Perang Ayam yang Bikin Pikap Mahal — standar 001",
+  "status": "ready",
+  "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
+  "duration": null,
+  "sources": [
+    "https://en.wikipedia.org/wiki/Chicken_tax",
+    "https://www.wardsauto.com/news/archive-auto-ford-chicken-tax-fine-justice-department-tariffs-cargo-vans/709965/",
+    "https://www.consumerreports.org/cro/news/2009/09/ford-builds-transit-connect-passenger-vans-to-avoid-chicken-tax/index.htm",
+    "https://www.dailysignal.com/2015/11/30/tpp-to-roast-the-chicken-taxsomeday/"
+  ],
+  "caption": "Perang dagang soal ayam, korbannya mobil pikap. Sejak 1964. #OpaJenderal",
+  "hashtags": [
+    "#perangdagang",
+    "#tarif",
+    "#ekonomi",
+    "#otomotif",
+    "#shorts"
+  ],
+  "note": "VO belum ada (kredit ElevenLabs habis). voice.mp3 = placeholder hening, words.json = timing ESTIMASI dari narasi.txt. Saat VO siap: generate tts.txt dengan Tigor, 1 take -> ganti voice.mp3 + words.json (Scribe) -> npm run qa:shots NNN -> status ready.",
+  "fix": {
+    "lindon": "Lyndon",
+    "jonson": "Johnson",
+    "folkswagen": "Volkswagen",
+    "ciken": "Chicken",
+    "teks.": "Tax.",
+    "ditroit,": "Detroit,",
+    "trensit": "Transit",
+    "konek": "Connect",
+    "boltimor,": "Baltimore,"
+  },
+  "proper": [
+    "amerika",
+    "eropa",
+    "jerman",
+    "prancis",
+    "desember",
+    "presiden",
+    "lyndon",
+    "johnson",
+    "volkswagen",
+    "chicken",
+    "tax",
+    "detroit",
+    "ford",
+    "transit",
+    "connect",
+    "turki",
+    "baltimore"
+  ],
+  "engage": {
+    "badge": "OPA JENDERAL · #016",
+    "question": "Menurutmu tarif ini harusnya DICABUT atau DIPERTAHANKAN?",
+    "cta": "💬 tulis CABUT / TAHAN",
+    "dur": 3.8,
+    "pin_comment": "Tarif umur 60 tahun ini masih jalan. Adil atau tidak?",
+    "title": "Perang Ayam yang Bikin Pikap Mahal Sampai Sekarang"
+  },
+  "vo": {
+    "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
+    "model": "eleven_v4",
+    "take": "take4.mp3",
+    "cut": [
+      76.76,
+      149.87
+    ]
+  },
+  "glb": {
+    "fasad-belanda-kecil": "assets/forma/fasad-belanda-kecil.glb"
+  },
+  "style": {
+    "lens": true,
+    "fstop": 2.4
+  },
+  "hold": "Episode uji audit standar 001 (salinan 016), jangan diunggah"
+}
