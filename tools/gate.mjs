@@ -69,7 +69,7 @@ export async function checkEpisode(browser, slug) {
   const longCuts = cuts.slice(0, -1).filter(c => c.d > 5.2);
   const bigText = (src.match(/makeYear\(/g) || []).length;
   const cards = (src.match(/cardMesh\(/g) || []).length;
-  const flash = /simTime\s*\(/.test(src);
+  const flash = /simTime\s*\(/.test(src) || /FLASH_FWD\s*=\s*\[\s*'/.test(src); // simTime() atau deklarasi FLASH_FWD=['idHook'] (hook = cuplikan momen klimaks)
   const C = [];
   const add = (ok, warn, label, val) => C.push({ s: ok ? '✔' : warn ? '⚠' : '✖', label, val });
   add(beats.length >= 30, beats.length >= 26, 'Jumlah shot ≥ 30', `${beats.length}`);
@@ -98,7 +98,7 @@ export async function checkEpisode(browser, slug) {
     let tCheck = [clampT(b.t0 + Math.min(.3, b.d / 3)), clampT((b.t0 + b.t1) / 2)];
     if (info.say) {
       if (info.tw == null || info.tw < b.t0 - .05 || info.tw >= b.t1) row.problems.push(`kata "${info.say}" tidak diucapkan di shot ini (${info.tw ? info.tw.toFixed(1) + 's' : 'tak ketemu'})`);
-      else tCheck = [clampT(info.tw + .1), clampT((b.t0 + b.t1) / 2)];
+      else { const ta = clampT(info.tw + .35); tCheck = [ta, clampT(Math.max((b.t0 + b.t1) / 2, (ta + b.t1) / 2))]; } // dicek SETELAH kata diucapkan (+0,35 dtk: animasi pop selesai dulu)
     }
     row.tShow = tCheck[0]; row.say = info.say; row.d = b.d;
     for (const t of tCheck) {
