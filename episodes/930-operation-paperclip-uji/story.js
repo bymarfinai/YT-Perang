@@ -178,7 +178,7 @@ function rig(t){
     default: hostCam(r,O,false);r.pb='golden';
   }
   switch(s.id){ // [930] sudut kamera sub-shot
-    case 'ruins': O(TW,[10,3,14],[9,3.2,12.5],[-4,3,-4]);r.pb='storm';r.fill=1.5;r.fov=48;r.creep=0;break;
+    case 'ruins': O(TW,[3,4.4,16],[2.4,4.2,14.6],[-4,3,-4]);r.pb='storm';r.fill=1.5;r.fov=48;r.creep=0;break;
     case 'grab2': O(TW,[.9,1.7,4.2],[.8,1.7,3.7],[0,1.55,0]);r.pb='storm';r.fill=1.5;r.fov=36;break;
     case 'ship2': O(HB,[7.5,2.4,2],[7,2.5,1.4],[4,3,-5]);r.pb='night';r.fill=1.8;r.fov=40;break;
     case 'vb': O(PN,[6.6,1.7,8.6],[6.3,1.7,8.0],[3.4,1.5,3.2]);r.pb='day';r.fov=38;r.creep=0;break;

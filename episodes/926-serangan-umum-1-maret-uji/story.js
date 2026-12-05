@@ -128,7 +128,7 @@ function rig(t){
     case 'un2': O(UN,[2.6,1.4,1.2],[2.2,1.4,.8],[-.6,1.6,-3]);r.fov=44;break;
     case 'plan2': {const L=FT.clone().add(V(0,.04,0));r.pos=CAM.iso(L,lerp(-10,-18,sp),36,1.15);r.look=L;r.focus=L}break;
     case 'plan3': {const L=FT.clone().add(V(0,.04,0));r.pos=CAM.iso(L,lerp(62,56,sp),52,.85);r.look=L;r.focus=L}break;
-    case 'siren': O(V(YG.x+8,0,YG.z-8),[6,1.6,10],[5.2,1.8,8.8],[0,3.6,0]);r.fov=44;break;
+    case 'siren': O(V(YG.x+8,0,YG.z-8),[-5,3.4,-12],[-4.4,3.6,-10.8],[0,4.8,0]);r.fov=44;break;
     case 'attack2': O(YG,[-6,1.5,10],[-5,1.6,8],[1,1.8,2]);r.fov=46;break;
     case 'retreat2': O(YG,[2,1.6,-2],[2.4,1.7,-4],[5,1.6,-14]);r.fov=46;break;
     case 'radio2': O(JG,[11.6,1.5,0],[11.2,1.5,-.6],[9.8,1.4,-2.2]);r.fov=42;break;
