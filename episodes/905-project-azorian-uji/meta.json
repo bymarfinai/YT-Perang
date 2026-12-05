@@ -1,0 +1,77 @@
+{
+  "no": 905,
+  "slug": "905-project-azorian-uji",
+  "title": "[UJI] Project Azorian: Kapal Tambang Palsu Pencuri Kapal Selam — standar 001",
+  "status": "ready",
+  "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
+  "duration": null,
+  "sources": [
+    "https://en.wikipedia.org/wiki/Project_Azorian",
+    "https://www.cia.gov/stories/story/the-exposing-of-project-azorian",
+    "https://www.usni.org/magazines/proceedings/2010/december/wake-sunken-soviet-submarine"
+  ],
+  "caption": "Kapal tambang palsu, capit raksasa, dan kapal selam Soviet. #OpaJenderal",
+  "hashtags": [
+    "#sejarah",
+    "#perangdingin",
+    "#cia",
+    "#kapalselam",
+    "#shorts"
+  ],
+  "fix": {
+    "hawerd": "Howard",
+    "hyuz": "Hughes",
+    "eksplorer": "Explorer",
+    "klementain": "Clementine"
+  },
+  "proper": [
+    "cia",
+    "soviet",
+    "samudra",
+    "pasifik",
+    "howard",
+    "hughes",
+    "glomar",
+    "explorer",
+    "clementine",
+    "juli",
+    "amerika",
+    "k-129"
+  ],
+  "engage": {
+    "badge": "OPA JENDERAL · #005",
+    "question": "Menurutmu CIA dapat apa dari kapal selam itu?",
+    "cta": "💬 tebak di komentar",
+    "dur": 3.8,
+    "pin_comment": "CIA bilang 'tidak bisa mengonfirmasi maupun menyangkal'. Tebakanmu apa?",
+    "title": "CIA Curi Kapal Selam Soviet dari Dasar Laut"
+  },
+  "vo": {
+    "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
+    "model": "eleven_v4",
+    "take": "take1.mp3",
+    "cut": [
+      129.4,
+      201.87
+    ]
+  },
+  "credits": [],
+  "glb": {
+    "ruang-aula-pers": "assets/forma/ruang-aula-pers.glb",
+    "perabot-kursi": "assets/forma/perabot-kursi.glb",
+    "perabot-lampu-gantung": "assets/forma/perabot-lampu-gantung.glb",
+    "perabot-jam-dinding": "assets/forma/perabot-jam-dinding.glb",
+    "perabot-meja-rapat": "assets/forma/perabot-meja-rapat.glb",
+    "perabot-telepon": "assets/forma/perabot-telepon.glb",
+    "barang-peti": "assets/forma/barang-peti.glb",
+    "barang-peti-kecil": "assets/forma/barang-peti-kecil.glb",
+    "barang-drum": "assets/forma/barang-drum.glb",
+    "barang-drum-merah": "assets/forma/barang-drum-merah.glb",
+    "barang-tali": "assets/forma/barang-tali.glb"
+  },
+  "style": {
+    "lens": true,
+    "fstop": 2.4
+  },
+  "hold": "Episode uji audit standar 001 (salinan 005), jangan diunggah"
+}
