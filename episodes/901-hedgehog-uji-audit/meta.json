@@ -1,0 +1,31 @@
+{
+  "no": 901,
+  "slug": "901-hedgehog-uji-audit",
+  "title": "[UJI] Czech Hedgehog: senjata anti-tank yang nggak dipaku ke tanah — perbaikan audit",
+  "status": "built",
+  "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa) · eleven_v4 · take 1",
+  "duration": 67.32,
+  "sources": [
+    "https://en.wikipedia.org/wiki/Czech_hedgehog",
+    "https://english.radio.cz/node/8808285",
+    "https://www.popsci.com/technology/czech-hedgehog-tank-trap-ukraine/"
+  ],
+  "caption": "Senjata anti-tank paling ampuh di PD II… nggak dipaku ke tanah sama sekali. Ini kisah Czech hedgehog 🦔",
+  "hashtags": [
+    "#sejarah",
+    "#perangduniakedua",
+    "#ww2",
+    "#czechhedgehog",
+    "#faktaunik",
+    "#3danimation"
+  ],
+  "glb": {
+    "fasad-ceko": "assets/forma/fasad-ceko.glb",
+    "fasad-ceko2": "assets/forma/fasad-ceko2.glb"
+  },
+  "style": {
+    "lens": true,
+    "fstop": 2.4
+  },
+  "hold": "Episode uji perbaikan audit 001, jangan diunggah"
+}
