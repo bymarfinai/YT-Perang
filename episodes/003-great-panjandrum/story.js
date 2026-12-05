@@ -1,4 +1,5 @@
 //@@SET
+const NOTXT=()=>{const g=new THREE.Group();g.userData.noFit=1;return g}; /* [uji] teks dibuang demi layar bersih */
 // 003 — ported from the first-generation episode.html (tools/port-legacy.py + port-wrap.py), then restyled.
 CINE={light:{sun:1.6,hemi:.52,fill:.85,el:[12,24],exp:1.1},bloom:{amt:.42,th:1},grade:{split:.5,warm:.5,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.5,cool:.4},flash:"#ffe2b0",noHookFlash:true};
 ENVOPT={particles:"leaves",birds:8,wind:1.2,clouds:false};
@@ -121,7 +122,7 @@ const RC=new THREE.Group();{const red=new THREE.MeshStandardMaterial({color:'#d9
 scene.add(RC);RC.visible=false;
 const REM=new THREE.Group();{REM.add(mesh(new THREE.BoxGeometry(.12,.035,.08),new THREE.MeshStandardMaterial({color:'#5a5f66',roughness:.5})));REM.add(mesh(new THREE.CylinderGeometry(.003,.003,.15,4).translate(.04,.08,0),new THREE.MeshStandardMaterial({color:'#1b1a1c'})));[-.03,.02].forEach(x=>REM.add(mesh(new THREE.CylinderGeometry(.012,.012,.02,10).translate(x,.025,0),new THREE.MeshStandardMaterial({color:'#e8222e'}))))}
 scene.add(REM);REM.visible=false;
-Object.assign(Y,{cx:makeYear('DIBATALKAN'),rmt:makeYear('BYE, REMOT!'),y43:makeYear('1943'),m3:makeYear('3 M'),m2:makeYear('2 M'),ton:makeYear('2 TON'),t1:makeYear('THE GREAT'),t2:makeYear('PANJANDRUM'),m3b:makeYear('3 M'),y44:makeYear('1944')});
+Object.assign(Y,{cx:NOTXT(),rmt:NOTXT(),y43:makeYear('1943'),m3:NOTXT(),m2:NOTXT(),ton:NOTXT(),t1:NOTXT(),t2:makeYear('PANJANDRUM'),m3b:NOTXT(),y44:NOTXT()});
 //@@STORY
 MUSIC_MODE='comic';PRESET_B='golden';
 
@@ -229,6 +230,17 @@ function rig(t){
 const DIPS=[[t_hookEnd,"#0b0d14",.25],[A("januari"),"#0b0d14",.3],[A("proyeknya"),"#000000",.25]];
 const IRIS=[[A("bayangkan"),.5],[A("karena"),.5]];
 const FLASHES=[[T_BOOM,.18,.45]];
+
+// Narasi → Layar (STANDAR 001)
+const BX=(a,b)=>()=>[a,b],CR=subjBox(panj),WB=BX([30,0,WALLZ-6],[38,3.2,WALLZ-2]);
+const SUBJ={
+  h1:{say:'senjata',at:CR}, h2:{say:'dibuat',at:CR}, h3:{say:'tapi',at:CR}, y1943:{say:'1943',at:subjBox(Y.y43)}, wall1:{say:'menjebol',at:WB}, wall2:{say:'setinggi',at:BX([19,0,WALLZ-4],[24,3.2,WALLZ-1])}, wall3:{say:'setebal',at:WB},
+  reveal:{say:'roda',at:CR}, reveal2:{say:'masing-masing',at:CR}, drum:{say:'drum',at:CR}, drum2:{say:'peledak',at:CR}, rockets:{say:'roket',at:CR}, title:{say:'panjandrum',at:subjBox(Y.t2)},
+  secret:{say:'diam-diam',at:CR}, beach:{say:'pantai',at:BX([-16,0,-118],[0,2,-106])}, crowd:{say:'turis',at:BX([-14.3,.2,-112.3],[-11.7,1.7,-109.7])}, ignite:{say:'dinyalakan',at:CR}, speed:{say:'melaju',at:CR},
+  fail:{say:'mati',at:CR}, veer:{say:'berbelok',at:CR}, mods1:{say:'ditambah',at:CR}, mods2:{say:'ketiga',at:CR}, mods3:{say:'kemudi',at:BX([-8,0,-126],[0,3,-118])}, snap:{say:'putus',at:CR},
+  demo1:{say:'demo',at:BX([14,0,-105],[18,2.4,-101])}, demo2:{say:'petinggi',at:CR}, loose:{say:'lepas',at:CR}, turn:{say:'berbalik',at:CR}, duck:{say:'tiarap',at:BX([13,0,-105],[17,1.8,-102])},
+  boom:{say:'hancur',at:()=>{const b=runD(T_BOOM-T_DEMO);return [[b.x-3,0,b.z-3],[b.x+3,4,b.z+3]]}},
+};
 //@@SFX
 
 const SFX_EVENTS=[

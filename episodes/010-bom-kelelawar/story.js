@@ -1,5 +1,6 @@
 // 010 — Bat Bomb: incendiary bats that set their own test base on fire (Carlsbad, 1943).
 //@@SET
+const NOTXT=()=>{const g=new THREE.Group();g.userData.noFit=1;return g}; /* [uji] teks dibuang demi layar bersih */
 CINE={light:{sun:1.6,hemi:.5,fill:.85,el:[10,24],exp:1.1},bloom:{amt:.45,th:1},grade:{split:.5,warm:.5,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.4,cool:.3},flash:'#ffe2b0',noHookFlash:true};
 ENVOPT={indoor:[[-80,0,9]],particles:'dust',birds:3,wind:1.1,clouds:false};
 TOWN.forEach(o=>o.visible=false);
@@ -68,49 +69,13 @@ const letterCard=cardMesh(520,680,1.6,(g,s)=>{g.beginPath();g.roundRect(14,14,49
   if(n>7){g.font='italic 700 34px Georgia, serif';g.fillText('— drg.',300,620)}});
 letterCard.visible=false;scene.add(letterCard);
 const envCard=cardMesh(300,200,.6,(g)=>{g.fillStyle='#f4ecd8';g.fillRect(8,8,284,184);g.lineWidth=6;g.strokeStyle='#1b1519';g.strokeRect(8,8,284,184);g.beginPath();g.moveTo(8,8);g.lineTo(150,110);g.lineTo(292,8);g.stroke();g.fillStyle='#b3262c';g.beginPath();g.arc(150,110,18,0,7);g.fill()});redraw(envCard,{});envCard.visible=false;scene.add(envCard);
-const planCard=cardMesh(760,620,2.4,(g,s)=>{g.fillStyle='#24372c';g.beginPath();g.roundRect(10,10,740,600,20);g.fill();g.lineWidth=14;g.strokeStyle='#6b4a2e';g.stroke();g.strokeStyle='rgba(245,245,235,.9)';g.fillStyle='rgba(245,245,235,.9)';g.lineWidth=5;
-  g.beginPath();g.moveTo(60,90);g.lineTo(200,90);g.moveTo(110,70);g.lineTo(150,110);g.moveTo(170,80);g.lineTo(190,100);g.stroke();g.setLineDash([12,10]);g.beginPath();g.moveTo(140,110);g.quadraticCurveTo(220,220,300,260);g.stroke();g.setLineDash([]);
-  g.beginPath();g.ellipse(300,265,30,14,.5,0,7);g.stroke();for(let i=0;i<5;i++){const x=330+i*40,y=230+Math.sin(i)*30;g.beginPath();g.moveTo(x-16,y);g.lineTo(x,y+8);g.lineTo(x+16,y);g.stroke()}
-  for(let i=0;i<5;i++){const x=90+i*130,y=470;g.beginPath();g.rect(x,y,100,90);g.stroke();g.beginPath();g.moveTo(x-16,y);g.lineTo(x+50,y-50);g.lineTo(x+116,y);g.closePath();g.stroke();
-    if(s.st!=='plan'){g.fillStyle='#ffffff';g.beginPath();g.ellipse(x+50,y-20,14,8,0,0,7);g.fill();g.beginPath();g.moveTo(x+38,y-22);g.lineTo(x+22,y-34);g.lineTo(x+40,y-28);g.moveTo(x+62,y-22);g.lineTo(x+78,y-34);g.lineTo(x+60,y-28);g.fill()}
-    if(s.st==='fire'){g.fillStyle='#ff8a3a';g.beginPath();g.moveTo(x+20,y-10);g.quadraticCurveTo(x+30,y-90,x+50,y-60);g.quadraticCurveTo(x+60,y-110,x+80,y-10);g.closePath();g.fill();g.fillStyle='#ffe27a';g.beginPath();g.moveTo(x+38,y-14);g.quadraticCurveTo(x+48,y-60,x+62,y-14);g.closePath();g.fill()}}
-  g.font='900 46px Poppins, Arial';g.fillStyle='#f2c94c';g.save();g.translate(560,130);g.rotate(-.1);g.fillText('RENCANA',-110,0);g.restore()});
-planCard.visible=false;scene.add(planCard);
-const stampCard=cardMesh(560,620,2.0,(g,s)=>{cardPaper(g,560,620);g.fillStyle='rgba(27,21,25,.6)';for(let i=0;i<9;i++)g.fillRect(60,90+i*44,i%3===2?300:440,12);const k=s.k||0;if(k>0){g.save();g.translate(280,440);g.rotate(-.18);g.scale(1+(1-k)*1.4,1+(1-k)*1.4);g.globalAlpha=Math.min(1,k*1.5);
-  g.lineWidth=12;g.strokeStyle='#2e9a4a';g.strokeRect(-210,-58,420,116);g.fillStyle='#2e9a4a';g.font='900 72px Poppins, Arial';g.textAlign='center';g.textBaseline='middle';g.fillText('DISETUJUI',0,4);g.restore()}});
-stampCard.visible=false;scene.add(stampCard);
-const coolCard=cardMesh(560,560,1.9,(g,s)=>{cardPaper(g,560,560,'#e6f3fb');g.lineWidth=9;g.strokeStyle='#1b1519';g.fillStyle='#fff';g.beginPath();g.roundRect(70,80,70,380,35);g.fill();g.stroke();g.fillStyle='#3d6fb0';g.beginPath();g.arc(105,440,44,0,7);g.fill();g.stroke();g.fillRect(93,320,24,120);
-  [[150,200],[150,280],[150,360]].forEach(([x,y])=>{g.beginPath();g.moveTo(x-30,y);g.lineTo(x-10,y);g.stroke()});g.save();g.translate(340,300);g.fillStyle='#4a3428';g.beginPath();g.ellipse(0,0,70,90,0,0,7);g.fill();g.stroke();
-  g.beginPath();g.moveTo(-60,-60);g.lineTo(-90,-140);g.lineTo(-30,-80);g.moveTo(60,-60);g.lineTo(90,-140);g.lineTo(30,-80);g.fill();g.stroke();g.strokeStyle='#f4efe4';g.lineWidth=6;g.beginPath();g.arc(-25,-10,14,0,Math.PI);g.arc(25,-10,14,0,Math.PI);g.stroke();g.restore();
-  const z=(s.z||0);g.fillStyle='#3d6fb0';g.font='900 54px Poppins, Arial';['z','Z','Z'].forEach((c,i)=>{g.globalAlpha=Math.max(0,Math.min(1,(z*3-i)));g.fillText(c,410+i*36,180-i*50)});g.globalAlpha=1;
-  g.fillStyle='rgba(160,210,240,.7)';for(let i=0;i<14;i++){const x=200+((i*73)%300),y=70+((i*131)%420);g.beginPath();g.moveTo(x,y-10);g.lineTo(x,y+10);g.moveTo(x-9,y-5);g.lineTo(x+9,y+5);g.moveTo(x-9,y+5);g.lineTo(x+9,y-5);g.strokeStyle='#8fc7e8';g.lineWidth=4;g.stroke()}});
-coolCard.visible=false;scene.add(coolCard);
-const iceCard=cardMesh(640,520,2.0,(g,s)=>{cardPaper(g,640,520);g.lineWidth=8;g.strokeStyle='#1b1519';const ox=70,oy=110;g.fillStyle='#bfe3f6';g.beginPath();g.roundRect(ox-14,oy-14,528,300,24);g.fill();g.stroke();
-  for(let r=0;r<3;r++)for(let c=0;c<6;c++){const x=ox+c*84,y=oy+r*90;g.fillStyle='#e8f6fd';g.beginPath();g.roundRect(x,y,74,80,10);g.fill();g.stroke();if(s.bats){g.fillStyle='#4a3428';g.beginPath();g.ellipse(x+37,y+44,18,24,0,0,7);g.fill();g.beginPath();g.moveTo(x+24,y+26);g.lineTo(x+20,y+12);g.lineTo(x+32,y+22);g.moveTo(x+50,y+26);g.lineTo(x+54,y+12);g.lineTo(x+42,y+22);g.fill()}}
-  g.font='900 40px Poppins, Arial';g.textAlign='center';g.fillStyle='#3d6fb0';g.fillText(s.bats?'= TABUNG BOM':'CETAKAN ES',320,470)});
-iceCard.visible=false;scene.add(iceCard);
-const dogCard=cardMesh(660,600,2.1,(g,s)=>{cardPaper(g,660,600);g.lineWidth=9;g.strokeStyle='#1b1519';const st=s.st||'train';
-  const dog=(x,y,f)=>{g.save();g.translate(x,y);g.scale(f,1);g.fillStyle='#c98a4a';g.beginPath();g.ellipse(0,0,90,46,0,0,7);g.fill();g.stroke();[[-60,40],[-25,44],[30,44],[62,40]].forEach(([lx,ly])=>{g.beginPath();g.rect(lx-10,ly,20,60);g.fill();g.stroke()});
-    g.beginPath();g.moveTo(-86,-10);g.quadraticCurveTo(-130,-60,-120,-80);g.stroke();g.beginPath();g.ellipse(100,-46,50,40,0,0,7);g.fill();g.stroke();g.fillStyle='#7a4a2a';g.beginPath();g.ellipse(80,-84,16,32,-.4,0,7);g.fill();g.stroke();
-    g.fillStyle='#1b1519';g.beginPath();g.arc(112,-56,7,0,7);g.arc(150,-38,10,0,7);g.fill();g.fillStyle='#2b4a8a';g.fillRect(56,-8,30,14);g.restore()};
-  if(st==='train'){dog(250,360,1);g.fillStyle='#e8e2d2';g.beginPath();g.ellipse(500,390,60,20,0,0,7);g.fill();g.stroke();g.font='900 64px Poppins, Arial';g.fillStyle='#2e9a4a';g.fillText('✓',470,200)}
-  if(st==='thief'){dog(220,380,1);g.fillStyle='#3a3436';g.beginPath();g.ellipse(500,300,50,110,0,0,7);g.fill();g.stroke();g.fillStyle='#fbf4e4';g.beginPath();g.arc(500,160,46,0,7);g.fill();g.stroke();g.fillStyle='#1b1519';g.fillRect(456,140,88,22);g.beginPath();g.moveTo(560,250);g.lineTo(620,220);g.stroke();
-    g.font='900 48px Poppins, Arial';g.fillText('!',420,120)}
-  if(st==='bite'){dog(300,380,-1);g.fillStyle='#d2473a';g.save();g.translate(160,330);g.rotate(-.3);g.beginPath();g.ellipse(0,0,64,26,0,0,7);g.fill();g.stroke();g.beginPath();g.moveTo(-30,-14);g.lineTo(20,-30);g.lineTo(40,-6);g.stroke();g.restore();
-    g.fillStyle='#fbf4e4';g.beginPath();g.arc(520,170,46,0,7);g.fill();g.stroke();g.fillStyle='#1b1519';g.beginPath();g.arc(505,160,7,0,7);g.arc(535,160,7,0,7);g.fill();g.beginPath();g.ellipse(520,195,10,14,0,0,7);g.fill();g.fillStyle='#3d6fb0';g.beginPath();g.ellipse(520,330,52,100,0,0,7);g.fill();g.stroke();
-    g.fillStyle='#d2473a';g.beginPath();g.ellipse(580,470,40,16,0,0,7);g.fill();g.stroke();g.font='900 60px Poppins, Arial';g.fillStyle='#d23a2a';g.fillText('?!',570,110)}});
-dogCard.visible=false;scene.add(dogCard);
-const folderCard=cardMesh(620,520,2.0,(g,s)=>{g.lineWidth=9;g.strokeStyle='#1b1519';g.fillStyle='#d9b26a';g.beginPath();g.moveTo(30,80);g.lineTo(220,80);g.lineTo(250,40);g.lineTo(420,40);g.lineTo(440,80);g.lineTo(590,80);g.lineTo(590,490);g.lineTo(30,490);g.closePath();g.fill();g.stroke();
-  g.fillStyle='#f4efe4';g.fillRect(60,130,500,90);g.strokeRect(60,130,500,90);g.font='900 52px Poppins, Arial';g.textAlign='center';g.fillStyle='#1b1519';g.fillText('PROYEK X-RAY',310,195);
-  g.save();g.translate(310,330);g.fillStyle='#3a2a24';g.beginPath();g.ellipse(0,0,30,20,0,0,7);g.fill();[-1,1].forEach(k=>{g.beginPath();g.moveTo(k*20,-6);g.lineTo(k*100,-50);g.lineTo(k*86,0);g.lineTo(k*64,-8);g.lineTo(k*44,12);g.closePath();g.fill()});g.restore();
-  if(s.ok){g.save();g.translate(440,420);g.rotate(-.15);g.lineWidth=8;g.strokeStyle='#2e9a4a';g.strokeRect(-130,-40,260,80);g.fillStyle='#2e9a4a';g.font='900 46px Poppins, Arial';g.fillText('EFEKTIF',0,16);g.restore()}
-  const k=s.cancel||0;if(k>0){g.save();g.translate(310,330);g.rotate(-.25);g.scale(1+(1-k),1+(1-k));g.globalAlpha=Math.min(1,k*1.5);g.lineWidth=12;g.strokeStyle='#c0262c';g.strokeRect(-250,-60,500,120);g.fillStyle='#c0262c';g.font='900 74px Poppins, Arial';g.textBaseline='middle';g.fillText('DIBATALKAN',0,6);g.restore()}});
-folderCard.visible=false;scene.add(folderCard);
-const atomCard=cardMesh(620,520,2.0,(g,s)=>{g.lineWidth=9;g.strokeStyle='#1b1519';g.fillStyle='#8a9aa8';g.beginPath();g.moveTo(30,80);g.lineTo(220,80);g.lineTo(250,40);g.lineTo(420,40);g.lineTo(440,80);g.lineTo(590,80);g.lineTo(590,490);g.lineTo(30,490);g.closePath();g.fill();g.stroke();
-  g.fillStyle='#f4efe4';g.fillRect(60,130,500,90);g.strokeRect(60,130,500,90);g.font='900 52px Poppins, Arial';g.textAlign='center';g.fillStyle='#1b1519';g.fillText('PROYEK LAIN',310,195);
-  g.save();g.translate(310,345);g.strokeStyle='#1b1519';g.lineWidth=8;[0,1,2].forEach(i=>{g.save();g.rotate(i*Math.PI/3+(s.a||0));g.beginPath();g.ellipse(0,0,110,38,0,0,7);g.stroke();g.restore()});g.fillStyle='#d23a2a';g.beginPath();g.arc(0,0,20,0,7);g.fill();g.stroke();g.restore();
-  g.save();g.translate(470,110);g.rotate(.2);g.fillStyle='#c0262c';g.font='900 34px Poppins, Arial';g.fillText('PRIORITAS',0,0);g.restore()});
-atomCard.visible=false;scene.add(atomCard);
+const planCard=new THREE.Group(); /* [uji] kartu tak terpakai */
+const stampCard=new THREE.Group(); /* [uji] kartu tak terpakai */
+const coolCard=new THREE.Group(); /* [uji] kartu tak terpakai */
+const iceCard=new THREE.Group(); /* [uji] kartu tak terpakai */
+const dogCard=new THREE.Group(); /* [uji] kartu tak terpakai */
+const folderCard=new THREE.Group(); /* [uji] kartu tak terpakai */
+const atomCard=new THREE.Group(); /* [uji] kartu tak terpakai */
 makeMist([{c:V(0,0,-160),r:[260,50],n:22,s:[40,80],y:[1,8],op:.26},{c:V(0,0,-60),r:[380,300],n:20,s:[60,120],y:[70,110],op:.38,drift:3}],{seed:10});
 const bmat=c=>new THREE.MeshStandardMaterial({color:c,roughness:.7});
 // ---- planning table at the base: miniature wooden town → bats on the roofs → roofs on fire; then approval, cooling, the "ice tray" ----
@@ -145,7 +110,7 @@ const ADESK=PK.desk();ADESK.position.set(13.15,0,8.0);ADESK.rotation.y=-.2;scene
 {const fd=mesh(new THREE.BoxGeometry(.3,.02,.22),bmat('#d9b26a'));fd.position.set(.15,.81,.05);ADESK.add(fd)}
 const ATOM=new THREE.Group();{ATOM.add(mesh(new THREE.SphereGeometry(.09,16,12),new THREE.MeshBasicMaterial({color:'#ffb040',toneMapped:false})));[0,1.05,2.1].forEach(a=>{const g=new THREE.Group();g.rotation.y=a;const o=mesh(new THREE.TorusGeometry(.3,.008,6,48),new THREE.MeshBasicMaterial({color:'#9fe8ff',toneMapped:false}));o.rotation.x=1.2;g.add(o);ATOM.add(g)})}
 ATOM.position.set(13.15,2.05,8.0);ATOM.traverse(o=>o.layers.set(L_FX));scene.add(ATOM);ATOM.visible=false;
-Object.assign(Y,{ok:makeYear('DISETUJUI'),zz:makeYear('Zzz'),xr:makeYear('PROYEK X-RAY'),eff:makeYear('EFEKTIF'),cx:makeYear('DIBATALKAN'),atm:makeYear('BOM ATOM'),y42:makeYear('1942'),y43:makeYear('MEI 1943'),y44:makeYear('1944')});
+Object.assign(Y,{ok:NOTXT(),zz:NOTXT(),xr:makeYear('PROYEK X-RAY'),eff:NOTXT(),cx:NOTXT(),atm:NOTXT(),y42:makeYear('1942'),y43:NOTXT(),y44:NOTXT()});
 //@@STORY
 MUSIC_MODE='comic';PRESET_B='desert';
 const PROPER=new Set(['amerika','lytle','adams','gedung','putih','jepang','carlsbad','new','mexico','angkatan','laut','proyek','x-ray']);
@@ -157,7 +122,8 @@ const S=[[0,'h1'],[A('pakai'),'h2'],
   [A('mei'),'y43'],[A('uji'),'test'],[A('beberapa'),'loose'],[A('mereka'),'fly'],[A('lalu',4),'hide'],[A('tangki'),'tank'],[A('barak'),'barrack'],[A('untungnya'),'ignite'],[A('sialnya'),'sial'],[A('yang',2),'burn'],
   [A('bayangkan'),'dog'],[A('menangkap'),'thief'],[A('malah'),'bite'],[A('proyeknya'),'navy'],[A('proyek',1),'xray'],[A('tes'),'mock'],[A('tahun',2),'y44'],[A('dibatalkan'),'cancel'],[A('proyek',2),'atom'],
   [A('karena'),'final1'],[A('justru'),'final2'],[END+5,'end']];
-const HOST_SHOTS=['idea','odd','sial','dog','thief','bite','final1','final2'];
+const FLASH_FWD=['h1']; // hook = klimaks: pangkalan sendiri terbakar oleh kelelawar
+const HOST_SHOTS=['h2','idea','odd','sial','dog','thief','bite','final1','final2'];
 const GLIDE={letter:0.8,burnplan:0.8,odd:0.8,tray:0.8,loose:0.8,hide:0.8,tank:0.8,ignite:0.8,sial:0.8,dog:0.8,bite:0.8,xray:0.8,cancel:0.8,final1:0.8};
 CAP_HIDE.push([A('tahun',1),A('1942',1,true)],[A('mei'),A('1943',1,true)],[A('tahun',2),A('1944',1,true)],[A('disetujui'),A('disetujui',1,true)],[A('proyek',1),A('rei',1,true)],[A('efektif'),A('efektif',1,true)],[A('dibatalkan'),A('dibatalkan',1,true)],[A('proyek',2),A('lain',1,true)]);
 const DIPS=[[A('tahun',1),'#0b0d14',.22],[A('mei'),'#0b0d14',.22],[A('tahun',2),'#000000',.22]];
@@ -171,7 +137,7 @@ function rig(t){
   const HOSTCAM=()=>{O(Z,[3.9,1.8,14.4],[3.8,1.8,14.0],[3.5,2.0,8.4]);r.dof=.35;r.focus=V(2.7,1.6,9)};
   switch(s.id){
     case 'h1': O(Z,[-3,2.2,16],[1,2.8,14],[0,3.4,-4]);r.pb='dusk';r.fov=50;r.creep=0;break;
-    case 'h2': O(Z,[2.4,2.6,13],[2.2,2.6,12.6],[0,2.8,4]);r.pb='dusk';r.fov=40;r.dof=.6;r.focus=V(lerp(-1.2,1.6,p),2.9,lerp(2,10.4,p));break;
+    case 'h2': O(Z,[1.4,2.2,14.2],[1.2,2.2,13.8],[1.9,2.0,7]);r.pb='dusk';r.fov=46;r.dof=.6;r.focus=V(lerp(-1.2,1.6,p),2.9,lerp(2,10.4,p));break;
     case 'y42': O(GB,[-12,3,34],[-10,3.2,31],[0,7,0]);r.fov=48;r.creep=0;break;
     case 'dentist': O(DO,[-1.6,1.6,4.6],[-1.4,1.6,4.2],[.4,1.4,-.6]);r.preset=0;r.fov=42;break;
     case 'letter': O(DO,[-2.2,1.85,3.8],[-2.2,1.85,3.5],[-2.2,1.8,.9]);r.preset=0;r.fov=40;r.creep=.004;break;
@@ -190,7 +156,7 @@ function rig(t){
     case 'tray': O(V(-13,0,13),[3.2,2.6,3.8],[2.8,2.4,3.4],[0,1.4,0]);r.fov=40;break;
     case 'ice': O(Z,[3.5,1.8,8.7],[3.45,1.75,8.45],[3.45,.95,7.2]);r.fov=40;break;
     case 'y43': O(Z,[-10,4,26],[-8,4,23],[0,4.6,-4]);r.fov=48;r.creep=0;break;
-    case 'test': O(Z,[3.2,1.8,9.4],[2.9,1.8,8.8],[.3,1.3,1.6]);r.fov=42;break;
+    case 'test': O(Z,[4.4,1.9,11.6],[4.1,1.9,11],[.4,1.3,1.6]);r.fov=44;break;
     case 'loose': O(Z,[2.6,1.3,7.4],[2.3,1.5,6.8],[0,1.9,1]);r.fov=48;r.creep=0;break;
     case 'fly': O(Z,[6,3,9],[4,3.4,8],[-5,2.6,-1]);r.fov=48;r.creep=0;break;
     case 'hide': O(Z,[-1,1.6,7],[-1.4,1.6,6.2],[-6,1.4,-2]);r.fov=44;break;
@@ -200,11 +166,11 @@ function rig(t){
     case 'sial': HOSTCAM();r.pb='dusk';break;
     case 'burn': O(Z,[0,3,20],[-1,3.6,18],[0,3,-3]);r.pb='dusk';r.fov=50;r.creep=0;r.roll=-3;break;
     case 'dog': case 'thief': case 'bite': O(Z,[3.5,1.6,14.0],[3.45,1.6,13.6],[3.4,1.2,8.4]);r.pb='dusk';r.fov=40;break;
-    case 'navy': O(Z,[14.6,1.7,13.2],[14.4,1.7,12.8],[12.6,1.7,8.6]);r.fov=40;r.preset=.4;break;
+    case 'navy': O(Z,[14.6,1.7,14.4],[14.4,1.7,14],[12.4,1.5,8.6]);r.fov=48;r.preset=.4;break;
     case 'xray': O(Z,[12.9,1.8,13.4],[12.85,1.8,13.0],[12.5,1.55,8.4]);r.fov=40;r.preset=.4;break;
     case 'mock': O(MV,[10,3,18],[8,3.4,16],[2,2,0]);r.fov=46;r.creep=0;break;
     case 'y44': O(Z,[0,3,22],[0,3.4,20],[0,5,-4]);r.preset=.4;r.fov=48;r.creep=0;break;
-    case 'cancel': case 'atom': O(Z,[13.0,1.9,13.8],[12.95,1.9,13.4],[12.7,1.8,8.4]);r.fov=40;r.preset=.4;break;
+    case 'cancel': case 'atom': O(Z,[13.2,1.9,14.8],[13.15,1.9,14.4],[12.5,1.5,8.4]);r.fov=48;r.preset=.4;break;
     case 'final1': HOSTCAM();r.preset=.4;break;
     case 'final2': O(Z,[3.3,1.85,12.2],[3.25,1.85,12.0],[2.95,1.95,9.0]);r.fov=36;r.creep=.004;r.preset=.4;break;
     default: O(Z,[3.6,1.9,14],[8,6,24],[1,2,0]);r.preset=.4;r.fov=46;r.creep=0;
@@ -212,6 +178,17 @@ function rig(t){
   r.fov*=Math.max(.72,1-r.creep*lt*FPS);
   return {...r,shot:s};
 }
+
+// Narasi → Layar (STANDAR 001)
+const BX=(a,b)=>()=>[a,b];
+const SUBJ={
+  h1:{say:'membakar',at:BX([-6,0,-10],[6,7,2])}, y42:{say:'1942',at:subjBox(Y.y42)}, dentist:{say:'dokter',at:subjBox(chair)}, letter:{say:'surat',at:subjBox(letterCard)}, gov:{say:'gedung',at:subjBox(gov)},
+  strap:{say:'api',at:subjBox(heroBat)}, swarm:{say:'jutaan',at:subjBox(swarmG)}, drop:{say:'lepaskan',at:subjBox(bomber)}, plan:{say:'kota-kota',at:subjBox(TOWNM)}, roof:{say:'atap-atap',at:subjBox(TOWNM)}, burnplan:{say:'terbakar',at:subjBox(TOWNM)},
+  stamp:{say:'disetujui',at:subjBox(stamp)}, cave:{say:'gua',at:BX([CV.x-6,0,CV.z-6],[CV.x+6,8,CV.z+2])}, cool:{say:'didinginkan',at:subjBox(icebox)}, tray:{say:'dimasukkan',at:subjBox(can)}, ice:{say:'cetakan',at:BX([3.3,.9,7.05],[3.6,1.05,7.35])},
+  y43:{say:'mei',at:BX([-6,0,-8],[6,6,0])}, test:{say:'karlsbed',at:subjBox(boss)}, loose:{say:'lepas',at:subjBox(tank)}, fly:{say:'terbang',at:subjBox(tank)}, hide:{say:'bersembunyi',n:2,at:subjBox(tank)}, tank:{say:'tangki',at:subjBox(tank)},
+  barrack:{say:'barak',at:BX([5,0,-6],[10,4,-1])}, ignite:{say:'terbukti',at:subjBox(tank)}, burn:{say:'terbakar',n:2,at:BX([-6,0,-6],[6,6,2])}, navy:{say:'angkatan',at:subjBox(adm)}, xray:{say:'eks',at:subjBox(Y.xr)},
+  mock:{say:'tes',at:BX([MV.x-6,0,MV.z-6],[MV.x+6,6,MV.z+6])}, y44:{say:'1944',at:BX([-6,0,-8],[6,6,0])}, cancel:{say:'dibatalkan',at:subjBox(adm)}, atom:{say:'atom',at:subjBox(adm,ATOM)},
+};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>{S.whoosh(w);S.thud(w+.3,.8)}],[A('pakai'),(S,w)=>{S.squawk(w);S.whoosh(w+.2)}],[t_hookEnd-.05,(S,w)=>S.whoosh(w)],[A('1942'),(S,w)=>S.timpani(w)],[A('menulis'),(S,w)=>S.scrape(w,.6)],

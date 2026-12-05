@@ -1,5 +1,6 @@
 // 006 — The Emu War (Western Australia, 1932). Golden wheat country, a 1930s truck, Lewis guns, very fast birds.
 //@@SET
+const NOTXT=()=>{const g=new THREE.Group();g.userData.noFit=1;return g}; /* [uji] teks dibuang demi layar bersih */
 CINE={light:{sun:1.7,hemi:.5,fill:.85,el:[12,26],exp:1.1},bloom:{amt:.4,th:1},grade:{split:.5,warm:.55,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.4,cool:.3},flash:'#ffe2b0',noHookFlash:true};
 DIRECT={antic:true,eye:1};   // arahan DIRECT (STYLE-GUIDE §23), diuji 4 Des 2026
 ENVOPT={particles:'dust',birds:5,wind:1.2,clouds:false};
@@ -56,17 +57,8 @@ const henX=t=>lerp(-1.2,7,smoother(seg(t,A('halaman')-.2,A('desember')))),ftX=t=
 // ---- field desk with the official report (report) ----
 const RDESK=PK.desk();RDESK.position.set(1.05,0,4.7);RDESK.rotation.y=-.25;scene.add(RDESK);RDESK.visible=false;
 // ---- effect cards ----
-const yardCard=cardMesh(560,460,2.1,(g,s)=>{const k=s.k||0;cardPaper(g,560,460,'#fbf4e4');g.fillStyle='#8fc46a';g.fillRect(40,260,480,150);
-  g.save();g.translate(150+k*40,300);g.fillStyle='#f4f1ea';g.beginPath();g.ellipse(0,0,40,30,0,0,7);g.fill();g.lineWidth=6;g.strokeStyle='#1b1519';g.stroke();g.beginPath();g.arc(32,-30,16,0,7);g.fill();g.stroke();g.fillStyle='#e23b2e';g.beginPath();g.moveTo(26,-46);g.lineTo(34,-56);g.lineTo(40,-44);g.fill();g.fillStyle='#e8a23a';g.beginPath();g.moveTo(46,-30);g.lineTo(58,-26);g.lineTo(46,-22);g.fill();g.restore();
-  if(k>.25){const x=lerp(560,330,Math.min(1,(k-.25)*2));g.save();g.translate(x,300);g.fillStyle='#d9312a';g.beginPath();g.roundRect(-10,-70,220,90,10);g.fill();g.lineWidth=6;g.stroke();g.fillStyle='#bfe6ff';g.fillRect(10,-60,50,36);g.strokeRect(10,-60,50,36);
-    g.strokeStyle='#d8d0c0';g.lineWidth=8;g.beginPath();g.moveTo(80,-80);g.lineTo(200,-110);g.stroke();[30,160].forEach(wx=>{g.beginPath();g.arc(wx,26,22,0,7);g.fillStyle='#2b2628';g.fill();g.lineWidth=5;g.strokeStyle='#1b1519';g.stroke()});
-    if(k>.6){g.strokeStyle='#6fb7e8';g.lineWidth=10;g.beginPath();g.moveTo(-10,-50);g.quadraticCurveTo(-120,-140,-220,-10);g.stroke()}g.restore()}});
-const reportCard=cardMesh(420,560,1.7,(g,s)=>{const k=s.k||0;g.beginPath();g.roundRect(24,20,372,520,14);g.fillStyle='#f3e8cc';g.fill();g.lineWidth=8;g.strokeStyle='#1b1519';g.stroke();
-  g.fillStyle='#1b1519';g.textAlign='center';g.font='900 34px Poppins, Arial';g.fillText('LAPORAN',210,90);g.font='700 22px Poppins, Arial';g.fillText('OPERASI EMU · 1932',210,126);
-  g.fillStyle='rgba(27,21,25,.45)';for(let i=0;i<8;i++)g.fillRect(64,170+i*30,292-(i%3)*50,10);
-  if(k>0){g.save();g.translate(210,440);g.rotate(-.15);g.globalAlpha=Math.min(1,k*2);g.lineWidth=10;g.strokeStyle='#b3262c';g.strokeRect(-150,-44,300,88);g.fillStyle='#b3262c';g.font='900 46px Poppins, Arial';g.textBaseline='middle';g.fillText('DITARIK',0,4);g.restore()}});
-[yardCard,reportCard].forEach(c=>{c.visible=false;scene.add(c)});
-Object.assign(Y,{dit:makeYear('DITARIK'),y32:makeYear('1932'),n20:makeYear('20.000 EMU'),n10:makeYear('10.000 PELURU'),des:makeYear('DES 1932'),n986:makeYear('986 EMU'),n10b:makeYear('±10.000 PELURU'),p1:makeYear('10 PELURU'),p2:makeYear('PER EKOR')});
+const yardCard=new THREE.Group(); /* [uji] kartu tak terpakai */ const reportCard=new THREE.Group(); /* [uji] kartu tak terpakai */ [yardCard,reportCard].forEach(c=>{c.visible=false;scene.add(c)});
+Object.assign(Y,{dit:NOTXT(),y32:makeYear('1932'),n20:makeYear('20.000 EMU'),n10:NOTXT(),des:NOTXT(),n986:makeYear('986 EMU'),n10b:NOTXT(),p1:makeYear('10 PELURU'),p2:NOTXT()});
 //@@STORY
 MUSIC_MODE='comic';PRESET_B='desert';
 const PROPER=new Set(['australia','barat','mayor','meredith','lewis','desember']);
@@ -79,6 +71,7 @@ const S=[[0,'h1'],[A('burung'),'h2'],[A('kalah'),'h3'],
   [A('meredith',2),'praise'],[A('kalau'),'army1'],[A('kita'),'army2'],[A('bayangkan'),'yard1'],[A('pakai'),'yard2'],
   [A('desember'),'dec'],[A('pasukan',2),'retreat'],[A('laporan'),'report'],[A('sembilan'),'n986'],[A('hampir'),'n10k'],[A('sekitar',2),'per'],
   [A('karena'),'final1'],[A('adalah'),'final2'],[A('tahu'),'final3'],[END+5,'end']];
+const FLASH_FWD=['h1']; // hook = klimaks: senapan mesin vs kawanan emu
 const HOST_SHOTS=['h3','lucky','yard1','final1','final2','final3'];
 const GLIDE={horde:0.8,major:0.8,ammo:0.8,b1:0.8,wait:0.8,jam:0.8,truck2:0.8,many:0.8,army1:0.8,yard2:0.8,report:0.8,n10k:0.8,final1:0.8,final3:0.8};
 CAP_HIDE.push([A('1932',1),A('1932',1,true)],[A('dua',1),A('emu',1,true)],[A('sepuluh',1),A('peluru',1,true)],[A('desember'),A('1932',2,true)],[A('sembilan'),A('emu',6,true)],[A('hampir'),A('peluru',3,true)],[A('sepuluh',3),A('ekor',1,true)]);
@@ -150,6 +143,18 @@ function rig(t){
   r.fov*=Math.max(.72,1-r.creep*lt*FPS);
   return {...r,shot:s};
 }
+
+// Narasi → Layar (STANDAR 001)
+const BX=(a,b)=>()=>[a,b];
+const SUBJ={
+  h1:{say:'perang',at:BX([-4,0,-10],[2,2.5,-5])}, h2:{say:'burung',at:subjBox(gun)}, y32:{say:'1932',at:subjBox(Y.y32)}, wa:{say:'barat',at:subjBox(home)}, horde:{say:'emu',at:subjBox(Y.n20)},
+  crops:{say:'ladang',at:BX([-9,0,-12],[-5,2,-8])}, gov:{say:'tentara',at:subjBox(truck)}, major:{say:'mayor',at:subjBox(major)}, gun:{say:'senapan',at:subjBox(gun)}, ammo:{say:'peluru',at:subjBox(crates)},
+  b1:{say:'pertama',at:BX([-6,0,-24],[6,2.5,-14])}, far:{say:'jauh',at:BX([-16,0,-66],[-4,3,-54])}, scatter:{say:'kabur',at:BX([-20,0,-70],[0,2,-50])}, b2:{say:'kedua',at:subjBox(gun)},
+  wait:{say:'menunggu',at:BX([-8,0,-20],[0,2.5,-12])}, jam:{say:'macet',at:subjBox(gun)}, truck1:{say:'truk',at:subjBox(truck)}, truck2:{say:'bergelombang',at:subjBox(truck)}, fast:{say:'cepat',at:subjBox(truck)},
+  sial:{say:'ribuan',at:subjBox(casings)}, many:{say:'jumlah',at:BX([-10,0,-20],[-2,2.5,-12])}, praise:{say:'memuji',at:subjBox(major)}, army1:{say:'pasukan',at:BX([-5,0,-18],[3,2.5,-10])},
+  army2:{say:'melawan',at:BX([-3,0,-18],[3,3,-10])}, yard2:{say:'pemadam',at:subjBox(FT)}, dec:{say:'desember',at:subjBox(home)}, retreat:{say:'ditarik',at:subjBox(truck)}, report:{say:'laporan',at:subjBox(RDESK)},
+  n986:{say:'sembilan',at:subjBox(Y.n986)}, n10k:{say:'hampir',at:subjBox(crates)}, per:{say:'per',at:subjBox(Y.p1)},
+};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>{S.whoosh(w);S.squawk(w+.2);S.squawk(w+.6,.8)}],[A('burung')+.3,(S,w)=>S.gun(w,4)],[A('burung')+1.0,(S,w)=>S.clang(w,700,.5)],[A('kalah'),(S,w)=>S.pop(w)],[t_hookEnd-.05,(S,w)=>S.whoosh(w)],

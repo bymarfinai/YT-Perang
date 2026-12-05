@@ -1,5 +1,6 @@
 // 013 — MI9's escape maps hidden in board games sent to POW camps.
 //@@SET
+const NOTXT=()=>{const g=new THREE.Group();g.userData.noFit=1;return g}; /* [uji] teks dibuang demi layar bersih */
 CINE={light:{sun:1.5,hemi:.55,fill:.85,el:[10,24],exp:1.1},bloom:{amt:.4,th:1},grade:{split:.5,warm:.45,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.4,cool:.35},flash:'#ffe2b0',noHookFlash:true};
 ENVOPT={indoor:[[-80,0,8],[80,0,8],[80,40,13],[-80,40,13]],particles:'leaves',birds:5,wind:1,clouds:false};
 TOWN.forEach(o=>o.visible=false);
@@ -54,22 +55,10 @@ const pdL=new THREE.PointLight('#fff0d6',45,20,1.3);pdL.position.set(PD.x,4.5,PD
 const DUST=[...Array(24)].map(()=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.015,4,3),new THREE.MeshBasicMaterial({color:'#fff2d0',transparent:true,opacity:.6}));m.layers.set(L_FX);m.visible=false;scene.add(m);return m});
 // ---- characters + cards ----
 const pw1=charCard('gi',1.8),pw2=charCard('gi',1.75),guard=charCard('officer',1.9),spy=charCard('suit',1.85),boff=charCard('tanker',1.85);[pw1,pw2,guard,spy,boff].forEach(c=>scene.add(c));const pows=twins(pw1,4);
-const paperCard=cardMesh(620,620,2.1,(g,s)=>{const st=s.st||'noisy';cardPaper(g,620,620,st==='wet'?'#d6e8f4':'#fbf4e4');g.lineWidth=8;g.strokeStyle='#1b1519';
-  const map=(x,y,rot,clip)=>{g.save();g.translate(x,y);g.rotate(rot);g.fillStyle='#efe3c8';g.beginPath();if(clip==='L'){g.moveTo(-150,-110);g.lineTo(10,-110);g.lineTo(-20,-30);g.lineTo(20,40);g.lineTo(-10,110);g.lineTo(-150,110)}else if(clip==='R'){g.moveTo(10,-110);g.lineTo(150,-110);g.lineTo(150,110);g.lineTo(-10,110);g.lineTo(20,40);g.lineTo(-20,-30)}else g.rect(-150,-110,300,220);g.closePath();g.fill();g.stroke();
-    g.strokeStyle='#c0262c';g.lineWidth=5;g.setLineDash([10,8]);g.beginPath();g.moveTo(-120,80);g.lineTo(0,0);g.lineTo(120,-80);g.stroke();g.setLineDash([]);g.restore()};
-  if(st==='noisy'){map(310,300,-.1);g.font='900 64px Poppins, Arial';g.fillStyle='#d23a2a';g.save();g.translate(310,130);g.rotate(-.08);g.textAlign='center';g.fillText('KRESEK!',0,0);g.restore();g.lineWidth=6;g.strokeStyle='#d23a2a';[140,480].forEach(x=>{for(let i=0;i<3;i++){g.beginPath();g.arc(x,300,30+i*24,x<300?2.4:-.7,x<300?3.9:.7);g.stroke()}})}
-  if(st==='tear'){map(250,320,-.25,'L');map(370,300,.2,'R');g.font='900 60px Poppins, Arial';g.fillStyle='#d23a2a';g.textAlign='center';g.fillText('SREEK!',310,120)}
-  if(st==='wet'){g.fillStyle='#7fb3d8';g.fillRect(60,320,500,240);g.strokeRect(60,320,500,240);g.save();g.globalAlpha=.55;map(310,380,.05);g.restore();g.fillStyle='rgba(127,179,216,.6)';for(let i=0;i<8;i++){g.beginPath();g.ellipse(120+i*55,300+Math.sin(i)*20,10,16,0,0,7);g.fill()}
-    g.font='900 54px Poppins, Arial';g.fillStyle='#2b5fa0';g.textAlign='center';g.fillText('blub..',310,150)}});
-paperCard.visible=false;scene.add(paperCard);
-const amalCard=cardMesh(560,420,1.6,(g,s)=>{cardPaper(g,560,420);g.font='900 52px Poppins, Arial';g.textAlign='center';g.fillStyle='#2b5fa0';g.fillText('LEMBAGA AMAL',280,130);g.font='800 30px Poppins, Arial';g.fillStyle='#1b1519';g.fillText('kiriman untuk tawanan',280,190);
-  const k=s.k||0;if(k>0){g.save();g.translate(280,262);g.rotate(-.12);g.scale(1+(1-k),1+(1-k));g.globalAlpha=Math.min(1,k*1.5);g.fillStyle='#1b1519';g.beginPath();g.ellipse(0,0,110,44,0,0,7);g.fill();g.fillStyle='#fbf4e4';g.beginPath();g.ellipse(-44,0,26,16,0,0,7);g.ellipse(44,0,26,16,0,0,7);g.fill();g.font='900 34px Poppins, Arial';g.fillStyle='#d23a2a';g.fillText('(PALSU)',0,84);g.restore()}});amalCard.visible=false;scene.add(amalCard);
-const okCard=cardMesh(400,400,1.2,(g)=>{g.beginPath();g.arc(200,200,170,0,7);g.fillStyle='#2e9a4a';g.fill();g.lineWidth=12;g.strokeStyle='#1b1519';g.stroke();g.strokeStyle='#fff';g.lineWidth=30;g.lineCap='round';g.beginPath();g.moveTo(110,205);g.lineTo(175,265);g.lineTo(295,135);g.stroke()});redraw(okCard,{});okCard.visible=false;scene.add(okCard);
-const cakeCard=cardMesh(620,620,2.1,(g,s)=>{cardPaper(g,620,620);g.lineWidth=9;g.strokeStyle='#1b1519';const cut=s.st==='key';
-  g.fillStyle='#f4c9d6';g.beginPath();g.ellipse(310,450,200,60,0,0,7);g.fill();g.stroke();g.fillRect(110,300,400,150);g.beginPath();g.moveTo(110,300);g.lineTo(110,450);g.moveTo(510,300);g.lineTo(510,450);g.stroke();g.fillStyle='#fbe6ee';g.beginPath();g.ellipse(310,300,200,60,0,0,7);g.fill();g.stroke();
-  for(let i=0;i<5;i++){const x=200+i*55;g.fillStyle=['#3d6fb0','#d23a2a','#2e9a4a','#f2c94c','#8a4ab0'][i];g.fillRect(x-8,200,16,80);g.strokeRect(x-8,200,16,80);g.fillStyle='#ffb03a';g.beginPath();g.ellipse(x,186,9,16,0,0,7);g.fill()}
-  if(cut){g.fillStyle='#fbf4e4';g.beginPath();g.moveTo(310,300);g.lineTo(420,330);g.lineTo(420,450);g.lineTo(310,420);g.closePath();g.fill();g.stroke();g.fillStyle='#c9a03a';g.save();g.translate(365,380);g.rotate(-.3);g.beginPath();g.arc(-30,0,22,0,7);g.fill();g.stroke();g.fillRect(-10,-8,70,16);g.strokeRect(-10,-8,70,16);g.fillRect(40,8,10,16);g.fillRect(25,8,8,12);g.restore();
-    g.font='900 50px Poppins, Arial';g.fillStyle='#d23a2a';g.textAlign='center';g.fillText('!!',540,180)}});cakeCard.visible=false;scene.add(cakeCard);
+const paperCard=new THREE.Group(); /* [uji] kartu tak terpakai */
+const amalCard=new THREE.Group(); /* [uji] kartu tak terpakai */
+const okCard=new THREE.Group(); /* [uji] kartu tak terpakai */
+const cakeCard=new THREE.Group(); /* [uji] kartu tak terpakai */
 const freeCard=cardMesh(440,620,1.9,(g,s)=>{g.beginPath();g.roundRect(14,14,412,592,24);g.fillStyle='#f6e6a8';g.fill();g.lineWidth=9;g.strokeStyle='#1b1519';g.stroke();g.beginPath();g.roundRect(40,40,360,540,16);g.lineWidth=4;g.stroke();
   g.font='900 52px Poppins, Arial';g.textAlign='center';g.fillStyle='#1b1519';g.fillText('BEBAS',220,140);g.font='900 34px Poppins, Arial';g.fillText('DARI PENJARA',220,190);
   g.save();g.translate(220,380);g.fillStyle='#8a8f96';for(let i=0;i<5;i++){g.fillRect(-90+i*42,-110,14,200)}g.strokeRect(-100,-120,200,220);g.fillStyle='#fbf4e4';g.beginPath();g.arc(130,-10,34,0,7);g.fill();g.stroke();g.fillStyle='#1b1519';g.beginPath();g.arc(122,-16,5,0,7);g.arc(140,-16,5,0,7);g.fill();g.beginPath();g.arc(131,0,12,.2,Math.PI-.2);g.stroke();g.restore();
@@ -90,17 +79,18 @@ const CAKE=new THREE.Group();{const a=.85;const body=mesh(new THREE.CylinderGeom
  const key=new THREE.Group();key.name='key';const gm=new THREE.MeshStandardMaterial({color:'#e8b840',metalness:.7,roughness:.25});key.add(mesh(new THREE.TorusGeometry(.03,.009,8,16),gm));key.add(mesh(new THREE.BoxGeometry(.11,.014,.01).translate(.08,0,0),gm));key.add(mesh(new THREE.BoxGeometry(.01,.03,.01).translate(.12,-.015,0),gm));key.position.set(Math.sin(a/2)*.09,.08,Math.cos(a/2)*.09);key.rotation.y=a/2-Math.PI/2;CAKE.add(key)}
 CAKE.position.set(0,1.5,0);CS.add(CAKE);
 const fcard=new THREE.Mesh(new THREE.PlaneGeometry(.22,.31),freeCard.material);fcard.position.set(0,1.67,-.05);fcard.rotation.x=-.25;CS.add(fcard);
-Object.assign(Y,{kre:makeYear('KRESEK!'),srek:makeYear('SREK!'),bsh:makeYear('HANCUR...'),amal:makeYear('LEMBAGA AMAL'),pals:makeYear('(PALSU)'),aman:makeYear('PALANG MERAH: AMAN'),kunci:makeYear('KUNCI SEREP!'),ww:makeYear('1939–1945'),mi9:makeYear('MI9'),wd:makeYear('WADDINGTONS')});
+Object.assign(Y,{kre:NOTXT(),srek:NOTXT(),bsh:NOTXT(),amal:NOTXT(),pals:NOTXT(),aman:NOTXT(),kunci:NOTXT(),ww:NOTXT(),mi9:makeYear('MI9'),wd:makeYear('WADDINGTONS')});
 //@@STORY
 MUSIC_MODE='march';PRESET_B='golden';
 const PROPER=new Set(['inggris','monopoly','perang','dunia','kedua','sekutu','jerman','mi9','waddingtons','palang','merah']);
 const FIX={'monopoli':'Monopoly','em':'MI9','wodingtons':'Waddingtons'};
 const t_hookEnd=A('perang',1);
 const S=[[0,'h1'],[A('di',1),'h2'],
-  [A('perang',1),'ww2'],[A('ribuan'),'camp'],[A('dinas'),'office'],[A('mi9'),'mi9'],[A('masalahnya'),'noisy'],[A('gampang'),'tear'],[A('hancur'),'wet'],[A('solusinya'),'silk'],[A('dan',2),'factory'],[A('adalah'),'wadd'],
+  [A('perang',1),'h3'],[A('ribuan'),'camp'],[A('dinas'),'office'],[A('mi9'),'mi9'],[A('masalahnya'),'noisy'],[A('gampang'),'tear'],[A('hancur'),'wet'],[A('solusinya'),'silk'],[A('dan',2),'factory'],[A('adalah'),'wadd'],
   [A('maka'),'special'],[A('di',6),'inside'],[A('kompas'),'compass'],[A('gergaji'),'saw'],[A('dan',3),'money'],[A('paket',1),'charity'],[A('supaya'),'safe'],[A('penandanya'),'marker'],[A('titik'),'dot'],
   [A('untungnya'),'play'],[A('sialnya'),'sial'],[A('mainannya'),'tools'],[A('bayangkan'),'cake'],[A('isinya'),'key'],[A('rahasia',2),'secret'],[A('karena'),'final1'],[A('kartu'),'card'],[A('itu',2),'final2'],[END+5,'end']];
-const HOST_SHOTS=['noisy','tear','wet','marker','sial','cake','key','final1','card','final2'];
+const FLASH_FWD=['h1']; // hook = klimaks: papan Monopoli berisi peta sutra, kompas, gergaji
+const HOST_SHOTS=['h3','noisy','tear','wet','marker','sial','cake','key','final1','card','final2'];
 const GLIDE={mi9:0.8,tear:0.8,wet:0.8,inside:0.8,saw:0.8,money:0.8,key:0.8,card:0.8};
 CAP_HIDE.push([A('mi9'),A('mi9',1,true)],[A('waddingtons'),A('waddingtons',1,true)],[A('lembaga'),A('palsu',1,true)],[A('kartu'),A('penjara',1,true)]);
 const DIPS=[[A('perang',1),'#0b0d14',.22],[A('maka'),'#0b0d14',.2]];
@@ -120,7 +110,7 @@ function rig(t){
     case 'h1': NEAR(.2,1.0,1.1,0,.1,0);r.fov=46;r.roll=-4;break;
     case 'h2': O(Z,[-6,1.6,16],[-4,2.2,14],[0,5,-4]);r.pb='night';r.fov=50;r.creep=0;break;
     case 'ww2': O(Z,[-10,5,26],[-8,4.6,23],[0,4,-6]);r.fov=48;r.creep=0;break;
-    case 'camp': O(Z,[3,1.7,9],[2,1.7,8.4],[0,1.8,0]);r.fov=44;break;
+    case 'camp': O(Z,[1.6,1.7,11.2],[1.1,1.7,10.6],[-.6,1.4,1.8]);r.fov=48;break;
     case 'office': O(OF,[2.6,1.8,4.6],[2.2,1.8,4.2],[0,1.6,-1]);r.preset=.2;r.fov=44;break;
     case 'mi9': O(OF,[0,2.0,5.4],[0,2.0,5.0],[-.6,2.2,-2]);r.preset=.2;r.fov=44;break;
     case 'silk': O(PW,[-1.4,2.6,2.6],[-.6,2.7,2.4],[-1.4,2.8,-1.2]);r.preset=.2;r.fov=44;break;
@@ -143,6 +133,15 @@ function rig(t){
   r.fov*=Math.max(.72,1-r.creep*lt*FPS);
   return {...r,shot:s};
 }
+
+// Narasi → Layar (STANDAR 001)
+const SUBJ={
+  h1:{say:'menyelundupkan',at:subjBox(board)}, h2:{say:'permainan',at:subjBox(flySilk)}, camp:{say:'tentara',at:subjBox(pw1,pw2)}, office:{say:'dinas',at:subjBox(spy,boff)}, mi9:{say:'mi9',at:subjBox(Y.mi9)},
+  silk:{say:'sutra',at:subjBox(...lineSilks)}, factory:{say:'perusahaan',at:subjBox(press)}, wadd:{say:'wodingtons',at:subjBox(Y.wd)}, special:{say:'edisi',at:subjBox(board)}, inside:{say:'tersembunyi',at:subjBox(board)},
+  compass:{say:'kompas',at:subjBox(board.userData.compass)}, saw:{say:'gergaji',at:subjBox(board.userData.saw)}, money:{say:'uang',at:subjBox(board.userData.cash)},
+  charity:{say:'lembaga',at:subjBox(heroParcel)}, safe:{say:'palang',at:subjBox(okParcel)}, dot:{say:'titik',at:()=>{const c=V(BP.x-.33,BP.y+.09,BP.z-.33);return [[c.x-.06,c.y-.01,c.z-.06],[c.x+.06,c.y+.02,c.z+.06]]}},
+  play:{say:'penjaga',at:subjBox(guard,pw1,pw2)}, tools:{say:'peralatan',at:subjBox(board)}, secret:{say:'rahasia',n:2,at:subjBox(crate)},
+};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>{S.creak(w,.5);S.whoosh(w+.4)}],[A('di',1),(S,w)=>{S.whoosh(w);S.wail(w+.2,1.6,.2)}],[t_hookEnd-.05,(S,w)=>S.whoosh(w)],[A('perang',1),(S,w)=>S.timpani(w)],[A('ditawan'),(S,w)=>S.clang(w,300,.4)],

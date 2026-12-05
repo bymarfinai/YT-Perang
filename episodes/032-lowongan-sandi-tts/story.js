@@ -63,7 +63,7 @@ enigma.position.set(ET.x,ET.y,ET.z);enigma.scale.setScalar(1.3);scene.add(enigma
 const LOOKS=['scholar','suit','lady','tourist','engineer','scholar','suit','lady','farmer','tech','scholar','suit','lady','tourist','engineer'];
 const crowd=LOOKS.map(l=>{const c=charCard(l,1.78);scene.add(c);return c});const watcher=charCard('suit',1.84),colonel=charCard('officer',1.84);[watcher,colonel].forEach(c=>scene.add(c));
 const FX=fxPool(30);
-Object.assign(Y,{m12:makeYear('< 12 MENIT'),y42:makeYear('1942'),easy:makeYear('KEGAMPANGAN!'),amal:makeYear('£100 AMAL'),dq:makeYear('DISKUALIFIKASI'),bp:makeYear('BLETCHLEY PARK'),enig:makeYear('ENIGMA')});
+Object.assign(Y,{m12:makeYear('< 12 MENIT'),y42:makeYear('1942'),amal:makeYear('£100 AMAL'),dq:makeYear('DISKUALIFIKASI')});
 function makeCounter(){const grp=new THREE.Group(),c=document.createElement('canvas');c.width=1024;c.height=360;const g=c.getContext('2d'),tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;let last='';
   grp.userData.set=txt=>{if(txt===last)return;last=txt;g.clearRect(0,0,1024,360);fitText(g,txt,930,280);g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';g.lineWidth=26;g.strokeStyle='#0b0b0b';g.strokeText(txt,512,190);g.fillStyle='#ffffff';g.fillText(txt,512,190);tex.needsUpdate=true};
   const N=14,w=5.2,h=w*360/1024;for(let i=0;i<N;i++){const front=i===N-1;const col=front?'#ffd21f':new THREE.Color('#c48a00').lerp(new THREE.Color('#6b4300'),1-i/N);
@@ -95,10 +95,15 @@ const t_hookEnd=A('pernah');
    why    | huruf TTS berubah jadi sandi acak | tik + pena | top-down | grid | "sandi"
    final1 | Opa wink | pop | hostCam | Opa | "lomba"
    final2 | LOOP: TTS + stopwatch (= hook), cap RAHASIA mendarat | cap | close-up rendah | cap | akhir = awal */
-const S=[[0,'h1'],[A('caranya'),'h2'],[A('di',1),'h3'],[A('pernah'),'y42'],[A('pembaca',1),'protest'],[A('terus'),'q'],[A('ada',1),'dare'],[A('kantor'),'hall'],[A('satu',1),'six'],[A('eh'),'dq'],
-  [A('akhirnya'),'few'],[A('yang',5),'watch'],[A('gak',2),'invite'],[A('ujung-ujungnya'),'bp'],[A('markas'),'enigma'],[A('bayangin'),'game1'],[A('kok'),'why'],[A('lomba',2),'final1'],[A('ternyata'),'final2'],[END+5,'end']];
-const HOST_SHOTS=['h3','q','game1','final1'];
-const GLIDE={};
+const S=[[0,'h1'],[A('caranya'),'h1b'],[A('di',1),'h2'],[A('menit',1),'h3'],[A('pernah'),'y42'],[A('di',2),'london'],[A('pembaca',1),'protest'],[A('protes'),'protest2'],[A('terus'),'q'],
+  [A('ada',1),'dare'],[A('kalau'),'dare2'],[A('dua',2),'dare3'],[A('dia'),'amal'],[A('kantor'),'hall'],[A('dua',3),'hall2'],[A('jam'),'clock'],[A('satu',1),'six'],[A('eh'),'dq'],[A('salah'),'wrong'],
+  [A('akhirnya'),'few'],[A('yang',5),'unaware'],[A('ada',3),'watch'],[A('gak',2),'invite'],[A('ketemu'),'colonel'],[A('ujung-ujungnya'),'bp'],[A('markas'),'enigma'],
+  [A('bayangin'),'game1'],[A('tahu-tahu'),'recruit'],[A('paling',1),'secret'],[A('kok'),'why0'],[A('soalnya'),'why'],[A('dianggap'),'why2'],[A('lomba',2),'final1'],[A('ternyata'),'final2'],[END+5,'end']];
+// [932] sub-shot → set asal
+const BASE={h1:'enigma',london:'y42',protest2:'protest',dare2:'dare',dare3:'h2',amal:'dare',hall2:'hall',clock:'hall',wrong:'dq',colonel:'invite',recruit:'invite',secret:'game1',why2:'why'},B=id=>BASE[id]||id;
+const HOST_SHOTS=['h3','q','unaware','game1','why0','final1'];
+const FLASH_FWD=['h1']; // hook = cuplikan akhir cerita: mesin Enigma di Bletchley Park, lalu mundur ke lomba TTS
+const GLIDE={london:.7,protest2:.7,dare2:.7,hall2:.8,wrong:.6,colonel:.6,why2:.8};
 CAP_HIDE.push([A('tahun',1),A('1942',1,true)],[A('dua',1),A('menit',1,true)]);
 const DIPS=[[A('pernah'),'#0b0d14',.25]];
 const IRIS=[[A('bayangin'),.5]];
@@ -111,7 +116,7 @@ function rig(t){
   const O=(o,a,b,l)=>{r.pos=P3([o.x+a[0],o.y+a[1],o.z+a[2]],[o.x+b[0],o.y+b[1],o.z+b[2]],sp);r.look=V(o.x+l[0],o.y+l[1],o.z+l[2])};
   const CWC=(roll)=>{const L=V(DT.x+.2,HTOP+.02,DT.z);r.pos=P3([DT.x+.25,HTOP+.32,DT.z+.62],[DT.x+.23,HTOP+.27,DT.z+.5],sp);r.look=L;r.fov=40;r.focus=L;r.fstop=2.4;r.eye=V(DT.x+.15,HTOP,DT.z+.04);r.roll=roll};
   const room=()=>{r.preset=.5;r.fill=1.5};
-  switch(s.id){
+  switch(B(s.id)){
     case 'h1': CWC(-4);r.creep=0;break;
     case 'final2': CWC(-4);r.creep=0;r.eye=V(DT.x+.15,HTOP,DT.z+.04);break;
     case 'h2': {const L=watch.position.clone();r.pos=P3([L.x-.05,L.y+.05,L.z+.32],[L.x-.04,L.y+.04,L.z+.22],sp);r.look=L;r.fov=36;r.focus=L;r.fstop=2;r.eye=L;r.roll=4}break;
@@ -120,7 +125,7 @@ function rig(t){
     case 'dare': O(NR,[1.6,1.6,-2],[1.3,1.6,-2.5],[-1,1.4,-5.4]);room();r.fov=40;r.focus=V(NR.x-1,1.4,NR.z-5.4);break;
     case 'hall': O(NR,[6.5,4.2,6.4],[5.5,4.6,6],[0,1.2,-2]);room();r.fov=50;r.creep=0;r.eye=t>T_GO-.4?V(NR.x,3.3,NR.z-6.8):V(NR.x,1.3,NR.z);break;
     case 'six': O(NR,[2.4,1.6,1.4],[2,1.62,.9],[-1.6,1.6,-2]);room();r.fov=40;r.focus=V(DK[12].x,1.6,DK[12].z);break;
-    case 'dq': {const L=V(DK[12].x,.77,DK[12].z+.05);r.pos=CAM.iso(L,lerp(-8,0,sp),60,.42,14);r.look=L;r.fov=14;room();r.focus=L;r.fstop=3;r.eye=L}break;
+    case 'dq': {const L=V(DK[12].x,.77,DK[12].z+.05);r.pos=CAM.iso(L,lerp(-8,0,sp),60,.42,14);r.look=L;r.fov=14;room();r.noBokeh=1;r.eye=L}break;
     case 'few': O(NR,[1.2,2.9,6.6],[1,2.8,5.8],[0,1.4,-1.5]);room();r.fov=46;break;
     case 'watch': O(NR,[-2,1.7,1],[-1.6,1.7,1.2],[7.4,1.5,3.5]);r.preset=.3;r.fill=1.2;r.pb='night';r.fov=36;r.focus=V(NR.x+7.3,1.5,NR.z+3.5);r.eye=r.focus;break;
     case 'invite': if(t<T_COL-.6){const L=V(HM.x,.05,HM.z+5.5);r.pos=P3([HM.x+.5,.9,HM.z+6.6],[HM.x+.4,.75,HM.z+6.3],seg(t,s.t0,T_COL-.6));r.look=L;r.fov=36;r.focus=L;r.eye=L}else{O(HM,[2.6,1.6,10.5],[2.2,1.6,9.8],[0,1.6,5.2]);r.fov=40;r.focus=V(HM.x,1.6,HM.z+5.6)}break;
@@ -129,10 +134,35 @@ function rig(t){
     case 'why': {const L=V(DT.x+.15,HTOP+.004,DT.z+.04);r.pos=CAM.iso(L,lerp(-14,-4,sp),66,.5,14);r.look=L;r.fov=14;r.focus=L;r.fstop=3;r.eye=L}break;
     default: hostCam(r,O,['h3','final1'].includes(s.id));
   }
+  switch(s.id){ // [932] sudut kamera sub-shot
+    case 'h1b': {const L=V(DT.x+.2,HTOP+.02,DT.z);r.pos=P3([DT.x+.2,HTOP+.26,DT.z+.42],[DT.x+.19,HTOP+.23,DT.z+.36],sp);r.look=L;r.fov=40;r.focus=L;r.fstop=2.8;r.roll=3}break;
+    case 'london': r.pos=P3([-24,3,26],[-21,3,24],sp);r.look=V(-5,3,-6);r.fov=50;r.creep=0;break;
+    case 'protest2': O(V(-6.2,0,3.2),[1.0,1.6,2.2],[.9,1.6,1.9],[0,1.5,0]);r.fov=38;break;
+    case 'dare2': O(NR,[-.4,1.6,-2.6],[-.2,1.6,-3],[-1,1.45,-5.4]);room();r.fov=38;break;
+    case 'hall2': O(NR,[3,1.8,3.4],[2.6,1.8,3],[-.5,1.2,-2]);room();r.fov=44;break;
+    case 'clock': r.pos=P3([NR.x+1.5,3.2,NR.z-2],[NR.x+1.3,3.3,NR.z-2.5],sp);r.look=V(NR.x,4.1,NR.z-6.6);room();r.fov=40;r.creep=0;break;
+    case 'wrong': {const L=V(DK[12].x,.77,DK[12].z+.05);r.pos=CAM.iso(L,lerp(10,20,sp),60,.3,14);r.look=L;r.fov=14;room();r.noBokeh=1}break;
+    case 'colonel': O(HM,[2.6,1.6,10.5],[2.2,1.6,9.8],[0,1.6,5.2]);r.fov=40;r.focus=V(HM.x,1.6,HM.z+5.6);break;
+    case 'recruit': O(HM,[-2,1.6,9],[-1.7,1.6,8.4],[0,1.5,5.4]);r.fov=40;break;
+    case 'secret': {const L=V(DT.x-.3,HTOP+.01,DT.z+.02);r.pos=P3([L.x+.1,L.y+.36,L.z+.55],[L.x+.08,L.y+.32,L.z+.46],sp);r.look=L;r.fov=38;r.noBokeh=1}break;
+    case 'why2': {const L=V(DT.x+.15,HTOP+.004,DT.z+.04);r.pos=CAM.iso(L,lerp(4,12,sp),66,.32,14);r.look=L;r.fov=14;r.focus=L;r.fstop=3}break;
+  }
   r.pos.add(CAM.hand(t,r.pos,r.look,.003,s.i));
   r.fov*=Math.max(.72,1-r.creep*lt*FPS);
   return {...r,shot:s};
 }
+
+// Narasi → Layar (STANDAR 001)
+const SUBJ={
+  h1:{say:'sandi',at:subjBox(enigma)}, h1b:{say:'teka-teki',at:subjBox(cw)}, h2:{say:'belas',at:subjBox(watch)},
+  y42:{say:'1942',at:subjBox(Y.y42)}, london:{say:'london',at:subjBox(...crowd.slice(0,3))}, protest:{say:'koran',at:subjBox(crowd[0])}, protest2:{say:'protes',at:subjBox(crowd[0])},
+  dare:{say:'nantangin',at:subjBox(crowd[3])}, dare2:{say:'selesai',at:subjBox(crowd[3])}, dare3:{say:'belas',n:2,at:subjBox(watch)}, amal:{say:'seratus',at:subjBox(Y.amal)},
+  hall:{say:'kantor',at:subjBox(...crowd)}, hall2:{say:'orang',at:subjBox(...crowd.slice(0,6))}, clock:{say:'jalan',at:subjBox(CNT,wclock)},
+  six:{say:'enam',at:subjBox(crowd[0])}, dq:{say:'didiskualifikasi',at:subjBox(Y.dq)}, wrong:{say:'salah',at:subjBox(Y.dq)}, few:{say:'segelintir',at:subjBox(crowd[1],crowd[4],crowd[7],crowd[10])},
+  watch:{say:'ngawasin',at:subjBox(watcher)}, invite:{say:'diundang',at:subjBox(letter)}, colonel:{say:'kolonel',at:subjBox(colonel)},
+  bp:{say:'park',at:subjBox(mans)}, enigma:{say:'enigma',at:subjBox(enigma)}, recruit:{say:'direkrut',at:subjBox(colonel,crowd[1])}, secret:{say:'rahasia',at:subjBox(folder)},
+  why:{say:'jago',at:subjBox(cw)}, why2:{say:'sandi',n:3,at:subjBox(cw)},
+};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>{S.pen(w,1.6,1);S.tick(w,8,.6)}],[.3,(S,w)=>S.thud(w,.3)],[A('caranya'),(S,w)=>S.tick(w,10,.7)],[A('di',1),(S,w)=>S.pop(w)],[A('dua',1),(S,w)=>S.timpani(w)],
@@ -148,31 +178,32 @@ const SFX_EVENTS=[
 function ambience(t){const s=shotAt(t).id;const room=['dare','hall','six','dq','few','watch'].includes(s);
   return{engine:0,strain:0,beds:{room:room?.4:0,clock:room?.35:(['h1','h2','final2','why'].includes(s)?.3:0),city:['y42','protest','h3','q','game1','final1'].includes(s)?.35:0,birds:['bp','enigma','invite'].includes(s)?.45:0,wind:.12}}}
 //@@UPDATE
+  const bid=B(sid);
   const shS=shotAt(t),ltS=t-shS.t0;FX.reset();
   [...crowd,watcher,colonel].forEach(c=>c.visible=false);
   // crossword: fills in the hook / the hall, scrambles into code in 'why'
-  {let n=0,mode='',wrong=-1;if(sid==='h1')n=Math.floor(clamp(t/2.2)*121);else if(['h2','h3','final2','final1','game1'].includes(sid))n=121;else if(['hall','six','few'].includes(sid))n=Math.floor(clamp((t-T_GO)/3)*121);else if(sid==='dq'){n=121;wrong=t>T_WRONG?37:-1}
-   if(sid==='why')mode=t>A('soalnya')?'code':'',n=121;cwPaint(sid==='why'&&mode==='code'?Math.floor(t*6):n,mode,wrong)}
-  {const on=['h1','final2'].includes(sid),i=Math.min(120,Math.floor(clamp(t/2.2)*121));pencil.visible=on;if(on){const x=i%11,y=Math.floor(i/11),u=(x+.5)/11-.5,v=(y+.5)/11-.5;pencil.position.set(DT.x+.15+u*.4+.06,HTOP+.03+Math.abs(Math.sin(t*30))*.006,DT.z+.04+v*.4+.02)}}
-  watch.userData.hand.rotation.z=-t*(['h1','h2'].includes(sid)?6:.8);
-  folder.visible=['game1','final1','final2'].includes(sid);stampR.visible=sid==='final2'&&t>T_R2-.1;if(stampR.visible)stampR.scale.setScalar(Math.max(.01,backOut((t-T_R2+.1)/.25)));
+  {let n=0,mode='',wrong=-1;if(bid==='h1b')n=Math.floor(clamp((t-2.4)/2.2)*121);else if(['h2','h3','final2','final1','game1'].includes(bid))n=121;else if(['hall','six','few'].includes(bid))n=Math.floor(clamp((t-T_GO)/3)*121);else if(bid==='dq'){n=121;wrong=t>T_WRONG?37:-1}
+   if(bid==='why')mode=t>A('soalnya')?'code':'',n=121;cwPaint(bid==='why'&&mode==='code'?Math.floor(t*6):n,mode,wrong)}
+  {const on=['h1b','final2'].includes(bid),i=Math.min(120,Math.floor(clamp((bid==='h1b'?t-2.4:t)/2.2)*121));pencil.visible=on;if(on){const x=i%11,y=Math.floor(i/11),u=(x+.5)/11-.5,v=(y+.5)/11-.5;pencil.position.set(DT.x+.15+u*.4+.06,HTOP+.03+Math.abs(Math.sin(t*30))*.006,DT.z+.04+v*.4+.02)}}
+  watch.userData.hand.rotation.z=-t*(['h1','h2'].includes(bid)?6:.8);
+  folder.visible=['game1','final1','final2'].includes(bid);stampR.visible=bid==='final2'&&t>T_R2-.1;if(stampR.visible)stampR.scale.setScalar(Math.max(.01,backOut((t-T_R2+.1)/.25)));
   // street: angry reader
-  if(['y42','protest'].includes(sid)){const thr=t>A('kegampangan')-.15;putC(crowd[0],-6.2,3.2,{expr:thr?'stern':'deadpan',armR:thr?[.6,.3]:[2.5,1.6],armL:[1.2,1.2],handR:'open',handL:'open',look:1},t);putC(crowd[1],-4.6,1.6,{expr:'smirk',look:-1},t);putC(crowd[2],-8.6,2.8,{expr:'deadpan',look:1},t)}
-  pop3D(Y.y42,t,A('1942'),[-5,6,-6],3.5,0,sid==='y42');pop3D(Y.easy,t,A('kegampangan'),[-6.2,2.9,3.2],.9,0,sid==='protest');
+  if(['y42','protest'].includes(bid)){const thr=t>A('kegampangan')-.15;putC(crowd[0],-6.2,3.2,{expr:thr?'stern':'deadpan',armR:thr?[.6,.3]:[2.5,1.6],armL:[1.2,1.2],handR:'open',handL:'open',look:1},t);putC(crowd[1],-4.6,1.6,{expr:'smirk',look:-1},t);putC(crowd[2],-8.6,2.8,{expr:'deadpan',look:1},t)}
+  pop3D(Y.y42,t,A('1942'),[-5,6,-6],3.5,0,bid==='y42');
   // newsroom
-  if(sid==='dare'){putC(crowd[3],NR.x-1,NR.z-5.4,{expr:'grin',armR:t>A('seratus')-.3?[1.2,.5]:[2.6,1.6],handR:'open',look:1},t)}
-  pop3D(Y.amal,t,A('seratus'),[NR.x-1,2.9,NR.z-5.4],.8,0,sid==='dare');
-  if(['hall','six','dq','few','watch'].includes(sid)){crowd.forEach((c,i)=>{const d=DK[(i*7+12)%25];const up=(sid==='six'&&i===0&&t>T_SIX-.3)||(sid==='few'&&[1,4,7,10].includes(i));putC(c,d.x,d.z-.55,{expr:up?(sid==='few'?'grin':'proud'):'focus',armR:up?[2.6,1.5]:[1.2,1.3],handR:up?'fist':'point',look:0},t,up?0:-.35)})}
-  {const on=['hall','six','dq','few','watch'].includes(sid)&&t>T_GO-.3;const e=t-T_GO,mm=sid==='six'?Math.min(6,Math.floor(lerp(0,6,clamp((t-A('satu',1))/(T_SIX-A('satu',1)))))):Math.min(11,Math.floor(e*.9));
-    CNT.userData.set(sid==='six'&&t>T_SIX?'06:00':`${String(mm).padStart(2,'0')}:${String(Math.floor(((e*37)%60))).padStart(2,'0')}`);pop3D(CNT,t,sid==='hall'?T_GO:shS.t0,[NR.x,4.3,NR.z-6.6],1.6,0,on&&['hall','six'].includes(sid))}
-  pop3D(Y.dq,t,T_DQ,[DK[12].x,.95,DK[12].z],.14,0,sid==='dq');
-  door.userData.lt.intensity=sid==='watch'?20:0;if(sid==='watch')putC(watcher,NR.x+7.3,NR.z+3.5,{expr:'deadpan',look:-1},t);
+  if(bid==='dare'){putC(crowd[3],NR.x-1,NR.z-5.4,{expr:'grin',armR:t>A('seratus')-.3?[1.2,.5]:[2.6,1.6],handR:'open',look:1},t)}
+  pop3D(Y.amal,t,A('seratus'),[NR.x-1,2.9,NR.z-5.4],.8,0,bid==='dare');
+  if(['hall','six','dq','few','watch'].includes(bid)){crowd.forEach((c,i)=>{const d=DK[(i*7+12)%25];const up=(bid==='six'&&i===0&&t>T_SIX-.3)||(bid==='few'&&[1,4,7,10].includes(i));putC(c,d.x,d.z-.55,{expr:up?(bid==='few'?'grin':'proud'):'focus',armR:up?[2.6,1.5]:[1.2,1.3],handR:up?'fist':'point',look:0},t,up?0:-.35)})}
+  {const on=['hall','six','dq','few','watch'].includes(bid)&&t>T_GO-.3;const e=t-T_GO,mm=bid==='six'?Math.min(6,Math.floor(lerp(0,6,clamp((t-A('satu',1))/(T_SIX-A('satu',1)))))):Math.min(11,Math.floor(e*.9));
+    CNT.userData.set(bid==='six'&&t>T_SIX?'06:00':`${String(mm).padStart(2,'0')}:${String(Math.floor(((e*37)%60))).padStart(2,'0')}`);pop3D(CNT,t,bid==='hall'?T_GO:shS.t0,[NR.x,4.3,NR.z-6.6],1.6,0,on&&['hall','six'].includes(bid))}
+  pop3D(Y.dq,t,T_DQ,[DK[12].x,.95,DK[12].z],.14,0,bid==='dq');
+  door.userData.lt.intensity=bid==='watch'?20:0;if(bid==='watch')putC(watcher,NR.x+7.3,NR.z+3.5,{expr:'deadpan',look:-1},t);
   // invite letter + the colonel at the door
-  {const on=sid==='invite',k=clamp((t-A('gak',2))/.5);letter.visible=on;if(on){letter.position.set(HM.x+.05,.05+(1-k*k)*.7,HM.z+5.5+(1-k)*.25);letter.rotation.set(0,(1-k)*2,(1-k)*.6)}
-   if(on&&t>T_COL-.6){putC(colonel,HM.x-.5,HM.z+5.4,{expr:'grin',armR:[1.5,.3],handR:'open',look:1},t);putC(crowd[1],HM.x+.6,HM.z+6.2,{expr:'shock',armL:[1.5,.3],handL:'open',look:-1},t)}}
-  pop3D(Y.bp,t,A('park'),[BP.x,10,BP.z-6],5,0,sid==='bp');
-  {const on=sid==='enigma';enigma.userData.L.forEach((m,i)=>m.material.color.set(on&&Math.floor(t*6)%26===i?'#ffe27a':'#3a3a30'));if(on)putC(crowd[4],ET.x-.6,ET.z-.7,{expr:'focus',armR:[1.4,1.2],armL:[1.4,1.2],handR:'point',handL:'point',look:1},t)}
-  pop3D(Y.enig,t,A('enigma'),[ET.x,ET.y+.45,ET.z-.1],.2,0,sid==='enigma');
-  pop3D(Y.m12,t,A('dua',1),[HC.x,HC.y+1.05,HC.z],.8,0,sid==='h3');
-  const ST={h3:'hook',q:'open',game1:t<A('direkrut')?'open':'point',final1:'wink'};
+  {const on=bid==='invite',k=clamp((t-A('gak',2))/.5);letter.visible=on;if(on){letter.position.set(HM.x+.05,.05+(1-k*k)*.7,HM.z+5.5+(1-k)*.25);letter.rotation.set(0,(1-k)*2,(1-k)*.6)}
+   if(on&&(t>T_COL-.6||sid==='colonel')){putC(colonel,HM.x-.5,HM.z+5.4,{expr:'grin',armR:[1.5,.3],handR:'open',look:1},t);putC(crowd[1],HM.x+.6,HM.z+6.2,{expr:'shock',armL:[1.5,.3],handL:'open',look:-1},t)}}
+  
+  {const on=bid==='enigma';enigma.userData.L.forEach((m,i)=>m.material.color.set(on&&Math.floor(t*6)%26===i?'#ffe27a':'#3a3a30'));if(on)putC(crowd[4],ET.x-.6,ET.z-.7,{expr:'focus',armR:[1.4,1.2],armL:[1.4,1.2],handR:'point',handL:'point',look:1},t)}
+  
+  pop3D(Y.m12,t,A('dua',1),[HC.x,HC.y+1.05,HC.z],.8,0,bid==='h3');
+  const ST={unaware:'hook',why0:'open',h3:'hook',q:'open',game1:t<A('direkrut')?'open':'point',final1:'wink'};
   hostDo(t,shS,HOST_SHOTS.includes(sid),ST[sid]||'point',false);
