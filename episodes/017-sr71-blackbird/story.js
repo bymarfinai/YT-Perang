@@ -91,7 +91,7 @@ function rig(t){
     case 'alt': BC([10,14,22],[12,16,26],[0,-2,0],48);r.pb='golden';r.creep=0;break;
     case 'heat': BC([7,2,9],[5.5,1.6,7.5],[0,0,0],40);r.pb='golden';r.creep=.003;break;
     case 'expand': BC([0,7,44],[0,6.5,40],[0,.5,0],40);r.pb='golden';r.creep=0;break;
-    case 'gaps': BC([-2.4,-.5,6.4],[-3,-.6,5.4],[-1.4,-.9,0],36);r.creep=0;r.dof=.3;r.focus=P.clone().add(V(-1,-1.2,1.8));break;
+    case 'gaps': BC([-8.2,-1.45,.9],[-7.4,-1.45,.9],[0,-1.2,.9],44);r.creep=0;r.dof=.3;r.focus=P.clone().add(V(-1,-1.2,1.8));break;
     case 'seal': BC([6,3,10],[4,2.6,8.6],[0,.2,0],40);r.pb='golden';break;
     case 'jp7': O(Z,[3.75,1.85,10.6],[3.72,1.83,10.3],[3.5,1.45,8.0]);r.creep=.0012;r.fov=40;break;
     case 'takeoff': BC([-14,1.6,12],[-10,2.2,13],[2,.6,0],48);r.creep=0;break;
