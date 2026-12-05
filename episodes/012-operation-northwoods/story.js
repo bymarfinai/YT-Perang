@@ -1,5 +1,6 @@
 // 012 — Operation Northwoods: a signed 1962 plan for fake attacks, rejected and declassified in 1997.
 //@@SET
+const NOTXT=()=>{const g=new THREE.Group();g.userData.noFit=1;return g}; /* [uji] teks dibuang demi layar bersih */
 CINE={light:{sun:1.5,hemi:.55,fill:.85,el:[10,24],exp:1.1},bloom:{amt:.4,th:1},grade:{split:.45,warm:.45,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.4,cool:.35},flash:'#ffe2b0',noHookFlash:true};
 ENVOPT={indoor:[[-100,0,11],[100,0,9],[100,40,13]],particles:'leaves',birds:4,wind:.9,clouds:false};
 TOWN.forEach(o=>o.visible=false);
@@ -81,17 +82,8 @@ const docCard=cardMesh(540,700,2.1,(g,s)=>{g.beginPath();g.roundRect(14,14,512,6
   if(s.sig){g.strokeStyle='#1e2a6a';g.lineWidth=5;[[90,600],[300,620]].forEach(([x,y],i)=>{const k=Math.min(1,s.sig*2-i);if(k<=0)return;g.beginPath();for(let j=0;j<=20*k;j++){const xx=x+j*7,yy=y+Math.sin(j*1.3+i)*12-j*.6;j?g.lineTo(xx,yy):g.moveTo(xx,yy)}g.stroke()})}
   const st=s.stamp||0;if(st>0){g.save();g.translate(270,330);g.rotate(-.2);g.scale(1+(1-st)*1.4,1+(1-st)*1.4);g.globalAlpha=Math.min(1,st*1.5);g.lineWidth=12;g.strokeStyle=s.col||'#c0262c';g.strokeRect(-215,-56,430,112);g.fillStyle=s.col||'#c0262c';g.font='900 70px Poppins, Arial';g.textAlign='center';g.textBaseline='middle';g.fillText(s.txt||'TOP SECRET',0,6);g.restore()}});
 docCard.visible=false;scene.add(docCard);
-const listCard=cardMesh(600,640,2.1,(g,s)=>{cardPaper(g,600,640);g.font='900 42px Poppins, Arial';g.fillStyle='#1b1519';g.textAlign='center';g.fillText('DAFTAR IDE',300,90);const n=s.n||0;
-  const ic=[(x,y)=>{g.strokeStyle='#d23a2a';g.lineWidth=8;g.beginPath();g.arc(x,y,34,0,7);g.stroke();g.beginPath();g.arc(x,y,16,0,7);g.stroke();g.beginPath();g.moveTo(x-46,y);g.lineTo(x+46,y);g.moveTo(x,y-46);g.lineTo(x,y+46);g.stroke()},
-    (x,y)=>{g.fillStyle='#8a9196';g.beginPath();g.moveTo(x-50,y);g.lineTo(x+50,y);g.lineTo(x+36,y+26);g.lineTo(x-40,y+26);g.closePath();g.fill();g.lineWidth=6;g.strokeStyle='#1b1519';g.stroke();g.fillRect(x-10,y-28,24,28);g.strokeRect(x-10,y-28,24,28);g.fillStyle='#ff9a3a';g.beginPath();g.arc(x+30,y-20,14,0,7);g.fill()},
-    (x,y)=>{g.fillStyle='#6a7280';[[-40,40],[-14,64],[14,50],[40,30]].forEach(([dx,h])=>{g.fillRect(x+dx-12,y+30-h,24,h);g.strokeStyle='#1b1519';g.lineWidth=5;g.strokeRect(x+dx-12,y+30-h,24,h)});g.fillStyle='#d23a2a';g.font='900 50px Poppins, Arial';g.fillText('?',x+52,y-24)}];
-  for(let i=0;i<3;i++){if(i>=n)continue;const y=200+i*140;g.textAlign='left';g.font='900 50px Poppins, Arial';g.fillStyle='#1b1519';g.fillText((i+1)+'.',70,y+16);ic[i](220,y);g.fillStyle='rgba(27,21,25,.45)';g.fillRect(300,y-10,220,14);g.fillRect(300,y+16,160,14)}
-  if(s.mask){g.save();g.translate(470,560);g.rotate(-.15);g.fillStyle='#1b1519';g.beginPath();g.ellipse(0,0,70,30,0,0,7);g.fill();g.fillStyle='#f7f2e4';g.beginPath();g.ellipse(-28,0,16,10,0,0,7);g.ellipse(28,0,16,10,0,0,7);g.fill();g.restore()}});
-listCard.visible=false;scene.add(listCard);
-const blameCard=cardMesh(640,560,2.0,(g,s)=>{cardPaper(g,640,560,'#cfe3f2');g.lineWidth=8;g.strokeStyle='#1b1519';g.fillStyle='#d8c89a';g.beginPath();g.moveTo(140,300);g.bezierCurveTo(240,260,380,270,500,310);g.lineTo(490,340);g.bezierCurveTo(380,320,250,320,150,330);g.closePath();g.fill();g.stroke();
-  const fin=(x,y,a)=>{g.save();g.translate(x,y);g.rotate(a);g.fillStyle='#f0c9a0';g.beginPath();g.roundRect(-30,-24,90,48,20);g.fill();g.stroke();g.beginPath();g.roundRect(50,-10,70,20,10);g.fill();g.stroke();g.fillStyle='#2b3a5a';g.fillRect(-90,-28,60,56);g.strokeRect(-90,-28,60,56);g.restore()};
-  const k=s.k??1;fin(120-40*(1-k),140,.6);fin(560+40*(1-k),150,Math.PI-.6);fin(330,500+40*(1-k),-Math.PI/2);g.font='900 80px Poppins, Arial';g.fillStyle='#d23a2a';g.textAlign='center';g.fillText('!?',330,230)});
-blameCard.visible=false;scene.add(blameCard);
+const listCard=new THREE.Group(); /* [uji] kartu tak terpakai */
+const blameCard=new THREE.Group(); /* [uji] kartu tak terpakai */
 const calCard=cardMesh(480,560,1.8,(g,s)=>{const m=['JAN','FEB','MAR','APR','MEI','JUN','JUL','AGU','SEP','OKT','NOV','DES'][s.m||0];cardPaper(g,480,560);g.fillStyle='#c0262c';g.fillRect(14,14,452,120);g.strokeStyle='#1b1519';g.lineWidth=8;g.strokeRect(14,14,452,120);g.font='900 80px Poppins, Arial';g.fillStyle='#fff';g.textAlign='center';g.fillText(m,240,105);
   g.fillStyle='rgba(27,21,25,.6)';for(let r=0;r<5;r++)for(let c=0;c<7;c++)g.fillRect(50+c*56,170+r*70,30,30);g.font='800 40px Poppins, Arial';g.fillStyle='#1b1519';g.fillText('1962',240,535)});calCard.visible=false;scene.add(calCard);
 const sickCard=cardMesh(640,640,2.2,(g,s)=>{cardPaper(g,640,640);g.lineWidth=9;g.strokeStyle='#1b1519';if(s.st!=='sign'){g.fillStyle='#8a5a3a';g.fillRect(80,380,480,120);g.strokeRect(80,380,480,120);g.fillStyle='#e8eef4';g.fillRect(100,330,440,70);g.strokeRect(100,330,440,70);
@@ -116,18 +108,19 @@ const pen=mesh(new THREE.CylinderGeometry(.006,.006,.15,8).rotateZ(Math.PI/2).ro
 const therm=mesh(new THREE.CylinderGeometry(.005,.005,.13,6).rotateZ(Math.PI/2).rotateY(-.4),new THREE.MeshStandardMaterial({color:'#e8eef2',roughness:.2}));therm.position.set(.2,.81,-.05);ST.add(therm);
 const folderMini=cardMesh(300,220,.5,(g)=>{g.fillStyle='#d9b26a';g.fillRect(8,20,284,192);g.lineWidth=6;g.strokeStyle='#1b1519';g.strokeRect(8,20,284,192);g.fillStyle='#c0262c';g.font='900 34px Poppins, Arial';g.fillText('TOP SECRET',30,130)});redraw(folderMini,{});folderMini.visible=false;scene.add(folderMini);
 const pofCard=cardMesh(300,200,.6,(g)=>{g.fillStyle='#fbf4e4';g.beginPath();[[60,100,50],[140,70,60],[220,100,50],[150,130,50]].forEach(([x,y,r])=>{g.moveTo(x+r,y);g.arc(x,y,r,0,7)});g.fill();g.lineWidth=7;g.strokeStyle='#1b1519';g.stroke();g.font='900 54px Poppins, Arial';g.fillStyle='#d23a2a';g.textAlign='center';g.fillText('POF!',150,118)});redraw(pofCard,{});pofCard.visible=false;scene.add(pofCard);
-Object.assign(Y,{i1:makeYear('1. SERANGAN PURA-PURA'),i2:makeYear('2. KAPAL DILEDAKKAN'),i3:makeYear('3. TEROR PALSU'),blm:makeYear('KUBA DISALAHKAN'),sick:makeYear('SURAT SAKIT'),you:makeYear('TTD: KAMU SENDIRI'),y62:makeYear('1962'),nw:makeYear('NORTHWOODS'),m62:makeYear('MARET 1962'),y97:makeYear('1997')});
+Object.assign(Y,{i1:NOTXT(),i2:NOTXT(),i3:NOTXT(),blm:NOTXT(),sick:NOTXT(),you:NOTXT(),y62:makeYear('1962'),nw:makeYear('NORTHWOODS'),m62:NOTXT(),y97:makeYear('1997')});
 //@@STORY
 MUSIC_MODE='spy';PRESET_B='dusk';
 const PROPER=new Set(['pentagon','kuba','fidel','castro','soviet','amerika','kepala','staf','gabungan','operasi','northwoods','guantanamo','maret','menteri','pertahanan','presiden','kennedy']);
 const FIX={'nortwuds':'Northwoods','kenedi':'Kennedy'};
 const t_hookEnd=A('tahun',1);
-const S=[[0,'h1'],[A('ke',1),'h2'],
+const S=[[0,'h1'],[A('ke',1),'h2'],[A('sendiri',1),'h3'],
   [A('tahun',1),'y62'],[A('kuba',1),'cuba'],[A('dan',1),'soviet'],[A('sebagian'),'brass'],[A('tapi',1),'reason'],[A('maka'),'jcs'],[A('dokumen',1),'doc'],[A('operasi'),'op'],
   [A('isinya'),'list'],[A('kuba',2),'flip'],[A('mulai'),'gitmo'],[A('kapal'),'ship'],[A('sampai'),'city'],[A('lalu'),'blame'],[A('maret'),'m62'],[A('rencana',1),'handoff'],[A('untungnya'),'reject'],
   [A('sialnya'),'sial'],[A('dokumen',2),'real'],[A('dan',2),'archive'],[A('beberapa'),'months'],[A('ketuanya'),'fired'],[A('bayangkan'),'sick1'],[A('tapi',2),'sick2'],[A('tahun',3),'y97'],[A('dokumen',3),'public'],
   [A('karena'),'final1'],[A('paling'),'final2'],[A('ditulis'),'final3'],[END+5,'end']];
-const HOST_SHOTS=['reason','sial','sick1','sick2','final1','final2','final3'];
+const FLASH_FWD=['h1']; // hook = klimaks: Pentagon merancang serangan palsu
+const HOST_SHOTS=['h3','reason','sial','sick1','sick2','final1','final2','final3'];
 const GLIDE={cuba:0.8,doc:0.8,op:0.8,flip:0.8,city:0.8,months:0.8,public:0.8,final2:0.8};
 CAP_HIDE.push([A('tahun',1),A('1962',1,true)],[A('northwoods'),A('northwoods',1,true)],[A('maret'),A('1962',2,true)],[A('tahun',3),A('1997',1,true)]);
 const DIPS=[[A('tahun',1),'#0b0d14',.22],[A('maret'),'#0b0d14',.2],[A('tahun',3),'#000000',.22]];
@@ -145,10 +138,10 @@ function rig(t){
     case 'h1': O(Z,[-16,16,-2],[-9,11,-14],[0,4,-82]);r.fov=48;r.creep=0;break;
     case 'h2': TOP(.5,.45,2.6,1.6);r.fov=46;r.roll=-6;break;
     case 'y62': O(WR,[0,3.6,6.4],[0,3.4,5.6],[0,1.8,-.8]);r.preset=.15;r.pb='night';r.fov=48;r.creep=0;break;
-    case 'cuba': TOP(.5,.66,1.6,.4,.4);r.fov=40;r.creep=.004;break;
+    case 'cuba': TOP(.5,.66,2.4,.4,.5);r.fov=40;r.creep=.004;break;
     case 'soviet': TOP(.72,.72,2.2,1.4,.6);r.fov=46;break;
-    case 'brass': O(WR,[3.6,2.6,6],[3.2,2.5,5.4],[0,1.4,0]);r.preset=.15;r.pb='night';r.fov=46;break;
-    case 'jcs': O(WR,[-2.6,2.0,4.4],[-2.4,2.0,4.0],[0,1.2,0]);r.preset=.15;r.pb='night';r.fov=44;break;
+    case 'brass': O(WR,[3.6,2.6,7.4],[3.2,2.5,6.8],[.8,1.4,-1]);r.preset=.15;r.pb='night';r.fov=52;break;
+    case 'jcs': O(WR,[-2.8,2.1,5.8],[-2.6,2.1,5.4],[.6,1.3,-1.4]);r.preset=.15;r.pb='night';r.fov=52;break;
     case 'doc': case 'op': O(WR,[.5,1.95,3.15],[.45,1.9,2.95],[.2,.97,1.7]);r.preset=.15;r.pb='night';r.fov=40;r.creep=.003;break;
     case 'list': case 'flip': case 'blame': O(WR,[.2,2.0,5.8],[.2,2.0,5.4],[.2,1.8,2.0]);r.preset=.15;r.pb='night';r.fov=40;break;
     case 'gitmo': O(GB,[-10,3,26],[-8,3.4,23],[4,4,2]);r.pb='golden';r.preset=.6;r.fov=46;r.creep=0;break;
@@ -170,6 +163,16 @@ function rig(t){
   r.fov*=Math.max(.72,1-r.creep*lt*FPS);
   return {...r,shot:s};
 }
+
+// Narasi → Layar (STANDAR 001)
+const MAPB=()=>{const a=MP(.1,.1),b=MP(.9,.9);return [[a.x,.9,a.z],[b.x,1.1,b.z]]},DESK=()=>[[OF.x+.25,.9,OF.z-.5],[OF.x+.75,1.05,OF.z-.05]];
+const SUBJ={
+  h1:{say:'pentagon',at:subjBox(hq)}, h2:{say:'rakyatnya',at:MAPB}, y62:{say:'1962',at:subjBox(Y.y62)}, cuba:{say:'castro',at:subjBox(cubaPin)}, soviet:{say:'soviet',at:subjBox(...redFleet)},
+  brass:{say:'petinggi',at:subjBox(gen1,gen2)}, jcs:{say:'kepala',at:subjBox(gen1,gen2)}, doc:{say:'dokumen',at:subjBox(docPaper)}, op:{say:'nortwuds',at:subjBox(Y.nw)},
+  list:{say:'daftar',at:MAPB}, flip:{say:'menyerang',at:MAPB}, gitmo:{say:'guantanamo',at:subjBox(tw)}, ship:{say:'diledakkan',at:subjBox(blueShip)}, city:{say:'teror',at:subjBox(...cityPins)},
+  blame:{say:'disalahkan',at:MAPB}, m62:{say:'maret',at:subjBox(hq)}, handoff:{say:'diserahkan',at:subjBox(folderMini)}, reject:{say:'kenedi',at:DESK}, real:{say:'nyata',at:DESK},
+  archive:{say:'tersimpan',at:()=>[[AR.x-4,0,AR.z-14],[AR.x+4,3,AR.z-4]]}, months:{say:'bulan',at:subjBox(calStand)}, fired:{say:'ketuanya',at:subjBox(gen1)}, y97:{say:'1997',at:subjBox(Y.y97)}, public:{say:'publik',at:subjBox(arBox)},
+};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>{S.whoosh(w);S.timpani(w+.6)}],[A('ke',1),(S,w)=>{S.scrape(w,.5);S.thud(w+.4,.6)}],[t_hookEnd-.05,(S,w)=>S.whoosh(w)],[A('1962',1),(S,w)=>S.timpani(w)],[A('kuba',1),(S,w)=>S.pop(w)],
@@ -235,6 +238,6 @@ function ambience0(t){return{engine:0,strain:0}}
     redraw(host,{...st,talk,blink:blinkAt(t+1.7),bob:Math.round(Math.sin(t*3)*3),wind:+(Math.sin(t*1.7)*.8).toFixed(2)});billboardY(host)}
   // 3D text
   pop3D(Y.y62,t,A('1962',1),[WR.x,2.6,WR.z-1.6],.9,0,sid==='y62');
-  pop3D(Y.nw,t,A('northwoods'),[WR.x+.2,2.7,WR.z+2.8],.3,0,sid==='op');
+  pop3D(Y.nw,t,A('nortwuds'),[WR.x+.2,1.25,WR.z+1.55],.22,0,sid==='op');
   pop3D(Y.m62,t,A('maret'),[0,9,-30],2.0,0,sid==='m62');
   pop3D(Y.y97,t,A('1997'),[AR.x,4.6,AR.z-4],1.4,0,sid==='y97');

@@ -1,0 +1,37 @@
+{
+  "no": 930,
+  "slug": "930-operation-paperclip-uji",
+  "title": "[UJI] Operation Paperclip: Roket ke Bulan dari Ilmuwan Musuh — standar 001",
+  "status": "built",
+  "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
+  "duration": null,
+  "sources": [
+    "https://www.nationalgeographic.com/history/article/operation-paperclip",
+    "https://www.history.com/news/what-was-operation-paperclip",
+    "https://en.wikipedia.org/wiki/Operation_Paperclip",
+    "https://airandspace.si.edu/stories/editorial/wonder-weapons-and-slave-labor",
+    "https://en.wikipedia.org/wiki/Arthur_Rudolph",
+    "https://www.jta.org/archive/special-to-the-jta-rocket-engineer-admitted-nazi-crimes-to-justice-department"
+  ],
+  "caption": "Roket yang bawa manusia ke Bulan... punya masa lalu yang gelap. #OpaJenderal",
+  "hashtags": [
+    "#sejarah",
+    "#operationpaperclip",
+    "#nasa",
+    "#perangdingin",
+    "#shorts"
+  ],
+  "vo_pending": true,
+  "music": "eerie",
+  "tone": "serius",
+  "note": "VO menyusul: voice.mp3 = hening, words.json = timing ESTIMASI dari tts.txt. Saat VO siap: tools/vo-cut.mjs lalu qa:shots, status ready.",
+  "glb": {
+    "mr-030-0": "assets/forma/mr-030-0.glb",
+    "fasad-eropa": "assets/forma/fasad-eropa.glb",
+    "fasad-eropa2": "assets/forma/fasad-eropa2.glb"
+  },
+  "style": {
+    "lens": true
+  },
+  "hold": "Episode uji audit standar 001 (salinan 030), jangan diunggah"
+}

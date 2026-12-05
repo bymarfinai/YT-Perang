@@ -1,4 +1,5 @@
 //@@SET
+const NOTXT=()=>{const g=new THREE.Group();g.userData.noFit=1;return g}; /* [uji] teks dibuang demi layar bersih */
 // 002 — ported from the first-generation episode.html (tools/port-legacy.py + port-wrap.py), then restyled.
 CINE={light:{sun:1.6,hemi:.5,fill:.85,el:[11,22],exp:1.1},bloom:{amt:.42,th:1},grade:{split:.5,warm:.55,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.5,cool:.35},flash:"#ffe2b0",noHookFlash:true};
 ENVOPT={particles:"leaves",birds:6,wind:1,clouds:false};
@@ -91,30 +92,7 @@ const medal=new THREE.Group();
   medal.visible=false;scene.add(medal)}
 
 // --- 2D effect cards ---
-const easel=cardMesh(420,520,1.9,(g,s)=>{const I='#1b1519';g.lineCap='round';
-  g.lineWidth=14;g.strokeStyle=I;[[110,500,190,40],[310,500,230,40],[210,480,210,60]].forEach(([a,b,c,d])=>{g.beginPath();g.moveTo(a,b);g.lineTo(c,d);g.stroke()});
-  g.lineWidth=8;g.strokeStyle='#8a6038';[[110,500,190,40],[310,500,230,40]].forEach(([a,b,c,d])=>{g.beginPath();g.moveTo(a,b);g.lineTo(c,d);g.stroke()});
-  g.beginPath();g.rect(60,70,300,230);g.fillStyle='#f6efdc';g.fill();g.lineWidth=8;g.strokeStyle=I;g.stroke();
-  g.fillStyle='#9cc7e8';g.fillRect(64,74,292,120);g.fillStyle='#86b35c';g.fillRect(64,194,292,102);
-  const k=s.k??1;g.save();g.beginPath();g.rect(64,74,292*k,222);g.clip();
-  g.fillStyle='#6f7046';g.beginPath();g.roundRect(110,190,200,50,12);g.fill();g.beginPath();g.roundRect(160,160,100,40,14);g.fill();g.fillRect(250,172,90,10);g.fillStyle='#2b2a28';g.beginPath();g.roundRect(100,230,220,28,14);g.fill();
-  g.lineWidth=4;g.strokeStyle=I;g.strokeRect(110,190,200,50);g.restore();
-  g.beginPath();g.rect(50,300,320,22);g.fillStyle='#8a6038';g.fill();g.lineWidth=6;g.strokeStyle=I;g.stroke()});
-const reel=cardMesh(420,360,1.3,(g,s)=>{cardPaper(g,420,360);const I='#1b1519';
-  g.beginPath();g.roundRect(60,190,300,120,16);g.fillStyle='#5a5c3a';g.fill();g.lineWidth=7;g.strokeStyle=I;g.stroke();
-  [[130,140],[290,140]].forEach(([x,y],i)=>{g.save();g.translate(x,y);g.rotate((s.rot||0)*(i?1:1));g.beginPath();g.arc(0,0,62,0,7);g.fillStyle='#2b2628';g.fill();g.stroke();g.fillStyle='#bdb7ad';for(let j=0;j<3;j++){g.rotate(2.09);g.beginPath();g.arc(0,-34,14,0,7);g.fill()}g.beginPath();g.arc(0,0,10,0,7);g.fill();g.restore()});
-  g.lineWidth=4;g.beginPath();g.moveTo(130,202);g.lineTo(210,250);g.lineTo(290,202);g.stroke();
-  for(let i=0;i<4;i++){g.beginPath();g.arc(110+i*65,280,12,0,7);g.fillStyle=i==1?'#d94a3a':'#d8c48a';g.fill();g.lineWidth=4;g.stroke()}});
-const theater=cardMesh(560,460,2.3,(g,s)=>{cardPaper(g,560,460);const I='#1b1519';
-  g.fillStyle='#2a1d2a';g.fillRect(40,40,480,250);
-  g.fillStyle='#b3262c';g.beginPath();g.moveTo(40,40);g.quadraticCurveTo(150,140,110,290);g.lineTo(40,290);g.closePath();g.fill();g.beginPath();g.moveTo(520,40);g.quadraticCurveTo(410,140,450,290);g.lineTo(520,290);g.closePath();g.fill();
-  g.fillRect(40,40,480,34);g.fillStyle='#e3bf55';for(let i=0;i<12;i++){g.beginPath();g.arc(60+i*40,74,8,0,Math.PI);g.fill()}
-  g.fillStyle='rgba(255,240,180,.28)';g.beginPath();g.moveTo(280,74);g.lineTo(180,290);g.lineTo(380,290);g.closePath();g.fill();
-  g.fillStyle='#6f7046';g.beginPath();g.roundRect(195,200,170,46,10);g.fill();g.beginPath();g.roundRect(240,174,80,34,12);g.fill();g.fillRect(310,184,70,9);
-  g.lineWidth=5;g.strokeStyle=I;g.strokeRect(195,200,170,46);g.beginPath();g.moveTo(215,246);g.lineTo(215,270);g.moveTo(345,246);g.lineTo(345,270);g.stroke();
-  g.fillStyle='#8a6038';g.fillRect(40,290,480,20);g.lineWidth=6;g.strokeRect(40,40,480,270);
-  for(let i=0;i<7;i++){const x=70+i*70,y=360+(i%2)*14;g.beginPath();g.arc(x,y,26,0,7);g.fillStyle='#f2ece1';g.fill();g.lineWidth=5;g.stroke();
-    g.beginPath();g.arc(x,y-6,28,Math.PI,0);g.fillStyle='#727a6c';g.fill();g.stroke();g.fillStyle=I;g.fillRect(x-14,y-2,8,8);g.fillRect(x+6,y-2,8,8)}});
+const easel=new THREE.Group(),reel=new THREE.Group(),theater=new THREE.Group();
 const photo=cardMesh(460,460,2.0,(g,s)=>{const I='#1b1519';g.save();g.translate(230,230);g.rotate(-.05);g.translate(-230,-230);
   g.fillStyle='#f4f1ea';g.fillRect(20,20,420,420);g.lineWidth=7;g.strokeStyle=I;g.strokeRect(20,20,420,420);
   g.fillStyle='#7d8a6a';g.fillRect(44,44,372,330);g.fillStyle='#6d7a5c';for(let i=0;i<9;i++)g.fillRect(44,44+i*37,372,14);
@@ -173,7 +151,7 @@ drawBinoc();addEventListener('resize',drawBinoc);
 const DUST=80;const dust=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.2,1),new THREE.MeshStandardMaterial({color:'#c1a785',roughness:1}),DUST);
 dust.frustumCulled=false;dust.layers.set(L_FX);scene.add(dust);const dSeed=[...Array(DUST)].map(()=>[R(),R(),R(),R()]);
 
-Object.assign(Y,{y44:makeYear('1944'),n11:makeYear('1.100'),title:makeYear('GHOST ARMY'),km:makeYear('24 KM'),n40:makeYear('40.000'),y96:makeYear('1996'),y22:makeYear('2022')});
+Object.assign(Y,{y44:makeYear('1944'),n11:NOTXT(),title:makeYear('GHOST ARMY'),km:NOTXT(),n40:NOTXT(),y96:NOTXT(),y22:NOTXT()});
 //@@STORY
 MUSIC_MODE='march';PRESET_B='golden';
 
@@ -261,6 +239,9 @@ function rig(t){
     default: r.pos=V(7.8,2.4,11.2);r.look=V(1.2,1.4,1.2);
   }
   if(GOLDEN.includes(s.id))r.preset=1;
+  if(s.id==='artist'){r.pos=P([C-4.3,1.3,13.4],[C-4.1,1.3,13.0],g);r.look=V(C-6.1,1.0,9.0);r.fov=38;r.dof=.6;r.focus=V(C-6.4,1.0,9)}
+  if(s.id==='y1996'){r.pos=P([5.6,1.9,-9.8],[5.2,1.8,-9.3],sp);r.look=V(4.0,.84,-7.2);r.fov=40;r.dof=0;r.roll=0}
+  if(s.id==='y2022'){r.pos=P([2.9,2.6,5.6],[2.6,2.5,5.0],sp);r.look=V(.8,2.4,1.4);r.fov=40;r.roll=0}
   r.fov*=Math.max(.72,1-r.creep*lt*FPS);
   return {...r,shot:s};
 }
@@ -271,6 +252,18 @@ function rig(t){
 const DIPS=[[A("ironisnya"),"#0b0d14",.3],[A("tahun",4),"#0b0d14",.3],[A("julukannya"),"#2a1d3a",.25]];
 const IRIS=[[A("bayangkan"),.5],[A("karena"),.5]];
 const FLASHES=[];
+
+// Narasi → Layar (STANDAR 001)
+const BX=(a,b)=>()=>[a,b],C=CAMP.x;
+const SUBJ={
+  h1:{say:'tank',at:subjBox(tankRoot)}, h2:{say:'puluhan',at:subjBox(tankRoot)}, h3:{say:'empat',at:subjBox(tankRoot,...lifters)}, y1944:{say:'1944',at:subjBox(Y.y44)},
+  unit:{say:'unit',at:BX([C-17,0,0],[C-13,2.4,3])}, n1100:{say:'seribu',at:subjBox(...squad)}, artist:{say:'pelukis',at:subjBox(artistCard)}, easel:{say:'desainer',at:subjBox(EASEL)}, tech:{say:'suara',at:subjBox(REEL)},
+  title:{say:'ghost',at:subjBox(Y.title)}, karet:{say:'karet',at:subjBox(flatTank)}, tankK:{say:'tank',n:2,at:subjBox(flatTank)}, meriamK:{say:'meriam',at:subjBox(cannon)}, pesawatK:{say:'pesawat',at:subjBox(rubberPlane)},
+  pompa:{say:'dipompa',at:subjBox(compressor)}, truck:{say:'truk',at:subjBox(truck)}, blast:{say:'diputar',at:subjBox(truck)}, km24:{say:'kilometer',at:subjBox(truck)},
+  scout:{say:'jauh',at:subjBox(scoutCard)}, pov:{say:'asli',at:subjBox(...rowTanks)}, plane:{say:'udara',at:subjBox(recon)}, photo:{say:'jejak',at:subjBox(PHOTO)},
+  dozer1:{say:'buldoser',at:subjBox(dozer)}, dozer2:{say:'palsu',at:subjBox(dozer)}, ops:{say:'operasinya',at:subjBox(...rowTanks)}, divisi:{say:'divisi',at:subjBox(...rowTanks)}, n40k:{say:'ribu',at:subjBox(...rowTanks)},
+  secret2:{say:'lima',at:subjBox(FOLD)}, open:{say:'dibuka',at:subjBox(FOLD)}, y1996:{say:'1996',at:subjBox(FOLD)}, y2022:{say:'2022',at:subjBox(medal)},
+};
 //@@SFX
 
 const SFX_EVENTS=[
@@ -347,11 +340,11 @@ function ambience(t){const a=ambience0(t)||{};return{...a,beds:{...{wind:.35,bir
   // theater card + Opa
   theater.visible=false;STAGE.visible=sid==='theater1'||sid==='theater2';if(STAGE.visible){const k=clamp((t-A('bayangkan'))/.3);STAGE.position.set(1.4,0,2.6);STAGE.rotation.y=.3;STAGE.scale.setScalar(Math.max(.01,backOut(k)));STAGE.userData.tk.position.x=-.18+Math.sin(t*.8)*.05}
   // secret folder / 1996
-  folder.visible=['secret2','open','secret1'].includes(sid);
+  folder.visible=['secret2','open','secret1','y1996'].includes(sid);
   FOLD.visible=folder.visible;folder.visible=false;if(FOLD.visible){FOLD.position.set(4.0,0,-7.2);FOLD.rotation.y=-.2;redraw(folder,{open:+clamp((t-A('baru'))/.6).toFixed(2)})}
   // medal + cheering squad
   medal.visible=sid==='medal'||sid==='y2022';
-  if(medal.visible){const k=smoother(seg(t,A('dapat')-.2,A('dapat')+.5));medal.position.set(.8,lerp(.6,2.6,k),1.4);medal.rotation.set(0,t*2.2,0);medal.scale.setScalar(lerp(.2,1.1,k))}
+  if(medal.visible){const k=smoother(seg(t,A('2022')-.2,A('2022')+.6));medal.position.set(.8,lerp(.6,2.6,k),1.4);medal.rotation.set(0,t*2.2,0);medal.scale.setScalar(lerp(.2,1.1,k))}
   if(sid==='medal'){squad.slice(0,4).forEach((m,i)=>{m.visible=true;const x=-1.6+i*1.3,z=-.6;m.position.set(x,0,z);billboardY(m);shadowAt(x,z)});
     redraw(giCard,{expr:'grin',armL:[2.5+Math.sin(t*9)*.25,.3],armR:[2.5-Math.sin(t*9)*.25,.3],handL:'open',handR:'open',blink:blinkAt(t),bob:Math.round(Math.abs(Math.sin(t*9))*-12)})}
 

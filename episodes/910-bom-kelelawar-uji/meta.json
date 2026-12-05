@@ -1,0 +1,74 @@
+{
+  "no": 910,
+  "slug": "910-bom-kelelawar-uji",
+  "title": "[UJI] Bom Kelelawar: Pangkalan Sendiri yang Terbakar — standar 001",
+  "status": "ready",
+  "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
+  "duration": null,
+  "sources": [
+    "https://en.wikipedia.org/wiki/Bat_bomb",
+    "https://www.army.mil/article/6993/bats_over_tokyo",
+    "https://taskandpurpose.com/history/bat-bombs-burned-base/"
+  ],
+  "caption": "Bom kelelawar: ide gila yang (hampir) berhasil. #OpaJenderal",
+  "hashtags": [
+    "#sejarah",
+    "#perangduniakedua",
+    "#batbomb",
+    "#faktaunik",
+    "#shorts"
+  ],
+  "note": "VO belum ada (kredit ElevenLabs habis). voice.mp3 = placeholder hening, words.json = timing ESTIMASI dari narasi.txt. Saat VO siap: generate tts.txt dengan Tigor, 1 take -> ganti voice.mp3 + words.json (Scribe) -> npm run qa:shots NNN -> status ready.",
+  "fix": {
+    "laitel": "Lytle",
+    "edems": "Adams",
+    "karlsbed,": "Carlsbad,",
+    "karlsbed": "Carlsbad",
+    "nyu": "New",
+    "meksiko.": "Mexico.",
+    "meksiko": "Mexico",
+    "eks": "X-",
+    "rei,": "Ray,"
+  },
+  "proper": [
+    "amerika",
+    "lytle",
+    "adams",
+    "gedung",
+    "putih",
+    "jepang",
+    "mei",
+    "carlsbad",
+    "new",
+    "mexico",
+    "angkatan",
+    "laut",
+    "proyek",
+    "x-ray"
+  ],
+  "engage": {
+    "badge": "OPA JENDERAL · #010",
+    "question": "Ide militer paling absurd yang pernah kamu dengar?",
+    "cta": "💬 ceritakan di komentar",
+    "dur": 3.8,
+    "pin_comment": "Ide paling gila dari kalian bisa jadi episode berikutnya 👀",
+    "title": "Amerika Pernah Bikin Bom Kelelawar"
+  },
+  "vo": {
+    "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
+    "model": "eleven_v4",
+    "take": "take2.mp3",
+    "cut": [
+      208.36,
+      274.75
+    ]
+  },
+  "style": {
+    "lens": true,
+    "fstop": 2.4
+  },
+  "glb": {
+    "fasad-barak-kayu": "assets/forma/fasad-barak-kayu.glb"
+  },
+  "hold": "Episode uji audit standar 001 (salinan 010), jangan diunggah"
+}

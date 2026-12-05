@@ -103,7 +103,7 @@ const sci=[...Array(8)].map(()=>{const c=charCard('scholar',1.8);scene.add(c);re
 const gi=charCard('gi',1.84),sov=charCard('soviet',1.84),rud=charCard('suit',1.8),astro=[charCard('astro',1.85),charCard('astro',1.85)];[gi,sov,rud,...astro].forEach(c=>scene.add(c));
 const work=[...Array(6)].map(()=>{const c=charCard('worker',1.76);scene.add(c);return c});
 const FX=fxPool(60);
-Object.assign(Y,{y45:makeYear('1945'),otak:makeYear('OTAK'),n1500:makeYear('1.500+'),sat:makeYear('SATURNUS V'),y69:makeYear('1969'),y84:makeYear('1984'),x2:makeYear('2×')});
+Object.assign(Y,{y45:makeYear('1945'),n1500:makeYear('1.500+'),y69:makeYear('1969'),x2:makeYear('2×')}) /* [930] layar bersih: 7 teks -> 4 */;
 makeMist([{c:V(TW.x,0,TW.z-30),r:[60,20],n:16,s:[14,30],y:[1,8],op:.35},{c:V(LP.x,0,LP.z-80),r:[160,40],n:14,s:[30,60],y:[2,12],op:.25}],{seed:30});
 //@@STORY
 MUSIC_MODE='eerie';PRESET_B='dusk';
@@ -135,11 +135,16 @@ const t_hookEnd=A('pernah');
    final1  | Saturnus V naik ke langit pagi | gemuruh | rendah, tilt | roket | "Bulan"
    final2  | model Saturnus V di meja, bayangannya berbentuk V-2 | angin | XCAM rendah | bayangan | "masa lalunya"
    final3  | LOOP: landasan malam, bayangan V-2 raksasa di landasan | gemuruh pelan | = frame pertama hook | bayangan | akhir = awal */
-const S=[[0,'h1'],[A('dirancang'),'h2'],[A('mantan'),'h3'],[A('pernah'),'y45'],[A('amerika',1),'grab'],[A('tau'),'q'],[A('diam-diam'),'ship'],[A('namanya'),'clip'],
-  [A('yang',3),'vb'],[A('masalahnya'),'factory'],[A('pakai'),'factory2'],[A('aturannya',1),'rule'],[A('tapi',1),'fail'],[A('ya'),'bend'],[A('belakangan'),'arch'],[A('tahun',2),'moon'],
-  [A('tapi',2),'debt'],[A('tahun',3),'y84'],[A('ketahuan'),'rudolph'],[A('daripada'),'passport'],[A('dan',1),'scale1'],[A('dua',1),'scale2'],[A('roketnya'),'final1'],[A('tapi',3),'final2'],[A('ikut'),'final3'],[END+5,'end']];
-const HOST_SHOTS=['h3','q','debt','scale1'];
-const GLIDE={};
+const S=[[0,'h1'],[A('dirancang'),'h2'],[A('mantan'),'h3'],[A('pernah'),'y45'],[A('perang',1),'ruins'],[A('amerika',1),'grab'],[A('satu',1),'grab2'],[A('tau'),'q'],
+  [A('diam-diam'),'ship'],[A('ilmuwan',2),'ship2'],[A('namanya'),'clip'],[A('yang',3),'vb'],[A('perancang'),'vb2'],[A('dulu',2),'v2l'],
+  [A('masalahnya'),'factory'],[A('bawah'),'tunnel'],[A('pakai'),'factory2'],[A('aturannya',1),'rule'],[A('di',2),'nazi'],[A('tapi',1),'fail'],[A('fon',2),'fail2'],[A('ya'),'bend'],
+  [A('belakangan'),'arch'],[A('arsitek'),'arch2'],[A('tahun',2),'moon'],[A('manusia',2),'moon2'],[A('tapi',2),'debt'],[A('kok'),'y84'],
+  [A('ketahuan'),'rudolph'],[A('manajer'),'rud2'],[A('dulu',3),'rud3'],[A('daripada'),'passport'],[A('lepas'),'pass2'],[A('dan',1),'scale1'],[A('dua',1),'scale2'],[A('roketnya'),'final1'],[A('tapi',3),'final2'],[A('ikut'),'final3'],[END+5,'end']];
+// [930] sub-shot → set asal
+const BASE={ruins:'y45',grab2:'grab',ship2:'ship',vb2:'vb',v2l:'vb',tunnel:'factory',fail2:'fail',arch2:'arch',moon2:'moon',rud2:'y84',rud3:'factory',pass2:'passport'},B=id=>BASE[id]||id;
+const HOST_SHOTS=['h3','q','nazi','debt','scale1'];
+const FLASH_FWD=['h1']; // hook = klimaks: Saturnus V meluncur ke Bulan (1969), lalu mundur ke 1945
+const GLIDE={ruins:.7,grab2:.6,ship2:.8,vb2:.7,tunnel:.7,fail2:.6,arch2:.8,moon2:.7,rud2:.6};
 CAP_HIDE.push([A('tahun',1),A('1945',1,true)],[A('tahun',2),A('1969',1,true)],[A('tahun',3),A('1984',1,true)]);
 const DIPS=[[A('pernah'),'#0b0d14',.25],[A('tahun',2),'#0b0d14',.25],[A('tahun',3),'#0b0d14',.25]];
 const IRIS=[[A('dan',1),.5]];
@@ -152,13 +157,13 @@ function rig(t){
   const O=(o,a,b,l)=>{r.pos=P3([o.x+a[0],o.y+a[1],o.z+a[2]],[o.x+b[0],o.y+b[1],o.z+b[2]],sp);r.look=V(o.x+l[0],o.y+l[1],o.z+l[2])};
   const XC=()=>{r.pos=P3([3.05,1.8,12.9],[3.05,1.78,12.5],sp);r.look=V(3.05,1.55,8.2);r.fov=40;r.focus=V(DT.x+.3,1,DT.z);r.fstop=2.4};
   const satH=()=>SAT.position.y-SAT_Y;
-  switch(s.id){
+  switch(B(s.id)){
     case 'h1': case 'final3': {const fin=s.id==='final3';if(fin)O(LP,[40,16,72],[38,15,68],[10,9,22]);else O(LP,[30,2.5,62],[29,2.7,60],[0,40+satH()*.9,0]);r.pb='night';r.fill=1.8;r.fov=48;r.creep=0;r.roll=-3;if(!fin&&t>T_IGN)r.pos.add(CAM.shake(t,.12*clamp((t-T_IGN)/.5),1.6,7));r.eye=fin?V(LP.x+20,9,LP.z+10):V(LP.x,10+satH(),LP.z);if(fin)r.focus=V(LP.x+20,8,LP.z+12)}break;
     case 'h2': r.pos=P3([OT.x+.55,1.25,OT.z+.75],[OT.x+.45,1.2,OT.z+.62],sp);r.look=V(OT.x,.86,OT.z+.05);r.preset=.4;r.pb='night';r.fill=1.6;r.fov=36;r.focus=V(OT.x,.82,OT.z+.05);r.fstop=2.4;r.eye=r.focus;break;
     case 'y45': O(TW,[-6,6,24],[-4,5,20],[0,4,-6]);r.pb='storm';r.fill=1.5;r.fov=46;r.creep=0;break;
     case 'grab': O(TW,[.3,1.6,6.4],[.2,1.6,5.6],[0,1.5,0]);r.pb='storm';r.fill=1.5;r.fov=40;r.focus=V(TW.x,1.6,TW.z);break;
     case 'ship': O(HB,[14,2.6,6],[12.5,2.8,5],[3,3.5,-7]);r.pb='night';r.fill=1.8;r.fov=44;break;
-    case 'clip': case 'rule': case 'fail': case 'bend': case 'y84': case 'passport': {const z={clip:[.1,.03,-.05],rule:[-.05,.02,.2],fail:[-.05,.02,.12],bend:[-.1,.02,.3],y84:[.22,.02,.12],passport:[.05,.02,.2]}[s.id];const L=V(OT.x+z[0],OT.y+z[1],OT.z+z[2]);
+    case 'clip': case 'rule': case 'fail': case 'bend': case 'y84': case 'passport': {const z={clip:[.1,.03,-.05],rule:[-.05,.02,.2],fail:[-.05,.02,.12],bend:[-.1,.02,.3],y84:[.22,.02,.12],passport:[.05,.02,.2]}[B(s.id)];const L=V(OT.x+z[0],OT.y+z[1],OT.z+z[2]);
       r.pos=CAM.iso(L,lerp(-14,-6,sp),lerp(58,52,sp),s.id==='y84'?.75:.55,14);r.look=L;r.fov=14;r.preset=.5;r.pb='golden';r.fill=1.5;r.focus=L;r.fstop=3.2;r.eye=L}break;
     case 'vb': {const up=t>T_V2;O(PN,[6.5,1.6,9.5],[5.8,1.7,8.6],[0,up?4+(v2T.position.y-v2Ty)*.8:5,0]);r.pb='day';r.fov=44;r.creep=0;r.eye=V(PN.x,up?v2T.position.y:6,PN.z);if(up)r.pos.add(CAM.shake(t,.05,1,6))}break;
     case 'factory': O(TN,[16,1.7,3.2],[12,1.7,3],[-10,1.8,-2]);r.preset=.3;r.pb='night';r.fill=1.3;r.fov=44;r.creep=0;break;
@@ -172,10 +177,37 @@ function rig(t){
     case 'scale1': XC();r.pb='golden';r.eye=V(DT.x+.32,1.1,DT.z);break;
     default: hostCam(r,O,false);r.pb='golden';
   }
+  switch(s.id){ // [930] sudut kamera sub-shot
+    case 'ruins': O(TW,[3,4.4,16],[2.4,4.2,14.6],[-4,3,-4]);r.pb='storm';r.fill=1.5;r.fov=48;r.creep=0;break;
+    case 'grab2': O(TW,[.9,1.7,4.2],[.8,1.7,3.7],[0,1.55,0]);r.pb='storm';r.fill=1.5;r.fov=36;break;
+    case 'ship2': O(HB,[7.5,2.4,2],[7,2.5,1.4],[4,3,-5]);r.pb='night';r.fill=1.8;r.fov=40;break;
+    case 'vb': O(PN,[6.6,1.7,8.6],[6.3,1.7,8.0],[3.4,1.5,3.2]);r.pb='day';r.fov=38;r.creep=0;break;
+    case 'tunnel': O(TN,[-6,3,6],[-5,3,5],[6,2,-2]);r.preset=.3;r.pb='night';r.fill=1.3;r.fov=50;r.creep=0;break;
+    case 'nazi': hostCam(r,O,false);r.pb='golden';break;
+    case 'fail2': {const L=V(OT.x-.05,OT.y+.02,OT.z+.12);r.pos=CAM.iso(L,lerp(4,10,sp),58,.4,14);r.look=L;r.fov=14;r.preset=.5;r.pb='golden';r.fill=1.5;r.noBokeh=1}break;
+    case 'arch': r.pos=P3([LP.x-6,9.8,LP.z+25],[LP.x-6.4,9.8,LP.z+24.5],sp);r.look=V(LP.x-9,9.6,LP.z+21);r.pb='day';r.fov=40;r.creep=0;break;
+    case 'passport': case 'pass2': {const k=smoother(clamp((t-A('daripada')-.3)/1.4)),L=V(OT.x+lerp(-.3,.25,k),OT.y+.01,OT.z+lerp(.35,.1,k));r.pos=CAM.iso(L,s.id==='pass2'?lerp(20,28,sp):lerp(-10,-4,sp),s.id==='pass2'?40:56,s.id==='pass2'?.45:.36,14);r.look=L;r.fov=16;r.noBokeh=1}break;
+    case 'final2': r.fov=50;break;
+    case 'moon2': O(MN,[4.5,1.5,3],[4.2,1.5,2.6],[2.6,1.4,-1]);r.pb='night';r.fill=2;r.fov=40;break;
+    case 'rud2': {const L=V(OT.x+.22,OT.y+.02,OT.z+.12);r.pos=CAM.iso(L,lerp(6,14,sp),58,.5,14);r.look=L;r.fov=14;r.preset=.5;r.pb='golden';r.fill=1.5}break;
+  }
+  if(['y84','rud2','passport','rule','fail','bend','clip'].includes(s.id))r.noBokeh=1;
   r.pos.add(CAM.hand(t,r.pos,r.look,.003,s.i));
   r.fov*=Math.max(.72,1-r.creep*lt*FPS);
   return {...r,shot:s};
 }
+
+// Narasi → Layar (STANDAR 001)
+const SUBJ={
+  h1:{say:'roket',at:subjBox(SAT)}, h2:{say:'dirancang',at:subjBox(blueprint)}, y45:{say:'1945',at:subjBox(Y.y45)}, ruins:{say:'selesai',at:()=>[[TW.x-8,0,TW.z-8],[TW.x+8,8,TW.z+2]]},
+  grab:{say:'rebutan',at:subjBox(sci[1],gi,sov)}, grab2:{say:'otak',at:subjBox(sci[1])}, ship:{say:'seribu',at:subjBox(Y.n1500)}, ship2:{say:'diboyong',at:subjBox(...sci)},
+  clip:{say:'pepeklip',at:subjBox(clip)}, vb:{say:'braun',at:subjBox(sci[2])}, vb2:{say:'roket',n:2,at:subjBox(v2T)}, v2l:{say:'nyerang',at:subjBox(v2T)},
+  factory:{say:'dibikin',at:subjBox(...work)}, tunnel:{say:'bawah',at:()=>[[TN.x-12,0,TN.z-4],[TN.x+8,5,TN.z+4]]}, factory2:{say:'tahanan',at:subjBox(...work)},
+  rule:{say:'aturannya',at:subjBox(dossier)}, fail:{say:'aturan',at:subjBox(ruler,dossier)}, fail2:{say:'lolos',at:subjBox(stNo)}, bend:{say:'dibengkokin',at:subjBox(ruler)},
+  arch:{say:'braun',n:3,at:subjBox(sci[3])}, arch2:{say:'saturnus',at:subjBox(SAT)}, moon:{say:'1969',at:subjBox(Y.y69)}, moon2:{say:'mendarat',at:subjBox(...astro)},
+  y84:{say:'1984',at:subjBox(paper84)}, rudolph:{say:'rudolf',at:subjBox(rud)}, rud2:{say:'manajer',at:subjBox(paper84)}, rud3:{say:'pabrik',n:2,at:subjBox(...work)},
+  passport:{say:'daripada',at:subjBox(passport)}, pass2:{say:'kewarganegaraan',at:subjBox(passport)}, scale2:{say:'banyak',at:subjBox(bal)}, final1:{say:'roketnya',at:subjBox(SAT)}, final2:{say:'masa',n:2,at:subjBox(satM,shT)},
+};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>S.wind(w,1,.4)],[T_IGN,(S,w)=>{S.boom(w);S.rumble(w,3.4,1);S.steam(w+.1,2,.7)}],[T_LIFT,(S,w)=>S.rumble(w,2,.8)],
@@ -194,48 +226,49 @@ const SFX_EVENTS=[
 function ambience(t){const s=shotAt(t).id;const off=['h2','clip','rule','fail','bend','y84','rudolph','passport'].includes(s);
   return{engine:0,strain:0,beds:{room:off?.4:0,clock:off?.25:0,wind:['y45','grab','vb','arch','final1','final2','final3','debt','h3','q','scale1','scale2'].includes(s)?.45:.1,harbor:s==='ship'?.6:0,sea:s==='ship'?.3:0,tunnel:['factory','factory2'].includes(s)?.6:0,hum:['factory','factory2'].includes(s)?.3:0,night:['h1','final3','ship','moon'].includes(s)?.35:0,radio:s==='moon'?.25:0}}}
 //@@UPDATE
+  const bid=B(sid);
   const shS=shotAt(t),ltS=t-shS.t0;FX.reset();
   [...sci,gi,sov,rud,...astro,...work].forEach(c=>c.visible=false);
   // launch pad: hook ignition + lift, final1 ascent; final3 rocket back on the pad at night with the V-2 shadow
-  {const hook=sid==='h1',up=sid==='final1';let y=SAT_Y;if(hook&&t>T_LIFT)y+=Math.pow(t-T_LIFT,2)*4;if(up)y+=Math.pow(t-shS.t0+1.2,2)*4;SAT.position.y=y;
+  {const hook=bid==='h1',up=bid==='final1';let y=SAT_Y;if(hook&&t>T_LIFT)y+=Math.pow(t-T_LIFT,2)*4;if(up)y+=Math.pow(t-shS.t0+1.2,2)*4;SAT.position.y=y;
    const fire=(hook&&t>T_IGN)||up;FLM.forEach((f,i)=>{f.visible=fire;if(fire){const k=hook?clamp((t-T_IGN)/.5):1;f.scale.set(k*(1+Math.sin(t*40+i)*.08),k*(1.1+Math.sin(t*23+i)*.15),k*(1+Math.sin(t*37+i)*.08))}});
-   padL.intensity=fire?(900+Math.sin(t*31)*200)*(hook?clamp((t-T_IGN)/.4):1):(sid==='final3'?1400:0);padL.color.set(sid==='final3'?'#e4ecff':'#ffb060');padL.position.set(LP.x+(sid==='final3'?30:0),sid==='final3'?20:6,LP.z+(sid==='final3'?40:10));
+   padL.intensity=fire?(900+Math.sin(t*31)*200)*(hook?clamp((t-T_IGN)/.4):1):(bid==='final3'?1400:0);padL.color.set(bid==='final3'?'#e4ecff':'#ffb060');padL.position.set(LP.x+(bid==='final3'?30:0),bid==='final3'?20:6,LP.z+(bid==='final3'?40:10));
    if(fire)for(let i=0;i<22;i++){const a=i*2.39,ph=(t*.6+i*.13)%1,d=8+ph*42;FX.puff(V(LP.x+Math.cos(a)*d,8+ph*6+Math.sin(i)*2,LP.z+Math.sin(a)*d*.6),5+ph*9,.55*(1-ph),'#e8e2d8')}
-   shPad.visible=sid==='final3';TWR.visible=true}
+   shPad.visible=bid==='final3';TWR.visible=true}
   // office desk props
-  {const deskIds=['h2','clip','rule','fail','bend','y84','rudolph','passport'];const on=deskIds.includes(sid);
-   blueprint.visible=sid==='h2';v2m.visible=sid==='h2';dossier.visible=on&&sid!=='h2'&&sid!=='y84';paper84.visible=['y84','rudolph'].includes(sid);
-   {const k=backOut((t-T_CLIP+.25)/.35);clip.visible=['clip','rule','fail','bend'].includes(sid)&&t>T_CLIP-.25;clip.position.set(OT.x+.1,OT.y+.03+Math.max(0,1-k)*.2,OT.z-.05);stClip.visible=sid==='clip'&&t>T_CLIP+.25}
-   stNo.visible=['fail','bend'].includes(sid)&&t>T_NO&&t<T_BEND+.45;stYes.visible=sid==='bend'&&t>T_BEND+.45;
-   ruler.visible=['rule','fail','bend'].includes(sid);bendRuler(sid==='bend'?smoother(clamp((t-T_BEND+.5)/.9))*1.2:0);
-   passport.visible=sid==='passport';if(passport.visible){const k=smoother(clamp((t-A('daripada')-.3)/1.4));passport.position.set(OT.x+lerp(-.3,.25,k),OT.y+.008,OT.z+lerp(.35,.1,k));passport.rotation.y=k*.6}
-   if(sid==='h2')putC(sci[0],OT.x-.15,OT.z-.75,{expr:'focus',armR:[1.6,1.2],handR:'point',look:1},t);
-   if(sid==='rudolph')putC(rud,OT.x+.1,OT.z-.75,{expr:t>A('pabrik')?'worried':'deadpan',look:1},t)}
+  {const deskIds=['h2','clip','rule','fail','bend','y84','rudolph','passport'];const on=deskIds.includes(bid);
+   blueprint.visible=bid==='h2';v2m.visible=bid==='h2';dossier.visible=on&&bid!=='h2'&&bid!=='y84';paper84.visible=['y84','rudolph'].includes(bid);
+   {const k=backOut((t-T_CLIP+.25)/.35);clip.visible=['clip','rule','fail','bend'].includes(bid)&&t>T_CLIP-.25;clip.position.set(OT.x+.1,OT.y+.03+Math.max(0,1-k)*.2,OT.z-.05);stClip.visible=bid==='clip'&&t>T_CLIP+.25}
+   stNo.visible=['fail','bend'].includes(bid)&&t>T_NO&&t<T_BEND+.45;stYes.visible=bid==='bend'&&t>T_BEND+.45;
+   ruler.visible=['rule','fail','bend'].includes(bid);bendRuler(bid==='bend'?smoother(clamp((t-T_BEND+.5)/.9))*1.2:0);
+   passport.visible=bid==='passport';if(passport.visible){const k=smoother(clamp((t-A('daripada')-.3)/1.4));passport.position.set(OT.x+lerp(-.3,.25,k),OT.y+.008,OT.z+lerp(.35,.1,k));passport.rotation.y=k*.6}
+   if(bid==='h2')putC(sci[0],OT.x-.15,OT.z-.75,{expr:'focus',armR:[1.6,1.2],handR:'point',look:1},t);
+   if(bid==='rudolph')putC(rud,OT.x+.1,OT.z-.75,{expr:t>A('pabrik')?'worried':'deadpan',look:1},t)}
   // town 1945: the tug for brains
-  if(['y45','grab'].includes(sid)){const k=sid==='grab'?Math.sin(t*5)*.25:0;putC(sci[1],TW.x+k,TW.z,{expr:'shock',armL:[1.6,.2],armR:[1.6,.2],handL:'open',handR:'open',look:k>0?1:-1},t);
+  if(['y45','grab'].includes(bid)){const k=bid==='grab'?Math.sin(t*5)*.25:0;putC(sci[1],TW.x+k,TW.z,{expr:'shock',armL:[1.6,.2],armR:[1.6,.2],handL:'open',handR:'open',look:k>0?1:-1},t);
     putC(gi,TW.x-1.15+k,TW.z+.2,{expr:'stern',armR:[1.6,.3],handR:'fist',look:1},t);putC(sov,TW.x+1.15+k,TW.z+.2,{expr:'stern',armL:[1.6,.3],handL:'fist',look:-1},t);
     for(let i=0;i<6;i++){const ph=(t*.3+i*.17)%1;FX.puff(V(TW.x-8+i*3.2,1+ph*8,TW.z-6+Math.sin(i)*3),1.5+ph*3,.35*(1-ph),'#5a5650')}}
-  pop3D(Y.y45,t,A('1945'),[TW.x,6.5,TW.z-4],4,0,sid==='y45');pop3D(Y.otak,t,T_OTAK,[TW.x,2.75,TW.z],.6,0,sid==='grab');
+  pop3D(Y.y45,t,A('1945'),[TW.x,6.5,TW.z-4],4,0,sid==='y45');
   // harbor: scientists board at night
-  if(sid==='ship'){sci.forEach((c,i)=>{const u=((t-shS.t0)*.18+i*.13)%1.1;const on=u<1;if(!on)return;const x=HB.x+4,z=HB.z-2-u*9,y=1.6+Math.max(0,(-(z-(HB.z-2))))*.45;putC(c,x+(i%2)*.3,z,{expr:i%3?'deadpan':'worried',step:Math.sin(t*6+i)*.5,look:-1},t,Math.min(y,5.4))})}
-  pop3D(Y.n1500,t,A('seribu'),[HB.x+4,7.5,HB.z-6],2.6,0,sid==='ship');
+  if(bid==='ship'){sci.forEach((c,i)=>{const u=((t-shS.t0)*.18+i*.13)%1.1;const on=u<1;if(!on)return;const x=HB.x+4,z=HB.z-2-u*9,y=1.6+Math.max(0,(-(z-(HB.z-2))))*.45;putC(c,x+(i%2)*.3,z,{expr:i%3?'deadpan':'worried',step:Math.sin(t*6+i)*.5,look:-1},t,Math.min(y,5.4))})}
+  pop3D(Y.n1500,t,A('seribu'),[HB.x+4,7.5,HB.z-6],2.6,0,bid==='ship');
   // test stand: V-2 lifts off on "nyerang"
-  {const up=sid==='vb'&&t>T_V2;v2T.position.y=v2Ty+(up?Math.pow(t-T_V2,2)*6:0);v2F.visible=up;if(up){v2F.scale.set(1+Math.sin(t*40)*.1,1+Math.sin(t*23)*.15,1);for(let i=0;i<10;i++){const ph=(t*.8+i*.1)%1;FX.puff(V(PN.x+Math.sin(i*2.4)*ph*8,1+ph*2,PN.z+Math.cos(i*2.4)*ph*6),2+ph*4,.5*(1-ph),'#e8e2d8')}}
-   if(sid==='vb')putC(sci[2],PN.x+3.4,PN.z+3.2,{expr:t>T_V2?'smirk':'focus',armR:t>T_V2?[2.2,1.2]:[.3,.2],handR:'point',look:-1},t)}
+  {const up=bid==='vb'&&t>T_V2;v2T.position.y=v2Ty+(up?Math.pow(t-T_V2,2)*6:0);v2F.visible=up;if(up){v2F.scale.set(1+Math.sin(t*40)*.1,1+Math.sin(t*23)*.15,1);for(let i=0;i<10;i++){const ph=(t*.8+i*.1)%1;FX.puff(V(PN.x+Math.sin(i*2.4)*ph*8,1+ph*2,PN.z+Math.cos(i*2.4)*ph*6),2+ph*4,.5*(1-ph),'#e8e2d8')}}
+   if(bid==='vb')putC(sci[2],PN.x+3.4,PN.z+3.2,{expr:t>T_V2?'smirk':'focus',armR:t>T_V2?[2.2,1.2]:[.3,.2],handR:'point',look:-1},t)}
   // underground factory: forced labour, shown quietly
-  if(['factory','factory2'].includes(sid)){work.forEach((c,i)=>{const x=TN.x-14+i*4.6+((t*.25)%1)*.0,z=TN.z+1.6+(i%2)*1.3;putC(c,sid==='factory2'?TN.x-2.6+i*1.3:x,sid==='factory2'?TN.z-.4+(i%2)*.7:z,{expr:i%2?'sad':'worried',step:Math.sin(t*3+i)*.35,armL:[2.5,1.6],armR:[2.5,1.6],handL:'open',handR:'open',look:i%2?1:-1},t)});
+  if(['factory','factory2'].includes(bid)){work.forEach((c,i)=>{const x=TN.x-14+i*4.6+((t*.25)%1)*.0,z=TN.z+1.6+(i%2)*1.3;putC(c,bid==='factory2'?TN.x-2.6+i*1.3:x,bid==='factory2'?TN.z-.4+(i%2)*.7:z,{expr:i%2?'sad':'worried',step:Math.sin(t*3+i)*.35,armL:[2.5,1.6],armR:[2.5,1.6],handL:'open',handR:'open',look:i%2?1:-1},t)});
     for(let i=0;i<8;i++){const ph=(t*.15+i*.125)%1;FX.puff(V(TN.x-28+i*8,4+ph*2.5,TN.z+Math.sin(i)*2),2+ph*2,.18*(1-ph),'#8a8478')}}
   // Saturn V on the pad by day: the chief designer at its foot
-  if(sid==='arch')putC(sci[3],LP.x-9,LP.z+21,{expr:'smirk',look:1},t,8.2);
-  pop3D(Y.sat,t,A('saturnus',1),[LP.x-6,70,LP.z+10],18,0,sid==='arch');
+  if(bid==='arch')putC(sci[3],LP.x-9,LP.z+21,{expr:'smirk',look:1},t,8.2);
+  
   // moon
-  if(sid==='moon'){putC(astro[0],MN.x+2.6,MN.z-1,{expr:'grin',armR:[1.4,.3],handR:'open',look:-1,bob:Math.round(Math.abs(Math.sin(t*2.4))*-10)},t,.3+Math.abs(Math.sin(t*2.4))*.25);putC(astro[1],MN.x-3,MN.z,{expr:'smirk',look:1},t,.3)}
-  pop3D(Y.y69,t,A('1969'),[MN.x,7,MN.z-6],4,0,sid==='moon');
-  pop3D(Y.y84,t,A('1984'),[OT.x+.2,OT.y+.35,OT.z+.05],.2,0,sid==='y84');
+  if(bid==='moon'){putC(astro[0],MN.x+2.6,MN.z-1,{expr:'grin',armR:[1.4,.3],handR:'open',look:-1,bob:Math.round(Math.abs(Math.sin(t*2.4))*-10)},t,.3+Math.abs(Math.sin(t*2.4))*.25);putC(astro[1],MN.x-3,MN.z,{expr:'smirk',look:1},t,.3)}
+  pop3D(Y.y69,t,A('1969'),[MN.x,7,MN.z-6],4,0,bid==='moon');
+  
   // balance: many candles left (made), fewer right (hit) — tilts toward the makers
-  {const on=['scale1','scale2'].includes(sid);bal.visible=on||sid==='debt';bal.userData.setTilt(on?-lerp(0,.32,smoother(clamp((t-A('dan',1)-.4)/1.6)))-(sid==='scale2'?.06*Math.exp(-Math.max(0,t-T_X2)*4)*Math.sin(Math.max(0,t-T_X2)*20):0):0)}
-  pop3D(Y.x2,t,T_X2,[DT.x+.32,1.55,DT.z],.42,0,sid==='scale2');
-  satM.visible=shT.visible=sheet.visible=sid==='final2';if(sid==='final2'){shT.scale.setScalar(Math.max(.01,smoother(clamp((t-A('masa',2)+.2)/.9))))}
+  {const on=['scale1','scale2'].includes(bid);bal.visible=on||bid==='debt';bal.userData.setTilt(on?-lerp(0,.32,smoother(clamp((t-A('dan',1)-.4)/1.6)))-(bid==='scale2'?.06*Math.exp(-Math.max(0,t-T_X2)*4)*Math.sin(Math.max(0,t-T_X2)*20):0):0)}
+  pop3D(Y.x2,t,T_X2,[DT.x+.32,1.55,DT.z],.42,0,bid==='scale2');
+  satM.visible=shT.visible=sheet.visible=bid==='final2';if(bid==='final2'){shT.scale.setScalar(Math.max(.01,smoother(clamp((t-A('masa',2)+.2)/.9))))}
   // Opa (serious: no jokes, no wink)
-  const ST={h3:'stern',q:{expr:'stern',armR:[1.4,.5],handR:'open',armL:[.25,.2],handL:'baton',look:-1},debt:t<A('kok')?'worried':{expr:'stern',armR:[1.5,.4],handR:'point',armL:[.25,.2],handL:'baton',look:-1},scale1:'point',final2:'sad'};
+  const ST={nazi:'stern',h3:'stern',q:{expr:'stern',armR:[1.4,.5],handR:'open',armL:[.25,.2],handL:'baton',look:-1},debt:t<A('kok')?'worried':{expr:'stern',armR:[1.5,.4],handR:'point',armL:[.25,.2],handL:'baton',look:-1},scale1:'point',final2:'sad'};
   hostDo(t,shS,HOST_SHOTS.includes(sid),ST[sid]||'stern',false);

@@ -1,5 +1,6 @@
 // 007 — Pulau Run ditukar Manhattan (Treaty of Breda, 1667). Banda Sea, galleons, New Amsterdam → Manhattan.
 //@@SET
+const NOTXT=()=>{const g=new THREE.Group();g.userData.noFit=1;return g}; /* [uji] teks dibuang demi layar bersih */
 CINE={light:{sun:1.6,hemi:.5,fill:.85,el:[10,24],exp:1.1},bloom:{amt:.45,th:1},grade:{split:.5,warm:.5,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.4,cool:.35},flash:'#ffe2b0',noHookFlash:true};
 ENVOPT={particles:'leaves',birds:6,wind:1,clouds:false,_cn:18};
 TOWN.forEach(o=>o.visible=false);
@@ -78,13 +79,7 @@ const treatyCard=cardMesh(440,580,1.8,(g,s)=>{const k=s.k||0;g.beginPath();g.rou
   g.fillStyle='rgba(27,21,25,.45)';for(let i=0;i<7;i++)g.fillRect(64,210+i*26,312-(i%3)*40,8);
   g.font='800 24px Poppins, Arial';g.fillStyle='#21468b';g.fillText('RUN → BELANDA',220,430);g.fillStyle='#c8102e';g.fillText('MANHATTAN → INGGRIS',220,466);
   if(k>0){g.globalAlpha=Math.min(1,k*2);g.beginPath();g.arc(330,510,34,0,7);g.fillStyle='#b3262c';g.fill();g.lineWidth=6;g.strokeStyle='#1b1519';g.stroke();g.globalAlpha=1}});
-const priceCard=cardMesh(520,420,1.8,(g,s)=>{const k=s.k||0;cardPaper(g,520,420);g.fillStyle='#1b1519';g.font='900 32px Poppins, Arial';g.fillText('HARGA PALA',40,70);
-  g.strokeStyle='rgba(27,21,25,.25)';g.lineWidth=3;for(let i=0;i<4;i++){g.beginPath();g.moveTo(40,110+i*70);g.lineTo(480,110+i*70);g.stroke()}
-  g.strokeStyle='#e23b2e';g.lineWidth=10;g.lineJoin='round';g.beginPath();const pts=[[40,120],[120,110],[190,125],[260,118],[330,170],[400,280],[470,360]];const n=Math.max(2,Math.round(k*pts.length));pts.slice(0,n).forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.stroke()});
-const stockCard=cardMesh(560,460,2.0,(g,s)=>{const k=s.k||0;cardPaper(g,560,460);g.fillStyle='#1b1519';g.font='900 28px Poppins, Arial';g.fillText('SAHAM RINTISAN',40,64);
-  g.strokeStyle='#2fa05a';g.lineWidth=10;g.beginPath();const n=Math.max(2,Math.round(Math.min(1,k*1.6)*8));for(let i=0;i<n;i++){const x=50+i*28,y=330-Math.pow(i/7,2.4)*230;i?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();
-  if(k>.5){g.font='900 60px Poppins, Arial';g.fillText('⇄',300,260)}if(k>.55){g.save();g.translate(430,300);g.fillStyle='#c9a46a';g.beginPath();g.moveTo(-60,60);g.lineTo(60,60);g.lineTo(50,-40);g.quadraticCurveTo(0,-70,-50,-40);g.closePath();g.fill();g.lineWidth=6;g.stroke();g.fillStyle='#1b1519';g.font='800 20px Poppins, Arial';g.textAlign='center';g.fillText('BUMBU',0,20);g.restore()}});
-[treatyCard,priceCard,stockCard].forEach(c=>{c.visible=false;scene.add(c)});
+const priceCard=new THREE.Group(); /* [uji] kartu tak terpakai */ const stockCard=new THREE.Group(); /* [uji] kartu tak terpakai */ [treatyCard,priceCard,stockCard].forEach(c=>{c.visible=false;scene.add(c)});
 makeMist([{c:V(0,0,-160),r:[300,50],n:22,s:[40,80],y:[1,8],op:.28},{c:V(200,0,-60),r:[600,300],n:22,s:[60,120],y:[70,110],op:.4,drift:3}],{seed:7});
 const DK=DIO.clone().add(V(.6,1.0,15));   /* top of the stage deck */
 // ---- treaty: a signing desk on the deck, the treaty on it, a wax seal comes down ----
@@ -108,7 +103,7 @@ const sap=new THREE.Group();{sap.add(mesh(new THREE.CylinderGeometry(.35,.25,.5,
   const lm=new THREE.MeshStandardMaterial({color:'#2f6a2c',roughness:.35,side:THREE.DoubleSide}),lm2=new THREE.MeshStandardMaterial({color:'#4f8a3c',roughness:.4,side:THREE.DoubleSide});
   for(let i=0;i<11;i++){const y=.62+i*.085,a=i*2.4,l=mesh(lg,i%3?lm:lm2);l.position.set(Math.cos(a)*.03,y,Math.sin(a)*.03);l.rotation.set(-1.05+i*.03,a,0,'YXZ');l.scale.setScalar(.75+((i*7)%5)*.08-i*.02);sap.add(l)}
   sap.add(mesh(new THREE.CylinderGeometry(.33,.33,.04,14).translate(0,.48,0),new THREE.MeshStandardMaterial({color:'#3a2a1e',roughness:1})));sap.add(mesh(new THREE.TorusGeometry(.34,.04,6,16).rotateX(Math.PI/2).translate(0,.5,0),new THREE.MeshStandardMaterial({color:'#9a8058',roughness:1})));scene.add(sap)}
-Object.assign(Y,{breda:makeYear('BREDA 1667'),crash:makeYear('HARGA RUNTUH'),stk:makeYear('SAHAM ↗'),pala:makeYear('1 KARUNG PALA'),abad:makeYear('ABAD 17'),run:makeYear('PULAU RUN'),km:makeYear('3 KM'),y64:makeYear('1664'),na:makeYear('NIEUW AMSTERDAM'),y67:makeYear('1667')});
+Object.assign(Y,{breda:NOTXT(),crash:NOTXT(),stk:NOTXT(),pala:NOTXT(),abad:makeYear('ABAD 17'),run:makeYear('PULAU RUN'),km:NOTXT(),y64:NOTXT(),na:makeYear('NIEUW AMSTERDAM'),y67:NOTXT()});
 //@@STORY
 MUSIC_MODE='march';PRESET_B='golden';
 const PROPER=new Set(['belanda','new','york','maluku','banda','voc','inggris','pulau','run','nieuw','amsterdam','breda','manhattan','perjanjian','kepulauan']);
@@ -122,8 +117,9 @@ const S=[[0,'h1'],[A('demi',1),'h2'],[A('di',1),'h3'],
   [A('masing-masing'),'keep1'],[A('belanda',4),'keep2'],[A('inggris',3),'keep3'],[A('untungnya'),'mono'],
   [A('sialnya'),'smug1'],[A('ditanam'),'smug2'],[A('dan',2),'crash'],[A('bayangkan'),'stock1'],[A('demi',2),'stock2'],
   [A('hari'),'today1'],[A('pusat'),'today2'],[A('run',3),'quiet'],[A('karena'),'final1'],[A('sesuatu'),'final2'],[A('tergantung'),'final3'],[END+5,'end']];
+const FLASH_FWD=['h1']; // hook = klimaks: Manhattan ditukar dengan Pulau Run
 const HOST_SHOTS=['h3','dark3','stock1','stock2','final1','final2','final3'];
-const GLIDE={gold:0.8,dark2:0.8,keep1:0.8,stock1:0.8,final2:0.8};
+const GLIDE={banda2:.8,eng2:.6,na1:.7,gold:0.8,dark2:0.8,keep1:0.8,stock1:0.8,final2:0.8};
 CAP_HIDE.push([A('abad'),A('ke-17',1,true)],[A('pulau',3),A('run',1,true)],[A('tiga'),A('kilometer',1,true)],[A('tahun',1),A('1664',1,true)],[A('nieuw'),A('amsterdam',1,true)],[A('tahun',2),A('1667',1,true)]);
 const DIPS=[[A('penduduk'),'#000000',.3],[A('di',3),'#0b0d14',.3],[A('hari'),'#0b0d14',.3]];
 const IRIS=[[A('bayangkan'),.5],[A('karena'),.5]];
@@ -135,7 +131,7 @@ function rig(t){
   const O=(o,a,b,l)=>{r.pos=P3([o.x+a[0],a[1],o.z+a[2]],[o.x+b[0],b[1],o.z+b[2]],sp);r.look=V(o.x+l[0],l[1],o.z+l[2])};
   switch(s.id){
     case 'h1': O(DIO,[-4,3,30],[-2,4,20],[-6,5,0]);r.fov=44;r.creep=.004;break;
-    case 'h2': O(DIO,[0,10,26],[0,12,24],[0,2,0]);r.fov=48;break;
+    case 'h2': {const w=smoother(seg(t,s.t0+.2,s.t1-.1)),R=V(DIO.x+lerp(8,-8,w),Math.sin(Math.PI*w)*3,DIO.z);r.pos=V(DIO.x+lerp(4,-4,w)*.5,R.y+4.5,DIO.z+15);r.look=R.clone().add(V(0,1.2,0));r.fov=42}break;break;
     case 'h3': O(DIO,[3.2,1.7,19],[2.9,1.7,18.6],[.6,1.8,15]);r.fov=40;r.dof=.5;r.focus=V(DIO.x+.6,1.5,15);break;
     case 'spice': O(SHOW,[5,4.6,8.5],[4.4,4.4,7.6],[0,3.8,0]);r.fov=36;r.preset=1;r.pb='night';r.dof=.4;r.focus=V(SHOW.x,3.4,0);r.creep=.004;break;
     case 'gold': O(SHOW,[10.5,3.6,8.5],[10,3.5,7.8],[6,3.0,0]);r.fov=40;r.preset=1;r.pb='night';break;
@@ -176,6 +172,18 @@ function rig(t){
   r.fov*=Math.max(.72,1-r.creep*lt*FPS);
   return {...r,shot:s};
 }
+
+// Narasi → Layar (STANDAR 001)
+const BX=(a,b)=>()=>[a,b];
+const SUBJ={
+  h1:{say:'menukar',at:subjBox(dioMan)}, h2:{say:'kecil',at:subjBox(dioRun)}, spice:{say:'pala',at:subjBox(nut)}, gold:{say:'emas',at:subjBox(bal)},
+  banda1:{say:'tumbuh',at:BX([-40,0,-60],[20,20,10])}, banda2:{say:'banda',at:BX([-60,0,-70],[-20,25,-30])}, voc1:{say:'fe',at:subjBox(dutchShips[0])}, voc2:{say:'menguasai',at:subjBox(merchant)},
+  eng1:{say:'inggris',at:subjBox(engShip)}, eng2:{say:'memegang',at:subjBox(captain)}, run:{say:'run',at:subjBox(Y.run)}, size:{say:'kilometer',at:subjBox(runIs)}, battle:{say:'berdarah',at:subjBox(engShip)},
+  dark1:{say:'penduduk',at:subjBox(...VIL)}, dark2:{say:'kekerasan',at:subjBox(...VIL)}, world:{say:'dunia',at:subjBox(naLand)}, na1:{say:'1664',at:subjBox(naLand)}, capture:{say:'merebut',at:subjBox(naFort)},
+  na2:{say:'amsterdam',at:subjBox(Y.na)}, y67:{say:'1667',at:subjBox(NAH)}, treaty:{say:'breda',at:subjBox(TD)}, keep1:{say:'mempertahankan',at:subjBox(dioMan,dioRun)}, keep2:{say:'run',n:2,at:subjBox(dioRun)},
+  keep3:{say:'menhetten',at:subjBox(dioMan)}, mono:{say:'monopoli',at:subjBox(merchant)}, smug1:{say:'bibit',at:subjBox(sap)}, smug2:{say:'ditanam',at:subjBox(sap)}, crash:{say:'runtuh',at:subjBox(bal)},
+  today1:{say:'menhetten',n:2,at:subjBox(SKY)}, today2:{say:'keuangan',at:subjBox(SKY)}, quiet:{say:'sunyi',at:subjBox(runIs)},
+};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>S.whoosh(w)],[A('demi',1)+.4,(S,w)=>{S.whoosh(w);S.thud(w+.3,.6)}],[A('di',1),(S,w)=>S.pop(w)],[t_hookEnd-.05,(S,w)=>S.whoosh(w)],[A('ke-17'),(S,w)=>S.timpani(w)],

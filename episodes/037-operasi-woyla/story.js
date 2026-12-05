@@ -52,7 +52,7 @@ function makeCounter(col='#ffd21f'){const grp=new THREE.Group(),c=document.creat
   grp.visible=false;scene.add(grp);return grp}
 const CNT=makeCounter();CNT.userData.set('0:00');
 const NAME1=makeCounter('#f4f2ec'),NAME2=makeCounter('#f4f2ec');NAME1.userData.set('KAPTEN HERMAN RANTE');NAME2.userData.set('ACHMAD KIRANG');
-Object.assign(Y,{m3:makeYear('3 MENIT'),y81:makeYear('28 MARET 1981'),m31:makeYear('31 MARET'),first:makeYear('PEMBAJAKAN PERTAMA')});
+Object.assign(Y,{m3:makeYear('3 MENIT'),y81:makeYear('28 MARET 1981'),m31:makeYear('31 MARET')});
 //@@STORY
 MUSIC_MODE='eerie';PRESET_B='night';
 const PROPER=new Set(['indonesia','maret','garuda','de-se-sembilan','de-se-sepuluh','woyla','palembang','medan','malaysia','bangkok','thailand','jakarta','kopassanda','kopassus','letnan','kolonel','sintong','panjaitan','kapten','herman','rante','achmad','kirang']);
@@ -78,10 +78,17 @@ const t_hookEnd=A('pernah');
    kilat  | DC-10 lepas landas pulang saat fajar | jet | panjang | pesawat | "kilat"
    final1 | Opa memberi hormat | hening | hostCam | Opa | "Bangkok"
    final2 | LOOP: apron malam (= frame pertama) + dua nama | dengung malam | dorong pelan | nama | akhir = awal */
-const S=[[0,'h1'],[A('pasukan',1),'h2'],[A('buat'),'h3'],[A('pernah'),'y81'],[A('di',2),'hij'],[A('pesawat',3),'route'],[A('terus',2),'q'],[A('kopassanda'),'train'],[A('pemimpinnya'),'leader'],[A('mereka'),'dc10'],
-  [A('tiga',2),'move'],[A('pintu'),'door'],[A('semua'),'safe'],[A('tapi'),'fallen'],[A('kenapa'),'why'],[A('ini'),'first'],[A('dan',3),'kilat'],[A('tiga',4),'final1'],[A('dan',4),'final2'],[END+5,'end']];
-const HOST_SHOTS=['h3','q','why','final1'];
-const GLIDE={};
+const S=[[0,'h1'],[A('cuma'),'h1b'],[A('pasukan',1),'h2'],[A('buat'),'h3'],[A('pesawat',1),'h2b'],
+  [A('pernah'),'y81'],[A('pesawat',2),'y81b'],[A('terbang',1),'y81c'],[A('di',2),'hij'],[A('ternyata'),'hij2'],[A('pesawat',3),'route'],[A('terus',1),'route2'],[A('terus',2),'q'],
+  [A('kopassanda'),'train'],[A('langsung'),'train2'],[A('pinjaman'),'train3'],[A('pemimpinnya'),'leader'],[A('yang',3),'leader2'],[A('mereka'),'dc10'],[A('parkir'),'dc10b'],
+  [A('tiga',2),'move'],[A('pasukan',2),'move2'],[A('pintu'),'door'],[A('dan',1),'door2'],[A('para'),'door3'],[A('semua'),'safe'],
+  [A('tapi'),'fallen'],[A('kapten'),'fallen2'],[A('dan',2),'fallen3'],[A('kenapa'),'why'],[A('ini'),'first'],[A('dalam'),'first2'],[A('dan',3),'ans'],[A('dengan'),'kilat'],
+  [A('tiga',4),'final1'],[A('dan',4),'final2'],[END+5,'end']];
+// [937] sub-shot → set asal (UPDATE & rig dasar memakai id set asal)
+const BASE={h1b:'h1',h2b:'h2',y81b:'y81',y81c:'route',hij2:'hij',route2:'route',train2:'train',train3:'train',leader2:'leader',dc10b:'dc10',move2:'move',door2:'door',door3:'door',fallen2:'fallen',fallen3:'fallen',first2:'first'},B=id=>BASE[id]||id;
+const HOST_SHOTS=['h3','q','why','first','ans','final1'];
+const FLASH_FWD=['h2']; // hook memutar momen klimaks: pasukan merayap ke pintu DC-9 (31 Maret, 43,5 dtk), lalu cerita mulai dari awal
+const GLIDE={h1b:.7,hij2:.6,train2:.7,door2:.6,safe:.8,fallen2:.8};
 CAP_HIDE.push([A('pernah'),A('1981',1,true)],[A('tiga',2),A('maret',2,true)],[A('kapten'),A('rante',1,true)],[A('achmad'),A('kirang',1,true)]);
 const DIPS=[[A('pernah'),'#05060a',.3],[A('tapi'),'#05060a',.45],[A('dan',4),'#05060a',.3]];
 const IRIS=[];
@@ -93,8 +100,8 @@ function rig(t){
   const s=shotAt(t),lt=t-s.t0,p=seg(t,s.t0,s.t1),sp=smoother(p);
   let r={fov:40,roll:0,dof:0,focus:null,preset:1,pb:'night',fill:1.5,creep:.0015,pos:V(0,0,0),look:V(0,0,0)};
   const O=(o,a,b,l)=>{r.pos=P3([o.x+a[0],o.y+a[1],o.z+a[2]],[o.x+b[0],o.y+b[1],o.z+b[2]],sp);r.look=V(o.x+l[0],o.y+l[1],o.z+l[2])};
-  const DOOR=DC9.localToWorld(V(13.6,3,1.67));
-  switch(s.id){
+  DC9.updateMatrixWorld(true);DCT.updateMatrixWorld(true);const DOOR=DC9.localToWorld(V(13.6,3,1.67)),D2=DCT.localToWorld(V(13.6,3,1.67));
+  switch(B(s.id)){
     case 'h1': case 'final2': O(BK,[22,1.6,26],[19,1.7,22],[2,3,0]);r.fov=44;r.creep=0;r.eye=V(BK.x+2,3,BK.z);break;
     case 'h2': {const A1=DC9.localToWorld(V(24,1.2,14)),A2=DC9.localToWorld(V(22,1.3,12));r.pos=A1.lerp(A2,sp)}r.look=DOOR.clone().add(V(0,-1,0));r.fov=42;r.eye=DOOR;break;
     case 'y81': {const pp=V(-20+t*25,120,-40);r.pos=pp.clone().add(V(-22,6,30));r.look=pp;r.pb='day';r.fill=1;r.fov=40;r.creep=0}break;
@@ -111,10 +118,45 @@ function rig(t){
     case 'kilat': {r.pos=V(BK.x+20,2,BK.z+40);r.look=dc10At(t).add(V(0,4,0));r.pb='dusk';r.fill=1.2;r.fov=38;r.creep=0;r.eye=r.look}break;
     default: hostCam(r,O,false);r.pb='dusk';r.fill=1.3;
   }
+  switch(s.id){ // [937] sudut kamera sub-shot
+    case 'h2': {const A1=DC9.localToWorld(V(24,1.2,14)),A2=DC9.localToWorld(V(22,1.3,12));r.pos=A1.lerp(A2,sp);r.look=DOOR.clone().add(V(-3.5,-1.4,3.2));r.fov=50;r.eye=DOOR}break;
+    case 'train': r.pos=P3([D2.x+6.5,1.7,D2.z+8.5],[D2.x+6,1.75,D2.z+7.8],sp);r.look=D2.clone().add(V(-.3,-1.5,2.4));r.pb='day';r.fill=1.2;r.fov=44;break;
+    case 'move': r.pos=P3([BK.x+8,1.2,BK.z+24],[BK.x+7,1.2,BK.z+21],sp);r.look=V(BK.x+2,3.4,BK.z+4);r.fov=46;r.creep=0;break;
+    case 'h1b': O(BK,[12,4,15],[10,4.4,13],[2,7,0]);r.fov=40;r.creep=.003;r.eye=V(BK.x+2,8,BK.z);break;
+    case 'h2b': O(BK,[-6,1.2,24],[-5,1.3,21],[6,2.8,0]);r.fov=46;r.creep=0;r.eye=DOOR;break;
+    case 'y81b': {const pp=V(-20+t*25,120,-40);r.pos=pp.clone().add(V(10,2,16));r.look=pp.clone().add(V(4,0,0));r.pb='day';r.fill=1;r.fov=36;r.creep=0}break;
+    case 'y81c': {const L=V(DT.x-.12,HTOP+.02,DT.z+.04);r.pos=CAM.iso(L,lerp(-14,-6,sp),46,.6);r.look=L;r.fov=9;r.focus=L;r.fstop=2.8;r.eye=L;r.pb='golden'}break;
+    case 'hij2': O(CB,[.7,1.6,3.2],[.55,1.6,2.6],[0,1.5,-3]);r.preset=.4;r.fill=1.3;r.fov=40;break;
+    case 'route2': {const L=V(DT.x+.28,HTOP+.02,DT.z-.04);r.pos=CAM.iso(L,lerp(-10,-4,sp),46,.6);r.look=L;r.fov=9;r.focus=L;r.fstop=2.8;r.eye=L;r.pb='golden'}break;
+    case 'train2': r.pos=P3([D2.x+3.2,1.5,D2.z+5],[D2.x+2.9,1.55,D2.z+4.5],sp);r.look=D2.clone().add(V(0,-1.3,1.8));r.pb='day';r.fill=1.2;r.fov=40;break;
+    case 'train3': O(HJ,[17,3,15],[15,3.2,13.5],[0,3,-4]);r.pb='day';r.fill=1.2;r.fov=46;r.creep=0;break;
+    case 'leader2': O(HJ,[1.45,.75,7.5],[1.3,.72,7.15],[.25,.6,5.45]);r.pb='day';r.fill=1.2;r.fov=36;r.focus=V(HJ.x+.45,.6,HJ.z+5.45);break;
+    case 'dc10b': r.pos=P3([BK.x+66,2,BK.z-6],[BK.x+68,2.2,BK.z-8],sp);r.look=V(BK.x+90,4,BK.z-40);r.fov=34;r.creep=0;r.eye=V(BK.x+90,5,BK.z-40);break;
+    case 'move2': r.pos=P3([DOOR.x+4,.6,DOOR.z+12],[DOOR.x+3.4,.6,DOOR.z+10.5],sp);r.look=DOOR.clone().add(V(-3,-1.6,3.4));r.fov=40;r.creep=0;break;
+    case 'door2': r.pos=P3([DOOR.x+6.5,3.2,DOOR.z+9],[DOOR.x+6,3.3,DOOR.z+8.2],sp);r.look=DOOR.clone().add(V(-1,2.6,-.5));r.fov=40;r.eye=DOOR.clone().add(V(0,3.4,0));break;
+    case 'door3': r.pos=P3([DOOR.x+13,2,DOOR.z+17],[DOOR.x+12,2.2,DOOR.z+15.5],sp);r.look=DOOR.clone().add(V(-4,0,-1));r.fov=40;r.eye=DOOR;break;
+    case 'fallen2': {const L=V(DT.x+.2,HTOP+.6,DT.z+.05);r.pos=P3([L.x,L.y+.04,L.z+.95],[L.x,L.y+.03,L.z+.85],sp);r.look=L;r.fov=36;r.pb='night';r.fill=.5;r.focus=L;r.fstop=2.8}break;
+    case 'fallen3': {const L=V(DT.x+.2,HTOP+.47,DT.z+.05);r.pos=P3([L.x+.12,L.y,L.z+.9],[L.x+.1,L.y,L.z+.8],sp);r.look=L;r.fov=36;r.pb='night';r.fill=.5;r.focus=L;r.fstop=2.8}break;
+    case 'first': hostCam(r,O,false);r.pb='dusk';r.fill=1.3;break;
+    case 'first2': O(BK,[18,1.0,-14],[16,1.2,-12.5],[0,3,0]);r.fov=44;r.creep=0;r.eye=V(BK.x,3,BK.z);break;
+  }
   r.pos.add(CAM.hand(t,r.pos,r.look,.002,s.i));
   r.fov*=Math.max(.72,1-r.creep*lt*FPS);
   return {...r,shot:s};
 }
+
+// Narasi → Layar (STANDAR 001): kata narasi tiap shot + benda yang wajib tampil besar & utuh saat kata itu diucapkan.
+const doorBox=()=>{const D=DC9.localToWorld(V(13.6,3,1.67));return [[D.x-.9,D.y-1.3,D.z-.6],[D.x+.9,D.y+1.3,D.z+.6]]};
+const SUBJ={
+  h1:{say:'menit',at:subjBox(Y.m3)}, h1b:{say:'waktu',at:subjBox(Y.m3)}, h2:{say:'pasukan',at:subjBox(...team)}, h2b:{say:'pesawat',at:subjBox(DC9)},
+  y81:{say:'1981',at:subjBox(Y.y81)}, y81b:{say:'garuda',at:subjBox(DC9)}, y81c:{say:'palembang',at:subjBox(mapG)},
+  hij:{say:'penumpangnya',at:subjBox(...pax)}, hij2:{say:'pembajak',at:subjBox(...SIL)}, route:{say:'malaysia',at:subjBox(mapG)}, route2:{say:'bangkok',at:subjBox(mapG)},
+  train:{say:'kopassanda',at:subjBox(...team.slice(0,4))}, train2:{say:'latihan',at:subjBox(...team.slice(0,4))}, train3:{say:'pinjaman',at:subjBox(DCT)},
+  leader:{say:'sintong',at:subjBox(sintong)}, leader2:{say:'kakinya',at:subjBox(cane)}, dc10:{say:'de-se-sepuluh',at:subjBox(DC10)}, dc10b:{say:'parkir',at:subjBox(DC10)},
+  move:{say:'maret',n:2,at:subjBox(Y.m31)}, move2:{say:'bergerak',at:subjBox(...team)}, door:{say:'dibuka',at:doorBox}, door2:{say:'menit',n:2,at:subjBox(CNT)}, door3:{say:'dilumpuhkan',at:subjBox(DC9)},
+  safe:{say:'penumpang',at:subjBox(...pax.slice(0,6))}, fallen:{say:'gugur',at:subjBox(...CANDLES)}, fallen2:{say:'herman',at:subjBox(NAME1)}, fallen3:{say:'achmad',at:subjBox(NAME2)},
+  first2:{say:'penerbangan',at:subjBox(DC9)}, kilat:{say:'kilat',at:subjBox(DC10)},
+};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>{S.hum(w,3,.4);S.heartbeat(w+.2,4,.5)}],[A('menit',1),(S,w)=>S.timpani(w)],[A('pasukan',1),(S,w)=>S.steps(w,5,.5,.25)],[A('buat'),(S,w)=>S.heartbeat(w,3,.4)],
@@ -125,39 +167,40 @@ const SFX_EVENTS=[
   [A('tapi'),(S,w)=>S.wind(w,4,.25)],[T_N1,(S,w)=>S.beep(w,660,.35)],[T_N2,(S,w)=>S.beep(w,660,.35)],[A('kenapa'),(S,w)=>S.heartbeat(w,2,.35)],[A('pertama'),(S,w)=>S.timpani(w)],
   [A('dan',3),(S,w)=>S.jet(w,3,.6)],[A('tiga',4),(S,w)=>S.wind(w,3,.25)],[A('dan',4),(S,w)=>S.hum(w,2.4,.3)],
 ];
-function ambience(t){const s=shotAt(t).id;return{engine:0,strain:0,beds:{night:['h1','h2','move','door','dc10','first','final2'].includes(s)?.45:0,room:s==='hij'?.35:0,hum:s==='hij'?.25:0,wind:['fallen','why','final1'].includes(s)?.2:.1,city:['train','leader'].includes(s)?.2:0}}}
+function ambience(t){const s=B(shotAt(t).id);return{engine:0,strain:0,beds:{night:['h1','h2','move','door','dc10','first','final2'].includes(s)?.45:0,room:s==='hij'?.35:0,hum:s==='hij'?.25:0,wind:['fallen','why','final1'].includes(s)?.2:.1,city:['train','leader'].includes(s)?.2:0}}}
 //@@UPDATE
+  const bid=B(sid);
   const shS=shotAt(t),ltS=t-shS.t0;FX.reset();
   [...team,sintong,...pax,...SIL,pilot].forEach(c=>c.visible=false);cane.visible=false;
-  const night=!['y81','train','leader','safe','kilat','route','q','h3','why','final1'].includes(sid);floodL.intensity=night?900:0;
-  DC9.visible=!['y81'].includes(sid);if(sid==='y81'){DC9.visible=true;DC9.position.set(-20+t*25,120-2,-40);DC9.rotation.set(0,0,-.03)}else{DC9.position.set(BK.x,0,BK.z);DC9.rotation.set(0,.35,0)}
+  const night=!['y81','train','leader','safe','kilat','route','q','h3','why','final1'].includes(bid);floodL.intensity=night?900:0;
+  DC9.visible=!['y81'].includes(bid);if(bid==='y81'){DC9.visible=true;DC9.position.set(-20+t*25,120-2,-40);DC9.rotation.set(0,0,-.03)}else{DC9.position.set(BK.x,0,BK.z);DC9.rotation.set(0,.35,0)}
   // y81: cloud puffs under the cruising airliner
-  if(sid==='y81')for(let i=0;i<20;i++){const x=-80+((i*29+t*4)%160);FX.puff(V(x+t*25-40,104+Math.sin(i)*4,-40+(i%5-2)*18),9+(i%3)*4,.55,'#f4f2ec')}
+  if(bid==='y81')for(let i=0;i<20;i++){const x=-80+((i*29+t*4)%160);FX.puff(V(x+t*25-40,104+Math.sin(i)*4,-40+(i%5-2)*18),9+(i%3)*4,.55,'#f4f2ec')}
   // door + stairs + ladder at the DC-9
-  {const D=DC9.localToWorld(V(13.6,3,1.67));const open=['door','safe'].includes(sid)?smoother(clamp((t-(sid==='door'?T_DOOR:0))/.6)):0;doorLight.position.copy(D).add(V(.4,0,.6));doorLight.intensity=open*14;
-   ladder.visible=['h2','move','door'].includes(sid);ladder.position.copy(D).add(V(.4,-1.6,1.1));ladder.rotation.set(-.35,.35,0);
-   stairs.visible=sid==='safe';stairs.position.copy(D).add(V(.6,-3,.4));stairs.rotation.y=.35;
+  {const D=DC9.localToWorld(V(13.6,3,1.67));const open=['door','safe'].includes(bid)?smoother(clamp((t-(bid==='door'?T_DOOR:0))/.6)):0;doorLight.position.copy(D).add(V(.4,0,.6));doorLight.intensity=open*14;
+   ladder.visible=['h2','move','door'].includes(bid);ladder.position.copy(D).add(V(.4,-1.6,1.1));ladder.rotation.set(-.35,.35,0);
+   stairs.visible=bid==='safe';stairs.position.copy(D).add(V(.6,-3,.4));stairs.rotation.y=.35;
    if(DC9.userData.door)DC9.userData.door.position.z=1.67+open*.25}
   // silhouettes of the team approaching (no weapons drawn)
-  if(['h2','move'].includes(sid)){const D=DC9.localToWorld(V(13.6,0,1.67));team.forEach((c,i)=>{const k=clamp((t-shS.t0)/(shS.t1-shS.t0));putC(c,D.x-3-i*1.1+k*2,D.z+4+i*.8-k*2.4,{expr:'stern',armL:[.6,.6],armR:[.6,.6],step:Math.sin(t*4+i)*.4,look:1},t,-.25);c.material.color.set('#2a2e2a')})}
+  if(['h2','move'].includes(bid)){const D=DC9.localToWorld(V(13.6,0,1.67));team.forEach((c,i)=>{const k=clamp((t-shS.t0)/(shS.t1-shS.t0));putC(c,D.x-3-i*1.1+k*2,D.z+4+i*.8-k*2.4,{expr:'stern',armL:[.6,.6],armR:[.6,.6],step:Math.sin(t*4+i)*.4,look:1},t,-.25);c.material.color.set('#2a2e2a')})}
   else team.forEach(c=>c.material.color.set('#ffffff'));
   // counter 0:00 → 3:00 at the door
-  {const on=sid==='door'&&t>T_DOOR-.1,e=clamp((t-T_DOOR)/(T_DONE-T_DOOR));const sec=Math.round(e*180);CNT.userData.set(`${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`);const D=DC9.localToWorld(V(13.6,6.4,1.67));pop3D(CNT,t,T_DOOR,[D.x,D.y,D.z],2.4,0,on)}
+  {const on=bid==='door'&&t>T_DOOR-.1,e=clamp((t-T_DOOR)/(T_DONE-T_DOOR));const sec=Math.round(e*180);CNT.userData.set(`${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`);const D=DC9.localToWorld(V(13.6,6.4,1.67));pop3D(CNT,t,T_DOOR,[D.x,D.y,D.z],2.4,0,on)}
   // cabin: passengers seated, five dark silhouettes standing (faceless)
-  if(sid==='hij'){pax.forEach((c,i)=>{const s=SEATS[(i*3+2)%SEATS.length];putC(c,s.position.x,s.position.z-.1,{expr:i%2?'worried':'shock',look:0},t,-.38)});SIL.forEach((c,i)=>{const show=t>A('lima')-.2+i*.15;if(show)putC(c,CB.x+(i%2?.15:-.15),CB.z-5+i*2.4,{expr:'deadpan',look:0},t)})}
+  if(bid==='hij'){pax.forEach((c,i)=>{const s=SEATS[(i*3+2)%SEATS.length];putC(c,s.position.x,s.position.z-.1,{expr:i%2?'worried':'shock',look:0},t,-.38)});SIL.forEach((c,i)=>{const show=t>A('lima')-.2+i*.15;if(show)putC(c,CB.x+(i%2?.15:-.15),CB.z-5+i*2.4,{expr:'deadpan',look:0},t)})}
   // route map
-  mapG.visible=sid==='route';if(mapG.visible){const T0=[A('dari',1),A('malaysia'),A('bangkok',1)];RL.forEach((l,i)=>{const k=smoother(clamp((t-T0[i])/.7));l.geometry.setDrawRange(0,Math.floor(k*30)*6*6)})}
+  mapG.visible=bid==='route';if(mapG.visible){const T0=[A('dari',1),A('malaysia'),A('bangkok',1)];RL.forEach((l,i)=>{const k=smoother(clamp((t-T0[i])/.7));l.geometry.setDrawRange(0,Math.floor(k*30)*6*6)})}
   // Jakarta training + the commander on a cane
-  if(sid==='train'){const D=DCT.localToWorld(V(13.6,3,1.67));ladder2.visible=true;ladder2.position.copy(D).add(V(0,-1.6,.9));ladder2.rotation.set(-.35,-Math.PI/2+.3,0);team.slice(0,4).forEach((c,i)=>{const u=((t-shS.t0)*.45+i*.25)%1;putC(c,D.x+1-u*.2-i*.9,D.z+3.2-u*2+i*.3,{expr:'stern',armR:[2.3,1.3],armL:[2.3,1.3],step:Math.sin(t*8+i)*.7,look:-1},t,Math.max(0,(1-u)*0)+u*1.6)})}else ladder2.visible=false;
-  if(sid==='leader'){putC(sintong,HJ.x,HJ.z+5.4,{expr:'stern',armR:[.5,.3],handR:'fist',look:-1},t);cane.visible=true;cane.position.set(HJ.x+.45,0,HJ.z+5.45);cane.rotation.z=.12}
+  if(bid==='train'){const D=DCT.localToWorld(V(13.6,3,1.67));ladder2.visible=true;ladder2.position.copy(D).add(V(0,-1.6,.9));ladder2.rotation.set(-.35,-Math.PI/2+.3,0);team.slice(0,4).forEach((c,i)=>{const u=((t-shS.t0)*.45+i*.25)%1;putC(c,D.x+1-u*.2-i*.9,D.z+3.2-u*2+i*.3,{expr:'stern',armR:[2.3,1.3],armL:[2.3,1.3],step:Math.sin(t*8+i)*.7,look:-1},t,Math.max(0,(1-u)*0)+u*1.6)})}else ladder2.visible=false;
+  if(bid==='leader'){putC(sintong,HJ.x,HJ.z+5.4,{expr:'stern',armR:[.5,.3],handR:'fist',look:-1},t);cane.visible=true;cane.position.set(HJ.x+.45,0,HJ.z+5.45);cane.rotation.z=.12}
   // dawn: passengers walk down to safety, guided
-  if(sid==='safe'){const D=DC9.localToWorld(V(13.6,0,1.67));pax.slice(0,6).forEach((c,i)=>{const u=clamp((t-shS.t0)*.4-i*.18);if(u<=0)return;putC(c,D.x+.6+u*1.4+i*.1,D.z+.4+u*3+i*.2,{expr:u>.8?'sad':'worried',step:Math.sin(t*6+i)*.5,look:1},t,Math.max(0,3-u*3.2))});putC(team[0],D.x+3.2,D.z+5,{expr:'stern',armR:[1.5,.3],handR:'open',look:-1},t)}
+  if(bid==='safe'){const D=DC9.localToWorld(V(13.6,0,1.67));pax.slice(0,6).forEach((c,i)=>{const u=clamp((t-shS.t0)*.4-i*.18);if(u<=0)return;putC(c,D.x+.6+u*1.4+i*.1,D.z+.4+u*3+i*.2,{expr:u>.8?'sad':'worried',step:Math.sin(t*6+i)*.5,look:1},t,Math.max(0,3-u*3.2))});putC(team[0],D.x+3.2,D.z+5,{expr:'stern',armR:[1.5,.3],handR:'open',look:-1},t)}
   // the fallen: two candles, two names in white (honour, no yellow)
-  {const on=['fallen','final2'].includes(sid);CANDLES.forEach((c,i)=>{c.visible=sid==='fallen';c.userData.l.intensity=c.visible?1.6+Math.sin(t*9+i)*.25:0});
-   if(sid==='fallen'){pop3D(NAME1,t,T_N1-.2,[DT.x+.2,HTOP+.6,DT.z+.05],.15,0,t>T_N1-.3);pop3D(NAME2,t,T_N2-.2,[DT.x+.2,HTOP+.47,DT.z+.05],.15,0,t>T_N2-.3)}
-   else if(sid==='final2'){pop3D(NAME1,t,A('dan',4),[BK.x+4,9.5,BK.z+2],3.2,0,true);pop3D(NAME2,t,A('dan',4)+.3,[BK.x+4,7.4,BK.z+2],3.2,0,t>A('dan',4)+.2)}else{NAME1.visible=NAME2.visible=false}}
-  pop3D(Y.m3,t,A('menit',1),[BK.x+2,8,BK.z],3.2,0,sid==='h1');pop3D(Y.y81,t,A('1981'),[DC9.position.x,DC9.position.y+12,DC9.position.z],7,0,sid==='y81');pop3D(Y.m31,t,A('maret',2),[BK.x+2,6,BK.z+4],2.6,0,sid==='move');pop3D(Y.first,t,A('pertama'),[BK.x,14,BK.z],10,0,sid==='first');
-  {const k=sid==='kilat'?clamp((t-shS.t0)/(shS.t1-shS.t0)):0;DC10.position.copy(dc10At(t));DC10.rotation.set(0,-.4,k>.4?-.12:0,'YXZ')}
+  {const on=['fallen','final2'].includes(bid);CANDLES.forEach((c,i)=>{c.visible=bid==='fallen';c.userData.l.intensity=c.visible?1.6+Math.sin(t*9+i)*.25:0});
+   if(bid==='fallen'){pop3D(NAME1,t,T_N1-.2,[DT.x+.2,HTOP+.6,DT.z+.05],.15,0,t>T_N1-.3);pop3D(NAME2,t,T_N2-.2,[DT.x+.2,HTOP+.47,DT.z+.05],.15,0,t>T_N2-.3)}
+   else if(bid==='final2'){pop3D(NAME1,t,A('dan',4),[BK.x+4,9.5,BK.z+2],3.2,0,true);pop3D(NAME2,t,A('dan',4)+.3,[BK.x+4,7.4,BK.z+2],3.2,0,t>A('dan',4)+.2)}else{NAME1.visible=NAME2.visible=false}}
+  pop3D(Y.m3,t,A('menit',1),[BK.x+2,8,BK.z],3.2,0,bid==='h1');pop3D(Y.y81,t,A('1981'),[DC9.position.x,DC9.position.y+12,DC9.position.z],7,0,bid==='y81');pop3D(Y.m31,t,A('maret',2),[BK.x+2,6,BK.z+4],2.6,0,bid==='move');/* [937] 'pembajakan pertama' diucapkan Opa (layar bersih) */
+  {const k=bid==='kilat'?clamp((t-shS.t0)/(shS.t1-shS.t0)):0;DC10.position.copy(dc10At(t));DC10.rotation.set(0,-.4,k>.4?-.12:0,'YXZ')}
   const salute={expr:'stern',armR:[2.9,2.5],handR:'open',armL:[.25,.2],handL:'baton',look:0};
-  const ST={h3:'stern',q:{expr:'stern',armR:[1.4,.5],handR:'open',armL:[.25,.2],handL:'baton',look:-1},why:'stern',final1:salute};
+  const ST={ans:'stern',first:{expr:'stern',armR:[1.4,.5],handR:'open',armL:[.25,.2],handL:'baton',look:-1},h3:'stern',q:{expr:'stern',armR:[1.4,.5],handR:'open',armL:[.25,.2],handL:'baton',look:-1},why:'stern',final1:salute};
   hostDo(t,shS,HOST_SHOTS.includes(sid),ST[sid]||'stern',false);

@@ -1,0 +1,66 @@
+{
+  "no": 914,
+  "slug": "914-project-pigeon-uji",
+  "title": "[UJI] Project Pigeon: Rudal yang Dikemudikan Merpati — standar 001",
+  "status": "ready",
+  "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
+  "duration": null,
+  "sources": [
+    "https://en.wikipedia.org/wiki/Project_Pigeon",
+    "https://www.technologyreview.com/2019/10/24/238466/pigeon-pilots/",
+    "https://www.smithsonianmag.com/smithsonian-institution/bf-skinners-pigeon-guided-rocket-53443995/",
+    "https://www.army.mil/article/111511/its_a_bird_its_a_plane"
+  ],
+  "caption": "Bom pintar pertama yang hampir jadi: pilotnya merpati. #OpaJenderal",
+  "hashtags": [
+    "#sejarah",
+    "#perangduniakedua",
+    "#merpati",
+    "#faktaunik",
+    "#shorts"
+  ],
+  "note": "VO belum ada (kredit ElevenLabs habis). voice.mp3 = placeholder hening, words.json = timing ESTIMASI dari narasi.txt. Saat VO siap: generate tts.txt dengan Tigor, 1 take -> ganti voice.mp3 + words.json (Scribe) -> npm run qa:shots NNN -> status ready.",
+  "fix": {
+    "skiner": "Skinner",
+    "pelikan.": "Pelican.",
+    "pelikan": "Pelican",
+    "smitsonian.": "Smithsonian.",
+    "orkon,": "Orcon,"
+  },
+  "proper": [
+    "perang",
+    "dunia",
+    "kedua",
+    "b.f.",
+    "skinner",
+    "pelican",
+    "proyek",
+    "merpati",
+    "angkatan",
+    "laut",
+    "orcon",
+    "smithsonian"
+  ],
+  "engage": {
+    "badge": "OPA JENDERAL · #014",
+    "question": "Kalau kamu jenderalnya, setuju pakai merpati? SETUJU atau TOLAK?",
+    "cta": "💬 tulis SETUJU / TOLAK",
+    "dur": 3.8,
+    "pin_comment": "Merpati lebih akurat dari bom zamannya. Kamu percaya?",
+    "title": "Rudal yang Dikemudikan Merpati"
+  },
+  "vo": {
+    "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
+    "model": "eleven_v4",
+    "take": "take3.mp3",
+    "cut": [
+      201.549,
+      268.35
+    ]
+  },
+  "style": {
+    "lens": true,
+    "fstop": 2.4
+  },
+  "hold": "Episode uji audit standar 001 (salinan 014), jangan diunggah"
+}

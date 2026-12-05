@@ -1,5 +1,6 @@
 // 017 — SR-71 Blackbird: the spy plane that leaked fuel on purpose.
 //@@SET
+const NOTXT=()=>{const g=new THREE.Group();g.userData.noFit=1;return g}; /* [uji] teks dibuang demi layar bersih */
 CINE={light:{sun:1.6,hemi:.5,fill:.85,el:[10,24],exp:1.1},bloom:{amt:.4,th:1},grade:{split:.5,warm:.5,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.4,cool:.3},flash:'#ffe2b0',noHookFlash:true};
 ENVOPT={particles:'dust',birds:3,wind:1,indoor:[[-60,-40,16]],clouds:false,_cn:14};
 TOWN.forEach(o=>o.visible=false);
@@ -31,17 +32,10 @@ const MISS=[0,1,2,3].map(()=>{const m=PK.samMissile();m.scale.setScalar(1.3);sce
 const bbL=new THREE.PointLight('#fff1d6',90,40,1.2);bbL.position.set(4,8,8);bb.add(bbL);
 const pilot=charCard('pilot',1.85);scene.add(pilot);const crew=[charCard('tech',1.8),charCard('engineer',1.82)];crew.forEach(c=>scene.add(c));
 // ---- cards ----
-const panelCard=cardMesh(640,640,2.2,(g,s)=>{cardPaper(g,640,640);g.lineWidth=8;g.strokeStyle='#1b1519';const gap=s.hot?2:26;g.fillStyle=s.hot?'#7a3a2a':'#2a2e36';
-  for(let i=0;i<4;i++){const x=80+i*(110+gap);g.fillRect(x,230,110,150);g.strokeRect(x,230,110,150)}
-  if(!s.hot){g.fillStyle='#e8c080';for(let i=0;i<3;i++){const x=80+110+gap/2+i*(110+gap);g.beginPath();g.ellipse(x,420+((s.k||0)*80+i*25)%80,9,14,0,0,7);g.fill()}}
-  g.fillStyle='#1b1519';g.font='900 46px Poppins, Arial';g.textAlign='center';g.fillText(s.hot?'PANAS = RAPAT':'DINGIN = CELAH',320,140);g.font='900 80px Poppins, Arial';g.fillText(s.hot?'🔥':'💧',320,560)});
-panelCard.visible=false;scene.add(panelCard);
-const jpCard=cardMesh(620,700,2.3,(g,s)=>{cardPaper(g,620,700);g.lineWidth=9;g.strokeStyle='#1b1519';g.fillStyle='#3a4a5a';g.beginPath();g.roundRect(170,300,280,330,20);g.fill();g.stroke();g.fillStyle='#ffd21f';g.font='900 64px Poppins, Arial';g.textAlign='center';g.fillText('JP-7',310,480);
-  const k=s.k||0;g.save();g.translate(310,150+k*150);g.rotate(.4);g.fillStyle='#e8c080';g.fillRect(-8,-80,16,120);g.fillStyle='#d23a2a';g.beginPath();g.ellipse(0,-90,14,20,0,0,7);g.fill();if(k<.95){g.fillStyle='#ffb02a';g.beginPath();g.moveTo(-14,-100);g.quadraticCurveTo(0,-160,14,-100);g.fill()}g.restore();
-  if(k>=1){g.fillStyle='#1b1519';g.font='900 46px Poppins, Arial';g.fillText('...pssst. padam.',310,120)}});jpCard.visible=false;scene.add(jpCard);
-const pantsCard=cardMesh(620,640,2.1,(g,s)=>{cardPaper(g,620,640);g.lineWidth=10;g.strokeStyle='#1b1519';const w=s.fit?1:1.45;g.save();g.translate(310,330);g.scale(w,1);g.fillStyle='#3a5a8a';g.beginPath();g.moveTo(-110,-170);g.lineTo(110,-170);g.lineTo(130,200);g.lineTo(20,200);g.lineTo(0,-40);g.lineTo(-20,200);g.lineTo(-130,200);g.closePath();g.fill();g.restore();g.save();g.translate(310,330);g.scale(w,1);g.beginPath();g.moveTo(-110,-170);g.lineTo(110,-170);g.lineTo(130,200);g.lineTo(20,200);g.lineTo(0,-40);g.lineTo(-20,200);g.lineTo(-130,200);g.closePath();g.restore();g.stroke();
-  g.fillStyle='#1b1519';g.font='900 42px Poppins, Arial';g.textAlign='center';g.fillText(s.fit?'🏃 42 KM → PAS!':'KEBESARAN?',310,100)});pantsCard.visible=false;scene.add(pantsCard);
-Object.assign(Y,{hot:makeYear('MEMUAI!'),gp:makeYear('CELAH → MENETES'),ps:makeYear('PSSST... PADAM'),kb:makeYear('KEBESARAN?'),pas:makeYear('42 KM → PAS!'),y60:makeYear('60-AN'),bird:makeYear('BLACKBIRD'),m3:makeYear('MACH 3+'),km:makeYear('24 KM'),deg:makeYear('± 300°C'),cm:makeYear('+ BEBERAPA CM'),n4k:makeYear('4.000+'),zero:makeYear('0 KENA')});
+const panelCard=new THREE.Group(); /* [uji] kartu tak terpakai */
+const jpCard=new THREE.Group(); /* [uji] kartu tak terpakai */
+const pantsCard=new THREE.Group(); /* [uji] kartu tak terpakai */
+Object.assign(Y,{hot:NOTXT(),gp:NOTXT(),ps:NOTXT(),kb:NOTXT(),pas:NOTXT(),y60:NOTXT(),bird:NOTXT(),m3:makeYear('MACH 3+'),km:makeYear('24 KM'),deg:makeYear('± 300°C'),cm:NOTXT(),n4k:makeYear('4.000+'),zero:NOTXT()});
 makeMist([{c:V(0,0,-140),r:[260,50],n:22,s:[40,80],y:[1,8],op:.26},{c:V(0,0,-60),r:[380,300],n:20,s:[60,120],y:[70,110],op:.36,drift:3}],{seed:17});
 const mS=c=>new THREE.MeshStandardMaterial({color:c,roughness:.55});
 const XST=new THREE.Group();XST.position.set(3.5,0,8.0);XST.rotation.y=-.3;scene.add(XST);XST.visible=false;
@@ -58,13 +52,16 @@ MUSIC_MODE='march';PRESET_B='desert';
 const PROPER=new Set(['lockheed','sr-71','blackbird','jp-7']);
 const FIX={'es':'S','ar':'R','je':'J','pe':'P','blekberd':'Blackbird','lokhid':'Lockheed'};
 const t_hookEnd=A('tahun',1);
-const S=[[0,'h1'],[A('dan',1),'h2'],
-  [A('tahun',1),'y60'],[A('terbang'),'mach'],[A('di',2),'alt'],[A('masalahnya'),'prob'],[A('memanaskan'),'heat'],[A('logam'),'expand'],
-  [A('solusinya'),'sol'],[A('darat')-.25,'gaps'],[A('baru'),'seal'],[A('bahan',2),'jp7'],[A('jadi',2),'takeoff'],[A('lalu'),'refuel'],
-  [A('untungnya'),'speed'],[A('lebih',2),'sam'],[A('cara'),'ngebut'],[A('sialnya'),'sial'],[A('akhir'),'retire'],
+const S=[[0,'h1'],[A('landasan'),'h1b'],[A('dan',1),'h2'],[A('disengaja'),'h3'],
+  [A('tahun',1),'y60'],[A('lokhid'),'y60b'],[A('es',1),'y60c'],[A('terbang'),'mach'],[A('di',2),'alt'],[A('masalahnya'),'prob'],[A('memanaskan'),'heat'],[A('logam'),'expand'],[A('badannya'),'expand2'],
+  [A('solusinya'),'sol'],[A('darat')-.25,'gaps'],[A('bahan',1),'gaps2'],[A('baru'),'seal'],[A('panel'),'seal2'],[A('bahan',2),'jp7'],[A('yang',1),'jp7b'],[A('jadi',2),'takeoff'],[A('tangki'),'takeoff2'],[A('lalu'),'refuel'],[A('dari',2),'refuel2'],
+  [A('untungnya'),'speed'],[A('lebih',2),'sam'],[A('dan',3),'sam2'],[A('cara'),'ngebut'],[A('sialnya'),'sial'],[A('biaya'),'cost'],[A('akhir'),'retire'],
   [A('bayangkan'),'game1'],[A('tapi'),'game2'],[A('karena'),'final1'],[A('justru'),'final2'],[END+5,'end']];
-const HOST_SHOTS=['prob','sol','sial','game1','game2','final1','final2'];
-const GLIDE={};
+// [917] sub-shot → set asal
+const BASE={h1b:'h1',y60b:'y60',y60c:'y60',expand2:'expand',gaps2:'gaps',seal2:'seal',jp7b:'jp7',takeoff2:'takeoff',refuel2:'refuel',sam2:'sam',cost:'retire'},B=id=>BASE[id]||id;
+const HOST_SHOTS=['h3','prob','sol','sial','game1','game2','final1','final2'];
+const FLASH_FWD=['h1']; // hook = klimaks: Blackbird bocor di landasan (sengaja)
+const GLIDE={h1b:.6,y60b:.7,expand2:.7,gaps2:.6,seal2:.6,jp7b:.6,refuel2:.7,sam2:.7};
 CAP_HIDE.push([A('tahun',1),A('60-an',1,true)],[A('tiga'),A('suara',1,true)],[A('dua'),A('kilometer',1,true)],[A('empat',2),A('ribu',1,true)]);
 const DIPS=[[A('tahun',1),'#0b0d14',.2],[A('terbang'),'#0b0d14',.16]];
 const IRIS=[[A('bayangkan'),.5],[A('karena'),.5]];
@@ -72,7 +69,7 @@ const FLASHES=[];
 const IMPACTS=[[.05,.05],[A('disengaja'),.06],[A('blackbird'),.05],[A('suara'),.06],[A('derajat'),.05],[A('longgar'),.05],[A('terbakar'),.04],[A('kena'),.07],[A('ngebut'),.08],[A('pensiun'),.04]];
 // ---- poses (computed from t; used by both rig and update) ----
 const takeA=A('jadi',2),ngA=A('cara');
-function bbPose(t,id){ // returns {pos, yaw, pitch, mode}
+function bbPose(t,id){id=B(id); // returns {pos, yaw, pitch, mode}
   if(['h1','h2','gaps'].includes(id))return{pos:V(RW.x,1.72,RW.z),yaw:0,pitch:0,mode:'ground'};
   if(id==='takeoff'){const k=Math.max(0,t-takeA);const x=RW.x-30+k*k*5.2;const lift=Math.max(0,k-1.8);return{pos:V(x,1.72+lift*lift*1.6,RW.z),yaw:0,pitch:Math.min(.22,lift*.18),mode:'take'}}
   // sky: cruise along +x
@@ -85,30 +82,52 @@ function rig(t){
   const O=(o,a,b,l)=>{r.pos=P3([o.x+a[0],o.y+a[1],o.z+a[2]],[o.x+b[0],o.y+b[1],o.z+b[2]],sp);r.look=V(o.x+l[0],o.y+l[1],o.z+l[2])};const Z=V(0,0,0);
   const XCAM=()=>{r.pos=P3([3.05,1.8,12.9],[3.03,1.8,12.4],sp);r.look=V(3.05,1.55,8.2);r.fov=44;r.dof=.3;r.focus=V(3.3,1.5,8.2)};
   const HOSTCAM=(card)=>{O(Z,[card?3.9:3.2,1.8,14.4],[card?3.8:3.15,1.8,14.0],[card?3.5:2.85,card?2.2:2.0,8.4]);r.dof=.35;r.focus=V(2.7,1.6,9)};
-  const P=bbPose(t,s.id).pos;const B=(a,b,l,fov)=>{r.pos=P3([P.x+a[0],P.y+a[1],P.z+a[2]],[P.x+b[0],P.y+b[1],P.z+b[2]],sp);r.look=V(P.x+l[0],P.y+l[1],P.z+l[2]);if(fov)r.fov=fov};
-  switch(s.id){
-    case 'h1': B([4.6,-1.05,6.4],[3.6,-1.1,5.2],[0,-.5,0],40);r.creep=0;r.dof=.3;r.focus=P.clone().add(V(0,-1.2,1.5));break;
-    case 'h2': B([16,1.6,16],[19,3.2,20],[-1,.4,0],44);r.creep=0;break;
+  const P=bbPose(t,s.id).pos;const BC=(a,b,l,fov)=>{r.pos=P3([P.x+a[0],P.y+a[1],P.z+a[2]],[P.x+b[0],P.y+b[1],P.z+b[2]],sp);r.look=V(P.x+l[0],P.y+l[1],P.z+l[2]);if(fov)r.fov=fov};
+  switch(B(s.id)){
+    case 'h1': BC([4.6,-1.05,6.4],[3.6,-1.1,5.2],[0,-.5,0],40);r.creep=0;r.dof=.3;r.focus=P.clone().add(V(0,-1.2,1.5));break;
+    case 'h2': BC([16,1.6,16],[19,3.2,20],[-1,.4,0],44);r.creep=0;break;
     case 'y60': O(HG,[9,2.4,14],[7,2.6,11],[0,2,-4]);r.preset=.45;r.fov=46;r.creep=0;break;
-    case 'mach': B([-18,3,10],[-6,2.5,10],[2,0,0],46);r.pb='golden';r.creep=0;r.roll=-6+p*6;break;
-    case 'alt': B([10,14,22],[12,16,26],[0,-2,0],48);r.pb='golden';r.creep=0;break;
-    case 'heat': B([7,2,9],[5.5,1.6,7.5],[0,0,0],40);r.pb='golden';r.creep=.003;break;
-    case 'expand': B([0,7,44],[0,6.5,40],[0,.5,0],40);r.pb='golden';r.creep=0;break;
-    case 'gaps': B([-2.4,-.5,6.4],[-3,-.6,5.4],[-1.4,-.9,0],36);r.creep=0;r.dof=.3;r.focus=P.clone().add(V(-1,-1.2,1.8));break;
-    case 'seal': B([6,3,10],[4,2.6,8.6],[0,.2,0],40);r.pb='golden';break;
+    case 'mach': BC([-18,3,10],[-6,2.5,10],[2,0,0],46);r.pb='golden';r.creep=0;r.roll=-6+p*6;break;
+    case 'alt': BC([10,14,22],[12,16,26],[0,-2,0],48);r.pb='golden';r.creep=0;break;
+    case 'heat': BC([7,2,9],[5.5,1.6,7.5],[0,0,0],40);r.pb='golden';r.creep=.003;break;
+    case 'expand': BC([0,7,44],[0,6.5,40],[0,.5,0],40);r.pb='golden';r.creep=0;break;
+    case 'gaps': BC([-2.4,-.5,6.4],[-3,-.6,5.4],[-1.4,-.9,0],36);r.creep=0;r.dof=.3;r.focus=P.clone().add(V(-1,-1.2,1.8));break;
+    case 'seal': BC([6,3,10],[4,2.6,8.6],[0,.2,0],40);r.pb='golden';break;
     case 'jp7': O(Z,[3.75,1.85,10.6],[3.72,1.83,10.3],[3.5,1.45,8.0]);r.creep=.0012;r.fov=40;break;
-    case 'takeoff': B([-14,1.6,12],[-10,2.2,13],[2,.6,0],48);r.creep=0;break;
+    case 'takeoff': BC([-14,1.6,12],[-10,2.2,13],[2,.6,0],48);r.creep=0;break;
     case 'refuel': {const T=tkPos(t);r.pos=P3([P.x-26,P.y-6,P.z+9],[P.x-22,P.y-5,P.z+8],sp);r.look=P.clone().lerp(T,.45);r.fov=46;r.pb='golden';r.creep=0;break}
-    case 'speed': B([14,1.5,-9],[10,1,-8],[0,0,0],44);r.pb='golden';r.roll=5;break;
-    case 'sam': B([-52,-32,30],[-48,-29,28],[-22,-12,0],50);r.pb='golden';r.creep=0;break;
-    case 'ngebut': B([-14,.6,6],[-26,.8,9],[0,0,0],42);r.pb='golden';r.creep=0;r.roll=Math.sin(t*30)*.6;break;
+    case 'speed': BC([14,1.5,-9],[10,1,-8],[0,0,0],44);r.pb='golden';r.roll=5;break;
+    case 'sam': BC([-52,-32,30],[-48,-29,28],[-22,-12,0],50);r.pb='golden';r.creep=0;break;
+    case 'ngebut': BC([-14,.6,6],[-26,.8,9],[0,0,0],42);r.pb='golden';r.creep=0;r.roll=Math.sin(t*30)*.6;break;
     case 'retire': O(HG,[0,2.2,15],[0,2.3,13],[0,1.8,-4]);r.preset=.45;r.fov=44;break;
     case 'final2': O(Z,[3.3,1.85,12.2],[3.25,1.85,12.0],[2.95,1.95,9.0]);r.fov=36;r.creep=.004;break;
-    default: if(['sol','prob','game1','game2'].includes(s.id))XCAM();else HOSTCAM(false);
+    default: if(['sol','prob','game1','game2'].includes(B(s.id)))XCAM();else HOSTCAM(false);
+  }
+  switch(s.id){ // [917] sudut kamera sub-shot
+    case 'h1b': BC([2.6,-1.4,3.6],[2.2,-1.45,3.0],[0,-1.6,1.2],38);r.dof=0;break;
+    case 'y60b': O(HG,[-6,1.8,10],[-5,2,8.5],[0,1.6,-4]);r.fov=44;break;
+    case 'y60c': O(HG,[4,1.2,6],[3.4,1.3,5],[0,1.4,-6]);r.fov=44;break;
+    case 'expand2': BC([12,2,14],[10,2,12],[0,0,0],40);break;
+    case 'gaps2': BC([1.6,-1.2,4],[1.4,-1.25,3.4],[0,-1.6,1.4],34);r.dof=0;break;
+    case 'seal2': BC([-4,1.6,7],[-3.4,1.4,6],[0,0,0],40);break;
+    case 'jp7b': O(Z,[3.35,1.7,9.6],[3.37,1.68,9.4],[3.5,1.45,8.0]);r.fov=40;break;
+    case 'takeoff2': BC([10,2,14],[8,2.4,12],[0,0,0],46);break;
+    case 'refuel2': {const T=tkPos(t);r.pos=T.clone().add(V(lerp(12,10,sp),-2,18));r.look=P.clone().lerp(T,.5);r.fov=46}break;
+    case 'sam2': BC([20,4,24],[18,4,22],[-10,-4,0],50);break;
+    case 'cost': O(HG,[-8,2,12],[-7,2,10.5],[0,2,-4]);r.fov=46;break;
   }
   r.fov*=Math.max(.72,1-r.creep*lt*FPS);
   return {...r,shot:s};
 }
+
+// Narasi → Layar (STANDAR 001)
+const SUBJ={
+  h1:{say:'bocor',at:subjBox(bb)}, h1b:{say:'landasan',at:subjBox(bb)}, h2:{say:'itu',at:subjBox(bb)}, y60:{say:'60-an',at:subjBox(bbH)}, y60b:{say:'pesawat',n:2,at:subjBox(bbH)}, y60c:{say:'blekberd',at:subjBox(bbH)},
+  mach:{say:'kecepatan',at:subjBox(bb)}, alt:{say:'ketinggian',at:subjBox(bb)}, heat:{say:'memanaskan',at:subjBox(bb)}, expand:{say:'titaniumnya',at:subjBox(bb)}, expand2:{say:'memanjang',at:subjBox(bb)},
+  gaps:{say:'celah',at:subjBox(bb)}, gaps2:{say:'menetes',at:subjBox(bb)}, seal:{say:'panas',at:subjBox(bb)}, seal2:{say:'merapat',at:subjBox(bb)}, jp7:{say:'khusus',at:subjBox(XST)}, jp7b:{say:'terbakar',at:subjBox(XST)},
+  takeoff:{say:'lepas',at:subjBox(bb)}, takeoff2:{say:'sebagian',at:subjBox(bb)}, refuel:{say:'bensin',n:2,at:subjBox(bb)}, refuel2:{say:'tanker',at:subjBox(tanker)}, speed:{say:'senjata',at:subjBox(bb)},
+  sam:{say:'rudal',at:subjBox(...MISS)}, sam2:{say:'kena',at:subjBox(bb)}, ngebut:{say:'ngebut',at:subjBox(bb)}, cost:{say:'mahal',at:subjBox(bbH)}, retire:{say:'pensiun',at:subjBox(bbH)},
+};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>{S.splash(w+.2);S.click(w+.6);S.click(w+1.1)}],[A('dan',1),(S,w)=>{S.jet(w,2);S.whoosh(w)}],[A('tahun',1),(S,w)=>S.timpani(w)],[A('blackbird'),(S,w)=>S.clang(w,500,.3)],
@@ -123,63 +142,64 @@ function ambBeds(t){let p;try{p=rig(t).pos}catch(e){return {wind:.4}}if(!p)retur
 function ambience(t){const a=ambience0(t)||{};return{...a,beds:{...ambBeds(t),...(a.beds||{})}}}
 function ambience0(t){const s=shotAt(t).id;return{engine:['mach','alt','heat','expand','seal','takeoff','refuel','speed','sam','ngebut'].includes(s)?.35:0,strain:0}}
 //@@UPDATE
+  const bid=B(sid);
   const shS=shotAt(t),ltS=t-shS.t0;
   _pN=0;PUFF.forEach(m=>m.visible=false);
   // hero Blackbird
-  const BP=bbPose(t,sid);const inBB=!HOST_SHOTS.includes(sid)&&!['y60','retire','jp7'].includes(sid);bb.visible=inBB;
+  const BP=bbPose(t,bid);const inBB=!HOST_SHOTS.includes(sid)&&!['y60','retire','jp7'].includes(bid);bb.visible=inBB;
   if(inBB){bb.position.copy(BP.pos);bb.rotation.set(0,BP.yaw,BP.pitch);bb.userData.gear.visible=BP.mode!=='sky'&&!(BP.mode==='take'&&BP.pitch>.15);
-    const hot=['heat','expand','seal','ngebut'].includes(sid)?1:(['speed','sam','mach','alt'].includes(sid)?.45:0);bb.userData.heat.material.opacity=hot*(.2+Math.sin(t*6)*.04);
-    bb.userData.flames.forEach((f,i)=>{f.visible=['takeoff','ngebut','mach','speed'].includes(sid);if(f.visible){const k=sid==='ngebut'?1.6:1;f.scale.set(k*(1+Math.sin(t*40+i)*.12),1,1)}});
-    if(sid==='expand'){const k=clamp((t-A('memanjang'))/1.2);bb.scale.set(1+k*.06,1,1)}else bb.scale.set(1,1,1);
-    if(sid==='takeoff'&&BP.pos.y<3){for(let j=0;j<6;j++){const q=(t*3+j/6)%1;puff(BP.pos.clone().add(V(-9-q*8,-1.4+q*.8,(j%2?2.6:-2.6)+(Math.sin(j)*q))),.6+q*1.8,.45*(1-q),'#c8beb0')}}}
+    const hot=['heat','expand','seal','ngebut'].includes(bid)?1:(['speed','sam','mach','alt'].includes(bid)?.45:0);bb.userData.heat.material.opacity=hot*(.2+Math.sin(t*6)*.04);
+    bb.userData.flames.forEach((f,i)=>{f.visible=['takeoff','ngebut','mach','speed'].includes(bid);if(f.visible){const k=bid==='ngebut'?1.6:1;f.scale.set(k*(1+Math.sin(t*40+i)*.12),1,1)}});
+    if(bid==='expand'){const k=clamp((t-A('memanjang'))/1.2);bb.scale.set(1+k*.06,1,1)}else bb.scale.set(1,1,1);
+    if(bid==='takeoff'&&BP.pos.y<3){for(let j=0;j<6;j++){const q=(t*3+j/6)%1;puff(BP.pos.clone().add(V(-9-q*8,-1.4+q*.8,(j%2?2.6:-2.6)+(Math.sin(j)*q))),.6+q*1.8,.45*(1-q),'#c8beb0')}}}
   // fuel drips on the ramp
-  const dripOn=['h1','h2','gaps'].includes(sid);DRIP.forEach((d,i)=>{d.visible=false;if(!dripOn)return;const [dx,dz]=bb.userData.drips[i%5];const k=((t*1.4+i*.173)%1);d.visible=true;d.position.set(bb.position.x+dx,bb.position.y-.35-k*1.3,bb.position.z+dz);});
+  const dripOn=['h1','h2','gaps'].includes(bid);DRIP.forEach((d,i)=>{d.visible=false;if(!dripOn)return;const [dx,dz]=bb.userData.drips[i%5];const k=((t*1.4+i*.173)%1);d.visible=true;d.position.set(bb.position.x+dx,bb.position.y-.35-k*1.3,bb.position.z+dz);});
   PUD.forEach((p,i)=>{p.visible=dripOn;if(!dripOn)return;const [dx,dz]=bb.userData.drips[i];p.position.set(bb.position.x+dx,.08,bb.position.z+dz);p.scale.setScalar(.8+Math.min(1.4,(t-shS.t0)*.15)+i*.1)});
   // hangar Blackbird visible in y60 / retire
   bbH.visible=true;
   // tanker
-  tanker.visible=sid==='refuel';if(tanker.visible){tanker.position.copy(tkPos(t));tanker.scale.setScalar(1);tanker.userData.boom.rotation.z=.55+Math.sin(t*1.3)*.015}
+  tanker.visible=bid==='refuel';if(tanker.visible){tanker.position.copy(tkPos(t));tanker.scale.setScalar(1);tanker.userData.boom.rotation.z=.55+Math.sin(t*1.3)*.015}
   // SAMs: chase from below, fall short and tumble
-  MISS.forEach((m,i)=>{m.visible=sid==='sam';if(!m.visible)return;const k=t-shS.t0-i*.45;const P=bbPose(t,'sam').pos;const start=V(P.x-60-i*5,P.y-48,P.z+(i-1.5)*8);
+  MISS.forEach((m,i)=>{m.visible=bid==='sam';if(!m.visible)return;const k=t-A('lebih',2)-i*.45;const P=bbPose(t,'sam').pos;const start=V(P.x-60-i*5,P.y-48,P.z+(i-1.5)*8);
     const reach=Math.min(1,Math.max(0,k)/3.2);let pos=start.clone().lerp(P.clone().add(V(-30-i*8,-8-i*3,(i-1.5)*6)),reach*(2-reach));if(k>2.6){pos.y-=(k-2.6)*(k-2.6)*6}
     m.position.copy(pos);const dir=P.clone().sub(pos).normalize();if(k>2.6)dir.y-=.6;m.quaternion.setFromUnitVectors(V(1,0,0),dir.normalize());
     for(let j=0;j<4;j++)puff(pos.clone().sub(dir.clone().multiplyScalar(2+j*2.2)),.6+j*.5,.4-j*.08,'#e8e4dc')});
   // people
   [pilot,...crew].forEach(c=>c.visible=false);
   const put=(c,x,z,st,y)=>{c.visible=true;c.position.set(x,y??0,z);billboardY(c);shadowAt(x,z);if(st)redraw(c,{...st,blink:st.blink??blinkAt(t+x)})};
-  if(sid==='h2'){put(crew[0],RW.x-6,RW.z+5,{expr:'shock',armL:[2.2,.4],handL:'open',look:1});put(pilot,RW.x+5,RW.z+5.2,{expr:'smirk',armR:[2.6,1.6],handR:'open',look:-1})}
-  if(sid==='gaps'){put(crew[1],RW.x-3.4,RW.z+3.6,{expr:'deadpan',armR:[1.5,.4],handR:'point',look:1})}
-  if(sid==='y60'){put(crew[0],HG.x+4.6,HG.z+2,{expr:'focus',armR:[1.5,.4],handR:'point',look:-1});put(crew[1],HG.x-4.4,HG.z+2.6,{expr:'grin'})}
-  if(sid==='retire'){put(pilot,HG.x+2.6,HG.z+5.4,{expr:'sad',armR:[2.6,.4],handR:'open',look:-1})}
+  if(bid==='h2'){put(crew[0],RW.x-6,RW.z+5,{expr:'shock',armL:[2.2,.4],handL:'open',look:1});put(pilot,RW.x+5,RW.z+5.2,{expr:'smirk',armR:[2.6,1.6],handR:'open',look:-1})}
+  if(bid==='gaps'){put(crew[1],RW.x-3.4,RW.z+3.6,{expr:'deadpan',armR:[1.5,.4],handR:'point',look:1})}
+  if(bid==='y60'){put(crew[0],HG.x+4.6,HG.z+2,{expr:'focus',armR:[1.5,.4],handR:'point',look:-1});put(crew[1],HG.x-4.4,HG.z+2.6,{expr:'grin'})}
+  if(bid==='retire'){put(pilot,HG.x+2.6,HG.z+5.4,{expr:'sad',armR:[2.6,.4],handR:'open',look:-1})}
   // cards
   const show=(card,on,pos,t0,base=1,st)=>{card.visible=on;if(!on)return;card.position.copy(pos);billboardY(card);popCard(card,t,t0,base);if(st)redraw(card,st)};
   const HC=V(3.7,1.9,7.4),CPc=V(3.3,1.0,7.6);
   panelCard.visible=jpCard.visible=pantsCard.visible=false;
-  {const pn=sid==='prob'||sid==='sol',jp=sid==='jp7',gm=['game1','game2'].includes(sid);XST.visible=pn||jp||gm;if(XST.visible){XST.scale.setScalar(Math.max(.01,backOut(clamp((t-(gm?A('bayangkan'):shS.t0+.1))/.3))));
-     const hot=sid==='prob'?smoother(seg(t,A('memanaskan'),A('memuai')+.6)):0;XPAN.forEach((m,i)=>{m.visible=pn;m.position.x=(-.34+i*.17)*(1-hot*.12);m.scale.x=1+hot*.12;m.material.emissive.setRGB(hot*.7,hot*.2,0)});
-     XDRP.forEach((d,i)=>{d.visible=sid==='sol';if(d.visible){const ph=(t*1.4+i/8)%1;d.position.set(-.255+(i%4)*.17,XY+.05-ph*.0,0);d.position.y=XY+.06-ph*.05;d.scale.setScalar(1-ph*.5)}});XPUD.visible=sid==='sol';XPUD.scale.setScalar(.5+.5*clamp((t-shS.t0)/2));
+  {const pn=bid==='prob'||bid==='sol',jp=bid==='jp7',gm=['game1','game2'].includes(bid);XST.visible=pn||jp||gm;if(XST.visible){XST.scale.setScalar(Math.max(.01,backOut(clamp((t-(gm?A('bayangkan'):(bid==='jp7'?A('bahan',2):shS.t0)+.1))/.3))));
+     const hot=bid==='prob'?smoother(seg(t,A('memanaskan'),A('memuai')+.6)):0;XPAN.forEach((m,i)=>{m.visible=pn;m.position.x=(-.34+i*.17)*(1-hot*.12);m.scale.x=1+hot*.12;m.material.emissive.setRGB(hot*.7,hot*.2,0)});
+     XDRP.forEach((d,i)=>{d.visible=bid==='sol';if(d.visible){const ph=(t*1.4+i/8)%1;d.position.set(-.255+(i%4)*.17,XY+.05-ph*.0,0);d.position.y=XY+.06-ph*.05;d.scale.setScalar(1-ph*.5)}});XPUD.visible=bid==='sol';XPUD.scale.setScalar(.5+.5*clamp((t-shS.t0)/2));
      XTRAY.visible=XMATCH.visible=jp;if(jp){const k=smoother(seg(t,A('sulit')-.3,A('sulit')+.3));XMATCH.position.set(.02,XY+lerp(.45,.1,k),0);XMATCH.rotation.z=k*1.2;const fl=XMATCH.getObjectByName('fl');fl.visible=k<.95;fl.scale.set(.7,1.4+Math.sin(t*30)*.2,.7)}
-     XPANTS.visible=gm;if(gm){const fit=sid==='game2'?smoother(seg(t,A('maraton')-.2,A('maraton')+.6)):0;XPANTS.scale.set(lerp(1.5,1,fit),1,lerp(1.4,1,fit))}}
-   pop3D(Y.hot,t,A('memuai'),XP([0,1.75,0]),.12,-.3,sid==='prob');pop3D(Y.gp,t,A('menetes'),XP([0,1.65,0]),.12,-.3,sid==='sol');pop3D(Y.ps,t,A('sulit')+.5,XP([0,1.75,0]),.12,-.3,jp);pop3D(Y.kb,t,A('kebesaran'),XP([0,2.15,0]),.12,-.3,sid==='game1');pop3D(Y.pas,t,A('maraton'),XP([0,2.15,0]),.12,-.3,sid==='game2')}
+     XPANTS.visible=gm;if(gm){const fit=bid==='game2'?smoother(seg(t,A('maraton')-.2,A('maraton')+.6)):0;XPANTS.scale.set(lerp(1.5,1,fit),1,lerp(1.4,1,fit))}}
+   pop3D(Y.hot,t,A('memuai'),XP([0,1.75,0]),.12,-.3,bid==='prob');pop3D(Y.gp,t,A('menetes'),XP([0,1.65,0]),.12,-.3,bid==='sol');pop3D(Y.ps,t,A('sulit')+.5,XP([0,1.75,0]),.12,-.3,jp);pop3D(Y.kb,t,A('kebesaran'),XP([0,2.15,0]),.12,-.3,bid==='game1');pop3D(Y.pas,t,A('maraton'),XP([0,2.15,0]),.12,-.3,bid==='game2')}
   // Opa
   const showH=HOST_SHOTS.includes(sid);host.visible=showH;hostShadow.visible=showH;
   if(showH){let hp=[2.7,9.0],st={expr:'smirk'};
-    if(['prob','sol','game1'].includes(sid))st={expr:sid==='prob'?'worried':'smirk',armL:[1.5,.1],handL:'point',armR:[.25,.2],handR:'baton',look:-1};
-    if(sid==='sial')st={expr:'sad',armR:[.25,.2],handR:'baton'};
-    if(sid==='game2')st={expr:'shock',armL:[2.4,.4],handL:'open',armR:[.25,.2],handR:'baton',look:-1};
-    if(sid==='final1')st={expr:'smirk',armR:[1.4,.5],handR:'open',armL:[.25,.2],handL:'baton'};
-    if(sid==='final2')st={expr:'wink',armR:[1.6,1.6],handR:'fist',armL:[.2,.2]};
-    const cont=['game2','final2'].includes(sid);const pop=cont?1:backOut((t-shS.t0)/.3);
+    if(['prob','sol','game1'].includes(bid))st={expr:bid==='prob'?'worried':'smirk',armL:[1.5,.1],handL:'point',armR:[.25,.2],handR:'baton',look:-1};
+    if(bid==='sial')st={expr:'sad',armR:[.25,.2],handR:'baton'};
+    if(bid==='game2')st={expr:'shock',armL:[2.4,.4],handL:'open',armR:[.25,.2],handR:'baton',look:-1};
+    if(bid==='final1')st={expr:'smirk',armR:[1.4,.5],handR:'open',armL:[.25,.2],handL:'baton'};
+    if(bid==='final2')st={expr:'wink',armR:[1.6,1.6],handR:'fist',armL:[.2,.2]};
+    const cont=['game2','final2'].includes(bid);const pop=cont?1:backOut((t-shS.t0)/.3);
     host.scale.setScalar(Math.max(.05,pop));host.position.set(hp[0],0,hp[1]);hostShadow.position.set(hp[0]+.12,.08,hp[1]);hostShadow.scale.set(1.1*pop,.42*pop,1);
     const talk=speaking(t)?+(.25+.75*Math.abs(Math.sin(t*15.7))).toFixed(1):0;
     redraw(host,{...st,talk,blink:blinkAt(t+1.7),bob:Math.round(Math.sin(t*3)*3),wind:+(Math.sin(t*1.7)*.8).toFixed(2)});billboardY(host)}
   // 3D text
   const bp=bb.position;
-  pop3D(Y.y60,t,A('60-an'),[HG.x,8,HG.z-4],1.5,0,sid==='y60');
-  pop3D(Y.bird,t,A('blackbird'),[HG.x,6.2,HG.z-4],1.1,0,sid==='y60');
-  pop3D(Y.m3,t,A('tiga'),[bp.x+2,bp.y+4.2,bp.z],1.6,0,sid==='mach');
-  pop3D(Y.km,t,A('dua'),[bp.x,bp.y+5,bp.z+4],1.8,0,sid==='alt');
-  pop3D(Y.deg,t,A('ratusan'),[bp.x+1,bp.y+2.2,bp.z+.5],.7,0,sid==='heat');
-  pop3D(Y.cm,t,A('memanjang'),[bp.x,bp.y+7.5,bp.z],2.2,0,sid==='expand');
-  pop3D(Y.n4k,t,A('empat',2),[bp.x-18,bp.y+2,bp.z+6],3.2,0,sid==='sam');
-  pop3D(Y.zero,t,A('kena'),[bp.x-18,bp.y-7.5,bp.z+6],2.4,0,sid==='sam');
+  pop3D(Y.y60,t,A('60-an'),[HG.x,8,HG.z-4],1.5,0,bid==='y60');
+  pop3D(Y.bird,t,A('blackbird'),[HG.x,6.2,HG.z-4],1.1,0,bid==='y60');
+  pop3D(Y.m3,t,A('tiga'),[bp.x+2,bp.y+4.2,bp.z],1.6,0,bid==='mach');
+  pop3D(Y.km,t,A('dua'),[bp.x,bp.y+5,bp.z+4],1.8,0,bid==='alt');
+  pop3D(Y.deg,t,A('ratusan'),[bp.x+1,bp.y+2.2,bp.z+.5],.7,0,bid==='heat');
+  pop3D(Y.cm,t,A('memanjang'),[bp.x,bp.y+7.5,bp.z],2.2,0,bid==='expand');
+  pop3D(Y.n4k,t,A('empat',2),[bp.x-18,bp.y+2,bp.z+6],3.2,0,bid==='sam');
+  pop3D(Y.zero,t,A('kena'),[bp.x-18,bp.y-7.5,bp.z+6],2.4,0,bid==='sam');

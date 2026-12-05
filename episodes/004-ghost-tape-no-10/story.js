@@ -1,5 +1,6 @@
 // 004 — Ghost Tape No. 10 (Operation Wandering Soul). Night jungle, psyops tent, village shrine, museum.
 //@@SET
+const NOTXT=()=>{const g=new THREE.Group();g.userData.noFit=1;return g}; /* [uji] teks dibuang demi layar bersih */
 CINE={light:{sun:1.3,hemi:.6,fill:.8,el:[12,24],exp:1.0},bloom:{amt:.4,th:1.05},grade:{split:.5,warm:.4,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.4,cool:.4},flash:'#ffe2b0',noHookFlash:true};
 ENVOPT={indoor:[[-60,40,14],[-60,0,9]],particles:'fireflies',birds:0,wind:.6,clouds:false,_cn:10};
 TOWN.forEach(o=>o.visible=false);
@@ -65,15 +66,9 @@ function wisp(i,p,t,s=1,op=.85){const w=WISPS[i];w.visible=true;w.position.copy(
 const nvaCard=charCard('nva',1.8),techCard=charCard('tech',1.85),giCard=charCard('gi',1.8);[nvaCard,techCard,giCard].forEach(c=>scene.add(c));
 const nvaTw=twins(nvaCard,3);
 // ---- effect cards: horror film with a visible speaker; "?" result ----
-const filmCard=cardMesh(560,460,2.1,(g,s)=>{const k=s.k||0;g.beginPath();g.roundRect(14,14,532,432,20);g.fillStyle='#1b1519';g.fill();
-  g.fillStyle='#0f1730';g.fillRect(40,40,480,300);g.fillStyle='#1d3a2a';for(let i=0;i<9;i++){g.beginPath();g.arc(60+i*58,330,60,Math.PI,0);g.fill()}
-  g.globalAlpha=.9;g.drawImage(wispTex.image,220,70,120,180);g.globalAlpha=1;
-  g.save();g.translate(470,300);g.scale(1+k*.5,1+k*.5);g.fillStyle='#5e6040';g.beginPath();g.moveTo(-30,-18);g.lineTo(10,-34);g.lineTo(10,34);g.lineTo(-30,18);g.closePath();g.fill();g.lineWidth=4;g.strokeStyle='#e8e2d0';g.stroke();
-  if(k>.3){g.strokeStyle='#ff5a4a';g.lineWidth=7;g.beginPath();g.arc(-8,0,52,0,7);g.stroke()}g.restore();
-  g.fillStyle='#e8e2d0';g.font='900 40px Poppins, Arial';g.textAlign='center';g.fillText('FILM HOROR',280,400)});
-filmCard.visible=false;scene.add(filmCard);
-const qCard=cardMesh(360,360,1.3,(g)=>{cardPaper(g,360,360);g.fillStyle='#e23b2e';g.font='900 220px Poppins, Arial';g.textAlign='center';g.textBaseline='middle';g.fillText('?',180,196)});qCard.visible=false;scene.add(qCard);
-Object.assign(Y,{y60:makeYear('60-AN'),t1:makeYear('GHOST TAPE'),t2:makeYear('No. 10'),qm:makeYear('?'),unp:makeYear('TAK TERBUKTI')});
+const filmCard=new THREE.Group(); /* [uji] kartu tak terpakai */
+const qCard=new THREE.Group(); /* [uji] kartu tak terpakai */
+Object.assign(Y,{y60:makeYear('60-AN'),t1:makeYear('GHOST TAPE'),t2:makeYear('No. 10'),qm:NOTXT(),unp:NOTXT()});
 makeMist([{c:V(0,0,-40),r:[160,40],n:24,s:[20,45],y:[.5,5],op:.32},{c:V(0,0,-60),r:[320,280],n:20,s:[60,120],y:[70,110],op:.35,drift:3}],{seed:4});
 // ---- jungle "layar tancap": a sheet strung between two poles, the horror film projected on it, the loudspeaker in plain sight ----
 const SCR=new THREE.Group();SCR.position.set(1.05,0,-2.4);SCR.rotation.y=-.2;scene.add(SCR);SCR.visible=false;
@@ -99,6 +94,7 @@ const S=[[0,'h1'],[A('pakai'),'h2'],[A('hantu'),'h3'],
   [A('untungnya'),'scared1'],[A('prajurit'),'scared2'],[A('sialnya'),'aware1'],[A('cepat'),'aware2'],
   [A('bayangkan'),'film1'],[A('tapi',1),'film2'],[A('hasilnya'),'result'],[A('tapi',2),'museum'],
   [A('karena'),'final1'],[A('bukan'),'final2'],[A('tapi',3),'final3'],[END+5,'end']];
+const FLASH_FWD=['h1']; // hook = klimaks: helikopter memutar Ghost Tape di atas hutan
 const HOST_SHOTS=['h3','shrine','film1','film2','result','final1','final2','final3'];
 const GLIDE={tunnel:0.8,psy2:0.8,soul1:0.8,soul3:0.8,tape2:0.8,tape3:0.8,tape4:0.8,title:0.8,tree1:0.8,tree2:0.8,scared2:0.8,aware1:0.8,film1:0.8,final2:0.8};
 CAP_HIDE.push([A('tahun'),A('60-an',1,true)],[A('ghost'),A('sepuluh',1,true)]);
@@ -154,6 +150,18 @@ function rig(t){
   r.fov*=Math.max(.72,1-r.creep*lt*FPS);
   return {...r,shot:s};
 }
+
+// Narasi → Layar (STANDAR 001)
+const BX=(a,b)=>()=>[a,b],VB=BX([VIL.x-4,0,VIL.z-6],[VIL.x+5,4,VIL.z+3]);
+const SUBJ={
+  h1:{say:'menyerang',at:subjBox(heli)}, h2:{say:'suara',at:BX([.8,1.0,-3.6],[1.6,1.8,-2.8])}, y60:{say:'60-an',at:subjBox(Y.y60)}, jungle:{say:'vietnam',at:BX([-3,0,-8],[6,5,0])},
+  tunnel:{say:'terowongan',at:subjBox(nvaCard)}, rimba:{say:'rimba',at:subjBox(nvaCard)}, psy1:{say:'tim',at:subjBox(techCard)}, psy2:{say:'ide',at:subjBox(techCard)},
+  soul1:{say:'meninggal',at:VB}, soul2:{say:'pemakaman',at:VB}, soul3:{say:'gentayangan',at:VB}, tape1:{say:'merekam',at:subjBox(rec)}, tape2:{say:'musik',at:subjBox(rec)},
+  tape3:{say:'gema',at:subjBox(techCard)}, tape4:{say:'tangisan',at:subjBox(rec)}, tape5:{say:'arwah',at:subjBox(rec)}, plead:{say:'pulanglah',at:BX([-1.6,.6,-1.6],[.4,2.4,.4])},
+  title:{say:'goust',at:subjBox(Y.t1)}, heli1:{say:'diputar',at:subjBox(heli)}, heli2:{say:'helikopter',at:subjBox(heliSpk)}, boat:{say:'patroli',at:subjBox(boat)},
+  tree1:{say:'pengeras',at:subjBox(spkTree)}, tree2:{say:'diselundupkan',at:subjBox(spkTree)}, scared1:{say:'beberapa',at:subjBox(nvaCard)}, scared2:{say:'ketakutan',at:subjBox(nvaCard)},
+  aware1:{say:'banyak',at:subjBox(nvaCard)}, aware2:{say:'rekaman',at:subjBox(spkTree)}, museum:{say:'didengar',at:subjBox(glassCase)},
+};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>{S.whoosh(w);S.wail(w+.1,2.4)}],[A('pakai'),(S,w)=>S.wail(w,1.8,.8)],[A('hantu'),(S,w)=>S.pop(w)],[t_hookEnd-.05,(S,w)=>S.whoosh(w)],

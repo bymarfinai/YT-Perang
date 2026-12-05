@@ -1,5 +1,6 @@
 // 014 — Project Pigeon: B.F. Skinner's pigeon-guided "Pelican" glide bomb.
 //@@SET
+const NOTXT=()=>{const g=new THREE.Group();g.userData.noFit=1;return g}; /* [uji] teks dibuang demi layar bersih */
 CINE={light:{sun:1.6,hemi:.5,fill:.85,el:[10,24],exp:1.1},bloom:{amt:.4,th:1},grade:{split:.5,warm:.5,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.4,cool:.3},flash:'#ffe2b0',noHookFlash:true};
 ENVOPT={indoor:[[-80,0,10],[-80,40,10]],particles:'leaves',birds:6,wind:1,clouds:false};
 TOWN.forEach(o=>o.visible=false);
@@ -52,15 +53,8 @@ const muL=new THREE.SpotLight('#fff1d6',90,10,.5,.5,1.2);muL.position.set(MU.x,4
 const plaque=cardMesh(500,200,.55,(g)=>{g.fillStyle='#f4efe4';g.fillRect(0,0,500,200);g.lineWidth=6;g.strokeStyle='#1b1519';g.strokeRect(3,3,494,194);g.fillStyle='#1b1519';g.font='800 34px Georgia, serif';g.fillText('Hidung Bom Merpati',40,80);g.font='italic 26px Georgia, serif';g.fillText('Proyek 1943–1944',40,130)});redraw(plaque,{});plaque.position.set(MU.x+.7,.92,MU.z+.71);scene.add(plaque);
 // ---- characters + cards ----
 const skin1=charCard('scholar',1.8),gen1=charCard('officer',1.95),gen2=charCard('officer',1.9),gen3=charCard('tanker',1.85),adm=charCard('admiral',1.9);[skin1,gen1,gen2,gen3,adm].forEach(c=>scene.add(c));
-const voteCard=cardMesh(640,640,2.2,(g,s)=>{cardPaper(g,640,640);g.lineWidth=8;g.strokeStyle='#1b1519';const n=s.n||0;
-  [[160,170],[320,170],[480,170]].forEach(([x,y],i)=>{g.fillStyle='#9aa0b0';g.beginPath();g.arc(x,y,62,0,7);g.fill();g.stroke();g.fillStyle='#1b1519';g.beginPath();g.arc(x+18,y-10,8,0,7);g.fill();g.fillStyle='#2b2628';g.beginPath();g.moveTo(x+56,y);g.lineTo(x+90,y+8);g.lineTo(x+56,y+16);g.fill();
-    if(i<n){g.font='900 60px Poppins, Arial';g.fillStyle=i<2?'#2e9a4a':'#d23a2a';g.textAlign='center';g.fillText(i<2?'→':'←',x,y+130)}});
-  if(n>=3){g.fillStyle='#ffd21f';g.beginPath();g.roundRect(140,420,360,110,20);g.fill();g.stroke();g.fillStyle='#1b1519';g.font='900 52px Poppins, Arial';g.textAlign='center';g.fillText('2 : 1  →',320,495)}});
-voteCard.visible=false;scene.add(voteCard);
-const gameCard=cardMesh(620,640,2.1,(g,s)=>{cardPaper(g,620,640);g.lineWidth=9;g.strokeStyle='#1b1519';g.fillStyle='#2b2d33';g.beginPath();g.roundRect(170,60,280,520,40);g.fill();g.stroke();g.fillStyle='#7fc8ea';g.fillRect(195,110,230,420);
-  g.fillStyle='#f2c94c';g.beginPath();g.arc(310,250,40,0,7);g.fill();g.stroke();g.fillStyle='#1b1519';g.font='900 30px Poppins, Arial';g.textAlign='center';g.fillText('TAP!',310,380);
-  if(s.bird){g.save();g.translate(410,330);g.scale(.32,.32);g.translate(-280,-520);YTChars.drawPigeon(g,{peck:.8,expr:'focus'});g.restore();g.font='900 46px Poppins, Arial';g.fillStyle='#d23a2a';g.fillText('WAR',310,470)}});
-gameCard.visible=false;scene.add(gameCard);
+const voteCard=new THREE.Group(); /* [uji] kartu tak terpakai */
+const gameCard=new THREE.Group(); /* [uji] kartu tak terpakai */
 makeMist([{c:V(0,0,-140),r:[260,50],n:22,s:[40,80],y:[1,8],op:.26},{c:V(0,0,-60),r:[380,300],n:20,s:[60,120],y:[70,110],op:.36,drift:3}],{seed:14});
 // ---- crate stand next to Opa: three pigeon screens voting → a fin turns; then a touchscreen tablet with a pigeon player ----
 const PS=new THREE.Group();PS.position.set(3.65,0,7.7);PS.rotation.y=-.35;scene.add(PS);PS.visible=false;
@@ -71,18 +65,21 @@ const FIN=new THREE.Group();{const m=new THREE.MeshStandardMaterial({color:'#8a9
 const TAB=new THREE.Group();{TAB.add(mesh(new THREE.BoxGeometry(.5,.025,.34),new THREE.MeshStandardMaterial({color:'#1b1d22',roughness:.35})));const sc=mesh(new THREE.PlaneGeometry(.46,.3).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:'#7fc4ff',toneMapped:false}));sc.position.y=.014;TAB.add(sc);
  const tgt=mesh(new THREE.RingGeometry(.03,.045,24).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:'#d23a2a',toneMapped:false}));tgt.position.set(.08,.016,0);tgt.name='tgt';TAB.add(tgt)}
 TAB.position.set(0,1.215,0);TAB.rotation.x=.12;PS.add(TAB);const tabPg=PK.pigeon();tabPg.position.set(-.08,1.23,0);tabPg.rotation.y=0;PS.add(tabPg);
-Object.assign(Y,{vote:makeYear('2 DARI 3 SEPAKAT'),tap:makeYear('TAP! TAP!'),y43:makeYear('1943'),pel:makeYear('PELICAN'),pm:makeYear('PROYEK MERPATI'),y44:makeYear('1944'),orc:makeYear('ORCON')});
+Object.assign(Y,{vote:makeYear('2 DARI 3 SEPAKAT'),tap:NOTXT(),y43:NOTXT(),pel:NOTXT(),pm:makeYear('PROYEK MERPATI'),y44:NOTXT(),orc:NOTXT()});
 //@@STORY
 MUSIC_MODE='comic';PRESET_B='golden';
 const PROPER=new Set(['perang','dunia','kedua','bf','skinner','pelican','proyek','merpati','angkatan','laut','orcon','smithsonian']);
 const FIX={'skiner':'Skinner','pelikan':'Pelican','smitsonian':'Smithsonian','orkon':'Orcon'};
 const t_hookEnd=A('tahun',1);
-const S=[[0,'h1'],[A('oleh'),'h2'],
-  [A('tahun',1),'y43'],[A('bom',1),'miss'],[A('psikolog'),'skinner'],[A('ia'),'train'],[A('setiap'),'reward'],[A('merpati',3),'nose'],[A('isinya'),'three'],[A('kalau'),'vote'],
-  [A('namanya'),'name'],[A('untungnya'),'good'],[A('dalam'),'test'],[A('sialnya'),'sial'],[A('para'),'laugh'],[A('tahun',2),'y44'],[A('bayangkan'),'game1'],[A('tapi'),'game2'],
-  [A('proyeknya'),'orcon'],[A('lalu',2),'free'],[A('hidung',2),'museum'],[A('karena',2),'final1'],[A('cuma'),'final2'],[END+5,'end']];
-const HOST_SHOTS=['vote','sial','game1','game2','final1','final2'];
-const GLIDE={};
+const S=[[0,'h1'],[A('oleh'),'h2'],[A('tahun',1),'y43'],[A('perang'),'h3'],
+  [A('bom',1),'miss'],[A('bom',2),'miss2'],[A('psikolog'),'skinner'],[A('ia'),'train'],[A('gambar'),'train2'],[A('setiap'),'reward'],[A('merpati',3),'nose'],[A('hidung'),'nose2'],[A('isinya'),'three'],[A('masing-masing'),'three2'],[A('kalau'),'vote'],[A('sirip'),'vote2'],
+  [A('namanya'),'name'],[A('untungnya'),'good'],[A('dalam'),'test'],[A('meski'),'test2'],[A('sialnya'),'sial'],[A('para'),'laugh'],[A('tahun',2),'y44'],[A('dananya'),'y44b'],[A('bayangkan'),'game1'],[A('tapi'),'game2'],[A('taruhannya'),'game2b'],
+  [A('proyeknya'),'orcon'],[A('orkon'),'orcon2'],[A('lalu',2),'free'],[A('hidung',2),'museum'],[A('dipajang'),'museum2'],[A('karena',2),'final1'],[A('cuma'),'final2'],[END+5,'end']];
+// [914] sub-shot → set asal
+const BASE={miss2:'miss',train2:'train',nose2:'nose',three2:'three',vote2:'vote',test2:'test',y44b:'y44',game2b:'game2',orcon2:'orcon',museum2:'museum'},B=id=>BASE[id]||id;
+const HOST_SHOTS=['h3','vote','vote2','sial','game1','game2','game2b','final1','final2'];
+const FLASH_FWD=['h1']; // hook = klimaks: bom luncur Pelikan yang dikemudikan merpati
+const GLIDE={miss2:.7,train2:.6,nose2:.6,three2:.6,test2:.6,y44b:.7,orcon2:.6,museum2:.7};
 CAP_HIDE.push([A('tahun',1),A('1943',1,true)],[A('pelican'),A('pelican',1,true)],[A('proyek'),A('merpati',5,true)],[A('tahun',2),A('1944',1,true)],[A('orcon'),A('orcon',1,true)]);
 const DIPS=[[A('tahun',1),'#0b0d14',.22],[A('tahun',2),'#0b0d14',.2]];
 const IRIS=[[A('bayangkan'),.5],[A('karena'),.5]];
@@ -96,7 +93,7 @@ function rig(t){
   const XCAM=()=>{r.pos=P3([3.25,1.8,12.6],[3.22,1.8,12.1],sp);r.look=V(3.1,1.6,8.2);r.fov=44;r.dof=.3;r.focus=V(3.3,1.5,8.2)};
   const HOSTCAM=(card)=>{O(Z,[card?3.9:3.2,1.8,14.4],[card?3.8:3.15,1.8,14.0],[card?3.5:2.85,card?2.2:2.0,8.4]);r.dof=.35;r.focus=V(2.7,1.6,9)};
   const G=SP(t);const NOSE=(d,up)=>{const n=pel.position.clone().add(V(1.32,0,.72));const side=V(-.48,0,.88);r.pos=P3([n.x+side.x*d,n.y+up,n.z+side.z*d],[n.x+side.x*d*.9,n.y+up*.95,n.z+side.z*d*.9],sp);r.look=n.clone().add(V(0,.02,0));r.preset=.25};
-  switch(s.id){
+  switch(B(s.id)){
     case 'h1': r.pos=G.clone().add(V(9-lt*3,-1.5,4+lt*1.5));r.look=G.clone().add(V(1,0,0));r.fov=46;r.creep=0;r.roll=8-lt*4;break;
     case 'h2': NOSE(1.3,.55);r.fov=34;r.creep=.005;break;
     case 'y43': O(Z,[-12,4,22],[-9,3.6,19],[0,5,-20]);r.fov=48;r.creep=0;break;
@@ -115,12 +112,35 @@ function rig(t){
     case 'free': O(WS,[0,1.6,10],[0,1.8,9],[0,4,-2]);r.preset=.4;r.fov=50;r.creep=0;break;
     case 'museum': O(MU,[.3,1.9,5.8],[.2,1.85,5.4],[-.25,1.25,0]);r.preset=.1;r.pb='night';r.fov=40;r.creep=.002;break;
     case 'final2': O(Z,[3.3,1.85,12.2],[3.25,1.85,12.0],[2.95,1.95,9.0]);r.fov=36;r.creep=.004;break;
-    default: if(['vote','game1','game2'].includes(s.id))XCAM();else HOSTCAM(false);
+    default: if(['vote','game1','game2'].includes(B(s.id)))XCAM();else HOSTCAM(false);
   }
-  if(s.id==='test')r.roll=Math.sin(t*23)*2.5;
+  switch(s.id){ // [914] sudut kamera sub-shot
+    case 'skinner': O(LB,[2.1,1.7,6.8],[1.9,1.7,6.4],[1,1.3,-.8]);r.fov=44;break;
+    case 'miss2': r.pos=P3([-6,2,14],[-5,2.2,12],sp);r.look=V(TG.x,2,TG.z);r.fov=48;break;
+    case 'train2': O(LB,[-.6,1.5,1.2],[-.55,1.5,1.0],[0,1.35,-1.9]);r.fov=38;break;
+    case 'nose2': O(WS,[3.6,1.5,5.2],[3.2,1.5,4.6],[1.1,1.3,.6]);r.fov=40;break;
+    case 'three2': NOSE(2.4,.3);r.fov=38;break;
+    case 'vote2': r.pos=P3([3.1,1.7,11],[3.1,1.7,10.7],sp);r.look=V(3.1,1.6,8.2);r.fov=44;break;
+    case 'test2': NOSE(2.2,1.0);r.fov=36;break;
+    case 'y44b': O(WS,[5,1.8,8],[4.4,1.8,7],[0,1.5,0]);r.fov=44;break;
+    case 'game2b': r.pos=P3([2.6,1.7,11.4],[2.65,1.7,11.0],sp);r.look=V(3.1,1.6,8.2);r.fov=44;break;
+    case 'orcon2': O(WS,[1,1.8,7.4],[.8,1.8,7],[-1.4,1.4,2.8]);r.fov=44;break;
+    case 'museum2': O(MU,[1.6,1.6,3.2],[1.4,1.6,2.8],[-.6,1.25,0]);r.fov=40;break;
+  }
+  if(B(s.id)==='test')r.roll=Math.sin(t*23)*2.5;
   r.fov*=Math.max(.72,1-r.creep*lt*FPS);
   return {...r,shot:s};
 }
+
+// Narasi → Layar (STANDAR 001)
+const SUBJ={
+  h1:{say:'rudal',at:subjBox(glide)}, h2:{say:'merpati',at:subjBox(...bayPig)}, y43:{say:'1943',at:subjBox(barn)}, miss:{say:'pintar',at:subjBox(barn)}, miss2:{say:'meleset',at:subjBox(barn)},
+  skinner:{say:'skiner',at:subjBox(skin1)}, train:{say:'mematuk',at:subjBox(labPig)}, train2:{say:'target',at:subjBox(shipScreen)}, reward:{say:'biji-bijian',at:subjBox(labPig)},
+  nose:{say:'ditaruh',at:subjBox(pel)}, nose2:{say:'pelikan',at:subjBox(pel)}, three:{say:'tiga',at:subjBox(...bayPig)}, three2:{say:'layar',n:2,at:subjBox(...bayPig)},
+  name:{say:'proyek',at:subjBox(Y.pm)}, good:{say:'jago',at:subjBox(glide)}, test:{say:'mematuk',n:2,at:subjBox(pel)}, test2:{say:'berguncang',at:subjBox(pel)}, laugh:{say:'jenderal',at:subjBox(gen1,gen2,gen3)},
+  y44:{say:'1944',at:subjBox(pel)}, y44b:{say:'dihentikan',at:subjBox(pel)}, orcon:{say:'angkatan',at:subjBox(adm)}, orcon2:{say:'orkon',at:subjBox(adm)}, free:{say:'elektronik',at:subjBox(...flyPig)},
+  museum:{say:'merpatinya',at:subjBox(muBomb)}, museum2:{say:'smitsonian',at:subjBox(muBomb)},
+};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>{S.whoosh(w);S.wail(w+.3,1.6,.3)}],[A('oleh'),(S,w)=>{S.squawk(w);S.click(w+.2);S.click(w+.35)}],[t_hookEnd-.05,(S,w)=>S.whoosh(w)],[A('1943'),(S,w)=>S.timpani(w)],
@@ -135,58 +155,59 @@ function ambBeds(t){let p;try{p=rig(t).pos}catch(e){return {wind:.4,birds:.3}}if
 function ambience(t){const a=ambience0(t)||{};return{...a,beds:{...ambBeds(t),...(a.beds||{})}}}
 function ambience0(t){return{engine:0,strain:0}}
 //@@UPDATE
+  const bid=B(sid);
   const shS=shotAt(t),ltS=t-shS.t0;
   _pN=0;PUFF.forEach(m=>m.visible=false);flash.visible=false;
   // gliding Pelican (sky shots) — fins wiggle as pigeons steer
-  glide.visible=['h1','good'].includes(sid);if(glide.visible){glide.position.copy(SP(t));glide.rotation.set(Math.sin(t*1.7)*.1,0,-.25+Math.sin(t*2.3)*.06)}
+  glide.visible=['h1','good'].includes(bid);if(glide.visible){glide.position.copy(SP(t));glide.rotation.set(Math.sin(t*1.7)*.1,0,-.25+Math.sin(t*2.3)*.06)}
   // bomber + misses
-  bomber.visible=sid==='miss';BOMBS.forEach(b=>b.visible=false);
-  if(sid==='miss'){const k=t-shS.t0;bomber.position.set(-40+k*16,38,-20);bomber.rotation.set(0,0,0);
-    [0,1,2].forEach(i=>{const td=shS.t0+.3+i*.45,e=t-td;if(e<0)return;const fall=Math.min(e,1.6);const land=V(TG.x+[14,-18,9][i],0,TG.z+[10,-8,-20][i]);const st=V(-40+(td-shS.t0)*16,37,-20);
+  bomber.visible=bid==='miss';BOMBS.forEach(b=>b.visible=false);
+  if(bid==='miss'){const k=t-A('bom',1);bomber.position.set(-40+k*16,38,-20);bomber.rotation.set(0,0,0);
+    [0,1,2].forEach(i=>{const td=A('bom',1)+.3+i*.45,e=t-td;if(e<0)return;const fall=Math.min(e,1.6);const land=V(TG.x+[14,-18,9][i],0,TG.z+[10,-8,-20][i]);const st=V(-40+(td-A('bom',1))*16,37,-20);
       if(e<1.6){const b=BOMBS[i];b.visible=true;b.position.copy(st.clone().lerp(land,fall/1.6));b.position.y=lerp(37,0,Math.pow(fall/1.6,1.6));b.rotation.z=-1.2*fall/1.6}
       else{const q=e-1.6;if(q<2.5){for(let j=0;j<8;j++){const a=j*.8;puff(land.clone().add(V(Math.cos(a)*q*1.6,.5+q*1.2+j*.15,Math.sin(a)*q*1.6)),1+q*1.4,Math.max(0,.65-q*.25),j%3?'#9a8a6a':'#5a5450')}
         if(q<.3){flash.visible=true;flash.position.copy(land).setY(1);flash.scale.setScalar(3+q*12);flash.material.opacity=1-q*3}}}})}
   // lab: pigeon in box pecks; reward grain; screen target drifts
-  labPig.visible=['skinner','train','reward'].includes(sid);if(labPig.visible){labPig.position.set(LB.x+.15,1.0,LB.z-1.55);labPig.rotation.y=Math.PI/2+.5;const pk=Math.max(0,Math.sin(t*9))>.6?1:0;labPig.userData.pose({peck:sid==='skinner'?0:pk*.7,focus:sid!=='reward',look:sid==='reward'?.6:0})}
+  labPig.visible=['skinner','train','reward'].includes(bid);if(labPig.visible){labPig.position.set(LB.x+.15,1.0,LB.z-1.55);labPig.rotation.y=Math.PI/2+.5;const pk=Math.max(0,Math.sin(t*9))>.6?1:0;labPig.userData.pose({peck:bid==='skinner'?0:pk*.7,focus:bid!=='reward',look:bid==='reward'?.6:0})}
   shipScreen.position.set(LB.x,1.32,LB.z-2.05);shipScreen.rotation.y=0;redraw(shipScreen,{ox:Math.round(Math.sin(t*1.3)*30)});
   // pigeons in the nose bays
-  const bayOn=['h2','three','test','orcon'].includes(sid);pel.userData.open(bayOn?1:0);pel.updateMatrixWorld(true);
-  bayPig.forEach((c,i)=>{c.visible=bayOn;if(!bayOn)return;const sl=pel.userData.slots[i].clone().applyMatrix4(pel.matrixWorld);c.position.copy(sl).add(V(0,-.1,0));c.rotation.y=pel.rotation.y;const pk=Math.max(0,Math.sin(t*10+i*2))>.5?.7:0;c.userData.pose({peck:pk,focus:true,cap:sid==='h2'&&i===0?'pilot':null})});
-  if(sid==='test'){pel.position.y=1.3+Math.sin(t*31)*.015;ringFx(t,pel.position.clone().add(V(0,1,0)),V(0,1,0),3,1.4,'#ffe2a0',2)}else pel.position.y=1.3;
+  const bayOn=['h2','three','test','orcon'].includes(bid);pel.userData.open(bayOn?1:0);pel.updateMatrixWorld(true);
+  bayPig.forEach((c,i)=>{c.visible=bayOn;if(!bayOn)return;const sl=pel.userData.slots[i].clone().applyMatrix4(pel.matrixWorld);c.position.copy(sl).add(V(0,-.1,0));c.rotation.y=pel.rotation.y;const pk=Math.max(0,Math.sin(t*10+i*2))>.5?.7:0;c.userData.pose({peck:pk,focus:true,cap:bid==='h2'&&i===0?'pilot':null})});
+  if(bid==='test'){pel.position.y=1.3+Math.sin(t*31)*.015;ringFx(t,pel.position.clone().add(V(0,1,0)),V(0,1,0),3,1.4,'#ffe2a0',2)}else pel.position.y=1.3;
   // pigeons flying away
-  flyPig.forEach((c,i)=>{c.visible=sid==='free';if(!c.visible)return;const k=t-shS.t0;const r=rng(i+7);const a=r()*6.28;c.position.set(WS.x+Math.cos(a)*(1+k*3),1.5+k*(1.5+r()*1.5),WS.z+Math.sin(a)*k*2-2);c.rotation.set(0,Math.atan2(-Math.sin(a)*2,Math.cos(a)*3),.25);c.userData.pose({fly:true,flap:(t*4.5+i*.37)%1})});
+  flyPig.forEach((c,i)=>{c.visible=bid==='free';if(!c.visible)return;const k=t-shS.t0;const r=rng(i+7);const a=r()*6.28;c.position.set(WS.x+Math.cos(a)*(1+k*3),1.5+k*(1.5+r()*1.5),WS.z+Math.sin(a)*k*2-2);c.rotation.set(0,Math.atan2(-Math.sin(a)*2,Math.cos(a)*3),.25);c.userData.pose({fly:true,flap:(t*4.5+i*.37)%1})});
   // characters
   [skin1,gen1,gen2,gen3,adm].forEach(c=>c.visible=false);
   const put=(c,x,z,st)=>{c.visible=true;c.position.set(x,0,z);billboardY(c);shadowAt(x,z);if(st)redraw(c,{...st,blink:st.blink??blinkAt(t+x)})};
-  if(sid==='skinner'||sid==='reward')put(skin1,LB.x+1.7,LB.z-.2,{expr:sid==='reward'?'grin':'smirk',armR:[1.5,.5],handR:'point',look:-1});
-  if(sid==='nose'||sid==='name')put(skin1,WS.x-2,WS.z+1.6,{expr:'grin',armR:[1.6,.4],handR:'point',look:1});
-  if(sid==='laugh'){put(gen1,WS.x-1.1,WS.z+2.2,{expr:'grin',armL:[2.6,1.6],armR:[2.6,1.6],handL:'fist',handR:'fist'});put(gen2,WS.x+.2,WS.z+3.0,{expr:'grin',armL:[1.4,1.6],handL:'fist'});put(gen3,WS.x+1.4,WS.z+2.2,{expr:'grin',armR:[2.4,1.8],handR:'fist'});put(skin1,WS.x-2.2,WS.z+1.4,{expr:'deadpan'})}
-  if(sid==='orcon')put(adm,WS.x-1.4,WS.z+2.8,{expr:'smirk',armR:[1.5,.5],handR:'point',look:1});
+  if(bid==='skinner'||bid==='reward')put(skin1,LB.x+1.7,LB.z-.2,{expr:bid==='reward'?'grin':'smirk',armR:[1.5,.5],handR:'point',look:-1});
+  if(bid==='nose'||bid==='name')put(skin1,WS.x-2,WS.z+1.6,{expr:'grin',armR:[1.6,.4],handR:'point',look:1});
+  if(bid==='laugh'){put(gen1,WS.x-1.1,WS.z+2.2,{expr:'grin',armL:[2.6,1.6],armR:[2.6,1.6],handL:'fist',handR:'fist'});put(gen2,WS.x+.2,WS.z+3.0,{expr:'grin',armL:[1.4,1.6],handL:'fist'});put(gen3,WS.x+1.4,WS.z+2.2,{expr:'grin',armR:[2.4,1.8],handR:'fist'});put(skin1,WS.x-2.2,WS.z+1.4,{expr:'deadpan'})}
+  if(bid==='orcon')put(adm,WS.x-1.4,WS.z+2.8,{expr:'smirk',armR:[1.5,.5],handR:'point',look:1});
   // cards
   const show=(card,on,pos,t0,base=1,st)=>{card.visible=on;if(!on)return;card.position.copy(pos);billboardY(card);popCard(card,t,t0,base);if(st)redraw(card,st)};
   const HC=V(3.7,1.9,7.4);
   voteCard.visible=gameCard.visible=false;
-  {const vt=sid==='vote',gm=['game1','game2'].includes(sid);PS.visible=vt||gm;if(PS.visible){PS.scale.setScalar(Math.max(.01,backOut(clamp((t-(vt?shS.t0+.1:A('bayangkan')))/.3))));
+  {const vt=bid==='vote',gm=['game1','game2'].includes(bid);PS.visible=vt||gm;if(PS.visible){PS.scale.setScalar(Math.max(.01,backOut(clamp((t-(vt?A('kalau')+.1:A('bayangkan')))/.3))));
      VS.forEach((g,i)=>{g.visible=vt;if(!vt)return;const on=i===0?t>A('dua'):i===2?t>A('tiga',2):false;g.getObjectByName('scr').material.color.set(on?'#3aff7a':'#0c2614');g.getObjectByName('pg').userData.pose({peck:Math.max(0,Math.sin(t*9+i*2)),focus:true})});
      FIN.visible=vt;FIN.rotation.y=smoother(seg(t,A('sepakat'),A('sepakat')+.5))*.6;
-     TAB.visible=tabPg.visible=gm;if(gm){tabPg.userData.pose({peck:sid==='game2'?Math.max(0,Math.sin(t*11)):Math.max(0,Math.sin(t*6))*.5,focus:true});TAB.getObjectByName('tgt').scale.setScalar(1+.25*Math.max(0,Math.sin(t*11)))}}
-   pop3D(Y.vote,t,A('sepakat'),PS.localToWorld(V(0,1.9,0)).toArray(),.16,-.35,vt);pop3D(Y.tap,t,A('burung'),PS.localToWorld(V(0,1.8,0)).toArray(),.16,-.35,sid==='game2')}
+     TAB.visible=tabPg.visible=gm;if(gm){tabPg.userData.pose({peck:bid==='game2'?Math.max(0,Math.sin(t*11)):Math.max(0,Math.sin(t*6))*.5,focus:true});TAB.getObjectByName('tgt').scale.setScalar(1+.25*Math.max(0,Math.sin(t*11)))}}
+   pop3D(Y.vote,t,A('sepakat'),PS.localToWorld(V(0,1.9,0)).toArray(),.16,-.35,vt);pop3D(Y.tap,t,A('burung'),PS.localToWorld(V(0,1.8,0)).toArray(),.16,-.35,bid==='game2')}
   // Opa
   const showH=HOST_SHOTS.includes(sid);host.visible=showH;hostShadow.visible=showH;
   if(showH){let hp=[2.7,9.0],st={expr:'smirk'};
-    if(sid==='vote')st={expr:'grin',armL:[1.5,.1],handL:'point',armR:[.25,.2],handR:'baton',look:-1};
-    if(sid==='sial')st={expr:'deadpan',armR:[.25,.2],handR:'baton'};
-    if(sid==='game1')st={expr:'smirk',armL:[1.5,.1],handL:'point',armR:[.25,.2],handR:'baton',look:-1};
-    if(sid==='game2')st={expr:'shock',armL:[2.4,.4],handL:'open',armR:[.25,.2],handR:'baton',look:-1};
-    if(sid==='final1')st={expr:'smirk',armR:[1.4,.5],handR:'open',armL:[.25,.2],handL:'baton'};
-    if(sid==='final2')st={expr:'wink',armR:[1.6,1.6],handR:'fist',armL:[.2,.2]};
-    const cont=['game2','final2'].includes(sid);const pop=cont?1:backOut((t-shS.t0)/.3);
+    if(bid==='vote')st={expr:'grin',armL:[1.5,.1],handL:'point',armR:[.25,.2],handR:'baton',look:-1};
+    if(bid==='sial')st={expr:'deadpan',armR:[.25,.2],handR:'baton'};
+    if(bid==='game1')st={expr:'smirk',armL:[1.5,.1],handL:'point',armR:[.25,.2],handR:'baton',look:-1};
+    if(bid==='game2')st={expr:'shock',armL:[2.4,.4],handL:'open',armR:[.25,.2],handR:'baton',look:-1};
+    if(bid==='final1')st={expr:'smirk',armR:[1.4,.5],handR:'open',armL:[.25,.2],handL:'baton'};
+    if(bid==='final2')st={expr:'wink',armR:[1.6,1.6],handR:'fist',armL:[.2,.2]};
+    const cont=['game2','final2'].includes(bid);const pop=cont?1:backOut((t-shS.t0)/.3);
     host.scale.setScalar(Math.max(.05,pop));host.position.set(hp[0],0,hp[1]);hostShadow.position.set(hp[0]+.12,.08,hp[1]);hostShadow.scale.set(1.1*pop,.42*pop,1);
     const talk=speaking(t)?+(.25+.75*Math.abs(Math.sin(t*15.7))).toFixed(1):0;
     redraw(host,{...st,talk,blink:blinkAt(t+1.7),bob:Math.round(Math.sin(t*3)*3),wind:+(Math.sin(t*1.7)*.8).toFixed(2)});billboardY(host)}
   // 3D text
-  pop3D(Y.y43,t,A('1943'),[0,9,-20],2.2,0,sid==='y43');
-  pop3D(Y.pel,t,A('pelican'),[WS.x,3.6,WS.z],1.0,0,sid==='nose');
-  pop3D(Y.pm,t,A('proyek'),[WS.x,4.4,WS.z],1.1,0,sid==='name');
-  pop3D(Y.y44,t,A('1944'),[WS.x,4.6,WS.z],1.6,0,sid==='y44');
-  pop3D(Y.orc,t,A('orcon'),[WS.x,3.8,WS.z],1.0,0,sid==='orcon');
+  pop3D(Y.y43,t,A('1943'),[0,9,-20],2.2,0,bid==='y43');
+  pop3D(Y.pel,t,A('pelican'),[WS.x,3.6,WS.z],1.0,0,bid==='nose');
+  pop3D(Y.pm,t,A('proyek'),[WS.x,4.4,WS.z],1.1,0,bid==='name');
+  pop3D(Y.y44,t,A('1944'),[WS.x,4.6,WS.z],1.6,0,bid==='y44');
+  pop3D(Y.orc,t,A('orcon'),[WS.x,3.8,WS.z],1.0,0,bid==='orcon');

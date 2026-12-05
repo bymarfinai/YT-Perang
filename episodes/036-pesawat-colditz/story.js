@@ -47,7 +47,7 @@ const mPath=new THREE.CatmullRomCurve3([V(-.47,.42,-.22),V(-.18,.42,-.22),V(.05,
 // people
 const pows=[...Array(6)].map(()=>{const c=charCard('officer',1.8);scene.add(c);return c}),guard=charCard('dutch49',1.82),gis=[...Array(3)].map(()=>{const c=charCard('gi',1.82);scene.add(c);return c}),tour=[...Array(5)].map((_,i)=>{const c=charCard(['tourist','lady','tourist','engineer','lady'][i],1.74);scene.add(c);return c});scene.add(guard);
 const FX=fxPool(40);
-Object.assign(Y,{y44:makeYear('1944'),att:makeYear('LEWAT ATAP!'),apr:makeYear('APRIL 1945'),y12:makeYear('2012'),fly:makeYear('TERBANG!')});
+Object.assign(Y,{y44:makeYear('1944'),apr:makeYear('APRIL 1945'),y12:makeYear('2012'),fly:makeYear('TERBANG!')});
 //@@STORY
 MUSIC_MODE='comic';PRESET_B='golden';
 const PROPER=new Set(['kastil','koldits','jerman','sekutu','inggris','bil','goldfinc','jek','best','april','amerika']);
@@ -76,10 +76,17 @@ const t_hookEnd=A('pernah');
    fly    | replika melayang di atas padang, penonton bersorak, "TERBANG!" | angin + sorak | ikut terbang | pesawat | "terbang"
    final1 | Opa: tawanannya gak jadi kabur | pop | hostCam | Opa | "kabur"
    final2 | LOOP: pesawat menjauh di langit senja (lawan arah frame pertama) | angin | panjang | pesawat | akhir = awal */
-const S=[[0,'h1'],[A('di',1),'h2'],[A('sendiri'),'h3'],[A('pernah'),'y44'],[A('penjara'),'pow'],[A('tau'),'q'],[A('dua'),'two'],[A('bengkel'),'attic'],[A('bahannya'),'mat1'],[A('kantong'),'mat2'],[A('terus',1),'mat3'],
-  [A('rencananya'),'plan'],[A('pesawatnya',1),'done'],[A('tapi',1),'lib'],[A('untungnya'),'lucky'],[A('sialnya'),'sial'],[A('terus',3),'q2'],[A('tahun',2),'y12'],[A('terus',4),'launch'],[A('dan'),'fly'],[A('tawanannya'),'final1'],[A('tapi',2),'final2'],[END+5,'end']];
-const HOST_SHOTS=['h3','q','lucky','q2','final1'];
-const GLIDE={};
+const S=[[0,'h1'],[A('di',1),'h2'],[A('sendiri'),'h3'],[A('pernah'),'y44'],[A('di',2),'castle'],[A('penjara'),'pow'],[A('hobi'),'pow2'],[A('tau'),'q'],[A('lewat',2),'roof'],
+  [A('dua'),'two'],[A('bil'),'bill'],[A('ngerancang'),'design'],[A('bengkel'),'attic'],[A('bahannya'),'mq'],[A('papan'),'mat1'],[A('kantong'),'mat2'],[A('buat',3),'mat2b'],[A('terus',1),'mat3'],[A('biar'),'mat3b'],
+  [A('rencananya'),'plan'],[A('bak',1),'tubS'],[A('dijatuhin'),'drop'],[A('talinya'),'pull'],[A('terus',2),'glide'],[A('padang'),'glide2'],
+  [A('pesawatnya',1),'done'],[A('tapi',1),'lib'],[A('pasukan'),'lib2'],[A('untungnya'),'lucky'],[A('sialnya'),'sialo'],[A('pesawatnya',2),'sial'],[A('terus',3),'q2'],
+  [A('tahun',2),'y12'],[A('replika'),'rep'],[A('terus',4),'launch'],[A('pakai'),'launch2'],[A('dan'),'fly'],[A('tawanannya'),'final1'],[A('tapi',2),'final2'],[END+5,'end']];
+// [936] sub-shot → set asal
+const BASE={castle:'y44',pow2:'pow',bill:'two',design:'two',mat2b:'mat2',mat3b:'mat3',lib2:'lib'},B=id=>BASE[id]||id;
+const HOST_SHOTS=['h3','q','mq','lucky','sialo','q2','final1'];
+const FLASH_FWD=['h1']; // hook = cuplikan klimaks: replika meluncur dari atap Colditz (2012), lalu cerita mulai dari 1944
+const GLIDE={castle:.8,pow2:.6,bill:.7,mat2b:.7,mat3b:.6,drop:.6,glide2:.8};
+const T_SIM=A('meluncur')-.45; // [936] simulasi rencana di atap: pesawat mulai ditarik
 CAP_HIDE.push([A('tahun',1),A('1944',1,true)],[A('tahun',2),A('2012',1,true)]);
 const DIPS=[[A('pernah'),'#0b0d14',.25],[A('tahun',2),'#0b0d14',.3]];
 const IRIS=[[A('rencananya'),.5]];
@@ -94,7 +101,7 @@ function rig(t){
   let r={fov:40,roll:0,dof:0,focus:null,preset:1,pb:'golden',creep:.002,pos:V(0,0,0),look:V(0,0,0)};
   const O=(o,a,b,l)=>{r.pos=P3([o.x+a[0],o.y+a[1],o.z+a[2]],[o.x+b[0],o.y+b[1],o.z+b[2]],sp);r.look=V(o.x+l[0],o.y+l[1],o.z+l[2])};
   const room=()=>{r.preset=.45;r.fill=1.5};
-  switch(s.id){
+  switch(B(s.id)){
     case 'h1': case 'launch': {const t0=s.id==='h1'?.4:T_L2-.45,u=(t-t0)/.45,f=flight(u);r.pos=V(runB.x+4,runB.y+1.6,runB.z+6);r.look=u<1?runA.clone().lerp(runB,.5):f.p;r.fov=46;r.creep=0;r.roll=-4;r.eye=f.p;if(u>.6&&u<1.6)r.pos.add(CAM.shake(t,.05,1,6))}break;
     case 'fly': case 'final2': {const t0=s.id==='fly'?T_L2-.45:A('tapi',2)-1.5,f=flight((t-t0)/.45);r.pos=f.p.clone().add(V(-8,2,14));r.look=f.p;r.fov=44;r.creep=0;r.pb=s.id==='final2'?'dusk':'golden';r.eye=f.p}break;
     case 'h2': case 'attic': case 'done': case 'sial': O(AT,[5,1.7,2.8],[4.2,1.8,2.4],[-1,1.1,-.6]);room();r.fov=44;r.focus=V(AT.x-1,1,AT.z-.4);if(s.id==='sial'){r.pb='dusk';r.creep=.0008}break;
@@ -108,10 +115,40 @@ function rig(t){
     case 'lib': O(CS,[10,1.7,40],[9,1.75,38],[0,4,26]);r.fov=44;break;
     default: hostCam(r,O,s.id==='q');
   }
+  switch(s.id){ // [936] sudut kamera sub-shot
+    case 'castle': r.pos=P3([CS.x+22,RY-6,CS.z+40],[CS.x+20,RY-5.5,CS.z+36],sp);r.look=V(CS.x,RY+10,CS.z);r.fov=40;r.creep=0;break;
+    case 'pow2': r.pos=P3([CS.x-2.0,RY+1.6,CS.z+7.2],[CS.x-2.2,RY+1.6,CS.z+6.7],sp);r.look=V(CS.x-3.6,RY+1.3,CS.z+3.6);r.fov=44;r.creep=0;break;
+    case 'roof': r.pos=P3([runB.x+12,ROOFY+5,runB.z+18],[runB.x+10,ROOFY+4.6,runB.z+16],sp);r.look=V((runA.x+runB.x)/2,ROOFY,runB.z);r.fov=42;r.creep=0;break;
+    case 'bill': O(AT,[-3.4,1.65,-.4],[-3.6,1.65,-.7],[-4.9,1.45,-3.35]);room();r.fov=44;r.focus=V(AT.x-4.9,1.5,AT.z-3.3);break;
+    case 'design': O(AT,[4.5,3.2,4.0],[4.0,3.0,3.5],[-.4,.6,-.3]);room();r.fov=46;break;
+    case 'mat2': O(AT,[1.2,1.45,2.3],[1.0,1.4,2.0],[-.6,.9,-.3]);room();r.fov=40;r.focus=V(AT.x-.6,.9,AT.z-.3);break;
+    case 'mat2b': O(AT,[3.5,2.4,3.4],[3.1,2.3,3.0],[-.4,.8,-.3]);room();r.fov=44;break;
+    case 'mat3b': {const L=V(AT.x-4.6,1.1,AT.z-2.2);r.pos=P3([L.x+.75,L.y+.45,L.z+.85],[L.x+.6,L.y+.4,L.z+.7],sp);r.look=L;r.fov=36;room();r.focus=L}break;
+    case 'tubS': {const T=V(runB.x+1.4,ROOFY+.6,runB.z);r.pos=P3([T.x+3,T.y+1.4,T.z+3.2],[T.x+2.6,T.y+1.3,T.z+2.8],sp);r.look=T;r.fov=36;r.creep=0}break;
+    case 'drop': {const k=clamp((t-T_DROP-.25+.4)/.6),T=V(runB.x+1.4,ROOFY+.6-k*k*14,runB.z);r.pos=V(runB.x+4,ROOFY-2,runB.z+5);r.look=T;r.fov=40;r.creep=0}break;
+    case 'pull': {const f=flight((t-T_SIM)/.45);r.pos=f.p.clone().add(V(-3,4.5,-10));r.look=f.p;r.fov=44;r.creep=0;r.eye=f.p}break;
+    case 'glide': {const f=flight((t-T_SIM)/.45);r.pos=f.p.clone().add(V(-8,2,14));r.look=f.p;r.fov=44;r.creep=0;r.eye=f.p}break;
+    case 'glide2': {const f=flight((t-T_SIM)/.45);r.pos=f.p.clone().add(V(14,-3,22));r.look=f.p.clone().add(V(0,-3,0));r.fov=50;r.creep=0;r.eye=f.p}break;
+    case 'launch2': {const T=V(runB.x+1.4,ROOFY+.6-14,runB.z);r.pos=T.clone().add(V(4,2,5));r.look=T;r.fov=40;r.creep=0}break;
+    case 'lib2': O(CS,[5,1.6,40],[4.5,1.6,38.5],[0,1.6,30]);r.fov=42;break;
+    case 'rep': O(AT,[4,1.8,3.2],[3.4,1.8,2.7],[-.6,1.0,-.4]);room();r.fov=44;r.pb='day';break;
+  }
   r.pos.add(CAM.hand(t,r.pos,r.look,.003,s.i));
   r.fov*=Math.max(.72,1-r.creep*lt*FPS);
   return {...r,shot:s};
 }
+
+// Narasi → Layar (STANDAR 001)
+const castleBox=()=>[[CS.x-12,RY,CS.z-10],[CS.x+12,RY+22,CS.z+10]];
+const SUBJ={
+  h1:{say:'pesawat',at:subjBox(GL)}, h2:{say:'loteng',at:subjBox(GL)}, y44:{say:'1944',at:subjBox(Y.y44)}, castle:{say:'kastil',at:castleBox},
+  pow:{say:'tawanan',n:2,at:subjBox(...pows)}, pow2:{say:'kabur',at:subjBox(pows[1])}, roof:{say:'atap',at:subjBox(RUN)},
+  two:{say:'perwira',at:subjBox(pows[0],pows[1])}, bill:{say:'bil',at:subjBox(pows[0],pows[1])}, design:{say:'ngerancang',at:subjBox(GL)}, attic:{say:'bengkel',at:subjBox(GL)},
+  mat1:{say:'ranjang',at:subjBox(bedBoards)}, mat2:{say:'kantong',at:subjBox(GL)}, mat2b:{say:'kulitnya',at:subjBox(GL)}, mat3:{say:'jawawut',at:subjBox(pot)}, mat3b:{say:'kedap',at:subjBox(brush,pot)},
+  plan:{say:'rencananya',at:subjBox(MQ)}, tubS:{say:'bak',at:subjBox(TUB)}, drop:{say:'dijatuhin',at:subjBox(TUB)}, pull:{say:'narik',at:subjBox(GL)}, glide:{say:'melayang',at:subjBox(GL)}, glide2:{say:'padang',at:subjBox(GL)},
+  done:{say:'jadi',at:subjBox(GL)}, lib:{say:'april',at:subjBox(Y.apr)}, lib2:{say:'amerika',at:subjBox(...gis)}, sial:{say:'terbang',at:subjBox(GL)},
+  y12:{say:'2012',at:subjBox(Y.y12)}, rep:{say:'replika',at:subjBox(GL)}, launch:{say:'diluncurin',at:subjBox(GL)}, launch2:{say:'bak',n:2,at:subjBox(TUB)}, fly:{say:'terbang',n:2,at:subjBox(GL)},
+};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>S.wind(w,2.4,.6)],[.4,(S,w)=>{S.thud(w,.7);S.creak(w+.05,.4)}],[.6,(S,w)=>S.whoosh(w)],[.9,(S,w)=>{S.whoosh(w);S.cheer(w+.2,1.2,.4)}],[A('di',1),(S,w)=>S.creak(w,1)],[A('sendiri'),(S,w)=>S.pop(w)],
@@ -124,26 +161,27 @@ const SFX_EVENTS=[
 ];
 function ambience(t){const s=shotAt(t).id;const att=['h2','two','attic','mat1','mat2','mat3','done','sial'].includes(s);return{engine:0,strain:0,beds:{room:att?.4:0,birds:att?0:.45,wind:att?.1:.35,crowd:['y12','launch','fly'].includes(s)?.3:0}}}
 //@@UPDATE
+  const bid=B(sid);
   const shS=shotAt(t),ltS=t-shS.t0;FX.reset();
   [...pows,guard,...gis,...tour].forEach(c=>c.visible=false);
   // glider: in the attic (stages) or on the roof (launch / flight)
-  {const roof=['h1','launch','fly','final2'].includes(sid),att=['h2','two','attic','mat1','mat2','mat3','done','sial'].includes(sid);GL.visible=roof||att;
-   if(att){GL.position.set(AT.x-.4,.55,AT.z-.3);GL.rotation.set(0,.1,0);GL.userData.stage(['h2','two','attic','mat1'].includes(sid)?'ribs':'skin');GL.scale.setScalar(1)}
-   if(roof){const t0={h1:.4,launch:T_L2-.45,fly:T_L2-.45,final2:A('tapi',2)-1.5}[sid],f=flight((t-t0)/.45);GL.position.copy(f.p);GL.rotation.set(0,-Math.atan2(7,16)*clamp((t-t0)/.45-1),f.pitch);GL.userData.stage('skin')}}
-  RUN.visible=true;{const lt=['h1','launch'].includes(sid),t0=sid==='h1'?.4:T_L2-.45,k=clamp((t-t0+.4)/.6);TUB.visible=lt||['y12'].includes(sid);TUB.position.set(runB.x+1.4,ROOFY+.6-(lt?k*k*14:0),runB.z);ROPE.visible=TUB.visible&&lt;if(ROPE.visible){const a=V(runB.x+1.2,ROOFY+.5,runB.z),b=TUB.position.clone();ROPE.position.copy(b);ROPE.scale.set(1,Math.max(.1,a.y-b.y),1)}}
+  {const roof=['h1','launch','fly','final2','pull','glide','glide2','tubS','drop','launch2'].includes(bid),att=['h2','two','attic','mat1','mat2','mat3','done','sial','rep'].includes(bid);GL.visible=roof||att;
+   if(att){GL.position.set(AT.x-.4,.55,AT.z-.3);GL.rotation.set(0,.1,0);GL.userData.stage(['h2','two','attic','mat1'].includes(bid)?'ribs':'skin');GL.scale.setScalar(1)}
+   if(roof){const t0={h1:.4,launch:T_L2-.45,fly:T_L2-.45,launch2:T_L2-.45,final2:A('tapi',2)-1.5,pull:T_SIM,glide:T_SIM,glide2:T_SIM,tubS:T_SIM,drop:T_SIM}[bid],f=flight((t-t0)/.45);GL.position.copy(f.p);GL.rotation.set(0,-Math.atan2(7,16)*clamp((t-t0)/.45-1),f.pitch);GL.userData.stage('skin')}}
+  RUN.visible=true;{const lt=['h1','launch','launch2','tubS','drop','pull'].includes(bid),t0={h1:.4,launch:T_L2-.45,launch2:T_L2-.45,tubS:999,drop:T_DROP+.25,pull:T_DROP+.25}[bid],k=clamp((t-t0+.4)/.6);TUB.visible=lt||['y12'].includes(bid);TUB.position.set(runB.x+1.4,ROOFY+.6-(lt?k*k*14:0),runB.z);ROPE.visible=TUB.visible&&lt;if(ROPE.visible){const a=V(runB.x+1.2,ROOFY+.5,runB.z),b=TUB.position.clone();ROPE.position.copy(b);ROPE.scale.set(1,Math.max(.1,a.y-b.y),1)}}
   // attic people + materials
-  if(sid==='two'){putC(pows[0],AT.x-5.6,AT.z-3.3,{expr:'focus',armR:[1.6,1.3],handR:'point',look:1},t);putC(pows[1],AT.x-4.2,AT.z-3.4,{expr:'grin',armL:[2.2,1.2],handL:'open',look:-1},t)}
-  if(['attic','mat1','mat2','mat3','done'].includes(sid)){putC(pows[0],AT.x-2.6,AT.z+1.4,{expr:sid==='done'?'proud':'focus',armR:sid==='done'?[2.6,1.5]:[1.4,1.2],handR:'fist',look:1},t);putC(pows[1],AT.x+2.6,AT.z+1.5,{expr:sid==='done'?'grin':'focus',armL:[1.4,1.2],handL:'open',look:-1},t);if(sid==='done')putC(pows[2],AT.x+4.3,AT.z+.6,{expr:'grin',armR:[2.6,1.5],handR:'fist',look:-1},t)}
-  bedBoards.visible=['mat1','attic'].includes(sid);pot.visible=['mat3','attic','done'].includes(sid);brush.visible=sid==='mat3';if(brush.visible){brush.position.set(AT.x-4.6+Math.sin(t*5)*.15,1.1,AT.z-2.2);brush.rotation.y=Math.sin(t*5)*.4}
-  if(sid==='mat3')for(let i=0;i<5;i++){const ph=(t*.6+i*.2)%1;FX.puff(V(AT.x-5.2,1.1+ph*.6,AT.z-2.6),.12+ph*.2,.5*(1-ph),'#f4f0e6')}
-  if(sid==='sial')for(let i=0;i<6;i++){const ph=(t*.1+i*.17)%1;FX.puff(V(AT.x-2+i*.9,1.6+ph*1.2,AT.z-.2),.1,.25*(1-ph),'#e8dcc0')}
+  if(bid==='two'){putC(pows[0],AT.x-5.6,AT.z-3.3,{expr:'focus',armR:[1.6,1.3],handR:'point',look:1},t);putC(pows[1],AT.x-4.2,AT.z-3.4,{expr:'grin',armL:[2.2,1.2],handL:'open',look:-1},t)}
+  if(['attic','mat1','mat2','mat3','done'].includes(bid)){putC(pows[0],AT.x-2.6,AT.z+1.4,{expr:bid==='done'?'proud':'focus',armR:bid==='done'?[2.6,1.5]:[1.4,1.2],handR:'fist',look:1},t);putC(pows[1],AT.x+2.6,AT.z+1.5,{expr:bid==='done'?'grin':'focus',armL:[1.4,1.2],handL:'open',look:-1},t);if(bid==='done')putC(pows[2],AT.x+4.3,AT.z+.6,{expr:'grin',armR:[2.6,1.5],handR:'fist',look:-1},t)}
+  bedBoards.visible=['mat1','attic'].includes(bid);pot.visible=['mat3','attic','done'].includes(bid);brush.visible=bid==='mat3';if(brush.visible){brush.position.set(AT.x-4.6+Math.sin(t*5)*.15,1.1,AT.z-2.2);brush.rotation.y=Math.sin(t*5)*.4}
+  if(bid==='mat3')for(let i=0;i<5;i++){const ph=(t*.6+i*.2)%1;FX.puff(V(AT.x-5.2,1.1+ph*.6,AT.z-2.6),.12+ph*.2,.5*(1-ph),'#f4f0e6')}
+  if(bid==='sial')for(let i=0;i<6;i++){const ph=(t*.1+i*.17)%1;FX.puff(V(AT.x-2+i*.9,1.6+ph*1.2,AT.z-.2),.1,.25*(1-ph),'#e8dcc0')}
   // castle courtyard + liberation + 2012 crowd
-  if(sid==='pow'){pows.forEach((c,i)=>putC(c,CS.x-6+i*2.4,CS.z+2+(i%2)*1.6,{expr:i%2?'smirk':'deadpan',look:i%2?1:-1},t,RY));putC(guard,CS.x+8,CS.z-6,{expr:'stern',look:-1},t,RY)}
-  if(sid==='lib'){gis.forEach((c,i)=>putC(c,CS.x-1.5+i*1.5,CS.z+33-((t-shS.t0)*1.2)+i*.4,{expr:'grin',step:Math.sin(t*7+i)*.7,look:0},t));pows.slice(0,4).forEach((c,i)=>putC(c,CS.x-5+i*3.2,CS.z+29.5,{expr:'grin',armR:[2.7,1.5],armL:[2.7,1.5],handR:'fist',handL:'fist',look:0},t))}
-  if(['y12','fly'].includes(sid))tour.forEach((c,i)=>putC(c,CS.x+30+i*2.6,CS.z+8+(i%2)*1.6,{expr:sid==='fly'?'shock':'smirk',armR:sid==='fly'?[2.6,1.4]:[.3,.2],handR:'open',look:-1},t));
+  if(bid==='pow'){pows.forEach((c,i)=>putC(c,CS.x-6+i*2.4,CS.z+2+(i%2)*1.6,{expr:i%2?'smirk':'deadpan',look:i%2?1:-1},t,RY));putC(guard,CS.x+8,CS.z-6,{expr:'stern',look:-1},t,RY)}
+  if(bid==='lib'){gis.forEach((c,i)=>putC(c,CS.x-1.5+i*1.5,CS.z+33-((t-shS.t0)*1.2)+i*.4,{expr:'grin',step:Math.sin(t*7+i)*.7,look:0},t));pows.slice(0,4).forEach((c,i)=>putC(c,CS.x-5+i*3.2,CS.z+29.5,{expr:'grin',armR:[2.7,1.5],armL:[2.7,1.5],handR:'fist',handL:'fist',look:0},t))}
+  if(['y12','fly'].includes(bid))tour.forEach((c,i)=>putC(c,CS.x+30+i*2.6,CS.z+8+(i%2)*1.6,{expr:bid==='fly'?'shock':'smirk',armR:bid==='fly'?[2.6,1.4]:[.3,.2],handR:'open',look:-1},t));
   // maquette: the plan
-  MQ.visible=sid==='plan';if(MQ.visible){const u=clamp((t-T_DROP+.2)/1.2),v=clamp((t-T_SLIDE)/2.4);mTUB.position.set(-.18,.42-u*.36,-.22);const pp=mPath.getPoint(v);mGL.position.copy(pp);mGL.rotation.y=-.35;mLine.geometry.setDrawRange(0,Math.floor(v*40)*5*6)}
-  pop3D(Y.y44,t,A('1944'),[CS.x,RY+26,CS.z],7,0,sid==='y44');pop3D(Y.y12,t,A('2012'),[CS.x,RY+26,CS.z],7,0,sid==='y12');pop3D(Y.apr,t,A('april'),[CS.x,9,CS.z+26],3.4,0,sid==='lib');
-  pop3D(Y.att,t,A('atap',1),[HC.x,HC.y+.3,HC.z],.7,0,sid==='q');{const f=GL.position;pop3D(Y.fly,t,T_FLY,[f.x,f.y+3.5,f.z],2.6,0,sid==='fly')}
-  const ST={h3:'hook',q:t<A('lewat',2)?'open':{expr:'grin',armR:[2.8,.3],handR:'point',armL:[.25,.2],handL:'baton',look:0},lucky:'proud',q2:'open',final1:'wink'};
+  MQ.visible=bid==='plan';if(MQ.visible){const u=clamp((t-T_DROP+.2)/1.2),v=clamp((t-T_SLIDE)/2.4);mTUB.position.set(-.18,.42-u*.36,-.22);const pp=mPath.getPoint(v);mGL.position.copy(pp);mGL.rotation.y=-.35;mLine.geometry.setDrawRange(0,Math.floor(v*40)*5*6)}
+  pop3D(Y.y44,t,A('1944'),[CS.x,RY+26,CS.z],7,0,bid==='y44');pop3D(Y.y12,t,A('2012'),[CS.x,RY+26,CS.z],7,0,bid==='y12');pop3D(Y.apr,t,A('april'),[CS.x,9,CS.z+26],3.4,0,bid==='lib');
+  /* [936] 'LEWAT ATAP' sekarang shot atap sungguhan */{const f=GL.position;pop3D(Y.fly,t,T_FLY,[f.x,f.y+3.5,f.z],2.6,0,bid==='fly')}
+  const ST={mq:'open',sialo:'stern',h3:'hook',q:t<A('lewat',2)?'open':{expr:'grin',armR:[2.8,.3],handR:'point',armL:[.25,.2],handL:'baton',look:0},lucky:'proud',q2:'open',final1:'wink'};
   hostDo(t,shS,HOST_SHOTS.includes(sid),ST[sid]||'point',false);
