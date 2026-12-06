@@ -86,6 +86,11 @@ const ATT=V(-60,20,80);const ATTIC=new THREE.Group();ATTIC.position.copy(ATT);sc
  const cb=sm('#b8915a'),r=rng(111);for(let i=0;i<11;i++){const s2=.3+r()*.25;const b=mesh(new THREE.BoxGeometry(s2,s2*.8,s2).translate(0,s2*.4,0),cb);b.position.set(-1.6+r()*3.2,.05+(i>7?.3:0),-1.9+r()*1.2);b.rotation.y=r();ATTIC.add(b)}}
 const attL=new THREE.SpotLight('#fff0c0',30,8,.35,.5,1.2);scene.add(attL,attL.target);attL.visible=false;
 const torchBeam=mesh(new THREE.ConeGeometry(.5,2.2,18,1,true).translate(0,-1.1,0),new THREE.MeshBasicMaterial({color:'#fff3c0',transparent:true,opacity:.12,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,toneMapped:false}),false,false);torchBeam.layers.set(L_FX);scene.add(torchBeam);torchBeam.visible=false;
+// ---- penggaris ketinggian (k9): batang ukur kuning + garis level putus-putus ke tiap pesawat ----
+const RUL=new THREE.Group();scene.add(RUL);RUL.visible=false;{const yb=new THREE.MeshBasicMaterial({color:'#ffd21f',toneMapped:false,fog:false,depthTest:false}),bk=new THREE.MeshBasicMaterial({color:'#1b1519',toneMapped:false,fog:false,depthTest:false});
+ const bar=new THREE.Group();bar.add(mesh(new THREE.BoxGeometry(1.1,1,.2).translate(0,.5,0),yb));bar.add(mesh(new THREE.BoxGeometry(1.7,1.02,.1).translate(0,.5,-.15),bk));bar.name='bar';RUL.add(bar);
+ for(let i=0;i<=18;i++){const tk=new THREE.Group();const w=i%9?1.2:2.6;tk.add(mesh(new THREE.BoxGeometry(w,.55,.2),yb));tk.add(mesh(new THREE.BoxGeometry(w+.5,1.05,.1).translate(0,0,-.15),bk));tk.position.set(-w/2,-68+i*(68/18),0);tk.name='tk'+i;RUL.add(tk)}
+ [['lvS',0],['lvL',-34]].forEach(([n,y])=>{const g=new THREE.Group();for(let i=0;i<14;i++){g.add(mesh(new THREE.BoxGeometry(1.1,.55,.2).translate(-1-i*1.8,0,0),yb));g.add(mesh(new THREE.BoxGeometry(1.5,.95,.1).translate(-1-i*1.8,0,-.15),bk))}g.position.y=y;g.name=n;RUL.add(g)})}
 Object.assign(Y,{ufoR:NOTXT(),secret:NOTXT(),ack:NOTXT(),pctU:NOTXT(),ex1:NOTXT(),ex2:NOTXT(),ex3:NOTXT(),ex4:NOTXT(),box:NOTXT(),y55:makeYear('1955'),k18:makeYear('18 KM'),k9:NOTXT(),y97:NOTXT()});
 //@@STORY
 MUSIC_MODE='eerie';PRESET_B='night';
@@ -141,7 +146,7 @@ const BASE={takeoff2:'takeoff',wing2:'wing'},B=id=>BASE[id]||id;
 const FLASH_FWD=['h2']; // hook = klimaks: 'UFO' itu ternyata U-2
 const HOST_SHOTS=['h3','sial','excuse','attic1','final1','final2'];
 const GLIDE={surge:0.8,match:0.8,sched:0.8,hush:0.8,attic1:0.8,attic3:0.8,takeoff2:.7,wing2:.6};
-CAP_HIDE.push([A('tahun',2),A('1955',1,true)],[A('delapan'),A('kilometer',1,true)],[A('sembilan'),A('kilometer',2,true)],[A('laporan',2),A('o',2,true)],[A('kristal'),A('alam',1,true)],[A('tahun',3),A('1997',1,true)],[A('lebih',2),A('separuh',2,true)]);
+CAP_HIDE.push([A('tahun',2),A('1955',1,true)],[A('delapan'),A('kilometer',1,true)],[A('laporan',2),A('o',2,true)],[A('kristal'),A('alam',1,true)],[A('tahun',3),A('1997',1,true)],[A('lebih',2),A('separuh',2,true)]);
 const DIPS=[[A('tahun',2),'#0b0d14',.22],[A('tahun',3),'#000000',.22]];
 const IRIS=[[A('bayangkan'),.5],[A('karena'),.5]];
 const FLASHES=[[A('maka')+.4,.12,.4],[A('maka')+1.1,.12,.35]];
@@ -289,6 +294,9 @@ function ambience0(t){return{engine:0,strain:0}}
     redraw(host,{...st,talk,blink:blinkAt(t+1.7),bob:Math.round(Math.sin(t*3)*3),wind:+(Math.sin(t*1.7)*.8).toFixed(2)});billboardY(host)}
   // 3D text
   pop3D(Y.y55,t,A('1955'),[AB.x,8,AB.z+6],2.0,0,bid==='y55');
-  pop3D(Y.k18,t,bid==='k9'?A('sembilan'):A('delapan'),bid==='k9'?[spy.position.x,spy.position.y+3.2,spy.position.z]:[spy.position.x+1,spy.position.y+3.2,spy.position.z],bid==='k9'?2.4:1.4,0,bid==='alt'||bid==='k9');
-  pop3D(Y.k9,t,A('sembilan'),[liner.position.x,liner.position.y+6,liner.position.z],2.4,0,bid==='k9');
+  pop3D(Y.k18,t,bid==='k9'?A('sembilan'):A('delapan'),bid==='k9'?[HI.x-25+t*5.5+3.5,spy.position.y-4.6,HI.z+3]:[spy.position.x+1,spy.position.y+3.2,spy.position.z],bid==='k9'?2.4:1.4,0,bid==='alt'||bid==='k9');
+  RUL.visible=bid==='k9';if(RUL.visible){const lx=HI.x-25+t*5.5+11;RUL.position.set(lx,HI.y,HI.z+2);const g=smoother(seg(t,A('sembilan')-.1,A('sembilan')+.5));
+    const bar=RUL.getObjectByName('bar');bar.position.y=-68;bar.scale.y=Math.max(.001,68*g);for(let i=0;i<=18;i++)RUL.getObjectByName('tk'+i).visible=g*68>=i*68/18-.01;RUL.traverse(m=>{if(m.isMesh){m.renderOrder=m.material.color.r>.5?11:10}});
+    [['lvS',spy.position.x,A('sembilan')],['lvL',liner.position.x,A('sembilan')+.35]].forEach(([n,px,t0])=>{const L=RUL.getObjectByName(n),k=smoother(seg(t,t0,t0+.4)),len=Math.max(0,lx-px-4);L.children.forEach((m,i)=>m.visible=(Math.floor(i/2)*1.8+1)<len*k)})}
+  pop3D(Y.k9,t,A('sembilan')+.35,[HI.x-25+t*5.5+3.5,liner.position.y+5,HI.z+3],2.4,0,bid==='k9');
   pop3D(Y.y97,t,A('1997'),[0,10,-12],2.2,0,bid==='y97');
