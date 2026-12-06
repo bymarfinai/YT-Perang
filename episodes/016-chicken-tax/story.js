@@ -37,7 +37,7 @@ flagUS2.position.set(DT.x+14,6.2,DT.z-6);scene.add(flagUS2);{const p=mesh(new TH
 // ---- Turkish assembly hall (-80,40): Transit-style van with seats ----
 const TK=V(-80,0,40);const hall=PK.hangar({w:16,l:18,h:6});hall.position.set(TK.x,0,TK.z-4);scene.add(hall);
 {const fl=mesh(new THREE.PlaneGeometry(16,20).rotateX(-Math.PI/2),M(rep(TX.concrete,8,8),'#b0aca2'),false,true);fl.position.set(TK.x,.05,TK.z-3);scene.add(fl)}
-const tVan=PK.compactVan({color:'#e8e8ea'});tVan.position.set(TK.x,0,TK.z);tVan.rotation.y=.5;scene.add(tVan);
+const tVan=PK.compactVan({color:'#e8e8ea',open:true});tVan.position.set(TK.x,0,TK.z);tVan.rotation.y=.5;scene.add(tVan);
 const tkL=new THREE.SpotLight('#fff2d6',140,22,.6,.5,1.2);tkL.position.set(TK.x+2,7,TK.z+5);tkL.target.position.set(TK.x,1,TK.z);scene.add(tkL,tkL.target);
 // ---- Baltimore port (separate level y=-200) ----
 const SY=-200,PT=V(0,SY,0),QY=SY+2;
@@ -137,7 +137,7 @@ function rig(t){
     case 'stay2': O(DT,[-8,1.2,4],[-8.4,1.2,3.4],[-12,1.1,-3]);r.fov=44;break;
     case 'vw2': O(EU,[-6,1.4,8.6],[-5.4,1.4,7.8],[-1.25,1,2.2]);r.fov=44;break;
     case 'detroit2': O(DT,[-6,2,12],[-5,2,10.5],[0,1,0]);r.fov=46;break;
-    case 'transit2': O(TK,[-3,1.6,4],[-2.6,1.6,3.4],[0,1,0]);r.fov=44;break;
+    case 'transit2': O(TK,[1.25,1.55,2.95],[1.05,1.5,2.5],[-.53,.95,.29]);r.fov=48;break;
     case 'loophole2': O(TK,[6.5,2.2,8.5],[5.8,2.2,7.6],[0,1,0]);r.fov=44;break;
     case 'fine2': r.pos=P3([PT.x-3,QY+2,PT.z+7],[PT.x-2.6,QY+2.1,PT.z+6.4],sp);r.look=V(PT.x+.6,QY+2.5,PT.z-2);r.fov=46;break;
   }
