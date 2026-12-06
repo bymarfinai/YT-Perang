@@ -30,7 +30,7 @@ TOWER.position.set(16,QY,36);scene.add(TOWER);
 const flagPole=mesh(new THREE.CylinderGeometry(.1,.12,14,8).translate(0,7,0),new THREE.MeshStandardMaterial({color:'#e8e4d8'}));flagPole.position.set(-12,QY+12,30);scene.add(flagPole);
 const flagGeoZ=new THREE.PlaneGeometry(3.2,2,12,6),flagBaseZ=flagGeoZ.attributes.position.array.slice();const REDF=mesh(flagGeoZ,new THREE.MeshStandardMaterial({color:'#b8241f',roughness:.8,side:THREE.DoubleSide}),false,false);scene.add(REDF);
 // three generic 1890s cruisers offshore, guns toward the shore
-const SHIPS=[0,1,2].map(i=>{const w=PK.cargoShip({kind:'troop',hull:'#1e1e1e',house:'#f2ece0',l:70});w.position.set(-36+i*34,SY,-70-i*8);w.rotation.y=Math.PI/2*(i%2?1:1);scene.add(w);return w});
+const SHIPS=[0,1,2].map(i=>{const w=PK.cruiser1896();w.position.set(-36+i*34,SY,-70-i*8);w.rotation.y=Math.PI/2*(i%2?1:1);scene.add(w);return w});
 // German consulate (no flag, just a sign)
 const CONS=formaActor('fasad-eropa',{seed:351,lit:.2,tint:'#f2e6cc'});CONS.position.set(60,QY,38);CONS.rotation.y=Math.PI;CONS.scale.setScalar(.8);scene.add(CONS);
 const csign=mesh(new THREE.PlaneGeometry(4,1),new THREE.MeshBasicMaterial({map:canvasTex(400,100,g=>{g.fillStyle='#2a2a2a';g.fillRect(0,0,400,100);g.fillStyle='#f4efe2';g.font='900 52px Georgia';g.textAlign='center';g.fillText('KONSULAT',200,70)}),toneMapped:false}),false,false);csign.position.set(60,QY+4.2,31.6);scene.add(csign);
