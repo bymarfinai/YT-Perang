@@ -2124,8 +2124,22 @@
       const saw = new THREE.Group(); saw.position.set(S * .25, .062, S * .08); items.add(saw); add(saw, new THREE.BoxGeometry(.32, .006, .025), steel); merged(saw, [...Array(14)].map((_, i) => at(new THREE.ConeGeometry(.006, .012, 3).rotateZ(Math.PI), -.15 + i * .022, 0, .016)), steel, false); add(saw, new THREE.BoxGeometry(.08, .02, .03), std('#6b4a30', .7), -.19, 0, 0);
       const cash = new THREE.Group(); cash.position.set(-S * .12, .06, S * .25); items.add(cash); const bn = std('#9fb88a', .8), bn2 = std('#e8d6b0', .8); for (let i = 0; i < 6; i++) { add(cash, new THREE.BoxGeometry(.22, .004, .11), i < 3 ? bn : bn2, i * .01, i * .005, i * .008).rotation.y = i * .05; }
       const top = new THREE.Group(); top.position.y = .06; g.add(top); const tm = mesh(new THREE.BoxGeometry(S * .98, .025, S * .98), [card, card, new THREE.MeshStandardMaterial({ map: boardTex(o), roughness: .7 }), card, card, card]); tm.position.y = .012; top.add(tm);
+      // real wartime escape boards (Waddington's, 1941): a 50 cm folding board — fold seam, card piles, dice, tokens, houses/hotels
+      add(top, new THREE.BoxGeometry(S * .98, .002, .006), dk, 0, .026, 0);
+      const play = new THREE.Group(); play.position.y = .025; top.add(play);
+      [[-.13, -.13, '#f2a33a', .6], [.13, .13, '#5aa0d8', -.6]].forEach(([x, z, c, r]) => { const pile = new THREE.Group(); pile.position.set(x * S, 0, z * S); pile.rotation.y = r + Math.PI / 4; play.add(pile); for (let i = 0; i < 6; i++) add(pile, new THREE.BoxGeometry(.16 * S, .003, .1 * S), i === 5 ? std(c, .7) : card, (i % 2) * .002, .002 + i * .0032, 0); });
+      const dieM = std('#f4f1e8', .5), pip = std('#1a1a1a', .6); [[.05, -.02, .3], [.11, -.06, 1.1]].forEach(([x, z, r]) => { const d = new THREE.Group(); d.position.set(x * S, .012 * S, z * S); d.rotation.y = r; play.add(d); add(d, new THREE.BoxGeometry(.024 * S, .024 * S, .024 * S), dieM);
+        merged(d, [[0, 0], [-.006, -.006], [.006, .006]].map(([a, b]) => at(new THREE.CylinderGeometry(.0028 * S, .0028 * S, .002, 8), a * S, .0121 * S, b * S)), pip, false); });
+      const tok = std('#9aa0a6', .3, .7); [[-.4, .44], [-.43, .41], [-.37, .45]].forEach(([x, z], i) => { const t = new THREE.Group(); t.position.set(x * S, 0, z * S); play.add(t); add(t, new THREE.CylinderGeometry(.008 * S, .012 * S, .004 * S, 12), tok, 0, .002 * S, 0);
+        if (i === 0) { add(t, new THREE.CylinderGeometry(.006 * S, .008 * S, .02 * S, 10), tok, 0, .014 * S, 0); add(t, new THREE.CylinderGeometry(.012 * S, .012 * S, .002 * S, 12), tok, 0, .025 * S, 0); }
+        else if (i === 1) { add(t, new THREE.BoxGeometry(.026 * S, .008 * S, .012 * S), tok, 0, .008 * S, 0); merged(t, [-1, 1].flatMap(k => [-1, 1].map(j => at(cyl(.004 * S, .003 * S, 'z', 8), k * .008 * S, .004 * S, j * .006 * S))), tok, false); }
+        else { add(t, new THREE.ConeGeometry(.007 * S, .02 * S, 10), tok, 0, .013 * S, 0); add(t, new THREE.SphereGeometry(.006 * S, 10, 8), tok, 0, .025 * S, 0); } });
+      const house = std('#3a8a3e', .55), hotel = std('#b8262a', .55); const bldg = (x, z, big) => { const h = new THREE.Group(); h.position.set(x * S, 0, z * S); play.add(h); const w = (big ? .03 : .014) * S;
+        add(h, new THREE.BoxGeometry(w, .01 * S, .014 * S), big ? hotel : house, 0, .005 * S, 0); const rf = new THREE.CylinderGeometry(.001, .011 * S, w, 3); rf.rotateZ(Math.PI / 2); rf.scale(1, .55, 1); add(h, rf, big ? hotel : house, 0, .013 * S, 0); };
+      [[.2, .46, 0], [.24, .46, 0], [.28, .46, 0], [-.46, -.2, 1], [-.46, .22, 0], [-.46, .26, 0]].forEach(([x, z, b]) => bldg(x, z, b));
+      g.userData.play = play;
       g.userData.top = top; g.userData.items = items; g.userData.map = mp; g.userData.compass = cp; g.userData.saw = saw; g.userData.cash = cash;
-      g.userData.open = a => { items.visible = a > .02; top.position.y = .06 + a * .5; top.rotation.x = -a * .5; top.position.z = -a * .25; }; g.userData.open(0); return g;
+      g.userData.open = a => { items.visible = a > .02; play.visible = a < .02; top.position.y = .06 + a * .5; top.rotation.x = -a * .5; top.position.z = -a * .25; }; g.userData.open(0); return g;
     }
     /* ---------------- printing press: frame, ink rollers, feed table, silk sheet ---------------- */
     function printPress() {
