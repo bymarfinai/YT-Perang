@@ -101,7 +101,7 @@ const BASE={h1b:'h1',y60b:'y60',y60c:'y60',expand2:'expand',gaps2:'gaps',seal2:'
 const HOST_SHOTS=['h3','prob','sol','sial','game1','game2','final1','final2'];
 const FLASH_FWD=['h1']; // hook = klimaks: Blackbird bocor di landasan (sengaja)
 const GLIDE={h1b:.6,y60b:.7,expand2:.7,gaps2:.6,seal2:.6,jp7b:.6,refuel2:.7,sam2:.7};
-CAP_HIDE.push([A('tahun',1),A('60-an',1,true)],[A('tiga'),A('suara',1,true)],[A('dua'),A('kilometer',1,true)],[A('empat',2),A('ribu',1,true)]);
+CAP_HIDE.push([A('tiga'),A('suara',1,true)],[A('dua'),A('kilometer',1,true)],[A('empat',2),A('ribu',1,true)]);
 const DIPS=[[A('tahun',1),'#0b0d14',.2],[A('terbang'),'#0b0d14',.16]];
 const IRIS=[[A('bayangkan'),.5],[A('karena'),.5]];
 const FLASHES=[];

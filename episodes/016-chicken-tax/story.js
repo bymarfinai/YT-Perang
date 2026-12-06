@@ -136,7 +136,7 @@ const BASE={h4:'h2',y60b:'y60',y63b:'y63',list2:'list',vw2:'vw',detroit2:'detroi
 const HOST_SHOTS=['h3','eu','lift','sial','loophole','settle','game1','game2','final1','final2'];
 const FLASH_FWD=['h1']; // hook = klimaks: ayam beku jatuh, pikap kena pajak 25%
 const GLIDE={name:0.8,game1:0.8,h4:.6,y60b:.7,y63b:.7,list2:.5,vw2:.6,detroit2:.7,transit2:.6,fine2:.6};
-CAP_HIDE.push([A('dua',1),A('persen',1,true)],[A('tahun',1),A('60-an',1,true)],[A('desember'),A('1963',1,true)],[A('chicken'),A('tax',1,true)],[A('tiga'),A('dolar',1,true)]);
+CAP_HIDE.push([A('chicken'),A('tax',1,true)],[A('tiga'),A('dolar',1,true)]);
 const DIPS=[[A('awal'),'#0b0d14',.2],[A('begitu'),'#0b0d14',.16]];
 const IRIS=[[A('bayangkan'),.5],[A('karena'),.5]];
 const FLASHES=[];

@@ -130,7 +130,7 @@ const BASE={invade:'y48',capital:'y48',prop2:'caught',prop3:'h2',un2:'un',plan2:
 const HOST_SHOTS=['h3','prop','need','relay','relay2','final1','final1b','final2'];
 const FLASH_FWD=['h1']; // hook = klimaks: TNI menyerbu Yogyakarta, merah-putih berkibar
 const GLIDE={invade:.7,un2:.7,plan2:.6,attack2:.7,retreat2:.7,radio2:.6,relay2:.6,sial2:.6,game1b:.7,game2b:.7,talks2:.7};
-CAP_HIDE.push([A('desember'),A('1948',1,true)],[A('masih'),A('ada',2,true)],[A('maret'),A('pagi',1,true)],[A('sekitar'),A('jam',3,true)]);
+CAP_HIDE.push([A('desember'),A('1948',1,true)],[A('maret'),A('pagi',1,true)],[A('sekitar'),A('jam',3,true)]);
 const DIPS=[[A('desember'),'#0b0d14',.25],[A('maret'),'#0b0d14',.25]];
 const IRIS=[[A('bayangkan'),.5],[A('perundingan'),.5]];
 const FLASHES=[];

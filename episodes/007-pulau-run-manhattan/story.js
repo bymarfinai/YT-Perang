@@ -167,7 +167,7 @@ const S=[[0,'h1'],[A('demi',1),'h2'],[A('di',1),'h3'],
 const FLASH_FWD=['h1']; // hook = klimaks: Manhattan ditukar dengan Pulau Run
 const HOST_SHOTS=['h3','dark3','stock1','stock2','final1','final2','final3'];
 const GLIDE={banda2:.8,eng2:.6,na1:.7,gold:0.8,dark2:0.8,keep1:0.8,stock1:0.8,final2:0.8};
-CAP_HIDE.push([A('abad'),A('ke-17',1,true)],[A('pulau',3),A('run',1,true)],[A('tiga'),A('kilometer',1,true)],[A('tahun',1),A('1664',1,true)],[A('nieuw'),A('amsterdam',1,true)],[A('tahun',2),A('1667',1,true)]);
+CAP_HIDE.push([A('abad'),A('ke-17',1,true)],[A('pulau',3),A('run',1,true)],[A('tiga'),A('kilometer',1,true)],[A('nieuw'),A('amsterdam',1,true)]);
 const DIPS=[[A('penduduk'),'#000000',.3],[A('di',3),'#0b0d14',.3],[A('hari'),'#0b0d14',.3]];
 const IRIS=[[A('bayangkan'),.5],[A('karena'),.5]];
 const FLASHES=[];

@@ -148,7 +148,7 @@ const BASE={h1b:'h1'},B=id=>BASE[id]||id;
 const FLASH_FWD=['h2']; // hook = klimaks: jawaban K4 di kardus arsip
 const HOST_SHOTS=['h3','sial','cw1','cw2','final1','final2','final3'];
 const GLIDE={sc1:0.8,name:0.8,solved1:0.8,n97:0.8,try1:0.8,plan:0.8,museum:0.8,found2:0.8,seal:0.8,usd:0.8,final1:0.8};
-CAP_HIDE.push([A('tiga'),A('tahun',1,true)],[A('tahun',2),A('1990',1,true)],[A('kryptos'),A('kryptos',1,true)],[A('ka',1),A('empat',2,true)],[A('sembilan'),A('huruf',3,true)],[A('tahun',4),A('2025',1,true)],[A('tahun',5),A('2075',1,true)],[A('hampir'),A('dolar',1,true)],[A('ka',3),A('lima',2,true)]);
+CAP_HIDE.push([A('tiga'),A('tahun',1,true)],[A('kryptos'),A('kryptos',1,true)],[A('ka',1),A('empat',2,true)]);
 const DIPS=[[A('tahun',2),'#0b0d14',.25],[A('tahun',4),'#000000',.25]];
 const IRIS=[[A('bayangkan'),.5],[A('karena'),.5]];
 const FLASHES=[];

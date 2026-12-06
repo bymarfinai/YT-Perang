@@ -122,7 +122,7 @@ const S=[[0,'h1'],[A('burung'),'h2'],[A('kalah'),'h3'],
 const FLASH_FWD=['h1']; // hook = klimaks: senapan mesin vs kawanan emu
 const HOST_SHOTS=['h3','lucky','yard1','final1','final2','final3'];
 const GLIDE={horde:0.8,major:0.8,ammo:0.8,b1:0.8,wait:0.8,jam:0.8,truck2:0.8,many:0.8,army1:0.8,yard2:0.8,report:0.8,n10k:0.8,final1:0.8,final3:0.8};
-CAP_HIDE.push([A('1932',1),A('1932',1,true)],[A('dua',1),A('emu',1,true)],[A('sepuluh',1),A('peluru',1,true)],[A('desember'),A('1932',2,true)],[A('sembilan'),A('emu',6,true)],[A('hampir'),A('peluru',3,true)],[A('sepuluh',3),A('ekor',1,true)]);
+CAP_HIDE.push([A('1932',1),A('1932',1,true)],[A('dua',1),A('emu',1,true)],[A('sembilan'),A('emu',6,true)],[A('sepuluh',3),A('ekor',1,true)]);
 const DIPS=[[A('desember'),'#2a1a10',.3]];
 const IRIS=[[A('bayangkan'),.5],[A('karena'),.5]];
 const FLASHES=[];

@@ -127,7 +127,7 @@ const BASE={sink2:'sink',idea2:'idea',recipe2:'recipe',name2:'name',quebec:'y43'
 const HOST_SHOTS=['h1b','gap','proven','sial','game1','game2','final1','final2'];
 const FLASH_FWD=['h1']; // hook = klimaks: kapal induk es raksasa (yang nyaris jadi kenyataan)
 const GLIDE={shatter:0.8,game2:0.8,sink2:.7,idea2:.8,recipe2:.6,name2:.6,quebec:.8,mount2:.6,freeze2:.6,melt2:.7};
-CAP_HIDE.push([A('tahun'),A('1942',1,true)],[A('sekitar'),A('meter',1,true)],[A('agustus'),A('1943',1,true)],[A('akhir'),A('1943',2,true)],[A('tiga'),A('panas',1,true)]);
+CAP_HIDE.push([A('sekitar'),A('meter',1,true)]);
 const DIPS=[[A('tahun'),'#0b0d14',.2],[A('agustus'),'#0b0d14',.2]];
 const IRIS=[[A('bayangkan'),.5],[A('karena'),.5]];
 const FLASHES=[[A('menembaknya')+.3,.12]];

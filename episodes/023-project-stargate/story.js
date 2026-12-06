@@ -113,7 +113,7 @@ const BASE={y70b:'y70',name2:'name',mind2:'mind',draw2:'draw',targets2:'targets'
 const HOST_SHOTS=['h3','concept','luck','luck2','sial','game1','game1b','game2','final1','final2'];
 const FLASH_FWD=['h1']; // hook = klimaks: si "mata-mata pikiran" sedang beraksi
 const GLIDE={env:0.8,sial:0.8,final1:0.8,y70b:.6,name2:.8,mind2:.6,draw2:.5,targets2:.6,hq2:.7,eval2:.6,verdict3:.6,closed2:.7,game1b:.6};
-CAP_HIDE.push([A('dua',1),A('tahun',1,true)],[A('tahun',2),A('70-an',1,true)],[A('tahun',3),A('1995',1,true)],[A('dua',2),A('dolar',1,true)]);
+CAP_HIDE.push([A('dua',1),A('tahun',1,true)],[A('dua',2),A('dolar',1,true)]);
 const DIPS=[[A('tahun',2),'#0b0d14',.25],[A('sialnya'),'#000000',.2]];
 const IRIS=[[A('bayangkan'),.5],[A('karena'),.5]];
 const FLASHES=[];

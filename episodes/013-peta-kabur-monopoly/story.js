@@ -126,7 +126,7 @@ const S=[[0,'h1'],[A('di',1),'h2'],
 const FLASH_FWD=['h1']; // hook = klimaks: papan Monopoli berisi peta sutra, kompas, gergaji
 const HOST_SHOTS=['h3','noisy','tear','wet','marker','sial','cake','key','final1','card','final2'];
 const GLIDE={mi9:0.8,tear:0.8,wet:0.8,inside:0.8,saw:0.8,money:0.8,key:0.8,card:0.8};
-CAP_HIDE.push([A('mi9'),A('mi9',1,true)],[A('waddingtons'),A('waddingtons',1,true)],[A('lembaga'),A('palsu',1,true)],[A('kartu'),A('penjara',1,true)]);
+CAP_HIDE.push([A('mi9'),A('mi9',1,true)],[A('waddingtons'),A('waddingtons',1,true)]);
 const DIPS=[[A('perang',1),'#0b0d14',.22],[A('maka'),'#0b0d14',.2]];
 const IRIS=[[A('bayangkan'),.5],[A('karena'),.5]];
 const FLASHES=[];

@@ -192,7 +192,7 @@ const BASE={order:'y30',shell2:'shell',weight2:'weight',prob2:'prob',y42b:'y42',
 const HOST_SHOTS=['h3','prob','prob2','clock','clock2','sial','game1','game1b','game2','final1','final2'];
 const FLASH_FWD=['h1']; // hook = klimaks: Gustav menembak
 const GLIDE={order:.7,shell2:.7,weight2:.8,prob2:.6,y42b:.8,build2:.7,crew2:.6,worn2:.6,bomber2:.6,scuttle2:.8};
-CAP_HIDE.push([A('akhir',1),A('30-an',1,true)],[A('delapan'),A('sentimeter',1,true)],[A('sekitar',1),A('ton',1,true)],[A('sekitar',2),A('ton',2,true)],[A('empat'),A('tembakan',2,true)]);
+CAP_HIDE.push([A('delapan'),A('sentimeter',1,true)],[A('sekitar',1),A('ton',1,true)],[A('sekitar',2),A('ton',2,true)],[A('empat'),A('tembakan',2,true)]);
 const DIPS=[[A('akhir',1),'#0b0d14',.25],[A('maka'),'#0b0d14',.3]];   // time jumps = dip to dark (no white flashes)
 const WHIPS=[[A('hasilnya'),1,.4]];
 const IRIS=[[A('masalahnya'),.5],[A('satu',2),.5],[A('untungnya'),.5],[A('bayangkan'),.5],[A('menjelang'),.5]];   // zoom-ring into / out of the explainer maquette

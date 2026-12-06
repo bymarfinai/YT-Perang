@@ -169,7 +169,7 @@ const S=[[0,'h1'],[A('pakai'),'h2'],
 const FLASH_FWD=['h1']; // hook = klimaks: pangkalan sendiri terbakar oleh kelelawar
 const HOST_SHOTS=['h2','idea','odd','sial','dog','thief','bite','final1','final2'];
 const GLIDE={letter:0.8,burnplan:0.8,odd:0.8,tray:0.8,loose:0.8,hide:0.8,tank:0.8,ignite:0.8,sial:0.8,dog:0.8,bite:0.8,xray:0.8,cancel:0.8,final1:0.8};
-CAP_HIDE.push([A('tahun',1),A('1942',1,true)],[A('mei'),A('1943',1,true)],[A('tahun',2),A('1944',1,true)],[A('disetujui'),A('disetujui',1,true)],[A('proyek',1),A('rei',1,true)],[A('efektif'),A('efektif',1,true)],[A('dibatalkan'),A('dibatalkan',1,true)],[A('proyek',2),A('lain',1,true)]);
+CAP_HIDE.push([A('tahun',1),A('1942',1,true)],[A('disetujui'),A('disetujui',1,true)],[A('proyek',1),A('rei',1,true)],[A('efektif'),A('efektif',1,true)]);
 const DIPS=[[A('tahun',1),'#0b0d14',.22],[A('mei'),'#0b0d14',.22],[A('tahun',2),'#000000',.22]];
 const IRIS=[[A('bayangkan'),.5],[A('karena'),.5]];
 const FLASHES=[[A('membakar',2)-.1,.25,.35]];

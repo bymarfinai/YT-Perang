@@ -146,7 +146,7 @@ const BASE={y68b:'y68'},B=id=>BASE[id]||id;
 const FLASH_FWD=['h1']; // hook = klimaks: capit Clementine mencengkeram K-129
 const HOST_SHOTS=['h3','problem','machine1','machine2','final1','final2','final3'];
 const GLIDE={problem:0.8,mining2:0.8,clem:0.8,strain:0.8,machine2:0.8,press2:0.8,quote2:0.8,final2:0.8};
-CAP_HIDE.push([A('1968'),A('1968',1,true)],[A('lima'),A('kilometer',1,true)],[A('hughes',2),A('explorer',1,true)],[A('clementine'),A('clementine',1,true)],[A('juli'),A('1974',1,true)],[A('delapan'),A('dolar',1,true)],[A('kami'),A('membantah',1,true)]);
+CAP_HIDE.push([A('lima'),A('kilometer',1,true)],[A('hughes',2),A('explorer',1,true)],[A('clementine'),A('clementine',1,true)],[A('delapan'),A('dolar',1,true)]);
 const DIPS=[[A('tahun'),'#000000',.2],[A('kedalamannya'),'#03101c',.3],[A('juli'),'#0b0d14',.3],[A('saat'),'#000000',.25]];
 const IRIS=[[A('bayangkan'),.5],[A('karena'),.5]];
 const FLASHES=[];

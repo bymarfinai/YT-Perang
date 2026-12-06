@@ -185,7 +185,7 @@ const GOLDEN=[];
 const HOST_SHOTS=['h3b','rc1','rc2','cancel','final1','final2','final3'];
 const GLIDE={reveal2:0.8,drum2:0.8,rockets:0.8,secret:0.8,crowd:0.8,speed:0.8,veer:0.8,mods2:0.8,snap:0.8,rc2:0.8,loose:0.8,duck:0.8,cancel:0.8,final2:0.8};
 // test run (story) and the final demo, as seconds since launch
-CAP_HIDE.push([A('1943'),A('1943',1,true)],[A('tiga',1),A('meter',1,true)],[A('dua',1),A('meter',2,true)],[A('tiga',2),A('meter',3,true)],[A('dua',3),A('ton',1,true)],[A('de'),A('panjandrum',1,true)],[A('1944'),A('1944',1,true)]);
+CAP_HIDE.push([A('1943'),A('1943',1,true)],[A('tiga',1),A('meter',1,true)],[A('tiga',2),A('meter',3,true)],[A('de'),A('panjandrum',1,true)]);
 const T_RUN=A('roket',2)+.35,T_FAIL=A('mati')+.1,T_DEMO=A('januari')+.4,T_LOOSE=A('lepas'),T_TURN=A('berbalik'),T_BOOM=A('hancur')-.05;
 const K={y43:A('1943'),y44:A('1944'),snap:A('putus'),rc:A('lempar')};
 function runA(tt){ // straight up the beach, then the right-hand rockets die and it veers toward the crowd

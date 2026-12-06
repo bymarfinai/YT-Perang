@@ -118,7 +118,7 @@ const BASE={y75b:'y75',fleet2:'fleet',bush2:'bush',idea2:'idea',one:'name',shell
 const HOST_SHOTS=['h3','air','game2','final1','final1b','final2'];
 const FLASH_FWD=['h1']; // hook = klimaks: Turtle sudah di bawah lunas kapal Inggris
 const GLIDE={y75b:.7,fleet2:.8,bush2:.6,idea2:.6,shell:.7,crank2:.6,plan2:.6,under2:.7,drill2:.5,retreat2:.7,boom2:.7};
-CAP_HIDE.push([A('tahun',1),A('1775',1,true)],[A('september'),A('1776',1,true)]);
+CAP_HIDE.push([A('september'),A('1776',1,true)]);
 const DIPS=[[A('tahun',1),'#0b0d14',.25],[A('sialnya'),'#000000',.15]];
 const IRIS=[[A('bayangkan'),.5],[A('gagal'),.5]];
 const FLASHES=[[A('mentok'),.12,.4],[A('meledak')+.1,.25,.5]];

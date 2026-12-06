@@ -129,7 +129,7 @@ const BASE={h1b:'h1',h2b:'h2',y81b:'y81',y81c:'route',hij2:'hij',route2:'route',
 const HOST_SHOTS=['h3','q','why','first','ans','final1'];
 const FLASH_FWD=['h2']; // hook memutar momen klimaks: pasukan merayap ke pintu DC-9 (31 Maret, 43,5 dtk), lalu cerita mulai dari awal
 const GLIDE={h1b:.7,hij2:.6,train2:.7,door2:.6,safe:.8,fallen2:.8};
-CAP_HIDE.push([A('pernah'),A('1981',1,true)],[A('tiga',2),A('maret',2,true)],[A('kapten'),A('rante',1,true)],[A('achmad'),A('kirang',1,true)]);
+CAP_HIDE.push([A('pernah'),A('1981',1,true)],[A('kapten'),A('rante',1,true)],[A('achmad'),A('kirang',1,true)]);
 const DIPS=[[A('pernah'),'#05060a',.3],[A('tapi'),'#05060a',.45],[A('dan',4),'#05060a',.3]];
 const IRIS=[];
 const FLASHES=[];

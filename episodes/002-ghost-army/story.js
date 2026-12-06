@@ -216,7 +216,7 @@ const S=[
 const GOLDEN=['secret1','secret2','open','y1996'];
 const HOST_SHOTS=['h3b','theater1','theater2','secret1','medal','final1','final2','final3'];
 const GLIDE={n1100:0.8,artist:0.8,tech:0.8,title:0.8,tankK:0.8,pesawatK:0.8,truck:0.8,dozer1:0.8,theater2:0.8,divisi:0.8,secret2:0.8,open:0.8,medal:0.8,final2:0.8};
-CAP_HIDE.push([A('1944'),A('1944',1,true)],[A('seribu'),A('seratus',1,true)],[A('ghost'),A('army',1,true)],[A('dua',1),A('kilometer',1,true)],[A('empat',3),A('ribu',1,true)],[A('1996'),A('1996',1,true)],[A('2022'),A('2022',1,true)]);
+CAP_HIDE.push([A('1944'),A('1944',1,true)],[A('seribu'),A('seratus',1,true)],[A('ghost'),A('army',1,true)],[A('2022'),A('2022',1,true)]);
 const K={lift0:A('empat'),lift1:A('mengangkatnya')+.2,inflate0:A('tinggal'),inflate1:A('jadi',1)+.15,
   plane0:A('sialnya')-.1,plane1:A('tank',4),deflate:A('imajinasi')-.1,
   y44:A('1944'),n11:A('seribu',1),n40:A('empat',3),y96:A('1996'),y22:A('2022'),dz0:A('buldoser'),dz1:A('palsu')+.4};

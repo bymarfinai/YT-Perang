@@ -133,7 +133,7 @@ const S=[[0,'h1'],[A('karena',1),'h2'],[A('menghitung',1),'h3'],
 const FLASH_FWD=['h1']; // hook = klimaks: Nighthawk kotak-kotak melintas
 const HOST_SHOTS=['h3','sol','sial','hide','sneeze','final1','final2'];
 const GLIDE={curved:0.8,panel:0.8,stable:0.8,marble:0.8,sial:0.8,cmd:0.8,blink:0.8,sneeze:0.8};
-CAP_HIDE.push([A('tahun',1),A('70-an',1,true)],[A('ef',1),A('nighthawk',1,true)],[A('tahun',2),A('1999',1,true)],[A('era'),A('60-an',1,true)]);
+CAP_HIDE.push([A('tahun',1),A('70-an',1,true)],[A('ef',1),A('nighthawk',1,true)],[A('tahun',2),A('1999',1,true)]);
 const DIPS=[[A('tahun',1),'#0b0d14',.22],[A('tahun',2),'#000000',.25]];
 const IRIS=[[A('bayangkan'),.5],[A('karena',4),.5]];
 const FLASHES=[[A('jatuh')+.25,.35,.5]];

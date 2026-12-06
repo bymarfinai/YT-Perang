@@ -118,7 +118,7 @@ const BASE={miss2:'miss',train2:'train',nose2:'nose',three2:'three',vote2:'vote'
 const HOST_SHOTS=['h3','vote','vote2','sial','game1','game2','game2b','final1','final2'];
 const FLASH_FWD=['h1']; // hook = klimaks: bom luncur Pelikan yang dikemudikan merpati
 const GLIDE={miss2:.7,train2:.6,nose2:.6,three2:.6,test2:.6,y44b:.7,orcon2:.6,museum2:.7};
-CAP_HIDE.push([A('tahun',1),A('1943',1,true)],[A('pelican'),A('pelican',1,true)],[A('proyek'),A('merpati',5,true)],[A('tahun',2),A('1944',1,true)],[A('orcon'),A('orcon',1,true)]);
+CAP_HIDE.push([A('pelican'),A('pelican',1,true)],[A('proyek'),A('merpati',5,true)],[A('orcon'),A('orcon',1,true)]);
 const DIPS=[[A('tahun',1),'#0b0d14',.22],[A('tahun',2),'#0b0d14',.2]];
 const IRIS=[[A('bayangkan'),.5],[A('karena'),.5]];
 const FLASHES=[];

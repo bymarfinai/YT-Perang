@@ -158,7 +158,7 @@ const S=[[0,'h1'],[A('ke',1),'h2'],[A('sendiri',1),'h3'],
 const FLASH_FWD=['h1']; // hook = klimaks: Pentagon merancang serangan palsu
 const HOST_SHOTS=['h3','reason','sial','sick1','sick2','final1','final2','final3'];
 const GLIDE={cuba:0.8,doc:0.8,op:0.8,flip:0.8,city:0.8,months:0.8,public:0.8,final2:0.8};
-CAP_HIDE.push([A('tahun',1),A('1962',1,true)],[A('northwoods'),A('northwoods',1,true)],[A('maret'),A('1962',2,true)],[A('tahun',3),A('1997',1,true)]);
+CAP_HIDE.push([A('tahun',1),A('1962',1,true)],[A('northwoods'),A('northwoods',1,true)],[A('tahun',3),A('1997',1,true)]);
 const DIPS=[[A('tahun',1),'#0b0d14',.22],[A('maret'),'#0b0d14',.2],[A('tahun',3),'#000000',.22]];
 const IRIS=[[A('bayangkan'),.5],[A('karena'),.5]];
 const FLASHES=[];

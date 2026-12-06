@@ -146,7 +146,7 @@ const BASE={takeoff2:'takeoff',wing2:'wing'},B=id=>BASE[id]||id;
 const FLASH_FWD=['h2']; // hook = klimaks: 'UFO' itu ternyata U-2
 const HOST_SHOTS=['h3','sial','excuse','attic1','final1','final2'];
 const GLIDE={surge:0.8,match:0.8,sched:0.8,hush:0.8,attic1:0.8,attic3:0.8,takeoff2:.7,wing2:.6};
-CAP_HIDE.push([A('tahun',2),A('1955',1,true)],[A('delapan'),A('kilometer',1,true)],[A('laporan',2),A('o',2,true)],[A('kristal'),A('alam',1,true)],[A('tahun',3),A('1997',1,true)],[A('lebih',2),A('separuh',2,true)]);
+CAP_HIDE.push([A('tahun',2),A('1955',1,true)],[A('delapan'),A('kilometer',1,true)],[A('laporan',2),A('o',2,true)],[A('kristal'),A('alam',1,true)],[A('tahun',3),A('1997',1,true)]);
 const DIPS=[[A('tahun',2),'#0b0d14',.22],[A('tahun',3),'#000000',.22]];
 const IRIS=[[A('bayangkan'),.5],[A('karena'),.5]];
 const FLASHES=[[A('maka')+.4,.12,.4],[A('maka')+1.1,.12,.35]];

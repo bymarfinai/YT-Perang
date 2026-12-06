@@ -108,7 +108,7 @@ const BASE={cod2:'cod',trawl2:'trawl',map2:'map',navy2:'navy',navy3:'navy',cutte
 const HOST_SHOTS=['h3','map','map2','ace','y76','y76b','game1','game1b','game2','final1','final1b','final2'];
 const FLASH_FWD=['h1']; // hook = klimaks: pemotong jaring memutus tali pukat Inggris
 const GLIDE={cod2:.7,trawl2:.7,map2:.6,navy2:.7,navy3:.7,cutter2:.6,cutter3:.6,base2:.8,soviet2:.7,y76b:.6,game1b:.6};
-CAP_HIDE.push([A('tahun'),A('laut',3,true)]);
+
 const DIPS=[[A('islandia',1),'#0b0d14',.25]];
 const IRIS=[[A('bayangkan'),.5],[A('karena',2),.5]];
 const FLASHES=[[A('tabrak')+.1,.12,.25]];

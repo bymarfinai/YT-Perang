@@ -142,7 +142,7 @@ const BASE={h1:'enigma',london:'y42',protest2:'protest',dare2:'dare',dare3:'h2',
 const HOST_SHOTS=['h3','q','unaware','game1','why0','final1'];
 const FLASH_FWD=['h1']; // hook = cuplikan akhir cerita: mesin Enigma di Bletchley Park, lalu mundur ke lomba TTS
 const GLIDE={london:.7,protest2:.7,dare2:.7,hall2:.8,wrong:.6,colonel:.6,why2:.8};
-CAP_HIDE.push([A('tahun',1),A('1942',1,true)],[A('dua',1),A('menit',1,true)]);
+CAP_HIDE.push([A('tahun',1),A('1942',1,true)]);
 const DIPS=[[A('pernah'),'#0b0d14',.25]];
 const IRIS=[[A('bayangin'),.5]];
 const FLASHES=[];

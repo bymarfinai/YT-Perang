@@ -101,7 +101,7 @@ const BASE={sat2:'sat',len2:'len',wing2:'wing',skim2:'skim',cushion2:'cushion',w
 const HOST_SHOTS=['h3','secret','sial','game1','game1b','game2','final1','final2'];
 const FLASH_FWD=['h1']; // hook = klimaks: si monster melesat mepet laut
 const GLIDE={final1:0.8,sat2:.8,len2:.7,wing2:.6,skim2:.6,cushion2:.6,ton2:.7,radar2:.6,confused2:.6,turn2:.7,crash2:.7,game1b:.6};
-CAP_HIDE.push([A('tahun',1),A('1967',1,true)],[A('sembilan'),A('meter',1,true)],[A('lima'),A('ton',1,true)],[A('monster',2),A('kaspia',2,true)],[A('tahun',2),A('1980',1,true)]);
+CAP_HIDE.push([A('sembilan'),A('meter',1,true)],[A('lima'),A('ton',1,true)],[A('monster',2),A('kaspia',2,true)]);
 const DIPS=[[A('tahun',1),'#0b0d14',.25]];
 const IRIS=[[A('bayangkan'),.5],[A('karena',2),.5]];
 const WHIPS=[[A('rahasianya'),1,.36]];
