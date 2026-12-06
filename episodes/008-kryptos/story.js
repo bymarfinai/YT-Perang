@@ -62,6 +62,7 @@ const AU=V(-60,0,40);{const fl=mesh(new THREE.PlaneGeometry(24,24).rotateX(-Math
    ped.add(mesh(new THREE.BoxGeometry(.4,.01,.5).rotateX(-.35).translate(0,1.12,0),new THREE.MeshStandardMaterial({color:'#f2ecd8',roughness:.9})));ped.add(mesh(new THREE.BoxGeometry(.66,.42,.66).translate(0,1.27,0),new THREE.MeshStandardMaterial({color:'#cfe6f2',transparent:true,opacity:.18,roughness:.05,depthWrite:false}),false,false));
    ped.position.set(AU.x+2.6,0,AU.z-1.6);scene.add(ped)}}
 const lect=mesh(prof([[-.6,0],[.6,0],[.5,1.15],[-.5,1.15]],.6,.03),new THREE.MeshStandardMaterial({map:rep(TX.wood,1,1),color:'#7a5536',roughness:.8}));lect.position.set(AU.x,0,AU.z-1);scene.add(lect);
+const CASH=PK.cashBlock();CASH.position.set(AU.x-.22,1.155,AU.z-.85);CASH.rotation.y=.25;scene.add(CASH);CASH.visible=false;
 const gav=PK.gavel();gav.position.set(AU.x+.25,1.18,AU.z-.9);gav.scale.setScalar(1.2);scene.add(gav);
 const auLight=new THREE.PointLight('#fff1d6',50,18,1.4);auLight.position.set(AU.x,4,AU.z+3);scene.add(auLight);
 /* Forma room kit: codebreakers' office, the archive vault, the auction hall */
@@ -188,7 +189,7 @@ function rig(t){
     case 'cw1': O(Z,[4.2,1.9,10.4],[4.1,1.85,9.9],[3.15,1.3,4.9]);r.preset=.3;r.fov=44;break;   /* Opa + the school desk */
     case 'cw2': {const k=smoother(seg(t,A('laci')-.5,A('laci')+.4));const L=SD.localToWorld(V(.05,.75,.1));r.look=L.clone().lerp(SD.localToWorld(V(.25,.62,.35)),k);r.pos=L.clone().add(V(.55,1.0,1.15)).lerp(SD.localToWorld(V(.6,1.35,1.15)),k);r.preset=.3;r.fov=40;r.creep=0}break;   /* paper → drawer */
     case 'auction': O(AU,[1.6,1.6,3.4],[1.5,1.6,3.0],[.3,1.3,-.9]);r.preset=0;r.fov=38;break;
-    case 'usd': O(AU,[0,2.4,9],[0,2.6,8],[0,3.2,0]);r.preset=0;r.fov=46;break;
+    case 'usd': {const k=smoother(sp);O(AU,[.5,1.52,.75],[.38,1.47,.48],[-.22,1.24,-.86]);r.preset=0;r.fov=44;r.focus=V(AU.x-.2,1.2,AU.z-.85);r.fstop=2.8}break;
     case 'k5': O(Z,[-2,2.0,8],[-1.8,2.0,7.4],[0,2.2,0]);r.preset=1;r.fov=44;break;
     case 'final1': O(Z,[4.4,1.7,9.6],[4.1,1.7,9.2],[2.4,1.6,5.4]);r.preset=1;r.fov=40;r.dof=.5;r.focus=V(2.4,1.5,5.4);break;
     case 'final2': O(Z,[3.6,1.8,8.4],[3.5,1.8,8.1],[2.4,1.8,5.4]);r.preset=1;r.fov=36;r.creep=.004;break;
@@ -284,5 +285,6 @@ function ambience0(t){return{engine:0,strain:0}}
   pop3D(Y.n97,t,A('sembilan'),[2.3,3.5,1.4],.9,0,bid==='n97');
   pop3D(Y.y25,t,A('2025'),[AU.x,4.6,AU.z-1],1.4,0,bid==='y25');
   pop3D(Y.y75,t,A('2075'),[AR.x+12,5.0,AR.z-9.4],1.2,0,bid==='y75');
+  CASH.visible=bid==='usd';if(CASH.visible)CASH.userData.setN(96*smoother(seg(t,A('hampir')+.05,A('dolar')+.25)));
   pop3D(Y.usd,t,A('hampir'),[AU.x,4.4,AU.z-1],1.4,0,bid==='usd');
   pop3D(Y.k5,t,A('ka',3),[0,4.6,1],1.0,0,bid==='k5');

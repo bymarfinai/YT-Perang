@@ -22,6 +22,10 @@ const SO=V(40,0,0);makeRoom({pos:SO,w:11,d:9,h:4,wall:'#b9b4a0',wains:'#46423a',
 const main=PK.mainframe?PK.mainframe():null;if(main){main.position.set(SO.x-3,0,SO.z-3.4);scene.add(main)}
 // ---- old wooden barracks HQ (x=70) ----
 const BX=V(70,0,-10);const bar=formaBarracks();bar.position.copy(BX);scene.add(bar);
+// ---- ±$20 juta = 20 balok uang (100 ikat × $10.000) di atas palet, tersusun satu per satu ----
+const PAL=new THREE.Group();PAL.position.set(BX.x-.55,0,BX.z+6.3);PAL.rotation.y=-.3;scene.add(PAL);PAL.visible=false;{const wd=new THREE.MeshStandardMaterial({map:rep(TX.wood,1,1),color:'#9a7a4e',roughness:.85});
+ PAL.add(mesh(new THREE.BoxGeometry(1.25,.03,1.0).translate(0,.135,0),wd));[-.5,0,.5].forEach(x=>PAL.add(mesh(new THREE.BoxGeometry(.1,.12,1.0).translate(x,.06,0),wd)))}
+const BLK=[...Array(20)].map((_,i)=>{const b=PK.cashBlock({solid:true}),L=i<12?0:1,j=i<12?i:i-12;b.position.set(-.47+(j%4)*.315,.15+L*.113,-.34+Math.floor(j/4)*.34);PAL.add(b);return b});
 const DRIP=[...Array(24)].map(()=>{const d=mesh(new THREE.SphereGeometry(.05,6,4).scale(1,1.8,1),new THREE.MeshStandardMaterial({color:'#9ac0d8',roughness:.1,transparent:true,opacity:.8}),false,false);d.visible=false;scene.add(d);return d});
 // ---- sea with the "new Soviet submarine" (SY=-200) ----
 const SY=-200;const sea=makeSea({pos:V(0,SY,0),color:'#24485e'});const sub=PK.submarine();sub.position.set(0,SY+.2,0);scene.add(sub);
@@ -130,7 +134,7 @@ function rig(t){
     case 'h2': case 'draw': O(P0,[0,1.0,.6],[0,.9,.5],[0,0,-.04]);DIM();r.fov=36;r.creep=0;break;
     case 'y70': O(SO,[.6,1.2,6.4],[.3,1.25,5.6],[.1,1.7,-1.6]);r.preset=.5;r.pb='golden';r.fill=1.5;r.fov=48;r.roll=-3;break;
     case 'race': O(SO,[.2,1.15,6],[.2,1.2,5.2],[.2,1.5,-.8]);r.pos.add(CAM.shake(t,.025,1,3));r.preset=.5;r.pb='golden';r.fill=1.5;r.fov=48;r.roll=4;break;
-    case 'name': case 'hq': case 'closed': O(BX,B(s.id)==='hq'?[16,1.2,20]:[-16,1.4,22],B(s.id)==='hq'?[11,1.1,16]:[-12,1.3,18],[0,3,0]);r.pb=B(s.id)==='hq'?'storm':(B(s.id)==='closed'?'golden':'day');r.fill=1.5;r.roll=B(s.id)==='closed'?-3:0;r.fov=46;r.creep=0;break;
+    case 'name': case 'hq': case 'closed': if(s.id==='closed'){O(BX,[-2.6,1.55,9.4],[-2.2,1.45,8.8],[-.75,.35,6.3]);r.pb='golden';r.fill=1.5;r.fov=44;r.creep=0;break}O(BX,B(s.id)==='hq'?[16,1.2,20]:[-16,1.4,22],B(s.id)==='hq'?[11,1.1,16]:[-12,1.3,18],[0,3,0]);r.pb=B(s.id)==='hq'?'storm':(B(s.id)==='closed'?'golden':'day');r.fill=1.5;r.roll=B(s.id)==='closed'?-3:0;r.fov=46;r.creep=0;break;
     case 'sit': O(RM,[2.6,1.7,4.4],[2.2,1.7,3.8],[-.2,1.2,-1]);DIM();r.fov=42;break;
     case 'env': O(V(RM.x+.5,1.05,RM.z-.55),[.1,.6,.45],[.05,.5,.35],[0,0,0]);DIM();r.fov=34;r.creep=0;break;
     case 'mind': O(RM,[-1.6,1.6,2],[-1.2,1.6,1.6],[-.4,1.6,-1.6]);DIM();r.fov=36;break;
@@ -171,7 +175,7 @@ const SUBJ={
   name:{say:'program',at:subjBox(bar)}, name2:{say:'stargate',at:subjBox(Y.sg)}, sit:{say:'duduk',at:subjBox(viewer)}, env:{say:'amplop',at:subjBox(env)}, mind:{say:'melihat',at:subjBox(viewer)}, mind2:{say:'pikirannya',at:subjBox(viewer)},
   draw:{say:'menggambar',at:subjBox(paper)}, draw2:{say:'kapal',at:subjBox(paper)}, targets:{say:'mencari',at:subjBox(tgt)}, targets2:{say:'pangkalan',at:subjBox(tgt)}, sub:{say:'selam',at:subjBox(sub)},
   hq:{say:'barak',at:subjBox(bar)}, hq2:{say:'bocor',at:subjBox(bar)}, eval:{say:'hasilnya',at:subjBox(...eva)}, eval2:{say:'ulang',at:subjBox(...eva)},
-  verdict:{say:'tidak',at:subjBox(paper)}, verdict2:{say:'berguna',at:subjBox(...eva)}, verdict3:{say:'intelijen',at:subjBox(paper)}, closed:{say:'juta',at:subjBox(bar)}, closed2:{say:'ditutup',at:subjBox(mon)},
+  verdict:{say:'tidak',at:subjBox(paper)}, verdict2:{say:'berguna',at:subjBox(...eva)}, verdict3:{say:'intelijen',at:subjBox(paper)}, closed:{say:'juta',at:subjBox(PAL)}, closed2:{say:'ditutup',at:subjBox(mon)},
 };
 // QA_OK — ditinjau 6 Des 2026 (contact sheet + frame CAM): temuan qa-clip ini sengaja/positif palsu.
 //   PROP/CHAR = kotak-batas grup yang bertumpuk (deret kendaraan, bangunan latar, benda di dalam tenda/ruang, benda parkir di y −200)
@@ -212,7 +216,7 @@ function ambience(t){const s=shotAt(t).id;const vr=['h1','h2','sit','env','mind'
   if(['y70'].includes(bid)){putC(sci,SO.x-1,SO.z-1,{expr:'smirk',armR:[2.4,1.4],handR:'point',look:1},t);putC(sci2,SO.x+1.2,SO.z-2.4,{expr:'focus',look:-1},t)}
   if(bid==='race'){putC(eva[0],SO.x-.8,SO.z-.6,{expr:'shock',armL:[2.4,.4],handL:'open',look:1},t);putC(mon,SO.x+1.2,SO.z-1,{expr:'stern',armR:[1.6,.4],handR:'fist',look:-1},t)}
   if(['eval','verdict'].includes(bid)){eva.forEach((c,i)=>bid==='eval'&&putC(c,SO.x-1+i*2,SO.z-2.4,{expr:bid==='verdict'?(i?'smug':'deadpan'):'focus',look:i?-1:1},t));paper.visible=true;paper.position.set(SO.x,1.05,SO.z-1.2);paper.rotation.set(-Math.PI/2,0,0);redraw(paper,{k:1,what:2,stamp:bid==='verdict'&&t>A('berguna')?1:0})}
-  if(bid==='closed'){putC(mon,BX.x-2,BX.z+6,{expr:'sad',armR:[2.6,.4],handR:'open',look:1},t)}
+  if(bid==='closed'){putC(mon,sid==='closed'?BX.x-6.5:BX.x-2,sid==='closed'?BX.z+9:BX.z+6,{expr:'sad',armR:[2.6,.4],handR:'open',look:1},t)}
   // cards
   rvCard.visible=tgtCard.visible=keyCard.visible=false;
   pop3D(Y.rv,t,A('remote'),OP.clone().add(V(.2,3.1,.6)).toArray(),.55,0,bid==='concept');
@@ -230,4 +234,5 @@ function ambience(t){const s=shotAt(t).id;const vr=['h1','h2','sit','env','mind'
   pop3D(Y.y70,t,A('70-an'),[SO.x,3.2,SO.z-3],1.1,0,bid==='y70');
   pop3D(Y.sg,t,A('stargate'),[BX.x,8.5,BX.z],3.4,0,bid==='name');
   pop3D(Y.y95,t,A('1995'),[SO.x,3.1,SO.z-3],1,0,bid==='eval');
+  PAL.visible=bid==='closed';if(PAL.visible)BLK.forEach((b,i)=>{const t0=A('dua',2)+i*.045;b.visible=t>=t0;b.position.y=(i<12?.15:.263)+Math.max(0,1-(t-t0)/.12)*.5});
   pop3D(Y.usd,t,A('dua',2),[BX.x,8,BX.z],3,0,bid==='closed');
