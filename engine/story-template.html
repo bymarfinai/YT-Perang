@@ -638,6 +638,9 @@ function dressWall(w,o={}){const p=w.geometry.parameters,ax=p.width>=p.depth?'x'
   const art=['#7a5a3a','#3f5a6a','#6a3a3a','#4a5a3a'];for(let i=0;i<(o.frames||0);i++){const x=-L/2+L*(i+.5)/(o.frames||1)+(o.win?L/(2*((o.win||0)+1)):0);if(Math.abs(x)>L/2-.6)continue;
     B(.9,.7,.03,y0+2.2,new THREE.MeshStandardMaterial({color:'#c9a45a',roughness:.4,metalness:.4}),x);B(.76,.56,.02,y0+2.2,new THREE.MeshStandardMaterial({color:art[i%4],roughness:.9}),x)}
   return w}
+let LASTR=null; // rig terakhir (dipakai menu sudut CAM_ALT)
+function subjBoxAt(id,t){let v=SUBJ[id];if(v&&!v.isObject3D&&!Array.isArray(v)&&typeof v==='object'&&'at' in v)v=v.at;if(!v)return null;let pts=typeof v==='function'?v(t):v;if(!pts||pts==='hidden')return null;
+  if(pts.isObject3D)return new THREE.Box3().setFromObject(pts);const b=new THREE.Box3();pts.forEach(q=>b.expandByPoint(q.isVector3?q:V(...q)));return b}
 function makeRoom(o={}){const g=new THREE.Group();g.name='room';g.userData.room=1;const W=o.w||12,D=o.d||10,H=o.h||4.4;
   const KIT=!!(o.kit&&GLB_DATA[o.kit]);   /* Forma shell (tools/forma/kit-makeroom.mjs): real recessed windows, panelling, mouldings, beams, door */
   if(KIT){const sh=formaActor(o.kit,{seed:Math.round(W*7+D)});sh.userData.room=1;g.add(sh)}
@@ -1334,7 +1337,7 @@ const tmpM=new THREE.Matrix4(),tmpQ=new THREE.Quaternion(),tmpV=V(0,0,0),camQ=ne
 function billboardY(o){const p=o.getWorldPosition(tmpV);o.rotation.y=Math.atan2(camera.position.x-p.x,camera.position.z-p.z)}
 
 function update(t){
-  _tNow=t;const R0=rigG(t),sid=R0.shot.id;
+  _tNow=t;const R0=rigG(t),sid=R0.shot.id;LASTR=R0;
   if(window.__camOv){const o=window.__camOv;R0.pos=V(o.pos[0],o.pos[1],o.pos[2]);R0.look=V(o.look[0],o.look[1],o.look[2]);if(o.fov)R0.fov=o.fov;R0.roll=o.roll||0;if(o.fill)R0.fill=o.fill;R0.dof=0;R0.focus=null}
   // camera
   const sh=shakeAt(t);
@@ -1408,6 +1411,18 @@ function drawFrame(t){
   if(typeof HOST_SHOTS!=='undefined'&&HOST_SHOTS.includes(shotAt(t).id)&&host&&host.visible&&!(typeof HOST_FRAME!=='undefined'&&HOST_FRAME===false)){
     camera.updateMatrixWorld();const hb=new THREE.Box3().setFromObject(host),top=V((hb.min.x+hb.max.x)/2,hb.max.y,(hb.min.z+hb.max.z)/2).project(camera);
     if(top.z<1&&top.y<.2&&top.y>-1.2){const tH=Math.tan(THREE.MathUtils.degToRad(camera.fov)/2),d=clamp(Math.atan(top.y*tH)-Math.atan(.4*tH),-.21,0);camera.rotateX(d);camera.updateMatrixWorld()}}
+  // MENU SUDUT (audit sudut 6 Des 2026, tools/qa-angle.mjs): CAM_ALT={shotId:{k,az,k2,fov}} memutar kamera shot itu di sekitar titik
+  // yang dilihat rig asli. k: low · worm · top · hero · orbit · crane · insert · dutch. az = putar arah (derajat), k2 = pengali jarak.
+  if(typeof CAM_ALT!=='undefined'&&LASTR){const sh=shotAt(t),ca=CAM_ALT[sh.id];if(ca){
+    // poros = titik yang dilihat rig asli (pilihan sutradara), jarak asli D; sudut baru berputar di sekitar poros itu
+    const piv=(LASTR.look&&LASTR.look.isVector3?LASTR.look:camera.getWorldDirection(V()).multiplyScalar(10).add(camera.position)).clone(),cp0=camera.position.clone(),D=Math.max(.5,cp0.distanceTo(piv));
+    const i=S.findIndex(x=>x[1]===sh.id),t0=S[i][0],t1=i+1<S.length?S[i+1][0]:END,e=smoother(clamp((t-t0)/Math.max(.1,t1-t0),0,1));
+    const P={low:{el:[-14,-8],k:.85,fov:0},worm:{el:[-32,-26],k:.7,fov:12},top:{el:[74,82],k:1.05,fov:0,spin:16},hero:{el:[26,22],k:1,fov:0,orb:14,az:40},
+      orbit:{el:[10,12],k:1,fov:0,orb:70},crane:{el:[-4,32],k:1,fov:0},insert:{el:[10,8],k:.45,fov:-8},dutch:{el:[6,6],k:.95,fov:0,roll:13,az:25}}[ca.k]||{el:[10,10],k:1,fov:0};
+    const h0=Math.atan2(cp0.x-piv.x,cp0.z-piv.z),h=h0+THREE.MathUtils.degToRad((ca.az??P.az??0)+(P.orb||0)*(e-.5)),el=THREE.MathUtils.degToRad(lerp(P.el[0],P.el[1],e)),dd=D*(ca.k2||P.k);
+    camera.fov=clamp(camera.fov+(ca.fov??P.fov),14,70);camera.position.set(piv.x+Math.sin(h)*Math.cos(el)*dd,piv.y+Math.sin(el)*dd,piv.z+Math.cos(h)*Math.cos(el)*dd);if(camera.position.y<.2)camera.position.y=.2;
+    if(ca.k==='top'){const a=h+THREE.MathUtils.degToRad((P.spin||0)*e);camera.up.set(-Math.sin(a),0,-Math.cos(a))}else camera.up.set(0,1,0);
+    camera.lookAt(piv);if(P.roll)camera.rotateZ(THREE.MathUtils.degToRad(P.roll)*(ca.rollDir||1));camera.updateProjectionMatrix();camera.updateMatrixWorld()}}
   sky.position.copy(camera.position);
   // pass 1: world colour (+sky, +fx) into the supersampled target
   renderer.shadowMap.needsUpdate=true;

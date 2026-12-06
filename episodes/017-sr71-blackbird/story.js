@@ -180,6 +180,8 @@ const LIGHT_FIX={gaps:{key:0.8,exp:1}};
  put(PK.hangar({w:22,l:14,h:8}),2.5,-16,0);put(PK.fuelTank(),9.5,1.5,-.6);put(PK.watchtower(),-5.5,-3.5,.3);
  const ap=new THREE.Mesh(new THREE.PlaneGeometry(26,12).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({map:rep(TX.concrete||TX.stone,6,3),color:'#8e8c86',roughness:.9}));ap.position.set(2.5,.02,3);S.add(ap)}
 // STUDIO-END
+// CAM_ALT — menu sudut (tools/qa-angle.mjs): shot yang tadinya sejajar mata/berulang diberi sudut lain, subjek tetap dari SUBJ
+const CAM_ALT={h1b:{k:'low',az:35},y60:{k:'hero',az:-40},jp7b:{k:'orbit'},seal2:{k:'dutch',az:25},mach:{k:'worm',az:40},retire:{k:'crane',az:-30}};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>{S.splash(w+.2);S.click(w+.6);S.click(w+1.1)}],[A('dan',1),(S,w)=>{S.jet(w,2);S.whoosh(w)}],[A('tahun',1),(S,w)=>S.timpani(w)],[A('blackbird'),(S,w)=>S.clang(w,500,.3)],
