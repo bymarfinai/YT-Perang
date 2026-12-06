@@ -196,6 +196,8 @@ const SUBJ={
 const QA_OK={'*':["CAM  in Group@-12,-198,36", "CHAR char:lady menembus Group@-12,-198,36", "CHAR char:sultan menembus Group@-12,-198,36", "PROP Group@-12,-198,36 × Group@-12,-198,27", "PROP Group@-12,-198,36 × Group@-12,-199,27", "PROP Group@-12,-198,36 × Group@-12,-200,27", "PROP Group@-12,-198,36 × Group@-12,-201,27"],
   brit:["EDGE char:sultan"],
   y96:["EDGE char:tourist"]};
+// LIGHT_FIX — cahaya terbaca per shot (tools/qa-light.mjs --fix): key = lampu lembut dari kamera, exp = pengali eksposur
+const LIGHT_FIX={fire2:{key:1.4,exp:1},cons:{key:0.8,exp:1},khal3:{key:0.8,exp:1}};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>{S.tick(w,14,.8);S.waves(w,3,.5)}],[A('delapan',1),(S,w)=>{S.clang(w,880,.5);S.timpani(w+.05)}],[A('tagihannya',1),(S,w)=>{S.paper(w,.6);S.stamp(w+.3)}],[A('dateng'),(S,w)=>S.pop(w)],

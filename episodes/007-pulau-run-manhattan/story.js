@@ -231,6 +231,8 @@ const SUBJ={
 //   CAM = kamera di dalam kotak-batas grup besar (interior sengaja: tenda, kabin, terowongan; atau grup latar), frame dicek bersih
 //   EDGE = figuran di tepi frame pada shot rapat, bukan subjek
 const QA_OK={'*':["CAM  in galleon@-14,-0,16", "CHAR char:dutch17 menembus galleon@24,-0,4", "CHAR char:english17 menembus Group@2,4,4", "CHAR char:english17 menembus galleon@-14,-0,16", "PROP Group@0,0,0 × Group@0,0,0", "PROP Group@0,0,0 × Group@2,4,4", "PROP Group@598,3,0 × Group@602,3,0", "PROP Group@601,3,0 × Group@599,3,0", "PROP galleon@-14,-0,16 × Group@-16,2,16", "PROP galleon@24,-0,4 × galleon@33,-0,11", "PROP galleon@27,-0,6 × galleon@36,-0,13", "PROP galleon@33,-0,11 × galleon@42,-1,18", "PROP galleon@36,-0,13 × galleon@45,-0,20"]};
+// LIGHT_FIX — cahaya terbaca per shot (tools/qa-light.mjs --fix): key = lampu lembut dari kamera, exp = pengali eksposur
+const LIGHT_FIX={today1:{key:0.8,exp:1},today2:{key:0.8,exp:1},eng2:{key:1.4,exp:1}};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>S.whoosh(w)],[A('demi',1)+.4,(S,w)=>{S.whoosh(w);S.thud(w+.3,.6)}],[A('di',1),(S,w)=>S.pop(w)],[t_hookEnd-.05,(S,w)=>S.whoosh(w)],[A('ke-17'),(S,w)=>S.timpani(w)],

@@ -210,6 +210,8 @@ const QA_OK={'*':["PROP Group@-110,1,-0 × Mesh@-110,3,-2", "PROP Group@-110,1,-
   pow:["EDGE char:officer"],
   pow2:["EDGE char:officer"],
   two:["EDGE char:officer"]};
+// LIGHT_FIX — cahaya terbaca per shot (tools/qa-light.mjs --fix): key = lampu lembut dari kamera, exp = pengali eksposur
+const LIGHT_FIX={pow:{key:1.4,exp:1},pow2:{key:0.8,exp:1},roof:{key:2,exp:1},drop:{key:0.8,exp:1},lib:{key:3.6,exp:1.3},launch:{key:2.8,exp:1.2},launch2:{key:0.8,exp:1},pull:{key:0.8,exp:1}};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>S.wind(w,2.4,.6)],[.4,(S,w)=>{S.thud(w,.7);S.creak(w+.05,.4)}],[.6,(S,w)=>S.whoosh(w)],[.9,(S,w)=>{S.whoosh(w);S.cheer(w+.2,1.2,.4)}],[A('di',1),(S,w)=>S.creak(w,1)],[A('sendiri'),(S,w)=>S.pop(w)],

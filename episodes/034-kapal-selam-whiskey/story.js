@@ -182,7 +182,7 @@ const QA_OK={'*':["PROP Mesh@-10,-200,-330 × Mesh@50,-200,-320", "PROP Mesh@-60
   cann2:["EDGE char:worker"],
   y65:["EDGE char:alri"]};
 // LIGHT_FIX — cahaya terbaca per shot (tools/qa-light.mjs --fix): key = lampu lembut dari kamera, exp = pengali eksposur
-const LIGHT_FIX={names:{key:0.8,exp:1},torp:{key:3.6,exp:1.3},trikora:{key:4.5,exp:1.45},trik2:{key:4.5,exp:1.45},spy:{key:3.6,exp:1.3},y65:{key:3.6,exp:1.3},cann:{key:0.8,exp:1},cann2:{key:3.6,exp:1.3}};
+const LIGHT_FIX={names:{key:0.8,exp:1},torp:{key:3.6,exp:1.3},trikora:{key:6,exp:1.6},trik2:{key:6,exp:1.6},spy:{key:3.6,exp:1.3},y65:{key:3.6,exp:1.3},cann:{key:0.8,exp:1},cann2:{key:3.6,exp:1.3},now2:{exp:0.8}};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>{S.waves(w,3,.7);S.horn(w+.3,1.4,.5)}],[A('dua',1),(S,w)=>S.timpani(w)],[A('tetangganya'),(S,w)=>S.pop(w)],[T_NOL,(S,w)=>{S.thud(w,.6);S.timpani(w+.05)}],

@@ -180,6 +180,8 @@ const SUBJ={
 const QA_OK={'*':[],
   verdict2:["EDGE char:scholar"],
   y70b:["EDGE char:engineer"]};
+// LIGHT_FIX — cahaya terbaca per shot (tools/qa-light.mjs --fix): key = lampu lembut dari kamera, exp = pengali eksposur
+const LIGHT_FIX={verdict:{exp:0.45},h2:{exp:0.8},draw:{exp:0.8}};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>{S.eerie(w,3,1);S.heartbeat(w+.3,3,.6)}],[A('untuk'),(S,w)=>S.pen(w,1.4,.9)],[A('soviet',1),(S,w)=>S.thud(w,.6)],[A('selama'),(S,w)=>S.pop(w)],

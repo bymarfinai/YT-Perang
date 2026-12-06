@@ -217,6 +217,8 @@ const SUBJ={
 const QA_OK={'*':["PROP Group@0,0,0 × cipherSculpture@0,0,0", "PROP Group@58,0,2 × Group@58,0,2", "PROP Mesh@-7,0,-4 × Mesh@-7,0,-4", "PROP archiveShelf@55,0,-1 × Group@54,0,-1"],
   found1:["EDGE char:scholar"],
   try1:["EDGE char:tech"]};
+// LIGHT_FIX — cahaya terbaca per shot (tools/qa-light.mjs --fix): key = lampu lembut dari kamera, exp = pengali eksposur
+const LIGHT_FIX={y25:{key:1.4,exp:1},seal:{key:0.8,exp:1},y75:{key:0.8,exp:1}};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>{S.whoosh(w);S.type(w+.2,10)}],[A('lalu',1)+.3,(S,w)=>{S.creak(w,.5);S.timpani(w+.2)}],[A('di',1),(S,w)=>S.pop(w)],[t_hookEnd-.05,(S,w)=>S.whoosh(w)],[A('1990'),(S,w)=>S.timpani(w)],

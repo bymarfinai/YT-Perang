@@ -224,6 +224,10 @@ const SUBJ={
 //   CAM = kamera di dalam kotak-batas grup besar (interior sengaja: tenda, kabin, terowongan; atau grup latar), frame dicek bersih
 //   EDGE = figuran di tepi frame pada shot rapat, bukan subjek
 const QA_OK={'*':["CAM  in trawler@30,-0,-26", "CHAR char:scout menembus trawler@30,-0,-26", "PROP Group@-5,-46,0 × claw@0,-42,0", "PROP claw@0,-2,0 × Group@0,1,0", "PROP claw@0,-29,0 × Group@0,-26,0", "PROP claw@0,-42,0 × Group@0,-40,0", "PROP claw@0,-47,0 × Group@0,-44,0", "PROP claw@0,-51,0 × Group@0,-48,0", "PROP claw@0,-53,0 × Group@0,-50,0", "PROP claw@0,-56,0 × Group@0,-53,0", "PROP drillShip@0,-0,0 × Group@0,1,0", "PROP drillShip@0,-0,0 × claw@0,-2,0", "PROP drillShip@0,-1,0 × Group@0,1,0", "PROP drillShip@0,-1,0 × claw@0,-2,0", "PROP submarine@0,-51,0 × claw@0,-47,0", "PROP submarine@0,-57,0 × claw@0,-53,0", "PROP submarine@0,-59,0 × claw@0,-56,0", "PROP submarine@4,-46,0 × Group@-5,-46,0", "PROP submarine@4,-46,0 × claw@0,-42,0"]};
+// LIGHT_FIX — cahaya terbaca per shot (tools/qa-light.mjs --fix): key = lampu lembut dari kamera, exp = pengali eksposur
+const LIGHT_FIX={depth:{key:0.8,exp:1},mining:{key:3.6,exp:1.3},mining2:{key:6,exp:1.6},strain:{key:0.8,exp:1},quote2:{key:2.8,exp:1.2},snap:{key:1.4,exp:1}};
+// LIGHT_OK — dicek mata 6 Des 2026: mining2 = dasar laut biru, bongkah mangan kecil tapi terbaca
+const LIGHT_OK=['mining2'];
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>{S.whoosh(w);S.creak(w+.3,1)}],[A('buat')+.3,(S,w)=>{S.clang(w,180,1);S.thud(w,.8)}],[A('dari',1),(S,w)=>S.pop(w)],[t_hookEnd-.05,(S,w)=>S.whoosh(w)],

@@ -197,6 +197,10 @@ const SUBJ={
 //   CAM = kamera di dalam kotak-batas grup besar (interior sengaja: tenda, kabin, terowongan; atau grup latar), frame dicek bersih
 //   EDGE = figuran di tepi frame pada shot rapat, bukan subjek
 const QA_OK={'*':["CHAR char:colonial menembus turtleSub@-30,-201,6"]};
+// LIGHT_FIX — cahaya terbaca per shot (tools/qa-light.mjs --fix): key = lampu lembut dari kamera, exp = pengali eksposur
+const LIGHT_FIX={y75b:{key:0.8,exp:1},dive:{key:6,exp:1.6},y76:{key:0.8,exp:1}};
+// LIGHT_OK — dicek mata 6 Des 2026: dive = Turtle di bawah air, gelap disengaja tapi terbaca
+const LIGHT_OK=['dive'];
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>{S.underwater(w,2.6,1);S.crank(w+.2,10,.6);S.bubbles(w+.4,10,.8)}],[A('digerakkan'),(S,w)=>{S.crank(w,10,1);S.creak(w+.5,.6)}],[A('tangan'),(S,w)=>S.pop(w)],

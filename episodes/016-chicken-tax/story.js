@@ -201,6 +201,8 @@ const QA_OK={'*':["CAM  in portCrane@34,-198,2", "CHAR char:engineer menembus co
   h2:["EDGE char:tech"],
   lbj:["EDGE char:suit"],
   protest:["EDGE char:digger"]};
+// LIGHT_FIX — cahaya terbaca per shot (tools/qa-light.mjs --fix): key = lampu lembut dari kamera, exp = pengali eksposur
+const LIGHT_FIX={protest:{key:0.8,exp:1},name:{key:2,exp:1},transit:{exp:0.8},loophole2:{exp:0.9}};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>{S.whoosh(w);S.squawk(w+.3)}],[A('pikap',1),(S,w)=>S.whoosh(w)],[A('dua',1),(S,w)=>{S.thud(w,1);S.clang(w+.05,300,.5)}],[A('sampai',1),(S,w)=>S.timpani(w)],

@@ -217,6 +217,8 @@ const QA_OK={'*':["CAM  in Mesh@0,-200,23", "CAM  in Mesh@0,0,-100", "CAM  in ga
   launch:["EDGE char:dutch17", "EDGE char:farmer"],
   run:["EDGE char:fisher"],
   test2:["EDGE char:fisher"]};
+// LIGHT_FIX — cahaya terbaca per shot (tools/qa-light.mjs --fix): key = lampu lembut dari kamera, exp = pengali eksposur
+const LIGHT_FIX={king:{key:2.8,exp:1.2},decks:{key:2,exp:1},carve:{key:2.8,exp:1},test1:{key:0.8,exp:1},stop:{key:0.8,exp:1},nobody:{key:0.8,exp:1},launch2:{key:0.8,exp:1},flood:{key:0.8,exp:1},lucky:{key:0.8,exp:1},worm:{key:2.8,exp:1.2},moto1:{key:0.8,exp:1}};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>{S.waves(w,3,.8);S.wind(w,2.6,.6);S.creak(w+.4,1)}],[1.6,(S,w)=>{S.creak(w,1.2);S.splash(w+.3,.6)}],[A('tenggelam',1),(S,w)=>{S.bubbles(w,1.4,.8);S.splashBig(w+.1)}],[A('sebelum',1),(S,w)=>S.pop(w)],

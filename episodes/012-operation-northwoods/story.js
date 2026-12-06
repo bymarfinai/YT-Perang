@@ -215,6 +215,8 @@ const SUBJ={
 //   EDGE = figuran di tepi frame pada shot rapat, bukan subjek
 const QA_OK={'*':["PROP Group@-100,0,0 × Group@-102,1,1"],
   jcs:["EDGE char:officer"]};
+// LIGHT_FIX — cahaya terbaca per shot (tools/qa-light.mjs --fix): key = lampu lembut dari kamera, exp = pengali eksposur
+const LIGHT_FIX={h1:{key:1.4,exp:1},doc:{exp:0.7},ship:{exp:0.6},reject:{exp:0.9},real:{exp:0.9}};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>{S.whoosh(w);S.timpani(w+.6)}],[A('ke',1),(S,w)=>{S.scrape(w,.5);S.thud(w+.4,.6)}],[t_hookEnd-.05,(S,w)=>S.whoosh(w)],[A('1962',1),(S,w)=>S.timpani(w)],[A('kuba',1),(S,w)=>S.pop(w)],

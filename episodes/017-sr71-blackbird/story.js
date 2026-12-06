@@ -173,6 +173,8 @@ const SUBJ={
 //   EDGE = figuran di tepi frame pada shot rapat, bukan subjek
 const QA_OK={'*':["PROP fuelTank@42,0,-52 × fuelTank@36,0,-53"],
   y60b:["EDGE char:engineer"]};
+// LIGHT_FIX — cahaya terbaca per shot (tools/qa-light.mjs --fix): key = lampu lembut dari kamera, exp = pengali eksposur
+const LIGHT_FIX={gaps:{key:0.8,exp:1}};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>{S.splash(w+.2);S.click(w+.6);S.click(w+1.1)}],[A('dan',1),(S,w)=>{S.jet(w,2);S.whoosh(w)}],[A('tahun',1),(S,w)=>S.timpani(w)],[A('blackbird'),(S,w)=>S.clang(w,500,.3)],

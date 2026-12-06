@@ -212,6 +212,10 @@ const QA_OK={'*':[],
   fear1b:["EDGE char:soviet"],
   human:["EDGE char:soviet"],
   key:["EDGE char:soviet"]};
+// LIGHT_FIX — cahaya terbaca per shot (tools/qa-light.mjs --fix): key = lampu lembut dari kamera, exp = pengali eksposur
+const LIGHT_FIX={hemp:{key:2.8,exp:1},cold:{key:0.8,exp:1},fear2:{key:1.4,exp:1},fear3:{key:2,exp:1},sensors:{key:0.8,exp:1},sensors1b:{key:0.8,exp:1},sensors2:{key:0.8,exp:1},trig:{key:0.8,exp:1},cut:{key:0.8,exp:1},human:{key:0.8,exp:1},vault:{key:2.8,exp:1.2},game:{key:2,exp:1},game2:{key:0.8,exp:1},thief:{key:2,exp:1},thief2:{key:0.8,exp:1},still:{key:0.8,exp:1},still2:{key:6,exp:1.6},y80:{key:0.8,exp:1},name:{key:0.8,exp:1},name2:{key:2.8,exp:1.2}};
+// LIGHT_OK — dicek mata 6 Des 2026: still2 = ruang kendali, terbaca
+const LIGHT_OK=['still2'];
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>{S.hum(w,2.4,.6);S.beep(w+.5,880,.3);S.beep(w+1,880,.3);S.beep(w+1.5,1100,.45)}],[A('kalau',1),(S,w)=>{S.rumble(w,2.4,1);S.ping(w+.6);S.ping(w+1.1)}],[A('udah'),(S,w)=>S.heartbeat(w,2,.5)],

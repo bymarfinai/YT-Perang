@@ -186,6 +186,8 @@ const SUBJ={
 const QA_OK={'*':["PROP hangar@80,0,-6 × pigeon@82,6,1", "PROP pelicanBomb@80,1,0 × Group@80,0,0"],
   laugh:["EDGE char:scholar"],
   reward:["EDGE char:scholar"]};
+// LIGHT_FIX — cahaya terbaca per shot (tools/qa-light.mjs --fix): key = lampu lembut dari kamera, exp = pengali eksposur
+const LIGHT_FIX={free:{key:2.8,exp:1.2}};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>{S.whoosh(w);S.wail(w+.3,1.6,.3)}],[A('oleh'),(S,w)=>{S.squawk(w);S.click(w+.2);S.click(w+.35)}],[t_hookEnd-.05,(S,w)=>S.whoosh(w)],[A('1943'),(S,w)=>S.timpani(w)],

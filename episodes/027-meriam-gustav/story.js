@@ -289,6 +289,8 @@ const QA_OK={'*':["PROP Group@45,0,20 × Group@45,0,20", "PROP Mesh@66,0,15 × G
   build2:["EDGE char:worker"],
   crew2:["EDGE char:worker"],
   h2:["EDGE char:worker"]};
+// LIGHT_FIX — cahaya terbaca per shot (tools/qa-light.mjs --fix): key = lampu lembut dari kamera, exp = pengali eksposur
+const LIGHT_FIX={h2:{key:2.8,exp:1.2},cal:{key:0.8,exp:1},shell:{key:2,exp:1},y42:{key:1.4,exp:1},y42b:{key:3.6,exp:1.3},build:{key:3.6,exp:1.3},build2:{key:2.8,exp:1.2},crew:{key:1.4,exp:1},crew2:{key:1.4,exp:1}};
 //@@SFX
 const SFX_EVENTS=[
   [.15,(S,w)=>{S.bigGun(w,1.2);S.creak(w+.6,1)}],[A('ribuan',1),(S,w)=>{S.crowd(w,1.8,.5);S.dig(w+.2,3,.5)}],[A('cuma',1),(S,w)=>S.pop(w+.2)],

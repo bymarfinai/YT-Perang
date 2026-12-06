@@ -194,6 +194,8 @@ const QA_OK={'*':["PROP classicBuilding@80,0,-30 × Mesh@0,0,0", "PROP plane@-8,
   name:["EDGE char:scholar"],
   name2:["EDGE char:scholar"],
   shatter:["EDGE char:admiral"]};
+// LIGHT_FIX — cahaya terbaca per shot (tools/qa-light.mjs --fix): key = lampu lembut dari kamera, exp = pengali eksposur
+const LIGHT_FIX={recipe:{key:0.8,exp:1},ricochet:{exp:0.8}};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>{S.whoosh(w);S.splash(w+.4)}],[A('es',1),(S,w)=>{S.timpani(w);S.creak(w+.2,.5)}],[A('1942'),(S,w)=>S.timpani(w)],[A('menenggelamkan')+.4,(S,w)=>{S.thud(w,1);S.splash(w+.3)}],

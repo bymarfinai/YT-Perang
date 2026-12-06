@@ -216,6 +216,8 @@ const QA_OK={'*':[],
   six:["EDGE char:lady"],
   watch:["EDGE char:suit"],
   wrong:["EDGE char:scholar"]};
+// LIGHT_FIX — cahaya terbaca per shot (tools/qa-light.mjs --fix): key = lampu lembut dari kamera, exp = pengali eksposur
+const LIGHT_FIX={bp:{key:0.8,exp:1}};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>{S.pen(w,1.6,1);S.tick(w,8,.6)}],[.3,(S,w)=>S.thud(w,.3)],[A('caranya'),(S,w)=>S.tick(w,10,.7)],[A('di',1),(S,w)=>S.pop(w)],[A('dua',1),(S,w)=>S.timpani(w)],

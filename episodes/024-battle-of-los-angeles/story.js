@@ -178,6 +178,8 @@ const SUBJ={
 //   EDGE = figuran di tepi frame pada shot rapat, bukan subjek
 const QA_OK={'*':["CHAR char:tourist menembus Group@57,0,-4"],
   sial:["EDGE char:lady"]};
+// LIGHT_FIX — cahaya terbaca per shot (tools/qa-light.mjs --fix): key = lampu lembut dari kamera, exp = pengali eksposur
+const LIGHT_FIX={sial3:{key:0.8,exp:1},tense:{key:0.8,exp:1}};
 //@@SFX
 const FIRE=[[0,0],[.6,1],[1.2,2],[1.8,0],[2.4,1]];
 const SFX_EVENTS=[

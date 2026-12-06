@@ -181,6 +181,8 @@ const SUBJ={
 const QA_OK={'*':["PROP warship@-4,-200,6 × Mesh@-10,-201,2"],
   cod:["EDGE char:fisher"],
   sial3:["EDGE char:fisher"]};
+// LIGHT_FIX — cahaya terbaca per shot (tools/qa-light.mjs --fix): key = lampu lembut dari kamera, exp = pengali eksposur
+const LIGHT_FIX={soviet2:{key:2,exp:1},sial2:{key:1.4,exp:1}};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>{S.horn(w,1.2,.8);S.waves(w,3,.8);S.screech(w+.5,.4,.7)}],[.9,(S,w)=>{S.clang(w,300,.7);S.whoosh(w+.05)}],[A('angkatan',1),(S,w)=>{S.horn(w,1.4,.9);S.crash(w+1.1,.4)}],[A('pakai'),(S,w)=>S.pop(w+.2)],

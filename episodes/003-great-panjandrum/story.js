@@ -290,6 +290,8 @@ const QA_OK={'*':["PROP Group@-1,0,-50 × Mesh@-6,-0,-46", "PROP Group@-12,0,-9 
   ignite:["EDGE char:engineer"],
   reveal2:["EDGE char:engineer"],
   turn:["EDGE char:photog"]};
+// LIGHT_FIX — cahaya terbaca per shot (tools/qa-light.mjs --fix): key = lampu lembut dari kamera, exp = pengali eksposur
+const LIGHT_FIX={snap:{key:0.8,exp:1},wall1:{key:0.8,exp:1}};
 //@@SFX
 
 const SFX_EVENTS=[

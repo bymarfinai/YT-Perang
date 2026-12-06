@@ -206,6 +206,8 @@ const QA_OK={'*':["CAM  in dc9@110,0,-4", "CHAR char:commando menembus dc9@110,0
   leader2:["EDGE char:commando"],
   move:["EDGE char:commando"],
   train:["EDGE char:commando"]};
+// LIGHT_FIX — cahaya terbaca per shot (tools/qa-light.mjs --fix): key = lampu lembut dari kamera, exp = pengali eksposur
+const LIGHT_FIX={route2:{key:0.8,exp:1},train:{key:0.8,exp:1},train3:{key:1.4,exp:1},leader2:{key:0.8,exp:1},dc10b:{key:0.8,exp:1}};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>{S.hum(w,3,.4);S.heartbeat(w+.2,4,.5)}],[A('menit',1),(S,w)=>S.timpani(w)],[A('pasukan',1),(S,w)=>S.steps(w,5,.5,.25)],[A('buat'),(S,w)=>S.heartbeat(w,3,.4)],

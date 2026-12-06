@@ -260,6 +260,8 @@ const QA_OK={'*':["CAM  in Mesh@-160,2,-160", "CHAR char:gi menembus Mesh@0,0,0"
   grab2:["EDGE char:gi", "EDGE char:soviet"],
   h2:["EDGE char:scholar"],
   ship2:["EDGE char:scholar"]};
+// LIGHT_FIX — cahaya terbaca per shot (tools/qa-light.mjs --fix): key = lampu lembut dari kamera, exp = pengali eksposur
+const LIGHT_FIX={ship2:{key:2,exp:1},factory:{key:3.6,exp:1.3},tunnel:{key:3.6,exp:1.3},factory2:{key:2,exp:1},rud3:{key:3.6,exp:1.3},final2:{key:0.8,exp:1},fail2:{exp:0.35},rud2:{exp:0.45}};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>S.wind(w,1,.4)],[T_IGN,(S,w)=>{S.boom(w);S.rumble(w,3.4,1);S.steam(w+.1,2,.7)}],[T_LIFT,(S,w)=>S.rumble(w,2,.8)],

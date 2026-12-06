@@ -217,6 +217,8 @@ const QA_OK={'*':["PROP Group@-105,0,-2 × Group@-104,0,-3", "PROP Group@-105,0,
   below:["EDGE char:tourist"],
   ground:["EDGE char:lady", "EDGE char:tourist"],
   warga:["EDGE char:farmer", "EDGE char:suit"]};
+// LIGHT_FIX — cahaya terbaca per shot (tools/qa-light.mjs --fix): key = lampu lembut dari kamera, exp = pengali eksposur
+const LIGHT_FIX={ground:{key:0.8,exp:1},surge:{key:0.8,exp:1},attic2:{key:2.8,exp:1},attic3:{key:0.8,exp:1},y97:{key:0.8,exp:1}};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>{S.wail(w,2.2,.25);S.static(w+.4,.6)}],[A('ternyata',1),(S,w)=>{S.whoosh(w);S.jet(w+.1,1.6,.6)}],[t_hookEnd-.05,(S,w)=>S.whoosh(w)],[A('1955'),(S,w)=>S.timpani(w)],[A('amerika'),(S,w)=>S.jet(w,2.4)],

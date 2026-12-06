@@ -184,6 +184,8 @@ const QA_OK={'*':[],
   mi9:["EDGE char:suit"],
   office:["EDGE char:tanker"],
   play:["EDGE char:gi"]};
+// LIGHT_FIX — cahaya terbaca per shot (tools/qa-light.mjs --fix): key = lampu lembut dari kamera, exp = pengali eksposur
+const LIGHT_FIX={dot:{exp:0.35}};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>{S.creak(w,.5);S.whoosh(w+.4)}],[A('di',1),(S,w)=>{S.whoosh(w);S.wail(w+.2,1.6,.2)}],[t_hookEnd-.05,(S,w)=>S.whoosh(w)],[A('perang',1),(S,w)=>S.timpani(w)],[A('ditawan'),(S,w)=>S.clang(w,300,.4)],

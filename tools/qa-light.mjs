@@ -5,7 +5,8 @@
 //   L      = luminans rata-rata (0..1, sRGB)        clip = % piksel ≥ 0.94 (putih terbakar)   crush = % piksel ≤ 0.06 (hitam pekat)
 //   kon    = kontras subjek (simpangan baku L)       beda = |L subjek − L sekeliling| (subjek terpisah dari latar)
 // Temuan:
-//   SILAU  : clip > 20 %, atau L > 0.80 dengan kontras < 0.10  (dokumen/kertas/mobil putih hilang detailnya)
+//   SILAU  : L > 0.80 dengan kontras < 0.12, atau clip > 50 % dengan kontras < 0.15 (kertas/mobil putih kehilangan detail;
+//            kertas putih yang tulisannya tetap terbaca = kontras tinggi = tidak dianggap silau)
 //   GELAP  : subjek L < 0.16 atau crush > 45 %      (benda tenggelam)
 //   DATAR  : kon < 0.05 dan beda < 0.04             (benda menyatu dengan latar, tidak terbaca)
 // Shot Opa (HOST_SHOTS) dan penutup tidak diukur. Pengecualian sengaja: LIGHT_OK=['shotId',...] di story.js.
@@ -50,7 +51,7 @@ for (const slug of slugs) {
       return { all, sub, around, box: !!box };
     }, [t, ov]);
   const verdict = r => { const S = r.sub || r.all, A = r.around || r.all, f = [];
-    if (S.clip > LIM.hiClip || (S.L > LIM.hiL && S.sd < .10)) f.push('SILAU'); if (S.L < LIM.loL || S.crush > LIM.loCrush) f.push('GELAP');
+    if ((S.L > LIM.hiL && S.sd < .12) || (S.clip > .5 && S.sd < .15)) f.push('SILAU'); if (S.L < LIM.loL || S.crush > LIM.loCrush) f.push('GELAP');
     if (r.sub && S.sd < LIM.flatK && Math.abs(S.L - A.L) < LIM.flatD) f.push('DATAR'); return f; };
   const fm = src.match(/const LIGHT_FIX=(\{[^\n]*\});/); const fixes = fm ? JSON.parse(fm[1].replace(/(\w+):/g, '"$1":')) : {};
   for (let i = 0; i < shots.length - 1; i++) {
@@ -58,15 +59,16 @@ for (const slug of slugs) {
     if (host.has(id)) continue;
     const st = subj[id] ? sayT(subj[id].say, subj[id].n) : null;
     const t = Math.min(t1 - .05, Math.max(t0 + .05, (st ?? (t0 + t1) / 2) + .35));
-    const r = await measure(t);
+    const tm = (t0 + t1) / 2, r = await measure(t), rm = Math.abs(tm - t) > .3 ? await measure(tm) : null;
     const S = r.sub || r.all, A = r.around || r.all, f = [];
-    if (S.clip > LIM.hiClip || (S.L > LIM.hiL && S.sd < .10)) f.push('SILAU');
+    if ((S.L > LIM.hiL && S.sd < .12) || (S.clip > .5 && S.sd < .15)) f.push('SILAU');
     if (S.L < LIM.loL || S.crush > LIM.loCrush) f.push('GELAP');
     if (r.sub && S.sd < LIM.flatK && Math.abs(S.L - A.L) < LIM.flatD) f.push('DATAR');
+    if (rm) verdict(rm).forEach(x => { if (!f.includes(x)) f.push(x); });
     let fixed = null;
     if (FIX && f.length && !okSet.has(id)) {
-      const C = f.includes('SILAU') && !f.includes('GELAP') ? [.9, .8, .7, .6].map(e => ({ exp: e })) : [[.8, 1], [1.4, 1], [2, 1], [2.8, 1], [2.8, 1.2], [3.6, 1.3], [4.5, 1.45], [6, 1.6]].map(([k, e]) => ({ key: k, exp: e }));
-      for (const c of C) { const r2 = await measure(t, { ...fixes, [id]: c }); if (!verdict(r2).length) { fixed = c; break; } }
+      const C = f.includes('SILAU') && !f.includes('GELAP') ? [.8, .6, .45, .35, .28].map(e => ({ exp: e })) : [[.8, 1], [1.4, 1], [2, 1], [2.8, 1], [2.8, 1.2], [3.6, 1.3], [4.5, 1.45], [6, 1.6]].map(([k, e]) => ({ key: k, exp: e }));
+      for (const c of C) { const ov = { ...fixes, [id]: c }, r2 = await measure(t, ov), r3 = rm ? await measure(tm, ov) : null; if (!verdict(r2).length && !(r3 && verdict(r3).length)) { fixed = c; break; } }
       if (!fixed) fixed = C[C.length - 1]; fixes[id] = fixed;
     }
     if (f.length && !okSet.has(id)) { const od = path.join(path.dirname(EP_DIR), 'qa', slug); fs.mkdirSync(od, { recursive: true }); await page.evaluate(t => window.__drawFrame(t), t); await page.screenshot({ path: path.join(od, `light-${id}.png`) }); }

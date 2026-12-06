@@ -215,6 +215,8 @@ const QA_OK={'*':["PROP Group@-1,0,-50 × Mesh@-6,-0,-46", "PROP Group@-12,0,-9 
   roll1:["EDGE char:tanker"],
   roll2:["EDGE char:tanker"],
   tracks1:["EDGE char:tanker"]};
+// LIGHT_FIX — cahaya terbaca per shot (tools/qa-light.mjs --fix): key = lampu lembut dari kamera, exp = pengali eksposur
+const LIGHT_FIX={beams1:{key:0.8,exp:1},roll2:{key:2.8,exp:1},tracks1:{key:1.4,exp:1},y1938a:{key:0.8,exp:1}};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>S.whoosh(w)],[T_HOOK_HIT,(S,w)=>{S.clang(w,250,1.4);S.thud(w,.8)}],[H2-.05,(S,w)=>S.whoosh(w)],

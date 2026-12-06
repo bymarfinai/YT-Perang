@@ -209,6 +209,8 @@ const SUBJ={
 const QA_OK={'*':["CAM  in Group@0,0,0", "CAM  in Mesh@0,0,0", "CAM  in tent@-60,0,0", "CHAR char:gi menembus Mesh@0,0,0", "CHAR char:host menembus Group@0,0,0", "CHAR char:nva menembus Mesh@0,0,0", "CHAR char:tech menembus tent@-60,0,0", "PROP Group@0,0,0 × Group@0,0,0", "PROP Group@0,0,0 × Mesh@0,0,0", "PROP Group@0,0,0 × helicopter@-5,8,-5", "PROP Group@0,0,0 × jungleTree@-4,0,-3", "PROP Mesh@0,0,0 × Group@1,0,-2", "PROP tent@-60,0,0 × Group@-60,0,0", "PROP tent@-60,0,0 × reelRecorder@-60,1,0"],
   tape3:["EDGE char:tech"],
   tree1:["EDGE char:gi"]};
+// LIGHT_FIX — cahaya terbaca per shot (tools/qa-light.mjs --fix): key = lampu lembut dari kamera, exp = pengali eksposur
+const LIGHT_FIX={soul3:{key:2.8,exp:1},tape5:{key:0.8,exp:1},heli2:{key:4.5,exp:1.45}};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>{S.whoosh(w);S.wail(w+.1,2.4)}],[A('pakai'),(S,w)=>S.wail(w,1.8,.8)],[A('hantu'),(S,w)=>S.pop(w)],[t_hookEnd-.05,(S,w)=>S.whoosh(w)],

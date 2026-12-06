@@ -233,6 +233,8 @@ const QA_OK={'*':[],
   reject:["EDGE char:officer"],
   reject2:["EDGE char:officer"],
   sent:["EDGE char:suit"]};
+// LIGHT_FIX — cahaya terbaca per shot (tools/qa-light.mjs --fix): key = lampu lembut dari kamera, exp = pengali eksposur
+const LIGHT_FIX={med1b:{key:0.8,exp:1},med2:{key:2,exp:1},reject:{exp:0.28},med1:{key:0.8,exp:1}};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>S.whoosh(w)],[T_M1,(S,w)=>{S.clang(w,2400,.35);S.thud(w,.25)}],[T_M2-.45,(S,w)=>S.whoosh(w)],[T_M2,(S,w)=>{S.clang(w,1900,.35);S.thud(w,.25)}],[A('buat'),(S,w)=>S.pop(w)],

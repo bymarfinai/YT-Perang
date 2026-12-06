@@ -202,6 +202,8 @@ const SUBJ={
 //   CAM = kamera di dalam kotak-batas grup besar (interior sengaja: tenda, kabin, terowongan; atau grup latar), frame dicek bersih
 //   EDGE = figuran di tepi frame pada shot rapat, bukan subjek
 const QA_OK={'*':["PROP shelter@0,0,-8 × stealthJet@0,1,1", "PROP shelter@0,0,-8 × stealthJet@0,1,3"]};
+// LIGHT_FIX — cahaya terbaca per shot (tools/qa-light.mjs --fix): key = lampu lembut dari kamera, exp = pengali eksposur
+const LIGHT_FIX={scope:{key:0.8,exp:1},stable:{key:3.6,exp:1.3}};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>{S.jet(w,2.6);S.whoosh(w+.8)}],[A('karena',1),(S,w)=>{S.type(w,10);S.beep(w+.4,700);S.beep(w+.8,500)}],[A('menghitung',1),(S,w)=>S.pop(w)],[t_hookEnd-.05,(S,w)=>S.whoosh(w)],[A('70-an'),(S,w)=>S.timpani(w)],

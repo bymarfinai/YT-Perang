@@ -211,6 +211,8 @@ const QA_OK={'*':["CHAR char:tni menembus jungleTree@65,0,-33"],
   prop2:["EDGE char:suit"],
   talks2:["EDGE char:suit"],
   un2:["EDGE char:suit"]};
+// LIGHT_FIX — cahaya terbaca per shot (tools/qa-light.mjs --fix): key = lampu lembut dari kamera, exp = pengali eksposur
+const LIGHT_FIX={h2:{key:3.6,exp:1.3},invade:{key:0.8,exp:1},game1:{key:0.8,exp:1},game1b:{key:0.8,exp:1}};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>{S.siren(w,2.4,.9);S.steps(w+.3,8,.2,.8,1);S.crowd(w+.4,1.8,.8)}],[A('tapi',1),(S,w)=>{S.morse(w,'-.-- --- --.',820,.06,.7);S.radio(w+.2,1,.5)}],[A('membungkam'),(S,w)=>S.pop(w+.3)],
