@@ -64,7 +64,7 @@ const VS=[-.25,0,.25].map((x,i)=>{const g=new THREE.Group();g.position.set(x*1.0
 const FIN=new THREE.Group();{const m=new THREE.MeshStandardMaterial({color:'#8a938c',roughness:.45,metalness:.3});FIN.add(mesh(prof([[0,0],[.26,0],[.2,.12],[.04,.12]],.02,.01).translate(-.13,0,-.01),m))}FIN.position.set(0,1.45,.12);PS.add(FIN);
 const TAB=new THREE.Group();{TAB.add(mesh(new THREE.BoxGeometry(.5,.025,.34),new THREE.MeshStandardMaterial({color:'#1b1d22',roughness:.35})));const sc=mesh(new THREE.PlaneGeometry(.46,.3).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:'#7fc4ff',toneMapped:false}));sc.position.y=.014;TAB.add(sc);
  const tgt=mesh(new THREE.RingGeometry(.03,.045,24).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:'#d23a2a',toneMapped:false}));tgt.position.set(.08,.016,0);tgt.name='tgt';TAB.add(tgt)}
-TAB.position.set(0,1.215,0);TAB.rotation.x=.12;PS.add(TAB);const tabPg=PK.pigeon();tabPg.position.set(-.08,1.23,0);tabPg.rotation.y=0;PS.add(tabPg);
+TAB.scale.setScalar(1.45);TAB.position.set(-.16,1.42,-.02);TAB.rotation.x=1.05;PS.add(TAB);{const st=mesh(new THREE.BoxGeometry(.06,.36,.04).translate(0,.18,0),new THREE.MeshStandardMaterial({color:'#2b2d33',roughness:.5}));st.position.set(-.16,1.2,-.14);st.rotation.x=-.5;PS.add(st)}const tabPg=PK.pigeon();tabPg.position.set(-.5,1.2,.16);tabPg.rotation.y=-.7;tabPg.scale.setScalar(1.3);PS.add(tabPg);
 Object.assign(Y,{vote:makeYear('2 DARI 3 SEPAKAT'),tap:NOTXT(),y43:NOTXT(),pel:NOTXT(),pm:makeYear('PROYEK MERPATI'),y44:NOTXT(),orc:NOTXT()});
 //@@STORY
 MUSIC_MODE='comic';PRESET_B='golden';

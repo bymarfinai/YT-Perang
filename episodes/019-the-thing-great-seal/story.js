@@ -139,7 +139,7 @@ function rig(t){
     case 'hang': O(SEALW,[-1.6,-.9,6.6],[-1,-.8,5.4],[0,-.4,0]);IN();r.fov=42;r.creep=0;break;
     case 'xray': O(SEALW,[.5,0,2.6],[.2,0,1.8],[0,0,0]);IN();r.fov=34;r.creep=0;r.dof=.3;r.focus=SEALW.clone();break;
     case 'nobat': {const B=BUG(),d=lerp(1.0,.75,sp);r.pos=B.clone().add(V(.1*d,.03,d));r.look=B.clone().add(V(0,-.03,0));r.fov=32;IN();r.focus=B;r.fstop=5;r.roll=lerp(2,0,sp)}break;   /* x-ray push onto the bug */
-    case 'game1': {const L=DM.clone().add(V(0,.03,0));r.pos=CAM.iso(L,lerp(28,20,sp),30,lerp(.95,.7,sp));r.look=L;r.fov=9;IN();r.focus=L;r.fstop=2.8}break;   /* maquette on the ambassador's desk */
+    case 'game1': {const L=DM.clone().add(V(lerp(0,.13,smoother(sp)),.04,0));r.pos=CAM.iso(L,lerp(28,20,sp),lerp(30,38,sp),lerp(.9,.34,smoother(sp)));r.look=L;r.fov=9;IN();r.focus=L;r.fstop=2.8}break;   /* maquette on the ambassador's desk */
     case 'game2': {const k=smoother(seg(t,A('isi')+.15,s.t1+.1)),L=DM.clone().add(V(0,.03,0)).lerp(DM.clone().add(V(.55,.85,-1.4)),k);r.pos=CAM.iso(L,lerp(20,26,k),lerp(30,12,k),lerp(.75,3.8,k));r.look=L;r.fov=9;IN();r.focus=DM.clone();r.fstop=2.8}break;   /* pull back: Opa behind the desk, the seal on the wall */
     case 'name': case 'sial': case 'final1': case 'final2': case 'h3': {const h=HS[B(s.id)];r.pos=P3(RL(h.c).toArray(),RL(h.c1).toArray(),sp);r.look=RL(h.l);r.fov=h.fov;r.roll=h.roll;IN();r.creep=.0012;r.focus=RL([h.p[0],1.6,h.p[1]]);r.fstop=2.2}break;
     case 'quiet': O(SEALW,[2.4,-1.6,5],[1.8,-1.5,4.2],[0,-.1,0]);r.pb='night';r.preset=.3;r.fill=1.3;r.fov=42;r.focus=SEALW.clone();break;
