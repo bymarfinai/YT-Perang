@@ -109,7 +109,7 @@ const BASE={y45b:'y45',gift2:'gift',harr2:'harr',hang2:'hang',van2:'van',talk2:'
 const HOST_SHOTS=['h3','name','sial','game1','game1b','game2','game2b','final1','final2'];
 const FLASH_FWD=['h2']; // hook = klimaks: van Soviet menembakkan gelombang ke jendela
 const GLIDE={harr:0.8,nobat:0.8,y45b:.7,gift2:.6,harr2:.6,hang2:.7,van2:.6,talk2:.6,sweep2:.6,y52c:.6,seven2:.7,game1b:.6};
-CAP_HIDE.push([A('the'),A('thing',1,true)],[A('agustus'),A('1945',1,true)],[A('tahun',1),A('1952',1,true)],[A('sekitar'),A('tahun',2,true)]);
+CAP_HIDE.push([A('agustus'),A('1945',1,true)],[A('tahun',1),A('1952',1,true)],[A('sekitar'),A('tahun',2,true)]);
 const DIPS=[[A('agustus'),'#0b0d14',.25],[A('untungnya'),'#0b0d14',.25]];
 const IRIS=[[A('bayangkan'),.5],[A('dijuluki'),.5]];
 const WHIPS=[[A('masalahnya'),1,.36]];

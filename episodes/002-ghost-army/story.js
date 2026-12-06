@@ -139,6 +139,8 @@ const FOLD=new THREE.Group();{const d=PK.desk();FOLD.add(d);const fm=mesh(new TH
 // --- GI cards: shared textures so a whole squad costs one canvas ---
 const giCard=charCard('gi',1.8),liftCard=charCard('gi',1.8),artistCard=charCard('artist',1.8),techCard=charCard('tech',1.8),scoutCard=charCard('scout',1.85);
 const squad=twins(giCard,9),lifters=twins(liftCard,4);
+// ---- rasio 1.100 : 40.000 (ops/divisi/n40k): 11 orang asli di depan (1 figur = 100 orang) vs 400 figur "dua divisi" yang mengisi padang ----
+const armySrc=charCard('gi',1.8);redraw(armySrc,{expr:'stern',armL:[.15,.1],armR:[.15,.1]});armySrc.visible=false;const realSrc=charCard('gi',1.8);redraw(realSrc,{expr:'smirk',armL:[.15,.1],armR:[1.6,1.2],handR:'point'});realSrc.visible=false;const realSq=twins(realSrc,11);const ARMY=twins(armySrc,400);ARMY.forEach(m=>m.visible=false);
 [artistCard,techCard,scoutCard].forEach(c=>scene.add(c));
 // binocular POV overlay
 const binoc=document.createElement('canvas');binoc.className='ov';binoc.style.cssText='position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none';frame.insertBefore(binoc,document.getElementById('cap'));
@@ -216,7 +218,7 @@ const S=[
 const GOLDEN=['secret1','secret2','open','y1996'];
 const HOST_SHOTS=['h3b','theater1','theater2','secret1','medal','final1','final2','final3'];
 const GLIDE={n1100:0.8,artist:0.8,tech:0.8,title:0.8,tankK:0.8,pesawatK:0.8,truck:0.8,dozer1:0.8,theater2:0.8,divisi:0.8,secret2:0.8,open:0.8,medal:0.8,final2:0.8};
-CAP_HIDE.push([A('1944'),A('1944',1,true)],[A('seribu'),A('seratus',1,true)],[A('ghost'),A('army',1,true)],[A('2022'),A('2022',1,true)]);
+CAP_HIDE.push([A('1944'),A('1944',1,true)],[A('ghost'),A('army',1,true)]);
 const K={lift0:A('empat'),lift1:A('mengangkatnya')+.2,inflate0:A('tinggal'),inflate1:A('jadi',1)+.15,
   plane0:A('sialnya')-.1,plane1:A('tank',4),deflate:A('imajinasi')-.1,
   y44:A('1944'),n11:A('seribu',1),n40:A('empat',3),y96:A('1996'),y22:A('2022'),dz0:A('buldoser'),dz1:A('palsu')+.4};
@@ -269,7 +271,7 @@ function rig(t){
     case 'theater2': r.pos=P([2.15,1.42,4.15],[2.0,1.36,3.9],sp);r.look=V(1.4,1.1,2.6);r.fov=34;r.focus=V(1.4,1.1,2.6);r.fstop=1.6;break;
     case 'ops': r.pos=P([C+6,2.0,22],[C+10,2.6,21],sp);r.look=V(C+21,1.2,0);r.fov=42;break;
     case 'divisi': r.pos=P([C+4,8,24],[C+8,18,28],sp);r.look=V(C+21,0,0);r.fov=46;r.creep=0;break;
-    case 'n40k': r.pos=P([C+10,4,22],[C+10.5,4.4,21.4],sp);r.look=V(C+19,4.4,2);r.fov=46;break;
+    case 'n40k': {const k=smoother(sp);r.pos=P([C+19,5.5,27],[C+21,17,40],k);r.look=P([C+18,.8,6],[C+24,0,-14],k);r.fov=46;r.creep=0;r.noBokeh=1}break;
     case 'secret1': r.pos=P([3.2,1.8,-10.8],[3.0,1.75,-10.3],sp);r.look=V(2.2,1.6,-7.6);r.fov=38;r.dof=.7;r.focus=V(2.2,1.5,-7.6);break;
     case 'secret2': r.pos=P([4.25,1.75,-8.45],[4.15,1.65,-8.2],sp);r.look=V(4.0,.84,-7.2);r.fov=36;r.focus=V(4.0,.84,-7.2);r.fstop=1.8;r.creep=.004;break;
     case 'open': r.pos=V(4.1,1.6,-7.95);r.look=V(4.0,.84,-7.2);r.fov=34;r.focus=V(4.0,.84,-7.2);r.fstop=1.8;break;
@@ -304,7 +306,7 @@ const SUBJ={
   title:{say:'ghost',at:subjBox(Y.title)}, karet:{say:'karet',at:subjBox(flatTank)}, tankK:{say:'tank',n:2,at:subjBox(flatTank)}, meriamK:{say:'meriam',at:subjBox(cannon)}, pesawatK:{say:'pesawat',at:subjBox(rubberPlane)},
   pompa:{say:'dipompa',at:subjBox(compressor)}, truck:{say:'truk',at:subjBox(truck)}, blast:{say:'diputar',at:subjBox(truck)}, km24:{say:'kilometer',at:subjBox(truck)},
   scout:{say:'jauh',at:subjBox(scoutCard)}, pov:{say:'asli',at:subjBox(...rowTanks)}, plane:{say:'udara',at:subjBox(recon)}, photo:{say:'jejak',at:subjBox(PHOTO)},
-  dozer1:{say:'buldoser',at:subjBox(dozer)}, dozer2:{say:'palsu',at:subjBox(dozer)}, ops:{say:'operasinya',at:subjBox(...rowTanks)}, divisi:{say:'divisi',at:subjBox(...rowTanks)}, n40k:{say:'ribu',at:subjBox(...rowTanks)},
+  dozer1:{say:'buldoser',at:subjBox(dozer)}, dozer2:{say:'palsu',at:subjBox(dozer)}, ops:{say:'operasinya',at:subjBox(...rowTanks,...realSq)}, divisi:{say:'divisi',at:subjBox(...rowTanks)}, n40k:{say:'ribu',at:()=>[[C+1,0,-48],[C+53,2,15]]},
   secret2:{say:'lima',at:subjBox(FOLD)}, open:{say:'dibuka',at:subjBox(FOLD)}, y1996:{say:'1996',at:subjBox(FOLD)}, y2022:{say:'2022',at:subjBox(medal)},
 };
 // QA_OK — ditinjau 6 Des 2026 (contact sheet + frame CAM): temuan qa-clip ini sengaja/positif palsu.
@@ -356,6 +358,8 @@ function ambience(t){const a=ambience0(t)||{};return{...a,beds:{...{wind:.35,bir
   setInflate(cannon,sid==='meriamK'?.06:1);cannon.scale.y=sid==='meriamK'?.06:1;
   rubberPlane.scale.set(1,sid==='pesawatK'?.06:1,1);rubberPlane.position.y=sid==='pesawatK'?.06:1.7;
   // squad lineup
+  {const on=['ops','divisi','n40k'].includes(sid);realSq.forEach((m,i)=>{m.visible=on;if(!on)return;const n4=sid==='n40k',x=C+(n4?15.4:10.4)+(i%6)*1.05+(Math.floor(i/6))*.5,z=(n4?16:13.6)-Math.floor(i/6)*1.3;m.position.set(x,0,z);billboardY(m)});
+   const ao=sid==='n40k';ARMY.forEach((m,i)=>{const c=i%25,r=Math.floor(i/25),t0=A('empat',3)-.25+r*.07;m.visible=ao&&t>=t0;if(!m.visible)return;const x=C+1+c*2.1+(r%2)*1.05,z=6-r*3.4;m.position.set(x,(1-smoother(seg(t,t0,t0+.25)))*-1.9,z);billboardY(m)})}
   const sqOn=['unit','n1100'].includes(sid);squad.forEach((m,i)=>{m.visible=sqOn;if(!sqOn)return;const x=C-19+(i%5)*1.5+(Math.floor(i/5)%2)*.75,z=Math.floor(i/5)*-1.6+2.2;m.position.set(x,0,z);billboardY(m);shadowAt(x,z)});
   if(sqOn)redraw(giCard,{expr:'smirk',armL:[.15,.1],armR:[.15,.1],blink:blinkAt(t),bob:Math.round(Math.sin(t*2.6)*2)});
   // artist + easel, tech + reel

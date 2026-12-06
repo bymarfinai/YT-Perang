@@ -41,11 +41,14 @@ function makePanj(){
   const third=new THREE.Group();rot.add(third);
   {const band=mesh(new THREE.CylinderGeometry(R,R,.2,40,1,true).rotateX(Math.PI/2),steel.clone());band.material.side=THREE.DoubleSide;third.add(band);for(let i=0;i<6;i++){const sp=addTo(third,new THREE.BoxGeometry(.1,2*R-.3,.1),wood);sp.rotation.z=i/6*Math.PI}}
   third.visible=false;
-  addTo(rot,new THREE.CylinderGeometry(.78,.78,2.0,28).rotateX(Math.PI/2),drumM);
+  const drumMesh=addTo(rot,new THREE.CylinderGeometry(.78,.78,2.0,28).rotateX(Math.PI/2),drumM.clone());
+  // sinar-X (drum2): isi drum = ±2 ton bahan peledak dalam kaleng-kaleng yang tersusun melingkari poros
+  const xr=new THREE.Group();xr.visible=false;rot.add(xr);{const em=new THREE.MeshStandardMaterial({color:'#e0602a',emissive:'#ff5a1a',emissiveIntensity:.0,roughness:.6}),lid=new THREE.MeshStandardMaterial({color:'#5a4a2a',roughness:.7});
+   [[.32,7],[.6,13]].forEach(([rr,n])=>{for(let i=0;i<n;i++){const a=i/n*Math.PI*2+rr;[-.62,0,.62].forEach(z=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,.52,10).rotateX(Math.PI/2),em);c.position.set(Math.cos(a)*rr,Math.sin(a)*rr,z);xr.add(c)})}});xr.userData.em=em}
   [-.95,0,.95].forEach(z=>addTo(rot,new THREE.TorusGeometry(.79,.05,6,28),steel,0,0,z));
   for(let i=0;i<12;i++){const a=i/12*Math.PI*2;addTo(rot,new THREE.CylinderGeometry(.035,.035,.06,6).rotateX(Math.PI/2),steel,Math.cos(a)*.6,Math.sin(a)*.6,1.01)}
   addTo(rot,new THREE.CylinderGeometry(.12,.12,2.7,10).rotateX(Math.PI/2),steel);
-  g.userData={rot,flames,rockets,third,wheels,R};return g;
+  g.userData={rot,flames,rockets,third,wheels,R,drumMesh,xr};return g;
 }
 const panj=makePanj();scene.add(panj);
 // smoke trail + sparks
@@ -401,6 +404,7 @@ function ambience0(t){const q=panjAt(t);const burning=q.fire&&!q.idle&&!q.boom;r
   Y.y43.visible=sid==='y1943';if(Y.y43.visible)numFx(Y.y43,K.y43,[-18,6,-106],.75,0);
   Y.m3.visible=sid==='wall2';if(Y.m3.visible)numFx(Y.m3,A('tiga',1),[21.4,3.8,WALLZ-2.6],.32,0);
   Y.m2.visible=sid==='wall3';if(Y.m2.visible)numFx(Y.m2,A('dua',1),[34,5.4,WALLZ-4],.6,0);
+  {const u=panj.userData,on=sid==='drum2',k=on?smoother(seg(t,A('dua',3)-.1,A('ton')+.15)):0;u.xr.visible=k>0;const dm=u.drumMesh.material;dm.transparent=k>0;dm.opacity=1-.78*k;dm.depthWrite=k<.5;u.xr.userData.em.emissiveIntensity=.4+.9*k*(.75+.25*Math.sin(t*14))}
   Y.ton.visible=sid==='drum2';if(Y.ton.visible)numFx(Y.ton,A('ton'),[-2.1,3.5,SHORE+1.6],.3,0);
   Y.t1.visible=Y.t2.visible=sid==='title';if(Y.t1.visible){numFx(Y.t1,A('greit'),[-1.4,5.9,SHORE+1],1.0,.06);numFx(Y.t2,A('panjandrum',1),[-1.2,4.5,SHORE+1],1.12,.06)}
   Y.m3b.visible=sid==='reveal2';if(Y.m3b.visible)numFx(Y.m3b,A('tiga',2),[.6,3.6,SHORE+1],.5,0);
