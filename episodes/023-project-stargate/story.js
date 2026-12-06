@@ -60,6 +60,45 @@ MUSIC_MODE='eerie';PRESET_B='day';
 const PROPER=new Set(['amerika','soviet','stargate']);
 const FIX={'stargeit':'Stargate','stargeit.':'Stargate.','rimot':'remote','viwing':'viewing','viwing.':'viewing.'};
 const t_hookEnd=A('tahun',2);
+// @@EXPOSURE — exposure sheet (tools/exposure.mjs; ditulis ulang otomatis, jangan diedit manual)
+// id | Narasi → Layar | Aksi | Suara | Kamera | Subjek | Momen puncak
+// h1 | "Amerika pernah membayar paranormal..." → 'paranormal' = viewer | flash-forward | eerie,heartbeat | O(RM,[-.8,1.6,1.8],[-.5,1.6,1.3],[-.4,1.5,-1.6]) fov34 | viewer | 1.33s
+// h2 | "untuk memata-matai Soviet." → 'memata-matai' = paper | cerita | pen,thud |  | paper | 2.87s
+// h3 | "Selama dua puluh tahun." → Opa | opa | pop |  | Opa | -
+// y70 | "Tahun 70-an, beredar kabar" → 'kabar' = sci | cerita | timpani,radio | O(SO,[.6,1.2,6.4],[.3,1.25,5.6],[.1,1.7,-1.6]) fov48 | sci | 7.23s
+// y70b | "Soviet meneliti kekuatan pikiran." → 'pikiran' = sci | glide | zap | O(SO,[-2.1,1.5,3.6],[-1.9,1.5,3.2],[-1,1.4,-1]) fov40 | sci | 8.96s
+// race | "Amerika tak mau ketinggalan." → 'ketinggalan' = eva[0],mon | cerita | steps,paper,zap | O(SO,[.2,1.15,6],[.2,1.2,5.2],[.2,1.5,-.8]) fov48 | eva[0],mon | 10.73s
+// name | "Maka dimulailah program rahasia yang" → 'program' = bar | cerita | - |  | bar | 12.60s
+// name2 | "belakangan bernama Stargate." → 'stargate' = Y.sg | glide | timpani,eerie | O(BX,[-6,1.4,12],[-5,1.4,10.5],[0,4,0]) fov46 | Y.sg | 14.82s
+// concept | "Konsepnya disebut remote viewing." → Opa | opa | pop |  | Opa | -
+// sit | "Seseorang duduk diam di ruangan," → 'duduk' = viewer | cerita | creak,tick | O(RM,[2.6,1.7,4.4],[2.2,1.7,3.8],[-.2,1.2,-1]) fov42 | viewer | 18.38s
+// env | "diberi koordinat atau amplop tertutup," → 'amplop' = env | glide | paper | O(V(RM.x+.5,1.05,RM.z-.55),[.1,.6,.45],[.05,.5,. fov34 | env | 21.10s
+// mind | "lalu mencoba melihat lokasi yang jauh..." → 'melihat' = viewer | cerita | eerie,heartbeat | O(RM,[-1.6,1.6,2],[-1.2,1.6,1.6],[-.4,1.6,-1.6]) fov36 | viewer | 22.89s
+// mind2 | "dengan pikirannya." → 'pikirannya' = viewer | glide | - | O(RM,[-.6,1.5,.5],[-.5,1.5,.2],[-.4,1.6,-1.9]) fov36 | viewer | 25.36s
+// draw | "Dia menggambar apa yang muncul di kepala:" → 'menggambar' = paper | cerita | pen | O(P0,[0,1.0,.6],[0,.9,.5],[0,0,-.04]) fov36 | paper | 26.55s
+// draw2 | "bangunan, kapal, pegunungan." → 'kapal' = paper | glide | - | O(P0,[.15,.75,.45],[.12,.7,.38],[0,0,-.04]) fov36 | paper | 29.72s
+// targets | "Para mata-mata pikiran ini diminta mencari" → 'mencari' = tgt | cerita | pop | V(-.04,.05,0)) fov9 | tgt | 33.11s
+// targets2 | "sandera, pangkalan rahasia, sampai" → 'pangkalan' = tgt | glide | - |  fov9 | tgt | 34.15s
+// sub | "kapal selam baru Soviet." → 'selam' = sub | cerita | ping,underwater | O(subP(t),[-16,.7,16],[-11,.6,12],[0,1.8,0]) fov44 | sub | 36.03s
+// hq | "Markasnya? Barak kayu tua yang" → 'barak' = bar | cerita | creak |  | bar | 38.34s
+// hq2 | "atapnya bocor." → 'bocor' = bar | glide | splash,click | O(BX,[4,1.6,10],[3.4,1.6,9],[0,3.2,0]) fov46 | bar | 40.02s
+// luck | "Untungnya, sesekali ada gambar yang kebetulan" → Opa | opa | pop | V(.1,.35,-.5)) fov9 | Opa | -
+// luck2 | "mirip target." → Opa | opa | - |  fov9 | Opa | -
+// sial | "Sialnya..." → Opa | opa · glide | whoosh |  | Opa | -
+// eval | "tahun 1995 hasilnya" → 'hasilnya' = eva | cerita | timpani,paper | O(SO,[0,1.5,6.2],[0,1.5,5.4],[0,1.3,-1.6]) fov48 | eva | 47.19s
+// eval2 | "dievaluasi ulang." → 'ulang' = eva | glide | - | O(SO,[0,1.6,3],[0,1.6,2.6],[0,1.5,-2.4]) fov44 | eva | 48.26s
+// verdict | "Kesimpulannya: tidak satu pun" → 'tidak' = paper | cerita | - | O(V(SO.x,1.05,SO.z-1.2),[0,1.0,.6],[0,.9,.5],[0, fov36 | paper | 50.02s
+// verdict2 | "laporan yang benar-benar berguna untuk" → 'berguna' = eva | cerita | stamp | O(SO,[1.4,1.5,2.4],[1.2,1.5,2],[0,1.5,-2.4]) fov42 | eva | 52.29s
+// verdict3 | "operasi intelijen." → 'intelijen' = paper | glide | - | O(V(SO.x,1.05,SO.z-1.2),[.5,.9,.6],[.45,.85,.5], fov36 | paper | 53.53s
+// closed | "Program sekitar dua puluh juta" → 'juta' = bar | cerita | - | O(BX,B(s.id)==='hq'?[16,1.2,20]:[-16,1.4,22],B(s fov46 | bar | 55.93s
+// closed2 | "dolar itu pun ditutup." → 'ditutup' = mon | glide | crash,click | O(BX,[-4.8,1.5,10.6],[-4.4,1.5,10],[-2,1.4,6]) fov42 | mon | 57.13s
+// game1 | "Bayangkan bayar orang pintar buat cari" → Opa | opa | pop | V(0,.06,0)) fov9 | Opa | -
+// game1b | "kunci motor... dua puluh tahun," → Opa | opa · glide | - |  fov9 | Opa | -
+// game2 | "kuncinya belum ketemu." → Opa | opa | squawk,whoosh | A('belum')-.2,s.t1+.1)),K=key.getWorldPosition(V fov9 | Opa | -
+// final1 | "Karena kadang, senjata rahasia paling aneh..." → Opa | opa · glide | - |  | Opa | -
+// final2 | "lahir dari takut ketinggalan." → Opa | opa | - | B(s.id)] | Opa | -
+// end | "" | penutup | - | - | - | -
+// @@EXPOSURE-END
 const S=[[0,'h1'],[A('untuk'),'h2'],[A('selama'),'h3'],
   [A('tahun',2),'y70'],[A('soviet',2),'y70b'],[A('amerika',2),'race'],[A('maka'),'name'],[A('belakangan'),'name2'],[A('konsepnya'),'concept'],[A('seseorang'),'sit'],[A('diberi'),'env'],[A('lalu'),'mind'],[A('dengan'),'mind2'],
   [A('dia'),'draw'],[A('bangunan'),'draw2'],[A('para'),'targets'],[A('sandera'),'targets2'],[A('kapal',2),'sub'],[A('markasnya'),'hq'],[A('atapnya'),'hq2'],[A('untungnya'),'luck'],[A('mirip'),'luck2'],
@@ -134,6 +173,13 @@ const SUBJ={
   hq:{say:'barak',at:subjBox(bar)}, hq2:{say:'bocor',at:subjBox(bar)}, eval:{say:'hasilnya',at:subjBox(...eva)}, eval2:{say:'ulang',at:subjBox(...eva)},
   verdict:{say:'tidak',at:subjBox(paper)}, verdict2:{say:'berguna',at:subjBox(...eva)}, verdict3:{say:'intelijen',at:subjBox(paper)}, closed:{say:'juta',at:subjBox(bar)}, closed2:{say:'ditutup',at:subjBox(mon)},
 };
+// QA_OK — ditinjau 6 Des 2026 (contact sheet + frame CAM): temuan qa-clip ini sengaja/positif palsu.
+//   PROP/CHAR = kotak-batas grup yang bertumpuk (deret kendaraan, bangunan latar, benda di dalam tenda/ruang, benda parkir di y −200)
+//   CAM = kamera di dalam kotak-batas grup besar (interior sengaja: tenda, kabin, terowongan; atau grup latar), frame dicek bersih
+//   EDGE = figuran di tepi frame pada shot rapat, bukan subjek
+const QA_OK={'*':[],
+  verdict2:["EDGE char:scholar"],
+  y70b:["EDGE char:engineer"]};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>{S.eerie(w,3,1);S.heartbeat(w+.3,3,.6)}],[A('untuk'),(S,w)=>S.pen(w,1.4,.9)],[A('soviet',1),(S,w)=>S.thud(w,.6)],[A('selama'),(S,w)=>S.pop(w)],

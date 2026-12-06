@@ -16,7 +16,7 @@ const kry=PK.cipherSculpture();scene.add(kry);
 const kryBase=document.createElement('canvas');kryBase.width=1024;kryBase.height=512;kryBase.getContext('2d').drawImage(kry.userData.canvas,0,0);
 let kryKey='';function paintKry(state){const key=JSON.stringify(state);if(key===kryKey)return;kryKey=key;const g=kry.userData.canvas.getContext('2d');g.drawImage(kryBase,0,0);
   ['K1','K2','K3','K4'].forEach((k,i)=>{const st=state[k];if(!st)return;g.fillStyle=st==='ok'?'rgba(80,230,140,.35)':st==='red'?'rgba(255,60,60,.45)':'rgba(255,230,120,.35)';g.fillRect(i*256,0,256,512);
-    g.font='900 64px Poppins, Arial';g.fillStyle=st==='ok'?'#1e7a3a':st==='red'?'#a01818':'#7a5a10';g.fillText(k,i*256+70,280)});
+    g.font='900 150px Poppins, Arial';g.lineWidth=14;g.strokeStyle='rgba(255,248,225,.9)';g.strokeText(k,i*256+28,320);g.fillStyle=st==='ok'?'#1e7a3a':st==='red'?'#a01818':'#7a5a10';g.fillText(k,i*256+28,320)});
   kry.userData.tex.needsUpdate=true}
 const upL=[[-2.5,.6,3],[2.5,.6,3]].map(([x,y,z])=>{const l=new THREE.SpotLight('#ffe2b0',90,14,.7,.6,1.3);l.position.set(x,y,z);l.target.position.set(x*.4,2.2,0);scene.add(l,l.target);return l});
 // ---- codebreakers' room (x=-60) ----
@@ -96,6 +96,47 @@ MUSIC_MODE='spy';PRESET_B='night';
 const PROPER=new Set(['jim','sanborn','cia','kryptos','k4','k5','smithsonian','s']);
 const FIX={'ka':'K','senborn':'Sanborn','kriptos':'Kryptos','smitsonian':'Smithsonian'};
 const t_hookEnd=A('tahun',2);
+// @@EXPOSURE — exposure sheet (tools/exposure.mjs; ditulis ulang otomatis, jangan diedit manual)
+// id | Narasi → Layar | Aksi | Suara | Kamera | Subjek | Momen puncak
+// h1 | "Kode ini tidak terpecahkan selama" → 'terpecahkan' = kry | cerita | whoosh,type | O(Z,[-4,1.4,3.6],[3.6,2.2,3.2],[0,2.2,0]) fov44 | kry | 0.92s
+// h1b | "tiga puluh lima tahun..." → 'tahun' = kry | cerita | - | O(Z,[-4,1.4,3.6],[3.6,2.2,3.2],[0,2.2,0]) fov44 | kry | 2.84s
+// h2 | "lalu jawabannya ketemu" → 'jawabannya' = ARB | flash-forward | creak,timpani | O(AR,[1.2,1.6,4.4],[1.0,1.55,4.0],[0,1.2,3]) fov38 | ARB | 3.80s
+// h3 | "di kardus arsip." → Opa | opa | pop | O(Z,[4.4,1.7,9.6],[4.1,1.7,9.2],[2.4,1.7,5.4]) fov40 | Opa | -
+// y90 | "Tahun 1990," → '1990' = kry | cerita | timpani | O(Z,[-14,8,20],[-11,7,17],[0,4,-4]) fov48 | kry | 6.20s
+// artist | "seniman Jim Senborn memasang" → 'senborn' = artistC | cerita | - | O(Z,[5.9,1.6,8.2],[5.5,1.6,7.8],[3.4,1.4,3.6]) fov40 | artistC | 8.60s
+// sc1 | "patung tembaga berbentuk huruf S di" → 'patung' = kry | glide | clang | O(Z,[-6,1.2,6],[-5,1.4,5.4],[0,2,0]) fov44 | kry | 9.56s
+// sc2 | "halaman markas Si Ai Ei." → 'markas' = BX([-22,0,-28],[22,16,-… | cerita | - | O(Z,[10,9,22],[8,8,20],[0,4,-10]) fov48 | BX([-22,0,-28],[22,16,-… | 11.88s
+// name | "Namanya Kriptos." → 'kriptos' = Y.kry | glide | - | O(Z,[0,2,9],[0,2.2,8],[0,3.4,0]) fov46 | Y.kry | 13.88s
+// letters | "Permukaannya dipenuhi ratusan huruf acak," → 'ratusan' = kry | cerita | type | O(Z,[-1.2,2.4,2.2],[1.0,2.5,2.0],[0,2.4,0]) fov34 | kry | 15.92s
+// parts | "terbagi empat bagian sandi." → 'bagian' = kry | cerita | beep | O(Z,[0,2.2,7],[0,2.2,6.4],[0,2.1,0]) fov44 | kry | 18.04s
+// solved1 | "Tahun 90-an, tiga bagian pertama" → 'pertama' = kry | glide | - | O(Z,[-2,2.2,6.4],[-1.6,2.2,6.0],[-.6,2.1,0]) fov42 | kry | 20.92s
+// solved2 | "berhasil dipecahkan." → 'dipecahkan' = cbC | cerita | beep | O(CB,[2.4,1.7,5],[2.2,1.7,4.6],[0,1.5,1]) fov42 | cbC | 21.96s
+// k4 | "Tapi bagian keempat, Ka empat," → 'keempat' = kry | cerita | beep | O(Z,[3.2,2.4,3.6],[2.9,2.4,3.3],[2.4,2.2,0]) fov36 | kry | 23.36s
+// n97 | "cuma sembilan puluh tujuh huruf..." → 'sembilan' = kry | glide | pop | O(Z,[3.8,2.6,5],[3.6,2.6,4.6],[2.4,2.6,0]) fov42 | kry | 25.12s
+// none | "dan tak ada yang bisa." → 'bisa' = cbC | cerita | - | O(CB,[1.6,1.6,4],[1.5,1.6,3.6],[0,1.4,.6]) fov38 | cbC | 27.43s
+// try1 | "Ahli sandi, agen intelijen," → 'ahli' = sch1,cbC | glide | - | O(CB,[-3,2.2,5],[-2.6,2.2,4.6],[0,1.4,-1.4]) fov44 | sch1,cbC | 27.96s
+// fans | "sampai ribuan penggemar teka-teki mencoba." → 'penggemar' = BX([-3.5,0,5.5],[3.5,1.… | cerita | - | O(Z,[0,3.4,14],[0,3,12],[0,1.6,4]) fov48 | BX([-3.5,0,5.5],[3.5,1.… | 30.84s
+// fail | "Semua gagal." → 'gagal' = cbC | cerita | thud | O(CB,[0,3.4,4],[0,3.2,3.6],[0,1.0,.5]) fov40 | cbC | 33.16s
+// y25 | "Tahun 2025," → '2025' = BX([AU.x-2,0,AU.z-2.5],… | cerita | timpani | O(AU,[0,2.2,9],[0,2.2,8],[0,3,0]) fov46 | BX([AU.x-2,0,AU.z-2.5],… | 34.36s
+// plan | "Senborn mau melelang jawabannya." → 'melelang' = auct | glide | - | O(AU,[2.4,1.7,5],[2.2,1.7,4.6],[0,1.6,-1]) fov40 | auct | 36.28s
+// research | "Lalu dua peneliti membuka arsip" → 'peneliti' = BX([AR.x-2,0,AR.z-2],[A… | cerita | creak | O(AR,[4,1.7,8],[3.6,1.7,7.4],[0,1.5,2]) fov44 | BX([AR.x-2,0,AR.z-2],[A… | 38.36s
+// museum | "sang seniman di museum Smitsonian." → 'smitsonian' = BX([AR.x-2,0,AR.z-10],[… | glide | - | O(AR,[-9,2.6,6],[-8,2.6,5],[2,1.6,-6]) fov46 | BX([AR.x-2,0,AR.z-10],[… | 40.84s
+// found1 | "Untungnya buat mereka," → 'untungnya' = BX([AR.x-1.5,0,AR.z+2.5… | cerita | - | O(AR,[2.6,1.9,7.4],[2.4,1.9,7.0],[0,1.3,3.4]) fov38 | BX([AR.x-1.5,0,AR.z+2.5… | 41.84s
+// found2 | "teks asli Ka empat terselip di sana." → 'terselip' = ARB | glide | timpani | O(AR,[.9,2.1,5.0],[.8,2.05,4.7],[0,1.4,3]) fov34 | ARB | 44.28s
+// sial | "Sialnya buat Senborn..." → Opa | opa | whoosh | O(AU,[2.6,1.7,6.6],[2.4,1.7,6.2],[.6,1.6,2.6]) fov42 | Opa | -
+// leak | "rahasianya ketahuan sebelum lelang." → 'ketahuan' = BX([AR.x-1.5,.5,AR.z+1.… | cerita | - | O(AR,[3,3.2,7],[2.6,3.4,6.4],[0,2.2,3]) fov44 | BX([AR.x-1.5,.5,AR.z+1.… | 47.64s
+// seal | "Arsip itu langsung disegel sampai" → 'disegel' = BX([AR.x+11,1,AR.z-10.5… | glide | clang,thud | O(AR,[12,1.6,-4.6],[12,1.7,-5.2],[12,2,-9.8]) fov42 | BX([AR.x+11,1,AR.z-10.5… | 50.16s
+// y75 | "tahun 2075." → '2075' = BX([AR.x+11,1,AR.z-10.5… | cerita | timpani | O(AR,[12,2.2,-2],[12,2.4,-2.8],[12,3.2,-9.8]) fov46 | BX([AR.x+11,1,AR.z-10.5… | 51.24s
+// cw1 | "Bayangkan begadang mengerjakan teka-teki sila…" → Opa | opa | pop,pen | O(Z,[4.2,1.9,10.4],[4.1,1.85,9.9],[3.15,1.3,4.9] fov44 | Opa | -
+// cw2 | "lalu kunci jawabannya ada di laci meja guru." → Opa | opa | creak | A('laci')-.5,A('laci')+.4)) fov40 | Opa | -
+// auction | "Lelangnya tetap jalan, laku" → 'lelangnya' = auct | cerita | thud,clang | O(AU,[1.6,1.6,3.4],[1.5,1.6,3.0],[.3,1.3,-.9]) fov38 | auct | 58.52s
+// usd | "hampir satu juta dolar." → 'juta' = auct | glide | timpani | O(AU,[0,2.4,9],[0,2.6,8],[0,3.2,0]) fov46 | auct | 61.08s
+// k5 | "Dan masih ada Ka lima, yang belum pernah dium…" → 'lima' = kry | cerita | wail,whoosh | O(Z,[-2,2.0,8],[-1.8,2.0,7.4],[0,2.2,0]) fov44 | kry | 62.68s
+// final1 | "Karena kadang, kode paling" → Opa | opa · glide | - | O(Z,[4.4,1.7,9.6],[4.1,1.7,9.2],[2.4,1.6,5.4]) fov40 | Opa | -
+// final2 | "kuat... kalah oleh" → Opa | opa | - | O(Z,[3.6,1.8,8.4],[3.5,1.8,8.1],[2.4,1.8,5.4]) fov36 | Opa | -
+// final3 | "kertas yang lupa dibuang." → Opa | opa | - | HOSTCAM (Opa) | Opa | -
+// end | "" | penutup | - | - | - | -
+// @@EXPOSURE-END
 const S=[[0,'h1'],[A('tiga',1),'h1b'],[A('lalu',1),'h2'],[A('di',1),'h3'],
   [A('tahun',2),'y90'],[A('seniman',1),'artist'],[A('patung'),'sc1'],[A('halaman'),'sc2'],[A('namanya'),'name'],[A('permukaannya'),'letters'],[A('terbagi'),'parts'],
   [A('tahun',3),'solved1'],[A('berhasil'),'solved2'],[A('tapi'),'k4'],[A('cuma'),'n97'],[A('dan',1),'none'],[A('ahli'),'try1'],[A('sampai',1),'fans'],[A('semua'),'fail'],
@@ -169,6 +210,13 @@ const SUBJ={
   leak:{say:'ketahuan',at:BX([AR.x-1.5,.5,AR.z+1.5],[AR.x+1.5,2.5,AR.z+4.5])}, seal:{say:'disegel',at:BX([AR.x+11,1,AR.z-10.5],[AR.x+13,3,AR.z-9])}, y75:{say:'2075',at:BX([AR.x+11,1,AR.z-10.5],[AR.x+13,3,AR.z-9])},
   auction:{say:'lelangnya',at:subjBox(auct)}, usd:{say:'juta',at:subjBox(auct)}, k5:{say:'lima',n:2,at:subjBox(kry)},
 };
+// QA_OK — ditinjau 6 Des 2026 (contact sheet + frame CAM): temuan qa-clip ini sengaja/positif palsu.
+//   PROP/CHAR = kotak-batas grup yang bertumpuk (deret kendaraan, bangunan latar, benda di dalam tenda/ruang, benda parkir di y −200)
+//   CAM = kamera di dalam kotak-batas grup besar (interior sengaja: tenda, kabin, terowongan; atau grup latar), frame dicek bersih
+//   EDGE = figuran di tepi frame pada shot rapat, bukan subjek
+const QA_OK={'*':["PROP Group@0,0,0 × cipherSculpture@0,0,0", "PROP Group@58,0,2 × Group@58,0,2", "PROP Mesh@-7,0,-4 × Mesh@-7,0,-4", "PROP archiveShelf@55,0,-1 × Group@54,0,-1"],
+  found1:["EDGE char:scholar"],
+  try1:["EDGE char:tech"]};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>{S.whoosh(w);S.type(w+.2,10)}],[A('lalu',1)+.3,(S,w)=>{S.creak(w,.5);S.timpani(w+.2)}],[A('di',1),(S,w)=>S.pop(w)],[t_hookEnd-.05,(S,w)=>S.whoosh(w)],[A('1990'),(S,w)=>S.timpani(w)],

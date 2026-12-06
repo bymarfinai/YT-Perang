@@ -73,6 +73,46 @@ MUSIC_MODE='march';PRESET_B='sea';
 const PROPER=new Set(['perang','dunia','pertama','jerman','inggris','norman','wilkinson','amerika']);
 const FIX={'wilkinsen':'Wilkinson','dezel':'dazzle','dezel.':'dazzle.'};
 const t_hookEnd=A('tahun');
+// @@EXPOSURE — exposure sheet (tools/exposure.mjs; ditulis ulang otomatis, jangan diedit manual)
+// id | Narasi → Layar | Aksi | Suara | Kamera | Subjek | Momen puncak
+// h1 | "Kapal perang ini sengaja dicat" → 'kapal' = dz | flash-forward | torpedo,whoosh | O(D,[-16,1.2,22],[-9,1.0,16],[-3,.2,6]) fov42 | dz | 0.00s
+// h1b | "belang-belang..." → 'belang-belang' = dz | glide | - | O(D,[-7,2.6,9],[-6,2.6,8],[0,2.5,0]) fov42 | dz | 1.82s
+// h2 | "supaya musuh" → 'musuh' = dz | cerita | ping,click |  | dz | 3.49s
+// h3 | "salah tebak arahnya." → Opa | opa | splash,pop |  | Opa | -
+// y17 | "Tahun 1917," → '1917' = Y.y17 | cerita | timpani,horn | O(G,[26,1.1,30],[20,1.3,25],[0,4,0]) fov44 | Y.y17 | 5.71s
+// y17b | "Perang Dunia Pertama. Kapal" → 'dunia' = grey | glide | - | O(G,[10,2,14],[8,2.2,12],[0,3,0]) fov44 | grey | 7.53s
+// hunt | "selam Jerman memburu kapal Inggris. Di" → 'memburu' = grey | cerita | underwater,ping | O(scopeP(t),[-3,.6,5],[-2.2,.7,4],[8,1.8,-6]) fov40 | grey | 9.79s
+// sink | "puncaknya, hampir delapan kapal" → 'delapan' = grey | cerita | creak | O(G,[16,.7,18],[12,.9,14],[0,3.2,0]) fov44 | grey | 12.69s
+// sink2 | "tenggelam dalam sehari." → 'tenggelam' = grey | glide | boom,splashBig,thud | O(G,[8,1,9],[7,1.2,8],[0,2,0]) fov44 | grey | 13.48s
+// open | "Laut terlalu terbuka untuk bersembunyi." → 'terbuka' = grey | cerita | wind | O(G,[-10,26,34],[-6,30,38],[0,0,0]) fov50 | grey | 15.88s
+// artist | "Lalu pelukis laut Norman" → 'pelukis' = artist | cerita | paper,pen | O(RM,[1.6,1.8,5.4],[1.2,1.8,4.6],[-1.4,1.4,-1.6] fov44 | artist | 17.96s
+// artist2 | "Wilkinson punya ide terbalik:" → 'wilkinson' = artist | glide | - | O(RM,[-.4,1.7,2.4],[-.6,1.7,2],[-1.6,1.5,-.8]) fov40 | artist | 19.12s
+// idea | "jangan sembunyikan kapalnya..." → Opa | opa | pop | V(.12,.32,-.25)) fov9 | Opa | -
+// idea2 | "bikin bingung." → Opa | opa · glide | pop | V(.12,.32,-.25)) fov9 | Opa | -
+// paint | "Lambung kapal dicat garis zig-zag," → 'zig-zag' = model | cerita | pen,paper | O(V(RM.x+.6,1.05,RM.z-2.2),[.9,.5,1.5],[.5,.35,1 fov36 | model | 25.89s
+// paint2 | "kotak, dan lengkungan warna" → 'lengkungan' = model | glide | - | O(PT,[-.6,.3,.9],[-.4,.25,.7],[0,0,0]) fov36 | model | 27.21s
+// hero | "kontras." → 'kontras' = dz | cerita | horn,waves | O(D,[30,1.2,12],[4,1.0,18],[0,3.4,0]) fov44 | dz | 28.14s
+// scopeA | "Dari periskop," → 'periskop' = scope | cerita | ping | O(scopeP(t),[2.5,1.2,3.5],[2.2,1.2,3],[0,1.2,0]) fov40 | scope | 29.25s
+// scope1 | "haluan dan buritan jadi sulit dibedakan." → 'haluan' = dz | cerita | - |  | dz | 29.89s
+// scope2 | "Kecepatan dan arahnya sulit ditebak." → 'kecepatan' = dz | cerita | click | V(-60,1.3+Math.sin(t*1.3)*.25,55)) fov34 | dz | 32.55s
+// aim | "Padahal torpedo harus dibidik ke" → 'torpedo' = dz | cerita | pop | LEAD(t),S0=scopeP(t),L=D.clone().lerp(F,.45) fov36 | dz | 35.39s
+// aim2 | "posisi kapal beberapa saat ke depan." → 'depan' = dz | glide | - | LEAD(t),L=D.clone().lerp(F,.45) fov36 | dz | 38.63s
+// miss | "Salah tebak sedikit... torpedonya lewat." → 'salah' = dz | cerita | torpedo,whoosh,splash,pop | - | dz | 39.34s
+// fleet | "Untungnya, idenya disetujui, dan" → 'disetujui' = dz | cerita | timpani,horn | O(D,[34,14,40],[24,11,32],[0,1,-14]) fov48 | dz | 43.46s
+// fleet2 | "lebih dari dua ribu kapal" → 'ribu' = dz | glide | thud | O(D,[-20,4,30],[-16,3.6,26],[0,3,0]) fov46 | dz | 45.34s
+// fleet3 | "Inggris dicat dazzle." → 'dazzle' = dz2 | glide | - | O(D,[40,3,10],[36,3,12],[-18,2,-26]) fov46 | dz2 | 46.80s
+// usa | "Amerika ikut meniru." → 'amerika' = dz3 | cerita | horn | O(dz3P(t),[14,3,-16],[10,2.6,-13],[0,3,0]) fov44 | dz3 | 47.55s
+// sial | "Sialnya... sampai sekarang" → Opa | opa | whoosh |  | Opa | -
+// debate | "para ahli masih berdebat," → 'ahli' = sch | cerita | crowd | O(RM,[-.6,1.8,5.6],[-.4,1.8,4.8],[.4,1.4,-1.8]) fov44 | sch | 51.30s
+// debate2 | "seberapa besar sebenarnya efeknya." → 'efeknya' = sch[0] | glide | - | O(RM,[1.2,1.6,3.1],[1,1.6,2.7],[-.6,1.4,-1]) fov40 | sch[0] | 54.03s
+// game1 | "Bayangkan zebra di padang rumput..." → Opa | opa | pop | V(0,.04,0)) fov9 | Opa | -
+// game2 | "singa melihatnya, tapi" → Opa | opa | growl | A('ekor')-.3,s.t1+.1)),L=TM.clone().add(V(-.12,. fov9 | Opa | -
+// game2b | "bingung mana kepala, mana ekor." → Opa | opa | whoosh | A('ekor')-.3,s.t1+.1)),L=TM.clone().add(V(-.12,. fov9 | Opa | -
+// final1 | "Karena kadang, cara terbaik bertahan..." → Opa | opa | - |  | Opa | -
+// final1b | "bukan bersembunyi, tapi" → Opa | opa | - |  | Opa | -
+// final2 | "membingungkan." → Opa | opa | pop | B(s.id)] | Opa | -
+// end | "" | penutup | - | - | - | -
+// @@EXPOSURE-END
 const S=[[0,'h1'],[A('belang-belang'),'h1b'],[A('supaya'),'h2'],[A('salah',1),'h3'],
   [A('tahun'),'y17'],[A('perang',2),'y17b'],[A('selam'),'hunt'],[A('puncaknya'),'sink'],[A('tenggelam'),'sink2'],[A('laut',1),'open'],
   [A('lalu'),'artist'],[A('wilkinson'),'artist2'],[A('jangan'),'idea'],[A('bikin'),'idea2'],[A('lambung'),'paint'],[A('kotak'),'paint2'],[A('kontras'),'hero'],

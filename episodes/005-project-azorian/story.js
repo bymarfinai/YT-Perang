@@ -93,6 +93,48 @@ MUSIC_MODE='spy';PRESET_B='sea';
 const PROPER=new Set(['cia','soviet','samudra','pasifik','howard','hughes','glomar','explorer','clementine','juli','amerika','k-129']);
 const FIX={'hawerd':'Howard','hyuz':'Hughes','eksplorer':'Explorer','klementain':'Clementine'};
 const t_hookEnd=A('tahun');
+// @@EXPOSURE — exposure sheet (tools/exposure.mjs; ditulis ulang otomatis, jangan diedit manual)
+// id | Narasi → Layar | Aksi | Suara | Kamera | Subjek | Momen puncak
+// h1 | "Si Ai Ei pernah bikin kapal tambang palsu..." → 'kapal' = clawG | flash-forward | whoosh,creak | P3([15,BED_Y+3,15],[14,BED_Y+2.8,14],sp) fov50 | clawG | 1.40s
+// h2 | "buat nyolong kapal selam Soviet" → 'nyolong' = sub | cerita | clang,thud | P3([-7,BED_Y+1.5,6],[-6.5,BED_Y+1.8,5.5],sp) fov46 | sub | 2.84s
+// h3 | "dari dasar laut." → Opa | opa | pop | P3([3.2,1.7,24.2],[2.9,1.7,23.8],sp) fov40 | Opa | -
+// y68 | "Tahun 1968," → '1968' = BX([-6,0,-6],[6,5,6]) | cerita | timpani | P3([-30,9,40],[-24,8,34],sp) fov46 | BX([-6,0,-6],[6,5,6]) | 5.64s
+// y68b | "kapal selam rudal Soviet" → 'kapal' = BX([-6,0,-6],[6,5,6]) | cerita | - | P3([-30,9,40],[-24,8,34],sp) fov46 | BX([-6,0,-6],[6,5,6]) | 7.72s
+// sink | "Ka seratus dua puluh sembilan tenggelam di" → 'tenggelam' = sub | cerita | splash,creak | P3([12,-10,10],[11,-14,9],sp) fov46 | sub | 10.48s
+// pac | "Samudra Pasifik." → 'pasifik' = BX([-20,-1,-20],[20,2,2… | cerita | - | P3([-60,40,60],[-50,36,50],sp) fov50 | BX([-20,-1,-20],[20,2,2… | 11.56s
+// depth | "Kedalamannya hampir lima kilometer." → 'kilometer' = sub | cerita | timpani | P3([6,-8,6],[6,-48,6],sp) fov50 | sub | 13.56s
+// search | "Soviet gagal menemukannya." → 'gagal' = search2 | cerita | beep | P3([-20,8,40],[-19,8.5,37],sp) fov42 | search2 | 14.84s
+// found | "Amerika berhasil." → 'berhasil' = ship | cerita | beep,ping | P3([6,10,30],[5,9,28],sp) fov44 | ship | 16.76s
+// problem | "Masalahnya, bagaimana mengangkatnya diam-diam?" → Opa | opa · glide | pop | P3([3.0,1.7,24.4],[2.7,1.7,24.0],sp) fov40 | Opa | -
+// reveal | "Jawabannya:" → 'jawabannya' = ship | cerita | whoosh | P3([60,14,40],[48,10,32],sp) fov44 | ship | 20.28s
+// tycoon | "miliarder Hawerd Hyuz pura-pura" → 'miliarder' = tycoon | cerita | pop | P3([PR.x+3.4,1.7,PR.z+5.8],[PR.x+3.0,1.7,PR.z+5… fov40 | tycoon | 21.32s
+// mining | "membangun kapal penambang" → 'penambang' = BX([15,BED_Y-.5,11],[21… | cerita | - | P3([24,BED_Y+1.6,22],[23,BED_Y+1.5,21],sp) fov42 | BX([15,BED_Y-.5,11],[21… | 24.12s
+// mining2 | "nodul mangan di dasar laut." → 'nodul' = BX([18,BED_Y-.5,11],[22… | glide | - | P3([17,BED_Y+.9,17],[17.3,BED_Y+.8,16.6],sp) fov36 | BX([18,BED_Y-.5,11],[22… | 24.64s
+// title | "Namanya Hyuz Glomar Eksplorer." → 'glomar' = ship | cerita | timpani | P3([40,6,26],[34,5,22],sp) fov46 | ship | 27.48s
+// pool | "Di perutnya tersembunyi" → 'perutnya' = clawG | cerita | creak | P3([8,-9,6],[7,-8,5],sp) fov46 | clawG | 29.00s
+// clem | "capit raksasa bernama Klementain." → 'klementain' = clawG | glide | - | P3([5,-6,5],[4.4,-5.6,4.4],sp) fov46 | clawG | 31.48s
+// y74 | "Juli 1974," → '1974' = ship | cerita | timpani | P3([-50,12,30],[-42,10,26],sp) fov46 | ship | 33.00s
+// arrive | "kapal itu tiba di lokasi..." → 'tiba' = ship | cerita | - | P3([62,7,34],[56,6.5,30],sp) fov44 | ship | 35.56s
+// watch | "sementara kapal Soviet" → 'soviet' = watcher | cerita | - | P3([21,3.6,-15],[21.6,3.6,-15.8],sp) fov38 | watcher | 37.88s
+// watch2 | "mengawasi dari dekat." → 'dekat' = ship | cerita | click | V(31,5.2,-25.6) fov22 | ship | 39.16s
+// pipe | "Pipa baja diturunkan berkilo-kilometer," → 'pipa' = clawG | cerita | creak | P3([10,-20,10],[9,-26,9],sp) fov48 | clawG | 39.72s
+// grab | "capit mencengkeram bangkai kapal selam." → 'mencengkeram' = clawG | cerita | - | P3([-9,BED_Y+3,7],[-8,BED_Y+2.6,6],sp) fov46 | clawG | 42.80s
+// lift | "Untungnya, bagian depannya terangkat." → 'terangkat' = clawG | cerita | - | P3([12,BED_Y+2,12],[12,c.y-3,12],sp) fov48 | clawG | 46.32s
+// strain | "Sialnya... di tengah jalan" → 'tengah' = clawG | glide | creak | V(11,c.y-2.5,13) fov40 | clawG | 48.36s
+// snap | "sebagian capit patah, dan" → 'patah' = clawG | cerita | - | V(-13,c.y-3,11) fov44 | clawG | 49.92s
+// fall | "sebagian besar bangkai jatuh lagi ke dasar la…" → 'jatuh' = sub | cerita | thud | At(t) fov48 | sub | 52.04s
+// machine1 | "Bayangkan main mesin capit boneka..." → Opa | opa | pop,beep,crank,click | P3([1.35,1.8,26.4],[1.3,1.8,25.8],sp) fov42 | Opa | -
+// machine2 | "dengan taruhan perang dingin." → Opa | opa · glide | thud | P3([2.65,2.35,21.1],[2.55,2.3,20.8],sp) fov38 | Opa | -
+// cost | "Biayanya sekitar delapan ratus juta dolar." → 'juta' = Y.usd | cerita | timpani | P3([-20,10,26],[-16,8,22],sp) fov46 | Y.usd | 59.64s
+// press1 | "Saat wartawan bertanya, Si Ai Ei menjawab den…" → 'wartawan' = spoke | cerita | click | P3([PR.x+4.8,1.9,PR.z+7],[PR.x+4.4,1.9,PR.z+6.4… fov42 | spoke | 60.88s
+// press2 | "kalimat yang kini terkenal:" → 'kalimat' = spoke | glide | - | P3([PR.x+.6,1.7,PR.z+2.6],[PR.x+.5,1.7,PR.z+2.2… fov36 | spoke | 63.32s
+// quote1 | "kami tidak bisa membenarkan..." → 'kami' = spoke | cerita | thud,pop | P3([PR.x+.6,2.2,PR.z+5.8],[PR.x+.55,2.2,PR.z+5.… fov44 | spoke | 65.04s
+// quote2 | "atau membantah." → 'membantah' = BX([PR.x-.3,2.2,PR.z-1]… | glide | thud,whoosh | P3([PR.x+.4,2.6,PR.z+4.0],[PR.x+.35,2.6,PR.z+3.… fov38 | BX([PR.x-.3,2.2,PR.z-1]… | 67.32s
+// final1 | "Karena kadang," → Opa | opa | - | P3([3.0,1.7,24.4],[2.7,1.7,24.0],sp) fov40 | Opa | -
+// final2 | "rahasia terbaik..." → Opa | opa · glide | - | P3([1.8,2.2,23.4],[1.7,2.2,23.1],sp) fov36 | Opa | -
+// final3 | "disembunyikan di depan mata." → Opa | opa | - | HOSTCAM (Opa) | Opa | -
+// end | "" | penutup | - | - | - | -
+// @@EXPOSURE-END
 const S=[[0,'h1'],[A('buat'),'h2'],[A('dari',1),'h3'],
   [A('tahun'),'y68'],[A('kapal',3),'y68b'],[A('ka'),'sink'],[A('samudra'),'pac'],[A('kedalamannya'),'depth'],[A('soviet',3),'search'],[A('amerika'),'found'],
   [A('masalahnya'),'problem'],[A('jawabannya'),'reveal'],[A('miliarder'),'tycoon'],[A('membangun'),'mining'],[A('nodul'),'mining2'],[A('namanya'),'title'],
@@ -177,6 +219,11 @@ const SUBJ={
   pipe:{say:'pipa',at:subjBox(clawG)}, grab:{say:'mencengkeram',at:subjBox(clawG)}, lift:{say:'terangkat',at:subjBox(clawG)}, strain:{say:'tengah',at:subjBox(clawG)}, snap:{say:'patah',at:subjBox(clawG)}, fall:{say:'jatuh',at:subjBox(sub)},
   cost:{say:'juta',at:subjBox(Y.usd)}, press1:{say:'wartawan',at:subjBox(spoke)}, press2:{say:'kalimat',at:subjBox(spoke)}, quote1:{say:'kami',at:subjBox(spoke)}, quote2:{say:'membantah',at:BX([PR.x-.3,2.2,PR.z-1],[PR.x+.7,3.2,PR.z-.2])},
 };
+// QA_OK — ditinjau 6 Des 2026 (contact sheet + frame CAM): temuan qa-clip ini sengaja/positif palsu.
+//   PROP/CHAR = kotak-batas grup yang bertumpuk (deret kendaraan, bangunan latar, benda di dalam tenda/ruang, benda parkir di y −200)
+//   CAM = kamera di dalam kotak-batas grup besar (interior sengaja: tenda, kabin, terowongan; atau grup latar), frame dicek bersih
+//   EDGE = figuran di tepi frame pada shot rapat, bukan subjek
+const QA_OK={'*':["CAM  in trawler@30,-0,-26", "CHAR char:scout menembus trawler@30,-0,-26", "PROP Group@-5,-46,0 × claw@0,-42,0", "PROP claw@0,-2,0 × Group@0,1,0", "PROP claw@0,-29,0 × Group@0,-26,0", "PROP claw@0,-42,0 × Group@0,-40,0", "PROP claw@0,-47,0 × Group@0,-44,0", "PROP claw@0,-51,0 × Group@0,-48,0", "PROP claw@0,-53,0 × Group@0,-50,0", "PROP claw@0,-56,0 × Group@0,-53,0", "PROP drillShip@0,-0,0 × Group@0,1,0", "PROP drillShip@0,-0,0 × claw@0,-2,0", "PROP drillShip@0,-1,0 × Group@0,1,0", "PROP drillShip@0,-1,0 × claw@0,-2,0", "PROP submarine@0,-51,0 × claw@0,-47,0", "PROP submarine@0,-57,0 × claw@0,-53,0", "PROP submarine@0,-59,0 × claw@0,-56,0", "PROP submarine@4,-46,0 × Group@-5,-46,0", "PROP submarine@4,-46,0 × claw@0,-42,0"]};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>{S.whoosh(w);S.creak(w+.3,1)}],[A('buat')+.3,(S,w)=>{S.clang(w,180,1);S.thud(w,.8)}],[A('dari',1),(S,w)=>S.pop(w)],[t_hookEnd-.05,(S,w)=>S.whoosh(w)],

@@ -37,7 +37,7 @@ flagUS2.position.set(DT.x+14,6.2,DT.z-6);scene.add(flagUS2);{const p=mesh(new TH
 // ---- Turkish assembly hall (-80,40): Transit-style van with seats ----
 const TK=V(-80,0,40);const hall=PK.hangar({w:16,l:18,h:6});hall.position.set(TK.x,0,TK.z-4);scene.add(hall);
 {const fl=mesh(new THREE.PlaneGeometry(16,20).rotateX(-Math.PI/2),M(rep(TX.concrete,8,8),'#b0aca2'),false,true);fl.position.set(TK.x,.05,TK.z-3);scene.add(fl)}
-const tVan=PK.compactVan({color:'#e8e8ea'});tVan.position.set(TK.x,0,TK.z);tVan.rotation.y=.5;scene.add(tVan);
+const tVan=PK.compactVan({color:'#e8e8ea',open:true});tVan.position.set(TK.x,0,TK.z);tVan.rotation.y=.5;scene.add(tVan);
 const tkL=new THREE.SpotLight('#fff2d6',140,22,.6,.5,1.2);tkL.position.set(TK.x+2,7,TK.z+5);tkL.target.position.set(TK.x,1,TK.z);scene.add(tkL,tkL.target);
 // ---- Baltimore port (separate level y=-200) ----
 const SY=-200,PT=V(0,SY,0),QY=SY+2;
@@ -88,6 +88,45 @@ MUSIC_MODE='comic';PRESET_B='day';
 const PROPER=new Set(['amerika','eropa','jerman','prancis','presiden','lyndon','johnson','volkswagen','chicken','tax','detroit','ford','transit','connect','turki','baltimore','desember']);
 const FIX={'ciken':'Chicken','teks':'Tax','ditroit':'Detroit','boltimor':'Baltimore','lindon':'Lyndon','jonson':'Johnson','trensit':'Transit','konek':'Connect','cicken':'Chicken','taks':'Tax','folkswagen':'Volkswagen','baltimor':'Baltimore'};
 const t_hookEnd=A('awal');
+// @@EXPOSURE — exposure sheet (tools/exposure.mjs; ditulis ulang otomatis, jangan diedit manual)
+// id | Narasi → Layar | Aksi | Suara | Kamera | Subjek | Momen puncak
+// h1 | "Gara-gara ayam..." → 'gara-gara' = H1B | flash-forward | whoosh,squawk | - | H1B | 0.12s
+// h2 | "pikap impor di Amerika kena" → 'impor' = hookPick | cerita | whoosh | P3([HP.x+5.4,QY+2.2,HP.z+6.4],[HP.x+6.6,QY+3.4,… fov44 | hookPick | 1.72s
+// h3 | "pajak dua puluh lima persen." → Opa | opa | thud,clang | HOSTCAM (Opa) | Opa | -
+// h4 | "Sampai hari ini." → 'hari' = hookPick | glide | timpani | P3([HP.x-5,QY+2.4,HP.z+7],[HP.x-4.6,QY+2.4,HP.z… fov44 | hookPick | 5.08s
+// y60 | "Awal tahun 60-an, ayam beku murah" → 'beku' = EUB | cerita | timpani | O(EU,[6,5,16],[4.6,4,13],[0,2.6,-3]) fov48 | EUB | 7.72s
+// y60b | "dari Amerika membanjiri Eropa." → 'eropa' = EUB | glide | pop | O(EU,[-6,2,10],[-5,2.2,9],[0,1,0]) fov46 | EUB | 9.64s
+// protest | "Peternak Jerman dan Prancis protes," → 'protes' = farm | cerita | squawk | O(EU,[.4,1.7,6.4],[.3,1.7,5.6],[0,1.3,0]) fov44 | farm | 11.88s
+// eu | "lalu Eropa menaikkan tarif ayam Amerika." → Opa | opa | clang,whoosh | HOSTCAM (Opa) | Opa | -
+// y63 | "Amerika membalas." → 'membalas' = capitol | cerita | - | O(WA,[-9,1.6,7],[-7.5,2,5.8],[0,7.2,-8]) fov54 | capitol | 15.96s
+// y63b | "Desember 1963," → 'desember' = capitol | glide | timpani | O(WA,[4,1.6,8],[3.4,1.7,7],[0,4,-8]) fov50 | capitol | 17.08s
+// lbj | "Presiden Lindon Jonson memasang tarif dua pul…" → 'presiden' = lbj | cerita | scrape | O(WA,[.6,1.7,4.6],[.5,1.65,4.0],[0,1.3,0]) fov42 | lbj | 19.48s
+// list | "tepung kentang, brendi, dan..." → 'tepung' = DST | cerita | click,thud,clang | O(Z,[3.75,1.85,10.6],[3.72,1.83,10.3],[3.5,1.45, fov40 | DST | 22.60s
+// list2 | "truk ringan." → 'truk' = DST | glide | thud,clang,pop | O(Z,[3.4,1.7,9.8],[3.42,1.68,9.6],[3.5,1.45,8.0] fov40 | DST | 24.84s
+// vw | "Sasaran utamanya mobil pikap dan mobil boks" → 'pikap' = vwBus | cerita | - | O(EU,[-.6,1.7,11.4],[.4,1.75,10.6],[0,1.1,2.5]) fov44 | vwBus | 27.16s
+// vw2 | "Folkswagen dari Jerman." → 'folkswagen' = vwBus | glide | - | O(EU,[-6,1.4,8.6],[-5.4,1.4,7.8],[-1.25,1,2.2]) fov44 | vwBus | 28.28s
+// lift | "Belakangan, tarif yang lain dicabut." → Opa | opa | scrape,thud,clang | HOSTCAM (Opa) | Opa | -
+// stay | "Tapi tarif truknya bertahan" → 'bertahan' = lotPicks | cerita | - | O(DT,[-6,1.6,9],[-6.6,1.7,8.2],[-12,1.3,-3]) fov42 | lotPicks | 33.40s
+// stay2 | "sampai sekarang." → 'sekarang' = lotPicks | cerita | thud | O(DT,[-8,1.2,4],[-8.4,1.2,3.4],[-12,1.1,-3]) fov44 | lotPicks | 34.20s
+// name | "Namanya: Ciken Teks." → 'teks' = Y.ct | glide | - | O(DT,[0,1.5,14],[0,1.7,12.8],[0,3.9,0]) fov46 | Y.ct | 36.04s
+// detroit | "Untungnya buat pabrik Ditroit," → 'ditroit' = fac | cerita | - | O(DT,[18,9,20],[14,8,16],[0,1,-2]) fov46 | fac | 37.96s
+// detroit2 | "pasar pikap Amerika praktis jadi milik mereka." → 'pikap' = lotPicks | glide | - | O(DT,[-6,2,12],[-5,2,10.5],[0,1,0]) fov46 | lotPicks | 38.92s
+// sial | "Sialnya... mereka sendiri ikut repot." → Opa | opa | whoosh | HOSTCAM (Opa) | Opa | -
+// transit | "Ford merakit van Trensit Konek di Turki" → 'merakit' = tVan | cerita | - | O(TK,[5.4,2.5,10.2],[4.5,2.4,9.2],[0,1.0,0]) fov42 | tVan | 44.60s
+// transit2 | "lengkap dengan kursi belakang dan jendela," → 'kursi' = tVan | glide | creak | O(TK,[1.25,1.55,2.95],[1.05,1.5,2.5],[-.53,.95,. fov48 | tVan | 47.16s
+// loophole | "supaya masuk sebagai mobil penumpang yang" → Opa | opa | pop | HOSTCAM (Opa) | Opa | -
+// loophole2 | "tarifnya cuma dua koma lima persen." → 'tarifnya' = tVan | cerita | pop | O(TK,[6.5,2.2,8.5],[5.8,2.2,7.6],[0,1,0]) fov44 | tVan | 50.68s
+// port | "Begitu tiba di pelabuhan Boltimor," → 'pelabuhan' = roro | cerita | - | O(PT,[44,11,5],[38,9.5,4],[0,2,2]) fov46 | roro | 53.56s
+// rip | "kursinya dicopot dan dihancurkan." → 'dicopot' = workers[0],workers[2] | cerita | creak,static,scrape | P3([PT.x+3.6,QY+1.8,PT.z+5.2],[PT.x+3.4,QY+1.8,… fov44 | workers[0],workers[2] | 55.24s
+// fine | "Ujungnya, Ford membayar tiga ratus enam puluh…" → 'tiga' = Y.fine | cerita | - | P3([PT.x+5.2,QY+1.7,PT.z+8.4],[PT.x+4.6,QY+1.9,… fov46 | Y.fine | 58.60s
+// fine2 | "juta dolar" → 'dolar' = Y.fine | glide | clang | P3([PT.x-3,QY+2,PT.z+7],[PT.x-2.6,QY+2.1,PT.z+6… fov46 | Y.fine | 60.28s
+// settle | "untuk menyelesaikan kasusnya." → Opa | opa | - | HOSTCAM (Opa) | Opa | -
+// game1 | "Bayangkan beli sepatu..." → Opa | opa · glide | pop | HOSTCAM (Opa) | Opa | -
+// game2 | "lalu langsung membuang talinya biar lolos paj…" → Opa | opa | scrape,whoosh | HOSTCAM (Opa) | Opa | -
+// final1 | "Karena kadang, perang dagang..." → Opa | opa | - | HOSTCAM (Opa) | Opa | -
+// final2 | "umurnya lebih panjang dari pemicunya." → Opa | opa | - | O(Z,[3.3,1.85,12.2],[3.25,1.85,12.0],[2.95,1.95, fov36 | Opa | -
+// end | "" | penutup | - | - | - | -
+// @@EXPOSURE-END
 const S=[[0,'h1'],[A('pikap',1),'h2'],[A('pajak'),'h3'],[A('sampai'),'h4'],
   [A('awal'),'y60'],[A('dari',1),'y60b'],[A('peternak'),'protest'],[A('lalu',1),'eu'],[A('amerika',4),'y63'],[A('desember'),'y63b'],[A('presiden'),'lbj'],[A('tepung'),'list'],[A('truk'),'list2'],[A('sasaran'),'vw'],[A('folkswagen'),'vw2'],
   [A('belakangan'),'lift'],[A('tapi'),'stay'],[A('sampai',2),'stay2'],[A('namanya'),'name'],[A('untungnya'),'detroit'],[A('pasar'),'detroit2'],[A('sialnya'),'sial'],[A('ford',1),'transit'],[A('lengkap'),'transit2'],[A('supaya'),'loophole'],[A('tarifnya'),'loophole2'],
@@ -137,7 +176,7 @@ function rig(t){
     case 'stay2': O(DT,[-8,1.2,4],[-8.4,1.2,3.4],[-12,1.1,-3]);r.fov=44;break;
     case 'vw2': O(EU,[-6,1.4,8.6],[-5.4,1.4,7.8],[-1.25,1,2.2]);r.fov=44;break;
     case 'detroit2': O(DT,[-6,2,12],[-5,2,10.5],[0,1,0]);r.fov=46;break;
-    case 'transit2': O(TK,[-3,1.6,4],[-2.6,1.6,3.4],[0,1,0]);r.fov=44;break;
+    case 'transit2': O(TK,[1.25,1.55,2.95],[1.05,1.5,2.5],[-.53,.95,.29]);r.fov=48;break;
     case 'loophole2': O(TK,[6.5,2.2,8.5],[5.8,2.2,7.6],[0,1,0]);r.fov=44;break;
     case 'fine2': r.pos=P3([PT.x-3,QY+2,PT.z+7],[PT.x-2.6,QY+2.1,PT.z+6.4],sp);r.look=V(PT.x+.6,QY+2.5,PT.z-2);r.fov=46;break;
   }
@@ -154,6 +193,14 @@ const SUBJ={
   detroit:{say:'ditroit',at:subjBox(fac)}, detroit2:{say:'pikap',n:3,at:subjBox(...lotPicks)}, transit:{say:'merakit',at:subjBox(tVan)}, transit2:{say:'kursi',at:subjBox(tVan)}, loophole2:{say:'tarifnya',at:subjBox(tVan)},
   port:{say:'pelabuhan',at:subjBox(roro)}, rip:{say:'dicopot',at:subjBox(workers[0],workers[2])}, fine:{say:'tiga',at:subjBox(Y.fine)}, fine2:{say:'dolar',at:subjBox(Y.fine)},
 };
+// QA_OK — ditinjau 6 Des 2026 (contact sheet + frame CAM): temuan qa-clip ini sengaja/positif palsu.
+//   PROP/CHAR = kotak-batas grup yang bertumpuk (deret kendaraan, bangunan latar, benda di dalam tenda/ruang, benda parkir di y −200)
+//   CAM = kamera di dalam kotak-batas grup besar (interior sengaja: tenda, kabin, terowongan; atau grup latar), frame dicek bersih
+//   EDGE = figuran di tepi frame pada shot rapat, bukan subjek
+const QA_OK={'*':["CAM  in portCrane@34,-198,2", "CHAR char:engineer menembus compactVan@-80,0,40", "CHAR char:tech menembus compactVan@-80,0,40", "PROP Group@0,0,0 × Group@0,0,0", "PROP cargoShip@4,-200,12 × portCrane@-18,-198,2", "PROP cargoShip@4,-200,12 × portCrane@34,-198,2", "PROP pickup60s@-79,0,3 × kombi@-81,0,2"],
+  h2:["EDGE char:tech"],
+  lbj:["EDGE char:suit"],
+  protest:["EDGE char:digger"]};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>{S.whoosh(w);S.squawk(w+.3)}],[A('pikap',1),(S,w)=>S.whoosh(w)],[A('dua',1),(S,w)=>{S.thud(w,1);S.clang(w+.05,300,.5)}],[A('sampai',1),(S,w)=>S.timpani(w)],

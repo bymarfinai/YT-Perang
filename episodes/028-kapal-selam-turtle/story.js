@@ -60,6 +60,52 @@ MUSIC_MODE='comic';PRESET_B='sea';
 const PROPER=new Set(['amerika','inggris','new','york','yale','david','bushnell','turtle','september','sersan','ezra','lee','hms','eagle']);
 const FIX={'nyu':'New','yeil':'Yale','defid':'David','busnel':'Bushnell','tertel':'Turtle','tertel.':'Turtle.','tertel,':'Turtle,','li':'Lee','ha':'H','em':'M','es':'S','igel':'Eagle','igel.':'Eagle.'};
 const t_hookEnd=A('tahun',1);
+// @@EXPOSURE — exposure sheet (tools/exposure.mjs; ditulis ulang otomatis, jangan diedit manual)
+// id | Narasi → Layar | Aksi | Suara | Kamera | Subjek | Momen puncak
+// h1 | "Kapal selam pertama di medan perang..." → 'kapal' = tur2 | flash-forward | underwater,crank,bubbles | O(V(-4+clamp(t/2.4)*4,T2.y,0),[-4.2,-.7,5],[-3,- fov44 | tur2 | 0.00s
+// h2 | "digerakkan pakai" → 'digerakkan' = tur3 | cerita | crank,creak |  | tur3 | 2.73s
+// h3 | "engkol tangan." → Opa | opa | pop |  | Opa | -
+// y75 | "Tahun 1775," → '1775' = eagle | cerita | timpani,waves | O(EG,[-60,10,70],[-50,9,60],[0,6,-20]) fov48 | eagle | 5.17s
+// y75b | "perang kemerdekaan Amerika." → 'kemerdekaan' = eagle | glide | - | O(EG,[-26,4,30],[-23,4,27],[0,9,0]) | eagle | 6.99s
+// fleet | "Armada Inggris berlabuh di" → 'armada' = eagle,fleet | cerita | creak,gull | O(EG,[40,14,60],[30,12,54],[-10,6,-20]) fov50 | eagle,fleet | 8.41s
+// fleet2 | "pelabuhan New York." → 'pelabuhan' = eagle,fleet | glide | - | O(EG,[22,3,44],[18,3,40],[-10,5,-10]) | eagle,fleet | 9.96s
+// bush | "Mahasiswa Yale bernama" → 'mahasiswa' = bush | cerita | dig,clang | O(RM,[2.6,1.8,5],[2.2,1.8,4.4],[-.4,1.3,-1.6]) fov44 | bush | 11.43s
+// bush2 | "David Bushnell punya ide:" → 'bushnell' = bush | glide | pop | O(RM,[-.7,1.5,2.6],[-.9,1.5,2.2],[-1.4,1.3,-1]) | bush | 13.07s
+// idea | "kapal kecil yang menyelam diam-diam ke" → 'kecil' = aq | cerita | splash,bubbles,pop | V(0,.2,0)) fov9 | aq | 14.88s
+// idea2 | "bawah kapal musuh." → 'musuh' = mShip | glide | - | V(0,.2,0)) fov9 | mShip | 17.46s
+// name | "Hasilnya: Turtle." → 'turtle' = tur3 | cerita | timpani,creak | O(V(RM.x+.6,1.4,RM.z-1.6),[-3.6,.9,6],[3.6,.9,6] fov40 | tur3 | 19.00s
+// shape | "Tong kayu ek" → 'tong' = tur3 | cerita | thud | O(V(RM.x+.6,1.4,RM.z-1.6),[0,3.4,5.4],[0,3,4.8], fov40 | tur3 | 19.75s
+// one | "untuk satu orang," → 'orang' = tur3 | cerita | - | P3([C.x+1.3,C.y+1.2,C.z+2.3],[C.x+1.1,C.y+1.1,C… fov40 | tur3 | 21.26s
+// shell | "bentuknya seperti dua tempurung" → 'tempurung' = tur3 | glide | - | P3([C.x+3.6,C.y+.2,C.z+.4],[C.x+3.2,C.y+.3,C.z+… fov40 | tur3 | 23.01s
+// shell2 | "kura-kura yang ditempel." → 'ditempel' = tur3 | cerita | - | P3([C.x-2.2,C.y+1.4,C.z+2.6],[C.x-1.9,C.y+1.3,C… fov40 | tur3 | 24.34s
+// dive | "Untuk menyelam, air dimasukkan ke tangki." → 'menyelam' = tur | cerita | underwater |  | tur | 25.54s
+// crank | "Untuk maju, pengemudinya memutar" → 'maju' = tur3 | cerita | crank | O(V(RM.x+.6,1.35,RM.z-1.6),[4.6,.6,3.6],[4,.5,3. fov36 | tur3 | 28.35s
+// crank2 | "engkol baling-baling..." → 'baling-baling' = tur3 | glide | - | P3([C.x+2.4,C.y+.1,C.z+1.6],[C.x+2.1,C.y+.1,C.z… fov36 | tur3 | 30.32s
+// solo | "sendirian, sambil menyetir." → 'sendirian' = lee | cerita | - | O(LB,[-2.6,2.4,3.6],[-2.2,2.4,3.2],[0,1.6,0]) fov42 | lee | 31.59s
+// air | "Udaranya hanya cukup sekitar setengah jam." → Opa | opa | tick,heartbeat,pop |  | Opa | -
+// plan | "Rencananya: menempel di bawah kapal Inggris," → 'menempel' = tur2 | cerita | pop,clang | V(0,TURY-.12,0) fov44 | tur2 | 37.20s
+// plan2 | "mengebor lambungnya," → 'mengebor' = tur2 | glide | drill | V(lerp(1.8,1.6,sp),2.5,lerp(2.6,2.3,sp))) fov40 | tur2 | 39.22s
+// plan3 | "lalu memasang bom waktu berisi mesiu." → 'bom' = tur2 | cerita | tick | V(lerp(-3.6,-3.3,sp),1.2,lerp(4.6,4.3,sp))) fov42 | tur2 | 41.23s
+// y76 | "September 1776," → 'september' = Y.y76 | cerita | timpani,waves | O(V(SE.x-30+(B(s.id)==='retreat'?(t-A('udara',1) fov42 | Y.y76 | 42.96s
+// lee | "Sersan Ezra Lee berangkat tengah malam" → 'ezra' = lee | cerita | - | O(LB,[2.6,2.2,3.4],[2.3,2.2,3],[0,1.7,0]) fov42 | lee | 45.31s
+// eagle | "menuju kapal bendera Inggris, HMS Eagle." → 'eagle' = eagle | cerita | creak,bubbles | O(EG,[-40,1.4,40],[-34,1.3,34],[0,14,0]) fov48 | eagle | 49.24s
+// under | "Untungnya, dia berhasil sampai" → 'berhasil' = tur2 | cerita | underwater,heartbeat | O(T2,[4.4,-.6,4.8],[3.3,-.4,3.8],[0,1.2,0]) fov44 | tur2 | 50.90s
+// under2 | "tepat di bawah kapal tanpa ketahuan." → 'bawah' = tur2 | glide | - | O(T2,[-2.2,-1.2,3.2],[-2,-1.1,2.8],[0,2,0]) fov46 | tur2 | 52.36s
+// drill | "Sialnya... bornya" → 'bornya' = tur2 | cerita | drill | O(T2,[1.7,1.1,2.4],[1.35,1.2,1.9],[.1,1.85,-.05] fov38 | tur2 | 55.31s
+// drill2 | "mentok besi, tidak bisa menancap." → 'besi' = tur2 | glide | clang,screech,drill | O(T2,[1.1,1.6,1.4],[.95,1.65,1.2],[.1,1.9,-.05]) fov36 | tur2 | 56.11s
+// retreat | "Udara menipis, fajar datang, dan dia" → 'menipis' = tur | cerita | bubbles,crank |  | tur | 58.43s
+// retreat2 | "terpaksa mundur." → 'mundur' = tur | glide | - | O(V(SE.x-30+(t-A('udara',1))*1.2,SE.y-.4,SE.z+6) | tur | 60.95s
+// boom | "Bomnya dilepas dan" → 'dilepas' = eagle | cerita | tick | O(EG,[-50,6,50],[-46,6,46],[-14,4,14]) fov48 | eagle | 62.10s
+// boom2 | "meledak di air, tanpa korban." → 'meledak' = ()=>[[EG.x-25,EG.y,EG.z… | glide | boom,splashBig | O(EG,[-34,3,38],[-32,3,36],[-22,4,22]) | ()=>[[EG.x-25,EG.y,EG.z… | 62.81s
+// game1 | "Bayangkan mengayuh sepeda statis di dalam" → 'mengayuh' = kos | cerita | pop | V(0,.2,0)) fov9 | kos | 65.53s
+// game1b | "lemari... di bawah air... sambil" → 'lemari' = kos | cerita | - | V(0,.2,0)) fov9 | kos | 67.39s
+// game2 | "menyetir. Turtle" → Opa | opa | bubbles | A('menyetir',2)-.3,s.t1+.1)),L=BM.clone().add(V( fov9 | Opa | -
+// legacy | "gagal, tapi idenya hidup sampai hari ini." → 'idenya' = modernSub | cerita | horn,whoosh | O(V(SE.x-30,SE.y,SE.z+20),[6,1,16],[2,.9,14],[0, fov44 | modernSub | 72.29s
+// final1 | "Karena kadang, penemuan pertama..." → Opa | opa | - |  | Opa | -
+// final1b | "bukan dibuat untuk menang, tapi untuk" → Opa | opa | - |  | Opa | -
+// final2 | "memulai." → Opa | opa | pop | B(s.id)],L=OL(h.lk) | Opa | -
+// end | "" | penutup | - | - | - | -
+// @@EXPOSURE-END
 const S=[[0,'h1'],[A('digerakkan'),'h2'],[A('engkol',1),'h3'],
   [A('tahun',1),'y75'],[A('perang',2),'y75b'],[A('armada'),'fleet'],[A('pelabuhan'),'fleet2'],[A('mahasiswa'),'bush'],[A('david'),'bush2'],[A('kapal',2),'idea'],[A('bawah',1),'idea2'],
   [A('hasilnya'),'name'],[A('tong'),'shape'],[A('untuk',1),'one'],[A('bentuknya'),'shell'],[A('kura-kura'),'shell2'],
@@ -146,6 +192,11 @@ const SUBJ={
   boom:{say:'dilepas',at:subjBox(eagle)}, boom2:{say:'meledak',at:()=>[[EG.x-25,EG.y,EG.z+19],[EG.x-19,EG.y+10,EG.z+25]]}, game1:{say:'mengayuh',at:subjBox(kos)}, game1b:{say:'lemari',at:subjBox(kos)},
   legacy:{say:'idenya',at:subjBox(modernSub)},
 };
+// QA_OK — ditinjau 6 Des 2026 (contact sheet + frame CAM): temuan qa-clip ini sengaja/positif palsu.
+//   PROP/CHAR = kotak-batas grup yang bertumpuk (deret kendaraan, bangunan latar, benda di dalam tenda/ruang, benda parkir di y −200)
+//   CAM = kamera di dalam kotak-batas grup besar (interior sengaja: tenda, kabin, terowongan; atau grup latar), frame dicek bersih
+//   EDGE = figuran di tepi frame pada shot rapat, bukan subjek
+const QA_OK={'*':["CHAR char:colonial menembus turtleSub@-30,-201,6"]};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>{S.underwater(w,2.6,1);S.crank(w+.2,10,.6);S.bubbles(w+.4,10,.8)}],[A('digerakkan'),(S,w)=>{S.crank(w,10,1);S.creak(w+.5,.6)}],[A('tangan'),(S,w)=>S.pop(w)],

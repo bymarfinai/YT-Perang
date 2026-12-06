@@ -92,6 +92,45 @@ MUSIC_MODE='eerie';PRESET_B='night';
 const PROPER=new Set(['ufo','amerika','u-2','angkatan','udara','cia']);
 const FIX={'yu':'U','tu':'2','ef':'F','si':'C','ai':'I','ei':'A'};
 const t_hookEnd=A('tahun',2);
+// @@EXPOSURE — exposure sheet (tools/exposure.mjs; ditulis ulang otomatis, jangan diedit manual)
+// id | Narasi → Layar | Aksi | Suara | Kamera | Subjek | Momen puncak
+// h1 | "Separuh laporan Yu Ef O tahun 50 sampai" → 'laporan' = fA,fB | cerita | wail,static | O(Z,[-1,1.2,12],[-.4,1.1,11],[3,6,-20]) fov50 | fA,fB | 0.60s
+// h3 | "60-an..." → Opa | opa | - | HOSTCAM() | Opa | -
+// h2 | "ternyata pesawat mata-mata." → 'mata-mata' = spy | flash-forward | whoosh,jet | V(-9,2.6,11)) fov44 | spy | 5.12s
+// y55 | "Tahun 1955," → '1955' = Y.y55 | cerita | timpani | O(AB,[-12,3,26],[-10,3.2,23],[0,4,-6]) fov48 | Y.y55 | 6.72s
+// takeoff | "Amerika mulai menerbangkan" → 'menerbangkan' = spy | cerita | jet | O(AB,[-2,1.4,24],[-1,1.6,23],[0,1.6,12]) fov46 | spy | 9.76s
+// takeoff2 | "pesawat rahasia Yu Tu." → 'rahasia' = spy | glide | - | O(AB,[9,1.3,22],[8,1.4,21],[0,1.6,12]) fov40 | spy | 10.76s
+// alt | "Tingginya lebih dari delapan belas kilometer." → 'delapan' = spy | cerita | timpani | V(-14,-4,20)) fov50 | spy | 13.60s
+// airliner | "Pesawat penumpang saat itu terbang di sekitar" → 'penumpang' = liner | cerita | - | V(-8,2,12)) fov44 | liner | 15.68s
+// k9 | "sembilan kilometer." → 'sembilan' = liner,spy | cerita | pop | V(HI.x-20+t*5.5,HI.y-24,HI.z+66) fov58 | liner,spy | 17.68s
+// sunset | "Jadi saat senja, matahari sudah tenggelam buat" → 'senja' = ()=>[[-6,0,-8],[6,8,0]] | cerita | wail | O(Z,[0,7,19],[0,6.6,18],[0,7.4,-40]) fov48 | ()=>[[-6,0,-8],[6,8,0]] | 19.64s
+// ground | "orang di darat..." → 'orang' = fA,fC | cerita | - | O(Z,[-4,1.6,10],[-3.6,1.6,9.2],[0,2.2,2]) fov44 | fA,fC | 21.52s
+// wing | "tapi sayap perak Yu Tu masih" → 'sayap' = spy | cerita | beep | V(-1.5,1.6,7.4)) fov40 | spy | 23.12s
+// wing2 | "memantulkan cahaya." → 'cahaya' = spy | glide | - | V(-7,1.2,11)) fov42 | spy | 25.36s
+// below | "Dari bawah, kelihatan seperti" → 'bawah' = ()=>[[G0.x-12,G0.y-12,G… | cerita | - | O(Z,[2,1.4,6],[2.2,1.3,5.6],[8,14,-40]) fov48 | ()=>[[G0.x-12,G0.y-12,G… | 26.40s
+// glow | "benda bersinar yang melayang di langit gelap." → 'bersinar' = ()=>[[G0.x-4,G0.y-4,G0.… | cerita | wail | O(Z,[2,1.6,6],[2.1,1.6,5.8],[12,40,-80]) fov22 | ()=>[[G0.x-4,G0.y-4,G0.… | 28.12s
+// pilot | "Pilot maskapai melapor." → 'pilot' = liner | cerita | static | V(9,1.2,9)) fov44 | liner | 30.32s
+// warga | "Warga melapor." → 'warga' = fA,fB | cerita | squawk,pop | O(Z,[1,1.7,10],[.8,1.7,9.4],[0,2.0,3]) fov46 | fA,fB | 32.00s
+// surge | "Laporan Yu Ef O melonjak." → 'melonjak' = UB | glide | timpani,tick,pop | O(Z,[3.9,1.7,12.6],[3.85,1.7,12.2],[3.9,1.2,7.0] fov40 | UB | 34.40s
+// office | "Untungnya, Angkatan Udara bisa" → 'angkatan' = boardCard | cerita | - | O(OF,[4.4,2.4,8.8],[4,2.4,8.2],[-.4,1.5,-1]) fov46 | boardCard | 36.32s
+// match | "mencocokkan laporan itu dengan" → 'mencocokkan' = boardCard | glide | type |  | boardCard | 37.44s
+// sched | "jadwal terbang Yu Tu." → 'jadwal' = boardCard | glide | beep | O(OF,[.4,1.9,3.4],[.3,1.9,3.0],[0,2.2,-2.6]) fov44 | boardCard | 38.96s
+// sial | "Sialnya..." → Opa | opa | whoosh |  | Opa | -
+// hush | "mereka tidak boleh bilang." → 'bilang' = FD | glide | thud,clang,stamp | O(Z,[3.7,1.75,9.3],[3.65,1.72,9.1],[3.55,.95,7.2 fov40 | FD | 42.48s
+// press | "Maka penjelasan resminya:" → 'penjelasan' = afo | cerita | click | O(PR,[2.6,1.6,6.4],[2.2,1.7,5.6],[0,1.6,-1]) fov44 | afo | 43.76s
+// excuse | "kristal es, inversi suhu, fenomena alam." → Opa | opa | pop |  | Opa | -
+// attic1 | "Bayangkan tetanggamu panik lihat" → Opa | opa · glide | pop |  | Opa | -
+// attic2 | "lampu aneh di loteng..." → 'lampu' = ()=>[[5.2,2.9,-8.3],[6.… | cerita | wail,creak | P3([7.0,3.3,-1.2],[6.8,3.45,-2.0],sp) fov36 | ()=>[[5.2,2.9,-8.3],[6.… | 50.00s
+// attic3 | "padahal itu kamu, lagi mencari kardus." → 'kamu' = ()=>[[ATT.x-1,ATT.y,ATT… | glide | creak,paper,thud | V(.5,1.4,3.9)) fov42 | ()=>[[ATT.x-1,ATT.y,ATT… | 52.12s
+// study | "Rahasia ini baru diakui dalam studi Si Ai Ei" → 'diakui' = FD | cerita | thud,clang,stamp | O(Z,[3.7,1.75,9.3],[3.65,1.72,9.1],[3.55,.95,7.2 fov40 | FD | 55.44s
+// y97 | "tahun 1997:" → '1997' = ()=>[[-8,0,-14],[8,8,-4… | cerita | timpani | O(Z,[-6,4,26],[-5,4.2,23],[0,6,-10]) fov48 | ()=>[[-8,0,-14],[8,8,-4… | 57.60s
+// pie | "lebih dari separuh laporan Yu Ef O" → 'separuh' = PIE | cerita | pop | O(Z,[3.8,1.9,9.4],[3.75,1.85,9.15],[3.55,.95,7.2 fov40 | PIE | 60.56s
+// recap | "akhir 50-an sampai 60-an," → 'akhir' = spy | cerita | - | V(-10,-3,14)) fov44 | spy | 62.04s
+// reveal | "ternyata penerbangan pengintai." → 'pengintai' = ()=>[[AB.x-6,0,AB.z-6],… | cerita | jet,whoosh | O(AB,[5,2.2,12],[4,2.0,10],[0,1.4,-3]) fov44 | ()=>[[AB.x-6,0,AB.z-6],… | 65.40s
+// final1 | "Karena kadang, alien paling meyakinkan..." → Opa | opa | - | HOSTCAM() | Opa | -
+// final2 | "adalah rahasia negara." → Opa | opa | - | O(Z,[3.3,1.85,12.2],[3.25,1.85,12.0],[2.95,1.95, fov36 | Opa | -
+// end | "" | penutup | - | - | - | -
+// @@EXPOSURE-END
 const S=[[0,'h1'],[A('60-an',1),'h3'],[A('ternyata',1),'h2'],
   [A('tahun',2),'y55'],[A('amerika'),'takeoff'],[A('pesawat',2),'takeoff2'],[A('tingginya'),'alt'],[A('pesawat',3),'airliner'],[A('sembilan'),'k9'],[A('jadi'),'sunset'],[A('orang'),'ground'],[A('tapi'),'wing'],[A('memantulkan'),'wing2'],[A('dari',2),'below'],[A('benda'),'glow'],
   [A('pilot'),'pilot'],[A('warga'),'warga'],[A('laporan',2),'surge'],[A('untungnya'),'office'],[A('mencocokkan'),'match'],[A('jadwal'),'sched'],[A('sialnya'),'sial'],[A('mereka'),'hush'],[A('maka'),'press'],
@@ -170,6 +209,14 @@ const SUBJ={
   hush:{say:'bilang',at:subjBox(FD)}, press:{say:'penjelasan',at:subjBox(afo)}, attic2:{say:'lampu',at:()=>[[5.2,2.9,-8.3],[6.8,4.5,-6.7]]}, attic3:{say:'kamu',at:()=>[[ATT.x-1,ATT.y,ATT.z-1.5],[ATT.x+1,ATT.y+2,ATT.z+.5]]},
   study:{say:'diakui',at:subjBox(FD)}, y97:{say:'1997',at:()=>[[-8,0,-14],[8,8,-4]]}, pie:{say:'separuh',n:2,at:subjBox(PIE)}, recap:{say:'akhir',at:subjBox(spy)}, reveal:{say:'pengintai',at:()=>[[AB.x-6,0,AB.z-6],[AB.x+6,5,AB.z+2]]},
 };
+// QA_OK — ditinjau 6 Des 2026 (contact sheet + frame CAM): temuan qa-clip ini sengaja/positif palsu.
+//   PROP/CHAR = kotak-batas grup yang bertumpuk (deret kendaraan, bangunan latar, benda di dalam tenda/ruang, benda parkir di y −200)
+//   CAM = kamera di dalam kotak-batas grup besar (interior sengaja: tenda, kabin, terowongan; atau grup latar), frame dicek bersih
+//   EDGE = figuran di tepi frame pada shot rapat, bukan subjek
+const QA_OK={'*':["PROP Group@-105,0,-2 × Group@-104,0,-3", "PROP Group@-105,0,-2 × Group@-105,0,-3", "PROP Group@6,0,-12 × Group@6,4,-9"],
+  below:["EDGE char:tourist"],
+  ground:["EDGE char:lady", "EDGE char:tourist"],
+  warga:["EDGE char:farmer", "EDGE char:suit"]};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>{S.wail(w,2.2,.25);S.static(w+.4,.6)}],[A('ternyata',1),(S,w)=>{S.whoosh(w);S.jet(w+.1,1.6,.6)}],[t_hookEnd-.05,(S,w)=>S.whoosh(w)],[A('1955'),(S,w)=>S.timpani(w)],[A('amerika'),(S,w)=>S.jet(w,2.4)],

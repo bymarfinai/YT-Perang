@@ -159,6 +159,49 @@ const PROPER=new Set(['amerika','ghost','army','medali','emas','kongres']);
 const FIX={};
 const t_hookEnd=A('tahun',1);
 // RULES: the first 3–5 s must hit hard; no single shot longer than ~3.2 s.
+// @@EXPOSURE — exposure sheet (tools/exposure.mjs; ditulis ulang otomatis, jangan diedit manual)
+// id | Narasi → Layar | Aksi | Suara | Kamera | Subjek | Momen puncak
+// h1 | "Tank ini kelihatannya" → 'tank' = tankRoot | cerita | whoosh | P([4.2,.35,3.0],[3.4,.3,2.4],sp) fov46 | tankRoot | 0.00s
+// h2 | "seberat puluhan ton..." → 'puluhan' = tankRoot | cerita | thud,clang | P([1.4,.5,4.6],[1.2,.6,4.2],sp) fov40 | tankRoot | 1.52s
+// h3 | "tapi empat orang bisa" → 'empat' = tankRoot,lifters | cerita | pop | P([10.2,1.6,6.0],[9.4,1.6,5.4],sp) fov46 | tankRoot,lifters | 3.68s
+// h3b | "mengangkatnya." → Opa | opa | - | P([9.0,1.3,8.4],[8.6,1.3,7.8],sp) fov44 | Opa | -
+// y1944 | "Tahun 1944." → '1944' = Y.y44 | cerita | - | P([-24,12,22],[-17,10,19],sp) fov46 | Y.y44 | 6.16s
+// unit | "Amerika membentuk unit rahasia." → 'unit' = BX([C-17,0,0],[C-13,2.4… | cerita | - | P([C-14,1.6,9],[C-11,1.5,8.2],sp) fov40 | BX([C-17,0,0],[C-13,2.4… | 9.52s
+// n1100 | "Seribu seratus orang," → 'seribu' = squad | glide | - | P([C-15.5,2.4,10.5],[C-15.3,2.6,10.1],sp) fov44 | squad | 10.72s
+// artist | "isinya pelukis," → 'pelukis' = artistCard | glide | pop | P([C-4.6,1.6,12.8],[C-4.2,1.55,12.3],g) fov36 | artistCard | 12.64s
+// easel | "desainer," → 'desainer' = EASEL | cerita | pop | V(C-4.6,1.9,11.2) fov34 | EASEL | 13.48s
+// tech | "dan ahli suara." → 'suara' = REEL | glide | pop,whoosh | P([C-1.2,1.6,13.4],[C-1.4,1.6,12.9],g) fov36 | REEL | 14.64s
+// title | "Julukannya: Ghost Army." → 'ghost' = Y.title | glide | timpani | P([C-16,3.0,11],[C-16.4,3.6,12],sp) fov44 | Y.title | 16.40s
+// karet | "Senjata mereka? Karet." → 'karet' = flatTank | cerita | thud | P([C-6.0,.5,1.8],[C-6.4,.42,1.3],sp) fov42 | flatTank | 18.56s
+// tankK | "Tank karet," → 'tank' = flatTank | glide | pop | V(C-11,3.6,4.8) fov44 | flatTank | 19.28s
+// meriamK | "meriam karet," → 'meriam' = cannon | cerita | pop | P([C+5.2,1.2,8.6],[C+4.6,1.1,8.0],g) fov40 | cannon | 20.08s
+// pesawatK | "sampai pesawat karet." → 'pesawat' = rubberPlane | glide | pop | P([C+12,2.0,3.5],[C+11.2,2.2,2.8],g) fov42 | rubberPlane | 21.44s
+// pompa | "Tinggal dipompa... jadi." → 'dipompa' = compressor | cerita | - | P([C-13.6,1.4,6.4],[C-13.2,1.6,5.8],sp) fov42 | compressor | 22.72s
+// truck | "Lalu truk pengeras suara." → 'truk' = truck | glide | whoosh | P([C-16.6,.7,6.3],[C-17.2,.8,5.5],sp) fov42 | truck | 24.80s
+// blast | "Suara tank dan pasukan diputar," → 'diputar' = truck | cerita | thud | P([C-21.6,3.3,3.9],[C-21.9,3.2,3.4],sp) fov38 | truck | 27.36s
+// km24 | "terdengar sampai dua puluh empat kilometer ja…" → 'kilometer' = truck | cerita | timpani | P([C-40,9,24],[C-44,14,30],sp) fov46 | truck | 29.68s
+// scout | "Untungnya, dari jauh" → 'jauh' = scoutCard | cerita | whoosh | P([C+50,1.8,-3.0],[C+49.6,1.8,-3.4],g) fov36 | scoutCard | 32.08s
+// pov | "semuanya terlihat asli." → 'asli' = rowTanks | cerita | - | V(C+47,1.9,-6.4) | rowTanks | 33.60s
+// plane | "Sialnya... dari foto udara," → 'udara' = recon | cerita | whoosh | V(C+12,1.0,12) fov48 | recon | 35.76s
+// photo | "tank karet nggak punya jejak rantai." → 'jejak' = PHOTO | cerita | pop | P([C+13.2,1.75,7.7],[C+13.1,1.65,7.5],sp) fov36 | PHOTO | 37.36s
+// dozer1 | "Solusinya? Buldoser" → 'buldoser' = dozer | glide | thud | P([C+17,1.0,15.5],[C+18.5,1.1,15.0],sp) fov40 | dozer | 39.36s
+// dozer2 | "lewat, bikin jejak palsu." → 'palsu' = dozer | cerita | - | P([C+8,6.5,16],[C+11,7.0,16.5],sp) fov42 | dozer | 40.96s
+// theater1 | "Bayangkan panggung teater..." → Opa | opa | pop | P([5.4,1.9,9.4],[5.0,1.8,8.8],sp) fov40 | Opa | -
+// theater2 | "tapi penontonnya pasukan musuh." → Opa | opa · glide | - | P([2.15,1.42,4.15],[2.0,1.36,3.9],sp) fov34 | Opa | -
+// ops | "Dalam salah satu operasinya, seribu seratus o…" → 'operasinya' = rowTanks | cerita | - | P([C+6,2.0,22],[C+10,2.6,21],sp) fov42 | rowTanks | 46.28s
+// divisi | "menyamar jadi dua divisi." → 'divisi' = rowTanks | glide | whoosh | P([C+4,8,24],[C+8,18,28],sp) fov46 | rowTanks | 49.36s
+// n40k | "Sekitar empat puluh ribu tentara." → 'ribu' = rowTanks | cerita | whoosh | P([C+10,4,22],[C+10.5,4.4,21.4],sp) fov46 | rowTanks | 51.28s
+// secret1 | "Ironisnya, kisah ini dirahasiakan" → Opa | opa | - | P([3.2,1.8,-10.8],[3.0,1.75,-10.3],sp) fov38 | Opa | -
+// secret2 | "lebih dari lima puluh tahun..." → 'lima' = FOLD | glide | - | P([4.25,1.75,-8.45],[4.15,1.65,-8.2],sp) fov36 | FOLD | 55.28s
+// open | "baru dibuka" → 'dibuka' = FOLD | glide | pop | V(4.1,1.6,-7.95) fov34 | FOLD | 56.64s
+// y1996 | "tahun 1996." → '1996' = FOLD | cerita | - | P([3.8,1.4,-11.4],[3.4,1.5,-10.6],sp) fov42 | FOLD | 57.52s
+// y2022 | "Tahun 2022," → '2022' = medal | cerita | - | P([5.6,1.2,10],[5.2,1.3,9.4],sp) fov44 | medal | 60.08s
+// medal | "mereka akhirnya dapat Medali Emas Kongres." → Opa | opa · glide | clang,whoosh | P([3.8,1.9,7.4],[3.4,1.9,6.8],sp) fov40 | Opa | -
+// final1 | "Karena kadang, senjata paling ampuh..." → Opa | opa | - | P([7.4,1.8,9.0],[6.8,1.75,8.2],sp) fov40 | Opa | -
+// final2 | "cuma butuh pompa" → Opa | opa · glide | - | P([5.0,1.75,6.8],[4.7,1.7,6.3],sp) fov36 | Opa | -
+// final3 | "dan imajinasi." → Opa | opa | - | P([5.6,1.9,8.4],[7.8,2.4,11.2],sp) fov40 | Opa | -
+// end | "" | penutup | - | - | - | -
+// @@EXPOSURE-END
 const S=[
   [0,'h1'],[A('seberat'),'h2'],[A('tapi',1),'h3'],[A('mengangkatnya'),'h3b'],
   [A('tahun',1),'y1944'],[A('amerika'),'unit'],[A('seribu',1),'n1100'],[A('isinya'),'artist'],[A('desainer'),'easel'],[A('dan',1),'tech'],[A('julukannya'),'title'],
@@ -264,6 +307,11 @@ const SUBJ={
   dozer1:{say:'buldoser',at:subjBox(dozer)}, dozer2:{say:'palsu',at:subjBox(dozer)}, ops:{say:'operasinya',at:subjBox(...rowTanks)}, divisi:{say:'divisi',at:subjBox(...rowTanks)}, n40k:{say:'ribu',at:subjBox(...rowTanks)},
   secret2:{say:'lima',at:subjBox(FOLD)}, open:{say:'dibuka',at:subjBox(FOLD)}, y1996:{say:'1996',at:subjBox(FOLD)}, y2022:{say:'2022',at:subjBox(medal)},
 };
+// QA_OK — ditinjau 6 Des 2026 (contact sheet + frame CAM): temuan qa-clip ini sengaja/positif palsu.
+//   PROP/CHAR = kotak-batas grup yang bertumpuk (deret kendaraan, bangunan latar, benda di dalam tenda/ruang, benda parkir di y −200)
+//   CAM = kamera di dalam kotak-batas grup besar (interior sengaja: tenda, kabin, terowongan; atau grup latar), frame dicek bersih
+//   EDGE = figuran di tepi frame pada shot rapat, bukan subjek
+const QA_OK={'*':["CAM  in Group@79,0,22", "PROP Group@-1,0,-50 × Mesh@-6,-0,-46", "PROP Group@-12,0,-9 × Group@-15,0,-10", "PROP Group@-20,0,-31 × Mesh@-6,-0,-46", "PROP Group@-29,0,-15 × Group@-29,0,-19", "PROP Group@-43,0,-49 × Group@-43,0,-48", "PROP Group@-47,0,27 × Group@-45,0,27", "PROP Group@-51,0,18 × Group@-51,0,21", "PROP Group@-55,0,-22 × Group@-55,0,-25", "PROP Group@-64,0,-18 × Group@-63,0,-16", "PROP Group@-64,0,21 × Group@-63,0,24", "PROP Group@-67,0,-53 × Group@-66,0,-53", "PROP Group@-70,0,-27 × Group@-72,0,-27", "PROP Group@1,0,20 × Group@2,0,18", "PROP Group@11,0,-31 × Mesh@-6,-0,-46", "PROP Group@15,0,-47 × Mesh@-6,-0,-46", "PROP Group@18,0,-19 × Group@17,0,-21", "PROP Group@19,0,-30 × Mesh@-6,-0,-46", "PROP Group@35,0,-38 × Group@37,0,-38", "PROP Group@61,0,-3 × Mesh@0,0,0"]};
 //@@SFX
 
 const SFX_EVENTS=[

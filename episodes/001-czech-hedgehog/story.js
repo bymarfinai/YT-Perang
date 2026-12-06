@@ -44,6 +44,44 @@ const FIX={'frantisyek':'František','kasyik':'Kašík','munchen':'München'};
 const t_hookEnd=A('cekoslowakia');
 // RULES: the first 3–5 s must hit hard; no single shot longer than ~3.2 s.
 const H2=A('di',1),H3=A('sama');
+// @@EXPOSURE — exposure sheet (tools/exposure.mjs; ditulis ulang otomatis, jangan diedit manual)
+// id | Narasi → Layar | Aksi | Suara | Kamera | Subjek | Momen puncak
+// h1 | "Senjata anti-tank paling ampuh" → 'senjata' = hero | cerita | whoosh | P([7.4,.62,2.1],[6.6,.58,1.9],sp) fov32 | hero | 0.00s
+// h2 | "di Perang Dunia Kedua..." → 'perang' = hero,tankRoot | cerita | - | P([.6,.95,8.6],[.3,1.05,7.0],sp) fov40 | hero,tankRoot | 2.00s
+// h3 | "sama sekali nggak dipaku ke tanah." → Opa | opa | - | P([4.3,.95,6.5],[3.95,.9,6.0],sp) fov42 | Opa | -
+// establish | "Cekoslowakia, tahun" → 'cekoslowakia' = B3([-6.5,1.6,-3.8],[4,1… | cerita | - | P([-26,13,24],[-18,11,20.5],sp) fov46 | B3([-6.5,1.6,-3.8],[4,1… | 5.76s
+// e1935 | "1935." → '1935' = B3([6.4,4.6,-5.2],[2,2,… | cerita | - | P([4.4,.9,-.6],[4.0,1.0,-1.1],sp) fov46 | B3([6.4,4.6,-5.2],[2,2,… | 7.28s
+// town | "Negara kecil ini bangga dengan" → 'negara' = B3([-22,6,-16],[6,5,5]) | cerita | - | P([-6,1.1,1.0],[-8.5,1.4,.6],sp) fov42 | B3([-22,6,-16],[6,5,5]) | 9.52s
+// border | "benteng-benteng perbatasannya." → 'benteng-benteng' = B3([-6,5,-41],[6,4,4]) | cerita | - | P([-4,5.5,-22],[-5,6.4,-25],sp) fov40 | B3([-6,5,-41],[6,4,4]) | 11.20s
+// major1 | "Dan Mayor Frantisyek Kasyik dapat" → 'mayor' = kasik | cerita | - | V(-.6,1.55,6.2) fov36 | kasik | 13.28s
+// major2 | "tugas sederhana:" | glide | - | P([1.0,1.7,4.6],[.8,1.7,4.3],g) fov34 | - | -
+// major3 | "hentikan tank." → 'hentikan' = kasik | glide | thud | V(-1.0,1.85,3.9) fov32 | kasik | 16.16s
+// beams1 | "Dia ambil satu batang baja siku." → 'batang' = hero.userData.beams | cerita | - | P([2.0,.8,4.2],[1.8,.75,3.9],g) fov44 | hero.userData.beams | 18.56s
+// beams2 | "Lalu satu lagi." → 'lagi' = hero.userData.beams | glide | - | P([2.3,.55,2.7],[2.1,.52,2.45],g) fov44 | hero.userData.beams | 20.40s
+// beams3 | "Lalu satu lagi." → 'lagi' = hero.userData.beams | glide | - | P([1.6,4.8,4.6],[1.2,4.4,4.0],g) fov44 | hero.userData.beams | 21.84s
+// assemble | "Silangkan jadi satu... selesai." → 'silangkan' = hero | cerita | - | - | hero | 22.40s
+// arrive1 | "Lalu tank datang." → 'datang' = tankRoot | glide | - | - | tankRoot | 25.52s
+// arrive2 | "Dan tank itu mendorongnya." → 'mendorongnya' = tankRoot,hero | cerita | - | P([3.6,.7,-3.6],[3.2,.65,-3.2],sp) fov42 | tankRoot,hero | 27.07s
+// push | "Untungnya, rintangan itu memang bergeser." → 'bergeser' = hero.userData.beams | glide | - | V(.9,1.45,11.5) fov38 | hero.userData.beams | 29.76s
+// roll1 | "Sialnya... ia bergeser" → 'bergeser' = hero | cerita | - | P([3.3,.45,2.6],[2.9,.42,2.2],sp) fov42 | hero | 32.16s
+// roll2 | "ke bawah perut tank." → 'perut' = tankRoot | glide | - | P([2.8,.5,4.8],[2.5,.45,4.4],sp) fov40 | tankRoot | 33.44s
+// analogy1 | "Bayangkan motor yang nyangkut di polisi tidur…" → Opa | opa | engineProp,whoosh | P([6.5,1.9,8.3],[6.1,1.8,7.8],sp) fov40 | Opa | -
+// analogy2 | "Rodanya muter, tapi nggak nyentuh aspal." → 'rodanya' = tankRoot | cerita | whoosh | P([2.95,1.42,3.75],[2.75,1.3,3.45],sp) fov30 | tankRoot | 37.60s
+// tracks1 | "Tank terangkat, rantainya berputar di udara," → 'terangkat' = tankRoot | glide | - | V(5.2,1.25,3.4) fov36 | tankRoot | 40.24s
+// tracks2 | "dan ia" → 'ia' = tankRoot | cerita | - | P([1.4,3.6,5.0],[1.1,3.6,4.6],sp) fov36 | tankRoot | 43.12s
+// target | "jadi sasaran empuk." → 'sasaran' = tankRoot | glide | whoosh,pop | P([8.0,2.6,10.0],[6.4,2.3,8.0],smoother(clamp(lt fov40 | tankRoot | 43.52s
+// y1938a | "Ironisnya, tahun 1938," → 'ironisnya' = hero | cerita | - | P([3.6,1.3,-10.8],[3.2,1.4,-10.0],sp) fov42 | hero | 44.88s
+// y1938b | "lewat Perjanjian Munchen, benteng-benteng itu" → 'perjanjian' = B3([2.4,.84,-7.0],[.35,… | cerita | pop | P([3.25,1.9,-8.55],[3.05,1.75,-8.25],sp) fov34 | B3([2.4,.84,-7.0],[.35,… | 48.16s
+// y1938c | "diserahkan ke Jerman..." → 'diserahkan' = B3([-6,5,-41],[6,4,4]) | cerita | - | P([-4,5.5,-22],[-5,6.0,-24],sp) fov40 | B3([-6,5,-41],[6,4,4]) | 50.16s
+// y1938d | "tanpa satu tembakan pun." → Opa | opa | pop,whoosh | P([3.0,1.85,-11.2],[2.85,1.8,-10.7],sp) fov38 | Opa | -
+// field | "Tapi idenya menyebar. Uni Soviet." → 'soviet' = B3([72,.8,-3],[5,1.5,5]) | cerita | whoosh | P([52,2.0,7.5],[54,2.6,8.5],sp) fov40 | B3([72,.8,-3],[5,1.5,5]) | 55.44s
+// beach | "Pantai Normandia." → 'normandia' = ()=>[[-16,0,BZ-4],[-2,2… | cerita | whoosh | P([-28,2.2,BZ+20],[-18,4.5,BZ+22],sp) fov42 | ()=>[[-16,0,BZ-4],[-2,2… | 56.48s
+// kyiv | "Sampai jalanan Kyiv, tahun 2022." → 'kyiv' = B3([-42.5,1,-.1],[3,1.2… | cerita | whoosh | P([-31.5,1.4,2.2],[-33,1.6,2.8],sp) fov38 | B3([-42.5,1,-.1],[3,1.2… | 58.08s
+// final1 | "Karena senjata terbaik bukan yang paling bera…" → 'senjata' = hero | cerita | - | P([8.6,2.1,8.0],[8.0,2.0,7.4],sp) fov40 | hero | 60.56s
+// final2 | "tapi yang dibiarkan bebas" → Opa | opa · glide | pop | P([5.4,1.75,7.6],[5.0,1.7,6.9],sp) fov38 | Opa | -
+// final3 | "bergerak." → Opa | opa | - | P([4.8,1.7,6.6],[6.8,2.2,9.4],sp) fov38 | Opa | -
+// end | "" | penutup | - | - | - | -
+// @@EXPOSURE-END
 const S=[ // [start, id] — sub-shots keep every angle short
   [0,'h1'],[H2,'h2'],[H3,'h3'],
   [A('cekoslowakia'),'establish'],[A('1935'),'e1935'],[A('negara'),'town'],[A('benteng-benteng',1),'border'],
@@ -122,7 +160,7 @@ function rig(t){
     case 'assemble': {const a=-.2+.5*sp;r.pos=V(Math.sin(a)*5.6,1.5,Math.cos(a)*5.6);r.look=V(-.3,.85,0);r.dof=.8;r.focus=V(0,.8,0);r.fov=38;break}
     case 'arrive1': {const xr=c.xr;r.pos=V(xr+10.5,.7,3.2);r.look=V(xr+1.5,1.4,0);r.fov=42;r.creep=0;break}  /* kamera ikut tank yang datang, tank besar di frame */
     case 'arrive2': r.pos=P([3.6,.7,-3.6],[3.2,.65,-3.2],sp);r.look=V(-1.6,1.1,0);r.fov=42;r.roll=-3;break;  /* tank + landak baja yang didorong */
-    case 'push': r.pos=V(.2,1.45,11.5);r.look=V(-1.4,1.1,0);r.fov=38;break;
+    case 'push': r.pos=V(.9,1.45,11.5);r.look=V(-.3,1.0,0);r.fov=38;break;
     case 'roll1': r.pos=P([3.3,.45,2.6],[2.9,.42,2.2],sp);r.look=V(-.8,1.1,0);r.fov=42;r.roll=4;break;  /* sudut rendah depan, beda dari push */
     case 'roll2': r.pos=P([2.8,.5,4.8],[2.5,.45,4.4],sp);r.look=V(-.2,1.3,.2);r.fov=40;r.roll=-3;break;
     case 'analogy1': r.pos=P([6.5,1.9,8.3],[6.1,1.8,7.8],sp);r.look=V(2.6,1.35,3.0);r.fov=40;r.focus=V(3.0,1.2,3.4);r.roll=-3;break;
@@ -151,6 +189,32 @@ const DIPS=[[A('ironisnya'),'#0b0d14',.3],[A('tapi',2),'#0b0d14',.3]];
 const IRIS=[[A('bayangkan'),.5],[A('karena'),.5]];
 const FLASHES=[];
 
+// Narasi → Layar (STANDAR 001): benda yang disebut narasi harus tampil besar + utuh saat kata itu diucapkan
+const B3=(c,h)=>()=>[[c[0]-h[0],c[1]-h[1],c[2]-h[2]],[c[0]+h[0],c[1]+h[1],c[2]+h[2]]];
+const SUBJ={
+  h1:{say:'senjata',at:subjBox(hero)}, h2:{say:'perang',at:subjBox(hero,tankRoot)},
+  establish:{say:'cekoslowakia',at:B3([-6.5,1.6,-3.8],[4,1.6,4])}, e1935:{say:'1935',at:B3([6.4,4.6,-5.2],[2,2,2])},
+  town:{say:'negara',at:B3([-22,6,-16],[6,5,5])}, border:{say:'benteng-benteng',at:B3([-6,5,-41],[6,4,4])},
+  major1:{say:'mayor',at:subjBox(kasik)}, major2:{say:'tugas',at:()=>{const b=new THREE.Box3().setFromObject(kasik);return [[b.min.x,b.max.y-.55,b.min.z],[b.max.x,b.max.y,b.max.z]]}}, major3:{say:'hentikan',at:subjBox(kasik)},
+  beams1:{say:'batang',at:subjBox(...hero.userData.beams)}, beams2:{say:'lagi',at:subjBox(...hero.userData.beams)}, beams3:{say:'lagi',n:2,at:subjBox(...hero.userData.beams)},
+  assemble:{say:'silangkan',at:subjBox(hero)}, arrive1:{say:'datang',at:subjBox(tankRoot)}, arrive2:{say:'mendorongnya',at:subjBox(tankRoot,hero)},
+  push:{say:'bergeser',at:subjBox(...hero.userData.beams)}, roll1:{say:'bergeser',n:2,at:subjBox(hero)}, roll2:{say:'perut',at:subjBox(tankRoot)},
+  analogy2:{say:'rodanya',at:subjBox(tankRoot)}, tracks1:{say:'terangkat',at:subjBox(tankRoot)}, tracks2:{say:'ia',n:2,at:subjBox(tankRoot)}, target:{say:'sasaran',at:subjBox(tankRoot)},
+  y1938a:{say:'ironisnya',at:subjBox(hero)}, y1938b:{say:'perjanjian',at:B3([2.4,.84,-7.0],[.35,.08,.28])}, y1938c:{say:'diserahkan',at:B3([-6,5,-41],[6,4,4])},
+  field:{say:'soviet',at:B3([72,.8,-3],[5,1.5,5])}, beach:{say:'normandia',at:()=>[[-16,0,BZ-4],[-2,2.5,BZ+4]]}, kyiv:{say:'kyiv',at:B3([-42.5,1,-.1],[3,1.2,3])},
+  final1:{say:'senjata',n:2,at:subjBox(hero)},
+};
+// QA_OK — ditinjau 6 Des 2026 (contact sheet + frame CAM): temuan qa-clip ini sengaja/positif palsu.
+//   PROP/CHAR = kotak-batas grup yang bertumpuk (deret kendaraan, bangunan latar, benda di dalam tenda/ruang, benda parkir di y −200)
+//   CAM = kamera di dalam kotak-batas grup besar (interior sengaja: tenda, kabin, terowongan; atau grup latar), frame dicek bersih
+//   EDGE = figuran di tepi frame pada shot rapat, bukan subjek
+const QA_OK={'*':["PROP Group@-1,0,-50 × Mesh@-6,-0,-46", "PROP Group@-12,0,-9 × Group@-15,0,-10", "PROP Group@-20,0,-31 × Mesh@-6,-0,-46", "PROP Group@-29,0,-15 × Group@-29,0,-19", "PROP Group@-43,0,-49 × Group@-43,0,-48", "PROP Group@-47,0,27 × Group@-45,0,27", "PROP Group@-51,0,18 × Group@-51,0,21", "PROP Group@-55,0,-22 × Group@-55,0,-25", "PROP Group@-64,0,-18 × Group@-63,0,-16", "PROP Group@-67,0,-53 × Group@-66,0,-53", "PROP Group@-70,0,-27 × Group@-72,0,-27", "PROP Group@1,0,20 × Group@2,0,18", "PROP Group@11,0,-31 × Mesh@-6,-0,-46", "PROP Group@15,0,-47 × Mesh@-6,-0,-46", "PROP Group@18,0,-19 × Group@17,0,-21", "PROP Group@19,0,-30 × Mesh@-6,-0,-46", "PROP Group@35,0,-38 × Group@37,0,-38", "PROP Mesh@-6,-0,-46 × Group@-1,4,-38", "PROP Mesh@-6,-0,-46 × Group@-11,4,-37", "PROP Mesh@-6,-0,-46 × Group@-14,4,-38", "PROP Mesh@-6,-0,-46 × Group@-4,4,-37", "PROP Mesh@-6,-0,-46 × Group@-7,4,-37"],
+  assemble:["EDGE char:officer"],
+  beams3:["EDGE char:officer"],
+  h2:["EDGE char:tanker"],
+  roll1:["EDGE char:tanker"],
+  roll2:["EDGE char:tanker"],
+  tracks1:["EDGE char:tanker"]};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>S.whoosh(w)],[T_HOOK_HIT,(S,w)=>{S.clang(w,250,1.4);S.thud(w,.8)}],[H2-.05,(S,w)=>S.whoosh(w)],

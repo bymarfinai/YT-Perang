@@ -85,6 +85,40 @@ MUSIC_MODE='march';PRESET_B='golden';
 const PROPER=new Set(['inggris','monopoly','perang','dunia','kedua','sekutu','jerman','mi9','waddingtons','palang','merah']);
 const FIX={'monopoli':'Monopoly','em':'MI9','wodingtons':'Waddingtons'};
 const t_hookEnd=A('perang',1);
+// @@EXPOSURE — exposure sheet (tools/exposure.mjs; ditulis ulang otomatis, jangan diedit manual)
+// id | Narasi → Layar | Aksi | Suara | Kamera | Subjek | Momen puncak
+// h1 | "Inggris menyelundupkan peta kabur..." → 'menyelundupkan' = board | flash-forward | creak,whoosh | NEAR(.2,1.0,1.1,0,.1,0) fov46 | board | 0.60s
+// h2 | "di dalam permainan Monopoli." → 'permainan' = flySilk | cerita | whoosh,wail | O(Z,[-6,1.6,16],[-4,2.2,14],[0,5,-4]) fov50 | flySilk | 2.76s
+// h3 | "Perang Dunia Kedua." → Opa | opa | timpani | HOSTCAM (Opa) | Opa | -
+// camp | "Ribuan tentara Sekutu ditawan di kamp-kamp Je…" → 'tentara' = pw1,pw2 | cerita | clang | O(Z,[1.6,1.7,11.2],[1.1,1.7,10.6],[-.6,1.4,1.8]) fov48 | pw1,pw2 | 5.96s
+// office | "Dinas rahasia Inggris," → 'dinas' = spy,boff | cerita | - | O(OF,[2.6,1.8,4.6],[2.2,1.8,4.2],[0,1.6,-1]) fov44 | spy,boff | 8.36s
+// mi9 | "Em Ai Nain, ingin membantu mereka kabur." → 'mi9' = Y.mi9 | glide | - | O(OF,[0,2.0,5.4],[0,2.0,5.0],[-.6,2.2,-2]) fov44 | Y.mi9 | -
+// noisy | "Masalahnya: peta kertas berisik," → Opa | opa | scrape,paper | HOSTCAM (Opa) | Opa | -
+// tear | "gampang robek, dan" → Opa | opa · glide | scrape,paper | HOSTCAM (Opa) | Opa | -
+// wet | "hancur kalau basah." → Opa | opa · glide | splash | HOSTCAM (Opa) | Opa | -
+// silk | "Solusinya: peta dicetak di atas sutra." → 'sutra' = lineSilks | cerita | whoosh | O(PW,[-1.4,2.6,2.6],[-.6,2.7,2.4],[-1.4,2.8,-1.2 fov44 | lineSilks | 19.16s
+// factory | "Dan perusahaan yang bisa mencetak di sutra" → 'perusahaan' = press | cerita | thud | O(PW,[3.6,2.2,4.8],[3.2,2.2,4.2],[0,1.1,0]) fov44 | press | 20.12s
+// wadd | "adalah Wodingtons, pembuat Monopoli di Inggri…" → 'wodingtons' = Y.wd | cerita | - | O(PW,[-3,3,8],[-2.4,3.2,7],[0,2.6,-1]) fov48 | Y.wd | 22.60s
+// special | "Maka lahirlah edisi khusus." → 'edisi' = board | cerita | pop | NEAR(1.4,1.3,1.8,0,.1,0) fov44 | board | 26.44s
+// inside | "Di dalam papannya tersembunyi peta sutra," → 'tersembunyi' = board | glide | creak | NEAR(.9,1.1,1.2,0,.15,0) fov42 | board | 28.44s
+// compass | "kompas mini," → 'kompas' = board.userData.compass | cerita | click | - | board.userData.compass | 30.04s
+// saw | "gergaji kecil," → 'gergaji' = board.userData.saw | glide | scrape | - | board.userData.saw | 31.00s
+// money | "dan uang asli di bawah uang mainan." → 'uang' = board.userData.cash | glide | pop | - | board.userData.cash | 32.12s
+// charity | "Paket itu dikirim lewat lembaga amal palsu," → 'lembaga' = heroParcel | cerita | thud,clang,stamp | O(PD,[.4,1.8,4.4],[.3,1.8,4.0],[-.1,1.35,0]) fov42 | heroParcel | 35.28s
+// safe | "supaya paket Palang Merah tetap aman." → 'palang' = okParcel | cerita | beep,pop | O(PD,[2,1.8,3.2],[1.6,1.8,2.8],[.6,1.2,0]) fov42 | okParcel | 37.24s
+// marker | "Penandanya?" → Opa | opa | - | HOSTCAM (Opa) | Opa | -
+// dot | "Titik merah kecil di petak parkir bebas." | cerita | pop | - | - | -
+// play | "Untungnya, penjaga mengizinkan tawanan bermai…" → 'penjaga' = guard,pw1,pw2 | cerita | pop | O(HU,[-1.4,1.9,4.4],[-1.1,1.9,4.0],[.4,1.2,-.6]) fov46 | guard,pw1,pw2 | 42.92s
+// sial | "Sialnya buat penjaga..." → Opa | opa | whoosh | HOSTCAM (Opa) | Opa | -
+// tools | "mainannya penuh peralatan kabur." → 'peralatan' = board | cerita | clang | NEAR(.6,.9,1.15,0,.32,0) fov44 | board | 47.96s
+// cake | "Bayangkan dikirimi kue ulang tahun..." → Opa | opa | pop | HOSTCAM (Opa) | Opa | -
+// key | "isinya kunci serep." → Opa | opa · glide | clang,scrape | HOSTCAM (Opa) | Opa | -
+// secret | "Rahasia ini dijaga puluhan tahun setelah pera…" → 'rahasia' = crate | cerita | creak,whoosh | O(PD,[6.4,2.2,5.6],[6.0,2.0,5.0],[4,.6,2]) fov42 | crate | 52.92s
+// final1 | "Karena kadang," → Opa | opa | - | HOSTCAM (Opa) | Opa | -
+// card | "kartu bebas dari penjara..." → Opa | opa · glide | pop | HOSTCAM (Opa) | Opa | -
+// final2 | "itu sungguhan." → Opa | opa | - | O(Z,[3.3,1.85,12.2],[3.25,1.85,12.0],[2.95,1.95, fov36 | Opa | -
+// end | "" | penutup | - | - | - | -
+// @@EXPOSURE-END
 const S=[[0,'h1'],[A('di',1),'h2'],
   [A('perang',1),'h3'],[A('ribuan'),'camp'],[A('dinas'),'office'],[A('mi9'),'mi9'],[A('masalahnya'),'noisy'],[A('gampang'),'tear'],[A('hancur'),'wet'],[A('solusinya'),'silk'],[A('dan',2),'factory'],[A('adalah'),'wadd'],
   [A('maka'),'special'],[A('di',6),'inside'],[A('kompas'),'compass'],[A('gergaji'),'saw'],[A('dan',3),'money'],[A('paket',1),'charity'],[A('supaya'),'safe'],[A('penandanya'),'marker'],[A('titik'),'dot'],
@@ -142,6 +176,14 @@ const SUBJ={
   charity:{say:'lembaga',at:subjBox(heroParcel)}, safe:{say:'palang',at:subjBox(okParcel)}, dot:{say:'titik',at:()=>{const c=V(BP.x-.33,BP.y+.09,BP.z-.33);return [[c.x-.06,c.y-.01,c.z-.06],[c.x+.06,c.y+.02,c.z+.06]]}},
   play:{say:'penjaga',at:subjBox(guard,pw1,pw2)}, tools:{say:'peralatan',at:subjBox(board)}, secret:{say:'rahasia',n:2,at:subjBox(crate)},
 };
+// QA_OK — ditinjau 6 Des 2026 (contact sheet + frame CAM): temuan qa-clip ini sengaja/positif palsu.
+//   PROP/CHAR = kotak-batas grup yang bertumpuk (deret kendaraan, bangunan latar, benda di dalam tenda/ruang, benda parkir di y −200)
+//   CAM = kamera di dalam kotak-batas grup besar (interior sengaja: tenda, kabin, terowongan; atau grup latar), frame dicek bersih
+//   EDGE = figuran di tepi frame pada shot rapat, bukan subjek
+const QA_OK={'*':[],
+  mi9:["EDGE char:suit"],
+  office:["EDGE char:tanker"],
+  play:["EDGE char:gi"]};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>{S.creak(w,.5);S.whoosh(w+.4)}],[A('di',1),(S,w)=>{S.whoosh(w);S.wail(w+.2,1.6,.2)}],[t_hookEnd-.05,(S,w)=>S.whoosh(w)],[A('perang',1),(S,w)=>S.timpani(w)],[A('ditawan'),(S,w)=>S.clang(w,300,.4)],

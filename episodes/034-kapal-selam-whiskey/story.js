@@ -70,6 +70,41 @@ const t_hookEnd=A('pernah');
    now    | sekarang: 4 kapal selam modern, "4" | klakson | crane | angka | "empat"
    final1 | Opa: dulu 12 vs 0 | pop + timpani | hostCam + kartu | Opa | "nol"
    final2 | LOOP: crane di atas dermaga (= frame pertama), 4 kapal bergerak keluar → mengejar | mesin + mars | crane turun | kapal | akhir = awal */
+// @@EXPOSURE — exposure sheet (tools/exposure.mjs; ditulis ulang otomatis, jangan diedit manual)
+// id | Narasi → Layar | Aksi | Suara | Kamera | Subjek | Momen puncak
+// h1 | "Tahun enam puluhan, Indonesia punya" → 'indonesia' = SUBS | flash-forward | waves,horn |  | SUBS | 1.26s
+// h1b | "dua belas kapal selam." → 'kapal' = Y.cnt | glide | timpani | P3([-10,SY+18,8],[-6,SY+14,4],sp) fov46 | Y.cnt | 2.77s
+// h2 | "Tetangganya di Asia Tenggara? Nol." → Opa | opa | pop | HOSTCAM (Opa) | Opa | -
+// y59 | "Pernah dulu, tahun 1959," → '1959' = Y.y59 | cerita | engineProp,timpani | P3([-14,SY+9,12],[-18,SY+8,9],sp) fov46 | Y.y59 | 7.66s
+// sby | "di Surabaya." → 'surabaya' = merah,flagP | cerita | - | P3([6,QY+3,6],[4,QY+3.2,7.5],sp) fov46 | merah,flagP | 9.29s
+// y59b | "Dua kapal selam dari Uni Soviet datang:" → 'kapal' = SUBS[0],SUBS[1] | cerita | - | P3([-14,SY+9,12],[-18,SY+8,9],sp) fov46 | SUBS[0],SUBS[1] | 10.40s
+// names | "Cakra dan Nanggala." → 'cakra' = SUBS[0],SUBS[1] | cerita | pop,horn | P3([-48,SY+6,-6],[-50,SY+6,-8],sp) fov40 | SUBS[0],SUBS[1] | 12.84s
+// q | "Terus?" → Opa | opa | pop | HOSTCAM (Opa) | Opa | -
+// grow | "Dalam tiga tahun, jumlahnya jadi dua belas." → 'belas' = SUBS | cerita | timpani |  | SUBS | 17.28s
+// spec | "Kelas Wiski, panjangnya tujuh puluh enam mete…" → 'wiski' = SUBS[5] | cerita | crank | P3([-5,QY+1.2,10],[-4,QY+1.3,9],sp) fov46 | SUBS[5] | 18.34s
+// torp | "bawa torpedo." → 'torpedo' = torp | glide | - | A('bawa'))/1.2)),T=V(-6,QY+lerp(2.4,.6,k),lerp(6 fov40 | torp | 21.26s
+// irian | "Pas urusan Irian Barat memanas," → 'irian' = mapG | cerita | waves,ping | V(DT.x+.25,HTOP+.02,DT.z) fov36 | mapG | 22.72s
+// trikora | "kapal-kapal ini ikut dikerahkan di" → 'dikerahkan' = ()=>[[peri.position.x-1… | cerita | - | P3([16,SY+1.2,-200],[14,SY+1.3,-204],sp) fov46 | ()=>[[peri.position.x-1… | 25.18s
+// trik2 | "Operasi Trikora..." → 'trikora' = ()=>[[peri.position.x-1… | glide | timpani | P3([10,SY+3,-214],[9,SY+3,-216],sp) fov28 | ()=>[[peri.position.x-1… | 26.43s
+// spy | "buat ngintai daerah lawan." → 'ngintai' = ()=>[[-60,SY,-330],[100… | cerita | ping | V(0,SY+3.2,-230) fov30 | ()=>[[-60,SY,-330],[100… | 27.78s
+// fleet | "Waktu itu, angkatan laut kita" → 'angkatan' = SHIPS | cerita | horn,timpani | P3([70,SY+30,50],[60,SY+26,42],sp) fov52 | SHIPS | 30.10s
+// fleet2 | "disebut yang terbesar di Asia Tenggara." → 'terbesar' = SHIPS | glide | cheer | P3([-110,SY+12,-30],[-104,SY+12,-34],sp) fov40 | SHIPS | 31.96s
+// sad | "Sayangnya... ceritanya gak berhenti di situ." → Opa | opa | heartbeat | HOSTCAM (Opa) | Opa | -
+// y65 | "Abis 1965," → '1965' = Y.y65 | cerita | wind,timpani | P3([10.5,QY+1.3,17.2],[10,QY+1.2,16.6],sp) fov38 | Y.y65 | 37.44s
+// y65b | "hubungan sama Soviet memburuk." → 'memburuk' = crew[0] | glide | - | O(V(10,QY,15.4),[1.2,1.6,2.4],[1.0,1.6,2.1],[0,1 fov38 | crew[0] | 40.06s
+// parts | "Suku cadangnya berhenti dikirim." → 'suku' = crate | cerita | creak,thud | O(V(8,QY,14),[1.6,1.4,2.2],[1.4,1.3,1.9],[0,.6,0 fov38 | crate | 40.90s
+// cann | "Akhirnya, kapal yang satu dibongkar" → 'dibongkar' = SUBS.slice(0,4 | cerita | crank,clang | P3([-26,SY+9,-12],[-24,SY+8.6,-13],sp) fov44 | SUBS.slice(0,4 | 44.65s
+// cann2 | "buat nambal kapal yang lain." → 'nambal' = work | glide | creak | P3([-26,SY+6,-10],[-27,SY+6,-11],sp) fov40 | work | 45.49s
+// retire | "Satu per satu, armadanya pensiun." → 'pensiun' = SUBS | cerita | - | P3([0,SY+46,34],[0,SY+40,28],sp) fov50 | SUBS | 48.78s
+// game1 | "Bayangin deh, punya dua belas motor..." → Opa | opa | pop | XC() | Opa | -
+// game2 | "tapi bengkel resminya tutup." → 'bengkel' = sign,MOTO | cerita | - |  | sign,MOTO | 52.73s
+// game3 | "Ya udah, yang satu dikanibal buat yang lain." → 'dikanibal' = MOTO[0] | cerita | - | V(DT.x+.1,HTOP+.06,DT.z) fov36 | MOTO[0] | 55.66s
+// now | "Sekarang kita punya berapa?" → 'berapa' = NOWS | cerita | horn | P3([24,SY+22,30],[18,SY+18,24],sp) fov46 | NOWS | 58.63s
+// now2 | "Empat." → 'empat' = Y.n4 | glide | - | P3([0,SY+12,-6],[0,SY+12.5,-9],sp) fov40 | Y.n4 | 59.38s
+// final1 | "Dulu dua belas lawan nol." → Opa | opa | pop,timpani | HOSTCAM (Opa) | Opa | -
+// final2 | "Sekarang... kita lagi ngejar ketinggalan." | cerita | engineProp,horn | P3([-40,SY+42,40],[-30,SY+20,30],sp) fov48 | - | -
+// end | "" | penutup | - | - | - | -
+// @@EXPOSURE-END
 const S=[[0,'h1'],[A('dua',1),'h1b'],[A('tetangganya'),'h2'],[A('pernah'),'y59'],[A('di',2),'sby'],[A('dua',2),'y59b'],[A('cakra'),'names'],[A('terus'),'q'],
   [A('dalam'),'grow'],[A('kelas'),'spec'],[A('bawa'),'torp'],[A('pas'),'irian'],[A('kapal-kapal'),'trikora'],[A('operasi'),'trik2'],[A('buat',1),'spy'],[A('waktu'),'fleet'],[A('disebut'),'fleet2'],
   [A('sayangnya'),'sad'],[A('abis'),'y65'],[A('hubungan'),'y65b'],[A('suku'),'parts'],[A('akhirnya'),'cann'],[A('buat',2),'cann2'],[A('satu',2),'retire'],
@@ -139,6 +174,13 @@ const SUBJ={
   cann:{say:'dibongkar',at:subjBox(...SUBS.slice(0,4))}, cann2:{say:'nambal',at:subjBox(...work)}, retire:{say:'pensiun',at:subjBox(...SUBS)},
   game2:{say:'bengkel',at:subjBox(sign,...MOTO)}, game3:{say:'dikanibal',at:subjBox(MOTO[0])}, now:{say:'berapa',at:subjBox(...NOWS)}, now2:{say:'empat',at:subjBox(Y.n4)},
 };
+// QA_OK — ditinjau 6 Des 2026 (contact sheet + frame CAM): temuan qa-clip ini sengaja/positif palsu.
+//   PROP/CHAR = kotak-batas grup yang bertumpuk (deret kendaraan, bangunan latar, benda di dalam tenda/ruang, benda parkir di y −200)
+//   CAM = kamera di dalam kotak-batas grup besar (interior sengaja: tenda, kabin, terowongan; atau grup latar), frame dicek bersih
+//   EDGE = figuran di tepi frame pada shot rapat, bukan subjek
+const QA_OK={'*':["PROP Mesh@-10,-200,-330 × Mesh@50,-200,-320", "PROP Mesh@-60,-200,-320 × Mesh@-10,-200,-330", "PROP Mesh@50,-200,-320 × Mesh@100,-200,-326", "PROP whiskey@-42,-200,-28 × warship@-40,-200,-80", "PROP whiskey@-6,-200,-28 × warship@0,-200,-90", "PROP whiskey@0,-204,-232 × Mesh@-0,-199,-230", "PROP whiskey@0,-204,-232 × Mesh@0,-199,-230", "PROP whiskey@42,-200,-28 × warship@40,-200,-100", "PROP whiskey@6,-200,-28 × warship@0,-200,-90"],
+  cann2:["EDGE char:worker"],
+  y65:["EDGE char:alri"]};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>{S.waves(w,3,.7);S.horn(w+.3,1.4,.5)}],[A('dua',1),(S,w)=>S.timpani(w)],[A('tetangganya'),(S,w)=>S.pop(w)],[T_NOL,(S,w)=>{S.thud(w,.6);S.timpani(w+.05)}],

@@ -50,6 +50,47 @@ MUSIC_MODE='spy';PRESET_B='sea';
 const PROPER=new Set(['soviet','cia','laut','kaspia','rostislav','alekseyev','km','monster','barat']);
 const FIX={'aleksiyef':'Alekseyev','aleksiyef.':'Alekseyev.','si':'C','ai':'I','ei':'A','ka':'K','em':'M'};
 const t_hookEnd=A('tahun',1);
+// @@EXPOSURE — exposure sheet (tools/exposure.mjs; ditulis ulang otomatis, jangan diedit manual)
+// id | Narasi → Layar | Aksi | Suara | Kamera | Subjek | Momen puncak
+// h1 | "Soviet membangun monster..." → 'monster' = km | flash-forward | jet,splash,rumble | O(K,[-62,1.8,30],[-46,1.4,24],[4,3,0]) fov46 | km | 0.94s
+// h2 | "bukan kapal, bukan" → 'kapal' = km | cerita | jet,whoosh | O(K,[34,.6,5],[16,.6,3],[0,2.2,0]) fov50 | km | 2.33s
+// h3 | "pesawat." → Opa | opa | pop |  | Opa | -
+// sat | "Tahun 1967, CIA menerima" → 'cia' = kmSat | cerita | timpani,radio | O(kmSat.position,[0,60,1],[0,52,1],[0,0,0]) fov36 | kmSat | 5.76s
+// sat2 | "foto satelit Laut Kaspia." → 'kaspia' = kmSat | glide | shutter | O(kmSat.position,[0,30,1],[0,26,1],[0,0,0]) fov36 | kmSat | 7.58s
+// room | "Di sana ada benda raksasa yang membingungkan." → 'raksasa' = photo | cerita | paper,hum,thud |  | photo | 9.48s
+// len | "Panjangnya sekitar sembilan puluh dua meter," → 'sembilan' = kmSat | cerita | pop | O(kmSat.position,[10,6,34],[4,6.6,30],[-2,2,-6]) fov48 | kmSat | 12.33s
+// len2 | "lebih panjang dari pesawat jumbo." → 'jumbo' = kmSat | glide | jet | O(kmSat.position,[-14,8,30],[-10,8,26],[0,2,-4]) fov48 | kmSat | 15.50s
+// wing | "Tapi sayapnya terlalu pendek untuk" → 'sayapnya' = km | cerita | squawk | O(K,[14,1,36],[6,.9,31],[0,2.2,0]) fov42 | km | 16.52s
+// wing2 | "terbang tinggi." → 'tinggi' = km | glide | - | O(K,[2,4,14],[1,3.6,12],[0,2.4,0]) fov44 | km | 18.65s
+// name | "Benda itu bernama ekranoplan," → 'ekranoplan' = km | cerita | timpani,horn | O(K,[40,1.2,40],[26,1.1,44],[0,2.6,0]) fov44 | km | 20.46s
+// design | "rancangan Rostislav Alekseyev." → 'rostislav' = an[2] | cerita | - | O(kmSat.position,[-6,1.8,14],[-5,1.8,12],[-1,1.6 fov42 | an[2] | 21.73s
+// secret | "Rahasianya: efek darat." → Opa | opa | pop |  | Opa | -
+// skim | "Saat melaju mepet permukaan air," → 'melaju' = km | cerita | jet,waves | O(K,[6,.5,44],[-4,.5,38],[0,2.2,0]) fov40 | km | 25.41s
+// skim2 | "hanya beberapa meter di atasnya," → 'atasnya' = km | glide | - | O(K,[10,.35,14],[8,.35,12],[0,.8,0]) fov42 | km | 28.53s
+// cushion | "udara di bawah sayap tertekan dan" → 'tertekan' = km | cerita | - | V(lerp(17,14,sp),.75,lerp(7,5.5,sp))) fov40 | km | 30.41s
+// cushion2 | "menjadi bantalan." → 'bantalan' = km | glide | whoosh | V(lerp(10,8,sp),.5,lerp(-8,-6.5,sp))) fov40 | km | 31.61s
+// wing3 | "Jadi sayap pendek pun cukup." → 'cukup' = km | cerita | - | O(K,[-8,6,18],[-6,5.6,16],[0,2,0]) fov44 | km | 33.78s
+// ton | "Bobotnya sampai lima ratus" → 'ratus' = km | cerita | rumble | O(K,[-16,12,24],[-10,10,21],[0,1,0]) fov46 | km | 35.69s
+// ton2 | "empat puluh empat ton." → 'ton' = km | glide | thud | O(K,[20,3,14],[17,3,12],[0,1.5,0]) fov44 | km | 37.10s
+// fast | "Larinya ratusan kilometer per jam, dan" → 'kilometer' = km | cerita | jet,whoosh | O(K,[-34,2,12],[-46,2.2,14],[0,1,0]) fov48 | km | 38.61s
+// radar | "karena serendah itu, sulit" → 'serendah' = km | cerita | - | V(lerp(-6,-2,sp),5,30)) fov46 | km | 40.49s
+// radar2 | "ditangkap radar. Dari" → 'radar' = km | glide | ping,beep | V(-14,3,10)) fov44 | km | 42.28s
+// km | "huruf KM di badannya, analis CIA menjulukinya:" → 'huruf' = km | cerita | shutter | O(K,[3.5,.6,5],[3.6,.6,4.2],[3.5,.5,0]) fov36 | km | 43.30s
+// monster | "Monster Laut Kaspia." → 'kaspia' = km | cerita | timpani,growl | O(K,[16,12,32],[22,13,36],[0,1,0]) fov48 | km | 47.17s
+// confused | "Untungnya bagi Soviet, Barat bertahun-tahun" → 'barat' = an[0],an[1] | cerita | paper,crowd | O(RM,[.6,1.2,8.2],[.3,1.25,7.2],[.1,1.6,-1.4]) fov48 | an[0],an[1] | 49.32s
+// confused2 | "bingung menebak fungsinya." → 'fungsinya' = an[0] | glide | - | O(RM,[-2.1,1.5,3.9],[-1.9,1.5,3.5],[-1.2,1.45,-. fov40 | an[0] | 51.28s
+// sial | "Sialnya..." → Opa | opa | whoosh |  | Opa | -
+// turn | "tahun 1980 pilotnya salah" → 'pilotnya' = km | cerita | - | O(K,[-22,4,18],[-16,3.6,16],[0,1,0]) fov44 | km | 54.84s
+// turn2 | "perhitungan saat berbelok." → 'berbelok' = km | glide | jet,creak | O(K,[14,3,16],[11,3,14],[0,1,0]) fov44 | km | 56.62s
+// crash | "Monster itu jatuh ke laut," → 'jatuh' = km | cerita | crash,splashBig,boom | O(K,[-24,4,22],[-27,4.4,25],[2,.4,0]) fov48 | km | 58.16s
+// crash2 | "dan tidak pernah diangkat." → 'diangkat' = km | glide | bubbles,underwater | O(K,[30,6,30],[32,6.4,32],[0,.4,0]) fov46 | km | 60.22s
+// game1 | "Bayangkan papan selancar seukuran lapangan" → Opa | opa | pop | P(t) fov44 | Opa | -
+// game1b | "bola... yang" → Opa | opa · glide | - | P(t) fov44 | Opa | -
+// game2 | "melaju secepat pesawat." → Opa | opa | whoosh,jet | P(t) | Opa | -
+// final1 | "Karena kadang, monster paling seram..." → Opa | opa · glide | - |  | Opa | -
+// final2 | "justru terbang paling rendah." → Opa | opa | pop | B(s.id)] | Opa | -
+// end | "" | penutup | - | - | - | -
+// @@EXPOSURE-END
 const S=[[0,'h1'],[A('bukan',1),'h2'],[A('pesawat',1),'h3'],
   [A('tahun',1),'sat'],[A('foto'),'sat2'],[A('di',1),'room'],[A('panjangnya'),'len'],[A('lebih',1),'len2'],[A('tapi'),'wing'],[A('terbang',1),'wing2'],[A('benda',2),'name'],[A('rancangan'),'design'],
   [A('rahasianya'),'secret'],[A('saat',1),'skim'],[A('hanya'),'skim2'],[A('udara'),'cushion'],[A('menjadi'),'cushion2'],[A('jadi'),'wing3'],[A('bobotnya'),'ton'],[A('empat',1),'ton2'],[A('larinya'),'fast'],[A('karena',1),'radar'],[A('ditangkap'),'radar2'],

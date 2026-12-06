@@ -17,7 +17,16 @@ for(let i=0;i<8;i++){const p=mesh(new THREE.CylinderGeometry(.18,.22,1.4,8).tran
 function makeVasa(){const v=PK.galleon({scale:1.04,panel:'#8a2a22',trim:'#d8b04a'});const dk=new THREE.MeshStandardMaterial({color:'#15110d',roughness:.85}),br=new THREE.MeshStandardMaterial({color:'#2a2622',metalness:.5,roughness:.5}),gold=new THREE.MeshStandardMaterial({color:'#d8b04a',metalness:.5,roughness:.35});
   const ports=[],guns=[],orn=[];[2.1,4.3].forEach((y,row)=>{for(let i=0;i<12;i++){const x=-13+i*2.3+row*.6;[-1,1].forEach(s=>{ports.push(new THREE.BoxGeometry(.75,.75,.25).translate(x,y,s*5.25));guns.push(new THREE.CylinderGeometry(.13,.16,1.3,8).rotateX(Math.PI/2).translate(x,y,s*5.75))})}});
   for(let i=0;i<18;i++){[-1,1].forEach(s=>orn.push(new THREE.SphereGeometry(.22,6,5).scale(1,1.6,.5).translate(-20+i*.5,9+Math.sin(i)*1.2,s*4.2)))}
-  v.add(mesh(mergeGeos(ports),dk,false,false));v.add(mesh(mergeGeos(guns),br));v.add(mesh(mergeGeos(orn),gold));v.userData.ports=[2.1,4.3];return v}
+  v.add(mesh(mergeGeos(ports),dk,false,false));v.add(mesh(mergeGeos(guns),br));v.add(mesh(mergeGeos(orn),gold));
+  // Vasa carvings (≈500 sculptures, gilded on red): statue rows on the transom between the window tiers, herms on the stern corners, a crowning cartouche, carved figures along the upper rail
+  {const fig=[],TX0=-23.05,fg=(x,y,z,h,face)=>{const b=new THREE.CapsuleGeometry(h*.16,h*.5,3,6);b.translate(0,h*.42,0);const hd=new THREE.SphereGeometry(h*.15,8,6);hd.translate(0,h*.95,0);[b,hd].forEach(q=>{q.rotateY(face);q.translate(x,y,z);fig.push(q)})};
+   [[7.25,5],[9.55,5],[11.85,4]].forEach(([y,n])=>{for(let i=0;i<n+1;i++){const z=(i-n/2)*1.4;fg(TX0,y,z,1.05,0)}});
+   [-1,1].forEach(k=>{for(let j=0;j<4;j++)fg(TX0+.2,4.6+j*2.4,k*4.1,1.9,0)});
+   const ct=new THREE.SphereGeometry(1,14,10).scale(.35,1.5,1.9);ct.translate(TX0-.1,14.6,0);fig.push(ct);[-1,1].forEach(k=>{const lw=new THREE.CapsuleGeometry(.35,1.1,3,6).rotateX(k*.9);lw.translate(TX0-.1,14.2,k*1.9);fig.push(lw)});
+   [-1,1].forEach(k=>{for(let i=0;i<14;i++)fg(-21+i*1.55,9.4+Math.max(0,(-14-(-21+i*1.55)))*.05,k*4.55,.85,k*Math.PI/2)});
+   const sc=[];[-1,1].forEach(k=>{for(let i=0;i<10;i++){const t=new THREE.TorusGeometry(.32,.07,5,10,Math.PI*1.4);t.rotateY(k*Math.PI/2);t.translate(-12+i*2.4,6.6,k*5.3);sc.push(t)}});
+   v.add(mesh(mergeGeos(fig),gold));v.add(mesh(mergeGeos(sc),gold,false,false))}
+  v.userData.ports=[2.1,4.3];return v}
 const VASA=makeVasa();scene.add(VASA);
 const crowd=[...Array(10)].map((_,i)=>{const c=charCard(['dutch17','tourist','lady','farmer','dutch17','lady','scholar','farmer','tourist','lady'][i],1.75);scene.add(c);return c});
 const sailors=[...Array(10)].map(()=>{const c=charCard('fisher',1.74);scene.add(c);return c});
@@ -75,6 +84,45 @@ const t_hookEnd=A('pernah');
    pct    | Vasa di museum gelap, "98% ASLI" | gema aula | crane | lambung | "asli"
    final1 | Opa di museum | pop | medium | Opa | "dua kilometer"
    final2 | LOOP: haluan Vasa dari bawah (= frame pertama hook), "JUTAAN ORANG" | gema + sorak pelan | rendah | haluan | akhir = awal */
+// @@EXPOSURE — exposure sheet (tools/exposure.mjs; ditulis ulang otomatis, jangan diedit manual)
+// id | Narasi → Layar | Aksi | Suara | Kamera | Subjek | Momen puncak
+// h1 | "Kapal perang termegah di zamannya..." → 'kapal' = VASA | flash-forward | waves,wind,creak,splash | P3([10,SY+1.6,-14],[9,SY+1.8,-16],sp) fov46 | VASA | 0.00s
+// h2 | "tenggelam" → 'tenggelam' = VASA | flash-forward | bubbles,splashBig | V(6,SY+1.4,-22) fov44 | VASA | 2.56s
+// h3 | "sebelum keluar pelabuhan." → Opa | opa | pop | HOSTCAM (Opa) | Opa | -
+// y28 | "Pernah dulu, tahun 1628," → '1628' = Y.y28 | cerita | timpani,gull,dig | P3([26,SY+12,-30],[22,SY+10,-26],sp) fov46 | Y.y28 | 6.04s
+// sthlm | "di Stockholm, Swedia." → 'stockholm' = VASA | cerita | - | P3([40,SY+20,-50],[36,SY+18,-46],sp) fov50 | VASA | 7.67s
+// king | "Rajanya pengin kapal paling sangar:" → 'rajanya' = king | cerita | pop | O(V(-8,QY,9.8),[2.4,1.4,4.6],[2.1,1.45,4],[-.4,2 fov42 | king | 9.11s
+// decks | "dua dek penuh meriam," → 'meriam' = VASA | cerita | clang | O(SHIP,[6,1.2,13],[3,1.6,12],[0,3.4,4]) fov40 | VASA | 12.35s
+// carve | "ukiran di mana-mana." → 'ukiran' = VASA | glide | clang | P3([-52,SY+9.5,16],[-50,SY+9.5,14.5],sp) fov40 | VASA | 12.89s
+// heavy | "Kebayang gak beratnya?" → Opa | opa | pop | HOSTCAM (Opa) | Opa | -
+// test1 | "Sebelum berlayar, laksamananya bikin tes:" → 'laksamananya' = adm | cerita | pop | O(SHIP,[-9,12.5,16],[-8,12.2,14.8],[1,7.4,0]) fov48 | adm | 17.04s
+// run | "tiga puluh orang disuruh lari bolak-balik di …" → 'lari' = sailors | cerita | steps,creak | O(SHIP,[-9,12.5,16],[-8,12.2,14.8],[1,7.4,0]) fov48 | sailors | 20.14s
+// test2 | "Eh, kapalnya goyang parah." → 'goyang' = VASA | cerita | creak,crowd | P3([-6,SY+3,-30],[-6,SY+3.4,-28],sp) fov40 | VASA | 22.73s
+// stop | "Tesnya buru-buru dihentiin." → 'dihentiin' = adm | cerita | - | P3([-15.5,SY+10.2,-3.5],[-15.8,SY+10.1,-3],sp) fov38 | adm | 24.72s
+// report | "Terus dilaporin ke raja?" → Opa | opa | steps | O(V(-24,QY,30.5),[1.2,1.6,-6],[1,1.6,-5.2],[0,1. fov40 | Opa | -
+// nobody | "Enggak. Gak ada yang berani." → 'berani' = offs | cerita | pop | O(V(-24,QY,30.5),[1.2,1.6,-6],[1,1.6,-5.2],[0,1. fov40 | offs | 28.96s
+// launch | "Sepuluh Agustus," → 'agustus' = crowd | cerita | cheer,crowd | O(V(0,QY,14),[-10,1.7,4],[-9,1.8,3.4],[2,1.6,-1] fov44 | crowd | 30.16s
+// launch2 | "orang-orang nonton di pinggir pelabuhan." → 'nonton' = crowd.slice(3,7 | glide | - | O(V(-2,QY,13),[2,1.6,4.5],[1.7,1.6,4],[0,1.6,0]) fov42 | crowd.slice(3,7 | 31.34s
+// depart | "Kapal berangkat, meriam nembak salam." → 'nembak' = VASA | cerita | creak | P3([24,SY+4,8],[22,SY+5,6],sp) fov48 | VASA | 34.73s
+// wind | "Baru jalan sekitar satu koma tiga kilometer..." → 'kilometer' = Y.km | cerita | waves | P3([SHIP.x+34,SY+5,SHIP.z+18],[SHIP.x+32,SY+5,S… fov46 | Y.km | 37.87s
+// gust | "angin bertiup." → 'angin' = VASA | glide | - | P3([SHIP.x+12,SY+16,SHIP.z+14],[SHIP.x+11,SY+16… fov46 | VASA | 39.01s
+// tilt | "Kapalnya miring." → 'miring' = VASA | cerita | - | V(SHIP.x+20,SY+2,SHIP.z-14) fov44 | VASA | 40.65s
+// flood | "Air masuk lewat lubang meriam." → 'lubang' = VASA | cerita | - | V(SHIP.x+14,SY+2.4,SHIP.z+10) fov40 | VASA | 42.37s
+// sink | "Dan Vasa tenggelam." → 'tenggelam' = VASA | cerita | - | P3([SHIP.x+40,SY+4,SHIP.z+30],[SHIP.x+38,SY+4.5… fov44 | VASA | 44.09s
+// quiet | "Sekitar tiga puluh orang ikut jadi korban." → 'korban' = DEB | cerita | wind,gull | V(30,SY+3,-150) fov44 | DEB | 47.06s
+// game1 | "Bayangin deh, bikin" → Opa | opa | pop | XC() | Opa | -
+// moto1 | "motor paling keren se-kampung..." → 'motor' = moto | cerita | engineProp | V(0,.08,0)) fov34 | moto | 49.08s
+// game2 | "tapi bannya kecil kayak sepeda." → 'bannya' = moto | cerita | scrape | V(0,.08,0)) fov36 | moto | 51.63s
+// fall | "Belok dikit, jatuh." → 'jatuh' = moto | glide | - | V(0,.06,0)) fov36 | moto | 54.35s
+// lucky | "Untungnya, lautnya dingin dan payau." → 'dingin' = WRECK | cerita | bubbles | P3([24,SY-24,-100],[20,SY-25,-104],sp) fov48 | WRECK | 56.19s
+// worm | "Kayunya gak dimakan cacing." → 'kayunya' = WRECK | glide | - | P3([12,SY-25,-106],[11.4,SY-25.3,-106.8],sp) fov40 | WRECK | 57.55s
+// raise | "Tiga ratus tiga puluh tiga tahun kemudian," → 'tahun' = Y.y333 | cerita | timpani | P3([30,SY-6,-96],[28,SY-2,-98],sp) fov50 | Y.y333 | 61.10s
+// lift | "Vasa diangkat." → 'diangkat' = WRECK | glide | - | V(16,WRECK.position.y+4,-104) fov46 | WRECK | 62.41s
+// pct | "Sembilan puluh delapan persen masih asli." → 'persen' = Y.p98 | cerita | timpani | O(MU,[26,6,30],[20,9,26],[0,10,-4]) fov48 | Y.p98 | 64.53s
+// final1 | "Kapal yang gagal jalan dua kilometer..." → Opa | opa | pop | O(MU,[6.8,1.8,14.4],[6.5,1.8,13.8],[6.2,2,8.5]) fov40 | Opa | -
+// final2 | "sekarang didatengin jutaan orang." | cerita | crowd | O(MU,[26,1.2,4],[25.5,1.3,3.5],[0,9,-4]) fov46 | - | -
+// end | "" | penutup | - | - | - | -
+// @@EXPOSURE-END
 const S=[[0,'h1'],[A('tenggelam',1),'h2'],[A('sebelum',1),'h3'],[A('pernah'),'y28'],[A('di',2),'sthlm'],[A('rajanya'),'king'],[A('dua',1),'decks'],[A('ukiran'),'carve'],[A('kebayang'),'heavy'],
   [A('sebelum',2),'test1'],[A('tiga',1),'run'],[A('eh'),'test2'],[A('tesnya'),'stop'],[A('terus'),'report'],[A('enggak'),'nobody'],
   [A('sepuluh'),'launch'],[A('orang-orang'),'launch2'],[A('kapal',3),'depart'],[A('baru'),'wind'],[A('angin'),'gust'],[A('kapalnya',2),'tilt'],[A('air'),'flood'],[A('dan',1),'sink'],[A('sekitar',2),'quiet'],
@@ -132,7 +180,7 @@ function rig(t){
     case 'y28': r.pos=P3([30,SY+10,-40],[26,SY+9,-36],sp);r.look=V(-6,SY+12,2);r.fov=50;r.creep=0;break;
     case 'king': O(V(-8,QY,9.8),[3.2,1.5,6],[2.8,1.5,5.4],[-.4,1.7,-2]);r.fov=44;r.focus=V(-8,QY+1.6,9.8);break;
     case 'sthlm': r.pos=P3([40,SY+20,-50],[36,SY+18,-46],sp);r.look=V(-10,SY+4,20);r.fov=50;r.creep=0;break;
-    case 'carve': r.pos=P3([-40,SY+8,8],[-39,SY+8.2,7],sp);r.look=V(-28,SY+7,1.5);r.fov=34;r.creep=0;break;
+    case 'carve': r.pos=P3([-52,SY+9.5,16],[-50,SY+9.5,14.5],sp);r.look=V(-30,SY+8.5,0);r.fov=40;r.fov=34;r.creep=0;break;
     case 'test1': r.pos=P3([-16,SY+10.1,5.2],[-16.3,SY+10.1,4.9],sp);r.look=V(-19.5,SY+9.6,1.5);r.fov=40;r.creep=0;break;
     case 'stop': r.pos=P3([-15.5,SY+10.2,-3.5],[-15.8,SY+10.1,-3],sp);r.look=V(-19.5,SY+9.6,1.5);r.fov=38;r.creep=0;break;
     case 'report': OPC(false);break;
@@ -161,6 +209,14 @@ const SUBJ={
   quiet:{say:'korban',at:subjBox(...DEB)}, moto1:{say:'motor',at:subjBox(moto)}, game2:{say:'bannya',at:subjBox(moto)}, fall:{say:'jatuh',at:subjBox(moto)},
   lucky:{say:'dingin',at:subjBox(WRECK)}, worm:{say:'kayunya',at:subjBox(WRECK)}, raise:{say:'tahun',n:2,at:subjBox(Y.y333)}, lift:{say:'diangkat',at:subjBox(WRECK)}, pct:{say:'persen',at:subjBox(Y.p98)},
 };
+// QA_OK — ditinjau 6 Des 2026 (contact sheet + frame CAM): temuan qa-clip ini sengaja/positif palsu.
+//   PROP/CHAR = kotak-batas grup yang bertumpuk (deret kendaraan, bangunan latar, benda di dalam tenda/ruang, benda parkir di y −200)
+//   CAM = kamera di dalam kotak-batas grup besar (interior sengaja: tenda, kabin, terowongan; atau grup latar), frame dicek bersih
+//   EDGE = figuran di tepi frame pada shot rapat, bukan subjek
+const QA_OK={'*':["CAM  in Mesh@0,-200,23", "CAM  in Mesh@0,0,-100", "CAM  in galleon@-6,-200,2", "CHAR char:english17 menembus galleon@-6,-200,2", "CHAR char:farmer menembus Mesh@0,0,-100", "CHAR char:fisher menembus galleon@-6,-200,2", "CHAR char:host menembus Mesh@0,0,-100", "CHAR char:lady menembus Mesh@0,0,-100", "CHAR char:scholar menembus Mesh@0,0,-100", "CHAR char:tourist menembus Mesh@0,0,-100", "PROP Mesh@-5,-198,9 × galleon@-6,-200,2", "PROP Mesh@0,0,-100 × Mesh@-12,0,-104", "PROP Mesh@0,0,-100 × Mesh@0,0,-104", "PROP Mesh@0,0,-100 × Mesh@12,0,-104", "PROP Mesh@0,0,-100 × galleon@0,2,-104", "PROP galleon@0,-227,-120 × Mesh@0,-222,-115", "PROP galleon@0,-227,-120 × Mesh@0,-222,-125", "PROP galleon@0,-230,-120 × Mesh@0,-225,-115", "PROP galleon@0,-230,-120 × Mesh@0,-225,-125", "PROP galleon@0,-230,-120 × Mesh@12,-225,-115", "PROP galleon@0,2,-104 × Mesh@-12,0,-104", "PROP galleon@0,2,-104 × Mesh@0,0,-104", "PROP galleon@0,2,-104 × Mesh@12,0,-104"],
+  launch:["EDGE char:dutch17", "EDGE char:farmer"],
+  run:["EDGE char:fisher"],
+  test2:["EDGE char:fisher"]};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>{S.waves(w,3,.8);S.wind(w,2.6,.6);S.creak(w+.4,1)}],[1.6,(S,w)=>{S.creak(w,1.2);S.splash(w+.3,.6)}],[A('tenggelam',1),(S,w)=>{S.bubbles(w,1.4,.8);S.splashBig(w+.1)}],[A('sebelum',1),(S,w)=>S.pop(w)],

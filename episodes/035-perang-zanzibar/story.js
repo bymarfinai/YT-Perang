@@ -30,7 +30,7 @@ TOWER.position.set(16,QY,36);scene.add(TOWER);
 const flagPole=mesh(new THREE.CylinderGeometry(.1,.12,14,8).translate(0,7,0),new THREE.MeshStandardMaterial({color:'#e8e4d8'}));flagPole.position.set(-12,QY+12,30);scene.add(flagPole);
 const flagGeoZ=new THREE.PlaneGeometry(3.2,2,12,6),flagBaseZ=flagGeoZ.attributes.position.array.slice();const REDF=mesh(flagGeoZ,new THREE.MeshStandardMaterial({color:'#b8241f',roughness:.8,side:THREE.DoubleSide}),false,false);scene.add(REDF);
 // three generic 1890s cruisers offshore, guns toward the shore
-const SHIPS=[0,1,2].map(i=>{const w=PK.cargoShip({kind:'troop',hull:'#1e1e1e',house:'#f2ece0',l:70});w.position.set(-36+i*34,SY,-70-i*8);w.rotation.y=Math.PI/2*(i%2?1:1);scene.add(w);return w});
+const SHIPS=[0,1,2].map(i=>{const w=PK.cruiser1896();w.position.set(-36+i*34,SY,-70-i*8);w.rotation.y=Math.PI/2*(i%2?1:1);scene.add(w);return w});
 // German consulate (no flag, just a sign)
 const CONS=formaActor('fasad-eropa',{seed:351,lit:.2,tint:'#f2e6cc'});CONS.position.set(60,QY,38);CONS.rotation.y=Math.PI;CONS.scale.setScalar(.8);scene.add(CONS);
 const csign=mesh(new THREE.PlaneGeometry(4,1),new THREE.MeshBasicMaterial({map:canvasTex(400,100,g=>{g.fillStyle='#2a2a2a';g.fillRect(0,0,400,100);g.fillStyle='#f4efe2';g.font='900 52px Georgia';g.textAlign='center';g.fillText('KONSULAT',200,70)}),toneMapped:false}),false,false);csign.position.set(60,QY+4.2,31.6);scene.add(csign);
@@ -76,6 +76,46 @@ const t_hookEnd=A('pernah');
    shells | peluru berjatuhan ke atas nota (biaya peluru sendiri) | denting beruntun | close-up | peluru | "sendiri"
    final1 | Opa datar: kalah 38 menit | pop | Opa | Opa | "menit"
    final2 | LOOP: jam menara + nota (= frame pertama) | tik + dentang | dari bawah menara | jarum | akhir = awal */
+// @@EXPOSURE — exposure sheet (tools/exposure.mjs; ditulis ulang otomatis, jangan diedit manual)
+// id | Narasi → Layar | Aksi | Suara | Kamera | Subjek | Momen puncak
+// hfire | "Perang paling singkat dalam sejarah..." → 'perang' = PAL | flash-forward | tick,waves | P3([40,SY+10,-20],[34,SY+9,-16],sp) fov50 | PAL | 0.00s
+// h1 | "cuma tiga puluh delapan menit." → 'menit' = Y.m38 | cerita | clang,timpani |  | Y.m38 | 4.07s
+// h2 | "Tapi tagihannya..." → 'tagihannya' = bill | cerita | paper,stamp |  | bill | 5.08s
+// h3 | "dateng belakangan." → Opa | opa | pop | HOSTCAM (Opa) | Opa | -
+// y96 | "Pernah dulu, tahun 1896," → '1896' = Y.y96 | cerita | timpani,gull | P3([30,SY+14,-30],[24,SY+11,-24],sp) fov48 | Y.y96 | 8.80s
+// zanz | "di Zanzibar, Afrika Timur." → 'zanzibar' = PAL | cerita | - | P3([30,QY+6,4],[26,QY+5.5,6],sp) fov48 | PAL | 10.45s
+// throne | "Sultannya meninggal mendadak." → 'sultannya' = throne | cerita | wind | O(V(-34,QY,16),[2.4,1.5,4.6],[2.1,1.5,4],[0,1.2, fov40 | throne | 12.19s
+// khal | "Sepupunya, Kholid, langsung nempatin" → 'kholid' = khalid | glide | steps | O(V(-34,QY,16),[2.4,1.5,4.6],[2.1,1.5,4],[0,1.2, fov40 | khalid | 14.79s
+// pal | "istana." → 'istana' = PAL | cerita | creak |  | PAL | 16.32s
+// brit | "Masalahnya, Inggris gak setuju." → 'inggris' = brit[0],hamud | cerita | steps,pop | O(V(-2,QY,22),[2.6,1.6,4.4],[2.2,1.6,3.8],[-.6,1 fov40 | brit[0],hamud | 17.80s
+// brit2 | "Mereka udah punya calon sendiri." → 'calon' = hamud | glide | - | O(V(-1.2,QY,21.6),[1.2,1.6,2.6],[1.0,1.6,2.2],[0 fov38 | hamud | 20.32s
+// q | "Terus gimana?" → Opa | opa | pop | HOSTCAM (Opa) | Opa | -
+// ult | "Inggris ngasih ultimatum:" → 'ultimatum' = brit[0] | cerita | paper | V(-1.4,QY+1.4,22) fov40 | brit[0] | 23.42s
+// ult2 | "keluar dari istana sebelum" → 'istana' = PAL | cerita | - | P3([-6,QY+2,10],[-7,QY+2.2,12],sp) fov46 | PAL | 25.02s
+// clock | "jam sembilan pagi." → 'jam' = TOWER | cerita | stamp,timpani | P3([12,QY+14,20],[12.5,QY+14.5,21],sp) fov30 | TOWER | 25.86s
+// ships | "Kapal-kapal perang udah nunggu di depan panta…" → 'kapal-kapal' = SHIPS | cerita | horn,waves | P3([60,SY+25,-20],[56,SY+24,-24],sp) fov40 | SHIPS | 27.27s
+// time | "Jam sembilan lewat dikit..." → 'lewat' = TOWER | cerita | tick | A('kholid',2)){TW() fov40 | TOWER | 31.05s
+// khal3 | "Kholid masih di dalam." → 'kholid' = PAL | glide | heartbeat | P3([-8,QY+3,14],[-8.4,QY+3.2,15],sp) fov34 | PAL | 32.35s
+// fire | "Kapal-kapal langsung nembak." → 'nembak' = SHIPS | cerita | - | P3([10,SY+9,-118],[8,SY+9.5,-114],seg(t,s.t0,T_… fov50 | SHIPS | 35.10s
+// fire2 | "Istananya banyak dari kayu." → 'kayu' = VER | glide | - | O(V(-12,QY,27),[8,3,8],[7,3,7],[0,3,0]) fov44 | VER | 37.10s
+// fire3 | "Hancur cepet banget." → 'hancur' = VER | cerita | - | P3([10,SY+9,-118],[8,SY+9.5,-114],seg(t,s.t0,T_… fov50 | VER | 37.76s
+// flag | "Sekitar jam sembilan empat puluh," → 'puluh' = Y.t940 | cerita | clang | P3([14,QY+3,6],[12.5,QY+3.4,5.5],sp) fov46 | Y.t940 | 40.82s
+// flag2 | "bendera sultan diturunin." → 'bendera' = REDF | glide | - | V(-12+1.66,QY+24.6-dn*12,30) fov34 | REDF | 41.33s
+// end | "Perang selesai." → Opa | opa | timpani | HOSTCAM (Opa) | Opa | -
+// toll | "Di pihak Zanzibar, sekitar lima ratus" → 'lima' = Y.n500 | cerita | wind,timpani | V(0,QY+3,10) fov48 | Y.n500 | 45.91s
+// toll2 | "orang tewas atau luka." → 'orang' = folk | glide | - | O(V(0,QY,24),[2,1.6,6],[1.8,1.6,5.4],[0,1.4,0]) fov44 | folk | 46.58s
+// sailor | "Di pihak Inggris... satu pelaut luka." → 'pelaut' = brit[0] | cerita | timpani | O(V(8,QY,22),[1.3,1.6,2.6],[1.1,1.6,2.3],[0,1.5, fov38 | brit[0] | 50.19s
+// flee | "Kholid sendiri kabur," → 'kabur' = khalid | cerita | steps | P3([40,QY+1.6,20],[44,QY+1.6,21],sp) fov42 | khalid | 52.09s
+// cons | "ngungsi ke konsulat Jerman." → 'konsulat' = CONS | glide | thud | P3([50,QY+1.6,24],[49,QY+1.6,25],sp) fov46 | CONS | 53.26s
+// game | "Bayangin, perangnya lebih pendek dari satu" → Opa | opa | beep | P3([3.05,QY+1.8,21.9],[3.05,QY+1.78,21.5],sp) fov40 | Opa | -
+// pitch | "babak sepak bola." → 'babak' = pitch | cerita | pop | DC(V(DT.x+.15,HTOP+.05,DT.z)) | pitch | 57.05s
+// billq | "Nah, tagihannya apa?" → Opa | opa | paper | HOSTCAM (Opa) | Opa | -
+// bill | "Pihak Kholid dipaksa bayar biaya perangnya." → 'bayar' = bill | cerita | - |  | bill | 61.23s
+// shells | "Termasuk peluru yang ditembakin ke mereka sen…" → 'peluru' = bill | cerita | - | DC(V(DT.x+.15,HTOP+.02,DT.z+.05)) | bill | 63.31s
+// final1 | "Kalah perang tiga puluh delapan menit..." → Opa | opa | pop | HOSTCAM (Opa) | Opa | -
+// final2 | "tagihannya nyusul belakangan." | cerita | tick,clang | TW() | - | -
+// end2 | "" | penutup | - | - | - | -
+// @@EXPOSURE-END
 const S=[[0,'hfire'],[A('cuma'),'h1'],[A('tapi',1),'h2'],[A('dateng'),'h3'],
   [A('pernah'),'y96'],[A('di',1),'zanz'],[A('sultannya'),'throne'],[A('sepupunya'),'khal'],[A('istana',1),'pal'],[A('masalahnya'),'brit'],[A('mereka'),'brit2'],[A('terus'),'q'],
   [A('inggris',2),'ult'],[A('keluar'),'ult2'],[A('jam',1),'clock'],[A('kapal-kapal',1),'ships'],[A('jam',2),'time'],[A('kholid',2),'khal3'],
@@ -149,6 +189,13 @@ const SUBJ={
   toll:{say:'lima',at:subjBox(Y.n500)}, toll2:{say:'orang',at:subjBox(...folk)}, sailor:{say:'pelaut',at:subjBox(brit[0])}, flee:{say:'kabur',at:subjBox(khalid)}, cons:{say:'konsulat',at:subjBox(CONS)},
   pitch:{say:'babak',at:subjBox(pitch)}, bill:{say:'bayar',at:subjBox(bill)}, shells:{say:'peluru',at:subjBox(bill)},
 };
+// QA_OK — ditinjau 6 Des 2026 (contact sheet + frame CAM): temuan qa-clip ini sengaja/positif palsu.
+//   PROP/CHAR = kotak-batas grup yang bertumpuk (deret kendaraan, bangunan latar, benda di dalam tenda/ruang, benda parkir di y −200)
+//   CAM = kamera di dalam kotak-batas grup besar (interior sengaja: tenda, kabin, terowongan; atau grup latar), frame dicek bersih
+//   EDGE = figuran di tepi frame pada shot rapat, bukan subjek
+const QA_OK={'*':["CAM  in Group@-12,-198,36", "CHAR char:lady menembus Group@-12,-198,36", "CHAR char:sultan menembus Group@-12,-198,36", "PROP Group@-12,-198,36 × Group@-12,-198,27", "PROP Group@-12,-198,36 × Group@-12,-199,27", "PROP Group@-12,-198,36 × Group@-12,-200,27", "PROP Group@-12,-198,36 × Group@-12,-201,27"],
+  brit:["EDGE char:sultan"],
+  y96:["EDGE char:tourist"]};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>{S.tick(w,14,.8);S.waves(w,3,.5)}],[A('delapan',1),(S,w)=>{S.clang(w,880,.5);S.timpani(w+.05)}],[A('tagihannya',1),(S,w)=>{S.paper(w,.6);S.stamp(w+.3)}],[A('dateng'),(S,w)=>S.pop(w)],

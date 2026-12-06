@@ -78,6 +78,46 @@ const t_hookEnd=A('pernah');
    kilat  | DC-10 lepas landas pulang saat fajar | jet | panjang | pesawat | "kilat"
    final1 | Opa memberi hormat | hening | hostCam | Opa | "Bangkok"
    final2 | LOOP: apron malam (= frame pertama) + dua nama | dengung malam | dorong pelan | nama | akhir = awal */
+// @@EXPOSURE — exposure sheet (tools/exposure.mjs; ditulis ulang otomatis, jangan diedit manual)
+// id | Narasi → Layar | Aksi | Suara | Kamera | Subjek | Momen puncak
+// h1 | "Tiga menit." → 'menit' = Y.m3 | cerita | hum,heartbeat,timpani |  | Y.m3 | 0.31s
+// h1b | "Cuma segitu waktu yang dibutuhin" → 'waktu' = Y.m3 | glide | - | O(BK,[12,4,15],[10,4.4,13],[2,7,0]) fov40 | Y.m3 | 1.73s
+// h2 | "pasukan Indonesia..." → 'pasukan' = team | flash-forward | steps | ToWorld(V(24,1.2,14)),A2=DC9.localToWorld(V(22,… fov42 | team | 2.92s
+// h3 | "buat ngebebasin" → Opa | opa | heartbeat | HOSTCAM (Opa) | Opa | -
+// h2b | "pesawat yang dibajak, di negara orang." → 'pesawat' = DC9 | cerita | - | O(BK,[-6,1.2,24],[-5,1.3,21],[6,2.8,0]) fov46 | DC9 | 5.39s
+// y81 | "Pernah dulu, 28 Maret 1981." → '1981' = Y.y81 | cerita | jet,timpani | V(-20+t*25,120,-40) fov40 | Y.y81 | 9.51s
+// y81b | "Pesawat Garuda De-Se-sembilan bernama Woyla" → 'garuda' = DC9 | cerita | - | V(-20+t*25,120,-40) fov36 | DC9 | 11.57s
+// y81c | "terbang dari Palembang ke Medan." → 'palembang' = mapG | cerita | - | V(DT.x-.12,HTOP+.02,DT.z+.04) fov9 | mapG | 14.20s
+// hij | "Di udara, lima penumpangnya" → 'penumpangnya' = pax | cerita | hum,heartbeat | O(CB,[0,1.6,9],[0,1.6,8.2],[0,1.3,-4]) fov48 | pax | 16.69s
+// hij2 | "ternyata pembajak." → 'pembajak' = SIL | glide | thud | O(CB,[.7,1.6,3.2],[.55,1.6,2.6],[0,1.5,-3]) fov40 | SIL | 17.85s
+// route | "Pesawat dipaksa isi bahan bakar di Malaysia," → 'malaysia' = mapG | cerita | pen | V(DT.x+.1,HTOP+.02,DT.z) fov9 | mapG | 20.77s
+// route2 | "terus terbang ke Bangkok, Thailand." → 'bangkok' = mapG | cerita | pen | V(DT.x+.28,HTOP+.02,DT.z-.04) fov9 | mapG | 22.43s
+// q | "Terus Jakarta ngapain?" → Opa | opa | pop | HOSTCAM (Opa) | Opa | -
+// train | "Kopassanda, sekarang Kopassus," → 'kopassanda' = team.slice(0,4 | cerita | steps,clang | O(HJ,[10,1.7,10],[9,1.75,9],[2,2.6,-1]) fov44 | team.slice(0,4 | 25.46s
+// train2 | "langsung latihan di pesawat De-Se-sembilan" → 'latihan' = team.slice(0,4 | glide | - | P3([D2.x+3.2,1.5,D2.z+5],[D2.x+2.9,1.55,D2.z+4.… fov40 | team.slice(0,4 | 27.82s
+// train3 | "pinjaman." → 'pinjaman' = DCT | cerita | - | O(HJ,[17,3,15],[15,3.2,13.5],[0,3,-4]) fov46 | DCT | 29.59s
+// leader | "Pemimpinnya Letnan Kolonel Sintong Panjaitan.…" → 'sintong' = sintong | cerita | steps,thud | O(HJ,[2.6,1.6,8.4],[2.3,1.6,7.8],[0,1.5,5.4]) fov40 | sintong | 31.91s
+// leader2 | "yang waktu itu kakinya lagi patah." → 'kakinya' = cane | cerita | - | O(HJ,[1.45,.75,7.5],[1.3,.72,7.15],[.25,.6,5.45] fov36 | cane | 34.41s
+// dc10 | "Mereka berangkat ke Bangkok naik De-Se-sepulu…" → 'de-se-sepuluh' = DC10 | cerita | jet | P3([BK.x-10,2,BK.z+40],[BK.x-8,2.2,BK.z+38],sp) fov22 | DC10 | 37.78s
+// dc10b | "parkir jauh, pura-pura pesawat biasa." → 'parkir' = DC10 | cerita | - | P3([BK.x+66,2,BK.z-6],[BK.x+68,2.2,BK.z-8],sp) fov34 | DC10 | 38.56s
+// move | "Tiga puluh satu Maret, dini hari." → 'maret' = Y.m31 | cerita | heartbeat | P3([BK.x+6,.5,BK.z+20],[BK.x+5,.55,BK.z+17],sp) fov44 | Y.m31 | 42.03s
+// move2 | "Pasukan bergerak diam-diam ke arah pesawat." → 'bergerak' = team | cerita | steps | P3([DOOR.x+4,.6,DOOR.z+12],[DOOR.x+3.4,.6,DOOR.… fov40 | team | 43.95s
+// door | "Pintu dibuka..." → 'dibuka' = doorBox | cerita | - | P3([DOOR.x+3,2.6,DOOR.z+6],[DOOR.x+2.4,2.8,DOOR… fov40 | doorBox | 46.62s
+// door2 | "dan sekitar tiga menit kemudian," → 'menit' = CNT | glide | - | P3([DOOR.x+6.5,3.2,DOOR.z+9],[DOOR.x+6,3.3,DOOR… fov40 | CNT | 48.63s
+// door3 | "para pembajak udah dilumpuhkan." → 'dilumpuhkan' = DC9 | cerita | - | P3([DOOR.x+13,2,DOOR.z+17],[DOOR.x+12,2.2,DOOR.… fov40 | DC9 | 50.74s
+// safe | "Semua penumpang selamat." → 'penumpang' = pax.slice(0,6 | glide | steps | P3([DOOR.x+8,1.6,DOOR.z+12],[DOOR.x+7,1.7,DOOR.… fov42 | pax.slice(0,6 | 52.07s
+// fallen | "Tapi dua orang gugur:" → 'gugur' = CANDLES | cerita | wind | V(DT.x+.2,HTOP+.25,DT.z+.05) fov40 | CANDLES | 54.33s
+// fallen2 | "Kapten pilot Herman Rante," → 'herman' = NAME1 | glide | - | V(DT.x+.2,HTOP+.6,DT.z+.05) fov36 | NAME1 | 55.79s
+// fallen3 | "dan Achmad Kirang dari pasukan komando." → 'achmad' = NAME2 | cerita | - | V(DT.x+.2,HTOP+.47,DT.z+.05) fov36 | NAME2 | 56.96s
+// why | "Kenapa dikenang sampai sekarang?" → Opa | opa | heartbeat | HOSTCAM (Opa) | Opa | -
+// first | "Ini pembajakan pesawat pertama" → Opa | opa | timpani | P3([BK.x+40,10,BK.z+50],[BK.x+34,12,BK.z+44],sp) fov46 | Opa | -
+// first2 | "dalam sejarah penerbangan Indonesia." → 'penerbangan' = DC9 | cerita | - | O(BK,[18,1.0,-14],[16,1.2,-12.5],[0,3,0]) fov44 | DC9 | 63.98s
+// ans | "Dan dijawab..." → Opa | opa | jet | HOSTCAM (Opa) | Opa | -
+// kilat | "dengan operasi kilat di negeri orang." → 'kilat' = DC10 | cerita | - | V(BK.x+20,2,BK.z+40) fov38 | DC10 | 67.64s
+// final1 | "Tiga menit di Bangkok..." → Opa | opa | wind | HOSTCAM (Opa) | Opa | -
+// final2 | "dan dua nama yang gak boleh dilupain." | cerita | hum | O(BK,[22,1.6,26],[19,1.7,22],[2,3,0]) fov44 | - | -
+// end | "" | penutup | - | - | - | -
+// @@EXPOSURE-END
 const S=[[0,'h1'],[A('cuma'),'h1b'],[A('pasukan',1),'h2'],[A('buat'),'h3'],[A('pesawat',1),'h2b'],
   [A('pernah'),'y81'],[A('pesawat',2),'y81b'],[A('terbang',1),'y81c'],[A('di',2),'hij'],[A('ternyata'),'hij2'],[A('pesawat',3),'route'],[A('terus',1),'route2'],[A('terus',2),'q'],
   [A('kopassanda'),'train'],[A('langsung'),'train2'],[A('pinjaman'),'train3'],[A('pemimpinnya'),'leader'],[A('yang',3),'leader2'],[A('mereka'),'dc10'],[A('parkir'),'dc10b'],
@@ -157,6 +197,15 @@ const SUBJ={
   safe:{say:'penumpang',at:subjBox(...pax.slice(0,6))}, fallen:{say:'gugur',at:subjBox(...CANDLES)}, fallen2:{say:'herman',at:subjBox(NAME1)}, fallen3:{say:'achmad',at:subjBox(NAME2)},
   first2:{say:'penerbangan',at:subjBox(DC9)}, kilat:{say:'kilat',at:subjBox(DC10)},
 };
+// QA_OK — ditinjau 6 Des 2026 (contact sheet + frame CAM): temuan qa-clip ini sengaja/positif palsu.
+//   PROP/CHAR = kotak-batas grup yang bertumpuk (deret kendaraan, bangunan latar, benda di dalam tenda/ruang, benda parkir di y −200)
+//   CAM = kamera di dalam kotak-batas grup besar (interior sengaja: tenda, kabin, terowongan; atau grup latar), frame dicek bersih
+//   EDGE = figuran di tepi frame pada shot rapat, bukan subjek
+const QA_OK={'*':["CAM  in dc9@110,0,-4", "CHAR char:commando menembus dc9@110,0,-4", "CHAR char:suit menembus Group@14,0,-73", "PROP streetLamp@60,0,-104 × dc9@55,1,-97"],
+  hij2:["EDGE char:lady", "EDGE char:suit"],
+  leader2:["EDGE char:commando"],
+  move:["EDGE char:commando"],
+  train:["EDGE char:commando"]};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>{S.hum(w,3,.4);S.heartbeat(w+.2,4,.5)}],[A('menit',1),(S,w)=>S.timpani(w)],[A('pasukan',1),(S,w)=>S.steps(w,5,.5,.25)],[A('buat'),(S,w)=>S.heartbeat(w,3,.4)],

@@ -71,6 +71,44 @@ MUSIC_MODE='comic';PRESET_B='golden';
 const PROPER=new Set(['perang','dunia','kedua','bf','skinner','pelican','proyek','merpati','angkatan','laut','orcon','smithsonian']);
 const FIX={'skiner':'Skinner','pelikan':'Pelican','smitsonian':'Smithsonian','orkon':'Orcon'};
 const t_hookEnd=A('tahun',1);
+// @@EXPOSURE — exposure sheet (tools/exposure.mjs; ditulis ulang otomatis, jangan diedit manual)
+// id | Narasi → Layar | Aksi | Suara | Kamera | Subjek | Momen puncak
+// h1 | "Rudal ini pernah mau dikemudikan..." → 'rudal' = glide | flash-forward | whoosh,wail | V(9-lt*3,-1.5,4+lt*1.5)) fov46 | glide | 0.12s
+// h2 | "oleh merpati." → 'merpati' = bayPig | cerita | squawk,click | NOSE(1.3,.55) fov34 | bayPig | 2.69s
+// y43 | "Tahun 1943," → '1943' = barn | cerita | timpani | O(Z,[-12,4,22],[-9,3.6,19],[0,5,-20]) fov48 | barn | 4.05s
+// h3 | "Perang Dunia Kedua." → Opa | opa | - | HOSTCAM (Opa) | Opa | -
+// miss | "Bom pintar belum ada, dan" → 'pintar' = barn | cerita | - | - | barn | 7.41s
+// miss2 | "bom sering meleset jauh dari sasaran." → 'meleset' = barn | glide | whoosh,thud | P3([-6,2,14],[-5,2.2,12],sp) fov48 | barn | 9.37s
+// skinner | "Psikolog Bi Ef Skiner punya ide nyeleneh." → 'skiner' = skin1 | cerita | pop | O(LB,[1.4,1.7,5.4],[1.2,1.7,5.0],[.8,1.4,-.8]) fov42 | skin1 | 11.97s
+// train | "Ia melatih merpati mematuk" → 'mematuk' = labPig | cerita | click | O(LB,[.5,1.6,1.4],[.45,1.6,1.2],[.05,1.35,-1.7]) fov38 | labPig | 14.93s
+// train2 | "gambar target di layar." → 'target' = shipScreen | glide | - | O(LB,[-.6,1.5,1.2],[-.55,1.5,1.0],[0,1.35,-1.9]) fov38 | shipScreen | 15.89s
+// reward | "Setiap patukan tepat, dapat biji-bijian." → 'biji-bijian' = labPig | cerita | beep,pop | O(LB,[1.4,1.6,2.6],[1.3,1.6,2.3],[.4,1.3,-1.4]) fov34 | labPig | 18.57s
+// nose | "Merpati itu lalu ditaruh di" → 'ditaruh' = pel | cerita | - | O(WS,[5,2.4,7],[4.4,2.2,6],[0,1.4,0]) fov44 | pel | 20.49s
+// nose2 | "hidung bom luncur bernama Pelikan." → 'pelikan' = pel | glide | - | O(WS,[3.6,1.5,5.2],[3.2,1.5,4.6],[1.1,1.3,.6]) fov40 | pel | 22.53s
+// three | "Isinya tiga merpati," → 'tiga' = bayPig | cerita | creak | NOSE(2.0,.8) fov38 | bayPig | 23.89s
+// three2 | "masing-masing dengan layar sendiri." → 'layar' = bayPig | glide | - | NOSE(2.4,.3) fov38 | bayPig | 25.81s
+// vote | "Kalau dua dari tiga sepakat," → Opa | opa | pop,beep,creak | HOSTCAM (Opa) | Opa | -
+// vote2 | "sirip bom ikut berbelok." → Opa | opa | scrape | P3([3.1,1.7,11],[3.1,1.7,10.7],sp) fov44 | Opa | -
+// name | "Namanya: Proyek Merpati." → 'proyek' = Y.pm | cerita | timpani | O(WS,[-4,2.6,9],[-3.4,2.8,8],[0,2.4,-1]) fov46 | Y.pm | 30.85s
+// good | "Untungnya, merpati-merpati itu ternyata jago." → 'jago' = glide | cerita | beep | V(-10,3,10)) fov44 | glide | 34.29s
+// test | "Dalam uji coba, mereka terus mematuk sasaran" → 'mematuk' = pel | cerita | - | NOSE(1.5,.6) fov34 | pel | 36.69s
+// test2 | "meski bising dan berguncang." → 'berguncang' = pel | glide | static | NOSE(2.2,1.0) fov36 | pel | 38.65s
+// sial | "Sialnya..." → Opa | opa | whoosh | HOSTCAM (Opa) | Opa | -
+// laugh | "para jenderal tidak bisa berhenti tertawa." → 'jenderal' = gen1,gen2,gen3 | cerita | squawk | O(WS,[.6,1.8,10],[.5,1.8,9.4],[.2,1.5,2]) fov46 | gen1,gen2,gen3 | 40.61s
+// y44 | "Tahun 1944," → '1944' = pel | cerita | timpani,thud | O(WS,[0,2.4,11],[0,2.6,10],[0,3.2,0]) fov46 | pel | 43.09s
+// y44b | "dananya dihentikan." → 'dihentikan' = pel | glide | - | O(WS,[5,1.8,8],[4.4,1.8,7],[0,1.5,0]) fov44 | pel | 45.45s
+// game1 | "Bayangkan main game layar sentuh..." → Opa | opa | pop | HOSTCAM (Opa) | Opa | -
+// game2 | "tapi pemainnya burung, dan" → Opa | opa | squawk | HOSTCAM (Opa) | Opa | -
+// game2b | "taruhannya perang dunia." → Opa | opa | - | P3([2.6,1.7,11.4],[2.65,1.7,11.0],sp) fov44 | Opa | -
+// orcon | "Proyeknya sempat dihidupkan lagi Angkatan Lau…" → 'angkatan' = adm | cerita | - | O(WS,[-2.6,1.9,8],[-2.3,1.9,7.4],[-.4,1.5,.8]) fov44 | adm | 53.65s
+// orcon2 | "Orkon," → 'orkon' = adm | glide | - | O(WS,[1,1.8,7.4],[.8,1.8,7],[-1.4,1.4,2.8]) fov44 | adm | 54.85s
+// free | "lalu dibatalkan lagi karena elektronik makin …" → 'elektronik' = flyPig | cerita | whoosh,squawk | O(WS,[0,1.6,10],[0,1.8,9],[0,4,-2]) fov50 | flyPig | 57.25s
+// museum | "Hidung bom merpatinya kini" → 'merpatinya' = muBomb | cerita | - | O(MU,[.3,1.9,5.8],[.2,1.85,5.4],[-.25,1.25,0]) fov40 | muBomb | 59.25s
+// museum2 | "dipajang di museum Smitsonian." → 'smitsonian' = muBomb | glide | whoosh | O(MU,[1.6,1.6,3.2],[1.4,1.6,2.8],[-.6,1.25,0]) fov40 | muBomb | 61.21s
+// final1 | "Karena kadang, ide yang ditertawakan..." → Opa | opa | - | HOSTCAM (Opa) | Opa | -
+// final2 | "cuma datang terlalu cepat." → Opa | opa | - | O(Z,[3.3,1.85,12.2],[3.25,1.85,12.0],[2.95,1.95, fov36 | Opa | -
+// end | "" | penutup | - | - | - | -
+// @@EXPOSURE-END
 const S=[[0,'h1'],[A('oleh'),'h2'],[A('tahun',1),'y43'],[A('perang'),'h3'],
   [A('bom',1),'miss'],[A('bom',2),'miss2'],[A('psikolog'),'skinner'],[A('ia'),'train'],[A('gambar'),'train2'],[A('setiap'),'reward'],[A('merpati',3),'nose'],[A('hidung'),'nose2'],[A('isinya'),'three'],[A('masing-masing'),'three2'],[A('kalau'),'vote'],[A('sirip'),'vote2'],
   [A('namanya'),'name'],[A('untungnya'),'good'],[A('dalam'),'test'],[A('meski'),'test2'],[A('sialnya'),'sial'],[A('para'),'laugh'],[A('tahun',2),'y44'],[A('dananya'),'y44b'],[A('bayangkan'),'game1'],[A('tapi'),'game2'],[A('taruhannya'),'game2b'],
@@ -141,6 +179,13 @@ const SUBJ={
   y44:{say:'1944',at:subjBox(pel)}, y44b:{say:'dihentikan',at:subjBox(pel)}, orcon:{say:'angkatan',at:subjBox(adm)}, orcon2:{say:'orkon',at:subjBox(adm)}, free:{say:'elektronik',at:subjBox(...flyPig)},
   museum:{say:'merpatinya',at:subjBox(muBomb)}, museum2:{say:'smitsonian',at:subjBox(muBomb)},
 };
+// QA_OK — ditinjau 6 Des 2026 (contact sheet + frame CAM): temuan qa-clip ini sengaja/positif palsu.
+//   PROP/CHAR = kotak-batas grup yang bertumpuk (deret kendaraan, bangunan latar, benda di dalam tenda/ruang, benda parkir di y −200)
+//   CAM = kamera di dalam kotak-batas grup besar (interior sengaja: tenda, kabin, terowongan; atau grup latar), frame dicek bersih
+//   EDGE = figuran di tepi frame pada shot rapat, bukan subjek
+const QA_OK={'*':["PROP hangar@80,0,-6 × pigeon@82,6,1", "PROP pelicanBomb@80,1,0 × Group@80,0,0"],
+  laugh:["EDGE char:scholar"],
+  reward:["EDGE char:scholar"]};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>{S.whoosh(w);S.wail(w+.3,1.6,.3)}],[A('oleh'),(S,w)=>{S.squawk(w);S.click(w+.2);S.click(w+.35)}],[t_hookEnd-.05,(S,w)=>S.whoosh(w)],[A('1943'),(S,w)=>S.timpani(w)],

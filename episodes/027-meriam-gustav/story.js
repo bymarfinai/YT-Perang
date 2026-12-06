@@ -134,6 +134,47 @@ MUSIC_MODE='march';PRESET_B='day';
 const PROPER=new Set(['jerman','prancis','schwerer','gustav','sevastopol','krimea']);
 const FIX={'syverer':'Schwerer','gustaf':'Gustav','gustaf.':'Gustav.'};
 const t_hookEnd=A('akhir',1);
+// @@EXPOSURE — exposure sheet (tools/exposure.mjs; ditulis ulang otomatis, jangan diedit manual)
+// id | Narasi → Layar | Aksi | Suara | Kamera | Subjek | Momen puncak
+// h1 | "Meriam terbesar sepanjang sejarah butuh" → 'meriam' = gun | flash-forward | bigGun,creak | K([[-.1,[34,1.3,21],[6,11,0],54,-5],[1.1,[29,1.0 | gun | 0.00s
+// h2 | "ribuan orang... dan" → 'ribuan' = WK | cerita | crowd,dig | K([[-.1,[-34,15,42],[-6,3,12],46,0],[1.1,[-26,11 | WK | 2.23s
+// h3 | "cuma menembak puluhan kali." → Opa | opa | pop | HOSTCAM (Opa) | Opa | -
+// y30 | "Akhir tahun 30-an, Jerman" → 'akhir' = hall | cerita | timpani,clang | K([[-.1,[FC.x+12,2.4,FC.z+3],[FC.x-8,3,FC.z-8],5 | hall | 5.75s
+// order | "memesan meriam super untuk menghancurkan" → 'meriam' = hall | glide | - | O(FC,[5,7,12],[3,6.6,11],[-8,3,-8]) fov48 | hall | 7.76s
+// fort | "benteng beton Prancis." → 'beton' = bunker | cerita | wind | F([[-.1,[.75,.07,.66],[BK.x-1,2.4,BK.z],40,-3,.7 | bunker | 10.04s
+// name | "Hasilnya: Schwerer Gustav." → 'gustav' = gun | cerita | timpani,train | GUNPTS('name') | gun | 12.52s
+// cal | "Kalibernya delapan puluh sentimeter." | cerita | clang | LV(Math.cos(e),Math.sin(e),0).normalize(),sd=LV… fov38 | - | -
+// shell | "Satu pelurunya seberat sekitar tujuh ton," → 'pelurunya' = PB(SUBJP.shell) | cerita | thud | F([[-.1,[-.36,.3,.88],[CMP.x+5.5,1.3,CMP.z],42,2 | PB(SUBJP.shell) | 15.88s
+// shell2 | "setara beberapa mobil." → 'mobil' = shellBig | glide | - | WorldPosition(V(0,0,0)) fov40 | shellBig | 18.97s
+// weight | "Bobot meriamnya sekitar" → 'bobot' = gun | cerita | rumble | F([[-.1,[.86,.3,.42],[-1,7,0],46,0,.72],[.5,[.66 | gun | 19.68s
+// weight2 | "seribu tiga ratus lima puluh ton, sampai" → 'seribu' = gun | glide | - | P3(GL(-38,4,36).toArray(),GL(-34,4,32).toArray(… fov46 | gun | 21.01s
+// rails | "harus berdiri di atas dua jalur rel sekaligus." → 'rel' = gun | cerita | train | K([[-.1,[-42,1.0,7],[-12,2.2,0],46,-3],[1.1,[-35 | gun | 25.50s
+// prob | "Masalahnya, benteng Prancis sudah dilewati" → Opa | opa | whoosh,zap | DLV(V(.05,TOP+.4,-.4)) fov9 | Opa | -
+// prob2 | "sebelum meriamnya selesai." → Opa | opa · glide | - | DLV(V(.05,TOP+.4,-.4)) fov9 | Opa | -
+// y42 | "Maka tahun 1942 ia dikirim ke" → 'dikirim' = gun | cerita | timpani,train,steam | K([[-.1,[12,2.6,19],[-50,9,-6],46,-2],[1.1,[6,3. | gun | 33.05s
+// y42b | "Sevastopol, di Krimea." → 'sevastopol' = gun | glide | - | P3(GL(32,3,28).toArray(),GL(28,3,25).toArray(),… fov46 | gun | 33.72s
+// build | "Untuk memasangnya, ribuan pekerja membangun" → 'pekerja' = WK | cerita | dig,clang | K([[-.1,[-40,9,22],[-66,2,0],48,-2],[1.1,[-48,7. | WK | 36.95s
+// build2 | "jalur rel khusus selama berminggu-minggu." → 'rel' = WK | glide | - | P3(GL(-54,3.5,11).toArray(),GL(-56,3.4,9).toArr… fov46 | WK | 38.28s
+// crew | "Ratusan orang hanya untuk merakit dan" → 'orang' = WK | cerita | crank,crowd | K([[-.1,[-4,11,20],[-18,7.5,0],50,2],[1.1,[-9,9. | WK | 40.95s
+// crew2 | "menembakkannya, dan" → 'menembakkannya' = WK | glide | - | P3(GL(-12,9.5,11).toArray(),GL(-13,9.3,9).toArr… fov46 | WK | 42.72s
+// clock | "satu tembakan bisa makan waktu" → Opa | opa | tick | WorldPosition(V(0,0,0)),L=DLV(V(.05,TOP+.4,-.4)… fov9 | Opa | -
+// clock2 | "setengah jam lebih." → Opa | opa | - | WorldPosition(V(0,0,0)),L=DLV(V(.05,TOP+.4,-.4)… fov9 | Opa | -
+// hit | "Untungnya bagi pemiliknya, tiap peluru" → 'peluru' = gun | cerita | bigGun | K([[0,[-38,20,10],[60,6,0],46,0],[.55,[60,24,16] | gun | 49.06s
+// hit2 | "menghantam sasaran besar." → 'sasaran' = fort | cerita | whistle,boom | O(FT,[-44,14,34],[-40,13,31],[0,3,0]) fov44 | fort | 50.04s
+// sial | "Sialnya..." → Opa | opa | whoosh | HOSTCAM (Opa) | Opa | -
+// worn | "setelah sekitar empat puluh tujuh tembakan," → 'empat' = gun | cerita | - | K([[-.1,[46,12,40],[8,11,0],46,0],[1.1,[38,10.5, | gun | 53.13s
+// worn2 | "larasnya sudah aus." | glide | creak,steam | MUZ(.42) fov36 | - | -
+// bomber | "Pesawat pengebom bisa melakukan" → 'pesawat' = bomber | cerita | engineProp,jet | P3(GL(12,1.6,16).toArray(),GL(10,1.4,14).toArra… fov50 | bomber | 56.29s
+// bomber2 | "pekerjaan serupa jauh lebih murah." → 'murah' = bomber | glide | - | BOMB(t) fov44 | bomber | 59.67s
+// game1 | "Bayangkan sewa truk tronton dan" → Opa | opa | pop | DLV(V(.05,TOP-.25,0)) fov9 | Opa | -
+// game1b | "seratus kuli..." → Opa | opa | - | DLV(V(.05,TOP-.25,0)) fov9 | Opa | -
+// game2 | "cuma untuk memindahkan satu kardus." → Opa | opa | thud | HOSTCAM (Opa) | Opa | -
+// scuttle | "Menjelang akhir perang, meriam itu" → 'menjelang' = gun | cerita | boom,crash,rumble | F([[-.1,[.74,.14,.66],[0,6,0],46,-2,.82],[1.1,[. | gun | 65.94s
+// scuttle2 | "dihancurkan sendiri agar tidak direbut." → 'direbut' = gun | glide | whoosh | P3(GL(34,4,32).toArray(),GL(31,4,29).toArray(),… fov46 | gun | 69.78s
+// final1 | "Karena kadang, makin besar sebuah senjata..." → Opa | opa | - | HOSTCAM (Opa) | Opa | -
+// final2 | "makin kecil gunanya." → Opa | opa | pop | HOSTCAM (Opa) | Opa | -
+// end | "" | penutup | - | - | - | -
+// @@EXPOSURE-END
 const S=[[0,'h1'],[A('ribuan',1),'h2'],[A('cuma',1),'h3'],
   [A('akhir',1),'y30'],[A('memesan'),'order'],[A('benteng',1),'fort'],[A('hasilnya'),'name'],[A('kalibernya'),'cal'],[A('satu',1),'shell'],[A('setara'),'shell2'],
   [A('bobot'),'weight'],[A('seribu'),'weight2'],[A('harus'),'rails'],
@@ -239,6 +280,15 @@ const SUBJ={
   worn:{say:'empat',at:subjBox(gun)}, worn2:{say:'aus',at:()=>{const m=MUZ(.42);return [[m.x-2,m.y-2,m.z-2],[m.x+2,m.y+2,m.z+2]]}}, bomber:{say:'pesawat',at:subjBox(bomber)}, bomber2:{say:'murah',at:subjBox(bomber)},
   scuttle:{say:'menjelang',at:subjBox(gun)}, scuttle2:{say:'direbut',at:subjBox(gun)},
 };
+// QA_OK — ditinjau 6 Des 2026 (contact sheet + frame CAM): temuan qa-clip ini sengaja/positif palsu.
+//   PROP/CHAR = kotak-batas grup yang bertumpuk (deret kendaraan, bangunan latar, benda di dalam tenda/ruang, benda parkir di y −200)
+//   CAM = kamera di dalam kotak-batas grup besar (interior sengaja: tenda, kabin, terowongan; atau grup latar), frame dicek bersih
+//   EDGE = figuran di tepi frame pada shot rapat, bukan subjek
+const QA_OK={'*':["PROP Group@45,0,20 × Group@45,0,20", "PROP Mesh@66,0,15 × Group@41,0,23"],
+  build:["EDGE char:worker"],
+  build2:["EDGE char:worker"],
+  crew2:["EDGE char:worker"],
+  h2:["EDGE char:worker"]};
 //@@SFX
 const SFX_EVENTS=[
   [.15,(S,w)=>{S.bigGun(w,1.2);S.creak(w+.6,1)}],[A('ribuan',1),(S,w)=>{S.crowd(w,1.8,.5);S.dig(w+.2,3,.5)}],[A('cuma',1),(S,w)=>S.pop(w+.2)],

@@ -75,6 +75,50 @@ MUSIC_MODE='march';PRESET_B='golden';
 const PROPER=new Set(['yogyakarta','belanda','desember','republik','indonesia','dewan','keamanan','pbb','tni','maret']);
 const FIX={'pe':'P','be':'B','te':'T','en':'N'};
 const t_hookEnd=A('desember');
+// @@EXPOSURE — exposure sheet (tools/exposure.mjs; ditulis ulang otomatis, jangan diedit manual)
+// id | Narasi → Layar | Aksi | Suara | Kamera | Subjek | Momen puncak
+// h1 | "Cuma enam jam menguasai Yogyakarta..." → 'enam' = tni | flash-forward | siren,steps,crowd |  | tni | 0.31s
+// h2 | "tapi cukup untuk" → 'cukup' = opr | cerita | morse,radio |  | opr | 2.91s
+// h3 | "membungkam Belanda di depan dunia." → Opa | opa | pop |  | Opa | -
+// y48 | "Desember 1948, Belanda" → '1948' = Y.y48 | cerita | timpani,engineProp,steps | O(YG,[-7,1.4,34],[-5,1.6,30],[0,6,-12]) fov46 | Y.y48 | 6.42s
+// invade | "menyerbu dan menduduki Yogyakarta," → 'menyerbu' = nl | glide | - | O(YG,[6,1.2,16],[5,1.3,14],[-1,1.8,8]) fov44 | nl | 8.28s
+// capital | "ibu kota Republik." → 'kota' = ()=>[[YG.x-1,0,YG.z-1],… | cerita | - | O(YG,[-3,1,12],[-2.4,1.2,10],[0,5,0]) fov48 | ()=>[[YG.x-1,0,YG.z-1],… | 10.56s
+// caught | "Para pemimpin ditangkap." → 'pemimpin' = lead | cerita | clang,thud | O(YG,[4,1.0,12],[3.4,1.05,10.6],[-1,1.8,2]) fov42 | lead | 12.03s
+// prop | "Belanda lalu berkampanye ke dunia:" → Opa | opa | paper,stamp |  | Opa | -
+// prop2 | "Republik Indonesia sudah tidak ada," → 'republik' = nl[0] | cerita | - | O(YG,[2.4,1.45,5.6],[2.1,1.45,5],[.6,1.7,2.6]) fov40 | nl[0] | 15.71s
+// prop3 | "tentaranya sudah habis." → 'habis' = opr | cerita | - | O(JG,[12.4,1.5,1.6],[12,1.5,1],[9.8,1.4,-2.2]) fov42 | opr | 18.79s
+// un | "Padahal Dewan Keamanan PBB sedang membahas" → 'dewan' = D3 | cerita | crowd,click |  | D3 | 19.94s
+// un2 | "soal Indonesia. Republik" → 'soal' = D3 | glide | - | O(UN,[2.6,1.4,1.2],[2.2,1.4,.8],[-.6,1.6,-3]) fov44 | D3 | 21.94s
+// need | "butuh bukti." → Opa | opa | heartbeat |  | Opa | -
+// plan | "Bukan untuk merebut kota selamanya, tapi" → 'merebut' = yog | cerita | paper,pen | V(0,.04,0)) fov9 | yog | 25.39s
+// plan2 | "untuk membuktikan satu hal:" → 'membuktikan' = yog | glide | - | V(0,.04,0)) | yog | 27.50s
+// plan3 | "TNI masih ada. 1" → 'tni' = yog | cerita | timpani | V(0,.04,0)) | yog | 29.05s
+// y49 | "Maret 1949, pukul enam pagi," → 'maret' = Y.y49 | cerita | timpani | O(YG,[-4,3,30],[-2,3.4,26],[0,6,-14]) fov48 | Y.y49 | 30.46s
+// siren | "sirene tanda jam malam berakhir berbunyi." → 'sirene' = siren | cerita | siren | O(V(YG.x+8,0,YG.z-8),[-5,3.4,-12],[-4.4,3.6,-10. fov44 | siren | 33.36s
+// signal | "Itulah aba-abanya." → 'aba-abanya' = tni | cerita | steps,whoosh | O(JG,[1.2,.9,12.5],[.6,1,10.5],[0,1.8,0]) fov48 | tni | 36.47s
+// attack | "Pasukan TNI bersama rakyat" → 'pasukan' = tni | cerita | steps,cheer | O(YG,[3,1.1,30],[2,1.2,25],[0,2.2,0]) fov44 | tni | 37.35s
+// attack2 | "menyerbu kota dari berbagai arah. Belanda" → 'kota' = tni | glide | - | O(YG,[-6,1.5,10],[-5,1.6,8],[1,1.8,2]) fov46 | tni | 39.40s
+// shock | "kaget." → 'kaget' = nl | cerita | thud,squawk | O(YG,[4,1.7,0],[3.4,1.7,-1.2],[-1,1.6,-8]) fov40 | nl | 41.61s
+// hold | "Selama sekitar enam jam, Yogyakarta dikuasai." → 'dikuasai' = merah | cerita | cheer,wind | O(YG,[0,2.2,-17],[-1,2.6,-19],[-6,6.5,-28]) fov46 | merah | 44.47s
+// retreat | "Siang hari, pasukan mundur kembali ke luar ko…" → 'mundur' = tni | cerita | steps | O(YG,[8,1,6],[7.6,1.1,3],[5.5,1.8,-26]) fov46 | tni | 46.56s
+// retreat2 | "sesuai rencana." → 'rencana' = tni | glide | - | O(YG,[2,1.6,-2],[2.4,1.7,-4],[5,1.6,-14]) fov46 | tni | 48.80s
+// radio | "Untungnya, kabar serangan ini" → 'kabar' = opr | cerita | morse,radio | O(JG,[5,2.2,5],[5.6,2.3,4],[10.5,3.4,-5]) fov46 | opr | 50.28s
+// radio2 | "disiarkan lewat radio," → 'radio' = opr | glide | - | O(JG,[11.6,1.5,0],[11.2,1.5,-.6],[9.8,1.4,-2.2]) fov42 | opr | 52.28s
+// relay | "berpindah dari pemancar ke" → Opa | opa | radio,beep | V(-.15,.62,-.75)) fov9 | Opa | -
+// relay2 | "pemancar, sampai ke luar negeri." → Opa | opa · glide | - | V(-.15,.62,-.75)) fov9 | Opa | -
+// sial | "Sialnya bagi Belanda..." → 'belanda' = deleg[1] | cerita | crowd,paper |  | deleg[1] | 57.41s
+// sial2 | "propagandanya runtuh di depan dunia." → 'runtuh' = deleg[1] | glide | crash | O(UN,[-1,1.4,1.4],[-.8,1.45,1],[0,1.65,-3]) fov36 | deleg[1] | 59.17s
+// game1 | "Bayangkan ada yang bilang" → 'bilang' = shop | cerita | pop | O(V(shop.position.x,0,shop.position.z),[-14,2.2, fov44 | shop | 61.97s
+// game1b | "tokomu sudah bangkrut..." → 'bangkrut' = shop | glide | - | O(SH,[-8,1.6,-2],[-7,1.6,-1.4],[0,2.2,0]) fov44 | shop | 63.12s
+// game2 | "lalu suatu pagi tokomu buka, ramai, dan" → 'buka' = shop | cerita | cheer,shutter | O(V(shop.position.x,0,shop.position.z),[-12,3.2, fov48 | shop | 65.58s
+// game2b | "semua orang menyaksikannya." → 'menyaksikannya' = shop | glide | - | O(SH,[-16,4,2],[-14,3.8,1.5],[-3,1.5,0]) fov48 | shop | 67.53s
+// talks | "Perundingan pun dibuka kembali," → 'perundingan' = D3 | cerita | paper,stamp | B(s.id)] | D3 | 68.64s
+// talks2 | "menuju pengakuan kedaulatan." → 'kedaulatan' = D3 | glide | whoosh | O(UN,[-2.4,1.4,2],[-2,1.45,1.6],[0,1.6,-3]) fov44 | D3 | 71.45s
+// final1 | "Karena kadang, kemenangan terbesar..." → Opa | opa | - |  | Opa | -
+// final1b | "bukan merebut, tapi" → Opa | opa | - |  | Opa | -
+// final2 | "membuktikan." → Opa | opa | timpani | B(s.id)] | Opa | -
+// end | "" | penutup | - | - | - | -
+// @@EXPOSURE-END
 const S=[[0,'h1'],[A('tapi',1),'h2'],[A('membungkam'),'h3'],
   [A('desember'),'y48'],[A('menyerbu',1),'invade'],[A('ibu'),'capital'],[A('para'),'caught'],[A('belanda',3),'prop'],[A('republik',2),'prop2'],[A('tentaranya'),'prop3'],
   [A('padahal'),'un'],[A('soal'),'un2'],[A('butuh'),'need'],[A('bukan'),'plan'],[A('untuk',3),'plan2'],[A('tni',1),'plan3'],
@@ -156,6 +200,17 @@ const SUBJ={
   game1:{say:'bilang',at:subjBox(shop)}, game1b:{say:'bangkrut',at:subjBox(shop)}, game2:{say:'buka',at:subjBox(shop)}, game2b:{say:'menyaksikannya',at:subjBox(shop)},
   talks:{say:'perundingan',at:D3}, talks2:{say:'kedaulatan',at:D3},
 };
+// QA_OK — ditinjau 6 Des 2026 (contact sheet + frame CAM): temuan qa-clip ini sengaja/positif palsu.
+//   PROP/CHAR = kotak-batas grup yang bertumpuk (deret kendaraan, bangunan latar, benda di dalam tenda/ruang, benda parkir di y −200)
+//   CAM = kamera di dalam kotak-batas grup besar (interior sengaja: tenda, kabin, terowongan; atau grup latar), frame dicek bersih
+//   EDGE = figuran di tepi frame pada shot rapat, bukan subjek
+const QA_OK={'*':["CHAR char:tni menembus jungleTree@65,0,-33"],
+  capital:["EDGE char:dutch49"],
+  game2b:["EDGE char:engineer"],
+  invade:["EDGE char:dutch49"],
+  prop2:["EDGE char:suit"],
+  talks2:["EDGE char:suit"],
+  un2:["EDGE char:suit"]};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>{S.siren(w,2.4,.9);S.steps(w+.3,8,.2,.8,1);S.crowd(w+.4,1.8,.8)}],[A('tapi',1),(S,w)=>{S.morse(w,'-.-- --- --.',820,.06,.7);S.radio(w+.2,1,.5)}],[A('membungkam'),(S,w)=>S.pop(w+.3)],

@@ -64,6 +64,47 @@ MUSIC_MODE='comic';PRESET_B='desert';
 const PROPER=new Set(['australia','barat','mayor','meredith','lewis','desember']);
 const FIX={'meredit':'Meredith','luis':'Lewis'};
 const t_hookEnd=A('tahun');
+// @@EXPOSURE — exposure sheet (tools/exposure.mjs; ditulis ulang otomatis, jangan diedit manual)
+// id | Narasi → Layar | Aksi | Suara | Kamera | Subjek | Momen puncak
+// h1 | "Australia pernah perang lawan" → 'perang' = BX([-4,0,-10],[2,2.5,-5… | flash-forward | whoosh,squawk | P3([.5,1.1,2.2],[.4,1.05,1.6],sp) fov48 | BX([-4,0,-10],[2,2.5,-5… | 0.84s
+// h2 | "burung... dan" → 'burung' = gun | cerita | gun | P3([5.6,1.3,1.4],[5.3,1.3,1.0],sp) fov38 | gun | 1.48s
+// h3 | "kalah." → Opa | opa | clang,pop | P3([2.6,1.6,7.2],[2.4,1.6,6.8],sp) fov40 | Opa | -
+// y32 | "Tahun 1932," → '1932' = Y.y32 | cerita | timpani | P3([24,14,26],[20,12,22],sp) fov48 | Y.y32 | 3.56s
+// wa | "Australia Barat." → 'barat' = home | cerita | - | P3([-2,1.6,-14],[-3,1.8,-15],sp) fov46 | home | 5.88s
+// horde | "Sekitar dua puluh ribu emu menyerbu" → 'emu' = Y.n20 | glide | squawk | P3([4,2.4,-2],[4.5,2.6,-2.5],sp) fov46 | Y.n20 | 7.80s
+// crops | "ladang gandum para petani." → 'ladang' = BX([-9,0,-12],[-5,2,-8]) | cerita | squawk | P3([-1.5,1.5,-3.2],[-1.9,1.5,-3.7],sp) fov40 | BX([-9,0,-12],[-5,2,-8]) | 8.76s
+// gov | "Pemerintah mengirim tentara:" → 'tentara' = truck | cerita | whoosh | P3([-14,1.4,11],[-12,1.5,10.6],sp) fov44 | truck | 11.16s
+// major | "Mayor Meredit, dua anak buah," → 'mayor' = major | glide | pop | P3([2.4,1.7,8.6],[2.2,1.7,8.2],sp) fov40 | major | 12.04s
+// gun | "dua senapan mesin Luis, dan" → 'senapan' = gun | cerita | - | P3([5.2,1.1,.6],[5.0,1.1,.3],sp) fov34 | gun | 14.20s
+// ammo | "sepuluh ribu peluru." → 'peluru' = crates | glide | timpani | P3([4.4,1.6,2.6],[4.2,1.6,2.3],sp) fov40 | crates | 16.12s
+// b1 | "Pertempuran pertama:" → 'pertama' = BX([-6,0,-24],[6,2.5,-1… | glide | gun | P3([6.5,1.4,2.6],[6.3,1.4,2.2],sp) fov40 | BX([-6,0,-24],[6,2.5,-1… | 17.32s
+// far | "emu terlalu jauh," → 'jauh' = BX([-16,0,-66],[-4,3,-5… | cerita | - | V(3.6,2.6,-.6) fov12 | BX([-16,0,-66],[-4,3,-5… | 18.76s
+// scatter | "lalu kabur ke segala arah." → 'kabur' = BX([-20,0,-70],[0,2,-50… | cerita | squawk | P3([-10,22,-40],[-10,24,-42],sp) fov50 | BX([-20,0,-70],[0,2,-50… | 19.60s
+// b2 | "Pertempuran kedua:" → 'kedua' = gun | cerita | whoosh | P3([7.5,1.0,-.6],[7.2,1.0,-.9],sp) fov42 | gun | 21.48s
+// wait | "mereka menunggu sampai dekat." → 'menunggu' = BX([-8,0,-20],[0,2.5,-1… | glide | steps | P3([4.6,1.0,-.4],[4.5,1.0,-.6],sp) fov38 | BX([-8,0,-20],[0,2.5,-1… | 22.44s
+// jam | "Lalu senapannya macet." → 'macet' = gun | glide | steps | P3([4.8,1.3,.8],[4.6,1.3,.5],sp) fov36 | gun | 24.92s
+// truck1 | "Mereka coba menembak dari atas truk." → 'truk' = truck | cerita | whoosh |  | truck | 27.08s
+// truck2 | "Tapi jalannya bergelombang," → 'bergelombang' = truck | glide | thud,steps |  | truck | 28.32s
+// fast | "dan emu lebih cepat." → 'cepat' = truck | cerita | squawk,steps | V(tk.x+16,1.2,13) fov46 | truck | 29.96s
+// lucky | "Untungnya, tidak ada tentara yang terluka." → Opa | opa | pop,whoosh | P3([2.6,1.7,7.6],[2.4,1.7,7.2],sp) fov42 | Opa | -
+// sial | "Sialnya... setelah ribuan peluru," → 'ribuan' = casings | cerita | clang | P3([5.8,1.0,.9],[5.6,.9,.6],sp) fov36 | casings | 34.40s
+// many | "emu tetap menang jumlah." → 'jumlah' = BX([-10,0,-20],[-2,2.5,… | glide | squawk | P3([2,1.4,-4],[1.6,1.4,-4.6],sp) fov44 | BX([-10,0,-20],[-2,2.5,… | 36.52s
+// praise | "Meredit bahkan memuji mereka:" → 'memuji' = major | cerita | pop | P3([2.8,1.6,7.8],[2.6,1.6,7.4],sp) fov40 | major | 38.12s
+// army1 | "kalau punya pasukan selincah emu," → 'pasukan' = BX([-5,0,-18],[3,2.5,-1… | glide | timpani |  | BX([-5,0,-18],[3,2.5,-1… | 39.72s
+// army2 | "kita bisa melawan tentara mana pun." → 'melawan' = BX([-3,0,-18],[3,3,-10]) | cerita | - | P3([-3,1.2,-8],[-3.4,1.2,-8.4],sp) fov40 | BX([-3,0,-18],[3,3,-10]) | 41.64s
+// yard1 | "Bayangkan ngusir ayam di halaman..." → Opa | opa | pop,squawk,siren,engineProp | P3([3.6,1.55,14.2],[3.4,1.55,13.6],sp) fov44 | Opa | -
+// yard2 | "pakai mobil pemadam kebakaran." → 'pemadam' = FT | glide | whoosh,splash,steam,squawk | X(t) fov40 | FT | 46.08s
+// dec | "Desember 1932," → 'desember' = home | cerita | timpani | P3([20,10,24],[16,9,20],sp) fov46 | home | 47.48s
+// retreat | "pasukan ditarik pulang." → 'ditarik' = truck | cerita | - | P3([8,1.5,1],[7.6,1.5,.4],sp) fov44 | truck | 50.32s
+// report | "Laporan resmi:" → 'laporan' = RDESK | glide | pop | P3([2.9,1.9,8.2],[2.7,1.85,7.7],sp) fov40 | RDESK | 51.28s
+// n986 | "sembilan ratus delapan puluh enam emu," → 'sembilan' = Y.n986 | cerita | timpani | P3([4,2.2,-2],[4.2,2.4,-2.6],sp) fov46 | Y.n986 | 52.40s
+// n10k | "hampir sepuluh ribu peluru." → 'hampir' = crates | glide | timpani | P3([4.6,1.6,2.6],[4.4,1.8,2.2],sp) fov44 | crates | 54.60s
+// per | "Sekitar sepuluh peluru per ekor." → 'per' = Y.p1 | cerita | squawk,whoosh | P3([2.8,1.8,8],[2.6,1.8,7.4],sp) fov46 | Y.p1 | 57.64s
+// final1 | "Karena kadang, musuh paling sulit..." → Opa | opa · glide | - | P3([2.6,1.7,7.6],[2.4,1.7,7.2],sp) fov40 | Opa | -
+// final2 | "adalah yang tidak" → Opa | opa | - | P3([1.4,1.7,6.0],[1.3,1.7,5.7],sp) fov36 | Opa | -
+// final3 | "tahu sedang berperang." → Opa | opa · glide | squawk | HOSTCAM (Opa) | Opa | -
+// end | "" | penutup | - | - | - | -
+// @@EXPOSURE-END
 const S=[[0,'h1'],[A('burung'),'h2'],[A('kalah'),'h3'],
   [A('tahun'),'y32'],[A('australia',2),'wa'],[A('sekitar',1),'horde'],[A('ladang'),'crops'],[A('pemerintah'),'gov'],[A('mayor'),'major'],[A('dua',3),'gun'],[A('sepuluh',1),'ammo'],
   [A('pertempuran',1),'b1'],[A('emu',2),'far'],[A('lalu',1),'scatter'],[A('pertempuran',2),'b2'],[A('mereka',1),'wait'],[A('lalu',2),'jam'],
@@ -155,6 +196,17 @@ const SUBJ={
   army2:{say:'melawan',at:BX([-3,0,-18],[3,3,-10])}, yard2:{say:'pemadam',at:subjBox(FT)}, dec:{say:'desember',at:subjBox(home)}, retreat:{say:'ditarik',at:subjBox(truck)}, report:{say:'laporan',at:subjBox(RDESK)},
   n986:{say:'sembilan',at:subjBox(Y.n986)}, n10k:{say:'hampir',at:subjBox(crates)}, per:{say:'per',at:subjBox(Y.p1)},
 };
+// QA_OK — ditinjau 6 Des 2026 (contact sheet + frame CAM): temuan qa-clip ini sengaja/positif palsu.
+//   PROP/CHAR = kotak-batas grup yang bertumpuk (deret kendaraan, bangunan latar, benda di dalam tenda/ruang, benda parkir di y −200)
+//   CAM = kamera di dalam kotak-batas grup besar (interior sengaja: tenda, kabin, terowongan; atau grup latar), frame dicek bersih
+//   EDGE = figuran di tepi frame pada shot rapat, bukan subjek
+const QA_OK={'*':["PROP Group@0,0,0 × Group@0,0,0", "PROP Group@0,0,0 × desk@1,0,5", "PROP emu@-11,0,-15 × emu@-11,0,-15", "PROP emu@-11,0,-15 × emu@-11,0,-16", "PROP emu@-11,0,-16 × emu@-11,0,-16", "PROP emu@-20,0,10 × emu@-20,0,11", "PROP emu@-20,0,10 × emu@-20,0,9", "PROP emu@-20,0,10 × emu@-21,0,9", "PROP emu@-20,0,11 × emu@-19,0,11", "PROP emu@-20,0,11 × emu@-21,0,11", "PROP emu@-21,0,11 × emu@-20,0,11", "PROP emu@-21,0,11 × emu@-21,0,11", "PROP emu@-21,0,9 × emu@-20,0,9", "PROP emu@-21,0,9 × emu@-21,0,9", "PROP emu@-22,0,11 × emu@-21,0,11", "PROP emu@-4,0,-19 × emu@-4,0,-20", "PROP emu@-4,0,-20 × emu@-4,0,-20", "PROP emu@-6,0,-11 × emu@-6,0,-10", "PROP emu@-6,0,-7 × emu@-5,0,-7", "PROP emu@-8,0,-63 × emu@-8,0,-63", "PROP emu@-8,0,-63 × emu@-8,0,-64", "PROP emu@-8,0,-64 × emu@-8,0,-64", "PROP emu@10,0,10 × emu@10,0,11", "PROP emu@10,0,10 × emu@10,0,9", "PROP emu@10,0,10 × emu@9,0,9", "PROP emu@10,0,11 × emu@10,0,11", "PROP emu@10,0,11 × emu@11,0,11", "PROP emu@10,0,11 × emu@9,0,11", "PROP emu@10,0,8 × emu@10,0,8", "PROP emu@10,0,9 × emu@10,0,9", "PROP emu@10,0,9 × emu@9,0,9", "PROP emu@8,0,11 × emu@9,0,11", "PROP emu@9,0,9 × emu@10,0,9", "PROP emu@9,0,9 × emu@9,0,9"],
+  gun:["EDGE char:digger"],
+  h2:["EDGE char:digger"],
+  jam:["EDGE char:digger"],
+  sial:["EDGE char:digger"],
+  truck1:["EDGE char:digger"],
+  truck2:["EDGE char:digger"]};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>{S.whoosh(w);S.squawk(w+.2);S.squawk(w+.6,.8)}],[A('burung')+.3,(S,w)=>S.gun(w,4)],[A('burung')+1.0,(S,w)=>S.clang(w,700,.5)],[A('kalah'),(S,w)=>S.pop(w)],[t_hookEnd-.05,(S,w)=>S.whoosh(w)],
