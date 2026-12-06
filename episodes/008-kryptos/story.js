@@ -16,7 +16,7 @@ const kry=PK.cipherSculpture();scene.add(kry);
 const kryBase=document.createElement('canvas');kryBase.width=1024;kryBase.height=512;kryBase.getContext('2d').drawImage(kry.userData.canvas,0,0);
 let kryKey='';function paintKry(state){const key=JSON.stringify(state);if(key===kryKey)return;kryKey=key;const g=kry.userData.canvas.getContext('2d');g.drawImage(kryBase,0,0);
   ['K1','K2','K3','K4'].forEach((k,i)=>{const st=state[k];if(!st)return;g.fillStyle=st==='ok'?'rgba(80,230,140,.35)':st==='red'?'rgba(255,60,60,.45)':'rgba(255,230,120,.35)';g.fillRect(i*256,0,256,512);
-    g.font='900 64px Poppins, Arial';g.fillStyle=st==='ok'?'#1e7a3a':st==='red'?'#a01818':'#7a5a10';g.fillText(k,i*256+70,280)});
+    g.font='900 150px Poppins, Arial';g.lineWidth=14;g.strokeStyle='rgba(255,248,225,.9)';g.strokeText(k,i*256+28,320);g.fillStyle=st==='ok'?'#1e7a3a':st==='red'?'#a01818':'#7a5a10';g.fillText(k,i*256+28,320)});
   kry.userData.tex.needsUpdate=true}
 const upL=[[-2.5,.6,3],[2.5,.6,3]].map(([x,y,z])=>{const l=new THREE.SpotLight('#ffe2b0',90,14,.7,.6,1.3);l.position.set(x,y,z);l.target.position.set(x*.4,2.2,0);scene.add(l,l.target);return l});
 // ---- codebreakers' room (x=-60) ----

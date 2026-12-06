@@ -1566,8 +1566,53 @@
     }
 
 
-    /* ---------------- S-shaped copper cipher screen + petrified log + granite slabs (generic) ---------------- */
+    /* ---------------- "Kryptos" (Jim Sanborn, 1990, CIA HQ courtyard), rebuilt 1:1 ----------------
+       Real (CIA, GSA, Wikipedia): S-shaped copper screen ≈ 3.5 m tall, ≈ 6.1 m long, one end curling into a closed circle
+       around a bubbling pool, the other opening like a scroll beside a vertical petrified tree trunk; ≈ 1,735–1,800 letters
+       cut THROUGH the copper (perforated), patina streaks, granite slabs and flagstone plaza. x = along the scroll, y = up.
+       API kept: userData.sheet, tex, canvas (1024×512 colour canvas, 4 vertical bands K1..K4 painted by episode 008). */
     function cipherSculpture(o = {}) {
+      const g = new THREE.Group();
+      const c = document.createElement('canvas'); c.width = 1024; c.height = 512; const x2 = c.getContext('2d');
+      const grd = x2.createLinearGradient(0, 0, 0, 512); grd.addColorStop(0, '#b4693a'); grd.addColorStop(.55, '#9c5530'); grd.addColorStop(1, '#7d4426'); x2.fillStyle = grd; x2.fillRect(0, 0, 1024, 512);
+      for (let i = 0; i < 140; i++) { const x = Math.random() * 1024, w = 2 + Math.random() * 6; const sg = x2.createLinearGradient(0, 0, 0, 512); sg.addColorStop(0, 'rgba(90,170,140,0)'); sg.addColorStop(.3 + Math.random() * .5, `rgba(${70 + Math.random() * 30},${150 + Math.random() * 50},${125 + Math.random() * 30},${.12 + Math.random() * .2})`); sg.addColorStop(1, 'rgba(90,170,140,0)'); x2.fillStyle = sg; x2.fillRect(x, 0, w, 512); }
+      for (let i = 0; i < 500; i++) { x2.fillStyle = `rgba(${200 + Math.random() * 40},${120 + Math.random() * 40},${70 + Math.random() * 30},${Math.random() * .12})`; x2.fillRect(Math.random() * 1024, Math.random() * 512, 40 + Math.random() * 60, 2); }
+      // perforated letters: alpha canvas (white = copper, black = hole); rows of capitals like the real cipher panels
+      const a = document.createElement('canvas'); a.width = 2048; a.height = 1024; const ax = a.getContext('2d'); ax.fillStyle = '#fff'; ax.fillRect(0, 0, 2048, 1024);
+      ax.font = '700 34px "Courier New", monospace'; ax.fillStyle = '#000'; const AZ = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'; let rs = 12345; const rnd = () => (rs = (rs * 16807) % 2147483647) / 2147483647;
+      for (let y = 70; y < 1000; y += 35) { let line = ''; for (let i = 0; i < 92; i++) line += rnd() < .015 ? '?' : AZ[Math.floor(rnd() * 26)]; ax.fillText(line, 30, y); }
+      const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 4; const am = new THREE.CanvasTexture(a); am.anisotropy = 4;
+      // S path in plan: closed curl around the pool (left), then the scroll opening to the right
+      const CC = [-2.25, .2], R = .95, pts = [];
+      for (let d = 200; d >= -60; d -= 20) { const r = d * Math.PI / 180; pts.push(V(CC[0] + Math.cos(r) * R, 0, CC[1] + Math.sin(r) * R)); }
+      [[-1.25, -.72], [-.2, -.55], [.8, .05], [1.7, .7], [2.55, .9], [3.05, .75]].forEach(([x, z]) => pts.push(V(x, 0, z)));
+      const curve = new THREE.CatmullRomCurve3(pts), N = 120, Y0 = .35, H = 3.5, cp = curve.getSpacedPoints(N);
+      const pos = [], uv = [], idx = []; cp.forEach((p, i) => { const u = i / N, lean = .06 * Math.sin(u * Math.PI * 3); pos.push(p.x, Y0, p.z, p.x + lean, Y0 + H, p.z + lean * .5); uv.push(u, 0, u, 1); if (i) { const q = (i - 1) * 2; idx.push(q, q + 2, q + 1, q + 1, q + 2, q + 3); } });
+      const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); sg.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); sg.setIndex(idx); sg.computeVertexNormals();
+      const cu = new THREE.MeshStandardMaterial({ map: tx, alphaMap: am, alphaTest: .5, roughness: .42, metalness: .35, side: THREE.DoubleSide });
+      const sheet = add(g, sg, cu); sheet.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, alphaMap: am, alphaTest: .5 });
+      // rolled top/bottom edges + vertical seam straps between the copper plates
+      const edge = y => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(cp.map((p, i) => V(p.x + (y > 1 ? .06 * Math.sin(i / N * Math.PI * 3) : 0), y, p.z + (y > 1 ? .03 * Math.sin(i / N * Math.PI * 3) : 0)))), 160, .04, 6);
+      merged(g, [edge(Y0), edge(Y0 + H)], std('#6e3e22', .45, .4), false);
+      merged(g, [.25, .5, .75].map(u => { const p = curve.getPointAt(u); return at(new THREE.BoxGeometry(.06, H, .06), p.x, Y0 + H / 2, p.z); }), std('#5e3520', .5, .4), false);
+      // flagstone plaza + granite kerb under the scroll
+      add(g, new THREE.BoxGeometry(8.4, .12, 4.2), std('#9a9690', .85), .3, .06, 0);
+      merged(g, [...Array(13)].map((_, i) => at(new THREE.BoxGeometry(.015, .004, 4.2), -3.3 + i * .6, .122, 0)).concat([...Array(6)].map((_, i) => at(new THREE.BoxGeometry(8.4, .004, .015), .3, .122, -1.5 + i * .6))), std('#8d8984', .9), false);
+      // bubbling pool inside the curl
+      add(g, new THREE.CylinderGeometry(R * .86, R * .86, .26, 28), std('#6b4a44', .7), CC[0], .2, CC[1]);
+      const water = add(g, new THREE.CircleGeometry(R * .8, 28).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: '#1e3a44', roughness: .08, metalness: .4 }), CC[0], .34, CC[1]);
+      merged(g, [...Array(3)].map((_, i) => new THREE.TorusGeometry(.18 + i * .2, .012, 3, 24).rotateX(Math.PI / 2).translate(CC[0], .345, CC[1])), std('#8fb6be', .2), false);
+      // petrified tree trunk at the open end: stony bark, growth rings on top
+      const tg = new THREE.CylinderGeometry(.3, .4, 2.3, 11, 4); const tp = tg.attributes.position; for (let i = 0; i < tp.count; i++) { const k = 1 + .08 * Math.sin(tp.getY(i) * 3 + i) ; tp.setX(i, tp.getX(i) * k); tp.setZ(i, tp.getZ(i) * k); } tg.computeVertexNormals();
+      add(g, tg, std('#8a7258', .9, 0, { flatShading: true }), 3.35, 1.27, .85);
+      add(g, new THREE.CircleGeometry(.3, 11).rotateX(-Math.PI / 2), std('#c8a77a', .7), 3.35, 2.43, .85);
+      merged(g, [.1, .18, .25].map(r => new THREE.TorusGeometry(r, .01, 3, 16).rotateX(Math.PI / 2).translate(3.35, 2.435, .85)), std('#7a5c3c', .8), false);
+      // layered granite slabs (red + green) beside the plaza
+      merged(g, [[-3.9, -1.4, .3, '#7a4a44'], [4.2, -1.3, -.2, '#4e5a4e'], [-4.3, 1.5, .5, '#7a4a44']].map(([x, z, r]) => { const b = new THREE.BoxGeometry(.55, 2.0 + r, 1.5); b.rotateY(r); b.rotateZ(.08); return at(b, x, 1.0, z); }), std('#6e5c56', .75, 0, { flatShading: true }));
+      g.userData.sheet = sheet; g.userData.tex = tx; g.userData.canvas = c; g.userData.water = water; return g;
+    }
+    /* ---------------- cipher sculpture V1 (generic, pre-1:1) ---------------- */
+    function cipherSculptureV1(o = {}) {
       const g = new THREE.Group(); const c = document.createElement('canvas'); c.width = 1024; c.height = 512; const x2 = c.getContext('2d');
       x2.fillStyle = '#9a5a32'; x2.fillRect(0, 0, 1024, 512); for (let i = 0; i < 900; i++) { x2.fillStyle = `rgba(${60 + Math.random() * 40},${140 + Math.random() * 60},${120 + Math.random() * 40},${Math.random() * .25})`; x2.fillRect(Math.random() * 1024, Math.random() * 512, 30, 6); }
       x2.font = '700 26px "Courier New", monospace'; x2.fillStyle = '#1a0f0a'; const A2 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'; let rs = 12345; const rnd = () => (rs = (rs * 16807) % 2147483647) / 2147483647;
@@ -3212,6 +3257,6 @@
       merged(g, [[14.2, .18], [14.2, -.18], [-1.2, 2.45], [-1.2, 2.85], [-1.2, -2.45], [-1.2, -2.85]].map(([x, z]) => at(cyl(.42, .28, 'z', 16), x, .42, z)), rubber);
       if (o.dc10) { add(g, nac.clone().scale(1.2, 1.2, 1.2), white, -16.6, 7.6, 0); }
       g.userData.door = g.getObjectByName('door'); return g; }
-    return { u2V1, sr71V1, dc9, whiskey, v2, saturnV, gantryCrane, steamLoco, flatWagon, camoNet, warship, warshipV1, greatSeal, greatSealV1, ekranoplan, ekranoplanV1, tunnel, cableTap, railGun, railGunV1, turtleSub, turtleSubV1, searchlight, searchlightV1, aaGun, aaGunV1, netCutter, radome, desk, periscope, torpedo, sirenPole, dazzleTex, stealthJetV1, pelicanBomb, skinnerBox, shell25, ammoCrate, abbeyRuins, cargoShip, portCrane, container, pickup60s, pickup60sV1, pickupUS, kombi, compactVan, sr71, jetTanker, iceBlock, iceCarrier, iceCarrierV1, protoHut, gameBoard, silkMap, printPress, parcel, pentagonBld, watchtower, barbedFence, u2, airliner, suburbHouse, streetLamp, hangar, bat, batV1, batCanister, fuelTank, barracks, dentalChair, classicBuilding, loftGeo, plate, stealthJet, samMissile, samLauncher, radarVan, mainframe, shelter, parachute, cipherSculpture, archiveShelf, gavel, flag, galleon, galleonV1, nutmeg, nutmegV1, balance, dutchHouse, windmill, skyscraper, skyscraperV1, oldCannon, truck30s, lewisGun, homestead, windpump, wheatClump, drillShip, drillShipV1, trawler, trawlerV1, submarine, submarineV1, claw, clawV1, stiltHouse, tent, helicopter, patrolBoat, patrolBoatV1, loudspeaker, reelRecorder, palm, jungleTree, fern, wheel, plane, dozer, compressor, fieldGun, gun25pdr, emu, pigeon, chicken, frozenChicken, bear, bearV2, bearSoft, landingCraft, winch, beachHut, umbrella, deckChair, rodGeo, stripeTex };
+    return { cipherSculptureV1, u2V1, sr71V1, dc9, whiskey, v2, saturnV, gantryCrane, steamLoco, flatWagon, camoNet, warship, warshipV1, greatSeal, greatSealV1, ekranoplan, ekranoplanV1, tunnel, cableTap, railGun, railGunV1, turtleSub, turtleSubV1, searchlight, searchlightV1, aaGun, aaGunV1, netCutter, radome, desk, periscope, torpedo, sirenPole, dazzleTex, stealthJetV1, pelicanBomb, skinnerBox, shell25, ammoCrate, abbeyRuins, cargoShip, portCrane, container, pickup60s, pickup60sV1, pickupUS, kombi, compactVan, sr71, jetTanker, iceBlock, iceCarrier, iceCarrierV1, protoHut, gameBoard, silkMap, printPress, parcel, pentagonBld, watchtower, barbedFence, u2, airliner, suburbHouse, streetLamp, hangar, bat, batV1, batCanister, fuelTank, barracks, dentalChair, classicBuilding, loftGeo, plate, stealthJet, samMissile, samLauncher, radarVan, mainframe, shelter, parachute, cipherSculpture, archiveShelf, gavel, flag, galleon, galleonV1, nutmeg, nutmegV1, balance, dutchHouse, windmill, skyscraper, skyscraperV1, oldCannon, truck30s, lewisGun, homestead, windpump, wheatClump, drillShip, drillShipV1, trawler, trawlerV1, submarine, submarineV1, claw, clawV1, stiltHouse, tent, helicopter, patrolBoat, patrolBoatV1, loudspeaker, reelRecorder, palm, jungleTree, fern, wheel, plane, dozer, compressor, fieldGun, gun25pdr, emu, pigeon, chicken, frozenChicken, bear, bearV2, bearSoft, landingCraft, winch, beachHut, umbrella, deckChair, rodGeo, stripeTex };
   };
 })(typeof window !== 'undefined' ? window : globalThis);
