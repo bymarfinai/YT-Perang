@@ -9,8 +9,8 @@ makeGround({kind:'sand',amp:.8,hill:14,pads:[[0,0,24],[-40,0,12]],tufts:400,rock
 const SY=-200,SE=V(0,SY,0);const sea=makeSea({pos:SE,color:'#3a6a7e'});
 {const sh=mesh(new THREE.PlaneGeometry(200,40).rotateX(-Math.PI/2),M(rep(TX.sand,30,6),'#c9b48a'),false,true);sh.position.set(SE.x,SE.y+.35,SE.z-60);scene.add(sh)}
 const km=PK.ekranoplan({scale:.25});scene.add(km);                       // 23 m on screen
-const kmSat=PK.ekranoplan({scale:.25});kmSat.position.set(SE.x+30,SE.y+.9,SE.z-50);kmSat.rotation.y=.4;scene.add(kmSat);
-const jumbo=PK.airliner?PK.airliner():null;if(jumbo){jumbo.position.set(SE.x+30,SE.y+.4,SE.z-62);jumbo.rotation.y=.4;scene.add(jumbo)}
+const kmSat=PK.ekranoplan({scale:.25});kmSat.position.set(SE.x+30,SE.y+.9,SE.z-50);kmSat.rotation.y=.4;scene.add(kmSat);const jumbo=PK.jumboJet({scale:.25});jumbo.position.set(11.5-35.4*.25,0,13.5);kmSat.add(jumbo);jumbo.visible=false;
+
 const FX=fxPool(70);
 // ---- CIA photo room (x=-40) ----
 const RM=V(-40,0,0);makeRoom({pos:RM,w:12,d:10,h:4.2,wall:'#b9c0b4',wains:'#4a5048',floor:'#5a5048',lampCol:'#fff4dc',kit:'mr-021-0'});
@@ -146,7 +146,7 @@ function rig(t){
   switch(s.id){ // [921] sudut kamera sub-shot
     case 'design': O(kmSat.position,[-9.5,2,18.5],[-8.5,2,16.5],[-3.5,1.5,7.5]);r.fov=44;break;
     case 'sat2': O(kmSat.position,[0,30,1],[0,26,1],[0,0,0]);r.fov=36;break;
-    case 'len2': O(kmSat.position,[-14,8,30],[-10,8,26],[0,2,-4]);r.fov=48;break;
+    case 'len2': O(kmSat.position,[-12.4,41.5,12.6],[-11.4,38.7,12.2],[3.55,0,5.8]);r.fov=48;r.noBokeh=1;break;
     case 'wing2': O(K,[2,4,14],[1,3.6,12],[0,2.4,0]);r.fov=44;break;
     case 'skim2': O(K,[10,.35,14],[8,.35,12],[0,.8,0]);r.fov=42;break;
     case 'cushion2': r.pos=K.clone().add(V(lerp(10,8,sp),.5,lerp(-8,-6.5,sp)));r.look=K.clone().add(V(-1,.55,0));r.fov=40;r.noBokeh=1;break;
@@ -194,7 +194,7 @@ function ambience(t){const s=shotAt(t).id;const atSea=!['room','confused','secre
     const sc=km.userData.inner.scale.x;const back=bid==='crash'?0:1;for(let j=0;j<22;j++){const q=(t*1.8+j/22)%1;const side=(j%2?1:-1);FX.puff(km.position.clone().add(V(-q*14-2,-1.3+q*.9,side*(1.6+q*4))),.35+q*1.6,.55*(1-q)*back,'#f2f8fa')}
     for(let j=0;j<8;j++){const q=(t*3+j/8)%1;FX.puff(km.position.clone().add(V(28*sc-q*6,1+q*.4,(j%2?1:-1)*1.3)),.2+q*.6,.25*(1-q),'#c8c4bc')}
     if(bid==='crash'){const T0=A('monster',3)+.4;if(t>T0)for(let j=0;j<16;j++){const q=((t-T0)*.7+j/16)%1;FX.puff(km.position.clone().add(V(Math.sin(j*2.1)*4,q*6,Math.cos(j*1.7)*4)),1+q*3,.7*(1-q),'#ffffff')}}}
-  kmSat.visible=['sat','len','design'].includes(bid);if(jumbo)jumbo.visible=bid==='len';
+  kmSat.visible=['sat','len','design'].includes(bid);jumbo.visible=sid==='len2';jumbo.position.x=11.5-35.4*.25-30*(1-smoother(seg(t,A('dari')-.15,A('jumbo')+.1)));
   // people / photo
   an.forEach(c=>c.visible=false);photo.visible=false;
   if(['room','confused'].includes(bid)){photo.visible=true;photo.position.set(RM.x,1.05,RM.z-1.6);photo.rotation.set(-Math.PI/2+.35,0,0);photo.scale.setScalar(1.1);redraw(photo,{});
@@ -215,7 +215,7 @@ function ambience(t){const s=shotAt(t).id;const atSea=!['room','confused','secre
   // 3D text
   const kp=km.position;
   pop3D(Y.y67,t,A('1967'),[kmSat.position.x,kmSat.position.y+12,kmSat.position.z],7,0,bid==='sat');
-  pop3D(Y.m92,t,A('sembilan'),[kmSat.position.x,kmSat.position.y+9,kmSat.position.z],2.6,0,bid==='len');
+  {const p=sid==='len2'?kmSat.localToWorld(V(-2,6,-10)):V(kmSat.position.x,kmSat.position.y+9,kmSat.position.z);pop3D(Y.m92,t,A('sembilan'),[p.x,p.y,p.z],sid==='len2'?3.4:2.6,sid==='len2'?-1.17:0,bid==='len')}
   pop3D(Y.ekr,t,A('ekranoplan'),[kp.x,kp.y+6,kp.z],2.6,0,bid==='name');
   pop3D(Y.t544,t,A('lima'),[kp.x,kp.y+6.5,kp.z],2.6,0,bid==='ton');
   pop3D(Y.mon,t,A('monster',2),[kp.x,kp.y+8,kp.z],3.6,0,bid==='monster');
