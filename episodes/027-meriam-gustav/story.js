@@ -24,8 +24,13 @@ const barrel=mesh(new THREE.CylinderGeometry(1.15,.95,32,24).rotateZ(Math.PI/2),
 [-12,0,12].forEach(dx=>{const st=mesh(new THREE.BoxGeometry(1,1.02,3),new THREE.MeshStandardMaterial({color:'#3a3a36'}));st.position.set(FC.x+dx,.51,FC.z-8);scene.add(st)});
 const hallL=new THREE.PointLight('#ffe6c0',60,40,1.2);hallL.position.set(FC.x,10,FC.z-4);scene.add(hallL);
 // ---- comparison: the shell beside two trucks (x=-20,z=40) ----
-const CMP=V(-20,0,40);const shellBig=new THREE.Group();shellBig.add(mesh(new THREE.CylinderGeometry(.4,.4,3.6,20).rotateZ(Math.PI/2),new THREE.MeshStandardMaterial({color:'#7a6a3a',roughness:.5,metalness:.3})));shellBig.add(mesh(new THREE.ConeGeometry(.4,1.2,20).rotateZ(-Math.PI/2).translate(2.4,0,0),new THREE.MeshStandardMaterial({color:'#7a6a3a',roughness:.5,metalness:.3})));
-shellBig.position.set(CMP.x,.45,CMP.z);scene.add(shellBig);const cars=[0,1].map(i=>{const k=PK.truck30s();k.position.set(CMP.x+5.4+i*5.6,0,CMP.z);k.rotation.y=Math.PI/2;scene.add(k);return k});
+const CMP=V(-20,0,40);const shellBig=new THREE.Group();{const sm=new THREE.MeshStandardMaterial({color:'#5f6150',roughness:.6,metalness:.25}),cu=new THREE.MeshStandardMaterial({color:'#9a5a32',roughness:.4,metalness:.5}),wd=new THREE.MeshStandardMaterial({map:rep(TX.wood,1,1),color:'#8a6a44',roughness:.85});
+ shellBig.add(mesh(new THREE.BoxGeometry(1.3,.16,1.3).translate(0,.08,0),wd));shellBig.add(mesh(new THREE.CylinderGeometry(.4,.4,2.2,28).translate(0,.16+1.1,0),sm));
+ [.42,.62].forEach(y=>shellBig.add(mesh(new THREE.CylinderGeometry(.415,.415,.07,28).translate(0,.16+y,0),cu)));
+ const og=[];for(let i=0;i<=12;i++){const a=i/12;og.push(new THREE.Vector2(Math.max(.001,.4*Math.sqrt(1-a*a*.96)),2.36+a*1.0))}shellBig.add(mesh(new THREE.LatheGeometry(og.reverse().map(p=>p).sort((p,q)=>p.y-q.y),28),sm));
+ shellBig.add(mesh(new THREE.CylinderGeometry(.06,.1,.12,12).translate(0,3.42,0),cu))}
+shellBig.position.set(CMP.x,0,CMP.z);scene.add(shellBig);
+const STK=[0,1,2,3,4,5].map(i=>{const k=PK.sedan30s({body:['#7d2f2a','#3f5f7a','#c9b88a','#4f6a4a','#8a5a2e','#5a6470'][i]});k.position.set(CMP.x+2.95,i*1.62,CMP.z+(i%2?.12:-.1));k.rotation.y=(i%2?.06:-.05);k.visible=false;scene.add(k);return k});
 const bomber=PK.plane({body:'#7a8076'});bomber.scale.setScalar(2.2);scene.add(bomber);
 // ---- people (many workers for scale) ----
 const WK=[...Array(14)].map((_,i)=>{const c=charCard(i%4===3?'engineer':'worker',1.8);scene.add(c);return c});const off=charCard('officer',1.84);scene.add(off);
@@ -34,7 +39,7 @@ const FX=fxPool(90);
 const bypassCard=new THREE.Group(); /* [uji] kartu tak terpakai */
 const clockCard=new THREE.Group(); /* [uji] kartu tak terpakai */
 const truckCard=new THREE.Group(); /* [uji] kartu tak terpakai */
-Object.assign(Y,{y30:NOTXT(),nm:NOTXT(),cm:makeYear('80 CM'),t7:NOTXT(),t1350:makeYear('± 1.350 TON'),y42:makeYear('1942 · SEVASTOPOL'),n47:NOTXT()});
+Object.assign(Y,{y30:NOTXT(),nm:NOTXT(),cm:makeYear('80 CM'),t7:makeYear('7 TON'),t1350:makeYear('± 1.350 TON'),y42:NOTXT(),n47:NOTXT()});
 
 // ================= WORLD (pilot "world-first"): the Gustav firing position as one coherent place =================
 // local frame of the gun: x along the track (+ = muzzle), z across (+ = camera side). GL(x,y,z) → world.
@@ -187,7 +192,7 @@ const BASE={order:'y30',shell2:'shell',weight2:'weight',prob2:'prob',y42b:'y42',
 const HOST_SHOTS=['h3','prob','prob2','clock','clock2','sial','game1','game1b','game2','final1','final2'];
 const FLASH_FWD=['h1']; // hook = klimaks: Gustav menembak
 const GLIDE={order:.7,shell2:.7,weight2:.8,prob2:.6,y42b:.8,build2:.7,crew2:.6,worn2:.6,bomber2:.6,scuttle2:.8};
-CAP_HIDE.push([A('akhir',1),A('30-an',1,true)],[A('delapan'),A('sentimeter',1,true)],[A('sekitar',1),A('ton',1,true)],[A('sekitar',2),A('ton',2,true)],[A('tahun',2),A('sevastopol',1,true)],[A('empat'),A('tembakan',2,true)]);
+CAP_HIDE.push([A('akhir',1),A('30-an',1,true)],[A('delapan'),A('sentimeter',1,true)],[A('sekitar',1),A('ton',1,true)],[A('sekitar',2),A('ton',2,true)],[A('empat'),A('tembakan',2,true)]);
 const DIPS=[[A('akhir',1),'#0b0d14',.25],[A('maka'),'#0b0d14',.3]];   // time jumps = dip to dark (no white flashes)
 const WHIPS=[[A('hasilnya'),1,.4]];
 const IRIS=[[A('masalahnya'),.5],[A('satu',2),.5],[A('untungnya'),.5],[A('bayangkan'),.5],[A('menjelang'),.5]];   // zoom-ring into / out of the explainer maquette
@@ -214,7 +219,7 @@ const LK=(s,keys,W)=>keys.map(([f,p,l,fov,roll])=>[s.t0+f*(s.t1-s.t0),W?(p.isVec
 const ELEV=id=>(id=B(id),['h1','hit','worn','name','weight','y42','crew','bomber'].includes(id)?.42:(id==='scuttle'?.1:.25));
 const GUNPTS=(id)=>[[-24,0,-4.5],[-24,11,4.5],[-24,0,4.5],[20,0,-4.5],[20,11,4.5],[20,0,4.5]].map(p=>GL(...p)).concat([MUZ(ELEV(id||shotAt(0).id))]);
 const SUBJP={name:GUNPTS,weight:GUNPTS,scuttle:GUNPTS,fort:()=>[[-7.5,0,-4.5],[7.5,6.3,4.5],[-7.5,6.3,4.5],[7.5,0,-4.5]].map(([x,y,z])=>V(BK.x+x,y,BK.z+z)),
-  shell:()=>[[-2.6,0,-3],[14,0,3],[-2.6,3.4,3],[14,3.4,-3]].map(([x,y,z])=>V(CMP.x+x,y,CMP.z+z))};
+  shell:()=>[[-.7,0,-.7],[.7,3.5,.7]].map(([x,y,z])=>V(CMP.x+x,y,CMP.z+z))};
 const BOMB=t=>V(GN.x-50+(t-A('pesawat'))*22,34,GN.z+6);
 function rig(t){
   const s=shotAt(t),lt=t-s.t0,p=seg(t,s.t0,s.t1),sp=smoother(p);
@@ -231,7 +236,7 @@ function rig(t){
     case 'fort': F([[-.1,[.75,.07,.66],[BK.x-1,2.4,BK.z],40,-3,.72],[1.1,[.62,.1,.78],[BK.x-1,2.6,BK.z],40,-1,.8]],SUBJP.fort(),1);r.pb='storm';break;
     case 'name': {const G=GUNPTS('name');const a=CAM.fit(G,GL(0,8,0),LV(.72,.42,.56),46,.72);K([[-.1,[30,2,24],[12,7,0],50,-3],[.45,[44,9,36],[6,8,0],48,-1],[1.15,a.toArray(),GL(0,8,0).toArray(),46,0]].map((k,i)=>i<2?[k[0],GL(...k[1]).toArray(),GL(...k[2]).toArray(),k[3],k[4]]:k),1)}break;   // crane reveal: low front → high 3/4, whole gun
     case 'cal': {const e=.25,ax=LV(Math.cos(e),Math.sin(e),0).normalize(),sd=LV(0,0,1),m=MUZ(e),d=lerp(4.6,3.1,sp);r.pos=m.clone().addScaledVector(ax,d).addScaledVector(sd,d*.26).add(V(0,-.2,0));r.look=m.clone().add(V(0,.12,0));r.fov=38;r.roll=lerp(3,1,sp);r.focus=m;r.fstop=2.8}break;   /* into the muzzle: Opa peeks out of the 80 cm bore */
-    case 'shell': F([[-.1,[-.36,.3,.88],[CMP.x+5.5,1.3,CMP.z],42,2,.74],[1.1,[-.12,.27,.96],[CMP.x+5.5,1.4,CMP.z],40,0,.78]],SUBJP.shell(),1);break;
+    case 'shell': {const c=V(CMP.x,0,CMP.z),k=smoother(sp);r.pos=c.clone().add(V(lerp(-1.9,-1.1,k),lerp(.9,1.9,k),lerp(6.3,5.6,k)));r.look=c.clone().add(V(-.25,lerp(1.5,2.1,k),0));r.fov=40;r.focus=c.clone().add(V(0,2,0))}break;
     case 'weight': F([[-.1,[.86,.3,.42],[-1,7,0],46,0,.72],[.5,[.66,.34,.67],[-1,7,0],46,0,.72],[1.1,[.42,.36,.83],[-1,7,0],46,0,.72]],GUNPTS('weight'));break;   // slow orbit, whole gun
     case 'rails': K([[-.1,[-42,1.0,7],[-12,2.2,0],46,-3],[1.1,[-35,1.2,6.4],[-10,2.4,0],44,-2]]);r.pos.add(CAM.shake(t,.03,1,3));break;
     case 'y42': K([[-.1,[12,2.6,19],[-50,9,-6],46,-2],[1.1,[6,3.4,17],[-52,9.5,-6],46,0]]);r.pb='dusk';break;   // dusk, against the low sun: gun + gantries as rim-lit silhouettes
@@ -251,7 +256,7 @@ function rig(t){
   }
   switch(s.id){ // [927] sudut kamera sub-shot
     case 'order': O(FC,[5,7,12],[3,6.6,11],[-8,3,-8]);r.fov=48;break;
-    case 'shell2': {const c=shellBig.getWorldPosition(V(0,0,0));r.pos=c.clone().add(V(lerp(4.6,4,sp),1.8,lerp(6.4,5.6,sp)));r.look=c.clone().add(V(0,.3,0));r.fov=40;r.noBokeh=1}break;
+    case 'shell2': {const c=V(CMP.x,0,CMP.z),k=smoother(seg(sp,0,.85));r.pos=c.clone().add(V(lerp(-1.1,-2.2,k),lerp(1.9,3.6,k),lerp(5.6,19.5,k)));r.look=c.clone().add(V(lerp(-.1,1.9,k),lerp(2.1,5.3,k),0));r.fov=40;r.noBokeh=1}break;
     case 'hit': r.pos=P3(GL(-32,6,28).toArray(),GL(-28,6,25).toArray(),sp);r.look=GL(8,10,0);r.fov=48;break;
     case 'weight2': r.pos=P3(GL(-38,4,36).toArray(),GL(-34,4,32).toArray(),sp);r.look=GL(0,6,0);r.fov=46;break;
     case 'prob2': {const L=DLV(V(.05,TOP+.4,-.4));r.pos=CAM.iso(L,AZ0+lerp(22,18,sp),lerp(30,26,sp),2.8);r.look=L;r.fov=9;r.fstop=1.4;r.focus=L;r.elR=[24,32]}break;
@@ -273,7 +278,7 @@ function rig(t){
 const PB=f=>()=>{const P=f();const mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9];P.forEach(v=>{['x','y','z'].forEach((k,i)=>{mn[i]=Math.min(mn[i],v[k]);mx[i]=Math.max(mx[i],v[k])})});return [mn,mx]};
 const SUBJ={
   h1:{say:'meriam',at:subjBox(gun)}, h2:{say:'ribuan',at:subjBox(...WK)}, y30:{say:'akhir',at:subjBox(hall)}, order:{say:'meriam',n:2,at:subjBox(hall)},
-  fort:{say:'beton',at:subjBox(bunker)}, name:{say:'gustav',at:subjBox(gun)}, cal:{say:'delapan',at:()=>{const m=MUZ(.25);return [[m.x-2,m.y-2,m.z-2],[m.x+2,m.y+2,m.z+2]]}}, shell:{say:'pelurunya',at:PB(SUBJP.shell)}, shell2:{say:'mobil',at:subjBox(shellBig)},
+  fort:{say:'beton',at:subjBox(bunker)}, name:{say:'gustav',at:subjBox(gun)}, cal:{say:'delapan',at:()=>{const m=MUZ(.25);return [[m.x-2,m.y-2,m.z-2],[m.x+2,m.y+2,m.z+2]]}}, shell:{say:'pelurunya',at:PB(SUBJP.shell)}, shell2:{say:'mobil',at:()=>[[CMP.x-1.3,0,CMP.z-1.2],[CMP.x+5.3,9.8,CMP.z+1.2]]},
   weight:{say:'bobot',at:subjBox(gun)}, weight2:{say:'seribu',at:subjBox(gun)}, rails:{say:'rel',at:subjBox(gun)},
   y42:{say:'dikirim',at:subjBox(gun)}, y42b:{say:'sevastopol',at:subjBox(gun)}, build:{say:'pekerja',at:subjBox(...WK)}, build2:{say:'rel',n:2,at:subjBox(...WK)},
   crew:{say:'orang',n:2,at:subjBox(...WK)}, crew2:{say:'menembakkannya',at:subjBox(...WK)}, hit:{say:'peluru',at:subjBox(gun)}, hit2:{say:'sasaran',at:subjBox(fort)},
@@ -290,7 +295,7 @@ const QA_OK={'*':["PROP Group@45,0,20 × Group@45,0,20", "PROP Mesh@66,0,15 × G
   crew2:["EDGE char:worker"],
   h2:["EDGE char:worker"]};
 // LIGHT_FIX — cahaya terbaca per shot (tools/qa-light.mjs --fix): key = lampu lembut dari kamera, exp = pengali eksposur
-const LIGHT_FIX={h2:{key:2.8,exp:1.2},cal:{key:0.8,exp:1},shell:{key:2,exp:1},y42:{key:1.4,exp:1},y42b:{key:3.6,exp:1.3},build:{key:3.6,exp:1.3},build2:{key:2.8,exp:1.2},crew:{key:1.4,exp:1},crew2:{key:1.4,exp:1}};
+const LIGHT_FIX={h2:{key:2.8,exp:1.2},cal:{key:0.8,exp:1},shell:{key:1.4,exp:1},shell2:{key:2.4,exp:1.1},y42:{key:1.4,exp:1},y42b:{key:3.6,exp:1.3},build:{key:3.6,exp:1.3},build2:{key:2.8,exp:1.2},crew:{key:1.4,exp:1},crew2:{key:1.4,exp:1}};
 //@@SFX
 const SFX_EVENTS=[
   [.15,(S,w)=>{S.bigGun(w,1.2);S.creak(w+.6,1)}],[A('ribuan',1),(S,w)=>{S.crowd(w,1.8,.5);S.dig(w+.2,3,.5)}],[A('cuma',1),(S,w)=>S.pop(w+.2)],
@@ -331,7 +336,8 @@ function ambience(t){const s=shotAt(t).id;const field=['h1','h2','name','cal','w
   boreD.visible=bid==='cal';if(boreD.visible){const e=.25,ax=LV(Math.cos(e),Math.sin(e),0).normalize();boreD.position.copy(MUZ(e)).addScaledVector(ax,.04);boreD.lookAt(boreD.position.clone().add(ax));
     drawBust({expr:t<A('delapan')+.4?'shock':'grin',armR:[2.6,1.7],handR:'open',armL:[2.2,1.2],handL:'point',talk:speaking(t)?+(.25+.75*Math.abs(Math.sin(t*15.7))).toFixed(1):0,blink:blinkAt(t+1.7),look:-1});
     dimBar.scale.x=Math.max(.001,smoother(seg(t,A('delapan'),A('delapan')+.6)))}
-  if(bid==='shell'){putC(WK[0],CMP.x-2.6,CMP.z+1,{expr:'shock',armL:[2.4,.4],handL:'open',look:1},t)}
+  if(bid==='shell'||bid==='shell2'){putC(WK[0],CMP.x-1.05,CMP.z+.55,{expr:'shock',armL:[2.4,.4],handL:'open',look:1},t)}
+  STK.forEach((c,i)=>{const t0=A('setara')+.04+i*.17,k=seg(t,t0,t0+.2);c.visible=sid==='shell2'&&t>=t0;c.position.y=i*1.62+(1-k*k)*4.5;c.scale.y=1-.12*Math.sin(Math.PI*seg(t,t0+.2,t0+.34))});
   if(bid==='build'){WK.forEach((c,i)=>{const q=GL(-56-(i%7)*4.2,0,(Math.floor(i/7)?3.4:-3.4)+Math.sin(i)*.6);putC(c,q.x,q.z,{expr:'deadpan',armR:[2.8,1.2+Math.sin(t*6+i)*.4],handR:'fist',look:i%2?1:-1},t)})}
   if(bid==='crew'){WK.slice(0,6).forEach((c,i)=>{const q=GL(-21.8+i*1.2,0,i%2?1.1:-1.1);putC(c,q.x,q.z,{expr:'focus',armR:[2.6,1.5],handR:'fist',look:1},t,gun.userData.deckY)})}
   cnt.visible=bid==='worn'&&wi>0;if(cnt.visible){camera.updateMatrixWorld();cnt.position.copy(camera.position).addScaledVector(V(-.05,.5,.5).unproject(camera).sub(camera.position).normalize(),30);billboardY(cnt);redraw(cnt,{n:String(wi),aus:t>A('aus')-.1?1:0});const pk=clamp((t-wFire(wi))/.12),pa=t>A('aus')-.1?backOut(clamp((t-A('aus')+.1)/.3)):1;cnt.scale.setScalar(1.55*(1+.18*(1-pk))*(t>A('aus')-.1?(.85+.15*pa):1))}
@@ -360,7 +366,7 @@ function ambience(t){const s=shotAt(t).id;const field=['h1','h2','name','cal','w
   pop3D(Y.y30,t,A('30-an'),[FC.x,11,FC.z-10],3,0,bid==='y30');
   pop3D(Y.nm,t,A('gustav'),[GN.x+4,22,GN.z],8,0,bid==='name');
   {const e=.25,ax=LV(Math.cos(e),Math.sin(e),0).normalize(),m=MUZ(e).addScaledVector(ax,.7).add(V(0,.72,0));pop3D(Y.cm,t,A('delapan'),[m.x,m.y,m.z],.34,0,bid==='cal')}
-  pop3D(Y.t7,t,A('tujuh'),[CMP.x+5,5,CMP.z],2.6,0,bid==='shell');
+  pop3D(Y.t7,t,A('tujuh'),[CMP.x-.45,3.75,CMP.z+.4],.36,0,bid==='shell');
   pop3D(Y.t1350,t,A('seribu'),[GN.x,22,GN.z],8,0,bid==='weight');
   pop3D(Y.y42,t,A('1942'),[GN.x,20,GN.z],8,0,bid==='y42');
   Y.n47.visible=false;

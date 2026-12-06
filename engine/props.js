@@ -1293,6 +1293,23 @@
       root.userData.light = sl; root.userData.real = { len: 57, beam: 10.2 }; return root;
     }
     /* ---------------- 1930s flatbed truck — x = front ---------------- */
+    // generic 1930s sedan (no badge): ~4.3 m long, ~1.6 m tall, ~1.2 t. front = +x
+    function sedan30s(o = {}) {
+      const g = new THREE.Group(), body = painted(o.body || '#2f3a4a', .55), dk = std('#1e1c1b', .7);
+      add(g, prof([[-2.1, .45], [1.95, .45], [2.15, .6], [2.12, .92], [1.15, 1.0], [-1.65, 1.0], [-2.15, .82]], 1.5, .08), body);
+      add(g, prof([[-1.55, .96], [.85, .96], [.55, 1.55], [-.95, 1.62], [-1.45, 1.38]], 1.34, .08), body);
+      merged(g, [-1, 1].flatMap(k => [at(new THREE.BoxGeometry(.58, .34, .03), .12, 1.26, k * .7), at(new THREE.BoxGeometry(.62, .34, .03), -.66, 1.26, k * .7)]), glass, false);
+      add(g, new THREE.BoxGeometry(.03, .5, 1.12), glass, .74, 1.25, 0, 0, 0, .47); merged(g, [at(new THREE.BoxGeometry(.04, .58, .05), 0, 0, -.58), at(new THREE.BoxGeometry(.04, .58, .05), 0, 0, .58), at(new THREE.BoxGeometry(.04, .04, 1.2), 0, 0, 0)], dk, false); { const wf = g.children[g.children.length - 1]; wf.position.set(.76, 1.25, 0); wf.rotation.z = .47; wf.scale.set(1, .86, 1) } add(g, new THREE.BoxGeometry(.03, .26, .9), glass, -1.24, 1.5, 0, 0, 0, -.9);
+      merged(g, [-1, 1].map(k => at(new THREE.BoxGeometry(.03, .5, .02), -.27, 1.0, k * .76)), dk, false);
+      add(g, new THREE.BoxGeometry(.1, .5, .66), chrome, 2.2, .73, 0); merged(g, [...Array(7)].map((_, i) => at(new THREE.BoxGeometry(.03, .4, .035), 2.26, .73, -.24 + i * .08)), dk, false);
+      add(g, new THREE.BoxGeometry(.08, .1, 1.62), chrome, 2.2, .44, 0); add(g, new THREE.BoxGeometry(.08, .1, 1.62), chrome, -2.2, .48, 0);
+      [-1, 1].forEach(k => { add(g, cyl(.11, .14, 'x', 14), chrome, 2.05, 1.02, k * .55); add(g, cyl(.085, .02, 'x', 14), std('#fff3c2', .2, 0, { emissive: '#ffe9a0', emissiveIntensity: .3 }), 2.13, 1.02, k * .55);
+        [1.38, -1.38].forEach(x => add(g, new THREE.TorusGeometry(.44, .12, 8, 16, Math.PI), body, x, .4, k * .74));
+        add(g, new THREE.BoxGeometry(1.7, .05, .26), dk, 0, .38, k * .86); });
+      [1.38, -1.38].forEach(x => [-1, 1].forEach(k => { const w = wheel(.36, .18, { rim: body }); w.position.set(x, .36, k * .72); g.add(w); }));
+      const sp = wheel(.34, .16, { rim: body }); sp.position.set(-2.25, .78, 0); sp.rotation.y = Math.PI / 2; g.add(sp);
+      return g;
+    }
     function truck30s(o = {}) {
       const g = new THREE.Group(), body = painted(o.body || '#5a6a4a', .7), dk = std('#1e1c1b', .7), chromeM = chrome, wood = std('#8a6a44', .9);
       add(g, new THREE.BoxGeometry(5.4, .22, 1.2), steelD, -.2, .72, 0);
@@ -3496,6 +3513,6 @@
       merged(g, [[14.2, .18], [14.2, -.18], [-1.2, 2.45], [-1.2, 2.85], [-1.2, -2.45], [-1.2, -2.85]].map(([x, z]) => at(cyl(.42, .28, 'z', 16), x, .42, z)), rubber);
       if (o.dc10) { add(g, nac.clone().scale(1.2, 1.2, 1.2), white, -16.6, 7.6, 0); }
       g.userData.door = g.getObjectByName('door'); return g; }
-    return { dog, helicopterV1, compactVanV1, torpedoV1, cruiser1896, cipherSculptureV1, u2V1, sr71V1, dc9, whiskey, v2, saturnV, gantryCrane, steamLoco, flatWagon, camoNet, warship, warshipV1, greatSeal, greatSealV1, ekranoplan, ekranoplanV1, tunnel, cableTap, railGun, railGunV1, turtleSub, turtleSubV1, searchlight, searchlightV1, aaGun, aaGunV1, netCutter, radome, desk, periscope, torpedo, sirenPole, dazzleTex, stealthJetV1, pelicanBomb, skinnerBox, shell25, ammoCrate, abbeyRuins, cargoShip, portCrane, container, pickup60s, pickup60sV1, pickupUS, kombi, compactVan, sr71, jetTanker, iceBlock, iceCarrier, iceCarrierV1, protoHut, gameBoard, silkMap, printPress, parcel, pentagonBld, watchtower, barbedFence, u2, airliner, suburbHouse, streetLamp, hangar, bat, batV1, batCanister, fuelTank, barracks, dentalChair, classicBuilding, loftGeo, plate, stealthJet, samMissile, samLauncher, radarVan, mainframe, shelter, parachute, cipherSculpture, archiveShelf, gavel, flag, galleon, galleonV1, nutmeg, nutmegV1, balance, dutchHouse, windmill, skyscraper, skyscraperV1, oldCannon, truck30s, lewisGun, homestead, windpump, wheatClump, drillShip, drillShipV1, trawler, trawlerV1, submarine, submarineV1, claw, clawV1, stiltHouse, tent, helicopter, patrolBoat, patrolBoatV1, loudspeaker, reelRecorder, palm, jungleTree, fern, wheel, plane, dozer, compressor, fieldGun, gun25pdr, emu, pigeon, chicken, frozenChicken, bear, bearV2, bearSoft, landingCraft, winch, beachHut, umbrella, deckChair, rodGeo, stripeTex };
+    return { dog, helicopterV1, compactVanV1, torpedoV1, cruiser1896, cipherSculptureV1, u2V1, sr71V1, dc9, whiskey, v2, saturnV, gantryCrane, steamLoco, flatWagon, camoNet, warship, warshipV1, greatSeal, greatSealV1, ekranoplan, ekranoplanV1, tunnel, cableTap, railGun, railGunV1, turtleSub, turtleSubV1, searchlight, searchlightV1, aaGun, aaGunV1, netCutter, radome, desk, periscope, torpedo, sirenPole, dazzleTex, stealthJetV1, pelicanBomb, skinnerBox, shell25, ammoCrate, abbeyRuins, cargoShip, portCrane, container, pickup60s, pickup60sV1, pickupUS, kombi, compactVan, sr71, jetTanker, iceBlock, iceCarrier, iceCarrierV1, protoHut, gameBoard, silkMap, printPress, parcel, pentagonBld, watchtower, barbedFence, u2, airliner, suburbHouse, streetLamp, hangar, bat, batV1, batCanister, fuelTank, barracks, dentalChair, classicBuilding, loftGeo, plate, stealthJet, samMissile, samLauncher, radarVan, mainframe, shelter, parachute, cipherSculpture, archiveShelf, gavel, flag, galleon, galleonV1, nutmeg, nutmegV1, balance, dutchHouse, windmill, skyscraper, skyscraperV1, oldCannon, sedan30s, truck30s, lewisGun, homestead, windpump, wheatClump, drillShip, drillShipV1, trawler, trawlerV1, submarine, submarineV1, claw, clawV1, stiltHouse, tent, helicopter, patrolBoat, patrolBoatV1, loudspeaker, reelRecorder, palm, jungleTree, fern, wheel, plane, dozer, compressor, fieldGun, gun25pdr, emu, pigeon, chicken, frozenChicken, bear, bearV2, bearSoft, landingCraft, winch, beachHut, umbrella, deckChair, rodGeo, stripeTex };
   };
 })(typeof window !== 'undefined' ? window : globalThis);
