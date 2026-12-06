@@ -412,6 +412,38 @@
       g.userData.pose({}); if (o.scale) g.scale.setScalar(o.scale); return g;
     }
 
+    /* ---- Guard dog (German Shepherd type), 3D, 1:1 in metres. Real: shoulder 0.60–0.65 m, body 0.75 m, head 0.25 m, ears erect,
+       black saddle over tan, bushy tail held low. Built from capsules + ellipsoids (smooth coat, no fur strands), legs 2-segment.
+       x = front, y = up. o.pose: 'stand' | 'growl' (head low, lips back, teeth). userData.pose(state, t) wags/breathes. */
+    function dog(o = {}) {
+      const g = new THREE.Group(), tan = std('#b07a3e', .8), saddle = std('#2a211b', .85), cream = std('#d9b27a', .8), nose = std('#121212', .4), tooth = std('#f4f0e2', .4), gum = std('#7a2a2a', .6), eyeM = std('#2a1a0c', .3);
+      const ell = (rx, ry, rz, m, x, y, z, seg = 14) => add(g, new THREE.SphereGeometry(1, seg, 10).scale(rx, ry, rz), m, x, y, z);
+      // torso: chest (deep), belly tuck, hips; black saddle shell on the back
+      ell(.26, .2, .17, tan, .18, .5, 0); ell(.24, .16, .15, tan, -.18, .5, 0); ell(.2, .16, .16, tan, .32, .45, 0); ell(.27, .12, .175, saddle, 0, .6, 0);
+      ell(.12, .1, .12, cream, .38, .38, 0);
+      // neck + head (skull, stop, muzzle), ears, eyes, nose
+      const head = new THREE.Group(); head.position.set(.42, .66, 0); g.add(head);
+      const neck = add(head, new THREE.CapsuleGeometry(.11, .14, 4, 10), tan, -.05, -.05, 0); neck.rotation.z = -.5;
+      const hd = new THREE.Group(); hd.position.set(.1, .12, 0); head.add(hd);
+      add(hd, new THREE.SphereGeometry(1, 14, 10).scale(.12, .1, .095), tan, 0, 0, 0); add(hd, new THREE.SphereGeometry(1, 12, 8).scale(.08, .06, .07), saddle, -.03, .05, 0);
+      const muz = add(hd, new THREE.CapsuleGeometry(.056, .085, 4, 10), cream, .13, -.03, 0); muz.rotation.z = Math.PI / 2; muz.scale.set(1, 1, .9);
+      add(hd, new THREE.SphereGeometry(.03, 10, 8), nose, .225, -.015, 0);
+      const jaw = new THREE.Group(); jaw.position.set(.06, -.06, 0); hd.add(jaw); add(jaw, new THREE.BoxGeometry(.15, .025, .07), gum, .08, 0, 0);
+      merged(jaw, [-1, 1].map(k => at(new THREE.ConeGeometry(.008, .03, 5), .14, .02, k * .025)), tooth, false); merged(hd, [-1, 1].flatMap(k => [at(new THREE.ConeGeometry(.009, .035, 5).rotateZ(Math.PI), .21, -.07, k * .025), at(new THREE.BoxGeometry(.08, .012, .05), .16, -.07, 0)]), tooth, false);
+      [-1, 1].forEach(k => { const ear = new THREE.ConeGeometry(.045, .12, 4); ear.scale(1, 1, .45); const e = add(hd, ear, saddle, -.04, .14, k * .055); e.rotation.x = -k * .25;
+        add(hd, new THREE.SphereGeometry(.016, 8, 6), eyeM, .08, .035, k * .055); add(hd, new THREE.SphereGeometry(.007, 6, 5), std('#ffffff', .2), .093, .04, k * .058); });
+      // legs: upper + lower capsules, paws; hind legs angled (hock)
+      const leg = (x, z, hind) => { const L1 = add(g, new THREE.CapsuleGeometry(.045, .2, 4, 8), hind ? tan : cream, x + (hind ? -.03 : 0), .33, z); L1.rotation.z = hind ? .35 : -.05;
+        const L2 = add(g, new THREE.CapsuleGeometry(.032, .16, 4, 8), cream, x + (hind ? -.08 : .01), .12, z); L2.rotation.z = hind ? -.25 : 0; add(g, new THREE.SphereGeometry(1, 10, 6).scale(.05, .025, .04), cream, x + (hind ? -.06 : .03), .02, z); };
+      [-1, 1].forEach(k => { leg(.3, k * .09, false); leg(-.28, k * .1, true); });
+      // tail: low bushy sweep
+      const tail = new THREE.Group(); tail.position.set(-.38, .55, 0); g.add(tail); const tc = add(tail, new THREE.CapsuleGeometry(.05, .3, 4, 8), saddle, -.08, -.14, 0); tc.rotation.z = -.5;
+      // collar + tag
+      add(head, new THREE.TorusGeometry(.085, .015, 6, 16).rotateY(Math.PI / 2).rotateZ(.7), std('#8a1e1e', .6), -.02, -.02, 0);
+      const growl = (o.pose || 'growl') === 'growl';
+      g.userData.pose = (state = growl ? 'growl' : 'stand', t = 0) => { const gr = state === 'growl'; head.rotation.z = gr ? -.28 : 0; hd.rotation.z = gr ? .1 : 0; jaw.rotation.z = gr ? -.25 - .05 * Math.sin(t * 9) : -.05; tail.rotation.z = gr ? -.25 : .15 * Math.sin(t * 6); g.position.y = gr ? -.02 : 0; };
+      g.userData.pose(); g.userData.head = head; return g;
+    }
     /* ---- Chicken (Gallus gallus domesticus), 3D, 1:1 in metres. White Leghorn hen by default: standing ≈ 0.45 m, body ≈ 0.38 m long,
        single comb (5 points), red wattles, white ear-lobe, yellow beak, orange eye, upright fanned tail, yellow scaled shanks, 3+1 toes.
        o.breed 'red' = Rhode Island Red (mahogany body, green-black tail, red lobe). API: userData.pose({running, run, peck, angry, talk, t, look}) */
@@ -3464,6 +3496,6 @@
       merged(g, [[14.2, .18], [14.2, -.18], [-1.2, 2.45], [-1.2, 2.85], [-1.2, -2.45], [-1.2, -2.85]].map(([x, z]) => at(cyl(.42, .28, 'z', 16), x, .42, z)), rubber);
       if (o.dc10) { add(g, nac.clone().scale(1.2, 1.2, 1.2), white, -16.6, 7.6, 0); }
       g.userData.door = g.getObjectByName('door'); return g; }
-    return { helicopterV1, compactVanV1, torpedoV1, cruiser1896, cipherSculptureV1, u2V1, sr71V1, dc9, whiskey, v2, saturnV, gantryCrane, steamLoco, flatWagon, camoNet, warship, warshipV1, greatSeal, greatSealV1, ekranoplan, ekranoplanV1, tunnel, cableTap, railGun, railGunV1, turtleSub, turtleSubV1, searchlight, searchlightV1, aaGun, aaGunV1, netCutter, radome, desk, periscope, torpedo, sirenPole, dazzleTex, stealthJetV1, pelicanBomb, skinnerBox, shell25, ammoCrate, abbeyRuins, cargoShip, portCrane, container, pickup60s, pickup60sV1, pickupUS, kombi, compactVan, sr71, jetTanker, iceBlock, iceCarrier, iceCarrierV1, protoHut, gameBoard, silkMap, printPress, parcel, pentagonBld, watchtower, barbedFence, u2, airliner, suburbHouse, streetLamp, hangar, bat, batV1, batCanister, fuelTank, barracks, dentalChair, classicBuilding, loftGeo, plate, stealthJet, samMissile, samLauncher, radarVan, mainframe, shelter, parachute, cipherSculpture, archiveShelf, gavel, flag, galleon, galleonV1, nutmeg, nutmegV1, balance, dutchHouse, windmill, skyscraper, skyscraperV1, oldCannon, truck30s, lewisGun, homestead, windpump, wheatClump, drillShip, drillShipV1, trawler, trawlerV1, submarine, submarineV1, claw, clawV1, stiltHouse, tent, helicopter, patrolBoat, patrolBoatV1, loudspeaker, reelRecorder, palm, jungleTree, fern, wheel, plane, dozer, compressor, fieldGun, gun25pdr, emu, pigeon, chicken, frozenChicken, bear, bearV2, bearSoft, landingCraft, winch, beachHut, umbrella, deckChair, rodGeo, stripeTex };
+    return { dog, helicopterV1, compactVanV1, torpedoV1, cruiser1896, cipherSculptureV1, u2V1, sr71V1, dc9, whiskey, v2, saturnV, gantryCrane, steamLoco, flatWagon, camoNet, warship, warshipV1, greatSeal, greatSealV1, ekranoplan, ekranoplanV1, tunnel, cableTap, railGun, railGunV1, turtleSub, turtleSubV1, searchlight, searchlightV1, aaGun, aaGunV1, netCutter, radome, desk, periscope, torpedo, sirenPole, dazzleTex, stealthJetV1, pelicanBomb, skinnerBox, shell25, ammoCrate, abbeyRuins, cargoShip, portCrane, container, pickup60s, pickup60sV1, pickupUS, kombi, compactVan, sr71, jetTanker, iceBlock, iceCarrier, iceCarrierV1, protoHut, gameBoard, silkMap, printPress, parcel, pentagonBld, watchtower, barbedFence, u2, airliner, suburbHouse, streetLamp, hangar, bat, batV1, batCanister, fuelTank, barracks, dentalChair, classicBuilding, loftGeo, plate, stealthJet, samMissile, samLauncher, radarVan, mainframe, shelter, parachute, cipherSculpture, archiveShelf, gavel, flag, galleon, galleonV1, nutmeg, nutmegV1, balance, dutchHouse, windmill, skyscraper, skyscraperV1, oldCannon, truck30s, lewisGun, homestead, windpump, wheatClump, drillShip, drillShipV1, trawler, trawlerV1, submarine, submarineV1, claw, clawV1, stiltHouse, tent, helicopter, patrolBoat, patrolBoatV1, loudspeaker, reelRecorder, palm, jungleTree, fern, wheel, plane, dozer, compressor, fieldGun, gun25pdr, emu, pigeon, chicken, frozenChicken, bear, bearV2, bearSoft, landingCraft, winch, beachHut, umbrella, deckChair, rodGeo, stripeTex };
   };
 })(typeof window !== 'undefined' ? window : globalThis);
