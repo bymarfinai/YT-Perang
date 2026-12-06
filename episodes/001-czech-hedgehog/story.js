@@ -122,7 +122,7 @@ function rig(t){
     case 'assemble': {const a=-.2+.5*sp;r.pos=V(Math.sin(a)*5.6,1.5,Math.cos(a)*5.6);r.look=V(-.3,.85,0);r.dof=.8;r.focus=V(0,.8,0);r.fov=38;break}
     case 'arrive1': {const xr=c.xr;r.pos=V(xr+10.5,.7,3.2);r.look=V(xr+1.5,1.4,0);r.fov=42;r.creep=0;break}  /* kamera ikut tank yang datang, tank besar di frame */
     case 'arrive2': r.pos=P([3.6,.7,-3.6],[3.2,.65,-3.2],sp);r.look=V(-1.6,1.1,0);r.fov=42;r.roll=-3;break;  /* tank + landak baja yang didorong */
-    case 'push': r.pos=V(.2,1.45,11.5);r.look=V(-1.4,1.1,0);r.fov=38;break;
+    case 'push': r.pos=V(.9,1.45,11.5);r.look=V(-.3,1.0,0);r.fov=38;break;
     case 'roll1': r.pos=P([3.3,.45,2.6],[2.9,.42,2.2],sp);r.look=V(-.8,1.1,0);r.fov=42;r.roll=4;break;  /* sudut rendah depan, beda dari push */
     case 'roll2': r.pos=P([2.8,.5,4.8],[2.5,.45,4.4],sp);r.look=V(-.2,1.3,.2);r.fov=40;r.roll=-3;break;
     case 'analogy1': r.pos=P([6.5,1.9,8.3],[6.1,1.8,7.8],sp);r.look=V(2.6,1.35,3.0);r.fov=40;r.focus=V(3.0,1.2,3.4);r.roll=-3;break;
@@ -151,6 +151,21 @@ const DIPS=[[A('ironisnya'),'#0b0d14',.3],[A('tapi',2),'#0b0d14',.3]];
 const IRIS=[[A('bayangkan'),.5],[A('karena'),.5]];
 const FLASHES=[];
 
+// Narasi → Layar (STANDAR 001): benda yang disebut narasi harus tampil besar + utuh saat kata itu diucapkan
+const B3=(c,h)=>()=>[[c[0]-h[0],c[1]-h[1],c[2]-h[2]],[c[0]+h[0],c[1]+h[1],c[2]+h[2]]];
+const SUBJ={
+  h1:{say:'senjata',at:subjBox(hero)}, h2:{say:'perang',at:subjBox(hero,tankRoot)},
+  establish:{say:'cekoslowakia',at:B3([-6.5,1.6,-3.8],[4,1.6,4])}, e1935:{say:'1935',at:B3([6.4,4.6,-5.2],[2,2,2])},
+  town:{say:'negara',at:B3([-22,6,-16],[6,5,5])}, border:{say:'benteng-benteng',at:B3([-6,5,-41],[6,4,4])},
+  major1:{say:'mayor',at:subjBox(kasik)}, major2:{say:'tugas',at:()=>{const b=new THREE.Box3().setFromObject(kasik);return [[b.min.x,b.max.y-.55,b.min.z],[b.max.x,b.max.y,b.max.z]]}}, major3:{say:'hentikan',at:subjBox(kasik)},
+  beams1:{say:'batang',at:subjBox(...hero.userData.beams)}, beams2:{say:'lagi',at:subjBox(...hero.userData.beams)}, beams3:{say:'lagi',n:2,at:subjBox(...hero.userData.beams)},
+  assemble:{say:'silangkan',at:subjBox(hero)}, arrive1:{say:'datang',at:subjBox(tankRoot)}, arrive2:{say:'mendorongnya',at:subjBox(tankRoot,hero)},
+  push:{say:'bergeser',at:subjBox(...hero.userData.beams)}, roll1:{say:'bergeser',n:2,at:subjBox(hero)}, roll2:{say:'perut',at:subjBox(tankRoot)},
+  analogy2:{say:'rodanya',at:subjBox(tankRoot)}, tracks1:{say:'terangkat',at:subjBox(tankRoot)}, tracks2:{say:'ia',n:2,at:subjBox(tankRoot)}, target:{say:'sasaran',at:subjBox(tankRoot)},
+  y1938a:{say:'ironisnya',at:subjBox(hero)}, y1938b:{say:'perjanjian',at:B3([2.4,.84,-7.0],[.35,.08,.28])}, y1938c:{say:'diserahkan',at:B3([-6,5,-41],[6,4,4])},
+  field:{say:'soviet',at:B3([72,.8,-3],[5,1.5,5])}, beach:{say:'normandia',at:()=>[[-16,0,BZ-4],[-2,2.5,BZ+4]]}, kyiv:{say:'kyiv',at:B3([-42.5,1,-.1],[3,1.2,3])},
+  final1:{say:'senjata',n:2,at:subjBox(hero)},
+};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>S.whoosh(w)],[T_HOOK_HIT,(S,w)=>{S.clang(w,250,1.4);S.thud(w,.8)}],[H2-.05,(S,w)=>S.whoosh(w)],
