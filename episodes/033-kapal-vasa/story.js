@@ -251,7 +251,7 @@ function ambience(t){const s=shotAt(t).id;const har=['h1','h2','h3','y28','king'
   if(bid==='launch'||bid==='depart')crowd.forEach((c,i)=>putC(c,-12+i*2.4,12.5+(i%2)*1.4,{expr:i%3?'grin':'proud',armR:[2.4+Math.sin(t*6+i)*.3,1.4],handR:'open',look:-1},t,QY));
   pop3D(Y.y28,t,A('1628'),[-6,SY+16,-2],6,0,bid==='y28');
   // the 1.3 km buoy rides near the ship's path
-  buoy.visible=bid==='wind';if(buoy.visible){buoy.position.set(VASA.position.x-8,SY,VASA.position.z-6)}pop3D(Y.km,t,A('koma'),[VASA.position.x-8,SY+5,VASA.position.z-6],2.2,0,bid==='wind');
+  buoy.visible=bid==='wind';if(buoy.visible){buoy.position.set(VASA.position.x-8,SY,VASA.position.z-6)}pop3D(Y.km,t,A('koma'),[VASA.position.x+6,SY+11,VASA.position.z+6],3.2,0,bid==='wind');
   DEB.forEach((d,i)=>{d.visible=bid==='quiet';if(d.visible){d.position.set(-8+i*2.6,SY+.1+Math.sin(t*1.3+i)*.08,-196+(i%3)*2.4);d.rotation.y=i+t*.05}});
   // toy motorbike with bicycle wheels: corners and falls
   {const on=['game1','game2'].includes(bid);moto.visible=on;const k=bid==='game2'?smoother(clamp((t-A('belok')+.1)/.6)):0,f=bid==='game2'?smoother(clamp((t-T_FALL+.25)/.3)):0;moto.position.set(DT.x+.3,HTOP,DT.z+.05);moto.rotation.set(-f*1.35,k*.6,0,'YXZ')}

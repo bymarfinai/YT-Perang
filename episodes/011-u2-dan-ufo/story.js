@@ -86,6 +86,7 @@ const ATT=V(-60,20,80);const ATTIC=new THREE.Group();ATTIC.position.copy(ATT);sc
  const cb=sm('#b8915a'),r=rng(111);for(let i=0;i<11;i++){const s2=.3+r()*.25;const b=mesh(new THREE.BoxGeometry(s2,s2*.8,s2).translate(0,s2*.4,0),cb);b.position.set(-1.6+r()*3.2,.05+(i>7?.3:0),-1.9+r()*1.2);b.rotation.y=r();ATTIC.add(b)}}
 const attL=new THREE.SpotLight('#fff0c0',30,8,.35,.5,1.2);scene.add(attL,attL.target);attL.visible=false;
 const torchBeam=mesh(new THREE.ConeGeometry(.5,2.2,18,1,true).translate(0,-1.1,0),new THREE.MeshBasicMaterial({color:'#fff3c0',transparent:true,opacity:.12,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,toneMapped:false}),false,false);torchBeam.layers.set(L_FX);scene.add(torchBeam);torchBeam.visible=false;
+const CA_OFF=['k9'];
 // ---- penggaris ketinggian (k9): batang ukur kuning + garis level putus-putus ke tiap pesawat ----
 const RUL=new THREE.Group();scene.add(RUL);RUL.visible=false;{const yb=new THREE.MeshBasicMaterial({color:'#ffd21f',toneMapped:false,fog:false,depthTest:false}),bk=new THREE.MeshBasicMaterial({color:'#1b1519',toneMapped:false,fog:false,depthTest:false});
  const bar=new THREE.Group();bar.add(mesh(new THREE.BoxGeometry(1.1,1,.2).translate(0,.5,0),yb));bar.add(mesh(new THREE.BoxGeometry(1.7,1.02,.1).translate(0,.5,-.15),bk));bar.name='bar';RUL.add(bar);

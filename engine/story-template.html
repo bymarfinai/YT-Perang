@@ -1365,6 +1365,7 @@ function update(t){
   ENV.update(t,R0.look,camera.position);MISTS.forEach(m=>m.upd(t));
   {const C=CINE||{},b=C.bloom,gr=C.grade;post.uniforms.bloomAmt.value=b?(b.amt??.5):0;post.uniforms.split.value=gr?(gr.split??.4):0;post.uniforms.con.value=gr?(gr.con??0):0;post.uniforms.warm.value=gr?(gr.warm??.5):0;
    post.uniforms.grain.value=gr?(gr.grain??.05):0;post.uniforms.ca.value=gr?(gr.ca??.004):0;post.uniforms.seed.value=Math.floor(t*FPS)%97;post.uniforms.whip.value=0;post.uniforms.flashCol.value.set(C.flash||'#ffffff')}
+  if(typeof CA_OFF!=='undefined'){const s_=shotAt(t);if(s_&&CA_OFF.includes(s_.id))post.uniforms.ca.value=0}   // garis ukur tipis: matikan aberasi warna per shot
   if(typeof WHIPS!=='undefined')for(const [tt,dir,dur] of WHIPS){const u=(t-tt)/(dur/2);if(Math.abs(u)<1){   // whip pan: speed into the cut, out of it the other side
     const A=.55,ang=u<0?dir*A*(1+u)*(1+u):-dir*A*(1-u)*(1-u);camera.rotateY(-ang);post.uniforms.whip.value=dir*90*Math.pow(1-Math.abs(u),1.4)}}
 

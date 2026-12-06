@@ -77,6 +77,9 @@ const wall=new THREE.Group();{const cm=M(rep(TX.concrete,6,1.2),'#d6d0c4'),cd=M(
 const dimM=new THREE.MeshBasicMaterial({color:'#ffd21f'});const dims=new THREE.Group();
 {const v=addTo(dims,new THREE.CylinderGeometry(.06,.06,3,8),dimM,0,1.5,0);[[0,0],[3,Math.PI]].forEach(([y,r])=>{const c=addTo(dims,new THREE.ConeGeometry(.2,.4,10),dimM,0,y===0?.2:2.8,0);c.rotation.z=r})}
 dims.layers.set(L_FX);dims.traverse(o=>o.layers.set(L_FX));dims.position.set(21.4,0,WALLZ-2.6);scene.add(dims);
+// garis ukur tebal dinding (wall3): panah kuning melintang di atas dinding, z −1…+1 (2 m)
+const dimsT=new THREE.Group();{addTo(dimsT,new THREE.CylinderGeometry(.07,.07,1.6,8).rotateX(Math.PI/2),dimM,0,0,0);[-1,1].forEach(k=>{const c=addTo(dimsT,new THREE.ConeGeometry(.2,.4,10).rotateX(k*Math.PI/2),dimM,0,0,k*.8)});[-1,1].forEach(k=>addTo(dimsT,new THREE.BoxGeometry(.5,.06,.06),dimM,0,0,k*1.0))}
+dimsT.traverse(o=>o.layers.set(L_FX));dimsT.position.set(33.6,3.45,WALLZ-4);scene.add(dimsT);dimsT.visible=false;
 // beach dressing: huts, deck chairs, umbrellas, bunting
 const beachSet=new THREE.Group();
 {const cols=[['#d94a3a','#f4f1ea'],['#3d6fb0','#f4f1ea'],['#e9b949','#f4f1ea'],['#3aa05a','#f4f1ea'],['#e07a9a','#f4f1ea']];
@@ -344,6 +347,7 @@ function ambience0(t){const q=panjAt(t);const burning=q.fire&&!q.idle&&!q.boom;r
   if(sid==='boom'&&bt>0){for(let i=0;i<PUFF;i++){const [a,b,c,d]=puffSeed[i];const k=clamp(bt/2.2);const dir=V(a-.5,b*.8+.1,c-.5).normalize();const sc=(.6+k*2.4)*(1-k*.3);
     tmpM.compose(V(bp.x+dir.x*k*9,1+dir.y*k*9,bp.z+dir.z*k*9),tmpQ.identity(),V(sc,sc,sc));puffs.setMatrixAt(i,tmpM)}puffs.instanceMatrix.needsUpdate=true}
   // dimension markers on the wall
+  dimsT.visible=sid==='wall3'&&t>A('dua',1)-.15;if(dimsT.visible)dimsT.scale.set(1,1,Math.max(.01,smoother(seg(t,A('dua',1)-.15,A('meter',2)))));
   dims.visible=sid==='wall2'||sid==='reveal2';if(sid==='reveal2')dims.position.set(.4,0,SHORE+1);else dims.position.set(21.4,0,WALLZ-2.6);
   // steering cables (mods3 / snap)
   const cabOn=['mods3','snap'].includes(sid);winch.visible=cabOn||sid==='mods2';
