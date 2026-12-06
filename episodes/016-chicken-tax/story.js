@@ -203,6 +203,11 @@ const QA_OK={'*':["CAM  in portCrane@34,-198,2", "CHAR char:engineer menembus co
   protest:["EDGE char:digger"]};
 // LIGHT_FIX — cahaya terbaca per shot (tools/qa-light.mjs --fix): key = lampu lembut dari kamera, exp = pengali eksposur
 const LIGHT_FIX={protest:{key:0.8,exp:1},name:{key:2,exp:1},transit:{exp:0.8},loophole2:{exp:0.9}};
+// STUDIO OPA — latar di belakang Opa (titik host 2.7,0,9; kamera menghadap −z) diisi properti lokasi cerita (audit set 6 Des 2026, skill opa-explainer: explainer berdiri di lokasi cerita)
+{const S=new THREE.Group();scene.add(S);const put=(o,x,z,ry=0,s=1)=>{o.position.set(x,0,z);o.rotation.y=ry;o.scale.setScalar(s);S.add(o);return o};
+ const CL=['#b8442e','#2b5fa0','#3f7a4a','#c8a040','#7a3a5a','#4a6a7a'];[[-2.2,1.2,0],[-2.2,1.2,1],[0.6,-1.5,0],[0.6,-1.5,1],[4.2,-1.0,0],[7.0,1.5,0]].forEach(([x,z,lv],i)=>{const c=put(PK.container(CL[i]),x,z,.12);c.position.y=lv*2.6});
+ put(PK.compactVan({color:'#e8e8ea'}),6.2,4.6,-.5);put(PK.compactVan({color:'#c9ccd0'}),8.6,3.4,-.45);put(PK.portCrane(),1.5,-9,0,.8);put(PK.streetLamp(5),-1.0,5.2,0)}
+// STUDIO-END
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>{S.whoosh(w);S.squawk(w+.3)}],[A('pikap',1),(S,w)=>S.whoosh(w)],[A('dua',1),(S,w)=>{S.thud(w,1);S.clang(w+.05,300,.5)}],[A('sampai',1),(S,w)=>S.timpani(w)],

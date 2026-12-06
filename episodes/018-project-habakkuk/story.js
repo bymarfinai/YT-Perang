@@ -196,6 +196,12 @@ const QA_OK={'*':["PROP classicBuilding@80,0,-30 × Mesh@0,0,0", "PROP plane@-8,
   shatter:["EDGE char:admiral"]};
 // LIGHT_FIX — cahaya terbaca per shot (tools/qa-light.mjs --fix): key = lampu lembut dari kamera, exp = pengali eksposur
 const LIGHT_FIX={recipe:{key:0.8,exp:1},ricochet:{exp:0.8}};
+// STUDIO OPA — latar di belakang Opa (titik host 2.7,0,9; kamera menghadap −z) diisi properti lokasi cerita (audit set 6 Des 2026, skill opa-explainer: explainer berdiri di lokasi cerita)
+{const S=new THREE.Group();scene.add(S);const put=(o,x,z,ry=0,s=1)=>{o.position.set(x,0,z);o.rotation.y=ry;o.scale.setScalar(s);S.add(o);return o};
+ put(PK.protoHut(),1.0,-8.5,.15,.9);for(let i=0;i<9;i++){const b=put(PK.iceBlock(i%3?'ice':'pykrete'),6.0+(i%3)*.62,3.0+Math.floor(i/3)*.62,0);b.position.y=.3}
+ for(let i=0;i<4;i++){const b=put(PK.iceBlock('pykrete'),-1.6+(i%2)*.62,4.2,0);b.position.y=.3+Math.floor(i/2)*.62}
+ const lake=new THREE.Mesh(new THREE.CircleGeometry(14,40).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({color:'#6f8fa0',roughness:.15,metalness:.3}));lake.position.set(0,.03,-16);S.add(lake)}
+// STUDIO-END
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>{S.whoosh(w);S.splash(w+.4)}],[A('es',1),(S,w)=>{S.timpani(w);S.creak(w+.2,.5)}],[A('1942'),(S,w)=>S.timpani(w)],[A('menenggelamkan')+.4,(S,w)=>{S.thud(w,1);S.splash(w+.3)}],

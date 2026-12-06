@@ -175,6 +175,11 @@ const QA_OK={'*':["PROP fuelTank@42,0,-52 × fuelTank@36,0,-53"],
   y60b:["EDGE char:engineer"]};
 // LIGHT_FIX — cahaya terbaca per shot (tools/qa-light.mjs --fix): key = lampu lembut dari kamera, exp = pengali eksposur
 const LIGHT_FIX={gaps:{key:0.8,exp:1}};
+// STUDIO OPA — latar di belakang Opa (titik host 2.7,0,9; kamera menghadap −z) diisi properti lokasi cerita (audit set 6 Des 2026, skill opa-explainer: explainer berdiri di lokasi cerita)
+{const S=new THREE.Group();scene.add(S);const put=(o,x,z,ry=0,s=1)=>{o.position.set(x,0,z);o.rotation.y=ry;o.scale.setScalar(s);S.add(o);return o};
+ put(PK.hangar({w:22,l:14,h:8}),2.5,-16,0);put(PK.fuelTank(),9.5,1.5,-.6);put(PK.watchtower(),-5.5,-3.5,.3);
+ const ap=new THREE.Mesh(new THREE.PlaneGeometry(26,12).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({map:rep(TX.concrete||TX.stone,6,3),color:'#8e8c86',roughness:.9}));ap.position.set(2.5,.02,3);S.add(ap)}
+// STUDIO-END
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>{S.splash(w+.2);S.click(w+.6);S.click(w+1.1)}],[A('dan',1),(S,w)=>{S.jet(w,2);S.whoosh(w)}],[A('tahun',1),(S,w)=>S.timpani(w)],[A('blackbird'),(S,w)=>S.clang(w,500,.3)],

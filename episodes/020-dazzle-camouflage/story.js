@@ -50,8 +50,8 @@ const greyM=PK.warship({kind:'dazzle',seed:5,scale:.0045});greyM.traverse(m=>{if
 greyM.position.set(TM.x-.33,TT+7.5*.0045,TM.z+.05);greyM.rotation.y=0;scene.add(greyM);greyM.visible=false;
 const xm=new THREE.MeshBasicMaterial({color:'#d8382c',toneMapped:false});const redX=new THREE.Group();[.8,-.8].forEach(a=>redX.add(mesh(new THREE.BoxGeometry(.5,.035,.02).rotateZ(a),xm,false,false)));redX.position.set(TM.x-.33,TT+.16,TM.z+.2);redX.traverse(o=>o.layers.set(L_FX));scene.add(redX);redX.visible=false;
 const sav=new THREE.Group();sav.position.copy(TM);scene.add(sav);sav.visible=false;
-{sav.add(mesh(new THREE.BoxGeometry(.95,.03,.6).translate(0,.015,0),new THREE.MeshStandardMaterial({map:rep(TX.sand,2,1),color:'#c7ad74',roughness:.95})));
- const gm=new THREE.MeshStandardMaterial({color:'#b59a52',roughness:.9});const R=rng(4);for(let i=0;i<60;i++)sav.add(mesh(new THREE.ConeGeometry(.006,.03+R()*.03,4).translate((R()-.5)*.9,.045,(R()-.5)*.55),gm,false,false));
+{sav.add(mesh(new THREE.BoxGeometry(.95,.03,.6).translate(0,.015,0),new THREE.MeshStandardMaterial({map:rep(TX.grass,3,2),color:'#8f8048',roughness:.95})));
+ const gm=new THREE.MeshStandardMaterial({color:'#8f8a3e',roughness:.9});const R=rng(4);for(let i=0;i<160;i++)sav.add(mesh(new THREE.ConeGeometry(.009,.035+R()*.035,4).translate((R()-.5)*.9,.045,(R()-.5)*.55),gm,false,false));
  sav.add(mesh(new THREE.CylinderGeometry(.008,.01,.16,6).translate(.36,.11,-.2),new THREE.MeshStandardMaterial({color:'#5a4632'})));sav.add(mesh(new THREE.CylinderGeometry(.09,.09,.02,10).scale(1,.6,1).translate(.36,.2,-.2),new THREE.MeshStandardMaterial({color:'#6a7a3a',flatShading:true})))}
 const INKC='#1b1519';
 function drawZebra(g,s){g.clearRect(0,0,320,240);g.save();if(s.flip){g.translate(320,0);g.scale(-1,1)}g.lineJoin='round';g.lineWidth=7;g.strokeStyle=INKC;
@@ -192,6 +192,8 @@ const SUBJ={
   scope1:{say:'haluan',at:subjBox(dz)}, scope2:{say:'kecepatan',at:subjBox(dz)}, aim:{say:'torpedo',at:subjBox(dz)}, aim2:{say:'depan',at:subjBox(dz)}, miss:{say:'salah',n:2,at:subjBox(dz)},
   fleet:{say:'disetujui',at:subjBox(dz)}, fleet2:{say:'ribu',at:subjBox(dz)}, fleet3:{say:'dazzle',at:subjBox(dz2)}, usa:{say:'amerika',at:subjBox(dz3)}, debate:{say:'ahli',at:subjBox(...sch)}, debate2:{say:'efeknya',at:subjBox(sch[0])},
 };
+// LIGHT_FIX — cahaya terbaca per shot (tools/qa-light.mjs --fix + maket explainer dicek mata 6 Des 2026)
+const LIGHT_FIX={game1:{exp:0.65,key:0}};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>{S.torpedo(w,1.8);S.whoosh(w+.9)}],[A('supaya'),(S,w)=>{S.ping(w);S.click(w+.4)}],[A('arahnya'),(S,w)=>S.splash(w,.6)],[A('salah',1)+.3,(S,w)=>S.pop(w)],

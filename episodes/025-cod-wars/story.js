@@ -47,7 +47,7 @@ const ringM=new THREE.MeshBasicMaterial({color:'#e2463a',toneMapped:false});cons
 const mTrw=[0,1,2,3].map(i=>{const k=PK.trawler();k.scale.setScalar(.0055);const a=i*1.7+.4;k.position.set(Math.cos(a)*.34,.014,Math.sin(a)*.25);k.rotation.y=a;mapG.add(k);return k});
 // ---- 'anak kos vs pemilik kos' maquette on the same table ----
 const kos=new THREE.Group();kos.position.copy(MT);scene.add(kos);kos.visible=false;
-{const gm=new THREE.MeshStandardMaterial({map:rep(TX.grass,2,1),color:'#8a9a62',roughness:.95});kos.add(mesh(new THREE.BoxGeometry(1.0,.02,.6).translate(0,.01,0),gm));
+{const gm=new THREE.MeshStandardMaterial({map:rep(TX.grass,2,1),color:'#5f6a42',roughness:.95});kos.add(mesh(new THREE.BoxGeometry(1.0,.02,.6).translate(0,.01,0),gm));
  const hs=PK.suburbHouse({color:'#e3bf55'});{const b=new THREE.Box3().setFromObject(hs);hs.scale.setScalar(.24/Math.max(.01,b.max.x-b.min.x))}hs.position.set(.16,.02,-.16);kos.add(hs);
  const fm=new THREE.MeshStandardMaterial({color:'#2a2522',roughness:.5});for(let i=0;i<16;i++){const x=-.45+i*.06;if(Math.abs(x+.07)<.06)continue;kos.add(mesh(new THREE.BoxGeometry(.008,.11,.008).translate(x,.075,.12),fm))}kos.add(mesh(new THREE.BoxGeometry(.9,.008,.008).translate(0,.12,.12),fm));
  const gate=new THREE.Group();for(let i=0;i<4;i++)gate.add(mesh(new THREE.BoxGeometry(.006,.1,.006).translate(-.1+i*.022,.07,.12),new THREE.MeshStandardMaterial({color:'#3a3a3a'})));kos.add(gate)}
@@ -182,7 +182,7 @@ const QA_OK={'*':["PROP warship@-4,-200,6 × Mesh@-10,-201,2"],
   cod:["EDGE char:fisher"],
   sial3:["EDGE char:fisher"]};
 // LIGHT_FIX — cahaya terbaca per shot (tools/qa-light.mjs --fix): key = lampu lembut dari kamera, exp = pengali eksposur
-const LIGHT_FIX={soviet2:{key:2,exp:1},sial2:{key:1.4,exp:1}};
+const LIGHT_FIX={soviet2:{key:2,exp:1},sial2:{key:1.4,exp:1},game1:{exp:0.75,key:0},game1b:{exp:0.75,key:0}};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>{S.horn(w,1.2,.8);S.waves(w,3,.8);S.screech(w+.5,.4,.7)}],[.9,(S,w)=>{S.clang(w,300,.7);S.whoosh(w+.05)}],[A('angkatan',1),(S,w)=>{S.horn(w,1.4,.9);S.crash(w+1.1,.4)}],[A('pakai'),(S,w)=>S.pop(w+.2)],
