@@ -25,6 +25,11 @@ function isle(o){const {rx,rz,h,seed=1}=o,sq=o.sq||2,plat=o.plat??.5,pads=o.pads
   const m=mesh(g,new THREE.MeshStandardMaterial({map:rep(TX.grass,rx/3,rz/3),vertexColors:true,roughness:.95}),false,true);m.userData.noclip=1;
   const grp=new THREE.Group();grp.add(m);grp.userData.H=H;return grp}
 const RUN=V(0,0,0);const runIs=island(15,4.6,{seed:3,pads:[[2,4,6.2,4]],plat:.42});runIs.position.copy(RUN);scene.add(runIs);
+// ---- garis ukur panjang pulau (size): batang kuning ujung-ke-ujung tumbuh dari tengah di kata "tiga" ----
+const DIM=new THREE.Group();DIM.position.set(0,6,13.5);scene.add(DIM);DIM.visible=false;{const yb=new THREE.MeshBasicMaterial({color:'#ffd21f',toneMapped:false,fog:false,depthTest:false}),bk=new THREE.MeshBasicMaterial({color:'#1b1519',toneMapped:false,fog:false,depthTest:false});
+ const bar=new THREE.Group();bar.add(mesh(new THREE.BoxGeometry(1,.1,.55),yb));bar.add(mesh(new THREE.BoxGeometry(1,.05,1.05).translate(0,-.06,0),bk));bar.name='bar';DIM.add(bar);
+ [-1,1].forEach(k=>{const e=new THREE.Group();e.add(mesh(new THREE.BoxGeometry(.55,.1,3.2),yb));e.add(mesh(new THREE.BoxGeometry(1.05,.05,3.7).translate(0,-.06,0),bk));e.name='e'+k;DIM.add(e)})
+ DIM.traverse(m=>{if(m.isMesh)m.renderOrder=m.material===yb?11:10})}
 {const r=rng(707),palms=[],trees=[];for(let i=0;i<26;i++){const a=r()*6.28,d=4+r()*8;if(Math.hypot(Math.cos(a)*d-2,Math.sin(a)*d-4)<7)continue;{const x=Math.cos(a)*d,z=Math.sin(a)*d;(i%2?palms:trees).push([x,runIs.userData.H(x,z)-.05,z,r()*6,.6+r()*.3])}}
   scatter(PK.palm(7),palms);scatter(PK.jungleTree(6,{leaf:'#3f8a46'}),trees)}
 const volcano=new THREE.Group();{const g=new THREE.CylinderGeometry(4,26,30,32,8,true);const p=g.attributes.position;for(let i=0;i<p.count;i++){const y=p.getY(i);const n=1+Math.sin(Math.atan2(p.getZ(i),p.getX(i))*7)*.05;p.setX(i,p.getX(i)*n);p.setZ(i,p.getZ(i)*n)}g.computeVertexNormals();
@@ -184,7 +189,7 @@ function rig(t){
     case 'eng1': r.pos=P3([-30,3,34],[-27,3,31],sp);r.look=V(-14,6,16);r.fov=44;break;
     case 'eng2': r.pos=P3([10,6.5,17],[9,6.4,16],sp);r.look=V(2,7,4);r.fov=42;break;
     case 'run': r.pos=P3([-30,24,40],[-24,20,34],sp);r.look=V(0,3,0);r.fov=46;r.creep=0;break;
-    case 'size': r.pos=V(0,70,1);r.look=V(0,0,0);r.fov=44;r.creep=.003;break;
+    case 'size': r.pos=V(0,lerp(96,88,sp),1);r.look=V(0,0,0);r.fov=44;r.creep=0;break;
     case 'battle': r.pos=P3([-6,3,30],[-4,3.4,28],sp);r.look=V(-14,4,16);r.fov=44;r.roll=-4;break;
     case 'dark1': r.pos=P3([70,8,-16],[66,7,-20],sp);r.look=V(55,4,-40);r.fov=44;r.preset=1;r.pb='night';break;
     case 'dark2': r.pos=P3([60,5,-28],[59,5,-30],sp);r.look=V(55,5,-40);r.fov=38;r.preset=1;r.pb='night';break;
@@ -230,7 +235,7 @@ const SUBJ={
 //   PROP/CHAR = kotak-batas grup yang bertumpuk (deret kendaraan, bangunan latar, benda di dalam tenda/ruang, benda parkir di y −200)
 //   CAM = kamera di dalam kotak-batas grup besar (interior sengaja: tenda, kabin, terowongan; atau grup latar), frame dicek bersih
 //   EDGE = figuran di tepi frame pada shot rapat, bukan subjek
-const QA_OK={'*':["CAM  in galleon@-14,-0,16", "CHAR char:dutch17 menembus galleon@24,-0,4", "CHAR char:english17 menembus Group@2,4,4", "CHAR char:english17 menembus galleon@-14,-0,16", "PROP Group@0,0,0 × Group@0,0,0", "PROP Group@0,0,0 × Group@2,4,4", "PROP Group@598,3,0 × Group@602,3,0", "PROP Group@601,3,0 × Group@599,3,0", "PROP galleon@-14,-0,16 × Group@-16,2,16", "PROP galleon@24,-0,4 × galleon@33,-0,11", "PROP galleon@27,-0,6 × galleon@36,-0,13", "PROP galleon@33,-0,11 × galleon@42,-1,18", "PROP galleon@36,-0,13 × galleon@45,-0,20"]};
+const QA_OK={'*':["PROP Group@0,6,14 × galleon@-14,-0,16", "CAM  in galleon@-14,-0,16", "CHAR char:dutch17 menembus galleon@24,-0,4", "CHAR char:english17 menembus Group@2,4,4", "CHAR char:english17 menembus galleon@-14,-0,16", "PROP Group@0,0,0 × Group@0,0,0", "PROP Group@0,0,0 × Group@2,4,4", "PROP Group@598,3,0 × Group@602,3,0", "PROP Group@601,3,0 × Group@599,3,0", "PROP galleon@-14,-0,16 × Group@-16,2,16", "PROP galleon@24,-0,4 × galleon@33,-0,11", "PROP galleon@27,-0,6 × galleon@36,-0,13", "PROP galleon@33,-0,11 × galleon@42,-1,18", "PROP galleon@36,-0,13 × galleon@45,-0,20"]};
 // LIGHT_FIX — cahaya terbaca per shot (tools/qa-light.mjs --fix): key = lampu lembut dari kamera, exp = pengali eksposur
 const LIGHT_FIX={today1:{key:0.8,exp:1},today2:{key:0.8,exp:1},eng2:{key:1.4,exp:1}};
 //@@SFX
@@ -303,6 +308,7 @@ function ambience0(t){return{engine:0,strain:0}}
   // 3D text
   pop3D(Y.abad,t,A('abad'),[SHOW.x,6.4,0],1.0,0,sid==='spice');
   pop3D(Y.run,t,A('pulau',3),[0,12,0],2.4,0,sid==='run');
+  DIM.visible=sid==='size';if(DIM.visible){const k=smoother(seg(t,A('tiga')-.15,A('kilometer')+.1)),L=14.2*k;DIM.getObjectByName('bar').scale.x=Math.max(.001,2*L);DIM.getObjectByName('e-1').position.x=-L;DIM.getObjectByName('e1').position.x=L;DIM.getObjectByName('e-1').visible=DIM.getObjectByName('e1').visible=k>.02}
   pop3D(Y.km,t,A('tiga'),[0,18,0],2.6,0,sid==='size');
   pop3D(Y.y64,t,A('1664'),[NA.x,18,NA.z],2.6,0,sid==='na1');
   pop3D(Y.na,t,A('nieuw'),[NA.x+10,14,NA.z+8],1.4,0,sid==='na2');
