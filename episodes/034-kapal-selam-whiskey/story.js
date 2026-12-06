@@ -42,6 +42,7 @@ const mkMoto=()=>{const g=new THREE.Group(),red=new THREE.MeshStandardMaterial({
 const MOTO=[...Array(12)].map((_,i)=>{const m=mkMoto();m.position.set(DT.x-.35+(i%6)*.13,HTOP,DT.z-.08+Math.floor(i/6)*.16);m.visible=false;scene.add(m);return m});
 const sign=mesh(new THREE.BoxGeometry(.32,.12,.01),[0,1,2,3,4,5].map(i=>i===4?new THREE.MeshBasicMaterial({map:canvasTex(320,120,g=>{g.fillStyle='#c0302f';g.fillRect(0,0,320,120);g.fillStyle='#fff';g.font='900 46px Poppins';g.textAlign='center';g.fillText('BENGKEL',160,52);g.fillText('TUTUP',160,104)}),toneMapped:false}):new THREE.MeshStandardMaterial({color:'#7a1f1a'})));sign.position.set(DT.x+.5,HTOP+.1,DT.z-.25);scene.add(sign);
 // people
+const rowSrc=charCard('alri',1.76);redraw(rowSrc,{expr:'proud',look:1});rowSrc.visible=false;const ROW=twins(rowSrc,37),DECKY=SY+2.75;ROW.forEach(m=>m.visible=false);
 const crew=[...Array(8)].map(()=>{const c=charCard('alri',1.76);scene.add(c);return c}),work=[...Array(3)].map(()=>{const c=charCard('worker',1.76);scene.add(c);return c});
 const FX=fxPool(40);
 Object.assign(Y,{y59:makeYear('1959'),y65:makeYear('1965'),n4:makeYear('4'),cnt:makeYear('12')}); /* [934] layar bersih: 10 teks -> 4 */
@@ -146,7 +147,7 @@ function rig(t){
     case 'h1b': r.pos=P3([-10,SY+18,8],[-6,SY+14,4],sp);r.look=V(0,SY+2,-28);r.fov=46;r.creep=0;break;
     case 'sby': r.pos=P3([6,QY+3,6],[4,QY+3.2,7.5],sp);r.look=V(-5,QY+7,25);r.fov=46;r.creep=0;break;
     case 'names': r.pos=P3([-48,SY+6,-6],[-50,SY+6,-8],sp);r.look=V(-60,SY+2,-28);r.fov=40;r.creep=0;break;
-    case 'spec': r.pos=P3([2,SY+14,10],[0,SY+12,6],sp);r.look=V(-6,SY+2,-28);r.fov=40;r.creep=0;break;
+    case 'spec': {const k=smoother(sp);r.pos=P3([3,SY+7,12],[14,SY+24,24],k);r.look=P3([-5.5,SY+3,-6],[-6,SY+2,-27],k);r.fov=42;r.creep=0;r.noBokeh=1}break;
     case 'irian': {const L=V(DT.x+.25,HTOP+.02,DT.z);r.pos=P3([L.x+.05,L.y+.45,L.z+.75],[L.x+.04,L.y+.4,L.z+.62],sp);r.look=L;r.fov=36;r.focus=L;r.fstop=2.4}break;
     case 'trik2': r.pos=P3([10,SY+3,-214],[9,SY+3,-216],sp);r.look=V(0,SY+1.2,-229);r.pb='night';r.fill=1.4;r.fov=28;r.creep=0;break;
     case 'fleet2': r.pos=P3([-110,SY+12,-30],[-104,SY+12,-34],sp);r.look=V(0,SY+4,-90);r.fov=40;r.creep=0;break;
@@ -215,6 +216,7 @@ function ambience(t){const s=shotAt(t).id;return{engine:0,strain:0,beds:{sea:.45
   torp.visible=bid==='spec';if(torp.visible){const k=smoother(clamp((t-A('bawa'))/1.2));torp.position.set(-6,QY+lerp(2.4,.6,k),lerp(6,-8,k));torp.rotation.set(0,Math.PI/2,0)}
   crate.visible=['y65','cann'].includes(bid);
   if(['y59','grow'].includes(bid))crew.forEach((c,i)=>putC(c,-30+i*7.5,12.8+(i%2),{expr:'proud',armR:[2.4,1.4],handR:'open',look:i%2?1:-1},t,QY));
+  ROW.forEach((m,i)=>{const on=sid==='spec';m.visible=on&&t>=A('panjangnya')+i*.04;if(!m.visible)return;m.position.set(-6+1.35,DECKY,7-i*1.9);billboardY(m)});
   if(bid==='spec')crew.slice(0,3).forEach((c,i)=>putC(c,-8+i*2,7+(i%2),{expr:'focus',armL:[1.8,1],armR:[1.8,1],look:1},t,QY));
   if(bid==='y65')putC(crew[0],10,15.4,{expr:'sad',look:-1},t,QY);
   if(bid==='cann'){work.forEach((c,i)=>putC(c,-34+i*3,-19.5,{expr:'worried',armR:[2.6,1.4],armL:[2.6,1.4],handR:'fist',handL:'fist',look:i%2?1:-1},t,SY+3.4))}
