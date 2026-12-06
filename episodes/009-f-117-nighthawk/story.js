@@ -88,6 +88,43 @@ MUSIC_MODE='spy';PRESET_B='night';
 const PROPER=new Set(['lockheed','f-117','nighthawk','serbia']);
 const FIX={'ef':'F','lokhid':'Lockheed','naithok':'Nighthawk'};
 const t_hookEnd=A('tahun',1);
+// @@EXPOSURE — exposure sheet (tools/exposure.mjs; ditulis ulang otomatis, jangan diedit manual)
+// id | Narasi → Layar | Aksi | Suara | Kamera | Subjek | Momen puncak
+// h1 | "Pesawat siluman ini bentuknya kotak-kotak..." → 'pesawat' = jetF | flash-forward | jet,whoosh | V(0,1.4,26) fov46 | jetF | 0.12s
+// h2 | "karena komputernya nggak kuat" → 'komputernya' = mf | cerita | type,beep | O(LB,[2.6,1.5,4.2],[2.2,1.5,3.8],[0,1.4,-2]) fov40 | mf | 2.76s
+// h3 | "menghitung lengkungan." → Opa | opa | pop,beep | O(Z,[3.5,1.8,14.2],[3.45,1.8,13.8],[3.3,1.9,8.4] fov40 | Opa | -
+// y70 | "Tahun 70-an, Lokhid punya misi:" → '70-an' = Y.y70 | cerita | timpani | O(Z,[-12,5,26],[-9,4.6,23],[0,3.4,-2]) fov48 | Y.y70 | 5.20s
+// mission | "pesawat yang hampir tak terlihat radar." → 'hampir' = ()=>[[DH.x-19,0,DH.z+5]… | cerita | beep | O(DH,[-9,2.2,22],[-8,2.4,21],[-16,3,10]) fov44 | ()=>[[DH.x-19,0,DH.z+5]… | 8.04s
+// formula | "Rumus pantulan radarnya sudah ada." → 'rumus' = blackboard | cerita | scrape | O(LB,[-2,1.8,5],[-2.4,1.8,4.6],[-6.6,1.8,2.4]) fov42 | blackboard | 9.60s
+// weak | "Masalahnya, komputer zaman itu terlalu lemah …" → 'lemah' = mf | cerita | beep,thud | O(LB,[3.6,2.6,6],[3.2,2.4,5.4],[0,1.4,-1.6]) fov46 | mf | 13.88s
+// curved | "menghitung permukaan melengkung." → 'permukaan' = pairB | glide | - | O(LB,[.6,1.9,6.0],[.55,1.9,5.6],[.3,1.9,1.4]) fov38 | pairB | 15.04s
+// sol | "Solusinya? Pesawat dibuat dari" → Opa | opa | pop | O(Z,[3.9,1.8,14.2],[3.8,1.8,13.8],[3.3,1.9,8.4]) fov40 | Opa | -
+// flat | "bidang-bidang datar." → 'datar' = jetD | cerita | clang | - | jetD | 19.12s
+// panel | "Setiap panel dimiringkan, supaya" → 'panel' = jetD | glide | - | O(DH,[5.2,4.4,5.4],[4.8,4.2,5.0],[.8,1.9,.5]) fov36 | jetD | 20.04s
+// bounce | "gelombang radar memantul ke arah lain," → 'memantul' = jetD | cerita | beep | O(DH,[7,4.4,13],[6.4,4.6,12.4],[-2.4,2.8,2.4]) fov50 | jetD | 22.36s
+// notback | "tidak kembali ke penerimanya." → 'kembali' = van | cerita | static | O(DH,[-12.7,1.75,13.6],[-12.75,1.72,13.3],[-13.4 fov40 | van | 24.07s
+// name | "Hasilnya Ef seratus tujuh belas Naithok." → 'naithok' = Y.f117 | cerita | timpani,jet | O(Z,[7,1.4,15],[6,1.6,13],[0,2.4,3]) fov46 | Y.f117 | 27.48s
+// gem | "Desain awalnya dijuluki berlian tanpa harapan," → 'berlian' = gem | cerita | pop,whoosh | O(Z,[3.9,1.8,14.2],[3.8,1.8,13.9],[3.6,2.1,8.4]) fov40 | gem | 29.72s
+// weird | "karena bentuknya terlalu aneh untuk terbang." → 'aneh' = jetF | cerita | wail |  | jetF | 32.52s
+// fbw | "Komputer kendali harus menjaganya tetap" → 'kendali' = jetF | cerita | - |  | jetF | 34.12s
+// stable | "stabil setiap detik." → 'stabil' = jetF | glide | jet | - | jetF | 35.72s
+// scope | "Untungnya, di layar radar dia" → 'layar' = rcon | cerita | ping | O(Z,[4.3,1.9,13],[4.2,1.88,12.6],[3.5,1.25,9.6]) fov44 | rcon | 38.20s
+// marble | "cuma sebesar kelereng." → 'kelereng' = rcon | glide | beep,click | ToWorld(V(.08,1.17,.05)) fov38 | rcon | 39.56s
+// sial | "Sialnya..." → Opa | opa · glide | whoosh | O(Z,[3.4,1.8,13.2],[3.3,1.8,12.9],[3.0,1.9,8.4]) fov38 | Opa | -
+// y99 | "tahun 1999 di Serbia," → '1999' = Y.y99 | cerita | timpani | O(SB,[-6,9,22],[-5,8.4,19],[0,9,-12]) fov50 | Y.y99 | 41.88s
+// launch | "satu Ef seratus tujuh belas ditembak jatuh ru…" → 'satu' = mfly | cerita | whoosh,jet,thud,timpani | O(SB,[6,1.2,12],[5.6,1.4,11],[0,7,-2]) fov56 | mfly | 44.44s
+// old | "tua era 60-an." → 'tua' = sam | cerita | clang | O(SB,[3.4,2.2,5.6],[3.0,2.4,5.0],[0,2.6,0]) fov40 | sam | 47.08s
+// cmd | "Komandannya menyalakan radar hanya" → 'komandannya' = cmdr | glide | click | O(SB,[10.4,1.8,6.4],[10.1,1.8,6.0],[7.9,1.6,.6]) fov40 | cmdr | 48.60s
+// blink | "sebentar-sebentar," → 'sebentar-sebentar' = van2 | glide | beep | O(SB,[13,2.4,7.6],[12.6,2.5,7.2],[8.6,2.4,-1.4]) fov40 | van2 | 50.28s
+// bay | "tepat saat pintu bom pesawat itu terbuka." → 'pintu' = jetF | cerita | creak,beep | V(-6,-12,18)) fov44 | jetF | 52.00s
+// hide | "Bayangkan main petak umpet..." → Opa | opa | pop |  | Opa | -
+// sneeze | "ketahuan karena bersin sekali." → Opa | opa · glide | squawk | O(Z,[3.5,1.8,14.0],[3.45,1.8,13.7],[3.35,1.7,8.4 fov40 | Opa | -
+// chute | "Pilotnya selamat, dan Ef seratus tujuh belas" → 'pilotnya' = chute | cerita | whoosh | - | chute | 57.76s
+// legend | "tetap jadi legenda." → 'legenda' = jetD | cerita | whoosh | O(DH,[9,2.4,10],[8,2.6,9],[0,1.8,0]) fov44 | jetD | 60.92s
+// final1 | "Karena kadang, teknologi paling canggih..." → Opa | opa | - | O(Z,[3.6,1.8,14.4],[3.5,1.8,14.0],[3.0,1.9,8.4]) fov42 | Opa | -
+// final2 | "kalah oleh kesabaran." → Opa | opa | - | O(Z,[3.3,1.85,12.0],[3.25,1.85,11.8],[2.95,1.95, fov36 | Opa | -
+// end | "" | penutup | - | - | - | -
+// @@EXPOSURE-END
 const S=[[0,'h1'],[A('karena',1),'h2'],[A('menghitung',1),'h3'],
   [A('tahun',1),'y70'],[A('pesawat',2),'mission'],[A('rumus'),'formula'],[A('masalahnya'),'weak'],[A('menghitung',2),'curved'],[A('solusinya'),'sol'],[A('bidang-bidang'),'flat'],
   [A('setiap',1),'panel'],[A('gelombang'),'bounce'],[A('tidak'),'notback'],[A('hasilnya'),'name'],[A('desain'),'gem'],[A('karena',2),'weird'],[A('komputer',2),'fbw'],[A('stabil'),'stable'],
@@ -160,6 +197,11 @@ const SUBJ={
   scope:{say:'layar',at:subjBox(rcon)}, marble:{say:'kelereng',at:subjBox(rcon)}, y99:{say:'1999',at:subjBox(Y.y99)}, launch:{say:'satu',at:subjBox(mfly)}, old:{say:'tua',at:subjBox(sam)},
   cmd:{say:'komandannya',at:subjBox(cmdr)}, blink:{say:'sebentar-sebentar',at:subjBox(van2)}, bay:{say:'pintu',at:subjBox(jetF)}, chute:{say:'pilotnya',at:subjBox(chute)}, legend:{say:'legenda',at:subjBox(jetD)},
 };
+// QA_OK — ditinjau 6 Des 2026 (contact sheet + frame CAM): temuan qa-clip ini sengaja/positif palsu.
+//   PROP/CHAR = kotak-batas grup yang bertumpuk (deret kendaraan, bangunan latar, benda di dalam tenda/ruang, benda parkir di y −200)
+//   CAM = kamera di dalam kotak-batas grup besar (interior sengaja: tenda, kabin, terowongan; atau grup latar), frame dicek bersih
+//   EDGE = figuran di tepi frame pada shot rapat, bukan subjek
+const QA_OK={'*':["PROP shelter@0,0,-8 × stealthJet@0,1,1", "PROP shelter@0,0,-8 × stealthJet@0,1,3"]};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>{S.jet(w,2.6);S.whoosh(w+.8)}],[A('karena',1),(S,w)=>{S.type(w,10);S.beep(w+.4,700);S.beep(w+.8,500)}],[A('menghitung',1),(S,w)=>S.pop(w)],[t_hookEnd-.05,(S,w)=>S.whoosh(w)],[A('70-an'),(S,w)=>S.timpani(w)],

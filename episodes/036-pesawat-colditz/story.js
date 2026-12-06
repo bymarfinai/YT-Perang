@@ -83,6 +83,49 @@ const t_hookEnd=A('pernah');
    fly    | replika melayang di atas padang, penonton bersorak, "TERBANG!" | angin + sorak | ikut terbang | pesawat | "terbang"
    final1 | Opa: tawanannya gak jadi kabur | pop | hostCam | Opa | "kabur"
    final2 | LOOP: pesawat menjauh di langit senja (lawan arah frame pertama) | angin | panjang | pesawat | akhir = awal */
+// @@EXPOSURE — exposure sheet (tools/exposure.mjs; ditulis ulang otomatis, jangan diedit manual)
+// id | Narasi → Layar | Aksi | Suara | Kamera | Subjek | Momen puncak
+// h1 | "Tawanan perang ini bikin pesawat..." → 'pesawat' = GL | flash-forward | wind,thud,creak,whoosh,cheer |  | GL | 1.47s
+// h2 | "di loteng penjaranya" → 'loteng' = GL | cerita | creak |  | GL | 2.73s
+// h3 | "sendiri." → Opa | opa | pop | HOSTCAM (Opa) | Opa | -
+// y44 | "Pernah dulu, tahun 1944," → '1944' = Y.y44 | cerita | timpani,wind |  | Y.y44 | 5.72s
+// castle | "di Kastil Koldits, Jerman." → 'kastil' = castleBox | glide | - | P3([CS.x+22,RY-6,CS.z+40],[CS.x+20,RY-5.5,CS.z+… fov40 | castleBox | 7.36s
+// pow | "Penjara buat tawanan Sekutu yang" → 'tawanan' = pows | cerita | steps,click | O(CS,[9,RY+2.2,13],[8,RY+2.2,12],[0,RY+1.5,2]) fov44 | pows | 9.86s
+// pow2 | "hobi kabur." → 'kabur' = pows[1] | glide | - | P3([CS.x-2.0,RY+1.6,CS.z+7.2],[CS.x-2.2,RY+1.6,… fov44 | pows[1] | 11.32s
+// q | "Tau gak mereka mau kabur lewat mana?" → Opa | opa | pop | HOSTCAM (Opa) | Opa | -
+// roof | "Lewat atap." → 'atap' = RUN | cerita | whoosh,pop | P3([runB.x+12,ROOFY+5,runB.z+18],[runB.x+10,ROO… fov42 | RUN | 14.95s
+// two | "Dua perwira Inggris," → 'perwira' = pows[0],pows[1] | cerita | pen | O(AT,[-3.2,1.6,.2],[-3.5,1.6,-.2],[-5,1.3,-2.6]) fov40 | pows[0],pows[1] | 15.88s
+// bill | "Bil Goldfinc sama Jek Best," → 'bil' = pows[0],pows[1] | glide | - | O(AT,[-3.4,1.65,-.4],[-3.6,1.65,-.7],[-4.9,1.45, fov44 | pows[0],pows[1] | 16.91s
+// design | "ngerancang pesawat layang." → 'ngerancang' = GL | cerita | - | O(AT,[4.5,3.2,4.0],[4.0,3.0,3.5],[-.4,.6,-.3]) fov46 | GL | 18.70s
+// attic | "Bengkel rahasianya di loteng, di atas kapel." → 'bengkel' = GL | cerita | creak,hum |  | GL | 20.48s
+// mq | "Bahannya?" → Opa | opa | - | HOSTCAM (Opa) | Opa | -
+// mat1 | "Papan ranjang buat rangka sayap." → 'ranjang' = bedBoards | cerita | thud | V(AT.x-5,.9,AT.z-2.4) fov40 | bedBoards | 24.70s
+// mat2 | "Kantong tidur kotak-kotak biru putih" → 'kantong' = GL | cerita | paper | O(AT,[1.8,2.2,3.2],[1.4,2.1,2.6],[-1,1.2,-.4]) fov42 | GL | 26.57s
+// mat2b | "buat kulitnya." → 'kulitnya' = GL | glide | pop | O(AT,[3.5,2.4,3.4],[3.1,2.3,3.0],[-.4,.8,-.3]) fov44 | GL | 28.92s
+// mat3 | "Terus kainnya dilapisi bubur jawawut rebus," → 'jawawut' = pot | cerita | steam,splash | V(AT.x-5.2,.95,AT.z-2.6) fov38 | pot | 31.41s
+// mat3b | "biar kedap angin." → 'kedap' = brush,pot | glide | - | V(AT.x-4.6,1.1,AT.z-2.2) fov36 | brush,pot | 32.66s
+// plan | "Rencananya nekat:" → 'rencananya' = MQ | cerita | pop | V(DT.x+.1,HTOP+.2,DT.z) fov9 | MQ | 33.73s
+// tubS | "bak mandi diisi beton," → 'bak' = TUB | cerita | - | V(runB.x+1.4,ROOFY+.6,runB.z) fov36 | TUB | 35.01s
+// drop | "dijatuhin dari atap." → 'dijatuhin' = TUB | glide | - | V(runB.x+1.4,ROOFY+.6-k*k*14,runB.z) fov40 | TUB | 36.49s
+// pull | "Talinya narik pesawat sampai meluncur..." → 'narik' = GL | cerita | - | V(-3,4.5,-10)) fov44 | GL | 38.44s
+// glide | "terus melayang turun ke" → 'melayang' = GL | cerita | wind | V(-8,2,14)) fov44 | GL | 41.09s
+// glide2 | "padang rumput di bawah kastil." → 'padang' = GL | glide | - | V(14,-3,22)) fov50 | GL | 42.15s
+// done | "Pesawatnya jadi." → 'jadi' = GL | cerita | cheer |  | GL | 44.85s
+// lib | "Tapi April 1945," → 'april' = Y.apr | cerita | steps,timpani | O(CS,[10,1.7,40],[9,1.75,38],[0,4,26]) fov44 | Y.apr | 45.83s
+// lib2 | "pasukan Amerika keburu dateng membebaskan kas…" → 'amerika' = gis | cerita | cheer | O(CS,[5,1.6,40],[4.5,1.6,38.5],[0,1.6,30]) fov42 | gis | 48.05s
+// lucky | "Untungnya, semua bebas." → Opa | opa | pop | HOSTCAM (Opa) | Opa | -
+// sialo | "Sialnya..." → Opa | opa | wind | HOSTCAM (Opa) | Opa | -
+// sial | "pesawatnya gak pernah sempat terbang." → 'terbang' = GL | cerita | - | O(AT,[5,1.7,2.8],[4.2,1.8,2.4],[-1,1.1,-.6]) fov44 | GL | 55.23s
+// q2 | "Terus, sebenarnya bakal berhasil gak sih?" → Opa | opa | pop | HOSTCAM (Opa) | Opa | -
+// y12 | "Tahun 2012," → '2012' = Y.y12 | cerita | timpani,gull | P3([60,14,30],[48,16,22],sp) fov46 | Y.y12 | 59.20s
+// rep | "replika tanpa pilot dibikin di loteng yang sa…" → 'replika' = GL | cerita | - | O(AT,[4,1.8,3.2],[3.4,1.8,2.7],[-.6,1.0,-.4]) fov44 | GL | 60.62s
+// launch | "terus diluncurin dari atap Koldits" → 'diluncurin' = GL | cerita | crowd | V(runB.x+4,runB.y+1.6,runB.z+6) fov46 | GL | 63.96s
+// launch2 | "pakai bak mandi beton." → 'bak' = TUB | cerita | - | V(runB.x+1.4,ROOFY+.6-14,runB.z) fov40 | TUB | 65.96s
+// fly | "Dan... terbang." → 'terbang' = GL | cerita | - |  | GL | 68.15s
+// final1 | "Tawanannya gak jadi kabur." → Opa | opa | pop | HOSTCAM (Opa) | Opa | -
+// final2 | "Tapi pesawatnya... akhirnya lolos juga." | cerita | wind | A('tapi',2)-1.5,f=flight((t-t0)/.45) fov44 | - | -
+// end | "" | penutup | - | - | - | -
+// @@EXPOSURE-END
 const S=[[0,'h1'],[A('di',1),'h2'],[A('sendiri'),'h3'],[A('pernah'),'y44'],[A('di',2),'castle'],[A('penjara'),'pow'],[A('hobi'),'pow2'],[A('tau'),'q'],[A('lewat',2),'roof'],
   [A('dua'),'two'],[A('bil'),'bill'],[A('ngerancang'),'design'],[A('bengkel'),'attic'],[A('bahannya'),'mq'],[A('papan'),'mat1'],[A('kantong'),'mat2'],[A('buat',3),'mat2b'],[A('terus',1),'mat3'],[A('biar'),'mat3b'],
   [A('rencananya'),'plan'],[A('bak',1),'tubS'],[A('dijatuhin'),'drop'],[A('talinya'),'pull'],[A('terus',2),'glide'],[A('padang'),'glide2'],
@@ -156,6 +199,17 @@ const SUBJ={
   done:{say:'jadi',at:subjBox(GL)}, lib:{say:'april',at:subjBox(Y.apr)}, lib2:{say:'amerika',at:subjBox(...gis)}, sial:{say:'terbang',at:subjBox(GL)},
   y12:{say:'2012',at:subjBox(Y.y12)}, rep:{say:'replika',at:subjBox(GL)}, launch:{say:'diluncurin',at:subjBox(GL)}, launch2:{say:'bak',n:2,at:subjBox(TUB)}, fly:{say:'terbang',n:2,at:subjBox(GL)},
 };
+// QA_OK — ditinjau 6 Des 2026 (contact sheet + frame CAM): temuan qa-clip ini sengaja/positif palsu.
+//   PROP/CHAR = kotak-batas grup yang bertumpuk (deret kendaraan, bangunan latar, benda di dalam tenda/ruang, benda parkir di y −200)
+//   CAM = kamera di dalam kotak-batas grup besar (interior sengaja: tenda, kabin, terowongan; atau grup latar), frame dicek bersih
+//   EDGE = figuran di tepi frame pada shot rapat, bukan subjek
+const QA_OK={'*':["PROP Group@-110,1,-0 × Mesh@-110,3,-2", "PROP Group@-110,1,-0 × Mesh@-110,3,2", "PROP Group@18,18,-72 × Group@12,35,-74", "PROP Group@18,18,-72 × Group@18,35,-74"],
+  bill:["EDGE char:officer"],
+  lib:["EDGE char:gi", "EDGE char:officer"],
+  mat2b:["EDGE char:officer"],
+  pow:["EDGE char:officer"],
+  pow2:["EDGE char:officer"],
+  two:["EDGE char:officer"]};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>S.wind(w,2.4,.6)],[.4,(S,w)=>{S.thud(w,.7);S.creak(w+.05,.4)}],[.6,(S,w)=>S.whoosh(w)],[.9,(S,w)=>{S.whoosh(w);S.cheer(w+.2,1.2,.4)}],[A('di',1),(S,w)=>S.creak(w,1)],[A('sendiri'),(S,w)=>S.pop(w)],

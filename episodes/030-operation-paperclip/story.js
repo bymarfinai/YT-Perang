@@ -135,6 +135,48 @@ const t_hookEnd=A('pernah');
    final1  | Saturnus V naik ke langit pagi | gemuruh | rendah, tilt | roket | "Bulan"
    final2  | model Saturnus V di meja, bayangannya berbentuk V-2 | angin | XCAM rendah | bayangan | "masa lalunya"
    final3  | LOOP: landasan malam, bayangan V-2 raksasa di landasan | gemuruh pelan | = frame pertama hook | bayangan | akhir = awal */
+// @@EXPOSURE — exposure sheet (tools/exposure.mjs; ditulis ulang otomatis, jangan diedit manual)
+// id | Narasi → Layar | Aksi | Suara | Kamera | Subjek | Momen puncak
+// h1 | "Roket yang bawa manusia ke Bulan..." → 'roket' = SAT | flash-forward | wind |  | SAT | 0.00s
+// h2 | "dirancang sama" → 'dirancang' = blueprint | cerita | pen,tick | P3([OT.x+.55,1.25,OT.z+.75],[OT.x+.45,1.2,OT.z+… fov36 | blueprint | 2.60s
+// h3 | "mantan ilmuwan musuh." → Opa | opa | pop | HOSTCAM (Opa) | Opa | -
+// y45 | "Pernah dulu, tahun 1945," → '1945' = Y.y45 | cerita | timpani,wind | O(TW,[-6,6,24],[-4,5,20],[0,4,-6]) fov46 | Y.y45 | 6.21s
+// ruins | "perang baru selesai." → 'selesai' = ()=>[[TW.x-8,0,TW.z-8],… | glide | - | O(TW,[3,4.4,16],[2.4,4.2,14.6],[-4,3,-4]) fov48 | ()=>[[TW.x-8,0,TW.z-8],… | 8.34s
+// grab | "Amerika sama Soviet langsung rebutan" → 'rebutan' = sci[1],gi,sov | cerita | steps,paper | O(TW,[.3,1.6,6.4],[.2,1.6,5.6],[0,1.5,0]) fov40 | sci[1],gi,sov | 10.78s
+// grab2 | "satu hal: otak." → 'otak' = sci[1] | glide | - | O(TW,[.9,1.7,4.2],[.8,1.7,3.7],[0,1.55,0]) fov36 | sci[1] | 12.14s
+// q | "Tau gak apa yang Amerika lakuin?" → Opa | opa | pop | HOSTCAM (Opa) | Opa | -
+// ship | "Diam-diam, lebih dari seribu lima ratus" → 'seribu' = Y.n1500 | cerita | horn,steps,timpani | O(HB,[14,2.6,6],[12.5,2.8,5],[3,3.5,-7]) fov44 | Y.n1500 | 16.41s
+// ship2 | "ilmuwan Jerman diboyong ke Amerika." → 'diboyong' = sci | glide | - | O(HB,[7.5,2.4,2],[7,2.5,1.4],[4,3,-5]) fov40 | sci | 18.32s
+// clip | "Namanya Operasi Pepeklip." → 'pepeklip' = clip | cerita | - |  | clip | 20.71s
+// vb | "Yang paling terkenal, Werner fon Braun," → 'braun' = sci[2] | cerita | wind | O(PN,[6.5,1.6,9.5],[5.8,1.7,8.6],[0,up?4+(v2T.po fov44 | sci[2] | 23.57s
+// vb2 | "perancang roket Fau-dua yang" → 'roket' = v2T | glide | - | O(PN,[6.5,1.6,9.5],[5.8,1.7,8.6],[0,up?4+(v2T.po fov44 | v2T | 24.61s
+// v2l | "dulu nyerang London." → 'nyerang' = v2T | cerita | - | O(PN,[6.5,1.6,9.5],[5.8,1.7,8.6],[0,up?4+(v2T.po fov44 | v2T | 25.98s
+// factory | "Masalahnya, Fau-dua dibikin di pabrik" → 'dibikin' = work | cerita | hum,drill,steps | O(TN,[16,1.7,3.2],[12,1.7,3],[-10,1.8,-2]) fov44 | work | 28.31s
+// tunnel | "bawah tanah..." → 'bawah' = ()=>[[TN.x-12,0,TN.z-4]… | glide | - | O(TN,[-6,3,6],[-5,3,5],[6,2,-2]) fov50 | ()=>[[TN.x-12,0,TN.z-4]… | 29.38s
+// factory2 | "pakai tahanan kamp kerja paksa." → 'tahanan' = work | cerita | clang | O(TN,[2.6,1.5,4.2],[2.2,1.55,3.8],[-1,1.4,-1.5]) fov40 | work | 31.04s
+// rule | "Aturannya, orang yang aktif" → 'aturannya' = dossier | cerita | paper |  | dossier | 32.85s
+// nazi | "di Nazi gak boleh masuk." → Opa | opa | - | Cam(r,O,false) | Opa | -
+// fail | "Tapi kalau aturan itu dipakai," → 'aturan' = ruler,dossier | cerita | - |  | ruler,dossier | 37.08s
+// fail2 | "fon Braun gak lolos." → 'lolos' = stNo | glide | - | V(OT.x-.05,OT.y+.02,OT.z+.12) fov14 | stNo | 39.23s
+// bend | "Ya udah... aturannya dibengkokin." → 'dibengkokin' = ruler | cerita | creak |  | ruler | 41.59s
+// arch | "Belakangan, fon Braun jadi" → 'braun' = sci[3] | cerita | wind,timpani | O(LP,[-30,2,40],[-26,6,36],[0,40+sp*30,0]) fov50 | sci[3] | 43.56s
+// arch2 | "arsitek utama roket Saturnus Lima." → 'saturnus' = SAT | glide | - | O(LP,[-30,2,40],[-26,6,36],[0,40+sp*30,0]) fov50 | SAT | 45.38s
+// moon | "Tahun 1969," → '1969' = Y.y69 | cerita | static,beep,timpani | O(MN,[9,1.4,10],[8,1.5,9],[0,2.8,-4]) fov44 | Y.y69 | 46.89s
+// moon2 | "manusia mendarat di Bulan." → 'mendarat' = astro | glide | beep | O(MN,[4.5,1.5,3],[4.2,1.5,2.6],[2.6,1.4,-1]) fov40 | astro | 48.76s
+// debt | "Tapi... utang masa lalunya belum lunas." → Opa | opa | heartbeat | HOSTCAM (Opa) | Opa | -
+// y84 | "Kok bisa? Tahun 1984," → '1984' = paper84 | cerita | pop,timpani,type |  | paper84 | 54.53s
+// rudolph | "ketahuan Artur Rudolf," → 'rudolf' = rud | cerita | paper | P3([OF.x+1.6,1.55,OF.z+1.6],[OF.x+1.3,1.55,OF.z… fov40 | rud | 56.80s
+// rud2 | "manajer proyek Saturnus Lima," → 'manajer' = paper84 | glide | - | V(OT.x+.22,OT.y+.02,OT.z+.12) fov14 | paper84 | 57.34s
+// rud3 | "dulu ngurus pabrik Fau-dua itu." → 'pabrik' = work | cerita | - | O(TN,[16,1.7,3.2],[12,1.7,3],[-10,1.8,-2]) fov44 | work | 59.85s
+// passport | "Daripada diadili, dia" → 'daripada' = passport | cerita | scrape |  | passport | 61.27s
+// pass2 | "lepas kewarganegaraan Amerika." → 'kewarganegaraan' = passport | cerita | - | A('daripada')-.3)/1.4)),L=V(OT.x+lerp(-.3,.25,k) fov16 | passport | 62.97s
+// scale1 | "Dan yang meninggal saat bikin Fau-dua..." → Opa | opa | pop,creak | XC() | Opa | -
+// scale2 | "dua kali lebih banyak dari yang kena Fau-dua." → 'banyak' = bal | cerita | - | V(DT.x+.32,1.05,DT.z-.05) fov34 | bal | 68.28s
+// final1 | "Roketnya sampai ke Bulan." → 'roketnya' = SAT | cerita | - | O(LP,[-50,1.5,80],[-48,1.5,78],[0,40+(SAT.positi fov48 | SAT | 70.36s
+// final2 | "Tapi masa lalunya..." → 'masa' = satM,shT | cerita | wind | P3([DT.x+.15,1.62,DT.z+1.5],[DT.x+.2,1.55,DT.z+… fov38 | satM,shT | 72.48s
+// final3 | "ikut terbang." | cerita | rumble,wind | O(LP,[40,16,72],[38,15,68],[10,9,22]) fov48 | - | -
+// end | "" | penutup | - | - | - | -
+// @@EXPOSURE-END
 const S=[[0,'h1'],[A('dirancang'),'h2'],[A('mantan'),'h3'],[A('pernah'),'y45'],[A('perang',1),'ruins'],[A('amerika',1),'grab'],[A('satu',1),'grab2'],[A('tau'),'q'],
   [A('diam-diam'),'ship'],[A('ilmuwan',2),'ship2'],[A('namanya'),'clip'],[A('yang',3),'vb'],[A('perancang'),'vb2'],[A('dulu',2),'v2l'],
   [A('masalahnya'),'factory'],[A('bawah'),'tunnel'],[A('pakai'),'factory2'],[A('aturannya',1),'rule'],[A('di',2),'nazi'],[A('tapi',1),'fail'],[A('fon',2),'fail2'],[A('ya'),'bend'],
@@ -208,6 +250,16 @@ const SUBJ={
   y84:{say:'1984',at:subjBox(paper84)}, rudolph:{say:'rudolf',at:subjBox(rud)}, rud2:{say:'manajer',at:subjBox(paper84)}, rud3:{say:'pabrik',n:2,at:subjBox(...work)},
   passport:{say:'daripada',at:subjBox(passport)}, pass2:{say:'kewarganegaraan',at:subjBox(passport)}, scale2:{say:'banyak',at:subjBox(bal)}, final1:{say:'roketnya',at:subjBox(SAT)}, final2:{say:'masa',n:2,at:subjBox(satM,shT)},
 };
+// QA_OK — ditinjau 6 Des 2026 (contact sheet + frame CAM): temuan qa-clip ini sengaja/positif palsu.
+//   PROP/CHAR = kotak-batas grup yang bertumpuk (deret kendaraan, bangunan latar, benda di dalam tenda/ruang, benda parkir di y −200)
+//   CAM = kamera di dalam kotak-batas grup besar (interior sengaja: tenda, kabin, terowongan; atau grup latar), frame dicek bersih
+//   EDGE = figuran di tepi frame pada shot rapat, bukan subjek
+const QA_OK={'*':["CAM  in Mesh@-160,2,-160", "CHAR char:gi menembus Mesh@0,0,0", "CHAR char:scholar menembus Mesh@0,0,0", "CHAR char:soviet menembus Mesh@0,0,0", "PROP Mesh@-160,2,-160 × v2@-157,2,-163", "PROP Mesh@-160,2,-160 × v2@-171,2,-163", "PROP Mesh@-160,2,-160 × v2@-185,2,-163", "PROP Mesh@0,0,0 × Mesh@155,0,-3", "PROP saturnV@0,10,-300 × Group@16,8,-300", "PROP saturnV@0,27,-300 × Group@16,8,-300", "PROP v2@-171,2,-163 × v2@-157,2,-163", "PROP v2@-185,2,-163 × v2@-171,2,-163", "PROP v2@160,1,-140 × Group@160,0,-140"],
+  factory2:["EDGE char:worker"],
+  grab:["EDGE char:soviet"],
+  grab2:["EDGE char:gi", "EDGE char:soviet"],
+  h2:["EDGE char:scholar"],
+  ship2:["EDGE char:scholar"]};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>S.wind(w,1,.4)],[T_IGN,(S,w)=>{S.boom(w);S.rumble(w,3.4,1);S.steam(w+.1,2,.7)}],[T_LIFT,(S,w)=>S.rumble(w,2,.8)],

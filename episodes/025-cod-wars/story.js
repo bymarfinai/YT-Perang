@@ -58,6 +58,46 @@ MUSIC_MODE='comic';PRESET_B='sea';
 const PROPER=new Set(['angkatan','laut','inggris','islandia','atlantik','utara','nato','keflavik','soviet']);
 const FIX={'nato':'NATO','nato.':'NATO.','nato,':'NATO,'};
 const t_hookEnd=A('islandia',1);
+// @@EXPOSURE — exposure sheet (tools/exposure.mjs; ditulis ulang otomatis, jangan diedit manual)
+// id | Narasi → Layar | Aksi | Suara | Kamera | Subjek | Momen puncak
+// h1 | "Negara tanpa tentara pernah mengalahkan" → 'negara' = cut | flash-forward | horn,waves,screech,clang,whoo… |  | cut | 0.00s
+// h2 | "Angkatan Laut Inggris..." → 'angkatan' = cg | cerita | horn,crash |  | cg | 2.23s
+// h3 | "pakai pemotong jaring." → Opa | opa | pop |  | Opa | -
+// isl | "Islandia, pulau kecil di Atlantik Utara." → 'islandia' = Y.isl | cerita | timpani,gull | O(V(SE.x,SE.y,SE.z-64),[-30,24,70],[-24,20,60],[ fov48 | Y.isl | 5.67s
+// cod | "Tidak punya angkatan bersenjata," → 'tidak' = fish | cerita | - |  | fish | 8.43s
+// cod2 | "tapi hidupnya bergantung pada ikan kod." → 'kod' = fish | glide | splash,thud | O(Q,[-4.4,3.6,6.4],[-4,3.4,5.8],[-1.6,1.2,0]) fov44 | fish | 12.36s
+// trawl | "Masalahnya, kapal pukat Inggris ikut" → 'pukat' = trw[0] | cerita | engineProp,creak | O(T,[-16,6,26],[-12,5,22],[0,1,0]) fov46 | trw[0] | 14.06s
+// trawl2 | "menguras lautnya." → 'menguras' = trw[0] | glide | - | O(T,[8,4,12],[7,3.6,10.5],[0,1,0]) fov44 | trw[0] | 15.17s
+// map | "Maka Islandia memperluas batas wilayah tangka…" → Opa | opa | pop |  | Opa | -
+// map2 | "berkali-kali." → Opa | opa · glide | - |  fov9 | Opa | -
+// navy | "Inggris menolak, lalu" → 'menolak' = frig | cerita | horn,boom | O(F,[-26,7,30],[-20,6,26],[4,2,6]) fov48 | frig | 20.79s
+// navy2 | "mengirim kapal perang untuk" → 'perang' = frig | glide | - | O(F,[12,4,14],[10,3.8,12],[2,2,0]) fov44 | frig | 22.54s
+// navy3 | "mengawal nelayannya. Islandia" → 'nelayannya' = frig | glide | - | O(F,[-6,3,22],[-5,3,19],[-4,1,-10]) fov48 | frig | 23.78s
+// cg | "cuma punya segelintir kapal penjaga pantai." → 'segelintir' = cg | cerita | squawk | O(C,[14,5,26],[10,4.6,22],[0,2,0]) fov46 | cg | 25.86s
+// cutter | "Senjatanya? Alat pemotong jaring," → 'alat' = cut | cerita | crank,screech | O(C,[-8,4,13],[-10,3.6,11],[-17,.4,0]) fov40 | cut | 28.93s
+// cutter2 | "kait besar yang diseret di" → 'kait' = cut | glide | - | O(C,[-15,2,5],[-15.5,1.8,4.2],[-18,.3,0]) fov42 | cut | 30.27s
+// cutter3 | "belakang kapal untuk" → 'kapal' = cut | glide | - | O(C,[-22,4,8],[-21,3.6,7],[-12,1,0]) fov46 | cut | 32.41s
+// snap | "memutus tali pukat Inggris. Kapal" → 'tali' = cut | cerita | clang,screech,splash | O(C,[-10,3.2,12],[-12,2.8,10],[-19,.4,0]) fov40 | cut | 33.56s
+// ram | "saling serempet, saling tabrak." → 'serempet' = cg | cerita | horn,crash,splashBig | O(C,[16,6,30],[12,5,26],[8,2,-8]) fov46 | cg | 35.77s
+// ace | "Tapi kartu as Islandia bukan di laut. Islandia" → Opa | opa | pop |  | Opa | -
+// base | "mengancam menutup pangkalan NATO di Keflavik," → 'pangkalan' = kh | cerita | timpani,jet | O(KB,[-24,5,40],[-18,4.4,34],[2,4,-6]) fov48 | kh | 41.65s
+// base2 | "bahkan keluar dari NATO." → 'keluar' = rd | glide | - | O(KB,[24,3,18],[22,3,16],[18,4,-6]) fov46 | rd | 43.75s
+// soviet | "Padahal pangkalan itu kunci untuk" → 'kunci' = usub | cerita | ping,underwater,clang,click | O(usub.position,[-16,3,16],[-12,2.6,13],[0,0,0]) fov44 | usub | 46.37s
+// soviet2 | "mengawasi kapal selam Soviet." → 'selam' = usub | glide | - | O(usub.position,[8,2,10],[6.5,1.8,8.5],[0,0,0]) fov44 | usub | 47.97s
+// luck | "Untungnya buat Islandia, ancamannya mempan." → 'mempan' = diplo | cerita | paper,stamp | O(RM,[1.4,1.8,5],[1,1.8,4.4],[0,1.3,-1.6]) fov44 | diplo | 51.13s
+// y76 | "Tahun 1976, Inggris" → Opa | opa | timpani | V(.05,.55,-.6)) fov9 | Opa | -
+// y76b | "menerima batas dua ratus mil laut." → Opa | opa · glide | - |  fov9 | Opa | -
+// sial | "Sialnya buat nelayan Inggris..." → 'nelayan' = fish | cerita | wind,gull | O(V(SE.x,SE.y+1.6,SE.z-51),[1.4,.9,11],[1.1,.95, fov48 | fish | 57.25s
+// sial2 | "kota-kota pelabuhan ikannya" → 'pelabuhan' = vill | cerita | - | O(Q,[-9,6,9],[-8,5.6,8],[2,2,-8]) fov50 | vill | 59.23s
+// sial3 | "kehilangan banyak pekerjaan." → 'pekerjaan' = fish | cerita | - | O(Q,[2.4,1.9,3.6],[2.1,1.9,3.2],[0,1.4,0]) fov42 | fish | 61.19s
+// game1 | "Bayangkan anak kos menang debat" → Opa | opa | pop | V(0,.06,0)) fov9 | Opa | -
+// game1b | "lawan pemilik kos..." → Opa | opa · glide | - |  fov9 | Opa | -
+// game2 | "karena dia yang pegang kunci gerbang." → Opa | opa | whoosh | A('gerbang')-.3,s.t1+.1)),L=MT.clone().add(V(-.0 fov9 | Opa | -
+// final1 | "Karena kadang, senjata paling kuat..." → Opa | opa | - |  | Opa | -
+// final1b | "bukan meriam, tapi" → Opa | opa | - | P3([OP.x-1.9,OP.y+1.75,OP.z+5],[OP.x-1.7,OP.y+1… fov40 | Opa | -
+// final2 | "posisi tawar." → Opa | opa | pop | B(s.id)] | Opa | -
+// end | "" | penutup | - | - | - | -
+// @@EXPOSURE-END
 const S=[[0,'h1'],[A('angkatan',1),'h2'],[A('pakai'),'h3'],
   [A('islandia',1),'isl'],[A('tidak',1),'cod'],[A('tapi',1),'cod2'],[A('masalahnya'),'trawl'],[A('menguras'),'trawl2'],[A('maka'),'map'],[A('berkali-kali'),'map2'],
   [A('inggris',3),'navy'],[A('mengirim'),'navy2'],[A('mengawal'),'navy3'],[A('cuma'),'cg'],
@@ -134,6 +174,13 @@ const SUBJ={
   base:{say:'pangkalan',at:subjBox(kh)}, base2:{say:'keluar',at:subjBox(rd)}, soviet:{say:'kunci',at:subjBox(usub)}, soviet2:{say:'selam',at:subjBox(usub)}, luck:{say:'mempan',at:subjBox(...diplo)},
   sial:{say:'nelayan',at:subjBox(...fish)}, sial2:{say:'pelabuhan',at:subjBox(...vill)}, sial3:{say:'pekerjaan',at:subjBox(...fish)},
 };
+// QA_OK — ditinjau 6 Des 2026 (contact sheet + frame CAM): temuan qa-clip ini sengaja/positif palsu.
+//   PROP/CHAR = kotak-batas grup yang bertumpuk (deret kendaraan, bangunan latar, benda di dalam tenda/ruang, benda parkir di y −200)
+//   CAM = kamera di dalam kotak-batas grup besar (interior sengaja: tenda, kabin, terowongan; atau grup latar), frame dicek bersih
+//   EDGE = figuran di tepi frame pada shot rapat, bukan subjek
+const QA_OK={'*':["PROP warship@-4,-200,6 × Mesh@-10,-201,2"],
+  cod:["EDGE char:fisher"],
+  sial3:["EDGE char:fisher"]};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>{S.horn(w,1.2,.8);S.waves(w,3,.8);S.screech(w+.5,.4,.7)}],[.9,(S,w)=>{S.clang(w,300,.7);S.whoosh(w+.05)}],[A('angkatan',1),(S,w)=>{S.horn(w,1.4,.9);S.crash(w+1.1,.4)}],[A('pakai'),(S,w)=>S.pop(w+.2)],

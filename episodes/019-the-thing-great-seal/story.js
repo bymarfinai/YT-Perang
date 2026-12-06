@@ -59,6 +59,46 @@ MUSIC_MODE='spy';PRESET_B='day';
 const PROPER=new Set(['soviet','amerika','agustus','moskow','duta','besar','averell','harriman','leon','theremin','the','thing']);
 const FIX={'everel':'Averell','herimen':'Harriman','teremin':'Theremin','de':'The','thing':'Thing','thing.':'Thing.'};
 const t_hookEnd=A('agustus');
+// @@EXPOSURE — exposure sheet (tools/exposure.mjs; ditulis ulang otomatis, jangan diedit manual)
+// id | Narasi → Layar | Aksi | Suara | Kamera | Subjek | Momen puncak
+// h1 | "Anak-anak Soviet memberi" → 'soviet' = seal | cerita | radio,zap,heartbeat | O(SEALW,[1.8,-.6,3.4],[.3,-.15,1.4],[0,0,0]) | seal | 0.49s
+// h2 | "hadiah ke duta besar Amerika..." → 'hadiah' = van | flash-forward | hum,whoosh | - | van | 1.33s
+// h3 | "isinya alat sadap." → Opa | opa | thud,pop | B(s.id)] | Opa | -
+// y45 | "Agustus 1945," → '1945' = Y.y45 | cerita | timpani |  | Y.y45 | 5.53s
+// y45b | "perang hampir selesai." → 'selesai' = villa | glide | - | O(EX,[-8,3,24],[-6,3.4,20],[0,5,-6]) fov46 | villa | 7.75s
+// gift | "Di Moskow, rombongan pelajar Soviet" → 'rombongan' = kids | cerita | steps,crowd | O(RM,[.9,1.0,10.6],[.6,1.05,9.6],[.25,1.35,.4]) fov48 | kids | 9.31s
+// gift2 | "menyerahkan ukiran kayu lambang negara Amerik…" → 'ukiran' = seal2 | glide | - | O(V(RM.x+.9,1.0,RM.z+1.45),[-1.4,.4,2.8],[-1.2,. fov42 | seal2 | 11.31s
+// close | "elang berperisai," → 'elang' = seal2 | cerita | creak | O(V(RM.x+.9,1.0,RM.z+1.45),[.7,.25,1.9],[.45,.15 fov36 | seal2 | 13.46s
+// harr | "kepada Duta Besar Averell Harriman." → 'duta' = amb | glide | - | O(RM,[-1.2,1.25,4.6],[-.9,1.3,4.1],[1.4,1.55,.4] fov38 | amb | 14.95s
+// harr2 | "Tanda persahabatan." → 'persahabatan' = amb | glide | cheer | O(RM,[.6,1.6,2.6],[.8,1.6,2.2],[1.6,1.6,.4]) fov40 | amb | 17.25s
+// hang | "Ukiran itu digantung di ruang kerja" → 'digantung' = seal | cerita | thud,clang | O(SEALW,[-1.6,-.9,6.6],[-1,-.8,5.4],[0,-.4,0]) fov42 | seal | 18.94s
+// hang2 | "kediaman sang duta besar." → 'besar' = seal | glide | - | O(SEALW,[3,-1.2,5],[2.4,-1.1,4.4],[0,-.2,0]) fov42 | seal | 21.52s
+// xray | "Masalahnya, di dalamnya tersembunyi alat sadap" → 'tersembunyi' = seal | cerita | zap,eerie | O(SEALW,[.5,0,2.6],[.2,0,1.8],[0,0,0]) fov34 | seal | 23.66s
+// name | "rancangan Leon Theremin." → Opa | opa | pop |  | Opa | -
+// nobat | "Tanpa baterai, tanpa kabel. Alat itu" → 'baterai' = seal.userData.bug | glide | pop | BUG(),d=lerp(1.0,.75,sp) fov32 | seal.userData.bug | 26.99s
+// quiet | "diam saja," → 'diam' = seal | cerita | tick | O(SEALW,[2.4,-1.6,5],[1.8,-1.5,4.2],[0,-.1,0]) fov42 | seal | 29.22s
+// van | "sampai Soviet menembakkan" → 'menembakkan' = van | cerita | radio,hum | O(EX,[-24,.7,16],[-21,.9,14],[-9,2.4,8]) fov44 | van | 30.79s
+// van2 | "gelombang radio dari luar gedung." → 'radio' = van | glide | zap | O(van.position,[4,1.4,4],[3.4,1.5,3.4],[2,1.6,1. fov42 | van | 31.95s
+// talk | "Barulah ia memantulkan suara" → 'memantulkan' = amb | cerita | radio,static | O(RM,[2.4,1.5,4.8],[2,1.5,4.2],[1.2,1.6,-2]) fov46 | amb | 34.34s
+// talk2 | "percakapan di ruangan." → 'ruangan' = amb | glide | - | O(RM,[.2,1.6,1.6],[.3,1.6,1.2],[.4,1.6,-2.2]) fov40 | amb | 36.12s
+// sweep | "Karena hampir tidak memancarkan apa-apa," → 'memancarkan' = tech | cerita | steps,beep | O(RM,[-3.4,1.2,6.6],[-2.6,1.2,6],[.2,1.4,-1.2]) fov50 | tech | 38.07s
+// sweep2 | "pemeriksaan biasa tidak menemukannya." → 'pemeriksaan' = tech | glide | beep | O(RM,[2.6,1.5,5.2],[2.4,1.5,4.8],[0,1.3,-1]) fov46 | tech | 39.24s
+// y52 | "Untungnya, tahun 1952" → '1952' = Y.y52 | cerita | timpani | O(RM,[0,2.4,7.6],[0,2.6,6.8],[1,2.2,-3]) fov48 | Y.y52 | 42.64s
+// y52b | "petugas keamanan Amerika menyisir ulang" → 'menyisir' = tech | cerita | - | O(RM,[-1,1.6,3.2],[-.8,1.6,2.8],[.2,1.3,-1]) fov44 | tech | 45.29s
+// y52c | "dengan peralatan khusus..." → 'khusus' = tech | glide | beep | O(RM,[1.2,1.8,3],[1.4,1.8,2.6],[2.6,1.5,-1.6]) fov42 | tech | 47.07s
+// found | "dan menemukannya di dalam ukiran." → 'menemukannya' = seal2 | cerita | screech,crash,clang | O(V(RM.x+1.4,1.05,RM.z-2.6),[1.8,1.1,2.4],[1.2,. fov38 | seal2 | 48.34s
+// sial | "Sialnya... lambang itu sudah" → Opa | opa | whoosh |  | Opa | -
+// seven | "tergantung sekitar tujuh tahun," → 'tujuh' = Y.t7 | cerita | tick | O(SEALW,[-2.4,-1.2,6],[2.4,-1.1,6],[0,-.4,0]) fov44 | Y.t7 | 53.47s
+// seven2 | "melewati beberapa duta besar." → 'duta' = seal | glide | - | O(SEALW,[0,-1.5,7.4],[.3,-1.45,6.8],[-1.2,-1,0]) fov44 | seal | 55.30s
+// game1 | "Bayangkan kartu e-money yang bisa" → Opa | opa | pop | V(0,.03,0)) fov9 | Opa | -
+// game1b | "dibaca tanpa baterai..." → Opa | opa · glide | beep | V(0,.03,0)) fov9 | Opa | -
+// game2 | "cara kerjanya mirip, tapi yang dibaca" → Opa | opa | - | A('isi')+.15,s.t1+.1)),L=DM.clone().add(V(0,.03, fov9 | Opa | -
+// game2b | "isi obrolanmu. Alat itu" → Opa | opa | pop | A('isi')+.15,s.t1+.1)),L=DM.clone().add(V(0,.03, fov9 | Opa | -
+// thing | "dijuluki: The Thing." → 'thing' = Y.thing | cerita | timpani,eerie,whoosh | O(SEALW,[.5,-.5,3.4],[0,-.2,2.3],[0,.1,0]) fov40 | Y.thing | 65.19s
+// final1 | "Karena kadang, hadiah paling tulus..." → Opa | opa | - |  | Opa | -
+// final2 | "adalah yang paling banyak mendengar." → Opa | opa | zap |  | Opa | -
+// end | "" | penutup | - | - | - | -
+// @@EXPOSURE-END
 const S=[[0,'h1'],[A('hadiah'),'h2'],[A('isinya'),'h3'],
   [A('agustus'),'y45'],[A('perang'),'y45b'],[A('di',1),'gift'],[A('menyerahkan'),'gift2'],[A('elang'),'close'],[A('kepada'),'harr'],[A('tanda'),'harr2'],[A('ukiran',2),'hang'],[A('kediaman'),'hang2'],
   [A('masalahnya'),'xray'],[A('rancangan'),'name'],[A('tanpa',1),'nobat'],[A('diam'),'quiet'],[A('sampai',1),'van'],[A('gelombang'),'van2'],[A('barulah'),'talk'],[A('percakapan'),'talk2'],
@@ -139,6 +179,15 @@ const SUBJ={
   sweep:{say:'memancarkan',at:subjBox(tech)}, sweep2:{say:'pemeriksaan',at:subjBox(tech)}, y52:{say:'1952',at:subjBox(Y.y52)}, y52b:{say:'menyisir',at:subjBox(tech)}, y52c:{say:'khusus',at:subjBox(tech)},
   found:{say:'menemukannya',n:2,at:subjBox(seal2)}, seven:{say:'tujuh',at:subjBox(Y.t7)}, seven2:{say:'duta',n:4,at:subjBox(seal)}, thing:{say:'thing',at:subjBox(Y.thing)},
 };
+// QA_OK — ditinjau 6 Des 2026 (contact sheet + frame CAM): temuan qa-clip ini sengaja/positif palsu.
+//   PROP/CHAR = kotak-batas grup yang bertumpuk (deret kendaraan, bangunan latar, benda di dalam tenda/ruang, benda parkir di y −200)
+//   CAM = kamera di dalam kotak-batas grup besar (interior sengaja: tenda, kabin, terowongan; atau grup latar), frame dicek bersih
+//   EDGE = figuran di tepi frame pada shot rapat, bukan subjek
+const QA_OK={'*':[],
+  gift2:["EDGE char:pioneer"],
+  harr2:["EDGE char:pioneer"],
+  seven2:["EDGE char:suit"],
+  y52b:["EDGE char:tech"]};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>{S.radio(w,1.2);S.zap(w+.6);S.heartbeat(w+.2,2,.6)}],[A('hadiah'),(S,w)=>{S.hum(w,1.6,.8);S.whoosh(w)}],[A('sadap',1),(S,w)=>S.thud(w,.8)],[A('isinya'),(S,w)=>S.pop(w)],

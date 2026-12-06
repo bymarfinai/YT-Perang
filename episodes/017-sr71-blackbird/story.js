@@ -52,6 +52,45 @@ MUSIC_MODE='march';PRESET_B='desert';
 const PROPER=new Set(['lockheed','sr-71','blackbird','jp-7']);
 const FIX={'es':'S','ar':'R','je':'J','pe':'P','blekberd':'Blackbird','lokhid':'Lockheed'};
 const t_hookEnd=A('tahun',1);
+// @@EXPOSURE — exposure sheet (tools/exposure.mjs; ditulis ulang otomatis, jangan diedit manual)
+// id | Narasi → Layar | Aksi | Suara | Kamera | Subjek | Momen puncak
+// h1 | "Pesawat ini bocor bensin di" → 'bocor' = bb | flash-forward | splash,click | BC([4.6,-1.05,6.4],[3.6,-1.1,5.2],[0,-.5,0],40) | bb | 0.92s
+// h1b | "landasan..." → 'landasan' = bb | glide | - | BC([2.6,-1.4,3.6],[2.2,-1.45,3.0],[0,-1.6,1.2],… | bb | 1.96s
+// h2 | "dan itu" → 'itu' = bb | cerita | jet,whoosh | BC([16,1.6,16],[19,3.2,20],[-1,.4,0],44) | bb | 3.24s
+// h3 | "disengaja." → Opa | opa | - | HOSTCAM (Opa) | Opa | -
+// y60 | "Tahun 60-an," → '60-an' = bbH | cerita | timpani | O(HG,[9,2.4,14],[7,2.6,11],[0,2,-4]) fov46 | bbH | 4.68s
+// y60b | "Lokhid membangun pesawat mata-mata" → 'pesawat' = bbH | glide | - | O(HG,[-6,1.8,10],[-5,2,8.5],[0,1.6,-4]) fov44 | bbH | 6.44s
+// y60c | "Es Ar tujuh puluh satu Blekberd." → 'blekberd' = bbH | cerita | - | O(HG,[4,1.2,6],[3.4,1.3,5],[0,1.4,-6]) fov44 | bbH | 8.84s
+// mach | "Terbang lebih dari tiga kali kecepatan suara," → 'kecepatan' = bb | cerita | jet,whoosh,thud | BC([-18,3,10],[-6,2.5,10],[2,0,0],46) | bb | 11.28s
+// alt | "di ketinggian sekitar dua puluh empat kilomet…" → 'ketinggian' = bb | cerita | beep | BC([10,14,22],[12,16,26],[0,-2,0],48) | bb | 12.48s
+// prob | "Masalahnya, di kecepatan itu gesekan udara" → Opa | opa | whoosh | HOSTCAM (Opa) | Opa | -
+// heat | "memanaskan kulit pesawat sampai ratusan deraj…" → 'memanaskan' = bb | cerita | static | BC([7,2,9],[5.5,1.6,7.5],[0,0,0],40) | bb | 17.72s
+// expand | "Logam titaniumnya memuai, dan" → 'titaniumnya' = bb | cerita | creak | BC([0,7,44],[0,6.5,40],[0,.5,0],40) | bb | 20.92s
+// expand2 | "badannya memanjang beberapa sentimeter." → 'memanjang' = bb | glide | - | BC([12,2,14],[10,2,12],[0,0,0],40) | bb | 22.96s
+// sol | "Solusinya? Panel-panelnya sengaja dipasang lo…" → Opa | opa | clang | HOSTCAM (Opa) | Opa | -
+// gaps | "Di darat ada celah, jadi" → 'celah' = bb | cerita | - | BC([-8.2,-1.45,.9],[-7.4,-1.45,.9],[0,-1.2,.9],… | bb | 28.56s
+// gaps2 | "bahan bakar menetes ke landasan." → 'menetes' = bb | glide | splash,click,bubbles | BC([1.6,-1.2,4],[1.4,-1.25,3.4],[0,-1.6,1.4],34) | bb | 30.04s
+// seal | "Baru setelah panas di udara," → 'panas' = bb | cerita | - | BC([6,3,10],[4,2.6,8.6],[0,.2,0],40) | bb | 32.04s
+// seal2 | "panel merapat sempurna." → 'merapat' = bb | glide | clang | BC([-4,1.6,7],[-3.4,1.4,6],[0,0,0],40) | bb | 33.40s
+// jp7 | "Bahan bakarnya pun khusus, Je Pe tujuh," → 'khusus' = XST | cerita | - | O(Z,[3.75,1.85,10.6],[3.72,1.83,10.3],[3.5,1.45, fov40 | XST | 35.36s
+// jp7b | "yang sangat sulit terbakar." → 'terbakar' = XST | glide | pop,splash,steam | O(Z,[3.35,1.7,9.6],[3.37,1.68,9.4],[3.5,1.45,8.0 fov40 | XST | 38.04s
+// takeoff | "Jadi Es Ar tujuh puluh satu lepas landas deng…" → 'lepas' = bb | cerita | jet,whoosh | BC([-14,1.6,12],[-10,2.2,13],[2,.6,0],48) | bb | 40.44s
+// takeoff2 | "tangki terisi sebagian," → 'sebagian' = bb | cerita | - | BC([10,2,14],[8,2.4,12],[0,0,0],46) | bb | 42.12s
+// refuel | "lalu langsung isi bensin di udara" → 'bensin' = bb | cerita | - | - | bb | 44.00s
+// refuel2 | "dari pesawat tanker." → 'tanker' = tanker | glide | clang | Pos(t) fov46 | tanker | 45.48s
+// speed | "Untungnya, kecepatan itu jadi senjata." → 'senjata' = bb | cerita | timpani | BC([14,1.5,-9],[10,1,-8],[0,0,0],44) | bb | 48.00s
+// sam | "Lebih dari empat ribu rudal ditembakkan ke ar…" → 'rudal' = MISS | cerita | whoosh | BC([-52,-32,30],[-48,-29,28],[-22,-12,0],50) | MISS | 49.96s
+// sam2 | "dan tidak satu pun kena." → 'kena' = bb | glide | thud | BC([20,4,24],[18,4,22],[-10,-4,0],50) | bb | 52.84s
+// ngebut | "Cara menghindarnya? Cukup ngebut." → 'ngebut' = bb | cerita | jet,whoosh | BC([-14,.6,6],[-26,.8,9],[0,0,0],42) | bb | 54.52s
+// sial | "Sialnya..." → Opa | opa | whoosh | HOSTCAM (Opa) | Opa | -
+// cost | "biaya operasinya mahal sekali, dan" → 'mahal' = bbH | cerita | - | O(HG,[-8,2,12],[-7,2,10.5],[0,2,-4]) fov46 | bbH | 57.16s
+// retire | "akhir tahun 90-an armadanya pensiun." → 'pensiun' = bbH | cerita | thud | O(HG,[0,2.2,15],[0,2.3,13],[0,1.8,-4]) fov44 | bbH | 60.20s
+// game1 | "Bayangkan celana yang kebesaran di toko..." → Opa | opa | pop | HOSTCAM (Opa) | Opa | -
+// game2 | "tapi pas setelah dipakai lari maraton." → Opa | opa | pop,whoosh | HOSTCAM (Opa) | Opa | -
+// final1 | "Karena kadang, yang kelihatan seperti cacat..." → Opa | opa | - | HOSTCAM (Opa) | Opa | -
+// final2 | "justru bagian dari rencana." → Opa | opa | - | O(Z,[3.3,1.85,12.2],[3.25,1.85,12.0],[2.95,1.95, fov36 | Opa | -
+// end | "" | penutup | - | - | - | -
+// @@EXPOSURE-END
 const S=[[0,'h1'],[A('landasan'),'h1b'],[A('dan',1),'h2'],[A('disengaja'),'h3'],
   [A('tahun',1),'y60'],[A('lokhid'),'y60b'],[A('es',1),'y60c'],[A('terbang'),'mach'],[A('di',2),'alt'],[A('masalahnya'),'prob'],[A('memanaskan'),'heat'],[A('logam'),'expand'],[A('badannya'),'expand2'],
   [A('solusinya'),'sol'],[A('darat')-.25,'gaps'],[A('bahan',1),'gaps2'],[A('baru'),'seal'],[A('panel'),'seal2'],[A('bahan',2),'jp7'],[A('yang',1),'jp7b'],[A('jadi',2),'takeoff'],[A('tangki'),'takeoff2'],[A('lalu'),'refuel'],[A('dari',2),'refuel2'],
@@ -128,6 +167,12 @@ const SUBJ={
   takeoff:{say:'lepas',at:subjBox(bb)}, takeoff2:{say:'sebagian',at:subjBox(bb)}, refuel:{say:'bensin',n:2,at:subjBox(bb)}, refuel2:{say:'tanker',at:subjBox(tanker)}, speed:{say:'senjata',at:subjBox(bb)},
   sam:{say:'rudal',at:subjBox(...MISS)}, sam2:{say:'kena',at:subjBox(bb)}, ngebut:{say:'ngebut',at:subjBox(bb)}, cost:{say:'mahal',at:subjBox(bbH)}, retire:{say:'pensiun',at:subjBox(bbH)},
 };
+// QA_OK — ditinjau 6 Des 2026 (contact sheet + frame CAM): temuan qa-clip ini sengaja/positif palsu.
+//   PROP/CHAR = kotak-batas grup yang bertumpuk (deret kendaraan, bangunan latar, benda di dalam tenda/ruang, benda parkir di y −200)
+//   CAM = kamera di dalam kotak-batas grup besar (interior sengaja: tenda, kabin, terowongan; atau grup latar), frame dicek bersih
+//   EDGE = figuran di tepi frame pada shot rapat, bukan subjek
+const QA_OK={'*':["PROP fuelTank@42,0,-52 × fuelTank@36,0,-53"],
+  y60b:["EDGE char:engineer"]};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>{S.splash(w+.2);S.click(w+.6);S.click(w+1.1)}],[A('dan',1),(S,w)=>{S.jet(w,2);S.whoosh(w)}],[A('tahun',1),(S,w)=>S.timpani(w)],[A('blackbird'),(S,w)=>S.clang(w,500,.3)],

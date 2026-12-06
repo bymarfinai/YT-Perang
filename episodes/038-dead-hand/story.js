@@ -77,6 +77,50 @@ const t_hookEnd=A('pernah');
    still  | konsol bunker berdebu masih berkedip, "MASIH ADA?" | bip | dorong pelan | lampu | "sekarang"
    final1 | Opa: senjata buat bikin takut | detak | hostCam | Opa | "takut"
    final2 | LOOP: bunker kosong berkedip (= frame pertama) | bip pelan | dorong pelan | tombol | akhir = awal */
+// @@EXPOSURE — exposure sheet (tools/exposure.mjs; ditulis ulang otomatis, jangan diedit manual)
+// id | Narasi → Layar | Aksi | Suara | Kamera | Subjek | Momen puncak
+// hroc | "Gimana caranya ngebales serangan..." → 'ngebales' = CR | flash-forward | hum,beep | Pos(t) fov44 | CR | 0.84s
+// hemp | "kalau semua orangnya" → 'orangnya' = CH | cerita | rumble,ping |  | CH | 3.13s
+// h3 | "udah gak ada?" → Opa | opa | heartbeat | HOSTCAM (Opa) | Opa | -
+// y80 | "Pernah dulu, tahun delapan puluhan." → 'delapan' = Y.y80 | cerita | wind | ISO(V(DT.x+.1,HTOP+.02,DT.z),1.0) | Y.y80 | 6.03s
+// cold | "Perang Dingin lagi panas-panasnya." → 'perang' = mapG | glide | timpani | ISO(V(DT.x-.05,HTOP+.02,DT.z-.03),.78) | mapG | 7.27s
+// fear | "Soviet takut satu hal:" → 'soviet' = offs | cerita | hum | O(BU,[2.6,1.6,2.4],[2.2,1.6,2],[-.4,1.4,-1.6]) fov42 | offs | 9.45s
+// fear1b | "pemimpinnya" → 'pemimpinnya' = offs[1] | glide | - | O(BU,[.65,1.68,.5],[.55,1.66,.25],[0,1.58,-1.2]) fov38 | offs[1] | 11.13s
+// fear2 | "dihabisi duluan," → 'dihabisi' = offs[1] | cerita | - | O(BU,[1.7,1.7,1.7],[1.5,1.68,1.45],[-.5,1.45,-1. fov50 | offs[1] | 11.75s
+// fear3 | "terus gak ada lagi yang bisa nyuruh balas." → 'nyuruh' = CH | cerita | - | O(BU,[-.1,1.25,1.5],[-.05,1.2,1.15],[-.9,.6,-1.4 fov40 | CH | 14.61s
+// q | "Terus mereka bikin apa?" → Opa | opa | pop | HOSTCAM (Opa) | Opa | -
+// name | "Sistem namanya Perimeter." → 'perimeter' = Y.peri | cerita | timpani | O(BU,[1.8,1.5,2.6],[1.4,1.6,2.1],[0,1.7,-2.4]) fov44 | Y.peri | 18.28s
+// name2 | "Orang Barat nyebutnya Ded Hen." → 'ded' = Y.dead | cerita | timpani | O(BU,[-.6,2.0,2.0],[-.4,2.2,1.5],[0,2.5,-2]) fov46 | Y.dead | 20.41s
+// hand | "Tangan orang mati." → 'tangan' = BTN,offs[0] | cerita | - | P3([BU.x+2.05,1.45,BU.z+.45],[BU.x+1.9,1.4,BU.z… fov40 | BTN,offs[0] | 21.29s
+// sensors | "Cara kerjanya: sensor di" → 'sensor' = mapG | cerita | beep | ISO(V(DT.x+.1,HTOP+.02,DT.z),1.0) | mapG | 23.86s
+// sensors1b | "seluruh negeri ngukur getaran tanah," → 'seluruh' = mapG | glide | - | ISO(V(DT.x+.12,HTOP+.02,DT.z+.02),.85) | mapG | 24.48s
+// sensors2 | "radiasi, sama tekanan udara." → 'radiasi' = mapG | cerita | - | ISO(V(DT.x+.2,HTOP+.02,DT.z-.05),.62) | mapG | 26.67s
+// trig | "Kalau ada tanda ledakan nuklir..." → 'ledakan' = mapG | cerita | - | MatrixWorld(true) | mapG | 29.70s
+// cut | "dan hubungan ke Moskow putus..." → 'moskow' = mapG | glide | - | ISO(V(DT.x-.15,HTOP+.02,DT.z+.0),.55) | mapG | 32.12s
+// bunker | "...perwira jaga di bunker bisa" → 'perwira' = offs[0] | cerita | steps |  | offs[0] | 33.48s
+// key | "ngeluarin roket komando." → 'ngeluarin' = KEY | cerita | - | P3([L.x+1.25,1.95,L.z+1.6],[L.x+1.1,1.85,L.z+1.… fov26 | KEY | 35.16s
+// rocket | "Roket ini terbang" → 'terbang' = CR | cerita | rumble | Pos(t) fov40 | CR | 37.47s
+// rocket1b | "ngelintasin negara," → 'ngelintasin' = CR | glide | - | Pos(t) fov34 | CR | 37.91s
+// rocket2 | "sambil nyiarin perintah" → 'nyiarin' = CR | cerita | - | Pos(t) fov36 | CR | 39.48s
+// silo | "tembak ke rudal-rudal lain." → 'rudal-rudal' = SILOS | cerita | - | P3([SL.x+18,3,SL.z+2],[SL.x+16,3.6,SL.z-1],sp) fov44 | SILOS | 41.04s
+// lucky | "Untungnya, Soviet gak percaya mesin sepenuhny…" → Opa | opa | pop | HOSTCAM (Opa) | Opa | -
+// human | "Keputusan terakhir tetap di tangan manusia." → 'tangan' = BTN,offs[0] | cerita | heartbeat,timpani | P3([L.x-.8,L.y+.75,L.z+1.2],[L.x-.6,L.y+.6,L.z+… | BTN,offs[0] | 46.96s
+// sial | "Sialnya..." → Opa | opa | creak | O(BU,[-1,1.6,-.2],[-.8,1.6,.2],[3.4,1.6,2.2]) fov44 | Opa | -
+// vault | "sistemnya dirahasiain." → 'dirahasiain' = VAULT | cerita | - | O(BU,[-1,1.6,-.2],[-.8,1.6,.2],[3.4,1.6,2.2]) fov44 | VAULT | 49.73s
+// kok | "Kok sial?" → Opa | opa | pop | HOSTCAM (Opa) | Opa | -
+// game | "Bayangin punya anjing galak buat" → 'anjing' = dogH | cerita | growl | P3([HS.x+8,1.6,HS.z+12],[HS.x+7,1.6,HS.z+10.6],… fov44 | dogH | 52.48s
+// game1b | "jaga rumah..." → 'rumah' = houseD | glide | - | P3([HS.x+10,2.3,HS.z+16],[HS.x+9,2.2,HS.z+14.6]… fov46 | houseD | 53.85s
+// game2 | "tapi gak pasang tulisan awas anjing." → 'tulisan' = signB | cerita | wind | P3([HS.x+3,1.7,HS.z+10],[HS.x+2.6,1.7,HS.z+9.2]… fov42 | signB | 55.78s
+// thief | "Malingnya gak takut," → 'malingnya' = thief | cerita | - | V(tx-1.5,1.6,tz+6.5) fov44 | thief | 57.29s
+// thief2 | "karena gak tahu." → 'tahu' = thief | glide | - | V(tx+2.2,1.5,tz+3.0) fov38 | thief | 59.26s
+// y93 | "Dunia baru tahu tahun 1993," → '1993' = paper93 | cerita | growl,paper,timpani | ISO(V(DT.x+.15,HTOP+.02,DT.z+.04),1.0) | paper93 | 61.25s
+// bubar | "setelah Soviet bubar." → 'bubar' = paper93 | glide | - | ISO(V(DT.x+.15,HTOP+.02,DT.z+.04),.55) | paper93 | 63.52s
+// still | "Dan menurut banyak sumber, sistem ini..." → 'sistem' = CON | cerita | hum,beep | O(BU,[.3,2.3,3.6],[.2,2.15,2.9],[0,.9,-2.4]) fov50 | CON | 65.88s
+// still2 | "masih ada sampai sekarang." → 'masih' = BTN | glide | beep | O(BU,[1.55,1.4,-.6],[1.4,1.35,-.9],[.9,.95,-2.3] fov36 | BTN | 67.14s
+// final1 | "Senjata buat bikin musuh takut..." → Opa | opa | heartbeat | HOSTCAM (Opa) | Opa | -
+// final2 | "tapi musuhnya gak dikasih tahu." → Opa | opa | beep |  | Opa | -
+// end | "" | penutup | - | - | - | -
+// @@EXPOSURE-END
 const S=[[0,'hroc'],[A('kalau',1),'hemp'],[A('udah'),'h3'],
   [A('pernah'),'y80'],[A('perang',1),'cold'],[A('soviet',1),'fear'],[A('pemimpinnya'),'fear1b'],[A('dihabisi'),'fear2'],[A('terus',1),'fear3'],[A('terus',2),'q'],
   [A('sistem',1),'name'],[A('orang',1),'name2'],[A('tangan',1),'hand'],
@@ -160,6 +204,14 @@ const SUBJ={
   game:{say:'anjing',at:subjBox(dogH)}, game1b:{say:'rumah',at:subjBox(houseD)}, game2:{say:'tulisan',at:subjBox(signB)}, thief:{say:'malingnya',at:subjBox(thief)}, thief2:{say:'tahu',at:subjBox(thief)},
   y93:{say:'1993',at:subjBox(paper93)}, bubar:{say:'bubar',at:subjBox(paper93)}, still:{say:'sistem',n:2,at:subjBox(CON)}, still2:{say:'masih',at:subjBox(BTN)},
 };
+// QA_OK — ditinjau 6 Des 2026 (contact sheet + frame CAM): temuan qa-clip ini sengaja/positif palsu.
+//   PROP/CHAR = kotak-batas grup yang bertumpuk (deret kendaraan, bangunan latar, benda di dalam tenda/ruang, benda parkir di y −200)
+//   CAM = kamera di dalam kotak-batas grup besar (interior sengaja: tenda, kabin, terowongan; atau grup latar), frame dicek bersih
+//   EDGE = figuran di tepi frame pada shot rapat, bukan subjek
+const QA_OK={'*':[],
+  fear1b:["EDGE char:soviet"],
+  human:["EDGE char:soviet"],
+  key:["EDGE char:soviet"]};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>{S.hum(w,2.4,.6);S.beep(w+.5,880,.3);S.beep(w+1,880,.3);S.beep(w+1.5,1100,.45)}],[A('kalau',1),(S,w)=>{S.rumble(w,2.4,1);S.ping(w+.6);S.ping(w+1.1)}],[A('udah'),(S,w)=>S.heartbeat(w,2,.5)],

@@ -116,6 +116,50 @@ MUSIC_MODE='comic';PRESET_B='desert';
 const PROPER=new Set(['amerika','lytle','adams','gedung','putih','jepang','carlsbad','new','mexico','angkatan','laut','proyek','x-ray']);
 const FIX={'eks':'X','rei':'Ray','laitel':'Lytle','edems':'Adams','karlsbed':'Carlsbad','nyu':'New','meksiko':'Mexico'};
 const t_hookEnd=A('tahun',1);
+// @@EXPOSURE — exposure sheet (tools/exposure.mjs; ditulis ulang otomatis, jangan diedit manual)
+// id | Narasi → Layar | Aksi | Suara | Kamera | Subjek | Momen puncak
+// h1 | "Amerika pernah membakar pangkalannya sendiri.…" → 'membakar' = BX([-6,0,-10],[6,7,2]) | flash-forward | whoosh,thud | O(Z,[-3,2.2,16],[1,2.8,14],[0,3.4,-4]) fov50 | BX([-6,0,-10],[6,7,2]) | 1.12s
+// h2 | "pakai kelelawar." → Opa | opa | squawk,whoosh | O(Z,[1.4,2.2,14.2],[1.2,2.2,13.8],[1.9,2.0,7]) fov46 | Opa | -
+// y42 | "Tahun 1942," → '1942' = Y.y42 | cerita | timpani | O(GB,[-12,3,34],[-10,3.2,31],[0,7,0]) fov48 | Y.y42 | 4.52s
+// dentist | "seorang dokter gigi bernama Laitel Edems" → 'dokter' = chair | cerita | - | O(DO,[-1.6,1.6,4.6],[-1.4,1.6,4.2],[.4,1.4,-.6]) fov42 | chair | 6.60s
+// letter | "menulis surat ke" → 'surat' = letterCard | glide | scrape | O(DO,[-2.2,1.85,3.8],[-2.2,1.85,3.5],[-2.2,1.8,. fov40 | letterCard | 8.92s
+// gov | "Gedung Putih." → 'gedung' = gov | cerita | - | O(GB,[4,2.2,28],[3,2.6,25],[0,4.6,0]) fov46 | gov | 9.35s
+// idea | "Idenya: tempelkan" → Opa | opa | pop | HOSTCAM() | Opa | -
+// strap | "bom api kecil di" → 'api' = heroBat | cerita | click | O(DO,[-1.3,1.55,2.9],[-1.4,1.5,2.6],[-2.5,1.15,. fov36 | heroBat | 11.64s
+// swarm | "jutaan kelelawar," → 'jutaan' = swarmG | cerita | squawk | O(Z,[0,1.5,18],[0,1.6,17],[0,20,-14]) fov56 | swarmG | 12.36s
+// drop | "lalu lepaskan di atas" → 'lepaskan' = bomber | cerita | whoosh | - | bomber | 13.88s
+// plan | "kota-kota Jepang yang banyak bangunan kayu." → 'kota-kota' = TOWNM | cerita | pop | O(Z,[3.45,2.3,9.8],[3.4,2.15,9.4],[3.4,.95,7.2]) fov40 | TOWNM | 14.76s
+// roof | "Kelelawar akan bersembunyi di atap-atap..." → 'atap-atap' = TOWNM | cerita | squawk | O(Z,[3.75,1.75,8.75],[3.7,1.7,8.5],[3.4,.98,7.2] fov40 | TOWNM | 18.44s
+// burnplan | "lalu terbakar." → 'terbakar' = TOWNM | glide | whoosh | O(Z,[3.1,1.65,8.6],[3.15,1.6,8.4],[3.4,.98,7.2]) fov38 | TOWNM | 19.56s
+// odd | "Anehnya, idenya" → Opa | opa · glide | - | HOSTCAM() | Opa | -
+// stamp | "disetujui." → 'disetujui' = stamp | cerita | thud,clang,stamp | O(Z,[3.55,1.75,8.6],[3.5,1.7,8.4],[3.4,.95,7.2]) fov40 | stamp | 21.72s
+// cave | "Kelelawar ditangkap dari gua," → 'gua' = BX([CV.x-6,0,CV.z-6],[C… | cerita | squawk | O(CV,[-6,3,24],[-5,3.2,22],[0,4,-2]) fov48 | BX([CV.x-6,0,CV.z-6],[C… | 23.80s
+// cool | "didinginkan supaya tidur, lalu" → 'didinginkan' = icebox | cerita | pop,hum | O(Z,[3.6,1.7,8.6],[3.55,1.66,8.4],[3.4,1.02,7.2] fov40 | icebox | 24.39s
+// tray | "dimasukkan ke tabung bom bersusun seperti" → 'dimasukkan' = can | glide | creak | O(V(-13,0,13),[3.2,2.6,3.8],[2.8,2.4,3.4],[0,1.4 fov40 | can | 26.12s
+// ice | "cetakan es batu." → 'cetakan' = BX([3.3,.9,7.05],[3.6,1… | cerita | tick | O(Z,[3.5,1.8,8.7],[3.45,1.75,8.45],[3.45,.95,7.2 fov40 | BX([3.3,.9,7.05],[3.6,1… | 28.20s
+// y43 | "Mei 1943," → 'mei' = BX([-6,0,-8],[6,6,0]) | cerita | timpani | O(Z,[-10,4,26],[-8,4,23],[0,4.6,-4]) fov48 | BX([-6,0,-8],[6,6,0]) | 29.40s
+// test | "uji coba di Karlsbed, Nyu Meksiko." → 'karlsbed' = boss | cerita | - | O(Z,[4.4,1.9,11.6],[4.1,1.9,11],[.4,1.3,1.6]) fov44 | boss | 32.20s
+// loose | "Beberapa kelelawar bersenjata lepas." → 'lepas' = tank | glide | creak,squawk | O(Z,[2.6,1.3,7.4],[2.3,1.5,6.8],[0,1.9,1]) fov48 | tank | 35.16s
+// fly | "Mereka terbang..." → 'terbang' = tank | cerita | whoosh | O(Z,[6,3,9],[4,3.4,8],[-5,2.6,-1]) fov48 | tank | 36.04s
+// hide | "lalu bersembunyi di bawah" → 'bersembunyi' = tank | glide | - | O(Z,[-1,1.6,7],[-1.4,1.6,6.2],[-6,1.4,-2]) fov44 | tank | 37.00s
+// tank | "tangki bahan bakar dan" → 'tangki' = tank | glide | pop | O(Z,[-3.6,1.1,4.6],[-3.9,1.05,4.2],[-7,.6,-2.2]) fov40 | tank | 37.92s
+// barrack | "barak pangkalan." → 'barak' = BX([5,0,-6],[10,4,-1]) | cerita | pop | O(Z,[9.2,1.6,2.4],[9.0,1.7,2.0],[7,3,-3.6]) fov42 | BX([5,0,-6],[10,4,-1]) | 39.00s
+// ignite | "Untungnya, ide itu terbukti bisa membakar." → 'terbukti' = tank | glide | thud,timpani | O(Z,[-1,1.8,9],[-.6,2,8],[-6,2.4,-2.4]) fov44 | tank | 41.44s
+// sial | "Sialnya..." → Opa | opa · glide | whoosh | HOSTCAM() | Opa | -
+// burn | "yang terbakar pangkalan sendiri." → 'terbakar' = BX([-6,0,-6],[6,6,2]) | cerita | thud,wail | O(Z,[0,3,20],[-1,3.6,18],[0,3,-3]) fov50 | BX([-6,0,-6],[6,6,2]) | 44.12s
+// dog | "Bayangkan melatih anjing buat" → Opa | opa · glide | pop,dog |  | Opa | -
+// thief | "menangkap maling..." → Opa | opa | - |  | Opa | -
+// bite | "malah menggigit sandal sendiri." → Opa | opa · glide | squawk,dog,growl | O(Z,[3.5,1.6,14.0],[3.45,1.6,13.6],[3.4,1.2,8.4] fov40 | Opa | -
+// navy | "Proyeknya diteruskan Angkatan Laut dengan nama" → 'angkatan' = adm | cerita | - | O(Z,[14.6,1.7,14.4],[14.4,1.7,14],[12.4,1.5,8.6] fov48 | adm | 51.24s
+// xray | "Proyek Eks Rei, dan dalam" → 'eks' = Y.xr | glide | pop,paper | O(Z,[12.9,1.8,13.4],[12.85,1.8,13.0],[12.5,1.55, fov40 | Y.xr | 53.00s
+// mock | "tes ternyata efektif. Tapi" → 'tes' = BX([MV.x-6,0,MV.z-6],[M… | cerita | thud,beep | O(MV,[10,3,18],[8,3.4,16],[2,2,0]) fov46 | BX([MV.x-6,0,MV.z-6],[M… | 54.20s
+// y44 | "tahun 1944" → '1944' = BX([-6,0,-8],[6,6,0]) | cerita | timpani | O(Z,[0,3,22],[0,3.4,20],[0,5,-4]) fov48 | BX([-6,0,-8],[6,6,0]) | 56.60s
+// cancel | "dibatalkan, kalah cepat dengan" → 'dibatalkan' = adm | glide | thud,clang |  | adm | 58.12s
+// atom | "proyek lain: bom atom." → 'atom' = adm,ATOM | cerita | timpani,whoosh | O(Z,[13.2,1.9,14.8],[13.15,1.9,14.4],[12.5,1.5,8 fov48 | adm,ATOM | 61.00s
+// final1 | "Karena kadang, ide paling gila..." → Opa | opa · glide | - | HOSTCAM() | Opa | -
+// final2 | "justru hampir berhasil." → Opa | opa | - | O(Z,[3.3,1.85,12.2],[3.25,1.85,12.0],[2.95,1.95, fov36 | Opa | -
+// end | "" | penutup | - | - | - | -
+// @@EXPOSURE-END
 const S=[[0,'h1'],[A('pakai'),'h2'],
   [A('tahun',1),'y42'],[A('seorang'),'dentist'],[A('menulis'),'letter'],[A('gedung'),'gov'],[A('idenya',1),'idea'],[A('bom',1),'strap'],[A('jutaan'),'swarm'],[A('lalu',1),'drop'],
   [A('kota-kota'),'plan'],[A('kelelawar',3),'roof'],[A('lalu',2),'burnplan'],[A('anehnya'),'odd'],[A('disetujui'),'stamp'],[A('kelelawar',4),'cave'],[A('didinginkan'),'cool'],[A('dimasukkan'),'tray'],[A('cetakan'),'ice'],
@@ -189,6 +233,12 @@ const SUBJ={
   barrack:{say:'barak',at:BX([5,0,-6],[10,4,-1])}, ignite:{say:'terbukti',at:subjBox(tank)}, burn:{say:'terbakar',n:2,at:BX([-6,0,-6],[6,6,2])}, navy:{say:'angkatan',at:subjBox(adm)}, xray:{say:'eks',at:subjBox(Y.xr)},
   mock:{say:'tes',at:BX([MV.x-6,0,MV.z-6],[MV.x+6,6,MV.z+6])}, y44:{say:'1944',at:BX([-6,0,-8],[6,6,0])}, cancel:{say:'dibatalkan',at:subjBox(adm)}, atom:{say:'atom',at:subjBox(adm,ATOM)},
 };
+// QA_OK — ditinjau 6 Des 2026 (contact sheet + frame CAM): temuan qa-clip ini sengaja/positif palsu.
+//   PROP/CHAR = kotak-batas grup yang bertumpuk (deret kendaraan, bangunan latar, benda di dalam tenda/ruang, benda parkir di y −200)
+//   CAM = kamera di dalam kotak-batas grup besar (interior sengaja: tenda, kabin, terowongan; atau grup latar), frame dicek bersih
+//   EDGE = figuran di tepi frame pada shot rapat, bukan subjek
+const QA_OK={'*':["PROP Group@0,0,1 × bat@0,0,1", "PROP Group@17,0,3 × desk@13,0,8", "PROP Group@7,0,-6 × bat@0,4,-8", "PROP Group@7,0,-6 × bat@1,4,-8", "PROP Group@7,0,-6 × bat@6,3,-3", "PROP Group@7,0,-6 × bat@6,3,-4", "PROP Group@7,0,-6 × bat@7,3,-4", "PROP Group@7,0,-6 × bat@8,3,-4", "PROP Mesh@0,0,0 × bat@-0,2,89", "PROP Mesh@0,0,0 × bat@-1,2,89", "PROP Mesh@0,0,0 × bat@2,2,89", "PROP bat@-0,5,93 × bat@-0,4,93", "PROP bat@-1,5,-1 × bat@-2,5,-0", "PROP bat@-10,1,-3 × bat@-10,1,-3", "PROP bat@-2,2,-3 × bat@-3,2,-1", "PROP bat@-2,4,-2 × bat@-1,4,-3", "PROP bat@-2,5,-1 × bat@-2,5,-1", "PROP bat@-2,5,-2 × bat@-1,5,-3", "PROP bat@-2,5,-2 × bat@-2,5,-3", "PROP bat@-3,5,-1 × bat@-2,5,-1", "PROP bat@-3,5,-1 × bat@-3,5,-1", "PROP bat@-3,5,-2 × bat@-2,6,-3", "PROP bat@-3,6,-2 × bat@-2,6,-3", "PROP bat@-3,6,-2 × bat@-3,5,-2", "PROP bat@-4,2,-5 × bat@-6,2,-5", "PROP bat@-4,5,-2 × bat@-4,4,-2", "PROP bat@-4,5,-2 × bat@-5,4,-1", "PROP bat@-6,1,-2 × bat@-6,1,-2", "PROP bat@-6,1,-2 × bat@-7,1,-3", "PROP bat@-6,1,-3 × bat@-6,1,-3", "PROP bat@-7,1,-3 × bat@-7,1,-3", "PROP bat@-8,1,-3 × bat@-8,1,-4", "PROP bat@0,4,92 × bat@0,4,91", "PROP bat@0,7,98 × bat@-0,7,98", "PROP bat@6,3,-4 × bat@6,3,-4", "PROP bat@8,3,-4 × bat@8,3,-4", "PROP fuelTank@-7,0,-3 × bat@-10,1,-3", "PROP fuelTank@-7,0,-3 × bat@-10,1,-4", "PROP fuelTank@-7,0,-3 × bat@-2,2,-3", "PROP fuelTank@-7,0,-3 × bat@-3,2,-1", "PROP fuelTank@-7,0,-3 × bat@-3,2,-2", "PROP fuelTank@-7,0,-3 × bat@-3,2,-3", "PROP fuelTank@-7,0,-3 × bat@-3,3,-2", "PROP fuelTank@-7,0,-3 × bat@-4,1,-3", "PROP fuelTank@-7,0,-3 × bat@-4,2,-1", "PROP fuelTank@-7,0,-3 × bat@-4,2,-2", "PROP fuelTank@-7,0,-3 × bat@-4,2,-3", "PROP fuelTank@-7,0,-3 × bat@-4,2,-5", "PROP fuelTank@-7,0,-3 × bat@-4,3,-2", "PROP fuelTank@-7,0,-3 × bat@-4,3,-3", "PROP fuelTank@-7,0,-3 × bat@-5,1,-3", "PROP fuelTank@-7,0,-3 × bat@-5,1,-4", "PROP fuelTank@-7,0,-3 × bat@-5,2,-2", "PROP fuelTank@-7,0,-3 × bat@-5,2,-3", "PROP fuelTank@-7,0,-3 × bat@-5,3,-2", "PROP fuelTank@-7,0,-3 × bat@-6,1,-2", "PROP fuelTank@-7,0,-3 × bat@-6,1,-3", "PROP fuelTank@-7,0,-3 × bat@-6,2,-2", "PROP fuelTank@-7,0,-3 × bat@-6,2,-3", "PROP fuelTank@-7,0,-3 × bat@-7,1,-2", "PROP fuelTank@-7,0,-3 × bat@-7,1,-3", "PROP fuelTank@-7,0,-3 × bat@-8,1,-2", "PROP fuelTank@-7,0,-3 × bat@-8,1,-3", "PROP fuelTank@-7,0,-3 × bat@-8,1,-4", "PROP fuelTank@-7,0,-3 × bat@-9,1,-3", "PROP fuelTank@-7,0,-3 × bat@-9,1,-4"],
+  loose:["EDGE char:gi"]};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>{S.whoosh(w);S.thud(w+.3,.8)}],[A('pakai'),(S,w)=>{S.squawk(w);S.whoosh(w+.2)}],[t_hookEnd-.05,(S,w)=>S.whoosh(w)],[A('1942'),(S,w)=>S.timpani(w)],[A('menulis'),(S,w)=>S.scrape(w,.6)],

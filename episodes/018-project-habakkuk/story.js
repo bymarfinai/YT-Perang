@@ -79,6 +79,44 @@ MUSIC_MODE='march';PRESET_B='storm';
 const PROPER=new Set(['inggris','jerman','sekutu','samudra','atlantik','geoffrey','pyke','pykrete','agustus','quebec','lord','mountbatten','amerika','kanada']);
 const FIX={'jefri':'Geoffrey','mauntbeten':'Mountbatten','kebek':'Quebec','paik':'Pyke','paikrit':'pykrete','pykrit':'pykrete','mountbaten':'Mountbatten','kuebek':'Quebec'};
 const t_hookEnd=A('tahun');
+// @@EXPOSURE — exposure sheet (tools/exposure.mjs; ditulis ulang otomatis, jangan diedit manual)
+// id | Narasi → Layar | Aksi | Suara | Kamera | Subjek | Momen puncak
+// h1 | "Inggris pernah mau bikin kapal induk..." → 'kapal' = carrier | flash-forward | whoosh,splash | V(SE.x+78-lt*7,SY+14+lt*4,SE.z+62-lt*5) fov50 | carrier | 1.19s
+// h1b | "dari es." → Opa | opa | timpani,creak | HOSTCAM (Opa) | Opa | -
+// y42 | "Tahun 1942, kapal selam Jerman" → 'selam' = uboat | cerita | timpani | O(SE,[52,2.2,272],[50,2.6,268],[40,1.4,250]) fov44 | uboat | 5.59s
+// sink | "menenggelamkan kapal-kapal Sekutu di tengah" → 'menenggelamkan' = victim | cerita | thud,splash | O(SE,[110,8,240],[104,7,236],[70,3,200]) fov44 | victim | 6.31s
+// sink2 | "Samudra Atlantik," → 'atlantik' = convoy | glide | - | O(SE,[60,4,212],[56,4,208],[20,3,175]) fov46 | convoy | 9.03s
+// gap | "jauh dari jangkauan pesawat. Baja sedang lang…" → Opa | opa | thud,clang | HOSTCAM (Opa) | Opa | -
+// pyke | "Lalu ilmuwan nyentrik Jefri Paik punya ide:" → 'ilmuwan' = pyke | cerita | beep | O(LB,[1.4,1.7,5],[1.2,1.7,4.4],[.2,1.4,-.6]) fov42 | pyke | 13.11s
+// idea | "pulau terapung raksasa dari es." → 'terapung' = carrier | cerita | timpani | O(SE,[-96,34,96],[-80,28,80],[0,2,0]) fov46 | carrier | 15.75s
+// idea2 | "Panjangnya sekitar enam ratus meter." → 'meter' = Y.m600 | glide | - | O(SE,[60,8,40],[50,7,34],[0,4,0]) fov48 | Y.m600 | 19.11s
+// crack | "Masalahnya, es biasa gampang retak." → 'retak' = blkI | cerita | creak | O(LB,[-.4,1.55,2.8],[-.45,1.5,2.4],[-.6,1.15,-1. fov38 | blkI | 21.51s
+// recipe | "Maka diciptakan bahan baru: es campur" → 'bahan' = XST | cerita | - | O(Z,[3.75,1.85,10.6],[3.72,1.83,10.3],[3.5,1.45, fov40 | XST | 22.95s
+// recipe2 | "serbuk kayu." → 'kayu' = XST | glide | pop,scrape | O(Z,[3.3,1.7,9.7],[3.32,1.68,9.5],[3.5,1.45,8.0] fov40 | XST | 24.83s
+// name | "Namanya paikrit. Lebih kuat," → 'paikrit' = blkP | cerita | thud | O(LB,[.9,1.4,1.8],[.8,1.4,1.4],[.6,1.25,-1.2]) fov40 | blkP | 25.91s
+// name2 | "dan jauh lebih lambat mencair." → 'lambat' = blkP | glide | - | O(LB,[-.6,1.5,2.2],[-.5,1.5,1.9],[.6,1.1,-1.2]) fov40 | blkP | 28.29s
+// y43 | "Agustus 1943," → 'agustus' = chat | cerita | timpani | O(QB,[-6,2,22],[-4,3,18],[0,6,-26]) fov48 | chat | 29.35s
+// quebec | "konferensi rahasia di Kebek." → 'kebek' = chat | glide | - | O(QB,[8,1.6,10],[6,1.8,8],[0,4,-26]) fov48 | chat | 32.85s
+// mount | "Lord Mauntbeten menaruh dua" → 'mauntbeten' = mb | cerita | thud | O(CR,[.4,1.8,5.6],[.3,1.75,5],[0,1.3,-.6]) fov44 | mb | 33.67s
+// mount2 | "balok di depan para petinggi militer," → 'depan' = cbI,cbP | glide | - | O(CR,[-.2,1.4,2.2],[-.2,1.35,1.9],[0,1.05,-.5]) fov40 | cbI,cbP | 35.43s
+// shoot | "lalu menembaknya dengan pistol." → 'pistol' = mb | cerita | gun | O(CR,[2.6,1.5,3],[2.4,1.5,2.7],[-.4,1.1,-.5]) fov40 | mb | 38.11s
+// shatter | "Balok es biasa pecah berkeping-keping." → 'pecah' = cbI | glide | static,clang | O(CR,[-.8,1.35,1.4],[-.8,1.3,1.2],[-.8,1.15,-.5] fov38 | cbI | 39.67s
+// ricochet | "Balok paikrit... pelurunya memantul," → 'memantul' = cbP | cerita | gun,clang,whoosh | O(CR,[.8,1.35,1.4],[.6,1.4,1.6],[.6,1.15,-.3]) fov40 | cbP | 42.47s
+// admiral | "nyaris mengenai kaki seorang laksamana Amerik…" → 'laksamana' = usAdm | cerita | squawk | O(CR,[2.6,1.5,4.8],[2.4,1.5,4.4],[1.6,1.2,.2]) fov42 | usAdm | 44.71s
+// proven | "Untungnya, idenya terbukti." → Opa | opa | pop | HOSTCAM (Opa) | Opa | -
+// proto | "Prototipe kecil dibangun di sebuah danau di K…" → 'danau' = hut | cerita | - | O(LK,[22,7,32],[18,6,28],[4,0,6]) fov46 | hut | 49.47s
+// sial | "Sialnya... biaya kapal raksasanya melonjak," → Opa | opa | whoosh | HOSTCAM (Opa) | Opa | -
+// range | "dan pesawat jarak jauh mulai bisa menjangkau …" → 'jarak' = lrPlane | cerita | jet | - | lrPlane | 53.91s
+// freeze | "Akhir 1943," → 'akhir' = hut | cerita | - | O(LK,[20,6,32],[16,6,27],[4,2.6,6]) fov42 | hut | 56.31s
+// freeze2 | "proyeknya dibekukan." → 'dibekukan' = stamp | glide | thud,clang | O(LK,[8,3,16],[7,3,14],[4,3.6,10]) fov44 | stamp | 58.85s
+// game1 | "Bayangkan bikin rumah dari es batu..." → Opa | opa | pop | HOSTCAM (Opa) | Opa | -
+// game2 | "dan ternyata tahan peluru." → Opa | opa · glide | clang | HOSTCAM (Opa) | Opa | -
+// melt | "Prototipenya baru benar-benar" → 'benar-benar' = hut | cerita | - | O(LK,[12,9,34],[10,8,31],[4,.5,6]) fov42 | hut | 64.55s
+// melt2 | "mencair setelah tiga musim panas." → 'panas' = hut | glide | splash,whoosh | O(LK,[-8,4,26],[-6,3.8,23],[4,-.5,6]) fov44 | hut | 66.79s
+// final1 | "Karena kadang, ide paling dingin..." → Opa | opa | - | HOSTCAM (Opa) | Opa | -
+// final2 | "nyaris jadi kenyataan." → Opa | opa | - | O(Z,[3.3,1.85,12.2],[3.25,1.85,12.0],[2.95,1.95, fov36 | Opa | -
+// end | "" | penutup | - | - | - | -
+// @@EXPOSURE-END
 const S=[[0,'h1'],[A('dari',1),'h1b'],
   [A('tahun'),'y42'],[A('menenggelamkan'),'sink'],[A('samudra'),'sink2'],[A('jauh',1),'gap'],[A('lalu',1),'pyke'],[A('pulau'),'idea'],[A('panjangnya'),'idea2'],[A('masalahnya'),'crack'],[A('maka'),'recipe'],[A('serbuk'),'recipe2'],[A('namanya'),'name'],[A('dan',1),'name2'],
   [A('agustus'),'y43'],[A('konferensi'),'quebec'],[A('lord'),'mount'],[A('balok',1),'mount2'],[A('lalu',2),'shoot'],[A('balok',2),'shatter'],[A('balok',3),'ricochet'],[A('mengenai')-.4,'admiral'],
@@ -148,6 +186,14 @@ const SUBJ={
   shoot:{say:'pistol',at:subjBox(mb)}, shatter:{say:'pecah',at:subjBox(cbI)}, ricochet:{say:'memantul',at:subjBox(cbP)}, admiral:{say:'laksamana',at:subjBox(usAdm)},
   proto:{say:'danau',at:subjBox(hut)}, range:{say:'jarak',at:subjBox(lrPlane)}, freeze:{say:'akhir',at:subjBox(hut)}, freeze2:{say:'dibekukan',at:subjBox(stamp)}, melt:{say:'benar-benar',at:subjBox(hut)}, melt2:{say:'panas',at:subjBox(hut)},
 };
+// QA_OK — ditinjau 6 Des 2026 (contact sheet + frame CAM): temuan qa-clip ini sengaja/positif palsu.
+//   PROP/CHAR = kotak-batas grup yang bertumpuk (deret kendaraan, bangunan latar, benda di dalam tenda/ruang, benda parkir di y −200)
+//   CAM = kamera di dalam kotak-batas grup besar (interior sengaja: tenda, kabin, terowongan; atau grup latar), frame dicek bersih
+//   EDGE = figuran di tepi frame pada shot rapat, bukan subjek
+const QA_OK={'*':["PROP classicBuilding@80,0,-30 × Mesh@0,0,0", "PROP plane@-8,-194,1 × plane@-1,-193,2"],
+  name:["EDGE char:scholar"],
+  name2:["EDGE char:scholar"],
+  shatter:["EDGE char:admiral"]};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>{S.whoosh(w);S.splash(w+.4)}],[A('es',1),(S,w)=>{S.timpani(w);S.creak(w+.2,.5)}],[A('1942'),(S,w)=>S.timpani(w)],[A('menenggelamkan')+.4,(S,w)=>{S.thud(w,1);S.splash(w+.3)}],

@@ -3393,7 +3393,7 @@
       const props = [-3.62, -3.78].map((x, j) => { const p = new THREE.Group(); p.position.set(x, 0, 0); g.add(p); add(p, cyl(.05, .1, 'x', 10), br);
         merged(p, [0, 1, 2, 3].map(i => { const b = new THREE.BoxGeometry(.04, .17, .07); b.translate(0, .1, 0); b.rotateY(j ? -.5 : .5); return b.rotateX(i * Math.PI / 2 + j * Math.PI / 4); }), br); return p; });
       add(g, cyl(.03, .3, 'x', 8), br, -3.75, 0, 0);
-      root.userData.props = props; return root;
+      root.userData.props = props; root.userData.prop = props[0]; return root;
     }
     function torpedoV1() { const g = new THREE.Group(), st = std('#6a6e70', .4, .4), br = std('#a8843a', .4, .5); add(g, cyl(.27, 5, 'x', 16), st); add(g, new THREE.SphereGeometry(.27, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2).rotateZ(-Math.PI / 2), br, 2.5, 0, 0);
       add(g, new THREE.ConeGeometry(.27, .8, 16).rotateZ(Math.PI / 2), st, -2.9, 0, 0); const pr = new THREE.Group(); pr.position.x = -3.35; g.add(pr); [0, 1, 2].forEach(i => { const b = add(pr, new THREE.BoxGeometry(.03, .5, .1), br); b.rotation.x = i * Math.PI / 1.5; }); g.userData = { prop: pr }; return g; }

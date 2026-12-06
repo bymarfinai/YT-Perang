@@ -130,6 +130,47 @@ const PROPER=new Set(['inggris','tembok','atlantik','januari','the','great','pan
 const FIX={'de':'The','greit':'Great','westwod':'Westward','hou':'Ho!'};
 const t_hookEnd=A('tahun',1);
 // RULES: the first 3–5 s must hit hard; no single shot longer than ~3.2 s.
+// @@EXPOSURE — exposure sheet (tools/exposure.mjs; ditulis ulang otomatis, jangan diedit manual)
+// id | Narasi → Layar | Aksi | Suara | Kamera | Subjek | Momen puncak
+// h1 | "Senjata rahasia Inggris ini" → 'senjata' = CR | cerita | whoosh | V(-1.2,.45,pz+9.5) fov44 | CR | 0.00s
+// h2 | "dibuat untuk menembus Tembok Atlantik..." → 'dibuat' = CR | cerita | - | V(px+9,1.4,pz+2) fov40 | CR | 1.60s
+// h3 | "tapi malah mengejar" → 'tapi' = CR | cerita | - | P([-16,1.7,-105.6],[-16.4,1.75,-106.2],sp) fov46 | CR | 4.44s
+// h3b | "penontonnya sendiri." → Opa | opa | pop | P([-3,1.5,-102.5],[-3.3,1.45,-103.2],sp) fov42 | Opa | -
+// y1943 | "Tahun 1943." → '1943' = Y.y43 | cerita | - | P([-34,10,-92],[-26,8,-94],sp) fov46 | Y.y43 | 7.68s
+// wall1 | "Inggris butuh cara menjebol tembok beton" → 'menjebol' = WB | cerita | - | P([28,1.2,-121],[29,1.4,-120],sp) fov46 | WB | 11.16s
+// wall2 | "setinggi tiga meter," → 'setinggi' = BX([19,0,WALLZ-4],[24,3… | cerita | pop | V(19.4,1.6,WALLZ+3.6) fov40 | BX([19,0,WALLZ-4],[24,3… | 12.36s
+// wall3 | "setebal dua meter." → 'setebal' = WB | cerita | pop | P([36,9,-100],[37,10,-99],sp) fov40 | WB | 13.60s
+// reveal | "Jawabannya: dua roda raksasa," → 'roda' = CR | cerita | clang | P([5.5,1.2,SHORE+9.5],[4.8,1.3,SHORE+8.6],sp) fov42 | CR | 16.48s
+// reveal2 | "masing-masing tiga meter," → 'masing-masing' = CR | glide | - | P([6.5,1.6,SHORE+1.4],[6.0,1.6,SHORE+1.2],sp) fov44 | CR | 17.52s
+// drum | "dengan drum berisi hampir" → 'drum' = CR | cerita | - | P([-2.6,2.0,SHORE+9.5],[-2.4,1.9,SHORE+8.8],sp) fov42 | CR | 19.28s
+// drum2 | "dua ton bahan peledak di tengahnya." → 'peledak' = CR | glide | timpani | P([.4,3.2,SHORE+8.4],[.2,3.0,SHORE+7.8],sp) fov40 | CR | 21.08s
+// rockets | "Penggeraknya? Roket." → 'roket' = CR | glide | whoosh | V(2.8,2.6,SHORE+3.4) fov36 | CR | 23.20s
+// title | "Namanya: De Greit Panjandrum." → 'panjandrum' = Y.t2 | cerita | timpani | P([7,1.3,SHORE+12],[6.2,1.6,SHORE+11],sp) fov48 | Y.t2 | 25.36s
+// secret | "Uji coba pertama digelar diam-diam... di" → 'diam-diam' = CR | glide | pop | P([-6.6,1.6,SHORE+6.6],[-6.2,1.55,SHORE+6.1],g) fov38 | CR | 27.76s
+// beach | "pantai wisata Westwod Hou," → 'pantai' = BX([-16,0,-118],[0,2,-1… | cerita | whoosh | P([-30,4.5,-96],[-22,4,-95],sp) fov46 | BX([-16,0,-118],[0,2,-1… | 28.80s
+// crowd | "yang lagi ramai turis." → 'turis' = BX([-14.3,.2,-112.3],[-… | glide | - | P([-10,1.5,-104],[-10.6,1.45,-104.6],sp) fov40 | BX([-14.3,.2,-112.3],[-… | 31.28s
+// ignite | "Roket dinyalakan." → 'dinyalakan' = CR | cerita | scrape | P([-8.4,1.2,SHORE+6.0],[-8.0,1.2,SHORE+5.5],sp) fov40 | CR | 32.40s
+// speed | "Untungnya, roda itu melaju kencang." → 'melaju' = CR | glide | - | V(px+8,1.6,pz+1.5) fov42 | CR | 34.68s
+// fail | "Sialnya, roket di satu sisi mati..." → 'mati' = CR | cerita | - | V(px-6,1.2,pz+5) fov38 | CR | 37.68s
+// veer | "dan rodanya berbelok." → 'berbelok' = CR | glide | whoosh | P([-12,2.2,-103],[-12.5,2.4,-103.5],sp) fov46 | CR | 39.08s
+// mods1 | "Roket ditambah, roda" → 'ditambah' = CR | cerita | pop | P([3.8,2.2,SHORE+7.4],[3.4,2.2,SHORE+6.9],g) fov40 | CR | 40.32s
+// mods2 | "ketiga dipasang," → 'ketiga' = CR | glide | clang | P([-7.8,2.6,SHORE+6.6],[-7.5,2.8,SHORE+6.1],g) fov42 | CR | 41.28s
+// mods3 | "kabel kemudi diikat." → 'kemudi' = BX([-8,0,-126],[0,3,-11… | cerita | clang | P([4,2.2,-111],[3.6,2.2,-111.6],g) fov44 | BX([-8,0,-126],[0,3,-11… | 42.77s
+// snap | "Kabelnya putus, melecut ke seluruh pantai." → 'putus' = CR | glide | - | P([-10,1.4,-107.5],[-9.7,1.35,-108.1],sp) fov46 | CR | 44.48s
+// rc1 | "Bayangkan mobil remot..." → Opa | opa | engineProp,beep,pop | P([4.6,1.75,-100.4],[4.2,1.7,-100.9],sp) fov40 | Opa | -
+// rc2 | "yang remotnya kamu lempar ke laut." → Opa | opa · glide | whoosh,splash,engineProp | P([3.4,1.7,-99.6],[3.3,1.75,-100.2],sp) fov46 | Opa | -
+// demo1 | "Januari 1944, demo terakhir" → 'demo' = BX([14,0,-105],[18,2.4,… | cerita | - | P([20,1.8,-113],[19,1.7,-112],sp) fov44 | BX([14,0,-105],[18,2.4,… | 52.60s
+// demo2 | "di depan para petinggi militer." → 'petinggi' = CR | cerita | - | V(px+7,1.6,pz+5) fov42 | CR | 54.00s
+// loose | "Roket lepas," → 'lepas' = CR | glide | - | V(px-5.5,1.0,pz+3.5) fov40 | CR | 55.44s
+// turn | "roda berbalik ke arah kamera," → 'berbalik' = CR | cerita | - | V(21.5,1.9,-106.2) fov44 | CR | 56.44s
+// duck | "para jenderal tiarap..." → 'tiarap' = BX([13,0,-105],[17,1.8,… | glide | thud | P([16,1.3,-97.8],[15.6,1.2,-98.5],sp) fov44 | BX([13,0,-105],[17,1.8,… | 58.56s
+// boom | "lalu Panjandrum hancur berkeping-keping." | cerita | - | D(T_BOOM-T_DEMO) fov48 | - | -
+// cancel | "Proyeknya langsung dibatalkan." → Opa | opa · glide | stamp,thud,whoosh | P([4.4,1.8,-100.6],[4.1,1.78,-101.1],sp) fov40 | Opa | -
+// final1 | "Karena senjata paling berbahaya..." → Opa | opa | - | P([5.2,1.7,-99.8],[4.8,1.7,-100.4],sp) fov38 | Opa | -
+// final2 | "kadang buat" → Opa | opa · glide | - | P([4.6,1.7,-100.6],[6.4,2.4,-97.6],sp) fov40 | Opa | -
+// final3 | "pemiliknya sendiri." → Opa | opa | pop | P([5.0,1.85,-99.9],[5.6,2.1,-99.0],sp) fov40 | Opa | -
+// end | "" | penutup | - | - | - | -
+// @@EXPOSURE-END
 const S=[
   [0,'h1'],[A('dibuat'),'h2'],[A('tapi',1),'h3'],[A('penontonnya'),'h3b'],
   [A('tahun',1),'y1943'],[A('inggris',2),'wall1'],[A('setinggi'),'wall2'],[A('setebal'),'wall3'],
@@ -241,6 +282,14 @@ const SUBJ={
   demo1:{say:'demo',at:BX([14,0,-105],[18,2.4,-101])}, demo2:{say:'petinggi',at:CR}, loose:{say:'lepas',at:CR}, turn:{say:'berbalik',at:CR}, duck:{say:'tiarap',at:BX([13,0,-105],[17,1.8,-102])},
   boom:{say:'hancur',at:()=>{const b=runD(T_BOOM-T_DEMO);return [[b.x-3,0,b.z-3],[b.x+3,4,b.z+3]]}},
 };
+// QA_OK — ditinjau 6 Des 2026 (contact sheet + frame CAM): temuan qa-clip ini sengaja/positif palsu.
+//   PROP/CHAR = kotak-batas grup yang bertumpuk (deret kendaraan, bangunan latar, benda di dalam tenda/ruang, benda parkir di y −200)
+//   CAM = kamera di dalam kotak-batas grup besar (interior sengaja: tenda, kabin, terowongan; atau grup latar), frame dicek bersih
+//   EDGE = figuran di tepi frame pada shot rapat, bukan subjek
+const QA_OK={'*':["PROP Group@-1,0,-50 × Mesh@-6,-0,-46", "PROP Group@-12,0,-9 × Group@-15,0,-10", "PROP Group@-2,0,-133 × Mesh@0,0,0", "PROP Group@-2,0,-133 × landingCraft@-2,-0,-141", "PROP Group@-20,0,-31 × Mesh@-6,-0,-46", "PROP Group@-29,0,-15 × Group@-29,0,-19", "PROP Group@-3,0,-109 × Group@-4,0,-111", "PROP Group@-47,0,27 × Group@-45,0,27", "PROP Group@-51,0,18 × Group@-51,0,21", "PROP Group@-64,0,21 × Group@-63,0,24", "PROP Group@73,0,49 × Group@71,0,49"],
+  ignite:["EDGE char:engineer"],
+  reveal2:["EDGE char:engineer"],
+  turn:["EDGE char:photog"]};
 //@@SFX
 
 const SFX_EVENTS=[

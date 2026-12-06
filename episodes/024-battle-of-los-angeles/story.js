@@ -59,6 +59,47 @@ MUSIC_MODE='eerie';PRESET_B='night';
 const PROPER=new Set(['februari','pearl','harbor','amerika','jepang','california','los','angeles','menteri','angkatan','laut','ufo']);
 const FIX={'perl':'Pearl','enjeles':'Angeles','enjeles.':'Angeles.','kalifornia':'California','kalifornia.':'California.','yu':'U','ef':'F'};
 const t_hookEnd=A('februari');
+// @@EXPOSURE — exposure sheet (tools/exposure.mjs; ditulis ulang otomatis, jangan diedit manual)
+// id | Narasi → Layar | Aksi | Suara | Kamera | Subjek | Momen puncak
+// h1 | "Lebih dari seribu peluru antipesawat" → 'seribu' = crew | flash-forward | - |  | crew | 0.67s
+// sky | "ditembakkan ke langit" → 'langit' = SKY(-6,40,-30) | cerita | - | O(AB,[2,1.5,10],[1.5,1.4,9],[-6,40,-30]) fov56 | SKY(-6,40,-30) | 2.94s
+// h2 | "kota ini... ke" → 'kota' = CB | cerita | siren,flak |  | CB | 3.33s
+// h3 | "musuh yang tidak pernah ada." → Opa | opa | pop |  | Opa | -
+// y42 | "Februari 1942," → '1942' = Y.y42 | cerita | timpani,eerie | O(CT,[-6,10,64],[-2,12,56],[0,10,-10]) fov50 | Y.y42 | 7.25s
+// y42b | "tiga bulan setelah Pearl Harbor." → 'pearl' = CB | glide | boom | O(CT,[-12,2,36],[-11,2.2,33],[0,8,0]) fov48 | CB | 9.79s
+// tense | "Amerika sedang tegang." → 'tegang' = civ | cerita | heartbeat | O(CT,[-6,2.2,40],[-5,2.2,37],[-6,2.4,29]) fov44 | civ | 11.73s
+// sub | "Dua hari sebelumnya, kapal selam Jepang" → 'selam' = usub | cerita | waves | O(usub.position,[-20,4,22],[-14,3.6,18],[-2,2,-1 fov46 | usub | 14.14s
+// sub2 | "sempat menembaki kilang minyak di" → 'kilang' = tanks | glide | bigGun,whistle,boom | O(V(SE.x,SE.y,SE.z-46),[-10,6,30],[-8,5.6,26],[0 fov48 | tanks | 15.84s
+// sub3 | "pantai California." → 'california' = tanks | cerita | - | O(V(SE.x,SE.y,SE.z-20),[30,8,40],[26,7,36],[0,0, fov52 | tanks | 17.25s
+// radarA | "Lalu dini hari tanggal dua puluh lima," → 'dini' = rvan | cerita | ping,beep | O(rvan.position,[6,2.2,8],[5,2.2,7],[0,1.6,0]) fov44 | rvan | 18.50s
+// radar | "radar menangkap sesuatu di laut." → 'sesuatu' = rcon | cerita | beep | WorldPosition(V(0,0,0)),dir=V(-Math.sin(-.6),0,… fov40 | rcon | 21.53s
+// siren | "Sirene meraung." → 'sirene' = siren | cerita | siren | O(siren.position,[3,4,8],[2.4,4.6,6.6],[0,6.6,0] fov42 | siren | 22.86s
+// black | "Seluruh Los Angeles dipadamkan." → 'dipadamkan' = CB | cerita | click | O(CT,[-10,6,48],[-8,6.4,44],[0,8,-8]) fov48 | CB | 25.20s
+// search | "Lampu sorot menyapu langit." → 'sorot' = CB | cerita | clang,hum | O(CT,[-30,3,60],[-24,4,52],[0,16,-10]) fov50 | CB | 26.49s
+// fire1 | "Pukul tiga lewat, meriam pertama menyalak..." → 'meriam' = crew | cerita | bigGun | O(AB,[-1,1.6,13],[0,1.5,11.5],[3,5,-6]) fov44 | crew | 29.21s
+// fire2 | "lalu yang lain ikut." → 'lain' = ABX | cerita | flak |  | ABX | 31.77s
+// illusion | "Ledakan peluru di udara, tertangkap lampu sor…" → 'ledakan' = SKY(4,40,-30) | cerita | flak | O(AB,[2,1.5,10],[1,1.4,9],[4,40,-30]) fov56 | SKY(4,40,-30) | 32.73s
+// illusion2 | "disangka pesawat musuh." → 'pesawat' = SKY(10,36,-30) | glide | - | O(AB,[-10,2,14],[-9,2,12.5],[10,36,-30]) fov56 | SKY(10,36,-30) | 36.23s
+// more | "Makin banyak yang ditembak," → 'banyak' = ABX | cerita | flak | O(AB,[18,2,22],[10,3,26],[0,8,-10]) fov52 | ABX | 37.74s
+// more2 | "makin banyak pesawat yang terlihat." → 'pesawat' = ABX | glide | - | O(AB,[-6,1.8,18],[-4,2,15],[4,10,-10]) fov50 | ABX | 39.84s
+// count | "Sekitar satu jam," → 'jam' = CB | cerita | - | O(CT,[-36,8,70],[-30,9,64],[-4,20,-10]) fov54 | CB | 42.20s
+// count2 | "lebih dari seribu empat ratus peluru" → 'peluru' = Y.n14 | glide | - | O(CT,[-36,8,70],[-30,9,64],[-4,20,-10]) fov54 | Y.n14 | 44.38s
+// count3 | "dimuntahkan." → 'dimuntahkan' = ABX | cerita | thud |  | ABX | 44.78s
+// luck | "Untungnya, tidak ada satu bom pun yang jatuh." → Opa | opa | pop |  | Opa | -
+// sial | "Sialnya... tidak ada satu pun" → 'satu' = Y.zero | cerita | wind | O(CT,[-7,1.6,44],[-6,1.7,40],[-6,9,-10]) fov52 | Y.zero | 50.59s
+// sial2 | "pesawat musuh yang ditemukan," → 'ditemukan' = CB | cerita | - | O(CT,[20,2,40],[16,2.4,36],[-6,30,-20]) fov54 | CB | 52.27s
+// sial3 | "dan beberapa warga tewas dalam" → 'warga' = civ | glide | - | O(CT,[-7,1.6,44],[-6,1.7,40],[-6,9,-10]) fov52 | civ | 53.71s
+// sial4 | "kekacauan malam itu." → 'kekacauan' = civ | cerita | - | O(CT,[-14,3,40],[-12,3,37],[-6,2,30]) fov48 | civ | 54.77s
+// press | "Menteri Angkatan Laut menyebutnya alarm palsu." → 'menteri' = knox | cerita | crowd,shutter,stamp | O(PR,[1.2,1.2,4.4],[.9,1.25,3.8],[0,1.7,-2]) fov48 | knox | 56.28s
+// game1 | "Bayangkan satu kompleks heboh karena satu ora…" → Opa | opa | pop | O(CT,[-20,3.4,11.5],[-17,3.2,12],[-6,1.6,19]) fov48 | Opa | -
+// game1b | "teriak maling..." → Opa | opa · glide | squawk | O(CT,[-10,2.4,16],[-9,2.4,15.5],[-6,1.6,20.5]) fov44 | Opa | -
+// game2 | "lalu semua orang ikut memukul tiang listrik." → Opa | opa | clang | O(CT,[26,4,11],[21,3.6,11.5],[0,1.6,17.5]) fov48 | Opa | -
+// ufo | "Sampai sekarang, kisah ini jadi bahan favorit" → Opa | opa | - | OL([1.6,.7,3.8]) fov66 | Opa | -
+// ufo2 | "teori UFO." → Opa | opa · glide | eerie,zap,whoosh | OL([1.9,.8,4.4]) fov50 | Opa | -
+// final1 | "Karena kadang, musuh paling berbahaya..." → Opa | opa | - |  | Opa | -
+// final2 | "adalah rasa panik." → Opa | opa | heartbeat | B(s.id)] | Opa | -
+// end | "" | penutup | - | - | - | -
+// @@EXPOSURE-END
 const S=[[0,'h1'],[A('ditembakkan'),'sky'],[A('kota'),'h2'],[A('musuh',1),'h3'],
   [A('februari'),'y42'],[A('tiga',1),'y42b'],[A('amerika'),'tense'],[A('dua',1),'sub'],[A('sempat'),'sub2'],[A('pantai'),'sub3'],[A('lalu',1),'radarA'],[A('radar'),'radar'],[A('sirene'),'siren'],[A('seluruh'),'black'],[A('lampu',1),'search'],
   [A('pukul'),'fire1'],[A('lalu',2),'fire2'],[A('ledakan'),'illusion'],[A('disangka'),'illusion2'],[A('makin'),'more'],[A('makin',2),'more2'],[A('sekitar'),'count'],[A('lebih',2),'count2'],[A('dimuntahkan'),'count3'],
@@ -131,6 +172,12 @@ const SUBJ={
   count:{say:'jam',at:CB}, count2:{say:'peluru',n:3,at:subjBox(Y.n14)}, count3:{say:'dimuntahkan',at:ABX}, sial:{say:'satu',n:3,at:subjBox(Y.zero)}, sial2:{say:'ditemukan',at:CB},
   sial3:{say:'warga',at:subjBox(...civ)}, sial4:{say:'kekacauan',at:subjBox(...civ)}, press:{say:'menteri',at:subjBox(knox)},
 };
+// QA_OK — ditinjau 6 Des 2026 (contact sheet + frame CAM): temuan qa-clip ini sengaja/positif palsu.
+//   PROP/CHAR = kotak-batas grup yang bertumpuk (deret kendaraan, bangunan latar, benda di dalam tenda/ruang, benda parkir di y −200)
+//   CAM = kamera di dalam kotak-batas grup besar (interior sengaja: tenda, kabin, terowongan; atau grup latar), frame dicek bersih
+//   EDGE = figuran di tepi frame pada shot rapat, bukan subjek
+const QA_OK={'*':["CHAR char:tourist menembus Group@57,0,-4"],
+  sial:["EDGE char:lady"]};
 //@@SFX
 const FIRE=[[0,0],[.6,1],[1.2,2],[1.8,0],[2.4,1]];
 const SFX_EVENTS=[

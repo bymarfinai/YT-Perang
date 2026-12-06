@@ -94,6 +94,50 @@ const t_hookEnd=A('pernah');
    med2   | medali Inggris di sebelahnya | denting | close-up | medali 2 | "MBE"
    final1 | Opa: ditolak tiga kali | pop | hostCam + kartu | Opa | "ditolak"
    final2 | LOOP: dua medali di bantal (= komposisi hook) | denting | close-up rendah | dua medali | akhir = awal */
+// @@EXPOSURE — exposure sheet (tools/exposure.mjs; ditulis ulang otomatis, jangan diedit manual)
+// id | Narasi → Layar | Aksi | Suara | Kamera | Subjek | Momen puncak
+// h1 | "Mata-mata ini dapet medali dari Jerman..." → 'medali' = MED[0] | flash-forward | whoosh | MC(0) | MED[0] | 1.11s
+// h2 | "dan dari Inggris." → 'inggris' = MED[1] | flash-forward | - | MC(1) | MED[1] | 3.40s
+// h3 | "Buat kerjaan yang sama." → Opa | opa | pop | HOSTCAM (Opa) | Opa | -
+// y41 | "Pernah dulu, tahun 1941." → '1941' = Y.y41 | cerita | timpani | O(LO,[3.6,2.4,4.2],[3,2.2,3.4],[0,1.4,-2]) fov46 | Y.y41 | 7.13s
+// pujol | "Orang Spanyol, Huan Pujol," → 'pujol' = pujol | cerita | steps,creak |  | pujol | 10.01s
+// pujol2 | "pengin jadi mata-mata buat Inggris." → 'mata-mata' = pujol,brit[0] | glide | - |  | pujol,brit[0] | 11.22s
+// reject | "Eh, ditolak." → 'ditolak' = REJ | cerita | - | ISO(V(LT.x-.03,LT.y+.01,LT.z+.06),-12,-4,62,.62) | REJ | 13.19s
+// reject2 | "Sampai tiga kali." → 'tiga' = REJ | glide | - | ISO(V(LT.x,LT.y+.01,LT.z+.04),4,12,62,.5) | REJ | 14.38s
+// q | "Terus dia ngapain?" → Opa | opa | pop | HOSTCAM (Opa) | Opa | -
+// madrid | "Gak kehabisan akal, dia ngelamar ke Jerman." → 'jerman' = ger,pujol | cerita | paper | O(MD,[-3,1.55,1.6],[-2.6,1.55,1.2],[0,1.3,-1.6]) fov40 | ger,pujol | 19.00s
+// acc | "Diterima!" → 'diterima' = ACC | cerita | - | V(MT.x-.05,MT.y+.01,MT.z+.12) fov34 | ACC | 19.75s
+// sent | "Disuruh ke Inggris." → 'disuruh' = ger | cerita | whoosh | O(MD,[2.8,1.6,2.8],[2.5,1.6,2.5],[0,1.4,-1.4]) fov46 | ger | 20.59s
+// lisbon | "Tapi dia gak pernah ke Inggris." → Opa | opa | steps | O(CF,[4.5,1.7,6.5],[3.8,1.65,5.6],[0,1.2,0]) fov42 | Opa | -
+// lisbon2 | "Dia malah di Lisbon," → 'lisbon' = umb,pujol | cerita | - | O(CF,[4.5,1.7,6.5],[3.8,1.65,5.6],[0,1.2,0]) fov42 | umb,pujol | 25.15s
+// desk | "ngarang laporan modal buku panduan wisata" → 'panduan' = guide,reports | cerita | type,paper | ISO(V(CT.x+.02,CT.y+.03,CT.z),20,30,48,.75) | guide,reports | 27.25s
+// desk2 | "sama jadwal kereta." → 'jadwal' = ttab | glide | type,beep | ISO(V(CT.x+.1,CT.y+.02,CT.z+.05),-10,0,52,.62) | ttab | 28.41s
+// mi5 | "Lama-lama Inggris sadar..." → 'sadar' = brit[0] | cerita | paper |  | brit[0] | 30.50s
+// mi52 | "ada yang jago banget ngibulin Jerman." → 'ngibulin' = brit[0],brit[1] | glide | pop | O(LO,[-1.6,1.6,.6],[-1.3,1.6,.2],[0,1.5,-2.4]) fov40 | brit[0],brit[1] | 32.73s
+// recruit | "Akhirnya dia direkrut juga." → 'direkrut' = pujol,brit[0] | cerita | pop | O(LO,[3.2,1.55,1.6],[2.8,1.55,1.2],[0,1.45,-1.8] fov40 | pujol,brit[0] | 34.73s
+// garbo | "Kode namanya: Garbo." → 'garbo' = Y.garbo | glide | - | O(LO,[0,2.2,2.4],[0,2.1,2.0],[0,2.3,-1.2]) fov40 | Y.garbo | 36.98s
+// agents | "Bareng Inggris, dia ngarang" → 'ngarang' = AG | cerita | click |  | AG | 38.95s
+// agents2 | "dua puluh tujuh agen palsu." → 'agen' = Y.n27 | glide | pop | ISO(V(DT.x+.1,HTOP+.1,DT.z),-4,4,30,.5) | Y.n27 | 40.37s
+// pay | "Dan Jerman... ngegaji semuanya." → 'ngegaji' = AG | cerita | paper | ISO(V(DT.x+.1,HTOP+.04,DT.z+.05),-16,-8,s.id===… | AG | 42.65s
+// dday | "Puncaknya, Di-Dei 1944." → '1944' = mapG | cerita | timpani | ISO(V(DT.x+.1,HTOP+.02,DT.z),-12,-4,44,1.0) | mapG | 44.98s
+// dday2 | "Garbo ngabarin Jerman:" → 'ngabarin' = pujol | cerita | - | O(CF,[1.6,1.4,1.6],[1.4,1.4,1.3],[.6,1.1,-.3]) fov40 | pujol | 46.95s
+// dday3 | "pendaratan di Normandia itu cuma pancingan." → 'normandia' = mapG | cerita | - | ISO(V(DT.x+.1,HTOP+.02,DT.z),-12,-4,44,1.0) | mapG | 48.99s
+// dday4 | "Serangan aslinya nanti di Kale." → 'kale' = mapG | glide | - | ISO(V(DT.x+.4,HTOP+.02,DT.z-.03),-6,2,50,.5) | mapG | 52.49s
+// res | "Hasilnya?" → Opa | opa | waves,tick | Cam(r,O,false) | Opa | -
+// calais | "Jerman nahan" → 'nahan' = sold | cerita | - | O(CA,[-2,2.2,14],[-1,2.4,12],[0,1.5,-30]) fov46 | sold | 54.40s
+// calais2 | "pasukan besar di Kale..." → 'pasukan' = sold | cerita | - | O(CA,[-6,1.7,6.5],[-5.5,1.7,6],[-3,1.6,1.6]) fov44 | sold | 54.75s
+// wait | "nungguin serangan yang gak pernah datang." → 'nungguin' = sold[0] | cerita | gull,tick | O(CA,[-4.2,1.7,6.2],[-4.6,1.7,5.6],[-6.2,1.8,1.6 fov38 | sold[0] | 56.68s
+// g0 | "Bayangin deh," → Opa | opa | pop | HOSTCAM (Opa) | Opa | -
+// game1 | "satu orang ngarang dua puluh tujuh" → 'ngarang' = longT,pujol | cerita | - | P3([-5,1.55,1.4],[8,1.55,1.4],sp) fov42 | longT,pujol | 60.95s
+// ghosts2 | "temen khayalan..." → 'khayalan' = GH | glide | - | P3([1,1.5,1.2],[2,1.5,1.2],sp) fov38 | GH | 62.73s
+// game2 | "dan satu negara percaya semuanya." → Opa | opa | pop | HOSTCAM (Opa) | Opa | -
+// med1 | "Juli 1944," → 'juli' = Y.jul | cerita | timpani | MC(0) | Y.jul | 66.08s
+// med1b | "Jerman ngasih dia Salib Besi." → 'salib' = MED[0] | glide | - | P3([DT.x+.15,HTOP+.32,DT.z+.6],[DT.x+.15,HTOP+.… fov32 | MED[0] | 68.88s
+// med2 | "Gak lama, Inggris ngasih em-bi-i." → 'em-bi-i' = MED[1] | cerita | - | MC(1) | MED[1] | 71.46s
+// final1 | "Ditolak tiga kali..." → Opa | opa | stamp | HOSTCAM (Opa) | Opa | -
+// final2 | "dapet medali dua kali." | cerita | clang | MC() | - | -
+// end | "" | penutup | - | - | - | -
+// @@EXPOSURE-END
 const S=[[0,'h1'],[A('dan',1),'h2'],[A('buat',1),'h3'],[A('pernah',1),'y41'],[A('orang',1),'pujol'],[A('pengin'),'pujol2'],[A('eh'),'reject'],[A('sampai'),'reject2'],[A('terus'),'q'],
   [A('gak',1),'madrid'],[A('diterima'),'acc'],[A('disuruh'),'sent'],[A('tapi'),'lisbon'],[A('dia',4),'lisbon2'],[A('ngarang',1),'desk'],[A('sama',2),'desk2'],
   [A('lama-lama'),'mi5'],[A('ada',1),'mi52'],[A('akhirnya'),'recruit'],[A('kode'),'garbo'],[A('bareng'),'agents'],[A('dua',1),'agents2'],[A('dan',2),'pay'],
@@ -174,6 +218,21 @@ const SUBJ={
   game1:{say:'ngarang',n:3,at:subjBox(longT,pujol)}, ghosts2:{say:'khayalan',at:subjBox(...GH)},
   med1:{say:'juli',at:subjBox(Y.jul)}, med1b:{say:'salib',at:subjBox(MED[0])}, med2:{say:'em-bi-i',at:subjBox(MED[1])},
 };
+// QA_OK — ditinjau 6 Des 2026 (contact sheet + frame CAM): temuan qa-clip ini sengaja/positif palsu.
+//   PROP/CHAR = kotak-batas grup yang bertumpuk (deret kendaraan, bangunan latar, benda di dalam tenda/ruang, benda parkir di y −200)
+//   CAM = kamera di dalam kotak-batas grup besar (interior sengaja: tenda, kabin, terowongan; atau grup latar), frame dicek bersih
+//   EDGE = figuran di tepi frame pada shot rapat, bukan subjek
+const QA_OK={'*':[],
+  acc:["EDGE char:suit"],
+  calais:["EDGE char:dutch49"],
+  desk2:["EDGE char:suit"],
+  garbo:["EDGE char:suit"],
+  madrid:["EDGE char:suit"],
+  mi5:["EDGE char:suit"],
+  mi52:["EDGE char:suit"],
+  reject:["EDGE char:officer"],
+  reject2:["EDGE char:officer"],
+  sent:["EDGE char:suit"]};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>S.whoosh(w)],[T_M1,(S,w)=>{S.clang(w,2400,.35);S.thud(w,.25)}],[T_M2-.45,(S,w)=>S.whoosh(w)],[T_M2,(S,w)=>{S.clang(w,1900,.35);S.thud(w,.25)}],[A('buat'),(S,w)=>S.pop(w)],

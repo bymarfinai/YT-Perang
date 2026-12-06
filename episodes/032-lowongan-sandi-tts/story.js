@@ -95,6 +95,44 @@ const t_hookEnd=A('pernah');
    why    | huruf TTS berubah jadi sandi acak | tik + pena | top-down | grid | "sandi"
    final1 | Opa wink | pop | hostCam | Opa | "lomba"
    final2 | LOOP: TTS + stopwatch (= hook), cap RAHASIA mendarat | cap | close-up rendah | cap | akhir = awal */
+// @@EXPOSURE — exposure sheet (tools/exposure.mjs; ditulis ulang otomatis, jangan diedit manual)
+// id | Narasi → Layar | Aksi | Suara | Kamera | Subjek | Momen puncak
+// h1 | "Mau jadi pemecah sandi buat negara?" → 'sandi' = enigma | flash-forward | pen,tick,thud | CWC(-4) | enigma | 1.02s
+// h1b | "Caranya: isi teka-teki silang..." → 'teka-teki' = cw | cerita | tick | V(DT.x+.2,HTOP+.02,DT.z) fov40 | cw | 3.50s
+// h2 | "di bawah dua belas" → 'belas' = watch | cerita | pop,timpani | P3([L.x-.05,L.y+.05,L.z+.32],[L.x-.04,L.y+.04,L… fov36 | watch | 5.83s
+// h3 | "menit." → Opa | opa | - | HOSTCAM (Opa) | Opa | -
+// y42 | "Pernah dulu, tahun 1942," → '1942' = Y.y42 | cerita | timpani,train | P3([-14,4,16],[-11,3.4,14],sp) fov46 | Y.y42 | 8.10s
+// london | "di London." → 'london' = crowd.slice(0,3 | glide | - | P3([-24,3,26],[-21,3,24],sp) fov50 | crowd.slice(0,3 | 9.74s
+// protest | "Pembaca koran Deili Telegraf pada" → 'koran' = crowd[0] | cerita | paper | O(V(-6.2,0,3.2),[1.8,1.6,4],[1.5,1.6,3.4],[0,1.4 fov40 | crowd[0] | 10.94s
+// protest2 | "protes: te-te-es-nya kegampangan." → 'protes' = crowd[0] | glide | thud,paper,pop | O(V(-6.2,0,3.2),[1.0,1.6,2.2],[.9,1.6,1.9],[0,1. fov38 | crowd[0] | 12.45s
+// q | "Terus apa yang terjadi?" → Opa | opa | pop | HOSTCAM (Opa) | Opa | -
+// dare | "Ada yang nantangin:" → 'nantangin' = crowd[3] | cerita | steps | O(NR,[1.6,1.6,-2],[1.3,1.6,-2.5],[-1,1.4,-5.4]) fov40 | crowd[3] | 17.00s
+// dare2 | "kalau ada yang bisa selesai di bawah" → 'selesai' = crowd[3] | glide | - | O(NR,[-.4,1.6,-2.6],[-.2,1.6,-3],[-1,1.45,-5.4]) fov38 | crowd[3] | 19.13s
+// dare3 | "dua belas menit," → 'belas' = watch | cerita | - | P3([L.x-.05,L.y+.05,L.z+.32],[L.x-.04,L.y+.04,L… fov36 | watch | 20.41s
+// amal | "dia nyumbang seratus paun buat amal." → 'seratus' = Y.amal | cerita | thud,pop | O(NR,[1.6,1.6,-2],[1.3,1.6,-2.5],[-1,1.4,-5.4]) fov40 | Y.amal | 22.03s
+// hall | "Kantor koran langsung ngundang pembaca." → 'kantor' = crowd | cerita | steps,crowd | O(NR,[6.5,4.2,6.4],[5.5,4.6,6],[0,1.2,-2]) fov50 | crowd | 23.75s
+// hall2 | "Dua puluh lima orang dateng, duduk," → 'orang' = crowd.slice(0,6 | glide | creak | O(NR,[3,1.8,3.4],[2.6,1.8,3],[-.5,1.2,-2]) fov44 | crowd.slice(0,6 | 27.21s
+// clock | "jam mulai jalan." → 'jalan' = CNT,wclock | cerita | - | P3([NR.x+1.5,3.2,NR.z-2],[NR.x+1.3,3.3,NR.z-2.5… fov40 | CNT,wclock | 29.25s
+// six | "Satu orang selesai cuma enam menit..." → 'enam' = crowd[0] | cerita | creak | O(NR,[2.4,1.6,1.4],[2,1.62,.9],[-1.6,1.6,-2]) fov40 | crowd[0] | 31.37s
+// dq | "eh, malah didiskualifikasi." → 'didiskualifikasi' = Y.dq | cerita | - | V(DK[12].x,.77,DK[12].z+.05) fov14 | Y.dq | 33.36s
+// wrong | "Salah eja satu kata." → 'salah' = Y.dq | glide | - | V(DK[12].x,.77,DK[12].z+.05) fov14 | Y.dq | 34.56s
+// few | "Akhirnya cuma segelintir yang lolos." → 'segelintir' = crowd[1],crowd[4],crowd[7],crowd[… | cerita | cheer | O(NR,[1.2,2.9,6.6],[1,2.8,5.8],[0,1.4,-1.5]) fov46 | crowd[1],crowd[4],crowd[7],cr… | 36.95s
+// unaware | "Yang gak mereka tahu..." → Opa | opa | hum,steps | HOSTCAM (Opa) | Opa | -
+// watch | "ada yang lagi ngawasin." → 'ngawasin' = watcher | cerita | - | O(NR,[-2,1.7,1],[-1.6,1.7,1.2],[7.4,1.5,3.5]) fov36 | watcher | 41.31s
+// invite | "Gak lama, para pemenang diundang" → 'diundang' = letter | cerita | click,paper | V(HM.x,.05,HM.z+5.5) fov36 | letter | 43.68s
+// colonel | "ketemu seorang kolonel." → 'kolonel' = colonel | glide | - | O(HM,[2.6,1.6,10.5],[2.2,1.6,9.8],[0,1.6,5.2]) fov40 | colonel | 45.02s
+// bp | "Ujung-ujungnya, mereka kerja di Blecli Park," → 'park' = mans | cerita | wind,timpani | O(BP,[-14,5,26],[-10,4,22],[0,4,-6]) fov46 | mans | 48.05s
+// enigma | "markas pemecah sandi Enigma." → 'enigma' = enigma | cerita | type,beep | V(ET.x,ET.y+.16,ET.z) fov36 | enigma | 49.71s
+// game1 | "Bayangin deh, ikut lomba te-te-es di koran..." → Opa | opa | pop | HOSTCAM (Opa) | Opa | -
+// recruit | "tahu-tahu direkrut jadi orang" → 'direkrut' = colonel,crowd[1] | cerita | - | O(HM,[-2,1.6,9],[-1.7,1.6,8.4],[0,1.5,5.4]) fov40 | colonel,crowd[1] | 54.09s
+// secret | "paling rahasia di Inggris." → 'rahasia' = folder | cerita | - | V(DT.x-.3,HTOP+.01,DT.z+.02) fov38 | folder | 55.65s
+// why0 | "Kok te-te-es?" → Opa | opa | tick,pen | HOSTCAM (Opa) | Opa | -
+// why | "Soalnya, orang yang jago te-te-es" → 'jago' = cw | cerita | - | V(DT.x+.15,HTOP+.004,DT.z+.04) fov14 | cw | 59.38s
+// why2 | "dianggap punya bakat mecahin sandi." → 'sandi' = cw | glide | pop | V(DT.x+.15,HTOP+.004,DT.z+.04) fov14 | cw | 61.74s
+// final1 | "Lomba te-te-es di koran..." → Opa | opa | pop | HOSTCAM (Opa) | Opa | -
+// final2 | "ternyata lowongan kerja paling rahasia di Ing…" | cerita | - | CWC(-4) | - | -
+// end | "" | penutup | - | - | - | -
+// @@EXPOSURE-END
 const S=[[0,'h1'],[A('caranya'),'h1b'],[A('di',1),'h2'],[A('menit',1),'h3'],[A('pernah'),'y42'],[A('di',2),'london'],[A('pembaca',1),'protest'],[A('protes'),'protest2'],[A('terus'),'q'],
   [A('ada',1),'dare'],[A('kalau'),'dare2'],[A('dua',2),'dare3'],[A('dia'),'amal'],[A('kantor'),'hall'],[A('dua',3),'hall2'],[A('jam'),'clock'],[A('satu',1),'six'],[A('eh'),'dq'],[A('salah'),'wrong'],
   [A('akhirnya'),'few'],[A('yang',5),'unaware'],[A('ada',3),'watch'],[A('gak',2),'invite'],[A('ketemu'),'colonel'],[A('ujung-ujungnya'),'bp'],[A('markas'),'enigma'],
@@ -163,6 +201,21 @@ const SUBJ={
   bp:{say:'park',at:subjBox(mans)}, enigma:{say:'enigma',at:subjBox(enigma)}, recruit:{say:'direkrut',at:subjBox(colonel,crowd[1])}, secret:{say:'rahasia',at:subjBox(folder)},
   why:{say:'jago',at:subjBox(cw)}, why2:{say:'sandi',n:3,at:subjBox(cw)},
 };
+// QA_OK — ditinjau 6 Des 2026 (contact sheet + frame CAM): temuan qa-clip ini sengaja/positif palsu.
+//   PROP/CHAR = kotak-batas grup yang bertumpuk (deret kendaraan, bangunan latar, benda di dalam tenda/ruang, benda parkir di y −200)
+//   CAM = kamera di dalam kotak-batas grup besar (interior sengaja: tenda, kabin, terowongan; atau grup latar), frame dicek bersih
+//   EDGE = figuran di tepi frame pada shot rapat, bukan subjek
+const QA_OK={'*':[],
+  dq:["EDGE char:scholar"],
+  enigma:["EDGE char:engineer"],
+  few:["EDGE char:scholar", "EDGE char:tourist"],
+  h1:["EDGE char:engineer"],
+  hall:["EDGE char:lady", "EDGE char:suit", "EDGE char:tourist"],
+  hall2:["EDGE char:farmer"],
+  recruit:["EDGE char:suit"],
+  six:["EDGE char:lady"],
+  watch:["EDGE char:suit"],
+  wrong:["EDGE char:scholar"]};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>{S.pen(w,1.6,1);S.tick(w,8,.6)}],[.3,(S,w)=>S.thud(w,.3)],[A('caranya'),(S,w)=>S.tick(w,10,.7)],[A('di',1),(S,w)=>S.pop(w)],[A('dua',1),(S,w)=>S.timpani(w)],

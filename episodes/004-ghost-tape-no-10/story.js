@@ -86,6 +86,46 @@ MUSIC_MODE='eerie';PRESET_B='night';
 const PROPER=new Set(['amerika','vietnam','ghost','tape','nomor','sepuluh']);
 const FIX={'goust':'Ghost','teip':'Tape'};
 const t_hookEnd=A('akhir');
+// @@EXPOSURE — exposure sheet (tools/exposure.mjs; ditulis ulang otomatis, jangan diedit manual)
+// id | Narasi → Layar | Aksi | Suara | Kamera | Subjek | Momen puncak
+// h1 | "Tentara Amerika pernah menyerang musuh..." → 'menyerang' = heli | flash-forward | whoosh,wail | P3([2,1.2,9],[2.2,1.0,8.2],sp) fov50 | heli | 1.57s
+// h2 | "pakai suara" → 'suara' = BX([.8,1.0,-3.6],[1.6,1… | cerita | wail | P3([3.2,1.6,-.5],[3.0,1.6,-.9],sp) fov38 | BX([.8,1.0,-3.6],[1.6,1… | 2.85s
+// h3 | "hantu." → Opa | opa | pop | P3([.8,1.5,4.0],[.7,1.5,3.6],sp) fov40 | Opa | -
+// y60 | "Akhir tahun 60-an," → '60-an' = Y.y60 | cerita | timpani | P3([-16,26,26],[-12,24,22],sp) fov48 | Y.y60 | 4.53s
+// jungle | "hutan Vietnam." → 'vietnam' = BX([-3,0,-8],[6,5,0]) | cerita | - | P3([-6,1.4,10],[-4,1.6,8],sp) fov46 | BX([-3,0,-8],[6,5,0]) | 5.73s
+// tunnel | "Musuhnya sulit ditemukan, bersembunyi di tero…" → 'terowongan' = nvaCard | glide | creak | P3([6.2,1.0,5.6],[5.9,.9,5.1],sp) fov38 | nvaCard | 8.69s
+// rimba | "rimba lebat." → 'rimba' = nvaCard | cerita | - | P3([-1,1.3,5],[-1.6,1.3,4.4],sp) fov40 | nvaCard | 9.53s
+// psy1 | "Lalu tim perang psikologis punya" → 'tim' = techCard | cerita | click | P3([PSY.x+1.6,1.7,PSY.z+5.8],[PSY.x+1.3,1.65,PS… fov42 | techCard | 10.77s
+// psy2 | "ide aneh." → 'ide' = techCard | glide | pop | P3([PSY.x+1.8,1.5,PSY.z+2.6],[PSY.x+1.6,1.5,PSY… fov36 | techCard | 12.21s
+// shrine | "Dalam kepercayaan setempat," → Opa | opa | - | P3([VIL.x+3.6,1.6,VIL.z+5.6],[VIL.x+3.2,1.55,VI… fov40 | Opa | -
+// soul1 | "orang yang meninggal jauh dari kampung," → 'meninggal' = VB | glide | - | P3([VIL.x-4,1.5,VIL.z+12],[VIL.x-3,1.6,VIL.z+11… fov44 | VB | 15.01s
+// soul2 | "tanpa pemakaman layak," → 'pemakaman' = VB | cerita | - | P3([VIL.x+8,1.0,VIL.z+6],[VIL.x+7,1.1,VIL.z+5.4… fov40 | VB | 17.05s
+// soul3 | "arwahnya gentayangan selamanya." → 'gentayangan' = VB | glide | wail | P3([VIL.x+2,6,VIL.z+9],[VIL.x+4,6.5,VIL.z+8],sp) fov44 | VB | 18.65s
+// tape1 | "Maka mereka merekam kaset:" → 'merekam' = rec | cerita | click,static | P3([PSY.x+.4,1.7,PSY.z+1.6],[PSY.x+.3,1.6,PSY.z… fov36 | rec | 21.05s
+// tape2 | "musik pemakaman," → 'musik' = rec | glide | - | P3([PSY.x-1.6,1.5,PSY.z+1.8],[PSY.x-1.4,1.45,PS… fov38 | rec | 22.05s
+// tape3 | "gema seram," → 'gema' = techCard | glide | wail | P3([PSY.x+1.4,1.6,PSY.z+1.2],[PSY.x+1.25,1.58,P… fov34 | techCard | 23.25s
+// tape4 | "tangisan anak, dan" → 'tangisan' = rec | glide | - | P3([PSY.x+.2,2.6,PSY.z+1.2],[PSY.x+.1,2.5,PSY.z… fov36 | rec | 24.10s
+// tape5 | "suara arwah yang memohon..." → 'arwah' = rec | cerita | - | P3([PSY.x-.9,1.4,PSY.z+2.2],[PSY.x-.8,1.4,PSY.z… fov40 | rec | 25.57s
+// plead | "pulanglah, sebelum terlambat." → 'pulanglah' = BX([-1.6,.6,-1.6],[.4,2… | cerita | wail | P3([1.5,1.3,3.2],[1.2,1.3,2.8],sp) fov40 | BX([-1.6,.6,-1.6],[.4,2… | 26.89s
+// title | "Namanya: Goust Teip Nomor Sepuluh." → 'goust' = Y.t1 | glide | - | P3([0,1.4,9],[0,1.6,8.2],sp) fov46 | Y.t1 | 29.89s
+// heli1 | "Malam hari, kaset diputar keras dari" → 'diputar' = heli | cerita | whoosh | P3([h.x-12,5,h.z+12],[h.x-10,5.4,h.z+11],sp) fov44 | heli | 32.65s
+// heli2 | "helikopter," → 'helikopter' = heliSpk | cerita | - | V(h.x+5.5,h.y-1.3,h.z+3.2) fov40 | heliSpk | 33.65s
+// boat | "kapal patroli," → 'patroli' = boat | cerita | whoosh | P3([-4,2.4,-10.5],[-5,2.2,-10.8],sp) fov42 | boat | 34.81s
+// tree1 | "sampai pengeras suara yang" → 'pengeras' = spkTree | glide | - | P3([.8,1.0,1.4],[.5,1.0,1.0],sp) fov40 | spkTree | 35.89s
+// tree2 | "diselundupkan ke hutan." → 'diselundupkan' = spkTree | glide | click | P3([-.2,2.2,.4],[-.4,2.2,0],sp) fov38 | spkTree | 36.69s
+// scared1 | "Untungnya, beberapa" → 'beberapa' = nvaCard | cerita | wail | P3([6,1.5,-1.5],[5.6,1.5,-1.9],sp) fov42 | nvaCard | 38.81s
+// scared2 | "prajurit lawan memang ketakutan." → 'ketakutan' = nvaCard | glide | - | P3([3.2,1.4,-2.2],[3.0,1.4,-2.6],sp) fov36 | nvaCard | 40.29s
+// aware1 | "Sialnya... banyak yang" → 'banyak' = nvaCard | glide | static | P3([.4,1.5,-1.6],[.2,1.5,-2.0],sp) fov40 | nvaCard | 42.09s
+// aware2 | "cepat sadar itu cuma rekaman." → 'rekaman' = spkTree | cerita | click | P3([.4,2.0,1.2],[.2,2.0,.8],sp) fov36 | spkTree | 43.69s
+// film1 | "Bayangkan nonton film horor..." → Opa | opa · glide | pop,creak,hum | P3([.15,1.6,6.9],[.2,1.6,6.2],sp) fov42 | Opa | -
+// film2 | "tapi speakernya kelihatan di pojok layar." → Opa | opa | pop,static | ToWorld(V(.85,.95,.4)),k=smoother(seg(t,A('spea… fov40 | Opa | -
+// result | "Hasilnya tak pernah benar-benar terbukti." → Opa | opa | pop | P3([.6,1.6,4.6],[.5,1.6,4.1],sp) fov40 | Opa | -
+// museum | "Tapi rekamannya masih bisa didengar sampai se…" → 'didengar' = glassCase | cerita | whoosh | P3([MUS.x+3.4,2.3,MUS.z+5.6],[MUS.x+2.8,2.1,MUS… fov44 | glassCase | 52.37s
+// final1 | "Karena kadang, senjata paling menakutkan..." → Opa | opa | - | P3([1.4,1.7,3.4],[1.2,1.7,3.0],sp) fov40 | Opa | -
+// final2 | "bukan peluru," → Opa | opa · glide | - | P3([.4,1.6,2.4],[.3,1.6,2.2],sp) fov36 | Opa | -
+// final3 | "tapi cerita." → Opa | opa | wail | HOSTCAM (Opa) | Opa | -
+// end | "" | penutup | - | - | - | -
+// @@EXPOSURE-END
 const S=[[0,'h1'],[A('pakai'),'h2'],[A('hantu'),'h3'],
   [A('akhir'),'y60'],[A('hutan'),'jungle'],[A('musuhnya'),'tunnel'],[A('rimba'),'rimba'],
   [A('lalu'),'psy1'],[A('ide'),'psy2'],[A('dalam'),'shrine'],[A('orang'),'soul1'],[A('tanpa'),'soul2'],[A('arwahnya'),'soul3'],
@@ -162,6 +202,13 @@ const SUBJ={
   tree1:{say:'pengeras',at:subjBox(spkTree)}, tree2:{say:'diselundupkan',at:subjBox(spkTree)}, scared1:{say:'beberapa',at:subjBox(nvaCard)}, scared2:{say:'ketakutan',at:subjBox(nvaCard)},
   aware1:{say:'banyak',at:subjBox(nvaCard)}, aware2:{say:'rekaman',at:subjBox(spkTree)}, museum:{say:'didengar',at:subjBox(glassCase)},
 };
+// QA_OK — ditinjau 6 Des 2026 (contact sheet + frame CAM): temuan qa-clip ini sengaja/positif palsu.
+//   PROP/CHAR = kotak-batas grup yang bertumpuk (deret kendaraan, bangunan latar, benda di dalam tenda/ruang, benda parkir di y −200)
+//   CAM = kamera di dalam kotak-batas grup besar (interior sengaja: tenda, kabin, terowongan; atau grup latar), frame dicek bersih
+//   EDGE = figuran di tepi frame pada shot rapat, bukan subjek
+const QA_OK={'*':["CAM  in Group@0,0,0", "CAM  in Mesh@0,0,0", "CAM  in tent@-60,0,0", "CHAR char:gi menembus Mesh@0,0,0", "CHAR char:host menembus Group@0,0,0", "CHAR char:nva menembus Mesh@0,0,0", "CHAR char:tech menembus tent@-60,0,0", "PROP Group@0,0,0 × Group@0,0,0", "PROP Group@0,0,0 × Mesh@0,0,0", "PROP Group@0,0,0 × helicopter@-5,8,-5", "PROP Group@0,0,0 × jungleTree@-4,0,-3", "PROP Mesh@0,0,0 × Group@1,0,-2", "PROP tent@-60,0,0 × Group@-60,0,0", "PROP tent@-60,0,0 × reelRecorder@-60,1,0"],
+  tape3:["EDGE char:tech"],
+  tree1:["EDGE char:gi"]};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>{S.whoosh(w);S.wail(w+.1,2.4)}],[A('pakai'),(S,w)=>S.wail(w,1.8,.8)],[A('hantu'),(S,w)=>S.pop(w)],[t_hookEnd-.05,(S,w)=>S.whoosh(w)],

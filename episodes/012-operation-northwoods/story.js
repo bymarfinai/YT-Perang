@@ -114,6 +114,42 @@ MUSIC_MODE='spy';PRESET_B='dusk';
 const PROPER=new Set(['pentagon','kuba','fidel','castro','soviet','amerika','kepala','staf','gabungan','operasi','northwoods','guantanamo','maret','menteri','pertahanan','presiden','kennedy']);
 const FIX={'nortwuds':'Northwoods','kenedi':'Kennedy'};
 const t_hookEnd=A('tahun',1);
+// @@EXPOSURE — exposure sheet (tools/exposure.mjs; ditulis ulang otomatis, jangan diedit manual)
+// id | Narasi → Layar | Aksi | Suara | Kamera | Subjek | Momen puncak
+// h1 | "Pentagon pernah merancang serangan palsu..." → 'pentagon' = hq | flash-forward | whoosh,timpani | O(Z,[-16,16,-2],[-9,11,-14],[0,4,-82]) fov48 | hq | 0.12s
+// h2 | "ke rakyatnya" → 'rakyatnya' = MAPB | cerita | scrape,thud | TOP(.5,.45,2.6,1.6) fov46 | MAPB | 2.85s
+// h3 | "sendiri." → Opa | opa | - | HOSTCAM (Opa) | Opa | -
+// y62 | "Tahun 1962," → '1962' = Y.y62 | cerita | timpani | O(WR,[0,3.6,6.4],[0,3.4,5.6],[0,1.8,-.8]) fov48 | Y.y62 | 4.69s
+// cuba | "Kuba dipimpin Fidel Castro" → 'castro' = cubaPin | glide | pop | TOP(.5,.66,2.4,.4,.5) fov40 | cubaPin | 7.73s
+// soviet | "dan makin dekat dengan Soviet." → 'soviet' = redFleet | cerita | scrape | TOP(.72,.72,2.2,1.4,.6) fov46 | redFleet | 9.37s
+// brass | "Sebagian petinggi militer Amerika ingin menye…" → 'petinggi' = gen1,gen2 | cerita | thud | O(WR,[3.6,2.6,7.4],[3.2,2.5,6.8],[.8,1.4,-1]) fov52 | gen1,gen2 | 10.53s
+// reason | "Tapi mereka butuh alasan." → Opa | opa | pop | HOSTCAM (Opa) | Opa | -
+// jcs | "Maka para Kepala Staf Gabungan menyusun" → 'kepala' = gen1,gen2 | cerita | type | O(WR,[-2.8,2.1,5.8],[-2.6,2.1,5.4],[.6,1.3,-1.4] fov52 | gen1,gen2 | 15.61s
+// doc | "dokumen rahasia:" → 'dokumen' = docPaper | glide | thud,clang,stamp |  | docPaper | 17.17s
+// op | "Operasi Nortwuds." → 'nortwuds' = Y.nw | glide | - | O(WR,[.5,1.95,3.15],[.45,1.9,2.95],[.2,.97,1.7]) fov40 | Y.nw | 19.09s
+// list | "Isinya daftar ide untuk membuat seolah-olah" → 'daftar' = MAPB | cerita | pop |  | MAPB | 20.69s
+// flip | "Kuba menyerang lebih dulu." → 'menyerang' = MAPB | glide | - |  | MAPB | 23.25s
+// gitmo | "Mulai dari serangan pura-pura di pangkalan Gu…" → 'guantanamo' = tw | cerita | wail,pop | O(GB,[-10,3,26],[-8,3.4,23],[4,4,2]) fov46 | tw | 26.37s
+// ship | "kapal yang sengaja diledakkan," → 'diledakkan' = blueShip | cerita | thud,pop | TOP(.6,.6,1.3,.5,.3) fov40 | blueShip | 28.29s
+// city | "sampai aksi teror palsu di kota-kota Amerika.…" → 'teror' = cityPins | glide | click,pop | TOP(.36,.2,2.4,.6,.4) fov46 | cityPins | 29.81s
+// blame | "lalu Kuba yang disalahkan." → 'disalahkan' = MAPB | cerita | squawk,whoosh | O(WR,[.2,2.0,5.8],[.2,2.0,5.4],[.2,1.8,2.0]) fov40 | MAPB | 32.77s
+// m62 | "Maret 1962," → 'maret' = hq | cerita | timpani | O(Z,[-6,6,-6],[-4,5.6,-10],[0,8,-60]) fov46 | hq | 33.73s
+// handoff | "rencana ini diserahkan ke Menteri Pertahanan." → 'diserahkan' = folderMini | cerita | scrape | O(OF,[2.6,1.7,5],[2.3,1.7,4.6],[0,1.4,.2]) fov44 | folderMini | 36.53s
+// reject | "Untungnya, Presiden Kenedi menolaknya." → 'kenedi' = DESK | cerita | thud,clang,stamp | O(OF,[.75,1.75,.95],[.7,1.7,.8],[.5,.95,-.28]) fov40 | DESK | 39.49s
+// sial | "Sialnya..." → Opa | opa | whoosh | HOSTCAM (Opa) | Opa | -
+// real | "dokumen itu nyata, ditandatangani," → 'nyata' = DESK | cerita | scrape,pen | O(OF,[.8,1.7,1.0],[.75,1.65,.82],[.5,.95,-.28]) fov40 | DESK | 42.53s
+// archive | "dan tersimpan rapi selama puluhan tahun." → 'tersimpan' = ()=>[[AR.x-4,0,AR.z-14]… | cerita | creak | O(AR,[-4,2.4,6],[-1,2.2,6],[1,1.6,-4]) fov46 | ()=>[[AR.x-4,0,AR.z-14]… | 44.37s
+// months | "Beberapa bulan kemudian," → 'bulan' = calStand | glide | pop,paper | O(AR,[.55,1.6,5.6],[.5,1.55,5.3],[.4,1.1,3.45]) fov40 | calStand | 47.01s
+// fired | "ketuanya dipindahkan dari jabatan." → 'ketuanya' = gen1 | cerita | creak | O(OF,[1.6,1.7,6.8],[2.4,1.7,6.4],[lerp(1.4,3.6,s fov44 | gen1 | 47.97s
+// sick1 | "Bayangkan menyusun rencana pura-pura sakit..." → Opa | opa | pop | HOSTCAM (Opa) | Opa | -
+// sick2 | "tapi suratnya kamu tanda tangani sendiri." → Opa | opa | scrape | ToWorld(V(-.05,.81,.06)) fov40 | Opa | -
+// y97 | "Tahun 1997," → '1997' = Y.y97 | cerita | timpani | O(AR,[-6,3,12],[-5,3.2,10],[0,4,-4]) fov48 | Y.y97 | 55.41s
+// public | "dokumen ini dibuka ke publik." → 'publik' = arBox | glide | creak,whoosh | O(AR,[2.4,2.0,6.4],[2.0,2.0,5.8],[.4,1.6,2.6]) fov44 | arBox | 58.69s
+// final1 | "Karena kadang, teori konspirasi" → Opa | opa | - | HOSTCAM (Opa) | Opa | -
+// final2 | "paling liar... pernah benar-benar" → Opa | opa · glide | - | HOSTCAM (Opa) | Opa | -
+// final3 | "ditulis di atas kertas resmi." → Opa | opa | - | O(Z,[3.3,1.85,12.2],[3.25,1.85,12.0],[2.95,1.95, fov36 | Opa | -
+// end | "" | penutup | - | - | - | -
+// @@EXPOSURE-END
 const S=[[0,'h1'],[A('ke',1),'h2'],[A('sendiri',1),'h3'],
   [A('tahun',1),'y62'],[A('kuba',1),'cuba'],[A('dan',1),'soviet'],[A('sebagian'),'brass'],[A('tapi',1),'reason'],[A('maka'),'jcs'],[A('dokumen',1),'doc'],[A('operasi'),'op'],
   [A('isinya'),'list'],[A('kuba',2),'flip'],[A('mulai'),'gitmo'],[A('kapal'),'ship'],[A('sampai'),'city'],[A('lalu'),'blame'],[A('maret'),'m62'],[A('rencana',1),'handoff'],[A('untungnya'),'reject'],
@@ -173,6 +209,12 @@ const SUBJ={
   blame:{say:'disalahkan',at:MAPB}, m62:{say:'maret',at:subjBox(hq)}, handoff:{say:'diserahkan',at:subjBox(folderMini)}, reject:{say:'kenedi',at:DESK}, real:{say:'nyata',at:DESK},
   archive:{say:'tersimpan',at:()=>[[AR.x-4,0,AR.z-14],[AR.x+4,3,AR.z-4]]}, months:{say:'bulan',at:subjBox(calStand)}, fired:{say:'ketuanya',at:subjBox(gen1)}, y97:{say:'1997',at:subjBox(Y.y97)}, public:{say:'publik',at:subjBox(arBox)},
 };
+// QA_OK — ditinjau 6 Des 2026 (contact sheet + frame CAM): temuan qa-clip ini sengaja/positif palsu.
+//   PROP/CHAR = kotak-batas grup yang bertumpuk (deret kendaraan, bangunan latar, benda di dalam tenda/ruang, benda parkir di y −200)
+//   CAM = kamera di dalam kotak-batas grup besar (interior sengaja: tenda, kabin, terowongan; atau grup latar), frame dicek bersih
+//   EDGE = figuran di tepi frame pada shot rapat, bukan subjek
+const QA_OK={'*':["PROP Group@-100,0,0 × Group@-102,1,1"],
+  jcs:["EDGE char:officer"]};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>{S.whoosh(w);S.timpani(w+.6)}],[A('ke',1),(S,w)=>{S.scrape(w,.5);S.thud(w+.4,.6)}],[t_hookEnd-.05,(S,w)=>S.whoosh(w)],[A('1962',1),(S,w)=>S.timpani(w)],[A('kuba',1),(S,w)=>S.pop(w)],

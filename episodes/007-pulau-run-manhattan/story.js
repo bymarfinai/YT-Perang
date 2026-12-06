@@ -109,6 +109,48 @@ MUSIC_MODE='march';PRESET_B='golden';
 const PROPER=new Set(['belanda','new','york','maluku','banda','voc','inggris','pulau','run','nieuw','amsterdam','breda','manhattan','perjanjian','kepulauan']);
 const FIX={'fe':'V','se':'C','nyu':'New','niu':'Nieuw','menhetten':'Manhattan'};
 const t_hookEnd=A('abad');
+// @@EXPOSURE — exposure sheet (tools/exposure.mjs; ditulis ulang otomatis, jangan diedit manual)
+// id | Narasi → Layar | Aksi | Suara | Kamera | Subjek | Momen puncak
+// h1 | "Belanda pernah menukar Nyu York..." → 'menukar' = dioMan | flash-forward | whoosh | O(DIO,[-4,3,30],[-2,4,20],[-6,5,0]) fov44 | dioMan | 0.84s
+// h2 | "demi satu pulau kecil" → 'kecil' = dioRun | cerita | whoosh,thud | V(DIO.x+lerp(8,-8,w),Math.sin(Math.PI*w)*3,DIO.z fov42 | dioRun | 3.04s
+// h3 | "di Maluku." → Opa | opa | pop | O(DIO,[3.2,1.7,19],[2.9,1.7,18.6],[.6,1.8,15]) fov40 | Opa | -
+// spice | "Abad ke-17, pala lebih" → 'pala' = nut | cerita | timpani | O(SHOW,[5,4.6,8.5],[4.4,4.4,7.6],[0,3.8,0]) fov36 | nut | 5.68s
+// gold | "berharga dari emas." → 'emas' = bal | glide | clang | O(SHOW,[10.5,3.6,8.5],[10,3.5,7.8],[6,3.0,0]) fov40 | bal | 7.28s
+// banda1 | "Dan pala hanya tumbuh di" → 'tumbuh' = BX([-40,0,-60],[20,20,1… | cerita | - | P3([60,40,90],[50,36,80],sp) fov50 | BX([-40,0,-60],[20,20,1… | 9.12s
+// banda2 | "Kepulauan Banda." → 'banda' = BX([-60,0,-70],[-20,25,… | glide | whoosh | P3([30,6,50],[26,6,46],sp) fov46 | BX([-60,0,-70],[-20,25,… | 10.08s
+// voc1 | "Belanda lewat Fe O Se ingin" → 'fe' = dutchShips[0] | cerita | timpani | P3([60,4,40],[55,4,36],sp) fov44 | dutchShips[0] | 11.68s
+// voc2 | "menguasai semuanya." → 'menguasai' = merchant | cerita | - | V(16,4.5,16) fov30 | merchant | 12.68s
+// eng1 | "Masalahnya, Inggris" → 'inggris' = engShip | cerita | pop | P3([-30,3,34],[-27,3,31],sp) fov44 | engShip | 15.16s
+// eng2 | "memegang satu pulau mungil:" → 'memegang' = captain | glide | - | P3([10,6.5,17],[9,6.4,16],sp) fov42 | captain | 15.52s
+// run | "Pulau Run." → 'run' = Y.run | cerita | timpani | P3([-30,24,40],[-24,20,34],sp) fov46 | Y.run | 17.60s
+// size | "Panjangnya cuma sekitar tiga kilometer." → 'kilometer' = runIs | cerita | pop | V(0,70,1) fov44 | runIs | 19.76s
+// battle | "Perebutannya berdarah." → 'berdarah' = engShip | cerita | thud | P3([-6,3,30],[-4,3.4,28],sp) fov44 | engShip | 21.44s
+// dark1 | "Penduduk asli Banda menjadi" → 'penduduk' = VIL | cerita | wail | P3([70,8,-16],[66,7,-20],sp) fov44 | VIL | 22.32s
+// dark2 | "korban kekerasan Fe O Se yang brutal." → 'kekerasan' = VIL | glide | - | P3([60,5,-28],[59,5,-30],sp) fov38 | VIL | 24.24s
+// dark3 | "Sejarah kelam yang tidak boleh dilupakan." → Opa | opa | - | P3([61.5,5.7,-26],[61.2,5.7,-26.4],sp) fov40 | Opa | -
+// world | "Di belahan dunia lain," → 'dunia' = naLand | cerita | whoosh | P3([NA.x-60,40,80],[NA.x-50,35,70],sp) fov48 | naLand | 29.52s
+// na1 | "tahun 1664," → '1664' = naLand | glide | timpani | O(NA,[-30,14,46],[-26,12,42],[0,6,0]) fov46 | naLand | 30.56s
+// capture | "Inggris merebut koloni Belanda bernama" → 'merebut' = naFort | cerita | thud | O(NA,[-12,5,52],[-9,5.2,48],[14,5,14]) fov44 | naFort | 32.64s
+// na2 | "Niu Amsterdam." → 'amsterdam' = Y.na | cerita | - | O(NA,[14,4,28],[13,4.2,26],[10,8,8]) fov42 | Y.na | 34.64s
+// y67 | "Lalu tahun 1667," → '1667' = NAH | cerita | timpani | O(NA,[0,18,60],[0,16,54],[0,8,0]) fov46 | NAH | 36.24s
+// treaty | "Perjanjian Breda." → 'breda' = TD | cerita | thud,stamp | ToWorld(V(0,.82,0)) fov40 | TD | 38.56s
+// keep1 | "Masing-masing mempertahankan yang sudah dipeg…" → 'mempertahankan' = dioMan,dioRun | glide | - | O(DIO,[0,12,24],[0,11,22],[0,2,0]) fov46 | dioMan,dioRun | 39.84s
+// keep2 | "Belanda dapat Run," → 'run' = dioRun | cerita | pop | O(DIO,[15,5,13],[14,5,12],[8,2.5,0]) fov40 | dioRun | 42.32s
+// keep3 | "Inggris dapat Menhetten." → 'menhetten' = dioMan | cerita | - | O(DIO,[-22,12,24],[-20,11,22],[-8,6,0]) fov40 | dioMan | 43.68s
+// mono | "Untungnya bagi Belanda, monopoli pala aman." → 'monopoli' = merchant | cerita | clang | P3([16,4.5,16],[16.6,4.5,15.4],sp) fov30 | merchant | 45.92s
+// smug1 | "Sialnya... bibit pala diselundupkan," → 'bibit' = sap | cerita | click | P3([-25,5.5,27],[-24,5.4,26],sp) fov38 | sap | 48.64s
+// smug2 | "ditanam di koloni lain," → 'ditanam' = sap | cerita | - | P3([-6,6.2,12],[-6.4,6,11.4],sp) fov38 | sap | 50.29s
+// crash | "dan harganya runtuh." → 'runtuh' = bal | cerita | thud,creak,clang | O(SHOW,[11.5,3.6,8.5],[10.8,3.4,7.8],[6,2.4,0]) fov44 | bal | 52.40s
+// stock1 | "Bayangkan menukar saham perusahaan rintisan..." → Opa | opa · glide | pop,tick | O(DIO,[1.45,1.9,21.8],[1.45,1.9,21.2],[1.45,1.6, fov46 | Opa | -
+// stock2 | "demi satu karung bumbu dapur." → Opa | opa | - | O(DIO,[2.2,1.8,19.6],[2.1,1.8,19.2],[1.65,1.45,1 fov40 | Opa | -
+// today1 | "Hari ini, Menhetten jadi" → 'menhetten' = SKY | cerita | whoosh | O(NA,[-40,10,60],[-34,12,54],[0,20,0]) fov48 | SKY | 58.76s
+// today2 | "pusat keuangan dunia." → 'keuangan' = SKY | cerita | - | O(NA,[10,3,40],[8,5,36],[0,30,0]) fov50 | SKY | 59.92s
+// quiet | "Run? Tetap pulau sunyi penghasil pala." → 'sunyi' = runIs | cerita | pop,whoosh | P3([14,8,24],[12,8.4,22],sp) fov44 | runIs | 62.32s
+// final1 | "Karena kadang, harga" → Opa | opa | - | O(DIO,[2.8,1.8,19.8],[2.6,1.8,19.4],[.6,1.7,15]) fov40 | Opa | -
+// final2 | "sesuatu..." → Opa | opa · glide | - | O(DIO,[1.6,1.8,18.2],[1.5,1.8,17.9],[.6,1.8,15]) fov36 | Opa | -
+// final3 | "tergantung zamannya." → Opa | opa | - | HOSTCAM (Opa) | Opa | -
+// end | "" | penutup | - | - | - | -
+// @@EXPOSURE-END
 const S=[[0,'h1'],[A('demi',1),'h2'],[A('di',1),'h3'],
   [A('abad'),'spice'],[A('berharga'),'gold'],[A('dan',1),'banda1'],[A('kepulauan'),'banda2'],[A('belanda',2),'voc1'],[A('menguasai'),'voc2'],
   [A('masalahnya'),'eng1'],[A('memegang'),'eng2'],[A('pulau',3),'run'],[A('panjangnya'),'size'],[A('perebutannya'),'battle'],
@@ -184,6 +226,11 @@ const SUBJ={
   keep3:{say:'menhetten',at:subjBox(dioMan)}, mono:{say:'monopoli',at:subjBox(merchant)}, smug1:{say:'bibit',at:subjBox(sap)}, smug2:{say:'ditanam',at:subjBox(sap)}, crash:{say:'runtuh',at:subjBox(bal)},
   today1:{say:'menhetten',n:2,at:subjBox(SKY)}, today2:{say:'keuangan',at:subjBox(SKY)}, quiet:{say:'sunyi',at:subjBox(runIs)},
 };
+// QA_OK — ditinjau 6 Des 2026 (contact sheet + frame CAM): temuan qa-clip ini sengaja/positif palsu.
+//   PROP/CHAR = kotak-batas grup yang bertumpuk (deret kendaraan, bangunan latar, benda di dalam tenda/ruang, benda parkir di y −200)
+//   CAM = kamera di dalam kotak-batas grup besar (interior sengaja: tenda, kabin, terowongan; atau grup latar), frame dicek bersih
+//   EDGE = figuran di tepi frame pada shot rapat, bukan subjek
+const QA_OK={'*':["CAM  in galleon@-14,-0,16", "CHAR char:dutch17 menembus galleon@24,-0,4", "CHAR char:english17 menembus Group@2,4,4", "CHAR char:english17 menembus galleon@-14,-0,16", "PROP Group@0,0,0 × Group@0,0,0", "PROP Group@0,0,0 × Group@2,4,4", "PROP Group@598,3,0 × Group@602,3,0", "PROP Group@601,3,0 × Group@599,3,0", "PROP galleon@-14,-0,16 × Group@-16,2,16", "PROP galleon@24,-0,4 × galleon@33,-0,11", "PROP galleon@27,-0,6 × galleon@36,-0,13", "PROP galleon@33,-0,11 × galleon@42,-1,18", "PROP galleon@36,-0,13 × galleon@45,-0,20"]};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>S.whoosh(w)],[A('demi',1)+.4,(S,w)=>{S.whoosh(w);S.thud(w+.3,.6)}],[A('di',1),(S,w)=>S.pop(w)],[t_hookEnd-.05,(S,w)=>S.whoosh(w)],[A('ke-17'),(S,w)=>S.timpani(w)],
