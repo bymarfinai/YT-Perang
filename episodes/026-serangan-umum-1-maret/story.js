@@ -65,7 +65,7 @@ const RL=[0,1,2].map(i=>{const a=RP[i].clone().setY(.13),b=RP[i+1].clone().setY(
 // (c) the 'toko' analogy acted out on the real Yogyakarta street: a shuttered shophouse that opens, a crowd comes
 const shop=new THREE.Group();{const wm=new THREE.MeshStandardMaterial({map:rep(TX.plaster,2,1),color:'#e8dcc0'}),aw=new THREE.MeshStandardMaterial({color:'#c0302f',roughness:.7});
  shop.add(mesh(new THREE.BoxGeometry(6,4.2,4).translate(0,2.1,0),wm));shop.add(mesh(new THREE.BoxGeometry(6.4,.15,1.6).translate(0,3.2,2.6).rotateX(0),aw));
- const sh=mesh(new THREE.BoxGeometry(4.2,2.6,.08),new THREE.MeshStandardMaterial({color:'#6a6a66',roughness:.6}));sh.position.set(0,1.3,2.05);shop.add(sh);shop.userData.sh=sh;
+ const sh=mesh(new THREE.BoxGeometry(4.2,2.6,.08),new THREE.MeshStandardMaterial({color:'#6a6a66',roughness:.6}));sh.position.set(0,1.3,2.05);shop.add(sh);dressWall(sh,{style:'shutter'});shop.userData.sh=sh;
  const inside=mesh(new THREE.PlaneGeometry(4.1,2.5),new THREE.MeshBasicMaterial({color:'#ffd98a',toneMapped:false}));inside.position.set(0,1.3,2.01);shop.add(inside);shop.userData.in=inside;
  shop.add(mesh(new THREE.BoxGeometry(3,.6,.1).translate(0,3.75,2.05),new THREE.MeshStandardMaterial({color:'#2a5a3a'})))}
 shop.position.set(YG.x+12,0,YG.z+16);shop.rotation.y=-Math.PI/2;scene.add(shop);

@@ -21,7 +21,7 @@ const jetF=PK.stealthJet();jetF.userData.gear.visible=false;scene.add(jetF);
 const jetL=new THREE.PointLight('#c8d6ff',70,28,1.2);jetL.position.set(2,6,4);jetF.add(jetL);
 // ---- 1970s computer lab (x=-80) ----
 const LB=V(-80,0,0);{const fl=mesh(new THREE.PlaneGeometry(22,22).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({map:rep(TX.stone,8,8),color:'#d6d0c0',roughness:.8}),false,true);fl.position.copy(LB).setY(.02);scene.add(fl);
-  const wm=new THREE.MeshStandardMaterial({color:'#c4cbb8',roughness:.9});const w1=mesh(new THREE.BoxGeometry(22,6,.3),wm);w1.position.set(LB.x,3,LB.z-3);scene.add(w1);const w2=mesh(new THREE.BoxGeometry(.3,6,22),wm);w2.position.set(LB.x-7,3,LB.z+6);scene.add(w2);
+  const wm=new THREE.MeshStandardMaterial({color:'#c4cbb8',roughness:.9});const w1=mesh(new THREE.BoxGeometry(22,6,.3),wm);w1.position.set(LB.x,3,LB.z-3);scene.add(w1);const w2=mesh(new THREE.BoxGeometry(.3,6,22),wm);w2.position.set(LB.x-7,3,LB.z+6);scene.add(w2);dressWall(w1,{style:'lab',win:3});dressWall(w2,{style:'lab',win:2});
   const ceil=[];for(let i=0;i<4;i++)ceil.push(new THREE.BoxGeometry(3,.06,.5).translate(LB.x-4+i*3,5.6,LB.z+1));const cl=mesh(mergeGeos(ceil),new THREE.MeshBasicMaterial({color:'#f6f6ea'}),false,false);cl.layers.set(L_FX);scene.add(cl)}
 const mf=PK.mainframe(5);mf.position.set(LB.x,0,LB.z-2.4);scene.add(mf);
 const lbLight=new THREE.PointLight('#fff2d8',60,22,1.3);lbLight.position.set(LB.x,4.6,LB.z+3);scene.add(lbLight);

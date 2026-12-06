@@ -45,7 +45,7 @@ const labPig=PK.pigeon({scale:2.3});scene.add(labPig);
 const flyPig=[...Array(6)].map(()=>{const c=PK.pigeon({scale:2.6});scene.add(c);return c});
 // ---- museum (x=-80,z=40) ----
 const MU=V(-80,0,40);{const fl=mesh(new THREE.PlaneGeometry(16,16).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({color:'#3a3436',roughness:.4}),false,true);fl.position.copy(MU).setY(.02);scene.add(fl);
-  const wl=mesh(new THREE.BoxGeometry(16,5,.3),new THREE.MeshStandardMaterial({color:'#2b3a4a',roughness:.9}));wl.position.set(MU.x,2.5,MU.z-3);scene.add(wl);
+  const wl=mesh(new THREE.BoxGeometry(16,5,.3),new THREE.MeshStandardMaterial({color:'#2b3a4a',roughness:.9}));wl.position.set(MU.x,2.5,MU.z-3);scene.add(wl);dressWall(wl,{wain:'#3a2a20',frames:3});
   const pl=mesh(new THREE.BoxGeometry(2.4,.9,1.4),new THREE.MeshStandardMaterial({color:'#e8e4da',roughness:.6}));pl.position.set(MU.x,.45,MU.z);scene.add(pl);
   const cs=mesh(new THREE.BoxGeometry(2.3,1.6,1.3),new THREE.MeshStandardMaterial({color:'#cfe6f2',roughness:.05,transparent:true,opacity:.18,depthWrite:false}),false,false);cs.position.set(MU.x,1.7,MU.z);scene.add(cs)}
 const muBomb=PK.pelicanBomb();muBomb.scale.setScalar(.55);muBomb.position.set(MU.x-.6,1.25,MU.z);muBomb.rotation.set(0,.3,.25);scene.add(muBomb);
