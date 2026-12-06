@@ -213,6 +213,10 @@ let CINE=null;
    null = perilaku lama. */
 let DIRECT=null,_frN=0,_tNow=0;
 const fillL=new THREE.DirectionalLight('#7f9cc8',0);scene.add(fillL,fillL.target);
+/* Cahaya terbaca (audit 6 Des 2026, tools/qa-light.mjs): per shot r.key = lampu lembut dari arah kamera (mengangkat benda yang
+   jadi siluet/gelap tanpa menerangi langit), r.exp = pengali eksposur (turunkan untuk kertas/mobil yang silau).
+   Episode bisa menulis LIGHT_FIX={shotId:{key,exp}}; window.__lightOv dipakai alat audit untuk mencoba nilai. */
+const camKey=new THREE.DirectionalLight('#fff3e2',0);camKey.castShadow=false;scene.add(camKey,camKey.target);
 function applyPreset(k,focus,pb,elR){
   const a=PRESETS.day,b=PRESETS[pb||PRESET_B]||PRESETS.golden;
   const C=(x,y)=>tmpC1.set(x).clone().lerp(tmpC2.set(y),k);
@@ -1327,7 +1331,9 @@ function update(t){
   camera.updateProjectionMatrix();
   sky.position.copy(camera.position);
   applyPreset(R0.preset,R0.look,R0.pb,R0.elR);hemi.intensity*=R0.fill||1;if(R0.fogMul){scene.fog.near*=R0.fogMul;scene.fog.far*=R0.fogMul}
-  post.uniforms.exposure.value=exposure;
+  {const LFX=window.__lightOv||((typeof LIGHT_FIX!=='undefined')?LIGHT_FIX:null),lf=LFX&&LFX[sid];const key=lf&&lf.key!=null?lf.key:(R0.key||0),ex=lf&&lf.exp!=null?lf.exp:(R0.exp||1);
+   camKey.intensity=key;if(key){camKey.position.copy(camera.position).add(V(0,1.5,0));camKey.target.position.copy(R0.look)}
+   post.uniforms.exposure.value=exposure*ex}
   // DOF
   {let dA=R0.dof,fo=R0.focus;
    if(STYLE.lens){ // thin-lens depth of field: blur from focal length (fov), f-stop and focus distance
