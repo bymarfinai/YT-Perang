@@ -19,14 +19,21 @@ RUN.position.set(CS.x+18,ROOFY,CS.z-14);scene.add(RUN);
 const TUB=new THREE.Group();{TUB.add(mesh(new THREE.CapsuleGeometry(.45,1.1,4,10).rotateZ(Math.PI/2).scale(1,.75,1),new THREE.MeshStandardMaterial({color:'#f2f2ee',roughness:.3})));TUB.add(mesh(new THREE.BoxGeometry(1.4,.1,.7).translate(0,.25,0),new THREE.MeshStandardMaterial({color:'#9a968e',roughness:1})))}scene.add(TUB);
 const ROPE=mesh(new THREE.CylinderGeometry(.03,.03,1,5).translate(0,.5,0),new THREE.MeshStandardMaterial({color:'#5a4a30'}),false,false);scene.add(ROPE);
 // the glider (real dims: span 9.75 m, length ≈ 6 m): stage 'ribs' (bed-board frames) → 'skin' (blue-white checked)
-function glider(){const g=new THREE.Group(),skin=new THREE.MeshStandardMaterial({map:checkTex(10),roughness:.85}),wd=new THREE.MeshStandardMaterial({color:'#b8955a',roughness:.8}),dk=new THREE.MeshStandardMaterial({color:'#2a2622'});
-  const sf=new THREE.Shape();sf.moveTo(3,.1);sf.quadraticCurveTo(3.1,.6,2.4,.85);sf.lineTo(.2,.95);sf.lineTo(-2.9,.35);sf.lineTo(-2.9,.15);sf.lineTo(.2,-.25);sf.lineTo(2.4,-.25);sf.closePath();
-  const fg=new THREE.ExtrudeGeometry(sf,{depth:.66,bevelEnabled:true,bevelSize:.06,bevelThickness:.06,bevelSegments:2});fg.translate(0,0,-.33);const fus=mesh(fg,skin);g.add(fus);
-  const wing=mesh(new THREE.BoxGeometry(1.45,.09,9.75),skin);wing.position.set(.7,1.05,0);g.add(wing);const tp=mesh(new THREE.BoxGeometry(.8,.06,2.6),skin);tp.position.set(-2.6,.45,0);g.add(tp);const fin=mesh(new THREE.BoxGeometry(.9,1.1,.06),skin);fin.position.set(-2.7,.95,0);g.add(fin);
-  g.add(mesh(new THREE.BoxGeometry(.55,.3,.5).translate(1.6,1,0),new THREE.MeshStandardMaterial({color:'#9cc4d8',roughness:.15,transparent:true,opacity:.7})));
-  const ribs=new THREE.Group();for(let i=0;i<14;i++)ribs.add(mesh(new THREE.BoxGeometry(1.4,.12,.04),wd).translateX(.7).translateY(1.05).translateZ(-4.8+i*.74));for(let i=0;i<7;i++)ribs.add(mesh(new THREE.BoxGeometry(.05,1.1,.66),wd).translateX(2.6-i*.85).translateY(.35));
-  ribs.add(mesh(new THREE.BoxGeometry(.06,.06,9.75),wd).translateX(.4).translateY(1.08),mesh(new THREE.BoxGeometry(.06,.06,9.75),wd).translateX(1.1).translateY(1.08));g.add(ribs);
-  g.add(mesh(new THREE.BoxGeometry(.6,.05,.08).translate(1.4,-.32,0),dk));g.userData={skin:[fus,wing,tp,fin],ribs};g.userData.stage=s=>{g.userData.skin.forEach(m=>m.visible=s!=='ribs');ribs.visible=s==='ribs'};return g}
+function glider(){ // Colditz Cock 1:1 (IWM plans / Wikipedia): span ≈10 m (32 ft), length 6 m (19 ft 9 in), two-seat high-wing glider, Luton-Buzzard-style rudder, square elevators, skinned in blue-and-white checked prison bedding
+  const g=new THREE.Group(),skin=new THREE.MeshStandardMaterial({map:checkTex(10),roughness:.85,side:THREE.DoubleSide}),wd=new THREE.MeshStandardMaterial({color:'#b8955a',roughness:.8}),dk=new THREE.MeshStandardMaterial({color:'#2a2622'}),gl=new THREE.MeshStandardMaterial({color:'#9cc4d8',roughness:.15,transparent:true,opacity:.6});
+  const pf=[[.02,3.0],[.22,2.85],[.38,2.5],[.47,1.9],[.5,1.0],[.47,0],[.36,-1.2],[.22,-2.3],[.12,-3.0]];
+  const fg=new THREE.LatheGeometry([...pf].reverse().map(([r,x])=>new THREE.Vector2(r,x)),18);fg.rotateZ(-Math.PI/2);fg.scale(1,1.15,.72);const fus=mesh(fg,skin);fus.position.y=.55;g.add(fus);
+  const cock=mesh(new THREE.BoxGeometry(1.5,.06,.5),dk);cock.position.set(1.35,1.11,0);g.add(cock);const ws=mesh(new THREE.BoxGeometry(.04,.28,.55),gl);ws.position.set(2.15,1.2,0);ws.rotation.z=-.5;g.add(ws);
+  const pyl=new THREE.ExtrudeGeometry(new THREE.Shape([[1.25,0],[.2,0],[.35,.32],[1.05,.32]].map(([x,y])=>new THREE.Vector2(x,y))),{depth:.24,bevelEnabled:false});pyl.translate(0,1.05,-.12);const py=mesh(pyl,skin);g.add(py);
+  const half=5,wsh=new THREE.Shape([[1.25,.3],[1.2,half-.4],[1.0,half],[.3,half],[.15,half-.2],[.05,.3]].map(([x,z])=>new THREE.Vector2(x,z)));
+  const wings=[-1,1].map(k=>{const wg=new THREE.ExtrudeGeometry(wsh,{depth:.1,bevelEnabled:true,bevelSize:.03,bevelThickness:.03,bevelSegments:1});wg.rotateX(Math.PI/2);const w=mesh(wg,skin);w.position.set(0,1.42,0);if(k<0){w.scale.z=-1}w.rotation.x=-k*.035;g.add(w);return w});
+  const tp=new THREE.Group();[-1,1].forEach(k=>{const t=mesh(new THREE.BoxGeometry(.75,.05,1.3),skin);t.position.set(-2.62,.72,k*.72);tp.add(t)});g.add(tp);
+  const fin=mesh(new THREE.ExtrudeGeometry(new THREE.Shape([[0,0],[-.95,0],[-1.05,.55],[-.95,1.0],[-.6,1.12],[-.35,.95],[-.2,.25]].map(([x,y])=>new THREE.Vector2(x,y))),{depth:.05,bevelEnabled:false}),skin);fin.position.set(-2.1,.72,-.025);g.add(fin);
+  g.add(mesh(new THREE.BoxGeometry(1.4,.06,.08).translate(1.0,.02,0),dk));g.add(mesh(new THREE.BoxGeometry(.08,.3,.06).translate(-2.95,.38,0),dk));
+  const ribs=new THREE.Group();[-1,1].forEach(k=>{for(let i=0;i<13;i++){const z=k*(.4+i*.36),c=1.2-(Math.abs(z)/half)*.25;ribs.add(mesh(new THREE.BoxGeometry(c,.09,.03),wd).translateX(.68).translateY(1.42).translateZ(z))}});
+  for(let i=0;i<8;i++){const x=2.6-i*.75,r=pf.find(p=>p[1]<=x)||pf[pf.length-1];const fr=mesh(new THREE.TorusGeometry(r[0]*.95,.025,4,12),wd);fr.rotation.y=Math.PI/2;fr.scale.set(1,1.15,.72);fr.position.set(x,.55,0);ribs.add(fr)}
+  [.3,1.1].forEach(x=>ribs.add(mesh(new THREE.BoxGeometry(.05,.05,2*half),wd).translateX(x).translateY(1.46)));[-.35,.35].forEach(y=>ribs.add(mesh(new THREE.BoxGeometry(5.6,.04,.04),wd).translateX(-.1).translateY(.55+y)));g.add(ribs);
+  g.userData={skin:[fus,...wings,tp,fin,py],ribs};g.userData.stage=s=>{g.userData.skin.forEach(m=>m.visible=s!=='ribs');ribs.visible=s==='ribs'};return g}
 const GL=glider();scene.add(GL);
 // ================= ATTIC WORKSHOP (AT) above the chapel =================
 const AT=V(-110,0,0);makeRoom({pos:AT,w:16,d:9,h:4.6,wall:'#b8a888',wains:'#5a4430',floor:'#6a5038',lampCol:'#ffd59a',window:false,kit:'mr-036-0'});
