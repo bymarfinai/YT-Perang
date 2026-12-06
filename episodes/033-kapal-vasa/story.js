@@ -17,7 +17,16 @@ for(let i=0;i<8;i++){const p=mesh(new THREE.CylinderGeometry(.18,.22,1.4,8).tran
 function makeVasa(){const v=PK.galleon({scale:1.04,panel:'#8a2a22',trim:'#d8b04a'});const dk=new THREE.MeshStandardMaterial({color:'#15110d',roughness:.85}),br=new THREE.MeshStandardMaterial({color:'#2a2622',metalness:.5,roughness:.5}),gold=new THREE.MeshStandardMaterial({color:'#d8b04a',metalness:.5,roughness:.35});
   const ports=[],guns=[],orn=[];[2.1,4.3].forEach((y,row)=>{for(let i=0;i<12;i++){const x=-13+i*2.3+row*.6;[-1,1].forEach(s=>{ports.push(new THREE.BoxGeometry(.75,.75,.25).translate(x,y,s*5.25));guns.push(new THREE.CylinderGeometry(.13,.16,1.3,8).rotateX(Math.PI/2).translate(x,y,s*5.75))})}});
   for(let i=0;i<18;i++){[-1,1].forEach(s=>orn.push(new THREE.SphereGeometry(.22,6,5).scale(1,1.6,.5).translate(-20+i*.5,9+Math.sin(i)*1.2,s*4.2)))}
-  v.add(mesh(mergeGeos(ports),dk,false,false));v.add(mesh(mergeGeos(guns),br));v.add(mesh(mergeGeos(orn),gold));v.userData.ports=[2.1,4.3];return v}
+  v.add(mesh(mergeGeos(ports),dk,false,false));v.add(mesh(mergeGeos(guns),br));v.add(mesh(mergeGeos(orn),gold));
+  // Vasa carvings (≈500 sculptures, gilded on red): statue rows on the transom between the window tiers, herms on the stern corners, a crowning cartouche, carved figures along the upper rail
+  {const fig=[],TX0=-23.05,fg=(x,y,z,h,face)=>{const b=new THREE.CapsuleGeometry(h*.16,h*.5,3,6);b.translate(0,h*.42,0);const hd=new THREE.SphereGeometry(h*.15,8,6);hd.translate(0,h*.95,0);[b,hd].forEach(q=>{q.rotateY(face);q.translate(x,y,z);fig.push(q)})};
+   [[7.25,5],[9.55,5],[11.85,4]].forEach(([y,n])=>{for(let i=0;i<n+1;i++){const z=(i-n/2)*1.4;fg(TX0,y,z,1.05,0)}});
+   [-1,1].forEach(k=>{for(let j=0;j<4;j++)fg(TX0+.2,4.6+j*2.4,k*4.1,1.9,0)});
+   const ct=new THREE.SphereGeometry(1,14,10).scale(.35,1.5,1.9);ct.translate(TX0-.1,14.6,0);fig.push(ct);[-1,1].forEach(k=>{const lw=new THREE.CapsuleGeometry(.35,1.1,3,6).rotateX(k*.9);lw.translate(TX0-.1,14.2,k*1.9);fig.push(lw)});
+   [-1,1].forEach(k=>{for(let i=0;i<14;i++)fg(-21+i*1.55,9.4+Math.max(0,(-14-(-21+i*1.55)))*.05,k*4.55,.85,k*Math.PI/2)});
+   const sc=[];[-1,1].forEach(k=>{for(let i=0;i<10;i++){const t=new THREE.TorusGeometry(.32,.07,5,10,Math.PI*1.4);t.rotateY(k*Math.PI/2);t.translate(-12+i*2.4,6.6,k*5.3);sc.push(t)}});
+   v.add(mesh(mergeGeos(fig),gold));v.add(mesh(mergeGeos(sc),gold,false,false))}
+  v.userData.ports=[2.1,4.3];return v}
 const VASA=makeVasa();scene.add(VASA);
 const crowd=[...Array(10)].map((_,i)=>{const c=charCard(['dutch17','tourist','lady','farmer','dutch17','lady','scholar','farmer','tourist','lady'][i],1.75);scene.add(c);return c});
 const sailors=[...Array(10)].map(()=>{const c=charCard('fisher',1.74);scene.add(c);return c});
@@ -132,7 +141,7 @@ function rig(t){
     case 'y28': r.pos=P3([30,SY+10,-40],[26,SY+9,-36],sp);r.look=V(-6,SY+12,2);r.fov=50;r.creep=0;break;
     case 'king': O(V(-8,QY,9.8),[3.2,1.5,6],[2.8,1.5,5.4],[-.4,1.7,-2]);r.fov=44;r.focus=V(-8,QY+1.6,9.8);break;
     case 'sthlm': r.pos=P3([40,SY+20,-50],[36,SY+18,-46],sp);r.look=V(-10,SY+4,20);r.fov=50;r.creep=0;break;
-    case 'carve': r.pos=P3([-40,SY+8,8],[-39,SY+8.2,7],sp);r.look=V(-28,SY+7,1.5);r.fov=34;r.creep=0;break;
+    case 'carve': r.pos=P3([-52,SY+9.5,16],[-50,SY+9.5,14.5],sp);r.look=V(-30,SY+8.5,0);r.fov=40;r.fov=34;r.creep=0;break;
     case 'test1': r.pos=P3([-16,SY+10.1,5.2],[-16.3,SY+10.1,4.9],sp);r.look=V(-19.5,SY+9.6,1.5);r.fov=40;r.creep=0;break;
     case 'stop': r.pos=P3([-15.5,SY+10.2,-3.5],[-15.8,SY+10.1,-3],sp);r.look=V(-19.5,SY+9.6,1.5);r.fov=38;r.creep=0;break;
     case 'report': OPC(false);break;
