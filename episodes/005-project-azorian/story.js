@@ -87,7 +87,7 @@ const CM=new THREE.Group();CM.position.set(1.95,1.0,19.1);CM.rotation.y=-.35;sce
 const cmClaw=PK.claw();cmClaw.scale.setScalar(.14/8);CM.add(cmClaw);
 const cmWire=mesh(new THREE.CylinderGeometry(.004,.004,1,4).translate(0,-.5,0),new THREE.MeshStandardMaterial({color:'#2a2a2a'}));CM.add(cmWire);
 const cmSub=PK.submarine();cmSub.scale.setScalar(.36/20.1);CM.add(cmSub);
-Object.assign(Y,{q1:NOTXT(),q2:NOTXT(),k129:makeYear('K-129'),mine:NOTXT(),y68:NOTXT(),km:makeYear('5 KM'),t1:NOTXT(),t2:NOTXT(),cl:makeYear('CLEMENTINE'),y74:NOTXT(),usd:makeYear('$800 JUTA')});
+Object.assign(Y,{q1:NOTXT(),q2:NOTXT(),k129:makeYear('K-129'),mine:NOTXT(),y68:NOTXT(),km:NOTXT(),t1:NOTXT(),t2:NOTXT(),cl:makeYear('CLEMENTINE'),y74:NOTXT(),usd:makeYear('$800 JUTA')});
 //@@STORY
 MUSIC_MODE='spy';PRESET_B='sea';
 const PROPER=new Set(['cia','soviet','samudra','pasifik','howard','hughes','glomar','explorer','clementine','juli','amerika','k-129']);
@@ -160,6 +160,9 @@ function clawAt(t){
   if(t<K.lift0)return{y:BED_Y+4.2,grip:smoother(seg(t,K.grip,K.grip+1.2)),hold:t>K.grip+1?1:0};
   return{y:BED_Y+4.2+(t-K.lift0)*2.6,grip:1,hold:1,broken:t>K.snap}}
 function aftAt(t){const c=clawAt(t);const k=clamp((t-K.snap)/2.6);return V(-5,lerp(c.y-4.0,BED_Y+1,smoother(k)),0)}
+// ---- pengukur kedalaman (depth): angka di layar menghitung turun 0 → 4.900 M saat kamera menyelam ----
+const dcnt=cardMesh(640,400,3.4,(g,s)=>{g.clearRect(0,0,640,400);g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';g.font='900 74px Poppins, Arial Black, sans-serif';g.lineWidth=16;g.strokeStyle='#0b0b0b';g.strokeText('KEDALAMAN',320,70);g.fillStyle='#fbf4e4';g.fillText('KEDALAMAN',320,70);
+ g.font='900 200px Poppins, Arial Black, sans-serif';g.lineWidth=30;g.strokeText(s.n,320,230);g.fillStyle='#ffd21f';g.fillText(s.n,320,230);g.font='900 86px Poppins, Arial Black, sans-serif';g.lineWidth=18;g.strokeText('METER',320,355);g.fillStyle='#ffd21f';g.fillText('METER',320,355)});dcnt.material.fog=false;dcnt.material.depthTest=false;scene.add(dcnt);dcnt.visible=false;
 function subRest(){sub.position.set(0,BED_Y+1.0,0);sub.rotation.set(.08,.3,.12)}
 function rig(t){
   const s=shotAt(t),lt=t-s.t0,p=seg(t,s.t0,s.t1),g=smoother(clamp(lt/1.0)),sp=smoother(p);
@@ -317,7 +320,7 @@ function ambience0(t){const sid=shotAt(t).id;return{engine:['lift','strain','pip
   pier.visible=showH||bid==='found';
   // 3D text
   pop3D(Y.y68,t,A('1968'),[-6,8,12],2.6,0,bid==='y68');
-  pop3D(Y.km,t,A('lima'),[0,-26,0],3,0,bid==='depth');
+  dcnt.visible=bid==='depth';if(dcnt.visible){const k=smoother(seg(t,shS.t0+.1,A('kilometer')+.15)),n=Math.round(4900*k/50)*50;camera.updateMatrixWorld();dcnt.position.copy(camera.position).addScaledVector(V(0,.46,.5).unproject(camera).sub(camera.position).normalize(),9);dcnt.quaternion.copy(camera.quaternion);redraw(dcnt,{n:n.toLocaleString('id-ID')});dcnt.scale.setScalar(.62*(1+.12*Math.max(0,1-Math.abs(t-A('lima'))/.25)))}
   pop3D(Y.t1,t,A('glomar'),[6,18,8],4.2,0,bid==='title');pop3D(Y.t2,t,A('explorer'),[6,13,8],4.2,0,bid==='title');
   pop3D(Y.cl,t,A('clementine'),[0,-1.2,0],.9,0,bid==='clem');
   pop3D(Y.y74,t,A('1974'),[0,15,0],2.0,0,bid==='y74');
