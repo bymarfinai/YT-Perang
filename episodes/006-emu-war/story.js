@@ -29,6 +29,13 @@ const gunPos=V(3.4,.72,-1.0);
 const crates=new THREE.Group();{barang('peti-tumpuk',{parent:crates,seed:61});
   barang('peti-kecil',{parent:crates,pos:[1.95,0,.35],ry:.5,seed:64});barang('tong',{parent:crates,pos:[-.85,0,.3],seed:65});
   crates.position.set(2.2,0,.2);scene.add(crates)}
+// ---- tumpukan amunisi (ammo): ±10.000 butir = 6 peti .303 Australia (1 peti = 1.600 butir, AWM), jatuh satu per satu; peti teratas terbuka berisi selongsong kuningan ----
+const AMO=new THREE.Group();AMO.position.set(2.35,0,.15);AMO.rotation.y=.35;scene.add(AMO);AMO.visible=false;
+const AMC=[[0,0],[1,0],[0,1],[1,1],[0,2],[1,2]].map(([c,r])=>{const k=PK.ammoCrate({color:'#7a6a40'});k.position.set(-.39+c*.78,r*.345,0);k.userData.y0=r*.345;AMO.add(k);return k});
+{const lid=AMC[5].children.find(m=>m.geometry&&m.geometry.parameters&&m.geometry.parameters.height===.04);if(lid){lid.position.set(-.05,.52,-.2);lid.rotation.x=-1.1}
+ const br=new THREE.InstancedMesh(new THREE.CylinderGeometry(.006,.006,.078,6),new THREE.MeshStandardMaterial({color:'#e6b44c',roughness:.35,metalness:.35,emissive:'#6a4410',emissiveIntensity:.5}),120),q=new THREE.Object3D();
+ for(let i=0;i<120;i++){q.position.set(-.33+(i%20)*.034,.315+((i*7)%3)*.004,-.17+Math.floor(i/20)*.068);q.rotation.set(0,0,0);q.updateMatrix();br.setMatrixAt(i,q.matrix)}AMC[5].add(br)}
+
 /* set dressing (Forma kit) in the gun clearing: fuel drums, jerrycans, a sack */
 barang('drum-olive',{pos:[6.7,0,-3.3],seed:71});barang('drum-merah',{pos:[7.25,0,-2.75],ry:.7,seed:72});barang('jerigen',{pos:[6.35,0,-2.55],ry:.3,seed:73});barang('jerigen',{pos:[6.75,0,-2.3],ry:-.4,seed:74});barang('karung-rebah',{pos:[1.3,0,-3.2],ry:.4,seed:75});
 const casingsList=[];{const r=rng(66);for(let i=0;i<220;i++)casingsList.push([4.3+(r()-.5)*1.4,.03,-.6+(r()-.5)*1.0,r()*6,1])}
@@ -153,7 +160,7 @@ function rig(t){
     case 'gov': r.pos=P3([-14,1.4,11],[-12,1.5,10.6],sp);r.look=V(lerp(-30,-12,p),1.4,6);r.fov=44;break;
     case 'major': r.pos=P3([2.4,1.7,8.6],[2.2,1.7,8.2],sp);r.look=V(.2,1.6,4.4);r.fov=40;break;
     case 'gun': r.pos=P3([5.2,1.1,.6],[5.0,1.1,.3],sp);r.look=V(3.4,.9,-1.0);r.fov=34;r.dof=.6;r.focus=V(3.4,.9,-1);r.creep=.004;break;
-    case 'ammo': r.pos=P3([4.4,1.6,2.6],[4.2,1.6,2.3],sp);r.look=V(2.5,.8,.2);r.fov=40;break;
+    case 'ammo': r.pos=P3([4.3,1.5,3.9],[4.1,2.3,3.6],smoother(sp));r.look=P3([2.35,.5,-.05],[2.35,.62,-.05],smoother(sp));r.fov=40;break;
     case 'b1': r.pos=P3([6.5,1.4,2.6],[6.3,1.4,2.2],sp);r.look=V(0,1.2,-20);r.fov=40;break;
     case 'far': r.pos=V(3.6,2.6,-.6);r.look=V(-10,1,-60);r.fov=12;r.creep=.002;break;
     case 'scatter': r.pos=P3([-10,22,-40],[-10,24,-42],sp);r.look=V(-10,0,-60);r.fov=50;r.creep=0;break;
@@ -189,7 +196,7 @@ function rig(t){
 const BX=(a,b)=>()=>[a,b];
 const SUBJ={
   h1:{say:'perang',at:BX([-4,0,-10],[2,2.5,-5])}, h2:{say:'burung',at:subjBox(gun)}, y32:{say:'1932',at:subjBox(Y.y32)}, wa:{say:'barat',at:subjBox(home)}, horde:{say:'emu',at:subjBox(Y.n20)},
-  crops:{say:'ladang',at:BX([-9,0,-12],[-5,2,-8])}, gov:{say:'tentara',at:subjBox(truck)}, major:{say:'mayor',at:subjBox(major)}, gun:{say:'senapan',at:subjBox(gun)}, ammo:{say:'peluru',at:subjBox(crates)},
+  crops:{say:'ladang',at:BX([-9,0,-12],[-5,2,-8])}, gov:{say:'tentara',at:subjBox(truck)}, major:{say:'mayor',at:subjBox(major)}, gun:{say:'senapan',at:subjBox(gun)}, ammo:{say:'peluru',at:subjBox(AMO)},
   b1:{say:'pertama',at:BX([-6,0,-24],[6,2.5,-14])}, far:{say:'jauh',at:BX([-16,0,-66],[-4,3,-54])}, scatter:{say:'kabur',at:BX([-20,0,-70],[0,2,-50])}, b2:{say:'kedua',at:subjBox(gun)},
   wait:{say:'menunggu',at:BX([-8,0,-20],[0,2.5,-12])}, jam:{say:'macet',at:subjBox(gun)}, truck1:{say:'truk',at:subjBox(truck)}, truck2:{say:'bergelombang',at:subjBox(truck)}, fast:{say:'cepat',at:subjBox(truck)},
   sial:{say:'ribuan',at:subjBox(casings)}, many:{say:'jumlah',at:BX([-10,0,-20],[-2,2.5,-12])}, praise:{say:'memuji',at:subjBox(major)}, army1:{say:'pasukan',at:BX([-5,0,-18],[3,2.5,-10])},
@@ -241,7 +248,7 @@ function ambience0(t){const sid=shotAt(t).id;return{engine:['gov','truck1','truc
   flash.visible=false;const firing=(sid==='h2'&&t<A('burung')+1.0)||(sid==='b1'&&t>A('pertempuran',1)+.6)||(sid==='jam'&&t<K.jam)||(sid==='truck1');
   if(firing&&Math.floor(t*FPS)%3===0){flash.visible=true;flash.position.copy(sid==='truck1'?tgun.getWorldPosition(V(0,0,0)).add(V(1.4,0,0)):gun.localToWorld(V(1.35,0,0)));flash.scale.setScalar(1+((t*37)%1))}
   if((sid==='jam'&&t>K.jam)||(sid==='h2'&&t>A('burung')+1.0))for(let i=0;i<4;i++)dust(gunPos.clone().add(V(-.2,.5+((t*.8+i*.25)%1)*1.2,0)),.25+((t*.8+i*.25)%1)*.5,.5);
-  casings.visible=['sial','n10k','many','gun','jam'].includes(sid);crates.visible=!['truck1','truck2','fast','scatter','far','y32','wa'].includes(sid);
+  casings.visible=['sial','n10k','many','gun','jam'].includes(sid);crates.visible=!['truck1','truck2','fast','scatter','far','y32','wa','ammo'].includes(sid);AMO.visible=sid==='ammo';if(AMO.visible)AMC.forEach((c,i)=>{const t0=A('sepuluh',1)+.05+i*.13,k=seg(t,t0,t0+.16);c.visible=t>=t0;c.position.y=c.userData.y0+(1-k*k)*1.6});
   // emus
   FLOCK.forEach(m=>m.visible=false);emuHero.visible=false;
   const F=flockAt(t,sid);
