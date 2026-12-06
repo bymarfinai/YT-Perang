@@ -3230,7 +3230,33 @@
       merged(g, [0, 1, 2].map(i => at(new THREE.BoxGeometry(.21, .004, .3), -.1 + i * .05, .795 + i * .004, .05 - i * .02)), pap); g.userData = { lamp }; return g; }
     /* ---------------- generic steel periscope (above water) + torpedo ---------------- */
     function periscope() { const g = new THREE.Group(), st = std('#4a4e52', .5, .3); add(g, cyl(.09, 2.6, 'y', 10), st, 0, 1.3, 0); add(g, new THREE.BoxGeometry(.22, .2, .16), st, .03, 2.62, 0); add(g, new THREE.PlaneGeometry(.1, .08), std('#9cc4d8', .1, .2), .14, 2.64, 0).rotation.y = Math.PI / 2; return g; }
-    function torpedo() { const g = new THREE.Group(), st = std('#6a6e70', .4, .4), br = std('#a8843a', .4, .5); add(g, cyl(.27, 5, 'x', 16), st); add(g, new THREE.SphereGeometry(.27, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2).rotateZ(-Math.PI / 2), br, 2.5, 0, 0);
+    /* ---------------- 53 cm Soviet steam-gas torpedo (53-39 / 53-51 family, Whiskey-class armament), 1:1 then ×0.67 ----------------
+       Real: Ø 533 mm, length ≈ 7.45 m; ogive warhead with contact pistol, air-vessel mid-body with section bands, afterbody tapering
+       into a cruciform tail with horizontal + vertical fins and rudders, two contra-rotating 4-blade propellers, guide stud on top.
+       x = nose, scaled so the overall length (5 units) and API match the old prop. userData.props (spin them). */
+    function torpedo() {
+      const root = new THREE.Group(), g = new THREE.Group(); g.scale.setScalar(.67); root.add(g);
+      const body = std('#9aa0a6', .34, .4), head = std('#7a3a2a', .5, .25), band = std('#3e4246', .45, .5), br = std('#b08a3e', .35, .6), dk = std('#1e2022', .6, .3);
+      const R = .2665, X0 = -3.6, X1 = 3.85;
+      const pf = [[0, X1], [.07, X1 - .03], [.15, X1 - .12], [.21, X1 - .28], [.25, X1 - .5], [R, X1 - .8], [R, -1.9], [.25, -2.5], [.2, -3.0], [.14, -3.35], [.1, X0 + .1], [.07, X0]];
+      const lg = new THREE.LatheGeometry([...pf].reverse().map(([r, x]) => new THREE.Vector2(r, x)), 28); lg.rotateZ(-Math.PI / 2); add(g, lg, body);
+      // warhead (first 1.6 m) in a separate colour, pistol + whiskers
+      const wh = new THREE.LatheGeometry([...pf.slice(0, 6), [R, X1 - 1.6]].reverse().map(([r, x]) => new THREE.Vector2(r + .004, x)), 28); wh.rotateZ(-Math.PI / 2); add(g, wh, head);
+      add(g, cyl(.04, .14, 'x', 10), br, X1 + .05, 0, 0); merged(g, [0, 1, 2, 3].map(i => { const a = i * Math.PI / 2 + Math.PI / 4; return rodGeo(V(X1 - .18, Math.cos(a) * .12, Math.sin(a) * .12), V(X1 + .12, Math.cos(a) * .2, Math.sin(a) * .2), .008, 4); }), br, false);
+      // section bands, guide stud, lifting lugs, access plate
+      merged(g, [X1 - 1.6, X1 - 1.65, 1.1, -.6, -1.9].map(x => new THREE.TorusGeometry(R + .004, .012, 4, 28).rotateY(Math.PI / 2).translate(x, 0, 0)), band, false);
+      add(g, new THREE.BoxGeometry(.18, .07, .06), band, .4, R + .03, 0); merged(g, [-.8, 1.6].map(x => new THREE.TorusGeometry(.04, .012, 4, 10).translate(x, R + .03, 0)), band, false);
+      add(g, new THREE.BoxGeometry(.5, .01, .2), std('#80868c', .4, .4), -.2, 0, R + .002).rotation.x = Math.PI / 2;
+      // cruciform tail: fins + rudders
+      merged(g, [0, 1, 2, 3].map(i => { const f = plate([[0, 0], [-.55, 0], [-.6, .28], [-.25, .28]], .02, .01); f.translate(0, .08, 0); f.rotateX(i * Math.PI / 2); return f.translate(-2.95, 0, 0); }), body);
+      merged(g, [0, 1, 2, 3].map(i => new THREE.BoxGeometry(.14, .2, .02).translate(0, .26, 0).rotateX(i * Math.PI / 2).translate(-3.47, 0, 0)), band);
+      // two contra-rotating 4-blade propellers
+      const props = [-3.62, -3.78].map((x, j) => { const p = new THREE.Group(); p.position.set(x, 0, 0); g.add(p); add(p, cyl(.05, .1, 'x', 10), br);
+        merged(p, [0, 1, 2, 3].map(i => { const b = new THREE.BoxGeometry(.04, .17, .07); b.translate(0, .1, 0); b.rotateY(j ? -.5 : .5); return b.rotateX(i * Math.PI / 2 + j * Math.PI / 4); }), br); return p; });
+      add(g, cyl(.03, .3, 'x', 8), br, -3.75, 0, 0);
+      root.userData.props = props; return root;
+    }
+    function torpedoV1() { const g = new THREE.Group(), st = std('#6a6e70', .4, .4), br = std('#a8843a', .4, .5); add(g, cyl(.27, 5, 'x', 16), st); add(g, new THREE.SphereGeometry(.27, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2).rotateZ(-Math.PI / 2), br, 2.5, 0, 0);
       add(g, new THREE.ConeGeometry(.27, .8, 16).rotateZ(Math.PI / 2), st, -2.9, 0, 0); const pr = new THREE.Group(); pr.position.x = -3.35; g.add(pr); [0, 1, 2].forEach(i => { const b = add(pr, new THREE.BoxGeometry(.03, .5, .1), br); b.rotation.x = i * Math.PI / 1.5; }); g.userData = { prop: pr }; return g; }
     /* ---------------- air-raid / factory siren on a pole ---------------- */
     function sirenPole() { const g = new THREE.Group(), P = std('#6a6c6a', .5, .3), dk = std('#2a2a2a', .6); add(g, cyl(.12, 7, 'y', 8, .16), painted('#6a5a4a'), 0, 3.5, 0);
@@ -3331,6 +3357,6 @@
       merged(g, [[14.2, .18], [14.2, -.18], [-1.2, 2.45], [-1.2, 2.85], [-1.2, -2.45], [-1.2, -2.85]].map(([x, z]) => at(cyl(.42, .28, 'z', 16), x, .42, z)), rubber);
       if (o.dc10) { add(g, nac.clone().scale(1.2, 1.2, 1.2), white, -16.6, 7.6, 0); }
       g.userData.door = g.getObjectByName('door'); return g; }
-    return { cruiser1896, cipherSculptureV1, u2V1, sr71V1, dc9, whiskey, v2, saturnV, gantryCrane, steamLoco, flatWagon, camoNet, warship, warshipV1, greatSeal, greatSealV1, ekranoplan, ekranoplanV1, tunnel, cableTap, railGun, railGunV1, turtleSub, turtleSubV1, searchlight, searchlightV1, aaGun, aaGunV1, netCutter, radome, desk, periscope, torpedo, sirenPole, dazzleTex, stealthJetV1, pelicanBomb, skinnerBox, shell25, ammoCrate, abbeyRuins, cargoShip, portCrane, container, pickup60s, pickup60sV1, pickupUS, kombi, compactVan, sr71, jetTanker, iceBlock, iceCarrier, iceCarrierV1, protoHut, gameBoard, silkMap, printPress, parcel, pentagonBld, watchtower, barbedFence, u2, airliner, suburbHouse, streetLamp, hangar, bat, batV1, batCanister, fuelTank, barracks, dentalChair, classicBuilding, loftGeo, plate, stealthJet, samMissile, samLauncher, radarVan, mainframe, shelter, parachute, cipherSculpture, archiveShelf, gavel, flag, galleon, galleonV1, nutmeg, nutmegV1, balance, dutchHouse, windmill, skyscraper, skyscraperV1, oldCannon, truck30s, lewisGun, homestead, windpump, wheatClump, drillShip, drillShipV1, trawler, trawlerV1, submarine, submarineV1, claw, clawV1, stiltHouse, tent, helicopter, patrolBoat, patrolBoatV1, loudspeaker, reelRecorder, palm, jungleTree, fern, wheel, plane, dozer, compressor, fieldGun, gun25pdr, emu, pigeon, chicken, frozenChicken, bear, bearV2, bearSoft, landingCraft, winch, beachHut, umbrella, deckChair, rodGeo, stripeTex };
+    return { torpedoV1, cruiser1896, cipherSculptureV1, u2V1, sr71V1, dc9, whiskey, v2, saturnV, gantryCrane, steamLoco, flatWagon, camoNet, warship, warshipV1, greatSeal, greatSealV1, ekranoplan, ekranoplanV1, tunnel, cableTap, railGun, railGunV1, turtleSub, turtleSubV1, searchlight, searchlightV1, aaGun, aaGunV1, netCutter, radome, desk, periscope, torpedo, sirenPole, dazzleTex, stealthJetV1, pelicanBomb, skinnerBox, shell25, ammoCrate, abbeyRuins, cargoShip, portCrane, container, pickup60s, pickup60sV1, pickupUS, kombi, compactVan, sr71, jetTanker, iceBlock, iceCarrier, iceCarrierV1, protoHut, gameBoard, silkMap, printPress, parcel, pentagonBld, watchtower, barbedFence, u2, airliner, suburbHouse, streetLamp, hangar, bat, batV1, batCanister, fuelTank, barracks, dentalChair, classicBuilding, loftGeo, plate, stealthJet, samMissile, samLauncher, radarVan, mainframe, shelter, parachute, cipherSculpture, archiveShelf, gavel, flag, galleon, galleonV1, nutmeg, nutmegV1, balance, dutchHouse, windmill, skyscraper, skyscraperV1, oldCannon, truck30s, lewisGun, homestead, windpump, wheatClump, drillShip, drillShipV1, trawler, trawlerV1, submarine, submarineV1, claw, clawV1, stiltHouse, tent, helicopter, patrolBoat, patrolBoatV1, loudspeaker, reelRecorder, palm, jungleTree, fern, wheel, plane, dozer, compressor, fieldGun, gun25pdr, emu, pigeon, chicken, frozenChicken, bear, bearV2, bearSoft, landingCraft, winch, beachHut, umbrella, deckChair, rodGeo, stripeTex };
   };
 })(typeof window !== 'undefined' ? window : globalThis);
