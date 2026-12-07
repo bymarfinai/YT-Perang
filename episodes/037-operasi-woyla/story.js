@@ -11,13 +11,13 @@ const conc=new THREE.MeshStandardMaterial({map:rep(TX.plaster,30,30),color:'#8a8
 // ================= DON MUEANG apron at night (BK) =================
 const BK=V(0,0,-70);
 {const ap=mesh(new THREE.PlaneGeometry(220,160).rotateX(-Math.PI/2),conc,false,true);ap.position.set(BK.x,.04,BK.z-10);scene.add(ap);
- const lm=new THREE.MeshStandardMaterial({color:'#e8d6a0',roughness:.6});for(let i=0;i<7;i++){const x=-60+i*20;const l=PK.streetLamp(12);l.position.set(BK.x+x,0,BK.z-34);scene.add(l)}
+ const lm=new THREE.MeshStandardMaterial({color:'#e8d6a0',roughness:.6});for(let i=0;i<4;i++){const x=-60+i*20;const l=PK.streetLamp(12);l.position.set(BK.x+x,0,BK.z-34);scene.add(l)}
  for(let i=0;i<40;i++){const m=mesh(new THREE.BoxGeometry(3,.03,.18),lm,false,true);m.position.set(BK.x-60+i*3.2,.06,BK.z+14);scene.add(m)}}
 [-50,-15,20,55].forEach((x,i)=>{const b=formaActor('fasad-toko',{seed:370+i,lit:.6,tint:'#e4ded0',night:1});b.position.set(BK.x+x,0,BK.z-58);b.scale.set(1.1,.8,1);scene.add(b)});
 const DC9=PK.dc9();DC9.position.set(BK.x,0,BK.z);DC9.rotation.y=.35;scene.add(DC9);
 const DC10=PK.dc9({dc10:true,line:'#2a4a7a'});DC10.scale.setScalar(1.45);DC10.position.set(BK.x+90,0,BK.z-40);DC10.rotation.y=-.4;scene.add(DC10);
 const stairs=new THREE.Group();{const st=new THREE.MeshStandardMaterial({color:'#c8ccd0',metalness:.5,roughness:.4});for(let i=0;i<10;i++)stairs.add(mesh(new THREE.BoxGeometry(1,.06,.35).translate(0,.28+i*.28,i*.32),st));stairs.add(mesh(new THREE.BoxGeometry(1.2,.1,3.6).rotateX(-.72).translate(0,1.5,1.5),st))}scene.add(stairs);
-const ladder=mesh(new THREE.BoxGeometry(.5,3.4,.08),new THREE.MeshStandardMaterial({color:'#4a4a48',metalness:.4}));scene.add(ladder);
+const ladder=new THREE.Group();{const lm=new THREE.MeshStandardMaterial({color:'#8a8d90',metalness:.5,roughness:.45}),inner=new THREE.Group(),L=2.64;[-.22,.22].forEach(x=>inner.add(mesh(new THREE.BoxGeometry(.05,L,.06).translate(x,0,0),lm)));for(let i=0;i<8;i++)inner.add(mesh(new THREE.CylinderGeometry(.018,.018,.44,6).rotateZ(Math.PI/2).translate(0,-L/2+.25+i*.31,0),lm));inner.position.set(0,1.2,.55);inner.rotation.x=-.43;ladder.add(inner)}scene.add(ladder);
 const doorLight=new THREE.PointLight('#ffe2b0',0,10,1.6);scene.add(doorLight);
 const floodL=new THREE.SpotLight('#ffcf8a',0,160,.55,.6,1.3);floodL.position.set(BK.x+30,22,BK.z+30);floodL.target.position.copy(BK);scene.add(floodL,floodL.target);
 // ================= CABIN (CB): rows of seats, passengers, five dark silhouettes =================
@@ -41,7 +41,7 @@ const CANDLES=[-1,1].map(k=>{const g=new THREE.Group();g.add(mesh(new THREE.Cyli
 const team=[...Array(6)].map(()=>{const c=charCard('commando',1.78);scene.add(c);return c});const sintong=charCard('commando',1.8);scene.add(sintong);
 const cane=mesh(new THREE.CylinderGeometry(.02,.02,.95,6).translate(0,.47,0),new THREE.MeshStandardMaterial({color:'#3a2a1e'}));scene.add(cane);
 const pax=[...Array(10)].map((_,i)=>{const c=charCard(['suit','lady','tourist','scholar','lady','farmer','suit','lady','engineer','tourist'][i],1.74);scene.add(c);return c});
-const SIL=[...Array(5)].map(()=>{const c=charCard('suit',1.8);c.material.color.set('#151515');scene.add(c);return c});
+const SIL=[...Array(5)].map(()=>{const c=charCard('suit',1.8);c.material.color.set('#2a2a2e');scene.add(c);return c});
 const pilot=charCard('pilot81',1.8);scene.add(pilot);
 const FX=fxPool(30);
 // counter + white honour plates
@@ -135,7 +135,7 @@ const IRIS=[];
 const FLASHES=[];
 const T_DOOR=A('dibuka'),T_DONE=A('dilumpuhkan'),T_N1=A('herman'),T_N2=A('achmad');
 const IMPACTS=[[A('menit',1),.03],[A('1981'),.03],[A('pembajak',1),.03],[A('bangkok',1),.03],[T_DOOR,.03],[T_DONE,.04],[A('pertama'),.03]];
-function dc10At(t){const s=shotAt(t),k=s.id==='kilat'?clamp((t-s.t0)/(s.t1-s.t0)):0;return V(BK.x+90-k*70,k>.4?Math.pow((k-.4)/.6,2)*18:0,BK.z-40+k*25)}
+function dc10At(t){const s=shotAt(t);if(s.id==='dc10')return V(-20+t*25,140,-60);const k=s.id==='kilat'?clamp((t-s.t0)/(s.t1-s.t0)):0;return V(BK.x+90-k*70,k>.4?Math.pow((k-.4)/.6,2)*18:0,BK.z-40+k*25)}
 function rig(t){
   const s=shotAt(t),lt=t-s.t0,p=seg(t,s.t0,s.t1),sp=smoother(p);
   let r={fov:40,roll:0,dof:0,focus:null,preset:1,pb:'night',fill:1.5,creep:.0015,pos:V(0,0,0),look:V(0,0,0)};
@@ -149,13 +149,13 @@ function rig(t){
     case 'route': {const L=V(DT.x+.1,HTOP+.02,DT.z);r.pos=CAM.iso(L,lerp(-14,-6,sp),46,1.0);r.look=L;r.fov=9;r.focus=L;r.fstop=2.8;r.eye=L;r.pb='golden'}break;
     case 'train': O(HJ,[10,1.7,10],[9,1.75,9],[2,2.6,-1]);r.pb='day';r.fill=1.2;r.fov=44;break;
     case 'leader': O(HJ,[2.6,1.6,8.4],[2.3,1.6,7.8],[0,1.5,5.4]);r.pb='day';r.fill=1.2;r.fov=40;r.focus=V(HJ.x,1.5,HJ.z+5.4);break;
-    case 'dc10': r.pos=P3([BK.x-10,2,BK.z+40],[BK.x-8,2.2,BK.z+38],sp);r.look=V(BK.x+90,4,BK.z-40);r.fov=22;r.creep=0;r.eye=V(BK.x+90,5,BK.z-40);break;
+    case 'dc10': {const pp=V(-20+t*25,140,-60);r.pos=pp.clone().add(V(70,20,125));r.look=pp.clone().add(V(4,-1,0));r.pb='dusk';r.fill=1.2;r.fov=36;r.creep=0;r.eye=r.look}break;
     case 'move': r.pos=P3([BK.x+6,.5,BK.z+20],[BK.x+5,.55,BK.z+17],sp);r.look=V(BK.x+2,1.4,BK.z+4);r.fov=44;r.creep=0;break;
     case 'door': r.pos=P3([DOOR.x+3,2.6,DOOR.z+6],[DOOR.x+2.4,2.8,DOOR.z+5],sp);r.look=DOOR;r.fov=40;r.focus=DOOR;r.eye=DOOR;break;
     case 'safe': r.pos=P3([DOOR.x+8,1.6,DOOR.z+12],[DOOR.x+7,1.7,DOOR.z+11],sp);r.look=DOOR.clone().add(V(0,-1.6,1.5));r.pb='dusk';r.fill=1.3;r.fov=42;break;
     case 'fallen': {const L=V(DT.x+.2,HTOP+.25,DT.z+.05);r.pos=P3([DT.x+.2,HTOP+.38,DT.z+1.3],[DT.x+.2,HTOP+.36,DT.z+1.1],sp);r.look=L.clone().add(V(0,.12,0));r.fov=40;r.preset=1;r.pb='night';r.fill=.5;r.focus=L;r.fstop=2.2;r.eye=L}break;
     case 'first': r.pos=P3([BK.x+40,10,BK.z+50],[BK.x+34,12,BK.z+44],sp);r.look=V(BK.x,6,BK.z);r.fov=46;r.creep=0;break;
-    case 'kilat': {r.pos=V(BK.x+20,2,BK.z+40);r.look=dc10At(t).add(V(0,4,0));r.pb='dusk';r.fill=1.2;r.fov=38;r.creep=0;r.eye=r.look}break;
+    case 'kilat': {r.pos=V(BK.x+4,2,BK.z+80);r.look=dc10At(t).add(V(0,4,0));r.pb='dusk';r.fill=1.2;r.fov=38;r.creep=0;r.eye=r.look}break;
     default: hostCam(r,O,false);r.pb='dusk';r.fill=1.3;
   }
   switch(s.id){ // [937] sudut kamera sub-shot
@@ -201,7 +201,7 @@ const SUBJ={
 //   PROP/CHAR = kotak-batas grup yang bertumpuk (deret kendaraan, bangunan latar, benda di dalam tenda/ruang, benda parkir di y −200)
 //   CAM = kamera di dalam kotak-batas grup besar (interior sengaja: tenda, kabin, terowongan; atau grup latar), frame dicek bersih
 //   EDGE = figuran di tepi frame pada shot rapat, bukan subjek
-const QA_OK={'*':["CAM  in dc9@110,0,-4", "CHAR char:commando menembus dc9@110,0,-4", "CHAR char:suit menembus Group@14,0,-73", "PROP streetLamp@60,0,-104 × dc9@55,1,-97"],
+const QA_OK={'*':["CAM  in dc9@110,0,-4", "CHAR char:commando menembus dc9@110,0,-4", "CHAR char:suit menembus Group@14,0,-73", "PROP dc9@0,0,-70 × Group@13,0,-73", "CHAR char:suit menembus Group@14,0,-70"],
   hij2:["EDGE char:lady", "EDGE char:suit"],
   leader2:["EDGE char:commando"],
   move:["EDGE char:commando"],
@@ -229,11 +229,11 @@ function ambience(t){const s=B(shotAt(t).id);return{engine:0,strain:0,beds:{nigh
   if(bid==='y81')for(let i=0;i<20;i++){const x=-80+((i*29+t*4)%160);FX.puff(V(x+t*25-40,104+Math.sin(i)*4,-40+(i%5-2)*18),9+(i%3)*4,.55,'#f4f2ec')}
   // door + stairs + ladder at the DC-9
   {const D=DC9.localToWorld(V(13.6,3,1.67));const open=['door','safe'].includes(bid)?smoother(clamp((t-(bid==='door'?T_DOOR:0))/.6)):0;doorLight.position.copy(D).add(V(.4,0,.6));doorLight.intensity=open*14;
-   ladder.visible=['h2','move','door'].includes(bid);ladder.position.copy(D).add(V(.4,-1.6,1.1));ladder.rotation.set(-.35,.35,0);
-   stairs.visible=bid==='safe';stairs.position.copy(D).add(V(.6,-3,.4));stairs.rotation.y=.35;
+   ladder.visible=['h2','move','door'].includes(bid);ladder.position.copy(DC9.localToWorld(V(13.6,0,1.72)));ladder.rotation.set(0,DC9.rotation.y,0);
+   stairs.visible=bid==='safe';stairs.position.copy(DC9.localToWorld(V(13.6,0,1.67+3.3)));stairs.rotation.y=DC9.rotation.y+Math.PI;
    if(DC9.userData.door)DC9.userData.door.position.z=1.67+open*.25}
   // silhouettes of the team approaching (no weapons drawn)
-  if(['h2','move'].includes(bid)){const D=DC9.localToWorld(V(13.6,0,1.67));team.forEach((c,i)=>{const k=clamp((t-shS.t0)/(shS.t1-shS.t0));putC(c,D.x-3-i*1.1+k*2,D.z+4+i*.8-k*2.4,{expr:'stern',armL:[.6,.6],armR:[.6,.6],step:Math.sin(t*4+i)*.4,look:1},t,-.25);c.material.color.set('#2a2e2a')})}
+  if(['h2','move'].includes(bid)){const D=DC9.localToWorld(V(13.6,0,1.67));team.forEach((c,i)=>{const k=clamp((t-shS.t0)/(shS.t1-shS.t0));putC(c,D.x-3-i*1.1+k*2,D.z+4+i*.8-k*2.4,{expr:'stern',armL:[.2,.15],armR:[.35,.25],step:Math.sin(t*5+i*1.3)*.5,look:1},t);c.material.color.set('#6a7266')})}
   else team.forEach(c=>c.material.color.set('#ffffff'));
   // counter 0:00 → 3:00 at the door
   {const on=bid==='door'&&t>T_DOOR-.1,e=clamp((t-T_DOOR)/(T_DONE-T_DOOR));const sec=Math.round(e*180);CNT.userData.set(`${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`);const D=DC9.localToWorld(V(13.6,6.4,1.67));pop3D(CNT,t,T_DOOR,[D.x,D.y,D.z],2.4,0,on)}
@@ -245,13 +245,13 @@ function ambience(t){const s=B(shotAt(t).id);return{engine:0,strain:0,beds:{nigh
   if(bid==='train'){const D=DCT.localToWorld(V(13.6,3,1.67));ladder2.visible=true;ladder2.position.copy(D).add(V(0,-1.6,.9));ladder2.rotation.set(-.35,-Math.PI/2+.3,0);team.slice(0,4).forEach((c,i)=>{const u=((t-shS.t0)*.45+i*.25)%1;putC(c,D.x+1-u*.2-i*.9,D.z+3.2-u*2+i*.3,{expr:'stern',armR:[2.3,1.3],armL:[2.3,1.3],step:Math.sin(t*8+i)*.7,look:-1},t,Math.max(0,(1-u)*0)+u*1.6)})}else ladder2.visible=false;
   if(bid==='leader'){putC(sintong,HJ.x,HJ.z+5.4,{expr:'stern',armR:[.5,.3],handR:'fist',look:-1},t);cane.visible=true;cane.position.set(HJ.x+.45,0,HJ.z+5.45);cane.rotation.z=.12}
   // dawn: passengers walk down to safety, guided
-  if(bid==='safe'){const D=DC9.localToWorld(V(13.6,0,1.67));pax.slice(0,6).forEach((c,i)=>{const u=clamp((t-shS.t0)*.4-i*.18);if(u<=0)return;putC(c,D.x+.6+u*1.4+i*.1,D.z+.4+u*3+i*.2,{expr:u>.8?'sad':'worried',step:Math.sin(t*6+i)*.5,look:1},t,Math.max(0,3-u*3.2))});putC(team[0],D.x+3.2,D.z+5,{expr:'stern',armR:[1.5,.3],handR:'open',look:-1},t)}
+  if(bid==='safe'){const D=DC9.localToWorld(V(13.6,0,1.67));pax.slice(0,6).forEach((c,i)=>{const u=clamp((t-shS.t0)*.4-i*.18);if(u<=0)return;const P=DC9.localToWorld(V(13.6+(u>=1?(i%3-1)*.8:0),0,2.0+Math.min(u,1)*3.2+Math.max(0,u-1)*0));putC(c,P.x,P.z,{expr:u>.8?'sad':'worried',step:Math.sin(t*6+i)*.5,look:1},t,Math.max(0,2.75*(1-Math.min(u,1))))});putC(team[0],D.x+3.2,D.z+5,{expr:'stern',armR:[1.5,.3],handR:'open',look:-1},t)}
   // the fallen: two candles, two names in white (honour, no yellow)
   {const on=['fallen','final2'].includes(bid);CANDLES.forEach((c,i)=>{c.visible=bid==='fallen';c.userData.l.intensity=c.visible?1.6+Math.sin(t*9+i)*.25:0});
    if(bid==='fallen'){pop3D(NAME1,t,T_N1-.2,[DT.x+.2,HTOP+.6,DT.z+.05],.15,0,t>T_N1-.3);pop3D(NAME2,t,T_N2-.2,[DT.x+.2,HTOP+.47,DT.z+.05],.15,0,t>T_N2-.3)}
    else if(bid==='final2'){pop3D(NAME1,t,A('dan',4),[BK.x+4,9.5,BK.z+2],3.2,0,true);pop3D(NAME2,t,A('dan',4)+.3,[BK.x+4,7.4,BK.z+2],3.2,0,t>A('dan',4)+.2)}else{NAME1.visible=NAME2.visible=false}}
-  pop3D(Y.m3,t,A('menit',1),[BK.x+2,8,BK.z],3.2,0,bid==='h1');pop3D(Y.y81,t,A('1981'),[DC9.position.x,DC9.position.y+12,DC9.position.z],7,0,bid==='y81');pop3D(Y.m31,t,A('maret',2),[BK.x+2,6,BK.z+4],2.6,0,bid==='move');/* [937] 'pembajakan pertama' diucapkan Opa (layar bersih) */
-  {const k=bid==='kilat'?clamp((t-shS.t0)/(shS.t1-shS.t0)):0;DC10.position.copy(dc10At(t));DC10.rotation.set(0,-.4,k>.4?-.12:0,'YXZ')}
+  pop3D(Y.m3,t,A('menit',1),[BK.x+2,8,BK.z],3.2,0,bid==='h1');pop3D(Y.y81,t,A('1981'),[DC9.position.x,DC9.position.y+12,DC9.position.z],7,0,sid==='y81');pop3D(Y.m31,t,A('maret',2),[BK.x+2,6,BK.z+4],2.6,0,bid==='move');/* [937] 'pembajakan pertama' diucapkan Opa (layar bersih) */
+  {const k=bid==='kilat'?clamp((t-shS.t0)/(shS.t1-shS.t0)):0;DC10.position.copy(dc10At(t));DC10.userData.setGear(!(sid==='dc10'||(bid==='kilat'&&k>.75)));DC9.userData.setGear(bid!=='y81');DC10.rotation.set(0,sid==='dc10'?0:bid==='kilat'?Math.atan2(-25,-70):-.4,bid==='kilat'&&k>.4?.15*smoother(clamp((k-.4)/.2)):0,'YXZ')}
   const salute={expr:'stern',armR:[2.9,2.5],handR:'open',armL:[.25,.2],handL:'baton',look:0};
   const ST={ans:'stern',first:{expr:'stern',armR:[1.4,.5],handR:'open',armL:[.25,.2],handL:'baton',look:-1},h3:'stern',q:{expr:'stern',armR:[1.4,.5],handR:'open',armL:[.25,.2],handL:'baton',look:-1},why:'stern',final1:salute};
   hostDo(t,shS,HOST_SHOTS.includes(sid),ST[sid]||'stern',false);
