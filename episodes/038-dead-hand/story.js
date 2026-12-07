@@ -237,7 +237,7 @@ function ambience(t){const s=B(shotAt(t).id);const bun=['h1','fear','name','bunk
   // dust in the 'still' shot
   if(bid==='still')for(let i=0;i<8;i++){const ph=(t*.08+i*.125)%1;FX.puff(V(BU.x-1.5+i*.4,1+ph*1.5,BU.z-1.6),.05,.3*(1-ph),'#e8dcc0')}
   if(bid==='fear'){offs.forEach((c,i)=>putC(c,BU.x-1.4+i*1.4,BU.z-1.6+(i%2)*.4,{expr:t>T_OFF?'shock':'worried',look:i-1,armL:t>T_OFF?[1.8,.4]:[.3,.2],handL:'open'},t))}
-  if(['bunker','human'].includes(bid)){putC(offs[0],bid==='human'?BU.x+1.6:BU.x+.2,bid==='human'?BU.z-1.5:BU.z-1.6,{expr:bid==='human'?'worried':'stern',armR:[1.4,1.2],handR:'point',look:1},t);putC(offs[1],BU.x+1.4,BU.z-1.8,{expr:'stern',look:-1},t)}
+  if(['bunker','human'].includes(bid)){putC(offs[0],bid==='human'?BTN.position.x+1.5:BU.x+.2,bid==='human'?BTN.position.z+.15:BU.z-1.6,{expr:bid==='human'?'worried':'stern',armR:[1.4,1.2],handR:'point',look:1},t);putC(offs[1],bid==='human'?BTN.position.x+2.6:BU.x+1.4,bid==='human'?BTN.position.z-.7:BU.z-1.8,{expr:'stern',look:-1},t)}
   // vault door swings shut
   {const k=bid==='sial'?smoother(clamp((t-T_SHUT+1)/1.0)):0;vaultHinge.rotation.y=-(1-k)*1.4;stampV.visible=bid==='sial'&&t>T_SHUT+.35;if(stampV.visible)stampV.scale.setScalar(Math.max(.01,backOut((t-T_SHUT-.35)/.25)))}
   // command rocket + silo lids

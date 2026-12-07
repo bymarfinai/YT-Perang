@@ -181,8 +181,8 @@ function rig(t){
     case 'king': O(V(-8,QY,9.8),[3.2,1.5,6],[2.8,1.5,5.4],[-.4,1.7,-2]);r.fov=44;r.focus=V(-8,QY+1.6,9.8);break;
     case 'sthlm': r.pos=P3([40,SY+20,-50],[36,SY+18,-46],sp);r.look=V(-10,SY+4,20);r.fov=50;r.creep=0;break;
     case 'carve': r.pos=P3([-52,SY+9.5,16],[-50,SY+9.5,14.5],sp);r.look=V(-30,SY+8.5,0);r.fov=40;r.fov=34;r.creep=0;break;
-    case 'test1': r.pos=P3([-16,SY+10.1,5.2],[-16.3,SY+10.1,4.9],sp);r.look=V(-19.5,SY+9.6,1.5);r.fov=40;r.creep=0;break;
-    case 'stop': r.pos=P3([-15.5,SY+10.2,-3.5],[-15.8,SY+10.1,-3],sp);r.look=V(-19.5,SY+9.6,1.5);r.fov=38;r.creep=0;break;
+    case 'test1': {r.pos=P3([-16,SY+10.1,5.2],[-16.3,SY+10.1,4.9],sp);r.look=V(-19.5,SY+9.6,1.5);r.fov=40;r.creep=0}break;
+    case 'stop': {r.pos=P3([-15.5,SY+10.2,-3.5],[-15.8,SY+10.1,-3],sp);r.look=V(-19.5,SY+9.6,1.5);r.fov=38;r.creep=0}break;
     case 'report': OPC(false);break;
     case 'launch2': O(V(-2,QY,13),[2,1.6,4.5],[1.7,1.6,4],[0,1.6,0]);r.fov=42;break;
     case 'gust': r.pos=P3([SHIP.x+12,SY+16,SHIP.z+14],[SHIP.x+11,SY+16,SHIP.z+12],sp);r.look=V(SHIP.x,SY+18,SHIP.z);r.fov=46;r.creep=0;break;
@@ -246,7 +246,7 @@ function ambience(t){const s=shotAt(t).id;const har=['h1','h2','h3','y28','king'
   // people
   if(bid==='king'){putC(king,-8,9.8,{expr:'proud',armR:[2.2,1.2],handR:'point',look:-1},t,QY);putC(adm,-6.4,10.6,{expr:'worried',look:-1},t,QY)}
   if(['test1','test2'].includes(bid)){const k=Math.sin(t*2.3);sailors.forEach((c,i)=>{const lx=-6+i*1.3,lz=k*3*(i%2?1:-1)*.9;putC(c,0,0,{expr:t>T_STOP?'shock':'grin',step:Math.sin(t*9+i)*.8,armL:[1.4,.8],armR:[1.4,.8],look:k>0?1:-1},t);c.position.copy(VASA.localToWorld(V(lx,7.0,lz)));billboardY(c)});
-    putC(adm,0,0,{expr:t>T_STOP-.2?'shock':'stern',armR:t>T_STOP-.2?[2.8,.3]:[1.6,.4],armL:t>T_STOP-.2?[2.8,.3]:[.3,.2],handR:'open',handL:'open',look:1},t);adm.position.copy(VASA.localToWorld(V(-13.5,8.6,0)));billboardY(adm)}
+    putC(adm,0,0,{expr:t>T_STOP-.2?'shock':'stern',armR:t>T_STOP-.2?[2.8,.3]:[1.6,.4],armL:t>T_STOP-.2?[2.8,.3]:[.3,.2],handR:'open',handL:'open',look:1},t);adm.position.copy(VASA.localToWorld(V(-13.5,8.6,0)));if(sid==='test1'||sid==='stop'){const cp=sid==='test1'?V(-16.15,0,5.05):V(-15.65,0,-3.25),lk=V(-19.5,0,1.5),d=lk.clone().sub(cp).normalize();adm.position.set(cp.x+d.x*2.9,adm.position.y,cp.z+d.z*2.9)}billboardY(adm)}
   if(bid==='report'){offs.forEach((c,i)=>putC(c,-24.8+i*1.6,26.8,{expr:'worried',look:Math.sin(t*4+i)>0?1:-1},t,QY))}
   if(bid==='launch'||bid==='depart')crowd.forEach((c,i)=>putC(c,-12+i*2.4,12.5+(i%2)*1.4,{expr:i%3?'grin':'proud',armR:[2.4+Math.sin(t*6+i)*.3,1.4],handR:'open',look:-1},t,QY));
   pop3D(Y.y28,t,A('1628'),[-6,SY+16,-2],6,0,bid==='y28');

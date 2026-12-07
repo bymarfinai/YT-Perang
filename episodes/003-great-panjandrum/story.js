@@ -257,7 +257,7 @@ function rig(t){
     case 'rc2': r.pos=P([3.4,1.7,-99.6],[3.3,1.75,-100.2],sp);r.look=V(1.5,2.0,-106);r.fov=46;r.dof=.3;r.focus=V(2.2,1.4,-104.6);break;
     case 'demo1': r.pos=P([20,1.8,-113],[19,1.7,-112],sp);r.look=V(16,1.5,-103);r.fov=44;break;
     case 'demo2': r.pos=V(px+7,1.6,pz+5);r.look=V(px,1.5,pz+1);r.fov=42;break;
-    case 'loose': r.pos=V(px-5.5,1.0,pz+3.5);r.look=V(px,1.8,pz);r.fov=40;r.roll=6;break;
+    case 'loose': r.pos=V(px-8.5,1.6,pz+7.5);r.look=V(px,1.6,pz);r.fov=40;r.roll=6;break;
     case 'turn': r.pos=V(21.5,1.9,-106.2);r.look=V(px,1.4,pz);r.fov=44;r.creep=.006;break;
     case 'duck': r.pos=P([16,1.3,-97.8],[15.6,1.2,-98.5],sp);r.look=V(15,.9,-103.5);r.fov=44;r.roll=-6;break;
     case 'boom': {const b0=runD(T_BOOM-T_DEMO);r.pos=P([11,3,-99],[9.5,4.5,-96],sp);r.look=V(b0.x,2,b0.z);r.fov=48;r.creep=0}break;

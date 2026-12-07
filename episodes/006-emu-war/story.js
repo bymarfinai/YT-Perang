@@ -168,7 +168,7 @@ function rig(t){
     case 'wait': r.pos=P3([4.6,1.0,-.4],[4.5,1.0,-.6],sp);r.look=V(-4,1.3,-16);r.fov=38;r.creep=.005;break;
     case 'jam': r.pos=P3([4.8,1.3,.8],[4.6,1.3,.5],sp);r.look=V(3.4,1.1,-1.0);r.fov=36;r.roll=-5;break;
     case 'truck1': r.pos=V(tk.x+8,2.0,12.5);r.look=V(tk.x+2,1.4,7);r.fov=44;break;
-    case 'truck2': r.pos=V(tk.x-1.5,2.4,8.4);r.look=V(tk.x-2,2.2,6);r.fov=40;r.roll=Math.sin(t*12)*4;break;
+    case 'truck2': r.pos=V(tk.x+5.5,2.2,15.5);r.look=V(tk.x-.5,1.6,9.5);r.fov=40;r.roll=Math.sin(t*12)*2.5;break;
     case 'fast': r.pos=V(tk.x+16,1.2,13);r.look=V(tk.x+8,1.2,8);r.fov=46;break;
     case 'lucky': r.pos=P3([2.6,1.7,7.6],[2.4,1.7,7.2],sp);r.look=V(.4,1.6,3.6);r.fov=42;break;
     case 'sial': r.pos=P3([5.8,1.0,.9],[5.6,.9,.6],sp);r.look=V(4.3,.1,-.6);r.fov=36;r.dof=.5;r.focus=V(4.3,.1,-.6);break;

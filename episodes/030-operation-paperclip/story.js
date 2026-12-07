@@ -222,7 +222,7 @@ function rig(t){
   switch(s.id){ // [930] sudut kamera sub-shot
     case 'ruins': O(TW,[3,4.4,16],[2.4,4.2,14.6],[-4,3,-4]);r.pb='storm';r.fill=1.5;r.fov=48;r.creep=0;break;
     case 'grab2': O(TW,[.9,1.7,4.2],[.8,1.7,3.7],[0,1.55,0]);r.pb='storm';r.fill=1.5;r.fov=36;break;
-    case 'ship2': O(HB,[7.5,2.4,2],[7,2.5,1.4],[4,3,-5]);r.pb='night';r.fill=1.8;r.fov=40;break;
+    case 'ship2': O(HB,[1.5,2.6,6.5],[2,2.7,5.6],[4.3,3,-5]);r.pb='night';r.fill=1.8;r.fov=40;break;
     case 'vb': O(PN,[6.6,1.7,8.6],[6.3,1.7,8.0],[3.4,1.5,3.2]);r.pb='day';r.fov=38;r.creep=0;break;
     case 'tunnel': O(TN,[-6,3,6],[-5,3,5],[6,2,-2]);r.preset=.3;r.pb='night';r.fill=1.3;r.fov=50;r.creep=0;break;
     case 'nazi': hostCam(r,O,false);r.pb='golden';break;
@@ -299,8 +299,8 @@ function ambience(t){const s=shotAt(t).id;const off=['h2','clip','rule','fail','
    if(bid==='h2')putC(sci[0],OT.x-.15,OT.z-.75,{expr:'focus',armR:[1.6,1.2],handR:'point',look:1},t);
    if(bid==='rudolph')putC(rud,OT.x+.1,OT.z-.75,{expr:t>A('pabrik')?'worried':'deadpan',look:1},t)}
   // town 1945: the tug for brains
-  if(['y45','grab'].includes(bid)){const k=bid==='grab'?Math.sin(t*5)*.25:0;putC(sci[1],TW.x+k,TW.z,{expr:'shock',armL:[1.6,.2],armR:[1.6,.2],handL:'open',handR:'open',look:k>0?1:-1},t);
-    putC(gi,TW.x-1.15+k,TW.z+.2,{expr:'stern',armR:[1.6,.3],handR:'fist',look:1},t);putC(sov,TW.x+1.15+k,TW.z+.2,{expr:'stern',armL:[1.6,.3],handL:'fist',look:-1},t);
+  if(['y45','grab'].includes(bid)){const k=bid==='grab'?Math.sin(t*5)*.25:0;putC(sci[1],TW.x+k,TW.z,{expr:'shock',armL:[.75,.9],armR:[.75,.9],handL:'open',handR:'open',step:Math.sin(t*7)*.4,look:k>0?1:-1},t);
+    putC(gi,TW.x-.98+k,TW.z+.15,{expr:'stern',armR:[.9,.7],armL:[.6,.9],handR:'fist',handL:'fist',step:Math.sin(t*7+1)*.6,look:1},t);putC(sov,TW.x+.98+k,TW.z+.15,{expr:'stern',armL:[.9,.7],armR:[.6,.9],handL:'fist',handR:'fist',step:Math.sin(t*7+2)*.6,look:-1},t);
     for(let i=0;i<6;i++){const ph=(t*.3+i*.17)%1;FX.puff(V(TW.x-8+i*3.2,1+ph*8,TW.z-6+Math.sin(i)*3),1.5+ph*3,.35*(1-ph),'#5a5650')}}
   pop3D(Y.y45,t,A('1945'),[TW.x,6.5,TW.z-4],4,0,sid==='y45');
   // harbor: scientists board at night

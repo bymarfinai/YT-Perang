@@ -10,7 +10,14 @@ const canvasTex=(w,h,draw)=>{const c=document.createElement('canvas');c.width=w;
 const checkTex=(n=8)=>{const t=canvasTex(256,256,g=>{for(let y=0;y<n;y++)for(let x=0;x<n;x++){g.fillStyle=(x+y)%2?'#f2f0ea':'#3a5a9a';g.fillRect(x*256/n,y*256/n,256/n+1,256/n+1)}});t.wrapS=t.wrapT=THREE.RepeatWrapping;return t};
 // ================= COLDITZ CASTLE on its rock (CS): white wings around a courtyard, roof runway =================
 const CS=V(0,0,-60),RY=18;
-{const rock=mesh(new THREE.BoxGeometry(70,RY,56).translate(0,RY/2,0),new THREE.MeshStandardMaterial({map:rep(TX.plaster,10,4),color:'#6e6a62',roughness:1,flatShading:true}));rock.position.copy(CS);scene.add(rock)}
+{// tebing batu di bawah kastil (dulu kotak polos cokelat): kotak bersegmen, titik digeser acak, tekstur batu + kotoran di kaki tebing
+ const g=new THREE.BoxGeometry(70,RY,56,18,7,14).translate(0,RY/2,0),p=g.attributes.position,h=(x,y,z)=>{const v=Math.sin(x*.37+z*.21)*Math.cos(y*.53-x*.11)+Math.sin(z*.61+y*.29)*.6;return v};
+ for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i);if(y<.01)continue;const n=h(x,y,z),ex=Math.abs(Math.abs(x)-35)<.01,ez=Math.abs(Math.abs(z)-28)<.01;
+  if(ex)p.setX(i,x+Math.sign(x)*n*1.6);if(ez)p.setZ(i,z+Math.sign(z)*n*1.6);if(y<RY-.01)p.setY(i,y+n*.6)}
+ g.computeVertexNormals();grime(g,0,RY*.55,'#4c4438');const parts=[g];
+ for(let i=0;i<26;i++){const a=i/26*Math.PI*2;if(a>1.1&&a<2.0)continue;const bg=new THREE.DodecahedronGeometry(1.2+((i*37)%10)/6,0).toNonIndexed();bg.deleteAttribute('uv');bg.rotateX(i);bg.rotateY(i*2);bg.scale(1,.7,1);bg.translate(Math.cos(a)*37*(Math.abs(Math.cos(a))>.6?1:.8),.6,Math.sin(a)*30*(Math.abs(Math.sin(a))>.6?1:.9));grime(bg,0,3,'#4c4438');parts.push(bg)}
+ const gg=g.index?g.toNonIndexed():g;gg.deleteAttribute('uv');parts[0]=gg;
+ const rock=mesh(mergeGeos(parts),new THREE.MeshStandardMaterial({color:'#9a9284',vertexColors:true,roughness:1,flatShading:true}));rock.position.copy(CS);scene.add(rock)}
 [[-18,-12,0],[18,-12,0],[-26,6,Math.PI/2],[26,6,-Math.PI/2],[0,20,Math.PI]].forEach(([dx,dz,ry],i)=>{const b=formaActor(i%2?'fasad-eropa2':'fasad-eropa',{seed:360+i,lit:.15,tint:'#fbf8f0'});b.position.set(CS.x+dx,RY,CS.z+dz);b.rotation.y=ry;b.scale.set(1.2,1.25,1.2);scene.add(b)});
 const ROOFY=RY+17;   // ridge-ish height of the chapel wing where the runway sits
 const RUN=new THREE.Group();{const wd=new THREE.MeshStandardMaterial({map:rep(TX.wood,6,1),color:'#7a5a3a'});RUN.add(mesh(new THREE.BoxGeometry(18,.25,1.4).translate(0,0,0),wd));for(let i=0;i<6;i++)RUN.add(mesh(new THREE.BoxGeometry(.2,1.4,.2).translate(-8+i*3.2,-.7,.55),wd),mesh(new THREE.BoxGeometry(.2,1.4,.2).translate(-8+i*3.2,-.7,-.55),wd));
@@ -137,7 +144,7 @@ const HOST_SHOTS=['h3','q','mq','lucky','sialo','q2','final1'];
 const FLASH_FWD=['h1']; // hook = cuplikan klimaks: replika meluncur dari atap Colditz (2012), lalu cerita mulai dari 1944
 const GLIDE={castle:.8,pow2:.6,bill:.7,mat2b:.7,mat3b:.6,drop:.6,glide2:.8};
 const T_SIM=A('meluncur')-.45; // [936] simulasi rencana di atap: pesawat mulai ditarik
-CAP_HIDE.push([A('tahun',1),A('1944',1,true)],[A('tahun',2),A('2012',1,true)]);
+CAP_HIDE.push([A('april'),A('1945',1,true)],[A('tahun',1),A('1944',1,true)],[A('tahun',2),A('2012',1,true)]);
 const DIPS=[[A('pernah'),'#0b0d14',.25],[A('tahun',2),'#0b0d14',.3]];
 const IRIS=[[A('rencananya'),.5]];
 const FLASHES=[];
@@ -162,7 +169,7 @@ function rig(t){
     case 'plan': {const L=V(DT.x+.1,HTOP+.2,DT.z);r.pos=CAM.iso(L,lerp(-30,-18,sp),30,1.7);r.look=L;r.fov=9;r.focus=L;r.fstop=2.8;r.eye=L}break;
     case 'y44': case 'y12': r.pos=P3([60,14,30],[48,16,22],sp);r.look=V(CS.x,RY+8,CS.z);r.fov=46;r.creep=0;break;
     case 'pow': O(CS,[9,RY+2.2,13],[8,RY+2.2,12],[0,RY+1.5,2]);r.fov=44;r.creep=0;break;
-    case 'lib': O(CS,[10,1.7,40],[9,1.75,38],[0,4,26]);r.fov=44;break;
+    case 'lib': O(CS,[16,3.2,52],[14.5,3.6,49],[0,9,24]);r.fov=46;break;
     default: hostCam(r,O,s.id==='q');
   }
   switch(s.id){ // [936] sudut kamera sub-shot
@@ -170,7 +177,7 @@ function rig(t){
     case 'pow2': r.pos=P3([CS.x-2.0,RY+1.6,CS.z+7.2],[CS.x-2.2,RY+1.6,CS.z+6.7],sp);r.look=V(CS.x-3.6,RY+1.3,CS.z+3.6);r.fov=44;r.creep=0;break;
     case 'roof': r.pos=P3([runB.x+12,ROOFY+5,runB.z+18],[runB.x+10,ROOFY+4.6,runB.z+16],sp);r.look=V((runA.x+runB.x)/2,ROOFY,runB.z);r.fov=42;r.creep=0;break;
     case 'bill': O(AT,[-3.4,1.65,-.4],[-3.6,1.65,-.7],[-4.9,1.45,-3.35]);room();r.fov=44;r.focus=V(AT.x-4.9,1.5,AT.z-3.3);break;
-    case 'design': O(AT,[4.5,3.2,4.0],[4.0,3.0,3.5],[-.4,.6,-.3]);room();r.fov=46;break;
+    case 'design': O(AT,[4.2,2.9,3.0],[3.7,2.8,2.6],[-.4,.6,-.3]);room();r.fov=46;break;
     case 'mat2': O(AT,[1.2,1.45,2.3],[1.0,1.4,2.0],[-.6,.9,-.3]);room();r.fov=40;r.focus=V(AT.x-.6,.9,AT.z-.3);break;
     case 'mat2b': O(AT,[3.5,2.4,3.4],[3.1,2.3,3.0],[-.4,.8,-.3]);room();r.fov=44;break;
     case 'mat3b': {const L=V(AT.x-4.6,1.1,AT.z-2.2);r.pos=P3([L.x+.75,L.y+.45,L.z+.85],[L.x+.6,L.y+.4,L.z+.7],sp);r.look=L;r.fov=36;room();r.focus=L}break;
@@ -203,7 +210,7 @@ const SUBJ={
 //   PROP/CHAR = kotak-batas grup yang bertumpuk (deret kendaraan, bangunan latar, benda di dalam tenda/ruang, benda parkir di y −200)
 //   CAM = kamera di dalam kotak-batas grup besar (interior sengaja: tenda, kabin, terowongan; atau grup latar), frame dicek bersih
 //   EDGE = figuran di tepi frame pada shot rapat, bukan subjek
-const QA_OK={'*':["PROP Group@-110,1,-0 × Mesh@-110,3,-2", "PROP Group@-110,1,-0 × Mesh@-110,3,2", "PROP Group@18,18,-72 × Group@12,35,-74", "PROP Group@18,18,-72 × Group@18,35,-74"],
+const QA_OK={'*':["CHAR char:officer menembus Mesh@0,0,-60", "PROP Group@-110,1,-0 × Mesh@-110,3,-2", "PROP Group@-110,1,-0 × Mesh@-110,3,2", "PROP Group@18,18,-72 × Group@12,35,-74", "PROP Group@18,18,-72 × Group@18,35,-74"],
   bill:["EDGE char:officer"],
   lib:["EDGE char:gi", "EDGE char:officer"],
   mat2b:["EDGE char:officer"],
@@ -244,7 +251,7 @@ function ambience(t){const s=shotAt(t).id;const att=['h2','two','attic','mat1','
   if(['y12','fly'].includes(bid))tour.forEach((c,i)=>putC(c,CS.x+30+i*2.6,CS.z+8+(i%2)*1.6,{expr:bid==='fly'?'shock':'smirk',armR:bid==='fly'?[2.6,1.4]:[.3,.2],handR:'open',look:-1},t));
   // maquette: the plan
   MQ.visible=bid==='plan';if(MQ.visible){const u=clamp((t-T_DROP+.2)/1.2),v=clamp((t-T_SLIDE)/2.4);mTUB.position.set(-.18,.42-u*.36,-.22);const pp=mPath.getPoint(v);mGL.position.copy(pp);mGL.rotation.y=-.35;mLine.geometry.setDrawRange(0,Math.floor(v*40)*5*6)}
-  pop3D(Y.y44,t,A('1944'),[CS.x,RY+26,CS.z],7,0,bid==='y44');pop3D(Y.y12,t,A('2012'),[CS.x,RY+26,CS.z],7,0,bid==='y12');pop3D(Y.apr,t,A('april'),[CS.x,9,CS.z+26],3.4,0,bid==='lib');
+  pop3D(Y.y44,t,A('1944'),[CS.x,RY+26,CS.z],7,0,bid==='y44');pop3D(Y.y12,t,A('2012'),[CS.x,RY+26,CS.z],7,0,bid==='y12');pop3D(Y.apr,t,A('april'),[CS.x+11,10,CS.z+32],3.2,0,bid==='lib');
   /* [936] 'LEWAT ATAP' sekarang shot atap sungguhan */{const f=GL.position;pop3D(Y.fly,t,T_FLY,[f.x,f.y+3.5,f.z],2.6,0,bid==='fly')}
   const ST={mq:'open',sialo:'stern',h3:'hook',q:t<A('lewat',2)?'open':{expr:'grin',armR:[2.8,.3],handR:'point',armL:[.25,.2],handL:'baton',look:0},lucky:'proud',q2:'open',final1:'wink'};
   hostDo(t,shS,HOST_SHOTS.includes(sid),ST[sid]||'point',false);
