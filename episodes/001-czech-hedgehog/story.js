@@ -1,5 +1,6 @@
 //@@SET
 window.HOST3D=true;   // Opa 3D (STANDAR 819) — harus DI DALAM //@@SET, baris di luar bagian dibuang saat build
+const kasik3=char3D('officer',1.85),commander3=char3D('tanker',1.75);kasik3.position.set(-1.25,0,1.7);commander3.position.set(-.7,1.28,.35);   // STANDAR 819: tokoh bawaan template (kartu 2D) diganti versi 3D
 // 001 — Czech Hedgehog: ported from the first-generation episode.html to story.js (CINE, terrain, Forma town, maquette explainer).
 // The template's default world IS this episode's town (street, square, church, pillbox hill, beach, hedgehogs, tank).
 CINE={light:{sun:1.6,hemi:.5,fill:.85,el:[11,22],exp:1.1},bloom:{amt:.42,th:1},grade:{split:.5,warm:.55,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.5,cool:.35},flash:'#ffe2b0',noHookFlash:true};
@@ -54,9 +55,9 @@ const H2=A('di',1),H3=A('sama');
 // e1935 | "1935." → '1935' = B3([6.4,4.6,-5.2],[2,2,… | cerita | - | P([4.4,.9,-.6],[4.0,1.0,-1.1],sp) fov46 | B3([6.4,4.6,-5.2],[2,2,… | 7.28s
 // town | "Negara kecil ini bangga dengan" → 'negara' = B3([-22,6,-16],[6,5,5]) | cerita | - | P([-6,1.1,1.0],[-8.5,1.4,.6],sp) fov42 | B3([-22,6,-16],[6,5,5]) | 9.52s
 // border | "benteng-benteng perbatasannya." → 'benteng-benteng' = B3([-6,5,-41],[6,4,4]) | cerita | - | P([-4,5.5,-22],[-5,6.4,-25],sp) fov40 | B3([-6,5,-41],[6,4,4]) | 11.20s
-// major1 | "Dan Mayor Frantisyek Kasyik dapat" → 'mayor' = kasik | cerita | - | V(-.6,1.55,6.2) fov36 | kasik | 13.28s
+// major1 | "Dan Mayor Frantisyek Kasyik dapat" → 'mayor' = kasik3 | cerita | - | V(-.6,1.55,6.2) fov36 | kasik3 | 13.28s
 // major2 | "tugas sederhana:" | glide | - | P([1.0,1.7,4.6],[.8,1.7,4.3],g) fov34 | - | -
-// major3 | "hentikan tank." → 'hentikan' = kasik | glide | thud | V(-1.0,1.85,3.9) fov32 | kasik | 16.16s
+// major3 | "hentikan tank." → 'hentikan' = kasik3 | glide | thud | V(-1.0,1.85,3.9) fov32 | kasik3 | 16.16s
 // beams1 | "Dia ambil satu batang baja siku." → 'batang' = hero.userData.beams | cerita | - | P([2.0,.8,4.2],[1.8,.75,3.9],g) fov44 | hero.userData.beams | 18.56s
 // beams2 | "Lalu satu lagi." → 'lagi' = hero.userData.beams | glide | - | P([2.3,.55,2.7],[2.1,.52,2.45],g) fov44 | hero.userData.beams | 20.40s
 // beams3 | "Lalu satu lagi." → 'lagi' = hero.userData.beams | glide | - | P([1.6,4.8,4.6],[1.2,4.4,4.0],g) fov44 | hero.userData.beams | 21.84s
@@ -196,7 +197,7 @@ const SUBJ={
   h1:{say:'senjata',at:subjBox(hero)}, h2:{say:'perang',at:subjBox(hero,tankRoot)},
   establish:{say:'cekoslowakia',at:B3([-6.5,1.6,-3.8],[4,1.6,4])}, e1935:{say:'1935',at:B3([6.4,4.6,-5.2],[2,2,2])},
   town:{say:'negara',at:B3([-22,6,-16],[6,5,5])}, border:{say:'benteng-benteng',at:B3([-6,5,-41],[6,4,4])},
-  major1:{say:'mayor',at:subjBox(kasik)}, major2:{say:'tugas',at:()=>{const b=new THREE.Box3().setFromObject(kasik);return [[b.min.x,b.max.y-.55,b.min.z],[b.max.x,b.max.y,b.max.z]]}}, major3:{say:'hentikan',at:subjBox(kasik)},
+  major1:{say:'mayor',at:subjBox(kasik3)}, major2:{say:'tugas',at:()=>{const b=new THREE.Box3().setFromObject(kasik3);return [[b.min.x,b.max.y-.55,b.min.z],[b.max.x,b.max.y,b.max.z]]}}, major3:{say:'hentikan',at:subjBox(kasik3)},
   beams1:{say:'batang',at:subjBox(...hero.userData.beams)}, beams2:{say:'lagi',at:subjBox(...hero.userData.beams)}, beams3:{say:'lagi',n:2,at:subjBox(...hero.userData.beams)},
   assemble:{say:'silangkan',at:subjBox(hero)}, arrive1:{say:'datang',at:subjBox(tankRoot)}, arrive2:{say:'mendorongnya',at:subjBox(tankRoot,hero)},
   push:{say:'bergeser',at:subjBox(...hero.userData.beams)}, roll1:{say:'bergeser',n:2,at:subjBox(hero)}, roll2:{say:'perut',at:subjBox(tankRoot)},
@@ -244,9 +245,9 @@ function ambBeds(t){let p;try{p=rig(t).pos}catch(e){return {wind:.4,birds:.35}}i
 function ambience(t){const a=ambience0(t)||{};return{...a,beds:{...ambBeds(t),...(a.beds||{})}}}
 
 //@@UPDATE
-  // one-time: bring back the episode-001 props the template parks (hedgehogs, pillbox, officer, tank commander, cards)
+  // one-time: bring back the episode-001 props the template parks (hedgehogs, pillbox, officer, tank commander3, cards)
   if(!scene.userData.p001){scene.userData.p001=1;scene.children.filter(o=>o.userData&&o.userData.tilt).forEach(o=>o.visible=true);if(window.__pillbox)window.__pillbox.visible=true;
-    [kasik,kasikShadow,reticle,year1938,year1935].forEach(o=>scene.add(o));tankBody.add(commander);TDK.userData.paint();}
+    [kasik3,kasikShadow,reticle,year1938,year1935].forEach(o=>scene.add(o));tankBody.add(commander3);TDK.userData.paint();}
   const ts=simTime(t);
   // hedgehog: absent until the beams arrive, then assembled (the hook uses a flash-forward of story time)
   const c=choreo(ts);
@@ -272,27 +273,27 @@ function ambience(t){const a=ambience0(t)||{};return{...a,beds:{...ambBeds(t),..
   updateTracks(c.spin);spinParts.forEach(([o,r])=>o.rotation.y=-c.spin/r);
   const moving=ts>=K.tankIn&&ts<K.roll0+.8;
   tankBody.position.y=moving?.018*Math.abs(Math.sin(t*11)):0;tankBody.rotation.z=moving?Math.sin(t*5.3)*.006:0;
-  // commander (in the hatch)
+  // commander3 (in the hatch)
   let cs={expr:'smirk',armL:[.35,.5],armR:[.5,1.6]};
   if(ts>=K.beach-.25)cs={expr:'shock',armL:[2.6,.3],armR:[2.6,.3],handL:'open',handR:'open'};
   if(sid==='tracks2'||sid==='target'){const w=Math.sin(t*14)*.35;cs={expr:'shock',armL:[2.4+w,.4],armR:[2.4-w,.4],handL:'open',handR:'open'}}
   if(GOLDEN.includes(sid))cs={expr:'sad',armL:[.3,.2],armR:[.3,.2]};
   if(sid.startsWith('final'))cs={expr:'dizzy',armL:[.4,.3],armR:[.4,.3]};
-  redraw(commander,{...cs,blink:blinkAt(t+3.1),bob:Math.round(Math.sin(t*20)*(c.stuck?3:1))});
-  {const pq=tankBody.getWorldQuaternion(tmpQ).invert();commander.quaternion.copy(pq.multiply(camera.quaternion))}
+  redraw(commander3,{...cs,blink:blinkAt(t+3.1),bob:Math.round(Math.sin(t*20)*(c.stuck?3:1))});
+  {const wp=commander3.getWorldPosition(tmpV),ty=new THREE.Euler().setFromQuaternion(tankBody.getWorldQuaternion(tmpQ),'YXZ').y;commander3.rotation.set(0,Math.atan2(camera.position.x-wp.x,camera.position.z-wp.z)-ty,0)}   // 3D: hanya yaw ke kamera
 
   // Major Kašík (officer)
   const showK=['major1','major2','major3','beams1','beams2','beams3','assemble'].includes(sid);
-  kasik.visible=showK;kasikShadow.visible=showK;
+  kasik3.visible=showK;kasikShadow.visible=showK;
   let ks={expr:'neutral',armL:[.12,.1],armR:[.12,.1]};
   if(sid==='major1')ks={expr:'smirk',armL:[.15,.1],armR:[.35,.25]};
   if(sid==='major2')ks={expr:'deadpan',armL:[.15,.1],armR:[.6,2.2],handR:'fist'};
   if(sid==='major3')ks={expr:'stern',armL:[.15,.1],armR:[1.55,.05],handR:'point'};
   if(sid.startsWith('beams')){const k=[K.beam1,K.beam2,K.beam3].filter(x=>t>x-.1).length;ks={expr:k>=2?'grin':'smirk',armL:[.2+k*.15,.4],armR:[.9+k*.25,.6],handR:'open'}}
   if(sid==='assemble')ks=t>K.asm1?{expr:'grin',armL:[2.6,.3],armR:[2.6,.3],handL:'open',handR:'open'}:{expr:'neutral',armL:[.6,.8],armR:[.6,.8]};
-  kasik.position.set(-1.25,0,1.7);kasikShadow.position.set(-1.13,.04,1.7);
-  redraw(kasik,{...ks,blink:blinkAt(t),bob:Math.round(Math.sin(t*2.4)*3)});
-  billboardY(kasik);
+  kasik3.position.set(-1.25,0,1.7);kasikShadow.position.set(-1.13,.04,1.7);
+  redraw(kasik3,{...ks,blink:blinkAt(t),bob:Math.round(Math.sin(t*2.4)*3)});
+  billboardY(kasik3);
 
   // Opa Jenderal (host) — pops in, lip-syncs the narration
   const showH=HOST_SHOTS.includes(sid);host.visible=showH;hostShadow.visible=showH;
