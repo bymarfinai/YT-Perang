@@ -66,7 +66,7 @@ const shaftG=new THREE.Group();shaftG.position.set(X0,0,.05);CUT.add(shaftG);
 const chamberD=mesh(new THREE.BoxGeometry(1.6,1.1,.04),STD('#241e1a',.9,'#120c08'),false,false);chamberD.position.set(X1,TUBY+.95+.5,.05);CUT.add(chamberD);   /* ruang sadap naik ke kabel */
 
 // ---- tunnel interior (TY=-200): wider liner (1.3×) so 3D figures stand upright; tap rig at the far end ----
-const TY=-200;const tun=PK.tunnel({len:40});tun.scale.setScalar(1.3);tun.position.set(0,TY,0);scene.add(tun);const TF=TY+.42;   /* lantai papan */
+const TY=-200;const tun=PK.tunnel({len:40});tun.scale.setScalar(1.3);tun.position.set(0,TY,0);scene.add(tun);tun.children.forEach(m=>{if(m.isMesh&&m.material&&m.material.color&&m.material.color.getHexString()==='1c1c1c')m.material=new THREE.MeshBasicMaterial({color:'#24201c'})});   /* [822] kabel langit-langit tetap gelap (dulu tampak seperti berkas cahaya) */const TF=TY+.42;   /* lantai papan */
 const tap=PK.cableTap();tap.position.set(23,TF-.3,0);scene.add(tap);
 {const tl=new THREE.PointLight('#ffe8c0',26,8,1.4);tl.position.set(20.6,TY+1.6,.4);scene.add(tl)}
 const tunL=new THREE.PointLight('#ffe2a8',34,22,1.3);tunL.position.set(16,TY+1.9,0);scene.add(tunL);const tunL2=new THREE.PointLight('#ffe2a8',22,20,1.3);tunL2.position.set(2,TY+1.9,0);scene.add(tunL2);
@@ -113,13 +113,13 @@ const folder=new THREE.Group();folder.name='held-folder';folder.add(mesh(new THR
 const mkSack=i=>{const g=new THREE.Group();g.name='held-sack'+i;g.add(mesh(new THREE.SphereGeometry(.3,10,8).scale(1.1,.8,.75),STD('#b8a27a',.95)));g.userData.held=1;g.visible=false;scene.add(g);return g};const sackH=[mkSack(0),mkSack(1)];
 const mkPhone=i=>{const g=new THREE.Group();g.name='held-phone'+i;g.add(mesh(new THREE.BoxGeometry(.05,.22,.05),STD('#1c1a18',.5)));[-1,1].forEach(k=>g.add(mesh(new THREE.CylinderGeometry(.04,.04,.06,8).translate(0,k*.1,.03),STD('#1c1a18',.5))));g.userData.held=1;g.visible=false;scene.add(g);return g};const phones=[mkPhone(0),mkPhone(1)];
 const mkTorch=i=>{const g=new THREE.Group();g.name='held-torch'+i;g.add(mesh(new THREE.CylinderGeometry(.035,.045,.24,8).rotateZ(Math.PI/2),STD('#3a3a3a',.4)));g.add(mesh(new THREE.CircleGeometry(.04,10).rotateY(Math.PI/2).translate(.121,0,0),new THREE.MeshBasicMaterial({color:'#fff6d8',toneMapped:false})));g.userData.held=1;g.visible=false;scene.add(g);return g};const torches=[mkTorch(0),mkTorch(1)];
-const beams=[0,1].map(()=>{const m=mesh(new THREE.ConeGeometry(.55,4,16,1,true).translate(0,-2,0).rotateZ(Math.PI/2),new THREE.MeshBasicMaterial({color:'#fff2c0',transparent:true,opacity:.14,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,toneMapped:false}),false,false);m.name='beam';m.userData.noclip=1;m.layers.set(L_FX);m.visible=false;scene.add(m);return m});
+const tlights=[0,1].map(()=>{const l=new THREE.SpotLight('#fff2c8',0,10,.42,.55,1.2);scene.add(l,l.target);return l});   /* [822] senter = lampu sorot sungguhan, tanpa kerucut yang menembus badan */
 const pressCam=new THREE.Group();pressCam.name='held-cam';pressCam.add(mesh(new THREE.BoxGeometry(.2,.13,.1),STD('#202020',.5)));pressCam.add(mesh(new THREE.CylinderGeometry(.045,.05,.09,10).rotateX(Math.PI/2).translate(0,0,.09),STD('#111',.4)));pressCam.add(mesh(new THREE.BoxGeometry(.12,.08,.06).translate(0,.13,0),STD('#d8d8d8',.3)));pressCam.userData.held=1;pressCam.visible=false;scene.add(pressCam);
 const note=new THREE.Group();note.name='held-note';note.add(mesh(new THREE.BoxGeometry(.14,.2,.02),STD('#f2ede0',.9)));note.userData.held=1;note.visible=false;scene.add(note);
 const sheet=new THREE.Group();sheet.name='held-sheet';sheet.add(mesh(new THREE.BoxGeometry(.24,.32,.01),STD('#f6f2e8',.9)));sheet.userData.held=1;sheet.visible=false;scene.add(sheet);
 const shovel=new THREE.Group();shovel.name='held-shovel';shovel.add(mesh(new THREE.CylinderGeometry(.025,.025,1.3,6).translate(0,-.5,0),STD('#7a5a36',.8)));shovel.add(mesh(new THREE.BoxGeometry(.24,.3,.03).translate(0,-1.25,0),STD('#5a5a5e',.4)));shovel.userData.held=1;shovel.visible=false;scene.add(shovel);
 const FX=fxPool(40);
-const spot=new THREE.SpotLight('#fff4d0',0,14,.3,.4,1.2);spot.position.set(RM.x-.7,4,RM.z+.6);spot.target.position.set(RM.x-.7,1,RM.z-3);scene.add(spot,spot.target);
+const spot=new THREE.SpotLight('#fff4d0',0,14,.3,.4,1.2);spot.position.set(RM.x-.7,4,RM.z+.6);spot.target.position.set(RM.x-.7,1,RM.z-3.7);scene.add(spot,spot.target);
 Object.assign(Y,{y54:makeYear('1954'),m450:makeYear('± 450 M'),y56:makeYear('APRIL 1956')});
 makeMist([{c:V(80,0,-140),r:[200,50],n:24,s:[30,60],y:[1,7],op:.3},{c:V(80,0,-60),r:[260,240],n:22,s:[60,120],y:[70,110],op:.45,drift:3}],{seed:22});
 // ---- [822] analogi: rumah boneka 2 kamar, dinding tengah berlubang intip (skala 1:1, tokoh 3D) ----
@@ -161,24 +161,24 @@ const t_hookEnd=A('tahun');
 // rec | "Ratusan ribu percakapan direkam," → 'percakapan' = tech,recs[1],recs[3] | cerita | tape,type |  | tech,recs[1],recs[3] | 33.14s
 // rec2 | "lalu diterjemahkan berbulan-bulan." → 'diterjemahkan' = trans[0],trans[1] | glide | - | O(RC,[2.5,1.65,1.7],[2.7,1.65,1.35],[2.9,1.25,-2 fov42 | trans[0],trans[1] | 34.63s
 // prob | "Masalahnya, di" → Opa | opa | whoosh | O(RM,[1.7,1.6,1.4],[1.55,1.6,1.0],[.3,1.5,-3.1]) fov44 | Opa | -
-// meet | "rapat perencanaan paling awal," → 'perencanaan' = cia[0],cia[1],blake | cerita | - | O(RM,[.4,1.55,2.6],[.3,1.55,2.1],[0,1.45,-2.6]) fov46 | cia[0],cia[1],blake | 37.71s
+// meet | "rapat perencanaan paling awal," → 'perencanaan' = cia[0],cia[1],blake | cerita | - | O(RM,[.4,2.15,2.5],[.3,2.1,2.0],[0,1.2,-3.2]) fov46 | cia[0],cia[1],blake | 37.71s
 // blake | "duduk seorang perwira Inggris bernama" → 'perwira' = blake | cerita | creak,heartbeat | O(RM,[-.3,1.65,2.9],[-.45,1.65,2.1],[-.7,1.55,-3 fov42 | blake | 39.99s
-// blake2 | "George Blake." → 'blake' = blake | glide | - | O(RM,[-.6,1.72,1.3],[-.65,1.72,.95],[-.7,1.62,-3 fov36 | blake | 41.73s
-// spy | "Dia mata-mata Soviet." → 'soviet' = blake | cerita | thud,eerie | O(RM,[.15,1.3,1.5],[.05,1.3,1.15],[-.7,1.68,-3]) fov34 | blake | 43.19s
+// blake2 | "George Blake." → 'blake' = blake | glide | - | O(RM,[-.6,1.72,1.3],[-.65,1.72,.95],[-.7,1.42,-3 fov36 | blake | 41.73s
+// spy | "Dia mata-mata Soviet." → 'soviet' = blake | cerita | thud,eerie | O(RM,[.15,1.3,1.5],[.05,1.3,1.15],[-.7,1.5,-3.7] fov34 | blake | 43.19s
 // know | "Soviet tahu semuanya..." → 'semuanya' = sov | cerita | paper | O(SO,[1.4,1.6,3.0],[1.1,1.6,2.5],[.2,1.45,-2.2]) fov40 | sov | 44.65s
-// know2 | "tapi diam saja, demi melindungi Blake." → 'diam' = sov | glide | pop | O(SO,[.3,1.75,1.2],[.32,1.75,.95],[.3,1.62,-2.6] fov36 | sov | 46.05s
+// know2 | "tapi diam saja, demi melindungi Blake." → 'diam' = sov | glide | pop | O(SO,[.3,1.75,1.2],[.32,1.75,.95],[.3,1.4,-2.6]) fov36 | sov | 46.05s
 // luck | "Untungnya bagi CIA," → 'bagi' = trans[0],trans[1] | cerita | tape | O(RC,[-1.4,1.55,3.4],[-1.7,1.55,2.9],[-2.6,1.2,- fov46 | trans[0],trans[1] | 48.95s
 // luck2 | "sebagian besar isi sadapan tetap asli," → 'asli' = trans[0] | cerita | - | O(RC,[2.0,1.62,1.2],[2.1,1.62,.9],[2.35,1.4,-3.1 fov38 | trans[0] | 51.59s
 // users | "karena pemakai kabelnya sendiri" → 'pemakai' = sig[0],sig[1] | cerita | radio | O(SO,[-3.0,1.6,2.6],[-3.15,1.6,2.1],[-3.3,1.35,- fov42 | sig[0],sig[1] | 52.45s
 // users2 | "tidak diberi tahu." → 'diberi' = sig[1] | glide | - | O(SO,[-2.1,1.72,1.0],[-2.2,1.72,.75],[-2.65,1.62 fov36 | sig[1] | 54.18s
 // sial | "Sialnya..." → Opa | opa | whoosh |  | Opa | -
-// found | "April 1956," → '1956' = digs[0],digs[1] | cerita | timpani,dig,siren | O(ES,[1.4,1.8,13.4],[1.1,1.7,12.0],[0,1.1,4.6]) fov46 | digs[0],digs[1] | 56.64s
+// found | "April 1956," → '1956' = digs[0],digs[1] | cerita | timpani,dig,siren | - | digs[0],digs[1] | 56.64s
 // found2 | "Soviet pura-pura menemukan terowongan itu," → 'menemukan' = digs[0],digs[1] | cerita | crash | O(V(0,TY,0),[12.2,1.55,.5],[13.2,1.55,.4],[19,1. fov44 | digs[0],digs[1] | 58.95s
-// tour | "lalu mengundang wartawan untuk tur." → 'wartawan' = press[0],press[1] | cerita | crowd,shutter | O(V(0,TY,0),[9.2,1.6,.6],[10.6,1.6,.5],[17.4,1.4 fov46 | press[0],press[1] | 61.37s
+// tour | "lalu mengundang wartawan untuk tur." → 'wartawan' = press[0],press[1] | cerita | crowd,shutter | O(V(0,TY,0),[9.6,1.6,.5],[10.9,1.6,.4],[16.4,1.4 fov46 | press[0],press[1] | 61.37s
 // game1 | "Bayangkan mengintip tetangga" → Opa | opa | pop | O(AN,[-.9,2.3,9.4],[-.85,2.25,8.6],[-.55,1.3,0]) fov42 | Opa | -
 // game1b | "lewat lubang dinding..." → 'lubang' = peeper | glide | - | O(AN,[-1.4,1.9,3.2],[-1.25,1.85,2.8],[-.25,1.55, fov40 | peeper | 64.75s
-// game2 | "ternyata dia sudah tahu dari awal," → Opa | opa | pop | O(AN,[-2.2,1.8,8.6],[-2.0,1.8,8.0],[0,1.4,0]) fov42 | Opa | -
-// game2b | "dan sengaja membiarkan." → Opa | opa · glide | whoosh | O(AN,[-2.2,1.8,8.6],[-2.0,1.8,8.0],[0,1.4,0]) fov42 | Opa | -
+// game2 | "ternyata dia sudah tahu dari awal," → Opa | opa | pop | O(AN,[-2.3,1.8,8.6],[-2.1,1.8,8.0],[-.35,1.4,0]) fov42 | Opa | -
+// game2b | "dan sengaja membiarkan." → Opa | opa · glide | whoosh | O(AN,[-2.3,1.8,8.6],[-2.1,1.8,8.0],[-.35,1.4,0]) fov42 | Opa | -
 // final1 | "Karena kadang, rahasia terbesar..." → Opa | opa | - |  | Opa | -
 // final2 | "bocor sebelum sekop pertama menyentuh tanah." → Opa | opa | dig | P3(OL(h.c).toArray(),OL(h.c1).toArray(),sp) | Opa | -
 // end | "" | penutup | - | - | - | -
@@ -231,14 +231,14 @@ r.fov=44;r.pb='golden';r.fill=1.6;break;
     case 'tap': O(V(0,TY,0),[13.5,1.5,.5],[14.8,1.5,.4],[21,1.7,0]);TUN();r.fov=44;r.creep=0;break;
     case 'rec': case 'luck': if(bid==='rec')O(RC,[-1.4,1.55,3.4],[-1.7,1.55,2.9],[-2.6,1.2,-3.2]);else O(RC,[2.3,1.65,3.6],[2.2,1.65,3.1],[3.0,1.3,-3]);IN();r.fov=46;break;
     case 'prob': O(RM,[1.7,1.6,1.4],[1.55,1.6,1.0],[.3,1.5,-3.1]);IN();r.fov=44;r.roll=-2;r.focus=V(RM.x+.4,1.5,RM.z-3.1);r.fstop=2.2;break;
-    case 'meet': O(RM,[.4,1.55,2.6],[.3,1.55,2.1],[0,1.45,-2.6]);IN();r.fov=46;break;
-    case 'blake': O(RM,[-.3,1.65,2.9],[-.45,1.65,2.1],[-.7,1.55,-3.0]);IN();r.fov=42;r.focus=V(RM.x-.7,1.6,RM.z-3);break;
-    case 'spy': O(RM,[.15,1.3,1.5],[.05,1.3,1.15],[-.7,1.68,-3]);IN();r.preset=.32;r.fov=34;r.creep=0;r.roll=-4;r.focus=V(RM.x-.7,1.7,RM.z-3);r.fstop=1.8;break;
+    case 'meet': O(RM,[.4,2.15,2.5],[.3,2.1,2.0],[0,1.2,-3.2]);IN();r.fov=46;break;
+    case 'blake': O(RM,[-.3,1.65,2.9],[-.45,1.65,2.1],[-.7,1.55,-3.7]);IN();r.fov=42;r.focus=V(RM.x-.7,1.6,RM.z-3.7);break;
+    case 'spy': O(RM,[.15,1.3,1.5],[.05,1.3,1.15],[-.7,1.5,-3.7]);IN();r.preset=.32;r.fov=34;r.creep=0;r.roll=-4;r.focus=V(RM.x-.7,1.7,RM.z-3.7);r.fstop=1.8;break;
     case 'users': O(SO,[-3.0,1.6,2.6],[-3.15,1.6,2.1],[-3.3,1.35,-2.6]);IN();r.fov=42;break;
     case 'found': O(ES,[.4,1.8,13.0],[.3,1.7,11.8],[0,1.1,4.8]);
 r.pos.add(CAM.shake(t,.03,1,3));r.pb='night';r.fill=1.9;r.fov=46;r.creep=0;break;
     case 'found2': O(V(0,TY,0),[12.2,1.55,.5],[13.2,1.55,.4],[19,1.5,0]);r.pos.add(CAM.shake(t,.02,1.2,5));TUN();r.preset=.24;r.fov=44;r.creep=0;break;
-    case 'tour': O(V(0,TY,0),[9.2,1.6,.6],[10.6,1.6,.5],[17.4,1.45,0]);TUN();r.preset=.36;r.fov=46;break;
+    case 'tour': O(V(0,TY,0),[9.6,1.6,.5],[10.9,1.6,.4],[16.4,1.4,0]);TUN();r.preset=.36;r.fov=46;break;
     case 'h3': case 'sial': case 'final1': case 'final2': {const h=HS[bid];r.pos=P3(OL(h.c).toArray(),OL(h.c1).toArray(),sp);r.look=OL(h.l);r.fov=h.fov;r.roll=h.roll;r.creep=.0012;r.focus=OP.clone().add(V(0,1.6,0));r.fstop=2.4}break;
     case 'game1': O(AN,[-.9,2.3,9.4],[-.85,2.25,8.6],[-.55,1.3,0]);r.fov=42;r.creep=0;r.noBokeh=1;break;
     case 'game2': O(AN,[-2.3,1.8,8.6],[-2.1,1.8,8.0],[-.35,1.4,0]);r.fov=42;r.creep=0;r.noBokeh=1;break;
@@ -253,8 +253,8 @@ r.pos.add(CAM.shake(t,.03,1,3));r.pb='night';r.fill=1.9;r.fov=46;r.creep=0;break
     case 'len2': r.pos=P3(U(-31,4.2,17).toArray(),U(-27,6.4,21).toArray(),sp);r.look=U(3,-1.6,0);r.fov=46;r.noBokeh=1;break;
     case 'tap2': O(V(0,TY,0),[16.9,1.8,-.5],[17.3,1.8,-.45],[21.6,2.0,.15]);r.fov=42;r.preset=.5;r.focus=V(21.6,TY+2.1,0);r.fstop=2.6;break;
     case 'rec2': O(RC,[2.5,1.65,1.7],[2.7,1.65,1.35],[2.9,1.25,-2.5]);r.fov=42;break;
-    case 'blake2': O(RM,[-.6,1.72,1.3],[-.65,1.72,.95],[-.7,1.62,-3.0]);r.fov=36;break;
-    case 'know2': O(SO,[.3,1.75,1.2],[.32,1.75,.95],[.3,1.62,-2.6]);r.fov=36;break;
+    case 'blake2': O(RM,[-.6,1.72,1.3],[-.65,1.72,.95],[-.7,1.42,-3.7]);r.fov=36;break;
+    case 'know2': O(SO,[.3,1.75,1.2],[.32,1.75,.95],[.3,1.4,-2.6]);r.fov=36;break;
     case 'luck2': O(RC,[2.0,1.62,1.2],[2.1,1.62,.9],[2.35,1.4,-3.1]);r.fov=38;break;
     case 'users2': O(SO,[-2.1,1.72,1.0],[-2.2,1.72,.75],[-2.65,1.62,-2.4]);r.fov=36;break;
     case 'game1b': O(AN,[-1.4,1.9,3.2],[-1.25,1.85,2.8],[-.25,1.55,-.3]);r.fov=40;r.focus=AN.clone().add(V(-.5,1.6,-.3));r.fstop=2.4;break;
@@ -302,33 +302,36 @@ function ambience(t){const s=B(shotAt(t).id);const tun=['h1','h2','tap','found2'
   tun.userData.lamps.forEach((l,i)=>l.material.emissiveIntensity=.8+Math.sin(t*9+i)*.15);tunL.intensity=34+Math.sin(t*13)*3;
   [...recs,recT].forEach((r,i)=>{if(r.userData.reels)r.userData.reels.forEach(q=>q.rotation.z-=.25+i*.02)});
   // people & held props
-  ALL.forEach(c=>c.visible=false);[folder,...sackH,...phones,...torches,...beams,pressCam,note,sheet,shovel].forEach(o=>o.visible=false);map.visible=false;spot.intensity=0;eyeLine.visible=false;
+  ALL.forEach(c=>c.visible=false);[folder,...sackH,...phones,...torches,pressCam,note,sheet,shovel].forEach(o=>o.visible=false);map.visible=false;spot.intensity=0;tlights.forEach(l=>l.intensity=0);eyeLine.visible=false;
   const hold=(o,c,side,off)=>{o.visible=true;o.position.copy(handPos(c,side,V(0,0,0)));if(off)o.position.add(off)};
   const mid=(o,c,off)=>{const a=handPos(c,0,V(0,0,0)),b=handPos(c,1,V(0,0,0));o.visible=true;o.position.copy(a.add(b).multiplyScalar(.5));if(off)o.position.add(off)};
-  if(['h1','h2','tap'].includes(bid)){putC(tech,19.4,.05,{expr:bid==='tap'?'grin':'focus',armR:[1.15,.25],fwdR:1.1,handR:'fist',armL:[.3,.2],look:.4},t,TF)}
+  if(['h1','h2','tap'].includes(bid)){putC(tech,19.4,.05,{expr:bid==='tap'?'grin':'focus',armR:[.45,.4],fwdR:1.2,handR:'fist',armL:[.3,.2],look:.4},t,TF)}
   if(['plan','meet','blake','spy'].includes(bid)){map.visible=true;map.position.set(RM.x,.91,RM.z-1.5);map.rotation.set(-Math.PI/2,0,0);redraw(map,{k:bid==='plan'?+clamp((t-A('inggris',1)+.3)/1.4).toFixed(2):1});
-    if(bid!=='spy'){putC(cia[0],RM.x+2.55,RM.z-1.2,{expr:'focus',armL:[1.5,.35],handL:'point',fwdL:.6,look:-1},t);putC(cia[1],RM.x+.9,RM.z-3.05,{expr:'grin',look:-.4},t);putC(cia[2],RM.x-2.55,RM.z-1.3,{expr:'proud',look:1},t)}
-    putC(blake,RM.x-.7,RM.z-3.05,{expr:bid==='spy'?'smirk':'neutral',look:.3},t);if(bid==='blake'||bid==='spy')spot.intensity=bid==='spy'?70:30}
+    if(bid!=='spy'){putC(cia[0],RM.x+2.55,RM.z-1.2,{expr:'focus',armL:[.45,.25],handL:'point',fwdL:1.05,look:-1},t);putC(cia[1],RM.x+.9,RM.z-3.7,{expr:'grin',look:-.4},t);putC(cia[2],RM.x-2.55,RM.z-1.3,{expr:'proud',look:1},t)}
+    putC(blake,RM.x-.7,RM.z-3.7,{expr:bid==='spy'?'smirk':'neutral',look:.3},t);if(bid==='blake'||bid==='spy')spot.intensity=bid==='spy'?70:30}
   if(['h2b','know'].includes(bid)){const shh=sid==='know2',read=bid==='h2b'||sid==='know';
-    putC(sov,SO.x+.3,SO.z-2.6,{expr:'smirk',armL:read?[1.05,.25]:[.3,.2],fwdL:read?1.0:0,handL:'fist',armR:shh?[2.35,1.75]:[1.05,.25],fwdR:shh?.2:1.0,handR:shh?'point':'fist',look:0},t);
-    if(read)mid(folder,sov,V(0,.05,.04));else hold(folder,sov,0,V(0,-.1,.05));folder.rotation.set(read?-.5:0,0,read?0:.2)}
-  if(['rec','luck'].includes(bid)){const lk=bid==='luck';putC(tech,RC.x-2.3,RC.z-3.0,{expr:lk?'grin':'focus',armR:lk?[2.4,1.6]:[1.1,.25],fwdR:lk?0:1.0,handR:'fist',armL:[.3,.2],look:.3},t);
-    putC(trans[0],RC.x+2.4,RC.z-3.15,{expr:lk?'happy':'focus',armL:[1.0,.2],armR:[1.0,.2],fwdL:.8,fwdR:.8,handL:'fist',handR:'fist',look:.2},t);putC(trans[1],RC.x+3.75,RC.z-3.15,{expr:lk?'grin':'focus',armL:[1.0,.2],fwdL:.8,handL:'fist',armR:[1.0,.2],fwdR:.8,handR:'fist',look:-.2},t);
+    putC(sov,SO.x+.3,SO.z-2.6,{expr:'smirk',armL:read?[.25,-1.0]:[.25,-1.6],fwdL:read?.9:.55,handL:'fist',armR:shh?[.25,-1.6]:[.25,-1.0],fwdR:shh?.65:.9,handR:'fist',look:0},t);
+    if(read){mid(folder,sov,V(0,.05,.04));folder.rotation.set(-.5,0,0)}else folder.visible=false;   /* map sudah disimpan */}
+  if(['rec','luck'].includes(bid)){const lk=bid==='luck';putC(tech,RC.x-2.3,RC.z-3.0,{expr:lk?'grin':'focus',armR:lk?[2.4,1.6]:[.3,.5],fwdR:lk?0:1.1,handR:'fist',armL:[.3,.2],look:.3},t);
+    putC(trans[0],RC.x+2.4,RC.z-3.15,{expr:lk?'happy':'focus',armL:[.2,.9],armR:[.2,.9],fwdL:.9,fwdR:.9,handL:'fist',handR:'fist',look:.2},t);putC(trans[1],RC.x+3.75,RC.z-3.15,{expr:lk?'grin':'focus',armL:[.2,.9],fwdL:.9,handL:'fist',armR:[.2,.9],fwdR:.9,handR:'fist',look:-.2},t);
     if(sid==='luck2'){putC(trans[0],RC.x+2.4,RC.z-3.15,{expr:'happy',armR:[1.6,.4],fwdR:.7,handR:'fist',armL:[.3,.2],look:.2},t);hold(sheet,trans[0],1,V(0,.12,.06))}}
   if(bid==='soil'){const T0=shS.t0;[[V(WH.x-3.4,0,WH.z+3.8),V(WH.x-1.0,0,WH.z-2.6),0],[V(WH.x-4.4,0,WH.z+1.2),V(WH.x-3.0,0,WH.z-4.6),.4]].forEach(([a,b,dl],i)=>{const k=clamp((t-T0-dl)/2.6),q=a.clone().lerp(b,k);
-     putC(wk[i],q.x,q.z,{expr:'deadpan',armL:[1.0,.2],armR:[1.0,.2],fwdL:.95,fwdR:.95,handL:'fist',handR:'fist'},t);const f=camera.position.clone().sub(wk[i].position).setY(0).normalize().multiplyScalar(.22);mid(sackH[i],wk[i],f.add(V(0,.06,0)))})}
+     putC(wk[i],q.x,q.z,{expr:'deadpan',armL:[.3,-.9],armR:[.3,-.9],fwdL:.85,fwdR:.85,handL:'fist',handR:'fist'},t);const f=camera.position.clone().sub(wk[i].position).setY(0).normalize().multiplyScalar(.22);mid(sackH[i],wk[i],f.add(V(0,.06,0)))})}
   if(bid==='cover')putC(wk[1],WH.x-7,WH.z+13.5,{expr:'stern',armR:[.3,.2],armL:[.3,.2],look:.4},t);
-  if(bid==='users'){[0,1].forEach(i=>{const c=sig[i];putC(c,SO.x-4.05+i*1.35,SO.z-2.75,{expr:i?'happy':'grin',talk:speaking(t)?.25:0,armR:[1.75,1.2],fwdR:.55,handR:'fist',armL:[.3,.2],look:i?-.5:.5},t);hold(phones[i],c,1,V(0,.04,.08));phones[i].rotation.set(.3,0,.9)})}
+  if(bid==='users'){[0,1].forEach(i=>{const c=sig[i];putC(c,SO.x-4.05+i*1.35,SO.z-2.75,{expr:i?'happy':'grin',talk:speaking(t)?.25:0,armR:[.35,2.25],fwdR:.75,handR:'fist',armL:[.15,.25],look:i?-.5:.5},t);hold(phones[i],c,1,V(0,.04,.08));phones[i].rotation.set(.3,0,.9)})}
 
-  if(bid==='found'){digs.forEach((c,i)=>putC(c,ES.x-1.35+i*2.7,ES.z+5.0,{expr:'deadpan',armL:i?[1.2+Math.sin(t*5+i)*.25,.3]:[.3,.2],armR:[1.2+Math.sin(t*5+i)*.25,.3],fwdL:i?.7:0,fwdR:.7,handL:'fist',handR:'fist',look:i?-1:1},t));hold(shovel,digs[0],1,V(.08,0,.08));shovel.rotation.set(0,0,.55+Math.sin(t*5)*.12);
+  if(bid==='found'){digs.forEach((c,i)=>putC(c,ES.x-1.35+i*2.7,ES.z+5.0,{expr:'deadpan',armL:i?[.3,.6]:[.15,.25],armR:[.3,.6],fwdL:i?.8+Math.sin(t*5+i)*.3:0,fwdR:.8+Math.sin(t*5+i)*.3,handL:'fist',handR:'fist',look:i?-1:1},t));hold(shovel,digs[0],1,V(.08,0,.08));shovel.rotation.set(0,0,.55+Math.sin(t*5)*.12);
 
     for(let j=0;j<8;j++){const q=(t*1.3+j/8)%1;FX.puff(pit.position.clone().add(V(Math.sin(j)*1.2,.3+q*1.5,Math.cos(j)*1.2)),.3+q*.5,.5*(1-q),'#6a5038')}}
   elamps.forEach(l=>l.visible=bid==='found');
-  if(bid==='found2'){const T0=shS.t0;digs.forEach((c,i)=>{const x=lerp(20.2,18.2+i*.4,smoother(clamp((t-T0)/1.4)))-i*1.3;putC(c,x,i?.35:-.3,{expr:t>A('menemukan')+.2?'shock':'stern',armR:[1.15,.3],fwdR:1.0,handR:'fist',armL:t>A('menemukan')+.2?[2.2,.6]:[.3,.2],handL:'open',look:i?.6:-.6},t,TF);
-     hold(torches[i],c,1,V(0,0,.05));const ang=Math.PI+Math.sin(t*1.7+i*2)*.35;torches[i].rotation.set(0,ang,0);beams[i].visible=true;beams[i].position.copy(torches[i].position);beams[i].rotation.set(0,ang,0)})}
-  if(bid==='tour'){putC(press[0],14.6,-.3,{expr:'grin',armL:[1.5,.3],armR:[1.5,.3],fwdL:.7,fwdR:.7,handL:'fist',handR:'fist',look:1},t,TF);mid(pressCam,press[0],V(0,.06,.08));
-    putC(press[1],16.2,.35,{expr:'shock',armR:[1.2,.3],fwdR:.7,handR:'fist',armL:[.3,.2],look:.6},t,TF);hold(note,press[1],1,V(0,.05,.05));
-    putC(sov,18.4,-.1,{expr:'smirk',armR:[1.7,.5],handR:'open',armL:[.3,.2],look:-1},t,TF)}
+  if(bid==='found2'){const T0=shS.t0,sur=t>A('menemukan')+.2;digs.forEach((c,i)=>{const x=lerp(20.6,19.0,smoother(clamp((t-T0)/1.6)))-i*1.3;   /* [822] berjalan masuk dari ruang sadap, berdampingan (tidak berimpit) */
+     putC(c,x,i?.42:-.42,{expr:sur?'shock':'stern',armR:[.25,.35],fwdR:1.1,handR:'fist',armL:sur?[.35,1.9]:[.15,.25],fwdL:sur?.75:0,handL:'open',look:i?.6:-.6},t,TF);
+     hold(torches[i],c,1,V(0,0,0));const yaw=Math.PI+(i?-.35:.35)+Math.sin(t*1.7+i*2)*.2;torches[i].rotation.set(0,yaw,-.12);
+     const l=tlights[i];l.intensity=40;l.position.copy(torches[i].position);l.target.position.copy(torches[i].position).add(V(Math.cos(yaw)*4,-.7,-Math.sin(yaw)*4))})}
+  if(bid==='tour'){   /* [822] pemandu di depan, wartawan menulis, juru foto memotret pemandu: pose alami, lengan menekuk */
+    putC(sov,14.8,-.5,{expr:'smirk',armR:[.55,.45],fwdR:.55+Math.sin(t*2.2)*.12,handR:'open',armL:[.15,.25],look:-.5,talk:speaking(t)?.25:0},t,TF);
+    putC(press[1],16.3,.45,{expr:'focus',armL:[.2,-1.15],fwdL:.95,handL:'fist',armR:[.2,-1.25-Math.sin(t*9)*.08],fwdR:.9,handR:'fist',look:.4},t,TF);hold(note,press[1],0,V(.04,.04,.03));note.rotation.set(-.6,0,0);
+    const sh=FLASHES.some(([f])=>t>f-.35&&t<f+.45);putC(press[0],18.3,.0,{expr:'grin',armL:[.3,sh?-1.3:-1.0],armR:[.3,sh?-1.3:-1.0],fwdL:sh?1.35:.9,fwdR:sh?1.35:.9,handL:'fist',handR:'fist',look:-.3},t,TF);mid(pressCam,press[0],V(0,.03,.06));pressCam.rotation.set(0,0,0)}
   // dollhouse analogy
   {const on=['game1','game2'].includes(bid);if(on){const T1=A('mengintip')-.1,knew=t>A('tahu',4)-.2,wave=t>A('sengaja')-.15;
      putC(peeper,AN.x-.55,AN.z-.28,{expr:knew?'shock':'focus',armL:[1.2,.2],fwdL:.9,handL:'open',armR:[.3,.2],face:1.0},t,.2);
