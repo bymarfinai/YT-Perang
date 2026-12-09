@@ -2,9 +2,9 @@
   "no": 23,
   "slug": "023-project-stargate",
   "title": "Project Stargate: Mata-Mata Paranormal Amerika",
-  "status": "built",
+  "status": "ready",
   "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
-  "duration": null,
+  "duration": 72.0,
   "sources": [
     "https://en.wikipedia.org/wiki/Stargate_Project_(U.S._Army_unit)",
     "https://irp.fas.org/program/collect/stargate.htm",
@@ -19,9 +19,7 @@
     "#faktaunik",
     "#shorts"
   ],
-  "vo_pending": true,
   "music": "eerie",
-  "note": "VO menyusul: voice.mp3 = hening, words.json = timing ESTIMASI dari narasi.txt. Saat VO siap: tools/vo-cut.mjs lalu qa:shots, status ready.",
   "fix": {
     "stargeit": "Stargate",
     "stargeit.": "Stargate.",
@@ -50,5 +48,21 @@
     "mr-023-0": "assets/forma/mr-023-0.glb",
     "mr-023-1": "assets/forma/mr-023-1.glb",
     "fasad-barak-kayu": "assets/forma/fasad-barak-kayu.glb"
+  },
+  "vo": {
+    "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
+    "model": "eleven_v4",
+    "take": "take-023.mp3",
+    "cut": [
+      0,
+      72.03
+    ]
+  },
+  "gate": {
+    "score": 7,
+    "subj": "26/26",
+    "clip": 0,
+    "hash": "a2d97204c3f9",
+    "date": "2026-12-09"
   }
 }

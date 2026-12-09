@@ -1,6 +1,6 @@
 # Daftar Episode
 
-Target: **360 episode** · dibuat: **38** · idea: 0 · script: 0 · voiced: 0 · built: 16 · ready: 22 · rendered: 0 · posted: 0 · ditahan: 2
+Target: **360 episode** · dibuat: **38** · idea: 0 · script: 0 · voiced: 0 · built: 15 · ready: 23 · rendered: 0 · posted: 0 · ditahan: 2
 
 Status: `idea` → `script` → `voiced` → `built` → `ready` → `rendered` → `posted`
 
@@ -28,7 +28,7 @@ Status: `idea` → `script` → `voiced` → `built` → `ready` → `rendered` 
 | 020 | `020-dazzle-camouflage` | Dazzle Camouflage: Kapal Perang Belang-Belang | ready |  |  |
 | 021 | `021-ekranoplan` | Ekranoplan: Monster Laut Kaspia | ready |  |  |
 | 022 | `022-terowongan-berlin` | Operation Gold: Terowongan Sadap yang Sudah Ketahuan dari Awal | ready | 77.5 s |  |
-| 023 | `023-project-stargate` | Project Stargate: Mata-Mata Paranormal Amerika | built · VO menyusul |  |  |
+| 023 | `023-project-stargate` | Project Stargate: Mata-Mata Paranormal Amerika | ready | 72.0 s |  |
 | 024 | `024-battle-of-los-angeles` | Battle of Los Angeles: Perang Lawan Musuh yang Tidak Ada | built · VO menyusul |  |  |
 | 025 | `025-cod-wars` | Cod Wars: Islandia Menang Lawan Angkatan Laut Inggris | built · VO menyusul |  |  |
 | 026 | `026-serangan-umum-1-maret` | Serangan Umum 1 Maret 1949: Enam Jam yang Membungkam Belanda | built · VO menyusul |  |  |
