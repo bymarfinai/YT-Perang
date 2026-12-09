@@ -57,10 +57,10 @@ Hasil audit 5 Des 2026: 001 = 8/8 · 002–003 = 7/8 · 004–013 = 4–6/8 (kec
 ---
 
 ## ★ STANDAR 819: karakter 3D & tidak ada yang menembus (disetujui user 9 Des 2026)
-Contoh jadi: `episodes/819-the-thing-3d-uji` (019 dengan semua tokoh 3D). Berlaku untuk setiap episode yang dirombak sesudah ini, di samping STANDAR 001.
+Contoh jadi: `episodes/019-the-thing-great-seal` dan `episodes/023-project-stargate` (semua tokoh 3D). Berlaku untuk setiap episode yang dirombak sesudah ini, di samping STANDAR 001.
 
 **Karakter**
-- Semua tokoh 3D (versi C, `engine/chars3d.js`), termasuk Opa (`window.HOST3D=true`). Buat dengan `char3D(look, tinggiMeter)`; `putC` otomatis memakai jalur 3D.
+- Semua tokoh 3D (versi C, `engine/chars3d.js`), termasuk Opa (`window.HOST3D=true;` **di dalam** `//@@SET`: baris di luar bagian `//@@…` dibuang saat build, jadi Opa tetap kartu 2D). Buat dengan `char3D(look, tinggiMeter)`; `putC` otomatis memakai jalur 3D.
 - Wajah & seragam = gambar 2D dari `chars.js` yang ditempel ke bentuk 3D. Topi, headset, kacamata pilot, helm, sorban: **bentuk 3D**, bukan papan bergambar. Look baru dengan topi baru → tambahkan bentuk 3D-nya di `chars3d.js` dan cek di jajaran semua look.
 - Bahan matcap cel (bayangan tetap): tidak boleh berkilau emas. Gerak: panggul-dada berlawanan, tumit-jari, siku menyusul, napas saat diam, ujung mantel/topi/syal/dasi ikut bergoyang tipis.
 - Wajah selalu kelihatan: putaran badan saat jalan dibatasi ±0,62 rad dari kamera.

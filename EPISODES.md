@@ -52,8 +52,6 @@ Salinan pembanding untuk menguji standar baru (bukan untuk di-upload, tidak dihi
 | Uji | Asal | Episode | Judul | Status | Durasi | MP4 lokal |
 |---:|---:|---|---|---|---:|:-:|
 | 817 | 017 | `817-sr71-bokeh` | SR-71 Blackbird: Pesawat yang Sengaja Bocor | uji-bokeh · VO menyusul |  |  |
-| 819 | 019 | `819-the-thing-3d-uji` | The Thing: Hadiah Lambang Kayu yang Menyadap Dubes Amerika | built · VO menyusul |  |  |
-| 820 | 020 | `820-dazzle-camouflage-3d-uji` | Dazzle Camouflage: Kapal Perang Belang-Belang | built · VO menyusul |  |  |
 | 902 | 002 | `902-ghost-army-uji` | [UJI] Ghost Army: tank karet yang menipu musuh — standar 001 | ⛔ DITAHAN · ready | 70.7 s |  |
 | 903 | 003 | `903-great-panjandrum-uji` | [UJI] Great Panjandrum: roda roket yang lepas kendali — standar 001 | ⛔ DITAHAN · ready | 70.4 s |  |
 | 904 | 004 | `904-ghost-tape-no-10-uji` | [UJI] Ghost Tape No. 10: Tentara yang Menyerang Pakai Suara Hantu — standar 001 | ⛔ DITAHAN · ready |  |  |
