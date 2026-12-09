@@ -16,6 +16,19 @@ km.updateMatrixWorld(true);const KMB=new THREE.Box3().setFromObject(km);   /* [8
 const kmPts=P=>{const e=new THREE.Euler(P.roll,P.yaw,0),o=[];for(const x of [KMB.min.x,KMB.max.x])for(const y of [KMB.min.y,KMB.max.y])for(const z of [KMB.min.z,KMB.max.z])o.push(V(x,y,z).applyEuler(e).add(P.p));return o};                       // 23 m on screen
 const kmSat=PK.ekranoplan({scale:.25});kmSat.position.set(SE.x+30,SE.y+.05,SE.z-50);   /* [821] mengapung di laut, bukan parkir di pasir */kmSat.rotation.y=.4;scene.add(kmSat);const jumbo=PK.jumboJet({scale:.25});jumbo.position.set(11.5-35.4*.25,0,13.5);kmSat.add(jumbo);jumbo.visible=false;
 {kmSat.remove(jumbo);kmSat.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(kmSat);kmSat.add(jumbo);kmSat.updateMatrixWorld(true);var SATP=[];for(const x of [b.min.x,b.max.x])for(const y of [b.min.y,b.max.y])for(const z of [b.min.z,b.max.z])SATP.push(V(x,y,z));var LENB=new THREE.Box3().setFromObject(kmSat).expandByPoint(kmSat.localToWorld(V(-2,6.8,-10))),LENP=[];for(const x of [LENB.min.x,LENB.max.x])for(const y of [LENB.min.y,LENB.max.y])for(const z of [LENB.min.z,LENB.max.z])LENP.push(V(x,y,z))}   /* [821] titik CAM.fit: foto satelit & banding jumbo */
+/* [821] buih & jejak ombak di sekitar ekranoplan foto satelit: dari atas terbaca MENGAPUNG di laut (bukan melayang di lantai biru) */
+const satFoam=(()=>{const ry=kmSat.rotation.y;kmSat.rotation.y=0;kmSat.remove(jumbo);kmSat.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(kmSat);kmSat.add(jumbo);kmSat.rotation.y=ry;kmSat.updateMatrixWorld(true);
+  const P=kmSat.position,x0=b.min.x-P.x,x1=b.max.x-P.x,L=x1-x0,X0=x0-L*1.25,X1=x1+L*.12,H=L*1.15,W=X1-X0,cw=1024,ch=Math.round(cw*H/W);
+  const c=document.createElement('canvas');c.width=cw;c.height=ch;const g=c.getContext('2d'),R=rng(821),px=x=>(x-X0)/W*cw,pz=z=>(z+H/2)/H*ch,m=cw/W;
+  g.fillStyle='#fff';g.strokeStyle='#fff';g.lineCap='round';
+  const hw=L*.045;   /* setengah lebar lambung */
+  for(let i=0;i<200;i++){const u=R(),x=lerp(x0,x1,u),side=R()<.5?-1:1,z=side*(hw+R()*L*.025);g.globalAlpha=.15+R()*.4;g.beginPath();g.ellipse(px(x),pz(z),(.6+R()*1.8)*m,(.25+R()*.6)*m,0,0,6.28);g.fill()}   /* buih menempel di lambung */
+  const bow=x1-L*.02;for(const side of [-1,1])for(let i=0;i<300;i++){const D=L*.75,d=Math.pow(R(),1.3)*D,x=bow-d,z=side*(hw*1.15+d*Math.tan(.34))+(R()-.5)*L*.02*(1+2.5*d/D);g.globalAlpha=Math.pow(1-d/D,1.6)*(.12+R()*.4);g.beginPath();g.ellipse(px(x),pz(z),(.25+R()*.9)*m,(.15+R()*.35)*m,-side*.34+(R()-.5)*.8,0,6.28);g.fill()}   /* gelombang V (Kelvin) dari haluan */
+  for(let i=0;i<360;i++){const D=L*.6,d=Math.pow(R(),1.4)*D,x=x0-d+L*.08,sp=hw*1.3+d*.16,z=(R()-.5)*2*sp;g.globalAlpha=Math.pow(1-d/D,1.8)*(.1+R()*.45);g.beginPath();g.ellipse(px(x),pz(z),(.4+R()*1.4)*m,(.25+R()*.6)*m,(R()-.5)*1.2,0,6.28);g.fill()}   /* air teraduk di belakang ekor */
+  const tx=new THREE.CanvasTexture(c);tx.colorSpace=THREE.SRGBColorSpace;
+  const f=new THREE.Mesh(new THREE.PlaneGeometry(W,H).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({map:tx,transparent:true,depthWrite:false,opacity:.75,fog:false}));
+  f.geometry.translate((X0+X1)/2,0,0);f.position.set(P.x,SE.y+.5,P.z);f.rotation.y=ry;f.renderOrder=2;scene.add(f);return f})();
+kmSat.traverse(o=>{if(o.isMesh)o.castShadow=false});   /* [821] bayangan panjang di air bikin kesan melayang */
 
 const FX=fxPool(70);
 // ---- CIA photo room (x=-40) ----
@@ -210,7 +223,7 @@ function ambience(t){const s=shotAt(t).id;const atSea=!['room','confused','secre
     const sc=km.userData.inner.scale.x;const back=bid==='crash'?0:1;for(let j=0;j<22;j++){const q=(t*1.8+j/22)%1;const side=(j%2?1:-1);FX.puff(km.position.clone().add(V(-q*14-2,-1.3+q*.9,side*(1.6+q*4))),.35+q*1.6,.55*(1-q)*back,'#f2f8fa')}
     for(let j=0;j<8;j++){const q=(t*3+j/8)%1;FX.puff(km.position.clone().add(V(28*sc-q*6,1+q*.4,(j%2?1:-1)*1.3)),.2+q*.6,.25*(1-q),'#c8c4bc')}
     if(bid==='crash'){const T0=A('monster',3)+.4;if(t>T0)for(let j=0;j<16;j++){const q=((t-T0)*.7+j/16)%1;FX.puff(km.position.clone().add(V(Math.sin(j*2.1)*4,q*6,Math.cos(j*1.7)*4)),1+q*3,.7*(1-q),'#ffffff')}}}
-  kmSat.visible=['sat','len','design'].includes(bid);jumbo.visible=sid==='len2';jumbo.position.x=11.5-35.4*.25-30*(1-smoother(seg(t,A('dari')-.15,A('jumbo')+.1)));
+  kmSat.visible=['sat','len','design'].includes(bid);satFoam.visible=bid==='sat';jumbo.visible=sid==='len2';jumbo.position.x=11.5-35.4*.25-30*(1-smoother(seg(t,A('dari')-.15,A('jumbo')+.1)));
   // people / photo
   an.forEach(c=>c.visible=false);photo.visible=false;mag.visible=print.visible=roll.visible=false;
   if(['room','confused'].includes(bid)){photo.visible=true;photo.position.set(RM.x,1.05,RM.z-1.6);photo.rotation.set(-Math.PI/2+.35,0,0);photo.scale.setScalar(1.1);redraw(photo,{});
