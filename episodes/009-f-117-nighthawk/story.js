@@ -1,5 +1,6 @@
 // 009 — F-117 Nighthawk: a stealth jet built from flat panels because 1970s computers couldn't do curves.
 //@@SET
+window.HOST3D=true;   // Opa 3D (STANDAR 819) — harus DI DALAM //@@SET, baris di luar bagian dibuang saat build
 const NOTXT=()=>{const g=new THREE.Group();g.userData.noFit=1;return g}; /* [uji] teks dibuang demi layar bersih */
 CINE={light:{sun:1.6,hemi:.5,fill:.85,el:[10,24],exp:1.1},bloom:{amt:.45,th:1},grade:{split:.5,warm:.5,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.4,cool:.3},flash:'#ffe2b0',noHookFlash:true};
 ENVOPT={indoor:[[-80,0,12]],particles:'dust',birds:0,wind:.9,clouds:false,_cn:10};
@@ -53,7 +54,7 @@ const flash=new THREE.Mesh(new THREE.SphereGeometry(1,12,8),new THREE.MeshBasicM
 const PUFF=[...Array(70)].map(()=>{const m=new THREE.Mesh(new THREE.IcosahedronGeometry(1,1),new THREE.MeshStandardMaterial({color:'#d8d4cc',transparent:true,opacity:.5,depthWrite:false,roughness:1}));m.layers.set(L_FX);m.visible=false;scene.add(m);return m});
 let _pN=0;function puff(p,s,op=.45,col='#d8d4cc'){if(_pN>=PUFF.length)return;const m=PUFF[_pN++];m.visible=true;m.position.copy(p);m.scale.setScalar(s);m.material.opacity=op;m.material.color.set(col);m.material.emissive?.set(col==='#ff9a3a'?'#ff7a1a':'#000')}
 // ---- characters + cards ----
-const eng=charCard('engineer',1.85),cmdr=charCard('officer',1.9),pilotC=charCard('pilot',1.8);[eng,cmdr,pilotC].forEach(c=>scene.add(c));
+const eng=char3D('engineer',1.85),cmdr=char3D('officer',1.9),pilotC=char3D('pilot',1.8);[eng,cmdr,pilotC].forEach(c=>scene.add(c));
 const chute=PK.parachute();scene.add(chute);
 const curveCard=new THREE.Group(); /* [uji] kartu tak terpakai */
 const scopeCard=new THREE.Group(); /* [uji] kartu tak terpakai */

@@ -1,5 +1,6 @@
 // 018 — Project Habakkuk: Britain's plan for an aircraft carrier made of ice (pykrete).
 //@@SET
+window.HOST3D=true;   // Opa 3D (STANDAR 819) — harus DI DALAM //@@SET, baris di luar bagian dibuang saat build
 const NOTXT=()=>{const g=new THREE.Group();g.userData.noFit=1;return g}; /* [uji] teks dibuang demi layar bersih */
 CINE={light:{sun:1.6,hemi:.5,fill:.85,el:[10,24],exp:1.1},bloom:{amt:.4,th:1},grade:{split:.5,warm:.5,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.4,cool:.3},flash:'#ffe2b0',noHookFlash:true};
 ENVOPT={particles:'snow',birds:4,wind:1,indoor:[[-80,0,10],[80,42,10]],clouds:false,_cn:16};
@@ -52,7 +53,7 @@ const PUFF=[...Array(60)].map(()=>{const m=new THREE.Mesh(new THREE.IcosahedronG
 let _pN=0;function puff(p,s,op,col){if(_pN>=PUFF.length)return;const m=PUFF[_pN++];m.visible=true;m.position.copy(p);m.scale.setScalar(s);m.material.opacity=op;m.material.color.set(col||'#e8eef0')}
 const boomF=new THREE.Mesh(new THREE.SphereGeometry(1,12,8),new THREE.MeshBasicMaterial({color:'#ffb050',transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));boomF.layers.set(L_FX);scene.add(boomF);
 // ---- characters + cards ----
-const pyke=charCard('scholar',1.85);const mb=charCard('admiral',1.95);const usAdm=charCard('admiral',1.9);const gen=[charCard('officer',1.9),charCard('officer',1.85)];const tech=charCard('engineer',1.8);
+const pyke=char3D('scholar',1.85);const mb=char3D('admiral',1.95);const usAdm=char3D('admiral',1.9);const gen=[char3D('officer',1.9),char3D('officer',1.85)];const tech=char3D('engineer',1.8);
 [pyke,mb,usAdm,...gen,tech].forEach(c=>scene.add(c));
 const gapCard=new THREE.Group(); /* [uji] kartu tak terpakai */
 const recipeCard=new THREE.Group(); /* [uji] kartu tak terpakai */

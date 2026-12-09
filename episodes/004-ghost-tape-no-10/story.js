@@ -1,5 +1,6 @@
 // 004 — Ghost Tape No. 10 (Operation Wandering Soul). Night jungle, psyops tent, village shrine, museum.
 //@@SET
+window.HOST3D=true;   // Opa 3D (STANDAR 819) — harus DI DALAM //@@SET, baris di luar bagian dibuang saat build
 const NOTXT=()=>{const g=new THREE.Group();g.userData.noFit=1;return g}; /* [uji] teks dibuang demi layar bersih */
 CINE={light:{sun:1.3,hemi:.6,fill:.8,el:[12,24],exp:1.0},bloom:{amt:.4,th:1.05},grade:{split:.5,warm:.4,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.4,cool:.4},flash:'#ffe2b0',noHookFlash:true};
 ENVOPT={indoor:[[-60,40,14],[-60,0,9]],particles:'fireflies',birds:0,wind:.6,clouds:false,_cn:10};
@@ -63,7 +64,7 @@ const wispTex=(()=>{const c=document.createElement('canvas');c.width=256;c.heigh
 const WISPS=[...Array(6)].map(()=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(1.2,1.8),new THREE.MeshBasicMaterial({map:wispTex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:.85}));m.layers.set(L_FX);m.visible=false;scene.add(m);return m});
 function wisp(i,p,t,s=1,op=.85){const w=WISPS[i];w.visible=true;w.position.copy(p);w.position.y+=Math.sin(t*2+i)*.15;w.scale.set(s*(1+Math.sin(t*5+i)*.05),s,s);w.lookAt(camera.position);w.material.opacity=op*(.75+.25*Math.sin(t*7+i*2))}
 // ---- characters ----
-const nvaCard=charCard('nva',1.8),techCard=charCard('tech',1.85),giCard=charCard('gi',1.8);[nvaCard,techCard,giCard].forEach(c=>scene.add(c));
+const nvaCard=char3D('nva',1.8),techCard=char3D('tech',1.85),giCard=char3D('gi',1.8);[nvaCard,techCard,giCard].forEach(c=>scene.add(c));
 const nvaTw=twins(nvaCard,3);
 // ---- effect cards: horror film with a visible speaker; "?" result ----
 const filmCard=new THREE.Group(); /* [uji] kartu tak terpakai */
@@ -177,7 +178,7 @@ function rig(t){
     case 'tree2': r.pos=P3([-.2,2.2,.4],[-.4,2.2,0],sp);r.look=V(-3.3,2.0,-2.3);r.fov=38;r.dof=.6;r.focus=V(-3.2,2.3,-2.2);r.creep=.004;r.fill=2;break;
     case 'scared1': r.pos=P3([6,1.5,-1.5],[5.6,1.5,-1.9],sp);r.look=V(2,1.3,-5);r.fov=42;break;
     case 'scared2': r.pos=P3([3.2,1.4,-2.2],[3.0,1.4,-2.6],sp);r.look=V(1.2,1.5,-5);r.fov=36;r.dof=.5;r.focus=V(1.2,1.4,-5);r.roll=-5;break;
-    case 'aware1': r.pos=P3([.4,1.5,-1.6],[.2,1.5,-2.0],sp);r.look=V(-1.2,1.5,-4.8);r.fov=40;break;
+    case 'aware1': r.pos=P3([.6,1.3,-.4],[.35,1.3,-.9],sp);r.look=V(-1.2,1.1,-4.8);r.fov=40;break;
     case 'aware2': r.pos=P3([.4,2.0,1.2],[.2,2.0,.8],sp);r.look=V(-3.2,2.1,-2.2);r.fov=36;r.dof=.5;r.focus=V(-3.2,2.2,-2.2);break;
     case 'film1': r.pos=P3([.15,1.6,6.9],[.2,1.6,6.2],sp);r.look=V(.2,1.55,-1);r.fov=42;r.dof=.3;r.focus=V(-.3,1.6,.2);break;   /* Opa + jungle screen */
     case 'film2': {const S2=SCR.localToWorld(V(.85,.95,.4)),k=smoother(seg(t,A('speakernya')-.4,A('speakernya')+.6));r.look=V(.7,1.65,-1.6).lerp(S2,k);r.pos=V(.5,1.65,3.9).lerp(S2.clone().add(V(.15,.25,2.3)),k);r.fov=40;r.creep=0}break;   /* push from the screen to the speaker in the corner */

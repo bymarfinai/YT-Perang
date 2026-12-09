@@ -1,5 +1,6 @@
 // 015 — Wojtek, the bear who enlisted in the Polish II Corps.
 //@@SET
+window.HOST3D=true;   // Opa 3D (STANDAR 819) — harus DI DALAM //@@SET, baris di luar bagian dibuang saat build
 CINE={light:{sun:1.6,hemi:.5,fill:.85,el:[10,24],exp:1.1},bloom:{amt:.4,th:1},grade:{split:.5,warm:.55,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.4,cool:.3},flash:'#ffe2b0',noHookFlash:true};
 ENVOPT={particles:'dust',birds:4,wind:1,indoor:[[0,-200,60]],clouds:false};
 TOWN.forEach(o=>o.visible=false);
@@ -81,9 +82,9 @@ function pfProps(A,st,cap){crate3.visible=shell3.visible=bottle3.visible=false;p
 
 
 const faceCam=(o,off=.55)=>Math.atan2(camera.position.x-o.position.x,camera.position.z-o.position.z)-Math.PI/2+off;
-const sol=['gi','gi','gi','officer','gi'].map((l,i)=>{const c=charCard(l,[1.85,1.8,1.9,1.95,1.82][i]);scene.add(c);return c});
-const boy=charCard('farmer',1.25);scene.add(boy);
-const vis=[charCard('tourist',1.8),charCard('lady',1.75)];vis.forEach(c=>scene.add(c));
+const sol=['gi','gi','gi','officer','gi'].map((l,i)=>{const c=char3D(l,[1.85,1.8,1.9,1.95,1.82][i]);scene.add(c);return c});
+const boy=char3D('farmer',1.25);scene.add(boy);
+const vis=[char3D('tourist',1.8),char3D('lady',1.75)];vis.forEach(c=>scene.add(c));
 const docCard=cardMesh(620,700,2.2,(g,s)=>{g.fillStyle='#e8dcb8';g.fillRect(0,0,620,700);g.lineWidth=10;g.strokeStyle='#1b1519';g.strokeRect(8,8,604,684);
   g.fillStyle='#7a2a22';g.fillRect(8,8,604,80);g.fillStyle='#f4ecd0';g.font='900 40px Poppins, Arial';g.textAlign='center';g.fillText('KARTU PRAJURIT',310,62);
   g.save();g.translate(150,210);g.fillStyle='#d8ccaa';g.fillRect(-100,-100,200,200);g.strokeRect(-100,-100,200,200);g.beginPath();g.rect(-100,-100,200,200);g.clip();g.translate(-150,-110);g.scale(.55,.55);YTChars.drawBear(g,{expr:'proud',cap:1,look:1});g.restore();

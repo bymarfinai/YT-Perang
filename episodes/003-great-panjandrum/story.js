@@ -1,4 +1,5 @@
 //@@SET
+window.HOST3D=true;   // Opa 3D (STANDAR 819) — harus DI DALAM //@@SET, baris di luar bagian dibuang saat build
 const NOTXT=()=>{const g=new THREE.Group();g.userData.noFit=1;return g}; /* [uji] teks dibuang demi layar bersih */
 // 003 — ported from the first-generation episode.html (tools/port-legacy.py + port-wrap.py), then restyled.
 CINE={light:{sun:1.6,hemi:.52,fill:.85,el:[12,24],exp:1.1},bloom:{amt:.42,th:1},grade:{split:.5,warm:.5,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.5,cool:.4},flash:"#ffe2b0",noHookFlash:true};
@@ -109,9 +110,9 @@ const cancelCard=cardMesh(520,440,1.9,(g,s)=>{const I='#1b1519';g.beginPath();g.
 [rcCard,cancelCard].forEach(c=>{c.visible=false;scene.add(c)});
 
 // ---- characters ----
-const engCard=charCard('engineer',1.85),photoCard=charCard('photog',1.8);
-const touristA=charCard('tourist',1.75),touristB=charCard('lady',1.75);
-const offCard=charCard('officer',1.85),admCard=charCard('admiral',1.85);
+const engCard=char3D('engineer',1.85),photoCard=char3D('photog',1.8);
+const touristA=char3D('tourist',1.75),touristB=char3D('lady',1.75);
+const offCard=char3D('officer',1.85),admCard=char3D('admiral',1.85);
 const crowdA=twins(touristA,5),crowdB=twins(touristB,4),brass=[...twins(offCard,3),...twins(admCard,2)];
 [engCard,photoCard].forEach(c=>scene.add(c));
 const CROWD=[...crowdA.map((m,i)=>({m,x:-18+i*3.1,z:-112.5+(i%2)*1.6})),...crowdB.map((m,i)=>({m,x:-16.5+i*3.4,z:-110.5+(i%2)*1.4}))];

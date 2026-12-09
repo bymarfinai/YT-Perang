@@ -1,5 +1,6 @@
 // 006 — The Emu War (Western Australia, 1932). Golden wheat country, a 1930s truck, Lewis guns, very fast birds.
 //@@SET
+window.HOST3D=true;   // Opa 3D (STANDAR 819) — harus DI DALAM //@@SET, baris di luar bagian dibuang saat build
 const NOTXT=()=>{const g=new THREE.Group();g.userData.noFit=1;return g}; /* [uji] teks dibuang demi layar bersih */
 CINE={light:{sun:1.7,hemi:.5,fill:.85,el:[12,26],exp:1.1},bloom:{amt:.4,th:1},grade:{split:.5,warm:.55,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.4,cool:.3},flash:'#ffe2b0',noHookFlash:true};
 DIRECT={antic:true,eye:1};   // arahan DIRECT (STYLE-GUIDE §23), diuji 4 Des 2026
@@ -50,7 +51,7 @@ const emuDraw=(g,s)=>YTChars.drawEmu(g,s);
 const emuA=PK.emu(),emuB=PK.emu(),emuHero=PK.emu();[emuA,emuB,emuHero].forEach(e=>scene.add(e));
 const flockA=[...Array(9)].map(()=>{const e=PK.emu();scene.add(e);return e}),flockB=[...Array(9)].map(()=>{const e=PK.emu();scene.add(e);return e});const FLOCK=[emuA,...flockA,emuB,...flockB];
 const flockOff=FLOCK.map((_,i)=>{const r=rng(900+i);return[(r()-.5)*14,(r()-.5)*10,r()]});
-const major=charCard('officer',1.9),dig1=charCard('digger',1.8),dig2=charCard('digger',1.8),farmer=charCard('farmer',1.8);[major,dig1,dig2,farmer].forEach(c=>scene.add(c));
+const major=char3D('officer',1.9),dig1=char3D('digger',1.8),dig2=char3D('digger',1.8),farmer=char3D('farmer',1.8);[major,dig1,dig2,farmer].forEach(c=>scene.add(c));
 makeMist([{c:V(0,0,-120),r:[220,50],n:20,s:[30,60],y:[1,6],op:.22},{c:V(0,0,-60),r:[320,280],n:18,s:[60,120],y:[70,110],op:.35,drift:3}],{seed:6});
 // ---- analogy 1:1 on the road: a hen chased by a 1930s fire engine ----
 const HEN=PK.chicken({breed:'white'});scene.add(HEN);HEN.visible=false;

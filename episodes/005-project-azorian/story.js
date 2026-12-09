@@ -1,5 +1,6 @@
 // 005 — Project Azorian: Glomar Explorer, the claw "Clementine", and K-129.
 //@@SET
+window.HOST3D=true;   // Opa 3D (STANDAR 819) — harus DI DALAM //@@SET, baris di luar bagian dibuang saat build
 const NOTXT=()=>{const g=new THREE.Group();g.userData.noFit=1;return g}; /* [uji] teks dibuang demi layar bersih */
 CINE={light:{sun:1.6,hemi:.5,fill:.85,el:[10,22],exp:1.1},bloom:{amt:.45,th:1},grade:{split:.5,warm:.5,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.5,cool:.35},flash:'#ffe2b0',noHookFlash:true};
 ENVOPT={indoor:[[-90,0,16]],particles:'marine',birds:3,wind:.8,clouds:false,_cn:12};
@@ -55,7 +56,7 @@ const pier=new THREE.Group();{const w=new THREE.MeshStandardMaterial({map:rep(TX
   [[-2.3,-1.4,'drum',0],[-1.7,-1.55,'drum-merah',.6],[-2.05,-.9,'drum',1.2],[2.1,-1.35,'peti',.3],[2.55,-.6,'peti-kecil',-.4],[1.6,-1.6,'tali',0]].forEach(([x,z,k,r],i)=>barang(k,{parent:pier,pos:[x,1.0,z],ry:r,seed:600+i}));
   pier.position.set(.6,0,20);scene.add(pier)}
 // ---- characters ----
-const tycoon=charCard('suit',1.85),spoke=charCard('suit',1.85),scoutC=charCard('scout',1.8),rep1=charCard('reporter',1.75);[tycoon,spoke,scoutC,rep1].forEach(c=>scene.add(c));
+const tycoon=char3D('suit',1.85),spoke=char3D('suit',1.85),scoutC=char3D('scout',1.8),rep1=char3D('reporter',1.75);[tycoon,spoke,scoutC,rep1].forEach(c=>scene.add(c));
 const reps=twins(rep1,3);
 // ---- effect cards ----
 const sonarCard=new THREE.Group(); /* [uji] kartu tak terpakai */ const blueCard=new THREE.Group(); /* [uji] kartu tak terpakai */ const machineCard=new THREE.Group(); /* [uji] kartu tak terpakai */ const glomarCard=new THREE.Group(); /* [uji] kartu tak terpakai */ [sonarCard,blueCard,machineCard,glomarCard].forEach(c=>{c.visible=false;scene.add(c)});

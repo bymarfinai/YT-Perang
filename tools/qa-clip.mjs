@@ -53,7 +53,7 @@ for (let i = 0; i < shots.length - 1; i++) {
     const inF = props.filter(P => fr.intersectsBox(P.bx) && P.s.x * P.s.y * P.s.z > .05);
     const seen = new Set();
     for (let a = 0; a < inF.length; a++) for (let c = a + 1; c < inF.length; c++) {
-      const A = inF[a], B = inF[c]; if (A.tp === B.tp) continue; const veg = q => /tree|palm|fern|bush|shrub|reed/i.test(q.name || ''); if (veg(A.tp) && veg(B.tp)) continue; const key = A.tp.uuid < B.tp.uuid ? A.tp.uuid + B.tp.uuid : B.tp.uuid + A.tp.uuid; if (seen.has(key)) continue;
+      const A = inF[a], B = inF[c]; if (A.tp === B.tp) continue; if (A.tp.userData.isChar || B.tp.userData.isChar) continue; /* tokoh 3D × benda: dicek lebih teliti oleh qa-tembus (gerbang 4) */ const veg = q => /tree|palm|fern|bush|shrub|reed/i.test(q.name || ''); if (veg(A.tp) && veg(B.tp)) continue; const key = A.tp.uuid < B.tp.uuid ? A.tp.uuid + B.tp.uuid : B.tp.uuid + A.tp.uuid; if (seen.has(key)) continue;
       const I = A.bx.clone().intersect(B.bx); if (I.isEmpty()) continue; const iv = I.getSize(new T.Vector3()); const vol = iv.x * iv.y * iv.z;
       const va = A.s.x * A.s.y * A.s.z, vb = B.s.x * B.s.y * B.s.z; if (!(vol > .25 * Math.min(va, vb) && vol > .02)) continue;
       // confirm in oriented space: B's local box corners → A's local frame, intersect with A's local box (kills false hits from rotated long meshes)

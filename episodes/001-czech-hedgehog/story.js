@@ -1,4 +1,5 @@
 //@@SET
+window.HOST3D=true;   // Opa 3D (STANDAR 819) — harus DI DALAM //@@SET, baris di luar bagian dibuang saat build
 // 001 — Czech Hedgehog: ported from the first-generation episode.html to story.js (CINE, terrain, Forma town, maquette explainer).
 // The template's default world IS this episode's town (street, square, church, pillbox hill, beach, hedgehogs, tank).
 CINE={light:{sun:1.6,hemi:.5,fill:.85,el:[11,22],exp:1.1},bloom:{amt:.42,th:1},grade:{split:.5,warm:.55,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.5,cool:.35},flash:'#ffe2b0',noHookFlash:true};

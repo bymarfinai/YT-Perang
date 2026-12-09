@@ -1,5 +1,6 @@
 // 007 — Pulau Run ditukar Manhattan (Treaty of Breda, 1667). Banda Sea, galleons, New Amsterdam → Manhattan.
 //@@SET
+window.HOST3D=true;   // Opa 3D (STANDAR 819) — harus DI DALAM //@@SET, baris di luar bagian dibuang saat build
 const NOTXT=()=>{const g=new THREE.Group();g.userData.noFit=1;return g}; /* [uji] teks dibuang demi layar bersih */
 CINE={light:{sun:1.6,hemi:.5,fill:.85,el:[10,24],exp:1.1},bloom:{amt:.45,th:1},grade:{split:.5,warm:.5,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.4,cool:.35},flash:'#ffe2b0',noHookFlash:true};
 ENVOPT={particles:'leaves',birds:6,wind:1,clouds:false,_cn:18};
@@ -78,7 +79,7 @@ const stageDeck=new THREE.Group();{const w=new THREE.MeshStandardMaterial({map:r
   for(let i=0;i<6;i++)stageDeck.add(mesh(new THREE.CylinderGeometry(.15,.15,3,8).translate(-4+i*1.6,-.6,(i%2?2.2:-2.2)),w));stageDeck.position.set(DIO.x+.6,0,15);scene.add(stageDeck)}
 const dioFlags=[];[[dioRun,'nl',[.5,2.2,-1.5]],[dioMan,'en',[0,1,-3.2]]].forEach(([isl,k,[x,y,z]])=>{const pole=mesh(new THREE.CylinderGeometry(.05,.05,4,6).translate(x,y+2,z),new THREE.MeshStandardMaterial({color:'#5a4a3a'}));isl.add(pole);const f=PK.flag(k,1.6,1);f.position.set(x,y+3.5,z);isl.add(f);dioFlags.push([pole,f])});
 // ---- people + cards ----
-const merchant=charCard('dutch17',1.9),captain=charCard('english17',1.9);[merchant,captain].forEach(c=>scene.add(c));
+const merchant=char3D('dutch17',1.9),captain=char3D('english17',1.9);[merchant,captain].forEach(c=>scene.add(c));
 const treatyCard=cardMesh(440,580,1.8,(g,s)=>{const k=s.k||0;g.beginPath();g.roundRect(24,20,392,540,14);g.fillStyle='#efe2c0';g.fill();g.lineWidth=8;g.strokeStyle='#1b1519';g.stroke();
   g.fillStyle='#1b1519';g.textAlign='center';g.font='900 36px Poppins, Arial';g.fillText('PERJANJIAN',220,96);g.fillText('BREDA',220,140);g.font='700 22px Poppins, Arial';g.fillText('31 JULI 1667',220,176);
   g.fillStyle='rgba(27,21,25,.45)';for(let i=0;i<7;i++)g.fillRect(64,210+i*26,312-(i%3)*40,8);

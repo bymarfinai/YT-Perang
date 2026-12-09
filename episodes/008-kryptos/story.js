@@ -1,5 +1,6 @@
 // 008 — Kryptos: the cipher sculpture whose last answer turned up in an archive box.
 //@@SET
+window.HOST3D=true;   // Opa 3D (STANDAR 819) — harus DI DALAM //@@SET, baris di luar bagian dibuang saat build
 const NOTXT=()=>{const g=new THREE.Group();g.userData.noFit=1;return g}; /* [uji] teks dibuang demi layar bersih */
 CINE={light:{sun:1.6,hemi:.5,fill:.85,el:[12,26],exp:1.1},bloom:{amt:.4,th:1},grade:{split:.5,warm:.5,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.4,cool:.3},flash:'#ffe2b0',noHookFlash:true};
 ENVOPT={indoor:[[-60,0,12],[60,0,16],[-60,40,13]],particles:'leaves',birds:3,wind:.8,clouds:false};
@@ -72,7 +73,7 @@ const auLight=new THREE.PointLight('#fff1d6',50,18,1.4);auLight.position.set(AU.
  FA('ruang-arsip-besar',AR,0,.025,-1.85);[-8,0,8].forEach(x=>FA('perabot-lampu-gantung',AR,x,5.2,-2));
  FA('ruang-aula-pers',AU,0,.025,3.3);FA('perabot-jam-dinding',AU,4,3.3,-3.05);[-3,0,3].forEach(x=>FA('perabot-lampu-gantung',AU,x,4.6,1));for(let rr=0;rr<2;rr++)for(let i=0;i<4;i++){FA('perabot-kursi',AU,-5.2+i*.7,0,1.8+rr*1.1,Math.PI);FA('perabot-kursi',AU,3.1+i*.7,0,1.8+rr*1.1,Math.PI)}}
 // ---- characters + cards ----
-const artistC=charCard('artist',1.85),sch1=charCard('scholar',1.8),sch2=charCard('reporter',1.8),cbC=charCard('tech',1.8),auct=charCard('suit',1.85);[artistC,sch1,sch2,cbC,auct].forEach(c=>scene.add(c));
+const artistC=char3D('artist',1.85),sch1=char3D('scholar',1.8),sch2=char3D('reporter',1.8),cbC=char3D('tech',1.8),auct=char3D('suit',1.85);[artistC,sch1,sch2,cbC,auct].forEach(c=>scene.add(c));
 const fans=twins(sch1,4),bidders=twins(sch2,3);
 const cwCard=cardMesh(540,540,2.0,(g,s)=>{const k=s.k||0;cardPaper(g,540,540);const N=7,cs=56,ox=74,oy=74;for(let r=0;r<N;r++)for(let c=0;c<N;c++){const blk=(r*3+c*5)%7===0;g.fillStyle=blk?'#1b1519':'#fff';g.fillRect(ox+c*cs,oy+r*cs,cs,cs);g.lineWidth=3;g.strokeStyle='#1b1519';g.strokeRect(ox+c*cs,oy+r*cs,cs,cs)}
   g.font='800 30px Poppins, Arial';g.fillStyle='#1b1519';const fill=Math.round(k*N*N*.6);for(let i=0;i<fill;i++){const r=Math.floor(i/N),c=i%N;if((r*3+c*5)%7)g.fillText('ABCDEFGHIK'[i%10],ox+c*cs+16,oy+r*cs+40)}

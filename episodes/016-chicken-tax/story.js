@@ -1,5 +1,6 @@
 // 016 — The Chicken Tax: a 1963 poultry spat that still taxes imported pickups at 25%.
 //@@SET
+window.HOST3D=true;   // Opa 3D (STANDAR 819) — harus DI DALAM //@@SET, baris di luar bagian dibuang saat build
 const NOTXT=()=>{const g=new THREE.Group();g.userData.noFit=1;return g}; /* [uji] teks dibuang demi layar bersih */
 CINE={light:{sun:1.6,hemi:.5,fill:.85,el:[10,24],exp:1.1},bloom:{amt:.4,th:1},grade:{split:.5,warm:.5,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.4,cool:.3},flash:'#ffe2b0',noHookFlash:true};
 ENVOPT={particles:'leaves',birds:6,wind:1,indoor:[[-80,40,14]],clouds:false};
@@ -59,9 +60,9 @@ const portL=new THREE.PointLight('#fff1d6',60,30,1.2);portL.position.set(PT.x+2,
 const chickDraw=(g,s)=>YTChars.drawChicken(g,s);
 // 3D chickens (PK.chicken / PK.frozenChicken, 1:1 geometry, scaled per shot to read on screen)
 const CHK=[...Array(4)].map((_,i)=>{const c=PK.chicken({breed:i%2?'red':'white'});scene.add(c);return c}),FRZ=[...Array(10)].map(()=>{const c=PK.frozenChicken();scene.add(c);return c});
-const farm=[charCard('farmer',1.8),charCard('farmer',1.85),charCard('digger',1.8)];farm.forEach(c=>scene.add(c));
-const lbj=charCard('suit',1.95);scene.add(lbj);const aide=charCard('suit',1.85);scene.add(aide);
-const workers=[charCard('engineer',1.8),charCard('tech',1.82),charCard('engineer',1.78)];workers.forEach(c=>scene.add(c));
+const farm=[char3D('farmer',1.8),char3D('farmer',1.85),char3D('digger',1.8)];farm.forEach(c=>scene.add(c));
+const lbj=char3D('suit',1.95);scene.add(lbj);const aide=char3D('suit',1.85);scene.add(aide);
+const workers=[char3D('engineer',1.8),char3D('tech',1.82),char3D('engineer',1.78)];workers.forEach(c=>scene.add(c));
 const signs=[0,1].map(i=>{const c=cardMesh(360,300,.75,(g)=>{g.fillStyle='#f4efe4';g.fillRect(0,0,360,300);g.lineWidth=10;g.strokeStyle='#1b1519';g.strokeRect(5,5,350,290);g.fillStyle='#d23a2a';g.font='900 56px Poppins, Arial';g.textAlign='center';g.fillText(i?'NEIN!':'NON!',180,120);g.fillStyle='#1b1519';g.font='800 38px Poppins, Arial';g.fillText(i?'AYAM 🇺🇸':'POULET 🇺🇸',180,200);g.fillText('✗',180,265)});redraw(c,{});scene.add(c);return c});
 const euCard=new THREE.Group(); /* [uji] kartu tak terpakai */
 const listCard=new THREE.Group(); /* [uji] kartu tak terpakai */

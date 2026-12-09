@@ -1,4 +1,5 @@
 //@@SET
+window.HOST3D=true;   // Opa 3D (STANDAR 819) — harus DI DALAM //@@SET, baris di luar bagian dibuang saat build
 const NOTXT=()=>{const g=new THREE.Group();g.userData.noFit=1;return g}; /* [uji] teks dibuang demi layar bersih */
 // 002 — ported from the first-generation episode.html (tools/port-legacy.py + port-wrap.py), then restyled.
 CINE={light:{sun:1.6,hemi:.5,fill:.85,el:[11,22],exp:1.1},bloom:{amt:.42,th:1},grade:{split:.5,warm:.55,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.5,cool:.35},flash:"#ffe2b0",noHookFlash:true};
@@ -137,10 +138,10 @@ const FOLD=new THREE.Group();{const d=PK.desk();FOLD.add(d);const fm=mesh(new TH
 
 
 // --- GI cards: shared textures so a whole squad costs one canvas ---
-const giCard=charCard('gi',1.8),liftCard=charCard('gi',1.8),artistCard=charCard('artist',1.8),techCard=charCard('tech',1.8),scoutCard=charCard('scout',1.85);
+const giCard=char3D('gi',1.8),liftCard=char3D('gi',1.8),artistCard=char3D('artist',1.8),techCard=char3D('tech',1.8),scoutCard=char3D('scout',1.85);
 const squad=twins(giCard,9),lifters=twins(liftCard,4);
 // ---- rasio 1.100 : 40.000 (ops/divisi/n40k): 11 orang asli di depan (1 figur = 100 orang) vs 400 figur "dua divisi" yang mengisi padang ----
-const armySrc=charCard('gi',1.8);redraw(armySrc,{expr:'stern',armL:[.15,.1],armR:[.15,.1]});armySrc.visible=false;const realSrc=charCard('gi',1.8);redraw(realSrc,{expr:'smirk',armL:[.15,.1],armR:[1.6,1.2],handR:'point'});realSrc.visible=false;const realSq=twins(realSrc,11);const ARMY=twins(armySrc,400);ARMY.forEach(m=>m.visible=false);
+const armySrc=char3D('gi',1.8);redraw(armySrc,{expr:'stern',armL:[.15,.1],armR:[.15,.1]});armySrc.visible=false;const realSrc=char3D('gi',1.8);redraw(realSrc,{expr:'smirk',armL:[.15,.1],armR:[1.6,1.2],handR:'point'});realSrc.visible=false;const realSq=twins(realSrc,11);const ARMY=twins(armySrc,400);ARMY.forEach(m=>m.visible=false);
 [artistCard,techCard,scoutCard].forEach(c=>scene.add(c));
 // binocular POV overlay
 const binoc=document.createElement('canvas');binoc.className='ov';binoc.style.cssText='position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none';frame.insertBefore(binoc,document.getElementById('cap'));

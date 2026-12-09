@@ -1,5 +1,6 @@
 // 013 — MI9's escape maps hidden in board games sent to POW camps.
 //@@SET
+window.HOST3D=true;   // Opa 3D (STANDAR 819) — harus DI DALAM //@@SET, baris di luar bagian dibuang saat build
 const NOTXT=()=>{const g=new THREE.Group();g.userData.noFit=1;return g}; /* [uji] teks dibuang demi layar bersih */
 CINE={light:{sun:1.5,hemi:.55,fill:.85,el:[10,24],exp:1.1},bloom:{amt:.4,th:1},grade:{split:.5,warm:.45,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.4,cool:.35},flash:'#ffe2b0',noHookFlash:true};
 ENVOPT={indoor:[[-80,0,8],[80,0,8],[80,40,13],[-80,40,13]],particles:'leaves',birds:5,wind:1,clouds:false};
@@ -54,7 +55,7 @@ const crBoard=PK.gameBoard({});crBoard.scale.setScalar(.8);crBoard.position.set(
 const pdL=new THREE.PointLight('#fff0d6',45,20,1.3);pdL.position.set(PD.x,4.5,PD.z+4);scene.add(pdL);
 const DUST=[...Array(24)].map(()=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.015,4,3),new THREE.MeshBasicMaterial({color:'#fff2d0',transparent:true,opacity:.6}));m.layers.set(L_FX);m.visible=false;scene.add(m);return m});
 // ---- characters + cards ----
-const pw1=charCard('gi',1.8),pw2=charCard('gi',1.75),guard=charCard('officer',1.9),spy=charCard('suit',1.85),boff=charCard('tanker',1.85);[pw1,pw2,guard,spy,boff].forEach(c=>scene.add(c));const pows=twins(pw1,4);
+const pw1=char3D('gi',1.8),pw2=char3D('gi',1.75),guard=char3D('officer',1.9),spy=char3D('suit',1.85),boff=char3D('tanker',1.85);[pw1,pw2,guard,spy,boff].forEach(c=>scene.add(c));const pows=twins(pw1,4);
 const paperCard=new THREE.Group(); /* [uji] kartu tak terpakai */
 const amalCard=new THREE.Group(); /* [uji] kartu tak terpakai */
 const okCard=new THREE.Group(); /* [uji] kartu tak terpakai */
