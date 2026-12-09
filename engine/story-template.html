@@ -1363,18 +1363,20 @@ function update(t){
   {const LFX=window.__lightOv||((typeof LIGHT_FIX!=='undefined')?LIGHT_FIX:null),lf=LFX&&LFX[sid];const key=lf&&lf.key!=null?lf.key:(R0.key!=null?R0.key:((typeof HOST_SHOTS!=='undefined'&&HOST_SHOTS.includes(sid)&&(R0.fov||40)>15)?1.1:0)),ex=lf&&lf.exp!=null?lf.exp:(R0.exp||1);
    camKey.intensity=key;if(key){camKey.position.copy(camera.position).add(V(0,1.5,0));camKey.target.position.copy(R0.look)}
    post.uniforms.exposure.value=exposure*ex}
+  // FXK: kekuatan efek global (keputusan user 9 Des 2026: bloom/sinar terlalu kuat, buram cukup tipis). Override per episode: window.FXK={...}
+  const FXK=Object.assign({bloom:.3,ca:.3,grain:.7,dof:.55},window.FXK||{});
   // DOF
   {let dA=R0.dof,fo=R0.focus;
    if(STYLE.lens){ // thin-lens depth of field: blur from focal length (fov), f-stop and focus distance
      if(!fo)fo=R0.look;const f=.036/(2*Math.tan(THREE.MathUtils.degToRad(camera.fov)/2));const N=R0.fstop||STYLE.fstop||2;
-     post.uniforms.phys.value=1;post.uniforms.flen.value=f;post.uniforms.aper.value=f*f/N/.036;post.uniforms.maxPx.value=(STYLE.maxBlur??.024)*post.uniforms.res.value.y;dA=R0.noBokeh?0:1}
-   post.uniforms.dofAmt.value=dA;if(fo)post.uniforms.dofFocus.value=camera.position.distanceTo(fo)}
+     post.uniforms.phys.value=1;post.uniforms.flen.value=f;post.uniforms.aper.value=f*f/N/.036*FXK.dof;post.uniforms.maxPx.value=(STYLE.maxBlur??.024)*FXK.dof*post.uniforms.res.value.y;dA=R0.noBokeh?0:1}
+   post.uniforms.dofAmt.value=STYLE.lens?dA:(dA||0)*FXK.dof;if(fo)post.uniforms.dofFocus.value=camera.position.distanceTo(fo)}
   post.uniforms.cNear.value=camera.near;post.uniforms.cFar.value=camera.far;
   post.uniforms.focal.value=H0/(2*Math.tan(THREE.MathUtils.degToRad(camera.fov)/2));
   {const fw=R0.look.clone().sub(camera.position).setY(0).normalize();rimL.position.copy(R0.look).addScaledVector(fw,40).add(V(0,9,0));rimL.target.position.copy(R0.look);rimL.color.copy(hemi.color).lerp(sun.color,.35);rimL.intensity=(R0.rim??1)*.8*(.6+.4*hemi.intensity/1.3)}
   ENV.update(t,R0.look,camera.position);MISTS.forEach(m=>m.upd(t));
-  {const C=CINE||{},b=C.bloom,gr=C.grade;post.uniforms.bloomAmt.value=b?(b.amt??.5):0;post.uniforms.split.value=gr?(gr.split??.4):0;post.uniforms.con.value=gr?(gr.con??0):0;post.uniforms.warm.value=gr?(gr.warm??.5):0;
-   post.uniforms.grain.value=gr?(gr.grain??.05):0;post.uniforms.ca.value=gr?(gr.ca??.004):0;post.uniforms.seed.value=Math.floor(t*FPS)%97;post.uniforms.whip.value=0;post.uniforms.flashCol.value.set(C.flash||'#ffffff')}
+  {const C=CINE||{},b=C.bloom,gr=C.grade;post.uniforms.bloomAmt.value=b?(b.amt??.5)*FXK.bloom:0;post.uniforms.split.value=gr?(gr.split??.4):0;post.uniforms.con.value=gr?(gr.con??0):0;post.uniforms.warm.value=gr?(gr.warm??.5):0;
+   post.uniforms.grain.value=gr?(gr.grain??.05)*FXK.grain:0;post.uniforms.ca.value=gr?(gr.ca??.004)*FXK.ca:0;post.uniforms.seed.value=Math.floor(t*FPS)%97;post.uniforms.whip.value=0;post.uniforms.flashCol.value.set(C.flash||'#ffffff')}
   if(typeof CA_OFF!=='undefined'){const s_=shotAt(t);if(s_&&CA_OFF.includes(s_.id))post.uniforms.ca.value=0}   // garis ukur tipis: matikan aberasi warna per shot
   if(typeof WHIPS!=='undefined')for(const [tt,dir,dur] of WHIPS){const u=(t-tt)/(dur/2);if(Math.abs(u)<1){   // whip pan: speed into the cut, out of it the other side
     const A=.55,ang=u<0?dir*A*(1+u)*(1+u):-dir*A*(1-u)*(1-u);camera.rotateY(-ang);post.uniforms.whip.value=dir*90*Math.pow(1-Math.abs(u),1.4)}}
