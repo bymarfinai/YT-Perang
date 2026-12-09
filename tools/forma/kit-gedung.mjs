@@ -175,7 +175,47 @@ export const STYLES = {
     return L;
   },
 };
+
+// ---- street furniture & vehicles (kota-*): same frame (front = -y → +z in the engine), real metres
+const SKYG = c => M('skyglass', c, .2);   // self-lit (headlights, lamp heads, roof sign)
+export const KOTA = {
+  // generic yellow taxi sedan (no brand): 5.2 × 1.95 × 1.5 m
+  taksi: () => {
+    const L = [], Y = PAINT('#f2c018', .25, .45), CH = M('zinc', [.8, .8, .82], .2, .9), BL = M('black', [.05, .05, .05], .6);
+    L.push(`body = box(1.92,5.0,0.62) | bevel(sharp,0.12,segs=2) | move(0,0,0.66) | ${Y}`);
+    L.push(`hood = box(1.84,1.3,0.08) | bevel(sharp,0.03) | move(0,-1.85,0.98) | ${Y}`);
+    L.push(`deck = box(1.84,1.0,0.08) | bevel(sharp,0.03) | move(0,1.95,0.98) | ${Y}`);
+    L.push(`cabin = loft([(0,[(-0.88,-1.2),(0.88,-1.2),(0.88,1.4),(-0.88,1.4)]),(0.5,[(-0.74,-0.55),(0.74,-0.55),(0.74,1.05),(-0.74,1.05)])]) | move(0,0,0.98) | ${GLASS}`);
+    L.push(`roof = box(1.5,1.62,0.07) | bevel(sharp,0.03) | move(0,0.25,1.5) | ${Y}`);
+    L.push(`bumpers = box(1.96,0.16,0.18) | bevel(sharp,0.05) | add(box(1.96,0.16,0.18) | bevel(sharp,0.05), at=[(0,5.12,0)]) | move(0,-2.56,0.5) | ${CH}`);
+    L.push(`grille = box(1.1,0.04,0.22) | move(0,-2.51,0.74) | ${CH}`);
+    L.push(`wheels = cyl(0.34,0.24,segs=16,axis=x) | add(cyl(0.34,0.24,segs=16,axis=x), at=[(1.66,0,0),(0,3.1,0),(1.66,3.1,0)]) | move(-0.83,-1.55,0.34) | ${BL}`);
+    L.push(`hubs = cyl(0.17,0.26,segs=12,axis=x) | add(cyl(0.17,0.26,segs=12,axis=x), at=[(1.66,0,0),(0,3.1,0),(1.66,3.1,0)]) | move(-0.83,-1.55,0.34) | ${CH}`);
+    L.push(`heads = box(0.36,0.05,0.16) | add(box(0.36,0.05,0.16), at=[(1.32,0,0)]) | move(-0.66,-2.5,0.8) | ${SKYG([1, .95, .82])}`);
+    L.push(`tails = box(0.32,0.05,0.14) | add(box(0.32,0.05,0.14), at=[(1.36,0,0)]) | move(-0.68,2.5,0.82) | ${SKYG([.95, .12, .08])}`);
+    L.push(`sign = box(0.72,0.24,0.2) | bevel(sharp,0.04) | move(0,0.2,1.64) | ${SKYG([1, .93, .7])}`);
+    const ch = []; for (let k = 0; k < 14; k++) ch.push(`(0,${f(k * .22)},${k % 2 ? .07 : 0})`);
+    L.push(`checkL = box(0.02,0.11,0.07) | add(box(0.02,0.11,0.07), at=[${ch.slice(1).join(',')}]) | move(-0.97,-1.3,0.78) | ${BL}`);
+    L.push(`checkR = box(0.02,0.11,0.07) | add(box(0.02,0.11,0.07), at=[${ch.slice(1).join(',')}]) | move(0.97,-1.3,0.78) | ${BL}`);
+    L.push(`mirrors = box(0.14,0.08,0.1) | add(box(0.14,0.08,0.1), at=[(2.0,0,0)]) | move(-1.0,-1.05,1.08) | ${Y}`);
+    return L;
+  },
+  // street lamp: cast-iron pole, curved-look arm, lamp head lit from below (≈ 8 m)
+  lampu: () => {
+    const L = [], IR = M('iron', [.12, .14, .13], .5, .4);
+    L.push(`base = cone(0.32,0.16,0.9,segs=12) | move(0,0,0.45) | ${IR}`);
+    L.push(`pole = cyl(0.1,7.2,segs=12) | move(0,0,4.5) | ${IR}`);
+    L.push(`ring = cyl(0.16,0.12,segs=12) | array(3,(0,0,2.2)) | move(0,0,1.1) | ${IR}`);
+    L.push(`arm = box(0.1,2.1,0.1) | rot(-12,0,0) | move(0,-1.0,8.05) | ${IR}`);
+    L.push(`brace = box(0.06,1.2,0.06) | rot(-40,0,0) | move(0,-0.5,7.55) | ${IR}`);
+    L.push(`head = box(0.5,0.95,0.2) | bevel(sharp,0.06) | move(0,-2.0,8.3) | ${IR}`);
+    L.push(`lens = box(0.4,0.8,0.05) | move(0,-2.0,8.18) | ${SKYG([1, .86, .6])}`);
+    L.push(`cap = sphere(0.14) | move(0,0,8.15) | ${IR}`);
+    return L;
+  },
+};
 if (import.meta.url === `file://${process.argv[1]}`) {
+  for (const [k, fn] of Object.entries(KOTA)) fs.writeFileSync(`${OUT}/kota-${k}.forma`, `# Kit kota YT-Perang — "${k}" (dibuat oleh tools/forma/kit-gedung.mjs)\n` + fn().join('\n') + '\n');
   for (const [k, fn] of Object.entries(STYLES)) fs.writeFileSync(`${OUT}/gedung-${k}.forma`, `# Kit gedung YT-Perang — gaya "${k}" (dibuat oleh tools/forma/kit-gedung.mjs; edit generatornya, bukan file ini)\n` + fn().join('\n') + '\n');
   console.log('✔', Object.keys(STYLES).length, 'gedung →', OUT);
 }

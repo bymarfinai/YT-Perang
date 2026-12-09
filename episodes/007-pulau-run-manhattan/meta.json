@@ -74,7 +74,9 @@
     "gedung-prewar2": "assets/forma/gedung-prewar2.glb",
     "gedung-kaca": "assets/forma/gedung-kaca.glb",
     "gedung-slab": "assets/forma/gedung-slab.glb",
-    "gedung-loft": "assets/forma/gedung-loft.glb"
+    "gedung-loft": "assets/forma/gedung-loft.glb",
+    "kota-lampu": "assets/forma/kota-lampu.glb",
+    "kota-taksi": "assets/forma/kota-taksi.glb"
   },
   "style": {
     "lens": true,

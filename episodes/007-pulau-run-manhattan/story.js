@@ -72,8 +72,14 @@ const naFort=new THREE.Group();{const st=M(rep(TX.stone,8,1),'#a89c88');[[0,-8,1
   const fN=PK.flag('nl',2.4,1.5),fE=PK.flag('en',2.4,1.5);fN.position.set(0,7.3,0);fE.position.set(0,7.3,0);naFort.add(fN,fE);naFort.userData={fN,fE};naFort.position.set(NA.x+10,1.9,NA.z+8);NAH.add(naFort)}
 const SKY=new THREE.Group();scene.add(SKY);   /* Manhattan today: Forma tower kit (gedung) on a street grid */
 {const r=rng(77),rows=[['loft','prewar','loft','prewar','loft','prewar'],['prewar','prewar2','slab','prewar2','prewar','slab'],['prewar2','deco','kaca','deco','kaca','prewar2'],['kaca','deco','prewar2','kaca','deco','kaca']];
-  const st=mesh(new THREE.PlaneGeometry(96,62).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({color:'#3b3d42',roughness:.9}),false,true);st.position.set(NA.x,1.93,NA.z-9);st.userData.noclip=1;SKY.add(st);
-  rows.forEach((row,j)=>row.forEach((k,i)=>{const sl=k==='slab';gedung(k,{pos:[NA.x-37+i*14.8+(r()-.5)*1.5,1.9,NA.z+12-j*13.5],ry:sl?Math.PI/2:(r()<.3?Math.PI/2:0),s:.3+r()*.07+(j>1?.03:0),seed:i+j*6,lit:.42,night:1,hue:['#ffffff','#f4e8da','#e4e9ee','#f6ded0','#ece4d4'][Math.floor(r()*5)],parent:SKY})}))}
+  const st=mesh(new THREE.PlaneGeometry(96,62).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({color:'#3b3d42',roughness:.9}),false,true);st.position.set(NA.x,1.93,NA.z-13);st.userData.noclip=1;SKY.add(st);
+  rows.forEach((row,j)=>row.forEach((k,i)=>{const sl=k==='slab';gedung(k,{pos:[NA.x-37+i*14.8+(r()-.5)*1.5,1.9,NA.z+6-j*13.5],ry:sl?Math.PI/2:(r()<.3?Math.PI/2:0),s:.3+r()*.07+(j>1?.03:0),seed:i+j*6,lit:.42,night:1,hue:['#ffffff','#f4e8da','#e4e9ee','#f6ded0','#ece4d4'][Math.floor(r()*5)],parent:SKY})}))}
+/* street in front of the skyline: lamps on both sidewalks (warm pools on the asphalt) + yellow taxis in two lanes */
+const TAXI=[];{const pc=document.createElement('canvas');pc.width=pc.height=128;const cx=pc.getContext('2d'),gr=cx.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'rgba(255,200,120,.9)');gr.addColorStop(.5,'rgba(255,170,90,.35)');gr.addColorStop(1,'rgba(255,150,80,0)');cx.fillStyle=gr;cx.fillRect(0,0,128,128);
+  const pm=new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(pc),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending});
+  for(let i=0;i<8;i++)for(const sd of [0,1]){const x=NA.x-44+i*12.6+sd*6.3,z=NA.z+(sd?16.1:10.7);kota('lampu',{pos:[x,1.9,z],ry:sd?Math.PI:0,s:.33,night:1,parent:SKY});
+    const pool=mesh(new THREE.PlaneGeometry(4,4).rotateX(-Math.PI/2),pm,false,false);pool.position.set(x,1.96,z+(sd?-.66:.66));pool.userData.noclip=1;SKY.add(pool)}
+  const r=rng(31);for(let i=0;i<9;i++){const dir=i%2?-1:1;TAXI.push({g:kota('taksi',{pos:[0,1.94,0],ry:dir*Math.PI/2,s:.33,night:1,parent:SKY}),dir,x0:r()*92,v:2.2+r()*1.6,z:NA.z+(dir>0?12.6:14.3)})}}
 // ---- hook diorama (x=600): two miniature islands swapping places ----
 const DIO=V(600,0,0);const dioMan=new THREE.Group(),dioRun=new THREE.Group();scene.add(dioMan,dioRun);
 {const base=mesh(new THREE.CylinderGeometry(6,6.6,1.6,24),M(rep(TX.stone,6,1),'#8a8f96'));base.position.y=.2;dioMan.add(base);const dk=['prewar','deco','loft','kaca','prewar2','deco','slab','kaca','prewar'];dk.forEach((k,i)=>gedung(k,{pos:[(i%3-1)*3.1,1,(Math.floor(i/3)-1)*2.9],ry:k==='slab'?Math.PI/2:0,s:.058+(i===4?.012:0),seed:40+i,lit:.12,hue:['#ffffff','#f4e8da','#e4e9ee'][i%3],parent:dioMan}))
@@ -273,7 +279,7 @@ function ambience0(t){return{engine:0,strain:0}}
   nut.rotation.y=t*.6;
   // New Amsterdam → Manhattan
   const modern=['today1','today2'].includes(sid);NAH.visible=!modern;SKY.visible=modern;
-  if(modern){const k=sid==='today1'?smoother(seg(t,shS.t0,shS.t0+1.6)):1;SKY.children.forEach((b,i)=>{const s0=b.userData.s0;if(s0)b.scale.set(s0,s0*Math.max(.01,clamp(k*1.4-i*.01)),s0)})}
+  if(modern){TAXI.forEach(c=>{const u=((c.x0+c.v*t)%92+92)%92;c.g.position.set(NA.x+c.dir*(u-46),1.94,c.z)});const k=sid==='today1'?smoother(seg(t,shS.t0,shS.t0+1.6)):1;SKY.children.forEach((b,i)=>{const s0=b.userData.s0;if(s0)b.scale.set(s0,s0*Math.max(.01,clamp(k*1.4-i*.01)),s0)})}
   mill.userData.hub.rotation.z=t*.8;
   // diorama swap: hook (Manhattan → Run) and keep (status quo)
   const sw=(()=>{if(sid==='h1')return 0;if(sid==='h2')return smoother(seg(t,shS.t0+.2,shS.t1-.1));if(['keep1','keep2','keep3'].includes(sid))return sid==='keep1'?1-smoother(seg(t,shS.t0+.2,shS.t1)):0;return 1})();
