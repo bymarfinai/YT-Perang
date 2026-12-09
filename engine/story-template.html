@@ -1089,11 +1089,12 @@ const CAPS=[];
 // PROPER defined by the story
 // FIX defined by the story
 function disp(w){let core=w.replace(/[.,:;…]+$/,'');let punct=w.slice(core.length).replace('...','…');
-  const lo=core.toLowerCase();if(FIX[lo])core=FIX[lo];else if(!PROPER.has(lo)&&!/^\d/.test(core))core=core.toLowerCase();
+  const lo=core.toLowerCase();if(Object.prototype.hasOwnProperty.call(FIX,lo))core=FIX[lo];else if(!PROPER.has(lo)&&!/^\d/.test(core))core=core.toLowerCase();
   return{core,punct,txt:core+punct};}
 for(let i=0;i<W.length;i++){
   const a=disp(W[i].w);let txt=a.txt,s=W[i].s,e=W[i].e;
-  if(/^[a-zA-Z]{1,3}$/.test(a.core)&&!a.punct&&i+1<W.length&&W[i+1].s-e<.25){txt=txt+' '+disp(W[i+1].w).txt;e=W[i+1].e;i++}
+  if(!a.core&&CAPS.length){const c=CAPS[CAPS.length-1];c.e=e;if(a.punct)c.txt+=a.punct;continue}   // FIX:'' = ejaan yang ditelan kata sebelumnya ('Si Ai Ei' → 'CIA')
+  if(/^[a-zA-Z]{1,3}$/.test(a.core)&&!a.punct&&i+1<W.length&&W[i+1].s-e<.25&&disp(W[i+1].w).core){txt=txt+' '+disp(W[i+1].w).txt;e=W[i+1].e;i++}
   CAPS.push({s,e,txt});
 }
 for(let i=0;i<CAPS.length;i++){const nx=CAPS[i+1];CAPS[i].hold=nx?Math.min(nx.s,CAPS[i].e+.45):CAPS[i].e+.6}
