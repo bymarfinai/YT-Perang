@@ -155,7 +155,7 @@ function rig(t){
     default: hostCam(r,O,['secret','cushion','radar','game1','game2'].includes(s.id));r.pb='day';
   }
   switch(s.id){ // [921] sudut kamera sub-shot
-    case 'design': O(kmSat.position,[-6.6,1.9,13.2],[-6.0,1.85,12.2],[-3.6,1.45,7.6]);r.fov=44;break;   /* [821] lebih dekat: perancang + cetak biru terbaca */
+    case 'design': O(kmSat.position,[-6.6,1.9,13.2],[-6.0,1.85,12.2],[-3.6,.65,7.6]);r.fov=44;break;   /* [821] lebih dekat: perancang + cetak biru terbaca; bidik rendah agar wajah di atas caption */
     case 'sat2': O(kmSat.position,[0,30,1],[0,26,1],[0,0,0]);r.fov=36;break;
     case 'len2': O(kmSat.position,[-12.4,41.5,12.6],[-11.4,38.7,12.2],[3.55,0,5.8]);r.fov=48;r.noBokeh=1;break;
     case 'wing2': O(K,[2,4,14],[1,3.6,12],[0,2.4,0]);r.fov=44;break;
