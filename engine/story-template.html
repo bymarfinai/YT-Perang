@@ -699,9 +699,10 @@ function fxPool(n=50){const soft=!!(CINE&&CINE.softFx);const P=[...Array(n)].map
   return {reset(){k=0;P.forEach(m=>m.visible=false)},puff(p,s,op,col,emi){if(k>=P.length)return;const m=P[k++];m.visible=true;m.position.copy(p);m.scale.setScalar(s);m.material.opacity=op;m.material.color.set(col||'#f0ece6');m.material.emissive.set(emi||'#000000')}}}
 /* karakter 3D (versi C): char3D(look,h) dipakai seperti charCard; putC otomatis meneruskan ke putC3 */
 function char3D(look,hMeters,o={}){const C=YTChars3D.make(THREE,look,hMeters,{hull:true,...o});C.root.name='char3d:'+look;C.root.userData.c3=C;C.root.userData.isChar=1;C.track=YTChars3D.tracker(.52*hMeters/1.9);return C.root}
-function putC3(g,x,z,st,t,y){const C=g.userData.c3;g.visible=true;g.position.set(x,y??0,z);const m=C.track(x,z,t),camY=Math.atan2(camera.position.x-x,camera.position.z-z);
+function handPos(g,side,v){return g.userData.c3.handPos(side,v)}  // side 0 = kiri layar, 1 = kanan layar
+function putC3(g,x,z,st,t,y,noShadow){const C=g.userData.c3;g.visible=true;g.position.set(x,y??0,z);const m=C.track(x,z,t),camY=Math.atan2(camera.position.x-x,camera.position.z-z);
   let face=camY+(st&&st.look?st.look*.45:0);if(st&&st.face!==undefined)face=st.face;let d=m.dir-face;d=Math.atan2(Math.sin(d),Math.cos(d));const yaw=face+Math.max(-.62,Math.min(.62,d))*Math.min(1,m.vv*1.4);g.rotation.y=yaw;
-  if(!y)shadowAt(x,z);const s2={...(st||{}),blink:(st&&st.blink)??blinkAt(t+x)};delete s2.step;delete s2.bob;
+  if(!y&&!noShadow)shadowAt(x,z);const s2={...(st||{}),blink:(st&&st.blink)??blinkAt(t+x)};delete s2.step;delete s2.bob;
   C.pose({t,ph:m.ph,vv:m.vv,q:m.q,ant:0,headYaw:Math.max(-.5,Math.min(.5,Math.atan2(Math.sin(camY-yaw),Math.cos(camY-yaw))*.45)),st:{...s2,look:0}})}
 function putC(c,x,z,st,t,y){if(c.userData&&c.userData.c3)return putC3(c,x,z,st,t,y);c.visible=true;c.position.set(x,y??0,z);billboardY(c);if(!y)shadowAt(x,z);if(st)redraw(c,{...st,blink:st.blink??blinkAt(t+x)})}
 function showC(card,on,pos,t,t0,base=1,st){card.visible=on;if(!on)return;card.position.copy(pos);billboardY(card);popCard(card,t,t0,base);if(st)redraw(card,st)}
@@ -719,13 +720,15 @@ function poseBlend(card,t,st,dur=.42){let m=_poseMem.get(card);const P={};POSE_K
   if(!m||t<m.t0||t<m.tl-.5||t>m.tl+.5){m={key,cur:P,prev:P,t0:-99,tl:t};_poseMem.set(card,m)}
   if(key!==m.key){m.prev=m.cur;m.key=key;m.t0=t}m.tl=t;
   const u=(t-m.t0)/dur,cur=u>=1?P:lerpPose(m.prev,P,anticK(u));if(t!==m.tc){m.cur=cur;m.tc=t}return{pose:{...st,...cur},since:t-m.t0}}
-function hostDo(t,shS,on,st,cont,hp=[2.7,9.0]){host.visible=on;hostShadow.visible=on;if(!on)return;const D=DIRECT||{};const pop=cont?1:backOut((t-shS.t0)/.3);
+function hostDo(t,shS,on,st,cont,hp=[2.7,9.0]){host.visible=on;hostShadow.visible=on;if(window.__H3)window.__H3.visible=on;if(!on)return;const D=DIRECT||{};const pop=cont?1:backOut((t-shS.t0)/.3);
   if(D.antic&&!cont){const dt=t-shS.t0,w=dt>.3?Math.exp(-(dt-.3)*7)*Math.sin((dt-.3)*24)*.07:0;host.scale.set(Math.max(.05,pop*(1-w)),Math.max(.05,pop*(1+w)),1)}else host.scale.setScalar(Math.max(.05,pop));const hy=hp[2]||0;host.position.set(hp[0],hy,hp[1]);hostShadow.position.set(hp[0]+.12,hy+.08,hp[1]);hostShadow.scale.set(1.1*pop,.42*pop,1);
   let pose=typeof st==='string'?HOSTST[st]:st,since=99,bob=Math.sin(t*3)*3,wind=Math.sin(t*1.7)*.8;
   if(D.antic){since=poseBlend(host,t,pose).since;const dt=Math.min(since,cont?99:t-shS.t0);
     if(since<.6)bob+=since<.09?since/.09*8:8*Math.exp(-(since-.09)*8)*Math.cos((since-.09)*20);   // squash down before the gesture, spring back
     if(dt<2.2)wind+=1.7*Math.exp(-dt*2.8)*Math.sin(dt*10+.5)}                                          // scarf/coat keep swinging after pop / gesture
-  const talk=speaking(t)?+(.25+.75*Math.abs(Math.sin(t*15.7))).toFixed(1):0;redraw(host,{...pose,talk,blink:blinkAt(t+1.7),bob:Math.round(bob),wind:+wind.toFixed(2)});billboardY(host)}
+  const talk=speaking(t)?+(.25+.75*Math.abs(Math.sin(t*15.7))).toFixed(1):0;
+  if(window.HOST3D){if(!window.__H3){window.__H3=char3D('host',1.95);scene.add(window.__H3)}const H=window.__H3;host.material.visible=false;H.visible=true;H.scale.setScalar(host.scale.y);putC3(H,hp[0],hp[1],{...pose,talk,blink:blinkAt(t+1.7),wind:+wind.toFixed(2)},t,hy,true);billboardY(host);return}
+  redraw(host,{...pose,talk,blink:blinkAt(t+1.7),bob:Math.round(bob),wind:+wind.toFixed(2)});billboardY(host)}
 // standard Opa camera at the origin pad (card=true leaves room for a card at HC)
 const HC=V(3.7,1.9,7.4);
 function hostCam(r,O,card){O(V(0,0,0),[card?3.9:3.2,1.8,14.4],[card?3.8:3.15,1.8,14.0],[card?3.5:2.85,card?2.2:2.0,8.4]);r.dof=.35;r.focus=V(2.7,1.6,9)}

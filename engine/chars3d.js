@@ -63,7 +63,10 @@
       const el = new THREE.Group(); el.position.y = -104; sh.add(el); P(el, cap(16, 88), L.coat[0], 0, 0, 0, 4); P(el, cap(18, 12).translate(0, -82, 0), L.coat[1], 0, 0, 0, 3);
       const hand = new THREE.Group(); hand.position.y = -100; el.add(hand); const gl = P(hand, new THREE.SphereGeometry(20, 14, 10), '#211a1d', 0, -6, 0, 3); gl.scale.set(1, 1.15, .9);
       P(hand, new THREE.SphereGeometry(8, 10, 8), '#211a1d', -k * 14, 2, 8, 2);
-      return { sh, el, hand, k };
+      const baton = new THREE.Group(); hand.add(baton); baton.position.set(0, -8, 6); baton.rotation.x = Math.PI / 2 - .25;
+      P(baton, new THREE.CylinderGeometry(6, 6, 96, 10), INK, 0, 0, 0, 0); [-48, 48].forEach(y => P(baton, new THREE.SphereGeometry(8, 10, 8), '#d8b25a', 0, y, 0, 2));
+      const finger = new THREE.Group(); hand.add(finger); finger.position.set(0, -22, 0); P(finger, new THREE.CapsuleGeometry(7, 26, 4, 8).translate(0, -13, 0), '#211a1d', 0, 0, 0, 2);
+      return { sh, el, hand, k, baton, finger };
     });
 
     // ---------- kepala: bola + wajah 2D di belahan depan ----------
@@ -138,7 +141,8 @@
       // lengan: pose 2D (sudut keluar, tekuk) + ayunan jalan berlawanan kaki, siku menyusul
       [st.armL || [.12, .1], st.armR || [.12, .1]].forEach((ar, i) => {
         const A = C.arms[i], k = A.k, raised = clamp((ar[0] - .5) / 1.2), sw = (i ? -1 : 1) * cl * .62 * vv * (1 - raised);
-        A.sh.rotation.set(sw, 0, k * (ar[0] + .06 * vv));
+        const fw = (i ? st.fwdR : st.fwdL) || 0, hd = (i ? st.handR : st.handL) || 'mitt'; A.baton.visible = hd === 'baton'; A.finger.visible = hd === 'point';
+        A.sh.rotation.set(sw - fw, 0, k * (ar[0] + .06 * vv) * (1 - .35 * clamp(fw)));
         A.el.rotation.set(-.12 - .28 * vv * (1 - raised) - Math.max(0, -sw) * .6, 0, k * ar[1]);
         A.hand.rotation.set(-.1 + sw * .3, 0, 0);
       });
@@ -158,6 +162,7 @@
       const wind = (st.wind || 0) - vv * 1.2 + Math.sin(2 * ph - 1.0) * .35 * vv + Math.sin(t * 2.3) * .18 * idle + q * .6;
       paint({ ...st, wind: +wind.toFixed(1) });
     };
+    C.handPos = (i, v) => C.arms[i].hand.getWorldPosition(v || new THREE.Vector3());
     C.setLayer = n => meshes.forEach(o => o.layers.set(n));
     C.meshes = meshes;
     return C;
