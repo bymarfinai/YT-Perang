@@ -1,4 +1,4 @@
-window.HOST3D=true;   // STANDAR 001 + 819 (dari uji 822): semua tokoh 3D (versi C), termasuk Opa
+window.HOST3D=true;   // STANDAR 001 + 819: semua tokoh 3D (versi C), termasuk Opa
 // 022 — Operation Gold: the Berlin tunnel the Soviets knew about from day one (1954–1956).
 //@@SET
 CINE={light:{sun:1.6,hemi:.5,fill:.85,el:[10,22],exp:1.1},bloom:{amt:.45,th:1},grade:{split:.5,warm:.5,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.6,cool:.4},flash:'#ffe2b0',noHookFlash:true};
@@ -10,7 +10,7 @@ const boxPts=(...os)=>{const b=new THREE.Box3();os.forEach(o=>{o.updateMatrixWor
 const rectPts=(x0,x1,y0,y1,z0,z1)=>{const o=[];for(const x of [x0,x1])for(const y of [y0,y1])for(const z of [z0,z1])o.push(V(x,y,z));return o};
 const STD=(c,r=.85,e)=>new THREE.MeshStandardMaterial({color:c,roughness:r,...(e?{emissive:e}:{})});
 
-// ---- [822] BERLIN 1954: satu kota, garis sektor di tengah (belum ada Tembok: pagar kawat, menara jaga, palang) ----
+// ---- BERLIN 1954: satu kota, garis sektor di tengah (belum ada Tembok: pagar kawat, menara jaga, palang) ----
 const berlin=new THREE.Group();berlin.position.copy(BLN);scene.add(berlin);
 const border=new THREE.Group();berlin.add(border);
 {const road=(w,l,x,z)=>{const m=mesh(new THREE.PlaneGeometry(w,l).rotateX(-Math.PI/2),M(rep(TX.road,w/10,l/10),'#626266'),false,true);m.position.set(x,.05,z);berlin.add(m)};
@@ -30,7 +30,7 @@ const border=new THREE.Group();berlin.add(border);
 const bSedan=PK.sedan30s();bSedan.position.set(-24,0,-2);berlin.add(bSedan);
 const bTruck=PK.truck30s();bTruck.rotation.y=Math.PI;bTruck.position.set(18,0,2);berlin.add(bTruck);
 
-// ---- [822] POTONGAN TANAH (UY=-120): lapisan tanah berlekuk, Barat (gudang+radome) | perbatasan | Timur (jalan, truk, kabel) ----
+// ---- POTONGAN TANAH (UY=-120): lapisan tanah berlekuk, Barat (gudang+radome) | perbatasan | Timur (jalan, truk, kabel) ----
 const UY=-120,UD=V(0,UY,0),CUT=new THREE.Group();CUT.position.copy(UD);scene.add(CUT);
 const CABY=-1.6,TUBY=-3.2,X0=-22,X1=22;   /* lokal CUT: muka potongan di z=0, permukaan y=0 */
 {const slab=mesh(new THREE.BoxGeometry(90,40,10),STD('#5a4230',.95));slab.position.set(0,-20,-5.05);slab.userData.noclip=1;CUT.add(slab);
@@ -66,7 +66,7 @@ const shaftG=new THREE.Group();shaftG.position.set(X0,0,.05);CUT.add(shaftG);
 const chamberD=mesh(new THREE.BoxGeometry(1.6,1.1,.04),STD('#241e1a',.9,'#120c08'),false,false);chamberD.position.set(X1,TUBY+.95+.5,.05);CUT.add(chamberD);   /* ruang sadap naik ke kabel */
 
 // ---- tunnel interior (TY=-200): wider liner (1.3×) so 3D figures stand upright; tap rig at the far end ----
-const TY=-200;const tun=PK.tunnel({len:40});tun.scale.setScalar(1.3);tun.position.set(0,TY,0);scene.add(tun);tun.children.forEach(m=>{if(m.isMesh&&m.material&&m.material.color&&m.material.color.getHexString()==='1c1c1c')m.material=new THREE.MeshBasicMaterial({color:'#24201c'})});   /* [822] kabel langit-langit tetap gelap (dulu tampak seperti berkas cahaya) */const TF=TY+.42;   /* lantai papan */
+const TY=-200;const tun=PK.tunnel({len:40});tun.scale.setScalar(1.3);tun.position.set(0,TY,0);scene.add(tun);tun.children.forEach(m=>{if(m.isMesh&&m.material&&m.material.color&&m.material.color.getHexString()==='1c1c1c')m.material=new THREE.MeshBasicMaterial({color:'#24201c'})});   /* kabel langit-langit tetap gelap (dulu tampak seperti berkas cahaya) */const TF=TY+.42;   /* lantai papan */
 const tap=PK.cableTap();tap.position.set(23,TF-.3,0);scene.add(tap);
 {const tl=new THREE.PointLight('#ffe8c0',26,8,1.4);tl.position.set(20.6,TY+1.6,.4);scene.add(tl)}
 const tunL=new THREE.PointLight('#ffe2a8',34,22,1.3);tunL.position.set(16,TY+1.9,0);scene.add(tunL);const tunL2=new THREE.PointLight('#ffe2a8',22,20,1.3);tunL2.position.set(2,TY+1.9,0);scene.add(tunL2);
@@ -113,7 +113,7 @@ const folder=new THREE.Group();folder.name='held-folder';folder.add(mesh(new THR
 const mkSack=i=>{const g=new THREE.Group();g.name='held-sack'+i;g.add(mesh(new THREE.SphereGeometry(.3,10,8).scale(1.1,.8,.75),STD('#b8a27a',.95)));g.userData.held=1;g.visible=false;scene.add(g);return g};const sackH=[mkSack(0),mkSack(1)];
 const mkPhone=i=>{const g=new THREE.Group();g.name='held-phone'+i;g.add(mesh(new THREE.BoxGeometry(.05,.22,.05),STD('#1c1a18',.5)));[-1,1].forEach(k=>g.add(mesh(new THREE.CylinderGeometry(.04,.04,.06,8).translate(0,k*.1,.03),STD('#1c1a18',.5))));g.userData.held=1;g.visible=false;scene.add(g);return g};const phones=[mkPhone(0),mkPhone(1)];
 const mkTorch=i=>{const g=new THREE.Group();g.name='held-torch'+i;g.add(mesh(new THREE.CylinderGeometry(.035,.045,.24,8).rotateZ(Math.PI/2),STD('#3a3a3a',.4)));g.add(mesh(new THREE.CircleGeometry(.04,10).rotateY(Math.PI/2).translate(.121,0,0),new THREE.MeshBasicMaterial({color:'#fff6d8',toneMapped:false})));g.userData.held=1;g.visible=false;scene.add(g);return g};const torches=[mkTorch(0),mkTorch(1)];
-const tlights=[0,1].map(()=>{const l=new THREE.SpotLight('#fff2c8',0,10,.42,.55,1.2);scene.add(l,l.target);return l});   /* [822] senter = lampu sorot sungguhan, tanpa kerucut yang menembus badan */
+const tlights=[0,1].map(()=>{const l=new THREE.SpotLight('#fff2c8',0,10,.42,.55,1.2);scene.add(l,l.target);return l});   /* senter = lampu sorot sungguhan, tanpa kerucut yang menembus badan */
 const pressCam=new THREE.Group();pressCam.name='held-cam';pressCam.add(mesh(new THREE.BoxGeometry(.2,.13,.1),STD('#202020',.5)));pressCam.add(mesh(new THREE.CylinderGeometry(.045,.05,.09,10).rotateX(Math.PI/2).translate(0,0,.09),STD('#111',.4)));pressCam.add(mesh(new THREE.BoxGeometry(.12,.08,.06).translate(0,.13,0),STD('#d8d8d8',.3)));pressCam.userData.held=1;pressCam.visible=false;scene.add(pressCam);
 const note=new THREE.Group();note.name='held-note';note.add(mesh(new THREE.BoxGeometry(.14,.2,.02),STD('#f2ede0',.9)));note.userData.held=1;note.visible=false;scene.add(note);
 const sheet=new THREE.Group();sheet.name='held-sheet';sheet.add(mesh(new THREE.BoxGeometry(.24,.32,.01),STD('#f6f2e8',.9)));sheet.userData.held=1;sheet.visible=false;scene.add(sheet);
@@ -122,7 +122,7 @@ const FX=fxPool(40);
 const spot=new THREE.SpotLight('#fff4d0',0,14,.3,.4,1.2);spot.position.set(RM.x-.7,4,RM.z+.6);spot.target.position.set(RM.x-.7,1,RM.z-3.7);scene.add(spot,spot.target);
 Object.assign(Y,{y54:makeYear('1954'),m450:makeYear('± 450 M'),y56:makeYear('APRIL 1956')});
 makeMist([{c:V(80,0,-140),r:[200,50],n:24,s:[30,60],y:[1,7],op:.3},{c:V(80,0,-60),r:[260,240],n:22,s:[60,120],y:[70,110],op:.45,drift:3}],{seed:22});
-// ---- [822] analogi: rumah boneka 2 kamar, dinding tengah berlubang intip (skala 1:1, tokoh 3D) ----
+// ---- analogi: rumah boneka 2 kamar, dinding tengah berlubang intip (skala 1:1, tokoh 3D) ----
 const doll=new THREE.Group();doll.position.copy(AN);scene.add(doll);const HOLE=V(0,1.62,-.3);
 {const wd=new THREE.MeshStandardMaterial({map:rep(TX.wood,3,1),color:'#8a6a48',roughness:.8}),pl=new THREE.MeshStandardMaterial({map:rep(TX.plaster,2,1),color:'#e3d4b4',roughness:.9}),pl2=new THREE.MeshStandardMaterial({map:rep(TX.plaster,2,1),color:'#b7c6cf',roughness:.9}),edge=STD('#f2ece1',.8);
  const B=(w,h,d,x,y,z,m)=>{const o=mesh(new THREE.BoxGeometry(w,h,d).translate(x,y,z),m);doll.add(o);return o};
@@ -324,11 +324,11 @@ function ambience(t){const s=B(shotAt(t).id);const tun=['h1','h2','tap','found2'
 
     for(let j=0;j<8;j++){const q=(t*1.3+j/8)%1;FX.puff(pit.position.clone().add(V(Math.sin(j)*1.2,.3+q*1.5,Math.cos(j)*1.2)),.3+q*.5,.5*(1-q),'#6a5038')}}
   elamps.forEach(l=>l.visible=bid==='found');
-  if(bid==='found2'){const T0=shS.t0,sur=t>A('menemukan')+.2;digs.forEach((c,i)=>{const x=lerp(20.6,19.0,smoother(clamp((t-T0)/1.6)))-i*1.3;   /* [822] berjalan masuk dari ruang sadap, berdampingan (tidak berimpit) */
+  if(bid==='found2'){const T0=shS.t0,sur=t>A('menemukan')+.2;digs.forEach((c,i)=>{const x=lerp(20.6,19.0,smoother(clamp((t-T0)/1.6)))-i*1.3;   /* berjalan masuk dari ruang sadap, berdampingan (tidak berimpit) */
      putC(c,x,i?.42:-.42,{expr:sur?'shock':'stern',armR:[.25,.35],fwdR:1.1,handR:'fist',armL:sur?[.35,1.9]:[.15,.25],fwdL:sur?.75:0,handL:'open',look:i?.6:-.6},t,TF);
      hold(torches[i],c,1,V(0,0,0));const yaw=Math.PI+(i?-.35:.35)+Math.sin(t*1.7+i*2)*.2;torches[i].rotation.set(0,yaw,-.12);
      const l=tlights[i];l.intensity=40;l.position.copy(torches[i].position);l.target.position.copy(torches[i].position).add(V(Math.cos(yaw)*4,-.7,-Math.sin(yaw)*4))})}
-  if(bid==='tour'){   /* [822] pemandu di depan, wartawan menulis, juru foto memotret pemandu: pose alami, lengan menekuk */
+  if(bid==='tour'){   /* pemandu di depan, wartawan menulis, juru foto memotret pemandu: pose alami, lengan menekuk */
     putC(sov,14.8,-.5,{expr:'smirk',armR:[.55,.45],fwdR:.55+Math.sin(t*2.2)*.12,handR:'open',armL:[.15,.25],look:-.5,talk:speaking(t)?.25:0},t,TF);
     putC(press[1],16.3,.45,{expr:'focus',armL:[.2,-1.15],fwdL:.95,handL:'fist',armR:[.2,-1.25-Math.sin(t*9)*.08],fwdR:.9,handR:'fist',look:.4},t,TF);hold(note,press[1],0,V(.04,.04,.03));note.rotation.set(-.6,0,0);
     const sh=FLASHES.some(([f])=>t>f-.35&&t<f+.45);putC(press[0],18.3,.0,{expr:'grin',armL:[.3,sh?-1.3:-1.0],armR:[.3,sh?-1.3:-1.0],fwdL:sh?1.35:.9,fwdR:sh?1.35:.9,handL:'fist',handR:'fist',look:-.3},t,TF);mid(pressCam,press[0],V(0,.03,.06));pressCam.rotation.set(0,0,0)}
