@@ -85,6 +85,7 @@ const drums=new THREE.Group();{const cs=['#7a2a24','#4a5a3a','#7a2a24'];[[0,0,0]
 drums.position.set(3.7,0,7.3);scene.add(drums);drums.visible=false;
 Object.assign(Y,{lk:NOTXT(),dt:NOTXT(),gemT:NOTXT(),mrb:NOTXT(),hachi:NOTXT(),y70:makeYear('70-AN'),f117:makeYear('F-117'),y99:makeYear('1999'),e60:NOTXT()});
 //@@STORY
+window.QA_TEMBUS_OK=['pilot×parachute']; /* pilot menggantung di tali parasut: lengan memegang tali (sengaja) */
 MUSIC_MODE='spy';PRESET_B='night';
 const PROPER=new Set(['lockheed','f-117','nighthawk','serbia']);
 const FIX={'ef':'F','lokhid':'Lockheed','naithok':'Nighthawk'};
@@ -271,7 +272,7 @@ function ambience0(t){return{engine:0,strain:0}}
   {const on=sid==='gem';gem.visible=on;if(on){const k=smoother(seg(t,A('harapan'),A('harapan')+.8));gem.scale.set(1.35,1,.8).multiplyScalar(Math.max(.01,backOut(clamp((t-A('dijuluki')+.1)/.3))));gem.position.set(3.75,2.0-k*.55+Math.sin(t*3)*.05*(1-k),7.6);gem.rotation.set(Math.sin(t*2.2)*.25+k*.6,t*.9,Math.sin(t*1.7)*.2+k*.5)}
    pop3D(Y.gemT,t,A('berlian'),[3.75,2.8,7.6],.2,0,on)}
   gemCard.visible=false;if(0){gemCard.position.set(3.7,1.9,7.4);billboardY(gemCard);popCard(gemCard,t,A('dijuluki')-.1,.8)}
-  {const on=sid==='hide'||sid==='sneeze';drums.visible=on;if(on){const up=smoother(seg(t,A('bersin')-.05,A('bersin')+.2));eng.visible=true;eng.position.set(4.05,lerp(-.95,-.25,up),6.85);billboardY(eng);redraw(eng,{expr:up>.5?'shock':'smirk',armL:[.4,.3],armR:[.4,.3],blink:up>.5,look:-.5});}
+  {const on=sid==='hide'||sid==='sneeze';drums.visible=on;if(on){const up=smoother(seg(t,A('bersin')-.05,A('bersin')+.2));eng.visible=true;eng.position.set(4.0,lerp(-.95,-.25,up),6.05);billboardY(eng);redraw(eng,{expr:up>.5?'shock':'smirk',armL:[.4,.3],armR:[.4,.3],blink:up>.5,look:-.5});}
    pop3D(Y.hachi,t,A('bersin'),[4.05,2.2,7.0],.17,0,sid==='sneeze')}
   hideCard.visible=false;if(0){hideCard.position.set(3.7,1.9,7.4);billboardY(hideCard);popCard(hideCard,t,A('main'),.8);redraw(hideCard,{sneeze:t>A('bersin')-.1})}
   // Opa

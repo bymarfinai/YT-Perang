@@ -118,7 +118,7 @@ const t_hookEnd=A('tahun',2);
 // none | "dan tak ada yang bisa." → 'bisa' = cbC | cerita | - | O(CB,[1.6,1.6,4],[1.5,1.6,3.6],[0,1.4,.6]) fov38 | cbC | 27.43s
 // try1 | "Ahli sandi, agen intelijen," → 'ahli' = sch1,cbC | glide | - | O(CB,[-3,2.2,5],[-2.6,2.2,4.6],[0,1.4,-1.4]) fov44 | sch1,cbC | 27.96s
 // fans | "sampai ribuan penggemar teka-teki mencoba." → 'penggemar' = BX([-3.5,0,5.5],[3.5,1.… | cerita | - | O(Z,[0,3.4,14],[0,3,12],[0,1.6,4]) fov48 | BX([-3.5,0,5.5],[3.5,1.… | 30.84s
-// fail | "Semua gagal." → 'gagal' = cbC | cerita | thud | O(CB,[0,3.4,4],[0,3.2,3.6],[0,1.0,.5]) fov40 | cbC | 33.16s
+// fail | "Semua gagal." → 'gagal' = cbC | cerita | thud | O(CB,[0,3.0,5.8],[0,2.9,5.4],[0,.95,1.3]) fov40 | cbC | 33.16s
 // y25 | "Tahun 2025," → '2025' = BX([AU.x-2,0,AU.z-2.5],… | cerita | timpani | O(AU,[0,2.2,9],[0,2.2,8],[0,3,0]) fov46 | BX([AU.x-2,0,AU.z-2.5],… | 34.36s
 // plan | "Senborn mau melelang jawabannya." → 'melelang' = auct | glide | - | O(AU,[2.4,1.7,5],[2.2,1.7,4.6],[0,1.6,-1]) fov40 | auct | 36.28s
 // research | "Lalu dua peneliti membuka arsip" → 'peneliti' = BX([AR.x-2,0,AR.z-2],[A… | cerita | creak | O(AR,[4,1.7,8],[3.6,1.7,7.4],[0,1.5,2]) fov44 | BX([AR.x-2,0,AR.z-2],[A… | 38.36s
@@ -176,7 +176,7 @@ function rig(t){
     case 'none': O(CB,[1.6,1.6,4],[1.5,1.6,3.6],[0,1.4,.6]);r.fov=38;r.dof=.4;r.focus=V(CB.x,1.4,.6);break;
     case 'try1': O(CB,[-3,2.2,5],[-2.6,2.2,4.6],[0,1.4,-1.4]);r.fov=44;break;
     case 'fans': O(Z,[0,3.4,14],[0,3,12],[0,1.6,4]);r.fov=48;r.preset=.3;break;
-    case 'fail': O(CB,[0,3.4,4],[0,3.2,3.6],[0,1.0,.5]);r.fov=40;r.roll=-5;break;
+    case 'fail': O(CB,[0,3.0,5.8],[0,2.9,5.4],[0,.95,1.3]);r.fov=40;r.roll=-5;break;
     case 'y25': O(AU,[0,2.2,9],[0,2.2,8],[0,3,0]);r.preset=0;r.fov=46;break;
     case 'plan': O(AU,[2.4,1.7,5],[2.2,1.7,4.6],[0,1.6,-1]);r.preset=0;r.fov=40;break;
     case 'research': O(AR,[4,1.7,8],[3.6,1.7,7.4],[0,1.5,2]);r.preset=0;r.fov=44;break;
@@ -252,7 +252,7 @@ function ambience0(t){return{engine:0,strain:0}}
   if(bid==='artist')put(artistC,3.4,3.6,{expr:'smirk',armR:[1.6,.4],handR:'brush',armL:[1.2,.6],handL:'open'});
   if(bid==='sial')put(artistC,AU.x+.6,AU.z+2.6,{expr:'shock',armL:[2.6,.3],armR:[2.6,.3],handL:'open',handR:'open'});
   if(['solved2','none','try1','fail'].includes(bid)){const st=bid==='solved2'?{expr:'grin',armL:[2.6,1.8],armR:[2.6,1.8],handL:'fist',handR:'fist'}:bid==='none'?{expr:'worried',armL:[2.4,2.6],armR:[2.4,2.6]}:bid==='fail'?{expr:'sad',armL:[.3,.2],armR:[.3,.2]}:{expr:'stern',armR:[1.6,.6],handR:'point'};put(cbC,CB.x+.2,CB.z+1.6,st);
-    if(bid==='try1'||bid==='fail')put(sch1,CB.x-1.6,CB.z+1.2,{expr:bid==='fail'?'sad':'stern',armL:[1.4,1.4],look:1})}
+    if(bid==='try1'||bid==='fail')put(sch1,CB.x-1.9,CB.z+1.7,{expr:bid==='fail'?'sad':'stern',armL:[1.4,1.4],look:1})}
   if(bid==='fans'){[[-3,6],[-1.4,7],[0,6.2],[1.6,7.2],[3.2,6.4]].forEach(([x,z],i)=>{const c=i?fans[i-1]:sch1;if(c)put(c,x,z,i?null:{expr:'worried',armL:[2.4,2.6],armR:[2.4,2.6]})})}
   if(['research','museum','found1'].includes(bid)){put(sch1,AR.x-(bid==='research'?lerp(4,.8,seg(t,shS.t0,shS.t1)):.8),AR.z+3.8,{expr:bid==='found1'?'shock':'smirk',armR:[1.4,.5],handR:'point'});put(sch2,AR.x+(bid==='research'?lerp(-3,1,seg(t,shS.t0,shS.t1)):1.0),AR.z+4.0,{expr:bid==='found1'?'grin':'neutral',armL:[1.2,.6],handL:'open'})}
   if(['plan','auction','usd'].includes(bid)){put(auct,AU.x-.2,AU.z-1.5,{expr:bid==='auction'?'grin':'smirk',talk:speaking(t)?+(.3+.6*Math.abs(Math.sin(t*13))).toFixed(1):0,armR:[1.2,.5],handR:'point'});
