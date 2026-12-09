@@ -1,6 +1,7 @@
-window.HOST3D=true;   // STANDAR 819: semua tokoh 3D (versi C), termasuk Opa — diambil dari uji 819 (9 Des 2026)
+// STANDAR 819: semua tokoh 3D (versi C), termasuk Opa — diambil dari uji 819 (9 Des 2026)
 // 019 — The Thing: the Great Seal carving that bugged the US ambassador (1945–1952).
 //@@SET
+window.HOST3D=true;   // Opa 3D (STANDAR 819) — harus DI DALAM //@@SET, baris di luar bagian dibuang saat build
 const NOTXT=()=>{const g=new THREE.Group();g.userData.noFit=1;return g}; /* [uji] teks dibuang demi layar bersih */
 CINE={light:{sun:1.6,hemi:.55,fill:.8,el:[10,22],exp:1.08},bloom:{amt:.45,th:1},grade:{split:.5,warm:.5,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.6,cool:.4},flash:'#ffe2b0',noHookFlash:true};
 ENVOPT={particles:'leaves',birds:4,wind:1,indoor:[[-40,0,9]],clouds:false};
@@ -165,7 +166,7 @@ function rig(t){
     case 'xray': O(SEALW,[.5,0,2.6],[.2,0,1.8],[0,0,0]);IN();r.fov=34;r.creep=0;r.dof=.3;r.focus=SEALW.clone();break;
     case 'nobat': {const B=BUG(),d=lerp(1.5,1.25,sp);r.pos=B.clone().add(V(.1*d,.03,d));r.look=B.clone().add(V(0,-.03,0));r.fov=32;IN();r.focus=B;r.fstop=5;r.roll=lerp(2,0,sp)}break;   /* x-ray push onto the bug */
     case 'game1': {const L=DM.clone().add(V(lerp(0,.13,smoother(sp)),.04,0));r.pos=CAM.iso(L,lerp(28,20,sp),lerp(30,38,sp),lerp(.9,.34,smoother(sp)));r.look=L;r.fov=9;IN();r.focus=L;r.fstop=2.8}break;   /* maquette on the ambassador's desk */
-    case 'game2': {const k=smoother(seg(t,A('isi')+.55,A('dijuluki')-.1)),L=DM.clone().add(V(-.06,.1,-.02)).lerp(DM.clone().add(V(.55,.85,-1.4)),k);r.pos=CAM.iso(L,lerp(14,26,k),lerp(24,12,k),lerp(.85,3.8,k));r.look=L;r.fov=9;IN();r.focus=DM.clone();r.fstop=2.8}break;   /* pull back: Opa behind the desk, the seal on the wall */
+    case 'game2': {const k=smoother(seg(t,A('isi')+.55,A('dijuluki')-.1)),L=DM.clone().add(V(-.06,.1,-.02)).lerp(DM.clone().add(V(.55,.85,-1.4)),k);const fv=lerp(9,38,k);r.pos=CAM.iso(L,lerp(14,26,k),lerp(24,12,k),lerp(.85,3.8,k),fv);r.look=L;r.fov=fv;   /* lensa melebar saat mundur: kamera tetap di dalam ruangan (fov 9 di 24 m menembus dinding/plafon) */IN();r.focus=DM.clone();r.fstop=2.8}break;   /* pull back: Opa behind the desk, the seal on the wall */
     case 'name': case 'sial': case 'final1': case 'final2': case 'h3': {const h=HS[B(s.id)];r.pos=P3(RL(h.c).toArray(),RL(h.c1).toArray(),sp);r.look=RL(h.l);r.fov=h.fov;r.roll=h.roll;IN();r.creep=.0012;r.focus=RL([h.p[0],1.6,h.p[1]]);r.fstop=2.2}break;
     case 'quiet': O(SEALW,[2.4,-1.6,5],[1.8,-1.5,4.2],[0,-.1,0]);r.pb='night';r.preset=.3;r.fill=1.3;r.fov=42;r.focus=SEALW.clone();break;
     case 'van': O(EX,[-24,.7,16],[-21,.9,14],[-9,2.4,8]);r.pb='night';r.fill=1.6;r.fov=44;r.creep=0;r.roll=-3;break;
