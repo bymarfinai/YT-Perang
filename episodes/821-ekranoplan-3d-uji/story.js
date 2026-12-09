@@ -8,9 +8,13 @@ TOWN.forEach(o=>o.visible=false);
 makeGround({kind:'sand',amp:.8,hill:14,pads:[[0,0,24],[-40,0,12]],tufts:400,rocks:80,seed:21});
 // ---- Caspian Sea (SY=-200) with a shore strip for the size comparison ----
 const SY=-200,SE=V(0,SY,0);const sea=makeSea({pos:SE,color:'#3a6a7e'});
-{const sh=mesh(new THREE.PlaneGeometry(200,40).rotateX(-Math.PI/2),M(rep(TX.sand,30,6),'#c9b48a'),false,true);sh.position.set(SE.x,SE.y+.35,SE.z-60);scene.add(sh)}
-const km=PK.ekranoplan({scale:.25});scene.add(km);                       // 23 m on screen
-const kmSat=PK.ekranoplan({scale:.25});kmSat.position.set(SE.x+30,SE.y+.9,SE.z-50);kmSat.rotation.y=.4;scene.add(kmSat);const jumbo=PK.jumboJet({scale:.25});jumbo.position.set(11.5-35.4*.25,0,13.5);kmSat.add(jumbo);jumbo.visible=false;
+/* [821] pantai alami: pasir landai masuk ke laut (bukan pelat pasir datar bertepi lurus) */
+const GY=SY+.5,SH=V(SE.x-10,GY,SE.z-78),DSP=V(SE.x+24,GY,SE.z-74),RD=V(SE.x-34,GY,SE.z-96);
+makeGround({kind:'sand',y:GY,size:440,cx:SE.x,cz:SE.z-210,seaZ:SE.z-70,seaD:3.2,amp:.7,hill:0,pads:[[SH.x,SH.z,9],[DSP.x,DSP.z,6],[RD.x,RD.z,8]],tufts:260,rocks:40,seed:121,ridges:false});   /* punggung bukit melingkar ikut muncul di atas laut → dimatikan */
+const km=PK.ekranoplan({scale:.25});scene.add(km);
+km.updateMatrixWorld(true);const KMB=new THREE.Box3().setFromObject(km);   /* [821] kotak lokal ekranoplan untuk CAM.fit (objek utuh) */
+const kmPts=P=>{const e=new THREE.Euler(P.roll,P.yaw,0),o=[];for(const x of [KMB.min.x,KMB.max.x])for(const y of [KMB.min.y,KMB.max.y])for(const z of [KMB.min.z,KMB.max.z])o.push(V(x,y,z).applyEuler(e).add(P.p));return o};                       // 23 m on screen
+const kmSat=PK.ekranoplan({scale:.25});kmSat.position.set(SE.x+30,SE.y+.05,SE.z-50);   /* [821] mengapung di laut, bukan parkir di pasir */kmSat.rotation.y=.4;scene.add(kmSat);const jumbo=PK.jumboJet({scale:.25});jumbo.position.set(11.5-35.4*.25,0,13.5);kmSat.add(jumbo);jumbo.visible=false;
 
 const FX=fxPool(70);
 // ---- CIA photo room (x=-40) ----
@@ -38,9 +42,8 @@ const surfCard=new THREE.Group(); /* [uji] kartu tak terpakai */
 Object.assign(Y,{y67:NOTXT(),m92:makeYear('92 M'),ekr:NOTXT(),t544:makeYear('544 TON'),mon:makeYear('MONSTER LAUT KASPIA'),y80:NOTXT(),cus:NOTXT(),few:NOTXT(),under:NOTXT()});
 makeMist([{c:V(0,SY,-180),r:[260,50],n:26,s:[40,80],y:[1,8],op:.3,drift:1.5},{c:V(0,SY,40),r:[140,12],n:12,s:[12,22],y:[.3,2.5],op:.14},{c:V(0,SY,-60),r:[380,300],n:24,s:[60,120],y:[70,110],op:.45,drift:3}],{seed:21});
 // ---- shore spot for Opa (Caspian beach) + coastal radar ----
-const SH=V(SE.x-10,SE.y+.35,SE.z-42);
-const rdm=PK.radome();rdm.scale.setScalar(.7);rdm.position.set(SE.x+34,SE.y+.35,SE.z-52);scene.add(rdm);
-const rBeam=mesh(new THREE.CylinderGeometry(.2,4,1,24,1,true).translate(0,.5,0),new THREE.MeshBasicMaterial({color:'#7dffaa',transparent:true,opacity:.2,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}),false,false);rBeam.layers.set(L_FX);scene.add(rBeam);rBeam.visible=false;
+const rdm=PK.radome();rdm.scale.setScalar(.7);rdm.position.copy(RD);   /* [821] di darat, jauh dari ekranoplan (dulu menimpa badannya) */scene.add(rdm);
+const rBeam=mesh(new THREE.CylinderGeometry(.15,2.2,1,24,1,true).translate(0,.5,0),new THREE.MeshBasicMaterial({color:'#7dffaa',transparent:true,opacity:.2,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}),false,false);rBeam.layers.set(L_FX);scene.add(rBeam);rBeam.visible=false;
 // ---- ground-effect diagram under the real wing: compressed-air cushion + arrows + height bar ----
 const cush=mesh(new THREE.BoxGeometry(14,1,10),new THREE.MeshBasicMaterial({color:'#8fd8ff',transparent:true,opacity:.22,depthWrite:false,toneMapped:false}),false,false);cush.layers.set(L_FX);scene.add(cush);cush.visible=false;
 const arM=new THREE.MeshBasicMaterial({color:'#ffd21f',toneMapped:false});const ARR=[...Array(10)].map(()=>{const g=new THREE.Group();g.add(new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,.8,8).translate(0,.4,0),arM));g.add(new THREE.Mesh(new THREE.ConeGeometry(.2,.35,10).translate(0,.95,0),arM));g.traverse(o=>o.layers.set(L_FX));scene.add(g);g.visible=false;return g});
@@ -118,7 +121,8 @@ const IRIS=[[A('bayangkan'),.5],[A('karena',2),.5]];
 const WHIPS=[[A('rahasianya'),1,.36]];
 const FLASHES=[[A('monster',3)+.5,.2,.25]];
 const IMPACTS=[[.05,.05],[A('pesawat',1),.06],[A('raksasa'),.04],[A('ton'),.06],[A('radar'),.04],[A('jatuh'),.09]];
-const kmP=(t,id)=>{id=B(id);const sp=id==='fast'||id==='h1'?28:16;const x=SE.x-60+((t*sp)%160);let y=SE.y+1.6,yaw=0,roll=0;
+const grp0=t=>{let i=0;for(let k=0;k<S.length;k++)if(t>=S[k][0])i=k;const b=B(S[i][1]);while(i>0&&B(S[i-1][1])===b)i--;return S[i][0]};   /* [821] awal kelompok shot: lintasan mengalir, tanpa teleport */
+const kmP=(t,id)=>{id=B(id);const sp=id==='fast'||id==='h1'?28:16;const x=SE.x-40+(t-grp0(t))*sp;let y=SE.y+1.6,yaw=0,roll=0;
   if(id==='turn'){roll=-clamp((t-A('berbelok')+.6)/1.2)*.35;yaw=clamp((t-A('berbelok')+.6)/1.2)*.25}
   if(id==='crash'){const k=clamp((t-A('monster',3))/2.2);roll=-.35-k*.5;y=SE.y+1.6-k*k*3.2;yaw=.25+k*.4}
   return{p:V(x,y,SE.z),yaw,roll}};
@@ -131,41 +135,41 @@ function rig(t){
   let r={fov:40,roll:0,dof:0,focus:null,preset:1,pb:'sea',creep:.0022,pos:V(0,0,0),look:V(0,0,0)};
   const O=(o,a,b,l)=>{r.pos=P3([o.x+a[0],o.y+a[1],o.z+a[2]],[o.x+b[0],o.y+b[1],o.z+b[2]],sp);r.look=V(o.x+l[0],o.y+l[1],o.z+l[2])};
   const K=kmP(t,s.id).p;
+  const FIT=(d0,d1,fov,fill,ly=1,minY)=>{const P=kmP(t,s.id),lk=P.p.clone().add(V(0,ly,0));r.pos=CAM.fit(kmPts(P),lk,d0.clone().lerp(d1,sp),fov,fill);if(minY!=null)r.pos.y=Math.max(r.pos.y,SE.y+minY);r.look=lk;r.fov=fov};   /* [821] objek utuh di frame 9:16 */
   switch(B(s.id)){
     case 'h1': O(K,[-62,1.8,30],[-46,1.4,24],[4,3,0]);r.pos.add(CAM.shake(t,.08,1.3,6));r.fill=1.4;r.fov=46;r.creep=0;r.roll=4-lt*2;break;
     case 'h2': O(K,[34,.6,5],[16,.6,3],[0,2.2,0]);r.pos.add(CAM.shake(t,.1,1.6,7));r.fill=1.4;r.fov=50;r.roll=-5;r.creep=0;break;
     case 'sat': O(kmSat.position,[0,60,1],[0,52,1],[0,0,0]);r.pb='day';r.fov=36;r.creep=0;break;
     case 'room': case 'confused': if(B(s.id)==='room')O(RM,[.35,2.5,2.3],[.25,2.45,1.95],[.02,1.15,-1.8]);else O(RM,[.5,2.1,3.5],[.4,2.05,3.1],[.15,1.3,-1.6]);r.preset=.45;r.pb='golden';r.fill=1.5;r.fov=B(s.id)==='room'?46:48;r.roll=B(s.id)==='confused'?-4:0;break;   /* [821] lebih dekat: foto & analis terbaca */
-    case 'len': O(kmSat.position,[10,6,34],[4,6.6,30],[-2,2,-6]);r.pb='day';r.fov=48;r.creep=0;break;
-    case 'wing': O(K,[14,1,36],[6,.9,31],[0,2.2,0]);r.fill=1.4;r.fov=42;r.focus=K.clone();r.fstop=2.8;break;
-    case 'name': O(K,[40,1.2,40],[26,1.1,44],[0,2.6,0]);r.fill=1.3;r.fov=44;r.roll=3;r.creep=0;break;
-    case 'design': O(kmSat.position,[-6,1.8,14],[-5,1.8,12],[-1,1.6,4]);r.pb='day';r.fov=42;break;
-    case 'skim': O(K,[6,.5,44],[-4,.5,38],[0,2.2,0]);r.pos.add(CAM.shake(t,.05,1.2,5));r.fill=1.4;r.fov=40;r.creep=0;r.roll=Math.sin(t*20)*.4;break;
+    case 'len': {const lk=kmSat.position.clone().add(V(0,2.5,0)),pts=kmPts({p:kmSat.position,yaw:kmSat.rotation.y,roll:0}).concat([kmSat.position.clone().add(V(0,10.5,0))]);r.pos=CAM.fit(pts,lk,V(.3,.2,1).lerp(V(.1,.22,1),sp),48,.82);r.look=lk;r.pb='day';r.fov=48;r.creep=0}break;   /* [821] ekranoplan utuh + label 92 M */
+    case 'wing': FIT(V(1,.5,.95),V(.8,.42,1.05),40,.8);r.creep=0;r.noBokeh=1;break;   /* [821] 3/4 depan-atas: sayap pendek vs badan panjang terbaca */
+    case 'name': FIT(V(.9,.14,1),V(.6,.12,1.1),44,.82);r.roll=3;r.creep=0;break;
+    case 'design': r.pos=P3(DSP.clone().add(V(-1.9,2.3,-5.2)).toArray(),DSP.clone().add(V(-1.7,2.25,-4.6)).toArray(),sp);r.look=DSP.clone().add(V(.6,1.0,4));r.pb='day';r.fov=44;break;   /* [821] perancang di pasir, ekranoplan mengapung di belakangnya */
+    case 'skim': FIT(V(1,.03,.5),V(1,.03,.66),40,.86,1,.45);r.pos.add(CAM.shake(t,.05,1.2,5));r.fill=1.4;r.fov=40;r.creep=0;r.roll=Math.sin(t*20)*.4;break;
     case 'ton': O(K,[-16,12,24],[-10,10,21],[0,1,0]);r.fov=46;r.creep=0;break;
     case 'fast': O(K,[-34,2,12],[-46,2.2,14],[0,1,0]);r.fov=48;r.creep=0;r.roll=Math.sin(t*30)*.6;break;
-    case 'km': O(K,[3.5,.6,5],[3.6,.6,4.2],[3.5,.5,0]);r.fov=36;r.creep=0;break;
+    case 'km': {const P=kmP(t,s.id),dc=V(2,.8,.9).applyEuler(new THREE.Euler(P.roll,P.yaw,0)).add(P.p);r.pos=dc.clone().add(V(lerp(-1.4,1.2,sp),-.15,lerp(9.5,8,sp)));r.look=dc.clone().add(V(0,-.5,0));r.fov=36;r.creep=0;r.focus=dc.clone()}break;   /* [821] huruf KM di badan benar-benar di frame */
     case 'monster': O(K,[16,12,32],[22,13,36],[0,1,0]);r.pb='golden';r.fov=48;r.creep=0;break;
-    case 'turn': O(K,[-22,4,18],[-16,3.6,16],[0,1,0]);r.pb='golden';r.fov=44;r.creep=0;break;
+    case 'turn': FIT(V(-1,.35,.9),V(-.8,.3,1),44,.8);r.pb='golden';r.creep=0;break;
     case 'crash': O(K,[-24,4,22],[-27,4.4,25],[2,.4,0]);r.pb='storm';r.fov=48;r.creep=0;break;
     case 'h3': case 'secret': case 'sial': case 'final1': case 'final2': {const h=HS[B(s.id)];r.pos=P3(SL(h.c).toArray(),SL(h.c1).toArray(),sp);r.look=SL(h.l);r.fov=h.fov;r.roll=h.roll;r.creep=.0012;r.focus=SH.clone().add(V(0,1.6,0));r.fstop=2.2}break;
     case 'cushion': {const k=K;r.pos=k.clone().add(V(lerp(17,14,sp),.75,lerp(7,5.5,sp)));r.look=k.clone().add(V(-1,.55,0));r.fov=40;r.roll=-2;r.creep=0;r.noBokeh=1}break;   /* low, bow-quartering: the gap under the wing */
     case 'radar': {r.pos=K.clone().add(V(lerp(-6,-2,sp),5,30));r.look=K.clone().add(V(2,5,-14));r.fov=46;r.creep=0;r.noBokeh=1;r.roll=-2}break;   /* radar dome in the foreground, its beam sweeps over the low monster */
     case 'game1': {const b=bP(t);r.pos=b.clone().add(V(lerp(-20,-12,sp),lerp(16,12,sp),lerp(22,18,sp)));r.look=b.clone().add(V(2,1,0));r.fov=44;r.creep=0;r.noBokeh=1}break;
-    case 'game2': {const b=bP(t);r.pos=b.clone().add(V(lerp(18,4,sp),1.2,lerp(9,7,sp))).add(CAM.shake(t,.08,1.5,4));r.look=b.clone().add(V(0,1.6,0));r.fov=lerp(50,42,sp);r.roll=-4;r.creep=0;r.noBokeh=1}break;
+    case 'game2': {const b=bP(t);r.pos=b.clone().add(V(lerp(18,10,sp),1.4,lerp(9,8,sp))).add(CAM.shake(t,.08,1.5,4));r.look=b.clone().add(V(2,1.9,0));   /* [821] Opa tetap di frame */r.fov=lerp(50,42,sp);r.roll=-4;r.creep=0;r.noBokeh=1}break;
     default: hostCam(r,O,['secret','cushion','radar','game1','game2'].includes(s.id));r.pb='day';
   }
   switch(s.id){ // [921] sudut kamera sub-shot
-    case 'design': O(kmSat.position,[-6.6,1.9,13.2],[-6.0,1.85,12.2],[-3.6,.65,7.6]);r.fov=44;break;   /* [821] lebih dekat: perancang + cetak biru terbaca; bidik rendah agar wajah di atas caption */
     case 'sat2': O(kmSat.position,[0,30,1],[0,26,1],[0,0,0]);r.fov=36;break;
     case 'len2': O(kmSat.position,[-12.4,41.5,12.6],[-11.4,38.7,12.2],[3.55,0,5.8]);r.fov=48;r.noBokeh=1;break;
-    case 'wing2': O(K,[2,4,14],[1,3.6,12],[0,2.4,0]);r.fov=44;break;
-    case 'skim2': O(K,[10,.35,14],[8,.35,12],[0,.8,0]);r.fov=42;break;
-    case 'cushion2': r.pos=K.clone().add(V(lerp(10,8,sp),.5,lerp(-8,-6.5,sp)));r.look=K.clone().add(V(-1,.55,0));r.fov=40;r.noBokeh=1;break;
-    case 'wing3': O(K,[-8,6,18],[-6,5.6,16],[0,2,0]);r.fov=44;break;
+    case 'wing2': FIT(V(-1,.06,.7),V(-.9,.05,.8),46,.72,1.4,.5);r.noBokeh=1;break;   /* [821] rendah dari belakang: langit kosong di atasnya */
+    case 'skim2': r.pos=K.clone().add(V(lerp(-22,-18,sp),.4,lerp(13,11,sp)));r.look=K.clone().add(V(1,.8,0));r.fov=40;r.noBokeh=1;break;   /* [821] celah lambung–air terbaca */
+    case 'cushion2': r.pos=K.clone().add(V(lerp(-17,-14,sp),.55,lerp(11,9.5,sp)));   /* [821] sisi terang (dulu frame gelap) */r.look=K.clone().add(V(-1,.55,0));r.fov=40;r.noBokeh=1;break;
+    case 'wing3': FIT(V(-.55,.55,1),V(-.4,.5,1),44,.8);break;
     case 'ton2': O(K,[20,3,14],[17,3,12],[0,1.5,0]);r.fov=44;break;
-    case 'radar2': r.pos=K.clone().add(V(-14,3,10));r.look=K.clone().add(V(0,1.5,0));r.fov=44;break;
+    case 'radar2': r.pos=K.clone().add(V(lerp(16,13,sp),4.5,lerp(30,27,sp)));r.look=K.clone().lerp(RD,.22).add(V(0,2.5,0));   /* [821] kubah radar ikut di frame: sinar punya asal */r.fov=44;break;
     case 'confused2': O(RM,[.15,1.75,.6],[.05,1.75,.3],[-.58,1.42,-2.42]);r.fov=42;break;   /* [821] analis pindah ke sisi meja; badan 3D lebih lebar */
-    case 'turn2': O(K,[14,3,16],[11,3,14],[0,1,0]);r.fov=44;break;
+    case 'turn2': FIT(V(1,.28,.8),V(1,.25,.95),44,.78);break;
     case 'crash2': O(K,[30,6,30],[32,6.4,32],[0,.4,0]);r.fov=46;break;
     case 'game1b': {const b=bP(t);r.pos=b.clone().add(V(lerp(-10,-6,sp),4,lerp(12,9,sp)));r.look=b.clone().add(V(1,1,0));r.fov=44}break;
   }
@@ -200,7 +204,7 @@ function ambience(t){const s=shotAt(t).id;const atSea=!['room','confused','secre
   const bid=B(sid);
   const shS=shotAt(t),ltS=t-shS.t0;FX.reset();
   const atSea=!['room','confused'].includes(bid);sea.visible=atSea;if(atSea)sea.userData.waves(t,bid==='crash'?.8:.35);
-  const flying=['h1','h2','wing','name','skim','ton','fast','km','monster','turn','crash','h3','secret','cushion','radar','sial','final1'].includes(bid);km.visible=flying;
+  const flying=['h1','h2','wing','name','skim','ton','fast','km','monster','turn','crash','cushion','radar'].includes(bid);   /* [821] tidak lagi lewat di belakang kepala Opa */km.visible=flying;
   if(flying){const P=kmP(t,bid);km.position.copy(P.p);km.rotation.set(P.roll,P.yaw,0);
     const sc=km.userData.inner.scale.x;const back=bid==='crash'?0:1;for(let j=0;j<22;j++){const q=(t*1.8+j/22)%1;const side=(j%2?1:-1);FX.puff(km.position.clone().add(V(-q*14-2,-1.3+q*.9,side*(1.6+q*4))),.35+q*1.6,.55*(1-q)*back,'#f2f8fa')}
     for(let j=0;j<8;j++){const q=(t*3+j/8)%1;FX.puff(km.position.clone().add(V(28*sc-q*6,1+q*.4,(j%2?1:-1)*1.3)),.2+q*.6,.25*(1-q),'#c8c4bc')}
@@ -219,7 +223,7 @@ function ambience(t){const s=shotAt(t).id;const atSea=!['room','confused','secre
     /* insinyur di belakang meja membolak-balik cetakan foto: bingung mana atas */
     if(bid==='confused'){putC(an[2],RM.x+.82,RM.z-.75,{expr:'worried',armL:[1.35,.22],armR:[1.35,.22],fwdL:.42,fwdR:.42,handL:'fist',handR:'fist',look:-.3},t);
       const a=handPos(an[2],0,V(0,0,0)),b=handPos(an[2],1,V(0,0,0));print.visible=true;redraw(print,{});print.position.copy(a.add(b).multiplyScalar(.5)).add(V(0,.02,.06));print.rotation.set(-.12,0,Math.sin((t-A('untungnya'))*2.2)*1.3)}}
-  if(bid==='design'){putC(an[2],kmSat.position.x-4,kmSat.position.z+8,{expr:'proud',armR:[1.8,.6],handR:'point',armL:[.3,.22],fwdL:.15,handL:'fist',look:1},t,SE.y+.35);
+  if(bid==='design'){putC(an[2],DSP.x,DSP.z,{expr:'proud',armR:[1.8,.6],handR:'point',armL:[.3,.22],fwdL:.15,handL:'fist',look:1},t,DSP.y);
     /* [821] gulungan cetak biru di tangan kiri-layar perancang */const H=handPos(an[2],0,V(0,0,0));roll.visible=true;roll.position.copy(H);roll.rotation.set(.25,0,.35)}
   // cards
   geCard.visible=radarCard.visible=surfCard.visible=false;
