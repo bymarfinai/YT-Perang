@@ -1,3 +1,4 @@
+window.HOST3D=true;   // STANDAR 819: semua tokoh 3D (versi C), termasuk Opa — diambil dari uji 819 (9 Des 2026)
 // 019 — The Thing: the Great Seal carving that bugged the US ambassador (1945–1952).
 //@@SET
 const NOTXT=()=>{const g=new THREE.Group();g.userData.noFit=1;return g}; /* [uji] teks dibuang demi layar bersih */
@@ -25,15 +26,15 @@ const lamps=[-14,0,14].map(dx=>{const l=PK.streetLamp(4.6);l.position.set(EX.x+d
 const vBeam=mesh(new THREE.CylinderGeometry(.15,1.4,1,14,1,true).translate(0,.5,0),new THREE.MeshBasicMaterial({color:'#7dffaa',transparent:true,opacity:.0,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}),false,false);vBeam.layers.set(L_FX);scene.add(vBeam);
 const WIN=V(EX.x+3,6.2,EX.z+.2);
 // ---- people ----
-const kids=[0,1,2].map(()=>{const c=charCard('pioneer',1.3);scene.add(c);return c});
-const amb=charCard('suit',1.85);scene.add(amb);const aide=charCard('admiral',1.85);scene.add(aide);
-const sov=charCard('soviet',1.85);scene.add(sov);const tech=charCard('tech',1.82);scene.add(tech);const op=charCard('soviet',1.8);scene.add(op);
-const sweeper=charCard('officer',1.8);scene.add(sweeper);const ambs=[charCard('suit',1.78),charCard('scholar',1.86),charCard('suit',1.9)];ambs.forEach(c=>scene.add(c));
+const kids=[0,1,2].map(()=>{const c=char3D('pioneer',1.3);scene.add(c);return c});
+const amb=char3D('suit',1.85);scene.add(amb);const aide=char3D('admiral',1.85);scene.add(aide);
+const sov=char3D('soviet',1.85);scene.add(sov);const tech=char3D('tech',1.82);scene.add(tech);const op=char3D('soviet',1.8);scene.add(op);
+const sweeper=char3D('officer',1.8);scene.add(sweeper);const ambs=[char3D('suit',1.78),char3D('scholar',1.86),char3D('suit',1.9)];ambs.forEach(c=>scene.add(c));
 // detektor genggam (tongkat + gelang) untuk petugas penyisir
 const mkWand=(col)=>{const g=new THREE.Group(),m=new THREE.MeshStandardMaterial({color:'#2b2d31',roughness:.5,metalness:.3});g.add(mesh(new THREE.CylinderGeometry(.018,.018,.55,8).translate(0,.275,0),m));g.add(mesh(new THREE.TorusGeometry(.11,.016,8,20).translate(0,.66,0),new THREE.MeshStandardMaterial({color:col,roughness:.4,metalness:.4})));g.add(mesh(new THREE.BoxGeometry(.07,.1,.05).translate(0,.06,0),m));scene.add(g);g.visible=false;return g};
-const wand=mkWand('#8a8d90'),wand2=mkWand('#c9a13a');
+const wand=mkWand('#8a8d90'),wand2=mkWand('#c9a13a');wand.name='wand';wand2.name='wand2';
 // tangga lipat untuk menggantung ukiran
-const sladder=new THREE.Group();{const lm=new THREE.MeshStandardMaterial({map:rep(TX.wood,1,1),color:'#9a7448',roughness:.8});[-1,1].forEach(k=>{[-.22,.22].forEach(x=>{const r=mesh(new THREE.BoxGeometry(.05,1.25,.05).translate(0,.6,0),lm);r.position.set(x,0,k*.28);r.rotation.x=-k*.22;sladder.add(r)})});for(let i=0;i<3;i++)sladder.add(mesh(new THREE.BoxGeometry(.5,.04,.14).translate(0,.3+i*.3,.2-i*.065),lm));sladder.add(mesh(new THREE.BoxGeometry(.52,.05,.3).translate(0,1.2,0),lm))}scene.add(sladder);sladder.visible=false;
+const sladder=new THREE.Group();{const lm=new THREE.MeshStandardMaterial({map:rep(TX.wood,1,1),color:'#9a7448',roughness:.8});[-1,1].forEach(k=>{[-.22,.22].forEach(x=>{const r=mesh(new THREE.BoxGeometry(.05,1.25,.05).translate(0,.6,0),lm);r.position.set(x*1.5,0,k*.28);r.rotation.x=-k*.22;sladder.add(r)})});for(let i=0;i<3;i++)sladder.add(mesh(new THREE.BoxGeometry(.66,.04,.14).translate(0,.3+i*.3,.2-i*.065),lm));sladder.add(mesh(new THREE.BoxGeometry(.52,.05,.3).translate(0,1.2,0),lm))}scene.add(sladder);sladder.visible=false;
 // "tanpa baterai, tanpa kabel": baterai & steker muncul lalu dicoret
 const mkX=()=>{const g=new THREE.Group(),m=new THREE.MeshBasicMaterial({color:'#e23a2e',toneMapped:false,depthTest:false});[-1,1].forEach(k=>{const b=new THREE.Mesh(new THREE.BoxGeometry(.19,.028,.01),m);b.rotation.z=k*Math.PI/4;b.renderOrder=30;g.add(b)});g.traverse(o=>o.layers.set(L_FX));return g};
 const NB=new THREE.Group();scene.add(NB);NB.visible=false;
@@ -158,7 +159,7 @@ function rig(t){
     case 'h2': {const vp=vanAt(t);r.pos=V(vp.x-6.5,2.0,vp.z+5.5).add(CAM.shake(t,.03,1,4));r.look=V(vp.x+6,3.6,vp.z-4.4);r.fov=50;r.pb='night';r.fill=1.6;r.creep=0;r.focus=vp.clone().add(V(0,2,0));r.fstop=2.8;r.roll=4;break}
     case 'y45': {const k=CAM.keys(t,[[s.t0-.3,[EX.x-26,1.2,EX.z+30],[EX.x-6,4,EX.z-4],50,-3],[s.t1+.3,[EX.x-12,9,EX.z+38],[EX.x,6.5,EX.z-6],44,0]]);r.pos=k.pos;r.look=k.look;r.fov=k.fov;r.roll=k.roll}r.pb='golden';r.fov*=1;r.creep=0;r.noBokeh=1;break;   /* low → crane up to the whole residence */
     case 'gift': {const cx=kidX(1,t)+lerp(.2,.55,sp);r.pos=V(cx-.3,1.25,KZ+4.0);r.look=V(cx,.95,KZ);IN();r.fill=1.5;r.fov=54;r.creep=0;r.focus=V(cx,1,KZ)}break;
-    case 'close': {const p=sealCarry(t);r.pos=p.clone().add(V(lerp(.3,.18,sp),.04,lerp(1.25,1.0,sp)));r.look=p;IN();r.fov=36;r.creep=0;r.focus=p;r.fstop=2.8}break;
+    case 'close': {const p=seal2.visible&&seal2.position.y>.3?seal2.position.clone():sealCarry(t);r.pos=p.clone().add(V(lerp(.3,.18,sp),.04,lerp(1.25,1.0,sp)));r.look=p;IN();r.fov=36;r.creep=0;r.focus=p;r.fstop=2.8}break;
     case 'harr': O(V(RM.x,0,KZ),[.4,1.15,3.9],[.6,1.2,3.5],[1.2,1.55,0]);IN();r.fill=1.5;r.fov=42;r.creep=0;r.focus=V(RM.x+1.7,1.6,KZ);r.fstop=2.8;break;
     case 'hang': O(SEALW,[-1.3,-.8,5.6],[-.9,-.7,4.9],[-.3,-.7,0]);IN();r.fov=42;r.creep=0;break;
     case 'xray': O(SEALW,[.5,0,2.6],[.2,0,1.8],[0,0,0]);IN();r.fov=34;r.creep=0;r.dof=.3;r.focus=SEALW.clone();break;
@@ -182,7 +183,7 @@ function rig(t){
     case 'harr2': O(V(RM.x,0,KZ),[1.3,1.4,3.5],[1.2,1.4,3.1],[1.12,1.3,0]);r.fov=46;r.creep=0;break;
     case 'hang2': O(SEALW,[2.6,-1.1,5.2],[2.1,-1.05,4.7],[.2,-.75,0]);r.fov=42;break;
     case 'van2': O(vanAt(t),[4,1.4,4],[3.4,1.5,3.4],[2,1.6,1.4]);r.fov=42;break;
-    case 'talk2': O(RM,[.2,1.6,1.6],[.3,1.6,1.2],[.4,1.6,-2.2]);r.fov=40;break;
+    case 'talk2': O(RM,[.35,1.6,1.9],[.45,1.6,1.5],[.55,1.5,-2.2]);r.fov=44;break;
     case 'sweep2': {const x=swX(t);r.pos=V(lerp(RM.x+3.9,RM.x+3.5,sp),1.6,RM.z-.9);r.look=V((x+RM.x+1.4)/2,1.7,RM.z-4.8);r.fov=52;r.creep=0}break;
     case 'y52b': {const x=t52X(t);r.pos=V(lerp(RM.x-.9,RM.x-.6,sp),2.25,RM.z-2.6);r.look=V(x-.2,1.45,RM.z-4.6);r.fov=44;r.creep=0}break;
     case 'y52c': O(RM,[3.9,1.65,-1.2],[3.6,1.7,-1.6],[1.55,2.15,-5.0]);r.fov=42;r.creep=0;break;
@@ -244,27 +245,30 @@ function ambience(t){const s=shotAt(t).id;const night=NIGHT.includes(s),inRoom=[
   van.position.copy(vanAt(t));van.visible=bid!=='y45';if(beamOn){const a=van.position.clone().add(V(0,2.6,0)),b=WIN;const d=b.clone().sub(a);vBeam.position.copy(a);vBeam.scale.set(1,d.length(),1);vBeam.quaternion.setFromUnitVectors(V(0,1,0),d.clone().normalize());vBeam.material.opacity=.14+Math.sin(t*20)*.05;ringFx(t,a,d.clone().normalize(),4,1.6,'#7dffaa',d.length()*.95)}
   room.userData.lamp.intensity=['quiet'].includes(bid)?8:40;chand.visible=true;
   // people
-  [...kids,amb,aide,sov,tech,op,sweeper,...ambs].forEach(c=>c.visible=false);wand.visible=wand2.visible=sladder.visible=false;chand.visible=bid!=='y52';
-  const setWand=(w,c,sg,a)=>{const ry=c.rotation.y;w.visible=true;w.position.set(c.position.x+Math.cos(ry)*sg*.44+Math.sin(ry)*.06,1.02+Math.abs(Math.sin(a))*.1,c.position.z-Math.sin(ry)*sg*.44+Math.cos(ry)*.06);w.rotation.set(0,ry,-a*sg)};
+  [...kids,amb,aide,sov,tech,op,sweeper,...ambs].forEach(c=>c.visible=false);chair.position.z=RM.z-(bid==='y52'||bid==='sweep'?3.2:3.7);   /* kursi digeser maju saat teknisi lewat, supaya tidak menembus */wand.visible=wand2.visible=sladder.visible=false;chand.visible=bid!=='y52';
+  const setWand=(w,c,sg,a)=>{if(c.userData.c3){w.visible=true;handPos(c,sg>0?1:0,w.position);w.position.y-=.05;w.rotation.set(0,0,-a*sg);return}   /* tongkat sejajar dinding belakang: tidak menusuk dinding */const ry=c.rotation.y;w.visible=true;w.position.set(c.position.x+Math.cos(ry)*sg*.44+Math.sin(ry)*.06,1.02+Math.abs(Math.sin(a))*.1,c.position.z-Math.sin(ry)*sg*.44+Math.cos(ry)*.06);w.rotation.set(0,ry,-a*sg)};
   if(['gift','close','harr'].includes(bid)){ // rombongan masuk membawa ukiran → serah terima → diangkat → jabat tangan
     const walking=kwalk(t)<1&&kwalk(t)>0,g=smoother(seg(t,TG.give+.3,TG.give+1.35)),up=smoother(seg(t,TG.harr-.05,TG.harr+.55)),tk=smoother(seg(t,TG.tanda-.25,TG.tanda+.25)),clap=t>TG.harr?Math.sin(t*16)*.25:0;
-    kids.forEach((k,i)=>{const carry=i>0&&g<.6;putC(k,kidX(i,t),KZ+(i%2)*.06,{expr:i===1?'proud':'grin',step:walking?Math.sin(t*9+i*2)*.6:0,bob:walking?Math.abs(Math.sin(t*9+i*2))*.04:0,armR:carry?[i===1?1.25:.5,.5]:[1.7+clap,1.0],armL:carry?[i===2?1.25:.5,.5]:[1.7-clap,1.0],handR:'open',handL:'open',look:1},t)});
+    kids.forEach((k,i)=>{const carry=i>0&&g<.6;putC(k,kidX(i,t),KZ+(i%2)*.06,{expr:i===1?'proud':'grin',step:walking?Math.sin(t*9+i*2)*.6:0,bob:walking?Math.abs(Math.sin(t*9+i*2))*.04:0,armR:carry?[i===1?.45:.25,.4]:[1.7+clap,1.0],armL:carry?[i===2?.45:.25,.4]:[1.7-clap,1.0],fwdR:carry&&i===1?1.15:clap?.5:0,fwdL:carry&&i===2?1.15:clap?.5:0,handR:'open',handL:'open',look:1},t)});
     const sx=lerp(kidX(0,t)-.85,RM.x+.62,smoother(seg(t,TG.tanda-.55,TG.tanda+.15))),shake=tk>.9?Math.sin(t*13)*.12:0;
-    putC(sov,sx,KZ-.25+tk*.3,{expr:'smirk',step:(walking||(tk>0&&tk<1))?Math.sin(t*9)*.6:0,armR:tk>.5?[1.25+shake,.25]:[.15,.1],handR:'open',look:1},t);
-    putC(amb,RM.x+1.6,KZ,{expr:up>.5&&tk<.5?'proud':'grin',talk:t>TG.tanda&&speaking(t)?.8:0,armR:tk>.5?[1.25+shake,.25]:up>.2?[2.75,.2]:[lerp(1.5,1.1,g),lerp(.3,.9,g)],armL:tk>.5?[.5,1.3]:up>.2?[2.75,.2]:[lerp(1.5,1.1,g),lerp(.3,.9,g)],handR:'open',handL:'open',look:-1},t)}
+    putC(sov,sx,KZ-.25+tk*.3,{expr:'smirk',step:(walking||(tk>0&&tk<1))?Math.sin(t*9)*.6:0,armR:tk>.5?[.5+shake*.6,.3]:[.15,.1],fwdR:tk>.5?.95:0,handR:'open',look:tk>.5?1.4:1},t);
+    putC(amb,RM.x+1.6,KZ,{expr:up>.5&&tk<.5?'proud':'grin',talk:t>TG.tanda&&speaking(t)?.8:0,armR:tk>.5?[.35,.9]:up>.2?[2.95,.08]:[lerp(.3,.4,g),.45],armL:tk>.5?[.5+shake*.6,.3]:up>.2?[2.95,.08]:[lerp(.3,.4,g),.45],fwdR:tk>.5?.35:up>.2?0:lerp(.5,1.2,g),fwdL:tk>.5?.95:up>.2?0:lerp(.5,1.2,g),handR:'open',handL:'open',look:tk>.5?-1.4:-1},t);
+    // ukiran benar-benar di tangan: titik tengah kedua tangan pemegang (pelajar → dubes), lalu dikepit saat jabat tangan
+    {const a=V(0,0,0),b=V(0,0,0),c=V(0,0,0),d=V(0,0,0);handPos(kids[1],1,a);handPos(kids[2],0,b);handPos(amb,0,c);handPos(amb,1,d);const kM=a.add(b).multiplyScalar(.5),aM=c.add(d).multiplyScalar(.5);
+     const hand=kM.lerp(aM,smoother(seg(g,.3,.75)));hand.z+=.18-.06*up+.32*Math.sin(Math.PI*Math.min(1,up));hand.y+=up>.2?.45*up:-.02;const side=d.clone().add(V(.24,.06,.14));seal2.position.copy(hand.lerp(side,tk))}   /* saat jabat tangan: ukiran dipegang tangan kanan di samping badan, tidak menempel ke mantel */}
   if(bid==='hang'){const hk=sid==='hang'?smoother(seg(t,TG.hang-.55,TG.hang+.42)):1,away=sid==='hang2'?smoother(seg(t,TG.hang2-.1,TG.hang2+1.2)):0;
     const lx=SEALW.x-.85+away*3.6;sladder.visible=true;sladder.position.set(lx,away>0?.25*Math.min(1,away*6):0,SEALW.z+.75);sladder.rotation.set(0,0,away>0?-.25*Math.min(1,away*6):0);
-    putC(aide,away>0?lx-.45:SEALW.x-.85,SEALW.z+.8,{expr:hk<1?'focus':'proud',step:away>0&&away<1?Math.sin(t*9)*.6:0,armR:away>0?[1.3,.4]:[lerp(2.2,2.7,hk),.3],armL:away>0?[.15,.1]:[lerp(2.2,2.7,hk),.3],handR:'open',handL:'open',look:1},t,away>0?0:.35);
-    putC(amb,SEALW.x+1.15,SEALW.z+.9,{expr:hk<1?'focus':'grin',talk:speaking(t)?.5:0,armL:hk<1?[2.0+Math.sin(t*6)*.25,.5]:[.9,1.6],armR:hk<1?[.15,.1]:[.9,1.6],handL:'point',look:-1},t)}
+    putC(aide,away>0?lx-.58:SEALW.x-.85,away>0?SEALW.z+.8:SEALW.z+1.0,   /* berdiri di anak tangga pertama (z tangga +.25), bukan di dalam rangka tangga */{expr:hk<1?'focus':'proud',step:away>0&&away<1?Math.sin(t*9)*.6:0,armR:away>0?[1.3,.4]:[lerp(2.2,2.7,hk),.3],armL:away>0?[.15,.1]:[lerp(2.2,2.7,hk),.3],handR:'open',handL:'open',look:1},t,away>0?0:.35);
+    putC(amb,SEALW.x+1.15,SEALW.z+1.4,{expr:hk<1?'focus':'grin',talk:speaking(t)?.5:0,armL:hk<1?[2.0+Math.sin(t*6)*.25,.5]:[.9,1.6],armR:hk<1?[.15,.1]:[.9,1.6],handL:'point',look:-1},t)}
   if(bid==='talk'){const ax=RM.x+.55+Math.sin((t-A('barulah'))*1.7)*.35,dir=Math.cos((t-A('barulah'))*1.7)>0?1:-1,ges=Math.sin(t*5)*.35;
-    putC(amb,ax,RM.z-2.2,{expr:'focus',talk:speaking(t)?1:0,step:Math.sin(t*8)*.45,armR:[1.3+ges,.6],armL:[.5-ges*.5,.8],handR:'open',handL:'open',look:dir},t);putC(aide,RM.x+1.95,RM.z-4.0,{expr:'neutral',bob:Math.max(0,Math.sin(t*4))*.03,armL:[.7,1.3],armR:[.7,1.3],look:-1},t);
+    putC(amb,ax,RM.z-1.75,{expr:'focus',talk:speaking(t)?1:0,step:Math.sin(t*8)*.45,armR:[1.3+ges,.6],armL:[.5-ges*.5,.8],handR:'open',handL:'open',look:dir},t);putC(aide,RM.x+1.95,RM.z-4.0,{expr:'neutral',bob:Math.max(0,Math.sin(t*4))*.03,armL:[.7,1.3],armR:[.7,1.3],look:-1},t);
     ringFx(t,V(ax,1.7,RM.z-2.3),V(SEALW.x-ax,SEALW.y-1.7,SEALW.z-RM.z+2.3).normalize(),3,1.2,'#ffd21f',3)}
   if(bid==='sweep'){const x=swX(t),near=Math.max(0,1-Math.abs(x-SEALW.x)/1.0),shrug=smoother(seg(t,A('menemukannya',1),A('menemukannya',1)+.3)),sw=Math.sin(t*5.5)*.45;
     putC(sweeper,x,RM.z-4.3,{expr:shrug>.5?'deadpan':'focus',step:shrug>.5?0:Math.sin(t*8)*.55,bob:shrug>.5?0:Math.abs(Math.sin(t*8))*.03,armR:shrug>.5?[1.1,1.7]:[lerp(1.2,2.3,near)+sw*(1-near),.35],armL:shrug>.5?[1.1,1.7]:[.15,.1],handR:shrug>.5?'open':'fist',handL:'open',look:1},t);
     if(shrug<.5)setWand(wand,sweeper,1,lerp(1.0,-.05,near)+sw*.5*(1-near));if(near>0)wand.position.y+=near*.75;
 }
   if(bid==='y52'){const x=t52X(t),moving=t<TG.y52b-.2||(t>TG.y52b&&t<TG.y52c+.4),hit=smoother(seg(t,A('khusus')-.1,A('khusus')+.3)),sw=Math.sin(t*4.5)*.4;
-    putC(tech,x,RM.z-4.3,{expr:hit>.5?'shock':'focus',step:moving?Math.sin(t*7)*.5:0,bob:moving?Math.abs(Math.sin(t*7))*.03:0,armL:[lerp(1.3,2.35,hit)+sw*(1-hit),.35],armR:[.5,1.2],handL:'fist',handR:'fist',look:-1},t);
+    putC(tech,x,RM.z-4.55,{expr:hit>.5?'shock':'focus',step:moving?Math.sin(t*7)*.5:0,bob:moving?Math.abs(Math.sin(t*7))*.03:0,armL:[lerp(1.3,2.35,hit)+sw*(1-hit),.35],armR:[.5,1.2],handL:'fist',handR:'fist',look:-1},t);
     setWand(wand2,tech,-1,lerp(1.0,-.1,hit)+sw*.5*(1-hit));wand2.position.y+=hit*.8;
     if(hit>.3)ringFx(t,SEALW.clone().add(V(0,0,.25)),V(0,0,1),3,2.2,'#ff5a3a',1.6)}
   if(bid==='found'){putC(tech,RM.x+.5,RM.z-4.1,{expr:'shock',armL:[2.4,.4],handL:'open',look:-1},t)}
