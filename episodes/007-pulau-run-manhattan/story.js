@@ -236,7 +236,7 @@ const SUBJ={
 //   PROP/CHAR = kotak-batas grup yang bertumpuk (deret kendaraan, bangunan latar, benda di dalam tenda/ruang, benda parkir di y −200)
 //   CAM = kamera di dalam kotak-batas grup besar (interior sengaja: tenda, kabin, terowongan; atau grup latar), frame dicek bersih
 //   EDGE = figuran di tepi frame pada shot rapat, bukan subjek
-const QA_OK={'*':["PROP Group@0,6,14 × galleon@-14,-0,16", "CAM  in galleon@-14,-0,16", "CHAR char:dutch17 menembus galleon@24,-0,4", "CHAR char:english17 menembus Group@2,4,4", "CHAR char:english17 menembus galleon@-14,-0,16", "PROP Group@0,0,0 × Group@0,0,0", "PROP Group@0,0,0 × Group@2,4,4", "PROP Group@598,3,0 × Group@602,3,0", "PROP Group@601,3,0 × Group@599,3,0", "PROP galleon@-14,-0,16 × Group@-16,2,16", "PROP galleon@24,-0,4 × galleon@33,-0,11", "PROP galleon@27,-0,6 × galleon@36,-0,13", "PROP galleon@33,-0,11 × galleon@42,-1,18", "PROP galleon@36,-0,13 × galleon@45,-0,20"]};
+const QA_OK={'*':["PROP galleon@24,-0,4 × galleon@33,-0,16", "PROP Group@0,6,14 × galleon@-14,-0,16", "CAM  in galleon@-14,-0,16", "CHAR char:dutch17 menembus galleon@24,-0,4", "CHAR char:english17 menembus Group@2,4,4", "CHAR char:english17 menembus galleon@-14,-0,16", "PROP Group@0,0,0 × Group@0,0,0", "PROP Group@0,0,0 × Group@2,4,4", "PROP Group@598,3,0 × Group@602,3,0", "PROP Group@601,3,0 × Group@599,3,0", "PROP galleon@-14,-0,16 × Group@-16,2,16", "PROP galleon@24,-0,4 × galleon@33,-0,11", "PROP galleon@27,-0,6 × galleon@36,-0,13", "PROP galleon@33,-0,11 × galleon@42,-1,18", "PROP galleon@36,-0,13 × galleon@45,-0,20"]};
 // LIGHT_FIX — cahaya terbaca per shot (tools/qa-light.mjs --fix): key = lampu lembut dari kamera, exp = pengali eksposur
 const LIGHT_FIX={today1:{key:0.8,exp:1},today2:{key:0.8,exp:1},eng2:{key:1.4,exp:1}};
 //@@SFX
@@ -256,7 +256,7 @@ function ambience0(t){return{engine:0,strain:0}}
   const shS=shotAt(t),ltS=t-shS.t0;_sm=0;SMOKE.forEach(m=>m.visible=false);
   waves(t);
   // ships: Dutch fleet sailing in, English ship off Run
-  dutchShips.forEach((s2,i)=>{const k=sid==='voc1'?seg(t,shS.t0,shS.t1):1;s2.position.set(30+i*9-k*6+(i&&['voc2','mono'].includes(sid)?4:0),-.4+Math.sin(t+i)*.12,8+i*7-k*4);s2.rotation.set(0,Math.PI*.8,Math.sin(t*.8+i)*.03);s2.userData.flags.forEach(f=>f.userData.wave(t+i))});
+  dutchShips.forEach((s2,i)=>{const k=sid==='voc1'?seg(t,shS.t0,shS.t1):1;s2.position.set(30+i*9-k*6,-.4+Math.sin(t+i)*.12,8+i*7-k*4+(i&&['voc2','mono'].includes(sid)?5:0));s2.rotation.set(0,Math.PI*.8,Math.sin(t*.8+i)*.03);s2.userData.flags.forEach(f=>f.userData.wave(t+i))});
   engShip.visible=sid!=='quiet';engShip.position.set(-14,-.4+Math.sin(t*1.1)*.12,16);engShip.rotation.set(0,.4,Math.sin(t*.7)*.03);engShip.userData.flags.forEach(f=>f.userData.wave(t));
   engShips2.forEach((s2,i)=>{s2.position.set(NA.x+26+i*12,-.4,NA.z+34+i*6);s2.rotation.set(0,Math.PI*.6,Math.sin(t*.8+i)*.03);s2.userData.flags.forEach(f=>f.userData.wave(t+i));s2.visible=['capture','na1','na2','world'].includes(sid)});
   fort.userData.flag.userData.wave(t);naFort.userData.fN.userData.wave(t);naFort.userData.fE.userData.wave(t);
