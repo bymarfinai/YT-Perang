@@ -2,7 +2,7 @@
   "no": 19,
   "slug": "019-the-thing-great-seal",
   "title": "The Thing: Hadiah Lambang Kayu yang Menyadap Dubes Amerika",
-  "status": "vo-baru",
+  "status": "ready",
   "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
   "duration": null,
   "sources": [
@@ -67,5 +67,12 @@
       0,
       70.27
     ]
+  },
+  "gate": {
+    "score": 8,
+    "subj": "27/27",
+    "clip": 0,
+    "hash": "fff130435c89",
+    "date": "2026-12-09"
   }
 }

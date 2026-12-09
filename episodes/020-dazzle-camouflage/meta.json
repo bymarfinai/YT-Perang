@@ -2,7 +2,7 @@
   "no": 20,
   "slug": "020-dazzle-camouflage",
   "title": "Dazzle Camouflage: Kapal Perang Belang-Belang",
-  "status": "vo-baru",
+  "status": "ready",
   "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
   "duration": null,
   "sources": [
@@ -58,5 +58,12 @@
       71.4,
       132.75
     ]
+  },
+  "gate": {
+    "score": 7,
+    "subj": "26/26",
+    "clip": 0,
+    "hash": "527e83b6f0f4",
+    "date": "2026-12-09"
   }
 }
