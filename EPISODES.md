@@ -55,7 +55,6 @@ Salinan pembanding untuk menguji standar baru (bukan untuk di-upload, tidak dihi
 | 819 | 019 | `819-the-thing-3d-uji` | The Thing: Hadiah Lambang Kayu yang Menyadap Dubes Amerika | built · VO menyusul |  |  |
 | 820 | 020 | `820-dazzle-camouflage-3d-uji` | Dazzle Camouflage: Kapal Perang Belang-Belang | built · VO menyusul |  |  |
 | 821 | 021 | `821-ekranoplan-3d-uji` | Ekranoplan: Monster Laut Kaspia | built · VO menyusul |  |  |
-| 822 | 022 | `822-terowongan-berlin-3d-uji` | Operation Gold: Terowongan Sadap yang Sudah Ketahuan dari Awal | built · VO menyusul |  |  |
 | 902 | 002 | `902-ghost-army-uji` | [UJI] Ghost Army: tank karet yang menipu musuh — standar 001 | ⛔ DITAHAN · ready | 70.7 s |  |
 | 903 | 003 | `903-great-panjandrum-uji` | [UJI] Great Panjandrum: roda roket yang lepas kendali — standar 001 | ⛔ DITAHAN · ready | 70.4 s |  |
 | 904 | 004 | `904-ghost-tape-no-10-uji` | [UJI] Ghost Tape No. 10: Tentara yang Menyerang Pakai Suara Hantu — standar 001 | ⛔ DITAHAN · ready |  |  |
