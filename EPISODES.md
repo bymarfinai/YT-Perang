@@ -1,6 +1,6 @@
 # Daftar Episode
 
-Target: **360 episode** · dibuat: **38** · idea: 0 · script: 0 · voiced: 0 · built: 16 · ready: 22 · rendered: 0 · posted: 0 · ditahan: 2
+Target: **360 episode** · dibuat: **38** · idea: 0 · script: 0 · voiced: 0 · built: 15 · ready: 23 · rendered: 0 · posted: 0 · ditahan: 2
 
 Status: `idea` → `script` → `voiced` → `built` → `ready` → `rendered` → `posted`
 
@@ -28,7 +28,7 @@ Status: `idea` → `script` → `voiced` → `built` → `ready` → `rendered` 
 | 020 | `020-dazzle-camouflage` | Dazzle Camouflage: Kapal Perang Belang-Belang | ready |  |  |
 | 021 | `021-ekranoplan` | Ekranoplan: Monster Laut Kaspia | ready |  |  |
 | 022 | `022-terowongan-berlin` | Operation Gold: Terowongan Sadap yang Sudah Ketahuan dari Awal | ready | 77.5 s |  |
-| 023 | `023-project-stargate` | Project Stargate: Mata-Mata Paranormal Amerika | built · VO menyusul |  |  |
+| 023 | `023-project-stargate` | Project Stargate: Mata-Mata Paranormal Amerika | ready | 72.0 s |  |
 | 024 | `024-battle-of-los-angeles` | Battle of Los Angeles: Perang Lawan Musuh yang Tidak Ada | built · VO menyusul |  |  |
 | 025 | `025-cod-wars` | Cod Wars: Islandia Menang Lawan Angkatan Laut Inggris | built · VO menyusul |  |  |
 | 026 | `026-serangan-umum-1-maret` | Serangan Umum 1 Maret 1949: Enam Jam yang Membungkam Belanda | built · VO menyusul |  |  |
@@ -54,7 +54,6 @@ Salinan pembanding untuk menguji standar baru (bukan untuk di-upload, tidak dihi
 | 817 | 017 | `817-sr71-bokeh` | SR-71 Blackbird: Pesawat yang Sengaja Bocor | uji-bokeh · VO menyusul |  |  |
 | 819 | 019 | `819-the-thing-3d-uji` | The Thing: Hadiah Lambang Kayu yang Menyadap Dubes Amerika | built · VO menyusul |  |  |
 | 820 | 020 | `820-dazzle-camouflage-3d-uji` | Dazzle Camouflage: Kapal Perang Belang-Belang | built · VO menyusul |  |  |
-| 823 | 023 | `823-project-stargate-3d-uji` | Project Stargate: Mata-Mata Paranormal Amerika | built · VO menyusul |  |  |
 | 902 | 002 | `902-ghost-army-uji` | [UJI] Ghost Army: tank karet yang menipu musuh — standar 001 | ⛔ DITAHAN · ready | 70.7 s |  |
 | 903 | 003 | `903-great-panjandrum-uji` | [UJI] Great Panjandrum: roda roket yang lepas kendali — standar 001 | ⛔ DITAHAN · ready | 70.4 s |  |
 | 904 | 004 | `904-ghost-tape-no-10-uji` | [UJI] Ghost Tape No. 10: Tentara yang Menyerang Pakai Suara Hantu — standar 001 | ⛔ DITAHAN · ready |  |  |
