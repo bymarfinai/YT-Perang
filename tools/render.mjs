@@ -3,6 +3,7 @@
 //   npm run render 001                    -> output/001-czech-hedgehog.mp4
 //   npm run render -- 001 002 003         -> several episodes
 //   npm run render:all                    -> every episode with status "ready" that has no MP4 yet
+//                                            (lewati episode uji 800–999 dan yang ⛔ DITAHAN; render tetap bisa per nomor)
 //   npm run preview 001                   -> fast low-res check (540x960, 15 fps)
 //
 // Options:  --from 10 --to 20   render only part of the timeline (seconds)
@@ -24,7 +25,7 @@ import { pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
 import ffmpegPath from 'ffmpeg-static';
 import { launchBrowser as gateBrowser, fullGate, printGate, storyHash, MIN_SCORE } from './gate.mjs';
-import { listEpisodes, resolveEpisode, readMeta, writeMeta, buildEpisode, OUT_DIR, fmtTime } from './lib.mjs';
+import { listEpisodes, resolveEpisode, readMeta, writeMeta, buildEpisode, isTestEpisode, OUT_DIR, fmtTime } from './lib.mjs';
 
 // ---------- args ----------
 const argv = process.argv.slice(2);
@@ -41,10 +42,16 @@ const W = PREVIEW ? 540 : 1080, H = PREVIEW ? 960 : 1920;
 
 let slugs;
 if (opts.all) {
+  const skipped = { uji: [], tahan: [] };
   slugs = listEpisodes().filter(s => {
     const m = readMeta(s);
-    return m.status === 'ready' && (opts.force || !fs.existsSync(path.join(OUT_DIR, s + '.mp4')));
+    if (m.status !== 'ready' || (!opts.force && fs.existsSync(path.join(OUT_DIR, s + '.mp4')))) return false;
+    if (isTestEpisode(s)) { skipped.uji.push(s.slice(0, 3)); return false; }   // salinan uji: bukan untuk di-upload
+    if (m.hold) { skipped.tahan.push(s.slice(0, 3)); return false; }          // ⛔ DITAHAN: jangan di-render massal
+    return true;
   });
+  if (skipped.tahan.length) console.log(`↷ dilewati (⛔ DITAHAN): ${skipped.tahan.join(', ')}  — render manual: npm run render NNN`);
+  if (skipped.uji.length) console.log(`↷ dilewati (episode uji 800–999): ${skipped.uji.length} episode  — render manual: npm run render NNN`);
 } else slugs = positional.map(resolveEpisode);
 slugs = slugs.filter(s => {
   if (!readMeta(s).vo_pending || opts.preview) return true;

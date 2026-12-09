@@ -34,7 +34,7 @@ npm run render 001            # → output\001-czech-hedgehog.mp4
 |---|---|
 | `npm run render 001` | Render satu episode (bisa pakai nomor, misal `1`, atau sebagian nama, misal `hedgehog`) |
 | `npm run render -- 001 002 003` | Render beberapa episode sekaligus |
-| `npm run render:all` | Render **semua** episode berstatus `ready` yang belum punya MP4 |
+| `npm run render:all` | Render **semua** episode produksi berstatus `ready` yang belum punya MP4 (episode uji 800–999 dan yang ⛔ DITAHAN dilewati; render manual pakai nomor) |
 | `npm run preview 001` | Render cepat resolusi rendah (540×960, 15 fps) untuk cek |
 | `npm run render -- 001 --from 20 --to 30` | Render potongan detik 20–30 saja |
 | `npm run render -- 001 --force` | Render ulang walau MP4 sudah ada |
