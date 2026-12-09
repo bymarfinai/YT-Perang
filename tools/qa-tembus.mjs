@@ -3,6 +3,7 @@
 // qa-clip hanya mengecek 1 frame per shot dan mengabaikan dinding ruangan; alat ini mengecek tiap 0,25 dtk:
 //   DINDING  titik badan/benda pegangan keluar dari ruang dalam makeRoom (lewat dinding/panel kayu)
 //   BENDA    titik badan/benda pegangan ada DI DALAM benda padat lain (kursi, meja, peti, kendaraan...)
+//   TOKOH    badan/lengan satu tokoh masuk ke badan tokoh lain (berdiri berimpit)
 //   TANGAN   hanya telapak tangan yang masuk (memegang benda) — dicatat, tidak dihitung gagal
 // Hanya yang terlihat kamera (di dalam frustum) yang dilaporkan. Temuan berurutan digabung jadi rentang waktu.
 // Pengecualian sengaja: const QA_TEMBUS_OK=['tech×desk', ...] di story.js (cocok sebagian dengan teks temuan).
@@ -54,6 +55,10 @@ for (let t = t0; t <= t1; t += step) {
     const rc = new T.Raycaster(), dir = new T.Vector3(.577, .577, .577), out = [];
     const inside = (S, v) => { const l = v.clone().applyMatrix4(S.inv); const sh = S.lb.clone().expandByScalar(-.012); if (!sh.containsPoint(l)) return false; if (S.box) return true;
       const sd = S.m.material.side; S.m.material.side = T.DoubleSide; rc.set(v, dir); rc.far = 50; const h = []; S.m.raycast(rc, h); S.m.material.side = sd; return h.length % 2 === 1; };
+    // 4) tokoh vs tokoh: titik badan/lengan tokoh A di dalam silinder badan (dada+kepala) tokoh B
+    const bodies = actors.filter(a => a.o.userData.c3).map(a => { const bx = new T.Box3().setFromObject(a.o), H = bx.max.y - a.feet; return { a, x: a.o.position.x, z: a.o.position.z, y0: a.feet + .3 * H, y1: a.feet + .9 * H, r: .12 * H }; });
+    for (const A1 of bodies) for (const B1 of bodies) { if (A1 === B1) continue;
+      const k = A1.a.pts.filter(v => v.y > B1.y0 && v.y < B1.y1 && Math.hypot(v.x - B1.x, v.z - B1.z) < B1.r).length; if (k >= 3) out.push('TOKOH ' + A1.a.name + '×' + B1.a.name + ' (' + k + ' titik)'); }
     for (const a of actors) {
       if (!a.pts.length) continue;
       for (const R of rooms) { const loc = a.pts.map(v => v.clone().applyMatrix4(R.inv)); if (!R.full.containsPoint(a.o.position.clone().applyMatrix4(R.inv))) continue;
