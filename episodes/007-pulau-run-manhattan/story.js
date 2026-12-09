@@ -70,10 +70,13 @@ const mill=PK.windmill();mill.position.set(NA.x+24,1.9,NA.z+2);NAH.add(mill);
 const naFort=new THREE.Group();{const st=M(rep(TX.stone,8,1),'#a89c88');[[0,-8,16,1],[0,8,16,1],[-8,0,1,16],[8,0,1,16]].forEach(([x,z,w,d])=>naFort.add(mesh(new THREE.BoxGeometry(w,2.4,d).translate(x,1.2,z),st)));
   [[-8,-8],[8,-8],[-8,8],[8,8]].forEach(([x,z])=>naFort.add(mesh(new THREE.CylinderGeometry(2,2.2,2.8,5).translate(x,1.4,z),st)));naFort.add(mesh(new THREE.CylinderGeometry(.08,.08,8,6).translate(0,4,0),new THREE.MeshStandardMaterial({color:'#5a4a3a'})));
   const fN=PK.flag('nl',2.4,1.5),fE=PK.flag('en',2.4,1.5);fN.position.set(0,7.3,0);fE.position.set(0,7.3,0);naFort.add(fN,fE);naFort.userData={fN,fE};naFort.position.set(NA.x+10,1.9,NA.z+8);NAH.add(naFort)}
-const SKY=new THREE.Group();scene.add(SKY);{const r=rng(77);for(let i=0;i<34;i++){const h=18+r()*55,b=PK.skyscraper({w:4+r()*4,d:4+r()*4,h,tiers:2+Math.floor(r()*2),spire:r()<.15,seed:i});b.position.set(NA.x-34+(i%9)*8+r()*2,1.9,NA.z+12-Math.floor(i/9)*9-r()*2);SKY.add(b)}}
+const SKY=new THREE.Group();scene.add(SKY);   /* Manhattan today: Forma tower kit (gedung) on a street grid */
+{const r=rng(77),rows=[['loft','prewar','loft','prewar','loft','prewar'],['prewar','prewar2','slab','prewar2','prewar','slab'],['prewar2','deco','kaca','deco','kaca','prewar2'],['kaca','deco','prewar2','kaca','deco','kaca']];
+  const st=mesh(new THREE.PlaneGeometry(96,62).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({color:'#3b3d42',roughness:.9}),false,true);st.position.set(NA.x,1.93,NA.z-9);st.userData.noclip=1;SKY.add(st);
+  rows.forEach((row,j)=>row.forEach((k,i)=>{const sl=k==='slab';gedung(k,{pos:[NA.x-37+i*14.8+(r()-.5)*1.5,1.9,NA.z+12-j*13.5],ry:sl?Math.PI/2:(r()<.3?Math.PI/2:0),s:.3+r()*.07+(j>1?.03:0),seed:i+j*6,lit:.42,night:1,hue:['#ffffff','#f4e8da','#e4e9ee','#f6ded0','#ece4d4'][Math.floor(r()*5)],parent:SKY})}))}
 // ---- hook diorama (x=600): two miniature islands swapping places ----
 const DIO=V(600,0,0);const dioMan=new THREE.Group(),dioRun=new THREE.Group();scene.add(dioMan,dioRun);
-{const base=mesh(new THREE.CylinderGeometry(6,6.6,1.6,24),M(rep(TX.stone,6,1),'#8a8f96'));base.position.y=.2;dioMan.add(base);const r=rng(9);for(let i=0;i<14;i++){const b=PK.skyscraper({w:5+r()*5,d:5+r()*5,h:25+r()*60,tiers:2+(i%2),spire:i===3,seed:i+40});b.scale.setScalar(.2);b.position.set((r()-.5)*8,1,(r()-.5)*7);dioMan.add(b)}
+{const base=mesh(new THREE.CylinderGeometry(6,6.6,1.6,24),M(rep(TX.stone,6,1),'#8a8f96'));base.position.y=.2;dioMan.add(base);const dk=['prewar','deco','loft','kaca','prewar2','deco','slab','kaca','prewar'];dk.forEach((k,i)=>gedung(k,{pos:[(i%3-1)*3.1,1,(Math.floor(i/3)-1)*2.9],ry:k==='slab'?Math.PI/2:0,s:.058+(i===4?.012:0),seed:40+i,lit:.12,hue:['#ffffff','#f4e8da','#e4e9ee'][i%3],parent:dioMan}))
   const ri=island(4,1.3,{seed:5,plat:.5});dioRun.add(ri);const pl=PK.palm(3);pl.position.set(.5,1.2,0);dioRun.add(pl);const pl2=PK.palm(2.6);pl2.position.set(-1.2,1.2,.8);dioRun.add(pl2)}
 const stageDeck=new THREE.Group();{const w=new THREE.MeshStandardMaterial({map:rep(TX.wood,4,2),color:'#8a6a44',roughness:.9});stageDeck.add(mesh(new THREE.BoxGeometry(9,.6,5).translate(0,.7,0),w));
   for(let i=0;i<6;i++)stageDeck.add(mesh(new THREE.CylinderGeometry(.15,.15,3,8).translate(-4+i*1.6,-.6,(i%2?2.2:-2.2)),w));stageDeck.position.set(DIO.x+.6,0,15);scene.add(stageDeck)}
@@ -270,7 +273,7 @@ function ambience0(t){return{engine:0,strain:0}}
   nut.rotation.y=t*.6;
   // New Amsterdam → Manhattan
   const modern=['today1','today2'].includes(sid);NAH.visible=!modern;SKY.visible=modern;
-  if(modern){const k=sid==='today1'?smoother(seg(t,shS.t0,shS.t0+1.6)):1;SKY.children.forEach((b,i)=>b.scale.set(1,Math.max(.01,clamp(k*1.4-i*.01)),1))}
+  if(modern){const k=sid==='today1'?smoother(seg(t,shS.t0,shS.t0+1.6)):1;SKY.children.forEach((b,i)=>{const s0=b.userData.s0;if(s0)b.scale.set(s0,s0*Math.max(.01,clamp(k*1.4-i*.01)),s0)})}
   mill.userData.hub.rotation.z=t*.8;
   // diorama swap: hook (Manhattan → Run) and keep (status quo)
   const sw=(()=>{if(sid==='h1')return 0;if(sid==='h2')return smoother(seg(t,shS.t0+.2,shS.t1-.1));if(['keep1','keep2','keep3'].includes(sid))return sid==='keep1'?1-smoother(seg(t,shS.t0+.2,shS.t1)):0;return 1})();
