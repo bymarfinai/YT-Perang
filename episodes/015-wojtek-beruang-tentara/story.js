@@ -214,7 +214,7 @@ function ambience0(t){return{engine:0,strain:0}}
   if(sid==='buy'){put(boy,CP.x-.45,CP.z+.3,{expr:'grin',armR:[1.4,.4],handR:'open',look:1});put(sol[0],CP.x+1.0,CP.z-.3,{expr:t>A('anak')?'grin':'smirk',armL:[1.5,.4],handL:'open',look:-1});put(sol[1],CP.x+1.6,CP.z-1.4,{expr:'grin'})}
   if(sid==='name'){put(sol[0],CP.x+.85,CP.z-.8,{expr:'grin',armL:[1.4,.3],handL:'open',look:-1})}
   if(sid==='play'){put(sol[2],CP.x-.45,CP.z-.2,{expr:t>A('bergulat')?'shock':'grin',armL:[t>A('bergulat')?2.2:.3,.6],armR:[t>A('bergulat')?2.2:.3,.6],look:1});put(sol[0],CP.x+1.0,CP.z-1.2,{expr:'grin',armR:[2.4,1.6],handR:'fist'})}
-  if(sid==='ban'){put(sol[3],DK.x+1.0,DK.z+.2,{expr:'angry',armR:[1.6,.3],handR:'point',look:-1},DK.y);signCard.visible=true;signCard.position.set(DK.x+.1,DK.y+1.4,DK.z-1.4);billboardY(signCard)}else signCard.visible=false;
+  if(sid==='ban'){put(sol[3],DK.x+1.0,DK.z+.2,{expr:'angry',armR:[1.6,.3],handR:'point',look:-1},DK.y+.08);signCard.visible=true;signCard.position.set(DK.x+.1,DK.y+1.4,DK.z-1.4);billboardY(signCard)}else signCard.visible=false;
   if(sid==='nodrop'){put(sol[0],CA.x-2.4,CA.z-.6,{expr:'shock',armL:[2.2,.4],handL:'open',look:1});put(sol[4],CA.x-1.2,CA.z-1.6,{expr:'grin',armR:[2.4,1.6],handR:'fist',look:1})}
   if(sid==='promo'){put(sol[3],CA.x-1.4,CA.z-.4,{expr:'grin',armR:[1.6,.4],handR:'open',look:1});put(sol[2],CA.x+1.8,CA.z-.8,{expr:'grin',armL:[2.6,1.6],handL:'fist'})}
   if(sid==='exile'){put(sol[0],CP.x-1.2,CP.z,{expr:'sad'});put(sol[1],CP.x+.3,CP.z-.8,{expr:'sad'});put(sol[2],CP.x+1.6,CP.z-.2,{expr:'sad'});put(sol[4],CP.x+2.6,CP.z-1.4,{expr:'deadpan'})}

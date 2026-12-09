@@ -288,7 +288,7 @@ function ambience0(t){const sid=shotAt(t).id;return{engine:['lift','strain','pip
   const put=(c,x,z,st,y=0)=>{c.visible=true;c.position.set(x,y,z);billboardY(c);shadowAt(x,z);if(st)redraw(c,{...st,blink:st.blink??blinkAt(t+x)})};
   if(bid==='tycoon')put(tycoon,PR.x-.6,PR.z+.6,{expr:'smirk',armL:[1.4,.4],handL:'point',talk:speaking(t)?+(.3+.6*Math.abs(Math.sin(t*13))).toFixed(1):0});
   if(bid==='watch'){scoutC.visible=true;scoutC.position.set(30.4,2.2,-25.0);billboardY(scoutC);redraw(scoutC,{expr:'stern',armL:[2.6,2.6],armR:[2.6,2.6],blink:false})}
-  if(['press1','press2','quote1','quote2'].includes(bid)){put(spoke,PR.x,PR.z-1.5,{expr:bid.startsWith('quote')?'deadpan':'stern',talk:speaking(t)?+(.3+.6*Math.abs(Math.sin(t*13))).toFixed(1):0,armL:[.4,.3],armR:[.4,.3]});
+  if(['press1','press2','quote1','quote2'].includes(bid)){put(spoke,PR.x,PR.z-1.78,{expr:bid.startsWith('quote')?'deadpan':'stern',talk:speaking(t)?+(.3+.6*Math.abs(Math.sin(t*13))).toFixed(1):0,armL:[.4,.3],armR:[.4,.3]});
     if(bid==='press1'){[[-3.2,2.4],[-1.8,3.4],[1.8,3.4],[3.2,2.4]].forEach(([x,z],i)=>{const c=i?reps[i-1]:rep1;if(c){put(c,PR.x+x,PR.z+z,i?null:{expr:'grin',armR:[2.2,.6],handR:'camera'})}})}}
   // effect cards
   sonarCard.visible=blueCard.visible=machineCard.visible=glomarCard.visible=false;

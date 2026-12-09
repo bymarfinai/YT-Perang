@@ -247,14 +247,14 @@ function ambience0(t){return{engine:0,strain:0}}
   // characters
   [...farm,lbj,aide,...workers].forEach(c=>c.visible=false);signs.forEach(c=>c.visible=false);
   const put=(c,x,z,st,y)=>{c.visible=true;c.position.set(x,y??0,z);billboardY(c);shadowAt(x,z);if(st)redraw(c,{...st,blink:st.blink??blinkAt(t+x)})};
-  if(bid==='protest'){put(farm[0],EU.x-1.2,EU.z-.2,{expr:'angry',armR:[2.8,1.6],handR:'fist'});put(farm[1],EU.x+.3,EU.z-.8,{expr:'angry',armL:[2.6,1.6],handL:'fist',armR:[2.6,1.6],handR:'fist'});put(farm[2],EU.x+1.6,EU.z-.3,{expr:'angry',armL:[2.8,1.6],handL:'open'});
+  if(bid==='protest'){put(farm[0],EU.x-1.2,EU.z-.2,{expr:'angry',armR:[2.8,1.6],handR:'fist'});put(farm[1],EU.x+.35,EU.z-.25,{expr:'angry',armL:[2.6,1.6],handL:'fist',armR:[2.6,1.6],handR:'fist'});put(farm[2],EU.x+1.6,EU.z-.3,{expr:'angry',armL:[2.8,1.6],handL:'open'});
     signs.forEach((sg,i)=>{sg.visible=true;sg.position.set(EU.x+[-1.4,1.8][i],2.2+Math.sin(t*6+i)*.08,EU.z+[-.1,-.2][i]);billboardY(sg)})}
   if(bid==='lbj'){put(lbj,WA.x,WA.z-.7,{expr:t>A('memasang')?'smirk':'stern',armR:[t>A('memasang')?.9:.3,.4],handR:'brush'});put(aide,WA.x+1.3,WA.z-1.2,{expr:'deadpan'})}
   if(bid==='y63')put(lbj,WA.x,WA.z-.7,{expr:'stern'});
   if(bid==='detroit'){put(workers[0],DT.x-2,DT.z+6,{expr:'grin',armR:[2.6,1.6],handR:'fist'});put(workers[1],DT.x+1.6,DT.z+6.6,{expr:'grin',armL:[2.4,1.6],handL:'open'})}
-  if(bid==='transit'){put(workers[0],TK.x-1.6,TK.z+1.2,{expr:'focus',armR:[1.4,.4],handR:'open'});put(workers[1],TK.x+1.8,TK.z-.4,{expr:'grin'})}
-  if(bid==='rip'){put(workers[0],PT.x+2.2,PT.z+.2,{expr:'deadpan',armL:[1.6,.8],armR:[1.6,.8]},QY);put(workers[2],PT.x+3.6,PT.z-1.2,{expr:'grin',armR:[2.4,1.6],handR:'fist'},QY)}
-  if(bid==='h2'){put(workers[1],hookPick.position.x+1.8,PT.z-3.2,{expr:'shock',armL:[2.4,.4],handL:'open'},QY)}
+  if(bid==='transit'){put(workers[0],TK.x-2.5,TK.z+1.9,{expr:'focus',armR:[1.4,.4],handR:'open'});put(workers[1],TK.x+2.7,TK.z-.9,{expr:'grin'})}
+  if(bid==='rip'){put(workers[0],PT.x+2.2,PT.z+.2,{expr:'deadpan',armL:[1.6,.8],armR:[1.6,.8]},QY);put(workers[2],PT.x+3.9,PT.z+.9,{expr:'grin',armR:[2.4,1.6],handR:'fist'},QY)}
+  if(bid==='h2'){put(workers[1],hookPick.position.x+2.7,PT.z-3.9,{expr:'shock',armL:[2.4,.4],handL:'open'},QY)}
   // cards
   const show=(card,on,pos,t0,base=1,st)=>{card.visible=on;if(!on)return;card.position.copy(pos);billboardY(card);popCard(card,t,t0,base);if(st)redraw(card,st)};
   const HC=V(3.7,1.9,7.4),CPc=V(3.3,1.0,7.6);

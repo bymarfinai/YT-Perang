@@ -128,7 +128,7 @@ const RC=new THREE.Group();{const red=new THREE.MeshStandardMaterial({color:'#d9
  [[.1,.09],[.1,-.09],[-.1,.09],[-.1,-.09]].forEach(([x,z])=>RC.add(mesh(new THREE.CylinderGeometry(.05,.05,.04,14).rotateX(Math.PI/2).translate(x,.05,z),dk)));RC.add(mesh(new THREE.CylinderGeometry(.003,.003,.2,4).translate(-.12,.22,.05),dk))}
 scene.add(RC);RC.visible=false;
 const REM=new THREE.Group();{REM.add(mesh(new THREE.BoxGeometry(.12,.035,.08),new THREE.MeshStandardMaterial({color:'#5a5f66',roughness:.5})));REM.add(mesh(new THREE.CylinderGeometry(.003,.003,.15,4).translate(.04,.08,0),new THREE.MeshStandardMaterial({color:'#1b1a1c'})));[-.03,.02].forEach(x=>REM.add(mesh(new THREE.CylinderGeometry(.012,.012,.02,10).translate(x,.025,0),new THREE.MeshStandardMaterial({color:'#e8222e'}))))}
-scene.add(REM);REM.visible=false;
+scene.add(REM);REM.visible=false;REM.userData.held=1;
 Object.assign(Y,{cx:NOTXT(),rmt:NOTXT(),y43:makeYear('1943'),m3:NOTXT(),m2:NOTXT(),ton:NOTXT(),t1:NOTXT(),t2:makeYear('PANJANDRUM'),m3b:NOTXT(),y44:NOTXT()});
 //@@STORY
 MUSIC_MODE='comic';PRESET_B='golden';
@@ -401,6 +401,7 @@ function ambience0(t){const q=panjAt(t);const burning=q.fire&&!q.idle&&!q.boom;r
     host.scale.setScalar(Math.max(.05,pop));host.position.set(hp[0],0,hp[1]);hostShadow.position.set(hp[0]+.12,.08,hp[1]);hostShadow.scale.set(1.1*pop,.42*pop,1);
     const talk=speaking(t)?+(.25+.75*Math.abs(Math.sin(t*15.7))).toFixed(1):0;
     redraw(host,{...st,talk,blink:blinkAt(t+1.7),bob:Math.round(Math.sin(t*3)*3),wind:+(Math.sin(t*1.7)*.8).toFixed(2)});billboardY(host)}
+  if((sid==='rc1'||sid==='rc2')&&t<48.4&&window.__H3&&window.__H3.visible){window.__H3.updateMatrixWorld(true);REM.position.copy(handPos(window.__H3,0)).add(V(0,.03,0))}   // remote di telapak tangan Opa 3D
   // ---- big numbers / title ----
   const numFx=(obj,t0,pos,sc,yaw=0)=>{const k=smoother(seg(t,t0-.05,t0+.45));if(k<=0){obj.visible=false;return}obj.position.set(pos[0],pos[1],pos[2]);obj.scale.setScalar(sc);obj.lookAt(camera.position);obj.rotateY(yaw);fitFrame(obj);
     obj.scale.multiplyScalar(lerp(.3,1,k)+Math.sin(Math.PI*k)*.12);obj.position.y-=(1-k)*2.4};

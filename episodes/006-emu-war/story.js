@@ -68,6 +68,7 @@ const RDESK=PK.desk();RDESK.position.set(1.05,0,4.7);RDESK.rotation.y=-.25;scene
 const yardCard=new THREE.Group(); /* [uji] kartu tak terpakai */ const reportCard=new THREE.Group(); /* [uji] kartu tak terpakai */ [yardCard,reportCard].forEach(c=>{c.visible=false;scene.add(c)});
 Object.assign(Y,{dit:NOTXT(),y32:makeYear('1932'),n20:makeYear('20.000 EMU'),n10:NOTXT(),des:NOTXT(),n986:makeYear('986 EMU'),n10b:NOTXT(),p1:makeYear('10 PELURU'),p2:NOTXT()});
 //@@STORY
+window.QA_TEMBUS_OK=['digger×truck30s'];   // sengaja: penembak berdiri DI bak truk (kaki di dalam bak, bukan menembus badan truk)
 MUSIC_MODE='comic';PRESET_B='desert';
 const PROPER=new Set(['australia','barat','mayor','meredith','lewis','desember']);
 const FIX={'meredit':'Meredith','luis':'Lewis'};
@@ -272,7 +273,7 @@ function ambience0(t){const sid=shotAt(t).id;return{engine:['gov','truck1','truc
   const put=(c,x,z,st,y=0)=>{c.visible=true;c.position.set(x,y,z);billboardY(c);if(y<.5)shadowAt(x,z);if(st)redraw(c,{...st,blink:st.blink??blinkAt(t+x)})};
   const gunner=(x,z,st)=>put(dig1,x,z,st);
   if(['h2','gun','b1','jam','b2','wait','sial'].includes(sid)){gunner(2.9,-.5,sid==='jam'||sid==='h2'&&t>A('burung')+1?{expr:'shock',armL:[1.6,.6],armR:[1.4,.8],handL:'open',handR:'open'}:{expr:sid==='wait'?'stern':'grin',armL:[1.4,.3],armR:[1.2,.6],handR:'fist'});
-    if(['b1','b2','wait'].includes(sid))put(dig2,1.8,.1,{expr:'stern',armR:[2.6,2.6],armL:[2.6,2.6]})}
+    if(['b1','b2','wait'].includes(sid))put(dig2,1.75,-.5,{expr:'stern',armR:[2.6,2.6],armL:[2.6,2.6]})}
   if(sid==='crops')put(farmer,-2,-6.5,{expr:'stern',armL:[2.5,.5],handL:'fist',armR:[1.8,.3],handR:'point'});
   if(['major','praise'].includes(sid)){put(major,.4,4.4,{expr:sid==='praise'?'grin':'stern',armR:sid==='major'?[2.6,2.3]:[1.4,.4],handR:sid==='major'?'open':'point',talk:sid==='praise'&&speaking(t)?+(.3+.6*Math.abs(Math.sin(t*13))).toFixed(1):0});
     if(sid==='major'){put(dig1,-1.0,4.0,{expr:'grin',armR:[2.6,2.3]});put(dig2,1.8,4.0,{expr:'stern',armR:[2.6,2.3]})}}

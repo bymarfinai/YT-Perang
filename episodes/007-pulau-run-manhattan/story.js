@@ -256,7 +256,7 @@ function ambience0(t){return{engine:0,strain:0}}
   const shS=shotAt(t),ltS=t-shS.t0;_sm=0;SMOKE.forEach(m=>m.visible=false);
   waves(t);
   // ships: Dutch fleet sailing in, English ship off Run
-  dutchShips.forEach((s2,i)=>{const k=sid==='voc1'?seg(t,shS.t0,shS.t1):1;s2.position.set(30+i*9-k*6,-.4+Math.sin(t+i)*.12,8+i*7-k*4);s2.rotation.set(0,Math.PI*.8,Math.sin(t*.8+i)*.03);s2.userData.flags.forEach(f=>f.userData.wave(t+i))});
+  dutchShips.forEach((s2,i)=>{const k=sid==='voc1'?seg(t,shS.t0,shS.t1):1;s2.position.set(30+i*9-k*6+(i&&['voc2','mono'].includes(sid)?4:0),-.4+Math.sin(t+i)*.12,8+i*7-k*4);s2.rotation.set(0,Math.PI*.8,Math.sin(t*.8+i)*.03);s2.userData.flags.forEach(f=>f.userData.wave(t+i))});
   engShip.visible=sid!=='quiet';engShip.position.set(-14,-.4+Math.sin(t*1.1)*.12,16);engShip.rotation.set(0,.4,Math.sin(t*.7)*.03);engShip.userData.flags.forEach(f=>f.userData.wave(t));
   engShips2.forEach((s2,i)=>{s2.position.set(NA.x+26+i*12,-.4,NA.z+34+i*6);s2.rotation.set(0,Math.PI*.6,Math.sin(t*.8+i)*.03);s2.userData.flags.forEach(f=>f.userData.wave(t+i));s2.visible=['capture','na1','na2','world'].includes(sid)});
   fort.userData.flag.userData.wave(t);naFort.userData.fN.userData.wave(t);naFort.userData.fE.userData.wave(t);
@@ -280,9 +280,9 @@ function ambience0(t){return{engine:0,strain:0}}
   sap.visible=['smug1','smug2'].includes(sid);if(sid==='smug1')sap.position.set(-16,2.4,16);if(sid==='smug2')sap.position.set(-6,4,6);
   // people
   [merchant,captain].forEach(c=>c.visible=false);
-  if(['voc2','mono'].includes(sid)){merchant.visible=true;merchant.position.copy(dutchShips[0].localToWorld(V(-2,2.3,0)));billboardY(merchant);redraw(merchant,{expr:sid==='mono'?'grin':'smirk',armL:[1.6,.5],handL:sid==='mono'?'open':'point',blink:blinkAt(t)})}
-  if(sid==='eng2'){captain.visible=true;captain.position.set(4.6,4,7.4);billboardY(captain);redraw(captain,{expr:'stern',armR:[2.4,2.2],handR:'open',blink:blinkAt(t)})}
-  if(sid==='smug1'){captain.visible=true;captain.position.set(-16.8,2.3,16.6);billboardY(captain);redraw(captain,{expr:'smirk',armL:[1.2,1.6],armR:[1.2,1.6],look:-1})}
+  if(['voc2','mono'].includes(sid)){merchant.visible=true;merchant.position.copy(dutchShips[0].localToWorld(V(-1.2,3.02,0)));billboardY(merchant);redraw(merchant,{expr:sid==='mono'?'grin':'smirk',armL:[1.6,.5],handL:sid==='mono'?'open':'point',blink:blinkAt(t)})}
+  if(sid==='eng2'){captain.visible=true;captain.position.set(5.6,4.03,7.4);billboardY(captain);redraw(captain,{expr:'stern',armR:[2.4,2.2],handR:'open',blink:blinkAt(t)})}
+  if(false&&sid==='smug1'){captain.visible=true;captain.position.set(-16.8,2.3,16.6);   /* 3D: posisi lama ada di dalam lambung kapal (tak terlihat juga di versi 2D) */billboardY(captain);redraw(captain,{expr:'smirk',armL:[1.2,1.6],armR:[1.2,1.6],look:-1})}
   // cards on the diorama stage
   {const on=sid==='treaty';TD.visible=on;if(on){if(!tPaper.userData.d){redraw(treatyCard,{k:1});tPaper.userData.d=1}const k=smoother(seg(t,shS.t0+.5,shS.t0+.9)),u=smoother(seg(t,shS.t0+1.2,shS.t0+1.6));seal.position.set(.1,lerp(1.15,.815,k)+u*.25,.16);wax.visible=k>=1}pop3D(Y.breda,t,shS.t0+.95,TD.localToWorld(V(0,1.12,0)).toArray(),.07,-.3,on)}
   {const on=sid==='crash';bal.userData.setTilt(on?lerp(-.22,.3,smoother(seg(t,shS.t0+.2,shS.t1))):(sid==='gold'?lerp(0,-.22,smoother(seg(t,shS.t0+.2,shS.t0+1.2))):0));pop3D(Y.crash,t,A('runtuh'),[SHOW.x+6,5.2,SHOW.z],.9,0,on)}

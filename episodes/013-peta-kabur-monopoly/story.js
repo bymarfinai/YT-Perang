@@ -225,7 +225,7 @@ function ambience0(t){return{engine:0,strain:0}}
   if(sid==='office'||sid==='mi9'){put(spy,OF.x-1.6,OF.z+.8,{expr:'smirk',armR:[1.6,.4],handR:'point',look:-1});put(boff,OF.x+1.8,OF.z+1.6,{expr:'stern',armL:[1.2,.6]})}
   if(sid==='factory'||sid==='silk')put(spy,PW.x+2,PW.z+1.6,{expr:'grin',armR:[1.6,.4],handR:'point',look:-1});
   if(sid==='charity'||sid==='safe')put(spy,PD.x-1.8,PD.z+1,{expr:sid==='charity'?'smirk':'grin',armR:[1.4,.6],handR:'open',look:1});
-  if(sid==='play'){put(pw1,HU.x-.7,HU.z-1.0,{expr:'grin',armR:[1.2,1.0],handR:'fist'});put(pw2,HU.x+.8,HU.z-1.0,{expr:'smirk',armL:[1.2,1.0],handL:'open'});put(guard,HU.x+2.3,HU.z-1.9,{expr:'grin',armR:[.4,.3],look:-1})}
+  if(sid==='play'){put(pw1,HU.x-.7,HU.z-1.58,{expr:'grin',armR:[1.2,1.0],handR:'fist'});put(pw2,HU.x+.8,HU.z-1.58,{expr:'smirk',armL:[1.2,1.0],handL:'open'});put(guard,HU.x+2.3,HU.z-1.9,{expr:'grin',armR:[.4,.3],look:-1})}
   // cards
   const show=(card,on,pos,t0,base=1,st)=>{card.visible=on;if(!on)return;card.position.copy(pos);billboardY(card);popCard(card,t,t0,base);if(st)redraw(card,st)};
   const HC=V(3.7,1.9,7.4);
