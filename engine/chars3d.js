@@ -104,6 +104,40 @@
       const vz = new THREE.Mesh(new THREE.CylinderGeometry(70, 70, 6, 20, 1, false, -Math.PI / 2, Math.PI), mat('#1b1519'));
       vz.position.set(0, hy - 38, 52); vz.rotation.x = .32; vz.scale.set(1, 1, .7); C.head.add(vz); meshes.push(vz);
       if (L.buttons) P(C.head, new THREE.SphereGeometry(8, 10, 8), L.buttons, 0, hy - 24, 82, 2);
+    } else if (L.hat === 'garrison') {                                 // peci lipat (side cap) memanjang depan-belakang
+      const g1 = P(C.head, new THREE.SphereGeometry(60, 20, 12), h1, 4, hy - 8, 0, 4); g1.scale.set(.66, .44, 1.5); g1.rotation.z = -.2;
+      P(C.head, new THREE.BoxGeometry(6, 10, 150), h2, 4, hy + 14, 0, 0).rotation.z = -.2;
+    } else if (L.hat === 'flatcap') {
+      const cr = P(C.head, new THREE.SphereGeometry(92, 24, 12), h1, 0, hy - 14, 8, 4); cr.scale.set(1.02, .34, 1.1);
+      const br = P(C.head, new THREE.CylinderGeometry(62, 62, 6, 20, 1, false, -Math.PI / 2, Math.PI), h2, 0, hy - 30, 66, 3); br.rotation.x = .14; br.scale.z = .6;
+    } else if (L.hat === 'sunhat' || L.hat === 'widebrim' || L.hat === 'cavalier' || L.hat === 'slouch') {
+      const R = L.hat === 'sunhat' ? 140 : L.hat === 'slouch' ? 130 : 150, tall = L.hat === 'sunhat' ? 0 : L.hat === 'slouch' ? 54 : 64;
+      const brim = P(C.head, new THREE.CylinderGeometry(R, R + 5, 7, 36), h1, 0, hy - 32, 0, 4);
+      if (L.hat === 'cavalier') brim.rotation.z = .26; if (L.hat === 'slouch') brim.rotation.z = -.14;
+      if (L.hat === 'sunhat') { const d = P(C.head, new THREE.SphereGeometry(80, 22, 12, 0, Math.PI * 2, 0, Math.PI / 2), h1, 0, hy - 30, 0, 4); d.scale.y = .62; }
+      else { P(C.head, new THREE.CylinderGeometry(68, 80, tall, 24), h1, 0, hy - 30 + tall / 2, 0, 4); P(C.head, new THREE.SphereGeometry(68, 16, 8), h1, 0, hy - 30 + tall, 0, 0).scale.set(1, .18, 1); }
+      P(C.head, new THREE.CylinderGeometry(81, 81, 14, 24), h2, 0, hy - 22, 0, 0);
+      if (L.hat === 'cavalier') { const fe = P(C.head, new THREE.SphereGeometry(40, 14, 10), '#f4f1ea', -58, hy + 34, -12, 3); fe.scale.set(.34, 1.7, .5); fe.rotation.z = .7; }
+    } else if (L.hat === 'cloche') {
+      const b = P(C.head, new THREE.SphereGeometry(96, 24, 14, 0, Math.PI * 2, 0, Math.PI * .56), h1, 0, -84, 0, 4); b.scale.y = .95;
+      P(C.head, new THREE.CylinderGeometry(98, 108, 8, 28), h1, 0, -66, 0, 3); P(C.head, new THREE.TorusGeometry(93, 6, 8, 28).rotateX(Math.PI / 2), h2, 0, -50, 0, 0);
+    } else if (L.hat === 'fieldcap') {
+      P(C.head, new THREE.CylinderGeometry(86, 84, 44, 28), h1, 0, hy - 8, 0, 4).scale.z = .94; P(C.head, new THREE.CylinderGeometry(86, 86, 14, 28), h2, 0, hy - 26, 0, 0).scale.z = .95;
+      const vz = new THREE.Mesh(new THREE.CylinderGeometry(70, 70, 6, 20, 1, false, -Math.PI / 2, Math.PI), mat(h2)); vz.position.set(0, hy - 34, 54); vz.rotation.x = .3; vz.scale.set(1, 1, .7); C.head.add(vz); meshes.push(vz);
+    } else if (L.hat === 'pith') {
+      const d = P(C.head, new THREE.SphereGeometry(88, 24, 14, 0, Math.PI * 2, 0, Math.PI / 2), h1, 0, hy - 38, 0, 4); d.scale.set(1.12, .8, 1.24);
+      P(C.head, new THREE.CylinderGeometry(116, 122, 5, 32), h1, 0, hy - 40, 0, 3).scale.z = 1.18; P(C.head, new THREE.CylinderGeometry(99, 99, 10, 28), h2, 0, hy - 34, 0, 0).scale.z = 1.2;
+    } else if (L.hat === 'flighthelmet' || L.hat === 'tankhelmet') {    // helm kulit/empuk: menutup ubun-ubun, sisi & telinga, wajah tetap terbuka
+      P(C.head, new THREE.SphereGeometry(91, 24, 12, 0, Math.PI * 2, 0, Math.PI * .3), h1, 0, -92, 0, 4).scale.y = 1.08;
+      P(C.head, new THREE.SphereGeometry(90, 24, 14, Math.PI * .8, Math.PI * 1.4, 0, Math.PI * .64), h1, 0, -92, 0, 4).scale.y = 1.08;
+      if (L.hat === 'tankhelmet') [-38, 0, 38].forEach(x => { const r = new THREE.Mesh(new THREE.TorusGeometry(91, 9, 6, 18, Math.PI * .62).rotateZ(Math.PI * .19).rotateY(Math.PI / 2), mat(h2)); r.position.set(x, -92, 0); r.scale.set(1, 1.08, 1); C.head.add(r); meshes.push(r); });
+      else [-1, 1].forEach(k => P(C.head, new THREE.CylinderGeometry(24, 24, 12, 16).rotateZ(Math.PI / 2), h2, k * 90, -100, 0, 3));
+    } else if (L.hat === 'turban') {
+      P(C.head, new THREE.TorusGeometry(78, 24, 10, 28).rotateX(Math.PI / 2), h1, 0, hy - 40, 0, 4);
+      const t2 = P(C.head, new THREE.TorusGeometry(70, 22, 10, 28).rotateX(Math.PI / 2), h2, 0, hy - 12, -4, 4); t2.rotation.x = -.12;
+      P(C.head, new THREE.SphereGeometry(66, 18, 10), h1, 0, hy + 4, -6, 3).scale.y = .55; P(C.head, new THREE.SphereGeometry(12, 10, 8), '#e3bf55', 0, hy - 22, 98, 2);
+    } else if (L.hat === 'm1') {
+      P(C.head, new THREE.SphereGeometry(100, 24, 14, 0, Math.PI * 2, 0, Math.PI / 2), h1, 0, -62, 0, 4).scale.y = .8; P(C.head, new THREE.TorusGeometry(100, 6, 8, 32).rotateX(Math.PI / 2), h2, 0, -62, 0, 2);
     } else if (L.hat) {                                               // topi lain: gambar 2D-nya dipasang menghadap depan
       const cv = document.createElement('canvas'); cv.width = 400; cv.height = 220; const g = cv.getContext('2d'); g.translate(-(CX - 200), -(TOP - 120));
       YC.drawChar(g, L, { part: 'head', sub: ['hat'] }); const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace;
@@ -111,6 +145,11 @@
       pl.position.set(0, NECK - (TOP - 120) - 55 - (hc + 95), 40); C.head.add(pl); meshes.push(pl);
     }
 
+    if (L.headphones) {                                               // headset 3D: dua mangkuk telinga + bando melengkung
+      [-1, 1].forEach(k => { P(C.head, new THREE.CylinderGeometry(27, 27, 22, 18).rotateZ(Math.PI / 2), '#2b2628', k * 94, -92, 0, 3); P(C.head, new THREE.CylinderGeometry(17, 17, 6, 14).rotateZ(Math.PI / 2), '#4a4245', k * 107, -92, 0, 0); });
+      const band = P(C.head, new THREE.TorusGeometry(97, 7, 8, 28, Math.PI), '#4a4245', 0, -92, 0, 2); band.scale.y = 1.2;
+    }
+    if (L.goggles) [-1, 1].forEach(k => { P(C.head, new THREE.CylinderGeometry(19, 19, 12, 16).rotateX(Math.PI / 2), '#d6aa4e', k * 30, -16, 80, 2).rotation.x = -.35; P(C.head, new THREE.CylinderGeometry(12, 12, 2, 14).rotateX(Math.PI / 2), '#8fc0d9', k * 30, -18, 87, 0).rotation.x = -.35; });
     C.head = HEAD;
     // ---------- gambar wajah/seragam (redraw hanya kalau berubah) ----------
     const noHat = { ...L, hat: null };

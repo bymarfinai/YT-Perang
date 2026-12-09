@@ -245,17 +245,17 @@ function ambience(t){const s=shotAt(t).id;const night=NIGHT.includes(s),inRoom=[
   van.position.copy(vanAt(t));van.visible=bid!=='y45';if(beamOn){const a=van.position.clone().add(V(0,2.6,0)),b=WIN;const d=b.clone().sub(a);vBeam.position.copy(a);vBeam.scale.set(1,d.length(),1);vBeam.quaternion.setFromUnitVectors(V(0,1,0),d.clone().normalize());vBeam.material.opacity=.14+Math.sin(t*20)*.05;ringFx(t,a,d.clone().normalize(),4,1.6,'#7dffaa',d.length()*.95)}
   room.userData.lamp.intensity=['quiet'].includes(bid)?8:40;chand.visible=true;
   // people
-  [...kids,amb,aide,sov,tech,op,sweeper,...ambs].forEach(c=>c.visible=false);wand.visible=wand2.visible=sladder.visible=false;chand.visible=bid!=='y52';
+  [...kids,amb,aide,sov,tech,op,sweeper,...ambs].forEach(c=>c.visible=false);chair.position.z=RM.z-(bid==='y52'?3.2:3.7);   /* kursi digeser maju saat teknisi lewat, supaya tidak menembus */wand.visible=wand2.visible=sladder.visible=false;chand.visible=bid!=='y52';
   const setWand=(w,c,sg,a)=>{if(c.userData.c3){w.visible=true;handPos(c,sg>0?1:0,w.position);w.position.y-=.05;w.rotation.set(0,c.rotation.y,-a*sg);return}const ry=c.rotation.y;w.visible=true;w.position.set(c.position.x+Math.cos(ry)*sg*.44+Math.sin(ry)*.06,1.02+Math.abs(Math.sin(a))*.1,c.position.z-Math.sin(ry)*sg*.44+Math.cos(ry)*.06);w.rotation.set(0,ry,-a*sg)};
   if(['gift','close','harr'].includes(bid)){ // rombongan masuk membawa ukiran → serah terima → diangkat → jabat tangan
     const walking=kwalk(t)<1&&kwalk(t)>0,g=smoother(seg(t,TG.give+.3,TG.give+1.35)),up=smoother(seg(t,TG.harr-.05,TG.harr+.55)),tk=smoother(seg(t,TG.tanda-.25,TG.tanda+.25)),clap=t>TG.harr?Math.sin(t*16)*.25:0;
     kids.forEach((k,i)=>{const carry=i>0&&g<.6;putC(k,kidX(i,t),KZ+(i%2)*.06,{expr:i===1?'proud':'grin',step:walking?Math.sin(t*9+i*2)*.6:0,bob:walking?Math.abs(Math.sin(t*9+i*2))*.04:0,armR:carry?[i===1?.45:.25,.4]:[1.7+clap,1.0],armL:carry?[i===2?.45:.25,.4]:[1.7-clap,1.0],fwdR:carry&&i===1?1.15:clap?.5:0,fwdL:carry&&i===2?1.15:clap?.5:0,handR:'open',handL:'open',look:1},t)});
     const sx=lerp(kidX(0,t)-.85,RM.x+.62,smoother(seg(t,TG.tanda-.55,TG.tanda+.15))),shake=tk>.9?Math.sin(t*13)*.12:0;
     putC(sov,sx,KZ-.25+tk*.3,{expr:'smirk',step:(walking||(tk>0&&tk<1))?Math.sin(t*9)*.6:0,armR:tk>.5?[.5+shake*.6,.3]:[.15,.1],fwdR:tk>.5?.95:0,handR:'open',look:tk>.5?1.4:1},t);
-    putC(amb,RM.x+1.6,KZ,{expr:up>.5&&tk<.5?'proud':'grin',talk:t>TG.tanda&&speaking(t)?.8:0,armR:tk>.5?[.35,.9]:up>.2?[2.75,.2]:[lerp(.3,.4,g),.45],armL:tk>.5?[.5+shake*.6,.3]:up>.2?[2.75,.2]:[lerp(.3,.4,g),.45],fwdR:tk>.5?.35:up>.2?0:lerp(.5,1.2,g),fwdL:tk>.5?.95:up>.2?0:lerp(.5,1.2,g),handR:'open',handL:'open',look:tk>.5?-1.4:-1},t);
+    putC(amb,RM.x+1.6,KZ,{expr:up>.5&&tk<.5?'proud':'grin',talk:t>TG.tanda&&speaking(t)?.8:0,armR:tk>.5?[.35,.9]:up>.2?[2.95,.08]:[lerp(.3,.4,g),.45],armL:tk>.5?[.5+shake*.6,.3]:up>.2?[2.95,.08]:[lerp(.3,.4,g),.45],fwdR:tk>.5?.35:up>.2?0:lerp(.5,1.2,g),fwdL:tk>.5?.95:up>.2?0:lerp(.5,1.2,g),handR:'open',handL:'open',look:tk>.5?-1.4:-1},t);
     // ukiran benar-benar di tangan: titik tengah kedua tangan pemegang (pelajar → dubes), lalu dikepit saat jabat tangan
     {const a=V(0,0,0),b=V(0,0,0),c=V(0,0,0),d=V(0,0,0);handPos(kids[1],1,a);handPos(kids[2],0,b);handPos(amb,0,c);handPos(amb,1,d);const kM=a.add(b).multiplyScalar(.5),aM=c.add(d).multiplyScalar(.5);
-     const hand=kM.lerp(aM,smoother(seg(g,.3,.75)));hand.z+=.07;hand.y+=up>.2?.3*up:-.02;seal2.position.copy(hand.lerp(sealCarry(t),tk))}}
+     const hand=kM.lerp(aM,smoother(seg(g,.3,.75)));hand.z+=.07+.05*up;hand.y+=up>.2?.3*up:-.02;seal2.position.copy(hand.lerp(sealCarry(t),tk))}}
   if(bid==='hang'){const hk=sid==='hang'?smoother(seg(t,TG.hang-.55,TG.hang+.42)):1,away=sid==='hang2'?smoother(seg(t,TG.hang2-.1,TG.hang2+1.2)):0;
     const lx=SEALW.x-.85+away*3.6;sladder.visible=true;sladder.position.set(lx,away>0?.25*Math.min(1,away*6):0,SEALW.z+.75);sladder.rotation.set(0,0,away>0?-.25*Math.min(1,away*6):0);
     putC(aide,away>0?lx-.45:SEALW.x-.85,SEALW.z+.8,{expr:hk<1?'focus':'proud',step:away>0&&away<1?Math.sin(t*9)*.6:0,armR:away>0?[1.3,.4]:[lerp(2.2,2.7,hk),.3],armL:away>0?[.15,.1]:[lerp(2.2,2.7,hk),.3],handR:'open',handL:'open',look:1},t,away>0?0:.35);
@@ -268,7 +268,7 @@ function ambience(t){const s=shotAt(t).id;const night=NIGHT.includes(s),inRoom=[
     if(shrug<.5)setWand(wand,sweeper,1,lerp(1.0,-.05,near)+sw*.5*(1-near));if(near>0)wand.position.y+=near*.75;
 }
   if(bid==='y52'){const x=t52X(t),moving=t<TG.y52b-.2||(t>TG.y52b&&t<TG.y52c+.4),hit=smoother(seg(t,A('khusus')-.1,A('khusus')+.3)),sw=Math.sin(t*4.5)*.4;
-    putC(tech,x,RM.z-4.3,{expr:hit>.5?'shock':'focus',step:moving?Math.sin(t*7)*.5:0,bob:moving?Math.abs(Math.sin(t*7))*.03:0,armL:[lerp(1.3,2.35,hit)+sw*(1-hit),.35],armR:[.5,1.2],handL:'fist',handR:'fist',look:-1},t);
+    putC(tech,x,RM.z-4.55,{expr:hit>.5?'shock':'focus',step:moving?Math.sin(t*7)*.5:0,bob:moving?Math.abs(Math.sin(t*7))*.03:0,armL:[lerp(1.3,2.35,hit)+sw*(1-hit),.35],armR:[.5,1.2],handL:'fist',handR:'fist',look:-1},t);
     setWand(wand2,tech,-1,lerp(1.0,-.1,hit)+sw*.5*(1-hit));wand2.position.y+=hit*.8;
     if(hit>.3)ringFx(t,SEALW.clone().add(V(0,0,.25)),V(0,0,1),3,2.2,'#ff5a3a',1.6)}
   if(bid==='found'){putC(tech,RM.x+.5,RM.z-4.1,{expr:'shock',armL:[2.4,.4],handL:'open',look:-1},t)}
