@@ -41,6 +41,7 @@ for (let i = 0; i < shots.length - 1; i++) {
     for (const c of chars) {
       c.updateMatrixWorld(true); const base = c.getWorldPosition(new T.Vector3()); const h = (c.geometry.boundingBox || (c.geometry.computeBoundingBox(), c.geometry.boundingBox)).getSize(new T.Vector3()).y * c.scale.y;
       if (h < .2) continue;
+      if (c.material && c.material.visible === false) continue;   // kartu 2D yang disembunyikan (mis. Opa saat HOST3D)
       const box = new T.Box3().setFromObject(c); if (!fr.intersectsBox(box)) continue;
       // frame edges
       const pts = [new T.Vector3(base.x, box.max.y - .02, base.z), new T.Vector3(base.x, box.min.y + .05, base.z)].map(v => v.project(cam));

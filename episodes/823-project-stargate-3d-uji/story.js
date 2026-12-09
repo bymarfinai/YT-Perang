@@ -1,6 +1,7 @@
-window.HOST3D=true;   // [823] uji STANDAR 001 + 819: semua tokoh 3D (versi C), termasuk Opa
+// [823] uji STANDAR 001 + 819: semua tokoh 3D (versi C), termasuk Opa
 // 023 — Project Stargate: two decades of US "psychic spies" (c. 1978–1995).
 //@@SET
+window.HOST3D=true;   // [823] Opa 3D (STANDAR 819) — harus DI DALAM //@@SET, baris di luar bagian dibuang saat build
 const NOTXT=()=>{const g=new THREE.Group();g.userData.noFit=1;return g}; /* teks dibuang demi layar bersih */
 const boxPts=(...os)=>{const b=new THREE.Box3();os.forEach(o=>{o.updateMatrixWorld(true);b.expandByObject(o)});const o=[];for(const x of [b.min.x,b.max.x])for(const y of [b.min.y,b.max.y])for(const z of [b.min.z,b.max.z])o.push(V(x,y,z));return o};
 const rectPts=(x0,x1,y0,y1,z0,z1)=>{const o=[];for(const x of [x0,x1])for(const y of [y0,y1])for(const z of [z0,z1])o.push(V(x,y,z));return o};
@@ -57,9 +58,28 @@ const sofa=new THREE.Group();sofa.name='sofa';{const sf=STD('#4a6a8a',.85),sf2=S
 sofa.position.set(LV.x,0,LV.z-2.9);scene.add(sofa);
 const rug=mesh(new THREE.BoxGeometry(2.8,.012,2.0),STD('#8a2a3a',.95));rug.position.set(LV.x,.04,LV.z-1.1);rug.userData.noclip=1;scene.add(rug);
 const key=new THREE.Group();key.name='key';{const gm=new THREE.MeshStandardMaterial({color:'#e3bf55',roughness:.3,metalness:.6,emissive:'#3a2a05'});key.add(mesh(new THREE.TorusGeometry(.022,.007,8,16).rotateX(Math.PI/2),gm));key.add(mesh(new THREE.BoxGeometry(.075,.007,.014).translate(.055,0,0),gm));key.add(mesh(new THREE.BoxGeometry(.012,.007,.018).translate(.085,0,.014),gm));
-  key.add(mesh(new THREE.BoxGeometry(.05,.016,.03).translate(-.045,0,0),STD('#1c1a18',.5)))}key.position.set(LV.x+.5,.05,LV.z-2.42);key.rotation.y=.5;scene.add(key);   /* setengah di bawah sofa: penonton lihat, si "orang pintar" tidak */
+  key.add(mesh(new THREE.BoxGeometry(.05,.016,.03).translate(-.045,0,0),STD('#1c1a18',.5)))}key.position.set(LV.x+.08,.05,LV.z-1.75);key.rotation.y=.5;key.scale.setScalar(2);scene.add(key);   /* di karpet, tepat di depan si "orang pintar" — penonton lihat, dia tidak */
 const keyGlint=mesh(new THREE.SphereGeometry(.03,8,6),new THREE.MeshBasicMaterial({color:'#fff2a0',transparent:true,opacity:.0,toneMapped:false}),false,false);keyGlint.position.copy(key.position).add(V(.05,.02,0));scene.add(keyGlint);
-const cushion=new THREE.Group();cushion.name='cushion';cushion.add(mesh(new THREE.SphereGeometry(.34,18,12).scale(1,.47,1).translate(0,.16,0),STD('#b88a3a',.9)));const DK=V(LV.x-.55,0,LV.z-1.0);cushion.position.set(DK.x,0,DK.z-.02);cushion.userData.noclip=1;scene.add(cushion);
+const DK=V(LV.x-.45,0,LV.z-1.05);const stool=new THREE.Group();stool.name='stool';{const w=STD('#7a5434',.8);stool.add(mesh(new THREE.BoxGeometry(.34,.04,.26).translate(0,SEAT-.02,-.04),w));[[-.14,-.15],[.14,-.15],[-.14,.07],[.14,.07]].forEach(([a,b])=>stool.add(mesh(new THREE.BoxGeometry(.035,SEAT-.04,.035).translate(a,(SEAT-.04)/2,b),w)))}stool.position.set(DK.x,0,DK.z);stool.rotation.y=.25;scene.add(stool);
+// motor bebek diparkir di ruang tamu (kunci kontaknya hilang); depan = +x lokal
+const moto=new THREE.Group();moto.name='moto';{const red=STD('#c0302f',.45),blk=STD('#1c1a18',.6),chr=new THREE.MeshStandardMaterial({color:'#c8ccd2',roughness:.25,metalness:.7});
+  [-.62,.62].forEach(x=>{moto.add(mesh(new THREE.TorusGeometry(.27,.065,10,24).translate(x,.33,0),blk));moto.add(mesh(new THREE.CylinderGeometry(.1,.1,.06,14).rotateX(Math.PI/2).translate(x,.33,0),chr))});
+  moto.add(mesh(new THREE.BoxGeometry(.9,.22,.26).translate(-.12,.6,0),red));moto.add(mesh(new THREE.BoxGeometry(.55,.1,.28).translate(-.28,.78,0),blk));moto.add(mesh(new THREE.BoxGeometry(.3,.35,.22).translate(.33,.62,0).rotateZ(0),red));
+  moto.add(mesh(new THREE.CylinderGeometry(.025,.025,.62,8).rotateZ(-.35).translate(.6,.62,0),chr));moto.add(mesh(new THREE.CylinderGeometry(.018,.018,.56,8).rotateX(Math.PI/2).translate(.5,.98,0),chr));
+  moto.add(mesh(new THREE.SphereGeometry(.08,12,10).translate(.66,.88,0),new THREE.MeshStandardMaterial({color:'#fff4c0',emissive:'#5a4a10',roughness:.2})));moto.add(mesh(new THREE.BoxGeometry(.3,.06,.24).translate(-.66,.62,0),red));
+  moto.add(mesh(new THREE.CylinderGeometry(.04,.05,.5,10).rotateZ(Math.PI/2).translate(-.42,.3,.17),chr));moto.add(mesh(new THREE.CylinderGeometry(.03,.03,.02,10).rotateZ(Math.PI/2).translate(.45,.9,.0),blk))}
+moto.position.set(LV.x-1.75,0,LV.z-2.05);moto.rotation.y=-.12;scene.add(moto);
+const bubble=new THREE.Group();bubble.name='bubble';bubble.userData.noclip=1;{const wm=new THREE.MeshBasicMaterial({color:'#fbf8f0'}),ink=new THREE.MeshBasicMaterial({color:'#1a1a1a',side:THREE.BackSide});
+  const blob=(r,sx,sy,x,y)=>{const m=mesh(new THREE.SphereGeometry(r,20,14).scale(sx,sy,.35),wm,false,false);m.position.set(x,y,0);bubble.add(m);const o=mesh(new THREE.SphereGeometry(r*1.06,20,14).scale(sx,sy,.35),ink,false,false);o.position.set(x,y,-.004);bubble.add(o)};
+  blob(.32,1,.72,.0,.0);blob(.15,1,1,-.22,.14);blob(.14,1,1,.24,.12);blob(.05,1,1,-.3,-.32);blob(.03,1,1,-.36,-.42);
+  // [823] ikon kunci 2D (gambar tinta) — kloning 3D kunci terbaca sebagai balok coklat
+  const k2=cardMesh(260,140,.2,(g)=>{g.clearRect(0,0,260,140);g.lineJoin='round';g.lineCap='round';
+    const P=()=>{g.beginPath();g.arc(62,70,38,0,Math.PI*2);g.moveTo(100,70);g.lineTo(232,70);g.moveTo(196,70);g.lineTo(196,102);g.moveTo(222,70);g.lineTo(222,96)};
+    P();g.strokeStyle='#0b0b0b';g.lineWidth=34;g.stroke();P();g.strokeStyle='#ffc21a';g.lineWidth=20;g.stroke();
+    g.beginPath();g.arc(62,70,14,0,Math.PI*2);g.fillStyle='#fbf8f0';g.fill();g.lineWidth=6;g.strokeStyle='#0b0b0b';g.stroke()});
+  k2.position.set(-.04,-.1,.17);redraw(k2,{});k2.name='bkey';bubble.add(k2);
+  const q=cardMesh(120,160,.16,(g)=>{g.clearRect(0,0,120,160);g.font='900 140px Poppins, Arial Black';g.textAlign='center';g.textBaseline='middle';g.lineWidth=14;g.strokeStyle='#0b0b0b';g.strokeText('?',60,86);g.fillStyle='#ffd21f';g.fillText('?',60,86)});q.position.set(.26,-.02,.19);redraw(q,{});q.name='bq';bubble.add(q)}
+bubble.visible=false;scene.add(bubble);
 const incense=new THREE.Group();incense.add(mesh(new THREE.CylinderGeometry(.07,.05,.06,12).translate(0,.06,0),STD('#5a4030',.6)));incense.add(mesh(new THREE.CylinderGeometry(.004,.004,.2,5).translate(0,.16,0),STD('#3a2a1a',.6)));incense.visible=false;
 // ---- barak kayu tua (markas, x=70) ----
 const BX=V(70,0,-10);const bar=formaBarracks();bar.position.copy(BX);scene.add(bar);
@@ -77,7 +97,7 @@ const viewer=char3D('viewer',1.8);scene.add(viewer);const mon=char3D('officer',1
 const sci=char3D('soviet',1.84);scene.add(sci);const sci2=char3D('engineer',1.8);scene.add(sci2);const subj=char3D('worker',1.78);scene.add(subj);
 const eva=[char3D('suit',1.84),char3D('scholar',1.8)];eva.forEach(c=>scene.add(c));
 const DUKUN={coat:['#2f4a3a','#203428'],coatLen:560,hat:null,glasses:false,belt:'#c8a040',boots:['#2a2420','#141110'],pockets:false,scarf:null,strap:null};
-const dukun=char3D(DUKUN,1.74);scene.add(dukun);
+const dukun=char3D(DUKUN,1.74);scene.add(dukun);const beard=mesh(new THREE.ConeGeometry(40,1,10).rotateX(Math.PI).translate(0,-.5,0),new THREE.MeshStandardMaterial({color:'#f2f0ea',roughness:.9}));beard.position.set(0,-170,58);beard.rotation.x=.18;beard.visible=false;dukun.userData.c3.hat.add(beard);
 [viewer,mon,sci,sci2,subj,...eva,dukun].forEach(c=>{c.userData.c3.pose({t:0,st:{}});c.position.set(0,0,0);c.updateMatrixWorld(true);c.userData.ankY=c.userData.c3.legs[0].ft.getWorldPosition(V(0,0,0)).y;c.visible=false});
 // ikat kepala berelektroda (anak dari kepala subjek, ikut gerak kepala)
 const band=new THREE.Group();band.name='band';{const bm=STD('#2a2a30',.5),cm=STD('#c8ccd2',.3);band.add(mesh(new THREE.TorusGeometry(88,9,8,28).rotateX(Math.PI/2),bm));[-.9,-.3,.3,.9].forEach(a=>band.add(mesh(new THREE.SphereGeometry(16,10,8).translate(Math.sin(a)*88,8,Math.cos(a)*88),cm)))}band.position.y=-42;subj.userData.c3.hat.add(band);
@@ -111,7 +131,8 @@ const yrs=cardMesh(640,360,3.4,(g,s)=>{g.clearRect(0,0,640,360);g.textAlign='cen
 // duduk: tokoh 3D di kursi (paha mendatar, betis tegak, telapak di lantai)
 function sitC(c,x,z,st,t,face){putC3(c,x,z,{...st,face:face??0},t,0,true);const C=c.userData.c3;
   C.legs.forEach((l,i)=>{l.th.rotation.set(-1.5,0,(i?-1:1)*.05);l.sh.rotation.x=1.5;l.ft.rotation.x=0});c.updateMatrixWorld(true);
-  const fy=C.legs[0].ft.getWorldPosition(V(0,0,0)).y;c.position.y-=fy-c.userData.ankY;c.updateMatrixWorld(true)}
+  const fy=C.legs[0].ft.getWorldPosition(V(0,0,0)).y;c.position.y-=fy-c.userData.ankY;
+  C.coatM.forEach(mm=>{const pa=mm.geometry.attributes.position,a=pa.array;for(let i=0;i<a.length;i+=3){const y=a[i+1];if(y>=0)continue;a[i+1]=y*.06;a[i+2]+=-y*.78}pa.needsUpdate=true;mm.geometry.computeBoundingSphere()});c.updateMatrixWorld(true)}
 //@@STORY
 MUSIC_MODE='eerie';PRESET_B='day';
 const PROPER=new Set(['amerika','soviet','stargate']);
@@ -149,9 +170,9 @@ const t_hookEnd=A('tahun',2);
 // verdict3 | "operasi intelijen." → 'intelijen' = paper | glide | - | O(V(OF.x+.2,DT2,OF.z-1.05),[.1,.55,.42],[.08,.5, fov36 | paper | 53.53s
 // closed | "Program sekitar dua puluh juta" → 'juta' = PAL | cerita | - | O(BX,[-2.6,1.55,9.4],[-2.2,1.45,8.8],[-.75,.35,6 fov44 | PAL | 55.93s
 // closed2 | "dolar itu pun ditutup." → 'ditutup' = mon | glide | thud,steps | O(BX,[-5.2,1.6,12.2],[-4.8,1.6,11.4],[-3.9,1.15, fov42 | mon | 57.13s
-// game1 | "Bayangkan bayar orang pintar buat cari" → Opa | opa | pop | FIT(rectPts(DK.x-.4,OPL.x+.4,.1,2.05,DK.z-.3,OP… | Opa | -
-// game1b | "kunci motor... dua puluh tahun," → Opa | opa · glide | - | FIT(rectPts(DK.x-.45,key.position.x+.2,0,1.5,ke… | Opa | -
-// game2 | "kuncinya belum ketemu." → Opa | opa | squawk,whoosh | A('belum')-.2,s.t1+.1)),K=key.position.clone(),L | Opa | -
+// game1 | "Bayangkan bayar orang pintar buat cari" → Opa | opa | pop | FIT(rectPts(DK.x-.35,OPL.x+.35,.1,2.05,DK.z-.3,… | Opa | -
+// game1b | "kunci motor... dua puluh tahun," → Opa | opa · glide | - | FIT(rectPts(moto.position.x-1.0,DK.x+.75,0,2.35… | Opa | -
+// game2 | "kuncinya belum ketemu." → Opa | opa | squawk,whoosh | HOSTCAM (Opa) | Opa | -
 // final1 | "Karena kadang," → Opa | opa | - |  | Opa | -
 // final1b | "senjata rahasia paling aneh..." → Opa | opa · glide | - |  | Opa | -
 // final2 | "lahir dari takut ketinggalan." → Opa | opa | - | P3(OL(h.c).toArray(),OL(h.c1).toArray(),sp) | Opa | -
@@ -177,7 +198,7 @@ const OP=V(68.5,0,-2.4);
 const HS={h3:{c:[3.2,1.5,6.4],c1:[2.9,1.5,5.8],l:[-1.5,2.2,-6],fov:44,roll:3},concept:{c:[-3.4,1.6,6.2],c1:[-3.1,1.6,5.6],l:[1.6,2.2,-6],fov:44,roll:-3},
   sial:{c:[3.0,1.6,6.2],c1:[2.7,1.6,5.7],l:[-1.4,2.2,-6],fov:42,roll:-3},final1:{c:[-2.6,1.65,6.4],c1:[-2.3,1.7,5.8],l:[1.3,2.2,-6],fov:42,roll:2},final1b:{c:[-1.6,1.7,4.8],c1:[-1.3,1.75,4.3],l:[.8,2.0,-6],fov:40,roll:1},final2:{c:[1.0,1.85,3.2],c1:[.9,1.85,2.7],l:[.1,1.95,0],fov:36,roll:0}};
 const OL=a=>V(OP.x+a[0],a[1],OP.z+a[2]);
-const OPL=V(LV.x+1.25,0,LV.z-.25);   // Opa di ruang tamu (analogi)
+const OPL=V(LV.x+.62,0,LV.z-.95);   // Opa di ruang tamu (analogi)
 const OPD=V(RM.x+.95,0,RM.z-.35);    // Opa di samping meja sesi (untungnya)
 const P0=V(RM.x-.03,DT+.004,RM.z-1.13),ED=V(RM.x-.2,DT+.004,RM.z-.84);   // kertas sketsa di meja, di bawah tangan kanan penampil
 function rig(t){
@@ -214,9 +235,10 @@ function rig(t){
     case 'verdict3': O(V(OF.x+.2,DT2,OF.z-1.05),[.1,.55,.42],[.08,.5,.36],[0,0,-.02]);IN();r.fov=36;r.creep=0;break;
     case 'closed': O(BX,[-2.6,1.55,9.4],[-2.2,1.45,8.8],[-.75,.35,6.3]);r.pb='golden';r.fill=1.5;r.fov=44;r.creep=0;break;
     case 'closed2': O(BX,[-5.2,1.6,12.2],[-4.8,1.6,11.4],[-3.9,1.15,5.4]);r.pb='golden';r.fill=1.5;r.fov=42;break;
-    case 'game1': FIT(rectPts(DK.x-.4,OPL.x+.4,.1,2.05,DK.z-.3,OPL.z+.2),V((DK.x+OPL.x)/2,1.0,(DK.z+OPL.z)/2),V(.1,.16,1),V(.06,.14,1),40,.95);IN();break;
-    case 'game1b': FIT(rectPts(DK.x-.45,key.position.x+.2,0,1.5,key.position.z-.1,DK.z+.4),V((DK.x+key.position.x)/2,.65,(DK.z+key.position.z)/2),V(.35,.32,1),V(.3,.3,1),42,.84);IN();break;
-    case 'game2': {const k=smoother(seg(t,A('belum')-.2,s.t1+.1)),K=key.position.clone(),L0=V(LV.x+.3,.9,LV.z-1.3);const W0=rectPts(DK.x-.45,OPL.x+.45,0,2.1,key.position.z-.1,OPL.z+.3),C0=CAM.fit(W0,L0,V(.2,.25,1),42,.88);r.look=L0.clone().lerp(K,k);r.pos=P3(C0.toArray(),[LV.x+.55,.55,LV.z-1.55],k);IN();r.fov=lerp(46,34,k);r.creep=0}break;
+    case 'game1': FIT(rectPts(DK.x-.35,OPL.x+.35,.1,2.05,DK.z-.3,OPL.z+.2),V((DK.x+OPL.x)/2,1.05,(DK.z+OPL.z)/2),V(.08,.12,1),V(.05,.1,1),40,.96);IN();break;
+    case 'game1b': FIT(rectPts(moto.position.x-1.0,DK.x+.75,0,2.35,moto.position.z-.3,DK.z+.3),V(DK.x-.65,1.1,DK.z-.5),V(.12,.16,1),V(.08,.14,1),42,.95);IN();break;
+    case 'game2': {const k=smoother(seg(t,A('belum')-.2,s.t1+.1)),K=key.position.clone(),L0=V(LV.x+.3,.9,LV.z-1.3);const W0=rectPts(DK.x-.45,OPL.x+.45,0,2.35,key.position.z-.1,OPL.z+.3),C0=CAM.fit(W0,L0,V(0,.3,1),42,.88);r.look=L0.clone().lerp(K,k);r.pos=C0.clone();IN();r.fov=lerp(46,9,k);   // zoom lensa (bukan dolly) supaya kamera tidak menembus dukun/Opa
+r.creep=0}break;
     case 'h3': case 'concept': case 'sial': case 'final1': case 'final1b': case 'final2': {const h=HS[s.id];r.pos=P3(OL(h.c).toArray(),OL(h.c1).toArray(),sp);r.look=OL(h.l);r.fov=h.fov;r.roll=h.roll;r.pb=s.id==='sial'?'storm':'day';r.creep=.0012;r.focus=OP.clone().add(V(0,1.6,0));r.fstop=2.2}break;
     default: hostCam(r,O,false);
   }
@@ -313,9 +335,11 @@ function ambience(t){const s=B(shotAt(t).id);const vr=['h1','h2','sit','mind','d
   if(bid==='luck'){tgt.visible=true;peaks.visible=true;PINS.forEach(p=>{p.visible=true;p.position.y=.012});paper.visible=true;paper.position.set(DM.x-.12,DT+.004,DM.z+.18);paper.rotation.set(-Math.PI/2,0,.2);redraw(paper,{n:217,m:'big'})}
   // ---- ruang tamu: "orang pintar" mencari kunci motor ----
   const inLV=['game1','game2'].includes(bid);keyGlint.visible=inLV;if(inLV)keyGlint.material.opacity=.35+.35*Math.sin(t*5);
-  if(inLV){const paid=sid==='game1'&&t<A('pintar')+.3;
-    sitC(dukun,DK.x,DK.z,sid==='game1'&&t<A('cari')?{expr:'grin',armR:[.3,-.6],fwdR:paid?1.1:.6,armL:[.2,-.5],fwdL:.6}:{expr:'sleepy',armL:[.35,2.25],fwdL:.75,armR:[.35,2.25],fwdR:.75},t,.25);
-    if(sid==='game1'&&t<A('cari'))hold(cash,dukun,1,V(0,.02,0));
+  if(inLV){const TP=A('bayar')+.45,med=!(sid==='game1'&&t<A('cari')-.1);
+    sitC(dukun,DK.x,DK.z,med?{expr:'sleepy',armL:[2.2,1.6],fwdL:.1,armR:[2.2,1.6],fwdR:.1}:{expr:t>TP?'grin':'smirk',armR:[.3,-.6],fwdR:t>TP-.3?1.05:.5,armL:[.2,-.5],fwdL:.6},t,.25);
+    // jenggot memanjang selama "dua puluh tahun"
+    const yk=clamp((t-A('dua',3))/(A('kuncinya')-A('dua',3)));beard.visible=yk>0;beard.scale.set(1,Math.max(.01,yk)*260,1);
+    bubble.visible=t>A('cari')-.1&&t<A('ketemu')+.4&&bid!=='game2';if(bubble.visible){const hp=dukun.userData.c3.hat.getWorldPosition(V(0,0,0)),pk=backOut(clamp((t-A('cari')+.1)/.35));bubble.position.copy(hp).add(V(.38,.32,.05));bubble.scale.setScalar(Math.max(.05,pk)*1.3);bubble.lookAt(camera.position);const bk=bubble.getObjectByName('bkey');bk.rotation.z=-.15+Math.sin(t*3)*.12;bubble.getObjectByName('bq').visible=Math.sin(t*4)>-.6}
     const yn=bid==='game2'?Math.max(1,Math.min(20,Math.floor(1+19*clamp((t-A('dua',3))/(A('kuncinya')-A('dua',3)))))):(sid==='game1b'?Math.max(1,Math.min(20,Math.floor(1+19*clamp((t-A('dua',3))/(A('kuncinya')-A('dua',3)))))):0);
     yrs.visible=yn>0&&t>A('dua',3);if(yrs.visible){camera.updateMatrixWorld();const dd=2.2,hf=2*dd*Math.tan(THREE.MathUtils.degToRad(camera.fov)/2);yrs.position.copy(camera.position).addScaledVector(V(-.05,.52,.5).unproject(camera).sub(camera.position).normalize(),dd);billboardY(yrs);redraw(yrs,{n:String(yn)});yrs.scale.setScalar(hf*.22/3.4)}
   }else yrs.visible=false;
@@ -325,10 +349,12 @@ function ambience(t){const s=B(shotAt(t).id);const vr=['h1','h2','sit','mind','d
   {let hp=null,st=ST[bid]||'point',cont=false,shot=shS;
    if(HS[sid]||HS[bid])hp=[OP.x,OP.z,0];
    if(bid==='luck')hp=[OPD.x,OPD.z,0];
-   if(inLV){hp=[OPL.x,OPL.z,0];st=sid==='game1'?(t<A('pintar')+.3?{expr:'smirk',armL:[.3,-.5],fwdL:1.0,armR:[.25,.2],handR:'baton',look:-1}:'point'):(sid==='game1b'?FOLD:'shock');cont=sid!=='game1'}
+   if(inLV){hp=[OPL.x,OPL.z,0];st=sid==='game1'?(t<A('bayar')+.45?{expr:'smirk',armL:[.3,-.55],fwdL:t>A('bayar')-.2?1.15:.6,armR:[.25,.2],handR:'baton',look:-1}:FOLD):(sid==='game1b'?FOLD:'shock');cont=sid!=='game1'}
    if(sid==='final1b'){st='open';cont=true}
    if(sid==='luck2')cont=true;
    hostDo(t,shot,!!hp&&sid!=='luck2',st,cont||['final2'].includes(bid),hp||undefined)}
+  // segepok uang: dari tangan Opa ke tangan si orang pintar
+  if(sid==='game1'&&t<A('cari')-.1){const TP=A('bayar')+.45;if(t<TP&&window.__H3)hold(cash,window.__H3,0,V(0,.02,.04));else hold(cash,dukun,1,V(0,.02,.04))}
   // 3D text
   pop3D(Y.sg,t,A('stargate'),[BX.x-2.5,5.0,BX.z+3.5],.62,0,sid==='name2');
   ['y20','y70','y95','usd','rv','tS','tP','tK','mirip'].forEach(k=>Y[k].visible=false);
