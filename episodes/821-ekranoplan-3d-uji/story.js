@@ -15,6 +15,7 @@ const km=PK.ekranoplan({scale:.25});scene.add(km);
 km.updateMatrixWorld(true);const KMB=new THREE.Box3().setFromObject(km);   /* [821] kotak lokal ekranoplan untuk CAM.fit (objek utuh) */
 const kmPts=P=>{const e=new THREE.Euler(P.roll,P.yaw,0),o=[];for(const x of [KMB.min.x,KMB.max.x])for(const y of [KMB.min.y,KMB.max.y])for(const z of [KMB.min.z,KMB.max.z])o.push(V(x,y,z).applyEuler(e).add(P.p));return o};                       // 23 m on screen
 const kmSat=PK.ekranoplan({scale:.25});kmSat.position.set(SE.x+30,SE.y+.05,SE.z-50);   /* [821] mengapung di laut, bukan parkir di pasir */kmSat.rotation.y=.4;scene.add(kmSat);const jumbo=PK.jumboJet({scale:.25});jumbo.position.set(11.5-35.4*.25,0,13.5);kmSat.add(jumbo);jumbo.visible=false;
+{kmSat.remove(jumbo);kmSat.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(kmSat);kmSat.add(jumbo);kmSat.updateMatrixWorld(true);var SATP=[];for(const x of [b.min.x,b.max.x])for(const y of [b.min.y,b.max.y])for(const z of [b.min.z,b.max.z])SATP.push(V(x,y,z));var LENB=new THREE.Box3().setFromObject(kmSat).expandByPoint(kmSat.localToWorld(V(-2,6.8,-10))),LENP=[];for(const x of [LENB.min.x,LENB.max.x])for(const y of [LENB.min.y,LENB.max.y])for(const z of [LENB.min.z,LENB.max.z])LENP.push(V(x,y,z))}   /* [821] titik CAM.fit: foto satelit & banding jumbo */
 
 const FX=fxPool(70);
 // ---- CIA photo room (x=-40) ----
@@ -114,7 +115,7 @@ const S=[[0,'h1'],[A('bukan',1),'h2'],[A('pesawat',1),'h3'],
 const BASE={sat2:'sat',len2:'len',wing2:'wing',skim2:'skim',cushion2:'cushion',wing3:'wing',ton2:'ton',radar2:'radar',confused2:'confused',turn2:'turn',crash2:'crash',game1b:'game1'},B=id=>BASE[id]||id;
 const HOST_SHOTS=['h3','secret','sial','game1','game1b','game2','final1','final2'];
 const FLASH_FWD=['h1']; // hook = klimaks: si monster melesat mepet laut
-const GLIDE={final1:0.8,sat2:.8,len2:.7,wing2:.6,skim2:.6,cushion2:.6,ton2:.7,radar2:.6,confused2:.6,turn2:.7,crash2:.7,game1b:.6};
+const GLIDE={sat2:.8,len2:.7,wing2:.6,skim2:.6,cushion2:.6,ton2:.7,radar2:.6,confused2:.6,turn2:.7,crash2:.7,game1b:.6};
 CAP_HIDE.push([A('sembilan'),A('meter',1,true)],[A('lima'),A('ton',1,true)],[A('monster',2),A('kaspia',2,true)]);
 const DIPS=[[A('tahun',1),'#0b0d14',.25]];
 const IRIS=[[A('bayangkan'),.5],[A('karena',2),.5]];
@@ -139,7 +140,7 @@ function rig(t){
   switch(B(s.id)){
     case 'h1': O(K,[-62,1.8,30],[-46,1.4,24],[4,3,0]);r.pos.add(CAM.shake(t,.08,1.3,6));r.fill=1.4;r.fov=46;r.creep=0;r.roll=4-lt*2;break;
     case 'h2': O(K,[34,.6,5],[16,.6,3],[0,2.2,0]);r.pos.add(CAM.shake(t,.1,1.6,7));r.fill=1.4;r.fov=50;r.roll=-5;r.creep=0;break;
-    case 'sat': O(kmSat.position,[0,60,1],[0,52,1],[0,0,0]);r.pb='day';r.fov=36;r.creep=0;break;
+    case 'sat': {const c=kmSat.position.clone();r.pos=CAM.fit(SATP,c,V(.02,1,.12).lerp(V(.02,1,.08),sp),36,lerp(.62,.7,sp));r.look=c;r.pb='day';r.fov=36;r.creep=0}break;   /* [821] foto satelit: ekranoplan utuh dari atas */
     case 'room': case 'confused': if(B(s.id)==='room')O(RM,[.35,2.5,2.3],[.25,2.45,1.95],[.02,1.15,-1.8]);else O(RM,[.5,2.1,3.5],[.4,2.05,3.1],[.15,1.3,-1.6]);r.preset=.45;r.pb='golden';r.fill=1.5;r.fov=B(s.id)==='room'?46:48;r.roll=B(s.id)==='confused'?-4:0;break;   /* [821] lebih dekat: foto & analis terbaca */
     case 'len': {const lk=kmSat.position.clone().add(V(0,2.5,0)),pts=kmPts({p:kmSat.position,yaw:kmSat.rotation.y,roll:0}).concat([kmSat.position.clone().add(V(0,10.5,0))]);r.pos=CAM.fit(pts,lk,V(.3,.2,1).lerp(V(.1,.22,1),sp),48,.82);r.look=lk;r.pb='day';r.fov=48;r.creep=0}break;   /* [821] ekranoplan utuh + label 92 M */
     case 'wing': FIT(V(1,.5,.95),V(.8,.42,1.05),40,.8);r.creep=0;r.noBokeh=1;break;   /* [821] 3/4 depan-atas: sayap pendek vs badan panjang terbaca */
@@ -160,8 +161,8 @@ function rig(t){
     default: hostCam(r,O,['secret','cushion','radar','game1','game2'].includes(s.id));r.pb='day';
   }
   switch(s.id){ // [921] sudut kamera sub-shot
-    case 'sat2': O(kmSat.position,[0,30,1],[0,26,1],[0,0,0]);r.fov=36;break;
-    case 'len2': O(kmSat.position,[-12.4,41.5,12.6],[-11.4,38.7,12.2],[3.55,0,5.8]);r.fov=48;r.noBokeh=1;break;
+    case 'sat2': {const c=kmSat.position.clone();r.pos=CAM.fit(SATP,c,V(.02,1,.08),36,lerp(.8,.88,sp));r.look=c;r.fov=36}break;
+    case 'len2': {const c=LENB.getCenter(V());r.pos=CAM.fit(LENP,c,V(-.3,1,.3).lerp(V(-.26,1,.26),sp),48,.86);r.look=c;r.fov=48;r.noBokeh=1}break;   /* [821] ekranoplan + jumbo utuh */
     case 'wing2': FIT(V(-1,.06,.7),V(-.9,.05,.8),46,.72,1.4,.5);r.noBokeh=1;break;   /* [821] rendah dari belakang: langit kosong di atasnya */
     case 'skim2': r.pos=K.clone().add(V(lerp(-22,-18,sp),.4,lerp(13,11,sp)));r.look=K.clone().add(V(1,.8,0));r.fov=40;r.noBokeh=1;break;   /* [821] celah lambung–air terbaca */
     case 'cushion2': r.pos=K.clone().add(V(lerp(-17,-14,sp),.55,lerp(11,9.5,sp)));   /* [821] sisi terang (dulu frame gelap) */r.look=K.clone().add(V(-1,.55,0));r.fov=40;r.noBokeh=1;break;
