@@ -72,7 +72,7 @@ export function buildEpisode(slug) {
   const gltf = glb === 'null' ? '' : fs.readFileSync(path.join(ROOT, 'engine', 'three-gltf.iife.min.js'), 'utf8');
   html = html.replace('__GLTF__', () => gltf).replace('__GLB__', () => glb);
   html = html.replace('__STYLE__', () => style);
-  html = html.replace('__ENGAGE__', () => engage).replace('__WORDS__', () => words).replace('__VOICE__', () => voice).replace('__THREE__', () => three).replace('__CHARS__', () => chars).replace('__PROPS__', () => props).replace('__SFX__', () => sfx);
+  html = html.replace('__ENGAGE__', () => engage).replace('__WORDS__', () => words).replace('__VOICE__', () => voice).replace('__THREE__', () => three).replace('__CHARS3D__', () => fs.readFileSync(path.join(ROOT, 'engine', 'chars3d.js'), 'utf8')).replace('__CHARS__', () => chars).replace('__PROPS__', () => props).replace('__SFX__', () => sfx);
   fs.mkdirSync(DIST_DIR, { recursive: true });
   const out = path.join(DIST_DIR, slug + '.html');
   fs.writeFileSync(out, html);
