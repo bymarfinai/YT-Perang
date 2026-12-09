@@ -14,7 +14,12 @@
     const yUp = py => GY - py;                                     // card y (down) → px up from ground
     const grad = new THREE.DataTexture(new Uint8Array([140, 140, 140, 255, 255, 255, 255, 255]), 2, 1, THREE.RGBAFormat);
     grad.needsUpdate = true; grad.minFilter = grad.magFilter = THREE.NearestFilter;
-    const MC = {}, dimC = c => opts.dim ? '#' + new THREE.Color(c).multiplyScalar(opts.dim).getHexString() : c, mat = c0 => { const c = dimC(c0); return MC[c] || (MC[c] = opts.mat === 'std' ? new THREE.MeshStandardMaterial({ color: c, roughness: .82 }) : new THREE.MeshToonMaterial({ color: c, gradientMap: grad, toneMapped: opts.toneMapped !== false })); };
+    // matcap cel: bayangan tetap, tidak ikut lampu adegan (lampu hangat bikin kilau emas di bahan toon)
+    let MCAP = null; if (opts.mat !== 'toon' && opts.mat !== 'std') { const cv = document.createElement('canvas'); cv.width = cv.height = 128; const g = cv.getContext('2d'), im = g.createImageData(128, 128), Lx = -.45, Ly = .55, Lz = .7, ln = Math.hypot(Lx, Ly, Lz);
+      for (let y = 0; y < 128; y++) for (let x = 0; x < 128; x++) { const nx = (x - 63.5) / 63.5, ny = (63.5 - y) / 63.5, r2 = nx * nx + ny * ny, i = (y * 128 + x) * 4; if (r2 > 1) { im.data[i + 3] = 0; continue; }
+        const nz = Math.sqrt(1 - r2), d = (nx * Lx + ny * Ly + nz * Lz) / ln, v = d > .12 ? 236 : 186, rim = r2 > .9 && d < .12 ? -12 : 0; im.data[i] = v + rim; im.data[i + 1] = v - 3 + rim; im.data[i + 2] = v - 6 + rim; im.data[i + 3] = 255; }
+      g.putImageData(im, 0, 0); MCAP = new THREE.CanvasTexture(cv); MCAP.colorSpace = THREE.SRGBColorSpace; }
+    const MC = {}, dimC = c => opts.dim ? '#' + new THREE.Color(c).multiplyScalar(opts.dim).getHexString() : c, mat = c0 => { const c = dimC(c0); return MC[c] || (MC[c] = opts.mat === 'std' ? new THREE.MeshStandardMaterial({ color: c, roughness: .82 }) : (MCAP ? new THREE.MeshMatcapMaterial({ color: c, matcap: MCAP, toneMapped: false }) : new THREE.MeshToonMaterial({ color: c, gradientMap: grad, toneMapped: opts.toneMapped !== false }))); };
     const inkM = new THREE.MeshBasicMaterial({ color: INK, side: THREE.BackSide });
     const meshes = [];
     function P(par, geo, col, x = 0, y = 0, z = 0, hull = 5) {
