@@ -1,3 +1,4 @@
+window.HOST3D=true;   // STANDAR 819: semua tokoh 3D (versi C), termasuk Opa — diambil dari uji 820 (9 Des 2026)
 // 020 — Dazzle camouflage (1917): paint ships to confuse, not to hide.
 //@@SET
 const NOTXT=()=>{const g=new THREE.Group();g.userData.noFit=1;return g}; /* [uji] teks dibuang demi layar bersih */
@@ -22,7 +23,12 @@ const model=PK.warship({kind:'dazzle',seed:3,scale:.009});model.position.set(RM.
 const easel=new THREE.Group();{const wm=new THREE.MeshStandardMaterial({color:'#7a5634',roughness:.7});[[-.4,0],[.4,0],[0,-.4]].forEach(([x,z])=>{const l=mesh(new THREE.BoxGeometry(.06,2.2,.06),wm);l.position.set(x,1.05,z);l.rotation.x=z?.25:-.12;easel.add(l)});
   const cv=mesh(new THREE.PlaneGeometry(1.2,.8),new THREE.MeshStandardMaterial({map:PK.dazzleTex(41),roughness:.8}));cv.position.set(0,1.5,.12);cv.rotation.x=-.12;easel.add(cv)}
 easel.position.set(RM.x-2.4,0,RM.z-1.6);easel.rotation.y=.5;scene.add(easel);
-const artist=charCard('artist',1.85);scene.add(artist);const sch=[charCard('scholar',1.82),charCard('engineer',1.8)];sch.forEach(c=>scene.add(c));const capt=charCard('admiral',1.85);scene.add(capt);
+const artist=char3D('artist',1.85);scene.add(artist);const sch=[char3D('scholar',1.82),char3D('engineer',1.8)];sch.forEach(c=>scene.add(c));const capt=char3D('admiral',1.85);scene.add(capt);
+// kuas pelukis (dipegang sungguhan lewat handPos; nama 'held' supaya ikut dicek qa-tembus)
+const brush=new THREE.Group();brush.name='held-brush';{const wm=new THREE.MeshStandardMaterial({color:'#8a5a2e',roughness:.6}),fm=new THREE.MeshStandardMaterial({color:'#b8b8b8',roughness:.35,metalness:.5}),bm=new THREE.MeshStandardMaterial({color:'#1c1f26',roughness:.8});
+ brush.add(mesh(new THREE.CylinderGeometry(.011,.007,.26,8).translate(0,.13,0),wm));brush.add(mesh(new THREE.CylinderGeometry(.013,.012,.05,8).translate(0,.285,0),fm));brush.add(mesh(new THREE.ConeGeometry(.014,.06,8).rotateX(Math.PI).translate(0,.34,0).scale(1,-1,1).translate(0,.68,0),bm))}
+brush.visible=false;scene.add(brush);
+easel.updateMatrixWorld(true);const CANV=easel.localToWorld(V(0,1.5,.12)),CN=V(Math.sin(.5),0,Math.cos(.5)),CT=V(Math.cos(.5),0,-Math.sin(.5));   /* pusat kanvas, normal & arah datar kanvas */
 // ---- cards ----
 const scopeCard=cardMesh(700,700,2.4,(g,s)=>{g.fillStyle='#0b0d10';g.fillRect(0,0,700,700);g.save();g.beginPath();g.arc(350,350,300,0,7);g.clip();g.fillStyle='#9ab6c8';g.fillRect(0,0,700,350);g.fillStyle='#2b5574';g.fillRect(0,350,700,350);
   const k=s.k||0;g.save();g.translate(350+(k-.5)*80,345);g.scale(s.flip?-1:1,1);const sc=['#f2f0ea','#1c1f26','#5f7fa6'];g.fillStyle='#1c1f26';g.beginPath();g.moveTo(-200,0);g.lineTo(200,0);g.lineTo(180,-40);g.lineTo(-190,-40);g.closePath();g.fill();
@@ -168,7 +174,7 @@ function rig(t){
     case 'h1b': O(D,[-7,2.6,9],[-6,2.6,8],[0,2.5,0]);r.fov=42;break;
     case 'y17b': O(G,[10,2,14],[8,2.2,12],[0,3,0]);r.fov=44;break;
     case 'sink2': O(G,[8,1,9],[7,1.2,8],[0,2,0]);r.fov=44;break;
-    case 'artist2': O(RM,[-.4,1.7,2.4],[-.6,1.7,2],[-1.6,1.5,-.8]);r.fov=40;break;
+    case 'artist2': O(RM,[-.1,1.6,3.6],[-.35,1.6,3.15],[-1.55,1.45,-.9]);r.fov=40;break;   /* [820] mundur: badan 3D lebih lebar dari kartu */
     case 'idea': {const L=TM.clone().add(V(.12,.32,-.25));r.pos=CAM.iso(L,lerp(6,0,sp),22,2.9);r.look=L;r.fov=9}break;
     case 'idea2': {const L=TM.clone().add(V(.12,.32,-.25));r.pos=CAM.iso(L,lerp(3,7,sp),30,1.9);r.look=L;r.fov=9}break;
     case 'paint2': O(PT,[-.6,.3,.9],[-.4,.25,.7],[0,0,0]);r.fov=36;break;
@@ -225,9 +231,17 @@ function ambience(t){const s=shotAt(t).id;const atSea=['h1','y17','hunt','sink',
     for(let j=0;j<14;j++){const q=(t*2+j/14)%1;FX.puff(torp.position.clone().add(V(Math.sin(j*3)*.3,.25+q*.2,2.5+q*9)),.25+q*.7,.75*(1-q),'#f4fbff')}}
   // studio people
   [artist,...sch,capt].forEach(c=>c.visible=false);
-  if(bid==='artist'){putC(artist,RM.x-1.6,RM.z-.8,{expr:'focus',armR:[2.2,1.1],handR:'point',look:-1},t);putC(capt,RM.x+1.8,RM.z-.4,{expr:'deadpan',look:-1},t)}
+  brush.visible=false;
+  if(bid==='artist'){ // pelukis mengecat kanvas (kuas di tangan kiri-layar), lalu menoleh ke kamera sambil mengangkat kuas: "ide terbalik"
+    const T1=A('wilkinson'),turn=smoother(seg(t,T1+.15,T1+.75)),stroke=Math.sin((t-A('lalu'))*5.2)*(1-turn);
+    putC(artist,RM.x-1.42,RM.z-.95,{expr:turn>.5?'grin':'focus',talk:turn>.5&&speaking(t)?.6:0,armL:[lerp(1.45,2.5,turn)+stroke*.12,lerp(.35,.9,turn)],fwdL:lerp(.55,.1,turn)+stroke*.06,handL:'fist',armR:[lerp(.2,.35,turn),lerp(.2,.5,turn)],look:lerp(-1,.6,turn)},t);
+    const hp=handPos(artist,0,V(0,0,0)),tip=CANV.clone().add(CT.clone().multiplyScalar(.28+stroke*.12)).add(V(0,stroke*.08,0)).add(CN.clone().multiplyScalar(.04)),up=hp.clone().add(V(-.05,.45,.05));
+    const aim=tip.lerp(up,turn),dir=aim.clone().sub(hp).normalize();brush.visible=true;brush.position.copy(hp).add(dir.clone().multiplyScalar(-.06));brush.quaternion.setFromUnitVectors(V(0,1,0),dir)}
   if(bid==='paint'){}
-  if(bid==='debate'){putC(sch[0],RM.x-.6,RM.z-1,{expr:'angry',talk:speaking(t)?1:0,armR:[2.3,1],handR:'point',look:1},t);putC(sch[1],RM.x+1.4,RM.z-1,{expr:'smug',armL:[2,.6],handL:'open',look:-1},t)}
+  if(bid==='debate'){ // insinyur masuk dari kanan; ilmuwan menunjuk-nunjuk, insinyur membalas dengan dua tangan terbuka (gestur dihaluskan, tidak lompat)
+    const T0=A('para'),T2=A('seberapa'),inK=smoother(seg(t,T0-.35,T0+.9)),rep=smoother(seg(t,T2+.1,T2+.6)),wag=Math.sin((t-T0)*7)*.18,ges=Math.sin((t-T2)*4.5)*.15;
+    putC(sch[0],RM.x-.6,RM.z-1,{expr:rep>.5?'worried':'angry',talk:speaking(t)&&rep<.5?1:0,armR:[lerp(1.55,.6,rep)+wag*(1-rep),lerp(.5,1.1,rep)],fwdR:lerp(.45,.15,rep),handR:rep>.5?'open':'point',armL:[.2,.2],look:1},t);
+    putC(sch[1],RM.x+lerp(2.6,1.4,inK),RM.z-1,{expr:rep>.5?'smug':'deadpan',step:inK>0&&inK<1?1:0,talk:rep>.5&&speaking(t)?1:0,armL:[lerp(.25,1.25,rep)+ges*rep,lerp(.2,.7,rep)],armR:[lerp(.25,1.25,rep)-ges*rep,lerp(.2,.7,rep)],fwdL:.3*rep,fwdR:.3*rep,handL:'open',handR:'open',look:-1},t)}
   // cards
   const CP=V(3.3,1.0,7.6);
   showC(scopeCard,['h2','scope1','scope2'].includes(bid),CP,t,shS.t0,1,{k:+(((t*.15)%1)).toFixed(2),flip:bid==='scope2'?(Math.floor(t*1.6)%2):0,q:bid==='scope1'?1:bid==='scope2'?2:0});

@@ -2,7 +2,7 @@
   "no": 20,
   "slug": "020-dazzle-camouflage",
   "title": "Dazzle Camouflage: Kapal Perang Belang-Belang",
-  "status": "built",
+  "status": "vo-baru",
   "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
   "duration": null,
   "sources": [
@@ -19,7 +19,6 @@
     "#kapalperang",
     "#shorts"
   ],
-  "vo_pending": true,
   "music": "march",
   "note": "VO menyusul: voice.mp3 = hening, words.json = timing ESTIMASI dari narasi.txt. Saat VO siap: tools/vo-cut.mjs lalu qa:shots, status ready.",
   "fix": {
@@ -50,5 +49,14 @@
   },
   "glb": {
     "mr-020-0": "assets/forma/mr-020-0.glb"
+  },
+  "vo": {
+    "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
+    "model": "eleven_v4",
+    "take": "take-019-020.mp3",
+    "cut": [
+      71.4,
+      132.75
+    ]
   }
 }
