@@ -454,28 +454,40 @@ const REAL_ENV={};function realEnv(kind='day'){if(REAL_ENV[kind])return REAL_ENV
   es.add(new THREE.Mesh(new THREE.SphereGeometry(10,32,16),mt));const pm=new THREE.PMREMGenerator(renderer);REAL_ENV[kind]=pm.fromScene(es,.02).texture;pm.dispose();return REAL_ENV[kind]}
 function NOINK_SHADOW(){scene.traverse(l=>{if(l.isLight&&l.shadow)l.shadow.camera.layers.enable(L_NOINK)})}
 const REAL_LIT=[['#ffc477',1.0],['#ffd9a0',1.5],['#fff1dc',.55],['#d6e4ff',1.15],['#ffb35a',.8]];
-function formaDress(root,o={}){const rnd=rng(o.seed??1),groups=new Map(),inv=new THREE.Matrix4();root.updateMatrixWorld(true);inv.copy(root.matrixWorld).invert();
+/* crease-angle normals for a non-indexed geometry: faces sharing a position average their normals when within `deg` */
+function creaseNormals(geo,deg=40){const P=geo.attributes.position,n=P.count,cos=Math.cos(deg*Math.PI/180),fn=new Float32Array(n*3),a=new THREE.Vector3(),b=new THREE.Vector3(),c=new THREE.Vector3(),map=new Map(),q=v=>Math.round(v*1e4);
+  for(let i=0;i<n;i+=3){a.fromBufferAttribute(P,i);b.fromBufferAttribute(P,i+1);c.fromBufferAttribute(P,i+2);c.sub(b);b.sub(a);c.cross(b).normalize();for(let k=0;k<3;k++){fn[(i+k)*3]=c.x;fn[(i+k)*3+1]=c.y;fn[(i+k)*3+2]=c.z}}
+  for(let i=0;i<n;i++){const k=q(P.getX(i))+','+q(P.getY(i))+','+q(P.getZ(i));let l=map.get(k);if(!l)map.set(k,l=[]);l.push(i)}
+  const out=new Float32Array(n*3);map.forEach(l=>l.forEach(i=>{let x=0,y=0,z=0;const ix=fn[i*3],iy=fn[i*3+1],iz=fn[i*3+2];l.forEach(j=>{const jx=fn[j*3],jy=fn[j*3+1],jz=fn[j*3+2];if(ix*jx+iy*jy+iz*jz>=cos){x+=jx;y+=jy;z+=jz}});const L=Math.hypot(x,y,z)||1;out[i*3]=x/L;out[i*3+1]=y/L;out[i*3+2]=z/L}));
+  geo.setAttribute('normal',new THREE.BufferAttribute(out,3));return geo}
+/* o.smooth = crease angle in degrees (vehicles: smooth curved panels, crisp edges). Nodes named r_<id>_* (Forma kit-kendaraan)
+   stay separate: one Group per <id>, pivot at its centre → root.userData.parts[<id>] (wheels spin on x, props, doors…) */
+function formaDress(root,o={}){const rnd=rng(o.seed??1),groups=new Map(),parts=new Map(),inv=new THREE.Matrix4();root.updateMatrixWorld(true);inv.copy(root.matrixWorld).invert();
   const lit=o.lit??.3,v=new THREE.Vector3(),n=new THREE.Vector3(),meshes=[];root.traverse(m=>{if(m.isMesh)meshes.push(m)});
   meshes.forEach(m=>{const mat=m.material,name=(mat.name||'').toLowerCase().replace(/[^a-z0-9].*$/,'');let geo=(m.geometry.index?m.geometry.toNonIndexed():m.geometry.clone());
-    geo.applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv,m.matrixWorld));geo.computeVertexNormals();
+    geo.applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv,m.matrixWorld));if(o.smooth)creaseNormals(geo,o.smooth);else geo.computeVertexNormals();
     const tx=FORMA_TX[name];if(tx){const P=geo.attributes.position,N=geo.attributes.normal,uv=new Float32Array(P.count*2),sc=tx[1]*(o.texScale??1);
       for(let i=0;i<P.count;i++){v.fromBufferAttribute(P,i);n.fromBufferAttribute(N,i);const ax=Math.abs(n.x),ay=Math.abs(n.y),az=Math.abs(n.z);let a,b;if(ay>ax&&ay>az){a=v.x;b=v.z}else if(ax>az){a=v.z;b=v.y}else{a=v.x;b=v.y}uv[i*2]=a/sc;uv[i*2+1]=b/sc}
       geo.setAttribute('uv',new THREE.BufferAttribute(uv,2))}
-    if(o.real){const P=geo.attributes.position,c=new Float32Array(P.count*3);for(let i=0;i<P.count;i++){const y=P.getY(i),k=.7+.3*THREE.MathUtils.smoothstep(y,0,16);c[i*3]=c[i*3+1]=c[i*3+2]=k}geo.setAttribute('color',new THREE.BufferAttribute(c,3))}
+    if(o.real){const P=geo.attributes.position,c=new Float32Array(P.count*3),soot=o.soot??16;for(let i=0;i<P.count;i++){const y=P.getY(i),k=soot?.7+.3*THREE.MathUtils.smoothstep(y,0,soot):1;c[i*3]=c[i*3+1]=c[i*3+2]=k}geo.setAttribute('color',new THREE.BufferAttribute(c,3))}
     let key=name+'|'+mat.color.getHexString();if(name==='glass')key+=rnd()<lit?'|lit'+(o.real?Math.floor(rnd()*REAL_LIT.length):''):'|dark';
-    if(!groups.has(key))groups.set(key,{mat,name,tx,list:[]});groups.get(key).list.push(geo)});
-  while(root.children.length)root.remove(root.children[0]);const U=root.userData;U.litMats=[];
-  groups.forEach((gr,key)=>{let m;const col=gr.mat.color.clone();if(o.tint&&/plaster|stone|siding|planks/.test(gr.name))col.multiply(new THREE.Color(o.tint));
+    const pm=(m.name||m.parent?.name||'').match(/^r_([a-z0-9]+)_/),G=pm?(parts.get(pm[1])||parts.set(pm[1],new Map()).get(pm[1])):groups;
+    if(!G.has(key))G.set(key,{mat,name,tx,list:[]});G.get(key).list.push(geo)});
+  while(root.children.length)root.remove(root.children[0]);const U=root.userData;U.litMats=[];U.parts={};const MC=new Map();
+  const mk=(gr,key)=>{if(MC.has(key))return MC.get(key);let m;const col=gr.mat.color.clone();if(o.tint&&/plaster|stone|siding|planks/.test(gr.name))col.multiply(new THREE.Color(o.tint));
     if(gr.name==='skyglass'){m=new THREE.MeshStandardMaterial({color:gr.mat.color,emissive:gr.mat.color.clone(),emissiveIntensity:o.sky??1.1,roughness:.2})}
     else if(gr.name==='glass'&&o.real){const env=realEnv(o.env||'day'),v=key.match(/\|lit(\d)$/);m=new THREE.MeshStandardMaterial({color:'#1b232d',roughness:.1,metalness:.9,envMap:env,envMapIntensity:1.15,emissive:new THREE.Color(v?REAL_LIT[+v[1]][0]:'#000000'),emissiveIntensity:0});if(v){m.userData.ei=REAL_LIT[+v[1]][1];U.litMats.push(m)}}
     else if(gr.name==='glass'){m=new THREE.MeshStandardMaterial({color:'#28323d',roughness:.06,metalness:.35,emissive:new THREE.Color(o.litCol||'#ffb35a'),emissiveIntensity:0});if(key.endsWith('lit'))U.litMats.push(m)}
     else if(gr.tx){const t=TX[gr.tx[0]].clone();t.wrapS=t.wrapT=THREE.RepeatWrapping;t.needsUpdate=true;const c=col.clone().multiplyScalar(gr.name==='brick'||gr.name==='tiles'?1.0:1.35);m=new THREE.MeshStandardMaterial({map:t,color:c,roughness:gr.mat.roughness??.85,metalness:gr.mat.metalness??0})}
     else m=new THREE.MeshStandardMaterial({color:col,roughness:gr.mat.roughness??.8,metalness:gr.mat.metalness??0});
-    if(o.real&&gr.name!=='glass'){m.envMap=realEnv(o.env||'day');m.envMapIntensity=m.metalness>.3?1:.35;m.vertexColors=true;if(o.hue)m.color.multiply(new THREE.Color(o.hue))}
-    const x=new THREE.Mesh(mergeGeos(gr.list),m);x.castShadow=x.receiveShadow=true;x.name=gr.name;root.add(x);if(o.real){x.layers.set(L_NOINK);NOINK_SHADOW()}});
+    if(o.real&&gr.name!=='glass'){m.envMap=realEnv(o.env||'day');m.envMapIntensity=m.metalness>.3?1:.35;m.vertexColors=true;if(o.hue&&gr.name!=='skyglass')m.color.multiply(new THREE.Color(o.hue))}
+    if(o.paint&&gr.name==='paint')m.color.set(o.paint);MC.set(key,m);return m};
+  const put=(par,gr,key,off)=>{const g=mergeGeos(gr.list);if(off)g.translate(-off.x,-off.y,-off.z);const x=new THREE.Mesh(g,mk(gr,key));x.castShadow=x.receiveShadow=true;x.name=gr.name;par.add(x);if(o.real){x.layers.set(L_NOINK);NOINK_SHADOW()}};
+  groups.forEach((gr,key)=>put(root,gr,key));
+  parts.forEach((G,id)=>{const bb=new THREE.Box3();G.forEach(gr=>gr.list.forEach(g=>{g.computeBoundingBox();bb.union(g.boundingBox)}));const c=bb.getCenter(new THREE.Vector3()),pg=new THREE.Group();pg.name='r_'+id;pg.position.copy(c);G.forEach((gr,key)=>put(pg,gr,key,c));root.add(pg);U.parts[id]=pg});
   U.night=k=>U.litMats.forEach(m=>m.emissiveIntensity=1.6*k*(m.userData.ei??1));if(o.night)U.night(o.night);return root}
 function formaActor(key,o={}){const g=glbActor(key,o);if(/^ruang-/.test(key))g.userData.room=true;   /* hollow shell: furniture inside is expected, qa-clip skips it */
-  GLB_READY.then(()=>{if(g.children[0])formaDress(g.children[0],o);g.userData.night=k=>g.children[0]?.userData.night?.(k)});g.userData.night=()=>{};return g}
+  GLB_READY.then(()=>{if(g.children[0]){formaDress(g.children[0],o);g.userData.parts=g.children[0].userData.parts}g.userData.night=k=>g.children[0]?.userData.night?.(k)});g.userData.night=()=>{};g.userData.parts={};return g}
 /* Forma barracks/hut (replaces PK.barracks; same footprint: long axis x = o.l, door on +z) */
 function formaBarracks(o={}){const g=formaActor('fasad-barak-kayu',{seed:o.seed??Math.round((o.l||12)*7),lit:.1,tint:o.color?new THREE.Color(o.color).lerp(new THREE.Color('#ffffff'),.35).getStyle():null});g.scale.set((o.l||12)/12.2,1,1);return g}
 /* small props from the Forma kit: barang('drum',{pos:[x,y,z],ry,s,parent}) — key resolves to 'barang-<key>' in meta.json glb */
@@ -483,6 +495,10 @@ function barang(key,o={}){const g=formaActor('barang-'+key,{texScale:.4,seed:o.s
 /* towers from the Forma kit (tools/forma/kit-gedung.mjs, real metres): gedung('deco'|'prewar'|'prewar2'|'kaca'|'slab'|'loft',{pos,ry,s,seed,lit,night,parent}) */
 function gedung(style,o={}){const g=formaActor('gedung-'+style,{texScale:2.5,seed:1,lit:.35,real:true,env:o.night?'dusk':'day',...o});if(o.pos)g.position.set(...o.pos);if(o.ry)g.rotation.y=o.ry;if(o.s)g.scale.setScalar(o.s);g.userData.s0=o.s??1;(o.parent||scene).add(g);return g}
 /* street furniture / vehicles from the same kit: kota('taksi'|'lampu',{pos,ry,s,parent}) — realistic materials, no lit windows */
+/* realistic vehicles (tools/forma/kit-kendaraan.mjs, real metres, front +z): kendaraan('taksi',{pos,ry,s,night,paint,parent}).
+   Wheels are separate pivots: kendaraan.roll(g, metresTravelled) spins every r_* part whose id is a wheel (fl/fr/rl/rr/…) */
+function kendaraan(key,o={}){const g=formaActor('kendaraan-'+key,{texScale:1,seed:1,lit:0,real:true,smooth:38,soot:0,env:o.night?'dusk':'day',...o});if(o.pos)g.position.set(...o.pos);if(o.ry)g.rotation.y=o.ry;if(o.s)g.scale.setScalar(o.s);(o.parent||scene).add(g);return g}
+kendaraan.roll=(g,d,R=.345)=>{const P=g.userData.parts;for(const k in P)if(/^[fr][lrc]\d?$/.test(k))P[k].rotation.x=d/R};
 function kota(key,o={}){const g=formaActor('kota-'+key,{texScale:1,seed:1,lit:0,real:true,env:o.night?'dusk':'day',...o});if(o.pos)g.position.set(...o.pos);if(o.ry)g.rotation.y=o.ry;if(o.s)g.scale.setScalar(o.s);(o.parent||scene).add(g);return g}
 function glbActor(key,o={}){const g=new THREE.Group();const U=g.userData;U.ready=false;
   GLB_READY.then(()=>{const src=GLB[key];if(!src)return;const m=THREE.SkeletonUtils.clone(src.scene);

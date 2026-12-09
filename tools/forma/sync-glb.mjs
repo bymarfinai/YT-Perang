@@ -12,6 +12,7 @@ for (const d of eps) {
   for (const m of src.matchAll(/gedung\(\s*'([\w-]+)'/g)) keys.add('gedung-' + m[1]);
   if (/\bgedung\(/.test(src)) for (const k of Object.keys(GEDUNG)) if (new RegExp(`['"]${k}['"]`).test(src)) keys.add('gedung-' + k);   // gedung(k,...) inside loops
   for (const m of src.matchAll(/kota\(\s*'([\w-]+)'/g)) keys.add('kota-' + m[1]);
+  for (const m of src.matchAll(/kendaraan\(\s*'([\w-]+)'/g)) keys.add('kendaraan-' + m[1]);
   if (!keys.size) continue;
   const mp = `episodes/${d}/meta.json`, meta = JSON.parse(fs.readFileSync(mp, 'utf8')); meta.glb = meta.glb || {};
   let add = 0; for (const k of keys) { const f = `assets/forma/${k}.glb`; if (!fs.existsSync(f)) { console.warn(`! ${d}: ${f} belum ada`); continue; } if (meta.glb[k] !== f) { meta.glb[k] = f; add++; } }

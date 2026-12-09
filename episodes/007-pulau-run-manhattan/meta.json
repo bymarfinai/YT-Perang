@@ -76,7 +76,7 @@
     "gedung-slab": "assets/forma/gedung-slab.glb",
     "gedung-loft": "assets/forma/gedung-loft.glb",
     "kota-lampu": "assets/forma/kota-lampu.glb",
-    "kota-taksi": "assets/forma/kota-taksi.glb"
+    "kendaraan-taksi": "assets/forma/kendaraan-taksi.glb"
   },
   "style": {
     "lens": true,
