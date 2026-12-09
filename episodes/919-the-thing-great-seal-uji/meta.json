@@ -1,0 +1,64 @@
+{
+  "no": 919,
+  "slug": "919-the-thing-great-seal-uji",
+  "title": "[UJI] The Thing: Hadiah Lambang Kayu yang Menyadap Dubes Amerika — standar 001",
+  "status": "built",
+  "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
+  "duration": null,
+  "sources": [
+    "https://en.wikipedia.org/wiki/The_Thing_(listening_device)",
+    "https://www.cia.gov/stories/story/compromise-of-the-great-seal",
+    "https://www.nsa.gov/History/National-Cryptologic-Museum/Exhibits-Artifacts/Exhibit-View/Article/2718563/cold-war-great-seal/",
+    "https://cryptomuseum.com/covert/bugs/thing"
+  ],
+  "caption": "Hadiah persahabatan yang ternyata menguping 7 tahun. #OpaJenderal",
+  "hashtags": [
+    "#spionase",
+    "#perangdingin",
+    "#sejarah",
+    "#faktaunik",
+    "#shorts"
+  ],
+  "vo_pending": true,
+  "music": "spy",
+  "note": "VO menyusul: voice.mp3 = hening, words.json = timing ESTIMASI dari narasi.txt. Saat VO siap: tools/vo-cut.mjs lalu qa:shots, status ready.",
+  "fix": {
+    "everel": "Averell",
+    "herimen": "Harriman",
+    "teremin": "Theremin",
+    "de": "The",
+    "thing": "Thing",
+    "imani": "e-money",
+    "i-mani": "e-money"
+  },
+  "proper": [
+    "soviet",
+    "amerika",
+    "agustus",
+    "moskow",
+    "duta",
+    "besar",
+    "averell",
+    "harriman",
+    "leon",
+    "theremin",
+    "the",
+    "thing"
+  ],
+  "engage": {
+    "badge": "OPA JENDERAL · #019",
+    "question": "Kalau kamu dubesnya, hadiah ini kamu PAJANG atau BONGKAR dulu?",
+    "cta": "💬 tulis PAJANG / BONGKAR",
+    "dur": 3.8,
+    "pin_comment": "Hadiah dari 'teman' yang menguping 7 tahun. Kamu curiga duluan?",
+    "title": "Hadiah Lambang Kayu yang Ternyata Alat Sadap"
+  },
+  "style": {
+    "lens": true,
+    "fstop": 2
+  },
+  "glb": {
+    "mr-019-0": "assets/forma/mr-019-0.glb"
+  },
+  "hold": "Episode uji audit standar 001 (salinan 019), jangan diunggah"
+}

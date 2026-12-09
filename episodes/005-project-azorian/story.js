@@ -1,5 +1,6 @@
 // 005 — Project Azorian: Glomar Explorer, the claw "Clementine", and K-129.
 //@@SET
+const NOTXT=()=>{const g=new THREE.Group();g.userData.noFit=1;return g}; /* [uji] teks dibuang demi layar bersih */
 CINE={light:{sun:1.6,hemi:.5,fill:.85,el:[10,22],exp:1.1},bloom:{amt:.45,th:1},grade:{split:.5,warm:.5,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.5,cool:.35},flash:'#ffe2b0',noHookFlash:true};
 ENVOPT={indoor:[[-90,0,16]],particles:'marine',birds:3,wind:.8,clouds:false,_cn:12};
 TOWN.forEach(o=>o.visible=false);
@@ -57,22 +58,7 @@ const pier=new THREE.Group();{const w=new THREE.MeshStandardMaterial({map:rep(TX
 const tycoon=charCard('suit',1.85),spoke=charCard('suit',1.85),scoutC=charCard('scout',1.8),rep1=charCard('reporter',1.75);[tycoon,spoke,scoutC,rep1].forEach(c=>scene.add(c));
 const reps=twins(rep1,3);
 // ---- effect cards ----
-const sonarCard=cardMesh(420,420,1.6,(g,s)=>{const k=s.k||0;g.beginPath();g.arc(210,210,196,0,7);g.fillStyle='#0b2a1e';g.fill();g.lineWidth=10;g.strokeStyle='#1b1519';g.stroke();
-  g.strokeStyle='rgba(90,255,150,.35)';g.lineWidth=3;[60,120,180].forEach(r=>{g.beginPath();g.arc(210,210,r,0,7);g.stroke()});g.beginPath();g.moveTo(14,210);g.lineTo(406,210);g.moveTo(210,14);g.lineTo(210,406);g.stroke();
-  const a=k*Math.PI*4;g.save();g.translate(210,210);g.rotate(a);const gr=g.createLinearGradient(0,0,190,0);gr.addColorStop(0,'rgba(90,255,150,.0)');gr.addColorStop(1,'rgba(90,255,150,.7)');g.fillStyle=gr;g.beginPath();g.moveTo(0,0);g.arc(0,0,190,-.5,0);g.closePath();g.fill();g.restore();
-  if(k>.35){g.fillStyle='#ffef5a';g.beginPath();g.arc(282,150,12+Math.sin(k*30)*3,0,7);g.fill()}});
-const blueCard=cardMesh(520,400,1.6,(g)=>{g.beginPath();g.roundRect(14,14,492,372,16);g.fillStyle='#2f5f9a';g.fill();g.lineWidth=8;g.strokeStyle='#1b1519';g.stroke();g.strokeStyle='rgba(255,255,255,.8)';g.lineWidth=4;
-  g.beginPath();g.moveTo(60,250);g.lineTo(460,250);g.lineTo(430,300);g.lineTo(80,300);g.closePath();g.stroke();g.strokeRect(220,120,40,130);g.beginPath();g.moveTo(240,120);g.lineTo(240,60);g.stroke();
-  g.font='700 26px Poppins, Arial';g.fillStyle='rgba(255,255,255,.9)';g.fillText('DEEP SEA MINING VESSEL',90,355);g.fillText('"NODUL MANGAN"',150,95)});
-const machineCard=cardMesh(440,600,2.2,(g,s)=>{const k=s.k||0;g.beginPath();g.roundRect(14,14,412,572,22);g.fillStyle='#e23b5a';g.fill();g.lineWidth=8;g.strokeStyle='#1b1519';g.stroke();
-  g.fillStyle='#bfe6ff';g.fillRect(44,70,352,330);g.strokeRect(44,70,352,330);[[110,370,'#f2c94c'],[170,380,'#7ad17a'],[300,372,'#a07ad1'],[350,380,'#f28c4c']].forEach(([x,y,c])=>{g.beginPath();g.arc(x,y,30,0,7);g.fillStyle=c;g.fill();g.lineWidth=5;g.stroke()});
-  const cy=lerp(110,300,Math.sin(Math.min(1,k*2)*Math.PI/2))-(k>.5?(k-.5)*2*190:0);g.lineWidth=5;g.beginPath();g.moveTo(230,70);g.lineTo(230,cy);g.stroke();
-  g.beginPath();g.moveTo(205,cy+30);g.lineTo(230,cy);g.lineTo(255,cy+30);g.stroke();
-  if(k>.5&&k<.8){g.beginPath();g.arc(240,cy+50,30,0,7);g.fillStyle='#5a7ad1';g.fill();g.stroke()}else if(k>=.8){const fy=Math.min(370,cy+50+(k-.8)*5*300);g.beginPath();g.arc(240,fy,30,0,7);g.fillStyle='#5a7ad1';g.fill();g.stroke()}
-  g.fillStyle='#1b1519';g.fillRect(44,430,352,120);g.fillStyle='#f2c94c';g.beginPath();g.arc(330,490,30,0,7);g.fill();g.fillStyle='#e8e2d0';g.fillRect(90,470,120,40)});
-const glomarCard=cardMesh(640,360,1.5,(g,s)=>{const k=s.k||0;cardPaper(g,640,360,'#f3e8cc');g.fillStyle='#1b1519';g.textAlign='center';g.font='900 44px Poppins, Arial';g.fillText('KAMI TIDAK BISA',320,120);g.fillText('MEMBENARKAN...',320,175);
-  if(k>0){g.globalAlpha=Math.min(1,k*2);g.fillStyle='#b3262c';g.fillText('...ATAU MEMBANTAH',320,250);g.globalAlpha=1}g.font='700 22px Poppins, Arial';g.fillStyle='rgba(27,21,25,.6)';g.fillText('— jawaban resmi, 1975',320,310)});
-[sonarCard,blueCard,machineCard,glomarCard].forEach(c=>{c.visible=false;scene.add(c)});
+const sonarCard=new THREE.Group(); /* [uji] kartu tak terpakai */ const blueCard=new THREE.Group(); /* [uji] kartu tak terpakai */ const machineCard=new THREE.Group(); /* [uji] kartu tak terpakai */ const glomarCard=new THREE.Group(); /* [uji] kartu tak terpakai */ [sonarCard,blueCard,machineCard,glomarCard].forEach(c=>{c.visible=false;scene.add(c)});
 makeMist([{c:V(0,0,-160),r:[260,50],n:22,s:[40,80],y:[1,8],op:.3},{c:V(0,0,-60),r:[380,300],n:20,s:[60,120],y:[70,110],op:.4,drift:3}],{seed:5});
 const fxB=(c,o=1)=>new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:o,depthWrite:false,toneMapped:false,side:THREE.DoubleSide});
 // ---- sonar sweep laid on the sea (found) ----
@@ -101,22 +87,66 @@ const CM=new THREE.Group();CM.position.set(1.95,1.0,19.1);CM.rotation.y=-.35;sce
 const cmClaw=PK.claw();cmClaw.scale.setScalar(.14/8);CM.add(cmClaw);
 const cmWire=mesh(new THREE.CylinderGeometry(.004,.004,1,4).translate(0,-.5,0),new THREE.MeshStandardMaterial({color:'#2a2a2a'}));CM.add(cmWire);
 const cmSub=PK.submarine();cmSub.scale.setScalar(.36/20.1);CM.add(cmSub);
-Object.assign(Y,{q1:makeYear('TIDAK MEMBENARKAN...'),q2:makeYear('...ATAU MEMBANTAH'),k129:makeYear('K-129'),mine:makeYear('PENAMBANG NODUL?'),y68:makeYear('1968'),km:makeYear('5 KM'),t1:makeYear('GLOMAR'),t2:makeYear('EXPLORER'),cl:makeYear('CLEMENTINE'),y74:makeYear('1974'),usd:makeYear('$800 JUTA')});
+Object.assign(Y,{q1:NOTXT(),q2:NOTXT(),k129:makeYear('K-129'),mine:NOTXT(),y68:NOTXT(),km:NOTXT(),t1:NOTXT(),t2:NOTXT(),cl:makeYear('CLEMENTINE'),y74:NOTXT(),usd:makeYear('$800 JUTA')});
 //@@STORY
 MUSIC_MODE='spy';PRESET_B='sea';
 const PROPER=new Set(['cia','soviet','samudra','pasifik','howard','hughes','glomar','explorer','clementine','juli','amerika','k-129']);
 const FIX={'hawerd':'Howard','hyuz':'Hughes','eksplorer':'Explorer','klementain':'Clementine'};
 const t_hookEnd=A('tahun');
+// @@EXPOSURE — exposure sheet (tools/exposure.mjs; ditulis ulang otomatis, jangan diedit manual)
+// id | Narasi → Layar | Aksi | Suara | Kamera | Subjek | Momen puncak
+// h1 | "Si Ai Ei pernah bikin kapal tambang palsu..." → 'kapal' = clawG | flash-forward | whoosh,creak | P3([15,BED_Y+3,15],[14,BED_Y+2.8,14],sp) fov50 | clawG | 1.40s
+// h2 | "buat nyolong kapal selam Soviet" → 'nyolong' = sub | cerita | clang,thud | P3([-7,BED_Y+1.5,6],[-6.5,BED_Y+1.8,5.5],sp) fov46 | sub | 2.84s
+// h3 | "dari dasar laut." → Opa | opa | pop | P3([3.2,1.7,24.2],[2.9,1.7,23.8],sp) fov40 | Opa | -
+// y68 | "Tahun 1968," → '1968' = BX([-6,0,-6],[6,5,6]) | cerita | timpani | P3([-30,9,40],[-24,8,34],sp) fov46 | BX([-6,0,-6],[6,5,6]) | 5.64s
+// y68b | "kapal selam rudal Soviet" → 'kapal' = BX([-6,0,-6],[6,5,6]) | cerita | - | P3([-30,9,40],[-24,8,34],sp) fov46 | BX([-6,0,-6],[6,5,6]) | 7.72s
+// sink | "Ka seratus dua puluh sembilan tenggelam di" → 'tenggelam' = sub | cerita | splash,creak | P3([12,-10,10],[11,-14,9],sp) fov46 | sub | 10.48s
+// pac | "Samudra Pasifik." → 'pasifik' = BX([-20,-1,-20],[20,2,2… | cerita | - | P3([-60,40,60],[-50,36,50],sp) fov50 | BX([-20,-1,-20],[20,2,2… | 11.56s
+// depth | "Kedalamannya hampir lima kilometer." → 'kilometer' = sub | cerita | timpani | P3([6,-8,6],[6,-48,6],sp) fov50 | sub | 13.56s
+// search | "Soviet gagal menemukannya." → 'gagal' = search2 | cerita | beep | P3([-20,8,40],[-19,8.5,37],sp) fov42 | search2 | 14.84s
+// found | "Amerika berhasil." → 'berhasil' = ship | cerita | beep,ping | P3([6,10,30],[5,9,28],sp) fov44 | ship | 16.76s
+// problem | "Masalahnya, bagaimana mengangkatnya diam-diam?" → Opa | opa · glide | pop | P3([3.0,1.7,24.4],[2.7,1.7,24.0],sp) fov40 | Opa | -
+// reveal | "Jawabannya:" → 'jawabannya' = ship | cerita | whoosh | P3([60,14,40],[48,10,32],sp) fov44 | ship | 20.28s
+// tycoon | "miliarder Hawerd Hyuz pura-pura" → 'miliarder' = tycoon | cerita | pop | P3([PR.x+3.4,1.7,PR.z+5.8],[PR.x+3.0,1.7,PR.z+5… fov40 | tycoon | 21.32s
+// mining | "membangun kapal penambang" → 'penambang' = BX([15,BED_Y-.5,11],[21… | cerita | - | P3([24,BED_Y+1.6,22],[23,BED_Y+1.5,21],sp) fov42 | BX([15,BED_Y-.5,11],[21… | 24.12s
+// mining2 | "nodul mangan di dasar laut." → 'nodul' = BX([18,BED_Y-.5,11],[22… | glide | - | P3([17,BED_Y+.9,17],[17.3,BED_Y+.8,16.6],sp) fov36 | BX([18,BED_Y-.5,11],[22… | 24.64s
+// title | "Namanya Hyuz Glomar Eksplorer." → 'glomar' = ship | cerita | timpani | P3([40,6,26],[34,5,22],sp) fov46 | ship | 27.48s
+// pool | "Di perutnya tersembunyi" → 'perutnya' = clawG | cerita | creak | P3([8,-9,6],[7,-8,5],sp) fov46 | clawG | 29.00s
+// clem | "capit raksasa bernama Klementain." → 'klementain' = clawG | glide | - | P3([5,-6,5],[4.4,-5.6,4.4],sp) fov46 | clawG | 31.48s
+// y74 | "Juli 1974," → '1974' = ship | cerita | timpani | P3([-50,12,30],[-42,10,26],sp) fov46 | ship | 33.00s
+// arrive | "kapal itu tiba di lokasi..." → 'tiba' = ship | cerita | - | P3([62,7,34],[56,6.5,30],sp) fov44 | ship | 35.56s
+// watch | "sementara kapal Soviet" → 'soviet' = watcher | cerita | - | P3([21,3.6,-15],[21.6,3.6,-15.8],sp) fov38 | watcher | 37.88s
+// watch2 | "mengawasi dari dekat." → 'dekat' = ship | cerita | click | V(31,5.2,-25.6) fov22 | ship | 39.16s
+// pipe | "Pipa baja diturunkan berkilo-kilometer," → 'pipa' = clawG | cerita | creak | P3([10,-20,10],[9,-26,9],sp) fov48 | clawG | 39.72s
+// grab | "capit mencengkeram bangkai kapal selam." → 'mencengkeram' = clawG | cerita | - | P3([-9,BED_Y+3,7],[-8,BED_Y+2.6,6],sp) fov46 | clawG | 42.80s
+// lift | "Untungnya, bagian depannya terangkat." → 'terangkat' = clawG | cerita | - | P3([12,BED_Y+2,12],[12,c.y-3,12],sp) fov48 | clawG | 46.32s
+// strain | "Sialnya... di tengah jalan" → 'tengah' = clawG | glide | creak | V(11,c.y-2.5,13) fov40 | clawG | 48.36s
+// snap | "sebagian capit patah, dan" → 'patah' = clawG | cerita | - | V(-13,c.y-3,11) fov44 | clawG | 49.92s
+// fall | "sebagian besar bangkai jatuh lagi ke dasar la…" → 'jatuh' = sub | cerita | thud | At(t) fov48 | sub | 52.04s
+// machine1 | "Bayangkan main mesin capit boneka..." → Opa | opa | pop,beep,crank,click | P3([1.35,1.8,26.4],[1.3,1.8,25.8],sp) fov42 | Opa | -
+// machine2 | "dengan taruhan perang dingin." → Opa | opa · glide | thud | P3([2.65,2.35,21.1],[2.55,2.3,20.8],sp) fov38 | Opa | -
+// cost | "Biayanya sekitar delapan ratus juta dolar." → 'juta' = Y.usd | cerita | timpani | P3([-20,10,26],[-16,8,22],sp) fov46 | Y.usd | 59.64s
+// press1 | "Saat wartawan bertanya, Si Ai Ei menjawab den…" → 'wartawan' = spoke | cerita | click | P3([PR.x+4.8,1.9,PR.z+7],[PR.x+4.4,1.9,PR.z+6.4… fov42 | spoke | 60.88s
+// press2 | "kalimat yang kini terkenal:" → 'kalimat' = spoke | glide | - | P3([PR.x+.6,1.7,PR.z+2.6],[PR.x+.5,1.7,PR.z+2.2… fov36 | spoke | 63.32s
+// quote1 | "kami tidak bisa membenarkan..." → 'kami' = spoke | cerita | thud,pop | P3([PR.x+.6,2.2,PR.z+5.8],[PR.x+.55,2.2,PR.z+5.… fov44 | spoke | 65.04s
+// quote2 | "atau membantah." → 'membantah' = BX([PR.x-.3,2.2,PR.z-1]… | glide | thud,whoosh | P3([PR.x+.4,2.6,PR.z+4.0],[PR.x+.35,2.6,PR.z+3.… fov38 | BX([PR.x-.3,2.2,PR.z-1]… | 67.32s
+// final1 | "Karena kadang," → Opa | opa | - | P3([3.0,1.7,24.4],[2.7,1.7,24.0],sp) fov40 | Opa | -
+// final2 | "rahasia terbaik..." → Opa | opa · glide | - | P3([1.8,2.2,23.4],[1.7,2.2,23.1],sp) fov36 | Opa | -
+// final3 | "disembunyikan di depan mata." → Opa | opa | - | HOSTCAM (Opa) | Opa | -
+// end | "" | penutup | - | - | - | -
+// @@EXPOSURE-END
 const S=[[0,'h1'],[A('buat'),'h2'],[A('dari',1),'h3'],
-  [A('tahun'),'y68'],[A('ka'),'sink'],[A('samudra'),'pac'],[A('kedalamannya'),'depth'],[A('soviet',3),'search'],[A('amerika'),'found'],
+  [A('tahun'),'y68'],[A('kapal',3),'y68b'],[A('ka'),'sink'],[A('samudra'),'pac'],[A('kedalamannya'),'depth'],[A('soviet',3),'search'],[A('amerika'),'found'],
   [A('masalahnya'),'problem'],[A('jawabannya'),'reveal'],[A('miliarder'),'tycoon'],[A('membangun'),'mining'],[A('nodul'),'mining2'],[A('namanya'),'title'],
   [A('di',3),'pool'],[A('capit',1),'clem'],[A('juli'),'y74'],[A('kapal',5),'arrive'],[A('sementara'),'watch'],[A('mengawasi'),'watch2'],
   [A('pipa'),'pipe'],[A('capit',2),'grab'],[A('untungnya'),'lift'],[A('sialnya'),'strain'],[A('sebagian',1),'snap'],[A('sebagian',2),'fall'],
   [A('bayangkan'),'machine1'],[A('dengan',1),'machine2'],[A('biayanya'),'cost'],[A('saat'),'press1'],[A('kalimat'),'press2'],[A('kami'),'quote1'],[A('atau'),'quote2'],
   [A('karena'),'final1'],[A('rahasia'),'final2'],[A('disembunyikan'),'final3'],[END+5,'end']];
+const BASE={y68b:'y68'},B=id=>BASE[id]||id;
+const FLASH_FWD=['h1']; // hook = klimaks: capit Clementine mencengkeram K-129
 const HOST_SHOTS=['h3','problem','machine1','machine2','final1','final2','final3'];
 const GLIDE={problem:0.8,mining2:0.8,clem:0.8,strain:0.8,machine2:0.8,press2:0.8,quote2:0.8,final2:0.8};
-CAP_HIDE.push([A('1968'),A('1968',1,true)],[A('lima'),A('kilometer',1,true)],[A('hughes',2),A('explorer',1,true)],[A('clementine'),A('clementine',1,true)],[A('juli'),A('1974',1,true)],[A('delapan'),A('dolar',1,true)],[A('kami'),A('membantah',1,true)]);
+CAP_HIDE.push([A('lima'),A('kilometer',1,true)],[A('hughes',2),A('explorer',1,true)],[A('clementine'),A('clementine',1,true)],[A('delapan'),A('dolar',1,true)]);
 const DIPS=[[A('tahun'),'#000000',.2],[A('kedalamannya'),'#03101c',.3],[A('juli'),'#0b0d14',.3],[A('saat'),'#000000',.25]];
 const IRIS=[[A('bayangkan'),.5],[A('karena'),.5]];
 const FLASHES=[];
@@ -130,12 +160,15 @@ function clawAt(t){
   if(t<K.lift0)return{y:BED_Y+4.2,grip:smoother(seg(t,K.grip,K.grip+1.2)),hold:t>K.grip+1?1:0};
   return{y:BED_Y+4.2+(t-K.lift0)*2.6,grip:1,hold:1,broken:t>K.snap}}
 function aftAt(t){const c=clawAt(t);const k=clamp((t-K.snap)/2.6);return V(-5,lerp(c.y-4.0,BED_Y+1,smoother(k)),0)}
+// ---- pengukur kedalaman (depth): angka di layar menghitung turun 0 → 4.900 M saat kamera menyelam ----
+const dcnt=cardMesh(640,400,3.4,(g,s)=>{g.clearRect(0,0,640,400);g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';g.font='900 74px Poppins, Arial Black, sans-serif';g.lineWidth=16;g.strokeStyle='#0b0b0b';g.strokeText('KEDALAMAN',320,70);g.fillStyle='#fbf4e4';g.fillText('KEDALAMAN',320,70);
+ g.font='900 200px Poppins, Arial Black, sans-serif';g.lineWidth=30;g.strokeText(s.n,320,230);g.fillStyle='#ffd21f';g.fillText(s.n,320,230);g.font='900 86px Poppins, Arial Black, sans-serif';g.lineWidth=18;g.strokeText('METER',320,355);g.fillStyle='#ffd21f';g.fillText('METER',320,355)});dcnt.material.fog=false;dcnt.material.depthTest=false;scene.add(dcnt);dcnt.visible=false;
 function subRest(){sub.position.set(0,BED_Y+1.0,0);sub.rotation.set(.08,.3,.12)}
 function rig(t){
   const s=shotAt(t),lt=t-s.t0,p=seg(t,s.t0,s.t1),g=smoother(clamp(lt/1.0)),sp=smoother(p);
   let r={fov:40,roll:0,dof:0,focus:null,preset:0,pb:'sea',creep:.0022,pos:V(0,0,0),look:V(0,0,0)};
   const c=clawAt(t),deep=y=>{r.preset=1;r.pb='deep'};
-  switch(s.id){
+  switch(B(s.id)){
     case 'h1': deep();r.pos=P3([15,BED_Y+3,15],[14,BED_Y+2.8,14],sp);r.look=V(0,c.y-1,0);r.fov=50;r.creep=.004;break;
     case 'h2': deep();r.pos=P3([-7,BED_Y+1.5,6],[-6.5,BED_Y+1.8,5.5],sp);r.look=V(0,BED_Y+3+c.y*0-(BED_Y)*0,0);r.look=V(0,c.y-2.5,0);r.fov=46;r.roll=-5;break;
     case 'h3': r.pos=P3([3.2,1.7,24.2],[2.9,1.7,23.8],sp);r.look=V(.6,1.7,20);r.fov=40;r.dof=.5;r.focus=V(.6,1.5,20);r.pb='dusk';r.preset=.6;break;
@@ -147,7 +180,7 @@ function rig(t){
     case 'found': r.pos=P3([6,10,30],[5,9,28],sp);r.look=V(.5,0,5);r.fov=44;r.pb='dusk';r.preset=.6;break;
     case 'problem': r.pos=P3([3.0,1.7,24.4],[2.7,1.7,24.0],sp);r.look=V(.4,1.6,20);r.fov=40;r.pb='dusk';r.preset=.6;break;
     case 'reveal': r.pos=P3([60,14,40],[48,10,32],sp);r.look=V(0,6,0);r.fov=44;break;
-    case 'tycoon': r.pos=P3([PR.x+2.6,1.7,PR.z+4.2],[PR.x+2.2,1.7,PR.z+3.8],sp);r.look=V(PR.x+.2,1.6,PR.z+.6);r.fov=40;r.dof=.4;r.focus=V(PR.x-.6,1.4,PR.z+.6);break;
+    case 'tycoon': r.pos=P3([PR.x+3.4,1.7,PR.z+5.8],[PR.x+3.0,1.7,PR.z+5.3],sp);r.look=V(PR.x+.2,1.6,PR.z+.6);r.fov=40;r.dof=.4;r.focus=V(PR.x-.6,1.4,PR.z+.6);break;
     case 'mining': deep();r.pos=P3([24,BED_Y+1.6,22],[23,BED_Y+1.5,21],sp);r.look=V(18,BED_Y+.2,14);r.fov=42;break;
     case 'mining2': deep();r.pos=P3([17,BED_Y+.9,17],[17.3,BED_Y+.8,16.6],sp);r.look=V(20,BED_Y+.1,13);r.fov=36;r.dof=.5;r.focus=V(20,BED_Y+.2,13);break;
     case 'title': r.pos=P3([40,6,26],[34,5,22],sp);r.look=V(0,9,0);r.fov=46;break;
@@ -174,9 +207,30 @@ function rig(t){
     case 'final2': r.pos=P3([1.8,2.2,23.4],[1.7,2.2,23.1],sp);r.look=V(.6,2.2,20);r.fov=36;r.pb='dusk';r.preset=.8;r.creep=.004;break;
     default: r.pos=P3([3.0,2.2,24.4],[5.5,3.4,28],sp);r.look=V(.6,2.2,20);r.fov=44;r.pb='dusk';r.preset=.9;r.creep=0;
   }
+  if(s.id==='y68b'){r.pos=P3([-14,4,20],[-12,3.6,17],sp);r.look=V(0,1,0);r.fov=44}
   r.fov*=Math.max(.72,1-r.creep*lt*FPS);
   return {...r,shot:s};
 }
+
+// Narasi → Layar (STANDAR 001)
+const BX=(a,b)=>()=>[a,b];
+const SUBJ={
+  h1:{say:'kapal',at:subjBox(clawG)}, h2:{say:'nyolong',at:subjBox(sub)}, y68:{say:'1968',at:BX([-6,0,-6],[6,5,6])}, y68b:{say:'kapal',n:3,at:BX([-6,0,-6],[6,5,6])}, sink:{say:'tenggelam',at:subjBox(sub)},
+  pac:{say:'pasifik',at:BX([-20,-1,-20],[20,2,20])}, depth:{say:'kilometer',at:subjBox(sub)}, search:{say:'gagal',at:subjBox(search2)}, found:{say:'berhasil',at:subjBox(ship)}, reveal:{say:'jawabannya',at:subjBox(ship)},
+  tycoon:{say:'miliarder',at:subjBox(tycoon)}, mining:{say:'penambang',at:BX([15,BED_Y-.5,11],[21,BED_Y+1,17])}, mining2:{say:'nodul',at:BX([18,BED_Y-.5,11],[22,BED_Y+.8,15])}, title:{say:'glomar',at:subjBox(ship)},
+  pool:{say:'perutnya',at:subjBox(clawG)}, clem:{say:'klementain',at:subjBox(clawG)}, y74:{say:'1974',at:subjBox(ship)}, arrive:{say:'tiba',at:subjBox(ship)}, watch:{say:'soviet',n:4,at:subjBox(watcher)}, watch2:{say:'dekat',at:subjBox(ship)},
+  pipe:{say:'pipa',at:subjBox(clawG)}, grab:{say:'mencengkeram',at:subjBox(clawG)}, lift:{say:'terangkat',at:subjBox(clawG)}, strain:{say:'tengah',at:subjBox(clawG)}, snap:{say:'patah',at:subjBox(clawG)}, fall:{say:'jatuh',at:subjBox(sub)},
+  cost:{say:'juta',at:subjBox(Y.usd)}, press1:{say:'wartawan',at:subjBox(spoke)}, press2:{say:'kalimat',at:subjBox(spoke)}, quote1:{say:'kami',at:subjBox(spoke)}, quote2:{say:'membantah',at:BX([PR.x-.3,2.2,PR.z-1],[PR.x+.7,3.2,PR.z-.2])},
+};
+// QA_OK — ditinjau 6 Des 2026 (contact sheet + frame CAM): temuan qa-clip ini sengaja/positif palsu.
+//   PROP/CHAR = kotak-batas grup yang bertumpuk (deret kendaraan, bangunan latar, benda di dalam tenda/ruang, benda parkir di y −200)
+//   CAM = kamera di dalam kotak-batas grup besar (interior sengaja: tenda, kabin, terowongan; atau grup latar), frame dicek bersih
+//   EDGE = figuran di tepi frame pada shot rapat, bukan subjek
+const QA_OK={'*':["CAM  in trawler@30,-0,-26", "CHAR char:scout menembus trawler@30,-0,-26", "PROP Group@-5,-46,0 × claw@0,-42,0", "PROP claw@0,-2,0 × Group@0,1,0", "PROP claw@0,-29,0 × Group@0,-26,0", "PROP claw@0,-42,0 × Group@0,-40,0", "PROP claw@0,-47,0 × Group@0,-44,0", "PROP claw@0,-51,0 × Group@0,-48,0", "PROP claw@0,-53,0 × Group@0,-50,0", "PROP claw@0,-56,0 × Group@0,-53,0", "PROP drillShip@0,-0,0 × Group@0,1,0", "PROP drillShip@0,-0,0 × claw@0,-2,0", "PROP drillShip@0,-1,0 × Group@0,1,0", "PROP drillShip@0,-1,0 × claw@0,-2,0", "PROP submarine@0,-51,0 × claw@0,-47,0", "PROP submarine@0,-57,0 × claw@0,-53,0", "PROP submarine@0,-59,0 × claw@0,-56,0", "PROP submarine@4,-46,0 × Group@-5,-46,0", "PROP submarine@4,-46,0 × claw@0,-42,0"]};
+// LIGHT_FIX — cahaya terbaca per shot (tools/qa-light.mjs --fix): key = lampu lembut dari kamera, exp = pengali eksposur
+const LIGHT_FIX={depth:{key:0.8,exp:1},mining:{key:3.6,exp:1.3},mining2:{key:6,exp:1.6},strain:{key:0.8,exp:1},quote2:{key:2.8,exp:1.2},snap:{key:1.4,exp:1}};
+// LIGHT_OK — dicek mata 6 Des 2026: mining2 = dasar laut biru, bongkah mangan kecil tapi terbaca
+const LIGHT_OK=['mining2'];
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>{S.whoosh(w);S.creak(w+.3,1)}],[A('buat')+.3,(S,w)=>{S.clang(w,180,1);S.thud(w,.8)}],[A('dari',1),(S,w)=>S.pop(w)],[t_hookEnd-.05,(S,w)=>S.whoosh(w)],
@@ -193,80 +247,81 @@ function ambBeds(t){let p;try{p=rig(t).pos}catch(e){return {sea:.5,wind:.3,gulls
 function ambience(t){const a=ambience0(t)||{};return{...a,beds:{...ambBeds(t),...(a.beds||{})}}}
 function ambience0(t){const sid=shotAt(t).id;return{engine:['lift','strain','pipe','arrive','reveal'].includes(sid)?.22:0,strain:['lift','strain'].includes(sid)?1:0}}
 //@@UPDATE
+  const bid=B(sid);
   const shS=shotAt(t),ltS=t-shS.t0;
-  const underwater=camera.position.y<SEA_Y-.5;workL.visible=['pool','clem','pipe'].includes(sid);
+  const underwater=camera.position.y<SEA_Y-.5;workL.visible=['pool','clem','pipe'].includes(bid);
   if(ship.userData.cs!==underwater){ship.userData.cs=underwater;ship.traverse(o=>{if(o.isMesh)o.castShadow=!underwater})}
-  waves(t,['y68','pac','search'].includes(sid)?2.2:1);ocean.visible=true;
-  BED.visible=SNOW.visible=underwater||sid.startsWith('mining');
+  waves(t,['y68','pac','search'].includes(bid)?2.2:1);ocean.visible=true;
+  BED.visible=SNOW.visible=underwater||bid.startsWith('mining');
   SNOW.position.y=-(t*.3)%3;
   // submarine: hook/grab = resting on the bed; y68/sink = on the surface → sinking; lift = carried; fall = aft part drops
   const c=clawAt(t);
   sub.visible=true;subAft.visible=false;
-  if(sid==='y68'){sub.position.set(0,-.5+Math.sin(t*1.3)*.2,0);sub.rotation.set(0,.3,Math.sin(t*.9)*.08)}
-  else if(sid==='sink'){const k=seg(t,shS.t0,shS.t1);sub.position.set(0,lerp(-4,-24,k),0);sub.rotation.set(0,.3,lerp(0,-.5,k))}
+  if(bid==='y68'){sub.position.set(0,-.5+Math.sin(t*1.3)*.2,0);sub.rotation.set(0,.3,Math.sin(t*.9)*.08)}
+  else if(bid==='sink'){const k=seg(t,shS.t0,shS.t1);sub.position.set(0,lerp(-4,-24,k),0);sub.rotation.set(0,.3,lerp(0,-.5,k))}
   else if(c.hold){sub.position.set(0,c.y-4.0,0);sub.rotation.set(0,.0,0);if(c.broken){const k=clamp((t-K.snap)/2.2);sub.position.y=c.y-4.0;}}
   else subRest();
-  if(['pac','reveal','tycoon','title','arrive','y74','watch','watch2','press1','press2','quote1','quote2','cost','machine1','machine2','final1','final2','final3','problem','found','h3','search','mining','mining2'].includes(sid))sub.visible=false;
+  if(['pac','reveal','tycoon','title','arrive','y74','watch','watch2','press1','press2','quote1','quote2','cost','machine1','machine2','final1','final2','final3','problem','found','h3','search','mining','mining2'].includes(bid))sub.visible=false;
   // broken: the aft half (a scaled copy) falls away
-  if(c.broken&&['snap','fall'].includes(sid)){const k=clamp((t-K.snap)/2.6);subAft.visible=true;if(!subAft.children.length){const cp=sub.clone();cp.position.set(0,0,0);cp.rotation.set(0,0,0);cp.scale.set(.55,1,1);cp.visible=true;subAft.add(cp)}
+  if(c.broken&&['snap','fall'].includes(bid)){const k=clamp((t-K.snap)/2.6);subAft.visible=true;if(!subAft.children.length){const cp=sub.clone();cp.position.set(0,0,0);cp.rotation.set(0,0,0);cp.scale.set(.55,1,1);cp.visible=true;subAft.add(cp)}
     subAft.position.copy(aftAt(t));subAft.rotation.set(k*.5,0,k*1.1);sub.scale.set(.5,1,1);sub.position.x=4}else sub.scale.set(1,1,1);
   // claw + pipe
-  clawG.visible=!['pac','reveal','tycoon','title','y74','arrive','watch','watch2','press1','press2','quote1','quote2','cost','machine1','machine2','final1','final2','final3','problem','found','h3','search','y68','sink','depth','mining'].includes(sid);
+  clawG.visible=!['pac','reveal','tycoon','title','y74','arrive','watch','watch2','press1','press2','quote1','quote2','cost','machine1','machine2','final1','final2','final3','problem','found','h3','search','y68','sink','depth','mining'].includes(bid);
   clawG.position.set(0,c.y,0);clawG.rotation.set(0,0,0);clawG.userData.setGrip(c.grip);
   if(c.broken)clawG.userData.fingers.forEach(({arm},i)=>{if(i%4<2)arm.rotation.x+=clamp((t-K.snap)*3)*(i<4?1:-1)*.9});
   pipe.visible=clawG.visible;pipe.position.set(0,c.y+2.8,0);
-  doors.forEach((d,i)=>d.position.z=(i?1:-1)*(['pool','clem'].includes(sid)?2.6:.85));
+  doors.forEach((d,i)=>d.position.z=(i?1:-1)*(['pool','clem'].includes(bid)?2.6:.85));
   // bubbles / silt
-  BUB.forEach((b,i)=>{b.visible=['sink','lift','strain'].includes(sid);if(!b.visible)return;const ph=(t*.4+i/40)%1;const o=sid==='sink'?sub.position:V(0,c.y-3,0);b.position.set(o.x+Math.sin(i*7)*4,o.y+ph*10,o.z+Math.cos(i*5)*2);b.scale.setScalar(.6+ph)});
-  SILT.forEach((m,i)=>{const on=(['h2','grab'].includes(sid))||(sid==='fall'&&t>K.fall+.8);m.visible=on;if(!on)return;const t0=sid==='fall'?K.fall+.8:(sid==='h2'?A('buat'):K.grip);const k=clamp((t-t0)/2.5);
-    const a=i/30*Math.PI*2;m.position.set((sid==='fall'?-5:0)+Math.cos(a)*(2+k*7),BED_Y+.6+k*2*(i%3)/2,Math.sin(a)*(2+k*7));m.scale.setScalar(.4+k*1.1);m.material.opacity=.22*(1-k)});
+  BUB.forEach((b,i)=>{b.visible=['sink','lift','strain'].includes(bid);if(!b.visible)return;const ph=(t*.4+i/40)%1;const o=bid==='sink'?sub.position:V(0,c.y-3,0);b.position.set(o.x+Math.sin(i*7)*4,o.y+ph*10,o.z+Math.cos(i*5)*2);b.scale.setScalar(.6+ph)});
+  SILT.forEach((m,i)=>{const on=(['h2','grab'].includes(bid))||(bid==='fall'&&t>K.fall+.8);m.visible=on;if(!on)return;const t0=bid==='fall'?K.fall+.8:(bid==='h2'?A('buat'):K.grip);const k=clamp((t-t0)/2.5);
+    const a=i/30*Math.PI*2;m.position.set((bid==='fall'?-5:0)+Math.cos(a)*(2+k*7),BED_Y+.6+k*2*(i%3)/2,Math.sin(a)*(2+k*7));m.scale.setScalar(.4+k*1.1);m.material.opacity=.22*(1-k)});
   // ships
   ship.position.y=-.6+Math.sin(t*.9)*.12;ship.rotation.z=Math.sin(t*.7)*.01;watcher.position.y=-.4+Math.sin(t*1.2+1)*.15;search2.position.y=-.4+Math.sin(t*1.1)*.15;
-  if(sid==='search'){search2.position.x=-40+ltS*1.6;search2.userData.light.rotation.y=Math.sin(t*1.5)*.7}
-  ship.visible=!['y68','sink','search','pac','mining','tycoon','press1','press2','quote1','quote2'].includes(sid)||sid==='pac';
-  if(sid==='y68'||sid==='pac')ship.visible=false;
+  if(bid==='search'){search2.position.x=-40+ltS*1.6;search2.userData.light.rotation.y=Math.sin(t*1.5)*.7}
+  ship.visible=!['y68','sink','search','pac','mining','tycoon','press1','press2','quote1','quote2'].includes(bid)||bid==='pac';
+  if(bid==='y68'||bid==='pac')ship.visible=false;
   // flashes in the press room
-  FLASH.forEach((f,i)=>{const on=['press1','press2'].includes(sid);f.visible=on;if(!on)return;const ph=(t*1.7+i*.37)%1;f.material.opacity=ph<.12?(1-ph/.12):0;f.position.set(PR.x-2.5+i*1.6,1.6+(i%2)*.3,PR.z+3.2);f.lookAt(camera.position)});
+  FLASH.forEach((f,i)=>{const on=['press1','press2'].includes(bid);f.visible=on;if(!on)return;const ph=(t*1.7+i*.37)%1;f.material.opacity=ph<.12?(1-ph/.12):0;f.position.set(PR.x-2.5+i*1.6,1.6+(i%2)*.3,PR.z+3.2);f.lookAt(camera.position)});
   // characters
   [tycoon,spoke,scoutC,rep1,...reps].forEach(c=>c.visible=false);
   const put=(c,x,z,st,y=0)=>{c.visible=true;c.position.set(x,y,z);billboardY(c);shadowAt(x,z);if(st)redraw(c,{...st,blink:st.blink??blinkAt(t+x)})};
-  if(sid==='tycoon')put(tycoon,PR.x-.6,PR.z+.6,{expr:'smirk',armL:[1.4,.4],handL:'point',talk:speaking(t)?+(.3+.6*Math.abs(Math.sin(t*13))).toFixed(1):0});
-  if(sid==='watch'){scoutC.visible=true;scoutC.position.set(30.4,2.2,-25.0);billboardY(scoutC);redraw(scoutC,{expr:'stern',armL:[2.6,2.6],armR:[2.6,2.6],blink:false})}
-  if(['press1','press2','quote1','quote2'].includes(sid)){put(spoke,PR.x,PR.z-1.5,{expr:sid.startsWith('quote')?'deadpan':'stern',talk:speaking(t)?+(.3+.6*Math.abs(Math.sin(t*13))).toFixed(1):0,armL:[.4,.3],armR:[.4,.3]});
-    if(sid==='press1'){[[-3.2,2.4],[-1.8,3.4],[1.8,3.4],[3.2,2.4]].forEach(([x,z],i)=>{const c=i?reps[i-1]:rep1;if(c){put(c,PR.x+x,PR.z+z,i?null:{expr:'grin',armR:[2.2,.6],handR:'camera'})}})}}
+  if(bid==='tycoon')put(tycoon,PR.x-.6,PR.z+.6,{expr:'smirk',armL:[1.4,.4],handL:'point',talk:speaking(t)?+(.3+.6*Math.abs(Math.sin(t*13))).toFixed(1):0});
+  if(bid==='watch'){scoutC.visible=true;scoutC.position.set(30.4,2.2,-25.0);billboardY(scoutC);redraw(scoutC,{expr:'stern',armL:[2.6,2.6],armR:[2.6,2.6],blink:false})}
+  if(['press1','press2','quote1','quote2'].includes(bid)){put(spoke,PR.x,PR.z-1.5,{expr:bid.startsWith('quote')?'deadpan':'stern',talk:speaking(t)?+(.3+.6*Math.abs(Math.sin(t*13))).toFixed(1):0,armL:[.4,.3],armR:[.4,.3]});
+    if(bid==='press1'){[[-3.2,2.4],[-1.8,3.4],[1.8,3.4],[3.2,2.4]].forEach(([x,z],i)=>{const c=i?reps[i-1]:rep1;if(c){put(c,PR.x+x,PR.z+z,i?null:{expr:'grin',armR:[2.2,.6],handR:'camera'})}})}}
   // effect cards
   sonarCard.visible=blueCard.visible=machineCard.visible=glomarCard.visible=false;
-  {const on=sid==='found';SON.visible=on;if(on){const k=seg(t,shS.t0,shS.t1);SON.scale.setScalar(Math.max(.01,backOut(clamp((t-shS.t0)/.4))));SON.getObjectByName('sweep').rotation.y=-k*Math.PI*4;const pk=clamp((t-shS.t0-.6)/.3);const pg=SON.getObjectByName('ping'),pr=SON.getObjectByName('pr');pg.visible=pr.visible=pk>0;pg.scale.setScalar(Math.max(.01,backOut(pk)*(1+.15*Math.sin(t*12))));const ph=(t*1.2)%1;pr.scale.setScalar(1+ph*3);pr.material.opacity=.8*(1-ph)}
+  {const on=bid==='found';SON.visible=on;if(on){const k=seg(t,shS.t0,shS.t1);SON.scale.setScalar(Math.max(.01,backOut(clamp((t-shS.t0)/.4))));SON.getObjectByName('sweep').rotation.y=-k*Math.PI*4;const pk=clamp((t-shS.t0-.6)/.3);const pg=SON.getObjectByName('ping'),pr=SON.getObjectByName('pr');pg.visible=pr.visible=pk>0;pg.scale.setScalar(Math.max(.01,backOut(pk)*(1+.15*Math.sin(t*12))));const ph=(t*1.2)%1;pr.scale.setScalar(1+ph*3);pr.material.opacity=.8*(1-ph)}
    pop3D(Y.k129,t,shS.t0+.7,[3.2,3.4,3.6],1.8,0,on)}
-  {const on=sid==='tycoon';MODEL.visible=on;if(on){const k=clamp((t-shS.t0-.2)/.3);MODEL.scale.setScalar(Math.max(.01,backOut(k)));MODEL.getObjectByName('mship').rotation.y=(t-shS.t0)*.5}pop3D(Y.mine,t,A('pura-pura'),[PR.x+.75,1.75,PR.z+.6],.16,0,on)}
-  {const on=sid==='machine1'||sid==='machine2';CM.visible=on;if(on){const t0=A('bayangkan')+.2,tg=A('mesin')+.3,tl=A('dengan',1),td=A('dingin')-.6;
+  {const on=bid==='tycoon';MODEL.visible=on;if(on){const k=clamp((t-shS.t0-.2)/.3);MODEL.scale.setScalar(Math.max(.01,backOut(k)));MODEL.getObjectByName('mship').rotation.y=(t-shS.t0)*.5}pop3D(Y.mine,t,A('pura-pura'),[PR.x+.75,1.75,PR.z+.6],.16,0,on)}
+  {const on=bid==='machine1'||bid==='machine2';CM.visible=on;if(on){const t0=A('bayangkan')+.2,tg=A('mesin')+.3,tl=A('dengan',1),td=A('dingin')-.6;
      const dn=smoother(seg(t,t0,tg)),up=smoother(seg(t,tg+.15,tl)),cy=1.5-.42*dn+.32*up,g=smoother(seg(t,tg-.1,tg+.15));
      cmClaw.position.set(-.05+.05*Math.sin(t*2)*(1-dn),cy,0);cmClaw.userData.setGrip(t>td?0:g);cmWire.position.set(cmClaw.position.x,1.6,0);cmWire.scale.y=Math.max(.01,1.6-cy-.06);
      const fall=smoother(seg(t,td,td+.45));const held=t>tg&&t<td;cmSub.position.set(t<tg?-.05:cmClaw.position.x,t<tg?.93:(held?cy-.13:lerp(cy-.13,.93,fall*fall)),0);cmSub.rotation.z=t>=td?-fall*.5:0;
      CM.scale.setScalar(Math.max(.01,backOut(clamp((t-A('bayangkan'))/.3))))}}if(sonarCard.visible){sonarCard.position.set(.2,2.3,19.4);billboardY(sonarCard);popCard(sonarCard,t,shS.t0);redraw(sonarCard,{k:+seg(t,shS.t0,shS.t1).toFixed(2)})}
   if(0){blueCard.position.set(PR.x+1.0,1.9,PR.z-.2);billboardY(blueCard);popCard(blueCard,t,A('pura-pura'))}
   if(0){machineCard.position.set(1.6,1.9,19.2);billboardY(machineCard);popCard(machineCard,t,A('bayangkan'));redraw(machineCard,{k:+seg(t,A('bayangkan'),A('dingin')).toFixed(2)})}
-  pop3D(Y.q1,t,A('kami'),[PR.x+.1,3.6,PR.z-1.3],.42,0,sid==='quote1'||sid==='quote2');pop3D(Y.q2,t,A('atau'),[PR.x+.1,3.05,PR.z-1.3],.42,0,sid==='quote1'||sid==='quote2');
+  pop3D(Y.q1,t,A('kami'),[PR.x+.1,3.6,PR.z-1.3],.42,0,bid==='quote1'||bid==='quote2');pop3D(Y.q2,t,A('atau'),[PR.x+.1,3.05,PR.z-1.3],.42,0,bid==='quote1'||bid==='quote2');
   if(0){glomarCard.position.set(PR.x+.2,2.9,PR.z-.6);billboardY(glomarCard);popCard(glomarCard,t,A('kami'));redraw(glomarCard,{k:+clamp((t-A('atau'))/.4).toFixed(2)})}
   // Opa Jenderal on the deck of the ship at dusk (z≈20: on a small pier platform in front)
   const showH=HOST_SHOTS.includes(sid);host.visible=showH;hostShadow.visible=showH;
   if(showH){let hp=[.6,20],st={expr:'smirk'};
-    if(sid==='h3')st={expr:'grin',armL:[1.5,.1],handL:'point',armR:[.25,.2],handR:'baton',look:-.5};
-    if(sid==='problem')st={expr:'worried',armL:[2.4,2.4],handL:'mitt',armR:[.25,.2],handR:'baton'};
-    if(sid==='machine1')st={expr:'grin',armR:[1.4,.5],handR:'open',armL:[.25,.2],handL:'baton'};
-    if(sid==='machine2')st={expr:'smirk',armR:[1.8,.1],handR:'point',armL:[.25,.2],handL:'baton'};
-    if(sid==='final1')st={expr:'smirk',armL:[1.45,.1],handL:'point',armR:[.25,.2],handR:'baton'};
-    if(sid==='final2')st={expr:'deadpan',armR:[.25,.2],handR:'baton'};
-    if(sid==='final3')st={expr:'wink',armR:[1.6,1.6],handR:'fist',armL:[.2,.2]};
-    const cont=['machine2','final2','final3'].includes(sid);const pop=cont?1:backOut((t-shS.t0)/.3);
+    if(bid==='h3')st={expr:'grin',armL:[1.5,.1],handL:'point',armR:[.25,.2],handR:'baton',look:-.5};
+    if(bid==='problem')st={expr:'worried',armL:[2.4,2.4],handL:'mitt',armR:[.25,.2],handR:'baton'};
+    if(bid==='machine1')st={expr:'grin',armR:[1.4,.5],handR:'open',armL:[.25,.2],handL:'baton'};
+    if(bid==='machine2')st={expr:'smirk',armR:[1.8,.1],handR:'point',armL:[.25,.2],handL:'baton'};
+    if(bid==='final1')st={expr:'smirk',armL:[1.45,.1],handL:'point',armR:[.25,.2],handR:'baton'};
+    if(bid==='final2')st={expr:'deadpan',armR:[.25,.2],handR:'baton'};
+    if(bid==='final3')st={expr:'wink',armR:[1.6,1.6],handR:'fist',armL:[.2,.2]};
+    const cont=['machine2','final2','final3'].includes(bid);const pop=cont?1:backOut((t-shS.t0)/.3);
     host.scale.setScalar(Math.max(.05,pop));host.position.set(hp[0],1.0,hp[1]);hostShadow.position.set(hp[0]+.12,1.08,hp[1]);hostShadow.scale.set(1.1*pop,.42*pop,1);
     const talk=speaking(t)?+(.25+.75*Math.abs(Math.sin(t*15.7))).toFixed(1):0;
     redraw(host,{...st,talk,blink:blinkAt(t+1.7),bob:Math.round(Math.sin(t*3)*3),wind:+(Math.sin(t*1.7)*.8).toFixed(2)});billboardY(host)}
-  pier.visible=showH||sid==='found';
+  pier.visible=showH||bid==='found';
   // 3D text
-  pop3D(Y.y68,t,A('1968'),[-6,8,12],2.6,0,sid==='y68');
-  pop3D(Y.km,t,A('lima'),[0,-26,0],3,0,sid==='depth');
-  pop3D(Y.t1,t,A('glomar'),[6,18,8],4.2,0,sid==='title');pop3D(Y.t2,t,A('explorer'),[6,13,8],4.2,0,sid==='title');
-  pop3D(Y.cl,t,A('clementine'),[0,-1.2,0],.9,0,sid==='clem');
-  pop3D(Y.y74,t,A('1974'),[0,15,0],2.0,0,sid==='y74');
-  pop3D(Y.usd,t,A('delapan'),[0,14,0],1.6,0,sid==='cost');
+  pop3D(Y.y68,t,A('1968'),[-6,8,12],2.6,0,bid==='y68');
+  dcnt.visible=bid==='depth';if(dcnt.visible){const k=smoother(seg(t,shS.t0+.1,A('kilometer')+.15)),n=Math.round(4900*k/50)*50;camera.updateMatrixWorld();dcnt.position.copy(camera.position).addScaledVector(V(0,.46,.5).unproject(camera).sub(camera.position).normalize(),9);dcnt.quaternion.copy(camera.quaternion);redraw(dcnt,{n:n.toLocaleString('id-ID')});dcnt.scale.setScalar(.62*(1+.12*Math.max(0,1-Math.abs(t-A('lima'))/.25)))}
+  pop3D(Y.t1,t,A('glomar'),[6,18,8],4.2,0,bid==='title');pop3D(Y.t2,t,A('explorer'),[6,13,8],4.2,0,bid==='title');
+  pop3D(Y.cl,t,A('clementine'),[0,-1.2,0],.9,0,bid==='clem');
+  pop3D(Y.y74,t,A('1974'),[0,15,0],2.0,0,bid==='y74');
+  pop3D(Y.usd,t,A('delapan'),[0,14,0],1.6,0,bid==='cost');

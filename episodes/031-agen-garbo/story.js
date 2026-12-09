@@ -64,7 +64,7 @@ const GH=[...Array(10)].map(()=>{const m=mesh(new THREE.PlaneGeometry(.9,1.35).t
 const CHAIRS=[...Array(10)].map((_,i)=>{const k=formaActor('perabot-kursi',{seed:320+i});k.position.set(-3+i*1.15,0,-3.2);k.rotation.y=Math.PI;k.visible=false;scene.add(k);return k});
 const longT=mesh(new THREE.BoxGeometry(12.5,.06,1).translate(0,.76,0),new THREE.MeshStandardMaterial({map:rep(TX.wood,6,1),color:'#7a5a3a'}));longT.position.set(2.2,0,-4.2);longT.visible=false;scene.add(longT);
 const FX=fxPool(30);
-Object.assign(Y,{y41:makeYear('1941'),lis:makeYear('LISBON'),garbo:makeYear('GARBO'),n27:makeYear('27 AGEN'),jul:makeYear('JULI 1944'),x3:makeYear('DITOLAK ×3'),x2:makeYear('MEDALI ×2')});
+Object.assign(Y,{y41:makeYear('1941'),garbo:makeYear('GARBO'),n27:makeYear('27 AGEN'),jul:makeYear('JULI 1944')}); /* [931] layar bersih: 7 teks -> 4 */
 //@@STORY
 MUSIC_MODE='spy';PRESET_B='golden';
 const PROPER=new Set(['jerman','inggris','spanyol','huan','pujol','lisbon','garbo','normandia','kale','juli','salib','besi','di-dei','em-bi-i']);
@@ -94,11 +94,60 @@ const t_hookEnd=A('pernah');
    med2   | medali Inggris di sebelahnya | denting | close-up | medali 2 | "MBE"
    final1 | Opa: ditolak tiga kali | pop | hostCam + kartu | Opa | "ditolak"
    final2 | LOOP: dua medali di bantal (= komposisi hook) | denting | close-up rendah | dua medali | akhir = awal */
-const S=[[0,'h1'],[A('dan',1),'h2'],[A('buat'),'h3'],[A('pernah'),'y41'],[A('orang',1),'pujol'],[A('eh'),'reject'],[A('terus'),'q'],[A('gak',1),'madrid'],
-  [A('tapi'),'lisbon'],[A('ngarang',1),'desk'],[A('lama-lama'),'mi5'],[A('akhirnya'),'recruit'],[A('bareng'),'agents'],[A('dan',2),'pay'],[A('puncaknya'),'dday'],
-  [A('hasilnya'),'calais'],[A('nungguin'),'wait'],[A('bayangin'),'game1'],[A('dan',3),'game2'],[A('juli'),'med1'],[A('gak',4),'med2'],[A('ditolak',2),'final1'],[A('dapet',2),'final2'],[END+5,'end']];
-const HOST_SHOTS=['h3','q','game2','final1'];
-const GLIDE={};
+// @@EXPOSURE — exposure sheet (tools/exposure.mjs; ditulis ulang otomatis, jangan diedit manual)
+// id | Narasi → Layar | Aksi | Suara | Kamera | Subjek | Momen puncak
+// h1 | "Mata-mata ini dapet medali dari Jerman..." → 'medali' = MED[0] | flash-forward | whoosh | MC(0) | MED[0] | 1.11s
+// h2 | "dan dari Inggris." → 'inggris' = MED[1] | flash-forward | - | MC(1) | MED[1] | 3.40s
+// h3 | "Buat kerjaan yang sama." → Opa | opa | pop | HOSTCAM (Opa) | Opa | -
+// y41 | "Pernah dulu, tahun 1941." → '1941' = Y.y41 | cerita | timpani | O(LO,[3.6,2.4,4.2],[3,2.2,3.4],[0,1.4,-2]) fov46 | Y.y41 | 7.13s
+// pujol | "Orang Spanyol, Huan Pujol," → 'pujol' = pujol | cerita | steps,creak |  | pujol | 10.01s
+// pujol2 | "pengin jadi mata-mata buat Inggris." → 'mata-mata' = pujol,brit[0] | glide | - |  | pujol,brit[0] | 11.22s
+// reject | "Eh, ditolak." → 'ditolak' = REJ | cerita | - | ISO(V(LT.x-.03,LT.y+.01,LT.z+.06),-12,-4,62,.62) | REJ | 13.19s
+// reject2 | "Sampai tiga kali." → 'tiga' = REJ | glide | - | ISO(V(LT.x,LT.y+.01,LT.z+.04),4,12,62,.5) | REJ | 14.38s
+// q | "Terus dia ngapain?" → Opa | opa | pop | HOSTCAM (Opa) | Opa | -
+// madrid | "Gak kehabisan akal, dia ngelamar ke Jerman." → 'jerman' = ger,pujol | cerita | paper | O(MD,[-3,1.55,1.6],[-2.6,1.55,1.2],[0,1.3,-1.6]) fov40 | ger,pujol | 19.00s
+// acc | "Diterima!" → 'diterima' = ACC | cerita | - | V(MT.x-.05,MT.y+.01,MT.z+.12) fov34 | ACC | 19.75s
+// sent | "Disuruh ke Inggris." → 'disuruh' = ger | cerita | whoosh | O(MD,[2.8,1.6,2.8],[2.5,1.6,2.5],[0,1.4,-1.4]) fov46 | ger | 20.59s
+// lisbon | "Tapi dia gak pernah ke Inggris." → Opa | opa | steps | O(CF,[4.5,1.7,6.5],[3.8,1.65,5.6],[0,1.2,0]) fov42 | Opa | -
+// lisbon2 | "Dia malah di Lisbon," → 'lisbon' = umb,pujol | cerita | - | O(CF,[4.5,1.7,6.5],[3.8,1.65,5.6],[0,1.2,0]) fov42 | umb,pujol | 25.15s
+// desk | "ngarang laporan modal buku panduan wisata" → 'panduan' = guide,reports | cerita | type,paper | ISO(V(CT.x+.02,CT.y+.03,CT.z),20,30,48,.75) | guide,reports | 27.25s
+// desk2 | "sama jadwal kereta." → 'jadwal' = ttab | glide | type,beep | ISO(V(CT.x+.1,CT.y+.02,CT.z+.05),-10,0,52,.62) | ttab | 28.41s
+// mi5 | "Lama-lama Inggris sadar..." → 'sadar' = brit[0] | cerita | paper |  | brit[0] | 30.50s
+// mi52 | "ada yang jago banget ngibulin Jerman." → 'ngibulin' = brit[0],brit[1] | glide | pop | O(LO,[-1.6,1.6,.6],[-1.3,1.6,.2],[0,1.5,-2.4]) fov40 | brit[0],brit[1] | 32.73s
+// recruit | "Akhirnya dia direkrut juga." → 'direkrut' = pujol,brit[0] | cerita | pop | O(LO,[3.2,1.55,1.6],[2.8,1.55,1.2],[0,1.45,-1.8] fov40 | pujol,brit[0] | 34.73s
+// garbo | "Kode namanya: Garbo." → 'garbo' = Y.garbo | glide | - | O(LO,[0,2.2,2.4],[0,2.1,2.0],[0,2.3,-1.2]) fov40 | Y.garbo | 36.98s
+// agents | "Bareng Inggris, dia ngarang" → 'ngarang' = AG | cerita | click |  | AG | 38.95s
+// agents2 | "dua puluh tujuh agen palsu." → 'agen' = Y.n27 | glide | pop | ISO(V(DT.x+.1,HTOP+.1,DT.z),-4,4,30,.5) | Y.n27 | 40.37s
+// pay | "Dan Jerman... ngegaji semuanya." → 'ngegaji' = AG | cerita | paper | ISO(V(DT.x+.1,HTOP+.04,DT.z+.05),-16,-8,s.id===… | AG | 42.65s
+// dday | "Puncaknya, Di-Dei 1944." → '1944' = mapG | cerita | timpani | ISO(V(DT.x+.1,HTOP+.02,DT.z),-12,-4,44,1.0) | mapG | 44.98s
+// dday2 | "Garbo ngabarin Jerman:" → 'ngabarin' = pujol | cerita | - | O(CF,[1.6,1.4,1.6],[1.4,1.4,1.3],[.6,1.1,-.3]) fov40 | pujol | 46.95s
+// dday3 | "pendaratan di Normandia itu cuma pancingan." → 'normandia' = mapG | cerita | - | ISO(V(DT.x+.1,HTOP+.02,DT.z),-12,-4,44,1.0) | mapG | 48.99s
+// dday4 | "Serangan aslinya nanti di Kale." → 'kale' = mapG | glide | - | ISO(V(DT.x+.4,HTOP+.02,DT.z-.03),-6,2,50,.5) | mapG | 52.49s
+// res | "Hasilnya?" → Opa | opa | waves,tick | Cam(r,O,false) | Opa | -
+// calais | "Jerman nahan" → 'nahan' = sold | cerita | - | O(CA,[-2,2.2,14],[-1,2.4,12],[0,1.5,-30]) fov46 | sold | 54.40s
+// calais2 | "pasukan besar di Kale..." → 'pasukan' = sold | cerita | - | O(CA,[-6,1.7,6.5],[-5.5,1.7,6],[-3,1.6,1.6]) fov44 | sold | 54.75s
+// wait | "nungguin serangan yang gak pernah datang." → 'nungguin' = sold[0] | cerita | gull,tick | O(CA,[-4.2,1.7,6.2],[-4.6,1.7,5.6],[-6.2,1.8,1.6 fov38 | sold[0] | 56.68s
+// g0 | "Bayangin deh," → Opa | opa | pop | HOSTCAM (Opa) | Opa | -
+// game1 | "satu orang ngarang dua puluh tujuh" → 'ngarang' = longT,pujol | cerita | - | P3([-5,1.55,1.4],[8,1.55,1.4],sp) fov42 | longT,pujol | 60.95s
+// ghosts2 | "temen khayalan..." → 'khayalan' = GH | glide | - | P3([1,1.5,1.2],[2,1.5,1.2],sp) fov38 | GH | 62.73s
+// game2 | "dan satu negara percaya semuanya." → Opa | opa | pop | HOSTCAM (Opa) | Opa | -
+// med1 | "Juli 1944," → 'juli' = Y.jul | cerita | timpani | MC(0) | Y.jul | 66.08s
+// med1b | "Jerman ngasih dia Salib Besi." → 'salib' = MED[0] | glide | - | P3([DT.x+.15,HTOP+.32,DT.z+.6],[DT.x+.15,HTOP+.… fov32 | MED[0] | 68.88s
+// med2 | "Gak lama, Inggris ngasih em-bi-i." → 'em-bi-i' = MED[1] | cerita | - | MC(1) | MED[1] | 71.46s
+// final1 | "Ditolak tiga kali..." → Opa | opa | stamp | HOSTCAM (Opa) | Opa | -
+// final2 | "dapet medali dua kali." | cerita | clang | MC() | - | -
+// end | "" | penutup | - | - | - | -
+// @@EXPOSURE-END
+const S=[[0,'h1'],[A('dan',1),'h2'],[A('buat',1),'h3'],[A('pernah',1),'y41'],[A('orang',1),'pujol'],[A('pengin'),'pujol2'],[A('eh'),'reject'],[A('sampai'),'reject2'],[A('terus'),'q'],
+  [A('gak',1),'madrid'],[A('diterima'),'acc'],[A('disuruh'),'sent'],[A('tapi'),'lisbon'],[A('dia',4),'lisbon2'],[A('ngarang',1),'desk'],[A('sama',2),'desk2'],
+  [A('lama-lama'),'mi5'],[A('ada',1),'mi52'],[A('akhirnya'),'recruit'],[A('kode'),'garbo'],[A('bareng'),'agents'],[A('dua',1),'agents2'],[A('dan',2),'pay'],
+  [A('puncaknya'),'dday'],[A('garbo',2),'dday2'],[A('pendaratan'),'dday3'],[A('serangan',1),'dday4'],[A('hasilnya'),'res'],[A('jerman',6),'calais'],[A('pasukan'),'calais2'],[A('nungguin'),'wait'],
+  [A('bayangin'),'g0'],[A('satu',1),'game1'],[A('temen'),'ghosts2'],[A('dan',3),'game2'],[A('juli'),'med1'],[A('jerman',7),'med1b'],[A('gak',4),'med2'],[A('ditolak',2),'final1'],[A('dapet',2),'final2'],[END+5,'end']];
+// [931] sub-shot → set asal
+const BASE={pujol2:'pujol',reject2:'reject',acc:'madrid',sent:'madrid',lisbon2:'lisbon',desk2:'desk',mi52:'mi5',garbo:'recruit',agents2:'agents',dday2:'desk',dday3:'dday',dday4:'dday',calais2:'calais',ghosts2:'game1',med1b:'med1'},B=id=>BASE[id]||id;
+const HOST_SHOTS=['h3','q','lisbon','res','g0','game2','final1'];
+const FLASH_FWD=['h1','h2']; // hook = akhir cerita: dua medali (Jerman 1944 & Inggris), lalu mundur ke 1941
+const GLIDE={pujol2:.7,reject2:.5,desk2:.7,mi52:.7,garbo:.6,agents2:.6,dday4:.8,ghosts2:.7,med1b:.7};
 CAP_HIDE.push([A('tahun',1),A('1941',1,true)],[A('juli'),A('1944',2,true)]);
 const DIPS=[[A('pernah'),'#0b0d14',.25]];
 const IRIS=[[A('bayangin'),.5]];
@@ -113,7 +162,7 @@ function rig(t){
   const O=(o,a,b,l)=>{r.pos=P3([o.x+a[0],o.y+a[1],o.z+a[2]],[o.x+b[0],o.y+b[1],o.z+b[2]],sp);r.look=V(o.x+l[0],o.y+l[1],o.z+l[2])};
   const ISO=(L,az0,az1,el,H)=>{r.pos=CAM.iso(L,lerp(az0,az1,sp),el,H);r.look=L;r.fov=9;r.focus=L;r.fstop=2.8;r.eye=L};
   const MC=(i)=>{const L=V(DT.x+.3,HTOP+.07,DT.z+.02);r.pos=P3([DT.x+.3,HTOP+.42,DT.z+1.05],[DT.x+.3,HTOP+.38,DT.z+.9],sp);r.look=L;r.fov=34;r.focus=L;r.fstop=2.2;r.eye=i===undefined?L:V(DT.x+.2+i*.2,HTOP+.07,DT.z+.02)};
-  switch(s.id){
+  switch(B(s.id)){
     case 'h1': MC(0);r.roll=-4;r.creep=0;break;
     case 'h2': MC(1);r.roll=3;r.creep=.004;break;
     case 'final2': MC();r.roll=-4;r.creep=0;break;
@@ -132,10 +181,60 @@ function rig(t){
     case 'game1': {r.pos=P3([-5,1.55,1.4],[8,1.55,1.4],sp);r.look=V(r.pos.x+1.2,1.05,-3.4);r.fov=42;r.focus=V(r.pos.x+1.2,1.1,-3.2)}break;
     default: hostCam(r,O,s.id==='final1');
   }
+  const room=()=>{r.preset=.5;r.fill=1.5};
+  switch(s.id){ // [931] sudut kamera sub-shot
+    case 'pujol': O(LO,[1.6,1.6,2.6],[1.4,1.6,2.2],[.4,1.5,.4]);room();r.fov=38;r.focus=V(LO.x+.4,1.5,LO.z+.4);break;
+    case 'reject2': ISO(V(LT.x,LT.y+.01,LT.z+.04),4,12,62,.5);room();break;
+    case 'acc': {const L=V(MT.x-.05,MT.y+.01,MT.z+.12);r.pos=P3([L.x+.3,L.y+.42,L.z+.5],[L.x+.26,L.y+.38,L.z+.44],sp);r.look=L;r.fov=34;r.preset=.5;r.fill=1.4;r.noBokeh=1}break;
+    case 'sent': O(MD,[2.8,1.6,2.8],[2.5,1.6,2.5],[0,1.4,-1.4]);r.preset=.5;r.fill=1.4;r.fov=46;break;
+    case 'lisbon': case 'res': hostCam(r,O,false);break;
+    case 'desk2': ISO(V(CT.x+.1,CT.y+.02,CT.z+.05),-10,0,52,.62);break;
+    case 'mi52': O(LO,[-1.6,1.6,.6],[-1.3,1.6,.2],[0,1.5,-2.4]);room();r.fov=40;break;
+    case 'garbo': O(LO,[0,2.2,2.4],[0,2.1,2.0],[0,2.3,-1.2]);room();r.fov=40;break;
+    case 'agents2': ISO(V(DT.x+.1,HTOP+.1,DT.z),-4,4,30,.5);break;
+    case 'dday2': O(CF,[1.6,1.4,1.6],[1.4,1.4,1.3],[.6,1.1,-.3]);r.fov=40;break;
+    case 'dday4': ISO(V(DT.x+.4,HTOP+.02,DT.z-.03),-6,2,50,.5);break;
+    case 'calais2': O(CA,[-6,1.7,6.5],[-5.5,1.7,6],[-3,1.6,1.6]);r.pb='storm';r.fill=1.4;r.fov=44;break;
+    case 'wait': O(CA,[-4.2,1.7,7.4],[-4.6,1.7,6.8],[-6.6,1.6,1.6]);r.pb='storm';r.fill=1.4;r.fov=44;break;
+    case 'ghosts2': r.pos=P3([1,1.5,1.2],[2,1.5,1.2],sp);r.look=V(1.5,1.0,-3.2);r.fov=38;break;
+    case 'med1b': r.pos=P3([DT.x+.15,HTOP+.32,DT.z+.6],[DT.x+.15,HTOP+.29,DT.z+.5],sp);r.look=V(DT.x+.1,HTOP+.07,DT.z+.02);r.fov=32;r.pb='dusk';r.noBokeh=1;break;
+    case 'med2': r.pos=P3([DT.x+.5,HTOP+.32,DT.z+.6],[DT.x+.5,HTOP+.29,DT.z+.5],sp);r.look=V(DT.x+.5,HTOP+.07,DT.z+.02);r.fov=32;r.pb='dusk';r.noBokeh=1;break;
+  }
   r.pos.add(CAM.hand(t,r.pos,r.look,.003,s.i));
   r.fov*=Math.max(.72,1-r.creep*lt*FPS);
   return {...r,shot:s};
 }
+
+// Narasi → Layar (STANDAR 001)
+const SUBJ={
+  h1:{say:'medali',at:subjBox(MED[0])}, h2:{say:'inggris',at:subjBox(MED[1])}, y41:{say:'1941',at:subjBox(Y.y41)},
+  pujol:{say:'pujol',at:subjBox(pujol)}, pujol2:{say:'mata-mata',n:2,at:subjBox(pujol,brit[0])}, reject:{say:'ditolak',at:subjBox(...REJ)}, reject2:{say:'tiga',at:subjBox(...REJ)},
+  madrid:{say:'jerman',n:2,at:subjBox(ger,pujol)}, acc:{say:'diterima',at:subjBox(ACC)}, sent:{say:'disuruh',at:subjBox(ger)},
+  lisbon2:{say:'lisbon',at:subjBox(umb,pujol)}, desk:{say:'panduan',at:subjBox(guide,reports)}, desk2:{say:'jadwal',at:subjBox(ttab)},
+  mi5:{say:'sadar',at:subjBox(brit[0])}, mi52:{say:'ngibulin',at:subjBox(brit[0],brit[1])}, recruit:{say:'direkrut',at:subjBox(pujol,brit[0])}, garbo:{say:'garbo',at:subjBox(Y.garbo)},
+  agents:{say:'ngarang',n:2,at:subjBox(...AG)}, agents2:{say:'agen',at:subjBox(Y.n27)}, pay:{say:'ngegaji',at:subjBox(...AG)},
+  dday:{say:'1944',at:subjBox(mapG)}, dday2:{say:'ngabarin',at:subjBox(pujol)}, dday3:{say:'normandia',at:subjBox(mapG)}, dday4:{say:'kale',at:subjBox(mapG)},
+  calais:{say:'nahan',at:subjBox(...sold)}, calais2:{say:'pasukan',at:subjBox(...sold)}, wait:{say:'nungguin',at:subjBox(sold[0])},
+  game1:{say:'ngarang',n:3,at:subjBox(longT,pujol)}, ghosts2:{say:'khayalan',at:subjBox(...GH)},
+  med1:{say:'juli',at:subjBox(Y.jul)}, med1b:{say:'salib',at:subjBox(MED[0])}, med2:{say:'em-bi-i',at:subjBox(MED[1])},
+};
+// QA_OK — ditinjau 6 Des 2026 (contact sheet + frame CAM): temuan qa-clip ini sengaja/positif palsu.
+//   PROP/CHAR = kotak-batas grup yang bertumpuk (deret kendaraan, bangunan latar, benda di dalam tenda/ruang, benda parkir di y −200)
+//   CAM = kamera di dalam kotak-batas grup besar (interior sengaja: tenda, kabin, terowongan; atau grup latar), frame dicek bersih
+//   EDGE = figuran di tepi frame pada shot rapat, bukan subjek
+const QA_OK={'*':[],
+  acc:["EDGE char:suit"],
+  calais:["EDGE char:dutch49"],
+  desk2:["EDGE char:suit"],
+  garbo:["EDGE char:suit"],
+  madrid:["EDGE char:suit"],
+  mi5:["EDGE char:suit"],
+  mi52:["EDGE char:suit"],
+  reject:["EDGE char:officer"],
+  reject2:["EDGE char:officer"],
+  sent:["EDGE char:suit"]};
+// LIGHT_FIX — cahaya terbaca per shot (tools/qa-light.mjs --fix): key = lampu lembut dari kamera, exp = pengali eksposur
+const LIGHT_FIX={med1b:{key:0.8,exp:1},med2:{key:2,exp:1},reject:{exp:0.28},med1:{key:0.8,exp:1}};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>S.whoosh(w)],[T_M1,(S,w)=>{S.clang(w,2400,.35);S.thud(w,.25)}],[T_M2-.45,(S,w)=>S.whoosh(w)],[T_M2,(S,w)=>{S.clang(w,1900,.35);S.thud(w,.25)}],[A('buat'),(S,w)=>S.pop(w)],
@@ -151,37 +250,38 @@ const SFX_EVENTS=[
 function ambience(t){const s=shotAt(t).id;const office=['y41','pujol','reject','mi5','recruit','madrid'].includes(s);
   return{engine:0,strain:0,beds:{room:office?.4:0,clock:office?.25:0,city:['lisbon','desk','h3','q','game1','game2','final1'].includes(s)?.3:0,birds:['lisbon','desk'].includes(s)?.35:0,sea:['calais','wait'].includes(s)?.6:0,wind:['calais','wait'].includes(s)?.35:.1,gulls:['calais','wait'].includes(s)?.3:0}}}
 //@@UPDATE
+  const bid=B(sid);
   const shS=shotAt(t),ltS=t-shS.t0;FX.reset();
   [pujol,...brit,ger,...sold].forEach(c=>c.visible=false);
   // medals: hook (fall and land), med1/med2 (placed again), final2 (both resting — loop)
-  {const st={h1:[1,0],h2:[1,1],med1:[1,0],med2:[1,1],final2:[1,1],final1:[1,1]}[sid]||[0,0];const t1=sid==='h1'||sid==='h2'?T_M1:(sid==='med1'||sid==='med2'?T_S1:-99),t2=sid==='h2'?T_M2:(sid==='med2'?T_S2:-99);
+  {const st={h1:[1,0],h2:[1,1],med1:[1,0],med2:[1,1],final2:[1,1],final1:[1,1]}[bid]||[0,0];const t1=bid==='h1'||bid==='h2'?T_M1:(bid==='med1'||bid==='med2'?T_S1:-99),t2=bid==='h2'?T_M2:(bid==='med2'?T_S2:-99);
    MED.forEach((m,i)=>{m.visible=!!st[i];if(!m.visible)return;const t0=i?t2:t1;m.position.copy(medPos(i,t,t0));m.rotation.set(0,(i?-1:1)*(t<t0?(t0-t)*9:0)+(i?.25:-.2),0)});cush.visible=!!(st[0]||st[1])}
   // London: rejected three times
-  if(['pujol','reject','mi5','recruit','y41'].includes(sid)){putC(pujol,LO.x+.4,LO.z+.4,{expr:sid==='reject'?'sad':(sid==='recruit'?'grin':'smirk'),armR:sid==='recruit'?[1.5,.3]:[.3,.2],handR:'open',look:-1},t);
-    putC(brit[0],LO.x-.5,LO.z-2.4,{expr:sid==='mi5'&&t>A('ngibulin')?'shock':(sid==='recruit'?'grin':'stern'),armL:sid==='recruit'?[1.5,.3]:[.3,.2],handL:'open',armR:sid==='mi5'?[1.6,1.3]:[.3,.2],handR:'open',look:1},t);if(sid==='mi5')putC(brit[1],LO.x+1.1,LO.z-2.6,{expr:'shock',look:-1},t)}
-  REJ.forEach((g,i)=>{g.visible=['reject','pujol'].includes(sid)&&t>T_REJ[i]-.15;if(g.visible){const k=backOut((t-T_REJ[i]+.15)/.25);g.userData.s.scale.setScalar(Math.max(.01,k))}});
-  pop3D(Y.x3,t,A('kali',1),[LT.x,LT.y+.3,LT.z],.16,0,sid==='reject');
-  pop3D(Y.y41,t,A('1941'),[LO.x,3.2,LO.z-3],1.4,0,sid==='y41');
+  if(['pujol','reject','mi5','recruit','y41'].includes(bid)){putC(pujol,LO.x+.4,LO.z+.4,{expr:bid==='reject'?'sad':(bid==='recruit'?'grin':'smirk'),armR:bid==='recruit'?[1.5,.3]:[.3,.2],handR:'open',look:-1},t);
+    putC(brit[0],LO.x-.5,LO.z-2.4,{expr:bid==='mi5'&&t>A('ngibulin')?'shock':(bid==='recruit'?'grin':'stern'),armL:bid==='recruit'?[1.5,.3]:[.3,.2],handL:'open',armR:bid==='mi5'?[1.6,1.3]:[.3,.2],handR:'open',look:1},t);if(bid==='mi5')putC(brit[1],LO.x+1.1,LO.z-2.6,{expr:'shock',look:-1},t)}
+  REJ.forEach((g,i)=>{g.visible=['reject','pujol'].includes(bid)&&t>T_REJ[i]-.15;if(g.visible){const k=backOut((t-T_REJ[i]+.15)/.25);g.userData.s.scale.setScalar(Math.max(.01,k))}});
+  
+  pop3D(Y.y41,t,A('1941'),[LO.x,3.2,LO.z-3],1.4,0,bid==='y41');
   // Madrid: accepted
-  if(sid==='madrid'){putC(ger,MD.x+.3,MD.z-2.4,{expr:t>T_ACC?'grin':'deadpan',armR:t>A('disuruh')?[2.2,1.2]:[.3,.2],handR:'point',look:1},t);putC(pujol,MD.x-.6,MD.z+.2,{expr:t>T_ACC?'grin':'smirk',look:1},t)}
-  ACC.visible=sid==='madrid'&&t>T_ACC-.15;if(ACC.visible)ACC.userData.s.scale.setScalar(Math.max(.01,backOut((t-T_ACC+.15)/.25)));
+  if(bid==='madrid'){putC(ger,MD.x+.3,MD.z-2.4,{expr:t>T_ACC?'grin':'deadpan',armR:t>A('disuruh')?[2.2,1.2]:[.3,.2],handR:'point',look:1},t);putC(pujol,MD.x-.6,MD.z+.2,{expr:t>T_ACC?'grin':'smirk',look:1},t)}
+  ACC.visible=bid==='madrid'&&t>T_ACC-.15;if(ACC.visible)ACC.userData.s.scale.setScalar(Math.max(.01,backOut((t-T_ACC+.15)/.25)));
   // Lisbon café: fake reports
-  if(['lisbon','desk'].includes(sid))putC(pujol,CF.x+.8,CF.z-.4,{expr:sid==='desk'?'smirk':'grin',armR:[1.3,1.1],armL:[1.3,1.1],handR:'point',handL:'point',look:-1},t);
-  pop3D(Y.lis,t,A('lisbon'),[CF.x,3.8,CF.z-3],1.6,0,sid==='lisbon');
-  reports.children.forEach((p,i)=>p.visible=sid==='desk'&&t>A('ngarang',1)+.4+i*.45);umb.visible=sid!=='desk';
-  if(sid==='recruit')pop3D(Y.garbo,t,T_G,[LO.x,2.6,LO.z-1.2],.9,0,t>T_G-.2);else Y.garbo.visible=false;
+  if(['lisbon','desk'].includes(bid))putC(pujol,CF.x+.8,CF.z-.4,{expr:bid==='desk'?'smirk':'grin',armR:[1.3,1.1],armL:[1.3,1.1],handR:'point',handL:'point',look:-1},t);
+  
+  reports.children.forEach((p,i)=>p.visible=bid==='desk'&&t>A('ngarang',1)+.4+i*.45);umb.visible=bid!=='desk';
+  if(bid==='recruit')pop3D(Y.garbo,t,T_G,[LO.x,2.6,LO.z-1.2],.9,0,t>T_G-.2);else Y.garbo.visible=false;
   // 27 cardboard agents + pay envelopes
-  {const on=['agents','pay'].includes(sid);AG.forEach((m,i)=>{const t0=A('bareng')+.15+i*.1;m.visible=on&&t>t0;if(m.visible){const k=backOut((t-t0)/.25);m.scale.setScalar(Math.max(.01,k))}});
-   ENVL.forEach((e,i)=>{const t0=A('dan',2)+.2+i*.12;e.visible=sid==='pay'&&t>t0;if(e.visible){const k=clamp((t-t0)/.4);const a=AG[i*2%27].position;e.position.set(a.x,HTOP+.004+(1-k*k)*.4,a.z+.035);e.rotation.y=i*.7+(1-k)*3}})}
-  pop3D(Y.n27,t,A('palsu'),[DT.x+.1,HTOP+.28,DT.z-.1],.11,0,sid==='agents');
+  {const on=['agents','pay'].includes(bid);AG.forEach((m,i)=>{const t0=A('bareng')+.15+i*.1;m.visible=on&&t>t0;if(m.visible){const k=backOut((t-t0)/.25);m.scale.setScalar(Math.max(.01,k))}});
+   ENVL.forEach((e,i)=>{const t0=A('dan',2)+.2+i*.12;e.visible=bid==='pay'&&t>t0;if(e.visible){const k=clamp((t-t0)/.4);const a=AG[i*2%27].position;e.position.set(a.x,HTOP+.004+(1-k*k)*.4,a.z+.035);e.rotation.y=i*.7+(1-k)*3}})}
+  pop3D(Y.n27,t,A('palsu'),[DT.x+.1,HTOP+.28,DT.z-.1],.11,0,bid==='agents');
   // D-Day map: decoy arrow to Normandy, "real" arrow to Calais
-  mapG.visible=sid==='dday';AR.forEach((a,i)=>{const t0=i?T_C-.3:T_N-.2,k=smoother(clamp((t-t0)/.7));a.m.geometry.setDrawRange(0,Math.floor(k*30)*6*6);a.h.visible=k>.05;const p=a.c.getPoint(Math.max(.01,k)),d=a.c.getTangent(Math.max(.01,k));a.h.position.copy(p);a.h.quaternion.setFromUnitVectors(V(0,1,0),d)});
+  mapG.visible=bid==='dday';AR.forEach((a,i)=>{const t0=i?T_C-.3:T_N-.2,k=smoother(clamp((t-t0)/.7));a.m.geometry.setDrawRange(0,Math.floor(k*30)*6*6);a.h.visible=k>.05;const p=a.c.getPoint(Math.max(.01,k)),d=a.c.getTangent(Math.max(.01,k));a.h.position.copy(p);a.h.quaternion.setFromUnitVectors(V(0,1,0),d)});
   // Calais: waiting for an attack that never comes
-  if(['calais','wait'].includes(sid)){sold.forEach((c,i)=>putC(c,CA.x-7.2+i*4.6,CA.z+1.4+(i%2)*.8,{expr:sid==='wait'&&i===0?'deadpan':(i%2?'stern':'deadpan'),look:0,armL:[.25,.2],armR:[.25,.2]},t))}
+  if(['calais','wait'].includes(bid)){sold.forEach((c,i)=>putC(c,CA.x-7.2+i*4.6,CA.z+1.4+(i%2)*.8,{expr:bid==='wait'&&i===0?'deadpan':(i%2?'stern':'deadpan'),look:0,armL:[.25,.2],armR:[.25,.2]},t))}
   hand.rotation.z=-t*1.6;
   // imaginary friends: a long table, empty chairs with dashed outlines
-  {const on=sid==='game1';longT.visible=on;CHAIRS.forEach(c=>c.visible=on);GH.forEach((g,i)=>{const t0=A('bayangin')+.2+i*.35;g.visible=on&&t>t0;if(g.visible){g.position.set(-3+i*1.15,.05,-3.0);billboardY(g);g.scale.setScalar(Math.max(.01,backOut((t-t0)/.3)))}});if(on)putC(pujol,-4.4,-2.6,{expr:'grin',armR:[2.4,1.4],handR:'open',look:1},t)}
-  pop3D(Y.jul,t,A('juli'),[DT.x+.3,HTOP+.32,DT.z-.05],.14,0,sid==='med1');
-  pop3D(Y.x2,t,A('dua',3),[DT.x+.3,HTOP+.3,DT.z-.05],.14,0,sid==='final2');
-  const ST={h3:'hook',q:'open',game2:'point',final1:'wink'};
+  {const on=bid==='game1';longT.visible=on;CHAIRS.forEach(c=>c.visible=on);GH.forEach((g,i)=>{const t0=A('bayangin')+.2+i*.35;g.visible=on&&t>t0;if(g.visible){g.position.set(-3+i*1.15,.05,-3.0);billboardY(g);g.scale.setScalar(Math.max(.01,backOut((t-t0)/.3)))}});if(on)putC(pujol,-4.4,-2.6,{expr:'grin',armR:[2.4,1.4],handR:'open',look:1},t)}
+  pop3D(Y.jul,t,A('juli'),[DT.x+.3,HTOP+.32,DT.z-.05],.14,0,bid==='med1');
+  
+  const ST={lisbon:'wink',res:'open',g0:'open',h3:'hook',q:'open',game2:'point',final1:'wink'};
   hostDo(t,shS,HOST_SHOTS.includes(sid),ST[sid]||'point',false);

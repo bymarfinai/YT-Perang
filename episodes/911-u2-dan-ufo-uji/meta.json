@@ -1,0 +1,74 @@
+{
+  "no": 911,
+  "slug": "911-u2-dan-ufo-uji",
+  "title": "[UJI] U-2: Pesawat Mata-Mata yang Dikira UFO — standar 001",
+  "status": "ready",
+  "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
+  "duration": null,
+  "sources": [
+    "https://www.cia.gov/resources/csi/static/cia-role-study-UFOs.pdf",
+    "https://sgp.fas.org/library/ciaufo.html",
+    "https://irp.fas.org/news/1997/cia_-_ufo.htm"
+  ],
+  "caption": "UFO 50-an? Banyak yang ternyata pesawat mata-mata. #OpaJenderal",
+  "hashtags": [
+    "#ufo",
+    "#u2",
+    "#perangdingin",
+    "#cia",
+    "#shorts"
+  ],
+  "note": "VO belum ada (kredit ElevenLabs habis). voice.mp3 = placeholder hening, words.json = timing ESTIMASI dari narasi.txt. Saat VO siap: generate tts.txt dengan Tigor, 1 take -> ganti voice.mp3 + words.json (Scribe) -> npm run qa:shots NNN -> status ready.",
+  "fix": {
+    "yu": "U-",
+    "tu.": "2.",
+    "tu": "2",
+    "tu,": "2,"
+  },
+  "proper": [
+    "ufo",
+    "amerika",
+    "u-2",
+    "angkatan",
+    "udara",
+    "cia"
+  ],
+  "engage": {
+    "badge": "OPA JENDERAL · #011",
+    "question": "Pernah lihat 'UFO'? Di mana dan kapan?",
+    "cta": "💬 ceritakan di komentar",
+    "dur": 3.8,
+    "pin_comment": "Ceritakan penampakan UFO versimu, yang paling seru Opa bahas 📌",
+    "title": "UFO Tahun 50-an Ternyata Pesawat Mata-Mata"
+  },
+  "vo": {
+    "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
+    "model": "eleven_v4",
+    "take": "take3.mp3",
+    "cut": [
+      0,
+      70.99
+    ]
+  },
+  "glb": {
+    "fasad-amerika50": "assets/forma/fasad-amerika50.glb",
+    "fasad-amerika50b": "assets/forma/fasad-amerika50b.glb",
+    "fasad-amerika50c": "assets/forma/fasad-amerika50c.glb",
+    "ruang-kantor-lebar": "assets/forma/ruang-kantor-lebar.glb",
+    "ruang-aula-lebar": "assets/forma/ruang-aula-lebar.glb",
+    "perabot-lemari-buku": "assets/forma/perabot-lemari-buku.glb",
+    "perabot-jam-dinding": "assets/forma/perabot-jam-dinding.glb",
+    "perabot-lampu-gantung": "assets/forma/perabot-lampu-gantung.glb",
+    "perabot-kursi": "assets/forma/perabot-kursi.glb",
+    "perabot-peta-dinding": "assets/forma/perabot-peta-dinding.glb",
+    "perabot-radio": "assets/forma/perabot-radio.glb",
+    "perabot-mesin-tik": "assets/forma/perabot-mesin-tik.glb",
+    "perabot-gantungan": "assets/forma/perabot-gantungan.glb",
+    "perabot-telepon": "assets/forma/perabot-telepon.glb"
+  },
+  "style": {
+    "lens": true,
+    "fstop": 2.4
+  },
+  "hold": "Episode uji audit standar 001 (salinan 011), jangan diunggah"
+}

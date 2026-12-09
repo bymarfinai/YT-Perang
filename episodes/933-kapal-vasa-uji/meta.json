@@ -1,0 +1,35 @@
+{
+  "no": 933,
+  "slug": "933-kapal-vasa-uji",
+  "title": "[UJI] Kapal Vasa: Termegah, Tenggelam Sebelum Keluar Pelabuhan — standar 001",
+  "status": "built",
+  "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
+  "duration": null,
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vasa_(ship)",
+    "https://www.irishtimes.com/world/europe/2023/05/16/the-vasa-was-one-of-the-most-powerful-ships-in-the-world-for-about-20-minutes",
+    "https://www.britannica.com/topic/Vasa-warship",
+    "https://www.discovermagazine.com/the-vasa-warship-sank-after-only-25-minutes-of-sailing-taking-30-lives-with-47131",
+    "https://guinnessworldrecords.com/world-records/724007-most-intact-sailing-warship-salvaged"
+  ],
+  "caption": "Kapal perang termegah di zamannya... gagal jalan dua kilometer. #OpaJenderal",
+  "hashtags": [
+    "#sejarah",
+    "#vasa",
+    "#kapalperang",
+    "#faktaunik",
+    "#shorts"
+  ],
+  "vo_pending": true,
+  "music": "march",
+  "note": "VO menyusul: voice.mp3 = hening, words.json = timing ESTIMASI dari tts.txt. Saat VO siap: tools/vo-cut.mjs lalu qa:shots, status ready.",
+  "glb": {
+    "barang-tong": "assets/forma/barang-tong.glb",
+    "fasad-belanda": "assets/forma/fasad-belanda.glb",
+    "fasad-belanda-kecil": "assets/forma/fasad-belanda-kecil.glb"
+  },
+  "style": {
+    "lens": true
+  },
+  "hold": "Episode uji audit standar 001 (salinan 033), jangan diunggah"
+}

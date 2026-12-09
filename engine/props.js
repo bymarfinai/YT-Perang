@@ -412,6 +412,38 @@
       g.userData.pose({}); if (o.scale) g.scale.setScalar(o.scale); return g;
     }
 
+    /* ---- Guard dog (German Shepherd type), 3D, 1:1 in metres. Real: shoulder 0.60–0.65 m, body 0.75 m, head 0.25 m, ears erect,
+       black saddle over tan, bushy tail held low. Built from capsules + ellipsoids (smooth coat, no fur strands), legs 2-segment.
+       x = front, y = up. o.pose: 'stand' | 'growl' (head low, lips back, teeth). userData.pose(state, t) wags/breathes. */
+    function dog(o = {}) {
+      const g = new THREE.Group(), tan = std('#b07a3e', .8), saddle = std('#2a211b', .85), cream = std('#d9b27a', .8), nose = std('#121212', .4), tooth = std('#f4f0e2', .4), gum = std('#7a2a2a', .6), eyeM = std('#2a1a0c', .3);
+      const ell = (rx, ry, rz, m, x, y, z, seg = 14) => add(g, new THREE.SphereGeometry(1, seg, 10).scale(rx, ry, rz), m, x, y, z);
+      // torso: chest (deep), belly tuck, hips; black saddle shell on the back
+      ell(.26, .2, .17, tan, .18, .5, 0); ell(.24, .16, .15, tan, -.18, .5, 0); ell(.2, .16, .16, tan, .32, .45, 0); ell(.27, .12, .175, saddle, 0, .6, 0);
+      ell(.12, .1, .12, cream, .38, .38, 0);
+      // neck + head (skull, stop, muzzle), ears, eyes, nose
+      const head = new THREE.Group(); head.position.set(.42, .66, 0); g.add(head);
+      const neck = add(head, new THREE.CapsuleGeometry(.11, .14, 4, 10), tan, -.05, -.05, 0); neck.rotation.z = -.5;
+      const hd = new THREE.Group(); hd.position.set(.1, .12, 0); head.add(hd);
+      add(hd, new THREE.SphereGeometry(1, 14, 10).scale(.12, .1, .095), tan, 0, 0, 0); add(hd, new THREE.SphereGeometry(1, 12, 8).scale(.08, .06, .07), saddle, -.03, .05, 0);
+      const muz = add(hd, new THREE.CapsuleGeometry(.056, .085, 4, 10), cream, .13, -.03, 0); muz.rotation.z = Math.PI / 2; muz.scale.set(1, 1, .9);
+      add(hd, new THREE.SphereGeometry(.03, 10, 8), nose, .225, -.015, 0);
+      const jaw = new THREE.Group(); jaw.position.set(.06, -.06, 0); hd.add(jaw); add(jaw, new THREE.BoxGeometry(.15, .025, .07), gum, .08, 0, 0);
+      merged(jaw, [-1, 1].map(k => at(new THREE.ConeGeometry(.008, .03, 5), .14, .02, k * .025)), tooth, false); merged(hd, [-1, 1].flatMap(k => [at(new THREE.ConeGeometry(.009, .035, 5).rotateZ(Math.PI), .21, -.07, k * .025), at(new THREE.BoxGeometry(.08, .012, .05), .16, -.07, 0)]), tooth, false);
+      [-1, 1].forEach(k => { const ear = new THREE.ConeGeometry(.045, .12, 4); ear.scale(1, 1, .45); const e = add(hd, ear, saddle, -.04, .14, k * .055); e.rotation.x = -k * .25;
+        add(hd, new THREE.SphereGeometry(.016, 8, 6), eyeM, .08, .035, k * .055); add(hd, new THREE.SphereGeometry(.007, 6, 5), std('#ffffff', .2), .093, .04, k * .058); });
+      // legs: upper + lower capsules, paws; hind legs angled (hock)
+      const leg = (x, z, hind) => { const L1 = add(g, new THREE.CapsuleGeometry(.045, .2, 4, 8), hind ? tan : cream, x + (hind ? -.03 : 0), .33, z); L1.rotation.z = hind ? .35 : -.05;
+        const L2 = add(g, new THREE.CapsuleGeometry(.032, .16, 4, 8), cream, x + (hind ? -.08 : .01), .12, z); L2.rotation.z = hind ? -.25 : 0; add(g, new THREE.SphereGeometry(1, 10, 6).scale(.05, .025, .04), cream, x + (hind ? -.06 : .03), .02, z); };
+      [-1, 1].forEach(k => { leg(.3, k * .09, false); leg(-.28, k * .1, true); });
+      // tail: low bushy sweep
+      const tail = new THREE.Group(); tail.position.set(-.38, .55, 0); g.add(tail); const tc = add(tail, new THREE.CapsuleGeometry(.05, .3, 4, 8), saddle, -.08, -.14, 0); tc.rotation.z = -.5;
+      // collar + tag
+      add(head, new THREE.TorusGeometry(.085, .015, 6, 16).rotateY(Math.PI / 2).rotateZ(.7), std('#8a1e1e', .6), -.02, -.02, 0);
+      const growl = (o.pose || 'growl') === 'growl';
+      g.userData.pose = (state = growl ? 'growl' : 'stand', t = 0) => { const gr = state === 'growl'; head.rotation.z = gr ? -.28 : 0; hd.rotation.z = gr ? .1 : 0; jaw.rotation.z = gr ? -.25 - .05 * Math.sin(t * 9) : -.05; tail.rotation.z = gr ? -.25 : .15 * Math.sin(t * 6); g.position.y = gr ? -.02 : 0; };
+      g.userData.pose(); g.userData.head = head; return g;
+    }
     /* ---- Chicken (Gallus gallus domesticus), 3D, 1:1 in metres. White Leghorn hen by default: standing ≈ 0.45 m, body ≈ 0.38 m long,
        single comb (5 points), red wattles, white ear-lobe, yellow beak, orange eye, upright fanned tail, yellow scaled shanks, 3+1 toes.
        o.breed 'red' = Rhode Island Red (mahogany body, green-black tail, red lobe). API: userData.pose({running, run, peck, angry, talk, t, look}) */
@@ -792,8 +824,61 @@
     function lerp(a, b, t) { return a + (b - a) * t; }
 
 
-    /* ---------------- utility helicopter (Huey-type, generic) — x = nose ---------------- */
+    /* ---------------- Bell UH-1D/H "Huey", rebuilt 1:1 from published dimensions (then ×0.634 to fit the old sets).
+       Real (US Army TM / Bell): fuselage 12.77 m, main rotor Ø14.63 m (2 blades + stabilizer bar), tail rotor Ø2.59 m on the LEFT,
+       height 4.39 m to the rotor top, cabin ±2.4 m wide, skid gear ±2.6 m wide; rounded nose with overhead + chin windows,
+       pilot doors, big sliding cargo doors (open, as in the loudspeaker sorties), engine doghouse, tapered boom with
+       synchronized elevator, swept fin, 42°/90° gearboxes. Olive drab, no markings. x = nose. API: userData.rotor (spin y), tail (spin z), disc. */
     function helicopter(o = {}) {
+      const root = new THREE.Group(), g = new THREE.Group(); g.scale.setScalar(.634); root.add(g);
+      const od = o.body || '#55593c', body = new THREE.MeshStandardMaterial({ map: oliveTex, color: od, roughness: .72, metalness: .05, side: THREE.DoubleSide }), body2 = painted(od, .7), dk = std('#232420', .75), line = std('#2f2f2b', .8),
+        inside = std('#2d2f2a', .9), tint = std('#7aa89a', .1, .15, { transparent: true, opacity: .75 }), metal = std('#6c6e6a', .4, .5), blackM = std('#151515', .8);
+      const GROUND = -2.05;
+      // cabin + nose: loft of rounded-rectangle rings (floor -1.35 → roof .62)
+      const rr = (w, y0, y1, r) => { const p = [], arc = (cz, cy, a0, a1) => { for (let i = 0; i <= 3; i++) { const a = a0 + (a1 - a0) * i / 3; p.push([cy + Math.sin(a) * r, cz + Math.cos(a) * r]); } };
+        arc(w - r, y1 - r, 0, Math.PI / 2); arc(-(w - r), y1 - r, Math.PI / 2, Math.PI); arc(-(w - r), y0 + r, Math.PI, Math.PI * 1.5); arc(w - r, y0 + r, Math.PI * 1.5, Math.PI * 2); return p; };
+      const ST = [[4.45, .12, -.55, -.3, .1], [4.25, .55, -.95, .05, .3], [3.85, .9, -1.2, .4, .45], [3.2, 1.1, -1.33, .6, .5], [2.4, 1.2, -1.35, .64, .45], [-1.0, 1.2, -1.35, .64, .4], [-1.6, 1.08, -1.2, .64, .4], [-2.2, .75, -.75, .64, .35], [-2.6, .55, -.2, .62, .25]];
+      add(g, loftGeo(ST.map(([x, w, y0, y1, r]) => ({ x, r: rr(w, y0, y1, Math.min(r, w * .9, (y1 - y0) / 2)) }))), body);
+      // tail boom (tapered, rising), synchronized elevator, swept fin, tail-rotor gearbox + 2-blade rotor on the left
+      { const bs = [[-2.6, .52, .2], [-5, .38, .42], [-7.4, .24, .72], [-8.0, .2, .82]]; add(g, loftGeo(bs.map(([x, r, y]) => ({ x, r: [...Array(12)].map((_, i) => { const a = i / 12 * Math.PI * 2; return [y + Math.sin(a) * r, Math.cos(a) * r]; }) }))), body); }
+      [-1, 1].forEach(k => { const e = plate([[0, .22], [-.85, .22], [-.8, 1.42], [-.35, 1.42]].map(([x, z]) => [x, z * k]), .07, .03); e.rotateX(Math.PI / 2); add(g, e, body2, -4.7, .42, 0); });
+      add(g, plate([[0, 0], [-.9, 0], [-1.25, 1.75], [-.75, 1.75]], .14, .05), body2, -7.3, .8, 0);
+      add(g, new THREE.BoxGeometry(.45, .35, .35), metal, -7.95, 1.95, -.05);
+      const tr = new THREE.Group(); tr.position.set(-7.98, 2.0, -.3); g.add(tr); add(tr, cyl(.09, .14, 'z', 10), metal); [0, Math.PI].forEach(a => { const b = new THREE.Group(); b.rotation.z = a; tr.add(b); add(b, new THREE.BoxGeometry(.2, 1.25, .04), dk, 0, .66, 0); });
+      merged(g, [rodGeo(V(-7.0, .45, 0), V(-7.75, .12, 0), .035, 6), rodGeo(V(-7.75, .12, 0), V(-7.6, .5, 0), .03, 6)], metal, false);
+      // engine doghouse + cowl louvres + exhaust, transmission fairing, mast, oil cooler intake
+      add(g, loftGeo([[2.1, .25, .64], [1.6, .62, .64], [-1.6, .62, .64], [-2.8, .45, .6], [-3.1, .3, .62]].map(([x, w, y0]) => ({ x, r: rr(w, y0 - .05, y0 + (x > 1.7 ? .35 : x < -2.9 ? .55 : .85), .18) }))), body2);
+      merged(g, [-1, 1].flatMap(k => [...Array(7)].map((_, i) => at(new THREE.BoxGeometry(.12, .3, .02), -1.0 - i * .2, 1.1, k * .63))), dk, false);
+      add(g, cyl(.24, .7, 'x', 14), blackM, -3.3, 1.12, 0); add(g, new THREE.CircleGeometry(.2, 14).rotateY(-Math.PI / 2), std('#0a0a0a', .9), -3.66, 1.12, 0);
+      add(g, new THREE.BoxGeometry(.5, .2, .9), dk, -2.75, 1.38, 0);
+      add(g, cyl(.13, .85, 'y', 10), metal, .95, 1.85, 0);
+      // glazing: windscreen pair, overhead greenhouse, chin windows (tinted), pilot-door windows
+      [-1, 1].forEach(k => { const w = new THREE.BoxGeometry(.04, .78, .95); w.rotateZ(-.62); w.rotateY(k * .32); add(g, w, glass, 3.8, .08, k * .5);
+        add(g, new THREE.BoxGeometry(.7, .04, .7), tint, 3.25, .64, k * .45).rotation.z = -.12;
+        const c = new THREE.BoxGeometry(.04, .55, .6); c.rotateZ(.55); c.rotateY(k * .5); add(g, c, tint, 4.05, -.72, k * .42);
+        add(g, new THREE.BoxGeometry(.75, .7, .03), glass, 2.85, .05, k * 1.19); add(g, new THREE.BoxGeometry(.04, 1.75, .03), dk, 2.4, -.35, k * 1.21);
+        // cargo door open: dark bay + door slid back over the boom root, window in the door
+        add(g, new THREE.BoxGeometry(2.3, 1.75, .02), inside, .95, -.45, k * 1.205); merged(g, [rodGeo(V(2.1, -1.35, k * 1.22), V(2.1, .45, k * 1.22), .035, 6), rodGeo(V(-.2, -1.35, k * 1.22), V(-.2, .45, k * 1.22), .035, 6), rodGeo(V(-.2, .5, k * 1.24), V(-1.6, .5, k * 1.1), .02, 4)], dk, false);
+        add(g, new THREE.BoxGeometry(1.15, 1.7, .04), body2, -.85, -.45, k * 1.26); add(g, new THREE.BoxGeometry(.6, .55, .02), glass, -.85, .05, k * 1.285);
+        add(g, cyl(.07, .02, 'z', 10), std(k > 0 ? '#34e07a' : '#ff3b30', .3, 0, { emissive: k > 0 ? '#145a30' : '#5a1410' }), 1.7, .58, k * 1.21); });
+      merged(g, [3.85, 3.25].map(x => at(new THREE.BoxGeometry(.06, .05, 2.0), x, x > 3.5 ? .35 : .64, 0)), dk, false);
+      add(g, cyl(.02, .6, 'x', 6), metal, 4.1, .55, .3);
+      // seats + crew bench silhouettes inside the open bay
+      add(g, new THREE.BoxGeometry(.5, .45, 2.0), inside, -.6, -1.1, 0); add(g, new THREE.BoxGeometry(.15, .7, 2.0), inside, -.85, -.6, 0);
+      // skid gear: two tubes with upturned toes, two arched cross tubes, steps
+      merged(g, [-1, 1].flatMap(k => { const z = k * 1.3, t = []; t.push(at(cyl(.05, 3.8, 'x', 8), .6, GROUND + .05, z)); const toe = new THREE.TorusGeometry(.25, .05, 6, 10, Math.PI / 2); toe.rotateY(k > 0 ? 0 : 0); t.push(at(toe.rotateX(0), 2.5, GROUND + .3, z));
+        [1.75, -.45].forEach(x => { t.push(rodGeo(V(x, GROUND + .05, z), V(x, GROUND + .6, z * .82), .045, 6)); t.push(rodGeo(V(x, GROUND + .6, z * .82), V(x, -1.35, z * .5), .045, 6)); }); t.push(at(new THREE.BoxGeometry(.4, .04, .2), .8, GROUND + .4, k * 1.25)); return t; })
+        .concat([1.75, -.45].map(x => rodGeo(V(x, -1.36, -.65), V(x, -1.36, .65), .045, 6))), metal);
+      // main rotor: hub, stabilizer bar with weights, 2 blades with slight droop (+ blur disc)
+      const rotor = new THREE.Group(); rotor.position.set(.95, 2.3, 0); g.add(rotor);
+      add(rotor, new THREE.BoxGeometry(.5, .25, .4), metal); add(rotor, new THREE.BoxGeometry(.12, .06, 2.6), metal, 0, .25, 0); merged(rotor, [-1, 1].map(k => at(cyl(.07, .35, 'z', 8), 0, .25, k * 1.4)), dk, false);
+      [0, Math.PI].forEach(a => { const bg = new THREE.Group(); bg.rotation.y = a; rotor.add(bg); const b = add(bg, new THREE.BoxGeometry(7.0, .05, .53), dk, 3.8, -.06, 0); b.rotation.z = -.012; add(bg, new THREE.BoxGeometry(.25, .055, .53), std('#d8c44a', .5), 7.2, -.14, 0); });
+      const disc = mesh(new THREE.CircleGeometry(7.3, 40).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#1b1b1b', transparent: true, opacity: .12, depthWrite: false }), false, false); disc.position.set(.95, 2.25, 0); g.add(disc);
+      add(g, cyl(.015, .7), dk, -1.6, 1.0, .3); add(g, new THREE.SphereGeometry(.07, 8, 6), std('#e23b2e', .4, 0, { emissive: '#7a1010' }), -3.0, 1.45, 0);
+      root.userData.rotor = rotor; root.userData.tail = tr; root.userData.disc = disc; return root;
+    }
+    /* ---------------- helicopter V1 (generic, pre-1:1) ---------------- */
+    function helicopterV1(o = {}) {
       const g = new THREE.Group(), body = painted(o.body || '#55593c', .7), dk = std('#2a2826', .7), line = std('#2f2f2b', .8);
       // cabin + nose (lathe), tail boom (tapered), engine doghouse, exhaust
       const pr = [[-.2, .02], [.2, .55], [.8, .9], [1.6, 1.0], [2.3, .95], [2.9, .75], [3.25, .4], [3.35, .02]];
@@ -1208,6 +1293,23 @@
       root.userData.light = sl; root.userData.real = { len: 57, beam: 10.2 }; return root;
     }
     /* ---------------- 1930s flatbed truck — x = front ---------------- */
+    // generic 1930s sedan (no badge): ~4.3 m long, ~1.6 m tall, ~1.2 t. front = +x
+    function sedan30s(o = {}) {
+      const g = new THREE.Group(), body = painted(o.body || '#2f3a4a', .55), dk = std('#1e1c1b', .7);
+      add(g, prof([[-2.1, .45], [1.95, .45], [2.15, .6], [2.12, .92], [1.15, 1.0], [-1.65, 1.0], [-2.15, .82]], 1.5, .08), body);
+      add(g, prof([[-1.55, .96], [.85, .96], [.55, 1.55], [-.95, 1.62], [-1.45, 1.38]], 1.34, .08), body);
+      merged(g, [-1, 1].flatMap(k => [at(new THREE.BoxGeometry(.58, .34, .03), .12, 1.26, k * .7), at(new THREE.BoxGeometry(.62, .34, .03), -.66, 1.26, k * .7)]), glass, false);
+      add(g, new THREE.BoxGeometry(.03, .5, 1.12), glass, .74, 1.25, 0, 0, 0, .47); merged(g, [at(new THREE.BoxGeometry(.04, .58, .05), 0, 0, -.58), at(new THREE.BoxGeometry(.04, .58, .05), 0, 0, .58), at(new THREE.BoxGeometry(.04, .04, 1.2), 0, 0, 0)], dk, false); { const wf = g.children[g.children.length - 1]; wf.position.set(.76, 1.25, 0); wf.rotation.z = .47; wf.scale.set(1, .86, 1) } add(g, new THREE.BoxGeometry(.03, .26, .9), glass, -1.24, 1.5, 0, 0, 0, -.9);
+      merged(g, [-1, 1].map(k => at(new THREE.BoxGeometry(.03, .5, .02), -.27, 1.0, k * .76)), dk, false);
+      add(g, new THREE.BoxGeometry(.1, .5, .66), chrome, 2.2, .73, 0); merged(g, [...Array(7)].map((_, i) => at(new THREE.BoxGeometry(.03, .4, .035), 2.26, .73, -.24 + i * .08)), dk, false);
+      add(g, new THREE.BoxGeometry(.08, .1, 1.62), chrome, 2.2, .44, 0); add(g, new THREE.BoxGeometry(.08, .1, 1.62), chrome, -2.2, .48, 0);
+      [-1, 1].forEach(k => { add(g, cyl(.11, .14, 'x', 14), chrome, 2.05, 1.02, k * .55); add(g, cyl(.085, .02, 'x', 14), std('#fff3c2', .2, 0, { emissive: '#ffe9a0', emissiveIntensity: .3 }), 2.13, 1.02, k * .55);
+        [1.38, -1.38].forEach(x => add(g, new THREE.TorusGeometry(.44, .12, 8, 16, Math.PI), body, x, .4, k * .74));
+        add(g, new THREE.BoxGeometry(1.7, .05, .26), dk, 0, .38, k * .86); });
+      [1.38, -1.38].forEach(x => [-1, 1].forEach(k => { const w = wheel(.36, .18, { rim: body }); w.position.set(x, .36, k * .72); g.add(w); }));
+      const sp = wheel(.34, .16, { rim: body }); sp.position.set(-2.25, .78, 0); sp.rotation.y = Math.PI / 2; g.add(sp);
+      return g;
+    }
     function truck30s(o = {}) {
       const g = new THREE.Group(), body = painted(o.body || '#5a6a4a', .7), dk = std('#1e1c1b', .7), chromeM = chrome, wood = std('#8a6a44', .9);
       add(g, new THREE.BoxGeometry(5.4, .22, 1.2), steelD, -.2, .72, 0);
@@ -1566,8 +1668,53 @@
     }
 
 
-    /* ---------------- S-shaped copper cipher screen + petrified log + granite slabs (generic) ---------------- */
+    /* ---------------- "Kryptos" (Jim Sanborn, 1990, CIA HQ courtyard), rebuilt 1:1 ----------------
+       Real (CIA, GSA, Wikipedia): S-shaped copper screen ≈ 3.5 m tall, ≈ 6.1 m long, one end curling into a closed circle
+       around a bubbling pool, the other opening like a scroll beside a vertical petrified tree trunk; ≈ 1,735–1,800 letters
+       cut THROUGH the copper (perforated), patina streaks, granite slabs and flagstone plaza. x = along the scroll, y = up.
+       API kept: userData.sheet, tex, canvas (1024×512 colour canvas, 4 vertical bands K1..K4 painted by episode 008). */
     function cipherSculpture(o = {}) {
+      const g = new THREE.Group();
+      const c = document.createElement('canvas'); c.width = 1024; c.height = 512; const x2 = c.getContext('2d');
+      const grd = x2.createLinearGradient(0, 0, 0, 512); grd.addColorStop(0, '#b4693a'); grd.addColorStop(.55, '#9c5530'); grd.addColorStop(1, '#7d4426'); x2.fillStyle = grd; x2.fillRect(0, 0, 1024, 512);
+      for (let i = 0; i < 140; i++) { const x = Math.random() * 1024, w = 2 + Math.random() * 6; const sg = x2.createLinearGradient(0, 0, 0, 512); sg.addColorStop(0, 'rgba(90,170,140,0)'); sg.addColorStop(.3 + Math.random() * .5, `rgba(${70 + Math.random() * 30},${150 + Math.random() * 50},${125 + Math.random() * 30},${.12 + Math.random() * .2})`); sg.addColorStop(1, 'rgba(90,170,140,0)'); x2.fillStyle = sg; x2.fillRect(x, 0, w, 512); }
+      for (let i = 0; i < 500; i++) { x2.fillStyle = `rgba(${200 + Math.random() * 40},${120 + Math.random() * 40},${70 + Math.random() * 30},${Math.random() * .12})`; x2.fillRect(Math.random() * 1024, Math.random() * 512, 40 + Math.random() * 60, 2); }
+      // perforated letters: alpha canvas (white = copper, black = hole); rows of capitals like the real cipher panels
+      const a = document.createElement('canvas'); a.width = 2048; a.height = 1024; const ax = a.getContext('2d'); ax.fillStyle = '#fff'; ax.fillRect(0, 0, 2048, 1024);
+      ax.font = '700 34px "Courier New", monospace'; ax.fillStyle = '#000'; const AZ = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'; let rs = 12345; const rnd = () => (rs = (rs * 16807) % 2147483647) / 2147483647;
+      for (let y = 70; y < 1000; y += 35) { let line = ''; for (let i = 0; i < 92; i++) line += rnd() < .015 ? '?' : AZ[Math.floor(rnd() * 26)]; ax.fillText(line, 30, y); }
+      const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 4; const am = new THREE.CanvasTexture(a); am.anisotropy = 4;
+      // S path in plan: closed curl around the pool (left), then the scroll opening to the right
+      const CC = [-2.25, .2], R = .95, pts = [];
+      for (let d = 200; d >= -60; d -= 20) { const r = d * Math.PI / 180; pts.push(V(CC[0] + Math.cos(r) * R, 0, CC[1] + Math.sin(r) * R)); }
+      [[-1.25, -.72], [-.2, -.55], [.8, .05], [1.7, .7], [2.55, .9], [3.05, .75]].forEach(([x, z]) => pts.push(V(x, 0, z)));
+      const curve = new THREE.CatmullRomCurve3(pts), N = 120, Y0 = .35, H = 3.5, cp = curve.getSpacedPoints(N);
+      const pos = [], uv = [], idx = []; cp.forEach((p, i) => { const u = i / N, lean = .06 * Math.sin(u * Math.PI * 3); pos.push(p.x, Y0, p.z, p.x + lean, Y0 + H, p.z + lean * .5); uv.push(u, 0, u, 1); if (i) { const q = (i - 1) * 2; idx.push(q, q + 2, q + 1, q + 1, q + 2, q + 3); } });
+      const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); sg.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); sg.setIndex(idx); sg.computeVertexNormals();
+      const cu = new THREE.MeshStandardMaterial({ map: tx, alphaMap: am, alphaTest: .5, roughness: .42, metalness: .35, side: THREE.DoubleSide });
+      const sheet = add(g, sg, cu); sheet.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, alphaMap: am, alphaTest: .5 });
+      // rolled top/bottom edges + vertical seam straps between the copper plates
+      const edge = y => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(cp.map((p, i) => V(p.x + (y > 1 ? .06 * Math.sin(i / N * Math.PI * 3) : 0), y, p.z + (y > 1 ? .03 * Math.sin(i / N * Math.PI * 3) : 0)))), 160, .04, 6);
+      merged(g, [edge(Y0), edge(Y0 + H)], std('#6e3e22', .45, .4), false);
+      merged(g, [.25, .5, .75].map(u => { const p = curve.getPointAt(u); return at(new THREE.BoxGeometry(.06, H, .06), p.x, Y0 + H / 2, p.z); }), std('#5e3520', .5, .4), false);
+      // flagstone plaza + granite kerb under the scroll
+      add(g, new THREE.BoxGeometry(8.4, .12, 4.2), std('#9a9690', .85), .3, .06, 0);
+      merged(g, [...Array(13)].map((_, i) => at(new THREE.BoxGeometry(.015, .004, 4.2), -3.3 + i * .6, .122, 0)).concat([...Array(6)].map((_, i) => at(new THREE.BoxGeometry(8.4, .004, .015), .3, .122, -1.5 + i * .6))), std('#8d8984', .9), false);
+      // bubbling pool inside the curl
+      add(g, new THREE.CylinderGeometry(R * .86, R * .86, .26, 28), std('#6b4a44', .7), CC[0], .2, CC[1]);
+      const water = add(g, new THREE.CircleGeometry(R * .8, 28).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: '#1e3a44', roughness: .08, metalness: .4 }), CC[0], .34, CC[1]);
+      merged(g, [...Array(3)].map((_, i) => new THREE.TorusGeometry(.18 + i * .2, .012, 3, 24).rotateX(Math.PI / 2).translate(CC[0], .345, CC[1])), std('#8fb6be', .2), false);
+      // petrified tree trunk at the open end: stony bark, growth rings on top
+      const tg = new THREE.CylinderGeometry(.3, .4, 2.3, 11, 4); const tp = tg.attributes.position; for (let i = 0; i < tp.count; i++) { const k = 1 + .08 * Math.sin(tp.getY(i) * 3 + i) ; tp.setX(i, tp.getX(i) * k); tp.setZ(i, tp.getZ(i) * k); } tg.computeVertexNormals();
+      add(g, tg, std('#8a7258', .9, 0, { flatShading: true }), 3.35, 1.27, .85);
+      add(g, new THREE.CircleGeometry(.3, 11).rotateX(-Math.PI / 2), std('#c8a77a', .7), 3.35, 2.43, .85);
+      merged(g, [.1, .18, .25].map(r => new THREE.TorusGeometry(r, .01, 3, 16).rotateX(Math.PI / 2).translate(3.35, 2.435, .85)), std('#7a5c3c', .8), false);
+      // layered granite slabs (red + green) beside the plaza
+      merged(g, [[-3.9, -1.4, .3, '#7a4a44'], [4.2, -1.3, -.2, '#4e5a4e'], [-4.3, 1.5, .5, '#7a4a44']].map(([x, z, r]) => { const b = new THREE.BoxGeometry(.55, 2.0 + r, 1.5); b.rotateY(r); b.rotateZ(.08); return at(b, x, 1.0, z); }), std('#6e5c56', .75, 0, { flatShading: true }));
+      g.userData.sheet = sheet; g.userData.tex = tx; g.userData.canvas = c; g.userData.water = water; return g;
+    }
+    /* ---------------- cipher sculpture V1 (generic, pre-1:1) ---------------- */
+    function cipherSculptureV1(o = {}) {
       const g = new THREE.Group(); const c = document.createElement('canvas'); c.width = 1024; c.height = 512; const x2 = c.getContext('2d');
       x2.fillStyle = '#9a5a32'; x2.fillRect(0, 0, 1024, 512); for (let i = 0; i < 900; i++) { x2.fillStyle = `rgba(${60 + Math.random() * 40},${140 + Math.random() * 60},${120 + Math.random() * 40},${Math.random() * .25})`; x2.fillRect(Math.random() * 1024, Math.random() * 512, 30, 6); }
       x2.font = '700 26px "Courier New", monospace'; x2.fillStyle = '#1a0f0a'; const A2 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'; let rs = 12345; const rnd = () => (rs = (rs * 16807) % 2147483647) / 2147483647;
@@ -1888,8 +2035,53 @@
       add(g, cyl(.05, 4, 'y', 6), steel, 0, 10, 0); return g;
     }
 
-    /* ---------------- U-2 style high-altitude spy plane (generic). x = nose, z = span ---------------- */
+    /* ---------------- Lockheed U-2A (1955–60), rebuilt 1:1 from published dimensions (then ×0.43 to fit the sets).
+       Real (USAF museum, blackbirds.net, CIA): length 15.11 m, span 24.38 m, height 4.57 m at the fin, wing area ≈ 52.5 m²
+       (root ≈ 3.4 m, tip ≈ 1.0 m chord, almost unswept glider wing), long pointed nose, bubble canopy, half-round side intakes,
+       tall swept fin, low tailplane, bicycle gear (main + twin tail wheels) with drop-off "pogo" outriggers and wingtip skids.
+       Natural-metal finish (the early silver U-2s were the 1950s "UFO" glints). x = nose, y = up, z = span. Ground y ≈ −0.70. */
     function u2(o = {}) {
+      const root = new THREE.Group(), g = new THREE.Group(); g.scale.setScalar(o.scale || .43); root.add(g);
+      const skin = std(o.color || '#d3d6da', .32, .25), skin2 = std('#c2c6cc', .36, .25), dk = std('#3a3d42', .55, .2), line = std('#7e838a', .5, .3),
+        canopyM = std('#7fa8c4', .08, .2, { transparent: true, opacity: .8 }), black = std('#141518', .85), tyre = std('#1b1b1d', .95);
+      const GROUND = -1.63, gear = new THREE.Group(); g.add(gear);
+      // fuselage: lathe profile (r, x) from nose to jetpipe
+      const pf = [[.02, 7.55], [.2, 7.3], [.38, 6.7], [.52, 5.8], [.62, 4.8], [.7, 3.6], [.76, 2.2], [.78, .8], [.77, -.8], [.72, -2.6], [.62, -4.4], [.5, -6.0], [.42, -7.1], [.4, -7.56]];
+      const fus = new THREE.LatheGeometry([...pf].reverse().map(([r, x]) => new THREE.Vector2(r, x)), 28); fus.rotateZ(-Math.PI / 2); add(g, fus, skin);
+      add(g, new THREE.CircleGeometry(.36, 20).rotateY(-Math.PI / 2), black, -7.57, 0, 0);
+      add(g, new THREE.TorusGeometry(.4, .035, 6, 20).rotateY(Math.PI / 2), dk, -7.5, 0, 0);
+      // bubble canopy with frame + sun-shade rail
+      add(g, new THREE.SphereGeometry(.42, 18, 12, 0, Math.PI * 2, 0, Math.PI / 2).scale(1.9, .95, 1), canopyM, 3.6, .55, 0);
+      merged(g, [new THREE.TorusGeometry(.42, .03, 4, 18, Math.PI).rotateY(Math.PI / 2).scale(1, .95, 1).translate(3.15, .55, 0), new THREE.TorusGeometry(.42, .03, 4, 18, Math.PI).rotateY(Math.PI / 2).scale(1, .95, 1).translate(4.05, .55, 0), at(new THREE.BoxGeometry(1.9, .04, .05), 3.6, .56, 0)], dk, false);
+      // half-round side intakes behind the cockpit + splitter, dark mouths
+      [-1, 1].forEach(k => { add(g, new THREE.SphereGeometry(.42, 14, 10, 0, Math.PI).scale(1.9, .8, .7).rotateX(k > 0 ? 0 : Math.PI), skin2, 1.3, .1, k * .66);
+        add(g, new THREE.CircleGeometry(.3, 14, 0, Math.PI).rotateY(Math.PI / 2).rotateX(k * Math.PI / 2), black, 2.1, .1, k * .74); });
+      // camera "Q-bay" hatch + window under the fuselage, sextant blister, panel lines
+      add(g, new THREE.BoxGeometry(1.8, .04, .9), skin2, 1.6, -.76, 0); add(g, new THREE.BoxGeometry(.5, .03, .4), std('#2a3644', .1, .3), 1.6, -.79, 0);
+      add(g, new THREE.SphereGeometry(.13, 10, 8, 0, Math.PI * 2, 0, Math.PI / 2), canopyM, 2.6, .7, 0);
+      merged(g, [4.9, .6, -3.4].map(x => { const r = (() => { for (let i = 1; i < pf.length; i++) if (x >= pf[i][1]) { const a = pf[i - 1], b = pf[i], t = (x - a[1]) / (b[1] - a[1]); return a[0] + (b[0] - a[0]) * t; } return .4; })(); return new THREE.TorusGeometry(r + .002, .004, 3, 24).rotateY(Math.PI / 2).translate(x, 0, 0); }), line, false);
+      // glider wing: root chord 3.4, tip 1.0, slight LE sweep, 1° dihedral; flaps/ailerons hinge lines; tip skids
+      const half = 12.19, rLE = .6, rTE = -2.8, tLE = -.55, tTE = -1.55;
+      [-1, 1].forEach(k => { const W = [[rLE, .6], [tLE, half - .25], [tLE - .25, half], [tTE, half], [rTE, .6]];
+        const w = plate(W.map(([x, z]) => [x, z * k]), .14, .05); w.rotateX(Math.PI / 2); const wm = add(g, w, skin, 0, -.1, 0); wm.rotation.x = -k * .018;
+        const hz = []; [[1.2, 6.2, 'flap'], [6.6, 11.6, 'ail']].forEach(([z0, z1]) => { const xa = z => rTE + (tTE - rTE) * (z / half) + .55; hz.push(rodGeo(V(xa(z0), .0, k * z0), V(xa(z1), .0 - .02 * z1 * .2, k * z1), .012, 3)); hz.push(at(new THREE.BoxGeometry(.03, .02, .3), xa(z0) - .25, -.01, k * z0)); });
+        merged(g, hz, line, false);
+        add(g, new THREE.BoxGeometry(.7, .12, .1), dk, (tLE + tTE) / 2 - .1, -.14, k * (half - .05));
+        // drop-off pogo outrigger (wheel + strut) at 1/2 span
+        const pz = 6.4 * k, px = -.9; merged(gear, [rodGeo(V(px, -.2 - .11, pz), V(px, GROUND + .22, pz), .045, 6)], dk); const pw = wheel(.22, .12, { tyre }); pw.position.set(px, GROUND + .22, pz); gear.add(pw); pw.userData.pogo = 1; });
+      // tall swept fin + rudder line, low tailplane with elevators
+      add(g, plate([[0, 0], [-2.7, 0], [-2.85, 2.95], [-1.55, 2.95]], .12, .05), skin, -4.3, .45, 0);
+      add(g, new THREE.BoxGeometry(.03, 2.7, .14), line, -6.3, 1.85, 0).rotation.z = -.06;
+      [-1, 1].forEach(k => { const t = plate([[0, .35], [-1.15, 3.05], [-1.85, 3.05], [-2.1, .35]].map(([x, z]) => [x, z * k]), .07, .03); t.rotateX(Math.PI / 2); add(g, t, skin, -5.0, -.05, 0);
+        add(g, new THREE.BoxGeometry(.03, .02, 2.6), line, -6.55, .02, k * 1.65); });
+      // bicycle gear: main twin wheels (x 1.4) + twin tail wheels (x -5.9), wheels touch GROUND
+      [[1.4, .42, -.7], [-5.9, .2, -.45]].forEach(([x, r, top]) => { merged(gear, [rodGeo(V(x, top, 0), V(x, GROUND + r, 0), .07, 8)], dk); [-1, 1].forEach(s => { const w = wheel(r, r * .45, { tyre }); w.position.set(x, GROUND + r, s * r * .55); gear.add(w); }); });
+      add(gear, new THREE.BoxGeometry(1.3, .03, .4), skin2, 1.4, -.8, .42).rotation.x = 1.2;
+      const glint = new THREE.Mesh(new THREE.SphereGeometry(1, 12, 8), new THREE.MeshBasicMaterial({ color: '#fff1c8', transparent: true, opacity: .0, depthWrite: false, blending: THREE.AdditiveBlending })); glint.layers.set(L_FX); root.add(glint);
+      root.userData.gear = gear; root.userData.glint = glint; return root;
+    }
+    /* ---------------- U-2 V1 (generic, pre-1:1) ---------------- */
+    function u2V1(o = {}) {
       const g = new THREE.Group(), skin = std(o.color || '#c9ccd0', .32, .15), dk = std('#4a4d52', .5, .1), line = std('#8a8e94', .5, .1), canopyM = std('#7fa8c4', .1, .1, { transparent: true, opacity: .85 });
       const pf = [[-3.3, .05], [-3.1, .16], [-2.2, .26], [-.8, .32], [.6, .34], [2.0, .3], [2.8, .2], [3.2, .06]];
       const fus = new THREE.LatheGeometry(pf.map(([x, r]) => new THREE.Vector2(r, x)), 20); fus.rotateZ(-Math.PI / 2); add(g, fus, skin);
@@ -1919,6 +2111,39 @@
       const props = []; [-1, 1].forEach(k => [1.4, 2.9].forEach(z => { add(g, cyl(.2, 1.3, 'x', 14, .16), skin, .55, -.2, k * z); add(g, cyl(.21, .1, 'x', 14), dk, 1.2, -.2, k * z);
         const pr = new THREE.Group(); pr.position.set(1.28, -.2, k * z); g.add(pr); add(pr, new THREE.ConeGeometry(.08, .18, 10).rotateZ(-Math.PI / 2), dk, .07, 0, 0); merged(pr, [0, 1, 2].map(i => at(new THREE.BoxGeometry(.02, .9, .08), 0, .45, 0).rotateX(i * 2.094)), dk, false); props.push(pr); }));
       g.userData.props = props; return g;
+    }
+    /* ---------------- banknote bundles (100 × $100 = $10.000 each, 15.6 × 6.6 × 1.1 cm) stacked as a block; userData.setN(k) shows the first k bundles ---------------- */
+    function cashBlock(o = {}) {
+      if (o.solid) { // one textured block (for wide shots): top = two generic notes, sides = layered bundle edges + paper bands
+        const mk = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
+        const side = mk(256, 96, (g, w, h) => { g.fillStyle = '#b2cf98'; g.fillRect(0, 0, w, h); g.strokeStyle = '#6f8f62'; g.lineWidth = 2; for (let y = 4; y < h; y += 9.6) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); } g.fillStyle = '#f1e6c6'; [0.18, 0.68].forEach(x => g.fillRect(x * w, 0, w * .12, h)); });
+        const top = mk(256, 256, (g, w, h) => { [0, 1].forEach(i => { const x = i * w / 2; g.fillStyle = '#b5d396'; g.fillRect(x + 4, 4, w / 2 - 8, h - 8); g.strokeStyle = '#6f8a62'; g.lineWidth = 6; g.strokeRect(x + 12, 12, w / 2 - 24, h - 24); g.fillStyle = '#9bb38c'; g.beginPath(); g.ellipse(x + w / 4, h / 2, 26, 38, 0, 0, 7); g.fill(); g.fillStyle = '#5e7a55'; g.font = '900 34px sans-serif'; g.textAlign = 'center'; g.fillText('100', x + w / 4, 50); g.fillText('100', x + w / 4, h - 26); g.fillStyle = '#f1e6c6'; g.fillRect(x + 4, h * .22, w / 2 - 8, 22); g.fillRect(x + 4, h * .72, w / 2 - 8, 22); }); });
+        const sm = new THREE.MeshStandardMaterial({ map: side, roughness: .8 }), tm = new THREE.MeshStandardMaterial({ map: top, roughness: .8 });
+        const g = new THREE.Group(); const b = mesh(new THREE.BoxGeometry(.314, .112, .338), [sm, sm, tm, sm, sm, sm]); b.position.y = .056; g.add(b); g.userData.N = 100; g.userData.setN = () => {}; return g; }
+      const g = new THREE.Group(), nx = o.nx ?? 2, nz = o.nz ?? 5, ny = o.ny ?? 10, N = nx * ny * nz, gap = .002;
+      const body = new THREE.InstancedMesh(new THREE.BoxGeometry(.156, .0105, .066), std('#bfd0a8', .75, 0, { emissive: '#2c3a22', emissiveIntensity: .35 }), N), band = new THREE.InstancedMesh(new THREE.BoxGeometry(.03, .0112, .0675), std('#e9dcb8', .7), N), q = new THREE.Object3D();
+      let i = 0; for (let y = 0; y < ny; y++) for (let z = 0; z < nz; z++) for (let x = 0; x < nx; x++) { q.position.set((x - (nx - 1) / 2) * (.156 + gap), .0055 + y * .0112, (z - (nz - 1) / 2) * (.066 + gap)); q.rotation.y = ((i * 37) % 7 - 3) * .006; q.updateMatrix(); body.setMatrixAt(i, q.matrix); band.setMatrixAt(i, q.matrix); i++; }
+      body.castShadow = band.castShadow = true; g.add(body, band); g.userData.N = N; g.userData.setN = k => { body.count = band.count = Math.max(0, Math.min(N, Math.round(k))); }; return g;
+    }
+    /* ---------------- generic 4-engine "jumbo" widebody jet (747-class, no airline marks): 70.6 m long, 59.6 m span, 19.4 m tall; nose = +x ---------------- */
+    function jumboJet(o = {}) {
+      const root = new THREE.Group(), g = new THREE.Group(); g.scale.setScalar(o.scale ?? 1); root.add(g);
+      const skin = std('#e4e6e8', .4, .12), stripe = std(o.trim || '#2b5fa0', .5), dk = std('#2b2d31', .6), win = std('#2b3440', .2), eng = std('#c9ccd0', .35, .25), belly = std('#b9bdc2', .5, .1);
+      const CY = 5.6, pf = [[-35.3, .35], [-31, 1.4], [-25, 2.8], [-19, 3.25], [25, 3.25], [30, 2.95], [33.4, 2.1], [35, 1.0], [35.4, .2]];
+      const fus = new THREE.LatheGeometry(pf.map(([x, r]) => new THREE.Vector2(r, x)), 26); fus.rotateZ(-Math.PI / 2); add(g, fus, skin, 0, CY, 0);
+      const hump = new THREE.SphereGeometry(1, 22, 12, 0, Math.PI * 2, 0, Math.PI / 2); hump.scale(14, 3.4, 2.6); add(g, hump, skin, 21, CY + 1.9, 0);
+      add(g, new THREE.BoxGeometry(17, 1.2, 4.9), skin, 21, CY + 1.4, 0);
+      merged(g, [-1, 1].map(k => at(new THREE.BoxGeometry(58, .55, .05), -1, CY - .1, k * 3.24)), stripe, false);
+      merged(g, [-1, 1].flatMap(k => [...Array(44)].map((_, i) => at(new THREE.BoxGeometry(.4, .45, .05), -22 + i * 1.05, CY + .9, k * 3.2))), win, false);
+      merged(g, [-1, 1].flatMap(k => [...Array(12)].map((_, i) => at(new THREE.BoxGeometry(.4, .4, .05), 14 + i * 1.05, CY + 3.25, k * 2.3))), win, false);
+      merged(g, [[33.2, CY + 1.7, .5], [33.2, CY + 1.7, -.5], [32.7, CY + 1.8, 1.3], [32.7, CY + 1.8, -1.3]].map(([x, y, z]) => at(new THREE.BoxGeometry(.6, .45, .7), x, y, z)), win, false);
+      [-1, 1].forEach(k => { const w = plate([[9, 0], [-7, 0], [-21, 29.8 * k], [-17, 29.8 * k]].map(([x, z]) => [x, z]), .7, .15); w.rotateX(Math.PI / 2); add(g, w, skin, 0, CY - 1.6, 0);
+        const hs = plate([[-27, 0], [-33.5, 0], [-37.2, 11 * k], [-34.6, 11 * k]], .4, .1); hs.rotateX(Math.PI / 2); add(g, hs, skin, 0, CY + .6, 0);
+        [[3.0, 11.8], [-5.5, 21]].forEach(([x, z]) => { add(g, cyl(1.3, 5.6, 'x', 18, 1.15), eng, x, CY - 3.6, k * z); add(g, cyl(1.0, .1, 'x', 18), dk, x + 2.85, CY - 3.6, k * z); add(g, new THREE.BoxGeometry(4.6, 1.6, .35), skin, x - .8, CY - 2.4, k * z); }); });
+      add(g, plate([[-22, 0], [-31, 0], [-35, 13.8], [-31.2, 13.8]], .5, .12), skin, 0, CY + 2.6, -.25); add(g, new THREE.BoxGeometry(4.5, 3.5, .56), stripe, -31.6, CY + 9, 0);
+      add(g, new THREE.BoxGeometry(40, 1.5, 5.2), belly, -2, CY - 2.6, 0);
+      [[28, 1], [-1, 2], [-5, 2]].forEach(([x, n]) => [...Array(n)].forEach((_, j) => { const z = n === 1 ? 0 : (j ? 1 : -1) * 2.2; add(g, cyl(.15, 2.3, 'y', 8), dk, x, 1.6, z); [-.5, .5].forEach(dz => add(g, cyl(.62, .45, 'z', 14), dk, x, .62, z + dz)); }));
+      return root;
     }
     /* ---------------- 1950s suburban house: gable roof, porch, shutters, chimney, TV aerial ---------------- */
     function suburbHouse(o = {}) {
@@ -2034,8 +2259,22 @@
       const saw = new THREE.Group(); saw.position.set(S * .25, .062, S * .08); items.add(saw); add(saw, new THREE.BoxGeometry(.32, .006, .025), steel); merged(saw, [...Array(14)].map((_, i) => at(new THREE.ConeGeometry(.006, .012, 3).rotateZ(Math.PI), -.15 + i * .022, 0, .016)), steel, false); add(saw, new THREE.BoxGeometry(.08, .02, .03), std('#6b4a30', .7), -.19, 0, 0);
       const cash = new THREE.Group(); cash.position.set(-S * .12, .06, S * .25); items.add(cash); const bn = std('#9fb88a', .8), bn2 = std('#e8d6b0', .8); for (let i = 0; i < 6; i++) { add(cash, new THREE.BoxGeometry(.22, .004, .11), i < 3 ? bn : bn2, i * .01, i * .005, i * .008).rotation.y = i * .05; }
       const top = new THREE.Group(); top.position.y = .06; g.add(top); const tm = mesh(new THREE.BoxGeometry(S * .98, .025, S * .98), [card, card, new THREE.MeshStandardMaterial({ map: boardTex(o), roughness: .7 }), card, card, card]); tm.position.y = .012; top.add(tm);
+      // real wartime escape boards (Waddington's, 1941): a 50 cm folding board — fold seam, card piles, dice, tokens, houses/hotels
+      add(top, new THREE.BoxGeometry(S * .98, .002, .006), dk, 0, .026, 0);
+      const play = new THREE.Group(); play.position.y = .025; top.add(play);
+      [[-.13, -.13, '#f2a33a', .6], [.13, .13, '#5aa0d8', -.6]].forEach(([x, z, c, r]) => { const pile = new THREE.Group(); pile.position.set(x * S, 0, z * S); pile.rotation.y = r + Math.PI / 4; play.add(pile); for (let i = 0; i < 6; i++) add(pile, new THREE.BoxGeometry(.16 * S, .003, .1 * S), i === 5 ? std(c, .7) : card, (i % 2) * .002, .002 + i * .0032, 0); });
+      const dieM = std('#f4f1e8', .5), pip = std('#1a1a1a', .6); [[.05, -.02, .3], [.11, -.06, 1.1]].forEach(([x, z, r]) => { const d = new THREE.Group(); d.position.set(x * S, .012 * S, z * S); d.rotation.y = r; play.add(d); add(d, new THREE.BoxGeometry(.024 * S, .024 * S, .024 * S), dieM);
+        merged(d, [[0, 0], [-.006, -.006], [.006, .006]].map(([a, b]) => at(new THREE.CylinderGeometry(.0028 * S, .0028 * S, .002, 8), a * S, .0121 * S, b * S)), pip, false); });
+      const tok = std('#9aa0a6', .3, .7); [[-.4, .44], [-.43, .41], [-.37, .45]].forEach(([x, z], i) => { const t = new THREE.Group(); t.position.set(x * S, 0, z * S); play.add(t); add(t, new THREE.CylinderGeometry(.008 * S, .012 * S, .004 * S, 12), tok, 0, .002 * S, 0);
+        if (i === 0) { add(t, new THREE.CylinderGeometry(.006 * S, .008 * S, .02 * S, 10), tok, 0, .014 * S, 0); add(t, new THREE.CylinderGeometry(.012 * S, .012 * S, .002 * S, 12), tok, 0, .025 * S, 0); }
+        else if (i === 1) { add(t, new THREE.BoxGeometry(.026 * S, .008 * S, .012 * S), tok, 0, .008 * S, 0); merged(t, [-1, 1].flatMap(k => [-1, 1].map(j => at(cyl(.004 * S, .003 * S, 'z', 8), k * .008 * S, .004 * S, j * .006 * S))), tok, false); }
+        else { add(t, new THREE.ConeGeometry(.007 * S, .02 * S, 10), tok, 0, .013 * S, 0); add(t, new THREE.SphereGeometry(.006 * S, 10, 8), tok, 0, .025 * S, 0); } });
+      const house = std('#3a8a3e', .55), hotel = std('#b8262a', .55); const bldg = (x, z, big) => { const h = new THREE.Group(); h.position.set(x * S, 0, z * S); play.add(h); const w = (big ? .03 : .014) * S;
+        add(h, new THREE.BoxGeometry(w, .01 * S, .014 * S), big ? hotel : house, 0, .005 * S, 0); const rf = new THREE.CylinderGeometry(.001, .011 * S, w, 3); rf.rotateZ(Math.PI / 2); rf.scale(1, .55, 1); add(h, rf, big ? hotel : house, 0, .013 * S, 0); };
+      [[.2, .46, 0], [.24, .46, 0], [.28, .46, 0], [-.46, -.2, 1], [-.46, .22, 0], [-.46, .26, 0]].forEach(([x, z, b]) => bldg(x, z, b));
+      g.userData.play = play;
       g.userData.top = top; g.userData.items = items; g.userData.map = mp; g.userData.compass = cp; g.userData.saw = saw; g.userData.cash = cash;
-      g.userData.open = a => { items.visible = a > .02; top.position.y = .06 + a * .5; top.rotation.x = -a * .5; top.position.z = -a * .25; }; g.userData.open(0); return g;
+      g.userData.open = a => { items.visible = a > .02; play.visible = a < .02; top.position.y = .06 + a * .5; top.rotation.x = -a * .5; top.position.z = -a * .25; }; g.userData.open(0); return g;
     }
     /* ---------------- printing press: frame, ink rollers, feed table, silk sheet ---------------- */
     function printPress() {
@@ -2105,6 +2344,80 @@
       const tw = merged(g, [at(new THREE.BoxGeometry(4, ruined ? 11 : 18, 4), 0, ruined ? 5.5 : 9, 0)], stone); tw.position.set(-14, 0, -8); if (!ruined) add(g, new THREE.ConeGeometry(3.2, 4, 4).rotateY(Math.PI / 4), roof, -14, 20, -8);
       if (ruined) { const rb = []; for (let i = 0; i < 60; i++) { const s = new THREE.IcosahedronGeometry(.4 + R() * 1.1, 0); rb.push(at(s, (R() - .5) * 40, R() * .6, (R() - .5) * 28)); } merged(g, rb, std('#c9bfae', .95, 0, { flatShading: true })); }
       return g;
+    }
+    /* ---------------- Edgar-class first-class protected cruiser (HMS St George, 1892 — flagship at Zanzibar 1896), 1:1 ----------------
+       Real (Conway's / Wikipedia): 118.1 m × 18.3 m, draught 7.3 m, low freeboard, ram bow, round counter stern, tumblehome sides,
+       two upright buff funnels, two pole masts with fighting tops, 2 × 9.2-in guns in open-backed shields on the centreline fore & aft,
+       10 × 6-in QF guns (3 per beam on the upper deck in sponsons + 2 per beam in main-deck casemates), boats amidships, cowl vents,
+       Victorian livery: black hull, red below the waterline, white upperworks, buff funnels & masts. x = bow, y = up (waterline 0), z = beam.
+       o.scale (default .59 = the old 70-unit troop ship). userData {smokeAt (funnel tops, local), L, B}. Generic: no ensign, no pennant. */
+    function cruiser1896(o = {}) {
+      const root = new THREE.Group(), g = new THREE.Group(); g.scale.setScalar(o.scale ?? .59); root.add(g);
+      const L = 118.1, B = 18.3, T = 7.3, F = 5.4;
+      const hullM = std('#1d1e21', .62, .1, { side: THREE.DoubleSide }), red = std('#7d2b22', .8), white = std('#ece8dc', .66), buff = std('#c9a466', .6), deck = std('#a88a5e', .85),
+        dk = std('#202124', .6, .2), gunM = std('#2e3033', .45, .45), brass = std('#a8843a', .4, .5), black = std('#0f1012', .8), canvas = std('#d9d2bf', .9), ventIn = std('#a8322a', .7);
+      const xs = u => -L / 2 + u * L;
+      const sheer = x => { const u = (x + L / 2) / L; return F + 1.4 * Math.pow(Math.max(0, u - .7) / .3, 1.6) + .6 * Math.pow(Math.max(0, .12 - u) / .12, 1.4); };
+      const half = (x, y) => { const u = (x + L / 2) / L; let b = B / 2;
+        if (u > .6) { const k = (u - .6) / .4; b *= Math.pow(Math.max(0, 1 - Math.pow(k, 1.9)), .6); }
+        if (u < .16) { const k = (.16 - u) / .16; b *= Math.sqrt(Math.max(0, 1 - k * k * (y > -1 ? .92 : 1))); }
+        const tumble = y > 0 ? 1 - .1 * y / F : 1, bilge = y < -T * .55 ? Math.sqrt(Math.max(0, 1 - Math.pow((-y - T * .55) / (T * .45), 2))) * .8 + .2 : 1;
+        return Math.max(.05, b * tumble * bilge); };
+      const keel = x => { const u = (x + L / 2) / L; return u < .06 ? -T * (.35 + .65 * u / .06) : -T; };
+      const NS = 40, ysF = [1, .7, .35, 0, -.25, -.5, -.72, -.9, -1];
+      const st = [...Array(NS + 1)].map((_, i) => { const x = xs(i / NS), sh = sheer(x), kb = keel(x), r = [];
+        ysF.forEach(f => { const y = f >= 0 ? f * sh : -f * kb; r.push([y, half(x, y)]); }); r.push([kb, .05]);
+        return { x, r: r.concat(r.slice(0, -1).reverse().map(([y, z]) => [y, -z])) }; });
+      add(g, hullLoft(st, false), hullM);
+      add(g, hullLoft(st.map(s => ({ x: s.x, r: [[s.r[3][0] + .02, s.r[3][1] + .04], [-T + .3, half(s.x, -T + .3) + .04]] })), false), red);
+      add(g, hullLoft(st.map(s => ({ x: s.x, r: [[-T + .3, -half(s.x, -T + .3) - .04], [s.r[3][0] + .02, -s.r[3][1] - .04]] })), false), red);
+      add(g, loftGeo(st.map(s => ({ x: s.x, r: [[s.r[0][0] + .03, s.r[0][1] - .05], [s.r[0][0] + .03, -s.r[0][1] + .05]] })), false), deck).material.side = THREE.DoubleSide;
+      // ram bow below the waterline + stem bar, anchors in hawse
+      { const rg = new THREE.ConeGeometry(1.4, 5.5, 10).rotateZ(-Math.PI / 2); rg.scale(1, 1.1, .55); add(g, rg, hullM, L / 2 + 1.5, -2.6, 0); }
+      merged(g, [-1, 1].flatMap(k => { const x = L / 2 - 7, y = sheer(x) - 1.6, w = half(x, y); return [at(cyl(.45, .3, 'z', 12), x, y, k * (w + .1)), at(new THREE.BoxGeometry(.5, 2.4, .3), x - .1, y - 1.5, k * (w + .15)), at(new THREE.BoxGeometry(2.0, .35, .35), x - .1, y - 2.7, k * (w + .15))]; }), black);
+      // white riband + portholes along the main deck
+      add(g, hullLoft(st.map(s => ({ x: s.x, r: [[s.r[0][0] - .35, s.r[0][1] + .03], [s.r[0][0] - .55, half(s.x, s.r[0][0] - .55) + .03]] })), false), white);
+      add(g, hullLoft(st.map(s => ({ x: s.x, r: [[s.r[0][0] - .55, -half(s.x, s.r[0][0] - .55) - .03], [s.r[0][0] - .35, -s.r[0][1] - .03]] })), false), white);
+      { const ph = []; for (let x = -L / 2 + 10; x < L / 2 - 12; x += 2.6) { const y = 2.6, w = half(x, y); [-1, 1].forEach(k => ph.push(at(cyl(.2, .08, 'z', 10), x, y, k * (w + .02)))); } merged(g, ph, brass, false); }
+      const dY = x => sheer(x);
+      // forward & aft superstructure (white), conning tower, chart house, bridges
+      const box = (x, y, z, w, h, d, m = white) => add(g, new THREE.BoxGeometry(w, h, d), m, x, y + h / 2, z);
+      box(31, dY(31), 0, 7, 2.6, 7.5); box(31.5, dY(31) + 2.6, 0, 4, 2.2, 5); add(g, cyl(1.5, 2.6, 'y', 14), gunM, 35.5, dY(35.5) + 1.3, 0);
+      add(g, new THREE.BoxGeometry(3, .25, 15.5), white, 32, dY(32) + 5.2, 0); merged(g, [-1, 1].flatMap(k => [rodGeo(V(32, dY(32), k * 7), V(32, dY(32) + 5.1, k * 7), .1, 6)]), dk, false);
+      box(-28, dY(-28), 0, 8, 2.6, 7); add(g, new THREE.BoxGeometry(2.6, .25, 13), white, -28.5, dY(-28) + 4.8, 0); merged(g, [-1, 1].map(k => rodGeo(V(-28.5, dY(-28), k * 6), V(-28.5, dY(-28) + 4.7, k * 6), .1, 6)), dk, false);
+      // boat deck (flying deck) between the bridges, boats on chocks, davits
+      add(g, new THREE.BoxGeometry(46, .3, 12.5), deck, 2, dY(2) + 3.2, 0); merged(g, [-20, -10, 0, 10, 20].flatMap(x => [-1, 1].map(k => rodGeo(V(x + 2, dY(x), k * 5.8), V(x + 2, dY(x) + 3.1, k * 5.8), .14, 6))), white, false);
+      const boat = (x, z, l) => { const bl = hullLoft([[-l / 2, .1], [-l / 2 + .7, .85], [0, 1.0], [l / 2 - 1, .78], [l / 2, .05]].map(([xx, w]) => ({ x: xx, r: [[.5, -w], [-.25, -w * .7], [-.45, 0], [-.25, w * .7], [.5, w]] })), false); add(g, bl, white, x, dY(x) + 3.95, z); add(g, new THREE.BoxGeometry(l - 1.2, .06, 1.6), canvas, x, dY(x) + 4.42, z); };
+      [[-12, 4.2, 9], [-12, -4.2, 9], [16, 4.2, 8], [16, -4.2, 8], [2, 3.5, 6.5]].forEach(([x, z, l]) => boat(x, z, l));
+      merged(g, [-16, -8, 12, 20].flatMap(x => [-1, 1].map(k => { const c = new THREE.TorusGeometry(1.3, .07, 5, 10, Math.PI / 2); c.rotateY(k > 0 ? 0 : Math.PI); return c.translate(x, dY(x) + 3.4, k * 8.2); })), dk, false);
+      // two upright oval funnels (buff, black top band) + steam pipes + uptake casings
+      const smokeAt = []; [[7, 0], [-6, 0]].forEach(([x]) => { const fg = new THREE.CylinderGeometry(1.9, 2.0, 15.5, 20, 1, true); fg.scale(1.35, 1, 1); add(g, fg, buff, x, dY(x) + 3.2 + 7.75, 0);
+        const cap = new THREE.CylinderGeometry(1.93, 1.93, 1.4, 20, 1, true); cap.scale(1.35, 1, 1); add(g, cap, black, x, dY(x) + 3.2 + 15.0, 0);
+        add(g, new THREE.CircleGeometry(1.85, 20).scale(1.35, 1, 1).rotateX(-Math.PI / 2), black, x, dY(x) + 3.2 + 15.6, 0);
+        add(g, cyl(.22, 14.5, 'y', 8), buff, x - 2.6, dY(x) + 3.2 + 7.3, 0); box(x, dY(x) + 3.2, 0, 5.6, 1.4, 4.2, buff); smokeAt.push(V(x, dY(x) + 3.2 + 15.6, 0)); });
+      // cowl ventilators around the funnels (white outside, red inside)
+      [[12, 3.2], [12, -3.2], [1.5, 3.4], [1.5, -3.4], [-11, 3.2], [-11, -3.2], [-2, 0]].forEach(([x, z], i) => { const v = new THREE.Group(); v.position.set(x, dY(x) + 3.35, z); v.rotation.y = i % 2 ? Math.PI : 0; g.add(v); add(v, cyl(.42, 2.6, 'y', 12), white, 0, 1.3, 0);
+        const bell = new THREE.SphereGeometry(.75, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2); bell.rotateZ(Math.PI / 2); add(v, bell, white, .1, 2.8, 0); add(v, new THREE.CircleGeometry(.62, 12).rotateY(Math.PI / 2), ventIn, .12, 2.8, 0); });
+      // pole masts with fighting tops (buff), topmasts, yards, shrouds
+      [[38, 29], [-33, 26]].forEach(([x, h]) => { const y0 = dY(x); add(g, cyl(.55, h, 'y', 10, .32), buff, x, y0 + h / 2, 0); add(g, cyl(2.0, 1.5, 'y', 16, 1.7), white, x, y0 + h * .5, 0); add(g, cyl(2.05, .15, 'y', 16), dk, x, y0 + h * .5 + .78, 0);
+        add(g, cyl(1.3, 1.1, 'y', 14, 1.15), white, x, y0 + h * .72, 0); merged(g, [rodGeo(V(x, y0 + h * .82, -6), V(x, y0 + h * .82, 6), .12, 5), rodGeo(V(x, y0 + h * .93, -4), V(x, y0 + h * .93, 4), .1, 5)], buff, false);
+        merged(g, [-1, 1].flatMap(k => [-3, 0, 3].map(dx => rodGeo(V(x + dx, y0 + .4, k * (half(x + dx, y0) - .3)), V(x, y0 + h * .5, k * 1.8), .04, 3))), dk, false); });
+      merged(g, [rodGeo(V(38, dY(38) + 27, 0), V(L / 2 - 2, dY(L / 2 - 2) + 1.4, 0), .04, 3), rodGeo(V(38, dY(38) + 27, 0), V(-33, dY(-33) + 24.5, 0), .04, 3), rodGeo(V(-33, dY(-33) + 24, 0), V(-L / 2 + 3, dY(-L / 2 + 3) + 1.2, 0), .04, 3)], dk, false);
+      // searchlights on the bridges + fighting tops
+      [[32, dY(32) + 5.7, 6.2], [32, dY(32) + 5.7, -6.2], [-28.5, dY(-28) + 5.3, 5]].forEach(([x, y, z]) => { add(g, cyl(.5, .8, 'x', 12), dk, x, y, z); add(g, new THREE.CircleGeometry(.42, 12).rotateY(Math.PI / 2), std('#fff6d8', .2), x + .41, y, z); });
+      // 9.2-in guns fore & aft: turntable, open-backed armoured shield, long barrel
+      const big = (x, dir) => { const t = new THREE.Group(); t.position.set(x, dY(x), 0); t.rotation.y = dir > 0 ? 0 : Math.PI; g.add(t);
+        add(t, cyl(3.2, .5, 'y', 20), gunM, 0, .25, 0); const sh = new THREE.CylinderGeometry(3.0, 3.2, 3.2, 20, 1, true, -Math.PI * .62, Math.PI * 1.24); sh.rotateY(Math.PI / 2); add(t, sh, gunM, 0, 2.1, 0);
+        add(t, new THREE.CylinderGeometry(3.0, 3.0, .2, 20, 1, false, -Math.PI * .62, Math.PI * 1.24).rotateY(Math.PI / 2), gunM, 0, 3.7, 0);
+        add(t, cyl(.42, 10, 'x', 12, .3), gunM, 5.4, 1.9, 0); add(t, cyl(.36, .5, 'x', 12), black, 10.4, 1.9, 0); return t; };
+      const g92 = [big(46, 1), big(-46, -1)];
+      // 6-in QF guns: upper-deck sponsons (3 per beam) + main-deck casemates (2 per beam)
+      [-1, 1].forEach(k => { [18, 0, -18].forEach(x => { const y = dY(x), w = half(x, y); const sp = new THREE.CylinderGeometry(1.6, 1.6, 2.2, 14, 1, false, 0, Math.PI); sp.rotateY(k > 0 ? -Math.PI / 2 : Math.PI / 2); add(g, sp, white, x, y + 1.1, k * (w - .1));
+          add(g, cyl(.2, 5.2, 'z', 10), gunM, x, y + 1.3, k * (w + 2.2)); add(g, new THREE.BoxGeometry(1.6, 1.4, .25), gunM, x, y + 1.3, k * (w + .9)); });
+        [9, -9].forEach(x => { const y = 2.6, w = half(x, y); add(g, new THREE.BoxGeometry(2.8, 2.2, .6), hullM, x, y, k * (w + .15)); add(g, cyl(.2, 4.2, 'z', 10), gunM, x, y, k * (w + 2)); }); });
+      // rails along the deck edge
+      { const r = []; for (let x = -L / 2 + 4; x < L / 2 - 4; x += 3) [-1, 1].forEach(k => { const w = half(x, dY(x)) - .15; r.push(rodGeo(V(x, dY(x), k * w), V(x, dY(x) + 1.05, k * w), .04, 3)); r.push(rodGeo(V(x, dY(x) + 1.05, k * w), V(x + 3, dY(x + 3) + 1.05, k * (half(x + 3, dY(x + 3)) - .15)), .03, 3)); }); merged(g, r, dk, false); }
+      root.userData.smokeAt = smokeAt.map(p => p.clone().multiplyScalar(g.scale.x)); root.userData.L = L * g.scale.x; root.userData.B = B * g.scale.x; root.userData.guns = g92; return root;
     }
     /* ---------------- cargo / troop / car-carrier ship. x = bow ---------------- */
     function cargoShip(o = {}) {
@@ -2218,8 +2531,48 @@
       merged(g, [-1, 1].map(k => at(new THREE.BoxGeometry(4.6, .03, .02), .05, .9, k * 1.006)), c2, false);
       carWheels(g, [1.55, -1.4], .92, .38, .22, 1.0); return g;
     }
-    /* ---------------- modern compact van with removable rear seats. x = front ---------------- */
+    /* ---------------- Compact van, 1:1 after the first-generation Ford Transit Connect (US 2010, the "Chicken Tax" van).
+       Real: L 4.59 m, W 1.80 m, H 2.01 m (tall roof), wheelbase 2.91 m. Short sloping hood, steep raked windscreen, tall flat-sided box,
+       sliding side door, split rear barn doors, black bumpers/mirrors/lower cladding, big swept headlights, no badges. x = front.
+       API kept: userData.seats, setCargo(c) — passenger windows + rear seats (import) vs blank panels (after the seats come out). */
     function compactVan(o = {}) {
+      const g = new THREE.Group(), c1 = std(o.color || '#e8e8ea', .36, .22), dk = std('#26272a', .75), trim = std('#3a3b3f', .6);
+      const LO = [[-2.29, .86, .34, 1.12, .08, .14], [-2.22, .895, .3, 1.12, .08, .14], [1.35, .895, .3, 1.12, .08, .14], [1.9, .87, .3, .98, .14, .14], [2.22, .8, .32, .84, .16, .14], [2.29, .7, .38, .74, .12, .12]];
+      const UP = [[-2.28, .84, 1.1, 1.95, .12, .02], [-2.22, .88, 1.1, 2.0, .14, .02], [.5, .88, 1.1, 2.0, .16, .02], [.95, .865, 1.1, 1.6, .14, .02], [1.36, .845, 1.1, 1.16, .06, .02]];
+      const OPEN = !!o.open, cut = (ST, x0, x1) => { const lerpS = x => { for (let i = 1; i < ST.length; i++) if (x <= ST[i][0]) { const p = ST[i - 1], q = ST[i], t = (x - p[0]) / (q[0] - p[0]); return p.map((v, j) => v + (q[j] - v) * t); } return ST[ST.length - 1]; };
+        return [lerpS(x0), ...ST.filter(st => st[0] > x0 && st[0] < x1), lerpS(x1)]; };
+      if (!OPEN) { add(g, carLoft(LO), c1); add(g, carLoft(UP), c1); }
+      else { // sliding door open on the +z side: body built as front + rear lofts and an open middle bay (floor, roof, far wall, sill)
+        [[-2.29, -1.2], [-.05, 2.29]].forEach(([x0, x1]) => add(g, carLoft(cut(LO, x0, x1)), c1)); [[-2.28, -1.2], [-.05, 1.36]].forEach(([x0, x1]) => add(g, carLoft(cut(UP, x0, x1)), c1));
+        const inner = std('#4a4c52', .9); add(g, new THREE.BoxGeometry(1.15, 1.7, .04), c1, -.625, 1.15, -.875); add(g, new THREE.BoxGeometry(1.15, .08, 1.62), c1, -.625, 1.96, 0); add(g, new THREE.BoxGeometry(1.15, .25, .04), c1, -.625, .43, .875);
+        add(g, new THREE.BoxGeometry(1.15, .06, 1.72), inner, -.625, .56, 0); merged(g, [-1.2, -.05].map(x => at(new THREE.BoxGeometry(.02, 1.4, 1.7), x, 1.25, 0)), inner, false);
+        add(g, new THREE.BoxGeometry(1.12, 1.38, .04), c1, -1.72, 1.22, .94); add(g, new THREE.BoxGeometry(.7, .5, .02), glass, -1.72, 1.6, .965); }
+      capEnd(g, LO, 0, c1, -1); capEnd(g, LO, 5, c1, 1); capEnd(g, UP, 0, c1, -1);
+      // windscreen on the rake from (1.36, 1.16) to (.5, 1.98)
+      { const a = Math.atan2(1.98 - 1.16, .5 - 1.36), len = Math.hypot(.86, .82); add(g, new THREE.BoxGeometry(len, .03, 1.5), glass, (1.36 + .5) / 2 + .01, (1.16 + 1.98) / 2 + .01, 0).rotation.z = a; }
+      // front door windows (trapezoid via two boxes), B-pillar, rear side windows / panels (setCargo), rear barn-door windows
+      merged(g, [-1, 1].flatMap(k => [at(new THREE.BoxGeometry(.75, .55, .03), .45, 1.58, k * .885), at(new THREE.BoxGeometry(.3, .32, .03).rotateZ(.75), 1.0, 1.4, k * .875)]), glass, false);
+      merged(g, [-1, 1].map(k => at(new THREE.BoxGeometry(.1, .7, .035), .02, 1.55, k * .888)), dk, false);
+      const rearWin = merged(g, [-1, 1].flatMap(k => [-.75, -1.75].filter(x => !(OPEN && k > 0)).map(x => at(new THREE.BoxGeometry(.85, .55, .035), x, 1.6, k * .888))), glass, false);
+      const rearPanel = merged(g, [-1, 1].flatMap(k => [-.75, -1.75].filter(x => !(OPEN && k > 0)).map(x => at(new THREE.BoxGeometry(.87, .57, .04), x, 1.6, k * .89))), c1, false); rearPanel.visible = false;
+      merged(g, [-1, 1].map(k => at(new THREE.BoxGeometry(.03, .5, .7), -2.3, 1.6, k * .4)), glass, false); add(g, new THREE.BoxGeometry(.04, 1.55, .02), dk, -2.31, 1.15, 0);
+      // sliding-door track + seams, door handles, front door seam
+      merged(g, [-1, 1].flatMap(k => [at(new THREE.BoxGeometry(1.5, .03, .02), -1.0, 1.32, k * .9), at(new THREE.BoxGeometry(.015, .85, .015), -.1, .82, k * .9), at(new THREE.BoxGeometry(.015, .85, .015), -1.55, .82, k * .9), at(new THREE.BoxGeometry(.015, 1.0, .015), 1.12, .82, k * .9), at(new THREE.BoxGeometry(.14, .04, .03), .15, 1.2, k * .91), at(new THREE.BoxGeometry(.14, .04, .03), -.3, 1.2, k * .91)]), dk, false);
+      // black lower cladding, bumpers, grille (no badge), swept headlights, fog lamps, mirrors, tail lamps on the D-pillars
+      merged(g, [-1, 1].map(k => at(new THREE.BoxGeometry(3.3, .18, .03), -.4, .42, k * .9)), trim, false);
+      add(g, new THREE.BoxGeometry(.16, .3, 1.76), trim, 2.25, .5, 0); add(g, new THREE.BoxGeometry(.16, .28, 1.74), trim, -2.3, .5, 0);
+      add(g, new THREE.BoxGeometry(.06, .22, 1.0), dk, 2.28, .74, 0); merged(g, [0, 1, 2].map(i => at(new THREE.BoxGeometry(.065, .025, .96), 2.29, .66 + i * .07, 0)), std('#8a8d92', .3, .6), false);
+      merged(g, [-1, 1].map(k => { const h = new THREE.BoxGeometry(.5, .2, .34); h.rotateY(k * .35); return at(h, 2.05, .9, k * .6); }), std('#e8eef2', .15, .2), false);
+      merged(g, [-1, 1].map(k => at(cyl(.06, .04, 'x', 12), 2.32, .45, k * .62)), std('#fff6d0', .2), false);
+      merged(g, [-1, 1].flatMap(k => [at(new THREE.BoxGeometry(.18, .24, .08), 1.15, 1.45, k * 1.0), at(new THREE.BoxGeometry(.1, .04, .14), 1.18, 1.45, k * .93)]), dk, false);
+      merged(g, [-1, 1].map(k => at(new THREE.BoxGeometry(.05, .5, .1), -2.28, 1.55, k * .82)), std('#b83a32', .35), false);
+      merged(g, [-1, 1].map(k => at(new THREE.BoxGeometry(2.4, .04, .04), -.9, 2.02, k * .6)), trim, false);
+      carWheels(g, [1.46, -1.45], .78, .33, .2, .9);
+      const seats = new THREE.Group(); g.add(seats); const sm = std('#3a3c44', .9); add(seats, new THREE.BoxGeometry(.5, .18, 1.5), sm, -.6, .75, 0); add(seats, new THREE.BoxGeometry(.14, .6, 1.5), sm, -.85, 1.1, 0);
+      g.userData.seats = seats; g.userData.setCargo = c => { seats.visible = !c; rearWin.visible = !c; rearPanel.visible = !!c; }; return g;
+    }
+    /* ---- compact van V1 (generic, pre-1:1) ---- */
+    function compactVanV1(o = {}) {
       const g = new THREE.Group(), c1 = std(o.color || '#e8e8ea', .38, .2), dk = std('#2a2b2e', .7);
       const body = prof([[0, 0], [4.3, 0], [4.4, .5], [4.2, .95], [3.4, 1.55], [3.1, 1.85], [.1, 1.85], [0, 1.6]], 1.8, .14); body.translate(0, 0, -.9); add(g, body, c1, -2.2, .35, 0);
       add(g, new THREE.BoxGeometry(1.02, .04, 1.6), glass, 1.62, 1.64, 0).rotation.z = 2.498; merged(g, [-1, 1].map(k => at(new THREE.BoxGeometry(.75, .45, .04), .65, 1.82, k * 1.05)), glass, false);
@@ -2229,8 +2582,84 @@
       [[1.4, 1], [1.4, -1], [-1.4, 1], [-1.4, -1]].forEach(([x, k]) => { const w = wheel(.32, .2); w.position.set(x, .32, k * .86); g.add(w); });
       g.userData.seats = seats; g.userData.setCargo = c => { seats.visible = !c; rearWin.visible = !c; rearPanel.visible = !!c; }; return g;
     }
-    /* ---------------- SR-71 style Mach-3 spy plane (generic). x = nose ---------------- */
-    function sr71() {
+    /* ---------------- Lockheed SR-71A Blackbird, rebuilt 1:1 from published dimensions (then ×0.5 to fit the sets).
+       Real (NASA FS-030, USAF museum, sr-71.org): length 32.74 m incl. 1.5 m nose probe, span 16.94 m, height 5.64 m
+       (ground to fin tips), wing LE sweep 52.63°, wing root chord 18.45 m, fin root/tip chord 4.51/2.39 m canted 15° inboard,
+       fuselage Ø1.62 m with wide chines, nacelles mid-wing with spike inlets, wheel track 5 m, wheelbase 12 m, 3-wheel main
+       bogies, twin nose wheels. x = nose, y = up, z = span. Ground at y = -1.72 after scaling (same as the old model). */
+    function sr71(o = {}) {
+      const root = new THREE.Group(), g = new THREE.Group(); g.scale.setScalar(o.scale || .5); g.position.y = -.77; root.add(g);
+      const blk = std('#1c1f26', .55, .14, { side: THREE.DoubleSide }), blk2 = std('#262a33', .5, .14, { side: THREE.DoubleSide }), seam = std('#0b0c0f', .8),
+        dk = std('#0e0f12', .6), glassM = std('#5d6e80', .08, .2), metal = std('#4a4d55', .35, .55), burn = std('#3b3a3c', .45, .5), lite = std('#8c929e', .5, .2);
+      const GROUND = -1.9, NOSE = 14.87, TAN = Math.tan(52.63 * Math.PI / 180), NZ = 4.1, TIP = 8.47, TE = -13.2;
+      const lerpT = (T, x) => { if (x >= T[0][0]) return T[0][1]; for (let i = 1; i < T.length; i++) if (x >= T[i][0]) { const a = T[i - 1], b = T[i], k = (x - a[0]) / (b[0] - a[0]); return a[1] + (b[1] - a[1]) * k; } return T[T.length - 1][1]; };
+      // fuselage + chines: body radius rb, chine half-width w, top/bottom heights
+      const RB = [[NOSE, .02], [14, .24], [12.5, .44], [10.5, .6], [8.5, .7], [6.5, .76], [4.5, .8], [0, .81], [-6, .81], [-12, .74], [-14.5, .58], [-16.37, .2]];
+      const W = [[NOSE, .03], [14, .4], [12.5, .78], [10.5, 1.12], [8.5, 1.42], [6.5, 1.66], [4.5, 1.84], [2.5, 1.95], [0, 1.5], [-3, 1.0], [-8, .92], [-12, .86], [-14.5, .66], [-16.37, .22]];
+      const TOP = [[NOSE, .02], [13, .36], [11, .62], [9.6, .86], [8.4, .96], [6.5, .94], [4.5, .86], [0, .82], [-10, .8], [-14.5, .6], [-16.37, .2]];
+      const LOW = [[NOSE, .02], [13, .22], [10, .38], [6, .5], [0, .56], [-10, .55], [-14.5, .4], [-16.37, .16]];
+      const ring = x => { const rb = lerpT(RB, x), w = Math.max(lerpT(W, x), rb + .02), h = lerpT(TOP, x), l = lerpT(LOW, x);
+        const half = [[h, 0], [h * .93, rb * .42], [h * .66, rb * .8], [h * .28, rb * 1.02], [.07, (rb + w) / 2], [.0, w], [-.05, (rb + w) / 2], [-l * .45, rb * .96], [-l * .85, rb * .55], [-l, 0]];
+        return [...half, ...half.slice(1, -1).reverse().map(([y, z]) => [y, -z])]; };
+      const XS = [NOSE, 14.4, 14, 13.3, 12.5, 11.5, 10.5, 9.5, 8.5, 7.5, 6.5, 5.5, 4.5, 3.5, 2.5, 1.2, 0, -1.5, -3, -5, -8, -10, -12, -13.4, -14.5, -15.5, -16.37];
+      add(g, loftGeo(XS.map(x => ({ x, r: ring(x) }))), blk);
+      { const r = ring(-16.37); const sh = new THREE.Shape(r.map(([y, z]) => new THREE.Vector2(z, y))); const cap = new THREE.ShapeGeometry(sh); cap.rotateY(Math.PI / 2); add(g, cap, dk, -16.37, 0, 0); }
+      // nose probe (1.5 m) with pitot head
+      merged(g, [rodGeo(V(NOSE - .2, 0, 0), V(NOSE + 1.5, 0, 0), .045, 8), at(cyl(.07, .25, 'x', 8), NOSE + .9, 0, 0)], metal, false);
+      // chine edge strip (slightly lighter) so the spear silhouette reads in ink
+      merged(g, [NOSE - .6, 13, 11.5, 10, 8.5, 7, 5.5, 4].flatMap((x, i, a) => i ? [-1, 1].map(k => { const x0 = a[i - 1]; const p0 = V(x0, 0, k * lerpT(W, x0)), p1 = V(x, 0, k * lerpT(W, x)); return rodGeo(p0, p1, .03, 4); }) : []), blk2, false);
+      // tandem canopies: pilot (wide, framed) + RSO (small windows, flush)
+      const can = (x0, x1, hw, hh) => { const xs = [x0, (x0 * 2 + x1) / 3, (x0 + x1 * 2) / 3, x1]; return xs.map((x, i) => { const b = lerpT(TOP, x), s = [.25, 1, 1, .55][i];
+        return { x, r: [[b - .02, -hw * s], [b + hh * .6 * s, -hw * .7 * s], [b + hh * s, 0], [b + hh * .6 * s, hw * .7 * s], [b - .02, hw * s]] }; }); };
+      add(g, loftGeo(can(9.9, 8.1, .52, .3), false), glassM); add(g, loftGeo(can(7.7, 6.7, .44, .14), false), glassM);
+      merged(g, [9.35, 8.75, 7.25].map(x => at(new THREE.BoxGeometry(.06, .07, x > 8 ? .95 : .8), x, lerpT(TOP, x) + (x > 8 ? .27 : .12), 0)).concat([-1, 1].map(k => rodGeo(V(9.9, lerpT(TOP, 9.9) + .02, k * .1), V(8.2, lerpT(TOP, 8.2) + .17, k * .42), .025, 4))), seam, false);
+      // air-refuelling receptacle + drag-chute door on the spine
+      add(g, new THREE.BoxGeometry(.7, .04, .32), dk, 3.2, lerpT(TOP, 3.2) + .005, 0); add(g, new THREE.BoxGeometry(1.1, .03, .7), blk2, -9.5, lerpT(TOP, -9.5) + .005, 0);
+      // panel seams around the body
+      merged(g, [11, 8, 5, 2, -2, -6, -10, -13].map(x => { const r = ring(x); return new THREE.TorusGeometry(1, .008, 3, 24).scale(1, lerpT(TOP, x) * .98, lerpT(RB, x) * 1.01).rotateY(Math.PI / 2).translate(x, 0, 0); }), seam, false);
+      // wings: inner panels (body ↔ nacelle) and outer panels (nacelle ↔ tip), LE sweep 52.63°
+      const leOut = z => -12 + (TIP - z) * TAN;
+      [-1, 1].forEach(k => {
+        const inner = [[4.6, .6], [3.0, 1.75], [1.6, 2.35], [.6, 3.0], [-.4, NZ - .3], [-13.6, NZ - .3], [-13.6, .6]];
+        const wi = plate(inner.map(([x, z]) => [x, z * k]), .1, .05); wi.rotateX(Math.PI / 2); add(g, wi, blk, 0, 0, 0);
+        const outer = [[leOut(NZ), NZ], [leOut(6.5), 6.5], [leOut(8.2), 8.2], [-12.3, TIP], [-12.9, TIP - .05], [TE, 8.1], [TE, NZ]];
+        const wo = plate(outer.map(([x, z]) => [x, z * k]), .09, .045); wo.rotateX(Math.PI / 2); add(g, wo, blk, 0, -.02, 0);
+        // chordwise skin corrugations (the Blackbird's wing skins are corrugated to take thermal growth)
+        const cr = []; for (let z = NZ + 1.3; z < TIP - .3; z += .32) { const x0 = leOut(z) - .25, x1 = TE + .2; cr.push(at(new THREE.BoxGeometry(x0 - x1, .012, .025), (x0 + x1) / 2, .075, z * k)); }
+        for (let z = 1.2; z < NZ - 1.3; z += .32) { const x0 = Math.min(3.0 - (z - 1.75) * 2.3, 2.5), x1 = -13.3; cr.push(at(new THREE.BoxGeometry(x0 - x1, .012, .025), (x0 + x1) / 2, .085, z * k)); }
+        merged(g, cr, blk2, false);
+        // elevon / aileron hinge lines
+        merged(g, [at(new THREE.BoxGeometry(.04, .02, NZ - 1.6), -12.2, .08, k * (NZ + .9) / 2), at(new THREE.BoxGeometry(.04, .02, 2.6), -12.0, .075, k * 6.9), at(new THREE.BoxGeometry(1.2, .02, .04), -12.6, .075, k * 5.6), at(new THREE.BoxGeometry(1.2, .02, .04), -12.6, .075, k * 8.2)], seam, false);
+        const nav = add(g, new THREE.SphereGeometry(.09, 8, 6), new THREE.MeshBasicMaterial({ color: k > 0 ? '#34e07a' : '#ff3b30' }), -12.4, 0, k * (TIP + .02)); nav.layers.set(L_FX);
+        // nacelle: lathe profile (r, x) from cowl lip to nozzle; spike inlet; cowl lip ring; bypass doors; ejector flaps
+        const N = new THREE.Group(); N.position.set(0, 0, k * NZ); g.add(N);
+        const prof = [[.93, .95], [1.02, .7], [1.1, -.5], [1.17, -3], [1.19, -7], [1.17, -11], [1.08, -13.4], [1.0, -15.0], [.95, -16.25]];
+        const lg = new THREE.LatheGeometry([...prof].reverse().map(([r, x]) => new THREE.Vector2(r, x)), 28); lg.rotateZ(-Math.PI / 2); add(N, lg, blk);
+        add(N, new THREE.TorusGeometry(.95, .045, 6, 28).rotateY(Math.PI / 2), burn, .95, 0, 0);
+        add(N, new THREE.RingGeometry(.5, .95, 28).rotateY(-Math.PI / 2), dk, .8, 0, 0);
+        const sp = new THREE.LatheGeometry([[0, 3.25], [.12, 2.9], [.34, 2.1], [.52, 1.2], [.62, .5], [.6, .2]].reverse().map(([r, x]) => new THREE.Vector2(r, x)), 24); sp.rotateZ(-Math.PI / 2); add(N, sp, burn);
+        merged(N, [...Array(6)].map((_, i) => { const a = (i - 2.5) * .32 + (k > 0 ? 0 : Math.PI); return new THREE.BoxGeometry(.5, .02, .22).translate(0, 1.12, 0).rotateX(a).translate(-1.6, 0, 0); }), dk, false);
+        merged(N, [...Array(16)].map((_, i) => new THREE.BoxGeometry(.9, .03, .34).translate(0, .93, 0).rotateX(i / 16 * Math.PI * 2).translate(-15.8, 0, 0)), burn, false);
+        const ex = mesh(new THREE.CircleGeometry(.86, 24), new THREE.MeshBasicMaterial({ color: '#2a140a' }), false); ex.rotation.y = -Math.PI / 2; ex.position.set(-16.2, 0, 0); N.add(ex);
+        merged(N, [-.6, -4, -8, -12].map(x => new THREE.TorusGeometry(1.18, .01, 3, 28).rotateY(Math.PI / 2).translate(x, 0, 0)), seam, false);
+        // all-moving fin on the nacelle, canted 15° inboard
+        const fin = plate([[0, 0], [-4.51, 0], [-4.3, 2.75], [-1.91, 2.75]], .1, .05); const fm = add(N, fin, blk, -9.4, 1.0, 0); fm.rotation.x = k * 15 * Math.PI / 180;
+        add(N, new THREE.BoxGeometry(4.2, .22, .3), blk2, -11.6, 1.08, 0);
+      });
+      // FX: heat glow + afterburner flames (same API as before)
+      const heat = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 8).scale(17, 1.8, 6.5), new THREE.MeshBasicMaterial({ color: '#ff6a2a', transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending })); heat.position.set(-1, .3, 0); heat.layers.set(L_FX); g.add(heat);
+      const flames = [-1, 1].map(k => { const f = mesh(new THREE.ConeGeometry(.85, 5.2, 14, 1, true).rotateZ(Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#ffb05a', transparent: true, opacity: .8, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide }), false); f.position.set(-18.85, 0, NZ * k); f.layers.set(L_FX); f.visible = false; g.add(f); return f; });
+      // landing gear: twin nose wheels at x 4.2, 3-wheel main bogies at x -7.8, track 5 m; wheels touch GROUND
+      const gear = new THREE.Group(); g.add(gear);
+      const leg = (x, z, top, r) => merged(gear, [rodGeo(V(x, top, z), V(x, GROUND + r, z), .1, 8), rodGeo(V(x + .9, top - .1, z), V(x, GROUND + r + .6, z), .05, 6)], metal);
+      leg(4.2, 0, -.4, .37); [-.24, .24].forEach(dz => { const w = wheel(.37, .2); w.position.set(4.2, GROUND + .37, dz); gear.add(w); });
+      add(gear, new THREE.BoxGeometry(1.6, .04, .5), blk, 4.6, -.62, .42).rotation.x = 1.25;
+      [-1, 1].forEach(k => { const z = 2.5 * k; leg(-7.8, z, -.1, .42); [-1, 0, 1].forEach(j => { const w = wheel(.42, .24); w.position.set(-7.8, GROUND + .42, z + j * .3); gear.add(w); });
+        add(gear, new THREE.BoxGeometry(.24, .08, 1.05), metal, -7.8, GROUND + .42, z); add(gear, new THREE.BoxGeometry(2.0, .04, .9), blk, -7.8, -.55, z + k * .7).rotation.x = k * 1.3; });
+      root.userData.heat = heat; root.userData.flames = flames; root.userData.gear = gear; root.userData.drips = [[2, 1.5], [-1, -1.6], [-3, 1.8], [0, .4], [-4.5, -2.4]]; return root;
+    }
+    /* ---------------- SR-71 V1 (generic, pre-1:1) ---------------- */
+    function sr71V1() {
       const g = new THREE.Group(), blk = std('#1e2128', .55, .12, { flatShading: false }), blk2 = std('#2a2e36', .5, .12), dk = std('#0e0f12', .6), glassM = std('#6a7a8a', .1, .1);
       const ring = (w, h, c) => [[-.05, -w], [h * .25, -w * .97], [h * .7, -w * .45], [h, 0], [h * .7, w * .45], [h * .25, w * .97], [-.05, w], [-h * .2, w * .3], [-h * .2, -w * .3]].map(([y, z]) => [y, z]);
       const S = [[9.5, .02, .02], [8, .45, .25], [6, .95, .45], [4, 1.35, .6], [2, 1.7, .62], [0, 1.9, .6], [-2.5, 1.9, .55], [-5, 1.5, .45], [-6.5, .9, .35]];
@@ -2990,7 +3419,33 @@
       merged(g, [0, 1, 2].map(i => at(new THREE.BoxGeometry(.21, .004, .3), -.1 + i * .05, .795 + i * .004, .05 - i * .02)), pap); g.userData = { lamp }; return g; }
     /* ---------------- generic steel periscope (above water) + torpedo ---------------- */
     function periscope() { const g = new THREE.Group(), st = std('#4a4e52', .5, .3); add(g, cyl(.09, 2.6, 'y', 10), st, 0, 1.3, 0); add(g, new THREE.BoxGeometry(.22, .2, .16), st, .03, 2.62, 0); add(g, new THREE.PlaneGeometry(.1, .08), std('#9cc4d8', .1, .2), .14, 2.64, 0).rotation.y = Math.PI / 2; return g; }
-    function torpedo() { const g = new THREE.Group(), st = std('#6a6e70', .4, .4), br = std('#a8843a', .4, .5); add(g, cyl(.27, 5, 'x', 16), st); add(g, new THREE.SphereGeometry(.27, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2).rotateZ(-Math.PI / 2), br, 2.5, 0, 0);
+    /* ---------------- 53 cm Soviet steam-gas torpedo (53-39 / 53-51 family, Whiskey-class armament), 1:1 then ×0.67 ----------------
+       Real: Ø 533 mm, length ≈ 7.45 m; ogive warhead with contact pistol, air-vessel mid-body with section bands, afterbody tapering
+       into a cruciform tail with horizontal + vertical fins and rudders, two contra-rotating 4-blade propellers, guide stud on top.
+       x = nose, scaled so the overall length (5 units) and API match the old prop. userData.props (spin them). */
+    function torpedo() {
+      const root = new THREE.Group(), g = new THREE.Group(); g.scale.setScalar(.67); root.add(g);
+      const body = std('#9aa0a6', .34, .4), head = std('#7a3a2a', .5, .25), band = std('#3e4246', .45, .5), br = std('#b08a3e', .35, .6), dk = std('#1e2022', .6, .3);
+      const R = .2665, X0 = -3.6, X1 = 3.85;
+      const pf = [[0, X1], [.07, X1 - .03], [.15, X1 - .12], [.21, X1 - .28], [.25, X1 - .5], [R, X1 - .8], [R, -1.9], [.25, -2.5], [.2, -3.0], [.14, -3.35], [.1, X0 + .1], [.07, X0]];
+      const lg = new THREE.LatheGeometry([...pf].reverse().map(([r, x]) => new THREE.Vector2(r, x)), 28); lg.rotateZ(-Math.PI / 2); add(g, lg, body);
+      // warhead (first 1.6 m) in a separate colour, pistol + whiskers
+      const wh = new THREE.LatheGeometry([...pf.slice(0, 6), [R, X1 - 1.6]].reverse().map(([r, x]) => new THREE.Vector2(r + .004, x)), 28); wh.rotateZ(-Math.PI / 2); add(g, wh, head);
+      add(g, cyl(.04, .14, 'x', 10), br, X1 + .05, 0, 0); merged(g, [0, 1, 2, 3].map(i => { const a = i * Math.PI / 2 + Math.PI / 4; return rodGeo(V(X1 - .18, Math.cos(a) * .12, Math.sin(a) * .12), V(X1 + .12, Math.cos(a) * .2, Math.sin(a) * .2), .008, 4); }), br, false);
+      // section bands, guide stud, lifting lugs, access plate
+      merged(g, [X1 - 1.6, X1 - 1.65, 1.1, -.6, -1.9].map(x => new THREE.TorusGeometry(R + .004, .012, 4, 28).rotateY(Math.PI / 2).translate(x, 0, 0)), band, false);
+      add(g, new THREE.BoxGeometry(.18, .07, .06), band, .4, R + .03, 0); merged(g, [-.8, 1.6].map(x => new THREE.TorusGeometry(.04, .012, 4, 10).translate(x, R + .03, 0)), band, false);
+      add(g, new THREE.BoxGeometry(.5, .01, .2), std('#80868c', .4, .4), -.2, 0, R + .002).rotation.x = Math.PI / 2;
+      // cruciform tail: fins + rudders
+      merged(g, [0, 1, 2, 3].map(i => { const f = plate([[0, 0], [-.55, 0], [-.6, .28], [-.25, .28]], .02, .01); f.translate(0, .08, 0); f.rotateX(i * Math.PI / 2); return f.translate(-2.95, 0, 0); }), body);
+      merged(g, [0, 1, 2, 3].map(i => new THREE.BoxGeometry(.14, .2, .02).translate(0, .26, 0).rotateX(i * Math.PI / 2).translate(-3.47, 0, 0)), band);
+      // two contra-rotating 4-blade propellers
+      const props = [-3.62, -3.78].map((x, j) => { const p = new THREE.Group(); p.position.set(x, 0, 0); g.add(p); add(p, cyl(.05, .1, 'x', 10), br);
+        merged(p, [0, 1, 2, 3].map(i => { const b = new THREE.BoxGeometry(.04, .17, .07); b.translate(0, .1, 0); b.rotateY(j ? -.5 : .5); return b.rotateX(i * Math.PI / 2 + j * Math.PI / 4); }), br); return p; });
+      add(g, cyl(.03, .3, 'x', 8), br, -3.75, 0, 0);
+      root.userData.props = props; root.userData.prop = props[0]; return root;
+    }
+    function torpedoV1() { const g = new THREE.Group(), st = std('#6a6e70', .4, .4), br = std('#a8843a', .4, .5); add(g, cyl(.27, 5, 'x', 16), st); add(g, new THREE.SphereGeometry(.27, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2).rotateZ(-Math.PI / 2), br, 2.5, 0, 0);
       add(g, new THREE.ConeGeometry(.27, .8, 16).rotateZ(Math.PI / 2), st, -2.9, 0, 0); const pr = new THREE.Group(); pr.position.x = -3.35; g.add(pr); [0, 1, 2].forEach(i => { const b = add(pr, new THREE.BoxGeometry(.03, .5, .1), br); b.rotation.x = i * Math.PI / 1.5; }); g.userData = { prop: pr }; return g; }
     /* ---------------- air-raid / factory siren on a pole ---------------- */
     function sirenPole() { const g = new THREE.Group(), P = std('#6a6c6a', .5, .3), dk = std('#2a2a2a', .6); add(g, cyl(.12, 7, 'y', 8, .16), painted('#6a5a4a'), 0, 3.5, 0);
@@ -3087,10 +3542,11 @@
       const fin = plate([[-12.5, 0], [-15.8, 6.4], [-18.4, 6.4], [-17.6, 0]], .3, .08); add(g, fin, white, 0, 4.4, 0);
       [-1, 1].forEach(k => { const st = plate([[-15.4, .3], [-17.4, 5.6], [-18.6, 5.6], [-18.4, .3]].map(([x, z]) => [x, z * k]), .16, .05); st.rotateX(Math.PI / 2); add(g, st, white, 0, 10.75, 0); });
       // gear: nose + two mains
-      merged(g, [[14.2, 0], [-1.2, 2.6], [-1.2, -2.6]].flatMap(([x, z]) => [at(cyl(.08, 1.9, 'y', 8), x, 1.05, z)]), metal);
-      merged(g, [[14.2, .18], [14.2, -.18], [-1.2, 2.45], [-1.2, 2.85], [-1.2, -2.45], [-1.2, -2.85]].map(([x, z]) => at(cyl(.42, .28, 'z', 16), x, .42, z)), rubber);
+      const gr1 = merged(g, [[14.2, 0], [-1.2, 2.6], [-1.2, -2.6]].flatMap(([x, z]) => [at(cyl(.08, 1.9, 'y', 8), x, 1.05, z)]), metal);
+      const gr2 = merged(g, [[14.2, .18], [14.2, -.18], [-1.2, 2.45], [-1.2, 2.85], [-1.2, -2.45], [-1.2, -2.85]].map(([x, z]) => at(cyl(.42, .28, 'z', 16), x, .42, z)), rubber);
+      g.userData.gear = [gr1, gr2].filter(Boolean); g.userData.setGear = on => g.userData.gear.forEach(m => m.visible = on);
       if (o.dc10) { add(g, nac.clone().scale(1.2, 1.2, 1.2), white, -16.6, 7.6, 0); }
       g.userData.door = g.getObjectByName('door'); return g; }
-    return { dc9, whiskey, v2, saturnV, gantryCrane, steamLoco, flatWagon, camoNet, warship, warshipV1, greatSeal, greatSealV1, ekranoplan, ekranoplanV1, tunnel, cableTap, railGun, railGunV1, turtleSub, turtleSubV1, searchlight, searchlightV1, aaGun, aaGunV1, netCutter, radome, desk, periscope, torpedo, sirenPole, dazzleTex, stealthJetV1, pelicanBomb, skinnerBox, shell25, ammoCrate, abbeyRuins, cargoShip, portCrane, container, pickup60s, pickup60sV1, pickupUS, kombi, compactVan, sr71, jetTanker, iceBlock, iceCarrier, iceCarrierV1, protoHut, gameBoard, silkMap, printPress, parcel, pentagonBld, watchtower, barbedFence, u2, airliner, suburbHouse, streetLamp, hangar, bat, batV1, batCanister, fuelTank, barracks, dentalChair, classicBuilding, loftGeo, plate, stealthJet, samMissile, samLauncher, radarVan, mainframe, shelter, parachute, cipherSculpture, archiveShelf, gavel, flag, galleon, galleonV1, nutmeg, nutmegV1, balance, dutchHouse, windmill, skyscraper, skyscraperV1, oldCannon, truck30s, lewisGun, homestead, windpump, wheatClump, drillShip, drillShipV1, trawler, trawlerV1, submarine, submarineV1, claw, clawV1, stiltHouse, tent, helicopter, patrolBoat, patrolBoatV1, loudspeaker, reelRecorder, palm, jungleTree, fern, wheel, plane, dozer, compressor, fieldGun, gun25pdr, emu, pigeon, chicken, frozenChicken, bear, bearV2, bearSoft, landingCraft, winch, beachHut, umbrella, deckChair, rodGeo, stripeTex };
+    return { dog, helicopterV1, compactVanV1, torpedoV1, cruiser1896, cipherSculptureV1, u2V1, sr71V1, dc9, whiskey, v2, saturnV, gantryCrane, steamLoco, flatWagon, camoNet, warship, warshipV1, greatSeal, greatSealV1, ekranoplan, ekranoplanV1, tunnel, cableTap, railGun, railGunV1, turtleSub, turtleSubV1, searchlight, searchlightV1, aaGun, aaGunV1, netCutter, radome, desk, periscope, torpedo, sirenPole, dazzleTex, stealthJetV1, pelicanBomb, skinnerBox, shell25, ammoCrate, abbeyRuins, cargoShip, portCrane, container, pickup60s, pickup60sV1, pickupUS, kombi, compactVan, sr71, jetTanker, iceBlock, iceCarrier, iceCarrierV1, protoHut, gameBoard, silkMap, printPress, parcel, pentagonBld, watchtower, barbedFence, u2, airliner, suburbHouse, streetLamp, hangar, bat, batV1, batCanister, fuelTank, barracks, dentalChair, classicBuilding, loftGeo, plate, stealthJet, samMissile, samLauncher, radarVan, mainframe, shelter, parachute, cipherSculpture, archiveShelf, gavel, flag, galleon, galleonV1, nutmeg, nutmegV1, balance, dutchHouse, windmill, skyscraper, skyscraperV1, oldCannon, cashBlock, jumboJet, sedan30s, truck30s, lewisGun, homestead, windpump, wheatClump, drillShip, drillShipV1, trawler, trawlerV1, submarine, submarineV1, claw, clawV1, stiltHouse, tent, helicopter, patrolBoat, patrolBoatV1, loudspeaker, reelRecorder, palm, jungleTree, fern, wheel, plane, dozer, compressor, fieldGun, gun25pdr, emu, pigeon, chicken, frozenChicken, bear, bearV2, bearSoft, landingCraft, winch, beachHut, umbrella, deckChair, rodGeo, stripeTex };
   };
 })(typeof window !== 'undefined' ? window : globalThis);

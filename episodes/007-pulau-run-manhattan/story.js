@@ -1,5 +1,6 @@
 // 007 — Pulau Run ditukar Manhattan (Treaty of Breda, 1667). Banda Sea, galleons, New Amsterdam → Manhattan.
 //@@SET
+const NOTXT=()=>{const g=new THREE.Group();g.userData.noFit=1;return g}; /* [uji] teks dibuang demi layar bersih */
 CINE={light:{sun:1.6,hemi:.5,fill:.85,el:[10,24],exp:1.1},bloom:{amt:.45,th:1},grade:{split:.5,warm:.5,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.4,cool:.35},flash:'#ffe2b0',noHookFlash:true};
 ENVOPT={particles:'leaves',birds:6,wind:1,clouds:false,_cn:18};
 TOWN.forEach(o=>o.visible=false);
@@ -24,6 +25,11 @@ function isle(o){const {rx,rz,h,seed=1}=o,sq=o.sq||2,plat=o.plat??.5,pads=o.pads
   const m=mesh(g,new THREE.MeshStandardMaterial({map:rep(TX.grass,rx/3,rz/3),vertexColors:true,roughness:.95}),false,true);m.userData.noclip=1;
   const grp=new THREE.Group();grp.add(m);grp.userData.H=H;return grp}
 const RUN=V(0,0,0);const runIs=island(15,4.6,{seed:3,pads:[[2,4,6.2,4]],plat:.42});runIs.position.copy(RUN);scene.add(runIs);
+// ---- garis ukur panjang pulau (size): batang kuning ujung-ke-ujung tumbuh dari tengah di kata "tiga" ----
+const DIM=new THREE.Group();DIM.position.set(0,6,13.5);scene.add(DIM);DIM.visible=false;{const yb=new THREE.MeshBasicMaterial({color:'#ffd21f',toneMapped:false,fog:false,depthTest:false}),bk=new THREE.MeshBasicMaterial({color:'#1b1519',toneMapped:false,fog:false,depthTest:false});
+ const bar=new THREE.Group();bar.add(mesh(new THREE.BoxGeometry(1,.1,.55),yb));bar.add(mesh(new THREE.BoxGeometry(1,.05,1.05).translate(0,-.06,0),bk));bar.name='bar';DIM.add(bar);
+ [-1,1].forEach(k=>{const e=new THREE.Group();e.add(mesh(new THREE.BoxGeometry(.55,.1,3.2),yb));e.add(mesh(new THREE.BoxGeometry(1.05,.05,3.7).translate(0,-.06,0),bk));e.name='e'+k;DIM.add(e)})
+ DIM.traverse(m=>{if(m.isMesh)m.renderOrder=m.material===yb?11:10})}
 {const r=rng(707),palms=[],trees=[];for(let i=0;i<26;i++){const a=r()*6.28,d=4+r()*8;if(Math.hypot(Math.cos(a)*d-2,Math.sin(a)*d-4)<7)continue;{const x=Math.cos(a)*d,z=Math.sin(a)*d;(i%2?palms:trees).push([x,runIs.userData.H(x,z)-.05,z,r()*6,.6+r()*.3])}}
   scatter(PK.palm(7),palms);scatter(PK.jungleTree(6,{leaf:'#3f8a46'}),trees)}
 const volcano=new THREE.Group();{const g=new THREE.CylinderGeometry(4,26,30,32,8,true);const p=g.attributes.position;for(let i=0;i<p.count;i++){const y=p.getY(i);const n=1+Math.sin(Math.atan2(p.getZ(i),p.getX(i))*7)*.05;p.setX(i,p.getX(i)*n);p.setZ(i,p.getZ(i)*n)}g.computeVertexNormals();
@@ -78,13 +84,7 @@ const treatyCard=cardMesh(440,580,1.8,(g,s)=>{const k=s.k||0;g.beginPath();g.rou
   g.fillStyle='rgba(27,21,25,.45)';for(let i=0;i<7;i++)g.fillRect(64,210+i*26,312-(i%3)*40,8);
   g.font='800 24px Poppins, Arial';g.fillStyle='#21468b';g.fillText('RUN → BELANDA',220,430);g.fillStyle='#c8102e';g.fillText('MANHATTAN → INGGRIS',220,466);
   if(k>0){g.globalAlpha=Math.min(1,k*2);g.beginPath();g.arc(330,510,34,0,7);g.fillStyle='#b3262c';g.fill();g.lineWidth=6;g.strokeStyle='#1b1519';g.stroke();g.globalAlpha=1}});
-const priceCard=cardMesh(520,420,1.8,(g,s)=>{const k=s.k||0;cardPaper(g,520,420);g.fillStyle='#1b1519';g.font='900 32px Poppins, Arial';g.fillText('HARGA PALA',40,70);
-  g.strokeStyle='rgba(27,21,25,.25)';g.lineWidth=3;for(let i=0;i<4;i++){g.beginPath();g.moveTo(40,110+i*70);g.lineTo(480,110+i*70);g.stroke()}
-  g.strokeStyle='#e23b2e';g.lineWidth=10;g.lineJoin='round';g.beginPath();const pts=[[40,120],[120,110],[190,125],[260,118],[330,170],[400,280],[470,360]];const n=Math.max(2,Math.round(k*pts.length));pts.slice(0,n).forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.stroke()});
-const stockCard=cardMesh(560,460,2.0,(g,s)=>{const k=s.k||0;cardPaper(g,560,460);g.fillStyle='#1b1519';g.font='900 28px Poppins, Arial';g.fillText('SAHAM RINTISAN',40,64);
-  g.strokeStyle='#2fa05a';g.lineWidth=10;g.beginPath();const n=Math.max(2,Math.round(Math.min(1,k*1.6)*8));for(let i=0;i<n;i++){const x=50+i*28,y=330-Math.pow(i/7,2.4)*230;i?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();
-  if(k>.5){g.font='900 60px Poppins, Arial';g.fillText('⇄',300,260)}if(k>.55){g.save();g.translate(430,300);g.fillStyle='#c9a46a';g.beginPath();g.moveTo(-60,60);g.lineTo(60,60);g.lineTo(50,-40);g.quadraticCurveTo(0,-70,-50,-40);g.closePath();g.fill();g.lineWidth=6;g.stroke();g.fillStyle='#1b1519';g.font='800 20px Poppins, Arial';g.textAlign='center';g.fillText('BUMBU',0,20);g.restore()}});
-[treatyCard,priceCard,stockCard].forEach(c=>{c.visible=false;scene.add(c)});
+const priceCard=new THREE.Group(); /* [uji] kartu tak terpakai */ const stockCard=new THREE.Group(); /* [uji] kartu tak terpakai */ [treatyCard,priceCard,stockCard].forEach(c=>{c.visible=false;scene.add(c)});
 makeMist([{c:V(0,0,-160),r:[300,50],n:22,s:[40,80],y:[1,8],op:.28},{c:V(200,0,-60),r:[600,300],n:22,s:[60,120],y:[70,110],op:.4,drift:3}],{seed:7});
 const DK=DIO.clone().add(V(.6,1.0,15));   /* top of the stage deck */
 // ---- treaty: a signing desk on the deck, the treaty on it, a wax seal comes down ----
@@ -108,12 +108,54 @@ const sap=new THREE.Group();{sap.add(mesh(new THREE.CylinderGeometry(.35,.25,.5,
   const lm=new THREE.MeshStandardMaterial({color:'#2f6a2c',roughness:.35,side:THREE.DoubleSide}),lm2=new THREE.MeshStandardMaterial({color:'#4f8a3c',roughness:.4,side:THREE.DoubleSide});
   for(let i=0;i<11;i++){const y=.62+i*.085,a=i*2.4,l=mesh(lg,i%3?lm:lm2);l.position.set(Math.cos(a)*.03,y,Math.sin(a)*.03);l.rotation.set(-1.05+i*.03,a,0,'YXZ');l.scale.setScalar(.75+((i*7)%5)*.08-i*.02);sap.add(l)}
   sap.add(mesh(new THREE.CylinderGeometry(.33,.33,.04,14).translate(0,.48,0),new THREE.MeshStandardMaterial({color:'#3a2a1e',roughness:1})));sap.add(mesh(new THREE.TorusGeometry(.34,.04,6,16).rotateX(Math.PI/2).translate(0,.5,0),new THREE.MeshStandardMaterial({color:'#9a8058',roughness:1})));scene.add(sap)}
-Object.assign(Y,{breda:makeYear('BREDA 1667'),crash:makeYear('HARGA RUNTUH'),stk:makeYear('SAHAM ↗'),pala:makeYear('1 KARUNG PALA'),abad:makeYear('ABAD 17'),run:makeYear('PULAU RUN'),km:makeYear('3 KM'),y64:makeYear('1664'),na:makeYear('NIEUW AMSTERDAM'),y67:makeYear('1667')});
+Object.assign(Y,{breda:NOTXT(),crash:NOTXT(),stk:NOTXT(),pala:NOTXT(),abad:makeYear('ABAD 17'),run:makeYear('PULAU RUN'),km:NOTXT(),y64:NOTXT(),na:makeYear('NIEUW AMSTERDAM'),y67:NOTXT()});
 //@@STORY
 MUSIC_MODE='march';PRESET_B='golden';
 const PROPER=new Set(['belanda','new','york','maluku','banda','voc','inggris','pulau','run','nieuw','amsterdam','breda','manhattan','perjanjian','kepulauan']);
 const FIX={'fe':'V','se':'C','nyu':'New','niu':'Nieuw','menhetten':'Manhattan'};
 const t_hookEnd=A('abad');
+// @@EXPOSURE — exposure sheet (tools/exposure.mjs; ditulis ulang otomatis, jangan diedit manual)
+// id | Narasi → Layar | Aksi | Suara | Kamera | Subjek | Momen puncak
+// h1 | "Belanda pernah menukar Nyu York..." → 'menukar' = dioMan | flash-forward | whoosh | O(DIO,[-4,3,30],[-2,4,20],[-6,5,0]) fov44 | dioMan | 0.84s
+// h2 | "demi satu pulau kecil" → 'kecil' = dioRun | cerita | whoosh,thud | V(DIO.x+lerp(8,-8,w),Math.sin(Math.PI*w)*3,DIO.z fov42 | dioRun | 3.04s
+// h3 | "di Maluku." → Opa | opa | pop | O(DIO,[3.2,1.7,19],[2.9,1.7,18.6],[.6,1.8,15]) fov40 | Opa | -
+// spice | "Abad ke-17, pala lebih" → 'pala' = nut | cerita | timpani | O(SHOW,[5,4.6,8.5],[4.4,4.4,7.6],[0,3.8,0]) fov36 | nut | 5.68s
+// gold | "berharga dari emas." → 'emas' = bal | glide | clang | O(SHOW,[10.5,3.6,8.5],[10,3.5,7.8],[6,3.0,0]) fov40 | bal | 7.28s
+// banda1 | "Dan pala hanya tumbuh di" → 'tumbuh' = BX([-40,0,-60],[20,20,1… | cerita | - | P3([60,40,90],[50,36,80],sp) fov50 | BX([-40,0,-60],[20,20,1… | 9.12s
+// banda2 | "Kepulauan Banda." → 'banda' = BX([-60,0,-70],[-20,25,… | glide | whoosh | P3([30,6,50],[26,6,46],sp) fov46 | BX([-60,0,-70],[-20,25,… | 10.08s
+// voc1 | "Belanda lewat Fe O Se ingin" → 'fe' = dutchShips[0] | cerita | timpani | P3([60,4,40],[55,4,36],sp) fov44 | dutchShips[0] | 11.68s
+// voc2 | "menguasai semuanya." → 'menguasai' = merchant | cerita | - | V(16,4.5,16) fov30 | merchant | 12.68s
+// eng1 | "Masalahnya, Inggris" → 'inggris' = engShip | cerita | pop | P3([-30,3,34],[-27,3,31],sp) fov44 | engShip | 15.16s
+// eng2 | "memegang satu pulau mungil:" → 'memegang' = captain | glide | - | P3([10,6.5,17],[9,6.4,16],sp) fov42 | captain | 15.52s
+// run | "Pulau Run." → 'run' = Y.run | cerita | timpani | P3([-30,24,40],[-24,20,34],sp) fov46 | Y.run | 17.60s
+// size | "Panjangnya cuma sekitar tiga kilometer." → 'kilometer' = runIs | cerita | pop | V(0,70,1) fov44 | runIs | 19.76s
+// battle | "Perebutannya berdarah." → 'berdarah' = engShip | cerita | thud | P3([-6,3,30],[-4,3.4,28],sp) fov44 | engShip | 21.44s
+// dark1 | "Penduduk asli Banda menjadi" → 'penduduk' = VIL | cerita | wail | P3([70,8,-16],[66,7,-20],sp) fov44 | VIL | 22.32s
+// dark2 | "korban kekerasan Fe O Se yang brutal." → 'kekerasan' = VIL | glide | - | P3([60,5,-28],[59,5,-30],sp) fov38 | VIL | 24.24s
+// dark3 | "Sejarah kelam yang tidak boleh dilupakan." → Opa | opa | - | P3([61.5,5.7,-26],[61.2,5.7,-26.4],sp) fov40 | Opa | -
+// world | "Di belahan dunia lain," → 'dunia' = naLand | cerita | whoosh | P3([NA.x-60,40,80],[NA.x-50,35,70],sp) fov48 | naLand | 29.52s
+// na1 | "tahun 1664," → '1664' = naLand | glide | timpani | O(NA,[-30,14,46],[-26,12,42],[0,6,0]) fov46 | naLand | 30.56s
+// capture | "Inggris merebut koloni Belanda bernama" → 'merebut' = naFort | cerita | thud | O(NA,[-12,5,52],[-9,5.2,48],[14,5,14]) fov44 | naFort | 32.64s
+// na2 | "Niu Amsterdam." → 'amsterdam' = Y.na | cerita | - | O(NA,[14,4,28],[13,4.2,26],[10,8,8]) fov42 | Y.na | 34.64s
+// y67 | "Lalu tahun 1667," → '1667' = NAH | cerita | timpani | O(NA,[0,18,60],[0,16,54],[0,8,0]) fov46 | NAH | 36.24s
+// treaty | "Perjanjian Breda." → 'breda' = TD | cerita | thud,stamp | ToWorld(V(0,.82,0)) fov40 | TD | 38.56s
+// keep1 | "Masing-masing mempertahankan yang sudah dipeg…" → 'mempertahankan' = dioMan,dioRun | glide | - | O(DIO,[0,12,24],[0,11,22],[0,2,0]) fov46 | dioMan,dioRun | 39.84s
+// keep2 | "Belanda dapat Run," → 'run' = dioRun | cerita | pop | O(DIO,[15,5,13],[14,5,12],[8,2.5,0]) fov40 | dioRun | 42.32s
+// keep3 | "Inggris dapat Menhetten." → 'menhetten' = dioMan | cerita | - | O(DIO,[-22,12,24],[-20,11,22],[-8,6,0]) fov40 | dioMan | 43.68s
+// mono | "Untungnya bagi Belanda, monopoli pala aman." → 'monopoli' = merchant | cerita | clang | P3([16,4.5,16],[16.6,4.5,15.4],sp) fov30 | merchant | 45.92s
+// smug1 | "Sialnya... bibit pala diselundupkan," → 'bibit' = sap | cerita | click | P3([-25,5.5,27],[-24,5.4,26],sp) fov38 | sap | 48.64s
+// smug2 | "ditanam di koloni lain," → 'ditanam' = sap | cerita | - | P3([-6,6.2,12],[-6.4,6,11.4],sp) fov38 | sap | 50.29s
+// crash | "dan harganya runtuh." → 'runtuh' = bal | cerita | thud,creak,clang | O(SHOW,[11.5,3.6,8.5],[10.8,3.4,7.8],[6,2.4,0]) fov44 | bal | 52.40s
+// stock1 | "Bayangkan menukar saham perusahaan rintisan..." → Opa | opa · glide | pop,tick | O(DIO,[1.45,1.9,21.8],[1.45,1.9,21.2],[1.45,1.6, fov46 | Opa | -
+// stock2 | "demi satu karung bumbu dapur." → Opa | opa | - | O(DIO,[2.2,1.8,19.6],[2.1,1.8,19.2],[1.65,1.45,1 fov40 | Opa | -
+// today1 | "Hari ini, Menhetten jadi" → 'menhetten' = SKY | cerita | whoosh | O(NA,[-40,10,60],[-34,12,54],[0,20,0]) fov48 | SKY | 58.76s
+// today2 | "pusat keuangan dunia." → 'keuangan' = SKY | cerita | - | O(NA,[10,3,40],[8,5,36],[0,30,0]) fov50 | SKY | 59.92s
+// quiet | "Run? Tetap pulau sunyi penghasil pala." → 'sunyi' = runIs | cerita | pop,whoosh | P3([14,8,24],[12,8.4,22],sp) fov44 | runIs | 62.32s
+// final1 | "Karena kadang, harga" → Opa | opa | - | O(DIO,[2.8,1.8,19.8],[2.6,1.8,19.4],[.6,1.7,15]) fov40 | Opa | -
+// final2 | "sesuatu..." → Opa | opa · glide | - | O(DIO,[1.6,1.8,18.2],[1.5,1.8,17.9],[.6,1.8,15]) fov36 | Opa | -
+// final3 | "tergantung zamannya." → Opa | opa | - | HOSTCAM (Opa) | Opa | -
+// end | "" | penutup | - | - | - | -
+// @@EXPOSURE-END
 const S=[[0,'h1'],[A('demi',1),'h2'],[A('di',1),'h3'],
   [A('abad'),'spice'],[A('berharga'),'gold'],[A('dan',1),'banda1'],[A('kepulauan'),'banda2'],[A('belanda',2),'voc1'],[A('menguasai'),'voc2'],
   [A('masalahnya'),'eng1'],[A('memegang'),'eng2'],[A('pulau',3),'run'],[A('panjangnya'),'size'],[A('perebutannya'),'battle'],
@@ -122,9 +164,10 @@ const S=[[0,'h1'],[A('demi',1),'h2'],[A('di',1),'h3'],
   [A('masing-masing'),'keep1'],[A('belanda',4),'keep2'],[A('inggris',3),'keep3'],[A('untungnya'),'mono'],
   [A('sialnya'),'smug1'],[A('ditanam'),'smug2'],[A('dan',2),'crash'],[A('bayangkan'),'stock1'],[A('demi',2),'stock2'],
   [A('hari'),'today1'],[A('pusat'),'today2'],[A('run',3),'quiet'],[A('karena'),'final1'],[A('sesuatu'),'final2'],[A('tergantung'),'final3'],[END+5,'end']];
+const FLASH_FWD=['h1']; // hook = klimaks: Manhattan ditukar dengan Pulau Run
 const HOST_SHOTS=['h3','dark3','stock1','stock2','final1','final2','final3'];
-const GLIDE={gold:0.8,dark2:0.8,keep1:0.8,stock1:0.8,final2:0.8};
-CAP_HIDE.push([A('abad'),A('ke-17',1,true)],[A('pulau',3),A('run',1,true)],[A('tiga'),A('kilometer',1,true)],[A('tahun',1),A('1664',1,true)],[A('nieuw'),A('amsterdam',1,true)],[A('tahun',2),A('1667',1,true)]);
+const GLIDE={banda2:.8,eng2:.6,na1:.7,gold:0.8,dark2:0.8,keep1:0.8,stock1:0.8,final2:0.8};
+CAP_HIDE.push([A('abad'),A('ke-17',1,true)],[A('pulau',3),A('run',1,true)],[A('nieuw'),A('amsterdam',1,true)]);
 const DIPS=[[A('penduduk'),'#000000',.3],[A('di',3),'#0b0d14',.3],[A('hari'),'#0b0d14',.3]];
 const IRIS=[[A('bayangkan'),.5],[A('karena'),.5]];
 const FLASHES=[];
@@ -135,7 +178,7 @@ function rig(t){
   const O=(o,a,b,l)=>{r.pos=P3([o.x+a[0],a[1],o.z+a[2]],[o.x+b[0],b[1],o.z+b[2]],sp);r.look=V(o.x+l[0],l[1],o.z+l[2])};
   switch(s.id){
     case 'h1': O(DIO,[-4,3,30],[-2,4,20],[-6,5,0]);r.fov=44;r.creep=.004;break;
-    case 'h2': O(DIO,[0,10,26],[0,12,24],[0,2,0]);r.fov=48;break;
+    case 'h2': {const w=smoother(seg(t,s.t0+.2,s.t1-.1)),R=V(DIO.x+lerp(8,-8,w),Math.sin(Math.PI*w)*3,DIO.z);r.pos=V(DIO.x+lerp(4,-4,w)*.5,R.y+4.5,DIO.z+15);r.look=R.clone().add(V(0,1.2,0));r.fov=42}break;break;
     case 'h3': O(DIO,[3.2,1.7,19],[2.9,1.7,18.6],[.6,1.8,15]);r.fov=40;r.dof=.5;r.focus=V(DIO.x+.6,1.5,15);break;
     case 'spice': O(SHOW,[5,4.6,8.5],[4.4,4.4,7.6],[0,3.8,0]);r.fov=36;r.preset=1;r.pb='night';r.dof=.4;r.focus=V(SHOW.x,3.4,0);r.creep=.004;break;
     case 'gold': O(SHOW,[10.5,3.6,8.5],[10,3.5,7.8],[6,3.0,0]);r.fov=40;r.preset=1;r.pb='night';break;
@@ -146,7 +189,7 @@ function rig(t){
     case 'eng1': r.pos=P3([-30,3,34],[-27,3,31],sp);r.look=V(-14,6,16);r.fov=44;break;
     case 'eng2': r.pos=P3([10,6.5,17],[9,6.4,16],sp);r.look=V(2,7,4);r.fov=42;break;
     case 'run': r.pos=P3([-30,24,40],[-24,20,34],sp);r.look=V(0,3,0);r.fov=46;r.creep=0;break;
-    case 'size': r.pos=V(0,70,1);r.look=V(0,0,0);r.fov=44;r.creep=.003;break;
+    case 'size': r.pos=V(0,lerp(96,88,sp),1);r.look=V(0,0,0);r.fov=44;r.creep=0;break;
     case 'battle': r.pos=P3([-6,3,30],[-4,3.4,28],sp);r.look=V(-14,4,16);r.fov=44;r.roll=-4;break;
     case 'dark1': r.pos=P3([70,8,-16],[66,7,-20],sp);r.look=V(55,4,-40);r.fov=44;r.preset=1;r.pb='night';break;
     case 'dark2': r.pos=P3([60,5,-28],[59,5,-30],sp);r.look=V(55,5,-40);r.fov=38;r.preset=1;r.pb='night';break;
@@ -176,6 +219,25 @@ function rig(t){
   r.fov*=Math.max(.72,1-r.creep*lt*FPS);
   return {...r,shot:s};
 }
+
+// Narasi → Layar (STANDAR 001)
+const BX=(a,b)=>()=>[a,b];
+const SUBJ={
+  h1:{say:'menukar',at:subjBox(dioMan)}, h2:{say:'kecil',at:subjBox(dioRun)}, spice:{say:'pala',at:subjBox(nut)}, gold:{say:'emas',at:subjBox(bal)},
+  banda1:{say:'tumbuh',at:BX([-40,0,-60],[20,20,10])}, banda2:{say:'banda',at:BX([-60,0,-70],[-20,25,-30])}, voc1:{say:'fe',at:subjBox(dutchShips[0])}, voc2:{say:'menguasai',at:subjBox(merchant)},
+  eng1:{say:'inggris',at:subjBox(engShip)}, eng2:{say:'memegang',at:subjBox(captain)}, run:{say:'run',at:subjBox(Y.run)}, size:{say:'kilometer',at:subjBox(runIs)}, battle:{say:'berdarah',at:subjBox(engShip)},
+  dark1:{say:'penduduk',at:subjBox(...VIL)}, dark2:{say:'kekerasan',at:subjBox(...VIL)}, world:{say:'dunia',at:subjBox(naLand)}, na1:{say:'1664',at:subjBox(naLand)}, capture:{say:'merebut',at:subjBox(naFort)},
+  na2:{say:'amsterdam',at:subjBox(Y.na)}, y67:{say:'1667',at:subjBox(NAH)}, treaty:{say:'breda',at:subjBox(TD)}, keep1:{say:'mempertahankan',at:subjBox(dioMan,dioRun)}, keep2:{say:'run',n:2,at:subjBox(dioRun)},
+  keep3:{say:'menhetten',at:subjBox(dioMan)}, mono:{say:'monopoli',at:subjBox(merchant)}, smug1:{say:'bibit',at:subjBox(sap)}, smug2:{say:'ditanam',at:subjBox(sap)}, crash:{say:'runtuh',at:subjBox(bal)},
+  today1:{say:'menhetten',n:2,at:subjBox(SKY)}, today2:{say:'keuangan',at:subjBox(SKY)}, quiet:{say:'sunyi',at:subjBox(runIs)},
+};
+// QA_OK — ditinjau 6 Des 2026 (contact sheet + frame CAM): temuan qa-clip ini sengaja/positif palsu.
+//   PROP/CHAR = kotak-batas grup yang bertumpuk (deret kendaraan, bangunan latar, benda di dalam tenda/ruang, benda parkir di y −200)
+//   CAM = kamera di dalam kotak-batas grup besar (interior sengaja: tenda, kabin, terowongan; atau grup latar), frame dicek bersih
+//   EDGE = figuran di tepi frame pada shot rapat, bukan subjek
+const QA_OK={'*':["PROP Group@0,6,14 × galleon@-14,-0,16", "CAM  in galleon@-14,-0,16", "CHAR char:dutch17 menembus galleon@24,-0,4", "CHAR char:english17 menembus Group@2,4,4", "CHAR char:english17 menembus galleon@-14,-0,16", "PROP Group@0,0,0 × Group@0,0,0", "PROP Group@0,0,0 × Group@2,4,4", "PROP Group@598,3,0 × Group@602,3,0", "PROP Group@601,3,0 × Group@599,3,0", "PROP galleon@-14,-0,16 × Group@-16,2,16", "PROP galleon@24,-0,4 × galleon@33,-0,11", "PROP galleon@27,-0,6 × galleon@36,-0,13", "PROP galleon@33,-0,11 × galleon@42,-1,18", "PROP galleon@36,-0,13 × galleon@45,-0,20"]};
+// LIGHT_FIX — cahaya terbaca per shot (tools/qa-light.mjs --fix): key = lampu lembut dari kamera, exp = pengali eksposur
+const LIGHT_FIX={today1:{key:0.8,exp:1},today2:{key:0.8,exp:1},eng2:{key:1.4,exp:1}};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>S.whoosh(w)],[A('demi',1)+.4,(S,w)=>{S.whoosh(w);S.thud(w+.3,.6)}],[A('di',1),(S,w)=>S.pop(w)],[t_hookEnd-.05,(S,w)=>S.whoosh(w)],[A('ke-17'),(S,w)=>S.timpani(w)],
@@ -246,6 +308,7 @@ function ambience0(t){return{engine:0,strain:0}}
   // 3D text
   pop3D(Y.abad,t,A('abad'),[SHOW.x,6.4,0],1.0,0,sid==='spice');
   pop3D(Y.run,t,A('pulau',3),[0,12,0],2.4,0,sid==='run');
+  DIM.visible=sid==='size';if(DIM.visible){const k=smoother(seg(t,A('tiga')-.15,A('kilometer')+.1)),L=14.2*k;DIM.getObjectByName('bar').scale.x=Math.max(.001,2*L);DIM.getObjectByName('e-1').position.x=-L;DIM.getObjectByName('e1').position.x=L;DIM.getObjectByName('e-1').visible=DIM.getObjectByName('e1').visible=k>.02}
   pop3D(Y.km,t,A('tiga'),[0,18,0],2.6,0,sid==='size');
   pop3D(Y.y64,t,A('1664'),[NA.x,18,NA.z],2.6,0,sid==='na1');
   pop3D(Y.na,t,A('nieuw'),[NA.x+10,14,NA.z+8],1.4,0,sid==='na2');

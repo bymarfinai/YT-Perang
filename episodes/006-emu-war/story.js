@@ -1,5 +1,6 @@
 // 006 — The Emu War (Western Australia, 1932). Golden wheat country, a 1930s truck, Lewis guns, very fast birds.
 //@@SET
+const NOTXT=()=>{const g=new THREE.Group();g.userData.noFit=1;return g}; /* [uji] teks dibuang demi layar bersih */
 CINE={light:{sun:1.7,hemi:.5,fill:.85,el:[12,26],exp:1.1},bloom:{amt:.4,th:1},grade:{split:.5,warm:.55,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.4,cool:.3},flash:'#ffe2b0',noHookFlash:true};
 DIRECT={antic:true,eye:1};   // arahan DIRECT (STYLE-GUIDE §23), diuji 4 Des 2026
 ENVOPT={particles:'dust',birds:5,wind:1.2,clouds:false};
@@ -28,6 +29,13 @@ const gunPos=V(3.4,.72,-1.0);
 const crates=new THREE.Group();{barang('peti-tumpuk',{parent:crates,seed:61});
   barang('peti-kecil',{parent:crates,pos:[1.95,0,.35],ry:.5,seed:64});barang('tong',{parent:crates,pos:[-.85,0,.3],seed:65});
   crates.position.set(2.2,0,.2);scene.add(crates)}
+// ---- tumpukan amunisi (ammo): ±10.000 butir = 6 peti .303 Australia (1 peti = 1.600 butir, AWM), jatuh satu per satu; peti teratas terbuka berisi selongsong kuningan ----
+const AMO=new THREE.Group();AMO.position.set(2.35,0,.15);AMO.rotation.y=.35;scene.add(AMO);AMO.visible=false;
+const AMC=[[0,0],[1,0],[0,1],[1,1],[0,2],[1,2]].map(([c,r])=>{const k=PK.ammoCrate({color:'#7a6a40'});k.position.set(-.39+c*.78,r*.345,0);k.userData.y0=r*.345;AMO.add(k);return k});
+{const lid=AMC[5].children.find(m=>m.geometry&&m.geometry.parameters&&m.geometry.parameters.height===.04);if(lid){lid.position.set(-.05,.52,-.2);lid.rotation.x=-1.1}
+ const br=new THREE.InstancedMesh(new THREE.CylinderGeometry(.006,.006,.078,6),new THREE.MeshStandardMaterial({color:'#e6b44c',roughness:.35,metalness:.35,emissive:'#6a4410',emissiveIntensity:.5}),120),q=new THREE.Object3D();
+ for(let i=0;i<120;i++){q.position.set(-.33+(i%20)*.034,.315+((i*7)%3)*.004,-.17+Math.floor(i/20)*.068);q.rotation.set(0,0,0);q.updateMatrix();br.setMatrixAt(i,q.matrix)}AMC[5].add(br)}
+
 /* set dressing (Forma kit) in the gun clearing: fuel drums, jerrycans, a sack */
 barang('drum-olive',{pos:[6.7,0,-3.3],seed:71});barang('drum-merah',{pos:[7.25,0,-2.75],ry:.7,seed:72});barang('jerigen',{pos:[6.35,0,-2.55],ry:.3,seed:73});barang('jerigen',{pos:[6.75,0,-2.3],ry:-.4,seed:74});barang('karung-rebah',{pos:[1.3,0,-3.2],ry:.4,seed:75});
 const casingsList=[];{const r=rng(66);for(let i=0;i<220;i++)casingsList.push([4.3+(r()-.5)*1.4,.03,-.6+(r()-.5)*1.0,r()*6,1])}
@@ -56,22 +64,54 @@ const henX=t=>lerp(-1.2,7,smoother(seg(t,A('halaman')-.2,A('desember')))),ftX=t=
 // ---- field desk with the official report (report) ----
 const RDESK=PK.desk();RDESK.position.set(1.05,0,4.7);RDESK.rotation.y=-.25;scene.add(RDESK);RDESK.visible=false;
 // ---- effect cards ----
-const yardCard=cardMesh(560,460,2.1,(g,s)=>{const k=s.k||0;cardPaper(g,560,460,'#fbf4e4');g.fillStyle='#8fc46a';g.fillRect(40,260,480,150);
-  g.save();g.translate(150+k*40,300);g.fillStyle='#f4f1ea';g.beginPath();g.ellipse(0,0,40,30,0,0,7);g.fill();g.lineWidth=6;g.strokeStyle='#1b1519';g.stroke();g.beginPath();g.arc(32,-30,16,0,7);g.fill();g.stroke();g.fillStyle='#e23b2e';g.beginPath();g.moveTo(26,-46);g.lineTo(34,-56);g.lineTo(40,-44);g.fill();g.fillStyle='#e8a23a';g.beginPath();g.moveTo(46,-30);g.lineTo(58,-26);g.lineTo(46,-22);g.fill();g.restore();
-  if(k>.25){const x=lerp(560,330,Math.min(1,(k-.25)*2));g.save();g.translate(x,300);g.fillStyle='#d9312a';g.beginPath();g.roundRect(-10,-70,220,90,10);g.fill();g.lineWidth=6;g.stroke();g.fillStyle='#bfe6ff';g.fillRect(10,-60,50,36);g.strokeRect(10,-60,50,36);
-    g.strokeStyle='#d8d0c0';g.lineWidth=8;g.beginPath();g.moveTo(80,-80);g.lineTo(200,-110);g.stroke();[30,160].forEach(wx=>{g.beginPath();g.arc(wx,26,22,0,7);g.fillStyle='#2b2628';g.fill();g.lineWidth=5;g.strokeStyle='#1b1519';g.stroke()});
-    if(k>.6){g.strokeStyle='#6fb7e8';g.lineWidth=10;g.beginPath();g.moveTo(-10,-50);g.quadraticCurveTo(-120,-140,-220,-10);g.stroke()}g.restore()}});
-const reportCard=cardMesh(420,560,1.7,(g,s)=>{const k=s.k||0;g.beginPath();g.roundRect(24,20,372,520,14);g.fillStyle='#f3e8cc';g.fill();g.lineWidth=8;g.strokeStyle='#1b1519';g.stroke();
-  g.fillStyle='#1b1519';g.textAlign='center';g.font='900 34px Poppins, Arial';g.fillText('LAPORAN',210,90);g.font='700 22px Poppins, Arial';g.fillText('OPERASI EMU · 1932',210,126);
-  g.fillStyle='rgba(27,21,25,.45)';for(let i=0;i<8;i++)g.fillRect(64,170+i*30,292-(i%3)*50,10);
-  if(k>0){g.save();g.translate(210,440);g.rotate(-.15);g.globalAlpha=Math.min(1,k*2);g.lineWidth=10;g.strokeStyle='#b3262c';g.strokeRect(-150,-44,300,88);g.fillStyle='#b3262c';g.font='900 46px Poppins, Arial';g.textBaseline='middle';g.fillText('DITARIK',0,4);g.restore()}});
-[yardCard,reportCard].forEach(c=>{c.visible=false;scene.add(c)});
-Object.assign(Y,{dit:makeYear('DITARIK'),y32:makeYear('1932'),n20:makeYear('20.000 EMU'),n10:makeYear('10.000 PELURU'),des:makeYear('DES 1932'),n986:makeYear('986 EMU'),n10b:makeYear('±10.000 PELURU'),p1:makeYear('10 PELURU'),p2:makeYear('PER EKOR')});
+const yardCard=new THREE.Group(); /* [uji] kartu tak terpakai */ const reportCard=new THREE.Group(); /* [uji] kartu tak terpakai */ [yardCard,reportCard].forEach(c=>{c.visible=false;scene.add(c)});
+Object.assign(Y,{dit:NOTXT(),y32:makeYear('1932'),n20:makeYear('20.000 EMU'),n10:NOTXT(),des:NOTXT(),n986:makeYear('986 EMU'),n10b:NOTXT(),p1:makeYear('10 PELURU'),p2:NOTXT()});
 //@@STORY
 MUSIC_MODE='comic';PRESET_B='desert';
 const PROPER=new Set(['australia','barat','mayor','meredith','lewis','desember']);
 const FIX={'meredit':'Meredith','luis':'Lewis'};
 const t_hookEnd=A('tahun');
+// @@EXPOSURE — exposure sheet (tools/exposure.mjs; ditulis ulang otomatis, jangan diedit manual)
+// id | Narasi → Layar | Aksi | Suara | Kamera | Subjek | Momen puncak
+// h1 | "Australia pernah perang lawan" → 'perang' = BX([-4,0,-10],[2,2.5,-5… | flash-forward | whoosh,squawk | P3([.5,1.1,2.2],[.4,1.05,1.6],sp) fov48 | BX([-4,0,-10],[2,2.5,-5… | 0.84s
+// h2 | "burung... dan" → 'burung' = gun | cerita | gun | P3([5.6,1.3,1.4],[5.3,1.3,1.0],sp) fov38 | gun | 1.48s
+// h3 | "kalah." → Opa | opa | clang,pop | P3([2.6,1.6,7.2],[2.4,1.6,6.8],sp) fov40 | Opa | -
+// y32 | "Tahun 1932," → '1932' = Y.y32 | cerita | timpani | P3([24,14,26],[20,12,22],sp) fov48 | Y.y32 | 3.56s
+// wa | "Australia Barat." → 'barat' = home | cerita | - | P3([-2,1.6,-14],[-3,1.8,-15],sp) fov46 | home | 5.88s
+// horde | "Sekitar dua puluh ribu emu menyerbu" → 'emu' = Y.n20 | glide | squawk | P3([4,2.4,-2],[4.5,2.6,-2.5],sp) fov46 | Y.n20 | 7.80s
+// crops | "ladang gandum para petani." → 'ladang' = BX([-9,0,-12],[-5,2,-8]) | cerita | squawk | P3([-1.5,1.5,-3.2],[-1.9,1.5,-3.7],sp) fov40 | BX([-9,0,-12],[-5,2,-8]) | 8.76s
+// gov | "Pemerintah mengirim tentara:" → 'tentara' = truck | cerita | whoosh | P3([-14,1.4,11],[-12,1.5,10.6],sp) fov44 | truck | 11.16s
+// major | "Mayor Meredit, dua anak buah," → 'mayor' = major | glide | pop | P3([2.4,1.7,8.6],[2.2,1.7,8.2],sp) fov40 | major | 12.04s
+// gun | "dua senapan mesin Luis, dan" → 'senapan' = gun | cerita | - | P3([5.2,1.1,.6],[5.0,1.1,.3],sp) fov34 | gun | 14.20s
+// ammo | "sepuluh ribu peluru." → 'peluru' = crates | glide | timpani | P3([4.4,1.6,2.6],[4.2,1.6,2.3],sp) fov40 | crates | 16.12s
+// b1 | "Pertempuran pertama:" → 'pertama' = BX([-6,0,-24],[6,2.5,-1… | glide | gun | P3([6.5,1.4,2.6],[6.3,1.4,2.2],sp) fov40 | BX([-6,0,-24],[6,2.5,-1… | 17.32s
+// far | "emu terlalu jauh," → 'jauh' = BX([-16,0,-66],[-4,3,-5… | cerita | - | V(3.6,2.6,-.6) fov12 | BX([-16,0,-66],[-4,3,-5… | 18.76s
+// scatter | "lalu kabur ke segala arah." → 'kabur' = BX([-20,0,-70],[0,2,-50… | cerita | squawk | P3([-10,22,-40],[-10,24,-42],sp) fov50 | BX([-20,0,-70],[0,2,-50… | 19.60s
+// b2 | "Pertempuran kedua:" → 'kedua' = gun | cerita | whoosh | P3([7.5,1.0,-.6],[7.2,1.0,-.9],sp) fov42 | gun | 21.48s
+// wait | "mereka menunggu sampai dekat." → 'menunggu' = BX([-8,0,-20],[0,2.5,-1… | glide | steps | P3([4.6,1.0,-.4],[4.5,1.0,-.6],sp) fov38 | BX([-8,0,-20],[0,2.5,-1… | 22.44s
+// jam | "Lalu senapannya macet." → 'macet' = gun | glide | steps | P3([4.8,1.3,.8],[4.6,1.3,.5],sp) fov36 | gun | 24.92s
+// truck1 | "Mereka coba menembak dari atas truk." → 'truk' = truck | cerita | whoosh |  | truck | 27.08s
+// truck2 | "Tapi jalannya bergelombang," → 'bergelombang' = truck | glide | thud,steps |  | truck | 28.32s
+// fast | "dan emu lebih cepat." → 'cepat' = truck | cerita | squawk,steps | V(tk.x+16,1.2,13) fov46 | truck | 29.96s
+// lucky | "Untungnya, tidak ada tentara yang terluka." → Opa | opa | pop,whoosh | P3([2.6,1.7,7.6],[2.4,1.7,7.2],sp) fov42 | Opa | -
+// sial | "Sialnya... setelah ribuan peluru," → 'ribuan' = casings | cerita | clang | P3([5.8,1.0,.9],[5.6,.9,.6],sp) fov36 | casings | 34.40s
+// many | "emu tetap menang jumlah." → 'jumlah' = BX([-10,0,-20],[-2,2.5,… | glide | squawk | P3([2,1.4,-4],[1.6,1.4,-4.6],sp) fov44 | BX([-10,0,-20],[-2,2.5,… | 36.52s
+// praise | "Meredit bahkan memuji mereka:" → 'memuji' = major | cerita | pop | P3([2.8,1.6,7.8],[2.6,1.6,7.4],sp) fov40 | major | 38.12s
+// army1 | "kalau punya pasukan selincah emu," → 'pasukan' = BX([-5,0,-18],[3,2.5,-1… | glide | timpani |  | BX([-5,0,-18],[3,2.5,-1… | 39.72s
+// army2 | "kita bisa melawan tentara mana pun." → 'melawan' = BX([-3,0,-18],[3,3,-10]) | cerita | - | P3([-3,1.2,-8],[-3.4,1.2,-8.4],sp) fov40 | BX([-3,0,-18],[3,3,-10]) | 41.64s
+// yard1 | "Bayangkan ngusir ayam di halaman..." → Opa | opa | pop,squawk,siren,engineProp | P3([3.6,1.55,14.2],[3.4,1.55,13.6],sp) fov44 | Opa | -
+// yard2 | "pakai mobil pemadam kebakaran." → 'pemadam' = FT | glide | whoosh,splash,steam,squawk | X(t) fov40 | FT | 46.08s
+// dec | "Desember 1932," → 'desember' = home | cerita | timpani | P3([20,10,24],[16,9,20],sp) fov46 | home | 47.48s
+// retreat | "pasukan ditarik pulang." → 'ditarik' = truck | cerita | - | P3([8,1.5,1],[7.6,1.5,.4],sp) fov44 | truck | 50.32s
+// report | "Laporan resmi:" → 'laporan' = RDESK | glide | pop | P3([2.9,1.9,8.2],[2.7,1.85,7.7],sp) fov40 | RDESK | 51.28s
+// n986 | "sembilan ratus delapan puluh enam emu," → 'sembilan' = Y.n986 | cerita | timpani | P3([4,2.2,-2],[4.2,2.4,-2.6],sp) fov46 | Y.n986 | 52.40s
+// n10k | "hampir sepuluh ribu peluru." → 'hampir' = crates | glide | timpani | P3([4.6,1.6,2.6],[4.4,1.8,2.2],sp) fov44 | crates | 54.60s
+// per | "Sekitar sepuluh peluru per ekor." → 'per' = Y.p1 | cerita | squawk,whoosh | P3([2.8,1.8,8],[2.6,1.8,7.4],sp) fov46 | Y.p1 | 57.64s
+// final1 | "Karena kadang, musuh paling sulit..." → Opa | opa · glide | - | P3([2.6,1.7,7.6],[2.4,1.7,7.2],sp) fov40 | Opa | -
+// final2 | "adalah yang tidak" → Opa | opa | - | P3([1.4,1.7,6.0],[1.3,1.7,5.7],sp) fov36 | Opa | -
+// final3 | "tahu sedang berperang." → Opa | opa · glide | squawk | HOSTCAM (Opa) | Opa | -
+// end | "" | penutup | - | - | - | -
+// @@EXPOSURE-END
 const S=[[0,'h1'],[A('burung'),'h2'],[A('kalah'),'h3'],
   [A('tahun'),'y32'],[A('australia',2),'wa'],[A('sekitar',1),'horde'],[A('ladang'),'crops'],[A('pemerintah'),'gov'],[A('mayor'),'major'],[A('dua',3),'gun'],[A('sepuluh',1),'ammo'],
   [A('pertempuran',1),'b1'],[A('emu',2),'far'],[A('lalu',1),'scatter'],[A('pertempuran',2),'b2'],[A('mereka',1),'wait'],[A('lalu',2),'jam'],
@@ -79,9 +119,10 @@ const S=[[0,'h1'],[A('burung'),'h2'],[A('kalah'),'h3'],
   [A('meredith',2),'praise'],[A('kalau'),'army1'],[A('kita'),'army2'],[A('bayangkan'),'yard1'],[A('pakai'),'yard2'],
   [A('desember'),'dec'],[A('pasukan',2),'retreat'],[A('laporan'),'report'],[A('sembilan'),'n986'],[A('hampir'),'n10k'],[A('sekitar',2),'per'],
   [A('karena'),'final1'],[A('adalah'),'final2'],[A('tahu'),'final3'],[END+5,'end']];
+const FLASH_FWD=['h1']; // hook = klimaks: senapan mesin vs kawanan emu
 const HOST_SHOTS=['h3','lucky','yard1','final1','final2','final3'];
 const GLIDE={horde:0.8,major:0.8,ammo:0.8,b1:0.8,wait:0.8,jam:0.8,truck2:0.8,many:0.8,army1:0.8,yard2:0.8,report:0.8,n10k:0.8,final1:0.8,final3:0.8};
-CAP_HIDE.push([A('1932',1),A('1932',1,true)],[A('dua',1),A('emu',1,true)],[A('sepuluh',1),A('peluru',1,true)],[A('desember'),A('1932',2,true)],[A('sembilan'),A('emu',6,true)],[A('hampir'),A('peluru',3,true)],[A('sepuluh',3),A('ekor',1,true)]);
+CAP_HIDE.push([A('1932',1),A('1932',1,true)],[A('dua',1),A('emu',1,true)],[A('sembilan'),A('emu',6,true)],[A('sepuluh',3),A('ekor',1,true)]);
 const DIPS=[[A('desember'),'#2a1a10',.3]];
 const IRIS=[[A('bayangkan'),.5],[A('karena'),.5]];
 const FLASHES=[];
@@ -119,7 +160,7 @@ function rig(t){
     case 'gov': r.pos=P3([-14,1.4,11],[-12,1.5,10.6],sp);r.look=V(lerp(-30,-12,p),1.4,6);r.fov=44;break;
     case 'major': r.pos=P3([2.4,1.7,8.6],[2.2,1.7,8.2],sp);r.look=V(.2,1.6,4.4);r.fov=40;break;
     case 'gun': r.pos=P3([5.2,1.1,.6],[5.0,1.1,.3],sp);r.look=V(3.4,.9,-1.0);r.fov=34;r.dof=.6;r.focus=V(3.4,.9,-1);r.creep=.004;break;
-    case 'ammo': r.pos=P3([4.4,1.6,2.6],[4.2,1.6,2.3],sp);r.look=V(2.5,.8,.2);r.fov=40;break;
+    case 'ammo': r.pos=P3([4.3,1.5,3.9],[4.1,2.3,3.6],smoother(sp));r.look=P3([2.35,.5,-.05],[2.35,.62,-.05],smoother(sp));r.fov=40;break;
     case 'b1': r.pos=P3([6.5,1.4,2.6],[6.3,1.4,2.2],sp);r.look=V(0,1.2,-20);r.fov=40;break;
     case 'far': r.pos=V(3.6,2.6,-.6);r.look=V(-10,1,-60);r.fov=12;r.creep=.002;break;
     case 'scatter': r.pos=P3([-10,22,-40],[-10,24,-42],sp);r.look=V(-10,0,-60);r.fov=50;r.creep=0;break;
@@ -127,7 +168,7 @@ function rig(t){
     case 'wait': r.pos=P3([4.6,1.0,-.4],[4.5,1.0,-.6],sp);r.look=V(-4,1.3,-16);r.fov=38;r.creep=.005;break;
     case 'jam': r.pos=P3([4.8,1.3,.8],[4.6,1.3,.5],sp);r.look=V(3.4,1.1,-1.0);r.fov=36;r.roll=-5;break;
     case 'truck1': r.pos=V(tk.x+8,2.0,12.5);r.look=V(tk.x+2,1.4,7);r.fov=44;break;
-    case 'truck2': r.pos=V(tk.x-1.5,2.4,8.4);r.look=V(tk.x-2,2.2,6);r.fov=40;r.roll=Math.sin(t*12)*4;break;
+    case 'truck2': r.pos=V(tk.x+5.5,2.2,15.5);r.look=V(tk.x-.5,1.6,9.5);r.fov=40;r.roll=Math.sin(t*12)*2.5;break;
     case 'fast': r.pos=V(tk.x+16,1.2,13);r.look=V(tk.x+8,1.2,8);r.fov=46;break;
     case 'lucky': r.pos=P3([2.6,1.7,7.6],[2.4,1.7,7.2],sp);r.look=V(.4,1.6,3.6);r.fov=42;break;
     case 'sial': r.pos=P3([5.8,1.0,.9],[5.6,.9,.6],sp);r.look=V(4.3,.1,-.6);r.fov=36;r.dof=.5;r.focus=V(4.3,.1,-.6);break;
@@ -150,6 +191,29 @@ function rig(t){
   r.fov*=Math.max(.72,1-r.creep*lt*FPS);
   return {...r,shot:s};
 }
+
+// Narasi → Layar (STANDAR 001)
+const BX=(a,b)=>()=>[a,b];
+const SUBJ={
+  h1:{say:'perang',at:BX([-4,0,-10],[2,2.5,-5])}, h2:{say:'burung',at:subjBox(gun)}, y32:{say:'1932',at:subjBox(Y.y32)}, wa:{say:'barat',at:subjBox(home)}, horde:{say:'emu',at:subjBox(Y.n20)},
+  crops:{say:'ladang',at:BX([-9,0,-12],[-5,2,-8])}, gov:{say:'tentara',at:subjBox(truck)}, major:{say:'mayor',at:subjBox(major)}, gun:{say:'senapan',at:subjBox(gun)}, ammo:{say:'peluru',at:subjBox(AMO)},
+  b1:{say:'pertama',at:BX([-6,0,-24],[6,2.5,-14])}, far:{say:'jauh',at:BX([-16,0,-66],[-4,3,-54])}, scatter:{say:'kabur',at:BX([-20,0,-70],[0,2,-50])}, b2:{say:'kedua',at:subjBox(gun)},
+  wait:{say:'menunggu',at:BX([-8,0,-20],[0,2.5,-12])}, jam:{say:'macet',at:subjBox(gun)}, truck1:{say:'truk',at:subjBox(truck)}, truck2:{say:'bergelombang',at:subjBox(truck)}, fast:{say:'cepat',at:subjBox(truck)},
+  sial:{say:'ribuan',at:subjBox(casings)}, many:{say:'jumlah',at:BX([-10,0,-20],[-2,2.5,-12])}, praise:{say:'memuji',at:subjBox(major)}, army1:{say:'pasukan',at:BX([-5,0,-18],[3,2.5,-10])},
+  army2:{say:'melawan',at:BX([-3,0,-18],[3,3,-10])}, yard2:{say:'pemadam',at:subjBox(FT)}, dec:{say:'desember',at:subjBox(home)}, retreat:{say:'ditarik',at:subjBox(truck)}, report:{say:'laporan',at:subjBox(RDESK)},
+  n986:{say:'sembilan',at:subjBox(Y.n986)}, n10k:{say:'hampir',at:subjBox(crates)}, per:{say:'per',at:subjBox(Y.p1)},
+};
+// QA_OK — ditinjau 6 Des 2026 (contact sheet + frame CAM): temuan qa-clip ini sengaja/positif palsu.
+//   PROP/CHAR = kotak-batas grup yang bertumpuk (deret kendaraan, bangunan latar, benda di dalam tenda/ruang, benda parkir di y −200)
+//   CAM = kamera di dalam kotak-batas grup besar (interior sengaja: tenda, kabin, terowongan; atau grup latar), frame dicek bersih
+//   EDGE = figuran di tepi frame pada shot rapat, bukan subjek
+const QA_OK={'*':["PROP Group@0,0,0 × Group@0,0,0", "PROP Group@0,0,0 × desk@1,0,5", "PROP emu@-11,0,-15 × emu@-11,0,-15", "PROP emu@-11,0,-15 × emu@-11,0,-16", "PROP emu@-11,0,-16 × emu@-11,0,-16", "PROP emu@-20,0,10 × emu@-20,0,11", "PROP emu@-20,0,10 × emu@-20,0,9", "PROP emu@-20,0,10 × emu@-21,0,9", "PROP emu@-20,0,11 × emu@-19,0,11", "PROP emu@-20,0,11 × emu@-21,0,11", "PROP emu@-21,0,11 × emu@-20,0,11", "PROP emu@-21,0,11 × emu@-21,0,11", "PROP emu@-21,0,9 × emu@-20,0,9", "PROP emu@-21,0,9 × emu@-21,0,9", "PROP emu@-22,0,11 × emu@-21,0,11", "PROP emu@-4,0,-19 × emu@-4,0,-20", "PROP emu@-4,0,-20 × emu@-4,0,-20", "PROP emu@-6,0,-11 × emu@-6,0,-10", "PROP emu@-6,0,-7 × emu@-5,0,-7", "PROP emu@-8,0,-63 × emu@-8,0,-63", "PROP emu@-8,0,-63 × emu@-8,0,-64", "PROP emu@-8,0,-64 × emu@-8,0,-64", "PROP emu@10,0,10 × emu@10,0,11", "PROP emu@10,0,10 × emu@10,0,9", "PROP emu@10,0,10 × emu@9,0,9", "PROP emu@10,0,11 × emu@10,0,11", "PROP emu@10,0,11 × emu@11,0,11", "PROP emu@10,0,11 × emu@9,0,11", "PROP emu@10,0,8 × emu@10,0,8", "PROP emu@10,0,9 × emu@10,0,9", "PROP emu@10,0,9 × emu@9,0,9", "PROP emu@8,0,11 × emu@9,0,11", "PROP emu@9,0,9 × emu@10,0,9", "PROP emu@9,0,9 × emu@9,0,9"],
+  gun:["EDGE char:digger"],
+  h2:["EDGE char:digger"],
+  jam:["EDGE char:digger"],
+  sial:["EDGE char:digger"],
+  truck1:["EDGE char:digger"],
+  truck2:["EDGE char:digger"]};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>{S.whoosh(w);S.squawk(w+.2);S.squawk(w+.6,.8)}],[A('burung')+.3,(S,w)=>S.gun(w,4)],[A('burung')+1.0,(S,w)=>S.clang(w,700,.5)],[A('kalah'),(S,w)=>S.pop(w)],[t_hookEnd-.05,(S,w)=>S.whoosh(w)],
@@ -184,7 +248,7 @@ function ambience0(t){const sid=shotAt(t).id;return{engine:['gov','truck1','truc
   flash.visible=false;const firing=(sid==='h2'&&t<A('burung')+1.0)||(sid==='b1'&&t>A('pertempuran',1)+.6)||(sid==='jam'&&t<K.jam)||(sid==='truck1');
   if(firing&&Math.floor(t*FPS)%3===0){flash.visible=true;flash.position.copy(sid==='truck1'?tgun.getWorldPosition(V(0,0,0)).add(V(1.4,0,0)):gun.localToWorld(V(1.35,0,0)));flash.scale.setScalar(1+((t*37)%1))}
   if((sid==='jam'&&t>K.jam)||(sid==='h2'&&t>A('burung')+1.0))for(let i=0;i<4;i++)dust(gunPos.clone().add(V(-.2,.5+((t*.8+i*.25)%1)*1.2,0)),.25+((t*.8+i*.25)%1)*.5,.5);
-  casings.visible=['sial','n10k','many','gun','jam'].includes(sid);crates.visible=!['truck1','truck2','fast','scatter','far','y32','wa'].includes(sid);
+  casings.visible=['sial','n10k','many','gun','jam'].includes(sid);crates.visible=!['truck1','truck2','fast','scatter','far','y32','wa','ammo'].includes(sid);AMO.visible=sid==='ammo';if(AMO.visible)AMC.forEach((c,i)=>{const t0=A('sepuluh',1)+.05+i*.13,k=seg(t,t0,t0+.16);c.visible=t>=t0;c.position.y=c.userData.y0+(1-k*k)*1.6});
   // emus
   FLOCK.forEach(m=>m.visible=false);emuHero.visible=false;
   const F=flockAt(t,sid);

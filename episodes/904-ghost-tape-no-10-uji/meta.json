@@ -1,0 +1,57 @@
+{
+  "no": 904,
+  "slug": "904-ghost-tape-no-10-uji",
+  "title": "[UJI] Ghost Tape No. 10: Tentara yang Menyerang Pakai Suara Hantu — standar 001",
+  "status": "ready",
+  "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
+  "duration": null,
+  "sources": [
+    "https://en.wikipedia.org/wiki/Operation_Wandering_Soul",
+    "https://www.twz.com/42927/ghosts-stories-were-used-by-the-u-s-in-vietnam-to-spook-the-enemy",
+    "https://psywarrior.com/wanderingsoul.html",
+    "https://foreignpolicy.com/2023/09/16/vietnam-war-psyops-ghosts/"
+  ],
+  "caption": "Perang psikologis paling seram: kaset hantu di hutan Vietnam. #OpaJenderal",
+  "hashtags": [
+    "#sejarah",
+    "#perangvietnam",
+    "#psyops",
+    "#horor",
+    "#shorts"
+  ],
+  "fix": {
+    "goust": "Ghost",
+    "teip": "Tape"
+  },
+  "proper": [
+    "vietnam",
+    "amerika",
+    "ghost",
+    "tape",
+    "nomor",
+    "sepuluh"
+  ],
+  "engage": {
+    "badge": "OPA JENDERAL · #004",
+    "question": "Kalau kamu prajurit malam itu, kamu KABUR atau tetap JAGA?",
+    "cta": "💬 tulis KABUR / JAGA",
+    "dur": 3.8,
+    "pin_comment": "Rekaman hantu ini bikin satu batalion kabur. Kamu bakal kabur juga?",
+    "title": "Operasi Hantu: Amerika Menakuti Musuh Pakai Kaset"
+  },
+  "vo": {
+    "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
+    "model": "eleven_v4",
+    "take": "take1.mp3",
+    "cut": [
+      69.869,
+      128.483
+    ]
+  },
+  "credits": [],
+  "style": {
+    "lens": true,
+    "fstop": 2.4
+  },
+  "hold": "Episode uji audit standar 001 (salinan 004), jangan diunggah"
+}

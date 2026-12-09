@@ -1,5 +1,6 @@
 // 009 — F-117 Nighthawk: a stealth jet built from flat panels because 1970s computers couldn't do curves.
 //@@SET
+const NOTXT=()=>{const g=new THREE.Group();g.userData.noFit=1;return g}; /* [uji] teks dibuang demi layar bersih */
 CINE={light:{sun:1.6,hemi:.5,fill:.85,el:[10,24],exp:1.1},bloom:{amt:.45,th:1},grade:{split:.5,warm:.5,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.4,cool:.3},flash:'#ffe2b0',noHookFlash:true};
 ENVOPT={indoor:[[-80,0,12]],particles:'dust',birds:0,wind:.9,clouds:false,_cn:10};
 TOWN.forEach(o=>o.visible=false);
@@ -20,7 +21,7 @@ const jetF=PK.stealthJet();jetF.userData.gear.visible=false;scene.add(jetF);
 const jetL=new THREE.PointLight('#c8d6ff',70,28,1.2);jetL.position.set(2,6,4);jetF.add(jetL);
 // ---- 1970s computer lab (x=-80) ----
 const LB=V(-80,0,0);{const fl=mesh(new THREE.PlaneGeometry(22,22).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({map:rep(TX.stone,8,8),color:'#d6d0c0',roughness:.8}),false,true);fl.position.copy(LB).setY(.02);scene.add(fl);
-  const wm=new THREE.MeshStandardMaterial({color:'#c4cbb8',roughness:.9});const w1=mesh(new THREE.BoxGeometry(22,6,.3),wm);w1.position.set(LB.x,3,LB.z-3);scene.add(w1);const w2=mesh(new THREE.BoxGeometry(.3,6,22),wm);w2.position.set(LB.x-7,3,LB.z+6);scene.add(w2);
+  const wm=new THREE.MeshStandardMaterial({color:'#c4cbb8',roughness:.9});const w1=mesh(new THREE.BoxGeometry(22,6,.3),wm);w1.position.set(LB.x,3,LB.z-3);scene.add(w1);const w2=mesh(new THREE.BoxGeometry(.3,6,22),wm);w2.position.set(LB.x-7,3,LB.z+6);scene.add(w2);dressWall(w1,{style:'lab',win:3});dressWall(w2,{style:'lab',win:2});
   const ceil=[];for(let i=0;i<4;i++)ceil.push(new THREE.BoxGeometry(3,.06,.5).translate(LB.x-4+i*3,5.6,LB.z+1));const cl=mesh(mergeGeos(ceil),new THREE.MeshBasicMaterial({color:'#f6f6ea'}),false,false);cl.layers.set(L_FX);scene.add(cl)}
 const mf=PK.mainframe(5);mf.position.set(LB.x,0,LB.z-2.4);scene.add(mf);
 const lbLight=new THREE.PointLight('#fff2d8',60,22,1.3);lbLight.position.set(LB.x,4.6,LB.z+3);scene.add(lbLight);
@@ -54,32 +55,10 @@ let _pN=0;function puff(p,s,op=.45,col='#d8d4cc'){if(_pN>=PUFF.length)return;con
 // ---- characters + cards ----
 const eng=charCard('engineer',1.85),cmdr=charCard('officer',1.9),pilotC=charCard('pilot',1.8);[eng,cmdr,pilotC].forEach(c=>scene.add(c));
 const chute=PK.parachute();scene.add(chute);
-const curveCard=cardMesh(620,620,2.1,(g,s)=>{cardPaper(g,620,620);g.lineWidth=10;g.strokeStyle='#1b1519';
-  if(s.mode==='load'){g.fillStyle='#1d2b22';g.fillRect(60,60,500,500);g.strokeRect(60,60,500,500);g.strokeStyle='#3cff7a';g.lineWidth=6;g.beginPath();for(let i=0;i<=40;i++){const a=i/40*Math.PI*2;const r=150+Math.sin(a*3)*30;g.lineTo(310+Math.cos(a)*r,280+Math.sin(a)*r*.8)}g.closePath();g.stroke();
-    g.fillStyle='#3cff7a';g.font='800 34px "Courier New", monospace';g.fillText('MENGHITUNG...',110,480);g.strokeRect(110,500,400,30);g.fillRect(114,504,392*(s.k||0),22);return}
-  g.fillStyle='#6d8bb5';g.beginPath();g.ellipse(170,300,120,80,0,0,7);g.fill();g.stroke();g.fillStyle='#e0b23a';g.beginPath();[[450,190],[560,290],[470,410],[350,330],[380,230]].forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fill();g.stroke();
-  g.beginPath();g.moveTo(450,190);g.lineTo(470,300);g.lineTo(560,290);g.moveTo(470,300);g.lineTo(470,410);g.moveTo(470,300);g.lineTo(350,330);g.stroke();
-  g.font='900 110px Poppins, Arial';g.textAlign='center';g.fillStyle='#d23a2a';g.fillText('✗',170,520);g.fillStyle='#2e9a4a';g.fillText('✓',460,520)});
-curveCard.visible=false;scene.add(curveCard);
-const scopeCard=cardMesh(600,600,2.0,(g,s)=>{g.beginPath();g.roundRect(14,14,572,572,30);g.fillStyle='#2b2f36';g.fill();g.lineWidth=8;g.strokeStyle='#1b1519';g.stroke();
-  const cx=300,cy=300,R=240;g.fillStyle='#0c2614';g.beginPath();g.arc(cx,cy,R,0,7);g.fill();g.strokeStyle='rgba(80,255,140,.35)';g.lineWidth=3;[80,160,240].forEach(r=>{g.beginPath();g.arc(cx,cy,r,0,7);g.stroke()});g.beginPath();g.moveTo(cx-R,cy);g.lineTo(cx+R,cy);g.moveTo(cx,cy-R);g.lineTo(cx,cy+R);g.stroke();
-  const a=s.sw||0;const gr=g.createRadialGradient(cx,cy,0,cx,cy,R);gr.addColorStop(0,'rgba(80,255,140,.0)');gr.addColorStop(1,'rgba(80,255,140,.35)');g.fillStyle=gr;g.beginPath();g.moveTo(cx,cy);g.arc(cx,cy,R,a-.6,a);g.closePath();g.fill();
-  g.strokeStyle='#7dffaa';g.lineWidth=5;g.beginPath();g.moveTo(cx,cy);g.lineTo(cx+Math.cos(a)*R,cy+Math.sin(a)*R);g.stroke();
-  if(s.blip==='tiny'||s.blip==='marble'){g.fillStyle='#b8ffd0';g.beginPath();g.arc(cx+90,cy-70,s.blip==='marble'?26:7,0,7);g.fill();if(s.blip==='marble'){g.fillStyle='rgba(255,255,255,.7)';g.beginPath();g.arc(cx+82,cy-80,8,0,7);g.fill();g.strokeStyle='#f2c94c';g.lineWidth=6;g.beginPath();g.arc(cx+90,cy-70,48,0,7);g.stroke()}}
-  if(s.blip==='none'){g.fillStyle='rgba(125,255,170,.85)';g.font='800 40px "Courier New", monospace';g.textAlign='center';g.fillText('TIDAK ADA',cx,cy+150)}});
-scopeCard.visible=false;scene.add(scopeCard);
-const gemCard=cardMesh(640,640,2.2,(g,s)=>{cardPaper(g,640,640);g.lineWidth=9;g.strokeStyle='#1b1519';const P=[[320,120],[470,230],[320,500],[170,230]];
-  g.fillStyle='#3d424a';g.beginPath();g.moveTo(170,230);g.lineTo(40,330);g.lineTo(230,300);g.closePath();g.fill();g.stroke();g.beginPath();g.moveTo(470,230);g.lineTo(600,330);g.lineTo(410,300);g.closePath();g.fill();g.stroke();
-  g.fillStyle='#8fd0ff';g.beginPath();P.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fill();g.stroke();g.beginPath();g.moveTo(170,230);g.lineTo(470,230);g.moveTo(320,120);g.lineTo(250,230);g.lineTo(320,500);g.lineTo(390,230);g.lineTo(320,120);g.stroke();
-  g.fillStyle='#1b1519';g.beginPath();g.arc(285,300,10,0,7);g.arc(355,300,10,0,7);g.fill();g.beginPath();g.arc(320,365,30,Math.PI*1.15,Math.PI*1.85);g.stroke();g.fillStyle='#6fb7ff';g.beginPath();g.ellipse(268,330,8,14,0,0,7);g.fill();
-  g.font='900 46px Poppins, Arial';g.textAlign='center';g.fillStyle='#d23a2a';g.fillText('BERLIAN',320,575);g.font='800 30px Poppins, Arial';g.fillStyle='#1b1519';g.fillText('TANPA HARAPAN',320,612)});
-gemCard.visible=false;scene.add(gemCard);redraw(gemCard,{});
-const hideCard=cardMesh(640,640,2.2,(g,s)=>{cardPaper(g,640,640);g.lineWidth=9;g.strokeStyle='#1b1519';
-  g.fillStyle='#4d8a3e';g.beginPath();g.arc(250,400,140,Math.PI,0);g.lineTo(390,470);g.lineTo(110,470);g.closePath();g.fill();g.stroke();[[170,330],[260,290],[330,350]].forEach(([x,y])=>{g.beginPath();g.arc(x,y,55,Math.PI*1.1,Math.PI*1.9);g.stroke()});
-  const sn=s.sneeze;g.fillStyle='#fbf4e4';g.beginPath();g.arc(390,330,52,0,7);g.fill();g.stroke();g.fillStyle='#1b1519';if(sn){g.lineWidth=6;g.beginPath();g.moveTo(365,318);g.lineTo(385,326);g.moveTo(415,318);g.lineTo(395,326);g.stroke();g.beginPath();g.ellipse(392,355,14,10,0,0,7);g.fill()}else{g.beginPath();g.arc(373,322,7,0,7);g.arc(408,322,7,0,7);g.fill();g.beginPath();g.moveTo(380,352);g.lineTo(404,352);g.stroke()}
-  g.lineWidth=9;g.fillStyle='#e8a33a';g.fillRect(470,250,90,220);g.strokeRect(470,250,90,220);g.fillStyle='#fbf4e4';g.beginPath();g.arc(515,215,40,0,7);g.fill();g.stroke();g.fillStyle='#1b1519';g.fillRect(478,200,74,16);
-  if(sn){g.font='900 66px Poppins, Arial';g.textAlign='center';g.fillStyle='#d23a2a';g.save();g.translate(330,150);g.rotate(-.12);g.fillText('HATCHI!',0,0);g.restore();g.lineWidth=5;[[-30,-10],[0,-24],[30,-10]].forEach(([dx,dy])=>{g.beginPath();g.moveTo(440+dx*.3,330+dy*.3);g.lineTo(440+dx*1.6,330+dy*1.6);g.stroke()});g.font='900 70px Poppins, Arial';g.fillStyle='#1b1519';g.fillText('!',515,160)}});
-hideCard.visible=false;scene.add(hideCard);
+const curveCard=new THREE.Group(); /* [uji] kartu tak terpakai */
+const scopeCard=new THREE.Group(); /* [uji] kartu tak terpakai */
+const gemCard=new THREE.Group(); /* [uji] kartu tak terpakai */
+const hideCard=new THREE.Group(); /* [uji] kartu tak terpakai */
 makeMist([{c:V(0,0,-160),r:[260,50],n:22,s:[40,80],y:[1,8],op:.26},{c:V(0,0,-60),r:[380,300],n:20,s:[60,120],y:[70,110],op:.38,drift:3}],{seed:9});
 // ---- curved vs flat: a smooth sphere the 70s computer chokes on, and a faceted one it can solve ----
 function makePair(){const g=new THREE.Group();const sm=mesh(new THREE.SphereGeometry(.26,40,28),new THREE.MeshStandardMaterial({color:'#c94a4a',roughness:.25,metalness:.1}));sm.position.x=-.36;g.add(sm);
@@ -103,20 +82,58 @@ const marble=mesh(new THREE.SphereGeometry(.016,20,14),new THREE.MeshStandardMat
 // ---- hide-and-seek 1:1 at the airbase: someone hides behind oil drums… and sneezes ----
 const drums=new THREE.Group();{const cs=['#7a2a24','#4a5a3a','#7a2a24'];[[0,0,0],[.62,0,.1],[.3,0,-.5]].forEach(([x,y,z],i)=>{const d=mesh(new THREE.CylinderGeometry(.29,.29,.9,18).translate(0,.45,0),new THREE.MeshStandardMaterial({color:cs[i],roughness:.5,metalness:.3}));d.position.set(x,y,z);drums.add(d);[.12,.78].forEach(h=>drums.add(mesh(new THREE.TorusGeometry(.295,.012,6,24).rotateX(Math.PI/2).translate(x,h,z),new THREE.MeshStandardMaterial({color:'#2a2a2a'}))))})}
 drums.position.set(3.7,0,7.3);scene.add(drums);drums.visible=false;
-Object.assign(Y,{lk:makeYear('LENGKUNG'),dt:makeYear('DATAR'),gemT:makeYear('HOPELESS DIAMOND'),mrb:makeYear('SEBESAR KELERENG'),hachi:makeYear('HACHII!'),y70:makeYear('70-AN'),f117:makeYear('F-117'),y99:makeYear('1999'),e60:makeYear('ERA 60-AN')});
+Object.assign(Y,{lk:NOTXT(),dt:NOTXT(),gemT:NOTXT(),mrb:NOTXT(),hachi:NOTXT(),y70:makeYear('70-AN'),f117:makeYear('F-117'),y99:makeYear('1999'),e60:NOTXT()});
 //@@STORY
 MUSIC_MODE='spy';PRESET_B='night';
 const PROPER=new Set(['lockheed','f-117','nighthawk','serbia']);
 const FIX={'ef':'F','lokhid':'Lockheed','naithok':'Nighthawk'};
 const t_hookEnd=A('tahun',1);
+// @@EXPOSURE — exposure sheet (tools/exposure.mjs; ditulis ulang otomatis, jangan diedit manual)
+// id | Narasi → Layar | Aksi | Suara | Kamera | Subjek | Momen puncak
+// h1 | "Pesawat siluman ini bentuknya kotak-kotak..." → 'pesawat' = jetF | flash-forward | jet,whoosh | V(0,1.4,26) fov46 | jetF | 0.12s
+// h2 | "karena komputernya nggak kuat" → 'komputernya' = mf | cerita | type,beep | O(LB,[2.6,1.5,4.2],[2.2,1.5,3.8],[0,1.4,-2]) fov40 | mf | 2.76s
+// h3 | "menghitung lengkungan." → Opa | opa | pop,beep | O(Z,[3.5,1.8,14.2],[3.45,1.8,13.8],[3.3,1.9,8.4] fov40 | Opa | -
+// y70 | "Tahun 70-an, Lokhid punya misi:" → '70-an' = Y.y70 | cerita | timpani | O(Z,[-12,5,26],[-9,4.6,23],[0,3.4,-2]) fov48 | Y.y70 | 5.20s
+// mission | "pesawat yang hampir tak terlihat radar." → 'hampir' = ()=>[[DH.x-19,0,DH.z+5]… | cerita | beep | O(DH,[-9,2.2,22],[-8,2.4,21],[-16,3,10]) fov44 | ()=>[[DH.x-19,0,DH.z+5]… | 8.04s
+// formula | "Rumus pantulan radarnya sudah ada." → 'rumus' = blackboard | cerita | scrape | O(LB,[-2,1.8,5],[-2.4,1.8,4.6],[-6.6,1.8,2.4]) fov42 | blackboard | 9.60s
+// weak | "Masalahnya, komputer zaman itu terlalu lemah …" → 'lemah' = mf | cerita | beep,thud | O(LB,[3.6,2.6,6],[3.2,2.4,5.4],[0,1.4,-1.6]) fov46 | mf | 13.88s
+// curved | "menghitung permukaan melengkung." → 'permukaan' = pairB | glide | - | O(LB,[.6,1.9,6.0],[.55,1.9,5.6],[.3,1.9,1.4]) fov38 | pairB | 15.04s
+// sol | "Solusinya? Pesawat dibuat dari" → Opa | opa | pop | O(Z,[3.9,1.8,14.2],[3.8,1.8,13.8],[3.3,1.9,8.4]) fov40 | Opa | -
+// flat | "bidang-bidang datar." → 'datar' = jetD | cerita | clang | - | jetD | 19.12s
+// panel | "Setiap panel dimiringkan, supaya" → 'panel' = jetD | glide | - | O(DH,[5.2,4.4,5.4],[4.8,4.2,5.0],[.8,1.9,.5]) fov36 | jetD | 20.04s
+// bounce | "gelombang radar memantul ke arah lain," → 'memantul' = jetD | cerita | beep | O(DH,[7,4.4,13],[6.4,4.6,12.4],[-2.4,2.8,2.4]) fov50 | jetD | 22.36s
+// notback | "tidak kembali ke penerimanya." → 'kembali' = van | cerita | static | O(DH,[-12.7,1.75,13.6],[-12.75,1.72,13.3],[-13.4 fov40 | van | 24.07s
+// name | "Hasilnya Ef seratus tujuh belas Naithok." → 'naithok' = Y.f117 | cerita | timpani,jet | O(Z,[7,1.4,15],[6,1.6,13],[0,2.4,3]) fov46 | Y.f117 | 27.48s
+// gem | "Desain awalnya dijuluki berlian tanpa harapan," → 'berlian' = gem | cerita | pop,whoosh | O(Z,[3.9,1.8,14.2],[3.8,1.8,13.9],[3.6,2.1,8.4]) fov40 | gem | 29.72s
+// weird | "karena bentuknya terlalu aneh untuk terbang." → 'aneh' = jetF | cerita | wail |  | jetF | 32.52s
+// fbw | "Komputer kendali harus menjaganya tetap" → 'kendali' = jetF | cerita | - |  | jetF | 34.12s
+// stable | "stabil setiap detik." → 'stabil' = jetF | glide | jet | - | jetF | 35.72s
+// scope | "Untungnya, di layar radar dia" → 'layar' = rcon | cerita | ping | O(Z,[4.3,1.9,13],[4.2,1.88,12.6],[3.5,1.25,9.6]) fov44 | rcon | 38.20s
+// marble | "cuma sebesar kelereng." → 'kelereng' = rcon | glide | beep,click | ToWorld(V(.08,1.17,.05)) fov38 | rcon | 39.56s
+// sial | "Sialnya..." → Opa | opa · glide | whoosh | O(Z,[3.4,1.8,13.2],[3.3,1.8,12.9],[3.0,1.9,8.4]) fov38 | Opa | -
+// y99 | "tahun 1999 di Serbia," → '1999' = Y.y99 | cerita | timpani | O(SB,[-6,9,22],[-5,8.4,19],[0,9,-12]) fov50 | Y.y99 | 41.88s
+// launch | "satu Ef seratus tujuh belas ditembak jatuh ru…" → 'satu' = mfly | cerita | whoosh,jet,thud,timpani | O(SB,[6,1.2,12],[5.6,1.4,11],[0,7,-2]) fov56 | mfly | 44.44s
+// old | "tua era 60-an." → 'tua' = sam | cerita | clang | O(SB,[3.4,2.2,5.6],[3.0,2.4,5.0],[0,2.6,0]) fov40 | sam | 47.08s
+// cmd | "Komandannya menyalakan radar hanya" → 'komandannya' = cmdr | glide | click | O(SB,[10.4,1.8,6.4],[10.1,1.8,6.0],[7.9,1.6,.6]) fov40 | cmdr | 48.60s
+// blink | "sebentar-sebentar," → 'sebentar-sebentar' = van2 | glide | beep | O(SB,[13,2.4,7.6],[12.6,2.5,7.2],[8.6,2.4,-1.4]) fov40 | van2 | 50.28s
+// bay | "tepat saat pintu bom pesawat itu terbuka." → 'pintu' = jetF | cerita | creak,beep | V(-6,-12,18)) fov44 | jetF | 52.00s
+// hide | "Bayangkan main petak umpet..." → Opa | opa | pop |  | Opa | -
+// sneeze | "ketahuan karena bersin sekali." → Opa | opa · glide | squawk | O(Z,[3.5,1.8,14.0],[3.45,1.8,13.7],[3.35,1.7,8.4 fov40 | Opa | -
+// chute | "Pilotnya selamat, dan Ef seratus tujuh belas" → 'pilotnya' = chute | cerita | whoosh | - | chute | 57.76s
+// legend | "tetap jadi legenda." → 'legenda' = jetD | cerita | whoosh | O(DH,[9,2.4,10],[8,2.6,9],[0,1.8,0]) fov44 | jetD | 60.92s
+// final1 | "Karena kadang, teknologi paling canggih..." → Opa | opa | - | O(Z,[3.6,1.8,14.4],[3.5,1.8,14.0],[3.0,1.9,8.4]) fov42 | Opa | -
+// final2 | "kalah oleh kesabaran." → Opa | opa | - | O(Z,[3.3,1.85,12.0],[3.25,1.85,11.8],[2.95,1.95, fov36 | Opa | -
+// end | "" | penutup | - | - | - | -
+// @@EXPOSURE-END
 const S=[[0,'h1'],[A('karena',1),'h2'],[A('menghitung',1),'h3'],
   [A('tahun',1),'y70'],[A('pesawat',2),'mission'],[A('rumus'),'formula'],[A('masalahnya'),'weak'],[A('menghitung',2),'curved'],[A('solusinya'),'sol'],[A('bidang-bidang'),'flat'],
   [A('setiap',1),'panel'],[A('gelombang'),'bounce'],[A('tidak'),'notback'],[A('hasilnya'),'name'],[A('desain'),'gem'],[A('karena',2),'weird'],[A('komputer',2),'fbw'],[A('stabil'),'stable'],
   [A('untungnya'),'scope'],[A('cuma'),'marble'],[A('sialnya'),'sial'],[A('tahun',2),'y99'],[A('satu'),'launch'],[A('tua'),'old'],[A('komandannya'),'cmd'],[A('sebentar-sebentar'),'blink'],
   [A('tepat'),'bay'],[A('bayangkan'),'hide'],[A('ketahuan'),'sneeze'],[A('pilotnya'),'chute'],[A('tetap',2),'legend'],[A('karena',4),'final1'],[A('kalah'),'final2'],[END+5,'end']];
+const FLASH_FWD=['h1']; // hook = klimaks: Nighthawk kotak-kotak melintas
 const HOST_SHOTS=['h3','sol','sial','hide','sneeze','final1','final2'];
-const GLIDE={curved:0.8,panel:0.8,gem:0.8,stable:0.8,marble:0.8,sial:0.8,launch:0.8,cmd:0.8,blink:0.8,sneeze:0.8};
-CAP_HIDE.push([A('tahun',1),A('70-an',1,true)],[A('ef',1),A('nighthawk',1,true)],[A('tahun',2),A('1999',1,true)],[A('era'),A('60-an',1,true)]);
+const GLIDE={curved:0.8,panel:0.8,stable:0.8,marble:0.8,sial:0.8,cmd:0.8,blink:0.8,sneeze:0.8};
+CAP_HIDE.push([A('tahun',1),A('70-an',1,true)],[A('ef',1),A('nighthawk',1,true)],[A('tahun',2),A('1999',1,true)]);
 const DIPS=[[A('tahun',1),'#0b0d14',.22],[A('tahun',2),'#000000',.25]];
 const IRIS=[[A('bayangkan'),.5],[A('karena',4),.5]];
 const FLASHES=[[A('jatuh')+.25,.35,.5]];
@@ -152,7 +169,7 @@ function rig(t){
     case 'name': O(Z,[7,1.4,15],[6,1.6,13],[0,2.4,3]);r.fov=46;r.creep=0;break;
     case 'gem': O(Z,[3.9,1.8,14.2],[3.8,1.8,13.9],[3.6,2.1,8.4]);r.fov=40;r.creep=.003;break;
     case 'weird': case 'fbw': case 'stable': {const off=s.id==='weird'?V(-12,3,10):s.id==='fbw'?V(6,2.2,6):V(-4,-6,14);r.pos=J.clone().add(off);r.look=J.clone();r.fov=s.id==='fbw'?40:46;r.creep=0;r.roll=s.id==='weird'?Math.sin(t*5)*6:0;break}
-    case 'scope': O(Z,[3.9,1.75,11.9],[3.8,1.72,11.6],[3.5,1.25,9.6]);r.fov=40;r.creep=.002;break;
+    case 'scope': O(Z,[4.3,1.9,13],[4.2,1.88,12.6],[3.5,1.25,9.6]);r.fov=44;r.creep=.002;break;
     case 'marble': {const L=rcon.localToWorld(V(.08,1.17,.05));r.pos=L.clone().add(V(.1,.16,.85));r.look=L;r.fov=38;r.creep=.004}break;   /* blip and marble side by side */
     case 'sial': O(Z,[3.4,1.8,13.2],[3.3,1.8,12.9],[3.0,1.9,8.4]);r.fov=38;break;
     case 'y99': O(SB,[-6,9,22],[-5,8.4,19],[0,9,-12]);r.fov=50;r.creep=0;break;
@@ -171,6 +188,22 @@ function rig(t){
   r.fov*=Math.max(.72,1-r.creep*lt*FPS);
   return {...r,shot:s};
 }
+
+// Narasi → Layar (STANDAR 001)
+const SUBJ={
+  h1:{say:'pesawat',at:subjBox(jetF)}, h2:{say:'komputernya',at:subjBox(mf)}, y70:{say:'70-an',at:subjBox(Y.y70)}, mission:{say:'hampir',at:()=>[[DH.x-19,0,DH.z+5],[DH.x-11,6,DH.z+13]]}, formula:{say:'rumus',at:subjBox(blackboard)},
+  weak:{say:'lemah',at:subjBox(mf)}, curved:{say:'permukaan',at:subjBox(pairB)}, flat:{say:'datar',at:subjBox(jetD)}, panel:{say:'panel',at:subjBox(jetD)}, bounce:{say:'memantul',at:subjBox(jetD)},
+  notback:{say:'kembali',at:subjBox(van)}, name:{say:'naithok',at:subjBox(Y.f117)}, gem:{say:'berlian',at:subjBox(gem)}, weird:{say:'aneh',at:subjBox(jetF)}, fbw:{say:'kendali',at:subjBox(jetF)}, stable:{say:'stabil',at:subjBox(jetF)},
+  scope:{say:'layar',at:subjBox(rcon)}, marble:{say:'kelereng',at:subjBox(rcon)}, y99:{say:'1999',at:subjBox(Y.y99)}, launch:{say:'satu',at:subjBox(mfly)}, old:{say:'tua',at:subjBox(sam)},
+  cmd:{say:'komandannya',at:subjBox(cmdr)}, blink:{say:'sebentar-sebentar',at:subjBox(van2)}, bay:{say:'pintu',at:subjBox(jetF)}, chute:{say:'pilotnya',at:subjBox(chute)}, legend:{say:'legenda',at:subjBox(jetD)},
+};
+// QA_OK — ditinjau 6 Des 2026 (contact sheet + frame CAM): temuan qa-clip ini sengaja/positif palsu.
+//   PROP/CHAR = kotak-batas grup yang bertumpuk (deret kendaraan, bangunan latar, benda di dalam tenda/ruang, benda parkir di y −200)
+//   CAM = kamera di dalam kotak-batas grup besar (interior sengaja: tenda, kabin, terowongan; atau grup latar), frame dicek bersih
+//   EDGE = figuran di tepi frame pada shot rapat, bukan subjek
+const QA_OK={'*':["PROP shelter@0,0,-8 × stealthJet@0,1,1", "PROP shelter@0,0,-8 × stealthJet@0,1,3"]};
+// LIGHT_FIX — cahaya terbaca per shot (tools/qa-light.mjs --fix): key = lampu lembut dari kamera, exp = pengali eksposur
+const LIGHT_FIX={scope:{key:0.8,exp:1},stable:{key:3.6,exp:1.3}};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>{S.jet(w,2.6);S.whoosh(w+.8)}],[A('karena',1),(S,w)=>{S.type(w,10);S.beep(w+.4,700);S.beep(w+.8,500)}],[A('menghitung',1),(S,w)=>S.pop(w)],[t_hookEnd-.05,(S,w)=>S.whoosh(w)],[A('70-an'),(S,w)=>S.timpani(w)],

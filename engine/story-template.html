@@ -67,6 +67,7 @@ window.addEventListener('error',function(e){var d=document.getElementById('errbo
 <script>__THREE__</script>
 <script>__GLTF__</script>
 <script>__CHARS__</script>
+<script>__CHARS3D__</script>
 <script>__PROPS__</script>
 <script>__SFX__</script>
 <script>
@@ -93,6 +94,9 @@ const V=(x,y,z)=>new THREE.Vector3(x,y,z);
 const norm=s=>s.toLowerCase().replace(/[.,:;!?…]+/g,'').replace(/\.\.\./g,'');
 const W=WORDS.map(([w,s,e])=>({w,s,e,n:norm(w)}));
 // anchors also match the story's display spelling (FIX: spoken 'goust' → 'Ghost'), so A('ghost') finds the word the VO says
+// SUBJ helper (STANDAR 001, Narasi→Layar): subjBox(obj1,obj2,...) → fungsi titik sudut kotak gabungan benda yang sedang tampil ('hidden' kalau tak satu pun tampil)
+function subjShown(o){for(let x=o;x;x=x.parent)if(x.visible===false)return false;return true}
+function subjBox(...os){return ()=>{const b=new THREE.Box3();let n=0;os.forEach(o=>{if(!o||!subjShown(o))return;o.updateMatrixWorld(true);b.expandByObject(o);n++});if(!n)return 'hidden';return [0,1,2,3,4,5,6,7].map(i=>[i&1?b.max.x:b.min.x,i&2?b.max.y:b.min.y,i&4?b.max.z:b.min.z])}}
 function A(word,occ=1,useEnd=false){let k=0;const al=n=>{try{return FIX[n]?norm(FIX[n]):null}catch(e){return null}};for(const x of W){if(x.n===word||al(x.n)===word){k++;if(k===occ)return useEnd?x.e:x.s}}console.warn('anchor?',word);return 0}
 const VOICE_END=W[W.length-1].e;
 const END=VOICE_END+2.2;
@@ -210,6 +214,10 @@ let CINE=null;
    null = perilaku lama. */
 let DIRECT=null,_frN=0,_tNow=0;
 const fillL=new THREE.DirectionalLight('#7f9cc8',0);scene.add(fillL,fillL.target);
+/* Cahaya terbaca (audit 6 Des 2026, tools/qa-light.mjs): per shot r.key = lampu lembut dari arah kamera (mengangkat benda yang
+   jadi siluet/gelap tanpa menerangi langit), r.exp = pengali eksposur (turunkan untuk kertas/mobil yang silau).
+   Episode bisa menulis LIGHT_FIX={shotId:{key,exp}}; window.__lightOv dipakai alat audit untuk mencoba nilai. */
+const camKey=new THREE.DirectionalLight('#fff3e2',0);camKey.castShadow=false;scene.add(camKey,camKey.target);
 function applyPreset(k,focus,pb,elR){
   const a=PRESETS.day,b=PRESETS[pb||PRESET_B]||PRESETS.golden;
   const C=(x,y)=>tmpC1.set(x).clone().lerp(tmpC2.set(y),k);
@@ -615,7 +623,26 @@ function ringFx(t,o,dir,n=3,speed=1,col,dist=2.6){for(let i=0;i<n&&_ringN<RINGS.
 // pop a card in at the start of its shot (scale back-out)
 function popCard(card,t,t0,base=1){const e=backOut((t-t0)/.25);card.scale.setScalar(Math.max(.01,e*base))}
 // ---- story kit v2 (batch 019+, 3 Des 2026): rooms, sea, fx pool, char/card/host helpers ----
-function makeRoom(o={}){const g=new THREE.Group();g.name='room';g.userData.room=1;const W=o.w||12,D=o.d||10,H=o.h||4.4;
+/* dressWall (audit set 6 Des 2026): dinding kotak polos dari story lama → dinding yang terbaca sebagai ruangan nyata:
+   tekstur plester, panel lambris kayu + alur, list kursi, plint, list langit-langit, opsional jendela (kaca langit) dan bingkai.
+   o: {wain:'#5a4430', trim:'#3a2a1e', win:0, frames:0, style:'room'|'shutter'|'lab', seed} — dipasang sebagai anak mesh dinding. */
+function dressWall(w,o={}){const p=w.geometry.parameters,ax=p.width>=p.depth?'x':'z',L=ax==='x'?p.width:p.depth,H=p.height,T=(ax==='x'?p.depth:p.width)/2+.025;
+  const m=Array.isArray(w.material)?w.material[0]:w.material;if(!m.map&&o.style!=='shutter'){m.map=rep(TX.plaster,Math.max(1,L/3),Math.max(1,H/3));m.needsUpdate=true}
+  const B=(l,h,d,y,mat,off=0)=>{[-1,1].forEach(k=>{const b=mesh(ax==='x'?new THREE.BoxGeometry(l,h,d):new THREE.BoxGeometry(d,h,l),mat);if(ax==='x')b.position.set(off,y,k*T);else b.position.set(k*T,y,off);w.add(b)})};
+  const wd=new THREE.MeshStandardMaterial({map:rep(TX.wood,Math.max(1,L/2),1),color:o.wain||'#6a4a30',roughness:.75}),tr=new THREE.MeshStandardMaterial({color:o.trim||'#2e2219',roughness:.6}),y0=-H/2;
+  if(o.style==='shutter'){for(let i=0;i<Math.floor(H/.12);i++)B(L*.98,.03,.02,y0+.06+i*.12,tr);B(L,.12,.06,H/2-.06,tr);return w}
+  if(o.style!=='lab'){B(L,1.1,.03,y0+.55,wd);for(let x=-L/2+.3;x<L/2-.2;x+=.6)B(.025,.95,.035,y0+.55,tr,x)}
+  else B(L,1.0,.03,y0+.5,new THREE.MeshStandardMaterial({color:'#8fa2a0',roughness:.5}));
+  B(L,.07,.05,y0+1.12,tr);B(L,.16,.05,y0+.08,tr);B(L,.14,.06,H/2-.07,tr);
+  const sky=new THREE.MeshStandardMaterial({color:'#bcd6e8',emissive:'#9ec0dc',emissiveIntensity:.55,roughness:.2});
+  for(let i=0;i<(o.win||0);i++){const x=-L/2+L*(i+1)/((o.win||0)+1);B(1.3,1.7,.02,y0+2.6,sky,x);B(1.42,.07,.04,y0+3.48,tr,x);B(1.42,.07,.04,y0+1.72,tr,x);B(.07,1.8,.04,y0+2.6,tr,x-.68);B(.07,1.8,.04,y0+2.6,tr,x+.68);B(.05,1.7,.04,y0+2.6,tr,x);B(1.3,.05,.04,y0+2.9,tr,x)}
+  const art=['#7a5a3a','#3f5a6a','#6a3a3a','#4a5a3a'];for(let i=0;i<(o.frames||0);i++){const x=-L/2+L*(i+.5)/(o.frames||1)+(o.win?L/(2*((o.win||0)+1)):0);if(Math.abs(x)>L/2-.6)continue;
+    B(.9,.7,.03,y0+2.2,new THREE.MeshStandardMaterial({color:'#c9a45a',roughness:.4,metalness:.4}),x);B(.76,.56,.02,y0+2.2,new THREE.MeshStandardMaterial({color:art[i%4],roughness:.9}),x)}
+  return w}
+let LASTR=null; // rig terakhir (dipakai menu sudut CAM_ALT)
+function subjBoxAt(id,t){let v=SUBJ[id];if(v&&!v.isObject3D&&!Array.isArray(v)&&typeof v==='object'&&'at' in v)v=v.at;if(!v)return null;let pts=typeof v==='function'?v(t):v;if(!pts||pts==='hidden')return null;
+  if(pts.isObject3D)return new THREE.Box3().setFromObject(pts);const b=new THREE.Box3();pts.forEach(q=>b.expandByPoint(q.isVector3?q:V(...q)));return b}
+function makeRoom(o={}){const g=new THREE.Group();g.name='room';g.userData.room=1;const W=o.w||12,D=o.d||10,H=o.h||4.4;g.userData.interior={w:W,d:D,h:H,inset:.22};   /* ruang dalam (dipakai tools/qa-tembus.mjs): sisi belakang/kiri berpanel kayu ±.2 m */
   const KIT=!!(o.kit&&GLB_DATA[o.kit]);   /* Forma shell (tools/forma/kit-makeroom.mjs): real recessed windows, panelling, mouldings, beams, door */
   if(KIT){const sh=formaActor(o.kit,{seed:Math.round(W*7+D)});sh.userData.room=1;g.add(sh)}
   const fl=mesh(new THREE.PlaneGeometry(W,D).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({map:rep(TX.wood,W/2,D/2),color:o.floor||'#7a5a3a',roughness:.8}),false,true);fl.position.y=.03;g.add(fl);
@@ -670,7 +697,14 @@ function makeMist(layers,o={}){
 function fxPool(n=50){const soft=!!(CINE&&CINE.softFx);const P=[...Array(n)].map((_,i)=>{const m=soft?new THREE.Sprite(new THREE.SpriteMaterial({map:softT(),color:'#f0ece6',transparent:true,opacity:.6,depthWrite:false,fog:true,rotation:i*2.39})):new THREE.Mesh(new THREE.IcosahedronGeometry(1,1),new THREE.MeshStandardMaterial({color:'#f0ece6',transparent:true,opacity:.6,depthWrite:false,roughness:1}));m.layers.set(L_FX);m.visible=false;scene.add(m);return m});let k=0;
   if(soft)return {reset(){k=0;P.forEach(m=>m.visible=false)},puff(p,s,op,col,emi){if(k>=P.length)return;const m=P[k++];m.visible=true;m.position.copy(p);m.scale.setScalar(s*2.6);m.material.opacity=Math.min(1,op*1.15);m.material.color.set(emi?col:(col||'#f0ece6'));if(!emi)m.material.color.multiply(tmpC1.copy(hemi.color).lerp(sun.color,.5).multiplyScalar(.55).addScalar(.45))}};
   return {reset(){k=0;P.forEach(m=>m.visible=false)},puff(p,s,op,col,emi){if(k>=P.length)return;const m=P[k++];m.visible=true;m.position.copy(p);m.scale.setScalar(s);m.material.opacity=op;m.material.color.set(col||'#f0ece6');m.material.emissive.set(emi||'#000000')}}}
-function putC(c,x,z,st,t,y){c.visible=true;c.position.set(x,y??0,z);billboardY(c);if(!y)shadowAt(x,z);if(st)redraw(c,{...st,blink:st.blink??blinkAt(t+x)})}
+/* karakter 3D (versi C): char3D(look,h) dipakai seperti charCard; putC otomatis meneruskan ke putC3 */
+function char3D(look,hMeters,o={}){const C=YTChars3D.make(THREE,look,hMeters,{hull:true,...o});C.root.name='char3d:'+look;C.root.userData.c3=C;C.root.userData.isChar=1;C.track=YTChars3D.tracker(.52*hMeters/1.9);return C.root}
+function handPos(g,side,v){return g.userData.c3.handPos(side,v)}  // side 0 = kiri layar, 1 = kanan layar
+function putC3(g,x,z,st,t,y,noShadow){const C=g.userData.c3;g.visible=true;g.position.set(x,y??0,z);const m=C.track(x,z,t),camY=Math.atan2(camera.position.x-x,camera.position.z-z);
+  let face=camY+(st&&st.look?st.look*.45:0);if(st&&st.face!==undefined)face=st.face;let d=m.dir-face;d=Math.atan2(Math.sin(d),Math.cos(d));const yaw=face+Math.max(-.62,Math.min(.62,d))*Math.min(1,m.vv*1.4);g.rotation.y=yaw;
+  if(!y&&!noShadow)shadowAt(x,z);const s2={...(st||{}),blink:(st&&st.blink)??blinkAt(t+x)};delete s2.step;delete s2.bob;
+  C.pose({t,ph:m.ph,vv:m.vv,q:m.q,ant:0,headYaw:Math.max(-.5,Math.min(.5,Math.atan2(Math.sin(camY-yaw),Math.cos(camY-yaw))*.45)),st:{...s2,look:0}})}
+function putC(c,x,z,st,t,y){if(c.userData&&c.userData.c3)return putC3(c,x,z,st,t,y);c.visible=true;c.position.set(x,y??0,z);billboardY(c);if(!y)shadowAt(x,z);if(st)redraw(c,{...st,blink:st.blink??blinkAt(t+x)})}
 function showC(card,on,pos,t,t0,base=1,st){card.visible=on;if(!on)return;card.position.copy(pos);billboardY(card);popCard(card,t,t0,base);if(st)redraw(card,st)}
 const HOSTST={point:{expr:'smirk',armL:[1.5,.1],handL:'point',armR:[.25,.2],handR:'baton',look:-1},worried:{expr:'worried',armL:[1.5,.1],handL:'point',armR:[.25,.2],handR:'baton',look:-1},
   sad:{expr:'sad',armR:[.25,.2],handR:'baton'},shock:{expr:'shock',armL:[2.4,.4],handL:'open',armR:[.25,.2],handR:'baton',look:-1},open:{expr:'smirk',armR:[1.4,.5],handR:'open',armL:[.25,.2],handL:'baton'},
@@ -686,13 +720,15 @@ function poseBlend(card,t,st,dur=.42){let m=_poseMem.get(card);const P={};POSE_K
   if(!m||t<m.t0||t<m.tl-.5||t>m.tl+.5){m={key,cur:P,prev:P,t0:-99,tl:t};_poseMem.set(card,m)}
   if(key!==m.key){m.prev=m.cur;m.key=key;m.t0=t}m.tl=t;
   const u=(t-m.t0)/dur,cur=u>=1?P:lerpPose(m.prev,P,anticK(u));if(t!==m.tc){m.cur=cur;m.tc=t}return{pose:{...st,...cur},since:t-m.t0}}
-function hostDo(t,shS,on,st,cont,hp=[2.7,9.0]){host.visible=on;hostShadow.visible=on;if(!on)return;const D=DIRECT||{};const pop=cont?1:backOut((t-shS.t0)/.3);
+function hostDo(t,shS,on,st,cont,hp=[2.7,9.0]){host.visible=on;hostShadow.visible=on;if(window.__H3)window.__H3.visible=on;if(!on)return;const D=DIRECT||{};const pop=cont?1:backOut((t-shS.t0)/.3);
   if(D.antic&&!cont){const dt=t-shS.t0,w=dt>.3?Math.exp(-(dt-.3)*7)*Math.sin((dt-.3)*24)*.07:0;host.scale.set(Math.max(.05,pop*(1-w)),Math.max(.05,pop*(1+w)),1)}else host.scale.setScalar(Math.max(.05,pop));const hy=hp[2]||0;host.position.set(hp[0],hy,hp[1]);hostShadow.position.set(hp[0]+.12,hy+.08,hp[1]);hostShadow.scale.set(1.1*pop,.42*pop,1);
   let pose=typeof st==='string'?HOSTST[st]:st,since=99,bob=Math.sin(t*3)*3,wind=Math.sin(t*1.7)*.8;
   if(D.antic){since=poseBlend(host,t,pose).since;const dt=Math.min(since,cont?99:t-shS.t0);
     if(since<.6)bob+=since<.09?since/.09*8:8*Math.exp(-(since-.09)*8)*Math.cos((since-.09)*20);   // squash down before the gesture, spring back
     if(dt<2.2)wind+=1.7*Math.exp(-dt*2.8)*Math.sin(dt*10+.5)}                                          // scarf/coat keep swinging after pop / gesture
-  const talk=speaking(t)?+(.25+.75*Math.abs(Math.sin(t*15.7))).toFixed(1):0;redraw(host,{...pose,talk,blink:blinkAt(t+1.7),bob:Math.round(bob),wind:+wind.toFixed(2)});billboardY(host)}
+  const talk=speaking(t)?+(.25+.75*Math.abs(Math.sin(t*15.7))).toFixed(1):0;
+  if(window.HOST3D){if(!window.__H3){window.__H3=char3D('host',1.95);scene.add(window.__H3)}const H=window.__H3;host.material.visible=false;H.visible=true;H.scale.setScalar(host.scale.y);putC3(H,hp[0],hp[1],{...pose,talk,blink:blinkAt(t+1.7),wind:+wind.toFixed(2)},t,hy,true);billboardY(host);return}
+  redraw(host,{...pose,talk,blink:blinkAt(t+1.7),bob:Math.round(bob),wind:+wind.toFixed(2)});billboardY(host)}
 // standard Opa camera at the origin pad (card=true leaves room for a card at HC)
 const HC=V(3.7,1.9,7.4);
 function hostCam(r,O,card){O(V(0,0,0),[card?3.9:3.2,1.8,14.4],[card?3.8:3.15,1.8,14.0],[card?3.5:2.85,card?2.2:2.0,8.4]);r.dof=.35;r.focus=V(2.7,1.6,9)}
@@ -1311,7 +1347,7 @@ const tmpM=new THREE.Matrix4(),tmpQ=new THREE.Quaternion(),tmpV=V(0,0,0),camQ=ne
 function billboardY(o){const p=o.getWorldPosition(tmpV);o.rotation.y=Math.atan2(camera.position.x-p.x,camera.position.z-p.z)}
 
 function update(t){
-  _tNow=t;const R0=rigG(t),sid=R0.shot.id;
+  _tNow=t;const R0=rigG(t),sid=R0.shot.id;LASTR=R0;
   if(window.__camOv){const o=window.__camOv;R0.pos=V(o.pos[0],o.pos[1],o.pos[2]);R0.look=V(o.look[0],o.look[1],o.look[2]);if(o.fov)R0.fov=o.fov;R0.roll=o.roll||0;if(o.fill)R0.fill=o.fill;R0.dof=0;R0.focus=null}
   // camera
   const sh=shakeAt(t);
@@ -1324,19 +1360,24 @@ function update(t){
   camera.updateProjectionMatrix();
   sky.position.copy(camera.position);
   applyPreset(R0.preset,R0.look,R0.pb,R0.elR);hemi.intensity*=R0.fill||1;if(R0.fogMul){scene.fog.near*=R0.fogMul;scene.fog.far*=R0.fogMul}
-  post.uniforms.exposure.value=exposure;
+  {const LFX=window.__lightOv||((typeof LIGHT_FIX!=='undefined')?LIGHT_FIX:null),lf=LFX&&LFX[sid];const key=lf&&lf.key!=null?lf.key:(R0.key!=null?R0.key:((typeof HOST_SHOTS!=='undefined'&&HOST_SHOTS.includes(sid)&&(R0.fov||40)>15)?1.1:0)),ex=lf&&lf.exp!=null?lf.exp:(R0.exp||1);
+   camKey.intensity=key;if(key){camKey.position.copy(camera.position).add(V(0,1.5,0));camKey.target.position.copy(R0.look)}
+   post.uniforms.exposure.value=exposure*ex}
+  // FXK: kekuatan efek global (keputusan user 9 Des 2026: bloom/sinar terlalu kuat, buram cukup tipis). Override per episode: window.FXK={...}
+  const FXK=Object.assign({bloom:.3,ca:.3,grain:.7,dof:.55},window.FXK||{});
   // DOF
   {let dA=R0.dof,fo=R0.focus;
    if(STYLE.lens){ // thin-lens depth of field: blur from focal length (fov), f-stop and focus distance
      if(!fo)fo=R0.look;const f=.036/(2*Math.tan(THREE.MathUtils.degToRad(camera.fov)/2));const N=R0.fstop||STYLE.fstop||2;
-     post.uniforms.phys.value=1;post.uniforms.flen.value=f;post.uniforms.aper.value=f*f/N/.036;post.uniforms.maxPx.value=(STYLE.maxBlur??.024)*post.uniforms.res.value.y;dA=R0.noBokeh?0:1}
-   post.uniforms.dofAmt.value=dA;if(fo)post.uniforms.dofFocus.value=camera.position.distanceTo(fo)}
+     post.uniforms.phys.value=1;post.uniforms.flen.value=f;post.uniforms.aper.value=f*f/N/.036*FXK.dof;post.uniforms.maxPx.value=(STYLE.maxBlur??.024)*FXK.dof*post.uniforms.res.value.y;dA=R0.noBokeh?0:1}
+   post.uniforms.dofAmt.value=STYLE.lens?dA:(dA||0)*FXK.dof;if(fo)post.uniforms.dofFocus.value=camera.position.distanceTo(fo)}
   post.uniforms.cNear.value=camera.near;post.uniforms.cFar.value=camera.far;
   post.uniforms.focal.value=H0/(2*Math.tan(THREE.MathUtils.degToRad(camera.fov)/2));
   {const fw=R0.look.clone().sub(camera.position).setY(0).normalize();rimL.position.copy(R0.look).addScaledVector(fw,40).add(V(0,9,0));rimL.target.position.copy(R0.look);rimL.color.copy(hemi.color).lerp(sun.color,.35);rimL.intensity=(R0.rim??1)*.8*(.6+.4*hemi.intensity/1.3)}
   ENV.update(t,R0.look,camera.position);MISTS.forEach(m=>m.upd(t));
-  {const C=CINE||{},b=C.bloom,gr=C.grade;post.uniforms.bloomAmt.value=b?(b.amt??.5):0;post.uniforms.split.value=gr?(gr.split??.4):0;post.uniforms.con.value=gr?(gr.con??0):0;post.uniforms.warm.value=gr?(gr.warm??.5):0;
-   post.uniforms.grain.value=gr?(gr.grain??.05):0;post.uniforms.ca.value=gr?(gr.ca??.004):0;post.uniforms.seed.value=Math.floor(t*FPS)%97;post.uniforms.whip.value=0;post.uniforms.flashCol.value.set(C.flash||'#ffffff')}
+  {const C=CINE||{},b=C.bloom,gr=C.grade;post.uniforms.bloomAmt.value=b?(b.amt??.5)*FXK.bloom:0;post.uniforms.split.value=gr?(gr.split??.4):0;post.uniforms.con.value=gr?(gr.con??0):0;post.uniforms.warm.value=gr?(gr.warm??.5):0;
+   post.uniforms.grain.value=gr?(gr.grain??.05)*FXK.grain:0;post.uniforms.ca.value=gr?(gr.ca??.004)*FXK.ca:0;post.uniforms.seed.value=Math.floor(t*FPS)%97;post.uniforms.whip.value=0;post.uniforms.flashCol.value.set(C.flash||'#ffffff')}
+  if(typeof CA_OFF!=='undefined'){const s_=shotAt(t);if(s_&&CA_OFF.includes(s_.id))post.uniforms.ca.value=0}   // garis ukur tipis: matikan aberasi warna per shot
   if(typeof WHIPS!=='undefined')for(const [tt,dir,dur] of WHIPS){const u=(t-tt)/(dur/2);if(Math.abs(u)<1){   // whip pan: speed into the cut, out of it the other side
     const A=.55,ang=u<0?dir*A*(1+u)*(1+u):-dir*A*(1-u)*(1-u);camera.rotateY(-ang);post.uniforms.whip.value=dir*90*Math.pow(1-Math.abs(u),1.4)}}
 
@@ -1378,6 +1419,24 @@ function blinkAt(t){const per=1.4;const k=t%per;const i=Math.floor(t/per);const 
 
 function drawFrame(t){
   update(t);
+  // Studio Opa (audit set 6 Des 2026): di shot HOST, kepala Opa tidak boleh turun di bawah 40 % tinggi frame (di situ ada caption
+  // dan bagian atas jadi langit kosong). Kamera dimiringkan sedikit supaya puncak baret ±30 % dari atas. Matikan: HOST_FRAME=false.
+  if(typeof HOST_SHOTS!=='undefined'&&HOST_SHOTS.includes(shotAt(t).id)&&host&&host.visible&&!(typeof HOST_FRAME!=='undefined'&&HOST_FRAME===false)){
+    camera.updateMatrixWorld();const hb=new THREE.Box3().setFromObject(host),top=V((hb.min.x+hb.max.x)/2,hb.max.y,(hb.min.z+hb.max.z)/2).project(camera);
+    if(top.z<1&&top.y<.2&&top.y>-1.2){const tH=Math.tan(THREE.MathUtils.degToRad(camera.fov)/2),d=clamp(Math.atan(top.y*tH)-Math.atan(.4*tH),-.21,0);camera.rotateX(d);camera.updateMatrixWorld()}}
+  // MENU SUDUT (audit sudut 6 Des 2026, tools/qa-angle.mjs): CAM_ALT={shotId:{k,az,k2,fov}} memutar kamera shot itu di sekitar titik
+  // yang dilihat rig asli. k: low · worm · top · hero · orbit · crane · insert · dutch. az = putar arah (derajat), k2 = pengali jarak.
+  if(typeof CAM_ALT!=='undefined'&&LASTR){const sh=shotAt(t),ca=CAM_ALT[sh.id];if(ca){
+    // poros = titik yang dilihat rig asli (pilihan sutradara), jarak asli D; sudut baru berputar di sekitar poros itu
+    const piv=(LASTR.look&&LASTR.look.isVector3?LASTR.look:camera.getWorldDirection(V()).multiplyScalar(10).add(camera.position)).clone(),cp0=camera.position.clone(),D=Math.max(.5,cp0.distanceTo(piv));
+    const i=S.findIndex(x=>x[1]===sh.id),t0=S[i][0],t1=i+1<S.length?S[i+1][0]:END,e=smoother(clamp((t-t0)/Math.max(.1,t1-t0),0,1));
+    const P={low:{el:[-14,-8],k:.85,fov:0},worm:{el:[-32,-26],k:.7,fov:12},top:{el:[74,82],k:1.05,fov:0,spin:16},hero:{el:[26,22],k:1,fov:0,orb:14,az:40},
+      orbit:{el:[10,12],k:1,fov:0,orb:70},crane:{el:[-4,32],k:1,fov:0},insert:{el:[10,8],k:.45,fov:-8},dutch:{el:[6,6],k:.95,fov:0,roll:13,az:25}}[ca.k]||{el:[10,10],k:1,fov:0};
+    const h0=Math.atan2(cp0.x-piv.x,cp0.z-piv.z),h=h0+THREE.MathUtils.degToRad((ca.az??P.az??0)+(P.orb||0)*(e-.5)),el=THREE.MathUtils.degToRad(lerp(P.el[0],P.el[1],e)),dd=D*(ca.k2||P.k);
+    camera.fov=clamp(camera.fov+(ca.fov??P.fov),14,70);camera.position.set(piv.x+Math.sin(h)*Math.cos(el)*dd,piv.y+Math.sin(el)*dd,piv.z+Math.cos(h)*Math.cos(el)*dd);if(camera.position.y<.2)camera.position.y=.2;
+    if(ca.k==='top'){const a=h+THREE.MathUtils.degToRad((P.spin||0)*e);camera.up.set(-Math.sin(a),0,-Math.cos(a))}else camera.up.set(0,1,0);
+    camera.lookAt(piv);if(P.roll)camera.rotateZ(THREE.MathUtils.degToRad(P.roll)*(ca.rollDir||1));camera.updateProjectionMatrix();camera.updateMatrixWorld()}}
+  sky.position.copy(camera.position);
   // pass 1: world colour (+sky, +fx) into the supersampled target
   renderer.shadowMap.needsUpdate=true;
   renderer.setRenderTarget(rtColor);renderer.setClearColor(0x000000,1);renderer.clear();
@@ -1410,11 +1469,11 @@ function loop(){
 if(RENDER){
   startEl.style.display='none';frame.classList.add('render');
   window.__scene=scene;window.__camera=camera;window.__LCARD=L_CARD;window.__LFX=L_FX;
-  window.__END=END;window.__FPS=FPS;window.__SHOTS=S.map(s=>[s[0],s[1]]);window.__GLIDE=(typeof GLIDE!=='undefined')?Object.keys(GLIDE):[];window.__rig=t=>{const r=rig(t);return [r.pos.x,r.pos.y,r.pos.z,r.look.x,r.look.y,r.look.z]};window.__hookEnd=t_hookEnd;
+  window.__END=END;window.__FPS=FPS;window.__SHOTS=S.map(s=>[s[0],s[1]]);window.__subjInfo=ids=>{const o={};const SJ=(typeof SUBJ!=='undefined')?SUBJ:{};for(const id of ids){const v=SJ[id];if(!v){o[id]=null;continue}const w=!v.isObject3D&&!Array.isArray(v)&&typeof v==='object'&&'at' in v;let tw=null;if(w&&v.say){try{tw=A(v.say,v.n||1)}catch(e){}if(tw===0&&!(W[0]&&(W[0].n===v.say)&&(v.n||1)===1))tw=null}o[id]={say:w?v.say||null:null,n:w?v.n||1:1,tw}}return o};window.__HOST=(typeof HOST_SHOTS!=='undefined')?HOST_SHOTS:null;window.__QAOK=(typeof QA_OK!=='undefined')?QA_OK:{};window.__GLIDEMAP=(typeof GLIDE!=='undefined')?Object.fromEntries(Object.entries(GLIDE).map(([k,v])=>[k,v===true?.9:+v||0])):{};window.__GLIDE=(typeof GLIDE!=='undefined')?Object.keys(GLIDE):[];window.__rig=t=>{const r=rig(t);return [r.pos.x,r.pos.y,r.pos.z,r.look.x,r.look.y,r.look.z]};window.__hookEnd=t_hookEnd;
   window.__drawFrame=t=>{drawFrame(t);return true};
   window.__eval=e=>{try{return eval(e)}catch(x){return String(x)}};   // QA only (qa-at.mjs): inspect story values
-  // framing check: SUBJ={shotId: Object3D | [[x,y,z],...] | (t)=>points} → screen bbox of the subject (0..1, y down)
-  window.__frameChk=t=>{if(typeof SUBJ==='undefined')return null;const s=shotAt(t),v=SUBJ[s.id];if(!v)return null;let pts=typeof v==='function'?v(t):v;
+  // framing check: SUBJ={shotId: Object3D | [[x,y,z],...] | (t)=>points | {say:'kata',n,at:<salah satu bentuk tadi>}} (say = kata narasi yang benda ini wakili; dipakai tools/gate.mjs) → screen bbox of the subject (0..1, y down)
+  window.__frameChk=t=>{if(typeof SUBJ==='undefined')return null;const s=shotAt(t);let v=SUBJ[s.id];if(v&&!v.isObject3D&&!Array.isArray(v)&&typeof v==='object'&&'at' in v)v=v.at;if(!v)return null;let pts=typeof v==='function'?v(t):v;if(pts==='hidden'||(pts&&pts.isObject3D&&!subjShown(pts)))return{id:s.id,hidden:1,x0:0,x1:0,y0:0,y1:0,behind:0};
     if(pts&&pts.isObject3D){const b=new THREE.Box3().setFromObject(pts);pts=[0,1,2,3,4,5,6,7].map(i=>[i&1?b.max.x:b.min.x,i&2?b.max.y:b.min.y,i&4?b.max.z:b.min.z])}
     camera.updateMatrixWorld();let x0=9,x1=-9,y0=9,y1=-9,behind=0;pts.forEach(p=>{const q=(p.isVector3?p.clone():V(...p)).project(camera);if(q.z>1)behind++;const x=(q.x+1)/2,y=(1-q.y)/2;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)});
     return{id:s.id,x0,x1,y0,y1,behind}};

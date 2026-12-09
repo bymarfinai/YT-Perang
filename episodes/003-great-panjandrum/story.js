@@ -1,4 +1,5 @@
 //@@SET
+const NOTXT=()=>{const g=new THREE.Group();g.userData.noFit=1;return g}; /* [uji] teks dibuang demi layar bersih */
 // 003 — ported from the first-generation episode.html (tools/port-legacy.py + port-wrap.py), then restyled.
 CINE={light:{sun:1.6,hemi:.52,fill:.85,el:[12,24],exp:1.1},bloom:{amt:.42,th:1},grade:{split:.5,warm:.5,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.5,cool:.4},flash:"#ffe2b0",noHookFlash:true};
 ENVOPT={particles:"leaves",birds:8,wind:1.2,clouds:false};
@@ -40,11 +41,14 @@ function makePanj(){
   const third=new THREE.Group();rot.add(third);
   {const band=mesh(new THREE.CylinderGeometry(R,R,.2,40,1,true).rotateX(Math.PI/2),steel.clone());band.material.side=THREE.DoubleSide;third.add(band);for(let i=0;i<6;i++){const sp=addTo(third,new THREE.BoxGeometry(.1,2*R-.3,.1),wood);sp.rotation.z=i/6*Math.PI}}
   third.visible=false;
-  addTo(rot,new THREE.CylinderGeometry(.78,.78,2.0,28).rotateX(Math.PI/2),drumM);
+  const drumMesh=addTo(rot,new THREE.CylinderGeometry(.78,.78,2.0,28).rotateX(Math.PI/2),drumM.clone());
+  // sinar-X (drum2): isi drum = ±2 ton bahan peledak dalam kaleng-kaleng yang tersusun melingkari poros
+  const xr=new THREE.Group();xr.visible=false;rot.add(xr);{const em=new THREE.MeshStandardMaterial({color:'#e0602a',emissive:'#ff5a1a',emissiveIntensity:.0,roughness:.6}),lid=new THREE.MeshStandardMaterial({color:'#5a4a2a',roughness:.7});
+   [[.32,7],[.6,13]].forEach(([rr,n])=>{for(let i=0;i<n;i++){const a=i/n*Math.PI*2+rr;[-.62,0,.62].forEach(z=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,.52,10).rotateX(Math.PI/2),em);c.position.set(Math.cos(a)*rr,Math.sin(a)*rr,z);xr.add(c)})}});xr.userData.em=em}
   [-.95,0,.95].forEach(z=>addTo(rot,new THREE.TorusGeometry(.79,.05,6,28),steel,0,0,z));
   for(let i=0;i<12;i++){const a=i/12*Math.PI*2;addTo(rot,new THREE.CylinderGeometry(.035,.035,.06,6).rotateX(Math.PI/2),steel,Math.cos(a)*.6,Math.sin(a)*.6,1.01)}
   addTo(rot,new THREE.CylinderGeometry(.12,.12,2.7,10).rotateX(Math.PI/2),steel);
-  g.userData={rot,flames,rockets,third,wheels,R};return g;
+  g.userData={rot,flames,rockets,third,wheels,R,drumMesh,xr};return g;
 }
 const panj=makePanj();scene.add(panj);
 // smoke trail + sparks
@@ -73,6 +77,9 @@ const wall=new THREE.Group();{const cm=M(rep(TX.concrete,6,1.2),'#d6d0c4'),cd=M(
 const dimM=new THREE.MeshBasicMaterial({color:'#ffd21f'});const dims=new THREE.Group();
 {const v=addTo(dims,new THREE.CylinderGeometry(.06,.06,3,8),dimM,0,1.5,0);[[0,0],[3,Math.PI]].forEach(([y,r])=>{const c=addTo(dims,new THREE.ConeGeometry(.2,.4,10),dimM,0,y===0?.2:2.8,0);c.rotation.z=r})}
 dims.layers.set(L_FX);dims.traverse(o=>o.layers.set(L_FX));dims.position.set(21.4,0,WALLZ-2.6);scene.add(dims);
+// garis ukur tebal dinding (wall3): panah kuning melintang di atas dinding, z −1…+1 (2 m)
+const dimsT=new THREE.Group();{addTo(dimsT,new THREE.CylinderGeometry(.07,.07,1.6,8).rotateX(Math.PI/2),dimM,0,0,0);[-1,1].forEach(k=>{const c=addTo(dimsT,new THREE.ConeGeometry(.2,.4,10).rotateX(k*Math.PI/2),dimM,0,0,k*.8)});[-1,1].forEach(k=>addTo(dimsT,new THREE.BoxGeometry(.5,.06,.06),dimM,0,0,k*1.0))}
+dimsT.traverse(o=>o.layers.set(L_FX));dimsT.position.set(33.6,3.45,WALLZ-4);scene.add(dimsT);dimsT.visible=false;
 // beach dressing: huts, deck chairs, umbrellas, bunting
 const beachSet=new THREE.Group();
 {const cols=[['#d94a3a','#f4f1ea'],['#3d6fb0','#f4f1ea'],['#e9b949','#f4f1ea'],['#3aa05a','#f4f1ea'],['#e07a9a','#f4f1ea']];
@@ -121,7 +128,7 @@ const RC=new THREE.Group();{const red=new THREE.MeshStandardMaterial({color:'#d9
 scene.add(RC);RC.visible=false;
 const REM=new THREE.Group();{REM.add(mesh(new THREE.BoxGeometry(.12,.035,.08),new THREE.MeshStandardMaterial({color:'#5a5f66',roughness:.5})));REM.add(mesh(new THREE.CylinderGeometry(.003,.003,.15,4).translate(.04,.08,0),new THREE.MeshStandardMaterial({color:'#1b1a1c'})));[-.03,.02].forEach(x=>REM.add(mesh(new THREE.CylinderGeometry(.012,.012,.02,10).translate(x,.025,0),new THREE.MeshStandardMaterial({color:'#e8222e'}))))}
 scene.add(REM);REM.visible=false;
-Object.assign(Y,{cx:makeYear('DIBATALKAN'),rmt:makeYear('BYE, REMOT!'),y43:makeYear('1943'),m3:makeYear('3 M'),m2:makeYear('2 M'),ton:makeYear('2 TON'),t1:makeYear('THE GREAT'),t2:makeYear('PANJANDRUM'),m3b:makeYear('3 M'),y44:makeYear('1944')});
+Object.assign(Y,{cx:NOTXT(),rmt:NOTXT(),y43:makeYear('1943'),m3:NOTXT(),m2:NOTXT(),ton:NOTXT(),t1:NOTXT(),t2:makeYear('PANJANDRUM'),m3b:NOTXT(),y44:NOTXT()});
 //@@STORY
 MUSIC_MODE='comic';PRESET_B='golden';
 
@@ -129,6 +136,47 @@ const PROPER=new Set(['inggris','tembok','atlantik','januari','the','great','pan
 const FIX={'de':'The','greit':'Great','westwod':'Westward','hou':'Ho!'};
 const t_hookEnd=A('tahun',1);
 // RULES: the first 3–5 s must hit hard; no single shot longer than ~3.2 s.
+// @@EXPOSURE — exposure sheet (tools/exposure.mjs; ditulis ulang otomatis, jangan diedit manual)
+// id | Narasi → Layar | Aksi | Suara | Kamera | Subjek | Momen puncak
+// h1 | "Senjata rahasia Inggris ini" → 'senjata' = CR | cerita | whoosh | V(-1.2,.45,pz+9.5) fov44 | CR | 0.00s
+// h2 | "dibuat untuk menembus Tembok Atlantik..." → 'dibuat' = CR | cerita | - | V(px+9,1.4,pz+2) fov40 | CR | 1.60s
+// h3 | "tapi malah mengejar" → 'tapi' = CR | cerita | - | P([-16,1.7,-105.6],[-16.4,1.75,-106.2],sp) fov46 | CR | 4.44s
+// h3b | "penontonnya sendiri." → Opa | opa | pop | P([-3,1.5,-102.5],[-3.3,1.45,-103.2],sp) fov42 | Opa | -
+// y1943 | "Tahun 1943." → '1943' = Y.y43 | cerita | - | P([-34,10,-92],[-26,8,-94],sp) fov46 | Y.y43 | 7.68s
+// wall1 | "Inggris butuh cara menjebol tembok beton" → 'menjebol' = WB | cerita | - | P([28,1.2,-121],[29,1.4,-120],sp) fov46 | WB | 11.16s
+// wall2 | "setinggi tiga meter," → 'setinggi' = BX([19,0,WALLZ-4],[24,3… | cerita | pop | V(19.4,1.6,WALLZ+3.6) fov40 | BX([19,0,WALLZ-4],[24,3… | 12.36s
+// wall3 | "setebal dua meter." → 'setebal' = WB | cerita | pop | P([36,9,-100],[37,10,-99],sp) fov40 | WB | 13.60s
+// reveal | "Jawabannya: dua roda raksasa," → 'roda' = CR | cerita | clang | P([5.5,1.2,SHORE+9.5],[4.8,1.3,SHORE+8.6],sp) fov42 | CR | 16.48s
+// reveal2 | "masing-masing tiga meter," → 'masing-masing' = CR | glide | - | P([6.5,1.6,SHORE+1.4],[6.0,1.6,SHORE+1.2],sp) fov44 | CR | 17.52s
+// drum | "dengan drum berisi hampir" → 'drum' = CR | cerita | - | P([-2.6,2.0,SHORE+9.5],[-2.4,1.9,SHORE+8.8],sp) fov42 | CR | 19.28s
+// drum2 | "dua ton bahan peledak di tengahnya." → 'peledak' = CR | glide | timpani | P([.4,3.2,SHORE+8.4],[.2,3.0,SHORE+7.8],sp) fov40 | CR | 21.08s
+// rockets | "Penggeraknya? Roket." → 'roket' = CR | glide | whoosh | V(2.8,2.6,SHORE+3.4) fov36 | CR | 23.20s
+// title | "Namanya: De Greit Panjandrum." → 'panjandrum' = Y.t2 | cerita | timpani | P([7,1.3,SHORE+12],[6.2,1.6,SHORE+11],sp) fov48 | Y.t2 | 25.36s
+// secret | "Uji coba pertama digelar diam-diam... di" → 'diam-diam' = CR | glide | pop | P([-6.6,1.6,SHORE+6.6],[-6.2,1.55,SHORE+6.1],g) fov38 | CR | 27.76s
+// beach | "pantai wisata Westwod Hou," → 'pantai' = BX([-16,0,-118],[0,2,-1… | cerita | whoosh | P([-30,4.5,-96],[-22,4,-95],sp) fov46 | BX([-16,0,-118],[0,2,-1… | 28.80s
+// crowd | "yang lagi ramai turis." → 'turis' = BX([-14.3,.2,-112.3],[-… | glide | - | P([-10,1.5,-104],[-10.6,1.45,-104.6],sp) fov40 | BX([-14.3,.2,-112.3],[-… | 31.28s
+// ignite | "Roket dinyalakan." → 'dinyalakan' = CR | cerita | scrape | P([-8.4,1.2,SHORE+6.0],[-8.0,1.2,SHORE+5.5],sp) fov40 | CR | 32.40s
+// speed | "Untungnya, roda itu melaju kencang." → 'melaju' = CR | glide | - | V(px+8,1.6,pz+1.5) fov42 | CR | 34.68s
+// fail | "Sialnya, roket di satu sisi mati..." → 'mati' = CR | cerita | - | V(px-6,1.2,pz+5) fov38 | CR | 37.68s
+// veer | "dan rodanya berbelok." → 'berbelok' = CR | glide | whoosh | P([-12,2.2,-103],[-12.5,2.4,-103.5],sp) fov46 | CR | 39.08s
+// mods1 | "Roket ditambah, roda" → 'ditambah' = CR | cerita | pop | P([3.8,2.2,SHORE+7.4],[3.4,2.2,SHORE+6.9],g) fov40 | CR | 40.32s
+// mods2 | "ketiga dipasang," → 'ketiga' = CR | glide | clang | P([-7.8,2.6,SHORE+6.6],[-7.5,2.8,SHORE+6.1],g) fov42 | CR | 41.28s
+// mods3 | "kabel kemudi diikat." → 'kemudi' = BX([-8,0,-126],[0,3,-11… | cerita | clang | P([4,2.2,-111],[3.6,2.2,-111.6],g) fov44 | BX([-8,0,-126],[0,3,-11… | 42.77s
+// snap | "Kabelnya putus, melecut ke seluruh pantai." → 'putus' = CR | glide | - | P([-10,1.4,-107.5],[-9.7,1.35,-108.1],sp) fov46 | CR | 44.48s
+// rc1 | "Bayangkan mobil remot..." → Opa | opa | engineProp,beep,pop | P([4.6,1.75,-100.4],[4.2,1.7,-100.9],sp) fov40 | Opa | -
+// rc2 | "yang remotnya kamu lempar ke laut." → Opa | opa · glide | whoosh,splash,engineProp | P([3.4,1.7,-99.6],[3.3,1.75,-100.2],sp) fov46 | Opa | -
+// demo1 | "Januari 1944, demo terakhir" → 'demo' = BX([14,0,-105],[18,2.4,… | cerita | - | P([20,1.8,-113],[19,1.7,-112],sp) fov44 | BX([14,0,-105],[18,2.4,… | 52.60s
+// demo2 | "di depan para petinggi militer." → 'petinggi' = CR | cerita | - | V(px+7,1.6,pz+5) fov42 | CR | 54.00s
+// loose | "Roket lepas," → 'lepas' = CR | glide | - | V(px-5.5,1.0,pz+3.5) fov40 | CR | 55.44s
+// turn | "roda berbalik ke arah kamera," → 'berbalik' = CR | cerita | - | V(21.5,1.9,-106.2) fov44 | CR | 56.44s
+// duck | "para jenderal tiarap..." → 'tiarap' = BX([13,0,-105],[17,1.8,… | glide | thud | P([16,1.3,-97.8],[15.6,1.2,-98.5],sp) fov44 | BX([13,0,-105],[17,1.8,… | 58.56s
+// boom | "lalu Panjandrum hancur berkeping-keping." | cerita | - | D(T_BOOM-T_DEMO) fov48 | - | -
+// cancel | "Proyeknya langsung dibatalkan." → Opa | opa · glide | stamp,thud,whoosh | P([4.4,1.8,-100.6],[4.1,1.78,-101.1],sp) fov40 | Opa | -
+// final1 | "Karena senjata paling berbahaya..." → Opa | opa | - | P([5.2,1.7,-99.8],[4.8,1.7,-100.4],sp) fov38 | Opa | -
+// final2 | "kadang buat" → Opa | opa · glide | - | P([4.6,1.7,-100.6],[6.4,2.4,-97.6],sp) fov40 | Opa | -
+// final3 | "pemiliknya sendiri." → Opa | opa | pop | P([5.0,1.85,-99.9],[5.6,2.1,-99.0],sp) fov40 | Opa | -
+// end | "" | penutup | - | - | - | -
+// @@EXPOSURE-END
 const S=[
   [0,'h1'],[A('dibuat'),'h2'],[A('tapi',1),'h3'],[A('penontonnya'),'h3b'],
   [A('tahun',1),'y1943'],[A('inggris',2),'wall1'],[A('setinggi'),'wall2'],[A('setebal'),'wall3'],
@@ -143,7 +191,7 @@ const GOLDEN=[];
 const HOST_SHOTS=['h3b','rc1','rc2','cancel','final1','final2','final3'];
 const GLIDE={reveal2:0.8,drum2:0.8,rockets:0.8,secret:0.8,crowd:0.8,speed:0.8,veer:0.8,mods2:0.8,snap:0.8,rc2:0.8,loose:0.8,duck:0.8,cancel:0.8,final2:0.8};
 // test run (story) and the final demo, as seconds since launch
-CAP_HIDE.push([A('1943'),A('1943',1,true)],[A('tiga',1),A('meter',1,true)],[A('dua',1),A('meter',2,true)],[A('tiga',2),A('meter',3,true)],[A('dua',3),A('ton',1,true)],[A('de'),A('panjandrum',1,true)],[A('1944'),A('1944',1,true)]);
+CAP_HIDE.push([A('1943'),A('1943',1,true)],[A('tiga',1),A('meter',1,true)],[A('tiga',2),A('meter',3,true)],[A('de'),A('panjandrum',1,true)]);
 const T_RUN=A('roket',2)+.35,T_FAIL=A('mati')+.1,T_DEMO=A('januari')+.4,T_LOOSE=A('lepas'),T_TURN=A('berbalik'),T_BOOM=A('hancur')-.05;
 const K={y43:A('1943'),y44:A('1944'),snap:A('putus'),rc:A('lempar')};
 function runA(tt){ // straight up the beach, then the right-hand rockets die and it veers toward the crowd
@@ -209,7 +257,7 @@ function rig(t){
     case 'rc2': r.pos=P([3.4,1.7,-99.6],[3.3,1.75,-100.2],sp);r.look=V(1.5,2.0,-106);r.fov=46;r.dof=.3;r.focus=V(2.2,1.4,-104.6);break;
     case 'demo1': r.pos=P([20,1.8,-113],[19,1.7,-112],sp);r.look=V(16,1.5,-103);r.fov=44;break;
     case 'demo2': r.pos=V(px+7,1.6,pz+5);r.look=V(px,1.5,pz+1);r.fov=42;break;
-    case 'loose': r.pos=V(px-5.5,1.0,pz+3.5);r.look=V(px,1.8,pz);r.fov=40;r.roll=6;break;
+    case 'loose': r.pos=V(px-8.5,1.6,pz+7.5);r.look=V(px,1.6,pz);r.fov=40;r.roll=6;break;
     case 'turn': r.pos=V(21.5,1.9,-106.2);r.look=V(px,1.4,pz);r.fov=44;r.creep=.006;break;
     case 'duck': r.pos=P([16,1.3,-97.8],[15.6,1.2,-98.5],sp);r.look=V(15,.9,-103.5);r.fov=44;r.roll=-6;break;
     case 'boom': {const b0=runD(T_BOOM-T_DEMO);r.pos=P([11,3,-99],[9.5,4.5,-96],sp);r.look=V(b0.x,2,b0.z);r.fov=48;r.creep=0}break;
@@ -229,6 +277,27 @@ function rig(t){
 const DIPS=[[t_hookEnd,"#0b0d14",.25],[A("januari"),"#0b0d14",.3],[A("proyeknya"),"#000000",.25]];
 const IRIS=[[A("bayangkan"),.5],[A("karena"),.5]];
 const FLASHES=[[T_BOOM,.18,.45]];
+
+// Narasi → Layar (STANDAR 001)
+const BX=(a,b)=>()=>[a,b],CR=subjBox(panj),WB=BX([30,0,WALLZ-6],[38,3.2,WALLZ-2]);
+const SUBJ={
+  h1:{say:'senjata',at:CR}, h2:{say:'dibuat',at:CR}, h3:{say:'tapi',at:CR}, y1943:{say:'1943',at:subjBox(Y.y43)}, wall1:{say:'menjebol',at:WB}, wall2:{say:'setinggi',at:BX([19,0,WALLZ-4],[24,3.2,WALLZ-1])}, wall3:{say:'setebal',at:WB},
+  reveal:{say:'roda',at:CR}, reveal2:{say:'masing-masing',at:CR}, drum:{say:'drum',at:CR}, drum2:{say:'peledak',at:CR}, rockets:{say:'roket',at:CR}, title:{say:'panjandrum',at:subjBox(Y.t2)},
+  secret:{say:'diam-diam',at:CR}, beach:{say:'pantai',at:BX([-16,0,-118],[0,2,-106])}, crowd:{say:'turis',at:BX([-14.3,.2,-112.3],[-11.7,1.7,-109.7])}, ignite:{say:'dinyalakan',at:CR}, speed:{say:'melaju',at:CR},
+  fail:{say:'mati',at:CR}, veer:{say:'berbelok',at:CR}, mods1:{say:'ditambah',at:CR}, mods2:{say:'ketiga',at:CR}, mods3:{say:'kemudi',at:BX([-8,0,-126],[0,3,-118])}, snap:{say:'putus',at:CR},
+  demo1:{say:'demo',at:BX([14,0,-105],[18,2.4,-101])}, demo2:{say:'petinggi',at:CR}, loose:{say:'lepas',at:CR}, turn:{say:'berbalik',at:CR}, duck:{say:'tiarap',at:BX([13,0,-105],[17,1.8,-102])},
+  boom:{say:'hancur',at:()=>{const b=runD(T_BOOM-T_DEMO);return [[b.x-3,0,b.z-3],[b.x+3,4,b.z+3]]}},
+};
+// QA_OK — ditinjau 6 Des 2026 (contact sheet + frame CAM): temuan qa-clip ini sengaja/positif palsu.
+//   PROP/CHAR = kotak-batas grup yang bertumpuk (deret kendaraan, bangunan latar, benda di dalam tenda/ruang, benda parkir di y −200)
+//   CAM = kamera di dalam kotak-batas grup besar (interior sengaja: tenda, kabin, terowongan; atau grup latar), frame dicek bersih
+//   EDGE = figuran di tepi frame pada shot rapat, bukan subjek
+const QA_OK={'*':["PROP Group@-1,0,-50 × Mesh@-6,-0,-46", "PROP Group@-12,0,-9 × Group@-15,0,-10", "PROP Group@-2,0,-133 × Mesh@0,0,0", "PROP Group@-2,0,-133 × landingCraft@-2,-0,-141", "PROP Group@-20,0,-31 × Mesh@-6,-0,-46", "PROP Group@-29,0,-15 × Group@-29,0,-19", "PROP Group@-3,0,-109 × Group@-4,0,-111", "PROP Group@-47,0,27 × Group@-45,0,27", "PROP Group@-51,0,18 × Group@-51,0,21", "PROP Group@-64,0,21 × Group@-63,0,24", "PROP Group@73,0,49 × Group@71,0,49"],
+  ignite:["EDGE char:engineer"],
+  reveal2:["EDGE char:engineer"],
+  turn:["EDGE char:photog"]};
+// LIGHT_FIX — cahaya terbaca per shot (tools/qa-light.mjs --fix): key = lampu lembut dari kamera, exp = pengali eksposur
+const LIGHT_FIX={snap:{key:0.8,exp:1},wall1:{key:0.8,exp:1}};
 //@@SFX
 
 const SFX_EVENTS=[
@@ -278,6 +347,7 @@ function ambience0(t){const q=panjAt(t);const burning=q.fire&&!q.idle&&!q.boom;r
   if(sid==='boom'&&bt>0){for(let i=0;i<PUFF;i++){const [a,b,c,d]=puffSeed[i];const k=clamp(bt/2.2);const dir=V(a-.5,b*.8+.1,c-.5).normalize();const sc=(.6+k*2.4)*(1-k*.3);
     tmpM.compose(V(bp.x+dir.x*k*9,1+dir.y*k*9,bp.z+dir.z*k*9),tmpQ.identity(),V(sc,sc,sc));puffs.setMatrixAt(i,tmpM)}puffs.instanceMatrix.needsUpdate=true}
   // dimension markers on the wall
+  dimsT.visible=sid==='wall3'&&t>A('dua',1)-.15;if(dimsT.visible)dimsT.scale.set(1,1,Math.max(.01,smoother(seg(t,A('dua',1)-.15,A('meter',2)))));
   dims.visible=sid==='wall2'||sid==='reveal2';if(sid==='reveal2')dims.position.set(.4,0,SHORE+1);else dims.position.set(21.4,0,WALLZ-2.6);
   // steering cables (mods3 / snap)
   const cabOn=['mods3','snap'].includes(sid);winch.visible=cabOn||sid==='mods2';
@@ -338,6 +408,7 @@ function ambience0(t){const q=panjAt(t);const burning=q.fire&&!q.idle&&!q.boom;r
   Y.y43.visible=sid==='y1943';if(Y.y43.visible)numFx(Y.y43,K.y43,[-18,6,-106],.75,0);
   Y.m3.visible=sid==='wall2';if(Y.m3.visible)numFx(Y.m3,A('tiga',1),[21.4,3.8,WALLZ-2.6],.32,0);
   Y.m2.visible=sid==='wall3';if(Y.m2.visible)numFx(Y.m2,A('dua',1),[34,5.4,WALLZ-4],.6,0);
+  {const u=panj.userData,on=sid==='drum2',k=on?smoother(seg(t,A('dua',3)-.1,A('ton')+.15)):0;u.xr.visible=k>0;const dm=u.drumMesh.material;dm.transparent=k>0;dm.opacity=1-.78*k;dm.depthWrite=k<.5;u.xr.userData.em.emissiveIntensity=.4+.9*k*(.75+.25*Math.sin(t*14))}
   Y.ton.visible=sid==='drum2';if(Y.ton.visible)numFx(Y.ton,A('ton'),[-2.1,3.5,SHORE+1.6],.3,0);
   Y.t1.visible=Y.t2.visible=sid==='title';if(Y.t1.visible){numFx(Y.t1,A('greit'),[-1.4,5.9,SHORE+1],1.0,.06);numFx(Y.t2,A('panjandrum',1),[-1.2,4.5,SHORE+1],1.12,.06)}
   Y.m3b.visible=sid==='reveal2';if(Y.m3b.visible)numFx(Y.m3b,A('tiga',2),[.6,3.6,SHORE+1],.5,0);

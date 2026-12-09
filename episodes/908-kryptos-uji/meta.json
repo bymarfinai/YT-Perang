@@ -1,0 +1,80 @@
+{
+  "no": 908,
+  "slug": "908-kryptos-uji",
+  "title": "[UJI] Kryptos: Kode CIA yang Jawabannya Ketemu di Arsip — standar 001",
+  "status": "ready",
+  "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
+  "duration": null,
+  "sources": [
+    "https://www.scientificamerican.com/article/a-solution-to-the-cias-kryptos-code-is-found-after-35-years/",
+    "https://content.rrauction.com/kryptos-k4-discovered-not-solved-heres-what-actually-happened/",
+    "https://www.rrauction.com/jim-sanborn-kryptos-k4-solution-auction/",
+    "https://en.wikipedia.org/wiki/Kryptos"
+  ],
+  "caption": "35 tahun tak terpecahkan. Jawabannya terselip di arsip museum. #OpaJenderal",
+  "hashtags": [
+    "#misteri",
+    "#cia",
+    "#kryptos",
+    "#sandi",
+    "#shorts"
+  ],
+  "note": "VO belum ada (kredit ElevenLabs habis). voice.mp3 = placeholder hening, words.json = timing ESTIMASI dari narasi.txt. Saat VO siap: generate tts.txt dengan Tigor, 1 take -> ganti voice.mp3 + words.json (Scribe) -> npm run qa:shots NNN -> status ready.",
+  "fix": {
+    "senborn": "Sanborn",
+    "senborn,": "Sanborn,",
+    "kriptos.": "Kryptos.",
+    "kriptos": "Kryptos",
+    "smitsonian.": "Smithsonian.",
+    "smitsonian": "Smithsonian"
+  },
+  "proper": [
+    "jim",
+    "sanborn",
+    "cia",
+    "kryptos",
+    "k4",
+    "k5",
+    "smithsonian",
+    "s"
+  ],
+  "engage": {
+    "badge": "OPA JENDERAL · #008",
+    "question": "Berani tebak isi 97 huruf K4?",
+    "cta": "💬 tulis tebakanmu",
+    "dur": 3.8,
+    "pin_comment": "Yang tebakannya paling mendekati, Opa sematkan 📌",
+    "title": "Kode CIA yang 35 Tahun Belum Terpecahkan"
+  },
+  "vo": {
+    "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
+    "model": "eleven_v4",
+    "take": "take2.mp3",
+    "cut": [
+      69.32,
+      138.91
+    ]
+  },
+  "glb": {
+    "ruang-kantor12": "assets/forma/ruang-kantor12.glb",
+    "ruang-arsip-besar": "assets/forma/ruang-arsip-besar.glb",
+    "ruang-aula-pers": "assets/forma/ruang-aula-pers.glb",
+    "perabot-lemari-buku": "assets/forma/perabot-lemari-buku.glb",
+    "perabot-arsip": "assets/forma/perabot-arsip.glb",
+    "perabot-jam-dinding": "assets/forma/perabot-jam-dinding.glb",
+    "perabot-lampu-gantung": "assets/forma/perabot-lampu-gantung.glb",
+    "perabot-kursi": "assets/forma/perabot-kursi.glb",
+    "perabot-radio": "assets/forma/perabot-radio.glb",
+    "perabot-mesin-tik": "assets/forma/perabot-mesin-tik.glb",
+    "perabot-peta-dinding": "assets/forma/perabot-peta-dinding.glb",
+    "barang-peti-kecil": "assets/forma/barang-peti-kecil.glb",
+    "barang-palet": "assets/forma/barang-palet.glb",
+    "barang-kardus": "assets/forma/barang-kardus.glb",
+    "barang-kardus-buka": "assets/forma/barang-kardus-buka.glb"
+  },
+  "style": {
+    "lens": true,
+    "fstop": 2.4
+  },
+  "hold": "Episode uji audit standar 001 (salinan 008), jangan diunggah"
+}

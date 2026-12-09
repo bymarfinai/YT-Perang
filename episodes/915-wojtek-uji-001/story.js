@@ -74,6 +74,7 @@ function pfAct(A,pos,yaw,st,sc=1){const t=st.t||0;A.visible=true;A.position.copy
     const ex=st.expr||'happy';R=addRot(R,{Jaw:[ex==='shock'?.45:ex==='happy'?.18:st.talk?(.5+.5*Math.sin(t*20))*.3:0,0,0]});
     A.userData.pose(R,P==='sit'?-.44:0)}
   shadowAt(pos.x,pos.z,1.2*sc);return A}
+crate3.userData.noclip=1;shell3.userData.noclip=1;bottle3.userData.noclip=1; /* dibawa beruang: sengaja menempel */
 function pfProps(A,st,cap){crate3.visible=shell3.visible=bottle3.visible=false;pfCap.visible=false;if(!A.userData.ready)return;const l=A.userData.world('LeftFrontFoot'),r=A.userData.world('RightFrontFoot'),mid=l.clone().add(r).multiplyScalar(.5),fw=V(Math.cos(A.rotation.y-Math.PI/2),0,-Math.sin(A.rotation.y-Math.PI/2));
   if(st.carry==='crate'){crate3.visible=true;crate3.position.copy(mid).add(fw.clone().multiplyScalar(.05)).add(V(0,-.2,0));crate3.rotation.y=A.rotation.y}
   if(st.carry==='shell'){shell3.visible=true;shell3.position.copy(mid).add(V(0,-.35,0));shell3.rotation.set(0,A.rotation.y,-.15)}
@@ -149,13 +150,13 @@ function rig(t){
     case 'h2': {const c=carryPos(t);r.pos=P3([c.x+.7,1.5,c.z+2.2],[c.x+.55,1.5,c.z+1.7],sp);r.look=c.clone().add(V(0,1.35,0));r.fov=38;r.creep=0;shake(.05);break}
     case 'y42': O(CP,[14,6,22],[11,5,18],[0,3,-6]);r.fov=48;r.creep=0;break;
     case 'camp': O(CP,[4,1.7,8],[3.4,1.7,7],[-.6,1.4,0]);r.fov=44;break;
-    case 'buy': O(CP,[.3,1.3,6.2],[.3,1.3,5.6],[.25,1.0,0]);r.fov=42;r.creep=.003;break;
+    case 'buy': O(CP,[.6,.95,3.5],[.55,.95,3.1],[.2,.75,.4]);r.fov=40;r.creep=.003;break;
     case 'name': O(CP,[.35,1.1,4.2],[.3,1.1,3.8],[.3,.95,0]);r.fov=40;r.creep=.003;break;
-    case 'play': O(CP,[.4,1.3,5.6],[.35,1.3,5.0],[.2,1.0,0]);r.fov=44;break;
+    case 'play': O(CP,[.55,.95,3.3],[.5,.95,2.9],[.3,.65,.2]);r.fov=42;break;
     case 'ship': O(SE,[26,9,30],[20,7,24],[0,4,0]);r.preset=.9;r.pb='sea';r.fov=46;r.creep=0;break;
     case 'ban': {r.pos=P3([DK.x+3.2,DK.y+1.7,DK.z+3.6],[DK.x+2.8,DK.y+1.7,DK.z+3.2],sp);r.look=V(DK.x-.3,DK.y+1.3,DK.z);r.pb='sea';r.fov=42;break}
     case 'doc': O(Z,[3.85,2.0,9.4],[3.82,1.98,9.2],[3.7,1.7,7.75]);r.creep=.0012;r.fov=40;r.noBokeh=1;break;
-    case 'y44b': O(CA,[26,19,30],[22,19,26],[0,28,-58]);r.fov=48;r.creep=0;r.pb='storm';r.preset=.8;break;
+    case 'y44b': O(CA,[26,19,30],[22,19,26],[0,28,-58]);r.fov=38;r.creep=0;r.pb='storm';r.preset=.8;break;
     case 'carry': {const c=bearPos(t);r.pos=P3([c.x+2.2,1.4,c.z+3.6],[c.x+2,1.45,c.z+3.2],sp);r.look=c.clone().add(V(-.4,1.2,0));r.fov=42;r.pb='storm';r.preset=.8;shake(.06);break}
     case 'kg': {const c=bearPos(t);r.pos=P3([c.x+1.3,1.6,c.z+3.4],[c.x+1.1,1.65,c.z+3.0],sp);r.look=c.clone().add(V(0,1.3,0));r.fov=38;r.pb='storm';r.preset=.8;shake(.05);break}
     case 'nodrop': O(CA,[-.2,1.6,5.4],[.2,1.65,4.8],[1.4,1.0,0]);r.fov=44;r.pb='golden';shake(.04);break;
@@ -169,18 +170,18 @@ function rig(t){
     case 'camp2': O(CP,[-1.6,1.55,4.3],[-1.3,1.55,3.9],[.2,1.5,-.6]);r.fov=38;r.creep=.003;break;
     case 'buy2': O(CP,[-2.3,1.0,3.0],[-2.0,1.0,2.7],[-.3,1.05,.2]);r.fov=38;r.roll=3;r.creep=.004;break;
     case 'drink': O(CP,[.95,.45,1.65],[.8,.45,1.4],[.2,.55,0]);r.fov=34;r.dof=.3;r.focus=V(CP.x+.2,.5,CP.z);break;
-    case 'sleep': O(CP,[-.7,.5,1.7],[-.6,.5,1.45],[.2,.45,0]);r.fov=36;r.roll=-3;r.creep=.004;break;
+    case 'sleep': O(CP,[-1.1,.75,2.5],[-.95,.72,2.2],[.3,.4,.3]);r.fov=38;r.roll=-3;r.creep=.004;break;
     case 'ship2': O(SE,[10,1.5,14],[8,1.8,12],[0,6,0]);r.pb='sea';r.preset=.9;r.fov=46;r.roll=4;break;
     case 'ship3': O(SE,[-14,5,18],[-8,5,18],[2,3,0]);r.pb='sea';r.preset=.9;r.fov=44;r.creep=0;break;
     case 'ban2': {r.pos=P3([DK.x-.7,DK.y+1.5,DK.z+1.5],[DK.x-.55,DK.y+1.5,DK.z+1.2],sp);r.look=V(DK.x+.1,DK.y+1.4,DK.z-1.4);r.pb='sea';r.fov=36;r.creep=.004;break}
-    case 'sol2': {r.pos=P3([3.15,2.0,9.1],[3.2,2.0,8.85],sp);r.look=V(3.65,1.65,7.7);r.fov=40;r.noBokeh=1;break}
+    case 'sol2': {r.pos=P3([3.38,2.1,8.7],[3.42,2.05,8.48],sp);r.look=V(3.65,1.7,7.7);r.fov=34;r.noBokeh=1;break}
     case 'doc2': {r.pos=P3([3.35,2.3,8.6],[3.38,2.25,8.42],sp);r.look=V(3.65,1.72,7.7);r.fov=34;r.noBokeh=1;r.roll=-3;break}
     case 'battle': O(CA,[-10,3,14],[-8,3.2,12],[0,8,-50]);r.fov=46;r.pb='storm';r.preset=.8;r.creep=0;shake(.08);break;
     case 'carry2': {const c=bearPos(t);r.pos=P3([c.x-1.8,.6,c.z+2.6],[c.x-1.6,.65,c.z+2.3],sp);r.look=c.clone().add(V(0,1.3,0));r.fov=36;r.pb='storm';r.preset=.8;shake(.05);break}
     case 'emblem2': O(Z,[3.62,1.85,8.9],[3.64,1.83,8.7],[3.7,1.8,7.75]);r.fov=32;r.creep=.003;break;
     case 'exile2': O(CP,[.3,1.6,4.2],[.3,1.6,3.8],[.3,1.5,-.8]);r.pb='dusk';r.preset=.7;r.fov=36;r.creep=.003;break;
     case 'zoo2': O(ZO,[2.2,1.2,6.5],[2.0,1.2,6.0],[-.4,.8,1.4]);r.pb='day';r.fov=38;break;
-    case 'game1b': {r.pos=P3([4.3,1.45,9.3],[4.15,1.4,9.05],sp);r.look=V(3.55,.9,7.75);r.fov=36;r.dof=0;break}
+    case 'game1b': {r.pos=P3([5.2,1.9,10.6],[5.0,1.85,10.3],sp);r.look=V(3.55,.75,7.75);r.fov=42;r.dof=0;break}
     case 'game3': {r.pos=P3([4.7,1.55,9.8],[4.5,1.5,9.45],sp);r.look=V(3.4,1.1,7.4);r.fov=40;r.dof=0;r.creep=.004;break}
     default: if(['sol','game1','game2'].includes(s.id))XCAM();else HOSTCAM(false);
   }
@@ -189,6 +190,24 @@ function rig(t){
 }
 function carryPos(t){return V(CA.x-2+t*.5,_gY(CA.x,CA.z),CA.z+1.5-t*.1)}
 function bearPos(t){const a=A('tengah');return V(CA.x-3+(t-a)*.55,0,CA.z+2.2-(t-a)*.12)}
+
+// Narasi → Layar (STANDAR 001): kata narasi tiap shot + benda yang wajib tampil besar & utuh saat kata itu diucapkan.
+const _bp=subjBox;
+const SUBJ={
+  h1:{say:'prajurit',at:_bp(pfBear)}, h1b:{say:'peti',at:_bp(crate3)}, h1c:{say:'perang',at:_bp(pfBear,crate3)}, h2:{say:'padahal',at:_bp(pfBear)},
+  y42:{say:'1942',at:_bp(Y.y42)}, camp:{say:'tentara',at:_bp(sol[0],sol[1],sol[2])}, camp2:{say:'baru',at:_bp(sol[1])},
+  buy:{say:'membeli',at:_bp(pfCub)}, buy2:{say:'seorang',at:_bp(boy)}, name:{say:'namanya',at:_bp(pfCub)}, drink:{say:'dia',n:2,at:_bp(pfCub)},
+  sleep:{say:'tidur',at:_bp(pfCub)}, play:{say:'bergulat',at:_bp(pfCub)},
+  ship:{say:'masalahnya',at:_bp(ship)}, ship2:{say:'pasukan',at:_bp(ship)}, ship3:{say:'berlayar',at:_bp(ship)},
+  ban:{say:'peliharaan',at:_bp(pfBear)}, ban2:{say:'dilarang',at:_bp(signCard)},
+  sol2:{say:'didaftarkan',at:_bp(enlist)}, doc:{say:'lengkap',at:_bp(enlist)}, doc2:{say:'jatah',at:_bp(enlist)},
+  y44b:{say:'1944',n:2,at:_bp(Y.m44)}, battle:{say:'pertempuran',at:_bp(abbey)},
+  carry:{say:'tengah',at:_bp(pfBear)}, carry2:{say:'wojtek',n:3,at:_bp(pfBear)}, kg:{say:'seberat',at:_bp(shell3)}, nodrop:{say:'jatuh',at:_bp(crate3)},
+  promo:{say:'kopral',at:_bp(pfBear)}, emblem:{say:'gambar',at:_bp(badge)}, emblem2:{say:'lambang',at:_bp(badge)},
+  exile:{say:'banyak',at:_bp(sol[0],sol[1],sol[2])}, exile2:{say:'pulang',at:_bp(sol[1])},
+  zoo:{say:'wojtek',n:4,at:_bp(pfBear)}, zoo2:{say:'kebun',at:_bp(pfBear)},
+  game1b:{say:'paling',at:_bp(OFD)}, game3:{say:'kilo',n:2,at:_bp(OBEAR)},
+};
 //@@SFX
 const SFX_EVENTS=[
   [0,(S,w)=>{S.thud(w,1);S.gun(w+.05);S.whoosh(w+.1)}],[.9,(S,w)=>S.thud(w,.8)],[2.2,(S,w)=>S.thud(w,1)],[3.3,(S,w)=>S.thud(w,.7)],[A('beruang',1)-.1,(S,w)=>{S.thud(w,.6);S.growl?S.growl(w+.2):S.squawk(w+.2)}],
@@ -249,7 +268,7 @@ function ambience0(t){return{engine:0,strain:0}}
   const dn=t>A('makan')?3:t>A('nomor')?2:t>A('prajurit',2)?1:0;
   docCard.visible=embCard.visible=officeCard.visible=false;
   {const dc=bid==='sol'||bid==='doc',em=bid==='emblem';ES.visible=dc||em;if(ES.visible){ES.scale.setScalar(Math.max(.01,backOut(clamp((t-(bid==='sol'?A('wojtek',2):bid==='doc'?A('lengkap'):bid==='emblem'?A('gambar'):shS.t0))/.3))));enlist.visible=dc;badge.visible=em;if(dc)redraw(docCard,bid==='sol'?{n:0,stamp:t>A('resmi')?1:0}:{n:dn,stamp:1});if(em)badge.rotation.y=Math.sin(t*1.2)*.25}
-   pop3D(Y.rsm,t,A('resmi'),ES.localToWorld(V(0,2.15,0)).toArray(),.11,-.35,bid==='sol');pop3D(Y.kom,t,A('lambang'),ES.localToWorld(V(0,2.15,0)).toArray(),.1,-.35,em)}
+   pop3D(Y.rsm,t,A('resmi'),ES.localToWorld(V(0,2.15,0)).toArray(),.11,-.35,false);/* stempel RESMI di kartu sudah cukup (layar bersih) */pop3D(Y.kom,t,A('lambang'),ES.localToWorld(V(0,2.15,0)).toArray(),.1,-.35,em)}
   {const on=['game1','game2'].includes(bid);OFD.visible=on;OBEAR.visible=on&&bid==='game2';if(on){OFD.scale.setScalar(Math.max(.01,backOut(clamp((t-A('bayangkan'))/.3))));if(OBEAR.visible){const k=smoother(seg(t,A('ternyata'),A('ternyata')+.5));OBEAR.position.copy(OFD.localToWorld(V(-.2,0,-.55)));OBEAR.position.y=-.4+k*.4;OBEAR.rotation.y=OFD.rotation.y;OBEAR.userData.pose({pose:'sit',expr:'happy'})}}
    pop3D(Y.kg,t,A('dua',1),OFD.localToWorld(V(0,2.25,0)).toArray(),.12,-.4,bid==='game2')}
   // Opa
