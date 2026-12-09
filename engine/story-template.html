@@ -598,6 +598,14 @@ scene.add(tankRoot);
 const Y={};
 // ---- generic story helpers ----
 function addTo(g,geo,mat,x=0,y=0,z=0){const me=mesh(geo,mat);me.position.set(x,y,z);g.add(me);return me}
+// kerumunan tokoh 3D (ratusan): satu InstancedMesh per bagian tubuh, pose diam dari src. Mengembalikan "proksi" Object3D
+// (atur position/visible lalu billboardY seperti biasa). Jauh lebih ringan daripada twins() untuk n besar.
+function crowd3D(src,n){src.updateMatrixWorld(true);const inv=new THREE.Matrix4().copy(src.matrixWorld).invert(),parts=[],G=new THREE.Group();G.name='crowd3d';G.userData.isChar=1;G.userData.noclip=1;
+  src.traverse(m=>{if(!m.isMesh)return;for(let q=m;q&&q!==src;q=q.parent)if(!q.visible)return;const im=new THREE.InstancedMesh(m.geometry,m.material,n);im.frustumCulled=false;im.castShadow=m.castShadow;im.receiveShadow=m.receiveShadow;im.layers.mask=m.layers.mask;im.renderOrder=m.renderOrder;im.userData.noclip=1;parts.push([im,new THREE.Matrix4().multiplyMatrices(inv,m.matrixWorld)]);G.add(im)});
+  scene.add(G);G.visible=false;const P=[];for(let i=0;i<n;i++){const o=new THREE.Object3D();o.visible=false;o.userData.crowd=1;scene.add(o);P.push(o)}
+  const Z=new THREE.Matrix4().makeScale(0,0,0),M=new THREE.Matrix4(),prev=scene.onBeforeRender;
+  scene.onBeforeRender=function(...a){if(prev)prev.apply(this,a);G.visible=P.some(o=>o.visible);if(!G.visible)return;
+    for(const [im,L] of parts){for(let i=0;i<n;i++){const o=P[i];im.setMatrixAt(i,o.visible?M.multiplyMatrices(o.matrixWorld,L):Z)}im.instanceMatrix.needsUpdate=true}};return P}
 function twins(src,n){const a=[];if(src.userData.c3){for(let i=0;i<n;i++){const g=char3D(src.userData.look,src.userData.h3,src.userData.o3);g.userData.twinOf=src;g.visible=false;scene.add(g);a.push(g)}return a}   // tokoh 3D: salinan sungguhan, pose ikut sumbernya
   for(let i=0;i<n;i++){const m=new THREE.Mesh(src.geometry,src.material);m.layers.set(L_CARD);m.renderOrder=10;scene.add(m);a.push(m)}return a}
 const shadows=[];function shadowAt(x,z,s=1){const m=shadows.find(m=>!m.userData.used)||(()=>{const n=contactShadow();shadows.push(n);return n})();m.userData.used=true;m.visible=true;m.position.set(x+.1,.08,z);m.scale.set(1.1*s,.42*s,1)}

@@ -141,7 +141,7 @@ const FOLD=new THREE.Group();{const d=PK.desk();FOLD.add(d);const fm=mesh(new TH
 const giCard=char3D('gi',1.8),liftCard=char3D('gi',1.8),artistCard=char3D('artist',1.8),techCard=char3D('tech',1.8),scoutCard=char3D('scout',1.85);
 const squad=twins(giCard,9),lifters=twins(liftCard,4);
 // ---- rasio 1.100 : 40.000 (ops/divisi/n40k): 11 orang asli di depan (1 figur = 100 orang) vs 400 figur "dua divisi" yang mengisi padang ----
-const armySrc=char3D('gi',1.8);redraw(armySrc,{expr:'stern',armL:[.15,.1],armR:[.15,.1]});armySrc.visible=false;const realSrc=char3D('gi',1.8);redraw(realSrc,{expr:'smirk',armL:[.15,.1],armR:[1.6,1.2],handR:'point'});realSrc.visible=false;const realSq=twins(realSrc,11);const ARMY=twins(armySrc,400);ARMY.forEach(m=>m.visible=false);
+const armySrc=char3D('gi',1.8);redraw(armySrc,{expr:'stern',armL:[.15,.1],armR:[.15,.1]});armySrc.visible=false;const realSrc=char3D('gi',1.8);redraw(realSrc,{expr:'smirk',armL:[.15,.1],armR:[1.6,1.2],handR:'point'});realSrc.visible=false;const realSq=twins(realSrc,11);const ARMY=crowd3D(armySrc,400);ARMY.forEach(m=>m.visible=false);
 [artistCard,techCard,scoutCard].forEach(c=>scene.add(c));
 // binocular POV overlay
 const binoc=document.createElement('canvas');binoc.className='ov';binoc.style.cssText='position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none';frame.insertBefore(binoc,document.getElementById('cap'));

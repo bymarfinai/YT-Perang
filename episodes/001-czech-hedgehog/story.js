@@ -291,7 +291,7 @@ function ambience(t){const a=ambience0(t)||{};return{...a,beds:{...ambBeds(t),..
   if(sid==='major3')ks={expr:'stern',armL:[.15,.1],armR:[1.55,.05],handR:'point'};
   if(sid.startsWith('beams')){const k=[K.beam1,K.beam2,K.beam3].filter(x=>t>x-.1).length;ks={expr:k>=2?'grin':'smirk',armL:[.2+k*.15,.4],armR:[.9+k*.25,.6],handR:'open'}}
   if(sid==='assemble')ks=t>K.asm1?{expr:'grin',armL:[2.6,.3],armR:[2.6,.3],handL:'open',handR:'open'}:{expr:'neutral',armL:[.6,.8],armR:[.6,.8]};
-  kasik3.position.set(-1.25,0,1.7);kasikShadow.position.set(-1.13,.04,1.7);
+  {const kz=sid==='h2'?2.3:1.7;kasik3.position.set(-1.25,0,kz);kasikShadow.position.set(-1.13,.04,kz)}
   redraw(kasik3,{...ks,blink:blinkAt(t),bob:Math.round(Math.sin(t*2.4)*3)});
   billboardY(kasik3);
 
