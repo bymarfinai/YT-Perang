@@ -449,3 +449,45 @@ Sumber: dua reel "direction" (getkeyframes, science_in_8bit). Video murah lahir 
 - **Palet inti 3–4 warna per episode** (tulis di komentar SET, mis. `// palet: gandum emas · langit pucat · navy Opa · merah tua`). Aset dan efek baru mengikuti palet; jangan menambah warna cerah acak.
 - **Loop:** komposisi frame terakhir (final3) dibuat menyambung ke frame pertama hook (subjek, arah, warna mirip) supaya penonton tak sadar video mengulang.
 - **Hindari:** layar memutih (sudah dilarang, `noHookFlash`) dan gambar datar yang hanya di-pan.
+
+## 24. Studi referensi @segmentzerostories #2: reel promo "3D Shorts Express" (9 Des 2026)
+> **Referensi riset, belum diterapkan.** Menunggu keputusan user mana yang diadopsi. Sumber: instagram.com/p/DgqJv0dOwSl (33,5 dtk, 1080×1920, 30 fps, VP9). Ini **iklan produk** (Coded Shorts Studio), bukan episode cerita, jadi tempo dan strukturnya berbeda dari reel cerita di §14. Maskot mereka (topi pilot + kacamata, syal kuning, mantel teal) **tidak boleh disalin**.
+
+**Struktur (10 shot, rata-rata ±3,3 dtk, satu set: stasiun kereta saat golden hour)**
+| Dtk | Narasi | Layar | Kamera / transisi |
+|---|---|---|---|
+| 0–3,3 | "Want to make 3D shorts like this? Then hurry!" | Host di bawah papan skor "$11,047 IN 6 WEEKS", kerumunan di peron | Medium, push-in pelan; di "HURRY!" wajah kaget (mata bulat) + host melesat ke lensa → cut |
+| 3,3–6,8 | "Over 400 people jumped on this train in 10 days." | Papan dikosongkan → "400+ ON BOARD" diketik → "IN 10 DAYS" | Crane naik dari peron ke udara (top-down kereta + kerumunan naik), papan ikut di frame |
+| 6,8–11,1 | "Because this style pays. 62 million views." | Host + papan "400+" → berganti "62.7M VIEWS" | Medium, kamera melayang pelan |
+| 11,1–14,7 | "11 thousand dollars in 6 weeks." | Host di atas troli, papan "$11,047 EARNED" → "6 WEEKS SINCE MY FIRST SHORT" | Dutch tilt rendah, host melambaikan topi |
+| 14,7–19,1 | "And none of it was filmed. It's code. My Claude Code skill…" | Host di depan gudang "No. 3" | **Transisi tanda tangan:** di "IT'S CODE" dunia berubah jadi render tanah liat tanpa tekstur (abu-krem, teks kode terproyeksi di permukaan), karakter jadi abu-abu, kamera terus bergerak → sapuan cahaya terang menyapu balik ke dunia berwarna |
+| 19,1–23,2 | "…builds every frame. In my studio, you pause any moment and change anything." | Host di depan gerbong hijau, penumpang di jendela; panel UI aplikasi melayang di atas | Panel UI masuk dengan fade + scale, dunia tetap hidup di bawahnya |
+| 23,2–26,4 | "Or type one sentence, and your Claude Code builds…" | Panel wizard → pemutar video aplikasi | Push-in **masuk ke layar** aplikasi sampai video di dalamnya memenuhi frame |
+| 26,4–27,6 | "…a whole new film." | Sepatu astronot → jejak di debu bulan (makro) | Kamera turun mengikuti kaki, jejak tertinggal |
+| 27,6–29,9 | "Every day, dozens more get on." | Papan "6 WEEKS" → "77 COUNTRIES ON BOARD"; host berjalan mendekat | Sangat rendah di lantai peron, host melewati kamera |
+| 29,9–33,5 | "Comment STUDIO, and jump on!" | Host naik ke beranda belakang gerbong, kereta berangkat; kotak komentar IG berisi "STUDIO" | Follow cam → kamera diam, kereta menjauh. Overlay UI komentar di ±65 % tinggi |
+
+**Yang membuat enak ditonton**
+1. **Dunia yang berubah, bukan cut.** Papan skor (papan hijau, bingkai emas, bohlam marquee, angka dot-matrix LED) adalah perangkat cerita: setiap angka di narasi mengubah papan (kosongkan → ketik per karakter ±0,3–0,5 dtk). Jumlah cut sedikit, tetapi layar selalu memberi informasi baru di kata kuncinya. Satu benda utama (hero object) dipakai ulang 6× dengan isi berbeda.
+2. **Kamera tidak pernah diam.** Setiap shot punya gerak pelan yang konstan (push, drift, crane). Cut hanya di pergantian ide.
+3. **Satu transisi tanda tangan** di puncak argumen ("IT'S CODE"): dunia dikupas jadi render mentah lalu disapu kembali. Transisi ini menjadi bukti visual dari kalimatnya.
+4. **Host = reaksi, bukan dekorasi.** Ekspresi berganti tiap frasa (sombong setengah merem → kaget mata bulat → tertawa mata tertutup), lip-sync, lambaian tangan/topi di kata penekanan.
+5. **Set penuh kehidupan.** Kerumunan berjalan, penumpang di jendela bergerak, uap lokomotif, troli, tong, pagar. Tidak ada frame kosong.
+
+**Caption**
+- Montserrat/Poppins ExtraBold, HURUF KAPITAL, outline gelap tebal + bayangan lembut. 1–3 kata per potongan, tinggi huruf ±4 % frame, di **±75 % tinggi frame** (naik ke ±61 % saat ada overlay UI komentar di bawahnya).
+- **Dua warna:** putih untuk kata biasa, **kuning (#FFD23F-an) untuk kata kunci/akhir kalimat** ("3D SHORTS", "THEN HURRY!", "OVER 400", "PAYS.", "62 MILLION", "SKILL", "ANYTHING.", "CLAUDE CODE"). Pola kira-kira berselang-seling putih/kuning.
+- Muncul dengan fade ±0,1 dtk (tanpa pop/bounce), tanda baca dipertahankan.
+
+**Audio**
+- VO pria Inggris, santai dan percaya diri, ±80 kata / 33 dtk = **±2,4 kata/dtk** (lebih lambat dari patokan kita 3–3,7) dengan jeda sengaja sebelum punchline ("It's code.").
+- Musik ceria (Epidemic Sound) sebagai bed tipis di bawah VO; break kecil di transisi "IT'S CODE". Loudness −14,1 LUFS terintegrasi, LRA 2,5 LU (sangat padat, sama dengan target render kita).
+
+**Visual teknis**
+- Karakter: badan 3D dengan wajah 2D datar + outline tinta tebal (sejalan dengan STANDAR 819). Mata titik/garis, alis tebal, mulut terbuka besar saat bicara.
+- Cahaya: golden hour, langit ungu-biru dengan horizon hangat, key light hangat dari belakang-samping, kabut tipis di gunung, DOF latar sedang (bukan makro ekstrem), bloom tipis.
+- Palet: hijau gerbong/papan · emas · teal host · langit ungu-oranye.
+
+**Selisih dengan engine kita (bahan keputusan):** tempo cut 3,3 dtk vs STANDAR 001 ≤ 2,2 dtk (catatan: ini reel iklan; reel cerita mereka di §14 justru 1,1–1,4 dtk); papan skor yang diperbarui per angka vs `makeYear`/`cardMesh` yang dibatasi ≤ 4; caption dua warna putih/kuning vs caption kuning penuh; transisi "dunia dikupas jadi render mentah" belum ada di engine; tempo VO 2,4 vs 3–3,7 kata/dtk.
+
+**Catatan menarik:** di panel aplikasi mereka (dtk 20–23) terlihat proyek "Why this tank trap is never bolted down" dengan bendera Ceko, satu topik dengan episode 001 kita (Czech Hedgehog).
