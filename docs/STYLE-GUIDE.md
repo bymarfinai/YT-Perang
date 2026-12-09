@@ -451,7 +451,7 @@ Sumber: dua reel "direction" (getkeyframes, science_in_8bit). Video murah lahir 
 - **Hindari:** layar memutih (sudah dilarang, `noHookFlash`) dan gambar datar yang hanya di-pan.
 
 ## 24. Studi referensi @segmentzerostories #2: reel promo "3D Shorts Express" (9 Des 2026)
-> **Referensi riset, belum diterapkan.** Menunggu keputusan user mana yang diadopsi. Sumber: instagram.com/p/DgqJv0dOwSl (33,5 dtk, 1080×1920, 30 fps, VP9). Ini **iklan produk** (Coded Shorts Studio), bukan episode cerita, jadi tempo dan strukturnya berbeda dari reel cerita di §14. Maskot mereka (topi pilot + kacamata, syal kuning, mantel teal) **tidak boleh disalin**.
+> **Referensi riset.** Sudah dijadikan skill `reel-papan-skor` (`.claude/skills/reel-papan-skor/`) dengan alat engine opt-in `CAPSTYLE`, `makeBoard`, `CLAY`, `makeCommentBox` (9 Des 2026). Episode biasa tidak berubah; format ini dipakai hanya di episode uji 8xx sampai user menyetujuinya. Sumber: instagram.com/p/DgqJv0dOwSl (33,5 dtk, 1080×1920, 30 fps, VP9). Ini **iklan produk** (Coded Shorts Studio), bukan episode cerita, jadi tempo dan strukturnya berbeda dari reel cerita di §14. Maskot mereka (topi pilot + kacamata, syal kuning, mantel teal) **tidak boleh disalin**.
 
 **Struktur (10 shot, rata-rata ±3,3 dtk, satu set: stasiun kereta saat golden hour)**
 | Dtk | Narasi | Layar | Kamera / transisi |
