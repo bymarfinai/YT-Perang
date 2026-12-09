@@ -904,49 +904,6 @@ function makeYear(text){
   grp.visible=false;scene.add(grp);return grp;
 }
 
-// PAPAN SKOR (format reel papan skor): papan hijau berbingkai emas + bohlam marquee + angka LED dot-matrix, di atas dua tiang.
-//   const B=makeBoard({w:4,h:2.6,post:3.2}); B.position.set(x,0,z); B.rotation.y=…;
-//   B.states=[{t:A('kata'),head:'JUDUL KECIL',big:'400+',sub:'ON BOARD'}, …]; lalu di UPDATE: B.upd(t)
-//   tiap state baru: papan dikosongkan .14 dtk lalu big & sub diketik per karakter (.055 dtk/karakter); head tidak ikut diketik kalau sama.
-function makeBoard(o={}){
-  const w=o.w??4,h=o.h??2.6,post=o.post??3.2,CW=1024,CH=Math.round(CW*h/w);
-  const grp=new THREE.Group(),c=document.createElement('canvas');c.width=CW;c.height=CH;const g=c.getContext('2d');
-  const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=8;
-  const lit=o.led||'#fff3c4',dim='rgba(255,243,196,.07)',bg=o.bg||'#1f4a2c',gold=o.gold||'#d9a637',font=o.font||'900 {S}px Poppins, Montserrat, "Arial Black", sans-serif';
-  const off=document.createElement('canvas'),og=off.getContext('2d');
-  const dots=(txt,cy,hPx)=>{const cell=Math.max(6,Math.round(hPx/15)),cols=Math.floor(CW*.86/cell),rows=Math.ceil(hPx*1.15/cell);
-    off.width=cols;off.height=rows;og.clearRect(0,0,cols,rows);og.fillStyle='#fff';og.textAlign='center';og.textBaseline='middle';
-    let fs=rows*.92;og.font=font.replace('{S}',fs);const mw=og.measureText(txt).width;if(mw>cols*.97){fs*=cols*.97/mw;og.font=font.replace('{S}',fs)}
-    og.fillText(txt,cols/2,rows/2+rows*.04);const d=og.getImageData(0,0,cols,rows).data,x0=(CW-cols*cell)/2,y0=cy-rows*cell/2;
-    for(let r=0;r<rows;r++)for(let q=0;q<cols;q++){const a=d[(r*cols+q)*4+3]/255;g.fillStyle=a>.45?lit:dim;g.beginPath();g.arc(x0+(q+.5)*cell,y0+(r+.5)*cell,cell*.4,0,7);g.fill()}};
-  const solid=(txt,cy,px)=>{if(!txt)return;g.fillStyle=lit;g.textAlign='center';g.textBaseline='middle';let fs=px;g.font=font.replace('{S}',fs);const mw=g.measureText(txt).width;if(mw>CW*.84){fs*=CW*.84/mw;g.font=font.replace('{S}',fs)}g.fillText(txt,CW/2,cy)};
-  let key='';
-  const paint=(head,big,sub,bulbOn)=>{const k=head+'|'+big+'|'+sub+'|'+bulbOn;if(k===key)return;key=k;
-    g.fillStyle=bg;g.fillRect(0,0,CW,CH);const m=CW*.035;g.strokeStyle=gold;g.lineWidth=CW*.012;g.strokeRect(m,m,CW-2*m,CH-2*m);
-    const n=Math.round((CW+CH)/34);for(let i=0;i<n*2;i++){const u=i/(n*2),per=2*(CW+CH-4*m*1.7),dd=u*per,ww=CW-2*m*1.7,hh=CH-2*m*1.7;let x,y;
-      if(dd<ww){x=dd;y=0}else if(dd<ww+hh){x=ww;y=dd-ww}else if(dd<2*ww+hh){x=ww-(dd-ww-hh);y=hh}else{x=0;y=hh-(dd-2*ww-hh)}
-      g.fillStyle=((i+bulbOn)%3)?'#fff0b0':'#8a6a2a';g.beginPath();g.arc(m*1.7+x,m*1.7+y,CW*.008,0,7);g.fill()}
-    solid(head,CH*.17,CH*.085);g.fillStyle=gold;g.fillRect(CW*.2,CH*.25,CW*.6,CH*.006);
-    if(big)dots(big,CH*.48,CH*.3);g.fillRect(CW*.22,CH*.71,CW*.56,CH*.006);solid(sub,CH*.82,CH*.1);tex.needsUpdate=true};
-  const face=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tex,toneMapped:false}));face.position.set(0,post+h/2,.09);grp.add(face);
-  const wood=new THREE.MeshStandardMaterial({color:'#3a2616',roughness:.8}),trim=new THREE.MeshStandardMaterial({color:gold,roughness:.45,metalness:.3}),iron=new THREE.MeshStandardMaterial({color:'#1b1b1e',roughness:.7});
-  const box=(bw,bh,bd,mat,x,y,z)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(bw,bh,bd),mat);b.position.set(x,y,z);b.castShadow=true;grp.add(b);return b};
-  box(w+.24,h+.24,.16,wood,0,post+h/2,0);box(w+.4,.12,.36,trim,0,post+h+.16,.04);box(w+.3,.06,.22,trim,0,post-.1,.03);
-  for(const sx of[-1,1])box(.13,post+.1,.13,iron,sx*w*.3,(post+.1)/2,-.05);
-  grp.states=o.states||[];grp.face=face;
-  grp.upd=t=>{let st=null,pv=null;for(const s of grp.states){if(t>=s.t){pv=st;st=s}}const bulb=Math.floor(t*6)%3;
-    if(!st){paint('','','',bulb);return}const lt=t-st.t,CL=.14,TY=.055;
-    if(lt<CL&&pv){paint(st.head??pv.head??'','','',bulb);return}
-    const n=Math.floor((lt-(pv?CL:0))/TY)+1,bg=st.big||'',sb=st.sub||'';paint(st.head||'',bg.slice(0,n),sb.slice(0,Math.max(0,n-bg.length)),bulb)};
-  scene.add(grp);document.fonts?.ready?.then(()=>{key=''});return grp;
-}
-// KOTAK KOMENTAR (CTA kata kunci di penutup, format reel papan skor): const CB=makeCommentBox(); di UPDATE: CB.upd(t, A('komentar'), 'OPA', 'Komentar OPA, nanti Opa balas')
-//   muncul fade .2 dtk, kata kunci diketik .08 dtk/huruf + kursor berkedip, di ±83 % tinggi frame (caption naikkan ke ±61 %: CAPSTYLE.top)
-function makeCommentBox(){const el=document.createElement('div');el.className='ov';el.innerHTML=`<div style="position:absolute;left:7%;right:7%;top:83%;height:calc(var(--fw)*.105);background:#fff;border-radius:999px;border:calc(var(--fw)*.006) solid #ffd21f;box-shadow:0 calc(var(--fw)*.01) calc(var(--fw)*.03) rgba(0,0,0,.35);display:flex;align-items:center;gap:calc(var(--fw)*.025);padding:0 calc(var(--fw)*.025);font:700 calc(var(--fw)*.042)/1 Poppins,Montserrat,Arial,sans-serif;color:#111"><span style="flex:none;width:calc(var(--fw)*.065);height:calc(var(--fw)*.065);border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffd76a,#f39c12)"></span><span class="tx" style="flex:1;color:#999;font-weight:500">Tulis komentar…</span><span style="flex:none;width:calc(var(--fw)*.065);height:calc(var(--fw)*.065);border-radius:50%;background:#1d6ff2;color:#fff;display:flex;align-items:center;justify-content:center;font-size:calc(var(--fw)*.035)">➤</span></div><div class="hn" style="position:absolute;left:0;right:0;top:calc(83% + var(--fw)*.125);text-align:center;font:600 calc(var(--fw)*.03)/1 Poppins,Arial,sans-serif;color:#fff;text-shadow:0 1px 3px #000"></div>`;document.getElementById('frame').appendChild(el);el.style.opacity=0;
-  return {upd(t,t0,word,hint){const tx=el.querySelector('.tx');el.style.opacity=clamp((t-t0)/.2);if(t<t0)return;const n=Math.floor((t-t0-.35)/.08)+1;
-    if(n<=0){tx.textContent='Tulis komentar…';tx.style.color='#999';tx.style.fontWeight=500}else{tx.textContent=word.slice(0,n)+(Math.floor(t*2.5)%2?'|':'');tx.style.color='#111';tx.style.fontWeight=900}
-    el.querySelector('.hn').textContent=hint||''}}}
-
 // keep 3D text inside the frame (and above the caption band) — scales down / slides it in camera space
 const _fb=new THREE.Box3(),_fv=new THREE.Vector3(),_fr=new THREE.Vector3(),_fu=new THREE.Vector3(),_fd=new THREE.Vector3();
 function fitFrame(obj,mx=.86,yTop=.9,yBot=-.06){
@@ -990,12 +947,12 @@ const normalMat=new THREE.MeshNormalMaterial();
 const post=new THREE.ShaderMaterial({
   uniforms:{tColor:{value:null},tDepth:{value:null},tNormal:{value:null},res:{value:new THREE.Vector2(1,1)},cNear:{value:.1},cFar:{value:600},
     inkPx:{value:2},inkCol:{value:new THREE.Color('#030303')},dofFocus:{value:5},dofAmt:{value:0},flash:{value:0},exposure:{value:1},
-    sat:{value:1.05},vign:{value:.35},aoAmt:{value:.55},aoR:{value:.7},focal:{value:800},dbg:{value:+(new URLSearchParams(location.search).get('dbg')||0)},inkFade:{value:new THREE.Vector2(55,95)},dofRad:{value:14},dofTaps:{value:16},bokehHi:{value:0},phys:{value:0},clay:{value:0},clayCol:{value:new THREE.Color('#cdbfa6')},sweep:{value:-1},aper:{value:.03},flen:{value:.05},maxPx:{value:40},
+    sat:{value:1.05},vign:{value:.35},aoAmt:{value:.55},aoR:{value:.7},focal:{value:800},dbg:{value:+(new URLSearchParams(location.search).get('dbg')||0)},inkFade:{value:new THREE.Vector2(55,95)},dofRad:{value:14},dofTaps:{value:16},bokehHi:{value:0},phys:{value:0},aper:{value:.03},flen:{value:.05},maxPx:{value:40},
     tBloom:{value:null},bloomAmt:{value:0},con:{value:0},split:{value:0},warm:{value:0},grain:{value:0},seed:{value:0},ca:{value:0},whip:{value:0},flashCol:{value:new THREE.Color('#ffffff')},eyeC:{value:new THREE.Vector2(.5,.5)},eyeAmt:{value:0}},
   depthTest:true,depthWrite:true,depthFunc:THREE.AlwaysDepth,
   vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}`,
   fragmentShader:`
-  uniform sampler2D tColor,tDepth,tNormal;uniform vec2 res;uniform float cNear,cFar,inkPx,dofFocus,dofAmt,flash,exposure,sat,vign,aoAmt,aoR,focal;uniform vec3 inkCol;uniform vec2 inkFade;uniform float dbg,dofRad,dofTaps,bokehHi,phys,aper,flen,maxPx;uniform sampler2D tBloom;uniform float con,bloomAmt,split,warm,grain,seed,ca,whip;uniform vec2 eyeC;uniform float eyeAmt;uniform vec3 flashCol;uniform float clay,sweep;uniform vec3 clayCol;
+  uniform sampler2D tColor,tDepth,tNormal;uniform vec2 res;uniform float cNear,cFar,inkPx,dofFocus,dofAmt,flash,exposure,sat,vign,aoAmt,aoR,focal;uniform vec3 inkCol;uniform vec2 inkFade;uniform float dbg,dofRad,dofTaps,bokehHi,phys,aper,flen,maxPx;uniform sampler2D tBloom;uniform float con,bloomAmt,split,warm,grain,seed,ca,whip;uniform vec2 eyeC;uniform float eyeAmt;uniform vec3 flashCol;
   // circle of confusion in RT pixels: thin lens (phys) or the old artistic curve
   float CPX(float z){if(phys>.5)return min(aper*abs(z-dofFocus)/(max(z,.05)*max(dofFocus-flen,.01))*res.y,maxPx);return clamp(abs(z-dofFocus)/max(z,.3)*1.6,0.,1.)*dofAmt*dofRad;}
   varying vec2 vUv;
@@ -1038,12 +995,6 @@ const post=new THREE.ShaderMaterial({
     col*=exposure;
     col=neutral(col);
     col=mix(col,inkCol,edge*.95);
-    if(clay>0.){   // CLAY: dunia dikupas jadi render mentah tanpa tekstur (tanah liat + garis tinta), disapu balik oleh pita cahaya (sweep)
-      vec3 nn=normalize(texture2D(tNormal,vUv).xyz*2.-1.);float lu=dot(col,vec3(.2126,.7152,.0722));
-      float sh=.58+.42*clamp(dot(nn,normalize(vec3(.35,.75,.55))),0.,1.);vec3 cc=d0>.99999?clayCol*1.12:clayCol*sh*(.78+.44*lu);
-      cc=mix(cc,inkCol,edge*.95);float m=clay;
-      if(sweep>-.5){float p=vUv.x*.55+(1.-vUv.y)*.45;m*=smoothstep(sweep-.015,sweep+.015,p);col+=vec3(1.,.94,.82)*exp(-pow((p-sweep)*16.,2.))*1.1*clay;}
-      col=mix(col,cc,m);}
     float l=dot(col,vec3(.2126,.7152,.0722));col=mix(vec3(l),col,sat);
     vec2 q=vUv-.5;if(eyeAmt>0.){vec2 e=(vUv-eyeC)*vec2(res.x/res.y,1.);float d=length(e);col*=mix(1.+.12*eyeAmt,1.-.34*eyeAmt,smoothstep(.10,.60,d));col*=1.-vign*.5*dot(q,q)*1.4;}else col*=1.-vign*dot(q,q)*1.4;
     col=srgb(clamp(col,0.,1.));
@@ -1140,16 +1091,7 @@ const CAPS=[];
 function disp(w){let core=w.replace(/[.,:;…]+$/,'');let punct=w.slice(core.length).replace('...','…');
   const lo=core.toLowerCase();if(Object.prototype.hasOwnProperty.call(FIX,lo))core=FIX[lo];else if(!PROPER.has(lo)&&!/^\d/.test(core))core=core.toLowerCase();
   return{core,punct,txt:core+punct};}
-// CAPSTYLE (opsional, format reel papan skor): {top:'75%', size:.075, base:'#fff', key:'#ffd21f', keys:[A('kata'),'kata',…], chunk:3, maxCh:16, gap:.28, fade:.12, upper:true, stroke:.011}
-//   potongan 1–3 kata (putus di tanda baca / jeda), putih biasa, kuning kalau memuat kata kunci (waktu dari A() = kemunculan itu saja; string = semua kemunculan), fade tanpa pop
-const CAPS_ST=(typeof CAPSTYLE!=='undefined'&&CAPSTYLE)?Object.assign({top:'75%',size:.075,base:'#ffffff',key:'#ffd21f',keys:[],chunk:3,maxCh:16,gap:.28,fade:.12,upper:true,stroke:.011},CAPSTYLE):null;
-const isKey=i=>!!CAPS_ST&&CAPS_ST.keys.some(k=>typeof k==='number'?Math.abs(k-W[i].s)<.02:W[i].n===k);
-if(CAPS_ST)for(let i=0;i<W.length;i++){
-  const a=disp(W[i].w);if(!a.core&&CAPS.length){const c=CAPS[CAPS.length-1];c.e=W[i].e;if(a.punct)c.txt+=a.punct;continue}
-  const c={s:W[i].s,e:W[i].e,txt:a.txt,key:isKey(i)};let n=1;
-  while(n<CAPS_ST.chunk&&i+1<W.length&&!/[.,!?…:;]$/.test(c.txt)&&W[i+1].s-c.e<CAPS_ST.gap){const b=disp(W[i+1].w);if(!b.core||(c.txt+' '+b.txt).length>CAPS_ST.maxCh)break;c.txt+=' '+b.txt;c.e=W[i+1].e;c.key=c.key||isKey(i+1);i++;n++}
-  CAPS.push(c)}
-else for(let i=0;i<W.length;i++){
+for(let i=0;i<W.length;i++){
   const a=disp(W[i].w);let txt=a.txt,s=W[i].s,e=W[i].e;
   if(!a.core&&CAPS.length){const c=CAPS[CAPS.length-1];c.e=e;if(a.punct)c.txt+=a.punct;continue}   // FIX:'' = ejaan yang ditelan kata sebelumnya ('Si Ai Ei' → 'CIA')
   if(/^[a-zA-Z]{1,3}$/.test(a.core)&&!a.punct&&i+1<W.length&&W[i+1].s-e<.25&&disp(W[i+1].w).core){txt=txt+' '+disp(W[i+1].w).txt;e=W[i+1].e;i++}
@@ -1157,14 +1099,12 @@ else for(let i=0;i<W.length;i++){
 }
 for(let i=0;i<CAPS.length;i++){const nx=CAPS[i+1];CAPS[i].hold=nx?Math.min(nx.s,CAPS[i].e+.45):CAPS[i].e+.6}
 const capEl=document.getElementById('cap');let lastCap=-1;
-if(CAPS_ST){capEl.style.top=CAPS_ST.top;const st=document.createElement('style');st.textContent=`#cap span{font-size:calc(var(--fw)*${CAPS_ST.size});${CAPS_ST.upper?'text-transform:uppercase;':''}-webkit-text-stroke:calc(var(--fw)*${CAPS_ST.stroke}) #0b0b0b;text-shadow:0 calc(var(--fw)*.006) 0 #0b0b0b,0 calc(var(--fw)*.012) calc(var(--fw)*.02) rgba(0,0,0,.45)}`;document.head.appendChild(st)}
 function captions(t){
   let idx=-1;for(let i=0;i<CAPS.length;i++){if(t>=CAPS[i].s&&t<CAPS[i].hold){idx=i;break}}
   if(idx>=0&&CAP_HIDE.some(([h0,h1])=>CAPS[idx].s>=h0-.02&&CAPS[idx].s<h1))idx=-1;
-  if(idx!==lastCap){lastCap=idx;capEl.innerHTML=idx>=0?`<span${CAPS_ST?` style="color:${CAPS[idx].key?CAPS_ST.key:CAPS_ST.base}"`:''}>${CAPS[idx].txt}</span>`:'';
+  if(idx!==lastCap){lastCap=idx;capEl.innerHTML=idx>=0?`<span>${CAPS[idx].txt}</span>`:'';
     const sp=capEl.firstChild;if(sp){const fit=capEl.clientWidth*.96/Math.max(1,sp.offsetWidth);
       if(fit<1)sp.style.fontSize=(parseFloat(getComputedStyle(sp).fontSize)*fit).toFixed(2)+'px'}}
-  if(idx>=0&&CAPS_ST){const sp=capEl.firstChild;if(sp){sp.style.transform='none';sp.style.opacity=clamp((t-CAPS[idx].s)/CAPS_ST.fade).toFixed(3)}return}
   if(idx>=0){const k=clamp((t-CAPS[idx].s)/.22),c1=1.70158,c3=c1+1,e=1+c3*Math.pow(k-1,3)+c1*Math.pow(k-1,2);
     const sp=capEl.firstChild;if(sp)sp.style.transform=`scale(${(.7+.3*e).toFixed(4)})`}
 }
@@ -1438,8 +1378,6 @@ function update(t){
   ENV.update(t,R0.look,camera.position);MISTS.forEach(m=>m.upd(t));
   {const C=CINE||{},b=C.bloom,gr=C.grade;post.uniforms.bloomAmt.value=b?(b.amt??.5)*FXK.bloom:0;post.uniforms.split.value=gr?(gr.split??.4):0;post.uniforms.con.value=gr?(gr.con??0):0;post.uniforms.warm.value=gr?(gr.warm??.5):0;
    post.uniforms.grain.value=gr?(gr.grain??.05)*FXK.grain:0;post.uniforms.ca.value=gr?(gr.ca??.004)*FXK.ca:0;post.uniforms.seed.value=Math.floor(t*FPS)%97;post.uniforms.whip.value=0;post.uniforms.flashCol.value.set(C.flash||'#ffffff')}
-  {let ca_=0,sw_=-1;if(typeof CLAY!=='undefined')for(const c of CLAY){if(t>=c.t0&&t<c.t1+.05){ca_=smoother(seg(t,c.t0,c.t0+(c.in??.35)));if(c.sw!=null&&t>=c.sw)sw_=-.08+1.16*smoother(seg(t,c.sw,c.t1));if(c.col)post.uniforms.clayCol.value.set(c.col);break}}   // CLAY=[{t0,sw,t1,in,col}]
-   post.uniforms.clay.value=ca_;post.uniforms.sweep.value=ca_>0?sw_:-1;if(ca_>0)post.uniforms.ca.value=0}
   if(typeof CA_OFF!=='undefined'){const s_=shotAt(t);if(s_&&CA_OFF.includes(s_.id))post.uniforms.ca.value=0}   // garis ukur tipis: matikan aberasi warna per shot
   if(typeof WHIPS!=='undefined')for(const [tt,dir,dur] of WHIPS){const u=(t-tt)/(dur/2);if(Math.abs(u)<1){   // whip pan: speed into the cut, out of it the other side
     const A=.55,ang=u<0?dir*A*(1+u)*(1+u):-dir*A*(1-u)*(1-u);camera.rotateY(-ang);post.uniforms.whip.value=dir*90*Math.pow(1-Math.abs(u),1.4)}}
