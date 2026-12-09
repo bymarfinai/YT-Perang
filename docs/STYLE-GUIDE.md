@@ -56,6 +56,32 @@ Hasil audit 5 Des 2026: 001 = 8/8 · 002–003 = 7/8 · 004–013 = 4–6/8 (kec
 
 ---
 
+## ★ STANDAR 819: karakter 3D & tidak ada yang menembus (disetujui user 9 Des 2026)
+Contoh jadi: `episodes/819-the-thing-3d-uji` (019 dengan semua tokoh 3D). Berlaku untuk setiap episode yang dirombak sesudah ini, di samping STANDAR 001.
+
+**Karakter**
+- Semua tokoh 3D (versi C, `engine/chars3d.js`), termasuk Opa (`window.HOST3D=true`). Buat dengan `char3D(look, tinggiMeter)`; `putC` otomatis memakai jalur 3D.
+- Wajah & seragam = gambar 2D dari `chars.js` yang ditempel ke bentuk 3D. Topi, headset, kacamata pilot, helm, sorban: **bentuk 3D**, bukan papan bergambar. Look baru dengan topi baru → tambahkan bentuk 3D-nya di `chars3d.js` dan cek di jajaran semua look.
+- Bahan matcap cel (bayangan tetap): tidak boleh berkilau emas. Gerak: panggul-dada berlawanan, tumit-jari, siku menyusul, napas saat diam, ujung mantel/topi/syal/dasi ikut bergoyang tipis.
+- Wajah selalu kelihatan: putaran badan saat jalan dibatasi ±0,62 rad dari kamera.
+
+**Tangan & benda**
+- Benda yang dipegang menempel ke tangan sungguhan: posisi dari `handPos(tokoh, sisi)` (titik tengah dua tangan kalau dipegang berdua), raihan ke depan lewat `fwdL/fwdR`.
+- Benda diangkat lewat depan kepala (lengkung ke depan), bukan menembus kepala; di atas kepala duduk di atas telapak tangan, di atas topi.
+- Saat tangan dipakai untuk hal lain (jabat tangan), benda dipegang tangan satunya di samping badan, tidak menempel ke mantel.
+- Tongkat/alat panjang di dekat dinding: sejajar dinding.
+
+**Tidak ada yang menembus**
+- Gerbang ke-4 `tools/qa-tembus.mjs` (otomatis di `node tools/gate.mjs NNN`): tiap 0,25 dtk dicek apakah titik badan tokoh 3D atau benda pegangan (nama `wand/baton/held` atau `userData.held`) keluar dari ruang dalam `makeRoom` (lewat dinding/panel) atau masuk ke benda padat (kursi, meja, tangga, kendaraan). Telapak tangan yang menyentuh benda = memegang, tidak dihitung.
+- Perbaikan yang dipakai: geser jalur tokoh, majukan perabot selama shot itu (`chair.position.z=… bid==='y52'?…`), tokoh di tangga berdiri DI anak tangga (bukan di dalam rangka), lebarkan rangka tangga, tokoh pembawa tangga diberi jarak.
+- Pengecualian sengaja ditulis eksplisit: `const QA_TEMBUS_OK=['suit×desk']` + alasan.
+
+**Efek layar** (engine `FXK`, berlaku semua episode): bloom ×0,3, geser warna ×0,3, butiran ×0,7, buram latar ×0,55. Sinar/pendaran tipis saja; buram boleh tapi tipis.
+
+**Cara cek & kirim**
+- QA: frame tiap 0,5 dtk (bukan hanya di kata kunci) + `gate` 4/4 lulus.
+- Hasil ke user lewat pratinjau HTML (bisa diputar di browser), bukan MP4. MP4/1080p final dirender di laptop user.
+
 ## 0. Aturan pacing (WAJIB, berlaku untuk semua episode)
 - **Hook 0–5 detik harus "meledak".** Tidak boleh dibuka dengan shot diam atau pemandangan. Buka dengan 2–3 beat cepat (±1,5–2 detik per beat):
   1. Aksi paling dramatis, biasanya *flash-forward* ke klimaks cerita (`simTime()` memetakan waktu hook ke momen klimaks), lengkap dengan gerak cepat ke arah kamera, benturan, flip-shake, dan SFX.

@@ -7,6 +7,8 @@
 //                                         besar + utuh di frame saat kata itu diucapkan
 //   3. qa-clip 0 temuan                   (EDGE kepala Opa di shot host diabaikan; pengecualian sengaja
 //                                         ditulis eksplisit di story.js: QA_OK={shotId:['EDGE gi'], '*':['…']})
+//   4. qa-tembus 0 temuan                 tokoh 3D + benda pegangan dicek tiap 0,25 dtk: tidak menembus dinding
+//                                         ruangan atau benda padat (pengecualian: QA_TEMBUS_OK=['suit×desk',…])
 //
 // SUBJ di story.js:  const SUBJ={ tank:{say:'tank', at:subjBox(TANK)}, kg:{say:'seberat', at:subjBox(peti, Wojtek)}, ... }
 //   at  = subjBox(obj1,obj2,...) (disarankan; cek benda yang tampil) | Object3D | [[x,y,z],...] | (t)=>titik
@@ -143,11 +145,20 @@ export function clipCheck(slug, host = [], qaOk = {}) {
   return { ok: ok && real.length === 0, findings: real, ran: ok, raw: ok ? '' : out.slice(-400) };
 }
 
+// ---- gerbang 4: qa-tembus (proses terpisah, seluruh durasi) ----
+export function tembusCheck(slug) {
+  const r = spawnSync(process.execPath, [path.join(ROOT, 'tools', 'qa-tembus.mjs'), slug.slice(0, 3)], { encoding: 'utf8', timeout: 1800000 });
+  const out = (r.stdout || '') + (r.stderr || ''); const ran = /qa-tembus: \d+ temuan/.test(out);
+  const findings = out.split('\n').filter(l => /^\s+✖ /.test(l)).map(l => l.trim().replace(/^✖ /, ''));
+  return { ok: ran && r.status === 0, findings, ran, raw: ran ? '' : out.slice(-400) };
+}
+
 export async function fullGate(browser, slug, { clip = true } = {}) {
   const res = await checkEpisode(browser, slug);
   if (res.error) return { ...res, pass: false };
   res.clip = clip ? clipCheck(slug, res.host, res.qaOk) : { ok: true, findings: [], ran: false, skipped: true };
-  res.pass = res.score >= MIN_SCORE && res.subjOk && res.clip.ok;
+  res.tembus = clip ? tembusCheck(slug) : { ok: true, findings: [], ran: false, skipped: true };
+  res.pass = res.score >= MIN_SCORE && res.subjOk && res.clip.ok && res.tembus.ok;
   res.hash = storyHash(slug);
   return res;
 }
@@ -164,6 +175,12 @@ export function printGate(res, { verbose = true } = {}) {
     else if (!res.clip.ran) console.log(`  [3] qa-clip: gagal jalan ✖ ${res.clip.raw}`);
     else console.log(`  [3] qa-clip: ${res.clip.findings.length} temuan ${res.clip.ok ? '✔' : '✖'}`);
     if (verbose && res.clip.findings.length) res.clip.findings.slice(0, 15).forEach(([id, f]) => console.log(`      ✖ ${id.padEnd(10)} ${f}`));
+  }
+  if (res.tembus) {
+    if (res.tembus.skipped) console.log('  [4] qa-tembus: dilewati');
+    else if (!res.tembus.ran) console.log(`  [4] qa-tembus: gagal jalan ✖ ${res.tembus.raw}`);
+    else console.log(`  [4] qa-tembus: ${res.tembus.findings.length} temuan ${res.tembus.ok ? '✔' : '✖'}`);
+    if (verbose) res.tembus.findings.slice(0, 15).forEach(f => console.log(`      ✖ ${f}`));
   }
 }
 

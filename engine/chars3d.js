@@ -60,8 +60,8 @@
     // ---------- lengan 3D (sudut seperti di kartu 2D) ----------
     C.arms = [-1, 1].map(k => {
       const sh = new THREE.Group(); sh.position.set(k * 67, HIP - (SHY + 18), 0); C.torso.add(sh); P(sh, cap(17, 104), L.coat[0], 0, 0, 0, 4);
-      const el = new THREE.Group(); el.position.y = -104; sh.add(el); P(el, cap(16, 88), L.coat[0], 0, 0, 0, 4); P(el, cap(18, 12).translate(0, -82, 0), L.coat[1], 0, 0, 0, 3);
-      const hand = new THREE.Group(); hand.position.y = -100; el.add(hand); const gl = P(hand, new THREE.SphereGeometry(20, 14, 10), '#211a1d', 0, -6, 0, 3); gl.scale.set(1, 1.15, .9);
+      const el = new THREE.Group(); el.position.y = -104; sh.add(el); P(el, cap(16, 88), L.coat[0], 0, 0, 0, 4); P(el, cap(18, 12).translate(0, -82, 0), L.coat[1], 0, 0, 0, 3).userData.part = 'hand';   // manset ikut dihitung tangan (qa-tembus)
+      const hand = new THREE.Group(); hand.position.y = -100; hand.userData.part = 'hand'; el.add(hand); const gl = P(hand, new THREE.SphereGeometry(20, 14, 10), '#211a1d', 0, -6, 0, 3); gl.scale.set(1, 1.15, .9);
       P(hand, new THREE.SphereGeometry(8, 10, 8), '#211a1d', -k * 14, 2, 8, 2);
       const baton = new THREE.Group(); hand.add(baton); baton.position.set(0, -8, 6); baton.rotation.x = Math.PI / 2 - .25;
       P(baton, new THREE.CylinderGeometry(6, 6, 96, 10), INK, 0, 0, 0, 0); [-48, 48].forEach(y => P(baton, new THREE.SphereGeometry(8, 10, 8), '#d8b25a', 0, y, 0, 2));

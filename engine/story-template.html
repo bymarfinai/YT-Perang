@@ -642,7 +642,7 @@ function dressWall(w,o={}){const p=w.geometry.parameters,ax=p.width>=p.depth?'x'
 let LASTR=null; // rig terakhir (dipakai menu sudut CAM_ALT)
 function subjBoxAt(id,t){let v=SUBJ[id];if(v&&!v.isObject3D&&!Array.isArray(v)&&typeof v==='object'&&'at' in v)v=v.at;if(!v)return null;let pts=typeof v==='function'?v(t):v;if(!pts||pts==='hidden')return null;
   if(pts.isObject3D)return new THREE.Box3().setFromObject(pts);const b=new THREE.Box3();pts.forEach(q=>b.expandByPoint(q.isVector3?q:V(...q)));return b}
-function makeRoom(o={}){const g=new THREE.Group();g.name='room';g.userData.room=1;const W=o.w||12,D=o.d||10,H=o.h||4.4;
+function makeRoom(o={}){const g=new THREE.Group();g.name='room';g.userData.room=1;const W=o.w||12,D=o.d||10,H=o.h||4.4;g.userData.interior={w:W,d:D,h:H,inset:.22};   /* ruang dalam (dipakai tools/qa-tembus.mjs): sisi belakang/kiri berpanel kayu ±.2 m */
   const KIT=!!(o.kit&&GLB_DATA[o.kit]);   /* Forma shell (tools/forma/kit-makeroom.mjs): real recessed windows, panelling, mouldings, beams, door */
   if(KIT){const sh=formaActor(o.kit,{seed:Math.round(W*7+D)});sh.userData.room=1;g.add(sh)}
   const fl=mesh(new THREE.PlaneGeometry(W,D).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({map:rep(TX.wood,W/2,D/2),color:o.floor||'#7a5a3a',roughness:.8}),false,true);fl.position.y=.03;g.add(fl);
