@@ -16,6 +16,10 @@ export function listEpisodes() {
     .sort();
 }
 
+/** Episode uji (salinan pembanding standar 001/819 dsb.) memakai nomor folder 800–999; bukan episode produksi (target 360). */
+export const TEST_FROM = 800;
+export function isTestEpisode(slug) { return +slug.slice(0, 3) >= TEST_FROM; }
+
 /** Accepts "001", "1", "czech-hedgehog" or the full folder name. */
 export function resolveEpisode(q) {
   const all = listEpisodes();

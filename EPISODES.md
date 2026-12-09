@@ -1,6 +1,6 @@
 # Daftar Episode
 
-Target: **360 episode** · dibuat: **39** · idea: 0 · script: 0 · voiced: 0 · built: 20 · ready: 18 · rendered: 0 · posted: 0
+Target: **360 episode** · dibuat: **38** · idea: 0 · script: 0 · voiced: 0 · built: 20 · ready: 18 · rendered: 0 · posted: 0 · ditahan: 3
 
 Status: `idea` → `script` → `voiced` → `built` → `ready` → `rendered` → `posted`
 
@@ -44,4 +44,47 @@ Status: `idea` → `script` → `voiced` → `built` → `ready` → `rendered` 
 | 036 | `036-pesawat-colditz` | Pesawat Colditz: Kabur Lewat Atap Penjara | built · VO menyusul |  |  |
 | 037 | `037-operasi-woyla` | Operasi Woyla: Tiga Menit di Bangkok | built · VO menyusul |  |  |
 | 038 | `038-dead-hand` | Dead Hand: Sistem Kiamat yang Dirahasiakan | built · VO menyusul |  |  |
-| 017 | `817-sr71-bokeh` | SR-71 Blackbird: Pesawat yang Sengaja Bocor | uji-bokeh · VO menyusul |  |  |
+
+## Episode uji (800–999)
+
+Salinan pembanding untuk menguji standar baru (bukan untuk di-upload, tidak dihitung ke target). Kolom "Asal" = nomor episode produksi yang disalin.
+
+| Uji | Asal | Episode | Judul | Status | Durasi | MP4 lokal |
+|---:|---:|---|---|---|---:|:-:|
+| 817 | 017 | `817-sr71-bokeh` | SR-71 Blackbird: Pesawat yang Sengaja Bocor | uji-bokeh · VO menyusul |  |  |
+| 819 | 019 | `819-the-thing-3d-uji` | The Thing: Hadiah Lambang Kayu yang Menyadap Dubes Amerika | built · VO menyusul |  |  |
+| 902 | 002 | `902-ghost-army-uji` | [UJI] Ghost Army: tank karet yang menipu musuh — standar 001 | ⛔ DITAHAN · ready | 70.7 s |  |
+| 903 | 003 | `903-great-panjandrum-uji` | [UJI] Great Panjandrum: roda roket yang lepas kendali — standar 001 | ⛔ DITAHAN · ready | 70.4 s |  |
+| 904 | 004 | `904-ghost-tape-no-10-uji` | [UJI] Ghost Tape No. 10: Tentara yang Menyerang Pakai Suara Hantu — standar 001 | ⛔ DITAHAN · ready |  |  |
+| 905 | 005 | `905-project-azorian-uji` | [UJI] Project Azorian: Kapal Tambang Palsu Pencuri Kapal Selam — standar 001 | ⛔ DITAHAN · ready |  |  |
+| 906 | 006 | `906-emu-war-uji` | [UJI] Emu War: Australia Perang Lawan Burung dan Kalah — standar 001 | ⛔ DITAHAN · ready |  |  |
+| 907 | 007 | `907-pulau-run-manhattan-uji` | [UJI] Pulau Run: Ditukar dengan Manhattan — standar 001 | ⛔ DITAHAN · ready |  |  |
+| 908 | 008 | `908-kryptos-uji` | [UJI] Kryptos: Kode CIA yang Jawabannya Ketemu di Arsip — standar 001 | ⛔ DITAHAN · ready |  |  |
+| 909 | 009 | `909-f-117-nighthawk-uji` | [UJI] F-117: Pesawat Siluman Kotak-Kotak — standar 001 | ⛔ DITAHAN · ready |  |  |
+| 910 | 010 | `910-bom-kelelawar-uji` | [UJI] Bom Kelelawar: Pangkalan Sendiri yang Terbakar — standar 001 | ⛔ DITAHAN · ready |  |  |
+| 911 | 011 | `911-u2-dan-ufo-uji` | [UJI] U-2: Pesawat Mata-Mata yang Dikira UFO — standar 001 | ⛔ DITAHAN · ready |  |  |
+| 912 | 012 | `912-operation-northwoods-uji` | [UJI] Operation Northwoods: Rencana Serangan Palsu 1962 — standar 001 | ⛔ DITAHAN · ready |  |  |
+| 913 | 013 | `913-peta-kabur-monopoly-uji` | [UJI] Monopoly: Peta Kabur untuk Tawanan Perang — standar 001 | ⛔ DITAHAN · ready |  |  |
+| 914 | 014 | `914-project-pigeon-uji` | [UJI] Project Pigeon: Rudal yang Dikemudikan Merpati — standar 001 | ⛔ DITAHAN · ready |  |  |
+| 915 | 015 | `915-wojtek-uji-001` | [UJI] Wojtek: Beruang yang Jadi Tentara — standar 001 | ⛔ DITAHAN · ready |  |  |
+| 916 | 016 | `916-chicken-tax-uji` | [UJI] Chicken Tax: Perang Ayam yang Bikin Pikap Mahal — standar 001 | ⛔ DITAHAN · ready |  |  |
+| 917 | 017 | `917-sr71-blackbird-uji` | [UJI] SR-71 Blackbird: Pesawat yang Sengaja Bocor — standar 001 | ⛔ DITAHAN · ready |  |  |
+| 918 | 018 | `918-project-habakkuk-uji` | [UJI] Project Habakkuk: Kapal Induk dari Es — standar 001 | ⛔ DITAHAN · ready |  |  |
+| 919 | 019 | `919-the-thing-great-seal-uji` | [UJI] The Thing: Hadiah Lambang Kayu yang Menyadap Dubes Amerika — standar 001 | ⛔ DITAHAN · built |  |  |
+| 920 | 020 | `920-dazzle-camouflage-uji` | [UJI] Dazzle Camouflage: Kapal Perang Belang-Belang — standar 001 | ⛔ DITAHAN · built |  |  |
+| 921 | 021 | `921-ekranoplan-uji` | [UJI] Ekranoplan: Monster Laut Kaspia — standar 001 | ⛔ DITAHAN · built |  |  |
+| 923 | 023 | `923-project-stargate-uji` | [UJI] Project Stargate: Mata-Mata Paranormal Amerika — standar 001 | ⛔ DITAHAN · built |  |  |
+| 924 | 024 | `924-battle-of-los-angeles-uji` | [UJI] Battle of Los Angeles: Perang Lawan Musuh yang Tidak Ada — standar 001 | ⛔ DITAHAN · built |  |  |
+| 925 | 025 | `925-cod-wars-uji` | [UJI] Cod Wars: Islandia Menang Lawan Angkatan Laut Inggris — standar 001 | ⛔ DITAHAN · built |  |  |
+| 926 | 026 | `926-serangan-umum-1-maret-uji` | [UJI] Serangan Umum 1 Maret 1949: Enam Jam yang Membungkam Belanda — standar 001 | ⛔ DITAHAN · built |  |  |
+| 927 | 027 | `927-meriam-gustav-uji` | [UJI] Schwerer Gustav: Meriam Raksasa yang Cuma Menembak Puluhan Kali — standar 001 | ⛔ DITAHAN · built |  |  |
+| 928 | 028 | `928-kapal-selam-turtle-uji` | [UJI] Turtle 1775: Kapal Selam Pertama yang Digerakkan Engkol — standar 001 | ⛔ DITAHAN · built |  |  |
+| 930 | 030 | `930-operation-paperclip-uji` | [UJI] Operation Paperclip: Roket ke Bulan dari Ilmuwan Musuh — standar 001 | ⛔ DITAHAN · built |  |  |
+| 931 | 031 | `931-agen-garbo-uji` | [UJI] Agen Garbo: Mata-mata yang Dapat Medali dari Dua Pihak — standar 001 | ⛔ DITAHAN · built |  |  |
+| 932 | 032 | `932-lowongan-sandi-tts-uji` | [UJI] Lowongan Pemecah Sandi Lewat TTS Koran — standar 001 | ⛔ DITAHAN · built |  |  |
+| 933 | 033 | `933-kapal-vasa-uji` | [UJI] Kapal Vasa: Termegah, Tenggelam Sebelum Keluar Pelabuhan — standar 001 | ⛔ DITAHAN · built |  |  |
+| 934 | 034 | `934-kapal-selam-whiskey-uji` | [UJI] 12 Kapal Selam Whiskey: Saat Indonesia Jadi Raja Bawah Laut — standar 001 | ⛔ DITAHAN · built |  |  |
+| 935 | 035 | `935-perang-zanzibar-uji` | [UJI] Perang Zanzibar: 38 Menit, Tagihannya Datang Belakangan — standar 001 | ⛔ DITAHAN · built |  |  |
+| 936 | 036 | `936-pesawat-colditz-uji` | [UJI] Pesawat Colditz: Kabur Lewat Atap Penjara — standar 001 | ⛔ DITAHAN · built |  |  |
+| 937 | 037 | `937-operasi-woyla-uji` | [UJI] Operasi Woyla: Tiga Menit di Bangkok — standar 001 | ⛔ DITAHAN · built |  |  |
+| 938 | 038 | `938-dead-hand-uji` | [UJI] Dead Hand: Sistem Kiamat yang Dirahasiakan — standar 001 | ⛔ DITAHAN · built |  |  |
