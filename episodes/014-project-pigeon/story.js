@@ -1,5 +1,6 @@
 // 014 — Project Pigeon: B.F. Skinner's pigeon-guided "Pelican" glide bomb.
 //@@SET
+window.HOST3D=true;   // Opa 3D (STANDAR 819) — harus DI DALAM //@@SET, baris di luar bagian dibuang saat build
 const NOTXT=()=>{const g=new THREE.Group();g.userData.noFit=1;return g}; /* [uji] teks dibuang demi layar bersih */
 CINE={light:{sun:1.6,hemi:.5,fill:.85,el:[10,24],exp:1.1},bloom:{amt:.4,th:1},grade:{split:.5,warm:.5,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.4,cool:.3},flash:'#ffe2b0',noHookFlash:true};
 ENVOPT={indoor:[[-80,0,10],[-80,40,10]],particles:'leaves',birds:6,wind:1,clouds:false};
@@ -52,7 +53,7 @@ const muBomb=PK.pelicanBomb();muBomb.scale.setScalar(.55);muBomb.position.set(MU
 const muL=new THREE.SpotLight('#fff1d6',90,10,.5,.5,1.2);muL.position.set(MU.x,4.6,MU.z+1.5);muL.target.position.set(MU.x,1.2,MU.z);scene.add(muL,muL.target);
 const plaque=cardMesh(500,200,.55,(g)=>{g.fillStyle='#f4efe4';g.fillRect(0,0,500,200);g.lineWidth=6;g.strokeStyle='#1b1519';g.strokeRect(3,3,494,194);g.fillStyle='#1b1519';g.font='800 34px Georgia, serif';g.fillText('Hidung Bom Merpati',40,80);g.font='italic 26px Georgia, serif';g.fillText('Proyek 1943–1944',40,130)});redraw(plaque,{});plaque.position.set(MU.x+.7,.92,MU.z+.71);scene.add(plaque);
 // ---- characters + cards ----
-const skin1=charCard('scholar',1.8),gen1=charCard('officer',1.95),gen2=charCard('officer',1.9),gen3=charCard('tanker',1.85),adm=charCard('admiral',1.9);[skin1,gen1,gen2,gen3,adm].forEach(c=>scene.add(c));
+const skin1=char3D('scholar',1.8),gen1=char3D('officer',1.95),gen2=char3D('officer',1.9),gen3=char3D('tanker',1.85),adm=char3D('admiral',1.9);[skin1,gen1,gen2,gen3,adm].forEach(c=>scene.add(c));
 const voteCard=new THREE.Group(); /* [uji] kartu tak terpakai */
 const gameCard=new THREE.Group(); /* [uji] kartu tak terpakai */
 makeMist([{c:V(0,0,-140),r:[260,50],n:22,s:[40,80],y:[1,8],op:.26},{c:V(0,0,-60),r:[380,300],n:20,s:[60,120],y:[70,110],op:.36,drift:3}],{seed:14});

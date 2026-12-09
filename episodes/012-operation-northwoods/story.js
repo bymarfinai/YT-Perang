@@ -1,5 +1,6 @@
 // 012 — Operation Northwoods: a signed 1962 plan for fake attacks, rejected and declassified in 1997.
 //@@SET
+window.HOST3D=true;   // Opa 3D (STANDAR 819) — harus DI DALAM //@@SET, baris di luar bagian dibuang saat build
 const NOTXT=()=>{const g=new THREE.Group();g.userData.noFit=1;return g}; /* [uji] teks dibuang demi layar bersih */
 CINE={light:{sun:1.5,hemi:.55,fill:.85,el:[10,24],exp:1.1},bloom:{amt:.4,th:1},grade:{split:.45,warm:.45,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.4,cool:.35},flash:'#ffe2b0',noHookFlash:true};
 ENVOPT={indoor:[[-100,0,11],[100,0,9],[100,40,13]],particles:'leaves',birds:4,wind:.9,clouds:false};
@@ -76,7 +77,7 @@ const tw=PK.watchtower({h:6});tw.position.set(GB.x+8,0,GB.z+4);scene.add(tw);
 const bar1=formaBarracks({l:10,color:'#e8e2d2'});bar1.position.set(GB.x-6,0,GB.z-4);scene.add(bar1);const bar2=formaBarracks({l:8,color:'#ddd6c4'});bar2.position.set(GB.x+10,0,GB.z-6);scene.add(bar2);
 scatter(PK.palm(7),[[GB.x-16,0,GB.z+12,0,1],[GB.x-2,0,GB.z+13,1,.9],[GB.x+18,0,GB.z+11,2,1.1],[GB.x+24,0,GB.z+2,3,.9]]);
 // ---- characters + cards ----
-const gen1=charCard('officer',1.95),gen2=charCard('officer',1.9),gen3=charCard('tanker',1.9),sec=charCard('suit',1.9),gi1=charCard('gi',1.8);[gen1,gen2,gen3,sec,gi1].forEach(c=>scene.add(c));
+const gen1=char3D('officer',1.95),gen2=char3D('officer',1.9),gen3=char3D('tanker',1.9),sec=char3D('suit',1.9),gi1=char3D('gi',1.8);[gen1,gen2,gen3,sec,gi1].forEach(c=>scene.add(c));
 const docCard=cardMesh(540,700,2.1,(g,s)=>{g.beginPath();g.roundRect(14,14,512,672,10);g.fillStyle='#f7f2e4';g.fill();g.lineWidth=7;g.strokeStyle='#1b1519';g.stroke();const n=Math.round((s.k??1)*12);
   for(let i=0;i<n;i++){g.fillStyle='rgba(27,21,25,.55)';g.fillRect(60,120+i*38,i%4===3?220:380+(i%3)*24,12)}g.fillStyle='#1b1519';g.font='800 28px "Courier New", monospace';g.fillText('MEMO — 1962',60,80);
   if(s.sig){g.strokeStyle='#1e2a6a';g.lineWidth=5;[[90,600],[300,620]].forEach(([x,y],i)=>{const k=Math.min(1,s.sig*2-i);if(k<=0)return;g.beginPath();for(let j=0;j<=20*k;j++){const xx=x+j*7,yy=y+Math.sin(j*1.3+i)*12-j*.6;j?g.lineTo(xx,yy):g.moveTo(xx,yy)}g.stroke()})}

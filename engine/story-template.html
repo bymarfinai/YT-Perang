@@ -598,7 +598,16 @@ scene.add(tankRoot);
 const Y={};
 // ---- generic story helpers ----
 function addTo(g,geo,mat,x=0,y=0,z=0){const me=mesh(geo,mat);me.position.set(x,y,z);g.add(me);return me}
-function twins(src,n){const a=[];for(let i=0;i<n;i++){const m=new THREE.Mesh(src.geometry,src.material);m.layers.set(L_CARD);m.renderOrder=10;scene.add(m);a.push(m)}return a}
+// kerumunan tokoh 3D (ratusan): satu InstancedMesh per bagian tubuh, pose diam dari src. Mengembalikan "proksi" Object3D
+// (atur position/visible lalu billboardY seperti biasa). Jauh lebih ringan daripada twins() untuk n besar.
+function crowd3D(src,n){src.updateMatrixWorld(true);const inv=new THREE.Matrix4().copy(src.matrixWorld).invert(),parts=[],G=new THREE.Group();G.name='crowd3d';G.userData.isChar=1;G.userData.noclip=1;
+  src.traverse(m=>{if(!m.isMesh)return;for(let q=m;q&&q!==src;q=q.parent)if(!q.visible)return;const im=new THREE.InstancedMesh(m.geometry,m.material,n);im.frustumCulled=false;im.castShadow=m.castShadow;im.receiveShadow=m.receiveShadow;im.layers.mask=m.layers.mask;im.renderOrder=m.renderOrder;im.userData.noclip=1;parts.push([im,new THREE.Matrix4().multiplyMatrices(inv,m.matrixWorld)]);G.add(im)});
+  scene.add(G);G.visible=false;const P=[];for(let i=0;i<n;i++){const o=new THREE.Object3D();o.visible=false;o.userData.crowd=1;scene.add(o);P.push(o)}
+  const Z=new THREE.Matrix4().makeScale(0,0,0),M=new THREE.Matrix4(),prev=scene.onBeforeRender;
+  scene.onBeforeRender=function(...a){if(prev)prev.apply(this,a);G.visible=P.some(o=>o.visible);if(!G.visible)return;
+    for(const [im,L] of parts){for(let i=0;i<n;i++){const o=P[i];im.setMatrixAt(i,o.visible?M.multiplyMatrices(o.matrixWorld,L):Z)}im.instanceMatrix.needsUpdate=true}};return P}
+function twins(src,n){const a=[];if(src.userData.c3){for(let i=0;i<n;i++){const g=char3D(src.userData.look,src.userData.h3,src.userData.o3);g.userData.twinOf=src;g.visible=false;scene.add(g);a.push(g)}return a}   // tokoh 3D: salinan sungguhan, pose ikut sumbernya
+  for(let i=0;i<n;i++){const m=new THREE.Mesh(src.geometry,src.material);m.layers.set(L_CARD);m.renderOrder=10;scene.add(m);a.push(m)}return a}
 const shadows=[];function shadowAt(x,z,s=1){const m=shadows.find(m=>!m.userData.used)||(()=>{const n=contactShadow();shadows.push(n);return n})();m.userData.used=true;m.visible=true;m.position.set(x+.1,.08,z);m.scale.set(1.1*s,.42*s,1)}
 function cardPaper(g,w,h,fill='#fbf4e4'){g.beginPath();g.roundRect(14,14,w-28,h-28,26);g.fillStyle=fill;g.fill();g.lineWidth=8;g.strokeStyle='#1b1519';g.stroke()}
 const backOut=k=>{k=clamp(k);const c1=1.70158;return 1+(c1+1)*Math.pow(k-1,3)+c1*Math.pow(k-1,2)};
@@ -698,9 +707,9 @@ function fxPool(n=50){const soft=!!(CINE&&CINE.softFx);const P=[...Array(n)].map
   if(soft)return {reset(){k=0;P.forEach(m=>m.visible=false)},puff(p,s,op,col,emi){if(k>=P.length)return;const m=P[k++];m.visible=true;m.position.copy(p);m.scale.setScalar(s*2.6);m.material.opacity=Math.min(1,op*1.15);m.material.color.set(emi?col:(col||'#f0ece6'));if(!emi)m.material.color.multiply(tmpC1.copy(hemi.color).lerp(sun.color,.5).multiplyScalar(.55).addScalar(.45))}};
   return {reset(){k=0;P.forEach(m=>m.visible=false)},puff(p,s,op,col,emi){if(k>=P.length)return;const m=P[k++];m.visible=true;m.position.copy(p);m.scale.setScalar(s);m.material.opacity=op;m.material.color.set(col||'#f0ece6');m.material.emissive.set(emi||'#000000')}}}
 /* karakter 3D (versi C): char3D(look,h) dipakai seperti charCard; putC otomatis meneruskan ke putC3 */
-function char3D(look,hMeters,o={}){const C=YTChars3D.make(THREE,look,hMeters,{hull:true,...o});C.root.name='char3d:'+look;C.root.userData.c3=C;C.root.userData.isChar=1;C.track=YTChars3D.tracker(.52*hMeters/1.9);return C.root}
+function char3D(look,hMeters,o={}){const C=YTChars3D.make(THREE,look,hMeters,{hull:true,...o});C.root.name='char3d:'+look;C.root.userData.c3=C;C.root.userData.look=look;C.root.userData.h3=hMeters;C.root.userData.o3=o;C.root.userData.isChar=1;C.track=YTChars3D.tracker(.52*hMeters/1.9);return C.root}
 function handPos(g,side,v){return g.userData.c3.handPos(side,v)}  // side 0 = kiri layar, 1 = kanan layar
-function putC3(g,x,z,st,t,y,noShadow){const C=g.userData.c3;g.visible=true;g.position.set(x,y??0,z);const m=C.track(x,z,t),camY=Math.atan2(camera.position.x-x,camera.position.z-z);
+function putC3(g,x,z,st,t,y,noShadow){const C=g.userData.c3;g.visible=true;g.position.set(x,y??0,z);const m=(C._mt===t&&C._mx===x&&C._mz===z)?C._m:(C._mt=t,C._mx=x,C._mz=z,C._m=C.track(x,z,t)),camY=Math.atan2(camera.position.x-x,camera.position.z-z);
   let face=camY+(st&&st.look?st.look*.45:0);if(st&&st.face!==undefined)face=st.face;let d=m.dir-face;d=Math.atan2(Math.sin(d),Math.cos(d));const yaw=face+Math.max(-.62,Math.min(.62,d))*Math.min(1,m.vv*1.4);g.rotation.y=yaw;
   if(!y&&!noShadow)shadowAt(x,z);const s2={...(st||{}),blink:(st&&st.blink)??blinkAt(t+x)};delete s2.step;delete s2.bob;
   C.pose({t,ph:m.ph,vv:m.vv,q:m.q,ant:0,headYaw:Math.max(-.5,Math.min(.5,Math.atan2(Math.sin(camY-yaw),Math.cos(camY-yaw))*.45)),st:{...s2,look:0}})}
@@ -853,6 +862,10 @@ function cardMesh(cw,ch,hMeters,draw){
   m.userData={c,g,tex,draw,key:''};return m;
 }
 function redraw(card,state){
+  // STANDAR 819 untuk episode lama (redraw langsung, tanpa hostDo/putC): tokoh 3D & Opa 3D diarahkan ke jalur 3D
+  if(card.userData.c3){card.userData.lastSt=state;putC3(card,card.position.x,card.position.z,state,_tNow,card.position.y||undefined,true);return}
+  if(card.name==='char:host'&&window.HOST3D&&!window.__inHostDo){if(!window.__H3){window.__H3=char3D('host',1.95);scene.add(window.__H3)}const H=window.__H3;host.material.visible=false;
+    H.visible=host.visible;H.scale.setScalar(host.scale.y);const st={...state};delete st.bob;putC3(H,host.position.x,host.position.z,st,_tNow,host.position.y||undefined,true);return}
   if(DIRECT&&DIRECT.twos&&card.userData.key&&(_frN&1))return;   // on twos: hold the drawing for 2 frames
   if(DIRECT&&DIRECT.antic&&card.userData.isChar)state=poseBlend(card,_tNow,state).pose;   // gestures: anticipation → overshoot → settle
   const key=JSON.stringify(state);if(key===card.userData.key)return;card.userData.key=key;
@@ -1345,7 +1358,7 @@ if(!RENDER){
   getMix(); // start rendering the audio in the background right away
 }
 const tmpM=new THREE.Matrix4(),tmpQ=new THREE.Quaternion(),tmpV=V(0,0,0),camQ=new THREE.Quaternion();
-function billboardY(o){const p=o.getWorldPosition(tmpV);o.rotation.y=Math.atan2(camera.position.x-p.x,camera.position.z-p.z)}
+function billboardY(o){if(o.userData.c3){const so=o.userData.twinOf||o;putC3(o,o.position.x,o.position.z,so.userData.lastSt||{},_tNow,o.position.y||undefined,true);return}const p=o.getWorldPosition(tmpV);o.rotation.y=Math.atan2(camera.position.x-p.x,camera.position.z-p.z)}
 
 function update(t){
   _tNow=t;const R0=rigG(t),sid=R0.shot.id;LASTR=R0;
@@ -1382,7 +1395,7 @@ function update(t){
   if(typeof WHIPS!=='undefined')for(const [tt,dir,dur] of WHIPS){const u=(t-tt)/(dur/2);if(Math.abs(u)<1){   // whip pan: speed into the cut, out of it the other side
     const A=.55,ang=u<0?dir*A*(1+u)*(1+u):-dir*A*(1-u)*(1-u);camera.rotateY(-ang);post.uniforms.whip.value=dir*90*Math.pow(1-Math.abs(u),1.4)}}
 
-  shadows.forEach(m=>{m.userData.used=false;m.visible=false});ringsReset();
+  shadows.forEach(m=>{m.userData.used=false;m.visible=false});ringsReset();if(window.__H3)window.__H3.visible=false;   // Opa 3D tampil hanya bila digambar frame ini
   /*@UPDATE@*/
   // DIRECT.eye: the subject is the brightest spot — r.eye, else Opa's face when he is on screen, else r.focus / r.look
   {const ea=DIRECT&&DIRECT.eye?(R0.eyeAmt??DIRECT.eye):0;post.uniforms.eyeAmt.value=ea;

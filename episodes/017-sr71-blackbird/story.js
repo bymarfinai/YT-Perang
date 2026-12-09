@@ -1,5 +1,6 @@
 // 017 — SR-71 Blackbird: the spy plane that leaked fuel on purpose.
 //@@SET
+window.HOST3D=true;   // Opa 3D (STANDAR 819) — harus DI DALAM //@@SET, baris di luar bagian dibuang saat build
 const NOTXT=()=>{const g=new THREE.Group();g.userData.noFit=1;return g}; /* [uji] teks dibuang demi layar bersih */
 CINE={light:{sun:1.6,hemi:.5,fill:.85,el:[10,24],exp:1.1},bloom:{amt:.4,th:1},grade:{split:.5,warm:.5,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.4,cool:.3},flash:'#ffe2b0',noHookFlash:true};
 ENVOPT={particles:'dust',birds:3,wind:1,indoor:[[-60,-40,16]],clouds:false,_cn:14};
@@ -30,7 +31,7 @@ const SKY=V(0,300,0);{const cm=new THREE.MeshStandardMaterial({color:'#ffffff',r
 const tanker=PK.jetTanker();scene.add(tanker);
 const MISS=[0,1,2,3].map(()=>{const m=PK.samMissile();m.scale.setScalar(1.3);scene.add(m);return m});
 const bbL=new THREE.PointLight('#fff1d6',90,40,1.2);bbL.position.set(4,8,8);bb.add(bbL);
-const pilot=charCard('pilot',1.85);scene.add(pilot);const crew=[charCard('tech',1.8),charCard('engineer',1.82)];crew.forEach(c=>scene.add(c));
+const pilot=char3D('pilot',1.85);scene.add(pilot);const crew=[char3D('tech',1.8),char3D('engineer',1.82)];crew.forEach(c=>scene.add(c));
 // ---- cards ----
 const panelCard=new THREE.Group(); /* [uji] kartu tak terpakai */
 const jpCard=new THREE.Group(); /* [uji] kartu tak terpakai */

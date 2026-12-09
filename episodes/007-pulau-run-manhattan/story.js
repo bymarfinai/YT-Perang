@@ -1,5 +1,6 @@
 // 007 — Pulau Run ditukar Manhattan (Treaty of Breda, 1667). Banda Sea, galleons, New Amsterdam → Manhattan.
 //@@SET
+window.HOST3D=true;   // Opa 3D (STANDAR 819) — harus DI DALAM //@@SET, baris di luar bagian dibuang saat build
 const NOTXT=()=>{const g=new THREE.Group();g.userData.noFit=1;return g}; /* [uji] teks dibuang demi layar bersih */
 CINE={light:{sun:1.6,hemi:.5,fill:.85,el:[10,24],exp:1.1},bloom:{amt:.45,th:1},grade:{split:.5,warm:.5,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.4,cool:.35},flash:'#ffe2b0',noHookFlash:true};
 ENVOPT={particles:'leaves',birds:6,wind:1,clouds:false,_cn:18};
@@ -78,7 +79,7 @@ const stageDeck=new THREE.Group();{const w=new THREE.MeshStandardMaterial({map:r
   for(let i=0;i<6;i++)stageDeck.add(mesh(new THREE.CylinderGeometry(.15,.15,3,8).translate(-4+i*1.6,-.6,(i%2?2.2:-2.2)),w));stageDeck.position.set(DIO.x+.6,0,15);scene.add(stageDeck)}
 const dioFlags=[];[[dioRun,'nl',[.5,2.2,-1.5]],[dioMan,'en',[0,1,-3.2]]].forEach(([isl,k,[x,y,z]])=>{const pole=mesh(new THREE.CylinderGeometry(.05,.05,4,6).translate(x,y+2,z),new THREE.MeshStandardMaterial({color:'#5a4a3a'}));isl.add(pole);const f=PK.flag(k,1.6,1);f.position.set(x,y+3.5,z);isl.add(f);dioFlags.push([pole,f])});
 // ---- people + cards ----
-const merchant=charCard('dutch17',1.9),captain=charCard('english17',1.9);[merchant,captain].forEach(c=>scene.add(c));
+const merchant=char3D('dutch17',1.9),captain=char3D('english17',1.9);[merchant,captain].forEach(c=>scene.add(c));
 const treatyCard=cardMesh(440,580,1.8,(g,s)=>{const k=s.k||0;g.beginPath();g.roundRect(24,20,392,540,14);g.fillStyle='#efe2c0';g.fill();g.lineWidth=8;g.strokeStyle='#1b1519';g.stroke();
   g.fillStyle='#1b1519';g.textAlign='center';g.font='900 36px Poppins, Arial';g.fillText('PERJANJIAN',220,96);g.fillText('BREDA',220,140);g.font='700 22px Poppins, Arial';g.fillText('31 JULI 1667',220,176);
   g.fillStyle='rgba(27,21,25,.45)';for(let i=0;i<7;i++)g.fillRect(64,210+i*26,312-(i%3)*40,8);
@@ -235,7 +236,7 @@ const SUBJ={
 //   PROP/CHAR = kotak-batas grup yang bertumpuk (deret kendaraan, bangunan latar, benda di dalam tenda/ruang, benda parkir di y −200)
 //   CAM = kamera di dalam kotak-batas grup besar (interior sengaja: tenda, kabin, terowongan; atau grup latar), frame dicek bersih
 //   EDGE = figuran di tepi frame pada shot rapat, bukan subjek
-const QA_OK={'*':["PROP Group@0,6,14 × galleon@-14,-0,16", "CAM  in galleon@-14,-0,16", "CHAR char:dutch17 menembus galleon@24,-0,4", "CHAR char:english17 menembus Group@2,4,4", "CHAR char:english17 menembus galleon@-14,-0,16", "PROP Group@0,0,0 × Group@0,0,0", "PROP Group@0,0,0 × Group@2,4,4", "PROP Group@598,3,0 × Group@602,3,0", "PROP Group@601,3,0 × Group@599,3,0", "PROP galleon@-14,-0,16 × Group@-16,2,16", "PROP galleon@24,-0,4 × galleon@33,-0,11", "PROP galleon@27,-0,6 × galleon@36,-0,13", "PROP galleon@33,-0,11 × galleon@42,-1,18", "PROP galleon@36,-0,13 × galleon@45,-0,20"]};
+const QA_OK={'*':["PROP galleon@24,-0,4 × galleon@33,-0,16", "PROP Group@0,6,14 × galleon@-14,-0,16", "CAM  in galleon@-14,-0,16", "CHAR char:dutch17 menembus galleon@24,-0,4", "CHAR char:english17 menembus Group@2,4,4", "CHAR char:english17 menembus galleon@-14,-0,16", "PROP Group@0,0,0 × Group@0,0,0", "PROP Group@0,0,0 × Group@2,4,4", "PROP Group@598,3,0 × Group@602,3,0", "PROP Group@601,3,0 × Group@599,3,0", "PROP galleon@-14,-0,16 × Group@-16,2,16", "PROP galleon@24,-0,4 × galleon@33,-0,11", "PROP galleon@27,-0,6 × galleon@36,-0,13", "PROP galleon@33,-0,11 × galleon@42,-1,18", "PROP galleon@36,-0,13 × galleon@45,-0,20"]};
 // LIGHT_FIX — cahaya terbaca per shot (tools/qa-light.mjs --fix): key = lampu lembut dari kamera, exp = pengali eksposur
 const LIGHT_FIX={today1:{key:0.8,exp:1},today2:{key:0.8,exp:1},eng2:{key:1.4,exp:1}};
 //@@SFX
@@ -255,7 +256,7 @@ function ambience0(t){return{engine:0,strain:0}}
   const shS=shotAt(t),ltS=t-shS.t0;_sm=0;SMOKE.forEach(m=>m.visible=false);
   waves(t);
   // ships: Dutch fleet sailing in, English ship off Run
-  dutchShips.forEach((s2,i)=>{const k=sid==='voc1'?seg(t,shS.t0,shS.t1):1;s2.position.set(30+i*9-k*6,-.4+Math.sin(t+i)*.12,8+i*7-k*4);s2.rotation.set(0,Math.PI*.8,Math.sin(t*.8+i)*.03);s2.userData.flags.forEach(f=>f.userData.wave(t+i))});
+  dutchShips.forEach((s2,i)=>{const k=sid==='voc1'?seg(t,shS.t0,shS.t1):1;s2.position.set(30+i*9-k*6,-.4+Math.sin(t+i)*.12,8+i*7-k*4+(i&&['voc2','mono'].includes(sid)?5:0));s2.rotation.set(0,Math.PI*.8,Math.sin(t*.8+i)*.03);s2.userData.flags.forEach(f=>f.userData.wave(t+i))});
   engShip.visible=sid!=='quiet';engShip.position.set(-14,-.4+Math.sin(t*1.1)*.12,16);engShip.rotation.set(0,.4,Math.sin(t*.7)*.03);engShip.userData.flags.forEach(f=>f.userData.wave(t));
   engShips2.forEach((s2,i)=>{s2.position.set(NA.x+26+i*12,-.4,NA.z+34+i*6);s2.rotation.set(0,Math.PI*.6,Math.sin(t*.8+i)*.03);s2.userData.flags.forEach(f=>f.userData.wave(t+i));s2.visible=['capture','na1','na2','world'].includes(sid)});
   fort.userData.flag.userData.wave(t);naFort.userData.fN.userData.wave(t);naFort.userData.fE.userData.wave(t);
@@ -279,9 +280,9 @@ function ambience0(t){return{engine:0,strain:0}}
   sap.visible=['smug1','smug2'].includes(sid);if(sid==='smug1')sap.position.set(-16,2.4,16);if(sid==='smug2')sap.position.set(-6,4,6);
   // people
   [merchant,captain].forEach(c=>c.visible=false);
-  if(['voc2','mono'].includes(sid)){merchant.visible=true;merchant.position.copy(dutchShips[0].localToWorld(V(-2,2.3,0)));billboardY(merchant);redraw(merchant,{expr:sid==='mono'?'grin':'smirk',armL:[1.6,.5],handL:sid==='mono'?'open':'point',blink:blinkAt(t)})}
-  if(sid==='eng2'){captain.visible=true;captain.position.set(4.6,4,7.4);billboardY(captain);redraw(captain,{expr:'stern',armR:[2.4,2.2],handR:'open',blink:blinkAt(t)})}
-  if(sid==='smug1'){captain.visible=true;captain.position.set(-16.8,2.3,16.6);billboardY(captain);redraw(captain,{expr:'smirk',armL:[1.2,1.6],armR:[1.2,1.6],look:-1})}
+  if(['voc2','mono'].includes(sid)){merchant.visible=true;merchant.position.copy(dutchShips[0].localToWorld(V(-1.2,3.02,0)));billboardY(merchant);redraw(merchant,{expr:sid==='mono'?'grin':'smirk',armL:[1.6,.5],handL:sid==='mono'?'open':'point',blink:blinkAt(t)})}
+  if(sid==='eng2'){captain.visible=true;captain.position.set(5.6,4.03,7.4);billboardY(captain);redraw(captain,{expr:'stern',armR:[2.4,2.2],handR:'open',blink:blinkAt(t)})}
+  if(false&&sid==='smug1'){captain.visible=true;captain.position.set(-16.8,2.3,16.6);   /* 3D: posisi lama ada di dalam lambung kapal (tak terlihat juga di versi 2D) */billboardY(captain);redraw(captain,{expr:'smirk',armL:[1.2,1.6],armR:[1.2,1.6],look:-1})}
   // cards on the diorama stage
   {const on=sid==='treaty';TD.visible=on;if(on){if(!tPaper.userData.d){redraw(treatyCard,{k:1});tPaper.userData.d=1}const k=smoother(seg(t,shS.t0+.5,shS.t0+.9)),u=smoother(seg(t,shS.t0+1.2,shS.t0+1.6));seal.position.set(.1,lerp(1.15,.815,k)+u*.25,.16);wax.visible=k>=1}pop3D(Y.breda,t,shS.t0+.95,TD.localToWorld(V(0,1.12,0)).toArray(),.07,-.3,on)}
   {const on=sid==='crash';bal.userData.setTilt(on?lerp(-.22,.3,smoother(seg(t,shS.t0+.2,shS.t1))):(sid==='gold'?lerp(0,-.22,smoother(seg(t,shS.t0+.2,shS.t0+1.2))):0));pop3D(Y.crash,t,A('runtuh'),[SHOW.x+6,5.2,SHOW.z],.9,0,on)}

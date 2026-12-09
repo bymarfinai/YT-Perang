@@ -1,5 +1,6 @@
 // 006 — The Emu War (Western Australia, 1932). Golden wheat country, a 1930s truck, Lewis guns, very fast birds.
 //@@SET
+window.HOST3D=true;   // Opa 3D (STANDAR 819) — harus DI DALAM //@@SET, baris di luar bagian dibuang saat build
 const NOTXT=()=>{const g=new THREE.Group();g.userData.noFit=1;return g}; /* [uji] teks dibuang demi layar bersih */
 CINE={light:{sun:1.7,hemi:.5,fill:.85,el:[12,26],exp:1.1},bloom:{amt:.4,th:1},grade:{split:.5,warm:.55,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.4,cool:.3},flash:'#ffe2b0',noHookFlash:true};
 DIRECT={antic:true,eye:1};   // arahan DIRECT (STYLE-GUIDE §23), diuji 4 Des 2026
@@ -50,7 +51,7 @@ const emuDraw=(g,s)=>YTChars.drawEmu(g,s);
 const emuA=PK.emu(),emuB=PK.emu(),emuHero=PK.emu();[emuA,emuB,emuHero].forEach(e=>scene.add(e));
 const flockA=[...Array(9)].map(()=>{const e=PK.emu();scene.add(e);return e}),flockB=[...Array(9)].map(()=>{const e=PK.emu();scene.add(e);return e});const FLOCK=[emuA,...flockA,emuB,...flockB];
 const flockOff=FLOCK.map((_,i)=>{const r=rng(900+i);return[(r()-.5)*14,(r()-.5)*10,r()]});
-const major=charCard('officer',1.9),dig1=charCard('digger',1.8),dig2=charCard('digger',1.8),farmer=charCard('farmer',1.8);[major,dig1,dig2,farmer].forEach(c=>scene.add(c));
+const major=char3D('officer',1.9),dig1=char3D('digger',1.8),dig2=char3D('digger',1.8),farmer=char3D('farmer',1.8);[major,dig1,dig2,farmer].forEach(c=>scene.add(c));
 makeMist([{c:V(0,0,-120),r:[220,50],n:20,s:[30,60],y:[1,6],op:.22},{c:V(0,0,-60),r:[320,280],n:18,s:[60,120],y:[70,110],op:.35,drift:3}],{seed:6});
 // ---- analogy 1:1 on the road: a hen chased by a 1930s fire engine ----
 const HEN=PK.chicken({breed:'white'});scene.add(HEN);HEN.visible=false;
@@ -67,6 +68,7 @@ const RDESK=PK.desk();RDESK.position.set(1.05,0,4.7);RDESK.rotation.y=-.25;scene
 const yardCard=new THREE.Group(); /* [uji] kartu tak terpakai */ const reportCard=new THREE.Group(); /* [uji] kartu tak terpakai */ [yardCard,reportCard].forEach(c=>{c.visible=false;scene.add(c)});
 Object.assign(Y,{dit:NOTXT(),y32:makeYear('1932'),n20:makeYear('20.000 EMU'),n10:NOTXT(),des:NOTXT(),n986:makeYear('986 EMU'),n10b:NOTXT(),p1:makeYear('10 PELURU'),p2:NOTXT()});
 //@@STORY
+window.QA_TEMBUS_OK=['digger×truck30s'];   // sengaja: penembak berdiri DI bak truk (kaki di dalam bak, bukan menembus badan truk)
 MUSIC_MODE='comic';PRESET_B='desert';
 const PROPER=new Set(['australia','barat','mayor','meredith','lewis','desember']);
 const FIX={'meredit':'Meredith','luis':'Lewis'};
@@ -271,7 +273,7 @@ function ambience0(t){const sid=shotAt(t).id;return{engine:['gov','truck1','truc
   const put=(c,x,z,st,y=0)=>{c.visible=true;c.position.set(x,y,z);billboardY(c);if(y<.5)shadowAt(x,z);if(st)redraw(c,{...st,blink:st.blink??blinkAt(t+x)})};
   const gunner=(x,z,st)=>put(dig1,x,z,st);
   if(['h2','gun','b1','jam','b2','wait','sial'].includes(sid)){gunner(2.9,-.5,sid==='jam'||sid==='h2'&&t>A('burung')+1?{expr:'shock',armL:[1.6,.6],armR:[1.4,.8],handL:'open',handR:'open'}:{expr:sid==='wait'?'stern':'grin',armL:[1.4,.3],armR:[1.2,.6],handR:'fist'});
-    if(['b1','b2','wait'].includes(sid))put(dig2,1.8,.1,{expr:'stern',armR:[2.6,2.6],armL:[2.6,2.6]})}
+    if(['b1','b2','wait'].includes(sid))put(dig2,1.75,-.5,{expr:'stern',armR:[2.6,2.6],armL:[2.6,2.6]})}
   if(sid==='crops')put(farmer,-2,-6.5,{expr:'stern',armL:[2.5,.5],handL:'fist',armR:[1.8,.3],handR:'point'});
   if(['major','praise'].includes(sid)){put(major,.4,4.4,{expr:sid==='praise'?'grin':'stern',armR:sid==='major'?[2.6,2.3]:[1.4,.4],handR:sid==='major'?'open':'point',talk:sid==='praise'&&speaking(t)?+(.3+.6*Math.abs(Math.sin(t*13))).toFixed(1):0});
     if(sid==='major'){put(dig1,-1.0,4.0,{expr:'grin',armR:[2.6,2.3]});put(dig2,1.8,4.0,{expr:'stern',armR:[2.6,2.3]})}}

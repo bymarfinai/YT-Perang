@@ -61,6 +61,7 @@ Contoh jadi: `episodes/019-the-thing-great-seal` dan `episodes/023-project-starg
 
 **Karakter**
 - Semua tokoh 3D (versi C, `engine/chars3d.js`), termasuk Opa (`window.HOST3D=true;` **di dalam** `//@@SET`: baris di luar bagian `//@@…` dibuang saat build, jadi Opa tetap kartu 2D). Buat dengan `char3D(look, tinggiMeter)`; `putC` otomatis memakai jalur 3D.
+- Kerumunan (puluhan–ratusan tokoh): pakai `crowd3D(srcPose, n)` (InstancedMesh, pose diam dari `src`), bukan `twins()`. Hasilnya proksi: atur `position`/`visible` lalu `billboardY`. Contoh: pasukan 400 orang di 002.
 - Wajah & seragam = gambar 2D dari `chars.js` yang ditempel ke bentuk 3D. Topi, headset, kacamata pilot, helm, sorban: **bentuk 3D**, bukan papan bergambar. Look baru dengan topi baru → tambahkan bentuk 3D-nya di `chars3d.js` dan cek di jajaran semua look.
 - Bahan matcap cel (bayangan tetap): tidak boleh berkilau emas. Gerak: panggul-dada berlawanan, tumit-jari, siku menyusul, napas saat diam, ujung mantel/topi/syal/dasi ikut bergoyang tipis.
 - Wajah selalu kelihatan: putaran badan saat jalan dibatasi ±0,62 rad dari kamera.

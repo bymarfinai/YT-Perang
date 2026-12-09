@@ -1,5 +1,6 @@
 // 010 — Bat Bomb: incendiary bats that set their own test base on fire (Carlsbad, 1943).
 //@@SET
+window.HOST3D=true;   // Opa 3D (STANDAR 819) — harus DI DALAM //@@SET, baris di luar bagian dibuang saat build
 const NOTXT=()=>{const g=new THREE.Group();g.userData.noFit=1;return g}; /* [uji] teks dibuang demi layar bersih */
 CINE={light:{sun:1.6,hemi:.5,fill:.85,el:[10,24],exp:1.1},bloom:{amt:.45,th:1},grade:{split:.5,warm:.5,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.4,cool:.3},flash:'#ffe2b0',noHookFlash:true};
 ENVOPT={indoor:[[-80,0,9]],particles:'dust',birds:3,wind:1.1,clouds:false};
@@ -62,7 +63,7 @@ const SMK=[...Array(60)].map(()=>{const m=new THREE.Mesh(new THREE.IcosahedronGe
 let _fN=0,_sN=0;function fire(p,t,s,seed=0){for(let i=0;i<8&&_fN<FLM.length;i++){const ph=((t*1.3+i/8+seed*.37)%1),m=FLM[_fN++];m.visible=true;m.position.set(p.x+Math.sin(i*2.3+seed)*.5*s,p.y+ph*2.2*s,p.z+Math.cos(i*1.7+seed)*.5*s);m.scale.setScalar((.75-ph*.6)*s);m.material.opacity=(1-ph)*.85;m.material.color.set(ph<.35?'#ffe27a':'#ff7a2a')}
   for(let i=0;i<6&&_sN<SMK.length;i++){const ph=((t*.45+i/6+seed*.21)%1),m=SMK[_sN++];m.visible=true;m.position.set(p.x+Math.sin(i*1.9+seed)*.8*s+ph*2*s,p.y+1.8*s+ph*7*s,p.z+Math.cos(i*2.1)*.6*s);m.scale.setScalar((.7+ph*2.2)*s);m.material.opacity=(1-ph)*.55}}
 // ---- characters + cards ----
-const dent=charCard('dentist',1.85),boss=charCard('officer',1.9),gi1=charCard('gi',1.8),adm=charCard('admiral',1.9);[dent,boss,gi1,adm].forEach(c=>scene.add(c));const gis=twins(gi1,3);
+const dent=char3D('dentist',1.85),boss=char3D('officer',1.9),gi1=char3D('gi',1.8),adm=char3D('admiral',1.9);[dent,boss,gi1,adm].forEach(c=>scene.add(c));const gis=twins(gi1,3);
 const letterCard=cardMesh(520,680,1.6,(g,s)=>{g.beginPath();g.roundRect(14,14,492,652,10);g.fillStyle='#fbf7ec';g.fill();g.lineWidth=7;g.strokeStyle='#1b1519';g.stroke();
   g.fillStyle='#1e2a44';g.font='italic 700 38px Georgia, serif';g.fillText('Yth. Presiden,',50,90);const n=Math.round((s.k||0)*9);g.lineWidth=5;g.strokeStyle='#1e2a44';for(let i=0;i<n;i++){g.beginPath();g.moveTo(50,140+i*44);for(let x=50;x<450-(i%3)*40;x+=18)g.lineTo(x,140+i*44+Math.sin(x*.3+i)*4);g.stroke()}
   if(n>5){g.save();g.translate(360,520);g.fillStyle='#3a2a24';g.beginPath();g.ellipse(0,0,22,14,0,0,7);g.fill();[-1,1].forEach(k=>{g.beginPath();g.moveTo(k*14,-4);g.lineTo(k*70,-30);g.lineTo(k*60,0);g.lineTo(k*45,-6);g.lineTo(k*30,8);g.closePath();g.fill()});g.restore()}

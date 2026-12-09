@@ -1,4 +1,5 @@
 //@@SET
+window.HOST3D=true;   // Opa 3D (STANDAR 819) — harus DI DALAM //@@SET, baris di luar bagian dibuang saat build
 const NOTXT=()=>{const g=new THREE.Group();g.userData.noFit=1;return g}; /* [uji] teks dibuang demi layar bersih */
 // 002 — ported from the first-generation episode.html (tools/port-legacy.py + port-wrap.py), then restyled.
 CINE={light:{sun:1.6,hemi:.5,fill:.85,el:[11,22],exp:1.1},bloom:{amt:.42,th:1},grade:{split:.5,warm:.55,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.5,cool:.35},flash:"#ffe2b0",noHookFlash:true};
@@ -137,10 +138,10 @@ const FOLD=new THREE.Group();{const d=PK.desk();FOLD.add(d);const fm=mesh(new TH
 
 
 // --- GI cards: shared textures so a whole squad costs one canvas ---
-const giCard=charCard('gi',1.8),liftCard=charCard('gi',1.8),artistCard=charCard('artist',1.8),techCard=charCard('tech',1.8),scoutCard=charCard('scout',1.85);
+const giCard=char3D('gi',1.8),liftCard=char3D('gi',1.8),artistCard=char3D('artist',1.8),techCard=char3D('tech',1.8),scoutCard=char3D('scout',1.85);
 const squad=twins(giCard,9),lifters=twins(liftCard,4);
 // ---- rasio 1.100 : 40.000 (ops/divisi/n40k): 11 orang asli di depan (1 figur = 100 orang) vs 400 figur "dua divisi" yang mengisi padang ----
-const armySrc=charCard('gi',1.8);redraw(armySrc,{expr:'stern',armL:[.15,.1],armR:[.15,.1]});armySrc.visible=false;const realSrc=charCard('gi',1.8);redraw(realSrc,{expr:'smirk',armL:[.15,.1],armR:[1.6,1.2],handR:'point'});realSrc.visible=false;const realSq=twins(realSrc,11);const ARMY=twins(armySrc,400);ARMY.forEach(m=>m.visible=false);
+const armySrc=char3D('gi',1.8);redraw(armySrc,{expr:'stern',armL:[.15,.1],armR:[.15,.1]});armySrc.visible=false;const realSrc=char3D('gi',1.8);redraw(realSrc,{expr:'smirk',armL:[.15,.1],armR:[1.6,1.2],handR:'point'});realSrc.visible=false;const realSq=twins(realSrc,11);const ARMY=crowd3D(armySrc,400);ARMY.forEach(m=>m.visible=false);
 [artistCard,techCard,scoutCard].forEach(c=>scene.add(c));
 // binocular POV overlay
 const binoc=document.createElement('canvas');binoc.className='ov';binoc.style.cssText='position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none';frame.insertBefore(binoc,document.getElementById('cap'));
@@ -349,7 +350,7 @@ function ambience(t){const a=ambience0(t)||{};return{...a,beds:{...{wind:.35,bir
   updateTracks(hs.spin);spinParts.forEach(([o,r])=>o.rotation.y=-hs.spin/r);
   tankBody.position.y=(sid==='h1'||sid==='h2')?.02*Math.abs(Math.sin(t*11)):0;
   // four lifters under the hero tank
-  const liftOn=sid==='h3'||sid==='h3b';lifters.forEach((m,i)=>{m.visible=liftOn;if(!liftOn)return;const x=hs.xr+(i%2?4.6:1.0),z=i<2?1.75:-1.75;m.position.set(x,0,z);billboardY(m);shadowAt(x,z)});
+  const liftOn=sid==='h3'||sid==='h3b';lifters.forEach((m,i)=>{m.visible=liftOn;if(!liftOn)return;const x=hs.xr+(i%2?4.6:1.0),z=i<2?2.4:-2.4;   /* 3D: badan di samping lambung, bukan di dalamnya */m.position.set(x,0,z);billboardY(m);shadowAt(x,z)});
   if(liftOn){const up=seg(t,K.lift0-.2,K.lift0+.3);redraw(liftCard,{expr:t>K.lift1?'grin':'smirk',armL:[lerp(.3,2.75,up),.15],armR:[lerp(.3,2.75,up),.15],handL:'open',handR:'open',blink:blinkAt(t),bob:Math.round(Math.sin(t*6)*3)})}
   // camp: flat/inflating tank, row tanks, cannon, rubber plane, compressor
   const camp=!['h1','h2','h3','h3b','y1944','theater1','theater2','secret1','secret2','open','y1996','y2022','medal','final1','final2','final3'].includes(sid);
@@ -359,7 +360,7 @@ function ambience(t){const a=ambience0(t)||{};return{...a,beds:{...{wind:.35,bir
   rubberPlane.scale.set(1,sid==='pesawatK'?.06:1,1);rubberPlane.position.y=sid==='pesawatK'?.06:1.7;
   // squad lineup
   {const on=['ops','divisi','n40k'].includes(sid);realSq.forEach((m,i)=>{m.visible=on;if(!on)return;const n4=sid==='n40k',x=C+(n4?15.4:10.4)+(i%6)*1.05+(Math.floor(i/6))*.5,z=(n4?16:13.6)-Math.floor(i/6)*1.3;m.position.set(x,0,z);billboardY(m)});
-   const ao=sid==='n40k';ARMY.forEach((m,i)=>{const c=i%25,r=Math.floor(i/25),t0=A('empat',3)-.25+r*.07;m.visible=ao&&t>=t0;if(!m.visible)return;const x=C+1+c*2.1+(r%2)*1.05,z=6-r*3.4;m.position.set(x,(1-smoother(seg(t,t0,t0+.25)))*-1.9,z);billboardY(m)})}
+   const ao=sid==='n40k';ARMY.forEach((m,i)=>{const c=i%25,r=Math.floor(i/25),t0=A('empat',3)-.25+r*.07;m.visible=ao&&t>=t0;if(!m.visible)return;const x=C+1+c*2.1+(r%2)*1.05,z=6-r*3.4;if(rowTanks.some(tk=>Math.abs(x-tk.position.x)<4.4&&Math.abs(z-tk.position.z)<3.0)){m.visible=false;return}   /* 3D: jangan berdiri di dalam tank */m.position.set(x,(1-smoother(seg(t,t0,t0+.25)))*-1.9,z);billboardY(m)})}
   const sqOn=['unit','n1100'].includes(sid);squad.forEach((m,i)=>{m.visible=sqOn;if(!sqOn)return;const x=C-19+(i%5)*1.5+(Math.floor(i/5)%2)*.75,z=Math.floor(i/5)*-1.6+2.2;m.position.set(x,0,z);billboardY(m);shadowAt(x,z)});
   if(sqOn)redraw(giCard,{expr:'smirk',armL:[.15,.1],armR:[.15,.1],blink:blinkAt(t),bob:Math.round(Math.sin(t*2.6)*2)});
   // artist + easel, tech + reel
@@ -399,7 +400,7 @@ function ambience(t){const a=ambience0(t)||{};return{...a,beds:{...{wind:.35,bir
   // medal + cheering squad
   medal.visible=sid==='medal'||sid==='y2022';
   if(medal.visible){const k=smoother(seg(t,A('2022')-.2,A('2022')+.6));medal.position.set(.8,lerp(.6,2.6,k),1.4);medal.rotation.set(0,t*2.2,0);medal.scale.setScalar(lerp(.2,1.1,k))}
-  if(sid==='medal'){squad.slice(0,4).forEach((m,i)=>{m.visible=true;const x=-1.6+i*1.3,z=-.6;m.position.set(x,0,z);billboardY(m);shadowAt(x,z)});
+  if(sid==='medal'){squad.slice(0,4).forEach((m,i)=>{m.visible=true;const x=-1.6+i*1.3,z=2.3;m.position.set(x,0,z);billboardY(m);shadowAt(x,z)});
     redraw(giCard,{expr:'grin',armL:[2.5+Math.sin(t*9)*.25,.3],armR:[2.5-Math.sin(t*9)*.25,.3],handL:'open',handR:'open',blink:blinkAt(t),bob:Math.round(Math.abs(Math.sin(t*9))*-12)})}
 
   // Opa Jenderal (host)

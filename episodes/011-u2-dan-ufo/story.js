@@ -1,5 +1,6 @@
 // 011 — U-2 & UFO: sunlit spy-plane wings at dusk made half the 1950s–60s UFO reports.
 //@@SET
+window.HOST3D=true;   // Opa 3D (STANDAR 819) — harus DI DALAM //@@SET, baris di luar bagian dibuang saat build
 const NOTXT=()=>{const g=new THREE.Group();g.userData.noFit=1;return g}; /* [uji] teks dibuang demi layar bersih */
 CINE={light:{sun:1.5,hemi:.55,fill:.85,el:[8,22],exp:1.1},bloom:{amt:.5,th:.95},grade:{split:.5,warm:.55,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.4,cool:.35},flash:'#ffe2b0',noHookFlash:true};
 ENVOPT={indoor:[[-100,0,10],[-100,40,11]],particles:'leaves',birds:4,wind:.9,clouds:false};
@@ -51,7 +52,7 @@ const prL=new THREE.PointLight('#fff1d6',45,18,1.3);prL.position.set(PR.x,4,PR.z
  FA('ruang-aula-lebar',PR,0,.025,3.3);FA('perabot-jam-dinding',PR,5.5,3.4,-3.05);[-4,0,4].forEach(x=>FA('perabot-lampu-gantung',PR,x,4.8,1));for(let rr=0;rr<2;rr++)for(let i=0;i<4;i++){FA('perabot-kursi',PR,-6.6+i*.7,0,2.0+rr*1.1,Math.PI);FA('perabot-kursi',PR,4.4+i*.7,0,2.0+rr*1.1,Math.PI)}}
 const flashB=new THREE.Mesh(new THREE.SphereGeometry(.3,8,6),new THREE.MeshBasicMaterial({color:'#ffffff',transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));flashB.layers.set(L_FX);scene.add(flashB);
 // ---- characters + cards ----
-const fA=charCard('farmer',1.8),fB=charCard('lady',1.75),fC=charCard('tourist',1.75),fD=charCard('suit',1.85),afo=charCard('officer',1.9),rep1=charCard('reporter',1.8),ph1=charCard('photog',1.8);[fA,fB,fC,fD,afo,rep1,ph1].forEach(c=>scene.add(c));const reps=twins(rep1,2);
+const fA=char3D('farmer',1.8),fB=char3D('lady',1.75),fC=char3D('tourist',1.75),fD=char3D('suit',1.85),afo=char3D('officer',1.9),rep1=char3D('reporter',1.8),ph1=char3D('photog',1.8);[fA,fB,fC,fD,afo,rep1,ph1].forEach(c=>scene.add(c));const reps=twins(rep1,2);
 const bubble=cardMesh(420,300,1.4,(g,s)=>{g.lineWidth=9;g.strokeStyle='#1b1519';g.fillStyle='#fbf4e4';g.beginPath();g.ellipse(210,130,190,110,0,0,7);g.fill();g.stroke();g.beginPath();g.moveTo(120,220);g.lineTo(80,290);g.lineTo(170,232);g.closePath();g.fill();g.stroke();
   g.font='900 76px Poppins, Arial';g.textAlign='center';g.fillStyle='#d23a2a';g.fillText(s.txt||'UFO?!',210,158)});bubble.visible=false;scene.add(bubble);
 const graphCard=new THREE.Group(); /* [uji] kartu tak terpakai */
