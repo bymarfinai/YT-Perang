@@ -2,9 +2,9 @@
   "no": 22,
   "slug": "022-terowongan-berlin",
   "title": "Operation Gold: Terowongan Sadap yang Sudah Ketahuan dari Awal",
-  "status": "built",
+  "status": "ready",
   "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
-  "duration": null,
+  "duration": 77.5,
   "sources": [
     "https://www.cia.gov/stories/story/berlin-tunnel-americas-ear-behind-the-iron-curtain",
     "https://en.wikipedia.org/wiki/Operation_Gold",
@@ -19,16 +19,15 @@
     "#cia",
     "#shorts"
   ],
-  "vo_pending": true,
   "music": "spy",
-  "note": "VO menyusul: voice.mp3 = hening, words.json = timing ESTIMASI dari narasi.txt. Saat VO siap: tools/vo-cut.mjs lalu qa:shots, status ready.",
   "fix": {
     "jorj": "George",
     "bleik": "Blake",
     "bleik.": "Blake.",
-    "si": "C",
-    "ai": "I",
-    "ei": "A"
+    "bleik,": "Blake,",
+    "si": "CIA",
+    "ai": "",
+    "ei": ""
   },
   "proper": [
     "cia",
@@ -58,6 +57,20 @@
     "mr-022-0": "assets/forma/mr-022-0.glb",
     "mr-022-1": "assets/forma/mr-022-1.glb"
   },
-  "hold": true,
-  "hold_note": "Ditahan user 5 Des 2026: kualitas kurang bagus. Jangan di-VO, jangan diunggah sampai diperbaiki."
+  "vo": {
+    "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
+    "model": "eleven_v4",
+    "take": "take-022.mp3",
+    "cut": [
+      0,
+      77.55
+    ]
+  },
+  "gate": {
+    "score": 8,
+    "subj": "34/34",
+    "clip": 0,
+    "hash": "27670c6e3140",
+    "date": "2026-12-09"
+  }
 }

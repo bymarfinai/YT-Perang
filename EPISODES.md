@@ -1,6 +1,6 @@
 # Daftar Episode
 
-Target: **360 episode** · dibuat: **38** · idea: 0 · script: 0 · voiced: 0 · built: 17 · ready: 21 · rendered: 0 · posted: 0 · ditahan: 3
+Target: **360 episode** · dibuat: **38** · idea: 0 · script: 0 · voiced: 0 · built: 16 · ready: 22 · rendered: 0 · posted: 0 · ditahan: 2
 
 Status: `idea` → `script` → `voiced` → `built` → `ready` → `rendered` → `posted`
 
@@ -27,7 +27,7 @@ Status: `idea` → `script` → `voiced` → `built` → `ready` → `rendered` 
 | 019 | `019-the-thing-great-seal` | The Thing: Hadiah Lambang Kayu yang Menyadap Dubes Amerika | ready |  |  |
 | 020 | `020-dazzle-camouflage` | Dazzle Camouflage: Kapal Perang Belang-Belang | ready |  |  |
 | 021 | `021-ekranoplan` | Ekranoplan: Monster Laut Kaspia | ready |  |  |
-| 022 | `022-terowongan-berlin` | Operation Gold: Terowongan Sadap yang Sudah Ketahuan dari Awal | ⛔ DITAHAN · built |  |  |
+| 022 | `022-terowongan-berlin` | Operation Gold: Terowongan Sadap yang Sudah Ketahuan dari Awal | ready | 77.5 s |  |
 | 023 | `023-project-stargate` | Project Stargate: Mata-Mata Paranormal Amerika | built · VO menyusul |  |  |
 | 024 | `024-battle-of-los-angeles` | Battle of Los Angeles: Perang Lawan Musuh yang Tidak Ada | built · VO menyusul |  |  |
 | 025 | `025-cod-wars` | Cod Wars: Islandia Menang Lawan Angkatan Laut Inggris | built · VO menyusul |  |  |
