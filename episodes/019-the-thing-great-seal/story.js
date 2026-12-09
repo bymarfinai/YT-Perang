@@ -70,7 +70,7 @@ function pulse(pos,axis,col,t){mkR.forEach((m,i)=>{const ph=(t*1.3+i/3)%1;m.visi
 //@@STORY
 MUSIC_MODE='spy';PRESET_B='day';
 const PROPER=new Set(['soviet','amerika','agustus','moskow','duta','besar','averell','harriman','leon','theremin','the','thing']);
-const FIX={'everel':'Averell','herimen':'Harriman','teremin':'Theremin','de':'The','thing':'Thing','thing.':'Thing.'};
+const FIX={'everel':'Averell','herimen':'Harriman','teremin':'Theremin','de':'The','thing':'Thing','thing.':'Thing.','i-mani':'e-money'};  // [VO asli] koreksi timing Scribe: '1952' 42.88–44.55, 'petugas' mulai 44.80 (cek energi audio)
 const t_hookEnd=A('agustus');
 // @@EXPOSURE — exposure sheet (tools/exposure.mjs; ditulis ulang otomatis, jangan diedit manual)
 // id | Narasi → Layar | Aksi | Suara | Kamera | Subjek | Momen puncak
