@@ -222,7 +222,7 @@ Tanda: ✅ sudah ada dan layak · 🟡 ada tapi perlu dinaikkan · ⬜ belum ada
 | P2 udara | heli, jet siluman, jet intai, jet hitam, tanker, pesawat penumpang, bom luncur, ekranoplan | ✅ disetujui (user lanjut ke P3); slug `3cdb7c39-9664-4303-8c12-5dbdb7a9c005`; garis panel diperbaiki (cincin berongga) |
 | P3 laut | kapal patroli sungai, kapal tambang bermenara + capit, torpedo, periskop, kapal es/prototipe, derek pelabuhan, kapal roro | 🟡 lembar aset slug `ae78bcfd-290e-4a84-a89e-0ba40a8d5c86` (menunggu persetujuan); `tools/forma/kit-laut.mjs`, `motion/pustaka/uji-laut.js` + `glb-laut.txt`. Dazzle 020 = tekstur cat di `kapal-kargo` (belum) |
 | P4 darat | pikap & van 60-an, truk 1930-an + senapan mesin, tangki BBM, gudang radar berkubah, pagar perbatasan | 🟡 lembar aset slug `e5b9ae0f-80f7-43a4-bec0-f1c89d449f84` (menunggu persetujuan); `tools/forma/kit-darat.mjs`, `motion/pustaka/uji-darat.js` + `glb-darat.txt` |
-| P5 hewan | emu, kelelawar, merpati, ayam (beruang 015 ditahan) | ⬜ |
+| P5 hewan | emu, merpati (berdiri/terbang), kelelawar (terbang + bom / tidur), ayam jago, ayam putih, ayam beku (beruang 015 ditahan) | 🟡 lembar aset slug `18902cdb-477f-4bd2-a9e6-d8f1beff7a60` (menunggu persetujuan); `tools/forma/kit-hewan.mjs`, `motion/pustaka/uji-hewan.js` + `glb-hewan.txt` |
 | P6 benda | kaset & pengeras suara, patung S berhuruf, tabung bom kelelawar, papan permainan + peta sutra + kompas + gergaji, balok pykrete, ukiran kayu + alat sadap, terowongan + kabel, meja paranormal | ⬜ |
 | P7 lingkungan | hutan rimba, dasar laut, ladang gandum, gurun pangkalan, danau bersalju, langit stratosfer senja | ⬜ |
 
@@ -245,6 +245,13 @@ Tanda: ✅ sudah ada dan layak · 🟡 ada tapi perlu dinaikkan · ⬜ belum ada
   `spakbor`. Kaca mobil = isi lubang jendela di bodi (`_B | intersect(_win)`), JANGAN cangkang rangka yang menimpa inti kaca
   (permukaan berimpit → belang diagonal kuning-hitam). Poros: `PIKAP_POROS {bak}`, `TRUK30_POROS {bak}`, `SENAPAN_POROS {ayun}`;
   dudukan senapan di truk = Forma (0; 1,3; 2,02) = engine (0; 2,02; −1,3). Pikap/van pakai `halus: 38`; truk, tangki, gudang `halus: 14`.
+- P5 hewan: badan = `loftZ` penampang elips → `ruas` (diarahkan p0→p1) atau `lengkung` (deform curve, leher), bulu = `helai` (kerucut pipih)
+  / `bilah` (bulu sayap/ekor), `sapu` (sweep: bulu sabit, ringan — deform curve pada benda panjang bikin GLB membengkak), `kerangka(ez, ey)`
+  untuk orientasi bebas (telinga kelelawar). Warna hewan ditulis sesuai warna asli lalu dikonversi sRGB → linear (pangkat 2,2) di `mat()`:
+  tanpa itu matahari seri (3,4) membuat abu-abu jadi putih dan coklat tua jadi krem. Poros: `EMU_POROS {leher, kakil, kakir}`,
+  `MERPATI_POROS {kepala}`, `MERPATI_TERBANG_POROS {sayapl, sayapr}`, `KELELAWAR_POROS {sayapl, sayapr}` (+ part `r_bom`), `AYAM_POROS {kepala}`
+  (ayam-putih = ×0,9). Hewan pakai `halus: 50`, `kotor` kecil (0–0,15). Ukuran 1:1: merpati/kelelawar/ayam kecil → di bidikan dekat
+  perbesar (`s`) supaya tidak menabrak bidang dekat kamera. emu.glb ±1 MB (±500 helai bulu) — satu GLB dipakai ulang untuk kawanan.
 
 Catatan merek dan desain: di episode yang menyebut produk (Monopoly, Volkswagen, Ford, Hughes Glomar, dan sejenisnya), **jangan menirukan desain atau logonya**. Pakai bentuk generik.
 
