@@ -1,0 +1,14 @@
+# Lembar gaya — 013 Peta Kabur di Papan Permainan
+- **Gaya:** Sejarah 3D Sinematik (motion-format), seri Opa Jenderal · konsep "mainan yang ternyata alat kabur": kamp tawanan bersalju, barak remang, papan permainan generik berkantong rahasia (bukan tiruan desain/merek mana pun)
+- **Rasio:** 9:16, subtitle per kata (Schibsted Grotesk 800, kata kunci kuning #FFD45A)
+- **Palet:**
+  - malam salju (kamp): langit biru tua #04070E → cakrawala #26344E, cahaya bulan #A8BCE8, lampu sorot & jendela hangat #FFC880
+  - barak dalam: lentera jingga #FFB870, bara kompor #FF8A3A, cahaya bulan dari jendela berjeruji
+  - kantor MI9, pabrik cetak, meja Opa: pijar hangat; kain sutra krem #DCCFAA
+- **Font:** judul Gloock, subtitle & label Schibsted Grotesk 800, dokumen Courier New
+- **Aset Forma:** papan-permainan ×2 (kantong rahasia berengsel), kompas ×2, gergaji ×2, fasad-barak-kayu ×6, fasad-barak, pagar-perbatasan ×13, barang-bangku ×2, barang-lentera, ruang-kantor + meja/kursi/lampu/telepon/lemari/arsip ×2/jam/mesin tik, ruang-aula-lebar
+- **Detail Three.js:** salju menutup danau beku (LING.danau, 1.100 cemara), 1.800 butir salju turun, 2 menara jaga (4 kaki, 3 tingkat silang, tangga 12 anak, gardu beratap salju, lampu sorot menyapu), 3 tiang lampu; barak dalam: lantai & dinding papan, 6 balok plafon, jendela 5 jeruji, 2 ranjang susun (kasur, selimut, bantal, tangga 4 anak), kompor besi + pipa + pintu bara, meja kasar; pabrik: 2 mesin cetak (4 rol berputar, roda gila 8 jari, 2 roda gigi bergerigi, meja umpan, lembar sutra keluar), 8 gulungan sutra di rak, 27 papan bertumpuk; meja: peta kertas getar/robek/noda air, kain peta sutra berkibar (40×32 segmen), label EDISI KHUSUS, 3 uang asli di bawah uang mainan, 3 paket bertali (tulisan Palang Merah saja, tanpa lambang), petak PARKIR BEBAS + titik merah, kue 2 tingkat (36 hiasan krim, 6 lilin menyala, potongan) + kunci serep bergerigi, map RAHASIA, kartu BEBAS DARI PENJARA yang berbalik jadi peta
+- **Kamera:** dari dekat kantong rahasia di papan barak; lebar kamp bersalju; dekat isi kantong satu per satu
+- **Cahaya:** lampu sorot menara menyapu salju; lentera & bara di barak; pijar meja
+- **Tanda tangan gerak:** tutup kantong rahasia terangkat, isi melompat keluar
+- **Beda dari 012:** malam bersalju & barak kayu; benda kecil yang bisa dihitung (kompas, gergaji, uang, dadu) jadi bintang
