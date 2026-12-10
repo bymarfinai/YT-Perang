@@ -1,0 +1,14 @@
+# aset Forma episode 004 (pustaka P2 heli, P3 kapal-patroli, P6 audio, perabot)
+heli
+kapal-patroli
+pengeras-suara
+pemutar-pita
+kaset
+ruang-bunker
+perabot-meja-kantor
+perabot-radio
+perabot-lampu-meja
+perabot-peta-dinding
+perabot-rak-besi
+perabot-kursi
+barang-peti

@@ -39,6 +39,15 @@ Mengubah episode 001–023 seri *Opa Jenderal* ke gaya **Sejarah 3D Sinematik** 
 - SFX: synth seri buatan sendiri (`engine/sfx.js`, resep `motion/episodes/NNN/sfx.mjs`, dirender dengan `motion/tools/sfx.mjs`).
 - Jangan habiskan kredit ElevenLabs tanpa persetujuan. Jangan minta atau menulis API key.
 
+**Episode baru (004 dst., alur cepat)**
+- `python3 motion/tools/kata-ep.py <EP>` → `output/mf/<EP>/kata.js` dari `episodes/<EP>/words.json` (+0,4 dtk, ejaan fonetis dikembalikan lewat `meta.json` fix).
+- Tulis `output/mf/<EP>/ep.src` (bagian `//@@JUDUL`, `//@@GAYA`, `//@@BODY`, `//@@KEPALA`, `//@@PALET`, `//@@ISI`) + `motion/episodes/<EP>/glb.txt`.
+- `python3 motion/tools/ep-rakit.py <EP>`: kerangka (renderer, kabut, langit, pasca, kit vegetasi/kendaraan) diambil dari scene.html 003 hasil `siapkan.sh`,
+  lalu kit `forma`, `lingkungan`, `seri` disisipkan, glb-data + vo disalin, `mf.py rakit`. Kode template skill tidak pernah masuk repo.
+- `motion/kit/seri.js`: DUNIA, meja perang + `kertasMeja`/`lukisKertas`/`lukisDarat` (peta), `mapProyek(judul, stempel)`, `buatTokoh`, pose seri,
+  `tokoh()`/`opaMeja()`, kamera `geser/orbit/ikut/mejaLebar/mejaPeta/mejaDekat`, `buatAsap/semburAsap`, `LABEL`, `JUDUL`, `gambar(t)` via objek `EP`.
+- Simpan: `motion/tools/simpan.sh <EP>` (scene.ed); SFX: `node motion/tools/sfx.mjs <EP> x.wav` → ffmpeg mp3 128k → `assets/audio/sfx-NNN.mp3`.
+
 **Komunikasi**
 - Bahasa Indonesia santai.
 - Selalu tunjukkan gambar sebelum/sesudah dan pratinjau HTML.
@@ -51,13 +60,15 @@ Mengubah episode 001–023 seri *Opa Jenderal* ke gaya **Sejarah 3D Sinematik** 
 | 001 Czech Hedgehog | **Gerbang 3 disetujui** (Des 2026) | `munchen` sudah diganti konsep A (peta meja digunting), SFX baru |
 | 002 Ghost Army | **Gerbang 3 disetujui** (Des 2026) | aset karet + buldoser baru, kamera dirombak, map rahasia berisi, SFX baru |
 | 003 Great Panjandrum | Gerbang 1 & 2 disetujui · **Gerbang 3 (animasi + SFX) menunggu persetujuan** | 5 aset Forma baru (`kit-sejarah.mjs`), pantai Westward Ho!, api/asap roket, peta Selat Inggris |
-| 004–023 | belum | urutan batch di §6.4 |
+| 004 Ghost Tape No. 10 | **pratinjau penuh menunggu persetujuan** (dibuat mandiri, Des 2026) | hutan malam LING, heli/kapal patroli/corong + gelombang suara, ruang rekam, arwah; slug `97f890ad-615e-4900-8a2c-33075545b918` |
+| 005–023 (kecuali 007, 015) | dikerjakan berurutan | mesin episode bersama `motion/kit/seri.js`; episode baru dirakit dari `ep.src` (lihat §5.1) |
 
 Pratinjau (artefak claude.ai, privat milik user):
 - 001: slug `f51d4728-e112-4379-99a3-57ce09d1c1a0`
 - 002: slug `0ad62eb2-773e-4cf0-80b0-d70af1692609`
 - 003 lembar aset Gerbang 1: slug `e12894bd-a6d1-4d04-becd-8ce5628428b1`
 - 003 storyboard Gerbang 2: slug `1ca3916f-4157-4d8a-831c-7122c9167788`
+- 004 pratinjau penuh: slug `97f890ad-615e-4900-8a2c-33075545b918`
 - 003 pratinjau Gerbang 3: slug `b667699b-2533-4f70-81ff-14b82d0d9d90` (SFX sintetis `sfx.mjs`, tanpa kredit ElevenLabs)
 
 Untuk menerbitkan ulang: `list_files` dulu untuk ambil versi, lalu `publish_files` dengan `as: index.html`.
