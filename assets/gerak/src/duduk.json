@@ -1,0 +1,223 @@
+{
+ "nama": "duduk",
+ "jenis": "sekali",
+ "catatan": "Duduk di kursi yang ada di belakang titik pijak (dudukan \u00b10,45 m, pusat 0,4 m di belakang telapak): condong, pinggul mundur-turun, tangan ke paha, tegak.",
+ "spec": {
+  "schema": "cozyclay.motion-spec.v1",
+  "fps": 24,
+  "frames": 44,
+  "use": [
+   {
+    "skill": "standIdle",
+    "f0": 0,
+    "args": {
+     "at": [
+      0,
+      0
+     ],
+     "heading": 0
+    }
+   }
+  ],
+  "keys": [
+   {
+    "f": 6,
+    "set": {
+     "root": [
+      0,
+      0.95,
+      -0.02
+     ],
+     "spine_pitch": 8,
+     "foot_l": [
+      0.09,
+      0.087,
+      -0.03
+     ],
+     "foot_r": [
+      -0.09,
+      0.087,
+      0.03
+     ]
+    }
+   },
+   {
+    "f": 16,
+    "set": {
+     "root": [
+      0,
+      0.72,
+      -0.2
+     ],
+     "pitch": 25,
+     "spine_pitch": 12,
+     "head_pitch": -15,
+     "foot_l": [
+      0.09,
+      0.087,
+      -0.03
+     ],
+     "foot_r": [
+      -0.09,
+      0.087,
+      0.03
+     ],
+     "knee_l": [
+      0.12,
+      0.2,
+      1
+     ],
+     "knee_r": [
+      -0.12,
+      0.2,
+      1
+     ],
+     "armw_l": 1,
+     "armw_r": 1,
+     "hand_l": [
+      0.2,
+      0.75,
+      0.1
+     ],
+     "hand_r": [
+      -0.2,
+      0.75,
+      0.1
+     ]
+    }
+   },
+   {
+    "f": 26,
+    "set": {
+     "root": [
+      0,
+      0.53,
+      -0.38
+     ],
+     "pitch": 14,
+     "spine_pitch": 6,
+     "foot_l": [
+      0.09,
+      0.087,
+      -0.03
+     ],
+     "foot_r": [
+      -0.09,
+      0.087,
+      0.03
+     ],
+     "knee_l": [
+      0.12,
+      0.3,
+      1
+     ],
+     "knee_r": [
+      -0.12,
+      0.3,
+      1
+     ],
+     "armw_l": 1,
+     "armw_r": 1,
+     "hand_l": [
+      0.17,
+      0.6,
+      -0.05
+     ],
+     "hand_r": [
+      -0.17,
+      0.6,
+      -0.05
+     ]
+    }
+   },
+   {
+    "f": 36,
+    "set": {
+     "root": [
+      0,
+      0.53,
+      -0.4
+     ],
+     "pitch": 0,
+     "spine_pitch": 0,
+     "foot_l": [
+      0.09,
+      0.087,
+      -0.03
+     ],
+     "foot_r": [
+      -0.09,
+      0.087,
+      0.03
+     ],
+     "knee_l": [
+      0.12,
+      0.3,
+      1
+     ],
+     "knee_r": [
+      -0.12,
+      0.3,
+      1
+     ],
+     "armw_l": 1,
+     "armw_r": 1,
+     "hand_l": [
+      0.17,
+      0.6,
+      -0.05
+     ],
+     "hand_r": [
+      -0.17,
+      0.6,
+      -0.05
+     ]
+    }
+   },
+   {
+    "f": 43,
+    "set": {
+     "root": [
+      0,
+      0.53,
+      -0.4
+     ],
+     "pitch": 0,
+     "spine_pitch": 0,
+     "foot_l": [
+      0.09,
+      0.087,
+      -0.03
+     ],
+     "foot_r": [
+      -0.09,
+      0.087,
+      0.03
+     ],
+     "knee_l": [
+      0.12,
+      0.3,
+      1
+     ],
+     "knee_r": [
+      -0.12,
+      0.3,
+      1
+     ],
+     "armw_l": 1,
+     "armw_r": 1,
+     "hand_l": [
+      0.17,
+      0.6,
+      -0.05
+     ],
+     "hand_r": [
+      -0.17,
+      0.6,
+      -0.05
+     ]
+    }
+   }
+  ]
+ }
+}

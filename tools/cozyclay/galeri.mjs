@@ -73,6 +73,34 @@ ${engineTokoh}
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)), sm=x=>{x=clamp(x,0,1);return x*x*(3-2*x)};
 // ---- bagian ----
 const LOOKS=[['host',1.95],['officer',1.9],['engineer',1.85],['suit',1.85]];
+// aksi: klip CozyClay (kanan) vs cara episode lama (kiri, fungsi lama(t) → {y, st})
+// aksi: klip CozyClay (kanan) vs cara episode lama (kiri). seq = [[klip, t0], …] (klip terakhir yang t0-nya sudah lewat dipakai);
+// lama(t) → {y, st} meniru cara episode sekarang; prop = perabot sederhana (kursi/meja) dalam satuan X Bot × skala tokoh
+const ST0={armL:[.15,.12],armR:[.15,.12]};
+const AKSI_GRUP=[
+ {k:'aksi1',label:'Tiarap · jongkok',note:'<b>Tiarap</b> (003 "para jenderal tiarap", 006 penembak): lama = tokoh berdiri ditenggelamkan ke tanah. <b>Jongkok</b> (009 petak umpet): lama = badan diturunkan menembus lantai. <b>Intip</b> (022 mengintip lewat lubang): lama = berdiri tegak, mata 26 cm di atas lubang.',
+  cast:[{l:'officer',h:1.9,seq:[['tiarap',1]],expr:'shock',lama:t=>{const d=Math.max(0,Math.min(1,(t-.8)*3));return{y:-d*1.6,st:{armL:[2.4,.4],armR:[2.4,.4],handL:'open',handR:'open'}}}},
+   {l:'engineer',h:1.85,seq:[['jongkok',1]],expr:'focus',lama:t=>{const d=Math.max(0,Math.min(1,(t-1)*2));return{y:-.7*d}}},
+   {l:'suit',h:1.85,seq:[['intip',1]],expr:'focus',lama:t=>({st:{armR:[1.2,.3],fwdR:1,handR:'open'}})}]},
+ {k:'aksi2',label:'Duduk',note:'<b>Duduk</b> (010 menulis surat, 013 tawanan main, 016/022 di meja, 008 juru sandi): lama = berdiri di samping kursi/meja, pena bergerak sendiri. CozyClay: duduk ke kursi di belakangnya, lalu <b>menulis</b> / <b>mengetik</b>, lalu berdiri lagi (klip duduk diputar mundur).',
+  cast:[{l:'scholar',h:1.85,seq:[['duduk',.8],['duduk-tulis',2.6],['duduk<',6.2]],expr:'focus',prop:'kursi+meja',lama:t=>({st:{armR:[.5,.9],fwdR:.6}})},
+   {l:'officer',h:1.9,seq:[['duduk',1.1],['duduk-ketik',2.9],['duduk<',6.4]],expr:'focus',prop:'kursi+meja',lama:t=>({st:{armL:[.3,.6],armR:[.3,.6],fwdL:1.2,fwdR:1.2}})}]},
+ {k:'aksi3',label:'Angkat · gali',note:'<b>Angkat</b> (001 balok, 016 kursi, 022 karung tanah): lama = barang melayang sendiri. <b>Pikul</b> (002 empat orang mengangkat tank tiup): lama = lengan diangkat, tank melayang. <b>Gali</b> (022 terowongan): lama = badan tegak, lengan memompa.',
+  cast:[{l:'engineer',h:1.85,seq:[['angkat',1]],expr:'focus',prop:'kotak',lama:t=>({})},
+   {l:'officer',h:1.9,seq:[['pikul',1]],expr:'focus',lama:t=>({st:{armL:[2.75,.2],armR:[2.75,.2]}})},
+   {l:'suit',h:1.85,seq:[['gali',.6]],expr:'focus',lama:t=>({st:{armL:[.6+Math.sin(t*6)*.3,.8],armR:[.6+Math.sin(t*6)*.3,.8],fwdL:.6,fwdR:.6}})}]},
+ {k:'aksi4',label:'Lempar · kaget · hormat',note:'<b>Lempar</b> (003 Opa melempar remot): lama = remot terbang dari tangan yang diam. <b>Loncat kaget</b> (018 peluru nyaris kena kaki): lama = badan memantul naik-turun 3×/dtk dengan kaki lurus. <b>Hormat</b> (006 mayor, 015 naik pangkat).',
+  cast:[{l:'host',h:1.95,seq:[['lempar',1.2],['lempar',3.6]],expr:'smirk',lama:t=>({})},
+   {l:'officer',h:1.9,seq:[['loncat-kaget',1.2],['loncat-kaget',4]],expr:'shock',lama:t=>({y:t>1.2&&t<3?Math.abs(Math.sin(9*t))*.35:0,st:{armL:[1.6,.3],armR:[1.6,.3]}})},
+   {l:'engineer',h:1.85,seq:[['hormat',1.4]],expr:'neutral',lama:t=>({st:t>1.4?{armR:[1.4,2.2],handR:'open'}:{}})}]},
+ {k:'aksi5',label:'Tepuk · tawa · bidik',note:'<b>Tepuk tangan</b> (019): lama = lengan naik ke samping berayun seperti jungkat-jungkit, telapak tak bertemu. <b>Tertawa</b> (014 jenderal): lama = kepal diam + senyum. <b>Teropong</b> (002/005/006 pengintai). <b>Berlutut membidik</b> (006 penembak Lewis): lama = berdiri di samping senapan rendah.',
+  cast:[{l:'scholar',h:1.85,seq:[['tepuk',1]],expr:'happy',lama:t=>{const c=Math.sin(t*16)*.25;return{st:{armR:[1.7+c,1],armL:[1.7-c,1],fwdL:.5,fwdR:.5,handL:'open',handR:'open'}}}},
+   {l:'officer',h:1.9,seq:[['tertawa',1]],expr:'happy',lama:t=>({st:{armL:[.3,.4],armR:[.3,.4],handL:'fist',handR:'fist'}})},
+   {l:'engineer',h:1.85,seq:[['teropong',1]],expr:'focus',lama:t=>({st:{armL:[2.6,2.6],armR:[2.6,2.6]}})},
+   {l:'suit',h:1.85,seq:[['berlutut-bidik',1]],expr:'focus',lama:t=>({st:{handR:'fist',armR:[.4,.3]}})}]}];
+const SEC_AKSI=Object.fromEntries(AKSI_GRUP.map(G=>[G.k,{label:G.label,dur:7.4,cam:[0,1.6,G.cast.length>3?10.5:8.6],at:[0,.7,-.4],note:G.note,
+  cast:()=>G.cast.map((a,i)=>({...a,lane:i})),
+  pos:(c,t)=>({x:(c.lane-(G.cast.length-1)/2)*(G.cast.length>3?.95:1.05),z:-.5+(c.lane%2)*.35,st:{expr:c.expr||'neutral',...ST0}})}]));
 const SEC={
  jalan:{label:'Jalan',dur:6.5,cam:[-.3,2.4,9.5],at:[-.3,.6,-1.2],
   note:'<b>Jalan</b>: empat tokoh berjalan menyerong ke arah kamera di empat kecepatan (0,5 / 0,8 / 1,1 / 1,5 m/s), berhenti, lalu jalan lagi. CozyClay: siklus jalan dengan fase dari jarak tempuh, jadi telapak menapak di kecepatan berapa pun; di atas ±1,3 m/s otomatis pindah ke siklus jalan cepat. Angka <b>luncur</b> = total geser telapak selagi menapak (makin kecil makin nancap); <b>menapak</b> = porsi waktu telapak benar-benar di lantai (terlalu kecil = kaki melayang). Titik di lantai = jejak tapak.',
@@ -95,6 +123,7 @@ const SEC={
   cast:()=>[{l:'host',h:1.95,lane:0,opa:1}],
   pos:(c,t)=>({x:.2,z:0,st:{expr:'smirk',handR:'baton',armR:[.25,.2],...(t>4.4&&t<6.6?{armL:[1.5,.1],handL:'point'}:{armL:[.12,.1]})}})}
 };
+Object.assign(SEC,SEC_AKSI);
 function makeView(canvas,cc){
   const R=new THREE.WebGLRenderer({canvas,antialias:true});R.setPixelRatio(Math.min(2,devicePixelRatio));R.outputColorSpace=THREE.SRGBColorSpace;
   const S=new THREE.Scene();S.background=new THREE.Color('#e9dfca');
@@ -104,10 +133,22 @@ function makeView(canvas,cc){
   const pg=new THREE.BufferGeometry(),pts=new THREE.Points(pg,new THREE.PointsMaterial({size:.035,vertexColors:true,depthWrite:false}));S.add(pts);
   let cast=[],sec=null,trail=[],luncur=0,prev={},base={},run={},nF=0,nOn=0;
   const SOL=[new THREE.Vector3(0,-26,-22),new THREE.Vector3(0,-26,50)];
-  function setSec(k){sec=SEC[k];cast.forEach(c=>S.remove(c.g));window.__c3n=0;cast=sec.cast().map(c=>{const g=char3D(c.l,c.h);S.add(g);return {...c,g}});
+  function setSec(k){sec=SEC[k];cast.forEach(c=>S.remove(c.g));window.__c3n=0;cast.forEach(c=>(c.props||[]).forEach(m=>S.remove(m)));cast=sec.cast().map(c=>{const g=char3D(c.l,c.h);S.add(g);const props=[],sk=g.userData.c3.skala;
+      const box=(w,h,d,at,col)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w*sk,h*sk,d*sk),new THREE.MeshBasicMaterial({color:col}));m.geometry.translate(0,h*sk/2,0);m.userData.at=at;S.add(m);props.push(m)};
+      if(c.prop&&c.prop.includes('kursi')){box(.42,.42,.4,[0,0,-.42],'#7a5a3a');box(.42,.5,.05,[0,.42,-.62],'#6b4d31')}
+      if(c.prop&&c.prop.includes('meja')){const T=posisiTangan(g,c.seq[1][0]),hy=(T.y-.035)/sk,mz=T.maju/sk,w=Math.max(.9,T.lebar/sk+.5);   // meja diukur dari tangan tokoh
+        box(w,.04,.5,[0,hy-.04,mz],'#8a6a45');for(const sx of [-1,1])for(const dz of [-.2,.2])box(.05,hy-.04,.05,[sx*(w/2-.05),0,mz+dz],'#6b4d31')}
+      if(c.prop==='kotak')box(.4,.3,.3,[0,0,.46],'#a8844f');
+      return {...c,g,props}});
     cam.position.set(...sec.cam);cam.lookAt(...sec.at);trail=[];luncur=0;prev={};base={};run={};nF=0;nOn=0;pg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(30000),3));pg.setAttribute('color',new THREE.BufferAttribute(new Float32Array(30000),3));pg.setDrawRange(0,0)}
   function draw(t,seq){window.GERAK_CC=cc;camera=cam;
     cast.forEach(c=>{const P=sec.pos(c,t);
+      if(c.seq){const cy=Math.atan2(cam.position.x-P.x,cam.position.z-P.z);
+        if(c.props)c.props.forEach(m=>{const sk=c.g.userData.c3.skala,q=m.userData.at;m.position.set(P.x+(Math.sin(cy)*q[2]+Math.cos(cy)*q[0])*sk,q[1]*sk,P.z+(Math.cos(cy)*q[2]-Math.sin(cy)*q[0])*sk);m.rotation.y=cy});
+        if(cc){let e=null;for(const q of c.seq)if(t>=q[1])e=q;if(!e)e=c.seq[0];putKlip(c.g,e[0],e[1],P.x,P.z,P.st,t,0)}
+        else{const o=c.lama?c.lama(t):{};putC3(c.g,P.x,P.z,{...P.st,...(o.st||{})},t,o.y||0,true)}
+        if(c.prop==='kotak'&&c.props[0]&&cc&&t>c.seq[0][1]+1.05){const b=c.props[0],C3=c.g.userData.c3;c.g.updateMatrixWorld(true);const a=C3.handPos(0),h=C3.handPos(1);b.position.set((a.x+h.x)/2,(a.y+h.y)/2-.15*C3.skala,(a.z+h.z)/2)}
+        return}
       if(c.opa){if(cc)putKlip(c.g,t<6.6?'opa-masuk-kanan':'opa-keluar-kiri',t<6.6?.2:6.9,P.x,P.z,P.st,t);
         else{const on=t>.6&&t<7.6;c.g.visible=on;if(on){putC3(c.g,P.x,P.z,P.st,t,0,true);c.g.scale.setScalar(Math.max(.01,Math.min(1,(t-.6)/.25)))}}return}
       putC3(c.g,P.x,P.z,P.st,t,0,true)});
