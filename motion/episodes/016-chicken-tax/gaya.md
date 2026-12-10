@@ -1,0 +1,14 @@
+# Lembar gaya — 016 Chicken Tax
+- **Gaya:** Sejarah 3D Sinematik (motion-format), seri Opa Jenderal · konsep "perang dagang ayam yang korbannya pikap": pelabuhan siang, peternakan Eropa, kantor presiden 1963, pabrik perakitan; kendaraan GENERIK, tanpa merek/logo/bendera/lambang
+- **Rasio:** 9:16, subtitle per kata (Schibsted Grotesk 800, kata kunci jingga #FFC85A)
+- **Palet:**
+  - pelabuhan: langit #4A6A8A → cakrawala #DCD8CC, air keruh #2E3E46, beton #B0ACA2, tepi kuning-hitam #C8A43A
+  - peternakan: gandum keemasan, rumah kayu, spanduk krem #F0E8D4 (merah/biru/hijau)
+  - kantor & pabrik: pijar #FFE0B0, neon #F0F4FF, tiang kuning #E0B030; meja Opa: pijar hangat
+- **Font:** judul Gloock, subtitle & label Schibsted Grotesk 800, dokumen Courier New
+- **Aset Forma:** kapal-roro (ramp buritan turun), derek-pelabuhan ×2, gudang-pelabuhan ×2, pikap ×9 (5 di dunia, 4 mini di meja + 12 di peta), van ×9, kursi-van ×7, ayam-beku ×41, ayam & ayam-putih ×16 (kepala mematuk), barang-palet, barang-kardus-buka ×2, rumah-ladang, kincir-angin, ruang-kantor-lebar + karpet/meja/kursi/2 lemari/lampu/sofa/jam/telepon, ruang-aula-lebar + 2 rak + 6 kardus
+- **Detail Three.js:** penghancur kursi (badan berbaut 8, pita kuning-hitam, corong, 2 rol × 56 gigi berputar, motor, saluran keluar, 26 serpihan), 2 cincin bidik putus-putus 24 ruas, 3 spanduk peternak; kantor: lukisan pemandangan berbingkai, kertas tarif + tanda tangan bertahap + pena; pabrik: jalur rakit bergaris, 8 panel lampu, 4 tiang kuning, rak kaca jendela A-frame 5 lembar; meja: peta Atlantik (5 daratan) + 30 ayam beku melintas, karung tepung (lathe, tenunan, ikatan), botol brendi (kaca, label), label tarif bertali + cap DICABUT, peta pasar pikap AS + titik Detroit, van mini + label 25% dicoret → 2,5%, 48 gepok uang polos bersegel, map KASUS SELESAI, sepatu kulit (sol, ujung meruncing, leher bergelang, 10 lubang tali kuningan, 30 jahitan, tali bersimpul) + tong kawat
+- **Kamera:** dari kardus ayam beku mundur ke pikap turun ramp kapal; dekat spanduk peternak; dekat tanda tangan; lebar halaman pelabuhan
+- **Cahaya:** siang pelabuhan & ladang; pijar kantor; neon pabrik
+- **Tanda tangan gerak:** label tarif bergoyang/terbalik (25% → DICABUT / 2,5%)
+- **Beda dari 014:** siang terbuka pelabuhan & ladang; ekonomi/perdagangan, bukan senjata
