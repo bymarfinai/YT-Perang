@@ -1,0 +1,15 @@
+# Lembar gaya — 011 U-2 dan UFO
+- **Gaya:** Sejarah 3D Sinematik (motion-format), seri Opa Jenderal · konsep "UFO yang ternyata pesawat mata-mata": kilau perak di langit senja, ladang yang sudah gelap, pesawat yang masih disinari matahari
+- **Rasio:** 9:16, subtitle per kata (Schibsted Grotesk 800, kata kunci biru muda)
+- **Palet:**
+  - senja ladang (hook, bawah, warga): langit ungu tua → cakrawala jingga redup, jendela rumah pijar #FFC890
+  - stratosfer (tinggi, senja, pilot, separuh): langit biru tua menuju hitam di atas, bumi jingga di bawah, sayap perak berkilau
+  - pagi gurun (terbang): pasir pucat, langit biru pudar
+  - ruang (aula pers, meja Opa): pijar hangat, kayu cokelat
+- **Font:** judul Gloock, subtitle & label Schibsted Grotesk 800, map & dokumen Courier New
+- **Aset Forma:** jet-intai (U-2, roda pogo lepas), pesawat-penumpang, hangar, menara-kontrol, rumah-ladang, ruang-aula-pers, perabot-podium, barang-kardus
+- **Detail Three.js:** penggaris ketinggian bertanda km + lengan geser + 2 miniatur pesawat, tumpukan 36 lembar laporan + grafik batang, 2 tabel (laporan × jadwal) dengan benang merah + pentul, map RAHASIA berstempel, rumah mini + senter di loteng, kardus, dokumen studi 1997 + diagram pai + map DIAKUI, piring UFO mainan 8 lampu, aula pers (papan 3 penjelasan, 12 kursi, 3 mikrofon, kilat kamera), tiang telepon + lentera di ladang
+- **Kamera:** rendah dari halaman rumah ladang menatap kilau di langit; ikut U-2 dari landasan gurun ke stratosfer; dari kokpit penumpang memandang kilau di atas
+- **Cahaya:** matahari terbenam yang hanya menyentuh ketinggian 18 km; ladang sudah biru gelap; lampu jendela & lentera
+- **Tanda tangan gerak:** kilau perak berdenyut di langit gelap
+- **Beda dari 010:** dunia dua lantai (darat gelap vs langit masih terang); misteri yang dijawab dengan data; penggaris ketinggian di meja Opa
