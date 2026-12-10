@@ -12,6 +12,17 @@ for w in W:
     t = w['text']; inti = t.strip('.,!?;:…"\''); low = inti.lower()
     if low in fix: t = t.replace(inti, fix[low] if inti[:1].isupper() or True else fix[low])
     out.append({'w': t, 't0': round(w['start'] + G, 3), 't1': round(w['end'] + G, 3)})
+# gabung ejaan lisan jadi satu kata tampil: motion/episodes/<EP>/gabung.txt, baris "Si Ai Ei => CIA"
+gb = YTP / 'motion/episodes' / EP / 'gabung.txt'
+if gb.exists():
+    for l in gb.read_text(encoding='utf-8').splitlines():
+        if '=>' not in l: continue
+        a, b = [x.strip() for x in l.split('=>')]; seq = a.split(); n = len(seq); i = 0
+        while i <= len(out) - n:
+            if [o['w'].strip('.,!?;:…').lower() for o in out[i:i + n]] == [q.lower() for q in seq]:
+                ekor = out[i + n - 1]['w'][len(out[i + n - 1]['w'].rstrip('.,!?;:…')):]
+                out[i:i + n] = [{'w': b + ekor, 't0': out[i]['t0'], 't1': out[i + n - 1]['t1']}]
+            i += 1
 dst = YTP / 'output/mf' / EP; dst.mkdir(parents=True, exist_ok=True)
 (dst / 'kata.js').write_text(f'/* dari episodes/{EP}/words.json (VO asli), digeser +{G} dtk; ejaan fonetis dikembalikan lewat meta.json fix */\nwindow.KATA=' + json.dumps(out, ensure_ascii=False) + ';\n', encoding='utf-8')
 print(len(out), 'kata, akhir', out[-1]['t1'])

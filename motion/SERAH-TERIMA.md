@@ -41,6 +41,7 @@ Mengubah episode 001–023 seri *Opa Jenderal* ke gaya **Sejarah 3D Sinematik** 
 
 **Episode baru (004 dst., alur cepat)**
 - `python3 motion/tools/kata-ep.py <EP>` → `output/mf/<EP>/kata.js` dari `episodes/<EP>/words.json` (+0,4 dtk, ejaan fonetis dikembalikan lewat `meta.json` fix).
+  Ejaan lisan beberapa kata digabung lewat `motion/episodes/<EP>/gabung.txt` (baris `Si Ai Ei => CIA`).
 - Tulis `output/mf/<EP>/ep.src` (bagian `//@@JUDUL`, `//@@GAYA`, `//@@BODY`, `//@@KEPALA`, `//@@PALET`, `//@@ISI`) + `motion/episodes/<EP>/glb.txt`.
 - `python3 motion/tools/ep-rakit.py <EP>`: kerangka (renderer, kabut, langit, pasca, kit vegetasi/kendaraan) diambil dari scene.html 003 hasil `siapkan.sh`,
   lalu kit `forma`, `lingkungan`, `seri` disisipkan, glb-data + vo disalin, `mf.py rakit`. Kode template skill tidak pernah masuk repo.
@@ -61,7 +62,8 @@ Mengubah episode 001–023 seri *Opa Jenderal* ke gaya **Sejarah 3D Sinematik** 
 | 002 Ghost Army | **Gerbang 3 disetujui** (Des 2026) | aset karet + buldoser baru, kamera dirombak, map rahasia berisi, SFX baru |
 | 003 Great Panjandrum | Gerbang 1 & 2 disetujui · **Gerbang 3 (animasi + SFX) menunggu persetujuan** | 5 aset Forma baru (`kit-sejarah.mjs`), pantai Westward Ho!, api/asap roket, peta Selat Inggris |
 | 004 Ghost Tape No. 10 | **pratinjau penuh menunggu persetujuan** (dibuat mandiri, Des 2026) | hutan malam LING, heli/kapal patroli/corong + gelombang suara, ruang rekam, arwah; slug `97f890ad-615e-4900-8a2c-33075545b918` |
-| 005–023 (kecuali 007, 015) | dikerjakan berurutan | mesin episode bersama `motion/kit/seri.js`; episode baru dirakit dari `ep.src` (lihat §5.1) |
+| 005 Project Azorian | **pratinjau penuh menunggu persetujuan** (dibuat mandiri, Des 2026) | laut lepas (shader ombak), Glomar Explorer + kapal pengawas, dasar laut LING + bangkai terbelah (bidang potong), capit Clementine, kantor Hughes, aula pers, meja: peta Pasifik, mesin capit mini, uang, model kapal; slug `712e5773-cae8-4f4d-81be-66d86ab4f34c` |
+| 006–023 (kecuali 007, 015) | dikerjakan berurutan | mesin episode bersama `motion/kit/seri.js`; episode baru dirakit dari `ep.src` (lihat §5.1) |
 
 Pratinjau (artefak claude.ai, privat milik user):
 - 001: slug `f51d4728-e112-4379-99a3-57ce09d1c1a0`
@@ -69,6 +71,7 @@ Pratinjau (artefak claude.ai, privat milik user):
 - 003 lembar aset Gerbang 1: slug `e12894bd-a6d1-4d04-becd-8ce5628428b1`
 - 003 storyboard Gerbang 2: slug `1ca3916f-4157-4d8a-831c-7122c9167788`
 - 004 pratinjau penuh: slug `97f890ad-615e-4900-8a2c-33075545b918`
+- 005 pratinjau penuh: slug `712e5773-cae8-4f4d-81be-66d86ab4f34c`
 - 003 pratinjau Gerbang 3: slug `b667699b-2533-4f70-81ff-14b82d0d9d90` (SFX sintetis `sfx.mjs`, tanpa kredit ElevenLabs)
 
 Untuk menerbitkan ulang: `list_files` dulu untuk ambil versi, lalu `publish_files` dengan `as: index.html`.
