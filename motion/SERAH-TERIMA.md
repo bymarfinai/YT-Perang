@@ -233,6 +233,9 @@ Tanda: ✅ sudah ada dan layak · 🟡 ada tapi perlu dinaikkan · ⬜ belum ada
 - Pivot part yang tidak simetris (baling-baling 3 bilah) wajib lewat opsi `poros` (mis. `PENUMPANG_POROS`).
 - Warna Forma dibaca engine sebagai linear, jadi hex tampil lebih terang. Pencahayaan seri disetel untuk itu: tetap pakai `hex()`.
   Hanya benda yang harus hitam pekat pakai nilai linear langsung (`[.011, .011, .013]`).
+- Detail menempel kulit WAJIB berupa CANGKANG tipis (`kulit(+d) | cut(kulit(−t)) | intersect(kotak)`), bukan irisan padat
+  (`kulit | intersect(kotak)`). Irisan padat = cakram seukuran penampang → badan pesawat tampak seperti selongsong disambung-sambung
+  (keluhan user, sudah diperbaiki di `cincin`/`tempel`/`bingkai` + jendela tanker/penumpang). Garis panel cukup menonjol d ≈ 0,005.
 
 Catatan merek dan desain: di episode yang menyebut produk (Monopoly, Volkswagen, Ford, Hughes Glomar, dan sejenisnya), **jangan menirukan desain atau logonya**. Pakai bentuk generik.
 

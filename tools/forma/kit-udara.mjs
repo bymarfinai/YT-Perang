@@ -34,14 +34,15 @@ const cermin = pts => pts.concat(pts.slice().reverse().filter(([x]) => x > 1e-6)
 
 /* ---------- helper DETAIL (bisa dihitung: garis panel, jendela, bingkai pintu/palka, roda, antena, lampu) ---------- */
 const kulit = (st, d, segs = 56) => badan(st.map(([y, a, b, zc, n]) => [y, a + d, b + d, zc, n]), segs);
-// garis sambungan panel melingkar di stasiun ys (lebar w), menempel di kulit setebal d
-const cincin = (st, ys, w = .03, d = .012) => `${kulit(st, d)} | intersect(${multi(`box(80,${f(w)},80)`, ys.map(y => [0, y, 0]))})`;
+// garis sambungan panel melingkar di stasiun ys (lebar w): CINCIN berongga (kulit+d − kulit−t), hampir rata dengan kulit.
+// (versi lama = irisan padat → cakram seukuran penampang, pinggirnya terbaca sebagai "selongsong disambung")
+const cincin = (st, ys, w = .03, d = .005, t = .04) => `${kulit(st, d)} | cut(${kulit(st, -t)}) | intersect(${multi(`box(80,${f(w)},80)`, ys.map(y => [0, y, 0]))})`;
 const gabungAdd = a => a.reduce((x, y) => `${x} | add(${y})`);
 const kotak = ([x, y, z, sx, sy, sz]) => `box(${f(sx)},${f(sy)},${f(sz)}) | move${P(x, y, z)}`;
 // potongan kulit di dalam kotak-kotak (jendela, kaca, panel), tiap kotak [x,y,z,sx,sy,sz]
-const tempel = (st, kk, d = .012) => `${kulit(st, d)} | intersect(${gabungAdd(kk.map(kotak))})`;
+const tempel = (st, kk, d = .012, t = .06) => `${kulit(st, d)} | cut(${kulit(st, -t)}) | intersect(${gabungAdd(kk.map(kotak))})`;
 // bingkai pintu/palka: kulit ∩ kotak luar − kotak dalam (lebar bingkai g)
-const bingkai = (st, [x, y, z, sx, sy, sz], g = .05, d = .014) => `${kulit(st, d)} | intersect(${kotak([x, y, z, sx, sy, sz])}) | cut(${kotak([x, y, z, sx + 1, sy - 2 * g, sz - 2 * g])})`;
+const bingkai = (st, [x, y, z, sx, sy, sz], g = .05, d = .014, t = .06) => `${kulit(st, d)} | cut(${kulit(st, -t)}) | intersect(${kotak([x, y, z, sx, sy, sz])}) | cut(${kotak([x, y, z, sx + 1, sy - 2 * g, sz - 2 * g])})`;
 // roda pendarat: ban + velg bersumbu x di (x,y,zc) → part r_<id>_* (berputar). Kaki = part r_kaki_*. Saat terbang sembunyikan part roda*/kaki.
 const roda = (L, id, x, y, zc, R, W, BAN, VELG) => {
   const t = [[R * .55, -W / 2], [R * .88, -W / 2], [R, -W / 2 + W * .25], [R, W / 2 - W * .25], [R * .88, W / 2], [R * .55, W / 2]];
@@ -147,7 +148,7 @@ function jetSiluman() {
   L.push(`pitot = ${multi('cone(0.025,0.006,1.2,segs=6) | rot(90,0,0)', [[.32, -10.2, .75], [-.32, -10.2, .75]])} | ${GRILL}`);
   // ---- DETAIL ----
   const VELG = M('zinc', hex('#6a6c70'), .5, .4);
-  L.push(`seams = _B | intersect(${multi('box(20,0.035,8)', [[0, -3.2, 0], [0, -.2, 0], [0, 2.4, 0]])}) | scale(1.004,1.004,1.006) | ${PANEL}`);
+  L.push(`seams = _B | scale(1.002,1.002,1.003) | cut(_B | scale(0.99,0.99,0.98)) | intersect(${multi('box(20,0.035,8)', [[0, -3.2, 0], [0, -.2, 0], [0, 2.4, 0]])}) | ${PANEL}`);
   const pintuGigi = (cx, cy, w, h, n = 4) => { const p = []; for (let i = 0; i <= n; i++) p.push([cx - w / 2 + w * i / n, cy - h / 2 - (i % 2 ? .14 : 0)]);
     for (let i = n; i >= 0; i--) p.push([cx - w / 2 + w * i / n, cy + h / 2 + (i % 2 ? .14 : 0)]); return p; };
   L.push(`geardoors = ${gabungAdd([[0, -5.6, .7, 1.6], [-2.1, 1.0, 1.0, 2.2], [2.1, 1.0, 1.0, 2.2]].map(([x, y, w, h]) => denah(pintuGigi(x, y, w, h), .284, .302)))} | ${PANEL}`);
@@ -262,7 +263,7 @@ function jetTanker() {
   L.push(`body = _F | cut(box(5,50,3) | move(0,0,0.637)) | ${SKIN}`);
   L.push(`belly = _F | intersect(box(5,50,3) | move(0,0,0.637)) | ${BELLY}`);
   L.push(`windscreen = _F | intersect(box(3,1.2,0.65) | move(0,-18.7,4.0)) | scale(1.01,1.003,1.01) | ${GLASS}`);
-  L.push(`windows = ${multi('box(4.2,0.22,0.3)', Array.from({length: 22}, (_, i) => [0, -15.5 + i * 1.1, 3.55]))} | intersect(_F | scale(1.006,1,1.002)) | ${DARK}`);
+  L.push(`windows = ${multi('box(4.2,0.22,0.3)', Array.from({length: 22}, (_, i) => [0, -15.5 + i * 1.1, 3.55]))} | intersect(_F | scale(1.005,1,1.002) | cut(_F | scale(0.95,1,0.98))) | ${DARK}`);
   const sw = Math.tan(35 * Math.PI / 180);
   const ws = [0, 2.2, 6, 10, 14, 17.5, 19.95].map(x => { const k = x / 19.95, c = 8.2 - 5.8 * Math.min(1, k * 1.25) - .4 * k; return [x, c, -4.2 + Math.max(0, x - 2) * sw, 1.6 + x * Math.tan(6 * Math.PI / 180), .12]; });
   L.push(`wing = ${sayap(ws.slice().reverse().map(([x, ...r]) => [-x, ...r]).concat(ws.slice(1)), 56)} | ${SKIN}`);
@@ -315,7 +316,7 @@ function pesawatPenumpang() {
   L.push(`body = _F | cut(box(5,50,3) | move(0,0,5.57)) | ${SKIN}`);
   L.push(`roof = _F | intersect(box(5,50,3) | move(0,0,5.57)) | ${ROOF}`);
   L.push(`stripe = _F | intersect(box(5,26,0.55) | move(0,-1.5,3.45)) | scale(1.006,1,1) | ${STRIPE}`);
-  L.push(`windows = ${multi('box(4.0,0.45,0.42) | bevel(sharp,0.15)', Array.from({length: 13}, (_, i) => [0, -9.5 + i * 1.35, 3.95]))} | intersect(_F | scale(1.008,1,1.002)) | ${DARK}`);
+  L.push(`windows = ${multi('box(0.46,0.42,4.0) | bevel(vertical,0.13,segs=3) | rot(0,90,0)', Array.from({length: 13}, (_, i) => [0, -9.5 + i * 1.35, 3.95]))} | intersect(_F | scale(1.006,1,1.002) | cut(_F | scale(0.95,1,0.98))) | ${DARK}`);
   L.push(`windscreen = _F | intersect(box(3,1.3,0.6) | move(0,-14.5,3.8)) | scale(1.01,1.003,1.01) | ${GLASS}`);
   const ws = [0, 3, 7, 11, 15, 17.9].map(x => { const k = x / 17.9; return [x, 5.2 - 3.2 * k, -3.2 + 1.0 * k, 2.1 + x * Math.tan(5 * Math.PI / 180), .15 - .04 * k]; });
   L.push(`wing = ${sayap(ws.slice().reverse().map(([x, ...r]) => [-x, ...r]).concat(ws.slice(1)), 48)} | ${SKIN}`);
