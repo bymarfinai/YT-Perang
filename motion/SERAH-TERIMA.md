@@ -174,7 +174,7 @@ Tanda: ✅ sudah ada dan layak · 🟡 ada tapi perlu dinaikkan · ⬜ belum ada
 | Kendaraan: panel membulat, roda ban+velg+baut, cat lapuk, paku keling | semua kendaraan | ✅ `motion/kit/kendaraan.js` |
 | Tank generik 1930–40-an | 001, 002, 015 | 🟡 Forma `tank` (pustaka batch 1, menunggu persetujuan); 001 tetap tank kode (rantai beranimasi) |
 | Truk militer generik 1940-an | 002, 006, 015, 016 | 🟡 Forma `truk` 6×6 berterpal (batch 1, menunggu persetujuan) |
-| Pikap / van 1960-an generik | 016 | ⬜ |
+| Pikap / van 1960-an generik | 016 | 🟡 P4 darat: `pikap` (bak buka), `van` (mobil boks panel) |
 | Kapal perang / kargo baja (bukan kayu) | 005, 012, 018, 020 | 🟡 Forma `kapal-kargo` (batch 1; cat bisa ditimpa, mis. dazzle 020) |
 | Kapal selam | 005, 018, 020, 023 | 🟡 Forma `kapal-selam` (batch 1) |
 | Pesawat baling-baling PD2 | 002, 010, 014, 018 | 🟡 Forma `pesawat` tempur sayap rendah (batch 1) |
@@ -221,7 +221,7 @@ Tanda: ✅ sudah ada dan layak · 🟡 ada tapi perlu dinaikkan · ⬜ belum ada
 |---|---|---|
 | P2 udara | heli, jet siluman, jet intai, jet hitam, tanker, pesawat penumpang, bom luncur, ekranoplan | ✅ disetujui (user lanjut ke P3); slug `3cdb7c39-9664-4303-8c12-5dbdb7a9c005`; garis panel diperbaiki (cincin berongga) |
 | P3 laut | kapal patroli sungai, kapal tambang bermenara + capit, torpedo, periskop, kapal es/prototipe, derek pelabuhan, kapal roro | 🟡 lembar aset slug `ae78bcfd-290e-4a84-a89e-0ba40a8d5c86` (menunggu persetujuan); `tools/forma/kit-laut.mjs`, `motion/pustaka/uji-laut.js` + `glb-laut.txt`. Dazzle 020 = tekstur cat di `kapal-kargo` (belum) |
-| P4 darat | pikap & van 60-an, truk 1930-an + senapan mesin, tangki BBM, gudang radar berkubah, pagar perbatasan | ⬜ |
+| P4 darat | pikap & van 60-an, truk 1930-an + senapan mesin, tangki BBM, gudang radar berkubah, pagar perbatasan | 🟡 lembar aset slug `e5b9ae0f-80f7-43a4-bec0-f1c89d449f84` (menunggu persetujuan); `tools/forma/kit-darat.mjs`, `motion/pustaka/uji-darat.js` + `glb-darat.txt` |
 | P5 hewan | emu, kelelawar, merpati, ayam (beruang 015 ditahan) | ⬜ |
 | P6 benda | kaset & pengeras suara, patung S berhuruf, tabung bom kelelawar, papan permainan + peta sutra + kompas + gergaji, balok pykrete, ukiran kayu + alat sadap, terowongan + kabel, meja paranormal | ⬜ |
 | P7 lingkungan | hutan rimba, dasar laut, ladang gandum, gurun pangkalan, danau bersalju, langit stratosfer senja | ⬜ |
@@ -241,6 +241,10 @@ Tanda: ✅ sudah ada dan layak · 🟡 ada tapi perlu dinaikkan · ⬜ belum ada
 - Detail menempel kulit WAJIB berupa CANGKANG tipis (`kulit(+d) | cut(kulit(−t)) | intersect(kotak)`), bukan irisan padat
   (`kulit | intersect(kotak)`). Irisan padat = cakram seukuran penampang → badan pesawat tampak seperti selongsong disambung-sambung
   (keluhan user, sudah diperbaiki di `cincin`/`tempel`/`bingkai` + jendela tanker/penumpang). Garis panel cukup menonjol d ≈ 0,005.
+- P4 darat: `bodi()` (profil samping ∩ denah ∩ penampang), `tembusX/tembusY` (lubang jendela tembus), `rodaJari` (ban + velg + 10 jari),
+  `spakbor`. Kaca mobil = isi lubang jendela di bodi (`_B | intersect(_win)`), JANGAN cangkang rangka yang menimpa inti kaca
+  (permukaan berimpit → belang diagonal kuning-hitam). Poros: `PIKAP_POROS {bak}`, `TRUK30_POROS {bak}`, `SENAPAN_POROS {ayun}`;
+  dudukan senapan di truk = Forma (0; 1,3; 2,02) = engine (0; 2,02; −1,3). Pikap/van pakai `halus: 38`; truk, tangki, gudang `halus: 14`.
 
 Catatan merek dan desain: di episode yang menyebut produk (Monopoly, Volkswagen, Ford, Hughes Glomar, dan sejenisnya), **jangan menirukan desain atau logonya**. Pakai bentuk generik.
 

@@ -1,0 +1,8 @@
+# aset Forma di lembar uji pustaka P4 darat (motion/pustaka/uji-darat.js)
+pikap
+van
+truk-30
+senapan-mesin
+tangki-bbm
+gudang-radar
+pagar-perbatasan
