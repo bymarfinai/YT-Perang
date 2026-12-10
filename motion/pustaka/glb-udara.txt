@@ -1,0 +1,9 @@
+# aset Forma di lembar uji pustaka P2 udara (motion/pustaka/uji-udara.js)
+heli
+jet-siluman
+jet-intai
+jet-hitam
+jet-tanker
+pesawat-penumpang
+bom-luncur
+ekranoplan

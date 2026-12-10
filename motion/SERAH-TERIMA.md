@@ -178,8 +178,10 @@ Tanda: ✅ sudah ada dan layak · 🟡 ada tapi perlu dinaikkan · ⬜ belum ada
 | Kapal perang / kargo baja (bukan kayu) | 005, 012, 018, 020 | 🟡 Forma `kapal-kargo` (batch 1; cat bisa ditimpa, mis. dazzle 020) |
 | Kapal selam | 005, 018, 020, 023 | 🟡 Forma `kapal-selam` (batch 1) |
 | Pesawat baling-baling PD2 | 002, 010, 014, 018 | 🟡 Forma `pesawat` tempur sayap rendah (batch 1) |
-| Pesawat jet (bentuk generik per episode) | 009, 011, 017 | ⬜ |
-| Helikopter + kapal patroli sungai | 004 | ⬜ |
+| Pesawat jet (bentuk generik per episode) | 009, 011, 017 | 🟡 P2 udara: `jet-siluman`, `jet-intai`, `jet-hitam`, `jet-tanker` (menunggu persetujuan) |
+| Pesawat penumpang 4 baling-baling 50-an | 011 | 🟡 P2 `pesawat-penumpang` |
+| Bom luncur berhidung kaca, ekranoplan | 014, 021 | 🟡 P2 `bom-luncur`, `ekranoplan` |
+| Helikopter + kapal patroli sungai | 004 | 🟡 heli P2 (`heli`, gugus pengeras suara); kapal patroli ⬜ (P3) |
 | Laut + langit sinematik | 003, 005, 018, 020, 021 | ✅ dari template + 007 |
 | Pantai berpasir + punggung kerikil + laut dangkal, pondok pantai, tribun | 003, 005, 018, 021 | 🟡 003 (`tinggi()`, shader laut dangkal, Forma `pondok-pantai`/`tribun`) |
 | Barang kecil (peti, drum, karung pasir, jerigen) | banyak | ✅ `assets/forma/barang-*.glb` → `formaBarang('peti', …)` |
@@ -211,6 +213,26 @@ Tanda: ✅ sudah ada dan layak · 🟡 ada tapi perlu dinaikkan · ⬜ belum ada
 | 021 | ekranoplan (bentuk generik), Laut Kaspia, foto satelit |
 | 022 | terowongan bawah tanah + kabel, gudang kedok |
 | 023 | barak kayu bocor, meja paranormal, gambar sketsa |
+
+### 7.1 Pustaka per kelompok (Des 2026, sesudah 003) — fokus user: sediakan aset semua episode dulu
+
+| Kelompok | Isi | Status |
+|---|---|---|
+| P2 udara | heli, jet siluman, jet intai, jet hitam, tanker, pesawat penumpang, bom luncur, ekranoplan | 🟡 lembar aset slug `3cdb7c39-9664-4303-8c12-5dbdb7a9c005` (menunggu persetujuan) |
+| P3 laut | kapal patroli sungai, kapal tambang bermenara + capit, torpedo, periskop, kapal es/prototipe, derek pelabuhan | ⬜ |
+| P4 darat | pikap & van 60-an, truk 1930-an + senapan mesin, tangki BBM, gudang radar berkubah, pagar perbatasan | ⬜ |
+| P5 hewan | emu, kelelawar, merpati, ayam (beruang 015 ditahan) | ⬜ |
+| P6 benda | kaset & pengeras suara, patung S berhuruf, tabung bom kelelawar, papan permainan + peta sutra + kompas + gergaji, balok pykrete, ukiran kayu + alat sadap, terowongan + kabel, meja paranormal | ⬜ |
+| P7 lingkungan | hutan rimba, dasar laut, ladang gandum, gurun pangkalan, danau bersalju, langit stratosfer senja | ⬜ |
+
+**Standar detail (permintaan user, wajib):** kapal, pesawat, bangunan dibuat mirip aslinya dengan detail yang bisa dihitung
+(jendela, pelat/panel, ornamen, cerobong, tangga, pintu, antena, lampu, roda), bukan bentuk kotak.
+- Generator: `tools/forma/kit-udara.mjs` punya helper detail: `cincin` (garis panel melingkar), `tempel` (jendela/kaca mengikuti kulit),
+  `bingkai` (pintu/palka), `roda` (ban + velg = part `r_roda*`, kaki = `r_kaki`; sembunyikan saat terbang), `MERAH/HIJAU/PUTIH` (lampu navigasi).
+- Lembar uji: `GLB_UJI=motion/pustaka/glb-udara.txt UJI_JS=motion/pustaka/uji-udara.js motion/tools/uji-aset.sh 002-ghost-army forma`.
+- Pivot part yang tidak simetris (baling-baling 3 bilah) wajib lewat opsi `poros` (mis. `PENUMPANG_POROS`).
+- Warna Forma dibaca engine sebagai linear, jadi hex tampil lebih terang. Pencahayaan seri disetel untuk itu: tetap pakai `hex()`.
+  Hanya benda yang harus hitam pekat pakai nilai linear langsung (`[.011, .011, .013]`).
 
 Catatan merek dan desain: di episode yang menyebut produk (Monopoly, Volkswagen, Ford, Hughes Glomar, dan sejenisnya), **jangan menirukan desain atau logonya**. Pakai bentuk generik.
 
