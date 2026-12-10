@@ -72,7 +72,8 @@ Mengubah episode 001–023 seri *Opa Jenderal* ke gaya **Sejarah 3D Sinematik** 
 | 013 Peta Kabur di Papan Permainan | **pratinjau penuh menunggu persetujuan** (dibuat mandiri, Des 2026) | kamp tawanan malam bersalju (6 barak kayu, pagar kawat 13 segmen, 2 menara jaga + lampu sorot, salju turun), barak dalam (ranjang susun, kompor, lentera, papan berkantong rahasia), kantor MI9, pabrik cetak (2 mesin cetak berputar, gulungan sutra); meja: peta kertas berisik/robek/basah, kain peta sutra berkibar, papan EDISI KHUSUS + isi kantong (peta, kompas, gergaji, uang asli), paket amal vs Palang Merah (tulisan saja), titik merah parkir bebas, kue berisi kunci serep, map RAHASIA, kartu bebas dari penjara; slug `9ae863b5-b3b1-4d6b-9177-ebe0ff013f1d` |
 | 014 Project Pigeon | selesai: lab Skinner, hidung terpotong 3 merpati, vote 2 dari 3, museum; potret tanpa error, cmp SAMA | https://claude.ai/artifact/FJ8cfLe9zjYNA1N76yBat1 |
 | 016 Chicken Tax | selesai: pelabuhan + roro, peternak berspanduk, kantor 1963, pabrik van, penghancur kursi, sepatu bertali; potret tanpa error, cmp SAMA | https://claude.ai/artifact/3xy8GGNwwUwyiRe7mPuyTy |
-| 017–023 (kecuali 015) | dikerjakan berurutan | mesin episode bersama `motion/kit/seri.js`; episode baru dirakit dari `ep.src` (lihat §5.1) |
+| 017 SR-71 Blackbird | selesai: landasan gurun bertetes + nampan, hangar berperancah, stratosfer (panas kulit, tanker, 6 rudal), meja titanium/panel merapat/JP-7/celana XXL; potret tanpa error, cmp SAMA | https://claude.ai/artifact/QmJ7MQAipRSqFRBsJxGBHJ |
+| 018–023 (kecuali 015) | dikerjakan berurutan | mesin episode bersama `motion/kit/seri.js`; episode baru dirakit dari `ep.src` (lihat §5.1) |
 
 Pratinjau (artefak claude.ai, privat milik user):
 - 001: slug `f51d4728-e112-4379-99a3-57ce09d1c1a0`
@@ -90,6 +91,7 @@ Pratinjau (artefak claude.ai, privat milik user):
 - 013 pratinjau penuh: slug `9ae863b5-b3b1-4d6b-9177-ebe0ff013f1d`
 - 014 pratinjau penuh: slug `73c44734-7fd0-4227-aeb7-2b3e94c9a262`
 - 016 pratinjau penuh: slug `1802c5e7-eff8-496e-bff2-bb4ebe21b8fc`
+- 017 pratinjau penuh: slug `c071758c-40ea-4448-a072-4d9b565a1b01`
 - 003 pratinjau Gerbang 3: slug `b667699b-2533-4f70-81ff-14b82d0d9d90` (SFX sintetis `sfx.mjs`, tanpa kredit ElevenLabs)
 
 Untuk menerbitkan ulang: `list_files` dulu untuk ambil versi, lalu `publish_files` dengan `as: index.html`.

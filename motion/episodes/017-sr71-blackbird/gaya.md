@@ -1,0 +1,15 @@
+# Lembar gaya — 017 SR-71 Blackbird
+- **Gaya:** Sejarah 3D Sinematik (motion-format), seri Opa Jenderal · konsep "cacat yang disengaja": landasan gurun fajar, hangar pijar, stratosfer senja di atas awan; jet hitam GENERIK, tanpa logo/lambang/tanda negara
+- **Rasio:** 9:16, subtitle per kata (Schibsted Grotesk 800, kata kunci jingga #FFC85A)
+- **Palet:**
+  - gurun fajar: langit #3A5070 → cakrawala #E8B888, pasir #C8A880, landasan #6A625A, genangan bensin gelap berkilap
+  - hangar: pijar #FFE0B0, beton #8A8680, perancah kuning #E0B030, cetak biru #1E4A8A
+  - stratosfer: biru tua #0E1A3A → senja #F0A878, awan jingga; panas kulit jet merah-jingga redup
+  - meja Opa: pijar hangat, kayu
+- **Font:** judul Gloock, subtitle & label Schibsted Grotesk 800
+- **Aset Forma:** jet-hitam ×4 (darat, hangar, stratosfer, mini), jet-tanker (boom), hangar, menara-kontrol, tangki-bbm, truk
+- **Detail Three.js:** 26 titik tetes × 3 tetes + genangan, 3 nampan penampung berisi bensin, api pembakar lanjut 2 nosel + debu, 2 perancah, meja cetak biru, panel lampu, 6 rudal + jejak asap; meja: batang titanium + penggaris + jangka sorong + panah ukur, 12 panel kulit bercelah → merapat & berpendar, kaleng JP-7 + cawan + korek padam berasap, celana kebesaran (potongan celana, ikat pinggang 5 sabuk, kancing, garis setrika, saku, lipatan ujung) + label XXL + nomor dada 42K
+- **Kamera:** sangat rendah di landasan menatap tetesan; dalam hangar; mengikuti jet di stratosfer; orbit tanker
+- **Cahaya:** fajar gurun; pijar hangar; senja stratosfer
+- **Tanda tangan gerak:** tetes jatuh → panel merapat (celah menutup)
+- **Beda dari 016:** malam-fajar & ketinggian ekstrem; teknik material, bukan ekonomi
