@@ -223,7 +223,7 @@ Tanda: ✅ sudah ada dan layak · 🟡 ada tapi perlu dinaikkan · ⬜ belum ada
 | P3 laut | kapal patroli sungai, kapal tambang bermenara + capit, torpedo, periskop, kapal es/prototipe, derek pelabuhan, kapal roro | 🟡 lembar aset slug `ae78bcfd-290e-4a84-a89e-0ba40a8d5c86` (menunggu persetujuan); `tools/forma/kit-laut.mjs`, `motion/pustaka/uji-laut.js` + `glb-laut.txt`. Dazzle 020 = tekstur cat di `kapal-kargo` (belum) |
 | P4 darat | pikap & van 60-an, truk 1930-an + senapan mesin, tangki BBM, gudang radar berkubah, pagar perbatasan | 🟡 lembar aset slug `e5b9ae0f-80f7-43a4-bec0-f1c89d449f84` (menunggu persetujuan); `tools/forma/kit-darat.mjs`, `motion/pustaka/uji-darat.js` + `glb-darat.txt` |
 | P5 hewan | emu, merpati (berdiri/terbang), kelelawar (terbang + bom / tidur), ayam jago, ayam putih, ayam beku (beruang 015 ditahan) | 🟡 lembar aset slug `18902cdb-477f-4bd2-a9e6-d8f1beff7a60` (menunggu persetujuan); `tools/forma/kit-hewan.mjs`, `motion/pustaka/uji-hewan.js` + `glb-hewan.txt` |
-| P6 benda | kaset & pengeras suara, patung S berhuruf, tabung bom kelelawar, papan permainan + peta sutra + kompas + gergaji, balok pykrete, ukiran kayu + alat sadap, terowongan + kabel, meja paranormal | ⬜ |
+| P6 benda | pemutar pita, kaset, pengeras suara corong, patung S berhuruf, tabung bom kelelawar, hidung bom merpati, papan permainan, peta sutra, kompas kancing, gergaji, balok paikrit, balok es, ukiran elang, alat sadap, terowongan sadap, meja paranormal | 🟡 lembar aset slug `372fd7d5-a34f-4520-801e-1665a4b1c919` (menunggu persetujuan); `tools/forma/kit-benda.mjs`, `motion/pustaka/uji-benda.js` + `glb-benda.txt` |
 | P7 lingkungan | hutan rimba, dasar laut, ladang gandum, gurun pangkalan, danau bersalju, langit stratosfer senja | ⬜ |
 
 **Standar detail (permintaan user, wajib):** kapal, pesawat, bangunan dibuat mirip aslinya dengan detail yang bisa dihitung
@@ -252,6 +252,13 @@ Tanda: ✅ sudah ada dan layak · 🟡 ada tapi perlu dinaikkan · ⬜ belum ada
   `MERPATI_POROS {kepala}`, `MERPATI_TERBANG_POROS {sayapl, sayapr}`, `KELELAWAR_POROS {sayapl, sayapr}` (+ part `r_bom`), `AYAM_POROS {kepala}`
   (ayam-putih = ×0,9). Hewan pakai `halus: 50`, `kotor` kecil (0–0,15). Ukuran 1:1: merpati/kelelawar/ayam kecil → di bidikan dekat
   perbesar (`s`) supaya tidak menabrak bidang dekat kamera. emu.glb ±1 MB (±500 helai bulu) — satu GLB dipakai ulang untuk kawanan.
+- P6 benda: `kit-benda.mjs` memakai ulang alat bentuk hewan lewat `BENTUK` (ekspor `kit-hewan.mjs`). Warna benda pakai `mt()` (pangkat 1,8)
+  supaya krem/kertas tidak jadi putih polos. Material `glass` di engine = gelap & BUKAN tembus pandang → jangan dipakai menutup
+  jarum/meter/piringan (kompas, meter VU); pakai bingkai/bezel saja. Matahari studio menyinari dari arah −z engine: plakat yang
+  menghadap +z jadi gelap (backlit) → putar `ry ≈ π` dan bidik dari az ±195 (ukiran elang). Kantong rahasia papan = lubang terbuka di
+  panel tengah + tutup terangkat (bukan rongga tertutup petak). Poros: `PITA_POROS {gulunga, gulungb}`, `CORONG_POROS {corong}`
+  (part `r_corong_*`), `TABUNG_POROS {tutupl, tutupr}` (buka = rotasi z ∓1,25). patung-sandi.glb ±4,4 MB (768 huruf berlubang,
+  `decimate(0.12)` sudah batas bawah) — hanya untuk 008. Lembar studio: opsi `kamTetap: [[kamera],[lihat]]` di `BU` untuk bidikan dekat.
 
 Catatan merek dan desain: di episode yang menyebut produk (Monopoly, Volkswagen, Ford, Hughes Glomar, dan sejenisnya), **jangan menirukan desain atau logonya**. Pakai bentuk generik.
 

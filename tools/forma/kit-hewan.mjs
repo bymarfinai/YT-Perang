@@ -397,3 +397,6 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     fs.writeFileSync(`${OUT}/${k}.forma`, `# Kit hewan YT-Perang — "${k}" (dibuat oleh tools/forma/kit-hewan.mjs; edit generatornya, bukan file ini)\n# forma: no-strict\n` + fn().join('\n') + '\n');
   console.log('✔', Object.keys(HEWAN).length, 'aset →', OUT);
 }
+
+// helper bentuk dipakai ulang oleh kit lain (kit-benda)
+export const BENTUK = { PT, pl, sub, addv, mul, len, norm, lerp, DEG, arah, elips, loftZ, ruas, kurva, sapu, lengkung, helai, bilah, polyTube, cross, dot, kerangka, tambah, acak, deret, mat, MATA };

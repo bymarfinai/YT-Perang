@@ -1,0 +1,10 @@
+# Kit benda YT-Perang — "alat-sadap" (dibuat oleh tools/forma/kit-benda.mjs; edit generatornya, bukan file ini)
+# forma: no-strict
+tabung = cyl(0.0098,0.019,segs=40,axis=y) | cut(cyl(0.0088,0.0172,segs=40,axis=y) | move(0,-0.001,0)) | cut(box(0.03,0.03,0.03) | move(0.015,-0.015,0.015)) | move(0,0,0.235) | mat("chrome", color=(0.7172,0.7294,0.7541), roughness=0.2, metallic=1)
+selaput = cyl(0.0094,0.0004,segs=40,axis=y) | cut(box(0.03,0.03,0.03) | move(0.015,-0.015,0.015)) | move(0,-0.0096,0.235) | mat("brass", color=(0.62,0.5,0.3), roughness=0.3, metallic=1)
+tiang = cyl(0.0015,0.012,segs=16,axis=y) | move(0,0.0025,0.235) | mat("chrome", color=(0.7172,0.7294,0.7541), roughness=0.2, metallic=1)
+jamur = sphere(0.0042,segs=16) | scale(1,0.45,1) | move(0,-0.0035,0.235) | mat("chrome", color=(0.7172,0.7294,0.7541), roughness=0.2, metallic=1)
+manik = cyl(0.0032,0.006,segs=16,axis=y) | move(0,0.0125,0.235) | mat("isolator", color=(0.8899,0.8501,0.7541), roughness=0.4, metallic=0)
+antena = tube([(0,0.015,0.235),(0,0.02,0.235),(0,0.03,0.225),(0,0.035,0.215),(0,0.035,0.003)], r=0.0007) | mat("chrome", color=(0.7172,0.7294,0.7541), roughness=0.2, metallic=1)
+mur = cyl(0.0045,0.003,segs=6,axis=y) | move(0,0.0105,0.235) | mat("chrome", color=(0.7172,0.7294,0.7541), roughness=0.2, metallic=1)
+kakiantena = box(0.012,0.012,0.002) | move(0,0.035,0.001) | mat("chrome", color=(0.7172,0.7294,0.7541), roughness=0.2, metallic=1)
