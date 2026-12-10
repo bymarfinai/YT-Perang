@@ -175,7 +175,7 @@ Tanda: ✅ sudah ada dan layak · 🟡 ada tapi perlu dinaikkan · ⬜ belum ada
 | Tank generik 1930–40-an | 001, 002, 015 | 🟡 Forma `tank` (pustaka batch 1, menunggu persetujuan); 001 tetap tank kode (rantai beranimasi) |
 | Truk militer generik 1940-an | 002, 006, 015, 016 | 🟡 Forma `truk` 6×6 berterpal (batch 1, menunggu persetujuan) |
 | Pikap / van 1960-an generik | 016 | 🟡 P4 darat: `pikap` (bak buka), `van` (mobil boks panel) |
-| Kapal perang / kargo baja (bukan kayu) | 005, 012, 018, 020 | 🟡 Forma `kapal-kargo` (batch 1; cat bisa ditimpa, mis. dazzle 020) |
+| Kapal perang / kargo baja (bukan kayu) | 005, 012, 018, 020 | 🟡 Forma `kapal-kargo` (batch 1) + `kapal-dazzle` (P8: cat dazzle 020 dipotong geometris, 4 warna) |
 | Kapal selam | 005, 018, 020, 023 | 🟡 Forma `kapal-selam` (batch 1) |
 | Pesawat baling-baling PD2 | 002, 010, 014, 018 | 🟡 Forma `pesawat` tempur sayap rendah (batch 1) |
 | Pesawat jet (bentuk generik per episode) | 009, 011, 017 | 🟡 P2 udara: `jet-siluman`, `jet-intai`, `jet-hitam`, `jet-tanker` (menunggu persetujuan) |
@@ -220,11 +220,12 @@ Tanda: ✅ sudah ada dan layak · 🟡 ada tapi perlu dinaikkan · ⬜ belum ada
 | Kelompok | Isi | Status |
 |---|---|---|
 | P2 udara | heli, jet siluman, jet intai, jet hitam, tanker, pesawat penumpang, bom luncur, ekranoplan | ✅ disetujui (user lanjut ke P3); slug `3cdb7c39-9664-4303-8c12-5dbdb7a9c005`; garis panel diperbaiki (cincin berongga) |
-| P3 laut | kapal patroli sungai, kapal tambang bermenara + capit, torpedo, periskop, kapal es/prototipe, derek pelabuhan, kapal roro | 🟡 lembar aset slug `ae78bcfd-290e-4a84-a89e-0ba40a8d5c86` (menunggu persetujuan); `tools/forma/kit-laut.mjs`, `motion/pustaka/uji-laut.js` + `glb-laut.txt`. Dazzle 020 = tekstur cat di `kapal-kargo` (belum) |
+| P3 laut | kapal patroli sungai, kapal tambang bermenara + capit, torpedo, periskop, kapal es/prototipe, derek pelabuhan, kapal roro | 🟡 lembar aset slug `ae78bcfd-290e-4a84-a89e-0ba40a8d5c86` (menunggu persetujuan); `tools/forma/kit-laut.mjs`, `motion/pustaka/uji-laut.js` + `glb-laut.txt`. Dazzle 020 → `kapal-dazzle` (P8, geometris) |
 | P4 darat | pikap & van 60-an, truk 1930-an + senapan mesin, tangki BBM, gudang radar berkubah, pagar perbatasan | 🟡 lembar aset slug `e5b9ae0f-80f7-43a4-bec0-f1c89d449f84` (menunggu persetujuan); `tools/forma/kit-darat.mjs`, `motion/pustaka/uji-darat.js` + `glb-darat.txt` |
 | P5 hewan | emu, merpati (berdiri/terbang), kelelawar (terbang + bom / tidur), ayam jago, ayam putih, ayam beku (beruang 015 ditahan) | 🟡 lembar aset slug `18902cdb-477f-4bd2-a9e6-d8f1beff7a60` (menunggu persetujuan); `tools/forma/kit-hewan.mjs`, `motion/pustaka/uji-hewan.js` + `glb-hewan.txt` |
 | P6 benda | pemutar pita, kaset, pengeras suara corong, patung S berhuruf, tabung bom kelelawar, hidung bom merpati, papan permainan, peta sutra, kompas kancing, gergaji, balok paikrit, balok es, ukiran elang, alat sadap, terowongan sadap, meja paranormal | 🟡 lembar aset slug `372fd7d5-a34f-4520-801e-1665a4b1c919` (menunggu persetujuan); `tools/forma/kit-benda.mjs`, `motion/pustaka/uji-benda.js` + `glb-benda.txt` |
 | P7 lingkungan | hutan rimba (004), dasar laut + bangkai (005), ladang gandum (006), pangkalan gurun terbakar (010), langit stratosfer senja (011), danau bersalju (018); Forma: kincir angin, rumah ladang, menara kontrol, hangar, dermaga kayu | 🟡 lembar aset slug `0f1639eb-684d-41ae-b0d3-7cebc40ca44b` (menunggu persetujuan); `motion/kit/lingkungan.js`, `tools/forma/kit-lingkungan.mjs`, `motion/pustaka/uji-lingkungan.js` + `glb-lingkungan.txt` |
+| P8 sisa | kapal kargo dicat dazzle (020), meriam lapangan (015), adegan pelabuhan + gudang pelabuhan (016), kursi van dicopot (016), map dokumen rahasia tertutup + terbuka (012); 022 gudang kedok = `gudang-radar` (P4); beruang 015 ditahan | 🟡 lembar aset slug `e81f94e6-1162-4b4d-88f0-265ae3b23fb2` (menunggu persetujuan); `tools/forma/kit-sisa.mjs`, `LING.pelabuhan()` di `motion/kit/lingkungan.js`, `motion/pustaka/uji-sisa.js` + `glb-sisa.txt` |
 
 **Standar detail (permintaan user, wajib):** kapal, pesawat, bangunan dibuat mirip aslinya dengan detail yang bisa dihitung
 (jendela, pelat/panel, ornamen, cerobong, tangga, pintu, antena, lampu, roda), bukan bentuk kotak.
@@ -267,6 +268,14 @@ Tanda: ✅ sudah ada dan layak · 🟡 ada tapi perlu dinaikkan · ⬜ belum ada
   Pelajaran: `rakit()` membuang UV (pakai geometri sendiri untuk kartu bertekstur); kartu alfa dari kanvas → DataTexture warna penuh + alfa
   terpisah (tepi tidak menghitam); kartu DoubleSide → kunci normal ke atas (sisi belakang jadi gelap kalau tidak); air `roughness` ≥ 0,2
   (kilau matahari jadi bulatan putih). Kincir angin: `KINCIR_POROS {roda}` (rotasi z). Render SwiftShader 21 bidikan ±35 detik.
+- P8 sisa: `kapal-dazzle` = baris `MILITER['kapal-kargo']()` dengan `hull/bulwark/house/funnel` dipecah 4 warna lewat prisma pita miring
+  (`extrude2d` di bidang y-z, tembus x → corak sama kiri-kanan; ubah ruas/kemiringan/lebar di `kapalDazzle()`). Sarat 8,5 m seperti kapal-kargo.
+  `meriam-lapangan`: part `r_laras` (poros `MERIAM_POROS.laras = [0, 1.05, .05]`, elevasi = `rotation.x` NEGATIF). `kursi-van` 1,26 m (1:1),
+  `map-rahasia`/`map-terbuka` 0,235 × 0,31 m (perbesar `s` di adegan meja). Semua tanpa tulisan/lambang (kotak cap & papan nama kosong).
+  `LING.pelabuhan()` → `{grup, pal:'pelabuhan', lantai: 2.5, tepi: 0 (muka dermaga, laut di z > 0), x: [-200, 200], derekZ: -17, relZ, lampuZ, gudangZ: -70, mercu}`.
+  Penempatan di uji: gudang `ry = π/2` (pintu ke laut), derek `ry = 0` di `derekZ` (bum ke laut), roro `ry = π/2` y −9,5 z 17,5, kargo/dazzle
+  `ry = −π/2` y −8,5 z 10,6. Air pelabuhan tidak menerima bayangan (tepi bayangan bergerigi di bidang luas); bidik membelakangi matahari
+  (palet `arah` dari −x/−z) supaya tidak silau.
 
 Catatan merek dan desain: di episode yang menyebut produk (Monopoly, Volkswagen, Ford, Hughes Glomar, dan sejenisnya), **jangan menirukan desain atau logonya**. Pakai bentuk generik.
 
