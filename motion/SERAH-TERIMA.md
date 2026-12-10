@@ -50,11 +50,13 @@ Mengubah episode 001–023 seri *Opa Jenderal* ke gaya **Sejarah 3D Sinematik** 
 | 007 Pulau Run | selesai, kualitas acuan | SFX perlu di-remix (sudah dijanjikan). `meta.json` 007 basi |
 | 001 Czech Hedgehog | **Gerbang 3 disetujui** (Des 2026) | `munchen` sudah diganti konsep A (peta meja digunting), SFX baru |
 | 002 Ghost Army | **Gerbang 3 disetujui** (Des 2026) | aset karet + buldoser baru, kamera dirombak, map rahasia berisi, SFX baru |
-| 003–023 | belum | urutan batch di §6.4 |
+| 003 Great Panjandrum | **Gerbang 1 (aset) menunggu persetujuan** | 5 aset Forma baru (`kit-sejarah.mjs`), pantai Westward Ho!, api/asap roket, peta Selat Inggris |
+| 004–023 | belum | urutan batch di §6.4 |
 
 Pratinjau (artefak claude.ai, privat milik user):
 - 001: slug `f51d4728-e112-4379-99a3-57ce09d1c1a0`
 - 002: slug `0ad62eb2-773e-4cf0-80b0-d70af1692609`
+- 003 lembar aset Gerbang 1: slug `e12894bd-a6d1-4d04-becd-8ce5628428b1`
 
 Untuk menerbitkan ulang: `list_files` dulu untuk ambil versi, lalu `publish_files` dengan `as: index.html`.
 
@@ -177,6 +179,7 @@ Tanda: ✅ sudah ada dan layak · 🟡 ada tapi perlu dinaikkan · ⬜ belum ada
 | Pesawat jet (bentuk generik per episode) | 009, 011, 017 | ⬜ |
 | Helikopter + kapal patroli sungai | 004 | ⬜ |
 | Laut + langit sinematik | 003, 005, 018, 020, 021 | ✅ dari template + 007 |
+| Pantai berpasir + punggung kerikil + laut dangkal, pondok pantai, tribun | 003, 005, 018, 021 | 🟡 003 (`tinggi()`, shader laut dangkal, Forma `pondok-pantai`/`tribun`) |
 | Barang kecil (peti, drum, karung pasir, jerigen) | banyak | ✅ `assets/forma/barang-*.glb` → `formaBarang('peti', …)` |
 | Bangunan/fasad | 010, 016, 019, 022, 023 | ✅ `assets/forma/fasad-*.glb` → `formaAktor('fasad-ceko', …)` |
 
@@ -252,6 +255,10 @@ motion/tools/simpan.sh 001-czech-hedgehog                            # simpan ba
 - `halus` (sudut lipat normal) untuk kit-militer = 14°. Sudut besar menyatukan normal di lipatan tajam → bayangan bergerigi.
 - Uji aset Forma di studio seri: `GLB_UJI=motion/pustaka/glb-uji.txt UJI_JS=motion/pustaka/uji-aset.js motion/tools/uji-aset.sh 002-ghost-army forma`.
 - Lembar aset pustaka batch 1 (artefak, privat): slug `b5b46594-5d7d-4cc6-b922-8e9d2c77caf4`.
+- Generator Forma sejarah: `tools/forma/kit-sejarah.mjs` (`panjandrum`, `panjandrum-3`, `tembok-atlantik`, `pondok-pantai`, `tribun`).
+  Panjandrum: part `r_roda{l,r,m}_*` + `r_drum_*`; di scene pakai `poros: {drum: [0, 1.54, 0]}` dan `anak` roda → drum.
+- Penanda kit di scene: tulis `/*@KIT forma*/` di `scene.html`. `siapkan.sh` mengisinya dari `motion/kit/forma.js`, `simpan.sh` melipatnya lagi
+  (`motion/tools/kit-sisip.py`), jadi isi kit bersama tidak ikut masuk `scene.ed`. 003 adalah episode pertama yang memakainya.
 
 ## 9. Kalimat pembuka untuk sesi baru (salin ke chat)
 

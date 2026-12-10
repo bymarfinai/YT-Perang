@@ -1,0 +1,4 @@
+# Kit sejarah YT-Perang — "tembok-atlantik" (dibuat oleh tools/forma/kit-sejarah.mjs; edit generatornya, bukan file ini)
+tembok = extrude2d([(-1.32,0),(1.28,0),(1.08,2.92),(1,3),(-0.95,3),(-1.16,2.86),(-1.16,2.62),(-1.06,2.5)], z0=-1.935, z1=1.935) | rot(90,0,0) | add(extrude2d([(-1.32,0),(1.28,0),(1.08,2.92),(1,3),(-0.95,3),(-1.16,2.86),(-1.16,2.62),(-1.06,2.5)], z0=-1.935, z1=1.935) | rot(90,0,0), at=[(0,3.9,0),(0,7.8,0),(0,11.7,0)]) | move(0,-5.85,0) | mat("concrete", color=(0.6353,0.6157,0.5725), roughness=0.92, metallic=0)
+kaki = box(3.2,15.9,0.3) | bevel(sharp,0.05) | move(0,0,-0.12) | mat("concrete", color=(0.5529,0.5333,0.4941), roughness=0.95, metallic=0)
+drain = cyl(0.07,0.5,segs=12,axis=x) | add(cyl(0.07,0.5,segs=12,axis=x), at=[(0,3.7,0),(0,7.4,0),(0,11.1,0)]) | move(1.22,-5.5,0.35) | mat("black", color=(0.05,0.05,0.05), roughness=0.8)

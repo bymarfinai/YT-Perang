@@ -10,6 +10,7 @@ TPL="$MF/assets/gaya/$RESEP/scene.html"
 KERJA="$YTP/output/mf/$EP"; mkdir -p "$KERJA/assets/audio"
 cp -r "$SRC/." "$KERJA/"; rm -f "$KERJA/scene.ed" "$KERJA/resep.txt" "$KERJA/sfx.mjs" "$KERJA/glb.txt" "$KERJA/uji-aset.js"
 python3 "$YTP/motion/tools/edpatch.py" terapkan "$TPL" "$SRC/scene.ed" "$KERJA/scene.html"
+python3 "$YTP/motion/tools/kit-sisip.py" sisip "$KERJA/scene.html"   # penanda /*@KIT nama*/ → isi motion/kit/nama.js
 cp "$MF/assets/vendor/three.min.js" "$MF/assets/vendor/gsap.min.js" "$YTP/engine/chars.js" "$YTP/engine/chars3d.js" "$KERJA/"
 [ -f "$YTP/episodes/$EP/voice.mp3" ] && cp "$YTP/episodes/$EP/voice.mp3" "$KERJA/assets/audio/vo.mp3"
 [ -f "$SRC/glb.txt" ] && python3 "$YTP/motion/tools/glb-data.py" "$KERJA" "$SRC/glb.txt"

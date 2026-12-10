@@ -1,0 +1,32 @@
+# Lembar gaya — 003 The Great Panjandrum
+- **Gaya:** Sejarah 3D Sinematik (motion-format), seri Opa Jenderal · konsep "pantai wisata jadi lapangan uji": senjata rahasia diuji di tengah kursi lipat dan pondok pantai warna-warni
+- **Rasio:** 9:16, subtitle per kata (Schibsted Grotesk 800, kata kunci oranye)
+- **Palet:**
+  - siang pantai Inggris: zenit #3A6894, tengah #86A8C2, cakrawala #D8CFBE, matahari #FFF0D8
+  - pasir #B89E74, pasir basah #6A5A46
+  - kerikil abu-hangat, laut dangkal hijau-abu dengan buih putih
+  - aksen api roket oranye #F2A65A
+  - adegan Tembok Atlantik: palet "atlantik" mendung abu-dingin
+  - demo 1944: palet "dingin" musim dingin
+- **Font:** judul Gloock (serif poster Inggris 1940-an), subtitle & label Schibsted Grotesk 800
+- **Aset Forma:**
+  - Panjandrum 2 roda (18 roket) dan 3 roda
+  - Tembok Atlantik
+  - pondok pantai
+  - tribun petinggi
+- **Detail Three.js:**
+  - api roket, asap partikel
+  - kabel kemudi
+  - kamera film dan tripod
+  - kursi lipat bergaris, penahan angin
+  - mobil remot
+- **Kamera:** rendah di pasir, setinggi roda, supaya roda 3 m terasa raksasa; lalu lebar dari punggung kerikil untuk komedi (turis vs roda berbelok)
+- **Cahaya/tekstur:**
+  - matahari siang tinggi, bayangan jari-jari roda yang tajam di pasir
+  - api memberi cahaya oranye yang berkedip
+  - asap putih menutup bidikan sesaat
+- **Tanda tangan gerak:** roda melaju lurus, lalu satu sisi padam, lalu oleng dan berbelok ke arah yang salah (komedi "makan tuannya")
+- **Beda dari 001/002:**
+  - siang pantai yang cerah dan ramai (bukan fajar baja / pagi berkabut)
+  - serif poster, bukan stensil
+  - figuran turis berwarna
