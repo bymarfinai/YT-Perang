@@ -276,6 +276,11 @@ Tanda: ✅ sudah ada dan layak · 🟡 ada tapi perlu dinaikkan · ⬜ belum ada
   Penempatan di uji: gudang `ry = π/2` (pintu ke laut), derek `ry = 0` di `derekZ` (bum ke laut), roro `ry = π/2` y −9,5 z 17,5, kargo/dazzle
   `ry = −π/2` y −8,5 z 10,6. Air pelabuhan tidak menerima bayangan (tepi bayangan bergerigi di bidang luas); bidik membelakangi matahari
   (palet `arah` dari −x/−z) supaya tidak silau.
+- Kedalaman 24-bit: RT multisample template (three r128) tanpa depthTexture dapat renderbuffer DEPTH_COMPONENT16 → di adegan besar
+  (kapal 200 m, near 0,03) tutup dalam lambung menembus kulit luar jadi "anak tangga"/gigi gergaji di garis air, dan detail tipis
+  (kisi ventilasi, kabin derek) hilang. `motion/kit/forma.js` sekarang memasang `RT.depthTexture` UnsignedIntType (24-bit) saat dimuat —
+  ketelitian saja, efek layar tidak berubah. Episode tanpa kit forma yang punya objek besar: salin baris itu. Garis air (`boot`) di
+  `lambung()` kit-laut sekarang segaris dengan lambung (dulu 1,004× → tutup pita menonjol).
 
 Catatan merek dan desain: di episode yang menyebut produk (Monopoly, Volkswagen, Ford, Hughes Glomar, dan sejenisnya), **jangan menirukan desain atau logonya**. Pakai bentuk generik.
 
@@ -332,7 +337,7 @@ motion/tools/simpan.sh 001-czech-hedgehog                            # simpan ba
 - Gerak tokoh manual (bukan CozyClay): `engine/chars3d.js` pose menerima `jongkok` (0..1, tekuk lutut) dan `condong` (rad, badan maju),
   default 0 jadi episode lama tidak berubah. Tiarap bertahap di `tokoh(k, P, J, t, {tiarap: t => 0..1})`: 0–.35 jongkok, .35–1 rebah ke depan.
 - Warna tokoh chars3d di three r128: hex material (matcap/toon) harus `convertSRGBToLinear()` di `mk` scene, kalau tidak warna baju
-  terangkat pucat/putih (mantel hitam jadi abu muda). Sudah di 003; 001 & 002 belum (menunggu keputusan user).
+  terangkat pucat/putih (mantel hitam jadi abu muda). Sudah di 003, 001 & 002 (Des 2026, disetujui user).
 - Varian warna tokoh tanpa ubah chars.js: `VAR('tourist', {coat: [...], stripes: ...})` di `DAFTAR_TOKOH` 003.
 - Matahari pagi template ada di sisi +x: bidikan dari +x ke arah roket nyala bikin silau. Ambil dari sisi −x.
 - Pelajaran framing 9:16: lebar pandang horizontal cuma ±25° (fov vertikal 40–44°). Bidikan lebar disusun vertikal (kamera tinggi, kedalaman jadi atas-bawah); benda samping lebih dari ±3 m pada jarak 13 m pasti keluar frame.

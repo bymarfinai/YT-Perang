@@ -75,7 +75,7 @@ function lambung(L, o, MAT) {
   if (zb < T - bt && !zsB.some(z => Math.abs(z - zb) < .01)) { zsB.push(zb); zsB.sort((a, b) => a - b); }
   const zsT = deret(T + bt, top, Math.max(2, Math.ceil((top - T - bt) / (D / 4)) + 1));
   L.push(`${pre}bottom = ${lof(zsB)} | ${MAT.bottom}`);
-  L.push(`${pre}boot = ${lof([T - bt, T, T + bt], 1.004)} | ${MAT.boot}`);
+  L.push(`${pre}boot = ${lof([T - bt, T, T + bt])} | ${MAT.boot}`);   // garis luar SAMA dengan lambung: versi 1,004× dulu menonjolkan tutup pita jadi "anak tangga" berkilau di garis air
   if (MAT.atas) {   // topsides dua warna: bawah (sampai zA) + atas
     const zA = MAT.zA, zs1 = deret(T + bt, zA, Math.max(2, Math.ceil((zA - T - bt) / 3) + 1)), zs2 = deret(zA, top, Math.max(2, Math.ceil((top - zA) / 4) + 1));
     L.push(`${pre}hull = ${lof(zs1)} | ${MAT.hull}`);

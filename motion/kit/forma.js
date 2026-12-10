@@ -14,6 +14,9 @@
    tex {namaMat: {map: Texture, skala: meter per ulangan}} (timpa tekstur, mis. cat dazzle di 'paint'; proyeksi kotak, sisi kapal = u panjang, v tinggi),
    poros {id: [x,y,z]} (pivot part dalam koordinat aset), anak {id: 'idInduk'} (part ikut part lain, mis. laras ikut kubah).
    Butuh dari template: THREE, C, rng, kanvas, tekstur. Opsional: kabutkan, envLangit. Depan aset = +z, tapak di y = 0. */
+/* kedalaman 24-bit untuk RT multisample template: three r128 memberi renderbuffer DEPTH_COMPONENT16 kalau RT tanpa depthTexture →
+   di adegan besar (kapal 200 m, pelabuhan) tutup dalam lambung menembus kulit luar jadi gigi gergaji. Ketelitian saja; efek layar tidak berubah. */
+if (typeof RT !== 'undefined' && RT.isWebGLMultisampleRenderTarget && !RT.depthTexture) { RT.depthTexture = new THREE.DepthTexture(RT.width, RT.height); RT.depthTexture.type = THREE.UnsignedIntType; }
 const GLB_DATA = window.__GLB || {}, GLB = {}, FORMA_ANTRE = [];
 const GLB_SIAP = (async () => { if (!THREE.GLTFLoader) { if (Object.keys(GLB_DATA).length) console.warn('GLTFLoader belum dimuat'); return; }
   const L = new THREE.GLTFLoader();

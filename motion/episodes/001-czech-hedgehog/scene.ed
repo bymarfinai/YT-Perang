@@ -402,6 +402,7 @@ const TOKOH = (() => {
       if (mt.map) { mt.map.encoding = THREE.sRGBEncoding; mt.map.needsUpdate = true; }
       if (mt.matcap) { mt.matcap.encoding = THREE.sRGBEncoding; mt.matcap.needsUpdate = true; }
       if (mt.isMeshBasicMaterial && mt.map) mt.color.copy(tint);
+      else if (mt.color && !mt.userData.lin) { mt.color.convertSRGBToLinear(); mt.userData.lin = 1; }   /* r128: hex chars3d = sRGB → linear, kalau tidak warna baju terangkat pucat */
       mt.needsUpdate = true; });
     c.root.visible = false; c.h = h; return c; };
   const T = {}; for (const k in DAFTAR_TOKOH) { const [look, h, dim] = DAFTAR_TOKOH[k]; T[k] = mk(look, h, dim); SET_MEJA.add(T[k].root); }
