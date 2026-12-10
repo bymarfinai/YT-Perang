@@ -36,7 +36,7 @@ window.BAB = ADEGAN.map(([t, n]) => [t, {hook: 'Hook: landak baja', ceko: 'Cekos
   const pd = (p, lb, a, b) => { const [x, y] = proyeksiDunia(...p); lb.atur(t, a, b, x, y); };
   const lw = v => SET_MEJA.localToWorld(v.clone()).toArray();
   pd([KD.x, KD.y + .02, KD.z], L_KAKI, nama === 'hook' ? kt('tanah') - .1 : 1e9, AK(0) - .1);
-  pd(BUNKER[2].position.clone().add(V3(0, 2.6, 0)).toArray(), L_BENTENG, nama === 'benteng' ? kt('benteng') - .1 : 1e9, AK(2) - .1);
+  pd(BUNKER[3].position.clone().add(V3(0, 2.6, 0)).toArray(), L_BENTENG, nama === 'benteng' ? kt('benteng') - .1 : 1e9, AK(2) - .1);
   pd(TOKOH.kasik.root.position.clone().add(V3(0, .15, 0)).toArray(), L_KASIK, nama === 'kasik' ? kt('mayor') - .1 : 1e9, AK(3) - .1);
   pd(BATANG[0].position.toArray(), L_SIKU, nama === 'bengkel' ? kt('baja') - .1 : 1e9, kt('lalu', 1) - .1);
   pd([POLISI.position.x, .04, POLISI.position.z], L_POLISI, nama === 'motor' ? kt('polisi') - .05 : 1e9, kt('rodanya') - .3);
@@ -174,7 +174,7 @@ const KAM = {
   hook: [[0, [1.5, .24, 2.3], [0, .62, 0]], [1.9, [1.25, .5, 3.1], [-.05, .55, -.6]], [3.3, [-.5, .62, 4.4], [0, 1.05, -1.8]], [MOMEN.kaki, [KD.x + .45, .36, KD.z + .95], [KD.x, .12, KD.z]], [MOMEN.kaki + .5, [KD.x + .4, .32, KD.z + .88], [KD.x, .11, KD.z]],
     [AK(0), [KD.x + .3, .26, KD.z + .72], [KD.x - .02, .1, KD.z]]],
   ceko: [[TA(1), [-.12, .78, 2.25], [-.16, .36, 0]], [kt('1935') + .3, [-.1, .74, 2.0], [-.14, .34, 0]], [AK(1), [.02, .95, 1.0], [.02, 0, .34]]],
-  benteng: [[TA(2), [10, 1.6, -4], [-3, .9, -16]], [AK(2), [5, 1.1, -7], [-8, .9, -17]]],
+  benteng: [[TA(2), [15.6, 4.6, -11.5], [-3, 1.2, -17]], [AK(2), [11.9, 4.0, -9.7], [-3.5, 1.0, -17.5]]],
   kasik: [[TA(3), [-.12, .3, 1.0], [-.1, .06, .4]], [kt('hentikan') - .2, [.02, .27, .95], [.03, .06, .42]], [AK(3), [.06, .26, .9], [.05, .06, .42]]],
   bengkel: [[TA(4), [2.8, 1.7, 3.3], [0, .25, 0]], [kt('lalu', 1), [2.3, 1.35, 2.8], [0, .2, 0]], [kt('silangkan') - .1, [2.1, 1.05, 2.5], [0, .5, 0]], [AK(4), [-1.6, 1.05, 2.6], [0, .55, 0]]],
   dorong: [[TA(5), [-.9, .45, 3.3], [.3, .9, -10]], [kt('mendorongnya') - .5, [-1.0, .5, 3.0], [.2, .9, -6]], [kt('mendorongnya') + .1, [-8.4, 2.0, 3.2], [0, .6, -.8]], [AK(5), [-7.8, 1.9, 4.2], [0, .6, 0]]],
