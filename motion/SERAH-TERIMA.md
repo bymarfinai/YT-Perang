@@ -50,7 +50,7 @@ Mengubah episode 001–023 seri *Opa Jenderal* ke gaya **Sejarah 3D Sinematik** 
 | 007 Pulau Run | selesai, kualitas acuan | SFX perlu di-remix (sudah dijanjikan). `meta.json` 007 basi |
 | 001 Czech Hedgehog | **Gerbang 3 disetujui** (Des 2026) | `munchen` sudah diganti konsep A (peta meja digunting), SFX baru |
 | 002 Ghost Army | **Gerbang 3 disetujui** (Des 2026) | aset karet + buldoser baru, kamera dirombak, map rahasia berisi, SFX baru |
-| 003 Great Panjandrum | Gerbang 1 disetujui · **Gerbang 2 (storyboard) menunggu persetujuan** | 5 aset Forma baru (`kit-sejarah.mjs`), pantai Westward Ho!, api/asap roket, peta Selat Inggris |
+| 003 Great Panjandrum | Gerbang 1 & 2 disetujui · **Gerbang 3 (animasi + SFX) menunggu persetujuan** | 5 aset Forma baru (`kit-sejarah.mjs`), pantai Westward Ho!, api/asap roket, peta Selat Inggris |
 | 004–023 | belum | urutan batch di §6.4 |
 
 Pratinjau (artefak claude.ai, privat milik user):
@@ -58,6 +58,7 @@ Pratinjau (artefak claude.ai, privat milik user):
 - 002: slug `0ad62eb2-773e-4cf0-80b0-d70af1692609`
 - 003 lembar aset Gerbang 1: slug `e12894bd-a6d1-4d04-becd-8ce5628428b1`
 - 003 storyboard Gerbang 2: slug `1ca3916f-4157-4d8a-831c-7122c9167788`
+- 003 pratinjau Gerbang 3: slug `b667699b-2533-4f70-81ff-14b82d0d9d90` (SFX sintetis `sfx.mjs`, tanpa kredit ElevenLabs)
 
 Untuk menerbitkan ulang: `list_files` dulu untuk ambil versi, lalu `publish_files` dengan `as: index.html`.
 
@@ -263,6 +264,9 @@ motion/tools/simpan.sh 001-czech-hedgehog                            # simpan ba
 - Arahan 003 (contoh pola untuk episode berikutnya):
   - `BIDIKAN` = daftar `[mulai, fn(t) → {p, s, fov}]`, potongan keras di dalam adegan. Helper: `geser`, `ikutPJ`, `keArah`, `dT` (titik relatif pasir).
   - Jalur benda bergerak = `jalanPJ({t0, x, z, v, naik, belok: [[t, ω]], henti})`, fungsi waktu murni. Asap, kabel, dan roket lepas dihitung ulang dari fungsi itu.
+- Gerak tokoh manual (bukan CozyClay): `engine/chars3d.js` pose menerima `jongkok` (0..1, tekuk lutut) dan `condong` (rad, badan maju),
+  default 0 jadi episode lama tidak berubah. Tiarap bertahap di `tokoh(k, P, J, t, {tiarap: t => 0..1})`: 0–.35 jongkok, .35–1 rebah ke depan.
+- Matahari pagi template ada di sisi +x: bidikan dari +x ke arah roket nyala bikin silau. Ambil dari sisi −x.
 - Pelajaran framing 9:16: lebar pandang horizontal cuma ±25° (fov vertikal 40–44°). Bidikan lebar disusun vertikal (kamera tinggi, kedalaman jadi atas-bawah); benda samping lebih dari ±3 m pada jarak 13 m pasti keluar frame.
 
 ## 9. Kalimat pembuka untuk sesi baru (salin ke chat)

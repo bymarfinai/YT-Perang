@@ -1,5 +1,5 @@
 506,508c
-  audio: {vo: [{src: 'assets/audio/vo.mp3', at: .4, teks: 'Senjata rahasia Inggris ini'}], sfx: [], music: null},
+  audio: {vo: [{src: 'assets/audio/vo.mp3', at: .4, teks: 'Senjata rahasia Inggris ini'}], sfx: [{src: 'assets/audio/sfx-003.mp3', at: 0, vol: .75}], music: null},
   muat: () => Promise.all([document.fonts.load(`400 100px '${FONT.judul}'`), document.fonts.load(`italic 400 40px '${FONT.judul}'`), document.fonts.load(`800 60px '${FONT.sub}'`), formaSiap()])
     .then(() => { lukisPeta(texPeta.image.getContext('2d'), 1400, 1000); texPeta.needsUpdate = true; lukisMapF(texMap.image.getContext('2d'), 768, 576); texMap.needsUpdate = true; lukisCap(texCap.image.getContext('2d'), 640, 200); texCap.needsUpdate = true; }),
   build(tl) { grainOn(.06); wIn(tl, $('#tJudul'), MOMEN.judulMasuk, {st: .1, b: 16, d: .9}); wOut(tl, $('#tJudul'), MOMEN.judulKeluar);
@@ -75,7 +75,7 @@ const BIDIKAN = [
   /* 4 rancang */
   [TA(3), geser(TA(3), kt('dengan') - .2, dT(-6.4, .9, 11.4), dT(-5.6, 1.0, 10.4), [-.9, 1.7, 4], [-.7, 1.8, 4], 40)],
   [kt('dengan') - .2, geser(kt('dengan') - .2, kt('penggeraknya') - .2, dT(1.6, 1.9, 9.8), dT(1.0, 1.7, 8.6), [0, 1.55, 4.2], [0, 1.55, 4.2], 40)],
-  [kt('penggeraknya') - .2, geser(kt('penggeraknya') - .2, AK(3), dT(6.4, 1.9, 9.6), dT(5.8, 1.8, 9.0), [.9, 1.7, 4], [1.0, 1.7, 4], 40)],
+  [kt('penggeraknya') - .2, geser(kt('penggeraknya') - .2, AK(3), dT(-6.6, 2.0, -1.4), dT(-6.0, 1.9, -.8), [-1.0, 1.7, 4], [-1.1, 1.7, 4], 40)],
   /* 5 nama */
   [TA(4), geser(TA(4), AK(4), dT(3.2, .4, 12.5), dT(2.4, .35, 11.4), [0, 3.4, 4], [0, 3.5, 4], 42)],
   /* 6 westward: rahasia di landasan → mundur ke laut, pantai penuh turis */
@@ -112,7 +112,7 @@ const LABEL = [
   {L: LBL({dx: -150, dy: -230, teks: '2 meter'}), a: kt('setebal'), b: AK(2) - .3, di: () => { const b = BB_TEMBOK3(); return [b.max.x - .1, b.max.y, (b.min.z + b.max.z) / 2]; }},
   {L: LBL({dx: -150, dy: -250, teks: 'Ø 3 meter'}), a: kt('masing-masing'), b: kt('dengan') - .3, di: () => [-1.24 * Math.cos(-.12), tinggi(0, 4) + 3.05, 4 + 1.24 * Math.sin(-.12)]},
   {L: LBL({dx: 150, dy: -240, teks: '±2 ton peledak', ukuran: 50}), a: kt('drum'), b: kt('penggeraknya') - .3, di: () => [.05, tinggi(0, 4) + 1.54, 4.72]},
-  {L: LBL({dx: 140, dy: -250, teks: 'roket'}), a: kt('roket') + .1, b: AK(3) - .2, di: () => { const r = PJ2.roket.find(r => r.sisi > 0 && r.a > 1.3 && r.a < 2.2) || PJ2.roket[1]; return noselDunia(PJ2, r, JALAN.rancang(0), V3()).toArray(); }},
+  {L: LBL({dx: 140, dy: -250, teks: 'roket'}), a: kt('roket') + .1, b: AK(3) - .2, di: () => { const r = PJ2.roket.find(r => r.sisi < 0 && r.a > 1.3 && r.a < 2.2) || PJ2.roket[0]; return noselDunia(PJ2, r, JALAN.rancang(0), V3()).toArray(); }},
   {L: LBL({dx: 140, dy: -200, teks: 'Westward Ho!', ukuran: 52}), a: kt('westward') - .1, b: AK(5) - .3, di: () => [4, tinggi(4, 18) + 1.2, 18]},
   {L: LBL({dx: 150, dy: -230, teks: 'roket mati'}), a: T_MATI - .1, b: AK(6) - .4, di: () => hubDunia(JALAN.nyala(TIME_), -1).toArray()},
   {L: LBL({dx: -150, dy: -260, teks: 'roda ketiga'}), a: kt('ketiga'), b: kt('kabel') - .1, di: () => [0, tinggi(0, PJ_Z0) + JALAN.kabel(0).angkat + 3.05, PJ_Z0]},
@@ -150,7 +150,7 @@ const pasangPJ = (P, {x = 0, z = 0, yaw = 0, guling = 0, nyala = () => 0, t = 0,
   P.akar.position.set(x, tinggi(x, z) + angkat, z); P.akar.rotation.set(0, yaw, 0); (P.drum || P.putar).rotation.x = guling;
   let total = 0; P.roket.forEach((r, i) => { const lp = !!(lepas && lepas(r, i)); r.G.visible = !lp; const n = lp ? 0 : nyala(r, i); r.api.visible = n > .02; total += n;
     if (n > .02) { const fl = .75 + .25 * Math.sin(t * 47 + i * 2.3) + .15 * Math.sin(t * 91 + i); r.api.scale.set(.75 + .25 * fl, (.45 + .45 * fl) * n, .75 + .25 * fl); } });
-  P.cahaya.intensity = Math.min(8, total * .5) * (1 + .2 * Math.sin(t * 37)); };
+  P.cahaya.intensity = Math.min(4.5, total * .35) * (1 + .2 * Math.sin(t * 37)); };
 /* asap roket: partikel deterministik — umur dari waktu, posisi lahir = nosel pada saat lahir (pose dihitung ulang dari fungsi) */
 const texAsap = kanvasTex(128, 128, (x, w, h) => { const r = rng(3); for (let k = 0; k < 18; k++) { const g = x.createRadialGradient(0, 0, 0, 0, 0, 1); g.addColorStop(0, 'rgba(255,255,255,.35)'); g.addColorStop(1, 'rgba(255,255,255,0)');
   x.save(); x.translate(32 + r() * 64, 32 + r() * 64); x.scale(18 + r() * 26, 18 + r() * 26); x.fillStyle = g; x.beginPath(); x.arc(0, 0, 1, 0, 7); x.fill(); x.restore(); } });
@@ -231,7 +231,7 @@ const buatGulungan = () => { const G = new THREE.Group();
 const GULUNGAN = [-1, 1].map(s => { const g = buatGulungan(); g.position.set(s * 4, tinggi(s * 4, -1), -1); DUNIA.add(g); return g; });
 const mKabel = mStd('#5a5650', .45, .7);
 const KABEL = [0, 1].map(() => { const m = new THREE.Mesh(new THREE.BufferGeometry(), mKabel); m.castShadow = true; DUNIA.add(m); return m; });
-const aturKabel = (m, titik) => { m.geometry.dispose(); m.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(titik.map(p => V3(...p))), 64, .028, 6, false); };
+const aturKabel = (m, titik) => { m.geometry.dispose(); m.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(titik.map(p => V3(...p))), 64, .042, 6, false); };
 /* tribun petinggi (Forma) + kamera film + gulungan, untuk demo 1944 */
 const TRIBUN = formaAktor('tribun', {induk: DUNIA, pos: [11, tinggi(11, 9), 9], ry: -Math.PI / 2, benih: 70, kotor: .4, halus: 14});
 /* ============ [8] MEJA PERANG (studio seri, dari 007) ============ */
@@ -376,7 +376,7 @@ const pasang = (c, y, P, J, t, o = {}) => { const m = jalur(P, t, c.h), camY = M
   const yaw = face + Math.max(-.62, Math.min(.62, d)) * Math.min(1, m.vv * 1.4);
   const {pose, since} = poseAt(J, t); let wind = Math.sin(t * 1.7) * .8; if (since < 2.2) wind += 1.7 * Math.exp(-since * 2.8) * Math.sin(since * 10 + .5);
   c.root.visible = true; c.root.position.set(m.x, y, m.z); c.root.rotation.y = yaw;
-  c.pose({t, ph: m.ph, vv: m.vv, q: m.q, ant: o.ant ? o.ant(t) : 0, headYaw: Math.max(-.5, Math.min(.5, Math.atan2(Math.sin(camY - yaw), Math.cos(camY - yaw)) * .45)) + (o.lirik ? o.lirik(t) : 0),
+  c.pose({t, ph: m.ph, vv: m.vv, q: m.q, ant: o.ant ? o.ant(t) : 0, jongkok: o.jongkok ? o.jongkok(t) : 0, condong: (o.condong || 0) * m.vv, headYaw: Math.max(-.5, Math.min(.5, Math.atan2(Math.sin(camY - yaw), Math.cos(camY - yaw)) * .45)) + (o.lirik ? o.lirik(t) : 0),
     st: Object.assign({blink: kedip(t + m.x * 7), talk: o.talk ? bicara(t) : 0, wind: +wind.toFixed(2)}, pose)});
   c.root.updateMatrixWorld(true); return m; };
 
@@ -430,6 +430,15 @@ function isiLedakan(A, pusat, t, tB, o) { for (let i = 0; i < A.n; i++) { const 
     A.A[i * 2] = o.ukuran * (.5 + u * 2.2) * (.6 + d * .8); A.A[i * 2 + 1] = o.alfa * (1 - u) * Math.min(1, u * 14); }
   A.g.attributes.position.needsUpdate = A.g.attributes.ua.needsUpdate = true; }
 const PUING = {};
+const KEPING = (() => { const n = 70, r = rng(77), m = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), mStd('#ffffff', .8, .2), n); m.castShadow = true; m.frustumCulled = false;
+  const S0 = Array.from({length: n}, (_, i) => ({v: V3(r() - .5, .35 + r() * .9, r() - .5).normalize().multiplyScalar(6 + r() * 10), s: V3(.08 + r() * .35, .04 + r() * .08, .1 + r() * .5), w: V3(r() * 9, r() * 9, r() * 9), td: r() * .12}));
+  S0.forEach((k, i) => m.setColorAt(i, C(i % 3 ? '#7a5a3a' : '#3a3a38'))); DUNIA.add(m); return {m, S0, n}; })();
+const _M4 = new THREE.Matrix4(), _Q = new THREE.Quaternion(), _E = new THREE.Euler();
+function aturKeping(pusat, t, tB) { const u0 = t - tB; KEPING.m.visible = u0 > 0;
+  if (u0 <= 0) return; KEPING.S0.forEach((k, i) => { const u = Math.max(0, u0 - k.td), g = tinggi(pusat.x + k.v.x * u, pusat.z + k.v.z * u);
+    const y = Math.max(g + k.s.y / 2, pusat.y + k.v.y * u - 4.9 * u * u), mendarat = y <= g + k.s.y / 2 + .001, uh = mendarat ? Math.min(u, (k.v.y + Math.sqrt(k.v.y * k.v.y + 19.6 * Math.max(0, pusat.y - g))) / 9.8) : u;
+    _E.set(k.w.x * uh, k.w.y * uh, k.w.z * uh); _Q.setFromEuler(_E); _M4.compose(V3(pusat.x + k.v.x * uh, y, pusat.z + k.v.z * uh), _Q, k.s); KEPING.m.setMatrixAt(i, _M4); });
+  KEPING.m.instanceMatrix.needsUpdate = true; }
 function pecahPJ(P, t, tB) { const pr = P.badan.userData.parts; if (!pr || !pr.drum) return;
   for (const k of ['rodal', 'rodar', 'rodam', 'drum']) { const g = pr[k]; if (!g) continue; if (!PUING[k]) PUING[k] = {p: g.position.clone(), r: g.rotation.clone()}; g.position.copy(PUING[k].p); g.rotation.copy(PUING[k].r); }
   const u = t - tB; if (u <= 0) return; const lompat = (v0, uu) => Math.max(0, v0 * uu - 4.9 * uu * uu);
@@ -442,8 +451,11 @@ const PANIK = {expr: 'shock', armL: [2.7, .5], armR: [2.7, .5], fwdL: 0, fwdR: 0
   TUNJUK = {expr: 'happy', armL: [.12, .1], armR: [1.6, .4], handR: 'point', fwdL: 0, fwdR: .3}, KAGET = {expr: 'shock', armL: [1.2, .6], armR: [1.2, .6], fwdL: 0, fwdR: 0},
   CEMAS = {expr: 'worried', armL: [.3, .2], armR: [.3, .2], fwdL: 0, fwdR: 0}, TIARAP = {expr: 'shock', armL: [2.9, .25], armR: [2.9, .25], fwdL: 0, fwdR: 0},
   TEPUK = {expr: 'happy', armL: [1.1, .1], armR: [1.1, .1], fwdL: .5, fwdR: .5}, RAHASIA = {expr: 'smirk', armL: [.12, .1], armR: [2.2, .05], handR: 'point', fwdL: 0, fwdR: .2};
-const tokoh = (k, P, J, t, o = {}) => { const c = TOKOH[k]; c.root.rotation.order = 'YXZ'; const m = pasang(c, 0, P, J, t, o); const p = c.root.position;
-  let y = o.y !== undefined ? o.y : tinggi(p.x, p.z); const kt2 = o.tiarap ? o.tiarap(t) : 0; c.root.rotation.x = 1.42 * kt2; p.y = y + .1 * kt2; c.root.updateMatrixWorld(true); return m; };
+/* tiarap bertahap: k 0→.35 jongkok, .35→1 menjatuhkan badan ke depan (lutut melurus, tangan ke depan menahan) */
+const tokoh = (k, P, J, t, o = {}) => { const c = TOKOH[k]; c.root.rotation.order = 'YXZ'; const kt2 = o.tiarap ? o.tiarap(t) : 0, a = clamp(kt2 / .35), b = E.io(clamp((kt2 - .35) / .65));
+  const o2 = kt2 > 0 ? Object.assign({}, o, {jongkok: () => .85 * a * (1 - b) + (o.jongkok ? o.jongkok(t) : 0)}) : o;
+  const m = pasang(c, 0, P, J, t, o2); const p = c.root.position, yaw = c.root.rotation.y;
+  let y = o.y !== undefined ? o.y : tinggi(p.x, p.z); c.root.rotation.x = 1.45 * b; p.x += Math.sin(yaw) * .45 * b; p.z += Math.cos(yaw) * .45 * b; p.y = y + .1 * b; c.root.updateMatrixWorld(true); return m; };
 /* kabur: berdiri di (x,z) lalu lari ke arah [dx,dz] mulai tLari */
 const kabur = (x, z, dx, dz, tLari, v = 3.4) => { const L = Math.hypot(dx, dz), T = L / v; return [[0, x, z], [tLari, x, z], [tLari + T, x + dx, z + dz]]; };
 const TURIS_DI = {turis1: [3.0, 11.4], turis2: [4.4, 12.0], turis3: [7.0, 13.6], turis4: [-3.0, 12.9], turis5: [-4.4, 12.2], turis6: [-6.4, 14.4], turis7: [9.0, 11.3]};
@@ -455,7 +467,7 @@ function turisPantai(t, nama, ps) { const ARAH = {turis1: [8, 2.5], turis2: [9, 
     if (nama === 'nyala') J = [[0, BERDIRI], [T_NYALA + .4, k === 'turis2' || k === 'turis4' ? TEPUK : KAGET]];
     if (nama === 'kabel') J = [[0, KAGET], [T_PUTUS + .5, PANIK]];
     if (tl < 1e9) J.push([tl - .25, PANIK]);
-    const [dx, dz] = ARAH[k]; tokoh(k, kabur(x, z, dx, dz, tl), J, t, {face: Math.PI + (x > 0 ? -.25 : .25), tiarap: nama === 'kabel' ? (tt => sstep(T_PUTUS + .5 + (x % 1) * .3, T_PUTUS + .9 + (x % 1) * .3, tt)) : null}); } }
+    const [dx, dz] = ARAH[k]; tokoh(k, kabur(x, z, dx, dz, tl), J, t, {condong: .32, face: Math.PI + (x > 0 ? -.25 : .25), tiarap: nama === 'kabel' ? (tt => clamp((tt - T_PUTUS - .35 - Math.abs(x % 1) * .3) / 1.1)) : null}); } }
 
 /* --- kabel kemudi (versi lanjut) --- */
 const GUL_POS = [[-2.7, -7.8], [2.7, -7.8]];
@@ -496,12 +508,12 @@ window.KARAKTER = (t, nama) => { for (const k in TOKOH) { TOKOH[k].root.visible 
   if (nama === 'tembok') { const b = BB_TEMBOK3(); tokoh('jenderal', [[0, b.max.x - 1.2, b.min.z - .9]], [[0, BERDIRI]], t, {face: .9}); }
   if (nama === 'rancang') tokoh('insinyur', [[0, -2.5, 5.6]], [[0, BERDIRI], [kt('drum') - .2, TUNJUK]], t, {face: .5});
   if (nama === 'westward') { tokoh('insinyur', [[0, -2.2, -2.2]], [[0, RAHASIA]], t, {face: -.6}); tokoh('ilmuwan', [[0, 2.3, -1.6]], [[0, CEMAS]], t, {face: .9}); }
-  if (nama === 'nyala') { tokoh('insinyur', kabur(-2.2, -2.2, -6, 3, T_NYALA - .2, 3.8), [[0, PANIK]], t, {}); tokoh('ilmuwan', kabur(2.3, -1.6, 6, 2, T_NYALA - .1, 3.6), [[0, PANIK]], t, {}); }
-  if (nama === 'kabel') { tokoh('insinyur', [[0, -3.3, -6.6]], [[0, BERDIRI], [T_PUTUS + .3, PANIK]], t, {face: .6, tiarap: tt => sstep(T_PUTUS + .5, T_PUTUS + .85, tt)}); tokoh('ilmuwan', [[0, 3.4, -6.4]], [[0, CEMAS]], t, {face: -.7}); }
+  if (nama === 'nyala') { tokoh('insinyur', kabur(-2.2, -2.2, -6, 3, T_NYALA - .2, 3.8), [[0, PANIK]], t, {condong: .35}); tokoh('ilmuwan', kabur(2.3, -1.6, 6, 2, T_NYALA - .1, 3.6), [[0, PANIK]], t, {condong: .35}); }
+  if (nama === 'kabel') { tokoh('insinyur', [[0, -3.3, -6.6]], [[0, BERDIRI], [T_PUTUS + .3, PANIK]], t, {face: .6, tiarap: tt => clamp((tt - T_PUTUS - .3) / 1.0)}); tokoh('ilmuwan', [[0, 3.4, -6.4]], [[0, CEMAS]], t, {face: -.7}); }
   if (nama === 'demo') { TRIBUN.updateMatrixWorld(true);
     [['laksamana', -1.2, 1], ['jenderal', 0, 2], ['ilmuwan', 1.2, 1]].forEach(([k, lx, ti], j) => { const p = TRIBUN.localToWorld(V3(lx, (ti + 1) * .45 + .04, -ti * .8 + .1));
-      tokoh(k, [[0, p.x, p.z]], [[0, BERDIRI], [kt('roket', 4) - .1, KAGET], [kt('jenderal') - .3, TIARAP]], t, {y: p.y, face: -Math.PI / 2 + .2, tiarap: tt => sstep(kt('jenderal') - .1 + j * .12, kt('jenderal') + .35 + j * .12, tt)}); });
-    tokoh('juru', kabur(8.2, 4.9, 4, 5, kt('kamera') - .2, 4), [[0, BERDIRI], [kt('kamera') - .4, PANIK]], t, {face: -2.2, tiarap: tt => sstep(kt('jenderal'), kt('jenderal') + .4, tt)}); } };
+      tokoh(k, [[0, p.x, p.z]], [[0, BERDIRI], [kt('roket', 4) - .1, KAGET], [kt('jenderal') - .3, TIARAP]], t, {y: p.y, face: -Math.PI / 2 + .2, tiarap: tt => clamp((tt - kt('jenderal') + .35 - j * .15) / 1.0)}); });
+    tokoh('juru', kabur(8.2, 4.9, 4, 5, kt('kamera') - .2, 4), [[0, BERDIRI], [kt('kamera') - .4, PANIK]], t, {condong: .35, face: -2.2, tiarap: tt => clamp((tt - kt('jenderal') - .1) / 1.0)}); } };
 
 /* --- dunia tiap adegan --- */
 function tataDunia(nama) { const demo = nama === 'demo', tembok = nama === 'tembok';
@@ -509,7 +521,7 @@ function tataDunia(nama) { const demo = nama === 'demo', tembok = nama === 'temb
   TRIBUN.visible = KAMERA_FILM.visible = demo; LANDASAN.visible = ['westward', 'nyala', 'kabel', 'demo'].includes(nama);
   GULUNGAN.forEach(g => { g.visible = nama === 'kabel'; }); KABEL.forEach(k => { k.visible = nama === 'kabel'; });
   PJ2.akar.visible = ['hook', 'rancang', 'nama', 'westward', 'nyala'].includes(nama); PJ3.akar.visible = ['kabel', 'demo'].includes(nama);
-  ASAP.p.visible = ['hook', 'nyala', 'kabel', 'demo'].includes(nama); LEDAK_API.p.visible = LEDAK_ASAP.p.visible = demo; ROKET_BEBAS.forEach(R => { R.G.visible = false; }); }
+  ASAP.p.visible = ['hook', 'nyala', 'kabel', 'demo'].includes(nama); LEDAK_API.p.visible = LEDAK_ASAP.p.visible = demo; KEPING.m.visible = false; ROKET_BEBAS.forEach(R => { R.G.visible = false; }); }
 function dunia(t, nama) { tataDunia(nama); UL.uT.value = t; lampuLedak.intensity = 0;
   if (nama === 'tembok') return; const P = nama === 'kabel' || nama === 'demo' ? PJ3 : PJ2, jl = JALAN[nama], nf = NYALA[nama], ps = jl(t);
   const lepas = nama === 'demo' ? (r, i) => LEPAS.some(L => L.ri === i && t >= L.td) : null;
@@ -519,7 +531,7 @@ function dunia(t, nama) { tataDunia(nama); UL.uT.value = t; lampuLedak.intensity
   if (nama === 'kabel') aturKabelKemudi(t, ps);
   if (nama === 'demo') { aturRoketBebas(t, ps); KAMERA_FILM.position.set(7.6, tinggi(7.6, 4.3), 4.3); KAMERA_FILM.rotation.y = -2.26 + (t > kt('kamera') ? .9 * sstep(kt('kamera'), kt('jenderal'), t) : 0);
     const pB = JALAN.demo(T_HANCUR), pusat = V3(pB.x, tinggi(pB.x, pB.z) + 1.4, pB.z), tB = T_HANCUR; isiLedakan(LEDAK_API, pusat, t, tB, {umur: 1.6, tunda: .3, jari: 5, naik: 3, ukuran: 3, alfa: .7});
-    isiLedakan(LEDAK_ASAP, pusat, t, tB + .15, {umur: 4.2, tunda: .8, jari: 6, naik: 6, ukuran: 5, alfa: .85}); const u = t - tB; if (u > 0) lampuLedak.intensity = 22 * Math.exp(-u * 3); lampuLedak.position.copy(pusat); }
+    aturKeping(pusat, t, tB); isiLedakan(LEDAK_ASAP, pusat, t, tB + .15, {umur: 4.2, tunda: .8, jari: 6, naik: 6, ukuran: 5, alfa: .85}); const u = t - tB; if (u > 0) lampuLedak.intensity = 22 * Math.exp(-u * 3); lampuLedak.position.copy(pusat); }
   return ps; }
 .
 168,350c

@@ -162,20 +162,20 @@
     }
 
     // ---------- gerak ----------
-    // m: {t, ph (fase langkah, rad), vv (0..1 kecepatan), q (pantulan berhenti), ant (ancang-ancang), turn (langkah di tempat), st:{...pose 2D}}
+    // m: {t, ph (fase langkah, rad), vv (0..1 kecepatan), q (pantulan berhenti), ant (ancang-ancang), turn (langkah di tempat), jongkok (0..1 lutut ditekuk dalam), condong (rad, badan maju), st:{...pose 2D}}
     C.pose = function (m) {
-      const t = m.t || 0, vv = m.vv || 0, ph = m.ph || 0, q = m.q || 0, ant = m.ant || 0, turn = m.turn || 0, st = m.st || {}, idle = 1 - vv;
+      const t = m.t || 0, vv = m.vv || 0, ph = m.ph || 0, q = m.q || 0, ant = m.ant || 0, turn = m.turn || 0, jk = m.jongkok || 0, cd = m.condong || 0, st = m.st || {}, idle = 1 - vv;
       const c = Math.cos(ph), s = Math.sin(ph), cl = Math.cos(ph - .45);
-      const bob = -.014 * vv - Math.cos(2 * ph) * .017 * vv - q * .022 - ant * .014 - turn * .012;           // meter
+      const bob = -.014 * vv - Math.cos(2 * ph) * .017 * vv - q * .022 - ant * .014 - turn * .012 - jk * .34;           // meter
       C.hip.position.set((s * .022 * vv + Math.sin(t * .9) * .006 * idle) / S, yUp(HIP) + bob / S, 0);
       C.hip.rotation.set(0, c * .16 * vv, s * .045 * vv + Math.sin(t * .9) * .01 * idle);
       C.legs.forEach((l, i) => {
         const p = ph + (i ? Math.PI : 0), ci = Math.cos(p), si = -Math.sin(p), sw = Math.pow(Math.max(0, si), .8), lift = turn * Math.max(0, Math.sin(t * 15 + i * Math.PI)) * .5;
-        const thR = -ci * .5 * vv - sw * .42 * vv - q * .12 - ant * .1 - lift * .5, kn = (.07 + sw * 1.05 + Math.max(0, -ci - .6) * .5) * vv + q * .26 + ant * .22 + lift;
+        const thR = -ci * .5 * vv - sw * .42 * vv - q * .12 - ant * .1 - lift * .5 - jk * 1.15, kn = (.07 + sw * 1.05 + Math.max(0, -ci - .6) * .5) * vv + q * .26 + ant * .22 + lift + jk * 2.0;
         const heel = Math.max(0, ci - .55) * .9 * (si < 0 ? 1 : .3), toe = Math.max(0, -ci - .35) * .9;
         l.th.rotation.set(thR, 0, (i ? -1 : 1) * .02 * idle); l.sh.rotation.x = kn; l.ft.rotation.x = -(thR + kn) + (-heel * .45 + toe * .5) * vv + sw * .25 * vv;
       });
-      C.torso.rotation.set(.07 * vv + .07 * ant - q * .09, -c * .3 * vv, -s * .05 * vv);
+      C.torso.rotation.set(.07 * vv + .07 * ant - q * .09 + jk * .5 + cd, -c * .3 * vv, -s * .05 * vv);
       C.torso.scale.set(1, 1 - q * .03 + Math.sin(t * 2.1) * .008 * idle, 1 + Math.sin(t * 2.1) * .012 * idle);
       // lengan: pose 2D (sudut keluar, tekuk) + ayunan jalan berlawanan kaki, siku menyusul
       [st.armL || [.12, .1], st.armR || [.12, .1]].forEach((ar, i) => {
