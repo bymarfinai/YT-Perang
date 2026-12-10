@@ -1,0 +1,9 @@
+jet-siluman
+hangar
+menara-kontrol
+gudang-radar
+ruang-lab
+perabot-papan-tulis
+perabot-meja-lab
+pemutar-pita
+truk
