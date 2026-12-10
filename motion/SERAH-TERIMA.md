@@ -76,7 +76,8 @@ Mengubah episode 001–023 seri *Opa Jenderal* ke gaya **Sejarah 3D Sinematik** 
 | 018 Project Habakkuk | selesai: Atlantik (kapal es 600 m, konvoi ditorpedo kapal selam), kantor Pyke, aula Quebec (pistol, es pecah 46 keping, peluru memantul), danau Kanada + prototipe, meja peta celah/baja/palu/pykrete/uji leleh/rumah es; potret tanpa error, cmp SAMA | https://claude.ai/artifact/Jmra9ZgLTe7qx62WUnGXTX |
 | 019 The Thing (Great Seal) | selesai: jalan Moskow siang/malam (fasad eropa, truk pemancar + antena, gelombang ke jendela & pantul), aula pelajar menyerahkan ukiran, ruang dubes (ukiran di dinding, detektor jarum diam, peralatan khusus 1952), meja sinar-X/baterai-kabel dicoret/garis waktu 7 tahun/e-money/THE THING; potret tanpa error, cmp SAMA | https://claude.ai/artifact/LYPQYjnmFG3uaJWXEZfcXi |
 | 020 Dazzle Camouflage | selesai: Atlantik 1917 (kapal dazzle, kapal selam + periskop naik, kargo kelabu, laut terbuka), studio Wilkinson (kuda-kuda + lukisan, meja putar model kelabu → dazzle), pandangan lingkar periskop, torpedo meleset di belakang buritan, armada dazzle; meja peta 8 kapal tenggelam/kuas + 3 pola/skema bidikan/laporan BELUM PASTI/zebra & singa; potret tanpa error, cmp SAMA | https://claude.ai/artifact/2czdgwp3F18WertMZaYrdi |
-| 021–023 (kecuali 015) | dikerjakan berurutan | mesin episode bersama `motion/kit/seri.js`; episode baru dirakit dari `ep.src` (lihat §5.1) |
+| 021 Ekranoplan | selesai: Laut Kaspia (ekranoplan 92 m generik + huruf KM, semburan jejak, bantalan efek darat + garis aliran), dermaga (pesawat besar pembanding 92 m vs ±70 m, derek, gudang radar + berkas menyapu), biro Alekseyev (papan gambar + cetak biru), jatuh senja 1980 + tenggelam; meja foto satelit RAHASIA/timbangan 544 TON/3 kartu tebakan/papan selancar; kata-ep.py: token ejaan kosong dilebur; potret tanpa error, cmp SAMA | https://claude.ai/artifact/RgfNHLpsoVTAk85xUTqphT |
+| 022–023 (kecuali 015) | dikerjakan berurutan | mesin episode bersama `motion/kit/seri.js`; episode baru dirakit dari `ep.src` (lihat §5.1) |
 
 Pratinjau (artefak claude.ai, privat milik user):
 - 001: slug `f51d4728-e112-4379-99a3-57ce09d1c1a0`
@@ -98,6 +99,7 @@ Pratinjau (artefak claude.ai, privat milik user):
 - 018 pratinjau penuh: slug `8feea1f3-f918-41db-bc06-b7df21872702`
 - 019 pratinjau penuh: slug `9e3f7fe5-17c3-40b0-a771-d7ec001256f1`
 - 020 pratinjau penuh: slug `0d1fb01c-ccc3-4a59-95e9-ad755953ad9d`
+- 021 pratinjau penuh: slug `c7e4fab5-4599-4d00-9dba-4f46f431b086`
 - 003 pratinjau Gerbang 3: slug `b667699b-2533-4f70-81ff-14b82d0d9d90` (SFX sintetis `sfx.mjs`, tanpa kredit ElevenLabs)
 
 Untuk menerbitkan ulang: `list_files` dulu untuk ambil versi, lalu `publish_files` dengan `as: index.html`.

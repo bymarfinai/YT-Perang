@@ -1,0 +1,15 @@
+# Lembar gaya — 021 Ekranoplan
+- **Gaya:** Sejarah 3D Sinematik (motion-format), seri Opa Jenderal · konsep "monster yang terbang paling rendah": Laut Kaspia tenang (siang & senja), dermaga Kaspia, biro desain, meja Opa; ekranoplan GENERIK abu polos, tanpa bendera/lambang/tanda negara (huruf KM = tulisan)
+- **Rasio:** 9:16, subtitle per kata (Schibsted Grotesk 800, kata kunci biru muda #7FD0E8)
+- **Palet:**
+  - Kaspia siang: langit #4A6482 → cakrawala #D4D2C6, laut #1E3A44, puncak ombak #4A7A7E, semburan #F2F6F6
+  - Kaspia senja (1980): langit #2E3A56 → cakrawala #D8A880, matahari #FFD0A0
+  - bantalan udara: biru #6AC8E8 + aliran oranye #F0C070; berkas radar hijau #3AC870; huruf KM merah #961E1A
+  - biro & meja: pijar #FFD6A0, cetak biru #1E4A7A
+- **Font:** judul Gloock, subtitle & label Schibsted Grotesk 800
+- **Aset Forma:** ekranoplan (1:1, 92 m) + model meja ×2, pesawat-penumpang (diperbesar ±70 m), derek-pelabuhan ×2, gudang-radar, ruang-kantor-lebar + karpet, meja kantor, kursi, lemari buku ×2, lampu meja, jam dinding, papan tulis
+- **Detail Three.js:** laut Gerstner tenang + semburan jejak 320 partikel + semburan jatuh 200, huruf KM kiri-kanan, 80 garis aliran + selimut bantalan + 4 panah tekan, garis ukur 92 m vs 70 m, berkas radar menyapu; papan gambar 4 kaki + cetak biru + penggaris; meja: foto satelit (pantai, dermaga, siluet raksasa, 2 kapal) + lup + map RAHASIA, timbangan + dial TON + jarum, tag 544 TON, spidometer km/jam, 3 kartu tebakan, lapangan bola mini + papan selancar + garis laju
+- **Kamera:** rendah di depan-samping hidung; dari udara ke dermaga; di atas sayap; dari depan ke terowongan bawah sayap; dari belakang gudang radar ke laut; kejar lalu statis saat jatuh
+- **Cahaya:** matahari di belakang kamera (siang), senja oranye saat kecelakaan, pijar hangat biro & meja
+- **Tanda tangan gerak:** sesuatu raksasa melesat beberapa meter di atas permukaan (ekranoplan → papan selancar)
+- **Beda dari 020:** benda terbang mepet air & kecepatan, palet biru-muda/senja, dermaga & radar

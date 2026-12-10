@@ -11,6 +11,8 @@ for w in W:
     if w.get('type', 'word') != 'word': continue
     t = w['text']; inti = t.strip('.,!?;:…"\''); low = inti.lower()
     if low in fix: t = t.replace(inti, fix[low] if inti[:1].isupper() or True else fix[low])
+    if not t.strip('.,!?;:…"\'') and out:  # ejaan dipetakan ke '' (mis. Si Ai Ei → CIA '' ''): lebur ke kata sebelumnya
+        out[-1]['t1'] = round(w['end'] + G, 3); out[-1]['w'] += t; continue
     out.append({'w': t, 't0': round(w['start'] + G, 3), 't1': round(w['end'] + G, 3)})
 # gabung ejaan lisan jadi satu kata tampil: motion/episodes/<EP>/gabung.txt, baris "Si Ai Ei => CIA"
 gb = YTP / 'motion/episodes' / EP / 'gabung.txt'
