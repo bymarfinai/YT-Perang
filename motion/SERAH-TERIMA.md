@@ -68,7 +68,8 @@ Mengubah episode 001–023 seri *Opa Jenderal* ke gaya **Sejarah 3D Sinematik** 
 | 009 F-117 Nighthawk | **pratinjau penuh menunggu persetujuan** (dibuat mandiri, Des 2026) | gurun senja (hangar, menara, gudang radar, jet bersegi + 12 berkas radar memantul), lab komputer 70-an (papan rumus, 4 lemari pita), malam Serbia (peluncur rudal 2 tahap, truk radar, cincin radar, pintu bom menyala, ledakan, parasut); meja: cetak biru + berlian, CRT radar + kelereng, lemari petak umpet; slug `9d1a84dc-7888-47aa-9c0e-60afd1a6213e` |
 | 010 Bom Kelelawar | **pratinjau penuh menunggu persetujuan** (dibuat mandiri, Des 2026) | pangkalan gurun (barak kayu ×3, tangki BBM ×2, truk, pesawat, hangar + meja kerja tabung bom & peti pendingin, 5 titik api), gua senja + 700 siluet kelelawar spiral + 2 penangkap berjaring, ruang praktik dokter gigi (kursi gigi rinci, surat, poster gigi); meja: kelelawar + kapsul bom, kota kayu mini 12 rumah terbakar, 4 map berstempel, anjing mainan + sandal; slug `032daed8-9f72-45fc-a5ee-763a248f87d4` |
 | 011 U-2 dan UFO | **pratinjau penuh menunggu persetujuan** (dibuat mandiri, Des 2026) | ladang senja (rumah ladang, tiang telepon, lentera, warga) + kilau perak di langit, landasan gurun (U-2 lepas landas, roda pogo jatuh), stratosfer senja (U-2 + pesawat penumpang), aula pers (podium, papan 3 penjelasan, kilat kamera); meja: penggaris ketinggian km, tumpukan laporan + grafik, tabel laporan × jadwal berbenang, map RAHASIA/DIAKUI, rumah mini + senter loteng + kardus, studi 1997, piring UFO mainan; slug `24a04a6b-252e-481d-910a-b48980d5b4b3` |
-| 012–023 (kecuali 015) | dikerjakan berurutan | mesin episode bersama `motion/kit/seri.js`; episode baru dirakit dari `ep.src` (lihat §5.1) |
+| 012 Operation Northwoods | **pratinjau penuh menunggu persetujuan** (dibuat mandiri, Des 2026) | tanpa reka adegan teror: ruang perang (meja rapat panjang + peta Karibia di meja & dinding, pin, asbak berasap, mesin tik + memo naik, lampu gantung), kantor menteri (map diserahkan & didorong balik), ruang arsip (39 rak besi, kardus NORTHWOODS 1962 dibuka); meja: peta Karibia + panah ke Soviet, memo daftar ide + stabilo, bidak pangkalan/kapal/kota bercincin putus-putus, memorandum bertanda tangan + stempel NYATA, surat sakit SAYA SENDIRI + termometer + pena, map DIBUKA 1997; slug `c974e012-83d7-47de-9ac5-1261026bf06a` |
+| 013–023 (kecuali 015) | dikerjakan berurutan | mesin episode bersama `motion/kit/seri.js`; episode baru dirakit dari `ep.src` (lihat §5.1) |
 
 Pratinjau (artefak claude.ai, privat milik user):
 - 001: slug `f51d4728-e112-4379-99a3-57ce09d1c1a0`
@@ -82,6 +83,7 @@ Pratinjau (artefak claude.ai, privat milik user):
 - 009 pratinjau penuh: slug `9d1a84dc-7888-47aa-9c0e-60afd1a6213e`
 - 010 pratinjau penuh: slug `032daed8-9f72-45fc-a5ee-763a248f87d4`
 - 011 pratinjau penuh: slug `24a04a6b-252e-481d-910a-b48980d5b4b3`
+- 012 pratinjau penuh: slug `c974e012-83d7-47de-9ac5-1261026bf06a`
 - 003 pratinjau Gerbang 3: slug `b667699b-2533-4f70-81ff-14b82d0d9d90` (SFX sintetis `sfx.mjs`, tanpa kredit ElevenLabs)
 
 Untuk menerbitkan ulang: `list_files` dulu untuk ambil versi, lalu `publish_files` dengan `as: index.html`.
