@@ -1,0 +1,14 @@
+# Lembar gaya — 014 Project Pigeon
+- **Gaya:** Sejarah 3D Sinematik (motion-format), seri Opa Jenderal · konsep "pilotnya merpati": laut terbuka, lab psikologi 1940-an, ruang rapat jenderal, museum; tanpa bendera/lambang/merek, tanpa ledakan
+- **Rasio:** 9:16, subtitle per kata (Schibsted Grotesk 800, kata kunci hijau #8FE0A8)
+- **Palet:**
+  - laut & langit: zenit #4A6A8A → cakrawala #DCD8CC, kabut abu-biru #A8B4BC
+  - lab: lampu neon putih #F0F4FF, kayu kotak latih #7A5A3A, layar target hijau pucat #E8F0D8
+  - ruang rapat & meja Opa: pijar hangat #FFD6A0; museum: sorot krem #FFF4E0, alas gelap #2A2A30, bingkai kuningan #C8B078
+- **Font:** judul Gloock, subtitle & label Schibsted Grotesk 800, dokumen Courier New
+- **Aset Forma:** bom-luncur ×3 (sirip kiri/kanan & baling-baling bergerak), hidung-merpati ×3 (dipotong ¼: 3 lensa, 3 sekat 120°, 3 layar, 3 selongsong, 24 paku keling), merpati ×9 (kepala berengsel untuk mematuk), kapal-kargo, ruang-lab + perabot-meja-lab, ruang-ruang-perang + meja rapat + 4 kursi + lampu gantung, ruang-aula
+- **Detail Three.js:** kotak latih (rangka kayu 4 tiang, kaca depan, layar target bersiluet kapal + bidikan, corong biji + pipa + baki, panel 4 lampu), 14 butir biji jatuh, dudukan Pelican 2 balok, meja guncang (alas + 4 kaki peredam) bergetar; sangkar kuningan 20 jeruji; museum: vitrin kaca, plakat, 4 tiang kuningan + 3 tali beludru melengkung, 2 alas samping; meja: papan sasaran 4 cincin + 24 titik jatuh bom, papan voting 3 layar + 3 lampu (hijau-hijau-merah) + 3 merpati mini, bom mini sirip berbelok + panah, map DANA DIHENTIKAN, layar sentuh SKOR + merpati mematuk, map ORCON DIBATALKAN, 5 tabung elektronik berfilamen menyala, hidung mini
+- **Kamera:** ikut bom luncur di atas laut; masuk ke hidung terpotong; dekat kotak latih; lebar lab dengan Pelican di dudukan
+- **Cahaya:** neon lab dingin, pijar hangat ruang rapat, sorot vitrin museum
+- **Tanda tangan gerak:** kepala merpati mematuk berirama (di kotak, di hidung bom, di meja)
+- **Beda dari 013:** siang terang & lab putih (bukan malam salju); hewan hidup jadi "pilot"

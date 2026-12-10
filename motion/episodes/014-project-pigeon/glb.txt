@@ -1,0 +1,12 @@
+hidung-merpati
+merpati
+bom-luncur
+kapal-kargo
+ruang-lab
+perabot-meja-lab
+ruang-ruang-perang
+perabot-meja-rapat
+perabot-kursi
+perabot-lampu-gantung
+ruang-aula
+perabot-papan-tulis
