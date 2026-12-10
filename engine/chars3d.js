@@ -185,8 +185,16 @@
         A.el.rotation.set(-.12 - .28 * vv * (1 - raised) - Math.max(0, -sw) * .6, 0, k * ar[1]);
         A.hand.rotation.set(-.1 + sw * .3, 0, 0);
       });
+      // klip gerak hasil panggang (tools/cozyclay/bake.mjs): sendi mengikuti data, gerak sekunder di bawah tetap jalan
+      const K = m.clip;
+      if (K) {
+        C.hip.position.set(0, yUp(HIP) + K.bob, 0); C.hip.rotation.set(0, K.hipY, K.hipZ);
+        [[K.kR_th, K.kR_ab, K.kR_kn, K.kR_ft], [K.kL_th, K.kL_ab, K.kL_kn, K.kL_ft]].forEach(([th, ab, kn, ft], i) => { const l = C.legs[i]; l.th.rotation.set(th, 0, ab); l.sh.rotation.x = kn; l.ft.rotation.x = ft; });
+        C.torso.rotation.set(K.torX, K.torY, K.torZ); C.torso.scale.set(1, 1 + Math.sin(t * 2.1) * .006, 1 + Math.sin(t * 2.1) * .009);
+        [[K.lR_sx, K.lR_sz, K.lR_ex, K.lR_ez, K.lR_hx], [K.lL_sx, K.lL_sz, K.lL_ex, K.lL_ez, K.lL_hx]].forEach(([sx, sz, ex, ez, hx], i) => { const A = C.arms[i]; A.sh.rotation.set(sx, 0, sz); A.el.rotation.set(ex, 0, ez); A.hand.rotation.set(hx, 0, 0); });
+      }
       // kepala menstabilkan diri: melawan putaran dada & panggul
-      C.head.rotation.set(-C.torso.rotation.x * .7 + Math.cos(2 * ph - .6) * .02 * vv, -C.torso.rotation.y * .85 - C.hip.rotation.y * .6 + (m.headYaw || 0), -C.torso.rotation.z * .6 - q * .03 + (m.headTilt || 0));
+      C.head.rotation.set(-C.torso.rotation.x * .7 + Math.cos(2 * ph - .6) * .02 * vv + (K ? K.kepX * .6 : 0), -C.torso.rotation.y * .85 - C.hip.rotation.y * .6 + (m.headYaw || 0) + (K ? K.kepY * .6 : 0), -C.torso.rotation.z * .6 - q * .03 + (m.headTilt || 0) + (K ? K.kepZ * .6 : 0));
       // ---- gerak sekunder: ujung mantel, topi, lengan diam, syal/dasi/kacu ----
       const hemX = Math.sin(ph - 1.0) * 9 * vv + Math.sin(t * 1.7) * 1.2 * idle - (m.turnV || 0) * 6, hemZ = -10 * vv - q * 6 + Math.sin(2 * ph - 1.2) * 3 * vv;
       const thL = C.legs[0].th.rotation.x, thR = C.legs[1].th.rotation.x;
@@ -197,7 +205,7 @@
         pa.needsUpdate = true; mm.geometry.computeBoundingSphere(); });
       C.hat.rotation.set(Math.cos(2 * ph - 1.3) * .035 * vv + q * .05, 0, Math.sin(ph - .8) * .02 * vv + Math.sin(t * 1.3) * .008 * idle);
       C.hat.position.y = hc + 95 + Math.max(0, Math.cos(2 * ph - 1.6)) * 2 * vv;
-      C.arms.forEach((A, i) => { A.sh.rotation.z += Math.sin(t * 1.3 + i * 2.1) * .035 * idle; A.hand.rotation.z = Math.sin(t * 1.7 + i) * .06 * idle; });
+      if (!K) C.arms.forEach((A, i) => { A.sh.rotation.z += Math.sin(t * 1.3 + i * 2.1) * .035 * idle; A.hand.rotation.z = Math.sin(t * 1.7 + i) * .06 * idle; });
       const wind = (st.wind || 0) - vv * 1.2 + Math.sin(2 * ph - 1.0) * .35 * vv + Math.sin(t * 2.3) * .18 * idle + q * .6;
       paint({ ...st, wind: +wind.toFixed(1) });
     };
@@ -222,5 +230,17 @@
       return { ph, vv, q, dir };
     };
   }
-  root.YTChars3D = { make, tracker };
+  /* klip gerak (assets/gerak/<nama>.json dari tools/cozyclay/bake.mjs) → fungsi t (detik) → {x, z, yaw, ...sudut sendi, tangan:{handL, handR}};
+     frame diinterpolasi linear; di luar rentang ditahan di frame pertama/terakhir */
+  function clip(data) {
+    const F = data.f, n = F.length, cols = data.kolom, fps = data.fps || 24, tg = data.tangan || {};
+    const handAt = (side, f) => { let h; for (const [f0, v] of tg[side] || []) if (f >= f0) h = v; return h; };
+    return function (t) {
+      const u = clamp(t * fps, 0, n - 1), i = Math.min(n - 2, Math.floor(u)), k = u - i, a = F[i], b = F[i + 1] || a, K = {};
+      for (let j = 0; j < cols.length; j++) K[cols[j]] = a[j] + (b[j] - a[j]) * k;
+      K.tangan = { handL: handAt('handL', u), handR: handAt('handR', u) }; K.frame = u;
+      return K;
+    };
+  }
+  root.YTChars3D = { make, tracker, clip };
 })(typeof window !== 'undefined' ? window : globalThis);
