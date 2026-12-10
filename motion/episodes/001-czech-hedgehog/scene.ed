@@ -1,5 +1,5 @@
 506,508c
-  audio: {vo: [{src: 'assets/audio/vo.mp3', at: .4, teks: 'Senjata anti-tank paling ampuh'}], sfx: [], music: null},
+  audio: {vo: [{src: 'assets/audio/vo.mp3', at: .4, teks: 'Senjata anti-tank paling ampuh'}], sfx: [{src: 'assets/audio/sfx-001.mp3', at: 0, vol: .6}], music: null},
   muat: () => Promise.all([document.fonts.load(`400 100px '${FONT.judul}'`), document.fonts.load(`italic 400 40px '${FONT.judul}'`), document.fonts.load(`800 60px '${FONT.sub}'`)]).then(() => { lukisPeta(texPeta.image.getContext('2d'), 1400, 1000); texPeta.needsUpdate = true; }),
   build(tl) { grainOn(.06); wIn(tl, $('#tJudul'), MOMEN.judulMasuk, {st: .1, b: 16, d: .9}); wOut(tl, $('#tJudul'), MOMEN.judulKeluar);
     wIn(tl, $('#tCeko'), TA(1) + .2, {st: .08, b: 14, d: .8}); wOut(tl, $('#tCeko'), AK(1) - .7);

@@ -1,5 +1,5 @@
 506,508c
-  audio: {vo: [{src: 'assets/audio/vo.mp3', at: .4, teks: 'Tank ini kelihatannya seberat puluhan ton'}], sfx: [/*@SFX@*/], music: null},
+  audio: {vo: [{src: 'assets/audio/vo.mp3', at: .4, teks: 'Tank ini kelihatannya seberat puluhan ton'}], sfx: [{src: 'assets/audio/sfx-002.mp3', at: 0, vol: .75}], music: null},
   muat: () => Promise.all([document.fonts.load(`900 100px '${FONT.judul}'`), document.fonts.load(`800 60px '${FONT.sub}'`), document.fonts.load(`italic 700 30px '${FONT.sub}'`)]).then(() => {
     ULANG_TEX.forEach(([tx, fn]) => { const c = tx.image, x = c.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, c.width, c.height); fn(x, c.width, c.height); tx.needsUpdate = true; }); }),
   build(tl) { grainOn(.06); wIn(tl, $('#tJudul'), MOMEN.judulMasuk, {st: .1, b: 16, d: .9}); wOut(tl, $('#tJudul'), MOMEN.judulKeluar);
@@ -129,7 +129,7 @@ function suara(t) {
     m.material.opacity = .85 * (1 - fase) * sstep(0, .05, fase) * (cepat > 3 ? .8 : 1); });
   TRUK.children.forEach(c => { if (c.isGroup) c.scale.x = 1 + .04 * Math.sin(t * 50) * sstep(t0, t0 + .2, t); }); }
 function mejaIsi(t, nama) {
-  PION.visible = HANTU.visible = PENONTON.visible = SPEAKER_MINI.visible = PANGGUNG.visible = MAP_R.visible = MEDALI.visible = TANK_TUTUP.visible = POMPA_T.visible = false; peta.visible = true; lampuPanggung.intensity = 0; kilauMed.intensity = 0;
+  PION.visible = HANTU.visible = PENONTON.visible = SPEAKER_MINI.visible = PANGGUNG.visible = MAP_R.visible = MEDALI.visible = TANK_TUTUP.visible = POMPA_T.visible = SET_MEJA.userData.selangT.visible = false; peta.visible = true; lampuPanggung.intensity = 0; kilauMed.intensity = 0;
   if (nama === 'unit' || nama === 'divisi') { PION.visible = true; const t0 = nama === 'unit' ? kt('seribu') - .1 : TA(7), pusat = nama === 'unit' ? diPeta(-1.4, 51.3, 0) : diPeta(1.0, 49.4, 0);
     for (let i = 0; i < NPION; i++) { const a = i * 2.4, rr = .012 + .009 * Math.sqrt(i), k = backOut(seg(t, t0 + i * .05, t0 + .4 + i * .05)); _o.position.set(pusat.x + Math.cos(a) * rr, .002, pusat.z + Math.sin(a) * rr); _o.rotation.set(0, a, 0); _o.scale.setScalar(Math.max(.001, k) * .75); _o.updateMatrix(); PION.setMatrixAt(i, _o.matrix); }
     PION.instanceMatrix.needsUpdate = true; }
@@ -147,7 +147,7 @@ function mejaIsi(t, nama) {
     const tc = kt('1996') - .05, kc = seg(t, tc - .12, tc); CAP96.visible = t > tc - .12; CAP96.scale.setScalar(lerp(1.8, 1, E.in(kc))); CAP96.material.opacity = kc; CAP96.position.y = .0142 + .04 * (1 - E.in(kc)); }
   if (nama === 'medali') { MEDALI.visible = true; peta.visible = false; MEDALI.userData.D.rotation.y = -.5 + .35 * Math.sin((t - TA(9)) * .5) + .9 * E.io(seg(t, TA(9), TA(9) + 2.4));
     kilauMed.intensity = 1.2; kilauMed.position.set(.25 * Math.cos(t * 1.1), .22, .55 + .1 * Math.sin(t * 1.1)); }
-  if (nama === 'tutup') { TANK_TUTUP.visible = POMPA_T.visible = true; const tp = kt('pompa') - .35, tq = kt('imajinasi') + .5, k = E.io(seg(t, tp, tq));
+  if (nama === 'tutup') { TANK_TUTUP.visible = POMPA_T.visible = SET_MEJA.userData.selangT.visible = true; const tp = kt('pompa') - .35, tq = kt('imajinasi') + .5, k = E.io(seg(t, tp, tq));
     tiup(TANK_TUTUP, k, t - tq, 1); GAGANG.position.y = -.03 * (t > tp && t < tq ? .5 - .5 * Math.cos((t - tp) * 2 * Math.PI * 4 / (tq - tp)) : 0); } }
 window.KARAKTER = (t, nama) => {
   for (const k in TOKOH) TOKOH[k].root.visible = false;
@@ -393,7 +393,7 @@ const TANK_TUTUP = buatTankKaret(); TANK_TUTUP.scale.setScalar(.034); TANK_TUTUP
 const POMPA_T = new THREE.Group(); POMPA_T.position.set(.17, 0, .5); SET_MEJA.add(POMPA_T);
 { tambah(new THREE.BoxGeometry(.06, .004, .03), mStd('#3A3A34', .6), 0, .002, 0, POMPA_T); tambah(new THREE.CylinderGeometry(.009, .009, .09, 14), mStd('#5E6440', .5, .3), 0, .049, 0, POMPA_T); }
 const GAGANG = new THREE.Group(); POMPA_T.add(GAGANG); tambah(new THREE.CylinderGeometry(.002, .002, .06, 6), mStd('#999', .3, .8), 0, .085, 0, GAGANG); tambah(new THREE.CylinderGeometry(.004, .004, .05, 8).rotateZ(Math.PI / 2), mStd('#2A1C12', .6), 0, .116, 0, GAGANG);
-{ TANK_TUTUP.updateMatrixWorld(true); const c = TANK_TUTUP.localToWorld(V3(-3.0, 1.2, .4)); tambah(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V3(.17, .006, .5), V3(.12, .003, .54), V3(.04, .003, .53), c]), 30, .0018, 6), mStd('#1C1D18', .6), 0, 0, 0, SET_MEJA); }
+{ TANK_TUTUP.updateMatrixWorld(true); const c = TANK_TUTUP.localToWorld(V3(-3.0, 1.2, .4)); tambah(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V3(.17, .006, .5), V3(.12, .003, .54), V3(.04, .003, .53), c]), 30, .0018, 6), mStd('#1C1D18', .6), 0, 0, 0, SET_MEJA); SET_MEJA.userData.selangT = SET_MEJA.children[SET_MEJA.children.length - 1]; }
 const DAFTAR_TOKOH = {opa: ['host', 1.86, .62], pelukis: ['artist', .14, .74], desainer: ['gi', .14, .74], suara: ['gi', .135, .74]};
 /* ============ [10b] KARAKTER SERI (engine chars3d + aturan motion-shorts-3d) ============ */
 const YC = window.YTChars;
