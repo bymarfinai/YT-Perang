@@ -215,9 +215,9 @@ function ambience(t){const s=shotAt(t).id;const battle=['h1','h2','fire1','fire2
   // people
   [knox,...press,...crew,...civ].forEach(c=>c.visible=false);
   if(['h1','fire1'].includes(bid)){crew.forEach((c,i)=>putC(c,AB.x-6+i*3.2,AB.z+3.5,{expr:i===2?'angry':'shock',armR:[2.6,1.6],handR:i===2?'point':'fist',look:1},t))}
-  if(bid==='tense'||bid==='black'){civ.forEach((c,i)=>putC(c,CT.x-8.4+i*1.6,CT.z+30,{expr:bid==='black'?'shock':'worried',armL:[2.4,.4],handL:'open',look:i%2?1:-1},t))}
+  if(bid==='tense'||bid==='black'){civ.forEach((c,i)=>putC(c,CT.x-8.4+i*1.6,CT.z+31.2,{expr:bid==='black'?'shock':'worried',armL:[2.4,.4],handL:'open',look:i%2?1:-1},t))}
   if(bid==='radar'){putC(crew[2],rvan.position.x+2.6,rvan.position.z+2,{expr:'shock',armR:[1.6,.4],handR:'point',look:-1},t)}
-  if(bid==='sial'){civ.forEach((c,i)=>putC(c,CT.x-9+i*2.2,CT.z+28,{expr:'sad',look:i%2?1:-1},t))}
+  if(bid==='sial'){civ.forEach((c,i)=>putC(c,CT.x-9+i*2.2,CT.z+29.4,{expr:'sad',look:i%2?1:-1},t))}
   if(bid==='press'){putC(knox,PR.x+.2,PR.z-2.7,{expr:'deadpan',talk:speaking(t)?1:0,armR:[1.4,.4],handR:'open'},t);press.forEach((c,i)=>putC(c,PR.x+[-2.2,2.4,-1.3][i],PR.z+[.4,.6,1.7][i],{expr:'focus',armR:[1.6,.6],handR:'fist',look:i<1?1:-1},t))}
   // cards
   radarCard.visible=malingCard.visible=paperCard.visible=false;
