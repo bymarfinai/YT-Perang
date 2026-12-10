@@ -48,8 +48,8 @@ Mengubah episode 001–023 seri *Opa Jenderal* ke gaya **Sejarah 3D Sinematik** 
 | Episode | Status | Catatan |
 |---|---|---|
 | 007 Pulau Run | selesai, kualitas acuan | SFX perlu di-remix (sudah dijanjikan). `meta.json` 007 basi |
-| 001 Czech Hedgehog | jalan, aset sudah di-upgrade sekali | **adegan `munchen` harus diganti** (lihat §6.1) |
-| 002 Ghost Army | jalan, atmosfer + vegetasi + truk sudah di-upgrade | **aset & kamera masih kurang** (lihat §6.2) |
+| 001 Czech Hedgehog | **Gerbang 3 disetujui** (Des 2026) | `munchen` sudah diganti konsep A (peta meja digunting), SFX baru |
+| 002 Ghost Army | **Gerbang 3 disetujui** (Des 2026) | aset karet + buldoser baru, kamera dirombak, map rahasia berisi, SFX baru |
 | 003–023 | belum | urutan batch di §6.4 |
 
 Pratinjau (artefak claude.ai, privat milik user):
@@ -168,17 +168,17 @@ Tanda: ✅ sudah ada dan layak · 🟡 ada tapi perlu dinaikkan · ⬜ belum ada
 | Tokoh seri (Opa, perwira, ilmuwan, dll.) | semua | ✅ `engine/chars3d.js` |
 | Vegetasi halus: semak, poplar, pohon bulat, cemara, rumput | 001, 002, 006, 014, 015, 022 | ✅ `motion/kit/vegetasi.js` |
 | Kendaraan: panel membulat, roda ban+velg+baut, cat lapuk, paku keling | semua kendaraan | ✅ `motion/kit/kendaraan.js` |
-| Tank generik 1930–40-an | 001, 002, 015 | 🟡 di 001 (kode), calon Forma |
-| Truk militer generik 1940-an | 002, 006, 015, 016 | 🟡 truk pengeras suara 002 |
+| Tank generik 1930–40-an | 001, 002, 015 | 🟡 Forma `tank` (pustaka batch 1, menunggu persetujuan); 001 tetap tank kode (rantai beranimasi) |
+| Truk militer generik 1940-an | 002, 006, 015, 016 | 🟡 Forma `truk` 6×6 berterpal (batch 1, menunggu persetujuan) |
 | Pikap / van 1960-an generik | 016 | ⬜ |
-| Kapal perang / kargo baja (bukan kayu) | 005, 012, 018, 020 | ⬜ (kapal kayu 007 tidak cocok) |
-| Kapal selam | 005, 018, 020, 023 | ⬜ |
-| Pesawat baling-baling PD2 | 002, 010, 014, 018 | 🟡 pesawat karet 002 |
+| Kapal perang / kargo baja (bukan kayu) | 005, 012, 018, 020 | 🟡 Forma `kapal-kargo` (batch 1; cat bisa ditimpa, mis. dazzle 020) |
+| Kapal selam | 005, 018, 020, 023 | 🟡 Forma `kapal-selam` (batch 1) |
+| Pesawat baling-baling PD2 | 002, 010, 014, 018 | 🟡 Forma `pesawat` tempur sayap rendah (batch 1) |
 | Pesawat jet (bentuk generik per episode) | 009, 011, 017 | ⬜ |
 | Helikopter + kapal patroli sungai | 004 | ⬜ |
 | Laut + langit sinematik | 003, 005, 018, 020, 021 | ✅ dari template + 007 |
-| Barang kecil (peti, drum, karung pasir, jerigen) | banyak | ✅ `assets/forma/barang-*.glb` (belum ada pemuat GLB di motion-format) |
-| Bangunan/fasad | 010, 016, 019, 022, 023 | ✅ `assets/forma/fasad-*.glb` (sama: butuh pemuat GLB) |
+| Barang kecil (peti, drum, karung pasir, jerigen) | banyak | ✅ `assets/forma/barang-*.glb` → `formaBarang('peti', …)` |
+| Bangunan/fasad | 010, 016, 019, 022, 023 | ✅ `assets/forma/fasad-*.glb` → `formaAktor('fasad-ceko', …)` |
 
 **Aset utama per episode**
 
@@ -237,6 +237,21 @@ motion/tools/simpan.sh 001-czech-hedgehog                            # simpan ba
   - `PALET` + `pakaiPalet`
   - helper `inst()` (InstancedMesh), `gabung()`/`gabungV()` (gabung geometri; `gabungV` menjaga warna vertex)
 - Contoh tank bergerak (rantai beredar, roda berputar): `buatTank` + `jalanRantai` + `LINTAS_RANTAI` di 001.
+
+**Aset Forma di motion-format (pustaka, Des 2026)**
+- Forma: pakai paket npm `forma-3d` (WASM murni, tanpa dependensi). Pasang di luar repo, jangan commit:
+  `npm pack forma-3d && tar xzf forma-3d-*.tgz` → `FORMA=<folder>/package/bin/forma.mjs` (beri `chmod +x`).
+- Model baru ditulis sebagai generator: `tools/forma/kit-militer.mjs` (kapal-kargo, kapal-selam, tank, truk, pesawat).
+  `node tools/forma/kit-militer.mjs [kunci]` → `assets/forma/src/<kunci>.forma`, lalu `FORMA=… node tools/forma-build.mjs <kunci>` → `assets/forma/<kunci>.glb` + `qa/forma/<kunci>.png` (4 sisi).
+  File berpenanda `# forma: no-strict` (lambung tipis) dibangun tanpa `--strict`; bagian cacat tetap dilaporkan.
+- Pemakaian di episode: tulis kunci GLB di `motion/episodes/<EP>/glb.txt` (satu per baris). `siapkan.sh` lalu memanggil `motion/tools/glb-data.py`,
+  yang menulis `glb-data.js` (base64) + menyalin `motion/kit/vendor/GLTFLoader.js` (three r128, MIT) + menyisipkan tag script. `bangun-pub.py` ikut membundel keduanya.
+- Sisipkan kit `motion/kit/forma.js` ke `scene.html`, lalu `SCENE.muat` wajib menunggu `formaSiap()`.
+  `formaAktor(kunci, {pos, ry, s, induk, benih, kotor, halus, cat, tex, warna, lampu, poros, anak})`; part `r_<id>_*` → `g.userData.parts[id]`.
+  Tank: `poros: {kubah: [0, 2.0, .2], laras: [0, 2.38, 1.66]}, anak: {laras: 'kubah'}`. Roda: `formaGulir(g, meter, R)`.
+- `halus` (sudut lipat normal) untuk kit-militer = 14°. Sudut besar menyatukan normal di lipatan tajam → bayangan bergerigi.
+- Uji aset Forma di studio seri: `GLB_UJI=motion/pustaka/glb-uji.txt UJI_JS=motion/pustaka/uji-aset.js motion/tools/uji-aset.sh 002-ghost-army forma`.
+- Lembar aset pustaka batch 1 (artefak, privat): slug `b5b46594-5d7d-4cc6-b922-8e9d2c77caf4`.
 
 ## 9. Kalimat pembuka untuk sesi baru (salin ke chat)
 

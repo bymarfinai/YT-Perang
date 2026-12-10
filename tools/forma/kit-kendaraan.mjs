@@ -125,6 +125,8 @@ export const KENDARAAN = {
   },
 };
 
+export { f, M, hex, pts2, P, multi, cr, rrect, wheel };
+
 if (import.meta.url === `file://${process.argv[1]}`) {
   fs.mkdirSync(OUT, { recursive: true });
   const only = process.argv.slice(2);

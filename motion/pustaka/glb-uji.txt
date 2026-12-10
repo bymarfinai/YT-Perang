@@ -1,0 +1,6 @@
+# aset Forma di lembar uji pustaka (motion/pustaka/uji-aset.js) — batch pustaka 1
+kapal-kargo
+kapal-selam
+tank
+truk
+pesawat

@@ -13,9 +13,10 @@ let ok = 0, bad = 0;
 for (const f of files) {
   const n = f.replace(/\.forma$/, '');
   try {
-    const out = execFileSync(FORMA, ['eval', '--strict', '--scene', '--out', `assets/forma/${n}.glb`, '--render', `qa/forma/${n}.png`, `assets/forma/src/${f}`], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+    const longgar = /^# forma: no-strict/m.test(fs.readFileSync(`assets/forma/src/${f}`, 'utf8'));   // penanda dari generator: lambung tipis, cukup layak render
+    const out = execFileSync(FORMA, ['eval', longgar ? '--no-strict' : '--strict', '--scene', '--out', `assets/forma/${n}.glb`, '--render', `qa/forma/${n}.png`, `assets/forma/src/${f}`], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
     const kb = (fs.statSync(`assets/forma/${n}.glb`).size / 1024).toFixed(0);
-    const warn = (out.match(/NM=[1-9]|B=[1-9]/g) || []).length;
+    const warn = (out.match(/NM=[1-9]|B=[1-9]|WT=BAD/g) || []).length;
     console.log(`✔ ${n}  ${kb} KB${warn ? `  ⚠ ${warn} bagian non-manifold` : ''}`); ok++;
   } catch (e) { console.log(`✘ ${n}\n  ${(e.stderr || e.stdout || e.message).toString().split('\n').filter(Boolean).slice(0, 3).join('\n  ')}`); bad++; }
 }
