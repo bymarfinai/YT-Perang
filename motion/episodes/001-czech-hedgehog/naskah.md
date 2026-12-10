@@ -13,6 +13,6 @@ VO: rekaman asli seri (`episodes/001-czech-hedgehog/voice.mp3`), digeser +0,4 dt
 | 7 | Sisi rendah: landak bergeser ke bawah perut tank | "Untungnya … ke bawah perut tank." | 30–35 |
 | 8 | Meja: Opa + motor mini nyangkut di polisi tidur | "Bayangkan motor … nggak nyentuh aspal." | 35–42 |
 | 9 | Tank terangkat, rantai berputar di udara | "Tank terangkat … sasaran empuk." | 42–46 |
-| 10 | Benteng mendung, gerimis, warna memudar | "Ironisnya, tahun 1938 … tanpa satu tembakan pun." | 46–54 |
+| 10 | Meja (konsep A): Opa masuk, peta Cekoslowakia berderet pion bunker; gunting menyusuri garis perbatasan, potongan berpion bergeser ke seberang; Opa keluar. Tanpa bendera/lambang | "Ironisnya, tahun 1938 … tanpa satu tembakan pun." | 46–54 |
 | 11 | Deret landak: salju (Soviet) → pantai Normandia → kota (Kyiv 2022) | "Tapi idenya menyebar … tahun 2022." | 54–61 |
 | 12 | Meja: tank mini terangkat landak mini, Opa mengedip, kartu pertanyaan | "Karena senjata terbaik … bebas bergerak." | 61–68 |

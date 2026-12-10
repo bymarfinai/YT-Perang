@@ -15,3 +15,5 @@ VO: rekaman asli seri (`episodes/002-ghost-army/voice.mp3`), digeser +0,4 dtk. D
 | 9 | Map arsip bercap RAHASIA dibuka, cap "DIBUKA 1996" | "Ironisnya … baru dibuka tahun 1996." | 52,6–60 |
 | 10 | Medali emas generik di kotak beludru | "Tahun 2022 … Medali Emas Kongres." | 60–63,9 |
 | 11 | Meja: Opa, tank mini dipompa tangan sampai penuh, Opa mengedip, kartu pertanyaan | "Karena kadang … pompa dan imajinasi." | 63,9–71,3 |
+
+Aset (rework Gerbang 1): dekoi karet dari `motion/kit/karet.js`, buldoser dari `motion/kit/buldoser.js`. Depo ditata berjajar ke kedalaman supaya tank, meriam, dan pesawat masuk satu bidikan ¾; adegan pompa dipotong bersih per objek; buldoser berhenti di belakang tank sehingga jejaknya "masuk" ke tank.
