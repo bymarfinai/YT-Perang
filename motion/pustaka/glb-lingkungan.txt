@@ -1,0 +1,13 @@
+# aset Forma di lembar uji pustaka P7 lingkungan (motion/pustaka/uji-lingkungan.js)
+kincir-angin
+rumah-ladang
+menara-kontrol
+hangar
+dermaga-kayu
+heli
+kapal-selam
+capit
+emu
+fasad-barak-kayu
+prototipe-es
+jet-intai

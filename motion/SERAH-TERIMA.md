@@ -224,7 +224,7 @@ Tanda: ✅ sudah ada dan layak · 🟡 ada tapi perlu dinaikkan · ⬜ belum ada
 | P4 darat | pikap & van 60-an, truk 1930-an + senapan mesin, tangki BBM, gudang radar berkubah, pagar perbatasan | 🟡 lembar aset slug `e5b9ae0f-80f7-43a4-bec0-f1c89d449f84` (menunggu persetujuan); `tools/forma/kit-darat.mjs`, `motion/pustaka/uji-darat.js` + `glb-darat.txt` |
 | P5 hewan | emu, merpati (berdiri/terbang), kelelawar (terbang + bom / tidur), ayam jago, ayam putih, ayam beku (beruang 015 ditahan) | 🟡 lembar aset slug `18902cdb-477f-4bd2-a9e6-d8f1beff7a60` (menunggu persetujuan); `tools/forma/kit-hewan.mjs`, `motion/pustaka/uji-hewan.js` + `glb-hewan.txt` |
 | P6 benda | pemutar pita, kaset, pengeras suara corong, patung S berhuruf, tabung bom kelelawar, hidung bom merpati, papan permainan, peta sutra, kompas kancing, gergaji, balok paikrit, balok es, ukiran elang, alat sadap, terowongan sadap, meja paranormal | 🟡 lembar aset slug `372fd7d5-a34f-4520-801e-1665a4b1c919` (menunggu persetujuan); `tools/forma/kit-benda.mjs`, `motion/pustaka/uji-benda.js` + `glb-benda.txt` |
-| P7 lingkungan | hutan rimba, dasar laut, ladang gandum, gurun pangkalan, danau bersalju, langit stratosfer senja | ⬜ |
+| P7 lingkungan | hutan rimba (004), dasar laut + bangkai (005), ladang gandum (006), pangkalan gurun terbakar (010), langit stratosfer senja (011), danau bersalju (018); Forma: kincir angin, rumah ladang, menara kontrol, hangar, dermaga kayu | 🟡 lembar aset slug `0f1639eb-684d-41ae-b0d3-7cebc40ca44b` (menunggu persetujuan); `motion/kit/lingkungan.js`, `tools/forma/kit-lingkungan.mjs`, `motion/pustaka/uji-lingkungan.js` + `glb-lingkungan.txt` |
 
 **Standar detail (permintaan user, wajib):** kapal, pesawat, bangunan dibuat mirip aslinya dengan detail yang bisa dihitung
 (jendela, pelat/panel, ornamen, cerobong, tangga, pintu, antena, lampu, roda), bukan bentuk kotak.
@@ -259,6 +259,14 @@ Tanda: ✅ sudah ada dan layak · 🟡 ada tapi perlu dinaikkan · ⬜ belum ada
   panel tengah + tutup terangkat (bukan rongga tertutup petak). Poros: `PITA_POROS {gulunga, gulungb}`, `CORONG_POROS {corong}`
   (part `r_corong_*`), `TABUNG_POROS {tutupl, tutupr}` (buka = rotasi z ∓1,25). patung-sandi.glb ±4,4 MB (768 huruf berlubang,
   `decimate(0.12)` sudah batas bawah) — hanya untuk 008. Lembar studio: opsi `kamTetap: [[kamera],[lihat]]` di `BU` untuk bidikan dekat.
+- P7 lingkungan = kit engine `motion/kit/lingkungan.js` (satu blok, hanya `LING` yang keluar). Pasang: `uji-aset.sh … forma lingkungan`, lalu
+  `const E = LING.hutan()` (atau laut/ladang/gurun/danau/strato) → `S.add(E.grup)`, `pakaiPalet(E.pal)`; `E.h(x, z)` = tinggi tanah untuk menaruh
+  aset Forma. Palet baru di PALET: `rimba, dalam, gandum, gurun, salju, strato`. Lampu (sorot laut, api) ada di dalam grup → ikut tersembunyi.
+  Stratosfer: `kubah` dimatikan; kubah + bumi milik sendiri mengikuti kamera (onBeforeRender), bumi digambar sebagai latar (depthTest off) supaya
+  pesawat 1:1 tidak menembus bola bumi. Gurun: `E.api(x, z, s, benih)` = api 3 lidah + 36 asap + lampu titik; animasikan `LING.apiM.uniforms.uT`.
+  Pelajaran: `rakit()` membuang UV (pakai geometri sendiri untuk kartu bertekstur); kartu alfa dari kanvas → DataTexture warna penuh + alfa
+  terpisah (tepi tidak menghitam); kartu DoubleSide → kunci normal ke atas (sisi belakang jadi gelap kalau tidak); air `roughness` ≥ 0,2
+  (kilau matahari jadi bulatan putih). Kincir angin: `KINCIR_POROS {roda}` (rotasi z). Render SwiftShader 21 bidikan ±35 detik.
 
 Catatan merek dan desain: di episode yang menyebut produk (Monopoly, Volkswagen, Ford, Hughes Glomar, dan sejenisnya), **jangan menirukan desain atau logonya**. Pakai bentuk generik.
 
