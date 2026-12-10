@@ -1,0 +1,14 @@
+ruang-kantor
+meja-paranormal
+perabot-karpet
+perabot-lemari-buku
+perabot-arsip
+perabot-jam-dinding
+perabot-papan-tulis
+barang-ember
+kapal-selam
+fasad-barak-kayu
+barang-drum
+ruang-kantor12
+perabot-meja-rapat
+perabot-kursi
