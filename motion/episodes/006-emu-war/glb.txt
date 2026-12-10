@@ -1,0 +1,9 @@
+emu
+truk-30
+senapan-mesin
+rumah-ladang
+kincir-angin
+barang-amunisi
+barang-peti-kecil
+ayam
+ayam-putih
