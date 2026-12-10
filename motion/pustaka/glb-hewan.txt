@@ -1,0 +1,9 @@
+# aset Forma di lembar uji pustaka P5 hewan (motion/pustaka/uji-hewan.js)
+emu
+merpati
+merpati-terbang
+kelelawar
+kelelawar-tidur
+ayam
+ayam-putih
+ayam-beku

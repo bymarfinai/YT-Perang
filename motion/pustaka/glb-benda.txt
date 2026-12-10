@@ -1,0 +1,17 @@
+# aset Forma di lembar uji pustaka P6 benda (motion/pustaka/uji-benda.js)
+pemutar-pita
+kaset
+pengeras-suara
+patung-sandi
+tabung-bom-kelelawar
+hidung-merpati
+papan-permainan
+peta-sutra
+kompas
+gergaji
+balok-paikrit
+balok-es
+ukiran-elang
+alat-sadap
+terowongan
+meja-paranormal

@@ -1,0 +1,17 @@
+# aset Forma di lembar uji pustaka P8 sisa (motion/pustaka/uji-sisa.js)
+kapal-dazzle
+meriam-lapangan
+gudang-pelabuhan
+kursi-van
+map-rahasia
+map-terbuka
+derek-pelabuhan
+kapal-roro
+van
+pikap
+barang-palet
+barang-peti-tumpuk
+barang-peti-besar
+barang-drum
+barang-karung
+barang-peti

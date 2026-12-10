@@ -1,0 +1,347 @@
+# Serah-terima: Opa Jenderal versi "Sejarah 3D Sinematik" (motion-format)
+
+Dokumen ini untuk sesi baru. Baca sampai habis sebelum mengubah apa pun.
+Ditulis 10 Des 2026, setelah batch 1 (001 & 002) selesai dan dinilai **kualitasnya jauh di bawah 007**.
+
+---
+
+## 1. Tujuan
+
+Mengubah episode 001–023 seri *Opa Jenderal* ke gaya **Sejarah 3D Sinematik** (skill motion-format, resep `sejarah-3d`), 9:16.
+- Pakai VO asli: `episodes/NNN/voice.mp3` + `episodes/NNN/words.json`, digeser +0,4 dtk.
+- Hasil yang ditunjukkan ke user: **pratinjau HTML yang bisa diputar**, bukan MP4.
+- Pratinjau punya daftar adegan (bab) dan bar detik yang bisa digeser (`motion/tools/bangun-pub.py`).
+
+## 2. Aturan tetap (jangan dilanggar)
+
+**Repo dan git**
+- Repo `bymarfinai/YT-Perang` **publik**: jangan commit API key atau data pribadi.
+- Commit dan push hanya di branch kerja sesi. **Jangan buat PR atau merge kecuali user minta.**
+- Jangan commit binary/program Forma. Skrip `.forma` dan hasil `.glb` boleh, sesuai `docs/STYLE-GUIDE.md` §19.
+- **Lisensi skill motion-format melarang membagikan skill, sebagian atau seluruhnya.**
+  - Jangan commit kode skill atau zip-nya.
+  - Adegan disimpan sebagai diff `scene.ed` terhadap template skill, lewat `motion/tools/simpan.sh`.
+  - Kit kita sendiri (`motion/kit/`) boleh di-commit.
+
+**Isi video**
+- **Jangan ubah efek layar** (bloom, butiran/grain, vignette, tilt-shift, dll.) tanpa persetujuan user.
+  - Kabut dan palet dianggap isi adegan, jadi boleh diubah.
+- Tidak boleh ada logo, merek, simbol rezim, atau tiruan desain milik pihak lain. Semua kendaraan dan seragam generik, tanpa lambang atau nomor.
+
+**Konsep "Opa di meja perang"**
+- Opa tampil kira-kira 15–35% dari durasi.
+- Opa selalu berjalan masuk dan keluar, tidak pernah muncul tiba-tiba.
+- Tokoh sejarah tampil sebagai pion di peta meja.
+- Adegan luar ruang yang realistis hanya menampilkan manusia sebagai siluet jauh.
+- Tidak ada Opa di topik kelam.
+
+**Suara**
+- SFX: synth seri buatan sendiri (`engine/sfx.js`, resep `motion/episodes/NNN/sfx.mjs`, dirender dengan `motion/tools/sfx.mjs`).
+- Jangan habiskan kredit ElevenLabs tanpa persetujuan. Jangan minta atau menulis API key.
+
+**Komunikasi**
+- Bahasa Indonesia santai.
+- Selalu tunjukkan gambar sebelum/sesudah dan pratinjau HTML.
+
+## 3. Status
+
+| Episode | Status | Catatan |
+|---|---|---|
+| 007 Pulau Run | selesai, kualitas acuan | SFX perlu di-remix (sudah dijanjikan). `meta.json` 007 basi |
+| 001 Czech Hedgehog | **Gerbang 3 disetujui** (Des 2026) | `munchen` sudah diganti konsep A (peta meja digunting), SFX baru |
+| 002 Ghost Army | **Gerbang 3 disetujui** (Des 2026) | aset karet + buldoser baru, kamera dirombak, map rahasia berisi, SFX baru |
+| 003 Great Panjandrum | Gerbang 1 & 2 disetujui · **Gerbang 3 (animasi + SFX) menunggu persetujuan** | 5 aset Forma baru (`kit-sejarah.mjs`), pantai Westward Ho!, api/asap roket, peta Selat Inggris |
+| 004–023 | belum | urutan batch di §6.4 |
+
+Pratinjau (artefak claude.ai, privat milik user):
+- 001: slug `f51d4728-e112-4379-99a3-57ce09d1c1a0`
+- 002: slug `0ad62eb2-773e-4cf0-80b0-d70af1692609`
+- 003 lembar aset Gerbang 1: slug `e12894bd-a6d1-4d04-becd-8ce5628428b1`
+- 003 storyboard Gerbang 2: slug `1ca3916f-4157-4d8a-831c-7122c9167788`
+- 003 pratinjau Gerbang 3: slug `b667699b-2533-4f70-81ff-14b82d0d9d90` (SFX sintetis `sfx.mjs`, tanpa kredit ElevenLabs)
+
+Untuk menerbitkan ulang: `list_files` dulu untuk ambil versi, lalu `publish_files` dengan `as: index.html`.
+
+## 4. Kenapa batch 1 jauh di bawah 007 (pelajaran)
+
+Penyebabnya **bukan "skill gabungan"**. 007, 001, dan 002 dibuat dengan skill dan template `sejarah-3d` yang sama.
+
+1. **Contoh bawaan template `sejarah-3d` adalah kapal yang sudah dipoles.** Lambung loft, layar berbilah, shader laut, armada, dan koreografi kamera sudah ada. 007 bercerita tentang kapal, jadi aset utama dan kameranya tinggal disesuaikan. 001/002 butuh tank, truk, buldoser, dan landak baja yang dibuat dari nol dengan cepat.
+2. **Batch terlalu besar.** Ada 11–12 adegan per episode, ditambah konsep meja Opa dan pion, dan dua episode sekaligus. Waktu per adegan jadi tipis.
+3. **QA hanya dari lembar potret kecil.** Objek terpotong di tepi layar, kamera terlalu dekat atau terlalu tinggi, dan foreground penuh rumput lolos tanpa ketahuan.
+4. **Aturan resep dilanggar.**
+   - "Satu benda fisik utama per adegan."
+   - "Objek harus terlihat UTUH minimal sekali, sudut serong ¾ agak tinggi."
+   - "Benda panjang jangan diambil dari samping lurus."
+5. **Kabut 10–40× lebih tebal dari 007** sempat membuat semuanya pucat. Sudah diperbaiki: `kd` sekarang di kisaran .0013–.0055. Pakai patokan ini.
+
+## 5. Alur kerja baru: ASET DULU, baru animasi
+
+Satu episode per batch. Ada tiga gerbang persetujuan user:
+
+**Tahap A — Lembar aset**
+- Daftar aset utama episode (lihat §7). Aset yang sudah ada di pustaka dipakai ulang.
+- Tiap aset baru dibangun sendirian di adegan uji: latar netral, cahaya resep, sudut ¾, close-up detail.
+- Potret ukuran penuh (bukan lembar kecil), lalu bandingkan dengan kapal 007.
+- **Gerbang 1:** user setuju asetnya.
+- Aset yang disetujui disimpan ke pustaka (`motion/kit/*.js` atau `.glb` Forma) supaya episode lain tinggal pakai.
+
+**Tahap B — Storyboard kamera**
+- Satu gambar diam ukuran penuh per adegan, di detik kunci, dengan framing final.
+- Checklist tiap gambar:
+  - [ ] benda utama utuh di layar, tidak terpotong
+  - [ ] sudut ¾, tidak samping lurus
+  - [ ] tidak ada dinding rumput atau objek di depan lensa
+  - [ ] matahari dari samping atau belakang, tidak di dalam frame dengan halo besar
+  - [ ] label tidak keluar layar
+  - [ ] subtitle tidak menutupi benda utama
+- **Gerbang 2:** user setuju storyboard.
+
+**Tahap C — Animasi + suara**
+- Gerak kamera di antara kunci storyboard, timing dari `kata.js`, SFX di jeda VO.
+- Cek nol error JS, lalu terbitkan pratinjau.
+- **Gerbang 3:** user menonton.
+
+## 6. Pekerjaan tertunda
+
+### 6.1 001 — ganti adegan `munchen` (1938, benteng diserahkan) — konsep A sudah dipilih user
+
+- Adegan baru di **meja perang**: peta Cekoslowakia dengan deretan pion bunker di sepanjang perbatasan.
+- Jalan cerita visual:
+  1. Garis perbatasan pada peta digunting.
+  2. Potongan peta berisi pion bunker digeser ke sisi seberang.
+  3. Pion bunker ikut terbawa.
+- Tanpa simbol, bendera, atau lambang apa pun.
+- Judul "1938 / Perjanjian München" tetap dipakai.
+- Opa boleh ada (topiknya tidak kelam) dan masuk/keluar sambil berjalan.
+- Kit meja: `SET_MEJA`, `mejaPanel`, dan pion ada di `scene.html` 001 (sumber `motion/kit/meja.js`, `motion/kit/tokoh.js`).
+- Adegan lama memakai `SET_BENTENG` + gerimis. Pengganti tetap di slot ADEGAN `munchen`, dengan `PAL_ADEGAN` diganti ke `meja`.
+
+### 6.2 002 — kerjakan ulang lewat alur baru
+
+Menurut user, aset dan kamera 002 "masih off semua" dan banyak objek keluar dari kamera.
+- **Buldoser:** sekarang masih primitif (kapsul + kotak).
+- **Tank dan meriam karet tiup:** sederhana. Boleh tetap terlihat seperti balon, tapi harus rapi dan bertekstur karet.
+- **Pesawat karet.**
+- **Truk pengeras suara:** sudah di-upgrade, cek ulang.
+- **Kamera semua adegan:** ikuti checklist §5 tahap B.
+
+### 6.3 Tank 001 lewat Forma (disarankan user)
+
+- Repo sudah punya jalur Forma:
+  - `tools/forma/kit-kendaraan.mjs` (pembangkit `.forma`)
+  - `tools/forma-build.mjs` (kompilasi: `FORMA=/path/forma node tools/forma-build.mjs [filter]`)
+  - hasil `.glb` di `assets/forma/`
+- Program Forma **belum terpasang** di container ini. Cara pasang menurut `tools/forma-build.mjs`: `cargo install --path crates/forma-cli` dari checkout `github.com/wrong-nebula/forma`, atau `npx forma-3d`. Belum dicoba.
+- Adegan motion-format belum punya pemuat GLB.
+  - Template hanya membawa `three.min.js` r128.
+  - Perlu menyertakan `GLTFLoader` r128 (lisensi MIT, dari paket npm `three@0.128.0`, `examples/js/loaders/GLTFLoader.js`).
+  - File `.glb` dimuat dari `assets/` proyek di dalam `SCENE.muat`.
+  - Pastikan `bangun-pub.py` ikut membundel `.glb`-nya (sekarang ia membundel audio dan JS).
+- Kendaraan berulang (tank, truk, jip, buldoser) paling layak dibuat di Forma.
+- Untuk tank, bagian yang bergerak (rantai, roda, kubah) tetap dibuat terpisah di kode, supaya bisa dianimasikan.
+
+### 6.4 Urutan batch berikutnya (satu episode per batch)
+
+| Batch | Episode |
+|---|---|
+| B2 | 003 → 013 → 020 |
+| B3 | 005 → 018 → 021 |
+| B4 | 009 → 011 → 017 |
+| B5 | 006 → 010 → 014 |
+| B6 | 015 → 016 → 004 |
+| B7 | 008 → 012 → 019 |
+| B8 | 022 → 023 |
+
+Jalankan satu episode, minta persetujuan user, baru lanjut ke episode berikutnya.
+
+### 6.5 Lain-lain
+
+- Remix SFX 007.
+- Perbarui `meta.json` 007.
+
+## 7. Pustaka aset (rencana)
+
+Tanda: ✅ sudah ada dan layak · 🟡 ada tapi perlu dinaikkan · ⬜ belum ada.
+
+**Berulang (bangun sekali, pakai di banyak episode)**
+
+| Aset | Dipakai di | Status |
+|---|---|---|
+| Meja perang + ruang Opa + pion kayu + peta kanvas | hampir semua | ✅ `motion/kit/meja.js`, `tokoh.js` |
+| Tokoh seri (Opa, perwira, ilmuwan, dll.) | semua | ✅ `engine/chars3d.js` |
+| Vegetasi halus: semak, poplar, pohon bulat, cemara, rumput | 001, 002, 006, 014, 015, 022 | ✅ `motion/kit/vegetasi.js` |
+| Kendaraan: panel membulat, roda ban+velg+baut, cat lapuk, paku keling | semua kendaraan | ✅ `motion/kit/kendaraan.js` |
+| Tank generik 1930–40-an | 001, 002, 015 | 🟡 Forma `tank` (pustaka batch 1, menunggu persetujuan); 001 tetap tank kode (rantai beranimasi) |
+| Truk militer generik 1940-an | 002, 006, 015, 016 | 🟡 Forma `truk` 6×6 berterpal (batch 1, menunggu persetujuan) |
+| Pikap / van 1960-an generik | 016 | 🟡 P4 darat: `pikap` (bak buka), `van` (mobil boks panel) |
+| Kapal perang / kargo baja (bukan kayu) | 005, 012, 018, 020 | 🟡 Forma `kapal-kargo` (batch 1) + `kapal-dazzle` (P8: cat dazzle 020 dipotong geometris, 4 warna) |
+| Kapal selam | 005, 018, 020, 023 | 🟡 Forma `kapal-selam` (batch 1) |
+| Pesawat baling-baling PD2 | 002, 010, 014, 018 | 🟡 Forma `pesawat` tempur sayap rendah (batch 1) |
+| Pesawat jet (bentuk generik per episode) | 009, 011, 017 | 🟡 P2 udara: `jet-siluman`, `jet-intai`, `jet-hitam`, `jet-tanker` (menunggu persetujuan) |
+| Pesawat penumpang 4 baling-baling 50-an | 011 | 🟡 P2 `pesawat-penumpang` |
+| Bom luncur berhidung kaca, ekranoplan | 014, 021 | 🟡 P2 `bom-luncur`, `ekranoplan` |
+| Helikopter + kapal patroli sungai | 004 | 🟡 heli P2 (`heli`, gugus pengeras suara); P3 `kapal-patroli` (4 corong pengeras suara) |
+| Kapal tambang bermenara + capit, kapal es + prototipe, derek pelabuhan, kapal roro, torpedo, periskop | 005, 016, 018, 020 | 🟡 P3 laut: `kapal-tambang`, `capit`, `kapal-es`, `prototipe-es`, `derek-pelabuhan`, `kapal-roro`, `torpedo`, `periskop` |
+| Laut + langit sinematik | 003, 005, 018, 020, 021 | ✅ dari template + 007 |
+| Pantai berpasir + punggung kerikil + laut dangkal, pondok pantai, tribun | 003, 005, 018, 021 | 🟡 003 (`tinggi()`, shader laut dangkal, Forma `pondok-pantai`/`tribun`) |
+| Barang kecil (peti, drum, karung pasir, jerigen) | banyak | ✅ `assets/forma/barang-*.glb` → `formaBarang('peti', …)` |
+| Bangunan/fasad | 010, 016, 019, 022, 023 | ✅ `assets/forma/fasad-*.glb` → `formaAktor('fasad-ceko', …)` |
+
+**Aset utama per episode**
+
+| Ep | Benda utama |
+|---|---|
+| 001 | landak baja Ceko, bunker beton, tank |
+| 002 | tank/meriam/pesawat karet tiup, truk pengeras suara, buldoser |
+| 003 | Panjandrum: dua roda 3 m + drum bahan peledak + roket, pantai |
+| 004 | kaset & pemutar, helikopter pengeras suara, hutan rimba |
+| 005 | kapal tambang palsu bermenara pipa, capit raksasa, bangkai kapal selam di dasar laut |
+| 006 | emu (kawanan), truk dengan senapan mesin generik, ladang gandum |
+| 008 | patung tembaga huruf S berlubang huruf, kardus arsip |
+| 009 | pesawat siluman berpanel datar (generik), pantulan radar |
+| 010 | kelelawar + tabung bom bersusun, pangkalan gurun yang terbakar |
+| 011 | pesawat mata-mata bersayap panjang di ketinggian senja |
+| 012 | map dokumen rahasia, meja rapat (topik sensitif: tanpa reka adegan teror) |
+| 013 | papan permainan generik (bukan tiruan desain Monopoly), peta sutra, kompas, gergaji kecil |
+| 014 | hidung bom luncur dengan 3 merpati + layar |
+| 015 | beruang + peti peluru, artileri, kapal angkut |
+| 016 | ayam beku, pikap & van generik, pelabuhan, kursi dicopot |
+| 017 | pesawat hitam supersonik generik, tetes bahan bakar, pesawat tanker |
+| 018 | balok paikrit vs es, kapal induk es raksasa, danau Kanada |
+| 019 | ukiran kayu elang berperisai (generik, bukan lambang resmi), alat sadap kecil |
+| 020 | kapal dicat dezel zig-zag, periskop, torpedo |
+| 021 | ekranoplan (bentuk generik), Laut Kaspia, foto satelit |
+| 022 | terowongan bawah tanah + kabel, gudang kedok |
+| 023 | barak kayu bocor, meja paranormal, gambar sketsa |
+
+### 7.1 Pustaka per kelompok (Des 2026, sesudah 003) — fokus user: sediakan aset semua episode dulu
+
+| Kelompok | Isi | Status |
+|---|---|---|
+| P2 udara | heli, jet siluman, jet intai, jet hitam, tanker, pesawat penumpang, bom luncur, ekranoplan | ✅ disetujui (user lanjut ke P3); slug `3cdb7c39-9664-4303-8c12-5dbdb7a9c005`; garis panel diperbaiki (cincin berongga) |
+| P3 laut | kapal patroli sungai, kapal tambang bermenara + capit, torpedo, periskop, kapal es/prototipe, derek pelabuhan, kapal roro | 🟡 lembar aset slug `ae78bcfd-290e-4a84-a89e-0ba40a8d5c86` (menunggu persetujuan); `tools/forma/kit-laut.mjs`, `motion/pustaka/uji-laut.js` + `glb-laut.txt`. Dazzle 020 → `kapal-dazzle` (P8, geometris) |
+| P4 darat | pikap & van 60-an, truk 1930-an + senapan mesin, tangki BBM, gudang radar berkubah, pagar perbatasan | 🟡 lembar aset slug `e5b9ae0f-80f7-43a4-bec0-f1c89d449f84` (menunggu persetujuan); `tools/forma/kit-darat.mjs`, `motion/pustaka/uji-darat.js` + `glb-darat.txt` |
+| P5 hewan | emu, merpati (berdiri/terbang), kelelawar (terbang + bom / tidur), ayam jago, ayam putih, ayam beku (beruang 015 ditahan) | 🟡 lembar aset slug `18902cdb-477f-4bd2-a9e6-d8f1beff7a60` (menunggu persetujuan); `tools/forma/kit-hewan.mjs`, `motion/pustaka/uji-hewan.js` + `glb-hewan.txt` |
+| P6 benda | pemutar pita, kaset, pengeras suara corong, patung S berhuruf, tabung bom kelelawar, hidung bom merpati, papan permainan, peta sutra, kompas kancing, gergaji, balok paikrit, balok es, ukiran elang, alat sadap, terowongan sadap, meja paranormal | 🟡 lembar aset slug `372fd7d5-a34f-4520-801e-1665a4b1c919` (menunggu persetujuan); `tools/forma/kit-benda.mjs`, `motion/pustaka/uji-benda.js` + `glb-benda.txt` |
+| P7 lingkungan | hutan rimba (004), dasar laut + bangkai (005), ladang gandum (006), pangkalan gurun terbakar (010), langit stratosfer senja (011), danau bersalju (018); Forma: kincir angin, rumah ladang, menara kontrol, hangar, dermaga kayu | 🟡 lembar aset slug `0f1639eb-684d-41ae-b0d3-7cebc40ca44b` (menunggu persetujuan); `motion/kit/lingkungan.js`, `tools/forma/kit-lingkungan.mjs`, `motion/pustaka/uji-lingkungan.js` + `glb-lingkungan.txt` |
+| P8 sisa | kapal kargo dicat dazzle (020), meriam lapangan (015), adegan pelabuhan + gudang pelabuhan (016), kursi van dicopot (016), map dokumen rahasia tertutup + terbuka (012); 022 gudang kedok = `gudang-radar` (P4); beruang 015 ditahan | 🟡 lembar aset slug `e81f94e6-1162-4b4d-88f0-265ae3b23fb2` (menunggu persetujuan); `tools/forma/kit-sisa.mjs`, `LING.pelabuhan()` di `motion/kit/lingkungan.js`, `motion/pustaka/uji-sisa.js` + `glb-sisa.txt` |
+
+**Standar detail (permintaan user, wajib):** kapal, pesawat, bangunan dibuat mirip aslinya dengan detail yang bisa dihitung
+(jendela, pelat/panel, ornamen, cerobong, tangga, pintu, antena, lampu, roda), bukan bentuk kotak.
+- Generator: `tools/forma/kit-udara.mjs` punya helper detail: `cincin` (garis panel melingkar), `tempel` (jendela/kaca mengikuti kulit),
+  `bingkai` (pintu/palka), `roda` (ban + velg = part `r_roda*`, kaki = `r_kaki`; sembunyikan saat terbang), `MERAH/HIJAU/PUTIH` (lampu navigasi).
+- Lembar uji: `GLB_UJI=motion/pustaka/glb-udara.txt UJI_JS=motion/pustaka/uji-udara.js motion/tools/uji-aset.sh 002-ghost-army forma`.
+- Pivot part yang tidak simetris (baling-baling 3 bilah) wajib lewat opsi `poros` (mis. `PENUMPANG_POROS`).
+- Warna Forma dibaca engine sebagai linear, jadi hex tampil lebih terang. Pencahayaan seri disetel untuk itu: tetap pakai `hex()`.
+  Hanya benda yang harus hitam pekat pakai nilai linear langsung (`[.011, .011, .013]`).
+- P3 laut: helper `lambung()` (loft garis air di sumbu z; bottom merah / boot hitam / hull / deck, sheer lewat profil samping),
+  `pagar`, `tangga`, `trap`, `rangka` (menara kisi → node lepas), `sekoci`, `jendX/jendY`. Kapal lunas di z = 0; turunkan sejauh sarat
+  (patroli 0,55 · tambang 9,5 · es 45 · prototipe 2,2 · roro 9,5 m). Poros part: `CAPIT_POROS`, `DEREK_POROS`, `RORO_POROS`.
+  Lembar studio: bidikan dekat mempersempit area bayangan (tepi lambung besar bergerigi kalau tidak).
+- Detail menempel kulit WAJIB berupa CANGKANG tipis (`kulit(+d) | cut(kulit(−t)) | intersect(kotak)`), bukan irisan padat
+  (`kulit | intersect(kotak)`). Irisan padat = cakram seukuran penampang → badan pesawat tampak seperti selongsong disambung-sambung
+  (keluhan user, sudah diperbaiki di `cincin`/`tempel`/`bingkai` + jendela tanker/penumpang). Garis panel cukup menonjol d ≈ 0,005.
+- P4 darat: `bodi()` (profil samping ∩ denah ∩ penampang), `tembusX/tembusY` (lubang jendela tembus), `rodaJari` (ban + velg + 10 jari),
+  `spakbor`. Kaca mobil = isi lubang jendela di bodi (`_B | intersect(_win)`), JANGAN cangkang rangka yang menimpa inti kaca
+  (permukaan berimpit → belang diagonal kuning-hitam). Poros: `PIKAP_POROS {bak}`, `TRUK30_POROS {bak}`, `SENAPAN_POROS {ayun}`;
+  dudukan senapan di truk = Forma (0; 1,3; 2,02) = engine (0; 2,02; −1,3). Pikap/van pakai `halus: 38`; truk, tangki, gudang `halus: 14`.
+- P5 hewan: badan = `loftZ` penampang elips → `ruas` (diarahkan p0→p1) atau `lengkung` (deform curve, leher), bulu = `helai` (kerucut pipih)
+  / `bilah` (bulu sayap/ekor), `sapu` (sweep: bulu sabit, ringan — deform curve pada benda panjang bikin GLB membengkak), `kerangka(ez, ey)`
+  untuk orientasi bebas (telinga kelelawar). Warna hewan ditulis sesuai warna asli lalu dikonversi sRGB → linear (pangkat 2,2) di `mat()`:
+  tanpa itu matahari seri (3,4) membuat abu-abu jadi putih dan coklat tua jadi krem. Poros: `EMU_POROS {leher, kakil, kakir}`,
+  `MERPATI_POROS {kepala}`, `MERPATI_TERBANG_POROS {sayapl, sayapr}`, `KELELAWAR_POROS {sayapl, sayapr}` (+ part `r_bom`), `AYAM_POROS {kepala}`
+  (ayam-putih = ×0,9). Hewan pakai `halus: 50`, `kotor` kecil (0–0,15). Ukuran 1:1: merpati/kelelawar/ayam kecil → di bidikan dekat
+  perbesar (`s`) supaya tidak menabrak bidang dekat kamera. emu.glb ±1 MB (±500 helai bulu) — satu GLB dipakai ulang untuk kawanan.
+- P6 benda: `kit-benda.mjs` memakai ulang alat bentuk hewan lewat `BENTUK` (ekspor `kit-hewan.mjs`). Warna benda pakai `mt()` (pangkat 1,8)
+  supaya krem/kertas tidak jadi putih polos. Material `glass` di engine = gelap & BUKAN tembus pandang → jangan dipakai menutup
+  jarum/meter/piringan (kompas, meter VU); pakai bingkai/bezel saja. Matahari studio menyinari dari arah −z engine: plakat yang
+  menghadap +z jadi gelap (backlit) → putar `ry ≈ π` dan bidik dari az ±195 (ukiran elang). Kantong rahasia papan = lubang terbuka di
+  panel tengah + tutup terangkat (bukan rongga tertutup petak). Poros: `PITA_POROS {gulunga, gulungb}`, `CORONG_POROS {corong}`
+  (part `r_corong_*`), `TABUNG_POROS {tutupl, tutupr}` (buka = rotasi z ∓1,25). patung-sandi.glb ±4,4 MB (768 huruf berlubang,
+  `decimate(0.12)` sudah batas bawah) — hanya untuk 008. Lembar studio: opsi `kamTetap: [[kamera],[lihat]]` di `BU` untuk bidikan dekat.
+- P7 lingkungan = kit engine `motion/kit/lingkungan.js` (satu blok, hanya `LING` yang keluar). Pasang: `uji-aset.sh … forma lingkungan`, lalu
+  `const E = LING.hutan()` (atau laut/ladang/gurun/danau/strato) → `S.add(E.grup)`, `pakaiPalet(E.pal)`; `E.h(x, z)` = tinggi tanah untuk menaruh
+  aset Forma. Palet baru di PALET: `rimba, dalam, gandum, gurun, salju, strato`. Lampu (sorot laut, api) ada di dalam grup → ikut tersembunyi.
+  Stratosfer: `kubah` dimatikan; kubah + bumi milik sendiri mengikuti kamera (onBeforeRender), bumi digambar sebagai latar (depthTest off) supaya
+  pesawat 1:1 tidak menembus bola bumi. Gurun: `E.api(x, z, s, benih)` = api 3 lidah + 36 asap + lampu titik; animasikan `LING.apiM.uniforms.uT`.
+  Pelajaran: `rakit()` membuang UV (pakai geometri sendiri untuk kartu bertekstur); kartu alfa dari kanvas → DataTexture warna penuh + alfa
+  terpisah (tepi tidak menghitam); kartu DoubleSide → kunci normal ke atas (sisi belakang jadi gelap kalau tidak); air `roughness` ≥ 0,2
+  (kilau matahari jadi bulatan putih). Kincir angin: `KINCIR_POROS {roda}` (rotasi z). Render SwiftShader 21 bidikan ±35 detik.
+- P8 sisa: `kapal-dazzle` = baris `MILITER['kapal-kargo']()` dengan `hull/bulwark/house/funnel` dipecah 4 warna lewat prisma pita miring
+  (`extrude2d` di bidang y-z, tembus x → corak sama kiri-kanan; ubah ruas/kemiringan/lebar di `kapalDazzle()`). Sarat 8,5 m seperti kapal-kargo.
+  `meriam-lapangan`: part `r_laras` (poros `MERIAM_POROS.laras = [0, 1.05, .05]`, elevasi = `rotation.x` NEGATIF). `kursi-van` 1,26 m (1:1),
+  `map-rahasia`/`map-terbuka` 0,235 × 0,31 m (perbesar `s` di adegan meja). Semua tanpa tulisan/lambang (kotak cap & papan nama kosong).
+  `LING.pelabuhan()` → `{grup, pal:'pelabuhan', lantai: 2.5, tepi: 0 (muka dermaga, laut di z > 0), x: [-200, 200], derekZ: -17, relZ, lampuZ, gudangZ: -70, mercu}`.
+  Penempatan di uji: gudang `ry = π/2` (pintu ke laut), derek `ry = 0` di `derekZ` (bum ke laut), roro `ry = π/2` y −9,5 z 17,5, kargo/dazzle
+  `ry = −π/2` y −8,5 z 10,6. Air pelabuhan tidak menerima bayangan (tepi bayangan bergerigi di bidang luas); bidik membelakangi matahari
+  (palet `arah` dari −x/−z) supaya tidak silau.
+- Kedalaman 24-bit: RT multisample template (three r128) tanpa depthTexture dapat renderbuffer DEPTH_COMPONENT16 → di adegan besar
+  (kapal 200 m, near 0,03) tutup dalam lambung menembus kulit luar jadi "anak tangga"/gigi gergaji di garis air, dan detail tipis
+  (kisi ventilasi, kabin derek) hilang. `motion/kit/forma.js` sekarang memasang `RT.depthTexture` UnsignedIntType (24-bit) saat dimuat —
+  ketelitian saja, efek layar tidak berubah. Episode tanpa kit forma yang punya objek besar: salin baris itu. Garis air (`boot`) di
+  `lambung()` kit-laut sekarang segaris dengan lambung (dulu 1,004× → tutup pita menonjol).
+
+Catatan merek dan desain: di episode yang menyebut produk (Monopoly, Volkswagen, Ford, Hughes Glomar, dan sejenisnya), **jangan menirukan desain atau logonya**. Pakai bentuk generik.
+
+## 8. Alat dan perintah (dari root repo, container cloud)
+
+```bash
+# skill: unzip zip milik user ke ~/.claude/skills/ (jangan commit)
+motion/tools/siapkan.sh 001-czech-hedgehog          # rakit output/mf/001-.../scene.html dari scene.ed + template
+export CHROME=$PWD/motion/tools/chrome-cloud.sh MF_PORT=9333 NO_PROXY=127.0.0.1,localhost no_proxy=127.0.0.1,localhost
+M=~/.claude/skills/motion-format/scripts/mf.py
+python3 $M cadangan output/mf/001-czech-hedgehog "catatan"           # selalu sebelum mengubah
+python3 $M rakit output/mf/001-czech-hedgehog
+python3 $M potret output/mf/001-czech-hedgehog --t 2,11,26           # lembar.jpg + .potret/NN.jpg ukuran penuh; "error halaman: tidak ada" = bersih
+python3 motion/tools/bangun-pub.py output/mf/001-czech-hedgehog /tmp/pub/001/index.html   # pratinjau mandiri + pemutar
+node motion/tools/sfx.mjs 001-czech-hedgehog /tmp/sfx.wav            # render SFX synth (lalu ffmpeg → mp3 128k)
+motion/tools/simpan.sh 001-czech-hedgehog                            # simpan balik ke motion/episodes/ sebelum commit
+```
+
+**Catatan teknis**
+- Folder `output/` di-gitignore. Yang tersimpan hanya `motion/episodes/*` dan `motion/kit/*`.
+- Kit di `motion/kit/` disisipkan **langsung** (salin-tempel) ke `scene.html`. Kalau kit diubah, sisipkan ulang ke tiap episode.
+- 002 dulu dirakit dari beberapa potongan lewat skrip sementara. Sekarang cukup edit `scene.html` hasil `siapkan.sh`, karena `scene.ed` sudah memuat versi akhirnya.
+- Inti mesin: `SCENE = {dur, frame(t), build(tl), audio, sub, muat}`. Semua gerak murni dari `t`. Acak pakai `rng(seed)`.
+- Nama inti yang dipakai mesin (jangan ditimpa): `q W8 SUB E label split seg AMAN W H lerp clamp nz rng hash mk kanvas $ A DUR P L sstep`.
+- `kt('kata', n)` = waktu kata ke-n dari `kata.js`. Prefiks `=` artinya cocok persis.
+- Resep sejarah-3d memakai:
+  - post-processing: HalfFloat RT → bloom → god-ray → shader AKHIR
+  - kabut tinggi `kabut()` dengan `uKd`/`uKh`
+  - `PALET` + `pakaiPalet`
+  - helper `inst()` (InstancedMesh), `gabung()`/`gabungV()` (gabung geometri; `gabungV` menjaga warna vertex)
+- Contoh tank bergerak (rantai beredar, roda berputar): `buatTank` + `jalanRantai` + `LINTAS_RANTAI` di 001.
+
+**Aset Forma di motion-format (pustaka, Des 2026)**
+- Forma: pakai paket npm `forma-3d` (WASM murni, tanpa dependensi). Pasang di luar repo, jangan commit:
+  `npm pack forma-3d && tar xzf forma-3d-*.tgz` → `FORMA=<folder>/package/bin/forma.mjs` (beri `chmod +x`).
+- Model baru ditulis sebagai generator: `tools/forma/kit-militer.mjs` (kapal-kargo, kapal-selam, tank, truk, pesawat).
+  `node tools/forma/kit-militer.mjs [kunci]` → `assets/forma/src/<kunci>.forma`, lalu `FORMA=… node tools/forma-build.mjs <kunci>` → `assets/forma/<kunci>.glb` + `qa/forma/<kunci>.png` (4 sisi).
+  File berpenanda `# forma: no-strict` (lambung tipis) dibangun tanpa `--strict`; bagian cacat tetap dilaporkan.
+- Pemakaian di episode: tulis kunci GLB di `motion/episodes/<EP>/glb.txt` (satu per baris). `siapkan.sh` lalu memanggil `motion/tools/glb-data.py`,
+  yang menulis `glb-data.js` (base64) + menyalin `motion/kit/vendor/GLTFLoader.js` (three r128, MIT) + menyisipkan tag script. `bangun-pub.py` ikut membundel keduanya.
+- Sisipkan kit `motion/kit/forma.js` ke `scene.html`, lalu `SCENE.muat` wajib menunggu `formaSiap()`.
+  `formaAktor(kunci, {pos, ry, s, induk, benih, kotor, halus, cat, tex, warna, lampu, poros, anak})`; part `r_<id>_*` → `g.userData.parts[id]`.
+  Tank: `poros: {kubah: [0, 2.0, .2], laras: [0, 2.38, 1.66]}, anak: {laras: 'kubah'}`. Roda: `formaGulir(g, meter, R)`.
+- `halus` (sudut lipat normal) untuk kit-militer = 14°. Sudut besar menyatukan normal di lipatan tajam → bayangan bergerigi.
+- Uji aset Forma di studio seri: `GLB_UJI=motion/pustaka/glb-uji.txt UJI_JS=motion/pustaka/uji-aset.js motion/tools/uji-aset.sh 002-ghost-army forma`.
+- Lembar aset pustaka batch 1 (artefak, privat): slug `b5b46594-5d7d-4cc6-b922-8e9d2c77caf4`.
+- Generator Forma sejarah: `tools/forma/kit-sejarah.mjs` (`panjandrum`, `panjandrum-3`, `tembok-atlantik`, `pondok-pantai`, `tribun`).
+  Panjandrum: part `r_roda{l,r,m}_*` + `r_drum_*`; di scene pakai `poros: {drum: [0, 1.54, 0]}` dan `anak` roda → drum.
+- Penanda kit di scene: tulis `/*@KIT forma*/` di `scene.html`. `siapkan.sh` mengisinya dari `motion/kit/forma.js`, `simpan.sh` melipatnya lagi
+  (`motion/tools/kit-sisip.py`), jadi isi kit bersama tidak ikut masuk `scene.ed`. 003 adalah episode pertama yang memakainya.
+- Arahan 003 (contoh pola untuk episode berikutnya):
+  - `BIDIKAN` = daftar `[mulai, fn(t) → {p, s, fov}]`, potongan keras di dalam adegan. Helper: `geser`, `ikutPJ`, `keArah`, `dT` (titik relatif pasir).
+  - Jalur benda bergerak = `jalanPJ({t0, x, z, v, naik, belok: [[t, ω]], henti})`, fungsi waktu murni. Asap, kabel, dan roket lepas dihitung ulang dari fungsi itu.
+- Gerak tokoh manual (bukan CozyClay): `engine/chars3d.js` pose menerima `jongkok` (0..1, tekuk lutut) dan `condong` (rad, badan maju),
+  default 0 jadi episode lama tidak berubah. Tiarap bertahap di `tokoh(k, P, J, t, {tiarap: t => 0..1})`: 0–.35 jongkok, .35–1 rebah ke depan.
+- Warna tokoh chars3d di three r128: hex material (matcap/toon) harus `convertSRGBToLinear()` di `mk` scene, kalau tidak warna baju
+  terangkat pucat/putih (mantel hitam jadi abu muda). Sudah di 003, 001 & 002 (Des 2026, disetujui user).
+- Varian warna tokoh tanpa ubah chars.js: `VAR('tourist', {coat: [...], stripes: ...})` di `DAFTAR_TOKOH` 003.
+- Matahari pagi template ada di sisi +x: bidikan dari +x ke arah roket nyala bikin silau. Ambil dari sisi −x.
+- Pelajaran framing 9:16: lebar pandang horizontal cuma ±25° (fov vertikal 40–44°). Bidikan lebar disusun vertikal (kamera tinggi, kedalaman jadi atas-bawah); benda samping lebih dari ±3 m pada jarak 13 m pasti keluar frame.
+
+## 9. Kalimat pembuka untuk sesi baru (salin ke chat)
+
+> Lanjut proyek Opa Jenderal versi motion-format. Baca `motion/SERAH-TERIMA.md` dan `motion/README.md` dulu, pasang skill motion-format dari zip milikku, lalu mulai §6.1 (ganti adegan munchen 001, konsep A) dan §6.2 (rework 002) pakai alur "aset dulu" di §5. Tunjukkan lembar aset ukuran penuh sebelum animasi.
