@@ -1,0 +1,2 @@
+resep: sejarah-3d
+template_sha256: c0900bede6dd4c46ea6e613bee2f205306590001a5a727718debabfc1b6fdb8f

@@ -77,7 +77,8 @@ Mengubah episode 001–023 seri *Opa Jenderal* ke gaya **Sejarah 3D Sinematik** 
 | 019 The Thing (Great Seal) | selesai: jalan Moskow siang/malam (fasad eropa, truk pemancar + antena, gelombang ke jendela & pantul), aula pelajar menyerahkan ukiran, ruang dubes (ukiran di dinding, detektor jarum diam, peralatan khusus 1952), meja sinar-X/baterai-kabel dicoret/garis waktu 7 tahun/e-money/THE THING; potret tanpa error, cmp SAMA | https://claude.ai/artifact/LYPQYjnmFG3uaJWXEZfcXi |
 | 020 Dazzle Camouflage | selesai: Atlantik 1917 (kapal dazzle, kapal selam + periskop naik, kargo kelabu, laut terbuka), studio Wilkinson (kuda-kuda + lukisan, meja putar model kelabu → dazzle), pandangan lingkar periskop, torpedo meleset di belakang buritan, armada dazzle; meja peta 8 kapal tenggelam/kuas + 3 pola/skema bidikan/laporan BELUM PASTI/zebra & singa; potret tanpa error, cmp SAMA | https://claude.ai/artifact/2czdgwp3F18WertMZaYrdi |
 | 021 Ekranoplan | selesai: Laut Kaspia (ekranoplan 92 m generik + huruf KM, semburan jejak, bantalan efek darat + garis aliran), dermaga (pesawat besar pembanding 92 m vs ±70 m, derek, gudang radar + berkas menyapu), biro Alekseyev (papan gambar + cetak biru), jatuh senja 1980 + tenggelam; meja foto satelit RAHASIA/timbangan 544 TON/3 kartu tebakan/papan selancar; kata-ep.py: token ejaan kosong dilebur; potret tanpa error, cmp SAMA | https://claude.ai/artifact/RgfNHLpsoVTAk85xUTqphT |
-| 022–023 (kecuali 015) | dikerjakan berurutan | mesin episode bersama `motion/kit/seri.js`; episode baru dirakit dari `ep.src` (lihat §5.1) |
+| 022 Terowongan Berlin | selesai: terowongan sadap (5 ruas Forma, ujung ruas tengah dipotong; penggali + muka galian, siluet merah, ruang sadap + denyut sinyal, tentara bersenter + wartawan berkilat), Berlin 1954 (rumah Barat/Timur, jalur + pagar perbatasan, menara jaga, kabel & garis terowongan 450 m tembus tanah, gudang radar), dok malam (truk + karung), ruang rekam (pemutar pita), rapat London (sorot ke Blake), dua kamar lubang dinding; meja penampang/map OPERASI GOLD RAHASIA-BOCOR/pita ASLI/sekop mini; potret tanpa error, cmp SAMA | https://claude.ai/artifact/VrHpRfUphE5T8Tahfv39HQ |
+| 023–023 (kecuali 015) | dikerjakan berurutan | mesin episode bersama `motion/kit/seri.js`; episode baru dirakit dari `ep.src` (lihat §5.1) |
 
 Pratinjau (artefak claude.ai, privat milik user):
 - 001: slug `f51d4728-e112-4379-99a3-57ce09d1c1a0`
@@ -100,6 +101,7 @@ Pratinjau (artefak claude.ai, privat milik user):
 - 019 pratinjau penuh: slug `9e3f7fe5-17c3-40b0-a771-d7ec001256f1`
 - 020 pratinjau penuh: slug `0d1fb01c-ccc3-4a59-95e9-ad755953ad9d`
 - 021 pratinjau penuh: slug `c7e4fab5-4599-4d00-9dba-4f46f431b086`
+- 022 pratinjau penuh: slug `e9a1b104-3ec1-4540-bab3-bfc3e59327b7`
 - 003 pratinjau Gerbang 3: slug `b667699b-2533-4f70-81ff-14b82d0d9d90` (SFX sintetis `sfx.mjs`, tanpa kredit ElevenLabs)
 
 Untuk menerbitkan ulang: `list_files` dulu untuk ambil versi, lalu `publish_files` dengan `as: index.html`.
