@@ -181,7 +181,8 @@ Tanda: ✅ sudah ada dan layak · 🟡 ada tapi perlu dinaikkan · ⬜ belum ada
 | Pesawat jet (bentuk generik per episode) | 009, 011, 017 | 🟡 P2 udara: `jet-siluman`, `jet-intai`, `jet-hitam`, `jet-tanker` (menunggu persetujuan) |
 | Pesawat penumpang 4 baling-baling 50-an | 011 | 🟡 P2 `pesawat-penumpang` |
 | Bom luncur berhidung kaca, ekranoplan | 014, 021 | 🟡 P2 `bom-luncur`, `ekranoplan` |
-| Helikopter + kapal patroli sungai | 004 | 🟡 heli P2 (`heli`, gugus pengeras suara); kapal patroli ⬜ (P3) |
+| Helikopter + kapal patroli sungai | 004 | 🟡 heli P2 (`heli`, gugus pengeras suara); P3 `kapal-patroli` (4 corong pengeras suara) |
+| Kapal tambang bermenara + capit, kapal es + prototipe, derek pelabuhan, kapal roro, torpedo, periskop | 005, 016, 018, 020 | 🟡 P3 laut: `kapal-tambang`, `capit`, `kapal-es`, `prototipe-es`, `derek-pelabuhan`, `kapal-roro`, `torpedo`, `periskop` |
 | Laut + langit sinematik | 003, 005, 018, 020, 021 | ✅ dari template + 007 |
 | Pantai berpasir + punggung kerikil + laut dangkal, pondok pantai, tribun | 003, 005, 018, 021 | 🟡 003 (`tinggi()`, shader laut dangkal, Forma `pondok-pantai`/`tribun`) |
 | Barang kecil (peti, drum, karung pasir, jerigen) | banyak | ✅ `assets/forma/barang-*.glb` → `formaBarang('peti', …)` |
@@ -218,8 +219,8 @@ Tanda: ✅ sudah ada dan layak · 🟡 ada tapi perlu dinaikkan · ⬜ belum ada
 
 | Kelompok | Isi | Status |
 |---|---|---|
-| P2 udara | heli, jet siluman, jet intai, jet hitam, tanker, pesawat penumpang, bom luncur, ekranoplan | 🟡 lembar aset slug `3cdb7c39-9664-4303-8c12-5dbdb7a9c005` (menunggu persetujuan) |
-| P3 laut | kapal patroli sungai, kapal tambang bermenara + capit, torpedo, periskop, kapal es/prototipe, derek pelabuhan | ⬜ |
+| P2 udara | heli, jet siluman, jet intai, jet hitam, tanker, pesawat penumpang, bom luncur, ekranoplan | ✅ disetujui (user lanjut ke P3); slug `3cdb7c39-9664-4303-8c12-5dbdb7a9c005`; garis panel diperbaiki (cincin berongga) |
+| P3 laut | kapal patroli sungai, kapal tambang bermenara + capit, torpedo, periskop, kapal es/prototipe, derek pelabuhan, kapal roro | 🟡 lembar aset slug `ae78bcfd-290e-4a84-a89e-0ba40a8d5c86` (menunggu persetujuan); `tools/forma/kit-laut.mjs`, `motion/pustaka/uji-laut.js` + `glb-laut.txt`. Dazzle 020 = tekstur cat di `kapal-kargo` (belum) |
 | P4 darat | pikap & van 60-an, truk 1930-an + senapan mesin, tangki BBM, gudang radar berkubah, pagar perbatasan | ⬜ |
 | P5 hewan | emu, kelelawar, merpati, ayam (beruang 015 ditahan) | ⬜ |
 | P6 benda | kaset & pengeras suara, patung S berhuruf, tabung bom kelelawar, papan permainan + peta sutra + kompas + gergaji, balok pykrete, ukiran kayu + alat sadap, terowongan + kabel, meja paranormal | ⬜ |
@@ -233,6 +234,10 @@ Tanda: ✅ sudah ada dan layak · 🟡 ada tapi perlu dinaikkan · ⬜ belum ada
 - Pivot part yang tidak simetris (baling-baling 3 bilah) wajib lewat opsi `poros` (mis. `PENUMPANG_POROS`).
 - Warna Forma dibaca engine sebagai linear, jadi hex tampil lebih terang. Pencahayaan seri disetel untuk itu: tetap pakai `hex()`.
   Hanya benda yang harus hitam pekat pakai nilai linear langsung (`[.011, .011, .013]`).
+- P3 laut: helper `lambung()` (loft garis air di sumbu z; bottom merah / boot hitam / hull / deck, sheer lewat profil samping),
+  `pagar`, `tangga`, `trap`, `rangka` (menara kisi → node lepas), `sekoci`, `jendX/jendY`. Kapal lunas di z = 0; turunkan sejauh sarat
+  (patroli 0,55 · tambang 9,5 · es 45 · prototipe 2,2 · roro 9,5 m). Poros part: `CAPIT_POROS`, `DEREK_POROS`, `RORO_POROS`.
+  Lembar studio: bidikan dekat mempersempit area bayangan (tepi lambung besar bergerigi kalau tidak).
 - Detail menempel kulit WAJIB berupa CANGKANG tipis (`kulit(+d) | cut(kulit(−t)) | intersect(kotak)`), bukan irisan padat
   (`kulit | intersect(kotak)`). Irisan padat = cakram seukuran penampang → badan pesawat tampak seperti selongsong disambung-sambung
   (keluhan user, sudah diperbaiki di `cincin`/`tempel`/`bingkai` + jendela tanker/penumpang). Garis panel cukup menonjol d ≈ 0,005.
