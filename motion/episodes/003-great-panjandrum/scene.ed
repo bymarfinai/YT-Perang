@@ -330,7 +330,11 @@ const MAP = new THREE.Group(); SET_MEJA.add(MAP);
 { const mSampul = mStd('#ffffff', .8, 0, {map: texMap}); const s = tambah(new THREE.BoxGeometry(.32, .004, .24), [mStd('#B89858', .85), mStd('#B89858', .85), mSampul, mStd('#B89858', .85), mStd('#B89858', .85), mStd('#B89858', .85)], 0, .006, 0, MAP);
   tambah(new THREE.BoxGeometry(.31, .006, .235), mStd('#efe8d8', .9), .004, .002, .003, MAP); tambah(new THREE.BoxGeometry(.09, .003, .025), mStd('#B89858', .85), -.08, .005, -.13, MAP); }
 const MEJA_ISI = [peta, MINI_PJ.akar, MOBIL, REMOT, MAP];
-const DAFTAR_TOKOH = {opa: ['host', 1.86, .62], turis1: ['tourist', 1.74, .9, SET_TURIS], turis2: ['lady', 1.66, .9, SET_TURIS], turis3: ['tourist', 1.62, .9, SET_TURIS], turis4: ['lady', 1.6, .9, SET_TURIS], turis5: ['tourist', 1.7, .9, SET_TURIS], turis6: ['lady', 1.64, .9, SET_TURIS], turis7: ['tourist', 1.68, .9, SET_TURIS], insinyur: ['engineer', 1.76, .9, DUNIA],
+const VAR = (b, o) => Object.assign({}, window.YTChars.LOOKS[b], o);
+const DAFTAR_TOKOH = {opa: ['host', 1.86, .62], turis1: [VAR('tourist', {coat: ['#5f8fbf', '#46719c'], stripes: '#f2efe6'}), 1.74, .9, SET_TURIS], turis2: ['lady', 1.66, .9, SET_TURIS],
+  turis3: [VAR('tourist', {coat: ['#c8704c', '#a35537'], stripes: '#f2e6c8'}), 1.62, .9, SET_TURIS], turis4: [VAR('lady', {coat: ['#6fa39a', '#52827a'], hatC: ['#2f5d57', '#1f413c']}), 1.6, .9, SET_TURIS],
+  turis5: [VAR('tourist', {coat: ['#d6ac4c', '#ad8a36'], stripes: '#6e3a24'}), 1.7, .9, SET_TURIS], turis6: [VAR('lady', {coat: ['#8f7fbf', '#70619c'], hatC: ['#4a3d78', '#332a56']}), 1.64, .9, SET_TURIS],
+  turis7: [VAR('tourist', {coat: ['#6f9460', '#557548'], stripes: '#efe8d2'}), 1.68, .9, SET_TURIS], insinyur: [VAR('engineer', {coat: ['#566a82', '#405067']}), 1.76, .9, DUNIA],
   laksamana: ['admiral', 1.8, .9, DUNIA], jenderal: ['officer', 1.78, .9, DUNIA], ilmuwan: ['scholar', 1.72, .9, DUNIA], juru: ['photog', 1.74, .9, DUNIA]};
 /* ============ [10b] KARAKTER SERI (engine chars3d + aturan motion-shorts-3d) ============ */
 const YC = window.YTChars;
@@ -341,6 +345,7 @@ const TOKOH = (() => {
       if (mt.map) { mt.map.encoding = THREE.sRGBEncoding; mt.map.needsUpdate = true; }
       if (mt.matcap) { mt.matcap.encoding = THREE.sRGBEncoding; mt.matcap.needsUpdate = true; }
       if (mt.isMeshBasicMaterial && mt.map) mt.color.copy(tint);
+      else if (mt.color && !mt.userData.lin) { mt.color.convertSRGBToLinear(); mt.userData.lin = 1; }   /* r128: hex chars3d = sRGB → linear, kalau tidak warna baju terangkat pucat */
       mt.needsUpdate = true; });
     c.root.visible = false; c.h = h; return c; };
   const T = {}; for (const k in DAFTAR_TOKOH) { const [look, h, dim, induk] = DAFTAR_TOKOH[k]; T[k] = mk(look, h, dim); (induk || SET_MEJA).add(T[k].root); }
@@ -397,10 +402,12 @@ const jalanPJ = o => t => { const T = clamp(t - o.t0, 0, 60), n = Math.ceil(T / 
     let w = 0; (o.belok || []).forEach(([tb, om]) => { if (tt >= tb) w = om; }); yaw += w * dt; x += Math.sin(yaw) * v * dt; z += Math.cos(yaw) * v * dt; d += v * dt; }
   return {x, z, yaw, guling: d / PJ_R, angkat: Math.max(0, rampY(z) - tinggi(x, z)), jarak: d}; };
 const pjTetap = (x, z, yaw = 0) => () => ({x, z, yaw, guling: 0, angkat: Math.max(0, rampY(z) - tinggi(x, z))});
+/* roda diganjal: roket nyala → berputar di tempat (naik ke 3 rad/s dalam .8 dtk) */
+const pjSpin = (x, z, yaw = 0) => t => { const u = t - kt('roket') - .1, w = 3; return Object.assign(pjTetap(x, z, yaw)(), {guling: u <= 0 ? 0 : u < .8 ? w * u * u / 1.6 : w * (u - .4)}); };
 const T_NYALA = kt('dinyalakan'), T_MATI = kt('mati'), T_DIIKAT = kt('diikat'), T_PUTUS = kt('putus'), T_LEPAS = kt('lepas'), T_HANCUR = kt('hancur');
 const JALAN = {
   hook: jalanPJ({t0: -1, x: -.4, z: -5, v: 3.2, naik: .2, belok: [[2.6, .75], [4.6, 0]]}),
-  rancang: pjTetap(0, 4, -.12), nama: pjTetap(0, 4, -.12), westward: pjTetap(0, PJ_Z0),
+  rancang: pjSpin(0, 4, -.12), nama: pjSpin(0, 4, -.12), westward: pjTetap(0, PJ_Z0),
   nyala: jalanPJ({t0: T_NYALA + .55, x: 0, z: PJ_Z0, v: 3.0, naik: 1.4, belok: [[T_MATI - .1, -.85], [T_MATI + 1.8, -.3]]}),
   kabel: jalanPJ({t0: T_DIIKAT + .3, x: 0, z: PJ_Z0, v: 4.2, naik: 1.2, belok: [[T_PUTUS + .2, .55]]}),
   demo: jalanPJ({t0: T_LEPAS - .5, x: 0, z: PJ_Z0, v: 3.6, naik: 1, belok: [[T_LEPAS + .9, .9], [T_LEPAS + 2.2, .05]], henti: T_HANCUR - 1.1, rem: 1.0})};

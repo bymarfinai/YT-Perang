@@ -266,6 +266,9 @@ motion/tools/simpan.sh 001-czech-hedgehog                            # simpan ba
   - Jalur benda bergerak = `jalanPJ({t0, x, z, v, naik, belok: [[t, ω]], henti})`, fungsi waktu murni. Asap, kabel, dan roket lepas dihitung ulang dari fungsi itu.
 - Gerak tokoh manual (bukan CozyClay): `engine/chars3d.js` pose menerima `jongkok` (0..1, tekuk lutut) dan `condong` (rad, badan maju),
   default 0 jadi episode lama tidak berubah. Tiarap bertahap di `tokoh(k, P, J, t, {tiarap: t => 0..1})`: 0–.35 jongkok, .35–1 rebah ke depan.
+- Warna tokoh chars3d di three r128: hex material (matcap/toon) harus `convertSRGBToLinear()` di `mk` scene, kalau tidak warna baju
+  terangkat pucat/putih (mantel hitam jadi abu muda). Sudah di 003; 001 & 002 belum (menunggu keputusan user).
+- Varian warna tokoh tanpa ubah chars.js: `VAR('tourist', {coat: [...], stripes: ...})` di `DAFTAR_TOKOH` 003.
 - Matahari pagi template ada di sisi +x: bidikan dari +x ke arah roket nyala bikin silau. Ambil dari sisi −x.
 - Pelajaran framing 9:16: lebar pandang horizontal cuma ±25° (fov vertikal 40–44°). Bidikan lebar disusun vertikal (kamera tinggi, kedalaman jadi atas-bawah); benda samping lebih dari ±3 m pada jarak 13 m pasti keluar frame.
 
