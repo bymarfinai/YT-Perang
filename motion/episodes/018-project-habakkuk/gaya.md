@@ -1,0 +1,15 @@
+# Lembar gaya — 018 Project Habakkuk
+- **Gaya:** Sejarah 3D Sinematik (motion-format), seri Opa Jenderal · konsep "kapal dari es": Atlantik mendung abu-biru, kantor ilmuwan, aula konferensi hangat, danau bersalju Kanada; kapal & pesawat GENERIK, tanpa bendera/lambang/tanda negara
+- **Rasio:** 9:16, subtitle per kata (Schibsted Grotesk 800, kata kunci biru es #8AD0F0)
+- **Palet:**
+  - Atlantik: langit #323E4E → cakrawala #AEB6BA, laut #14262E, puncak ombak #3A6A70, buih #E8ECEA
+  - danau: salju #A2ACBA, cemara #1E2A24, air terbuka #18222A
+  - aula & kantor: pijar #FFD6A0, kayu panel; meja Opa: pijar hangat
+  - es: biru #7FB4D0 bening; pykrete krem #9A9078 berbintik serbuk
+- **Font:** judul Gloock, subtitle & label Schibsted Grotesk 800
+- **Aset Forma:** kapal-es (600 m, 1:1) + 8 pesawat di dek, kapal-kargo ×3, kapal-selam, ruang-kantor-lebar + perabot, ruang-aula + meja rapat + kursi ×4 + lampu gantung, balok-es, balok-paikrit ×3, dermaga-kayu, prototipe-es, kapal-es mini
+- **Detail Three.js:** laut Gerstner + buih lambung, jejak torpedo, semburan air + asap + cahaya api, garis ukur 600 m; sketsa HABAKKUK, gelas es batu, pipa; panggung uji, pistol (laras, popor, pelatuk, 6 alur), kilat moncong, 46 keping es, 14 percikan, peluru memantul; meja: peta Atlantik 7 daratan + 3 lingkar jangkauan + celah arsir, 9 konvoi mini, 6 batang baja + label LANGKA, balok es retak 11 garis + palu, mangkuk + 7 bongkah + serbuk 40 butir + sendok, uji leleh + lampu + genangan, grafik biaya + pesawat mini + map DIBEKUKAN, rumah es batu (± 100 kubus, atap, pintu)
+- **Kamera:** rendah di atas ombak menyusuri dinding es; dari belakang menara kapal selam; bahu Mountbatten ke panggung; dekat keping es & percikan
+- **Cahaya:** mendung siang Atlantik; pijar kantor & aula; siang bersalju danau
+- **Tanda tangan gerak:** sesuatu dipukul/ditembak lalu es pecah vs pykrete utuh
+- **Beda dari 017:** dingin & biru es, laut terbuka; uji bahan, bukan kecepatan

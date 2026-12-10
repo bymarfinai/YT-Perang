@@ -73,7 +73,8 @@ Mengubah episode 001–023 seri *Opa Jenderal* ke gaya **Sejarah 3D Sinematik** 
 | 014 Project Pigeon | selesai: lab Skinner, hidung terpotong 3 merpati, vote 2 dari 3, museum; potret tanpa error, cmp SAMA | https://claude.ai/artifact/FJ8cfLe9zjYNA1N76yBat1 |
 | 016 Chicken Tax | selesai: pelabuhan + roro, peternak berspanduk, kantor 1963, pabrik van, penghancur kursi, sepatu bertali; potret tanpa error, cmp SAMA | https://claude.ai/artifact/3xy8GGNwwUwyiRe7mPuyTy |
 | 017 SR-71 Blackbird | selesai: landasan gurun bertetes + nampan, hangar berperancah, stratosfer (panas kulit, tanker, 6 rudal), meja titanium/panel merapat/JP-7/celana XXL; potret tanpa error, cmp SAMA | https://claude.ai/artifact/QmJ7MQAipRSqFRBsJxGBHJ |
-| 018–023 (kecuali 015) | dikerjakan berurutan | mesin episode bersama `motion/kit/seri.js`; episode baru dirakit dari `ep.src` (lihat §5.1) |
+| 018 Project Habakkuk | selesai: Atlantik (kapal es 600 m, konvoi ditorpedo kapal selam), kantor Pyke, aula Quebec (pistol, es pecah 46 keping, peluru memantul), danau Kanada + prototipe, meja peta celah/baja/palu/pykrete/uji leleh/rumah es; potret tanpa error, cmp SAMA | https://claude.ai/artifact/Jmra9ZgLTe7qx62WUnGXTX |
+| 019–023 (kecuali 015) | dikerjakan berurutan | mesin episode bersama `motion/kit/seri.js`; episode baru dirakit dari `ep.src` (lihat §5.1) |
 
 Pratinjau (artefak claude.ai, privat milik user):
 - 001: slug `f51d4728-e112-4379-99a3-57ce09d1c1a0`
@@ -92,6 +93,7 @@ Pratinjau (artefak claude.ai, privat milik user):
 - 014 pratinjau penuh: slug `73c44734-7fd0-4227-aeb7-2b3e94c9a262`
 - 016 pratinjau penuh: slug `1802c5e7-eff8-496e-bff2-bb4ebe21b8fc`
 - 017 pratinjau penuh: slug `c071758c-40ea-4448-a072-4d9b565a1b01`
+- 018 pratinjau penuh: slug `8feea1f3-f918-41db-bc06-b7df21872702`
 - 003 pratinjau Gerbang 3: slug `b667699b-2533-4f70-81ff-14b82d0d9d90` (SFX sintetis `sfx.mjs`, tanpa kredit ElevenLabs)
 
 Untuk menerbitkan ulang: `list_files` dulu untuk ambil versi, lalu `publish_files` dengan `as: index.html`.

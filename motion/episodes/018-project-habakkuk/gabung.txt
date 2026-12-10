@@ -1,0 +1,2 @@
+paikrit => pykrete
+Kebek => Quebec
