@@ -740,17 +740,25 @@ function gesturCC(C,st,t){const L=window.GERAK_LIB||{},shot=LASTR&&LASTR.shot?LA
   M.tl=t;M.key=JSON.stringify([tg,hd]);M.out={st:out,tor};return M.out}
 /* Opa (atau tokoh lain) memakai klip berjalan berakar (opa-masuk-kanan/kiri, opa-keluar-kanan/kiri): akar klip diputar ke arah kamera dari titik pijak.
    masuk: t<t0 → tidak terlihat; selesai → kembali ke putC3 biasa, arah hadap berputar halus ke kamera. keluar: t<t0 → putC3 biasa; selesai → hilang. */
-function putKlip(g,nama,t0,x,z,st,t,y){const C=g.userData.c3,D=(window.GERAK_LIB||{})[nama];if(!D){putC3(g,x,z,st,t,y);return}
-  const F=C._kf&&C._kf.n===nama?C._kf.f:(C._kf={n:nama,f:YTChars3D.clip(D)}).f,dur=(D.f.length-1)/(D.fps||24),tt=t-t0,masuk=nama.includes('masuk');
-  const camY=Math.atan2(camera.position.x-x,camera.position.z-z);
+function putKlip(g,nama0,t0,x,z,st,t,y,face){const rev=nama0.endsWith('<'),nama=rev?nama0.slice(0,-1):nama0,C=g.userData.c3,D=(window.GERAK_LIB||{})[nama];if(!D){putC3(g,x,z,st,t,y);return}
+  const F=C._kf&&C._kf.n===nama?C._kf.f:(C._kf={n:nama,f:YTChars3D.clip(D)}).f,dur=(D.f.length-1)/(D.fps||24),tt0=t-t0,masuk=nama.includes('masuk'),keluar=nama.includes('keluar');
+  // nama berakhiran '<' = klip 'sekali' diputar mundur (mis. 'duduk<' = berdiri dari kursi): sebelum t0 tertahan di pose akhir, sesudahnya berdiri biasa
+  if(rev&&tt0>dur){putC3(g,x,z,st,t,y);return}
+  const tt=rev?dur-Math.max(0,tt0):tt0;
+  const camY=face??(st&&st.face!==undefined?st.face:Math.atan2(camera.position.x-x,camera.position.z-z));
   if(masuk&&tt<0){g.visible=false;return}
   if(!masuk&&tt<0){putC3(g,x,z,st,t,y);return}
-  if(!masuk&&tt>dur){g.visible=false;return}
+  if(keluar&&tt>dur){g.visible=false;return}
   if(masuk&&tt>dur){const K=F(dur),k=Math.min(1,(tt-dur)/.6),e=k*k*(3-2*k);putC3(g,x,z,{...st,face:camY+K.yaw*(1-e)+(st&&st.look?st.look*.45*e:0)},t,y);return}
-  const K=F(tt),sk=C.skala,c=Math.cos(camY),s=Math.sin(camY),wx=x+(K.x*c+K.z*s)*sk,wz=z+(-K.x*s+K.z*c)*sk;
+  // aksi lain (tiarap, duduk, gali, …): klip 'sekali' ditahan di pose akhir; 'siklus'/'diam' diulang di tempat
+  const K=F(masuk||keluar||D.jenis==='sekali'?Math.min(tt,dur):((tt%dur)+dur)%dur),sk=C.skala,c=Math.cos(camY),s=Math.sin(camY),wx=x+(K.x*c+K.z*s)*sk,wz=z+(-K.x*s+K.z*c)*sk;
   g.visible=true;g.position.set(wx,y??0,wz);g.rotation.y=camY+K.yaw;const m=C.track(wx,wz,t);
   const s2={...(st||{}),blink:(st&&st.blink)??blinkAt(t+x)};delete s2.step;delete s2.bob;if(K.tangan.handL)s2.handL=K.tangan.handL;if(K.tangan.handR)s2.handR=K.tangan.handR;
   C.pose({t,ph:m.ph,vv:m.vv,q:0,ant:0,headYaw:Math.max(-.5,Math.min(.5,-K.yaw*.45)),clip:K,st:{...s2,look:0}})}
+/* posisiTangan(g,'duduk-tulis') → {y, maju, lebar}: tinggi tangan (m) & jarak ke depan dari titik pijak pada frame 0 klip, untuk menaruh meja/mesin ketik/peti.
+   Proporsi tokoh ≠ X Bot (lengan & badan besar, kaki pendek), jadi perabot diukur dari tangan tokoh, bukan dari skala kaki. Pose tokoh dikembalikan. */
+function posisiTangan(g,nama){const C=g.userData.c3,p0=g.position.clone(),r0=g.rotation.y,v0=g.visible;putKlip(g,nama,0,0,0,{},0,0,0);g.updateMatrixWorld(true);
+  const a=C.handPos(0),b=C.handPos(1),o={y:(a.y+b.y)/2,maju:(a.z+b.z)/2,lebar:Math.abs(a.x-b.x)};g.position.copy(p0);g.rotation.y=r0;g.visible=v0;C._kf=null;return o}
 function putC(c,x,z,st,t,y){if(c.userData&&c.userData.c3)return putC3(c,x,z,st,t,y);c.visible=true;c.position.set(x,y??0,z);billboardY(c);if(!y)shadowAt(x,z);if(st)redraw(c,{...st,blink:st.blink??blinkAt(t+x)})}
 function showC(card,on,pos,t,t0,base=1,st){card.visible=on;if(!on)return;card.position.copy(pos);billboardY(card);popCard(card,t,t0,base);if(st)redraw(card,st)}
 const HOSTST={point:{expr:'smirk',armL:[1.5,.1],handL:'point',armR:[.25,.2],handR:'baton',look:-1},worried:{expr:'worried',armL:[1.5,.1],handL:'point',armR:[.25,.2],handR:'baton',look:-1},

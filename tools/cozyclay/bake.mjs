@@ -62,6 +62,7 @@ const xbLeg = len(sub(P0[ix('LeftUpLeg')], P0[ix('LeftLeg')])) + len(sub(P0[ix('
 const hips0 = P0[ix('Hips')][1];
 // telapak chars3d = balok kaku → sudutnya dari garis pergelangan→ujung jari (Toe_End), bukan pangkal jari: saat tumit naik ujung tetap menapak
 const TOE = src.telapak === 'pangkal' ? 'ToeBase' : 'Toe_End';
+const HX0 = (() => { const u = sub(P0[ix('Spine')], P0[ix('Hips')]); return Math.atan2(u[2], u[1]); })();
 const footRest = (() => { const w = sub(P0[ix('Left' + TOE)], P0[ix('LeftFoot')]); return Math.atan2(-w[1], w[2]); })();
 
 const r3 = v => Math.round(v * 1000) / 1000;
@@ -73,11 +74,19 @@ function baris(W, RW, c) {
   // akar: proyeksi panggul ke lantai, diskalakan
   const ax = hp[0], az = hp[2], bob = hp[1] - hips0;                          // meter X Bot
   // hip: garis paha kiri-kanan dalam bingkai arah badan
-  const Mb = Ry(head), lh = mv(T(Mb), sub(p('LeftUpLeg'), p('RightUpLeg')));
+  // panggul: condong depan/belakang (hipX, dari garis Hips→Spine relatif pose dasar; perlu untuk tiarap/jongkok/duduk), lalu garis paha kiri-kanan
+  const Mb = Ry(head), up = mv(T(Mb), sub(p('Spine'), hp)), hx = Math.atan2(up[2], up[1]) - HX0;
+  const lh = mv(T(mm(Mb, Rx(hx))), sub(p('LeftUpLeg'), p('RightUpLeg')));
   const hy = Math.atan2(-lh[2], lh[0]), hz = Math.atan2(lh[1], Math.hypot(lh[0], lh[2]));
-  const Mh = mm(Mb, eXYZ(0, hy, hz));
+  const Mh = mm(Mb, eXYZ(hx, hy, hz));
+  const puntir = [];
   const kaki = [['RightUpLeg', 'RightLeg', 'RightFoot', 'Right' + TOE], ['LeftUpLeg', 'LeftLeg', 'LeftFoot', 'Left' + TOE]].map(([a, b, f, t]) => {
-    const u = nrm(mv(T(Mh), sub(p(b), p(a)))), [tx, tz] = hang(u), Mt = mm(Mh, eXYZ(tx, 0, tz));
+    const u = nrm(mv(T(Mh), sub(p(b), p(a)))), [tx0, tz0] = hang(u), Mt0 = mm(Mh, eXYZ(tx0, 0, tz0));
+    // muntir paha: engsel lutut rig kita cuma sumbu x paha → kalau lutut X Bot menekuk ke samping (merangkak, plank, duduk bersila),
+    // putar paha di porosnya dulu. Dipakai hanya bila lutut benar-benar menekuk (arah betis tak terdefinisi saat kaki lurus).
+    const v0 = nrm(mv(T(Mt0), sub(p(f), p(b)))), hz0 = Math.hypot(v0[0], v0[2]), wT = Math.max(0, Math.min(1, (hz0 - .03) / .08));
+    const tw = Math.max(-2.4, Math.min(2.4, Math.atan2(-v0[0], -v0[2]) * wT));
+    const [tx, ty, tz] = fromXYZ(mm(eXYZ(tx0, 0, tz0), Ry(tw))), Mt = mm(Mh, eXYZ(tx, ty, tz)); puntir.push(ty);
     const v = nrm(mv(T(Mt), sub(p(f), p(b)))), kn = Math.atan2(-v[2], -v[1]), Ms = mm(Mt, Rx(kn));
     const w = mv(T(Ms), sub(p(t), p(f))), ft = Math.atan2(-w[1], w[2]) - footRest;
     cek.push(Math.acos(Math.min(1, dot(nrm(mv(Ms, [0, -1, 0])), nrm(sub(p(f), p(b)))))));
@@ -96,7 +105,7 @@ function baris(W, RW, c) {
   const kep = [(c.head_pitch || 0) * D, (c.head_yaw || 0) * D, -(c.head_roll || 0) * D];
   // jarak bebas ujung jari X Bot di atas lantai (m): engine menjaga ujung sepatu tokoh (lebih panjang) setinggi ini saat mengayun
   const bebas = ['Right', 'Left'].map(s => Math.max(0, p(s + 'Toe_End')[1] - P0[ix(s + 'Toe_End')][1]));
-  return [ax, az, head, bob, hy, hz, ...kaki.flat(), ...tor, ...lengan.flat(), ...kep, ...bebas];
+  return [ax, az, head, bob, hy, hz, ...kaki.flat(), ...tor, ...lengan.flat(), ...kep, ...bebas, hx, ...puntir];
 }
 // kalibrasi kaki: di X Bot paha & betis tidak segaris walau lurus (lutut sedikit maju); rig kita segaris → kurangi sudut pose dasar
 const nCek = cek.length, REST = baris(sk.restWorldPos, sk.restWorldRot, {}); cek.length = nCek;
@@ -113,11 +122,12 @@ const dBob = (tinggi(berdiri[0] * (1 - LURUS), berdiri[2] * (1 - LURUS)) - tingg
 console.log(`sikap berdiri: paha ${berdiri[0].toFixed(3)}/${berdiri[4].toFixed(3)} lutut ${berdiri[2].toFixed(3)}/${berdiri[6].toFixed(3)} → diluruskan ${LURUS * 100}%, panggul +${(dBob * 100).toFixed(1)} cm`);
 for (const fr of res.out.frames) { const r = baris(fr.s.P, fr.s.R, fr.c); KAKI.forEach((j, q) => { r[j] -= REST[j] + LURUS * berdiri[q]; }); r[8] = Math.max(-.02, r[8]); r[12] = Math.max(-.02, r[12]); r[3] += dBob; out.push(r.map(r3)); }
 const maxErr = Math.max(...cek) / D;
+if (process.env.DEBUG_FK) cek.forEach((e, i) => { if (e / D > 5) console.log('FK', 'frame', Math.floor(i / 4), ['kakiR', 'kakiL', 'lenganR', 'lenganL'][i % 4], (e / D).toFixed(1)); });
 console.log(`cek FK: selisih arah ruas maks ${maxErr.toFixed(2)}°`);
 if (maxErr > 5) { console.error('retarget meleset (>5°)'); process.exit(1); }
 
 const KOLOM = ['x', 'z', 'yaw', 'bob', 'hipY', 'hipZ', 'kR_th', 'kR_ab', 'kR_kn', 'kR_ft', 'kL_th', 'kL_ab', 'kL_kn', 'kL_ft', 'torX', 'torY', 'torZ',
-  'lR_sx', 'lR_sz', 'lR_ex', 'lR_ez', 'lR_hx', 'lL_sx', 'lL_sz', 'lL_ex', 'lL_ez', 'lL_hx', 'kepX', 'kepY', 'kepZ', 'tR', 'tL'];
+  'lR_sx', 'lR_sz', 'lR_ex', 'lR_ez', 'lR_hx', 'lL_sx', 'lL_sz', 'lL_ex', 'lL_ez', 'lL_hx', 'kepX', 'kepY', 'kepZ', 'tR', 'tL', 'hipX', 'kR_tw', 'kL_tw'];
 const C = Object.fromEntries(KOLOM.map((k, i) => [k, i]));
 const wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
 let F = out, extra = {};
@@ -134,7 +144,8 @@ if (JENIS === 'siklus') {
 if (JENIS === 'diam') {
   // akar relatif rata-rata; ujung disambung ke awal (silang 1 dtk)
   const mx = F.reduce((a, r) => a + r[C.x], 0) / F.length, mz = F.reduce((a, r) => a + r[C.z], 0) / F.length, my = F.reduce((a, r) => a + r[C.yaw], 0) / F.length;
-  F = F.map(r => { const q = r.slice(); q[C.x] -= mx; q[C.z] -= mz; q[C.yaw] = wrap(q[C.yaw] - my); return q; });
+  const pusat = src.pusat !== false;   // pusat:false = akar tetap relatif titik pijak (gerak berulang sambil duduk/jongkok)
+  F = F.map(r => { const q = r.slice(); if (pusat) { q[C.x] -= mx; q[C.z] -= mz; } q[C.yaw] = wrap(q[C.yaw] - my); return q; });
   const X = Math.min(24, F.length >> 2), n = F.length;
   for (let i = 0; i < X; i++) { const k = (i + 1) / (X + 1), a = F[n - X + i], b = F[i]; F[n - X + i] = a.map((v, j) => v + (b[j] - v) * k * k * (3 - 2 * k)); }
   F = F.map(r => r.map(r3));

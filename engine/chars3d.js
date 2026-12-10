@@ -199,7 +199,8 @@
         const G = m.gerak, L = LIB(), v = G.v || 0, vXB = v / C.skala, j = G.jarak || 0;
         const wW = smooth((v - .04) / .3), cF = L.jalanCepat ? smooth((vXB - 1.25) / .4) : 0;
         let Kw = null;
-        if (wW > 0) { Kw = cycAt(L.jalan, j / (L.jalan.panjang * C.skala)); if (cF > 0) Kw = mixK(Kw, cycAt(L.jalanCepat, j / (L.jalanCepat.panjang * C.skala)), cF); }
+        if (wW > 0) { Kw = cycAt(L.jalan, j / (L.jalan.panjang * C.skala)); if (cF > 0) Kw = mixK(Kw, cycAt(L.jalanCepat, j / (L.jalanCepat.panjang * C.skala)), cF);
+          const cL = L.lari ? smooth((vXB - 3.1) / .5) : 0; if (cL > 0) Kw = mixK(Kw, cycAt(L.lari, j / (L.lari.panjang * C.skala)), cL); }   // > ±3,1 m/s X Bot (tokoh kaki pendek: ±1,3 m/s dunia) → lari kecil (badan condong, lengan menekuk)
         const Kd = L.diam ? loopAt(L.diam, t + (G.seed || 0)) : null;
         K = Kw && Kd ? mixK(Kd, Kw, wW) : (Kw || Kd);
         const restA = a => !a || (a[0] < .55 && a[1] < .6), rest = restA(st.armL) && restA(st.armR) && !st.fwdL && !st.fwdR;
@@ -208,8 +209,8 @@
       }
       if (K) {
         const bobPx = K.bob * C.skala / S;
-        C.hip.position.set(m.clip ? 0 : K.x * C.skala / S, yUp(HIP) + bobPx, m.clip ? 0 : K.z * C.skala / S); C.hip.rotation.set(0, K.hipY, K.hipZ);
-        [[K.kR_th, K.kR_ab, K.kR_kn, K.kR_ft], [K.kL_th, K.kL_ab, K.kL_kn, K.kL_ft]].forEach(([th, ab, kn, ft], i) => { const l = C.legs[i]; l.th.rotation.set(th, 0, ab); l.sh.rotation.x = kn; l.ft.rotation.x = ft; });
+        C.hip.position.set(m.clip ? 0 : K.x * C.skala / S, yUp(HIP) + bobPx, m.clip ? 0 : K.z * C.skala / S); C.hip.rotation.set(K.hipX || 0, K.hipY, K.hipZ);
+        [[K.kR_th, K.kR_ab, K.kR_kn, K.kR_ft, K.kR_tw], [K.kL_th, K.kL_ab, K.kL_kn, K.kL_ft, K.kL_tw]].forEach(([th, ab, kn, ft, tw], i) => { const l = C.legs[i]; l.th.rotation.set(th, tw || 0, ab); l.sh.rotation.x = kn; l.ft.rotation.x = ft; });
         // penjaga lantai: telapak chars3d lebih panjang dari X Bot → ujung/tumit bisa menukik ke bawah lantai saat mengayun.
         // Putar pergelangan secukupnya supaya ujung (0,-26,50) & tumit (0,-26,-22) tetap ≥ 4 px di atas tanah (ruang badan).
         // penapak: proporsi pinggul/kaki tokoh ≠ X Bot → pergelangan terendah dikembalikan ke tinggi diamnya (32 px), jadi kaki tumpu tidak tenggelam/melayang
@@ -227,7 +228,7 @@
       }
       if (m.torsoAdd) { C.torso.rotation.x += m.torsoAdd[0]; C.torso.rotation.y += m.torsoAdd[1]; C.torso.rotation.z += m.torsoAdd[2]; }
       // kepala menstabilkan diri: melawan putaran dada & panggul
-      C.head.rotation.set(-C.torso.rotation.x * .7 + Math.cos(2 * ph - .6) * .02 * vv + (K ? K.kepX * .6 : 0), -C.torso.rotation.y * .85 - C.hip.rotation.y * .6 + (m.headYaw || 0) + (K ? K.kepY * .6 : 0), -C.torso.rotation.z * .6 - q * .03 + (m.headTilt || 0) + (K ? K.kepZ * .6 : 0));
+      C.head.rotation.set(-C.torso.rotation.x * .7 + Math.cos(2 * ph - .6) * .02 * vv + (K ? K.kepX * .6 - (K.hipX || 0) * .95 : 0), -C.torso.rotation.y * .85 - C.hip.rotation.y * .6 + (m.headYaw || 0) + (K ? K.kepY * .6 : 0), -C.torso.rotation.z * .6 - q * .03 + (m.headTilt || 0) + (K ? K.kepZ * .6 : 0));
       // ---- gerak sekunder: ujung mantel, topi, lengan diam, syal/dasi/kacu ----
       const hemX = Math.sin(ph - 1.0) * 9 * vv + Math.sin(t * 1.7) * 1.2 * idle - (m.turnV || 0) * 6, hemZ = -10 * vv - q * 6 + Math.sin(2 * ph - 1.2) * 3 * vv;
       const thL = C.legs[0].th.rotation.x, thR = C.legs[1].th.rotation.x;
