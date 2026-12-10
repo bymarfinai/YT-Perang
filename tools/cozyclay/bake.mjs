@@ -2,12 +2,19 @@
 /* YT-Perang · panggang gerak tokoh dari CozyClay ke rig chars3d.
    CozyClay (github.com/HaD0Yun/CozyClay, AGPL-3.0) TIDAK disimpan di repo ini: clone sendiri, lalu
      COZYCLAY_DIR=/path/ke/cozyclay node tools/cozyclay/bake.mjs opa-masuk-tunjuk
-   Masukan : assets/gerak/src/<nama>.json  { tokoh, tinggi, tangan, spec (cozyclay.motion-spec.v1) }
-   Keluaran: assets/gerak/<nama>.json      sudut sendi chars3d per frame (24 fps) + posisi/arah akar
+   Masukan : assets/gerak/src/<nama>.json  { jenis, spec (cozyclay.motion-spec.v1), ambil?, jangkar?, tangan?, gestur? }
+   Keluaran: assets/gerak/<nama>.json      sudut sendi chars3d per frame (24 fps) + akar dalam METER X BOT
+             (engine menskalakan akar & ayunan panggul dengan panjang kaki tiap tokoh → satu klip untuk semua tokoh)
+   jenis:
+     sekali  klip utuh; akar absolut, atau digeser ke frame akhir/awal kalau jangkar = "akhir" | "awal" (Opa masuk/keluar; arah tidak diputar)
+     siklus  satu siklus jalan [ambil = [frame awal, panjang]]: akar dalam bingkai badan, maju linear dibuang → loop;
+             'panjang' = jarak maju per siklus (m X Bot), engine memutar fase dari jarak tempuh (telapak tidak meluncur)
+     diam    lapisan diam CozyClay (napas, geser berat badan, kepala) [ambil]; ujung disambung halus → loop
+     gestur  klip transisi lengan [ambil]; ditambah profil waktu bahu/siku/badan (0..1, boleh <0 / >1) untuk transisi pose
    Yang masuk repo hanya spec kita + hasil panggang (data), bukan kode CozyClay.
 
    Retarget: posisi dunia 65 tulang X Bot → sudut Euler XYZ rig chars3d
-     akar  : titik panggul di lantai × rasio kaki (kaki tokoh kita lebih pendek; langkah ikut diskalakan → tidak meluncur)
+     akar  : titik panggul di lantai (m X Bot; engine × panjang kaki tokoh / X Bot → langkah ikut skala, tidak meluncur)
      hip   : (0, yaw, roll) dari garis paha kiri-kanan, relatif arah badan (kanal yaw spec)
      kaki  : paha (x, 0, z) dari arah paha, lutut x, telapak x  (kaki[0] = kanan tokoh, k=-1)
      torso : (x, y, z) dari garis bahu + tulang belakang, relatif hip
@@ -28,6 +35,7 @@ const { motionScene } = await imp('src/motion3/scene.js');
 const { skeletonFor } = await imp('src/motion3/rigs/index.js');
 
 const src = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/gerak/src', nama + '.json'), 'utf8'));
+const JENIS = src.jenis || 'sekali';
 const sk = skeletonFor(src.rig || 'x-bot-tpose');
 const res = compileSpec(src.spec, { sk, scene: motionScene(src.objects || []) });
 const qa = res.qa;
@@ -48,32 +56,27 @@ const fromXYZ = M => { const y = Math.asin(Math.max(-1, Math.min(1, M[0][2]))); 
 const hang = u => { const z = Math.asin(Math.max(-1, Math.min(1, u[0]))); return [Math.atan2(-u[2], -u[1]), z]; };
 const D = Math.PI / 180;
 
-// ---------- rig chars3d (satuan kartu, lihat engine/chars3d.js) ----------
-const charsJs = fs.readFileSync(path.join(ROOT, 'engine/chars.js'), 'utf8'), iLook = charsJs.search(new RegExp(`\\n\\s*${src.tokoh}\\s*:\\s*\\{`));
-const coatM = iLook >= 0 && charsJs.slice(iLook).match(/coatLen:\s*(\d+)/);
-if (!coatM) { console.error(`tokoh '${src.tokoh}' tidak ada di engine/chars.js`); process.exit(1); }
-const GY = 820, HEM = +coatM[1], HIP = HEM - 12, legLen = ((GY - HIP) - 32) / 2;
-const S = src.tinggi / 840;
+// ---------- ukuran X Bot (engine menskalakan ke tiap tokoh: skala = 2·kaki_tokoh / xbLeg) ----------
 const P0 = sk.restWorldPos, ix = n => sk.index[n];
 const xbLeg = len(sub(P0[ix('LeftUpLeg')], P0[ix('LeftLeg')])) + len(sub(P0[ix('LeftLeg')], P0[ix('LeftFoot')]));
-const rasio = (2 * legLen * S) / xbLeg;                                       // meter X Bot → meter tokoh kita
 const hips0 = P0[ix('Hips')][1];
-const footRest = (() => { const w = sub(P0[ix('LeftToeBase')], P0[ix('LeftFoot')]); return Math.atan2(-w[1], w[2]); })();
-console.log(`rasio kaki ${rasio.toFixed(3)} (kaki tokoh ${(2 * legLen * S).toFixed(3)} m, X Bot ${xbLeg.toFixed(3)} m)`);
+// telapak chars3d = balok kaku → sudutnya dari garis pergelangan→ujung jari (Toe_End), bukan pangkal jari: saat tumit naik ujung tetap menapak
+const TOE = src.telapak === 'pangkal' ? 'ToeBase' : 'Toe_End';
+const footRest = (() => { const w = sub(P0[ix('Left' + TOE)], P0[ix('LeftFoot')]); return Math.atan2(-w[1], w[2]); })();
 
 const r3 = v => Math.round(v * 1000) / 1000;
 const out = [], cek = [];
-for (const fr of res.out.frames) {
-  const W = fr.s.P, p = n => W[ix(n)], c = fr.c;
+function baris(W, RW, c) {
+  const p = n => W[ix(n)];
   const head = (c.yaw || 0) * D;                                              // arah badan (kanal yaw)
   const hp = p('Hips');
   // akar: proyeksi panggul ke lantai, diskalakan
-  const ax = hp[0] * rasio, az = hp[2] * rasio, bob = (hp[1] - hips0) * rasio / S;
+  const ax = hp[0], az = hp[2], bob = hp[1] - hips0;                          // meter X Bot
   // hip: garis paha kiri-kanan dalam bingkai arah badan
   const Mb = Ry(head), lh = mv(T(Mb), sub(p('LeftUpLeg'), p('RightUpLeg')));
   const hy = Math.atan2(-lh[2], lh[0]), hz = Math.atan2(lh[1], Math.hypot(lh[0], lh[2]));
   const Mh = mm(Mb, eXYZ(0, hy, hz));
-  const kaki = [['RightUpLeg', 'RightLeg', 'RightFoot', 'RightToeBase'], ['LeftUpLeg', 'LeftLeg', 'LeftFoot', 'LeftToeBase']].map(([a, b, f, t]) => {
+  const kaki = [['RightUpLeg', 'RightLeg', 'RightFoot', 'Right' + TOE], ['LeftUpLeg', 'LeftLeg', 'LeftFoot', 'Left' + TOE]].map(([a, b, f, t]) => {
     const u = nrm(mv(T(Mh), sub(p(b), p(a)))), [tx, tz] = hang(u), Mt = mm(Mh, eXYZ(tx, 0, tz));
     const v = nrm(mv(T(Mt), sub(p(f), p(b)))), kn = Math.atan2(-v[2], -v[1]), Ms = mm(Mt, Rx(kn));
     const w = mv(T(Ms), sub(p(t), p(f))), ft = Math.atan2(-w[1], w[2]) - footRest;
@@ -81,7 +84,7 @@ for (const fr of res.out.frames) {
     return [tx, tz, kn, ft];
   });
   // torso: rotasi dunia Spine2 relatif pose diam (garis bahu tidak dipakai: ikut terangkat saat lengan naik → badan miring)
-  const Mtw = mm(fr.s.R[ix('Spine2')], T(sk.restWorldRot[ix('Spine2')])), tor = fromXYZ(mm(T(Mh), Mtw)), Mt = mm(Mh, eXYZ(...tor));
+  const Mtw = mm(RW[ix('Spine2')], T(sk.restWorldRot[ix('Spine2')])), tor = fromXYZ(mm(T(Mh), Mtw)), Mt = mm(Mh, eXYZ(...tor));
   const lengan = [['RightArm', 'RightForeArm', 'RightHand', 'RightHandMiddle1'], ['LeftArm', 'LeftForeArm', 'LeftHand', 'LeftHandMiddle1']].map(([a, b, h, m]) => {
     const u = nrm(mv(T(Mt), sub(p(b), p(a)))), [sx, sz] = hang(u), Ms = mm(Mt, eXYZ(sx, 0, sz));
     const v = nrm(mv(T(Ms), sub(p(h), p(b)))), [ex, ez] = hang(v), Me = mm(Ms, eXYZ(ex, 0, ez));
@@ -91,15 +94,69 @@ for (const fr of res.out.frames) {
   });
   // kepala: kanal head_* relatif dada (dipakai lembut; wajah = gambar, engine tetap membatasi ke kamera)
   const kep = [(c.head_pitch || 0) * D, (c.head_yaw || 0) * D, -(c.head_roll || 0) * D];
-  out.push([ax, az, head, bob, hy, hz, ...kaki.flat(), ...tor, ...lengan.flat(), ...kep].map(r3));
+  // jarak bebas ujung jari X Bot di atas lantai (m): engine menjaga ujung sepatu tokoh (lebih panjang) setinggi ini saat mengayun
+  const bebas = ['Right', 'Left'].map(s => Math.max(0, p(s + 'Toe_End')[1] - P0[ix(s + 'Toe_End')][1]));
+  return [ax, az, head, bob, hy, hz, ...kaki.flat(), ...tor, ...lengan.flat(), ...kep, ...bebas];
 }
+// kalibrasi kaki: di X Bot paha & betis tidak segaris walau lurus (lutut sedikit maju); rig kita segaris → kurangi sudut pose dasar
+const nCek = cek.length, REST = baris(sk.restWorldPos, sk.restWorldRot, {}); cek.length = nCek;
+const KAKI = [6, 7, 8, 9, 10, 11, 12, 13];
+console.log('kalibrasi kaki (pose dasar X Bot):', KAKI.map(j => REST[j].toFixed(3)).join(' '));
+// sikap berdiri X Bot di CozyClay berlutut lentur (±12°); kaki tokoh kita kurus & lurus → kesannya jongkok.
+// Kurangi LURUS × rata-rata sikap berdiri (konstan → telapak yang menapak tidak ikut bergeser) dan naikkan panggul sebesar selisih tinggi kaki.
+const LURUS = src.lurus ?? .7;
+const berdiri = (() => { const r0 = compileSpec({ schema: 'cozyclay.motion-spec.v1', fps: 24, frames: 30, idle: false, use: [{ skill: 'standIdle', f0: 0, args: { at: [0, 0], heading: 0 } }] }, { sk, scene: motionScene([]) });
+  const n = cek.length, r = baris(r0.out.frames[10].s.P, r0.out.frames[10].s.R, r0.out.frames[10].c); cek.length = n; return KAKI.map(j => r[j] - REST[j]); })();
+const L1 = len(sub(P0[ix('LeftUpLeg')], P0[ix('LeftLeg')])), L2 = len(sub(P0[ix('LeftLeg')], P0[ix('LeftFoot')]));
+const tinggi = (th, kn) => L1 * Math.cos(th) + L2 * Math.cos(th + kn);
+const dBob = (tinggi(berdiri[0] * (1 - LURUS), berdiri[2] * (1 - LURUS)) - tinggi(berdiri[0], berdiri[2]) + tinggi(berdiri[4] * (1 - LURUS), berdiri[6] * (1 - LURUS)) - tinggi(berdiri[4], berdiri[6])) / 2;
+console.log(`sikap berdiri: paha ${berdiri[0].toFixed(3)}/${berdiri[4].toFixed(3)} lutut ${berdiri[2].toFixed(3)}/${berdiri[6].toFixed(3)} → diluruskan ${LURUS * 100}%, panggul +${(dBob * 100).toFixed(1)} cm`);
+for (const fr of res.out.frames) { const r = baris(fr.s.P, fr.s.R, fr.c); KAKI.forEach((j, q) => { r[j] -= REST[j] + LURUS * berdiri[q]; }); r[8] = Math.max(-.02, r[8]); r[12] = Math.max(-.02, r[12]); r[3] += dBob; out.push(r.map(r3)); }
 const maxErr = Math.max(...cek) / D;
 console.log(`cek FK: selisih arah ruas maks ${maxErr.toFixed(2)}°`);
 if (maxErr > 5) { console.error('retarget meleset (>5°)'); process.exit(1); }
 
 const KOLOM = ['x', 'z', 'yaw', 'bob', 'hipY', 'hipZ', 'kR_th', 'kR_ab', 'kR_kn', 'kR_ft', 'kL_th', 'kL_ab', 'kL_kn', 'kL_ft', 'torX', 'torY', 'torZ',
-  'lR_sx', 'lR_sz', 'lR_ex', 'lR_ez', 'lR_hx', 'lL_sx', 'lL_sz', 'lL_ex', 'lL_ez', 'lL_hx', 'kepX', 'kepY', 'kepZ'];
-const hasil = { nama, sumber: 'CozyClay motion3 (AGPL-3.0, dijalankan lokal; hanya data hasil disimpan)', tokoh: src.tokoh, tinggi: src.tinggi, fps: res.out.fps, rasio: r3(rasio),
-  qa: { ok: qa.ok, total: qa.total ?? 0 }, tangan: src.tangan || {}, kolom: KOLOM, f: out };
+  'lR_sx', 'lR_sz', 'lR_ex', 'lR_ez', 'lR_hx', 'lL_sx', 'lL_sz', 'lL_ex', 'lL_ez', 'lL_hx', 'kepX', 'kepY', 'kepZ', 'tR', 'tL'];
+const C = Object.fromEntries(KOLOM.map((k, i) => [k, i]));
+const wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
+let F = out, extra = {};
+if (src.ambil) { const [a, n] = src.ambil; if (a + n > out.length) { console.error(`ambil [${a}, ${n}] melewati ${out.length} frame`); process.exit(1); } F = out.slice(a, a + n + (JENIS === 'siklus' ? 1 : 0)); }
+if (JENIS === 'siklus') {
+  // bingkai badan di awal siklus; maju linear dibuang supaya akhir siklus = awal siklus berikutnya
+  const h0 = F[0][C.yaw], [x0, z0] = [F[0][C.x], F[0][C.z]], loc = r => { const dx = r[C.x] - x0, dz = r[C.z] - z0; return [dx * Math.cos(h0) - dz * Math.sin(h0), dx * Math.sin(h0) + dz * Math.cos(h0)]; };
+  const n = F.length - 1, maju = loc(F[n])[1], samping = loc(F[n])[0];
+  F = F.map((r, i) => { const [lx, lz] = loc(r), q = r.slice(); q[C.x] = lx - samping * i / n; q[C.z] = lz - maju * i / n; q[C.yaw] = wrap(r[C.yaw] - h0); return q; });
+  const sambung = Math.max(...F[0].map((v, j) => j === C.z ? 0 : Math.abs(v - F[n][j]))) / D;
+  console.log(`siklus ${n} frame, maju ${maju.toFixed(3)} m X Bot (${(maju / n * 24).toFixed(2)} m/s), selisih sambungan maks ${sambung.toFixed(2)}°`);
+  F = F.slice(0, n); extra = { panjang: r3(maju) };
+}
+if (JENIS === 'diam') {
+  // akar relatif rata-rata; ujung disambung ke awal (silang 1 dtk)
+  const mx = F.reduce((a, r) => a + r[C.x], 0) / F.length, mz = F.reduce((a, r) => a + r[C.z], 0) / F.length, my = F.reduce((a, r) => a + r[C.yaw], 0) / F.length;
+  F = F.map(r => { const q = r.slice(); q[C.x] -= mx; q[C.z] -= mz; q[C.yaw] = wrap(q[C.yaw] - my); return q; });
+  const X = Math.min(24, F.length >> 2), n = F.length;
+  for (let i = 0; i < X; i++) { const k = (i + 1) / (X + 1), a = F[n - X + i], b = F[i]; F[n - X + i] = a.map((v, j) => v + (b[j] - v) * k * k * (3 - 2 * k)); }
+  F = F.map(r => r.map(r3));
+}
+if (src.jangkar === 'akhir' || src.jangkar === 'awal') {
+  // akar digeser (tidak diputar) supaya frame jangkar di (0,0): arah tetap relatif kamera (+z = ke kamera), jalur menyerong tetap
+  const R0 = src.jangkar === 'akhir' ? F[F.length - 1] : F[0], x0 = R0[C.x], z0 = R0[C.z];
+  F = F.map(r => { const q = r.slice(); q[C.x] = r3(r[C.x] - x0); q[C.z] = r3(r[C.z] - z0); return q; });
+}
+if (JENIS === 'gestur') {
+  // profil waktu: kemajuan arah lengan atas (bahu), lengan bawah (siku) dan badan dari pose awal ke pose akhir, per frame
+  const side = src.gestur?.sisi === 'L' ? 'lL' : 'lR', n = F.length - 1;
+  const dirU = r => { const [sx, sz] = [r[C[side + '_sx']], r[C[side + '_sz']]]; return [Math.sin(sz), -Math.cos(sz) * Math.cos(sx), -Math.cos(sz) * Math.sin(sx)]; };
+  const ang = (a, b) => Math.acos(Math.max(-1, Math.min(1, dot(a, b))));
+  const proj = (d, a, b) => { const tot = ang(a, b) || 1e-6, da = ang(d, a), db = ang(d, b); return (db > tot && da < db ? -da : da) / tot; };   // <0 ancang-ancang, >1 lewat
+  const u0 = dirU(F[0]), u1 = dirU(F[n]);
+  const prog = (j, a, b) => F.map(r => r3(Math.abs(b - a) < 1e-4 ? 1 : (r[j] - a) / (b - a)));
+  extra = { profil: { bahu: F.map(r => r3(proj(dirU(r), u0, u1))), siku: prog(C[side + '_ex'], F[0][C[side + '_ex']], F[n][C[side + '_ex']]),
+    badan: ['torX', 'torY', 'torZ'].map(k => F.map(r => r3(r[C[k]] - F[0][C[k]]))), sisi: side, besar: r3(ang(u0, u1)) } };
+  console.log(`gestur ${n} frame, lengan bergerak ${(ang(u0, u1) / D).toFixed(0)}°, puncak badan ${Math.max(...extra.profil.badan.flat().map(Math.abs)).toFixed(3)} rad`);
+}
+const hasil = { nama, jenis: JENIS, sumber: 'CozyClay motion3 (AGPL-3.0, dijalankan lokal; hanya data hasil disimpan)', satuan: 'akar & bob: meter X Bot', xbLeg: r3(xbLeg), fps: res.out.fps,
+  qa: { ok: qa.ok, total: qa.total ?? 0 }, ...extra, tangan: src.tangan || {}, kolom: KOLOM, f: F };
 fs.writeFileSync(path.join(ROOT, 'assets/gerak', nama + '.json'), JSON.stringify(hasil).replace(/\],\[/g, '],\n['));
-console.log(`tulis assets/gerak/${nama}.json (${out.length} frame)`);
+console.log(`tulis assets/gerak/${nama}.json (${F.length} frame)`);

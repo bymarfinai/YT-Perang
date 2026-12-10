@@ -7,14 +7,45 @@ Yang disimpan hanya spec gerak kita (`assets/gerak/src/*.json`) dan hasil pangga
 
 ```bash
 git clone --depth 1 https://github.com/HaD0Yun/CozyClay /home/user/had0yun/cozyclay   # sekali per container
-COZYCLAY_DIR=/home/user/had0yun/cozyclay node tools/cozyclay/bake.mjs opa-masuk-tunjuk  # spec → compile + QA CozyClay → retarget
-node tools/cozyclay/banding.mjs opa-masuk-tunjuk                                       # dist/gerak-banding-*.html (lama | CozyClay)
+node tools/cozyclay/bake.mjs jalan          # spec → compile + QA CozyClay → retarget ke rig chars3d (COZYCLAY_DIR bisa diganti)
+node tools/cozyclay/galeri.mjs              # dist/gerak-galeri.html: lama | CozyClay, 4 bagian (jalan, diam, gestur, Opa masuk/keluar)
 ```
 
 - `bake.mjs` berhenti kalau QA CozyClay (POP/SLIDE/FLOAT/REACH/…) belum bersih. Ikuti `hint` yang dicetak, lalu ubah spec.
 - Retarget: posisi 65 tulang X Bot diubah jadi sudut Euler rig `engine/chars3d.js`. Cek FK ulang dengan selisih arah ruas ≤ 5°.
-  Akar diskalakan dengan rasio panjang kaki (Opa 0,53 m vs X Bot 0,89 m), jadi telapak tidak meluncur.
-- Arah jalan harus tetap dalam ±0,62 rad dari kamera, karena wajah berupa gambar dan engine membatasi arah hadap. Di luar batas itu telapak akan meluncur.
-- Spec: `spec` = `cozyclay.motion-spec.v1`. Jalankan `node describe` CozyClay untuk melihat kanal (`hand_r`, `elbow_r`, `armw_r`, …).
-  `tangan` = bentuk tangan per frame (`handL`/`handR` engine; `handL` = tangan kanan tokoh = kiri layar).
-- Di engine: `YTChars3D.clip(data)` → `K = f(t)`, lalu `C.pose({..., clip: K})`. Tanpa `clip`, episode lama tidak berubah (gerbang 001 tetap 4/4).
+  Kaki dikalibrasi ke pose dasar X Bot, lalu sikap berdiri diluruskan 70% (`lurus`), karena kaki tokoh kita kurus dan lurus.
+  Sudut telapak diambil dari garis pergelangan→ujung jari (`Toe_End`), karena telapak tokoh berupa balok kaku.
+- Satuan klip = **meter X Bot**. Engine menskalakan per tokoh dengan `C.skala = 2·kaki_tokoh / 0,889`, jadi satu klip cocok untuk semua tokoh.
+
+## Pustaka (`assets/gerak/*.json`, dipasang build sebagai `window.GERAK_LIB`)
+
+| klip | jenis | dipakai untuk |
+|---|---|---|
+| `jalan`, `jalan-cepat` | siklus | semua tokoh berjalan. Fase dihitung dari jarak tempuh (telapak menapak di kecepatan berapa pun). Di atas ±1,3 m/s X Bot otomatis pindah ke jalan cepat |
+| `diam` | diam | berdiri: napas dan pindah tumpuan. Tiap tokoh punya fase sendiri (`C.seed`) |
+| `g-tunjuk`, `g-buka`, `g-kepal`, `g-dua-naik`, `g-kepala`, `g-turun` | gestur | profil waktu perpindahan pose lengan (bahu dulu, siku menyusul, badan ikut) |
+| `opa-masuk-kanan/kiri`, `opa-keluar-kanan/kiri` | sekali | Opa (atau tokoh lain) berjalan masuk ke titik pijak / keluar dari titik pijak |
+
+`opa-masuk-tunjuk` adalah klip uji pertama dan tidak masuk pustaka.
+
+## Menyalakan per episode
+
+Tulis `window.GERAK_CC=true;` di blok `//@@SET` `story.js`. Baris di luar SET dibuang saat build. Tanpa flag ini episode tidak berubah sama sekali.
+
+- **Jalan dan diam**: otomatis lewat `putC3`. Lengan ikut klip hanya saat lengan episode sedang diam (tidak sedang berpose).
+- **Gestur**: otomatis (`gesturCC`). Pose akhir tetap persis yang ditulis episode, hanya perpindahannya yang memakai profil CozyClay.
+  Lonjakan > 0,3 rad dalam satu frame dianggap transisi. Transisi di-reset tiap ganti shot atau saat waktu melompat.
+- **Opa masuk/keluar**: ganti `putC3(g,x,z,st,t)` dengan `putKlip(g,'opa-masuk-kanan',t0,x,z,st,t)` (atau `opa-keluar-kiri`, dst.).
+  Untuk `masuk`: sebelum `t0` tidak terlihat, dan setelah klip selesai arah hadap berputar halus ke kamera.
+  Untuk `keluar`: sebelum `t0` tokoh berdiri biasa, dan setelah klip selesai tokoh hilang.
+
+## Penjaga di engine (hanya jalur klip)
+
+- **Penapak**: pinggul digeser supaya pergelangan kaki terendah tetap di tinggi diamnya, karena proporsi pinggul/kaki tokoh berbeda dari X Bot.
+- **Lantai**: ujung dan tumit sepatu tidak boleh di bawah lantai. Saat mengayun, ujung sepatu dijaga setinggi ujung jari X Bot (kolom `tR`/`tL`), karena sepatu tokoh ±1,7× lebih panjang.
+
+## Batas
+
+- Arah jalan harus tetap dalam ±0,62 rad dari kamera, karena wajah berupa gambar dan engine membatasi arah hadap. Lintasan yang menyerong aman.
+- CozyClay tidak punya gaya lari. Adegan `run`/`march` (006, 015, 016) tetap memakai jalan cepat.
+- Lengan bawah tidak bisa memuntir. Hewan dan `crowd3D` (salinan beku) tidak tercakup.
