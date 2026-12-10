@@ -1,0 +1,145 @@
+{
+ "nama": "g-dua-naik",
+ "jenis": "gestur",
+ "catatan": "Dua tangan naik (kaget/heboh): cepat, badan sedikit mundur, mengendap.",
+ "ambil": [
+  6,
+  32
+ ],
+ "gestur": {
+  "sisi": "R"
+ },
+ "spec": {
+  "schema": "cozyclay.motion-spec.v1",
+  "fps": 24,
+  "frames": 46,
+  "use": [
+   {
+    "skill": "standIdle",
+    "f0": 0,
+    "args": {
+     "at": [
+      0,
+      0
+     ],
+     "heading": 0
+    }
+   }
+  ],
+  "keys": [
+   {
+    "f": 6,
+    "set": {
+     "armw_r": 0,
+     "armw_l": 0
+    }
+   },
+   {
+    "f": 10,
+    "set": {
+     "armw_r": 1,
+     "armw_l": 1,
+     "hand_r": [
+      -0.28,
+      0.9,
+      -0.05
+     ],
+     "hand_l": [
+      0.28,
+      0.9,
+      -0.05
+     ],
+     "elbow_r": [
+      -1,
+      0,
+      -0.1
+     ],
+     "elbow_l": [
+      1,
+      0,
+      -0.1
+     ]
+    }
+   },
+   {
+    "f": 14,
+    "set": {
+     "hand_r": [
+      -0.31,
+      1.1,
+      -0.03
+     ],
+     "hand_l": [
+      0.31,
+      1.1,
+      -0.03
+     ]
+    }
+   },
+   {
+    "f": 19,
+    "set": {
+     "hand_r": [
+      -0.37,
+      1.62,
+      0.0
+     ],
+     "hand_l": [
+      0.37,
+      1.62,
+      0.0
+     ]
+    }
+   },
+   {
+    "f": 23,
+    "set": {
+     "hand_r": [
+      -0.41,
+      1.93,
+      -0.01
+     ],
+     "hand_l": [
+      0.41,
+      1.93,
+      -0.01
+     ],
+     "spine_pitch": -6,
+     "head_pitch": -4
+    }
+   },
+   {
+    "f": 30,
+    "set": {
+     "hand_r": [
+      -0.4,
+      1.9,
+      -0.02
+     ],
+     "hand_l": [
+      0.4,
+      1.9,
+      -0.02
+     ],
+     "spine_pitch": -3,
+     "head_pitch": -2
+    }
+   },
+   {
+    "f": 38,
+    "set": {
+     "hand_r": [
+      -0.4,
+      1.905,
+      -0.02
+     ],
+     "hand_l": [
+      0.4,
+      1.905,
+      -0.02
+     ]
+    }
+   }
+  ]
+ }
+}

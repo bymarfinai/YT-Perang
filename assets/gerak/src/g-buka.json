@@ -1,0 +1,92 @@
+{
+ "nama": "g-buka",
+ "jenis": "gestur",
+ "catatan": "Tangan kanan terbuka menyodorkan/menjelaskan (telapak ke atas di depan-samping).",
+ "ambil": [
+  6,
+  22
+ ],
+ "gestur": {
+  "sisi": "R"
+ },
+ "spec": {
+  "schema": "cozyclay.motion-spec.v1",
+  "fps": 24,
+  "frames": 40,
+  "use": [
+   {
+    "skill": "standIdle",
+    "f0": 0,
+    "args": {
+     "at": [
+      0,
+      0
+     ],
+     "heading": 0
+    }
+   }
+  ],
+  "keys": [
+   {
+    "f": 6,
+    "set": {
+     "armw_r": 0
+    }
+   },
+   {
+    "f": 10,
+    "set": {
+     "armw_r": 1,
+     "hand_r": [
+      -0.26,
+      0.93,
+      -0.04
+     ],
+     "elbow_r": [
+      -0.7,
+      -0.6,
+      -0.4
+     ]
+    }
+   },
+   {
+    "f": 17,
+    "set": {
+     "hand_r": [
+      -0.42,
+      1.15,
+      0.33
+     ],
+     "elbow_r": [
+      -0.8,
+      -0.6,
+      -0.1
+     ],
+     "spine_yaw": -4,
+     "head_yaw": -5
+    }
+   },
+   {
+    "f": 22,
+    "set": {
+     "hand_r": [
+      -0.4,
+      1.11,
+      0.3
+     ],
+     "spine_yaw": -3
+    }
+   },
+   {
+    "f": 28,
+    "set": {
+     "hand_r": [
+      -0.4,
+      1.115,
+      0.3
+     ]
+    }
+   }
+  ]
+ }
+}

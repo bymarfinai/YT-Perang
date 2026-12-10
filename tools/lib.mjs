@@ -55,6 +55,14 @@ export function composeStory(src) {
   return html;
 }
 
+/** Pustaka gerak CozyClay (assets/gerak/*.json, hasil tools/cozyclay/bake.mjs) → {nama: data}; dipakai engine kalau window.GERAK_CC */
+export function gerakLib() {
+  const dir = path.join(ROOT, 'assets', 'gerak'); if (!fs.existsSync(dir)) return '{}';
+  const lib = {}; for (const f of fs.readdirSync(dir)) if (f.endsWith('.json') && !f.startsWith('opa-masuk-tunjuk')) lib[f.slice(0, -5)] = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+  for (const d of Object.values(lib)) { delete d.sumber; delete d.catatan; }
+  return JSON.stringify(lib);
+}
+
 /** Inlines words + narration + three.js into one offline HTML file: dist/<slug>.html */
 export function buildEpisode(slug) {
   const dir = path.join(EP_DIR, slug);
@@ -76,6 +84,7 @@ export function buildEpisode(slug) {
   const gltf = glb === 'null' ? '' : fs.readFileSync(path.join(ROOT, 'engine', 'three-gltf.iife.min.js'), 'utf8');
   html = html.replace('__GLTF__', () => gltf).replace('__GLB__', () => glb);
   html = html.replace('__STYLE__', () => style);
+  html = html.replace('__GERAK__', () => gerakLib());
   html = html.replace('__ENGAGE__', () => engage).replace('__WORDS__', () => words).replace('__VOICE__', () => voice).replace('__THREE__', () => three).replace('__CHARS3D__', () => fs.readFileSync(path.join(ROOT, 'engine', 'chars3d.js'), 'utf8')).replace('__CHARS__', () => chars).replace('__PROPS__', () => props).replace('__SFX__', () => sfx);
   fs.mkdirSync(DIST_DIR, { recursive: true });
   const out = path.join(DIST_DIR, slug + '.html');

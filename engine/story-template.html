@@ -68,6 +68,7 @@ window.addEventListener('error',function(e){var d=document.getElementById('errbo
 <script>__GLTF__</script>
 <script>__CHARS__</script>
 <script>__CHARS3D__</script>
+<script>window.GERAK_LIB=__GERAK__;</script>
 <script>__PROPS__</script>
 <script>__SFX__</script>
 <script>
@@ -724,12 +725,49 @@ function fxPool(n=50){const soft=!!(CINE&&CINE.softFx);const P=[...Array(n)].map
   if(soft)return {reset(){k=0;P.forEach(m=>m.visible=false)},puff(p,s,op,col,emi){if(k>=P.length)return;const m=P[k++];m.visible=true;m.position.copy(p);m.scale.setScalar(s*2.6);m.material.opacity=Math.min(1,op*1.15);m.material.color.set(emi?col:(col||'#f0ece6'));if(!emi)m.material.color.multiply(tmpC1.copy(hemi.color).lerp(sun.color,.5).multiplyScalar(.55).addScalar(.45))}};
   return {reset(){k=0;P.forEach(m=>m.visible=false)},puff(p,s,op,col,emi){if(k>=P.length)return;const m=P[k++];m.visible=true;m.position.copy(p);m.scale.setScalar(s);m.material.opacity=op;m.material.color.set(col||'#f0ece6');m.material.emissive.set(emi||'#000000')}}}
 /* karakter 3D (versi C): char3D(look,h) dipakai seperti charCard; putC otomatis meneruskan ke putC3 */
-function char3D(look,hMeters,o={}){const C=YTChars3D.make(THREE,look,hMeters,{hull:true,...o});C.root.name='char3d:'+look;C.root.userData.c3=C;C.root.userData.look=look;C.root.userData.h3=hMeters;C.root.userData.o3=o;C.root.userData.isChar=1;C.track=YTChars3D.tracker(.52*hMeters/1.9);return C.root}
+function char3D(look,hMeters,o={}){const C=YTChars3D.make(THREE,look,hMeters,{hull:true,...o});C.seed=((window.__c3n=(window.__c3n||0)+1)*2.39)%11.2;C.root.name='char3d:'+look;C.root.userData.c3=C;C.root.userData.look=look;C.root.userData.h3=hMeters;C.root.userData.o3=o;C.root.userData.isChar=1;C.track=YTChars3D.tracker(.52*hMeters/1.9);return C.root}
 function handPos(g,side,v){return g.userData.c3.handPos(side,v)}  // side 0 = kiri layar, 1 = kanan layar
 function putC3(g,x,z,st,t,y,noShadow){const C=g.userData.c3;g.visible=true;g.position.set(x,y??0,z);const m=(C._mt===t&&C._mx===x&&C._mz===z)?C._m:(C._mt=t,C._mx=x,C._mz=z,C._m=C.track(x,z,t)),camY=Math.atan2(camera.position.x-x,camera.position.z-z);
-  let face=camY+(st&&st.look?st.look*.45:0);if(st&&st.face!==undefined)face=st.face;let d=m.dir-face;d=Math.atan2(Math.sin(d),Math.cos(d));const yaw=face+Math.max(-.62,Math.min(.62,d))*Math.min(1,m.vv*1.4);g.rotation.y=yaw;
+  let face=camY+(st&&st.look?st.look*.45:0);if(st&&st.face!==undefined)face=st.face;let d=m.dir-face;d=Math.atan2(Math.sin(d),Math.cos(d));const yaw=face+Math.max(-.62,Math.min(.62,d))*Math.min(1,(window.GERAK_CC?Math.min(1,m.v/1.15):m.vv)*1.4);g.rotation.y=yaw;
   if(!y&&!noShadow)shadowAt(x,z);const s2={...(st||{}),blink:(st&&st.blink)??blinkAt(t+x)};delete s2.step;delete s2.bob;
-  C.pose({t,ph:m.ph,vv:m.vv,q:m.q,ant:0,headYaw:Math.max(-.5,Math.min(.5,Math.atan2(Math.sin(camY-yaw),Math.cos(camY-yaw))*.45)),st:{...s2,look:0}})}
+  let tor=null;if(window.GERAK_CC){const G=gesturCC(C,s2,t);Object.assign(s2,G.st);tor=G.tor}
+  C.pose({t,ph:m.ph,vv:window.GERAK_CC?Math.min(1,m.v/1.15):m.vv,q:m.q,ant:0,headYaw:Math.max(-.5,Math.min(.5,Math.atan2(Math.sin(camY-yaw),Math.cos(camY-yaw))*.45)),st:{...s2,look:0},
+    gerak:window.GERAK_CC?{v:m.v,jarak:m.jarak,seed:C.seed}:null,torsoAdd:tor})}
+/* ---- GERAK_CC (opt-in per episode: window.GERAK_CC=true di //@@SET): gerak tokoh dari pustaka CozyClay (assets/gerak, tools/cozyclay) ----
+   gesturCC: pose akhir TETAP sama dengan yang ditulis episode (komposisi & pegangan tidak berubah); hanya perpindahan antar-pose
+   yang memakai profil waktu CozyClay (bahu dulu, siku menyusul, ancang-ancang, lewat sedikit, mengendap, badan ikut).
+   Lonjakan pose > .3 rad dalam satu frame = mulai transisi; perubahan halus (pose yang dianimasikan episode) diteruskan apa adanya.
+   Reset tiap ganti shot atau lompat waktu (seek/QA) → pose langsung = target. */
+function _gSample(a,k){const x=Math.max(0,Math.min(1,k))*(a.length-1),i=Math.min(a.length-2,Math.floor(x));return a[i]+(a[i+1]-a[i])*(x-i)}
+function _gPick(tg,from,hd,both){if(both&&tg[0]>2)return'g-dua-naik';if(tg[0]<from[0]-.3)return'g-turun';if(hd==='point')return'g-tunjuk';
+  if(tg[0]>1.2&&tg[1]>1.2)return hd==='fist'?'g-kepal':'g-kepala';return'g-buka'}
+function gesturCC(C,st,t){const L=window.GERAK_LIB||{},shot=LASTR&&LASTR.shot?LASTR.shot.id:null;
+  const T=s=>{const a=st['arm'+s]||[.12,.1];return[a[0],a[1],st['fwd'+s]||0]},tg={L:T('L'),R:T('R')},hd={L:st.handL||'mitt',R:st.handR||'mitt'};
+  let M=C._gm;if(M&&t===M.tl&&M.key===JSON.stringify([tg,hd]))return M.out;
+  if(!M||t<M.tl-1e-6||t>M.tl+.25||M.shot!==shot)M=C._gm={tl:t,shot,cur:{L:tg.L,R:tg.R},prev:{L:tg.L,R:tg.R},hand:{...hd},tr:{}};
+  const jump=s=>Math.max(...tg[s].map((v,i)=>Math.abs(v-M.prev[s][i])))>.3,jL=jump('L'),jR=jump('R'),tor=[0,0,0],out={};
+  for(const s of['L','R']){
+    if(s==='L'?jL:jR){const from=M.cur[s].slice(),nm=_gPick(tg[s],from,hd[s],jL&&jR),P=L[nm];
+      if(P&&P.profil){const mag=Math.abs(tg[s][0]-from[0])+.5*Math.abs(tg[s][1]-from[1]);M.tr[s]={from,t0:t,hFrom:M.hand[s],P,amp:Math.min(1.2,mag/(P.profil.besar||1)),dur:(P.f.length-1)/24*Math.max(.75,Math.min(1.25,Math.sqrt(mag/(P.profil.besar||1))))}}}
+    const R=M.tr[s];let o=tg[s],h=hd[s];
+    if(R){const k=(t-R.t0)/R.dur;if(k>=1)delete M.tr[s];else{const pb=_gSample(R.P.profil.bahu,k),pe=_gSample(R.P.profil.siku,k);
+      o=[R.from[0]+(tg[s][0]-R.from[0])*pb,R.from[1]+(tg[s][1]-R.from[1])*pe,R.from[2]+(tg[s][2]-R.from[2])*pb];if(pb<.5)h=R.hFrom;
+      if(!(s==='R'&&M.tr.L&&M.tr.L.t0===R.t0)){const sg=s==='L'?1:-1,b=R.P.profil.badan;tor[0]+=_gSample(b[0],k)*R.amp;tor[1]+=sg*_gSample(b[1],k)*R.amp;tor[2]+=sg*_gSample(b[2],k)*R.amp}}}
+    M.cur[s]=o;M.prev[s]=tg[s];M.hand[s]=h;out['arm'+s]=[o[0],o[1]];out['fwd'+s]=o[2];out['hand'+s]=h}
+  M.tl=t;M.key=JSON.stringify([tg,hd]);M.out={st:out,tor};return M.out}
+/* Opa (atau tokoh lain) memakai klip berjalan berakar (opa-masuk-kanan/kiri, opa-keluar-kanan/kiri): akar klip diputar ke arah kamera dari titik pijak.
+   masuk: t<t0 → tidak terlihat; selesai → kembali ke putC3 biasa, arah hadap berputar halus ke kamera. keluar: t<t0 → putC3 biasa; selesai → hilang. */
+function putKlip(g,nama,t0,x,z,st,t,y){const C=g.userData.c3,D=(window.GERAK_LIB||{})[nama];if(!D){putC3(g,x,z,st,t,y);return}
+  const F=C._kf&&C._kf.n===nama?C._kf.f:(C._kf={n:nama,f:YTChars3D.clip(D)}).f,dur=(D.f.length-1)/(D.fps||24),tt=t-t0,masuk=nama.includes('masuk');
+  const camY=Math.atan2(camera.position.x-x,camera.position.z-z);
+  if(masuk&&tt<0){g.visible=false;return}
+  if(!masuk&&tt<0){putC3(g,x,z,st,t,y);return}
+  if(!masuk&&tt>dur){g.visible=false;return}
+  if(masuk&&tt>dur){const K=F(dur),k=Math.min(1,(tt-dur)/.6),e=k*k*(3-2*k);putC3(g,x,z,{...st,face:camY+K.yaw*(1-e)+(st&&st.look?st.look*.45*e:0)},t,y);return}
+  const K=F(tt),sk=C.skala,c=Math.cos(camY),s=Math.sin(camY),wx=x+(K.x*c+K.z*s)*sk,wz=z+(-K.x*s+K.z*c)*sk;
+  g.visible=true;g.position.set(wx,y??0,wz);g.rotation.y=camY+K.yaw;const m=C.track(wx,wz,t);
+  const s2={...(st||{}),blink:(st&&st.blink)??blinkAt(t+x)};delete s2.step;delete s2.bob;if(K.tangan.handL)s2.handL=K.tangan.handL;if(K.tangan.handR)s2.handR=K.tangan.handR;
+  C.pose({t,ph:m.ph,vv:m.vv,q:0,ant:0,headYaw:Math.max(-.5,Math.min(.5,-K.yaw*.45)),clip:K,st:{...s2,look:0}})}
 function putC(c,x,z,st,t,y){if(c.userData&&c.userData.c3)return putC3(c,x,z,st,t,y);c.visible=true;c.position.set(x,y??0,z);billboardY(c);if(!y)shadowAt(x,z);if(st)redraw(c,{...st,blink:st.blink??blinkAt(t+x)})}
 function showC(card,on,pos,t,t0,base=1,st){card.visible=on;if(!on)return;card.position.copy(pos);billboardY(card);popCard(card,t,t0,base);if(st)redraw(card,st)}
 const HOSTST={point:{expr:'smirk',armL:[1.5,.1],handL:'point',armR:[.25,.2],handR:'baton',look:-1},worried:{expr:'worried',armL:[1.5,.1],handL:'point',armR:[.25,.2],handR:'baton',look:-1},
