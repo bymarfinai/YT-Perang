@@ -5,10 +5,12 @@ export default kt => {
   const EV = [
     ['wind', .3, 3, .3], ['creak', kt('ton') + .3, .8], ['thud', kt('mengangkatnya') + .45, .35],
     ['paper', B[1] + .1, .5, .5], ['stamp', kt('1944') + .55, .6], ['stamp', kt('rahasia') + .55, .7], ['tick', kt('seribu') - .1, 6, .35], ['eerie', kt('ghost') - .4, 2.2, .45],
+    /* pompa: tiap dekoi mendesis saat kebagian giliran (potongan kamera per objek), lalu semuanya penuh */
+    ['steam', kt('tank', 1), .5, .35], ['steam', kt('meriam'), .45, .3], ['steam', kt('pesawat'), .45, .3],
     ['crank', kt('tinggal') - .4, 4, .35], ['steam', kt('dipompa') + .1, 1.0, .55], ['thud', kt('jadi') + .15, .4],
     ['click', B[3] + .1, .5], ['radio', kt('suara', 1) + .2, .6, .3], ['rumble', kt('suara', 2) + .1, 3.2, .4], ['steps', kt('pasukan') + .2, 6, .4, .5], ['wind', kt('terdengar'), 3, .4],
     ['jet', kt('asli') - .1, 1.6, .35], ['shutter', kt('foto') - .2, .7],
-    ['dig', kt('buldoser') + .3, 3, .35], ['scrape', kt('lewat'), 1.4],
+    ['dig', kt('buldoser') + .3, 3, .35], ['scrape', kt('lewat'), 1.4], ['crank', kt('palsu') - .6, 5, .3],   /* rantai buldoser saat kamera turun ke tanah */
     ['scrape', kt('panggung') - .1, .9], ['crowd', kt('penontonnya'), 1.8, .3],
     ['tick', kt('menyamar') - .1, 10, .35], ['steps', kt('divisi'), 8, .3, .45],
     ['eerie', B[8] + .1, 2.5, .3], ['paper', kt('dibuka') - .1, .7, .6], ['stamp', kt('1996') - .05, .8],
