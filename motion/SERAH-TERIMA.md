@@ -1,0 +1,243 @@
+# Serah-terima: Opa Jenderal versi "Sejarah 3D Sinematik" (motion-format)
+
+Dokumen ini untuk sesi baru. Baca sampai habis sebelum mengubah apa pun.
+Ditulis 10 Des 2026, setelah batch 1 (001 & 002) selesai dan dinilai **kualitasnya jauh di bawah 007**.
+
+---
+
+## 1. Tujuan
+
+Mengubah episode 001–023 seri *Opa Jenderal* ke gaya **Sejarah 3D Sinematik** (skill motion-format, resep `sejarah-3d`), 9:16.
+- Pakai VO asli: `episodes/NNN/voice.mp3` + `episodes/NNN/words.json`, digeser +0,4 dtk.
+- Hasil yang ditunjukkan ke user: **pratinjau HTML yang bisa diputar**, bukan MP4.
+- Pratinjau punya daftar adegan (bab) dan bar detik yang bisa digeser (`motion/tools/bangun-pub.py`).
+
+## 2. Aturan tetap (jangan dilanggar)
+
+**Repo dan git**
+- Repo `bymarfinai/YT-Perang` **publik**: jangan commit API key atau data pribadi.
+- Commit dan push hanya di branch kerja sesi. **Jangan buat PR atau merge kecuali user minta.**
+- Jangan commit binary/program Forma. Skrip `.forma` dan hasil `.glb` boleh, sesuai `docs/STYLE-GUIDE.md` §19.
+- **Lisensi skill motion-format melarang membagikan skill, sebagian atau seluruhnya.**
+  - Jangan commit kode skill atau zip-nya.
+  - Adegan disimpan sebagai diff `scene.ed` terhadap template skill, lewat `motion/tools/simpan.sh`.
+  - Kit kita sendiri (`motion/kit/`) boleh di-commit.
+
+**Isi video**
+- **Jangan ubah efek layar** (bloom, butiran/grain, vignette, tilt-shift, dll.) tanpa persetujuan user.
+  - Kabut dan palet dianggap isi adegan, jadi boleh diubah.
+- Tidak boleh ada logo, merek, simbol rezim, atau tiruan desain milik pihak lain. Semua kendaraan dan seragam generik, tanpa lambang atau nomor.
+
+**Konsep "Opa di meja perang"**
+- Opa tampil kira-kira 15–35% dari durasi.
+- Opa selalu berjalan masuk dan keluar, tidak pernah muncul tiba-tiba.
+- Tokoh sejarah tampil sebagai pion di peta meja.
+- Adegan luar ruang yang realistis hanya menampilkan manusia sebagai siluet jauh.
+- Tidak ada Opa di topik kelam.
+
+**Suara**
+- SFX: synth seri buatan sendiri (`engine/sfx.js`, resep `motion/episodes/NNN/sfx.mjs`, dirender dengan `motion/tools/sfx.mjs`).
+- Jangan habiskan kredit ElevenLabs tanpa persetujuan. Jangan minta atau menulis API key.
+
+**Komunikasi**
+- Bahasa Indonesia santai.
+- Selalu tunjukkan gambar sebelum/sesudah dan pratinjau HTML.
+
+## 3. Status
+
+| Episode | Status | Catatan |
+|---|---|---|
+| 007 Pulau Run | selesai, kualitas acuan | SFX perlu di-remix (sudah dijanjikan). `meta.json` 007 basi |
+| 001 Czech Hedgehog | jalan, aset sudah di-upgrade sekali | **adegan `munchen` harus diganti** (lihat §6.1) |
+| 002 Ghost Army | jalan, atmosfer + vegetasi + truk sudah di-upgrade | **aset & kamera masih kurang** (lihat §6.2) |
+| 003–023 | belum | urutan batch di §6.4 |
+
+Pratinjau (artefak claude.ai, privat milik user):
+- 001: slug `f51d4728-e112-4379-99a3-57ce09d1c1a0`
+- 002: slug `0ad62eb2-773e-4cf0-80b0-d70af1692609`
+
+Untuk menerbitkan ulang: `list_files` dulu untuk ambil versi, lalu `publish_files` dengan `as: index.html`.
+
+## 4. Kenapa batch 1 jauh di bawah 007 (pelajaran)
+
+Penyebabnya **bukan "skill gabungan"**. 007, 001, dan 002 dibuat dengan skill dan template `sejarah-3d` yang sama.
+
+1. **Contoh bawaan template `sejarah-3d` adalah kapal yang sudah dipoles.** Lambung loft, layar berbilah, shader laut, armada, dan koreografi kamera sudah ada. 007 bercerita tentang kapal, jadi aset utama dan kameranya tinggal disesuaikan. 001/002 butuh tank, truk, buldoser, dan landak baja yang dibuat dari nol dengan cepat.
+2. **Batch terlalu besar.** Ada 11–12 adegan per episode, ditambah konsep meja Opa dan pion, dan dua episode sekaligus. Waktu per adegan jadi tipis.
+3. **QA hanya dari lembar potret kecil.** Objek terpotong di tepi layar, kamera terlalu dekat atau terlalu tinggi, dan foreground penuh rumput lolos tanpa ketahuan.
+4. **Aturan resep dilanggar.**
+   - "Satu benda fisik utama per adegan."
+   - "Objek harus terlihat UTUH minimal sekali, sudut serong ¾ agak tinggi."
+   - "Benda panjang jangan diambil dari samping lurus."
+5. **Kabut 10–40× lebih tebal dari 007** sempat membuat semuanya pucat. Sudah diperbaiki: `kd` sekarang di kisaran .0013–.0055. Pakai patokan ini.
+
+## 5. Alur kerja baru: ASET DULU, baru animasi
+
+Satu episode per batch. Ada tiga gerbang persetujuan user:
+
+**Tahap A — Lembar aset**
+- Daftar aset utama episode (lihat §7). Aset yang sudah ada di pustaka dipakai ulang.
+- Tiap aset baru dibangun sendirian di adegan uji: latar netral, cahaya resep, sudut ¾, close-up detail.
+- Potret ukuran penuh (bukan lembar kecil), lalu bandingkan dengan kapal 007.
+- **Gerbang 1:** user setuju asetnya.
+- Aset yang disetujui disimpan ke pustaka (`motion/kit/*.js` atau `.glb` Forma) supaya episode lain tinggal pakai.
+
+**Tahap B — Storyboard kamera**
+- Satu gambar diam ukuran penuh per adegan, di detik kunci, dengan framing final.
+- Checklist tiap gambar:
+  - [ ] benda utama utuh di layar, tidak terpotong
+  - [ ] sudut ¾, tidak samping lurus
+  - [ ] tidak ada dinding rumput atau objek di depan lensa
+  - [ ] matahari dari samping atau belakang, tidak di dalam frame dengan halo besar
+  - [ ] label tidak keluar layar
+  - [ ] subtitle tidak menutupi benda utama
+- **Gerbang 2:** user setuju storyboard.
+
+**Tahap C — Animasi + suara**
+- Gerak kamera di antara kunci storyboard, timing dari `kata.js`, SFX di jeda VO.
+- Cek nol error JS, lalu terbitkan pratinjau.
+- **Gerbang 3:** user menonton.
+
+## 6. Pekerjaan tertunda
+
+### 6.1 001 — ganti adegan `munchen` (1938, benteng diserahkan) — konsep A sudah dipilih user
+
+- Adegan baru di **meja perang**: peta Cekoslowakia dengan deretan pion bunker di sepanjang perbatasan.
+- Jalan cerita visual:
+  1. Garis perbatasan pada peta digunting.
+  2. Potongan peta berisi pion bunker digeser ke sisi seberang.
+  3. Pion bunker ikut terbawa.
+- Tanpa simbol, bendera, atau lambang apa pun.
+- Judul "1938 / Perjanjian München" tetap dipakai.
+- Opa boleh ada (topiknya tidak kelam) dan masuk/keluar sambil berjalan.
+- Kit meja: `SET_MEJA`, `mejaPanel`, dan pion ada di `scene.html` 001 (sumber `motion/kit/meja.js`, `motion/kit/tokoh.js`).
+- Adegan lama memakai `SET_BENTENG` + gerimis. Pengganti tetap di slot ADEGAN `munchen`, dengan `PAL_ADEGAN` diganti ke `meja`.
+
+### 6.2 002 — kerjakan ulang lewat alur baru
+
+Menurut user, aset dan kamera 002 "masih off semua" dan banyak objek keluar dari kamera.
+- **Buldoser:** sekarang masih primitif (kapsul + kotak).
+- **Tank dan meriam karet tiup:** sederhana. Boleh tetap terlihat seperti balon, tapi harus rapi dan bertekstur karet.
+- **Pesawat karet.**
+- **Truk pengeras suara:** sudah di-upgrade, cek ulang.
+- **Kamera semua adegan:** ikuti checklist §5 tahap B.
+
+### 6.3 Tank 001 lewat Forma (disarankan user)
+
+- Repo sudah punya jalur Forma:
+  - `tools/forma/kit-kendaraan.mjs` (pembangkit `.forma`)
+  - `tools/forma-build.mjs` (kompilasi: `FORMA=/path/forma node tools/forma-build.mjs [filter]`)
+  - hasil `.glb` di `assets/forma/`
+- Program Forma **belum terpasang** di container ini. Cara pasang menurut `tools/forma-build.mjs`: `cargo install --path crates/forma-cli` dari checkout `github.com/wrong-nebula/forma`, atau `npx forma-3d`. Belum dicoba.
+- Adegan motion-format belum punya pemuat GLB.
+  - Template hanya membawa `three.min.js` r128.
+  - Perlu menyertakan `GLTFLoader` r128 (lisensi MIT, dari paket npm `three@0.128.0`, `examples/js/loaders/GLTFLoader.js`).
+  - File `.glb` dimuat dari `assets/` proyek di dalam `SCENE.muat`.
+  - Pastikan `bangun-pub.py` ikut membundel `.glb`-nya (sekarang ia membundel audio dan JS).
+- Kendaraan berulang (tank, truk, jip, buldoser) paling layak dibuat di Forma.
+- Untuk tank, bagian yang bergerak (rantai, roda, kubah) tetap dibuat terpisah di kode, supaya bisa dianimasikan.
+
+### 6.4 Urutan batch berikutnya (satu episode per batch)
+
+| Batch | Episode |
+|---|---|
+| B2 | 003 → 013 → 020 |
+| B3 | 005 → 018 → 021 |
+| B4 | 009 → 011 → 017 |
+| B5 | 006 → 010 → 014 |
+| B6 | 015 → 016 → 004 |
+| B7 | 008 → 012 → 019 |
+| B8 | 022 → 023 |
+
+Jalankan satu episode, minta persetujuan user, baru lanjut ke episode berikutnya.
+
+### 6.5 Lain-lain
+
+- Remix SFX 007.
+- Perbarui `meta.json` 007.
+
+## 7. Pustaka aset (rencana)
+
+Tanda: ✅ sudah ada dan layak · 🟡 ada tapi perlu dinaikkan · ⬜ belum ada.
+
+**Berulang (bangun sekali, pakai di banyak episode)**
+
+| Aset | Dipakai di | Status |
+|---|---|---|
+| Meja perang + ruang Opa + pion kayu + peta kanvas | hampir semua | ✅ `motion/kit/meja.js`, `tokoh.js` |
+| Tokoh seri (Opa, perwira, ilmuwan, dll.) | semua | ✅ `engine/chars3d.js` |
+| Vegetasi halus: semak, poplar, pohon bulat, cemara, rumput | 001, 002, 006, 014, 015, 022 | ✅ `motion/kit/vegetasi.js` |
+| Kendaraan: panel membulat, roda ban+velg+baut, cat lapuk, paku keling | semua kendaraan | ✅ `motion/kit/kendaraan.js` |
+| Tank generik 1930–40-an | 001, 002, 015 | 🟡 di 001 (kode), calon Forma |
+| Truk militer generik 1940-an | 002, 006, 015, 016 | 🟡 truk pengeras suara 002 |
+| Pikap / van 1960-an generik | 016 | ⬜ |
+| Kapal perang / kargo baja (bukan kayu) | 005, 012, 018, 020 | ⬜ (kapal kayu 007 tidak cocok) |
+| Kapal selam | 005, 018, 020, 023 | ⬜ |
+| Pesawat baling-baling PD2 | 002, 010, 014, 018 | 🟡 pesawat karet 002 |
+| Pesawat jet (bentuk generik per episode) | 009, 011, 017 | ⬜ |
+| Helikopter + kapal patroli sungai | 004 | ⬜ |
+| Laut + langit sinematik | 003, 005, 018, 020, 021 | ✅ dari template + 007 |
+| Barang kecil (peti, drum, karung pasir, jerigen) | banyak | ✅ `assets/forma/barang-*.glb` (belum ada pemuat GLB di motion-format) |
+| Bangunan/fasad | 010, 016, 019, 022, 023 | ✅ `assets/forma/fasad-*.glb` (sama: butuh pemuat GLB) |
+
+**Aset utama per episode**
+
+| Ep | Benda utama |
+|---|---|
+| 001 | landak baja Ceko, bunker beton, tank |
+| 002 | tank/meriam/pesawat karet tiup, truk pengeras suara, buldoser |
+| 003 | Panjandrum: dua roda 3 m + drum bahan peledak + roket, pantai |
+| 004 | kaset & pemutar, helikopter pengeras suara, hutan rimba |
+| 005 | kapal tambang palsu bermenara pipa, capit raksasa, bangkai kapal selam di dasar laut |
+| 006 | emu (kawanan), truk dengan senapan mesin generik, ladang gandum |
+| 008 | patung tembaga huruf S berlubang huruf, kardus arsip |
+| 009 | pesawat siluman berpanel datar (generik), pantulan radar |
+| 010 | kelelawar + tabung bom bersusun, pangkalan gurun yang terbakar |
+| 011 | pesawat mata-mata bersayap panjang di ketinggian senja |
+| 012 | map dokumen rahasia, meja rapat (topik sensitif: tanpa reka adegan teror) |
+| 013 | papan permainan generik (bukan tiruan desain Monopoly), peta sutra, kompas, gergaji kecil |
+| 014 | hidung bom luncur dengan 3 merpati + layar |
+| 015 | beruang + peti peluru, artileri, kapal angkut |
+| 016 | ayam beku, pikap & van generik, pelabuhan, kursi dicopot |
+| 017 | pesawat hitam supersonik generik, tetes bahan bakar, pesawat tanker |
+| 018 | balok paikrit vs es, kapal induk es raksasa, danau Kanada |
+| 019 | ukiran kayu elang berperisai (generik, bukan lambang resmi), alat sadap kecil |
+| 020 | kapal dicat dezel zig-zag, periskop, torpedo |
+| 021 | ekranoplan (bentuk generik), Laut Kaspia, foto satelit |
+| 022 | terowongan bawah tanah + kabel, gudang kedok |
+| 023 | barak kayu bocor, meja paranormal, gambar sketsa |
+
+Catatan merek dan desain: di episode yang menyebut produk (Monopoly, Volkswagen, Ford, Hughes Glomar, dan sejenisnya), **jangan menirukan desain atau logonya**. Pakai bentuk generik.
+
+## 8. Alat dan perintah (dari root repo, container cloud)
+
+```bash
+# skill: unzip zip milik user ke ~/.claude/skills/ (jangan commit)
+motion/tools/siapkan.sh 001-czech-hedgehog          # rakit output/mf/001-.../scene.html dari scene.ed + template
+export CHROME=$PWD/motion/tools/chrome-cloud.sh MF_PORT=9333 NO_PROXY=127.0.0.1,localhost no_proxy=127.0.0.1,localhost
+M=~/.claude/skills/motion-format/scripts/mf.py
+python3 $M cadangan output/mf/001-czech-hedgehog "catatan"           # selalu sebelum mengubah
+python3 $M rakit output/mf/001-czech-hedgehog
+python3 $M potret output/mf/001-czech-hedgehog --t 2,11,26           # lembar.jpg + .potret/NN.jpg ukuran penuh; "error halaman: tidak ada" = bersih
+python3 motion/tools/bangun-pub.py output/mf/001-czech-hedgehog /tmp/pub/001/index.html   # pratinjau mandiri + pemutar
+node motion/tools/sfx.mjs 001-czech-hedgehog /tmp/sfx.wav            # render SFX synth (lalu ffmpeg → mp3 128k)
+motion/tools/simpan.sh 001-czech-hedgehog                            # simpan balik ke motion/episodes/ sebelum commit
+```
+
+**Catatan teknis**
+- Folder `output/` di-gitignore. Yang tersimpan hanya `motion/episodes/*` dan `motion/kit/*`.
+- Kit di `motion/kit/` disisipkan **langsung** (salin-tempel) ke `scene.html`. Kalau kit diubah, sisipkan ulang ke tiap episode.
+- 002 dulu dirakit dari beberapa potongan lewat skrip sementara. Sekarang cukup edit `scene.html` hasil `siapkan.sh`, karena `scene.ed` sudah memuat versi akhirnya.
+- Inti mesin: `SCENE = {dur, frame(t), build(tl), audio, sub, muat}`. Semua gerak murni dari `t`. Acak pakai `rng(seed)`.
+- Nama inti yang dipakai mesin (jangan ditimpa): `q W8 SUB E label split seg AMAN W H lerp clamp nz rng hash mk kanvas $ A DUR P L sstep`.
+- `kt('kata', n)` = waktu kata ke-n dari `kata.js`. Prefiks `=` artinya cocok persis.
+- Resep sejarah-3d memakai:
+  - post-processing: HalfFloat RT → bloom → god-ray → shader AKHIR
+  - kabut tinggi `kabut()` dengan `uKd`/`uKh`
+  - `PALET` + `pakaiPalet`
+  - helper `inst()` (InstancedMesh), `gabung()`/`gabungV()` (gabung geometri; `gabungV` menjaga warna vertex)
+- Contoh tank bergerak (rantai beredar, roda berputar): `buatTank` + `jalanRantai` + `LINTAS_RANTAI` di 001.
+
+## 9. Kalimat pembuka untuk sesi baru (salin ke chat)
+
+> Lanjut proyek Opa Jenderal versi motion-format. Baca `motion/SERAH-TERIMA.md` dan `motion/README.md` dulu, pasang skill motion-format dari zip milikku, lalu mulai §6.1 (ganti adegan munchen 001, konsep A) dan §6.2 (rework 002) pakai alur "aset dulu" di §5. Tunjukkan lembar aset ukuran penuh sebelum animasi.

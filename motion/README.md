@@ -28,3 +28,8 @@ motion/tools/simpan.sh 007-pulau-run-manhattan                    # simpan balik
 | Episode | Status | Pratinjau |
 |---|---|---|
 | 007 Pulau Run ⇄ Manhattan | versi penuh + karakter seri (uji); SFX perlu dirapikan | artefak claude.ai (privat) |
+| 001 Czech Hedgehog | versi penuh, aset di-upgrade; adegan `munchen` akan diganti | artefak claude.ai (privat) |
+| 002 Ghost Army | versi penuh; aset & kamera perlu dikerjakan ulang | artefak claude.ai (privat) |
+
+**Sesi berikutnya mulai dari [`SERAH-TERIMA.md`](SERAH-TERIMA.md)**: aturan, pelajaran batch 1, alur kerja "aset dulu", pustaka aset, dan pekerjaan tertunda.
+Kit buatan kita (boleh di-commit): `motion/kit/` (meja, tokoh, vegetasi, kendaraan). Chromium cloud untuk `mf.py`: `motion/tools/chrome-cloud.sh`.
