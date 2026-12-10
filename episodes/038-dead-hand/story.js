@@ -1,6 +1,7 @@
 // 038 — Perimeter / "Dead Hand" (USSR, 1980s): a doomsday system kept secret. Tone: tense, no nuclear explosions on screen, no regime symbols.
 // palet: hijau-abu bunker · merah lampu alarm · biru dingin peta · senja jingga padang · navy-merah Opa
 //@@SET
+window.HOST3D=true;   // Opa 3D (STANDAR 819) — harus DI DALAM //@@SET, baris di luar bagian dibuang saat build
 CINE={light:{sun:1.4,hemi:.5,fill:.85,el:[6,20],exp:1.0},bloom:{amt:.55,th:1},grade:{split:.55,warm:.45,grain:.06,ca:.003,con:.34},softFx:true,fog:{k:1.5,cool:.45},flash:'#ffe2b0',noHookFlash:true};
 DIRECT={antic:true,eye:1};
 ENVOPT={particles:'dust',birds:3,wind:1,indoor:[[-110,0,12]],clouds:false};
@@ -49,7 +50,7 @@ const SENS=[...Array(26)].map((_,i)=>{const r=rng(380+i);const m=mesh(new THREE.
 const MOS=V(-.42,.02,.04);const SLNK=SENS.slice(0,8).map(s=>{const c=new THREE.LineCurve3(MOS,s.position.clone());const m=mesh(new THREE.TubeGeometry(c,4,.002,4,false),new THREE.MeshBasicMaterial({color:'#7aa8c0',toneMapped:false}),false,false);mapG.add(m);return m});
 const paper93=mesh(new THREE.PlaneGeometry(.42,.56).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({map:canvasTex(420,560,g=>{g.fillStyle='#efe8d4';g.fillRect(0,0,420,560);g.fillStyle='#1b1519';g.textAlign='center';g.font='900 50px Georgia';g.fillText('KORAN 1993',210,64);g.fillRect(20,84,380,6);g.font='900 30px Georgia';g.fillText('SISTEM "DEAD',210,150,360);g.fillText('HAND" TERUNGKAP',210,190,360);g.fillStyle='#4a4640';g.fillRect(40,230,340,150);g.fillStyle='#8a826e';for(let i=0;i<5;i++)g.fillRect(40,400+i*28,340,10)}),roughness:.9}),false,false);paper93.position.set(DT.x+.15,HTOP+.022,DT.z+.04);scene.add(paper93);
 // people
-const offs=[charCard('soviet',1.82),charCard('soviet',1.8),charCard('soviet',1.84)];offs.forEach(c=>scene.add(c));const thief=charCard('suit',1.78);thief.material.color.set('#3a3a44');scene.add(thief);
+const offs=[char3D('soviet',1.82),char3D('soviet',1.8),char3D('soviet',1.84)];offs.forEach(c=>scene.add(c));const thief=char3D('suit',1.78);thief.material.color.set('#3a3a44');scene.add(thief);
 const FX=fxPool(40);
 Object.assign(Y,{y80:makeYear('1980-AN'),peri:makeYear('PERIMETER'),dead:makeYear('"DEAD HAND"'),y93:makeYear('1993')});
 //@@STORY

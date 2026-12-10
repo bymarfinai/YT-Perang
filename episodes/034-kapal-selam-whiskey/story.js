@@ -1,6 +1,7 @@
 // 034 — Twelve Whiskey-class submarines (Indonesia, 1959–1962): Southeast Asia's largest submarine fleet, then spare parts stopped. Tone: proud but honest.
 // palet: biru Laut Jawa · abu baja kapal selam · putih seragam ALRI · merah-putih (bendera kecil di dermaga) · navy-merah Opa
 //@@SET
+window.HOST3D=true;   // Opa 3D (STANDAR 819) — harus DI DALAM //@@SET, baris di luar bagian dibuang saat build
 CINE={light:{sun:1.6,hemi:.55,fill:.9,el:[12,30],exp:1.1},bloom:{amt:.45,th:1},grade:{split:.45,warm:.55,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.4,cool:.3},flash:'#ffe2b0',noHookFlash:true};
 DIRECT={antic:true,eye:1};
 ENVOPT={particles:'leaves',birds:6,wind:1.1,clouds:false};
@@ -42,8 +43,8 @@ const mkMoto=()=>{const g=new THREE.Group(),red=new THREE.MeshStandardMaterial({
 const MOTO=[...Array(12)].map((_,i)=>{const m=mkMoto();m.position.set(DT.x-.35+(i%6)*.13,HTOP,DT.z-.08+Math.floor(i/6)*.16);m.visible=false;scene.add(m);return m});
 const sign=mesh(new THREE.BoxGeometry(.32,.12,.01),[0,1,2,3,4,5].map(i=>i===4?new THREE.MeshBasicMaterial({map:canvasTex(320,120,g=>{g.fillStyle='#c0302f';g.fillRect(0,0,320,120);g.fillStyle='#fff';g.font='900 46px Poppins';g.textAlign='center';g.fillText('BENGKEL',160,52);g.fillText('TUTUP',160,104)}),toneMapped:false}):new THREE.MeshStandardMaterial({color:'#7a1f1a'})));sign.position.set(DT.x+.5,HTOP+.1,DT.z-.25);scene.add(sign);
 // people
-const rowSrc=charCard('alri',1.76);redraw(rowSrc,{expr:'proud',look:1});rowSrc.visible=false;const ROW=twins(rowSrc,37),DECKY=SY+2.75;ROW.forEach(m=>m.visible=false);
-const crew=[...Array(8)].map(()=>{const c=charCard('alri',1.76);scene.add(c);return c}),work=[...Array(3)].map(()=>{const c=charCard('worker',1.76);scene.add(c);return c});
+const rowSrc=char3D('alri',1.76);redraw(rowSrc,{expr:'proud',look:1});rowSrc.visible=false;const ROW=twins(rowSrc,37),DECKY=SY+2.75;ROW.forEach(m=>m.visible=false);
+const crew=[...Array(8)].map(()=>{const c=char3D('alri',1.76);scene.add(c);return c}),work=[...Array(3)].map(()=>{const c=char3D('worker',1.76);scene.add(c);return c});
 const FX=fxPool(40);
 Object.assign(Y,{y59:makeYear('1959'),y65:makeYear('1965'),n4:makeYear('4'),cnt:makeYear('12')}); /* [934] layar bersih: 10 teks -> 4 */
 //@@STORY

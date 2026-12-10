@@ -1,6 +1,7 @@
 // 037 — Operasi Woyla (28–31 Maret 1981). TONE: SERIOUS & RESPECTFUL. No firefight on screen, no weapons drawn; hijackers only as dark silhouettes; the two fallen named with honour on a dark background.
 // palet: malam biru-hitam apron · lampu natrium jingga · putih pesawat · hijau loreng · lilin kuning
 //@@SET
+window.HOST3D=true;   // Opa 3D (STANDAR 819) — harus DI DALAM //@@SET, baris di luar bagian dibuang saat build
 CINE={light:{sun:1.3,hemi:.45,fill:.85,el:[6,18],exp:1.0},bloom:{amt:.55,th:1},grade:{split:.6,warm:.45,grain:.06,ca:.003,con:.34},softFx:true,fog:{k:1.5,cool:.45},flash:'#ffe2b0',noHookFlash:true};
 DIRECT={antic:true,eye:1};
 ENVOPT={particles:'dust',birds:0,wind:.6,indoor:[[-110,0,12]],clouds:false};
@@ -38,11 +39,11 @@ const RL=[0,1,2].map(i=>{const a=RP[i],b=RP[i+1],m=a.clone().lerp(b,.5).setY(.1)
 const CANDLES=[-1,1].map(k=>{const g=new THREE.Group();g.add(mesh(new THREE.CylinderGeometry(.035,.035,.22,12).translate(0,.11,0),new THREE.MeshStandardMaterial({color:'#efe7d6',roughness:.6})));const f=mesh(new THREE.SphereGeometry(.018,8,6).scale(1,1.9,1).translate(0,.25,0),new THREE.MeshBasicMaterial({color:'#ffcf6a',toneMapped:false}),false,false);f.layers.set(L_FX);g.add(f);
   const l=new THREE.PointLight('#ffb860',0,2.5,1.6);l.position.y=.3;g.add(l);g.userData={f,l};g.position.set(DT.x+.2+k*.18,HTOP,DT.z+.05);scene.add(g);return g});
 // people
-const team=[...Array(6)].map(()=>{const c=charCard('commando',1.78);scene.add(c);return c});const sintong=charCard('commando',1.8);scene.add(sintong);
+const team=[...Array(6)].map(()=>{const c=char3D('commando',1.78);scene.add(c);return c});const sintong=char3D('commando',1.8);scene.add(sintong);
 const cane=mesh(new THREE.CylinderGeometry(.02,.02,.95,6).translate(0,.47,0),new THREE.MeshStandardMaterial({color:'#3a2a1e'}));scene.add(cane);
-const pax=[...Array(10)].map((_,i)=>{const c=charCard(['suit','lady','tourist','scholar','lady','farmer','suit','lady','engineer','tourist'][i],1.74);scene.add(c);return c});
-const SIL=[...Array(5)].map(()=>{const c=charCard('suit',1.8);c.material.color.set('#2a2a2e');scene.add(c);return c});
-const pilot=charCard('pilot81',1.8);scene.add(pilot);
+const pax=[...Array(10)].map((_,i)=>{const c=char3D(['suit','lady','tourist','scholar','lady','farmer','suit','lady','engineer','tourist'][i],1.74);scene.add(c);return c});
+const SIL=[...Array(5)].map(()=>{const c=char3D('suit',1.8);c.material.color.set('#2a2a2e');scene.add(c);return c});
+const pilot=char3D('pilot81',1.8);scene.add(pilot);
 const FX=fxPool(30);
 // counter + white honour plates
 function makeCounter(col='#ffd21f'){const grp=new THREE.Group(),c=document.createElement('canvas');c.width=1024;c.height=360;const g=c.getContext('2d'),tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;let last='';

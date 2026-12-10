@@ -1,6 +1,7 @@
 // 032 — The Daily Telegraph crossword (London, 1942): a puzzle contest that was a secret job interview for Bletchley Park. Tone: light, clever.
 // palet: kertas koran krem · tinta hitam · bata London merah tua · hijau rumput Bletchley · navy-merah Opa
 //@@SET
+window.HOST3D=true;   // Opa 3D (STANDAR 819) — harus DI DALAM //@@SET, baris di luar bagian dibuang saat build
 CINE={light:{sun:1.5,hemi:.55,fill:.9,el:[12,28],exp:1.1},bloom:{amt:.4,th:1},grade:{split:.45,warm:.5,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.5,cool:.35},flash:'#ffe2b0',noHookFlash:true};
 DIRECT={antic:true,eye:1};
 ENVOPT={particles:'leaves',birds:6,wind:1,indoor:[[-110,0,10]],clouds:false};
@@ -61,7 +62,7 @@ const enigma=new THREE.Group();{const wd=new THREE.MeshStandardMaterial({map:rep
 enigma.position.set(ET.x,ET.y,ET.z);enigma.scale.setScalar(1.3);scene.add(enigma);
 // ================= people, 3D text, counter =================
 const LOOKS=['scholar','suit','lady','tourist','engineer','scholar','suit','lady','farmer','tech','scholar','suit','lady','tourist','engineer'];
-const crowd=LOOKS.map(l=>{const c=charCard(l,1.78);scene.add(c);return c});const watcher=charCard('suit',1.84),colonel=charCard('officer',1.84);[watcher,colonel].forEach(c=>scene.add(c));
+const crowd=LOOKS.map(l=>{const c=char3D(l,1.78);scene.add(c);return c});const watcher=char3D('suit',1.84),colonel=char3D('officer',1.84);[watcher,colonel].forEach(c=>scene.add(c));
 const FX=fxPool(30);
 Object.assign(Y,{m12:makeYear('< 12 MENIT'),y42:makeYear('1942'),amal:makeYear('£100 AMAL'),dq:makeYear('DISKUALIFIKASI')});
 function makeCounter(){const grp=new THREE.Group(),c=document.createElement('canvas');c.width=1024;c.height=360;const g=c.getContext('2d'),tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;let last='';

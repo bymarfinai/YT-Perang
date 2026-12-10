@@ -1,5 +1,6 @@
 // 027 — Schwerer Gustav: the 1,350-tonne railway gun that fired only a few dozen times. No insignia; educational tone.
 //@@SET
+window.HOST3D=true;   // Opa 3D (STANDAR 819) — harus DI DALAM //@@SET, baris di luar bagian dibuang saat build
 const NOTXT=()=>{const g=new THREE.Group();g.userData.noFit=1;return g}; /* [uji] teks dibuang demi layar bersih */
 // mode sinematik (resep Motion-Format diterjemahkan ke engine kita): satu kunci cahaya rendah + fill dingin, bloom, split-tone, grain, asap lembut
 CINE={light:{sun:1.7,hemi:.45,fill:.9,el:[10,20],exp:1.12},bloom:{amt:.5,th:1},grade:{split:.55,warm:.55,grain:.05,ca:.003,con:.35},softFx:true,fog:{k:1.8,cool:.45},flash:'#ffd9a0',noHookFlash:true};
@@ -33,7 +34,7 @@ shellBig.position.set(CMP.x,0,CMP.z);scene.add(shellBig);
 const STK=[0,1,2,3,4,5].map(i=>{const k=PK.sedan30s({body:['#7d2f2a','#3f5f7a','#c9b88a','#4f6a4a','#8a5a2e','#5a6470'][i]});k.position.set(CMP.x+2.95,i*1.62,CMP.z+(i%2?.12:-.1));k.rotation.y=(i%2?.06:-.05);k.visible=false;scene.add(k);return k});
 const bomber=PK.plane({body:'#7a8076'});bomber.scale.setScalar(2.2);scene.add(bomber);
 // ---- people (many workers for scale) ----
-const WK=[...Array(14)].map((_,i)=>{const c=charCard(i%4===3?'engineer':'worker',1.8);scene.add(c);return c});const off=charCard('officer',1.84);scene.add(off);
+const WK=[...Array(14)].map((_,i)=>{const c=char3D(i%4===3?'engineer':'worker',1.8);scene.add(c);return c});const off=char3D('officer',1.84);scene.add(off);
 const FX=fxPool(90);
 // ---- cards ----
 const bypassCard=new THREE.Group(); /* [uji] kartu tak terpakai */
@@ -88,7 +89,7 @@ const DLV=v=>dio.localToWorld(v.clone()),DL=(x,y,z)=>dio.localToWorld(V(x,y,z)),
 const dTruck=PK.truck30s({body:'#b8452e'});dTruck.scale.setScalar(.13);dTruck.position.set(-.4,TOP,.45);dio.add(dTruck);
 const kardus=mesh(new THREE.BoxGeometry(.42,.34,.42),new THREE.MeshStandardMaterial({color:'#c9a06a',roughness:.9}));kardus.position.set(-1.7,1.45,0);dTruck.add(kardus);
 const truckX=t=>-.2+.85*smoother(seg(t,A('bayangkan'),A('tronton')+.6));   /* pure function of t: rig reads it before UPDATE */
-const kuliSrc=charCard('worker',1.8);redraw(kuliSrc,{expr:'deadpan',armR:[2.6,1.3],handR:'fist',look:1});kuliSrc.visible=false;
+const kuliSrc=char3D('worker',1.8);redraw(kuliSrc,{expr:'deadpan',armR:[2.6,1.3],handR:'fist',look:1});kuliSrc.visible=false;
 const KULI=twins(kuliSrc,100);KULI.forEach(m=>m.scale.setScalar(.1));
 Object.assign(Y,{k100:NOTXT(),kd:NOTXT(),dlw:NOTXT(),bj:NOTXT(),m30:NOTXT()});
 // maquette content 2 — "benteng sudah dilewati": a line of bunkers, a red arrow that grows around its end, tiny tanks riding the arrow, the gun still in scaffolding

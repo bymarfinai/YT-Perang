@@ -1,6 +1,7 @@
 // 030 — Operation Paperclip: the Moon rocket and the V-2's past. Tone: SERIOUS — Opa does not joke; no regime symbols; forced labour shown with dignity (no violence).
 // palet: biru malam · putih roket · beton abu · lampu kuning redup · navy-merah Opa
 //@@SET
+window.HOST3D=true;   // Opa 3D (STANDAR 819) — harus DI DALAM //@@SET, baris di luar bagian dibuang saat build
 CINE={light:{sun:1.5,hemi:.5,fill:.85,el:[8,22],exp:1.05},bloom:{amt:.5,th:1},grade:{split:.55,warm:.45,grain:.06,ca:.003,con:.32},softFx:true,fog:{k:1.5,cool:.4},flash:'#ffe2b0',noHookFlash:true};
 DIRECT={antic:true,eye:1};
 ENVOPT={particles:'dust',birds:3,wind:1,indoor:[[-300,0,9],[-160,0,12]],clouds:false};
@@ -99,9 +100,9 @@ function rodGeoS(a,b,r){const d=b.clone().sub(a),L=d.length(),g=new THREE.Cylind
 LM.position.set(MN.x,.3,MN.z-4);scene.add(LM);
 const earth=mesh(new THREE.SphereGeometry(14,32,20),new THREE.MeshBasicMaterial({color:'#4a7ab8',toneMapped:false,fog:false}),false,false);earth.position.set(MN.x-60,90,MN.z-260);scene.add(earth);
 // ================= people, 3D text =================
-const sci=[...Array(8)].map(()=>{const c=charCard('scholar',1.8);scene.add(c);return c});
-const gi=charCard('gi',1.84),sov=charCard('soviet',1.84),rud=charCard('suit',1.8),astro=[charCard('astro',1.85),charCard('astro',1.85)];[gi,sov,rud,...astro].forEach(c=>scene.add(c));
-const work=[...Array(6)].map(()=>{const c=charCard('worker',1.76);scene.add(c);return c});
+const sci=[...Array(8)].map(()=>{const c=char3D('scholar',1.8);scene.add(c);return c});
+const gi=char3D('gi',1.84),sov=char3D('soviet',1.84),rud=char3D('suit',1.8),astro=[char3D('astro',1.85),char3D('astro',1.85)];[gi,sov,rud,...astro].forEach(c=>scene.add(c));
+const work=[...Array(6)].map(()=>{const c=char3D('worker',1.76);scene.add(c);return c});
 const FX=fxPool(60);
 Object.assign(Y,{y45:makeYear('1945'),n1500:makeYear('1.500+'),y69:makeYear('1969'),x2:makeYear('2×')}) /* [930] layar bersih: 7 teks -> 4 */;
 makeMist([{c:V(TW.x,0,TW.z-30),r:[60,20],n:16,s:[14,30],y:[1,8],op:.35},{c:V(LP.x,0,LP.z-80),r:[160,40],n:14,s:[30,60],y:[2,12],op:.25}],{seed:30});

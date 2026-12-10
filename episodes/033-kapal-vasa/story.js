@@ -1,6 +1,7 @@
 // 033 — Vasa (Stockholm, 1628): the mightiest warship of its day sank before leaving the harbour. Tone: light, victims mentioned calmly (no drowning shown).
 // palet: biru-abu laut Baltik · kayu gelap + merah + emas ukiran · langit pucat · navy-merah Opa
 //@@SET
+window.HOST3D=true;   // Opa 3D (STANDAR 819) — harus DI DALAM //@@SET, baris di luar bagian dibuang saat build
 CINE={light:{sun:1.5,hemi:.55,fill:.9,el:[10,26],exp:1.1},bloom:{amt:.45,th:1},grade:{split:.5,warm:.5,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.4,cool:.35},flash:'#ffe2b0',noHookFlash:true};
 DIRECT={antic:true,eye:1};
 ENVOPT={particles:'leaves',birds:6,wind:1.2,clouds:false};
@@ -28,9 +29,9 @@ function makeVasa(){const v=PK.galleon({scale:1.04,panel:'#8a2a22',trim:'#d8b04a
    v.add(mesh(mergeGeos(fig),gold));v.add(mesh(mergeGeos(sc),gold,false,false))}
   v.userData.ports=[2.1,4.3];return v}
 const VASA=makeVasa();scene.add(VASA);
-const crowd=[...Array(10)].map((_,i)=>{const c=charCard(['dutch17','tourist','lady','farmer','dutch17','lady','scholar','farmer','tourist','lady'][i],1.75);scene.add(c);return c});
-const sailors=[...Array(10)].map(()=>{const c=charCard('fisher',1.74);scene.add(c);return c});
-const king=charCard('dutch17',1.86),adm=charCard('english17',1.84),offs=[charCard('admiral',1.82),charCard('english17',1.8)];[king,adm,...offs].forEach(c=>scene.add(c));
+const crowd=[...Array(10)].map((_,i)=>{const c=char3D(['dutch17','tourist','lady','farmer','dutch17','lady','scholar','farmer','tourist','lady'][i],1.75);scene.add(c);return c});
+const sailors=[...Array(10)].map(()=>{const c=char3D('fisher',1.74);scene.add(c);return c});
+const king=char3D('dutch17',1.86),adm=char3D('english17',1.84),offs=[char3D('admiral',1.82),char3D('english17',1.8)];[king,adm,...offs].forEach(c=>scene.add(c));
 const kdoor=new THREE.Group();{kdoor.add(mesh(new THREE.BoxGeometry(2.4,3.6,.3).translate(0,1.8,0),new THREE.MeshStandardMaterial({color:'#4a2a1a',roughness:.7})));kdoor.add(mesh(new THREE.BoxGeometry(2.8,.4,.4).translate(0,3.8,0),new THREE.MeshStandardMaterial({color:'#d8b04a',metalness:.5,roughness:.35})))}kdoor.position.set(-24,QY,30.5);scene.add(kdoor);
 const buoy=new THREE.Group();{buoy.add(mesh(new THREE.CylinderGeometry(.5,.7,1.2,12).translate(0,.4,0),new THREE.MeshStandardMaterial({color:'#c0302f'})));buoy.add(mesh(new THREE.CylinderGeometry(.06,.06,2,6).translate(0,1.8,0),new THREE.MeshStandardMaterial({color:'#2a2a2a'})))}buoy.position.set(0,SY,-160);scene.add(buoy);
 const DEB=[...Array(8)].map((_,i)=>{const d=i%3?mesh(new THREE.BoxGeometry(2.4,.18,.35),new THREE.MeshStandardMaterial({color:'#5a4030'})):barang('tong',{seed:331+i});d.visible=false;if(!d.parent)scene.add(d);return d});
@@ -52,7 +53,7 @@ const MU=V(0,0,-100);
  const fl=mesh(new THREE.PlaneGeometry(90,50).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({color:'#3a332c',roughness:.9}),false,true);fl.position.set(MU.x,.06,MU.z);scene.add(fl);
  [[-20,30,10],[20,30,10],[0,34,-10]].forEach(([x,y,z])=>{const s=new THREE.SpotLight('#ffe6c0',900,90,.6,.5,1.4);s.position.set(MU.x+x,y,MU.z+z);s.target.position.set(MU.x,8,MU.z);scene.add(s,s.target)})}
 const MVASA=makeVasa();MVASA.position.set(MU.x,1.5,MU.z-4);scene.add(MVASA);{[-12,0,12].forEach(x=>{const c=mesh(new THREE.BoxGeometry(1.2,1.6,8).translate(0,.8,0),new THREE.MeshStandardMaterial({color:'#4a4038'}));c.position.set(MU.x+x,0,MU.z-4);scene.add(c)})}
-const visitors=[...Array(8)].map((_,i)=>{const c=charCard(['tourist','lady','tourist','scholar','lady','tourist','farmer','lady'][i],1.74);scene.add(c);return c});
+const visitors=[...Array(8)].map((_,i)=>{const c=char3D(['tourist','lady','tourist','scholar','lady','tourist','farmer','lady'][i],1.74);scene.add(c);return c});
 const FX=fxPool(60);
 Object.assign(Y,{y28:makeYear('1628'),km:makeYear('1,3 KM'),y333:makeYear('333 TAHUN'),p98:makeYear('98% ASLI')}); /* [933] layar bersih: 7 teks -> 4 */
 //@@STORY

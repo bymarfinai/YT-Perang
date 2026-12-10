@@ -1,5 +1,6 @@
 // 025 — The Cod Wars (1958–1976): Iceland vs the Royal Navy, won with net-cutters and NATO leverage.
 //@@SET
+window.HOST3D=true;   // Opa 3D (STANDAR 819) — harus DI DALAM //@@SET, baris di luar bagian dibuang saat build
 const NOTXT=()=>{const g=new THREE.Group();g.userData.noFit=1;return g}; /* [uji] teks dibuang demi layar bersih */
 CINE={light:{sun:1.6,hemi:.5,fill:.85,el:[10,22],exp:1.1},bloom:{amt:.45,th:1},grade:{split:.5,warm:.5,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.6,cool:.4},flash:'#ffe2b0',noHookFlash:true};
 ENVOPT={particles:'dust',birds:6,wind:1.4,indoor:[[-90,0,9]],clouds:false,_cn:18};
@@ -27,8 +28,8 @@ const jets=[0,1].map(i=>{const p=PK.plane({body:'#9aa2a6'});p.scale.setScalar(1.
 const RM=V(-90,0,0);makeRoom({pos:RM,w:12,d:10,h:4.4,wall:'#cfc6b2',wains:'#4a3e34',floor:'#5e4a3a',kit:'mr-025-0'});
 const tbl=mesh(new THREE.BoxGeometry(4,.1,1.6),new THREE.MeshStandardMaterial({color:'#4a3426'}));tbl.position.set(RM.x,.85,RM.z-1.6);scene.add(tbl);
 // ---- people ----
-const fish=[charCard('fisher',1.8),charCard('fisher',1.76)];fish.forEach(c=>scene.add(c));const cgo=charCard('coastguard',1.84);scene.add(cgo);const adm=charCard('admiral',1.86);scene.add(adm);
-const diplo=[charCard('suit',1.84),charCard('suit',1.82)];diplo.forEach(c=>scene.add(c));
+const fish=[char3D('fisher',1.8),char3D('fisher',1.76)];fish.forEach(c=>scene.add(c));const cgo=char3D('coastguard',1.84);scene.add(cgo);const adm=char3D('admiral',1.86);scene.add(adm);
+const diplo=[char3D('suit',1.84),char3D('suit',1.82)];diplo.forEach(c=>scene.add(c));
 const FX=fxPool(70);
 // ---- cards ----
 const mapCard=new THREE.Group(); /* [uji] kartu tak terpakai */
@@ -51,7 +52,7 @@ const kos=new THREE.Group();kos.position.copy(MT);scene.add(kos);kos.visible=fal
  const hs=PK.suburbHouse({color:'#e3bf55'});{const b=new THREE.Box3().setFromObject(hs);hs.scale.setScalar(.24/Math.max(.01,b.max.x-b.min.x))}hs.position.set(.16,.02,-.16);kos.add(hs);
  const fm=new THREE.MeshStandardMaterial({color:'#2a2522',roughness:.5});for(let i=0;i<16;i++){const x=-.45+i*.06;if(Math.abs(x+.07)<.06)continue;kos.add(mesh(new THREE.BoxGeometry(.008,.11,.008).translate(x,.075,.12),fm))}kos.add(mesh(new THREE.BoxGeometry(.9,.008,.008).translate(0,.12,.12),fm));
  const gate=new THREE.Group();for(let i=0;i<4;i++)gate.add(mesh(new THREE.BoxGeometry(.006,.1,.006).translate(-.1+i*.022,.07,.12),new THREE.MeshStandardMaterial({color:'#3a3a3a'})));kos.add(gate)}
-const kKid=charCard('tourist',1.8),kOwn=charCard('suit',1.85);[kKid,kOwn].forEach(c=>{c.scale.setScalar(.1);scene.add(c);c.visible=false});
+const kKid=char3D('tourist',1.8),kOwn=char3D('suit',1.85);[kKid,kOwn].forEach(c=>{c.scale.setScalar(.1);scene.add(c);c.visible=false});
 const bigKey=new THREE.Group();{const gm=new THREE.MeshStandardMaterial({color:'#e3bf55',roughness:.3,metalness:.6,emissive:'#4a3505'});bigKey.add(mesh(new THREE.TorusGeometry(.012,.004,8,16),gm));bigKey.add(mesh(new THREE.BoxGeometry(.004,.045,.004).translate(0,-.035,0),gm));bigKey.add(mesh(new THREE.BoxGeometry(.012,.004,.004).translate(.006,-.05,0),gm))}scene.add(bigKey);bigKey.visible=false;
 //@@STORY
 MUSIC_MODE='comic';PRESET_B='sea';

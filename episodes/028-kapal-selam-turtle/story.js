@@ -1,5 +1,6 @@
 // 028 — Bushnell's Turtle (1775–76): the first combat submarine, hand-cranked by one man.
 //@@SET
+window.HOST3D=true;   // Opa 3D (STANDAR 819) — harus DI DALAM //@@SET, baris di luar bagian dibuang saat build
 CINE={light:{sun:1.6,hemi:.5,fill:.85,el:[10,22],exp:1.1},bloom:{amt:.45,th:1},grade:{split:.5,warm:.5,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.6,cool:.4},flash:'#ffe2b0',noHookFlash:true};
 ENVOPT={particles:'dust',birds:4,wind:1,indoor:[[-40,0,9]],clouds:false,_cn:14};
 TOWN.forEach(o=>o.visible=false);
@@ -26,7 +27,7 @@ const tur3=PK.turtleSub();tur3.position.set(RM.x+.6,0,RM.z-1.6);scene.add(tur3);
 const bench=PK.desk({wood:'#6a4a30'});bench.scale.setScalar(1.2);bench.position.set(RM.x-3,0,RM.z-3);scene.add(bench);
 const modernSub=PK.submarine();scene.add(modernSub);
 // ---- people ----
-const bush=charCard('scholar',1.8);scene.add(bush);const lee=charCard('colonial',1.82);scene.add(lee);const brits=[charCard('english17',1.84),charCard('english17',1.8)];brits.forEach(c=>scene.add(c));
+const bush=char3D('scholar',1.8);scene.add(bush);const lee=char3D('colonial',1.82);scene.add(lee);const brits=[char3D('english17',1.84),char3D('english17',1.8)];brits.forEach(c=>scene.add(c));
 const FX=fxPool(60);
 // ---- cards ----
 const ideaCard=new THREE.Group(); /* [928] kartu tak terpakai */
@@ -49,7 +50,7 @@ const kos=new THREE.Group();kos.position.copy(BM);scene.add(kos);kos.visible=fal
  const bk=new THREE.MeshStandardMaterial({color:'#2a2522',roughness:.5});kos.add(mesh(new THREE.TorusGeometry(.05,.008,8,20).translate(-.05,.07,0),bk));kos.add(mesh(new THREE.BoxGeometry(.16,.012,.012).translate(.0,.12,0).rotateZ(.2),bk));kos.add(mesh(new THREE.BoxGeometry(.012,.1,.012).translate(.06,.08,0),bk));kos.add(mesh(new THREE.BoxGeometry(.06,.01,.03).translate(.06,.14,0),new THREE.MeshStandardMaterial({color:'#6a2a24'})));
  kos.add(mesh(new THREE.TorusGeometry(.03,.006,6,16).rotateY(Math.PI/2).translate(-.11,.2,0),new THREE.MeshStandardMaterial({color:'#c9a03a',metalness:.5,roughness:.3})))}
 const flood=mesh(new THREE.BoxGeometry(.37,1,.27).translate(0,.5,0),new THREE.MeshStandardMaterial({color:'#3f8fb0',transparent:true,opacity:.45,depthWrite:false,roughness:.1}),false,false);flood.position.set(0,.02,0);kos.add(flood);
-const rider=charCard('engineer',1.8);rider.scale.setScalar(.1);scene.add(rider);rider.visible=false;
+const rider=char3D('engineer',1.8);rider.scale.setScalar(.1);scene.add(rider);rider.visible=false;
 // ---- X-ray air: a bubble of air inside the workshop Turtle that shrinks ----
 const airB=mesh(new THREE.SphereGeometry(.55,24,16),new THREE.MeshBasicMaterial({color:'#bfeaff',transparent:true,opacity:.45,depthWrite:false,toneMapped:false}),false,false);airB.layers.set(L_FX);scene.add(airB);airB.visible=false;
 // ---- plan labels under the real keel ----

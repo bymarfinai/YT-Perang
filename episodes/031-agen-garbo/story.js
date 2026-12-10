@@ -1,6 +1,7 @@
 // 031 — Agent Garbo (Juan Pujol García): rejected three times, decorated twice. Rumus cerita B. Tone: light, clever. No regime symbols (generic medals, civilian handlers).
 // palet: pastel Lisbon (kuning-merah muda) · kertas krem · biru laut Selat · navy-merah Opa
 //@@SET
+window.HOST3D=true;   // Opa 3D (STANDAR 819) — harus DI DALAM //@@SET, baris di luar bagian dibuang saat build
 CINE={light:{sun:1.6,hemi:.5,fill:.85,el:[12,26],exp:1.1},bloom:{amt:.4,th:1},grade:{split:.45,warm:.55,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.4,cool:.3},flash:'#ffe2b0',noHookFlash:true};
 DIRECT={antic:true,eye:1};
 ENVOPT={particles:'leaves',birds:6,wind:1,indoor:[[-110,0,9],[110,0,9]],clouds:false};
@@ -58,7 +59,7 @@ const CA=V(0,0,-130);
 const clockT=mesh(new THREE.CylinderGeometry(.25,.25,.06,24).rotateX(Math.PI/2),new THREE.MeshStandardMaterial({map:canvasTex(128,128,g=>{g.fillStyle='#f4efe2';g.fillRect(0,0,128,128);g.strokeStyle='#1b1519';g.lineWidth=6;g.beginPath();g.arc(64,64,58,0,7);g.stroke();for(let i=0;i<12;i++){const a=i/12*Math.PI*2;g.fillRect(64+Math.cos(a)*48-3,64+Math.sin(a)*48-3,6,6)}}),roughness:.6}),false,false);
 const hand=mesh(new THREE.BoxGeometry(.02,.17,.01).translate(0,.08,0),new THREE.MeshStandardMaterial({color:'#1b1519'}),false,false);hand.position.z=.035;clockT.add(hand);clockT.position.set(CA.x-5.4,2.1,CA.z+1.2);{const pst=mesh(new THREE.BoxGeometry(.1,2,.1).translate(0,1,0),new THREE.MeshStandardMaterial({color:'#5a4a3a'}));pst.position.set(CA.x-5.4,0,CA.z+1.05);scene.add(pst)}scene.add(clockT);
 // ================= people, 3D text =================
-const pujol=charCard('suit',1.78),brit=[charCard('officer',1.84),charCard('suit',1.82)],ger=charCard('suit',1.84),sold=[...Array(4)].map(()=>charCard('dutch49',1.82));[pujol,...brit,ger,...sold].forEach(c=>scene.add(c));
+const pujol=char3D('suit',1.78),brit=[char3D('officer',1.84),char3D('suit',1.82)],ger=char3D('suit',1.84),sold=[...Array(4)].map(()=>char3D('dutch49',1.82));[pujol,...brit,ger,...sold].forEach(c=>scene.add(c));
 const ghostTex=canvasTex(280,420,g=>{g.setLineDash([16,12]);g.strokeStyle='rgba(255,255,255,.95)';g.lineWidth=8;g.beginPath();g.ellipse(140,80,56,62,0,0,7);g.stroke();g.beginPath();g.moveTo(60,160);g.lineTo(220,160);g.lineTo(240,410);g.lineTo(40,410);g.closePath();g.stroke()});
 const GH=[...Array(10)].map(()=>{const m=mesh(new THREE.PlaneGeometry(.9,1.35).translate(0,.68,0),new THREE.MeshBasicMaterial({map:ghostTex,transparent:true,depthWrite:false,toneMapped:false}),false,false);m.layers.set(L_CARD);m.visible=false;scene.add(m);return m});
 const CHAIRS=[...Array(10)].map((_,i)=>{const k=formaActor('perabot-kursi',{seed:320+i});k.position.set(-3+i*1.15,0,-3.2);k.rotation.y=Math.PI;k.visible=false;scene.add(k);return k});

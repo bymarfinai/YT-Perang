@@ -1,6 +1,7 @@
 // 035 — The Anglo-Zanzibar War (27 Aug 1896): 38 minutes, and the bill came later. Tone: wry but respectful — no graphic destruction, casualties stated calmly.
 // palet: biru-hijau Samudra Hindia · putih kapur istana · kayu cokelat · merah bendera kesultanan · navy-merah Opa
 //@@SET
+window.HOST3D=true;   // Opa 3D (STANDAR 819) — harus DI DALAM //@@SET, baris di luar bagian dibuang saat build
 CINE={light:{sun:1.6,hemi:.55,fill:.9,el:[14,32],exp:1.1},bloom:{amt:.45,th:1},grade:{split:.45,warm:.55,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.4,cool:.3},flash:'#ffe2b0',noHookFlash:true};
 DIRECT={antic:true,eye:1};
 ENVOPT={particles:'leaves',birds:6,wind:1.1,clouds:false};
@@ -46,7 +47,7 @@ const pitch=new THREE.Group();{pitch.add(mesh(new THREE.BoxGeometry(.6,.012,.4).
   const b1=mesh(new THREE.BoxGeometry(.06,.45,.06).translate(0,.225,0),new THREE.MeshStandardMaterial({color:'#2f62b8'})),b2=mesh(new THREE.BoxGeometry(.06,.38,.06).translate(0,.19,0),new THREE.MeshStandardMaterial({color:'#c0302f'}));b1.position.set(-.12,.01,0);b2.position.set(.12,.01,0);pitch.add(b1,b2);pitch.userData.b=[b1,b2]}
 pitch.position.set(DT.x+.15,HTOP,DT.z);scene.add(pitch);
 // people
-const khalid=charCard('sultan',1.84),hamud=charCard('sultan',1.8),brit=[charCard('whiteofc',1.84),charCard('suit',1.8)],folk=[...Array(5)].map((_,i)=>{const c=charCard(['farmer','lady','farmer','lady','tourist'][i],1.74);scene.add(c);return c});[khalid,hamud,...brit].forEach(c=>scene.add(c));
+const khalid=char3D('sultan',1.84),hamud=char3D('sultan',1.8),brit=[char3D('whiteofc',1.84),char3D('suit',1.8)],folk=[...Array(5)].map((_,i)=>{const c=char3D(['farmer','lady','farmer','lady','tourist'][i],1.74);scene.add(c);return c});[khalid,hamud,...brit].forEach(c=>scene.add(c));
 const throne=new THREE.Group();{const gold=new THREE.MeshStandardMaterial({color:'#c9a03a',metalness:.5,roughness:.35}),red=new THREE.MeshStandardMaterial({color:'#8a1f22',roughness:.9});throne.add(mesh(new THREE.BoxGeometry(1.2,.5,1).translate(0,.5,0),red));throne.add(mesh(new THREE.BoxGeometry(1.3,1.8,.2).translate(0,1.3,-.45),gold));[[-.55,.35],[.55,.35],[-.55,-.4],[.55,-.4]].forEach(([x,z])=>throne.add(mesh(new THREE.BoxGeometry(.12,.5,.12).translate(x,.25,z),gold)))}
 throne.position.set(-34,QY,16);scene.add(throne);
 const FX=fxPool(60);

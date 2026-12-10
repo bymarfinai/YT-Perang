@@ -1,5 +1,6 @@
 // 026 — Serangan Umum 1 Maret 1949: six hours that proved the Republic still existed. Tone: proud, respectful (no graphic violence).
 //@@SET
+window.HOST3D=true;   // Opa 3D (STANDAR 819) — harus DI DALAM //@@SET, baris di luar bagian dibuang saat build
 const NOTXT=()=>{const g=new THREE.Group();g.userData.noFit=1;return g}; /* [uji] teks dibuang demi layar bersih */
 CINE={light:{sun:1.6,hemi:.5,fill:.85,el:[10,22],exp:1.1},bloom:{amt:.45,th:1},grade:{split:.5,warm:.5,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.6,cool:.35},flash:'#ffe2b0',noHookFlash:true};
 ENVOPT={particles:'leaves',birds:8,wind:1,indoor:[[-90,0,9]],clouds:false,_cn:14};
@@ -33,9 +34,9 @@ radio.position.set(JG.x+9,0,JG.z-3);scene.add(radio);
 const UN=V(-90,0,0);makeRoom({pos:UN,w:14,d:11,h:5,wall:'#c6d2d6',wains:'#3e4a52',floor:'#3a4a5a',lampCol:'#eef4ff',kit:'mr-026-0'});
 const hs=mesh(new THREE.BoxGeometry(4.2,.12,1),new THREE.MeshStandardMaterial({color:'#6a5a44'}));hs.position.set(UN.x,.85,UN.z-2.2);scene.add(hs);
 // ---- people ----
-const tni=[...Array(6)].map((_,i)=>{const c=charCard(i%3===2?'farmer':'tni',1.76);scene.add(c);return c});
-const nl=[charCard('dutch49',1.84),charCard('dutch49',1.82)];nl.forEach(c=>scene.add(c));const lead=[charCard('suit',1.8),charCard('suit',1.78)];lead.forEach(c=>scene.add(c));
-const deleg=[charCard('suit',1.84),charCard('scholar',1.8),charCard('suit',1.82),charCard('engineer',1.8)];deleg.forEach(c=>scene.add(c));const opr=charCard('tech',1.78);scene.add(opr);
+const tni=[...Array(6)].map((_,i)=>{const c=char3D(i%3===2?'farmer':'tni',1.76);scene.add(c);return c});
+const nl=[char3D('dutch49',1.84),char3D('dutch49',1.82)];nl.forEach(c=>scene.add(c));const lead=[char3D('suit',1.8),char3D('suit',1.78)];lead.forEach(c=>scene.add(c));
+const deleg=[char3D('suit',1.84),char3D('scholar',1.8),char3D('suit',1.82),char3D('engineer',1.8)];deleg.forEach(c=>scene.add(c));const opr=char3D('tech',1.78);scene.add(opr);
 const FX=fxPool(40);
 // ---- cards ----
 const newsCard=new THREE.Group(); /* [uji] kartu tak terpakai */
@@ -69,7 +70,7 @@ const shop=new THREE.Group();{const wm=new THREE.MeshStandardMaterial({map:rep(T
  const inside=mesh(new THREE.PlaneGeometry(4.1,2.5),new THREE.MeshBasicMaterial({color:'#ffd98a',toneMapped:false}));inside.position.set(0,1.3,2.01);shop.add(inside);shop.userData.in=inside;
  shop.add(mesh(new THREE.BoxGeometry(3,.6,.1).translate(0,3.75,2.05),new THREE.MeshStandardMaterial({color:'#2a5a3a'})))}
 shop.position.set(YG.x+12,0,YG.z+16);shop.rotation.y=-Math.PI/2;scene.add(shop);
-const CROWD=[...Array(12)].map((_,i)=>{const c=charCard(['farmer','lady','tourist','scholar','engineer','lady'][i%6],1.75);scene.add(c);c.visible=false;return c});
+const CROWD=[...Array(12)].map((_,i)=>{const c=char3D(['farmer','lady','tourist','scholar','engineer','lady'][i%6],1.75);scene.add(c);c.visible=false;return c});
 //@@STORY
 MUSIC_MODE='march';PRESET_B='golden';
 const PROPER=new Set(['yogyakarta','belanda','desember','republik','indonesia','dewan','keamanan','pbb','tni','maret']);

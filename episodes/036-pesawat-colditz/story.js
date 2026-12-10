@@ -1,6 +1,7 @@
 // 036 — The Colditz Cock (1944–45): POWs built a glider in the castle attic; it never flew — until a replica in 2012. Tone: light, admiring. No regime symbols (guards generic).
 // palet: putih kapur kastil + atap merah tua · hijau padang rumput · biru-putih kotak-kotak kantong tidur · kayu loteng · navy-merah Opa
 //@@SET
+window.HOST3D=true;   // Opa 3D (STANDAR 819) — harus DI DALAM //@@SET, baris di luar bagian dibuang saat build
 CINE={light:{sun:1.6,hemi:.55,fill:.9,el:[12,28],exp:1.1},bloom:{amt:.45,th:1},grade:{split:.45,warm:.55,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.4,cool:.3},flash:'#ffe2b0',noHookFlash:true};
 DIRECT={antic:true,eye:1};
 ENVOPT={particles:'leaves',birds:8,wind:1.2,indoor:[[-110,0,9]],clouds:false};
@@ -59,7 +60,7 @@ const MQ=new THREE.Group();{const st=new THREE.MeshStandardMaterial({color:'#8a8
 MQ.position.set(DT.x+.1,HTOP,DT.z);scene.add(MQ);const mGL=glider();mGL.scale.setScalar(.012);MQ.add(mGL);const mTUB=mesh(new THREE.BoxGeometry(.025,.015,.012),new THREE.MeshStandardMaterial({color:'#f2f2ee'}),false,false);MQ.add(mTUB);
 const mPath=new THREE.CatmullRomCurve3([V(-.47,.42,-.22),V(-.18,.42,-.22),V(.05,.33,-.12),V(.3,.18,0),V(.5,.02,.12)]);const mLine=mesh(new THREE.TubeGeometry(mPath,40,.003,5,false),new THREE.MeshBasicMaterial({color:'#ffd21f',toneMapped:false}),false,false);MQ.add(mLine);
 // people
-const pows=[...Array(6)].map(()=>{const c=charCard('officer',1.8);scene.add(c);return c}),guard=charCard('dutch49',1.82),gis=[...Array(3)].map(()=>{const c=charCard('gi',1.82);scene.add(c);return c}),tour=[...Array(5)].map((_,i)=>{const c=charCard(['tourist','lady','tourist','engineer','lady'][i],1.74);scene.add(c);return c});scene.add(guard);
+const pows=[...Array(6)].map(()=>{const c=char3D('officer',1.8);scene.add(c);return c}),guard=char3D('dutch49',1.82),gis=[...Array(3)].map(()=>{const c=char3D('gi',1.82);scene.add(c);return c}),tour=[...Array(5)].map((_,i)=>{const c=char3D(['tourist','lady','tourist','engineer','lady'][i],1.74);scene.add(c);return c});scene.add(guard);
 const FX=fxPool(40);
 Object.assign(Y,{y44:makeYear('1944'),apr:makeYear('APRIL 1945'),y12:makeYear('2012'),fly:makeYear('TERBANG!')});
 //@@STORY

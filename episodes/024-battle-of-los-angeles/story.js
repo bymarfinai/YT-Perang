@@ -1,5 +1,6 @@
 // 024 — The "Battle of Los Angeles" (24–25 Feb 1942): 1,400+ AA shells at an enemy that never came.
 //@@SET
+window.HOST3D=true;   // Opa 3D (STANDAR 819) — harus DI DALAM //@@SET, baris di luar bagian dibuang saat build
 const NOTXT=()=>{const g=new THREE.Group();g.userData.noFit=1;return g}; /* [uji] teks dibuang demi layar bersih */
 CINE={light:{sun:1.4,hemi:.6,fill:.8,el:[12,24],exp:1.1},bloom:{amt:.55,th:.9},grade:{split:.5,warm:.5,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.5,cool:.3},flash:'#ffe2b0',noHookFlash:true};
 ENVOPT={particles:'dust',birds:0,wind:1,indoor:[],clouds:false,_cn:12};
@@ -30,8 +31,8 @@ const usub=PK.submarine({hull:'#2e3236'});usub.position.set(SE.x+6,SE.y+.1,SE.z+
 // ---- press room (podium) at x=-80 ----
 const PR=V(-80,0,0);makeRoom({pos:PR,w:12,d:10,h:4.4,wall:'#c9c2ae',wains:'#4a4036',floor:'#5e4a3a',kit:'mr-024-0'});
 const pod=mesh(new THREE.BoxGeometry(1,1.2,.6),new THREE.MeshStandardMaterial({color:'#5a3a26'}));pod.position.set(PR.x,.6,PR.z-2);scene.add(pod);
-const knox=charCard('suit',1.85);scene.add(knox);const press=[charCard('reporter',1.8),charCard('photog',1.8),charCard('reporter',1.78)];press.forEach(c=>scene.add(c));
-const crew=[charCard('gi',1.82),charCard('gi',1.8),charCard('officer',1.84)];crew.forEach(c=>scene.add(c));const civ=[charCard('lady',1.7),charCard('farmer',1.8),charCard('tourist',1.78)];civ.forEach(c=>scene.add(c));
+const knox=char3D('suit',1.85);scene.add(knox);const press=[char3D('reporter',1.8),char3D('photog',1.8),char3D('reporter',1.78)];press.forEach(c=>scene.add(c));
+const crew=[char3D('gi',1.82),char3D('gi',1.8),char3D('officer',1.84)];crew.forEach(c=>scene.add(c));const civ=[char3D('lady',1.7),char3D('farmer',1.8),char3D('tourist',1.78)];civ.forEach(c=>scene.add(c));
 const FX=fxPool(90);
 // ---- cards ----
 const radarCard=new THREE.Group(); /* [uji] kartu tak terpakai */
@@ -49,7 +50,7 @@ const rcon=new THREE.Group();{const bm=new THREE.MeshStandardMaterial({color:'#3
  const gl=new THREE.PointLight('#5dff9a',3,3,1.6);gl.position.set(0,1.3,.3);rcon.add(gl)}
 rcon.position.set(AB.x+14.2,0,AB.z+15.2);rcon.rotation.y=-.6+Math.PI;scene.add(rcon);
 // ---- 'maling!' acted out in the real suburb: residents bang the street-lamp poles ----
-const WG=['farmer','suit','tourist','lady','scholar','engineer','reporter','lady'].map(k=>{const c=charCard(k,1.78);scene.add(c);c.visible=false;return c});
+const WG=['farmer','suit','tourist','lady','scholar','engineer','reporter','lady'].map(k=>{const c=char3D(k,1.78);scene.add(c);c.visible=false;return c});
 const bang=[0,1,2,3,4,5].map(()=>{const m=mesh(new THREE.TorusGeometry(.35,.03,6,24),new THREE.MeshBasicMaterial({color:'#ffd21f',transparent:true,toneMapped:false,depthWrite:false}),false,false);m.layers.set(L_FX);scene.add(m);m.visible=false;return m});
 // ---- 'teori UFO': all searchlights converge on one glowing spot ----
 const UFO=V(CT.x+2,46,CT.z-6);const ufoGlow=new THREE.Sprite(new THREE.SpriteMaterial({map:softT(),color:'#fff2c8',transparent:true,opacity:.9,blending:THREE.AdditiveBlending,depthWrite:false}));ufoGlow.scale.setScalar(9);ufoGlow.position.copy(UFO);ufoGlow.layers.set(L_FX);scene.add(ufoGlow);ufoGlow.visible=false;
