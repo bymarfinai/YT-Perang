@@ -66,7 +66,7 @@ window.BAB = ADEGAN.map(([t, n]) => [t, {hook: 'Hook: 4 orang angkat tank', unit
   debu.visible = !diMeja && !foto;
 
   /* kamera */
-  cam.fov = diMeja ? (nama === 'medali' || nama === 'rahasia' ? 34 : 44) : nama === 'udara' && !foto ? 20 : 42; cam.near = diMeja ? .01 : .03; cam.far = diMeja ? 40 : 3000;
+  cam.fov = diMeja ? (nama === 'medali' ? 34 : nama === 'rahasia' ? 40 : 44) : nama === 'udara' && !foto ? 20 : 42; cam.near = diMeja ? .01 : .03; cam.far = diMeja ? 40 : 3000;
   { const K = KAM[nama]; let ks = K; const pot = [...POTONG].filter(p => p > TA(ai) && p < AK(ai));
     pot.forEach(p => { ks = t < p ? ks.filter(k => k[0] < p) : ks.filter(k => k[0] >= p); });
     const p = lintas(ks, t, 1), j = diMeja ? .002 : foto ? .05 : .02; const s = lintas(ks, t, 2);
@@ -189,7 +189,7 @@ const KAM = {
   buldoser: [[TA(5), [-16, 40, 2.5], [-16, 0, 2.5]], [kt('lewat') + .3, [-15, 36, 2.2], [-15, 0, 2.2]], [kt('palsu') - .6, [-24.5, 5.6, 1.9], [-8.8, .6, -3.0]], [AK(5), [-23.6, 5.3, 1.6], [-8.6, .6, -3.0]]]   /* dari belakang, di atas jejak: jejak → buldoser → tank */,
   teater: [[TA(6), [.1, .62, 1.75], [-.02, .3, 0]], [kt('teater') + .2, [.05, .4, 1.35], [-.06, .2, .1]], [kt('penontonnya') - .2, [-.06, .16, 1.12], [-.1, .14, .1]], [AK(6), [-.07, .15, 1.04], [-.1, .15, .1]]],
   divisi: [[TA(7), [.0, .62, 1.0], [0, 0, .36]], [kt('menyamar'), [.02, .78, 1.08], [0, 0, .34]], [AK(7), [.03, .9, 1.15], [0, 0, .33]]],
-  rahasia: [[TA(8), [.32, .3, .78], [0, .0, .34]], [kt('dibuka') - .3, [.12, .42, .7], [.02, 0, .34]], [AK(8), [.06, .38, .62], [.04, 0, .35]]],
+  rahasia: [[TA(8), [.3, .36, .82], [0, .0, .34]], [kt('dibuka') - .3, [.12, .58, .84], [.02, 0, .35]], [AK(8), [.07, .62, .8], [.03, 0, .36]]],
   medali: [[TA(9), [.34, .24, .95], [0, .07, .36]], [kt('medali'), [.1, .2, .85], [0, .075, .36]], [AK(9), [-.12, .19, .82], [0, .075, .36]]],
   tutup: [[TA(10), [0, .55, 1.65], [0, .32, 0]], [kt('butuh') - .3, [.04, .47, 1.0], [.09, .02, .46]], [kt('imajinasi') + .5, [.1, .55, 1.68], [.12, .34, 0]], [TOTAL, [.1, .58, 1.82], [.12, .35, 0]]]};
 const POTONG = new Set([T_FOTO, kt('palsu') - .6, kt('meriam') - .15, kt('pesawat') - .15, kt('dipompa') - .15]);   /* potong bersih antar-objek di adegan pompa */
@@ -379,14 +379,45 @@ const MAP_R = new THREE.Group(); SET_MEJA.add(MAP_R); MAP_R.position.set(0, .004
 const texMapLuar = kanvasTexF(600, 440, (x, w, h) => { x.fillStyle = '#C9A86A'; x.fillRect(0, 0, w, h); const r = rng(8); for (let k = 0; k < 3000; k++) { x.fillStyle = `rgba(${r() < .5 ? '90,60,30' : '255,240,200'},${r() * .07})`; x.fillRect(r() * w, r() * h, 2 + r() * 10, 2 + r() * 10); }
   x.fillStyle = 'rgba(60,40,20,.85)'; x.font = `700 30px "Courier New",monospace`; x.fillText('ARSIP  ·  1944', 40, 70); x.fillText('BERKAS NO. 23', 40, 110);
   x.save(); x.translate(w * .55, h * .62); x.rotate(-.12); x.strokeStyle = 'rgba(170,30,24,.9)'; x.lineWidth = 9; x.strokeRect(-210, -58, 420, 116); x.fillStyle = 'rgba(170,30,24,.9)'; x.textAlign = 'center'; x.font = `900 96px "${FONT.judul}"`; x.fillText('RAHASIA', 0, 34); x.restore(); });
-const texMapDalam = kanvasTex(600, 440, (x, w, h) => { x.fillStyle = '#EDE6D2'; x.fillRect(0, 0, w, h); x.fillStyle = 'rgba(40,40,40,.8)'; x.font = `700 26px "Courier New",monospace`; x.fillText('LAPORAN OPERASI TIPUAN', 40, 60);
-  for (let i = 0; i < 9; i++) { x.fillStyle = 'rgba(50,50,50,.45)'; x.fillRect(40, 92 + i * 26, 200 + (i * 53 % 240), 9); } x.fillStyle = '#6E6E66'; x.fillRect(340, 100, 210, 150); x.fillStyle = '#4A4A44'; x.fillRect(360, 180, 120, 40); x.fillRect(370, 165, 60, 20); });
+/* isi map: laporan ketikan + foto hitam-putih tank karet berpenjepit. Generik, tanpa lambang/nomor kesatuan. */
+const texMapDalam = kanvasTexF(1400, 1000, (x, w, h) => { const r = rng(96); x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = '#EDE6D2'; x.fillRect(0, 0, w, h);
+  for (let k = 0; k < 2500; k++) { x.fillStyle = `rgba(${r() < .5 ? '120,100,70' : '255,250,235'},${r() * .05})`; x.fillRect(r() * w, r() * h, 2 + r() * 12, 2 + r() * 12); }
+  const g = x.createRadialGradient(w * .5, h * .5, h * .35, w * .5, h * .5, w * .75); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(120,90,40,.28)'); x.fillStyle = g; x.fillRect(0, 0, w, h);
+  x.strokeStyle = 'rgba(140,100,50,.22)'; x.lineWidth = 7; x.beginPath(); x.arc(1090, 820, 78, .3, 5.9); x.stroke();   // bekas cangkir kopi
+  const ketik = (t, X, Y, uk = 30, tb = 400, a = .85) => { x.font = `${tb} ${uk}px "Courier New",Courier,monospace`; x.fillStyle = `rgba(28,26,24,${a})`; x.fillText(t, X, Y); };
+  ketik('RAHASIA', 70, 90, 34, 700); ketik('LAPORAN OPERASI TIPUAN', 70, 140, 40, 700); ketik('Sektor depan  ·  1944', 70, 186, 28);
+  x.fillStyle = 'rgba(28,26,24,.7)'; x.fillRect(70, 206, 700, 3);
+  ['1. Dekoi karet dipasang sebelum subuh:', '   tank, meriam, dan pesawat tiup.', '2. Truk pengeras suara memutar suara', '   kolom tank. Terdengar s.d. 24 km.',
+   '3. Buldoser membuat jejak rantai di', '   jalur masuk depo.', '4. Pengintai udara lawan melapor:', '   "divisi lapis baja di sektor ini".'].forEach((t, i) => ketik(t, 70, 262 + i * 44, 29));
+  ketik('Kekuatan sebenarnya :  1.100 orang', 70, 650, 30, 700); ketik('Kesan di pihak lawan: 40.000 orang', 70, 696, 30, 700);
+  x.strokeStyle = 'rgba(170,40,30,.8)'; x.lineWidth = 4; x.beginPath(); x.moveTo(66, 710); x.quadraticCurveTo(400, 722, 700, 706); x.stroke();   // garis bawah pensil merah
+  ketik('Dilarang dibuka sampai pemberitahuan', 70, 790, 26, 400, .7); ketik('lebih lanjut.', 70, 826, 26, 400, .7);
+  x.strokeStyle = 'rgba(30,40,90,.75)'; x.lineWidth = 3; x.beginPath(); x.moveTo(80, 910); for (let i = 0; i < 9; i++) x.bezierCurveTo(110 + i * 26, 870 + (i % 2) * 50, 120 + i * 26, 940, 140 + i * 26, 900); x.stroke();   // paraf
+  ketik('Komandan lapangan', 80, 950, 24, 400, .6);
+  /* foto hitam-putih tank karet, bertepi putih, miring, dijepit klip */
+  x.save(); x.translate(1060, 300); x.rotate(.06); x.fillStyle = 'rgba(0,0,0,.25)'; x.fillRect(-268, -188, 548, 400); x.fillStyle = '#F4F1EA'; x.fillRect(-280, -200, 548, 400);
+  const fx = -256, fy = -176, fw = 500, fh = 300, sg = x.createLinearGradient(0, fy, 0, fy + fh); sg.addColorStop(0, '#B8B8B4'); sg.addColorStop(.55, '#9A9A96'); sg.addColorStop(.56, '#6E6E68'); sg.addColorStop(1, '#4E4E4A');
+  x.fillStyle = sg; x.fillRect(fx, fy, fw, fh);
+  for (let i = 0; i < 7; i++) { x.fillStyle = 'rgba(60,62,58,.9)'; const px = fx + 20 + i * 70, ph = 40 + (i * 37 % 30); x.beginPath(); x.ellipse(px, fy + 165 - ph * .5, 22, ph * .5, 0, 0, 7); x.fill(); }   // pepohonan jauh
+  const tx = fx + 250, ty = fy + 205; x.fillStyle = '#3A3A36';
+  x.beginPath(); x.roundRect(tx - 150, ty - 20, 300, 56, 26); x.fill();                 // rantai gembung
+  x.fillStyle = '#52524C'; x.beginPath(); x.roundRect(tx - 135, ty - 58, 270, 48, 22); x.fill();   // lambung
+  x.beginPath(); x.ellipse(tx - 15, ty - 72, 70, 32, 0, 0, 7); x.fill();               // kubah
+  x.lineCap = 'round'; x.strokeStyle = '#4A4A44'; x.lineWidth = 14; x.beginPath(); x.moveTo(tx + 40, ty - 76); x.lineTo(tx + 160, ty - 82); x.stroke();   // laras
+  x.fillStyle = '#2C2C28'; for (let i = 0; i < 6; i++) { x.beginPath(); x.arc(tx - 115 + i * 46, ty + 8, 15, 0, 7); x.fill(); }
+  x.strokeStyle = 'rgba(200,200,190,.35)'; x.lineWidth = 3; x.beginPath(); x.moveTo(tx - 125, ty - 50); x.quadraticCurveTo(tx, ty - 60, tx + 125, ty - 50); x.stroke();   // kilap karet
+  x.strokeStyle = 'rgba(40,40,36,.8)'; x.lineWidth = 2; [[-150, 4, -190, 60], [150, 4, 190, 60], [-60, -40, -110, 70], [60, -40, 110, 70]].forEach(([a, b, c, d]) => { x.beginPath(); x.moveTo(tx + a, ty + b); x.lineTo(tx + c, ty + d); x.stroke(); });   // tali pasak
+  x.fillStyle = 'rgba(80,80,76,.9)'; x.beginPath(); x.ellipse(tx - 60, ty + 62, 10, 22, .3, 0, 7); x.fill(); x.beginPath(); x.ellipse(tx - 40, ty + 58, 10, 24, -.2, 0, 7); x.fill();   // dua orang kecil
+  for (let k = 0; k < 4000; k++) { x.fillStyle = `rgba(${r() < .5 ? '0,0,0' : '255,255,255'},${r() * .12})`; x.fillRect(fx + r() * fw, fy + r() * fh, 2, 2); }   // butir film
+  x.font = 'italic 400 26px "Courier New",monospace'; x.fillStyle = 'rgba(40,40,40,.75)'; x.fillText('foto 3 · dekoi tank, pagi', fx + 6, fy + fh + 50);
+  x.strokeStyle = '#8C8E90'; x.lineWidth = 7; x.beginPath(); x.roundRect(-40, -236, 52, 130, 24); x.stroke(); x.beginPath(); x.roundRect(-28, -222, 30, 96, 14); x.stroke();   // klip kertas
+  x.restore(); });
 const texCap96 = kanvasTexF(512, 220, (x, w, h) => { x.clearRect(0, 0, w, h); x.translate(w / 2, h / 2); x.rotate(-.1); x.strokeStyle = 'rgba(30,70,150,.92)'; x.lineWidth = 9; x.strokeRect(-220, -78, 440, 156); x.fillStyle = 'rgba(30,70,150,.92)'; x.textAlign = 'center';
   x.font = `800 44px "${FONT.sub}"`; x.fillText('DIBUKA', 0, -18); x.font = `900 84px "${FONT.judul}"`; x.fillText('1996', 0, 60); });
 tambah(new THREE.BoxGeometry(.3, .012, .22), mStd('#EDE6D2', .9), 0, .006, 0, MAP_R);
 const SAMPUL = new THREE.Group(); SAMPUL.position.set(-.15, .014, 0); MAP_R.add(SAMPUL);
 { const luar = tambah(new THREE.BoxGeometry(.3, .003, .22), mStd('#ffffff', .85), .15, 0, 0, SAMPUL); luar.material = [mStd('#C9A86A', .85), mStd('#C9A86A', .85), mStd('#ffffff', .85, 0, {map: texMapLuar}), mStd('#D8C08A', .85), mStd('#C9A86A', .85), mStd('#C9A86A', .85)]; }
-tambah(new THREE.PlaneGeometry(.28, .2).rotateX(-Math.PI / 2), mStd('#ffffff', .9, 0, {map: texMapDalam}), .01, .012, 0, MAP_R);
+{ texMapDalam.anisotropy = 8; tambah(new THREE.PlaneGeometry(.28, .2).rotateX(-Math.PI / 2), mStd('#ffffff', .9, 0, {map: texMapDalam}), .01, .012, 0, MAP_R); }
 const CAP96 = new THREE.Mesh(new THREE.PlaneGeometry(.16, .07).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({map: texCap96, transparent: true, depthWrite: false, roughness: .9})); CAP96.position.set(.05, .014, .04); MAP_R.add(CAP96);
 /* medali emas generik (bukan tiruan desain medali asli): cincin daun salam + angka tahun */
 const MEDALI = new THREE.Group(); SET_MEJA.add(MEDALI); MEDALI.position.set(0, 0, .36);
