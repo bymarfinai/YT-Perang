@@ -467,6 +467,12 @@ function kapalRoro() {
   const H = lambung(L, {LP, B: 32, D, T, e: .2, rake: 3, g0: .95, zb: 2.5, tr: .9, flare: .015, sheer: y => -5 * Math.pow(smooth(-82, -100, y), 1.6), dk: .3, bt: .45, segs: 64},
     {bottom: RED, boot: BOOT, hull: NAVY, deck: DECK, atas: WHITE, zA: 14});
   const HB = 16;
+  // bukaan dek mobil di buritan (di balik r_ramp): lambung dilubangi + ruang dek gelap, lantai bergaris kuning, lampu langit-langit
+  const LUBANG = 'box(12,24,7.6) | move(7.5,92,16.2)';   // lantai dek z 12,4 = permukaan atas ramp di engsel
+  L.forEach((s, i) => { if (/^(hull|hullatas) = /.test(s)) { const k = s.lastIndexOf(' | '); L[i] = s.slice(0, k) + ` | cut(${LUBANG})` + s.slice(k); } });
+  L.push(`cardeck = box(12.4,21,8) | move(7.5,90.5,16.2) | cut(box(12,21,7.6) | move(7.5,91,16.2)) | ${M('zinc', hex('#3c3b37'), .9, .1)}`);
+  L.push(`cardeckline = ${multi('box(0.25,20,0.02)', [4.5, 7.5, 10.5].map(x => [x, 90.5, 12.41]))} | ${M('paint', hex('#c9a63a'), .7)}`);
+  L.push(`cardecklamp = ${multi('box(1.6,0.4,0.08)', [83, 88, 93, 98].flatMap(y => [[4.5, y, 19.96], [10.5, y, 19.96]]))} | ${PUTIH}`);
   L.push(`bulb = sphere(1,segs=32) | scale(3.6,13,4.4) | move(0,${f(-LP / 2 + 1.5)},4.6) | ${RED}`);
   // 2 pita dek di sisi putih + 10 kisi ventilasi per sisi
   [-1, 1].forEach((s, i) => { L.push(`bands${i} = ${multi('box(0.2,150,0.35)', [[s * (H.hb(0, 20) + .05), 5, 20], [s * (H.hb(0, 27) + .05), 5, 27]])} | ${GREY}`);

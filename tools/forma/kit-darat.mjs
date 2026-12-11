@@ -4,7 +4,7 @@
 // BUKAN irisan padat bodi (irisan padat → tampak "selongsong disambung", lihat catatan P2 di SERAH-TERIMA).
 // Bagian bergerak = node r_<id>_* (pivot = tengah bbox, atau lewat opsi `poros`, koordinat engine):
 //   pikap: r_fl/r_fr/r_rl/r_rr (roda, sumbu x), r_bak (pintu bak belakang, poros PIKAP_POROS)
-//   van: roda r_fl…r_rr · truk-30: roda r_fl…r_rr, r_bak (papan belakang, poros TRUK30_POROS); dudukan senapan di Forma (0, 1.3, 2.02)
+//   van: roda r_fl…r_rr, pintu kargo kanan r_pintu1 (depan, poros VAN_POROS) / r_pintu2 (belakang) · truk-30: roda r_fl…r_rr, r_bak (papan belakang, poros TRUK30_POROS); dudukan senapan di Forma (0, 1.3, 2.02)
 //   senapan-mesin: r_ayun (seluruh senapan berayun di garpu; pivot = titik dudukan (0,0,0) → poros SENAPAN_POROS)
 //   gudang-radar: r_antena (piringan radar berputar sumbu tegak)
 // Pakai: node tools/forma/kit-darat.mjs [kunci…] → assets/forma/src/<kunci>.forma, lalu FORMA=… node tools/forma-build.mjs <kunci>
@@ -101,6 +101,7 @@ function pikap() {
    P 4,32 × L 1,76 × T 1,98 m, wheelbase 2,5 m, ban Ø 0,68 m. Atap putih, badan mustard; bukan tiruan van bermerek (tanpa lambang, tanpa lekuk V).
    Detail: kaca depan terbelah 2, 2 kaca pintu kabin, pintu kargo ganda kanan (3 engsel, 2 gagang), pintu belakang ganda, lis karet samping,
    talang atap, 2 lampu bulat + 2 sein, 5 celah ventilasi depan, bemper krom, 2 spion, 2 wiper, lampu belakang tegak. */
+export const VAN_POROS = { pintu1: [.885, .98, .6], pintu2: [.885, .98, -.5] };   // engine: buka pintu1 rotation.y = −1.7, pintu2 = +1.7
 function van() {
   const L = [], C = PAINT('#c4963a'), WH = PAINT('#e4e0d4'), FA = -1.38, RA = 1.12, R = .34, W = .88;
   const side = cr([[-2.1, .34], [-2.16, .6], [-2.16, 1.0], [-2.12, 1.28], [-2.04, 1.62], [-1.94, 1.86], [-1.7, 1.96], [0, 1.975], [1.8, 1.97], [2.05, 1.9], [2.14, 1.7], [2.16, 1.0], [2.15, .55], [2.08, .34], [0, .33]], 3, true);
@@ -111,17 +112,24 @@ function van() {
   L.push(`_RZ = box(2,5,1) | move(0,0,2.12)`);
   const pane = s => [[s * .8, 1.17], [s * .76, 1.58], [s * .035, 1.58], [s * .035, 1.17]];
   L.push(`_win = ${tembusY(pane(1), -3, -1.95)} | add(${tembusY(pane(-1).reverse(), -3, -1.95)}) | add(${tembusX([[-1.93, 1.17], [-1.88, 1.58], [-1.2, 1.58], [-1.2, 1.17]])})`);
-  L.push(`body = _V | cut(_RZ) | cut(_win) | cut(_arches) | ${C}`);
+  // pintu kargo kanan BISA DIBUKA: lubang di bodi + ruang kargo gelap + 2 daun pintu r_pintu1 (depan) / r_pintu2 (belakang), engsel di tepi luar
+  L.push(`_door = box(1.12,1.08,1.14) | move(0.44,-0.05,0.98)`);
+  L.push(`body = _V | cut(_RZ) | cut(_win) | cut(_arches) | cut(_door) | ${C}`);
+  L.push(`cargo = box(1.0,1.08,1.14) | move(0.38,-0.05,0.98) | cut(box(1.0,1.04,1.1) | move(0.42,-0.05,0.98)) | ${M('trim', [.07, .068, .062], .85)}`);
   L.push(`roof = _V | intersect(_RZ) | ${WH}`);
   L.push(`tubs = ${multi('cyl(0.4,0.04,segs=28,axis=x)', [[-.62, FA, .34], [.62, FA, .34], [-.62, RA, .34], [.62, RA, .34]])} | ${BLACK}`);
   L.push(`glass = _V | intersect(_win) | ${GLASS}`);
   // pintu: kabin (2 sisi), kargo ganda kanan, belakang ganda
   L.push(`seams = ${seamV(.884, [-1.13], .45, 1.62)} | add(${seamH(.884, -1.9, -1.13, [1.63])}) | ${TRIM}`);
-  L.push(`cargodoor = ${multi('box(0.012,0.012,1.16)', [-.6, -.05, .5].map(y => [.884, y, .98]))} | add(box(0.012,1.1,0.012) | move(0.884,-0.05,1.56)) | add(box(0.012,1.1,0.012) | move(0.884,-0.05,0.4)) | ${TRIM}`);
+  [[1, -.33, -.06, -.15], [2, .23, -.04, .05]].forEach(([i, y, ye, yg]) => {
+    L.push(`r_pintu${i}_panel = box(0.02,0.54,1.13) | move(0.876,${f(y)},0.98) | ${C}`);
+    L.push(`r_pintu${i}_tepi = box(0.012,0.012,1.13) | move(0.888,${f(ye)},0.98) | add(box(0.012,0.54,0.012) | move(0.888,${f(y)},1.54)) | add(box(0.012,0.54,0.012) | move(0.888,${f(y)},0.42)) | ${TRIM}`);
+    L.push(`r_pintu${i}_gagang = box(0.02,0.12,0.03) | move(0.892,${f(yg)},1.0) | ${CHROME}`);
+    L.push(`r_pintu${i}_lis = box(0.02,0.54,0.05) | move(0.893,${f(y)},0.95) | ${RUBBER}`); });
   L.push(`hinges = ${multi('cyl(0.02,0.1,segs=10)', [[.89, -.61, .6], [.89, -.61, 1.0], [.89, -.61, 1.4], [.89, .51, .6], [.89, .51, 1.0], [.89, .51, 1.4]])} | ${CHROME}`);
-  L.push(`handles = ${multi('box(0.02,0.12,0.03)', [[.892, -.15, 1.0], [.892, .05, 1.0], [-.892, -1.25, 1.12], [.892, -1.25, 1.12]])} | add(${multi('box(0.03,0.02,0.12)', [[-.08, 2.17, 1.1], [.08, 2.17, 1.1]])}) | ${CHROME}`);
+  L.push(`handles = ${multi('box(0.02,0.12,0.03)', [[-.892, -1.25, 1.12], [.892, -1.25, 1.12]])} | add(${multi('box(0.03,0.02,0.12)', [[-.08, 2.17, 1.1], [.08, 2.17, 1.1]])}) | ${CHROME}`);
   L.push(`reardoor = box(0.012,0.012,1.3) | move(0,2.162,1.0) | add(box(1.4,0.012,0.012) | move(0,2.162,1.66)) | ${TRIM}`);
-  L.push(`rubstrip = ${multi('box(0.02,3.7,0.05)', [[-.89, .1, .95], [.89, .1, .95]])} | ${RUBBER}`);
+  L.push(`rubstrip = box(0.02,3.7,0.05) | move(-0.89,0.1,0.95) | add(box(0.02,1.12,0.05) | move(0.89,-1.17,0.95)) | add(box(0.02,1.42,0.05) | move(0.89,1.24,0.95)) | ${RUBBER}`);
   L.push(`gutters = ${batang([-.85, -1.85, 1.7], [-.85, 1.95, 1.7], .012)} | add(${batang([.85, -1.85, 1.7], [.85, 1.95, 1.7], .012)}) | ${CHROME}`);
   // depan: lampu, sein, celah ventilasi, bemper; belakang: lampu tegak, bemper, pelat polos
   lampuBulat(L, 'heads', [[-.6, -2.175, .95], [.6, -2.175, .95]], .085, PUTIH);

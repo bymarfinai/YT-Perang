@@ -23,6 +23,8 @@ let T_NOW = 0;
 const WP = (o, v) => { o.updateMatrixWorld(true); return o.localToWorld(V3(...v)).toArray(); };
 const mGlow = (c, k = 3) => new THREE.MeshBasicMaterial({color: C(c).multiplyScalar(k), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false});
 const P_AYAM = {kepala: [0, .33, .085]}, P_PIKAP = {bak: [0, .76, -2.64]};
+/* van: pintu kargo ganda di sisi kanan (+x lokal) — buka saat kursi keluar/masuk (k 0..1) */
+const P_VAN = {pintu1: [.885, .98, .6], pintu2: [.885, .98, -.5]}, bukaVan = (v, k) => { const P = v.userData.parts; if (P.pintu1) P.pintu1.rotation.y = -1.75 * k; if (P.pintu2) P.pintu2.rotation.y = 1.75 * k; };
 const patukAyam = (a, k) => { const h = a.userData.parts.kepala; if (h) h.rotation.x = .8 * k; };
 const ritme = (t, f, off = 0) => Math.pow(Math.max(0, Math.sin((t + off) * f * Math.PI)), 6);
 /* label tarif (kertas bertali) */
@@ -38,13 +40,15 @@ const fa = (k, o = {}) => formaAktor(k, Object.assign({induk: PG, kotor: .4, hal
 [-70, 5].forEach((x, i) => fa('gudang-pelabuhan', {pos: [x, YL, PL.gudangZ], ry: Math.PI / 2, benih: 101 + i, kotor: .9}));
 [-60, 40].forEach((x, i) => fa('derek-pelabuhan', {pos: [x, YL, PL.derekZ], benih: 104 + i, kotor: .5, poros: {bum: [0, 45, 15]}}));
 const RORO = fa('kapal-roro', {pos: [-20, -9.5, 101], benih: 107, kotor: .3, poros: {ramp: [7.5, 12, -100.4]}});
-{ const r = RORO.userData.parts.ramp; if (r) r.rotation.x = -1.5; }
+/* ramp diturunkan di frame (parts baru ada sesudah GLB dimuat): ujungnya menyentuh dermaga, permukaan atas di engsel = YL + .4 */
+const rampRoro = () => { const r = RORO.userData.parts.ramp; if (r) r.rotation.x = -1.589; };
 /* palet kardus terbuka berisi ayam beku (pembuka) */
 fa('barang-palet', {pos: [-6, YL, -10], ry: .2, benih: 110});
 const KARDUS = [[-6.25, -10.05, .25], [-5.75, -9.9, .1]].map(([x, z, r], i) => fa('barang-kardus-buka', {pos: [x, YL + .14, z], ry: r, benih: 111 + i, hias: {isi: 'FROZEN POULTRY'}, kotor: .3, halus: 30}));
 const AYAM_K = Array.from({length: 9}, (_, i) => fa('ayam-beku', {pos: [-6.25 + (i % 2) * .5 + (hash(i) - .5) * .22, YL + .38 + (i > 5 ? .1 : 0), -10 + (hash(i * 3) - .5) * .2], ry: hash(i * 7) * 6, benih: 115 + i, kotor: 0, halus: 30}));
 const PIKAP_H = fa('pikap', {benih: 120, kotor: .2, halus: 30, poros: P_PIKAP});
-const posPikapH = t => { const z = lerp(1, -26, E.io(clamp(t / 6.2))); return [-12.5, YL + (z > -21 ? .32 * (1 + z / 21) + .05 : 0), z]; };
+/* pikap keluar dari dek mobil roro (lantai YL + .4, mulai di dalam kapal), turun lewat ramp 21,9 m, lalu di dermaga */
+const posPikapH = t => { const z = lerp(11, -27, E.io(clamp(t / 6.4))); return [-12.5, YL + (z > 0 ? .4 : z > -21.9 ? .4 * (1 + z / 21.9) : 0), z]; };
 /* halaman: barisan van & pikap (sasaran), cincin bidik */
 const BARIS = [0, 1, 2, 3, 4, 5].map(k => fa(k % 2 ? 'pikap' : 'van', {pos: [18 + k * 3.4, YL, -40], ry: 0, benih: 130 + k, kotor: .4, halus: 30, poros: k % 2 ? P_PIKAP : undefined}));
 [0, 1, 2, 3, 4].forEach(k => fa(k % 2 ? 'van' : 'pikap', {pos: [19 + k * 3.4, YL, -50], ry: Math.PI, benih: 140 + k, kotor: .4, halus: 30, poros: k % 2 ? undefined : P_PIKAP}));
@@ -53,7 +57,7 @@ const CINCIN = [1, 2].map(k => { const g = new THREE.Group(); g.position.set(18 
 const PIKAP_N = fa('pikap', {pos: [-34, YL, -30], ry: .6, benih: 150, kotor: .2, halus: 30, poros: P_PIKAP});
 const AYAM_N = formaAktor('ayam-beku', {induk: PIKAP_N, pos: [0, 1.17, 1.85], ry: .3, s: 1.6, benih: 151, kotor: 0, halus: 30});
 /* copot: van, pekerja, tumpukan kursi, penghancur */
-const VAN_C = fa('van', {pos: [2, YL, -28.5], ry: Math.PI / 2, benih: 160, kotor: .3, halus: 30});
+const VAN_C = fa('van', {pos: [2, YL, -28.5], ry: -Math.PI / 2, poros: P_VAN, benih: 160, kotor: .3, halus: 30});
 const KURSI_C = fa('kursi-van', {benih: 161, kotor: .3, halus: 30});
 const TUMPUK = [[-2.4, 0, -24.2, .2, 0], [-1.2, 0, -24.0, -.15, 0], [-1.8, .6, -24.1, .1, 0], [-3.4, 0, -23.4, 1.5, 1]].map(([x, y, z, r, rb], i) => { const o = fa('kursi-van', {pos: [x, YL + y, z], ry: r, benih: 162 + i, kotor: .5, halus: 30}); if (rb) o.rotation.x = -1.35; return o; });
 const HANCUR = new THREE.Group(); HANCUR.position.set(5.0, YL, -24.4); HANCUR.rotation.y = -.5; PG.add(HANCUR); const ROL = [];
@@ -114,7 +118,7 @@ formaAktor('ruang-aula-lebar', {induk: PABRIK, benih: 401, kotor: .2, halus: 14}
   for (let k = 0; k < 5; k++) { const p = tambah(new THREE.BoxGeometry(1.1, .7, .008), mStd('#B8D0E0', .05, .2, {transparent: true, opacity: .45}), 0, .55, .1 + k * .035, rk); p.rotation.x = -.2; }
   ['barang-rak', 'barang-rak'].forEach((k, i) => formaAktor(k, {induk: PABRIK, pos: [-6.2 + i * 2.6, 0, -5.8], benih: 410 + i, kotor: .4}));
   for (let k = 0; k < 6; k++) formaAktor('barang-kardus', {induk: PABRIK, pos: [-6.5 + (k % 3) * .55 + (k > 2 ? 2.6 : 0), .02, -5.1], ry: hash(k) - .5, benih: 420 + k, kotor: .3, halus: 30}); }
-const VAN_P = [-5.2, 0, 5.2].map((x, i) => formaAktor('van', {induk: PABRIK, pos: [x, 0, .2], ry: Math.PI / 2, benih: 430 + i, kotor: .05, halus: 30}));
+const VAN_P = [-5.2, 0, 5.2].map((x, i) => formaAktor('van', {induk: PABRIK, pos: [x, 0, .2], ry: -Math.PI / 2, poros: P_VAN, benih: 430 + i, kotor: .05, halus: 30}));
 const KURSI_P = formaAktor('kursi-van', {induk: PABRIK, benih: 440, kotor: .05, halus: 30});
 const lampuP = [[-3, 2], [3, 2]].map(([x, z]) => { const L = new THREE.PointLight(C('#F0F4FF'), 3.0, 14, 2); L.position.set(x, 4.2, z); PABRIK.add(L); return L; }); lampuP[0].castShadow = true; lampuP[0].shadow.mapSize.set(1024, 1024);
 
@@ -159,7 +163,7 @@ const PETA_U = kertasMeja((x, w, h) => { lukisKertas(x, w, h, {benih: 26}); luki
   lukisTeks(x, 'AMERIKA SERIKAT', w * .45, h * .55, {ukuran: 52, warna: 'rgba(60,36,18,.55)'}); lukisVinyet(x, w, h); }, {});
 const PIKAP_U = [[-118, 44], [-112, 36], [-104, 41], [-98, 35], [-95, 44], [-90, 38], [-86, 33], [-81, 36], [-76, 42], [-100, 31], [-108, 47], [-120, 39]].map(([lo, la], i) => { const o = formaAktor('pikap', {induk: SET_MEJA, s: .018, ry: hash(i * 3) * 6, benih: 520 + (i % 4), kotor: .1, halus: 30}); o.userData.uv = uvU([lo, la]); return o; });
 /* van mini + kursi (pajak) */
-const VAN_M = formaAktor('van', {induk: SET_MEJA, s: .05, ry: -.5, benih: 531, kotor: .05, halus: 30}), KURSI_M = formaAktor('kursi-van', {induk: SET_MEJA, s: .05, benih: 532, kotor: .05, halus: 30});
+const VAN_M = formaAktor('van', {induk: SET_MEJA, s: .05, ry: -.5, poros: P_VAN, benih: 531, kotor: .05, halus: 30}), KURSI_M = formaAktor('kursi-van', {induk: SET_MEJA, s: .05, benih: 532, kotor: .05, halus: 30});
 const TAG_T = buatTag('25%', {coret: 1}), TAG_PN = buatTag('2,5%', {warna: '#2A6A3A'});
 /* uang kertas polos bertumpuk + map kasus selesai */
 const texUang = kanvasTex(256, 110, (x, w, h) => { x.fillStyle = '#B8C4A8'; x.fillRect(0, 0, w, h); x.strokeStyle = '#6A7A5A'; x.lineWidth = 6; x.strokeRect(8, 8, w - 16, h - 16); x.fillStyle = 'rgba(70,90,60,.4)'; x.beginPath(); x.ellipse(w / 2, h / 2, 34, 30, 0, 0, 7); x.fill(); });
@@ -202,7 +206,7 @@ function mejaAdegan(t, nama) { MEJA_ISI.forEach(o => { o.visible = false; });
       g.scale.setScalar(i === 2 && c ? 1 + .25 * Math.sin(Math.max(0, t - kt('bertahan')) * 6) * Math.exp(-Math.max(0, t - kt('bertahan')) * 1.2) : 1); });
     if (c) [[CAP_K, TAG_K], [CAP_B, TAG_B]].forEach(([g, s], i) => { const a = kt('dicabut') + i * .15, u = clamp((t - a) / .2); g.visible = u > 0 && lepas < .6; g.position.copy(s.position); g.position.y = .003; g.rotation.y = .2 - .3; g.scale.setScalar(1.6 - .6 * E.out(u)); }); }
   if (nama === 'untung') { PETA_U.visible = true; PIKAP_U.forEach((o, i) => { const k = muncul(o, t, kt('pasar') + i * .18, .3); if (!k) return; const [u, v] = o.userData.uv; o.position.copy(diPetaUV(u, v, .03 * (1 - k))); o.scale.setScalar(.018 * k); }); }
-  if (nama === 'pajak') { VAN_M.visible = true; VAN_M.position.set(.04, 0, .46); const ks = clamp((t - TA(10) - .2) / 2.4); KURSI_M.visible = ks < .98; KURSI_M.position.set(.22 - .16 * E.io(ks), .02 + .03 * Math.sin(Math.PI * ks), .52 - .05 * E.io(ks)); KURSI_M.rotation.y = -.5;
+  if (nama === 'pajak') { VAN_M.visible = true; VAN_M.position.set(.04, 0, .46); bukaVan(VAN_M, E.io(clamp((t - TA(10)) / .5))); const ks = clamp((t - TA(10) - .2) / 2.4); KURSI_M.visible = ks < .98; KURSI_M.position.set(.22 - .16 * E.io(ks), .02 + .03 * Math.sin(Math.PI * ks), .52 - .05 * E.io(ks)); KURSI_M.rotation.y = -.5;
     const f = E.io(clamp((t - kt('penumpang') + .1) / .5)); TAG_T.visible = f < .5; TAG_PN.visible = f >= .5; [TAG_T, TAG_PN].forEach(g => { g.position.set(-.04, 0, .58); g.rotation.y = .3; g.scale.set(Math.max(.02, Math.abs(1 - 2 * f)), 1, 1); });
     if (t > kt('koma')) TAG_PN.scale.setScalar(1 + .2 * Math.exp(-(t - kt('koma')) * 3)); }
   if (nama === 'denda') { MAP_D.visible = true; MAP_D.position.set(-.14, .002, .46); MAP_D.rotation.y = .12; MAP_D.userData.cap((t - kt('menyelesaikan') - .1) / .16);
@@ -290,9 +294,10 @@ EP = {meja: new Set(['latar', 'barang', 'cabut', 'untung', 'pajak', 'denda', 'an
   mejaAdegan,
   dunia(t, nama) { const d = duniaDari(nama); for (const k in TAMPAK) TAMPAK[k].visible = d === k; SPANDUK.forEach(s => { s.visible = false; });
     TANAH = d === 'ladang' ? LG.h : d === 'pelabuhan' ? (x, z) => z < 0 ? YL : 0 : (x, z) => 0;
-    if (d === 'pelabuhan') { PIKAP_H.visible = nama === 'hook'; if (PIKAP_H.visible) { PIKAP_H.position.set(...posPikapH(t)); PIKAP_H.rotation.set(PIKAP_H.position.z > -21 ? -.015 : 0, Math.PI, 0); }
+    if (d === 'pelabuhan') { rampRoro(); PIKAP_H.visible = nama === 'hook'; if (PIKAP_H.visible) { PIKAP_H.position.set(...posPikapH(t)); PIKAP_H.rotation.set(PIKAP_H.position.z < 0 && PIKAP_H.position.z > -21.9 ? -.018 : 0, Math.PI, 0); }
       CINCIN.forEach((c, i) => { c.visible = nama === 'sasaran' && t > kt(i ? 'boks' : 'pikap', i ? 0 : 1) - .1; c.rotation.y = t * .4 * (i ? -1 : 1); c.scale.setScalar(1 + .04 * Math.sin(t * 5)); });
       AYAM_N.visible = nama === 'nama' || t > TA(7); AYAM_N.position.y = 1.17 + (nama === 'nama' ? .35 * Math.max(0, 1 - (t - TA(7)) / .4) : 0);
+      bukaVan(VAN_C, nama === 'copot' ? E.io(clamp((t - kt('kursinya') + 1.1) / .6)) : 0);   // pintu kargo dibuka dulu, baru kursi keluar
       const u = antara(t, kt('kursinya') + .2, kt('dihancurkan') + .2), s = clamp((t - kt('dihancurkan') - .2) / .7);
       KURSI_C.visible = nama === 'copot' && t > kt('kursinya') - .4 && s < 1; if (KURSI_C.visible) { const out = E.io(clamp((t - kt('kursinya') + .4) / .5));
         const P0 = [2, YL + .55, -27.8 + 1.4 * out]; KURSI_C.position.set(lerp(P0[0], 5.0, u), lerp(P0[1], YL + 1.95, u) + .2 * Math.sin(Math.PI * u) - .5 * s, lerp(P0[2], -24.4, u)); KURSI_C.rotation.set(0, lerp(0, -.5, u), 0); KURSI_C.scale.set(1, Math.max(.08, 1 - s), 1); }
@@ -300,8 +305,8 @@ EP = {meja: new Set(['latar', 'barang', 'cabut', 'untung', 'pajak', 'denda', 'an
         if (b.visible) b.position.set((hash(i) - .5) * .7, Math.max(.05, .45 - 2.6 * w * w), 1.0 + w * (.9 + hash(i * 3) * .8)); b.rotation.set(w * 6 * hash(i), w * 4, 0); }); }
     if (d === 'ladang') AYAM_L.forEach((a, i) => patukAyam(a, ritme(t, .8 + hash(i) * .6, i * .37)));
     if (d === 'kantor') { const k = clamp((t - kt('memasang')) / 1.3); TTD_K.userData.k(k); const P = TTD_K.position; PENA_K.position.set(P.x - .06 + .13 * k, .822 + (k > 0 && k < 1 ? 0 : .03), P.z + .01 * Math.sin(k * 40)); PENA_K.rotation.set(.5, 0, -.6); }
-    if (d === 'pabrik') { VAN_P.forEach((v, i) => { v.position.x = [-5.2, 0, 5.2][i] + .12 * (t - TA(9)); }); const k = antara(t, TA(9) + .8, kt('kursi') + .3), m = clamp((t - kt('kursi') - .3) / .8);
-      KURSI_P.visible = m < 1; KURSI_P.position.set(-2.6 + 2.5 * k + .12 * (t - TA(9)), .62 + .05 * Math.sin(t * 4), 3.0 - 1.4 * k - .9 * E.io(m)); KURSI_P.rotation.y = Math.PI / 2; } }};
+    if (d === 'pabrik') { VAN_P.forEach((v, i) => { v.position.x = [-5.2, 0, 5.2][i] + .12 * (t - TA(9)); bukaVan(v, i === 1 ? E.io(clamp((t - TA(9) - .2) / .6)) : 0); }); const k = antara(t, TA(9) + .8, kt('kursi') + .3), m = clamp((t - kt('kursi') - .3) / .8);
+      KURSI_P.visible = m < 1; KURSI_P.position.set(-2.6 + 2.5 * k + .12 * (t - TA(9)), .62 + .05 * Math.sin(t * 4), 3.0 - 1.4 * k - 1.1 * E.io(m)); KURSI_P.rotation.y = Math.PI / 2;   /* masuk lewat pintu kargo yang terbuka, berhenti di ruang kargo */ } }};
 
 /* ============ [11] LABEL & JUDUL ============ */
 LABEL.push(
