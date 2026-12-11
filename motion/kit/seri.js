@@ -152,9 +152,11 @@ const langkahCC = (c, v) => { const L = window.GERAK_LIB, sk = c.skala, vXB = v 
   let p = L.jalan.panjang * (1 - cF) + (cF ? L['jalan-cepat'].panjang * cF : 0); if (cL) p = p * (1 - cL) + L.lari.panjang * cL; return p * sk; };
 /* fase langkah (siklus) = ∫ jarak / langkah(v), langkah .04 dtk dari u0 sampai t; pos(u) → [x, z] */
 const faseCC = (pos, u0, t, sf) => { let f = 0, p = pos(u0); for (let u = u0 + .04; u < t + 1e-6; u += .04) { const q = pos(Math.min(u, t)), d = Math.hypot(q[0] - p[0], q[1] - p[1]); if (d > 1e-6) f += d / sf(d / .04); p = q; } return f; };
-const jalurF = (f, t, h, sf) => { const [x, z] = f(t), a = f(t - .03), b = f(t + .03), sp = Math.hypot(b[0] - a[0], b[1] - a[1]) / .06;
+/* kecepatan untuk campuran jalan ↔ diam: rata-rata ±0,2 dtk → mulai & berhenti melangkah memudar ±0,4 dtk, bukan sekejap */
+const spRata = pos => t => { const a = pos(t - .2), b = pos(t + .2); return Math.hypot(b[0] - a[0], b[1] - a[1]) / .4; };
+const jalurF = (f, t, h, sf) => { const [x, z] = f(t), a = f(t - .03), b = f(t + .03), sp = Math.hypot(b[0] - a[0], b[1] - a[1]) / .06, spB = spRata(f)(t);
   let dist = 0, u0 = Math.max(0, t - 12), p = f(u0); for (let u = u0 + .04; u < t; u += .04) { const q = f(u); dist += Math.hypot(q[0] - p[0], q[1] - p[1]); p = q; } dist += Math.hypot(x - p[0], z - p[1]);
-  const cc = CC(), sk = h / 1.9; return {x, z, ph: cc ? Math.PI * dist / (.52 * sk) : 0, vv: cc ? Math.min(1, sp / (1.15 * sk)) : 0, q: 0, dir: sp > 1e-3 ? Math.atan2(b[0] - a[0], b[1] - a[1]) : 0, sp: cc ? sp : 0, dist,
+  const cc = CC(), sk = h / 1.9; return {x, z, ph: cc ? Math.PI * dist / (.52 * sk) : 0, vv: cc ? Math.min(1, sp / (1.15 * sk)) : 0, q: 0, dir: sp > 1e-3 ? Math.atan2(b[0] - a[0], b[1] - a[1]) : 0, sp: cc ? spB : 0, dist,
     fase: cc && sf ? faseCC(f, u0, t, sf) : undefined}; };
 const jalur = (P, t, h, sf) => { if (typeof P === 'function') return jalurF(P, t, h, sf); const ez = k => k * k * (3 - 2 * k), pos = tt => { if (tt <= P[0][0]) return [P[0][1], P[0][2], 0];
     let d = 0; for (let i = 0; i < P.length - 1; i++) { const [t0, x0, z0] = P[i], [t1, x1, z1] = P[i + 1], L = Math.hypot(x1 - x0, z1 - z0);
@@ -164,7 +166,7 @@ const jalur = (P, t, h, sf) => { if (typeof P === 'function') return jalurF(P, t
   let dir = 0, stop = -9; for (let i = 0; i < P.length - 1; i++) { const dx = P[i + 1][1] - P[i][1], dz = P[i + 1][2] - P[i][2]; if (Math.hypot(dx, dz) > 1e-5) { if (t >= P[i][0]) dir = Math.atan2(dx, dz); if (t >= P[i + 1][0]) stop = P[i + 1][0]; } }
   const tau = t - stop, q = tau > 0 && tau < 1.2 ? Math.exp(-5 * tau) * Math.cos(13 * tau) : 0;
   const tA = P[0][0], tZ = P[P.length - 1][0], gerakP = P.some(q => q[1] !== P[0][1] || q[2] !== P[0][2]);
-  return {x, z, ph: Math.PI * dist / (.52 * sk), vv: Math.min(1, sp / (1.15 * sk)), q, dir, sp, dist,
+  return {x, z, ph: Math.PI * dist / (.52 * sk), vv: Math.min(1, sp / (1.15 * sk)), q, dir, sp: sf ? spRata(pos)(t) : sp, dist,
     fase: sf && gerakP ? faseCC(u => pos(u), tA, Math.max(tA, Math.min(t, tZ)), sf) : sf ? 0 : undefined}; };
 const kedip = t => { const per = 1.4, k = t % per, i = Math.floor(t / per), off = ((Math.sin(i * 12.9898) * 43758.5453 % 1) + 1) % 1 * .9; return Math.abs(k - off) < .035; };
 const bicara = t => KT.some(k => t >= k.t0 && t <= (k.t1 || k.t0 + .3)) ? +(.25 + .75 * Math.abs(Math.sin(t * 15.7))).toFixed(1) : 0;
@@ -203,9 +205,11 @@ const tokoh = (k, P, J, t, o = {}) => { const c = TOKOH[k]; c.root.rotation.orde
   const y = o.y !== undefined ? o.y : TANAH(p.x, p.z); c.root.rotation.x = 1.45 * b; p.x += Math.sin(yaw) * .45 * b; p.z += Math.cos(yaw) * .45 * b; p.y = y + .1 * b; c.root.updateMatrixWorld(true); return m; };
 const kabur = (x, z, dx, dz, tLari, v = 3.4) => { const L = Math.hypot(dx, dz), T = L / v; return [[0, x, z], [tLari, x, z], [tLari + T, x + dx, z + dz]]; };
 /* Opa di meja: masuk dari sisi (dari = -1 kiri / 1 kanan) lalu berdiri di x, bicara */
+/* ease kecepatan rata (trapesium): naik & turun r bagian, tengah konstan → langkah jalan stabil tanpa puncak kecepatan */
+const rata = (k, r = .25) => { k = Math.max(0, Math.min(1, k)); return k < r ? k * k / (2 * r * (1 - r)) : k > 1 - r ? 1 - (1 - k) * (1 - k) / (2 * r * (1 - r)) : (k - r / 2) / (1 - r); };
 const opaMeja = (t, t0, J, o = {}) => { const dari = o.dari ?? -1, x = o.x ?? (dari < 0 ? -.34 : .42), z = o.z ?? -.95;
   /* GERAK_CC: kecepatan rata (naik/turun 25%) → langkah jalan biasa, tidak memuncak ke lari kecil seperti smoothstep */
-  const tr = k => { k = Math.max(0, Math.min(1, k)); const r = .25; return k < r ? k * k / (2 * r * (1 - r)) : k > 1 - r ? 1 - (1 - k) * (1 - k) / (2 * r * (1 - r)) : (k - r / 2) / (1 - r); };
+  const tr = rata;
   const P = o.diam ? [[0, x, z]] : CC() ? u => [lerp(dari * 1.6, x, tr((u - t0) / 1.4)), z] : [[t0, dari * 1.6, z], [t0 + 1.4, x, z]];
   return pasang(TOKOH.opa, -.8, P, o.diam ? J : [[0, HOSTST.jalan]].concat(J), t, {talk: 1, belok: o.belok ?? (dari < 0 ? .25 : -.2)}); };
 
