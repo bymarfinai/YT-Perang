@@ -204,7 +204,10 @@ const tokoh = (k, P, J, t, o = {}) => { const c = TOKOH[k]; c.root.rotation.orde
 const kabur = (x, z, dx, dz, tLari, v = 3.4) => { const L = Math.hypot(dx, dz), T = L / v; return [[0, x, z], [tLari, x, z], [tLari + T, x + dx, z + dz]]; };
 /* Opa di meja: masuk dari sisi (dari = -1 kiri / 1 kanan) lalu berdiri di x, bicara */
 const opaMeja = (t, t0, J, o = {}) => { const dari = o.dari ?? -1, x = o.x ?? (dari < 0 ? -.34 : .42), z = o.z ?? -.95;
-  const P = o.diam ? [[0, x, z]] : [[t0, dari * 1.6, z], [t0 + 1.4, x, z]]; return pasang(TOKOH.opa, -.8, P, o.diam ? J : [[0, HOSTST.jalan]].concat(J), t, {talk: 1, belok: o.belok ?? (dari < 0 ? .25 : -.2)}); };
+  /* GERAK_CC: kecepatan rata (naik/turun 25%) → langkah jalan biasa, tidak memuncak ke lari kecil seperti smoothstep */
+  const tr = k => { k = Math.max(0, Math.min(1, k)); const r = .25; return k < r ? k * k / (2 * r * (1 - r)) : k > 1 - r ? 1 - (1 - k) * (1 - k) / (2 * r * (1 - r)) : (k - r / 2) / (1 - r); };
+  const P = o.diam ? [[0, x, z]] : CC() ? u => [lerp(dari * 1.6, x, tr((u - t0) / 1.4)), z] : [[t0, dari * 1.6, z], [t0 + 1.4, x, z]];
+  return pasang(TOKOH.opa, -.8, P, o.diam ? J : [[0, HOSTST.jalan]].concat(J), t, {talk: 1, belok: o.belok ?? (dari < 0 ? .25 : -.2)}); };
 
 /* ---------- alat kamera ---------- */
 const TA = i => ADEGAN[i][0], AK = i => i + 1 < ADEGAN.length ? ADEGAN[i + 1][0] : TOTAL, IX = n => ADEGAN.findIndex(a => a[1] === n);
