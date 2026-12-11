@@ -26,7 +26,8 @@ node tools/cozyclay/galeri.mjs              # dist/gerak-galeri.html: lama | Coz
 | `diam` | diam | berdiri: napas dan pindah tumpuan. Tiap tokoh punya fase sendiri (`C.seed`) |
 | `g-tunjuk`, `g-buka`, `g-kepal`, `g-dua-naik`, `g-kepala`, `g-turun` | gestur | profil waktu perpindahan pose lengan (bahu dulu, siku menyusul, badan ikut) |
 | `opa-masuk-kanan/kiri`, `opa-keluar-kanan/kiri` | sekali | Opa (atau tokoh lain) berjalan masuk ke titik pijak / keluar dari titik pijak |
-| `tiarap`, `jongkok`, `intip`, `berlutut-bidik` | sekali | 003 jenderal tiarap, 009 petak umpet, 022 mengintip, 006 penembak |
+| `tiarap`, `jongkok`, `intip`, `berlutut-bidik` | sekali | 003 jenderal tiarap, berlindung, mengintip lewat lubang, 006 penembak |
+| `ngumpet`, `ngumpet-bangkit` | sekali | 009 petak umpet: jongkok meringkuk di balik drum (kepala tak terlihat), lalu bangkit kaget |
 | `duduk` (+ `duduk<` = berdiri), `duduk-tulis`, `duduk-ketik` | sekali / diam | 008, 010, 013, 016, 022, 023: duduk di kursi, menulis, mengetik |
 | `angkat`, `pikul`, `gali` | sekali / diam | 001/016/022 mengangkat barang, 002 tank tiup diangkat, 022/007 menggali |
 | `lempar`, `loncat-kaget`, `hormat` | sekali | 003 Opa melempar remot, 018 laksamana terlonjak, 006/015 hormat |
@@ -45,7 +46,9 @@ Tulis `window.GERAK_CC=true;` di blok `//@@SET` `story.js`. Baris di luar SET di
   Untuk `masuk`: sebelum `t0` tidak terlihat, dan setelah klip selesai arah hadap berputar halus ke kamera.
   Untuk `keluar`: sebelum `t0` tokoh berdiri biasa, dan setelah klip selesai tokoh hilang.
 - **Aksi badan penuh**: `putKlip(g,'tiarap',t0,x,z,st,t)`. Klip `sekali` ditahan di pose akhir; klip `diam` diulang di tempat. Nama berakhiran `<` diputar mundur (`'duduk<'` = berdiri dari kursi).
-  Kursi berada 0,42 × `C.skala` di belakang titik pijak. Meja, mesin ketik, dan peti ditaruh dengan `posisiTangan(g,'duduk-tulis')` → `{y, maju, lebar}`, karena lengan dan badan tokoh jauh lebih besar dari X Bot.
+  Kursi: `const K=kursiKlip(g,warna);scene.add(K)` di SET, lalu `taruhKursi(K,x,z,face)` dengan x,z,face yang sama seperti `putKlip(g,'duduk',t0,x,z,st,t,0,face)`. Pakai face tetap supaya kursi tidak ikut berputar dengan kamera. Dudukan berada 0,42 × `C.skala` di belakang titik pijak. Meja, mesin ketik, dan peti ditaruh dengan `posisiTangan(g,'duduk-tulis')` → `{y, maju, lebar}`, karena lengan dan badan tokoh jauh lebih besar dari X Bot.
+- **Benda yang dihitung per frame dari waktu lengan** (mis. ukiran 019 yang diangkat ke atas kepala): beri `lenganLangsung:true` di state supaya lengan tokoh itu tidak memakai transisi gestur CC dan tetap pas dengan bendanya.
+- **Sesudah aksi**, cek `node tools/qa-tembus.mjs NNN`: tokoh yang condong (ngumpet, tiarap) atau lengan yang lewat (transisi gestur) bisa masuk ke meja/drum di depannya. Mundurkan tokohnya sedikit, jangan memakai pengecualian.
 - Siklus `lari` otomatis dicampur di atas ±3,1 m/s X Bot (±1,3 m/s dunia untuk tokoh berkaki pendek). CozyClay tidak punya fase melayang, jadi hasilnya lari kecil.
 
 ## Penjaga di engine (hanya jalur klip)

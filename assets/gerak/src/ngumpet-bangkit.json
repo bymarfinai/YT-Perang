@@ -1,0 +1,230 @@
+{
+ "nama": "ngumpet-bangkit",
+ "jenis": "sekali",
+ "catatan": "Bangkit kaget dari ngumpet (009, ketahuan karena bersin): dari jongkok dalam langsung berdiri tegak, tangan setengah terangkat.",
+ "spec": {
+  "schema": "cozyclay.motion-spec.v1",
+  "fps": 24,
+  "frames": 24,
+  "use": [
+   {
+    "skill": "standIdle",
+    "f0": 0,
+    "args": {
+     "at": [
+      0,
+      0
+     ],
+     "heading": 0
+    }
+   }
+  ],
+  "keys": [
+   {
+    "f": 0,
+    "set": {
+     "root": [
+      0,
+      0.4,
+      -0.2
+     ],
+     "pitch": 42,
+     "spine_pitch": 30,
+     "head_pitch": 15,
+     "foot_l": [
+      0.09,
+      0.087,
+      -0.03
+     ],
+     "foot_r": [
+      -0.09,
+      0.087,
+      0.03
+     ],
+     "knee_l": [
+      0.3,
+      0.3,
+      1
+     ],
+     "knee_r": [
+      -0.3,
+      0.3,
+      1
+     ],
+     "armw_l": 1,
+     "armw_r": 1,
+     "hand_l": [
+      0.2,
+      0.42,
+      0.3
+     ],
+     "hand_r": [
+      -0.2,
+      0.42,
+      0.3
+     ]
+    }
+   },
+   {
+    "f": 3,
+    "set": {
+     "root": [
+      0,
+      0.4,
+      -0.2
+     ],
+     "pitch": 42,
+     "spine_pitch": 30,
+     "head_pitch": 15,
+     "foot_l": [
+      0.09,
+      0.087,
+      -0.03
+     ],
+     "foot_r": [
+      -0.09,
+      0.087,
+      0.03
+     ],
+     "knee_l": [
+      0.3,
+      0.3,
+      1
+     ],
+     "knee_r": [
+      -0.3,
+      0.3,
+      1
+     ],
+     "armw_l": 1,
+     "armw_r": 1,
+     "hand_l": [
+      0.2,
+      0.42,
+      0.3
+     ],
+     "hand_r": [
+      -0.2,
+      0.42,
+      0.3
+     ]
+    }
+   },
+   {
+    "f": 9,
+    "set": {
+     "root": [
+      0,
+      0.7,
+      -0.1
+     ],
+     "pitch": 18,
+     "spine_pitch": 10,
+     "head_pitch": -10,
+     "foot_l": [
+      0.09,
+      0.087,
+      -0.03
+     ],
+     "foot_r": [
+      -0.09,
+      0.087,
+      0.03
+     ],
+     "knee_l": [
+      0.3,
+      0.3,
+      1
+     ],
+     "knee_r": [
+      -0.3,
+      0.3,
+      1
+     ],
+     "armw_l": 1,
+     "armw_r": 1,
+     "hand_l": [
+      0.25,
+      0.8,
+      0.25
+     ],
+     "hand_r": [
+      -0.25,
+      0.8,
+      0.25
+     ]
+    }
+   },
+   {
+    "f": 15,
+    "set": {
+     "root": [
+      0,
+      0.95,
+      0
+     ],
+     "pitch": -4,
+     "spine_pitch": -6,
+     "head_pitch": -8,
+     "foot_l": [
+      0.09,
+      0.087,
+      -0.03
+     ],
+     "foot_r": [
+      -0.09,
+      0.087,
+      0.03
+     ],
+     "armw_l": 1,
+     "armw_r": 1,
+     "hand_l": [
+      0.3,
+      1.2,
+      0.12
+     ],
+     "hand_r": [
+      -0.3,
+      1.2,
+      0.12
+     ]
+    }
+   },
+   {
+    "f": 23,
+    "set": {
+     "root": [
+      0,
+      0.93,
+      0
+     ],
+     "pitch": -4,
+     "spine_pitch": -6,
+     "head_pitch": -8,
+     "foot_l": [
+      0.09,
+      0.087,
+      -0.03
+     ],
+     "foot_r": [
+      -0.09,
+      0.087,
+      0.03
+     ],
+     "armw_l": 1,
+     "armw_r": 1,
+     "hand_l": [
+      0.28,
+      1.05,
+      0.1
+     ],
+     "hand_r": [
+      -0.28,
+      1.05,
+      0.1
+     ]
+    }
+   }
+  ]
+ }
+}

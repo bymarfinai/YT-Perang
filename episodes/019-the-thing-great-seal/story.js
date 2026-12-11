@@ -2,6 +2,7 @@
 // 019 — The Thing: the Great Seal carving that bugged the US ambassador (1945–1952).
 //@@SET
 window.HOST3D=true;   // Opa 3D (STANDAR 819) — harus DI DALAM //@@SET, baris di luar bagian dibuang saat build
+window.GERAK_CC=true;   // gerak tokoh CozyClay (assets/gerak, tools/cozyclay): jalan, diam, transisi gestur, aksi — harus DI DALAM //@@SET
 const NOTXT=()=>{const g=new THREE.Group();g.userData.noFit=1;return g}; /* [uji] teks dibuang demi layar bersih */
 CINE={light:{sun:1.6,hemi:.55,fill:.8,el:[10,22],exp:1.08},bloom:{amt:.45,th:1},grade:{split:.5,warm:.5,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.6,cool:.4},flash:'#ffe2b0',noHookFlash:true};
 ENVOPT={particles:'leaves',birds:4,wind:1,indoor:[[-40,0,9]],clouds:false};
@@ -250,10 +251,11 @@ function ambience(t){const s=shotAt(t).id;const night=NIGHT.includes(s),inRoom=[
   const setWand=(w,c,sg,a)=>{if(c.userData.c3){w.visible=true;handPos(c,sg>0?1:0,w.position);w.position.y-=.05;w.rotation.set(0,0,-a*sg);return}   /* tongkat sejajar dinding belakang: tidak menusuk dinding */const ry=c.rotation.y;w.visible=true;w.position.set(c.position.x+Math.cos(ry)*sg*.44+Math.sin(ry)*.06,1.02+Math.abs(Math.sin(a))*.1,c.position.z-Math.sin(ry)*sg*.44+Math.cos(ry)*.06);w.rotation.set(0,ry,-a*sg)};
   if(['gift','close','harr'].includes(bid)){ // rombongan masuk membawa ukiran → serah terima → diangkat → jabat tangan
     const walking=kwalk(t)<1&&kwalk(t)>0,g=smoother(seg(t,TG.give+.3,TG.give+1.35)),up=smoother(seg(t,TG.harr-.05,TG.harr+.55)),tk=smoother(seg(t,TG.tanda-.25,TG.tanda+.25)),clap=t>TG.harr?Math.sin(t*16)*.25:0;
-    kids.forEach((k,i)=>{const carry=i>0&&g<.6;putC(k,kidX(i,t),KZ+(i%2)*.06,{expr:i===1?'proud':'grin',step:walking?Math.sin(t*9+i*2)*.6:0,bob:walking?Math.abs(Math.sin(t*9+i*2))*.04:0,armR:carry?[i===1?.45:.25,.4]:[1.7+clap,1.0],armL:carry?[i===2?.45:.25,.4]:[1.7-clap,1.0],fwdR:carry&&i===1?1.15:clap?.5:0,fwdL:carry&&i===2?1.15:clap?.5:0,handR:'open',handL:'open',look:1},t)});
+    kids.forEach((k,i)=>{const carry=i>0&&g<.6;if(t>TG.harr&&!carry&&!walking){putKlip(k,'tepuk',TG.harr+i*.07,kidX(i,t),KZ+(i%2)*.06,{expr:i===1?'proud':'grin'},t);return}   // tepuk tangan (klip CozyClay)
+      putC(k,kidX(i,t),KZ+(i%2)*.06,{expr:i===1?'proud':'grin',step:walking?Math.sin(t*9+i*2)*.6:0,bob:walking?Math.abs(Math.sin(t*9+i*2))*.04:0,armR:carry?[i===1?.45:.25,.4]:[1.7+clap,1.0],armL:carry?[i===2?.45:.25,.4]:[1.7-clap,1.0],fwdR:carry&&i===1?1.15:clap?.5:0,fwdL:carry&&i===2?1.15:clap?.5:0,handR:'open',handL:'open',look:1},t)});
     const sx=lerp(kidX(0,t)-.85,RM.x+.62,smoother(seg(t,TG.tanda-.55,TG.tanda+.15))),shake=tk>.9?Math.sin(t*13)*.12:0;
     putC(sov,sx,KZ-.25+tk*.3,{expr:'smirk',step:(walking||(tk>0&&tk<1))?Math.sin(t*9)*.6:0,armR:tk>.5?[.5+shake*.6,.3]:[.15,.1],fwdR:tk>.5?.95:0,handR:'open',look:tk>.5?1.4:1},t);
-    putC(amb,RM.x+1.6,KZ,{expr:up>.5&&tk<.5?'proud':'grin',talk:t>TG.tanda&&speaking(t)?.8:0,armR:tk>.5?[.35,.9]:up>.2?[2.95,.08]:[lerp(.3,.4,g),.45],armL:tk>.5?[.5+shake*.6,.3]:up>.2?[2.95,.08]:[lerp(.3,.4,g),.45],fwdR:tk>.5?.35:up>.2?0:lerp(.5,1.2,g),fwdL:tk>.5?.95:up>.2?0:lerp(.5,1.2,g),handR:'open',handL:'open',look:tk>.5?-1.4:-1},t);
+    putC(amb,RM.x+1.6,KZ,{expr:up>.5&&tk<.5?'proud':'grin',talk:t>TG.tanda&&speaking(t)?.8:0,armR:tk>.5?[.35,.9]:up>.2?[2.95,.08]:[lerp(.3,.4,g),.45],armL:tk>.5?[.5+shake*.6,.3]:up>.2?[2.95,.08]:[lerp(.3,.4,g),.45],fwdR:tk>.5?.35:up>.2?0:lerp(.5,1.2,g),fwdL:tk>.5?.95:up>.2?0:lerp(.5,1.2,g),handR:'open',handL:'open',look:tk>.5?-1.4:-1,lenganLangsung:true},t);   // ukiran mengikuti waktu lengan → tanpa transisi gestur CC
     // ukiran benar-benar di tangan: titik tengah kedua tangan pemegang (pelajar → dubes), lalu dikepit saat jabat tangan
     {const a=V(0,0,0),b=V(0,0,0),c=V(0,0,0),d=V(0,0,0);handPos(kids[1],1,a);handPos(kids[2],0,b);handPos(amb,0,c);handPos(amb,1,d);const kM=a.add(b).multiplyScalar(.5),aM=c.add(d).multiplyScalar(.5);
      const hand=kM.lerp(aM,smoother(seg(g,.3,.75)));hand.z+=.18-.06*up+.32*Math.sin(Math.PI*Math.min(1,up));hand.y+=up>.2?.45*up:-.02;const side=d.clone().add(V(.24,.06,.14));seal2.position.copy(hand.lerp(side,tk))}   /* saat jabat tangan: ukiran dipegang tangan kanan di samping badan, tidak menempel ke mantel */}

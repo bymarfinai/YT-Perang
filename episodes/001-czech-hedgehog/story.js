@@ -1,5 +1,6 @@
 //@@SET
 window.HOST3D=true;   // Opa 3D (STANDAR 819) — harus DI DALAM //@@SET, baris di luar bagian dibuang saat build
+window.GERAK_CC=true;   // gerak tokoh CozyClay (assets/gerak, tools/cozyclay): jalan, diam, transisi gestur, aksi — harus DI DALAM //@@SET
 const kasik3=char3D('officer',1.85),commander3=char3D('tanker',1.75);kasik3.position.set(-1.25,0,1.7);commander3.position.set(-.7,1.28,.35);   // STANDAR 819: tokoh bawaan template (kartu 2D) diganti versi 3D
 // 001 — Czech Hedgehog: ported from the first-generation episode.html to story.js (CINE, terrain, Forma town, maquette explainer).
 // The template's default world IS this episode's town (street, square, church, pillbox hill, beach, hedgehogs, tank).

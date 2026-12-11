@@ -18,6 +18,17 @@ if want('jongkok'):
   c={"root":[0,0.47,-0.15],"pitch":26,"spine_pitch":20,"head_pitch":-25,**FEET,"knee_l":[0.3,0.25,1],"knee_r":[-0.3,0.25,1],**H([0.22,0.5,0.32],[-0.22,0.5,0.32])}
   put('jongkok','sekali','Jongkok berlindung (di balik drum/tembok): telapak tetap, pinggul turun, tangan ke depan lutut, kepala tetap melihat ke depan.',30,
     [{"f":6,"set":{"root":[0,0.92,-0.03],"spine_pitch":10,**FEET,**REST}},{"f":16,"set":{**c,"root":[0,0.58,-0.12]}},{"f":22,"set":c},{"f":29,"set":c}])
+if want('ngumpet'):
+  # petak umpet (009): jongkok dalam di balik drum, punggung meringkuk, kepala menunduk di antara lengan (tidak terlihat dari depan drum)
+  c={"root":[0,0.4,-0.2],"pitch":42,"spine_pitch":30,"head_pitch":15,**FEET,"knee_l":[0.3,0.3,1],"knee_r":[-0.3,0.3,1],**H([0.2,0.42,0.3],[-0.2,0.42,0.3])}
+  put('ngumpet','sekali','Ngumpet di balik drum/peti (petak umpet 009): jongkok dalam, punggung meringkuk, kepala menunduk; diputar mundur (ngumpet<) = berdiri ketahuan.',38,
+    [{"f":6,"set":{"root":[0,0.92,-0.03],"spine_pitch":10,**FEET,**REST}},{"f":19,"set":{**c,"root":[0,0.55,-0.14],"pitch":30,"head_pitch":-5,**H([0.24,0.6,0.3],[-0.24,0.6,0.3])}},{"f":29,"set":c},{"f":37,"set":c}])
+if want('ngumpet-bangkit'):
+  # lanjutan ngumpet: kaget (bersin), bangkit cepat dari jongkok dalam, tangan terangkat sedikit
+  c={"root":[0,0.4,-0.2],"pitch":42,"spine_pitch":30,"head_pitch":15,**FEET,"knee_l":[0.3,0.3,1],"knee_r":[-0.3,0.3,1],**H([0.2,0.42,0.3],[-0.2,0.42,0.3])}
+  up={"root":[0,0.95,0],"pitch":-4,"spine_pitch":-6,"head_pitch":-8,**FEET,**H([0.3,1.2,0.12],[-0.3,1.2,0.12])}
+  put('ngumpet-bangkit','sekali','Bangkit kaget dari ngumpet (009, ketahuan karena bersin): dari jongkok dalam langsung berdiri tegak, tangan setengah terangkat.',24,
+    [{"f":0,"set":c},{"f":3,"set":c},{"f":9,"set":{**c,"root":[0,0.7,-0.1],"pitch":18,"spine_pitch":10,"head_pitch":-10,**H([0.25,0.8,0.25],[-0.25,0.8,0.25])}},{"f":15,"set":up},{"f":23,"set":{**up,"root":[0,0.93,0],**H([0.28,1.05,0.1],[-0.28,1.05,0.1])}}])
 if want('intip'):
   c={"root":[0,0.86,-0.02],"pitch":18,"spine_pitch":20,"head_pitch":-18,**FEET,"knee_l":[0.1,0.1,1],"knee_r":[-0.1,0.1,1],**H([0.24,1.3,0.42],[-0.24,1.25,0.42])}
   put('intip','sekali','Mengintip lewat lubang di dinding (±0,45 m di depan, setinggi mata yang direndahkan): membungkuk, dua tangan bertumpu di dinding, kepala maju.',34,

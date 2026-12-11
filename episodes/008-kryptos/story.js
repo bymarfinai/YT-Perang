@@ -1,6 +1,7 @@
 // 008 — Kryptos: the cipher sculpture whose last answer turned up in an archive box.
 //@@SET
 window.HOST3D=true;   // Opa 3D (STANDAR 819) — harus DI DALAM //@@SET, baris di luar bagian dibuang saat build
+window.GERAK_CC=true;   // gerak tokoh CozyClay (assets/gerak, tools/cozyclay): jalan, diam, transisi gestur, aksi — harus DI DALAM //@@SET
 const NOTXT=()=>{const g=new THREE.Group();g.userData.noFit=1;return g}; /* [uji] teks dibuang demi layar bersih */
 CINE={light:{sun:1.6,hemi:.5,fill:.85,el:[12,26],exp:1.1},bloom:{amt:.4,th:1},grade:{split:.5,warm:.5,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.4,cool:.3},flash:'#ffe2b0',noHookFlash:true};
 ENVOPT={indoor:[[-60,0,12],[60,0,16],[-60,40,13]],particles:'leaves',birds:3,wind:.8,clouds:false};
@@ -251,7 +252,7 @@ function ambience0(t){return{engine:0,strain:0}}
   const put=(c,x,z,st)=>{c.visible=true;c.position.set(x,0,z);billboardY(c);shadowAt(x,z);if(st)redraw(c,{...st,blink:st.blink??blinkAt(t+x)})};
   if(bid==='artist')put(artistC,3.4,3.6,{expr:'smirk',armR:[1.6,.4],handR:'brush',armL:[1.2,.6],handL:'open'});
   if(bid==='sial')put(artistC,AU.x+.6,AU.z+2.6,{expr:'shock',armL:[2.6,.3],armR:[2.6,.3],handL:'open',handR:'open'});
-  if(['solved2','none','try1','fail'].includes(bid)){const st=bid==='solved2'?{expr:'grin',armL:[2.6,1.8],armR:[2.6,1.8],handL:'fist',handR:'fist'}:bid==='none'?{expr:'worried',armL:[2.4,2.6],armR:[2.4,2.6]}:bid==='fail'?{expr:'sad',armL:[.3,.2],armR:[.3,.2]}:{expr:'stern',armR:[1.6,.6],handR:'point'};put(cbC,CB.x+.2,CB.z+1.6,st);
+  if(['solved2','none','try1','fail'].includes(bid)){const st=bid==='solved2'?{expr:'grin',armL:[2.6,1.8],armR:[2.6,1.8],handL:'fist',handR:'fist'}:bid==='none'?{expr:'worried',armL:[2.4,2.6],armR:[2.4,2.6]}:bid==='fail'?{expr:'sad',armL:[.3,.2],armR:[.3,.2]}:{expr:'stern',armR:[1.6,.6],handR:'point'};put(cbC,CB.x,CB.z+1.6,st);
     if(bid==='try1'||bid==='fail')put(sch1,CB.x-1.9,CB.z+1.7,{expr:bid==='fail'?'sad':'stern',armL:[1.4,1.4],look:1})}
   if(bid==='fans'){[[-3,6],[-1.4,7],[0,6.2],[1.6,7.2],[3.2,6.4]].forEach(([x,z],i)=>{const c=i?fans[i-1]:sch1;if(c)put(c,x,z,i?null:{expr:'worried',armL:[2.4,2.6],armR:[2.4,2.6]})})}
   if(['research','museum','found1'].includes(bid)){put(sch1,AR.x-(bid==='research'?lerp(4,.8,seg(t,shS.t0,shS.t1)):.8),AR.z+3.8,{expr:bid==='found1'?'shock':'smirk',armR:[1.4,.5],handR:'point'});put(sch2,AR.x+(bid==='research'?lerp(-3,1,seg(t,shS.t0,shS.t1)):1.0),AR.z+4.0,{expr:bid==='found1'?'grin':'neutral',armL:[1.2,.6],handL:'open'})}

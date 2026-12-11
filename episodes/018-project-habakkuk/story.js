@@ -1,6 +1,7 @@
 // 018 — Project Habakkuk: Britain's plan for an aircraft carrier made of ice (pykrete).
 //@@SET
 window.HOST3D=true;   // Opa 3D (STANDAR 819) — harus DI DALAM //@@SET, baris di luar bagian dibuang saat build
+window.GERAK_CC=true;   // gerak tokoh CozyClay (assets/gerak, tools/cozyclay): jalan, diam, transisi gestur, aksi — harus DI DALAM //@@SET
 const NOTXT=()=>{const g=new THREE.Group();g.userData.noFit=1;return g}; /* [uji] teks dibuang demi layar bersih */
 CINE={light:{sun:1.6,hemi:.5,fill:.85,el:[10,24],exp:1.1},bloom:{amt:.4,th:1},grade:{split:.5,warm:.5,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.4,cool:.3},flash:'#ffe2b0',noHookFlash:true};
 ENVOPT={particles:'snow',birds:4,wind:1,indoor:[[-80,0,10],[80,42,10]],clouds:false,_cn:16};
@@ -245,9 +246,10 @@ function ambience0(t){return{engine:0,strain:0}}
   const put=(c,x,z,st,y)=>{c.visible=true;c.position.set(x,y??0,z);billboardY(c);shadowAt(x,z);if(st)redraw(c,{...st,blink:st.blink??blinkAt(t+x)})};
   if(bid==='pyke')put(pyke,LB.x+.4,LB.z-.2,{expr:t>A('ide')?'grin':'smirk',armR:[t>A('ide')?2.8:1.4,1.6],handR:t>A('ide')?'point':'open'});
   if(bid==='name')put(pyke,LB.x+1.6,LB.z-.6,{expr:'grin',armL:[1.5,.4],handL:'point',look:-1});
-  if(bid==='mount'){put(mb,CR.x-.2,CR.z-1.9,{expr:'smirk',armL:[1.4,.6],handL:'open',armR:[1.4,.6],handR:'open'});put(gen[0],CR.x-1.9,CR.z+.4,{expr:'deadpan',look:1});put(usAdm,CR.x+1.9,CR.z+.5,{expr:'stern',look:-1})}
-  if(['shoot','shatter','ricochet','admiral'].includes(bid)){put(mb,CR.x-1.6,CR.z-1.9,{expr:t>shotT?'grin':'stern',armR:[1.6,.1],handR:'point',look:1});put(gen[0],CR.x-2.4,CR.z+.6,{expr:t>A('balok',2)?'shock':'deadpan',look:1});
-    put(usAdm,CR.x+2.4,CR.z+1.4,{expr:t>rico?'shock':'stern',armL:[t>rico?2.6:.3,.6],armR:[t>rico?2.6:.3,.6],look:-1},(bid==='admiral'&&t>A('kaki'))?Math.abs(Math.sin((t-A('kaki'))*9))*.35:0)}
+  if(bid==='mount'){put(mb,CR.x-.2,CR.z-2.05,{expr:'smirk',armL:[1.4,.6],handL:'open',armR:[1.4,.6],handR:'open'});put(gen[0],CR.x-1.9,CR.z+.4,{expr:'deadpan',look:1});put(usAdm,CR.x+1.9,CR.z+.5,{expr:'stern',look:-1})}
+  if(['shoot','shatter','ricochet','admiral'].includes(bid)){put(mb,CR.x-1.6,CR.z-2.15,{expr:t>shotT?'grin':'stern',armR:[1.6,.1],handR:'point',look:1});put(gen[0],CR.x-2.4,CR.z+.6,{expr:t>A('balok',2)?'shock':'deadpan',look:1});
+    if(bid==='admiral'&&t<A('kaki')+1.1)putKlip(usAdm,'loncat-kaget',A('kaki')-.15,CR.x+2.4,CR.z+1.4,{expr:t>rico?'shock':'stern',look:-1,blink:t>rico?false:undefined},t);   // terlonjak kaget sekali (klip CozyClay), bukan memantul terus
+    else put(usAdm,CR.x+2.4,CR.z+1.4,{expr:t>rico?'shock':'stern',armL:[t>rico?2.6:.3,.6],armR:[t>rico?2.6:.3,.6],look:-1})}
   if(bid==='proto')put(tech,LK.x-6,LK.z+26,{expr:'grin',armR:[2.6,1.6],handR:'fist'},-1.0);
   // cards
   const show=(card,on,pos,t0,base=1,st)=>{card.visible=on;if(!on)return;card.position.copy(pos);billboardY(card);popCard(card,t,t0,base);if(st)redraw(card,st)};

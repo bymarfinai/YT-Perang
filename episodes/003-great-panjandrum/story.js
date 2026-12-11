@@ -1,5 +1,6 @@
 //@@SET
 window.HOST3D=true;   // Opa 3D (STANDAR 819) — harus DI DALAM //@@SET, baris di luar bagian dibuang saat build
+window.GERAK_CC=true;   // gerak tokoh CozyClay (assets/gerak, tools/cozyclay): jalan, diam, transisi gestur, aksi — harus DI DALAM //@@SET
 const NOTXT=()=>{const g=new THREE.Group();g.userData.noFit=1;return g}; /* [uji] teks dibuang demi layar bersih */
 // 003 — ported from the first-generation episode.html (tools/port-legacy.py + port-wrap.py), then restyled.
 CINE={light:{sun:1.6,hemi:.52,fill:.85,el:[12,24],exp:1.1},bloom:{amt:.42,th:1},grade:{split:.5,warm:.5,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.5,cool:.4},flash:"#ffe2b0",noHookFlash:true};
@@ -366,7 +367,7 @@ function ambience0(t){const q=panjAt(t);const burning=q.fire&&!q.idle&&!q.boom;r
     redraw(touristA,panic?{expr:'shock',armL:[2.6+w*.3,.3],armR:[2.6-w*.3,.3],handL:'open',handR:'open',step:+(w*.9).toFixed(2),bob:Math.round(Math.abs(w)*-10),blink:false}:{expr:'grin',armR:[2.4+Math.sin(t*6)*.3,.4],handR:'open',blink:blinkAt(t)});
     redraw(touristB,panic?{expr:'shock',armL:[2.3-w*.3,.5],armR:[2.3+w*.3,.5],handL:'open',handR:'open',step:+(-w*.9).toFixed(2),bob:Math.round(Math.abs(w)*-10),blink:false}:{expr:'smirk',armL:[.5,1.6],blink:blinkAt(t+.7)})}
   const brassOn=['demo1','demo2','turn','duck'].includes(sid);
-  BRASS.forEach((c,i)=>{c.m.visible=brassOn;if(!brassOn)return;const dk=sid==='duck'?clamp((t-A('tiarap')+.2)*3-i*.25):0;c.m.position.set(c.x,-dk*1.6,c.z);billboardY(c.m)});
+  BRASS.forEach((c,i)=>{c.m.visible=brassOn;if(!brassOn)return;if(sid==='duck'){putKlip(c.m,'tiarap',A('tiarap')-1.35+i*.08,c.x,c.z,(c.m.userData.twinOf||c.m).userData.lastSt,t);return}c.m.position.set(c.x,0,c.z);billboardY(c.m)});   // tiarap = klip CozyClay (bukan tenggelam ke tanah)
   if(brassOn){const pan=sid==='turn'||sid==='duck';redraw(offCard,pan?{expr:'shock',armL:[2.6,.3],armR:[2.6,.3],handL:'open',handR:'open'}:{expr:'stern',armL:[.5,2.3],armR:[.5,2.3],blink:blinkAt(t)});
     redraw(admCard,pan?{expr:'shock',armL:[2.4,.4],armR:[2.4,.4],handL:'open',handR:'open'}:{expr:'smirk',armL:[.15,.1],armR:[.3,.2],blink:blinkAt(t+.4)})}
   // engineers

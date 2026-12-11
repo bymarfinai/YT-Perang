@@ -746,7 +746,7 @@ function handPos(g,side,v){return g.userData.c3.handPos(side,v)}  // side 0 = ki
 function putC3(g,x,z,st,t,y,noShadow){const C=g.userData.c3;g.visible=true;g.position.set(x,y??0,z);const m=(C._mt===t&&C._mx===x&&C._mz===z)?C._m:(C._mt=t,C._mx=x,C._mz=z,C._m=C.track(x,z,t)),camY=Math.atan2(camera.position.x-x,camera.position.z-z);
   let face=camY+(st&&st.look?st.look*.45:0);if(st&&st.face!==undefined)face=st.face;let d=m.dir-face;d=Math.atan2(Math.sin(d),Math.cos(d));const yaw=face+Math.max(-.62,Math.min(.62,d))*Math.min(1,(window.GERAK_CC?Math.min(1,m.v/1.15):m.vv)*1.4);g.rotation.y=yaw;
   if(!y&&!noShadow)shadowAt(x,z);const s2={...(st||{}),blink:(st&&st.blink)??blinkAt(t+x)};delete s2.step;delete s2.bob;
-  let tor=null;if(window.GERAK_CC){const G=gesturCC(C,s2,t);Object.assign(s2,G.st);tor=G.tor}
+  let tor=null;if(window.GERAK_CC&&!s2.lenganLangsung){const G=gesturCC(C,s2,t);Object.assign(s2,G.st);tor=G.tor}   // st.lenganLangsung: lengan persis seperti ditulis (benda pegangan yang dihitung per frame dari waktu lengan)
   C.pose({t,ph:m.ph,vv:window.GERAK_CC?Math.min(1,m.v/1.15):m.vv,q:m.q,ant:0,headYaw:Math.max(-.5,Math.min(.5,Math.atan2(Math.sin(camY-yaw),Math.cos(camY-yaw))*.45)),st:{...s2,look:0},
     gerak:window.GERAK_CC?{v:m.v,jarak:m.jarak,seed:C.seed}:null,torsoAdd:tor})}
 /* ---- GERAK_CC (opt-in per episode: window.GERAK_CC=true di //@@SET): gerak tokoh dari pustaka CozyClay (assets/gerak, tools/cozyclay) ----
@@ -792,6 +792,12 @@ function putKlip(g,nama0,t0,x,z,st,t,y,face){const rev=nama0.endsWith('<'),nama=
    Proporsi tokoh ≠ X Bot (lengan & badan besar, kaki pendek), jadi perabot diukur dari tangan tokoh, bukan dari skala kaki. Pose tokoh dikembalikan. */
 function posisiTangan(g,nama){const C=g.userData.c3,p0=g.position.clone(),r0=g.rotation.y,v0=g.visible;putKlip(g,nama,0,0,0,{},0,0,0);g.updateMatrixWorld(true);
   const a=C.handPos(0),b=C.handPos(1),o={y:(a.y+b.y)/2,maju:(a.z+b.z)/2,lebar:Math.abs(a.x-b.x)};g.position.copy(p0);g.rotation.y=r0;g.visible=v0;C._kf=null;return o}
+/* kursiKlip(g,warna) → kursi sederhana seukuran tokoh g untuk klip duduk / duduk-tulis / duduk-ketik (dudukan 0,42 X Bot × skala, pusatnya 0,42 di belakang titik pijak).
+   Taruh dengan taruhKursi(K,x,z,face) memakai x,z,face yang SAMA dengan putKlip(g,'duduk',t0,x,z,st,t,0,face); face tetap (jangan ikut kamera) supaya kursi tidak berputar. */
+function kursiKlip(g,warna){const sk=g.userData.c3.skala,K=new THREE.Group(),m=new THREE.MeshStandardMaterial({color:warna||'#6b4a30',roughness:.85});K.name='kursi';
+  const bx=(w,h,d,x,y,z)=>{const o=mesh(new THREE.BoxGeometry(w*sk,h*sk,d*sk),m);o.position.set(x*sk,y*sk,z*sk);K.add(o)};
+  bx(.42,.05,.4,0,.395,-.42);for(const sx of[-.18,.18])for(const dz of[-.17,.17])bx(.04,.37,.04,sx,.185,-.42+dz);bx(.42,.46,.04,0,.65,-.63);return K}
+function taruhKursi(K,x,z,face){K.visible=true;K.position.set(x,0,z);K.rotation.y=face}
 function putC(c,x,z,st,t,y){if(c.userData&&c.userData.c3)return putC3(c,x,z,st,t,y);c.visible=true;c.position.set(x,y??0,z);billboardY(c);if(!y)shadowAt(x,z);if(st)redraw(c,{...st,blink:st.blink??blinkAt(t+x)})}
 function showC(card,on,pos,t,t0,base=1,st){card.visible=on;if(!on)return;card.position.copy(pos);billboardY(card);popCard(card,t,t0,base);if(st)redraw(card,st)}
 const HOSTST={point:{expr:'smirk',armL:[1.5,.1],handL:'point',armR:[.25,.2],handR:'baton',look:-1},worried:{expr:'worried',armL:[1.5,.1],handL:'point',armR:[.25,.2],handR:'baton',look:-1},

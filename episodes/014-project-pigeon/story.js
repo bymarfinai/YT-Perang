@@ -1,6 +1,7 @@
 // 014 — Project Pigeon: B.F. Skinner's pigeon-guided "Pelican" glide bomb.
 //@@SET
 window.HOST3D=true;   // Opa 3D (STANDAR 819) — harus DI DALAM //@@SET, baris di luar bagian dibuang saat build
+window.GERAK_CC=true;   // gerak tokoh CozyClay (assets/gerak, tools/cozyclay): jalan, diam, transisi gestur, aksi — harus DI DALAM //@@SET
 const NOTXT=()=>{const g=new THREE.Group();g.userData.noFit=1;return g}; /* [uji] teks dibuang demi layar bersih */
 CINE={light:{sun:1.6,hemi:.5,fill:.85,el:[10,24],exp:1.1},bloom:{amt:.4,th:1},grade:{split:.5,warm:.5,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.4,cool:.3},flash:'#ffe2b0',noHookFlash:true};
 ENVOPT={indoor:[[-80,0,10],[-80,40,10]],particles:'leaves',birds:6,wind:1,clouds:false};
@@ -229,7 +230,8 @@ function ambience0(t){return{engine:0,strain:0}}
   const put=(c,x,z,st)=>{c.visible=true;c.position.set(x,0,z);billboardY(c);shadowAt(x,z);if(st)redraw(c,{...st,blink:st.blink??blinkAt(t+x)})};
   if(bid==='skinner'||bid==='reward')put(skin1,LB.x+1.7,LB.z-.2,{expr:bid==='reward'?'grin':'smirk',armR:[1.5,.5],handR:'point',look:-1});
   if(bid==='nose'||bid==='name')put(skin1,WS.x-2,WS.z+1.6,{expr:'grin',armR:[1.6,.4],handR:'point',look:1});
-  if(bid==='laugh'){put(gen1,WS.x-1.1,WS.z+2.2,{expr:'grin',armL:[2.6,1.6],armR:[2.6,1.6],handL:'fist',handR:'fist'});put(gen2,WS.x+.2,WS.z+3.0,{expr:'grin',armL:[1.4,1.6],handL:'fist'});put(gen3,WS.x+1.4,WS.z+2.2,{expr:'grin',armR:[2.4,1.8],handR:'fist'});put(skin1,WS.x-2.2,WS.z+1.4,{expr:'deadpan'})}
+  if(bid==='laugh'){[[gen1,WS.x-1.1,WS.z+2.2],[gen2,WS.x+.2,WS.z+3.0],[gen3,WS.x+1.4,WS.z+2.2]].forEach(([c,x,z],i)=>putKlip(c,'tertawa',-i*.55,x,z,{expr:'grin'},t));   // tertawa terpingkal (klip CozyClay), bukan pose beku
+    put(skin1,WS.x-2.2,WS.z+1.4,{expr:'deadpan'})}
   if(bid==='orcon')put(adm,WS.x-1.4,WS.z+2.8,{expr:'smirk',armR:[1.5,.5],handR:'point',look:1});
   // cards
   const show=(card,on,pos,t0,base=1,st)=>{card.visible=on;if(!on)return;card.position.copy(pos);billboardY(card);popCard(card,t,t0,base);if(st)redraw(card,st)};

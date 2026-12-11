@@ -2,6 +2,7 @@
 // 022 — Operation Gold: the Berlin tunnel the Soviets knew about from day one (1954–1956).
 //@@SET
 window.HOST3D=true;   // Opa 3D (STANDAR 819) — harus DI DALAM //@@SET, baris di luar bagian dibuang saat build
+window.GERAK_CC=true;   // gerak tokoh CozyClay (assets/gerak, tools/cozyclay): jalan, diam, transisi gestur, aksi — harus DI DALAM //@@SET
 CINE={light:{sun:1.6,hemi:.5,fill:.85,el:[10,22],exp:1.1},bloom:{amt:.45,th:1},grade:{split:.5,warm:.5,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.6,cool:.4},flash:'#ffe2b0',noHookFlash:true};
 ENVOPT={particles:'dust',birds:3,wind:1,indoor:[[-40,0,9],[40,0,9],[-40,-40,9]],clouds:false};
 TOWN.forEach(o=>o.visible=false);
@@ -108,6 +109,7 @@ const sov=char3D('soviet',1.86);scene.add(sov);const sig=[char3D('soviet',1.8),c
 const digs=[char3D('soviet',1.8),char3D('nva',1.8)];digs.forEach(c=>scene.add(c));
 const press=[char3D('photog',1.8),char3D('reporter',1.8)];press.forEach(c=>scene.add(c));const wk=[char3D('worker',1.8),char3D('gi',1.82)];wk.forEach(c=>scene.add(c));
 const peeper=char3D('suit',1.8),neigh=char3D('soviet',1.8);scene.add(peeper,neigh);
+const kBlake=kursiKlip(blake,'#4a3426'),kTr=trans.map(c=>kursiKlip(c,'#3e3428'));scene.add(kBlake,...kTr);tdesk.scale.y=.84;tdesk.userData.lamp.position.x=.66;   /* kursi untuk klip duduk (Blake di rapat, penerjemah mengetik); meja penerjemah setinggi tangan duduk-ketik */
 const ALL=[blake,...cia,tech,...trans,sov,...sig,...digs,...press,...wk,peeper,neigh];
 // held props (positioned from handPos every frame)
 const folder=new THREE.Group();folder.name='held-folder';folder.add(mesh(new THREE.BoxGeometry(.32,.42,.03),STD('#a8322c',.7)));folder.add(mesh(new THREE.BoxGeometry(.33,.06,.035).translate(0,.1,0),STD('#e8dcc0',.8)));folder.userData.held=1;folder.visible=false;scene.add(folder);
@@ -118,7 +120,7 @@ const tlights=[0,1].map(()=>{const l=new THREE.SpotLight('#fff2c8',0,10,.42,.55,
 const pressCam=new THREE.Group();pressCam.name='held-cam';pressCam.add(mesh(new THREE.BoxGeometry(.2,.13,.1),STD('#202020',.5)));pressCam.add(mesh(new THREE.CylinderGeometry(.045,.05,.09,10).rotateX(Math.PI/2).translate(0,0,.09),STD('#111',.4)));pressCam.add(mesh(new THREE.BoxGeometry(.12,.08,.06).translate(0,.13,0),STD('#d8d8d8',.3)));pressCam.userData.held=1;pressCam.visible=false;scene.add(pressCam);
 const note=new THREE.Group();note.name='held-note';note.add(mesh(new THREE.BoxGeometry(.14,.2,.02),STD('#f2ede0',.9)));note.userData.held=1;note.visible=false;scene.add(note);
 const sheet=new THREE.Group();sheet.name='held-sheet';sheet.add(mesh(new THREE.BoxGeometry(.24,.32,.01),STD('#f6f2e8',.9)));sheet.userData.held=1;sheet.visible=false;scene.add(sheet);
-const shovel=new THREE.Group();shovel.name='held-shovel';shovel.add(mesh(new THREE.CylinderGeometry(.025,.025,1.3,6).translate(0,-.5,0),STD('#7a5a36',.8)));shovel.add(mesh(new THREE.BoxGeometry(.24,.3,.03).translate(0,-1.25,0),STD('#5a5a5e',.4)));shovel.userData.held=1;shovel.visible=false;scene.add(shovel);
+const shovel=new THREE.Group();shovel.name='held-shovel';shovel.add(mesh(new THREE.CylinderGeometry(.025,.025,1.3,6).translate(0,-.5,0),STD('#7a5a36',.8)));shovel.add(mesh(new THREE.BoxGeometry(.24,.3,.03).translate(0,-1.25,0),STD('#5a5a5e',.4)));shovel.userData.held=1;shovel.visible=false;scene.add(shovel);const shovel2=shovel.clone();shovel2.name='held-shovel2';scene.add(shovel2);
 const FX=fxPool(40);
 const spot=new THREE.SpotLight('#fff4d0',0,14,.3,.4,1.2);spot.position.set(RM.x-.7,4,RM.z+.6);spot.target.position.set(RM.x-.7,1,RM.z-3.7);scene.add(spot,spot.target);
 Object.assign(Y,{y54:makeYear('1954'),m450:makeYear('± 450 M'),y56:makeYear('APRIL 1956')});
@@ -253,7 +255,7 @@ r.pos.add(CAM.shake(t,.03,1,3));r.pb='night';r.fill=1.9;r.fov=46;r.creep=0;break
     case 'dig3': {const x0=Math.min(hx,17.5)-2.2,pts=rectPts(x0,X1+2.2,TUBY-1.1,.4,-1,.9).map(v=>v.add(UD));FITU(pts,U((x0+X1+2.2)/2,-1.4,0),V(.16,.1,1),V(.2,.1,1),42,.9)}break;
     case 'len2': r.pos=P3(U(-31,4.2,17).toArray(),U(-27,6.4,21).toArray(),sp);r.look=U(3,-1.6,0);r.fov=46;r.noBokeh=1;break;
     case 'tap2': O(V(0,TY,0),[16.9,1.8,-.5],[17.3,1.8,-.45],[21.6,2.0,.15]);r.fov=42;r.preset=.5;r.focus=V(21.6,TY+2.1,0);r.fstop=2.6;break;
-    case 'rec2': O(RC,[2.5,1.65,1.7],[2.7,1.65,1.35],[2.9,1.25,-2.5]);r.fov=42;break;
+    case 'rec2': O(RC,[2.5,1.4,1.7],[2.7,1.4,1.35],[2.8,.95,-2.5]);r.fov=42;break;   // penerjemah duduk → kamera lebih rendah
     case 'blake2': O(RM,[-.6,1.72,1.3],[-.65,1.72,.95],[-.7,1.42,-3.7]);r.fov=36;break;
     case 'know2': O(SO,[.3,1.75,1.2],[.32,1.75,.95],[.3,1.4,-2.6]);r.fov=36;break;
     case 'luck2': O(RC,[2.0,1.62,1.2],[2.1,1.62,.9],[2.35,1.4,-3.1]);r.fov=38;break;
@@ -303,25 +305,31 @@ function ambience(t){const s=B(shotAt(t).id);const tun=['h1','h2','tap','found2'
   tun.userData.lamps.forEach((l,i)=>l.material.emissiveIntensity=.8+Math.sin(t*9+i)*.15);tunL.intensity=34+Math.sin(t*13)*3;
   [...recs,recT].forEach((r,i)=>{if(r.userData.reels)r.userData.reels.forEach(q=>q.rotation.z-=.25+i*.02)});
   // people & held props
-  ALL.forEach(c=>c.visible=false);[folder,...sackH,...phones,...torches,pressCam,note,sheet,shovel].forEach(o=>o.visible=false);map.visible=false;spot.intensity=0;tlights.forEach(l=>l.intensity=0);eyeLine.visible=false;
+  ALL.forEach(c=>c.visible=false);[folder,...sackH,...phones,...torches,pressCam,note,sheet,shovel,shovel2,kBlake,...kTr].forEach(o=>o.visible=false);map.visible=false;spot.intensity=0;tlights.forEach(l=>l.intensity=0);eyeLine.visible=false;
   const hold=(o,c,side,off)=>{o.visible=true;o.position.copy(handPos(c,side,V(0,0,0)));if(off)o.position.add(off)};
+  // sekop dipegang dua tangan (klip gali): gagang lewat kedua telapak, mata sekop menyentuh tanah bila garisnya sampai
+  const sekop=(o,c)=>{c.updateMatrixWorld(true);let a=handPos(c,0,V(0,0,0)),b=handPos(c,1,V(0,0,0));if(a.y<b.y)[a,b]=[b,a];const d=b.clone().sub(a).normalize(),tg=d.y<-.05?(a.y-.08)/(-d.y):9;
+    o.visible=true;o.position.copy(a).addScaledVector(d,Math.max(-.6,Math.min(0,tg-1.4)));o.quaternion.setFromUnitVectors(V(0,-1,0),d)};
   const mid=(o,c,off)=>{const a=handPos(c,0,V(0,0,0)),b=handPos(c,1,V(0,0,0));o.visible=true;o.position.copy(a.add(b).multiplyScalar(.5));if(off)o.position.add(off)};
   if(['h1','h2','tap'].includes(bid)){putC(tech,19.4,.05,{expr:bid==='tap'?'grin':'focus',armR:[.45,.4],fwdR:1.2,handR:'fist',armL:[.3,.2],look:.4},t,TF)}
   if(['plan','meet','blake','spy'].includes(bid)){map.visible=true;map.position.set(RM.x,.91,RM.z-1.5);map.rotation.set(-Math.PI/2,0,0);redraw(map,{k:bid==='plan'?+clamp((t-A('inggris',1)+.3)/1.4).toFixed(2):1});
     if(bid!=='spy'){putC(cia[0],RM.x+2.55,RM.z-1.2,{expr:'focus',armL:[.45,.25],handL:'point',fwdL:1.05,look:-1},t);putC(cia[1],RM.x+.9,RM.z-3.7,{expr:'grin',look:-.4},t);putC(cia[2],RM.x-2.55,RM.z-1.3,{expr:'proud',look:1},t)}
-    putC(blake,RM.x-.7,RM.z-3.7,{expr:bid==='spy'?'smirk':'neutral',look:.3},t);if(bid==='blake'||bid==='spy')spot.intensity=bid==='spy'?70:30}
+    putKlip(blake,'duduk',-9,RM.x-.7,RM.z-3.7,{expr:bid==='spy'?'smirk':'neutral',look:.3},t,0,0);taruhKursi(kBlake,RM.x-.7,RM.z-3.7,0);   // duduk di kursi (klip CozyClay)
+    if(bid==='blake'||bid==='spy')spot.intensity=bid==='spy'?70:30}
   if(['h2b','know'].includes(bid)){const shh=sid==='know2',read=bid==='h2b'||sid==='know';
     putC(sov,SO.x+.3,SO.z-2.6,{expr:'smirk',armL:read?[.25,-1.0]:[.25,-1.6],fwdL:read?.9:.55,handL:'fist',armR:shh?[.25,-1.6]:[.25,-1.0],fwdR:shh?.65:.9,handR:'fist',look:0},t);
     if(read){mid(folder,sov,V(0,.05,.04));folder.rotation.set(-.5,0,0)}else folder.visible=false;   /* map sudah disimpan */}
   if(['rec','luck'].includes(bid)){const lk=bid==='luck';putC(tech,RC.x-2.3,RC.z-3.0,{expr:lk?'grin':'focus',armR:lk?[2.4,1.6]:[.3,.5],fwdR:lk?0:1.1,handR:'fist',armL:[.3,.2],look:.3},t);
-    putC(trans[0],RC.x+2.4,RC.z-3.15,{expr:lk?'happy':'focus',armL:[.2,.9],armR:[.2,.9],fwdL:.9,fwdR:.9,handL:'fist',handR:'fist',look:.2},t);putC(trans[1],RC.x+3.75,RC.z-3.15,{expr:lk?'grin':'focus',armL:[.2,.9],fwdL:.9,handL:'fist',armR:[.2,.9],fwdR:.9,handR:'fist',look:-.2},t);
+    if(lk){putC(trans[0],RC.x+2.4,RC.z-3.15,{expr:'happy',armL:[.2,.9],armR:[.2,.9],fwdL:.9,fwdR:.9,handL:'fist',handR:'fist',look:.2},t);putC(trans[1],RC.x+3.75,RC.z-3.15,{expr:'grin',armL:[.2,.9],fwdL:.9,handL:'fist',armR:[.2,.9],fwdR:.9,handR:'fist',look:-.2},t)}
+    else [[RC.x+2.35,.2],[RC.x+3.05,-.2]].forEach(([x,lo],i)=>{putKlip(trans[i],'duduk-ketik',-i*1.3,x,RC.z-2.85,{expr:'focus',look:lo},t,0,0);taruhKursi(kTr[i],x,RC.z-2.85,0)});   // duduk mengetik di meja (klip CozyClay)
     if(sid==='luck2'){putC(trans[0],RC.x+2.4,RC.z-3.15,{expr:'happy',armR:[1.6,.4],fwdR:.7,handR:'fist',armL:[.3,.2],look:.2},t);hold(sheet,trans[0],1,V(0,.12,.06))}}
   if(bid==='soil'){const T0=shS.t0;[[V(WH.x-3.4,0,WH.z+3.8),V(WH.x-1.0,0,WH.z-2.6),0],[V(WH.x-4.4,0,WH.z+1.2),V(WH.x-3.0,0,WH.z-4.6),.4]].forEach(([a,b,dl],i)=>{const k=clamp((t-T0-dl)/2.6),q=a.clone().lerp(b,k);
      putC(wk[i],q.x,q.z,{expr:'deadpan',armL:[.3,-.9],armR:[.3,-.9],fwdL:.85,fwdR:.85,handL:'fist',handR:'fist'},t);const f=camera.position.clone().sub(wk[i].position).setY(0).normalize().multiplyScalar(.22);mid(sackH[i],wk[i],f.add(V(0,.06,0)))})}
   if(bid==='cover')putC(wk[1],WH.x-7,WH.z+13.5,{expr:'stern',armR:[.3,.2],armL:[.3,.2],look:.4},t);
   if(bid==='users'){[0,1].forEach(i=>{const c=sig[i];putC(c,SO.x-4.05+i*1.35,SO.z-2.75,{expr:i?'happy':'grin',talk:speaking(t)?.25:0,armR:[.35,2.25],fwdR:.75,handR:'fist',armL:[.15,.25],look:i?-.5:.5},t);hold(phones[i],c,1,V(0,.04,.08));phones[i].rotation.set(.3,0,.9)})}
 
-  if(bid==='found'){digs.forEach((c,i)=>putC(c,ES.x-1.35+i*2.7,ES.z+5.0,{expr:'deadpan',armL:i?[.3,.6]:[.15,.25],armR:[.3,.6],fwdL:i?.8+Math.sin(t*5+i)*.3:0,fwdR:.8+Math.sin(t*5+i)*.3,handL:'fist',handR:'fist',look:i?-1:1},t));hold(shovel,digs[0],1,V(.08,0,.08));shovel.rotation.set(0,0,.55+Math.sin(t*5)*.12);
+  if(bid==='found'){digs.forEach((c,i)=>{const x=ES.x-1.35+i*2.7,z=ES.z+5.0,f=Math.atan2(pit.position.x-x,pit.position.z-z)*.55;   // menggali ke arah lubang (klip gali CozyClay), sekop di dua tangan
+     putKlip(c,'gali',-i*.9,x,z,{expr:'deadpan',look:i?-1:1},t,0,f);sekop(i?shovel2:shovel,c)});
 
     for(let j=0;j<8;j++){const q=(t*1.3+j/8)%1;FX.puff(pit.position.clone().add(V(Math.sin(j)*1.2,.3+q*1.5,Math.cos(j)*1.2)),.3+q*.5,.5*(1-q),'#6a5038')}}
   elamps.forEach(l=>l.visible=bid==='found');

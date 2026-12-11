@@ -1,6 +1,7 @@
 // 015 — Wojtek, the bear who enlisted in the Polish II Corps.
 //@@SET
 window.HOST3D=true;   // Opa 3D (STANDAR 819) — harus DI DALAM //@@SET, baris di luar bagian dibuang saat build
+window.GERAK_CC=true;   // gerak tokoh CozyClay (assets/gerak, tools/cozyclay): jalan, diam, transisi gestur, aksi — harus DI DALAM //@@SET
 CINE={light:{sun:1.6,hemi:.5,fill:.85,el:[10,24],exp:1.1},bloom:{amt:.4,th:1},grade:{split:.5,warm:.55,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.4,cool:.3},flash:'#ffe2b0',noHookFlash:true};
 ENVOPT={particles:'dust',birds:4,wind:1,indoor:[[0,-200,60]],clouds:false};
 TOWN.forEach(o=>o.visible=false);
@@ -216,7 +217,7 @@ function ambience0(t){return{engine:0,strain:0}}
   if(sid==='play'){put(sol[2],CP.x-.45,CP.z-.2,{expr:t>A('bergulat')?'shock':'grin',armL:[t>A('bergulat')?2.2:.3,.6],armR:[t>A('bergulat')?2.2:.3,.6],look:1});put(sol[0],CP.x+1.0,CP.z-1.2,{expr:'grin',armR:[2.4,1.6],handR:'fist'})}
   if(sid==='ban'){ship.updateMatrixWorld(true);const dp=ship.localToWorld(V(7.0,3.13,.2));put(sol[3],dp.x,dp.z,{expr:'angry',armR:[1.6,.3],handR:'point',look:-1},dp.y);signCard.visible=true;signCard.position.set(DK.x+.1,DK.y+1.4,DK.z-1.4);billboardY(signCard)}else signCard.visible=false;
   if(sid==='nodrop'){put(sol[0],CA.x-2.4,CA.z-.6,{expr:'shock',armL:[2.2,.4],handL:'open',look:1});put(sol[4],CA.x-1.2,CA.z-1.6,{expr:'grin',armR:[2.4,1.6],handR:'fist',look:1})}
-  if(sid==='promo'){put(sol[3],CA.x-1.4,CA.z-.4,{expr:'grin',armR:[1.6,.4],handR:'open',look:1});put(sol[2],CA.x+1.8,CA.z-.8,{expr:'grin',armL:[2.6,1.6],handL:'fist'})}
+  if(sid==='promo'){put(sol[3],CA.x-1.4,CA.z-.4,{expr:'grin',armR:[1.6,.4],handR:'open',look:1});putKlip(sol[2],'hormat',shotAt(t).t0+.35,CA.x+1.8,CA.z-.8,{expr:'proud'},t)}   // hormat ke kopral Wojtek (klip CozyClay)
   if(sid==='exile'){put(sol[0],CP.x-1.2,CP.z,{expr:'sad'});put(sol[1],CP.x+.3,CP.z-.8,{expr:'sad'});put(sol[2],CP.x+1.6,CP.z-.2,{expr:'sad'});put(sol[4],CP.x+2.6,CP.z-1.4,{expr:'deadpan'})}
   if(sid==='zoo'){const gy=_gY(ZO.x,ZO.z);put(vis[0],ZO.x+1.5,ZO.z+6.0,{expr:'grin',armL:[1.5,.4],handL:'point',look:-1},gy);put(vis[1],ZO.x-.9,ZO.z+6.1,{expr:'grin'},gy);zooSign.visible=true;zooSign.position.set(ZO.x+3.6,gy+1.2,ZO.z+5.1);zooSign.rotation.y=-.2}else zooSign.visible=false;
   // cards

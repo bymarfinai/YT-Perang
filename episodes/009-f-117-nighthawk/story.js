@@ -1,6 +1,7 @@
 // 009 — F-117 Nighthawk: a stealth jet built from flat panels because 1970s computers couldn't do curves.
 //@@SET
 window.HOST3D=true;   // Opa 3D (STANDAR 819) — harus DI DALAM //@@SET, baris di luar bagian dibuang saat build
+window.GERAK_CC=true;   // gerak tokoh CozyClay (assets/gerak, tools/cozyclay): jalan, diam, transisi gestur, aksi — harus DI DALAM //@@SET
 const NOTXT=()=>{const g=new THREE.Group();g.userData.noFit=1;return g}; /* [uji] teks dibuang demi layar bersih */
 CINE={light:{sun:1.6,hemi:.5,fill:.85,el:[10,24],exp:1.1},bloom:{amt:.45,th:1},grade:{split:.5,warm:.5,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.4,cool:.3},flash:'#ffe2b0',noHookFlash:true};
 ENVOPT={indoor:[[-80,0,12]],particles:'dust',birds:0,wind:.9,clouds:false,_cn:10};
@@ -272,7 +273,8 @@ function ambience0(t){return{engine:0,strain:0}}
   {const on=sid==='gem';gem.visible=on;if(on){const k=smoother(seg(t,A('harapan'),A('harapan')+.8));gem.scale.set(1.35,1,.8).multiplyScalar(Math.max(.01,backOut(clamp((t-A('dijuluki')+.1)/.3))));gem.position.set(3.75,2.0-k*.55+Math.sin(t*3)*.05*(1-k),7.6);gem.rotation.set(Math.sin(t*2.2)*.25+k*.6,t*.9,Math.sin(t*1.7)*.2+k*.5)}
    pop3D(Y.gemT,t,A('berlian'),[3.75,2.8,7.6],.2,0,on)}
   gemCard.visible=false;if(0){gemCard.position.set(3.7,1.9,7.4);billboardY(gemCard);popCard(gemCard,t,A('dijuluki')-.1,.8)}
-  {const on=sid==='hide'||sid==='sneeze';drums.visible=on;if(on){const up=smoother(seg(t,A('bersin')-.05,A('bersin')+.2));eng.visible=true;eng.position.set(4.0,lerp(-.95,-.25,up),6.05);billboardY(eng);redraw(eng,{expr:up>.5?'shock':'smirk',armL:[.4,.3],armR:[.4,.3],blink:up>.5,look:-.5});}
+  {const on=sid==='hide'||sid==='sneeze';drums.visible=on;if(on){const up=smoother(seg(t,A('bersin')-.05,A('bersin')+.2));eng.visible=true;const es={expr:up>.5?'shock':'smirk',blink:up>.5,look:-.5};eng.userData.lastSt=es;   // ngumpet di balik drum (klip CozyClay), bersin → berdiri ketahuan
+    if(t<A('bersin')-.05)putKlip(eng,'ngumpet',A('bayangkan')-1.6,4.0,5.25,es,t);else putKlip(eng,'ngumpet-bangkit',A('bersin')-.15,4.0,5.25,es,t);}
    pop3D(Y.hachi,t,A('bersin'),[4.05,2.2,7.0],.17,0,sid==='sneeze')}
   hideCard.visible=false;if(0){hideCard.position.set(3.7,1.9,7.4);billboardY(hideCard);popCard(hideCard,t,A('main'),.8);redraw(hideCard,{sneeze:t>A('bersin')-.1})}
   // Opa

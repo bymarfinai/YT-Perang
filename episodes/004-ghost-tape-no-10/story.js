@@ -1,6 +1,7 @@
 // 004 — Ghost Tape No. 10 (Operation Wandering Soul). Night jungle, psyops tent, village shrine, museum.
 //@@SET
 window.HOST3D=true;   // Opa 3D (STANDAR 819) — harus DI DALAM //@@SET, baris di luar bagian dibuang saat build
+window.GERAK_CC=true;   // gerak tokoh CozyClay (assets/gerak, tools/cozyclay): jalan, diam, transisi gestur, aksi — harus DI DALAM //@@SET
 const NOTXT=()=>{const g=new THREE.Group();g.userData.noFit=1;return g}; /* [uji] teks dibuang demi layar bersih */
 CINE={light:{sun:1.3,hemi:.6,fill:.8,el:[12,24],exp:1.0},bloom:{amt:.4,th:1.05},grade:{split:.5,warm:.4,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.4,cool:.4},flash:'#ffe2b0',noHookFlash:true};
 ENVOPT={indoor:[[-60,40,14],[-60,0,9]],particles:'fireflies',birds:0,wind:.6,clouds:false,_cn:10};
@@ -159,7 +160,7 @@ function rig(t){
     case 'tunnel': r.pos=P3([6.2,1.0,5.6],[5.9,.9,5.1],sp);r.look=V(4,.5,3);r.fov=38;r.dof=.5;r.focus=V(4,.6,3);break;
     case 'rimba': r.pos=P3([-1,1.3,5],[-1.6,1.3,4.4],sp);r.look=V(1.5,1.4,-1.5);r.fov=40;r.roll=3;break;
     case 'psy1': r.pos=P3([PSY.x+1.6,1.7,PSY.z+5.8],[PSY.x+1.3,1.65,PSY.z+5.2],sp);r.look=V(PSY.x,1.2,PSY.z);r.fov=42;r.preset=0;break;
-    case 'psy2': r.pos=P3([PSY.x+1.8,1.5,PSY.z+2.6],[PSY.x+1.6,1.5,PSY.z+2.3],sp);r.look=V(PSY.x+.7,1.5,PSY.z-.5);r.fov=36;r.preset=0;r.dof=.5;r.focus=V(PSY.x+.1,1.5,PSY.z);break;
+    case 'psy2': r.pos=P3([PSY.x+1.8,1.5,PSY.z+2.6],[PSY.x+1.6,1.5,PSY.z+2.3],sp);r.look=V(PSY.x+.7,1.5,PSY.z-.5);r.fov=44;r.preset=0;r.dof=.5;r.focus=V(PSY.x+.1,1.5,PSY.z);break;
     case 'shrine': r.pos=P3([VIL.x+3.6,1.6,VIL.z+5.6],[VIL.x+3.2,1.55,VIL.z+5.0],sp);r.look=V(VIL.x+.6,1.2,VIL.z+2.2);r.fov=40;r.pb='dusk';r.dof=.4;r.focus=V(VIL.x+1,1.2,VIL.z+2);break;
     case 'soul1': r.pos=P3([VIL.x-4,1.5,VIL.z+12],[VIL.x-3,1.6,VIL.z+11],sp);r.look=V(VIL.x,2,VIL.z-4);r.fov=44;r.pb='dusk';break;
     case 'soul2': r.pos=P3([VIL.x+8,1.0,VIL.z+6],[VIL.x+7,1.1,VIL.z+5.4],sp);r.look=V(VIL.x+2,1.8,VIL.z-2);r.fov=40;r.pb='dusk';r.roll=-4;break;
