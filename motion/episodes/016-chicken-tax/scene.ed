@@ -284,7 +284,7 @@ window.KARAKTER = (t, nama) => { for (const k in TOKOH) { TOKOH[k].root.visible 
   if (d === 'kantor') { const JP = [[0, BERDIRI], [kt('memasang') - .3, TULIS]];   /* GERAK_CC: duduk menulis di kursi (kursi .42·skala di belakang titik pijak) */
     if (!klipTokoh('presiden', 'duduk-tulis', -9, 0, -2.45 + .42 * (TOKOH.presiden.skala || 0), JP, t, {face: 0, y: 0})) tokoh('presiden', [[0, 0, -2.4]], JP, t, {face: 0, y: -.42, talk: 0});
     tokoh('ajudan1', [[0, -1.15, -1.3]], [[0, BERDIRI], [kt('tarif', 1) - .2, TUNJUK]], t, {face: .7}); tokoh('ajudan2', [[0, 1.25, -1.15]], [[0, BERDIRI]], t, {face: -.6}); }
-  if (d === 'pabrik') { const k = antara(t, TA(9) + .8, kt('kursi') + .3); const bx = -2.6 + 2.5 * k + .12 * (t - TA(9)); const jl = (dx, dz) => u => { const k = antara(u, TA(9) + .8, kt('kursi') + .3); return [-2.6 + 2.5 * k + .12 * (u - TA(9)) + dx, dz - 1.4 * k]; };   /* lintasan fungsi → langkah kaki (GERAK_CC) */
+  if (d === 'pabrik') { const k = antara(t, TA(9) + .8, kt('kursi') + .3); const bx = -2.6 + 2.5 * k + .12 * (t - TA(9)); const jl = (dx, dz) => u => { const k = CC() ? rata((u - TA(9) - .8) / (kt('kursi') - TA(9) - .5)) : antara(u, TA(9) + .8, kt('kursi') + .3);   /* GERAK_CC: kecepatan rata → jalan bawa barang tenang, tidak memuncak ke jalan cepat */ return [-2.6 + 2.5 * k + .12 * (u - TA(9)) + dx, dz - 1.4 * k]; };   /* lintasan fungsi → langkah kaki (GERAK_CC) */
     tokoh('buruh1', jl(-.75, 3.0), [[0, BAWA]], t, {face: 1.2}); tokoh('buruh2', jl(.1, 3.75), [[0, BAWA]], t, {face: 2.4});
     tokoh('buruh3', [[0, 3.6, 1.9]], [[0, BERDIRI], [kt('jendela') - .2, TUNJUK]], t, {face: -2.0}); }
   if (d === 'pelabuhan' && nama === 'copot') { const B = BT(), w = jalanKursi(t);

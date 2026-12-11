@@ -191,7 +191,7 @@ const kedip = t => { const per = 1.4, k = t % per, i = Math.floor(t / per), off 
 const bicara = t => KT.some(k => t >= k.t0 && t <= (k.t1 || k.t0 + .3)) ? +(.25 + .75 * Math.abs(Math.sin(t * 15.7))).toFixed(1) : 0;
 const pasang = (c, y, P, J, t, o = {}) => { const m = jalur(P, t, c.h, CC() && c.skala ? v => langkahCC(c, v) : null), camY = Math.atan2(cam.position.x - m.x, cam.position.z - m.z);
   const face = o.face !== undefined ? o.face : camY + (o.belok || 0); let d = m.dir - face; d = Math.atan2(Math.sin(d), Math.cos(d));
-  const yaw = face + Math.max(-.62, Math.min(.62, d)) * (CC() ? _sm(m.sp / (1.15 * c.h / 1.9) * 1.4) : Math.min(1, m.vv * 1.4));   /* GERAK_CC: bobot dari kecepatan rata → badan berbalik ke kamera tanpa sentakan di akhir langkah */
+  const yaw = face + (CC() ? .62 * Math.tanh(d / .62) : Math.max(-.62, Math.min(.62, d))) * (CC() ? _sm(m.sp / (1.15 * c.h / 1.9) * 1.4) : Math.min(1, m.vv * 1.4));   /* GERAK_CC: bobot dari kecepatan rata → badan berbalik ke kamera tanpa sentakan di akhir langkah */
   const {pose, since, tor} = poseAt(J, t); let wind = Math.sin(t * 1.7) * .8; if (since < 2.2) wind += 1.7 * Math.exp(-since * 2.8) * Math.sin(since * 10 + .5);
   c.root.visible = true; c.root.position.set(m.x, y, m.z); c.root.rotation.y = yaw;
   c.pose({t, ph: m.ph, vv: m.vv, q: m.q, ant: o.ant ? o.ant(t) : 0, jongkok: o.jongkok ? o.jongkok(t) : 0, condong: (o.condong || 0) * m.vv, headYaw: Math.max(-.5, Math.min(.5, Math.atan2(Math.sin(camY - yaw), Math.cos(camY - yaw)) * .45)) + (o.lirik ? o.lirik(t) : 0),
