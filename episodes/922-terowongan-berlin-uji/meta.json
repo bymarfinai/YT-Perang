@@ -1,0 +1,76 @@
+{
+  "no": 922,
+  "slug": "922-terowongan-berlin-uji",
+  "title": "[UJI] Operation Gold: Terowongan Sadap yang Sudah Ketahuan dari Awal — gerak CozyClay",
+  "status": "ready",
+  "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
+  "duration": 77.5,
+  "sources": [
+    "https://www.cia.gov/stories/story/berlin-tunnel-americas-ear-behind-the-iron-curtain",
+    "https://en.wikipedia.org/wiki/Operation_Gold",
+    "https://www.cia.gov/resources/csi/static/BetrayalinBerlin.pdf",
+    "https://themoscowtimes.com/archive/cold-war-spy-tunnel-under-berlin-found-after-56-years"
+  ],
+  "caption": "Menggali 450 meter, padahal lawannya sudah tahu. #OpaJenderal",
+  "hashtags": [
+    "#spionase",
+    "#perangdingin",
+    "#berlin",
+    "#cia",
+    "#shorts"
+  ],
+  "music": "spy",
+  "fix": {
+    "jorj": "George",
+    "bleik": "Blake",
+    "bleik.": "Blake.",
+    "bleik,": "Blake,",
+    "si": "CIA",
+    "ai": "",
+    "ei": ""
+  },
+  "proper": [
+    "cia",
+    "soviet",
+    "berlin",
+    "timur",
+    "barat",
+    "inggris",
+    "mei",
+    "george",
+    "blake",
+    "april"
+  ],
+  "engage": {
+    "badge": "OPA JENDERAL · #022",
+    "question": "Kalau kamu Soviet: BONGKAR terowongannya cepat atau BIARKAN demi lindungi mata-mata?",
+    "cta": "💬 tulis BONGKAR / BIARKAN",
+    "dur": 3.8,
+    "pin_comment": "Soviet tahu dari awal tapi diam saja. Langkah cerdas atau rugi?",
+    "title": "CIA Menggali Terowongan, Soviet Sudah Tahu dari Awal"
+  },
+  "style": {
+    "lens": true,
+    "fstop": 2
+  },
+  "glb": {
+    "mr-022-0": "assets/forma/mr-022-0.glb",
+    "mr-022-1": "assets/forma/mr-022-1.glb"
+  },
+  "vo": {
+    "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
+    "model": "eleven_v4",
+    "take": "take-022.mp3",
+    "cut": [
+      0,
+      77.55
+    ]
+  },
+  "gate": {
+    "score": 8,
+    "subj": "34/34",
+    "clip": 0,
+    "hash": "d4196caa15d5",
+    "date": "2026-12-09"
+  }
+}

@@ -1,0 +1,95 @@
+{
+ "nama": "g-turun",
+ "jenis": "gestur",
+ "catatan": "Tangan kanan turun dari menunjuk ke samping badan: mulai pelan, jatuh, sedikit memantul.",
+ "ambil": [
+  6,
+  22
+ ],
+ "gestur": {
+  "sisi": "R"
+ },
+ "spec": {
+  "schema": "cozyclay.motion-spec.v1",
+  "fps": 24,
+  "frames": 40,
+  "use": [
+   {
+    "skill": "standIdle",
+    "f0": 0,
+    "args": {
+     "at": [
+      0,
+      0
+     ],
+     "heading": 0
+    }
+   }
+  ],
+  "keys": [
+   {
+    "f": 0,
+    "set": {
+     "armw_r": 1,
+     "hand_r": [
+      -0.5,
+      1.45,
+      0.24
+     ],
+     "elbow_r": [
+      -0.6,
+      -0.7,
+      -0.2
+     ]
+    }
+   },
+   {
+    "f": 6,
+    "set": {
+     "hand_r": [
+      -0.5,
+      1.45,
+      0.24
+     ]
+    }
+   },
+   {
+    "f": 12,
+    "set": {
+     "hand_r": [
+      -0.4,
+      1.12,
+      0.1
+     ],
+     "elbow_r": [
+      -0.5,
+      -0.8,
+      -0.3
+     ]
+    }
+   },
+   {
+    "f": 19,
+    "set": {
+     "hand_r": [
+      -0.29,
+      0.89,
+      -0.05
+     ]
+    }
+   },
+   {
+    "f": 22,
+    "set": {
+     "armw_r": 0
+    }
+   },
+   {
+    "f": 28,
+    "set": {
+     "armw_r": 0
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,101 @@
+{
+  "nama": "opa-masuk-tunjuk",
+  "catatan": "Uji CozyClay: Opa masuk menyerong dari kanan-belakang, berhenti, menunjuk ke kiri layar dengan tangan kanannya (st.armL/handL di engine = tangan kanan tokoh = kiri layar), tongkat tetap di tangan kiri. Arah jalan ±0,55 rad dari kamera supaya tidak terpotong batas hadap ±0,62.",
+  "tokoh": "host",
+  "tinggi": 1.95,
+  "tangan": {
+    "handL": [
+      [0, "mitt"],
+      [104, "point"],
+      [166, "mitt"]
+    ],
+    "handR": [
+      [0, "baton"]
+    ]
+  },
+  "spec": {
+    "schema": "cozyclay.motion-spec.v1",
+    "fps": 24,
+    "frames": 192,
+    "label": "opa masuk lalu menunjuk",
+    "use": [
+      {
+        "skill": "standIdle",
+        "f0": 0,
+        "args": {
+          "at": [1.15, -1.9],
+          "heading": -31
+        }
+      },
+      {
+        "skill": "walkTo",
+        "f0": 6,
+        "args": {
+          "to": [0, 0],
+          "arrive": 86
+        }
+      }
+    ],
+    "keys": [
+      {
+        "f": 86,
+        "set": {
+          "armw_r": 0
+        }
+      },
+      {
+        "f": 108,
+        "set": {
+          "armw_r": 1,
+          "hand_r": [-0.62, 1.42, 0.06],
+          "elbow_r": [-0.6, -0.7, 0.1],
+          "spine_yaw": -6,
+          "head_yaw": -10
+        }
+      },
+      {
+        "f": 116,
+        "set": {
+          "hand_r": [-0.66, 1.56, 0.12],
+          "elbow_r": [-0.5, -0.8, 0.2]
+        }
+      },
+      {
+        "f": 128,
+        "set": {
+          "hand_r": [-0.66, 1.53, 0.12]
+        }
+      },
+      {
+        "f": 134,
+        "set": {
+          "hand_r": [-0.69, 1.58, 0.14]
+        }
+      },
+      {
+        "f": 152,
+        "set": {
+          "hand_r": [-0.67, 1.56, 0.13],
+          "spine_yaw": -6,
+          "head_yaw": -10
+        }
+      },
+      {
+        "f": 168,
+        "set": {
+          "armw_r": 1,
+          "hand_r": [-0.3, 1.0, 0.02],
+          "elbow_r": [-0.5, -0.8, -0.2],
+          "spine_yaw": 0,
+          "head_yaw": 0
+        }
+      },
+      {
+        "f": 178,
+        "set": {
+          "armw_r": 0
+        }
+      }
+    ]
+  }
+}

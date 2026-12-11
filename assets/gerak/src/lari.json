@@ -1,0 +1,44 @@
+{
+ "nama": "lari",
+ "jenis": "siklus",
+ "catatan": "Berlari (kabur 003/010, mengejar 006): langkah panjang, badan condong, lengan menekuk mengayun lebar.",
+ "ambil": [
+  60,
+  18
+ ],
+ "spec": {
+  "schema": "cozyclay.motion-spec.v1",
+  "fps": 24,
+  "frames": "auto",
+  "use": [
+   {
+    "skill": "standIdle",
+    "f0": 0,
+    "args": {
+     "at": [
+      0,
+      0
+     ],
+     "heading": 0
+    }
+   },
+   {
+    "skill": "walkTo",
+    "f0": 6,
+    "args": {
+     "to": [
+      0,
+      9
+     ],
+     "steps": 14,
+     "step": 0.95,
+     "period": 9,
+     "swing": 8,
+     "armSwing": 40,
+     "vary": 0
+    }
+   }
+  ],
+  "keys": []
+ }
+}

@@ -1,0 +1,205 @@
+{
+ "nama": "pikul",
+ "jenis": "sekali",
+ "catatan": "Mengangkat beban ke atas kepala (empat orang mengangkat tank tiup, 002): menekuk lutut, dorong ke dada, lalu luruskan lengan ke atas.",
+ "spec": {
+  "schema": "cozyclay.motion-spec.v1",
+  "fps": 24,
+  "frames": 44,
+  "use": [
+   {
+    "skill": "standIdle",
+    "f0": 0,
+    "args": {
+     "at": [
+      0,
+      0
+     ],
+     "heading": 0
+    }
+   }
+  ],
+  "keys": [
+   {
+    "f": 6,
+    "set": {
+     "foot_l": [
+      0.09,
+      0.087,
+      -0.03
+     ],
+     "foot_r": [
+      -0.09,
+      0.087,
+      0.03
+     ],
+     "root": [
+      0,
+      0.95,
+      0
+     ],
+     "armw_l": 1,
+     "armw_r": 1,
+     "hand_l": [
+      0.22,
+      1.1,
+      0.2
+     ],
+     "hand_r": [
+      -0.22,
+      1.1,
+      0.2
+     ]
+    }
+   },
+   {
+    "f": 16,
+    "set": {
+     "root": [
+      0,
+      0.85,
+      -0.04
+     ],
+     "pitch": 6,
+     "foot_l": [
+      0.09,
+      0.087,
+      -0.03
+     ],
+     "foot_r": [
+      -0.09,
+      0.087,
+      0.03
+     ],
+     "knee_l": [
+      0.15,
+      0.1,
+      1
+     ],
+     "knee_r": [
+      -0.15,
+      0.1,
+      1
+     ],
+     "armw_l": 1,
+     "armw_r": 1,
+     "hand_l": [
+      0.22,
+      1.25,
+      0.18
+     ],
+     "hand_r": [
+      -0.22,
+      1.25,
+      0.18
+     ]
+    }
+   },
+   {
+    "f": 28,
+    "set": {
+     "root": [
+      0,
+      0.99,
+      0
+     ],
+     "pitch": -3,
+     "spine_pitch": -5,
+     "head_pitch": -12,
+     "foot_l": [
+      0.09,
+      0.087,
+      -0.03
+     ],
+     "foot_r": [
+      -0.09,
+      0.087,
+      0.03
+     ],
+     "armw_l": 1,
+     "armw_r": 1,
+     "hand_l": [
+      0.24,
+      1.85,
+      0.05
+     ],
+     "hand_r": [
+      -0.24,
+      1.85,
+      0.05
+     ]
+    }
+   },
+   {
+    "f": 34,
+    "set": {
+     "root": [
+      0,
+      0.97,
+      0
+     ],
+     "pitch": -3,
+     "spine_pitch": -5,
+     "head_pitch": -12,
+     "foot_l": [
+      0.09,
+      0.087,
+      -0.03
+     ],
+     "foot_r": [
+      -0.09,
+      0.087,
+      0.03
+     ],
+     "armw_l": 1,
+     "armw_r": 1,
+     "hand_l": [
+      0.24,
+      1.85,
+      0.05
+     ],
+     "hand_r": [
+      -0.24,
+      1.85,
+      0.05
+     ]
+    }
+   },
+   {
+    "f": 43,
+    "set": {
+     "root": [
+      0,
+      0.97,
+      0
+     ],
+     "pitch": -3,
+     "spine_pitch": -5,
+     "head_pitch": -12,
+     "foot_l": [
+      0.09,
+      0.087,
+      -0.03
+     ],
+     "foot_r": [
+      -0.09,
+      0.087,
+      0.03
+     ],
+     "armw_l": 1,
+     "armw_r": 1,
+     "hand_l": [
+      0.24,
+      1.85,
+      0.05
+     ],
+     "hand_r": [
+      -0.24,
+      1.85,
+      0.05
+     ]
+    }
+   }
+  ]
+ }
+}

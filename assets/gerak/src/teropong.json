@@ -1,0 +1,175 @@
+{
+ "nama": "teropong",
+ "jenis": "sekali",
+ "catatan": "Mengangkat teropong/kamera ke mata dengan dua tangan dan menahannya (pengintai 002/005/006, fotografer 005/011).",
+ "spec": {
+  "schema": "cozyclay.motion-spec.v1",
+  "fps": 24,
+  "frames": 24,
+  "use": [
+   {
+    "skill": "standIdle",
+    "f0": 0,
+    "args": {
+     "at": [
+      0,
+      0
+     ],
+     "heading": 0
+    }
+   }
+  ],
+  "keys": [
+   {
+    "f": 4,
+    "set": {
+     "foot_l": [
+      0.09,
+      0.087,
+      -0.03
+     ],
+     "foot_r": [
+      -0.09,
+      0.087,
+      0.03
+     ],
+     "armw_l": 1,
+     "armw_r": 1,
+     "hand_l": [
+      0.27,
+      0.9,
+      -0.05
+     ],
+     "hand_r": [
+      -0.27,
+      0.9,
+      -0.05
+     ]
+    }
+   },
+   {
+    "f": 12,
+    "set": {
+     "foot_l": [
+      0.09,
+      0.087,
+      -0.03
+     ],
+     "foot_r": [
+      -0.09,
+      0.087,
+      0.03
+     ],
+     "head_pitch": -4,
+     "armw_l": 1,
+     "armw_r": 1,
+     "hand_l": [
+      0.16,
+      1.35,
+      0.25
+     ],
+     "hand_r": [
+      -0.16,
+      1.35,
+      0.25
+     ],
+     "elbow_l": [
+      1,
+      -0.4,
+      0
+     ],
+     "elbow_r": [
+      -1,
+      -0.4,
+      0
+     ]
+    }
+   },
+   {
+    "f": 17,
+    "set": {
+     "foot_l": [
+      0.09,
+      0.087,
+      -0.03
+     ],
+     "foot_r": [
+      -0.09,
+      0.087,
+      0.03
+     ],
+     "head_pitch": -4,
+     "armw_l": 1,
+     "armw_r": 1,
+     "hand_l": [
+      0.09,
+      1.58,
+      0.17
+     ],
+     "hand_r": [
+      -0.09,
+      1.58,
+      0.17
+     ],
+     "elbow_l": [
+      1,
+      -0.4,
+      0
+     ],
+     "elbow_r": [
+      -1,
+      -0.4,
+      0
+     ]
+    }
+   },
+   {
+    "f": 23,
+    "set": {
+     "foot_l": [
+      0.09,
+      0.087,
+      -0.03
+     ],
+     "foot_r": [
+      -0.09,
+      0.087,
+      0.03
+     ],
+     "head_pitch": -4,
+     "armw_l": 1,
+     "armw_r": 1,
+     "hand_l": [
+      0.09,
+      1.58,
+      0.17
+     ],
+     "hand_r": [
+      -0.09,
+      1.58,
+      0.17
+     ],
+     "elbow_l": [
+      1,
+      -0.4,
+      0
+     ],
+     "elbow_r": [
+      -1,
+      -0.4,
+      0
+     ]
+    }
+   }
+  ],
+  "checks": {
+   "allow": [
+    {
+     "part": "hand_l",
+     "object": "hand_r",
+     "depth": 0.06
+    }
+   ]
+  }
+ }
+}

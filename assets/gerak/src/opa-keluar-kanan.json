@@ -1,0 +1,35 @@
+{
+ "nama": "opa-keluar-kanan",
+ "jenis": "sekali",
+ "jangkar": "awal",
+ "catatan": "Opa keluar ke kanan-depan layar (menyerong 31° ke arah kamera, wajah tetap terlihat).",
+ "spec": {
+  "schema": "cozyclay.motion-spec.v1",
+  "fps": 24,
+  "frames": "auto",
+  "use": [
+   {
+    "skill": "standIdle",
+    "f0": 0,
+    "args": {
+     "at": [
+      0,
+      0
+     ],
+     "heading": 0
+    }
+   },
+   {
+    "skill": "walkTo",
+    "f0": 4,
+    "args": {
+     "to": [
+      1.0,
+      1.66
+     ],
+     "arrive": 86
+    }
+   }
+  ]
+ }
+}
