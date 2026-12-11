@@ -26,7 +26,8 @@ out = (f"<!--@TITLE {B['JUDUL'].strip()}-->\n<!--@RASIO 9:16-->\n" + kepala + '<
 subprocess.run(['python3', str(YTP / 'motion/tools/kit-sisip.py'), 'sisip', str(K / 'scene.html')], check=True)
 import shutil; MF = pathlib.Path.home() / '.claude/skills/motion-format'; (K / 'assets/audio').mkdir(parents=True, exist_ok=True)
 for f in [MF / 'assets/vendor/three.min.js', MF / 'assets/vendor/gsap.min.js', YTP / 'engine/chars.js', YTP / 'engine/chars3d.js']:
-    if not (K / f.name).exists(): shutil.copy(f, K / f.name)
+    if not (K / f.name).exists() or f.parent.name == 'engine': shutil.copy(f, K / f.name)   # engine selalu disegarkan (chars3d berubah → klip gerak)
+subprocess.run(['python3', str(YTP / 'motion/tools/gerak-lib.py'), str(K)], check=True, stdout=subprocess.DEVNULL)
 vo = YTP / 'episodes' / EP / 'voice.mp3'
 if vo.exists() and not (K / 'assets/audio/vo.mp3').exists(): shutil.copy(vo, K / 'assets/audio/vo.mp3')
 glb = YTP / 'motion/episodes' / EP / 'glb.txt'
