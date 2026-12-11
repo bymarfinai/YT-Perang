@@ -11,7 +11,10 @@
   // ---- pustaka gerak CozyClay (window.GERAK_LIB = {nama: data bake}; dipasang build) ----
   const LIB = () => { const R = root.GERAK_LIB; if (!R) return {}; if (!R.__k) { R.__k = 1; for (const k in R) if (R[k] && R[k].kolom) R[k].__c = R[k].kolom; R.jalanCepat = R['jalan-cepat']; } return R; };
   const rowK = (cols, a, b, k) => { const o = {}; for (let j = 0; j < cols.length; j++) o[cols[j]] = a[j] + (b[j] - a[j]) * k; return o; };
-  const cycAt = (d, u) => { const n = d.f.length, x = ((u % 1) + 1) % 1 * n, i = Math.floor(x) % n; return rowK(d.kolom, d.f[i], d.f[(i + 1) % n], x - Math.floor(x)); };
+  // siklus: interpolasi Catmull-Rom (4 frame) → kecepatan sendi menyambung di tiap frame klip; linear membuat kaki/tangan tersentak tiap frame saat jalan cepat
+  const rowK4 = (cols, p0, a, b, p3, k) => { const o = {}, k2 = k * k, k3 = k2 * k; for (let j = 0; j < cols.length; j++) { const A = p0[j], B = a[j], Cc = b[j], D = p3[j];
+    o[cols[j]] = .5 * (2 * B + (Cc - A) * k + (2 * A - 5 * B + 4 * Cc - D) * k2 + (3 * B - A - 3 * Cc + D) * k3); } return o; };
+  const cycAt = (d, u) => { const n = d.f.length, x = ((u % 1) + 1) % 1 * n, i = Math.floor(x) % n; return rowK4(d.kolom, d.f[(i + n - 1) % n], d.f[i], d.f[(i + 1) % n], d.f[(i + 2) % n], x - Math.floor(x)); };
   const loopAt = (d, t) => cycAt(d, t * (d.fps || 24) / d.f.length);
   const mixK = (A, B, k) => { const o = {}; for (const c in A) o[c] = typeof A[c] === 'number' ? A[c] + (B[c] - A[c]) * k : A[c]; return o; };
 
@@ -206,8 +209,9 @@
           const cL = L.lari ? smooth((vXB - 3.1) / .5) : 0; if (cL > 0) Kw = mixK(Kw, cycAt(L.lari, G.fase !== undefined ? G.fase : j / (L.lari.panjang * C.skala)), cL); }   // > ±3,1 m/s X Bot (tokoh kaki pendek: ±1,3 m/s dunia) → lari kecil (badan condong, lengan menekuk)
         const Kd = L.diam ? loopAt(L.diam, t + (G.seed || 0)) : null;
         K = Kw && Kd ? mixK(Kd, Kw, wW) : (Kw || Kd);
-        const restA = a => !a || (a[0] < .55 && a[1] < .6), rest = restA(st.armL) && restA(st.armR) && !st.fwdL && !st.fwdR;
-        armsFromK = rest && wW > .02 ? wW : 0;
+        // lengan ikut ayunan klip selama lengan "istirahat"; bobotnya memudar (bukan ya/tidak) saat gestur mulai mengangkat lengan → tangan tidak meloncat
+        const restA = a => !a ? 1 : smooth((.95 - a[0]) / .55) * smooth((.95 - a[1]) / .5), rest = restA(st.armL) * restA(st.armR) * smooth(1 - Math.abs(st.fwdL || 0) * 4) * smooth(1 - Math.abs(st.fwdR || 0) * 4);
+        armsFromK = rest * wW > .002 ? rest * wW : 0;
         if (K) K = { ...K, bob: K.bob - q * .022 / C.skala, kR_kn: K.kR_kn + q * .26, kL_kn: K.kL_kn + q * .26 };
       }
       if (K) {
@@ -242,7 +246,7 @@
         pa.needsUpdate = true; mm.geometry.computeBoundingSphere(); });
       C.hat.rotation.set(Math.cos(2 * ph - 1.3) * .035 * vv + q * .05, 0, Math.sin(ph - .8) * .02 * vv + Math.sin(t * 1.3) * .008 * idle);
       C.hat.position.y = hc + 95 + Math.max(0, Math.cos(2 * ph - 1.6)) * 2 * vv;
-      if (!armsFromK) C.arms.forEach((A, i) => { A.sh.rotation.z += Math.sin(t * 1.3 + i * 2.1) * .035 * idle; A.hand.rotation.z = Math.sin(t * 1.7 + i) * .06 * idle; });
+      if (armsFromK !== true) { const iw = idle * (1 - (armsFromK || 0)); C.arms.forEach((A, i) => { A.sh.rotation.z += Math.sin(t * 1.3 + i * 2.1) * .035 * iw; A.hand.rotation.z = Math.sin(t * 1.7 + i) * .06 * iw; }); }
       const wind = (st.wind || 0) - vv * 1.2 + Math.sin(2 * ph - 1.0) * .35 * vv + Math.sin(t * 2.3) * .18 * idle + q * .6;
       paint({ ...st, wind: +wind.toFixed(1) });
     };
