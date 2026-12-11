@@ -114,7 +114,9 @@ function formaDandani(root, o = {}) { const rnd = rng(o.benih ?? 1), grup = new 
 function formaAktor(kunci, o = {}) { const g = new THREE.Group(); g.name = kunci; g.userData.parts = {}; g.userData.malam = () => {};
   if (o.pos) g.position.set(...o.pos); if (o.ry) g.rotation.y = o.ry; if (o.s) typeof o.s === 'number' ? g.scale.setScalar(o.s) : g.scale.set(...o.s); if (o.induk) o.induk.add(g);
   FORMA_ANTRE.push(GLB_SIAP.then(() => { const d = GLB[kunci]; if (!d) { console.warn('GLB belum ada di glb.txt: ' + kunci); return; }
-    const isi = d.scene.clone(true); g.add(isi); formaDandani(isi, o); g.userData.parts = isi.userData.parts; g.userData.malam = isi.userData.malam; }));
+    const isi = d.scene.clone(true); g.add(isi); formaDandani(isi, o); g.userData.parts = isi.userData.parts; g.userData.malam = isi.userData.malam;
+    if (o.hias !== false && typeof FORMA_HIAS !== 'undefined' && FORMA_HIAS[kunci]) { const F = HIAS_FONT();   // tunggu font dulu: tulisan dilukis sekali dengan huruf yang benar
+      return Promise.all([document.fonts.load(`400 40px '${F.j}'`), document.fonts.load(`800 40px '${F.s}'`)]).catch(() => {}).then(() => FORMA_HIAS[kunci](isi, o, rng((o.benih ?? 1) * 131 + 7))); } }));
   return g; }
 const formaBarang = (k, o = {}) => formaAktor('barang-' + k, Object.assign({skalaTex: .45, kotor: .35}, o));
 const formaKendaraan = (k, o = {}) => formaAktor('kendaraan-' + k, Object.assign({halus: 38, kotor: 1.1}, o));   // kit lama (taksi): bodi rapat, aman dihaluskan 38°
@@ -122,3 +124,299 @@ const formaKendaraan = (k, o = {}) => formaAktor('kendaraan-' + k, Object.assign
 const formaMiliter = (k, o = {}) => formaAktor(k, Object.assign({halus: 14, kotor: .9}, o));
 /* roda kendaraan Forma: putar semua bagian roda (fl/fr/rl/rr/…) sejauh d meter; R = jari-jari roda */
 const formaGulir = (g, d, R = .45) => { const P = g.userData.parts; for (const k in P) if (/^[fr][lrc]\d?$|^w\d+[lr]?$/.test(k)) P[k].rotation.x = d / R; };
+
+/* ============ [kit] HIAS FORMA: tulisan & cetakan di atas aset (huruf, angka, label, punggung buku, papan permainan) ============
+   GLB Forma hanya geometri + warna, jadi tulisan dilukis di kanvas lalu ditempel sebagai stiker tipis di permukaan aset.
+   Dipanggil otomatis oleh formaAktor sesudah formaDandani: FORMA_HIAS[kunci](isi, o, rnd). Matikan per aktor: o.hias = false.
+   Isi khusus episode lewat o.hias = {kertas: [...baris], kapur: [...baris], label: [...4 laci]} (opsional).
+   Koordinat = koordinat engine aset: Forma (x, y, z) → (x, z, −y); depan aset = +z, atas = +y. */
+const HIAS_TEX = (w, h, fn) => (typeof kanvasTexF === 'function' ? kanvasTexF : kanvasTex)(w, h, fn);
+const HIAS_FONT = () => ({j: typeof FONT !== 'undefined' ? FONT.judul : 'Georgia', s: typeof FONT !== 'undefined' ? FONT.sub : 'Arial', m: `'Courier New', 'Liberation Mono', monospace`});
+function hiasStiker(induk, tex, w, h, pos, o = {}) {
+  const m = new THREE.MeshStandardMaterial({map: tex, transparent: true, alphaTest: .03, roughness: o.kasar ?? .75, metalness: o.logam ?? 0,
+    polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, depthWrite: o.tulisDalam ?? true});
+  if (o.redup) m.color.setScalar(o.redup); if (typeof kabutkan === 'function') kabutkan(m);
+  const s = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m); s.position.set(...pos); s.receiveShadow = true;
+  if (o.atas) { s.rotation.x = -Math.PI / 2; if (o.rz) s.rotation.z = o.rz; } else if (o.ry) s.rotation.y = o.ry;
+  induk.add(s); return s; }
+/* teks bertumpuk ("A\nB") yang dipas ke lebar maks */
+function hiasTeks(x, t, cx, cy, maxW, px, font, o = {}) { const b = String(t).split('\n'); let p = px; x.font = font(p);
+  while (p > 6 && Math.max(...b.map(s => x.measureText(s).width)) > maxW) { p -= 1; x.font = font(p); }
+  const lh = p * (o.lh ?? 1.08), y0 = cy - (b.length - 1) * lh / 2; x.textAlign = o.align || 'center'; x.textBaseline = 'middle';
+  b.forEach((s, i) => x.fillText(s, cx, y0 + i * lh)); return p; }
+
+/* --- PAPAN PERMAINAN (013): papan MONOPOLY London 1935 yang dipakai untuk peta kabur, 40 petak dengan nama, harga, ikon --- */
+const HIAS_MONO_W = {coklat: '#7A4A2C', biru: '#9CCFEA', pink: '#C8418A', oranye: '#EC8A2C', merah: '#D4302C', kuning: '#F2D23A', hijau: '#2E8E4C', birutua: '#26468E'};
+const HIAS_MONO = [
+  [['OLD KENT\nROAD', 60, 'coklat'], ['COMMUNITY\nCHEST', 0, 0, 'dana'], ['WHITECHAPEL\nROAD', 60, 'coklat'], ['INCOME\nTAX', 200, 0, 'pajak'], ["KING'S CROSS\nSTATION", 200, 0, 'stasiun'],
+   ['THE ANGEL\nISLINGTON', 100, 'biru'], ['CHANCE', 0, 0, 'peluang'], ['EUSTON\nROAD', 100, 'biru'], ['PENTONVILLE\nROAD', 120, 'biru']],
+  [['PALL\nMALL', 140, 'pink'], ['ELECTRIC\nCOMPANY', 150, 0, 'listrik'], ['WHITEHALL', 140, 'pink'], ['NORTHUMB\'ND\nAVENUE', 160, 'pink'], ['MARYLEBONE\nSTATION', 200, 0, 'stasiun'],
+   ['BOW\nSTREET', 180, 'oranye'], ['COMMUNITY\nCHEST', 0, 0, 'dana'], ['MARLBOROUGH\nSTREET', 180, 'oranye'], ['VINE\nSTREET', 200, 'oranye']],
+  [['STRAND', 220, 'merah'], ['CHANCE', 0, 0, 'peluang'], ['FLEET\nSTREET', 220, 'merah'], ['TRAFALGAR\nSQUARE', 240, 'merah'], ['FENCHURCH ST.\nSTATION', 200, 0, 'stasiun'],
+   ['LEICESTER\nSQUARE', 260, 'kuning'], ['COVENTRY\nSTREET', 260, 'kuning'], ['WATER\nWORKS', 150, 0, 'air'], ['PICCADILLY', 280, 'kuning']],
+  [['REGENT\nSTREET', 300, 'hijau'], ['OXFORD\nSTREET', 300, 'hijau'], ['COMMUNITY\nCHEST', 0, 0, 'dana'], ['BOND\nSTREET', 320, 'hijau'], ['LIVERPOOL ST.\nSTATION', 200, 0, 'stasiun'],
+   ['CHANCE', 0, 0, 'peluang'], ['PARK\nLANE', 350, 'birutua'], ['SUPER\nTAX', 100, 0, 'pajak'], ['MAYFAIR', 400, 'birutua']]];
+function lukisMonopoly(x, W, lubang = true) { const F = HIAS_FONT(), S = .5, C = .066 / S * W, w = (W - 2 * C) / 9, TINTA = '#1E1E1C';
+  const fS = p => `800 ${p}px '${F.s}'`, fJ = p => `400 ${p}px '${F.j}'`;
+  x.fillStyle = '#B9D2B6'; x.fillRect(0, 0, W, W);
+  const ikon = (jenis, cx, cy, s) => { x.save(); x.translate(cx, cy); x.strokeStyle = x.fillStyle = TINTA; x.lineWidth = s * .06;
+    if (jenis === 'stasiun') { x.fillRect(-s * .45, -s * .12, s * .62, s * .26); x.fillRect(s * .12, -s * .34, s * .26, s * .48); x.fillRect(-s * .36, -s * .3, s * .1, s * .2);
+      [-.3, -.02, .26].forEach(u => { x.beginPath(); x.arc(u * s, s * .2, s * .1, 0, 7); x.fill(); }); }
+    else if (jenis === 'peluang') { x.fillStyle = '#E2862A'; x.font = `400 ${s * 1.1}px '${F.j}'`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('?', 0, s * .05); }
+    else if (jenis === 'dana') { x.fillStyle = '#7A5228'; x.fillRect(-s * .4, -s * .1, s * .8, s * .4); x.beginPath(); x.ellipse(0, -s * .1, s * .4, s * .2, 0, Math.PI, 0); x.fill();
+      x.fillStyle = '#E8C040'; x.fillRect(-s * .06, -s * .08, s * .12, s * .16); x.strokeRect(-s * .4, -s * .1, s * .8, s * .4); }
+    else if (jenis === 'listrik') { x.beginPath(); x.arc(0, -s * .1, s * .26, Math.PI * .8, Math.PI * 2.2); x.lineTo(s * .1, s * .25); x.lineTo(-s * .1, s * .25); x.closePath(); x.fillStyle = '#F2E07A'; x.fill(); x.stroke();
+      x.fillStyle = TINTA; x.fillRect(-s * .1, s * .27, s * .2, s * .1); }
+    else if (jenis === 'air') { x.fillRect(-s * .4, -s * .2, s * .5, s * .12); x.fillRect(-s * .02, -s * .2, s * .12, s * .3); x.fillRect(-s * .22, -s * .34, s * .12, s * .16);
+      x.fillStyle = '#3A7AC8'; x.beginPath(); x.moveTo(s * .04, s * .16); x.quadraticCurveTo(s * .14, s * .32, s * .04, s * .38); x.quadraticCurveTo(-s * .06, s * .32, s * .04, s * .16); x.fill(); }
+    else if (jenis === 'pajak') { x.beginPath(); x.moveTo(0, -s * .3); x.lineTo(s * .28, 0); x.lineTo(0, s * .3); x.lineTo(-s * .28, 0); x.closePath(); x.stroke(); }
+    x.restore(); };
+  /* sisi j digambar sebagai baris bawah (sudut di kanan) lalu diputar j × 90° searah jarum jam; urutan dimulai dari kiri-atas (MULAI) supaya
+     PARKIR BEBAS jatuh di sudut depan-kanan (sesuai episode 013) */
+  const SUDUT = [['GO', 'mulai'], ['IN\nJAIL', 'penjara'], ['FREE\nPARKING', 'parkir'], ['GO TO\nJAIL', 'kepenjara']];
+  HIAS_MONO.forEach((sisi, j) => { x.save(); x.translate(W / 2, W / 2); x.rotate((j + 2) * Math.PI / 2); x.translate(-W / 2, -W / 2);
+    sisi.forEach(([nama, harga, warna, jenis], k) => { const x0 = W - C - w * (k + 1), y0 = W - C;
+      x.fillStyle = '#E6DCC0'; x.fillRect(x0, y0, w, C); x.strokeStyle = TINTA; x.lineWidth = 3; x.strokeRect(x0, y0, w, C);
+      let ty = y0 + C * .3;
+      if (warna) { x.fillStyle = HIAS_MONO_W[warna]; x.fillRect(x0 + 1.5, y0 + 1.5, w - 3, C * .21); x.strokeRect(x0, y0, w, C * .21); ty = y0 + C * .36; }
+      x.fillStyle = TINTA; hiasTeks(x, nama, x0 + w / 2, ty, w * .88, 19, fS);
+      if (jenis) ikon(jenis, x0 + w / 2, y0 + C * .64, w * .62);
+      if (jenis === 'pajak') { x.fillStyle = TINTA; hiasTeks(x, `PAY £${harga}`, x0 + w / 2, y0 + C * .9, w * .86, 17, fS); }
+      else if (harga) { x.fillStyle = TINTA; hiasTeks(x, `£${harga}`, x0 + w / 2, y0 + C * .9, w * .8, 22, fS); } });
+    const [teks, jenis] = SUDUT[j], cx = W - C / 2, cy = W - C / 2; x.fillStyle = '#E6DCC0'; x.fillRect(W - C, W - C, C, C); x.strokeStyle = TINTA; x.lineWidth = 3; x.strokeRect(W - C, W - C, C, C);
+    x.save(); x.translate(cx, cy);
+    if (jenis === 'penjara') { x.fillStyle = '#EC8A2C'; x.fillRect(-C * .5, -C * .5, C * .72, C * .72); x.strokeRect(-C * .5, -C * .5, C * .72, C * .72);
+      x.save(); x.translate(-C * .14, -C * .14); x.rotate(Math.PI / 4); x.fillStyle = TINTA; hiasTeks(x, teks, 0, 0, C * .5, 30, fS); x.restore();
+      x.fillStyle = TINTA; x.save(); x.translate(0, C * .38); hiasTeks(x, 'JUST', -C * .14, 0, C * .5, 20, fS); x.restore();
+      x.save(); x.translate(C * .38, 0); x.rotate(-Math.PI / 2); hiasTeks(x, 'VISITING', C * .1, 0, C * .62, 20, fS); x.restore(); }
+    else { x.rotate(-Math.PI / 4);
+      x.fillStyle = jenis === 'mulai' ? '#C8302A' : TINTA;
+      if (jenis === 'mulai') { hiasTeks(x, teks, 0, -C * .04, C * .9, 92, fJ); x.fillStyle = TINTA; hiasTeks(x, 'COLLECT £200 SALARY\nAS YOU PASS', 0, -C * .36, C * .95, 15, fS);
+        x.fillStyle = '#C8302A'; x.beginPath(); x.moveTo(-C * .38, C * .3); x.lineTo(-C * .2, C * .2); x.lineTo(-C * .2, C * .26); x.lineTo(C * .34, C * .26); x.lineTo(C * .34, C * .34); x.lineTo(-C * .2, C * .34); x.lineTo(-C * .2, C * .4); x.closePath(); x.fill(); }
+      else if (jenis === 'parkir') { hiasTeks(x, teks, 0, -C * .22, C * .82, 30, fS);
+        x.fillStyle = '#C8302A'; x.beginPath(); x.moveTo(-C * .26, C * .2); x.lineTo(-C * .2, C * .06); x.lineTo(C * .14, C * .06); x.lineTo(C * .26, C * .2); x.lineTo(C * .26, C * .28); x.lineTo(-C * .26, C * .28); x.fill();
+        x.fillStyle = TINTA; [-.14, .16].forEach(u => { x.beginPath(); x.arc(u * C, C * .3, C * .055, 0, 7); x.fill(); }); }
+      else { hiasTeks(x, teks, 0, -C * .2, C * .82, 30, fS); x.strokeStyle = '#26468E'; x.lineWidth = 5; x.beginPath(); x.arc(0, C * .18, C * .14, 0, 7); x.stroke();
+        x.fillStyle = '#26468E'; x.fillRect(-C * .12, C * .02, C * .24, C * .06); } }
+    x.restore(); x.restore(); });
+  /* tengah: pita diagonal MONOPOLY + tempat kartu */
+  const T0 = C, T1 = W - C; x.strokeStyle = TINTA; x.lineWidth = 4; x.strokeRect(T0, T0, T1 - T0, T1 - T0);
+  x.save(); x.translate(W / 2, W / 2); x.rotate(-Math.PI / 4); x.fillStyle = '#C8302A'; x.fillRect(-W * .36, -W * .07, W * .72, W * .14); x.strokeStyle = '#F4EEE0'; x.lineWidth = 6; x.strokeRect(-W * .35, -W * .06, W * .7, W * .12);
+  x.fillStyle = '#F4EEE0'; hiasTeks(x, 'MONOPOLY', 0, W * .006, W * .62, 190, fJ); x.restore();
+  [[-1, 'COMMUNITY\nCHEST', '#7A5228'], [1, 'CHANCE', '#E2862A']].forEach(([s, t, c]) => { x.save(); x.translate(W / 2 + s * W * .2, W / 2 + s * W * .2); x.rotate(Math.PI / 4);
+    x.setLineDash([14, 10]); x.strokeStyle = c; x.lineWidth = 5; x.strokeRect(-W * .1, -W * .06, W * .2, W * .12); x.setLineDash([]); x.fillStyle = c; hiasTeks(x, t, 0, 0, W * .17, 40, fS); x.restore(); });
+  /* lubang kantong rahasia (panel tengah terpotong) */
+  if (lubang) x.clearRect((.09 - .06 + .25) / S * W, (.25 - .14) / S * W, .12 / S * W, .1 / S * W); }
+function hiasPapanMain(isi, o) { const W = 2048, T = .012;
+  const tex = HIAS_TEX(W, W, (x) => lukisMonopoly(x, W)); hiasStiker(isi, tex, .5, .5, [0, T + .0019, 0], {atas: true, kasar: .85, redup: .82});
+  const tk = isi.userData.parts?.tutupkantong; if (tk) { /* potongan gambar yang sama di tutup kantong (miring 62° di GLB, ikut dibuka episode) */
+    const X0 = (.03 + .25) / .5 * W, Y0 = (.25 - .14) / .5 * W, k = 512 / (.24 * W);
+    const tt = HIAS_TEX(512, 427, (x) => { x.setTransform(k, 0, 0, k, -X0 * k, -Y0 * k); lukisMonopoly(x, W, false); x.setTransform(1, 0, 0, 1, 0, 0); });
+    const s = hiasStiker(new THREE.Group(), tt, .12, .1, [0, 0, 0]); const g = new THREE.Group(); tk.add(g);
+    const piv = tk.position, a = -62 * Math.PI / 180; g.position.set(.09 - piv.x, T + .0008 - piv.y, -.14 - piv.z); g.rotation.x = -a;
+    s.parent.remove(s); s.rotation.x = -Math.PI / 2; s.position.set(0, .0019, .05); g.add(s); }
+  /* uang kertas: pecahan + bingkai di lembar paling atas tiap tumpukan */
+  [[1, '#E8E4D8'], [5, '#E0C8C8'], [10, '#D8E0C0'], [50, '#C8D8E8'], [100, '#E8DCA8']].forEach(([n, c], k) => {
+    const tx = HIAS_TEX(256, 128, (x) => { const F = HIAS_FONT(); x.fillStyle = c; x.fillRect(0, 0, 256, 128); x.strokeStyle = '#3A3A30'; x.lineWidth = 4; x.strokeRect(8, 8, 240, 112);
+      x.lineWidth = 1; for (let i = 0; i < 10; i++) { x.beginPath(); x.arc(46, 64, 8 + i * 3, 0, 7); x.stroke(); }
+      x.fillStyle = '#2A2A24'; hiasTeks(x, `£${n}`, 160, 58, 150, 58, p => `400 ${p}px '${F.j}'`); hiasTeks(x, 'MONOPOLY', 160, 100, 140, 18, p => `800 ${p}px '${F.s}'`); });
+    hiasStiker(isi, tx, .07, .035, [.31, .004 + k * .0015 + .0003, .2 - k * .045], {atas: true, rz: (k * 4 - 8) * Math.PI / 180}); });
+  /* tutup kotak */
+  const tl = HIAS_TEX(512, 1024, (x) => { const F = HIAS_FONT(); x.fillStyle = '#2E5A3A'; x.fillRect(0, 0, 512, 1024); x.fillStyle = '#C8302A'; x.fillRect(193, 0, 126, 1024);
+    x.save(); x.translate(256, 512); x.rotate(-Math.PI / 2); x.fillStyle = '#F4EEE0'; hiasTeks(x, 'MONOPOLY', 0, 0, 820, 120, p => `400 ${p}px '${F.j}'`);
+    hiasTeks(x, 'A PROPERTY TRADING GAME', 0, -150, 760, 40, p => `800 ${p}px '${F.s}'`); hiasTeks(x, 'LONDON EDITION', 0, 150, 600, 34, p => `800 ${p}px '${F.s}'`); x.restore(); });
+  const lid = hiasStiker(isi, tl, .266, .516, [-.43, .0413, -.02], {atas: true}); const pt = isi.userData.parts?.tutup; if (pt) { /* bila tutup jadi part, ikut part */ }
+  isi.userData.hiasTutup = lid; }
+
+/* --- LEMARI BUKU: buku satu-satu (tebal, tinggi, warna beda) dengan punggung bertulisan; balok buku GLB disembunyikan --- */
+const HIAS_JUDUL = ['ATLAS OF THE WORLD', 'ENCYCLOPAEDIA', 'NAVAL HISTORY', 'WAR AND PEACE', 'MOBY DICK', 'LAW REPORTS', 'DICTIONARY', 'THE ODYSSEY', 'HISTORY OF EUROPE',
+  'FIELD MANUAL', 'GREAT EXPECTATIONS', 'SHAKESPEARE', 'ALMANAC', 'CHEMISTRY', 'STATISTICS', 'GEOGRAPHY', 'ARMY LIST', 'CODES & CIPHERS', 'TREATIES', 'RADIO MANUAL', 'POETRY',
+  'MATHEMATICS', 'ASTRONOMY', 'ECONOMICS', 'MAPS & CHARTS', 'BIOLOGY', 'PHYSICS', 'PARLIAMENT', 'ANNUAL REPORT', 'ENGINEERING', 'AVIATION', 'THE IRON SHIP', 'FOLK TALES', 'ARCHIVE'];
+const HIAS_SAMPUL = ['#5A1E1A', '#1E2E4A', '#23402A', '#6A4A28', '#2A2622', '#7A2A22', '#3A3A44', '#8A6A3A', '#4A2A3A', '#C8B890', '#2E4A5A', '#6A5A4A'];
+function hiasBuku(isi, o, rnd) { const F = HIAS_FONT(); isi.traverse(m => { if (m.isMesh && m.name === 'books') m.visible = false; });
+  const RAK = [.09, .57, 1.05, 1.53], buku = []; RAK.forEach(y0 => { let x = -.488;
+    while (x < .47) { if (rnd() < .07) { x += .03 + rnd() * .05; continue; }
+      if (rnd() < .06 && x < .35) { const n = 3 + Math.floor(rnd() * 3); let yy = y0; const lebar = .16 + rnd() * .06, dalam = .2 + rnd() * .04;   // tumpukan rebah
+        for (let i = 0; i < n; i++) { const tb = .025 + rnd() * .025; buku.push({w: lebar, h: tb, d: dalam, x: x + lebar / 2 + (rnd() - .5) * .01, y: yy + tb / 2, rot: 0, rebah: 1, c: HIAS_SAMPUL[Math.floor(rnd() * 12)], j: HIAS_JUDUL[Math.floor(rnd() * HIAS_JUDUL.length)]}); yy += tb; }
+        x += lebar + .01; continue; }
+      const set = rnd() < .22 ? 3 + Math.floor(rnd() * 5) : 1, c = HIAS_SAMPUL[Math.floor(rnd() * 12)], j = HIAS_JUDUL[Math.floor(rnd() * HIAS_JUDUL.length)], h = .24 + rnd() * .13, t0 = .026 + rnd() * .03;
+      for (let i = 0; i < set && x < .47; i++) { const t = set > 1 ? t0 : .022 + rnd() * .04, hh = set > 1 ? h : .22 + rnd() * .16;
+        buku.push({w: t, h: Math.min(hh, .4), d: .2 + rnd() * .05, x: x + t / 2, y: y0 + Math.min(hh, .4) / 2, rot: 0, c, j: set > 1 ? j : HIAS_JUDUL[Math.floor(rnd() * HIAS_JUDUL.length)], vol: set > 1 ? i + 1 : 0}); x += t + .001; }
+      if (rnd() < .05 && x < .42) { const t = .03, hh = .3; buku.push({w: t, h: hh, d: .22, x: x + .06, y: y0 + hh / 2 * Math.cos(.35) + .012, rot: -.35, c: HIAS_SAMPUL[Math.floor(rnd() * 12)], j: HIAS_JUDUL[Math.floor(rnd() * HIAS_JUDUL.length)]}); x += .12; } } });
+  /* atlas punggung: sel 48 × 384 px */
+  const CW = 48, CH = 384, KOL = 42, BAR = Math.ceil(buku.length / KOL), W = CW * KOL, H = CH * BAR;
+  const roman = n => ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'][n - 1] || n;
+  const tex = HIAS_TEX(W, H, (x) => { buku.forEach((b, i) => { const cx = (i % KOL) * CW, cy = Math.floor(i / KOL) * CH; x.fillStyle = b.c; x.fillRect(cx, cy, CW, CH);
+      const terang = parseInt(b.c.slice(1, 3), 16) > 150, tinta = terang ? '#2A2218' : '#D8B860';
+      x.fillStyle = 'rgba(0,0,0,.25)'; x.fillRect(cx, cy, 4, CH); x.fillRect(cx + CW - 4, cy, 4, CH);
+      x.fillStyle = tinta; [16, 24, CH - 26, CH - 18].forEach(yy => x.fillRect(cx + 5, cy + yy, CW - 10, 2.5));
+      if (b.vol) { x.font = `800 15px '${F.s}'`; x.textAlign = 'center'; x.fillText(roman(b.vol), cx + CW / 2, cy + CH - 40); }
+      if (!terang && i % 3 === 0) { x.fillStyle = '#1A1410'; x.fillRect(cx + 7, cy + 60, CW - 14, CH * .5); x.fillStyle = '#D8B860'; }
+      x.save(); x.translate(cx + CW / 2, cy + CH * .42); x.rotate(Math.PI / 2); x.fillStyle = tinta;
+      hiasTeks(x, b.j, 0, 0, CH * .62, 22, p => `${i % 2 ? 800 : 400} ${p}px '${i % 2 ? F.s : F.j}'`); x.restore(); }); });
+  /* geometri: sampul (warna per verteks) + punggung (UV atlas) */
+  const pS = [], nS = [], cS = [], pP = [], nP = [], uP = [], m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), v = V3(), nv = V3(), col = C('#ffffff');
+  const kertas = C('#E8DEC4');
+  buku.forEach((b, i) => { const g = new THREE.BoxGeometry(b.rebah ? b.w : b.w, b.h, b.d); g.translate(0, 0, b.d / 2);
+    q.setFromEuler(new THREE.Euler(0, 0, b.rot)); m4.compose(V3(b.x, b.y, -.14), q, V3(1, 1, 1)); g.applyMatrix4(m4); const gi = g.toNonIndexed(), P = gi.attributes.position, N = gi.attributes.normal, U = gi.attributes.uv;
+    const u0 = (i % KOL) * CW / W, v0 = 1 - (Math.floor(i / KOL) + 1) * CH / H, du = CW / W, dv = CH / H; col.set(b.c);
+    for (let f = 0; f < 6; f++) for (let k = 0; k < 6; k++) { const idx = f * 6 + k; v.fromBufferAttribute(P, idx); nv.fromBufferAttribute(N, idx);
+      const punggung = b.rebah ? f === 4 : f === 4, halaman = b.rebah ? (f === 0 || f === 1) : f === 2;
+      if (punggung) { pP.push(v.x, v.y, v.z); nP.push(nv.x, nv.y, nv.z); const uu = U.getX(idx), vv = U.getY(idx);
+        if (b.rebah) uP.push(u0 + vv * du, v0 + (1 - uu) * dv); else uP.push(u0 + uu * du, v0 + vv * dv); }
+      else { const cc = halaman ? kertas : col; pS.push(v.x, v.y, v.z); nS.push(nv.x, nv.y, nv.z); cS.push(cc.r, cc.g, cc.b); } } });
+  const gS = new THREE.BufferGeometry(); gS.setAttribute('position', new THREE.Float32BufferAttribute(pS, 3)); gS.setAttribute('normal', new THREE.Float32BufferAttribute(nS, 3)); gS.setAttribute('color', new THREE.Float32BufferAttribute(cS, 3));
+  const gP = new THREE.BufferGeometry(); gP.setAttribute('position', new THREE.Float32BufferAttribute(pP, 3)); gP.setAttribute('normal', new THREE.Float32BufferAttribute(nP, 3)); gP.setAttribute('uv', new THREE.Float32BufferAttribute(uP, 2));
+  const mS = new THREE.MeshStandardMaterial({vertexColors: true, roughness: .78}), mP = new THREE.MeshStandardMaterial({map: tex, roughness: .6});
+  if (typeof kabutkan === 'function') { kabutkan(mS); kabutkan(mP); }
+  [[gS, mS], [gP, mP]].forEach(([g, m]) => { const me = new THREE.Mesh(g, m); me.castShadow = me.receiveShadow = true; me.name = 'buku'; isi.add(me); }); }
+
+/* --- JAM DINDING: angka 1–12, garis menit, merek generik di muka jam --- */
+function hiasJam(isi, o, rnd) { const F = HIAS_FONT(), romawi = rnd() < .35;
+  const tex = HIAS_TEX(512, 512, (x) => { x.clearRect(0, 0, 512, 512); x.save(); x.translate(256, 256); x.fillStyle = '#F2EEE2'; x.beginPath(); x.arc(0, 0, 254, 0, 7); x.fill();
+    x.fillStyle = '#1C1C1C'; for (let i = 0; i < 60; i++) { x.save(); x.rotate(i * Math.PI / 30); x.fillRect(-(i % 5 ? 2 : 5), -240, i % 5 ? 4 : 10, i % 5 ? 14 : 28); x.restore(); }
+    const R = ['XII', 'I', 'II', 'III', 'IIII', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'];
+    for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6, r = 178; x.save(); x.translate(Math.sin(a) * r, -Math.cos(a) * r); if (romawi) x.rotate(a);
+      hiasTeks(x, romawi ? R[i] : (i || 12), 0, 0, 90, romawi ? 54 : 62, p => romawi ? `400 ${p}px '${F.j}'` : `800 ${p}px '${F.s}'`); x.restore(); }
+    x.font = `800 20px '${F.s}'`; x.textAlign = 'center'; x.fillText('OFFICE', 0, -82); x.restore(); });
+  hiasStiker(isi, tex, .32, .32, [0, 0, .0256]); }
+
+/* --- TELEPON: piringan putar 10 lubang + angka & huruf, kartu nomor di tengah --- */
+function hiasTelepon(isi) { const F = HIAS_FONT(), HUR = ['', 'ABC', 'DEF', 'GHI', 'JKL', 'MNO', 'PRS', 'TUV', 'WXY', 'OPER'];
+  const tex = HIAS_TEX(512, 512, (x) => { x.clearRect(0, 0, 512, 512); x.save(); x.translate(256, 256); x.fillStyle = '#CFC8B4'; x.beginPath(); x.arc(0, 0, 250, 0, 7); x.fill();
+    for (let d = 0; d < 10; d++) { const a = (30 + d * 30) * Math.PI / 180, cx = Math.cos(a) * 170, cy = -Math.sin(a) * 170;
+      x.fillStyle = '#E2DCCA'; x.beginPath(); x.arc(cx, cy, 44, 0, 7); x.fill(); x.fillStyle = '#1A1A1A'; hiasTeks(x, (d + 1) % 10, cx, cy - 8, 40, 38, p => `800 ${p}px '${F.s}'`);
+      hiasTeks(x, HUR[d] || '', cx, cy + 22, 60, 15, p => `800 ${p}px '${F.s}'`); x.strokeStyle = '#2A2A2A'; x.lineWidth = 7; x.beginPath(); x.arc(cx, cy, 46, 0, 7); x.stroke(); }
+    x.fillStyle = '#F4F0E2'; x.beginPath(); x.arc(0, 0, 92, 0, 7); x.fill(); x.strokeStyle = '#2A2A2A'; x.lineWidth = 3; x.stroke();
+    x.fillStyle = '#B02A20'; hiasTeks(x, 'WHITEHALL', 0, -22, 150, 26, p => `800 ${p}px '${F.s}'`); x.fillStyle = '#1A1A1A'; hiasTeks(x, '1212', 0, 18, 140, 40, p => `400 ${p}px '${F.j}'`);
+    x.fillStyle = '#C8C8C0'; x.save(); x.rotate(-(-25) * Math.PI / 180); x.fillRect(150, -8, 100, 16); x.restore(); x.restore(); });
+  hiasStiker(isi, tex, .1, .1, [0, .0703, .03], {atas: true, kasar: .6, redup: .62}); }
+
+/* --- MESIN TIK: huruf di 30 tuts (3 baris QWERTY) + ketikan di kertas --- */
+function hiasMesinTik(isi, o) { const F = HIAS_FONT(), BARIS = ['ZXCVBNM,./', 'ASDFGHJKL;', 'QWERTYUIOP'];
+  BARIS.forEach((b, r) => { const tex = HIAS_TEX(660, 50, (x) => { x.clearRect(0, 0, 660, 50); for (let i = 0; i < 10; i++) { const cx = 33 + i * 66;
+      x.fillStyle = '#B8BCC2'; x.beginPath(); x.arc(cx, 25, 24, 0, 7); x.fill(); x.fillStyle = '#16161A'; x.beginPath(); x.arc(cx, 25, 20, 0, 7); x.fill();
+      x.fillStyle = '#F2F0E8'; hiasTeks(x, b[i], cx, 26, 30, 26, p => `800 ${p}px '${F.s}'`); } });
+    hiasStiker(isi, tex, .33, .025, [-.0015 + r * .01, .1375 + r * .01 + .0004, .1 - r * .04], {atas: true, kasar: .35}); });
+  const baris = o.hias?.kertas || ['MEMORANDUM', '', 'TO:      DIRECTOR', 'FROM:    SECTION B', 'SUBJECT: ROUTINE REPORT', '', 'The matter discussed last week', 'has been reviewed. Further', 'instructions will follow.', '', 'Regards,'];
+  const tk = HIAS_TEX(440, 400, (x) => { x.clearRect(0, 0, 440, 400); x.fillStyle = '#26262A'; x.font = `700 21px ${F.m}`; x.textAlign = 'left';
+    baris.forEach((s, i) => x.fillText(s, 26, 40 + i * 27)); });
+  hiasStiker(isi, tk, .22, .2, [0, .27, -.1344], {kasar: .9}); }
+
+/* --- PETA DINDING: peta dunia proyeksi silinder (garis bujur-lintang, benua, mawar angin, judul) --- */
+const HIAS_BENUA = [
+  [[-168, 65], [-160, 70], [-140, 70], [-125, 70], [-95, 72], [-80, 68], [-65, 60], [-55, 52], [-66, 45], [-70, 42], [-76, 35], [-81, 31], [-80, 25], [-82, 28], [-90, 30], [-97, 27], [-97, 22], [-92, 18], [-87, 21], [-88, 15], [-83, 10], [-79, 8], [-82, 8], [-86, 12], [-92, 14], [-105, 20], [-110, 24], [-112, 30], [-117, 32], [-124, 40], [-124, 48], [-133, 57], [-150, 60], [-165, 60]],
+  [[-45, 60], [-20, 70], [-20, 80], [-40, 83], [-60, 80], [-70, 76], [-55, 68]],
+  [[-80, 9], [-75, 11], [-62, 10], [-50, 0], [-35, -5], [-39, -15], [-48, -25], [-58, -35], [-65, -42], [-68, -52], [-74, -52], [-73, -40], [-72, -30], [-70, -18], [-76, -12], [-81, -5], [-80, 0]],
+  [[-10, 36], [-9, 43], [-2, 44], [-5, 48], [2, 51], [5, 53], [9, 57], [12, 55], [15, 54], [21, 55], [28, 60], [23, 66], [17, 69], [25, 71], [31, 70], [40, 67], [60, 69], [70, 73], [80, 73], [100, 78], [110, 74], [140, 72], [160, 70], [180, 68], [180, 62],
+   [163, 58], [156, 51], [140, 53], [135, 43], [128, 35], [122, 31], [121, 24], [110, 20], [108, 12], [104, 10], [100, 13], [98, 8], [103, 1], [98, 6], [95, 16], [90, 22], [80, 15], [77, 8], [72, 20], [67, 25], [57, 26], [51, 24], [56, 18], [44, 12],
+   [38, 20], [34, 28], [35, 36], [27, 37], [26, 41], [22, 37], [19, 41], [13, 45], [17, 40], [12, 38], [10, 44], [3, 43], [-1, 37]],
+  [[-17, 15], [-17, 21], [-10, 30], [-6, 36], [10, 37], [20, 31], [32, 31], [34, 28], [43, 12], [51, 12], [40, -2], [40, -15], [35, -24], [32, -29], [20, -35], [18, -30], [12, -18], [13, -6], [9, 4], [-8, 5], [-13, 8]],
+  [[114, -22], [122, -18], [131, -12], [137, -12], [141, -11], [145, -15], [153, -26], [150, -37], [141, -38], [135, -35], [129, -32], [115, -34]],
+  [[-5.5, 50], [1, 51], [2, 53], [-1, 55], [-2, 57], [-4, 58.6], [-6, 57], [-5, 55], [-3, 54], [-4.5, 52], [-5.5, 51.8]], [[-10, 52], [-6, 52], [-6, 54.5], [-8, 55], [-10, 54]],
+  [[130, 31], [135, 34], [140, 35], [141, 38], [141, 41], [140, 40], [136, 36], [131, 34]], [[44, -25], [47, -24], [50, -15], [49, -12], [44, -16]],
+  [[95, 5], [98, 4], [106, -6], [104, -6], [100, -1], [95, 3]], [[105, -6], [114, -7], [114, -8.5], [106, -7]], [[109, 2], [111, -3], [116, -4], [119, 1], [117, 7], [115, 5]],
+  [[119, -5], [120, 1], [125, 1], [121, -1], [123, -5]], [[131, -1], [141, -3], [150, -10], [143, -9], [138, -8], [132, -3]], [[173, -35], [178, -38], [174, -41], [167, -46], [171, -43]],
+  [[-24, 64], [-14, 65], [-18, 66.5], [-23, 66]], [[-180, -70], [180, -70], [180, -85], [-180, -85]]];
+function lukisPetaDunia(x, W, H, o = {}) { const F = HIAS_FONT(), mx = W * .04, my = H * .1, w = W - 2 * mx, h = H - my - H * .05;
+  const P = (lo, la) => [mx + (lo + 180) / 360 * w, my + (85 - la) / 170 * h];
+  x.fillStyle = '#E6DCC0'; x.fillRect(0, 0, W, H); x.fillStyle = '#B8D0D0'; x.fillRect(mx, my, w, h);
+  x.strokeStyle = 'rgba(60,80,90,.35)'; x.lineWidth = 1.5; for (let lo = -180; lo <= 180; lo += 30) { const [a] = P(lo, 0); x.beginPath(); x.moveTo(a, my); x.lineTo(a, my + h); x.stroke(); }
+  for (let la = -60; la <= 80; la += 20) { const [, b] = P(0, la); x.beginPath(); x.moveTo(mx, b); x.lineTo(mx + w, b); x.stroke(); }
+  x.strokeStyle = 'rgba(160,40,30,.5)'; x.setLineDash([8, 6]); const [, eq] = P(0, 0); x.beginPath(); x.moveTo(mx, eq); x.lineTo(mx + w, eq); x.stroke(); x.setLineDash([]);
+  HIAS_BENUA.forEach((poly, i) => { x.beginPath(); poly.forEach(([lo, la], k) => { const [a, b] = P(lo, la); k ? x.lineTo(a, b) : x.moveTo(a, b); }); x.closePath();
+    x.fillStyle = ['#D8C48A', '#E8E4DA', '#C8B47A', '#CDB880', '#D4AE78', '#C8A870'][i % 6]; if (i === HIAS_BENUA.length - 1) x.fillStyle = '#EEF0EE'; x.fill(); x.strokeStyle = '#5A4A30'; x.lineWidth = 2; x.stroke(); });
+  x.fillStyle = 'rgba(40,50,60,.75)'; [['PACIFIC OCEAN', -150, 5], ['ATLANTIC OCEAN', -38, 22], ['INDIAN OCEAN', 78, -22], ['ARCTIC OCEAN', 10, 80]].forEach(([t, lo, la]) => { const [a, b] = P(lo, la); hiasTeks(x, t, a, b, w * .2, H * .028, p => `italic 400 ${p}px '${F.j}'`); });
+  x.fillStyle = '#2A2418'; hiasTeks(x, o.judul || 'MAP OF THE WORLD', W / 2, my * .5, W * .6, H * .06, p => `400 ${p}px '${F.j}'`);
+  const [ra, rb] = P(-150, -45); x.save(); x.translate(ra, rb); x.fillStyle = '#2A2418'; for (let k = 0; k < 4; k++) { x.rotate(Math.PI / 2); x.beginPath(); x.moveTo(0, -H * .07); x.lineTo(H * .012, 0); x.lineTo(-H * .012, 0); x.fill(); }
+  hiasTeks(x, 'N', 0, -H * .09, 40, H * .03, p => `800 ${p}px '${F.s}'`); x.restore();
+  x.strokeStyle = '#3A2E1E'; x.lineWidth = 5; x.strokeRect(mx, my, w, h); }
+function hiasPetaDinding(isi, o) { const tex = HIAS_TEX(1536, 996, (x, w, h) => lukisPetaDunia(x, w, h, {judul: o.hias?.judul}));
+  hiasStiker(isi, tex, 1.28, .83, [0, 0, .0406], {kasar: .85}); }
+
+/* --- PAPAN TULIS: coretan kapur (judul, daftar, diagram panah, hitungan) --- */
+function hiasPapanTulis(isi, o, rnd) { const F = HIAS_FONT(), baris = o.hias?.kapur || ['PLAN', '1. ROUTE  →  TARGET', '2. TIME:  0400 HRS', '3. ?'];
+  const tex = HIAS_TEX(1600, 800, (x, W, H) => { x.clearRect(0, 0, W, H); x.strokeStyle = x.fillStyle = 'rgba(240,240,230,.82)'; x.lineCap = 'round'; x.lineWidth = 5;
+    hiasTeks(x, baris[0], W * .25, H * .13, W * .42, 84, p => `400 ${p}px '${F.j}'`, {align: 'center'}); x.beginPath(); x.moveTo(W * .08, H * .21); x.lineTo(W * .42, H * .205); x.stroke();
+    baris.slice(1).forEach((s, i) => hiasTeks(x, s, W * .06, H * (.34 + i * .13), W * .44, 46, p => `700 ${p}px '${F.s}'`, {align: 'left'}));
+    const r = rng(7); x.lineWidth = 4; x.beginPath(); x.ellipse(W * .72, H * .4, W * .12, H * .2, -.1, 0, 7); x.stroke();
+    [[.62, .32], [.8, .46], [.7, .52]].forEach(([a, b]) => { x.beginPath(); x.arc(W * a, H * b, 12, 0, 7); x.fill(); });
+    x.beginPath(); x.moveTo(W * .6, H * .75); x.bezierCurveTo(W * .68, H * .6, W * .8, H * .78, W * .88, H * .62); x.stroke(); x.beginPath(); x.moveTo(W * .88, H * .62); x.lineTo(W * .855, H * .62); x.moveTo(W * .88, H * .62); x.lineTo(W * .875, H * .66); x.stroke();
+    hiasTeks(x, 'x = 2.4 km', W * .74, H * .88, W * .3, 44, p => `700 ${p}px '${F.s}'`);
+    for (let k = 0; k < 40; k++) { x.fillStyle = `rgba(240,240,230,${r() * .06})`; x.beginPath(); x.ellipse(r() * W, r() * H, 40 + r() * 160, 10 + r() * 30, r() * 3, 0, 7); x.fill(); } });
+  hiasStiker(isi, tex, 2.1, 1.1, [0, 1.5, .0257], {kasar: .95}); }
+
+/* --- LEMARI ARSIP: kartu label di tiap laci --- */
+function hiasArsip(isi, o) { const F = HIAS_FONT(), L = o.hias?.label || ['A – F', 'G – L', 'M – R', 'S – Z'];
+  L.forEach((s, k) => { const tex = HIAS_TEX(256, 112, (x) => { x.fillStyle = '#B8A060'; x.fillRect(0, 0, 256, 112); x.fillStyle = '#F2ECD8'; x.fillRect(12, 12, 232, 88);
+      x.fillStyle = '#26262A'; hiasTeks(x, s, 128, 58, 210, 50, p => `700 ${p}px ${F.m}`); });
+    hiasStiker(isi, tex, .09, .039, [0, .2 + k * .31 + .03, .3206], {kasar: .5}); }); }
+
+/* --- RADIO: skala gelombang di piringan --- */
+function hiasRadio(isi) { const F = HIAS_FONT();
+  const tex = HIAS_TEX(256, 256, (x) => { x.clearRect(0, 0, 256, 256); x.save(); x.translate(128, 128); x.fillStyle = '#EAD8A8'; x.beginPath(); x.arc(0, 0, 126, 0, 7); x.fill();
+    x.fillStyle = '#2A2218'; for (let i = 0; i <= 10; i++) { const a = Math.PI * (1.1 + i * .08); x.save(); x.rotate(a); x.fillRect(84, -1.5, 18, 3); x.restore();
+      const n = [55, 60, 70, 80, 90, 100, 110, 120, 130, 145, 160][i]; hiasTeks(x, n, Math.cos(a) * 66, Math.sin(a) * 66, 40, 18, p => `800 ${p}px '${F.s}'`); }
+    hiasTeks(x, 'KC', 0, 40, 60, 18, p => `800 ${p}px '${F.s}'`); x.fillStyle = '#B02A20'; x.save(); x.rotate(Math.PI * 1.55); x.fillRect(0, -2, 104, 4); x.restore(); x.restore(); });
+  hiasStiker(isi, tex, .084, .084, [0, .115, .1263], {kasar: .3}); }
+
+/* --- KERTAS DI MEJA (meja kantor, meja rapat): ketikan --- */
+const texKetikan = (benih, judul) => HIAS_TEX(330, 450, (x, W, H) => { const F = HIAS_FONT(), r = rng(benih); x.fillStyle = '#F0ECE0'; x.fillRect(0, 0, W, H); x.fillStyle = '#2A2A30';
+  x.font = `700 22px ${F.m}`; x.textAlign = 'left'; x.fillText(judul, 26, 44); x.fillRect(26, 54, W - 52, 2);
+  for (let i = 0; i < 15; i++) { const y = 84 + i * 24, panjang = (i % 5 === 4 ? .45 : .7 + r() * .25) * (W - 52); let xx = 26; while (xx < 26 + panjang) { const ww = 12 + r() * 46; x.fillRect(xx, y, Math.min(ww, 26 + panjang - xx), 7); xx += ww + 9; } } });
+function hiasMejaKantor(isi, o, rnd) { hiasStiker(isi, texKetikan(Math.floor(rnd() * 999), 'REPORT'), .22, .3, [.45, .8152, -.1], {atas: true, kasar: .9}); }
+function hiasMejaRapat(isi, o, rnd) { const J = ['AGENDA', 'MINUTES', 'MEMO', 'BRIEFING']; for (let k = 0; k < 4; k++) hiasStiker(isi, texKetikan(Math.floor(rnd() * 999) + k, J[k]), .22, .3, [-1.1 + .75 * k, .8052, .35], {atas: true, kasar: .9}); }
+
+/* --- kotak batas aset dalam koordinatnya sendiri (untuk stiker yang menyesuaikan ukuran: peti, kardus, drum) --- */
+function hiasKotak(isi) { isi.updateWorldMatrix(true, true); const inv = isi.matrixWorld.clone().invert(), bb = new THREE.Box3(), b = new THREE.Box3(), m = new THREE.Matrix4();
+  isi.traverse(o => { if (!o.isMesh || !o.geometry) return; o.geometry.computeBoundingBox(); b.copy(o.geometry.boundingBox).applyMatrix4(m.multiplyMatrices(inv, o.matrixWorld)); bb.union(b); }); return bb; }
+/* stensil cat semprot: huruf tebal berpinggir kasar */
+function texStensil(baris, o = {}) { const W = o.w || 512, H = o.h || 256;
+  return HIAS_TEX(W, H, (x) => { const F = HIAS_FONT(), r = rng(o.benih || 3); x.clearRect(0, 0, W, H); x.fillStyle = o.warna || 'rgba(20,20,18,.85)';
+    baris.forEach((t, i) => { const y = H * (i + .5) / baris.length; hiasTeks(x, t, W / 2, y, W * .9, H / baris.length * .62, p => `800 ${p}px '${F.s}'`); });
+    x.globalCompositeOperation = 'destination-out'; for (let k = 0; k < W * H / 260; k++) { x.fillStyle = `rgba(0,0,0,${.2 + r() * .6})`; x.fillRect(r() * W, r() * H, 1 + r() * 3, 1 + r() * 3); }
+    if (o.jembatan) for (let k = 0; k < 40; k++) x.fillRect(r() * W, 0, 3, H);
+    x.globalCompositeOperation = 'source-over'; }); }
+function hiasPeti(isi, o, rnd) { const b = hiasKotak(isi), w = b.max.x - b.min.x, h = b.max.y - b.min.y, n = 10 + Math.floor(rnd() * 89);
+  const t = texStensil(o.hias?.stensil || [`No. ${n}`, 'HANDLE WITH CARE'], {benih: n, warna: 'rgba(24,22,18,.8)'});
+  hiasStiker(isi, t, w * .7, w * .35, [0, b.min.y + h * .5, b.max.z + .0015], {kasar: .9}); }
+function hiasAmunisi(isi, o, rnd) { const b = hiasKotak(isi), w = b.max.x - b.min.x, h = b.max.y - b.min.y;
+  const t = texStensil(o.hias?.stensil || ['.303 BALL', `${1000} ROUNDS`, `LOT ${20 + Math.floor(rnd() * 70)}`], {benih: 9, warna: 'rgba(226,196,70,.9)', h: 300});
+  hiasStiker(isi, t, w * .78, h * .5, [0, b.min.y + h * .38, b.max.z + .0012], {kasar: .8}); }
+function hiasKardus(isi, o, rnd) { const b = hiasKotak(isi), w = b.max.x - b.min.x, h = b.max.y - b.min.y;
+  const t = HIAS_TEX(512, 300, (x) => { const F = HIAS_FONT(); x.clearRect(0, 0, 512, 300); x.fillStyle = 'rgba(40,30,22,.8)';
+    [[90, 1], [420, 1]].forEach(([cx]) => { x.fillRect(cx - 8, 60, 16, 80); x.beginPath(); x.moveTo(cx - 30, 70); x.lineTo(cx, 25); x.lineTo(cx + 30, 70); x.fill(); x.fillRect(cx - 30, 150, 60, 8); });
+    hiasTeks(x, 'THIS SIDE UP', 256, 100, 280, 40, p => `800 ${p}px '${F.s}'`); hiasTeks(x, o.hias?.isi || `FILES  No. ${100 + Math.floor(rnd() * 800)}`, 256, 220, 420, 46, p => `700 ${p}px ${F.m}`); });
+  hiasStiker(isi, t, w * .8, w * .47, [0, b.min.y + h * .55, b.max.z + .0012], {kasar: .95}); }
+function hiasDrum(isi, o) { const b = hiasKotak(isi), r = (b.max.x - b.min.x) / 2 - .009, h = b.max.y - b.min.y;
+  const t = texStensil(o.hias?.stensil || ['LUBRICATING OIL', '55 GAL'], {w: 512, h: 160, warna: 'rgba(236,232,220,.85)'});
+  const m = new THREE.MeshStandardMaterial({map: t, transparent: true, alphaTest: .03, roughness: .7, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2});
+  if (typeof kabutkan === 'function') kabutkan(m); const c = new THREE.Mesh(new THREE.CylinderGeometry(r + .004, r + .004, h * .22, 24, 1, true, -.75, 1.5), m); c.position.y = b.min.y + h * .55; isi.add(c); }
+function hiasKaset(isi, o) { const F = HIAS_FONT(); const t = HIAS_TEX(410, 200, (x) => { x.fillStyle = '#ECE4CC'; x.fillRect(0, 0, 410, 200); x.fillStyle = '#C8402E'; x.fillRect(0, 0, 410, 22);
+    x.fillStyle = '#2A2A2E'; hiasTeks(x, 'A', 26, 60, 30, 34, p => `800 ${p}px '${F.s}'`); hiasTeks(x, 'C60', 384, 60, 50, 24, p => `800 ${p}px '${F.s}'`);
+    x.fillStyle = '#1E2A6A'; hiasTeks(x, o.hias?.label || 'TAPE No. 10', 205, 52, 300, 34, p => `italic 400 ${p}px '${F.j}'`);
+    x.clearRect(60, 92, 290, 86); x.strokeStyle = '#2A2A2E'; x.lineWidth = 2; for (let k = 0; k < 3; k++) { x.beginPath(); x.moveTo(60, 190 - k * 0); } });
+  hiasStiker(isi, t, .082, .04, [0, .0128, .004], {atas: true, kasar: .85, redup: .72}); }
+function hiasPita(isi) { const F = HIAS_FONT(); const t = HIAS_TEX(250, 130, (x) => { x.fillStyle = '#EEE6C8'; x.fillRect(0, 0, 250, 130); x.strokeStyle = '#1E1E1E'; x.lineWidth = 2.5;
+    x.beginPath(); x.arc(125, 150, 110, Math.PI * 1.2, Math.PI * 1.62); x.stroke(); x.strokeStyle = '#C02A20'; x.lineWidth = 7; x.beginPath(); x.arc(125, 150, 106, Math.PI * 1.62, Math.PI * 1.8); x.stroke();
+    x.fillStyle = '#1E1E1E'; ['-20', '-10', '-5', '0', '+3'].forEach((s, i) => { const a = Math.PI * (1.24 + i * .13); hiasTeks(x, s, 125 + Math.cos(a) * 86, 150 + Math.sin(a) * 86, 34, 16, p => `800 ${p}px '${F.s}'`); });
+    hiasTeks(x, 'VU', 125, 110, 40, 24, p => `400 ${p}px '${F.j}'`); });
+  [-1, 1].forEach(s => hiasStiker(isi, t, .05, .026, [s * .14, .1381, .112], {atas: true, kasar: .4})); }
+function hiasMap(isi, o, rnd) { const F = HIAS_FONT(); const t = HIAS_TEX(320, 90, (x) => { x.fillStyle = '#F2ECD8'; x.fillRect(0, 0, 320, 90); x.fillStyle = '#26262A';
+    hiasTeks(x, o.hias?.tab || `FILE ${String(Math.floor(rnd() * 9000) + 1000)}-${'ABCDEFGH'[Math.floor(rnd() * 8)]}`, 160, 46, 290, 40, p => `700 ${p}px ${F.m}`); });
+  hiasStiker(isi, t, .09, .025, [-.055, .0062, -.112], {atas: true, kasar: .8, redup: .85}); }
+function hiasKarpet(isi, o, rnd) { const t = HIAS_TEX(1300, 900, (x, W, H) => { const r = rng(5); x.fillStyle = '#7A2A22'; x.fillRect(0, 0, W, H);
+    const bingkai = (m, c, lw) => { x.strokeStyle = c; x.lineWidth = lw; x.strokeRect(m, m, W - 2 * m, H - 2 * m); };
+    bingkai(18, '#2A1E3A', 30); bingkai(50, '#D8B870', 8); bingkai(110, '#D8B870', 6); x.fillStyle = '#2A2440'; x.fillRect(58, 58, W - 116, 46); x.fillRect(58, H - 104, W - 116, 46); x.fillRect(58, 58, 46, H - 116); x.fillRect(W - 104, 58, 46, H - 116);
+    x.fillStyle = '#C8A060'; for (let u = 80; u < W - 60; u += 44) { [81, H - 81].forEach(v => { x.save(); x.translate(u, v); x.rotate(Math.PI / 4); x.fillRect(-8, -8, 16, 16); x.restore(); }); }
+    for (let v = 124; v < H - 100; v += 44) [81, W - 81].forEach(u => { x.save(); x.translate(u, v); x.rotate(Math.PI / 4); x.fillRect(-8, -8, 16, 16); x.restore(); });
+    x.save(); x.translate(W / 2, H / 2); x.fillStyle = '#1E2A4A'; x.beginPath(); for (let k = 0; k < 16; k++) { const a = k * Math.PI / 8, rr = k % 2 ? 150 : 230; x.lineTo(Math.cos(a) * rr * 1.25, Math.sin(a) * rr * .85); } x.closePath(); x.fill();
+    x.fillStyle = '#D8B870'; x.beginPath(); x.ellipse(0, 0, 110, 75, 0, 0, 7); x.fill(); x.fillStyle = '#8A2A22'; x.beginPath(); x.ellipse(0, 0, 70, 46, 0, 0, 7); x.fill(); x.restore();
+    [[1, 1], [-1, 1], [1, -1], [-1, -1]].forEach(([a, b]) => { x.save(); x.translate(W / 2 + a * (W / 2 - 230), H / 2 + b * (H / 2 - 200)); x.fillStyle = '#1E2A4A'; x.beginPath(); x.moveTo(-a * 100, 0); x.quadraticCurveTo(0, 0, 0, -b * 90); x.lineTo(a * 40, b * 40); x.closePath(); x.fill(); x.restore(); });
+    for (let k = 0; k < 2600; k++) { x.fillStyle = `rgba(${r() < .5 ? '255,230,190' : '20,10,10'},${r() * .06})`; x.fillRect(r() * W, r() * H, 2 + r() * 6, 1 + r() * 2); } });
+  hiasStiker(isi, t, 2.6, 1.8, [0, .0192, 0], {atas: true, kasar: .98, redup: .9}); }
+const FORMA_HIAS = {'papan-permainan': hiasPapanMain, 'perabot-lemari-buku': hiasBuku, 'perabot-jam-dinding': hiasJam, 'perabot-telepon': hiasTelepon,
+  'perabot-mesin-tik': hiasMesinTik, 'perabot-peta-dinding': hiasPetaDinding, 'perabot-papan-tulis': hiasPapanTulis, 'perabot-arsip': hiasArsip, 'perabot-radio': hiasRadio,
+  'perabot-meja-kantor': hiasMejaKantor, 'perabot-meja-rapat': hiasMejaRapat, 'perabot-karpet': hiasKarpet,
+  'barang-peti': hiasPeti, 'barang-peti-kecil': hiasPeti, 'barang-peti-besar': hiasPeti, 'barang-amunisi': hiasAmunisi, 'barang-kardus': hiasKardus, 'barang-kardus-buka': hiasKardus,
+  'barang-drum': hiasDrum, kaset: hiasKaset, 'pemutar-pita': hiasPita, 'map-rahasia': hiasMap};

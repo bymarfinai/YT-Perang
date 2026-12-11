@@ -205,6 +205,18 @@ Jalankan satu episode, minta persetujuan user, baru lanjut ke episode berikutnya
 - Remix SFX 007.
 - Perbarui `meta.json` 007.
 
+### 6.6 Revisi user: aset harus detail 1:1, termasuk tulisan (Des 2026)
+- Permintaan user: "tidak ada tulisannya yg monopoli, buku juga … harusnya detil lengkap seperti 1:1 dengan aslinya".
+- **Tulisan & cetakan** = lapisan engine `FORMA_HIAS` di `motion/kit/forma.js` (otomatis lewat `formaAktor`, matikan dengan `hias: false`;
+  isi khusus episode lewat `hias: {kertas, kapur, label, stensil, tab, judul, isi}`). Sudah: papan MONOPOLY London 1935 (40 petak: nama jalan, harga £,
+  stasiun, CHANCE/COMMUNITY CHEST, 4 sudut, pita tengah, potongan gambar di tutup kantong, uang £1–£100, tutup kotak), lemari buku (buku satu-satu,
+  punggung bertulisan, set berjilid, tumpukan rebah), jam (angka Arab/Romawi), telepon (piringan 1–0 + huruf, kartu nomor), mesin tik (QWERTY + ketikan),
+  peta dinding dunia, papan kapur, label laci arsip, skala radio, kertas di meja kantor/rapat, karpet Persia, stensil peti/kardus/drum/amunisi (.303 BALL), label kaset, meter VU, label map.
+- **Perabot detail ulang** (`P_DETAIL` di `tools/forma/kit-ruang.mjs`): telepon meja 40-an, radio nisan, kursi kayu berbilah, lampu bankir, meja kantor berlaci,
+  sofa chesterfield, mesin tik bertuts bulat + keranjang huruf, papan tulis + kapur/penghapus, arsip + bingkai label. Posisi permukaan bertulisan dikunci ke FORMA_HIAS.
+- Lembar uji: `GLB_UJI=motion/pustaka/glb-hias.txt UJI_JS=motion/pustaka/uji-hias.js motion/tools/uji-aset.sh 002-ghost-army forma`.
+- Belum: huruf patung Kryptos (008) masih acak (teks sandi asli perlu sumber yang pasti), nama/garis muat kapal, nomor ekor pesawat.
+
 ## 7. Pustaka aset (rencana)
 
 Tanda: ✅ sudah ada dan layak · 🟡 ada tapi perlu dinaikkan · ⬜ belum ada.

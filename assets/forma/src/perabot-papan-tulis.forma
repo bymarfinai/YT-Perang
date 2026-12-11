@@ -3,3 +3,6 @@ board = box(2.2,0.05,1.2) | move(0,0,1.5) | mat("green", color=(0.12,0.22,0.18),
 frame = box(2.3,0.07,0.08) | add(box(2.3,0.07,0.08), at=[(0,0,1.2)]) | add(box(0.08,0.07,1.25), at=[(-1.12,0,0.6),(1.12,0,0.6)]) | move(0,0,0.9) | mat("oak", color=(0.36,0.22,0.12), roughness=0.55, metallic=0)
 tray = box(2.2,0.15,0.03) | move(0,-0.08,0.88) | mat("oak", color=(0.36,0.22,0.12), roughness=0.55, metallic=0)
 legs = box(0.06,0.5,2.2) | add(box(0.06,0.5,2.2), at=[(2.4,0,0)]) | move(-1.2,0,1.1) | mat("oak", color=(0.36,0.22,0.12), roughness=0.55, metallic=0)
+chalk = cyl(0.0055,0.07,axis=x,segs=10,at=[(-0.6,-0.1,0.907),(-0.48,-0.11,0.907),(0.3,-0.1,0.907)]) | mat("paint", color=(0.95,0.95,0.92), roughness=0.9, metallic=0)
+eraser = box(0.13,0.05,0.025,at=(0.65,-0.09,0.91)) | mat("oak2", color=(0.42,0.27,0.15), roughness=0.5, metallic=0)
+eraserfelt = box(0.13,0.05,0.012,at=(0.65,-0.09,0.892)) | mat("felt", color=(0.3,0.3,0.32), roughness=0.95, metallic=0)

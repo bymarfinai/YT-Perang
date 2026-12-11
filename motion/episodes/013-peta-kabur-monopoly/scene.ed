@@ -160,7 +160,7 @@ const kibar = (t, k) => { const p = SUTRA_G.attributes.position; for (let i = 0;
 /* papan edisi khusus + label tutup + isi kantong + uang asli */
 const PAPAN_M = formaAktor('papan-permainan', {induk: SET_MEJA, benih: 401, kotor: 0, halus: 14, poros: {tutupkantong: [.09, .14, .0128]}});
 const texEdisi = kanvasTexF(300, 560, (x, w, h) => { x.fillStyle = '#2E4A30'; x.fillRect(0, 0, w, h); x.strokeStyle = '#E8DCA8'; x.lineWidth = 6; x.strokeRect(14, 14, w - 28, h - 28); x.fillStyle = '#E8DCA8'; x.textAlign = 'center';
-  x.font = `400 46px 'Gloock'`; x.save(); x.translate(w / 2, h / 2); x.rotate(-Math.PI / 2); x.fillText('PERMAINAN', 0, -20); x.font = `800 30px 'Schibsted Grotesk'`; x.fillText('EDISI KHUSUS', 0, 30); x.restore(); });
+  x.font = `400 46px 'Gloock'`; x.save(); x.translate(w / 2, h / 2); x.rotate(-Math.PI / 2); x.fillText('MONOPOLY', 0, -20); x.font = `800 30px 'Schibsted Grotesk'`; x.fillText('EDISI KHUSUS', 0, 30); x.restore(); });
 const LBL_EDISI = tambah(new THREE.PlaneGeometry(.26, .5), mStd('#ffffff', .7, 0, {map: texEdisi}), 0, 0, 0, SET_MEJA); LBL_EDISI.rotation.x = -Math.PI / 2;
 const KOMPAS_M = formaAktor('kompas', {induk: SET_MEJA, s: 1.6, benih: 402, kotor: 0, lampu: .6}), GERGAJI_M = formaAktor('gergaji', {induk: SET_MEJA, s: 1, benih: 403, kotor: 0});
 const PETA_LIPAT = tambah(kotakHalus(.07, .006, .06, .002, 2), mStd('#ffffff', .45, 0, {map: kanvasTex(256, 220, (x, w, h) => lukisPetaF(x, w, h, {benih: 61, dasar: '#D8CCA8'}))}), 0, 0, 0, SET_MEJA);
@@ -204,14 +204,14 @@ function mejaAdegan(t, nama) { MEJA_ISI.forEach(o => { o.visible = false; }); LA
     NODA.visible = bs > 0; NODA.position.set(.06, .009, .46); NODA.scale.setScalar(.03 + .2 * E.out(bs)); }
   if (nama === 'solusi') { SUTRA.visible = true; const a = E.out(clamp((t - TA(4) - .2) / 1.2)); SUTRA.position.set(.02, .02 + .03 * a, .44); SUTRA.rotation.set(-Math.PI / 2 + .25 * a, 0, .05); kibar(t, .3 + a); }
   if (nama === 'edisi' || nama === 'isi' || nama === 'tanda') { PAPAN_M.visible = true; PAPAN_M.position.set(.06, 0, .44); PAPAN_M.rotation.y = 0; const tk = PP('tutupkantong'), buka = nama === 'isi' ? E.io(clamp((t - kt('tersembunyi') + .2) / .7)) : 0; if (tk) tk.rotation.x = -(1 - buka) * 1.08;
-    ['tutup', 'tutuppita'].forEach(k => { const p = PP(k); if (p) p.visible = nama === 'edisi'; }); LBL_EDISI.visible = nama === 'edisi'; LBL_EDISI.position.set(...WP(PAPAN_M, [-.43, .041, -.02])); }
+    ['tutup', 'tutuppita'].forEach(k => { const p = PP(k); if (p) p.visible = nama === 'edisi'; }); LBL_EDISI.visible = nama === 'edisi'; LBL_EDISI.position.set(...WP(PAPAN_M, [-.43, .0425, -.02])); }
   if (nama === 'isi') { const D = [[kt('peta', 3), PETA_LIPAT, [.07, -.09], .05], [kt('kompas'), KOMPAS_M, [.125, -.09], .07], [kt('gergaji'), GERGAJI_M, [.22, .02], .04], [kt('asli'), null, [.31, .1], 0]];
     D.forEach(([a, o, [x, z], hh], i) => { const k = E.out(clamp((t - a + .1) / .5)); if (o) { o.visible = k > 0; const p = WP(PAPAN_M, [x, .015 + hh * Math.sin(Math.PI * Math.min(k, 1)) * 1.2 + .01 * k, z + .06 * k]); o.position.set(...p); o.rotation.set(0, k * .6, 0); } });
     const ka = E.out(clamp((t - kt('uang') + .1) / .6)); for (let k = 0; k < 5; k++) { const p = PP('uang' + k); if (p) p.position.y = .05 * ka; }
     UANG.forEach((u, i) => { u.visible = t > kt('uang') - .2; u.position.set(...WP(PAPAN_M, [.31 + (i - 1) * .012, .003 + i * .0016, .14 - i * .04])); u.rotation.y = (i - 1) * .1; }); }
   if (nama === 'kirim') { [...PAKET_PM, PAKET_A].forEach(p => { p.visible = true; }); PAKET_PM[0].position.set(-.26, 0, .38); PAKET_PM[1].position.set(-.24, .09, .4); PAKET_PM[1].rotation.y = .1;
     const k = E.io(clamp((t - kt('dikirim') + .1) / 1.6)); PAKET_A.position.set(lerp(.0, .28, k), .02 * Math.sin(Math.PI * k), lerp(.5, .4, k)); PAKET_A.rotation.y = -.2 + .3 * k; }
-  if (nama === 'tanda') { PARKIR.visible = TITIK.visible = true; const p = WP(PAPAN_M, [.217, .0135, .217]); PARKIR.position.set(p[0], p[1] + .0004, p[2]); PARKIR.rotation.z = Math.PI / 4 * 0 + Math.PI;
+  if (nama === 'tanda') { PARKIR.visible = false; TITIK.visible = true; const p = WP(PAPAN_M, [.217, .0135, .217]); PARKIR.position.set(p[0], p[1] + .0004, p[2]); PARKIR.rotation.z = Math.PI / 4 * 0 + Math.PI;
     TITIK.visible = t > kt('titik') - .05; TITIK.position.set(p[0] - .016, p[1] + .0008, p[2] - .016); TITIK.scale.setScalar(1 + .4 * Math.max(0, Math.sin((t - kt('titik')) * 6)) * (t < kt('bebas') + .6 ? 1 : 0)); }
   if (nama === 'analogi') { KUE.visible = POTONG.visible = true; KUE.position.set(.06, 0, .44); NYALA_K.forEach((f, i) => { f.scale.set(1, 1 + .25 * Math.sin(t * 17 + i), 1); });
     const k = E.io(clamp((t - kt('isinya') + .1) / .7)); POTONG.position.set(.06 + .09 * k, 0, .44 + .05 * k); POTONG.rotation.y = 0; KUNCI.visible = t > kt('kunci') - .3;
