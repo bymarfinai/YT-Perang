@@ -1,0 +1,105 @@
+{
+ "nama": "g-tunjuk",
+ "jenis": "gestur",
+ "catatan": "Tangan kanan menunjuk ke samping-depan: siku ditarik (ancang-ancang), lengan lewat sedikit, mengendap. Badan & kepala ikut menoleh.",
+ "ambil": [
+  6,
+  22
+ ],
+ "gestur": {
+  "sisi": "R"
+ },
+ "tangan": {
+  "handR": [
+   [
+    0,
+    "mitt"
+   ],
+   [
+    13,
+    "point"
+   ]
+  ]
+ },
+ "spec": {
+  "schema": "cozyclay.motion-spec.v1",
+  "fps": 24,
+  "frames": 40,
+  "use": [
+   {
+    "skill": "standIdle",
+    "f0": 0,
+    "args": {
+     "at": [
+      0,
+      0
+     ],
+     "heading": 0
+    }
+   }
+  ],
+  "keys": [
+   {
+    "f": 6,
+    "set": {
+     "armw_r": 0
+    }
+   },
+   {
+    "f": 10,
+    "set": {
+     "armw_r": 1,
+     "hand_r": [
+      -0.25,
+      0.98,
+      -0.13
+     ],
+     "elbow_r": [
+      -0.5,
+      -0.6,
+      -0.6
+     ]
+    }
+   },
+   {
+    "f": 17,
+    "set": {
+     "hand_r": [
+      -0.52,
+      1.5,
+      0.27
+     ],
+     "elbow_r": [
+      -0.6,
+      -0.7,
+      -0.2
+     ],
+     "spine_yaw": -6,
+     "head_yaw": -9
+    }
+   },
+   {
+    "f": 22,
+    "set": {
+     "hand_r": [
+      -0.5,
+      1.45,
+      0.24
+     ],
+     "spine_yaw": -4,
+     "head_yaw": -7
+    }
+   },
+   {
+    "f": 28,
+    "set": {
+     "hand_r": [
+      -0.5,
+      1.455,
+      0.245
+     ]
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "nama": "diam",
+ "jenis": "diam",
+ "catatan": "Lapisan diam CozyClay: napas (3,8 dtk), kepala bergeser, berat badan pindah kaki (5,6 dtk). Loop 11,2 dtk.",
+ "ambil": [
+  24,
+  269
+ ],
+ "spec": {
+  "schema": "cozyclay.motion-spec.v1",
+  "fps": 24,
+  "frames": 302,
+  "use": [
+   {
+    "skill": "standIdle",
+    "f0": 0,
+    "args": {
+     "at": [
+      0,
+      0
+     ],
+     "heading": 0,
+     "until": 300
+    }
+   }
+  ]
+ }
+}

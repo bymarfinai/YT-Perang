@@ -7,6 +7,13 @@
 (function (root) {
   const GY = 820, CX = 280, TOP = 40, HH = 190, HW = 168, SHY = TOP + HH + 26, NECK = SHY - 10;
   const lerp = (a, b, k) => a + (b - a) * k, clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const smooth = x => { x = clamp(x); return x * x * (3 - 2 * x); }, XB_LEG = .889;   // panjang kaki X Bot (m), rig sumber klip CozyClay
+  // ---- pustaka gerak CozyClay (window.GERAK_LIB = {nama: data bake}; dipasang build) ----
+  const LIB = () => { const R = root.GERAK_LIB; if (!R) return {}; if (!R.__k) { R.__k = 1; for (const k in R) if (R[k] && R[k].kolom) R[k].__c = R[k].kolom; R.jalanCepat = R['jalan-cepat']; } return R; };
+  const rowK = (cols, a, b, k) => { const o = {}; for (let j = 0; j < cols.length; j++) o[cols[j]] = a[j] + (b[j] - a[j]) * k; return o; };
+  const cycAt = (d, u) => { const n = d.f.length, x = ((u % 1) + 1) % 1 * n, i = Math.floor(x) % n; return rowK(d.kolom, d.f[i], d.f[(i + 1) % n], x - Math.floor(x)); };
+  const loopAt = (d, t) => cycAt(d, t * (d.fps || 24) / d.f.length);
+  const mixK = (A, B, k) => { const o = {}; for (const c in A) o[c] = typeof A[c] === 'number' ? A[c] + (B[c] - A[c]) * k : A[c]; return o; };
 
   function make(THREE, lookName, hMeters, opts = {}) {
     const YC = root.YTChars, L = typeof lookName === 'string' ? YC.LOOKS[lookName] : lookName, INK = YC.INK;
@@ -28,7 +35,7 @@
       return m;
     }
     const cap = (r, l) => new THREE.CapsuleGeometry(r, l, 6, 12).translate(0, -l / 2, 0);
-    const C = { root: new THREE.Group(), look: L };
+    const C = { root: new THREE.Group(), look: L }, _M4 = new THREE.Matrix4(), _V3 = new THREE.Vector3();
     const body = new THREE.Group(); body.scale.setScalar(S); C.root.add(body);
 
     // ---------- kaki ----------
@@ -185,8 +192,43 @@
         A.el.rotation.set(-.12 - .28 * vv * (1 - raised) - Math.max(0, -sw) * .6, 0, k * ar[1]);
         A.hand.rotation.set(-.1 + sw * .3, 0, 0);
       });
+      // klip gerak hasil panggang (tools/cozyclay/bake.mjs): sendi mengikuti data, gerak sekunder di bawah tetap jalan.
+      // m.clip = klip utuh; tanpa m.clip tapi m.gerak (window.GERAK_CC) → siklus jalan CozyClay (fase dari jarak) + lapisan diam
+      let K = m.clip, armsFromK = !!K;
+      if (!K && m.gerak && LIB().jalan) {
+        const G = m.gerak, L = LIB(), v = G.v || 0, vXB = v / C.skala, j = G.jarak || 0;
+        const wW = smooth((v - .04) / .3), cF = L.jalanCepat ? smooth((vXB - 1.25) / .4) : 0;
+        let Kw = null;
+        if (wW > 0) { Kw = cycAt(L.jalan, j / (L.jalan.panjang * C.skala)); if (cF > 0) Kw = mixK(Kw, cycAt(L.jalanCepat, j / (L.jalanCepat.panjang * C.skala)), cF);
+          const cL = L.lari ? smooth((vXB - 3.1) / .5) : 0; if (cL > 0) Kw = mixK(Kw, cycAt(L.lari, j / (L.lari.panjang * C.skala)), cL); }   // > ±3,1 m/s X Bot (tokoh kaki pendek: ±1,3 m/s dunia) → lari kecil (badan condong, lengan menekuk)
+        const Kd = L.diam ? loopAt(L.diam, t + (G.seed || 0)) : null;
+        K = Kw && Kd ? mixK(Kd, Kw, wW) : (Kw || Kd);
+        const restA = a => !a || (a[0] < .55 && a[1] < .6), rest = restA(st.armL) && restA(st.armR) && !st.fwdL && !st.fwdR;
+        armsFromK = rest && wW > .02 ? wW : 0;
+        if (K) K = { ...K, bob: K.bob - q * .022 / C.skala, kR_kn: K.kR_kn + q * .26, kL_kn: K.kL_kn + q * .26 };
+      }
+      if (K) {
+        const bobPx = K.bob * C.skala / S;
+        C.hip.position.set(m.clip ? 0 : K.x * C.skala / S, yUp(HIP) + bobPx, m.clip ? 0 : K.z * C.skala / S); C.hip.rotation.set(K.hipX || 0, K.hipY, K.hipZ);
+        [[K.kR_th, K.kR_ab, K.kR_kn, K.kR_ft, K.kR_tw], [K.kL_th, K.kL_ab, K.kL_kn, K.kL_ft, K.kL_tw]].forEach(([th, ab, kn, ft, tw], i) => { const l = C.legs[i]; l.th.rotation.set(th, tw || 0, ab); l.sh.rotation.x = kn; l.ft.rotation.x = ft; });
+        // penjaga lantai: telapak chars3d lebih panjang dari X Bot → ujung/tumit bisa menukik ke bawah lantai saat mengayun.
+        // Putar pergelangan secukupnya supaya ujung (0,-26,50) & tumit (0,-26,-22) tetap ≥ 4 px di atas tanah (ruang badan).
+        // penapak: proporsi pinggul/kaki tokoh ≠ X Bot → pergelangan terendah dikembalikan ke tinggi diamnya (32 px), jadi kaki tumpu tidak tenggelam/melayang
+        const ank = () => { C.hip.updateMatrix(); return Math.min(...C.legs.map(l => { l.th.updateMatrix(); l.sh.updateMatrix(); l.ft.updateMatrix();
+          return _V3.set(0, 0, 0).applyMatrix4(_M4.multiplyMatrices(C.hip.matrix, l.th.matrix).multiply(l.sh.matrix).multiply(l.ft.matrix)).y; })); };
+        C.hip.position.y += clamp(yUp(GY - 32) - ank(), -3, 14);
+        C.hip.updateMatrix(); C.legs.forEach((l, i) => { l.th.updateMatrix(); l.sh.updateMatrix(); const tMin = 4 + Math.min(40, Math.max(0, (i ? K.tL : K.tR) || 0) * C.skala / S);
+          for (let it = 0; it < 3; it++) { l.ft.updateMatrix(); const M = _M4.multiplyMatrices(C.hip.matrix, l.th.matrix).multiply(l.sh.matrix).multiply(l.ft.matrix);
+            const yT = _V3.set(0, -26, 50).applyMatrix4(M).y, yH = _V3.set(0, -26, -22).applyMatrix4(M).y;
+            if (yT < tMin - .5) l.ft.rotation.x -= (tMin - yT) / 50; else if (yH < 4) l.ft.rotation.x += (4 - yH) / 22; else break; } });
+        C.torso.rotation.set(K.torX, K.torY, K.torZ); C.torso.scale.set(1, 1 + Math.sin(t * 2.1) * .006, 1 + Math.sin(t * 2.1) * .009);
+        if (armsFromK) { const w = armsFromK === true ? 1 : armsFromK;
+          [[K.lR_sx, K.lR_sz, K.lR_ex, K.lR_ez, K.lR_hx], [K.lL_sx, K.lL_sz, K.lL_ex, K.lL_ez, K.lL_hx]].forEach(([sx, sz, ex, ez, hx], i) => { const A = C.arms[i], r = A.sh.rotation, e = A.el.rotation, h = A.hand.rotation;
+            r.set(lerp(r.x, sx, w), 0, lerp(r.z, sz, w)); e.set(lerp(e.x, ex, w), 0, lerp(e.z, ez, w)); h.set(lerp(h.x, hx, w), 0, h.z); }); }
+      }
+      if (m.torsoAdd) { C.torso.rotation.x += m.torsoAdd[0]; C.torso.rotation.y += m.torsoAdd[1]; C.torso.rotation.z += m.torsoAdd[2]; }
       // kepala menstabilkan diri: melawan putaran dada & panggul
-      C.head.rotation.set(-C.torso.rotation.x * .7 + Math.cos(2 * ph - .6) * .02 * vv, -C.torso.rotation.y * .85 - C.hip.rotation.y * .6 + (m.headYaw || 0), -C.torso.rotation.z * .6 - q * .03 + (m.headTilt || 0));
+      C.head.rotation.set(-C.torso.rotation.x * .7 + Math.cos(2 * ph - .6) * .02 * vv + (K ? K.kepX * .6 - (K.hipX || 0) * .95 : 0), -C.torso.rotation.y * .85 - C.hip.rotation.y * .6 + (m.headYaw || 0) + (K ? K.kepY * .6 : 0), -C.torso.rotation.z * .6 - q * .03 + (m.headTilt || 0) + (K ? K.kepZ * .6 : 0));
       // ---- gerak sekunder: ujung mantel, topi, lengan diam, syal/dasi/kacu ----
       const hemX = Math.sin(ph - 1.0) * 9 * vv + Math.sin(t * 1.7) * 1.2 * idle - (m.turnV || 0) * 6, hemZ = -10 * vv - q * 6 + Math.sin(2 * ph - 1.2) * 3 * vv;
       const thL = C.legs[0].th.rotation.x, thR = C.legs[1].th.rotation.x;
@@ -197,11 +239,12 @@
         pa.needsUpdate = true; mm.geometry.computeBoundingSphere(); });
       C.hat.rotation.set(Math.cos(2 * ph - 1.3) * .035 * vv + q * .05, 0, Math.sin(ph - .8) * .02 * vv + Math.sin(t * 1.3) * .008 * idle);
       C.hat.position.y = hc + 95 + Math.max(0, Math.cos(2 * ph - 1.6)) * 2 * vv;
-      C.arms.forEach((A, i) => { A.sh.rotation.z += Math.sin(t * 1.3 + i * 2.1) * .035 * idle; A.hand.rotation.z = Math.sin(t * 1.7 + i) * .06 * idle; });
+      if (!armsFromK) C.arms.forEach((A, i) => { A.sh.rotation.z += Math.sin(t * 1.3 + i * 2.1) * .035 * idle; A.hand.rotation.z = Math.sin(t * 1.7 + i) * .06 * idle; });
       const wind = (st.wind || 0) - vv * 1.2 + Math.sin(2 * ph - 1.0) * .35 * vv + Math.sin(t * 2.3) * .18 * idle + q * .6;
       paint({ ...st, wind: +wind.toFixed(1) });
     };
     C.handPos = (i, v) => C.arms[i].hand.getWorldPosition(v || new THREE.Vector3());
+    C.skala = 2 * legLen * S / XB_LEG;                                 // meter tokoh per meter X Bot (klip CozyClay)
     C.setLayer = n => meshes.forEach(o => o.layers.set(n));
     C.meshes = meshes;
     return C;
@@ -209,18 +252,33 @@
 
   /* pelacak gerak untuk adegan: posisi (fungsi dari t) → fase langkah, kecepatan, pantulan berhenti, arah hadap */
   function tracker(stride = .52) {
-    let lastT = null, lp = null, vS = 0, dir = 0, stopT = -9, moving = false;
+    let lastT = null, lp = null, vS = 0, dir = 0, stopT = -9, moving = false, jarak = null, vC = 0;
     return function (x, z, t) {
-      let v = 0;
-      if (lastT !== null && t > lastT && t - lastT < .25) { const dx = x - lp.x, dz = z - lp.z, d = Math.hypot(dx, dz); v = d / (t - lastT); if (d > 1e-4) dir = Math.atan2(dx, dz); }
+      let v = 0, seq = false;
+      if (lastT !== null && t > lastT && t - lastT < .25) { const dx = x - lp.x, dz = z - lp.z, d = Math.hypot(dx, dz); v = d / (t - lastT); if (d > 1e-4) dir = Math.atan2(dx, dz);
+        if (v < 6) { jarak += d; seq = true; vC += (v - vC) * .35; } else vC = 0; }   // > 6 m/s = dipindah (ganti shot), bukan berjalan
       else if (lastT !== null && Math.abs(t - lastT) >= .25) vS = 0;
+      if (!seq && t !== lastT) vC = 0;
+      if (!seq && t !== lastT) jarak = x * Math.sin(dir) + z * Math.cos(dir);   // lompat waktu: jarak dari posisi (sama seperti fase lama)
       vS += (v - vS) * .35; const vv = clamp(vS / 1.15);
       if (moving && vv < .08) stopT = t; moving = vv > .12;
       lastT = t; lp = { x, z };
       const ph = Math.PI * ((x * Math.sin(dir) + z * Math.cos(dir)) / stride);
       const tau = t - stopT, q = tau > 0 && tau < 1.2 ? Math.exp(-5 * tau) * Math.cos(13 * tau) : 0;
-      return { ph, vv, q, dir };
+      return { ph, vv, q, dir, v: vC, jarak };   // v (m/s) & jarak tempuh kumulatif: untuk siklus jalan CozyClay
     };
   }
-  root.YTChars3D = { make, tracker };
+  /* klip gerak (assets/gerak/<nama>.json dari tools/cozyclay/bake.mjs) → fungsi t (detik) → {x, z, yaw, ...sudut sendi, tangan:{handL, handR}};
+     frame diinterpolasi linear; di luar rentang ditahan di frame pertama/terakhir */
+  function clip(data) {
+    const F = data.f, n = F.length, cols = data.kolom, fps = data.fps || 24, tg = data.tangan || {};
+    const handAt = (side, f) => { let h; for (const [f0, v] of tg[side] || []) if (f >= f0) h = v; return h; };
+    return function (t) {
+      const u = clamp(t * fps, 0, n - 1), i = Math.min(n - 2, Math.floor(u)), k = u - i, a = F[i], b = F[i + 1] || a, K = {};
+      for (let j = 0; j < cols.length; j++) K[cols[j]] = a[j] + (b[j] - a[j]) * k;
+      K.tangan = { handL: handAt('handL', u), handR: handAt('handR', u) }; K.frame = u;
+      return K;
+    };
+  }
+  root.YTChars3D = { make, tracker, clip };
 })(typeof window !== 'undefined' ? window : globalThis);

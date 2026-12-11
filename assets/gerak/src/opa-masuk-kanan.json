@@ -1,0 +1,35 @@
+{
+ "nama": "opa-masuk-kanan",
+ "jenis": "sekali",
+ "jangkar": "akhir",
+ "catatan": "Opa masuk dari kanan-belakang layar (menyerong 31°, wajah tetap terlihat), berhenti di titik pijak, badan berputar menghadap kamera.",
+ "spec": {
+  "schema": "cozyclay.motion-spec.v1",
+  "fps": 24,
+  "frames": "auto",
+  "use": [
+   {
+    "skill": "standIdle",
+    "f0": 0,
+    "args": {
+     "at": [
+      1.0,
+      -1.66
+     ],
+     "heading": -31
+    }
+   },
+   {
+    "skill": "walkTo",
+    "f0": 4,
+    "args": {
+     "to": [
+      0,
+      0
+     ],
+     "arrive": 86
+    }
+   }
+  ]
+ }
+}
