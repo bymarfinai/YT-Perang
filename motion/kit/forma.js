@@ -497,6 +497,10 @@ function hiasTanker(isi, o, rnd) { hiasEkor(isi, [[-.3, 5.2, -21.3], [.3, 12.7, 
 function hiasPenumpang(isi, o, rnd) { hiasEkor(isi, [[-.3, 4.1, -16.2], [.3, 9.2, -9.5]], [0, 5.4, -13.6], 3.4, .75, o.hias?.reg || `N${6100 + Math.floor(rnd() * 899)}C`); }
 function hiasPesawat(isi, o, rnd) { hiasEkor(isi, [[-.15, .5, -4.7], [.15, 1.45, -3.3]], [0, .85, -4.13], .5, .13, o.hias?.nomor || `42-${10000 + Math.floor(rnd() * 89999)}`, {tebal: .1}); }
 function hiasHeli(isi, o, rnd) { hiasEkor(isi, [[-.2, 2.1, -7.7], [.2, 4.0, -5.8]], [0, 2.9, -6.98], .58, .15, o.hias?.nomor || `66-${16000 + Math.floor(rnd() * 999)}`, {tebal: .1}); }
+/* hangar (kit-lingkungan): daun pintu geser r_daun0..5 di 3 rel; k 0 = tertutup, 1 = terbuka 18,4 m (daun 1–4 ditumpuk ke 0 / 5).
+   Panggil di kode frame (part baru ada setelah GLB termuat). */
+function bukaHangar(H, k) { const P = H.userData.parts || {}; [[1, -1], [2, -2], [3, 2], [4, 1]].forEach(([i, n]) => { const d = P['daun' + i]; if (!d) return;
+  if (d.userData.x0 === undefined) d.userData.x0 = d.position.x; d.position.x = d.userData.x0 + n * 4.6 * k; }); }
 const FORMA_HIAS = {'papan-permainan': hiasPapanMain, 'perabot-lemari-buku': hiasBuku, 'perabot-jam-dinding': hiasJam, 'perabot-telepon': hiasTelepon,
   'perabot-mesin-tik': hiasMesinTik, 'perabot-peta-dinding': hiasPetaDinding, 'perabot-papan-tulis': hiasPapanTulis, 'perabot-arsip': hiasArsip, 'perabot-radio': hiasRadio,
   'perabot-meja-kantor': hiasMejaKantor, 'perabot-meja-rapat': hiasMejaRapat, 'perabot-karpet': hiasKarpet,

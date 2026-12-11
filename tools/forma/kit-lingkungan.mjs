@@ -189,12 +189,16 @@ function hangar() {
   const Xw = 15, Y = 18, Hw = 4.5, Rb = 17, zc = Hw - Math.sqrt(Rb * Rb - Xw * Xw), arc = (r, n = 40) => { const a0 = Math.acos(Xw / Rb), out = []; for (let i = 0; i <= n; i++) { const a = a0 + (Math.PI - 2 * a0) * i / n; out.push([r * Math.cos(a), zc + r * Math.sin(a)]); } return out; };
   const atasZ = zc + Rb;
   L.push(`lantai = box(31,37,0.3) | move(0,0,0.15) | ${BETON}`);
-  L.push(`dinding = box(${2 * Xw},${2 * Y},${Hw}) | move(0,0,${f(.3 + Hw / 2)}) | ${DIND}`);
+  // muka pintu di +y (= arah −z di engine, menghadap apron); badan berongga supaya jet bisa keluar-masuk
+  const dw = 4.6, dh = 7.0, yd = Y + .15, BUKA = `box(${f(4 * dw)},1.2,${dh}) | move(0,${Y},${f(.3 + dh / 2)})`;
+  L.push(`dinding = box(${2 * Xw},${2 * Y},${Hw}) | cut(box(${f(2 * Xw - .4)},${f(2 * Y - .4)},${f(Hw + 2)})) | move(0,0,${f(.3 + Hw / 2)}) | cut(${BUKA}) | ${DIND}`);
   L.push(`lis = ${lisX(Xw + .012, -Y, Y, deret(.6, Hw + .1, 14))} | ${mt('trim', '#8e8470', .85)}`);
   // atap busur: pita lengkung diekstrusi di y
   const luar = arc(Rb + .25), dalam = arc(Rb).reverse();
   L.push(`atap = extrude2d(${pts2([...luar, ...dalam].map(([x, z]) => [x, z]))}, z0=${f(-Y - .4)}, z1=${f(Y + .4)}) | rot(90,0,0) | move(0,0,0.3) | ${ATAP}`);
-  L.push(`gable = extrude2d(${pts2([[-Xw, Hw], ...arc(Rb).map(([x, z]) => [x, z])].concat([[Xw, Hw]]))}, z0=${f(-Y)}, z1=${f(Y)}) | rot(90,0,0) | move(0,0,0.3) | ${DIND}`);
+  const GB = pts2([[-Xw, Hw], ...arc(Rb).map(([x, z]) => [x, z])].concat([[Xw, Hw]]));
+  const GBP = pts2([[-2 * dw, Hw], [-2 * dw, dh], [2 * dw, dh], [2 * dw, Hw], ...arc(Rb)]);   // tympanum depan berlekuk pintu
+  L.push(`gable = extrude2d(${GBP}, z0=${f(-Y)}, z1=${f(-Y + .25)}) | add(extrude2d(${GB}, z0=${f(Y - .25)}, z1=${f(Y)})) | rot(90,0,0) | move(0,0,0.3) | ${DIND}`);
   // 13 rusuk lengkung
   const rus = arc(Rb + .3, 36).map(([x, z]) => [x, 0, z + .3]);
   deret(-Y, Y, 13).forEach((y, i) => L.push(`rusuk${i} = tube(${pl(rus.map(([x, , z]) => [x, y, z]))}, r=0.09) | ${RUSUK}`));
@@ -203,18 +207,18 @@ function hangar() {
   [-1, 1].forEach((s, k) => { const ys = deret(-Y + 2, Y - 2, 12);
     L.push(`jendela${k} = ${multi('box(0.06,1.6,1.0)', ys.map(y => [s * (Xw + .02), y, 3.6]))} | ${KACA}`);
     L.push(`jendela_bingkai${k} = ${multi('box(0.08,1.75,0.08)', ys.flatMap(y => [[s * (Xw + .04), y, 3.06], [s * (Xw + .04), y, 4.14]]))} | add(${multi('box(0.08,0.07,1.0)', ys.flatMap(y => [[s * (Xw + .04), y - .84, 3.6], [s * (Xw + .04), y + .84, 3.6], [s * (Xw + .04), y, 3.6]]))}) | ${PALANG}`); });
-  // muka depan (-y): 6 daun pintu geser + palang X, rel, balok kepala
-  const dw = 4.6, dh = 7.0, yd = -Y - .15;
-  deret(-2.5 * dw, 2.5 * dw, 6).forEach((x, i) => { const o = i % 2 ? .12 : 0;
-    L.push(`pintu${i} = box(${f(dw - .05)},0.12,${dh}) | move(${f(x)},${f(yd - o)},${f(.3 + dh / 2)}) | ${PINTU}`);
+  // 6 daun pintu geser di 3 rel bertingkat (r_daun0..5): daun 1–4 bisa ditumpuk ke daun 0 / 5 → bukaan 4 daun (18,4 m)
+  const lapis = [.12, .26, .40, .40, .26, .12];
+  deret(-2.5 * dw, 2.5 * dw, 6).forEach((x, i) => { const y = yd + lapis[i];
+    L.push(`r_daun${i}_panel = box(${f(dw - .05)},0.12,${dh}) | move(${f(x)},${f(y)},${f(.3 + dh / 2)}) | ${PINTU}`);
     const dg = Math.atan2(dh - .3, dw - .3) * 180 / Math.PI, dl = Math.hypot(dw - .3, dh - .3);
-    L.push(`pintu${i}_rangka = box(${f(dw - .05)},0.06,${dh}) | cut(box(${f(dw - .35)},0.2,${f(dh - .3)})) | add(box(${f(dw - .1)},0.06,0.15) | move(0,0,0)) | add(box(${f(dl)},0.05,0.13) | rot(0,${f(-dg)},0)) | add(box(${f(dl)},0.05,0.13) | rot(0,${f(dg)},0)) | move(${f(x)},${f(yd - o - .08)},${f(.3 + dh / 2)}) | ${PALANG}`); });
-  L.push(`rel = box(${f(6 * dw + 1)},0.3,0.25) | move(0,${f(yd - .1)},${f(.3 + dh + .15)}) | add(box(${f(6 * dw + 1)},0.25,0.15) | move(0,${f(yd - .05)},0.35)) | ${BESI}`);
-  L.push(`balok_kepala = box(${2 * Xw},0.4,0.8) | move(0,${f(-Y - .15)},${f(.3 + dh + .65)}) | ${KAYU}`);
+    L.push(`r_daun${i}_rangka = box(${f(dw - .05)},0.06,${dh}) | cut(box(${f(dw - .35)},0.2,${f(dh - .3)})) | add(box(${f(dw - .1)},0.06,0.15) | move(0,0,0)) | add(box(${f(dl)},0.05,0.13) | rot(0,${f(-dg)},0)) | add(box(${f(dl)},0.05,0.13) | rot(0,${f(dg)},0)) | move(${f(x)},${f(y + .08)},${f(.3 + dh / 2)}) | ${PALANG}`); });
+  L.push(`rel = box(${f(6 * dw + 1)},0.5,0.25) | move(0,${f(yd + .26)},${f(.3 + dh + .15)}) | add(box(${f(6 * dw + 1)},0.45,0.08) | move(0,${f(yd + .26)},0.34)) | ${BESI}`);
+  L.push(`balok_kepala = box(${2 * Xw},0.4,0.8) | move(0,${f(Y + .15)},${f(.3 + dh + .65)}) | ${KAYU}`);
   // jendela kipas 7 panel di tympanum depan
   const zf = .3 + dh + 1.1, fw = 2.3;
-  L.push(`kipas = ${multi(`box(${f(fw - .1)},0.08,2.0)`, deret(-3 * fw, 3 * fw, 7).map(x => [x, -Y - .05, zf + 1.0 + (1 - Math.abs(x) / (3.6 * fw)) * 1.2]))} | ${KACA}`);
-  L.push(`kipas_bingkai = ${multi(`box(${f(fw)},0.1,2.15) | cut(box(${f(fw - .15)},0.3,2.0))`, deret(-3 * fw, 3 * fw, 7).map(x => [x, -Y - .07, zf + 1.0 + (1 - Math.abs(x) / (3.6 * fw)) * 1.2]))} | ${PALANG}`);
+  L.push(`kipas = ${multi(`box(${f(fw - .1)},0.08,2.0)`, deret(-3 * fw, 3 * fw, 7).map(x => [x, Y + .05, zf + 1.0 + (1 - Math.abs(x) / (3.6 * fw)) * 1.2]))} | ${KACA}`);
+  L.push(`kipas_bingkai = ${multi(`box(${f(fw)},0.1,2.15) | cut(box(${f(fw - .15)},0.3,2.0))`, deret(-3 * fw, 3 * fw, 7).map(x => [x, Y + .07, zf + 1.0 + (1 - Math.abs(x) / (3.6 * fw)) * 1.2]))} | ${PALANG}`);
   // pintu orang di sisi + ventilator bubungan
   L.push(`pintu_orang = box(0.08,1.0,2.1) | move(${f(Xw + .03)},${f(Y - 3)},1.35) | ${PINTU}`);
   L.push(`ventilator = ${multi('cyl(0.5,1.2,segs=16)', [[0, -8, atasZ + .9], [0, 8, atasZ + .9]])} | add(${multi('cone(0.9,0.1,0.5,segs=16)', [[0, -8, atasZ + 1.7], [0, 8, atasZ + 1.7]])}) | ${RUSUK}`);

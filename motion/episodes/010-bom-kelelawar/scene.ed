@@ -306,7 +306,7 @@ EP = {meja: new Set(['ide', 'atap', 'setuju', 'analogi', 'xray', 'batal', 'tutup
   dunia(t, nama) { const g = DI_GURUN.has(nama); LG.grup.visible = GURUN.visible = g; PRAKTIK.visible = nama === 'surat'; TANAH = g ? LG.h : (x, z) => 0;
     LG.apiM.uniforms.uT.value = t; JARING.forEach(j => { j.visible = false; }); LAMPU_GUA.intensity = 0; LAMPU_GUA.position.set(...GUAp(-2, 8, 16));
     if (!g) return;
-    LAMPU_H.intensity = nama === 'tabung' || nama === 'lepas' ? 2 : 0;
+    LAMPU_H.intensity = nama === 'tabung' || nama === 'lepas' ? 2 : 0; bukaHangar(HANGAR, 1);
     /* api pangkalan */
     API.forEach((f, i) => { const k = apiK(i, t, nama); f.visible = k > .01; f.scale.setScalar(Math.max(.01, k)); });
     semburAsap(ASAP_B, t, (tb, i) => { const j = i % API.length, k = apiK(j, tb, nama); if (k < .1) return null; const f = API[j].position; return [f.x + (hash(i) - .5) * 3, f.y + 4 * k, f.z]; }, {umur: 5, naik: 3.2, sebar: 6, ukuran: 9, alfa: .5, angin: [1.2, -.6]});
