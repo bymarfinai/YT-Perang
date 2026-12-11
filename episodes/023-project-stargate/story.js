@@ -2,6 +2,7 @@
 // 023 — Project Stargate: two decades of US "psychic spies" (c. 1978–1995).
 //@@SET
 window.HOST3D=true;   // Opa 3D (STANDAR 819) — harus DI DALAM //@@SET, baris di luar bagian dibuang saat build
+window.OPA_KELUAR=true;   // penutup: setelah narasi selesai Opa berjalan keluar frame (bukan hilang)
 window.GERAK_CC=true;   // gerak tokoh CozyClay (assets/gerak, tools/cozyclay): jalan, diam, transisi gestur, aksi — harus DI DALAM //@@SET
 const NOTXT=()=>{const g=new THREE.Group();g.userData.noFit=1;return g}; /* teks dibuang demi layar bersih */
 const boxPts=(...os)=>{const b=new THREE.Box3();os.forEach(o=>{o.updateMatrixWorld(true);b.expandByObject(o)});const o=[];for(const x of [b.min.x,b.max.x])for(const y of [b.min.y,b.max.y])for(const z of [b.min.z,b.max.z])o.push(V(x,y,z));return o};

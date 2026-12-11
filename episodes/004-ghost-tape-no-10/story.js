@@ -1,6 +1,7 @@
 // 004 — Ghost Tape No. 10 (Operation Wandering Soul). Night jungle, psyops tent, village shrine, museum.
 //@@SET
 window.HOST3D=true;   // Opa 3D (STANDAR 819) — harus DI DALAM //@@SET, baris di luar bagian dibuang saat build
+window.OPA_KELUAR=true;   // penutup: setelah narasi selesai Opa berjalan keluar frame (bukan hilang)
 window.GERAK_CC=true;   // gerak tokoh CozyClay (assets/gerak, tools/cozyclay): jalan, diam, transisi gestur, aksi — harus DI DALAM //@@SET
 const NOTXT=()=>{const g=new THREE.Group();g.userData.noFit=1;return g}; /* [uji] teks dibuang demi layar bersih */
 CINE={light:{sun:1.3,hemi:.6,fill:.8,el:[12,24],exp:1.0},bloom:{amt:.4,th:1.05},grade:{split:.5,warm:.4,grain:.05,ca:.003,con:.3},softFx:true,fog:{k:1.4,cool:.4},flash:'#ffe2b0',noHookFlash:true};

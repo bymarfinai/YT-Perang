@@ -821,7 +821,12 @@ function hostDo(t,shS,on,st,cont,hp=[2.7,9.0]){host.visible=on;hostShadow.visibl
     if(since<.6)bob+=since<.09?since/.09*8:8*Math.exp(-(since-.09)*8)*Math.cos((since-.09)*20);   // squash down before the gesture, spring back
     if(dt<2.2)wind+=1.7*Math.exp(-dt*2.8)*Math.sin(dt*10+.5)}                                          // scarf/coat keep swinging after pop / gesture
   const talk=speaking(t)?+(.25+.75*Math.abs(Math.sin(t*15.7))).toFixed(1):0;
-  if(window.HOST3D){if(!window.__H3){window.__H3=char3D('host',1.95);scene.add(window.__H3)}const H=window.__H3;host.material.visible=false;H.visible=true;H.scale.setScalar(host.scale.y);putC3(H,hp[0],hp[1],{...pose,talk,blink:blinkAt(t+1.7),wind:+wind.toFixed(2)},t,hy,true);billboardY(host);return}
+  if(window.HOST3D){if(!window.__H3){window.__H3=char3D('host',1.95);scene.add(window.__H3)}const H=window.__H3;host.material.visible=false;H.visible=true;H.scale.setScalar(host.scale.y);
+    // OPA_KELUAR (per episode, //@@SET): setelah narasi selesai Opa berjalan keluar frame lewat tepi layar terdekat, menyerong ke kamera (wajah tetap terlihat)
+    const kk=window.OPA_KELUAR?t-(VOICE_END-.25):-1;if(kk>0){const tc=V(camera.position.x-hp[0],0,camera.position.z-hp[1]).normalize(),sd=V(hp[0],1.2,hp[1]).project(camera).x>=-.05?1:-1,
+      d=V(tc.z*sd*.88+tc.x*.47,0,-tc.x*sd*.88+tc.z*.47),v=1.15,jl=kk<.5?v*kk*kk:v*(kk-.25),x=hp[0]+d.x*jl,z=hp[1]+d.z*jl;
+      hostShadow.position.set(x+.12,hy+.08,z);putC3(H,x,z,{expr:pose.expr,talk,blink:blinkAt(t+1.7),wind:+wind.toFixed(2)},t,hy,true);host.position.set(x,hy,z);billboardY(host);return}
+    putC3(H,hp[0],hp[1],{...pose,talk,blink:blinkAt(t+1.7),wind:+wind.toFixed(2)},t,hy,true);billboardY(host);return}
   redraw(host,{...pose,talk,blink:blinkAt(t+1.7),bob:Math.round(bob),wind:+wind.toFixed(2)});billboardY(host)}
 // standard Opa camera at the origin pad (card=true leaves room for a card at HC)
 const HC=V(3.7,1.9,7.4);
