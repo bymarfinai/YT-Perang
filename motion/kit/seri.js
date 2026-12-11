@@ -157,14 +157,20 @@ const langkahCC = (c, v) => { const L = window.GERAK_LIB, sk = c.skala, vXB = v 
    Tiap "lari" gerak (sampai tokoh berhenti) panjang langkahnya disetel sedikit (±25%) supaya fase saat berhenti jatuh di posisi kaki sejajar
    (fase .08 / .60 klip jalan) → tokoh tidak membeku di tengah langkah lalu kakinya ditarik rapat mendadak. Lari yang belum selesai diintip ke depan. */
 const _LEWAT = [.08, .60], _jepret = x => { const n = Math.floor(x); let b = x, e = 9; for (const o of [_LEWAT[0] - 1, _LEWAT[1] - 1, ..._LEWAT, _LEWAT[0] + 1]) { const y = n + o; if (Math.abs(y - x) < e) { e = Math.abs(y - x); b = y; } } return b; };
-const faseCC = (pos, u0, t, sf) => { const H = .04, eps = 1e-4; let C = 0, raw = 0, done = 0, p = pos(u0), u = u0, inRun = false;
-  const sasar = () => raw < .15 ? C + raw : _jepret(C + raw), skala = tg => raw > 1e-9 ? (tg - C) / raw : 1;
-  while (u < t + 12) { const un = u < t && u + H > t ? t : u + H, q = pos(un), d = Math.hypot(q[0] - p[0], q[1] - p[1]);
-    if (d > eps * (un - u) / H) { inRun = true; const df = d / sf(d / (un - u)); raw += df; if (un <= t + 1e-9) done += df; }
-    else if (u >= t - 1e-9) break;                       /* lari yang sedang berjalan sudah berhenti (intip ke depan) */
-    else if (inRun) { C = sasar(); raw = done = 0; inRun = false; }   /* lari selesai sebelum t → fase berhenti di posisi kaki sejajar */
-    p = q; u = un; if (u >= t - 1e-9 && !inRun) break; }
-  return inRun ? C + done * skala(sasar()) : C; };
+const faseCC = (pos, u0, t, sf) => { const H = .04, eps = 1e-4, ZONA = 1.2; let C = 0, p = pos(u0), u = u0, R = [], henti = false;
+  /* grid tetap dari u0 (bukan dari t) → total lari sama persis di tiap frame. Koreksi ke fase kaki-sejajar disebar ke langkah 1,2 dtk
+     terakhir sebelum berhenti (sebanding jarak) → lari panjang tidak bergeser fase saat titik berhentinya baru terlihat. */
+  const tutup = upTo => { let raw = 0, z = 0, zD = 0, dn = 0; const uE = R.length ? R[R.length - 1][0] : 0;
+    for (const [uu, df] of R) { raw += df; const inZ = uu > uE - ZONA, part = uu + H <= upTo ? 1 : uu < upTo ? (upTo - uu) / H : 0; dn += df * part; if (inZ) { z += df; zD += df * part; } }
+    const D = raw < .15 ? 0 : _jepret(C + raw) - (C + raw); return {akhir: C + raw + D, kini: C + dn + (z > 1e-9 ? D * zD / z : 0)}; };
+  while (u < t + 12) { const un = u + H, q = pos(un), d = Math.hypot(q[0] - p[0], q[1] - p[1]);
+    if (d > eps) R.push([u, d / sf(d / H)]);
+    else if (u >= t) { henti = true; break; }                /* lari yang sedang berjalan berhenti di depan (intip) */
+    else if (R.length) { C = tutup(1e9).akhir; R = []; }      /* lari selesai sebelum t → fase berhenti di posisi kaki sejajar */
+    p = q; u = un; if (u >= t && !R.length) break; }
+  if (!R.length) return C;
+  if (henti) return tutup(t).kini;
+  let dn = 0; for (const [uu, df] of R) dn += df * (uu + H <= t ? 1 : uu < t ? (t - uu) / H : 0); return C + dn; };   /* belum berhenti dalam 12 dtk: tanpa koreksi */
 /* kecepatan untuk campuran jalan ↔ diam: rata-rata ±0,2 dtk → mulai & berhenti melangkah memudar ±0,4 dtk, bukan sekejap */
 const spRata = pos => t => { const a = pos(t - .2), b = pos(t + .2); return Math.hypot(b[0] - a[0], b[1] - a[1]) / .4; };
 const jalurF = (f, t, h, sf) => { const [x, z] = f(t), a = f(t - .03), b = f(t + .03), sp = Math.hypot(b[0] - a[0], b[1] - a[1]) / .06, spB = spRata(f)(t);
