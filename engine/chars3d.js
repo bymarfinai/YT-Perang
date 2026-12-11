@@ -199,8 +199,11 @@
         const G = m.gerak, L = LIB(), v = G.v || 0, vXB = v / C.skala, j = G.jarak || 0;
         const wW = smooth((v - .04) / .3), cF = L.jalanCepat ? smooth((vXB - 1.25) / .4) : 0;
         let Kw = null;
-        if (wW > 0) { Kw = cycAt(L.jalan, j / (L.jalan.panjang * C.skala)); if (cF > 0) Kw = mixK(Kw, cycAt(L.jalanCepat, j / (L.jalanCepat.panjang * C.skala)), cF);
-          const cL = L.lari ? smooth((vXB - 3.1) / .5) : 0; if (cL > 0) Kw = mixK(Kw, cycAt(L.lari, j / (L.lari.panjang * C.skala)), cL); }   // > ±3,1 m/s X Bot (tokoh kaki pendek: ±1,3 m/s dunia) → lari kecil (badan condong, lengan menekuk)
+        // G.fase (opsional, kit seri motion-format): fase langkah bersama hasil integrasi jarak / panjang langkah di kecepatan saat itu →
+        // jalan, jalan cepat & lari dicampur pada fase yang SAMA (ketiganya mulai di kontak kaki yang sama ±0,05), jadi kaki tidak tertukar saat tokoh mempercepat/melambat
+        const fJ = G.fase !== undefined ? G.fase : j / (L.jalan.panjang * C.skala), fC = G.fase !== undefined ? G.fase : L.jalanCepat && j / (L.jalanCepat.panjang * C.skala);
+        if (wW > 0) { Kw = cycAt(L.jalan, fJ); if (cF > 0) Kw = mixK(Kw, cycAt(L.jalanCepat, fC), cF);
+          const cL = L.lari ? smooth((vXB - 3.1) / .5) : 0; if (cL > 0) Kw = mixK(Kw, cycAt(L.lari, G.fase !== undefined ? G.fase : j / (L.lari.panjang * C.skala)), cL); }   // > ±3,1 m/s X Bot (tokoh kaki pendek: ±1,3 m/s dunia) → lari kecil (badan condong, lengan menekuk)
         const Kd = L.diam ? loopAt(L.diam, t + (G.seed || 0)) : null;
         K = Kw && Kd ? mixK(Kd, Kw, wW) : (Kw || Kd);
         const restA = a => !a || (a[0] < .55 && a[1] < .6), rest = restA(st.armL) && restA(st.armR) && !st.fwdL && !st.fwdR;

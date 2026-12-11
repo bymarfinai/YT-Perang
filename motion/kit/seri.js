@@ -122,43 +122,60 @@ const PANIK = {expr: 'shock', armL: [2.7, .5], armR: [2.7, .5], fwdL: 0, fwdR: 0
 const CC = () => !!window.GERAK_CC && !!(window.GERAK_LIB || {}).jalan;
 const _gS = (a, k) => { const x = Math.max(0, Math.min(1, k)) * (a.length - 1), i = Math.min(a.length - 2, Math.floor(x)); return a[i] + (a[i + 1] - a[i]) * (x - i); };
 const _gPick = (tg, from, hd, both) => both && tg[0] > 2 ? 'g-dua-naik' : tg[0] < from[0] - .3 ? 'g-turun' : hd === 'point' ? 'g-tunjuk' : tg[0] > 1.2 && tg[1] > 1.2 ? (hd === 'fist' ? 'g-kepal' : 'g-kepala') : 'g-buka';
+/* profil gestur hasil panggang kasar (rasio sudut: loncat −0,66→0,45 dalam 1 frame; g-dua-naik siku ±38 karena pembagi ≈ 0).
+   Dihaluskan sekali: dibatasi −0,12…1,12 (ancang-ancang & lewat kecil), perubahan ≤ 0,16 per sampel, 2× rata-rata 3 titik, ujung 0 → 1. */
+const _gHalus = a => { let v = a.map(x => Math.max(-.12, Math.min(1.12, x))); v[0] = 0; v[v.length - 1] = 1;
+  for (let i = 1; i < v.length; i++) v[i] = v[i - 1] + Math.max(-.16, Math.min(.16, v[i] - v[i - 1]));
+  for (let r = 0; r < 2; r++) v = v.map((x, i) => i === 0 || i === v.length - 1 ? x : (v[i - 1] + 2 * x + v[i + 1]) / 4);
+  const e = v[v.length - 1]; return v.map((x, i) => x + (1 - e) * i / (v.length - 1)); };
+const _gProf = P => P.__h || (P.__h = {bahu: _gHalus(P.profil.bahu), siku: _gHalus(P.profil.siku), badan: P.profil.badan, besar: P.profil.besar});
 const gesturCC = (A, B, dt) => { const L = window.GERAK_LIB, T = (p, s) => { const a = p['arm' + s] || [.12, .1]; return [a[0], a[1], p['fwd' + s] || 0]; }, tor = [0, 0, 0], o = Object.assign({}, B);
   const lomp = s => Math.max(...T(B, s).map((v, i) => Math.abs(v - T(A, s)[i]))) > .3, jL = lomp('L'), jR = lomp('R'), k0 = anticK(Math.min(1, dt / .42));
   for (const s of ['L', 'R']) { const fr = T(A, s), tg = T(B, s), hA = A['hand' + s], hB = B['hand' + s]; let v, h;
     const P = (s === 'L' ? jL : jR) ? L[_gPick(tg, fr, hB || 'mitt', jL && jR)] : null;
-    if (P && P.profil) { const besar = P.profil.besar || 1, mag = Math.abs(tg[0] - fr[0]) + .5 * Math.abs(tg[1] - fr[1]), amp = Math.min(1.2, mag / besar);
-      const dur = (P.f.length - 1) / 24 * Math.max(.75, Math.min(1.25, Math.sqrt(mag / besar))), k = dt / dur, pb = _gS(P.profil.bahu, k), pe = _gS(P.profil.siku, k);
+    if (P && P.profil) { const H = _gProf(P), besar = H.besar || 1, mag = Math.abs(tg[0] - fr[0]) + .5 * Math.abs(tg[1] - fr[1]), amp = Math.min(1.2, mag / besar);
+      const dur = (P.f.length - 1) / 24 * Math.max(.75, Math.min(1.25, Math.sqrt(mag / besar))), k = dt / dur, pb = _gS(H.bahu, k), pe = _gS(H.siku, k);
       v = [fr[0] + (tg[0] - fr[0]) * pb, fr[1] + (tg[1] - fr[1]) * pe, fr[2] + (tg[2] - fr[2]) * pb]; h = pb < .5 ? hA : hB;
       if (k < 1 && !(s === 'R' && jL)) { const sg = s === 'L' ? 1 : -1, b = P.profil.badan; tor[0] += _gS(b[0], k) * amp; tor[1] += sg * _gS(b[1], k) * amp; tor[2] += sg * _gS(b[2], k) * amp; } }
     else { v = fr.map((x, i) => x + (tg[i] - x) * k0); h = k0 < .3 ? hA : hB; }
     o['arm' + s] = [v[0], v[1]]; o['fwd' + s] = v[2]; if (h !== undefined) o['hand' + s] = h; else delete o['hand' + s]; }
   if (k0 < .3 && A.expr) o.expr = A.expr; return {pose: o, tor}; };
 const poseAt = (J, t) => { let i = -1; for (let k = 0; k < J.length; k++) if (t >= J[k][0]) i = k; if (i <= 0) return {pose: J[0][1], since: i < 0 ? 0 : t - J[0][0]};
-  if (CC()) { const g = gesturCC(J[i - 1][1], J[i][1], t - J[i][0]); return {pose: g.pose, since: t - J[i][0], tor: g.tor}; }
+  if (CC()) { const A = i > 1 ? poseAt(J.slice(0, i), J[i][0]).pose : J[0][1];   /* mulai dari pose SAAT ITU (transisi sebelumnya bisa belum selesai) → tidak meloncat */
+    const g = gesturCC(A, J[i][1], t - J[i][0]); return {pose: g.pose, since: t - J[i][0], tor: g.tor}; }
   const u = (t - J[i][0]) / .42; return {pose: u >= 1 ? J[i][1] : lerpPose(J[i - 1][1], J[i][1], anticK(u)), since: t - J[i][0]}; };
 /* jalur: P = [[t, x, z], …] atau fungsi t → [x, z] (lintasan yang dihitung episode; fase langkah dari jarak tempuh yang diintegrasi).
    Mode lama (tanpa GERAK_CC) memperlakukan lintasan fungsi seperti dulu: tanpa langkah. */
-const jalurF = (f, t, h) => { const [x, z] = f(t), a = f(t - .03), b = f(t + .03), sp = Math.hypot(b[0] - a[0], b[1] - a[1]) / .06;
+/* panjang langkah (m dunia) tokoh c di kecepatan v: campuran jalan / jalan cepat / lari persis seperti chars3d → fase bersama */
+const _sm = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+const langkahCC = (c, v) => { const L = window.GERAK_LIB, sk = c.skala, vXB = v / sk, cF = L['jalan-cepat'] ? _sm((vXB - 1.25) / .4) : 0, cL = L.lari ? _sm((vXB - 3.1) / .5) : 0;
+  let p = L.jalan.panjang * (1 - cF) + (cF ? L['jalan-cepat'].panjang * cF : 0); if (cL) p = p * (1 - cL) + L.lari.panjang * cL; return p * sk; };
+/* fase langkah (siklus) = ∫ jarak / langkah(v), langkah .04 dtk dari u0 sampai t; pos(u) → [x, z] */
+const faseCC = (pos, u0, t, sf) => { let f = 0, p = pos(u0); for (let u = u0 + .04; u < t + 1e-6; u += .04) { const q = pos(Math.min(u, t)), d = Math.hypot(q[0] - p[0], q[1] - p[1]); if (d > 1e-6) f += d / sf(d / .04); p = q; } return f; };
+const jalurF = (f, t, h, sf) => { const [x, z] = f(t), a = f(t - .03), b = f(t + .03), sp = Math.hypot(b[0] - a[0], b[1] - a[1]) / .06;
   let dist = 0, u0 = Math.max(0, t - 12), p = f(u0); for (let u = u0 + .04; u < t; u += .04) { const q = f(u); dist += Math.hypot(q[0] - p[0], q[1] - p[1]); p = q; } dist += Math.hypot(x - p[0], z - p[1]);
-  const cc = CC(), sk = h / 1.9; return {x, z, ph: cc ? Math.PI * dist / (.52 * sk) : 0, vv: cc ? Math.min(1, sp / (1.15 * sk)) : 0, q: 0, dir: sp > 1e-3 ? Math.atan2(b[0] - a[0], b[1] - a[1]) : 0, sp: cc ? sp : 0, dist}; };
-const jalur = (P, t, h) => { if (typeof P === 'function') return jalurF(P, t, h); const ez = k => k * k * (3 - 2 * k), pos = tt => { if (tt <= P[0][0]) return [P[0][1], P[0][2], 0];
+  const cc = CC(), sk = h / 1.9; return {x, z, ph: cc ? Math.PI * dist / (.52 * sk) : 0, vv: cc ? Math.min(1, sp / (1.15 * sk)) : 0, q: 0, dir: sp > 1e-3 ? Math.atan2(b[0] - a[0], b[1] - a[1]) : 0, sp: cc ? sp : 0, dist,
+    fase: cc && sf ? faseCC(f, u0, t, sf) : undefined}; };
+const jalur = (P, t, h, sf) => { if (typeof P === 'function') return jalurF(P, t, h, sf); const ez = k => k * k * (3 - 2 * k), pos = tt => { if (tt <= P[0][0]) return [P[0][1], P[0][2], 0];
     let d = 0; for (let i = 0; i < P.length - 1; i++) { const [t0, x0, z0] = P[i], [t1, x1, z1] = P[i + 1], L = Math.hypot(x1 - x0, z1 - z0);
       if (tt < t1) { const k = ez((tt - t0) / (t1 - t0)); return [x0 + (x1 - x0) * k, z0 + (z1 - z0) * k, d + L * k]; } d += L; }
     const q = P[P.length - 1]; return [q[1], q[2], d]; };
   const [x, z, dist] = pos(t), a = pos(t - .03), b = pos(t + .03), sp = Math.hypot(b[0] - a[0], b[1] - a[1]) / .06, sk = h / 1.9;
   let dir = 0, stop = -9; for (let i = 0; i < P.length - 1; i++) { const dx = P[i + 1][1] - P[i][1], dz = P[i + 1][2] - P[i][2]; if (Math.hypot(dx, dz) > 1e-5) { if (t >= P[i][0]) dir = Math.atan2(dx, dz); if (t >= P[i + 1][0]) stop = P[i + 1][0]; } }
   const tau = t - stop, q = tau > 0 && tau < 1.2 ? Math.exp(-5 * tau) * Math.cos(13 * tau) : 0;
-  return {x, z, ph: Math.PI * dist / (.52 * sk), vv: Math.min(1, sp / (1.15 * sk)), q, dir, sp, dist}; };
+  const tA = P[0][0], tZ = P[P.length - 1][0], gerakP = P.some(q => q[1] !== P[0][1] || q[2] !== P[0][2]);
+  return {x, z, ph: Math.PI * dist / (.52 * sk), vv: Math.min(1, sp / (1.15 * sk)), q, dir, sp, dist,
+    fase: sf && gerakP ? faseCC(u => pos(u), tA, Math.max(tA, Math.min(t, tZ)), sf) : sf ? 0 : undefined}; };
 const kedip = t => { const per = 1.4, k = t % per, i = Math.floor(t / per), off = ((Math.sin(i * 12.9898) * 43758.5453 % 1) + 1) % 1 * .9; return Math.abs(k - off) < .035; };
 const bicara = t => KT.some(k => t >= k.t0 && t <= (k.t1 || k.t0 + .3)) ? +(.25 + .75 * Math.abs(Math.sin(t * 15.7))).toFixed(1) : 0;
-const pasang = (c, y, P, J, t, o = {}) => { const m = jalur(P, t, c.h), camY = Math.atan2(cam.position.x - m.x, cam.position.z - m.z);
+const pasang = (c, y, P, J, t, o = {}) => { const m = jalur(P, t, c.h, CC() && c.skala ? v => langkahCC(c, v) : null), camY = Math.atan2(cam.position.x - m.x, cam.position.z - m.z);
   const face = o.face !== undefined ? o.face : camY + (o.belok || 0); let d = m.dir - face; d = Math.atan2(Math.sin(d), Math.cos(d));
   const yaw = face + Math.max(-.62, Math.min(.62, d)) * Math.min(1, m.vv * 1.4);
   const {pose, since, tor} = poseAt(J, t); let wind = Math.sin(t * 1.7) * .8; if (since < 2.2) wind += 1.7 * Math.exp(-since * 2.8) * Math.sin(since * 10 + .5);
   c.root.visible = true; c.root.position.set(m.x, y, m.z); c.root.rotation.y = yaw;
   c.pose({t, ph: m.ph, vv: m.vv, q: m.q, ant: o.ant ? o.ant(t) : 0, jongkok: o.jongkok ? o.jongkok(t) : 0, condong: (o.condong || 0) * m.vv, headYaw: Math.max(-.5, Math.min(.5, Math.atan2(Math.sin(camY - yaw), Math.cos(camY - yaw)) * .45)) + (o.lirik ? o.lirik(t) : 0),
     st: Object.assign({blink: kedip(t + m.x * 7), talk: o.talk ? bicara(t) : 0, wind: +wind.toFixed(2)}, pose),
-    gerak: CC() ? {v: m.sp, jarak: m.dist, seed: c.seed || 0} : null, torsoAdd: tor || null});
+    gerak: CC() ? {v: m.sp, jarak: m.dist, fase: m.fase, seed: c.seed || 0} : null, torsoAdd: tor || null});
   c.root.updateMatrixWorld(true); return m; };
 /* aksi badan penuh dari klip CozyClay (duduk, duduk-tulis, angkat, gali, tiarap, …) di titik pijak (x, z), mulai t0.
    'sekali' ditahan di pose akhir, 'diam'/'siklus' diulang; nama berakhiran '<' diputar mundur ('duduk<' = berdiri).
