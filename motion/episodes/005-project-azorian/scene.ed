@@ -31,7 +31,7 @@ const ombakH = (x, z, t) => OMB.reduce((s, [a, b, A, k]) => s + A * Math.sin((a 
 
 /* Hughes Glomar Explorer (Forma kapal-tambang, 1:1, sarat 9,5 m) + kapal pengawas Soviet (kapal-kargo diperkecil, tanpa bendera) */
 const EXPLORER = formaAktor('kapal-tambang', {induk: LAUT_ATAS, benih: 22, kotor: .25, halus: 14, lampu: .5});
-const PENGAWAS = formaAktor('kapal-kargo', {induk: LAUT_ATAS, s: .42, benih: 7, kotor: 3, halus: 14, lampu: .5});
+const PENGAWAS = formaAktor('kapal-kargo', {induk: LAUT_ATAS, s: .42, benih: 7, hias: {nama: 'СБ-10'}, kotor: 3, halus: 14, lampu: .5});
 const POS_PG = [-150, -235], YAW_PG = 2.2;
 function aturKapal(t, adaPengawas) {
   const lim = (o, x, z, yaw, d, Lh) => { const h0 = ombakH(x, z, t), hf = ombakH(x + Math.sin(yaw) * Lh * .6, z + Math.cos(yaw) * Lh * .6, t), hs = ombakH(x + Math.cos(yaw) * 8, z - Math.sin(yaw) * 8, t);

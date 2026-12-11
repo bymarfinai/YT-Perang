@@ -215,7 +215,14 @@ Jalankan satu episode, minta persetujuan user, baru lanjut ke episode berikutnya
 - **Perabot detail ulang** (`P_DETAIL` di `tools/forma/kit-ruang.mjs`): telepon meja 40-an, radio nisan, kursi kayu berbilah, lampu bankir, meja kantor berlaci,
   sofa chesterfield, mesin tik bertuts bulat + keranjang huruf, papan tulis + kapur/penghapus, arsip + bingkai label. Posisi permukaan bertulisan dikunci ke FORMA_HIAS.
 - Lembar uji: `GLB_UJI=motion/pustaka/glb-hias.txt UJI_JS=motion/pustaka/uji-hias.js motion/tools/uji-aset.sh 002-ghost-army forma`.
-- Belum: huruf patung Kryptos (008) masih acak (teks sandi asli perlu sumber yang pasti), nama/garis muat kapal, nomor ekor pesawat.
+- Kapal & pesawat (lanjutan): `hiasTempel` di `motion/kit/forma.js` = stiker yang ditembak (raycast) ke permukaan di dalam kotak lambung/sirip,
+  jadi menempel di haluan melengkung & sirip miring. Catatan: `formaDandani` menggabung mesh per material → nama bagian GLB (hull, fin) hilang,
+  maka sasaran dipilih lewat kotak koordinat aset, bukan nama. Isi: draft marks (kaki tiap 2 ft; metrik "4M" untuk kapal selam & ekranoplan),
+  nama kapal haluan + buritan (kargo: nama fiktif acak; Glomar: HUGHES GLOMAR EXPLORER; roro: nama fiktif), nomor haluan kapal patroli,
+  nomor ekor: SR-71 merah 179xx, F-117 "HO" + nomor abu low-vis, U-2 56-66xx, tanker, pesawat penumpang (registrasi N…C), pesawat & heli.
+  Tanpa tulisan negara/lambang (sesuai catatan naskah). Isi khusus episode lewat o.hias: 005 pengawas Soviet `{nama: 'СБ-10'}`,
+  009 jet yang jatuh di Serbia `{nomor: '82-806'}`, 021 pesawat dermaga `{reg: '75913'}`. Lembar uji: motion/pustaka/uji-hias-kendaraan.js.
+- Belum: huruf patung Kryptos (008) masih acak (teks sandi asli perlu sumber yang pasti); kapal es Habakkuk & bom luncur tanpa tulisan.
 
 ## 7. Pustaka aset (rencana)
 

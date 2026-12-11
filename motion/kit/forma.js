@@ -415,8 +415,92 @@ function hiasKarpet(isi, o, rnd) { const t = HIAS_TEX(1300, 900, (x, W, H) => { 
     [[1, 1], [-1, 1], [1, -1], [-1, -1]].forEach(([a, b]) => { x.save(); x.translate(W / 2 + a * (W / 2 - 230), H / 2 + b * (H / 2 - 200)); x.fillStyle = '#1E2A4A'; x.beginPath(); x.moveTo(-a * 100, 0); x.quadraticCurveTo(0, 0, 0, -b * 90); x.lineTo(a * 40, b * 40); x.closePath(); x.fill(); x.restore(); });
     for (let k = 0; k < 2600; k++) { x.fillStyle = `rgba(${r() < .5 ? '255,230,190' : '20,10,10'},${r() * .06})`; x.fillRect(r() * W, r() * H, 2 + r() * 6, 1 + r() * 2); } });
   hiasStiker(isi, t, 2.6, 1.8, [0, .0192, 0], {atas: true, kasar: .98, redup: .9}); }
+/* --- TEMPEL: stiker yang mengikuti lekuk permukaan (lambung kapal, sirip pesawat). Tiap titik grid ditembak (raycast) ke mesh bernama o.nama,
+   jadi tulisan menempel di haluan yang melengkung / sirip yang miring. o.c = titik tengah, o.arah = arah tembak (dari luar ke permukaan),
+   o.kotak = [[min],[max]] daerah permukaan sasaran (koordinat aset), o.ikut = arahkan ulang tegak lurus permukaan, o.tex = tekstur atau fungsi(terang) → tekstur (terang = permukaan terang → tulisan gelap). --- */
+function hiasTempel(isi, o) {
+  isi.updateWorldMatrix(true, true); const sasaran = []; isi.traverse(m => { if (m.isMesh && m.name !== 'hias' && m.name !== 'skyglass') sasaran.push(m); });
+  const K = new THREE.Box3(new THREE.Vector3(...o.kotak[0]), new THREE.Vector3(...o.kotak[1]));   // hanya kena yang di dalam kotak ini (lambung / sirip): GLB digabung per material, nama bagian hilang
+  const Wi = isi.matrixWorld, inv = Wi.clone().invert(), rc = new THREE.Raycaster(), jauh = o.jauh ?? 60;
+  const tembak = (p, d) => { const a = p.clone().addScaledVector(d, -jauh).applyMatrix4(Wi); rc.set(a, d.clone().transformDirection(Wi)); rc.far = 1e9;
+    for (const h of rc.intersectObjects(sasaran, false)) { const q = h.point.clone().applyMatrix4(inv); if (K.containsPoint(q)) return {p: q, h}; } return null; };
+  let d = new THREE.Vector3(...o.arah).normalize(), C = new THREE.Vector3(...o.c); const h0 = tembak(C, d); if (!h0) return null;
+  if (o.ikut && h0.h.face) { const n = h0.h.face.normal.clone().transformDirection(h0.h.object.matrixWorld).transformDirection(inv); if (n.dot(d) > 0) n.negate(); d = n.negate(); C = h0.p; }
+  let terang = false; { const ob = h0.h.object, mt = Array.isArray(ob.material) ? ob.material[h0.h.face?.materialIndex || 0] : ob.material, c = (mt?.color || new THREE.Color(1, 1, 1)).clone(), va = ob.geometry.attributes.color;
+    if (va && h0.h.face) c.multiply(new THREE.Color(va.getX(h0.h.face.a), va.getY(h0.h.face.a), va.getZ(h0.h.face.a))); terang = .2126 * c.r + .7152 * c.g + .0722 * c.b > .16; }
+  const R = new THREE.Vector3().crossVectors(d, new THREE.Vector3(...(o.atas || [0, 1, 0]))).normalize(), U = new THREE.Vector3().crossVectors(R, d).normalize();
+  const nx = o.seg?.[0] ?? 24, ny = o.seg?.[1] ?? 6, eps = o.eps ?? Math.max(o.w, o.h) * .002, pos = [], uv = [], ok = [], idx = [];
+  for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) { const P = C.clone().addScaledVector(R, (i / nx - .5) * o.w).addScaledVector(U, (j / ny - .5) * o.h), r = tembak(P, d);
+    const q = r ? r.p.addScaledVector(d, -eps) : P; pos.push(q.x, q.y, q.z); uv.push(i / nx, j / ny); ok.push(!!r); }
+  const k = (i, j) => j * (nx + 1) + i;
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const a = k(i, j), b = k(i + 1, j), c = k(i + 1, j + 1), e = k(i, j + 1); if (ok[a] && ok[b] && ok[c] && ok[e]) idx.push(a, b, c, a, c, e); }
+  if (!idx.length) return null;
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
+  const tex = typeof o.tex === 'function' ? o.tex(terang) : o.tex;
+  const m = new THREE.MeshStandardMaterial({map: tex, transparent: true, alphaTest: .03, roughness: o.kasar ?? .8, metalness: 0, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, side: THREE.DoubleSide});
+  if (o.redup) m.color.setScalar(o.redup); if (typeof kabutkan === 'function') kabutkan(m);
+  const s = new THREE.Mesh(g, m); s.receiveShadow = true; s.name = 'hias'; isi.add(s); return s; }
+/* tulisan satu/dua baris di kanvas transparan (nama kapal, nomor ekor); aus sedikit */
+function texTulisan(baris, o = {}) { const W = o.wpx || 1024, H = Math.max(32, Math.round(W * o.h / o.w));
+  return HIAS_TEX(W, H, (x) => { const F = HIAS_FONT(), r = rng(o.benih || 5); x.clearRect(0, 0, W, H); x.fillStyle = o.warna;
+    const bs = [].concat(baris), uk = o.uk || bs.map(() => 1), tot = uk.reduce((a, b) => a + b, 0); let y = 0;
+    bs.forEach((t, i) => { const hb = H * uk[i] / tot; if (o.spasi) x.letterSpacing = `${Math.round(hb * o.spasi)}px`;
+      hiasTeks(x, t, W / 2, y + hb / 2, W * .96, hb * .8, p => o.font ? o.font(p) : `800 ${p}px '${F.s}'`); y += hb; });
+    x.letterSpacing = '0px'; x.globalCompositeOperation = 'destination-out';
+    for (let k = 0; k < W * H / (o.aus ?? 500); k++) { x.fillStyle = `rgba(0,0,0,${.15 + r() * .5})`; x.fillRect(r() * W, r() * H, 1 + r() * 3, 1 + r() * 2); }
+    x.globalCompositeOperation = 'source-over'; }); }
+/* tanda garis air (draft marks): angka setinggi 6 inci tiap 2 kaki (o.metrik: tiap 20 cm, "4M" di meter bulat, angka 10 cm) dari y0 sampai y1 */
+function texDraft(o) { const H = o.y1 - o.y0, Wp = 64, Hp = Math.min(4096, Math.round(Wp * H / o.w));
+  return HIAS_TEX(Wp, Hp, (x) => { const F = HIAS_FONT(); x.clearRect(0, 0, Wp, Hp); x.fillStyle = o.warna; x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+    const py = y => (o.y1 - y) / H * Hp;
+    if (o.metrik) { for (let dm = Math.ceil(o.y0 / .2) * 2; dm * .1 <= o.y1 - .1; dm += 2) { const y = dm * .1, hg = (py(y) - py(y + .1)), m = dm % 10 === 0;
+        x.font = `700 ${hg * 1.36}px '${F.s}'`; x.fillText(m ? `${dm / 10}M` : String(dm % 10), Wp / 2, py(y)); } }
+    else for (let ft = Math.ceil(o.y0 / .3048 / 2) * 2; ft * .3048 <= o.y1 - .16; ft += 2) { const y = ft * .3048, hg = py(y) - py(y + .1524);
+      x.font = `700 ${hg * 1.36}px '${F.s}'`; x.fillText(String(ft), Wp / 2, py(y)); } }); }
+const HIAS_PUTIH = 'rgba(232,228,214,.92)', HIAS_HITAM = 'rgba(26,24,22,.9)';
+const hiasKontras = (terang) => terang ? HIAS_HITAM : HIAS_PUTIH;
+/* draft marks di haluan & buritan, kedua sisi */
+function hiasDraftKapal(isi, c) { const tex = t => texDraft({y0: c.y0, y1: c.y1, w: c.w, warna: hiasKontras(t), metrik: c.metrik});
+  for (const z of c.z) for (const sx of [1, -1]) hiasTempel(isi, {kotak: c.kotak, c: [sx * c.lebar, (c.y0 + c.y1) / 2, z], arah: [-sx, 0, 0], w: c.w, h: c.y1 - c.y0, seg: [2, Math.ceil((c.y1 - c.y0) * 3)], tex, kasar: .85}); }
+/* nama kapal di kedua sisi haluan (+ buritan bila c.buritan) */
+function hiasNamaKapal(isi, c, nama) { if (!nama) return; const tex = t => texTulisan(nama, {w: c.w, h: c.h, warna: c.warna || hiasKontras(t), spasi: .08, benih: nama.length});
+  for (const sx of [1, -1]) hiasTempel(isi, {kotak: c.kotak, c: [sx * c.lebar, c.y, c.z], arah: [-sx, 0, 0], w: c.w, h: c.h, seg: [28, 4], tex, kasar: .85});
+  if (c.buritan) { const b = c.buritan, nb = b.teks || nama, tb = t => texTulisan(nb, {w: b.w, h: b.h, warna: c.warna || hiasKontras(t), spasi: .08, benih: 9});
+    hiasTempel(isi, {kotak: c.kotak, c: [b.x || 0, b.y, b.z], arah: [0, 0, 1], w: b.w, h: b.h, seg: [24, 3], tex: tb, kasar: .85}); } }
+const HIAS_NAMA_KAPAL = ['MERIDIAN', 'SILVER BAY', 'NORTH CAPE', 'HALCYON', 'GREY HERON', 'ORIENT STAR', 'WESTWARD', 'CORMORANT', 'SEA PRINCE', 'HIGHLAND GLEN', 'MARGARET ANN', 'CLAN TRADER'];
+const hiasPilih = (rnd, a) => a[Math.floor(rnd() * a.length) % a.length];
+function hiasKargo(isi, o, rnd) { const H = o.hias || {}, N = [[-8.8, 0, -67.6], [8.8, 15, 70.8]];
+  hiasDraftKapal(isi, {kotak: N, lebar: 8.7, y0: .3, y1: 14.4, w: .9, z: [61, -57]});
+  hiasNamaKapal(isi, {kotak: N, lebar: 8.7, y: 13.3, z: 53, w: H.nama && H.nama.length < 7 ? 7 : 13, h: 1.25, buritan: {y: 12.9, z: -70, w: 8, h: 1}}, H.nama === undefined ? hiasPilih(rnd, HIAS_NAMA_KAPAL) : H.nama); }
+function hiasDazzle(isi) { hiasDraftKapal(isi, {kotak: [[-8.8, 0, -67.6], [8.8, 15, 70.8]], lebar: 8.7, y0: .3, y1: 14.4, w: .9, z: [61, -57]}); }
+function hiasTambang(isi, o) { const N = [[-17.6, 0, -94.6], [17.6, 17.8, 94.6]];
+  hiasDraftKapal(isi, {kotak: N, lebar: 17.5, y0: .4, y1: 17, w: 1.1, z: [84, -88]});
+  hiasNamaKapal(isi, {kotak: N, lebar: 17.5, y: 13.1, z: 58, w: 44, h: 2.1, buritan: {teks: 'GLOMAR EXPLORER', y: 13.6, z: -97, w: 24, h: 1.8}}, o.hias?.nama ?? 'HUGHES GLOMAR EXPLORER'); }
+function hiasSelam(isi, o) { hiasDraftKapal(isi, {kotak: [[-3.2, 0, -33.6], [3.2, 5.1, 33.6]], lebar: 2.9, y0: .4, y1: 4.9, w: .45, z: [26, -25], metrik: true}); }
+function hiasRoro(isi, o, rnd) { const N = [[-16.3, 0, -100.1], [16.3, 35.8, 99.9]];
+  hiasDraftKapal(isi, {kotak: N, lebar: 16.1, y0: .5, y1: 14, w: 1, z: [93, -95]});
+  hiasNamaKapal(isi, {kotak: N, lebar: 16.2, y: 25.5, z: 78, w: 30, h: 2.8}, o.hias?.nama ?? hiasPilih(rnd, ['NORDLAND', 'ELBE TRADER', 'WESERSTROM', 'NORDSEE'])); }
+function hiasPatroli(isi, o, rnd) { const no = o.hias?.nomor || String(700 + Math.floor(rnd() * 99));
+  for (const sx of [1, -1]) hiasTempel(isi, {kotak: [[-1.9, .6, -5], [1.9, 1.6, 5]], c: [sx * 1.8, 1.1, 3.1], arah: [-sx, 0, 0], w: 1, h: .32, seg: [10, 3], tex: t => texTulisan(no, {w: 1, h: .32, warna: hiasKontras(t), wpx: 256}), kasar: .85}); }
+function hiasEkranoplan(isi) { hiasDraftKapal(isi, {kotak: [[-3.7, 1.8, -46.1], [3.7, 10.2, 46.1]], lebar: 3.6, y0: 2, y1: 6.2, w: .5, z: [39, -24], metrik: true}); }
+/* nomor ekor di kedua sisi sirip (fin = nama mesh sirip; c = tengah sirip; tulisan bisa 2 baris) */
+function hiasEkor(isi, sirip, c, w, h, teks, o = {}) { const bar = [].concat(teks);
+  const tex = t => texTulisan(bar, {w, h, warna: o.warna || hiasKontras(t), uk: o.uk, wpx: 512, aus: 900, font: o.font});
+  for (const sx of [1, -1]) hiasTempel(isi, {kotak: sirip, c: [c[0] + sx * (o.tebal ?? .3), c[1], c[2]], arah: o.arah ? o.arah(sx) : [-sx, 0, 0], ikut: true, w, h, seg: [12, 4], tex, kasar: o.kasar ?? .7}); }
+function hiasJetHitam(isi, o, rnd) { const no = o.hias?.nomor || String(17950 + Math.floor(rnd() * 31)), m = {warna: 'rgba(176,34,28,.92)', tebal: .6};
+  hiasEkor(isi, [[-4.4, 2.2, -12.7], [-3.1, 5.9, -7.3]], [-3.75, 4.1, -11], 2, .55, no, m); hiasEkor(isi, [[2.3, 2.2, -12.7], [5.2, 5.9, -7.3]], [3.75, 4.1, -11], 2, .55, no, m); }
+function hiasJetSiluman(isi, o, rnd) { const no = o.hias?.nomor || `85-${813 + Math.floor(rnd() * 23)}`, m = {warna: 'rgba(92,94,100,.9)', uk: [1.6, 1], tebal: 0};
+  hiasEkor(isi, [[-3.8, 1.7, -7.2], [-1.1, 4.7, -3.5]], [-2.44, 3.2, -5.6], 1.5, .95, ['HO', no], Object.assign({arah: sx => sx > 0 ? [-.74, -.67, 0] : [.74, .67, 0]}, m));
+  hiasEkor(isi, [[.85, 1.7, -7.2], [4.05, 4.7, -3.5]], [2.44, 3.2, -5.6], 1.5, .95, ['HO', no], Object.assign({arah: sx => sx > 0 ? [-.74, .67, 0] : [.74, -.67, 0]}, m)); }
+function hiasJetIntai(isi, o, rnd) { hiasEkor(isi, [[-.2, 2.15, -9.6], [.2, 4.3, -6.3]], [0, 2.7, -8.55], 1.45, .32, o.hias?.nomor || `56-66${75 + Math.floor(rnd() * 25)}`); }
+function hiasTanker(isi, o, rnd) { hiasEkor(isi, [[-.3, 5.2, -21.3], [.3, 12.7, -12.4]], [0, 7.2, -17.8], 3.4, .8, o.hias?.nomor || `${57 + Math.floor(rnd() * 3)}-${String(1400 + Math.floor(rnd() * 99)).padStart(4, '0')}`); }
+function hiasPenumpang(isi, o, rnd) { hiasEkor(isi, [[-.3, 4.1, -16.2], [.3, 9.2, -9.5]], [0, 5.4, -13.6], 3.4, .75, o.hias?.reg || `N${6100 + Math.floor(rnd() * 899)}C`); }
+function hiasPesawat(isi, o, rnd) { hiasEkor(isi, [[-.15, .5, -4.7], [.15, 1.45, -3.3]], [0, .85, -4.13], .5, .13, o.hias?.nomor || `42-${10000 + Math.floor(rnd() * 89999)}`, {tebal: .1}); }
+function hiasHeli(isi, o, rnd) { hiasEkor(isi, [[-.2, 2.1, -7.7], [.2, 4.0, -5.8]], [0, 2.9, -6.98], .58, .15, o.hias?.nomor || `66-${16000 + Math.floor(rnd() * 999)}`, {tebal: .1}); }
 const FORMA_HIAS = {'papan-permainan': hiasPapanMain, 'perabot-lemari-buku': hiasBuku, 'perabot-jam-dinding': hiasJam, 'perabot-telepon': hiasTelepon,
   'perabot-mesin-tik': hiasMesinTik, 'perabot-peta-dinding': hiasPetaDinding, 'perabot-papan-tulis': hiasPapanTulis, 'perabot-arsip': hiasArsip, 'perabot-radio': hiasRadio,
   'perabot-meja-kantor': hiasMejaKantor, 'perabot-meja-rapat': hiasMejaRapat, 'perabot-karpet': hiasKarpet,
   'barang-peti': hiasPeti, 'barang-peti-kecil': hiasPeti, 'barang-peti-besar': hiasPeti, 'barang-amunisi': hiasAmunisi, 'barang-kardus': hiasKardus, 'barang-kardus-buka': hiasKardus,
-  'barang-drum': hiasDrum, kaset: hiasKaset, 'pemutar-pita': hiasPita, 'map-rahasia': hiasMap};
+  'barang-drum': hiasDrum, kaset: hiasKaset, 'pemutar-pita': hiasPita, 'map-rahasia': hiasMap,
+  'kapal-kargo': hiasKargo, 'kapal-dazzle': hiasDazzle, 'kapal-tambang': hiasTambang, 'kapal-selam': hiasSelam, 'kapal-roro': hiasRoro, 'kapal-patroli': hiasPatroli, ekranoplan: hiasEkranoplan,
+  'jet-hitam': hiasJetHitam, 'jet-siluman': hiasJetSiluman, 'jet-intai': hiasJetIntai, 'jet-tanker': hiasTanker, 'pesawat-penumpang': hiasPenumpang, pesawat: hiasPesawat, heli: hiasHeli};

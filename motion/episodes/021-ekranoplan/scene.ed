@@ -53,7 +53,7 @@ const pasangEK = (q) => { EK.position.set(q.x, q.y, q.z); EK.rotation.set(q.pitc
 
 /* ============ [4b] DUNIA B: dermaga Kaspia (LING.pelabuhan) ============ */
 const PL = LING.pelabuhan(); DUNIA.add(PL.grup); const DERMAGA = new THREE.Group(); DUNIA.add(DERMAGA);
-const PESAWAT_B = formaAktor('pesawat-penumpang', {induk: DERMAGA, pos: [8, PL.lantai, -34], ry: Math.PI / 2, s: 2.2, benih: 311, kotor: .4, halus: 14});
+const PESAWAT_B = formaAktor('pesawat-penumpang', {induk: DERMAGA, pos: [8, PL.lantai, -34], ry: Math.PI / 2, s: 2.2, benih: 311, hias: {reg: '75913'}, kotor: .4, halus: 14});
 [[70, -20], [150, -24]].forEach(([x, z], i) => formaAktor('derek-pelabuhan', {induk: DERMAGA, pos: [x, PL.lantai, PL.derekZ], benih: 312 + i, kotor: .8, halus: 14}));
 const RADAR = formaAktor('gudang-radar', {induk: DERMAGA, pos: [-40, PL.lantai, -22], ry: .4, benih: 315, kotor: .6, halus: 14});
 const UKUR = new THREE.Group(); DERMAGA.add(UKUR); const mU = mGlow('#BFE8FF', 1.6), mU2 = mGlow('#FFD890', 1.6);
@@ -231,7 +231,7 @@ EP = {meja: new Set(['foto', 'bobot', 'bingung', 'analogi', 'tutup']),
   dunia(t, nama) { const l = diLaut(nama), d = diDermaga(nama), k = diKtr(nama); LAUT.visible = l; PL.grup.visible = DERMAGA.visible = d; KTR.visible = k; TANAH = l ? (x, z) => -1e4 : d ? (x, z) => z < 0 ? PL.lantai : -1e4 : (x, z) => 0;
     if (l) aturLaut(t, nama);
     if (d) { EK.visible = true; if (EK.parent !== DERMAGA) DERMAGA.add(EK); BANTAL.visible = false;
-      if (nama === 'radar') { pasangEK(posEK('radar', t)); BERKAS.visible = true; BERKAS.position.set(-40, PL.lantai + 16, -22); BERKAS.rotation.set(-.05, .45 + .45 * Math.sin((t - TA(7)) * .9), 0); }
+      if (nama === 'radar') { pasangEK(posEK('radar', t)); BERKAS.visible = true; BERKAS.position.set(-40, PL.lantai + 16, -22); BERKAS.rotation.set(-.05, -.25 - .4 * Math.sin((t - TA(7)) * .9), 0); }
       else { pasangEK(posEK('dermaga', t)); EK.position.y = -3.2 + .25 * Math.sin(t * .7); BERKAS.visible = false; }
       UKUR.visible = nama === 'ukur'; const ku = E.out(clamp((t - kt('sembilan') + .2) / .6)), kp = E.out(clamp((t - kt('jumbo') + .1) / .6)); UKUR_E.scale.set(Math.max(.01, ku), 1, 1); UKUR_P.scale.set(Math.max(.01, kp), 1, 1); UKUR_P.visible = kp > 0; }
     else if (EK.parent !== LAUT) LAUT.add(EK); } };

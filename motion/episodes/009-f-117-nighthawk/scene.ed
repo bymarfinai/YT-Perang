@@ -127,7 +127,7 @@ const PARA_S = buatParabola(SERBIA, .9); PARA_S.position.set(SITE[0] + 13, hS(SI
   tambah(new THREE.BoxGeometry(.5, .35, .3), mT, x, y + 5.1, z, SERBIA); tambah(new THREE.PlaneGeometry(.42, .27), new THREE.MeshBasicMaterial({color: C('#FFE6B8').multiplyScalar(4), fog: false, side: THREE.DoubleSide}), x, y + 5.1, z + .16, SERBIA);
   const L = new THREE.SpotLight(C('#FFE0B0'), 6, 45, .6, .6, 1.8); L.position.set(x, y + 5.2, z); L.target.position.set(SITE[0], SITE[1], SITE[2]); SERBIA.add(L, L.target); });
 const CINCIN = Array.from({length: 4}, () => { const m = new THREE.Mesh(new THREE.TorusGeometry(1, .04, 6, 64), mGlow('#FF6040', 2.5)); m.rotation.x = Math.PI / 2; SERBIA.add(m); return m; });
-const JET_S = formaAktor('jet-siluman', {induk: SERBIA, benih: 97, kotor: .15, halus: 14, poros: P_JET});
+const JET_S = formaAktor('jet-siluman', {induk: SERBIA, benih: 97, hias: {nomor: '82-806'}, kotor: .15, halus: 14, poros: P_JET});
 const BAY_L = new THREE.PointLight(C('#FF7040'), 0, 8, 2); BAY_L.position.set(0, -.3, -.3); JET_S.add(BAY_L);
 const BAY_G = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 3.5), mGlow('#FF6A3A', 1.2)); BAY_G.rotation.x = Math.PI / 2; BAY_G.position.set(0, .3, -.3); JET_S.add(BAY_G);
 const ASAP_R = buatAsap(260, SERBIA, {warna: '#B8B4AC'}), API_R = buatAsap(120, SERBIA, {warna: '#FF9040', aditif: 1}), ASAP_J = buatAsap(200, SERBIA, {warna: '#3A3634'});
