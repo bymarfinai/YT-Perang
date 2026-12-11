@@ -386,7 +386,7 @@ function hiasAmunisi(isi, o, rnd) { const b = hiasKotak(isi), w = b.max.x - b.mi
 function hiasKardus(isi, o, rnd) { const b = hiasKotak(isi), w = b.max.x - b.min.x, h = b.max.y - b.min.y;
   const t = HIAS_TEX(512, 300, (x) => { const F = HIAS_FONT(); x.clearRect(0, 0, 512, 300); x.fillStyle = 'rgba(40,30,22,.8)';
     [[90, 1], [420, 1]].forEach(([cx]) => { x.fillRect(cx - 8, 60, 16, 80); x.beginPath(); x.moveTo(cx - 30, 70); x.lineTo(cx, 25); x.lineTo(cx + 30, 70); x.fill(); x.fillRect(cx - 30, 150, 60, 8); });
-    hiasTeks(x, 'THIS SIDE UP', 256, 100, 280, 40, p => `800 ${p}px '${F.s}'`); hiasTeks(x, o.hias?.isi || `FILES  No. ${100 + Math.floor(rnd() * 800)}`, 256, 220, 420, 46, p => `700 ${p}px ${F.m}`); });
+    hiasTeks(x, 'THIS SIDE UP', 256, 100, 280, 40, p => `800 ${p}px '${F.s}'`); hiasTeks(x, o.hias?.isi || `LOT  No. ${100 + Math.floor(rnd() * 800)}`, 256, 220, 420, 46, p => `700 ${p}px ${F.m}`); });
   hiasStiker(isi, t, w * .8, w * .47, [0, b.min.y + h * .55, b.max.z + .0012], {kasar: .95}); }
 function hiasDrum(isi, o) { const b = hiasKotak(isi), r = (b.max.x - b.min.x) / 2 - .009, h = b.max.y - b.min.y;
   const t = texStensil(o.hias?.stensil || ['LUBRICATING OIL', '55 GAL'], {w: 512, h: 160, warna: 'rgba(236,232,220,.85)'});

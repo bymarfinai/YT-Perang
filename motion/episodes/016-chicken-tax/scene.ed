@@ -41,7 +41,7 @@ const RORO = fa('kapal-roro', {pos: [-20, -9.5, 101], benih: 107, kotor: .3, por
 { const r = RORO.userData.parts.ramp; if (r) r.rotation.x = -1.5; }
 /* palet kardus terbuka berisi ayam beku (pembuka) */
 fa('barang-palet', {pos: [-6, YL, -10], ry: .2, benih: 110});
-const KARDUS = [[-6.25, -10.05, .25], [-5.75, -9.9, .1]].map(([x, z, r], i) => fa('barang-kardus-buka', {pos: [x, YL + .14, z], ry: r, benih: 111 + i, kotor: .3, halus: 30}));
+const KARDUS = [[-6.25, -10.05, .25], [-5.75, -9.9, .1]].map(([x, z, r], i) => fa('barang-kardus-buka', {pos: [x, YL + .14, z], ry: r, benih: 111 + i, hias: {isi: 'FROZEN POULTRY'}, kotor: .3, halus: 30}));
 const AYAM_K = Array.from({length: 9}, (_, i) => fa('ayam-beku', {pos: [-6.25 + (i % 2) * .5 + (hash(i) - .5) * .22, YL + .38 + (i > 5 ? .1 : 0), -10 + (hash(i * 3) - .5) * .2], ry: hash(i * 7) * 6, benih: 115 + i, kotor: 0, halus: 30}));
 const PIKAP_H = fa('pikap', {benih: 120, kotor: .2, halus: 30, poros: P_PIKAP});
 const posPikapH = t => { const z = lerp(1, -26, E.io(clamp(t / 6.2))); return [-12.5, YL + (z > -21 ? .32 * (1 + z / 21) + .05 : 0), z]; };
