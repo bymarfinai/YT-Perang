@@ -222,6 +222,12 @@ Jalankan satu episode, minta persetujuan user, baru lanjut ke episode berikutnya
   nomor ekor: SR-71 merah 179xx, F-117 "HO" + nomor abu low-vis, U-2 56-66xx, tanker, pesawat penumpang (registrasi N…C), pesawat & heli.
   Tanpa tulisan negara/lambang (sesuai catatan naskah). Isi khusus episode lewat o.hias: 005 pengawas Soviet `{nama: 'СБ-10'}`,
   009 jet yang jatuh di Serbia `{nomor: '82-806'}`, 021 pesawat dermaga `{reg: '75913'}`. Lembar uji: motion/pustaka/uji-hias-kendaraan.js.
+- Revisi "keluar dari tembok" (user, Des 2026): 016 pikap kini keluar dari dek mobil roro (bukaan buritan gelap + lampu) menuruni rampa;
+  009 F-117 keluar lewat pintu hangar yang terbuka. Hangar (`kit-lingkungan`) sekarang berongga, muka pintu menghadap apron (−z engine),
+  6 daun pintu geser `r_daun0..5` → `bukaHangar(H, k)` di forma.js (010 juga dibuka: meja kerja di mulut hangar).
+  Van (`kit-darat`) punya pintu kargo `r_pintu1/2` (poros `VAN_POROS`); 016 membuka pintu saat kursi dipasang (Turki, meja pajak) & dicopot
+  (Baltimore: kursi ditarik lewat pintu, dibawa di depan badan, diangkat ke corong penghancur).
+  **Pelajaran:** rotasi/geser bagian (`userData.parts`) harus di kode frame — part baru ada setelah GLB termuat (async); di setup tidak berefek.
 - Belum: huruf patung Kryptos (008) masih acak (teks sandi asli perlu sumber yang pasti); kapal es Habakkuk & bom luncur tanpa tulisan.
 
 ## 7. Pustaka aset (rencana)

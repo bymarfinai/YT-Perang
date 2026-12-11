@@ -24,6 +24,9 @@ const WP = (o, v) => { o.updateMatrixWorld(true); return o.localToWorld(V3(...v)
 const mGlow = (c, k = 3) => new THREE.MeshBasicMaterial({color: C(c).multiplyScalar(k), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false});
 const P_AYAM = {kepala: [0, .33, .085]}, P_PIKAP = {bak: [0, .76, -2.64]};
 /* van: pintu kargo ganda di sisi kanan (+x lokal) — buka saat kursi keluar/masuk (k 0..1) */
+/* buruh di Baltimore: menghadap pintu van, berbalik, jalan ke penghancur, lalu menghadap corong → [x, z, hadap] */
+const jalanKursi = u => { const m = E.io(clamp((u - .15) / .6)); const f = u < .2 ? lerp(Math.PI, .81, E.io(clamp(u / .2))) : u < .8 ? .81 : lerp(.81, 2.3, E.io(clamp((u - .8) / .2)));
+  return [lerp(2.0, 4.2, m), lerp(-25.7, -23.6, m), f]; };
 const P_VAN = {pintu1: [.885, .98, .6], pintu2: [.885, .98, -.5]}, bukaVan = (v, k) => { const P = v.userData.parts; if (P.pintu1) P.pintu1.rotation.y = -1.75 * k; if (P.pintu2) P.pintu2.rotation.y = 1.75 * k; };
 const patukAyam = (a, k) => { const h = a.userData.parts.kepala; if (h) h.rotation.x = .8 * k; };
 const ritme = (t, f, off = 0) => Math.pow(Math.max(0, Math.sin((t + off) * f * Math.PI)), 6);
@@ -279,7 +282,8 @@ window.KARAKTER = (t, nama) => { for (const k in TOKOH) { TOKOH[k].root.visible 
   if (d === 'pabrik') { const k = antara(t, TA(9) + .8, kt('kursi') + .3); const bx = -2.6 + 2.5 * k + .12 * (t - TA(9)); tokoh('buruh1', [[0, bx - .75, 3.0 - 1.4 * k]], [[0, BAWA]], t, {face: 1.2}); tokoh('buruh2', [[0, bx + .1, 3.75 - 1.4 * k]], [[0, BAWA]], t, {face: 2.4});
     tokoh('buruh3', [[0, 3.6, 1.9]], [[0, BERDIRI], [kt('jendela') - .2, TUNJUK]], t, {face: -2.0}); }
   if (d === 'pelabuhan' && nama === 'copot') { const u = antara(t, kt('kursinya') + .2, kt('dihancurkan') + .2);
-    tokoh('buruh1', [[0, lerp(1.3, 4.2, u), lerp(-26.4, -23.6, u)]], [[0, BERDIRI], [kt('kursinya') - .1, BAWA]], t, {face: lerp(Math.PI, 2.3, u), y: YL});
+    const w = jalanKursi(u); const tA = lerp(kt('kursinya') + .2, kt('dihancurkan') + .2, .72);
+    tokoh('buruh1', [[0, w[0], w[1]]], [[0, BERDIRI], [kt('kursinya') - .1, BAWA], [tA, {expr: 'smirk', armL: [2.3, .1], armR: [2.3, .1], fwdL: .9, fwdR: .9}], [kt('dihancurkan') + .5, BERDIRI]], t, {face: w[2], y: YL});
     tokoh('buruh3', [[0, -.6, -25.2]], [[0, BERDIRI], [kt('dihancurkan') - .1, TUNJUK]], t, {face: 2.4, y: YL}); }
   if (d === 'pelabuhan' && nama === 'sasaran') tokoh('buruh3', [[0, 15.5, -35.5]], [[0, BERDIRI], [kt('sasaran') + .2, TUNJUK]], t, {face: 2.2, y: YL}); };
 
@@ -300,7 +304,10 @@ EP = {meja: new Set(['latar', 'barang', 'cabut', 'untung', 'pajak', 'denda', 'an
       bukaVan(VAN_C, nama === 'copot' ? E.io(clamp((t - kt('kursinya') + 1.1) / .6)) : 0);   // pintu kargo dibuka dulu, baru kursi keluar
       const u = antara(t, kt('kursinya') + .2, kt('dihancurkan') + .2), s = clamp((t - kt('dihancurkan') - .2) / .7);
       KURSI_C.visible = nama === 'copot' && t > kt('kursinya') - .4 && s < 1; if (KURSI_C.visible) { const out = E.io(clamp((t - kt('kursinya') + .4) / .5));
-        const P0 = [2, YL + .55, -27.8 + 1.4 * out]; KURSI_C.position.set(lerp(P0[0], 5.0, u), lerp(P0[1], YL + 1.95, u) + .2 * Math.sin(Math.PI * u) - .5 * s, lerp(P0[2], -24.4, u)); KURSI_C.rotation.set(0, lerp(0, -.5, u), 0); KURSI_C.scale.set(1, Math.max(.08, 1 - s), 1); }
+        /* ditarik keluar lewat pintu ke tangan buruh → dibawa di depan badan → diangkat & dijatuhkan ke corong penghancur */
+        const w = jalanKursi(u), dx = Math.sin(w[2]) * .5, dz = Math.cos(w[2]) * .5, ang = E.io(clamp((u - .75) / .25));
+        const c = u > 0 ? [w[0] + dx, YL + .8, w[1] + dz] : [2, lerp(YL + .55, YL + .8, out), lerp(-27.8, -26.2, out)];
+        KURSI_C.position.set(lerp(c[0], 5.0, ang), lerp(c[1], YL + 1.8, ang) - .5 * s, lerp(c[2], -24.4, ang)); KURSI_C.rotation.set(0, w[2] - Math.PI, 0); KURSI_C.scale.set(1, Math.max(.08, 1 - s), 1); }
       ROL.forEach((r, i) => { r.rotation.x = (i ? -1 : 1) * t * 3; }); SERPIH.forEach((b, i) => { const a = kt('dihancurkan') + .4 + i * .03, w = t - a; b.visible = nama === 'copot' && w > 0 && w < 1.4;
         if (b.visible) b.position.set((hash(i) - .5) * .7, Math.max(.05, .45 - 2.6 * w * w), 1.0 + w * (.9 + hash(i * 3) * .8)); b.rotation.set(w * 6 * hash(i), w * 4, 0); }); }
     if (d === 'ladang') AYAM_L.forEach((a, i) => patukAyam(a, ritme(t, .8 + hash(i) * .6, i * .37)));
