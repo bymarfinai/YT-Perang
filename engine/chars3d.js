@@ -197,7 +197,7 @@
       });
       // klip gerak hasil panggang (tools/cozyclay/bake.mjs): sendi mengikuti data, gerak sekunder di bawah tetap jalan.
       // m.clip = klip utuh; tanpa m.clip tapi m.gerak (window.GERAK_CC) → siklus jalan CozyClay (fase dari jarak) + lapisan diam
-      let K = m.clip, armsFromK = !!K && m.lenganKlip !== false;   // lenganKlip:false → lengan tetap dari pose episode (mis. duduk tapi tangan di meja / menunjuk)
+      let K = m.clip, armsFromK = !K || m.lenganKlip === false ? false : typeof m.lenganKlip === 'number' ? (m.lenganKlip > .001 ? Math.min(1, m.lenganKlip) : false) : true;   // lenganKlip:false → lengan tetap dari pose episode (mis. duduk tapi tangan di meja / menunjuk)
       if (!K && m.gerak && LIB().jalan) {
         const G = m.gerak, L = LIB(), v = G.v || 0, vXB = v / C.skala, j = G.jarak || 0;
         const wW = smooth((v - .04) / .3), cF = L.jalanCepat ? smooth((vXB - 1.25) / .4) : 0;

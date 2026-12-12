@@ -152,7 +152,7 @@ const poseAt = (J, t) => { let i = -1; for (let k = 0; k < J.length; k++) if (t 
 /* panjang langkah (m dunia) tokoh c di kecepatan v: campuran jalan / jalan cepat / lari persis seperti chars3d → fase bersama */
 const _sm = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
 const langkahCC = (c, v) => { const L = window.GERAK_LIB, sk = c.skala, vXB = v / sk, cF = L['jalan-cepat'] ? _sm((vXB - 1.25) / .4) : 0, cL = L.lari ? _sm((vXB - 3.1) / .5) : 0;
-  let p = L.jalan.panjang * (1 - cF) + (cF ? L['jalan-cepat'].panjang * cF : 0); if (cL) p = p * (1 - cL) + L.lari.panjang * cL; return p * sk; };
+  let p = L.jalan.panjang * (1 - cF) + (cF ? L['jalan-cepat'].panjang * cF : 0); if (cL) p = p * (1 - cL) + L.lari.panjang * cL; return Math.max(p * sk, v / 2.4); };   /* irama ≤ 2,4 siklus/dtk: kaki tokoh pendek → lari tidak kesetanan */
 /* fase langkah (siklus) = ∫ jarak / langkah(v) dari u0 sampai t, grid .04 dtk tetap (dari u0) → fase konsisten antar frame; pos(u) → [x, z].
    Tiap "lari" gerak (sampai tokoh berhenti) panjang langkahnya disetel sedikit (±25%) supaya fase saat berhenti jatuh di posisi kaki sejajar
    (fase .08 / .60 klip jalan) → tokoh tidak membeku di tengah langkah lalu kakinya ditarik rapat mendadak. Lari yang belum selesai diintip ke depan. */
@@ -210,7 +210,7 @@ const klipTokoh = (k, nama0, t0, x, z, J, t, o = {}) => { if (!CC()) return fals
   c.root.rotation.order = 'YXZ'; c.root.rotation.set(0, yaw, 0); c.root.visible = true; c.root.position.set(wx, o.y !== undefined ? o.y : TANAH(wx, wz), wz);
   const {pose} = poseAt(J, t), st = Object.assign({blink: kedip(t + x * 7), talk: o.talk ? bicara(t) : 0, wind: +(Math.sin(t * 1.7) * .8).toFixed(2)}, pose);
   if (o.lengan !== 'pose') { if (K.tangan.handL) st.handL = K.tangan.handL; if (K.tangan.handR) st.handR = K.tangan.handR; }
-  c.pose({t, ph: 0, vv: 0, q: 0, ant: 0, jongkok: 0, condong: 0, headYaw: Math.max(-.5, Math.min(.5, Math.atan2(Math.sin(camY - yaw), Math.cos(camY - yaw)) * .45)), clip: K, st, lenganKlip: o.lengan !== 'pose'});
+  c.pose({t, ph: 0, vv: 0, q: 0, ant: 0, jongkok: 0, condong: 0, headYaw: Math.max(-.5, Math.min(.5, Math.atan2(Math.sin(camY - yaw), Math.cos(camY - yaw)) * .45)), clip: K, st, lenganKlip: o.lengan === 'pose' ? false : o.lenganMasuk ? _sm(tt0 / o.lenganMasuk) : true});
   c.root.updateMatrixWorld(true); return true; };
 /* tinggi & jarak tangan (m, ruang tokoh) di frame pertama klip → untuk menaruh meja/mesin tik/peti di depan tokoh yang duduk */
 const posisiTangan = (k, nama) => { const c = TOKOH[k], D = (window.GERAK_LIB || {})[nama]; if (!D || !c.skala) return null; const r = c.root, p0 = r.position.clone(), q0 = r.quaternion.clone(), v0 = r.visible;
@@ -221,15 +221,18 @@ const posisiTangan = (k, nama) => { const c = TOKOH[k], D = (window.GERAK_LIB ||
 const _mulai = (f, a, b) => { if (!(f(b) > 0)) return null; if (f(a) > 0) return a; for (let i = 0; i < 30; i++) { const m = (a + b) / 2; if (f(m) > 0) b = m; else a = m; } return b; };
 const tokoh = (k, P, J, t, o = {}) => { const c = TOKOH[k];
   /* GERAK_CC: tiarap = klip CozyClay 'tiarap' (jongkok → jatuh ke depan → telungkup) dari titik & arah tokoh saat mulai */
-  if (o.tiarap && CC()) { const ts = _mulai(o.tiarap, 0, t); if (ts !== null) { const m0 = pasang(c, 0, P, J, ts, o), p = c.root.position, yaw = c.root.rotation.y, x = p.x, z = p.z;
-    if (klipTokoh(k, 'tiarap', ts, x, z, J, t, {face: yaw, y: o.y !== undefined ? o.y : TANAH(x, z)})) return m0; } }
+  if (o.tiarap && CC()) { const ts = _mulai(o.tiarap, 0, t + 3);
+    if (ts !== null) { const A = .45, P0 = P;   /* lintasan berjalan/lari: melambat .45 dtk lalu berhenti tepat saat mulai tiarap → klip mulai dari diam */
+      if (typeof P0 === 'function') P = u => { const r = u - ts + A; return P0(r <= 0 ? u : r < A ? ts - A + r - r * r / (2 * A) : ts - A / 2); };
+      if (t >= ts) { const m0 = pasang(c, 0, P, J, ts, o), p = c.root.position, yaw = c.root.rotation.y, x = p.x, z = p.z;
+        if (klipTokoh(k, 'tiarap', ts, x, z, J, t, {face: yaw, y: o.y !== undefined ? o.y : TANAH(x, z), lenganMasuk: .35})) return m0; } } }
   c.root.rotation.order = 'YXZ'; const kt2 = o.tiarap ? o.tiarap(t) : 0, a = clamp(kt2 / .35), b = E.io(clamp((kt2 - .35) / .65));
   const o2 = kt2 > 0 ? Object.assign({}, o, {jongkok: () => .85 * a * (1 - b) + (o.jongkok ? o.jongkok(t) : 0)}) : o;
   const m = pasang(c, 0, P, J, t, o2); const p = c.root.position, yaw = c.root.rotation.y;
   const y = o.y !== undefined ? o.y : TANAH(p.x, p.z); c.root.rotation.x = 1.45 * b; p.x += Math.sin(yaw) * .45 * b; p.z += Math.cos(yaw) * .45 * b; p.y = y + .1 * b; c.root.updateMatrixWorld(true); return m; };
 const kabur = (x, z, dx, dz, tLari, v = 3.4) => { const L = Math.hypot(dx, dz), T = L / v;
-  /* GERAK_CC: lintasan fungsi — percepat .5 dtk, lari rata, melambat .5 dtk → langkah lari menyambung (tanpa puncak 1,5× smoothstep) */
-  if (CC()) { const A = .5; return u => { const r = u - tLari, s = r <= 0 ? 0 : r < A ? v * r * r / (2 * A) : r < T ? v * (r - A / 2) : r < T + A ? L - v * (T + A - r) ** 2 / (2 * A) : L; return [x + dx * s / L, z + dz * s / L]; }; }
+  /* GERAK_CC: lintasan fungsi — percepat .8 dtk, lari rata, melambat .8 dtk → langkah lari menyambung (tanpa puncak 1,5× smoothstep) */
+  if (CC()) { const A = .8; return u => { const r = u - tLari, s = r <= 0 ? 0 : r < A ? v * r * r / (2 * A) : r < T ? v * (r - A / 2) : r < T + A ? L - v * (T + A - r) ** 2 / (2 * A) : L; return [x + dx * s / L, z + dz * s / L]; }; }
   return [[0, x, z], [tLari, x, z], [tLari + T, x + dx, z + dz]]; };
 /* Opa di meja: masuk dari sisi (dari = -1 kiri / 1 kanan) lalu berdiri di x, bicara */
 /* ease kecepatan rata (trapesium): naik & turun r bagian, tengah konstan → langkah jalan stabil tanpa puncak kecepatan */
