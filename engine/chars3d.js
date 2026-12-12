@@ -221,6 +221,9 @@
         armsFromK = rest * wW > .002 ? rest * wW : 0;
         if (K) K = { ...K, bob: K.bob - q * .022 / C.skala, kR_kn: K.kR_kn + q * .26, kL_kn: K.kL_kn + q * .26 };
       }
+      // m.clipDari (pose akhir jalan saat klip mulai) + m.clipW (0..1): klip masuk bertahap dari pose itu → kaki tidak meloncat di peralihan jalan → klip
+      if (K && m.clip && m.clipDari && m.clipW < 1) { const w = Math.max(0, m.clipW), B = m.clipDari, o = {}; for (const c in K) o[c] = typeof K[c] === 'number' && typeof B[c] === 'number' ? B[c] + (K[c] - B[c]) * w : K[c]; K = o; }
+      if (K && !m.clip && m.simpanK) m.simpanK.K = K;
       if (K) {
         const bobPx = K.bob * C.skala / S;
         C.hip.position.set(m.clip ? 0 : K.x * C.skala / S, yUp(HIP) + bobPx, m.clip ? 0 : K.z * C.skala / S); C.hip.rotation.set(K.hipX || 0, K.hipY, K.hipZ);

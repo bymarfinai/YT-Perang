@@ -196,7 +196,7 @@ const pasang = (c, y, P, J, t, o = {}) => { const m = jalur(P, t, c.h, CC() && c
   c.root.visible = true; c.root.position.set(m.x, y, m.z); c.root.rotation.y = yaw;
   c.pose({t, ph: m.ph, vv: m.vv, q: m.q, ant: o.ant ? o.ant(t) : 0, jongkok: o.jongkok ? o.jongkok(t) : 0, condong: (o.condong || 0) * m.vv, headYaw: Math.max(-.5, Math.min(.5, Math.atan2(Math.sin(camY - yaw), Math.cos(camY - yaw)) * .45)) + (o.lirik ? o.lirik(t) : 0),
     st: Object.assign({blink: kedip(t + m.x * 7), talk: o.talk ? bicara(t) : 0, wind: +wind.toFixed(2)}, pose),
-    gerak: CC() ? {v: m.sp, jarak: m.dist, fase: m.fase, seed: c.seed || 0} : null, torsoAdd: tor || null});
+    gerak: CC() ? {v: m.sp, jarak: m.dist, fase: m.fase, seed: c.seed || 0} : null, torsoAdd: tor || null, simpanK: o.simpanK});
   c.root.updateMatrixWorld(true); return m; };
 /* aksi badan penuh dari klip CozyClay (duduk, duduk-tulis, angkat, gali, tiarap, …) di titik pijak (x, z), mulai t0.
    'sekali' ditahan di pose akhir, 'diam'/'siklus' diulang; nama berakhiran '<' diputar mundur ('duduk<' = berdiri).
@@ -210,7 +210,7 @@ const klipTokoh = (k, nama0, t0, x, z, J, t, o = {}) => { if (!CC()) return fals
   c.root.rotation.order = 'YXZ'; c.root.rotation.set(0, yaw, 0); c.root.visible = true; c.root.position.set(wx, o.y !== undefined ? o.y : TANAH(wx, wz), wz);
   const {pose} = poseAt(J, t), st = Object.assign({blink: kedip(t + x * 7), talk: o.talk ? bicara(t) : 0, wind: +(Math.sin(t * 1.7) * .8).toFixed(2)}, pose);
   if (o.lengan !== 'pose') { if (K.tangan.handL) st.handL = K.tangan.handL; if (K.tangan.handR) st.handR = K.tangan.handR; }
-  c.pose({t, ph: 0, vv: 0, q: 0, ant: 0, jongkok: 0, condong: 0, headYaw: Math.max(-.5, Math.min(.5, Math.atan2(Math.sin(camY - yaw), Math.cos(camY - yaw)) * .45)), clip: K, st, lenganKlip: o.lengan === 'pose' ? false : o.lenganMasuk ? _sm(tt0 / o.lenganMasuk) : true});
+  c.pose({t, ph: 0, vv: 0, q: 0, ant: 0, jongkok: 0, condong: 0, headYaw: Math.max(-.5, Math.min(.5, Math.atan2(Math.sin(camY - yaw), Math.cos(camY - yaw)) * .45)), clip: K, st, clipDari: o.dariK, clipW: o.dariK && o.masuk ? _sm(tt0 / o.masuk) : 1, lenganKlip: o.lengan === 'pose' ? false : o.lenganMasuk ? _sm(tt0 / o.lenganMasuk) : true});
   c.root.updateMatrixWorld(true); return true; };
 /* tinggi & jarak tangan (m, ruang tokoh) di frame pertama klip → untuk menaruh meja/mesin tik/peti di depan tokoh yang duduk */
 const posisiTangan = (k, nama) => { const c = TOKOH[k], D = (window.GERAK_LIB || {})[nama]; if (!D || !c.skala) return null; const r = c.root, p0 = r.position.clone(), q0 = r.quaternion.clone(), v0 = r.visible;
@@ -224,8 +224,8 @@ const tokoh = (k, P, J, t, o = {}) => { const c = TOKOH[k];
   if (o.tiarap && CC()) { const ts = _mulai(o.tiarap, 0, t + 3);
     if (ts !== null) { const A = .45, P0 = P;   /* lintasan berjalan/lari: melambat .45 dtk lalu berhenti tepat saat mulai tiarap → klip mulai dari diam */
       if (typeof P0 === 'function') P = u => { const r = u - ts + A; return P0(r <= 0 ? u : r < A ? ts - A + r - r * r / (2 * A) : ts - A / 2); };
-      if (t >= ts) { const m0 = pasang(c, 0, P, J, ts, o), p = c.root.position, yaw = c.root.rotation.y, x = p.x, z = p.z;
-        if (klipTokoh(k, 'tiarap', ts, x, z, J, t, {face: yaw, y: o.y !== undefined ? o.y : TANAH(x, z), lenganMasuk: .35})) return m0; } } }
+      if (t >= ts) { const sK = {}, m0 = pasang(c, 0, P, J, ts, Object.assign({}, o, {simpanK: sK})), p = c.root.position, yaw = c.root.rotation.y, x = p.x, z = p.z;
+        if (klipTokoh(k, 'tiarap', ts, x, z, J, t, {face: yaw, y: o.y !== undefined ? o.y : TANAH(x, z), lenganMasuk: .35, dariK: sK.K, masuk: .3})) return m0; } } }
   c.root.rotation.order = 'YXZ'; const kt2 = o.tiarap ? o.tiarap(t) : 0, a = clamp(kt2 / .35), b = E.io(clamp((kt2 - .35) / .65));
   const o2 = kt2 > 0 ? Object.assign({}, o, {jongkok: () => .85 * a * (1 - b) + (o.jongkok ? o.jongkok(t) : 0)}) : o;
   const m = pasang(c, 0, P, J, t, o2); const p = c.root.position, yaw = c.root.rotation.y;
