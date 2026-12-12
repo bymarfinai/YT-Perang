@@ -151,7 +151,7 @@ const poseAt = (J, t) => { let i = -1; for (let k = 0; k < J.length; k++) if (t 
    Mode lama (tanpa GERAK_CC) memperlakukan lintasan fungsi seperti dulu: tanpa langkah. */
 /* panjang langkah (m dunia) tokoh c di kecepatan v: campuran jalan / jalan cepat / lari persis seperti chars3d → fase bersama */
 const _sm = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
-const langkahCC = (c, v) => { const L = window.GERAK_LIB, sk = c.skala, vXB = v / sk, cF = L['jalan-cepat'] ? _sm((vXB - 1.25) / .4) : 0, cL = L.lari ? _sm((vXB - 2.3) / .5) : 0;
+const langkahCC = (c, v) => { const L = window.GERAK_LIB, sk = c.skala, vXB = v / sk, cF = L['jalan-cepat'] ? _sm((vXB - 1.25) / .4) : 0, cL = L.lari ? _sm((vXB - 3.1) / .5) : 0;
   let p = L.jalan.panjang * (1 - cF) + (cF ? L['jalan-cepat'].panjang * cF : 0); if (cL) p = p * (1 - cL) + L.lari.panjang * cL; return Math.max(p * sk, v / 2.1); };   /* irama ≤ 2,1 siklus/dtk: kaki tokoh pendek → lari tidak kesetanan */
 /* fase langkah (siklus) = ∫ jarak / langkah(v) dari u0 sampai t, grid .04 dtk tetap (dari u0) → fase konsisten antar frame; pos(u) → [x, z].
    Tiap "lari" gerak (sampai tokoh berhenti) panjang langkahnya disetel sedikit (±25%) supaya fase saat berhenti jatuh di posisi kaki sejajar
