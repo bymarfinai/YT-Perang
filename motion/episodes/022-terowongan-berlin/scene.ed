@@ -53,6 +53,11 @@ const MUKA = (() => { const tex = kanvasTexF(256, 256, (x, w, h) => { const r = 
   const m = tambah(new THREE.CircleGeometry(.98, 40), mStd('#ffffff', .95, 0, {map: tex}), 0, 1.0, 45.02, TWR); m.rotation.y = Math.PI; return m; })();
 const GUNDUK = tambah(new THREE.SphereGeometry(.6, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), mStd('#5A4430', .95), .1, LANTAI_T - .05, 44.4, TWR); GUNDUK.scale.set(1, .35, .8);
 const SEKOP_T = buatSekop(TWR);
+/* sekop dipegang: tangan bawah di gagang (y .35), tangan atas ke arah pegangan D; daun menghadap depan tokoh */
+const sekopDiTangan = (c, S) => { const a = c.handPos(0), b = c.handPos(1), lo = a.y < b.y ? a : b, hi = a.y < b.y ? b : a, u = hi.clone().sub(lo);
+  if (u.lengthSq() < 1e-6) return; u.normalize(); const W = lo.clone().addScaledVector(u, -.35 * S.scale.y), P = S.parent; P.updateMatrixWorld(true);
+  const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), u), qp = new THREE.Quaternion(); P.getWorldQuaternion(qp);
+  S.position.copy(P.worldToLocal(W)); S.quaternion.copy(qp.invert().multiply(q)); };
 const DEBU = buatAsap(70, TWR, {warna: '#8A7A62'});
 const LAMPU_T = [42, 30, 18, 6, -2].map(z => { const l = new THREE.PointLight(C('#FFD6A0'), 1.7, 13, 2); l.position.set(0, 1.7, z); TWR.add(l); return l; });
 const MERAH_T = new THREE.PointLight(C('#D03A24'), 0, 7, 2); MERAH_T.position.set(0, 1.3, -4.4); TWR.add(MERAH_T);
@@ -226,6 +231,7 @@ function mejaAdegan(t, nama) { MEJA_ISI.forEach(o => { o.visible = false; });
 
 /* ============ [9] DUNIA PER ADEGAN ============ */
 const diTwr = n => ['hook', 'sadap', 'tur'].includes(n), diBrl = n => ['berlin', 'gudang', 'tanah'].includes(n);
+window.GERAK_CC = true;   /* gerak CozyClay (uji 022): jalan/diam/gestur/jongkok dari klip; pratinjau sebelum/sesudah bisa mematikannya */
 const T_PADAHAL = kt('padahal') - .1;
 function aturTwr(t, nama) { rapikanRuas(); const hook1 = nama === 'hook' && t < T_PADAHAL;
   MUKA.visible = GUNDUK.visible = SEKOP_T.visible = nama === 'hook';
@@ -284,7 +290,8 @@ BIDIK = bidikanDari(BIDIKAN);
 
 /* --- tokoh tiap adegan --- */
 window.KARAKTER = (t, nama) => { for (const k in TOKOH) { TOKOH[k].root.visible = false; TOKOH[k].root.rotation.x = 0; }
-  if (nama === 'hook') { if (t < T_PADAHAL + .3) tokoh('gali', [[0, .22, 43.75]], [[0, GALI_P]], t, {face: .55, y: LANTAI_T, jongkok: () => .5 + .08 * Math.sin(t * 7.85)});
+  if (nama === 'hook') { if (t < T_PADAHAL + .3 && !klipTokoh('gali', 'gali', 0, .22, 43.75, [[0, GALI_P]], t, {face: .55, y: LANTAI_T})) tokoh('gali', [[0, .22, 43.75]], [[0, GALI_P]], t, {face: .55, y: LANTAI_T, jongkok: () => .5 + .08 * Math.sin(t * 7.85)});
+    else if (t < T_PADAHAL + .3) sekopDiTangan(TOKOH.gali, SEKOP_T);   /* GERAK_CC: sekop mengikuti kedua tangan klip menggali */
     tokoh('sov1', [[0, 0, -3.3]], [[0, TEGAS]], t, {face: 0, y: LANTAI_T}); }
   if (nama === 'sadap') tokoh('tek1', [[0, -.3, -3.5]], [[0, DENGAR]], t, {face: Math.PI, y: LANTAI_T, jongkok: () => .55});
   if (nama === 'rekam') { tokoh('tek1', [[0, -1.6, -2.0]], [[0, DENGAR]], t, {face: Math.PI, jongkok: () => .42}); tokoh('tek2', [[0, 1.6, -2.0]], [[0, DENGAR]], t, {face: Math.PI + .1, jongkok: () => .42});

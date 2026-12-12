@@ -59,6 +59,7 @@ const KILAT = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), glowM('#FFC060', 5))
 const ASAP_S = buatAsap(140, LG.grup, {warna: '#D8D2C4'}), DEBU = buatAsap(260, LG.grup, {warna: '#B8A07A'}), DEBU_T = buatAsap(200, LG.grup, {warna: '#C4AE88'});
 const ujung = s => { s.updateMatrixWorld(true); const a = s.userData.parts.ayun || s; a.updateMatrixWorld(true); return a.localToWorld(V3(0, .06, .98)); };
 /* jadwal tembakan (burst) */
+window.GERAK_CC = true;   /* gerak CozyClay (uji 006): jalan/diam/gestur/jongkok dari klip; pratinjau sebelum/sesudah bisa mematikannya */
 const T_KABUR = kt('kabur'), T_MACET = kt('macet');
 const tembak = (t, nama) => nama === 'tempur1' ? (t > kt('emu', 1) - .2 && t < T_KABUR + .6) : nama === 'tempur2' ? (t > kt('dekat') + .1 && t < T_MACET - .05) : nama === 'truk' ? (t > kt('menembak') && t < kt('bergelombang') + .8) : false;
 

@@ -209,8 +209,8 @@ const klipTokoh = (k, nama0, t0, x, z, J, t, o = {}) => { if (!CC()) return fals
   const wx = x + (K.x * cs + K.z * sn) * sk, wz = z + (-K.x * sn + K.z * cs) * sk, yaw = face + K.yaw;
   c.root.rotation.order = 'YXZ'; c.root.rotation.set(0, yaw, 0); c.root.visible = true; c.root.position.set(wx, o.y !== undefined ? o.y : TANAH(wx, wz), wz);
   const {pose} = poseAt(J, t), st = Object.assign({blink: kedip(t + x * 7), talk: o.talk ? bicara(t) : 0, wind: +(Math.sin(t * 1.7) * .8).toFixed(2)}, pose);
-  if (K.tangan.handL) st.handL = K.tangan.handL; if (K.tangan.handR) st.handR = K.tangan.handR;
-  c.pose({t, ph: 0, vv: 0, q: 0, ant: 0, jongkok: 0, condong: 0, headYaw: Math.max(-.5, Math.min(.5, Math.atan2(Math.sin(camY - yaw), Math.cos(camY - yaw)) * .45)), clip: K, st});
+  if (o.lengan !== 'pose') { if (K.tangan.handL) st.handL = K.tangan.handL; if (K.tangan.handR) st.handR = K.tangan.handR; }
+  c.pose({t, ph: 0, vv: 0, q: 0, ant: 0, jongkok: 0, condong: 0, headYaw: Math.max(-.5, Math.min(.5, Math.atan2(Math.sin(camY - yaw), Math.cos(camY - yaw)) * .45)), clip: K, st, lenganKlip: o.lengan !== 'pose'});
   c.root.updateMatrixWorld(true); return true; };
 /* tinggi & jarak tangan (m, ruang tokoh) di frame pertama klip → untuk menaruh meja/mesin tik/peti di depan tokoh yang duduk */
 const posisiTangan = (k, nama) => { const c = TOKOH[k], D = (window.GERAK_LIB || {})[nama]; if (!D || !c.skala) return null; const r = c.root, p0 = r.position.clone(), q0 = r.quaternion.clone(), v0 = r.visible;
@@ -218,11 +218,19 @@ const posisiTangan = (k, nama) => { const c = TOKOH[k], D = (window.GERAK_LIB ||
   const a = r.worldToLocal(c.handPos(0)), b = r.worldToLocal(c.handPos(1)); r.position.copy(p0); r.quaternion.copy(q0); r.visible = v0; c._kf = null;
   return {y: (a.y + b.y) / 2, maju: (a.z + b.z) / 2, lebar: Math.abs(a.x - b.x)}; };
 /* tokoh di dunia: tinggi dari TANAH (atau o.y), tiarap bertahap opsional */
-const tokoh = (k, P, J, t, o = {}) => { const c = TOKOH[k]; c.root.rotation.order = 'YXZ'; const kt2 = o.tiarap ? o.tiarap(t) : 0, a = clamp(kt2 / .35), b = E.io(clamp((kt2 - .35) / .65));
+const _mulai = (f, a, b) => { if (!(f(b) > 0)) return null; if (f(a) > 0) return a; for (let i = 0; i < 30; i++) { const m = (a + b) / 2; if (f(m) > 0) b = m; else a = m; } return b; };
+const tokoh = (k, P, J, t, o = {}) => { const c = TOKOH[k];
+  /* GERAK_CC: tiarap = klip CozyClay 'tiarap' (jongkok → jatuh ke depan → telungkup) dari titik & arah tokoh saat mulai */
+  if (o.tiarap && CC()) { const ts = _mulai(o.tiarap, 0, t); if (ts !== null) { const m0 = pasang(c, 0, P, J, ts, o), p = c.root.position, yaw = c.root.rotation.y, x = p.x, z = p.z;
+    if (klipTokoh(k, 'tiarap', ts, x, z, J, t, {face: yaw, y: o.y !== undefined ? o.y : TANAH(x, z)})) return m0; } }
+  c.root.rotation.order = 'YXZ'; const kt2 = o.tiarap ? o.tiarap(t) : 0, a = clamp(kt2 / .35), b = E.io(clamp((kt2 - .35) / .65));
   const o2 = kt2 > 0 ? Object.assign({}, o, {jongkok: () => .85 * a * (1 - b) + (o.jongkok ? o.jongkok(t) : 0)}) : o;
   const m = pasang(c, 0, P, J, t, o2); const p = c.root.position, yaw = c.root.rotation.y;
   const y = o.y !== undefined ? o.y : TANAH(p.x, p.z); c.root.rotation.x = 1.45 * b; p.x += Math.sin(yaw) * .45 * b; p.z += Math.cos(yaw) * .45 * b; p.y = y + .1 * b; c.root.updateMatrixWorld(true); return m; };
-const kabur = (x, z, dx, dz, tLari, v = 3.4) => { const L = Math.hypot(dx, dz), T = L / v; return [[0, x, z], [tLari, x, z], [tLari + T, x + dx, z + dz]]; };
+const kabur = (x, z, dx, dz, tLari, v = 3.4) => { const L = Math.hypot(dx, dz), T = L / v;
+  /* GERAK_CC: lintasan fungsi — percepat .5 dtk, lari rata, melambat .5 dtk → langkah lari menyambung (tanpa puncak 1,5× smoothstep) */
+  if (CC()) { const A = .5; return u => { const r = u - tLari, s = r <= 0 ? 0 : r < A ? v * r * r / (2 * A) : r < T ? v * (r - A / 2) : r < T + A ? L - v * (T + A - r) ** 2 / (2 * A) : L; return [x + dx * s / L, z + dz * s / L]; }; }
+  return [[0, x, z], [tLari, x, z], [tLari + T, x + dx, z + dz]]; };
 /* Opa di meja: masuk dari sisi (dari = -1 kiri / 1 kanan) lalu berdiri di x, bicara */
 /* ease kecepatan rata (trapesium): naik & turun r bagian, tengah konstan → langkah jalan stabil tanpa puncak kecepatan */
 const rata = (k, r = .25) => { k = Math.max(0, Math.min(1, k)); return k < r ? k * k / (2 * r * (1 - r)) : k > 1 - r ? 1 - (1 - k) * (1 - k) / (2 * r * (1 - r)) : (k - r / 2) / (1 - r); };

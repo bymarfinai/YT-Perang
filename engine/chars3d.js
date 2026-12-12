@@ -197,7 +197,7 @@
       });
       // klip gerak hasil panggang (tools/cozyclay/bake.mjs): sendi mengikuti data, gerak sekunder di bawah tetap jalan.
       // m.clip = klip utuh; tanpa m.clip tapi m.gerak (window.GERAK_CC) → siklus jalan CozyClay (fase dari jarak) + lapisan diam
-      let K = m.clip, armsFromK = !!K;
+      let K = m.clip, armsFromK = !!K && m.lenganKlip !== false;   // lenganKlip:false → lengan tetap dari pose episode (mis. duduk tapi tangan di meja / menunjuk)
       if (!K && m.gerak && LIB().jalan) {
         const G = m.gerak, L = LIB(), v = G.v || 0, vXB = v / C.skala, j = G.jarak || 0;
         const wW = smooth((v - .04) / .3), cF = L.jalanCepat ? smooth((vXB - 1.25) / .4) : 0;
@@ -210,6 +210,13 @@
         const Kd = L.diam ? loopAt(L.diam, t + (G.seed || 0)) : null;
         K = Kw && Kd ? mixK(Kd, Kw, wW) : (Kw || Kd);
         // lengan ikut ayunan klip selama lengan "istirahat"; bobotnya memudar (bukan ya/tidak) saat gestur mulai mengangkat lengan → tangan tidak meloncat
+        // jongkok (0..1, kedalaman lama: panggul turun jk·0,34 m) → pose diam dari klip 'jongkok' di frame yang panggulnya setinggi itu;
+        // sambil berjalan: tekuk tambahan seperti cara lama di atas siklus jalan (tidak menyeret pose jongkok penuh ke langkah)
+        if (jk > 0 && L.jongkok && K) { const Dj = L.jongkok, n = Dj.f.length, ib = Dj.kolom.indexOf('bob'), tg = -jk * .34 / C.skala; let fr = n - 1;
+          for (let i = 1; i < n; i++) if (Dj.f[i][ib] <= tg) { const a = Dj.f[i - 1][ib], b = Dj.f[i][ib]; fr = i - 1 + (a - tg) / Math.max(1e-6, a - b); break; }
+          const i0 = Math.min(n - 2, Math.floor(fr)), Kj = rowK(Dj.kolom, Dj.f[i0], Dj.f[i0 + 1], fr - i0); Kj.x = K.x; Kj.z = K.z; Kj.yaw = K.yaw;
+          K = mixK(K, Kj, smooth(jk / .06) * (1 - wW)); const a = jk * wW;
+          K = { ...K, kR_kn: K.kR_kn + 2 * a, kL_kn: K.kL_kn + 2 * a, kR_th: K.kR_th - 1.15 * a, kL_th: K.kL_th - 1.15 * a, torX: K.torX + .5 * a, bob: K.bob - .34 * a / C.skala }; }
         const restA = a => !a ? 1 : smooth((.95 - a[0]) / .55) * smooth((.95 - a[1]) / .5), rest = restA(st.armL) * restA(st.armR) * smooth(1 - Math.abs(st.fwdL || 0) * 4) * smooth(1 - Math.abs(st.fwdR || 0) * 4);
         armsFromK = rest * wW > .002 ? rest * wW : 0;
         if (K) K = { ...K, bob: K.bob - q * .022 / C.skala, kR_kn: K.kR_kn + q * .26, kL_kn: K.kL_kn + q * .26 };
