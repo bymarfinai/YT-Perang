@@ -304,12 +304,13 @@ window.KARAKTER = (t, nama) => { for (const k in TOKOH) { TOKOH[k].root.visible 
   if (nama === 'asli') opaMeja(t, 0, [[0, HOSTST.open], [kt('asli') - .1, HOSTST.senang]], {diam: 1, x: -.45});
   if (nama === 'rencana') opaMeja(t, TA(2) + .1, [[kt('rahasia') - .1, HOSTST.point], [kt('gali') - .1, HOSTST.open]], {dari: 1});
   if (nama === 'tutup') opaMeja(t, TA(12) + .1, [[kt('rahasia', 1) - .1, HOSTST.point], [kt('bocor') - .1, HOSTST.open], [kt('tanah', 2) + .3, HOSTST.wink]], {dari: 1, x: .14});
-  if (nama === 'tanah') { const t0 = TA(4) + .2, m = tokoh('buruh', [[t0, 9.9, 128.8], [t0 + 2.2, 9.2, 133.4]], [[0, BAWA]], t, {y: 1.1});
+  if (nama === 'tanah') { const t0 = TA(4) + .2, m = tokoh('buruh', CC() ? u => { const k = .3 + .7 * rata((u - t0 + .15) / 2.45); return [lerp(9.9, 9.2, k), lerp(128.8, 133.4, k)]; } : [[t0, 9.9, 128.8], [t0 + 2.2, 9.2, 133.4]], [[0, BAWA]], t, {y: 1.1});
     KARUNG_P.position.set(m.x, 1.1 + 1.42, m.z); KARUNG_P.rotation.set(0, TOKOH.buruh.root.rotation.y + Math.PI / 2, 0); }
   if (nama === 'tur') { const tm = kt('menemukan') - .7, tw = kt('wartawan') - .5;
-    const a = tokoh('sov1', [[tm, .3, -4.3], [tm + 2.6, .32, 1.6]], [[0, SENTER_P]], t, {y: LANTAI_T, jongkok: () => .12});
-    const b = tokoh('sov2', [[tm + .4, -.3, -4.5], [tm + 3.0, -.34, .7]], [[0, SENTER_P]], t, {y: LANTAI_T, jongkok: () => .12});
-    [a, b].forEach((m, i) => { const g = SENTER[i], yaw = TOKOH[i ? 'sov2' : 'sov1'].root.rotation.y; g.visible = t > tm; g.position.set(m.x + Math.sin(yaw) * .32 + Math.cos(yaw) * .18 * (i ? -1 : 1), LANTAI_T + 1.0, m.z + Math.cos(yaw) * .32); g.rotation.set(-.08, yaw, 0); });
+    const jl = (t0, t1, x0, z0, x1, z1) => u => { const k = rata((u - t0) / (t1 - t0)); return [lerp(x0, x1, k), lerp(z0, z1, k)]; };
+    const a = tokoh('sov1', CC() ? jl(tm - 1.3, tm + 2.6, .3, -4.3, .32, 1.6) : [[tm, .3, -4.3], [tm + 2.6, .32, 1.6]], [[0, SENTER_P]], t, {y: LANTAI_T, jongkok: () => .12});
+    const b = tokoh('sov2', CC() ? jl(tm - .9, tm + 3.0, -.3, -4.5, -.34, .7) : [[tm + .4, -.3, -4.5], [tm + 3.0, -.34, .7]], [[0, SENTER_P]], t, {y: LANTAI_T, jongkok: () => .12});
+    [a, b].forEach((m, i) => { const g = SENTER[i], yaw = TOKOH[i ? 'sov2' : 'sov1'].root.rotation.y; g.visible = t > tm - (CC() ? 1.3 - i * .4 : 0); g.position.set(m.x + Math.sin(yaw) * .32 + Math.cos(yaw) * .18 * (i ? -1 : 1), LANTAI_T + 1.0, m.z + Math.cos(yaw) * .32); g.rotation.set(-.08, yaw, 0); });
     if (t > tw - .3) { tokoh('w1', [[tw, .1, -4.6], [tw + 2.4, .1, -1.6]], [[0, BERDIRI], [kt('tur') - .2, TUNJUK]], t, {y: LANTAI_T, jongkok: () => .1, talk: 0});
       const c = tokoh('w2', [[tw + .3, -.3, -4.8], [tw + 2.6, -.25, -2.6]], [[0, FOTO_P]], t, {y: LANTAI_T, jongkok: () => .1}); tokoh('w3', [[tw + .6, .3, -5.0], [tw + 2.8, .3, -3.4]], [[0, FOTO_P]], t, {y: LANTAI_T, jongkok: () => .1});
       [[kt('wartawan') + .3, 0], [kt('untuk', 1) + .1, 1], [kt('tur') + .25, 0], [kt('tur') + .7, 1]].forEach(([tk, j]) => { const d = t - tk; if (d > 0 && d < .25) { const k = 1 - d / .25, src = j ? c : {x: .3, z: -3.4 + 0}; const m = KILAT[j]; m.position.set(src.x, LANTAI_T + 1.25, src.z + .25); m.scale.setScalar(1 + 3 * k); m.material.opacity = k; LAMPU_KILAT.position.copy(m.position); LAMPU_KILAT.intensity = Math.max(LAMPU_KILAT.intensity, 6 * k); } }); } }
