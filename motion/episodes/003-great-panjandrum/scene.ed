@@ -524,9 +524,9 @@ function aturKeping(pusat, t, tB) { const u0 = t - tB; KEPING.m.visible = u0 > 0
     const y = Math.max(g + k.s.y / 2, pusat.y + k.v.y * u - 4.9 * u * u), mendarat = y <= g + k.s.y / 2 + .001, uh = mendarat ? Math.min(u, (k.v.y + Math.sqrt(k.v.y * k.v.y + 19.6 * Math.max(0, pusat.y - g))) / 9.8) : u;
     _E.set(k.w.x * uh, k.w.y * uh, k.w.z * uh); _Q.setFromEuler(_E); _M4.compose(V3(pusat.x + k.v.x * uh, y, pusat.z + k.v.z * uh), _Q, k.s); KEPING.m.setMatrixAt(i, _M4); });
   KEPING.m.instanceMatrix.needsUpdate = true; }
-function pecahPJ(P, t, tB) { const pr = P.badan.userData.parts; if (!pr || !pr.drum) return;
+function pecahPJ(P, t, tB) { const pr = P.badan.userData.parts; if (!pr || !pr.drum) return; const gul = pr.drum.rotation.x;   /* putaran guling dari pasangPJ — jangan ikut direset */
   for (const k of ['rodal', 'rodar', 'rodam', 'drum']) { const g = pr[k]; if (!g) continue; if (!PUING[k]) PUING[k] = {p: g.position.clone(), r: g.rotation.clone()}; g.position.copy(PUING[k].p); g.rotation.copy(PUING[k].r); }
-  const u = t - tB; if (u <= 0) return; const lompat = (v0, uu) => Math.max(0, v0 * uu - 4.9 * uu * uu);
+  pr.drum.rotation.x = gul; const u = t - tB; if (u <= 0) return; const lompat = (v0, uu) => Math.max(0, v0 * uu - 4.9 * uu * uu);
   const d = pr.drum; d.position.y += lompat(7, u); d.position.z += 1.6 * u; d.rotation.x += u * 3.2; d.rotation.z += u * 1.4;
   [['rodal', -1], ['rodar', 1], ['rodam', 0]].forEach(([k, s]) => { const g = pr[k]; if (!g) return; const uu = Math.min(u, 2.2);
     g.position.x += s * 2.4 * uu; g.position.y += lompat(4 + Math.abs(s), uu); g.position.z += (s ? .8 : 3.2) * uu; g.rotation.z = -s * Math.min(1.5, uu * 1.3) + (s ? 0 : uu * 2); }); }
