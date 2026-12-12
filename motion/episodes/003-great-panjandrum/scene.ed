@@ -399,8 +399,8 @@ const poseAt = (J, t) => { let i = -1; for (let k = 0; k < J.length; k++) if (t 
    Mode lama (tanpa GERAK_CC) memperlakukan lintasan fungsi seperti dulu: tanpa langkah. */
 /* panjang langkah (m dunia) tokoh c di kecepatan v: campuran jalan / jalan cepat / lari persis seperti chars3d → fase bersama */
 const _sm = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
-const langkahCC = (c, v) => { const L = window.GERAK_LIB, sk = c.skala, vXB = v / sk, cF = L['jalan-cepat'] ? _sm((vXB - 1.25) / .4) : 0, cL = L.lari ? _sm((vXB - 3.1) / .5) : 0;
-  let p = L.jalan.panjang * (1 - cF) + (cF ? L['jalan-cepat'].panjang * cF : 0); if (cL) p = p * (1 - cL) + L.lari.panjang * cL; return Math.max(p * sk, v / 2.4); };   /* irama ≤ 2,4 siklus/dtk: kaki tokoh pendek → lari tidak kesetanan */
+const langkahCC = (c, v) => { const L = window.GERAK_LIB, sk = c.skala, vXB = v / sk, cF = L['jalan-cepat'] ? _sm((vXB - 1.25) / .4) : 0, cL = L.lari ? _sm((vXB - 2.3) / .5) : 0;
+  let p = L.jalan.panjang * (1 - cF) + (cF ? L['jalan-cepat'].panjang * cF : 0); if (cL) p = p * (1 - cL) + L.lari.panjang * cL; return Math.max(p * sk, v / 2.1); };   /* irama ≤ 2,1 siklus/dtk: kaki tokoh pendek → lari tidak kesetanan */
 /* fase langkah (siklus) = ∫ jarak / langkah(v) dari u0 sampai t, grid .04 dtk tetap (dari u0) → fase konsisten antar frame; pos(u) → [x, z].
    Tiap "lari" gerak (sampai tokoh berhenti) panjang langkahnya disetel sedikit (±25%) supaya fase saat berhenti jatuh di posisi kaki sejajar
    (fase .08 / .60 klip jalan) → tokoh tidak membeku di tengah langkah lalu kakinya ditarik rapat mendadak. Lari yang belum selesai diintip ke depan. */
@@ -550,7 +550,7 @@ const tokoh = (k, P, J, t, o = {}) => { const c = TOKOH[k];
   const m = pasang(c, 0, P, J, t, o2); const p = c.root.position, yaw = c.root.rotation.y;
   let y = o.y !== undefined ? o.y : tinggi(p.x, p.z); c.root.rotation.x = 1.45 * b; p.x += Math.sin(yaw) * .45 * b; p.z += Math.cos(yaw) * .45 * b; p.y = y + .1 * b; c.root.updateMatrixWorld(true); return m; };
 /* kabur: berdiri di (x,z) lalu lari ke arah [dx,dz] mulai tLari */
-const kabur = (x, z, dx, dz, tLari, v = 3.4) => { const L = Math.hypot(dx, dz), T = L / v;
+const kabur = (x, z, dx, dz, tLari, v = 3.4) => { if (CC()) v *= .8; const L = Math.hypot(dx, dz), T = L / v;
   /* GERAK_CC: lintasan fungsi — percepat .8 dtk, lari rata, melambat .8 dtk → langkah lari menyambung (tanpa puncak 1,5× smoothstep) */
   if (CC()) { const A = .8; return u => { const r = u - tLari, s = r <= 0 ? 0 : r < A ? v * r * r / (2 * A) : r < T ? v * (r - A / 2) : r < T + A ? L - v * (T + A - r) ** 2 / (2 * A) : L; return [x + dx * s / L, z + dz * s / L]; }; }
   return [[0, x, z], [tLari, x, z], [tLari + T, x + dx, z + dz]]; };
