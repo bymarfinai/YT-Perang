@@ -299,8 +299,9 @@ window.KARAKTER = (t, nama) => { for (const k in TOKOH) { TOKOH[k].root.visible 
   if (nama === 'retak') opaMeja(t, 0, J_RETAK(), {diam: 1, x: -.45});
   if (nama === 'campur') opaMeja(t, 0, J_CAMPUR(), {diam: 1, x: -.45});
   if (nama === 'cair') opaMeja(t, 0, [[0, poseAt(J_CAMPUR(), TA(7)).pose], [TA(7) + .1, HOSTST.point], [kt('mencair') - .1, HOSTST.wink]], {diam: 1, x: -.45});   /* mulai dari pose akhir 'campur' */
-  if (nama === 'batal') opaMeja(t, TA(13) + .1, [[kt('melonjak') - .1, HOSTST.worried], [kt('dibekukan') - .1, HOSTST.stern]], {dari: -1});
-  if (nama === 'analogi') opaMeja(t, 0, [[0, HOSTST.open], [kt('tahan') - .1, HOSTST.kaget]], {diam: 1, x: -.45});
+  const J_BATAL = () => [[kt('melonjak') - .1, HOSTST.worried], [kt('dibekukan') - .1, HOSTST.stern]];
+  if (nama === 'batal') opaMeja(t, TA(13) + .1, J_BATAL(), {dari: -1});
+  if (nama === 'analogi') opaMeja(t, 0, [[0, poseAt([[0, HOSTST.jalan]].concat(J_BATAL()), TA(14)).pose], [TA(14) + .1, HOSTST.open], [kt('tahan') - .1, HOSTST.kaget]], {diam: 1, x: -.34});   /* menyambung dari akhir 'batal' (pose & posisi sama) */
   if (nama === 'tutup') opaMeja(t, TA(16) + .1, [[kt('paling') - .1, HOSTST.point], [kt('nyaris', 1) - .1, HOSTST.open], [kt('kenyataan') + .3, HOSTST.wink]], {dari: 1});
   if (nama === 'pyke') tokoh('pyke', [[0, 0, -2.4]], [[0, TULIS], [kt('ide') - .3, TUNJUK]], t, {face: 0, y: -.42, talk: 0});
   if (diAula(nama)) { const loncat = nama === 'mantul' ? Math.max(0, Math.sin(Math.PI * clamp((t - kt('nyaris') + .1) / .45))) * .25 : 0;
