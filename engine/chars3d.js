@@ -214,7 +214,7 @@
         // sambil berjalan: tekuk tambahan seperti cara lama di atas siklus jalan (tidak menyeret pose jongkok penuh ke langkah)
         if (jk > 0 && L.jongkok && K) { const Dj = L.jongkok, n = Dj.f.length, ib = Dj.kolom.indexOf('bob'), tg = -jk * .34 / C.skala; let fr = n - 1;
           for (let i = 1; i < n; i++) if (Dj.f[i][ib] <= tg) { const a = Dj.f[i - 1][ib], b = Dj.f[i][ib]; fr = i - 1 + (a - tg) / Math.max(1e-6, a - b); break; }
-          const i0 = Math.min(n - 2, Math.floor(fr)), Kj = rowK(Dj.kolom, Dj.f[i0], Dj.f[i0 + 1], fr - i0); Kj.x = K.x; Kj.z = K.z; Kj.yaw = K.yaw;
+          fr = Math.max(0, Math.min(n - 1, fr)); const i0 = Math.min(n - 2, Math.floor(fr)), Kj = rowK(Dj.kolom, Dj.f[i0], Dj.f[i0 + 1], fr - i0);   // fr dijepit: jongkok sangat dangkal tidak keluar dari rentang klip Kj.x = K.x; Kj.z = K.z; Kj.yaw = K.yaw;
           K = mixK(K, Kj, smooth(jk / .06) * (1 - wW)); const a = jk * wW;
           K = { ...K, kR_kn: K.kR_kn + 2 * a, kL_kn: K.kL_kn + 2 * a, kR_th: K.kR_th - 1.15 * a, kL_th: K.kL_th - 1.15 * a, torX: K.torX + .5 * a, bob: K.bob - .34 * a / C.skala }; }
         const restA = a => !a ? 1 : smooth((.95 - a[0]) / .55) * smooth((.95 - a[1]) / .5), rest = restA(st.armL) * restA(st.armR) * smooth(1 - Math.abs(st.fwdL || 0) * 4) * smooth(1 - Math.abs(st.fwdR || 0) * 4);
