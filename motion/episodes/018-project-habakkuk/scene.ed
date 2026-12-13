@@ -295,9 +295,10 @@ BIDIK = bidikanDari(BIDIKAN);
 /* --- tokoh tiap adegan --- */
 window.KARAKTER = (t, nama) => { for (const k in TOKOH) { TOKOH[k].root.visible = false; TOKOH[k].root.rotation.x = 0; }
   if (nama === 'celah') opaMeja(t, TA(2) + .1, [[kt('jangkauan') - .1, HOSTST.point], [kt('langka') - .1, HOSTST.worried]], {dari: 1});
-  if (nama === 'retak') opaMeja(t, 0, [[0, HOSTST.point], [kt('retak') - .1, HOSTST.kaget]], {diam: 1, x: -.45});
-  if (nama === 'campur') opaMeja(t, 0, [[0, HOSTST.kaget], [TA(6) + .1, HOSTST.open], [kt('namanya') - .1, HOSTST.senang]], {diam: 1, x: -.45});   /* mulai dari pose akhir 'retak' (kamera menyambung) → tangan tidak meloncat */
-  if (nama === 'cair') opaMeja(t, 0, [[0, HOSTST.senang], [TA(7) + .1, HOSTST.point], [kt('mencair') - .1, HOSTST.wink]], {diam: 1, x: -.45});   /* mulai dari pose akhir 'campur' */
+  const J_RETAK = () => [[0, HOSTST.point], [kt('retak') - .1, HOSTST.kaget]], J_CAMPUR = () => [[0, poseAt(J_RETAK(), TA(6)).pose], [TA(6) + .1, HOSTST.open], [kt('namanya') - .1, HOSTST.senang]];   /* adegan meja menyambung: mulai dari pose PERSIS di akhir adegan sebelumnya */
+  if (nama === 'retak') opaMeja(t, 0, J_RETAK(), {diam: 1, x: -.45});
+  if (nama === 'campur') opaMeja(t, 0, J_CAMPUR(), {diam: 1, x: -.45});
+  if (nama === 'cair') opaMeja(t, 0, [[0, poseAt(J_CAMPUR(), TA(7)).pose], [TA(7) + .1, HOSTST.point], [kt('mencair') - .1, HOSTST.wink]], {diam: 1, x: -.45});   /* mulai dari pose akhir 'campur' */
   if (nama === 'batal') opaMeja(t, TA(13) + .1, [[kt('melonjak') - .1, HOSTST.worried], [kt('dibekukan') - .1, HOSTST.stern]], {dari: -1});
   if (nama === 'analogi') opaMeja(t, 0, [[0, HOSTST.open], [kt('tahan') - .1, HOSTST.kaget]], {diam: 1, x: -.45});
   if (nama === 'tutup') opaMeja(t, TA(16) + .1, [[kt('paling') - .1, HOSTST.point], [kt('nyaris', 1) - .1, HOSTST.open], [kt('kenyataan') + .3, HOSTST.wink]], {dari: 1});
