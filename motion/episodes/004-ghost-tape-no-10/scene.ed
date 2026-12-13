@@ -22,6 +22,7 @@ const envLangit = (() => { const c = kanvas(512, 256), x = c.getContext('2d'), g
 /*@KIT forma*/
 /*@KIT lingkungan*/
 /*@KIT seri*/
+window.GERAK_CC = true;   /* gerak CozyClay (assets/gerak): jalan/diam/gestur dari klip — lihat motion/kit/seri.js */
 /* ============ [4] DUNIA: hutan rimba + sungai (LING) ============ */
 const HUTAN = LING.hutan(); DUNIA.add(HUTAN.grup); TANAH = HUTAN.h;
 const SX = HUTAN.sungai, P0 = HUTAN.contoh, AIR_Y = -1.1;

@@ -263,7 +263,7 @@ const BIDIKAN = [
   /* 8 bidik (meja) */
   [TA(7), mejaPeta(TA(7), AK(7), [.0, 0, .42], 50)],
   /* 9 lewat: torpedo memotong di belakang buritan */
-  [TA(8), t => { const k = E.io(antara(t, TA(8), AK(8))); return {p: L3([X_SILANG + 40, 16, -70], [X_SILANG + 48, 20, -76], k), s: L3([X_SILANG + 2, 0, -6], [X_SILANG + 6, 1, 4], k), fov: 42, bebas: 1}; }],
+  [TA(8), t => { const k = E.io(antara(t, TA(8), AK(8))); return {p: L3([X_SILANG + 24, 9, -38], [X_SILANG + 30, 11, -42], k), s: L3([X_SILANG + 2, 0, -6], [X_SILANG + 6, 1, 4], k), fov: 42, bebas: 1}; }],
   /* 10 armada: dari udara */
   [TA(9), t => { const k = E.io(antara(t, TA(9), AK(9))), q = posDZ('armada', t), a = 2.4 + .5 * k, R = lerp(620, 700, k);
     return {p: [q.x + Math.cos(a) * R, lerp(190, 280, k), q.z + Math.sin(a) * R], s: [q.x, 0, q.z + 30], fov: 42, bebas: 1}; }],
@@ -444,6 +444,7 @@ const envLangit = (() => { const c = kanvas(512, 256), x = c.getContext('2d'), g
 /*@KIT forma*/
 /*@KIT lingkungan*/
 /*@KIT seri*/
+window.GERAK_CC = true;   /* gerak CozyClay (assets/gerak): jalan/diam/gestur dari klip — lihat motion/kit/seri.js */
 let T_NOW = 0;
 const WP = (o, v) => { o.updateMatrixWorld(true); return o.localToWorld(V3(...v)).toArray(); };
 const mGlow = (c, k = 3) => new THREE.MeshBasicMaterial({color: C(c).multiplyScalar(k), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false});

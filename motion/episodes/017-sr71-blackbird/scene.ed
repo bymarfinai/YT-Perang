@@ -19,6 +19,7 @@ const envLangit = (() => { const c = kanvas(512, 256), x = c.getContext('2d'), g
 /*@KIT forma*/
 /*@KIT lingkungan*/
 /*@KIT seri*/
+window.GERAK_CC = true;   /* gerak CozyClay (assets/gerak): jalan/diam/gestur dari klip — lihat motion/kit/seri.js */
 let T_NOW = 0;
 const WP = (o, v) => { o.updateMatrixWorld(true); return o.localToWorld(V3(...v)).toArray(); };
 const mGlow = (c, k = 3) => new THREE.MeshBasicMaterial({color: C(c).multiplyScalar(k), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false});

@@ -472,6 +472,7 @@ const envLangit = (() => { const c = kanvas(512, 256), x = c.getContext('2d'), g
 /*@KIT forma*/
 /*@KIT lingkungan*/
 /*@KIT seri*/
+window.GERAK_CC = true;   /* gerak CozyClay (assets/gerak): jalan/diam/gestur dari klip — lihat motion/kit/seri.js */
 /* ============ [4a] LAUT LEPAS: ombak Gerstner ringan + buih di sekeliling lambung ============ */
 const LAUT_ATAS = new THREE.Group(); DUNIA.add(LAUT_ATAS);
 const ULT = {uDeep: {value: C('#0C2634')}, uCrest: {value: C('#2E6A76')}, uBuih: {value: C('#E8ECEA')}, uK1: {value: new THREE.Vector4(0, 0, 0, 96)}, uK2: {value: new THREE.Vector4(0, 0, 0, 0)}};
