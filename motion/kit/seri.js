@@ -196,7 +196,7 @@ const pasang = (c, y, P, J, t, o = {}) => { const m = jalur(P, t, c.h, CC() && c
   c.root.visible = true; c.root.position.set(m.x, y, m.z); c.root.rotation.y = yaw;
   c.pose({t, ph: m.ph, vv: m.vv, q: m.q, ant: o.ant ? o.ant(t) : 0, jongkok: o.jongkok ? o.jongkok(t) : 0, condong: (o.condong || 0) * m.vv, headYaw: Math.max(-.5, Math.min(.5, Math.atan2(Math.sin(camY - yaw), Math.cos(camY - yaw)) * .45)) + (o.lirik ? o.lirik(t) : 0),
     st: Object.assign({blink: kedip(t + m.x * 7), talk: o.talk ? bicara(t) : 0, wind: +wind.toFixed(2)}, pose),
-    gerak: CC() ? {v: m.sp, jarak: m.dist, fase: m.fase, seed: c.seed || 0} : null, torsoAdd: tor || null, simpanK: o.simpanK});
+    gerak: CC() ? {v: o.melayang ? 0 : m.sp, jarak: m.dist, fase: m.fase, seed: c.seed || 0} : null, torsoAdd: tor || null, simpanK: o.simpanK});
   c.root.updateMatrixWorld(true); return m; };
 /* aksi badan penuh dari klip CozyClay (duduk, duduk-tulis, angkat, gali, tiarap, …) di titik pijak (x, z), mulai t0.
    'sekali' ditahan di pose akhir, 'diam'/'siklus' diulang; nama berakhiran '<' diputar mundur ('duduk<' = berdiri).
