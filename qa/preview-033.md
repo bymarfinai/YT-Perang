@@ -1,5 +1,7 @@
 # Episode 033 — preview Sculta, bukan studio asli
 
+**9 model selesai dalam cakupan batch; menunggu Gerbang 1 visual.**
+
 [QA teknis](asset-033-teknis.md)
 
 ## kapal-vasa-1628
@@ -46,3 +48,23 @@
 ![barang-bollard-dermaga-kayu](forma/barang-bollard-dermaga-kayu.png)
 
 [GLB](../assets/forma/barang-bollard-dermaga-kayu.glb) · [Source](../assets/forma/src/barang-bollard-dermaga-kayu.forma)
+
+## Tambahan: tiga kondisi kapal, tampak buritan dan samping (1024 px)
+
+### kapal-vasa-1628
+
+![Buritan](eps033/kapal-vasa-1628-buritan.png)
+
+![Samping](eps033/kapal-vasa-1628-samping.png)
+
+### kapal-vasa-bangkai
+
+![Buritan](eps033/kapal-vasa-bangkai-buritan.png)
+
+![Samping](eps033/kapal-vasa-bangkai-samping.png)
+
+### kapal-vasa-museum
+
+![Buritan](eps033/kapal-vasa-museum-buritan.png)
+
+![Samping](eps033/kapal-vasa-museum-samping.png)

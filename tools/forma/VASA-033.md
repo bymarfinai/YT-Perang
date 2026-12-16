@@ -2,12 +2,12 @@
 Base Claude 0aa8af8. Naskah: episodes/033-kapal-vasa. Produksi aset saja; scene, VO, efek layar dan status episode tetap.
 
 ## Inventaris
-- kapal-vasa-1628: 2255 part
-- kapal-vasa-bangkai: 1654 part
-- kapal-vasa-museum: 1868 part
-- kapal-ponton-vasa: 94 part
+- kapal-vasa-1628: 2313 part
+- kapal-vasa-bangkai: 1663 part
+- kapal-vasa-museum: 1877 part
+- kapal-ponton-vasa: 114 part
 - barang-pelampung-laut-klasik: 9 part
-- barang-motor-mini-roda-kecil: 59 part
+- barang-motor-mini-roda-kecil: 60 part
 - perabot-dudukan-kapal-museum: 20 part
 - perabot-platform-museum-kapal: 113 part
 - barang-bollard-dermaga-kayu: 23 part
@@ -21,10 +21,10 @@ Reuse: fasad-belanda, fasad-belanda-kecil, barang-tong, barang-peti, barang-tali
 - [Vasa Museum support](https://www.vasamuseet.se/en/support-vasa/questions-and-answers-about-the-support-vasa-project): dudukan pajangan visual generik, bukan rekayasa. Motor mini, bollard, platform dan pelampung interpretasi storyboard.
 
 ## Integrasi
-Haluan engine +Z; scene lama longitudinal X, perlu rotasi oleh reviewer. Draft visual 4,8 m. Museum dengan tiang bawah, bangkai tunggul dan papan rusak; hull tertutup sehingga dek rusak masih ilustratif. Rudder sumbu Y ±.2 rad, roda fl/rl sumbu X. Tidak ada tulisan.
+Haluan engine +Z; scene lama longitudinal X, perlu rotasi oleh reviewer. Draft visual 4,8 m. Museum dengan tiang bawah, bangkai tunggul dan papan rusak; hull bangkai memiliki ceruk dek atas dangkal dipotong dari badan, bukan rekonstruksi interior. Rudder sumbu Y ±.2 rad, roda fl/rl sumbu X. Tidak ada tulisan.
 
 ## Build
 node tools/forma/kit-vasa-033.mjs
 FORMA=/path/sculta node tools/forma-build.mjs kapal-vasa-1628,kapal-vasa-bangkai,kapal-vasa-museum,kapal-ponton-vasa,barang-pelampung-laut-klasik,barang-motor-mini-roda-kecil,perabot-dudukan-kapal-museum,perabot-platform-museum-kapal,barang-bollard-dermaga-kayu
 
-Fixture depan, belakang, atas, senja, dua detail, pose, samping dan rendah khusus. Status menunggu kompilasi.
+Fixture depan, belakang, atas, senja, dua detail, pose, samping dan rendah khusus. Final: 9 model, 6192 part, strict/reproducible/loader 9/9; 66 setup kamera numerik. Preview Sculta seluruh model diperiksa; revisi bidang merah, transom, ceruk dek bangkai, kabin ponton, setang motor dan akses tangga. Tambahan enam preview 1024 px (buritan/samping tiga varian kapal). Menunggu Gerbang 1 visual; tidak ada potret studio asli. [QA teknis](../../qa/asset-033-teknis.md) dan [galeri](../../qa/preview-033.md).

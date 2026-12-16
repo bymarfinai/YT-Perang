@@ -264,6 +264,8 @@ Tanda: ✅ sudah ada dan layak · 🟡 ada tapi perlu dinaikkan · ⬜ belum ada
 | Kendaraan lama: sedan 1930-an, lokomotif uap 4-6-0 + tender, derek gantri rangka kisi | 027 | 🟡 `sedan-30` (roda `fl/fr/rl/rr`), `lokomotif-uap` (opsi `LOKO_OPSI`, gerak roda + batang lewat `lokoJalan(B, sudut)` di forma.js; z = 0 di kepala rel), `tender-uap` (gandeng 9,5 m di belakang), `derek-gantri` (part `troli` geser x ±5 m); `tools/forma/kit-kereta.mjs`, lembar uji `motion/pustaka/uji-kereta.js`; menunggu Gerbang 1 |
 | Menara pemancar radio 28 m + rumah pemancar | 026 | 🟡 `menara-pemancar` (`tools/forma/kit-kereta.mjs`), lampu puncak `skyglass`; menunggu Gerbang 1 |
 
+| Tiga kondisi Vasa (1628, bangkai, museum), ponton, pelampung, motor mini, dudukan, platform, bollard | 033 | 🟡 9 model / 6192 bagian, strict/reproducible/loader 9/9; 66 setup numerik. `tools/forma/kit-vasa-033.mjs` + `VASA-033.md`, `motion/pustaka/uji-vasa-033.js`, `qa/asset-033-teknis.md`, `qa/preview-033.md`. Menunggu Gerbang 1; potret studio dan integrasi scene belum. Port dekoratif tidak tembus, meriam baru tidak termasuk. |
+
 **Aset utama per episode**
 
 | Ep | Benda utama |
