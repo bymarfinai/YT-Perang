@@ -3,7 +3,7 @@
 # Meter, x lebar, depan -Y, z atas. Dimensi dan sisi tidak teramati perkiraan artistik.
 handle_0001 = box(0.039,0.19,0.039) | bevel(sharp,0.012) | move(0,0.065,0.023) | mat("oak", color=(0.37,0.22,0.1), roughness=0.82, metallic=0)
 ferrule_0002 = box(0.062,0.055,0.043) | bevel(sharp,0.007) | move(0,-0.04,0.023) | mat("chrome", color=(0.67,0.68,0.68), roughness=0.28, metallic=0.45)
-bristle_0003 = box(0.06,0.087,0.035) | bevel(sharp,0.006) | move(0,-0.108,0.018) | mat("paint", color=(0.73,0.64,0.4), roughness=0.82, metallic=0)
+bristle_0003 = box(0.06,0.087,0.035) | bevel(sharp,0.006) | move(0,-0.108,0.0175) | mat("paint", color=(0.73,0.64,0.4), roughness=0.82, metallic=0)
 bristle_line_0004 = box(0.0015,0.079,0.002) | move(-0.027,-0.11,0.036) | mat("oak", color=(0.37,0.22,0.1), roughness=0.82, metallic=0)
 bristle_line_0005 = box(0.0015,0.079,0.002) | move(-0.021,-0.11,0.036) | mat("oak", color=(0.37,0.22,0.1), roughness=0.82, metallic=0)
 bristle_line_0006 = box(0.0015,0.079,0.002) | move(-0.015,-0.11,0.036) | mat("oak", color=(0.37,0.22,0.1), roughness=0.82, metallic=0)

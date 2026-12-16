@@ -4,13 +4,13 @@
 
 | Aset | Tapak Y | Mesh | Vertex | Part |
 |---|---:|---:|---:|---|
-| gedung-sayap-kastil-colditz | -0.01500 | 7 | 33204 | — |
-| gedung-kapel-renaisans-colditz | -0.01500 | 8 | 17040 | — |
-| pesawat-layang-colditz-pajangan | 0.00000 | 4 | 2928 | — |
+| gedung-sayap-kastil-colditz | -0.00000 | 7 | 33204 | — |
+| gedung-kapel-renaisans-colditz | 0.00000 | 8 | 17040 | — |
+| pesawat-layang-colditz-pajangan | 0.00000 | 4 | 3456 | — |
 | barang-rangka-sayap-pameran | 0.00000 | 2 | 25212 | — |
 | barang-bak-mandi-enamel | 0.00000 | 3 | 16608 | — |
 | barang-panci-enamel-klasik | 0.00000 | 3 | 10992 | — |
-| barang-kuas-kayu-klasik | 0.00050 | 4 | 3396 | — |
+| barang-kuas-kayu-klasik | 0.00000 | 4 | 3396 | — |
 | barang-tumpuk-papan-ranjang | 0.00000 | 2 | 3168 | — |
 | perabot-meja-bengkel-kayu | 0.00000 | 3 | 5652 | — |
 
