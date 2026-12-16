@@ -748,7 +748,7 @@ function putC3(g,x,z,st,t,y,noShadow){const C=g.userData.c3;g.visible=true;g.pos
   if(!y&&!noShadow)shadowAt(x,z);const s2={...(st||{}),blink:(st&&st.blink)??blinkAt(t+x)};delete s2.step;delete s2.bob;
   let tor=null;if(window.GERAK_CC){const G=gesturCC(C,s2,t);Object.assign(s2,G.st);tor=G.tor}
   C.pose({t,ph:m.ph,vv:window.GERAK_CC?Math.min(1,m.v/1.15):m.vv,q:m.q,ant:0,headYaw:Math.max(-.5,Math.min(.5,Math.atan2(Math.sin(camY-yaw),Math.cos(camY-yaw))*.45)),st:{...s2,look:0},
-    gerak:window.GERAK_CC?{v:m.v,jarak:m.jarak,seed:C.seed}:null,torsoAdd:tor})}
+    gerak:window.GERAK_CC?{v:m.v,jarak:m.jarak,seed:C.seed,siklus:s2.siklus,diam:s2.diam}:null,torsoAdd:tor})}
 /* ---- GERAK_CC (opt-in per episode: window.GERAK_CC=true di //@@SET): gerak tokoh dari pustaka CozyClay (assets/gerak, tools/cozyclay) ----
    gesturCC: pose akhir TETAP sama dengan yang ditulis episode (komposisi & pegangan tidak berubah); hanya perpindahan antar-pose
    yang memakai profil waktu CozyClay (bahu dulu, siku menyusul, ancang-ancang, lewat sedikit, mengendap, badan ikut).

@@ -1,0 +1,111 @@
+#!/usr/bin/env node
+/* Galeri pustaka gerak mocap (assets/gerak/mocap/*.json): satu panggung, pilih klip → diputar di tokoh kartun lewat putKlip engine.
+   Fungsi tokoh DIAMBIL LANGSUNG dari engine/story-template.html → yang tampil = yang dipakai episode.
+     node tools/cozyclay/galeri-mocap.mjs   → dist/gerak-mocap.html (satu file, offline)
+   GALERI_LIB / GALERI_SRC: folder lain untuk uji coba. */
+import fs from 'node:fs';
+import path from 'node:path';
+
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
+const rd = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
+const DLIB = process.env.GALERI_LIB || path.join(ROOT, 'assets/gerak/mocap'), DSRC = process.env.GALERI_SRC || path.join(ROOT, 'assets/gerak/src/mocap');
+const tpl = rd('engine/story-template.html');
+const a = tpl.indexOf('function char3D('), b = tpl.indexOf('function showC(');
+if (a < 0 || b < a) throw new Error('blok tokoh 3D tidak ditemukan di story-template.html');
+const lib = {}, info = {};
+for (const f of fs.readdirSync(DLIB).sort()) { if (!f.endsWith('.json')) continue; const n = f.slice(0, -5), d = JSON.parse(fs.readFileSync(path.join(DLIB, f), 'utf8'));
+  let s = {}; try { s = JSON.parse(fs.readFileSync(path.join(DSRC, f), 'utf8')); } catch {}
+  info[n] = { k: s.kelompok || 'lain', c: s.catatan || '', s: (s.sumber || d.sumber || '').replace(/^.*klip /, 'CMU '), j: d.jenis, d: +((d.f.length - 1) / (d.fps || 24)).toFixed(2) };
+  delete d.sumber; delete d.kolom_; lib[n] = d; }
+const KEL = [['lokomosi', 'Lokomosi'], ['perang', 'Aksi perang'], ['bola', 'Sepak bola'], ['kerja', 'Kerja'], ['kerumunan', 'Kerumunan & emosi'], ['lain', 'Lain']].filter(([k]) => Object.values(info).some(i => i.k === k));
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+const html = `<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pustaka gerak mocap: ${Object.keys(lib).length} klip</title>
+<meta name="claude:search" content="Galeri pustaka gerak tokoh kartun hasil retarget mocap CMU: lokomosi, aksi perang, sepak bola, kerja, kerumunan dan emosi. Pilih klip, tokoh, sudut kamera dan kecepatan.">
+<style>
+  /* VOICE: ruang review animator, tenang dan teknis. IDEA: rak klip di samping satu panggung. PICTURE: panggung lantai berpetak.
+     COLOUR: arang hangat + kuning kapur (aksen pilihan aktif). TYPE: system-ui. LAYOUT: panggung kiri, rak klip kanan (bertumpuk di ponsel). */
+  :root{color-scheme:dark;--bg:#1b1916;--panel:#26231f;--fg:#f3ead8;--mut:#b8ad98;--acc:#f2c94c;--line:#3d3832}
+  *{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  main{max-width:1080px;margin:0 auto;padding:16px}
+  h1{font-size:22px;line-height:1.15;margin:4px 0 4px;text-wrap:balance}p.sub{margin:0 0 14px;color:var(--mut);font-size:15px;max-width:70ch}
+  .tata{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr);gap:16px;align-items:start}
+  @media (max-width:760px){.tata{grid-template-columns:minmax(0,1fr)}}
+  .kiri{position:sticky;top:8px}@media (max-width:760px){.kiri{position:static}}
+  figure{margin:0;background:#000;border-radius:10px;overflow:hidden;position:relative}
+  canvas{display:block;width:100%;aspect-ratio:1/1}
+  figcaption{position:absolute;inset:0 0 auto 0;padding:8px 12px;background:linear-gradient(#000b,#0000);font-weight:600}
+  figcaption small{display:block;font-weight:400;color:#e6dcc8;font-size:13px}
+  button{background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font:inherit;font-size:15px;min-height:40px;cursor:pointer}
+  button:hover{border-color:var(--mut)}
+  button[aria-pressed=true]{background:var(--acc);color:#1b1916;border-color:var(--acc);font-weight:600}
+  button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+  .bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0}
+  .bar label{color:var(--mut);font-size:14px}
+  select{background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font:inherit;font-size:15px;min-height:40px}
+  input[type=range]{flex:1;min-width:140px;accent-color:var(--acc);height:40px}
+  .t{font-variant-numeric:tabular-nums;color:var(--mut);min-width:96px;text-align:right;font-size:14px}
+  .note{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;color:var(--mut);font-size:15px}
+  .note b{color:var(--fg)}.note code{color:var(--fg);font-size:13.5px;overflow-wrap:anywhere}
+  h2{font-size:15px;margin:16px 0 8px;color:var(--mut);font-weight:600;letter-spacing:.02em}h2:first-child{margin-top:0}
+  .rak{display:flex;flex-wrap:wrap;gap:6px}
+  .rak button small{color:var(--mut);font-size:12px;margin-left:6px;font-variant-numeric:tabular-nums}.rak button[aria-pressed=true] small{color:#4a3f1c}
+</style></head><body><main>
+<h1>Pustaka gerak mocap</h1>
+<p class="sub">${Object.keys(lib).length} klip hasil retarget mocap CMU ke rig tokoh kita, diputar dengan kode tokoh yang sama persis dengan engine episode. Pilih klip di rak; ganti tokoh untuk melihat proporsi lain.</p>
+<div class="tata">
+<div class="kiri">
+  <figure><canvas id="c" aria-label="Panggung klip"></canvas><figcaption id="cap"></figcaption></figure>
+  <div class="bar"><button id="play" aria-pressed="true">⏸ Jeda</button><input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Geser waktu"><span class="t" id="tt"></span></div>
+  <div class="bar">
+    <button data-sp="1" aria-pressed="true">1×</button><button data-sp=".5" aria-pressed="false">0,5×</button><button data-sp=".25" aria-pressed="false">0,25×</button>
+    <label for="look">Tokoh</label><select id="look"><option value="engineer">Insinyur</option><option value="officer">Perwira</option><option value="suit">Jas</option><option value="scholar">Cendekia</option><option value="host">Opa</option></select>
+    <label for="az">Kamera</label><select id="az"><option value="0.75">Serong</option><option value="0">Depan</option><option value="1.5708">Samping</option><option value="3.14159">Belakang</option></select>
+  </div>
+  <div class="note" id="note"></div>
+</div>
+<div>${KEL.map(([k, l]) => `<h2>${l}</h2><div class="rak">${Object.entries(info).filter(([, i]) => i.k === k).map(([n, i]) => `<button data-k="${esc(n)}" aria-pressed="false">${esc(n)}<small>${i.d.toFixed(1)} dtk</small></button>`).join('')}</div>`).join('')}</div>
+</div>
+</main>
+<script>${rd('engine/three.iife.min.js')}</script>
+<script>${rd('engine/chars.js')}</script>
+<script>${rd('engine/chars3d.js')}</script>
+<script>window.GERAK_LIB=${JSON.stringify(lib)};window.GERAK_CC=true;const INFO=${JSON.stringify(info)};</script>
+<script>
+{
+var camera=null, LASTR={shot:{id:'galeri'}};
+function blinkAt(t){return (t%3.3)<.11?1:0}
+function shadowAt(){}
+${tpl.slice(a, b)}
+const canvas=document.getElementById('c'),R=new THREE.WebGLRenderer({canvas,antialias:true});R.setPixelRatio(Math.min(2,devicePixelRatio));R.outputColorSpace=THREE.SRGBColorSpace;
+const S=new THREE.Scene();S.background=new THREE.Color('#e9dfca');const cam=new THREE.PerspectiveCamera(38,1,.1,80);camera=cam;
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(80,80),new THREE.MeshBasicMaterial({color:'#cdbf9f'}));floor.rotation.x=-Math.PI/2;S.add(floor);
+const grid=new THREE.GridHelper(40,80,'#a8996f','#bfb18d');grid.position.y=.002;S.add(grid);
+const G={};let g=null,cur=null,t=0,playing=true,sp=1,last=performance.now(),az=.75,look='engineer',cx=0,cz=0;
+const JEDA=.9;                                   // klip 'sekali': tahan pose akhir sebentar lalu ulang
+function total(){const i=INFO[cur];return i.j==='sekali'?i.d+JEDA:i.d*Math.max(1,Math.round(4/i.d))}
+function setLook(l){look=l;Object.values(G).forEach(o=>o.visible=false);g=G[l]||(G[l]=char3D(l,l==='host'?1.95:1.88));if(!g.parent)S.add(g)}
+function pick(k){cur=k;t=0;cx=cz=0;document.querySelectorAll('.rak button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));const i=INFO[k];
+  document.getElementById('cap').innerHTML=k+'<small>'+({sekali:'sekali jalan, pose akhir ditahan',siklus:'siklus berulang (diputar di tempat)',diam:'berulang di tempat'}[i.j]||i.j)+' · '+i.d.toFixed(1)+' dtk</small>';
+  document.getElementById('note').innerHTML=(i.c?'<b>'+i.c.replace(/</g,'&lt;')+'</b><br>':'')+'Pakai di episode: <code>putKlip(tokoh,\\''+k+'\\',t0,x,z,st,t)</code><br>Sumber: '+i.s}
+function draw(){const i=INFO[cur];setLook(look);putKlip(g,cur,0,0,0,{expr:'neutral',face:0},Math.min(t,i.j==='sekali'?i.d:1e9),0,0);
+  const p=g.position,k=.12;cx+=(p.x-cx)*k;cz+=(p.z-cz)*k;if(t<.05){cx=p.x;cz=p.z}
+  const d=5.2;cam.position.set(cx+Math.sin(az)*d,1.35,cz+Math.cos(az)*d);cam.lookAt(cx,.62,cz);
+  const w=canvas.clientWidth,h=canvas.clientHeight;if(canvas.width!==Math.round(w*R.getPixelRatio()))R.setSize(w,h,false);R.render(S,cam)}
+const playB=document.getElementById('play'),scrub=document.getElementById('scrub'),tt=document.getElementById('tt');
+playB.onclick=()=>{playing=!playing;playB.setAttribute('aria-pressed',playing);playB.textContent=playing?'⏸ Jeda':'▶ Putar'};
+scrub.oninput=()=>{t=scrub.value/1000*total()};
+document.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{sp=+b.dataset.sp;document.querySelectorAll('[data-sp]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+document.getElementById('look').onchange=e=>{look=e.target.value};document.getElementById('az').onchange=e=>{az=+e.target.value};
+document.querySelectorAll('.rak').forEach(r=>r.onclick=e=>{const b=e.target.closest('button');if(b)pick(b.dataset.k)});
+function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(playing){t+=dt*sp;if(t>total())t=0}draw();scrub.value=Math.round(t/total()*1000);tt.textContent=Math.min(t,INFO[cur].d).toFixed(2)+' / '+INFO[cur].d.toFixed(2)+' dtk';requestAnimationFrame(loop)}
+pick(Object.keys(INFO)[0]);requestAnimationFrame(loop);
+window.__galeri={pick,seek(x){playing=false;t=x;draw()},names:Object.keys(INFO)};
+}
+</script></body></html>`;
+fs.mkdirSync(path.join(ROOT, 'dist'), { recursive: true });
+const out = path.join(ROOT, 'dist', 'gerak-mocap.html');
+fs.writeFileSync(out, html);
+console.log(out, (html.length / 1024).toFixed(0) + ' KB', Object.keys(lib).length + ' klip');

@@ -3,6 +3,8 @@
    CozyClay (github.com/HaD0Yun/CozyClay, AGPL-3.0) TIDAK disimpan di repo ini: clone sendiri, lalu
      COZYCLAY_DIR=/path/ke/cozyclay node tools/cozyclay/bake.mjs opa-masuk-tunjuk
    Masukan : assets/gerak/src/<nama>.json  { jenis, spec (cozyclay.motion-spec.v1), ambil?, jangkar?, tangan?, gestur? }
+             ATAU mocap: assets/gerak/src/mocap/<nama>.json { jenis, bvh: "139/139_05.bvh", ambil?, kecepatan?, hadap?, lantai? }
+               MOCAP_DIR=/path/ke/cmu/data node tools/cozyclay/bake.mjs mocap/<nama>     (lihat bvh.mjs; CozyClay tidak diperlukan)
    Keluaran: assets/gerak/<nama>.json      sudut sendi chars3d per frame (24 fps) + akar dalam METER X BOT
              (engine menskalakan akar & ayunan panggul dengan panjang kaki tiap tokoh → satu klip untuk semua tokoh)
    jenis:
@@ -28,20 +30,32 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../.
 const CC = process.env.COZYCLAY_DIR || '/home/user/had0yun/cozyclay';
 const nama = process.argv[2];
 if (!nama) { console.error('pakai: node tools/cozyclay/bake.mjs <nama>'); process.exit(2); }
-if (!fs.existsSync(path.join(CC, 'src/motion3/pipeline.js'))) { console.error(`CozyClay tidak ada di ${CC} (clone github.com/HaD0Yun/CozyClay, set COZYCLAY_DIR)`); process.exit(2); }
-const imp = p => import(pathToFileURL(path.join(CC, p)).href);
-const { compileSpec } = await imp('src/motion3/pipeline.js');
-const { motionScene } = await imp('src/motion3/scene.js');
-const { skeletonFor } = await imp('src/motion3/rigs/index.js');
-
-const src = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/gerak/src', nama + '.json'), 'utf8'));
+// GERAK_SRC / GERAK_OUT: folder lain untuk uji coba (bawaan: assets/gerak/src → assets/gerak)
+const DSRC = process.env.GERAK_SRC || path.join(ROOT, 'assets/gerak/src'), DOUT = process.env.GERAK_OUT || path.join(ROOT, 'assets/gerak');
+const src = JSON.parse(fs.readFileSync(path.join(DSRC, nama + '.json'), 'utf8'));
 const JENIS = src.jenis || 'sekali';
-const sk = skeletonFor(src.rig || 'x-bot-tpose');
-const res = compileSpec(src.spec, { sk, scene: motionScene(src.objects || []) });
-const qa = res.qa;
-console.log(`compile ${res.out.frames.length} frame · QA ${qa.ok ? 'bersih' : 'ADA MASALAH'}${qa.ok ? '' : ': ' + qa.groups.map(g => `${g.kind} ${g.subject} (${g.hint || g.cause || ''})`).join(' | ')}`);
-if (res.observations?.planned) console.log('rencana jalan:', JSON.stringify(res.observations.planned));
-if (!qa.ok && !process.env.PAKSA) { console.error('QA CozyClay belum bersih — betulkan spec (PAKSA=1 untuk tetap menulis)'); process.exit(1); }
+// dua macam sumber: spec CozyClay (src.spec) atau mocap BVH (src.bvh, lihat bvh.mjs) — retarget di bawah sama untuk keduanya
+let sk, FR, fps, qa, compileSpec, motionScene, sumber;
+if (src.bvh) {
+  const MD = process.env.MOCAP_DIR, file = MD && path.join(MD, src.bvh);
+  if (!file || !fs.existsSync(file)) { console.error(`BVH ${src.bvh} tidak ada — set MOCAP_DIR ke folder data mocap (lihat tools/cozyclay/README.md)`); process.exit(2); }
+  const { muatBVH } = await import('./bvh.mjs');
+  const m = muatBVH(file, { kecepatan: src.kecepatan, hadap: src.hadap, acuan: src.acuan ?? src.ambil?.[0] ?? 0, lantai: src.lantai });
+  ({ sk, frames: FR, fps } = m); qa = { ok: true, total: 0 }; sumber = src.sumber || 'mocap BVH';
+  console.log(`BVH ${src.bvh}: ${m.info.frameAsli} frame @${m.info.fpsAsli} fps → ${FR.length} frame @24 · skala ${m.info.skala.toFixed(4)} · pergelangan menapak ${(m.info.tapak * 100).toFixed(1)} cm`);
+} else {
+  if (!fs.existsSync(path.join(CC, 'src/motion3/pipeline.js'))) { console.error(`CozyClay tidak ada di ${CC} (clone github.com/HaD0Yun/CozyClay, set COZYCLAY_DIR)`); process.exit(2); }
+  const imp = p => import(pathToFileURL(path.join(CC, p)).href);
+  ({ compileSpec } = await imp('src/motion3/pipeline.js'));
+  ({ motionScene } = await imp('src/motion3/scene.js'));
+  const { skeletonFor } = await imp('src/motion3/rigs/index.js');
+  sk = skeletonFor(src.rig || 'x-bot-tpose');
+  const res = compileSpec(src.spec, { sk, scene: motionScene(src.objects || []) });
+  qa = res.qa; FR = res.out.frames; fps = res.out.fps; sumber = 'CozyClay motion3 (AGPL-3.0, dijalankan lokal; hanya data hasil disimpan)';
+  console.log(`compile ${FR.length} frame · QA ${qa.ok ? 'bersih' : 'ADA MASALAH'}${qa.ok ? '' : ': ' + qa.groups.map(g => `${g.kind} ${g.subject} (${g.hint || g.cause || ''})`).join(' | ')}`);
+  if (res.observations?.planned) console.log('rencana jalan:', JSON.stringify(res.observations.planned));
+  if (!qa.ok && !process.env.PAKSA) { console.error('QA CozyClay belum bersih — betulkan spec (PAKSA=1 untuk tetap menulis)'); process.exit(1); }
+}
 
 // ---------- matematika kecil (matriks 3×3 baris) ----------
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], len = a => Math.hypot(...a), nrm = a => { const l = len(a) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
@@ -65,6 +79,7 @@ const TOE = src.telapak === 'pangkal' ? 'ToeBase' : 'Toe_End';
 const HX0 = (() => { const u = sub(P0[ix('Spine')], P0[ix('Hips')]); return Math.atan2(u[2], u[1]); })();
 const footRest = (() => { const w = sub(P0[ix('Left' + TOE)], P0[ix('LeftFoot')]); return Math.atan2(-w[1], w[2]); })();
 
+const TWMAX = src.bvh ? Math.PI : 2.4;   // mocap: paha boleh muntir penuh (merangkak, berguling); klip CozyClay tetap seperti semula
 const r3 = v => Math.round(v * 1000) / 1000;
 const out = [], cek = [];
 function baris(W, RW, c) {
@@ -85,7 +100,7 @@ function baris(W, RW, c) {
     // muntir paha: engsel lutut rig kita cuma sumbu x paha → kalau lutut X Bot menekuk ke samping (merangkak, plank, duduk bersila),
     // putar paha di porosnya dulu. Dipakai hanya bila lutut benar-benar menekuk (arah betis tak terdefinisi saat kaki lurus).
     const v0 = nrm(mv(T(Mt0), sub(p(f), p(b)))), hz0 = Math.hypot(v0[0], v0[2]), wT = Math.max(0, Math.min(1, (hz0 - .03) / .08));
-    const tw = Math.max(-2.4, Math.min(2.4, Math.atan2(-v0[0], -v0[2]) * wT));
+    const tw = Math.max(-TWMAX, Math.min(TWMAX, Math.atan2(-v0[0], -v0[2]) * wT));
     const [tx, ty, tz] = fromXYZ(mm(eXYZ(tx0, 0, tz0), Ry(tw))), Mt = mm(Mh, eXYZ(tx, ty, tz)); puntir.push(ty);
     const v = nrm(mv(T(Mt), sub(p(f), p(b)))), kn = Math.atan2(-v[2], -v[1]), Ms = mm(Mt, Rx(kn));
     const w = mv(T(Ms), sub(p(t), p(f))), ft = Math.atan2(-w[1], w[2]) - footRest;
@@ -114,13 +129,13 @@ console.log('kalibrasi kaki (pose dasar X Bot):', KAKI.map(j => REST[j].toFixed(
 // sikap berdiri X Bot di CozyClay berlutut lentur (±12°); kaki tokoh kita kurus & lurus → kesannya jongkok.
 // Kurangi LURUS × rata-rata sikap berdiri (konstan → telapak yang menapak tidak ikut bergeser) dan naikkan panggul sebesar selisih tinggi kaki.
 const LURUS = src.lurus ?? .7;
-const berdiri = (() => { const r0 = compileSpec({ schema: 'cozyclay.motion-spec.v1', fps: 24, frames: 30, idle: false, use: [{ skill: 'standIdle', f0: 0, args: { at: [0, 0], heading: 0 } }] }, { sk, scene: motionScene([]) });
+const berdiri = src.bvh ? KAKI.map(() => 0) : (() => { const r0 = compileSpec({ schema: 'cozyclay.motion-spec.v1', fps: 24, frames: 30, idle: false, use: [{ skill: 'standIdle', f0: 0, args: { at: [0, 0], heading: 0 } }] }, { sk, scene: motionScene([]) });
   const n = cek.length, r = baris(r0.out.frames[10].s.P, r0.out.frames[10].s.R, r0.out.frames[10].c); cek.length = n; return KAKI.map(j => r[j] - REST[j]); })();
 const L1 = len(sub(P0[ix('LeftUpLeg')], P0[ix('LeftLeg')])), L2 = len(sub(P0[ix('LeftLeg')], P0[ix('LeftFoot')]));
 const tinggi = (th, kn) => L1 * Math.cos(th) + L2 * Math.cos(th + kn);
 const dBob = (tinggi(berdiri[0] * (1 - LURUS), berdiri[2] * (1 - LURUS)) - tinggi(berdiri[0], berdiri[2]) + tinggi(berdiri[4] * (1 - LURUS), berdiri[6] * (1 - LURUS)) - tinggi(berdiri[4], berdiri[6])) / 2;
 console.log(`sikap berdiri: paha ${berdiri[0].toFixed(3)}/${berdiri[4].toFixed(3)} lutut ${berdiri[2].toFixed(3)}/${berdiri[6].toFixed(3)} → diluruskan ${LURUS * 100}%, panggul +${(dBob * 100).toFixed(1)} cm`);
-for (const fr of res.out.frames) { const r = baris(fr.s.P, fr.s.R, fr.c); KAKI.forEach((j, q) => { r[j] -= REST[j] + LURUS * berdiri[q]; }); r[8] = Math.max(-.02, r[8]); r[12] = Math.max(-.02, r[12]); r[3] += dBob; out.push(r.map(r3)); }
+for (const fr of FR) { const r = baris(fr.s.P, fr.s.R, fr.c); KAKI.forEach((j, q) => { r[j] -= REST[j] + LURUS * berdiri[q]; }); r[8] = Math.max(-.02, r[8]); r[12] = Math.max(-.02, r[12]); r[3] += dBob; out.push(r.map(r3)); }
 const maxErr = Math.max(...cek) / D;
 if (process.env.DEBUG_FK) cek.forEach((e, i) => { if (e / D > 5) console.log('FK', 'frame', Math.floor(i / 4), ['kakiR', 'kakiL', 'lenganR', 'lenganL'][i % 4], (e / D).toFixed(1)); });
 console.log(`cek FK: selisih arah ruas maks ${maxErr.toFixed(2)}°`);
@@ -137,6 +152,9 @@ if (JENIS === 'siklus') {
   const h0 = F[0][C.yaw], [x0, z0] = [F[0][C.x], F[0][C.z]], loc = r => { const dx = r[C.x] - x0, dz = r[C.z] - z0; return [dx * Math.cos(h0) - dz * Math.sin(h0), dx * Math.sin(h0) + dz * Math.cos(h0)]; };
   const n = F.length - 1, maju = loc(F[n])[1], samping = loc(F[n])[0];
   F = F.map((r, i) => { const [lx, lz] = loc(r), q = r.slice(); q[C.x] = lx - samping * i / n; q[C.z] = lz - maju * i / n; q[C.yaw] = wrap(r[C.yaw] - h0); return q; });
+  // mocap: akhir siklus tak pernah persis sama dengan awal → selisihnya disebar rata sepanjang siklus (kolom sudut & bob)
+  if (src.bvh) { const sel = F[n].map((v, j) => j === C.x || j === C.z ? 0 : j === C.bob ? v - F[0][j] : wrap(v - F[0][j])); console.log(`  sambungan mocap sebelum ditutup: maks ${(Math.max(...sel.map(Math.abs)) / D).toFixed(1)}°`);
+    F = F.map((r, i) => r.map((v, j) => v - sel[j] * i / n)); }
   const sambung = Math.max(...F[0].map((v, j) => j === C.z ? 0 : Math.abs(v - F[n][j]))) / D;
   console.log(`siklus ${n} frame, maju ${maju.toFixed(3)} m X Bot (${(maju / n * 24).toFixed(2)} m/s), selisih sambungan maks ${sambung.toFixed(2)}°`);
   F = F.slice(0, n); extra = { panjang: r3(maju) };
@@ -167,7 +185,8 @@ if (JENIS === 'gestur') {
     badan: ['torX', 'torY', 'torZ'].map(k => F.map(r => r3(r[C[k]] - F[0][C[k]]))), sisi: side, besar: r3(ang(u0, u1)) } };
   console.log(`gestur ${n} frame, lengan bergerak ${(ang(u0, u1) / D).toFixed(0)}°, puncak badan ${Math.max(...extra.profil.badan.flat().map(Math.abs)).toFixed(3)} rad`);
 }
-const hasil = { nama, jenis: JENIS, sumber: 'CozyClay motion3 (AGPL-3.0, dijalankan lokal; hanya data hasil disimpan)', satuan: 'akar & bob: meter X Bot', xbLeg: r3(xbLeg), fps: res.out.fps,
+const hasil = { nama: path.basename(nama), jenis: JENIS, sumber, satuan: 'akar & bob: meter X Bot', xbLeg: r3(xbLeg), fps,
   qa: { ok: qa.ok, total: qa.total ?? 0 }, ...extra, tangan: src.tangan || {}, kolom: KOLOM, f: F };
-fs.writeFileSync(path.join(ROOT, 'assets/gerak', nama + '.json'), JSON.stringify(hasil).replace(/\],\[/g, '],\n['));
-console.log(`tulis assets/gerak/${nama}.json (${F.length} frame)`);
+fs.mkdirSync(path.dirname(path.join(DOUT, nama)), { recursive: true });
+fs.writeFileSync(path.join(DOUT, nama + '.json'), JSON.stringify(hasil).replace(/\],\[/g, '],\n['));
+console.log(`tulis ${path.relative(ROOT, path.join(DOUT, nama + '.json'))} (${F.length} frame)`);

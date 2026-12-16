@@ -199,12 +199,16 @@
         const G = m.gerak, L = LIB(), v = G.v || 0, vXB = v / C.skala, j = G.jarak || 0;
         const wW = smooth((v - .04) / .3), cF = L.jalanCepat ? smooth((vXB - 1.25) / .4) : 0;
         let Kw = null;
-        if (wW > 0) { Kw = cycAt(L.jalan, j / (L.jalan.panjang * C.skala)); if (cF > 0) Kw = mixK(Kw, cycAt(L.jalanCepat, j / (L.jalanCepat.panjang * C.skala)), cF);
+        // st.siklus = nama siklus pilihan dari pustaka (mocap: 'sprint', 'baris', 'mengendap', 'pincang', …) → menggantikan jalan bawaan, fase tetap dari jarak tempuh
+        // st.diam   = nama klip diam pilihan ('lihat-sekeliling', 'menunggu', …) → menggantikan lapisan diam bawaan saat tokoh berhenti
+        const cs = G.siklus && L[G.siklus] && L[G.siklus].panjang ? L[G.siklus] : null, cd0 = G.diam && L[G.diam] ? L[G.diam] : null;
+        if (wW > 0 && cs) Kw = cycAt(cs, j / (cs.panjang * C.skala));
+        else if (wW > 0) { Kw = cycAt(L.jalan, j / (L.jalan.panjang * C.skala)); if (cF > 0) Kw = mixK(Kw, cycAt(L.jalanCepat, j / (L.jalanCepat.panjang * C.skala)), cF);
           const cL = L.lari ? smooth((vXB - 3.1) / .5) : 0; if (cL > 0) Kw = mixK(Kw, cycAt(L.lari, j / (L.lari.panjang * C.skala)), cL); }   // > ±3,1 m/s X Bot (tokoh kaki pendek: ±1,3 m/s dunia) → lari kecil (badan condong, lengan menekuk)
-        const Kd = L.diam ? loopAt(L.diam, t + (G.seed || 0)) : null;
+        const Kd = cd0 ? loopAt(cd0, t + (G.seed || 0)) : L.diam ? loopAt(L.diam, t + (G.seed || 0)) : null;
         K = Kw && Kd ? mixK(Kd, Kw, wW) : (Kw || Kd);
         const restA = a => !a || (a[0] < .55 && a[1] < .6), rest = restA(st.armL) && restA(st.armR) && !st.fwdL && !st.fwdR;
-        armsFromK = rest && wW > .02 ? wW : 0;
+        armsFromK = rest && (cd0 || wW > .02) ? (cd0 ? 1 : wW) : 0;
         if (K) K = { ...K, bob: K.bob - q * .022 / C.skala, kR_kn: K.kR_kn + q * .26, kL_kn: K.kL_kn + q * .26 };
       }
       if (K) {
