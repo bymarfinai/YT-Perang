@@ -63,7 +63,7 @@ function models(){
   }
   for(let j=0;j<12;j++){const a=j*Math.PI/12,b=(j+1)*Math.PI/12,r=w/2+.06,R=r+.23;poly('arch','stone',[[x+r*Math.cos(a),z+h+r*Math.sin(a)],[x+R*Math.cos(a),z+h+R*Math.sin(a)],[x+R*Math.cos(b),z+h+R*Math.sin(b)],[x+r*Math.cos(b),z+h+r*Math.sin(b)]],y-.12,.30);}
   for(const xx of [x-.16,x+.16])ring('handle','brass',xx,y+.04,z+h*.52,.075,.021,[90,0,0]);
-  for(let j=0;j<3;j++)box('step','stone',x,y-.5-j*.25,z-.13-j*.06,w+.65+j*.2,.60,.13);
+  for(let j=0;j<3;j++)box('step','stone',x,y-.5-j*.25,z-.115-j*.06,w+.65+j*.2,.60,.13);
  }
  // 1: architectural module, no surveyed prison layout.
  {
@@ -144,7 +144,7 @@ function models(){
  {
  start('pesawat-layang-colditz-pajangan','Foto publik glider Colditz dan replika museum: badan ramping, sayap tinggi, ekor tegak, motif kain kotak biru-putih. Proporsi visual nominal dari storyboard; solid dekoratif, bukan airfoil atau rancangan layak terbang. Tidak ada struktur internal atau kontrol fungsional.');
  // rounded solid silhouette along longitudinal axis.
- const sections=[[-3,.09,.10],[-2.75,.32,.31],[-2.2,.43,.42],[-1.2,.49,.52],[0,.47,.51],[1.2,.34,.36],[2.35,.18,.20],[3,.07,.10]];
+ const sections=[[-3,.07,.09],[-2.45,.15,.19],[-1.25,.30,.36],[0,.46,.49],[1.2,.49,.52],[2.15,.43,.43],[2.75,.26,.29],[3,.10,.12]];
  part('fuselage','loft(['+sections.map(([z,w,h])=>'('+f(z)+','+pts(ellipse(w,h,32))+')').join(',')+'],segs=32) | rot(90,0,0) | move(0,0,.62)','canvas');
  // visual flat solid wings, not a flight surface specification.
  const wing=[[-4.9,-.65],[-4.8,.35],[-.36,.60],[.36,.60],[4.8,.35],[4.9,-.65],[4.65,-.86],[-4.65,-.86]];
@@ -155,13 +155,16 @@ function models(){
  part('tail','extrude2d('+pts(tail)+',z0=.63,z1=.73) | bevel(sharp,.02)','canvas');
  part('fin','extrude2d([(1.92,.62),(2.83,.62),(2.74,1.73),(2.42,1.82),(2.03,1.26)],z0=-.045,z1=.045) | rot(90,0,90)','canvas');
  box('cockpit_rim','dark',0,-1.63,1.07,.66,.92,.085,.035);
+ // Broad scenic rim so cockpit remains readable in three-quarter view.
+ for(const x of [-.33,.33])box('cockpit_edge','wood',x,-1.63,1.12,.085,.93,.08,.018);
+ for(const y of [-2.08,-1.18])box('cockpit_edge','wood',0,y,1.12,.68,.08,.08,.018);
  part('windscreen','box(.51,.06,.28) | rot(22,0,0) | move(0,-2.03,1.23)','glass');
  for(const y of [-1.83,-1.40])box('seat_display','wood',0,y,1.12,.34,.25,.05,.02);
  // support skids for display, no launch apparatus.
  box('skid','dark',0,-.85,.07,.12,1.85,.14,.035);
  rod('skid_support','wood',[0,-1.45,.13],[0,-1.45,.31],.10);
  rod('skid_support','wood',[0,-.25,.13],[0,-.25,.30],.10);
- box('tail_rest','wood',0,2.50,.18,.09,.19,.36,.025);
+ box('tail_rest','wood',0,2.50,.25,.09,.19,.50,.025);
  end('pesawat-layang-colditz-pajangan');
  }
  // 4: small educational wood frame exhibit, abstract, not structural aircraft drawings.
@@ -211,7 +214,7 @@ function models(){
  start('barang-kuas-kayu-klasik','Kuas kayu dan ferrule logam generik, bulu meruncing dengan garis permukaan. Ukuran artistik.');
  box('handle','wood',0,.065,.023,.039,.19,.039,.012);
  box('ferrule','chrome',0,-.040,.023,.062,.055,.043,.007);
- box('bristle','food',0,-.108,.018,.060,.087,.035,.006);
+ box('bristle','food',0,-.108,.0175,.060,.087,.035,.006);
  for(let j=0;j<10;j++)box('bristle_line','wood',-.027+j*.006,-.11,.036,.0015,.079,.002);
  for(const x of [-.020,.020])sph('rivet','iron',x,-.036,.045,.004,.004,.002);
  end('barang-kuas-kayu-klasik');

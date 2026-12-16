@@ -565,6 +565,17 @@ const FORMA_HIAS = {'papan-permainan': hiasPapanMain, 'perabot-lemari-buku': hia
 function hiasKainColditz036(isi,o){
  const tex=HIAS_TEX(256,256,(x,W,H)=>{for(let j=0;j<8;j++)for(let i=0;i<8;i++){x.fillStyle=(i+j)%2?'#eeeae0':'#41639b';x.fillRect(i*W/8,j*H/8,W/8+1,H/8+1);}});
  tex.wrapS=tex.wrapT=THREE.RepeatWrapping;
- isi.traverse(m=>{if(m.isMesh&&m.name==='canvas'){m.material=m.material.clone();m.material.map=tex;m.material.color.set(0xffffff);m.material.needsUpdate=true;}});
+ isi.traverse(m=>{
+  if(!m.isMesh||m.name!=='canvas')return;
+  // Consistent scenic checker size regardless of default canvas UV scale.
+  const p=m.geometry.attributes.position,n=m.geometry.attributes.normal,uv=new Float32Array(p.count*2);
+  for(let i=0;i<p.count;i++){
+   const x=p.getX(i),y=p.getY(i),z=p.getZ(i),ax=Math.abs(n.getX(i)),ay=Math.abs(n.getY(i)),az=Math.abs(n.getZ(i));
+   const a=ay>ax&&ay>az?x:ax>az?z:x,b=ay>ax&&ay>az?z:y;
+   uv[i*2]=a/1.6;uv[i*2+1]=b/1.6;
+  }
+  m.geometry.setAttribute('uv',new THREE.BufferAttribute(uv,2));
+  m.material=m.material.clone();m.material.map=tex;m.material.color.set(0xffffff);m.material.needsUpdate=true;
+ });
 }
 FORMA_HIAS['pesawat-layang-colditz-pajangan']=hiasKainColditz036;
