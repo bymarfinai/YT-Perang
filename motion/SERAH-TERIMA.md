@@ -265,6 +265,7 @@ Tanda: ✅ sudah ada dan layak · 🟡 ada tapi perlu dinaikkan · ⬜ belum ada
 | Menara Art Deco LA (setback dan jam) | 024 | 🟡 `gedung-menara-deco-la` (kit sama, inspirasi Eastern Columbia); strict lulus; menunggu Gerbang 1; revisi: finial dan lis setback, ventilasi atas; QA native belum |
 | Gedung komersial prewar (arcade, atrium) | 024 | 🟡 `gedung-komersial-prewar-la` (kit sama, inspirasi Bradbury); strict lulus; menunggu Gerbang 1 |
 | Rumah Spanish Colonial & Craftsman, lampu jalan tunggal/ganda, sirene kota, gudang servis kilang | 024 | 🟡 Enam aset tambahan: kit-sipil-la42.mjs, strict 6/6; qa/eps024/ASET-SIPIL.md; lembar uji uji-sipil-la42.js, menunggu Gerbang 1 |
+| Properti visual LA 1942 tambahan (lampu sorot, truk komunikasi, konsol, tangki, tiang utilitas, kamera pers, siluet dekoratif) | 024 | 🟡 kit-prop-la42.mjs; 7 model baru, total 20 khusus 024, strict 20/20 dan loader asli 20/20, source identik, fixture 141 bidikan; qa/eps024/ASET-LENGKAP.md; produksi mesh selesai dengan reuse pustaka, menunggu Gerbang 1 visual |
 
 **Aset utama per episode**
 

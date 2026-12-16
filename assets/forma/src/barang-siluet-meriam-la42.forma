@@ -1,0 +1,14 @@
+# barang-siluet-meriam-la42 (dibuat oleh tools/forma/kit-prop-la42.mjs; edit generatornya, bukan file ini)
+# Prop dekoratif siluet artileri generik, solid tertutup, tanpa mekanisme atau spesifikasi senjata nyata.
+# Meter, depan -Y, bentuk luar prop visual. Ukuran, warna dan bagian tersembunyi perkiraan.
+display_base_0001 = box(1.65,1.55,0.28) | bevel(sharp,0.05) | rot(0,0,0) | move(0,0,0.14) | mat("iron", color=(0.14,0.16,0.15), roughness=.83)
+stand_foot_0002 = box(0.4,1.36,0.25) | bevel(sharp,0.04) | rot(0,0,0) | move(-0.78,0,0.16) | mat("iron", color=(0.14,0.16,0.15), roughness=.83)
+stand_brace_0003 = box(0.93432,0.18,0.18) | rot(0,-51.45882,0) | move(-0.545,0,0.555) | mat("iron", color=(0.14,0.16,0.15), roughness=.83)
+stand_foot_0004 = box(0.4,1.36,0.25) | bevel(sharp,0.04) | rot(0,0,0) | move(0.78,0,0.16) | mat("iron", color=(0.14,0.16,0.15), roughness=.83)
+stand_brace_0005 = box(0.93432,0.18,0.18) | rot(0,-51.45882,180) | move(0.545,0,0.555) | mat("iron", color=(0.14,0.16,0.15), roughness=.83)
+display_pedestal_0006 = cyl(0.4,0.58,axis=z,segs=48) | move(0,0,0.55) | mat("iron", color=(0.14,0.16,0.15), roughness=.83)
+display_mass_0007 = box(0.86,1.05,0.54) | bevel(sharp,0.09) | rot(0,0,0) | move(0,0,0.95) | mat("paint", color=(0.28,0.32,0.26), roughness=.83)
+solid_silhouette_0008 = box(0.25,1.95,0.25) | bevel(sharp,0.045) | rot(-25,0,0) | move(0,-0.64,1.35) | mat("paint", color=(0.28,0.32,0.26), roughness=.83)
+rear_mass_0009 = box(0.64,0.52,0.4) | bevel(sharp,0.05) | rot(0,0,0) | move(0,0.37,0.96) | mat("iron", color=(0.14,0.16,0.15), roughness=.83)
+side_panel_0010 = box(0.12,0.87,0.52) | bevel(sharp,0.035) | rot(0,0,0) | move(-0.45,0,1.02) | mat("paint", color=(0.28,0.32,0.26), roughness=.83)
+side_panel_0011 = box(0.12,0.87,0.52) | bevel(sharp,0.035) | rot(0,0,0) | move(0.45,0,1.02) | mat("paint", color=(0.28,0.32,0.26), roughness=.83)
