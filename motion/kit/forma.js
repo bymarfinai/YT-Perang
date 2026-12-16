@@ -560,3 +560,11 @@ const FORMA_HIAS = {'papan-permainan': hiasPapanMain, 'perabot-lemari-buku': hia
   'barang-drum': hiasDrum, kaset: hiasKaset, 'pemutar-pita': hiasPita, 'map-rahasia': hiasMap,
   'kapal-kargo': hiasKargo, 'kapal-dazzle': hiasDazzle, 'kapal-tambang': hiasTambang, 'kapal-selam': hiasSelam, 'kapal-roro': hiasRoro, 'kapal-patroli': hiasPatroli, ekranoplan: hiasEkranoplan,
   'jet-hitam': hiasJetHitam, 'jet-siluman': hiasJetSiluman, 'jet-intai': hiasJetIntai, 'jet-tanker': hiasTanker, 'pesawat-penumpang': hiasPenumpang, pesawat: hiasPesawat, heli: hiasHeli, 'bioskop-rialto': hiasBioskop};
+
+// Episode 036 — checkered bedding cloth on decorative display only.
+function hiasKainColditz036(isi,o){
+ const tex=HIAS_TEX(256,256,(x,W,H)=>{for(let j=0;j<8;j++)for(let i=0;i<8;i++){x.fillStyle=(i+j)%2?'#eeeae0':'#41639b';x.fillRect(i*W/8,j*H/8,W/8+1,H/8+1);}});
+ tex.wrapS=tex.wrapT=THREE.RepeatWrapping;
+ isi.traverse(m=>{if(m.isMesh&&m.name==='canvas'){m.material=m.material.clone();m.material.map=tex;m.material.color.set(0xffffff);m.material.needsUpdate=true;}});
+}
+FORMA_HIAS['pesawat-layang-colditz-pajangan']=hiasKainColditz036;
