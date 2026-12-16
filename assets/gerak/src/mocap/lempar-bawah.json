@@ -1,0 +1,11 @@
+{
+ "jenis": "sekali",
+ "bvh": "124/124_12.bvh",
+ "ambil": [
+  72,
+  58
+ ],
+ "kelompok": "perang",
+ "sumber": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), klip 124_12",
+ "catatan": "Membungkuk dan mengayun lengan melempar dari bawah, lalu tegak."
+}

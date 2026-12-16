@@ -1,0 +1,11 @@
+{
+ "jenis": "siklus",
+ "bvh": "105/105_13.bvh",
+ "ambil": [
+  164,
+  45
+ ],
+ "kelompok": "lokomosi",
+ "sumber": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), klip 105_13",
+ "catatan": "Jalan lesu, kepala tertunduk, langkah pendek, satu siklus 45 frame (~0,75 m/s); pakai untuk duka/kalah/pulang dari medan perang."
+}

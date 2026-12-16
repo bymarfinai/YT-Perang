@@ -1,0 +1,11 @@
+{
+ "jenis": "sekali",
+ "bvh": "124/124_01.bvh",
+ "ambil": [
+  26,
+  90
+ ],
+ "kelompok": "perang",
+ "sumber": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), klip 124_01",
+ "catatan": "Ancang-ancang, angkat kaki, lemparan atas kuat dengan ayunan lanjut, lalu kembali berdiri."
+}

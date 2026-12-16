@@ -1,0 +1,12 @@
+{
+ "jenis": "sekali",
+ "bvh": "140/140_03.bvh",
+ "ambil": [
+  13,
+  71
+ ],
+ "kecepatan": 1.2,
+ "kelompok": "perang",
+ "sumber": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), klip 140_03",
+ "catatan": "Dari berbaring miring bangkit sampai berdiri tegak."
+}

@@ -1,0 +1,11 @@
+{
+ "jenis": "diam",
+ "bvh": "062/62_08.bvh",
+ "ambil": [
+  66,
+  60
+ ],
+ "kelompok": "kerja",
+ "sumber": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), klip 62_08",
+ "catatan": "Membungkuk sedikit dan memalu paku berulang dengan ayunan pendek; gerak kecil, perlu properti palu agar terbaca."
+}

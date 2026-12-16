@@ -1,0 +1,11 @@
+{
+ "jenis": "siklus",
+ "bvh": "137/137_33.bvh",
+ "ambil": [
+  445,
+  39
+ ],
+ "kelompok": "lokomosi",
+ "sumber": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), klip 137_33",
+ "catatan": "Jalan orang tua sangat bungkuk, langkah kecil terseret, satu siklus 39 frame (~0,3 m/s); pakai untuk tokoh renta/veteran tua."
+}

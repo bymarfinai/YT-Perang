@@ -1,0 +1,12 @@
+{
+ "jenis": "sekali",
+ "bvh": "111/111_21.bvh",
+ "ambil": [
+  57,
+  97
+ ],
+ "kecepatan": 1.5,
+ "kelompok": "perang",
+ "sumber": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), klip 111_21",
+ "catatan": "Berguling di tanah dari telentang ke telungkup; pose akhir telungkup."
+}

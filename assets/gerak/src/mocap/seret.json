@@ -1,0 +1,11 @@
+{
+ "jenis": "siklus",
+ "bvh": "081/81_09.bvh",
+ "ambil": [
+  161,
+  58
+ ],
+ "kelompok": "kerja",
+ "sumber": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), klip 81_09",
+ "catatan": "Menyeret benda sambil berjalan mundur, badan condong dan lengan terulur."
+}

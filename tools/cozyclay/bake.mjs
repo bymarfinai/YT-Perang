@@ -157,7 +157,7 @@ if (JENIS === 'siklus') {
     F = F.map((r, i) => r.map((v, j) => v - sel[j] * i / n)); }
   const sambung = Math.max(...F[0].map((v, j) => j === C.z ? 0 : Math.abs(v - F[n][j]))) / D;
   console.log(`siklus ${n} frame, maju ${maju.toFixed(3)} m X Bot (${(maju / n * 24).toFixed(2)} m/s), selisih sambungan maks ${sambung.toFixed(2)}°`);
-  F = F.slice(0, n); extra = { panjang: r3(maju) };
+  F = F.slice(0, n); extra = src.bvh ? { panjang: r3(Math.hypot(maju, samping)), arah: [r3(samping), r3(maju)] } : { panjang: r3(maju) };   // mocap: jarak tempuh per siklus ke arah mana pun (jalan mundur/samping)
 }
 if (JENIS === 'diam') {
   // akar relatif rata-rata; ujung disambung ke awal (silang 1 dtk)

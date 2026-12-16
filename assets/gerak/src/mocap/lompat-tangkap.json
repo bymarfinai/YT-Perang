@@ -1,0 +1,11 @@
+{
+ "jenis": "sekali",
+ "bvh": "014/14_07.bvh",
+ "ambil": [
+  0,
+  58
+ ],
+ "kelompok": "bola",
+ "sumber": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), klip 14_07",
+ "catatan": "Kedua tangan meraih ke atas lalu melompat menggapai, berakhir dengan tangan masih di atas; pakai untuk kiper menangkap bola tinggi."
+}

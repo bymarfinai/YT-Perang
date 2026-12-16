@@ -1,0 +1,11 @@
+{
+ "jenis": "sekali",
+ "bvh": "090/90_16.bvh",
+ "ambil": [
+  48,
+  60
+ ],
+ "kelompok": "perang",
+ "sumber": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), klip 90_16",
+ "catatan": "Tangan terangkat lalu jatuh tersungkur ke depan; untuk tokoh tertembak/tersandung."
+}

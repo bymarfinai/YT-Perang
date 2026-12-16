@@ -1,0 +1,12 @@
+{
+ "jenis": "sekali",
+ "bvh": "140/140_08.bvh",
+ "ambil": [
+  13,
+  89
+ ],
+ "kecepatan": 1.2,
+ "kelompok": "perang",
+ "sumber": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), klip 140_08",
+ "catatan": "Dari telentang duduk lalu berdiri; sambung setelah jatuh-terpeleset."
+}

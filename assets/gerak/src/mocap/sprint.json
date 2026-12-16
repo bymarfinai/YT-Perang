@@ -1,0 +1,11 @@
+{
+ "jenis": "siklus",
+ "bvh": "127/127_03.bvh",
+ "ambil": [
+  46,
+  14
+ ],
+ "kelompok": "lokomosi",
+ "sumber": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), klip 127_03",
+ "catatan": "Sprint condong ke depan, satu siklus 14 frame (~3,8 m/s); pakai untuk lari kencang/menyerbu."
+}

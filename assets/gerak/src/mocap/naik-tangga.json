@@ -1,0 +1,11 @@
+{
+ "jenis": "sekali",
+ "bvh": "013/13_33.bvh",
+ "ambil": [
+  40,
+  118
+ ],
+ "kelompok": "lokomosi",
+ "sumber": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), klip 13_33",
+ "catatan": "Memanjat tangga tegak: tangan dan kaki bergantian, badan naik ±0,9 m (bob) lalu berakhir di atas, 4,9 dtk; pasang prop tangga di depan tokoh, pose akhir tertahan di ketinggian."
+}

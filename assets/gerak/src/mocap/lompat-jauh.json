@@ -1,0 +1,11 @@
+{
+ "jenis": "sekali",
+ "bvh": "141/141_04.bvh",
+ "ambil": [
+  68,
+  26
+ ],
+ "kelompok": "lokomosi",
+ "sumber": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), klip 141_04",
+ "catatan": "Lompat jauh dari berdiri: ayun lengan, jongkok, melompat ±1 m, mendarat dan berdiri lagi, 1,0 dtk; pakai untuk melompati parit sempit/genangan."
+}

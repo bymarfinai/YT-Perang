@@ -1,0 +1,11 @@
+{
+ "jenis": "sekali",
+ "bvh": "075/75_16.bvh",
+ "ambil": [
+  22,
+  46
+ ],
+ "kelompok": "bola",
+ "sumber": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), klip 75_16",
+ "catatan": "Dua langkah lalu tendangan sambil melompat dengan lengan terentang, mendarat berdiri; pakai untuk voli/aksi akrobatik."
+}

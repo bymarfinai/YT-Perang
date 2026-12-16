@@ -1,0 +1,11 @@
+{
+ "jenis": "sekali",
+ "bvh": "143/143_19.bvh",
+ "ambil": [
+  8,
+  54
+ ],
+ "kelompok": "kerumunan",
+ "sumber": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), klip 143_19",
+ "catatan": "Versi berhenti saat sudah duduk di bangku tinggi (pose akhir duduk ditahan); butuh properti bangku."
+}

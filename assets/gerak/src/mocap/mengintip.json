@@ -1,0 +1,11 @@
+{
+ "jenis": "sekali",
+ "bvh": "074/74_10.bvh",
+ "ambil": [
+  12,
+  36
+ ],
+ "kelompok": "kerumunan",
+ "sumber": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), klip 74_10",
+ "catatan": "Dari berdiri mencondongkan badan ke depan-samping untuk mengintip lalu menahan pose; taruh di tepi tembok/pohon."
+}

@@ -201,7 +201,7 @@
         let Kw = null;
         // st.siklus = nama siklus pilihan dari pustaka (mocap: 'sprint', 'baris', 'mengendap', 'pincang', …) → menggantikan jalan bawaan, fase tetap dari jarak tempuh
         // st.diam   = nama klip diam pilihan ('lihat-sekeliling', 'menunggu', …) → menggantikan lapisan diam bawaan saat tokoh berhenti
-        const cs = G.siklus && L[G.siklus] && L[G.siklus].panjang ? L[G.siklus] : null, cd0 = G.diam && L[G.diam] ? L[G.diam] : null;
+        const cs = G.siklus && L[G.siklus] && L[G.siklus].panjang > .02 ? L[G.siklus] : null, cd0 = G.diam && L[G.diam] ? L[G.diam] : null;
         if (wW > 0 && cs) Kw = cycAt(cs, j / (cs.panjang * C.skala));
         else if (wW > 0) { Kw = cycAt(L.jalan, j / (L.jalan.panjang * C.skala)); if (cF > 0) Kw = mixK(Kw, cycAt(L.jalanCepat, j / (L.jalanCepat.panjang * C.skala)), cF);
           const cL = L.lari ? smooth((vXB - 3.1) / .5) : 0; if (cL > 0) Kw = mixK(Kw, cycAt(L.lari, j / (L.lari.panjang * C.skala)), cL); }   // > ±3,1 m/s X Bot (tokoh kaki pendek: ±1,3 m/s dunia) → lari kecil (badan condong, lengan menekuk)

@@ -1,0 +1,11 @@
+{
+ "jenis": "sekali",
+ "bvh": "010/10_05.bvh",
+ "ambil": [
+  16,
+  60
+ ],
+ "kelompok": "bola",
+ "sumber": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), klip 10_05",
+ "catatan": "Ancang-ancang beberapa langkah lalu menendang bola dengan kaki kanan dan lanjutan gerak; pakai untuk tendangan operan/tembakan biasa."
+}

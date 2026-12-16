@@ -34,6 +34,33 @@ node tools/cozyclay/galeri.mjs              # dist/gerak-galeri.html: lama | Coz
 
 `opa-masuk-tunjuk` adalah klip uji pertama dan tidak masuk pustaka. Spec aksi dibuat oleh `tools/cozyclay/aksi-spec.py`.
 
+## Pustaka mocap (`assets/gerak/mocap/*.json`)
+
+95 klip hasil retarget **CMU Graphics Lab Motion Capture Database** (mocap.cs.cmu.edu; bebas dipakai riset & komersial.
+Kredit: "The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.").
+Berkas BVH mentah (±4 GB) **tidak** disimpan di repo; yang disimpan hanya spec potongan (`assets/gerak/src/mocap/<nama>.json`) dan data hasil panggang.
+
+- **Lokomosi** (21): `baris`, `jalan-gagah`, `jalan-mabuk`, `jalan-mundur`, `jalan-samping`, `jalan-sedih`, `jalan-takut`, `jalan-tua`, `jalan-waspada`, `joging`, `lari-berhenti`, `lari-merunduk`, `lompat-jauh`, `lompat-rintangan`, `lompat-turun`, `mengendap`, `mulai-lari`, `naik-tangga`, `pincang`, `sprint`, `terjun-guling`
+- **Aksi perang** (20): `bangun-miring`, `bangun-telentang`, `bangun-telungkup`, `gedor`, `guling`, `hindar`, `jatuh-berputar`, `jatuh-depan`, `jatuh-terpeleset`, `kuda-kuda`, `lempar-bawah`, `lempar-granat`, `merangkak`, `merunduk`, `panah`, `pedang`, `rebah`, `tembak`, `tendang-bela`, `tinju`
+- **Sepak bola** (13): `kecewa`, `lempar-jauh`, `lompat-tangkap`, `pemanasan`, `peregangan`, `selebrasi`, `sundul`, `tangkap-lempar`, `tendang-bola`, `tendang-diam`, `tendang-keras`, `tendang-lompat`, `tos`
+- **Kerja** (14): `angkat-berat`, `angkat-kotak`, `bawa-koper`, `dorong`, `gali-lubang`, `gergaji`, `gulung-tali`, `kapak`, `palu`, `periksa-tanah`, `sapu`, `senter`, `seret`, `tarik`
+- **Kerumunan & emosi** (27): `angkat-bahu`, `atur-lalu-lintas`, `berpikir`, `bicara-1`, `bicara-2`, `bungkuk-hormat`, `duduk-bangku-tahan`, `duduk-bangku`, `duduk-tanah`, `gembira`, `jabat-tangan`, `lambai`, `lihat-sekeliling`, `makan`, `menangis`, `mengintip`, `menunggu`, `merokok`, `minum`, `mondar-mandir`, `sapa-tos`, `takut`, `tarik-orang`, `telepon`, `terbahak`, `tersandung`, `tunjuk-arah`
+
+Galeri putar: `node tools/cozyclay/galeri-mocap.mjs` → `dist/gerak-mocap.html`.
+
+**Pakai di episode** (butuh `window.GERAK_CC=true`):
+- klip `sekali` / `diam`: `putKlip(tokoh,'lempar-granat',t0,x,z,st,t)` (pose akhir `sekali` ditahan; `diam` berulang di tempat).
+- klip `siklus` (lokomosi): `put(tokoh,x,z,{siklus:'sprint'})` sambil posisi digerakkan; fase langkah dari jarak tempuh. Kecepatan alami = `panjang × skala tokoh / durasi`.
+  Siklus mundur/samping (`jalan-mundur`, `jalan-samping`, `tarik`, `seret`): beri `face` supaya badan tidak diputar ke arah gerak.
+- diam pilihan: `put(tokoh,x,z,{diam:'lihat-sekeliling'})`.
+- Klip mocap hanya ikut ke HTML episode kalau namanya tertulis harfiah di `story.js` (`'sprint'`), jadi jangan merakit nama dari potongan string.
+- Butuh properti di adegan: `duduk-bangku*`, `berpikir` (bangku), `naik-tangga` (tangga), `lompat-turun` (pijakan ±35 cm), `dorong`/`tarik`/`seret`, `gergaji`, `palu`, `kapak`, `gali-lubang`, `sapu`.
+
+**Menambah klip**: unduh BVH CMU (mis. mirror github.com/una-dinosauria/cmu-mocap), tulis spec
+`{ "jenis": "sekali"|"siklus"|"diam", "bvh": "139/139_09.bvh", "ambil": [frameAwal, jumlah], "kecepatan": 1.2, "kelompok": "perang", "sumber": "...", "catatan": "..." }`
+(`ambil` dalam frame 24 fps sesudah `kecepatan`), lalu `MOCAP_DIR=/path/ke/data node tools/cozyclay/bake.mjs mocap/<nama>` (CozyClay tidak diperlukan).
+Semua sekaligus: `MOCAP_DIR=… tools/cozyclay/mocap-semua.sh`. Retarget dicek ulang lewat FK (≤5°); siklus ditutup otomatis di sambungannya.
+
 ## Menyalakan per episode
 
 Tulis `window.GERAK_CC=true;` di blok `//@@SET` `story.js`. Baris di luar SET dibuang saat build. Tanpa flag ini episode tidak berubah sama sekali.

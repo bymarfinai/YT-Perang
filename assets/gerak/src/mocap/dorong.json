@@ -1,0 +1,11 @@
+{
+ "jenis": "siklus",
+ "bvh": "081/81_05.bvh",
+ "ambil": [
+  140,
+  78
+ ],
+ "kelompok": "kerja",
+ "sumber": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), klip 81_05",
+ "catatan": "Mendorong benda berat rendah sambil condong jauh ke depan; pasang peti/meriam di depan tangan."
+}

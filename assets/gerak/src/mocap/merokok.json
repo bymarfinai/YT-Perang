@@ -1,0 +1,11 @@
+{
+ "jenis": "diam",
+ "bvh": "080/80_28.bvh",
+ "ambil": [
+  38,
+  112
+ ],
+ "kelompok": "kerumunan",
+ "sumber": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), klip 80_28",
+ "catatan": "Berdiri santai, tangan bergantian naik ke mulut (mengisap/meneguk) lalu turun; untuk adegan merokok/istirahat."
+}

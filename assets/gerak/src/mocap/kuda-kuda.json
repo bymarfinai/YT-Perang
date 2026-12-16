@@ -1,0 +1,11 @@
+{
+ "jenis": "diam",
+ "bvh": "077/77_03.bvh",
+ "ambil": [
+  40,
+  120
+ ],
+ "kelompok": "perang",
+ "sumber": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), klip 77_03",
+ "catatan": "Sikap siaga merendah dengan tangan di depan, bergoyang halus; untuk berjaga/menunggu serangan."
+}

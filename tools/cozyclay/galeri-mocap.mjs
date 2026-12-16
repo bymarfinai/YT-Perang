@@ -15,8 +15,11 @@ if (a < 0 || b < a) throw new Error('blok tokoh 3D tidak ditemukan di story-temp
 const lib = {}, info = {};
 for (const f of fs.readdirSync(DLIB).sort()) { if (!f.endsWith('.json')) continue; const n = f.slice(0, -5), d = JSON.parse(fs.readFileSync(path.join(DLIB, f), 'utf8'));
   let s = {}; try { s = JSON.parse(fs.readFileSync(path.join(DSRC, f), 'utf8')); } catch {}
-  info[n] = { k: s.kelompok || 'lain', c: s.catatan || '', s: (s.sumber || d.sumber || '').replace(/^.*klip /, 'CMU '), j: d.jenis, d: +((d.f.length - 1) / (d.fps || 24)).toFixed(2) };
+  info[n] = { m: d.jenis === 'siklus' && d.arah && d.arah[1] > .6 * d.panjang ? d.panjang : 0, k: s.kelompok || 'lain', c: s.catatan || '', s: (s.sumber || d.sumber || '').replace(/^.*klip /, 'CMU '), j: d.jenis, d: +((d.f.length - 1) / (d.fps || 24)).toFixed(2) };
   delete d.sumber; delete d.kolom_; lib[n] = d; }
+// klip dasar (jalan, diam) ikut dimuat: engine memakainya sebagai lapisan diam & syarat jalur gerak; tidak tampil di rak
+const DBASE = path.join(ROOT, 'assets/gerak'), dasar = {};
+for (const f of fs.readdirSync(DBASE)) if (f.endsWith('.json') && ['jalan', 'jalan-cepat', 'lari', 'diam'].includes(f.slice(0, -5))) { const d = JSON.parse(fs.readFileSync(path.join(DBASE, f), 'utf8')); delete d.sumber; dasar[f.slice(0, -5)] = d; }
 const KEL = [['lokomosi', 'Lokomosi'], ['perang', 'Aksi perang'], ['bola', 'Sepak bola'], ['kerja', 'Kerja'], ['kerumunan', 'Kerumunan & emosi'], ['lain', 'Lain']].filter(([k]) => Object.values(info).some(i => i.k === k));
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -72,7 +75,7 @@ const html = `<!DOCTYPE html>
 <script>${rd('engine/three.iife.min.js')}</script>
 <script>${rd('engine/chars.js')}</script>
 <script>${rd('engine/chars3d.js')}</script>
-<script>window.GERAK_LIB=${JSON.stringify(lib)};window.GERAK_CC=true;const INFO=${JSON.stringify(info)};</script>
+<script>window.GERAK_LIB=${JSON.stringify({ ...dasar, ...lib })};window.GERAK_CC=true;const INFO=${JSON.stringify(info)};</script>
 <script>
 {
 var camera=null, LASTR={shot:{id:'galeri'}};
@@ -88,9 +91,12 @@ const JEDA=.9;                                   // klip 'sekali': tahan pose ak
 function total(){const i=INFO[cur];return i.j==='sekali'?i.d+JEDA:i.d*Math.max(1,Math.round(4/i.d))}
 function setLook(l){look=l;Object.values(G).forEach(o=>o.visible=false);g=G[l]||(G[l]=char3D(l,l==='host'?1.95:1.88));if(!g.parent)S.add(g)}
 function pick(k){cur=k;t=0;cx=cz=0;document.querySelectorAll('.rak button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));const i=INFO[k];
-  document.getElementById('cap').innerHTML=k+'<small>'+({sekali:'sekali jalan, pose akhir ditahan',siklus:'siklus berulang (diputar di tempat)',diam:'berulang di tempat'}[i.j]||i.j)+' · '+i.d.toFixed(1)+' dtk</small>';
-  document.getElementById('note').innerHTML=(i.c?'<b>'+i.c.replace(/</g,'&lt;')+'</b><br>':'')+'Pakai di episode: <code>putKlip(tokoh,\\''+k+'\\',t0,x,z,st,t)</code><br>Sumber: '+i.s}
-function draw(){const i=INFO[cur];setLook(look);putKlip(g,cur,0,0,0,{expr:'neutral',face:0},Math.min(t,i.j==='sekali'?i.d:1e9),0,0);
+  document.getElementById('cap').innerHTML=k+'<small>'+({sekali:'sekali jalan, pose akhir ditahan',siklus:'siklus berulang',diam:'berulang di tempat'}[i.j]||i.j)+' · '+i.d.toFixed(1)+' dtk</small>';
+  document.getElementById('note').innerHTML=(i.c?'<b>'+i.c.replace(/</g,'&lt;')+'</b><br>':'')+'Pakai di episode: <code>'+(i.j==='siklus'?'put(tokoh,x,z,{siklus:\\''+k+'\\'})':'putKlip(tokoh,\\''+k+'\\',t0,x,z,st,t)')+'</code><br>Sumber: '+i.s}
+function draw(){const i=INFO[cur];setLook(look);
+  // siklus maju: tokoh benar-benar berjalan lewat putC3 + st.siklus (fase dari jarak tempuh), pada kecepatan asli klip
+  if(i.m){const v=i.m*g.userData.c3.skala/i.d;putC3(g,0,-2.5+v*t,{expr:'neutral',siklus:cur,face:0},t,0,true)}
+  else putKlip(g,cur,0,0,0,{expr:'neutral',face:0},Math.min(t,i.j==='sekali'?i.d:1e9),0,0);
   const p=g.position,k=.12;cx+=(p.x-cx)*k;cz+=(p.z-cz)*k;if(t<.05){cx=p.x;cz=p.z}
   const d=5.2;cam.position.set(cx+Math.sin(az)*d,1.35,cz+Math.cos(az)*d);cam.lookAt(cx,.62,cz);
   const w=canvas.clientWidth,h=canvas.clientHeight;if(canvas.width!==Math.round(w*R.getPixelRatio()))R.setSize(w,h,false);R.render(S,cam)}

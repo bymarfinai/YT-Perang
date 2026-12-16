@@ -1,0 +1,11 @@
+{
+ "jenis": "diam",
+ "bvh": "080/80_43.bvh",
+ "ambil": [
+  57,
+  112
+ ],
+ "kelompok": "kerumunan",
+ "sumber": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), klip 80_43",
+ "catatan": "Gembira: tangan mengatup/bertepuk di depan dada, badan melenting ke belakang dan bergoyang riang; untuk reaksi senang di tempat."
+}

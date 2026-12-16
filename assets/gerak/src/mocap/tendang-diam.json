@@ -1,0 +1,11 @@
+{
+ "jenis": "sekali",
+ "bvh": "074/74_05.bvh",
+ "ambil": [
+  14,
+  50
+ ],
+ "kelompok": "bola",
+ "sumber": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), klip 74_05",
+ "catatan": "Menendang ke depan dari posisi berdiri lalu kembali menapak; pakai untuk tendangan pendek di tempat."
+}

@@ -1,0 +1,11 @@
+{
+ "jenis": "sekali",
+ "bvh": "022/22_12.bvh",
+ "ambil": [
+  0,
+  52
+ ],
+ "kelompok": "kerumunan",
+ "sumber": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), klip 22_12",
+ "catatan": "Tersandung terhuyung ke depan dengan badan condong lalu menegakkan diri lagi; untuk kepanikan/lari kacau."
+}

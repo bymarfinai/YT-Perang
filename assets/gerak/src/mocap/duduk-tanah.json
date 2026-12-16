@@ -1,0 +1,11 @@
+{
+ "jenis": "diam",
+ "bvh": "082/82_05.bvh",
+ "ambil": [
+  300,
+  120
+ ],
+ "kelompok": "kerumunan",
+ "sumber": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), klip 82_05",
+ "catatan": "Duduk santai di tanah dengan lutut ditekuk, tangan di lutut, kepala menengok pelan; untuk prajurit beristirahat."
+}

@@ -1,0 +1,11 @@
+{
+ "jenis": "diam",
+ "bvh": "079/79_73.bvh",
+ "ambil": [
+  18,
+  120
+ ],
+ "kelompok": "kerumunan",
+ "sumber": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), klip 79_73",
+ "catatan": "Ketakutan: tangan mengepal di depan dada, badan mengkeret mundur sambil menengok cemas; untuk warga/prajurit yang gentar."
+}

@@ -1,0 +1,12 @@
+{
+ "jenis": "sekali",
+ "bvh": "113/113_08.bvh",
+ "ambil": [
+  9,
+  87
+ ],
+ "kecepatan": 1.3,
+ "kelompok": "perang",
+ "sumber": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), klip 113_08",
+ "catatan": "Dari berdiri berlutut lalu merebahkan diri tiarap; pose akhir tiarap ditahan."
+}

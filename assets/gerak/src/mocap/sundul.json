@@ -1,0 +1,11 @@
+{
+ "jenis": "sekali",
+ "bvh": "016/16_03.bvh",
+ "ambil": [
+  10,
+  60
+ ],
+ "kelompok": "bola",
+ "sumber": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), klip 16_03",
+ "catatan": "Menekuk lutut lalu melompat tegak tinggi dan mendarat; pakai untuk menyundul bola (tambahkan anggukan kepala di engine bila perlu)."
+}

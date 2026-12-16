@@ -1,0 +1,11 @@
+{
+ "jenis": "siklus",
+ "bvh": "077/77_19.bvh",
+ "ambil": [
+  144,
+  25
+ ],
+ "kelompok": "lokomosi",
+ "sumber": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), klip 77_19",
+ "catatan": "Jalan pincang membungkuk sambil memegangi paha, satu kaki diseret, satu siklus 25 frame (~0,6 m/s); pakai untuk prajurit terluka di kaki."
+}

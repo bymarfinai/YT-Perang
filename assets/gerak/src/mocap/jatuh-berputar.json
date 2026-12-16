@@ -1,0 +1,11 @@
+{
+ "jenis": "sekali",
+ "bvh": "085/85_07.bvh",
+ "ambil": [
+  100,
+  33
+ ],
+ "kelompok": "perang",
+ "sumber": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), klip 85_07",
+ "catatan": "Menendang lalu terpelanting berputar dan jatuh telentang; untuk terlempar/terhantam."
+}
