@@ -356,6 +356,8 @@ Tanda: ✅ sudah ada dan layak · 🟡 ada tapi perlu dinaikkan · ⬜ belum ada
 
 Catatan merek dan desain: di episode yang menyebut produk (Monopoly, Volkswagen, Ford, Hughes Glomar, dan sejenisnya), **jangan menirukan desain atau logonya**. Pakai bentuk generik.
 
+- Episode 030 Paperclip — draft source 11 model; generator `tools/forma/kit-paperclip-030.mjs`, `tools/forma/PAPERCLIP-030.md`, fixture `motion/pustaka/uji-paperclip-030.js`. Kompilasi strict, loader asli dan visual belum terverifikasi; belum menunggu persetujuan Gerbang 1. Tidak mengubah scene.
+
 ## 8. Alat dan perintah (dari root repo, container cloud)
 
 ```bash
