@@ -1,5 +1,7 @@
 # Episode 035 — preview Sculta, bukan studio asli
 
+**7 model selesai dalam cakupan batch; menunggu Gerbang 1 visual.** Tulisan dan garis lapangan via FORMA_HIAS tidak tampak pada preview compiler.
+
 [QA teknis](asset-035-teknis.md)
 
 ## gedung-istana-swahili

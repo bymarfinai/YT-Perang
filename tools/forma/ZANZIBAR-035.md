@@ -2,11 +2,11 @@
 Base Claude 0aa8af8. Naskah/story: episodes/035-perang-zanzibar; aset saja.
 
 ## Inventaris
-- gedung-istana-swahili: 661 bagian
+- gedung-istana-swahili: 683 bagian
 - fasad-beranda-swahili: 856 bagian
-- fasad-kantor-kolonial-zanzibar: 374 bagian
-- menara-jam-pesisir-klasik: 160 bagian
-- perabot-kursi-takhta-ukir: 50 bagian
+- fasad-kantor-kolonial-zanzibar: 378 bagian
+- menara-jam-pesisir-klasik: 164 bagian
+- perabot-kursi-takhta-ukir: 62 bagian
 - barang-tagihan-klasik: 2 bagian
 - barang-papan-banding-sepakbola: 8 bagian
 
@@ -22,4 +22,4 @@ Reuse: fasad-kolonial, fasad-eropa, dermaga-kayu, barang-peti, barang-tong, bara
 node tools/forma/kit-zanzibar-035.mjs
 FORMA=/path/sculta node tools/forma-build.mjs gedung-istana-swahili,fasad-beranda-swahili,fasad-kantor-kolonial-zanzibar,menara-jam-pesisir-klasik,perabot-kursi-takhta-ukir,barang-tagihan-klasik,barang-papan-banding-sepakbola
 
-Fixture 45 setup numerik; depan/belakang/atas/senja, dua detail, nyala/padam, pose khusus. QA menunggu build.
+Fixture 45 setup numerik; depan/belakang/atas/senja, dua detail, nyala/padam, pose khusus. Final: 7 model / 2153 bagian; strict/reproducible/loader 7/7; 45 setup numerik. Semua preview Sculta diperiksa. Revisi pegangan pintu, teras rooftop, bezel jam dan ukiran belakang takhta. Hias dimuat dengan adapter kanvas; verifikasi piksel/studio asli belum. Menunggu Gerbang 1 visual. [QA](../../qa/asset-035-teknis.md) · [Preview](../../qa/preview-035.md).

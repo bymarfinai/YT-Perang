@@ -264,6 +264,8 @@ Tanda: ✅ sudah ada dan layak · 🟡 ada tapi perlu dinaikkan · ⬜ belum ada
 | Kendaraan lama: sedan 1930-an, lokomotif uap 4-6-0 + tender, derek gantri rangka kisi | 027 | 🟡 `sedan-30` (roda `fl/fr/rl/rr`), `lokomotif-uap` (opsi `LOKO_OPSI`, gerak roda + batang lewat `lokoJalan(B, sudut)` di forma.js; z = 0 di kepala rel), `tender-uap` (gandeng 9,5 m di belakang), `derek-gantri` (part `troli` geser x ±5 m); `tools/forma/kit-kereta.mjs`, lembar uji `motion/pustaka/uji-kereta.js`; menunggu Gerbang 1 |
 | Menara pemancar radio 28 m + rumah pemancar | 026 | 🟡 `menara-pemancar` (`tools/forma/kit-kereta.mjs`), lampu puncak `skyglass`; menunggu Gerbang 1 |
 
+| Istana Swahili generik, beranda ukir, kantor kolonial, menara jam ilustratif, takhta, tagihan, papan sepak bola | 035 | 🟡 7 model / 2153 bagian, strict/reproducible/loader 7/7, 45 setup numerik. `tools/forma/kit-zanzibar-035.mjs`, `motion/pustaka/uji-zanzibar-035.js`, `qa/asset-035-teknis.md`, `qa/preview-035.md`. Menunggu Gerbang 1 visual. Arsitektur fiktif berbasis gaya Stone Town, menara jam bukan rekonstruksi 1896; kapal perang dan amunisi baru tidak termasuk. |
+
 **Aset utama per episode**
 
 | Ep | Benda utama |
