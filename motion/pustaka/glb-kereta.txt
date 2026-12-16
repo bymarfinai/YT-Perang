@@ -1,0 +1,7 @@
+# aset Forma di lembar uji kendaraan lama (motion/pustaka/uji-kereta.js)
+sedan-30
+lokomotif-uap
+tender-uap
+derek-gantri
+menara-pemancar
+truk-30

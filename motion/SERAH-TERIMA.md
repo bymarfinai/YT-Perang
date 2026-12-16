@@ -261,6 +261,8 @@ Tanda: ✅ sudah ada dan layak · 🟡 ada tapi perlu dinaikkan · ⬜ belum ada
 | Meriam antipesawat + lampu sorot generik PD2 | 024 | 🟡 `meriam-antipesawat` (part `putar` + `laras`, elevasi maks 55°) dan `lampu-sorot` (part `putar` + `kepala`, lensa `skyglass`), `tools/forma/kit-artileri.mjs`; opsi `ARTILERI_OPSI[kunci]` + `sorotNyala(B, k)` (lensa + berkas cahaya) di forma.js, lembar uji `motion/pustaka/uji-artileri.js`; menunggu Gerbang 1 |
 | Meriam rel raksasa (47 m, dua jalur rel, laras 32,5 m) + peluru 0,8 m di troli | 027 | 🟡 `meriam-rel-raksasa` (part `laras`, elevasi maks 38°, opsi `ARTILERI_OPSI`), `peluru-raksasa`; `tools/forma/kit-artileri.mjs`, lembar uji `motion/pustaka/uji-artileri2.js`; menunggu Gerbang 1 |
 | Alat Turtle: bom mesiu (tong ek + jam pemicu + tali) dan bor tangan | 028 | 🟡 `barang-bom-mesiu`, `barang-bor-tangan` (`tools/forma/kit-artileri.mjs`), dipasang ke Turtle saat integrasi; menunggu Gerbang 1 |
+| Kendaraan lama: sedan 1930-an, lokomotif uap 4-6-0 + tender, derek gantri rangka kisi | 027 | 🟡 `sedan-30` (roda `fl/fr/rl/rr`), `lokomotif-uap` (opsi `LOKO_OPSI`, gerak roda + batang lewat `lokoJalan(B, sudut)` di forma.js; z = 0 di kepala rel), `tender-uap` (gandeng 9,5 m di belakang), `derek-gantri` (part `troli` geser x ±5 m); `tools/forma/kit-kereta.mjs`, lembar uji `motion/pustaka/uji-kereta.js`; menunggu Gerbang 1 |
+| Menara pemancar radio 28 m + rumah pemancar | 026 | 🟡 `menara-pemancar` (`tools/forma/kit-kereta.mjs`), lampu puncak `skyglass`; menunggu Gerbang 1 |
 
 **Aset utama per episode**
 

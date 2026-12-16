@@ -543,6 +543,16 @@ function sorotNyala(B, k, o = {}) { const K = (B.userData.parts || {}).kepala; i
     S = K.userData.berkas = new THREE.Mesh(g, new THREE.MeshBasicMaterial({vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false}));
     S.name = 'berkas'; S.position.set(0, 0, .53); S.castShadow = S.receiveShadow = false; S.renderOrder = 5; K.add(S); }
   S.visible = k > .01; S.material.opacity = (o.terang ?? .11) * k; }
+/* --- lokomotif-uap (027, tools/forma/kit-kereta.mjs): formaAktor('lokomotif-uap', LOKO_OPSI) ---
+   lokoJalan(B, a): a = sudut roda penggerak (radian, positif = maju). Memutar 3 gandar penggerak + 2 gandar bogi, menggeser batang kopel
+   melingkar, dan menggerakkan batang penggerak + kepala silang supaya tetap tersambung ke pin roda tengah. Jarak tempuh = a × 0,9 m. */
+const LOKO_OPSI = {poros: {utama: [0, .9, 1.75]}};
+function lokoJalan(B, a) { const P = B.userData.parts || {}; if (!P.kopel) return; const c = .3, zp = -.6, zk0 = 1.75;
+  ['d0', 'd1', 'd2'].forEach(k => { if (P[k]) P[k].rotation.x = a; }); ['b0', 'b1'].forEach(k => { if (P[k]) P[k].rotation.x = a * 2; });
+  const U = B.userData.loko0 || (B.userData.loko0 = {k: P.kopel.position.clone(), u: P.utama.position.clone(), s: P.silang.position.clone()});
+  const dy = c - c * Math.cos(a), dz = -c * Math.sin(a); P.kopel.position.set(U.k.x, U.k.y + dy, U.k.z + dz);
+  const Lr = Math.hypot(c, zk0 - zp), py = -c * Math.cos(a), pz = zp - c * Math.sin(a), zk = pz + Math.sqrt(Lr * Lr - py * py);
+  P.utama.position.z = U.u.z + zk - zk0; P.utama.rotation.x = Math.atan2(pz - zk, py) - Math.atan2(zp - zk0, -c); P.silang.position.z = U.s.z + zk - zk0; }
 const FORMA_HIAS = {'papan-permainan': hiasPapanMain, 'perabot-lemari-buku': hiasBuku, 'perabot-jam-dinding': hiasJam, 'perabot-telepon': hiasTelepon,
   'perabot-mesin-tik': hiasMesinTik, 'perabot-peta-dinding': hiasPetaDinding, 'perabot-papan-tulis': hiasPapanTulis, 'perabot-arsip': hiasArsip, 'perabot-radio': hiasRadio,
   'perabot-meja-kantor': hiasMejaKantor, 'perabot-meja-rapat': hiasMejaRapat, 'perabot-karpet': hiasKarpet,

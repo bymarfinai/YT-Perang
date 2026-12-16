@@ -333,6 +333,7 @@ function pagarPerbatasan() {
   return L;
 }
 
+export { bodi, tembusX, tembusY, seamV, seamH, lampuBulat, rodaJari, spakbor };
 export const DARAT = { pikap, van, 'truk-30': truk30, 'senapan-mesin': senapanMesin, 'tangki-bbm': tangkiBbm, 'gudang-radar': gudangRadar, 'pagar-perbatasan': pagarPerbatasan };
 
 if (import.meta.url === `file://${process.argv[1]}`) {

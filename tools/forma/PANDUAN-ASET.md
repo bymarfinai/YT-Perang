@@ -77,6 +77,19 @@ Kendaraan paling gampang kelihatan "mainan balok". Aturan tambahannya:
   di header: nama part, sumbu putar, arah positif, batas aman (supaya tidak menembus bodi), dan poros kalau bukan di tengah.
 - **Cek khusus:** potret samping murni (proporsi), ¾ depan, ¾ belakang, ¾ rendah (kolong + roda), dan satu potret roda diputar /
   pintu dibuka kalau ada part gerak. Taruh di samping `truk-30` atau tokoh seri untuk cek skala.
+- **Contoh jadi yang bisa ditiru:** `tools/forma/kit-kereta.mjs` (`sedan-30`, `lokomotif-uap`, `tender-uap`, `derek-gantri`) dan
+  `tools/forma/kit-darat.mjs` (`truk-30`, `pikap`, `van`). Helper siap pakai dari kit-darat: `bodi` (siluet ∩ denah ∩ penampang),
+  `tembusX/tembusY` (lubang jendela), `spakbor`, `rodaJari`, `lampuBulat`, `seamV/seamH` (garis pintu).
+- **Rangka kisi** (derek, menara, jembatan): tali atas/bawah dari `box`, tegak dari `box`, diagonal dari `tube([...], r=)`. Batang
+  ≥ .04 m supaya kebaca dari jauh. Jangan ganti kisi dengan balok pejal.
+- **Mekanisme yang saling terhubung** (batang roda lokomotif, engkol, piston): bagian gerak jadi part terpisah DAN sediakan satu
+  fungsi penggerak di `motion/kit/forma.js` (contoh `lokoJalan(B, sudut)`) supaya semua part bergerak serempak dan tetap
+  tersambung. Part tanpa fungsi penggerak = setengah jadi. Simpan posisi awal part sekali, lalu hitung dari sudut — jangan menumpuk.
+- **Pose diam harus masuk akal:** pin engkol di bawah, pintu tertutup, kait tergantung lurus. Tulis pose diam itu di header.
+- **Kamera uji layar tegak 9:16:** lebar pandang cuma ±40% dari jarak kamera. Mobil 4,5 m butuh kamera ±9–11 m; kalau terlalu
+  dekat aset terpotong dan kelihatan "raksasa". Aset > 12 m: perkecil AKTORNYA di lembar uji (`s: .3`, tulis di judul potret),
+  asetnya tetap 1:1.
+- **Matahari studio datang dari arah −x, −z.** Untuk potret depan yang terang, putar aset 180° dan taruh kamera di sisi −x, −z.
 - **Senjata & benda militer:** kalau tidak bisa dibuat detail, JANGAN ganti dengan balok/siluet. Tulis di catatan episode bahwa
   aset itu dilewati, supaya dikerjakan lewat `tools/forma/kit-artileri.mjs`.
 
