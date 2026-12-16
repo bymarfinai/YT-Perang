@@ -524,6 +524,24 @@ function hiasBioskop(isi, o) { const F = HIAS_FONT();
 function bioskopNyala(B, k) { B.userData.malam(k); const L = (B.userData.parts || {}).lamps;
   if (L) L.traverse(m => { if (m.isMesh && m.material.emissive) m.material.emissiveIntensity = .12 + 2.1 * k; });
   B.traverse(m => { if (m.name === 'bioskop-reader') m.material.emissiveIntensity = .45 * k; }); }
+/* --- pertahanan udara (024, tools/forma/kit-artileri.mjs) ---
+   Opsi poros + anak untuk formaAktor: Object.assign({...}, ARTILERI_OPSI['lampu-sorot']).
+   meriam-antipesawat: parts.putar.rotation.y = arah, parts.laras.rotation.x = -elevasi (maks ±55°).
+   lampu-sorot: parts.putar.rotation.y = arah, parts.kepala.rotation.x = -dongak; sorotNyala(B, k) menyalakan lensa + berkas cahaya
+   (kerucut aditif 90 m yang memudar, ikut kepala). k 0 = padam, 1 = penuh. */
+const ARTILERI_OPSI = {
+  'meriam-antipesawat': {poros: {putar: [0, .7, 0], laras: [0, 1.95, -.35]}, anak: {laras: 'putar'}},
+  'lampu-sorot': {poros: {putar: [0, .83, 0], kepala: [0, 2, 0]}, anak: {kepala: 'putar'}}};
+function sorotNyala(B, k, o = {}) { const K = (B.userData.parts || {}).kepala; if (!K) return;
+  K.traverse(m => { if (m.isMesh && m.name === 'skyglass') m.material.emissiveIntensity = .02 + 6 * k; });
+  let S = K.userData.berkas;
+  if (!S) { const pj = o.panjang || 90, g = new THREE.CylinderGeometry(.7 + pj * .028, .7, pj, 40, 12, true); g.translate(0, pj / 2, 0); g.rotateX(Math.PI / 2);
+    const pos = g.attributes.position, c = new Float32Array(pos.count * 3);
+    for (let i = 0; i < pos.count; i++) { const v = Math.pow(1 - pos.getZ(i) / pj, 1.6); c[i * 3] = .78 * v; c[i * 3 + 1] = .88 * v; c[i * 3 + 2] = v; }
+    g.setAttribute('color', new THREE.BufferAttribute(c, 3));
+    S = K.userData.berkas = new THREE.Mesh(g, new THREE.MeshBasicMaterial({vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false}));
+    S.name = 'berkas'; S.position.set(0, 0, .53); S.castShadow = S.receiveShadow = false; S.renderOrder = 5; K.add(S); }
+  S.visible = k > .01; S.material.opacity = (o.terang ?? .11) * k; }
 const FORMA_HIAS = {'papan-permainan': hiasPapanMain, 'perabot-lemari-buku': hiasBuku, 'perabot-jam-dinding': hiasJam, 'perabot-telepon': hiasTelepon,
   'perabot-mesin-tik': hiasMesinTik, 'perabot-peta-dinding': hiasPetaDinding, 'perabot-papan-tulis': hiasPapanTulis, 'perabot-arsip': hiasArsip, 'perabot-radio': hiasRadio,
   'perabot-meja-kantor': hiasMejaKantor, 'perabot-meja-rapat': hiasMejaRapat, 'perabot-karpet': hiasKarpet,
