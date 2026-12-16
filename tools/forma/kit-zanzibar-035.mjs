@@ -43,6 +43,11 @@ function models(){
   }
   box('lintel','trim',x,y+s*.12,z+h+.18,w+.48,.33,.34);
   for(let xx=x-w/2;xx<x+w/2;xx+=.24)ring('lintel_rosette','wood',xx,y+s*.30,z+h+.18,.085,.027,[90,0,0]);
+  for(const a of [-1,1]){
+   const xx=x+a*.13,yy=y-s*.06+s*.05;
+   box('handle_plate','gold',xx,yy,z+h*.47,.13,.06,.20,.012);
+   ring('handle','gold',xx,yy+s*.045,z+h*.47,.067,.022,[90,0,0]);
+  }
   box('threshold','stone',x,y+s*.16,z-.04,w+.48,.65,.16);
  }
  function sideWall(x,d,h,ws){
@@ -102,6 +107,15 @@ function models(){
  box('annex','plaster',4,2.5,11.65,3.7,3.2,1.65);
  box('annex_cap','roof',4,2.5,12.54,4.05,3.55,.24);
  box('annex_door','wood',4,.85,11.52,1,.13,1.38);
+ for(const x of [3.43,4.57])box('annex_frame','stone',x,.77,11.52,.13,.19,1.55);
+ box('annex_lintel','stone',4,.77,12.27,1.25,.21,.14);
+ box('annex_handle','gold',4.31,.75,11.47,.075,.09,.12);
+ // Roof utility terrace, low decorative partition and raised coping.
+ for(const y of [-3.1,-.9])box('roof_partition','plaster',-4.1,y,11.13,3.9,.20,.55);
+ for(const x of [-6.05,-2.15])box('roof_partition','plaster',x,-2,11.13,.20,2.2,.55);
+ for(const y of [-3.1,-.9])box('roof_coping','stone',-4.1,y,11.44,4.02,.31,.12);
+ for(const x of [-6.05,-2.15])box('roof_coping','stone',x,-2,11.44,.31,2.32,.12);
+ for(const y of [1.6,3.4]){box('annex_window','glass',5.89,y,11.77,.07,.70,.53);for(const z of [11.47,12.07])box('annex_window_frame','wood',5.95,y,z,.12,.85,.09);}
  for(const x of [-5,-2]){
   box('vent','stone',x,1.2,11.1,.8,.72,.64);
   for(let j=0;j<3;j++)box('vent_louver','wood',x,.81,10.96+j*.17,.66,.1,.075);
@@ -199,6 +213,8 @@ function models(){
   for(let j=0;j<8;j++)b('slat','wood',0,4.82+j*.20,.75,.13,.09,2.33);
   b('lintel','stone',0,6.51,.96,.24,.16,2.30);
   b('dial_back','white',0,11.15,2.58,.10,2.58,2.46);
+  // Raised circular bezel visible even without the hias layer.
+  part('dial_bezel','torus(1.24,.065,segs=48) | rot(90,0,'+String(a*90)+') | move'+t([2.535*si,-2.535*co,11.15]),'gold');
   for(const x of [-1.37,1.37])b('dial_frame','stone',x,11.15,.17,.24,2.85,2.49);
   for(const z of [9.78,12.52])b('dial_frame','stone',0,z,2.88,.24,.17,2.49);
   b('r_hour'+a+'_hand','dark',0,11.47,.11,.055,.72,2.55);
@@ -233,6 +249,13 @@ function models(){
  poly('crest','wood',[[-.48,1.96],[.48,1.96],[.32,2.08],[0,2.23],[-.32,2.08]],.39,.19);
  for(let x=-.30;x<=.31;x+=.15)ring('crest_rosette','gold',x,.28,2.03,.053,.017,[90,0,0]);
  for(const y of [-.36,.36])box('stretcher','wood',0,y,.23,.87,.08,.08);
+ // Back panel with restrained carved geometric ornament.
+ for(const x of [-.28,.28]){
+  box('rear_stile','trim',x,.505,1.37,.08,.055,1.06,.008);
+  for(const z of [1.02,1.36,1.70])ring('rear_rosette','wood',x,.546,z,.09,.025,[90,0,0]);
+ }
+ for(const z of [.88,1.86])box('rear_rail','trim',0,.505,z,.74,.055,.08,.008);
+ for(const x of [-.43,.43])box('side_stretcher','wood',x,0,.24,.08,.69,.075);
  end('perabot-kursi-takhta-ukir');
  }
  // 6 — fictional invoice.

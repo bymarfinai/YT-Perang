@@ -1,4 +1,4 @@
-name: Temporary 035 strict asset build
+name: Temporary 035 strict asset build revision 2
 on:
   push:
     branches: ['chatgpt/eps035-zanzibar-assets']
@@ -22,6 +22,8 @@ jobs:
           set -euo pipefail
           node --check tools/forma/kit-zanzibar-035.mjs
           node --check motion/pustaka/uji-zanzibar-035.js
+          node tools/forma/kit-zanzibar-035.mjs
+          while IFS= read -r k; do git add "assets/forma/src/$k.forma"; done < motion/pustaka/glb-zanzibar-035.txt
           node tools/forma/kit-zanzibar-035.mjs
           git diff --exit-code -- assets/forma/src
           keys=$(paste -sd, motion/pustaka/glb-zanzibar-035.txt)
