@@ -2,7 +2,7 @@
 
 Untuk siapa pun yang membuat aset di repo ini (Claude, GPT, manusia). Ikuti cara kerja ini persis.
 Contoh yang sudah benar: `tools/forma/kit-teater.mjs` + `motion/pustaka/uji-teater.js`.
-Bagian bertanda = pelajaran dari pemeriksaan 25 aset 024/025 (Des 2026).
+Berlaku untuk semua aset di semua episode, bukan untuk satu episode tertentu.
 
 ## 1. Alat & jalur file (WAJIB)
 - Modeling pakai Sculta (npm `sculta-3d`, dulu Forma; sintaks sama). Programnya JANGAN di-commit.
