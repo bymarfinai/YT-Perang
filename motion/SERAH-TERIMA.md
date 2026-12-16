@@ -264,6 +264,7 @@ Tanda: ✅ sudah ada dan layak · 🟡 ada tapi perlu dinaikkan · ⬜ belum ada
 | Hotel bata 5 lantai (tangga darurat, toko) | 024 | 🟡 `gedung-hotel-bata` (kit sama, terinspirasi Mayan Hotel); strict lulus; menunggu Gerbang 1 |
 | Menara Art Deco LA (setback dan jam) | 024 | 🟡 `gedung-menara-deco-la` (kit sama, inspirasi Eastern Columbia); strict lulus; menunggu Gerbang 1; revisi: finial dan lis setback, ventilasi atas; QA native belum |
 | Gedung komersial prewar (arcade, atrium) | 024 | 🟡 `gedung-komersial-prewar-la` (kit sama, inspirasi Bradbury); strict lulus; menunggu Gerbang 1 |
+| Rumah Spanish Colonial & Craftsman, lampu jalan tunggal/ganda, sirene kota, gudang servis kilang | 024 | 🟡 Enam aset tambahan: kit-sipil-la42.mjs, strict 6/6; qa/eps024/ASET-SIPIL.md; lembar uji uji-sipil-la42.js, menunggu Gerbang 1 |
 
 **Aset utama per episode**
 
