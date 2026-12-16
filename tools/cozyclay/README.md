@@ -61,6 +61,17 @@ Galeri putar: `node tools/cozyclay/galeri-mocap.mjs` → `dist/gerak-mocap.html`
 (`ambil` dalam frame 24 fps sesudah `kecepatan`), lalu `MOCAP_DIR=/path/ke/data node tools/cozyclay/bake.mjs mocap/<nama>` (CozyClay tidak diperlukan).
 Semua sekaligus: `MOCAP_DIR=… tools/cozyclay/mocap-semua.sh`. Retarget dicek ulang lewat FK (≤5°); siklus ditutup otomatis di sambungannya.
 
+## Badan berpinggul (`window.TOKOH_V2`, bawaan mati)
+
+Rig lama: mantel = satu tabung kaku yang berputar dari ujung bawah, sendi panggul di ujung bawah mantel, sepatu dua balok → duduk terlihat sama seperti berdiri.
+Dengan `window.TOKOH_V2=true` di `//@@SET` (atau `char3D(look,h,{v2:true})` per tokoh):
+- sendi panggul naik 30% ke dalam mantel (paha lebih panjang, tersembunyi saat berdiri; siluet berdiri tetap sama),
+- rok mantel di bawah panggul melipat mengikuti paha (duduk, jongkok, menendang, lari),
+- pinggang menekuk: bagian atas mantel ikut dada, bawah ikut panggul,
+- sepatu membulat (ukuran luar sama).
+Karena kaki lebih panjang, `skala` tokoh naik ±1,5× → langkah & perpindahan klip ikut membesar; episode yang dinyalakan wajib lewat `tools/gate.mjs` lagi.
+Banding lama/baru: galeri mocap, pilihan **Badan**.
+
 ## Menyalakan per episode
 
 Tulis `window.GERAK_CC=true;` di blok `//@@SET` `story.js`. Baris di luar SET dibuang saat build. Tanpa flag ini episode tidak berubah sama sekali.

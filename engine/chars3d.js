@@ -17,7 +17,13 @@
 
   function make(THREE, lookName, hMeters, opts = {}) {
     const YC = root.YTChars, L = typeof lookName === 'string' ? YC.LOOKS[lookName] : lookName, INK = YC.INK;
-    const S = hMeters / 840, HEM = L.coatLen, HIP = HEM - 12;
+    // TOKOH_V2 (window.TOKOH_V2 / opts.v2): badan berpinggul
+    //   - sendi panggul naik ke dalam mantel (30% tinggi mantel) → paha lebih panjang, tersembunyi saat berdiri (siluet berdiri sama persis)
+    //   - rok mantel (di bawah panggul) melipat mengikuti paha: duduk/jongkok/menendang terbaca, lutut tidak menembus kain
+    //   - pinggang menekuk: bagian atas mantel ikut dada, bagian bawah ikut panggul
+    //   - sepatu membulat
+    const V2 = opts.v2 ?? !!root.TOKOH_V2;
+    const S = hMeters / 840, HEM = L.coatLen, HIP = HEM - 12 - (V2 ? Math.round((HEM - SHY) * .3) : 0);
     const yUp = py => GY - py;                                     // card y (down) → px up from ground
     const grad = new THREE.DataTexture(new Uint8Array([140, 140, 140, 255, 255, 255, 255, 255]), 2, 1, THREE.RGBAFormat);
     grad.needsUpdate = true; grad.minFilter = grad.magFilter = THREE.NearestFilter;
@@ -36,6 +42,7 @@
     }
     const cap = (r, l) => new THREE.CapsuleGeometry(r, l, 6, 12).translate(0, -l / 2, 0);
     const C = { root: new THREE.Group(), look: L }, _M4 = new THREE.Matrix4(), _V3 = new THREE.Vector3();
+    const _Qt = new THREE.Quaternion(), _Qw = new THREE.Quaternion(), _Qi = new THREE.Quaternion(), _Minv = new THREE.Matrix4(), _M4b = new THREE.Matrix4();
     const body = new THREE.Group(); body.scale.setScalar(S); C.root.add(body);
 
     // ---------- kaki ----------
@@ -45,14 +52,20 @@
       const th = new THREE.Group(); th.position.set(k * 26, 0, 0); C.hip.add(th); P(th, cap(6, legLen), INK, 0, 0, 0, 0);
       const sh = new THREE.Group(); sh.position.y = -legLen; th.add(sh); P(sh, cap(6, legLen), INK, 0, 0, 0, 0);
       const ft = new THREE.Group(); ft.position.y = -legLen; sh.add(ft);
-      P(ft, new THREE.BoxGeometry(34, 30, 66).translate(0, -4, 14), L.boots[0], 0, 0, 0, 3); P(ft, new THREE.BoxGeometry(38, 8, 72).translate(0, -22, 14), L.boots[1], 0, 0, 0, 2);
+      if (V2) {   // sepatu bot membulat: sol lonjong + punggung kaki rendah memanjang + kubah pergelangan; ukuran luar sama dengan balok lama (titik sol (0,-26,-22)…(0,-26,50) tetap)
+        P(ft, new THREE.CylinderGeometry(19, 19.5, 8, 24).scale(1, 1, 36 / 19).translate(0, -22, 14), L.boots[1], 0, 0, 0, 2);
+        P(ft, new THREE.SphereGeometry(1, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2).scale(17.5, 21, 34.5).translate(0, -19, 14), L.boots[0], 0, 0, 0, 3);
+        P(ft, new THREE.SphereGeometry(1, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2).scale(16.5, 31, 21).translate(0, -19, -1), L.boots[0], 0, 0, 0, 3);
+      } else {       P(ft, new THREE.BoxGeometry(34, 30, 66).translate(0, -4, 14), L.boots[0], 0, 0, 0, 3); P(ft, new THREE.BoxGeometry(38, 8, 72).translate(0, -22, 14), L.boots[1], 0, 0, 0, 2); }
       return { th, sh, ft, len: legLen };
     });
 
     // ---------- badan: mantel bulat + gambar seragam 2D di bagian depan ----------
     C.torso = new THREE.Group(); C.hip.add(C.torso);
     const h0 = -(HEM - HIP), hTop = HIP - (SHY - 14), hS = HIP - SHY;
+    const WY = hS * .42, WB = hS * .2;                              // tinggi pinggang & setengah lebar pita tekuk (px di atas titik panggul)
     const prof = [[1, h0], [92, h0], [90, h0 + (hS - h0) * .3], [85, h0 + (hS - h0) * .62], [80, hS - 40], [74, hS], [50, hTop - 4], [1, hTop]].map(([r, y]) => new THREE.Vector2(r, y));
+    if (V2) { const d = []; for (let i = 0; i < prof.length - 1; i++) { const n = i === 0 || i === prof.length - 2 ? 1 : Math.max(1, Math.round(Math.abs(prof[i + 1].y - prof[i].y) / 16)); for (let k = 0; k < n; k++) d.push(prof[i].clone().lerp(prof[i + 1], k / n)); } d.push(prof[prof.length - 1]); prof.length = 0; prof.push(...d); }   // cincin tiap ±16 px → tekukan pinggang mulus
     C.coatM = [P(C.torso, new THREE.LatheGeometry(prof, 32), L.coat[0], 0, 0, 0, 5)]; C.coatM[0].scale.z = .74;
     const BX0 = CX - 112, BY0 = SHY - 44, BW = 224, BH = HEM + 18 - BY0;
     C.bodyCv = document.createElement('canvas'); C.bodyCv.width = BW * 2; C.bodyCv.height = BH * 2; C.bodyTx = new THREE.CanvasTexture(C.bodyCv); C.bodyTx.colorSpace = THREE.SRGBColorSpace;
@@ -234,12 +247,28 @@
       // kepala menstabilkan diri: melawan putaran dada & panggul
       C.head.rotation.set(-C.torso.rotation.x * .7 + Math.cos(2 * ph - .6) * .02 * vv + (K ? K.kepX * .6 - (K.hipX || 0) * .95 : 0), -C.torso.rotation.y * .85 - C.hip.rotation.y * .6 + (m.headYaw || 0) + (K ? K.kepY * .6 : 0), -C.torso.rotation.z * .6 - q * .03 + (m.headTilt || 0) + (K ? K.kepZ * .6 : 0));
       // ---- gerak sekunder: ujung mantel, topi, lengan diam, syal/dasi/kacu ----
+      if (V2) {   // dada berputar di pinggang (WY di atas titik panggul), bukan di ujung bawah mantel
+        _Qt.setFromEuler(C.torso.rotation); _V3.set(0, WY, 0).applyQuaternion(_Qt); C.torso.position.set(-_V3.x, WY - _V3.y, -_V3.z);
+        _Minv.makeRotationFromQuaternion(_Qw.copy(_Qt).invert()); }
       const hemX = Math.sin(ph - 1.0) * 9 * vv + Math.sin(t * 1.7) * 1.2 * idle - (m.turnV || 0) * 6, hemZ = -10 * vv - q * 6 + Math.sin(2 * ph - 1.2) * 3 * vv;
       const thL = C.legs[0].th.rotation.x, thR = C.legs[1].th.rotation.x;
       C.coatM.forEach(mm => { const b = mm.userData.base, pa = mm.geometry.attributes.position, a = pa.array;
         for (let i = 0; i < a.length; i += 3) { const y = b[i + 1]; if (y >= 0) { a[i] = b[i]; a[i + 2] = b[i + 2]; continue; }
           const w = Math.pow(clamp(-y / -h0), 1.6), x = b[i], kick = (x < 0 ? thL : thR) * -16 * w * clamp(Math.abs(x) / 60);
           a[i] = x + hemX * w; a[i + 2] = b[i + 2] + hemZ * w + (b[i + 2] > 0 ? kick : kick * .3); a[i + 1] = y; }
+        if (V2) {   // rok: tiap titik di bawah panggul diputar di sumbu panggul mengikuti paha di sisinya; sisi depan ikut paha yang maju, sisi belakang ikut paha yang ke belakang
+          const sz0 = mm.scale.z;
+          for (let i = 0; i < a.length; i += 3) { const y0 = b[i + 1]; if (y0 >= 0) continue;
+            const u = clamp(b[i] / 52 + .5), th = thL + (thR - thL) * u, f = clamp(b[i + 2] * sz0 / 100 + .5), wz = th < 0 ? .12 + .88 * f : .12 + .88 * (1 - f);
+            const ang = Math.max(-1.75, Math.min(1.2, th)) * wz * smooth(-y0 / 36), cs = Math.cos(ang), sn = Math.sin(ang), y = a[i + 1], z = a[i + 2] * sz0;
+            a[i + 1] = y * cs - z * sn; a[i + 2] = (y * sn + z * cs) / sz0; }
+        }
+        if (V2) {   // bagian bawah mantel ikut panggul, bagian atas ikut dada; di pita pinggang rotasinya dibagi bertahap (slerp per cincin)
+          const sz = mm.scale.z, sx = mm.scale.x, ring = {};
+          for (let i = 0; i < a.length; i += 3) { const y0 = b[i + 1]; let M = ring[y0];
+            if (M === undefined) { const w = smooth((y0 - (WY - WB)) / (2 * WB)); M = ring[y0] = w > .999 ? null : _M4b.clone().makeRotationFromQuaternion(_Qw.copy(_Qi).slerp(_Qt, w)).premultiply(_Minv); }
+            if (!M) { a[i + 1] = y0; continue; }   // di atas pita: kaku terhadap dada (sudah benar)
+            _V3.set(a[i] * sx, (y0 < 0 ? a[i + 1] : y0) - WY, a[i + 2] * sz).applyMatrix4(M); a[i] = _V3.x / sx; a[i + 1] = _V3.y + WY; a[i + 2] = _V3.z / sz; } }
         pa.needsUpdate = true; mm.geometry.computeBoundingSphere(); });
       C.hat.rotation.set(Math.cos(2 * ph - 1.3) * .035 * vv + q * .05, 0, Math.sin(ph - .8) * .02 * vv + Math.sin(t * 1.3) * .008 * idle);
       C.hat.position.y = hc + 95 + Math.max(0, Math.cos(2 * ph - 1.6)) * 2 * vv;
