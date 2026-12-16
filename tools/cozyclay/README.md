@@ -99,3 +99,18 @@ Tulis `window.GERAK_CC=true;` di blok `//@@SET` `story.js`. Baris di luar SET di
 
 - Arah jalan harus tetap dalam ±0,62 rad dari kamera, karena wajah berupa gambar dan engine membatasi arah hadap. Lintasan yang menyerong aman.
 - Lengan bawah tidak bisa memuntir. Hewan dan `crowd3D` (salinan beku) tidak tercakup.
+
+### Pakaian dan perlengkapan (hanya saat `TOKOH_V2` hidup)
+
+Diatur per look di `engine/chars.js`:
+
+| Kunci | Isi |
+|---|---|
+| `celana:{warna,pendek,kaus,kulit,strip}` | Celana pendek melebar + kelim + strip samping + tempurung lutut; kaus kaki bermanset, bergaris, dengan pelindung tulang kering. Celana panjang: kantong kargo bertutup, tambalan lutut, ujung digembungkan di atas sepatu. |
+| `lenganPendek`, `tangan`, `sarung` | Lengan pendek berkelim dengan lengan bawah kulit; warna tangan; sarung tangan kiper. |
+| `trim` | Warna kerah dan kelim baju. |
+| `kit:[...]` | `'kerah'`, `'kantong'` (kantong peluru di sabuk), `'veldples'`, `'ransel'` (saku samping, gulungan selimut, tali bahu), `'senapan'` (disandang di punggung). |
+
+Sepatu: bertali; pul dan lidah untuk pemain bola; sepatu lars berleher tinggi dengan
+ujung dan tumit untuk tentara. Helm `m1` mendapat tali dagu.
+Perlengkapan menempel kaku pada dada/panggul, jadi bisa sedikit menembus saat pinggang menekuk dalam.

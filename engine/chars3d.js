@@ -23,7 +23,7 @@
     //   - pinggang menekuk: bagian atas mantel ikut dada, bagian bawah ikut panggul
     //   - sepatu membulat
     const V2 = opts.v2 ?? !!root.TOKOH_V2;
-    const S = hMeters / 840, HEM = L.coatLen, HIP = HEM - 12 - (V2 ? Math.round((HEM - SHY) * .3) : 0);
+    const S = hMeters / 840, HEM = L.coatLen, HIP = V2 && L.celana && L.belt ? Math.min(HEM - 12, SHY + 167) : HEM - 12 - (V2 ? Math.round((HEM - SHY) * .3) : 0);   // jaket bersabuk + celana: panggul tepat di garis sabuk
     const yUp = py => GY - py;                                     // card y (down) → px up from ground
     const grad = new THREE.DataTexture(new Uint8Array([140, 140, 140, 255, 255, 255, 255, 255]), 2, 1, THREE.RGBAFormat);
     grad.needsUpdate = true; grad.minFilter = grad.magFilter = THREE.NearestFilter;
@@ -53,17 +53,40 @@
     C.legs = [-1, 1].map(k => {
       const th = new THREE.Group(); th.position.set(k * (CEL ? 31 : 26), 0, 0); C.hip.add(th);
       const sh = new THREE.Group(); sh.position.y = -legLen; th.add(sh);
-      if (CEL) {   // kaki berisi: celana panjang (paha + betis sewarna) atau celana pendek (paha atas celana, lutut & betis kulit, kaus kaki)
-        const [c1] = CEL.warna, kulit = CEL.kulit || '#f6f3ec';
-        if (CEL.pendek) { P(th, cap(18, legLen), kulit, 0, 0, 0, 3); P(th, new THREE.CylinderGeometry(28, 32, legLen * .56, 16).translate(0, -legLen * .28, 0), c1, 0, 0, 0, 3);
-          P(sh, cap(16, legLen), kulit, 0, 0, 0, 3); if (CEL.kaus) P(sh, cap(18, legLen * .52).translate(0, -legLen * .48, 0), CEL.kaus, 0, 0, 0, 3); }
-        else { P(th, cap(23, legLen), c1, 0, 0, 0, 3); P(sh, cap(19, legLen), c1, 0, 0, 0, 3); }
+      if (CEL) {   // kaki berisi + detail pakaian (standar kit: siluet benar, bagian sekunder, detail kecil)
+        const [c1, c2] = CEL.warna, kulit = CEL.kulit || '#f6f3ec', strip = CEL.strip || c2, cyl = (r1, r2, h, y) => new THREE.CylinderGeometry(r1, r2, h, 18).translate(0, y, 0);
+        if (CEL.pendek) {
+          P(th, cap(18, legLen), kulit, 0, 0, 0, 3); P(sh, new THREE.SphereGeometry(18.5, 14, 10), kulit, 0, 0, 0, 0);                         // paha, tempurung lutut
+          const pj = legLen * .5; P(th, cyl(29, 35, pj, -pj / 2), c1, 0, 0, 0, 3);                                                               // pipa celana melebar ke bawah
+          P(th, cyl(35.6, 35.6, 7, -pj + 3.5), strip, 0, 0, 0, 0);                                                                               // kelim bawah
+          P(th, new THREE.BoxGeometry(5, pj - 10, 16).translate(k * 31.5, -pj / 2 + 3, 0), strip, 0, 0, 0, 0);                                   // setrip samping
+          P(sh, cap(16, legLen), kulit, 0, 0, 0, 3);
+          if (CEL.kaus) { const kj = legLen * .56, y0 = -legLen + kj;                                                                            // kaus kaki: badan, lipatan atas, dua setrip, pelindung tulang kering
+            P(sh, cap(18.5, kj).translate(0, -legLen + kj, 0), CEL.kaus, 0, 0, 0, 3); P(sh, cyl(20.5, 20.5, 13, y0 - 2), CEL.kaus, 0, 0, 0, 2);
+            [14, 23].forEach(d => P(sh, cyl(20.9, 20.9, 4, y0 - 2 - d + 9), strip, 0, 0, 0, 0));
+            P(sh, new THREE.SphereGeometry(1, 12, 10).scale(13, kj * .36, 9).translate(0, y0 - kj * .5, 13), CEL.kaus, 0, 0, 0, 0); }
+        } else {
+          P(th, cap(24, legLen), c1, 0, 0, 0, 3); P(sh, new THREE.SphereGeometry(23, 14, 10), c1, 0, 0, 0, 0); P(sh, cap(20, legLen - 30), c1, 0, 0, 0, 3);
+          P(th, new THREE.BoxGeometry(9, 46, 34).translate(k * 24, -legLen * .52, 2), c1, 0, 0, 0, 2);                                            // kantong kargo + tutup + kancing
+          P(th, new THREE.BoxGeometry(11, 15, 37).translate(k * 24.5, -legLen * .52 + 20, 2), c2, 0, 0, 0, 0); P(th, new THREE.SphereGeometry(3.2, 8, 6), '#b9a46a', k * 30.5, -legLen * .52 + 15, 2, 0);
+          P(sh, new THREE.BoxGeometry(30, 26, 6).translate(0, -4, 20), c2, 0, 0, 0, 0);                                                           // tambalan lutut
+          P(sh, new THREE.TorusGeometry(21, 6.5, 8, 18).rotateX(Math.PI / 2).translate(0, -legLen + 40, 0), c1, 0, 0, 0, 2);                      // celana digelembungkan di atas sepatu
+        }
       } else { P(th, cap(6, legLen), INK, 0, 0, 0, 0); P(sh, cap(6, legLen), INK, 0, 0, 0, 0); }
       const ft = new THREE.Group(); ft.position.y = -legLen; sh.add(ft);
       if (V2) {   // sepatu bot membulat: sol lonjong + punggung kaki rendah memanjang + kubah pergelangan; ukuran luar sama dengan balok lama (titik sol (0,-26,-22)…(0,-26,50) tetap)
         P(ft, new THREE.CylinderGeometry(19, 19.5, 8, 24).scale(1, 1, 36 / 19).translate(0, -22, 14), L.boots[1], 0, 0, 0, 2);
         P(ft, new THREE.SphereGeometry(1, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2).scale(17.5, 21, 34.5).translate(0, -19, 14), L.boots[0], 0, 0, 0, 3);
         P(ft, new THREE.SphereGeometry(1, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2).scale(16.5, 31, 21).translate(0, -19, -1), L.boots[0], 0, 0, 0, 3);
+        if (CEL) { const tali = CEL.pendek ? '#f4f2ec' : '#8a7a58';
+          for (let i = 0; i < (CEL.pendek ? 3 : 4); i++) P(ft, new THREE.BoxGeometry(17, 2.6, 3.2).translate(0, -4.5 - i * 3.6, 15 + i * 6.4), tali, 0, 0, 0, 0).rotation.x = .5;   // tali sepatu
+          if (CEL.pendek) { [[-11, 40], [11, 40], [-12, 16], [12, 16], [-10, -12], [10, -12]].forEach(([x, z]) => P(ft, new THREE.CylinderGeometry(3.6, 2.8, 5, 8).translate(x, -27.5, z), L.boots[1], 0, 0, 0, 0));   // pul
+            P(ft, new THREE.BoxGeometry(2.5, 7, 30).translate(k * 16.6, -12, 12), '#f4f2ec', 0, 0, 0, 0).rotation.x = .28;                        // setrip samping sepatu
+            P(ft, new THREE.SphereGeometry(1, 10, 8, 0, Math.PI * 2, 0, Math.PI / 2).scale(11, 9, 8).translate(0, 1, 9), L.boots[0], 0, 0, 0, 0); }   // lidah
+          else { P(ft, new THREE.CylinderGeometry(20, 18.5, 50, 16).translate(0, 16, -1), L.boots[0], 0, 0, 0, 3);                                 // leher bot tinggi
+            P(ft, new THREE.TorusGeometry(19.5, 2.6, 6, 16).rotateX(Math.PI / 2).translate(0, 40, -1), L.boots[1], 0, 0, 0, 0);
+            P(ft, new THREE.SphereGeometry(1, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2).scale(18.3, 15, 15).translate(0, -19, 34), L.boots[1], 0, 0, 0, 0);   // topi ujung sepatu
+            P(ft, new THREE.BoxGeometry(34, 6, 22).translate(0, -27, -9), L.boots[1], 0, 0, 0, 0); } }                                             // hak
       } else {       P(ft, new THREE.BoxGeometry(34, 30, 66).translate(0, -4, 14), L.boots[0], 0, 0, 0, 3); P(ft, new THREE.BoxGeometry(38, 8, 72).translate(0, -22, 14), L.boots[1], 0, 0, 0, 2); }
       return { th, sh, ft, len: legLen };
     });
@@ -93,9 +116,14 @@
         cl = new THREE.Group(); cl.position.set(k * 16, HIP - (SHY + 18), 0); C.torso.add(cl); sh.position.set(k * 51, 0, 0); cl.add(sh); P(sh, new THREE.SphereGeometry(21, 14, 10), L.coat[0], 0, 0, 0, 4);
       } else { sh.position.set(k * 67, HIP - (SHY + 18), 0); C.torso.add(sh); }
       P(sh, cap(17, 104), L.coat[0], 0, 0, 0, 4);
-      const el = new THREE.Group(); el.position.y = -104; sh.add(el); P(el, cap(16, 88), L.coat[0], 0, 0, 0, 4); P(el, cap(18, 12).translate(0, -82, 0), L.coat[1], 0, 0, 0, 3).userData.part = 'hand';   // manset ikut dihitung tangan (qa-tembus)
-      const hand = new THREE.Group(); hand.position.y = -100; hand.userData.part = 'hand'; el.add(hand); const gl = P(hand, new THREE.SphereGeometry(20, 14, 10), '#211a1d', 0, -6, 0, 3); gl.scale.set(1, 1.15, .9);
-      P(hand, new THREE.SphereGeometry(8, 10, 8), '#211a1d', -k * 14, 2, 8, 2);
+      const pdk = V2 && L.lenganPendek, kulitL = (L.celana && L.celana.kulit) || '#f6f3ec';
+      const el = new THREE.Group(); el.position.y = -104; sh.add(el); P(el, cap(pdk ? 14.5 : 16, 88), pdk ? kulitL : L.coat[0], 0, 0, 0, 4);
+      if (pdk) { P(sh, new THREE.CylinderGeometry(19, 21, 62, 14).translate(0, -30, 0), L.coat[0], 0, 0, 0, 3); P(sh, new THREE.CylinderGeometry(21.6, 21.6, 7, 14).translate(0, -60, 0), L.trim || L.coat[1], 0, 0, 0, 0); P(sh, new THREE.SphereGeometry(14.5, 10, 8), kulitL, 0, -104, 0, 0); }   // lengan kaus + kelim + siku
+      if (L.sarung && V2) { P(el, new THREE.CylinderGeometry(19, 17, 26, 12).translate(0, -80, 0), L.sarung, 0, 0, 0, 3).userData.part = 'hand'; P(el, new THREE.CylinderGeometry(19.6, 19.6, 5, 12).translate(0, -70, 0), L.trim || L.coat[1], 0, 0, 0, 0); }
+      else if (!pdk) P(el, cap(18, 12).translate(0, -82, 0), L.coat[1], 0, 0, 0, 3).userData.part = 'hand';   // manset ikut dihitung tangan (qa-tembus)
+      const hand = new THREE.Group(); hand.position.y = -100; hand.userData.part = 'hand'; el.add(hand); const wT = V2 ? (L.sarung || L.tangan || '#211a1d') : '#211a1d', bs = V2 && L.sarung ? 1.22 : 1;
+      const gl = P(hand, new THREE.SphereGeometry(20, 14, 10), wT, 0, -6, 0, 3); gl.scale.set(bs, 1.15 * bs, .9 * bs);
+      P(hand, new THREE.SphereGeometry(8, 10, 8), wT, -k * 14, 2, 8, 2).scale.setScalar(bs);
       const baton = new THREE.Group(); hand.add(baton); baton.position.set(0, -8, 6); baton.rotation.x = Math.PI / 2 - .25;
       P(baton, new THREE.CylinderGeometry(6, 6, 96, 10), INK, 0, 0, 0, 0); [-48, 48].forEach(y => P(baton, new THREE.SphereGeometry(8, 10, 8), '#d8b25a', 0, y, 0, 2));
       const finger = new THREE.Group(); hand.add(finger); finger.position.set(0, -22, 0); P(finger, new THREE.CapsuleGeometry(7, 26, 4, 8).translate(0, -13, 0), '#211a1d', 0, 0, 0, 2);
@@ -188,6 +216,33 @@
     }
     if (L.goggles) [-1, 1].forEach(k => { P(C.head, new THREE.CylinderGeometry(19, 19, 12, 16).rotateX(Math.PI / 2), '#d6aa4e', k * 30, -16, 80, 2).rotation.x = -.35; P(C.head, new THREE.CylinderGeometry(12, 12, 2, 14).rotateX(Math.PI / 2), '#8fc0d9', k * 30, -18, 87, 0).rotation.x = -.35; });
     C.head = HEAD;
+    // ---------- TOKOH_V2: perlengkapan (L.kit = ['kantong','veldples','ransel','senapan','kerah']) ----------
+    if (V2) {
+      const kit = L.kit || [], rAt = y => { for (let i = 0; i < prof.length - 1; i++) { const a = prof[i], b = prof[i + 1]; if (y >= a.y && y <= b.y && b.y > a.y) return a.x + (b.x - a.x) * (y - a.y) / (b.y - a.y); } return 84; };
+      const di = (par, y, ph, d) => { const r = rAt(y) + d, G = new THREE.Group(); G.position.set(Math.sin(ph) * r, y, Math.cos(ph) * r * .74); G.rotation.y = Math.atan2(Math.sin(ph) * .74, Math.cos(ph)); par.add(G); return G; };   // titik di permukaan mantel, menghadap keluar
+      const KH = '#8a7c56', KH2 = '#6a5e3e', LOG = '#b9a46a', KAYU = '#6e4a2c', BAJA = '#3a3a3e';
+      if (L.hat === 'm1') { P(C.head, new THREE.TorusGeometry(88, 3.4, 6, 24, Math.PI * .9).rotateZ(Math.PI * 1.05).scale(1, 1.1, 1), L.strap || '#3a2f26', 0, hc - 6, 14, 0);   // tali dagu + gesper + pita pelapis helm
+        P(C.head, new THREE.BoxGeometry(7, 9, 5), LOG, -84, hc - 30, 16, 0); }
+      if (kit.includes('kantong')) [-1, 1].forEach(k => [.42, .86].forEach((ph, j) => { const G = di(C.hip, 0, k * ph, 9);                    // kantong amunisi di sabuk: badan, tutup, tali, kancing
+        P(G, new THREE.BoxGeometry(27, 34, 15).translate(0, -4, 0), KH, 0, 0, 0, 2); P(G, new THREE.BoxGeometry(29, 13, 17).translate(0, 8, .5), KH2, 0, 0, 0, 0);
+        P(G, new THREE.BoxGeometry(5, 24, 2).translate(0, -4, 8.6), KH2, 0, 0, 0, 0); P(G, new THREE.SphereGeometry(2.8, 8, 6), LOG, 0, -12, 9.8, 0); }));
+      if (kit.includes('veldples')) { const G = di(C.hip, -8, -2.15, 12);                                                                       // veldples: badan pipih, leher, tutup, sarung bertali silang
+        P(G, new THREE.SphereGeometry(1, 16, 12).scale(21, 25, 11), '#5f6a44', 0, 0, 0, 2); P(G, new THREE.CylinderGeometry(6, 7, 9, 10).translate(0, 27, 0), BAJA, 0, 0, 0, 0); P(G, new THREE.CylinderGeometry(7.5, 7.5, 5, 10).translate(0, 33, 0), '#22201c', 0, 0, 0, 0);
+        P(G, new THREE.BoxGeometry(5, 50, 23), KH2, 0, 0, 0, 0); P(G, new THREE.BoxGeometry(43, 5, 23), KH2, 0, -2, 0, 0); }
+      if (kit.includes('ransel')) { const y = hS * .58, G = di(C.torso, y, Math.PI, 24);                                                        // ransel: badan, tutup, dua kantong samping, gulungan selimut + dua pengikat, tali bahu, gesper
+        P(G, new THREE.BoxGeometry(108, 112, 44), KH, 0, 0, 0, 3); P(G, new THREE.BoxGeometry(112, 46, 48).translate(0, 36, 1), KH2, 0, 0, 0, 2);
+        [-1, 1].forEach(k => { P(G, new THREE.BoxGeometry(18, 58, 34).translate(k * 62, -20, -2), KH, 0, 0, 0, 2); P(G, new THREE.BoxGeometry(20, 16, 36).translate(k * 62, 4, -2), KH2, 0, 0, 0, 0);
+          P(G, new THREE.BoxGeometry(6, 60, 3).translate(k * 26, 14, 24.5), KH2, 0, 0, 0, 0); P(G, new THREE.BoxGeometry(9, 8, 4).translate(k * 26, -12, 25.5), LOG, 0, 0, 0, 0); });
+        P(G, new THREE.CylinderGeometry(19, 19, 128, 14).rotateZ(Math.PI / 2).translate(0, 74, 2), '#7a6a52', 0, 0, 0, 3); [-1, 1].forEach(k => P(G, new THREE.TorusGeometry(19.8, 2.6, 6, 14).rotateY(Math.PI / 2).translate(k * 40, 74, 2), KH2, 0, 0, 0, 0));
+        [-1, 1].forEach(k => { const t = P(C.torso, new THREE.TorusGeometry(1, .09, 6, 26).rotateY(Math.PI / 2).scale(1, 62, 66), KH2, k * 42, y + 14, -4, 0); t.rotation.z = -k * .07; }); }   // tali bahu melingkari dada
+      if (kit.includes('senapan')) { const G = di(C.torso, hS * .5, Math.PI, 12); G.rotation.z = .62;                                           // senapan disandang di punggung: popor, kotak mekanik, laras, pejera, magasen, tali sandang
+        P(G, new THREE.BoxGeometry(15, 74, 11).translate(0, -92, 0), KAYU, 0, 0, 0, 2); P(G, new THREE.BoxGeometry(17, 12, 13).translate(0, -131, 0), BAJA, 0, 0, 0, 0);
+        P(G, new THREE.BoxGeometry(13, 70, 10).translate(0, -22, 0), KAYU, 0, 0, 0, 2); P(G, new THREE.BoxGeometry(11, 34, 9).translate(0, -40, 5), BAJA, 0, 0, 0, 0);
+        P(G, new THREE.CylinderGeometry(3.6, 3.6, 150, 8).translate(0, 84, 0), BAJA, 0, 0, 0, 2); P(G, new THREE.BoxGeometry(3, 9, 6).translate(0, 152, 4), BAJA, 0, 0, 0, 0);
+        P(G, new THREE.BoxGeometry(9, 24, 12).translate(0, -34, -9), BAJA, 0, 0, 0, 0); P(G, new THREE.BoxGeometry(11, 60, 9).translate(0, 30, 0), KAYU, 0, 0, 0, 0); }
+      if (kit.includes('kerah')) { P(C.torso, new THREE.TorusGeometry(31, 6, 8, 20).rotateX(Math.PI / 2).scale(1, 1, .8), L.trim || L.coat[1], 0, hTop - 3, 0, 2);   // kerah kaus + kelim bawah
+        P(C.hip, new THREE.TorusGeometry(1, .035, 6, 32).rotateX(Math.PI / 2).scale(rAt(h0 + 6) + 1, 1, (rAt(h0 + 6) + 1) * .74).scale(1, 60, 1), L.trim || L.coat[1], 0, h0 + 6, 0, 0); }
+    }
     // ---------- gambar wajah/seragam (redraw hanya kalau berubah) ----------
     const noHat = { ...L, hat: null };
     let faceKey = '', bodyKey = '';
