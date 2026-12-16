@@ -4,8 +4,8 @@
 
 | Aset | Tapak Y | Mesh | Vertex | Part |
 |---|---:|---:|---:|---|
-| gedung-bletchley-park | -0.00000 | 13 | 27798 | — |
-| barang-bilik-telepon-london | 0.00000 | 15 | 4420 | daun, lamps |
+| gedung-bletchley-park | -0.00000 | 13 | 28350 | — |
+| barang-bilik-telepon-london | 0.00000 | 14 | 4660 | daun, lamps |
 | barang-mesin-enigma | 0.00000 | 34 | 33452 | lamps, tutup |
 | barang-stopwatch-klasik | 0.00000 | 7 | 19888 | tombol, jarum, menit |
 | barang-pensil-kayu | -0.00055 | 5 | 5988 | — |
