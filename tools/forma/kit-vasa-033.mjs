@@ -45,7 +45,16 @@ function models(){
   const body=live?'oak':wreck?'wreck':'museum',trim=live?'gold':body,dark=live?'wood':body,upper=live?'red':body,deck=live?'plank':body;
   start(k,'Vasa Museum model 1:10 dan foto bangkai/museum. Lambung nominal 47,5 m; lebar 11,7 m; panjang dengan bowsprit 69 m; draft visual 4,8 m; tiang utama 52,4 m. '+mode+'; eksterior pajangan nonfungsional.');
   note('Loft tertutup, port gelap dekoratif tidak tembus. Lunas z=0. Rudder pivot engine [0,4.5,-23.5], sumbu Y, ±.2 rad. Tidak ada meriam atau rancangan struktur internal.');
-  loft('hull',body,levels.map(([z,w,l,c])=>[z,plan(w,l,c)]),64);
+  // Wreck: sculpt a shallow exposed upper deck well, not a surveyed internal plan.
+  if(wreck){
+   const sh='loft(['+levels.map(([z,w,l,c])=>'('+f(z)+','+pts(plan(w,l,c))+')').join(',')+'],segs=64)';
+   part('hull',sh+' | cut(box(5.0,25.0,2.3) | move(0,-1,9.15))',body);
+  }else loft('hull',body,levels.map(([z,w,l,c])=>[z,plan(w,l,c)]),64);
+  if(live){
+   // Rich red upperworks at the visible weather deck, as in the painted museum model.
+   loft('red_upperworks','red',[7.94,8.35,8.72,9.14].map(z=>{const [,w,l,c]=interp(z);return [z,plan(w+.075,l+.025,c)];}),64);
+   for(const z of [8.03,8.93])outline('gold_upper_line','gold',z,.12,.17);
+  }
   box('keel',dark,0,1,.15,.28,30,.30);
   for(let z=1.1;z<9;z+=.49)outline('plank_seam',dark,z,.075,.04);
   for(const z of [3.9,5.3,7.15,8.65])outline('wale',dark,z,.20,.08);
@@ -91,7 +100,14 @@ function models(){
   }
   if(!wreck){stair(-2,11.3,9.4,11.43,2.9,dark);stair(1.5,14.9,11.5,13.55,2.6,dark);}
   // Distinctive red and colored sculptural stern; no heraldry.
-  const sy=24.10;
+  const sy=23.90;
+  // Continuous transom face behind the reliefs, linking the tiers rather than floating ornaments.
+  polyXZ('transom_face',upper,[[-4.28,9.18],[4.28,9.18],[4.28,11.42],[3.55,11.42],[3.55,13.53],[3.02,13.53],[3.02,15.70],[-3.02,15.70],[-3.02,13.53],[-3.55,13.53],[-3.55,11.42],[-4.28,11.42]],23.88,.32);
+  for(const [z,w] of [[9.31,8.5],[11.48,7.12],[13.60,6.04],[15.63,6.1]])box('transom_gold_band',trim,0,24.09,z,w,.24,.15);
+  for(const x of [-2.35,2.35]){
+   ring('crest_scroll',trim,x,24.12,16.05,.28,.065,24,[90,0,0]);
+   rod('crest_scroll_stem',trim,[x,24.12,15.77],[x*.86,24.12,15.49],.11);
+  }
   polyXZ('crest',upper,[[-2.95,15.58],[2.95,15.58],[2.6,16.48],[1.5,17],[0,17.32],[-1.5,17],[-2.6,16.48]],sy,.30);
   const cr=[[-2.9,sy+.20,15.7],[-2.5,sy+.20,16.45],[-1.4,sy+.20,16.98],[0,sy+.20,17.28],[1.4,sy+.20,16.98],[2.5,sy+.20,16.45],[2.9,sy+.20,15.7]];
   for(let j=0;j<cr.length-1;j++)rod('crest_trim',trim,cr[j],cr[j+1],.18);
@@ -156,6 +172,13 @@ function models(){
  }
  for(let j=0;j<8;j++){const y=-7+j*2;rod('gantry_cross','gray',[-1.75,y,6],[1.75,y,6],.22);}
  box('cabin','white',0,5.8,3.9,2.3,2.8,1.8,.08);box('roof','gray',0,5.8,4.85,2.55,3.05,.18,.04);
+ for(const y of [4.38,7.22]){
+  for(const x of [-.55,.55]){
+   box('end_window','glass',x,y,4.18,.70,.06,.62);
+   for(const dx of [-.39,.39])box('end_frame','gray',x+dx,y,4.18,.08,.11,.69);
+   for(const z of [3.84,4.52])box('end_frame','gray',x,y,z,.84,.11,.08);
+  }
+ }
  for(const s of [-1,1]){box('window','glass',s*1.17,5.8,4.18,.065,1.2,.63);box('window_frame','gray',s*1.22,5.8,4.18,.08,.12,.68);box('door','gray',s*1.17,6.75,3.78,.09,.68,1.42);}
  for(const y of [-6.8,6.8])for(const x of [-1.6,1.6]){cyl('bollard','iron',x,y,3.18,.14,.42,20);cyl('cap','iron',x,y,3.42,.20,.08,20);}
  for(const y of [-3,0,3]){box('deck_box','gray',0,y,3.24,1.05,1.05,.54,.04);ring('sheave_display','iron',0,y,3.62,.24,.05,24,[90,0,0]);}
@@ -179,6 +202,7 @@ function models(){
  }
  sphere('tank','red',0,-.030,.157,.040,.071,.041,32);box('saddle','rubber',0,.070,.176,.055,.085,.022,.006);box('engine_model','gray',0,.018,.109,.060,.065,.057,.005);
  for(let j=0;j<5;j++)box('cooling_fin','chrome',0,.015,.091+j*.009,.071,.065,.003);
+ rod('steering_stem','chrome',[0,-.084,.186],[0,-.090,.216],.010);
  tube('handlebar','chrome',[[-.066,-.068,.22],[-.040,-.082,.225],[0,-.090,.216],[.040,-.082,.225],[.066,-.068,.22]],.0045);
  for(const s of [-1,1])box('grip','rubber',s*.060,-.069,.220,.024,.012,.012,.002);
  cyl('headlamp_housing','chrome',0,-.105,.182,.020,.020,28,'y');cyl('headlamp','cream',0,-.118,.182,.016,.006,28,'y');box('tail_lamp','red',0,.112,.162,.029,.013,.014,.002);
@@ -194,7 +218,12 @@ function models(){
  start('perabot-platform-museum-kapal','Galeri pengunjung museum kapal: lantai bertingkat, pagar, tiang dan tangga; modul generik, bukan tata letak asli.');
  for(const x of [-5.4,-1.8,1.8,5.4])for(const y of [-1.45,1.45]){box('column','iron',x,y,2,.23,.23,4);box('foot','concrete',x,y,.10,.55,.55,.20);}
  box('deck','wood',0,0,4.02,12,3.5,.21);for(let j=0;j<24;j++)box('floor_board','plank',-5.75+j*.5,0,4.15,.48,3.4,.05);
- for(const y of [-1.65,1.65]){for(let j=0;j<=12;j++)box('post','iron',-5.9+j*.98,y,4.72,.09,.09,1.1);for(const z of [4.45,5.22])rod('rail','iron',[-5.9,y,z],[5.9,y,z],.075);}
+ for(const y of [-1.65,1.65]){
+  const end=y>0?4.20:5.90;
+  for(let x=-5.9;x<=end;x+=.98)box('post','iron',x,y,4.72,.09,.09,1.1);
+  box('post','iron',end,y,4.72,.09,.09,1.1);
+  for(const z of [4.45,5.22])rod('rail','iron',[-5.9,y,z],[end,y,z],.075);
+ }
  for(const x of [-5.2,0,5.2])for(const y of [-1.4,1.4])rod('diagonal','iron',[x-.6,y,.3],[x+.6,y,3.85],.13);
  for(let j=0;j<20;j++)box('tread','wood',5.10,1.9+j*.32,4.08-j*.20,1.55,.31,.12);
  for(const x of [4.30,5.90]){rod('stringer','iron',[x,1.75,4],[x,8.05,.12],.17);rod('stair_rail','iron',[x,1.75,5.12],[x,8.05,1.15],.08);for(let j=0;j<6;j++)box('stair_post','iron',x,1.85+j*1.22,4.58-j*.76,.09,.09,1.1);}

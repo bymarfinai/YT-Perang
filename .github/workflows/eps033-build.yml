@@ -1,4 +1,4 @@
-name: Temporary 033 strict asset build
+name: Temporary 033 strict asset build revision 2
 on:
   push:
     branches: ['chatgpt/eps033-vasa-assets']
@@ -23,9 +23,18 @@ jobs:
           node --check tools/forma/kit-vasa-033.mjs
           node --check motion/pustaka/uji-vasa-033.js
           node tools/forma/kit-vasa-033.mjs
+          while IFS= read -r k; do git add "assets/forma/src/$k.forma"; done < motion/pustaka/glb-vasa-033.txt
+          node tools/forma/kit-vasa-033.mjs
           git diff --exit-code -- assets/forma/src
           keys=$(paste -sd, motion/pustaka/glb-vasa-033.txt)
           FORMA="$RUNNER_TEMP/sculta" node tools/forma-build.mjs "$keys"
+      - name: High resolution stern and side views
+        run: |
+          mkdir -p qa/eps033
+          for k in kapal-vasa-1628 kapal-vasa-bangkai kapal-vasa-museum; do
+            "$RUNNER_TEMP/sculta" render --strict --scene --view back --size 1024 --out "qa/eps033/$k-buritan.png" "assets/forma/src/$k.forma"
+            "$RUNNER_TEMP/sculta" render --strict --scene --view right --size 1024 --out "qa/eps033/$k-samping.png" "assets/forma/src/$k.forma"
+          done
       - name: Native loader QA
         run: THREE_033="$RUNNER_TEMP/sculta033/node_modules/three" node tools/forma/qa-vasa-033.mjs
       - name: Publish generated assets
@@ -39,7 +48,7 @@ jobs:
             printf '\n## %s\n![%s](forma/%s.png)\n\n[GLB](../assets/forma/%s.glb) · [Source](../assets/forma/src/%s.forma)\n' "$k" "$k" "$k" "$k" "$k" >> qa/preview-033.md
             git add -f "assets/forma/$k.glb" "qa/forma/$k.png"
           done < motion/pustaka/glb-vasa-033.txt
-          git add -f qa/asset-033-teknis.md qa/preview-033.md
+          git add -f qa/asset-033-teknis.md qa/preview-033.md qa/eps033/*.png
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "pustaka(033): strict GLB and native numeric QA"
