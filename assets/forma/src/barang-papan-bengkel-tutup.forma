@@ -1,0 +1,15 @@
+# barang-papan-bengkel-tutup — dibuat oleh tools/forma/kit-whiskey-034.mjs; edit generatornya, bukan file ini.
+# Papan mini meja generik sesuai narasi. Tulisan via FORMA_HIAS, bukan mesh.
+# Meter, x lebar, y kedalaman (depan -Y), z atas. Bagian tersembunyi perkiraan artistik.
+base_0001 = box(0.33,0.13,0.016) | bevel(sharp,0.003) | move(0,0,0.008) | mat("oak", color=(0.32,0.18,0.09), roughness=0.82, metallic=0)
+support_0002 = box(0.012,0.018,0.15) | move(-0.125,0,0.084) | mat("iron", color=(0.19,0.21,0.22), roughness=0.82, metallic=0.45)
+support_0003 = box(0.012,0.018,0.15) | move(0.125,0,0.084) | mat("iron", color=(0.19,0.21,0.22), roughness=0.82, metallic=0.45)
+panel_0004 = box(0.32,0.014,0.145) | bevel(sharp,0.005) | move(0,0,0.125) | mat("paint", color=(0.55,0.075,0.055), roughness=0.82, metallic=0)
+frame_0005 = box(0.009,0.012,0.15) | move(-0.157,-0.009,0.125) | mat("oak", color=(0.32,0.18,0.09), roughness=0.82, metallic=0)
+frame_0006 = box(0.009,0.012,0.15) | move(0.157,-0.009,0.125) | mat("oak", color=(0.32,0.18,0.09), roughness=0.82, metallic=0)
+frame_0007 = box(0.325,0.012,0.009) | move(0,-0.009,0.052) | mat("oak", color=(0.32,0.18,0.09), roughness=0.82, metallic=0)
+frame_0008 = box(0.325,0.012,0.009) | move(0,-0.009,0.198) | mat("oak", color=(0.32,0.18,0.09), roughness=0.82, metallic=0)
+rivet_0009 = sphere(1,segs=12) | scale(0.003,0.002,0.003) | move(-0.14,-0.015,0.063) | mat("iron", color=(0.19,0.21,0.22), roughness=0.82, metallic=0.45)
+rivet_0010 = sphere(1,segs=12) | scale(0.003,0.002,0.003) | move(-0.14,-0.015,0.187) | mat("iron", color=(0.19,0.21,0.22), roughness=0.82, metallic=0.45)
+rivet_0011 = sphere(1,segs=12) | scale(0.003,0.002,0.003) | move(0.14,-0.015,0.063) | mat("iron", color=(0.19,0.21,0.22), roughness=0.82, metallic=0.45)
+rivet_0012 = sphere(1,segs=12) | scale(0.003,0.002,0.003) | move(0.14,-0.015,0.187) | mat("iron", color=(0.19,0.21,0.22), roughness=0.82, metallic=0.45)

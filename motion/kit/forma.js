@@ -560,3 +560,16 @@ const FORMA_HIAS = {'papan-permainan': hiasPapanMain, 'perabot-lemari-buku': hia
   'barang-drum': hiasDrum, kaset: hiasKaset, 'pemutar-pita': hiasPita, 'map-rahasia': hiasMap,
   'kapal-kargo': hiasKargo, 'kapal-dazzle': hiasDazzle, 'kapal-tambang': hiasTambang, 'kapal-selam': hiasSelam, 'kapal-roro': hiasRoro, 'kapal-patroli': hiasPatroli, ekranoplan: hiasEkranoplan,
   'jet-hitam': hiasJetHitam, 'jet-siluman': hiasJetSiluman, 'jet-intai': hiasJetIntai, 'jet-tanker': hiasTanker, 'pesawat-penumpang': hiasPenumpang, pesawat: hiasPesawat, heli: hiasHeli, 'bioskop-rialto': hiasBioskop};
+
+ // Episode 034: text decals and tabletop prop poses, no renderer changes.
+ function hiasPeti034(isi,o){
+   const tex=HIAS_TEX(768,200,(x,W,H)=>{x.fillStyle='#ddd4b6';x.fillRect(0,0,W,H);x.fillStyle='#292722';x.font='700 77px Arial';x.textAlign='center';x.textBaseline='middle';x.fillText('SUKU CADANG',W/2,H/2);});
+   hiasStiker(isi,tex,.68,.165,[0,.28,.355],{kasar:.9});
+ }
+ function hiasBengkel034(isi,o){
+   const tex=HIAS_TEX(768,350,(x,W,H)=>{x.fillStyle='#9e2722';x.fillRect(0,0,W,H);x.fillStyle='#eee8d9';x.font='700 128px Arial';x.textAlign='center';x.textBaseline='middle';x.fillText('BENGKEL',W/2,H*.30);x.fillText('TUTUP',W/2,H*.73);});
+   hiasStiker(isi,tex,.30,.134,[0,.125,.017],{kasar:.85});
+ }
+ Object.assign(FORMA_HIAS,{'barang-peti-suku-cadang':hiasPeti034,'barang-papan-bengkel-tutup':hiasBengkel034});
+ function motorMiniPose034(B,a,k){const p=B.userData.parts;for(const id of ['fl','rl'])if(p[id])p[id].rotation.x=a;if(p.panel){const init=B.userData.panel034||(B.userData.panel034=p.panel.position.clone());p.panel.position.copy(init);p.panel.position.x+=Math.max(0,Math.min(1,k))*.035;}}
+ function petiPose034(B,a){const p=B.userData.parts.tutup;if(p)p.rotation.x=Math.max(-.2,Math.min(.2,a));}
