@@ -1,4 +1,4 @@
-name: Temporary Paperclip strict asset build
+name: Temporary Paperclip strict asset build and native QA
 on:
   push:
     branches: ['chatgpt/eps030-paperclip-assets']
@@ -11,40 +11,43 @@ jobs:
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
-      - name: Install isolated compiler
+      - name: Install isolated compiler and Three r128
         shell: bash
         run: |
-          npm install --prefix "$RUNNER_TEMP/sculta030" --no-save sculta-3d@0.4.7
+          npm install --prefix "$RUNNER_TEMP/sculta030" --no-save sculta-3d@0.4.7 three@0.128.0
           printf '#!/bin/sh\nexec node "%s/sculta030/node_modules/sculta-3d/bin/sculta.mjs" "$@"\n' "$RUNNER_TEMP" > "$RUNNER_TEMP/sculta"
           chmod +x "$RUNNER_TEMP/sculta"
           "$RUNNER_TEMP/sculta" version
-      - name: Rebuild sources and strict compile
+      - name: Regenerate and compile revision
         shell: bash
         run: |
           set -euo pipefail
           node --check tools/forma/kit-paperclip-030.mjs
           node --check motion/pustaka/uji-paperclip-030.js
           node tools/forma/kit-paperclip-030.mjs
+          while IFS= read -r k; do git add "assets/forma/src/$k.forma"; done < motion/pustaka/glb-paperclip-030.txt
+          node tools/forma/kit-paperclip-030.mjs
           git diff --exit-code -- assets/forma/src
           keys=$(paste -sd, motion/pustaka/glb-paperclip-030.txt)
           FORMA="$RUNNER_TEMP/sculta" node tools/forma-build.mjs "$keys"
-      - name: Check output and publish only generated assets
+      - name: Native loader and numeric fixture QA
+        shell: bash
+        run: |
+          THREE_030="$RUNNER_TEMP/sculta030/node_modules/three" node tools/forma/qa-paperclip-030.mjs
+      - name: Publish only episode 030 outputs
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p qa
-          printf '# QA build Episode 030\n\nStrict Sculta 0.4.7 and source reproducibility passed. GLB headers and PNG signatures checked. Native loader, pivot runtime, visual review not performed.\n\n| Asset | GLB bytes | PNG bytes |\n|---|---:|---:|\n' > qa/asset-030-build.md
-          printf '# Episode 030 — compiler preview\n\nNot native studio renders.\n' > qa/preview-030.md
+          printf '# QA build Episode 030\n\nStrict Sculta 0.4.7 and source reproducibility passed. GLB headers and PNG signatures checked. See asset-030-teknis.md for native loader QA.\n\n| Asset | GLB bytes | PNG bytes |\n|---|---:|---:|\n' > qa/asset-030-build.md
           while IFS= read -r k; do
             test -s "assets/forma/$k.glb"
             test -s "qa/forma/$k.png"
             node -e 'const fs=require("fs"),g=fs.readFileSync(process.argv[1]),p=fs.readFileSync(process.argv[2]); if(g.toString("ascii",0,4)!=="glTF"||g.readUInt32LE(4)!==2||g.readUInt32LE(8)!==g.length||p.subarray(0,8).toString("hex")!=="89504e470d0a1a0a") process.exit(1)' "assets/forma/$k.glb" "qa/forma/$k.png"
             printf '| %s | %s | %s |\n' "$k" "$(wc -c < "assets/forma/$k.glb")" "$(wc -c < "qa/forma/$k.png")" >> qa/asset-030-build.md
-            printf '\n## %s\n![%s](forma/%s.png)\n' "$k" "$k" "$k" >> qa/preview-030.md
             git add -f "assets/forma/$k.glb" "qa/forma/$k.png"
           done < motion/pustaka/glb-paperclip-030.txt
-          git add -f qa/asset-030-build.md qa/preview-030.md
+          git add -f qa/asset-030-build.md qa/asset-030-teknis.md
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "pustaka(030): strict compiled GLB and compiler previews"
+          git commit -m "pustaka(030): polish three models and validate native loader"
           git push origin HEAD:chatgpt/eps030-paperclip-assets

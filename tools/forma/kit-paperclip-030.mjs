@@ -51,8 +51,23 @@ function makeModels(){
     box('panel_foil','gold',x,y,1.9,.39,.39,1.01,.025);
     rod('lipatan','brass',[x*.95,y*.95,1.46],[x,y,2.34],.075);
   }
-  box('kabin','silver',0,0,3.45,2.55,2.13,1.65,.12);
-  box('atas','silver',0,.14,4.31,1.6,1.5,.34,.09);
+  // Chamfered cabin and separate sloped-looking fairing panels.
+  const cabin=[[-.92,-1.07],[.92,-1.07],[1.33,-.54],[1.33,.66],[.91,1.04],[-.91,1.04],[-1.33,.66],[-1.33,-.54]];
+  part('kabin','extrude2d('+pts(cabin)+',z0=2.56,z1=4.04)','silver');
+  box('atap','silver',0,.12,4.18,1.82,1.55,.37,.12);
+  for(const x of [-1,1]){
+    panelXZ('pipi','silver',[[x*.82,2.63],[x*1.23,2.85],[x*1.20,3.75],[x*.91,3.96]].sort((a,b)=>Math.atan2(a[1]-3.2,a[0]-x)<Math.atan2(b[1]-3.2,b[0]-x)?-1:1),-.83,.15);
+    box('panel_samping_detail','gray',x*1.35,.06,3.34,.09,.70,.51,.018);
+    box('panel_belakang_foil','gold',x*.76,1.04,2.88,.45,.08,.54,.015);
+  }
+  // Layered, irregular foil plates around the descent-stage exterior.
+  for(let a=0;a<360;a+=45){
+    const q=a*Math.PI/180, x=1.84*Math.cos(q), y=1.84*Math.sin(q);
+    for(let j=0;j<4;j++){
+      const dx=(j-1.5)*.31;
+      part('foil_detail','box'+t([.30,.065,.70+(j%2)*.18])+' | rot'+t([0,0,a+90])+' | move'+t([x+dx*Math.cos(q+Math.PI/2),y+dx*Math.sin(q+Math.PI/2),1.92+(j%2)*.06]),j%3===0?'brass':'gold');
+    }
+  }
   for(const x of [-.88,.88]){
     panelXZ('bingkai','gray',[[x-.38,3.36],[x+.38,3.36],[x+.20,4.0],[x-.27,3.93]],-1.085,.09);
     panelXZ('jendela','glass',[[x-.30,3.43],[x+.29,3.43],[x+.15,3.91],[x-.19,3.85]],-1.15,.038);
@@ -112,6 +127,26 @@ function makeModels(){
     box('dinding_samping','brick',x,y,.26+h/2,.44,1.12,h);
     for(let k=0;k<Math.floor(h/.38);k++)box('bata_samping','brick',x+(x<0?-.25:.25),y+(k%2?.18:-.18),.43+k*.38,.12,.83,.23);
     if(j<3)box('ambang_samping','stone',x,y+.9,1.2,.53,.7,.18);
+  }
+  // Remaining masonry is uneven, not a frame of identical pillars.
+  for(const y of [-3.4,3.4]){
+    for(let j=0;j<4;j++){
+      const x=-3+j*2;
+      box('dinding_bawah','brick',x,y,.89,1.20,.46,.96);
+      if(j===0||j===3){
+        box('dinding_atas','brick',x,y,3.73,1.20,.46,.93);
+        box('plester_tersisa','plaster',x,y+(y<0?-.247:.247),3.68,1.02,.045,.77);
+        for(let k=0;k<5;k++)box('bata_patah','brick',x+(k%2?.19:-.19),y,4.22+k*.20,Math.max(.32,1.08-k*.17),.44,.20);
+      }
+      if((j===1&&y<0)||(j===2&&y>0)){
+        box('sisa_dinding_penuh','brick',x,y,2.08,1.20,.46,1.35);
+        for(let k=0;k<5;k++)box('ujung_patah','brick',x-.32+k*.10,y,2.86+k*.17,Math.max(.22,.65-k*.10),.44,.18);
+      }
+      for(const xx of [x-.57,x+.57])box('kusen_rusak','wood',xx,y+(y<0?-.27:.27),2.05,.09,.10,1.57);
+    }
+  }
+  for(const x of [-4.35,4.35]){
+    for(const y of [-1.85,1.85]){box('sisa_sisi','brick',x,y,.95,.44,.73,1.35);box('sisa_sisi_atas','plaster',x,y,2.8,.42,.72,.58);}
   }
   for(let i=0;i<7;i++){const x=-3.8+i*1.2;rod('balok_atap','wood',[x,-3.3,3.8],[x+.25,1.2,2.9+(i%3)*.35],.21);}
   for(let i=0;i<9;i++)box('papan_lantai','plank',-3.6+i*.82,.6,1.72,.69,3.1,.13);
@@ -185,13 +220,20 @@ function makeModels(){
   // 10: plain bent-wire clip, generic office item.
   start('barang-klip-kertas','Klip kawat generik; pembesaran kamera diperlukan sesuai adegan analogi.');
   const path=[];
-  const addArc=(x,y,r,a,b)=>{for(let j=0;j<=12;j++){const q=(a+(b-a)*j/12)*Math.PI/180;path.push([x+r*Math.cos(q),y+r*Math.sin(q),.001]);}};
-  path.push([-.008,-.012,.001],[-.008,.015,.001]);
-  addArc(0,.015,.008,180,0);
-  path.push([.008,-.015,.001]);
-  addArc(.001,-.015,.007,0,-180);
-  path.push([-.006,.010,.001]);
-  for(let j=0;j+1<path.length;j++)rod('kawat','chrome',path[j],path[j+1],.002);
+  const wz=.00068;
+  const addArc=(x,y,r,a,b)=>{for(let j=0;j<=18;j++){const q=(a+(b-a)*j/18)*Math.PI/180;path.push([x+r*Math.cos(q),y+r*Math.sin(q),wz]);}};
+  path.push([-.008,-.007,wz],[-.008,.011,wz]);
+  addArc(0,.011,.008,180,0);
+  path.push([.008,-.011,wz]);
+  addArc(.002,-.011,.006,0,-180);
+  path.push([-.004,.008,wz]);
+  addArc(0,.008,.004,180,0);
+  path.push([.004,-.006,wz]);
+  for(let j=0;j+1<path.length;j++){
+    const a=path[j],b=path[j+1],dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy);
+    if(len<1e-6)continue;
+    part('kawat','cyl('+f(wz)+','+f(len+.00042)+',axis=x,segs=16) | rot(0,0,'+f(Math.atan2(dy,dx)*180/Math.PI)+') | move'+t([(a[0]+b[0])/2,(a[1]+b[1])/2,wz]),'chrome');
+  }
   end('barang-klip-kertas');
   // 11: classic stamp, no text or official seal.
   start('barang-stempel-kayu','Stempel meja generik dengan pegangan kayu dan alas karet polos. Teks diserahkan ke layer hias.');
