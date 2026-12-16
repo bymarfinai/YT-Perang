@@ -45,6 +45,18 @@ function models(){
   for(let j=0;j<10;j++)box('ladder_rung','iron',s*1.48,1.55,6.88+j*.28,.24,.45,.09);
   for(const y of [1.30,1.80])rod('ladder_side','iron',[s*1.48,y,6.62],[s*1.48,y,9.66],.09);
  }
+ // Museum-inspired visible trim and sculpted observation brow, purely decorative.
+ for(const s of [-1,1]){
+  for(const y of [-2.0,-.9,.2,1.3]){
+   box('window_brow','dark',s*1.34,y,9.65,.20,.69,.09,.015);
+   box('window_sill','gray',s*1.34,y,9.10,.20,.69,.075,.01);
+  }
+  rod('tower_ledge','gray',[s*1.31,-2.55,8.84],[s*1.31,2.55,8.84],.15);
+ }
+ for(const z of [7.25,8.62]){
+  const p=Array.from({length:21},(_,j)=>{const a=Math.PI+j*Math.PI/20;return [1.25*Math.cos(a),3.52*Math.sin(a),z];});
+  for(let j=0;j<p.length-1;j++)rod('tower_front_trim','gray',p[j],p[j+1],.12);
+ }
  // Scenic mast silhouettes only, no operational fittings or technical reproduction.
  pole('display_mast','iron',0,.25,[[10.1,.17],[13.4,.11]],24);
  pole('display_mast','iron',.36,-1.15,[[10.1,.12],[11.9,.075]],24);
@@ -87,6 +99,7 @@ function models(){
  cyl('lamp_housing','chrome',0,-.052,.088,.010,.010,24,'y');
  cyl('lamp_lens','cream',0,-.059,.088,.008,.004,24,'y');
  box('tail','red',0,.062,.079,.014,.006,.007,.001);
+ rod('tail_mount','iron',[0,.047,.083],[0,.061,.079],.006);
  tube('exhaust','chrome',[[.018,-.012,.05],[.018,.025,.037],[.018,.075,.037]],.0035);
  end('barang-motor-mini-klasik');
  // 4: generic open shipping crate with ordinary workshop consumables.
@@ -105,7 +118,7 @@ function models(){
  // 5: freestanding closed-workshop sign, surface for hias.
  start('barang-papan-bengkel-tutup','Papan mini meja generik sesuai narasi. Tulisan via FORMA_HIAS, bukan mesh.');
  box('base','wood',0,0,.008,.33,.13,.016,.003);
- for(const x of [-.125,.125])box('support','iron',x,0,.084,.012,.018,.15);
+ for(const x of [-.125,.125])box('support','iron',x,.018,.084,.012,.018,.15);
  box('panel','red',0,0,.125,.32,.014,.145,.005);
  for(const x of [-.157,.157])box('frame','wood',x,-.009,.125,.009,.012,.15);
  for(const z of [.052,.198])box('frame','wood',0,-.009,z,.325,.012,.009);

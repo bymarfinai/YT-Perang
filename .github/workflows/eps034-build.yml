@@ -1,4 +1,4 @@
-name: Temporary 034 strict asset build
+name: Temporary 034 strict asset build revision 2
 on:
   push:
     branches: ['chatgpt/eps034-whiskey-assets']
@@ -22,6 +22,8 @@ jobs:
           set -euo pipefail
           node --check tools/forma/kit-whiskey-034.mjs
           node --check motion/pustaka/uji-whiskey-034.js
+          node tools/forma/kit-whiskey-034.mjs
+          while IFS= read -r k; do git add "assets/forma/src/$k.forma"; done < motion/pustaka/glb-whiskey-034.txt
           node tools/forma/kit-whiskey-034.mjs
           git diff --exit-code -- assets/forma/src
           keys=$(paste -sd, motion/pustaka/glb-whiskey-034.txt)
