@@ -590,15 +590,14 @@ function hiasKoran032(isi,o){
 }
 function hiasLapak032(isi,o){
   const tex=HIAS_TEX(768,128,(x,W,H)=>{x.fillStyle='#d9cfad';x.fillRect(0,0,W,H);x.fillStyle='#26322b';x.font='700 82px Georgia';x.textAlign='center';x.textBaseline='middle';x.fillText('NEWSPAPERS',W/2,H/2);});
-  hiasStiker(isi,tex,1.32,.20,[0,1.72,-.301],{ry:Math.PI,kasar:.8});
+  hiasStiker(isi,tex,1.32,.20,[0,1.72,-.301],{kasar:.8});
   const board=HIAS_TEX(768,320,(x,W,H)=>{x.fillStyle='#ddd2b3';x.fillRect(0,0,W,H);x.fillStyle='#272521';x.font='700 74px Georgia';x.textAlign='center';x.fillText('CROSSWORD',W/2,120);x.fillText('CHALLENGE',W/2,220);});
   hiasStiker(isi,board,.98,.41,[0,.56,.385],{kasar:.9});
 }
 function hiasBilik032(isi,o){
   const tex=HIAS_TEX(512,128,(x,W,H)=>{x.fillStyle='#e7dfc9';x.fillRect(0,0,W,H);x.fillStyle='#282521';x.font='700 68px Georgia';x.textAlign='center';x.textBaseline='middle';x.fillText('TELEPHONE',W/2,H/2);});
-  // Front label travels with door; other labels are static.
-  const door=isi.userData.parts.daun;
-  if(door)hiasStiker(door,tex,.65,.15,[.42,2.02,.045],{kasar:.7});
+  // All four transom signs remain fixed when the door opens.
+  hiasStiker(isi,tex,.65,.15,[0,2.02,.496],{kasar:.7});
   for(const [x,z,ry] of [[.496,0,Math.PI/2],[0,-.496,Math.PI],[-.496,0,-Math.PI/2]])hiasStiker(isi,tex,.65,.15,[x,2.02,z],{ry,kasar:.7});
 }
 function stopwatchPutar032(B,detik){const p=B.userData.parts;if(p.jarum)p.jarum.rotation.y=detik*Math.PI/30;if(p.menit)p.menit.rotation.y=detik*Math.PI/1800;}

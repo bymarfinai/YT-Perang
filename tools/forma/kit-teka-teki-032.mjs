@@ -60,7 +60,16 @@ function makeModels(){
  }
  for(const y of [-6,6])for(const z of [.42,3.77,7.7])box('stringcourse','stone',0,y,z,24.3,.65,.21);
  // Gables and slate roof, distinctive raised bays.
- roof('main',0,0,24,12,7.86,3.35);
+ // Main ridge along the long axis; intersecting gables over the two projecting bays.
+ part('main_roof','extrude2d([(-6.25,7.86),(0,11.0),(6.25,7.86)],z0=-12.25,z1=12.25) | rot(90,0,90)','roof');
+ for(const y of [-6.27,6.27])box('gutter','iron',0,y,7.81,24.5,.14,.12);
+ for(const x of [-11.95,11.95])for(const sign of [-1,1])rod('bargeboard','stone',[x,sign*6.25,7.87],[x,0,11.0],.17);
+ // Separate pitched roofs over front gables.
+ for(const x of [2.3,7])roof('cross_roof',x,-5.05,4.2,4.6,7.82,2.58);
+ // Rear roof vent and small service skylights, deliberately distinct.
+ box('roof_vent','brick',-3,2.4,10.1,.8,.85,1.15);
+ box('vent_cap','stone',-3,2.4,10.71,1,.99,.12);
+ for(const x of [2,5]){part('skylight_frame','box(1.0,1.2,.12) | rot(26,0,0) | move'+t([x,3.8,9.17]),'stone');part('skylight','box(.83,1.01,.08) | rot(26,0,0) | move'+t([x,3.8,9.24]),'glass');}
  for(const x of [2.3,7]){
    box('bay','brick',x,-6.45,4.0,3.7,.85,7.7);
    // recess made by framed aperture in separate projecting bay wall.
@@ -120,15 +129,18 @@ function makeModels(){
    const q=a*Math.PI/2,co=Math.cos(q),si=Math.sin(q),p=a===0?'r_daun_':'';
    const b=(n,m,x,z,w,d,h,depth=.445)=>{const X=x*co+depth*si,Y=x*si-depth*co;part(p+n,'box'+t([w,d,h])+' | rot'+t([0,0,a*90])+' | move'+t([X,Y,z]),m);};
    b('bottom','red',0,.36,.76,.065,.48);
-   b('header','red',0,2.01,.80,.07,.30);
-   b('sign','cream',0,2.02,.67,.018,.17,.485);
+   // Fixed transom and sign above the movable door.
+   part('header','box(.80,.07,.30) | rot'+t([0,0,a*90])+' | move'+t([.445*si,-.445*co,2.01]),'red');
+   part('sign','box(.67,.018,.17) | rot'+t([0,0,a*90])+' | move'+t([.485*si,-.485*co,2.02]),'cream');
    for(const x of [-.37,-.245,.245,.37])b('muntin','red',x,1.24,.065,.075,1.32);
    for(let j=0;j<=8;j++)b('muntin','red',0,.57+j*.166,.76,.075,.057);
    for(const [x,w] of [[-.31,.075],[0,.43],[.31,.075]])b('glass','glass',x,1.24,w,.022,1.30,.426);
    if(a===0){b('handle','brass',.32,1.04,.065,.12,.17,.49);for(const z of [.78,1.85])b('hinge','iron',-.41,z,.09,.07,.12,.49);}
  }
  box('cornice','red',0,0,2.17,1.00,1.00,.12,.025);
- loft('dome','red',[[2.23,.65],[2.29,.58],[2.35,.44],[2.40,.20],[2.42,.04]],24);
+ // K6 roof: square plan with a shallow rounded cap rather than a circular umbrella.
+ const capProfile=(r)=>Array.from({length:32},(_,j)=>{const q=j*Math.PI/16,c=Math.cos(q),d=Math.sin(q);return [r*Math.sign(c)*Math.pow(Math.abs(c),.42),r*Math.sign(d)*Math.pow(Math.abs(d),.42)];});
+ part('dome','loft(['+[[2.23,.49],[2.29,.47],[2.35,.39],[2.40,.24],[2.42,.045]].map(([z,r])=>'('+f(z)+','+pts(capProfile(r))+')').join(',')+'],segs=32)','red');
  box('telephone','dark',0,.32,1.36,.28,.15,.38,.02);
  box('shelf','wood',0,.24,1.03,.56,.38,.065);
  cyl('r_lamps_bulb','lamp',0,0,2.13,.06,.08,24);

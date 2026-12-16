@@ -1,4 +1,4 @@
-name: Temporary 032 strict asset build
+name: Temporary 032 strict asset build revision 2
 on:
   push:
     branches: ['chatgpt/eps032-crossword-assets']
@@ -22,6 +22,8 @@ jobs:
           set -euo pipefail
           node --check tools/forma/kit-teka-teki-032.mjs
           node --check motion/pustaka/uji-teka-teki-032.js
+          node tools/forma/kit-teka-teki-032.mjs
+          git add assets/forma/src/gedung-bletchley-park.forma assets/forma/src/barang-bilik-telepon-london.forma
           node tools/forma/kit-teka-teki-032.mjs
           git diff --exit-code -- assets/forma/src
           keys=$(paste -sd, motion/pustaka/glb-teka-teki-032.txt)
