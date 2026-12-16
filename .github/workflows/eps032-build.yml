@@ -1,0 +1,46 @@
+name: Temporary 032 strict asset build
+on:
+  push:
+    branches: ['chatgpt/eps032-crossword-assets']
+    paths: ['.github/workflows/eps032-build.yml']
+permissions:
+  contents: write
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install isolated compiler and Three
+        run: |
+          npm install --prefix "$RUNNER_TEMP/sculta032" --no-save sculta-3d@0.4.7 three@0.128.0
+          printf '#!/bin/sh\nexec node "%s/sculta032/node_modules/sculta-3d/bin/sculta.mjs" "$@"\n' "$RUNNER_TEMP" > "$RUNNER_TEMP/sculta"
+          chmod +x "$RUNNER_TEMP/sculta"
+          "$RUNNER_TEMP/sculta" version
+      - name: Source reproducibility and strict compile
+        run: |
+          set -euo pipefail
+          node --check tools/forma/kit-teka-teki-032.mjs
+          node --check motion/pustaka/uji-teka-teki-032.js
+          node tools/forma/kit-teka-teki-032.mjs
+          git diff --exit-code -- assets/forma/src
+          keys=$(paste -sd, motion/pustaka/glb-teka-teki-032.txt)
+          FORMA="$RUNNER_TEMP/sculta" node tools/forma-build.mjs "$keys"
+      - name: Native loader QA
+        run: THREE_032="$RUNNER_TEMP/sculta032/node_modules/three" node tools/forma/qa-teka-teki-032.mjs
+      - name: Publish generated assets
+        run: |
+          set -euo pipefail
+          printf '# Episode 032 — preview Sculta, bukan studio asli\n\n[QA teknis](asset-032-teknis.md)\n' > qa/preview-032.md
+          while IFS= read -r k; do
+            test -s "assets/forma/$k.glb"
+            test -s "qa/forma/$k.png"
+            node -e 'const fs=require("fs"),g=fs.readFileSync(process.argv[1]),p=fs.readFileSync(process.argv[2]);if(g.toString("ascii",0,4)!=="glTF"||g.readUInt32LE(4)!==2||g.readUInt32LE(8)!==g.length||p.subarray(0,8).toString("hex")!=="89504e470d0a1a0a")process.exit(1)' "assets/forma/$k.glb" "qa/forma/$k.png"
+            printf '\n## %s\n![%s](forma/%s.png)\n\n[GLB](../assets/forma/%s.glb) · [Source](../assets/forma/src/%s.forma)\n' "$k" "$k" "$k" "$k" "$k" >> qa/preview-032.md
+            git add -f "assets/forma/$k.glb" "qa/forma/$k.png"
+          done < motion/pustaka/glb-teka-teki-032.txt
+          git add -f qa/asset-032-teknis.md qa/preview-032.md
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "pustaka(032): strict GLB and native numerical QA"
+          git push origin HEAD:chatgpt/eps032-crossword-assets
