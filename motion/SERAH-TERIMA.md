@@ -360,6 +360,8 @@ Tanda: ✅ sudah ada dan layak · 🟡 ada tapi perlu dinaikkan · ⬜ belum ada
 
 Catatan merek dan desain: di episode yang menyebut produk (Monopoly, Volkswagen, Ford, Hughes Glomar, dan sejenisnya), **jangan menirukan desain atau logonya**. Pakai bentuk generik.
 
+- 032 — **menunggu Gerbang 1** (produksi aset selesai): 9 model, 1031 part; mansion Bletchley, bilik telepon, Enigma nonfungsional, stopwatch, pensil, koran, lapak, meja, surat. `tools/forma/kit-teka-teki-032.mjs` + `TTS-032.md`; strict/reproducible/loader 9/9, 60 setup numerik. `qa/preview-032.md` dan `qa/asset-032-teknis.md`; fixture `motion/pustaka/glb-teka-teki-032.txt` + `uji-teka-teki-032.js`. Hias dan part khusus 032 saja. Native visual reviewer belum, scene tetap.
+
 ## 8. Alat dan perintah (dari root repo, container cloud)
 
 ```bash

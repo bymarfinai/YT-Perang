@@ -1,5 +1,7 @@
 # Episode 032 — preview Sculta, bukan studio asli
 
+**Produksi 9 model selesai; menunggu Gerbang 1 visual.**
+
 [QA teknis](asset-032-teknis.md)
 
 ## gedung-bletchley-park
