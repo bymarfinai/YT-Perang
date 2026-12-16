@@ -355,6 +355,8 @@ Tanda: ✅ sudah ada dan layak · 🟡 ada tapi perlu dinaikkan · ⬜ belum ada
 
 Catatan merek dan desain: di episode yang menyebut produk (Monopoly, Volkswagen, Ford, Hughes Glomar, dan sejenisnya), **jangan menirukan desain atau logonya**. Pakai bentuk generik.
 
+- P10 / 026 — **menunggu Gerbang 1** (produksi aset selesai): 10 aset Yogya 1949, tools/forma/kit-yogya49.mjs, YOGYA-026.md, motion/pustaka/glb-yogya49.txt + uji-yogya49.js. Strict dan loader asli 10/10, uji numerik pivot/lampu lulus, preview qa/preview-026.md; potret studio asli dan persetujuan visual oleh reviewer. Tidak mengubah motion episode.
+
 ## 8. Alat dan perintah (dari root repo, container cloud)
 
 ```bash
