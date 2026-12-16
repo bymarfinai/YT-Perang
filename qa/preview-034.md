@@ -1,5 +1,7 @@
 # Episode 034 — preview Sculta, bukan studio asli
 
+**6 model selesai dalam cakupan batch; menunggu Gerbang 1 visual.**
+
 [QA teknis](asset-034-teknis.md)
 
 ## kapal-selam-whiskey-pajangan

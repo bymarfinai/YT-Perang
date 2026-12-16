@@ -264,6 +264,8 @@ Tanda: ✅ sudah ada dan layak · 🟡 ada tapi perlu dinaikkan · ⬜ belum ada
 | Kendaraan lama: sedan 1930-an, lokomotif uap 4-6-0 + tender, derek gantri rangka kisi | 027 | 🟡 `sedan-30` (roda `fl/fr/rl/rr`), `lokomotif-uap` (opsi `LOKO_OPSI`, gerak roda + batang lewat `lokoJalan(B, sudut)` di forma.js; z = 0 di kepala rel), `tender-uap` (gandeng 9,5 m di belakang), `derek-gantri` (part `troli` geser x ±5 m); `tools/forma/kit-kereta.mjs`, lembar uji `motion/pustaka/uji-kereta.js`; menunggu Gerbang 1 |
 | Menara pemancar radio 28 m + rumah pemancar | 026 | 🟡 `menara-pemancar` (`tools/forma/kit-kereta.mjs`), lampu puncak `skyglass`; menunggu Gerbang 1 |
 
+| Whiskey pajangan, pion kapal, motor mini, peti suku cadang, papan bengkel, bollard | 034 | 🟡 6 model / 383 part, strict/reproducible/loader 6/6, 42 setup numerik. `tools/forma/kit-whiskey-034.mjs`, `motion/pustaka/uji-whiskey-034.js`, `qa/asset-034-teknis.md`, `qa/preview-034.md`. Menunggu Gerbang 1 visual; kapal pajangan statis, propulsi dan perlengkapan militer tidak termasuk. |
+
 **Aset utama per episode**
 
 | Ep | Benda utama |

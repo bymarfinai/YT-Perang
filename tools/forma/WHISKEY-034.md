@@ -2,9 +2,9 @@
 Base Claude 0aa8af8. Naskah dan story: episodes/034-kapal-selam-whiskey. Produksi aset saja.
 
 ## Inventaris
-- kapal-selam-whiskey-pajangan: 166 part
+- kapal-selam-whiskey-pajangan: 224 part
 - barang-miniatur-kapal-selam: 5 part
-- barang-motor-mini-klasik: 77 part
+- barang-motor-mini-klasik: 78 part
 - barang-peti-suku-cadang: 50 part
 - barang-papan-bengkel-tutup: 12 part
 - barang-bollard-dermaga-besi: 14 part
@@ -20,4 +20,4 @@ Reuse: fasad-kolonial, kapal-selam (ilustrasi generik modern), kapal-kargo dan k
 node tools/forma/kit-whiskey-034.mjs
 FORMA=/path/sculta node tools/forma-build.mjs kapal-selam-whiskey-pajangan,barang-miniatur-kapal-selam,barang-motor-mini-klasik,barang-peti-suku-cadang,barang-papan-bengkel-tutup,barang-bollard-dermaga-besi
 
-Fixture 42 setup numerik direncanakan; depan/belakang/atas/senja/dua detail dan pose khusus. Status QA menunggu build.
+Final: 6 model, 383 part; strict/reproducible/loader 6/6; 42 setup kamera numerik. Preview Sculta diperiksa; revisi trim menara, dudukan papan dan sambungan lampu motor. Hias via adapter kanvas, bukan verifikasi piksel. Kapal historis statis, tanpa propulsi, sirip atau perlengkapan militer. Menunggu Gerbang 1 visual; potret studio asli belum. [QA](../../qa/asset-034-teknis.md) · [Preview](../../qa/preview-034.md).
