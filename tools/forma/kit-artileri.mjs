@@ -6,6 +6,7 @@
 //   lampu-sorot (024): lampu sorot 1,5 m generik di kereta 4 roda.
 //     r_putar (meja putar + garpu; poros [0, .83, 0]) · r_kepala (drum + lensa 'skyglass'; dongak = rotation.x NEGATIF, poros [0, 2, 0], anak 'putar')
 //     Nyala + berkas cahaya: sorotNyala(B, k) di motion/kit/forma.js.
+//   meriam-rel-raksasa + peluru-raksasa (027) · barang-bom-mesiu + barang-bor-tangan (028): lihat komentar tiap fungsi.
 // Pakai: node tools/forma/kit-artileri.mjs [kunci…] → assets/forma/src/<kunci>.forma, lalu FORMA=… node tools/forma-build.mjs <kunci>
 import fs from 'node:fs';
 import { f, M, hex, pts2, multi } from './kit-kendaraan.mjs';
@@ -150,10 +151,143 @@ function lampuSorot() {
   return L;
 }
 
-export const ARTILERI = { 'meriam-antipesawat': meriamAntipesawat, 'lampu-sorot': lampuSorot };
+/* ---------- MERIAM REL RAKSASA generik PD2 (027) ----------
+   Ukuran 1:1: panjang ±47 m, lebar 7 m, tinggi ±11,5 m, laras 32,5 m kaliber 0,8 m. Berdiri di DUA jalur rel sejajar (rel + bantalan + balas ikut
+   dalam aset, 54 m), 8 bogi × 5 gandar = 80 roda, 2 gelagar bawah berusuk, kereta atas 2 sisi + sumur sungsang, 2 pipi raksasa berpanel + lubang,
+   dek jalan + pagar 2 sisi, 4 tangga, panggung isi belakang + 2 derek peluru + baki, laras bertingkat + 4 silinder rem/pemulih + sungsang + busur elevasi.
+   r_laras: elevasi = rotation.x NEGATIF, poros [0, 7.2, -1], aman s.d. 38°. */
+const GZ = 7.2, GY = 1;
+function meriamRel() {
+  const L = [], ABU = mt('paint', '#4d5357', .7, .25), ABU2 = mt('iron', '#3c4144', .65, .35), KAYU = mt('wood', '#5a4630', .85), BALAS = mt('stone', '#6a665e', .95);
+  const TX = 2.45, G = .7175;
+  // dua jalur rel
+  [-1, 1].forEach((s, i) => { const x = s * TX;
+    L.push(`balas${i} = extrude2d(${pts2([[-1.9, 0], [1.9, 0], [1.45, .2], [-1.45, .2]])}, z0=-27, z1=27) | rot(90,0,0) | move(${x},0,0) | ${BALAS}`);
+    L.push(`bantalan${i} = ${multi('box(2.6,0.24,0.14)', deret(-26.6, 26.6, 77).map(v => [x, v, .25]))} | ${KAYU}`);
+    L.push(`rel${i} = ${multi('box(0.07,54,0.15) | add(box(0.13,54,0.03) | move(0,0,-0.07))', [[x - G, 0, .39], [x + G, 0, .39]])} | ${BAJA}`);
+    // 4 bogi × 5 gandar
+    const by = [-15.2, -8.2, 8.2, 15.2], gy = by.flatMap(b => deret(-2.6, 2.6, 5).map(d => b + d));
+    L.push(`roda${i} = ${multi('cyl(0.48,0.13,segs=28,axis=x) | add(cyl(0.53,0.03,segs=28,axis=x) | move(0.05,0,0))', gy.flatMap(v => [[x - G, v, .945], [x + G + 0, v, .945]]))} | ${BAJA}`);
+    L.push(`gandar${i} = ${multi('cyl(0.09,1.7,segs=12,axis=x)', gy.map(v => [x, v, .945]))} | ${GELAP}`);
+    L.push(`bogi${i} = ${multi('box(2.3,6.4,0.34) | bevel(vertical,0.1)', by.map(v => [x, v, 1.22]))} | ${ABU2}`);
+    L.push(`bogi_kotak${i} = ${multi('box(0.2,0.4,0.36)', gy.flatMap(v => [[x - 1.12, v, .98], [x + 1.12, v, .98]]))} | ${ABU}`);
+    L.push(`bogi_per${i} = ${multi('box(0.12,1.0,0.1)', gy.filter((_, k) => k % 5 !== 2).flatMap(v => [[x - 1.14, v, 1.22], [x + 1.14, v, 1.22]]))} | ${GELAP}`);
+    L.push(`bogi_poros${i} = ${multi('cyl(0.5,0.3,segs=24)', by.map(v => [x, v, 1.5]))} | ${ABU}`);
+    // gelagar bawah (2 ruas, celah di tengah) + rusuk + flens
+    [[-11.7, 14.6], [11.7, 14.6]].forEach(([c, pj], j) => { const n = `${i}${j}`;
+      L.push(`gelagar${n} = box(2.0,${pj},1.5) | bevel(vertical,0.12) | move(${x},${c},2.4) | ${ABU}`);
+      L.push(`gelagar_flens${n} = ${multi(`box(2.16,${pj},0.1)`, [[x, c, 1.68], [x, c, 3.12]])} | ${ABU2}`);
+      L.push(`gelagar_rusuk${n} = ${multi('box(0.08,0.14,1.36)', deret(c - pj / 2 + .7, c + pj / 2 - .7, 11).flatMap(v => [[x + s * 1.03, v, 2.4]]))} | ${ABU2}`);
+      L.push(`gelagar_paku${n} = ${multi('sphere(0.045,segs=8)', deret(c - pj / 2 + .35, c + pj / 2 - .35, 22).flatMap(v => [[x + s * 1.02, v, 1.85], [x + s * 1.02, v, 2.95]]))} | ${BAJA}`); });
+    L.push(`sambung${i} = box(1.6,8.8,1.1) | move(${x},0,2.4) | ${ABU2}`);
+    // kereta atas (sisi) + dek jalan luar + pagar
+    L.push(`atas${i} = box(2.0,24,1.0) | bevel(vertical,0.1) | move(${f(s * 2.5)},0.5,3.67) | ${ABU}`);
+    L.push(`atas_panel${i} = ${multi('box(0.06,1.7,0.7)', deret(-10.3, 11.3, 11).map(v => [s * 3.5, v, 3.67]))} | ${ABU2}`);
+    L.push(`dek${i} = box(1.0,26,0.08) | move(${f(s * 3.3)},0.5,4.21) | ${GELAP}`);
+    L.push(`dek_rusuk${i} = ${multi('box(0.9,0.05,0.02)', deret(-12, 13, 51).map(v => [s * 3.3, v, 4.26]))} | ${ABU2}`);
+    L.push(`pagar_tiang${i} = ${multi('cyl(0.03,1.1,segs=8)', deret(-12.4, 13.4, 18).map(v => [s * 3.76, v, 4.8]))} | ${BAJA}`);
+    L.push(`pagar_rel${i} = ${multi('cyl(0.025,25.8,segs=8,axis=y)', [[s * 3.76, .5, 5.33], [s * 3.76, .5, 4.82]])} | ${BAJA}`);
+    // pipi raksasa + panel + lubang peringan + tutup trunnion
+    const pp = [[-9.5, 4.17], [11.5, 4.17], [11.5, 5.2], [GY + 4, GZ + 1.1], [GY + 1.2, GZ + 1.7], [GY - 1.2, GZ + 1.7], [GY - 4.5, GZ + .4], [-9.5, 5.0]];
+    L.push(`pipi${i} = ${pelatYZ(pp, .5)} | cut(cyl(1.0,2,segs=28,axis=x) | move(0,-5.6,5.3)) | cut(cyl(0.8,2,segs=28,axis=x) | move(0,7.4,5.6)) | cut(cyl(0.7,2,segs=24,axis=x) | move(0,${GY - 2.6},5.6)) | move(${f(s * 1.85)},0,0) | ${ABU}`);
+    L.push(`pipi_tepi${i} = ${pelatYZ([[-9.6, 4.17], [11.6, 4.17], [11.6, 4.45], [-9.6, 4.45]], .7)} | move(${f(s * 1.85)},0,0) | ${ABU2}`);
+    L.push(`pipi_rusuk${i} = ${multi('box(0.1,0.16,1.5)', deret(-8.6, 10.6, 9).map(v => [s * 2.14, v, 5.1]))} | ${ABU2}`);
+    L.push(`pipi_tutup${i} = cyl(1.0,0.3,segs=32,axis=x) | add(cyl(0.5,0.42,segs=24,axis=x)) | move(${f(s * 2.2)},${GY},${GZ}) | ${ABU2}`);
+    L.push(`pipi_baut${i} = ${multi('cyl(0.06,0.1,segs=8,axis=x)', lingkar(10, .8, (a, b) => [s * 2.37, GY + a, GZ + b]))} | ${BAJA}`);
+    // tangga ke dek (depan & belakang)
+    [[-11.3, -1], [12.3, 1]].forEach(([v, d], j) => { const n = `${i}${j}`;
+      L.push(`tangga${n} = box(0.9,5.2,0.1) | rot(${-d * 52},0,0) | move(${f(s * 4.4)},${f(v + d * 1.3)},2.15) | ${ABU2}`);
+      L.push(`tangga_anak${n} = ${multi('box(0.86,0.3,0.05)', deret(0, 12, 13).map(k => [s * 4.4, v - d * .28 + d * k * .245, .42 + k * .3]))} | ${GELAP}`);
+      L.push(`tangga_bordes${n} = box(1.3,1.0,0.08) | move(${f(s * 4.3)},${v},4.21) | ${GELAP}`); }); });
+  // balok silang depan/belakang + bumper
+  L.push(`silang = ${multi('box(6.9,1.2,0.9)', [[0, -10.9, 3.67], [0, 11.9, 3.67]])} | ${ABU}`);
+  L.push(`silang_bawah = ${multi('box(6.4,0.5,0.8)', [[0, -18.4, 2.4], [0, 18.4, 2.4], [0, -5.2, 2.4], [0, 5.2, 2.4]])} | ${ABU2}`);
+  L.push(`penyangga = ${multi('cyl(0.16,0.5,segs=14,axis=y)', [-1, 1].flatMap(s => [-1, 1].flatMap(e => [-1, 1].map(g => [s * TX + g * .85, e * 19.2, 2.3]))))} | add(${multi('cyl(0.3,0.1,segs=16,axis=y)', [-1, 1].flatMap(s => [-1, 1].flatMap(e => [-1, 1].map(g => [s * TX + g * .85, e * 19.5, 2.3]))))}) | ${GELAP}`);
+  // panggung isi belakang (tinggi) + kaki rangka + pagar + 2 derek peluru + baki + peluru di baki
+  L.push(`panggung = box(6.4,9.5,0.25) | move(0,15.2,6.1) | ${ABU}`);
+  L.push(`panggung_rusuk = ${multi('box(6.2,0.06,0.02)', deret(10.8, 19.6, 23).map(v => [0, v, 6.24]))} | ${ABU2}`);
+  L.push(`panggung_kaki = ${multi('box(0.3,0.3,1.9)', [-1, 1].flatMap(s => [11.2, 15, 19.4].map(v => [s * 2.9, v, 5.1])))} | ${ABU2}`);
+  L.push(`panggung_kaki2 = ${multi('box(0.24,0.24,3.9)', [-1, 1].flatMap(s => [14.5, 19.4].map(v => [s * 2.5, v, 4.05])))} | ${ABU2}`);
+  L.push(`panggung_silang = ${gabung([-1, 1].flatMap(s => [-1, 1].map(d => `box(0.1,5.6,0.14) | rot(${d * 38},0,0) | move(${f(s * 2.5)},16.95,4.1)`)))} | ${ABU2}`);
+  L.push(`panggung_tiang = ${multi('cyl(0.03,1.1,segs=8)', [...[-1, 1].flatMap(s => deret(10.6, 19.8, 8).map(v => [s * 3.12, v, 6.77])), ...deret(-2.4, 2.4, 5).map(x => [x, 19.86, 6.77])])} | ${BAJA}`);
+  L.push(`panggung_rel = ${multi('cyl(0.025,9.3,segs=8,axis=y)', [-1, 1].flatMap(s => [[s * 3.12, 15.2, 7.3], [s * 3.12, 15.2, 6.8]]))} | add(${multi('cyl(0.025,6.24,segs=8,axis=x)', [[0, 19.86, 7.3], [0, 19.86, 6.8]])}) | ${BAJA}`);
+  [-1, 1].forEach((s, i) => { L.push(`derek${i} = box(0.3,0.3,3.4) | move(${f(s * 2.8)},19.2,7.9) | add(box(0.26,3.6,0.3) | move(${f(s * 2.8)},20.7,9.5)) | add(box(0.12,2.6,0.12) | rot(42,0,0) | move(${f(s * 2.8)},20.1,8.6)) | ${ABU}`);
+    L.push(`derek_tali${i} = cyl(0.025,6.2,segs=8) | move(${f(s * 2.8)},22.2,6.3) | add(box(0.2,0.2,0.34) | move(${f(s * 2.8)},22.2,3.1)) | add(cyl(0.2,0.24,segs=16,axis=x) | move(${f(s * 2.8)},22.3,9.6)) | ${GELAP}`); });
+  L.push(`baki = box(1.5,6.2,0.16) | move(0,13.6,6.3) | add(box(0.12,6.2,0.4) | move(-0.75,13.6,6.5)) | add(box(0.12,6.2,0.4) | move(0.75,13.6,6.5)) | ${ABU2}`);
+  L.push(`baki_rol = ${multi('cyl(0.1,1.3,segs=12,axis=x)', deret(10.9, 16.3, 9).map(v => [0, v, 6.42]))} | ${BAJA}`);
+  L.push(`baki_peluru = cyl(0.39,2.1,segs=32,axis=y) | add(cone(0.39,0.06,1.4,segs=32) | rot(90,0,0) | move(0,-1.75,0)) | move(0,14.9,6.92) | ${GELAP}`);
+  L.push(`baki_peluru_gelang = ${multi('cyl(0.4,0.1,segs=32,axis=y)', [[0, 15.75, 6.92], [0, 15.5, 6.92]])} | ${KUNING}`);
+  // gubuk kendali di dek kiri + kotak-kotak mesin
+  L.push(`kendali = box(1.1,2.2,1.5) | bevel(vertical,0.06) | move(-2.75,-7,4.95) | add(box(1.24,2.4,0.08) | move(-2.75,-7,5.74)) | ${ABU}`);
+  L.push(`kendali_kaca = ${multi('box(0.04,0.5,0.4)', [[-3.31, -7.5, 5.2], [-3.31, -6.5, 5.2]])} | ${M('glass', [.1, .13, .16], .05, .3)}`);
+  L.push(`mesin = ${multi('box(1.0,1.6,0.9) | bevel(vertical,0.05)', [[2.75, -7.5, 4.62], [2.75, -4.6, 4.62], [2.75, 9.5, 4.62]])} | ${ABU2}`);
+  // --- laras (r_laras) ---
+  const y = v => f(GY + v), z = v => f(GZ + v);
+  L.push(`r_laras_tabung = cyl(1.0,9.5,segs=40,axis=y) | move(0,${y(1.25)},${GZ}) | add(cone(1.0,0.78,7,segs=40) | rot(90,0,0) | move(0,${y(-7)},${GZ})) | add(cone(0.78,0.6,15.5,segs=40) | rot(90,0,0) | move(0,${y(-18.25)},${GZ})) | ${ABU}`);
+  L.push(`r_laras_moncong = cyl(0.68,0.7,segs=40,axis=y) | cut(cyl(0.4,2,segs=28,axis=y)) | move(0,${y(-26.3)},${GZ}) | ${ABU}`);
+  L.push(`r_laras_lubang = cyl(0.4,0.05,segs=28,axis=y) | move(0,${y(-26.4)},${GZ}) | ${HITAM}`);
+  L.push(`r_laras_gelang = ${multi('torus(1.02,0.07,segs=40) | rot(90,0,0)', [[0, GY - 3.4, GZ], [0, GY - .5, GZ], [0, GY + 2.5, GZ], [0, GY + 5.4, GZ]])} | add(torus(0.8,0.05,segs=40) | rot(90,0,0) | move(0,${y(-10.5)},${GZ})) | ${ABU2}`);
+  L.push(`r_laras_buaian = box(2.5,12,1.3) | bevel(vertical,0.15) | move(0,${y(.5)},${z(-1.1)}) | ${ABU}`);
+  L.push(`r_laras_buaian_rusuk = ${multi('box(2.6,0.12,1.1)', deret(-4.6, 5.6, 8).map(v => [0, GY + v, GZ - 1.1]))} | ${ABU2}`);
+  L.push(`r_laras_rem = ${multi('cyl(0.28,8.5,segs=20,axis=y) | add(cyl(0.14,3,segs=12,axis=y) | move(0,-5,0)) | add(cyl(0.33,0.3,segs=20,axis=y) | move(0,-4.2,0))', [[-.62, GY + .6, GZ + 1.16], [.62, GY + .6, GZ + 1.16], [-.75, GY + .6, GZ - 1.95], [.75, GY + .6, GZ - 1.95]])} | ${ABU2}`);
+  L.push(`r_laras_rem_klem = ${multi('box(2.0,0.3,0.5)', [[0, GY - 3.3, GZ + 1.1], [0, GY + 3.6, GZ + 1.1]])} | ${ABU}`);
+  L.push(`r_laras_sungsang = box(2.6,2.4,2.6) | bevel(vertical,0.2) | move(0,${y(7)},${GZ}) | ${ABU2}`);
+  L.push(`r_laras_sungsang_blok = box(1.5,0.3,1.6) | move(0,${y(8.3)},${GZ}) | add(cyl(0.42,0.1,segs=28,axis=y) | move(0,${y(8.5)},${GZ})) | ${GELAP}`);
+  L.push(`r_laras_sungsang_tuas = cyl(0.07,1.2,segs=10,axis=x) | move(1.7,${y(7.3)},${z(.5)}) | add(sphere(0.14,segs=12) | move(2.3,${y(7.3)},${z(.5)})) | ${BAJA}`);
+  L.push(`r_laras_trunnion = cyl(0.45,4.2,segs=24,axis=x) | move(0,${GY},${GZ}) | ${BAJA}`);
+  L.push(`r_laras_busur = ${gabung([-1, 1].map(s => `${pelatYZ([[GY + .5, GZ - 1.7], [GY + 5.5, GZ - 1.7], [GY + 4.6, GZ - 3.9], [GY + 2.2, GZ - 3.2]], .16)} | move(${f(s * 1.36)},0,0)`))} | ${ABU2}`);
+  return L;
+}
+
+/* ---------- PELURU RAKSASA 0,8 m di troli (027) ---------- panjang 3,6 m, 2 gelang kuningan, troli 4 roda + 2 sadel + mata angkat. Tanpa tulisan. */
+function peluruRaksasa() {
+  const L = [], ABU2 = mt('iron', '#3c4144', .65, .35), Z = 1.05;
+  L.push(`badan = cyl(0.4,2.2,segs=40,axis=y) | move(0,0.6,${Z}) | add(cone(0.4,0.34,0.5,segs=40) | rot(90,0,0) | move(0,-0.75,${Z})) | add(cone(0.34,0.21,0.5,segs=40) | rot(90,0,0) | move(0,-1.25,${Z})) | add(cone(0.21,0.05,0.45,segs=40) | rot(90,0,0) | move(0,-1.725,${Z})) | add(sphere(0.055,segs=14) | move(0,-1.94,${Z})) | ${GELAP}`);
+  L.push(`gelang = ${multi('cyl(0.412,0.1,segs=40,axis=y)', [[0, 1.3, Z], [0, 1.05, Z]])} | ${KUNING}`);
+  L.push(`garis = ${multi('torus(0.402,0.012,segs=40) | rot(90,0,0)', [[0, -.48, Z], [0, .2, Z]])} | ${BAJA}`);
+  L.push(`dasar = cyl(0.36,0.06,segs=32,axis=y) | move(0,1.72,${Z}) | add(cyl(0.1,0.05,segs=16,axis=y) | move(0,1.76,${Z})) | ${ABU2}`);
+  L.push(`troli = box(1.0,2.8,0.12) | bevel(vertical,0.05) | move(0,0.4,0.42) | add(box(0.08,2.8,0.16) | move(-0.42,0.4,0.33)) | add(box(0.08,2.8,0.16) | move(0.42,0.4,0.33)) | ${CAT}`);
+  L.push(`sadel = ${multi('box(0.9,0.2,0.36) | cut(cyl(0.41,0.5,segs=32,axis=y) | move(0,0,0.42))', [[0, -.2, .63], [0, 1.2, .63]])} | ${KULIT}`);
+  L.push(`sabuk = ${multi('torus(0.415,0.018,segs=32) | rot(90,0,0)', [[0, -.2, Z], [0, 1.2, Z]])} | ${BAJA}`);
+  L.push(`roda = ${multi('cyl(0.2,0.1,segs=24,axis=x) | add(cyl(0.07,0.14,segs=12,axis=x))', [[-.54, -.55, .2], [.54, -.55, .2], [-.54, 1.35, .2], [.54, 1.35, .2]])} | ${BAJA}`);
+  L.push(`gandar = ${multi('cyl(0.035,1.1,segs=10,axis=x)', [[0, -.55, .2], [0, 1.35, .2]])} | ${GELAP}`);
+  L.push(`gagang = cyl(0.025,0.9,segs=8,axis=x) | move(0,2.25,0.9) | add(${multi('cyl(0.022,0.75,segs=8,axis=y) | rot(-40,0,0)', [[-.4, 2.0, .66], [.4, 2.0, .66]])}) | ${BAJA}`);
+  return L;
+}
+
+/* ---------- ALAT TURTLE 1776 (028) ----------
+   barang-bom-mesiu: tong kayu ek 0,75 m (16 bilah, 4 gelang besi), kotak jam pemicu kuningan + kenop, cincin + tali rami tergulung.
+   barang-bor-tangan: bor ulir tegak 1,1 m (mata ulir 6 lilit + ujung runcing, selongsong, engkol + gagang kayu). */
+function bomMesiu() {
+  const L = [], EK = mt('oak', '#6b4a2c', .8), TALI = mt('canvas', '#b59a6a', .95);
+  const tong = r => `cyl(${f(r)},0.3,segs=40,axis=y) | add(cone(${f(r)},${f(r - .045)},0.22,segs=40) | rot(90,0,0) | move(0,-0.26,0)) | add(cone(${f(r)},${f(r - .045)},0.22,segs=40) | rot(-90,0,0) | move(0,0.26,0))`;
+  L.push(`tong = ${tong(.28)} | move(0,0,0.3) | ${EK}`);
+  L.push(`bilah = ${gabung(lingkar(16, .001, (a, b, d) => `box(0.012,0.74,0.62) | rot(0,${f(d)},0)`))} | intersect(${tong(.284)}) | move(0,0,0.3) | ${GELAP}`);
+  L.push(`gelang = ${multi('torus(0.283,0.014,segs=40) | rot(90,0,0)', [[0, -.14, .3], [0, .14, .3]])} | add(${multi('torus(0.253,0.014,segs=40) | rot(90,0,0)', [[0, -.3, .3], [0, .3, .3]])}) | ${BAJA}`);
+  L.push(`tutup = ${multi('cyl(0.235,0.02,segs=32,axis=y)', [[0, -.372, .3], [0, .372, .3]])} | ${EK}`);
+  L.push(`jam = box(0.18,0.2,0.1) | bevel(vertical,0.02) | move(0,0,0.63) | add(cyl(0.06,0.03,segs=20) | move(0,0,0.69)) | ${KUNING}`);
+  L.push(`jam_kenop = cyl(0.014,0.05,segs=8) | move(0.05,0.06,0.7) | add(box(0.05,0.012,0.012) | move(0,0,0.708)) | ${BAJA}`);
+  L.push(`cincin = torus(0.045,0.012,segs=16) | rot(0,90,0) | move(0,-0.4,0.3) | ${BAJA}`);
+  L.push(`tali = ${multi('torus(0.13,0.016,segs=28)', [[.45, -.25, .016], [.45, -.25, .046], [.45, -.25, .076]])} | add(tube([(0.45,-0.38,0.05),(0.3,-0.5,0.03),(0.08,-0.47,0.12),(0,-0.44,0.3)], r=0.014)) | ${TALI}`);
+  L.push(`ganjal = ${multi('box(0.5,0.08,0.06)', [[0, -.2, .03], [0, .2, .03]])} | ${EK}`);
+  return L;
+}
+function borTangan() {
+  const L = [], EK = mt('oak', '#6b4a2c', .8);
+  L.push(`batang = cyl(0.016,0.9,segs=12) | move(0,0,0.55) | ${BAJA}`);
+  L.push(`ulir = ${gabung(deret(0, 5, 6).map(k => `torus(${f(.036 - k * .004)},0.008,segs=16) | rot(14,0,0) | rot(0,0,${k * 60}) | move(0,0,${f(.9 + k * .032)})`))} | add(cone(0.018,0.002,0.12,segs=12) | move(0,0,1.1)) | ${BAJA}`);
+  L.push(`selongsong = cyl(0.03,0.3,segs=16) | move(0,0,0.4) | add(torus(0.032,0.008,segs=16) | move(0,0,0.55)) | add(torus(0.032,0.008,segs=16) | move(0,0,0.25)) | ${KUNING}`);
+  L.push(`engkol = cyl(0.012,0.22,segs=8,axis=x) | move(0.11,0,0.14) | add(cyl(0.012,0.1,segs=8) | move(0.22,0,0.1)) | ${BAJA}`);
+  L.push(`gagang = cyl(0.024,0.12,segs=12) | move(0.22,0,0.06) | ${EK}`);
+  L.push(`dasar = cyl(0.07,0.03,segs=20) | move(0,0,0.015) | add(cyl(0.04,0.08,segs=14) | move(0,0,0.07)) | ${KUNING}`);
+  return L;
+}
+
+export const ARTILERI = { 'meriam-antipesawat': meriamAntipesawat, 'lampu-sorot': lampuSorot, 'meriam-rel-raksasa': meriamRel, 'peluru-raksasa': peluruRaksasa, 'barang-bom-mesiu': bomMesiu, 'barang-bor-tangan': borTangan };
 export const ARTILERI_OPSI = {
   'meriam-antipesawat': { poros: { putar: [0, .7, 0], laras: [0, ZT, -YT] }, anak: { laras: 'putar' } },
-  'lampu-sorot': { poros: { putar: [0, .83, 0], kepala: [0, ZS, 0] }, anak: { kepala: 'putar' } } };
+  'lampu-sorot': { poros: { putar: [0, .83, 0], kepala: [0, ZS, 0] }, anak: { kepala: 'putar' } },
+  'meriam-rel-raksasa': { poros: { laras: [0, GZ, -GY] } } };
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   fs.mkdirSync(OUT, { recursive: true });

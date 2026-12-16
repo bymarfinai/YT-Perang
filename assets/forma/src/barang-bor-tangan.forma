@@ -1,0 +1,8 @@
+# Kit pertahanan udara YT-Perang — "barang-bor-tangan" (dibuat oleh tools/forma/kit-artileri.mjs; edit generatornya, bukan file ini)
+# forma: no-strict
+batang = cyl(0.016,0.9,segs=12) | move(0,0,0.55) | mat("iron", color=(0.1079,0.1132,0.1027), roughness=0.45, metallic=0.6)
+ulir = torus(0.036,0.008,segs=16) | rot(14,0,0) | rot(0,0,0) | move(0,0,0.9) | add(torus(0.032,0.008,segs=16) | rot(14,0,0) | rot(0,0,60) | move(0,0,0.932)) | add(torus(0.028,0.008,segs=16) | rot(14,0,0) | rot(0,0,120) | move(0,0,0.964)) | add(torus(0.024,0.008,segs=16) | rot(14,0,0) | rot(0,0,180) | move(0,0,0.996)) | add(torus(0.02,0.008,segs=16) | rot(14,0,0) | rot(0,0,240) | move(0,0,1.028)) | add(torus(0.016,0.008,segs=16) | rot(14,0,0) | rot(0,0,300) | move(0,0,1.06)) | add(cone(0.018,0.002,0.12,segs=12) | move(0,0,1.1)) | mat("iron", color=(0.1079,0.1132,0.1027), roughness=0.45, metallic=0.6)
+selongsong = cyl(0.03,0.3,segs=16) | move(0,0,0.4) | add(torus(0.032,0.008,segs=16) | move(0,0,0.55)) | add(torus(0.032,0.008,segs=16) | move(0,0,0.25)) | mat("brass", color=(0.34,0.23,0.085), roughness=0.4, metallic=1)
+engkol = cyl(0.012,0.22,segs=8,axis=x) | move(0.11,0,0.14) | add(cyl(0.012,0.1,segs=8) | move(0.22,0,0.1)) | mat("iron", color=(0.1079,0.1132,0.1027), roughness=0.45, metallic=0.6)
+gagang = cyl(0.024,0.12,segs=12) | move(0.22,0,0.06) | mat("oak", color=(0.2095,0.1079,0.0423), roughness=0.8, metallic=0)
+dasar = cyl(0.07,0.03,segs=20) | move(0,0,0.015) | add(cyl(0.04,0.08,segs=14) | move(0,0,0.07)) | mat("brass", color=(0.34,0.23,0.085), roughness=0.4, metallic=1)

@@ -1,0 +1,5 @@
+# aset Forma di lembar uji 027 + alat 028 (motion/pustaka/uji-artileri2.js)
+meriam-rel-raksasa
+peluru-raksasa
+barang-bom-mesiu
+barang-bor-tangan

@@ -53,6 +53,33 @@ Berlaku untuk semua aset di semua episode, bukan untuk satu episode tertentu.
   - Pesawat: garis panel, kaca kokpit, jendela, nacelle + baling-baling detail, roda, antena.
   - Alat/benda kecil: fungsinya harus kebaca dari bentuknya (pengait, pisau, tuas, engsel). Gumpalan abstrak = GAGAL.
 
+### 3a. Kendaraan & alat transportasi (mobil, truk, kereta, sepeda, gerobak, derek)
+Kendaraan paling gampang kelihatan "mainan balok". Aturan tambahannya:
+- **Proporsi dari angka nyata.** Tulis di header generator: panjang, lebar, tinggi, jarak sumbu roda, lebar jejak, diameter roda
+  (dari satu kendaraan nyata sejenis, tanpa menyebut merek). Roda yang kekecilan/kebesaran langsung merusak semuanya.
+- **Bodi melengkung, bukan kotak.** Pakai teknik `tools/forma/kit-kendaraan.mjs`: siluet SAMPING (banyak titik, kurva `cr`)
+  ∩ DENAH (`rrect`, sudut membulat) ∩ PENAMPANG (sisi miring ke dalam di atas pinggang). Kaca, pilar, atap, bemper dipotong dari
+  solid yang sama supaya ikut lekuk bodi. Kap, spatbor, dan atap mobil lama harus kelihatan membulat dari ¾.
+- **Roda = aset kecil sendiri:** ban (torus, karet) + pelek + naf + lubang/jari-jari + mur. Lengkung spatbor mengikuti roda dengan
+  celah. Roda yang bisa berputar dipisah jadi `r_<id>_*` (poros sumbu x), roda depan bisa belok kalau perlu.
+- **Bagian bawah tidak kosong:** rangka/sasis, gandar, per daun atau suspensi, knalpot, tangki. Dari ¾ rendah kolong kelihatan.
+- **Detail wajib mobil/truk:** gril berkisi (potong, bukan tempel), lampu depan (reflektor + kaca `skyglass` kalau harus nyala) dan
+  lampu belakang, bemper, garis pintu + gagang + engsel, kaca spion, wiper, kaca menjorok dengan bingkai, pijakan kaki,
+  ban serep/kap mesin bergaris untuk mobil lama. Interior minimal: jok, setir, dasbor (kelihatan lewat kaca).
+- **Detail wajib kereta api:** ketel + gelang + kubah uap/pasir + cerobong + lampu, kabin berjendela, roda penggerak berjari-jari +
+  pemberat, **batang penggerak & batang kopel** (part terpisah kalau roda berputar), silinder uap + katup, pipa & pegangan sepanjang
+  ketel, tangga, penyangga (buffer) + kait, bogi + kotak gandar + per. Gerbong: rangka bawah, tiang, rem tangan, sambungan.
+  Rel: profil rel, bantalan, pelat + paku, balas.
+- **Detail wajib derek/alat berat:** rangka kisi (batang diagonal, bukan balok pejal), kabin, katrol + tali + kait, roda/rel,
+  tangga + pagar, pemberat.
+- **Sepeda/kendaraan ringan:** rangka pipa bulat, jari-jari, rantai + gir + pedal, rem, sadel berpegas, lampu, spatbor, standar.
+- **Kontrak part:** roda `r_fl/r_fr/r_rl/r_rr` (atau `r_roda<n>`), pintu `r_pintu_<sisi>`, bagian gerak lain bernama jelas. Tulis
+  di header: nama part, sumbu putar, arah positif, batas aman (supaya tidak menembus bodi), dan poros kalau bukan di tengah.
+- **Cek khusus:** potret samping murni (proporsi), ¾ depan, ¾ belakang, ¾ rendah (kolong + roda), dan satu potret roda diputar /
+  pintu dibuka kalau ada part gerak. Taruh di samping `truk-30` atau tokoh seri untuk cek skala.
+- **Senjata & benda militer:** kalau tidak bisa dibuat detail, JANGAN ganti dengan balok/siluet. Tulis di catatan episode bahwa
+  aset itu dilewati, supaya dikerjakan lewat `tools/forma/kit-artileri.mjs`.
+
 ## 4. Cek sebelum diserahkan
 - Kompilasi `--strict` tanpa error; src harus sama persis dengan hasil generator.
 - Uji di engine ASLI (`motion/kit/forma.js`: `formaAktor` + `formaSiap`), bukan lighting buatan sendiri. Kalau tersedia, pakai
