@@ -65,7 +65,7 @@ const html = `<!DOCTYPE html>
   <div class="bar"><button id="play" aria-pressed="true">⏸ Jeda</button><input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Geser waktu"><span class="t" id="tt"></span></div>
   <div class="bar">
     <button data-sp="1" aria-pressed="true">1×</button><button data-sp=".5" aria-pressed="false">0,5×</button><button data-sp=".25" aria-pressed="false">0,25×</button>
-    <label for="look">Tokoh</label><select id="look"><option value="engineer">Insinyur</option><option value="officer">Perwira</option><option value="suit">Jas</option><option value="scholar">Cendekia</option><option value="host">Opa</option></select>
+    <label for="look">Tokoh</label><select id="look"><option value="infantri">Infanteri (bercelana)</option><option value="gerilya">Gerilya (bercelana)</option><option value="fbA">Pemain bola putih</option><option value="fbB">Pemain bola biru</option><option value="kiper">Kiper</option><option value="wasit">Wasit</option><option value="engineer">Insinyur</option><option value="officer">Perwira</option><option value="suit">Jas</option><option value="scholar">Cendekia</option><option value="host">Opa</option></select>
     <label for="bd">Badan</label><select id="bd"><option value="2">Banding: lama | baru</option><option value="1">Baru</option><option value="0">Lama</option></select>
     <label for="az">Kamera</label><select id="az"><option value="0.75">Serong</option><option value="0">Depan</option><option value="1.5708">Samping</option><option value="3.14159">Belakang</option></select>
   </div>
@@ -88,7 +88,7 @@ const canvas=document.getElementById('c'),R=new THREE.WebGLRenderer({canvas,anti
 const S=new THREE.Scene();S.background=new THREE.Color('#e9dfca');const cam=new THREE.PerspectiveCamera(38,1,.1,80);camera=cam;
 const floor=new THREE.Mesh(new THREE.PlaneGeometry(80,80),new THREE.MeshBasicMaterial({color:'#cdbf9f'}));floor.rotation.x=-Math.PI/2;S.add(floor);
 const grid=new THREE.GridHelper(40,80,'#a8996f','#bfb18d');grid.position.y=.002;S.add(grid);
-const G={};let g=null,cur=null,t=0,playing=true,sp=1,last=performance.now(),az=.75,look='engineer',cx=0,cz=0,bd=2;
+const G={};let g=null,cur=null,t=0,playing=true,sp=1,last=performance.now(),az=.75,look='infantri',cx=0,cz=0,bd=2;
 const JEDA=.9;                                   // klip 'sekali': tahan pose akhir sebentar lalu ulang
 function total(){const i=INFO[cur];return i.j==='sekali'?i.d+JEDA:i.d*Math.max(1,Math.round(4/i.d))}
 function tokoh(l,v2){const k=l+v2,o=G[k]||(G[k]=char3D(l,l==='host'?1.95:1.88,{v2:!!v2}));if(!o.parent)S.add(o);return o}

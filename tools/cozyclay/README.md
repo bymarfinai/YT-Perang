@@ -69,6 +69,10 @@ Dengan `window.TOKOH_V2=true` di `//@@SET` (atau `char3D(look,h,{v2:true})` per 
 - rok mantel di bawah panggul melipat mengikuti paha (duduk, jongkok, menendang, lari),
 - pinggang menekuk: bagian atas mantel ikut dada, bawah ikut panggul,
 - sepatu membulat (ukuran luar sama).
+- leher pendek dengan sendi sendiri (putaran kepala dibagi leher 40% / kepala 60%),
+- bahu ikut terangkat saat lengan diangkat (tulang selangka), arah lengan tetap sama,
+- badan bercelana: look yang punya `celana: { warna:[terang,gelap], pendek?, kaus?, kulit? }` mendapat kaki berisi (paha, betis, panggul)
+  alih-alih kaki garis. Sudah dipasang di `fbA`, `fbB`; look baru: `infantri`, `gerilya`, `kiper`, `wasit`.
 Karena kaki lebih panjang, `skala` tokoh naik ±1,5× → langkah & perpindahan klip ikut membesar; episode yang dinyalakan wajib lewat `tools/gate.mjs` lagi.
 Banding lama/baru: galeri mocap, pilihan **Badan**.
 

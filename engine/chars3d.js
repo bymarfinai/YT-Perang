@@ -48,9 +48,17 @@
     // ---------- kaki ----------
     C.hip = new THREE.Group(); C.hip.position.y = yUp(HIP); body.add(C.hip);
     const legLen = (yUp(HIP) - 32) / 2;
+    const CEL = V2 && L.celana ? L.celana : null;                    // { warna:[terang,gelap], pendek?, kaus?, kulit? } → kaki bercelana (hanya TOKOH_V2)
+    if (CEL) { const pg = P(C.hip, new THREE.SphereGeometry(1, 18, 12).scale(66, 44, 50), CEL.warna[0], 0, -8, 0, 0); pg.userData.part = 'panggul'; }
     C.legs = [-1, 1].map(k => {
-      const th = new THREE.Group(); th.position.set(k * 26, 0, 0); C.hip.add(th); P(th, cap(6, legLen), INK, 0, 0, 0, 0);
-      const sh = new THREE.Group(); sh.position.y = -legLen; th.add(sh); P(sh, cap(6, legLen), INK, 0, 0, 0, 0);
+      const th = new THREE.Group(); th.position.set(k * (CEL ? 31 : 26), 0, 0); C.hip.add(th);
+      const sh = new THREE.Group(); sh.position.y = -legLen; th.add(sh);
+      if (CEL) {   // kaki berisi: celana panjang (paha + betis sewarna) atau celana pendek (paha atas celana, lutut & betis kulit, kaus kaki)
+        const [c1] = CEL.warna, kulit = CEL.kulit || '#f6f3ec';
+        if (CEL.pendek) { P(th, cap(18, legLen), kulit, 0, 0, 0, 3); P(th, new THREE.CylinderGeometry(28, 32, legLen * .56, 16).translate(0, -legLen * .28, 0), c1, 0, 0, 0, 3);
+          P(sh, cap(16, legLen), kulit, 0, 0, 0, 3); if (CEL.kaus) P(sh, cap(18, legLen * .52).translate(0, -legLen * .48, 0), CEL.kaus, 0, 0, 0, 3); }
+        else { P(th, cap(23, legLen), c1, 0, 0, 0, 3); P(sh, cap(19, legLen), c1, 0, 0, 0, 3); }
+      } else { P(th, cap(6, legLen), INK, 0, 0, 0, 0); P(sh, cap(6, legLen), INK, 0, 0, 0, 0); }
       const ft = new THREE.Group(); ft.position.y = -legLen; sh.add(ft);
       if (V2) {   // sepatu bot membulat: sol lonjong + punggung kaki rendah memanjang + kubah pergelangan; ukuran luar sama dengan balok lama (titik sol (0,-26,-22)…(0,-26,50) tetap)
         P(ft, new THREE.CylinderGeometry(19, 19.5, 8, 24).scale(1, 1, 36 / 19).translate(0, -22, 14), L.boots[1], 0, 0, 0, 2);
@@ -63,6 +71,7 @@
     // ---------- badan: mantel bulat + gambar seragam 2D di bagian depan ----------
     C.torso = new THREE.Group(); C.hip.add(C.torso);
     const h0 = -(HEM - HIP), hTop = HIP - (SHY - 14), hS = HIP - SHY;
+    const NL = 14;                                                   // V2: kepala naik segini (px) supaya leher terlihat
     const WY = hS * .42, WB = hS * .2;                              // tinggi pinggang & setengah lebar pita tekuk (px di atas titik panggul)
     const prof = [[1, h0], [92, h0], [90, h0 + (hS - h0) * .3], [85, h0 + (hS - h0) * .62], [80, hS - 40], [74, hS], [50, hTop - 4], [1, hTop]].map(([r, y]) => new THREE.Vector2(r, y));
     if (V2) { const d = []; for (let i = 0; i < prof.length - 1; i++) { const n = i === 0 || i === prof.length - 2 ? 1 : Math.max(1, Math.round(Math.abs(prof[i + 1].y - prof[i].y) / 16)); for (let k = 0; k < n; k++) d.push(prof[i].clone().lerp(prof[i + 1], k / n)); } d.push(prof[prof.length - 1]); prof.length = 0; prof.push(...d); }   // cincin tiap ±16 px → tekukan pinggang mulus
@@ -79,18 +88,26 @@
     C.coatM.forEach(m => { m.userData.base = Float32Array.from(m.geometry.attributes.position.array); });
     // ---------- lengan 3D (sudut seperti di kartu 2D) ----------
     C.arms = [-1, 1].map(k => {
-      const sh = new THREE.Group(); sh.position.set(k * 67, HIP - (SHY + 18), 0); C.torso.add(sh); P(sh, cap(17, 104), L.coat[0], 0, 0, 0, 4);
+      const sh = new THREE.Group(); let cl = null;
+      if (V2) {   // tulang selangka: bahu ikut naik saat lengan diangkat (poros dekat pangkal leher), plus bola bahu supaya sambungan ke badan tetap tertutup
+        cl = new THREE.Group(); cl.position.set(k * 16, HIP - (SHY + 18), 0); C.torso.add(cl); sh.position.set(k * 51, 0, 0); cl.add(sh); P(sh, new THREE.SphereGeometry(21, 14, 10), L.coat[0], 0, 0, 0, 4);
+      } else { sh.position.set(k * 67, HIP - (SHY + 18), 0); C.torso.add(sh); }
+      P(sh, cap(17, 104), L.coat[0], 0, 0, 0, 4);
       const el = new THREE.Group(); el.position.y = -104; sh.add(el); P(el, cap(16, 88), L.coat[0], 0, 0, 0, 4); P(el, cap(18, 12).translate(0, -82, 0), L.coat[1], 0, 0, 0, 3).userData.part = 'hand';   // manset ikut dihitung tangan (qa-tembus)
       const hand = new THREE.Group(); hand.position.y = -100; hand.userData.part = 'hand'; el.add(hand); const gl = P(hand, new THREE.SphereGeometry(20, 14, 10), '#211a1d', 0, -6, 0, 3); gl.scale.set(1, 1.15, .9);
       P(hand, new THREE.SphereGeometry(8, 10, 8), '#211a1d', -k * 14, 2, 8, 2);
       const baton = new THREE.Group(); hand.add(baton); baton.position.set(0, -8, 6); baton.rotation.x = Math.PI / 2 - .25;
       P(baton, new THREE.CylinderGeometry(6, 6, 96, 10), INK, 0, 0, 0, 0); [-48, 48].forEach(y => P(baton, new THREE.SphereGeometry(8, 10, 8), '#d8b25a', 0, y, 0, 2));
       const finger = new THREE.Group(); hand.add(finger); finger.position.set(0, -22, 0); P(finger, new THREE.CapsuleGeometry(7, 26, 4, 8).translate(0, -13, 0), '#211a1d', 0, 0, 0, 2);
-      return { sh, el, hand, k, baton, finger };
+      return { sh, el, hand, k, baton, finger, cl };
     });
 
     // ---------- kepala: bola + wajah 2D di belahan depan ----------
-    C.head = new THREE.Group(); C.head.position.y = HIP - NECK; C.torso.add(C.head);
+    C.head = new THREE.Group();
+    if (V2) {   // leher pendek: sendi sendiri di pangkal leher, kepala naik sedikit; putaran kepala dibagi leher 40% / kepala 60%
+      C.neck = new THREE.Group(); C.neck.position.y = HIP - NECK - 6; C.torso.add(C.neck); P(C.neck, new THREE.CylinderGeometry(24, 28, 44, 14).translate(0, 12, 0), '#f6f3ec', 0, 0, 0, 3);
+      C.head.position.y = NL + 6; C.neck.add(C.head);
+    } else { C.head.position.y = HIP - NECK; C.torso.add(C.head); }
     const hc = NECK - (TOP + HH / 2);                                  // neck → head centre (px)
     { const sk = P(C.head, new THREE.SphereGeometry(84, 28, 20), '#f6f3ec', 0, hc, 0, 5); sk.scale.set(1, 1.12, .96); }
     const FX0 = CX - 96, FY0 = TOP - 6, FW = 192, FH = HH + 30;
@@ -273,6 +290,12 @@
       C.hat.rotation.set(Math.cos(2 * ph - 1.3) * .035 * vv + q * .05, 0, Math.sin(ph - .8) * .02 * vv + Math.sin(t * 1.3) * .008 * idle);
       C.hat.position.y = hc + 95 + Math.max(0, Math.cos(2 * ph - 1.6)) * 2 * vv;
       if (!armsFromK) C.arms.forEach((A, i) => { A.sh.rotation.z += Math.sin(t * 1.3 + i * 2.1) * .035 * idle; A.hand.rotation.z = Math.sin(t * 1.7 + i) * .06 * idle; });
+      if (V2) {
+        // bahu: seberapa tinggi lengan atas menunjuk (−1 menggantung … +1 lurus ke atas) → selangka terangkat sampai ±0,55 rad; arah lengan di dunia dijaga tetap
+        C.arms.forEach(A => { _Qw.setFromEuler(A.sh.rotation); _V3.set(0, -1, 0).applyQuaternion(_Qw); const lift = smooth((_V3.y + .35) / 1.2) * .55 + (m.angkatBahu || 0);
+          A.cl.rotation.set(0, 0, A.k * lift); A.sh.quaternion.copy(_Qi).setFromEuler(A.cl.rotation).invert().multiply(_Qw); });
+        const hr = C.head.rotation; C.neck.rotation.set(hr.x * .4, hr.y * .4, hr.z * .4); hr.set(hr.x * .6, hr.y * .6, hr.z * .6);
+      }
       const wind = (st.wind || 0) - vv * 1.2 + Math.sin(2 * ph - 1.0) * .35 * vv + Math.sin(t * 2.3) * .18 * idle + q * .6;
       paint({ ...st, wind: +wind.toFixed(1) });
     };

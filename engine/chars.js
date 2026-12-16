@@ -114,9 +114,28 @@
     },
     fbA: {     // footballer 1969, white kit with blue trim (generic, no badges)
       coat: ['#f4f2ec', '#d2cec2'], coatLen: 400, hat: null, belt: null, boots: ['#1e1e1e', '#0c0c0c'], pockets: false, glasses: false, scarf: null, buttons: null, strap: null,
+      celana: { warna: ['#2f62b8', '#1f4486'], pendek: true, kaus: '#f4f2ec' },
     },
     fbB: {     // footballer 1969, blue kit (generic, no badges)
       coat: ['#2f62b8', '#1f4486'], coatLen: 400, hat: null, belt: null, boots: ['#1e1e1e', '#0c0c0c'], pockets: false, glasses: false, scarf: null, buttons: null, strap: null,
+      celana: { warna: ['#f4f2ec', '#d2cec2'], pendek: true, kaus: '#2f62b8' },
+    },
+    // ---- badan bercelana (kaki berisi; tampil hanya dengan TOKOH_V2, tanpa itu = kaki garis seperti tokoh lain) ----
+    infantri: { // prajurit infanteri generik: helm baja, jaket lapangan pendek + celana (tanpa lambang)
+      coat: ['#6a7350', '#4e563a'], coatLen: 450, hat: 'm1', hatC: ['#5a6246', '#3e4430'], strap: '#3a2f26', belt: '#2b2622', boots: ['#2c2622', '#141110'], pockets: true, glasses: false, scarf: null,
+      celana: { warna: ['#5c6446', '#434a32'] },
+    },
+    gerilya: { // pejuang gerilya 1945–49: peci hitam, kemeja lengan panjang + celana (tanpa lambang)
+      coat: ['#8a8758', '#66643f'], coatLen: 440, hat: 'garrison', hatC: ['#2a2626', '#151313'], strap: '#4a3a26', belt: '#3a2e20', boots: ['#3a3428', '#1e1a14'], pockets: true, glasses: false, scarf: null,
+      celana: { warna: ['#6e6a4a', '#4f4c34'] },
+    },
+    kiper: {   // penjaga gawang: kaus hijau, celana pendek hitam (tanpa lambang)
+      coat: ['#3f8a52', '#2c653a'], coatLen: 400, hat: null, belt: null, boots: ['#1e1e1e', '#0c0c0c'], pockets: false, glasses: false, scarf: null, buttons: null, strap: null,
+      celana: { warna: ['#26262a', '#141416'], pendek: true, kaus: '#3f8a52' },
+    },
+    wasit: {   // wasit: kemeja hitam, celana pendek hitam, kaus kaki putih
+      coat: ['#2a2a2e', '#18181b'], coatLen: 410, hat: null, belt: null, boots: ['#1e1e1e', '#0c0c0c'], pockets: true, glasses: false, scarf: null, buttons: null, strap: null,
+      celana: { warna: ['#2a2a2e', '#18181b'], pendek: true, kaus: '#f4f2ec' },
     },
     farmer: {  // 1930s farmer: wide-brim hat, checked shirt
       coat: ['#9c4a3a', '#7a3a2c'], coatLen: 520, hat: 'sunhat', hatC: ['#b89a62', '#8f7448'], stripes: '#6e2a22',
