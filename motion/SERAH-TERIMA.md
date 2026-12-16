@@ -258,11 +258,11 @@ Tanda: ✅ sudah ada dan layak · 🟡 ada tapi perlu dinaikkan · ⬜ belum ada
 | Barang kecil (peti, drum, karung pasir, jerigen) | banyak | ✅ `assets/forma/barang-*.glb` → `formaBarang('peti', …)` |
 | Bangunan/fasad | 010, 016, 019, 022, 023 | ✅ `assets/forma/fasad-*.glb` → `formaAktor('fasad-ceko', …)` |
 | Bioskop Rialto 1942 (marquee berlampu, loket, panggung belakang) | 024 | 🟡 `bioskop-rialto` (`tools/forma/kit-teater.mjs`, dari draf GPT + detail samping/belakang/atap; Sculta 0.4.7 = Forma versi baru), hias + `bioskopNyala(B, k)` di forma.js, lembar uji `motion/pustaka/uji-teater.js`; menunggu Gerbang 1 |
-| Kafetaria Broadway 1928–1942 (tiga lengkung, kisi sulur, pintu & tangga servis) | 024 | 🟡 `fasad-kafetaria-broadway` (`tools/forma/kit-kota-la42.mjs`, hias generik + kotaNyala); strict lulus; menunggu Gerbang 1 (potret Motion-format ditunda) |
-| Gedung sudut Moderne 1934 (kaca lengkung, sirip, kanopi) | 024 | 🟡 `gedung-sudut-moderne` (kit sama; terinspirasi Julian Medical Building, bukan lokasi Broadway); strict lulus; menunggu Gerbang 1 (potret Motion-format ditunda) |
-| Toko foto Art Deco (fasad kamera, display lensa) | 024 | 🟡 `fasad-toko-foto-deco` (`tools/forma/kit-gedung-la42.mjs`, foto Wilshire 1938, merek generik); strict lulus; menunggu Gerbang 1 |
+| Kafetaria Broadway 1928–1942 (tiga lengkung, kisi sulur, pintu & tangga servis) | 024 | 🟡 `fasad-kafetaria-broadway` (`tools/forma/kit-kota-la42.mjs`, hias generik + kotaNyala); strict lulus; menunggu Gerbang 1 (potret Motion-format ditunda); revisi: kisi ≥.065 m dan saling terkait, dapur belakang + cerobong; QA native belum |
+| Gedung sudut Moderne 1934 (kaca lengkung, sirip, kanopi) | 024 | 🟡 `gedung-sudut-moderne` (kit sama; terinspirasi Julian Medical Building, bukan lokasi Broadway); strict lulus; menunggu Gerbang 1 (potret Motion-format ditunda); revisi: lis menara, speed lines, panel generik, tangki air dan ruang mesin; QA native belum |
+| Toko foto Art Deco (fasad kamera, display lensa) | 024 | 🟡 `fasad-toko-foto-deco` (`tools/forma/kit-gedung-la42.mjs`, foto Wilshire 1938, merek generik); strict lulus; menunggu Gerbang 1; revisi: lensa glass terisolasi dari nyala jendela, bohlam kecil, atap darkroom; QA native belum |
 | Hotel bata 5 lantai (tangga darurat, toko) | 024 | 🟡 `gedung-hotel-bata` (kit sama, terinspirasi Mayan Hotel); strict lulus; menunggu Gerbang 1 |
-| Menara Art Deco LA (setback dan jam) | 024 | 🟡 `gedung-menara-deco-la` (kit sama, inspirasi Eastern Columbia); strict lulus; menunggu Gerbang 1 |
+| Menara Art Deco LA (setback dan jam) | 024 | 🟡 `gedung-menara-deco-la` (kit sama, inspirasi Eastern Columbia); strict lulus; menunggu Gerbang 1; revisi: finial dan lis setback, ventilasi atas; QA native belum |
 | Gedung komersial prewar (arcade, atrium) | 024 | 🟡 `gedung-komersial-prewar-la` (kit sama, inspirasi Bradbury); strict lulus; menunggu Gerbang 1 |
 
 **Aset utama per episode**

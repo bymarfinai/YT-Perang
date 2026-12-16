@@ -552,6 +552,8 @@ function hiasKafetariaBroadway(isi,o,rnd){
 }
 function hiasGedungSudutModerne(isi,o,rnd){
  const H=o.hias||{};
+ hiasPapanKota(isi,H.menara||'MEDICAL',1.82,2.9,[8.705,11.65,5.7],{ry:Math.PI/2,bg:'#15372f',fg:'#eadfc3'});
+ hiasPapanKota(isi,H.menara||'MEDICAL',1.82,2.9,[7.495,11.65,5.7],{ry:-Math.PI/2,bg:'#15372f',fg:'#eadfc3'});
  hiasPapanKota(isi,H.kantor||'DENTAL OFFICES',9.4,.55,[-2,7.18,9.515],{bg:'#d2cbb5',fg:'#403d34'});
  hiasPapanKota(isi,H.toko||'DRUG STORE',9.4,.35,[-2,3.55,9.735],{bg:'#d2cbb5',fg:'#403d34'});
  hiasPapanKota(isi,H.samping||'PHARMACY',8.7,.36,[9.215,3.55,-2],{ry:Math.PI/2,bg:'#d2cbb5',fg:'#403d34'});
@@ -566,7 +568,11 @@ FORMA_HIAS['gedung-sudut-moderne']=hiasGedungSudutModerne;
 
 
 // LA 1942 batch gedung: tulisan generik, override episode via o.hias.
-function hiasTokoFotoDeco(isi,o){hiasPapanKota(isi,o.hias?.nama||'PHOTO SUPPLIES',8.9,.65,[0,4.91,6.195],{bg:'#282a29',fg:'#eadfc3'});}
+function hiasTokoFotoDeco(isi,o){
+ // Keep the lens permanently dark; only the small surrounding lamp nodes light up.
+ const lens=isi.userData.parts?.lensa;
+ if(lens)lens.traverse(m=>{if(m.isMesh&&m.material){const a=isi.userData.nyalaMat;const i=a.indexOf(m.material);if(i>=0)a.splice(i,1);m.material.emissive?.setHex(0);m.material.emissiveIntensity=0;}});
+ hiasPapanKota(isi,o.hias?.nama||'PHOTO SUPPLIES',8.9,.65,[0,4.91,6.195],{bg:'#282a29',fg:'#eadfc3'});}
 function hiasHotelBata(isi,o){hiasPapanKota(isi,o.hias?.nama||'CITY HOTEL',3.39,.40,[0,3.87,8.675]);}
 function hiasMenaraDecoLA(isi,o){hiasPapanKota(isi,o.hias?.nama||'OFFICES',6.8,.47,[0,4.52,12.175]);}
 function hiasKomersialPrewarLA(isi,o){hiasPapanKota(isi,o.hias?.kiri||'BOOKS & STATIONERY',5.35,.39,[-6.9,3.97,10.675]);hiasPapanKota(isi,o.hias?.kanan||'TAILOR & CLOTHING',5.35,.39,[6.9,3.97,10.675]);}
