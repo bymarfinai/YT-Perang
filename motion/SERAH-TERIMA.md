@@ -355,6 +355,8 @@ Tanda: ✅ sudah ada dan layak · 🟡 ada tapi perlu dinaikkan · ⬜ belum ada
 
 Catatan merek dan desain: di episode yang menyebut produk (Monopoly, Volkswagen, Ford, Hughes Glomar, dan sejenisnya), **jangan menirukan desain atau logonya**. Pakai bentuk generik.
 
+- P9 / 025 Cod Wars — **menunggu Gerbang 1** (V2): 19 aset, 9 direvisi menurut catatan Claude, 10 dipertahankan identik. Generator `tools/forma/kit-codwars.mjs`; `motion/pustaka/glb-codwars.txt` + `uji-codwars.js` memakai studio asli 002, daftar pivot dan target close-up dalam koordinat engine. Strict 19 aset tersedia (9 V2 lulus, 10 V1 tidak diubah). Sarat perkiraan 4,0 / 4,7 / 4,5 m (penjaga pantai / fregat / pukat). Preview geometri `qa/preview-025.md`. Potret studio dan uji pivot/lampu menunggu template motion-format asli; bukan approved.
+
 ## 8. Alat dan perintah (dari root repo, container cloud)
 
 ```bash

@@ -1,130 +1,98 @@
-/* P9 / 025 Cod Wars — Gerbang 1, fixture resmi; tidak mengganti renderer/efek.
+/* P9 / 025 Cod Wars — Gerbang 1. Original studio/palette/postprocess 002.
    GLB_UJI=motion/pustaka/glb-codwars.txt UJI_JS=motion/pustaka/uji-codwars.js motion/tools/uji-aset.sh 002-ghost-army forma
-   Belum dieksekusi di template motion-format; jangan klaim approved.
+   All targets/pivots below are asset-local engine metres (x, z, -y) from kit-codwars.mjs.
+   Runtime review requires the licensed original motion-format template; do not substitute a renderer.
 */
-{ const lama = SCENE.muat; SCENE.muat = () => Promise.all([lama(), formaSiap()]); }
+{
+  const lama = SCENE.muat;
+  SCENE.muat = () => Promise.all([lama(), formaSiap()]);
+}
+
 const P9_DEF = [
-  [
-    "kapal-penjaga-pantai-islandia",
-    "Kapal penjaga pantai Islandia",
-    0.13
-  ],
-  [
-    "kapal-fregat-inggris",
-    "Fregat Inggris",
-    0.075
-  ],
-  [
-    "kapal-pukat-inggris",
-    "Kapal pukat Inggris",
-    0.14
-  ],
-  [
-    "alat-pemotong-jaring",
-    "Properti pemotong jaring (nonfungsional)",
-    5
-  ],
-  [
-    "barang-jaring-pukat",
-    "Jaring pukat",
-    1.3
-  ],
-  [
-    "ikan-kod",
-    "Ikan kod",
-    5
-  ],
-  [
-    "fasad-islandia",
-    "Rumah Islandia",
-    0.65
-  ],
-  [
-    "gudang-ikan-islandia",
-    "Gudang ikan Islandia",
-    0.35
-  ],
-  [
-    "gudang-ikan-inggris",
-    "Gudang ikan Inggris",
-    0.35
-  ],
-  [
-    "fasad-inggris-pesisir",
-    "Rumah Inggris",
-    0.65
-  ],
-  [
-    "pesawat-patroli-maritim",
-    "Pesawat patroli maritim",
-    0.22
-  ],
-  [
-    "menara-radar-kubah",
-    "Menara radar kubah",
-    0.6
-  ],
-  [
-    "kapal-selam-soviet",
-    "Kapal selam Soviet",
-    0.09
-  ],
-  [
-    "barang-peti-ikan",
-    "Peti ikan",
-    4
-  ],
-  [
-    "barang-pelampung",
-    "Pelampung jaring",
-    3
-  ],
-  [
-    "barang-bolder",
-    "Bolder",
-    5
-  ],
-  [
-    "barang-winch-kapal",
-    "Winch kapal",
-    2.5
-  ],
-  [
-    "barang-tali-gulung",
-    "Gulungan tali",
-    4
-  ],
-  [
-    "barang-pelampung-ring",
-    "Pelampung ring",
-    5
-  ]
+  {k:'kapal-penjaga-pantai-islandia', judul:'Penjaga pantai Islandia', s:.13, nyala:.65,
+    poros:{radar:[0,20.2,8.19], prop:[0,1.8,-25.515]},
+    detail:[['anjungan dan radar',[0,9.5,8.19],9],['buritan dan tali',[0,7,-20.5],9]], putar:{radar:['y',.65],prop:['z',.8]}},
+  {k:'kapal-fregat-inggris', judul:'Fregat Inggris', s:.075, nyala:.65,
+    poros:{radar:[0,24.1,14.69],prop:[0,2.115,-45.765],aftradar:[0,18.6,-30.51]},
+    detail:[['anjungan dan tiang',[0,11,14.69],11],['buritan dan perlengkapan',[0,9,-38],12]], putar:{radar:['y',.65],prop:['z',.8]}},
+  {k:'kapal-pukat-inggris', judul:'Kapal pukat Inggris', s:.14, nyala:.65,
+    poros:{radar:[0,17.6,7.592],prop:[0,2.025,-23.652]},
+    detail:[['dek kerja dan palka',[0,6.5,7.6],8],['anjungan buritan',[0,8,-11.1],8]], putar:{radar:['y',.65],prop:['z',.8]}},
+  {k:'alat-pemotong-jaring', judul:'Pemotong jaring — prop nonfungsional', s:5,
+    detail:[['pengait tumpul',[0,.16,.15],.60],['mata rantai',[0,.08,-.65],.35]]},
+  {k:'barang-jaring-pukat', judul:'Jaring pukat', s:1.3},
+  {k:'ikan-kod', judul:'Ikan kod', s:5, halus:38, poros:{tail:[0,.125,-.278]},
+    detail:[['kepala dan sungut',[0,.13,.29],.12],['sirip dan garis lateral',[0,.16,.04],.19]], putar:{tail:['y',.30]}},
+  {k:'fasad-islandia', judul:'Rumah Islandia', s:.65, nyala:.6},
+  {k:'gudang-ikan-islandia', judul:'Gudang ikan Islandia', s:.35, nyala:.6},
+  {k:'gudang-ikan-inggris', judul:'Gudang ikan Inggris', s:.35, nyala:.6,
+    detail:[['papan dan pintu depan',[0,3.4,10.2],3.5],['kanopi bongkar muat',[0,3.5,-11],3.6]]},
+  {k:'fasad-inggris-pesisir', judul:'Rumah Inggris', s:.65, nyala:.6},
+  {k:'pesawat-patroli-maritim', judul:'Pesawat patroli maritim', s:.22,
+    poros:{prop1:[-4.5,3.35,3.8],prop2:[-9.3,3.35,2.3],prop3:[4.5,3.35,3.8],prop4:[9.3,3.35,2.3],
+      roda0:[0,.45,12],roda1:[-4.5,.45,-1],roda2:[4.5,.45,-1]},
+    detail:[['kokpit',[0,4.55,14.7],2.5],['nacelle, baling-baling dan roda',[4.5,2.3,2.8],3.7]],
+    putar:{prop1:['z',.65],prop2:['z',.65],prop3:['z',.65],prop4:['z',.65],roda0:['x',.7],roda1:['x',.7],roda2:['x',.7]}},
+  {k:'menara-radar-kubah', judul:'Menara radar kubah', s:.6,
+    detail:[['pintu, papan, anak tangga',[0,1.45,2.27],1.55],['platform dan kubah',[0,5.7,0],3.2]]},
+  {k:'kapal-selam-soviet', judul:'Kapal selam Soviet', s:.09, poros:{prop:[0,4,-43.9]},
+    detail:[['menara dan periskop',[0,9,6],5.2],['ekor dan baling-baling',[0,4,-41],5.2]], putar:{prop:['z',.75]}},
+  {k:'barang-peti-ikan', judul:'Peti ikan', s:4},
+  {k:'barang-pelampung', judul:'Pelampung jaring', s:3},
+  {k:'barang-bolder', judul:'Bolder', s:5},
+  {k:'barang-winch-kapal', judul:'Winch kapal', s:2.5,poros:{drum:[0,.52,0]},putar:{drum:['x',.6]}},
+  {k:'barang-tali-gulung', judul:'Gulungan tali', s:4},
+  {k:'barang-pelampung-ring', judul:'Pelampung ring', s:5}
 ];
-const P9_ASET = P9_DEF.map(([k, judul, s], i) => ({
-  k, judul, s, obj: formaAktor(k, {induk: STUDIO, s, benih: 250+i, kotor: 0, halus: 14})
+
+const P9_ASET=P9_DEF.map((a,i)=>({
+  ...a,
+  obj:formaAktor(a.k,{
+    induk:STUDIO, s:a.s, benih:250+i, kotor:0,
+    halus:a.halus??14, nyala:a.nyala??0, poros:a.poros
+  })
 }));
-const P9_SEMUA = P9_ASET.map(a => a.obj);
-const P9_BIDIK = (a, label, az, el, k=1.06, target=null) => ({
-  ket: a.judul+' — '+label, set: 'studio', pal: 'siang', tampil:[a.obj], semua:P9_SEMUA,
-  fov: 40, kam:[0,5,10], lihat:[0,1,0],
-  siap: () => {
+const P9_SEMUA=P9_ASET.map(a=>a.obj);
+function p9Bidik(a,label,o={}) {
+  const b={
+    ket:a.judul+' — '+label, set:'studio', pal:o.pal||'siang',
+    tampil:[a.obj], semua:P9_SEMUA, fov:40, kam:[0,5,10], lihat:[0,1,0]
+  };
+  b.siap=()=>{
+    // Reset pose at every shot so seeking never leaks prior state.
+    for(const [id,[axis,value]] of Object.entries(a.putar||{})){
+      const part=a.obj.userData.parts[id];
+      if(!part)throw Error(a.k+': part '+id+' tidak ditemukan');
+      part.rotation[axis]=o.pose?value:0;
+    }
+    codwarsNyala(a.obj,o.lampu??0);
     a.obj.updateMatrixWorld(true);
     const bb=new THREE.Box3().setFromObject(a.obj);
-    const c=bb.getCenter(V3()), dim=bb.getSize(V3()), r=bb.getBoundingSphere(new THREE.Sphere()).radius;
-    if (target) c.set(bb.min.x+dim.x*target[0], bb.min.y+dim.y*target[1], bb.min.z+dim.z*target[2]);
-    const A=az*DEG, E=el*DEG, fh=2*Math.atan(Math.tan(20*DEG)*9/16), d=r/Math.sin(fh/2)*k;
-    const b=P9_BIDIK_LIST.find(x=>x.ket===a.judul+' — '+label);
-    b.kam=[c.x+d*Math.cos(E)*Math.sin(A), c.y+d*Math.sin(E), c.z+d*Math.cos(E)*Math.cos(A)];
+    const c=o.target?V3(...o.target).multiplyScalar(a.s):bb.getCenter(V3());
+    const r=o.radius?o.radius*a.s:bb.getBoundingSphere(new THREE.Sphere()).radius;
+    const az=(o.az??38)*DEG, el=(o.el??20)*DEG;
+    const fh=2*Math.atan(Math.tan(20*DEG)*9/16);
+    const d=r/Math.sin(fh/2)*(o.target?1.06:1.12);
+    b.kam=[c.x+d*Math.cos(el)*Math.sin(az),c.y+d*Math.sin(el),c.z+d*Math.cos(el)*Math.cos(az)];
     b.lihat=[c.x,c.y,c.z];
-    b.bay=[c.x,c.y,c.z,Math.max(4,r*1.3),Math.max(30,r*4)];
+    b.bay=[c.x,c.y,c.z,Math.max(4,r*1.4),Math.max(30,r*4)];
+  };
+  return b;
+}
+const P9_BIDIK=[];
+for(const a of P9_ASET){
+  P9_BIDIK.push(p9Bidik(a,'¾ depan',{az:38,el:22}));
+  P9_BIDIK.push(p9Bidik(a,'¾ belakang',{az:218,el:22}));
+  P9_BIDIK.push(p9Bidik(a,'atap / atas',{az:30,el:72}));
+  P9_BIDIK.push(p9Bidik(a,'senja / lampu padam',{az:38,el:12,pal:'senja',lampu:0}));
+  if(a.nyala||['pesawat-patroli-maritim'].includes(a.k))
+    P9_BIDIK.push(p9Bidik(a,'senja / lampu menyala',{az:38,el:12,pal:'senja',lampu:1}));
+  for(const [j,[label,target,radius]] of (a.detail||[]).entries()){
+    P9_BIDIK.push(p9Bidik(a,label,{target,radius,az:j?145:35,el:20}));
   }
-});
-const P9_BIDIK_LIST=P9_ASET.flatMap(a=>[
-  P9_BIDIK(a,'utuh ¾ depan',38,23),
-  P9_BIDIK(a,'utuh ¾ belakang',218,23),
-  P9_BIDIK(a,'sisi kiri',-90,12),
-  P9_BIDIK(a,'sisi kanan',90,12),
-  P9_BIDIK(a,'detail depan',32,18,.50,[.5,.6,.73]),
-  P9_BIDIK(a,'detail belakang',145,24,.50,[.5,.58,.27])
-]);
-ujiPasang(P9_BIDIK_LIST);
+  if(a.putar){
+    const [label,target,radius]=(a.detail||[])[0]||['bagian bergerak',[0,.52,0],.8];
+    P9_BIDIK.push(p9Bidik(a,'uji pivot / '+label,{target,radius,az:35,el:24,pose:true}));
+  }
+}
+ujiPasang(P9_BIDIK);
