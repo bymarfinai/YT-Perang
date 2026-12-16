@@ -1,0 +1,30 @@
+{
+  "parts": 464,
+  "counts": {
+    "base": 1,
+    "spandrel": 1,
+    "upper_band": 1,
+    "cornice": 1,
+    "roof": 1,
+    "partywall": 1,
+    "backwall": 1,
+    "shop_glass": 33,
+    "upper_glass": 33,
+    "window_band": 198,
+    "mullion": 66,
+    "vertical_fin": 7,
+    "tower_blade": 1,
+    "tower_edge": 1,
+    "curved_parapet": 18,
+    "curve_trim": 18,
+    "awning_stripe": 60,
+    "awning_support": 6,
+    "entrance_post": 3,
+    "entry_handle": 2,
+    "entry_step": 2,
+    "roof_vent": 3,
+    "roof_cap": 3,
+    "downpipe": 2,
+    "service_door": 1
+  }
+}
