@@ -4,9 +4,9 @@
 
 | Aset | Tapak Y | Mesh | Vertex | Part |
 |---|---:|---:|---:|---|
-| kapal-selam-whiskey-pajangan | 0.00000 | 5 | 18768 | — |
+| kapal-selam-whiskey-pajangan | 0.00000 | 5 | 22392 | — |
 | barang-miniatur-kapal-selam | 0.00000 | 4 | 4908 | — |
-| barang-motor-mini-klasik | -0.00000 | 11 | 18384 | fl, rl, panel |
+| barang-motor-mini-klasik | -0.00000 | 11 | 18420 | fl, rl, panel |
 | barang-peti-suku-cadang | 0.00000 | 7 | 14164 | tutup |
 | barang-papan-bengkel-tutup | 0.00000 | 4 | 3652 | — |
 | barang-bollard-dermaga-besi | 0.00000 | 3 | 17292 | — |
