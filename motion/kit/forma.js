@@ -563,3 +563,11 @@ function kotaNyala(B,k){
 }
 FORMA_HIAS['fasad-kafetaria-broadway']=hiasKafetariaBroadway;
 FORMA_HIAS['gedung-sudut-moderne']=hiasGedungSudutModerne;
+
+
+// LA 1942 batch gedung: tulisan generik, override episode via o.hias.
+function hiasTokoFotoDeco(isi,o){hiasPapanKota(isi,o.hias?.nama||'PHOTO SUPPLIES',8.9,.65,[0,4.91,6.195],{bg:'#282a29',fg:'#eadfc3'});}
+function hiasHotelBata(isi,o){hiasPapanKota(isi,o.hias?.nama||'CITY HOTEL',3.39,.40,[0,3.87,8.675]);}
+function hiasMenaraDecoLA(isi,o){hiasPapanKota(isi,o.hias?.nama||'OFFICES',6.8,.47,[0,4.52,12.175]);}
+function hiasKomersialPrewarLA(isi,o){hiasPapanKota(isi,o.hias?.kiri||'BOOKS & STATIONERY',5.35,.39,[-6.9,3.97,10.675]);hiasPapanKota(isi,o.hias?.kanan||'TAILOR & CLOTHING',5.35,.39,[6.9,3.97,10.675]);}
+Object.assign(FORMA_HIAS,{'fasad-toko-foto-deco':hiasTokoFotoDeco,'gedung-hotel-bata':hiasHotelBata,'gedung-menara-deco-la':hiasMenaraDecoLA,'gedung-komersial-prewar-la':hiasKomersialPrewarLA});

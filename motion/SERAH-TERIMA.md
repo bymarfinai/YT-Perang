@@ -260,6 +260,10 @@ Tanda: ✅ sudah ada dan layak · 🟡 ada tapi perlu dinaikkan · ⬜ belum ada
 | Bioskop Rialto 1942 (marquee berlampu, loket, panggung belakang) | 024 | 🟡 `bioskop-rialto` (`tools/forma/kit-teater.mjs`, dari draf GPT + detail samping/belakang/atap; Sculta 0.4.7 = Forma versi baru), hias + `bioskopNyala(B, k)` di forma.js, lembar uji `motion/pustaka/uji-teater.js`; menunggu Gerbang 1 |
 | Kafetaria Broadway 1928–1942 (tiga lengkung, kisi sulur, pintu & tangga servis) | 024 | 🟡 `fasad-kafetaria-broadway` (`tools/forma/kit-kota-la42.mjs`, hias generik + kotaNyala); strict lulus; menunggu Gerbang 1 (potret Motion-format ditunda) |
 | Gedung sudut Moderne 1934 (kaca lengkung, sirip, kanopi) | 024 | 🟡 `gedung-sudut-moderne` (kit sama; terinspirasi Julian Medical Building, bukan lokasi Broadway); strict lulus; menunggu Gerbang 1 (potret Motion-format ditunda) |
+| Toko foto Art Deco (fasad kamera, display lensa) | 024 | 🟡 `fasad-toko-foto-deco` (`tools/forma/kit-gedung-la42.mjs`, foto Wilshire 1938, merek generik); strict lulus; menunggu Gerbang 1 |
+| Hotel bata 5 lantai (tangga darurat, toko) | 024 | 🟡 `gedung-hotel-bata` (kit sama, terinspirasi Mayan Hotel); strict lulus; menunggu Gerbang 1 |
+| Menara Art Deco LA (setback dan jam) | 024 | 🟡 `gedung-menara-deco-la` (kit sama, inspirasi Eastern Columbia); strict lulus; menunggu Gerbang 1 |
+| Gedung komersial prewar (arcade, atrium) | 024 | 🟡 `gedung-komersial-prewar-la` (kit sama, inspirasi Bradbury); strict lulus; menunggu Gerbang 1 |
 
 **Aset utama per episode**
 
