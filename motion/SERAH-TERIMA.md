@@ -257,6 +257,7 @@ Tanda: ✅ sudah ada dan layak · 🟡 ada tapi perlu dinaikkan · ⬜ belum ada
 | Pantai berpasir + punggung kerikil + laut dangkal, pondok pantai, tribun | 003, 005, 018, 021 | 🟡 003 (`tinggi()`, shader laut dangkal, Forma `pondok-pantai`/`tribun`) |
 | Barang kecil (peti, drum, karung pasir, jerigen) | banyak | ✅ `assets/forma/barang-*.glb` → `formaBarang('peti', …)` |
 | Bangunan/fasad | 010, 016, 019, 022, 023 | ✅ `assets/forma/fasad-*.glb` → `formaAktor('fasad-ceko', …)` |
+| Bioskop Rialto 1942 (marquee berlampu, loket, panggung belakang) | 024 | 🟡 `bioskop-rialto` (`tools/forma/kit-teater.mjs`, dari draf GPT + detail samping/belakang/atap; Sculta 0.4.7 = Forma versi baru), hias + `bioskopNyala(B, k)` di forma.js, lembar uji `motion/pustaka/uji-teater.js`; menunggu Gerbang 1 |
 
 **Aset utama per episode**
 

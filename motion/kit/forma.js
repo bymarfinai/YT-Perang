@@ -501,10 +501,33 @@ function hiasHeli(isi, o, rnd) { hiasEkor(isi, [[-.2, 2.1, -7.7], [.2, 4.0, -5.8
    Panggil di kode frame (part baru ada setelah GLB termuat). */
 function bukaHangar(H, k) { const P = H.userData.parts || {}; [[1, -1], [2, -2], [3, 2], [4, 1]].forEach(([i, n]) => { const d = P['daun' + i]; if (!d) return;
   if (d.userData.x0 === undefined) d.userData.x0 = d.position.x; d.position.x = d.userData.x0 + n * 4.6 * k; }); }
+/* bioskop Rialto (kit-teater, ep 024; desain hias dari draf GPT): reader board, 2 poster, nomor 812.
+   o.hias = {program: 'BARIS', poster: [[judul, sub, '#warna'], [..]]}. Program film Feb 1942 belum diverifikasi → teks generik.
+   Lampu marquee = part 'lamps' (skyglass): bioskopNyala(B, k) di kode frame, k 0 = mati (blackout), 1 = menyala penuh. */
+function hiasBioskop(isi, o) { const F = HIAS_FONT();
+  const sign = HIAS_TEX(2048, 128, (x, W, H) => { x.fillStyle = '#E5D8B5'; x.fillRect(0, 0, W, H); x.fillStyle = '#372F2A';
+    hiasTeks(x, o.hias?.program || 'FEATURE PICTURES    \u2022    NEWSREEL', W / 2, H / 2, W * .92, 78, p => `400 ${p}px '${F.j}', Georgia`);
+    x.strokeStyle = '#7E674E'; x.lineWidth = 3; for (let y = 8; y < H; y += 36) { x.beginPath(); x.moveTo(0, y); x.lineTo(W, y); x.stroke(); } });
+  const board = hiasStiker(isi, sign, 17.35, .93, [0, 4.25, 16.565], {kasar: .58}); board.name = 'bioskop-reader';
+  board.material.emissive = new THREE.Color('#FFF1C8'); board.material.emissiveMap = sign; board.material.emissiveIntensity = 0;
+  const PO = o.hias?.poster || [['MOTION', 'PICTURES', '#99402D'], ['WORLD', 'NEWS', '#244C60']];
+  [-7.6, 7.6].forEach((xx, k) => { const [head, sub, col] = PO[k] || PO[0];
+    const tex = HIAS_TEX(512, 768, (x, W, H) => { x.fillStyle = '#D9C79C'; x.fillRect(0, 0, W, H); x.fillStyle = col; x.fillRect(18, 18, W - 36, H - 36);
+      x.strokeStyle = '#E1BB71'; x.lineWidth = 8; x.strokeRect(34, 34, W - 68, H - 68);
+      x.fillStyle = '#ECD59F'; x.beginPath(); x.arc(W / 2, H * .36, 112, 0, Math.PI * 2); x.fill();
+      x.fillStyle = '#25262A'; x.beginPath(); x.arc(W / 2, H * .32, 45, 0, Math.PI * 2); x.fill(); x.beginPath(); x.ellipse(W / 2, H * .48, 90, 105, 0, 0, Math.PI * 2); x.fill();
+      x.fillStyle = '#F1DFBA'; hiasTeks(x, head + '\n' + sub, W / 2, H * .74, W * .75, 67, p => `400 ${p}px '${F.j}', Georgia`);
+      hiasTeks(x, 'AT THE RIALTO', W / 2, H * .92, W * .8, 25, p => `800 ${p}px '${F.s}', Arial`); });
+    hiasStiker(isi, tex, 1.16, 1.99, [xx, 1.65, 13.005], {kasar: .65}).name = 'bioskop-poster'; });
+  const adr = HIAS_TEX(512, 128, (x, W, H) => { x.fillStyle = '#DBC287'; hiasTeks(x, '812', W / 2, H / 2, W * .9, 88, p => `400 ${p}px '${F.j}', Georgia`); });
+  hiasStiker(isi, adr, .65, .2, [0, 3.17, 12.7]).name = 'bioskop-nomor'; }
+function bioskopNyala(B, k) { B.userData.malam(k); const L = (B.userData.parts || {}).lamps;
+  if (L) L.traverse(m => { if (m.isMesh && m.material.emissive) m.material.emissiveIntensity = .12 + 2.1 * k; });
+  B.traverse(m => { if (m.name === 'bioskop-reader') m.material.emissiveIntensity = .45 * k; }); }
 const FORMA_HIAS = {'papan-permainan': hiasPapanMain, 'perabot-lemari-buku': hiasBuku, 'perabot-jam-dinding': hiasJam, 'perabot-telepon': hiasTelepon,
   'perabot-mesin-tik': hiasMesinTik, 'perabot-peta-dinding': hiasPetaDinding, 'perabot-papan-tulis': hiasPapanTulis, 'perabot-arsip': hiasArsip, 'perabot-radio': hiasRadio,
   'perabot-meja-kantor': hiasMejaKantor, 'perabot-meja-rapat': hiasMejaRapat, 'perabot-karpet': hiasKarpet,
   'barang-peti': hiasPeti, 'barang-peti-kecil': hiasPeti, 'barang-peti-besar': hiasPeti, 'barang-amunisi': hiasAmunisi, 'barang-kardus': hiasKardus, 'barang-kardus-buka': hiasKardus,
   'barang-drum': hiasDrum, kaset: hiasKaset, 'pemutar-pita': hiasPita, 'map-rahasia': hiasMap,
   'kapal-kargo': hiasKargo, 'kapal-dazzle': hiasDazzle, 'kapal-tambang': hiasTambang, 'kapal-selam': hiasSelam, 'kapal-roro': hiasRoro, 'kapal-patroli': hiasPatroli, ekranoplan: hiasEkranoplan,
-  'jet-hitam': hiasJetHitam, 'jet-siluman': hiasJetSiluman, 'jet-intai': hiasJetIntai, 'jet-tanker': hiasTanker, 'pesawat-penumpang': hiasPenumpang, pesawat: hiasPesawat, heli: hiasHeli};
+  'jet-hitam': hiasJetHitam, 'jet-siluman': hiasJetSiluman, 'jet-intai': hiasJetIntai, 'jet-tanker': hiasTanker, 'pesawat-penumpang': hiasPenumpang, pesawat: hiasPesawat, heli: hiasHeli, 'bioskop-rialto': hiasBioskop};

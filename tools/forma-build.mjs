@@ -3,6 +3,8 @@
 // (`cargo install --path crates/forma-cli` from a checkout, or `npx forma-3d`) and point FORMA at it, e.g.
 //   FORMA=/path/to/forma node tools/forma-build.mjs [nama1,nama2]
 // The resulting .glb files ARE committed, so rendering an episode never needs Forma.
+// Forma was renamed Sculta (npm forma-3d → sculta-3d 0.4.7+, github.com/wrong-nebula/sculta); same script syntax, so a Sculta
+// binary works as FORMA (e.g. a wrapper that runs `node node_modules/sculta-3d/bin/sculta.mjs "$@"`).
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
 const FORMA = process.env.FORMA || 'forma';
