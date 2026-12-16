@@ -355,6 +355,8 @@ Tanda: ✅ sudah ada dan layak · 🟡 ada tapi perlu dinaikkan · ⬜ belum ada
 
 Catatan merek dan desain: di episode yang menyebut produk (Monopoly, Volkswagen, Ford, Hughes Glomar, dan sejenisnya), **jangan menirukan desain atau logonya**. Pakai bentuk generik.
 
+- P11 / 028 — **menunggu Gerbang 1** (produksi aset selesai): enam aset Turtle 1775/1776, generator tools/forma/kit-turtle1776.mjs, referensi TURTLE-028.md, fixture motion/pustaka/glb-turtle1776.txt + uji-turtle1776.js. Strict dan loader asli 6/6; QA numerik 41 setup; preview qa/preview-028.md. Turtle model solid nonfungsional dan kapal layar generik. Studio visual oleh reviewer; tidak mengubah motion episode.
+
 ## 8. Alat dan perintah (dari root repo, container cloud)
 
 ```bash

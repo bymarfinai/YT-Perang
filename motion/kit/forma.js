@@ -531,3 +531,15 @@ const FORMA_HIAS = {'papan-permainan': hiasPapanMain, 'perabot-lemari-buku': hia
   'barang-drum': hiasDrum, kaset: hiasKaset, 'pemutar-pita': hiasPita, 'map-rahasia': hiasMap,
   'kapal-kargo': hiasKargo, 'kapal-dazzle': hiasDazzle, 'kapal-tambang': hiasTambang, 'kapal-selam': hiasSelam, 'kapal-roro': hiasRoro, 'kapal-patroli': hiasPatroli, ekranoplan: hiasEkranoplan,
   'jet-hitam': hiasJetHitam, 'jet-siluman': hiasJetSiluman, 'jet-intai': hiasJetIntai, 'jet-tanker': hiasTanker, 'pesawat-penumpang': hiasPenumpang, pesawat: hiasPesawat, heli: hiasHeli, 'bioskop-rialto': hiasBioskop};
+
+// P11 / 028: asset-only helpers. No changes to existing materials, lighting or postprocess.
+function turtleNyala(g,k) {
+  g.userData.malam(k);
+  const lamps=g.userData.parts?.lamps;
+  if(lamps)lamps.traverse(m=>{if(m.isMesh&&m.material.emissive)m.material.emissiveIntensity=1.6*k});
+}
+function turtleBukaLemari(g,k) {
+  const p=g.userData.parts;
+  if(p.daun0)p.daun0.rotation.y=-1.35*k;
+  if(p.daun1)p.daun1.rotation.y=1.35*k;
+}
