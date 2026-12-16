@@ -1,0 +1,9 @@
+# barang-palu-sidang-klasik (dibuat oleh tools/forma/kit-sepakbola-029.mjs; edit generatornya, bukan file ini)
+# Palu sidang kayu dan tatakan, prop konferensi generik.
+# Meter; depan -Y; ukuran, warna, sisi tersembunyi perkiraan.
+base_0001 = cyl(0.16,0.09,axis=z,segs=32) | move(0,0,0.045) | mat("wood", color=(0.31,0.18,0.1), roughness=.84)
+base_trim_0002 = torus(0.136,0.016,segs=48) | move(0,0,0.085) | mat("wood", color=(0.31,0.18,0.1), roughness=.84)
+r_palu_head_0003 = cyl(0.065,0.21,axis=x,segs=32) | move(0,0,0.14) | mat("wood", color=(0.31,0.18,0.1), roughness=.84)
+r_palu_rim_0004 = cyl(0.073,0.035,axis=x,segs=32) | move(-0.09,0,0.14) | mat("wood", color=(0.31,0.18,0.1), roughness=.84)
+r_palu_rim_0005 = cyl(0.073,0.035,axis=x,segs=32) | move(0.09,0,0.14) | mat("wood", color=(0.31,0.18,0.1), roughness=.84)
+r_palu_handle_0006 = cyl(0.025,0.32,axis=y,segs=32) | move(0,0.18,0.14) | mat("wood", color=(0.31,0.18,0.1), roughness=.84)

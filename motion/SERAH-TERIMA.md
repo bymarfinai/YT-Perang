@@ -258,6 +258,7 @@ Tanda: ✅ sudah ada dan layak · 🟡 ada tapi perlu dinaikkan · ⬜ belum ada
 | Barang kecil (peti, drum, karung pasir, jerigen) | banyak | ✅ `assets/forma/barang-*.glb` → `formaBarang('peti', …)` |
 | Bangunan/fasad | 010, 016, 019, 022, 023 | ✅ `assets/forma/fasad-*.glb` → `formaAktor('fasad-ceko', …)` |
 | Bioskop Rialto 1942 (marquee berlampu, loket, panggung belakang) | 024 | 🟡 `bioskop-rialto` (`tools/forma/kit-teater.mjs`, dari draf GPT + detail samping/belakang/atap; Sculta 0.4.7 = Forma versi baru), hias + `bioskopNyala(B, k)` di forma.js, lembar uji `motion/pustaka/uji-teater.js`; menunggu Gerbang 1 |
+| Kit stadion dan lingkungan sipil 1969 (tribun terbuka/beratap, bola, gawang, lampu, papan skor, dua rumah, jagung, papan pengumuman, palu) | 029 | 🟡 `kit-sepakbola-029.mjs`; 11 model, strict/loader 11/11, 78 setup; qa/eps029/ASET-029.md; menunggu Gerbang 1, status episode HOLD tetap |
 | Meriam antipesawat + lampu sorot generik PD2 | 024 | 🟡 `meriam-antipesawat` (part `putar` + `laras`, elevasi maks 55°) dan `lampu-sorot` (part `putar` + `kepala`, lensa `skyglass`), `tools/forma/kit-artileri.mjs`; opsi `ARTILERI_OPSI[kunci]` + `sorotNyala(B, k)` (lensa + berkas cahaya) di forma.js, lembar uji `motion/pustaka/uji-artileri.js`; menunggu Gerbang 1 |
 
 **Aset utama per episode**
