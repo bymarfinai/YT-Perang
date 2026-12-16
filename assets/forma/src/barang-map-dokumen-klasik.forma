@@ -1,0 +1,12 @@
+# barang-map-dokumen-klasik (dibuat oleh tools/forma/kit-lisbon-031.mjs; edit generatornya, bukan file ini)
+# Map arsip kertas dengan lembaran bertumpuk dan tab kosong; teks nanti pada hias.
+# Meter, depan -Y; ukuran, warna, sisi tersembunyi perkiraan.
+folder_0001 = box(0.26,0.32,0.006) | bevel(sharp,0.002) | rot(0,0,0) | move(0,0,0.003) | mat("canvas", color=(0.56,0.39,0.2), roughness=.83)
+folder_tab_0002 = box(0.085,0.026,0.006) | bevel(sharp,0.002) | rot(0,0,0) | move(0.08,0.166,0.003) | mat("canvas", color=(0.56,0.39,0.2), roughness=.83)
+paper_0003 = box(0.214,0.284,0.0025) | rot(0,0,-2) | move(-0.005,0,0.008) | mat("plaster", color=(0.76,0.71,0.6), roughness=.83)
+paper_0004 = box(0.214,0.284,0.0025) | rot(0,0,0) | move(0,0,0.0105) | mat("plaster", color=(0.76,0.71,0.6), roughness=.83)
+paper_0005 = box(0.214,0.284,0.0025) | rot(0,0,2) | move(0.005,0,0.013) | mat("plaster", color=(0.76,0.71,0.6), roughness=.83)
+paper_0006 = box(0.214,0.284,0.0025) | rot(0,0,-2) | move(-0.005,0,0.0155) | mat("plaster", color=(0.76,0.71,0.6), roughness=.83)
+paper_0007 = box(0.214,0.284,0.0025) | rot(0,0,0) | move(0,0,0.018) | mat("plaster", color=(0.76,0.71,0.6), roughness=.83)
+paper_0008 = box(0.214,0.284,0.0025) | rot(0,0,2) | move(0.005,0,0.0205) | mat("plaster", color=(0.76,0.71,0.6), roughness=.83)
+clip_0009 = box(0.024,0.04,0.006) | bevel(sharp,0.002) | rot(0,0,0) | move(-0.075,-0.11,0.023) | mat("iron", color=(0.15,0.18,0.17), roughness=.83)

@@ -1,0 +1,7 @@
+# barang-amplop-surat-klasik (dibuat oleh tools/forma/kit-lisbon-031.mjs; edit generatornya, bukan file ini)
+# Amplop kertas krem, lipatan segitiga dan tepi, tanpa alamat, cap atau identitas nyata.
+# Meter, depan -Y; ukuran, warna, sisi tersembunyi perkiraan.
+envelope_0001 = box(0.23,0.145,0.007) | bevel(sharp,0.002) | rot(0,0,0) | move(0,0,0.0035) | mat("canvas", color=(0.74,0.66,0.49), roughness=.83)
+flap_0002 = extrude2d([(-0.109,0.066),(0.109,0.066),(0,-0.032)],.007,.009) | mat("canvas", color=(0.68,0.59,0.42), roughness=.83)
+fold_0003 = box(0.137102,0.0015,0.0015) | rot(0,0,37.207922) | move(-0.054,-0.024,0.008) | mat("wood", color=(0.54,0.47,0.34), roughness=.83)
+fold_0004 = box(0.137102,0.0015,0.0015) | rot(0,0,142.792078) | move(0.054,-0.024,0.008) | mat("wood", color=(0.54,0.47,0.34), roughness=.83)

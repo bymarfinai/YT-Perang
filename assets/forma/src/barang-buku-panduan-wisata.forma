@@ -1,0 +1,15 @@
+# barang-buku-panduan-wisata (dibuat oleh tools/forma/kit-lisbon-031.mjs; edit generatornya, bukan file ini)
+# Buku panduan wisata generik, jilid kain, blok kertas dan bingkai sampul kosong.
+# Meter, depan -Y; ukuran, warna, sisi tersembunyi perkiraan.
+bottom_cover_0001 = box(0.184,0.248,0.008) | bevel(sharp,0.002) | rot(0,0,0) | move(0,0,0.004) | mat("canvas", color=(0.12,0.27,0.35), roughness=.83)
+pages_0002 = box(0.169,0.232,0.022) | bevel(sharp,0.002) | rot(0,0,0) | move(0.005,0,0.019) | mat("plaster", color=(0.74,0.69,0.55), roughness=.83)
+top_cover_0003 = box(0.184,0.248,0.008) | bevel(sharp,0.002) | rot(0,0,0) | move(0,0,0.034) | mat("canvas", color=(0.12,0.27,0.35), roughness=.83)
+spine_0004 = box(0.014,0.248,0.038) | bevel(sharp,0.004) | rot(0,0,0) | move(-0.092,0,0.019) | mat("canvas", color=(0.12,0.27,0.35), roughness=.83)
+page_edge_0005 = box(0.0015,0.229,0.001) | rot(0,0,0) | move(0.091,0,0.011) | mat("wood", color=(0.55,0.49,0.37), roughness=.83)
+page_edge_0006 = box(0.0015,0.229,0.001) | rot(0,0,0) | move(0.091,0,0.017) | mat("wood", color=(0.55,0.49,0.37), roughness=.83)
+page_edge_0007 = box(0.0015,0.229,0.001) | rot(0,0,0) | move(0.091,0,0.023) | mat("wood", color=(0.55,0.49,0.37), roughness=.83)
+page_edge_0008 = box(0.0015,0.229,0.001) | rot(0,0,0) | move(0.091,0,0.029) | mat("wood", color=(0.55,0.49,0.37), roughness=.83)
+cover_rule_0009 = box(0.002,0.213,0.002) | rot(0,0,0) | move(-0.071,0,0.039) | mat("brass", color=(0.55,0.39,0.15), roughness=.31)
+cover_rule_0010 = box(0.002,0.213,0.002) | rot(0,0,0) | move(0.071,0,0.039) | mat("brass", color=(0.55,0.39,0.15), roughness=.31)
+cover_rule_0011 = box(0.144,0.002,0.002) | rot(0,0,0) | move(0,-0.106,0.039) | mat("brass", color=(0.55,0.39,0.15), roughness=.31)
+cover_rule_0012 = box(0.144,0.002,0.002) | rot(0,0,0) | move(0,0.106,0.039) | mat("brass", color=(0.55,0.39,0.15), roughness=.31)
