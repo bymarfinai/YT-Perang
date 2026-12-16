@@ -356,7 +356,7 @@ Tanda: ✅ sudah ada dan layak · 🟡 ada tapi perlu dinaikkan · ⬜ belum ada
 
 Catatan merek dan desain: di episode yang menyebut produk (Monopoly, Volkswagen, Ford, Hughes Glomar, dan sejenisnya), **jangan menirukan desain atau logonya**. Pakai bentuk generik.
 
-- Episode 030 Paperclip — draft source 11 model; generator `tools/forma/kit-paperclip-030.mjs`, `tools/forma/PAPERCLIP-030.md`, fixture `motion/pustaka/uji-paperclip-030.js`. Kompilasi strict, loader asli dan visual belum terverifikasi; belum menunggu persetujuan Gerbang 1. Tidak mengubah scene.
+- Episode 030 Paperclip — **menunggu Gerbang 1** (produksi mesh selesai pada cakupan 11 model): 1059 pernyataan bagian; generator `tools/forma/kit-paperclip-030.mjs`, `tools/forma/PAPERCLIP-030.md`, fixture `motion/pustaka/glb-paperclip-030.txt` + `uji-paperclip-030.js`. Strict/reproducible/loader 11/11, 59 setup numerik. Tiga model dipoles setelah preview; `qa/preview-030.md` dan `qa/asset-030-teknis.md`. Visual studio dan scene integration belum dikerjakan. Model roket visual eksterior, bukan replika teknik. V-2 baru tidak termasuk.
 
 ## 8. Alat dan perintah (dari root repo, container cloud)
 
