@@ -1,0 +1,5 @@
+# aset uji kota LA 1942
+fasad-kafetaria-broadway
+gedung-sudut-moderne
+bioskop-rialto
+fasad-toko
