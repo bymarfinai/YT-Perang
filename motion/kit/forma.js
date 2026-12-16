@@ -560,3 +560,7 @@ const FORMA_HIAS = {'papan-permainan': hiasPapanMain, 'perabot-lemari-buku': hia
   'barang-drum': hiasDrum, kaset: hiasKaset, 'pemutar-pita': hiasPita, 'map-rahasia': hiasMap,
   'kapal-kargo': hiasKargo, 'kapal-dazzle': hiasDazzle, 'kapal-tambang': hiasTambang, 'kapal-selam': hiasSelam, 'kapal-roro': hiasRoro, 'kapal-patroli': hiasPatroli, ekranoplan: hiasEkranoplan,
   'jet-hitam': hiasJetHitam, 'jet-siluman': hiasJetSiluman, 'jet-intai': hiasJetIntai, 'jet-tanker': hiasTanker, 'pesawat-penumpang': hiasPenumpang, pesawat: hiasPesawat, heli: hiasHeli, 'bioskop-rialto': hiasBioskop};
+
+// Episode 033: display poses only.
+function vasaKemudi033(B,a){const p=B.userData.parts.rudder;if(p)p.rotation.y=Math.max(-.20,Math.min(.20,a));}
+function motorMiniGulir033(B,a){const p=B.userData.parts;for(const id of ['fl','rl'])if(p[id])p[id].rotation.x=a;}
