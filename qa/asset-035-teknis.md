@@ -4,11 +4,11 @@
 
 | Aset | Tapak Y | Mesh | Vertex | Part |
 |---|---:|---:|---:|---|
-| gedung-istana-swahili | 0.00000 | 9 | 110052 | lamps |
+| gedung-istana-swahili | 0.00000 | 9 | 114420 | lamps |
 | fasad-beranda-swahili | 0.00000 | 4 | 300672 | — |
-| fasad-kantor-kolonial-zanzibar | -0.00000 | 10 | 87844 | — |
-| menara-jam-pesisir-klasik | 0.00000 | 19 | 6820 | hour0, hour1, hour2, hour3, minute0, minute1, minute2, minute3 |
-| perabot-kursi-takhta-ukir | 0.00000 | 3 | 60576 | — |
+| fasad-kantor-kolonial-zanzibar | -0.00000 | 10 | 91564 | — |
+| menara-jam-pesisir-klasik | 0.00000 | 19 | 34468 | hour0, hour1, hour2, hour3, minute0, minute1, minute2, minute3 |
+| perabot-kursi-takhta-ukir | 0.00000 | 4 | 71544 | — |
 | barang-tagihan-klasik | 0.00000 | 2 | 268 | — |
 | barang-papan-banding-sepakbola | 0.00000 | 5 | 676 | bar0, bar1 |
 
