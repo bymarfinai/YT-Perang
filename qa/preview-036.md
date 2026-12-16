@@ -1,5 +1,7 @@
 # Episode 036 — preview Sculta, bukan studio asli
 
+**9 model selesai dalam cakupan batch; menunggu Gerbang 1 visual.** Motif kotak biru-putih via FORMA_HIAS tidak tampak pada preview compiler.
+
 [QA teknis](asset-036-teknis.md)
 
 ## gedung-sayap-kastil-colditz

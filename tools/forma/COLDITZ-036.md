@@ -4,7 +4,7 @@ Base Claude 0aa8af8. Naskah/story: episodes/036-pesawat-colditz; aset saja.
 ## Inventaris
 - gedung-sayap-kastil-colditz: 649 bagian
 - gedung-kapel-renaisans-colditz: 240 bagian
-- pesawat-layang-colditz-pajangan: 15 bagian
+- pesawat-layang-colditz-pajangan: 19 bagian
 - barang-rangka-sayap-pameran: 23 bagian
 - barang-bak-mandi-enamel: 7 bagian
 - barang-panci-enamel-klasik: 7 bagian
@@ -23,4 +23,4 @@ Reuse: fasad-eropa, fasad-eropa2, mr-036-0, barang-lentera, barang-tali, barang-
 node tools/forma/kit-colditz-036.mjs
 FORMA=/path/sculta node tools/forma-build.mjs gedung-sayap-kastil-colditz,gedung-kapel-renaisans-colditz,pesawat-layang-colditz-pajangan,barang-rangka-sayap-pameran,barang-bak-mandi-enamel,barang-panci-enamel-klasik,barang-kuas-kayu-klasik,barang-tumpuk-papan-ranjang,perabot-meja-bengkel-kayu
 
-Fixture 56 setup numerik: depan, belakang, atas, senja, dua detail, samping dan rendah glider. QA menunggu build.
+Fixture 56 setup numerik: depan, belakang, atas, senja, dua detail, samping dan rendah glider. Final: 9 model / 1019 bagian; strict/reproducible/loader 9/9, 56 setup kamera numerik. Preview Sculta semua aset diperiksa. Revisi siluet glider, bingkai kokpit, skala motif kain dan tapak kastil/kapel/kuas. Motif tersedia melalui hias dengan UV engine; verifikasi piksel dan potret studio asli belum. Menunggu Gerbang 1 visual. [QA](../../qa/asset-036-teknis.md) · [Preview](../../qa/preview-036.md).
