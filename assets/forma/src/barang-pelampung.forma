@@ -1,0 +1,13 @@
+# dibuat oleh tools/forma/kit-codwars.mjs; edit generatornya, bukan file ini
+# P9 / 025; rekonstruksi visual, detail tak terdokumentasi merupakan inferensi.
+float_0 = sphere(1,segs=24) | scale(0.11,0.11,0.12) | move(-0.5,0,0.12) | mat("paint", color=(0.7552,0.3628,0.1566), roughness=0.8, metallic=0)
+float_ring_1 = torus(0.112,0.012,segs=40) | rot(90,0,0) | move(-0.5,0,0.12) | mat("canvas", color=(0.5897,0.5179,0.3788), roughness=0.8, metallic=0)
+float_2 = sphere(1,segs=24) | scale(0.11,0.11,0.12) | move(-0.25,0,0.12) | mat("paint", color=(0.8087,0.8087,0.7774), roughness=0.8, metallic=0)
+float_ring_3 = torus(0.112,0.012,segs=40) | rot(90,0,0) | move(-0.25,0,0.12) | mat("canvas", color=(0.5897,0.5179,0.3788), roughness=0.8, metallic=0)
+float_4 = sphere(1,segs=24) | scale(0.11,0.11,0.12) | move(0,0,0.12) | mat("paint", color=(0.7552,0.3628,0.1566), roughness=0.8, metallic=0)
+float_ring_5 = torus(0.112,0.012,segs=40) | rot(90,0,0) | move(0,0,0.12) | mat("canvas", color=(0.5897,0.5179,0.3788), roughness=0.8, metallic=0)
+float_6 = sphere(1,segs=24) | scale(0.11,0.11,0.12) | move(0.25,0,0.12) | mat("paint", color=(0.8087,0.8087,0.7774), roughness=0.8, metallic=0)
+float_ring_7 = torus(0.112,0.012,segs=40) | rot(90,0,0) | move(0.25,0,0.12) | mat("canvas", color=(0.5897,0.5179,0.3788), roughness=0.8, metallic=0)
+float_8 = sphere(1,segs=24) | scale(0.11,0.11,0.12) | move(0.5,0,0.12) | mat("paint", color=(0.7552,0.3628,0.1566), roughness=0.8, metallic=0)
+float_ring_9 = torus(0.112,0.012,segs=40) | rot(90,0,0) | move(0.5,0,0.12) | mat("canvas", color=(0.5897,0.5179,0.3788), roughness=0.8, metallic=0)
+line_10 = tube([(-0.63,0,0.12),(0.63,0,0.12)], r=0.016) | mat("canvas", color=(0.5897,0.5179,0.3788), roughness=0.8, metallic=0)

@@ -1,0 +1,6 @@
+# dibuat oleh tools/forma/kit-codwars.mjs; edit generatornya, bukan file ini
+# P9 / 025; rekonstruksi visual, detail tak terdokumentasi merupakan inferensi.
+artifact_body_0 = box(0.26,0.70,0.18) | bevel(sharp,0.045) | move(0,0,0.12) | mat("iron", color=(0.3235,0.3589,0.3668), roughness=0.75, metallic=0.25)
+blunt_arm_1 = box(0.38,0.18,0.18) | bevel(sharp,0.045) | rot(0,0,-28) | move(-0.25,-0.12,0.12) | mat("iron", color=(0.3235,0.3589,0.3668), roughness=0.75, metallic=0.25)
+blunt_arm_2 = box(0.38,0.18,0.18) | bevel(sharp,0.045) | rot(0,0,28) | move(0.25,-0.12,0.12) | mat("iron", color=(0.3235,0.3589,0.3668), roughness=0.75, metallic=0.25)
+display_eye_3 = torus(0.09,0.028,segs=40) | rot(90,0,0) | move(0,0.38,0.16) | mat("iron", color=(0.3235,0.3589,0.3668), roughness=0.75, metallic=0.25)
