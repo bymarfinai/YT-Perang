@@ -1,6 +1,6 @@
-# Episode 025 — Cod Wars / P9 — Preview geometri V2
+# Episode 025 — Cod Wars / P9 — Preview geometri V2.1
 
-**Status: menunggu Gerbang 1.** Gambar di bawah adalah hasil compiler Sculta 0.4.7, bukan potret final studio motion-format. Klik gambar untuk membuka resolusi penuh. 9 aset direvisi menurut koreksi Claude, 10 dipertahankan persis. [V1 untuk pembanding](https://github.com/bymarfinai/YT-Perang/tree/fcfb0749e2faf9f7a5d70c54ac5714bf36ffe42e/qa/forma).
+**Status: aset 3D selesai; menunggu Gerbang 1 visual oleh Claude dan user.** [QA teknis](asset-025-teknis.md). Gambar di bawah adalah hasil compiler Sculta 0.4.7, bukan potret final studio motion-format. Klik gambar untuk membuka resolusi penuh. 9 aset direvisi menurut koreksi Claude, 10 dipertahankan persis. [V1 untuk pembanding](https://github.com/bymarfinai/YT-Perang/tree/fcfb0749e2faf9f7a5d70c54ac5714bf36ffe42e/qa/forma).
 
 ## 9 aset revisi
 

@@ -20,7 +20,7 @@ const P9_DEF = [
     detail:[['dek kerja dan palka',[0,6.5,7.6],8],['anjungan buritan',[0,8,-11.1],8]], putar:{radar:['y',.65],prop:['z',.8]}},
   {k:'alat-pemotong-jaring', judul:'Pemotong jaring — prop nonfungsional', s:5,
     detail:[['pengait tumpul',[0,.16,.15],.60],['mata rantai',[0,.08,-.65],.35]]},
-  {k:'barang-jaring-pukat', judul:'Jaring pukat', s:1.3},
+  {k:'barang-jaring-pukat', judul:'Jaring pukat', s:1.3, lift:.09},
   {k:'ikan-kod', judul:'Ikan kod', s:5, halus:38, poros:{tail:[0,.125,-.278]},
     detail:[['kepala dan sungut',[0,.13,.29],.12],['sirip dan garis lateral',[0,.16,.04],.19]], putar:{tail:['y',.30]}},
   {k:'fasad-islandia', judul:'Rumah Islandia', s:.65, nyala:.6},
@@ -35,8 +35,8 @@ const P9_DEF = [
     putar:{prop1:['z',.65],prop2:['z',.65],prop3:['z',.65],prop4:['z',.65],roda0:['x',.7],roda1:['x',.7],roda2:['x',.7]}},
   {k:'menara-radar-kubah', judul:'Menara radar kubah', s:.6,
     detail:[['pintu, papan, anak tangga',[0,1.45,2.27],1.55],['platform dan kubah',[0,5.7,0],3.2]]},
-  {k:'kapal-selam-soviet', judul:'Kapal selam Soviet', s:.09, poros:{prop:[0,4,-43.9]},
-    detail:[['menara dan periskop',[0,9,6],5.2],['ekor dan baling-baling',[0,4,-41],5.2]], putar:{prop:['z',.75]}},
+  {k:'kapal-selam-soviet', judul:'Kapal selam Soviet', s:.09, poros:{prop:[0,3.8,-43.9]},
+    detail:[['menara dan periskop',[0,8.8,6],5.2],['ekor dan baling-baling',[0,3.8,-41],5.2]], putar:{prop:['z',.75]}},
   {k:'barang-peti-ikan', judul:'Peti ikan', s:4},
   {k:'barang-pelampung', judul:'Pelampung jaring', s:3},
   {k:'barang-bolder', judul:'Bolder', s:5},
@@ -48,7 +48,7 @@ const P9_DEF = [
 const P9_ASET=P9_DEF.map((a,i)=>({
   ...a,
   obj:formaAktor(a.k,{
-    induk:STUDIO, s:a.s, benih:250+i, kotor:0,
+    induk:STUDIO, s:a.s, pos:[0,(a.lift??0)*a.s,0], benih:250+i, kotor:0,
     halus:a.halus??14, nyala:a.nyala??0, poros:a.poros
   })
 }));
@@ -68,7 +68,7 @@ function p9Bidik(a,label,o={}) {
     codwarsNyala(a.obj,o.lampu??0);
     a.obj.updateMatrixWorld(true);
     const bb=new THREE.Box3().setFromObject(a.obj);
-    const c=o.target?V3(...o.target).multiplyScalar(a.s):bb.getCenter(V3());
+    const c=o.target?V3(...o.target).multiplyScalar(a.s).add(a.obj.position):bb.getCenter(V3());
     const r=o.radius?o.radius*a.s:bb.getBoundingSphere(new THREE.Sphere()).radius;
     const az=(o.az??38)*DEG, el=(o.el??20)*DEG;
     const fh=2*Math.atan(Math.tan(20*DEG)*9/16);

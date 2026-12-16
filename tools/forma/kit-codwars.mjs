@@ -1210,6 +1210,8 @@ function sub() {
     C.dark,
   );
   for (let y of seq(-22, 20, 12)) L.b('deck_vent', C.grey, 0, y, 7.79, 1.35, 0.45, 0.08);
+  // Keel lowest point was z=.20 m; ground the whole exterior without changing its shape.
+  L.L = L.L.map(line => line.replace(' | mat(', ' | move(0,0,-0.2) | mat('));
   return L;
 }
 function plane() {

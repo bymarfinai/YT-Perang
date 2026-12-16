@@ -32,3 +32,6 @@ Compiler pass and generated orthographic/ISO preview only. These are first-pass 
 - Build strict 9/9 lulus. Preview compiler: depan, samping, atas atau ISO belakang sesuai keluaran otomatis, ISO. Galeri: qa/preview-025.md. Bukan potret engine.
 - Uji asli: motion/pustaka/uji-codwars.js, menggunakan studio-uji dan formaAktor + formaSiap, palet siang/senja, 3/4 depan/belakang, atas, close-up bertarget koordinat generator, lampu mati/nyala dan pose pivot. Belum dijalankan: skill motion-format asli tidak tersedia di workspace. Hias dan pivot belum diverifikasi visual di engine.
 - Status: menunggu Gerbang 1. Tidak mengubah aset episode lain, template, renderer, shader atau efek layar.
+
+## V2.1 — Penutupan produksi aset
+Loader asli dan pengujian numerik 19/19 lulus. Lunas kapal selam dipindah turun 0,20 m; pivot prop di engine [0, 3.8, -43.9]. Jaring tetap identik, offset penempatan +0,09 m × skala. QA teknis: qa/asset-025-teknis.md. Aset selesai; Gerbang 1 visual, storyboard dan animasi bukan lingkup pekerjaan ini.
