@@ -128,12 +128,24 @@
       if (L.sarung && V2) { P(el, new THREE.CylinderGeometry(19, 17, 26, 12).translate(0, -80, 0), L.sarung, 0, 0, 0, 3).userData.part = 'hand'; P(el, new THREE.CylinderGeometry(19.6, 19.6, 5, 12).translate(0, -70, 0), L.trim || L.coat[1], 0, 0, 0, 0); }
       else if (!pdk) P(el, cap(18, 12).translate(0, -82, 0), L.coat[1], 0, 0, 0, 3).userData.part = 'hand';   // manset ikut dihitung tangan (qa-tembus)
       const hand = new THREE.Group(); hand.position.y = -100; hand.userData.part = 'hand'; el.add(hand); const wT = V2 ? (L.sarung || L.tangan || '#211a1d') : '#211a1d', bs = V2 && L.sarung ? 1.22 : 1;
+      let jr = null;
+      if (V2) {   // tangan menggenggam: telapak + tiga jari menyatu + telunjuk (masing-masing dua ruas) + jempol; sisi telapak menghadap badan (−k·x), jempol di depan (+z)
+        const HG = new THREE.Group(); HG.scale.setScalar(bs); hand.add(HG);
+        const el2 = (par, rx, ry, rz, x, y, z) => { const m = P(par, new THREE.SphereGeometry(1, 12, 9), wT, x, y, z, 2); m.scale.set(rx, ry, rz); return m; };
+        el2(HG, 9.5, 15, 17, 0, -8, 0);
+        const ruas = (z, lebar, r) => { const a = new THREE.Group(); a.position.set(-k * 1.5, -19, z); HG.add(a); el2(a, r, 9.5, lebar, 0, -7, 0); const b2 = new THREE.Group(); b2.position.set(0, -14, 0); a.add(b2); el2(b2, r - .6, 9, lebar - .6, 0, -6.5, 0); return [a, b2]; };
+        const jp = new THREE.Group(); jp.position.set(-k * 4, -3, 13); HG.add(jp); el2(jp, 6.2, 6.2, 10, 0, 0, 7); const jp2 = new THREE.Group(); jp2.position.set(0, 0, 13); jp.add(jp2); el2(jp2, 5.6, 5.6, 8, 0, 0, 5);
+        const gr = new THREE.Group(); HG.add(gr);   // titik genggam: sumbu gagang = z lokal
+        jr = { tiga: ruas(-5.5, 11.5, 6.6), tel: ruas(10.5, 5.6, 6), jp, jp2, gr, HG, p: null };
+      } else {
       const gl = P(hand, new THREE.SphereGeometry(20, 14, 10), wT, 0, -6, 0, 3); gl.scale.set(bs, 1.15 * bs, .9 * bs);
       P(hand, new THREE.SphereGeometry(8, 10, 8), wT, -k * 14, 2, 8, 2).scale.setScalar(bs);
+      }
       const baton = new THREE.Group(); hand.add(baton); baton.position.set(0, -8, 6); baton.rotation.x = Math.PI / 2 - .25;
       P(baton, new THREE.CylinderGeometry(6, 6, 96, 10), INK, 0, 0, 0, 0); [-48, 48].forEach(y => P(baton, new THREE.SphereGeometry(8, 10, 8), '#d8b25a', 0, y, 0, 2));
       const finger = new THREE.Group(); hand.add(finger); finger.position.set(0, -22, 0); P(finger, new THREE.CapsuleGeometry(7, 26, 4, 8).translate(0, -13, 0), '#211a1d', 0, 0, 0, 2);
-      return { sh, el, hand, k, baton, finger, cl };
+      if (V2) { baton.position.set(-k * 15 * bs, -17 * bs, 4); baton.rotation.x = Math.PI / 2; }
+      return { sh, el, hand, k, baton, finger, cl, jr };
     });
 
     // ---------- kepala: bola + wajah 2D di belahan depan ----------
@@ -377,7 +389,8 @@
         C.arms.forEach(A => { _Qw.setFromEuler(A.sh.rotation); _V3.set(0, -1, 0).applyQuaternion(_Qw); const lift = smooth((_V3.y + .35) / 1.2) * .55 + (m.angkatBahu || 0);
           A.cl.rotation.set(0, 0, A.k * lift); A.sh.quaternion.copy(_Qi).setFromEuler(A.cl.rotation).invert().multiply(_Qw); });
         const hr = C.head.rotation; C.neck.rotation.set(hr.x * .4, hr.y * .4, hr.z * .4); hr.set(hr.x * .6, hr.y * .6, hr.z * .6);
-        if (K && !root.__tanpaJaga) C.jaga();   // klip gerak (proporsi X Bot ≠ tokoh bermantel lebar): lengan/lutut tidak boleh masuk badan
+        if (K && !root.__tanpaJaga) C.jaga();
+        C.jari(t, st, K);   // klip gerak (proporsi X Bot ≠ tokoh bermantel lebar): lengan/lutut tidak boleh masuk badan
       }
       const wind = (st.wind || 0) - vv * 1.2 + Math.sin(2 * ph - 1.0) * .35 * vv + Math.sin(t * 2.3) * .18 * idle + q * .6;
       // wajah mengikuti klip kalau adegan tidak menentukan ekspresi/bicara sendiri
@@ -442,6 +455,61 @@
         _H.set(0, -106, 0).applyMatrix4(_Me); mx('tangan', keluar(_H, LAT, 21, h0)); mx('kepala', keluarKepala(_H, 21)); });
       C.legs.forEach(l => { l.th.updateMatrix(); l.sh.updateMatrix(); mx('lutut', keluar(_E.set(0, -legLen, 0).applyMatrix4(l.th.matrix), 6, 22, YKAKI)); _Ms.multiplyMatrices(l.th.matrix, l.sh.matrix);
         mx('betis', keluar(_H.set(0, -legLen, 0).applyMatrix4(_Ms), 6, 18, YKAKI)); mx('betis', keluar(_H.set(0, -legLen * .55, 0).applyMatrix4(_Ms), 6, 18, YKAKI)); }); return o; };
+    // ---------- tangan menggenggam (TOKOH_V2) ----------
+    // bentuk: buka | mitt (santai) | fist | point | baton/brush/camera/genggam (melingkari gagang berjari-jari r). Tiap bentuk = {c: tekuk tiga jari, i: tekuk telunjuk, j: jempol menutup, r: jari-jari gagang}
+    const BENTUK = { open: { c: .05, i: .03, j: 0 }, mitt: { c: .4, i: .3, j: .35 }, fist: { c: 1, i: 1, j: 1 }, point: { c: 1, i: 0, j: 1 }, baton: { r: 6 }, brush: { r: 5 }, camera: { r: 16 }, genggam: { r: 8 } };
+    const bentukR = r => { const c = clamp(1.02 - r * .017, .3, 1); return { c, i: c, j: clamp(1.05 - r * .02, .3, 1), r }; };
+    const PG = [null, null], hA_ = new THREE.Vector3(), hB_ = new THREE.Vector3(), hD_ = new THREE.Vector3(), hE_ = new THREE.Vector3(), hF_ = new THREE.Vector3(), hX_ = new THREE.Vector3(), hY_ = new THREE.Vector3(), hZ_ = new THREE.Vector3(), hQa_ = new THREE.Quaternion(), hQb_ = new THREE.Quaternion(), hMb_ = new THREE.Matrix4(), TURUN = new THREE.Vector3(0, -1, 0);
+    const dunia = o => { o.updateWorldMatrix(true, false); return o; }, qDunia = (o, q) => dunia(o).getWorldQuaternion(q);
+    // putar tangan supaya sumbu genggam (z lokal) sejajar gagang, jari tetap searah lengan bawah
+    function sejajar(A, ax) { qDunia(A.el, hQa_); hF_.set(0, -1, 0).applyQuaternion(hQa_); qDunia(A.hand, hQb_); hZ_.set(0, 0, 1).applyQuaternion(hQb_); hZ_.copy(ax).multiplyScalar(hZ_.dot(ax) < 0 ? -1 : 1).normalize();
+      hY_.copy(hF_).addScaledVector(hZ_, -hF_.dot(hZ_)); if (hY_.lengthSq() < 1e-4) hY_.set(0, -1, 0).applyQuaternion(hQb_).addScaledVector(hZ_, -hY_.dot(hZ_)); hY_.normalize().negate(); hX_.crossVectors(hY_, hZ_);
+      hQb_.setFromRotationMatrix(hMb_.makeBasis(hX_, hY_, hZ_)); A.hand.quaternion.copy(hQa_.invert()).multiply(hQb_); }
+    const titikGenggam = (A, v) => dunia(A.jr.gr).getWorldPosition(v);
+    // raih: bahu + siku diputar (dua ruas) supaya titik genggam tepat di T; arah siku mengikuti pose yang sedang berjalan
+    function raih(A, T, ax) { const sk = dunia(C.root).matrixWorld.getMaxScaleOnAxis() || S, a = 104 * sk, b = 100 * sk;
+      for (let it = 0; it < 4; it++) { if (ax) sejajar(A, ax);
+        dunia(A.hand).getWorldPosition(hA_); titikGenggam(A, hB_); hD_.copy(T).sub(hB_).add(hA_);                 // sasaran pergelangan
+        dunia(A.sh).getWorldPosition(hA_); dunia(A.el).getWorldPosition(hE_); hB_.copy(hD_).sub(hA_); const d0 = hB_.length(), d = Math.min(Math.max(d0, Math.abs(a - b) + 1e-3), a + b - 1e-3); hB_.multiplyScalar(1 / (d0 || 1));
+        hE_.sub(hA_).addScaledVector(hB_, -hE_.dot(hB_)); if (hE_.lengthSq() < 1e-8) hE_.set(0, -1, -.4).addScaledVector(hB_, -hE_.dot(hB_)); hE_.normalize();
+        const cs = clamp((a * a + d * d - b * b) / (2 * a * d), -1, 1), sn = Math.sqrt(1 - cs * cs); hE_.multiplyScalar(sn).addScaledVector(hB_, cs);   // arah lengan atas (dunia)
+        hF_.copy(hB_).multiplyScalar(d).addScaledVector(hE_, -a).normalize();                                     // arah lengan bawah (dunia)
+        qDunia(A.sh.parent, hQa_).invert(); A.sh.quaternion.setFromUnitVectors(TURUN, hE_.applyQuaternion(hQa_).normalize());
+        qDunia(A.sh, hQa_).invert(); A.el.quaternion.setFromUnitVectors(TURUN, hF_.applyQuaternion(hQa_).normalize()); }
+      if (ax) sejajar(A, ax); return titikGenggam(A, hB_).distanceTo(T) / sk; }
+    // benda mengikuti genggaman: titik pegang benda = titik genggam, sumbu gagang = sumbu genggam
+    function tempel(obj, P0, q) { const sc = obj.scale.x; hX_.copy(obj.userData._tk).multiplyScalar(sc).applyQuaternion(q); hY_.copy(P0).sub(hX_);
+      if (obj.parent) { dunia(obj.parent); obj.parent.worldToLocal(hY_); obj.parent.getWorldQuaternion(hQa_); q = hQb_.copy(hQa_.invert()).multiply(q); } obj.position.copy(hY_); obj.quaternion.copy(q); }
+    const hQo_ = new THREE.Quaternion(), hP1_ = new THREE.Vector3(), hP2_ = new THREE.Vector3(), hU_ = new THREE.Vector3(), hW_ = new THREE.Vector3(), hT2_ = new THREE.Vector3();
+    /* C.pegang(i, benda, {r, titik, sumbu, titik2, atas, arah})
+         i       0 = tangan kiri layar, 1 = kanan layar
+         titik   titik pegang di ruang benda; sumbu = arah gagang di ruang benda (default y)
+         titik2  kalau diisi: tangan satunya ikut memegang di titik ini (dua tangan) → benda membentang di antara kedua tangan, tangan kedua diraih pakai IK
+         arah    [x,y,z] ruang tokoh: arah gagang dipaksa tetap (mis. tongkat tegak); tanpa ini benda mengikuti putaran pergelangan
+       C.lepas(i) melepas. C.ukurPegang() → selisih (px) titik genggam ↔ titik pegang benda; 0 = benar-benar digenggam. */
+    C.pegang = (i, obj, o = {}) => { const v = a => new THREE.Vector3().fromArray(a); obj.userData.held = true; obj.userData._tk = v(o.titik || [0, 0, 0]);
+      PG[i] = { obj, r: o.r ?? 8, sumbu: v(o.sumbu || [0, 1, 0]).normalize(), titik2: o.titik2 && v(o.titik2), atas: v(o.atas || [0, 1, 0]), arah: o.arah && v(o.arah).normalize(), r2: o.r2 ?? o.r ?? 8, galat: 0 }; return C; };
+    C.lepas = i => { if (PG[i]) PG[i].obj.userData.held = false; PG[i] = null; return C; };
+    C.ukurPegang = () => PG.map(g => g ? +g.galat.toFixed(2) : null);
+    C.jari = (t, st, K) => {
+      C.arms.forEach((A, i) => { const J = A.jr, g = PG[i], g2 = PG[1 - i], k = A.k, hd = (i ? st.handR : st.handL) || (K && K.tangan && (i ? K.tangan.handR : K.tangan.handL)) || 'mitt';
+        let T = g ? bentukR(g.r) : g2 && g2.titik2 ? bentukR(g2.r2) : BENTUK[hd] || BENTUK.mitt; if (T.r !== undefined && T.c === undefined) T = bentukR(T.r);
+        const W = J.p, dt = W ? t - W.t : 9; if (!W || dt < 0 || dt > .4) J.p = { t, c: T.c, i: T.i, j: T.j, r: T.r ?? 8 }; else { const q = 1 - Math.exp(-dt * 14); W.c += (T.c - W.c) * q; W.i += (T.i - W.i) * q; W.j += (T.j - W.j) * q; W.r += ((T.r ?? 8) - W.r) * q; W.t = t; }
+        const p = J.p; J.tiga[0].rotation.z = -k * p.c * 1.35; J.tiga[1].rotation.z = -k * p.c * 1.55; J.tel[0].rotation.z = -k * p.i * 1.35; J.tel[1].rotation.z = -k * p.i * 1.55;
+        J.jp.rotation.set(p.j * .35, -k * (.25 + p.j * 1.0), 0); J.jp2.rotation.y = -k * p.j * .9; J.gr.position.set(-k * (8.5 + p.r), -17, 2);
+        A.finger.visible = false; A.baton.visible = hd === 'baton' && !g; });
+      // benda: satu tangan (ikut pergelangan / arah tetap) lalu dua tangan
+      PG.forEach((g, i) => { if (!g) return; const A = C.arms[i], B = C.arms[1 - i], obj = g.obj;
+        if (g.titik2) { hU_.copy(g.titik2).sub(obj.userData._tk); const Ld = hU_.length() * obj.scale.x; hU_.normalize();
+          for (let it = 0; it < 3; it++) { titikGenggam(A, hP1_); titikGenggam(B, hP2_); hW_.copy(hP2_).sub(hP1_); if (hW_.lengthSq() < 1e-8) hW_.set(0, 0, 1); hW_.normalize();
+            // basis benda: hU_ → hW_, "atas" benda sedekat mungkin ke atas dunia
+            hZ_.copy(g.atas).addScaledVector(hU_, -g.atas.dot(hU_)).normalize(); hX_.crossVectors(hU_, hZ_); hQa_.setFromRotationMatrix(hMb_.makeBasis(hX_, hU_, hZ_)).invert();
+            hY_.set(0, 1, 0).addScaledVector(hW_, -hW_.y); if (hY_.lengthSq() < 1e-4) hY_.set(0, 0, 1); hY_.normalize(); hE_.crossVectors(hW_, hY_); hQo_.setFromRotationMatrix(hMb_.makeBasis(hE_, hW_, hY_)).multiply(hQa_);
+            hD_.copy(g.sumbu).applyQuaternion(hQo_); sejajar(A, hD_); }
+          titikGenggam(A, hP1_); tempel(obj, hP1_, hQo_); hT2_.copy(hP1_).addScaledVector(hW_, Ld); hD_.copy(g.sumbu).applyQuaternion(hQo_); g.galat = raih(B, hT2_, hD_);
+        } else { const ax = g.arah ? hD_.copy(g.arah).applyQuaternion(qDunia(C.root, hQa_)).normalize() : null; if (ax) sejajar(A, ax);
+          qDunia(A.hand, hQo_); hZ_.set(0, 0, 1).applyQuaternion(hQo_); hQa_.setFromUnitVectors(g.sumbu, hZ_.applyQuaternion(hQb_.copy(hQo_).invert())); hQo_.multiply(hQa_); titikGenggam(A, hP1_); tempel(obj, hP1_, hQo_); g.galat = 0; } });
+    };
     C.handPos = (i, v) => C.arms[i].hand.getWorldPosition(v || new THREE.Vector3());
     C.skala = 2 * legLen * S / XB_LEG;                                 // meter tokoh per meter X Bot (klip CozyClay)
     C.setLayer = n => meshes.forEach(o => o.layers.set(n));

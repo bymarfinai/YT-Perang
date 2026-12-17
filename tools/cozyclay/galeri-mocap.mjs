@@ -68,7 +68,8 @@ const html = `<!DOCTYPE html>
     <label for="look">Tokoh</label><select id="look"><option value="infantri">Infanteri (bercelana)</option><option value="gerilya">Gerilya (bercelana)</option><option value="fbA">Pemain bola putih</option><option value="fbB">Pemain bola biru</option><option value="kiper">Kiper</option><option value="wasit">Wasit</option><option value="engineer">Insinyur</option><option value="officer">Perwira</option><option value="suit">Jas</option><option value="scholar">Cendekia</option><option value="host">Opa</option></select>
     <label for="bd">Badan</label><select id="bd"><option value="2">Banding: lama | baru</option><option value="1">Baru</option><option value="0">Lama</option></select>
     <label for="az">Kamera</label><select id="az"><option value="0.75">Serong</option><option value="0">Depan</option><option value="1.5708">Samping</option><option value="3.14159">Belakang</option></select>
-    <label for="jr">Jarak</label><select id="jr"><option value="0">Seluruh badan</option><option value="1">Dekat wajah</option></select>
+    <label for="pg">Pegang</label><select id="pg"><option value="0">Tangan kosong</option><option value="1">Tongkat (1 tangan)</option><option value="2">Senapan (2 tangan)</option></select>
+    <label for="jr">Jarak</label><select id="jr"><option value="0">Seluruh badan</option><option value="1">Dekat wajah</option><option value="2">Dekat tangan</option></select>
   </div>
   <div class="note" id="note"></div>
 </div>
@@ -96,7 +97,14 @@ function tokoh(l,v2){const k=l+v2,o=G[k]||(G[k]=char3D(l,l==='host'?1.95:1.88,{v
 function pick(k){cur=k;t=0;T=0;cx=cz=0;document.querySelectorAll('.rak button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));const i=INFO[k];
   document.getElementById('cap').innerHTML=k+'<small>'+({sekali:'sekali jalan, pose akhir ditahan',siklus:'siklus berulang',diam:'berulang di tempat'}[i.j]||i.j)+' · '+i.d.toFixed(1)+' dtk</small>';
   document.getElementById('note').innerHTML=(i.c?'<b>'+i.c.replace(/</g,'&lt;')+'</b><br>':'')+'Pakai di episode: <code>'+(i.j==='siklus'?'put(tokoh,x,z,{siklus:\\''+k+'\\'})':'putKlip(tokoh,\\''+k+'\\',t0,x,z,st,t)')+'</code><br>Sumber: '+i.s}
-function draw(){const i=INFO[cur];Object.values(G).forEach(o=>o.visible=false);
+let pg=0;const BENDA={};
+function benda(n){if(BENDA[n])return BENDA[n];const o=new THREE.Group(),m=(geo,c,y,z=0)=>{const x=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:c}));x.position.set(0,y,z);o.add(x);return x};
+  if(n===1){m(new THREE.CylinderGeometry(.013,.013,.95,10),0x4a3524,.18);m(new THREE.SphereGeometry(.02,10,8),0xd8b25a,.655)}
+  else{m(new THREE.BoxGeometry(.035,.34,.085),0x5a3d26,-.2,-.03);m(new THREE.BoxGeometry(.034,.36,.05),0x5a3d26,.17);m(new THREE.CylinderGeometry(.011,.011,.62,8),0x2a2a2e,.5,.012);m(new THREE.BoxGeometry(.03,.14,.045),0x2a2a2e,.02,.012);m(new THREE.BoxGeometry(.008,.02,.03),0x2a2a2e,.8,.03)}
+  S.add(o);return BENDA[n]=o}
+function pasang(){const c=tokoh(look,1).userData.c3;Object.values(BENDA).forEach(o=>o.visible=false);Object.values(G).forEach(o=>{const k=o.userData.c3;if(k.lepas){k.lepas(0);k.lepas(1)}});if(!pg||bd===0)return;const o=benda(pg);o.visible=true;
+  if(pg===1)c.pegang(0,o,{r:6,titik:[0,.22,0]});else c.pegang(0,o,{r:10,r2:10,titik:[0,-.02,0],titik2:[0,.3,0],atas:[0,0,1]})}
+function draw(){const i=INFO[cur];Object.values(G).forEach(o=>o.visible=false);pasang();
   const L=bd===2?[[tokoh(look,0),-.85],[tokoh(look,1),.85]]:[[tokoh(look,bd),0]];
   for(const [o,ox] of L){g=o;
   // siklus maju: tokoh benar-benar berjalan lewat putC3 + st.siklus (fase dari jarak tempuh), pada kecepatan asli klip
@@ -104,19 +112,19 @@ function draw(){const i=INFO[cur];Object.values(G).forEach(o=>o.visible=false);
   else putKlip(g,cur,0,ox*Math.cos(az),-ox*Math.sin(az),{face:0},i.j==='sekali'?Math.min(t,i.d):T,0,0);}
   const p={x:L.reduce((a,[o])=>a+o.position.x,0)/L.length,z:L.reduce((a,[o])=>a+o.position.z,0)/L.length},k=.12;cx+=(p.x-cx)*k;cz+=(p.z-cz)*k;if(T<.05){cx=p.x;cz=p.z}
   floor.position.set(cx,0,cz);grid.position.set(Math.round(cx*2)/2,.002,Math.round(cz*2)/2);   // lantai ikut tokoh (digeser per kotak) → siklus maju bisa jalan terus tanpa diulang dari awal
-  if(jr){const o=L[L.length-1][0],hp=new THREE.Vector3();o.updateMatrixWorld(true);o.userData.c3.head.getWorldPosition(hp);hx+=(hp.x-hx)*.25;hy+=(hp.y+.12-hy)*.25;hz+=(hp.z-hz)*.25;if(T<.05){hx=hp.x;hy=hp.y+.12;hz=hp.z}
-    cam.position.set(hx+Math.sin(az)*2.1,hy+.05,hz+Math.cos(az)*2.1);cam.lookAt(hx,hy,hz)}   // dekat wajah: kamera mengikuti kepala tokoh berbadan baru
+  if(jr){const o=L[L.length-1][0],hp=new THREE.Vector3();o.updateMatrixWorld(true);const tg=jr===2,dy=tg?0:.12,dk=tg?.62:2.1;(tg?o.userData.c3.arms[0].hand:o.userData.c3.head).getWorldPosition(hp);hx+=(hp.x-hx)*.25;hy+=(hp.y+dy-hy)*.25;hz+=(hp.z-hz)*.25;if(T<.05){hx=hp.x;hy=hp.y+dy;hz=hp.z}
+    cam.position.set(hx+Math.sin(az)*dk,hy+.05,hz+Math.cos(az)*dk);cam.lookAt(hx,hy,hz)}   // dekat wajah: kamera mengikuti kepala tokoh berbadan baru
   else{const d=bd===2?6.2:5.2;cam.position.set(cx+Math.sin(az)*d,1.35,cz+Math.cos(az)*d);cam.lookAt(cx,.62,cz);}
   const w=canvas.clientWidth,h=canvas.clientHeight;if(canvas.width!==Math.round(w*R.getPixelRatio()))R.setSize(w,h,false);if(!window.__tanpaRender)R.render(S,cam)}
 const playB=document.getElementById('play'),scrub=document.getElementById('scrub'),tt=document.getElementById('tt');
 playB.onclick=()=>{playing=!playing;playB.setAttribute('aria-pressed',playing);playB.textContent=playing?'⏸ Jeda':'▶ Putar'};
 scrub.oninput=()=>{t=T=scrub.value/1000*total()};
 document.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{sp=+b.dataset.sp;document.querySelectorAll('[data-sp]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
-document.getElementById('look').onchange=e=>{look=e.target.value};document.getElementById('az').onchange=e=>{az=+e.target.value};document.getElementById('bd').onchange=e=>{bd=+e.target.value};document.getElementById('jr').onchange=e=>{jr=+e.target.value};
+document.getElementById('look').onchange=e=>{look=e.target.value};document.getElementById('az').onchange=e=>{az=+e.target.value};document.getElementById('bd').onchange=e=>{bd=+e.target.value};document.getElementById('jr').onchange=e=>{jr=+e.target.value};document.getElementById('pg').onchange=e=>{pg=+e.target.value};
 document.querySelectorAll('.rak').forEach(r=>r.onclick=e=>{const b=e.target.closest('button');if(b)pick(b.dataset.k)});
 function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(playing){t+=dt*sp;T+=dt*sp;if(t>total()){t=INFO[cur].j==='sekali'?0:t-total();if(INFO[cur].j==='sekali')T=0}}draw();scrub.value=Math.round(t/total()*1000);tt.textContent=Math.min(t,INFO[cur].d).toFixed(2)+' / '+INFO[cur].d.toFixed(2)+' dtk';requestAnimationFrame(loop)}
 pick(Object.keys(INFO)[0]);requestAnimationFrame(loop);
-window.__galeri={badan(v){bd=v},pick,seek(x){playing=false;t=T=x;draw()},names:Object.keys(INFO),info:INFO,total,wajah(){return g.userData.c3.faceCv.toDataURL()},tembus(){return g.userData.c3.tembus()},condong(){const c=g.userData.c3,v=new THREE.Vector3(0,0,1);g.updateMatrixWorld(true);return v.transformDirection(c.head.matrixWorld).y},ukur(){const c=g.userData.c3,v=new THREE.Vector3(),o=[];g.updateMatrixWorld(true);for(const n of [c.arms[0].hand,c.arms[1].hand,c.arms[0].el,c.arms[1].el,c.legs[0].sh,c.legs[1].sh,c.legs[0].ft,c.legs[1].ft,c.head]){if(!n)continue;n.getWorldPosition(v);o.push(v.x,v.y,v.z)}return o}};
+window.__galeri={badan(v){bd=v},pegang(){return tokoh(look,1).userData.c3.ukurPegang()},pick,seek(x){playing=false;t=T=x;draw()},names:Object.keys(INFO),info:INFO,total,wajah(){return g.userData.c3.faceCv.toDataURL()},tembus(){return g.userData.c3.tembus()},condong(){const c=g.userData.c3,v=new THREE.Vector3(0,0,1);g.updateMatrixWorld(true);return v.transformDirection(c.head.matrixWorld).y},ukur(){const c=g.userData.c3,v=new THREE.Vector3(),o=[];g.updateMatrixWorld(true);for(const n of [c.arms[0].hand,c.arms[1].hand,c.arms[0].el,c.arms[1].el,c.legs[0].sh,c.legs[1].sh,c.legs[0].ft,c.legs[1].ft,c.head]){if(!n)continue;n.getWorldPosition(v);o.push(v.x,v.y,v.z)}return o}};
 }
 </script></body></html>`;
 fs.mkdirSync(path.join(ROOT, 'dist'), { recursive: true });

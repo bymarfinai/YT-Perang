@@ -166,3 +166,23 @@ dan tengkorak di grup sendiri (`C.tk`) yang meregang sedikit saat mulut terbuka 
 ## Kepala halus (TOKOH_V2)
 
 Kepala, telinga, hidung dan leher memakai satu bahan kulit lembut (matcap bergradasi halus), bukan lagi bola dua-warna yang ditempeli bidang wajah terang. Kanvas wajah kini transparan dan hanya berisi fitur (mata, alis, mulut, kumis, kacamata), jadi tidak ada lagi belahan gelap/terang maupun garis sambungan di tengah kepala. Kelopak mata pada kanvas transparan dihapus (`destination-out`) alih-alih ditimpa warna kulit. Badan lama tidak berubah.
+
+## Tangan menggenggam (TOKOH_V2)
+
+Tangan badan baru punya telapak, tiga jari menyatu, telunjuk (masing-masing dua ruas) dan jempol. Bentuk dari adegan/klip (`handL`/`handR`): `open`, `mitt` (santai, bawaan), `fist`, `point`, `baton`/`brush`/`camera` (melingkari gagang). Perpindahan bentuk dihaluskan (±0,2 dtk).
+
+Memegang benda:
+
+```js
+pegang(tokoh, 0, tongkat, { r: 6, titik: [0, .22, 0] });                                  // satu tangan: benda ikut pergelangan
+pegang(tokoh, 0, senapan, { r: 10, titik: [0, -.02, 0], titik2: [0, .3, 0], atas: [0, 0, 1] });   // dua tangan
+lepas(tokoh, 0);
+```
+
+- `side` 0 = tangan kiri layar, 1 = kanan layar. `titik`/`titik2`/`sumbu`/`atas` di ruang benda (meter); `r` = jari-jari gagang dalam px tokoh, menentukan seberapa rapat jari menutup.
+- `titik2`: benda membentang di antara kedua tangan; tangan kedua ditarik ke titiknya dengan IK dua ruas (bahu + siku), pergelangan kedua tangan diputar sejajar gagang.
+- `arah: [x,y,z]` (ruang tokoh) memaksa arah gagang tetap, mis. tongkat tegak.
+- `c3.ukurPegang()` → selisih titik genggam ↔ titik pegang benda (px). Diukur di 95 klip mocap @96 Hz: tidak pernah > 3 px, dan tidak menambah loncatan dibanding tangan kosong.
+- Benda yang dipegang diberi `userData.held = true` sehingga ikut diperiksa `qa-tembus`.
+
+Galeri: pilihan **Pegang** (tongkat / senapan) dan **Jarak → Dekat tangan**.

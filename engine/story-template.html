@@ -743,6 +743,9 @@ function fxPool(n=50){const soft=!!(CINE&&CINE.softFx);const P=[...Array(n)].map
 /* karakter 3D (versi C): char3D(look,h) dipakai seperti charCard; putC otomatis meneruskan ke putC3 */
 function char3D(look,hMeters,o={}){const C=YTChars3D.make(THREE,look,hMeters,{hull:true,...o});C.seed=((window.__c3n=(window.__c3n||0)+1)*2.39)%11.2;C.root.name='char3d:'+look;C.root.userData.c3=C;C.root.userData.look=look;C.root.userData.h3=hMeters;C.root.userData.o3=o;C.root.userData.isChar=1;C.track=YTChars3D.tracker(.52*hMeters/1.9);return C.root}
 function handPos(g,side,v){return g.userData.c3.handPos(side,v)}  // side 0 = kiri layar, 1 = kanan layar
+/* TOKOH_V2: pegang(g,side,benda,{r,titik,sumbu,titik2,atas,arah}) → benda benar-benar di dalam genggaman (jari melingkari gagang); titik2 = tangan satunya ikut memegang (IK). lepas(g,side) melepas. */
+function pegang(g,side,benda,o){const c=g.userData.c3;if(c.pegang)c.pegang(side,benda,o);return g}
+function lepas(g,side){const c=g.userData.c3;if(c.lepas)c.lepas(side);return g}
 function putC3(g,x,z,st,t,y,noShadow){const C=g.userData.c3;g.visible=true;g.position.set(x,y??0,z);const m=(C._mt===t&&C._mx===x&&C._mz===z)?C._m:(C._mt=t,C._mx=x,C._mz=z,C._m=C.track(x,z,t)),camY=Math.atan2(camera.position.x-x,camera.position.z-z);
   let face=camY+(st&&st.look?st.look*.45:0);if(st&&st.face!==undefined)face=st.face;let d=m.dir-face;d=Math.atan2(Math.sin(d),Math.cos(d));const yaw=face+Math.max(-.62,Math.min(.62,d))*Math.min(1,(window.GERAK_CC?Math.min(1,m.v/1.15):m.vv)*1.4);g.rotation.y=yaw;
   if(!y&&!noShadow)shadowAt(x,z);const s2={...(st||{}),blink:(st&&st.blink)??blinkAt(t+x)};delete s2.step;delete s2.bob;
