@@ -1,4 +1,4 @@
-name: Temporary 037 strict asset build 
+name: Temporary 037 strict asset build revision 2 
 on:
   push:
     branches: ['chatgpt/eps037-woyla-assets']
@@ -22,6 +22,8 @@ jobs:
           set -euo pipefail
           node --check tools/forma/kit-woyla-037.mjs
           node --check motion/pustaka/uji-woyla-037.js
+          node tools/forma/kit-woyla-037.mjs
+          while IFS= read -r k; do git add "assets/forma/src/$k.forma"; done < motion/pustaka/glb-woyla-037.txt
           node tools/forma/kit-woyla-037.mjs
           git diff --exit-code -- assets/forma/src
           keys=$(paste -sd, motion/pustaka/glb-woyla-037.txt)

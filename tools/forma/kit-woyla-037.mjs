@@ -49,10 +49,11 @@ function models(){
   for(const s of [-1,1]){
    for(let j=0;j<13;j++)box('painted_window','dark',s*.035,-.118+j*.018,.202,.003,.008,.009,.001);
    rod('stripe','blue',[s*.036,-.13,.187],[s*.036,.12,.187],.004);
-   box('cockpit_mark','dark',s*.024,-.199,.207,.013,.026,.009,.002);
+   box('cockpit_mark','dark',s*.016,-.195,.207,.010,.022,.007,.002);
    const wing=[[s*.027,-.045],[s*.20,.058],[s*.20,.092],[s*.16,.093],[s*.032,.045]];
    part('wing','extrude2d('+pts(wing)+',z0=.176,z1=.186) | bevel(sharp,.0015)','white');
    part('tailplane','extrude2d('+pts([[s*.015,.156],[s*.083,.201],[s*.080,.219],[s*.015,.201]])+',z0=.185,z1=.191)','blue');
+   box('display_pod_join','white',s*.085,.024,.171,.014,.034,.026,.003);
    sphere('engine_pod','white',s*.085,.024,.152,.016,.041,.016);
    cyl('pod_trim','chrome',s*.085,-.009,.152,.014,.006,24,'y');
    cyl('pod_face','dark',s*.085,-.013,.152,.009,.003,24,'y');
@@ -79,9 +80,9 @@ function models(){
   for(const x of [-.14,0,.14])box('seam','blue',x,-.015,.545,.008,.38,.008,.001);
   part('back_shell','box(.46,.10,.68) | bevel(sharp,.035) | rot(-9,0,0) | move(0,.245,.81)','cream');
   part('back_pad','box(.414,.09,.61) | bevel(sharp,.032) | rot(-9,0,0) | move(0,.18,.81)','cloth');
-  part('head_pad','box(.37,.055,.17) | bevel(sharp,.023) | rot(-9,0,0) | move(0,.10,1.04)','pale');
-  box('rear_pocket','blue',0,.307,.64,.32,.045,.18,.015);
-  box('pocket_edge','cream',0,.335,.725,.34,.018,.023,.004);
+  part('head_pad','box(.37,.055,.17) | bevel(sharp,.023) | rot(-9,0,0) | move(0,.155,1.04)','pale');
+  box('rear_pocket','blue',0,.28,.64,.32,.045,.18,.015);
+  box('pocket_edge','cream',0,.307,.725,.34,.018,.023,.004);
   box('hinge_cap','chrome',-.23,.19,.49,.025,.09,.09,.014);
   box('hinge_cap','chrome',.23,.19,.49,.025,.09,.09,.014);
   end('perabot-kursi-penumpang-retro');
