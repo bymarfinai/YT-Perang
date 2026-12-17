@@ -7,7 +7,7 @@
 | perabot-terminal-crt-retro | 0.00000 | 7 | 16312 | — |
 | barang-lampu-peringatan-merah-retro | 0.00000 | 4 | 35604 | lamps |
 | barang-kandang-anjing-kayu | 0.00000 | 4 | 3804 | — |
-| barang-rantai-longgar | -0.00069 | 2 | 41088 | — |
+| barang-rantai-longgar | -0.00182 | 2 | 70656 | — |
 | barang-papan-awas-anjing | 0.00000 | 5 | 1588 | — |
 | barang-koran-sejarah-1993 | 0.00000 | 3 | 1324 | — |
 
