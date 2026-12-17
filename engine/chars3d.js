@@ -321,16 +321,18 @@
         // st.diam   = nama klip diam pilihan ('lihat-sekeliling', 'menunggu', …) → menggantikan lapisan diam bawaan saat tokoh berhenti
         const cs = G.siklus && L[G.siklus] && L[G.siklus].panjang > .02 ? L[G.siklus] : null, cd0 = G.diam && L[G.diam] ? L[G.diam] : null;
         // siklus pilihan: bobotnya diukur terhadap kecepatan asli klip itu (merangkak/mengendap/menyeret memang lambat → jangan tercampur pose berdiri)
-        if (cs) wW = smooth((v / (cs.panjang * C.skala * 24 / cs.f.length) - .08) / .3);
-        if (wW > 0 && cs) Kw = cycAt(cs, j / (cs.panjang * C.skala));
+        const Ak = cs && C.akar ? C.akar(cs) : null, Lc = cs ? (Ak && Ak.L > .02 ? Ak.L : cs.panjang * C.skala) : 1;   // panjang siklus efektif = langkah tokoh sendiri (bukan langkah mocap × skala)
+        if (cs) wW = smooth((v / (Lc * 24 / cs.f.length) - .08) / .3);
+        if (wW > 0 && cs) Kw = cycAt(cs, j / Lc);
         else if (wW > 0) { Kw = cycAt(L.jalan, j / (L.jalan.panjang * C.skala)); if (cF > 0) Kw = mixK(Kw, cycAt(L.jalanCepat, j / (L.jalanCepat.panjang * C.skala)), cF);
           const cL = L.lari ? smooth((vXB - 3.1) / .5) : 0; if (cL > 0) Kw = mixK(Kw, cycAt(L.lari, j / (L.lari.panjang * C.skala)), cL); }   // > ±3,1 m/s X Bot (tokoh kaki pendek: ±1,3 m/s dunia) → lari kecil (badan condong, lengan menekuk)
         const Kd = cd0 ? loopAt(cd0, t + (G.seed || 0)) : L.diam ? loopAt(L.diam, t + (G.seed || 0)) : null;
         K = Kw && Kd ? mixK(Kd, Kw, wW) : (Kw || Kd);
         if (K && ((cs && cs.kepala === 'asli' && wW > .5) || (cd0 && cd0.kepala === 'asli' && wW <= .5))) K.kepAsli = 1;
-        if (K) { const de = wW > .5 ? cs : cd0; if (de) { K.expr = exprAt(de, wW > .5 ? (((j / (cs.panjang * C.skala)) % 1) + 1) % 1 : ((t * 24 / de.f.length) % 1 + 1) % 1); K.bicara = de.bicara; } }
+        if (K) { const de = wW > .5 ? cs : cd0; if (de) { K.expr = exprAt(de, wW > .5 ? (((j / Lc) % 1) + 1) % 1 : ((t * 24 / de.f.length) % 1 + 1) % 1); K.bicara = de.bicara; } }
         const restA = a => !a || (a[0] < .55 && a[1] < .6), rest = restA(st.armL) && restA(st.armR) && !st.fwdL && !st.fwdR;
         armsFromK = rest && (cd0 || wW > .02) ? (cd0 ? 1 : wW) : 0;
+        if (K && Ak && Ak.L > .02 && wW > 0) { const r = Ak.res(j / Lc * cs.f.length); K = { ...K, x: r[0] * wW / C.skala, z: r[1] * wW / C.skala }; }
         if (K) K = { ...K, bob: K.bob - q * .022 / C.skala, kR_kn: K.kR_kn + q * .26, kL_kn: K.kL_kn + q * .26 };
       }
       if (K) {
@@ -553,6 +555,34 @@
         } else { const ax = g.arah ? hD_.copy(g.arah).applyQuaternion(qDunia(C.root, hQa_)).normalize() : null; if (ax) sejajar(A, ax);
           qDunia(A.hand, hQo_); hZ_.set(0, 0, 1).applyQuaternion(hQo_); hQa_.setFromUnitVectors(g.sumbu, hZ_.applyQuaternion(hQb_.copy(hQo_).invert())); hQo_.multiply(hQa_); titikGenggam(A, hP1_); tempel(obj, hP1_, hQo_); g.galat = 0; } });
     };
+    /* akar dari tapak (TOKOH_V2): proporsi kaki tokoh ≠ sumber mocap, jadi akar mocap × skala membuat kaki tumpu meluncur (jalan: badan 0,85 m/s, kaki hanya 0,63 m/s).
+       Di sini perpindahan akar tiap frame diturunkan dari kaki tokoh sendiri: selama satu kaki menapak, akar bergerak persis sebesar kaki itu berayun ke belakang → tapak diam di lantai.
+       Saat melayang (lari/lompat) dipakai akar mocap × nisbah langkah klip itu. Badan rebah (merangkak, guling) tetap akar mocap.
+       C.akar(data) → { at(frame) → [x, z] meter (klip sekali/diam), L = panjang siklus efektif, T = vektor tempuh per siklus, res(frame) → sisa gerak dalam siklus } */
+    C._akar = new WeakMap();
+    C.akar = data => { if (!V2 || !data || !data.f) return null; let A = C._akar.get(data); if (A !== undefined) return A;
+      const n = data.f.length, sik = data.jenis === 'siklus', fps = data.fps || 24, Fk = clip(data), sk = C.skala, ar = data.arah || [0, 0];
+      const Ks = data.f.map((_, f) => sik ? cycAt(data, f / n) : Fk(f / fps));
+      const an = Ks.map(K => { C.hip.position.set(0, yUp(HIP) + K.bob * sk / S, 0); C.hip.rotation.set(K.hipX || 0, K.hipY, K.hipZ); C.hip.updateMatrix(); const yw = sik ? 0 : K.yaw || 0, cy = Math.cos(yw), sy = Math.sin(yw);
+        return [[K.kR_th, K.kR_ab, K.kR_kn, K.kR_ft, K.kR_tw], [K.kL_th, K.kL_ab, K.kL_kn, K.kL_ft, K.kL_tw]].map(([th, ab, kn, ft, tw], i) => { const l = C.legs[i]; l.th.rotation.set(th, tw || 0, ab); l.sh.rotation.x = kn; l.ft.rotation.x = ft; l.th.updateMatrix(); l.sh.updateMatrix(); l.ft.updateMatrix();
+          _V3.set(0, 0, 0).applyMatrix4(_M4.multiplyMatrices(C.hip.matrix, l.th.matrix).multiply(l.sh.matrix).multiply(l.ft.matrix)); const x = _V3.x * S, z = _V3.z * S; return [x * cy + z * sy, _V3.y * S, -x * sy + z * cy]; }); });
+      const mr = Ks.map((K, f) => sik ? [(K.x + ar[0] * f / n) * sk, (K.z + ar[1] * f / n) * sk] : [K.x * sk, K.z * sk]);
+      const ym = [0, 1].map(i => Math.min(...an.map(a => a[i][1]))), tegak = Ks.map(K => Math.abs(K.torX || 0) < 1.05 && K.bob * sk > -1.5 * legLen * S);
+      const N = sik ? n : n - 1, D = [], kon = []; let sF = 0, sM = 0;
+      // satu kaki tumpu, dipertahankan sampai ia terangkat (kaki ayun yang datang rendah tapi masih bergerak tidak dihitung menapak)
+      const rendah = (f, i) => an[f][i][1] < ym[i] + .03; let tp = an[0][0][1] - ym[0] <= an[0][1][1] - ym[1] ? 0 : 1; const TP = [];
+      for (let ps = 0; ps < (sik ? 2 : 1); ps++) for (let f = 0; f < N; f++) { const g = (f + 1) % n; if (!(rendah(f, tp) && rendah(g, tp))) { const o = 1 - tp; tp = rendah(f, o) && rendah(g, o) ? o : (an[f][o][1] - ym[o] < an[f][tp][1] - ym[tp] ? o : tp); } TP[f] = rendah(f, tp) && rendah(g, tp) ? tp : -1; }
+      for (let f = 0; f < N; f++) { const g = (f + 1) % n, dm = [mr[g][0] - mr[f][0] + (sik && g === 0 ? ar[0] * sk : 0), mr[g][1] - mr[f][1] + (sik && g === 0 ? ar[1] * sk : 0)]; let dx = 0, dz = 0, c = 0;
+        if (tegak[f] && tegak[g] && TP[f] >= 0) { const i = TP[f]; dx -= an[g][i][0] - an[f][i][0]; dz -= an[g][i][2] - an[f][i][2]; c++; }
+        if (c) { const lm = Math.hypot(dm[0], dm[1]); if (lm > 1e-4) { sF += (dx * dm[0] + dz * dm[1]) / lm; sM += lm; } D.push([dx, dz]); kon.push(1); } else { D.push(dm); kon.push(0); } }
+      const rho = sM > .05 ? clamp(sF / sM, .5, 1.3) : 1; for (let f = 0; f < N; f++) if (!kon[f]) { D[f][0] *= rho; D[f][1] *= rho; }
+      for (let it = 0; it < 2; it++) { const o = D.map(d => d.slice()); for (let f = 0; f < N; f++) { const a = sik ? (f + N - 1) % N : Math.max(0, f - 1), b = sik ? (f + 1) % N : Math.min(N - 1, f + 1); D[f] = [(o[a][0] + 2 * o[f][0] + o[b][0]) / 4, (o[a][1] + 2 * o[f][1] + o[b][1]) / 4]; } }
+      const cum = [[sik ? 0 : mr[0][0], sik ? 0 : mr[0][1]]]; for (let f = 0; f < N; f++) cum.push([cum[f][0] + D[f][0], cum[f][1] + D[f][1]]);
+      if (data.jenis === 'diam') { const ex = cum[N][0] - cum[0][0] - (mr[N][0] - mr[0][0]), ez = cum[N][1] - cum[0][1] - (mr[N][1] - mr[0][1]); for (let f = 0; f <= N; f++) { cum[f][0] -= ex * f / N; cum[f][1] -= ez * f / N; } }
+      const T = sik ? cum[N] : [0, 0], L = Math.hypot(T[0], T[1]);
+      const at = u => { if (sik) u = ((u % n) + n) % n; else u = clamp(u, 0, N); const i = Math.min(N - 1, Math.floor(u)), k = u - i, pt = j => sik ? (j < 0 ? [cum[j + N][0] - T[0], cum[j + N][1] - T[1]] : j > N ? [cum[j - N][0] + T[0], cum[j - N][1] + T[1]] : cum[j]) : cum[Math.max(0, Math.min(N, j))];
+        const a = pt(i - 1), b = cum[i], c = cum[i + 1], d = pt(i + 2), cr = q => { const m0 = (c[q] - a[q]) / 2, m1 = (d[q] - b[q]) / 2, k2 = k * k, k3 = k2 * k; return (2 * k3 - 3 * k2 + 1) * b[q] + (k3 - 2 * k2 + k) * m0 + (-2 * k3 + 3 * k2) * c[q] + (k3 - k2) * m1; }; return [cr(0), cr(1)]; };
+      A = { at, T, L, rho, res: u => { u = ((u % n) + n) % n; const p = at(u); return [p[0] - T[0] * u / n, p[1] - T[1] * u / n]; } }; C._akar.set(data, A); return A; };
     C.handPos = (i, v) => C.arms[i].hand.getWorldPosition(v || new THREE.Vector3());
     C.skala = 2 * legLen * S / XB_LEG;                                 // meter tokoh per meter X Bot (klip CozyClay)
     C.setLayer = n => meshes.forEach(o => o.layers.set(n));

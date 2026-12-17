@@ -15,7 +15,7 @@ if (a < 0 || b < a) throw new Error('blok tokoh 3D tidak ditemukan di story-temp
 const lib = {}, info = {};
 for (const f of fs.readdirSync(DLIB).sort()) { if (!f.endsWith('.json')) continue; const n = f.slice(0, -5), d = JSON.parse(fs.readFileSync(path.join(DLIB, f), 'utf8'));
   let s = {}; try { s = JSON.parse(fs.readFileSync(path.join(DSRC, f), 'utf8')); } catch {}
-  info[n] = { m: d.jenis === 'siklus' && d.arah && d.arah[1] > .6 * d.panjang ? d.panjang : 0, k: s.kelompok || 'lain', c: s.catatan || '', s: (s.sumber || d.sumber || '').replace(/^.*klip /, 'CMU '), j: d.jenis, d: +((d.f.length - (d.jenis === 'sekali' ? 1 : 0)) / (d.fps || 24)).toFixed(4) };
+  info[n] = { m: d.jenis === 'siklus' && d.arah && d.panjang > .3 ? d.panjang : 0, k: s.kelompok || 'lain', c: s.catatan || '', s: (s.sumber || d.sumber || '').replace(/^.*klip /, 'CMU '), j: d.jenis, d: +((d.f.length - (d.jenis === 'sekali' ? 1 : 0)) / (d.fps || 24)).toFixed(4) };
   delete d.sumber; delete d.kolom_; lib[n] = d; }
 // klip dasar (jalan, diam) ikut dimuat: engine memakainya sebagai lapisan diam & syarat jalur gerak; tidak tampil di rak
 const DBASE = path.join(ROOT, 'assets/gerak'), dasar = {}, TAMPIL = ['tiarap', 'jongkok', 'duduk', 'hormat', 'angkat', 'gali', 'lempar', 'tertawa'];
@@ -113,7 +113,7 @@ function draw(){const i=INFO[cur],kl=i.b||cur,SS=sikapKini(i);pgA=i.b?2:pg;Objec
   const L=bd===2?[[tokoh(look,0),-.85],[tokoh(look,1),.85]]:[[tokoh(look,bd),0]];
   for(const [o,ox] of L){g=o;
   // siklus maju: tokoh benar-benar berjalan lewat putC3 + st.siklus (fase dari jarak tempuh), pada kecepatan asli klip
-  if(i.m){const v=i.m*g.userData.c3.skala/i.d;putC3(g,ox*Math.cos(az),-2.5+v*T-ox*Math.sin(az),{siklus:kl,face:0,...(ox>=0?SS:{})},T,0,true)}
+  if(i.m){const c3=g.userData.c3,D=GERAK_LIB[kl],A=c3.akar&&c3.akar(D),V=A&&A.L>.02?[A.T[0]/i.d,A.T[1]/i.d]:[D.arah[0]*c3.skala/i.d,D.arah[1]*c3.skala/i.d];putC3(g,ox*Math.cos(az)+V[0]*T,V[1]*T-ox*Math.sin(az),{siklus:kl,face:0,...(ox>=0?SS:{})},T,0,true)}
   else putKlip(g,kl,0,ox*Math.cos(az),-ox*Math.sin(az),{face:0,...(ox>=0?SS:{})},i.j==='sekali'?Math.min(t,i.d):T,0,0);}
   if(BENDA[2]){const c=tokoh(look,1).userData.c3;BENDA[2].userData.api.visible=pgA===2&&String(SS.sikap||'').startsWith('tembak')&&c.tembakFase<.05}
   const p={x:L.reduce((a,[o])=>a+o.position.x,0)/L.length,z:L.reduce((a,[o])=>a+o.position.z,0)/L.length},k=.12;cx+=(p.x-cx)*k;cz+=(p.z-cz)*k;if(T<.05){cx=p.x;cz=p.z}

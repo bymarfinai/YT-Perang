@@ -207,3 +207,14 @@ Setelah `pegang(tokoh, 0, senapan, {titik, titik2, ...})`, isi `st.sikap` di `pu
 ## Saringan sumber mocap
 
 `bvh.mjs` kini merata-rata posisi sendi (segitiga ±5 frame sumber 120 Hz) sebelum diturunkan ke 24 fps, dan saringan sudut bawaan jadi dua lintasan (`halus: 2`). Hasil di 95 klip: percepatan rms titik badan turun 18%, jerk rms turun 7%; cek FK tetap lolos semua. Spek: `saring` (0 = mati), `halus`.
+
+## Akar dari tapak: kaki tidak meluncur (TOKOH_V2)
+
+Proporsi kaki tokoh beda dari sumber mocap, jadi akar mocap × skala membuat badan maju lebih cepat daripada langkahnya (jalan: badan 0,85 m/s, kaki tumpu hanya berayun 0,63 m/s → tokoh tampak meluncur). `c3.akar(data)` menurunkan perpindahan akar tiap frame dari kaki tokoh sendiri:
+
+- selama satu kaki menapak, akar bergerak persis sebesar kaki itu berayun ke belakang (satu kaki tumpu, dipertahankan sampai terangkat);
+- saat melayang (lari, lompat) dipakai akar mocap × nisbah langkah klip itu; badan rebah (merangkak, guling) tetap akar mocap;
+- siklus: panjang siklus efektif `L` menggantikan `panjang × skala` untuk fase, sisa gerak dalam siklus masuk ke posisi panggul; `putKlip` memakai `at(frame)` untuk klip sekali/diam;
+- siklus mundur/menyamping (`jalan-mundur`, `jalan-samping`): `putC3` memutar badan supaya arah langkah klip = arah gerak.
+
+Ukuran (kecepatan kaki tumpu saat menapak, 48 Hz): siklus 0,48 → 0,18 m/s; klip sekali 0,27 → 0,12 m/s; klip di tempat 0,07 → 0,04 m/s. Kaki tumpu tunggal saat berjalan ±0,03 m/s; sisanya di pergantian kaki dan saat mendarat dari lari/lompat. Lonjakan gerak tidak bertambah (505 vs 512).
