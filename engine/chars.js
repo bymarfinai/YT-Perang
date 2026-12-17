@@ -208,7 +208,72 @@
     g.save(); p(); g.clip(); g.beginPath(); g.ellipse(cx + .62 * w, top + .5 * h, .14 * w, .6 * h, 0, 0, 7); g.restore();
   }
 
+  // ================= WAJAH PARAMETRIK (s.muka) =================
+  // Tiap ekspresi = sekumpulan angka, jadi dua ekspresi bisa dicampur bertahap (transisi halus) alih-alih ganti gambar seketika.
+  //   bi, bo   alis: turun-naik ujung dalam / luar (px)          buka   mata: 0 terpejam · 1 biasa · 2 terbelalak
+  //   lid,tilt kelopak atas: turun 0..1, miring                  lengk  lengkung mata terpejam: +1 ∩ (tertawa) · 0 kedip · −1 sedih
+  //   jepit    0..1 mata meringis (> <)                          pusing 0..1 spiral · air 0..1 air mata
+  //   mw       setengah lebar mulut · sudut: + senyum, − cemberut · mo bukaan (px) · gigi 0..1 gigi terkatup · ombak 0..1 · bulat 0..1
+  const MUKA = {
+    neutral: { bi: 0, bo: 0, buka: 1, lid: .25, tilt: 0, lengk: 0, jepit: 0, pusing: 0, air: 0, mw: 22, sudut: .8, mo: 0, gigi: 0, ombak: 0, bulat: 0 },
+    smirk: { bi: 4, bo: -6, lid: .5, tilt: -3, mw: 26, sudut: 1.1, mo: 9 }, grin: { bi: -4, bo: -6, lid: .3, mw: 34, sudut: 1.2, mo: 24 },
+    deadpan: { bi: 3, bo: 3, lid: .62, sudut: 0 }, shock: { bi: -16, bo: -12, buka: 2, lid: 0, mw: 12, sudut: 0, mo: 30, bulat: 1 },
+    worried: { bi: -12, bo: 4, lid: .2, tilt: 7, sudut: 0, ombak: 1 }, stern: { bi: 10, bo: -6, lid: .45, tilt: -8, sudut: -.55 },
+    wink: { bi: -2, bo: -8, lid: .45, mw: 26, sudut: 1.1, mo: 9 }, sad: { bi: -8, bo: 6, lid: .45, tilt: 8, sudut: -1 },
+    dizzy: { bi: -6, bo: -6, buka: 1, pusing: 1, sudut: 0, ombak: 1 },
+    tegang: { bi: 11, bo: -5, lid: .5, tilt: -9, mw: 27, sudut: -.15, mo: 17, gigi: 1 }, teriak: { bi: 13, bo: -8, lid: .42, tilt: -10, mw: 28, sudut: -.3, mo: 30 },
+    tawa: { bi: -6, bo: -10, buka: 0, lengk: 1, mw: 36, sudut: 1.2, mo: 32 }, tangis: { bi: -13, bo: 7, buka: 0, lengk: -1, air: 1, mw: 26, sudut: -1.5, mo: 15 },
+    sakit: { bi: 10, bo: -1, buka: 0, jepit: 1, mw: 27, sudut: -.15, mo: 17, gigi: 1 }, takut: { bi: -15, bo: 3, buka: 1.85, lid: 0, sudut: 0, ombak: 1 } };
+  for (const k in MUKA) MUKA[k] = { ...MUKA.neutral, ...MUKA[k] };
+  // campur dua ekspresi (k: 0 = a, 1 = b); tambahan: talk (bukaan mulut bicara)
+  function mukaMix(a, b, k) { const A = MUKA[a] || MUKA.neutral, B = MUKA[b] || MUKA.neutral, o = {}; for (const q in A) o[q] = A[q] + (B[q] - A[q]) * k; return o; }
+  function eyesP(g, cx, ey, w, s) {
+    const M = s.muka, dx = .2 * w, lk = (s.look || 0) * 5, cl01 = x => Math.max(0, Math.min(1, x));
+    const buka = s.blink && M.buka < 1.5 ? 0 : M.buka, lebar = cl01(buka - 1), tutup = cl01(1 - buka);
+    [-1, 1].forEach(k => { const ex = cx + k * dx; g.lineCap = 'round'; g.lineJoin = 'round';
+      const aSp = cl01(M.pusing), aJp = cl01(M.jepit) * (s.blink ? 0 : 1), aMata = (1 - aSp) * (1 - aJp);
+      if (aMata > .02) { g.save(); g.globalAlpha = aMata;
+        if (tutup < .6) {
+          if (lebar > .04) { g.beginPath(); g.arc(ex, ey, 8 + 9 * lebar, 0, 7); g.fillStyle = '#fff'; g.fill(); outline(g, 5); }
+          g.beginPath(); g.arc(ex + lk * (1 - .4 * lebar), ey + 3 - 2 * lebar, 7.5 - 3.6 * lebar, 0, 7); g.fillStyle = INK; g.fill();
+          const lid = M.lid + (1 - M.lid) * (tutup / .6), ly = ey - 12 + lid * 16, aL = 1 - cl01(lebar * 2.5);
+          if (aL > .02) { g.globalAlpha = aMata * aL;
+            g.beginPath(); g.moveTo(ex - 24, ly - 30); g.lineTo(ex + 24, ly - 30); g.lineTo(ex + 24, ly + k * M.tilt * .5); g.quadraticCurveTo(ex, ly - 3, ex - 24, ly - k * M.tilt * .5); g.closePath(); g.fillStyle = SKIN; g.fill();
+            g.beginPath(); g.moveTo(ex - 22, ly - k * M.tilt * .5); g.quadraticCurveTo(ex, ly - 4, ex + 22, ly + k * M.tilt * .5); g.lineWidth = 6.5; g.strokeStyle = INK; g.stroke(); }
+        } else {   // terpejam: garis kelopak melengkung (∩ tertawa … ∪ kedip/sedih)
+          const u = (tutup - .6) / .4, lg = M.lengk * u, pos = Math.max(0, lg), neg = Math.max(0, -lg);
+          const yE = ey + 4 + 2 * pos - 6 * neg, yC = ey + 9 * u * (1 - Math.max(0, M.lengk)) - 12 * pos + neg;
+          g.beginPath(); g.moveTo(ex - 19, yE + k * 3 * neg); g.quadraticCurveTo(ex, yC, ex + 19, yE - k * 3 * neg); g.lineWidth = 7; g.strokeStyle = INK; g.stroke(); }
+        g.restore(); }
+      if (aJp > .02) { g.save(); g.globalAlpha = aJp; g.lineWidth = 7; g.strokeStyle = INK; g.beginPath(); g.moveTo(ex + k * 17, ey - 9); g.lineTo(ex - k * 13, ey + 2); g.lineTo(ex + k * 17, ey + 12); g.stroke(); g.restore(); }
+      if (aSp > .02) { g.save(); g.globalAlpha = aSp; g.lineWidth = 5; g.strokeStyle = INK; g.beginPath(); for (let a = 0; a < 12; a += .3) { const r = a * 1.4; g.lineTo(ex + Math.cos(a) * r, ey + Math.sin(a) * r); } g.stroke(); g.restore(); }
+      if (M.air > .05) { const a = cl01(M.air), tx = ex + k * 8, ty = ey + 12; g.save(); g.globalAlpha = a; g.beginPath(); g.moveTo(tx, ty); g.quadraticCurveTo(tx + 8, ty + 18 * a, tx, ty + 24 * a); g.quadraticCurveTo(tx - 8, ty + 18 * a, tx, ty); g.closePath(); g.fillStyle = '#8fd0ee'; g.fill(); outline(g, 3.5); g.restore(); }
+    });
+  }
+  function browsP(g, cx, by, w, s) { const M = s.muka, dx = .2 * w; g.lineCap = 'round';
+    [-1, 1].forEach(k => { const ex = cx + k * dx; g.beginPath(); g.moveTo(ex - k * 17, by + M.bi); g.lineTo(ex + k * 19, by + M.bo);
+      if (s._browC) { g.lineWidth = 13; g.strokeStyle = INK; g.stroke(); g.lineWidth = 7; g.strokeStyle = s._browC; g.stroke(); } else { g.lineWidth = 9; g.strokeStyle = INK; g.stroke(); } }); }
+  function mouthP(g, mx, my, s) {
+    const M = s.muka, dark = '#2a161b', tongue = '#c9605d', cl01 = x => Math.max(0, Math.min(1, x));
+    const mo = M.mo + (s.talk || 0) * 16 * (1 - cl01(M.gigi)), mw = M.mw, sd = M.sudut, om = cl01(M.ombak);
+    const yE = my - (sd > 0 ? 3 : 8) * sd, yC = my + (sd > 0 ? 9 : 6) * sd, xL = mx - mw, xR = mx + mw + 2;
+    g.lineCap = 'round'; g.lineJoin = 'round';
+    if (om > .02 && mo < 4) { g.save(); g.globalAlpha = om; g.lineWidth = 7; g.strokeStyle = INK; g.beginPath(); g.moveTo(mx - 22, my + 3); for (let i = 0; i < 4; i++) g.quadraticCurveTo(mx - 16 + i * 11, my + (i % 2 ? -6 : 10), mx - 11 + i * 11, my + 3); g.stroke(); g.restore(); }
+    const aM = mo < 4 ? 1 - om : 1; if (aM < .02) return;
+    g.save(); g.globalAlpha = aM;
+    if (mo < 3) { g.lineWidth = 7; g.strokeStyle = INK; g.beginPath(); g.moveTo(xL, yE); g.quadraticCurveTo(mx + 1, yC, xR, yE - 1.5 * Math.max(0, sd)); g.stroke(); g.restore(); return; }
+    // terbuka: bibir atas agak datar (membulat untuk 'o'), bibir bawah menggantung sebesar bukaan
+    const yT = yE - 8 - M.bulat * 12 + Math.min(6, mo * .2) * (sd > 0 ? 1 : 0), dn = Math.min(40, mo * 1.25);
+    const p = () => { g.beginPath(); g.moveTo(xL, yE - 6); g.quadraticCurveTo(mx + 1, yT + (sd < -.8 ? -14 : 0), xR, yE - 8); g.bezierCurveTo(xR - 2 + M.bulat * 4, yE + dn, xL + 2 - M.bulat * 4, yE + dn + 2, xL, yE - 6); g.closePath(); };
+    const gg = cl01(M.gigi);
+    g.save(); p(); g.fillStyle = dark; g.fill(); g.clip();
+    if (gg < .98 && M.bulat < .5 && sd > -1) { g.fillStyle = '#fff'; g.fillRect(mx - mw - 8, yE - 26, mw * 2 + 20, 18 + Math.min(4, mo * .1)); if (mo > 16) { g.fillStyle = tongue; g.beginPath(); g.ellipse(mx + 1, yE + dn * .72, mw * .52, 9, 0, 0, 7); g.fill(); } }
+    if (gg > .02) { g.globalAlpha = aM * gg; g.fillStyle = '#fff'; g.fillRect(mx - 60, my - 50, 120, 120); g.strokeStyle = INK; g.lineWidth = 3; [-14, -1, 12].forEach(o => { g.beginPath(); g.moveTo(mx + o, my - 30); g.lineTo(mx + o, my + 40); g.stroke(); }); g.beginPath(); g.moveTo(mx - 50, yE + dn * .28); g.lineTo(mx + 50, yE + dn * .28); g.stroke(); }
+    g.restore(); p(); outline(g, 6); g.restore();
+  }
+
   function eyes(g, cx, ey, w, s) {
+    if (s.muka) return eyesP(g, cx, ey, w, s);
     const dx = .2 * w, lk = (s.look || 0) * 5;
     const E = s.expr;
     if (s.blink && E !== 'shock') { g.lineWidth = 7; g.strokeStyle = INK; [-1, 1].forEach(k => { g.beginPath(); g.moveTo(cx + k * dx - 20, ey + 2); g.quadraticCurveTo(cx + k * dx, ey + 9, cx + k * dx + 20, ey + 2); g.stroke(); }); return; }
@@ -239,6 +304,7 @@
   }
 
   function brows(g, cx, by, w, s) {
+    if (s.muka) return browsP(g, cx, by, w, s);
     const dx = .2 * w;
     // [inner y offset, outer y offset]
     const B = { neutral: [0, 0], smirk: [4, -6], grin: [-4, -6], deadpan: [3, 3], shock: [-16, -12], worried: [-12, 4], stern: [10, -6], wink: [-2, -8], sad: [-8, 6], dizzy: [-6, -6],
@@ -253,6 +319,7 @@
   }
 
   function mouth(g, mx, my, s) {
+    if (s.muka) return mouthP(g, mx, my, s);
     const dark = '#2a161b', tongue = '#c9605d';
     let E = s.expr; const talk = s.talk || 0;
     const toothy = (path) => { g.save(); path(); g.fillStyle = dark; g.fill(); g.clip(); g.fillStyle = '#fff'; g.fillRect(mx - 60, my - 40, 120, 40 + 0); g.restore(); };
@@ -1002,5 +1069,5 @@
     g.restore();
   }
 
-  root.YTChars = { drawEmu, drawEmuV1, drawPigeonV1, drawBear, drawBearV1, drawPigeon, drawChicken, drawChickenV1, drawChar, LOOKS, INK, W: 560, H: 840 };
+  root.YTChars = { drawEmu, drawEmuV1, drawPigeonV1, drawBear, drawBearV1, drawPigeon, drawChicken, drawChickenV1, drawChar, LOOKS, INK, W: 560, H: 840, MUKA, mukaMix };
 })(typeof window !== 'undefined' ? window : globalThis);

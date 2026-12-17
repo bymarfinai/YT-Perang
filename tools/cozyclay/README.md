@@ -147,3 +147,13 @@ Tiap spec mocap punya `ekspresi`: satu nama (`"tegang"`) atau garis waktu `[[bag
 Engine memakainya **hanya kalau adegan tidak mengisi `st.expr` / `st.talk` sendiri**; ekspresi dari adegan selalu menang.
 
 Ekspresi aksi baru di `engine/chars.js` (selain 10 yang lama): `tegang` (mengejan, gigi terkatup), `teriak`, `tawa`, `tangis`, `sakit`, `takut`.
+
+### Wajah halus (parametrik)
+
+Ekspresi bawaan klip digambar lewat wajah parametrik (`YTChars.MUKA` di `engine/chars.js`): tiap ekspresi = angka
+(alis, bukaan mata, kelopak, lengkung mata terpejam, lebar/sudut/bukaan mulut, gigi, air mata, …). Engine mengejar ekspresi tujuan
+dalam ±0,25 dtk, jadi pergantian ekspresi bertahap; mulut dan alis ikut bergetar halus saat mengejan/berteriak/tertawa.
+Hanya dipakai untuk wajah yang digerakkan klip. Adegan yang mengisi `st.expr` sendiri tetap memakai gambar wajah lama.
+
+Siklus pilihan (`st.siklus`) kini dibobot terhadap kecepatan asli klipnya, jadi klip lambat (merangkak, mengendap, menyeret)
+tidak lagi tercampur pose berdiri.

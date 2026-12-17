@@ -253,7 +253,7 @@
     const noHat = { ...L, hat: null };
     let faceKey = '', bodyKey = '';
     function paint(st) {
-      const fk = JSON.stringify([st.expr, st.talk, st.blink, st.look]);
+      const fk = JSON.stringify([st.expr, st.talk, st.blink, st.look, st.muka]);
       if (fk !== faceKey) { faceKey = fk; const g = C.faceCv.getContext('2d'); g.setTransform(2, 0, 0, 2, -FX0 * 2, -FY0 * 2); g.fillStyle = '#f6f3ec'; g.fillRect(0, 0, 560, 840); YC.drawChar(g, noHat, { ...st, part: 'head', sub: ['base', 'face'] }); C.faceTx.needsUpdate = true; }
       const bk = JSON.stringify([st.wind, st.breath]);
       if (bk !== bodyKey) { bodyKey = bk; const g = C.bodyCv.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, BW * 2, BH * 2); g.setTransform(2, 0, 0, 2, -BX0 * 2, -BY0 * 2); YC.drawChar(g, L, { ...st, part: 'body' }); C.bodyTx.needsUpdate = true; }
@@ -288,11 +288,13 @@
       let K = m.clip, armsFromK = !!K;
       if (!K && m.gerak && LIB().jalan) {
         const G = m.gerak, L = LIB(), v = G.v || 0, vXB = v / C.skala, j = G.jarak || 0;
-        const wW = smooth((v - .04) / .3), cF = L.jalanCepat ? smooth((vXB - 1.25) / .4) : 0;
+        let wW = smooth((v - .04) / .3); const cF = L.jalanCepat ? smooth((vXB - 1.25) / .4) : 0;
         let Kw = null;
         // st.siklus = nama siklus pilihan dari pustaka (mocap: 'sprint', 'baris', 'mengendap', 'pincang', …) → menggantikan jalan bawaan, fase tetap dari jarak tempuh
         // st.diam   = nama klip diam pilihan ('lihat-sekeliling', 'menunggu', …) → menggantikan lapisan diam bawaan saat tokoh berhenti
         const cs = G.siklus && L[G.siklus] && L[G.siklus].panjang > .02 ? L[G.siklus] : null, cd0 = G.diam && L[G.diam] ? L[G.diam] : null;
+        // siklus pilihan: bobotnya diukur terhadap kecepatan asli klip itu (merangkak/mengendap/menyeret memang lambat → jangan tercampur pose berdiri)
+        if (cs) wW = smooth((v / (cs.panjang * C.skala * 24 / cs.f.length) - .08) / .3);
         if (wW > 0 && cs) Kw = cycAt(cs, j / (cs.panjang * C.skala));
         else if (wW > 0) { Kw = cycAt(L.jalan, j / (L.jalan.panjang * C.skala)); if (cF > 0) Kw = mixK(Kw, cycAt(L.jalanCepat, j / (L.jalanCepat.panjang * C.skala)), cF);
           const cL = L.lari ? smooth((vXB - 3.1) / .5) : 0; if (cL > 0) Kw = mixK(Kw, cycAt(L.lari, j / (L.lari.panjang * C.skala)), cL); }   // > ±3,1 m/s X Bot (tokoh kaki pendek: ±1,3 m/s dunia) → lari kecil (badan condong, lengan menekuk)
@@ -365,7 +367,12 @@
       const wind = (st.wind || 0) - vv * 1.2 + Math.sin(2 * ph - 1.0) * .35 * vv + Math.sin(t * 2.3) * .18 * idle + q * .6;
       // wajah mengikuti klip kalau adegan tidak menentukan ekspresi/bicara sendiri
       const eK = K && st.expr === undefined ? K.expr : undefined, bK = K && K.bicara && st.talk === undefined ? +(Math.max(0, Math.sin(t * 9.5) * .6 + Math.sin(t * 5.3) * .4) * .9).toFixed(1) : undefined;
-      paint({ ...st, ...(eK ? { expr: eK } : null), ...(bK !== undefined ? { talk: bK } : null), wind: +wind.toFixed(1) });
+      // wajah halus: angka-angka wajah mengejar ekspresi tujuan (±0,25 dtk), plus sedikit "hidup" (alis & mulut ikut tenaga gerak). Lompat waktu → langsung pas.
+      let muka; if (eK && YC.MUKA) { const T = YC.MUKA[eK] || YC.MUKA.neutral, W = C._muka, dt = W ? t - W.t : 9;
+        if (!W || dt < 0 || dt > .4) C._muka = { t, p: { ...T } }; else { const k = 1 - Math.exp(-dt * 11); for (const q in T) W.p[q] += (T[q] - W.p[q]) * k; W.t = t; }
+        const P = C._muka.p, nf = Math.sin(t * 7.3) * .5 + Math.sin(t * 3.1) * .5, kuat = Math.min(1, (P.gigi || 0) + P.mo / 40);   // napas/tenaga: mulut & alis bergetar halus saat mengejan/berteriak/tertawa
+        muka = {}; for (const q in P) muka[q] = Math.round(P[q] * 20) / 20; muka.mo = Math.round((P.mo * (1 + .12 * nf * kuat)) * 2) / 2; muka.bi = Math.round(P.bi + nf * 1.2 * kuat); } else C._muka = null;
+      paint({ ...st, ...(eK ? { expr: eK } : null), ...(muka ? { muka } : null), ...(bK !== undefined ? { talk: bK } : null), wind: +wind.toFixed(1) });
     };
     // ---- badan sebagai volume (ruang panggul, px): alat ukur tembus (C.tembus) & penjaga lengan/lutut (TOKOH_V2, klip gerak) ----
     const PR0 = [[92, h0], [90, h0 + (hS - h0) * .3], [85, h0 + (hS - h0) * .62], [80, hS - 40], [74, hS], [50, hTop - 4], [1, hTop]];
