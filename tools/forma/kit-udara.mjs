@@ -436,6 +436,7 @@ function ekranoplan() {
 }
 
 export const PENUMPANG_POROS = Object.fromEntries([-11.2, -5.3, 5.3, 11.2].map((x, i) => ['prop' + (i + 1), [x, +(2.1 + Math.abs(x) * Math.tan(5 * Math.PI / 180) + .05).toFixed(3), 5.85]]));   // koordinat engine (y atas, +z depan)
+export { badan, sayap, sirip, sepanjangY, foil, supEl, kulit, cincin, tempel, bingkai, roda };
 export const UDARA = { heli, 'jet-siluman': jetSiluman, 'jet-intai': jetIntai, 'jet-hitam': jetHitam, 'jet-tanker': jetTanker, 'pesawat-penumpang': pesawatPenumpang, 'bom-luncur': bomLuncur, ekranoplan };
 
 if (import.meta.url === `file://${process.argv[1]}`) {

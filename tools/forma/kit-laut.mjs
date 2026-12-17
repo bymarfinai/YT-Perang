@@ -520,6 +520,7 @@ function kapalRoro() {
   return L;
 }
 
+export { lambung, tepi, polyTube, pagar, tangga, sekoci, smooth };
 export const LAUT = { 'kapal-patroli': kapalPatroli, 'kapal-tambang': kapalTambang, capit, torpedo, periskop, 'kapal-es': kapalEs, 'prototipe-es': prototipeEs, 'derek-pelabuhan': derekPelabuhan, 'kapal-roro': kapalRoro };
 
 if (import.meta.url === `file://${process.argv[1]}`) {
