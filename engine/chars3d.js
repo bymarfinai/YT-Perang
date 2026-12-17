@@ -462,8 +462,11 @@
     const BENTUK = { open: { c: .05, i: .03, j: 0 }, mitt: { c: .4, i: .3, j: .35 }, fist: { c: 1, i: 1, j: 1 }, point: { c: 1, i: 0, j: 1 }, baton: { r: 6 }, brush: { r: 5 }, camera: { r: 16 }, genggam: { r: 8 } };
     const bentukR = r => { const c = clamp(1.02 - r * .017, .3, 1); return { c, i: c, j: clamp(1.05 - r * .02, .3, 1), r }; };
     // sikap bersenjata (st.sikap): p = titik pegang tangan pelatuk relatif bahu (px, ruang dada); d = arah laras (akar: ruang tokoh, selain itu ruang dada); yaw = dada menyerong; cd = condong; mi = pipi ke popor
-    const SIKAP = { bidik: { p: [-50, -6, 84], d: [0, 0, 1], akar: 1, yaw: -.7, cd: .07, mi: -.1 }, pinggul: { p: [-58, -118, 58], d: [0, 0, 1], akar: 1, yaw: -.45, cd: .1 }, siaga: { p: [-6, -98, 80], d: [.72, -.5, .48], yaw: -.15, cd: .03 }, sandang: { p: [-52, -128, 74], d: [.76, .6, .24], yaw: 0 },
-      tembak: null, 'tembak-pinggul': null };
+    const SIKAP = {   // p = letak POPOR relatif sendi bahu kanan… (px, ruang dada, x=0 di tengah); d = arah laras; kA = arah siku tangan pelatuk
+      bidik: { p: [-50, 12, 30], d: [0, 0, 1], akar: 1, yaw: -.75, cd: .08, mi: .2, kA: [1, -.35, -.25] },          // berdiri menembak: badan menyamping ±45°, bahu kiri di depan, popor di cekungan bahu, pipi di popor, siku kanan terangkat
+      pinggul: { p: [-84, -118, 0], d: [0, 0, 1], akar: 1, yaw: -.5, cd: .1 },                                       // popor dijepit di sisi pinggul
+      siaga: { p: [-56, -8, 28], d: [.3, -.62, .72], akar: 1, yaw: -.4, cd: .04 },                                   // siaga rendah: popor tetap dekat bahu, laras turun ±40°
+      sandang: { p: [-88, -158, 40], d: [.8, .56, .2], yaw: 0 } };                                                  // menyilang di dada, moncong ke kiri-atas
     SIKAP.tembak = SIKAP.bidik; SIKAP['tembak-pinggul'] = SIKAP.pinggul;
     const PG = [null, null], hA_ = new THREE.Vector3(), hB_ = new THREE.Vector3(), hD_ = new THREE.Vector3(), hE_ = new THREE.Vector3(), hF_ = new THREE.Vector3(), hX_ = new THREE.Vector3(), hY_ = new THREE.Vector3(), hZ_ = new THREE.Vector3(), hQa_ = new THREE.Quaternion(), hQb_ = new THREE.Quaternion(), hMb_ = new THREE.Matrix4(), TURUN = new THREE.Vector3(0, -1, 0);
     const dunia = o => { o.updateWorldMatrix(true, false); return o; }, qDunia = (o, q) => dunia(o).getWorldQuaternion(q);
@@ -505,9 +508,13 @@
          arah    [x,y,z] ruang tokoh: arah gagang dipaksa tetap (mis. tongkat tegak); tanpa ini benda mengikuti putaran pergelangan
        C.lepas(i) melepas. C.ukurPegang() → selisih (px) titik genggam ↔ titik pegang benda; 0 = benar-benar digenggam. */
     C.pegang = (i, obj, o = {}) => { const v = a => new THREE.Vector3().fromArray(a); obj.userData.held = true; obj.userData._tk = v(o.titik || [0, 0, 0]);
-      PG[i] = { obj, r: o.r ?? 8, sumbu: v(o.sumbu || [0, 1, 0]).normalize(), titik2: o.titik2 && v(o.titik2), atas: v(o.atas || [0, 1, 0]), arah: o.arah && v(o.arah).normalize(), r2: o.r2 ?? o.r ?? 8, galat: 0 }; return C; };
+      PG[i] = { obj, popor: o.popor ? v(o.popor) : null, r: o.r ?? 8, sumbu: v(o.sumbu || [0, 1, 0]).normalize(), titik2: o.titik2 && v(o.titik2), atas: v(o.atas || [0, 1, 0]), arah: o.arah && v(o.arah).normalize(), r2: o.r2 ?? o.r ?? 8, galat: 0 }; return C; };
     C.lepas = i => { if (PG[i]) PG[i].obj.userData.held = false; PG[i] = null; return C; };
     C.ukurPegang = () => PG.map(g => g ? +g.galat.toFixed(2) : null);
+    // seberapa dalam benda pegangan masuk dada/kepala (px): titik-titik sepanjang popor → tangan depan (+ laras sejauh itu lagi)
+    C.tembusBenda = () => { let dada = 0, kepala = 0; C.torso.updateMatrix(); PG.forEach(g => { if (!g) return; const o = g.obj, a = g.popor || o.userData._tk, b = g.titik2 || o.userData._tk; dunia(o);
+        for (let u = 0; u <= 1.6; u += .1) { hG_.copy(a).lerp(b, u); o.localToWorld(hG_); dunia(C.torso.parent).worldToLocal(hG_); kepala = Math.max(kepala, keluarKepala(hG_, 6)); hD_.copy(hG_).applyMatrix4(hMb_.copy(C.torso.matrix).invert());
+          if (hD_.y > h0 - 30 && hD_.y < hTop) { const R = Rb(hD_.y), n = Math.hypot(hD_.x / (R + 4), hD_.z / (R * .74 + 4)); if (n < 1) dada = Math.max(dada, (1 - n) * R * .74); } } }); return { dada: +dada.toFixed(1), kepala: +kepala.toFixed(1) }; };
     C.jari = (t, st, K) => {
       C.arms.forEach((A, i) => { const J = A.jr, g = PG[i], g2 = PG[1 - i], k = A.k, hd = (i ? st.handR : st.handL) || (K && K.tangan && (i ? K.tangan.handR : K.tangan.handL)) || 'mitt';
         let T = g ? bentukR(g.r) : g2 && g2.titik2 ? bentukR(g2.r2) : BENTUK[hd] || BENTUK.mitt; if (T.r !== undefined && T.c === undefined) T = bentukR(T.r);
@@ -517,7 +524,7 @@
         A.finger.visible = false; A.baton.visible = hd === 'baton' && !g; });
       // benda: satu tangan (ikut pergelangan / arah tetap) lalu dua tangan
       PG.forEach((g, i) => { if (!g) return; const A = C.arms[i], B = C.arms[1 - i], obj = g.obj;
-        const sk0 = g.titik2 && st.sikap, SK = sk0 && (SIKAP[sk0] || SIKAP.bidik);
+        const sk0 = g.titik2 && (st.sikap === undefined ? 'siaga' : st.sikap), SK = sk0 && sk0 !== 'bebas' && (SIKAP[sk0] || SIKAP.bidik);   // benda dua tangan tanpa sikap → siaga; 'bebas' = ikut tangan klip (bisa menembus badan)
         if (SK) {   // sikap bersenjata: senapan ditaruh relatif bahu (ruang dada) / arah hadap tokoh, kedua tangan diraih ke gagang → badan atas stabil, kaki tetap dari klip
           hU_.copy(g.titik2).sub(obj.userData._tk); const Ld = hU_.length() * obj.scale.x; hU_.normalize(); const skl = dunia(C.torso).matrixWorld.getMaxScaleOnAxis();
           const laju = st.laju ?? (sk0.startsWith('tembak') ? 1.1 : 0), ph = laju > 0 ? ((t * laju) % 1 + 1) % 1 / laju : 9, kick = Math.exp(-ph * 10) * (1 - Math.exp(-ph * 80)); C.tembakFase = ph; C.hentak = kick;
@@ -529,21 +536,26 @@
           const W = C._sk, dt = W ? t - W.t : 9, pT = hP2_.fromArray(SK.p), dT = hF_.fromArray(SK.d).normalize(); if (SK.akar) { if (st.bidikY) dT.set(0, Math.sin(st.bidikY), Math.cos(st.bidikY)); if (st.bidikX) dT.applyAxisAngle(hY_.set(0, 1, 0), st.bidikX); }
           const E = (!W || dt < 0 || dt > .4) ? (C._sk = { t, p: pT.clone(), d: null, yaw: SK.yaw, cd: SK.cd || 0, mi: SK.mi || 0 }) : W, q = 1 - Math.exp(-Math.min(dt, .4) * 7);
           E.yaw += (SK.yaw - E.yaw) * (E === W ? q : 1); E.cd += ((SK.cd || 0) - E.cd) * q; E.mi += ((SK.mi || 0) - E.mi) * q; E.p.lerp(pT, E === W ? q : 1); E.t = t;
-          E.w = (E.w ?? (SK.akar ? 1 : 0)) + ((SK.akar ? 1 : 0) - (E.w ?? (SK.akar ? 1 : 0))) * q; C.torso.rotation.x = lerp(C.torso.rotation.x, Math.min(.3, Math.max(-.1, C.torso.rotation.x)), E.w); C.torso.rotation.z *= 1 - .6 * E.w;
+          E.w = (E.w ?? (SK.mi ? 1 : 0)) + ((SK.mi ? 1 : 0) - (E.w ?? (SK.mi ? 1 : 0))) * q; C.torso.rotation.x = lerp(C.torso.rotation.x, Math.min(.3, Math.max(-.1, C.torso.rotation.x)), E.w); C.torso.rotation.z *= 1 - .6 * E.w;
           C.torso.rotation.y += E.yaw; C.torso.rotation.x += E.cd - kick * .035; C.head.rotation.y -= E.yaw * .6; C.neck.rotation.y -= E.yaw * .4; C.head.rotation.z += E.mi; C.head.rotation.x += E.cd * .5;
           if (!SK.akar) dT.applyQuaternion(qDunia(C.torso, hQb_)).applyQuaternion(qRi);                // arah ruang dada → ruang akar
           if (!E.d) E.d = dT.clone(); else E.d.lerp(dT, q).normalize();
           hW_.copy(E.d).applyQuaternion(qR).normalize(); hW_.y += kick * .05; hW_.normalize();
           if (E.w > .01) { hZ_.copy(hW_); hZ_.y *= .7; hZ_.normalize(); hX_.set(0, 1, 0).cross(hZ_).normalize(); hY_.crossVectors(hZ_, hX_); hQb_.setFromRotationMatrix(hMb_.makeBasis(hX_, hY_, hZ_));   // membidik: kepala menghadap searah laras
-            C.neck.rotation.x *= 1 - E.w; C.neck.rotation.z *= 1 - E.w; qDunia(C.head.parent, hQa_).invert().multiply(hQb_); C.head.quaternion.slerp(hQa_, E.w * .9); C.head.rotateZ(E.mi); }
-          hP1_.copy(E.p); hP1_.y += HIP - (SHY + 18); dunia(C.torso).localToWorld(hP1_); hP1_.addScaledVector(hW_, -kick * 14 * skl);
+            C.neck.rotation.x *= 1 - E.w; C.neck.rotation.z *= 1 - E.w; qDunia(C.head.parent, hQa_).invert().multiply(hQb_); C.head.quaternion.slerp(hQa_, E.w * .9); C.head.rotateZ(E.mi); C.head.rotateX(.1 * E.w); C.neck.rotation.x += .2 * E.w; C.neck.rotation.z += E.mi * .6; }
+          const tarik = (g.popor ? g.popor.distanceTo(obj.userData._tk) * obj.scale.x / skl : 100);   // jarak popor → tangan pelatuk (px)
+          hP1_.copy(E.p); hP1_.y += HIP - (SHY + 18); dunia(C.torso).localToWorld(hP1_); hP1_.addScaledVector(hW_, (tarik - kick * 14) * skl);
+          { // senapan tidak boleh masuk dada: titik-titik sepanjang popor→tangan depan diuji terhadap penampang badan (elips), lalu seluruh senapan didorong ke depan dada
+            let dorong = 0; for (const u of [-tarik, -tarik * .66, -tarik * .33, 0, Ld / skl * .5, Ld / skl]) { hG_.copy(hP1_).addScaledVector(hW_, u * skl); C.torso.worldToLocal(hG_); if (hG_.y < h0 - 30 || hG_.y > hTop) continue;
+              const R = Rb(hG_.y), a = R + 12, b = R * .74 + 14, ux = hG_.x / a; if (Math.abs(ux) < 1) dorong = Math.max(dorong, b * Math.sqrt(1 - ux * ux) - hG_.z); }
+            if (dorong > 0) { hG_.set(0, 0, 1).applyQuaternion(qDunia(C.torso, hQa_)); hP1_.addScaledVector(hG_, dorong * skl); } }
           hZ_.copy(g.atas).addScaledVector(hU_, -g.atas.dot(hU_)).normalize(); hX_.crossVectors(hU_, hZ_); hQa_.setFromRotationMatrix(hMb_.makeBasis(hX_, hU_, hZ_)).invert();
           hY_.set(0, 1, 0).addScaledVector(hW_, -hW_.y); if (hY_.lengthSq() < 1e-4) hY_.set(0, 0, 1); hY_.normalize(); hE_.crossVectors(hW_, hY_); hQo_.setFromRotationMatrix(hMb_.makeBasis(hE_, hW_, hY_)).multiply(hQa_);
-          const Q0 = hQo_.clone(), P0 = hP1_.clone(), Wd = hW_.clone(), kt = new THREE.Vector3(), JK = 186 * skl;
+          const Q0 = hQo_.clone(), P0 = hP1_.clone(), Wd = hW_.clone(), kt = new THREE.Vector3(), JK = 182 * skl;
           dunia(A.sh).getWorldPosition(hA_); hB_.copy(P0).sub(hA_); if (hB_.length() > JK) P0.copy(hA_).addScaledVector(hB_.normalize(), JK);      // tangan pelatuk harus sampai
           dunia(B.sh).getWorldPosition(hA_); let sg = 1; for (; sg > .42; sg -= .04) if (hB_.copy(P0).addScaledVector(Wd, Ld * sg).distanceTo(hA_) <= JK) break;   // tangan depan boleh bergeser sepanjang laras
           E.sg = E.sg === undefined || E === C._sk && dt > .4 ? sg : E.sg + (sg - E.sg) * (1 - Math.exp(-Math.min(dt, .4) * 10)); const T2 = P0.clone().addScaledVector(Wd, Ld * Math.min(sg, E.sg));
-          const e1 = raihK(A, P0, Wd, kt.set(A.k * .55, -1, -.35).applyQuaternion(qR)), e2 = raihK(B, T2, Wd, kt.set(B.k * .45, -1, -.1).applyQuaternion(qR)); tempel(obj, P0, Q0); g.galat = Math.max(e1, e2);
+          const kA = SK.kA || [.55, -1, -.35], e1 = raihK(A, P0, Wd, kt.set(-A.k * -kA[0], kA[1], kA[2]).applyQuaternion(qR)), e2 = raihK(B, T2, Wd, kt.set(B.k * .2, -1, .05).applyQuaternion(qR)); tempel(obj, P0, Q0); g.galat = Math.max(e1, e2);
         } else
         if (g.titik2) { hU_.copy(g.titik2).sub(obj.userData._tk); const Ld = hU_.length() * obj.scale.x; hU_.normalize();
           for (let it = 0; it < 3; it++) { titikGenggam(A, hP1_); titikGenggam(B, hP2_); hW_.copy(hP2_).sub(hP1_); if (hW_.lengthSq() < 1e-8) hW_.set(0, 0, 1); hW_.normalize();

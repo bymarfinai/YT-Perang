@@ -193,16 +193,21 @@ Setelah `pegang(tokoh, 0, senapan, {titik, titik2, ...})`, isi `st.sikap` di `pu
 
 | sikap | arti |
 |---|---|
-| `siaga` | laras ke bawah-depan, siap angkat |
-| `sandang` | menyilang di dada (jalan tegap, lari) |
-| `bidik` | popor di bahu, dada menyerong, pipi ke popor |
-| `pinggul` | laras datar setinggi pinggul |
+| `siaga` (bawaan) | siaga rendah: popor tetap dekat bahu, laras turun ±40° |
+| `sandang` | menyilang di dada, moncong ke kiri-atas (jalan tegap, lari) |
+| `bidik` | berdiri menembak: badan menyamping ±45° (bahu kiri di depan), popor di cekungan bahu, pipi di popor, tangan kiri menyangga, siku kanan terangkat |
+| `pinggul` | popor dijepit di sisi pinggul, laras datar |
 | `tembak`, `tembak-pinggul` | bidik/pinggul + hentakan tiap tembakan (`st.laju` tembakan/detik, bawaan 1,1) |
+| `bebas` | senapan ikut tangan klip apa adanya (bisa menembus badan) |
+
+Sikap didefinisikan dari letak **popor** (`pegang(..., {popor: [x,y,z]})`, ruang benda), bukan dari tangan: titik pegang = popor + arah laras × jarak popor→pelatuk. Acuan sikap: pedoman menembak berdiri militer (badan ±45° ke sasaran, bahu & kaki kiri di depan, popor di cekungan bahu, pipi menempel popor) dan uraian siaga rendah / port arms. Senapan harus berproporsi tokoh: jarak popor→pelatuk ±105 px (0,235 m untuk tokoh 1,88 m) dan pelatuk→pegangan depan ±100 px, karena lengan tokoh hanya 204 px.
+
+Senapan dijaga dari badan: titik-titik sepanjang popor→tangan depan diuji terhadap penampang dada, lalu seluruh senapan didorong ke depan dada. `c3.tembusBenda()` → kedalaman (px) benda pegangan di dada/kepala; di 34 kombinasi bersenjata hasilnya 0. Paha/kaki belum dijaga.
 
 - Perpindahan antarsikap dihaluskan (±0,3 dtk). `st.bidikY` / `st.bidikX` (rad) menaik-turunkan / menggeser arah bidik.
 - `c3.tembakFase` = detik sejak tembakan terakhir (untuk kilat laras / suara), `c3.hentak` 0..1.
 - Kalau tangan depan tidak sampai, ia bergeser mendekat sepanjang laras; tangan pelatuk dibatasi jangkauan lengan.
-- `assets/gerak/senjata.json`: 32 kombinasi klip dasar + sikap (patroli, maju-tembak, mundur-tembak, mengendap-bidik, jongkok-tembak, lari-sandang, …), tampil di galeri pada rak **Bersenjata**.
+- `assets/gerak/senjata.json`: 34 kombinasi klip dasar + sikap (patroli, maju-tembak, mundur-tembak, mengendap-bidik, jongkok-tembak, lari-sandang, …), tampil di galeri pada rak **Bersenjata**.
 
 ## Saringan sumber mocap
 

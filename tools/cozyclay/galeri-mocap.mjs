@@ -72,7 +72,7 @@ const html = `<!DOCTYPE html>
     <label for="bd">Badan</label><select id="bd"><option value="2">Banding: lama | baru</option><option value="1">Baru</option><option value="0">Lama</option></select>
     <label for="az">Kamera</label><select id="az"><option value="0.75">Serong</option><option value="0">Depan</option><option value="1.5708">Samping</option><option value="3.14159">Belakang</option></select>
     <label for="pg">Pegang</label><select id="pg"><option value="0">Tangan kosong</option><option value="1">Tongkat (1 tangan)</option><option value="2">Senapan (2 tangan)</option></select>
-    <label for="sk">Sikap</label><select id="sk"><option value="">Bebas (ikut klip)</option><option value="siaga">Siaga</option><option value="sandang">Sandang</option><option value="bidik">Bidik</option><option value="tembak">Tembak</option><option value="pinggul">Bidik pinggul</option><option value="tembak-pinggul">Tembak pinggul</option></select>
+    <label for="sk">Sikap</label><select id="sk"><option value="siaga">Siaga</option><option value="sandang">Sandang</option><option value="bidik">Bidik</option><option value="tembak">Tembak</option><option value="pinggul">Bidik pinggul</option><option value="tembak-pinggul">Tembak pinggul</option><option value="bebas">Bebas: ikut tangan klip (bisa tembus)</option></select>
     <label for="jr">Jarak</label><select id="jr"><option value="0">Seluruh badan</option><option value="1">Dekat wajah</option><option value="2">Dekat tangan</option></select>
   </div>
   <div class="note" id="note"></div>
@@ -101,14 +101,14 @@ function tokoh(l,v2){const k=l+v2,o=G[k]||(G[k]=char3D(l,l==='host'?1.95:1.88,{v
 function pick(k){cur=k;t=0;T=0;cx=cz=0;document.querySelectorAll('.rak button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));const i=INFO[k];
   document.getElementById('cap').innerHTML=k+'<small>'+({sekali:'sekali jalan, pose akhir ditahan',siklus:'siklus berulang',diam:'berulang di tempat'}[i.j]||i.j)+' · '+i.d.toFixed(1)+' dtk</small>';
   document.getElementById('note').innerHTML=(i.c?'<b>'+i.c.replace(/</g,'&lt;')+'</b><br>':'')+'Pakai di episode: <code>'+(i.b?'pegang(tokoh,0,senapan,{titik,titik2}); ':'')+(i.j==='siklus'?'put(tokoh,x,z,{siklus:\\''+(i.b||k)+'\\''+(i.b?',sikap:\\''+(Array.isArray(i.sk)?i.sk.map(x=>x[1]).join(' → '):i.sk)+'\\'':'')+'})':'putKlip(tokoh,\\''+(i.b||k)+'\\',t0,x,z,'+(i.b?'{sikap:\\''+(Array.isArray(i.sk)?i.sk.map(x=>x[1]).join(' → '):i.sk)+'\\'}':'st')+',t)')+'</code><br>Sumber: '+i.s}
-let pg=0,pgA=0,sk='';const BENDA={};
+let pg=0,pgA=0,sk='siaga';const BENDA={};
 function benda(n){if(BENDA[n])return BENDA[n];const o=new THREE.Group(),m=(geo,c,y,z=0)=>{const x=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:c}));x.position.set(0,y,z);o.add(x);return x};
   if(n===1){m(new THREE.CylinderGeometry(.013,.013,.95,10),0x4a3524,.18);m(new THREE.SphereGeometry(.02,10,8),0xd8b25a,.655)}
-  else{m(new THREE.BoxGeometry(.035,.34,.085),0x5a3d26,-.2,-.03);m(new THREE.BoxGeometry(.034,.36,.05),0x5a3d26,.17);m(new THREE.CylinderGeometry(.011,.011,.62,8),0x2a2a2e,.5,.012);m(new THREE.BoxGeometry(.03,.14,.045),0x2a2a2e,.02,.012);m(new THREE.BoxGeometry(.008,.02,.03),0x2a2a2e,.8,.03);const f=m(new THREE.SphereGeometry(.05,8,6),0xffd36a,.86,.012);f.scale.set(.7,1.6,.7);o.userData.api=f}
+  else{m(new THREE.BoxGeometry(.034,.2,.07),0x5a3d26,-.135,-.012);m(new THREE.BoxGeometry(.03,.05,.045),0x5a3d26,-.01,-.02);m(new THREE.BoxGeometry(.032,.3,.042),0x5a3d26,.15);m(new THREE.CylinderGeometry(.0105,.0105,.6,8),0x2a2a2e,.32,.014);m(new THREE.BoxGeometry(.028,.1,.04),0x2a2a2e,.02,.016);m(new THREE.BoxGeometry(.007,.018,.026),0x2a2a2e,.6,.032);const f=m(new THREE.SphereGeometry(.045,8,6),0xffd36a,.67,.014);f.scale.set(.7,1.6,.7);o.userData.api=f}
   S.add(o);return BENDA[n]=o}
 function pasang(){const c=tokoh(look,1).userData.c3;Object.values(BENDA).forEach(o=>o.visible=false);Object.values(G).forEach(o=>{const k=o.userData.c3;if(k.lepas){k.lepas(0);k.lepas(1)}});if(!pgA||bd===0)return;const o=benda(pgA);o.visible=true;
-  if(pgA===1)c.pegang(0,o,{r:6,titik:[0,.22,0]});else c.pegang(0,o,{r:10,r2:10,titik:[0,-.02,0],titik2:[0,.3,0],atas:[0,0,1]})}
-function sikapKini(i){if(!i.b)return pg===2&&sk?{sikap:sk}:{};let v=i.sk;if(Array.isArray(v)){const u=(i.j==='sekali'?Math.min(t,i.d):T%i.d)/i.d;let h=v[0][1];for(const [f,n] of v)if(u>=f)h=n;v=h}return {sikap:v,...(i.lj?{laju:i.lj}:{})}}
+  if(pgA===1)c.pegang(0,o,{r:6,titik:[0,.22,0]});else c.pegang(0,o,{r:10,r2:10,titik:[0,0,0],titik2:[0,.225,0],popor:[0,-.235,0],atas:[0,0,1]})}
+function sikapKini(i){if(!i.b)return pg===2?{sikap:sk}:{};let v=i.sk;if(Array.isArray(v)){const u=(i.j==='sekali'?Math.min(t,i.d):T%i.d)/i.d;let h=v[0][1];for(const [f,n] of v)if(u>=f)h=n;v=h}return {sikap:v,...(i.lj?{laju:i.lj}:{})}}
 function draw(){const i=INFO[cur],kl=i.b||cur,SS=sikapKini(i);pgA=i.b?2:pg;Object.values(G).forEach(o=>o.visible=false);pasang();
   const L=bd===2?[[tokoh(look,0),-.85],[tokoh(look,1),.85]]:[[tokoh(look,bd),0]];
   for(const [o,ox] of L){g=o;
@@ -130,7 +130,7 @@ document.getElementById('look').onchange=e=>{look=e.target.value};document.getEl
 document.querySelectorAll('.rak').forEach(r=>r.onclick=e=>{const b=e.target.closest('button');if(b)pick(b.dataset.k)});
 function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(playing){t+=dt*sp;T+=dt*sp;if(t>total()){t=INFO[cur].j==='sekali'?0:t-total();if(INFO[cur].j==='sekali')T=0}}draw();scrub.value=Math.round(t/total()*1000);tt.textContent=Math.min(t,INFO[cur].d).toFixed(2)+' / '+INFO[cur].d.toFixed(2)+' dtk';requestAnimationFrame(loop)}
 pick(Object.keys(INFO)[0]);requestAnimationFrame(loop);
-window.__galeri={badan(v){bd=v},sikap(v){sk=v;pg=v?2:pg},pegang(){return tokoh(look,1).userData.c3.ukurPegang()},pick,seek(x){playing=false;t=T=x;draw()},names:Object.keys(INFO),info:INFO,total,wajah(){return g.userData.c3.faceCv.toDataURL()},tembus(){return g.userData.c3.tembus()},condong(){const c=g.userData.c3,v=new THREE.Vector3(0,0,1);g.updateMatrixWorld(true);return v.transformDirection(c.head.matrixWorld).y},ukur(){const c=g.userData.c3,v=new THREE.Vector3(),o=[];g.updateMatrixWorld(true);for(const n of [c.arms[0].hand,c.arms[1].hand,c.arms[0].el,c.arms[1].el,c.legs[0].sh,c.legs[1].sh,c.legs[0].ft,c.legs[1].ft,c.head]){if(!n)continue;n.getWorldPosition(v);o.push(v.x,v.y,v.z)}return o}};
+window.__galeri={badan(v){bd=v},tembusBenda(){return tokoh(look,1).userData.c3.tembusBenda()},sikap(v){sk=v;pg=v?2:pg},pegang(){return tokoh(look,1).userData.c3.ukurPegang()},pick,seek(x){playing=false;t=T=x;draw()},names:Object.keys(INFO),info:INFO,total,wajah(){return g.userData.c3.faceCv.toDataURL()},tembus(){return g.userData.c3.tembus()},condong(){const c=g.userData.c3,v=new THREE.Vector3(0,0,1);g.updateMatrixWorld(true);return v.transformDirection(c.head.matrixWorld).y},ukur(){const c=g.userData.c3,v=new THREE.Vector3(),o=[];g.updateMatrixWorld(true);for(const n of [c.arms[0].hand,c.arms[1].hand,c.arms[0].el,c.arms[1].el,c.legs[0].sh,c.legs[1].sh,c.legs[0].ft,c.legs[1].ft,c.head]){if(!n)continue;n.getWorldPosition(v);o.push(v.x,v.y,v.z)}return o}};
 }
 </script></body></html>`;
 fs.mkdirSync(path.join(ROOT, 'dist'), { recursive: true });
