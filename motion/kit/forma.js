@@ -560,3 +560,42 @@ const FORMA_HIAS = {'papan-permainan': hiasPapanMain, 'perabot-lemari-buku': hia
   'barang-drum': hiasDrum, kaset: hiasKaset, 'pemutar-pita': hiasPita, 'map-rahasia': hiasMap,
   'kapal-kargo': hiasKargo, 'kapal-dazzle': hiasDazzle, 'kapal-tambang': hiasTambang, 'kapal-selam': hiasSelam, 'kapal-roro': hiasRoro, 'kapal-patroli': hiasPatroli, ekranoplan: hiasEkranoplan,
   'jet-hitam': hiasJetHitam, 'jet-siluman': hiasJetSiluman, 'jet-intai': hiasJetIntai, 'jet-tanker': hiasTanker, 'pesawat-penumpang': hiasPenumpang, pesawat: hiasPesawat, heli: hiasHeli, 'bioskop-rialto': hiasBioskop};
+
+// Episode 038 — fictional civilian displays and analogy props, not a system interface.
+function hiasCRT038(isi,o){
+ const tex=HIAS_TEX(640,480,(x,W,H)=>{
+  x.fillStyle='#10271b';x.fillRect(0,0,W,H);
+  x.fillStyle='#82c797';x.font='700 36px monospace';x.textAlign='left';
+  x.fillText('ARSIP DIGITAL',48,86);x.fillRect(48,106,544,3);
+  x.font='26px monospace';x.fillText('ILUSTRASI SEJARAH',48,167);
+  x.fillText('ERA 1980-AN',48,226);x.fillText('> _',48,323);
+  x.globalAlpha=.12;for(let y=0;y<H;y+=5)x.fillRect(0,y,W,1);x.globalAlpha=1;
+ });
+ hiasStiker(isi,tex,.382,.278,[0,.254,.174],{kasar:.85});
+}
+function hiasAwasAnjing038(isi,o){
+ const tex=HIAS_TEX(768,420,(x,W,H)=>{
+  x.fillStyle='#e8dfc7';x.fillRect(0,0,W,H);
+  x.strokeStyle='#383025';x.lineWidth=12;x.strokeRect(15,15,W-30,H-30);
+  x.fillStyle='#392d24';x.textAlign='center';x.textBaseline='middle';x.font='900 136px Arial';
+  x.fillText('AWAS',W/2,H*.30);x.fillText('ANJING',W/2,H*.71);
+ });
+ hiasStiker(isi,tex,.87,.45,[0,1.43,.069],{kasar:.9});
+}
+function hiasKoran038(isi,o){
+ const tex=HIAS_TEX(750,1000,(x,W,H)=>{
+  x.fillStyle='#e9dfc7';x.fillRect(0,0,W,H);
+  x.fillStyle='#332c24';x.textAlign='center';x.font='700 78px Georgia';x.fillText('ARSIP 1993',W/2,105);
+  x.fillRect(35,126,W-70,5);x.font='700 29px Georgia';x.fillText('ILUSTRASI — BUKAN KORAN ASLI',W/2,178);
+  x.font='700 57px Georgia';x.fillText('RAHASIA PERANG',W/2,260);x.fillText('DINGIN',W/2,322);
+  x.fillStyle='#6d6b60';x.fillRect(40,365,305,235);
+  x.fillStyle='#969080';for(let c=0;c<3;c++)for(let r=0;r<19;r++){if(c<1&&r<8)continue;x.fillRect(45+c*238,370+r*29,208-(r%4)*12,6);}
+ });
+ hiasStiker(isi,tex,.414,.554,[0,.0128,0],{atas:true,kasar:.9});
+}
+function lampuPeringatan038(B,k){
+ const p=B.userData.parts.lamps;if(!p)return;
+ const v=Math.max(0,Math.min(1,k));
+ p.traverse(m=>{if(m.isMesh&&m.name==='skyglass')m.material.emissiveIntensity=1.5*v;});
+}
+Object.assign(FORMA_HIAS,{'perabot-terminal-crt-retro':hiasCRT038,'barang-papan-awas-anjing':hiasAwasAnjing038,'barang-koran-sejarah-1993':hiasKoran038});

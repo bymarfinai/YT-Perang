@@ -1,0 +1,13 @@
+# barang-koran-sejarah-1993 — dibuat oleh tools/forma/kit-deadhand-038.mjs; edit generatornya, bukan file ini.
+# Referensi tata letak koran cetak awal 1990-an, bukan salinan arsip atau headline asli. Tulisan ilustrasi via FORMA_HIAS.
+# Meter; depan -Y, z atas. Dimensi rinci dan sisi yang tidak tampak merupakan perkiraan artistik.
+sheet_0001 = box(0.42,0.56,0.0013) | bevel(sharp,0.00025) | move(-0.0015,-0.001,0.00065) | mat("paint", color=(0.58,0.54,0.46), roughness=0.82, metallic=0)
+sheet_0002 = box(0.4196,0.5595,0.0013) | bevel(sharp,0.00025) | move(0,0.001,0.00195) | mat("paint", color=(0.84,0.8,0.7), roughness=0.82, metallic=0)
+sheet_0003 = box(0.4192,0.559,0.0013) | bevel(sharp,0.00025) | move(0.0015,-0.001,0.00325) | mat("paint", color=(0.84,0.8,0.7), roughness=0.82, metallic=0)
+sheet_0004 = box(0.4188,0.5585,0.0013) | bevel(sharp,0.00025) | move(-0.0015,0.001,0.00455) | mat("paint", color=(0.58,0.54,0.46), roughness=0.82, metallic=0)
+sheet_0005 = box(0.4184,0.558,0.0013) | bevel(sharp,0.00025) | move(0,-0.001,0.00585) | mat("paint", color=(0.84,0.8,0.7), roughness=0.82, metallic=0)
+sheet_0006 = box(0.418,0.5575,0.0013) | bevel(sharp,0.00025) | move(0.0015,0.001,0.00715) | mat("paint", color=(0.84,0.8,0.7), roughness=0.82, metallic=0)
+sheet_0007 = box(0.4176,0.557,0.0013) | bevel(sharp,0.00025) | move(-0.0015,-0.001,0.00845) | mat("paint", color=(0.58,0.54,0.46), roughness=0.82, metallic=0)
+sheet_0008 = box(0.4172,0.5565,0.0013) | bevel(sharp,0.00025) | move(0,0.001,0.00975) | mat("paint", color=(0.84,0.8,0.7), roughness=0.82, metallic=0)
+cover_0009 = box(0.42,0.56,0.0014) | bevel(sharp,0.0003) | move(0,0,0.0114) | mat("paint", color=(0.84,0.8,0.7), roughness=0.82, metallic=0)
+fold_0010 = box(0.003,0.558,0.0006) | bevel(sharp,0.0001) | move(0,0,0.0123) | mat("paint", color=(0.58,0.54,0.46), roughness=0.82, metallic=0)
