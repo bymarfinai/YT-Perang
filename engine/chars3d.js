@@ -143,14 +143,24 @@
       C.head.position.y = NL + 6; C.neck.add(C.head);
     } else { C.head.position.y = HIP - NECK; C.torso.add(C.head); }
     const hc = NECK - (TOP + HH / 2);                                  // neck → head centre (px)
-    { const sk = P(C.head, new THREE.SphereGeometry(84, 28, 20), '#f6f3ec', 0, hc, 0, 5); sk.scale.set(1, 1.12, .96); }
+    // TOKOH_V2: tengkorak (bola + wajah + telinga + hidung) di grup sendiri → bisa meregang saat mulut terbuka/kaget tanpa menggeser topi
+    const TK = V2 ? new THREE.Group() : C.head; if (V2) { C.head.add(TK); C.tk = TK; }
+    { const sk = P(TK, new THREE.SphereGeometry(84, 28, 20), '#f6f3ec', 0, hc, 0, 5); sk.scale.set(1, 1.12, .96); }
+    if (V2) { const kulit = '#f6f3ec';
+      // telinga: cakram tebal di sisi kepala setinggi mata, sedikit condong ke belakang + lekuk dalam → arah hadap terbaca dari samping/belakang
+      [-1, 1].forEach(k => { const e = P(TK, new THREE.SphereGeometry(1, 14, 10).scale(9, 21, 14), kulit, k * 83, hc + 2, -8, 3); e.rotation.set(0, k * .35, -k * .12);
+        const d = P(TK, new THREE.SphereGeometry(1, 10, 8).scale(3, 11, 7), '#d9d3c4', k * 90, hc + 1, -7, 0); d.rotation.copy(e.rotation); });
+      // hidung: tonjolan rendah di antara mata dan mulut (dari depan nyaris tak terlihat, dari samping memberi profil)
+      P(TK, new THREE.SphereGeometry(1, 14, 10).scale(7, 8.5, 13), new THREE.MeshBasicMaterial({ color: kulit, toneMapped: false }), 0, hc - 22, 75, 2.2);   // warna datar = sama dengan gambar wajah → dari depan cuma garis tipis
+      if (L.hair) { const r = P(TK, new THREE.SphereGeometry(86.5, 24, 14, Math.PI * 1.05, Math.PI * .9, Math.PI * .22, Math.PI * .5), L.hair, 0, hc, 0, 0); r.scale.set(1, 1.12, .97); }   // rambut belakang/tengkuk di bawah topi
+    }
     const FX0 = CX - 96, FY0 = TOP - 6, FW = 192, FH = HH + 30;
     C.faceCv = document.createElement('canvas'); C.faceCv.width = FW * 2; C.faceCv.height = FH * 2; C.faceTx = new THREE.CanvasTexture(C.faceCv); C.faceTx.colorSpace = THREE.SRGBColorSpace;
     {
       const g = new THREE.SphereGeometry(84.6, 32, 24, Math.PI * .14, Math.PI * .72); g.scale(1, 1.12, .96); g.translate(0, hc, 0);
       const p = g.attributes.position, uv = g.attributes.uv;
       for (let i = 0; i < p.count; i++) uv.setXY(i, (p.getX(i) + 96) / FW, 1 - ((NECK - p.getY(i)) - FY0) / FH);
-      const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: C.faceTx, transparent: true, toneMapped: false })); C.head.add(m); meshes.push(m);
+      const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: C.faceTx, transparent: true, toneMapped: false })); TK.add(m); meshes.push(m);
     }
     // ---------- topi 3D ----------
     C.hat = new THREE.Group(); C.hat.position.y = hc + 95; C.head.add(C.hat); const HEAD = C.head; C.head = C.hat;
@@ -372,6 +382,9 @@
         if (!W || dt < 0 || dt > .4) C._muka = { t, p: { ...T } }; else { const k = 1 - Math.exp(-dt * 11); for (const q in T) W.p[q] += (T[q] - W.p[q]) * k; W.t = t; }
         const P = C._muka.p, nf = Math.sin(t * 7.3) * .5 + Math.sin(t * 3.1) * .5, kuat = Math.min(1, (P.gigi || 0) + P.mo / 40);   // napas/tenaga: mulut & alis bergetar halus saat mengejan/berteriak/tertawa
         muka = {}; for (const q in P) muka[q] = Math.round(P[q] * 20) / 20; muka.mo = Math.round((P.mo * (1 + .12 * nf * kuat)) * 2) / 2; muka.bi = Math.round(P.bi + nf * 1.2 * kuat); } else C._muka = null;
+      if (C.tk) {   // regang-mampat: rahang turun saat mulut terbuka lebar, kepala memanjang sedikit saat terbelalak (volume dijaga), bertumpu di ubun-ubun
+        const sy = muka ? 1 + .055 * Math.min(1, muka.mo / 32) * (1 - (muka.gigi || 0)) + .03 * clamp(muka.buka - 1) : 1, sx = 1 / Math.sqrt(sy), yU = hc + 94;
+        C.tk.scale.set(sx, sy, sx); C.tk.position.y = yU * (1 - sy); }
       paint({ ...st, ...(eK ? { expr: eK } : null), ...(muka ? { muka } : null), ...(bK !== undefined ? { talk: bK } : null), wind: +wind.toFixed(1) });
     };
     // ---- badan sebagai volume (ruang panggul, px): alat ukur tembus (C.tembus) & penjaga lengan/lutut (TOKOH_V2, klip gerak) ----

@@ -157,3 +157,8 @@ Hanya dipakai untuk wajah yang digerakkan klip. Adegan yang mengisi `st.expr` se
 
 Siklus pilihan (`st.siklus`) kini dibobot terhadap kecepatan asli klipnya, jadi klip lambat (merangkak, mengendap, menyeret)
 tidak lagi tercampur pose berdiri.
+
+### Kepala (hanya `TOKOH_V2`)
+
+Telinga (dengan lekuk dalam) dan hidung rendah sebagai bentuk 3D, rambut belakang untuk look yang punya `hair`,
+dan tengkorak di grup sendiri (`C.tk`) yang meregang sedikit saat mulut terbuka lebar atau mata terbelalak (bertumpu di ubun-ubun, topi tidak ikut bergeser).
