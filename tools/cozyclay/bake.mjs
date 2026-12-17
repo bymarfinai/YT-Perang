@@ -40,7 +40,7 @@ if (src.bvh) {
   const MD = process.env.MOCAP_DIR, file = MD && path.join(MD, src.bvh);
   if (!file || !fs.existsSync(file)) { console.error(`BVH ${src.bvh} tidak ada — set MOCAP_DIR ke folder data mocap (lihat tools/cozyclay/README.md)`); process.exit(2); }
   const { muatBVH } = await import('./bvh.mjs');
-  const m = muatBVH(file, { kecepatan: src.kecepatan, hadap: src.hadap, acuan: src.acuan ?? src.ambil?.[0] ?? 0, lantai: src.lantai });
+  const m = muatBVH(file, { kecepatan: src.kecepatan, hadap: src.hadap, acuan: src.acuan ?? src.ambil?.[0] ?? 0, lantai: src.lantai, saring: src.saring });
   ({ sk, frames: FR, fps } = m); qa = { ok: true, total: 0 }; sumber = src.sumber || 'mocap BVH';
   console.log(`BVH ${src.bvh}: ${m.info.frameAsli} frame @${m.info.fpsAsli} fps → ${FR.length} frame @24 · skala ${m.info.skala.toFixed(4)} · pergelangan menapak ${(m.info.tapak * 100).toFixed(1)} cm`);
 } else {
@@ -174,7 +174,7 @@ if (src.bvh) for (const j of [9, 13]) { const sah = out.map((r, i) => Number.isN
   for (let i = 0; i < out.length; i++) if (Number.isNaN(out[i][j])) { let a = -1, b = -1; for (const k of sah) { if (k < i) a = k; else { b = k; break; } }
     out[i][j] = a < 0 && b < 0 ? 0 : a < 0 ? out[b][j] : b < 0 ? out[a][j] : r3(out[a][j] + (out[b][j] - out[a][j]) * (i - a) / (b - a)); } }
 // mocap: saring getar penanda (1-2-1 per kolom, `halus` kali; bawaan 1). Sudut sudah sinambung, jadi aman dirata-rata.
-if (src.bvh) for (let k = 0; k < (src.halus ?? 1); k++) { const o = out.map(r => r.slice()); for (let i = 1; i < out.length - 1; i++) for (let j = 0; j < out[i].length; j++) out[i][j] = r3((o[i - 1][j] + 2 * o[i][j] + o[i + 1][j]) / 4); }
+if (src.bvh) for (let k = 0; k < (src.halus ?? 2); k++) { const o = out.map(r => r.slice()); for (let i = 1; i < out.length - 1; i++) for (let j = 0; j < out[i].length; j++) out[i][j] = r3((o[i - 1][j] + 2 * o[i][j] + o[i + 1][j]) / 4); }
 const maxErr = Math.max(...cek) / D;
 if (process.env.DEBUG_FK) cek.forEach((e, i) => { if (e / D > 5) console.log('FK', 'frame', Math.floor(i / 4), ['kakiR', 'kakiL', 'lenganR', 'lenganL'][i % 4], (e / D).toFixed(1)); });
 console.log(`cek FK: selisih arah ruas maks ${maxErr.toFixed(2)}°`);

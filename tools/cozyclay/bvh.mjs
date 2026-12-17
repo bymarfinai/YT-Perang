@@ -54,7 +54,7 @@ const ALIAS = { Hips: ['Hips'], Spine: ['Spine', 'LowerBack'], Spine2: ['Spine1'
     [s + 'Toe_End', [s + 'ToeBase_End', s + 'ToeBase']], [s + 'Arm', [s + 'Arm']], [s + 'ForeArm', [s + 'ForeArm']], [s + 'Hand', [s + 'Hand']],
     [s + 'HandMiddle1', [s + 'HandIndex1', s + 'HandMiddle1', s + 'FingerBase', s + 'Hand_End']]])) };
 
-export function muatBVH(file, { xbLeg = .889, kecepatan = 1, hadap = 0, acuan = 0, lantai } = {}) {
+export function muatBVH(file, { xbLeg = .889, kecepatan = 1, hadap = 0, acuan = 0, lantai, saring = 1 } = {}) {
   const B = bacaBVH(fs.readFileSync(file, 'utf8')), nm = Object.fromEntries(B.J.map((j, i) => [j.nama, i]));
   const index = {}, peta = [];
   for (const [xb, kand] of Object.entries(ALIAS)) { const k = kand.find(n => n in nm); if (k === undefined) throw new Error(`BVH: tulang untuk ${xb} tidak ada (${kand})`); index[xb] = peta.length; peta.push(nm[k]); }
@@ -64,7 +64,11 @@ export function muatBVH(file, { xbLeg = .889, kecepatan = 1, hadap = 0, acuan = 
   const kaki = ['Left', 'Right'].map(s => len(sub(T0.P[ix(s + 'UpLeg')], T0.P[ix(s + 'Leg')])) + len(sub(T0.P[ix(s + 'Leg')], T0.P[ix(s + 'Foot')])));
   const S = xbLeg / ((kaki[0] + kaki[1]) / 2);
   const langkah = 1 / B.dt / 24 * kecepatan, n = Math.floor((B.n - 2) / langkah) + 1;
-  const mentah = Array.from({ length: n }, (_, k) => ambil(fk(B, 1 + Math.round(k * langkah))));
+  // saring sebelum diturunkan ke 24 fps: posisi sendi dirata-rata segitiga ±W frame sumber (getar penanda 120 Hz tidak ikut terambil); rotasi dari frame tengah
+  const Wp = Math.max(0, Math.round(langkah * saring)), cache = new Map(), fkc = i => { i = Math.max(1, Math.min(B.n - 1, i)); if (!cache.has(i)) cache.set(i, ambil(fk(B, i))); return cache.get(i); };
+  const mentah = Array.from({ length: n }, (_, k) => { const c = 1 + Math.round(k * langkah), s0 = fkc(c); if (!Wp) return s0; let w = 0; const P = s0.P.map(() => [0, 0, 0]);
+    for (let d = -Wp; d <= Wp; d++) { const g = Wp + 1 - Math.abs(d), q = fkc(c + d).P; w += g; for (let j = 0; j < P.length; j++) { P[j][0] += q[j][0] * g; P[j][1] += q[j][1] * g; P[j][2] += q[j][2] * g; } }
+    return { P: P.map(v => [v[0] / w, v[1] / w, v[2] / w]), R: s0.R }; });
   // lantai: tinggi pergelangan saat menapak = persentil rendah tinggi pergelangan terendah sepanjang klip
   const pg = mentah.map(s => Math.min(s.P[ix('LeftFoot')][1], s.P[ix('RightFoot')][1])).sort((a, b) => a - b);
   const tapak = lantai ?? Math.max(0, Math.min(.09 / S, pg[Math.floor(pg.length * .05)]));

@@ -182,7 +182,28 @@ lepas(tokoh, 0);
 - `side` 0 = tangan kiri layar, 1 = kanan layar. `titik`/`titik2`/`sumbu`/`atas` di ruang benda (meter); `r` = jari-jari gagang dalam px tokoh, menentukan seberapa rapat jari menutup.
 - `titik2`: benda membentang di antara kedua tangan; tangan kedua ditarik ke titiknya dengan IK dua ruas (bahu + siku), pergelangan kedua tangan diputar sejajar gagang.
 - `arah: [x,y,z]` (ruang tokoh) memaksa arah gagang tetap, mis. tongkat tegak.
-- `c3.ukurPegang()` → selisih titik genggam ↔ titik pegang benda (px). Diukur di 95 klip mocap @96 Hz: tidak pernah > 3 px, dan tidak menambah loncatan dibanding tangan kosong.
+- `c3.ukurPegang()` → selisih titik genggam ↔ titik pegang benda (px). Satu tangan: selalu 0. Dua tangan tanpa sikap (lengan dari klip): tangan kedua memegang di mana pun ia berada sepanjang gagang (40–112% jarak `titik`→`titik2`); 11 dari 103 klip masih meleset > 3 px di pose yang lengannya terentang jauh (kapak, panah, seret, tarik, gali…). Dengan sikap senjata (di bawah): < 1 px di semua kombinasi.
 - Benda yang dipegang diberi `userData.held = true` sehingga ikut diperiksa `qa-tembus`.
 
 Galeri: pilihan **Pegang** (tongkat / senapan) dan **Jarak → Dekat tangan**.
+
+## Sikap bersenjata (TOKOH_V2)
+
+Setelah `pegang(tokoh, 0, senapan, {titik, titik2, ...})`, isi `st.sikap` di `put`/`putKlip`: kaki dan badan tetap dari klip, badan atas diatur engine (senapan ditaruh relatif bahu, kedua tangan diraih ke gagang lewat IK, kepala menghadap searah laras saat membidik).
+
+| sikap | arti |
+|---|---|
+| `siaga` | laras ke bawah-depan, siap angkat |
+| `sandang` | menyilang di dada (jalan tegap, lari) |
+| `bidik` | popor di bahu, dada menyerong, pipi ke popor |
+| `pinggul` | laras datar setinggi pinggul |
+| `tembak`, `tembak-pinggul` | bidik/pinggul + hentakan tiap tembakan (`st.laju` tembakan/detik, bawaan 1,1) |
+
+- Perpindahan antarsikap dihaluskan (±0,3 dtk). `st.bidikY` / `st.bidikX` (rad) menaik-turunkan / menggeser arah bidik.
+- `c3.tembakFase` = detik sejak tembakan terakhir (untuk kilat laras / suara), `c3.hentak` 0..1.
+- Kalau tangan depan tidak sampai, ia bergeser mendekat sepanjang laras; tangan pelatuk dibatasi jangkauan lengan.
+- `assets/gerak/senjata.json`: 32 kombinasi klip dasar + sikap (patroli, maju-tembak, mundur-tembak, mengendap-bidik, jongkok-tembak, lari-sandang, …), tampil di galeri pada rak **Bersenjata**.
+
+## Saringan sumber mocap
+
+`bvh.mjs` kini merata-rata posisi sendi (segitiga ±5 frame sumber 120 Hz) sebelum diturunkan ke 24 fps, dan saringan sudut bawaan jadi dua lintasan (`halus: 2`). Hasil di 95 klip: percepatan rms titik badan turun 18%, jerk rms turun 7%; cek FK tetap lolos semua. Spek: `saring` (0 = mati), `halus`.
