@@ -162,3 +162,7 @@ tidak lagi tercampur pose berdiri.
 
 Telinga (dengan lekuk dalam) dan hidung rendah sebagai bentuk 3D, rambut belakang untuk look yang punya `hair`,
 dan tengkorak di grup sendiri (`C.tk`) yang meregang sedikit saat mulut terbuka lebar atau mata terbelalak (bertumpu di ubun-ubun, topi tidak ikut bergeser).
+
+## Kepala halus (TOKOH_V2)
+
+Kepala, telinga, hidung dan leher memakai satu bahan kulit lembut (matcap bergradasi halus), bukan lagi bola dua-warna yang ditempeli bidang wajah terang. Kanvas wajah kini transparan dan hanya berisi fitur (mata, alis, mulut, kumis, kacamata), jadi tidak ada lagi belahan gelap/terang maupun garis sambungan di tengah kepala. Kelopak mata pada kanvas transparan dihapus (`destination-out`) alih-alih ditimpa warna kulit. Badan lama tidak berubah.

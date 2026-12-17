@@ -139,19 +139,26 @@
     // ---------- kepala: bola + wajah 2D di belahan depan ----------
     C.head = new THREE.Group();
     if (V2) {   // leher pendek: sendi sendiri di pangkal leher, kepala naik sedikit; putaran kepala dibagi leher 40% / kepala 60%
-      C.neck = new THREE.Group(); C.neck.position.y = HIP - NECK - 6; C.torso.add(C.neck); P(C.neck, new THREE.CylinderGeometry(24, 28, 44, 14).translate(0, 12, 0), '#f6f3ec', 0, 0, 0, 3);
+      C.neck = new THREE.Group(); C.neck.position.y = HIP - NECK - 6; C.torso.add(C.neck); C.leherM = P(C.neck, new THREE.CylinderGeometry(24, 28, 44, 14).translate(0, 12, 0), '#f6f3ec', 0, 0, 0, 3);
       C.head.position.y = NL + 6; C.neck.add(C.head);
     } else { C.head.position.y = HIP - NECK; C.torso.add(C.head); }
     const hc = NECK - (TOP + HH / 2);                                  // neck → head centre (px)
     // TOKOH_V2: tengkorak (bola + wajah + telinga + hidung) di grup sendiri → bisa meregang saat mulut terbuka/kaget tanpa menggeser topi
     const TK = V2 ? new THREE.Group() : C.head; if (V2) { C.head.add(TK); C.tk = TK; }
-    { const sk = P(TK, new THREE.SphereGeometry(84, 28, 20), '#f6f3ec', 0, hc, 0, 5); sk.scale.set(1, 1.12, .96); }
-    if (V2) { const kulit = '#f6f3ec';
+    // TOKOH_V2: kulit kepala berbayang LEMBUT (gradasi halus, bukan dua warna bergaris) dan wajah digambar transparan di atasnya
+    // → tidak ada lagi tambalan terang di depan / belahan gelap-terang / garis tengah.
+    let KULIT = '#f6f3ec';
+    if (V2 && opts.mat !== 'std') { const cv = document.createElement('canvas'); cv.width = cv.height = 128; const g = cv.getContext('2d'), im = g.createImageData(128, 128), Lx = -.4, Ly = .5, Lz = .77;
+      for (let y = 0; y < 128; y++) for (let x = 0; x < 128; x++) { const nx = (x - 63.5) / 63.5, ny = (63.5 - y) / 63.5, r2 = Math.min(1, nx * nx + ny * ny), nz = Math.sqrt(1 - r2), d = nx * Lx + ny * Ly + nz * Lz, k = smooth((d + .35) / 1.1), i = (y * 128 + x) * 4;
+        im.data[i] = 222 + 26 * k; im.data[i + 1] = 216 + 29 * k; im.data[i + 2] = 205 + 33 * k; im.data[i + 3] = 255; }
+      g.putImageData(im, 0, 0); const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; KULIT = new THREE.MeshMatcapMaterial({ color: opts.dim ? new THREE.Color(1, 1, 1).multiplyScalar(opts.dim) : 0xffffff, matcap: tx, toneMapped: false }); }
+    { const sk = P(TK, new THREE.SphereGeometry(84, V2 ? 40 : 28, V2 ? 28 : 20), KULIT, 0, hc, 0, 5); sk.scale.set(1, 1.12, .96); }
+    if (V2) { const kulit = KULIT; if (C.leherM && typeof KULIT !== 'string') C.leherM.material = KULIT;
       // telinga: cakram tebal di sisi kepala setinggi mata, sedikit condong ke belakang + lekuk dalam → arah hadap terbaca dari samping/belakang
       [-1, 1].forEach(k => { const e = P(TK, new THREE.SphereGeometry(1, 14, 10).scale(9, 21, 14), kulit, k * 83, hc + 2, -8, 3); e.rotation.set(0, k * .35, -k * .12);
         const d = P(TK, new THREE.SphereGeometry(1, 10, 8).scale(3, 11, 7), '#d9d3c4', k * 90, hc + 1, -7, 0); d.rotation.copy(e.rotation); });
       // hidung: tonjolan rendah di antara mata dan mulut (dari depan nyaris tak terlihat, dari samping memberi profil)
-      P(TK, new THREE.SphereGeometry(1, 14, 10).scale(7, 8.5, 13), new THREE.MeshBasicMaterial({ color: kulit, toneMapped: false }), 0, hc - 22, 75, 2.2);   // warna datar = sama dengan gambar wajah → dari depan cuma garis tipis
+      P(TK, new THREE.SphereGeometry(1, 14, 10).scale(7, 8.5, 13), kulit, 0, hc - 22, 75, 2.2);   // warna datar = sama dengan gambar wajah → dari depan cuma garis tipis
       if (L.hair) { const r = P(TK, new THREE.SphereGeometry(86.5, 24, 14, Math.PI * 1.05, Math.PI * .9, Math.PI * .22, Math.PI * .5), L.hair, 0, hc, 0, 0); r.scale.set(1, 1.12, .97); }   // rambut belakang/tengkuk di bawah topi
     }
     const FX0 = CX - 96, FY0 = TOP - 6, FW = 192, FH = HH + 30;
@@ -264,7 +271,7 @@
     let faceKey = '', bodyKey = '';
     function paint(st) {
       const fk = JSON.stringify([st.expr, st.talk, st.blink, st.look, st.muka]);
-      if (fk !== faceKey) { faceKey = fk; const g = C.faceCv.getContext('2d'); g.setTransform(2, 0, 0, 2, -FX0 * 2, -FY0 * 2); g.fillStyle = '#f6f3ec'; g.fillRect(0, 0, 560, 840); YC.drawChar(g, noHat, { ...st, part: 'head', sub: ['base', 'face'] }); C.faceTx.needsUpdate = true; }
+      if (fk !== faceKey) { faceKey = fk; const g = C.faceCv.getContext('2d'); g.setTransform(2, 0, 0, 2, -FX0 * 2, -FY0 * 2); if (V2) { g.clearRect(0, 0, 560, 840); YC.drawChar(g, noHat, { ...st, _tr: true, part: 'head', sub: ['face'] }); } else { g.fillStyle = '#f6f3ec'; g.fillRect(0, 0, 560, 840); YC.drawChar(g, noHat, { ...st, part: 'head', sub: ['base', 'face'] }); } C.faceTx.needsUpdate = true; }
       const bk = JSON.stringify([st.wind, st.breath]);
       if (bk !== bodyKey) { bodyKey = bk; const g = C.bodyCv.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, BW * 2, BH * 2); g.setTransform(2, 0, 0, 2, -BX0 * 2, -BY0 * 2); YC.drawChar(g, L, { ...st, part: 'body' }); C.bodyTx.needsUpdate = true; }
     }

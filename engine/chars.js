@@ -238,7 +238,7 @@
           g.beginPath(); g.arc(ex + lk * (1 - .4 * lebar), ey + 3 - 2 * lebar, 7.5 - 3.6 * lebar, 0, 7); g.fillStyle = INK; g.fill();
           const lid = M.lid + (1 - M.lid) * (tutup / .6), ly = ey - 12 + lid * 16, aL = 1 - cl01(lebar * 2.5);
           if (aL > .02) { g.globalAlpha = aMata * aL;
-            g.beginPath(); g.moveTo(ex - 24, ly - 30); g.lineTo(ex + 24, ly - 30); g.lineTo(ex + 24, ly + k * M.tilt * .5); g.quadraticCurveTo(ex, ly - 3, ex - 24, ly - k * M.tilt * .5); g.closePath(); g.fillStyle = SKIN; g.fill();
+            g.beginPath(); g.moveTo(ex - 24, ly - 30); g.lineTo(ex + 24, ly - 30); g.lineTo(ex + 24, ly + k * M.tilt * .5); g.quadraticCurveTo(ex, ly - 3, ex - 24, ly - k * M.tilt * .5); g.closePath(); if (s._tr) { const a0 = g.globalAlpha; g.globalAlpha = 1; g.globalCompositeOperation = 'destination-out'; g.fill(); g.globalCompositeOperation = 'source-over'; g.globalAlpha = a0; } else { g.fillStyle = SKIN; g.fill(); }
             g.beginPath(); g.moveTo(ex - 22, ly - k * M.tilt * .5); g.quadraticCurveTo(ex, ly - 4, ex + 22, ly + k * M.tilt * .5); g.lineWidth = 6.5; g.strokeStyle = INK; g.stroke(); }
         } else {   // terpejam: garis kelopak melengkung (∩ tertawa … ∪ kedip/sedih)
           const u = (tutup - .6) / .4, lg = M.lengk * u, pos = Math.max(0, lg), neg = Math.max(0, -lg);
@@ -297,7 +297,7 @@
       const ly = ey - 12 + lid * 16;
       // cover the pupil above the lid with skin, then the lid line
       g.beginPath(); g.moveTo(ex - 24, ly - 30); g.lineTo(ex + 24, ly - 30); g.lineTo(ex + 24, ly + k * tilt * .5); g.quadraticCurveTo(ex, ly - 3, ex - 24, ly - k * tilt * .5); g.closePath();
-      g.fillStyle = k < 0 ? SKIN : SKIN_SH; g.fill();
+      if (s._tr) { g.globalCompositeOperation = 'destination-out'; g.fill(); g.globalCompositeOperation = 'source-over'; } else { g.fillStyle = k < 0 ? SKIN : SKIN_SH; g.fill(); }   // _tr: wajah di kanvas transparan (kepala 3D halus) → bagian atas pupil dihapus, bukan ditambal warna kulit
       g.beginPath(); g.moveTo(ex - 22, ly - k * tilt * .5); g.quadraticCurveTo(ex, ly - 4, ex + 22, ly + k * tilt * .5);
       g.lineWidth = 6.5; g.strokeStyle = INK; g.stroke();
     });
