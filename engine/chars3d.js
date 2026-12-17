@@ -296,6 +296,7 @@
           const cL = L.lari ? smooth((vXB - 3.1) / .5) : 0; if (cL > 0) Kw = mixK(Kw, cycAt(L.lari, j / (L.lari.panjang * C.skala)), cL); }   // > ±3,1 m/s X Bot (tokoh kaki pendek: ±1,3 m/s dunia) → lari kecil (badan condong, lengan menekuk)
         const Kd = cd0 ? loopAt(cd0, t + (G.seed || 0)) : L.diam ? loopAt(L.diam, t + (G.seed || 0)) : null;
         K = Kw && Kd ? mixK(Kd, Kw, wW) : (Kw || Kd);
+        if (K && ((cs && cs.kepala === 'asli' && wW > .5) || (cd0 && cd0.kepala === 'asli' && wW <= .5))) K.kepAsli = 1;
         const restA = a => !a || (a[0] < .55 && a[1] < .6), rest = restA(st.armL) && restA(st.armR) && !st.fwdL && !st.fwdR;
         armsFromK = rest && (cd0 || wW > .02) ? (cd0 ? 1 : wW) : 0;
         if (K) K = { ...K, bob: K.bob - q * .022 / C.skala, kR_kn: K.kR_kn + q * .26, kL_kn: K.kL_kn + q * .26 };
@@ -321,7 +322,8 @@
       }
       if (m.torsoAdd) { C.torso.rotation.x += m.torsoAdd[0]; C.torso.rotation.y += m.torsoAdd[1]; C.torso.rotation.z += m.torsoAdd[2]; }
       // kepala menstabilkan diri: melawan putaran dada & panggul
-      C.head.rotation.set(-C.torso.rotation.x * .7 + Math.cos(2 * ph - .6) * .02 * vv + (K ? K.kepX * .6 - (K.hipX || 0) * .95 : 0), -C.torso.rotation.y * .85 - C.hip.rotation.y * .6 + (m.headYaw || 0) + (K ? K.kepY * .6 : 0), -C.torso.rotation.z * .6 - q * .03 + (m.headTilt || 0) + (K ? K.kepZ * .6 : 0));
+      if (K && K.kepAsli) C.head.rotation.set(K.kepX, K.kepY, K.kepZ);   // mocap: arah kepala relatif dada apa adanya (bukan ditegakkan melawan condong badan)
+      else C.head.rotation.set(-C.torso.rotation.x * .7 + Math.cos(2 * ph - .6) * .02 * vv + (K ? K.kepX * .6 - (K.hipX || 0) * .95 : 0), -C.torso.rotation.y * .85 - C.hip.rotation.y * .6 + (m.headYaw || 0) + (K ? K.kepY * .6 : 0), -C.torso.rotation.z * .6 - q * .03 + (m.headTilt || 0) + (K ? K.kepZ * .6 : 0));
       // ---- gerak sekunder: ujung mantel, topi, lengan diam, syal/dasi/kacu ----
       if (V2) {   // dada berputar di pinggang (WY di atas titik panggul), bukan di ujung bawah mantel
         _Qt.setFromEuler(C.torso.rotation); _V3.set(0, WY, 0).applyQuaternion(_Qt); C.torso.position.set(-_V3.x, WY - _V3.y, -_V3.z);
@@ -355,10 +357,61 @@
         C.arms.forEach(A => { _Qw.setFromEuler(A.sh.rotation); _V3.set(0, -1, 0).applyQuaternion(_Qw); const lift = smooth((_V3.y + .35) / 1.2) * .55 + (m.angkatBahu || 0);
           A.cl.rotation.set(0, 0, A.k * lift); A.sh.quaternion.copy(_Qi).setFromEuler(A.cl.rotation).invert().multiply(_Qw); });
         const hr = C.head.rotation; C.neck.rotation.set(hr.x * .4, hr.y * .4, hr.z * .4); hr.set(hr.x * .6, hr.y * .6, hr.z * .6);
+        if (K && !root.__tanpaJaga) C.jaga();   // klip gerak (proporsi X Bot ≠ tokoh bermantel lebar): lengan/lutut tidak boleh masuk badan
       }
       const wind = (st.wind || 0) - vv * 1.2 + Math.sin(2 * ph - 1.0) * .35 * vv + Math.sin(t * 2.3) * .18 * idle + q * .6;
       paint({ ...st, wind: +wind.toFixed(1) });
     };
+    // ---- badan sebagai volume (ruang panggul, px): alat ukur tembus (C.tembus) & penjaga lengan/lutut (TOKOH_V2, klip gerak) ----
+    const PR0 = [[92, h0], [90, h0 + (hS - h0) * .3], [85, h0 + (hS - h0) * .62], [80, hS - 40], [74, hS], [50, hTop - 4], [1, hTop]];
+    const Rb = y => { if (y <= h0) return 92; for (let i = 1; i < PR0.length; i++) if (y <= PR0[i][1]) { const a = PR0[i - 1], b = PR0[i]; return a[0] + (b[0] - a[0]) * (y - a[1]) / ((b[1] - a[1]) || 1); } return 1; };
+    const V = () => new THREE.Vector3(), _Pa = V(), _S = V(), _E = V(), _H = V(), _T = V(), _d0 = V(), _d1 = V(), _Mi = new THREE.Matrix4(), _Mc = new THREE.Matrix4(), _Ms = new THREE.Matrix4(), _Me = new THREE.Matrix4(), _Mk = new THREE.Matrix4(), _Qd = new THREE.Quaternion(), _Qp = new THREE.Quaternion(), _Qq = new THREE.Quaternion();
+    // titik p terhadap badan: lat = kelonggaran samping (lengan memang menempel di sisi badan), rad = jari-jari ruas, yMin = batas bawah yang diperiksa.
+    // Mengembalikan kedalaman (px, 0 = di luar); kalau `out` diberi, diisi titik terdekat di permukaan.
+    const SISI = {};   // sisi keluar (depan/belakang) tiap titik, dikunci sejak titik itu mulai masuk → tidak berpindah sisi di tengah jalan
+    function keluar(p, lat, rad, yMin, out, kunci) {
+      const atas = !V2 || p.y > WY, q = _Pa.copy(p); if (atas) q.applyMatrix4(_Mi.copy(C.torso.matrix).invert());
+      if (q.y < yMin || q.y > hTop + rad * .4) return 0;
+      const R = Rb(q.y), a = Math.max(10, R - lat + rad), b = R * .74 + rad * .85, n = Math.hypot(q.x / a, q.z / b);
+      if (n >= 1) { if (kunci) SISI[kunci] = 0; return 0; }
+      if (out) {   // keluar lewat depan/belakang (x tetap) selama titik masih di tengah badan; mendekati sisi → keluar menyamping (radial). Dicampur halus supaya tidak meloncat.
+        const u = Math.min(.98, Math.abs(q.x) / a), sg = (kunci && SISI[kunci]) || (q.z >= 0 ? 1 : -1), zs = b * Math.sqrt(1 - u * u) * sg, w = n < .05 ? 0 : smooth((u - .55) / .35);
+        const rx = n < .05 ? q.x : q.x / n, rz = n < .05 ? zs : q.z / n; q.x += (rx - q.x) * w; q.z = zs + (rz - zs) * w;
+        if (kunci) SISI[kunci] = sg;
+        if (atas) q.applyMatrix4(C.torso.matrix); out.copy(q); }
+      return (1 - n) * Math.min(a, b);
+    }
+    function keluarKepala(p, rad, out) {
+      const H = C.head; H.updateMatrix(); _Mk.copy(C.torso.matrix); if (C.neck) { C.neck.updateMatrix(); _Mk.multiply(C.neck.matrix); } _Mk.multiply(H.matrix);
+      const q = _Pa.copy(p).applyMatrix4(_Mi.copy(_Mk).invert()), a = 84 + rad, b = 94 + rad, c = 81 + rad, n = Math.hypot(q.x / a, (q.y - hc) / b, q.z / c);
+      if (n >= 1) return 0;
+      if (out) { if (n < .05) q.z = c; else { q.x /= n; q.y = hc + (q.y - hc) / n; q.z /= n; } out.copy(q.applyMatrix4(_Mk)); }
+      return (1 - n) * c;
+    }
+    // putar sendi `node` (induknya bermatriks Mpar di ruang panggul) di titik `pivot` supaya arah pivot→dari menjadi pivot→ke
+    const putarKe = (node, Mpar, pivot, dari, ke) => { _d0.copy(dari).sub(pivot).normalize(); _d1.copy(ke).sub(pivot).normalize(); _Qd.setFromUnitVectors(_d0, _d1);
+      if (Mpar) { _Qp.setFromRotationMatrix(Mpar); _Qq.copy(_Qp).invert().multiply(_Qd).multiply(_Qp); } else _Qq.copy(_Qd); node.quaternion.premultiply(_Qq); };
+    const LAT = 34, YKAKI = 24;
+    const lenganM = A => { if (A.cl) { A.cl.updateMatrix(); _Mc.multiplyMatrices(C.torso.matrix, A.cl.matrix); } else _Mc.copy(C.torso.matrix); A.sh.updateMatrix(); _Ms.multiplyMatrices(_Mc, A.sh.matrix); A.el.updateMatrix(); _Me.multiplyMatrices(_Ms, A.el.matrix); };
+    // penjaga: siku, lengan bawah & tangan didorong ke permukaan badan/kepala; lutut didorong keluar dada; betis yang masuk dada → tekukan lutut dikurangi
+    C.jaga = () => { C.torso.updateMatrix();
+      C.arms.forEach((A, ai) => { for (let it = 0; it < 2; it++) { lenganM(A); _S.setFromMatrixPosition(_Ms); _E.set(0, -104, 0).applyMatrix4(_Ms);
+        if (keluar(_E, LAT, 17, h0, _T, 's' + ai) > 1) { putarKe(A.sh, _Mc, _S, _E, _T); lenganM(A); _E.set(0, -104, 0).applyMatrix4(_Ms); }
+        let ubah = false; for (const [yy, rad] of [[-106, 21], [-52, 16]]) { _H.set(0, yy, 0).applyMatrix4(_Me);
+          if (keluar(_H, LAT, rad, h0, _T, 'h' + ai + yy) > 1 || keluarKepala(_H, rad, _T) > 1) { putarKe(A.el, _Ms, _E, _H, _T); lenganM(A); ubah = true; } }
+        if (!ubah) break; } });
+      C.legs.forEach(l => { l.th.updateMatrix(); _S.setFromMatrixPosition(l.th.matrix); _E.set(0, -legLen, 0).applyMatrix4(l.th.matrix);
+        if (keluar(_E, 6, 22, YKAKI, _T) > 1) { putarKe(l.th, null, _S, _E, _T); l.th.updateMatrix(); }
+        // betis/pergelangan masuk dada → tekukan lutut dikurangi sampai pas di luar (bagi dua: hasilnya berubah halus antar-frame, tidak bertangga)
+        const kn0 = l.sh.rotation.x, masuk = f => { l.sh.rotation.x = kn0 * f; l.sh.updateMatrix(); _Ms.multiplyMatrices(l.th.matrix, l.sh.matrix);
+          return keluar(_H.set(0, -legLen, 0).applyMatrix4(_Ms), 6, 18, YKAKI) > 2 || keluar(_T.set(0, -legLen * .55, 0).applyMatrix4(_Ms), 6, 18, YKAKI) > 2; };
+        if (masuk(1)) { let lo = 0, hi = 1; for (let it = 0; it < 9; it++) { const f = (lo + hi) / 2; if (masuk(f)) hi = f; else lo = f; } l.sh.rotation.x = kn0 * lo; } }); };
+    // ukur: kedalaman tembus terparah (px) per bagian pada pose sekarang
+    C.tembus = () => { C.torso.updateMatrix(); const o = { siku: 0, lengan: 0, tangan: 0, kepala: 0, lutut: 0, betis: 0 }, mx = (k, v) => { if (v > o[k]) o[k] = v; };
+      C.arms.forEach(A => { lenganM(A); mx('siku', keluar(_E.set(0, -104, 0).applyMatrix4(_Ms), LAT, 17, h0)); _H.set(0, -52, 0).applyMatrix4(_Me); mx('lengan', keluar(_H, LAT, 16, h0)); mx('kepala', keluarKepala(_H, 16));
+        _H.set(0, -106, 0).applyMatrix4(_Me); mx('tangan', keluar(_H, LAT, 21, h0)); mx('kepala', keluarKepala(_H, 21)); });
+      C.legs.forEach(l => { l.th.updateMatrix(); l.sh.updateMatrix(); mx('lutut', keluar(_E.set(0, -legLen, 0).applyMatrix4(l.th.matrix), 6, 22, YKAKI)); _Ms.multiplyMatrices(l.th.matrix, l.sh.matrix);
+        mx('betis', keluar(_H.set(0, -legLen, 0).applyMatrix4(_Ms), 6, 18, YKAKI)); mx('betis', keluar(_H.set(0, -legLen * .55, 0).applyMatrix4(_Ms), 6, 18, YKAKI)); }); return o; };
     C.handPos = (i, v) => C.arms[i].hand.getWorldPosition(v || new THREE.Vector3());
     C.skala = 2 * legLen * S / XB_LEG;                                 // meter tokoh per meter X Bot (klip CozyClay)
     C.setLayer = n => meshes.forEach(o => o.layers.set(n));
@@ -390,8 +443,8 @@
     const F = data.f, n = F.length, cols = data.kolom, fps = data.fps || 24, tg = data.tangan || {};
     const handAt = (side, f) => { let h; for (const [f0, v] of tg[side] || []) if (f >= f0) h = v; return h; };
     return function (t, putar) {   // putar = klip berulang (siklus/diam): frame terakhir bersambung ke frame 0 lewat interpolasi, bukan meloncat
-      if (putar) { const K = loopAt(data, t), u = ((t * fps) % n + n) % n; K.tangan = { handL: handAt('handL', u), handR: handAt('handR', u) }; K.frame = u; return K; }
-      const u = clamp(t * fps, 0, n - 1), i = Math.max(0, Math.min(n - 2, Math.floor(u))), k = u - i, a = F[i], b = F[i + 1] || a, K = rowK(cols, a, b, k, F[i - 1], F[i + 2]);
+      if (putar) { const K = loopAt(data, t), u = ((t * fps) % n + n) % n; if (data.kepala === 'asli') K.kepAsli = 1; K.tangan = { handL: handAt('handL', u), handR: handAt('handR', u) }; K.frame = u; return K; }
+      const u = clamp(t * fps, 0, n - 1), i = Math.max(0, Math.min(n - 2, Math.floor(u))), k = u - i, a = F[i], b = F[i + 1] || a, K = rowK(cols, a, b, k, F[i - 1], F[i + 2]); if (data.kepala === 'asli') K.kepAsli = 1;
       K.tangan = { handL: handAt('handL', u), handR: handAt('handR', u) }; K.frame = u;
       return K;
     };

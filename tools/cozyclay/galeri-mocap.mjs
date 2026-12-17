@@ -113,7 +113,7 @@ document.getElementById('look').onchange=e=>{look=e.target.value};document.getEl
 document.querySelectorAll('.rak').forEach(r=>r.onclick=e=>{const b=e.target.closest('button');if(b)pick(b.dataset.k)});
 function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(playing){t+=dt*sp;T+=dt*sp;if(t>total()){t=INFO[cur].j==='sekali'?0:t-total();if(INFO[cur].j==='sekali')T=0}}draw();scrub.value=Math.round(t/total()*1000);tt.textContent=Math.min(t,INFO[cur].d).toFixed(2)+' / '+INFO[cur].d.toFixed(2)+' dtk';requestAnimationFrame(loop)}
 pick(Object.keys(INFO)[0]);requestAnimationFrame(loop);
-window.__galeri={badan(v){bd=v},pick,seek(x){playing=false;t=T=x;draw()},names:Object.keys(INFO),info:INFO,total,ukur(){const c=g.userData.c3,v=new THREE.Vector3(),o=[];g.updateMatrixWorld(true);for(const n of [c.arms[0].hand,c.arms[1].hand,c.arms[0].el,c.arms[1].el,c.legs[0].sh,c.legs[1].sh,c.legs[0].ft,c.legs[1].ft,c.head]){if(!n)continue;n.getWorldPosition(v);o.push(v.x,v.y,v.z)}return o}};
+window.__galeri={badan(v){bd=v},pick,seek(x){playing=false;t=T=x;draw()},names:Object.keys(INFO),info:INFO,total,tembus(){return g.userData.c3.tembus()},condong(){const c=g.userData.c3,v=new THREE.Vector3(0,0,1);g.updateMatrixWorld(true);return v.transformDirection(c.head.matrixWorld).y},ukur(){const c=g.userData.c3,v=new THREE.Vector3(),o=[];g.updateMatrixWorld(true);for(const n of [c.arms[0].hand,c.arms[1].hand,c.arms[0].el,c.arms[1].el,c.legs[0].sh,c.legs[1].sh,c.legs[0].ft,c.legs[1].ft,c.head]){if(!n)continue;n.getWorldPosition(v);o.push(v.x,v.y,v.z)}return o}};
 }
 </script></body></html>`;
 fs.mkdirSync(path.join(ROOT, 'dist'), { recursive: true });

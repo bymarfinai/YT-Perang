@@ -130,3 +130,12 @@ Di engine: interpolasi antar-frame klip memakai kurva Catmull-Rom (bukan garis l
 klip berulang yang diputar lewat `putKlip` bersambung dari frame terakhir ke frame 0.
 
 Alat ukur: `__galeri.ukur()` di galeri mengembalikan posisi dunia tangan/siku/lutut/telapak/kepala; sentakan = selisih kedua posisi itu pada 96 Hz.
+
+### Penjaga tembus badan dan arah kepala
+
+- **Penjaga (`C.jaga`, hanya `TOKOH_V2`, saat tokoh digerakkan klip):** siku, lengan bawah, dan tangan yang masuk ke badan/kepala
+  didorong ke permukaan terdekat (lewat depan/belakang; sisi keluarnya dikunci sejak titik mulai masuk supaya tidak meloncat).
+  Lutut yang masuk dada didorong keluar; betis yang masuk dada → tekukan lutut dikurangi. Matikan untuk membandingkan: `window.__tanpaJaga = true`.
+- **Alat ukur (`C.tembus()`):** kedalaman tembus terparah (px) per bagian pada pose sekarang: `siku, lengan, tangan, kepala, lutut, betis`.
+- **Kepala klip mocap** (`kepala: 'asli'` di JSON hasil bake): mengikuti arah kepala asli relatif dada.
+  Klip CozyClay tetap memakai kepala yang "menegakkan diri" melawan condong badan.

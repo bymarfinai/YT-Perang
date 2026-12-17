@@ -80,7 +80,7 @@ export function muatBVH(file, { xbLeg = .889, kecepatan = 1, hadap = 0, acuan = 
   const a = hadap * D - yaw[acuan], Ra = ROT.Y(a), p0 = mentah[acuan].P[ix('Hips')];
   const frames = mentah.map((s, k) => {
     const P = s.P.map(p => { const q = mv(Ra, [p[0] - p0[0], 0, p[2] - p0[2]]); return [q[0] * S, p[1] * S, q[2] * S]; }), R = s.R.map(r => mm(Ra, r));
-    const dada = mm(s.R[ix('Spine2')], T(T0.R[ix('Spine2')])), kep = mm(s.R[ix('Head')], T(T0.R[ix('Head')])), e = fromXYZ(mm(T(dada), kep)).map(v => Math.max(-40, Math.min(40, v / D * .7)));
+    const dada = mm(s.R[ix('Spine2')], T(T0.R[ix('Spine2')])), kep = mm(s.R[ix('Head')], T(T0.R[ix('Head')])), e = fromXYZ(mm(T(dada), kep)).map(v => Math.max(-65, Math.min(65, v / D)));   // arah kepala relatif dada apa adanya (klip ditandai kepala:'asli')
     return { s: { P, R }, c: { yaw: (yaw[k] + a) / D, head_pitch: e[0], head_yaw: e[1], head_roll: -e[2] } };
   });
   return { sk, frames, fps: 24, info: { sendi: B.J.length, frameAsli: B.n, fpsAsli: Math.round(1 / B.dt), skala: S, tapak: tapak * S } };
