@@ -234,6 +234,8 @@ if (JENIS === 'gestur') {
   console.log(`gestur ${n} frame, lengan bergerak ${(ang(u0, u1) / D).toFixed(0)}°, puncak badan ${Math.max(...extra.profil.badan.flat().map(Math.abs)).toFixed(3)} rad`);
 }
 if (src.bvh) extra.kepala = 'asli';
+if (src.ekspresi) extra.ekspresi = src.ekspresi;   // 'nama' atau [[bagian 0..1, 'nama'], …]
+if (src.bicara) extra.bicara = true;
 const hasil = { nama: path.basename(nama), jenis: JENIS, sumber, satuan: 'akar & bob: meter X Bot', xbLeg: r3(xbLeg), fps,
   qa: { ok: qa.ok, total: qa.total ?? 0 }, ...extra, tangan: src.tangan || {}, kolom: KOLOM, f: F };
 fs.mkdirSync(path.dirname(path.join(DOUT, nama)), { recursive: true });

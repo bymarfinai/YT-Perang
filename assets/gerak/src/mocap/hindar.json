@@ -7,5 +7,15 @@
  ],
  "kelompok": "perang",
  "sumber": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), klip 76_03",
- "catatan": "Menangkis dengan tangan lalu mencondongkan badan mengelak ke belakang."
+ "catatan": "Menangkis dengan tangan lalu mencondongkan badan mengelak ke belakang.",
+ "ekspresi": [
+  [
+   0,
+   "shock"
+  ],
+  [
+   0.6,
+   "worried"
+  ]
+ ]
 }

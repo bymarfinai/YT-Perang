@@ -7,5 +7,6 @@
  ],
  "kelompok": "lokomosi",
  "sumber": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), klip 105_32",
- "catatan": "Jalan pelan ragu-ragu, badan condong menjauh ke belakang, langkah sempit berjinjit, satu siklus 53 frame (~0,55 m/s); pakai untuk tokoh ketakutan/enggan maju."
+ "catatan": "Jalan pelan ragu-ragu, badan condong menjauh ke belakang, langkah sempit berjinjit, satu siklus 53 frame (~0,55 m/s); pakai untuk tokoh ketakutan/enggan maju.",
+ "ekspresi": "takut"
 }

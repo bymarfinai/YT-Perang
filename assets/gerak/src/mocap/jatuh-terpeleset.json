@@ -7,5 +7,15 @@
  ],
  "kelompok": "perang",
  "sumber": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), klip 90_18",
- "catatan": "Kaki tersapu ke depan, jatuh telentang; untuk terpeleset atau terhempas ledakan."
+ "catatan": "Kaki tersapu ke depan, jatuh telentang; untuk terpeleset atau terhempas ledakan.",
+ "ekspresi": [
+  [
+   0,
+   "shock"
+  ],
+  [
+   0.45,
+   "sakit"
+  ]
+ ]
 }

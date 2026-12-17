@@ -139,3 +139,11 @@ Alat ukur: `__galeri.ukur()` di galeri mengembalikan posisi dunia tangan/siku/lu
 - **Alat ukur (`C.tembus()`):** kedalaman tembus terparah (px) per bagian pada pose sekarang: `siku, lengan, tangan, kepala, lutut, betis`.
 - **Kepala klip mocap** (`kepala: 'asli'` di JSON hasil bake): mengikuti arah kepala asli relatif dada.
   Klip CozyClay tetap memakai kepala yang "menegakkan diri" melawan condong badan.
+
+### Ekspresi bawaan klip
+
+Tiap spec mocap punya `ekspresi`: satu nama (`"tegang"`) atau garis waktu `[[bagian 0..1, "nama"], …]`
+(mis. jatuh-depan: `[[0,"shock"],[0.5,"sakit"]]`), dan opsional `bicara: true` (mulut bergerak). Ikut tersimpan di JSON hasil bake.
+Engine memakainya **hanya kalau adegan tidak mengisi `st.expr` / `st.talk` sendiri**; ekspresi dari adegan selalu menang.
+
+Ekspresi aksi baru di `engine/chars.js` (selain 10 yang lama): `tegang` (mengejan, gigi terkatup), `teriak`, `tawa`, `tangis`, `sakit`, `takut`.

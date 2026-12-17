@@ -7,5 +7,19 @@
  ],
  "kelompok": "lokomosi",
  "sumber": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), klip 127_26",
- "catatan": "Lari, melompati rintangan rendah (melayang ±f13–f22), mendarat lalu lanjut lari, 2,0 dtk (~3 m); pakai untuk melompati parit/karung pasir."
+ "catatan": "Lari, melompati rintangan rendah (melayang ±f13–f22), mendarat lalu lanjut lari, 2,0 dtk (~3 m); pakai untuk melompati parit/karung pasir.",
+ "ekspresi": [
+  [
+   0,
+   "stern"
+  ],
+  [
+   0.3,
+   "tegang"
+  ],
+  [
+   0.8,
+   "stern"
+  ]
+ ]
 }

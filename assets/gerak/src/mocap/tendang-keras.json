@@ -7,5 +7,19 @@
  ],
  "kelompok": "bola",
  "sumber": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), klip 11_01",
- "catatan": "Ancang-ancang lalu tendangan keras dengan ayunan lengan lebar dan badan berputar setelah menendang; pakai untuk tembakan ke gawang."
+ "catatan": "Ancang-ancang lalu tendangan keras dengan ayunan lengan lebar dan badan berputar setelah menendang; pakai untuk tembakan ke gawang.",
+ "ekspresi": [
+  [
+   0,
+   "stern"
+  ],
+  [
+   0.45,
+   "teriak"
+  ],
+  [
+   0.8,
+   "stern"
+  ]
+ ]
 }

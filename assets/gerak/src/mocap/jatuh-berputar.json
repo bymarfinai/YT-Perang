@@ -7,5 +7,15 @@
  ],
  "kelompok": "perang",
  "sumber": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), klip 85_07",
- "catatan": "Menendang lalu terpelanting berputar dan jatuh telentang; untuk terlempar/terhantam."
+ "catatan": "Menendang lalu terpelanting berputar dan jatuh telentang; untuk terlempar/terhantam.",
+ "ekspresi": [
+  [
+   0,
+   "shock"
+  ],
+  [
+   0.5,
+   "dizzy"
+  ]
+ ]
 }

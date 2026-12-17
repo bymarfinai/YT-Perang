@@ -16,6 +16,8 @@
   const rowK = (cols, a, b, k, z, c, o = {}) => { const k2 = k * k, k3 = k2 * k, h1 = 3 * k2 - 2 * k3, h2 = k3 - 2 * k2 + k, h3 = k3 - k2;
     for (let j = 0; j < cols.length; j++) { const d1 = dK(b[j] - a[j]), d0 = z ? dK(a[j] - z[j]) : d1, d2 = c ? dK(c[j] - b[j]) : d1; o[cols[j]] = a[j] + d1 * h1 + (d0 + d1) * .5 * h2 + (d1 + d2) * .5 * h3; } return o; };
   const cycAt = (d, u) => { const n = d.f.length, x = ((u % 1) + 1) % 1 * n, i = Math.floor(x) % n; return rowK(d.kolom, d.f[i], d.f[(i + 1) % n], x - Math.floor(x), d.f[(i + n - 1) % n], d.f[(i + 2) % n]); };
+  // ekspresi bawaan klip: d.ekspresi = 'nama' atau [[bagian 0..1, 'nama'], …] (dipakai hanya kalau adegan tidak menentukan st.expr)
+  const exprAt = (d, f) => { const e = d && d.ekspresi; if (!e) return undefined; if (typeof e === 'string') return e; let x; for (const [f0, v] of e) if (f >= f0 - 1e-6) x = v; return x; };
   const loopAt = (d, t) => cycAt(d, t * (d.fps || 24) / d.f.length);
   const mixK = (A, B, k) => { const o = {}; for (const c in A) o[c] = typeof A[c] === 'number' ? A[c] + (B[c] - A[c]) * k : A[c]; return o; };
 
@@ -297,6 +299,7 @@
         const Kd = cd0 ? loopAt(cd0, t + (G.seed || 0)) : L.diam ? loopAt(L.diam, t + (G.seed || 0)) : null;
         K = Kw && Kd ? mixK(Kd, Kw, wW) : (Kw || Kd);
         if (K && ((cs && cs.kepala === 'asli' && wW > .5) || (cd0 && cd0.kepala === 'asli' && wW <= .5))) K.kepAsli = 1;
+        if (K) { const de = wW > .5 ? cs : cd0; if (de) { K.expr = exprAt(de, wW > .5 ? (((j / (cs.panjang * C.skala)) % 1) + 1) % 1 : ((t * 24 / de.f.length) % 1 + 1) % 1); K.bicara = de.bicara; } }
         const restA = a => !a || (a[0] < .55 && a[1] < .6), rest = restA(st.armL) && restA(st.armR) && !st.fwdL && !st.fwdR;
         armsFromK = rest && (cd0 || wW > .02) ? (cd0 ? 1 : wW) : 0;
         if (K) K = { ...K, bob: K.bob - q * .022 / C.skala, kR_kn: K.kR_kn + q * .26, kL_kn: K.kL_kn + q * .26 };
@@ -360,7 +363,9 @@
         if (K && !root.__tanpaJaga) C.jaga();   // klip gerak (proporsi X Bot ≠ tokoh bermantel lebar): lengan/lutut tidak boleh masuk badan
       }
       const wind = (st.wind || 0) - vv * 1.2 + Math.sin(2 * ph - 1.0) * .35 * vv + Math.sin(t * 2.3) * .18 * idle + q * .6;
-      paint({ ...st, wind: +wind.toFixed(1) });
+      // wajah mengikuti klip kalau adegan tidak menentukan ekspresi/bicara sendiri
+      const eK = K && st.expr === undefined ? K.expr : undefined, bK = K && K.bicara && st.talk === undefined ? +(Math.max(0, Math.sin(t * 9.5) * .6 + Math.sin(t * 5.3) * .4) * .9).toFixed(1) : undefined;
+      paint({ ...st, ...(eK ? { expr: eK } : null), ...(bK !== undefined ? { talk: bK } : null), wind: +wind.toFixed(1) });
     };
     // ---- badan sebagai volume (ruang panggul, px): alat ukur tembus (C.tembus) & penjaga lengan/lutut (TOKOH_V2, klip gerak) ----
     const PR0 = [[92, h0], [90, h0 + (hS - h0) * .3], [85, h0 + (hS - h0) * .62], [80, hS - 40], [74, hS], [50, hTop - 4], [1, hTop]];
@@ -443,8 +448,8 @@
     const F = data.f, n = F.length, cols = data.kolom, fps = data.fps || 24, tg = data.tangan || {};
     const handAt = (side, f) => { let h; for (const [f0, v] of tg[side] || []) if (f >= f0) h = v; return h; };
     return function (t, putar) {   // putar = klip berulang (siklus/diam): frame terakhir bersambung ke frame 0 lewat interpolasi, bukan meloncat
-      if (putar) { const K = loopAt(data, t), u = ((t * fps) % n + n) % n; if (data.kepala === 'asli') K.kepAsli = 1; K.tangan = { handL: handAt('handL', u), handR: handAt('handR', u) }; K.frame = u; return K; }
-      const u = clamp(t * fps, 0, n - 1), i = Math.max(0, Math.min(n - 2, Math.floor(u))), k = u - i, a = F[i], b = F[i + 1] || a, K = rowK(cols, a, b, k, F[i - 1], F[i + 2]); if (data.kepala === 'asli') K.kepAsli = 1;
+      if (putar) { const K = loopAt(data, t), u = ((t * fps) % n + n) % n; if (data.kepala === 'asli') K.kepAsli = 1; K.expr = exprAt(data, u / n); K.bicara = data.bicara; K.tangan = { handL: handAt('handL', u), handR: handAt('handR', u) }; K.frame = u; return K; }
+      const u = clamp(t * fps, 0, n - 1), i = Math.max(0, Math.min(n - 2, Math.floor(u))), k = u - i, a = F[i], b = F[i + 1] || a, K = rowK(cols, a, b, k, F[i - 1], F[i + 2]); if (data.kepala === 'asli') K.kepAsli = 1; K.expr = exprAt(data, u / Math.max(1, n - 1)); K.bicara = data.bicara;
       K.tangan = { handL: handAt('handL', u), handR: handAt('handR', u) }; K.frame = u;
       return K;
     };

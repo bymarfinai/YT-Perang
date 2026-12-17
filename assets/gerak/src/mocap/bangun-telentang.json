@@ -8,5 +8,19 @@
  "kecepatan": 1.2,
  "kelompok": "perang",
  "sumber": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), klip 140_08",
- "catatan": "Dari telentang duduk lalu berdiri; sambung setelah jatuh-terpeleset."
+ "catatan": "Dari telentang duduk lalu berdiri; sambung setelah jatuh-terpeleset.",
+ "ekspresi": [
+  [
+   0,
+   "sakit"
+  ],
+  [
+   0.5,
+   "tegang"
+  ],
+  [
+   0.9,
+   "stern"
+  ]
+ ]
 }

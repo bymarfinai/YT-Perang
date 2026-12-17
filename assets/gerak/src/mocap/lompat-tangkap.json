@@ -7,5 +7,19 @@
  ],
  "kelompok": "bola",
  "sumber": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), klip 14_07",
- "catatan": "Kedua tangan meraih ke atas lalu melompat menggapai, berakhir dengan tangan masih di atas; pakai untuk kiper menangkap bola tinggi."
+ "catatan": "Kedua tangan meraih ke atas lalu melompat menggapai, berakhir dengan tangan masih di atas; pakai untuk kiper menangkap bola tinggi.",
+ "ekspresi": [
+  [
+   0,
+   "stern"
+  ],
+  [
+   0.35,
+   "tegang"
+  ],
+  [
+   0.8,
+   "smirk"
+  ]
+ ]
 }

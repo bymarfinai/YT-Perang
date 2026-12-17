@@ -7,5 +7,19 @@
  ],
  "kelompok": "lokomosi",
  "sumber": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), klip 82_03",
- "catatan": "Melangkah di tepi tempat tinggi, melompat turun, mendarat jongkok lalu bangkit, 2,0 dtk; klip MULAI di ketinggian ±35 cm (satuan adegan) di atas lantai dan mendarat di lantai, jadi taruh tokoh di atas peti/tembok rendah setinggi itu."
+ "catatan": "Melangkah di tepi tempat tinggi, melompat turun, mendarat jongkok lalu bangkit, 2,0 dtk; klip MULAI di ketinggian ±35 cm (satuan adegan) di atas lantai dan mendarat di lantai, jadi taruh tokoh di atas peti/tembok rendah setinggi itu.",
+ "ekspresi": [
+  [
+   0,
+   "worried"
+  ],
+  [
+   0.5,
+   "tegang"
+  ],
+  [
+   0.85,
+   "neutral"
+  ]
+ ]
 }

@@ -7,5 +7,19 @@
  ],
  "kelompok": "perang",
  "sumber": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), klip 124_01",
- "catatan": "Ancang-ancang, angkat kaki, lemparan atas kuat dengan ayunan lanjut, lalu kembali berdiri."
+ "catatan": "Ancang-ancang, angkat kaki, lemparan atas kuat dengan ayunan lanjut, lalu kembali berdiri.",
+ "ekspresi": [
+  [
+   0,
+   "stern"
+  ],
+  [
+   0.5,
+   "teriak"
+  ],
+  [
+   0.8,
+   "stern"
+  ]
+ ]
 }

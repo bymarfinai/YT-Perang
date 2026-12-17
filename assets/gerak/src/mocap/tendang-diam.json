@@ -7,5 +7,19 @@
  ],
  "kelompok": "bola",
  "sumber": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), klip 74_05",
- "catatan": "Menendang ke depan dari posisi berdiri lalu kembali menapak; pakai untuk tendangan pendek di tempat."
+ "catatan": "Menendang ke depan dari posisi berdiri lalu kembali menapak; pakai untuk tendangan pendek di tempat.",
+ "ekspresi": [
+  [
+   0,
+   "stern"
+  ],
+  [
+   0.4,
+   "tegang"
+  ],
+  [
+   0.8,
+   "neutral"
+  ]
+ ]
 }
