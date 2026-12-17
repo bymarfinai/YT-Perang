@@ -137,11 +137,15 @@
         const sup = (rx, ry, rz, e = .72) => { const g = new THREE.SphereGeometry(1, 18, 12), a = g.attributes.position, f = v => Math.sign(v) * Math.pow(Math.abs(v), e);
           for (let n = 0; n < a.count; n++) a.setXYZ(n, f(a.getX(n)) * rx, f(a.getY(n)) * ry, f(a.getZ(n)) * rz); g.computeVertexNormals(); return g; };
         const el2 = (par, rx, ry, rz, x, y, z, e) => P(par, sup(rx, ry, rz, e), wT, x, y, z, 2);
-        el2(HG, 8, 14, 15, 0, -9, 0);
-        const ruas = (z, lebar, r) => { const a = new THREE.Group(); a.position.set(-k * 1, -20, z); HG.add(a); el2(a, r, 9.5, lebar, 0, -6, 0); const b2 = new THREE.Group(); b2.position.set(0, -12.5, 0); a.add(b2); el2(b2, r - .7, 8.5, lebar - .8, 0, -5.5, 0); return [a, b2]; };
-        const jp = new THREE.Group(); jp.position.set(-k * 2.5, -5, 12); HG.add(jp); el2(jp, 5.6, 5.6, 9, 0, 0, 6, .85); const jp2 = new THREE.Group(); jp2.position.set(0, 0, 12); jp.add(jp2); el2(jp2, 4.9, 4.9, 6.5, 0, 0, 3.5, .85);
+        // pakem sarung tangan kartun: telapak membulat + TIGA jari sosis tebal (tanpa garis buku, panjangnya tidak seragam) + jempol di sisi bawah jari
+        el2(HG, 8.5, 13, 15.5, 0, -8.5, 0, .8);
+        const sos = (par, r, l, z) => P(par, new THREE.CapsuleGeometry(r, l, 5, 12).translate(0, -l / 2, 0), wT, 0, 0, z, 2);
+        const ruas = jari => { const a = new THREE.Group(); a.position.set(-k * 1, -19.5, 0); HG.add(a); const b2 = new THREE.Group(); b2.position.set(0, -10.5, 0); a.add(b2);
+          for (const [z, r, l2] of jari) { sos(a, r, 10.5, z); sos(b2, r - .5, l2, z); } return [a, b2]; };
+        const jp = new THREE.Group(); jp.position.set(-k * 2.5, -6, 11); HG.add(jp); P(jp, new THREE.CapsuleGeometry(5.6, 8, 5, 12).rotateX(Math.PI / 2).translate(0, 0, 6), wT, 0, 0, 0, 2);
+        const jp2 = new THREE.Group(); jp2.position.set(0, 0, 11); jp.add(jp2); P(jp2, new THREE.CapsuleGeometry(5, 5, 5, 12).rotateX(Math.PI / 2).translate(0, 0, 3), wT, 0, 0, 0, 2);
         const gr = new THREE.Group(); HG.add(gr);   // titik genggam: sumbu gagang = z lokal
-        jr = { tiga: ruas(0, 14.2, 7), tel: ruas(7.8, 5.2, 5.4), jp, jp2, gr, HG, p: null };
+        jr = { tiga: ruas([[0, 5.5, 9.5], [-9.8, 5.2, 6.5]]), tel: ruas([[9.8, 5.3, 8]]), jp, jp2, gr, HG, p: null };
       } else {
       const gl = P(hand, new THREE.SphereGeometry(20, 14, 10), wT, 0, -6, 0, 3); gl.scale.set(bs, 1.15 * bs, .9 * bs);
       P(hand, new THREE.SphereGeometry(8, 10, 8), wT, -k * 14, 2, 8, 2).scale.setScalar(bs);
