@@ -244,8 +244,6 @@
       const kit = L.kit || [], rAt = y => { for (let i = 0; i < prof.length - 1; i++) { const a = prof[i], b = prof[i + 1]; if (y >= a.y && y <= b.y && b.y > a.y) return a.x + (b.x - a.x) * (y - a.y) / (b.y - a.y); } return 84; };
       const di = (par, y, ph, d) => { const r = rAt(y) + d, G = new THREE.Group(); G.position.set(Math.sin(ph) * r, y, Math.cos(ph) * r * .74); G.rotation.y = Math.atan2(Math.sin(ph) * .74, Math.cos(ph)); par.add(G); return G; };   // titik di permukaan mantel, menghadap keluar
       const KH = '#8a7c56', KH2 = '#6a5e3e', LOG = '#b9a46a', KAYU = '#6e4a2c', BAJA = '#3a3a3e';
-      if (L.hat === 'm1') { P(C.head, new THREE.TorusGeometry(88, 3.4, 6, 24, Math.PI * .9).rotateZ(Math.PI * 1.05).scale(1, 1.1, 1), L.strap || '#3a2f26', 0, hc - 6, 14, 0);   // tali dagu + gesper + pita pelapis helm
-        P(C.head, new THREE.BoxGeometry(7, 9, 5), LOG, -84, hc - 30, 16, 0); }
       if (kit.includes('kantong')) [-1, 1].forEach(k => [.42, .86].forEach((ph, j) => { const G = di(C.hip, 0, k * ph, 9);                    // kantong amunisi di sabuk: badan, tutup, tali, kancing
         P(G, new THREE.BoxGeometry(27, 34, 15).translate(0, -4, 0), KH, 0, 0, 0, 2); P(G, new THREE.BoxGeometry(29, 13, 17).translate(0, 8, .5), KH2, 0, 0, 0, 0);
         P(G, new THREE.BoxGeometry(5, 24, 2).translate(0, -4, 8.6), KH2, 0, 0, 0, 0); P(G, new THREE.SphereGeometry(2.8, 8, 6), LOG, 0, -12, 9.8, 0); }));
