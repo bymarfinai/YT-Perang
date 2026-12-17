@@ -10,8 +10,12 @@
   const smooth = x => { x = clamp(x); return x * x * (3 - 2 * x); }, XB_LEG = .889;   // panjang kaki X Bot (m), rig sumber klip CozyClay
   // ---- pustaka gerak CozyClay (window.GERAK_LIB = {nama: data bake}; dipasang build) ----
   const LIB = () => { const R = root.GERAK_LIB; if (!R) return {}; if (!R.__k) { R.__k = 1; for (const k in R) if (R[k] && R[k].kolom) R[k].__c = R[k].kolom; R.jalanCepat = R['jalan-cepat']; } return R; };
-  const rowK = (cols, a, b, k) => { const o = {}; for (let j = 0; j < cols.length; j++) o[cols[j]] = a[j] + (b[j] - a[j]) * k; return o; };
-  const cycAt = (d, u) => { const n = d.f.length, x = ((u % 1) + 1) % 1 * n, i = Math.floor(x) % n; return rowK(d.kolom, d.f[i], d.f[(i + 1) % n], x - Math.floor(x)); };
+  // Interpolasi antar-frame klip: kurva Catmull-Rom lewat 4 frame (z = sebelum a, c = sesudah b) → kecepatan tidak patah di tiap frame 24 fps.
+  // Loncatan > π antar-frame = sudut yang sama ditulis beda putaran → ambil jalan terpendek.
+  const P2 = 6.283185307, dK = d => d > 3.2 || d < -3.2 ? d - Math.round(d / P2) * P2 : d;
+  const rowK = (cols, a, b, k, z, c, o = {}) => { const k2 = k * k, k3 = k2 * k, h1 = 3 * k2 - 2 * k3, h2 = k3 - 2 * k2 + k, h3 = k3 - k2;
+    for (let j = 0; j < cols.length; j++) { const d1 = dK(b[j] - a[j]), d0 = z ? dK(a[j] - z[j]) : d1, d2 = c ? dK(c[j] - b[j]) : d1; o[cols[j]] = a[j] + d1 * h1 + (d0 + d1) * .5 * h2 + (d1 + d2) * .5 * h3; } return o; };
+  const cycAt = (d, u) => { const n = d.f.length, x = ((u % 1) + 1) % 1 * n, i = Math.floor(x) % n; return rowK(d.kolom, d.f[i], d.f[(i + 1) % n], x - Math.floor(x), d.f[(i + n - 1) % n], d.f[(i + 2) % n]); };
   const loopAt = (d, t) => cycAt(d, t * (d.fps || 24) / d.f.length);
   const mixK = (A, B, k) => { const o = {}; for (const c in A) o[c] = typeof A[c] === 'number' ? A[c] + (B[c] - A[c]) * k : A[c]; return o; };
 
@@ -323,7 +327,8 @@
         _Qt.setFromEuler(C.torso.rotation); _V3.set(0, WY, 0).applyQuaternion(_Qt); C.torso.position.set(-_V3.x, WY - _V3.y, -_V3.z);
         _Minv.makeRotationFromQuaternion(_Qw.copy(_Qt).invert()); }
       const hemX = Math.sin(ph - 1.0) * 9 * vv + Math.sin(t * 1.7) * 1.2 * idle - (m.turnV || 0) * 6, hemZ = -10 * vv - q * 6 + Math.sin(2 * ph - 1.2) * 3 * vv;
-      const thL = C.legs[0].th.rotation.x, thR = C.legs[1].th.rotation.x;
+      let thL = C.legs[0].th.rotation.x, thR = C.legs[1].th.rotation.x;
+      if (V2) [thL, thR] = C.legs.map(Lg => { _V3.set(0, -1, 0).applyEuler(Lg.th.rotation); return Math.atan2(-_V3.z, Math.max(.05, -_V3.y)); });   // rok ikut ARAH paha (bukan angka Euler-nya, yang bisa berpindah cabang)
       C.coatM.forEach(mm => { const b = mm.userData.base, pa = mm.geometry.attributes.position, a = pa.array;
         for (let i = 0; i < a.length; i += 3) { const y = b[i + 1]; if (y >= 0) { a[i] = b[i]; a[i + 2] = b[i + 2]; continue; }
           const w = Math.pow(clamp(-y / -h0), 1.6), x = b[i], kick = (x < 0 ? thL : thR) * -16 * w * clamp(Math.abs(x) / 60);
@@ -384,9 +389,9 @@
   function clip(data) {
     const F = data.f, n = F.length, cols = data.kolom, fps = data.fps || 24, tg = data.tangan || {};
     const handAt = (side, f) => { let h; for (const [f0, v] of tg[side] || []) if (f >= f0) h = v; return h; };
-    return function (t) {
-      const u = clamp(t * fps, 0, n - 1), i = Math.min(n - 2, Math.floor(u)), k = u - i, a = F[i], b = F[i + 1] || a, K = {};
-      for (let j = 0; j < cols.length; j++) K[cols[j]] = a[j] + (b[j] - a[j]) * k;
+    return function (t, putar) {   // putar = klip berulang (siklus/diam): frame terakhir bersambung ke frame 0 lewat interpolasi, bukan meloncat
+      if (putar) { const K = loopAt(data, t), u = ((t * fps) % n + n) % n; K.tangan = { handL: handAt('handL', u), handR: handAt('handR', u) }; K.frame = u; return K; }
+      const u = clamp(t * fps, 0, n - 1), i = Math.max(0, Math.min(n - 2, Math.floor(u))), k = u - i, a = F[i], b = F[i + 1] || a, K = rowK(cols, a, b, k, F[i - 1], F[i + 2]);
       K.tangan = { handL: handAt('handL', u), handR: handAt('handR', u) }; K.frame = u;
       return K;
     };

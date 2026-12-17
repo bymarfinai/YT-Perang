@@ -15,12 +15,12 @@ if (a < 0 || b < a) throw new Error('blok tokoh 3D tidak ditemukan di story-temp
 const lib = {}, info = {};
 for (const f of fs.readdirSync(DLIB).sort()) { if (!f.endsWith('.json')) continue; const n = f.slice(0, -5), d = JSON.parse(fs.readFileSync(path.join(DLIB, f), 'utf8'));
   let s = {}; try { s = JSON.parse(fs.readFileSync(path.join(DSRC, f), 'utf8')); } catch {}
-  info[n] = { m: d.jenis === 'siklus' && d.arah && d.arah[1] > .6 * d.panjang ? d.panjang : 0, k: s.kelompok || 'lain', c: s.catatan || '', s: (s.sumber || d.sumber || '').replace(/^.*klip /, 'CMU '), j: d.jenis, d: +((d.f.length - 1) / (d.fps || 24)).toFixed(2) };
+  info[n] = { m: d.jenis === 'siklus' && d.arah && d.arah[1] > .6 * d.panjang ? d.panjang : 0, k: s.kelompok || 'lain', c: s.catatan || '', s: (s.sumber || d.sumber || '').replace(/^.*klip /, 'CMU '), j: d.jenis, d: +((d.f.length - (d.jenis === 'sekali' ? 1 : 0)) / (d.fps || 24)).toFixed(4) };
   delete d.sumber; delete d.kolom_; lib[n] = d; }
 // klip dasar (jalan, diam) ikut dimuat: engine memakainya sebagai lapisan diam & syarat jalur gerak; tidak tampil di rak
 const DBASE = path.join(ROOT, 'assets/gerak'), dasar = {}, TAMPIL = ['tiarap', 'jongkok', 'duduk', 'hormat', 'angkat', 'gali', 'lempar', 'tertawa'];
 for (const f of fs.readdirSync(DBASE)) if (f.endsWith('.json') && ['jalan', 'jalan-cepat', 'lari', 'diam', ...TAMPIL].includes(f.slice(0, -5))) { const n = f.slice(0, -5), d = JSON.parse(fs.readFileSync(path.join(DBASE, f), 'utf8')); delete d.sumber; dasar[n] = d;
-  if (TAMPIL.includes(n)) info[n] = { m: 0, k: 'dasar', c: 'Klip dasar (CozyClay), ditampilkan untuk membandingkan badan lama dan baru.', s: 'CozyClay', j: d.jenis, d: +((d.f.length - 1) / (d.fps || 24)).toFixed(2) }; }
+  if (TAMPIL.includes(n)) info[n] = { m: 0, k: 'dasar', c: 'Klip dasar (CozyClay), ditampilkan untuk membandingkan badan lama dan baru.', s: 'CozyClay', j: d.jenis, d: +((d.f.length - (d.jenis === 'sekali' ? 1 : 0)) / (d.fps || 24)).toFixed(4) }; }
 const KEL = [['lokomosi', 'Lokomosi'], ['perang', 'Aksi perang'], ['bola', 'Sepak bola'], ['kerja', 'Kerja'], ['kerumunan', 'Kerumunan & emosi'], ['dasar', 'Klip dasar'], ['lain', 'Lain']].filter(([k]) => Object.values(info).some(i => i.k === k));
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -88,31 +88,32 @@ const canvas=document.getElementById('c'),R=new THREE.WebGLRenderer({canvas,anti
 const S=new THREE.Scene();S.background=new THREE.Color('#e9dfca');const cam=new THREE.PerspectiveCamera(38,1,.1,80);camera=cam;
 const floor=new THREE.Mesh(new THREE.PlaneGeometry(80,80),new THREE.MeshBasicMaterial({color:'#cdbf9f'}));floor.rotation.x=-Math.PI/2;S.add(floor);
 const grid=new THREE.GridHelper(40,80,'#a8996f','#bfb18d');grid.position.y=.002;S.add(grid);
-const G={};let g=null,cur=null,t=0,playing=true,sp=1,last=performance.now(),az=.75,look='infantri',cx=0,cz=0,bd=2;
+const G={};let g=null,cur=null,t=0,T=0,playing=true,sp=1,last=performance.now(),az=.75,look='infantri',cx=0,cz=0,bd=2;
 const JEDA=.9;                                   // klip 'sekali': tahan pose akhir sebentar lalu ulang
 function total(){const i=INFO[cur];return i.j==='sekali'?i.d+JEDA:i.d*Math.max(1,Math.round(4/i.d))}
 function tokoh(l,v2){const k=l+v2,o=G[k]||(G[k]=char3D(l,l==='host'?1.95:1.88,{v2:!!v2}));if(!o.parent)S.add(o);return o}
-function pick(k){cur=k;t=0;cx=cz=0;document.querySelectorAll('.rak button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));const i=INFO[k];
+function pick(k){cur=k;t=0;T=0;cx=cz=0;document.querySelectorAll('.rak button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));const i=INFO[k];
   document.getElementById('cap').innerHTML=k+'<small>'+({sekali:'sekali jalan, pose akhir ditahan',siklus:'siklus berulang',diam:'berulang di tempat'}[i.j]||i.j)+' · '+i.d.toFixed(1)+' dtk</small>';
   document.getElementById('note').innerHTML=(i.c?'<b>'+i.c.replace(/</g,'&lt;')+'</b><br>':'')+'Pakai di episode: <code>'+(i.j==='siklus'?'put(tokoh,x,z,{siklus:\\''+k+'\\'})':'putKlip(tokoh,\\''+k+'\\',t0,x,z,st,t)')+'</code><br>Sumber: '+i.s}
 function draw(){const i=INFO[cur];Object.values(G).forEach(o=>o.visible=false);
   const L=bd===2?[[tokoh(look,0),-.85],[tokoh(look,1),.85]]:[[tokoh(look,bd),0]];
   for(const [o,ox] of L){g=o;
   // siklus maju: tokoh benar-benar berjalan lewat putC3 + st.siklus (fase dari jarak tempuh), pada kecepatan asli klip
-  if(i.m){const v=i.m*g.userData.c3.skala/i.d;putC3(g,ox*Math.cos(az),-2.5+v*t-ox*Math.sin(az),{expr:'neutral',siklus:cur,face:0},t,0,true)}
-  else putKlip(g,cur,0,ox*Math.cos(az),-ox*Math.sin(az),{expr:'neutral',face:0},Math.min(t,i.j==='sekali'?i.d:1e9),0,0);}
-  const p={x:L.reduce((a,[o])=>a+o.position.x,0)/L.length,z:L.reduce((a,[o])=>a+o.position.z,0)/L.length},k=.12;cx+=(p.x-cx)*k;cz+=(p.z-cz)*k;if(t<.05){cx=p.x;cz=p.z}
+  if(i.m){const v=i.m*g.userData.c3.skala/i.d;putC3(g,ox*Math.cos(az),-2.5+v*T-ox*Math.sin(az),{expr:'neutral',siklus:cur,face:0},T,0,true)}
+  else putKlip(g,cur,0,ox*Math.cos(az),-ox*Math.sin(az),{expr:'neutral',face:0},i.j==='sekali'?Math.min(t,i.d):T,0,0);}
+  const p={x:L.reduce((a,[o])=>a+o.position.x,0)/L.length,z:L.reduce((a,[o])=>a+o.position.z,0)/L.length},k=.12;cx+=(p.x-cx)*k;cz+=(p.z-cz)*k;if(T<.05){cx=p.x;cz=p.z}
+  floor.position.set(cx,0,cz);grid.position.set(Math.round(cx*2)/2,.002,Math.round(cz*2)/2);   // lantai ikut tokoh (digeser per kotak) → siklus maju bisa jalan terus tanpa diulang dari awal
   const d=bd===2?6.2:5.2;cam.position.set(cx+Math.sin(az)*d,1.35,cz+Math.cos(az)*d);cam.lookAt(cx,.62,cz);
-  const w=canvas.clientWidth,h=canvas.clientHeight;if(canvas.width!==Math.round(w*R.getPixelRatio()))R.setSize(w,h,false);R.render(S,cam)}
+  const w=canvas.clientWidth,h=canvas.clientHeight;if(canvas.width!==Math.round(w*R.getPixelRatio()))R.setSize(w,h,false);if(!window.__tanpaRender)R.render(S,cam)}
 const playB=document.getElementById('play'),scrub=document.getElementById('scrub'),tt=document.getElementById('tt');
 playB.onclick=()=>{playing=!playing;playB.setAttribute('aria-pressed',playing);playB.textContent=playing?'⏸ Jeda':'▶ Putar'};
-scrub.oninput=()=>{t=scrub.value/1000*total()};
+scrub.oninput=()=>{t=T=scrub.value/1000*total()};
 document.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{sp=+b.dataset.sp;document.querySelectorAll('[data-sp]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
 document.getElementById('look').onchange=e=>{look=e.target.value};document.getElementById('az').onchange=e=>{az=+e.target.value};document.getElementById('bd').onchange=e=>{bd=+e.target.value};
 document.querySelectorAll('.rak').forEach(r=>r.onclick=e=>{const b=e.target.closest('button');if(b)pick(b.dataset.k)});
-function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(playing){t+=dt*sp;if(t>total())t=0}draw();scrub.value=Math.round(t/total()*1000);tt.textContent=Math.min(t,INFO[cur].d).toFixed(2)+' / '+INFO[cur].d.toFixed(2)+' dtk';requestAnimationFrame(loop)}
+function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(playing){t+=dt*sp;T+=dt*sp;if(t>total()){t=INFO[cur].j==='sekali'?0:t-total();if(INFO[cur].j==='sekali')T=0}}draw();scrub.value=Math.round(t/total()*1000);tt.textContent=Math.min(t,INFO[cur].d).toFixed(2)+' / '+INFO[cur].d.toFixed(2)+' dtk';requestAnimationFrame(loop)}
 pick(Object.keys(INFO)[0]);requestAnimationFrame(loop);
-window.__galeri={badan(v){bd=v},pick,seek(x){playing=false;t=x;draw()},names:Object.keys(INFO)};
+window.__galeri={badan(v){bd=v},pick,seek(x){playing=false;t=T=x;draw()},names:Object.keys(INFO),info:INFO,total,ukur(){const c=g.userData.c3,v=new THREE.Vector3(),o=[];g.updateMatrixWorld(true);for(const n of [c.arms[0].hand,c.arms[1].hand,c.arms[0].el,c.arms[1].el,c.legs[0].sh,c.legs[1].sh,c.legs[0].ft,c.legs[1].ft,c.head]){if(!n)continue;n.getWorldPosition(v);o.push(v.x,v.y,v.z)}return o}};
 }
 </script></body></html>`;
 fs.mkdirSync(path.join(ROOT, 'dist'), { recursive: true });

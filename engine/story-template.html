@@ -784,7 +784,7 @@ function putKlip(g,nama0,t0,x,z,st,t,y,face){const rev=nama0.endsWith('<'),nama=
   if(keluar&&tt>dur){g.visible=false;return}
   if(masuk&&tt>dur){const K=F(dur),k=Math.min(1,(tt-dur)/.6),e=k*k*(3-2*k);putC3(g,x,z,{...st,face:camY+K.yaw*(1-e)+(st&&st.look?st.look*.45*e:0)},t,y);return}
   // aksi lain (tiarap, duduk, gali, …): klip 'sekali' ditahan di pose akhir; 'siklus'/'diam' diulang di tempat
-  const K=F(masuk||keluar||D.jenis==='sekali'?Math.min(tt,dur):((tt%dur)+dur)%dur),sk=C.skala,c=Math.cos(camY),s=Math.sin(camY),wx=x+(K.x*c+K.z*s)*sk,wz=z+(-K.x*s+K.z*c)*sk;
+  const sekali=masuk||keluar||D.jenis==='sekali',K=sekali?F(Math.min(tt,dur)):F(tt,true),sk=C.skala,c=Math.cos(camY),s=Math.sin(camY),wx=x+(K.x*c+K.z*s)*sk,wz=z+(-K.x*s+K.z*c)*sk;
   g.visible=true;g.position.set(wx,y??0,wz);g.rotation.y=camY+K.yaw;const m=C.track(wx,wz,t);
   const s2={...(st||{}),blink:(st&&st.blink)??blinkAt(t+x)};delete s2.step;delete s2.bob;if(K.tangan.handL)s2.handL=K.tangan.handL;if(K.tangan.handR)s2.handR=K.tangan.handR;
   C.pose({t,ph:m.ph,vv:m.vv,q:0,ant:0,headYaw:Math.max(-.5,Math.min(.5,-K.yaw*.45)),clip:K,st:{...s2,look:0}})}

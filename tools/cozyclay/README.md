@@ -114,3 +114,19 @@ Diatur per look di `engine/chars.js`:
 Sepatu: bertali; pul dan lidah untuk pemain bola; sepatu lars berleher tinggi dengan
 ujung dan tumit untuk tentara. Helm `m1` mendapat tali dagu.
 Perlengkapan menempel kaku pada dada/panggul, jadi bisa sedikit menembus saat pinggang menekuk dalam.
+
+### Kehalusan gerak mocap (anti-kedip)
+
+Bake sumber BVH menjaga kesinambungan antar-frame (klip CozyClay tidak diubah):
+
+- **Cabang sudut:** tiap sudut Euler dipilih yang paling dekat dengan frame sebelumnya (±2π dan cabang kembar di titik singular), jadi tidak ada loncatan 180°/360°.
+- **Titik singular:** lengan/paha yang menunjuk tepat ke samping, telapak/tangan yang sejajar sumbu engselnya, dan panggul saat badan rebah menyamping ditahan mengikuti frame lalu.
+- **Telapak cacat di data CMU** (terbalik beberapa frame) dideteksi dari batas pergelangan dan diisi dari frame sah di kiri-kanannya.
+- **Puntiran paha** ditahan saat lutut lurus; lutut yang sedikit melentur ke belakang tidak lagi dibaca sebagai paha terpuntir 180°.
+- **Saring getar** 1-2-1 per kolom (`halus` di spec, bawaan 1; 0 = mati).
+- **Klip `diam`:** ujungnya dilebur ke frame sebelum awal potongan, jadi putarannya bersambung.
+
+Di engine: interpolasi antar-frame klip memakai kurva Catmull-Rom (bukan garis lurus) dan mengambil jalan terpendek untuk sudut;
+klip berulang yang diputar lewat `putKlip` bersambung dari frame terakhir ke frame 0.
+
+Alat ukur: `__galeri.ukur()` di galeri mengembalikan posisi dunia tangan/siku/lutut/telapak/kepala; sentakan = selisih kedua posisi itu pada 96 Hz.

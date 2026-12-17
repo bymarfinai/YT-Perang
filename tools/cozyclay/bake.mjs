@@ -69,6 +69,27 @@ const fromXYZ = M => { const y = Math.asin(Math.max(-1, Math.min(1, M[0][2]))); 
 // ruas menggantung (0,-1,0) diputar (x,0,z) → arah u:  z = asin(ux), x = atan2(-uz, -uy)
 const hang = u => { const z = Math.asin(Math.max(-1, Math.min(1, u[0]))); return [Math.atan2(-u[2], -u[1]), z]; };
 const D = Math.PI / 180;
+// ---------- kesinambungan sudut (mocap) ----------
+// Sudut Euler punya banyak jawaban untuk pose yang sama (±2π, dan cabang kembar di titik singular). Kalau tiap frame dihitung sendiri,
+// jawabannya bisa meloncat antar-frame → engine menginterpolasi lewat pose ngawur selama 1/24 dtk = kedipan.
+// PV menyimpan jawaban frame sebelumnya; tiap sudut dipilih yang paling dekat dengannya. Hanya untuk sumber BVH (klip CozyClay tidak diubah).
+let PV = null;
+const wr = a => Math.atan2(Math.sin(a), Math.cos(a)), near = (a, ref) => ref + wr(a - ref);
+const sinambung = (key, a) => { if (!PV) return a; const q = PV[key]; if (q !== undefined) a = near(a, q); PV[key] = a; return a; };
+// ruas menggantung: jawaban kembar (x+π, π−z); dekat kutub (ruas menunjuk ±x) nilai x tak terdefinisi → ditahan mengikuti frame lalu, z dihitung ulang untuk x itu
+const hangP = (key, u) => { let [x, z] = hang(u); if (!PV) return [x, z]; const q = PV[key];
+  if (q) { const a = [near(x, q[0]), near(z, q[1])], b = [near(x + Math.PI, q[0]), near(Math.PI - z, q[1])];
+    [x, z] = Math.abs(a[0] - q[0]) + Math.abs(a[1] - q[1]) <= Math.abs(b[0] - q[0]) + Math.abs(b[1] - q[1]) ? a : b;
+    const w = Math.max(0, Math.min(1, (Math.hypot(u[1], u[2]) - .03) / .12));
+    if (w < 1) { x = q[0] + (x - q[0]) * w; z = near(Math.atan2(u[0], -(u[1] * Math.cos(x) + u[2] * Math.sin(x))), q[1]); } }
+  PV[key] = [x, z]; return [x, z]; };
+// engsel satu sumbu (telapak, tangan): kalau ruasnya menunjuk hampir sejajar sumbu engsel, sudutnya tak terdefinisi → ikut frame lalu
+const engselP = (key, s, c, n) => { let a = Math.atan2(s, c); if (!PV) return a; const q = PV[key];
+  if (q !== undefined) { const w = Math.max(0, Math.min(1, (Math.hypot(s, c) / (n || 1) - .2) / .35)); a = q + wr(a - q) * w; } PV[key] = a; return a; };
+// Euler XYZ: jawaban kembar (x+π, π−y, z+π)
+const eulerP = (key, M) => { let e = fromXYZ(M); if (!PV) return e; const q = PV[key];
+  if (q) { const a = e.map((v, i) => near(v, q[i])), b = [e[0] + Math.PI, Math.PI - e[1], e[2] + Math.PI].map((v, i) => near(v, q[i])), jr = c => c.reduce((s, v, i) => s + Math.abs(v - q[i]), 0); e = jr(a) <= jr(b) ? a : b; }
+  PV[key] = e; return e; };
 
 // ---------- ukuran X Bot (engine menskalakan ke tiap tokoh: skala = 2·kaki_tokoh / xbLeg) ----------
 const P0 = sk.restWorldPos, ix = n => sk.index[n];
@@ -90,29 +111,38 @@ function baris(W, RW, c) {
   const ax = hp[0], az = hp[2], bob = hp[1] - hips0;                          // meter X Bot
   // hip: garis paha kiri-kanan dalam bingkai arah badan
   // panggul: condong depan/belakang (hipX, dari garis Hips→Spine relatif pose dasar; perlu untuk tiarap/jongkok/duduk), lalu garis paha kiri-kanan
-  const Mb = Ry(head), up = mv(T(Mb), sub(p('Spine'), hp)), hx = Math.atan2(up[2], up[1]) - HX0;
+  const Mb = Ry(head), up = mv(T(Mb), sub(p('Spine'), hp)), hx = (PV ? engselP('hx', up[2], up[1], len(up)) : Math.atan2(up[2], up[1])) - HX0;   // badan rebah menyamping (berguling): condong panggul tak terdefinisi → ditahan
   const lh = mv(T(mm(Mb, Rx(hx))), sub(p('LeftUpLeg'), p('RightUpLeg')));
-  const hy = Math.atan2(-lh[2], lh[0]), hz = Math.atan2(lh[1], Math.hypot(lh[0], lh[2]));
+  const hy = sinambung('hy', Math.atan2(-lh[2], lh[0])), hz = Math.atan2(lh[1], Math.hypot(lh[0], lh[2]));
   const Mh = mm(Mb, eXYZ(hx, hy, hz));
   const puntir = [];
-  const kaki = [['RightUpLeg', 'RightLeg', 'RightFoot', 'Right' + TOE], ['LeftUpLeg', 'LeftLeg', 'LeftFoot', 'Left' + TOE]].map(([a, b, f, t]) => {
-    const u = nrm(mv(T(Mh), sub(p(b), p(a)))), [tx0, tz0] = hang(u), Mt0 = mm(Mh, eXYZ(tx0, 0, tz0));
+  const kaki = [['RightUpLeg', 'RightLeg', 'RightFoot', 'Right' + TOE], ['LeftUpLeg', 'LeftLeg', 'LeftFoot', 'Left' + TOE]].map(([a, b, f, t], si) => {
+    const u = nrm(mv(T(Mh), sub(p(b), p(a)))), [tx0, tz0] = hangP('th' + si, u), Mt0 = mm(Mh, eXYZ(tx0, 0, tz0));
     // muntir paha: engsel lutut rig kita cuma sumbu x paha → kalau lutut X Bot menekuk ke samping (merangkak, plank, duduk bersila),
     // putar paha di porosnya dulu. Dipakai hanya bila lutut benar-benar menekuk (arah betis tak terdefinisi saat kaki lurus).
     const v0 = nrm(mv(T(Mt0), sub(p(f), p(b)))), hz0 = Math.hypot(v0[0], v0[2]), wT = Math.max(0, Math.min(1, (hz0 - .03) / .08));
-    const tw = Math.max(-TWMAX, Math.min(TWMAX, Math.atan2(-v0[0], -v0[2]) * wT));
-    const [tx, ty, tz] = fromXYZ(mm(eXYZ(tx0, 0, tz0), Ry(tw))), Mt = mm(Mh, eXYZ(tx, ty, tz)); puntir.push(ty);
+    const tw0 = Math.max(-TWMAX, Math.min(TWMAX, Math.atan2(-v0[0], -v0[2]) * wT)), twK = 'tw' + si;
+    // mocap: saat lutut lurus arah muntir tak terdefinisi → jangan dijatuhkan ke 0 (telapak ikut terpelintir sekejap), tahan nilai frame lalu
+    // Lutut yang sedikit melentur ke belakang (hiperekstensi < ±15°) bukan paha terpuntir 180°: pilih puntiran yang dekat dengan frame lalu, lutut boleh negatif.
+    let tw = tw0; if (PV) { const q = PV[twK]; let raw = Math.atan2(-v0[0], -v0[2]);
+      if (hz0 < .26) { const alt = raw + Math.PI, ref = q === undefined ? 0 : q; if (Math.abs(wr(alt - ref)) < Math.abs(wr(raw - ref))) raw = alt; }
+      tw = q === undefined ? wr(raw) * wT : q + wr(raw - q) * wT; PV[twK] = tw; }
+    const [tx, ty, tz] = eulerP('te' + si, mm(eXYZ(tx0, 0, tz0), Ry(tw))), Mt = mm(Mh, eXYZ(tx, ty, tz)); puntir.push(ty);
     const v = nrm(mv(T(Mt), sub(p(f), p(b)))), kn = Math.atan2(-v[2], -v[1]), Ms = mm(Mt, Rx(kn));
-    const w = mv(T(Ms), sub(p(t), p(f))), ft = Math.atan2(-w[1], w[2]) - footRest;
+    const w = mv(T(Ms), sub(p(t), p(f)));
+    // mocap: di sebagian klip CMU telapak terbalik beberapa frame (cacat konversi sumbernya: ujung jari menunjuk ke lutut/ke samping).
+    // Pose mustahil → frame itu ditandai NaN dan diisi dari frame sah di kiri-kanannya (lihat isi NaN di bawah).
+    const ft0 = wr(Math.atan2(-w[1], w[2]) - footRest), sah = !PV || (ft0 > -.9 && ft0 < 1.6 && Math.abs(w[0]) / (len(w) || 1) < .7);   // pergelangan: ±50° ke atas, ±90° ke bawah
+    const ft = sah ? engselP('ft' + si, -w[1], w[2], len(w)) - footRest : NaN;
     cek.push(Math.acos(Math.min(1, dot(nrm(mv(Ms, [0, -1, 0])), nrm(sub(p(f), p(b)))))));
     return [tx, tz, kn, ft];
   });
   // torso: rotasi dunia Spine2 relatif pose diam (garis bahu tidak dipakai: ikut terangkat saat lengan naik → badan miring)
-  const Mtw = mm(RW[ix('Spine2')], T(sk.restWorldRot[ix('Spine2')])), tor = fromXYZ(mm(T(Mh), Mtw)), Mt = mm(Mh, eXYZ(...tor));
-  const lengan = [['RightArm', 'RightForeArm', 'RightHand', 'RightHandMiddle1'], ['LeftArm', 'LeftForeArm', 'LeftHand', 'LeftHandMiddle1']].map(([a, b, h, m]) => {
-    const u = nrm(mv(T(Mt), sub(p(b), p(a)))), [sx, sz] = hang(u), Ms = mm(Mt, eXYZ(sx, 0, sz));
-    const v = nrm(mv(T(Ms), sub(p(h), p(b)))), [ex, ez] = hang(v), Me = mm(Ms, eXYZ(ex, 0, ez));
-    const w = nrm(mv(T(Me), sub(p(m), p(h)))), hx = Math.atan2(-w[2], -w[1]);
+  const Mtw = mm(RW[ix('Spine2')], T(sk.restWorldRot[ix('Spine2')])), tor = eulerP('tor', mm(T(Mh), Mtw)), Mt = mm(Mh, eXYZ(...tor));
+  const lengan = [['RightArm', 'RightForeArm', 'RightHand', 'RightHandMiddle1'], ['LeftArm', 'LeftForeArm', 'LeftHand', 'LeftHandMiddle1']].map(([a, b, h, m], si) => {
+    const u = nrm(mv(T(Mt), sub(p(b), p(a)))), [sx, sz] = hangP('sh' + si, u), Ms = mm(Mt, eXYZ(sx, 0, sz));
+    const v = nrm(mv(T(Ms), sub(p(h), p(b)))), [ex, ez] = hangP('el' + si, v), Me = mm(Ms, eXYZ(ex, 0, ez));
+    const w = nrm(mv(T(Me), sub(p(m), p(h)))), hx = engselP('hd' + si, -w[2], -w[1], 1);
     cek.push(Math.acos(Math.min(1, dot(nrm(mv(Me, [0, -1, 0])), nrm(sub(p(h), p(b)))))));
     return [sx, sz, ex, ez, hx];
   });
@@ -135,7 +165,16 @@ const L1 = len(sub(P0[ix('LeftUpLeg')], P0[ix('LeftLeg')])), L2 = len(sub(P0[ix(
 const tinggi = (th, kn) => L1 * Math.cos(th) + L2 * Math.cos(th + kn);
 const dBob = (tinggi(berdiri[0] * (1 - LURUS), berdiri[2] * (1 - LURUS)) - tinggi(berdiri[0], berdiri[2]) + tinggi(berdiri[4] * (1 - LURUS), berdiri[6] * (1 - LURUS)) - tinggi(berdiri[4], berdiri[6])) / 2;
 console.log(`sikap berdiri: paha ${berdiri[0].toFixed(3)}/${berdiri[4].toFixed(3)} lutut ${berdiri[2].toFixed(3)}/${berdiri[6].toFixed(3)} → diluruskan ${LURUS * 100}%, panggul +${(dBob * 100).toFixed(1)} cm`);
+if (src.bvh) PV = {};
 for (const fr of FR) { const r = baris(fr.s.P, fr.s.R, fr.c); KAKI.forEach((j, q) => { r[j] -= REST[j] + LURUS * berdiri[q]; }); r[8] = Math.max(-.02, r[8]); r[12] = Math.max(-.02, r[12]); r[3] += dBob; out.push(r.map(r3)); }
+PV = null;
+// isi frame bertanda NaN (telapak cacat) dengan interpolasi antara frame sah terdekat
+if (src.bvh) for (const j of [9, 13]) { const sah = out.map((r, i) => Number.isNaN(r[j]) ? -1 : i).filter(i => i >= 0); const cacat = out.length - sah.length;
+  if (cacat) console.log(`  telapak ${j === 9 ? 'kanan' : 'kiri'}: ${cacat} frame cacat diperbaiki`);
+  for (let i = 0; i < out.length; i++) if (Number.isNaN(out[i][j])) { let a = -1, b = -1; for (const k of sah) { if (k < i) a = k; else { b = k; break; } }
+    out[i][j] = a < 0 && b < 0 ? 0 : a < 0 ? out[b][j] : b < 0 ? out[a][j] : r3(out[a][j] + (out[b][j] - out[a][j]) * (i - a) / (b - a)); } }
+// mocap: saring getar penanda (1-2-1 per kolom, `halus` kali; bawaan 1). Sudut sudah sinambung, jadi aman dirata-rata.
+if (src.bvh) for (let k = 0; k < (src.halus ?? 1); k++) { const o = out.map(r => r.slice()); for (let i = 1; i < out.length - 1; i++) for (let j = 0; j < out[i].length; j++) out[i][j] = r3((o[i - 1][j] + 2 * o[i][j] + o[i + 1][j]) / 4); }
 const maxErr = Math.max(...cek) / D;
 if (process.env.DEBUG_FK) cek.forEach((e, i) => { if (e / D > 5) console.log('FK', 'frame', Math.floor(i / 4), ['kakiR', 'kakiL', 'lenganR', 'lenganL'][i % 4], (e / D).toFixed(1)); });
 console.log(`cek FK: selisih arah ruas maks ${maxErr.toFixed(2)}°`);
@@ -146,7 +185,8 @@ const KOLOM = ['x', 'z', 'yaw', 'bob', 'hipY', 'hipZ', 'kR_th', 'kR_ab', 'kR_kn'
 const C = Object.fromEntries(KOLOM.map((k, i) => [k, i]));
 const wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
 let F = out, extra = {};
-if (src.ambil) { const [a, n] = src.ambil; if (a + n > out.length) { console.error(`ambil [${a}, ${n}] melewati ${out.length} frame`); process.exit(1); } F = out.slice(a, a + n + (JENIS === 'siklus' ? 1 : 0)); }
+let PRA = null;   // mocap 'diam': frame-frame tepat sebelum potongan, untuk menyambung ujung ke awal
+if (src.ambil) { const [a, n] = src.ambil; if (src.bvh) PRA = out.slice(Math.max(0, a - 24), a); if (a + n > out.length) { console.error(`ambil [${a}, ${n}] melewati ${out.length} frame`); process.exit(1); } F = out.slice(a, a + n + (JENIS === 'siklus' ? 1 : 0)); }
 if (JENIS === 'siklus') {
   // bingkai badan di awal siklus; maju linear dibuang supaya akhir siklus = awal siklus berikutnya
   const h0 = F[0][C.yaw], [x0, z0] = [F[0][C.x], F[0][C.z]], loc = r => { const dx = r[C.x] - x0, dz = r[C.z] - z0; return [dx * Math.cos(h0) - dz * Math.sin(h0), dx * Math.sin(h0) + dz * Math.cos(h0)]; };
@@ -163,8 +203,16 @@ if (JENIS === 'diam') {
   // akar relatif rata-rata; ujung disambung ke awal (silang 1 dtk)
   const mx = F.reduce((a, r) => a + r[C.x], 0) / F.length, mz = F.reduce((a, r) => a + r[C.z], 0) / F.length, my = F.reduce((a, r) => a + r[C.yaw], 0) / F.length;
   const pusat = src.pusat !== false;   // pusat:false = akar tetap relatif titik pijak (gerak berulang sambil duduk/jongkok)
-  F = F.map(r => { const q = r.slice(); if (pusat) { q[C.x] -= mx; q[C.z] -= mz; } q[C.yaw] = wrap(q[C.yaw] - my); return q; });
+  F = F.map(r => { const q = r.slice(); if (pusat) { q[C.x] -= mx; q[C.z] -= mz; } q[C.yaw] = src.bvh ? q[C.yaw] - my : wrap(q[C.yaw] - my); return q; });
   const X = Math.min(24, F.length >> 2), n = F.length;
+  if (src.bvh) {
+    // mocap: ujung klip dilebur ke frame-frame SEBELUM awal potongan (bukan ke awal potongan itu sendiri) → frame terakhir mendarat tepat sebelum frame 0.
+    // Tanpa frame pendahulu (potongan mulai di awal berkas): dilebur ke pose frame 0.
+    const pra = (PRA || []).slice(-X).map(r => { const q = r.slice(); if (pusat) { q[C.x] -= mx; q[C.z] -= mz; } q[C.yaw] -= my; return q; });
+    const tuju = i => pra.length === X ? pra[i] : F[0], P2 = 2 * Math.PI;
+    const lilit = F[n - 1].map((v, j) => j > 3 ? P2 * Math.round((tuju(X - 1)[j] - v) / P2) : 0);   // lilitan penuh dibuang sekali per kolom (bukan per frame → tidak ada loncatan di tengah)
+    for (let i = 0; i < X; i++) { const k = (i + 1) / (X + 1), a = F[n - X + i], b = tuju(i); F[n - X + i] = a.map((v, j) => v + (b[j] - lilit[j] - v) * k * k * (3 - 2 * k)); }
+  } else
   for (let i = 0; i < X; i++) { const k = (i + 1) / (X + 1), a = F[n - X + i], b = F[i]; F[n - X + i] = a.map((v, j) => v + (b[j] - v) * k * k * (3 - 2 * k)); }
   F = F.map(r => r.map(r3));
 }
