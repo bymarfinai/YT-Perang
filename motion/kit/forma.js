@@ -543,6 +543,15 @@ function sorotNyala(B, k, o = {}) { const K = (B.userData.parts || {}).kepala; i
     S = K.userData.berkas = new THREE.Mesh(g, new THREE.MeshBasicMaterial({vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false}));
     S.name = 'berkas'; S.position.set(0, 0, .53); S.castShadow = S.receiveShadow = false; S.renderOrder = 5; K.add(S); }
   S.visible = k > .01; S.material.opacity = (o.terang ?? .11) * k; }
+/* --- pustaka 029–038 (tools/forma/kit-roket.mjs, kit-armada.mjs, kit-benda2.mjs): formaAktor(kunci, PUSTAKA2_OPSI[kunci]) ---
+   kapal-perang-1896: parts.meriam1/meriam2.rotation.y = arah; turunkan aktor 5 m (sarat). kapal-selam-whiskey: parts.prop1/prop2.rotation.z; garis air 4,5 m.
+   roket-saturnus: parts.tahap1/tahap2.position.y turun = pisah tingkat. silo-roket: parts.tutup.position.z -= 6 membuka; roket-komando ditaruh di (0, 1.2, 0).
+   motor-mini: parts.setang.rotation.y = belok, rodad/rodab.rotation.x. anjing-jaga: parts.kepala / parts.ekor. tiang-bendera: parts.bendera. */
+const PUSTAKA2_OPSI = {
+  'kapal-perang-1896': {poros: {meriam1: [0, 9.6, 33], meriam2: [0, 8.6, -34]}},
+  'motor-mini': {poros: {setang: [0, .6, .31]}},
+  'anjing-jaga': {poros: {kepala: [0, .55, .22], ekor: [0, .52, -.4]}},
+  'tiang-bendera': {poros: {bendera: [0, 12.6, 0]}}};
 /* --- lokomotif-uap (027, tools/forma/kit-kereta.mjs): formaAktor('lokomotif-uap', LOKO_OPSI) ---
    lokoJalan(B, a): a = sudut roda penggerak (radian, positif = maju). Memutar 3 gandar penggerak + 2 gandar bogi, menggeser batang kopel
    melingkar, dan menggerakkan batang penggerak + kepala silang supaya tetap tersambung ke pin roda tengah. Jarak tempuh = a × 0,9 m. */
