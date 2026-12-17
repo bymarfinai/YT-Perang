@@ -4,7 +4,7 @@
 
 | Aset | Tapak Y | Mesh | Vertex | Part |
 |---|---:|---:|---:|---|
-| barang-miniatur-jet-sipil | 0.00000 | 6 | 11088 | — |
+| barang-miniatur-jet-sipil | 0.00000 | 6 | 11352 | — |
 | perabot-kursi-penumpang-retro | 0.00000 | 7 | 2928 | — |
 | barang-lilin-penghormatan | 0.00000 | 4 | 9744 | lamps |
 | barang-tongkat-jalan-kayu | 0.00000 | 3 | 12828 | — |
