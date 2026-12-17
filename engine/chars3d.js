@@ -18,6 +18,25 @@
   const cycAt = (d, u) => { const n = d.f.length, x = ((u % 1) + 1) % 1 * n, i = Math.floor(x) % n; return rowK(d.kolom, d.f[i], d.f[(i + 1) % n], x - Math.floor(x), d.f[(i + n - 1) % n], d.f[(i + 2) % n]); };
   // ekspresi bawaan klip: d.ekspresi = 'nama' atau [[bagian 0..1, 'nama'], …] (dipakai hanya kalau adegan tidak menentukan st.expr)
   const exprAt = (d, f) => { const e = d && d.ekspresi; if (!e) return undefined; if (typeof e === 'string') return e; let x; for (const [f0, v] of e) if (f >= f0 - 1e-6) x = v; return x; };
+  /* lapisan gaya siklus (TOKOH_V2). Diukur terhadap animasi rujukan (three.js Soldier/Xbot = Mixamo, RobotExpressive = kartun buatan tangan),
+     siklus mocap kita "lebih kecil" hampir di semua ukuran: panggul nyaris tidak berputar (2° vs 11–14°; putaran itu ada di kanal `yaw` yang dibuang saat siklus),
+     lengan menempel badan (1° vs 16–18°), ayunan paha/lutut/lengan & puntir bahu lebih kecil, lutut terkunci lurus, sprint membungkuk 46° (rujukan 10–12°).
+     gaya(d) mengembalikan salinan data siklus yang sudah dikoreksi (di-cache per data); kaki tetap tidak meluncur karena akar dihitung dari data hasil koreksi. */
+  const GAYA = new WeakMap();
+  const gaya = d => { if (!d || !d.f || d.jenis !== 'siklus' || root.GAYA_GERAK === 0) return d; let g = GAYA.get(d); if (g) return g;
+    const ix = n => d.kolom.indexOf(n), n = d.f.length, rata = c => c < 0 ? 0 : d.f.reduce((a, r) => a + r[c], 0) / n, I = {}, M = {};
+    for (const k of ['yaw', 'hipX', 'hipY', 'torX', 'torY', 'bob', 'kepX', 'kR_th', 'kL_th', 'kR_kn', 'kL_kn', 'lR_sx', 'lL_sx', 'lR_sz', 'lL_sz']) { I[k] = ix(k); M[k] = rata(I[k]); }
+    const rebah = Math.abs(M.hipX + M.torX) > 1.0, lebih = Math.max(0, M.hipX - .38) * .85, kuat = (r, k, f) => { if (I[k] >= 0) r[I[k]] = M[k] + (r[I[k]] - M[k]) * f; };
+    // putaran panggul = kanal yaw tanpa hanyutan (awal dan akhir siklus harus menyambung, kalau tidak seluruh badan meloncat tiap putaran) dan tanpa rata-rata
+    let yw = null; if (I.yaw >= 0 && I.hipY >= 0 && n > 3) { const y = d.f.map(r => r[I.yaw]), celah = y[n - 1] + (y[n - 1] - y[n - 2]) - y[0]; yw = y.map((v, i) => v - celah * i / n); const m = yw.reduce((a, v) => a + v, 0) / n; yw = yw.map(v => v - m); }
+    const f = d.f.map((r0, fi) => { const r = r0.slice(); if (rebah) return r;
+      if (yw) r[I.hipY] += yw[fi] * 1.3;                                  // putaran panggul dikembalikan
+      kuat(r, 'kR_th', 1.18); kuat(r, 'kL_th', 1.18); kuat(r, 'torY', 1.4); kuat(r, 'bob', 1.3); kuat(r, 'lR_sx', 1.25); kuat(r, 'lL_sx', 1.25);
+      for (const k of ['kR_kn', 'kL_kn']) if (I[k] >= 0) { const v = M[k] + (r[I[k]] - M[k]) * 1.15; r[I[k]] = Math.sign(M[k] || 1) * Math.hypot(v, .12); }   // lutut tidak pernah terkunci lurus
+      for (const [kz, kx, sg] of [['lR_sz', 'lR_sx', -1], ['lL_sz', 'lL_sx', 1]]) if (I[kz] >= 0) r[I[kz]] += sg * .2 * Math.max(0, 1 - Math.abs(r0[I[kx]] || 0) / 1.4);   // lengan yang menggantung dibuka ±11° dari badan
+      if (lebih > 0) { r[I.hipX] -= lebih; if (I.kepX >= 0) r[I.kepX] += lebih; for (const k of ['kR_th', 'kL_th']) if (I[k] >= 0) r[I[k]] += lebih; }   // paha anak panggul: arah paha di dunia dipertahankan                                 // condong berlebihan dikurangi, kepala disesuaikan
+      return r; });
+    g = { ...d, f, __c: d.kolom }; GAYA.set(d, g); GAYA.set(g, g); return g; };
   const loopAt = (d, t) => cycAt(d, t * (d.fps || 24) / d.f.length);
   const mixK = (A, B, k) => { const o = {}; for (const c in A) o[c] = typeof A[c] === 'number' ? A[c] + (B[c] - A[c]) * k : A[c]; return o; };
 
@@ -328,7 +347,7 @@
         let Kw = null;
         // st.siklus = nama siklus pilihan dari pustaka (mocap: 'sprint', 'baris', 'mengendap', 'pincang', …) → menggantikan jalan bawaan, fase tetap dari jarak tempuh
         // st.diam   = nama klip diam pilihan ('lihat-sekeliling', 'menunggu', …) → menggantikan lapisan diam bawaan saat tokoh berhenti
-        const cs = G.siklus && L[G.siklus] && L[G.siklus].panjang > .02 ? L[G.siklus] : null, cd0 = G.diam && L[G.diam] ? L[G.diam] : null;
+        const cs0 = G.siklus && L[G.siklus] && L[G.siklus].panjang > .02 ? L[G.siklus] : null, cs = V2 ? gaya(cs0) : cs0, cd0 = G.diam && L[G.diam] ? L[G.diam] : null;
         // siklus pilihan: bobotnya diukur terhadap kecepatan asli klip itu (merangkak/mengendap/menyeret memang lambat → jangan tercampur pose berdiri)
         const Ak = cs && C.akar ? C.akar(cs) : null, Lc = cs ? (Ak && Ak.L > .02 ? Ak.L : cs.panjang * C.skala) : 1;   // panjang siklus efektif = langkah tokoh sendiri (bukan langkah mocap × skala)
         if (cs) wW = smooth((v / (Lc * 24 / cs.f.length) - .08) / .3);
@@ -655,7 +674,7 @@
        Saat melayang (lari/lompat) dipakai akar mocap × nisbah langkah klip itu. Badan rebah (merangkak, guling) tetap akar mocap.
        C.akar(data) → { at(frame) → [x, z] meter (klip sekali/diam), L = panjang siklus efektif, T = vektor tempuh per siklus, res(frame) → sisa gerak dalam siklus } */
     C._akar = new WeakMap();
-    C.akar = data => { if (!V2 || !data || !data.f) return null; let A = C._akar.get(data); if (A !== undefined) return A;
+    C.akar = data => { if (!V2 || !data || !data.f) return null; data = gaya(data); let A = C._akar.get(data); if (A !== undefined) return A;
       const n = data.f.length, sik = data.jenis === 'siklus', fps = data.fps || 24, Fk = clip(data), sk = C.skala, ar = data.arah || [0, 0];
       const Ks = data.f.map((_, f) => sik ? cycAt(data, f / n) : Fk(f / fps));
       const an = Ks.map(K => { C.hip.position.set(0, yUp(HIP) + K.bob * sk / S, 0); C.hip.rotation.set(K.hipX || 0, K.hipY, K.hipZ); C.hip.updateMatrix(); const yw = sik ? 0 : K.yaw || 0, cy = Math.cos(yw), sy = Math.sin(yw);

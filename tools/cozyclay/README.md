@@ -264,3 +264,22 @@ Yang belum bersih: klip `merunduk*` (lutut memang menempel dada di sumbernya), `
 ## Tangan sarung kartun (TOKOH_V2)
 
 Tangan mengikuti pakem sarung tangan kartun: telapak membulat, **tiga jari sosis tebal** tanpa garis buku dengan panjang tidak seragam, dan jempol di sisi bawah jari. Saat memegang benda jari melingkari gagang (bentuk C). Semua bagian berupa geometri yang dipanggang (kapsul + superelips), jadi garis tinta tipis dan rata; versi pertama memakai bola satuan berskala sehingga garis tintanya 50% lebih besar dari bagiannya dan tangan tampak bergumpal. Susunan sendi tidak berubah: `jr.tel` = telunjuk, `jr.tiga` = jari tengah + kelingking (menekuk bersama), `jr.jp`/`jr.jp2` = jempol, `jr.gr` = titik genggam; semua bentuk di `BENTUK` tetap berlaku.
+
+## Lapisan gaya siklus: dibandingkan dengan animasi rujukan (TOKOH_V2)
+
+Siklus jalan/lari kita diukur berdampingan dengan tiga animasi rujukan berlisensi terbuka dari contoh three.js (`Soldier.glb` dan `Xbot.glb` = jalan/lari gaya gim; `RobotExpressive.glb` = robot kartun buatan tangan). Ukurannya dihitung dari posisi sendi dan dinormalkan ke panjang kaki, jadi beda proporsi tidak berpengaruh. Berkas rujukan tidak disimpan di repo.
+
+Temuan: gerak kita lebih kecil di hampir semua ukuran. Penyebab terbesar adalah putaran panggul: di data ia tersimpan di kanal `yaw`, dan kanal itu dibuang saat klip diputar sebagai siklus.
+
+`gaya(d)` di `engine/chars3d.js` mengembalikan salinan data siklus yang dikoreksi (di-cache; `window.GAYA_GERAK = 0` mematikannya): putaran panggul dikembalikan, ayunan paha ×1,18, lutut ×1,15 dan tidak pernah terkunci lurus, puntir bahu ×1,4, naik-turun panggul ×1,3, ayunan lengan ×1,25, lengan yang menggantung dibuka ±11°, condong badan di atas 22° dikurangi (kepala dan paha ikut disesuaikan). Akar-dari-tapak dihitung dari data hasil koreksi, jadi kaki tetap menapak. Klip rebah (merangkak) tidak disentuh.
+
+| Ukuran | Rujukan gim | Kita sebelum | Kita sesudah |
+|---|---|---|---|
+| Putaran panggul, jalan | 11–14° | 2° | 11–17° |
+| Lengan menjauh dari badan, jalan | 16–18° | 1–2° | 10–12° |
+| Panjang langkah, jalan (× panjang kaki) | 0,90–1,00 | 0,75 | 0,89 |
+| Puntir bahu vs panggul, lari | 43–72° | 13–20° | 25–28° |
+| Panjang langkah, lari | 0,93–1,06 | 0,67–0,79 | 0,79–0,93 |
+| Condong badan, sprint | 10–12° | 46° | 21° |
+
+Lonjakan gerak 395 (sebelum sesi ini 505), selip kaki tumpu rata-rata 0,31 m/dtk (sebelumnya 0,28). Baru lima siklus yang diukur terhadap rujukan (jalan-gagah, baris, jalan-waspada, joging, sprint); klip sekali-jalan dan klip diam belum mendapat lapisan ini.
