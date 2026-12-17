@@ -264,6 +264,8 @@ Tanda: ✅ sudah ada dan layak · 🟡 ada tapi perlu dinaikkan · ⬜ belum ada
 | Kendaraan lama: sedan 1930-an, lokomotif uap 4-6-0 + tender, derek gantri rangka kisi | 027 | 🟡 `sedan-30` (roda `fl/fr/rl/rr`), `lokomotif-uap` (opsi `LOKO_OPSI`, gerak roda + batang lewat `lokoJalan(B, sudut)` di forma.js; z = 0 di kepala rel), `tender-uap` (gandeng 9,5 m di belakang), `derek-gantri` (part `troli` geser x ±5 m); `tools/forma/kit-kereta.mjs`, lembar uji `motion/pustaka/uji-kereta.js`; menunggu Gerbang 1 |
 | Menara pemancar radio 28 m + rumah pemancar | 026 | 🟡 `menara-pemancar` (`tools/forma/kit-kereta.mjs`), lampu puncak `skyglass`; menunggu Gerbang 1 |
 
+| CRT sipil retro, lampu merah, kandang kayu, rantai, papan awas anjing, koran ilustratif | 038 | 🟡 6 model / 284 bagian, strict/reproducible/loader 6/6, 37 setup numerik. `tools/forma/kit-deadhand-038.mjs`, `motion/pustaka/uji-deadhand-038.js`, `qa/asset-038-teknis.md`, `qa/preview-038.md`. Menunggu Gerbang 1 visual. Aset dekoratif sipil/analogi; tidak merekonstruksi sistem kendali nuklir, roket komando, silo atau peluncuran. Hias belum verifikasi piksel. |
+
 **Aset utama per episode**
 
 | Ep | Benda utama |

@@ -1,5 +1,7 @@
 # Episode 038 — preview Sculta, bukan studio asli
 
+**6 model selesai dalam cakupan properti dekoratif dan analogi; menunggu Gerbang 1 visual.** Tulisan CRT, papan, koran melalui FORMA_HIAS tidak tampak pada preview compiler.
+
 [QA teknis](asset-038-teknis.md)
 
 ## perabot-terminal-crt-retro
