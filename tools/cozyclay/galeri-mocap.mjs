@@ -91,7 +91,7 @@ function blinkAt(t){return (t%3.3)<.11?1:0}
 function shadowAt(){}
 ${tpl.slice(a, b)}
 const canvas=document.getElementById('c'),R=new THREE.WebGLRenderer({canvas,antialias:true});R.setPixelRatio(Math.min(2,devicePixelRatio));R.outputColorSpace=THREE.SRGBColorSpace;
-const S=new THREE.Scene();window.__S=S;S.background=new THREE.Color('#e9dfca');const cam=new THREE.PerspectiveCamera(38,1,.1,80);camera=cam;
+const S=new THREE.Scene();window.__S=S;window.__T=THREE;S.background=new THREE.Color('#e9dfca');const cam=new THREE.PerspectiveCamera(38,1,.1,80);camera=cam;
 const floor=new THREE.Mesh(new THREE.PlaneGeometry(80,80),new THREE.MeshBasicMaterial({color:'#cdbf9f'}));floor.rotation.x=-Math.PI/2;S.add(floor);
 const grid=new THREE.GridHelper(40,80,'#a8996f','#bfb18d');grid.position.y=.002;S.add(grid);
 const G={};let jr=0,hx=0,hy=1.5,hz=0,g=null,cur=null,t=0,T=0,playing=true,sp=1,last=performance.now(),az=.75,look='infantri',cx=0,cz=0,bd=2;
@@ -104,10 +104,10 @@ function pick(k){cur=k;t=0;T=0;cx=cz=0;document.querySelectorAll('.rak button').
 let pg=0,pgA=0,sk='siaga';const BENDA={};
 function benda(n){if(BENDA[n])return BENDA[n];const o=new THREE.Group(),m=(geo,c,y,z=0)=>{const x=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:c}));x.position.set(0,y,z);o.add(x);return x};
   if(n===1){m(new THREE.CylinderGeometry(.013,.013,.95,10),0x4a3524,.18);m(new THREE.SphereGeometry(.02,10,8),0xd8b25a,.655)}
-  else{m(new THREE.BoxGeometry(.034,.2,.07),0x5a3d26,-.135,-.012);m(new THREE.BoxGeometry(.03,.05,.045),0x5a3d26,-.01,-.02);m(new THREE.BoxGeometry(.032,.3,.042),0x5a3d26,.15);m(new THREE.CylinderGeometry(.0105,.0105,.6,8),0x2a2a2e,.32,.014);m(new THREE.BoxGeometry(.028,.1,.04),0x2a2a2e,.02,.016);m(new THREE.BoxGeometry(.007,.018,.026),0x2a2a2e,.6,.032);const f=m(new THREE.SphereGeometry(.045,8,6),0xffd36a,.67,.014);f.scale.set(.7,1.6,.7);o.userData.api=f}
+  else{m(new THREE.BoxGeometry(.034,.15,.07),0x5a3d26,-.16,-.014);m(new THREE.BoxGeometry(.03,.115,.04),0x5a3d26,-.032,-.006);m(new THREE.BoxGeometry(.032,.3,.042),0x5a3d26,.15);m(new THREE.CylinderGeometry(.0105,.0105,.6,8),0x2a2a2e,.32,.014);m(new THREE.BoxGeometry(.028,.1,.04),0x2a2a2e,.02,.016);m(new THREE.BoxGeometry(.007,.018,.026),0x2a2a2e,.6,.032);const f=m(new THREE.SphereGeometry(.045,8,6),0xffd36a,.67,.014);f.scale.set(.7,1.6,.7);o.userData.api=f}
   S.add(o);return BENDA[n]=o}
 function pasang(){const c=tokoh(look,1).userData.c3;Object.values(BENDA).forEach(o=>o.visible=false);Object.values(G).forEach(o=>{const k=o.userData.c3;if(k.lepas){k.lepas(0);k.lepas(1)}});if(!pgA||bd===0)return;const o=benda(pgA);o.visible=true;
-  if(pgA===1)c.pegang(0,o,{r:6,titik:[0,.22,0]});else c.pegang(0,o,{r:10,r2:10,titik:[0,0,0],titik2:[0,.225,0],popor:[0,-.235,0],atas:[0,0,1]})}
+  if(pgA===1)c.pegang(0,o,{r:6,titik:[0,.22,0]});else c.pegang(0,o,{r:8,r2:9,titik:[0,0,0],titik2:[0,.225,0],popor:[0,-.235,0],atas:[0,0,1]})}
 function sikapKini(i){if(!i.b)return pg===2?{sikap:sk}:{};let v=i.sk;if(Array.isArray(v)){const u=(i.j==='sekali'?Math.min(t,i.d):T%i.d)/i.d;let h=v[0][1];for(const [f,n] of v)if(u>=f)h=n;v=h}return {sikap:v,...(i.lj?{laju:i.lj}:{})}}
 function draw(){const i=INFO[cur],kl=i.b||cur,SS=sikapKini(i);pgA=i.b?2:pg;Object.values(G).forEach(o=>o.visible=false);pasang();
   const L=bd===2?[[tokoh(look,0),-.85],[tokoh(look,1),.85]]:[[tokoh(look,bd),0]];
@@ -130,7 +130,7 @@ document.getElementById('look').onchange=e=>{look=e.target.value};document.getEl
 document.querySelectorAll('.rak').forEach(r=>r.onclick=e=>{const b=e.target.closest('button');if(b)pick(b.dataset.k)});
 function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(playing){t+=dt*sp;T+=dt*sp;if(t>total()){t=INFO[cur].j==='sekali'?0:t-total();if(INFO[cur].j==='sekali')T=0}}draw();scrub.value=Math.round(t/total()*1000);tt.textContent=Math.min(t,INFO[cur].d).toFixed(2)+' / '+INFO[cur].d.toFixed(2)+' dtk';requestAnimationFrame(loop)}
 pick(Object.keys(INFO)[0]);requestAnimationFrame(loop);
-window.__galeri={badan(v){bd=v},tembusBenda(){return tokoh(look,1).userData.c3.tembusBenda()},sikap(v){sk=v;pg=v?2:pg},pegang(){return tokoh(look,1).userData.c3.ukurPegang()},pick,seek(x){playing=false;t=T=x;draw()},names:Object.keys(INFO),info:INFO,total,wajah(){return g.userData.c3.faceCv.toDataURL()},tembus(){return g.userData.c3.tembus()},condong(){const c=g.userData.c3,v=new THREE.Vector3(0,0,1);g.updateMatrixWorld(true);return v.transformDirection(c.head.matrixWorld).y},ukur(){const c=g.userData.c3,v=new THREE.Vector3(),o=[];g.updateMatrixWorld(true);for(const n of [c.arms[0].hand,c.arms[1].hand,c.arms[0].el,c.arms[1].el,c.legs[0].sh,c.legs[1].sh,c.legs[0].ft,c.legs[1].ft,c.head]){if(!n)continue;n.getWorldPosition(v);o.push(v.x,v.y,v.z)}return o}};
+window.__galeri={c3(){return tokoh(look,1).userData.c3},grup(){return tokoh(look,1)},benda(){return pgA&&BENDA[pgA]&&BENDA[pgA].visible?BENDA[pgA]:null},badan(v){bd=v},tembusBenda(){return tokoh(look,1).userData.c3.tembusBenda()},sikap(v){sk=v;pg=v?2:pg},pegang(){return tokoh(look,1).userData.c3.ukurPegang()},pick,seek(x){playing=false;t=T=x;draw()},names:Object.keys(INFO),info:INFO,total,wajah(){return g.userData.c3.faceCv.toDataURL()},tembus(){return g.userData.c3.tembus()},condong(){const c=g.userData.c3,v=new THREE.Vector3(0,0,1);g.updateMatrixWorld(true);return v.transformDirection(c.head.matrixWorld).y},ukur(){const c=g.userData.c3,v=new THREE.Vector3(),o=[];g.updateMatrixWorld(true);for(const n of [c.arms[0].hand,c.arms[1].hand,c.arms[0].el,c.arms[1].el,c.legs[0].sh,c.legs[1].sh,c.legs[0].ft,c.legs[1].ft,c.head]){if(!n)continue;n.getWorldPosition(v);o.push(v.x,v.y,v.z)}return o}};
 }
 </script></body></html>`;
 fs.mkdirSync(path.join(ROOT, 'dist'), { recursive: true });

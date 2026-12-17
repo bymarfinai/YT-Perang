@@ -235,3 +235,28 @@ Wajah badan baru selalu memakai wajah parametrik (juga saat adegan mengisi `st.e
 - kadar ekspresi naik-turun pelan: ekspresi yang ditahan lama 45–95%, ekspresi aksi (teriak, sakit, tawa, tangis, kaget, takut, tegang) 80–100%.
 
 Semua deterministik terhadap waktu + `C.seed` (render ulang menghasilkan frame yang sama). Badan lama tidak berubah.
+
+## Penjaga tembus v2: diukur ke mesh asli (TOKOH_V2)
+
+Cek lama (`tembusBenda`, `tembus`) memakai elips dada saja, jadi kantong, ransel, lengan, tangan, dan paha tidak terhitung dan angka "0 px" yang dulu dilaporkan menyesatkan. Sekarang ukurannya diuji ke mesh tokoh yang sebenarnya (titik permukaan senjata/tangan/lengan bawah diuji "di dalam" tiap bagian badan dengan paritas sinar tiga arah).
+
+Perbaikan di `engine/chars3d.js`:
+
+- **Kepala hilang**: satu baris pengisi target wajah tertelan komentar, target kosong → skala tengkorak NaN. Diperbaiki, dan skala tengkorak sekarang dijaga supaya nilai tak wajar tidak pernah dipakai.
+- **Sikap bersenjata**: setelah IK, tangan, manset, dan lengan bawah kedua lengan diuji ke badan + perlengkapan; kalau masuk, seluruh senapan digeser keluar searah normal badan lalu IK diulang. Senapan dan tangan juga dijauhkan dari paha/betis, siku dibuka kalau masuk sisi badan atau kalau popor berimpit dengan lengan sendiri.
+- **Tanpa senjata**: tangan dan lengan bawah memakai dorongan halus satu lintasan (bukan tabrak-lalu-proyeksikan), kelonggaran samping mengecil ke arah tangan (siku 34, lengan bawah 22, telapak dan jari 6), plus penjaga tangan terhadap paha.
+- Senapan contoh di galeri: leher popor dipanjangkan supaya popor tidak menabrak manset tangan pelatuk. **Aturan untuk aset senjata baru:** sisakan ±30 px (0,07 m pada skala galeri) bagian ramping di belakang titik pegang, dan isi `r`/`r2` sesuai setengah lebar gagang yang sebenarnya.
+
+Hasil ukur (look infantri, 4 Hz, ambang 4 px):
+
+| Ukuran | Sebelum | Sesudah |
+|---|---|---|
+| Bersenjata (34): klip lengan bawah masuk badan | 20 | 10 |
+| Bersenjata: klip senjata menabrak lengan bawah | 34 | 11 |
+| Bersenjata: klip senjata menabrak lengan atas | 8 | 1 |
+| Tanpa senjata (103): klip tangan masuk badan > 8 px | 37 | 13 |
+| Tanpa senjata: rata-rata frame tangan masuk badan | 17,1% | 5,6% |
+| Tanpa senjata: klip tangan masuk paha > 8 px | 21 | 9 |
+| Lonjakan gerak (klip tanpa senjata) | 505 | 370 |
+
+Yang belum bersih: klip `merunduk*` (lutut memang menempel dada di sumbernya), `tinju`, `bungkuk-hormat`, `menangis`, `menunggu`; siku yang menempel di sisi mantel dibiarkan (bawaan bentuk badan); kontak genggaman senjata–jari 4–5 px memang disengaja.

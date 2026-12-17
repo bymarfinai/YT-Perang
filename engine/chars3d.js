@@ -408,7 +408,8 @@
         /* wajah hidup (TOKOH_V2): 1) ekspresi berpindah bertahap: mata dulu, alis menyusul dengan sedikit lewat-balik, mulut paling akhir; 2) kedip menutup-membuka halus, berjadwal acak
            + kedip saat ganti ekspresi; 3) lirikan mata berpindah-pindah; 4) alis, kelopak & sudut mulut bergerak tipis terus (tidak pernah beku); 5) kadar ekspresi naik-turun pelan. */
         const N0 = YC.MUKA.neutral, T0 = YC.MUKA[eN], sd = C.seed || 0, hsh = n => { const x = Math.sin(n * 127.1 + sd * 31.7) * 43758.5453; return x - Math.floor(x); };
-        const kuatE = /teriak|sakit|tawa|tangis|shock|takut|tegang|dizzy/.test(eN), gel = Math.sin(t * .83 + sd) * .6 + Math.sin(t * .37 + sd * 2) * .4, kadar = eN === 'neutral' ? 1 : kuatE ? .9 + .1 * gel : .7 + .26 * gel, T = {};   // ekspresi yang ditahan lama tidak dipasang penuh terus: kadarnya naik-turun pelan for (const q in N0) T[q] = N0[q] + ((T0[q] ?? N0[q]) - N0[q]) * kadar;
+        const kuatE = /teriak|sakit|tawa|tangis|shock|takut|tegang|dizzy/.test(eN), gel = Math.sin(t * .83 + sd) * .6 + Math.sin(t * .37 + sd * 2) * .4, kadar = eN === 'neutral' ? 1 : kuatE ? .9 + .1 * gel : .7 + .26 * gel, T = {};   // ekspresi yang ditahan lama tidak dipasang penuh terus: kadarnya naik-turun pelan
+        for (const q in N0) T[q] = N0[q] + (((T0 || N0)[q] ?? N0[q]) - N0[q]) * kadar;
         let W = C._muka; const dt = W ? t - W.t : 9;
         if (!W || !W.v || dt < 0 || dt > .4) W = C._muka = { t, p: { ...T }, v: { bi: 0, bo: 0, tilt: 0 }, e: eN, tg: -9, lk: 0 };
         else { if (W.e !== eN) { W.e = eN; W.tg = t; }
@@ -430,7 +431,8 @@
       } else C._muka = null;
       if (C.tk) {   // regang-mampat: rahang turun saat mulut terbuka lebar, kepala memanjang sedikit saat terbelalak (volume dijaga), bertumpu di ubun-ubun
         const sy = muka ? 1 + .055 * Math.min(1, muka.mo / 32) * (1 - (muka.gigi || 0)) + .03 * clamp(muka.buka - 1) : 1, sx = 1 / Math.sqrt(sy), yU = hc + 94;
-        C.tk.scale.set(sx, sy, sx); C.tk.position.y = yU * (1 - sy); }
+        if (sy > .5 && sy < 2) C.tk.scale.set(sx, sy, sx); else C.tk.scale.set(1, 1, 1), C.tk.position.y = 0;
+        if (sy > .5 && sy < 2) C.tk.position.y = yU * (1 - sy); }
       paint({ ...st, ...(eN ? { expr: eN } : null), ...(muka ? { muka } : null), ...(lirik !== undefined ? { look: +lirik.toFixed(2), blink: false } : null), ...(bK !== undefined ? { talk: bK } : null), wind: +wind.toFixed(1) });
     };
     // ---- badan sebagai volume (ruang panggul, px): alat ukur tembus (C.tembus) & penjaga lengan/lutut (TOKOH_V2, klip gerak) ----
@@ -459,6 +461,20 @@
       if (out) { if (n < .05) q.z = c; else { q.x /= n; q.y = hc + (q.y - hc) / n; q.z /= n; } out.copy(q.applyMatrix4(_Mk)); }
       return (1 - n) * c;
     }
+    /* dorongan halus (tangan & lengan bawah): bukan "tabrak lalu proyeksikan" (itu membuat patahan tiap tangan menyentuh badan saat berayun),
+       melainkan pemetaan jarak yang mulus: n = jarak ternormalisasi ke penampang badan; n ≥ 1,3 dibiarkan, di bawah itu n → 1 − 0,2367n² + 0,3186n³
+       (nilai & turunannya menyambung di 1,3; di permukaan n = 1 jadi 1,08). Batas atas/bawah badan dipudarkan supaya tidak meloncat. */
+    const NC = 1.3, petaN = n => Math.max(1, 1 - .2367 * n * n + .3186 * n * n * n);
+    function lunak(p, lat, rad, out) { const atas = p.y > WY, q = _Pa.copy(p); if (atas) q.applyMatrix4(_Mi.copy(C.torso.matrix).invert());
+      const y0 = h0 - 70, y1 = hTop + rad * .4, wy = smooth((q.y - y0) / 40) * smooth((y1 - q.y) / 30); if (wy <= 0) return 0;
+      const R = Rb(Math.min(q.y, hTop - 1)), a = Math.max(10, R - lat + rad), b = R * .74 + rad * .85, n = Math.hypot(q.x / a, q.z / b); if (n >= NC) return 0;
+      const f = n < .05 ? 0 : 1 + (petaN(n) / n - 1) * wy, x0 = q.x, z0 = q.z; if (n < .05) q.z += b * wy; else { q.x *= f; q.z *= f; }
+      const d = Math.hypot(q.x - x0, q.z - z0); if (atas) q.applyMatrix4(C.torso.matrix); out.copy(q); return d; }
+    // tangan vs paha (duduk, jongkok, tangan di paha): titik didorong ke permukaan ruas paha terdekat
+    const _K0 = V(), _K1 = V(), _Kn = V();
+    function keluarPaha(p, rad, out) { let dm = 0; for (const l of C.legs) { l.th.updateMatrix(); _K0.setFromMatrixPosition(l.th.matrix); _K1.set(0, -legLen, 0).applyMatrix4(l.th.matrix); _K1.sub(_K0);
+        const u = clamp(_Kn.copy(p).sub(_K0).dot(_K1) / (_K1.lengthSq() || 1)); _K0.addScaledVector(_K1, u); _Kn.copy(p).sub(_K0); const d = _Kn.length(), rr = 24 + rad * .8, n = d / rr, g = n < NC && d > 1e-6 ? (petaN(n) - n) * rr : 0;
+        if (g > dm) { dm = g; if (out) out.copy(_K0).addScaledVector(_Kn, petaN(n) * rr / d); } } return dm; }
     // putar sendi `node` (induknya bermatriks Mpar di ruang panggul) di titik `pivot` supaya arah pivot→dari menjadi pivot→ke
     const putarKe = (node, Mpar, pivot, dari, ke) => { _d0.copy(dari).sub(pivot).normalize(); _d1.copy(ke).sub(pivot).normalize(); _Qd.setFromUnitVectors(_d0, _d1);
       if (Mpar) { _Qp.setFromRotationMatrix(Mpar); _Qq.copy(_Qp).invert().multiply(_Qd).multiply(_Qp); } else _Qq.copy(_Qd); node.quaternion.premultiply(_Qq); };
@@ -469,8 +485,14 @@
       C.arms.forEach((A, ai) => { for (let it = 0; it < 2; it++) { lenganM(A); _S.setFromMatrixPosition(_Ms); _E.set(0, -104, 0).applyMatrix4(_Ms);
         if (keluar(_E, LAT, 17, h0, _T, 's' + ai) > 1) { putarKe(A.sh, _Mc, _S, _E, _T); lenganM(A); _E.set(0, -104, 0).applyMatrix4(_Ms); }
         let ubah = false; for (const [yy, rad] of [[-106, 21], [-52, 16]]) { _H.set(0, yy, 0).applyMatrix4(_Me);
-          if (keluar(_H, LAT, rad, h0, _T, 'h' + ai + yy) > 1 || keluarKepala(_H, rad, _T) > 1) { putarKe(A.el, _Ms, _E, _H, _T); lenganM(A); ubah = true; } }
-        if (!ubah) break; } });
+          if ((A.jr ? 0 : keluar(_H, LAT, rad, h0, _T, 'h' + ai + yy)) > 1 || keluarKepala(_H, rad, _T) > 1) { putarKe(A.el, _Ms, _E, _H, _T); lenganM(A); ubah = true; } }
+        if (!ubah) break; }
+        if (A.jr) {   // tangan & lengan bawah vs badan/paha: SATU lintasan dorongan halus dengan urutan tetap (tanpa ambang, tanpa ulangan → hasilnya menyambung antar-frame).
+          // Kelonggaran samping mengecil ke arah tangan: siku boleh menempel di sisi mantel (34), lengan bawah 22, telapak & jari 6.
+          const sT = A.jr.HG.scale.x; A.hand.updateMatrix(); lenganM(A); _E.set(0, -104, 0).applyMatrix4(_Ms);
+          for (const [yy, rad, lat] of [[-52, 16, 22], [-200, 21 * sT, 6], [-201, 23 * sT, 6]]) { if (yy > -200) _H.set(0, yy, 0); else (yy === -200 ? _H.set(0, -13 * sT, 0) : _H.set(-A.k * 11 * sT, -21 * sT, 2 * sT)).applyMatrix4(A.hand.matrix); _H.applyMatrix4(_Me);
+            if (lunak(_H, lat, rad, _T) > 0) { putarKe(A.el, _Ms, _E, _H, _T); lenganM(A); if (yy <= -200) _H.copy(_T); }
+            if (yy === -200 && keluarPaha(_H, rad, _T) > 0) { putarKe(A.el, _Ms, _E, _H, _T); lenganM(A); } } } });
       C.legs.forEach(l => { l.th.updateMatrix(); _S.setFromMatrixPosition(l.th.matrix); _E.set(0, -legLen, 0).applyMatrix4(l.th.matrix);
         if (keluar(_E, 6, 22, YKAKI, _T) > 1) { putarKe(l.th, null, _S, _E, _T); l.th.updateMatrix(); }
         // betis/pergelangan masuk dada → tekukan lutut dikurangi sampai pas di luar (bagi dua: hasilnya berubah halus antar-frame, tidak bertangga)
@@ -512,6 +534,10 @@
         qDunia(A.sh.parent, hQa_).invert(); A.sh.quaternion.setFromUnitVectors(TURUN, hE_.applyQuaternion(hQa_).normalize());
         qDunia(A.sh, hQa_).invert(); A.el.quaternion.setFromUnitVectors(TURUN, hF_.applyQuaternion(hQa_).normalize()); }
       if (ax) sejajar(A, ax); return titikGenggam(A, hB_).distanceTo(T) / sk; }
+    // jarak titik → ruas (n diisi arah dari ruas ke titik); jarak ruas ↔ ruas (dicuplik, cukup untuk penjaga)
+    const sK0_ = new THREE.Vector3(), sK1_ = new THREE.Vector3(), sK2_ = new THREE.Vector3(), sP_ = new THREE.Vector3(), sQ_ = new THREE.Vector3(), sN_ = new THREE.Vector3(), sR_ = new THREE.Vector3(), sS_ = new THREE.Vector3();
+    const jarakRuas = (p, a, b, n) => { sR_.copy(b).sub(a); const u = clamp(sS_.copy(p).sub(a).dot(sR_) / (sR_.lengthSq() || 1)); n.copy(p).sub(a).addScaledVector(sR_, -u); const d = n.length(); if (d > 1e-9) n.multiplyScalar(1 / d); else n.set(0, 1, 0); return d; };
+    const sT_ = new THREE.Vector3(), sM_ = new THREE.Vector3(), jarak2Ruas = (p, q, a, b) => { let m = 1e9; for (let i = 0; i <= 6; i++) m = Math.min(m, jarakRuas(sT_.copy(p).lerp(q, i / 6), a, b, sM_)); return m; };
     // raih untuk sikap: arah tangan ditentukan lebih dulu dari gagang + arah siku (tidak bergantung pada hasil IK), jadi sasaran pergelangan pasti dan IK cukup sekali
     const hQh_ = new THREE.Quaternion(), hG_ = new THREE.Vector3();
     function raihK(A, T, ax, kutub) { const sk = dunia(A.sh).matrixWorld.getMaxScaleOnAxis(), a = 104 * sk, b = 100 * sk; dunia(A.sh).getWorldPosition(hA_);
@@ -578,10 +604,32 @@
           hZ_.copy(g.atas).addScaledVector(hU_, -g.atas.dot(hU_)).normalize(); hX_.crossVectors(hU_, hZ_); hQa_.setFromRotationMatrix(hMb_.makeBasis(hX_, hU_, hZ_)).invert();
           hY_.set(0, 1, 0).addScaledVector(hW_, -hW_.y); if (hY_.lengthSq() < 1e-4) hY_.set(0, 0, 1); hY_.normalize(); hE_.crossVectors(hW_, hY_); hQo_.setFromRotationMatrix(hMb_.makeBasis(hE_, hW_, hY_)).multiply(hQa_);
           const Q0 = hQo_.clone(), P0 = hP1_.clone(), Wd = hW_.clone(), kt = new THREE.Vector3(), JK = 182 * skl;
-          dunia(A.sh).getWorldPosition(hA_); hB_.copy(P0).sub(hA_); if (hB_.length() > JK) P0.copy(hA_).addScaledVector(hB_.normalize(), JK);      // tangan pelatuk harus sampai
-          dunia(B.sh).getWorldPosition(hA_); let sg = 1; for (; sg > .42; sg -= .04) if (hB_.copy(P0).addScaledVector(Wd, Ld * sg).distanceTo(hA_) <= JK) break;   // tangan depan boleh bergeser sepanjang laras
-          E.sg = E.sg === undefined || E === C._sk && dt > .4 ? sg : E.sg + (sg - E.sg) * (1 - Math.exp(-Math.min(dt, .4) * 10)); const T2 = P0.clone().addScaledVector(Wd, Ld * Math.min(sg, E.sg));
-          const kA = SK.kA || [.55, -1, -.35], e1 = raihK(A, P0, Wd, kt.set(-A.k * -kA[0], kA[1], kA[2]).applyQuaternion(qR)), e2 = raihK(B, T2, Wd, kt.set(B.k * .2, -1, .05).applyQuaternion(qR)); tempel(obj, P0, Q0); g.galat = Math.max(e1, e2);
+          // penjaga sikap: tangan, manset & lengan bawah (kedua lengan) diuji terhadap badan + perlengkapan; kalau masuk, SELURUH senapan digeser keluar searah normal badan lalu IK diulang.
+          // Siku yang masuk sisi badan → kutub siku dibuka ke samping. (Sebelumnya hanya garis senapan yang diuji, jadi tangan/manset bisa terbenam di perut.)
+          const kA = SK.kA || [.55, -1, -.35], Pd = P0.clone(), buka = [0, 0], nW = new THREE.Vector3(), T2 = new THREE.Vector3(); let e1 = 0, e2 = 0; C.torso.updateMatrix(); dunia(C.hip);
+          const ukurB = (pH, rad, lat) => { const atas = pH.y > WY, q = _Pa.copy(pH); if (atas) q.applyMatrix4(_Mi.copy(C.torso.matrix).invert()); if (q.y < h0 - 60 || q.y > hTop + rad * .4) return 0;
+            const R = Rb(q.y), a = Math.max(10, R - lat + rad), b = R * .74 + rad * .85 + (q.z > 0 ? 9 : 0), n = Math.hypot(q.x / a, q.z / b); if (n >= 1) return 0;
+            _T.set(q.x / (a * a), 0, q.z / (b * b)); if (_T.lengthSq() < 1e-12) _T.set(0, 0, 1); _T.normalize(); if (atas) _T.transformDirection(C.torso.matrix); return (1 - n) * Math.min(a, b); };
+          for (let it = 0; it < 5; it++) { P0.copy(Pd);
+            dunia(A.sh).getWorldPosition(hA_); hB_.copy(P0).sub(hA_); if (hB_.length() > JK) P0.copy(hA_).addScaledVector(hB_.normalize(), JK);      // tangan pelatuk harus sampai
+            dunia(B.sh).getWorldPosition(hA_); let sg = 1; for (; sg > .42; sg -= .04) if (hB_.copy(P0).addScaledVector(Wd, Ld * sg).distanceTo(hA_) <= JK) break;   // tangan depan boleh bergeser sepanjang laras
+            if (!it) E.sg = E.sg === undefined || E === C._sk && dt > .4 ? sg : E.sg + (sg - E.sg) * (1 - Math.exp(-Math.min(dt, .4) * 10)); T2.copy(P0).addScaledVector(Wd, Ld * Math.min(sg, E.sg));
+            e1 = raihK(A, P0, Wd, kt.set(A.k * (kA[0] + buka[0]), kA[1], kA[2]).applyQuaternion(qR)); e2 = raihK(B, T2, Wd, kt.set(B.k * (.2 + buka[1]), -1, .05).applyQuaternion(qR));
+            let dM = 0, ubah = false; [A, B].forEach((X, j) => { lenganM(X); _E.set(0, -104, 0).applyMatrix4(_Ms); if (buka[j] < 1.8 && ukurB(_E, 17, 16) > 1.5) { buka[j] += .45; ubah = true; }
+              X.hand.updateMatrix(); const rT = 19 * X.jr.HG.scale.x;
+              for (const [yy, rad, tg] of [[-56, 16, 0], [-88, 19, 0], [-11, rT, 1], [-21, rT * 1.15, 2]]) { _H.set(tg === 2 ? -X.k * 11 * X.jr.HG.scale.x : 0, yy * (tg ? X.jr.HG.scale.x : 1), 0); if (tg) _H.applyMatrix4(X.hand.matrix); _H.applyMatrix4(_Me); const d = ukurB(_H, rad, 8); if (d > dM) { dM = d; nW.copy(_T); } } });
+            if (dM > 0) nW.transformDirection(C.hip.matrixWorld);
+            { // senapan & tangan vs paha/betis (jongkok, merunduk, lari angkat lutut): titik sepanjang senapan + kedua titik genggam dijauhkan dari ruas kaki
+              const tk = [[-tarik * skl, 9], [-tarik * .5 * skl, 9], [0, 22], [Ld * .5, 9], [T2.distanceTo(P0), 22], [Ld * 1.7, 6]];
+              for (const l of C.legs) { dunia(l.th).getWorldPosition(sK0_); dunia(l.sh).getWorldPosition(sK1_); dunia(l.ft).getWorldPosition(sK2_);
+                for (const [u, r] of tk) { sP_.copy(P0).addScaledVector(Wd, u); for (const [a0, a1, rr] of [[sK0_, sK1_, 25], [sK1_, sK2_, 19]]) { const d = (rr + r) - jarakRuas(sP_, a0, a1, sN_) / skl; if (d > dM) { dM = d; nW.copy(sN_); } } } } }
+            { // popor vs lengan sendiri (lengan bawah & atas): kalau berimpit, siku lengan itu dibuka menjauh
+              sP_.copy(P0).addScaledVector(Wd, -tarik * skl); sQ_.copy(P0).addScaledVector(Wd, -Math.min(tarik, 30) * skl);
+              [A, B].forEach((X, j) => { if (buka[j] >= 1.8) return; dunia(X.sh).getWorldPosition(sK0_); dunia(X.el).getWorldPosition(sK1_); dunia(X.hand).getWorldPosition(sK2_); sK2_.lerp(sK1_, .12);
+                if (Math.min(jarak2Ruas(sP_, sQ_, sK0_, sK1_), jarak2Ruas(sP_, sQ_, sK1_, sK2_)) / skl < 27) { buka[j] += .45; ubah = true; } }); }
+            if (dM > 1) { Pd.addScaledVector(nW, (dM + 1) * skl); ubah = true; }
+            if (!ubah) break; }
+          tempel(obj, P0, Q0); g.galat = Math.max(e1, e2);
         } else
         if (g.titik2) { hU_.copy(g.titik2).sub(obj.userData._tk); const Ld = hU_.length() * obj.scale.x; hU_.normalize();
           for (let it = 0; it < 3; it++) { titikGenggam(A, hP1_); titikGenggam(B, hP2_); hW_.copy(hP2_).sub(hP1_); if (hW_.lengthSq() < 1e-8) hW_.set(0, 0, 1); hW_.normalize();
