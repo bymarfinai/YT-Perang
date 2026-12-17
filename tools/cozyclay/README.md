@@ -260,3 +260,7 @@ Hasil ukur (look infantri, 4 Hz, ambang 4 px):
 | Lonjakan gerak (klip tanpa senjata) | 505 | 370 |
 
 Yang belum bersih: klip `merunduk*` (lutut memang menempel dada di sumbernya), `tinju`, `bungkuk-hormat`, `menangis`, `menunggu`; siku yang menempel di sisi mantel dibiarkan (bawaan bentuk badan); kontak genggaman senjata–jari 4–5 px memang disengaja.
+
+## Tangan sarung kartun (TOKOH_V2)
+
+Tangan dirombak mengikuti pakem kartun: bentuk dasar sarung (telapak + satu bilah jari yang menekuk bersama), jempol terpisah, dan saat memegang benda tangan membentuk huruf C mengikuti bendanya. Telunjuk tersembunyi di dalam bilah dan hanya keluar pada bentuk `point`. Bentuknya dipanggang ke geometri (superelips), jadi garis tinta tipis dan rata; versi lama memakai bola satuan berskala sehingga garis tintanya 50% lebih besar dari bagiannya dan tangan tampak bergumpal. Susunan sendi (`jr.tiga`, `jr.tel`, `jr.jp`, `jr.gr`) dan semua bentuk di `BENTUK` tidak berubah.

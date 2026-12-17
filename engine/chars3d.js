@@ -131,12 +131,17 @@
       let jr = null;
       if (V2) {   // tangan menggenggam: telapak + tiga jari menyatu + telunjuk (masing-masing dua ruas) + jempol; sisi telapak menghadap badan (−k·x), jempol di depan (+z)
         const HG = new THREE.Group(); HG.scale.setScalar(bs); hand.add(HG);
-        const el2 = (par, rx, ry, rz, x, y, z) => { const m = P(par, new THREE.SphereGeometry(1, 12, 9), wT, x, y, z, 2); m.scale.set(rx, ry, rz); return m; };
-        el2(HG, 9.5, 15, 17, 0, -8, 0);
-        const ruas = (z, lebar, r) => { const a = new THREE.Group(); a.position.set(-k * 1.5, -19, z); HG.add(a); el2(a, r, 9.5, lebar, 0, -7, 0); const b2 = new THREE.Group(); b2.position.set(0, -14, 0); a.add(b2); el2(b2, r - .6, 9, lebar - .6, 0, -6.5, 0); return [a, b2]; };
-        const jp = new THREE.Group(); jp.position.set(-k * 4, -3, 13); HG.add(jp); el2(jp, 6.2, 6.2, 10, 0, 0, 7); const jp2 = new THREE.Group(); jp2.position.set(0, 0, 13); jp.add(jp2); el2(jp2, 5.6, 5.6, 8, 0, 0, 5);
+        /* tangan sarung kartun: telapak + satu bilah jari (dua ruas, menekuk bersama) + telunjuk (tersembunyi di dalam bilah, hanya keluar saat menunjuk) + jempol.
+           Bentuk dipanggang ke geometri (superelips: bulat tapi agak kotak) supaya garis tinta tipis & rata — versi lama memakai bola satuan berskala,
+           garis tintanya jadi 50% lebih besar dari bagiannya (tangan tampak bergumpal). */
+        const sup = (rx, ry, rz, e = .72) => { const g = new THREE.SphereGeometry(1, 18, 12), a = g.attributes.position, f = v => Math.sign(v) * Math.pow(Math.abs(v), e);
+          for (let n = 0; n < a.count; n++) a.setXYZ(n, f(a.getX(n)) * rx, f(a.getY(n)) * ry, f(a.getZ(n)) * rz); g.computeVertexNormals(); return g; };
+        const el2 = (par, rx, ry, rz, x, y, z, e) => P(par, sup(rx, ry, rz, e), wT, x, y, z, 2);
+        el2(HG, 8, 14, 15, 0, -9, 0);
+        const ruas = (z, lebar, r) => { const a = new THREE.Group(); a.position.set(-k * 1, -20, z); HG.add(a); el2(a, r, 9.5, lebar, 0, -6, 0); const b2 = new THREE.Group(); b2.position.set(0, -12.5, 0); a.add(b2); el2(b2, r - .7, 8.5, lebar - .8, 0, -5.5, 0); return [a, b2]; };
+        const jp = new THREE.Group(); jp.position.set(-k * 2.5, -5, 12); HG.add(jp); el2(jp, 5.6, 5.6, 9, 0, 0, 6, .85); const jp2 = new THREE.Group(); jp2.position.set(0, 0, 12); jp.add(jp2); el2(jp2, 4.9, 4.9, 6.5, 0, 0, 3.5, .85);
         const gr = new THREE.Group(); HG.add(gr);   // titik genggam: sumbu gagang = z lokal
-        jr = { tiga: ruas(-5.5, 11.5, 6.6), tel: ruas(10.5, 5.6, 6), jp, jp2, gr, HG, p: null };
+        jr = { tiga: ruas(0, 14.2, 7), tel: ruas(7.8, 5.2, 5.4), jp, jp2, gr, HG, p: null };
       } else {
       const gl = P(hand, new THREE.SphereGeometry(20, 14, 10), wT, 0, -6, 0, 3); gl.scale.set(bs, 1.15 * bs, .9 * bs);
       P(hand, new THREE.SphereGeometry(8, 10, 8), wT, -k * 14, 2, 8, 2).scale.setScalar(bs);
