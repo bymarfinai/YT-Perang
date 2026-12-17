@@ -223,3 +223,15 @@ Proporsi kaki tokoh beda dari sumber mocap, jadi akar mocap × skala membuat bad
 - siklus mundur/menyamping (`jalan-mundur`, `jalan-samping`): `putC3` memutar badan supaya arah langkah klip = arah gerak.
 
 Ukuran (kecepatan kaki tumpu saat menapak, 48 Hz): siklus 0,48 → 0,18 m/s; klip sekali 0,27 → 0,12 m/s; klip di tempat 0,07 → 0,04 m/s. Kaki tumpu tunggal saat berjalan ±0,03 m/s; sisanya di pergantian kaki dan saat mendarat dari lari/lompat. Lonjakan gerak tidak bertambah (505 vs 512).
+
+## Wajah hidup (TOKOH_V2)
+
+Wajah badan baru selalu memakai wajah parametrik (juga saat adegan mengisi `st.expr`; `wink` tetap gambar lama), dengan lapisan hidup:
+
+- perpindahan ekspresi bertahap: mata dulu (±0,05 dtk), alis menyusul dengan sedikit lewat-balik (pegas), mulut paling akhir (±0,12 dtk);
+- kedip menutup-membuka halus (0,17 dtk) berjadwal acak per tokoh tiap ±3 dtk, kadang dobel, plus satu kedip tepat saat ekspresi berganti; mata terbelalak tidak berkedip;
+- lirikan mata berpindah tiap ±1,6 dtk dan sering kembali ke tengah;
+- alis, kelopak, sudut dan lebar mulut bergerak tipis terus-menerus (tidak pernah beku);
+- kadar ekspresi naik-turun pelan: ekspresi yang ditahan lama 45–95%, ekspresi aksi (teriak, sakit, tawa, tangis, kaget, takut, tegang) 80–100%.
+
+Semua deterministik terhadap waktu + `C.seed` (render ulang menghasilkan frame yang sama). Badan lama tidak berubah.

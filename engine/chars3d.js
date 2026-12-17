@@ -398,14 +398,40 @@
       // wajah mengikuti klip kalau adegan tidak menentukan ekspresi/bicara sendiri
       const eK = K && st.expr === undefined ? K.expr : undefined, bK = K && K.bicara && st.talk === undefined ? +(Math.max(0, Math.sin(t * 9.5) * .6 + Math.sin(t * 5.3) * .4) * .9).toFixed(1) : undefined;
       // wajah halus: angka-angka wajah mengejar ekspresi tujuan (±0,25 dtk), plus sedikit "hidup" (alis & mulut ikut tenaga gerak). Lompat waktu → langsung pas.
-      let muka; if (eK && YC.MUKA) { const T = YC.MUKA[eK] || YC.MUKA.neutral, W = C._muka, dt = W ? t - W.t : 9;
+      let muka, eN = eK, lirik;
+      if (V2 && YC.MUKA) { const e0 = st.expr !== undefined ? st.expr : (K && K.expr) || 'neutral'; if (YC.MUKA[e0] && e0 !== 'wink') eN = e0; }
+      if (eN && YC.MUKA && !V2) { const T = YC.MUKA[eN] || YC.MUKA.neutral, W = C._muka, dt = W ? t - W.t : 9;
         if (!W || dt < 0 || dt > .4) C._muka = { t, p: { ...T } }; else { const k = 1 - Math.exp(-dt * 11); for (const q in T) W.p[q] += (T[q] - W.p[q]) * k; W.t = t; }
-        const P = C._muka.p, nf = Math.sin(t * 7.3) * .5 + Math.sin(t * 3.1) * .5, kuat = Math.min(1, (P.gigi || 0) + P.mo / 40);   // napas/tenaga: mulut & alis bergetar halus saat mengejan/berteriak/tertawa
-        muka = {}; for (const q in P) muka[q] = Math.round(P[q] * 20) / 20; muka.mo = Math.round((P.mo * (1 + .12 * nf * kuat)) * 2) / 2; muka.bi = Math.round(P.bi + nf * 1.2 * kuat); } else C._muka = null;
+        const P = C._muka.p, nf = Math.sin(t * 7.3) * .5 + Math.sin(t * 3.1) * .5, kuat = Math.min(1, (P.gigi || 0) + P.mo / 40);
+        muka = {}; for (const q in P) muka[q] = Math.round(P[q] * 20) / 20; muka.mo = Math.round((P.mo * (1 + .12 * nf * kuat)) * 2) / 2; muka.bi = Math.round(P.bi + nf * 1.2 * kuat); }
+      else if (eN && YC.MUKA) {
+        /* wajah hidup (TOKOH_V2): 1) ekspresi berpindah bertahap: mata dulu, alis menyusul dengan sedikit lewat-balik, mulut paling akhir; 2) kedip menutup-membuka halus, berjadwal acak
+           + kedip saat ganti ekspresi; 3) lirikan mata berpindah-pindah; 4) alis, kelopak & sudut mulut bergerak tipis terus (tidak pernah beku); 5) kadar ekspresi naik-turun pelan. */
+        const N0 = YC.MUKA.neutral, T0 = YC.MUKA[eN], sd = C.seed || 0, hsh = n => { const x = Math.sin(n * 127.1 + sd * 31.7) * 43758.5453; return x - Math.floor(x); };
+        const kuatE = /teriak|sakit|tawa|tangis|shock|takut|tegang|dizzy/.test(eN), gel = Math.sin(t * .83 + sd) * .6 + Math.sin(t * .37 + sd * 2) * .4, kadar = eN === 'neutral' ? 1 : kuatE ? .9 + .1 * gel : .7 + .26 * gel, T = {};   // ekspresi yang ditahan lama tidak dipasang penuh terus: kadarnya naik-turun pelan for (const q in N0) T[q] = N0[q] + ((T0[q] ?? N0[q]) - N0[q]) * kadar;
+        let W = C._muka; const dt = W ? t - W.t : 9;
+        if (!W || !W.v || dt < 0 || dt > .4) W = C._muka = { t, p: { ...T }, v: { bi: 0, bo: 0, tilt: 0 }, e: eN, tg: -9, lk: 0 };
+        else { if (W.e !== eN) { W.e = eN; W.tg = t; }
+          for (let n = Math.max(1, Math.ceil(dt * 60)), h = dt / n, i = 0; i < n; i++) for (const q in T) {
+            if (q in W.v) { const om = 15, a = om * om * (T[q] - W.p[q]) - 2 * .5 * om * W.v[q]; W.v[q] += a * h; W.p[q] += W.v[q] * h; }               // alis: pegas, sedikit lewat lalu balik
+            else W.p[q] += (T[q] - W.p[q]) * (1 - Math.exp(-h * (q === 'buka' || q === 'lid' || q === 'lengk' || q === 'jepit' || q === 'pusing' ? 20 : 8.5))); }   // mata cepat, mulut menyusul
+          W.t = t; }
+        const P = W.p, nf = Math.sin(t * 7.3) * .5 + Math.sin(t * 3.1) * .5, kuat = Math.min(1, (P.gigi || 0) + P.mo / 40);
+        muka = {}; for (const q in P) muka[q] = P[q];
+        const n1 = Math.sin(t * .93 + sd * 3) + Math.sin(t * 1.71 + sd), n2 = Math.sin(t * .61 + sd * 5) + Math.sin(t * 1.37 + sd * 2), n3 = Math.sin(t * 1.13 + sd * 7) * Math.sin(t * .29 + sd);
+        muka.bi += n1 * 1.1 + nf * 1.2 * kuat; muka.bo += n2 * 1.0; muka.tilt += n3 * 1.3; muka.lid = clamp(muka.lid + n2 * .035, 0, .95); muka.sudut += n1 * .06; muka.mw += n3 * .8; muka.mo *= 1 + .12 * nf * kuat;
+        // kedip: jadwal acak tiap ±3 dtk (kadang dobel) + satu kedip tepat saat ekspresi berganti; mata terbelalak tidak berkedip
+        const kd = d => d > 0 && d < .17 ? Math.pow(Math.sin(Math.PI * d / .17), .8) : 0, sl = Math.floor(t / 3.1); let tutup = 0;
+        for (const i of [sl - 1, sl]) { const tb = i * 3.1 + hsh(i) * 2.5; tutup = Math.max(tutup, kd(t - tb), hsh(i + 400) > .78 ? kd(t - tb - .27) : 0); }
+        tutup = Math.max(tutup, kd(t - W.tg - .02)); if (P.buka > 1.4 || P.pusing > .5) tutup = 0; muka.buka = muka.buka * (1 - tutup);
+        // lirikan: tiap ±1,6 dtk pindah sasaran (sering kembali ke tengah), berpindah cepat seperti mata sungguhan
+        const gs = Math.floor(t / 1.6 + hsh(7) * 3), sas = hsh(gs + 90) < .45 ? 0 : (hsh(gs + 200) - .5) * 1.3; W.lk += (sas - W.lk) * (dt > 0 && dt <= .4 ? 1 - Math.exp(-dt * 26) : 1); lirik = clamp((st.look || 0) + W.lk, -1, 1);
+        for (const q in muka) muka[q] = Math.round(muka[q] * 20) / 20; muka.mo = Math.round(muka.mo * 2) / 2; muka.bi = Math.round(muka.bi * 2) / 2; muka.bo = Math.round(muka.bo * 2) / 2; muka.mw = Math.round(muka.mw * 2) / 2;
+      } else C._muka = null;
       if (C.tk) {   // regang-mampat: rahang turun saat mulut terbuka lebar, kepala memanjang sedikit saat terbelalak (volume dijaga), bertumpu di ubun-ubun
         const sy = muka ? 1 + .055 * Math.min(1, muka.mo / 32) * (1 - (muka.gigi || 0)) + .03 * clamp(muka.buka - 1) : 1, sx = 1 / Math.sqrt(sy), yU = hc + 94;
         C.tk.scale.set(sx, sy, sx); C.tk.position.y = yU * (1 - sy); }
-      paint({ ...st, ...(eK ? { expr: eK } : null), ...(muka ? { muka } : null), ...(bK !== undefined ? { talk: bK } : null), wind: +wind.toFixed(1) });
+      paint({ ...st, ...(eN ? { expr: eN } : null), ...(muka ? { muka } : null), ...(lirik !== undefined ? { look: +lirik.toFixed(2), blink: false } : null), ...(bK !== undefined ? { talk: bK } : null), wind: +wind.toFixed(1) });
     };
     // ---- badan sebagai volume (ruang panggul, px): alat ukur tembus (C.tembus) & penjaga lengan/lutut (TOKOH_V2, klip gerak) ----
     const PR0 = [[92, h0], [90, h0 + (hS - h0) * .3], [85, h0 + (hS - h0) * .62], [80, hS - 40], [74, hS], [50, hTop - 4], [1, hTop]];
