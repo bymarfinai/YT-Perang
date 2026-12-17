@@ -560,3 +560,12 @@ const FORMA_HIAS = {'papan-permainan': hiasPapanMain, 'perabot-lemari-buku': hia
   'barang-drum': hiasDrum, kaset: hiasKaset, 'pemutar-pita': hiasPita, 'map-rahasia': hiasMap,
   'kapal-kargo': hiasKargo, 'kapal-dazzle': hiasDazzle, 'kapal-tambang': hiasTambang, 'kapal-selam': hiasSelam, 'kapal-roro': hiasRoro, 'kapal-patroli': hiasPatroli, ekranoplan: hiasEkranoplan,
   'jet-hitam': hiasJetHitam, 'jet-siluman': hiasJetSiluman, 'jet-intai': hiasJetIntai, 'jet-tanker': hiasTanker, 'pesawat-penumpang': hiasPenumpang, pesawat: hiasPesawat, heli: hiasHeli, 'bioskop-rialto': hiasBioskop};
+
+// Episode 037 — isolated decorative light state, no renderer changes.
+function lampuProperti037(B,k){
+ const p=B.userData.parts.lamps;
+ if(!p)return;
+ const v=Math.max(0,Math.min(1,k));
+ p.visible=B.name!=='barang-lilin-penghormatan'||v>0;
+ p.traverse(m=>{if(m.isMesh&&m.name==='skyglass')m.material.emissiveIntensity=1.6*v;});
+}
