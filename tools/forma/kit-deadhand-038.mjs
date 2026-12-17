@@ -49,12 +49,12 @@ function models(){
   // Back and side ventilation, with decorative fasteners.
   for(let j=0;j<15;j++){
    const x=-.217+j*.031;
-   box('rear_slot','black',x,.188,.30,.016,.016,.12,.002);
+   box('rear_slot','black',x,.180,.30,.016,.020,.12,.002);
    box('top_slot','black',x,.088,.459,.016,.10,.006,.001);
   }
   for(const s of [-1,1]){
    for(let j=0;j<8;j++)box('side_slot','black',s*.273,.002+j*.019,.16,.01,.011,.10,.001);
-   for(const z of [.10,.39])cyl('rear_screw','chrome',s*.232,.195,z,.006,.009,12,'y');
+   for(const z of [.10,.39])cyl('rear_screw','chrome',s*.232,z<.2?.222:.176,z,.006,.009,12,'y');
   }
   // Separate decorative keyboard, not electronic controls.
   box('keyboard_base','cream',0,-.34,.037,.56,.245,.055,.012);
@@ -139,14 +139,17 @@ function models(){
  // 4 — decorative loose chain for the analogy; no restraint mechanism.
  {
   start('barang-rantai-longgar','Referensi rantai dengan mata oval saling kait; properti dekoratif lepas di lantai, tanpa pengunci atau pengait pada hewan.');
-  const n=22,r=.28;
+  const n=22,r=.28,step=.195;
   for(let j=0;j<n;j++){
-   const a=(-.22+j*.22),x=r*Math.sin(a),y=r*Math.cos(a);
-   const rotZ=-a*180/Math.PI;
-   const rx=j%2?30:0;
-   part('link','torus(.027,.0055,segs=24) | scale(.65,1.45,1) | rot'+t([rx,0,rotZ])+' | move'+t([x,y,j%2?.025:.0055]),'chrome');
+   const a=-.22+j*step,x=r*Math.sin(a),y=r*Math.cos(a);
+   // Long axis follows the tangent. Alternate links turn about the long axis.
+   const rotZ=-90-a*180/Math.PI;
+   const tilt=j%2?65:0;
+   const z=j%2?.020:.0055;
+   part('link','torus(.027,.0055,segs=32) | scale(.72,1.48,1) | rot'+t([0,tilt,0])+' | rot'+t([0,0,rotZ])+' | move'+t([x,y,z]),'chrome');
   }
-  ring('end_ring','iron',r*Math.sin(-.38),r*Math.cos(-.38),.009,.035,.009);
+  const q=-.44;
+  ring('end_ring','iron',r*Math.sin(q),r*Math.cos(q),.009,.035,.009);
   end('barang-rantai-longgar');
  }
  // 5 — warning sign; label via engine, not mesh.

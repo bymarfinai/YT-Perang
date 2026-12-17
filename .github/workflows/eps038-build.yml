@@ -1,4 +1,4 @@
-name: Temporary 038 strict asset build 
+name: Temporary 038 strict asset build revision 2 
 on:
   push:
     branches: ['chatgpt/eps038-dead-hand-assets']
@@ -22,6 +22,8 @@ jobs:
           set -euo pipefail
           node --check tools/forma/kit-deadhand-038.mjs
           node --check motion/pustaka/uji-deadhand-038.js
+          node tools/forma/kit-deadhand-038.mjs
+          while IFS= read -r k; do git add "assets/forma/src/$k.forma"; done < motion/pustaka/glb-deadhand-038.txt
           node tools/forma/kit-deadhand-038.mjs
           git diff --exit-code -- assets/forma/src
           keys=$(paste -sd, motion/pustaka/glb-deadhand-038.txt)
