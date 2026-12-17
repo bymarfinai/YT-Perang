@@ -1,5 +1,7 @@
 # Episode 037 — preview Sculta, bukan studio asli
 
+**6 model selesai dalam cakupan batch sipil dan penghormatan; menunggu Gerbang 1 visual.**
+
 [QA teknis](asset-037-teknis.md)
 
 ## barang-miniatur-jet-sipil
