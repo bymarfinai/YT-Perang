@@ -89,6 +89,10 @@ export function buildEpisode(slug) {
   let style = 'null'; try { const m = JSON.parse(fs.readFileSync(path.join(dir, 'meta.json'), 'utf8')); if (m.style) style = JSON.stringify(m.style); } catch {}
   // GLB assets (meta.json "glb": {"key": "assets/…/file.glb"}) are embedded as base64 and parsed by GLTFLoader at startup
   let glb = 'null'; try { const m = JSON.parse(fs.readFileSync(path.join(dir, 'meta.json'), 'utf8')); if (m.glb) glb = JSON.stringify(Object.fromEntries(Object.entries(m.glb).map(([k, f]) => [k, fs.readFileSync(path.join(ROOT, f)).toString('base64')]))); } catch (e) { if (e.code === 'ENOENT' && !String(e.path).endsWith('meta.json')) throw e; }
+  // KAKI_BLENDER (TOKOH_V2): kaki aset Blender ikut tertanam hanya kalau story.js menyalakannya
+  if (/KAKI_BLENDER\s*=\s*(1|true)/.test(storyTeks)) { const g = glb === 'null' ? {} : JSON.parse(glb);
+    for (const [k, f] of [['kaki_panjang', 'assets/kaki/kaki-panjang.glb'], ['kaki_pendek', 'assets/kaki/kaki-pendek.glb']]) if (fs.existsSync(path.join(ROOT, f))) g[k] = fs.readFileSync(path.join(ROOT, f)).toString('base64');
+    glb = JSON.stringify(g); }
   const gltf = glb === 'null' ? '' : fs.readFileSync(path.join(ROOT, 'engine', 'three-gltf.iife.min.js'), 'utf8');
   html = html.replace('__GLTF__', () => gltf).replace('__GLB__', () => glb);
   html = html.replace('__STYLE__', () => style);

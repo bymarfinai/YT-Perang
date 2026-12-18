@@ -1,6 +1,6 @@
 # Eksperimen Baku (Blender headless) — kaki tokoh
 
-Status: **eksperimen, belum dipakai engine.** Membandingkan kaki prosedural `chars3d.js` dengan kaki buatan Blender (satu mesh halus ber-rig).
+Status: **tersambung ke engine di belakang `KAKI_BLENDER` (default mati)**, aset masih v2. Membandingkan kaki prosedural `chars3d.js` dengan kaki buatan Blender (satu mesh halus ber-rig).
 
 Baku = Blender 5.3 headless untuk agen (https://github.com/anomalyco/baku, GPL-3.0). Kode Baku **tidak** ada di repo ini; yang di sini hanya script dan aset buatan kita.
 
@@ -24,3 +24,10 @@ Panduan lengkap: `~/.local/share/baku/current/skills/baku/SKILL.md`.
 - Lebih baik dari prosedural: tekukan lutut mulus (tidak ada bola sendi/patahan), siluet paha→betis menyambung.
 - v1 → v2: lutut tidak mengempis (tulang bantu), bot tinggi, detail kembali sebagai potongan kaku per tulang.
 - Belum: sol masih seperti papan tipis, gelembung celana di atas bot kurang terbaca, garis tinta sol kasar, satu model hanya untuk satu jenis celana (celana pendek perlu model sendiri), tokoh bermantel (kaki garis) belum.
+
+## Engine (TOKOH_V2 + KAKI_BLENDER, default mati)
+- Nyalakan di story.js: `window.TOKOH_V2=1; window.KAKI_BLENDER=1;`. `tools/lib.mjs` lalu menanam `assets/kaki/kaki-panjang.glb` (dan `kaki-pendek.glb` kalau ada) ke HTML episode.
+- `char3D` (story-template) memanggil `YTChars3D.kakiGLB(THREE, C, gltf, SkeletonUtils.clone)` setelah GLB siap: tokoh bercelana panjang → `kaki_panjang`, celana pendek → `kaki_pendek` (kalau asetnya belum ada, kaki prosedural tetap dipakai).
+- Tulang mengikuti sendi di `updateMatrixWorld` akar glTF (anak terakhir `C.hip`), jadi tidak perlu panggilan per frame. Grup `th/sh/ft` tetap ada → penjaga tanah, tembus, IK tidak berubah.
+- Material dipetakan dari nama: `Celana, CelanaGelap, Sepatu, Sol, Kancing` (+ untuk celana pendek: `Kulit, Kaus, Strip` diambil dari `L.celana`).
+- Cek: `node tools/baku/cek-kaki.cjs <folder> [look] [glb]` (jongkok, joging, sprint, merangkak, tiarap; samping & serong; cetak titik terendah kaki). Pratinjau bisa diputar: `node tools/cozyclay/galeri-mocap.mjs && node tools/baku/pratinjau.mjs` → `dist/kaki-blender.html`.
