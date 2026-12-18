@@ -284,6 +284,8 @@ Tanda: ✅ sudah ada dan layak · 🟡 ada tapi perlu dinaikkan · ⬜ belum ada
 
 | Istana Swahili generik, beranda ukir, kantor kolonial, menara jam ilustratif, takhta, tagihan, papan sepak bola | 035 | 🟡 7 model / 2153 bagian, strict/reproducible/loader 7/7, 45 setup numerik. `tools/forma/kit-zanzibar-035.mjs`, `motion/pustaka/uji-zanzibar-035.js`, `qa/asset-035-teknis.md`, `qa/preview-035.md`. Menunggu Gerbang 1 visual. Arsitektur fiktif berbasis gaya Stone Town, menara jam bukan rekonstruksi 1896; kapal perang dan amunisi baru tidak termasuk. |
 
+| Sayap kastil, kapel Renaissance, glider pajangan, fragmen kayu pameran, bak enamel, panci, kuas, papan, meja bengkel | 036 | 🟡 9 model / 1019 bagian, strict/reproducible/loader 9/9, 56 setup numerik. `tools/forma/kit-colditz-036.mjs`, `motion/pustaka/uji-colditz-036.js`, `qa/asset-036-teknis.md`, `qa/preview-036.md`. Menunggu Gerbang 1 visual. Kastil artistik, glider nonfungsional, fragmen kayu generik; tidak ada perangkat peluncuran. Motif kain via hias, belum verifikasi piksel. |
+
 **Aset utama per episode**
 
 | Ep | Benda utama |
