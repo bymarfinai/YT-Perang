@@ -286,6 +286,8 @@ Tanda: ✅ sudah ada dan layak · 🟡 ada tapi perlu dinaikkan · ⬜ belum ada
 
 | Sayap kastil, kapel Renaissance, glider pajangan, fragmen kayu pameran, bak enamel, panci, kuas, papan, meja bengkel | 036 | 🟡 9 model / 1019 bagian, strict/reproducible/loader 9/9, 56 setup numerik. `tools/forma/kit-colditz-036.mjs`, `motion/pustaka/uji-colditz-036.js`, `qa/asset-036-teknis.md`, `qa/preview-036.md`. Menunggu Gerbang 1 visual. Kastil artistik, glider nonfungsional, fragmen kayu generik; tidak ada perangkat peluncuran. Motif kain via hias, belum verifikasi piksel. |
 
+| Miniatur jet sipil generik, kursi retro tunggal, lilin penghormatan, tongkat, lampu jalan, paviliun fiktif | 037 | 🟡 6 model / 243 bagian, strict/reproducible/loader 6/6, 41 setup numerik. `tools/forma/kit-woyla-037.mjs`, `motion/pustaka/uji-woyla-037.js`, `qa/asset-037-teknis.md`, `qa/preview-037.md`. Menunggu Gerbang 1 visual. Aset sipil generik dan penghormatan; tidak merekonstruksi pesawat, akses, konfigurasi kabin atau lokasi peristiwa. |
+
 **Aset utama per episode**
 
 | Ep | Benda utama |

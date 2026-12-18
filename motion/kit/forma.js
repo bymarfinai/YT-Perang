@@ -804,3 +804,11 @@ function hiasKainColditz036(isi,o){
  });
 }
 FORMA_HIAS['pesawat-layang-colditz-pajangan']=hiasKainColditz036;
+// Episode 037 — isolated decorative light state, no renderer changes.
+function lampuProperti037(B,k){
+ const p=B.userData.parts.lamps;
+ if(!p)return;
+ const v=Math.max(0,Math.min(1,k));
+ p.visible=B.name!=='barang-lilin-penghormatan'||v>0;
+ p.traverse(m=>{if(m.isMesh&&m.name==='skyglass')m.material.emissiveIntensity=1.6*v;});
+}
