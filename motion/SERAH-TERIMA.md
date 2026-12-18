@@ -274,6 +274,7 @@ Tanda: ✅ sudah ada dan layak · 🟡 ada tapi perlu dinaikkan · ⬜ belum ada
 | Gedung komersial prewar (arcade, atrium) | 024 | 🟡 `gedung-komersial-prewar-la` (kit sama, inspirasi Bradbury); strict lulus; menunggu Gerbang 1 |
 | Rumah Spanish Colonial & Craftsman, lampu jalan tunggal/ganda, sirene kota, gudang servis kilang | 024 | 🟡 Enam aset tambahan: kit-sipil-la42.mjs, strict 6/6; qa/eps024/ASET-SIPIL.md; lembar uji uji-sipil-la42.js, menunggu Gerbang 1 |
 | Properti visual LA 1942 tambahan (lampu sorot, truk komunikasi, konsol, tangki, tiang utilitas, kamera pers, siluet dekoratif) | 024 | 🟡 kit-prop-la42.mjs; 7 model baru, total 20 khusus 024, strict 20/20 dan loader asli 20/20, source identik, fixture 141 bidikan; qa/eps024/ASET-LENGKAP.md; produksi mesh selesai dengan reuse pustaka, menunggu Gerbang 1 visual |
+| Kit perkeretaapian/industri klasik (rel, lokomotif, tender, gerbong, sedan, bengkel, gantri, tenda, jam, miniatur pameran) | 027 | 🟡 `kit-perkeretaapian-027.mjs`; 10 model, strict dan loader 10/10, 71 setup; qa/eps027/ASET-027.md; miniatur stylized, bukan replika teknis; menunggu Gerbang 1 |
 
 **Aset utama per episode**
 
