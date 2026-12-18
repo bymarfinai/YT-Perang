@@ -31,7 +31,9 @@ Folder `motion/episodes/NNN-nama/`, di branch milikmu sendiri (mis. `chatgpt/eps
 | `sfx.mjs` | resep SFX: `export default kt => ({END, B, EV, BEDS})`, efek dari `engine/sfx.js` (pola 016) |
 | `assets/audio/sfx-NNN.mp3` | hasil render resep SFX (lihat §5) |
 
-VO tidak disalin: sumbernya `episodes/NNN-nama/voice.mp3` + `words.json` (sudah ada untuk 024–038).
+VO tidak disalin: sumbernya `episodes/NNN-nama/voice.mp3` + `words.json`.
+**Catatan 024–038:** `voice.mp3` masih hening dan `words.json` masih waktu perkiraan dari `narasi.txt` (`meta.json` → `vo_pending: true`).
+Tetap tulis kata pemicu dari `words.json`; setelah VO asli dibuat, waktunya ikut bergeser sendiri karena semua waktu ditulis lewat `kt('kata')`.
 
 ## 3. Format `papan.md`
 
@@ -79,6 +81,17 @@ Di akhir `papan.md` tambahkan:
 - Teks di layar (judul, label) = fakta di naskah. Jangan mengarang angka.
 - Tiap adegan menyambung ke adegan berikutnya lewat benda, arah gerak, atau kamera; tulis sambungannya.
 - Episode yang berdekatan jangan kembar: bedakan palet, lokasi, atau tanda tangan gerak, lalu tulis bedanya di `gaya.md`.
+
+**Pertempuran dan pergerakan pasukan**
+- Jangan dihindari sampai adegannya kosong. Cara seri: pion dan panah di **peta meja Opa** (serbuan dari beberapa arah, mundur, kepung),
+  plus siluet jauh di dunia realistis. Yang dilarang hanya kekerasan grafis dan reka wajah tokoh sejarah.
+
+**Dunia, bukan lembar aset**
+- Tiap adegan luar ruang butuh lingkungan utuh: jalan, trotoar, pohon, bangunan latar, warga/siluet jauh, benda kecil di tanah.
+  Satu gedung di lantai kosong terbaca sebagai foto katalog, bukan adegan.
+- Kabut tipis (lihat SERAH-TERIMA §4 butir 5); langit dan cahaya harus beda per waktu (fajar, siang, senja).
+- Variasikan bidikan: lebar, sedang, dekat, rendah, tinggi; satu aset jangan jadi pusat lebih dari dua adegan.
+- Judul besar di layar secukupnya (±5–7 per episode untuk momen kunci), bukan di setiap adegan.
 
 **Jumlah**
 - 10–15 adegan per episode, 3–6 detik per adegan. Momen penting (angka besar, ledakan, pengungkapan) diberi waktu lebih lama.

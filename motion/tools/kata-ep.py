@@ -6,6 +6,8 @@ YTP = pathlib.Path(__file__).resolve().parents[2]; EP = sys.argv[1]; G = float(s
 src = YTP / 'episodes' / EP; meta = json.loads((src / 'meta.json').read_text())
 fix = {k.lower(): v for k, v in (meta.get('fix') or {}).items()}
 W = json.loads((src / 'words.json').read_text()); W = W['words'] if isinstance(W, dict) else W
+# format lama [kata, mulai, selesai] (dipakai 024–038) → format ElevenLabs {text, start, end}
+W = [{'text': w[0], 'start': w[1], 'end': w[2]} if isinstance(w, list) else w for w in W]
 out = []
 for w in W:
     if w.get('type', 'word') != 'word': continue
