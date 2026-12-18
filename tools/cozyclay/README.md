@@ -305,10 +305,10 @@ Diukur ke animasi rujukan three.js (Soldier/Xbot = Mixamo; sudut telapak = arah 
 | ukuran (rata-rata kiri/kanan) | Mixamo jalan | Mixamo lari | kita sebelum | kita sesudah |
 |---|---|---|---|---|
 | ujung naik saat tumit mendarat | +22° | +10…+19° | +9…+22° | +12…+23° |
-| telapak saat kaki lepas | −10…−15° | −8…−13° | −3…+4° (masih rata) | −1…−4° (+ jari menekuk) |
-| ujung menukik terdalam saat mengayun | −46…−48° | −47…−51° | −65…−89° | −56…−74° |
+| telapak saat kaki lepas | −10…−15° | −8…−13° | −3…+4° (masih rata) | −4…+3° (+ jari menekuk; belum sampai rujukan) |
+| ujung menukik terdalam saat mengayun | −46…−48° | −47…−51° | −65…−89° | −56…−74° (belum sampai rujukan) |
 
 - `gulirKaki()` (di lapisan gaya, siklus saja): fase tapak dari tinggi pergelangan (FK bidang sagital); tumit mendarat dengan ujung naik 20° (lari 12°), kaki lepas dengan tumit terangkat −15° (lari −22°), ayunan tidak menukik melewati ~−42° (lunak). Kaki yang tidak melangkah maju (di tempat, mundur, menyamping) dibiarkan. `window.GULIR_KAKI = 0` mematikan.
 - `engselJari(ft)`: bagian depan sepatu menekuk di bola kaki (z=26) seperti tulang jari Mixamo, lewat ubah titik sudut (tanpa pecahan mesh, pita halus ±9 px, garis tinta ikut). Sudut = kemiringan tumit→bola kaki selama bola kaki dekat tanah, maks 49°. Penjaga lantai V2 menjaga bola kaki (bukan ujung) dan tumit ≥ 1 px.
 - Cek: gerbang 001 LULUS 4/4; lonjakan 600 → 584; selip kaki tumpu 0.31 → 0.27 m/dtk; tembus tanah tidak berubah.
-- Sumber riset: siklus jalan contact/down/passing/up, tumit→rata→jinjit, lutut tidak terkunci ([Pluralsight](https://www.pluralsight.com/blog/film-games/12-steps-creating-walk-cycle), [Autodesk](https://www.autodesk.com/), Wikipedia "Gait (human)"), sudut pergelangan saat jalan (PubMed 21685315), rig kaki bergaya dengan poros tumit & poros jari (80.lv).
+- Sumber riset: siklus jalan contact/down/passing/up, tumit→rata→jinjit, lutut tidak terkunci ([Pluralsight](https://www.pluralsight.com/blog/film-games/12-steps-creating-walk-cycle), Autodesk walk cycle, Wikipedia "Gait (human)"), sudut pergelangan saat jalan (PubMed 21685315), rig kaki bergaya dengan poros tumit & poros jari (80.lv).
