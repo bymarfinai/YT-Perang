@@ -765,3 +765,24 @@ function motorMiniGulir033(B,a){const p=B.userData.parts;for(const id of ['fl','
  Object.assign(FORMA_HIAS,{'barang-peti-suku-cadang':hiasPeti034,'barang-papan-bengkel-tutup':hiasBengkel034});
  function motorMiniPose034(B,a,k){const p=B.userData.parts;for(const id of ['fl','rl'])if(p[id])p[id].rotation.x=a;if(p.panel){const init=B.userData.panel034||(B.userData.panel034=p.panel.position.clone());p.panel.position.copy(init);p.panel.position.x+=Math.max(0,Math.min(1,k))*.035;}}
  function petiPose034(B,a){const p=B.userData.parts.tutup;if(p)p.rotation.x=Math.max(-.2,Math.min(.2,a));}
+// Episode 035 — dedicated hias and generic illustration poses.
+function hiasKantor035(isi,o){
+ const tex=HIAS_TEX(768,144,(x,W,H)=>{x.fillStyle='#292722';x.fillRect(0,0,W,H);x.fillStyle='#eee6d3';x.font='700 88px Georgia';x.textAlign='center';x.textBaseline='middle';x.fillText('KONSULAT',W/2,H/2);});
+ hiasStiker(isi,tex,2.9,.46,[0,3.65,3.615],{kasar:.8});
+}
+function hiasJam035(isi,o){
+ const tex=HIAS_TEX(512,512,(x,W,H)=>{x.fillStyle='#eae2ce';x.fillRect(0,0,W,H);x.strokeStyle='#332b22';x.lineWidth=8;x.beginPath();x.arc(256,256,225,0,Math.PI*2);x.stroke();x.fillStyle='#302b24';x.textAlign='center';x.textBaseline='middle';x.font='700 40px Georgia';for(let j=1;j<=12;j++){const a=j*Math.PI/6;x.fillText(String(j),256+185*Math.sin(a),256-185*Math.cos(a));}});
+ for(let a=0;a<4;a++){const q=a*Math.PI/2;hiasStiker(isi,tex,2.55,2.55,[2.515*Math.sin(q),11.15,2.515*Math.cos(q)],{ry:q,kasar:.8});}
+}
+function jamPose035(B,h,m){const p=B.userData.parts;for(let a=0;a<4;a++){const q=a*Math.PI/2,axis=V3(Math.sin(q),0,Math.cos(q));if(p['hour'+a])p['hour'+a].quaternion.setFromAxisAngle(axis,-h);if(p['minute'+a])p['minute'+a].quaternion.setFromAxisAngle(axis,-m);}}
+function hiasTagihan035(isi,o){
+ const tex=HIAS_TEX(500,1000,(x,W,H)=>{x.fillStyle='#e8dcc0';x.fillRect(0,0,W,H);x.fillStyle='#2b251d';x.textAlign='center';x.font='700 65px Georgia';x.fillText('TAGIHAN',250,100);x.font='700 30px Georgia';x.fillText('BIAYA PERANG — ILUSTRASI',250,155);x.fillRect(40,190,420,4);x.textAlign='left';x.font='35px Georgia';['Biaya administrasi','Biaya transportasi','Biaya logistik','Biaya lain-lain'].forEach((s,j)=>{x.fillText(s,42,285+j*115);x.fillRect(45,305+j*115,400,2);});x.font='700 48px Georgia';x.fillText('TOTAL:  ?',42,840);});
+ hiasStiker(isi,tex,.25,.53,[0,.00415,0],{atas:true,kasar:.9});
+}
+function hiasLapangan035(isi,o){
+ const tex=HIAS_TEX(600,400,(x,W,H)=>{x.fillStyle='#55873b';x.fillRect(0,0,W,H);x.strokeStyle='#f5f3e6';x.lineWidth=5;x.strokeRect(18,18,564,364);x.beginPath();x.moveTo(300,18);x.lineTo(300,382);x.stroke();x.beginPath();x.arc(300,200,52,0,Math.PI*2);x.stroke();x.strokeRect(18,115,90,170);x.strokeRect(492,115,90,170);});
+ hiasStiker(isi,tex,.59,.39,[0,.0342,0],{atas:true,kasar:.9});
+}
+function papanBanding035(B,k){const p=B.userData.parts;for(const id of ['bar0','bar1'])if(p[id])p[id].scale.y=Math.max(.15,Math.min(1,k));}
+function lampuZanzibar035(B,k){const p=B.userData.parts.lamps;if(p)p.traverse(m=>{if(m.isMesh&&m.name==='skyglass')m.material.emissiveIntensity=1.4*k;});}
+Object.assign(FORMA_HIAS,{'fasad-kantor-kolonial-zanzibar':hiasKantor035,'menara-jam-pesisir-klasik':hiasJam035,'barang-tagihan-klasik':hiasTagihan035,'barang-papan-banding-sepakbola':hiasLapangan035});
