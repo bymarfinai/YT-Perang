@@ -1,0 +1,11 @@
+# barang-pensil-kayu — dibuat oleh tools/forma/kit-teka-teki-032.mjs; edit generatornya, bukan file ini.
+# Pensil kayu heksagonal generik, 17 cm, ujung grafit dan ferrule. Dibuat mendatar.
+# Meter; depan -Y, z atas. Dimensi dan sisi tak teramati adalah perkiraan.
+barrel_0001 = cyl(0.0045,0.145,axis=x,segs=6) | move(0,0,0.0045) | mat("paint", color=(0.79,0.49,0.075), roughness=0.8, metallic=0)
+wood_tip_0002 = loft([(0,[(0.0045,0),(0.00225,0.003897),(-0.00225,0.003897),(-0.0045,0),(-0.00225,-0.003897),(0.00225,-0.003897)]),(.014,[(0.0013,0),(0.00065,0.001126),(-0.00065,0.001126),(-0.0013,0),(-0.00065,-0.001126),(0.00065,-0.001126)])],segs=6) | rot(0,-90,0) | move(-.0725,0,.0045) | mat("paint", color=(0.86,0.8,0.65), roughness=0.8, metallic=0)
+graphite_0003 = cyl(0.0012,0.004,axis=x,segs=12) | move(-0.088,0,0.0045) | mat("black", color=(0.055,0.06,0.065), roughness=0.8, metallic=0)
+ferrule_0004 = cyl(0.0048,0.01,axis=x,segs=24) | move(0.077,0,0.0045) | mat("chrome", color=(0.67,0.69,0.7), roughness=0.27, metallic=0.5)
+ferrule_rib_0005 = torus(0.0047,0.00035,segs=24) | rot(0,90,0) | move(0.074,0,0.0045) | mat("chrome", color=(0.67,0.69,0.7), roughness=0.27, metallic=0.5)
+ferrule_rib_0006 = torus(0.0047,0.00035,segs=24) | rot(0,90,0) | move(0.077,0,0.0045) | mat("chrome", color=(0.67,0.69,0.7), roughness=0.27, metallic=0.5)
+ferrule_rib_0007 = torus(0.0047,0.00035,segs=24) | rot(0,90,0) | move(0.08,0,0.0045) | mat("chrome", color=(0.67,0.69,0.7), roughness=0.27, metallic=0.5)
+eraser_0008 = cyl(0.0043,0.01,axis=x,segs=24) | move(0.086,0,0.0045) | mat("rubber", color=(0.65,0.27,0.24), roughness=0.8, metallic=0)

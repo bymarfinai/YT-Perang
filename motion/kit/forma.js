@@ -708,3 +708,45 @@ function turtleBukaLemari(g,k) {
   if(p.daun0)p.daun0.rotation.y=-1.35*k;
   if(p.daun1)p.daun1.rotation.y=1.35*k;
 }
+// --- Episode 032: layer hias, tanpa perubahan renderer ---
+function hiasStopwatch032(isi,o){
+  const tex=HIAS_TEX(512,512,(x,W,H)=>{
+    x.fillStyle='#e9e2d0';x.fillRect(0,0,W,H);
+    x.fillStyle='#222';x.textAlign='center';x.textBaseline='middle';x.font='700 37px Georgia';
+    for(let i=0;i<12;i++){const a=i*Math.PI/6;x.fillText(String(i===0?60:i*5),256+Math.sin(a)*175,256-Math.cos(a)*175);}
+    x.font='600 22px Georgia';x.fillText('SECONDS',256,330);
+  });
+  hiasStiker(isi,tex,.085,.085,[0,.02715,0],{atas:true,kasar:.7});
+}
+function hiasEnigma032(isi,o){
+  const letters=['QWERTZUIO','ASDFGHJK','PYXCVBNML'];
+  for(let row=0;row<3;row++)for(let j=0;j<letters[row].length;j++){
+    const ch=letters[row][j],xx=(j-(letters[row].length-1)/2)*.033;
+    const tex=HIAS_TEX(96,96,(x,W,H)=>{x.fillStyle='#242422';x.fillRect(0,0,W,H);x.fillStyle='#eee7cf';x.font='700 65px Arial';x.textAlign='center';x.textBaseline='middle';x.fillText(ch,W/2,H/2);});
+    hiasStiker(isi,tex,.014,.014,[xx,.144,-(-.116+row*.035)],{atas:true,kasar:.65});
+  }
+}
+function hiasKoran032(isi,o){
+  const tex=HIAS_TEX(1024,730,(x,W,H)=>{
+    x.fillStyle='#dfd5bc';x.fillRect(0,0,W,H);x.fillStyle='#29251e';x.textAlign='center';x.font='700 76px Georgia';x.fillText(o.hias?.judul||'THE DAILY NEWS',W/2,92);
+    x.fillRect(40,115,W-80,5);x.font='700 44px Georgia';x.fillText('CROSSWORD CHALLENGE',W/2,176);
+    for(let c=0;c<3;c++)for(let j=0;j<18;j++){const w=240-((j*17+c*13)%55);x.fillRect(48+c*320,210+j*26,w,3);}
+    x.strokeStyle='#29251e';for(let i=0;i<=9;i++){x.beginPath();x.moveTo(720+i*25,440);x.lineTo(720+i*25,665);x.stroke();x.beginPath();x.moveTo(720,440+i*25);x.lineTo(945,440+i*25);x.stroke();}
+  });
+  hiasStiker(isi,tex,.39,.278,[0,.0842,0],{atas:true,kasar:.9});
+}
+function hiasLapak032(isi,o){
+  const tex=HIAS_TEX(768,128,(x,W,H)=>{x.fillStyle='#d9cfad';x.fillRect(0,0,W,H);x.fillStyle='#26322b';x.font='700 82px Georgia';x.textAlign='center';x.textBaseline='middle';x.fillText('NEWSPAPERS',W/2,H/2);});
+  hiasStiker(isi,tex,1.32,.20,[0,1.72,-.301],{kasar:.8});
+  const board=HIAS_TEX(768,320,(x,W,H)=>{x.fillStyle='#ddd2b3';x.fillRect(0,0,W,H);x.fillStyle='#272521';x.font='700 74px Georgia';x.textAlign='center';x.fillText('CROSSWORD',W/2,120);x.fillText('CHALLENGE',W/2,220);});
+  hiasStiker(isi,board,.98,.41,[0,.56,.385],{kasar:.9});
+}
+function hiasBilik032(isi,o){
+  const tex=HIAS_TEX(512,128,(x,W,H)=>{x.fillStyle='#e7dfc9';x.fillRect(0,0,W,H);x.fillStyle='#282521';x.font='700 68px Georgia';x.textAlign='center';x.textBaseline='middle';x.fillText('TELEPHONE',W/2,H/2);});
+  // All four transom signs remain fixed when the door opens.
+  hiasStiker(isi,tex,.65,.15,[0,2.02,.496],{kasar:.7});
+  for(const [x,z,ry] of [[.496,0,Math.PI/2],[0,-.496,Math.PI],[-.496,0,-Math.PI/2]])hiasStiker(isi,tex,.65,.15,[x,2.02,z],{ry,kasar:.7});
+}
+function stopwatchPutar032(B,detik){const p=B.userData.parts;if(p.jarum)p.jarum.rotation.y=detik*Math.PI/30;if(p.menit)p.menit.rotation.y=detik*Math.PI/1800;}
+function lampu032(B,k){const p=B.userData.parts.lamps;if(p)p.traverse(m=>{if(m.isMesh&&m.name==='skyglass')m.material.emissiveIntensity=1.4*k;});}
+Object.assign(FORMA_HIAS,{'barang-stopwatch-klasik':hiasStopwatch032,'barang-mesin-enigma':hiasEnigma032,'barang-tumpuk-koran':hiasKoran032,'barang-lapak-koran-london':hiasLapak032,'barang-bilik-telepon-london':hiasBilik032});
