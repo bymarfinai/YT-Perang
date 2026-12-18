@@ -1,0 +1,5 @@
+# barang-token-orang-kertas (dibuat oleh tools/forma/kit-lisbon-031.mjs; edit generatornya, bukan file ini)
+# Figur karton abstrak di atas alas kayu, prop analogi agen khayalan. Bukan identitas nyata.
+# Meter, depan -Y; ukuran, warna, sisi tersembunyi perkiraan.
+stand_0001 = box(0.078,0.044,0.01) | bevel(sharp,0.003) | rot(0,0,0) | move(0,0,0.005) | mat("wood", color=(0.3,0.18,0.1), roughness=.83)
+cardboard_0002 = extrude2d([(-0.024,0),(-0.024,0.033),(-0.035,0.033),(-0.026,0.083),(-0.014,0.085),(-0.014,0.091),(-0.019,0.099),(-0.016,0.115),(0,0.123),(0.016,0.115),(0.019,0.099),(0.014,0.091),(0.014,0.085),(0.026,0.083),(0.035,0.033),(0.024,0.033),(0.024,0),(0.006,0),(0.006,0.035),(-0.006,0.035),(-0.006,0)],-.002,.002) | rot(90,0,0) | move(0,0,.01) | mat("canvas", color=(0.26,0.31,0.3), roughness=.83)
