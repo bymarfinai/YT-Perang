@@ -615,3 +615,33 @@ function hiasHotelBata(isi,o){hiasPapanKota(isi,o.hias?.nama||'CITY HOTEL',3.39,
 function hiasMenaraDecoLA(isi,o){hiasPapanKota(isi,o.hias?.nama||'OFFICES',6.8,.47,[0,4.52,12.175]);}
 function hiasKomersialPrewarLA(isi,o){hiasPapanKota(isi,o.hias?.kiri||'BOOKS & STATIONERY',5.35,.39,[-6.9,3.97,10.675]);hiasPapanKota(isi,o.hias?.kanan||'TAILOR & CLOTHING',5.35,.39,[6.9,3.97,10.675]);}
 Object.assign(FORMA_HIAS,{'fasad-toko-foto-deco':hiasTokoFotoDeco,'gedung-hotel-bata':hiasHotelBata,'gedung-menara-deco-la':hiasMenaraDecoLA,'gedung-komersial-prewar-la':hiasKomersialPrewarLA});
+// P9 Cod Wars only: generic lettering on modeled signboards, no national insignia.
+function hiasPapanCodwars(isi, teks, w, h, pos) {
+  const F = HIAS_FONT();
+  const tex = HIAS_TEX(1024, 160, (x, W, H) => {
+    x.fillStyle = '#D6C9A9';
+    x.fillRect(0, 0, W, H);
+    x.strokeStyle = '#504938';
+    x.lineWidth = 5;
+    x.strokeRect(8, 8, W - 16, H - 16);
+    x.fillStyle = '#282C28';
+    hiasTeks(x, teks, W / 2, H / 2, W * .90, 90, p => '800 ' + p + "px '" + F.s + "', Arial");
+  });
+  return hiasStiker(isi, tex, w, h, pos, {kasar: .85});
+}
+function hiasGudangCodwars(isi, o) {
+  hiasPapanCodwars(isi, o.hias?.judul || 'FISH MERCHANTS', 3.94, .53, [0, 4.68, 10.272]);
+}
+function hiasRadarCodwars(isi, o) {
+  hiasPapanCodwars(isi, o.hias?.judul || 'SERVICE', 1.36, .30, [0, 2.52, 2.302]);
+}
+function codwarsNyala(aktor, k) {
+  aktor.userData.malam(k);
+  const lamps = aktor.userData.parts?.lamps;
+  if (!lamps) return;
+  lamps.traverse(m => {
+    if (m.isMesh && m.material.emissive) m.material.emissiveIntensity = 1.6 * k;
+  });
+}
+FORMA_HIAS['gudang-ikan-inggris'] = hiasGudangCodwars;
+FORMA_HIAS['menara-radar-kubah'] = hiasRadarCodwars;

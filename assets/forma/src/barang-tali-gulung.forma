@@ -1,0 +1,12 @@
+# dibuat oleh tools/forma/kit-codwars.mjs; edit generatornya, bukan file ini
+# P9 / 025; rekonstruksi visual, detail tak terdokumentasi merupakan inferensi.
+coil_0 = torus(0.32,0.025,segs=40) | move(0,0,0.025) | mat("canvas", color=(0.5897,0.5179,0.3788), roughness=0.8, metallic=0)
+coil_1 = torus(0.307,0.025,segs=40) | move(0,0,0.047) | mat("canvas", color=(0.5897,0.5179,0.3788), roughness=0.8, metallic=0)
+coil_2 = torus(0.294,0.025,segs=40) | move(0,0,0.069) | mat("canvas", color=(0.5897,0.5179,0.3788), roughness=0.8, metallic=0)
+coil_3 = torus(0.281,0.025,segs=40) | move(0,0,0.091) | mat("canvas", color=(0.5897,0.5179,0.3788), roughness=0.8, metallic=0)
+coil_4 = torus(0.268,0.025,segs=40) | move(0,0,0.113) | mat("canvas", color=(0.5897,0.5179,0.3788), roughness=0.8, metallic=0)
+coil_5 = torus(0.255,0.025,segs=40) | move(0,0,0.135) | mat("canvas", color=(0.5897,0.5179,0.3788), roughness=0.8, metallic=0)
+coil_6 = torus(0.242,0.025,segs=40) | move(0,0,0.157) | mat("canvas", color=(0.5897,0.5179,0.3788), roughness=0.8, metallic=0)
+coil_7 = torus(0.229,0.025,segs=40) | move(0,0,0.179) | mat("canvas", color=(0.5897,0.5179,0.3788), roughness=0.8, metallic=0)
+coil_8 = torus(0.216,0.025,segs=40) | move(0,0,0.201) | mat("canvas", color=(0.5897,0.5179,0.3788), roughness=0.8, metallic=0)
+loose_end_9 = tube([(0.2,0,0.19),(0.4,0.12,0.05),(0.56,0.04,0.025),(0.61,-0.14,0.025)], r=0.025) | mat("canvas", color=(0.5897,0.5179,0.3788), roughness=0.8, metallic=0)

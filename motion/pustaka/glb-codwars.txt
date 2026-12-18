@@ -1,0 +1,20 @@
+# P9 / 025 — aset untuk studio uji resmi
+kapal-penjaga-pantai-islandia
+kapal-fregat-inggris
+kapal-pukat-inggris
+alat-pemotong-jaring
+barang-jaring-pukat
+ikan-kod
+fasad-islandia
+gudang-ikan-islandia
+gudang-ikan-inggris
+fasad-inggris-pesisir
+pesawat-patroli-maritim
+menara-radar-kubah
+kapal-selam-soviet
+barang-peti-ikan
+barang-pelampung
+barang-bolder
+barang-winch-kapal
+barang-tali-gulung
+barang-pelampung-ring
