@@ -15,4 +15,5 @@ const cap=document.getElementById('cap');(function loop(){const C=window.__galer
  if(g&&!C.__kaki)YTChars3D.kakiGLB(T,C,g,T.SkeletonUtils.clone);if(C.__kaki){const m=kk.value==='2'?Math.floor(performance.now()/1500)%2:+kk.value;C.__kaki.nyala(m===1);cap.dataset.kaki=m?'Kaki Blender':'Kaki prosedural'}}
  requestAnimationFrame(loop)})()})()</script><style>#cap::after{content:attr(data-kaki);display:block;color:#f2c94c;font-size:13px}</style>`;
 html = html.replace('</body>', js + '</body>');
+html = html.replace(/<title>[^<]*<\/title>/, '<title>Pratinjau kaki Blender</title><meta name="claude:search" content="Galeri gerak 3D tokoh kartun yang bisa diputar untuk membandingkan kaki prosedural lama dengan kaki buatan Blender: bot tentara bercelana panjang dan sepatu bola bercelana pendek. Pilih klip gerak (jalan, lari, jongkok, merangkak), tokoh, dan sudut kamera; tombol Kaki menukar lama dan baru.">');
 const out = path.join(ROOT, 'dist/kaki-blender.html'); fs.writeFileSync(out, html); console.log(out, (html.length / 1024 | 0) + ' KB', Object.keys(glb));

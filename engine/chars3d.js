@@ -600,18 +600,21 @@
     const anakDari = (m, o) => { for (let x = m; x; x = x.parent) if (x === o) return true; return false; };
     const siapTanah = () => { TN = { badan: [], lengan: [[], []], tangan: [[], []], kaki: [[], []] };
       C.hip.traverse(m => { if (!m.isMesh || m.material.side === THREE.BackSide) return; if (!m.geometry.boundingSphere) m.geometry.computeBoundingSphere();
-        const ai = C.arms.findIndex(A => anakDari(m, A.sh) || (A.cl && anakDari(m, A.cl))), li = C.legs.findIndex(l => anakDari(m, l.ft));
+        const ai = C.arms.findIndex(A => anakDari(m, A.sh) || (A.cl && anakDari(m, A.cl))), li = m.userData.kakiIdx !== undefined ? m.userData.kakiIdx : C.legs.findIndex(l => anakDari(m, l.ft));
         if (ai >= 0) (anakDari(m, C.arms[ai].hand) ? TN.tangan : TN.lengan)[ai].push(m); else if (li >= 0) TN.kaki[li].push(m); else TN.badan.push(m); }); };
     const terendah = (ms, batas) => { let mn = Infinity, at = null; for (const m of ms) { if (!m.visible) continue; let v = true; for (let o = m.parent; o && o !== C.root; o = o.parent) if (!o.visible) { v = false; break; } if (!v) continue;
-        _gS.copy(m.geometry.boundingSphere).applyMatrix4(m.matrixWorld); if (_gS.center.y - _gS.radius > Math.min(batas, mn)) continue;
-        const a = m.geometry.attributes.position; for (let i = 0; i < a.count; i++) { _gW.fromBufferAttribute(a, i).applyMatrix4(m.matrixWorld); if (_gW.y < mn) { mn = _gW.y; at = at || new THREE.Vector3(); at.copy(_gW); } } } return { y: mn, p: at }; };
+        const a = m.geometry.attributes.position, sk = m.isSkinnedMesh; if (sk) { if (m.userData.sinkron) m.userData.sinkron(); m.skeleton.update(); if (m.bindMode === 'attached') m.bindMatrixInverse.copy(m.matrixWorld).invert(); }   // updateWorldMatrix tidak memperbarui bindMatrixInverse   // kaki glTF: posisi setelah skinning
+        else { _gS.copy(m.geometry.boundingSphere).applyMatrix4(m.matrixWorld); if (_gS.center.y - _gS.radius > Math.min(batas, mn)) continue; }
+        for (let i = 0; i < a.count; i++) { if (sk) m.getVertexPosition(i, _gW).applyMatrix4(m.matrixWorld); else _gW.fromBufferAttribute(a, i).applyMatrix4(m.matrixWorld); if (_gW.y < mn) { mn = _gW.y; at = at || new THREE.Vector3(); at.copy(_gW); } } } return { y: mn, p: at }; };
     // putar sendi `node` (dunia) di sekitar pivot supaya titik `dari` berpindah ke arah `ke`
     const putarDunia = (node, pivot, dari, ke) => { _gA.copy(dari).sub(pivot).normalize(); _gB.copy(ke).sub(pivot).normalize(); _gQ.setFromUnitVectors(_gA, _gB);
       qDunia(node.parent, _gQ2); const qp = _gQ2.clone(); qDunia(node, _gQ2); node.quaternion.copy(qp.invert().multiply(_gQ).multiply(_gQ2)); node.updateWorldMatrix(false, true); };
+    C.__tanahUlang = () => { TN = null; };   // kakiGLB: daftar mesh tanah disusun ulang
     C.tanah = (lenganSaja) => { if (!V2 || root.__tanpaTanah) return; if (!TN) siapTanah(); C.root.updateWorldMatrix(true, true);
       const g0 = dunia(C.root).getWorldPosition(_gP).y, sk = C.torso.matrixWorld.getMaxScaleOnAxis(), tol = 2 * sk, batas = g0 + 200 * sk;
       // (1) angkat
-      let low = terendah(TN.badan, batas).y; for (let i = 0; i < 2; i++) low = Math.min(low, terendah(TN.kaki[i], g0 + 60 * sk).y + 12 * sk);   // sol sepatu boleh tertanam 12 px (bawaan berdiri)
+      const tb = C.__kaki && C.__kaki.aktif ? 3 : 12;   // sol sepatu prosedural boleh tertanam 12 px (bawaan berdiri); bot glTF bersol tebal: 3 px
+      let low = terendah(TN.badan, batas).y; for (let i = 0; i < 2; i++) low = Math.min(low, terendah(TN.kaki[i], g0 + 60 * sk).y + tb * sk);
       const angkat = lenganSaja ? 0 : g0 + tol - low; if (angkat > 0) { C.hip.position.y += angkat / sk; C.root.updateWorldMatrix(true, true); }
       // (2) lengan
       C.arms.forEach((A, i) => { if (PG[i] || (PG[1 - i] && PG[1 - i].titik2)) return;   // tangan yang memegang benda diatur IK benda
@@ -620,7 +623,7 @@
         const h = terendah(TN.tangan[i], batas); if (h.p && h.y < g0 + tol) { dunia(A.el).getWorldPosition(_gA); const piv = _gA.clone(); putarDunia(A.el, piv, h.p, h.p.clone().setY(g0 + tol + 1 * sk)); ubah = true; }
         if (!ubah) break; } });
       // (3) ujung/tumit sepatu: pergelangan diputar
-      if (!lenganSaja) C.legs.forEach((l, i) => { const f = terendah(TN.kaki[i], g0 + 60 * sk); if (f.p && f.y < g0 - 12 * sk) { dunia(l.ft).getWorldPosition(_gA); const piv = _gA.clone(); putarDunia(l.ft, piv, f.p, f.p.clone().setY(g0 - 11 * sk)); } }); };
+      if (!lenganSaja) C.legs.forEach((l, i) => { const f = terendah(TN.kaki[i], g0 + 60 * sk); if (f.p && f.y < g0 - tb * sk) { dunia(l.ft).getWorldPosition(_gA); const piv = _gA.clone(); putarDunia(l.ft, piv, f.p, f.p.clone().setY(g0 - (tb - 1) * sk)); } }); };
     // ukur: kedalaman tembus terparah (px) per bagian pada pose sekarang
     C.tembus = () => { C.torso.updateMatrix(); const o = { siku: 0, lengan: 0, tangan: 0, kepala: 0, lutut: 0, betis: 0 }, mx = (k, v) => { if (v > o[k]) o[k] = v; };
       C.arms.forEach(A => { lenganM(A); mx('siku', keluar(_E.set(0, -104, 0).applyMatrix4(_Ms), LAT, 17, h0)); _H.set(0, -52, 0).applyMatrix4(_Me); mx('lengan', keluar(_H, LAT, 16, h0)); mx('kepala', keluarKepala(_H, 16));
@@ -842,27 +845,35 @@
     const l0 = C.legs[0], mP = l0.th.children.find(vis).material, ftM = l0.ft.children.filter(vis).map(m => m.material);
     const gelap = mP.clone(); gelap.color = mP.color.clone().multiplyScalar(.72); const kanc = mP.clone(); kanc.color = new THREE.Color('#b9a46a');
     const kulit = mP.clone(); kulit.color = new THREE.Color(CEL.kulit || '#f6f3ec'); const kaus = mP.clone(); kaus.color = new THREE.Color(CEL.kaus || '#f4f2ec'); const strip = mP.clone(); strip.color = new THREE.Color(CEL.strip || CEL.warna[1]);
-    const MAP = { Celana: mP, Sepatu: ftM[1] || ftM[0], Sol: ftM[0], CelanaGelap: gelap, Kancing: kanc, Kulit: kulit, Kaus: kaus, Strip: strip };
+    const tali = mP.clone(); tali.color = new THREE.Color(CEL.pendek ? '#f4f2ec' : '#8a7a58');   // sama dengan tali sepatu prosedural
+    const celana = CEL.pendek ? Object.assign(mP.clone(), { color: new THREE.Color(CEL.warna[0]) }) : mP;   // celana pendek: mP = kulit paha → warna celana sendiri
+    const MAP = { Celana: celana, Sepatu: ftM[1] || ftM[0], Sol: ftM[0], CelanaGelap: gelap, Kancing: kanc, Kulit: kulit, Kaus: kaus, Strip: strip, Tali: tali };
     const segM = (bn, l) => { if (bn === 'paha') return l.th.matrixWorld; if (bn === 'betis') return l.sh.matrixWorld; if (bn === 'kaki') return l.ft.matrixWorld; if (bn === 'jari') { const j = l.jk ? l.jk.th : 0; if (!j || !l.__bola) return l.ft.matrixWorld;   // engsel jari engine: lipat di bola kaki (kepala tulang jari)
         const b = l.__bola; return mA.copy(l.ft.matrixWorld).multiply(mB.makeTranslation(b.x, b.y, b.z)).multiply(new THREE.Matrix4().makeRotationX(-j)).multiply(new THREE.Matrix4().makeTranslation(-b.x, -b.y, -b.z)); }
       l.th.matrixWorld.decompose(p, q1, s); l.sh.matrixWorld.decompose(p, q2, s); q1.slerp(q2, .5); return mA.compose(p, q1, s); };
     const lama = []; C.legs.forEach(l => [l.th, l.sh, l.ft].forEach(n => n.children.forEach(m => { if (m.isMesh) lama.push(m); })));
-    const kaki = C.legs.map(l => { const r = klon(gltf.scene), B = {}; r.position.copy(l.th.position); if (l.th.position.x > 0) r.scale.x = -1;
-      r.traverse(o => { if (o.isBone) B[o.name] = o; if (o.isSkinnedMesh) { o.material = MAP[o.material.name] || o.material; o.frustumCulled = false; o.castShadow = true; o.userData.part = 'kaki';
+    const kaki = C.legs.map((l, li) => { const r = klon(gltf.scene), B = {}; r.position.copy(l.th.position); if (l.th.position.x > 0) r.scale.x = -1;
+      r.traverse(o => { if (o.isBone) B[o.name] = o; if (o.isSkinnedMesh) { o.material = MAP[o.material.name] || o.material; o.frustumCulled = false; o.castShadow = true; o.userData.part = 'kaki'; o.userData.kakiIdx = li;
         const h = new THREE.SkinnedMesh(o.geometry, ink); h.bind(o.skeleton, o.bindMatrix); h.frustumCulled = false; o.parent.add(h); } });
       C.hip.add(r); return { l, r, B, rest: {} }; });
     // pose istirahat: sendi tokoh nol ↔ tulang glTF apa adanya
     C.root.updateMatrixWorld(true);
     for (const k of kaki) { const sv = [k.l.th.rotation.clone(), k.l.sh.rotation.clone(), k.l.ft.rotation.clone()]; k.l.th.rotation.set(0, 0, 0); k.l.sh.rotation.set(0, 0, 0); k.l.ft.rotation.set(0, 0, 0); C.root.updateMatrixWorld(true);
-      if (k.B.jari) k.l.__bola = k.l.ft.worldToLocal(k.B.jari.getWorldPosition(new THREE.Vector3()));
-      for (const bn of URUT) if (k.B[bn]) k.rest[bn] = { segInv: segM(bn, k.l).clone().invert(), bone: k.B[bn].matrixWorld.clone() };
+      // kepala tulang ditempel ke sendi tokoh (panjang tungkai glTF bisa beda sedikit dari legLen, mis. wasit 218 vs 221.5): geser = sendi − kepala tulang
+      const geser = {}, pos = new THREE.Vector3(), seg = new THREE.Vector3(); for (const bn of ['betis', 'kaki']) if (k.B[bn]) { k.B[bn].getWorldPosition(pos); seg.setFromMatrixPosition(segM(bn, k.l)); geser[bn] = seg.clone().sub(pos); }
+      geser.lutut = geser.betis; geser.jari = geser.kaki;
+      if (k.B.jari) k.l.__bola = k.l.ft.worldToLocal(k.B.jari.getWorldPosition(new THREE.Vector3()).add(geser.kaki || new THREE.Vector3()));
+      for (const bn of URUT) if (k.B[bn]) { const bw = k.B[bn].matrixWorld.clone(); if (geser[bn]) bw.premultiply(new THREE.Matrix4().makeTranslation(geser[bn].x, geser[bn].y, geser[bn].z));
+        k.rest[bn] = { segInv: segM(bn, k.l).clone().invert(), bone: bw }; }
       k.l.th.rotation.copy(sv[0]); k.l.sh.rotation.copy(sv[1]); k.l.ft.rotation.copy(sv[2]); }
     const ikut = k => { for (const bn of URUT) { const bo = k.B[bn]; if (!bo) continue; const r = k.rest[bn];
       mB.multiplyMatrices(segM(bn, k.l), r.segInv).multiply(r.bone); bo.matrix.copy(mA.copy(bo.parent.matrixWorld).invert().multiply(mB));
       bo.matrix.decompose(bo.position, bo.quaternion, bo.scale); bo.updateMatrixWorld(true); } };
-    for (const k of kaki) { const r = k.r, up = r.updateMatrixWorld; r.updateMatrixWorld = function (f) { up.call(this, f); if (this.visible) ikut(k); }; }
+    for (const k of kaki) { const r = k.r, up = r.updateMatrixWorld; r.updateMatrixWorld = function (f) { up.call(this, f); if (this.visible) ikut(k); };
+      r.traverse(o => { if (o.isSkinnedMesh) o.userData.sinkron = () => ikut(k); }); }   // penjaga tanah membaca kaki ini setelah tulangnya mengikuti sendi
     lama.forEach(m => { m.visible = false; }); C.legs.forEach(l => { if (l.jk) l.jk.set = th => { l.jk.th = Math.max(0, Math.min(.85, th)); }; });   // geometri prosedural tersembunyi: simpan sudutnya saja (dipakai tulang jari)
-    C.__kaki = { lama, kaki, nyala(v) { lama.forEach(m => { m.visible = !v; }); kaki.forEach(k => { k.r.visible = !!v; }); } };
+    C.__kaki = { lama, kaki, aktif: true, nyala(v) { this.aktif = !!v; lama.forEach(m => { m.visible = !v; }); kaki.forEach(k => { k.r.visible = !!v; }); } };
+    if (C.__tanahUlang) C.__tanahUlang();
     return C.__kaki;
   }
   root.YTChars3D = { make, tracker, clip, kakiGLB };
