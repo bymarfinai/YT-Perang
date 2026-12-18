@@ -288,6 +288,8 @@ Tanda: ✅ sudah ada dan layak · 🟡 ada tapi perlu dinaikkan · ⬜ belum ada
 
 | Miniatur jet sipil generik, kursi retro tunggal, lilin penghormatan, tongkat, lampu jalan, paviliun fiktif | 037 | 🟡 6 model / 243 bagian, strict/reproducible/loader 6/6, 41 setup numerik. `tools/forma/kit-woyla-037.mjs`, `motion/pustaka/uji-woyla-037.js`, `qa/asset-037-teknis.md`, `qa/preview-037.md`. Menunggu Gerbang 1 visual. Aset sipil generik dan penghormatan; tidak merekonstruksi pesawat, akses, konfigurasi kabin atau lokasi peristiwa. |
 
+| CRT sipil retro, lampu merah, kandang kayu, rantai, papan awas anjing, koran ilustratif | 038 | 🟡 6 model / 284 bagian, strict/reproducible/loader 6/6, 37 setup numerik. `tools/forma/kit-deadhand-038.mjs`, `motion/pustaka/uji-deadhand-038.js`, `qa/asset-038-teknis.md`, `qa/preview-038.md`. Menunggu Gerbang 1 visual. Aset dekoratif sipil/analogi; tidak merekonstruksi sistem kendali nuklir, roket komando, silo atau peluncuran. Hias belum verifikasi piksel. |
+
 **Aset utama per episode**
 
 | Ep | Benda utama |
