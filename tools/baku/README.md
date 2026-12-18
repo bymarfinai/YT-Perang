@@ -15,7 +15,7 @@ Panduan lengkap: `~/.local/share/baku/current/skills/baku/SKILL.md`.
 
 ## Isi
 - `kaki2.js` — script Psychoscript: kaki infantri dari rantai skin modifier + subdivision (paha r36 → lutut r25 → betis r27 → bot), sol bevel, detail kaku (kantong kargo, tutup, kancing, tambalan lutut), rangka 5 tulang `paha, lutut, betis, kaki, jari`. `lutut` = tulang bantu volume (bobot ±32 px di sekitar lutut, diputar setengah tekukan). Telapak bot kaku ke `kaki`/`jari`. Ekspor `kaki2.glb`.
-  `ba --session kaki script tools/baku/kaki2.js --root $PWD/tools/baku`
+  `ba --session kaki script tools/baku/kaki2.js --root $PWD/tools/baku --params "{\"out\":\"$PWD/tools/baku/\"}"`
 - `kaki2.glb` — hasilnya (satuan px tokoh, Y atas, ujung kaki +Z; kantong di sisi -X = luar kaki kanan; kaki kiri dicerminkan).
 - `kakiLib.js` — dipakai di halaman galeri: `__kakiPasang(C, arrayBuffer)` mengganti mesh kaki `C.legs` dengan glTF, `__kakiIkut(C, mode)` tiap frame: tulang mengikuti sendi tokoh (paha=th, betis=sh, kaki/jari=ft, lutut = slerp setengah). Bahan diambil dari tokoh (matcap) + garis tinta skinned (normal +3 px).
 - `banding2.cjs` — render perbandingan close-up: `node banding2.cjs '[["jongkok",0.55,1.57,1]]' F kaki.glb kaki2.glb` (dari folder yang berisi kakiLib.js).

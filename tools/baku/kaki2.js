@@ -1,5 +1,5 @@
 await ba.session.reset({});
-const L = 182.5, OUT = (typeof params !== 'undefined' && params.out) || './';
+const L = 182.5, OUT = params.out;   // folder absolut, diakhiri '/'
 // rantai titik [x, y, z, rx, ry] (Blender: z atas, -y depan, -x = sisi luar kaki kanan tokoh). Satuan px tokoh.
 const P = [
   [0, 0, 14, 36, 33],          // 0 pangkal paha
