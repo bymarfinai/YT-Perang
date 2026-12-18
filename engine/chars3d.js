@@ -47,7 +47,30 @@
       for (const [kz, kx, sg] of [['lR_sz', 'lR_sx', -1], ['lL_sz', 'lL_sx', 1]]) if (I[kz] >= 0) r[I[kz]] += sg * .2 * Math.max(0, 1 - Math.abs(r0[I[kx]] || 0) / 1.4);   // lengan yang menggantung dibuka ±11° dari badan
       if (lebih > 0) { r[I.hipX] -= lebih; if (I.kepX >= 0) r[I.kepX] += lebih; for (const k of ['kR_th', 'kL_th']) if (I[k] >= 0) r[I[k]] += lebih; }   // paha anak panggul: arah paha di dunia dipertahankan                                 // condong berlebihan dikurangi, kepala disesuaikan
       return r; });
+    if (!rebah && root.GULIR_KAKI !== 0) gulirKaki(d.kolom, f, d.xbLeg);
     g = { ...d, f, __c: d.kolom }; GAYA.set(d, g); GAYA.set(g, g); return g; };
+  /* gulir kaki tumit→ujung (TOKOH_V2, siklus saja). Diukur ke Soldier/Xbot (Mixamo): saat tumit mendarat ujung sepatu naik ~20° (lari ~12°),
+     saat kaki lepas tumit sudah terangkat −10…−15° (lari ~−20°), dan selama mengayun ujung tidak menukik lebih dari ~−50°.
+     Siklus mocap kita: mendarat 10° (jalan-gagah), lepas masih rata (+4°), mengayun −65…−88°. Fase tapak dicari dari tinggi pergelangan
+     (FK bidang sagital, satuan meter X Bot); hanya kaki yang benar-benar melangkah maju (pergelangan mundur relatif panggul saat menapak). */
+  const gulirKaki = (kol, f, leg) => { const ix = c => kol.indexOf(c), n = f.length, Lg = (leg || .882) / 2, cH = ix('hipX'), cB = ix('bob'), D = Math.PI / 180;
+    if (n < 8) return; const lun = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
+    for (const s of ['R', 'L']) { const cT = ix('k' + s + '_th'), cK = ix('k' + s + '_kn'), cF = ix('k' + s + '_ft'); if (cT < 0 || cK < 0 || cF < 0) continue;
+      const A = f.map(r => (cH >= 0 ? r[cH] : 0) + r[cT]), B = f.map((r, i) => A[i] + r[cK]);
+      const h = f.map((r, i) => (cB >= 0 ? r[cB] : 0) - Lg * (Math.cos(A[i]) + Math.cos(B[i]))), z = A.map((a, i) => -Lg * (Math.sin(a) + Math.sin(B[i])));
+      const p = f.map((r, i) => -(B[i] + r[cF])), h0 = Math.min(...h), kon = h.map(v => v - h0 < .06 * Lg), fr = kon.filter(Boolean).length / n;
+      if (fr < .12 || fr > .78) continue;
+      let dz = 0, nk = 0; for (let i = 0; i < n; i++) if (kon[i] && kon[(i + 1) % n]) { dz += z[(i + 1) % n] - z[i]; nk++; }
+      if (!nk || dz / nk > -.004) continue;                                         // di tempat / mundur / menyamping: biarkan
+      const lari = fr < .36, Phs = (lari ? 12 : 20) * D, Pto = (lari ? -22 : -15) * D, a = Math.max(2, Math.round(.12 * n)), b = Math.max(2, Math.round(.14 * n)), c = Math.max(2, Math.round(.16 * n)), e2 = Math.max(2, Math.round(.1 * n));
+      const naik = new Array(n).fill(0), turun = new Array(n).fill(0);
+      for (let i = 0; i < n; i++) { if (!kon[i] || kon[(i + n - 1) % n]) continue; let j = i; while (kon[(j + 1) % n] && j - i < n) j++; j %= n;   // tapak i … j
+        const dh = Math.max(0, Phs - p[i]), dt = Math.min(0, Pto - p[j]);
+        for (let k = -a; k <= b; k++) { const q = (i + k + n) % n, w = k <= 0 ? lun((k + a) / a) : 1 - lun(k / b); naik[q] = Math.max(naik[q], dh * w); }
+        for (let k = -c; k <= e2; k++) { const q = (j + k + n) % n, w = k <= 0 ? lun((k + c) / c) : 1 - lun(k / e2); turun[q] = Math.min(turun[q], dt * w); } }
+      let del = p.map((v, i) => { const pp = v + naik[i] + turun[i], ex = -42 * D - pp; return naik[i] + turun[i] + (ex > 0 ? .7 * ex * ex / (ex + .04) : 0); });
+      for (let it = 0; it < 2; it++) del = del.map((_, i) => (del[(i + n - 2) % n] + 2 * del[(i + n - 1) % n] + 3 * del[i] + 2 * del[(i + 1) % n] + del[(i + 2) % n]) / 9);
+      f.forEach((r, i) => { r[cF] -= del[i]; }); } };
   const loopAt = (d, t) => cycAt(d, t * (d.fps || 24) / d.f.length);
   const mixK = (A, B, k) => { const o = {}; for (const c in A) o[c] = typeof A[c] === 'number' ? A[c] + (B[c] - A[c]) * k : A[c]; return o; };
 
@@ -77,6 +100,21 @@
       return m;
     }
     const cap = (r, l) => new THREE.CapsuleGeometry(r, l, 6, 12).translate(0, -l / 2, 0);
+    /* engsel jari sepatu (TOKOH_V2): bagian depan sepatu menekuk di bola kaki (z=26, sol y=-26) seperti tulang jari kaki pada rig Mixamo.
+       Bukan pecahan mesh (tidak ada sambungan/celah): titik sudut sepatu di depan bola kaki diputar, dengan pita halus ±9 px supaya lipatannya membulat.
+       set(θ) θ>0 = jari menekuk ke atas (tumit terangkat, ujung tetap rata di tanah). Garis tinta ikut karena berbagi geometri. */
+    const engselJari = ft => { const ZB = 26, YB = -26, W = 9, ms = [];
+      ft.children.forEach(m => { if (!m.isMesh) return; m.updateMatrix(); const g = m.geometry, pa = g.attributes.position, na = g.attributes.normal, n = pa.count, M = m.matrix, N = new THREE.Matrix3().setFromMatrix4(M);
+        const p0 = new Float32Array(n * 3), n0 = new Float32Array(n * 3), v = new THREE.Vector3(); let ada = false;
+        for (let i = 0; i < n; i++) { v.fromBufferAttribute(pa, i).applyMatrix4(M); p0.set([v.x, v.y, v.z], i * 3); if (v.z > ZB - W) ada = true; if (na) { v.fromBufferAttribute(na, i).applyMatrix3(N); n0.set([v.x, v.y, v.z], i * 3); } }
+        if (ada) ms.push({ g, p0, n0: na ? n0 : null, inv: M.clone().invert(), invN: N.clone().invert() }); });
+      const v = new THREE.Vector3(), J = { th: 0, set(th) { th = Math.max(0, Math.min(.85, th)); if (Math.abs(th - J.th) < 2e-3) return; J.th = th;
+        for (const o of ms) { const pa = o.g.attributes.position, na = o.g.attributes.normal, n = pa.count;
+          for (let i = 0; i < n; i++) { const y = o.p0[i * 3 + 1], z = o.p0[i * 3 + 2], u = (z - ZB + W) / (2 * W), w = u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u), a = -th * w, ca = Math.cos(a), sa = Math.sin(a);
+            v.set(o.p0[i * 3], YB + (y - YB) * ca - (z - ZB) * sa, ZB + (y - YB) * sa + (z - ZB) * ca).applyMatrix4(o.inv); pa.setXYZ(i, v.x, v.y, v.z);
+            if (o.n0) { const ny = o.n0[i * 3 + 1], nz = o.n0[i * 3 + 2]; v.set(o.n0[i * 3], ny * ca - nz * sa, ny * sa + nz * ca).applyMatrix3(o.invN).normalize(); na.setXYZ(i, v.x, v.y, v.z); } }
+          pa.needsUpdate = true; if (na) na.needsUpdate = true; } } };
+      return ms.length ? J : null; };
     const C = { root: new THREE.Group(), look: L }, _M4 = new THREE.Matrix4(), _V3 = new THREE.Vector3();
     const _Qt = new THREE.Quaternion(), _Qw = new THREE.Quaternion(), _Qi = new THREE.Quaternion(), _Minv = new THREE.Matrix4(), _M4b = new THREE.Matrix4();
     const body = new THREE.Group(); body.scale.setScalar(S); C.root.add(body);
@@ -124,7 +162,7 @@
             P(ft, new THREE.SphereGeometry(1, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2).scale(18.3, 15, 15).translate(0, -19, 34), L.boots[1], 0, 0, 0, 0);   // topi ujung sepatu
             P(ft, new THREE.BoxGeometry(34, 6, 22).translate(0, -27, -9), L.boots[1], 0, 0, 0, 0); } }                                             // hak
       } else {       P(ft, new THREE.BoxGeometry(34, 30, 66).translate(0, -4, 14), L.boots[0], 0, 0, 0, 3); P(ft, new THREE.BoxGeometry(38, 8, 72).translate(0, -22, 14), L.boots[1], 0, 0, 0, 2); }
-      return { th, sh, ft, len: legLen };
+      return { th, sh, ft, len: legLen, jk: V2 ? engselJari(ft) : null };
     });
 
     // ---------- badan: mantel bulat + gambar seragam 2D di bagian depan ----------
@@ -386,13 +424,16 @@
         C.hip.position.y += clamp(yUp(GY - 32) - ank(), -3, 14);
         C.hip.updateMatrix(); C.legs.forEach((l, i) => { l.th.updateMatrix(); l.sh.updateMatrix(); const tMin = 4 + Math.min(40, Math.max(0, (i ? K.tL : K.tR) || 0) * C.skala / S);
           for (let it = 0; it < 3; it++) { l.ft.updateMatrix(); const M = _M4.multiplyMatrices(C.hip.matrix, l.th.matrix).multiply(l.sh.matrix).multiply(l.ft.matrix);
-            const yT = _V3.set(0, -26, 50).applyMatrix4(M).y, yH = _V3.set(0, -26, -22).applyMatrix4(M).y;
-            if (yT < tMin - .5) l.ft.rotation.x -= (tMin - yT) / 50; else if (yH < 4) l.ft.rotation.x += (4 - yH) / 22; else break; } });
+            const yT = _V3.set(0, -26, l.jk ? 26 : 50).applyMatrix4(M).y, yH = _V3.set(0, -26, -22).applyMatrix4(M).y, hMin = l.jk ? 1 : 4;   // V2: jari menekuk di bola kaki → yang dijaga bola kaki
+            if (yT < tMin - .5) l.ft.rotation.x -= (tMin - yT) / (l.jk ? 26 : 50); else if (yH < hMin) l.ft.rotation.x += (hMin - yH) / 22; else break; }
+          if (l.jk) { l.ft.updateMatrix(); const M = _M4.multiplyMatrices(C.hip.matrix, l.th.matrix).multiply(l.sh.matrix).multiply(l.ft.matrix), hy = _V3.set(0, -26, -22).applyMatrix4(M).y, hx = _V3.x, hz = _V3.z;
+            _V3.set(0, -26, 26).applyMatrix4(M); const pit = Math.atan2(_V3.y - hy, Math.hypot(_V3.x - hx, _V3.z - hz)), dekat = 1 - smooth((_V3.y - tMin - 2) / 22);
+            l.jk.set(Math.max(0, -pit) * dekat); } });
         C.torso.rotation.set(K.torX, K.torY, K.torZ); C.torso.scale.set(1, 1 + Math.sin(t * 2.1) * .006, 1 + Math.sin(t * 2.1) * .009);
         if (armsFromK) { const w = armsFromK === true ? 1 : armsFromK;
           [[K.lR_sx, K.lR_sz, K.lR_ex, K.lR_ez, K.lR_hx], [K.lL_sx, K.lL_sz, K.lL_ex, K.lL_ez, K.lL_hx]].forEach(([sx, sz, ex, ez, hx], i) => { const A = C.arms[i], r = A.sh.rotation, e = A.el.rotation, h = A.hand.rotation;
             r.set(lerp(r.x, sx, w), 0, lerp(r.z, sz, w)); e.set(lerp(e.x, ex, w), 0, lerp(e.z, ez, w)); h.set(lerp(h.x, hx, w), 0, h.z); }); }
-      }
+      } else if (V2) C.legs.forEach(l => l.jk && l.jk.set(0));
       if (m.torsoAdd) { C.torso.rotation.x += m.torsoAdd[0]; C.torso.rotation.y += m.torsoAdd[1]; C.torso.rotation.z += m.torsoAdd[2]; }
       // kepala menstabilkan diri: melawan putaran dada & panggul
       if (K && K.kepAsli) C.head.rotation.set(K.kepX, K.kepY, K.kepZ);   // mocap: arah kepala relatif dada apa adanya (bukan ditegakkan melawan condong badan)

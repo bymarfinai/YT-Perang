@@ -297,3 +297,18 @@ Hasil (137 klip, wajah di dunia, frame badan tegak): klip yang rata-ratanya mend
 Pose rendah dari mocap (tiarap, rebah, bangun, jatuh, merangkak, duduk di tanah) dibuat untuk manusia berproporsi X Bot; pada tokoh berkepala besar dan bermantel tebal, badan, kepala, dan tangan masuk tanah sampai 40–120 px. `C.tanah()` (dipanggil setelah `C.jaga()`, lalu sekali lagi khusus lengan setelah jari dibentuk) mengukur verteks mesh asli: (1) badan, kepala, paha, betis: seluruh tokoh diangkat setinggi bagian terdalam; (2) lengan yang tidak memegang benda: lengan atas dan bawah diputar sampai siku dan tangan di atas tanah; (3) ujung/tumit sepatu: pergelangan diputar (sol boleh tertanam 12 px, bawaan berdiri). Mesh yang jelas jauh di atas tanah dilewati. `window.__tanpaTanah = 1` mematikannya.
 
 Hasil: klip dengan badan/kepala/kaki di bawah tanah turun dari 12 jadi 0. Sisa kecil: `tiarap-bidik` (lengan 17 px, lengan diatur IK senapan), `duduk-tanah` (tangan 16 px di 2% frame), `bangun-telentang` (tangan 5 px). Lonjakan gerak naik 396 → 600, terkumpul di klip berguling (`guling`, `terjun-guling`, `jatuh-terpeleset`): badan sekarang benar-benar bertumpu di tanah, jadi ada hentakan saat menyentuh.
+
+## Gulir kaki + engsel jari sepatu (TOKOH_V2)
+
+Diukur ke animasi rujukan three.js (Soldier/Xbot = Mixamo; sudut telapak = arah tumit→bola kaki, kontak = pergelangan dalam 3% panjang kaki dari titik terendah):
+
+| ukuran (rata-rata kiri/kanan) | Mixamo jalan | Mixamo lari | kita sebelum | kita sesudah |
+|---|---|---|---|---|
+| ujung naik saat tumit mendarat | +22° | +10…+19° | +9…+22° | +12…+23° |
+| telapak saat kaki lepas | −10…−15° | −8…−13° | −3…+4° (masih rata) | −1…−4° (+ jari menekuk) |
+| ujung menukik terdalam saat mengayun | −46…−48° | −47…−51° | −65…−89° | −56…−74° |
+
+- `gulirKaki()` (di lapisan gaya, siklus saja): fase tapak dari tinggi pergelangan (FK bidang sagital); tumit mendarat dengan ujung naik 20° (lari 12°), kaki lepas dengan tumit terangkat −15° (lari −22°), ayunan tidak menukik melewati ~−42° (lunak). Kaki yang tidak melangkah maju (di tempat, mundur, menyamping) dibiarkan. `window.GULIR_KAKI = 0` mematikan.
+- `engselJari(ft)`: bagian depan sepatu menekuk di bola kaki (z=26) seperti tulang jari Mixamo, lewat ubah titik sudut (tanpa pecahan mesh, pita halus ±9 px, garis tinta ikut). Sudut = kemiringan tumit→bola kaki selama bola kaki dekat tanah, maks 49°. Penjaga lantai V2 menjaga bola kaki (bukan ujung) dan tumit ≥ 1 px.
+- Cek: gerbang 001 LULUS 4/4; lonjakan 600 → 584; selip kaki tumpu 0.31 → 0.27 m/dtk; tembus tanah tidak berubah.
+- Sumber riset: siklus jalan contact/down/passing/up, tumit→rata→jinjit, lutut tidak terkunci ([Pluralsight](https://www.pluralsight.com/blog/film-games/12-steps-creating-walk-cycle), [Autodesk](https://www.autodesk.com/), Wikipedia "Gait (human)"), sudut pergelangan saat jalan (PubMed 21685315), rig kaki bergaya dengan poros tumit & poros jari (80.lv).
