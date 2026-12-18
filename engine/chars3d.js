@@ -9,13 +9,24 @@
   const lerp = (a, b, k) => a + (b - a) * k, clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
   const smooth = x => { x = clamp(x); return x * x * (3 - 2 * x); }, XB_LEG = .889;   // panjang kaki X Bot (m), rig sumber klip CozyClay
   // ---- pustaka gerak CozyClay (window.GERAK_LIB = {nama: data bake}; dipasang build) ----
-  const LIB = () => { const R = root.GERAK_LIB; if (!R) return {}; if (!R.__k) { R.__k = 1; for (const k in R) if (R[k] && R[k].kolom) R[k].__c = R[k].kolom; R.jalanCepat = R['jalan-cepat']; } return R; };
+  /* kepala mocap ditegakkan: penanda kepala CMU dipasang beda-beda tiap sesi rekaman, jadi tiap klip membawa miring-angguk bawaan sendiri
+     (mis. `menunggu` = berdiri diam, wajah terekam mendongak 17° terus-menerus). Untuk klip berkepala 'asli' dihitung arah wajah tegak-dunia
+     ≈ −(hipX + torX + kepX) pada frame badan tegak. Patokannya kuartil bawah (bukan median): klip yang wajahnya bahkan di saat paling rendah pun
+     masih mendongak = miring bawaan rekaman, digeser supaya kuartil bawah = −5° (sedikit menunduk, seperti orang melihat jalan). Klip yang kepalanya
+     memang banyak bergerak (tertawa terbahak, jatuh berputar) kuartil bawahnya sudah rendah → tidak tersentuh. Anggukan & gerak kepala di dalam klip tetap; klip menunduk tidak disentuh; klip yang memang menatap ke atas dikecualikan. */
+  const KEP_ATAS = { 'lompat-tangkap': 1, sundul: 1 };
+  const kepTegak = (d, nama) => { if (!d || !d.f || d.kepala !== 'asli' || d.__kep !== undefined || KEP_ATAS[nama] || root.KEPALA_TEGAK === 0) return;
+    const c = d.kolom, ix = n => c.indexOf(n), iK = ix('kepX'), iH = ix('hipX'), iT = ix('torX'); d.__kep = 0; if (iK < 0) return;
+    const up = []; for (const r of d.f) { const bd = (iH < 0 ? 0 : r[iH]) + (iT < 0 ? 0 : r[iT]); if (Math.abs(bd) < .8) up.push(-(bd + r[iK])); }
+    if (up.length < d.f.length * .3) return; up.sort((x, y) => x - y); const q1 = up[up.length >> 2], tgt = -5 / 57.3;
+    if (q1 <= tgt) return; const off = Math.min(q1 - tgt, 35 / 57.3); d.__kep = off; for (const r of d.f) r[iK] += off; };
+  const LIB = () => { const R = root.GERAK_LIB; if (!R) return {}; if (!R.__k) { R.__k = 1; for (const k in R) if (R[k] && R[k].kolom) { R[k].__c = R[k].kolom; kepTegak(R[k], k); } R.jalanCepat = R['jalan-cepat']; } return R; };
   // Interpolasi antar-frame klip: kurva Catmull-Rom lewat 4 frame (z = sebelum a, c = sesudah b) → kecepatan tidak patah di tiap frame 24 fps.
   // Loncatan > π antar-frame = sudut yang sama ditulis beda putaran → ambil jalan terpendek.
   const P2 = 6.283185307, dK = d => d > 3.2 || d < -3.2 ? d - Math.round(d / P2) * P2 : d;
   const rowK = (cols, a, b, k, z, c, o = {}) => { const k2 = k * k, k3 = k2 * k, h1 = 3 * k2 - 2 * k3, h2 = k3 - 2 * k2 + k, h3 = k3 - k2;
     for (let j = 0; j < cols.length; j++) { const d1 = dK(b[j] - a[j]), d0 = z ? dK(a[j] - z[j]) : d1, d2 = c ? dK(c[j] - b[j]) : d1; o[cols[j]] = a[j] + d1 * h1 + (d0 + d1) * .5 * h2 + (d1 + d2) * .5 * h3; } return o; };
-  const cycAt = (d, u) => { const n = d.f.length, x = ((u % 1) + 1) % 1 * n, i = Math.floor(x) % n; return rowK(d.kolom, d.f[i], d.f[(i + 1) % n], x - Math.floor(x), d.f[(i + n - 1) % n], d.f[(i + 2) % n]); };
+  const cycAt = (d, u) => { if (d.__kep === undefined) kepTegak(d, d.nama); const n = d.f.length, x = ((u % 1) + 1) % 1 * n, i = Math.floor(x) % n; return rowK(d.kolom, d.f[i], d.f[(i + 1) % n], x - Math.floor(x), d.f[(i + n - 1) % n], d.f[(i + 2) % n]); };
   // ekspresi bawaan klip: d.ekspresi = 'nama' atau [[bagian 0..1, 'nama'], …] (dipakai hanya kalau adegan tidak menentukan st.expr)
   const exprAt = (d, f) => { const e = d && d.ekspresi; if (!e) return undefined; if (typeof e === 'string') return e; let x; for (const [f0, v] of e) if (f >= f0 - 1e-6) x = v; return x; };
   /* lapisan gaya siklus (TOKOH_V2). Diukur terhadap animasi rujukan (three.js Soldier/Xbot = Mixamo, RobotExpressive = kartun buatan tangan),
@@ -725,7 +736,7 @@
   /* klip gerak (assets/gerak/<nama>.json dari tools/cozyclay/bake.mjs) → fungsi t (detik) → {x, z, yaw, ...sudut sendi, tangan:{handL, handR}};
      frame diinterpolasi linear; di luar rentang ditahan di frame pertama/terakhir */
   function clip(data) {
-    const F = data.f, n = F.length, cols = data.kolom, fps = data.fps || 24, tg = data.tangan || {};
+    kepTegak(data, data.nama); const F = data.f, n = F.length, cols = data.kolom, fps = data.fps || 24, tg = data.tangan || {};
     const handAt = (side, f) => { let h; for (const [f0, v] of tg[side] || []) if (f >= f0) h = v; return h; };
     return function (t, putar) {   // putar = klip berulang (siklus/diam): frame terakhir bersambung ke frame 0 lewat interpolasi, bukan meloncat
       if (putar) { const K = loopAt(data, t), u = ((t * fps) % n + n) % n; if (data.kepala === 'asli') K.kepAsli = 1; K.expr = exprAt(data, u / n); K.bicara = data.bicara; K.tangan = { handL: handAt('handL', u), handR: handAt('handR', u) }; K.frame = u; return K; }

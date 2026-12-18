@@ -283,3 +283,11 @@ Temuan: gerak kita lebih kecil di hampir semua ukuran. Penyebab terbesar adalah 
 | Condong badan, sprint | 10–12° | 46° | 21° |
 
 Lonjakan gerak 395 (sebelum sesi ini 505), selip kaki tumpu rata-rata 0,31 m/dtk (sebelumnya 0,28). Baru lima siklus yang diukur terhadap rujukan (jalan-gagah, baris, jalan-waspada, joging, sprint); klip sekali-jalan dan klip diam belum mendapat lapisan ini.
+
+## Kepala mocap ditegakkan
+
+Penanda kepala di rekaman CMU dipasang dengan sudut berbeda tiap sesi, jadi tiap klip membawa miring-angguk bawaan. Akibatnya banyak klip mendongak terus (contoh: `menunggu` berdiri diam dengan wajah mendongak 17°, `joging` 27°).
+
+`kepTegak()` di `engine/chars3d.js` (dipanggil sekali per klip berkepala `asli`): arah wajah tegak-dunia diperkirakan ≈ −(hipX + torX + kepX) pada frame badan tegak (cocok ±2° dengan ukuran render). Patokannya kuartil bawah: kalau bahkan di saat paling rendah wajah masih mendongak, itu miring bawaan rekaman, dan kanal `kepX` digeser supaya kuartil bawah = −5°. Anggukan di dalam klip tetap. Klip yang kepalanya memang banyak bergerak (tertawa terbahak, jatuh berputar) tidak tersentuh; `lompat-tangkap` dan `sundul` dikecualikan karena memang menatap ke atas. `window.KEPALA_TEGAK = 0` (dipasang sebelum engine dimuat) mematikannya.
+
+Hasil (137 klip, wajah di dunia, frame badan tegak): klip yang rata-ratanya mendongak > 8° turun dari 27 jadi 6. Sisa enam: `lompat-tangkap` (sengaja), `guling` (badan berguling), `tertawa` dan `angkat` (klip CozyClay, bukan mocap), `lari-merunduk` (9°), `jatuh-berputar` (8,5°, gerak kepala besar).
