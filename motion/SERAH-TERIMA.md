@@ -374,6 +374,7 @@ Catatan merek dan desain: di episode yang menyebut produk (Monopoly, Volkswagen,
 
 - P9 / 025 Cod Wars — **menunggu Gerbang 1** (V2.1; produksi aset selesai): 19 aset, 9 direvisi menurut catatan Claude, 10 dipertahankan identik. Generator `tools/forma/kit-codwars.mjs`; `motion/pustaka/glb-codwars.txt` + `uji-codwars.js` memakai studio asli 002, daftar pivot dan target close-up dalam koordinat engine. Strict 19 aset tersedia (9 V2 lulus, 10 V1 tidak diubah). Sarat perkiraan 4,0 / 4,7 / 4,5 m (penjaga pantai / fregat / pukat). Preview geometri `qa/preview-025.md`. Loader asli 19/19, pivot/lampu diuji numerik; laporan qa/asset-025-teknis.md. Potret studio dan persetujuan visual diserahkan kepada Claude/user.
 - P10 / 026 — **menunggu Gerbang 1** (produksi aset selesai): 10 aset Yogya 1949, tools/forma/kit-yogya49.mjs, YOGYA-026.md, motion/pustaka/glb-yogya49.txt + uji-yogya49.js. Strict dan loader asli 10/10, uji numerik pivot/lampu lulus, preview qa/preview-026.md; potret studio asli dan persetujuan visual oleh reviewer. Tidak mengubah motion episode.
+- P11 / 028 — **menunggu Gerbang 1** (produksi aset selesai): enam aset Turtle 1775/1776, generator tools/forma/kit-turtle1776.mjs, referensi TURTLE-028.md, fixture motion/pustaka/glb-turtle1776.txt + uji-turtle1776.js. Strict dan loader asli 6/6; QA numerik 41 setup; preview qa/preview-028.md. Turtle model solid nonfungsional dan kapal layar generik. Studio visual oleh reviewer; tidak mengubah motion episode.
 
 ## 8. Alat dan perintah (dari root repo, container cloud)
 

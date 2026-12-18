@@ -697,3 +697,14 @@ FORMA_HIAS['gedung-hotel-toegoe']=hiasHotelYogya;
 FORMA_HIAS['gedung-kantor-pos-yogya']=hiasPosYogya;
 FORMA_HIAS['fasad-toko-malioboro']=hiasTokoYogya;
 FORMA_HIAS['perabot-radio-perjuangan']=hiasRadioPerjuangan;
+// P11 / 028: asset-only helpers. No changes to existing materials, lighting or postprocess.
+function turtleNyala(g,k) {
+  g.userData.malam(k);
+  const lamps=g.userData.parts?.lamps;
+  if(lamps)lamps.traverse(m=>{if(m.isMesh&&m.material.emissive)m.material.emissiveIntensity=1.6*k});
+}
+function turtleBukaLemari(g,k) {
+  const p=g.userData.parts;
+  if(p.daun0)p.daun0.rotation.y=-1.35*k;
+  if(p.daun1)p.daun1.rotation.y=1.35*k;
+}
