@@ -70,7 +70,8 @@ Di akhir `papan.md` tambahkan:
 
 **Konsep Opa di meja perang**
 - Opa tampil kira-kira 15–35% durasi, selalu berjalan masuk dan keluar (tidak muncul tiba-tiba).
-- Tokoh sejarah tampil sebagai pion di peta meja; di adegan luar ruang yang realistis manusia hanya siluet jauh.
+- Tokoh sejarah **bernama** tampil sebagai pion di peta meja, tidak direka wajahnya. Orang generik (prajurit tanpa tanda, warga,
+  pejabat tanpa nama, delegasi) boleh dan sebaiknya tampil sebagai tokoh kartun seri yang melakukan aksi naskah.
 - Topik kelam (korban sipil, teror): tanpa Opa, tanpa reka adegan kekerasan.
 
 **Visual**
@@ -92,6 +93,23 @@ Di akhir `papan.md` tambahkan:
 - Kabut tipis (lihat SERAH-TERIMA §4 butir 5); langit dan cahaya harus beda per waktu (fajar, siang, senja).
 - Variasikan bidikan: lebar, sedang, dekat, rendah, tinggi; satu aset jangan jadi pusat lebih dari dua adegan.
 - Judul besar di layar secukupnya (±5–7 per episode untuk momen kunci), bukan di setiap adegan.
+
+**Pelajaran dari banding 026 (GPT vs Claude, detik yang sama)** — lembar: `output/lembar/banding-026-gpt-vs-claude.jpg`,
+contoh papan versi Claude: `motion/episodes/026-serangan-umum-1-maret/papan-claude.md`. Berlaku untuk semua episode:
+1. **Dunia dulu, aset belakangan.** Tulis di papan tata letaknya: arah jalan, deret bangunan kiri/kanan, pohon, lampu, latar jauh
+   (gunung/kota samar). Draf 026 GPT: satu gedung di lantai kosong + kabut tebal di 9 dari 15 adegan.
+2. **Tiap adegan dunia punya orang yang melakukan kata kerja naskah.** "menyerbu" → pasukan berlari; "kaget" → serdadu terlonjak;
+   "mengetik klaim" → pejabat di mesin tik; "ramai" → warga berdatangan. Draf GPT: tidak ada orang selain Opa.
+3. **Kata kerja → gerak benda yang terlihat.** Tulis geraknya, bukan suasananya: panah tumbuh + pion bergeser (serbuan),
+   pion diangkat ke kotak (ditangkap), tumpukan selebaran ambruk (runtuh), pintu toko terbuka + lampu nyala (buka),
+   denyut cahaya melompat antar suar menara (pemancar ke pemancar), cincin bunyi dari corong (sirene).
+4. **Judul besar maks. 6–7.** Draf GPT memasang judul di 15/15 adegan; sisanya cukup subtitle + label bertitik.
+5. **Ganti jarak & sudut tiap adegan.** Rendah di jalan, derek tinggi, dekat benda, dari belakang tokoh, peta dari atas.
+   Draf GPT hampir semua ¾ tinggi jarak sedang; tugu jadi subjek 4 adegan.
+6. **Opa di meja peta untuk penjelasan strategi** (Desember, bukti, serbuan, penutup), dengan benda di meja yang bereaksi.
+7. **Teks di benda harus bahasa adegan.** Kertas mesin tik dan peti masih berbahasa Inggris; tulis teks pengganti di papan.
+8. **Kelemahan versi Claude yang juga dicatat:** aula perundingan masih sepi (1 delegasi dominan), bidikan pemancar terlalu jauh,
+   menara sirene terbaca seperti lampu jalan (aset perlu corong pengeras yang jelas).
 
 **Jumlah**
 - 10–15 adegan per episode, 3–6 detik per adegan. Momen penting (angka besar, ledakan, pengungkapan) diberi waktu lebih lama.
