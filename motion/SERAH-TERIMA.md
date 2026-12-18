@@ -280,6 +280,8 @@ Tanda: ✅ sudah ada dan layak · 🟡 ada tapi perlu dinaikkan · ⬜ belum ada
 
 | Tiga kondisi Vasa (1628, bangkai, museum), ponton, pelampung, motor mini, dudukan, platform, bollard | 033 | 🟡 9 model / 6192 bagian, strict/reproducible/loader 9/9; 66 setup numerik. `tools/forma/kit-vasa-033.mjs` + `VASA-033.md`, `motion/pustaka/uji-vasa-033.js`, `qa/asset-033-teknis.md`, `qa/preview-033.md`. Menunggu Gerbang 1; potret studio dan integrasi scene belum. Port dekoratif tidak tembus, meriam baru tidak termasuk. |
 
+| Whiskey pajangan, pion kapal, motor mini, peti suku cadang, papan bengkel, bollard | 034 | 🟡 6 model / 383 part, strict/reproducible/loader 6/6, 42 setup numerik. `tools/forma/kit-whiskey-034.mjs`, `motion/pustaka/uji-whiskey-034.js`, `qa/asset-034-teknis.md`, `qa/preview-034.md`. Menunggu Gerbang 1 visual; kapal pajangan statis, propulsi dan perlengkapan militer tidak termasuk. |
+
 **Aset utama per episode**
 
 | Ep | Benda utama |
