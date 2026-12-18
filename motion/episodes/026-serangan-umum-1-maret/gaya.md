@@ -1,0 +1,11 @@
+# Lembar gaya — 026 Serangan Umum 1 Maret 1949
+- **Gaya:** Sejarah 3D Sinematik Opa Jenderal. Fokus bukti keberadaan Republik dan diplomasi, bukan reka kekerasan. Set kota dan aula generik, bukan peta lokasi aktual.
+- **Rasio:** 9:16; Gloock, Schibsted Grotesk 800, subtitle maksimal 4 kata, aksen #FFC85A. Tanpa logo, bendera, lambang atau nomor.
+- **Palet:** fajar #33465B / #A6A7A0 / #F4C18B; mendung #5F6D72 / #BEC0B5 / #D8CBAD; siang #58748A / #E6DAC1 / #E3BD77; desa #6A8462 / #C5AE79 / #6C5035; radio #2D2922 / #F4B76D / #626E58; aula #454A4A / #C9BDA2 / #E8D5B0; meja Opa asli seri.
+- **Aset:** seluruh 11 GLB khusus 026 yang sudah digabung di base Claude, ditambah pustaka reuse (glb.txt).
+- **Kamera:** hook tugu ¾, reveal menara, dekat meter radio, pintu toko match cut ke map. Objek utama utuh minimal sekali; tidak memotong geometri; matahari di luar frame.
+- **Cahaya:** fajar menuju siang; kantor remang dan lampu meja hangat. Tidak mengubah renderer, bloom, grain, tilt-shift, vignette atau kit.
+- **Tanda tangan gerak:** radio → gelombang grafis abstrak → map BUKTI; pintu toko tertutup → terbuka.
+- **Beda 025:** kota kolonial Jawa, warna tanah hangat dan diplomasi, bukan laut dingin.
+- **Opa:** adegan bukti dan penutup (18.6% jatah durasi sebelum gerak masuk/keluar); tidak tampil pada konflik. Tokoh sejarah tidak direka di dunia realistis.
+- **Audio:** VO +0,4 dtk, efek asli engine/sfx.js; timing sementara hingga VO asli tersedia.
