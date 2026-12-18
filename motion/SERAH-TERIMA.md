@@ -278,6 +278,8 @@ Tanda: ✅ sudah ada dan layak · 🟡 ada tapi perlu dinaikkan · ⬜ belum ada
 | Properti visual LA 1942 tambahan (lampu sorot, truk komunikasi, konsol, tangki, tiang utilitas, kamera pers, siluet dekoratif) | 024 | 🟡 kit-prop-la42.mjs; 7 model baru, total 20 khusus 024, strict 20/20 dan loader asli 20/20, source identik, fixture 141 bidikan; qa/eps024/ASET-LENGKAP.md; produksi mesh selesai dengan reuse pustaka, menunggu Gerbang 1 visual |
 | Kit perkeretaapian/industri klasik (rel, lokomotif, tender, gerbong, sedan, bengkel, gantri, tenda, jam, miniatur pameran) | 027 | 🟡 `kit-perkeretaapian-027.mjs`; 10 model, strict dan loader 10/10, 71 setup; qa/eps027/ASET-027.md; miniatur stylized, bukan replika teknis; menunggu Gerbang 1 |
 
+| Tiga kondisi Vasa (1628, bangkai, museum), ponton, pelampung, motor mini, dudukan, platform, bollard | 033 | 🟡 9 model / 6192 bagian, strict/reproducible/loader 9/9; 66 setup numerik. `tools/forma/kit-vasa-033.mjs` + `VASA-033.md`, `motion/pustaka/uji-vasa-033.js`, `qa/asset-033-teknis.md`, `qa/preview-033.md`. Menunggu Gerbang 1; potret studio dan integrasi scene belum. Port dekoratif tidak tembus, meriam baru tidak termasuk. |
+
 **Aset utama per episode**
 
 | Ep | Benda utama |

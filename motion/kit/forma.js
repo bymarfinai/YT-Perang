@@ -750,3 +750,6 @@ function hiasBilik032(isi,o){
 function stopwatchPutar032(B,detik){const p=B.userData.parts;if(p.jarum)p.jarum.rotation.y=detik*Math.PI/30;if(p.menit)p.menit.rotation.y=detik*Math.PI/1800;}
 function lampu032(B,k){const p=B.userData.parts.lamps;if(p)p.traverse(m=>{if(m.isMesh&&m.name==='skyglass')m.material.emissiveIntensity=1.4*k;});}
 Object.assign(FORMA_HIAS,{'barang-stopwatch-klasik':hiasStopwatch032,'barang-mesin-enigma':hiasEnigma032,'barang-tumpuk-koran':hiasKoran032,'barang-lapak-koran-london':hiasLapak032,'barang-bilik-telepon-london':hiasBilik032});
+// Episode 033: display poses only.
+function vasaKemudi033(B,a){const p=B.userData.parts.rudder;if(p)p.rotation.y=Math.max(-.20,Math.min(.20,a));}
+function motorMiniGulir033(B,a){const p=B.userData.parts;for(const id of ['fl','rl'])if(p[id])p[id].rotation.x=a;}
