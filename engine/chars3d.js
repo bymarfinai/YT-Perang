@@ -123,6 +123,14 @@
     C.hip = new THREE.Group(); C.hip.position.y = yUp(HIP); body.add(C.hip);
     const legLen = (yUp(HIP) - 32) / 2;
     const CEL = V2 && L.celana ? L.celana : null;                    // { warna:[terang,gelap], pendek?, kaus?, kulit? } → kaki bercelana (hanya TOKOH_V2)
+    const RP = CEL ? (CEL.pendek ? 27 : 33) : 24, RB = CEL ? (CEL.pendek ? 19 : 25) : 19;   // jari-jari paha/betis rata-rata untuk penjaga tembus
+    /* bentuk kaki berotot (TOKOH_V2 bercelana): profil putar (lathe) dari daftar [jari-jari, y] atas→bawah, dihaluskan spline.
+       Penampang sedikit lonjong (dz), betis menonjol ke belakang (bel: [y puncak, tambahan]) — seperti kaki kartun rujukan: paha tebal → lutut menyempit → betis → pergelangan ramping. */
+    const bentukKaki = (prof, dz = .94, bel = null) => { const sp = new THREE.SplineCurve(prof.map(([r, y]) => new THREE.Vector2(r, y))).getPoints(prof.length * 6).reverse();
+      const g = new THREE.LatheGeometry([new THREE.Vector2(0, sp[0].y)].concat(sp, [new THREE.Vector2(0, sp[sp.length - 1].y)]), 22).scale(1, 1, dz);
+      if (bel) { const pa = g.attributes.position; for (let i = 0; i < pa.count; i++) { const z = pa.getZ(i); if (z < 0) { const u = (pa.getY(i) - bel[0]) / bel[2]; pa.setZ(i, z * (1 + bel[1] * Math.exp(-u * u))); } } g.computeVertexNormals(); }
+      return g; };
+    const rDi = (prof, y) => { for (let i = 1; i < prof.length; i++) if (y >= prof[i][1]) { const [r0, y0] = prof[i - 1], [r1, y1] = prof[i]; return r0 + (r1 - r0) * (y - y0) / (y1 - y0); } return prof[prof.length - 1][0]; };
     if (CEL) { const pg = P(C.hip, new THREE.SphereGeometry(1, 18, 12).scale(66, 44, 50), CEL.warna[0], 0, -8, 0, 0); pg.userData.part = 'panggul'; }
     C.legs = [-1, 1].map(k => {
       const th = new THREE.Group(); th.position.set(k * (CEL ? 31 : 26), 0, 0); C.hip.add(th);
@@ -130,24 +138,28 @@
       if (CEL) {   // kaki berisi + detail pakaian (standar kit: siluet benar, bagian sekunder, detail kecil)
         const [c1, c2] = CEL.warna, kulit = CEL.kulit || '#f6f3ec', strip = CEL.strip || c2, cyl = (r1, r2, h, y) => new THREE.CylinderGeometry(r1, r2, h, 18).translate(0, y, 0);
         if (CEL.pendek) {
-          P(th, cap(18, legLen), kulit, 0, 0, 0, 3); P(sh, new THREE.SphereGeometry(18.5, 14, 10), kulit, 0, 0, 0, 0);                         // paha, tempurung lutut
+          P(th, bentukKaki([[25, 8], [24.5, -legLen * .25], [20.5, -legLen * .68], [17.5, -legLen]]), kulit, 0, 0, 0, 3);                              // paha berisi menyempit ke lutut
+          P(sh, new THREE.SphereGeometry(18, 14, 10).scale(1, 1, 1.08).translate(0, 0, 1.5), kulit, 0, 0, 0, 0);                                    // tempurung lutut
           const pj = legLen * .5; P(th, cyl(29, 35, pj, -pj / 2), c1, 0, 0, 0, 3);                                                               // pipa celana melebar ke bawah
           P(th, cyl(35.6, 35.6, 7, -pj + 3.5), strip, 0, 0, 0, 0);                                                                               // kelim bawah
           P(th, new THREE.BoxGeometry(5, pj - 10, 16).translate(k * 31.5, -pj / 2 + 3, 0), strip, 0, 0, 0, 0);                                   // setrip samping
-          P(sh, cap(16, legLen), kulit, 0, 0, 0, 3);
-          if (CEL.kaus) { const kj = legLen * .56, y0 = -legLen + kj;                                                                            // kaus kaki: badan, lipatan atas, dua setrip, pelindung tulang kering
-            P(sh, cap(18.5, kj).translate(0, -legLen + kj, 0), CEL.kaus, 0, 0, 0, 3); P(sh, cyl(20.5, 20.5, 13, y0 - 2), CEL.kaus, 0, 0, 0, 2);
-            [14, 23].forEach(d => P(sh, cyl(20.9, 20.9, 4, y0 - 2 - d + 9), strip, 0, 0, 0, 0));
+          const bt = [[17, 6], [20.5, -legLen * .26], [15.5, -legLen * .66], [12.5, -legLen + 6]], bel = [-legLen * .28, .32, legLen * .22];   // betis menonjol ke belakang
+          P(sh, bentukKaki(bt, .94, bel), kulit, 0, 0, 0, 3);
+          if (CEL.kaus) { const kj = legLen * .56, y0 = -legLen + kj, ks = [[rDi(bt, y0) + 2, y0], [rDi(bt, -legLen * .66) + 2, -legLen * .66], [14.5, -legLen + 4]];   // kaus kaki: badan mengikuti betis, lipatan atas, dua setrip, pelindung tulang kering
+            P(sh, bentukKaki(ks, .94, bel), CEL.kaus, 0, 0, 0, 3); P(sh, cyl(ks[0][0] + 1.6, ks[0][0] + 1.6, 13, y0 - 2), CEL.kaus, 0, 0, 0, 2);
+            [14, 23].forEach(d => P(sh, cyl(ks[0][0] + 1.9, ks[0][0] + 1.9, 4, y0 - 2 - d + 9), strip, 0, 0, 0, 0));
             P(sh, new THREE.SphereGeometry(1, 12, 10).scale(13, kj * .36, 9).translate(0, y0 - kj * .5, 13), CEL.kaus, 0, 0, 0, 0); }
         } else {
-          P(th, cap(24, legLen), c1, 0, 0, 0, 3); P(sh, new THREE.SphereGeometry(23, 14, 10), c1, 0, 0, 0, 0); P(sh, cap(20, legLen - 30), c1, 0, 0, 0, 3);
-          P(th, new THREE.BoxGeometry(9, 46, 34).translate(k * 24, -legLen * .52, 2), c1, 0, 0, 0, 2);                                            // kantong kargo + tutup + kancing
-          P(th, new THREE.BoxGeometry(11, 15, 37).translate(k * 24.5, -legLen * .52 + 20, 2), c2, 0, 0, 0, 0); P(th, new THREE.SphereGeometry(3.2, 8, 6), '#b9a46a', k * 30.5, -legLen * .52 + 15, 2, 0);
+          const pa = [[37, 10], [36, -legLen * .22], [31, -legLen * .55], [25.5, -legLen * .85], [24, -legLen]], rk = rDi(pa, -legLen * .52) * .97;   // paha: tebal di atas, menyempit ke lutut
+          P(th, bentukKaki(pa), c1, 0, 0, 0, 3); P(sh, new THREE.SphereGeometry(25.5, 14, 10).scale(1, 1, 1.08).translate(0, 0, 3), c1, 0, 0, 0, 0);   // lutut
+          P(sh, bentukKaki([[24.5, 6], [27.5, -legLen * .25], [22.5, -legLen * .6], [20.5, -(legLen - 32)]], .94, [-legLen * .27, .2, legLen * .22]), c1, 0, 0, 0, 3);   // pipa celana betis
+          P(th, new THREE.BoxGeometry(9, 46, 34).translate(k * (rk + .5), -legLen * .52, 2), c1, 0, 0, 0, 2);                                     // kantong kargo + tutup + kancing
+          P(th, new THREE.BoxGeometry(11, 15, 37).translate(k * (rk + 1), -legLen * .52 + 20, 2), c2, 0, 0, 0, 0); P(th, new THREE.SphereGeometry(3.2, 8, 6), '#b9a46a', k * (rk + 7), -legLen * .52 + 15, 2, 0);
           P(sh, new THREE.BoxGeometry(30, 26, 6).translate(0, -4, 20), c2, 0, 0, 0, 0);                                                           // tambalan lutut
           P(sh, new THREE.TorusGeometry(21, 6.5, 8, 18).rotateX(Math.PI / 2).translate(0, -legLen + 40, 0), c1, 0, 0, 0, 2);                      // celana digelembungkan di atas sepatu
         }
       } else { P(th, cap(6, legLen), INK, 0, 0, 0, 0); P(sh, cap(6, legLen), INK, 0, 0, 0, 0); }
-      const ft = new THREE.Group(); ft.position.y = -legLen; sh.add(ft);
+      const ft = new THREE.Group(); ft.position.y = -legLen; sh.add(ft); if (V2 && root.SEPATU_BESAR !== 0) ft.scale.set(1.22, 1.14, 1.26);   // sepatu kartun lebih gempal (titik jaga sol tetap di koordinat lokal)
       if (V2) {   // sepatu bot membulat: sol lonjong + punggung kaki rendah memanjang + kubah pergelangan; ukuran luar sama dengan balok lama (titik sol (0,-26,-22)…(0,-26,50) tetap)
         P(ft, new THREE.CylinderGeometry(19, 19.5, 8, 24).scale(1, 1, 36 / 19).translate(0, -22, 14), L.boots[1], 0, 0, 0, 2);
         P(ft, new THREE.SphereGeometry(1, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2).scale(17.5, 21, 34.5).translate(0, -19, 14), L.boots[0], 0, 0, 0, 3);
@@ -554,7 +566,7 @@
     // tangan vs paha (duduk, jongkok, tangan di paha): titik didorong ke permukaan ruas paha terdekat
     const _K0 = V(), _K1 = V(), _Kn = V();
     function keluarPaha(p, rad, out) { let dm = 0; for (const l of C.legs) { l.th.updateMatrix(); _K0.setFromMatrixPosition(l.th.matrix); _K1.set(0, -legLen, 0).applyMatrix4(l.th.matrix); _K1.sub(_K0);
-        const u = clamp(_Kn.copy(p).sub(_K0).dot(_K1) / (_K1.lengthSq() || 1)); _K0.addScaledVector(_K1, u); _Kn.copy(p).sub(_K0); const d = _Kn.length(), rr = 24 + rad * .8, n = d / rr, g = n < NC && d > 1e-6 ? (petaN(n) - n) * rr : 0;
+        const u = clamp(_Kn.copy(p).sub(_K0).dot(_K1) / (_K1.lengthSq() || 1)); _K0.addScaledVector(_K1, u); _Kn.copy(p).sub(_K0); const d = _Kn.length(), rr = RP + rad * .8, n = d / rr, g = n < NC && d > 1e-6 ? (petaN(n) - n) * rr : 0;
         if (g > dm) { dm = g; if (out) out.copy(_K0).addScaledVector(_Kn, petaN(n) * rr / d); } } return dm; }
     // putar sendi `node` (induknya bermatriks Mpar di ruang panggul) di titik `pivot` supaya arah pivot→dari menjadi pivot→ke
     const putarKe = (node, Mpar, pivot, dari, ke) => { _d0.copy(dari).sub(pivot).normalize(); _d1.copy(ke).sub(pivot).normalize(); _Qd.setFromUnitVectors(_d0, _d1);
@@ -732,7 +744,7 @@
             { // senapan & tangan vs paha/betis (jongkok, merunduk, lari angkat lutut): titik sepanjang senapan + kedua titik genggam dijauhkan dari ruas kaki
               const tk = [[-tarik * skl, 9], [-tarik * .5 * skl, 9], [0, 22], [Ld * .5, 9], [T2.distanceTo(P0), 22], [Ld * 1.7, 6]];
               for (const l of C.legs) { dunia(l.th).getWorldPosition(sK0_); dunia(l.sh).getWorldPosition(sK1_); dunia(l.ft).getWorldPosition(sK2_);
-                for (const [u, r] of tk) { sP_.copy(P0).addScaledVector(Wd, u); for (const [a0, a1, rr] of [[sK0_, sK1_, 25], [sK1_, sK2_, 19]]) { const d = (rr + r) - jarakRuas(sP_, a0, a1, sN_) / skl; if (d > dM) { dM = d; nW.copy(sN_); } } } } }
+                for (const [u, r] of tk) { sP_.copy(P0).addScaledVector(Wd, u); for (const [a0, a1, rr] of [[sK0_, sK1_, RP - 2], [sK1_, sK2_, RB - 1]]) { const d = (rr + r) - jarakRuas(sP_, a0, a1, sN_) / skl; if (d > dM) { dM = d; nW.copy(sN_); } } } } }
             { // popor vs lengan sendiri (lengan bawah & atas): kalau berimpit, siku lengan itu dibuka menjauh
               sP_.copy(P0).addScaledVector(Wd, -tarik * skl); sQ_.copy(P0).addScaledVector(Wd, -Math.min(tarik, 30) * skl);
               [A, B].forEach((X, j) => { if (buka[j] >= 1.8) return; dunia(X.sh).getWorldPosition(sK0_); dunia(X.el).getWorldPosition(sK1_); dunia(X.hand).getWorldPosition(sK2_); sK2_.lerp(sK1_, .12);

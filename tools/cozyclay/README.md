@@ -312,3 +312,15 @@ Diukur ke animasi rujukan three.js (Soldier/Xbot = Mixamo; sudut telapak = arah 
 - `engselJari(ft)`: bagian depan sepatu menekuk di bola kaki (z=26) seperti tulang jari Mixamo, lewat ubah titik sudut (tanpa pecahan mesh, pita halus ±9 px, garis tinta ikut). Sudut = kemiringan tumit→bola kaki selama bola kaki dekat tanah, maks 49°. Penjaga lantai V2 menjaga bola kaki (bukan ujung) dan tumit ≥ 1 px.
 - Cek: gerbang 001 LULUS 4/4; lonjakan 600 → 584; selip kaki tumpu 0.31 → 0.27 m/dtk; tembus tanah tidak berubah.
 - Sumber riset: siklus jalan contact/down/passing/up, tumit→rata→jinjit, lutut tidak terkunci ([Pluralsight](https://www.pluralsight.com/blog/film-games/12-steps-creating-walk-cycle), Autodesk walk cycle, Wikipedia "Gait (human)"), sudut pergelangan saat jalan (PubMed 21685315), rig kaki bergaya dengan poros tumit & poros jari (80.lv).
+
+## Bentuk kaki berotot + sepatu gempal (TOKOH_V2)
+
+Dibandingkan tampak samping dengan Xbot/Soldier (Mixamo) dan RobotExpressive (kartun): gerak kita sudah mirip, tapi kaki bercelana kita berupa tabung lurus (paha r24 ≈ betis r20), lutut tidak terbaca, sepatu kecil dibanding badan.
+
+- `bentukKaki(profil, dz, betis)`: kaki dibuat dari profil putar (lathe, dihaluskan spline), penampang sedikit lonjong, betis menonjol ke belakang.
+  - celana panjang: paha r37 di pangkal → r24 di lutut, lutut bola r25.5 maju 3 px, betis r27.5 → r20.5 di atas sepatu; kantong kargo ikut permukaan paha.
+  - celana pendek (bola): paha kulit r25 → r17.5, betis r20.5 → r12.5, kaus kaki mengikuti betis (+2 px).
+- Sepatu V2 diperbesar `ft.scale (1.22, 1.14, 1.26)`; titik jaga sol/bola kaki/tumit tetap dalam koordinat lokal jadi penjaga lantai dan engsel jari tidak berubah. `window.SEPATU_BESAR = 0` mematikan.
+- Tokoh tanpa celana (mantel + kaki tinta, mis. host/officer) tetap kaki garis — gaya 2D aslinya; hanya sepatunya ikut lebih besar.
+- Penjaga tembus memakai jari-jari baru (`RP`/`RB`): paha celana 33, celana pendek 27.
+- Cek: gerbang 001 LULUS 4/4. Infantri tanpa senjata: tidak berubah. Pemain bola (fbA) tangan>kaki: 15 → 14 klip. Bersenjata: senjata>kaki 3 → 3 klip (merunduk 11 px/20% → 7 px/7%), tetapi merunduk-siaga/bidik sekarang senapan menyentuh kepala 13 px di 7% frame dan badan 16 → 24 px (paha tebal mempersempit ruang saat merunduk). Lonjakan 584 → 610.
