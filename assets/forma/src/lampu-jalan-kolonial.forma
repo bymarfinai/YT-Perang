@@ -1,0 +1,16 @@
+# dibuat oleh tools/forma/kit-yogya49.mjs; edit generatornya, bukan file ini
+# P10 / 026; rekonstruksi visual; ukuran dan sisi tersembunyi perkiraan.
+foot_1 = box(0.49,0.49,0.24) | move(0,0,0.12) | mat("stone", color=(0.5,0.47,0.42), roughness=0.83, metallic=0)
+base_2 = cyl(0.18,0.6,segs=32,axis=z) | move(0,0,0.54) | mat("iron", color=(0.15,0.17,0.15), roughness=0.78, metallic=0.18)
+post_3 = cyl(0.069,3.3,segs=32,axis=z) | move(0,0,2.45) | mat("iron", color=(0.15,0.17,0.15), roughness=0.78, metallic=0.18)
+collar_4 = cyl(0.12,0.1,segs=32,axis=z) | move(0,0,0.3) | mat("iron", color=(0.15,0.17,0.15), roughness=0.78, metallic=0.18)
+collar_5 = cyl(0.12,0.1,segs=32,axis=z) | move(0,0,0.82) | mat("iron", color=(0.15,0.17,0.15), roughness=0.78, metallic=0.18)
+collar_6 = cyl(0.12,0.1,segs=32,axis=z) | move(0,0,1) | mat("iron", color=(0.15,0.17,0.15), roughness=0.78, metallic=0.18)
+collar_7 = cyl(0.12,0.1,segs=32,axis=z) | move(0,0,3.9) | mat("iron", color=(0.15,0.17,0.15), roughness=0.78, metallic=0.18)
+collar_8 = cyl(0.12,0.1,segs=32,axis=z) | move(0,0,4.1) | mat("iron", color=(0.15,0.17,0.15), roughness=0.78, metallic=0.18)
+curved_arm_9 = tube([(0,0,4.05),(0,-0.13,4.38),(0,-0.4,4.54),(0,-0.66,4.54),(0,-0.86,4.38)], r=0.055) | mat("iron", color=(0.15,0.17,0.15), roughness=0.78, metallic=0.18)
+brace_10 = tube([(0,0,3.9),(0,-0.46,4.1),(0,-0.72,4.38)], r=0.036) | mat("iron", color=(0.15,0.17,0.15), roughness=0.78, metallic=0.18)
+shade_11 = cyl(0.26,0.1,segs=32,axis=z) | move(0,-0.86,4.31) | mat("iron", color=(0.15,0.17,0.15), roughness=0.78, metallic=0.18)
+shade_top_12 = loft([(4.34,[(-0.23,-1.09),(0.23,-1.09),(0.23,-0.63),(-0.23,-0.63)]),(4.53,[(-0.09,-0.95),(0.09,-0.95),(0.09,-0.77),(-0.09,-0.77)])],segs=32) | mat("iron", color=(0.15,0.17,0.15), roughness=0.78, metallic=0.18)
+lamp_glass_13 = sphere(1,segs=32) | scale(0.15,0.15,0.16) | move(0,-0.86,4.14) | mat("glass", color=(0.12,0.17,0.19), roughness=0.13, metallic=0.18)
+r_lamps_bulb_14 = sphere(1,segs=32) | scale(0.065,0.065,0.045) | move(0,-0.86,4.02) | mat("skyglass", color=(1,0.76,0.39), roughness=0.3, metallic=0)

@@ -645,3 +645,55 @@ function codwarsNyala(aktor, k) {
 }
 FORMA_HIAS['gudang-ikan-inggris'] = hiasGudangCodwars;
 FORMA_HIAS['menara-radar-kubah'] = hiasRadarCodwars;
+// P10 / 026 — generic period lettering and instrument faces. Geometry and renderer unchanged.
+function hiasPapanYogya(isi, teks, w, h, pos, gelap=false) {
+  const F=HIAS_FONT();
+  const tex=HIAS_TEX(1024,160,(x,W,H)=>{
+    x.clearRect(0,0,W,H);
+    x.fillStyle=gelap?'#E8D8B1':'#35322B';
+    hiasTeks(x,teks,W/2,H/2,W*.92,108,p=>'800 '+p+"px '"+F.s+"', Arial");
+  });
+  return hiasStiker(isi,tex,w,h,pos,{kasar:.82});
+}
+function hiasHotelYogya(isi,o) {
+  hiasPapanYogya(isi,o.hias?.judul||'HOTEL TOEGOE',6.2,.42,[0,4,8.606]);
+}
+function hiasPosYogya(isi,o) {
+  hiasPapanYogya(isi,o.hias?.judul||'POSTKANTOOR',5.8,.48,[0,7.67,7.889]);
+}
+function hiasTokoYogya(isi,o) {
+  hiasPapanYogya(isi,o.hias?.judul||'TOKO KELONTONG',5.65,.46,[0,3.84,4.506],true);
+}
+function hiasRadioPerjuangan(isi,o) {
+  for(let i=0;i<3;i++) {
+    const tex=HIAS_TEX(256,256,(x,W,H)=>{
+      x.clearRect(0,0,W,H);
+      x.fillStyle='#D9CAA6';
+      x.beginPath(); x.arc(128,128,123,0,Math.PI*2); x.fill();
+      x.strokeStyle='#4C4638'; x.lineWidth=3;
+      for(let n=0;n<11;n++) {
+        const a=Math.PI+(n/10)*Math.PI;
+        x.beginPath(); x.moveTo(128+Math.cos(a)*94,144+Math.sin(a)*94);
+        x.lineTo(128+Math.cos(a)*110,144+Math.sin(a)*110); x.stroke();
+      }
+      x.strokeStyle='#902E22'; x.lineWidth=4;
+      x.beginPath(); x.moveTo(128,144); x.lineTo(86+28*i,67); x.stroke();
+    });
+    hiasStiker(isi,tex,.108,.108,[[-.19,.02,.23][i],.389,.269],{kasar:.68});
+  }
+}
+function yogyaNyala(g,k) {
+  g.userData.malam(k);
+  const L=g.userData.parts?.lamps;
+  if(L)L.traverse(m=>{if(m.isMesh&&m.material.emissive)m.material.emissiveIntensity=1.6*k});
+}
+function yogyaBukaToko(g,k) {
+  const p=g.userData.parts;
+  for(const [id,a] of [['daun0',-1.45],['daun1',2.9],['daun2',-2.9],['daun3',1.45]]) {
+    if(p[id])p[id].rotation.y=a*k;
+  }
+}
+FORMA_HIAS['gedung-hotel-toegoe']=hiasHotelYogya;
+FORMA_HIAS['gedung-kantor-pos-yogya']=hiasPosYogya;
+FORMA_HIAS['fasad-toko-malioboro']=hiasTokoYogya;
+FORMA_HIAS['perabot-radio-perjuangan']=hiasRadioPerjuangan;
