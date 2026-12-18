@@ -431,7 +431,8 @@
           A.cl.rotation.set(0, 0, A.k * lift); A.sh.quaternion.copy(_Qi).setFromEuler(A.cl.rotation).invert().multiply(_Qw); });
         const hr = C.head.rotation; C.neck.rotation.set(hr.x * .4, hr.y * .4, hr.z * .4); hr.set(hr.x * .6, hr.y * .6, hr.z * .6);
         if (K && !root.__tanpaJaga) C.jaga();   // klip gerak (proporsi X Bot ≠ tokoh bermantel lebar): lengan/lutut tidak boleh masuk badan
-        C.jari(t, st, K);   // klip gerak (proporsi X Bot ≠ tokoh bermantel lebar): lengan/lutut tidak boleh masuk badan
+        if (K) C.tanah();
+        C.jari(t, st, K); if (K) C.tanah(true);   // jari yang menekuk bisa menyelip ke tanah → lengan dikoreksi sekali lagi   // klip gerak (proporsi X Bot ≠ tokoh bermantel lebar): lengan/lutut tidak boleh masuk badan
       }
       const wind = (st.wind || 0) - vv * 1.2 + Math.sin(2 * ph - 1.0) * .35 * vv + Math.sin(t * 2.3) * .18 * idle + q * .6;
       // wajah mengikuti klip kalau adegan tidak menentukan ekspresi/bicara sendiri
@@ -538,6 +539,35 @@
         const kn0 = l.sh.rotation.x, masuk = f => { l.sh.rotation.x = kn0 * f; l.sh.updateMatrix(); _Ms.multiplyMatrices(l.th.matrix, l.sh.matrix);
           return keluar(_H.set(0, -legLen, 0).applyMatrix4(_Ms), 6, 18, YKAKI) > 2 || keluar(_T.set(0, -legLen * .55, 0).applyMatrix4(_Ms), 6, 18, YKAKI) > 2; };
         if (masuk(1)) { let lo = 0, hi = 1; for (let it = 0; it < 9; it++) { const f = (lo + hi) / 2; if (masuk(f)) hi = f; else lo = f; } l.sh.rotation.x = kn0 * lo; } }); };
+    /* penjaga tanah (TOKOH_V2): pose rendah dari mocap (tiarap, rebah, bangun, jatuh, merangkak, duduk di tanah) dibuat untuk manusia berproporsi X Bot;
+       pada tokoh berkepala besar & bermantel tebal badan/kepala/tangan bisa masuk tanah. Urutan: (1) badan+kepala+paha+betis: seluruh tokoh diangkat
+       setinggi bagian yang paling dalam; (2) lengan: lengan atas & bawah diputar sampai siku dan tangan di atas tanah; (3) telapak sepatu: pergelangan diputar.
+       Diukur dari verteks mesh asli; mesh yang jelas jauh di atas tanah dilewati (pose berdiri hampir tanpa biaya). */
+    let TN = null; const _gW = new THREE.Vector3(), _gS = new THREE.Sphere(), _gQ = new THREE.Quaternion(), _gQ2 = new THREE.Quaternion(), _gA = new THREE.Vector3(), _gB = new THREE.Vector3(), _gP = new THREE.Vector3();
+    const anakDari = (m, o) => { for (let x = m; x; x = x.parent) if (x === o) return true; return false; };
+    const siapTanah = () => { TN = { badan: [], lengan: [[], []], tangan: [[], []], kaki: [[], []] };
+      C.hip.traverse(m => { if (!m.isMesh || m.material.side === THREE.BackSide) return; if (!m.geometry.boundingSphere) m.geometry.computeBoundingSphere();
+        const ai = C.arms.findIndex(A => anakDari(m, A.sh) || (A.cl && anakDari(m, A.cl))), li = C.legs.findIndex(l => anakDari(m, l.ft));
+        if (ai >= 0) (anakDari(m, C.arms[ai].hand) ? TN.tangan : TN.lengan)[ai].push(m); else if (li >= 0) TN.kaki[li].push(m); else TN.badan.push(m); }); };
+    const terendah = (ms, batas) => { let mn = Infinity, at = null; for (const m of ms) { if (!m.visible) continue; let v = true; for (let o = m.parent; o && o !== C.root; o = o.parent) if (!o.visible) { v = false; break; } if (!v) continue;
+        _gS.copy(m.geometry.boundingSphere).applyMatrix4(m.matrixWorld); if (_gS.center.y - _gS.radius > Math.min(batas, mn)) continue;
+        const a = m.geometry.attributes.position; for (let i = 0; i < a.count; i++) { _gW.fromBufferAttribute(a, i).applyMatrix4(m.matrixWorld); if (_gW.y < mn) { mn = _gW.y; at = at || new THREE.Vector3(); at.copy(_gW); } } } return { y: mn, p: at }; };
+    // putar sendi `node` (dunia) di sekitar pivot supaya titik `dari` berpindah ke arah `ke`
+    const putarDunia = (node, pivot, dari, ke) => { _gA.copy(dari).sub(pivot).normalize(); _gB.copy(ke).sub(pivot).normalize(); _gQ.setFromUnitVectors(_gA, _gB);
+      qDunia(node.parent, _gQ2); const qp = _gQ2.clone(); qDunia(node, _gQ2); node.quaternion.copy(qp.invert().multiply(_gQ).multiply(_gQ2)); node.updateWorldMatrix(false, true); };
+    C.tanah = (lenganSaja) => { if (!V2 || root.__tanpaTanah) return; if (!TN) siapTanah(); C.root.updateWorldMatrix(true, true);
+      const g0 = dunia(C.root).getWorldPosition(_gP).y, sk = C.torso.matrixWorld.getMaxScaleOnAxis(), tol = 2 * sk, batas = g0 + 200 * sk;
+      // (1) angkat
+      let low = terendah(TN.badan, batas).y; for (let i = 0; i < 2; i++) low = Math.min(low, terendah(TN.kaki[i], g0 + 60 * sk).y + 12 * sk);   // sol sepatu boleh tertanam 12 px (bawaan berdiri)
+      const angkat = lenganSaja ? 0 : g0 + tol - low; if (angkat > 0) { C.hip.position.y += angkat / sk; C.root.updateWorldMatrix(true, true); }
+      // (2) lengan
+      C.arms.forEach((A, i) => { if (PG[i] || (PG[1 - i] && PG[1 - i].titik2)) return;   // tangan yang memegang benda diatur IK benda
+        for (let it = 0; it < 4; it++) { let ubah = false;
+        const e = terendah(TN.lengan[i], batas); if (e.p && e.y < g0 + tol) { dunia(A.sh).getWorldPosition(_gA); const piv = _gA.clone(); putarDunia(A.sh, piv, e.p, e.p.clone().setY(g0 + tol + 1 * sk)); ubah = true; }
+        const h = terendah(TN.tangan[i], batas); if (h.p && h.y < g0 + tol) { dunia(A.el).getWorldPosition(_gA); const piv = _gA.clone(); putarDunia(A.el, piv, h.p, h.p.clone().setY(g0 + tol + 1 * sk)); ubah = true; }
+        if (!ubah) break; } });
+      // (3) ujung/tumit sepatu: pergelangan diputar
+      if (!lenganSaja) C.legs.forEach((l, i) => { const f = terendah(TN.kaki[i], g0 + 60 * sk); if (f.p && f.y < g0 - 12 * sk) { dunia(l.ft).getWorldPosition(_gA); const piv = _gA.clone(); putarDunia(l.ft, piv, f.p, f.p.clone().setY(g0 - 11 * sk)); } }); };
     // ukur: kedalaman tembus terparah (px) per bagian pada pose sekarang
     C.tembus = () => { C.torso.updateMatrix(); const o = { siku: 0, lengan: 0, tangan: 0, kepala: 0, lutut: 0, betis: 0 }, mx = (k, v) => { if (v > o[k]) o[k] = v; };
       C.arms.forEach(A => { lenganM(A); mx('siku', keluar(_E.set(0, -104, 0).applyMatrix4(_Ms), LAT, 17, h0)); _H.set(0, -52, 0).applyMatrix4(_Me); mx('lengan', keluar(_H, LAT, 16, h0)); mx('kepala', keluarKepala(_H, 16));
