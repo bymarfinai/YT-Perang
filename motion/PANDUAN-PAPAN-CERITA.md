@@ -108,8 +108,12 @@ contoh papan versi Claude: `motion/episodes/026-serangan-umum-1-maret/papan-clau
    Draf GPT hampir semua ¾ tinggi jarak sedang; tugu jadi subjek 4 adegan.
 6. **Opa di meja peta untuk penjelasan strategi** (Desember, bukti, serbuan, penutup), dengan benda di meja yang bereaksi.
 7. **Teks di benda harus bahasa adegan.** Kertas mesin tik dan peti masih berbahasa Inggris; tulis teks pengganti di papan.
-8. **Kelemahan versi Claude yang juga dicatat:** aula perundingan masih sepi (1 delegasi dominan), bidikan pemancar terlalu jauh,
-   menara sirene terbaca seperti lampu jalan (aset perlu corong pengeras yang jelas).
+8. **Kelemahan versi Claude yang juga dicatat (sudah diperbaiki, jadikan pola):**
+   - Aula perundingan sepi → isi 8+ orang: delegasi duduk, dua orang berdiri berjabat tangan, wartawan/fotografer di pinggir,
+     kartu naskah di meja. Kamera setinggi mata, dekat.
+   - Pemancar terlalu jauh → 3 bidikan pendek mengikuti denyut sinyal dari menara ke menara (rendah ke atas → dekat → dari belakang).
+   - Menara sirene terbaca lampu jalan → aset wajib punya ciri fungsi yang jelas (4 corong pengeras, platform, tangga).
+   - Teks di benda (kertas mesin tik, peti) harus bahasa adegan (Indonesia), bukan teks Inggris bawaan aset.
 
 **Jumlah**
 - 10–15 adegan per episode, 3–6 detik per adegan. Momen penting (angka besar, ledakan, pengungkapan) diberi waktu lebih lama.

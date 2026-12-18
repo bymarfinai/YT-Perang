@@ -778,63 +778,76 @@ function radio() {
 }
 function morse() {
   const L = new Model();
-  L.add('base', 'box(0.29,0.15,0.032) | bevel(sharp,0.012) | move(0,0,0.016)', C.wood);
-  for (let x of [-0.095, 0.095]) L.c('screw', C.brass, x, 0, 0.038, 0.012, 0.014);
-  L.b('pivot_block', C.brass, 0, 0.036, 0.065, 0.095, 0.055, 0.066);
-  L.c('pivot_pin', C.iron, 0, 0.036, 0.087, 0.015, 0.12, 'x');
-  L.b('r_key_lever', C.brass, 0, -0.012, 0.093, 0.038, 0.172, 0.022);
-  L.c('r_key_knob', C.black, 0, -0.087, 0.12, 0.04, 0.035);
-  L.c('contact_base', C.brass, 0, -0.061, 0.047, 0.022, 0.03);
-  L.c('back_terminal', C.brass, -0.08, 0.048, 0.052, 0.017, 0.04);
-  L.c('back_terminal', C.brass, 0.08, 0.048, 0.052, 0.017, 0.04);
-  L.t(
-    'decorative_cable',
-    C.rubber,
-    [
-      [0.08, 0.063, 0.048],
-      [0.16, 0.1, 0.025],
-      [0.21, 0.15, 0.017],
-      [0.23, 0.22, 0.017],
-    ],
-    0.008,
-  );
+  L.add('base', 'box(0.3,0.16,0.034) | bevel(sharp,0.012) | move(0,0,0.017)', C.wood);
+  L.add('base_plate', 'box(0.22,0.1,0.006) | bevel(sharp,0.003) | move(0,0.005,0.037)', C.black);
+  for (let x of [-0.125, 0.125]) for (let y of [-0.058, 0.058]) L.c('screw', C.brass, x, y, 0.036, 0.009, 0.008, 'z', 12);
+  // trunnion pillars + pivot
+  for (let x of [-0.04, 0.04]) L.b('pillar', C.brass, x, 0.035, 0.068, 0.014, 0.03, 0.06);
+  L.c('pivot_pin', C.iron, 0, 0.035, 0.088, 0.008, 0.1, 'x', 12);
+  // tapered lever (part r_key), spring, knob with skirt
+  L.b('r_key_lever', C.brass, 0, -0.015, 0.094, 0.02, 0.15, 0.012);
+  L.b('r_key_arm', C.brass, 0, -0.088, 0.1, 0.013, 0.03, 0.01);
+  L.add('r_key_skirt', 'cyl(0.03,0.006,segs=24) | move(0,-0.1,0.11)', C.black);
+  L.add('r_key_knob', 'cyl(0.022,0.022,segs=24) | move(0,-0.1,0.124)', C.black);
+  L.add('r_key_cap', 'sphere(1,segs=24) | scale(0.023,0.023,0.01) | move(0,-0.1,0.135)', C.black);
+  for (let k = 0; k < 5; k++) L.r('spring', C.iron, 0, 0.012, 0.045 + k * 0.008, 0.008, 0.0018);
+  L.c('adjust_screw', C.brass, 0, 0.065, 0.11, 0.007, 0.04, 'z', 12);
+  L.c('adjust_nut', C.brass, 0, 0.065, 0.094, 0.012, 0.008, 'z', 6);
+  L.c('contact_post', C.brass, 0, -0.07, 0.055, 0.01, 0.04, 'z', 12);
+  L.c('contact_tip', C.zinc, 0, -0.07, 0.077, 0.006, 0.006, 'z', 12);
+  for (let x of [-0.1, 0.1]) {
+    L.c('terminal', C.brass, x, 0.048, 0.05, 0.012, 0.026, 'z', 12);
+    L.c('terminal_nut', C.brass, x, 0.048, 0.066, 0.016, 0.008, 'z', 8);
+  }
+  L.t('cable', C.rubber, [[0.1, 0.06, 0.05], [0.14, 0.09, 0.03], [0.19, 0.13, 0.012], [0.23, 0.2, 0.008], [0.24, 0.3, 0.008]], 0.006);
+  L.t('cable', C.rubber, [[-0.1, 0.06, 0.05], [-0.06, 0.1, 0.03], [0.02, 0.14, 0.012], [0.12, 0.2, 0.008], [0.2, 0.3, 0.008]], 0.006);
   return L;
 }
 // Generic civil siren exterior only, no internal rotor or operational construction.
+// Read at a glance: tapered steel mast, ladder, railed platform, drum with FOUR flared horns + conical hat.
 function siren() {
   const L = new Model();
-  L.b('foundation', C.concrete, 0, 0, 0.14, 1.08, 1.08, 0.28);
-  L.c('base_flange', C.iron, 0, 0, 0.34, 0.3, 0.12);
-  L.c('pole', C.iron, 0, 0, 3.37, 0.115, 6.0);
+  L.b('foundation', C.concrete, 0, 0, 0.2, 1.4, 1.4, 0.4);
+  L.c('base_flange', C.iron, 0, 0, 0.46, 0.34, 0.12);
   for (let i = 0; i < 4; i++) {
-    let a = (i * Math.PI) / 2;
-    L.c('bolt', C.iron, 0.22 * Math.cos(a), 0.22 * Math.sin(a), 0.3, 0.035, 0.06);
+    let a = (i * Math.PI) / 2 + Math.PI / 4;
+    L.c('bolt', C.iron, 0.26 * Math.cos(a), 0.26 * Math.sin(a), 0.43, 0.035, 0.07);
   }
-  L.b('service_box', C.green, 0, -0.14, 1.37, 0.42, 0.3, 0.56);
-  L.b('box_door', C.iron, 0, -0.3, 1.37, 0.34, 0.06, 0.47);
-  L.e('handle', C.brass, 0.12, -0.35, 1.38, 0.035, 0.025, 0.035);
-  L.c('siren_mount', C.iron, 0, 0, 6.46, 0.31, 0.22);
-  L.c('housing', C.green, 0, 0, 6.78, 0.45, 0.45);
-  for (let i = 0; i < 12; i++) {
-    let a = (i * Math.PI) / 6;
-    L.add(
-      'dark_vent',
-      'box(0.10,0.10,0.25) | rot(0,0,' +
-        f((a * 180) / Math.PI) +
-        ') | move' +
-        P(0.439 * Math.cos(a), 0.439 * Math.sin(a), 6.78),
-      C.black,
-    );
+  L.add('mast', 'cone(0.2,0.12,7.0,segs=20) | move(0,0,3.97)', C.iron);
+  for (let z of [1.0, 3.0, 5.0, 6.9]) L.c('collar', C.iron, 0, 0, z, 0.2 - z * 0.011, 0.08);
+  // ladder on the back (+y)
+  for (let x of [-0.17, 0.17]) L.b('ladder_rail', C.iron, x, 0.26, 3.9, 0.035, 0.035, 6.6);
+  for (let k = 0; k < 20; k++) L.c('rung', C.iron, 0, 0.26, 0.9 + k * 0.32, 0.014, 0.34, 'x', 8);
+  L.b('service_box', C.green, 0, -0.27, 1.4, 0.46, 0.3, 0.6);
+  L.b('box_door', C.iron, 0, -0.43, 1.4, 0.38, 0.04, 0.5);
+  L.e('handle', C.brass, 0.13, -0.46, 1.42, 0.03, 0.02, 0.03);
+  L.t('conduit', C.iron, [[0, -0.27, 1.7], [0, -0.2, 2.4], [0, -0.16, 7.2]], 0.025);
+  // platform + railing
+  L.b('platform', C.iron, 0, 0, 7.42, 1.7, 1.7, 0.08);
+  for (const [x, y] of [[-0.8, -0.8], [0.8, -0.8], [0.8, 0.8], [-0.8, 0.8]]) {
+    L.c('rail_post', C.iron, x, y, 7.92, 0.025, 0.95, 'z', 8);
+    L.t('brace', C.iron, [[x * 0.95, y * 0.95, 7.38], [x * 0.2, y * 0.2, 6.6]], 0.03);
   }
-  L.add(
-    'cap',
-    loft([
-      [7.02, square(0, 0, 1.22, 1.22)],
-      [7.23, square(0, 0, 0.85, 0.85)],
-    ]),
-    C.zinc,
-  );
-  L.c('cap_finial', C.iron, 0, 0, 7.29, 0.055, 0.18);
+  for (const z of [8.38, 7.9]) {
+    L.b('rail', C.iron, 0, -0.8, z, 1.62, 0.04, 0.04);
+    L.b('rail', C.iron, 0, 0.8, z, 1.62, 0.04, 0.04);
+    L.b('rail', C.iron, -0.8, 0, z, 0.04, 1.62, 0.04);
+    L.b('rail', C.iron, 0.8, 0, z, 0.04, 1.62, 0.04);
+  }
+  // siren drum + four horns
+  L.c('drum_base', C.iron, 0, 0, 7.6, 0.32, 0.28);
+  L.c('drum', C.green, 0, 0, 8.05, 0.42, 0.62);
+  L.r('drum_band', C.iron, 0, 0, 7.78, 0.42, 0.025);
+  L.r('drum_band', C.iron, 0, 0, 8.33, 0.42, 0.025);
+  for (let i = 0; i < 4; i++) {
+    const a = (i * 90 + 45);
+    L.add('horn', 'cone(0.13,0.42,1.05,segs=24) | rot(0,90,0) | move(0.92,0,0) | rot(0,0,' + a + ') | move(0,0,8.05)', C.green);
+    L.add('horn_mouth', 'cyl(0.38,0.03,segs=24,axis=x) | move(1.44,0,0) | rot(0,0,' + a + ') | move(0,0,8.05)', C.black);
+    L.add('horn_lip', 'torus(0.42,0.03,segs=32) | rot(0,90,0) | move(1.45,0,0) | rot(0,0,' + a + ') | move(0,0,8.05)', C.iron);
+  }
+  L.add('hat', 'cone(0.72,0.06,0.42,segs=24) | move(0,0,8.62)', C.zinc);
+  L.c('hat_stem', C.iron, 0, 0, 8.4, 0.05, 0.2);
+  L.c('finial', C.iron, 0, 0, 8.9, 0.04, 0.22);
   return L;
 }
 function lamp() {
