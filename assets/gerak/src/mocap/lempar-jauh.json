@@ -1,0 +1,12 @@
+{
+ "jenis": "sekali",
+ "bvh": "033/33_01.bvh",
+ "ambil": [
+  78,
+  50
+ ],
+ "kelompok": "bola",
+ "sumber": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), klip 33_01",
+ "catatan": "Menarik bola ke dekat kepala lalu melempar ke depan dengan lemparan atas (gaya football); geraknya agak kecil, cocok untuk lemparan jarak sedang.",
+ "ekspresi": "tegang"
+}

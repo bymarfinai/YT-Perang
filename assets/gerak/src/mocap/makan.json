@@ -1,0 +1,12 @@
+{
+ "jenis": "diam",
+ "bvh": "079/79_15.bvh",
+ "ambil": [
+  14,
+  122
+ ],
+ "kelompok": "kerumunan",
+ "sumber": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), klip 79_15",
+ "catatan": "Berdiri memegang makanan dengan dua tangan di depan dada, sesekali menggigit; untuk figuran makan.",
+ "ekspresi": "grin"
+}

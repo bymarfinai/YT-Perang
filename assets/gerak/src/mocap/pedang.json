@@ -1,0 +1,12 @@
+{
+ "jenis": "sekali",
+ "bvh": "002/02_08.bvh",
+ "ambil": [
+  40,
+  86
+ ],
+ "kelompok": "perang",
+ "sumber": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), klip 02_08",
+ "catatan": "Rangkaian tusukan dan tebasan pedang dua tangan, berakhir di sikap siaga.",
+ "ekspresi": "teriak"
+}

@@ -1,0 +1,12 @@
+{
+ "jenis": "diam",
+ "bvh": "013/13_05.bvh",
+ "ambil": [
+  146,
+  66
+ ],
+ "kelompok": "kerumunan",
+ "sumber": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), klip 13_05",
+ "catatan": "Duduk di bangku rendah, dua tangan menopang dagu, merenung; butuh properti bangku pendek/peti di bawah tokoh.",
+ "ekspresi": "deadpan"
+}

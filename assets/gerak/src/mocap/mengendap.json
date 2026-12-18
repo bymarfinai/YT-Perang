@@ -1,0 +1,12 @@
+{
+ "jenis": "siklus",
+ "bvh": "139/139_29.bvh",
+ "ambil": [
+  280,
+  35
+ ],
+ "kelompok": "lokomosi",
+ "sumber": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), klip 139_29",
+ "catatan": "Mengendap membungkuk dengan langkah hati-hati, satu siklus 35 frame (~0,6 m/s); pakai untuk menyusup/mendekati musuh diam-diam.",
+ "ekspresi": "stern"
+}

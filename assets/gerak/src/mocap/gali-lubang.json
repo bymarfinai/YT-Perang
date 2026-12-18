@@ -1,0 +1,12 @@
+{
+ "jenis": "diam",
+ "bvh": "080/80_05.bvh",
+ "ambil": [
+  54,
+  138
+ ],
+ "kelompok": "kerja",
+ "sumber": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), klip 80_05",
+ "catatan": "Dua ulangan menggali dengan sekop: menancap sambil membungkuk lalu mengangkat dan membuang tanah; pakai untuk menggali parit/lubang.",
+ "ekspresi": "tegang"
+}

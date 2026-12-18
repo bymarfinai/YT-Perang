@@ -1,0 +1,12 @@
+{
+ "jenis": "diam",
+ "bvh": "062/62_03.bvh",
+ "ambil": [
+  110,
+  100
+ ],
+ "kelompok": "kerja",
+ "sumber": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), klip 62_03",
+ "catatan": "Membungkuk sambil mendorong-tarik gergaji tangan beberapa kali; gerak lengan kecil, perlu properti gergaji agar terbaca.",
+ "ekspresi": "tegang"
+}

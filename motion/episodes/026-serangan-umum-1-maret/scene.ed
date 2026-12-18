@@ -20,6 +20,7 @@ const envLangit = (() => { const c = kanvas(512, 256), x = c.getContext('2d'), g
 /*@KIT lingkungan*/
 /*@KIT seri*/
 window.GERAK_CC = true;
+window.TOKOH_V2 = true;
 let T_NOW = 0;
 const WP = (o, v) => { o.updateMatrixWorld(true); return o.localToWorld(V3(...v)).toArray(); };
 const mGlow = (c, k = 3) => new THREE.MeshBasicMaterial({color: C(c).multiplyScalar(k), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false});
@@ -208,12 +209,12 @@ function mejaAdegan(t, nama) { MEJA_ISI.forEach(o => { o.visible = false; });
 /* ============ [4g] karakter ============ */
 const TNI = ['t1', 't2', 't3', 't4', 't5', 't6'], DLG2 = ['d6', 'd7', 'd8'], WARGA = ['w1', 'w2', 'w3', 'w4'], WARGA2 = ['w5', 'w6', 'w7', 'w8'], DLG = ['d1', 'd2', 'd3', 'd4', 'd5'];
 buatTokoh({opa: ['host', 1.86, .62],
-  t1: [VAR('tni'), 1.7, .9, DUNIA], t2: [VAR('tni'), 1.68, .9, DUNIA], t3: [VAR('tni'), 1.72, .9, DUNIA], t4: [VAR('tni'), 1.66, .9, DUNIA], t5: [VAR('tni'), 1.7, .9, DUNIA], t6: [VAR('tni'), 1.69, .9, DUNIA],
-  b1: [VAR('dutch49'), 1.82, .9, DUNIA], b2: [VAR('dutch49'), 1.8, .9, DUNIA], pjb: [VAR('dutch49', {hat: null}), 1.8, .9, DUNIA],
-  w1: [VAR('worker'), 1.68, .9, DUNIA], w2: [VAR('farmer'), 1.66, .9, DUNIA], w3: [VAR('lady'), 1.6, .9, DUNIA], w4: [VAR('worker', {coat: ['#8A6A48', '#6A5034']}), 1.7, .9, DUNIA], w5: [VAR('lady', {coat: ['#B88A6A', '#8A6448']}), 1.58, .9, DUNIA], w6: [VAR('farmer'), 1.7, .9, DUNIA], w7: [VAR('scholar', {hat: null}), 1.72, .9, DUNIA], w8: [VAR('worker', {coat: ['#4A5A6A', '#34424E']}), 1.66, .9, DUNIA],
-  d1: [VAR('suit', {hat: null}), 1.78, .9, DUNIA], d2: [VAR('suit', {hat: null, coat: ['#5A5E66', '#3E424A']}), 1.76, .9, DUNIA], d3: [VAR('scholar', {hat: null}), 1.74, .9, DUNIA],
-  d4: [VAR('suit', {hat: null, coat: ['#6A5A48', '#4E4236'], glasses: '#2A2A2E'}), 1.76, .9, DUNIA], d5: [VAR('suit', {hat: null, coat: ['#3A3E48', '#262A32']}), 1.8, .9, DUNIA],
-  d6: [VAR('suit', {hat: null, coat: ['#7A6A58', '#5A4E40']}), 1.74, .9, DUNIA], d7: [VAR('reporter'), 1.7, .9, DUNIA], d8: [VAR('photog'), 1.72, .9, DUNIA]});
+  t1: [VAR('gerilya'), 1.7, .9, DUNIA], t2: [VAR('gerilya'), 1.68, .9, DUNIA], t3: [VAR('gerilya'), 1.72, .9, DUNIA], t4: [VAR('gerilya'), 1.66, .9, DUNIA], t5: [VAR('gerilya'), 1.7, .9, DUNIA], t6: [VAR('gerilya'), 1.69, .9, DUNIA],
+  b1: [VAR('infantri', {coat: ['#5e6a4e', '#454f38'], celana: {warna: ['#56624a', '#3e4634']}}), 1.82, .9, DUNIA], b2: [VAR('infantri', {coat: ['#5e6a4e', '#454f38'], celana: {warna: ['#56624a', '#3e4634']}}), 1.8, .9, DUNIA], pjb: [VAR('infantri', {hat: null, coat: ['#5e6a4e', '#454f38'], celana: {warna: ['#56624a', '#3e4634']}, kit: ['kantong']}), 1.8, .9, DUNIA],
+  w1: [VAR('worker', {celana: {warna: ['#3e4650', '#2a3038']}}), 1.68, .9, DUNIA], w2: [VAR('farmer', {celana: {warna: ['#5a4a36', '#3e3224']}}), 1.66, .9, DUNIA], w3: [VAR('lady', {celana: {warna: ['#6a4a34', '#4a3424']}}), 1.6, .9, DUNIA], w4: [VAR('worker', {celana: {warna: ['#3e4650', '#2a3038']}, coat: ['#8A6A48', '#6A5034']}), 1.7, .9, DUNIA], w5: [VAR('lady', {celana: {warna: ['#5a3e2c', '#3e2a1e']}, coat: ['#B88A6A', '#8A6448']}), 1.58, .9, DUNIA], w6: [VAR('farmer', {celana: {warna: ['#5a4a36', '#3e3224']}}), 1.7, .9, DUNIA], w7: [VAR('scholar', {celana: {warna: ['#5a5448', '#3e3a32']}, hat: null}), 1.72, .9, DUNIA], w8: [VAR('worker', {celana: {warna: ['#3e4650', '#2a3038']}, coat: ['#4A5A6A', '#34424E']}), 1.66, .9, DUNIA],
+  d1: [VAR('suit', {hat: null, celana: {warna: ['#3b3f4a', '#272a32']}}), 1.78, .9, DUNIA], d2: [VAR('suit', {hat: null, coat: ['#5A5E66', '#3E424A'], celana: {warna: ['#5A5E66', '#3E424A']}}), 1.76, .9, DUNIA], d3: [VAR('scholar', {celana: {warna: ['#5a5448', '#3e3a32']}, hat: null}), 1.74, .9, DUNIA],
+  d4: [VAR('suit', {hat: null, coat: ['#6A5A48', '#4E4236'], glasses: '#2A2A2E', celana: {warna: ['#6A5A48', '#4E4236']}}), 1.76, .9, DUNIA], d5: [VAR('suit', {hat: null, coat: ['#3A3E48', '#262A32'], celana: {warna: ['#3A3E48', '#262A32']}}), 1.8, .9, DUNIA],
+  d6: [VAR('suit', {hat: null, coat: ['#7A6A58', '#5A4E40'], celana: {warna: ['#7A6A58', '#5A4E40']}}), 1.74, .9, DUNIA], d7: [VAR('reporter', {celana: {warna: ['#6a6256', '#4a443c']}}), 1.7, .9, DUNIA], d8: [VAR('photog', {celana: {warna: ['#4e4a44', '#34322e']}}), 1.72, .9, DUNIA]});
 const DUDUK = {expr: 'stern', armL: [.6, .2], armR: [.6, .2], fwdL: .7, fwdR: .7}, KETIK = {expr: 'smirk', armL: [.75, .15], armR: [.75, .15], fwdL: 1, fwdR: 1}, BACA = {expr: 'shock', armL: [1.1, .35], armR: [1.1, .35], handL: 'open', handR: 'open', fwdL: .8, fwdR: .8},
   LARI = {expr: 'stern', armL: [.5, .2], armR: [.5, .2], fwdL: .2, fwdR: .2}, SALAM = {expr: 'happy', armL: [.12, .1], armR: [1.25, .3], handR: 'open', fwdL: 0, fwdR: .9}, KAGUM = {expr: 'happy', armL: [.3, .3], armR: [.3, .3], fwdL: 0, fwdR: 0};
 

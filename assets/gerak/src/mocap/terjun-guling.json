@@ -1,0 +1,25 @@
+{
+ "jenis": "sekali",
+ "bvh": "127/127_23.bvh",
+ "ambil": [
+  0,
+  60
+ ],
+ "kelompok": "lokomosi",
+ "sumber": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), klip 127_23",
+ "catatan": "Lari, terjun ke depan, berguling di bahu lalu bangkit berdiri, 2,5 dtk (~2,5 m); pakai untuk menghindari ledakan/tembakan atau masuk perlindungan.",
+ "ekspresi": [
+  [
+   0,
+   "tegang"
+  ],
+  [
+   0.4,
+   "sakit"
+  ],
+  [
+   0.8,
+   "stern"
+  ]
+ ]
+}

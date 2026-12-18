@@ -1,0 +1,12 @@
+{
+ "jenis": "sekali",
+ "bvh": "141/141_21.bvh",
+ "ambil": [
+  8,
+  36
+ ],
+ "kelompok": "kerumunan",
+ "sumber": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), klip 141_21",
+ "catatan": "Mengangkat bahu sambil membuka kedua tangan ke samping lalu turun; gestur 'tidak tahu'.",
+ "ekspresi": "deadpan"
+}

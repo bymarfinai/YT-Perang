@@ -1,0 +1,12 @@
+{
+ "jenis": "sekali",
+ "bvh": "018/18_05.bvh",
+ "ambil": [
+  8,
+  80
+ ],
+ "kelompok": "kerumunan",
+ "sumber": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), klip 18_05",
+ "catatan": "Menggenggam lengan orang di depan lalu menarik sambil condong mundur melawan tahanan; pasangkan dengan tokoh yang ditarik.",
+ "ekspresi": "tegang"
+}

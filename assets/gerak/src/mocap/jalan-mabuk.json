@@ -1,0 +1,12 @@
+{
+ "jenis": "sekali",
+ "bvh": "137/137_16.bvh",
+ "ambil": [
+  48,
+  77
+ ],
+ "kelompok": "lokomosi",
+ "sumber": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), klip 137_16",
+ "catatan": "Sekali (tidak periodik): dari berdiri lalu sempoyongan terhuyung ke depan dan menegak lagi, 3,2 dtk, menempuh ~1,7 m; pakai untuk tokoh mabuk/pusing/linglung kena ledakan.",
+ "ekspresi": "dizzy"
+}

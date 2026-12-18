@@ -1,0 +1,26 @@
+{
+ "jenis": "sekali",
+ "bvh": "140/140_01.bvh",
+ "ambil": [
+  13,
+  88
+ ],
+ "kecepatan": 1.2,
+ "kelompok": "perang",
+ "sumber": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), klip 140_01",
+ "catatan": "Dari telungkup mendorong badan lalu berdiri; sambung setelah rebah/jatuh-depan.",
+ "ekspresi": [
+  [
+   0,
+   "sakit"
+  ],
+  [
+   0.5,
+   "tegang"
+  ],
+  [
+   0.9,
+   "stern"
+  ]
+ ]
+}

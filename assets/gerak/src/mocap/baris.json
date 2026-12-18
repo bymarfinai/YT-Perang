@@ -1,0 +1,12 @@
+{
+ "jenis": "siklus",
+ "bvh": "138/138_03.bvh",
+ "ambil": [
+  82,
+  29
+ ],
+ "kelompok": "lokomosi",
+ "sumber": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), klip 138_03",
+ "catatan": "Langkah baris tentara, lengan mengayun lurus, satu siklus 29 frame (~1,2 m/s); pakai untuk pasukan berbaris/parade.",
+ "ekspresi": "stern"
+}

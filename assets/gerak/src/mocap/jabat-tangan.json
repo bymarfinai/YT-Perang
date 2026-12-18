@@ -1,0 +1,12 @@
+{
+ "jenis": "sekali",
+ "bvh": "079/79_06.bvh",
+ "ambil": [
+  24,
+  80
+ ],
+ "kelompok": "kerumunan",
+ "sumber": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), klip 79_06",
+ "catatan": "Melangkah condong, mengulurkan tangan kanan, berjabat lalu kembali tegak; pasangkan dengan tokoh lain di depannya.",
+ "ekspresi": "smirk"
+}

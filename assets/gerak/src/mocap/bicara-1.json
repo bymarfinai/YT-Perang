@@ -1,0 +1,13 @@
+{
+ "jenis": "diam",
+ "bvh": "019/19_08.bvh",
+ "ambil": [
+  24,
+  126
+ ],
+ "kelompok": "kerumunan",
+ "sumber": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), klip 19_08",
+ "catatan": "Bercerita tenang: dua tangan di depan dada bergerak kecil menjelaskan, sesekali satu tangan terbuka; untuk obrolan/menerangkan.",
+ "ekspresi": "neutral",
+ "bicara": true
+}

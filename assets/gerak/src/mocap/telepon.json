@@ -1,0 +1,13 @@
+{
+ "jenis": "sekali",
+ "bvh": "079/79_36.bvh",
+ "ambil": [
+  22,
+  50
+ ],
+ "kelompok": "kerumunan",
+ "sumber": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), klip 79_36",
+ "catatan": "Meraih gagang telepon ke depan lalu mengangkatnya ke telinga dan menahan pose menelepon; untuk adegan menerima kabar.",
+ "ekspresi": "neutral",
+ "bicara": true
+}

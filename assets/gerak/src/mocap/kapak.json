@@ -1,0 +1,12 @@
+{
+ "jenis": "diam",
+ "bvh": "080/80_71.bvh",
+ "ambil": [
+  86,
+  85
+ ],
+ "kelompok": "kerja",
+ "sumber": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), klip 80_71",
+ "catatan": "Dua ayunan kapak dari atas kepala ke bawah membelah kayu; pakai untuk kerja menebang/membelah.",
+ "ekspresi": "tegang"
+}

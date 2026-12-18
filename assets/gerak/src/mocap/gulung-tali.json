@@ -1,0 +1,12 @@
+{
+ "jenis": "diam",
+ "bvh": "062/62_21.bvh",
+ "ambil": [
+  157,
+  94
+ ],
+ "kelompok": "kerja",
+ "sumber": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), klip 62_21",
+ "catatan": "Berdiri menggulung tali dengan kedua tangan bergantian di depan dada; pakai untuk menggulung tali/kabel.",
+ "ekspresi": "neutral"
+}

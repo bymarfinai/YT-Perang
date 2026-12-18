@@ -1,0 +1,12 @@
+{
+ "jenis": "sekali",
+ "bvh": "127/127_30.bvh",
+ "ambil": [
+  0,
+  48
+ ],
+ "kelompok": "lokomosi",
+ "sumber": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), klip 127_30",
+ "catatan": "Lari lalu merunduk sangat rendah (jongkok dalam) lewat bawah rintangan lalu bangkit dan lari lagi, 2,0 dtk (~3 m); pakai untuk lolos di bawah kawat/balok/tembakan.",
+ "ekspresi": "takut"
+}

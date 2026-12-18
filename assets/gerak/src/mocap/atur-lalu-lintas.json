@@ -1,0 +1,12 @@
+{
+ "jenis": "diam",
+ "bvh": "013/13_26.bvh",
+ "ambil": [
+  4,
+  84
+ ],
+ "kelompok": "kerumunan",
+ "sumber": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), klip 13_26",
+ "catatan": "Mengangkat dua tangan (stop), melambai memanggil lalu mengarahkan; untuk petugas pengatur barisan/lalu lintas.",
+ "ekspresi": "stern"
+}

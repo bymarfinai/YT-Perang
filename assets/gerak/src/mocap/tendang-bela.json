@@ -1,0 +1,25 @@
+{
+ "jenis": "sekali",
+ "bvh": "143/143_24.bvh",
+ "ambil": [
+  44,
+  32
+ ],
+ "kelompok": "perang",
+ "sumber": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), klip 143_24",
+ "catatan": "Satu tendangan samping rendah lalu kembali berdiri; kaki pendek, baca dari samping.",
+ "ekspresi": [
+  [
+   0,
+   "stern"
+  ],
+  [
+   0.35,
+   "teriak"
+  ],
+  [
+   0.7,
+   "stern"
+  ]
+ ]
+}

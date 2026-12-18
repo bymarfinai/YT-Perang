@@ -1,0 +1,12 @@
+{
+ "jenis": "siklus",
+ "bvh": "081/81_07.bvh",
+ "ambil": [
+  139,
+  80
+ ],
+ "kelompok": "kerja",
+ "sumber": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), klip 81_07",
+ "catatan": "Menarik benda berat sambil mundur dengan badan membungkuk rendah.",
+ "ekspresi": "tegang"
+}

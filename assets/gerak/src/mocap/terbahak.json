@@ -1,0 +1,12 @@
+{
+ "jenis": "diam",
+ "bvh": "079/79_70.bvh",
+ "ambil": [
+  22,
+  102
+ ],
+ "kelompok": "kerumunan",
+ "sumber": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), klip 79_70",
+ "catatan": "Tertawa terbahak sambil menunjuk, badan terbungkuk-bungkuk dan terlempar ke belakang; untuk reaksi mengejek/geli.",
+ "ekspresi": "tawa"
+}

@@ -1,0 +1,13 @@
+{
+ "jenis": "sekali",
+ "bvh": "139/139_09.bvh",
+ "ambil": [
+  23,
+  67
+ ],
+ "kecepatan": 1.2,
+ "kelompok": "perang",
+ "sumber": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), klip 139_09",
+ "catatan": "Menunduk cepat sampai tangan hampir menyentuh tanah lalu tegak lagi; untuk menghindari peluru/ledakan.",
+ "ekspresi": "takut"
+}

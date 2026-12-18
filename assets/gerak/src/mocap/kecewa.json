@@ -1,0 +1,12 @@
+{
+ "jenis": "diam",
+ "bvh": "079/79_71.bvh",
+ "ambil": [
+  95,
+  101
+ ],
+ "kelompok": "bola",
+ "sumber": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), klip 79_71",
+ "catatan": "Berdiri lesu dengan badan membungkuk dan kepala tertunduk, sesekali mengangkat tangan lemah; pakai untuk kecewa/sedih di tempat.",
+ "ekspresi": "sad"
+}

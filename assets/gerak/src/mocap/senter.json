@@ -1,0 +1,12 @@
+{
+ "jenis": "diam",
+ "bvh": "077/77_05.bvh",
+ "ambil": [
+  22,
+  73
+ ],
+ "kelompok": "kerja",
+ "sumber": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), klip 77_05",
+ "catatan": "Berdiri agak membungkuk sambil mengarahkan senter dan menoleh ke sekeliling; pakai untuk mencari dalam gelap.",
+ "ekspresi": "worried"
+}

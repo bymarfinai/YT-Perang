@@ -1,0 +1,12 @@
+{
+ "jenis": "siklus",
+ "bvh": "070/70_05.bvh",
+ "ambil": [
+  114,
+  32
+ ],
+ "kelompok": "kerja",
+ "sumber": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), klip 70_05",
+ "catatan": "Satu siklus berjalan condong sambil menjinjing koper berat di satu tangan; pakai untuk membawa koper/jeriken/peti.",
+ "ekspresi": "neutral"
+}

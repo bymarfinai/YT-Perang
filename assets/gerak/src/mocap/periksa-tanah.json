@@ -1,0 +1,12 @@
+{
+ "jenis": "sekali",
+ "bvh": "077/77_08.bvh",
+ "ambil": [
+  6,
+  110
+ ],
+ "kelompok": "kerja",
+ "sumber": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), klip 77_08",
+ "catatan": "Dari berdiri lalu jongkok/berlutut memeriksa sesuatu di tanah dengan kedua tangan, pose akhir tetap jongkok; pakai untuk memeriksa jejak/ranjau.",
+ "ekspresi": "stern"
+}

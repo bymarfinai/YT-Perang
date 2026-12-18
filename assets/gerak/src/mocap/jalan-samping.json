@@ -1,0 +1,12 @@
+{
+ "jenis": "siklus",
+ "bvh": "143/143_40.bvh",
+ "ambil": [
+  133,
+  32
+ ],
+ "kelompok": "lokomosi",
+ "sumber": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), klip 143_40",
+ "catatan": "Langkah samping tegak (kaki rapat-buka) ke kanan tokoh, 32 frame; gerak utamanya LATERAL (~2,0 m per siklus ke samping, 'panjang' maju hanya -0,58) jadi engine perlu menggeser tokoh ke samping, bukan maju.",
+ "ekspresi": "stern"
+}

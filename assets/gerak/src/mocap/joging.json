@@ -1,0 +1,12 @@
+{
+ "jenis": "siklus",
+ "bvh": "002/02_03.bvh",
+ "ambil": [
+  8,
+  18
+ ],
+ "kelompok": "lokomosi",
+ "sumber": "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), klip 02_03",
+ "catatan": "Joging santai tegak, satu siklus 18 frame (~2,8 m/s); pakai untuk lari kecil/berpindah cepat tanpa panik.",
+ "ekspresi": "neutral"
+}
