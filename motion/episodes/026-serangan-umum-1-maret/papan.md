@@ -4,11 +4,11 @@ DRAFT; anchor exact-match dengan indeks nol. Tidak menggambarkan kekerasan, rute
 
 ## 1 · hook · mulai 0
 - VO: “Cuma enam jam menguasai Yogyakarta... tapi cukup untuk membungkam Belanda di depan dunia.”
-- Tempat: Yogya fajar
-- Kamera: Tugu Pal Putih, jalan kolonial; tugu utuh ¾ tinggi, kamera mundur dan naik (geser).
-- Aset: tugu-pal-putih, lampu-jalan-kolonial, fasad-toko-malioboro.
-- Gerak: Cahaya lentera meredup, gerak kamera segera.
-- Tokoh: Tanpa Opa, warga jauh.
+- Tempat: Satu set kota Yogya fajar, dipakai ulang pada adegan toko. Tugu dan bundaran jadi titik tengah; manfaatkan deretan fasad yang sama dengan variasi orientasi. Lapis dekat: trotoar, lampu, dan sepeda. Lapis tengah: Tugu dan frontage di kedua sisi. Lapis jauh: deretan bangunan rendah dan vegetasi. Jangan menambah kabut untuk mengisi latar.
+- Kamera: Mulai ¾ sedang, cukup rendah agar trotoar mengantar mata ke Tugu. Pada `=enam`, mulai tarik mundur dan naik pelan; pada `=yogyakarta`, Tugu utuh terbaca bersama kedua sisi jalan. Kamera berhenti berubah arah sebelum kalimat selesai; jangan ada fasad menutup siluet.
+- Aset: tugu-pal-putih, lampu-jalan-kolonial, fasad-toko-malioboro, fasad-kolonial, fasad-belanda-kecil, gedung-hotel-toegoe, kendaraan-sepeda-onthel. Semua reuse.
+- Gerak: Cahaya lampu fajar meredup halus; warga latar berjalan di trotoar, bukan melintas di depan Tugu pada reveal. Gunakan pose diam/jalan CozyClay bila jalur gerak native tersedia.
+- Tokoh: Tanpa Opa; figur sipil generik hanya untuk skala dan kehidupan kota.
 - Label: ENAM JAM → objek fokus, mulai batas adegan +0,2 sampai sebelum batas berikutnya.
 - Judul layar: ENAM JAM.
 - SFX: Angin lembut, ketukan jam.
@@ -40,11 +40,11 @@ DRAFT; anchor exact-match dengan indeks nol. Tidak menggambarkan kekerasan, rute
 
 ## 4 · pbb · mulai kt('=padahal') − 0,2
 - VO: “Padahal Dewan Keamanan PBB sedang membahas soal Indonesia.”
-- Tempat: Aula diplomasi
-- Kamera: Meja rapat dan map; ¾ dari atas, mendekat perlahan (geser).
-- Aset: ruang-aula-lebar, perabot-meja-rapat, perabot-kursi, map-terbuka.
-- Gerak: Map di tengah diterangi; label DEWAN KEAMANAN PBB muncul.
-- Tokoh: Tanpa Opa; aula generik, tidak mengklaim sidang aktual.
+- Tempat: Aula diplomasi generik, bukan rekonstruksi susunan atau orang tertentu. Isi meja dengan kursi dan map dari pustaka.
+- Kamera: Awali ¾ setinggi kepala delegasi duduk; satu bahu di tepi frame memberi kedalaman tanpa menutup meja. Tahan komposisi pada `=pbb`; saat `=membahas`, geser halus ke map dengan wajah atau tangan peserta masih terbaca. Jangan tembus plafon; tahan map di frame untuk sambungan ke meja Opa.
+- Aset: ruang-aula-lebar, perabot-meja-rapat, perabot-kursi, map-terbuka. Semua reuse.
+- Gerak: Peserta sudah duduk di awal. Saat `=membahas`, satu delegasi membuka gestur tangan di atas meja; lawan bicara menanggapi dengan anggukan singkat. Gestur dilakukan bergantian, peserta lain cukup idle. Map sudah terbuka; tidak perlu mengarang dokumen atau menambah part.
+- Tokoh: Tanpa Opa; delegasi generik. Uji posisi pinggul, kursi, dan tangan terhadap meja; pakai klip duduk dan gestur CozyClay yang sudah ada bila kompatibel.
 - Label: INDONESIA DIBAHAS → objek fokus, mulai batas adegan +0,2 sampai sebelum batas berikutnya.
 - Judul layar: INDONESIA DIBAHAS.
 - SFX: Room tone, kertas.
@@ -148,11 +148,11 @@ DRAFT; anchor exact-match dengan indeks nol. Tidak menggambarkan kekerasan, rute
 
 ## 13 · analogi · mulai kt('=bayangkan') − 0,2
 - VO: “Bayangkan ada yang bilang tokomu sudah bangkrut... lalu suatu pagi tokomu buka, ramai, dan semua orang menyaksikannya.”
-- Tempat: Yogya pagi, toko analogi
-- Kamera: Fasad toko Malioboro tertutup lalu membuka; geser ¾ lebar ke pintu, toko utuh sekali.
-- Aset: fasad-toko-malioboro, kendaraan-sepeda-onthel, barang-peti, barang-karung.
-- Gerak: yogyaBukaToko saat buka; poros dan anak sesuai fixture; warga jauh tidak menembus objek.
-- Tokoh: Tanpa Opa di set kota; siluet sipil jauh.
+- Tempat: Toko analogi di kota yang sama dengan hook. Pertahankan arah jalan, trotoar, fasad tetangga, dan skala; pagi lebih terang, bukan set baru.
+- Kamera: Mulai ¾ pada toko dan trotoar dengan pintu sepenuhnya tertutup; pada `=buka`, geser mendekat tetapi sisakan jalur gerak pintu dan satu tepi trotoar. Pada `=ramai`, tahan komposisi agar perpindahan warga terbaca; tidak perlu potong cepat.
+- Aset: fasad-toko-malioboro, kendaraan-sepeda-onthel, barang-peti, barang-karung, lampu-jalan-kolonial, fasad-kolonial. Semua reuse.
+- Gerak: Gunakan helper `yogyaBukaToko` dan poros dari fixture setelah part daun pintu siap. Mulai buka pada `=buka`; pintu harus jelas terbuka saat `=ramai`. Mulai pendekatan warga dari kedua sisi trotoar sesudah bukaan mulai terbaca; sebagian berhenti dan melihat pada `=menyaksikannya`. Jaga jalur di luar sapuan pintu, peti, dan sepeda. Derit mengikuti gerak aktual pintu, bukan sekadar batas adegan.
+- Tokoh: Tanpa Opa. Warga sipil generik: jalan → perlambat → diam/melihat. Beri selang antartokoh agar tidak tampak tersinkron seragam.
 - Label: BUKA DAN DISAKSIKAN → objek fokus, mulai batas adegan +0,2 sampai sebelum batas berikutnya.
 - Judul layar: BUKA DAN DISAKSIKAN.
 - SFX: Derit pintu, kerumunan ringan.
@@ -221,3 +221,17 @@ Semua tanggal dan angka mengikuti naskah dan rujukan di script.md/meta.json, buk
 - https://www.kompas.tv/bbc/270869/serangan-umum-1-maret-1949-siapa-penggagasnya
 - https://koran-jakarta.com/2023-03-01/sejarah-1-maret-serangan-umum-1-maret-1949-pertahankan-kedaulatan-indonesia/amp
 - https://www.gramedia.com/literasi/sejarah-serangan-umum-1-maret/
+
+## Uji pilot paritas native (adegan 1, 4, 13)
+
+- Baseline GPT: `0cdd0ef` (15 adegan; [galeri](../../../qa/eps026/PREVIEW-NATIVE.md)). Referensi penyutradaraan Claude: `ae09d74` (16 adegan). Pilot ini tidak mengambil potongan tambahan dari Claude dan tidak mengubah VO, timestamp kata, GLB, kit, atau renderer.
+- Render kedua versi dengan runtime Motion-format yang sama dalam sesi berlisensi: kunci versi karakter dan pustaka CozyClay, rasio 9:16, resolusi, FPS, font, kualitas bayangan, serta input waktu kata. Bila memerlukan CozyClay, pastikan pustaka tersedia di runtime dan klip benar-benar terpanggil; bandingkan baseline lama terpisah supaya perubahan engine tidak tersamar sebagai perbaikan staging.
+- Ambil frame awal, aksi, dan akhir tiap pilot, lalu putar juga klip penuh sampai sambungan adegan. Angka berikut dari VO estimasi; pakai kata yang sama untuk menyelaraskan dua versi. Setelah VO Tigor siap, turunkan lagi cue dari kata, bukan dari angka draft.
+
+| Adegan | Awal | Aksi | Akhir | Lulus bila |
+| --- | --- | --- | --- | --- |
+| Tugu | 0,40 dtk · Cuma | 1,82 dtk · Yogyakarta | 5,62 dtk · dunia | Tugu utuh pada reveal; dua sisi jalan dan tiga lapis kedalaman terbaca tanpa judul; figur tidak menutup siluet. |
+| PBB | 19,90 dtk · Padahal | 21,85 dtk · membahas | 22,65 dtk · Indonesia | Peserta tampak ikut membahas, bukan aula kosong; tidak ada benturan kursi/meja atau plafon; map terbaca untuk sambungan. |
+| Toko | 61,26 dtk · Bayangkan | 65,99 → 66,45 dtk · buka → ramai | 67,93 dtk · menyaksikannya | Terlihat tertutup → membuka → warga merespons; pintu dan warga tidak saling tembus; toko masih terasa bagian dari jalan yang sama. |
+
+Periksa dulu versi tanpa overlay untuk menilai keterbacaan staging, lalu ulang dengan judul/subtitle normal. Terima pilot hanya jika seluruh baris lulus saat diputar, tidak ada aset hilang atau error browser, dan tidak ada loncatan pada cut/seek. Status saat ini: **storyboard pilot siap; render A/B, persetujuan visual, VO final, dan mix audio belum dilakukan.**
