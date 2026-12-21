@@ -109,7 +109,7 @@ function benda(n){if(BENDA[n])return BENDA[n];const o=new THREE.Group(),m=(geo,c
 function pasang(){const c=tokoh(look,1).userData.c3;Object.values(BENDA).forEach(o=>o.visible=false);Object.values(G).forEach(o=>{const k=o.userData.c3;if(k.lepas){k.lepas(0);k.lepas(1)}});if(!pgA||bd===0)return;const o=benda(pgA);o.visible=true;
   if(pgA===1)c.pegang(0,o,{r:6,titik:[0,.22,0]});else c.pegang(0,o,{r:8,r2:9,titik:[0,0,0],titik2:[0,.225,0],popor:[0,-.235,0],atas:[0,0,1]})}
 function sikapKini(i){if(!i.b)return pg===2?{sikap:sk}:{};let v=i.sk;if(Array.isArray(v)){const u=(i.j==='sekali'?Math.min(t,i.d):T%i.d)/i.d;let h=v[0][1];for(const [f,n] of v)if(u>=f)h=n;v=h}return {sikap:v,...(i.lj?{laju:i.lj}:{})}}
-function draw(){const i=INFO[cur],kl=i.b||cur,SS=sikapKini(i);pgA=i.b?2:pg;Object.values(G).forEach(o=>o.visible=false);pasang();
+function draw(){const i=INFO[cur],kl=i.b||cur,SS=sikapKini(i);window.__kini={kl,w:i.j==='sekali'?Math.min(t,i.d):T,j:i.j,m:!!i.m};pgA=i.b?2:pg;Object.values(G).forEach(o=>o.visible=false);pasang();
   const L=bd===2?[[tokoh(look,0),-.85],[tokoh(look,1),.85]]:[[tokoh(look,bd),0]];
   for(const [o,ox] of L){g=o;
   // siklus maju: tokoh benar-benar berjalan lewat putC3 + st.siklus (fase dari jarak tempuh), pada kecepatan asli klip
@@ -121,7 +121,7 @@ function draw(){const i=INFO[cur],kl=i.b||cur,SS=sikapKini(i);pgA=i.b?2:pg;Objec
   if(jr){const o=L[L.length-1][0],hp=new THREE.Vector3();o.updateMatrixWorld(true);const tg=jr===2,dy=tg?0:.12,dk=tg?.62:2.1;(tg?o.userData.c3.arms[0].hand:o.userData.c3.head).getWorldPosition(hp);hx+=(hp.x-hx)*.25;hy+=(hp.y+dy-hy)*.25;hz+=(hp.z-hz)*.25;if(T<.05){hx=hp.x;hy=hp.y+dy;hz=hp.z}
     cam.position.set(hx+Math.sin(az)*dk,hy+.05,hz+Math.cos(az)*dk);cam.lookAt(hx,hy,hz)}   // dekat wajah: kamera mengikuti kepala tokoh berbadan baru
   else{const d=bd===2?6.2:5.2;cam.position.set(cx+Math.sin(az)*d,1.35,cz+Math.cos(az)*d);cam.lookAt(cx,.62,cz);}
-  const w=canvas.clientWidth,h=canvas.clientHeight;if(canvas.width!==Math.round(w*R.getPixelRatio()))R.setSize(w,h,false);if(!window.__tanpaRender)R.render(S,cam)}
+  const w=canvas.clientWidth,h=canvas.clientHeight;if(canvas.width!==Math.round(w*R.getPixelRatio()))R.setSize(w,h,false);if(window.__sebelumRender)window.__sebelumRender();if(!window.__tanpaRender)R.render(S,cam)}
 const playB=document.getElementById('play'),scrub=document.getElementById('scrub'),tt=document.getElementById('tt');
 playB.onclick=()=>{playing=!playing;playB.setAttribute('aria-pressed',playing);playB.textContent=playing?'⏸ Jeda':'▶ Putar'};
 scrub.oninput=()=>{t=T=scrub.value/1000*total()};

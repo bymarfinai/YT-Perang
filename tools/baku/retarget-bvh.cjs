@@ -46,7 +46,7 @@ const { chromium } = require('playwright'); const fs = require('fs'); const [GLB
     const urut = Object.keys(MAP).sort((a, b) => { const d = o => { let n = 0; for (let x = bones[o]; x; x = x.parent) n++; return n; }; return d(a) - d(b); });
     const out = []; const step = Math.round(1 / 30 / dt) || 4; let p0 = null;
     for (let k = 0; k < FN; k++) { const f = Math.min(nF - 1, (F0 + k) * step), Wb = pose(f);
-      for (const t of urut) { const r = rest[t]; if (!r) continue; const bn = bones[t], qb = Ry.clone().multiply(Wb[MAP[t]].q).multiply(Ryi), qwt = qb.multiply(r.qa).multiply(r.qw);
+      for (const t of urut) { const r = rest[t]; if (!r) continue; const bn = bones[t], qb = Ry.clone().multiply(Wb[MAP[t]].q), qwt = qb.multiply(r.qa).multiply(r.qw);
         const pq = wq(bn.parent); bn.quaternion.copy(pq.invert().multiply(qwt)); bn.updateMatrixWorld(true); }
       const hp = Wb.Hips.p.clone().applyQuaternion(Ry); const pw = new T.Vector3(hp.x * skB * sk / sk, (hp.y - y0) * skB, hp.z * skB); if (!p0) p0 = pw.clone();
       const target = new T.Vector3(pw.x - p0.x, pw.y, pw.z - p0.z); bones.Hips.parent.updateMatrixWorld(true); const loc = bones.Hips.parent.worldToLocal(target.clone()); bones.Hips.position.copy(loc); M.updateMatrixWorld(true);
