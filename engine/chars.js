@@ -115,12 +115,13 @@
     },
     fbA: {     // footballer 1969, white kit with blue trim (generic, no badges)
       coat: ['#f4f2ec', '#d2cec2'], coatLen: 400, hat: null, belt: null, boots: ['#1e1e1e', '#0c0c0c'], pockets: false, glasses: false, scarf: null, buttons: null, strap: null,
-      celana: { warna: ['#2f62b8', '#1f4486'], pendek: true, kaus: '#f4f2ec', strip: '#f4f2ec' }, lenganPendek: true, tangan: '#f6f3ec', trim: '#2f62b8', kit: ['kerah'],
+      celana: { warna: ['#2f62b8', '#1f4486'], pendek: true, kaus: '#f4f2ec', strip: '#f4f2ec' }, pinggul: 398, lenganPendek: true, tangan: '#f6f3ec', trim: '#2f62b8', kit: ['kerah'],
     },
     fbB: {     // footballer 1969, blue kit (generic, no badges)
       coat: ['#2f62b8', '#1f4486'], coatLen: 400, hat: null, belt: null, boots: ['#1e1e1e', '#0c0c0c'], pockets: false, glasses: false, scarf: null, buttons: null, strap: null,
-      celana: { warna: ['#f4f2ec', '#d2cec2'], pendek: true, kaus: '#2f62b8', strip: '#f4f2ec' }, lenganPendek: true, tangan: '#f6f3ec', trim: '#f4f2ec', kit: ['kerah'],
+      celana: { warna: ['#f4f2ec', '#d2cec2'], pendek: true, kaus: '#2f62b8', strip: '#f4f2ec' }, pinggul: 398, lenganPendek: true, tangan: '#f6f3ec', trim: '#f4f2ec', kit: ['kerah'],
     },
+    // pemain bola/kiper/wasit: pinggul 398 (TOKOH_V2) → tungkai 195 px (dulu 221,5 = kaki egrang); kaus dimasukkan ke celana
     // ---- badan bercelana (kaki berisi; tampil hanya dengan TOKOH_V2, tanpa itu = kaki garis seperti tokoh lain) ----
     infantri: { // prajurit infanteri generik: helm baja, jaket lapangan pendek + celana (tanpa lambang)
       coat: ['#6a7350', '#4e563a'], coatLen: 450, hat: 'm1', hatC: ['#5a6246', '#3e4430'], strap: '#3a2f26', belt: '#2b2622', boots: ['#2c2622', '#141110'], pockets: true, glasses: false, scarf: null,
@@ -132,11 +133,11 @@
     },
     kiper: {   // penjaga gawang: kaus hijau, celana pendek hitam (tanpa lambang)
       coat: ['#3f8a52', '#2c653a'], coatLen: 400, hat: null, belt: null, boots: ['#1e1e1e', '#0c0c0c'], pockets: false, glasses: false, scarf: null, buttons: null, strap: null,
-      celana: { warna: ['#26262a', '#141416'], pendek: true, kaus: '#3f8a52', strip: '#e8e2d2' }, sarung: '#e8e2d2', trim: '#26262a', kit: ['kerah'],
+      celana: { warna: ['#26262a', '#141416'], pendek: true, kaus: '#3f8a52', strip: '#e8e2d2' }, pinggul: 398, sarung: '#e8e2d2', trim: '#26262a', kit: ['kerah'],
     },
     wasit: {   // wasit: kemeja hitam, celana pendek hitam, kaus kaki putih
       coat: ['#2a2a2e', '#18181b'], coatLen: 410, hat: null, belt: null, boots: ['#1e1e1e', '#0c0c0c'], pockets: true, glasses: false, scarf: null, buttons: null, strap: null,
-      celana: { warna: ['#2a2a2e', '#18181b'], pendek: true, kaus: '#f4f2ec', strip: '#f4f2ec' }, lenganPendek: true, tangan: '#f6f3ec', trim: '#f4f2ec', kit: ['kerah'],
+      celana: { warna: ['#2a2a2e', '#18181b'], pendek: true, kaus: '#f4f2ec', strip: '#f4f2ec' }, pinggul: 398, lenganPendek: true, tangan: '#f6f3ec', trim: '#f4f2ec', kit: ['kerah'],
     },
     farmer: {  // 1930s farmer: wide-brim hat, checked shirt
       coat: ['#9c4a3a', '#7a3a2c'], coatLen: 520, hat: 'sunhat', hatC: ['#b89a62', '#8f7448'], stripes: '#6e2a22',

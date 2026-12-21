@@ -82,7 +82,7 @@
     //   - pinggang menekuk: bagian atas mantel ikut dada, bagian bawah ikut panggul
     //   - sepatu membulat
     const V2 = opts.v2 ?? !!root.TOKOH_V2;
-    const S = hMeters / 840, HEM = L.coatLen, HIP = V2 && L.celana && L.belt ? Math.min(HEM - 12, SHY + 167) : HEM - 12 - (V2 ? Math.round((HEM - SHY) * .3) : 0);   // jaket bersabuk + celana: panggul tepat di garis sabuk
+    const S = hMeters / 840, HEM = L.coatLen, HIP = V2 && L.pinggul ? L.pinggul : V2 && L.celana && L.belt ? Math.min(HEM - 12, SHY + 167) : HEM - 12 - (V2 ? Math.round((HEM - SHY) * .3) : 0);   // L.pinggul (TOKOH_V2): tinggi panggul ditetapkan → atur panjang tungkai   // jaket bersabuk + celana: panggul tepat di garis sabuk
     const yUp = py => GY - py;                                     // card y (down) → px up from ground
     const grad = new THREE.DataTexture(new Uint8Array([140, 140, 140, 255, 255, 255, 255, 255]), 2, 1, THREE.RGBAFormat);
     grad.needsUpdate = true; grad.minFilter = grad.magFilter = THREE.NearestFilter;

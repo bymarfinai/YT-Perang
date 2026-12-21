@@ -11,7 +11,7 @@ const URUT = ['paha', 'lutut', 'betis', 'kaki', 'jari'];
 async function bangun(jenis) {
   await ba.session.reset({});
   const PENDEK = jenis === 'pendek';
-  const L = PENDEK ? 221.5 : 182.5, A = -2 * L, Z0 = A - 26 * 1.14;   // panjang tungkai = legLen engine (infantri 182.5; pemain bola/kiper 221.5, wasit 218); A = pergelangan, Z0 = dasar sol
+  const L = PENDEK ? 195 : 182.5, A = -2 * L, Z0 = A - 26 * 1.14;   // panjang tungkai = legLen engine (infantri 182.5; pemain bola/kiper/wasit 195 lewat L.pinggul); A = pergelangan, Z0 = dasar sol
   const mat = (n, c) => { const m = D.materials.get(n) || D.materials.new(n); m.diffuse_color = c; return m; };
   const aktif = o => { bpy.ops.object.select_all({action: 'DESELECT'}); o.select_set(true); C.view_layer.objects.active = o; };
   const mC = mat('Celana', PENDEK ? [0.18, 0.38, 0.72, 1] : [0.36, 0.39, 0.27, 1]), mS = mat('Sepatu', [0.1, 0.09, 0.08, 1]), mSol = mat('Sol', [0.05, 0.05, 0.05, 1]);
@@ -37,8 +37,8 @@ async function bangun(jenis) {
   } else {
     // kaki telanjang berotot: paha → lutut → betis menonjol ke belakang (+y) → pergelangan ramping; ujung terselip ke sepatu
     ob = rantai('Kaki', [
-      [0, 0, 14, 26, 25], [0, 0, -.25 * L, 24.5, 24], [0, -1, -.68 * L, 20.5, 20], [0, -2, -L + 24, 18, 18], [0, -3, -L, 18, 19],
-      [0, 1, -L - .11 * L, 18.5, 20], [0, 6, -L - .26 * L, 20.5, 23.5], [0, 4, -L - .44 * L, 18, 19.5], [0, 2, -L - .66 * L, 15, 15.5], [0, 0, -L - .82 * L, 13, 13], [0, 0, -L - .96 * L, 12.5, 12.5]]);
+      [0, 0, 14, 28.5, 27.5], [0, 0, -.25 * L, 28, 27.5], [0, -1, -.62 * L, 24, 23.5], [0, -2, -L + 26, 20.5, 20.5], [0, -3, -L, 19.5, 20.5],   // paha atlet tebal
+      [0, 1, -L - .11 * L, 20, 21.5], [0, 6, -L - .27 * L, 22.5, 25.5], [0, 4, -L - .45 * L, 19.5, 21], [0, 2, -L - .66 * L, 16, 16.5], [0, 0, -L - .82 * L, 13.8, 13.8], [0, 0, -L - .96 * L, 13.2, 13.2]]);   // betis berotot
     // kaus kaki: tepi atas + manset tebal, dua setrip, pelindung tulang kering (tonjolan depan); batas warna = potongan lurus
     ZK = -L - .44 * L; const zc = -L - .72 * L, cuff = [ZK - 13, ZK], strip = [[ZK - 9, ZK - 5], [ZK - 18, ZK - 14]];
     bisect(ob, [ZK, ZK + .8, cuff[0], ...strip.flat()]);
@@ -120,7 +120,7 @@ async function bangun(jenis) {
   } else {
     // celana pendek: pipa melebar ke bawah (tebal 2.5 px), kelim & setrip samping sewarna Strip; kaku ke paha seperti versi prosedural
     const pj = L * .5, mSt = D.materials.get('Strip');
-    bpy.ops.mesh.primitive_cone_add({vertices: 48, radius1: 35, radius2: 29.5, depth: pj + 16, end_fill_type: 'NOTHING', location: [0, 0, 16 / 2 - pj / 2]}); const cp = C.active_object; cp.name = 'Celana';
+    bpy.ops.mesh.primitive_cone_add({vertices: 48, radius1: 38, radius2: 33, depth: pj + 16, end_fill_type: 'NOTHING', location: [0, 0, 16 / 2 - pj / 2]}); const cp = C.active_object; cp.name = 'Celana';
     const so = cp.modifiers.new('Tebal', 'SOLIDIFY'); so.thickness = 2.5; so.offset = -1; so.use_rim = true; aktif(cp); bpy.ops.object.modifier_apply({modifier: 'Tebal'});
     const bv = cp.modifiers.new('Bev', 'BEVEL'); bv.width = .8; bv.segments = 2; bv.limit_method = 'ANGLE'; bpy.ops.object.modifier_apply({modifier: 'Bev'});
     bisect(cp, [-pj + 7]); cp.data.materials.append(mC); cp.data.materials.append(mSt);
