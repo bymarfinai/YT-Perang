@@ -93,7 +93,13 @@ export function buildEpisode(slug) {
   if (/KAKI_BLENDER\s*=\s*(1|true)/.test(storyTeks)) { const g = glb === 'null' ? {} : JSON.parse(glb);
     for (const [k, f] of [['kaki_panjang', 'assets/kaki/kaki-panjang.glb'], ['kaki_pendek', 'assets/kaki/kaki-pendek.glb']]) if (fs.existsSync(path.join(ROOT, f))) g[k] = fs.readFileSync(path.join(ROOT, f)).toString('base64');
     glb = JSON.stringify(g); }
+  // TOKOH_V3 (Opa): badan Blender ber-rig + data mocap utuh (assets/gerak/v3) untuk klip yang namanya tertulis harfiah di story.js
+  let v3 = '';
+  if (/TOKOH_V3\s*=\s*(1|true)/.test(storyTeks)) { const g = glb === 'null' ? {} : JSON.parse(glb); g.opa_badan = fs.readFileSync(path.join(ROOT, 'assets/tokoh/opa-badan.glb')).toString('base64'); glb = JSON.stringify(g);
+    const d3 = path.join(ROOT, 'assets/gerak/v3'), V = {}; if (fs.existsSync(d3)) for (const f of fs.readdirSync(d3)) { const n = f.slice(0, -5); if (f.endsWith('.json') && new RegExp(`['"\`]${n}<?['"\`]`).test(storyTeks)) V[n] = JSON.parse(fs.readFileSync(path.join(d3, f), 'utf8')); }
+    v3 = `<script>window.GERAK_V3=${JSON.stringify(V)};</script>`; }
   const gltf = glb === 'null' ? '' : fs.readFileSync(path.join(ROOT, 'engine', 'three-gltf.iife.min.js'), 'utf8');
+  if (v3) html = html.replace('</head>', () => v3 + '</head>');
   html = html.replace('__GLTF__', () => gltf).replace('__GLB__', () => glb);
   html = html.replace('__STYLE__', () => style);
   html = html.replace('__GERAK__', () => gerakLib(storyTeks));
