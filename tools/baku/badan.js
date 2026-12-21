@@ -121,6 +121,12 @@ bpy.ops.mesh.primitive_cube_add({size: 1, location: [0, depan(0, 402, 3) - 7, 40
 for (const [x, z, b] of [[-27, 505, 'dada'], [27, 505, 'dada'], [-28, 452, 'perut'], [28, 452, 'perut'], [-30, 365, 'pinggul'], [30, 365, 'pinggul']]) bola([x, depan(x, z, 1), z], [5.5, 3, 5.5], mEmas, b);   // kancing ganda
 for (const [o, b] of det) kaku(o, b);
 
+// ---------- 4. nama tulang standar Mixamo (supaya klip Mixamo / BVH / mocap lain langsung cocok) ----------
+const MIXAMO = {pinggul: 'Hips', perut: 'Spine', dada: 'Spine1', leher: 'Neck', kepala: 'Head'};
+for (const [k, s] of [['L', 'Left'], ['R', 'Right']]) Object.assign(MIXAMO, {['selangka.' + k]: s + 'Shoulder', ['lenganAtas.' + k]: s + 'Arm', ['lenganBawah.' + k]: s + 'ForeArm', ['tangan.' + k]: s + 'Hand',
+  ['paha.' + k]: s + 'UpLeg', ['betis.' + k]: s + 'Leg', ['kaki.' + k]: s + 'Foot', ['jari.' + k]: s + 'ToeBase'});
+for (const o of Array.from(D.objects)) if (o.type === 'MESH') for (const g of Array.from(o.vertex_groups)) if (MIXAMO[g.name]) g.name = MIXAMO[g.name];
+for (const b of Array.from(ad.bones)) if (MIXAMO[b.name]) b.name = MIXAMO[b.name];
 await ba.session.save({path: OUT + 'opa-badan.blend'});
 const ex = await ba.export.glb({path: OUT + 'opa-badan.glb', objects: ['Badan', 'Kepala', 'Celana', 'Mantel', 'Rok', 'Bot', ...det.map(d => d[0].name), 'Rig']});
-return {badan: bm.vertices.length, celana: celana.data.vertices.length, mantel: mantel.data.vertices.length, rok: rok.data.vertices.length, tulang: TUL.length, tris: ex.triangles, detail: det.map(d => d[0].name)};
+return {badan: bm.vertices.length, celana: celana.data.vertices.length, mantel: mantel.data.vertices.length, rok: rok.data.vertices.length, tulang: Array.from(ad.bones).map(b => b.name).join(' '), tris: ex.triangles, detail: det.map(d => d[0].name)};
