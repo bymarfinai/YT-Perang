@@ -153,9 +153,9 @@
           const pa = [[37, 10], [36, -legLen * .22], [31, -legLen * .55], [25.5, -legLen * .85], [24, -legLen]], rk = rDi(pa, -legLen * .52) * .97;   // paha: tebal di atas, menyempit ke lutut
           P(th, bentukKaki(pa), c1, 0, 0, 0, 3); P(sh, new THREE.SphereGeometry(25.5, 14, 10).scale(1, 1, 1.08).translate(0, 0, 3), c1, 0, 0, 0, 0);   // lutut
           P(sh, bentukKaki([[24.5, 6], [27.5, -legLen * .25], [22.5, -legLen * .6], [20.5, -(legLen - 32)]], .94, [-legLen * .27, .2, legLen * .22]), c1, 0, 0, 0, 3);   // pipa celana betis
-          P(th, new THREE.BoxGeometry(9, 46, 34).translate(k * (rk + .5), -legLen * .52, 2), c1, 0, 0, 0, 2);                                     // kantong kargo + tutup + kancing
-          P(th, new THREE.BoxGeometry(11, 15, 37).translate(k * (rk + 1), -legLen * .52 + 20, 2), c2, 0, 0, 0, 0); P(th, new THREE.SphereGeometry(3.2, 8, 6), '#b9a46a', k * (rk + 7), -legLen * .52 + 15, 2, 0);
-          P(sh, new THREE.BoxGeometry(30, 26, 6).translate(0, -4, 20), c2, 0, 0, 0, 0);                                                           // tambalan lutut
+          if (!CEL.polos) P(th, new THREE.BoxGeometry(9, 46, 34).translate(k * (rk + .5), -legLen * .52, 2), c1, 0, 0, 0, 2);                                     // kantong kargo + tutup + kancing
+          if (!CEL.polos) { P(th, new THREE.BoxGeometry(11, 15, 37).translate(k * (rk + 1), -legLen * .52 + 20, 2), c2, 0, 0, 0, 0); P(th, new THREE.SphereGeometry(3.2, 8, 6), '#b9a46a', k * (rk + 7), -legLen * .52 + 15, 2, 0);
+          P(sh, new THREE.BoxGeometry(30, 26, 6).translate(0, -4, 20), c2, 0, 0, 0, 0); }   // celana polos (Opa): tanpa kantong kargo & tambalan                                                           // tambalan lutut
           P(sh, new THREE.TorusGeometry(21, 6.5, 8, 18).rotateX(Math.PI / 2).translate(0, -legLen + 40, 0), c1, 0, 0, 0, 2);                      // celana digelembungkan di atas sepatu
         }
       } else { P(th, cap(6, legLen), INK, 0, 0, 0, 0); P(sh, cap(6, legLen), INK, 0, 0, 0, 0); }
@@ -853,7 +853,7 @@
       l.th.matrixWorld.decompose(p, q1, s); l.sh.matrixWorld.decompose(p, q2, s); q1.slerp(q2, .5); return mA.compose(p, q1, s); };
     const lama = []; C.legs.forEach(l => [l.th, l.sh, l.ft].forEach(n => n.children.forEach(m => { if (m.isMesh) lama.push(m); })));
     const kaki = C.legs.map((l, li) => { const r = klon(gltf.scene), B = {}; r.position.copy(l.th.position); if (l.th.position.x > 0) r.scale.x = -1;
-      r.traverse(o => { if (o.isBone) B[o.name] = o; if (o.isSkinnedMesh) { o.material = MAP[o.material.name] || o.material; o.frustumCulled = false; o.castShadow = true; o.userData.part = 'kaki'; o.userData.kakiIdx = li;
+      r.traverse(o => { if (o.isBone) B[o.name] = o; if (o.isSkinnedMesh && CEL.polos && /^(Kantong|Tutup|Kancing|Tambalan)/.test(o.name)) { o.visible = false; return; } if (o.isSkinnedMesh) { o.material = MAP[o.material.name] || o.material; o.frustumCulled = false; o.castShadow = true; o.userData.part = 'kaki'; o.userData.kakiIdx = li;
         const h = new THREE.SkinnedMesh(o.geometry, ink); h.bind(o.skeleton, o.bindMatrix); h.frustumCulled = false; o.parent.add(h); } });
       C.hip.add(r); return { l, r, B, rest: {} }; });
     // pose istirahat: sendi tokoh nol ↔ tulang glTF apa adanya

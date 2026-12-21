@@ -185,6 +185,8 @@
       boots: ['#2e2a27', '#151312'], pockets: false,
     },
   };
+  // prototipe Opa baru (TOKOH_V2): Opa yang sama, kaki garis diganti celana panjang polos + bot (tanpa kantong kargo). Belum dipakai episode.
+  LOOKS.hostBaru = Object.assign({}, LOOKS.host, { celana: { warna: ['#283a63', '#1c2a4a'], polos: true } });
 
   function outline(g, lw = 7) { g.lineJoin = 'round'; g.lineCap = 'round'; g.strokeStyle = INK; g.lineWidth = lw; g.stroke(); }
   // two-tone cel fill: base shadow colour, lit area = everything left of a slanted cut (light from upper-left)
