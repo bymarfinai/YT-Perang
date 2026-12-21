@@ -85,7 +85,7 @@ for (const x of rok.data.vertices) x.select = false; for (const x of rok.data.ed
 for (const f of rok.data.polygons) f.select = Math.abs(Math.atan2(f.center.x, -(f.center.y + 5))) < .075 && f.center.z < 380;
 bpy.ops.object.mode_set({mode: 'EDIT'}); bpy.ops.mesh.select_mode({type: 'FACE'}); bpy.ops.mesh.delete({type: 'FACE'}); bpy.ops.object.mode_set({mode: 'OBJECT'});
 rok.data.materials.append(mMantel); { const so = rok.modifiers.new('Tebal', 'SOLIDIFY'); so.thickness = 2; terap(rok, 'Tebal'); } rok.data.shade_smooth();
-{ const G = ikat(rok, false); for (const x of rok.data.vertices) { const t = sm((392 - x.co.z) / 150), sisi = x.co.x < 0 ? 'R' : 'L', w = .75 * t * sm(Math.abs(x.co.x) / 70 + .3);
+{ const G = ikat(rok, false); for (const x of rok.data.vertices) { const t = sm((392 - x.co.z) / 150), sisi = x.co.x < 0 ? 'R' : 'L', w = .55 * t * sm(Math.abs(x.co.x) / 80 + .2);   // rok ikut paha secukupnya (tendangan tinggi: panel tidak terlipat tajam)
   tulis(G, x.index, {pinggul: 1 - w, ['paha.' + sisi]: w}); } }
 
 // bot: loft irisan melintang (sama dengan kaki3.js, leher rendah karena celana menutup)
@@ -125,7 +125,7 @@ torus([0, 0, 568], 40, 11, [1, .95, 1], mSyal, 'leher');
   for (let r = 0; r < Z.length - 1; r++) for (let c = 0; c < X.length - 1; c++) { const a = r * X.length + c; fc.push([a, a + 1, a + 1 + X.length, a + X.length]); }
   const me = D.meshes.new('SyalM'); me.from_pydata(vt, [], fc); me.update(); const o = D.objects.new('Syal', me); C.scene.collection.objects.link(o);
   const so = o.modifiers.new('Tebal', 'SOLIDIFY'); so.thickness = 2.5; terap(o, 'Tebal'); me.materials.append(mSyal); me.materials.append(mMerah);
-  for (const f of me.polygons) { const z = f.center.z; f.material_index = (z > 418 && z < 428) || (z > 434 && z < 444) ? 1 : 0; } me.shade_smooth(); det.push([o, 'dada']); }
+  for (const f of me.polygons) { const z = f.center.z; f.material_index = (z > 418 && z < 428) || (z > 434 && z < 444) ? 1 : 0; } me.shade_smooth(); det.push([o, co => co.z > 480 ? {dada: 1} : {dada: 1 - sm((480 - co.z) / 70), perut: sm((480 - co.z) / 70)}]); }   // syal menempel dada lalu perut
 // pita tanda jasa: 2 × 3 batang warna polos di dada kiri (tanpa lambang)
 ['#c0302f', '#f2efe8', '#2f7a4a', '#e3bf55', '#2c5aa0', '#c0302f'].forEach((hex, i) => { const x = 42 + (i % 3) * 12.5, z = 526 - Math.floor(i / 3) * 9.5, c = [1, 3, 5].map(k => parseInt(hex.slice(k, k + 2), 16) / 255);
   bpy.ops.mesh.primitive_cube_add({size: 1, location: [x, depan(x, z, 1.6), z]}); const o = C.active_object; o.name = 'Pita' + i; o.scale = [11.5, 3, 8]; bpy.ops.object.transform_apply({scale: true});
@@ -144,10 +144,11 @@ for (const s of [-1, 1]) for (let i = 0; i < 9; i++) { const a = (-70 + i * 17.5
   bpy.ops.mesh.primitive_cylinder_add({radius: 2.4, depth: 13, vertices: 8, location: [x, y, SHZ + 3]}); pasang(C.active_object, mEmas, 'selangka.' + (s < 0 ? 'R' : 'L')); }
 for (const s of [-1, 1]) { bola([s * 92, 0, SHZ + 13], [32, 24, 9], mEmas, 'selangka.' + (s < 0 ? 'R' : 'L'));
   torus([s * (AX + 16), -4, 332], 21, 4.5, [1, 1, 1], mMerah, 'lenganBawah.' + (s < 0 ? 'R' : 'L')); }
-torus([0, -5, 402], 96, 5.5, [1, .82, 1], mSabuk, 'perut');
-bpy.ops.mesh.primitive_cube_add({size: 1, location: [0, depan(0, 402, 3) - 7, 402]}); { const o = C.active_object; o.scale = [24, 4, 18]; bpy.ops.object.transform_apply({scale: true}); pasang(o, mEmas, 'perut'); }
+const SABUK = () => ({pinggul: .5, perut: .5});   // sabuk ikut dua tulang seperti mantel di bawahnya (tidak lepas saat badan memuntir)
+torus([0, -5, 402], 96, 5.5, [1, .82, 1], mSabuk, SABUK);
+bpy.ops.mesh.primitive_cube_add({size: 1, location: [0, depan(0, 402, 3) - 7, 402]}); { const o = C.active_object; o.scale = [24, 4, 18]; bpy.ops.object.transform_apply({scale: true}); pasang(o, mEmas, SABUK); }
 for (const [x, z, b] of [[-27, 505, 'dada'], [27, 505, 'dada'], [-28, 452, 'perut'], [28, 452, 'perut'], [-30, 365, 'pinggul'], [30, 365, 'pinggul']]) bola([x, depan(x, z, 1), z], [5.5, 3, 5.5], mEmas, b);   // kancing ganda
-for (const [o, b] of det) kaku(o, b);
+for (const [o, b] of det) { if (typeof b !== 'function') { kaku(o, b); continue; } const G = ikat(o, false); for (const x of o.data.vertices) tulis(G, x.index, b(x.co)); }
 
 // ---------- 4. nama tulang standar Mixamo (supaya klip Mixamo / BVH / mocap lain langsung cocok) ----------
 const MIXAMO = {pinggul: 'Hips', perut: 'Spine', dada: 'Spine1', leher: 'Neck', kepala: 'Head'};
