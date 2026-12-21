@@ -1,12 +1,13 @@
 // Uji retarget BVH CMU utuh ke rangka Opa v3 (nama tulang Mixamo) + kepala Opa dari engine; render frame PNG.
 //   node tools/baku/retarget-bvh.cjs assets/tokoh/opa-badan.glb <file.bvh> <frameAwal@30fps> <jumlah> <prefix-png> [azimut]
 // BVH mentah CMU tidak disimpan di repo (unduh dari mirror cmu-mocap). Butuh dist/gerak-mocap.html (node tools/cozyclay/galeri-mocap.mjs).
+// argumen ke-7 '1' = kamera dekat kaki; LAMA=1 = perilaku lama (arah tulang telapak disamakan, tanpa penapak) untuk perbandingan.
 // node retarget.cjs <glb> <bvh> <frameAwal30> <jumlah30> <out-prefix> [az]
-const { chromium } = require('playwright'); const fs = require('fs'); const [GLB, BVH, F0, FN, OUT, AZ = '1.5708'] = process.argv.slice(2);
+const { chromium } = require('playwright'); const fs = require('fs'); const [GLB, BVH, F0, FN, OUT, AZ = '1.5708', DK = ''] = process.argv.slice(2);
 (async () => { const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] }); const p = await b.newPage(); p.on('pageerror', e => console.log('ERR', e.message)); p.on('console', m => { if (!/GL Driver/.test(m.text())) console.log(m.text()); });
   await p.goto('file:///home/user/YT-Perang/dist/gerak-mocap.html'); await p.waitForTimeout(800); await p.addScriptTag({ path: '/home/user/YT-Perang/engine/three-gltf.iife.min.js' });
   await p.selectOption('#bd', '1'); await p.selectOption('#look', 'host'); await p.waitForTimeout(600);
-  const res = await p.evaluate(async ({ glb, bvh, F0, FN, AZ }) => { const T = __T, R = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); R.outputColorSpace = T.SRGBColorSpace; R.setPixelRatio(1.5); R.setSize(260, 400);
+  const res = await p.evaluate(async ({ glb, bvh, F0, FN, AZ, DEKAT, LAMA }) => { const T = __T, R = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); R.outputColorSpace = T.SRGBColorSpace; R.setPixelRatio(1.5); R.setSize(260, 400);
     // --- BVH ---
     const tok = bvh.split(/\s+/).filter(Boolean); let i = 0; const J = [];
     const parse = par => { const kind = tok[i++]; const name = kind === 'End' ? (tok[i++], par.name + '_end') : tok[i++]; i++; const j = { name, par, off: null, ch: [], kids: [] }; J.push(j); if (par) par.kids.push(j);
@@ -37,7 +38,8 @@ const { chromium } = require('playwright'); const fs = require('fs'); const [GLB
     const ANAK = { Hips: 'Spine', Spine: 'Spine1', Spine1: 'Neck', Neck: 'Head' }; for (const s of ['Left', 'Right']) Object.assign(ANAK, { [s + 'Shoulder']: s + 'Arm', [s + 'Arm']: s + 'ForeArm', [s + 'ForeArm']: s + 'Hand', [s + 'UpLeg']: s + 'Leg', [s + 'Leg']: s + 'Foot', [s + 'Foot']: s + 'ToeBase' });
     const wp = o => o.getWorldPosition(new T.Vector3()), wq = o => o.getWorldQuaternion(new T.Quaternion());
     const rest = {}; for (const t in MAP) { const bn = bones[t], bj = MAP[t]; if (!bn || !restB[bj]) continue; let qa = new T.Quaternion();
-      if (ANAK[t] && bones[ANAK[t]] && restB[ANAK[t]]) { const dt = wp(bones[ANAK[t]]).sub(wp(bn)).normalize(), db = restB[ANAK[t]].clone().sub(restB[bj]).applyQuaternion(Ry).normalize(); qa.setFromUnitVectors(dt, db); }
+      if (ANAK[t] && bones[ANAK[t]] && restB[ANAK[t]] && (LAMA || !/Foot|ToeBase/.test(t))) {   // telapak: dua pose istirahat sama-sama menapak rata → jangan samakan arah tulang (CMU 14° vs Opa 42° ke bawah)
+ const dt = wp(bones[ANAK[t]]).sub(wp(bn)).normalize(), db = restB[ANAK[t]].clone().sub(restB[bj]).applyQuaternion(Ry).normalize(); qa.setFromUnitVectors(dt, db); }
       rest[t] = { qa, qw: wq(bn) }; }
     const hipT = wp(bones.Hips).y, hipB = restB.Hips.y - Math.min(...Object.values(restB).map(v => v.y)), skB = hipT / hipB;
     let y0 = 1e9; for (let f = 0; f < nF; f += 8) { const Wf = pose(f); for (const n in Wf) y0 = Math.min(y0, Wf[n].p.y); }   // lantai klip = titik terendah sepanjang klip
@@ -48,7 +50,16 @@ const { chromium } = require('playwright'); const fs = require('fs'); const [GLB
         const pq = wq(bn.parent); bn.quaternion.copy(pq.invert().multiply(qwt)); bn.updateMatrixWorld(true); }
       const hp = Wb.Hips.p.clone().applyQuaternion(Ry); const pw = new T.Vector3(hp.x * skB * sk / sk, (hp.y - y0) * skB, hp.z * skB); if (!p0) p0 = pw.clone();
       const target = new T.Vector3(pw.x - p0.x, pw.y, pw.z - p0.z); bones.Hips.parent.updateMatrixWorld(true); const loc = bones.Hips.parent.worldToLocal(target.clone()); bones.Hips.position.copy(loc); M.updateMatrixWorld(true);
-      const hw = wp(bones.Hips); const cam = new T.PerspectiveCamera(30, 260 / 400, .01, 60), az = +AZ; cam.position.set(hw.x + Math.sin(az) * 5.2, .95, hw.z + Math.cos(az) * 5.2); cam.lookAt(hw.x, .85, hw.z);
+      // penapak: telapak & jari yang dekat tanah diputar sejajar permukaan (normal tanah; tanah datar → rata), lalu badan diangkat bila ada yang tembus
+      if (!LAMA) { const N = window.__normalTanah || new T.Vector3(0, 1, 0), tinggiTanah = () => 0, SOL = 29.6 * sk;
+      for (const s of ['Left', 'Right']) for (const t of [s + 'Foot', s + 'ToeBase']) { const bn = bones[t]; if (!bn) continue;
+        const q = wq(bn), up = new T.Vector3(0, 1, 0).applyQuaternion(q.clone().multiply(rest[t].qw.clone().invert())), ank = wp(bones[s + 'Foot']), ball = wp(bones[s + 'ToeBase']);
+        const h = (t.endsWith('Foot') ? Math.min(ank.y - SOL, ball.y) : ball.y) - tinggiTanah(), w = 1 - Math.min(1, Math.max(0, h / (40 * sk)));
+        if (w <= 0) continue; const fix = new T.Quaternion().setFromUnitVectors(up.normalize(), N), qn = new T.Quaternion().slerp(fix, w).multiply(q);
+        bn.quaternion.copy(wq(bn.parent).invert().multiply(qn)); bn.updateMatrixWorld(true); }
+      M.updateMatrixWorld(true); { let mn = 1e9; const v = new T.Vector3(); M.traverse(o => { if (o.isSkinnedMesh && o.visible && /^Bot/.test(o.name)) { o.skeleton.update(); const pa = o.geometry.attributes.position; for (let i = 0; i < pa.count; i += 2) { o.getVertexPosition(i, v); o.localToWorld(v); mn = Math.min(mn, v.y); } } });
+        if (mn < 0) { const hp2 = wp(bones.Hips); hp2.y -= mn; bones.Hips.position.copy(bones.Hips.parent.worldToLocal(hp2)); M.updateMatrixWorld(true); } } }
+      const hw = wp(bones.Hips); const cam = new T.PerspectiveCamera(30, 260 / 400, .01, 60), az = +AZ; if (DEKAT) { cam.position.set(hw.x + Math.sin(az) * 2.2, .18, hw.z + Math.cos(az) * 2.2); cam.lookAt(hw.x, .14, hw.z); } else { cam.position.set(hw.x + Math.sin(az) * 5.2, .95, hw.z + Math.cos(az) * 5.2); cam.lookAt(hw.x, .85, hw.z); }
       grid.position.set(Math.round(hw.x * 2) / 2, .002, Math.round(hw.z * 2) / 2); R.render(S, cam); out.push(R.domElement.toDataURL()); }
-    return { out, hadap, skB, nF, dt }; }, { glb: fs.readFileSync(GLB).toString('base64'), bvh: fs.readFileSync(BVH, 'utf8'), F0: +F0, FN: +FN, AZ });
+    return { out, hadap, skB, nF, dt }; }, { glb: fs.readFileSync(GLB).toString('base64'), bvh: fs.readFileSync(BVH, 'utf8'), F0: +F0, FN: +FN, AZ, DEKAT: !!DK, LAMA: !!process.env.LAMA });
   res.out.forEach((u, k) => fs.writeFileSync(`${OUT}_${String(k).padStart(2, '0')}.png`, Buffer.from(u.split(',')[1], 'base64'))); console.log(JSON.stringify({ hadap: res.hadap, skB: res.skB, nF: res.nF, dt: res.dt })); await b.close(); })();
