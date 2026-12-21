@@ -20,8 +20,8 @@ const pg = v([0, 2, HIP], [84, 62]), p1 = v([0, -4, 398], [88, 68]), p2 = v([0, 
 e(pg, p1); e(p1, p2); e(p2, d1); e(d1, d2); e(d2, l1); e(l1, l2);
 for (const s of [-1, 1]) {
   const b0 = v([s * 70, 0, SHZ + 2], [35, 32]), b1 = v([s * AX, 0, SHZ - 10], [26, 26]), b2 = v([s * (AX + 12), -2, 420], [20, 21]), b3 = v([s * (AX + 16), -4, 318], [16, 16]),
-    b4 = v([s * (AX + 17), -6, 290], [20, 14]), b5 = v([s * (AX + 17), -9, 258], [16, 12]), b6 = v([s * (AX + 4), -21, 300], [7, 7]);   // lengan sedang, tangan kartun agak besar
-  e(d2, b0); e(b0, b1); e(b1, b2); e(b2, b3); e(b3, b4); e(b4, b5); e(b4, b6);
+    b4 = v([s * (AX + 16.5), -5, 302], [13.5, 13.5]);   // lengan berakhir di pergelangan: TANGAN = tangan engine (sarung, jari menggenggam) dipasang di tulang Hand
+  e(d2, b0); e(b0, b1); e(b1, b2); e(b2, b3); e(b3, b4);
   const t0 = v([s * LX, 0, HIP - 12], [39, 39]), t1 = v([s * LX, -2, 268], [33, 33]), t2 = v([s * LX, -4, KNEE], [24, 25]), t3 = v([s * LX, 5, 140], [26, 29]),
     t4 = v([s * LX, 1, 72], [18, 18]), t5 = v([s * LX, 0, ANK], [15, 15]), f1 = v([s * LX, 12, 12], [15, 12]), f2 = v([s * LX, -28, 10], [18, 9]), f3 = v([s * LX, -60, 8], [15, 7]);
   e(pg, t0); e(t0, t1); e(t1, t2); e(t2, t3); e(t3, t4); e(t4, t5); e(t5, f1); e(t5, f2); e(f1, f2); e(f2, f3);
@@ -72,12 +72,18 @@ const mSyal = mat('Syal', [0.97, 0.96, 0.93, 1]), mSabuk = mat('Sabuk', [0.12, 0
 const KAKI = /^(pinggul|paha|betis)/, ATAS = /^(perut|dada|selangka|lenganAtas|lenganBawah)/;
 const celana = salin('Celana', (x, d) => x.co.z > 40 && x.co.z < 410 && (KAKI.test(d) || (d === 'perut' && x.co.z < 410)) && !(Math.abs(x.co.x) > 84 && x.co.z > 250),
   c => 5 + 7 * sm((150 - c.z) / 110), mCelana);                               // celana melebar ke bawah, menutup leher bot
+{ const me = celana.data; me.materials.append(mMerah);                          // setrip merah jenderal di sisi luar celana
+  for (const f of me.polygons) { const c = f.center, sx = Math.sign(c.x) || 1, a = Math.atan2(c.y, sx * c.x - LX); if (c.z > 50 && c.z < 380 && Math.abs(a) < .16) f.material_index = 1; } }
 const mantel = salin('Mantel', (x, d) => (ATAS.test(d) || (d === 'pinggul' && x.co.z > 340)) && !(Math.abs(x.co.x) > 84 && x.co.z < 326) && x.co.z < 574,
   c => 8 + 3 * sm((c.z - 380) / 120), mMantel);
 // rok mantel: kerucut dari pinggang ke atas lutut, melebar; bobot = pinggul di atas, makin ke bawah ikut paha di sisinya
 bpy.ops.mesh.primitive_cone_add({vertices: 48, radius1: 1, radius2: 1, depth: 1, end_fill_type: 'NOTHING', location: [0, 0, 0]}); const rok = C.active_object; rok.name = 'Rok';
-for (const x of rok.data.vertices) { const atas = x.co.z > 0, z = atas ? 392 : 236, rx = atas ? 100 : 114, ry = atas ? 82 : 92, a = Math.atan2(x.co.y, x.co.x); x.co.x = Math.cos(a) * rx; x.co.y = Math.sin(a) * ry - 5; x.co.z = z; }
-aktif(rok); bpy.ops.object.mode_set({mode: 'EDIT'}); bpy.ops.mesh.select_all({action: 'SELECT'}); bpy.ops.mesh.subdivide({number_cuts: 5}); bpy.ops.object.mode_set({mode: 'OBJECT'});
+for (const x of rok.data.vertices) { const atas = x.co.z > 0, z = atas ? 392 : 232, rx = atas ? 100 : 120, ry = atas ? 82 : 96, a = Math.atan2(x.co.y, x.co.x); x.co.x = Math.cos(a) * rx; x.co.y = Math.sin(a) * ry - 5; x.co.z = z; }
+aktif(rok); bpy.ops.object.mode_set({mode: 'EDIT'}); bpy.ops.mesh.select_all({action: 'SELECT'}); bpy.ops.mesh.subdivide({number_cuts: 5}); bpy.ops.mesh.select_all({action: 'DESELECT'}); bpy.ops.object.mode_set({mode: 'OBJECT'});
+// belahan depan mantel (di bawah sabuk): celana terlihat saat melangkah, rok tidak lagi tabung tertutup
+for (const x of rok.data.vertices) x.select = false; for (const x of rok.data.edges) x.select = false;
+for (const f of rok.data.polygons) f.select = Math.abs(Math.atan2(f.center.x, -(f.center.y + 5))) < .075 && f.center.z < 380;
+bpy.ops.object.mode_set({mode: 'EDIT'}); bpy.ops.mesh.select_mode({type: 'FACE'}); bpy.ops.mesh.delete({type: 'FACE'}); bpy.ops.object.mode_set({mode: 'OBJECT'});
 rok.data.materials.append(mMantel); { const so = rok.modifiers.new('Tebal', 'SOLIDIFY'); so.thickness = 2; terap(rok, 'Tebal'); } rok.data.shade_smooth();
 { const G = ikat(rok, false); for (const x of rok.data.vertices) { const t = sm((392 - x.co.z) / 150), sisi = x.co.x < 0 ? 'R' : 'L', w = .75 * t * sm(Math.abs(x.co.x) / 70 + .3);
   tulis(G, x.index, {pinggul: 1 - w, ['paha.' + sisi]: w}); } }
@@ -113,7 +119,29 @@ const pasang = (o, m, bone) => { o.data.materials.append(m); o.data.shade_smooth
 const torus = (loc, R1, r1, sc, m, bone) => { bpy.ops.mesh.primitive_torus_add({major_radius: R1, minor_radius: r1, major_segments: 40, minor_segments: 10, location: loc}); const o = C.active_object; o.scale = sc; bpy.ops.object.transform_apply({scale: true}); return pasang(o, m, bone); };
 const bola = (loc, sc, m, bone) => { bpy.ops.mesh.primitive_uv_sphere_add({radius: 1, segments: 20, ring_count: 12, location: loc}); const o = C.active_object; o.scale = sc; bpy.ops.object.transform_apply({scale: true}); return pasang(o, m, bone); };
 torus([0, 0, 568], 40, 11, [1, .95, 1], mSyal, 'leher');
-bola([-15, depan(-15, 520, 4), 520], [10, 6, 34], mSyal, 'dada'); bola([-16, depan(-16, 486, 4), 486], [10, 6, 8], mMerah, 'dada');
+// syal panjang menjuntai di depan dada sampai sabuk, dua setrip merah di ujung (seperti Opa lama)
+{ const vt = [], fc = [], X = [-17, -9, -1, 7, 15], Z = []; for (let z = 556; z >= 404; z -= 8) Z.push(z);
+  for (const z of Z) for (const x of X) vt.push([x, depan(x, z, 2.5), z]);
+  for (let r = 0; r < Z.length - 1; r++) for (let c = 0; c < X.length - 1; c++) { const a = r * X.length + c; fc.push([a, a + 1, a + 1 + X.length, a + X.length]); }
+  const me = D.meshes.new('SyalM'); me.from_pydata(vt, [], fc); me.update(); const o = D.objects.new('Syal', me); C.scene.collection.objects.link(o);
+  const so = o.modifiers.new('Tebal', 'SOLIDIFY'); so.thickness = 2.5; terap(o, 'Tebal'); me.materials.append(mSyal); me.materials.append(mMerah);
+  for (const f of me.polygons) { const z = f.center.z; f.material_index = (z > 418 && z < 428) || (z > 434 && z < 444) ? 1 : 0; } me.shade_smooth(); det.push([o, 'dada']); }
+// pita tanda jasa: 2 × 3 batang warna polos di dada kiri (tanpa lambang)
+['#c0302f', '#f2efe8', '#2f7a4a', '#e3bf55', '#2c5aa0', '#c0302f'].forEach((hex, i) => { const x = 42 + (i % 3) * 12.5, z = 526 - Math.floor(i / 3) * 9.5, c = [1, 3, 5].map(k => parseInt(hex.slice(k, k + 2), 16) / 255);
+  bpy.ops.mesh.primitive_cube_add({size: 1, location: [x, depan(x, z, 1.6), z]}); const o = C.active_object; o.name = 'Pita' + i; o.scale = [11.5, 3, 8]; bpy.ops.object.transform_apply({scale: true});
+  pasang(o, mat('Pita' + i, [...c, 1]), 'dada'); });
+// tali kehormatan emas (aiguillette): dua lengkung dari bahu kiri ke dada
+const tabungRantai = (nama, P, r, m, bone) => { const me = D.meshes.new(nama + 'M'); me.from_pydata(P, P.slice(1).map((_, i) => [i, i + 1]), []); me.update(); const o = D.objects.new(nama, me); C.scene.collection.objects.link(o);
+  const sk2 = o.modifiers.new('Skin', 'SKIN'); sk2.use_smooth_shade = true; me.skin_vertices[0].data.forEach(x => { x.radius = [r, r]; }); o.modifiers.new('Sub', 'SUBSURF').levels = 1; terap(o, 'Skin'); terap(o, 'Sub'); return pasang(o, m, bone); };
+for (const [sag, r] of [[34, 2.8], [54, 2.4]]) { const P = []; for (let k = 0; k <= 16; k++) { const t = k / 16, x = 86 + (24 - 86) * t, z = 540 + (508 - 540) * t - sag * Math.sin(Math.PI * t); P.push([x, depan(x, z, 3.5), z]); } tabungRantai('Tali' + sag, P, r, mEmas, 'dada'); }
+// teropong tergantung di dada (dua laras + jembatan) dengan tali leher
+const mTer = mat('Teropong', [0.16, 0.16, 0.18, 1]), mKaca = mat('Kaca', [0.42, 0.48, 0.55, 1]);
+for (const x of [-15, 7]) { const y = depan(x, 440, 14); bpy.ops.mesh.primitive_cylinder_add({radius: 9.5, depth: 30, vertices: 20, location: [x, y, 440]}); const o = C.active_object; o.name = 'Teropong'; const bv = o.modifiers.new('Bev', 'BEVEL'); bv.width = 2; bv.segments = 2; terap(o, 'Bev'); pasang(o, mTer, 'dada');
+  bpy.ops.mesh.primitive_cylinder_add({radius: 8, depth: 2, vertices: 20, location: [x, y, 424]}); pasang(C.active_object, mKaca, 'dada'); }
+bpy.ops.mesh.primitive_cube_add({size: 1, location: [-4, depan(-4, 448, 14), 448]}); { const o = C.active_object; o.scale = [14, 8, 10]; bpy.ops.object.transform_apply({scale: true}); pasang(o, mTer, 'dada'); }
+for (const s of [-1, 1]) { const P = []; for (let k = 0; k <= 10; k++) { const t = k / 10, x = s * 34 + ((s < 0 ? -15 : 7) - s * 34) * t, z = 560 + (456 - 560) * t; P.push([x, depan(x, z, 3 + 9 * t), z]); } tabungRantai('TaliTeropong' + s, P, 1.8, mTer, 'dada'); }
+for (const s of [-1, 1]) for (let i = 0; i < 9; i++) { const a = (-70 + i * 17.5) * Math.PI / 180, x = s * (92 + 28 * Math.cos(a)), y = 21 * Math.sin(a);   // rumbai epolet
+  bpy.ops.mesh.primitive_cylinder_add({radius: 2.4, depth: 13, vertices: 8, location: [x, y, SHZ + 3]}); pasang(C.active_object, mEmas, 'selangka.' + (s < 0 ? 'R' : 'L')); }
 for (const s of [-1, 1]) { bola([s * 92, 0, SHZ + 13], [32, 24, 9], mEmas, 'selangka.' + (s < 0 ? 'R' : 'L'));
   torus([s * (AX + 16), -4, 332], 21, 4.5, [1, 1, 1], mMerah, 'lenganBawah.' + (s < 0 ? 'R' : 'L')); }
 torus([0, -5, 402], 96, 5.5, [1, .82, 1], mSabuk, 'perut');
