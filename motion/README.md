@@ -33,5 +33,5 @@ motion/tools/simpan.sh 007-pulau-run-manhattan                    # simpan balik
 
 **Asisten lain (mis. ChatGPT)** yang menyiapkan bahan episode: baca [`PANDUAN-PAPAN-CERITA.md`](PANDUAN-PAPAN-CERITA.md) (papan cerita, naskah, aset, SFX; perakitan & render tetap di sesi Claude).
 
-**Sesi berikutnya mulai dari [`SERAH-TERIMA.md`](SERAH-TERIMA.md)**: aturan, pelajaran batch 1, alur kerja "aset dulu", pustaka aset, dan pekerjaan tertunda.
+**Peta repo (branch, alat, status, karakter wajib TOKOH_V2): [`AGENTS.md`](../AGENTS.md) di root.** Lalu **mulai dari [`SERAH-TERIMA.md`](SERAH-TERIMA.md)**: aturan, pelajaran batch 1, alur kerja "aset dulu", pustaka aset, dan pekerjaan tertunda.
 Kit buatan kita (boleh di-commit): `motion/kit/` (meja, tokoh, vegetasi, kendaraan). Chromium cloud untuk `mf.py`: `motion/tools/chrome-cloud.sh`.

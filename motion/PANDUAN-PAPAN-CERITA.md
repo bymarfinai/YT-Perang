@@ -19,7 +19,7 @@ Kalau butuh dunia atau mesin gerak baru, tulis sebagai **permintaan** di `papan.
 
 ## 2. Yang diserahkan per episode
 
-Folder `motion/episodes/NNN-nama/`, di branch milikmu sendiri (mis. `chatgpt/epsNNN-motion`). Contoh lengkap: `motion/episodes/016-chicken-tax/`.
+Folder `motion/episodes/NNN-nama/`, di branch milikmu sendiri yang dibuat dari `main` terbaru (mis. `chatgpt/epsNNN-motion`; lihat `AGENTS.md` di root). Contoh lengkap: `motion/episodes/016-chicken-tax/`.
 
 | File | Isi |
 |---|---|

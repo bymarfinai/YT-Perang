@@ -1,0 +1,130 @@
+# Peta repo YT-Perang (seri *Opa Jenderal*): baca ini dulu
+
+Berlaku untuk semua asisten (Claude, ChatGPT/Codex, dan lainnya) dan manusia. Disusun 22 Des 2026 saat semua jalur kerja digabung ke `main`.
+Kalau isi dokumen lain bertentangan dengan file ini, ikuti file ini. Kalau keadaan repo berubah, perbarui file ini di commit yang sama.
+
+## 1. Mulai dari mana
+
+- **`main` adalah sumber utama.** Setiap pekerjaan baru dimulai dari `main` terbaru, di branch baru (satu topik/episode per branch).
+- Jangan memulai dari branch lama. Branch selain `main` adalah jejak kerja: isinya sudah digabung, atau diarsipkan (lihat §8).
+- Selesai bekerja: commit, push ke branch sendiri, lalu laporkan ke user. Penggabungan ke `main` hanya atas permintaan user.
+- Setelah sesuatu diperbaiki, catat di file ini (§6 status, §7 yang dipakai), supaya chat berikutnya tahu.
+
+## 2. Dua jalur produksi video
+
+| Jalur | Folder | Alat | Keadaan |
+|---|---|---|---|
+| **A. Engine lama ("STANDAR 819")** | `episodes/NNN-*/story.js`, `engine/`, `tools/*.mjs` | `npm run build NNN`, `npm run gate`, `npm run render` | 001–038 sudah ada. Acuan mutu: `docs/STYLE-GUIDE.md` |
+| **B. Sejarah 3D Sinematik (motion)** | `motion/` | skill **motion-format** (lihat §4) + kit kita `motion/kit/` | **Jalur yang sedang dikembangkan.** Baca `motion/README.md` lalu `motion/SERAH-TERIMA.md` |
+
+Kedua jalur memakai sumber yang sama:
+- VO: `episodes/NNN/voice.mp3` + `words.json`. Untuk 024–038 masih VO perkiraan (bisu), VO asli menyusul.
+- Karakter: `engine/chars*.js`.
+- Aset: `assets/`.
+
+## 3. Aset 3D
+
+- **Membuat atau merevisi aset: ikuti `tools/forma/PANDUAN-ASET.md` persis.** Berlaku untuk semua episode.
+  - Generator: `tools/forma/kit-*.mjs`, satu fungsi per aset.
+  - Hasil generator: `assets/forma/src/<kunci>.forma` (jangan diedit langsung).
+  - Hasil kompilasi: `assets/forma/<kunci>.glb`, lewat `node tools/forma-build.mjs <kunci>`.
+- Program **Sculta** (npm `sculta-3d`, dulu Forma) dipakai untuk kompilasi tapi **tidak di-commit**.
+- **Gerbang 1 (lembar aset):** setiap aset baru atau revisi wajib dipotret dulu sebelum dipakai di adegan.
+  - Alat: `motion/tools/uji-aset.sh`.
+  - Lembar QA lama ada di `qa/`.
+- Daftar aset per pustaka/episode: `motion/pustaka/glb-*.txt`. Catatan per episode: `tools/forma/<EPISODE>.md`.
+- Isi folder aset lain:
+  - `assets/polyfork/`: aset pihak ketiga; lihat `CREDITS.md`.
+  - `assets/gerak/`: data gerak, yaitu hasil panggang CozyClay dan 95 klip mocap CMU di `assets/gerak/mocap/`.
+  - `assets/kaki/`, `assets/tokoh/`: badan Blender untuk TOKOH_V3 (eksperimen).
+- Aturan isi aset:
+  - Tanpa logo, simbol, lambang negara, atau merek asli.
+  - Tulisan pada benda memakai bahasa adegan (mis. bahasa Indonesia untuk 026).
+
+## 4. Alat dan skill: mana yang dipakai
+
+| Alat | Di mana | Boleh di repo? |
+|---|---|---|
+| Skill **motion-format** (berlisensi, milik user) | zip milik user → `~/.claude/skills/motion-format` | **Tidak.** Lisensinya melarang membagikan skill, sebagian atau seluruhnya. Adegan disimpan sebagai diff `scene.ed` lewat `motion/tools/simpan.sh` |
+| Kit motion kita | `motion/kit/` (`seri.js`, `forma.js`, `meja.js`, `tokoh.js`, …), `motion/tools/` | Ya |
+| Sculta/Forma | npm `sculta-3d` | Program tidak; generator, `.forma`, dan `.glb` ya |
+| CozyClay (AGPL) | klon terpisah, hanya untuk memanggang gerak | Kodenya **tidak**; hasil panggang `assets/gerak/*.json` ya. Lihat `tools/cozyclay/README.md` |
+| Baku / Blender (rig kaki dan badan) | `tools/baku/` | Skrip ya |
+| Chromium untuk potret/render motion | `motion/tools/chrome-cloud.sh` | Ya |
+
+Asisten di luar Claude Code (mis. ChatGPT) **tidak** memakai skill motion-format:
+- Jangan minta, salin, atau menebak isinya.
+- Jangan kirim HTML hasil rakit (`index.html`/`scene.html`) ke luar sesi Claude.
+- Bagian ChatGPT: papan cerita, naskah, generator aset, dan resep SFX, sesuai `motion/PANDUAN-PAPAN-CERITA.md`.
+- Perakitan adegan dan render dikerjakan di sesi Claude.
+
+## 5. Karakter (tokoh)
+
+- Mesin karakter: `engine/chars.js` (look/pakaian) + `engine/chars3d.js` (rig, wajah, gerak).
+- **Episode baru dan revisi motion wajib memakai TOKOH_V2.** Nyalakan di blok `//@@ISI` (motion) atau `//@@SET` (engine A):
+  `window.GERAK_CC = true; window.TOKOH_V2 = true;`
+  - Tanpa TOKOH_V2 tokoh tampil dengan kaki garis (terlihat seperti kerangka). Ini sudah dikeluhkan user, jangan dipakai lagi.
+  - Setiap tokoh harus punya **celana** supaya badannya berisi.
+    - Look yang sudah bercelana: `gerilya` (pejuang 1945–49), `infantri` (tentara generik), `kiper`, `wasit`, `fbA`, `fbB`.
+    - Look lain diberi celana per tokoh. Contoh: `VAR('suit', {celana: {warna: ['#3b3f4a', '#272a32']}})`. Untuk perempuan pakai warna kain.
+    - Contoh lengkap: `motion/episodes/026-serangan-umum-1-maret/scene.ed`.
+  - Gerak mocap: daftar klip dan cara pakai ada di `tools/cozyclay/README.md`.
+- **TOKOH_V3** (Opa berbadan Blender ber-rig, `window.TOKOH_V3=1`) masih **eksperimen**, bawaan mati. Sedang diuji di `episodes/001`. Jangan dipakai di episode lain sebelum disetujui user.
+- Tokoh sejarah bernama tampil sebagai pion di meja peta Opa. Orang biasa boleh tampil sebagai tokoh kartun yang melakukan kata kerja di naskah.
+
+## 6. Status per episode (perbarui saat berubah)
+
+| No | Engine A (`episodes/`) | Motion B (`motion/episodes/`) | Aset |
+|---|---|---|---|
+| 001–014, 016–023 | ada (lihat `EPISODES.md`) | **sudah dibangun**, pratinjau HTML privat. Gerak CozyClay terpasang di 003, 006, 016, 022 | selesai |
+| 015 Wojtek | ditahan | **dilewati** atas permintaan user | — |
+| 024–025, 027–038 | ada, VO menyusul | belum | **selesai** (generator GPT, dirapikan Claude). Catatan QA: `qa/asset-0NN-*.md`, `qa/preview-0NN.md`, `qa/eps0NN/` |
+| 026 Serangan Umum 1 Maret | ada, VO menyusul | **pilot**, versi Claude: TOKOH_V2, aset dan adegan sudah diperbaiki. Papan GPT: `papan.md`; papan Claude: `papan-claude.md`. Timing kata GPT disimpan di `kata-gpt.js` | selesai |
+
+Pelajaran dari perbandingan GPT vs Claude di 026: `motion/PANDUAN-PAPAN-CERITA.md`, bagian "Pelajaran dari banding 026".
+
+## 7. Dokumen rujukan
+
+| Dokumen | Isi |
+|---|---|
+| `motion/README.md`, `motion/SERAH-TERIMA.md` | alur motion, aturan, pelajaran batch |
+| `motion/PANDUAN-PAPAN-CERITA.md` | papan cerita, naskah, aset, SFX (untuk semua asisten) |
+| `tools/forma/PANDUAN-ASET.md` | standar mutu aset 3D (wajib) |
+| `tools/cozyclay/README.md` | gerak tokoh, mocap, TOKOH_V2 |
+| `docs/STYLE-GUIDE.md` | standar engine A (STANDAR 819) |
+| `EPISODES.md` | daftar episode engine A (`npm run status` membuat ulang) |
+
+## 8. Branch
+
+- Digabung ke `main` (22 Des 2026):
+  - `claude/optimistic-goodall-dkc4dl`, yang sudah memuat semua branch `chatgpt/eps0NN-*-assets` 024–038 dan `chatgpt/eps026-motion`.
+  - `claude/gerak-mocap` (TOKOH_V2/V3, mocap).
+  - `chatgpt/eps026-pilot-paritas`.
+- Branch yang masih aktif dikerjakan sesudah tanggal itu: gabungkan `main` ke branch tersebut sebelum lanjut, supaya tidak tertinggal.
+- **Arsip, tidak dipakai, jangan dijadikan dasar**:
+  - Eksperimen 5–11 Des yang dasarnya `main` lama: `terapkan-standar-001`, `audit-mundur`, `gerbang-mutu`, `uji-901`, `perbaikan-001`, `standar-001`, `setup-motion-shorts`, `aset-1-1`, `karakter-3d`.
+  - Branch claude lama: `claude/cozyclay-gerak*`, `claude/vibrant-volta-gx3k2e`.
+  - Isi yang perlu diputuskan user:
+    - `claude/gerak-pasang-001-023`: gerak CozyClay di engine A 001–023, plus WIP Opa keluar frame.
+    - `claude/cool-newton-efx07v`: WIP tokoh 3D 024–038.
+    - `claude/friendly-cori-vomqq6`: studi reel, sudah dibatalkan.
+  - Branch-branch ini tidak dihapus tanpa izin user.
+
+## 9. Aturan tetap
+
+**Repo dan data**
+- Repo **publik**: jangan commit API key atau data pribadi, dan jangan meminta key.
+- Folder `output/` dan `dist/` tidak di-commit, MP4 juga tidak.
+- Jangan ubah branch milik asisten lain; menyalin file darinya boleh.
+
+**Tampilan video**
+- Jangan ubah efek layar (bloom, grain, vignette, tilt-shift) tanpa izin user.
+- Tanpa logo, simbol, atau lambang.
+
+**Biaya dan persetujuan**
+- Jangan memakai kredit ElevenLabs tanpa izin user.
+- Selalu tunjukkan gambar/pratinjau ke user.
+- Pratinjau utama tidak diterbitkan ulang sebelum user setuju.
+
+**Komunikasi**
+- Jawab user dalam bahasa Indonesia santai.

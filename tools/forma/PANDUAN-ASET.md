@@ -12,7 +12,7 @@ Berlaku untuk semua aset di semua episode, bukan untuk satu episode tertentu.
 - Nama kunci pola pustaka bahasa Indonesia: `fasad-…`, `gedung-…`, `bioskop-…`, `barang-…`, `kapal-…`, `pesawat-…`.
 - Kode harus bisa dibaca & direvisi: satu fungsi/blok per aset, komentar per bagian, satu pernyataan per baris.
   Jangan dipadatkan jadi baris panjang.
-- Mulai branch dari branch Claude terbaru, satu branch per episode. Jangan menghapus atau mengubah file
+- Mulai branch dari `main` terbaru (lihat `AGENTS.md` di root), satu branch per episode. Jangan menghapus atau mengubah file
   milik branch/aset lain (termasuk `qa/` milik episode lain).
 
 ## 2. Kontrak dengan engine (`motion/kit/forma.js`)

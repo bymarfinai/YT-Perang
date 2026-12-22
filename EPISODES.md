@@ -72,6 +72,7 @@ Salinan pembanding untuk menguji standar baru (bukan untuk di-upload, tidak dihi
 | 919 | 019 | `919-the-thing-great-seal-uji` | [UJI] The Thing: Hadiah Lambang Kayu yang Menyadap Dubes Amerika — standar 001 | ⛔ DITAHAN · built |  |  |
 | 920 | 020 | `920-dazzle-camouflage-uji` | [UJI] Dazzle Camouflage: Kapal Perang Belang-Belang — standar 001 | ⛔ DITAHAN · built |  |  |
 | 921 | 021 | `921-ekranoplan-uji` | [UJI] Ekranoplan: Monster Laut Kaspia — standar 001 | ⛔ DITAHAN · built |  |  |
+| 922 | 022 | `922-terowongan-berlin-uji` | [UJI] Operation Gold: Terowongan Sadap yang Sudah Ketahuan dari Awal — gerak CozyClay | ready | 77.5 s |  |
 | 923 | 023 | `923-project-stargate-uji` | [UJI] Project Stargate: Mata-Mata Paranormal Amerika — standar 001 | ⛔ DITAHAN · built |  |  |
 | 924 | 024 | `924-battle-of-los-angeles-uji` | [UJI] Battle of Los Angeles: Perang Lawan Musuh yang Tidak Ada — standar 001 | ⛔ DITAHAN · built |  |  |
 | 925 | 025 | `925-cod-wars-uji` | [UJI] Cod Wars: Islandia Menang Lawan Angkatan Laut Inggris — standar 001 | ⛔ DITAHAN · built |  |  |
