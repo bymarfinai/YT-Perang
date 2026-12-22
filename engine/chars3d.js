@@ -82,7 +82,7 @@
     //   - pinggang menekuk: bagian atas mantel ikut dada, bagian bawah ikut panggul
     //   - sepatu membulat
     const V2 = opts.v2 ?? !!root.TOKOH_V2;
-    const S = hMeters / 840, HEM = L.coatLen, HIP = V2 && L.celana && L.belt ? Math.min(HEM - 12, SHY + 167) : HEM - 12 - (V2 ? Math.round((HEM - SHY) * .3) : 0);   // jaket bersabuk + celana: panggul tepat di garis sabuk
+    const S = hMeters / 840, HEM = L.coatLen, HIP = V2 && L.pinggul ? L.pinggul : V2 && L.celana && L.belt ? Math.min(HEM - 12, SHY + 167) : HEM - 12 - (V2 ? Math.round((HEM - SHY) * .3) : 0);   // L.pinggul (TOKOH_V2): tinggi panggul ditetapkan → atur panjang tungkai   // jaket bersabuk + celana: panggul tepat di garis sabuk
     const yUp = py => GY - py;                                     // card y (down) → px up from ground
     const grad = new THREE.DataTexture(new Uint8Array([140, 140, 140, 255, 255, 255, 255, 255]), 2, 1, THREE.RGBAFormat);
     grad.needsUpdate = true; grad.minFilter = grad.magFilter = THREE.NearestFilter;
@@ -153,9 +153,9 @@
           const pa = [[37, 10], [36, -legLen * .22], [31, -legLen * .55], [25.5, -legLen * .85], [24, -legLen]], rk = rDi(pa, -legLen * .52) * .97;   // paha: tebal di atas, menyempit ke lutut
           P(th, bentukKaki(pa), c1, 0, 0, 0, 3); P(sh, new THREE.SphereGeometry(25.5, 14, 10).scale(1, 1, 1.08).translate(0, 0, 3), c1, 0, 0, 0, 0);   // lutut
           P(sh, bentukKaki([[24.5, 6], [27.5, -legLen * .25], [22.5, -legLen * .6], [20.5, -(legLen - 32)]], .94, [-legLen * .27, .2, legLen * .22]), c1, 0, 0, 0, 3);   // pipa celana betis
-          P(th, new THREE.BoxGeometry(9, 46, 34).translate(k * (rk + .5), -legLen * .52, 2), c1, 0, 0, 0, 2);                                     // kantong kargo + tutup + kancing
-          P(th, new THREE.BoxGeometry(11, 15, 37).translate(k * (rk + 1), -legLen * .52 + 20, 2), c2, 0, 0, 0, 0); P(th, new THREE.SphereGeometry(3.2, 8, 6), '#b9a46a', k * (rk + 7), -legLen * .52 + 15, 2, 0);
-          P(sh, new THREE.BoxGeometry(30, 26, 6).translate(0, -4, 20), c2, 0, 0, 0, 0);                                                           // tambalan lutut
+          if (!CEL.polos) P(th, new THREE.BoxGeometry(9, 46, 34).translate(k * (rk + .5), -legLen * .52, 2), c1, 0, 0, 0, 2);                                     // kantong kargo + tutup + kancing
+          if (!CEL.polos) { P(th, new THREE.BoxGeometry(11, 15, 37).translate(k * (rk + 1), -legLen * .52 + 20, 2), c2, 0, 0, 0, 0); P(th, new THREE.SphereGeometry(3.2, 8, 6), '#b9a46a', k * (rk + 7), -legLen * .52 + 15, 2, 0);
+          P(sh, new THREE.BoxGeometry(30, 26, 6).translate(0, -4, 20), c2, 0, 0, 0, 0); }   // celana polos (Opa): tanpa kantong kargo & tambalan                                                           // tambalan lutut
           P(sh, new THREE.TorusGeometry(21, 6.5, 8, 18).rotateX(Math.PI / 2).translate(0, -legLen + 40, 0), c1, 0, 0, 0, 2);                      // celana digelembungkan di atas sepatu
         }
       } else { P(th, cap(6, legLen), INK, 0, 0, 0, 0); P(sh, cap(6, legLen), INK, 0, 0, 0, 0); }
@@ -401,7 +401,8 @@
       });
       // klip gerak hasil panggang (tools/cozyclay/bake.mjs): sendi mengikuti data, gerak sekunder di bawah tetap jalan.
       // m.clip = klip utuh; tanpa m.clip tapi m.gerak (window.GERAK_CC) → siklus jalan CozyClay (fase dari jarak) + lapisan diam
-      let K = m.clip, armsFromK = !!K;
+      let K = m.clip, armsFromK = !!K; C.__v3 = null;   // TOKOH_V3: klip + fase yang sedang diputar (data mocap utuh dipakai kalau ada)
+      if (K && C._kf && C._kf.n && LIB()[C._kf.n]) { const D = LIB()[C._kf.n], n = D.f.length; C.__v3 = { nama: C._kf.n, frac: D.jenis === 'sekali' ? (K.frame || 0) / Math.max(1, n - 1) : (K.frame || 0) / n }; }
       if (!K && m.gerak && LIB().jalan) {
         const G = m.gerak, L = LIB(), v = G.v || 0, vXB = v / C.skala, j = G.jarak || 0;
         let wW = smooth((v - .04) / .3); const cF = L.jalanCepat ? smooth((vXB - 1.25) / .4) : 0;
@@ -416,6 +417,7 @@
         else if (wW > 0) { Kw = cycAt(L.jalan, j / (L.jalan.panjang * C.skala)); if (cF > 0) Kw = mixK(Kw, cycAt(L.jalanCepat, j / (L.jalanCepat.panjang * C.skala)), cF);
           const cL = L.lari ? smooth((vXB - 3.1) / .5) : 0; if (cL > 0) Kw = mixK(Kw, cycAt(L.lari, j / (L.lari.panjang * C.skala)), cL); }   // > ±3,1 m/s X Bot (tokoh kaki pendek: ±1,3 m/s dunia) → lari kecil (badan condong, lengan menekuk)
         const Kd = cd0 ? loopAt(cd0, t + (G.seed || 0)) : L.diam ? loopAt(L.diam, t + (G.seed || 0)) : null;
+        if (cs && wW > .5) C.__v3 = { nama: G.siklus, frac: (((j / Lc) % 1) + 1) % 1 }; else if (cd0 && wW <= .5) C.__v3 = { nama: G.diam, frac: ((((t + (G.seed || 0)) * 24 / cd0.f.length) % 1) + 1) % 1 };
         K = Kw && Kd ? mixK(Kd, Kw, wW) : (Kw || Kd);
         if (K && ((cs && cs.kepala === 'asli' && wW > .5) || (cd0 && cd0.kepala === 'asli' && wW <= .5))) K.kepAsli = 1;
         if (K) { const de = wW > .5 ? cs : cd0; if (de) { K.expr = exprAt(de, wW > .5 ? (((j / Lc) % 1) + 1) % 1 : ((t * 24 / de.f.length) % 1 + 1) % 1); K.bicara = de.bicara; } }
@@ -600,18 +602,21 @@
     const anakDari = (m, o) => { for (let x = m; x; x = x.parent) if (x === o) return true; return false; };
     const siapTanah = () => { TN = { badan: [], lengan: [[], []], tangan: [[], []], kaki: [[], []] };
       C.hip.traverse(m => { if (!m.isMesh || m.material.side === THREE.BackSide) return; if (!m.geometry.boundingSphere) m.geometry.computeBoundingSphere();
-        const ai = C.arms.findIndex(A => anakDari(m, A.sh) || (A.cl && anakDari(m, A.cl))), li = C.legs.findIndex(l => anakDari(m, l.ft));
+        const ai = C.arms.findIndex(A => anakDari(m, A.sh) || (A.cl && anakDari(m, A.cl))), li = m.userData.kakiIdx !== undefined ? m.userData.kakiIdx : C.legs.findIndex(l => anakDari(m, l.ft));
         if (ai >= 0) (anakDari(m, C.arms[ai].hand) ? TN.tangan : TN.lengan)[ai].push(m); else if (li >= 0) TN.kaki[li].push(m); else TN.badan.push(m); }); };
     const terendah = (ms, batas) => { let mn = Infinity, at = null; for (const m of ms) { if (!m.visible) continue; let v = true; for (let o = m.parent; o && o !== C.root; o = o.parent) if (!o.visible) { v = false; break; } if (!v) continue;
-        _gS.copy(m.geometry.boundingSphere).applyMatrix4(m.matrixWorld); if (_gS.center.y - _gS.radius > Math.min(batas, mn)) continue;
-        const a = m.geometry.attributes.position; for (let i = 0; i < a.count; i++) { _gW.fromBufferAttribute(a, i).applyMatrix4(m.matrixWorld); if (_gW.y < mn) { mn = _gW.y; at = at || new THREE.Vector3(); at.copy(_gW); } } } return { y: mn, p: at }; };
+        const a = m.geometry.attributes.position, sk = m.isSkinnedMesh; if (sk) { if (m.userData.sinkron) m.userData.sinkron(); m.skeleton.update(); if (m.bindMode === 'attached') m.bindMatrixInverse.copy(m.matrixWorld).invert(); }   // updateWorldMatrix tidak memperbarui bindMatrixInverse   // kaki glTF: posisi setelah skinning
+        else { _gS.copy(m.geometry.boundingSphere).applyMatrix4(m.matrixWorld); if (_gS.center.y - _gS.radius > Math.min(batas, mn)) continue; }
+        for (let i = 0; i < a.count; i++) { if (sk) m.getVertexPosition(i, _gW).applyMatrix4(m.matrixWorld); else _gW.fromBufferAttribute(a, i).applyMatrix4(m.matrixWorld); if (_gW.y < mn) { mn = _gW.y; at = at || new THREE.Vector3(); at.copy(_gW); } } } return { y: mn, p: at }; };
     // putar sendi `node` (dunia) di sekitar pivot supaya titik `dari` berpindah ke arah `ke`
     const putarDunia = (node, pivot, dari, ke) => { _gA.copy(dari).sub(pivot).normalize(); _gB.copy(ke).sub(pivot).normalize(); _gQ.setFromUnitVectors(_gA, _gB);
       qDunia(node.parent, _gQ2); const qp = _gQ2.clone(); qDunia(node, _gQ2); node.quaternion.copy(qp.invert().multiply(_gQ).multiply(_gQ2)); node.updateWorldMatrix(false, true); };
+    C.__tanahUlang = () => { TN = null; };   // kakiGLB: daftar mesh tanah disusun ulang
     C.tanah = (lenganSaja) => { if (!V2 || root.__tanpaTanah) return; if (!TN) siapTanah(); C.root.updateWorldMatrix(true, true);
       const g0 = dunia(C.root).getWorldPosition(_gP).y, sk = C.torso.matrixWorld.getMaxScaleOnAxis(), tol = 2 * sk, batas = g0 + 200 * sk;
       // (1) angkat
-      let low = terendah(TN.badan, batas).y; for (let i = 0; i < 2; i++) low = Math.min(low, terendah(TN.kaki[i], g0 + 60 * sk).y + 12 * sk);   // sol sepatu boleh tertanam 12 px (bawaan berdiri)
+      const tb = C.__kaki && C.__kaki.aktif ? 3 : 12;   // sol sepatu prosedural boleh tertanam 12 px (bawaan berdiri); bot glTF bersol tebal: 3 px
+      let low = terendah(TN.badan, batas).y; for (let i = 0; i < 2; i++) low = Math.min(low, terendah(TN.kaki[i], g0 + 60 * sk).y + tb * sk);
       const angkat = lenganSaja ? 0 : g0 + tol - low; if (angkat > 0) { C.hip.position.y += angkat / sk; C.root.updateWorldMatrix(true, true); }
       // (2) lengan
       C.arms.forEach((A, i) => { if (PG[i] || (PG[1 - i] && PG[1 - i].titik2)) return;   // tangan yang memegang benda diatur IK benda
@@ -620,7 +625,7 @@
         const h = terendah(TN.tangan[i], batas); if (h.p && h.y < g0 + tol) { dunia(A.el).getWorldPosition(_gA); const piv = _gA.clone(); putarDunia(A.el, piv, h.p, h.p.clone().setY(g0 + tol + 1 * sk)); ubah = true; }
         if (!ubah) break; } });
       // (3) ujung/tumit sepatu: pergelangan diputar
-      if (!lenganSaja) C.legs.forEach((l, i) => { const f = terendah(TN.kaki[i], g0 + 60 * sk); if (f.p && f.y < g0 - 12 * sk) { dunia(l.ft).getWorldPosition(_gA); const piv = _gA.clone(); putarDunia(l.ft, piv, f.p, f.p.clone().setY(g0 - 11 * sk)); } }); };
+      if (!lenganSaja) C.legs.forEach((l, i) => { const f = terendah(TN.kaki[i], g0 + 60 * sk); if (f.p && f.y < g0 - tb * sk) { dunia(l.ft).getWorldPosition(_gA); const piv = _gA.clone(); putarDunia(l.ft, piv, f.p, f.p.clone().setY(g0 - (tb - 1) * sk)); } }); };
     // ukur: kedalaman tembus terparah (px) per bagian pada pose sekarang
     C.tembus = () => { C.torso.updateMatrix(); const o = { siku: 0, lengan: 0, tangan: 0, kepala: 0, lutut: 0, betis: 0 }, mx = (k, v) => { if (v > o[k]) o[k] = v; };
       C.arms.forEach(A => { lenganM(A); mx('siku', keluar(_E.set(0, -104, 0).applyMatrix4(_Ms), LAT, 17, h0)); _H.set(0, -52, 0).applyMatrix4(_Me); mx('lengan', keluar(_H, LAT, 16, h0)); mx('kepala', keluarKepala(_H, 16));
@@ -685,6 +690,7 @@
       PG[i] = { obj, popor: o.popor ? v(o.popor) : null, r: o.r ?? 8, sumbu: v(o.sumbu || [0, 1, 0]).normalize(), titik2: o.titik2 && v(o.titik2), atas: v(o.atas || [0, 1, 0]), arah: o.arah && v(o.arah).normalize(), r2: o.r2 ?? o.r ?? 8, galat: 0 }; return C; };
     C.lepas = i => { if (PG[i]) PG[i].obj.userData.held = false; PG[i] = null; return C; };
     C.ukurPegang = () => PG.map(g => g ? +g.galat.toFixed(2) : null);
+    C.__pegang = () => !!(PG[0] || PG[1]); C.__benda = () => PG.map((g, i) => g && { obj: g.obj, i }).filter(Boolean);   // TOKOH_V3: ada benda dipegang → badan atas & lengan ikut lapisan sikap (IK), bukan mocap mentah
     // seberapa dalam benda pegangan masuk dada/kepala (px): titik-titik sepanjang popor → tangan depan (+ laras sejauh itu lagi)
     C.tembusBenda = () => { let dada = 0, kepala = 0; C.torso.updateMatrix(); PG.forEach(g => { if (!g) return; const o = g.obj, a = g.popor || o.userData._tk, b = g.titik2 || o.userData._tk; dunia(o);
         for (let u = 0; u <= 1.6; u += .1) { hG_.copy(a).lerp(b, u); o.localToWorld(hG_); dunia(C.torso.parent).worldToLocal(hG_); kepala = Math.max(kepala, keluarKepala(hG_, 6)); hD_.copy(hG_).applyMatrix4(hMb_.copy(C.torso.matrix).invert());
@@ -842,28 +848,109 @@
     const l0 = C.legs[0], mP = l0.th.children.find(vis).material, ftM = l0.ft.children.filter(vis).map(m => m.material);
     const gelap = mP.clone(); gelap.color = mP.color.clone().multiplyScalar(.72); const kanc = mP.clone(); kanc.color = new THREE.Color('#b9a46a');
     const kulit = mP.clone(); kulit.color = new THREE.Color(CEL.kulit || '#f6f3ec'); const kaus = mP.clone(); kaus.color = new THREE.Color(CEL.kaus || '#f4f2ec'); const strip = mP.clone(); strip.color = new THREE.Color(CEL.strip || CEL.warna[1]);
-    const MAP = { Celana: mP, Sepatu: ftM[1] || ftM[0], Sol: ftM[0], CelanaGelap: gelap, Kancing: kanc, Kulit: kulit, Kaus: kaus, Strip: strip };
+    const tali = mP.clone(); tali.color = new THREE.Color(CEL.pendek ? '#f4f2ec' : '#8a7a58');   // sama dengan tali sepatu prosedural
+    const celana = CEL.pendek ? Object.assign(mP.clone(), { color: new THREE.Color(CEL.warna[0]) }) : mP;   // celana pendek: mP = kulit paha → warna celana sendiri
+    const MAP = { Celana: celana, Sepatu: ftM[1] || ftM[0], Sol: ftM[0], CelanaGelap: gelap, Kancing: kanc, Kulit: kulit, Kaus: kaus, Strip: strip, Tali: tali };
     const segM = (bn, l) => { if (bn === 'paha') return l.th.matrixWorld; if (bn === 'betis') return l.sh.matrixWorld; if (bn === 'kaki') return l.ft.matrixWorld; if (bn === 'jari') { const j = l.jk ? l.jk.th : 0; if (!j || !l.__bola) return l.ft.matrixWorld;   // engsel jari engine: lipat di bola kaki (kepala tulang jari)
         const b = l.__bola; return mA.copy(l.ft.matrixWorld).multiply(mB.makeTranslation(b.x, b.y, b.z)).multiply(new THREE.Matrix4().makeRotationX(-j)).multiply(new THREE.Matrix4().makeTranslation(-b.x, -b.y, -b.z)); }
       l.th.matrixWorld.decompose(p, q1, s); l.sh.matrixWorld.decompose(p, q2, s); q1.slerp(q2, .5); return mA.compose(p, q1, s); };
     const lama = []; C.legs.forEach(l => [l.th, l.sh, l.ft].forEach(n => n.children.forEach(m => { if (m.isMesh) lama.push(m); })));
-    const kaki = C.legs.map(l => { const r = klon(gltf.scene), B = {}; r.position.copy(l.th.position); if (l.th.position.x > 0) r.scale.x = -1;
-      r.traverse(o => { if (o.isBone) B[o.name] = o; if (o.isSkinnedMesh) { o.material = MAP[o.material.name] || o.material; o.frustumCulled = false; o.castShadow = true; o.userData.part = 'kaki';
+    const kaki = C.legs.map((l, li) => { const r = klon(gltf.scene), B = {}; r.position.copy(l.th.position); if (l.th.position.x > 0) r.scale.x = -1;
+      r.traverse(o => { if (o.isBone) B[o.name] = o; if (o.isSkinnedMesh && CEL.polos && /^(Kantong|Tutup|Kancing|Tambalan)/.test(o.name)) { o.visible = false; return; } if (o.isSkinnedMesh) { o.material = MAP[o.material.name] || o.material; o.frustumCulled = false; o.castShadow = true; o.userData.part = 'kaki'; o.userData.kakiIdx = li;
         const h = new THREE.SkinnedMesh(o.geometry, ink); h.bind(o.skeleton, o.bindMatrix); h.frustumCulled = false; o.parent.add(h); } });
       C.hip.add(r); return { l, r, B, rest: {} }; });
     // pose istirahat: sendi tokoh nol ↔ tulang glTF apa adanya
     C.root.updateMatrixWorld(true);
     for (const k of kaki) { const sv = [k.l.th.rotation.clone(), k.l.sh.rotation.clone(), k.l.ft.rotation.clone()]; k.l.th.rotation.set(0, 0, 0); k.l.sh.rotation.set(0, 0, 0); k.l.ft.rotation.set(0, 0, 0); C.root.updateMatrixWorld(true);
-      if (k.B.jari) k.l.__bola = k.l.ft.worldToLocal(k.B.jari.getWorldPosition(new THREE.Vector3()));
-      for (const bn of URUT) if (k.B[bn]) k.rest[bn] = { segInv: segM(bn, k.l).clone().invert(), bone: k.B[bn].matrixWorld.clone() };
+      // kepala tulang ditempel ke sendi tokoh (panjang tungkai glTF bisa beda sedikit dari legLen, mis. wasit 218 vs 221.5): geser = sendi − kepala tulang
+      const geser = {}, pos = new THREE.Vector3(), seg = new THREE.Vector3(); for (const bn of ['betis', 'kaki']) if (k.B[bn]) { k.B[bn].getWorldPosition(pos); seg.setFromMatrixPosition(segM(bn, k.l)); geser[bn] = seg.clone().sub(pos); }
+      geser.lutut = geser.betis; geser.jari = geser.kaki;
+      if (k.B.jari) k.l.__bola = k.l.ft.worldToLocal(k.B.jari.getWorldPosition(new THREE.Vector3()).add(geser.kaki || new THREE.Vector3()));
+      for (const bn of URUT) if (k.B[bn]) { const bw = k.B[bn].matrixWorld.clone(); if (geser[bn]) bw.premultiply(new THREE.Matrix4().makeTranslation(geser[bn].x, geser[bn].y, geser[bn].z));
+        k.rest[bn] = { segInv: segM(bn, k.l).clone().invert(), bone: bw }; }
       k.l.th.rotation.copy(sv[0]); k.l.sh.rotation.copy(sv[1]); k.l.ft.rotation.copy(sv[2]); }
     const ikut = k => { for (const bn of URUT) { const bo = k.B[bn]; if (!bo) continue; const r = k.rest[bn];
       mB.multiplyMatrices(segM(bn, k.l), r.segInv).multiply(r.bone); bo.matrix.copy(mA.copy(bo.parent.matrixWorld).invert().multiply(mB));
       bo.matrix.decompose(bo.position, bo.quaternion, bo.scale); bo.updateMatrixWorld(true); } };
-    for (const k of kaki) { const r = k.r, up = r.updateMatrixWorld; r.updateMatrixWorld = function (f) { up.call(this, f); if (this.visible) ikut(k); }; }
+    for (const k of kaki) { const r = k.r, up = r.updateMatrixWorld; r.updateMatrixWorld = function (f) { up.call(this, f); if (this.visible) ikut(k); };
+      r.traverse(o => { if (o.isSkinnedMesh) o.userData.sinkron = () => ikut(k); }); }   // penjaga tanah membaca kaki ini setelah tulangnya mengikuti sendi
     lama.forEach(m => { m.visible = false; }); C.legs.forEach(l => { if (l.jk) l.jk.set = th => { l.jk.th = Math.max(0, Math.min(.85, th)); }; });   // geometri prosedural tersembunyi: simpan sudutnya saja (dipakai tulang jari)
-    C.__kaki = { lama, kaki, nyala(v) { lama.forEach(m => { m.visible = !v; }); kaki.forEach(k => { k.r.visible = !!v; }); } };
+    C.__kaki = { lama, kaki, aktif: true, nyala(v) { this.aktif = !!v; lama.forEach(m => { m.visible = !v; }); kaki.forEach(k => { k.r.visible = !!v; }); } };
+    if (C.__tanahUlang) C.__tanahUlang();
     return C.__kaki;
   }
-  root.YTChars3D = { make, tracker, clip, kakiGLB };
+  /* TOKOH_V3 (Opa): badan Blender ber-rig 21 tulang (assets/tokoh/opa-badan.glb, nama Mixamo) menggantikan badan engine.
+     Kepala (wajah 2D, topi, kacamata) dan tangan engine (jari menggenggam) dipindah ke tulang Head/Hand lewat pembungkus, jadi
+     rotasi yang engine tulis ke C.head / A.hand tetap berlaku. Tiap C.pose(): kalau klipnya punya data mocap utuh (V3[nama]) → dipakai;
+     kalau tidak → pose kerangka lama disalin sendi per sendi. Lalu penapak: telapak & jari dekat tanah sejajar tanah, badan diangkat bila sepatu tembus. */
+  function badanGLB(THREE, C, gltf, klon, V3) {
+    if (!C || !gltf || C.__badan || !C.tk || !C.neck) return null;
+    const body = C.hip.parent, M = klon(gltf.scene), B = {}, L = C.look;
+    let ref = null; C.torso.traverse(o => { if (!ref && o.isMesh && o.material.side !== THREE.BackSide && o.material.color) ref = o.material; });
+    const COL = { Kulit: '#f6f3ec', Celana: '#283a63', Mantel: L.coat[0], Emas: '#e3bf55', Merah: '#c0302f', Syal: '#f7f4ee', Sabuk: L.belt || '#1f1a1c', Sepatu: L.boots[0], Sol: L.boots[1],
+      Teropong: '#2a2a2e', Kaca: '#6b7b8c', Pita0: '#c0302f', Pita1: '#f2efe8', Pita2: '#2f7a4a', Pita3: '#e3bf55', Pita4: '#2c5aa0', Pita5: '#c0302f' };
+    const ink = new THREE.MeshBasicMaterial({ color: (root.YTChars && root.YTChars.INK) || '#1a1714', side: THREE.BackSide });
+    ink.onBeforeCompile = sh => { sh.vertexShader = sh.vertexShader.replace('#include <skinning_vertex>', '#include <skinning_vertex>\n transformed += normalize(objectNormal) * 3.0;'); };
+    const MC = {}, bot = [];
+    M.traverse(o => { if (o.isBone) B[o.name] = o; if (!o.isSkinnedMesh) return; if (/^Kepala/.test(o.name)) { o.visible = false; return; }
+      const nm = o.material.name, m = MC[nm] || (MC[nm] = Object.assign(ref.clone(), { color: new THREE.Color(COL[nm] || '#888888') })); o.material = m; o.frustumCulled = false; o.castShadow = true; o.userData.part = 'badan3';
+      const h = new THREE.SkinnedMesh(o.geometry, ink); h.bind(o.skeleton, o.bindMatrix); h.frustumCulled = false; o.parent.add(h); if (/^Bot/.test(o.name)) bot.push(o); });
+    body.add(M); M.updateMatrixWorld(true);
+    const q = () => new THREE.Quaternion(), v = () => new THREE.Vector3(), wq = o => o.getWorldQuaternion(q()), wp = o => o.getWorldPosition(v());
+    const qMi = wq(M).invert(), rest = {}; for (const n in B) rest[n] = { q: B[n].quaternion.clone(), w: qMi.clone().multiply(wq(B[n])) }; const hip0 = B.Hips.position.clone();
+    // kepala: pembungkus di tulang Head, tengkorak tepat di tengah kepala telur badan (z 686 px)
+    const WH = new THREE.Group(); M.add(WH); const hr = C.head.rotation.clone(); C.head.parent.remove(C.head); WH.add(C.head); C.head.rotation.set(0, 0, 0); M.updateMatrixWorld(true);
+    { const c = M.worldToLocal(new THREE.Box3().setFromObject(C.tk).getCenter(v())); WH.position.set(-c.x, 686 - c.y, -c.z); M.updateMatrixWorld(true); B.Head.attach(WH); C.head.rotation.copy(hr); }
+    // tangan: pembungkus berbingkai lengan bawah, pergelangan tepat di kepala tulang Hand (posisi tangan engine = (0,-100) di siku)
+    const HY = C.arms.map(A => A.hand.position.y);   // pergelangan engine = (0, HY) di ruang lengan bawah lama
+    C.arms.forEach((A, i) => { const bn = B[(i ? 'Left' : 'Right') + 'Hand'], W = new THREE.Group(); M.add(W); W.position.copy(M.worldToLocal(wp(bn))).add(new THREE.Vector3(0, -A.hand.position.y, 0));
+      A.hand.parent.remove(A.hand); W.add(A.hand); M.updateMatrixWorld(true); bn.attach(W); });
+    const lama = []; C.root.traverse(o => { if (!o.isMesh) return; for (let x = o; x; x = x.parent) if (x === M) return; lama.push(o); });
+    const tetap = new Set(); [C.head, ...C.arms.map(A => A.hand)].forEach(g => g.traverse(o => tetap.add(o)));
+    const PETA = [['Hips', C.hip], ['Spine1', C.torso], ['Neck', C.neck], ...C.arms.flatMap((A, i) => { const s = i ? 'Left' : 'Right'; return [[s + 'Shoulder', A.cl], [s + 'Arm', A.sh], [s + 'ForeArm', A.el], [s + 'Hand', A.el]]; }),
+      ...C.legs.flatMap((l, i) => { const s = i ? 'Left' : 'Right'; return [[s + 'UpLeg', l.th], [s + 'Leg', l.sh], [s + 'Foot', l.ft]]; })].filter(x => x[1]);
+    const peta = new Map(PETA), urut = Object.keys(B).sort((a, b) => { const d = o => { let n = 0; for (let x = B[o]; x; x = x.parent) n++; return n; }; return d(a) - d(b); });
+    const qa = q(), qb = q(), tv = v();
+    const salin = (qR, qM, hanya) => { for (const t of urut) { if (hanya && !hanya.has(t)) continue; const bn = B[t], src = peta.get(t), qw = src ? wq(src).multiply(qR.clone().invert()).multiply(qM).multiply(rest[t].w) : wq(bn.parent).multiply(rest[t].q);
+      bn.quaternion.copy(wq(bn.parent).invert().multiply(qw)); bn.updateMatrixWorld(true); } };
+    const ATAS = new Set(['Spine1', 'Neck', ...['Right', 'Left'].flatMap(s => [s + 'Shoulder', s + 'Arm', s + 'ForeArm', s + 'Hand'])]);
+    // IK dua ruas di lengan rangka baru: pergelangan ke titik pergelangan hasil sikap engine, siku ke arah siku engine
+    const putarKe = (bn, dari, ke) => { const d = q().setFromUnitVectors(dari.normalize(), ke.normalize()), qw = d.multiply(wq(bn)); bn.quaternion.copy(wq(bn.parent).invert().multiply(qw)); bn.updateMatrixWorld(true); };
+    const ikLengan = (A, i, qR, qM) => { const s = i ? 'Left' : 'Right', ua = B[s + 'Arm'], fa = B[s + 'ForeArm'], hd = B[s + 'Hand'];
+      const W = dunia0(A.el).localToWorld(v().set(0, HY[i], 0)), P = wp(A.el), S0 = wp(ua), E0 = wp(fa), H0 = wp(hd), a = S0.distanceTo(E0), b = E0.distanceTo(H0);
+      const SW = W.clone().sub(S0), d0 = SW.length(), d = Math.min(Math.max(d0, Math.abs(a - b) + 1e-4), a + b - 1e-4); SW.normalize();
+      const pol = P.clone().sub(S0); pol.addScaledVector(SW, -pol.dot(SW)); if (pol.lengthSq() < 1e-8) pol.set(0, -1, 0); pol.normalize();
+      const cs = Math.max(-1, Math.min(1, (a * a + d * d - b * b) / (2 * a * d))), E = S0.clone().addScaledVector(SW, a * cs).addScaledVector(pol, a * Math.sqrt(1 - cs * cs));
+      putarKe(ua, E0.clone().sub(S0), E.clone().sub(S0)); const E1 = wp(fa), H1 = wp(hd); putarKe(fa, H1.sub(E1), S0.clone().addScaledVector(SW, d).sub(E1));
+      salin(qR, qM, new Set([s + 'Hand'])); };
+    const dunia0 = o => { o.updateWorldMatrix(true, false); return o; };
+    const upd = () => {
+      for (const o of lama) if (!tetap.has(o)) o.visible = false;
+      // benda yang dipegang sudah ditempel engine ke tangan (pose sebelum badan baru bergerak): simpan relasinya ke tangan, pasang lagi sesudah pose
+      M.updateMatrixWorld(true); const pegangan = (C.__benda ? C.__benda() : []).map(({ obj, i }) => { const h = C.arms[i].hand; h.updateWorldMatrix(true, false); obj.updateWorldMatrix(true, false);
+        return { obj, h, rel: new THREE.Matrix4().copy(h.matrixWorld).invert().multiply(obj.matrixWorld) }; });
+      C.root.updateMatrixWorld(true); const qR = wq(C.root), qM = wq(M), info = C.__v3, c = info && V3 && V3[info.nama];
+      if (c) { let f = info.frac * (c.jenis === 'sekali' ? c.n - 1 : c.n); f = c.jenis === 'sekali' ? Math.max(0, Math.min(c.n - 1, f)) : ((f % c.n) + c.n) % c.n;
+        const a = Math.floor(f), b = c.jenis === 'sekali' ? Math.min(c.n - 1, a + 1) : (a + 1) % c.n, u = f - a, A = c.q[a], Bq = c.q[b];
+        c.tulang.forEach((t, k) => { qa.set(A[k * 4], A[k * 4 + 1], A[k * 4 + 2], A[k * 4 + 3]); qb.set(Bq[k * 4], Bq[k * 4 + 1], Bq[k * 4 + 2], Bq[k * 4 + 3]); B[t].quaternion.copy(qa).slerp(qb, u); });
+        const pa = c.p[a], pb = c.p[b], h0 = M.worldToLocal(wp(C.hip)); M.updateMatrixWorld(true);
+        tv.set(h0.x, pa[1] + (pb[1] - pa[1]) * u, h0.z); B.Hips.position.copy(B.Hips.parent.worldToLocal(M.localToWorld(tv.clone())));
+      } else { salin(qR, qM); B.Hips.position.copy(B.Hips.parent.worldToLocal(wp(C.hip))); }
+      M.updateMatrixWorld(true);
+      // memegang benda (senapan, tongkat, …): badan atas & lengan dari lapisan sikap engine, lalu IK supaya tangan tepat di genggaman; kepala ikut arah bidik engine
+      const pg = C.__pegang && C.__pegang(); if (pg) { if (c) salin(qR, qM, ATAS); C.arms.forEach((A, i) => ikLengan(A, i, qR, qM)); M.updateMatrixWorld(true); } else if (c) C.head.rotation.set(0, 0, 0);
+      // penapak (tanah datar setinggi akar tokoh)
+      const g0 = wp(C.root).y, sk = M.matrixWorld.getMaxScaleOnAxis(), SOL = 29.6 * sk, N = new THREE.Vector3(0, 1, 0);
+      for (const s of ['Left', 'Right']) for (const t of [s + 'Foot', s + 'ToeBase']) { const bn = B[t], qw = wq(bn), up = new THREE.Vector3(0, 1, 0).applyQuaternion(qw.clone().multiply(qM.clone().multiply(rest[t].w).invert()));
+        const ank = wp(B[s + 'Foot']), ball = wp(B[s + 'ToeBase']), h = (t.endsWith('Foot') ? Math.min(ank.y - SOL, ball.y) : ball.y) - g0, w = 1 - Math.min(1, Math.max(0, h / (40 * sk))); if (w <= 0) continue;
+        const qn = q().slerp(q().setFromUnitVectors(up.normalize(), N), w).multiply(qw); bn.quaternion.copy(wq(bn.parent).invert().multiply(qn)); bn.updateMatrixWorld(true); }
+      M.updateMatrixWorld(true); let mn = 1e9; for (const o of bot) { o.skeleton.update(); const P = o.geometry.attributes.position; for (let k = 0; k < P.count; k += 3) { o.getVertexPosition(k, tv); o.localToWorld(tv); mn = Math.min(mn, tv.y - g0); } }
+      if (mn < 0) { const hp = wp(B.Hips); hp.y -= mn; B.Hips.position.copy(B.Hips.parent.worldToLocal(hp)); M.updateMatrixWorld(true); }
+      for (const g of pegangan) { g.h.updateWorldMatrix(true, false); const m = new THREE.Matrix4().multiplyMatrices(g.h.matrixWorld, g.rel); if (g.obj.parent) { g.obj.parent.updateWorldMatrix(true, false); m.premultiply(new THREE.Matrix4().copy(g.obj.parent.matrixWorld).invert()); }
+        m.decompose(g.obj.position, g.obj.quaternion, g.obj.scale); g.obj.updateMatrixWorld(true); } };
+    const pose0 = C.pose; C.pose = function (m) { const r = pose0.call(this, m); try { upd(); } catch (e) { if (!C.__badanErr) { C.__badanErr = 1; console.warn('badanGLB', e); } } return r; };
+    C.__badan = { M, B, upd };
+    return C.__badan;
+  }
+  root.YTChars3D = { make, tracker, clip, kakiGLB, badanGLB };
 })(typeof window !== 'undefined' ? window : globalThis);

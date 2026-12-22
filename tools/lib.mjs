@@ -55,10 +55,17 @@ export function composeStory(src) {
   return html;
 }
 
-/** Pustaka gerak CozyClay (assets/gerak/*.json, hasil tools/cozyclay/bake.mjs) → {nama: data}; dipakai engine kalau window.GERAK_CC */
-export function gerakLib() {
+/** Pustaka gerak (assets/gerak/*.json, hasil tools/cozyclay/bake.mjs) → {nama: data}; dipakai engine kalau window.GERAK_CC.
+    Klip dasar (CozyClay) selalu ikut. Klip mocap (assets/gerak/mocap/*.json, puluhan klip) hanya ikut kalau namanya
+    tertulis harfiah di `teks` (story.js) sebagai 'nama' / "nama" / 'nama<' → ukuran HTML episode tidak membengkak.
+    teks === '*' → semua klip (galeri). */
+export function gerakLib(teks = '') {
   const dir = path.join(ROOT, 'assets', 'gerak'); if (!fs.existsSync(dir)) return '{}';
-  const lib = {}; for (const f of fs.readdirSync(dir)) if (f.endsWith('.json') && !f.startsWith('opa-masuk-tunjuk')) lib[f.slice(0, -5)] = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+  const lib = {}, baca = (d, f) => JSON.parse(fs.readFileSync(path.join(d, f), 'utf8'));
+  for (const f of fs.readdirSync(dir)) if (f.endsWith('.json') && !f.startsWith('opa-masuk-tunjuk')) lib[f.slice(0, -5)] = baca(dir, f);
+  const mc = path.join(dir, 'mocap');
+  if (fs.existsSync(mc)) for (const f of fs.readdirSync(mc)) { if (!f.endsWith('.json')) continue; const n = f.slice(0, -5);
+    if (teks === '*' || new RegExp(`['"\`]${n}<?['"\`]`).test(teks)) { if (lib[n]) throw new Error(`gerak: nama klip mocap "${n}" bentrok dengan klip dasar`); lib[n] = baca(mc, f); } }
   for (const d of Object.values(lib)) { delete d.sumber; delete d.catatan; }
   return JSON.stringify(lib);
 }
@@ -69,7 +76,8 @@ export function buildEpisode(slug) {
   const story = path.join(dir, 'story.js');
   const need = [fs.existsSync(story) ? 'story.js' : 'episode.html', 'words.json', 'voice.mp3'];
   for (const f of need) if (!fs.existsSync(path.join(dir, f))) throw new Error(`${slug}: file ${f} belum ada`);
-  let html = fs.existsSync(story) ? composeStory(fs.readFileSync(story, 'utf8')) : fs.readFileSync(path.join(dir, 'episode.html'), 'utf8');
+  const storyTeks = fs.existsSync(story) ? fs.readFileSync(story, 'utf8') : '';
+  let html = fs.existsSync(story) ? composeStory(storyTeks) : fs.readFileSync(path.join(dir, 'episode.html'), 'utf8');
   const words = JSON.stringify(loadWords(path.join(dir, 'words.json')));
   const voice = 'data:audio/mpeg;base64,' + fs.readFileSync(path.join(dir, 'voice.mp3')).toString('base64');
   const three = fs.readFileSync(path.join(ROOT, 'engine', 'three.iife.min.js'), 'utf8');
@@ -81,10 +89,20 @@ export function buildEpisode(slug) {
   let style = 'null'; try { const m = JSON.parse(fs.readFileSync(path.join(dir, 'meta.json'), 'utf8')); if (m.style) style = JSON.stringify(m.style); } catch {}
   // GLB assets (meta.json "glb": {"key": "assets/…/file.glb"}) are embedded as base64 and parsed by GLTFLoader at startup
   let glb = 'null'; try { const m = JSON.parse(fs.readFileSync(path.join(dir, 'meta.json'), 'utf8')); if (m.glb) glb = JSON.stringify(Object.fromEntries(Object.entries(m.glb).map(([k, f]) => [k, fs.readFileSync(path.join(ROOT, f)).toString('base64')]))); } catch (e) { if (e.code === 'ENOENT' && !String(e.path).endsWith('meta.json')) throw e; }
+  // KAKI_BLENDER (TOKOH_V2): kaki aset Blender ikut tertanam hanya kalau story.js menyalakannya
+  if (/KAKI_BLENDER\s*=\s*(1|true)/.test(storyTeks)) { const g = glb === 'null' ? {} : JSON.parse(glb);
+    for (const [k, f] of [['kaki_panjang', 'assets/kaki/kaki-panjang.glb'], ['kaki_pendek', 'assets/kaki/kaki-pendek.glb']]) if (fs.existsSync(path.join(ROOT, f))) g[k] = fs.readFileSync(path.join(ROOT, f)).toString('base64');
+    glb = JSON.stringify(g); }
+  // TOKOH_V3 (Opa): badan Blender ber-rig + data mocap utuh (assets/gerak/v3) untuk klip yang namanya tertulis harfiah di story.js
+  let v3 = '';
+  if (/TOKOH_V3\s*=\s*(1|true)/.test(storyTeks)) { const g = glb === 'null' ? {} : JSON.parse(glb); g.opa_badan = fs.readFileSync(path.join(ROOT, 'assets/tokoh/opa-badan.glb')).toString('base64'); glb = JSON.stringify(g);
+    const d3 = path.join(ROOT, 'assets/gerak/v3'), V = {}; if (fs.existsSync(d3)) for (const f of fs.readdirSync(d3)) { const n = f.slice(0, -5); if (f.endsWith('.json') && new RegExp(`['"\`]${n}<?['"\`]`).test(storyTeks)) V[n] = JSON.parse(fs.readFileSync(path.join(d3, f), 'utf8')); }
+    v3 = `<script>window.GERAK_V3=${JSON.stringify(V)};</script>`; }
   const gltf = glb === 'null' ? '' : fs.readFileSync(path.join(ROOT, 'engine', 'three-gltf.iife.min.js'), 'utf8');
+  if (v3) html = html.replace('</head>', () => v3 + '</head>');
   html = html.replace('__GLTF__', () => gltf).replace('__GLB__', () => glb);
   html = html.replace('__STYLE__', () => style);
-  html = html.replace('__GERAK__', () => gerakLib());
+  html = html.replace('__GERAK__', () => gerakLib(storyTeks));
   html = html.replace('__ENGAGE__', () => engage).replace('__WORDS__', () => words).replace('__VOICE__', () => voice).replace('__THREE__', () => three).replace('__CHARS3D__', () => fs.readFileSync(path.join(ROOT, 'engine', 'chars3d.js'), 'utf8')).replace('__CHARS__', () => chars).replace('__PROPS__', () => props).replace('__SFX__', () => sfx);
   fs.mkdirSync(DIST_DIR, { recursive: true });
   const out = path.join(DIST_DIR, slug + '.html');

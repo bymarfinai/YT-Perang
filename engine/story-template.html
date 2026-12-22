@@ -741,14 +741,19 @@ function fxPool(n=50){const soft=!!(CINE&&CINE.softFx);const P=[...Array(n)].map
   if(soft)return {reset(){k=0;P.forEach(m=>m.visible=false)},puff(p,s,op,col,emi){if(k>=P.length)return;const m=P[k++];m.visible=true;m.position.copy(p);m.scale.setScalar(s*2.6);m.material.opacity=Math.min(1,op*1.15);m.material.color.set(emi?col:(col||'#f0ece6'));if(!emi)m.material.color.multiply(tmpC1.copy(hemi.color).lerp(sun.color,.5).multiplyScalar(.55).addScalar(.45))}};
   return {reset(){k=0;P.forEach(m=>m.visible=false)},puff(p,s,op,col,emi){if(k>=P.length)return;const m=P[k++];m.visible=true;m.position.copy(p);m.scale.setScalar(s);m.material.opacity=op;m.material.color.set(col||'#f0ece6');m.material.emissive.set(emi||'#000000')}}}
 /* karakter 3D (versi C): char3D(look,h) dipakai seperti charCard; putC otomatis meneruskan ke putC3 */
-function char3D(look,hMeters,o={}){const C=YTChars3D.make(THREE,look,hMeters,{hull:true,...o});C.seed=((window.__c3n=(window.__c3n||0)+1)*2.39)%11.2;C.root.name='char3d:'+look;C.root.userData.c3=C;C.root.userData.look=look;C.root.userData.h3=hMeters;C.root.userData.o3=o;C.root.userData.isChar=1;C.track=YTChars3D.tracker(.52*hMeters/1.9);return C.root}
+function char3D(look,hMeters,o={}){const v3=window.TOKOH_V3&&(look==='host'||look==='hostBaru')&&o.v3!==false,C=YTChars3D.make(THREE,look,hMeters,{hull:true,...o,...(v3?{v2:true}:{})});C.seed=((window.__c3n=(window.__c3n||0)+1)*2.39)%11.2;C.root.name='char3d:'+look;C.root.userData.c3=C;C.root.userData.look=look;C.root.userData.h3=hMeters;C.root.userData.o3=o;C.root.userData.isChar=1;C.track=YTChars3D.tracker(.52*hMeters/1.9);if(window.TOKOH_V2&&window.KAKI_BLENDER&&C.look.celana&&o.v2!==false)GLB_READY.then(()=>{const g=GLB[C.look.celana.pendek?'kaki_pendek':'kaki_panjang'];if(g&&THREE.SkeletonUtils)YTChars3D.kakiGLB(THREE,C,g,THREE.SkeletonUtils.clone)});if(v3)GLB_READY.then(()=>{if(GLB.opa_badan&&THREE.SkeletonUtils)YTChars3D.badanGLB(THREE,C,GLB.opa_badan,THREE.SkeletonUtils.clone,window.GERAK_V3||{})});return C.root}   /* KAKI_BLENDER: kaki aset Blender (assets/kaki/*.glb), default mati. TOKOH_V3: Opa berbadan Blender ber-rig (assets/tokoh/opa-badan.glb), default mati */
 function handPos(g,side,v){return g.userData.c3.handPos(side,v)}  // side 0 = kiri layar, 1 = kanan layar
+/* TOKOH_V2: pegang(g,side,benda,{r,titik,sumbu,titik2,atas,arah}) → benda benar-benar di dalam genggaman (jari melingkari gagang); titik2 = tangan satunya ikut memegang (IK). lepas(g,side) melepas. */
+function pegang(g,side,benda,o){const c=g.userData.c3;if(c.pegang)c.pegang(side,benda,o);return g}
+function lepas(g,side){const c=g.userData.c3;if(c.lepas)c.lepas(side);return g}
 function putC3(g,x,z,st,t,y,noShadow){const C=g.userData.c3;g.visible=true;g.position.set(x,y??0,z);const m=(C._mt===t&&C._mx===x&&C._mz===z)?C._m:(C._mt=t,C._mx=x,C._mz=z,C._m=C.track(x,z,t)),camY=Math.atan2(camera.position.x-x,camera.position.z-z);
-  let face=camY+(st&&st.look?st.look*.45:0);if(st&&st.face!==undefined)face=st.face;let d=m.dir-face;d=Math.atan2(Math.sin(d),Math.cos(d));const yaw=face+Math.max(-.62,Math.min(.62,d))*Math.min(1,(window.GERAK_CC?Math.min(1,m.v/1.15):m.vv)*1.4);g.rotation.y=yaw;
+  let face=camY+(st&&st.look?st.look*.45:0);if(st&&st.face!==undefined)face=st.face;let d=m.dir-face;d=Math.atan2(Math.sin(d),Math.cos(d));let yaw=face+Math.max(-.62,Math.min(.62,d))*Math.min(1,(window.GERAK_CC?Math.min(1,m.v/1.15):m.vv)*1.4);
+  if(st&&st.siklus&&C.akar&&window.GERAK_LIB&&GERAK_LIB[st.siklus]){const A=C.akar(GERAK_LIB[st.siklus]),ang=A&&A.L>.02?Math.atan2(A.T[0],A.T[1]):0;if(Math.abs(ang)>.5&&m.v>.05)yaw=m.dir-ang}   // siklus mundur/menyamping: badan diputar supaya arah langkah klip = arah gerak
+  g.rotation.y=yaw;
   if(!y&&!noShadow)shadowAt(x,z);const s2={...(st||{}),blink:(st&&st.blink)??blinkAt(t+x)};delete s2.step;delete s2.bob;
   let tor=null;if(window.GERAK_CC){const G=gesturCC(C,s2,t);Object.assign(s2,G.st);tor=G.tor}
   C.pose({t,ph:m.ph,vv:window.GERAK_CC?Math.min(1,m.v/1.15):m.vv,q:m.q,ant:0,headYaw:Math.max(-.5,Math.min(.5,Math.atan2(Math.sin(camY-yaw),Math.cos(camY-yaw))*.45)),st:{...s2,look:0},
-    gerak:window.GERAK_CC?{v:m.v,jarak:m.jarak,seed:C.seed}:null,torsoAdd:tor})}
+    gerak:window.GERAK_CC?{v:m.v,jarak:m.jarak,seed:C.seed,siklus:s2.siklus,diam:s2.diam}:null,torsoAdd:tor})}
 /* ---- GERAK_CC (opt-in per episode: window.GERAK_CC=true di //@@SET): gerak tokoh dari pustaka CozyClay (assets/gerak, tools/cozyclay) ----
    gesturCC: pose akhir TETAP sama dengan yang ditulis episode (komposisi & pegangan tidak berubah); hanya perpindahan antar-pose
    yang memakai profil waktu CozyClay (bahu dulu, siku menyusul, ancang-ancang, lewat sedikit, mengendap, badan ikut).
@@ -784,7 +789,7 @@ function putKlip(g,nama0,t0,x,z,st,t,y,face){const rev=nama0.endsWith('<'),nama=
   if(keluar&&tt>dur){g.visible=false;return}
   if(masuk&&tt>dur){const K=F(dur),k=Math.min(1,(tt-dur)/.6),e=k*k*(3-2*k);putC3(g,x,z,{...st,face:camY+K.yaw*(1-e)+(st&&st.look?st.look*.45*e:0)},t,y);return}
   // aksi lain (tiarap, duduk, gali, …): klip 'sekali' ditahan di pose akhir; 'siklus'/'diam' diulang di tempat
-  const K=F(masuk||keluar||D.jenis==='sekali'?Math.min(tt,dur):((tt%dur)+dur)%dur),sk=C.skala,c=Math.cos(camY),s=Math.sin(camY),wx=x+(K.x*c+K.z*s)*sk,wz=z+(-K.x*s+K.z*c)*sk;
+  const sekali=masuk||keluar||D.jenis==='sekali',K=sekali?F(Math.min(tt,dur)):F(tt,true),sk=C.skala,c=Math.cos(camY),s=Math.sin(camY),AK=C.akar&&D.jenis!=='siklus'?C.akar(D):null,rk=AK?AK.at(K.frame):[K.x*sk,K.z*sk],wx=x+(rk[0]*c+rk[1]*s),wz=z+(-rk[0]*s+rk[1]*c);
   g.visible=true;g.position.set(wx,y??0,wz);g.rotation.y=camY+K.yaw;const m=C.track(wx,wz,t);
   const s2={...(st||{}),blink:(st&&st.blink)??blinkAt(t+x)};delete s2.step;delete s2.bob;if(K.tangan.handL)s2.handL=K.tangan.handL;if(K.tangan.handR)s2.handR=K.tangan.handR;
   C.pose({t,ph:m.ph,vv:m.vv,q:0,ant:0,headYaw:Math.max(-.5,Math.min(.5,-K.yaw*.45)),clip:K,st:{...s2,look:0}})}
