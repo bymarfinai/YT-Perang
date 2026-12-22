@@ -79,7 +79,8 @@ Asisten di luar Claude Code (mis. ChatGPT) **tidak** memakai skill motion-format
 |---|---|---|---|
 | 001–014, 016–023 | ada (lihat `EPISODES.md`) | **sudah dibangun**, pratinjau HTML privat. Gerak CozyClay terpasang di 003, 006, 016, 022 | selesai |
 | 015 Wojtek | ditahan | **dilewati** atas permintaan user | — |
-| 024–025, 027–038 | ada, VO menyusul | belum | **selesai** (generator GPT, dirapikan Claude). Catatan: `qa/eps0NN/` |
+| 024–025, 028–038 | ada, VO menyusul | belum | **selesai** (generator GPT, dirapikan Claude). Catatan: `qa/eps0NN/` |
+| 027 Schwerer Gustav | ada, VO menyusul | **draf versi Claude** (22 Des): 16 adegan, TOKOH_V2, SFX, pratinjau HTML privat. Papan: `papan-claude.md` | selesai + aset baru `pesawat-pengebom-40an` (`tools/forma/kit-pengebom.mjs`) |
 | 026 Serangan Umum 1 Maret | ada, VO menyusul | **pilot**, versi Claude: TOKOH_V2, aset dan adegan sudah diperbaiki. Papan GPT: `papan.md`; papan Claude: `papan-claude.md`. Timing kata GPT disimpan di `kata-gpt.js` | selesai |
 
 Pelajaran dari perbandingan GPT vs Claude di 026: `motion/PANDUAN-PAPAN-CERITA.md`, bagian "Pelajaran dari banding 026".
