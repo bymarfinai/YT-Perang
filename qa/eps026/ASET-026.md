@@ -26,4 +26,4 @@ Base: 68d3b683381ed71bdfdaa3897ec8305d21d00bb0 (branch Claude). Aset saja, tidak
 
 Sculta 0.4.7. Koordinat x,y,z -> engine x,z,-y; semua ukuran meter perkiraan. Material linear nama pustaka. Pintu toko: poros dan hierarki anak di uji-yogya49.js; gunakan yogyaBukaToko(g,k). Radio knob0–2 rotasi z, Morse key rotasi x, sepeda depan/belakang rotasi x. Lampu: yogyaNyala(g,k). Tulisan dan meter radio melalui FORMA_HIAS saja.
 ## Status
-Produksi aset selesai, menunggu Gerbang 1 visual oleh Claude/user. Preview Sculta bukan potret studio. Fixture asli disediakan untuk 70 setup bidikan; belum dirender di template asli karena skill tidak tersedia di workspace. QA teknis menggunakan loader dan material asli tanpa renderer. Lihat qa/asset-026-teknis.md.
+Produksi aset selesai, menunggu Gerbang 1 visual oleh Claude/user. Preview Sculta bukan potret studio. Fixture asli disediakan untuk 70 setup bidikan; belum dirender di template asli karena skill tidak tersedia di workspace. QA teknis menggunakan loader dan material asli tanpa renderer. Lihat qa/eps026/QA-TEKNIS.md.

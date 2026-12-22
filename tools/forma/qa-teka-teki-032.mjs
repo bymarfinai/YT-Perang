@@ -32,4 +32,4 @@ for(const k of ['barang-bilik-telepon-london','barang-mesin-enigma']){
   for(const [label,v] of [['padam',0],['nyala',1.4]]){QA_SHOTS.find(b=>b.ket.startsWith(k)&&b.ket.includes(label)).siap();let n=0;p.traverse(m=>{if(m.isMesh&&m.name==='skyglass'){n++;if(m.material.emissiveIntensity!==v)throw Error('lamp '+k);}});if(!n)throw Error('no lamps '+k);}
 }
 const report=['# QA teknis Episode 032','',keys.length+'/'+keys.length+' strict dan source reproducible (build); '+rows.length+'/'+keys.length+' GLTFLoader r128 + formaAktor/formaDandani; '+QA_SHOTS.length+' setup kamera numerik. Canvas adapter; tidak ada renderer.','','| Aset | Tapak Y | Mesh | Vertex | Part |','|---|---:|---:|---:|---|',...rows.map(r=>'| '+r.join(' | ')+' |'),'','Pivot, pose, lampu 2 aset lulus numerik. Hias dimuat melalui engine asli dengan adapter kanvas (bukan verifikasi piksel). Gerbang 1 visual belum.',''].join('\n');
-fs.writeFileSync('qa/asset-032-teknis.md',report);console.log(report);
+fs.writeFileSync('qa/eps032/QA-TEKNIS.md',report);console.log(report);

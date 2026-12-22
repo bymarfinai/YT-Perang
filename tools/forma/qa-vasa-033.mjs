@@ -25,4 +25,4 @@ for(const a of actors.filter(a=>piv[a.k])){
  if(p.fl&&(Math.abs(p.fl.rotation.x-1.1)>1e-6||Math.abs(p.rl.rotation.x-1.1)>1e-6))throw Error('wheel pose '+a.k);
 }
 const report=['# QA teknis Episode 033','',keys.length+'/'+keys.length+' strict dan source reproducible (build); '+rows.length+'/'+keys.length+' GLTFLoader r128 + formaAktor/formaDandani; '+QA_SHOTS.length+' setup kamera numerik. Canvas adapter; tidak ada renderer.','','| Aset | Tapak Y | Dimensi engine (X × Y × Z m) | Mesh | Vertex | Part |','|---|---:|---|---:|---:|---|',...rows.map(r=>'| '+r.join(' | ')+' |'),'','Pivot dan pose kemudi tiga varian kapal dan dua roda mainan lulus numerik. Tidak ada vertex nonfinite. Preview Sculta bukan potret studio asli; Gerbang 1 visual belum.',''].join('\n');
-fs.writeFileSync('qa/asset-033-teknis.md',report);console.log(report);
+fs.writeFileSync('qa/eps033/QA-TEKNIS.md',report);console.log(report);

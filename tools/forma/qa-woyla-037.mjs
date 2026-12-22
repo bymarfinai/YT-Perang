@@ -32,4 +32,4 @@ for(const k of ['barang-lilin-penghormatan','barang-lampu-jalan-natrium-retro','
  }
 }
 const report=['# QA teknis Episode 037','',keys.length+'/'+keys.length+' strict dan source reproducible (build); '+rows.length+'/'+keys.length+' GLTFLoader r128 + formaAktor/formaDandani; '+QA_SHOTS.length+' setup kamera numerik. Canvas adapter; tidak ada renderer.','','| Aset | Tapak Y | Mesh | Vertex | Part |','|---|---:|---:|---:|---|',...rows.map(r=>'| '+r.join(' | ')+' |'),'','Kontrol nyala/padam tiga aset dan visibilitas api lilin lulus numerik. Tidak ada mekanisme atau detail akses pesawat. Gerbang 1 visual belum.',''].join('\n');
-fs.writeFileSync('qa/asset-037-teknis.md',report);console.log(report);
+fs.writeFileSync('qa/eps037/QA-TEKNIS.md',report);console.log(report);

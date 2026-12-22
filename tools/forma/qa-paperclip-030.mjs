@@ -46,5 +46,5 @@ for(const a of actors.filter(a=>expected[a.k]?.includes('lamps')||expected[a.k]?
   }
 }
 const report=['# QA teknis Episode 030','',keys.length+'/'+keys.length+' strict compile dan source reproducible (pipeline build); '+rows.length+'/'+keys.length+' loader asli GLTFLoader r128 + formaAktor/formaDandani. '+setup+' setup kamera numerik. Tidak ada renderer; adapter kanvas hanya untuk tekstur.','','| Aset | Tapak Y (m) | Mesh | Vertex | Part |','|---|---:|---:|---:|---|',...rows.map(r=>'| '+r.join(' | ')+' |'),'','Pivot beam/pan timbangan dan kontrol nyala 3 aset lulus numerik. Tidak ada vertex nonfinite atau tapak di luar ±.02 m. Preview Sculta bukan potret studio; Gerbang 1 visual belum disetujui.',''].join('\n');
-fs.writeFileSync('qa/asset-030-teknis.md',report);
+fs.writeFileSync('qa/eps030/QA-TEKNIS.md',report);
 console.log(report);

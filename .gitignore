@@ -1,7 +1,12 @@
 node_modules/
 dist/
 output/
-qa/
+# qa/: catatan QA yang dikurasi di-commit (qa/epsNNN/*.md, gambar lembar). Hasil otomatis alat QA tidak:
+qa/[0-9][0-9][0-9]-*/
+qa/props/
+qa/motion.json
+qa/forma/
+episodes/qa/
 *.wav
 .DS_Store
 Thumbs.db

@@ -6,9 +6,9 @@ Kalau isi dokumen lain bertentangan dengan file ini, ikuti file ini. Kalau keada
 ## 1. Mulai dari mana
 
 - **`main` adalah sumber utama.** Setiap pekerjaan baru dimulai dari `main` terbaru, di branch baru (satu topik/episode per branch).
-- Jangan memulai dari branch lama. Branch selain `main` adalah jejak kerja: isinya sudah digabung, atau diarsipkan (lihat §8).
+- Jangan memulai dari branch lama. Branch selain `main` adalah jejak kerja: isinya sudah digabung, atau diarsipkan (lihat §9).
 - Selesai bekerja: commit, push ke branch sendiri, lalu laporkan ke user. Penggabungan ke `main` hanya atas permintaan user.
-- Setelah sesuatu diperbaiki, catat di file ini (§6 status, §7 yang dipakai), supaya chat berikutnya tahu.
+- Setelah sesuatu diperbaiki, catat di file ini (§6 status, §3–§5 yang dipakai), supaya chat berikutnya tahu.
 
 ## 2. Dua jalur produksi video
 
@@ -31,8 +31,9 @@ Kedua jalur memakai sumber yang sama:
 - Program **Sculta** (npm `sculta-3d`, dulu Forma) dipakai untuk kompilasi tapi **tidak di-commit**.
 - **Gerbang 1 (lembar aset):** setiap aset baru atau revisi wajib dipotret dulu sebelum dipakai di adegan.
   - Alat: `motion/tools/uji-aset.sh`.
-  - Lembar QA lama ada di `qa/`.
-- Daftar aset per pustaka/episode: `motion/pustaka/glb-*.txt`. Catatan per episode: `tools/forma/<EPISODE>.md`.
+  - Hasil render preview per aset: `qa/forma/`.
+- Daftar aset per pustaka/episode: `motion/pustaka/glb-*.txt`.
+- **Semua catatan aset satu episode ada di satu folder `qa/eps<NNN>/`**: `ASET-<NNN>.md`, `QA-TEKNIS.md`, `PREVIEW.md`, `REVISI.md`. Lihat `qa/README.md`.
 - Isi folder aset lain:
   - `assets/polyfork/`: aset pihak ketiga; lihat `CREDITS.md`.
   - `assets/gerak/`: data gerak, yaitu hasil panggang CozyClay dan 95 klip mocap CMU di `assets/gerak/mocap/`.
@@ -78,12 +79,25 @@ Asisten di luar Claude Code (mis. ChatGPT) **tidak** memakai skill motion-format
 |---|---|---|---|
 | 001–014, 016–023 | ada (lihat `EPISODES.md`) | **sudah dibangun**, pratinjau HTML privat. Gerak CozyClay terpasang di 003, 006, 016, 022 | selesai |
 | 015 Wojtek | ditahan | **dilewati** atas permintaan user | — |
-| 024–025, 027–038 | ada, VO menyusul | belum | **selesai** (generator GPT, dirapikan Claude). Catatan QA: `qa/asset-0NN-*.md`, `qa/preview-0NN.md`, `qa/eps0NN/` |
+| 024–025, 027–038 | ada, VO menyusul | belum | **selesai** (generator GPT, dirapikan Claude). Catatan: `qa/eps0NN/` |
 | 026 Serangan Umum 1 Maret | ada, VO menyusul | **pilot**, versi Claude: TOKOH_V2, aset dan adegan sudah diperbaiki. Papan GPT: `papan.md`; papan Claude: `papan-claude.md`. Timing kata GPT disimpan di `kata-gpt.js` | selesai |
 
 Pelajaran dari perbandingan GPT vs Claude di 026: `motion/PANDUAN-PAPAN-CERITA.md`, bagian "Pelajaran dari banding 026".
 
-## 7. Dokumen rujukan
+## 7. Susunan folder
+
+| Folder | Isi |
+|---|---|
+| `assets/` | `forma/` (aset Sculta: `.glb` + `src/*.forma`), `gerak/`, `kaki/`, `tokoh/`, `polyfork/` |
+| `engine/` | mesin engine A + karakter `chars*.js` (dipakai kedua jalur) |
+| `episodes/NNN-*/` | engine A per episode: `story.js`, `meta.json`, `voice.mp3`, `words.json`. Nomor 8xx/9xx = episode uji, bukan produksi |
+| `motion/` | jalur B: `episodes/` (resep `scene.ed`), `kit/`, `pustaka/`, `tools/`, panduan |
+| `tools/` | alat engine A (`build`, `qa-*`, `render`, `status`, …); `forma/` generator aset; `cozyclay/`, `baku/` gerak dan rig; `arsip/` skrip sekali pakai |
+| `qa/` | catatan QA per episode `qa/eps<NNN>/` + preview aset `qa/forma/` (lihat `qa/README.md`) |
+| `docs/` | `STYLE-GUIDE.md`, `PRODUKSI-TOP10.md` |
+| `output/`, `dist/` | hasil kerja lokal, tidak di-commit |
+
+## 8. Dokumen rujukan
 
 | Dokumen | Isi |
 |---|---|
@@ -94,7 +108,7 @@ Pelajaran dari perbandingan GPT vs Claude di 026: `motion/PANDUAN-PAPAN-CERITA.m
 | `docs/STYLE-GUIDE.md` | standar engine A (STANDAR 819) |
 | `EPISODES.md` | daftar episode engine A (`npm run status` membuat ulang) |
 
-## 8. Branch
+## 9. Branch
 
 - Digabung ke `main` (22 Des 2026):
   - `claude/optimistic-goodall-dkc4dl`, yang sudah memuat semua branch `chatgpt/eps0NN-*-assets` 024–038 dan `chatgpt/eps026-motion`.
@@ -110,7 +124,7 @@ Pelajaran dari perbandingan GPT vs Claude di 026: `motion/PANDUAN-PAPAN-CERITA.m
     - `claude/friendly-cori-vomqq6`: studi reel, sudah dibatalkan.
   - Branch-branch ini tidak dihapus tanpa izin user.
 
-## 9. Aturan tetap
+## 10. Aturan tetap
 
 **Repo dan data**
 - Repo **publik**: jangan commit API key atau data pribadi, dan jangan meminta key.

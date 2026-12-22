@@ -27,4 +27,4 @@ for(const [label,v] of [['padam',0],['nyala',1.5]]){
  if(!n)throw Error('missing bulb');
 }
 const report=['# QA teknis Episode 038','',keys.length+'/'+keys.length+' strict dan source reproducible (build); '+rows.length+'/'+keys.length+' GLTFLoader r128 + formaAktor/formaDandani; '+QA_SHOTS.length+' setup kamera numerik. Canvas adapter; tidak ada renderer.','','| Aset | Tapak Y | Mesh | Vertex | Part |','|---|---:|---:|---:|---|',...rows.map(r=>'| '+r.join(' | ')+' |'),'','Kontrol nyala/padam lampu lulus numerik. Hias CRT, papan dan koran dimuat melalui adapter kanvas; bukan verifikasi piksel. Properti dekoratif sipil dan analogi. Gerbang 1 visual belum.',''].join('\n');
-fs.writeFileSync('qa/asset-038-teknis.md',report);console.log(report);
+fs.writeFileSync('qa/eps038/QA-TEKNIS.md',report);console.log(report);

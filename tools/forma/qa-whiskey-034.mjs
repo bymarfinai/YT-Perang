@@ -25,4 +25,4 @@ for(const a of actors.filter(a=>piv[a.k])){
  if(p.fl&&(Math.abs(p.fl.rotation.x-1.1)>1e-6||Math.abs(p.rl.rotation.x-1.1)>1e-6||Math.abs(p.panel.position.x-.053)>1e-6))throw Error('motor pose');
 }
 const report=['# QA teknis Episode 034','',keys.length+'/'+keys.length+' strict dan source reproducible (build); '+rows.length+'/'+keys.length+' GLTFLoader r128 + formaAktor/formaDandani; '+QA_SHOTS.length+' setup kamera numerik. Canvas adapter; tidak ada renderer.','','| Aset | Tapak Y | Mesh | Vertex | Part |','|---|---:|---:|---:|---|',...rows.map(r=>'| '+r.join(' | ')+' |'),'','Pivot dan pose roda, panel motor dan tutup peti lulus numerik. Hias dimuat via adapter canvas, bukan verifikasi piksel. Gerbang 1 visual belum.',''].join('\n');
-fs.writeFileSync('qa/asset-034-teknis.md',report);console.log(report);
+fs.writeFileSync('qa/eps034/QA-TEKNIS.md',report);console.log(report);

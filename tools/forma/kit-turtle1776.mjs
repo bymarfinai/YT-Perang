@@ -1,5 +1,5 @@
 // P11 / 028 — American Revolution, exterior museum-style visual assets.
-// References in TURTLE-028.md. Visible: curved oak hull, metal bands, copper crown;
+// References in qa/eps028/ASET-028.md. Visible: curved oak hull, metal bands, copper crown;
 // sailing ship with three masts, layered wales, stern windows and shrouds;
 // steep Dutch-style brick gables; thick wooden joiner's bench.
 // Hidden surfaces, colors and dimensions are artistic estimates. Nonfunctional exhibits.

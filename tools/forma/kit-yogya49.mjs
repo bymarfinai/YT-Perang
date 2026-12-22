@@ -1,4 +1,4 @@
-// P10 / Yogyakarta 1949. Photo references and assumptions: YOGYA-026.md.
+// P10 / Yogyakarta 1949. Photo references and assumptions: qa/eps026/ASET-026.md.
 // Visible: Pal Putih square taper, crown and stepped base; Toegoe twin towers,
 // arcades and balcony; colonial post office arched windows and hipped tiled roof;
 // Malioboro shop awnings and stepped gables; Javanese limasan clay roof and timber.

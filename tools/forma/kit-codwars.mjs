@@ -1,4 +1,4 @@
-// P9 / 025 Cod Wars — V2, review Claude. Visible: brown mottling / pale lateral line / three dorsal fins; stepped ship bridges, aft working deck, four aircraft nacelles, submarine sail, dock architecture and radome silhouette. Hidden surfaces, fittings, dimensions and colors inferred. See CODWARS-025.md. Exterior visual approximations, not engineering models.
+// P9 / 025 Cod Wars — V2, review Claude. Visible: brown mottling / pale lateral line / three dorsal fins; stepped ship bridges, aft working deck, four aircraft nacelles, submarine sail, dock architecture and radome silhouette. Hidden surfaces, fittings, dimensions and colors inferred. See qa/eps025/ASET-025.md. Exterior visual approximations, not engineering models.
 // Forma axes: x transverse, y fore-aft (bow -y), z up. All dimensions metres.
 import fs from 'node:fs';
 import { f, M, hex, pts2, P } from './kit-kendaraan.mjs';

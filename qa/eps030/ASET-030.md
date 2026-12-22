@@ -28,4 +28,4 @@ node tools/forma/kit-paperclip-030.mjs
 FORMA=/path/to/sculta node tools/forma-build.mjs roket-saturnus-pajangan,wahana-modul-bulan,menara-pameran-angkasa,fasad-reruntuhan-eropa-1945,terowongan-industri-lengkung,barang-gangway-kapal-klasik,perabot-timbangan-klasik,barang-lilin-peringatan,barang-paspor-klasik,barang-klip-kertas,barang-stempel-kayu
 ```
 
-Status: 11 model, 1059 pernyataan bagian, strict 11/11, source reproducible 11/11, loader asli 11/11, 59 setup kamera numerik. Preview compiler diperiksa; 3 model direvisi (wahana Bulan, reruntuhan, klip). Menunggu Gerbang 1 visual oleh reviewer. Tidak ada potret studio asli. Lihat `qa/asset-030-teknis.md`, `qa/preview-030.md` dan fixture `motion/pustaka/uji-paperclip-030.js`.
+Status: 11 model, 1059 pernyataan bagian, strict 11/11, source reproducible 11/11, loader asli 11/11, 59 setup kamera numerik. Preview compiler diperiksa; 3 model direvisi (wahana Bulan, reruntuhan, klip). Menunggu Gerbang 1 visual oleh reviewer. Tidak ada potret studio asli. Lihat `qa/eps030/QA-TEKNIS.md`, `qa/eps030/PREVIEW.md` dan fixture `motion/pustaka/uji-paperclip-030.js`.

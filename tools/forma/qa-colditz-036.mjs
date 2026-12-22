@@ -22,4 +22,4 @@ for(const b of QA_SHOTS){b.siap();if(![...b.kam,...b.lihat,...b.bay].every(Numbe
 const plane=actors.find(a=>a.k==='pesawat-layang-colditz-pajangan').obj;
 let cloth=0;plane.traverse(m=>{if(m.isMesh&&m.name==='canvas'){cloth++;if(!m.material.map||!m.geometry.attributes.uv)throw Error('cloth material missing');}});if(!cloth)throw Error('cloth mesh missing');
 const report=['# QA teknis Episode 036','',keys.length+'/'+keys.length+' strict dan source reproducible (build); '+rows.length+'/'+keys.length+' GLTFLoader r128 + formaAktor/formaDandani; '+QA_SHOTS.length+' setup kamera numerik. Canvas adapter; tidak ada renderer.','','| Aset | Tapak Y | Mesh | Vertex | Part |','|---|---:|---:|---:|---|',...rows.map(r=>'| '+r.join(' | ')+' |'),'','Motif kain: material dan UV tersedia, hias melalui adapter canvas, bukan verifikasi piksel. Tidak ada bagian bergerak atau sistem peluncuran. Gerbang 1 visual belum.',''].join('\n');
-fs.writeFileSync('qa/asset-036-teknis.md',report);console.log(report);
+fs.writeFileSync('qa/eps036/QA-TEKNIS.md',report);console.log(report);

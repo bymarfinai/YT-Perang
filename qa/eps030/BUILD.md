@@ -1,6 +1,6 @@
 # QA build Episode 030
 
-Strict Sculta 0.4.7 and source reproducibility passed. GLB headers and PNG signatures checked. See asset-030-teknis.md for native loader QA.
+Strict Sculta 0.4.7 and source reproducibility passed. GLB headers and PNG signatures checked. See QA-TEKNIS.md (same folder) for native loader QA.
 
 | Asset | GLB bytes | PNG bytes |
 |---|---:|---:|

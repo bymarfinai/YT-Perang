@@ -102,6 +102,9 @@ Kendaraan paling gampang kelihatan "mainan balok". Aturan tambahannya:
   dimaksud (hitung dari generator), bukan ditebak.
 - Lihat sendiri tiap potret: objek kepotong, bidang polos, silau, tulisan tak terbaca, melayang/tembus, kembar.
 - Baris di `motion/SERAH-TERIMA.md` §7, status "menunggu Gerbang 1".
+- Semua catatan aset satu episode di **satu folder** `qa/eps<NNN>/` (lihat `qa/README.md`):
+  `ASET-<NNN>.md` (referensi foto + inventaris), `QA-TEKNIS.md` (strict/loader), `PREVIEW.md` (gambar preview),
+  `REVISI.md` (catatan review). Jangan menaruh catatan episode di `tools/forma/` atau langsung di `qa/`.
 
 ## 5. Aturan repo
 - Commit + push di branch sendiri. Jangan merge, jangan PR kecuali diminta.

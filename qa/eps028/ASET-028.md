@@ -22,4 +22,4 @@ Reuse yang diperiksa di pustaka: kapal-selam (warisan modern), dermaga-kayu, bar
 Sculta 0.4.7; x lebar, y panjang/depan negatif, z atas. Engine x,z,-y. Kapal layar lunas z=0; garis permukaan air artistik sekitar 5.1 m. Turtle model padat visual, tanpa sarat operasional. Poros animasi ilustratif tercantum dalam motion/pustaka/uji-turtle1776.js. Material linear nama pustaka. Tidak ada tulisan/logo dalam mesh.
 
 ## Status
-Produksi 6 aset selesai; menunggu Gerbang 1 visual oleh reviewer. Preview Sculta empat sudut, bukan studio motion-format. Fixture 41 setup bidikan disiapkan; validasi numerik menggunakan loader asli tanpa renderer. Laporan qa/asset-028-teknis.md.
+Produksi 6 aset selesai; menunggu Gerbang 1 visual oleh reviewer. Preview Sculta empat sudut, bukan studio motion-format. Fixture 41 setup bidikan disiapkan; validasi numerik menggunakan loader asli tanpa renderer. Laporan qa/eps028/QA-TEKNIS.md.

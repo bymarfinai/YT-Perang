@@ -20,4 +20,4 @@ Reuse: fasad-kolonial, kapal-selam (ilustrasi generik modern), kapal-kargo dan k
 node tools/forma/kit-whiskey-034.mjs
 FORMA=/path/sculta node tools/forma-build.mjs kapal-selam-whiskey-pajangan,barang-miniatur-kapal-selam,barang-motor-mini-klasik,barang-peti-suku-cadang,barang-papan-bengkel-tutup,barang-bollard-dermaga-besi
 
-Final: 6 model, 383 part; strict/reproducible/loader 6/6; 42 setup kamera numerik. Preview Sculta diperiksa; revisi trim menara, dudukan papan dan sambungan lampu motor. Hias via adapter kanvas, bukan verifikasi piksel. Kapal historis statis, tanpa propulsi, sirip atau perlengkapan militer. Menunggu Gerbang 1 visual; potret studio asli belum. [QA](../../qa/asset-034-teknis.md) · [Preview](../../qa/preview-034.md).
+Final: 6 model, 383 part; strict/reproducible/loader 6/6; 42 setup kamera numerik. Preview Sculta diperiksa; revisi trim menara, dudukan papan dan sambungan lampu motor. Hias via adapter kanvas, bukan verifikasi piksel. Kapal historis statis, tanpa propulsi, sirip atau perlengkapan militer. Menunggu Gerbang 1 visual; potret studio asli belum. [QA](QA-TEKNIS.md) · [Preview](PREVIEW.md).
