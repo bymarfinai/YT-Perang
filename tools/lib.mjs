@@ -56,7 +56,8 @@ export function composeStory(src) {
 }
 
 /** Pustaka gerak (assets/gerak/*.json, hasil tools/cozyclay/bake.mjs) → {nama: data}; dipakai engine kalau window.GERAK_CC.
-    Klip dasar (CozyClay) selalu ikut. Klip mocap (assets/gerak/mocap/*.json, puluhan klip) hanya ikut kalau namanya
+    Klip dasar (CozyClay) selalu ikut. Pustaka mocap lama diarsipkan di assets/gerak/arsip/mocap dan TIDAK dibaca; klip yang mau dipakai
+    lagi dipindah ke assets/gerak/mocap, dan hanya ikut kalau namanya
     tertulis harfiah di `teks` (story.js) sebagai 'nama' / "nama" / 'nama<' → ukuran HTML episode tidak membengkak.
     teks === '*' → semua klip (galeri). */
 export function gerakLib(teks = '') {

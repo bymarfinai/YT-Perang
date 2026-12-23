@@ -1,0 +1,81 @@
+# Gerak tokoh 3D ber-rig (infantri Tripo)
+
+Dibuka saat memilih, menambah, atau memperbaiki gerak tokoh ber-rig Mixamo.
+
+**Status 23 Des 2026:** baru dipakai di galeri. Belum disambung ke engine episode (`story-template.html`) dan wajah infantri masih polos. Jangan dipasang ke episode sebelum user menyetujui pratinjaunya.
+
+## Isi
+
+| Berkas | Isi |
+|---|---|
+| `assets/tokoh/infantri-tripo.glb`, `senapan-tripo.glb` | tokoh ber-rig (nama tulang Mixamo) dan senapan |
+| `assets/gerak/tripo/*.json` | 101 preset Tripo, dipadatkan |
+| `tools/tripo/preset.json` | label, kelompok, dan sikap senapan tiap preset |
+| `assets/gerak/senjata.json` + `assets/gerak/v3/` | 30 gerak bersenjata + 17 klip mocap dasarnya |
+| `engine/gerak-lapis.js` | modul `YTGerakLapis`: kaki, senapan, lengan, alat ukur |
+| `assets/gerak/arsip/mocap/` | pustaka mocap lama (arsip, tidak dibaca build) |
+
+## Memilih gerak
+1. Cari dulu di galeri: `node tools/tripo/galeri-tripo.mjs` → `dist/gerak-tripo.html`. User lebih suka gerak Tripo daripada mocap lama.
+2. Tidak ada yang cocok → ambil dari Tripo lewat MCP: preset (`tripo_list_motion_presets` → `tripo_retarget_model`) atau `tripo_text_to_motion`. Kirim bertahap, sekitar 7 tugas sekali jalan. Biaya kredit tidak terlihat dari MCP, jadi tanya user dulu.
+3. Taruh klip `.glb` di satu folder, tambah entri di `preset.json`, lalu `node tools/tripo/padat.mjs <folder>`. Opsi: `jalan` (laju maju dibuang supaya bisa diulang, dicatat di `laju`), `potong` (buang N frame akhir yang rusak), `senjata`.
+
+## Senapan: pilih cara bawa dari geraknya
+
+| Sikap | Untuk |
+|---|---|
+| `bidik`, `tembak` | menembak; `tembak-klip` kalau badan di klip sudah menyerong sendiri |
+| `siaga`, `sandang` | berdiri, jalan, lari; badan dan kepala ditegakkan |
+| `peluk` | kena pukul, terjun, berguling: dua tangan, ikut putaran dada, pose klip utuh |
+| `tenteng` | jatuh, kabur: tangan kanan saja, moncong rebah saat tangan dekat tanah |
+| `punggung` | tinju, tendang, memanjat: kedua tangan bebas |
+| `tanah` | duduk terluka: tergeletak di samping |
+
+Sikap bisa berganti di tengah klip: `[[0,'siaga'],[0.16,'tembak']]` (pecahan durasi). `peluk` dan `tenteng` harus satu sikap untuk seluruh klip.
+
+## Urutan per frame
+```js
+const GL = YTGerakLapis, R = GL.rig(THREE, model);
+// sekali per klip; pasang(t) = kembalikan tulang ke pose klip, lalu mixer.setTime(t)
+const kal = GL.siapkanKlip(R, pasang, durasi, { siklus });
+const badan = t => { pasang(t); GL.terapKlip(R, kal, t); model.updateMatrixWorld(true); };
+const jalur = GL.siapkanSenjata(R, senapan, 'peluk', badan, durasi, { siklus });   // hanya peluk & tenteng
+const jd = GL.jadwal('peluk', durasi);
+// tiap frame
+badan(t); const st = jd.pada(t); st.t = t; st.baku = jalur(t);
+const s = GL.senjata(R, senapan, st);
+GL.tabrak(R, { sisi: s.bebas || [] });   // tanpa senapan: ['Left', 'Right']
+```
+
+## Aturan
+1. **Klip asli dipertahankan.** Koreksi kecil, dibatasi, dan halus. Kalau hasil koreksi lebih aneh daripada klip mentah, koreksinya yang salah.
+2. **Koreksi dihitung per klip lalu dihaluskan di waktu.** Penyelesai yang bebas per frame membuat telapak atau senapan berkedip walau tiap frame tampak benar.
+3. **Benda dulu, tangan menyusul.** Letak senapan ditentukan dari badan, lalu lengan di-IK ke gagang. Tangan yang tidak terjangkau dilepas dengan sengaja, bukan dibiarkan mengambang di dekat benda.
+4. **Tidak ada yang tembus**: lengan, senapan, badan, kaki, kepala, tanah, termasuk saat jatuh dan berguling.
+5. **Lulus uji belum cukup.** Lihat lembar kontak dari minimal dua sudut dan dekatkan kamera ke momen rawan (tangan dekat kepala, badan membungkuk, menyentuh tanah).
+
+## Gerbang
+`node tools/tripo/uji-gerak.cjs dist/gerak-tripo.html [nama,nama]`
+
+| Ukuran | Batas |
+|---|---|
+| lengan masuk badan, kaki tembus tanah | 1,5 cm |
+| senapan masuk badan atau kaki | 3 cm; tidak boleh di bawah tanah |
+| tangan ke gagang | 3 cm |
+| senapan ke pusat kepala | 12 cm saat membidik, 18 cm selain itu |
+| kulit terendah | sol −1,5 cm, seluruh badan −2,5 cm |
+| telapak menapak | miring 12°, angguk 8° |
+| putar telapak (60 fps) | 400°/dtk atau 1,6 × klip mentah |
+
+Getar moncong ikut dicetak tetapi belum menjadi syarat lulus. Yang masih gagal ringan: `golf`, `play_video_game`, `hit_to_stomach` (telapak), `scared_02` (lengan). Jangan melonggarkan batas supaya lulus.
+
+## Jebakan
+- `AnimationMixer` hanya menulis tulang yang nilainya berubah. Kembalikan tulang ke pose klip sebelum `setTime`, kalau tidak koreksi menumpuk dan kaki terpuntir.
+- Klip sumber bisa rusak: `dive` meloncat 1,7 m di 2 frame terakhir. Periksa lompatan pinggul di awal dan akhir klip.
+- Sambungan putaran klip dasar `menunggu` meloncat ±15 cm (`berdiri-siaga` dan sejenisnya). Potong adegan sebelum detik 6,4 sampai ini diperbaiki.
+- Popor yang terjepit paha dan perut didorong bolak-balik kalau arah keluarnya selalu yang terdekat; pakai arah keluar tetap.
+- Klip ayunan pedang tidak cocok langsung untuk senapan: larasnya menembus helm.
+- Jari tokoh ini menyatu seperti sarung tangan dan tidak menekuk. Tali senapan di punggung belum ada.
+
+## Lisensi
+Paket Tripo berbayar: model boleh dipakai komersial. Paket gratis: tidak. Kredit di `assets/tokoh/CREDITS.md`. Repo ini publik.
