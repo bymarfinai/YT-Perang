@@ -61,7 +61,13 @@ const R = GL.rig(THREE, M, { tinggi: V.tinggi }); V.pasang(R, peta);            
 - Tokoh baru = satu resep di `TOKOH`; `kantong: false` sudah bawaan. Resep hasil halaman pabrik (tombol Salin resep) bisa ditempel langsung.
 - Rambut, janggut, topi, dan muka dibuat di kepala asli lalu diubah bersama lewat `bentuk()`, jadi komponen baru cukup dicocokkan sekali.
 - Baju = cat ulang tekstur + geser titik sedikit. Rok, kebaya, sarung, dan jubah belum bisa; anak kecil butuh proporsi sendiri.
-- Halaman coba-coba: `node tools/tripo/studio-orang.mjs` → `dist/pabrik-karakter.html` (20 tokoh + racik sendiri). Urutan tokoh di `uji-gerak.cjs`: `TOKOH=5` sampai `24`.
+- **Pasukan** (`YTOrangTripo.PASUKAN`): 4 regu isi 8 orang, `pejuang-1..8`, `inggris-1..8`, `baret-1..8`, `infantri-1..8`. Seragam sama, muka/badan/topi beda. Untuk adegan baris atau berkelompok:
+  ```js
+  for (const o of YTOrangTripo.barisan('inggris', 12, { kolom: 4, baris: true, benih: 3 })) { /* o.resep, o.x, o.z, o.putar, o.mulai (detik), o.tempo */ }
+  ```
+  Orang yang sama tidak pernah bersebelahan, dan langkah tiap orang mulai di waktu sedikit berbeda.
+- Halaman coba-coba: `node tools/tripo/studio-orang.mjs` → `dist/pabrik-karakter.html` (20 tokoh, 4 pasukan, racik sendiri; `barisan-*.mp4` di folder yang sama ikut tampil). Urutan tokoh di `uji-gerak.cjs`: `TOKOH=5` sampai `24` = 20 tokoh, `25` sampai `56` = pasukan.
+- **Pemain bola**: data 549 pemain aktif dan jersey timnas/klub ada di folder terpisah `bola/` (sementara, nanti pindah ke repo sendiri); mesinnya (jersey, celana pendek, kaus kaki, nomor, rambut modern) ikut di `orang-tripo.js`, `ragam-tripo.js`, `muka-tripo.js`. Lihat `bola/README.md`.
 
 ## Opa Jenderal dari cetakan
 `engine/opa-tripo.js` (`YTOpaTripo`), dipakai lewat resep `opa` (muat berkas ini sebelum `ragam-tripo.js`). Tanpa kredit Tripo. Belum dipasang ke episode mana pun.

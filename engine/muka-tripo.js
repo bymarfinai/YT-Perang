@@ -41,7 +41,8 @@
       const m = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ map: tx, emissive: '#ffffff', emissiveMap: tx, emissiveIntensity: CAHAYA, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })); m.frustumCulled = false; m.renderOrder = 2; G.add(m); }
     // hidung: tonjolan kecil warna kulit, supaya muka punya profil dari samping
     const mKulit = new THREE.MeshStandardMaterial({ color: kulit.warna, emissive: kulit.pijar, emissiveIntensity: CAHAYA, roughness: .95 });
-    { const y = 138.7, s = gaya === '3d' ? 1.25 : 1, m = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14), mKulit); m.scale.set(1.75 * s * hd[0], 1.6 * s * hd[1], 2 * s * hd[2]); m.position.set(0, y, zPada(0, y) + .2 * s); m.frustumCulled = false; G.add(m); }
+    { const y = 138.7, s = gaya === '3d' ? 1.25 : 1, m = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14), mKulit); m.scale.set(1.75 * s * hd[0], 1.6 * s * hd[1], 2 * s * hd[2]); m.position.set(0, y, zPada(0, y) + .2 * s); m.frustumCulled = false; G.add(m);
+      if (wj.batang) { const b = new THREE.Mesh(new THREE.SphereGeometry(1, 18, 14), mKulit); b.scale.set(.95 * hd[0] ** .5, 3.6, 1.15 * wj.batang * hd[2] ** .5); b.position.set(0, y + 2.9, zPada(0, y + 2.9) + .1); b.rotation.x = -.12; b.frustumCulled = false; G.add(b); } }
 
     // ---------- gaya 3d: bola mata, kelopak, alis ----------
     const mata = [];
@@ -113,6 +114,7 @@
     function pose(t, st = {}) {
       const M = ekspresi(t, st.expr || 'neutral'), n1 = Math.sin(t * 1.7 + benih) * .5 + Math.sin(t * .63) * .5, kuat = Math.min(1, M.gigi + M.mo / 40), nf = Math.sin(t * 7.3) * .5 + Math.sin(t * 3.1) * .5;
       M.bi += n1 * 1.1 + nf * 1.2 * kuat; M.bo += Math.sin(t * 1.1 + 2) * .9; M.mo *= 1 + .1 * nf * kuat;
+      if (wj.pelupuk && M.buka < 1.5) M.lid = jepit(M.lid + wj.pelupuk, 0, .7); M.tilt += wj.miring || 0; M.bi += 6 * (wj.alisMiring || 0) - 5 * (wj.alisTinggi || 0); M.bo += -5 * (wj.alisMiring || 0) - 5 * (wj.alisTinggi || 0); M.mw *= wj.mulut || 1; if (M.sudut > 0) M.sudut *= wj.senyum || 1;
       const kd = M.buka > 1.4 || M.pusing > .5 || M.buka < .5 || M.jepit > .5 ? 0 : kedipPada(t), i = Math.floor(t / 2.3), a = (acak(i + 7) - .5) * 1.1, b = (acak(i + 6) - .5) * 1.1, look = st.look !== undefined ? st.look : b + (a - b) * hl((t / 2.3 - i) * 2.3 / .12);
       const bl = (x, s) => Math.round(x * s) / s; for (const q in M) M[q] = bl(M[q], 20);
       gambar(M, bl(look, 20), bl(kd, 12), bl(st.talk || 0, 12)); if (gaya === '3d') pose3D(M, look, kd); return { M, look, kedip: kd };
