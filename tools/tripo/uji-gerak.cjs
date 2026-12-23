@@ -9,6 +9,7 @@ const BATAS = { lengan: 1.5, kaki: 1.5, genggam: 3, kepala: 12, kepalaBawa: 18, 
   const kerja = async (ke, dari) => {
   const b = await chromium.launch(), p = await b.newPage(); p.on('pageerror', e => console.log('ERR', e.message));
   await p.goto('file://' + path.resolve(HTML)); await p.waitForFunction(() => window.__siap, null, { timeout: 120000 });
+  if (+process.env.TOKOH) { await p.evaluate(n => __tokoh(n), +process.env.TOKOH); await p.waitForFunction(() => window.__siap, null, { timeout: 120000 }); }   // TOKOH=1: karakter kedua di galeri, dst.
   const semua = PILIH ? PILIH.split(',') : await p.evaluate(() => __daftar), daftar = semua.filter((_, i) => i % dari === ke);
   const hasil = await p.evaluate(({ daftar, BATAS }) => {
     const T = THREE, out = [];

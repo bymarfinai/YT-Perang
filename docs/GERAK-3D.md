@@ -1,6 +1,8 @@
-# Gerak tokoh 3D ber-rig (infantri Tripo)
+# Standar tokoh & gerak 3D (dasar: Tripo)
 
-Dibuka saat memilih, menambah, atau memperbaiki gerak tokoh ber-rig Mixamo.
+Dibuka saat membuat tokoh baru, atau memilih, menambah, dan memperbaiki gerak tokoh ber-rig Mixamo.
+
+**Prinsip (keputusan user):** infantri Tripo adalah cetakan tokoh, dan gerak Tripo adalah dasar gerak. Tokoh lain mengikuti standar cetakan ini supaya bisa ditukar tanpa mengubah gerak. Gerak baru dikembangkan dari gerak Tripo, bukan dibuat dari nol.
 
 **Status 23 Des 2026:** baru dipakai di galeri. Belum disambung ke engine episode (`story-template.html`) dan wajah infantri masih polos. Jangan dipasang ke episode sebelum user menyetujui pratinjaunya.
 
@@ -9,16 +11,41 @@ Dibuka saat memilih, menambah, atau memperbaiki gerak tokoh ber-rig Mixamo.
 | Berkas | Isi |
 |---|---|
 | `assets/tokoh/infantri-tripo.glb`, `senapan-tripo.glb` | tokoh ber-rig (nama tulang Mixamo) dan senapan |
+| `assets/gerak/rangka-tripo.json` | rangka cetakan, dibuat `tools/tripo/rangka-tripo.mjs` |
 | `assets/gerak/tripo/*.json` | 101 preset Tripo, dipadatkan |
 | `tools/tripo/preset.json` | label, kelompok, dan sikap senapan tiap preset |
 | `assets/gerak/senjata.json` + `assets/gerak/v3/` | 30 gerak bersenjata + 17 klip mocap dasarnya |
 | `engine/gerak-lapis.js` | modul `YTGerakLapis`: kaki, senapan, lengan, alat ukur |
 | `assets/gerak/arsip/mocap/` | pustaka mocap lama (arsip, tidak dibaca build) |
 
+## Tokoh baru
+Syarat model (tulis di prompt Tripo):
+- satu tokoh utuh, berdiri tegak, pose A atau T, kedua lengan lepas dari badan, kedua kaki terpisah
+- tangan kosong; senapan dan benda lain dibuat sebagai model terpisah
+- tangan sarung tinju (jari menyatu) seperti cetakan; jari yang terpisah mudah robek saat di-rig
+- proporsi mendekati cetakan (panjang lengan, lebar bahu, tinggi pinggul dalam ±25%)
+- tanpa logo atau simbol
+
+Langkah:
+1. Buat model di Tripo → **user memilih modelnya** → rig dengan rig Tripo (Mixamo) → unduh GLB → padatkan sampai ≤ 3 MB.
+2. `node tools/tripo/cek-tokoh.mjs <tokoh.glb>`. `GAGAL` = rig ulang. `•` = catatan, lihat gambarnya.
+3. `node tools/tripo/galeri-tripo.mjs --model assets/tokoh/infantri-tripo.glb,<tokoh.glb>` → galeri dengan pilihan Karakter.
+4. `TOKOH=1 node tools/tripo/uji-gerak.cjs dist/gerak-tripo.html`, lalu bandingkan gambar dekatnya dengan cetakan (tangan ke senapan, helm, lutut).
+5. Tunjukkan ke user. Setelah disetujui, baru simpan ke `assets/tokoh/` dan catat di `CREDITS.md`.
+
+Kenapa gerak bisa dipakai bersama: nama tulang sama, tetapi arah tulang istirahat tiap rig Tripo **berbeda** (sampai 165°). Klip tidak boleh disalin langsung; `alihkan` menerjemahkannya lewat `assets/gerak/rangka-tripo.json`. `tokoh` memutar model yang tidak menghadap depan, dan `rig` memperbaiki jari yang menumpuk. Teruji 23 Des 2026 pada rig Tripo kedua yang punya ketiga masalah itu: 135/138 lulus, sama dengan cetakan.
+
+```js
+const model = GL.tokoh(THREE, gltf.scene), R = GL.rig(THREE, model);
+const AL = GL.alihkan(R, GL.sumber(THREE, rangkaTripo));
+// AL.sama → klip bisa dipakai langsung; kalau tidak: AL.klip(tulang, n, (frame, i) => [x,y,z,w], pinggul)
+```
+
 ## Memilih gerak
 1. Cari dulu di galeri: `node tools/tripo/galeri-tripo.mjs` → `dist/gerak-tripo.html`. User lebih suka gerak Tripo daripada mocap lama.
-2. Tidak ada yang cocok → ambil dari Tripo lewat MCP: preset (`tripo_list_motion_presets` → `tripo_retarget_model`) atau `tripo_text_to_motion`. Kirim bertahap, sekitar 7 tugas sekali jalan. Biaya kredit tidak terlihat dari MCP, jadi tanya user dulu.
-3. Taruh klip `.glb` di satu folder, tambah entri di `preset.json`, lalu `node tools/tripo/padat.mjs <folder>`. Opsi: `jalan` (laju maju dibuang supaya bisa diulang, dicatat di `laju`), `potong` (buang N frame akhir yang rusak), `senjata`.
+2. Hampir cocok → kembangkan dari gerak Tripo itu: potong, ubah kecepatan, ganti sikap senapan, atau gabungkan. Pustaka v3 hanya untuk 30 gerak bersenjata yang sudah ada.
+3. Tidak ada yang cocok → ambil dari Tripo lewat MCP: preset (`tripo_list_motion_presets` → `tripo_retarget_model`) atau `tripo_text_to_motion`. Kirim bertahap, sekitar 7 tugas sekali jalan. Biaya kredit tidak terlihat dari MCP, jadi tanya user dulu.
+4. Taruh klip `.glb` di satu folder, tambah entri di `preset.json`, lalu `node tools/tripo/padat.mjs <folder>`. Opsi: `jalan` (laju maju dibuang supaya bisa diulang, dicatat di `laju`), `potong` (buang N frame akhir yang rusak), `senjata`.
 
 ## Senapan: pilih cara bawa dari geraknya
 
@@ -67,10 +94,11 @@ GL.tabrak(R, { sisi: s.bebas || [] });   // tanpa senapan: ['Left', 'Right']
 | telapak menapak | miring 12°, angguk 8° |
 | putar telapak (60 fps) | 400°/dtk atau 1,6 × klip mentah |
 
-Getar moncong ikut dicetak tetapi belum menjadi syarat lulus. Yang masih gagal ringan: `golf`, `play_video_game`, `hit_to_stomach` (telapak), `scared_02` (lengan). Jangan melonggarkan batas supaya lulus.
+Getar moncong ikut dicetak tetapi belum menjadi syarat lulus. Hasil cetakan: 135/138; yang masih gagal ringan: `golf`, `play_video_game` (telapak), `scared_02` (lengan). Hasilnya harus sama dalam urutan pemutaran apa pun. Jangan melonggarkan batas supaya lulus.
 
 ## Jebakan
 - `AnimationMixer` hanya menulis tulang yang nilainya berubah. Kembalikan tulang ke pose klip sebelum `setTime`, kalau tidak koreksi menumpuk dan kaki terpuntir.
+- Saat ganti klip, kembalikan semua tulang ke pose istirahat dulu. Klip acuan (`walk`) harus diukur sepanjang durasinya sendiri, bukan durasi klip yang sedang diputar.
 - Klip sumber bisa rusak: `dive` meloncat 1,7 m di 2 frame terakhir. Periksa lompatan pinggul di awal dan akhir klip.
 - Sambungan putaran klip dasar `menunggu` meloncat ±15 cm (`berdiri-siaga` dan sejenisnya). Potong adegan sebelum detik 6,4 sampai ini diperbaiki.
 - Popor yang terjepit paha dan perut didorong bolak-balik kalau arah keluarnya selalu yang terdekat; pakai arah keluar tetap.

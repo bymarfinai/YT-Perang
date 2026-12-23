@@ -36,6 +36,14 @@
   }
 
   /* ---------- 1. rig sasaran: ukur sekali, dalam pose istirahat (pose bind) ---------- */
+  /* Bungkus GLB tokoh supaya menghadap +z dengan kiri = +x (syarat seluruh modul). Rig Tripo tidak selalu menghadap depan.
+     → Group untuk rig(); g.userData.putar = derajat koreksinya */
+  function tokoh(THREE, isi) {
+    const g = new THREE.Group(); g.add(isi); g.updateMatrixWorld(true); const B = {}; isi.traverse(x => { if (x.isBone) B[nm(x.name)] = x; });
+    const P = n => B[n].getWorldPosition(new THREE.Vector3()), k = P('LeftArm').sub(P('RightArm')).normalize().add(P('LeftUpLeg').sub(P('RightUpLeg')).normalize()), sudut = Math.atan2(k.z, k.x);
+    if (Math.abs(sudut) > 3 * Math.PI / 180) { const q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), sudut); isi.quaternion.premultiply(q); isi.position.applyQuaternion(q); }
+    g.userData.putar = Math.abs(sudut) > 3 * Math.PI / 180 ? sudut * 180 / Math.PI : 0; g.updateMatrixWorld(true); return g;
+  }
   function rig(THREE, model, o = {}) {
     const A = alat(THREE), { V, Q, P, wq } = A;
     model.updateMatrixWorld(true);
@@ -43,17 +51,32 @@
     model.traverse(x => { if (x.isBone && !B[nm(x.name)]) B[nm(x.name)] = x; if (x.isSkinnedMesh && !sm) sm = x; });
     for (const n of ['Hips', 'Spine', 'Spine1', 'Neck', 'Head', 'LeftArm', 'LeftForeArm', 'LeftHand', 'RightArm', 'RightForeArm', 'RightHand', 'LeftUpLeg', 'RightUpLeg', 'LeftLeg', 'RightLeg', 'LeftFoot', 'RightFoot'])
       if (!B[n]) throw new Error('gerak-lapis: tulang ' + n + ' tidak ada di rig');
+    const jariPalsu = perbaikiJari(THREE, A, model, B);
     const mqi = wq(model).invert(), mi = model.matrixWorld.clone().invert();
     const rest = {}; for (const n in B) rest[n] = { l: B[n].quaternion.clone(), p: B[n].position.clone(), w: mqi.clone().multiply(wq(B[n])), pw: P(B[n]).applyMatrix4(mi) };
     const box = new THREE.Box3().setFromObject(model), H = o.tinggi || (box.max.y - box.min.y), k = 1.75 / H;   // k: satuan model → meter (tokoh 1,75 m)
     const urut = Object.keys(B).sort((a, b) => A.dalam(B[a]) - A.dalam(B[b]));
     const ruas = s => [P(B[s + 'Arm']).distanceTo(P(B[s + 'ForeArm'])), P(B[s + 'ForeArm']).distanceTo(P(B[s + 'Hand']))];
     const R = { THREE, A, model, B, sm, rest, H, k, urut, lengan: { Left: ruas('Left'), Right: ruas('Right') }, kakiIstirahat: Math.min(...KAKI.filter(n => B[n]).map(n => rest[n].pw.y)) };
-    R.dada = B.Spine2 || B.Spine1;
+    R.jariPalsu = jariPalsu; R.dada = B.Spine2 || B.Spine1;
     R.torso = ukurTorso(R);
     R.kepala = basisKepala(R);
     R.sol = titikSol(R); R.badan = titikBadan(R);
     return R;
+  }
+
+  /* Rig otomatis kadang menumpuk semua tulang jari satu tangan di pergelangan, jadi arah jari & telapaknya tidak terbaca.
+     Tulang jari itu diganti penanda (bukan tulang kulit) hasil cermin tangan sebelahnya; tulang aslinya dibiarkan diam di pose istirahat. */
+  function perbaikiJari(THREE, A, model, B) {
+    const P = o => model.worldToLocal(A.P(o)), JARI = ['Thumb1', 'Index1', 'Middle1', 'Ring1', 'Pinky1'], cermin = v => { v.x = -v.x; return v; }, hasil = [];
+    const rusak = s => { const h = B[s + 'Hand'], m = B[s + 'HandMiddle1'], f = B[s + 'ForeArm']; return !m || P(m).distanceTo(P(h)) < .15 * P(h).distanceTo(P(f)); };
+    for (const [s, l] of [['Left', 'Right'], ['Right', 'Left']]) { if (!rusak(s) || rusak(l)) continue;
+      const h = B[s + 'Hand'], ph = P(h), lh = P(B[l + 'Hand']), arah = (x, h) => h.clone().sub(P(B[x + 'ForeArm'])).normalize(), q = new THREE.Quaternion().setFromUnitVectors(cermin(arah(l, lh)), arah(s, ph));
+      for (const n in B) if (n.startsWith(s + 'Hand') && n !== s + 'Hand') delete B[n];
+      for (const j of JARI) { const a = B[l + 'Hand' + j]; if (!a) continue; const o = new THREE.Object3D(); o.name = 'penanda' + s + 'Hand' + j;
+        o.position.copy(h.worldToLocal(model.localToWorld(cermin(P(a).sub(lh)).applyQuaternion(q).add(ph)))); h.add(o); B[s + 'Hand' + j] = o; }
+      hasil.push(s); }
+    model.updateMatrixWorld(true); return hasil;
   }
 
   // penampang badan (elips per pita tinggi) dari verteks yang terutama ikut tulang punggung, di ruang istirahat
@@ -63,12 +86,12 @@
     const pita = Array.from({ length: PITA }, () => ({ x: [], zf: [], zb: [] }));
     if (sm) {
       const g = sm.geometry, pos = g.attributes.position, si = g.attributes.skinIndex, sw = g.attributes.skinWeight, bones = sm.skeleton.bones.map(b => nm(b.name));
-      const ke = new THREE.Matrix4().copy(model.matrixWorld).invert().multiply(sm.bindMatrix), v = new THREE.Vector3(), PUNGGUNG = new Set(['Spine', 'Spine1', 'Spine2', 'Hips']);
+      sm.skeleton.update(); const ke = new THREE.Matrix4().copy(model.matrixWorld).invert().multiply(sm.matrixWorld), v = new THREE.Vector3(), PUNGGUNG = new Set(['Spine', 'Spine1', 'Spine2', 'Hips']);
       const zc0 = rest.Hips.pw.z;
       for (let i = 0; i < pos.count; i++) {
         let best = -1, wb = 0; for (let c = 0; c < 4; c++) { const w = sw.getComponent(i, c); if (w > wb) { wb = w; best = si.getComponent(i, c); } }
         if (wb < .5 || !PUNGGUNG.has(bones[best])) continue;
-        v.fromBufferAttribute(pos, i).applyMatrix4(ke); if (v.y < y0 || v.y > y1) continue;
+        sm.getVertexPosition(i, v); v.applyMatrix4(ke); if (v.y < y0 || v.y > y1) continue;
         const b = pita[Math.min(PITA - 1, Math.floor((v.y - y0) / (y1 - y0) * PITA))]; b.x.push(Math.abs(v.x - cx)); (v.z >= zc0 ? b.zf : b.zb).push(v.z - zc0);
       }
     }
@@ -116,6 +139,37 @@
   }
 
   /* ---------- pemindah klip ---------- */
+  /* Terjemahkan klip rotasi lokal dari rangka cetakan S (sumber(THREE, rangka-tripo.json)) ke rig R yang bernama tulang sama.
+     Putaran dunia tiap tulang terhadap pose istirahatnya dipindah; beda pose istirahat (arah ruas, telapak tangan & kaki) dikoreksi sekali di awal.
+     → { sama: rangka identik (klip bisa dipakai langsung), klip(tulang[], n, q(frame, tulang) → [x,y,z,w], pinggul[n*3]) → { tulang, q: Float32Array per tulang, pinggul } } */
+  function alihkan(R, S) {
+    const { THREE, B, rest } = R, Qn = () => new THREE.Quaternion(), V = () => new THREE.Vector3(), ada = n => B[n] && S.B[n];
+    const nama = S.urut || (S.urut = Object.keys(S.B)), beda = Math.max(...nama.filter(ada).map(n => rest[n].l.angleTo(S.rest[n].l))) * 180 / Math.PI;
+    const alas = (d, u) => { const z = d.clone().normalize(), y = u.clone().addScaledVector(z, -u.dot(z)).normalize(), x = V().crossVectors(y, z); return Qn().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z)); };
+    const K = {}, arah = (r, a, b) => r[b].pw.clone().sub(r[a].pw);
+    for (const n of nama) if (ada(n)) { K[n] = Qn(); const c = ANAK[n]; if (c && ada(c)) K[n].setFromUnitVectors(arah(rest, n, c).normalize(), arah(S.rest, n, c).normalize()); }
+    for (const s of ['Left', 'Right']) {
+      const up = V().set(0, 1, 0), f = s + 'Foot', t = s + 'ToeBase'; if (ada(f) && ada(t)) K[t] = K[f] = alas(arah(S.rest, f, t), up).multiply(alas(arah(rest, f, t), up).invert());
+      const h = s + 'Hand', m = h + 'Middle1', i = h + 'Index1', p = h + 'Pinky1';
+      if ([h, m, i, p].every(ada)) { const k = alas(arah(S.rest, h, m), arah(S.rest, p, i)).multiply(alas(arah(rest, h, m), arah(rest, p, i)).invert()); for (const n of nama) if (n.startsWith(h) && ada(n)) K[n] = k; } }
+    const tinggi = (r, kaki) => r.Hips.pw.y - kaki, skala = tinggi(rest, R.kakiIstirahat) / tinggi(S.rest, S.kaki0);
+    const induk = {}; for (const n in B) induk[n] = B[n].parent && B[n].parent.isBone ? nm(B[n].parent.name) : null;
+    const akar = Qn(); { const p = B.Hips.parent; if (p) akar.copy(R.A.wq(R.model).invert().multiply(R.A.wq(p))); }
+    const urut = R.urut.filter(n => ada(n)), tetap = {}; for (const n of urut) tetap[n] = [S.rest[n].w.clone().invert(), K[n].clone().multiply(rest[n].w)];
+    function klip(tulang, N, q, pinggul) {
+      const ix = {}; tulang.forEach((t, i) => { ix[nm(t)] = i; }); const out = {}, W = {}, Ws = {}; for (const n of urut) out[n] = new Float32Array(N * 4);
+      const hp = new Float32Array(N * 3), ia = akar.clone().invert(), v = V();
+      for (let f = 0; f < N; f++) {
+        for (const n of nama) { const l = ix[n] == null ? S.rest[n].l : Qn().fromArray(q(f, ix[n])).normalize(), pr = S.B[n].parent && S.B[S.B[n].parent.name] ? Ws[S.B[n].parent.name] : null; Ws[n] = pr ? pr.clone().multiply(l) : l.clone(); }
+        for (const n in B) if (!out[n]) W[n] = null;
+        for (const n of R.urut) { const pr = induk[n] && W[induk[n]] || akar; if (!out[n]) { W[n] = pr.clone().multiply(rest[n].l); continue; }
+          W[n] = Ws[n].clone().multiply(tetap[n][0]).multiply(tetap[n][1]); const l = pr.clone().invert().multiply(W[n]).normalize(), o = out[n]; if (f && l.x * o[f * 4 - 4] + l.y * o[f * 4 - 3] + l.z * o[f * 4 - 2] + l.w * o[f * 4 - 1] < 0) l.set(-l.x, -l.y, -l.z, -l.w); l.toArray(o, f * 4); }
+        v.fromArray(pinggul, f * 3).sub(S.rest.Hips.pw).multiplyScalar(skala).applyQuaternion(ia).add(rest.Hips.p).toArray(hp, f * 3);
+      }
+      return { tulang: urut, q: out, pinggul: hp };
+    }
+    return { sama: beda < 1, beda, skala, klip };
+  }
   function pemindah(R, S, opsi = {}) {   // opsi.acuan: klip berjalan biasa, sumber kalibrasi telapak untuk klip yang jarang menapak
     const { THREE, B, rest, model } = R, A = R.A, { V, Q, P, wq } = A;
     const kor = {};
@@ -579,5 +633,5 @@
     return out;
   }
 
-  return { rig, sumber, pemindah, tanah, pijak, turunkan, telapak, siapkanKlip, terapKlip, siapkanSenjata, kalibrasiTelapak, terapKalibrasi, uraiTelapak, normalTelapak, senjata, jadwal, tabrak, ukur, ik, bingkai, SIKAP, SENAPAN, nm };
+  return { tokoh, rig, sumber, alihkan, pemindah, tanah, pijak, turunkan, telapak, siapkanKlip, terapKlip, siapkanSenjata, kalibrasiTelapak, terapKalibrasi, uraiTelapak, normalTelapak, senjata, jadwal, tabrak, ukur, ik, bingkai, SIKAP, SENAPAN, nm };
 });
