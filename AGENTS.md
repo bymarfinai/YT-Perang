@@ -135,7 +135,7 @@ Pelajaran dari perbandingan GPT vs Claude di 026: `motion/PANDUAN-PAPAN-CERITA.m
 
 - Digabung ke `main` (22 Des 2026):
   - `claude/optimistic-goodall-dkc4dl`, yang sudah memuat semua branch `chatgpt/eps0NN-*-assets` 024–038 dan `chatgpt/eps026-motion`.
-  - `claude/gerak-mocap` (TOKOH_V2/V3, mocap). Sesudah itu masih dilanjutkan (karakter dan gerak Tripo); bagian itu belum tentu sudah ada di `main`.
+  - `claude/gerak-mocap` (TOKOH_V2/V3, mocap). Lanjutannya (karakter dan gerak Tripo, peta skill) digabung 23 Des 2026.
   - `chatgpt/eps026-pilot-paritas`.
 - Branch yang masih aktif dikerjakan sesudah tanggal itu: gabungkan `main` ke branch tersebut sebelum lanjut, supaya tidak tertinggal.
 - **Arsip, tidak dipakai, jangan dijadikan dasar**:
