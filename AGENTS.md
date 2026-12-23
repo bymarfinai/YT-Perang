@@ -36,13 +36,31 @@ Kedua jalur memakai sumber yang sama:
 - **Semua catatan aset satu episode ada di satu folder `qa/eps<NNN>/`**: `ASET-<NNN>.md`, `QA-TEKNIS.md`, `PREVIEW.md`, `REVISI.md`. Lihat `qa/README.md`.
 - Isi folder aset lain:
   - `assets/polyfork/`: aset pihak ketiga; lihat `CREDITS.md`.
-  - `assets/gerak/`: data gerak, yaitu hasil panggang CozyClay dan 95 klip mocap CMU di `assets/gerak/mocap/`.
-  - `assets/kaki/`, `assets/tokoh/`: badan Blender untuk TOKOH_V3 (eksperimen).
+  - `assets/gerak/`: data gerak, yaitu:
+    - `*.json`: hasil panggang CozyClay, dipakai kedua jalur.
+    - `tripo/`: 101 gerak Tripo, dasar gerak untuk karakter ber-rig.
+    - `v3/`: 17 klip dasar gerak bersenjata.
+    - `arsip/mocap/`: 95 klip mocap CMU, diarsipkan atas permintaan user; tidak dibaca build.
+  - `assets/kaki/`, `assets/tokoh/`: badan Blender untuk TOKOH_V3 (eksperimen), serta infantri dan senapan Tripo.
 - Aturan isi aset:
   - Tanpa logo, simbol, lambang negara, atau merek asli.
   - Tulisan pada benda memakai bahasa adegan (mis. bahasa Indonesia untuk 026).
 
 ## 4. Alat dan skill: mana yang dipakai
+
+**Peta skill Claude** (pilih dari pekerjaannya, bukan dari nama skill yang mirip):
+
+| Pekerjaan | Skill | Catatan |
+|---|---|---|
+| Merakit atau merevisi video jalur B (`motion/`) | **motion-format** | Skill utama. Zip milik user, dipasang ulang di tiap container; kalau tidak ada, minta user mengunggah zip-nya |
+| Membuat atau mengganti karakter 3D ber-rig, memilih gerak, memasang senapan ke tangan | **opa-gerak-3d** | Hanya karakter dan gerak. Rujukan: `docs/GERAK-3D.md` |
+| Adegan yang menjelaskan angka, ukuran, cara kerja, atau strategi | **opa-explainer** | Contoh kodenya untuk engine A; di jalur B ambil tekniknya saja |
+| Merevisi episode engine A (`episodes/`) | **motion-shorts-3d** | Hanya jalur A. Jangan dipakai untuk jalur B: patokannya STANDAR 819, bukan motion |
+| Membuat atau merevisi aset | tidak ada skill | Ikuti `tools/forma/PANDUAN-ASET.md` |
+
+Kalau isi skill bertentangan dengan file ini, ikuti file ini.
+
+**Alat:**
 
 | Alat | Di mana | Boleh di repo? |
 |---|---|---|
@@ -69,7 +87,12 @@ Asisten di luar Claude Code (mis. ChatGPT) **tidak** memakai skill motion-format
     - Look yang sudah bercelana: `gerilya` (pejuang 1945–49), `infantri` (tentara generik), `kiper`, `wasit`, `fbA`, `fbB`.
     - Look lain diberi celana per tokoh. Contoh: `VAR('suit', {celana: {warna: ['#3b3f4a', '#272a32']}})`. Untuk perempuan pakai warna kain.
     - Contoh lengkap: `motion/episodes/026-serangan-umum-1-maret/scene.ed`.
-  - Gerak mocap: daftar klip dan cara pakai ada di `tools/cozyclay/README.md`.
+  - Gerak TOKOH_V2: klip CozyClay, daftar dan cara pakai di `tools/cozyclay/README.md`. Pustaka mocap CMU sudah diarsipkan.
+- **Infantri Tripo** (`assets/tokoh/infantri-tripo.glb`): cetakan untuk karakter ber-rig berikutnya, dengan gerak Tripo sebagai dasar gerak (keputusan user 23 Des 2026).
+  - Baru dipakai di galeri: belum disambung ke jalur A maupun B.
+  - Muka: gaya **mata bulat** (pilihan user), lewat `engine/muka-tripo.js`: 14 ekspresi, kedip, mulut bicara.
+  - Jangan dipasang ke episode sebelum user menyetujui pratinjaunya. Aturan TOKOH_V2 di atas tetap berlaku.
+  - Standar dan cara pakai: `docs/GERAK-3D.md`.
 - **TOKOH_V3** (Opa berbadan Blender ber-rig, `window.TOKOH_V3=1`) masih **eksperimen**, bawaan mati. Sedang diuji di `episodes/001`. Jangan dipakai di episode lain sebelum disetujui user.
 - Tokoh sejarah bernama tampil sebagai pion di meja peta Opa. Orang biasa boleh tampil sebagai tokoh kartun yang melakukan kata kerja di naskah.
 
@@ -93,9 +116,9 @@ Pelajaran dari perbandingan GPT vs Claude di 026: `motion/PANDUAN-PAPAN-CERITA.m
 | `engine/` | mesin engine A + karakter `chars*.js` (dipakai kedua jalur) |
 | `episodes/NNN-*/` | engine A per episode: `story.js`, `meta.json`, `voice.mp3`, `words.json`. Nomor 8xx/9xx = episode uji, bukan produksi |
 | `motion/` | jalur B: `episodes/` (resep `scene.ed`), `kit/`, `pustaka/`, `tools/`, panduan |
-| `tools/` | alat engine A (`build`, `qa-*`, `render`, `status`, …); `forma/` generator aset; `cozyclay/`, `baku/` gerak dan rig; `arsip/` skrip sekali pakai |
+| `tools/` | alat engine A (`build`, `qa-*`, `render`, `status`, …); `forma/` generator aset; `cozyclay/`, `baku/`, `tripo/` gerak dan rig; `arsip/` skrip sekali pakai |
 | `qa/` | catatan QA per episode `qa/eps<NNN>/` + preview aset `qa/forma/` (lihat `qa/README.md`) |
-| `docs/` | `STYLE-GUIDE.md`, `PRODUKSI-TOP10.md` |
+| `docs/` | `STYLE-GUIDE.md`, `GERAK-3D.md`, `PRODUKSI-TOP10.md` |
 | `output/`, `dist/` | hasil kerja lokal, tidak di-commit |
 
 ## 8. Dokumen rujukan
@@ -105,7 +128,8 @@ Pelajaran dari perbandingan GPT vs Claude di 026: `motion/PANDUAN-PAPAN-CERITA.m
 | `motion/README.md`, `motion/SERAH-TERIMA.md` | alur motion, aturan, pelajaran batch |
 | `motion/PANDUAN-PAPAN-CERITA.md` | papan cerita, naskah, aset, SFX (untuk semua asisten) |
 | `tools/forma/PANDUAN-ASET.md` | standar mutu aset 3D (wajib) |
-| `tools/cozyclay/README.md` | gerak tokoh, mocap, TOKOH_V2 |
+| `tools/cozyclay/README.md` | gerak CozyClay, TOKOH_V2, arsip mocap |
+| `docs/GERAK-3D.md` | standar karakter ber-rig dan gerak Tripo |
 | `docs/STYLE-GUIDE.md` | standar engine A (STANDAR 819) |
 | `EPISODES.md` | daftar episode engine A (`npm run status` membuat ulang) |
 
@@ -113,7 +137,7 @@ Pelajaran dari perbandingan GPT vs Claude di 026: `motion/PANDUAN-PAPAN-CERITA.m
 
 - Digabung ke `main` (22 Des 2026):
   - `claude/optimistic-goodall-dkc4dl`, yang sudah memuat semua branch `chatgpt/eps0NN-*-assets` 024–038 dan `chatgpt/eps026-motion`.
-  - `claude/gerak-mocap` (TOKOH_V2/V3, mocap).
+  - `claude/gerak-mocap` (TOKOH_V2/V3, mocap). Lanjutannya (karakter dan gerak Tripo, peta skill) digabung 23 Des 2026.
   - `chatgpt/eps026-pilot-paritas`.
 - Branch yang masih aktif dikerjakan sesudah tanggal itu: gabungkan `main` ke branch tersebut sebelum lanjut, supaya tidak tertinggal.
 - **Arsip, tidak dipakai, jangan dijadikan dasar**:

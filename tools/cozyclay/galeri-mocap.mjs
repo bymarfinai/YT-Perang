@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Galeri pustaka gerak mocap (assets/gerak/mocap/*.json): satu panggung, pilih klip → diputar di tokoh kartun lewat putKlip engine.
+/* Galeri pustaka gerak mocap (arsip: assets/gerak/arsip/mocap/*.json): satu panggung, pilih klip → diputar di tokoh kartun lewat putKlip engine.
    Fungsi tokoh DIAMBIL LANGSUNG dari engine/story-template.html → yang tampil = yang dipakai episode.
      node tools/cozyclay/galeri-mocap.mjs   → dist/gerak-mocap.html (satu file, offline)
    GALERI_LIB / GALERI_SRC: folder lain untuk uji coba. */
@@ -8,7 +8,7 @@ import path from 'node:path';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 const rd = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
-const DLIB = process.env.GALERI_LIB || path.join(ROOT, 'assets/gerak/mocap'), DSRC = process.env.GALERI_SRC || path.join(ROOT, 'assets/gerak/src/mocap');
+const DLIB = process.env.GALERI_LIB || path.join(ROOT, 'assets/gerak/arsip/mocap'), DSRC = process.env.GALERI_SRC || path.join(ROOT, 'assets/gerak/src/mocap');
 const tpl = rd('engine/story-template.html');
 const a = tpl.indexOf('function char3D('), b = tpl.indexOf('function showC(');
 if (a < 0 || b < a) throw new Error('blok tokoh 3D tidak ditemukan di story-template.html');

@@ -34,7 +34,9 @@ node tools/cozyclay/galeri.mjs              # dist/gerak-galeri.html: lama | Coz
 
 `opa-masuk-tunjuk` adalah klip uji pertama dan tidak masuk pustaka. Spec aksi dibuat oleh `tools/cozyclay/aksi-spec.py`.
 
-## Pustaka mocap (`assets/gerak/mocap/*.json`)
+## Pustaka mocap (ARSIP: `assets/gerak/arsip/mocap/*.json`)
+
+Diarsipkan 23 Des 2026: tidak dibaca build episode. Untuk memakai satu klip lagi, pindahkan ke `assets/gerak/mocap/`. Penggantinya: gerak Tripo, lihat `docs/GERAK-3D.md`.
 
 95 klip hasil retarget **CMU Graphics Lab Motion Capture Database** (mocap.cs.cmu.edu; bebas dipakai riset & komersial.
 Kredit: "The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.").
