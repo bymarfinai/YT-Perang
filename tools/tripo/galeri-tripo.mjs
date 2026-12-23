@@ -1,15 +1,16 @@
 #!/usr/bin/env node
 /* Galeri gerak tokoh ber-rig Mixamo (mis. infantri hasil Tripo) memakai engine/gerak-lapis.js:
    semua klip assets/gerak/v3 + gerak bersenjata assets/gerak/senjata.json, dengan pilihan lapisan aktif / mentah.
-     node tools/tripo/galeri-tripo.mjs --model <tokoh.glb> [--senapan <senapan.glb>] [--out dist/gerak-tripo.html]
-   GLB tokoh & senapan dibaca dari luar repo (hasil Tripo belum masuk aset). */
+     node tools/tripo/galeri-tripo.mjs --model <tokoh.glb> [--senapan <senapan.glb>] [--preset <folder klip .glb>] [--out dist/gerak-tripo.html]
+   Label & kelompok preset: tools/tripo/preset.json. GLB tokoh, senapan & klip dibaca dari luar repo (hasil Tripo belum masuk aset). */
 import fs from 'node:fs';
 import path from 'node:path';
+import { padatkan } from './padat.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 const rd = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };
-const KLIP = (arg('klip', '') || '').split(',').filter(Boolean), MODEL = arg('model'), SENAPAN = arg('senapan'), OUT = path.resolve(ROOT, arg('out', 'dist/gerak-tripo.html'));
+const PRESET = arg('preset'), MODEL = arg('model'), SENAPAN = arg('senapan'), OUT = path.resolve(ROOT, arg('out', 'dist/gerak-tripo.html'));
 if (!MODEL) { console.error('pakai: --model <tokoh.glb> [--senapan <senapan.glb>]'); process.exit(1); }
 
 const V3 = {}, INFO = {};
@@ -20,13 +21,16 @@ for (const f of fs.readdirSync(path.join(ROOT, 'assets/gerak/v3')).sort()) {
 }
 const SJ = JSON.parse(rd('assets/gerak/senjata.json')), BERSENJATA = {};
 for (const [n, v] of Object.entries(SJ)) { if (n === '_') continue; if (!V3[v.dasar]) { console.warn('lewati (klip dasar tidak ada di v3):', n, v.dasar); continue; } BERSENJATA[n] = v; INFO['⚔' + n] = { k: 'senjata', c: v.catatan || '' }; }
-for (const f of KLIP) INFO['tripo:' + path.basename(f, '.glb')] = { k: 'tripo', c: 'Gerak asli Tripo untuk rig ini (tanpa pindah gerak, tanpa lapisan).' };
-for (const f of KLIP) { const b = 'tripo:' + path.basename(f, '.glb'); if (!/walk/.test(b)) continue;
-  for (const asal of ['patroli', 'jalan-sandang']) if (SJ[asal]) { const n = 'tripo-' + asal; BERSENJATA[n] = { ...SJ[asal], dasar: b }; INFO['⚔' + n] = { k: 'tripo', c: 'Jalan asli Tripo + lapisan senjata (sikap seperti ' + asal + ').' }; } }
-const KEL = [['tripo', 'Tripo asli'], ['senjata', 'Bersenjata'], ['perang', 'Aksi perang'], ['lokomosi', 'Lokomosi'], ['kerja', 'Kerja'], ['kerumunan', 'Kerumunan & emosi'], ['bola', 'Sepak bola'], ['lain', 'Lain']];
+const PS = JSON.parse(rd('tools/tripo/preset.json')), KLIP = {};
+if (PRESET) {
+  for (const [n, p] of Object.entries(PS.preset)) { const f = path.join(PRESET, n + '.glb'); if (!fs.existsSync(f)) { console.warn('klip preset tidak ada:', n); continue; }
+    KLIP['tripo:' + n] = padatkan(f, p); INFO['tripo:' + n] = { k: 'tripo-' + p.k, c: 'Preset Tripo “' + n + '”.', l: p.nama }; }
+  for (const [n, [dasar, asal]] of Object.entries(PS.bersenjata)) if (KLIP['tripo:' + dasar] && SJ[asal]) { BERSENJATA[n] = { ...SJ[asal], dasar: 'tripo:' + dasar }; INFO['⚔' + n] = { k: 'tripo-senjata', c: 'Preset Tripo “' + dasar + '” + sikap senjata ' + asal + '.' }; }
+}
+const KEL = [['tripo-senjata', 'Tripo + senjata'], ...Object.entries(PS.kelompok).map(([k, v]) => ['tripo-' + k, 'Tripo: ' + v]), ['senjata', 'Bersenjata'], ['perang', 'Aksi perang'], ['lokomosi', 'Lokomosi'], ['kerja', 'Kerja'], ['kerumunan', 'Kerumunan & emosi'], ['bola', 'Sepak bola'], ['lain', 'Lain']];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const opsi = KEL.map(([k, judul]) => { const isi = Object.keys(INFO).filter(n => INFO[n].k === k); if (!isi.length) return '';
-  return `<optgroup label="${esc(judul)} (${isi.length})">` + isi.map(n => `<option value="${esc(n)}">${esc(n.replace(/^⚔/, ''))}</option>`).join('') + '</optgroup>'; }).join('');
+  return `<optgroup label="${esc(judul)} (${isi.length})">` + isi.map(n => `<option value="${esc(n)}">${esc(INFO[n].l || n.replace(/^⚔/, ''))}</option>`).join('') + '</optgroup>'; }).join('');
 const b64 = p => fs.readFileSync(p).toString('base64');
 
 const html = `<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -43,7 +47,7 @@ button[aria-pressed=true]{background:#2a2622;color:#fffaf0}button:focus-visible,
 .ok{color:#1f6b35}.buruk{color:#a3221a;font-weight:600}
 </style></head><body>
 <header><h1>Galeri gerak infantri Tripo</h1>
-<p>Model dan rig dari Tripo (standar Mixamo). Gerak dari pustaka mocap kita, dipindah ke rig ini lewat <code>engine/gerak-lapis.js</code>, lalu dirapikan berlapis: kontak kaki, senapan dan tangan, dan lengan tidak masuk badan. Seret untuk memutar kamera.</p></header>
+<p>Model dan rig dari Tripo (standar Mixamo). Geraknya dari preset Tripo dan pustaka mocap kita, dirapikan berlapis lewat <code>engine/gerak-lapis.js</code>: kontak kaki, senapan dan tangan, dan lengan tidak masuk badan. Seret untuk memutar kamera.</p></header>
 <div class="bar">
 <label for="k">Gerak</label><select id="k">${opsi}</select>
 <label for="ly">Lapisan</label><select id="ly"><option value="1">Disempurnakan</option><option value="0">Mentah (hanya dipindah)</option></select>
@@ -55,7 +59,7 @@ button[aria-pressed=true]{background:#2a2622;color:#fffaf0}button:focus-visible,
 <script>${rd('engine/three.iife.min.js')}</script><script>${rd('engine/three-gltf.iife.min.js')}</script>
 <script>${rd('engine/gerak-lapis.js')}</script>
 <script>window.__D={V3:${JSON.stringify(V3)},SJ:${JSON.stringify(BERSENJATA)},INFO:${JSON.stringify(INFO)},RANGKA:${rd('assets/gerak/rangka-opa.json')}};
-window.__G="${b64(MODEL)}";window.__K=${JSON.stringify(Object.fromEntries(KLIP.map(f => ['tripo:' + path.basename(f, '.glb'), b64(f)])))};window.__S=${SENAPAN ? '"' + b64(SENAPAN) + '"' : 'null'};</script>
+window.__G="${b64(MODEL)}";window.__K=${JSON.stringify(KLIP)};window.__S=${SENAPAN ? '"' + b64(SENAPAN) + '"' : 'null'};</script>
 <script>
 (async()=>{const T=THREE,GL=YTGerakLapis,D=__D,cv=document.getElementById('v');
 const Rn=new T.WebGLRenderer({canvas:cv,antialias:true,preserveDrawingBuffer:true});Rn.outputColorSpace=T.SRGBColorSpace;Rn.setPixelRatio(Math.min(2,devicePixelRatio));
@@ -63,7 +67,12 @@ const S=new T.Scene();S.background=new T.Color('#e9dfc9');S.add(new T.Hemisphere
 const lt=new T.Mesh(new T.PlaneGeometry(60,60),new T.MeshLambertMaterial({color:'#d6c7a6'}));lt.rotation.x=-Math.PI/2;S.add(lt);
 const muat=b=>new Promise((r,j)=>new T.GLTFLoader().parse(Uint8Array.from(atob(b),c=>c.charCodeAt(0)).buffer,'',r,j));
 const g=await muat(__G),M=g.scene;S.add(M);M.traverse(o=>{if(o.isMesh){o.frustumCulled=false;o.material.side=T.DoubleSide}});   // mesh Tripo: sebagian sisi (mis. panel samping tas) normalnya terbalik, jadi dirender dua sisi
-const MX=new T.AnimationMixer(M),KL={};for(const [n,b] of Object.entries(__K)){const g2=await muat(b);KL[n]=MX.clipAction(g2.animations[0])}
+const MX=new T.AnimationMixer(M),KL={},san=x=>T.PropertyBinding.sanitizeNodeName(x);
+// klip preset padat (tools/tripo/padat.mjs) → AnimationClip
+const bukaKlip=async n=>{const p=__K[n],b=await new Response(new Blob([Uint8Array.from(atob(p.d),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(),N=p.n,B=p.tulang.length,q=new Int16Array(b,0,B*N*4),h=new Float32Array(b.slice(B*N*8)),tm=Float32Array.from({length:N},(_,i)=>i/p.fps);
+ const tr=p.tulang.map((nm,k)=>{const v=new Float32Array(N*4);for(let i=0;i<4;i++){let x=0;for(let t=0;t<N;t++){x=(x+q[k*N*4+i*N+t])<<16>>16;v[t*4+i]=x/32767}}for(let t=0;t<N;t++){const o=t*4,l=Math.hypot(v[o],v[o+1],v[o+2],v[o+3]);for(let i=0;i<4;i++)v[o+i]/=l}return new T.QuaternionKeyframeTrack(san(nm)+'.quaternion',tm,v)});
+ tr.push(new T.VectorKeyframeTrack(san(p.pinggul)+'.position',tm,h));const a=MX.clipAction(new T.AnimationClip(n,(N-1)/p.fps,tr));a._jenis=p.jenis;return a};
+for(const n of Object.keys(__K))KL[n]=await bukaKlip(n);
 const R=GL.rig(T,M),SR=GL.sumber(T,D.RANGKA),PD=GL.pemindah(R,SR,{acuan:D.V3['jalan-gagah']}),k=R.k;
 // senapan: pembungkus SN (origin gagang, +y laras, +z atas), isi GLB Tripo (panjang 1 satuan = 1,12 m)
 const SN=new T.Group();S.add(SN);let TS=null;
@@ -72,7 +81,8 @@ else{const m=new T.Mesh(new T.BoxGeometry(.04/k,1.12/k,.06/k),new T.MeshLambertM
 const kilat=new T.Mesh(new T.SphereGeometry(.05/k,10,8),new T.MeshBasicMaterial({color:'#ffd36a'}));kilat.scale.set(.8,1.8,.8);kilat.position.set(0,.9/k,.02/k);SN.add(kilat);
 const sk=new T.SkeletonHelper(M);sk.material.depthTest=false;sk.visible=false;S.add(sk);
 let kl='',c=null,j=null,dur=1,t=0,jalan=true,sp=1,LY=1,maks={};
-const pilih=n=>{kl=n;MX.stopAllAction();const sj0=D.SJ[n.replace(/^⚔/,'')];if(sj0&&KL[sj0.dasar]){const a=KL[sj0.dasar];c={jenis:'siklus',tripo:a};a.play();dur=a.getClip().duration;j=GL.jadwal(sj0.sikap,dur,{});t=0;maks={};document.getElementById('info').innerHTML='<b>'+n.replace(/^⚔/,'')+'</b> · '+dur.toFixed(1)+' dtk<br>'+D.INFO[n].c;return}if(KL[n]){c={jenis:'siklus',tripo:KL[n]};KL[n].play();dur=KL[n].getClip().duration;j=null;t=0;maks={};document.getElementById('info').innerHTML='<b>'+n+'</b> · '+dur.toFixed(1)+' dtk<br>'+D.INFO[n].c;return}
+const pilih=n=>{kl=n;MX.stopAllAction();const sj0=D.SJ[n.replace(/^⚔/,'')],a=KL[sj0?sj0.dasar:n];
+ if(a){c={jenis:a._jenis,tripo:a};a.play();dur=a.getClip().duration;j=sj0?GL.jadwal(sj0.sikap,dur,{}):null;t=0;maks={};document.getElementById('info').innerHTML='<b>'+(D.INFO[n].l||n.replace(/^⚔/,''))+'</b> · '+dur.toFixed(1)+' dtk · '+(c.jenis==='siklus'?'berulang':'sekali main')+'<br>'+D.INFO[n].c;return}
  const sj=D.SJ[n.replace(/^⚔/,'')];c=D.V3[sj?sj.dasar:n];dur=(c.jenis==='sekali'?c.n-1:c.n)/c.fps;j=sj?GL.jadwal(sj.sikap,dur,{laju:sj.laju&&sj.laju>1?sj.laju:undefined}):null;t=0;maks={};
  const i=D.INFO[n];document.getElementById('info').innerHTML='<b>'+n.replace(/^⚔/,'')+'</b> · '+dur.toFixed(1)+' dtk'+(sj?' · dasar: '+sj.dasar+' + sikap senjata':'')+(i&&i.c?'<br>'+i.c.replace(/</g,'&lt;'):'')};
 const ks=document.getElementById('k');ks.onchange=()=>pilih(ks.value);
@@ -84,7 +94,9 @@ let hasil=null;
 // dikembalikan dulu ke pose klip, kalau tidak koreksinya menumpuk (paling terlihat saat dijeda).
 let polos=null;const tlg=Object.values(R.B),pulih=()=>{if(polos)tlg.forEach((b,i)=>{b.position.copy(polos[i][0]);b.quaternion.copy(polos[i][1])})},simpan=()=>{polos=tlg.map(b=>[b.position.clone(),b.quaternion.clone()])};
 function pose(tt){const sekali=c.jenis==='sekali',tc=sekali?Math.min(tt%(dur+1),dur):tt%dur;
- if(c.tripo){const pasang=x=>{pulih();MX.setTime(x);simpan();const h=R.B.Hips;h.position.x=R.rest.Hips.p.x;h.position.z=R.rest.Hips.p.z;M.updateMatrixWorld(true)};if(LY&&!c.tripo._kal)c.tripo._kal=GL.kalibrasiTelapak(R,pasang,dur);pasang(tc);if(LY){GL.turunkan(R,c.tripo._kal.lantai);GL.terapKalibrasi(R,c.tripo._kal);GL.telapak(R)}}else PD.terap(c,tc,{tanah:!!LY});let s=null;SN.visible=!!j;kilat.visible=false;
+ if(c.tripo){const pasang=x=>{pulih();MX.setTime(Math.min(x,dur-1e-5));simpan();M.updateMatrixWorld(true)};
+  if(LY&&!c.tripo._kal){const ac=KL['tripo:walk'];if(ac&&ac!==c.tripo&&!ac._kal){MX.stopAllAction();ac.play();ac._kal=GL.siapkanKlip(R,pasang,ac.getClip().duration);MX.stopAllAction();c.tripo.play()}c.tripo._kal=GL.siapkanKlip(R,pasang,dur,{siklus:c.jenis==='siklus',acuan:ac&&ac!==c.tripo?ac._kal:null})}
+  pasang(tc);if(LY)GL.terapKlip(R,c.tripo._kal,tc)}else PD.terap(c,tc,{tanah:!!LY});let s=null;SN.visible=!!j;kilat.visible=false;
  if(j){const st=j.pada(tc);st.t=tc;s=GL.senjata(R,SN,st);kilat.visible=!!(s&&s.kilat)}
  const tb=LY?GL.tabrak(R,{sisi:j?[]:['Left','Right']}):null;M.updateMatrixWorld(true);
  const u=GL.ukur(R,{senjata:s,sn:SN});u.kokang=!!(s&&s.kokang>=0);u.t=+tc.toFixed(2);hasil=u;return u}
@@ -103,4 +115,4 @@ window.__sendi=()=>{const o={};for(const n of ['LeftHand','RightHand','LeftFoot'
  const v=new T.Vector3(),pk=ids.filter((_,i)=>i%3===0);return()=>{sm.skeleton.update();let m=1e9;for(const i of pk){sm.getVertexPosition(i,v);v.applyMatrix4(sm.matrixWorld);if(v.y<m)m=v.y}return m*k*100}})();window.__dur=()=>dur;window.__sekali=()=>c.jenis==='sekali';window.__siap=1;loop()})();
 </script></body></html>`;
 fs.mkdirSync(path.dirname(OUT), { recursive: true }); fs.writeFileSync(OUT, html);
-console.log(OUT, (html.length / 1048576).toFixed(1) + ' MB', Object.keys(V3).length + ' klip +', Object.keys(BERSENJATA).length, 'bersenjata');
+console.log(OUT, (html.length / 1048576).toFixed(1) + ' MB', Object.keys(V3).length + ' klip mocap +', Object.keys(KLIP).length, 'preset Tripo +', Object.keys(BERSENJATA).length, 'bersenjata');
