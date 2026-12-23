@@ -92,6 +92,7 @@ Asisten di luar Claude Code (mis. ChatGPT) **tidak** memakai skill motion-format
   - Baru dipakai di galeri: belum disambung ke jalur A maupun B.
   - Muka: gaya **mata bulat** (pilihan user), lewat `engine/muka-tripo.js`: 14 ekspresi, kedip, mulut bicara.
   - Variasi tentara (seragam, warna kulit, topi, kumis, lebar badan) dibuat dari cetakan ini tanpa Tripo: `engine/ragam-tripo.js`.
+  - Opa Jenderal versi ini juga dari cetakan yang sama: `engine/opa-tripo.js` (mantel dan syal ikut gerak). Masih pratinjau, belum disetujui untuk episode.
   - Jangan dipasang ke episode sebelum user menyetujui pratinjaunya. Aturan TOKOH_V2 di atas tetap berlaku.
   - Standar dan cara pakai: `docs/GERAK-3D.md`.
 - **TOKOH_V3** (Opa berbadan Blender ber-rig, `window.TOKOH_V3=1`) masih **eksperimen**, bawaan mati. Sedang diuji di `episodes/001`. Jangan dipakai di episode lain sebelum disetujui user.

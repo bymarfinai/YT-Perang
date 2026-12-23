@@ -21,6 +21,7 @@
     return (R._kulit = { warna: new THREE.Color(KREM).multiply(m.color), pijar: new THREE.Color(KREM) });
   }
   function pasang(THREE, R, peta, o = {}) {
+    o = { alis: R.sm.userData.alis, ...o };
     const YC = root.YTChars, MUKA = YC.MUKA, INK = YC.INK, gaya = o.gaya || 'bulat', benih = o.benih || 0, k = R.k * 100;
     const { nx, ny, lx, y0, y1, z } = peta, G = new THREE.Group(), kulit = kulitCerah(THREE, R) || { warna: new THREE.Color(KREM), pijar: new THREE.Color(0) };
     // ruang G = cm di pose istirahat model, ikut tulang Head

@@ -16,7 +16,7 @@ Dibuka saat membuat tokoh baru, atau memilih, menambah, dan memperbaiki gerak to
 | `tools/tripo/preset.json` | label, kelompok, dan sikap senapan tiap preset |
 | `assets/gerak/senjata.json` + `assets/gerak/v3/` | 30 gerak bersenjata + 17 klip mocap dasarnya |
 | `engine/gerak-lapis.js` | modul `YTGerakLapis`: kaki, senapan, lengan, tangan ke kepala, alat ukur |
-| `engine/muka-tripo.js`, `engine/ragam-tripo.js` | muka; variasi pakaian dan topi |
+| `engine/muka-tripo.js`, `engine/ragam-tripo.js`, `engine/opa-tripo.js` | muka; variasi pakaian dan topi; kostum Opa |
 | `assets/gerak/arsip/mocap/` | pustaka mocap lama (arsip, tidak dibaca build) |
 
 ## Tokoh baru
@@ -42,9 +42,6 @@ const AL = GL.alihkan(R, GL.sumber(THREE, rangkaTripo));
 // AL.sama → klip bisa dipakai langsung; kalau tidak: AL.klip(tulang, n, (frame, i) => [x,y,z,w], pinggul)
 ```
 
-## Gambar acuan untuk Tripo
-Tokoh yang butuh model sendiri dibuatkan acuannya dulu dari cetakan, supaya proporsi, tangan, dan sepatunya satu gaya. Contoh: `node tools/tripo/acuan-opa.cjs <folder>` (Opa Jenderal, empat sisi, latar putih). Gambar `polos-*` untuk Tripo: muka kosong, tanpa kacamata, kumis, lencana, dan teropong; semua itu dipasang sendiri setelah modelnya jadi. Tunjukkan `muka-*` ke user dan minta izin kredit sebelum mengirim.
-
 ## Variasi tokoh dari cetakan (tanpa Tripo)
 `engine/ragam-tripo.js` (`YTRagamTripo`) mengubah infantri cetakan jadi orang lain. Rangka, gerak, dan muka tetap; yang berubah warna pakaian dan kulit, rambut, kumis, topi (`helm`, `peci`, `piring`, `baret`), ransel, kantong, dan lebar badan. Resep yang ada: `pejuang`, `inggris`, `baret`.
 ```js
@@ -53,8 +50,20 @@ const R = GL.rig(THREE, M, { tinggi: V.tinggi }); V.pasang(R, peta);            
 ```
 - Tokoh baru = satu entri di `RESEP`; otomatis muncul di pilihan Karakter galeri. Lalu jalankan `TOKOH=<urutan> node tools/tripo/uji-gerak.cjs <galeri>`.
 - `gemuk` paling besar sekitar .14: di .32 lengan masuk badan saat membawa senapan (114/138).
-- Dipakai kalau potongan bajunya masih seragam dan celana. Rok, kebaya, jas panjang, anak kecil, dan Opa butuh model sendiri.
+- Dipakai kalau potongan bajunya masih seragam dan celana. Mantel panjang bisa meniru cara Opa (di bawah). Kebaya, anak kecil, dan proporsi lain butuh model sendiri.
 - Tanpa lambang, pangkat, atau bendera di seragam.
+
+## Opa Jenderal dari cetakan
+`engine/opa-tripo.js` (`YTOpaTripo`), dipakai lewat resep `opa` (muat berkas ini sebelum `ragam-tripo.js`). Tanpa kredit Tripo. Belum dipasang ke episode mana pun.
+```js
+const V = YTRagamTripo.terap(THREE, M, 'opa'), R = GL.rig(THREE, M, { tinggi: V.tinggi }), O = V.pasang(R, peta);
+const kain = O.siapkan(t => { /* pasang tubuh lengkap */ return SN || null; }, durasi, { siklus });   // sekali per klip
+kain(t, SN || null);                                                                                    // tiap frame, setelah pose
+```
+- Baret, telinga, kacamata, kumis, lencana: kaku di tulang Head. Epolet, sabuk, kancing atas: mengikuti campuran tulang kulit di bawahnya.
+- Mantel bawah dihitung dari pose (paha mendorong, tangan dan senapan menekan, lantai menahan), lalu diratakan antar frame. Tanpa perataan waktu, titik kain meloncat sampai 27 cm walau tiap gambar tampak benar.
+- Ujung syal menggantung ke bawah saat badan condong. `O.tanpaTeropong = true` untuk gerak yang tangannya menyentuh dada (`O.kenaTeropong()`); saat memegang senapan teropong hilang sendiri.
+- Uji: `TOKOH=4 node tools/tripo/uji-kain.cjs <galeri>` di samping `uji-gerak.cjs`. Angka tangan dan kaki di sana batas atas (badan yang duduk atau menekuk sering salah terbaca), jadi lihat juga gambarnya; angka getar bisa dipercaya.
 
 ## Muka
 `engine/muka-tripo.js` (`YTMukaTripo`) menempelkan muka di tulang Head: 14 ekspresi seri (`YTChars.MUKA`), kedip, lirikan, dan mulut bicara. **Gaya yang dipakai: `bulat`** (pilihan user 23 Des 2026, bawaan modul); `seri` dan `3d` hanya cadangan. Tokoh ber-rig berikutnya memakai gaya yang sama.

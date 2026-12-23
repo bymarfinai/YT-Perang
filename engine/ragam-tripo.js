@@ -8,6 +8,7 @@
     pejuang: { nama: 'Pejuang 1945', kulit: '#cf9b70', rambut: '#1c1715', baju: '#d3c094', celana: '#6f5f43', sepatu: '#4a3323', kaos: '#f1ead8', topi: 'peci', warnaTopi: '#1d1b1f', gemuk: -.05 },
     inggris: { nama: 'Tentara Inggris', kulit: '#f3cfb2', rambut: '#7a4322', baju: '#7d6643', celana: '#725d3c', sepatu: '#33241b', kaos: '#a89468', kanvas: '#b9a878', kulitnya: '#c4b182', ransel: true, kantong: true, topi: 'piring', warnaTopi: '#625c3d', kumis: '#7a4322', gemuk: .14 },
     baret: { nama: 'Tentara baret', kulit: '#eebf9b', rambut: '#2a1e18', baju: '#75836f', celana: '#66735f', sepatu: '#1e1c1c', tangan: '#2b2a2a', kaos: '#d8d2c0', kantong: true, topi: 'baret', warnaTopi: '#7c2430', gemuk: -.03 },
+    opa: { nama: 'Opa Jenderal', kulit: '#f6eadb', rambut: '#e4dfd5', alis: '#efebe2', baju: '#34497a', celana: '#283a63', sepatu: '#2a2426', tangan: '#242124', kaos: '#f7f4ee', kanvas: '#1f1a1c', kulitnya: '#1f1a1c', topi: null, kantong: false, mantel: true, kostum: 'opa', gemuk: .1 },   // bentuknya di engine/opa-tripo.js
   };
   const jepit = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), hl = x => { x = jepit(x); return x * x * (3 - 2 * x); }, nm = s => s.replace(/^.*mixamorig:?/i, '');
   const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
@@ -62,10 +63,11 @@
     for (let i = 3; i < E.a.length; i += 4) E.a[i] = 255;
     const tek = (k, asal, srgb) => { const x = new THREE.CanvasTexture(k.simpan()); if (srgb) x.colorSpace = THREE.SRGBColorSpace; x.flipY = asal.flipY; x.wrapS = asal.wrapS; x.wrapT = asal.wrapT; x.anisotropy = 4; return x; }, mt = m0.clone(), CAHAYA = .3;
     mt.map = tek(W, m0.map, 1); mt.emissiveMap = tek(E, m0.map, 1); mt.emissive = new THREE.Color('#fff'); mt.emissiveIntensity = CAHAYA; if (m0.roughnessMap || m0.metalnessMap) mt.roughnessMap = mt.metalnessMap = tek(RM, m0.map); if (m0.normalMap) mt.normalMap = tek(NO, m0.map); sm.material = mt;
-    const wk = new THREE.Color(r.kulit || '#f4e9da'); sm.userData.kulit = { warna: wk.clone().multiply(m0.color), pijar: wk };   // dibaca engine/muka-tripo.js
+    const wk = new THREE.Color(r.kulit || '#f4e9da'); if (r.alis) sm.userData.alis = r.alis; sm.userData.kulit = { warna: wk.clone().multiply(m0.color), pijar: wk };   // dibaca engine/muka-tripo.js
 
     // ---------- bagian yang dilepas ----------
-    const buang = new Set(); if (r.topi !== 'helm') buang.add('helm'); if (!r.ransel) buang.add('ransel'); if (r.kantong === false) buang.add('kantong');
+    const buang = new Set(); if (r.topi !== 'helm') buang.add('helm'); if (!r.ransel) buang.add('ransel'); if (r.kantong === false) buang.add('kantong'); if (r.mantel) buang.add('sabuk');
+    const ujungJaket = f => { if (!r.mantel || pulau[akar(rep[ix.getX(f)])] !== besar) return false; let y = 0, x = 0; for (let k = 0; k < 3; k++) { const i = ix.getX(f + k) * 3; y += P[i + 1] / 3; x = Math.max(x, Math.abs(P[i])); } return y < 95.5 && x < 23; };   // ujung jaket diganti mantel panjang
     const geser = new Uint8Array(n), B = new Map();
     if (!r.ransel) {   // tali ransel kiri menyatu dengan jaket: titiknya dilebur ke permukaan jaket (rata-rata tetangga berulang), jadi tidak ada lubang
       const tali = f => { let x = 0, y = 0, z = 0, kh = 0; for (let k = 0; k < 3; k++) { const i = ix.getX(f + k); x += P[i * 3] / 3; y += P[i * 3 + 1] / 3; z += P[i * 3 + 2] / 3; kh += kanvasDi(uv.getX(i), uv.getY(i)); } { const [a, b, e] = [0, 1, 2].map(k => ix.getX(f + k)); kh += 2 * kanvasDi((uv.getX(a) + uv.getX(b) + uv.getX(e)) / 3, (uv.getY(a) + uv.getY(b) + uv.getY(e)) / 3); } return y < 131 && (kh >= 3 && x > 4.5 && !(y > 116 && z > 0 && x < 8) || z < -14.5); }
@@ -84,7 +86,7 @@
       for (let i = 0; i < n; i++) if (bebas[rep[i]]) { for (let e = 0; e < 3; e++) P[i * 3 + e] = X[rep[i] * 3 + e]; geser[i] = 1; }
       const s2 = g.attributes.skinIndex = si.clone(), w2 = g.attributes.skinWeight = sw.clone(); for (let i = 0; i < n; i++) if (geser[i]) { const q = B.get(rep[i]); for (let k = 0; k < 4; k++) { s2.setComponent(i, k, si.getComponent(q, k)); w2.setComponent(i, k, sw.getComponent(q, k)); } }
     }
-    const isi = []; for (let f = 0; f < ix.count; f += 3) if (!buang.has(pulau[akar(rep[ix.getX(f)])].b)) isi.push(ix.getX(f), ix.getX(f + 1), ix.getX(f + 2)); g.setIndex(isi);
+    const isi = []; for (let f = 0; f < ix.count; f += 3) if (!buang.has(pulau[akar(rep[ix.getX(f)])].b) && !ujungJaket(f)) isi.push(ix.getX(f), ix.getX(f + 1), ix.getX(f + 2)); g.setIndex(isi);
 
     // ---------- lebar badan: hanya mesh yang bergeser, tulang tetap, jadi semua gerak & genggaman tetap cocok ----------
     { const pos = new Float32Array(n * 3), S = new THREE.Matrix4(), J = new THREE.Matrix4(), q = new THREE.Vector3(), BADAN = /^(Hips|Spine\d?|Neck)$|UpLeg$/, SI = g.attributes.skinIndex, SW = g.attributes.skinWeight;
@@ -100,7 +102,7 @@
         // segitiga bekas tali yang jadi seutas garis atau terlipat ke dalam tidak digambar
         const sisa = []; for (let f = 0; f < isi.length; f += 3) { const t = [isi[f], isi[f + 1], isi[f + 2]]; if (t.every(i => geser[i])) { const p3 = t.map(i => new THREE.Vector3().fromArray(pos, i * 3)); a.copy(p3[1]).sub(p3[0]); b.copy(p3[2]).sub(p3[0]); a.cross(b); const pjg = Math.max(p3[0].distanceTo(p3[1]), p3[1].distanceTo(p3[2]), p3[2].distanceTo(p3[0])), hd = t.reduce((q, i) => q + a.x * NB[i * 3] + a.y * NB[i * 3 + 1] + a.z * NB[i * 3 + 2], 0); if (a.length() / pjg < .04 * pjg || hd < 0) continue; } sisa.push(...t); } g.setIndex(sisa); } }
 
-    return { resep: r, tinggi, pasang: (R, peta) => aksesori(THREE, R, r, peta) };
+    return { resep: r, tinggi, pasang: (R, peta) => r.kostum === 'opa' ? root.YTOpaTripo.pasang(THREE, R, r, peta) : (aksesori(THREE, R, r, peta), null) };   // kostum berkain mengembalikan { kain(o), ukur() }: panggil kain() tiap frame
   }
 
   // ---------- topi & kumis: benda kaku di tulang Head, dibuat dalam cm pose istirahat ----------

@@ -61,7 +61,7 @@ button[aria-pressed=true]{background:#2a2622;color:#fffaf0}button:focus-visible,
 <div id="info" aria-live="polite"></div><div id="ukur"></div>
 <canvas id="v" aria-label="Pratinjau 3D tokoh"></canvas>
 <script>${rd('engine/three.iife.min.js')}</script><script>${rd('engine/three-gltf.iife.min.js')}</script>
-<script>${rd('engine/gerak-lapis.js')}</script><script>${rd('engine/chars.js')}</script><script>${rd('engine/muka-tripo.js')}</script><script>${rd('engine/ragam-tripo.js')}</script>
+<script>${rd('engine/gerak-lapis.js')}</script><script>${rd('engine/chars.js')}</script><script>${rd('engine/muka-tripo.js')}</script><script>${rd('engine/opa-tripo.js')}</script><script>${rd('engine/ragam-tripo.js')}</script>
 <script>window.__D={V3:${JSON.stringify(V3)},SJ:${JSON.stringify(BERSENJATA)},INFO:${JSON.stringify(INFO)},RANGKA:${rd('assets/gerak/rangka-opa.json')},RANGKAT:${rd('assets/gerak/rangka-tripo.json')}};
 window.__T=${JSON.stringify(TOKOH)};window.__G=${JSON.stringify(MODEL.map(b64))};window.__K=${JSON.stringify(KLIP)};window.__P=${JSON.stringify(MODEL.map(m => { const f = m.replace(/\.glb$/, '.muka.json'); return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : null; }))};window.__E=${JSON.stringify(PS.muka)};window.__S=${SENAPAN ? '"' + b64(SENAPAN) + '"' : 'null'};</script>
 <script>
@@ -97,7 +97,7 @@ const ks=document.getElementById('k');ks.onchange=()=>pilih(ks.value);
 document.getElementById('ly').onchange=e=>{LY=+e.target.value;maks={}};document.getElementById('sp').onchange=e=>sp=+e.target.value;
 const pb=document.getElementById('p');pb.onclick=()=>{jalan=!jalan;pb.setAttribute('aria-pressed',jalan);pb.textContent=jalan?'⏸ Jeda':'▶ Putar'};
 const tl=document.getElementById('tl');tl.onclick=()=>{sk.visible=!sk.visible;tl.setAttribute('aria-pressed',sk.visible)};
-let hasil=null;if(V)V.pasang(R,__P[no]);
+let hasil=null;const KO=V?V.pasang(R,__P[no]):null,KN={};window.__KO=KO;
 let F=null,bicara=false,dekat=false;const mk=document.getElementById('mk'),ek=document.getElementById('ek'),pasangMuka=()=>{if(F)F.lepas();F=mk.value&&__P[no]?YTMukaTripo.pasang(T,R,__P[no],{gaya:mk.value}):null};pasangMuka();mk.onchange=pasangMuka;
 const bc=document.getElementById('bc'),dk=document.getElementById('dk');bc.onclick=()=>{bicara=!bicara;bc.setAttribute('aria-pressed',bicara)};dk.onclick=()=>{dekat=!dekat;dk.setAttribute('aria-pressed',dekat);window.__fokus=dekat?'Head':null;window.__zd=dekat?1.9:null};bc.setAttribute('aria-pressed',false);dk.setAttribute('aria-pressed',!!window.__fokus);dekat=!!window.__fokus;
 const ucap=x=>Math.max(0,Math.sin(x*13)*.6+Math.sin(x*21.7)*.45)*(Math.sin(x*1.9)>-.5?1:0),muka=x=>{if(!F)return;const n=kl.replace(/^⚔/,''),d=D.SJ[n]&&D.SJ[n].dasar||kl,oto=__E[String(d).replace('tripo:','')]||(j?'stern':'neutral');F.pose(x,{expr:ek.value||oto,talk:bicara?ucap(x):0})};
@@ -105,7 +105,8 @@ const ucap=x=>Math.max(0,Math.sin(x*13)*.6+Math.sin(x*21.7)*.45)*(Math.sin(x*1.9
 // dikembalikan dulu ke pose klip, kalau tidak koreksinya menumpuk (paling terlihat saat dijeda).
 let polos=null;const henti=()=>{MX.stopAllAction();polos=null;for(const n in R.B){R.B[n].quaternion.copy(R.rest[n].l);R.B[n].position.copy(R.rest[n].p)}},/* pose klip lama tidak boleh terbawa ke klip berikutnya */tlg=Object.values(R.B),pulih=()=>{if(polos)tlg.forEach((b,i)=>{b.position.copy(polos[i][0]);b.quaternion.copy(polos[i][1])})},simpan=()=>{polos=tlg.map(b=>[b.position.clone(),b.quaternion.clone()])};
 const KP={};function pose(tt){let r=dasar(tt);if(LY){let kp=KP[kl];if(!kp){kp=KP[kl]=GL.siapkanKepala(R,x=>dasar(x).bebas,dur,{siklus:c.jenis==='siklus'});r=dasar(tt)}kp(r.tc,r.bebas);M.updateMatrixWorld(true)}
- const s=r.s,u=GL.ukur(R,{senjata:s,sn:SN,bebas:r.bebas});u.kokang=!!(s&&s.kokang>=0);u.bidik=s?s.bidik||0:0;u.t=+r.tc.toFixed(2);hasil=u;return u}
+ if(KO){const penuh=x=>{const q=dasar(x);if(LY)KP[kl](q.tc,q.bebas);M.updateMatrixWorld(true);return j?SN:null};let kk=KN[kl+LY];if(!kk){let lepas=false;kk=KN[kl+LY]=KO.siapkan(x=>{const s=penuh(x);if(!j&&!lepas)lepas=KO.kenaTeropong();return s},dur,{siklus:c.jenis==='siklus'});kk.lepas=lepas;r=dasar(tt);if(LY)KP[kl](r.tc,r.bebas)}KO.tanpaTeropong=kk.lepas;kk(r.tc,j?SN:null)}   // teropong dilepas di klip yang tangannya menyentuh dada
+ const s=r.s,u=GL.ukur(R,{senjata:s,sn:SN,bebas:r.bebas});u.kokang=!!(s&&s.kokang>=0);u.bidik=s?s.bidik||0:0;u.t=+r.tc.toFixed(2);if(KO&&window.__ukurKain)Object.assign(u,KO.ukur());hasil=u;return u}
 function dasar(tt){let baku=null;const sekali=c.jenis==='sekali',tc=sekali?Math.min(tt%(dur+1),dur):tt%dur;
  if(c.tripo){let D1=dur;const pasang=x=>{pulih();MX.setTime(Math.min(x,D1-1e-5));simpan();M.updateMatrixWorld(true)};
   if(LY&&!c.tripo._kal){const ac=KL['tripo:walk'];if(ac&&ac!==c.tripo&&!ac._kal){henti();ac.play();D1=ac.getClip().duration;ac._kal=GL.siapkanKlip(R,pasang,D1);D1=dur;henti();c.tripo.play()}c.tripo._kal=GL.siapkanKlip(R,pasang,dur,{siklus:c.jenis==='siklus',acuan:ac&&ac!==c.tripo?ac._kal:null})}
