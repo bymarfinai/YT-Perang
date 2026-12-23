@@ -1,5 +1,5 @@
 {
- "_": "Preset gerak manusia dari Tripo (preset:biped:<kunci>). k: kelompok, nama: label Indonesia, jalan: laju majunya dibuang supaya bisa diulang di tempat. bersenjata: preset + sikap dari assets/gerak/senjata.json. potong: jumlah frame akhir yang rusak di sumber. senjata: sikap / cara bawa senapan (SIKAP & BAWA di engine/gerak-lapis.js), langsung dipasang di preset itu. Klipnya sendiri tidak disimpan di repo.",
+ "_": "Preset gerak manusia dari Tripo (preset:biped:<kunci>). k: kelompok, nama: label Indonesia, jalan: laju majunya dibuang supaya bisa diulang di tempat. bersenjata: preset + sikap dari assets/gerak/senjata.json. potong: jumlah frame akhir yang rusak di sumber. senjata: sikap / cara bawa senapan (SIKAP & BAWA di engine/gerak-lapis.js), langsung dipasang di preset itu. Klipnya di assets/gerak/tripo.",
  "kelompok": {
   "perang": "Aksi & kena serang",
   "lokomosi": "Lokomosi",

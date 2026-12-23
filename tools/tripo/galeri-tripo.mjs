@@ -1,35 +1,29 @@
 #!/usr/bin/env node
-/* Galeri gerak tokoh ber-rig Mixamo (mis. infantri hasil Tripo) memakai engine/gerak-lapis.js:
-   semua klip assets/gerak/v3 + gerak bersenjata assets/gerak/senjata.json, dengan pilihan lapisan aktif / mentah.
-     node tools/tripo/galeri-tripo.mjs --model <tokoh.glb> [--senapan <senapan.glb>] [--preset <folder klip .glb>] [--out dist/gerak-tripo.html]
-   Label & kelompok preset: tools/tripo/preset.json. GLB tokoh, senapan & klip dibaca dari luar repo (hasil Tripo belum masuk aset). */
+/* Galeri gerak infantri Tripo (rig Mixamo) memakai engine/gerak-lapis.js: semua preset Tripo (assets/gerak/tripo) + gerak bersenjata
+   (assets/gerak/senjata.json di atas klip dasar assets/gerak/v3), dengan pilihan lapisan aktif / mentah.
+     node tools/tripo/galeri-tripo.mjs [--model <tokoh.glb>] [--senapan <senapan.glb>] [--out dist/gerak-tripo.html]
+   Label, kelompok & sikap senapan preset: tools/tripo/preset.json. Klip preset dibuat dengan tools/tripo/padat.mjs. */
 import fs from 'node:fs';
 import path from 'node:path';
-import { padatkan } from './padat.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 const rd = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };
-const PRESET = arg('preset'), MODEL = arg('model'), SENAPAN = arg('senapan'), OUT = path.resolve(ROOT, arg('out', 'dist/gerak-tripo.html'));
-if (!MODEL) { console.error('pakai: --model <tokoh.glb> [--senapan <senapan.glb>]'); process.exit(1); }
+const PRESET = path.join(ROOT, 'assets/gerak/tripo'), MODEL = arg('model', path.join(ROOT, 'assets/tokoh/infantri-tripo.glb')), SENAPAN = arg('senapan', path.join(ROOT, 'assets/tokoh/senapan-tripo.glb')), OUT = path.resolve(ROOT, arg('out', 'dist/gerak-tripo.html'));
 
-const V3 = {}, INFO = {};
-for (const f of fs.readdirSync(path.join(ROOT, 'assets/gerak/v3')).sort()) {
-  if (!f.endsWith('.json')) continue; const j = JSON.parse(rd('assets/gerak/v3/' + f)); delete j.sumber; V3[j.nama] = j;
-  let s = {}; try { s = JSON.parse(rd('assets/gerak/src/mocap/' + f)); } catch {}
-  INFO[j.nama] = { k: s.kelompok || 'lain', c: s.catatan || '' };
-}
+const V3 = {}, INFO = {};   // V3: hanya klip dasar gerak bersenjata
+for (const f of fs.readdirSync(path.join(ROOT, 'assets/gerak/v3')).sort()) if (f.endsWith('.json')) { const j = JSON.parse(rd('assets/gerak/v3/' + f)); delete j.sumber; V3[j.nama] = j; }
 const SJ = JSON.parse(rd('assets/gerak/senjata.json')), BERSENJATA = {};
 for (const [n, v] of Object.entries(SJ)) { if (n === '_') continue; if (!V3[v.dasar]) { console.warn('lewati (klip dasar tidak ada di v3):', n, v.dasar); continue; } BERSENJATA[n] = v; INFO['⚔' + n] = { k: 'senjata', c: v.catatan || '' }; }
 const CARA = { tembak: 'dibidik lalu ditembakkan', 'tembak-klip': 'dibidik lalu ditembakkan', sandang: 'menyilang di dada', peluk: 'dipeluk dua tangan', tenteng: 'ditenteng tangan kanan', punggung: 'disandang di punggung', tanah: 'tergeletak di samping' };
 const PS = JSON.parse(rd('tools/tripo/preset.json')), KLIP = {};
-if (PRESET) {
-  for (const [n, p] of Object.entries(PS.preset)) { const f = path.join(PRESET, n + '.glb'); if (!fs.existsSync(f)) { console.warn('klip preset tidak ada:', n); continue; }
-    KLIP['tripo:' + n] = padatkan(f, p); INFO['tripo:' + n] = { k: 'tripo-' + p.k, c: 'Preset Tripo “' + n + '”.' + (p.senjata ? ' Senapan: ' + CARA[Array.isArray(p.senjata) ? p.senjata.at(-1)[1] : p.senjata] + '.' : ''), l: p.nama };
+{
+  for (const [n, p] of Object.entries(PS.preset)) { const f = path.join(PRESET, n + '.json'); if (!fs.existsSync(f)) { console.warn('klip preset tidak ada:', n); continue; }
+    KLIP['tripo:' + n] = JSON.parse(fs.readFileSync(f, 'utf8')); INFO['tripo:' + n] = { k: 'tripo-' + p.k, c: 'Preset Tripo “' + n + '”.' + (p.senjata ? ' Senapan: ' + CARA[Array.isArray(p.senjata) ? p.senjata.at(-1)[1] : p.senjata] + '.' : ''), l: p.nama };
     if (p.senjata) BERSENJATA['tripo:' + n] = { sikap: p.senjata, dasar: 'tripo:' + n }; }
   for (const [n, [dasar, asal]] of Object.entries(PS.bersenjata)) if (KLIP['tripo:' + dasar] && SJ[asal]) { BERSENJATA[n] = { ...SJ[asal], dasar: 'tripo:' + dasar }; INFO['⚔' + n] = { k: 'tripo-senjata', c: 'Preset Tripo “' + dasar + '” + sikap senjata ' + asal + '.' }; }
 }
-const KEL = [['tripo-senjata', 'Tripo + senjata'], ...Object.entries(PS.kelompok).map(([k, v]) => ['tripo-' + k, 'Tripo: ' + v]), ['senjata', 'Bersenjata'], ['perang', 'Aksi perang'], ['lokomosi', 'Lokomosi'], ['kerja', 'Kerja'], ['kerumunan', 'Kerumunan & emosi'], ['bola', 'Sepak bola'], ['lain', 'Lain']];
+const KEL = [['tripo-senjata', 'Tripo + senjata'], ...Object.entries(PS.kelompok).map(([k, v]) => ['tripo-' + k, 'Tripo: ' + v]), ['senjata', 'Bersenjata']];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const opsi = KEL.map(([k, judul]) => { const isi = Object.keys(INFO).filter(n => INFO[n].k === k); if (!isi.length) return '';
   return `<optgroup label="${esc(judul)} (${isi.length})">` + isi.map(n => `<option value="${esc(n)}">${esc(INFO[n].l || n.replace(/^⚔/, ''))}</option>`).join('') + '</optgroup>'; }).join('');
@@ -118,4 +112,4 @@ window.__sendi=()=>{const o={};for(const n of ['LeftHand','RightHand','LeftFoot'
  const v=new T.Vector3(),pk=ids.filter((_,i)=>i%3===0);return()=>{sm.skeleton.update();let m=1e9;for(const i of pk){sm.getVertexPosition(i,v);v.applyMatrix4(sm.matrixWorld);if(v.y<m)m=v.y}return m*k*100}})();window.__dur=()=>dur;window.__sekali=()=>c.jenis==='sekali';window.__siap=1;loop()})();
 </script></body></html>`;
 fs.mkdirSync(path.dirname(OUT), { recursive: true }); fs.writeFileSync(OUT, html);
-console.log(OUT, (html.length / 1048576).toFixed(1) + ' MB', Object.keys(V3).length + ' klip mocap +', Object.keys(KLIP).length, 'preset Tripo +', Object.keys(BERSENJATA).length, 'bersenjata');
+console.log(OUT, (html.length / 1048576).toFixed(1) + ' MB', Object.keys(V3).length + ' klip dasar +', Object.keys(KLIP).length, 'preset Tripo +', Object.keys(BERSENJATA).length, 'bersenjata');
