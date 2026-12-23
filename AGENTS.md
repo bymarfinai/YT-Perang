@@ -60,6 +60,11 @@ Kedua jalur memakai sumber yang sama:
 
 Kalau isi skill bertentangan dengan file ini, ikuti file ini.
 
+Supaya semua sesi Claude memakai skill yang sama:
+- Skill dipasang di **akun Claude user** (unggahan pribadi, bukan di repo), jadi ikut ke setiap sesi baru di akun itu. Empat skill di atas sudah begitu; **motion-format** juga harus diunggah user ke akunnya sendiri (pribadi, tidak dibagikan ke orang lain atau organisasi, sesuai lisensinya).
+- Hook `.claude/hooks/session-start.sh` jalan setiap sesi mulai: mencetak skill mana yang ada atau hilang, dan mengingatkan peta ini. Kalau ada yang hilang, sesi wajib memberi tahu user, bukan menebak isi skill.
+- ChatGPT dan asisten lain tidak bisa memakai skill Claude; mereka cukup membaca file ini dan `motion/PANDUAN-PAPAN-CERITA.md`.
+
 **Alat:**
 
 | Alat | Di mana | Boleh di repo? |
