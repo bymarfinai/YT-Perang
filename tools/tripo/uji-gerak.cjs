@@ -4,7 +4,7 @@
      node tools/tripo/uji-gerak.cjs <galeri.html> [nama,nama,...]  → tabel + ringkasan; kode keluar 1 kalau ada yang gagal */
 const { chromium } = require('playwright'), path = require('path');
 const [, , HTML, PILIH] = process.argv;
-const BATAS = { lengan: 1.5, kaki: 1.5, genggam: 3, kepala: 12, lompat: 9, telapak: 8 };   // cm, cm, cm, cm, m/dtk sendi, derajat telapak menapak (lompat dibanding mentah: lapisan tak boleh menambah sentakan)
+const BATAS = { lengan: 1.5, kaki: 1.5, genggam: 3, kepala: 12, lompat: 9, telapak: 8, hadap: 45 };   // cm, cm, cm, cm, m/dtk sendi, derajat telapak menapak (lompat dibanding mentah: lapisan tak boleh menambah sentakan)
 (async () => {
   const b = await chromium.launch(), p = await b.newPage(); p.on('pageerror', e => console.log('ERR', e.message));
   await p.goto('file://' + path.resolve(HTML)); await p.waitForFunction(() => window.__siap, null, { timeout: 120000 });
@@ -19,17 +19,17 @@ const BATAS = { lengan: 1.5, kaki: 1.5, genggam: 3, kepala: 12, lompat: 9, telap
       __lapis(1); let prev = null;
       for (let i = 0; i < M; i++) {
         const tt = Math.min(i * langkah, dur), u = __set(tt); r.lengan = Math.max(r.lengan, u.lenganMasuk); r.kaki = Math.max(r.kaki, u.kakiTembus); r.telapak = Math.max(r.telapak, u.telapakMiring); r.angguk = Math.max(r.angguk || 0, u.telapakAngguk);
-        if (u.genggam) r.genggam = Math.max(r.genggam, ...u.genggam); if (u.senapanKepala != null) r.kepala = Math.min(r.kepala, u.senapanKepala);
+        if (u.telapakHadap && !u.kokang) r.hadap = Math.max(r.hadap || 0, ...u.telapakHadap); if (u.genggam) r.genggam = Math.max(r.genggam, ...u.genggam); if (u.senapanKepala != null) r.kepala = Math.min(r.kepala, u.senapanKepala);
         const pos = __sendi(); if (prev && i > 0) { let m = 0; for (const k in pos) m = Math.max(m, pos[k].distanceTo(prev[k]) / langkah); if (m > r.lompat) { r.lompat = m; r.tLompat = tt; } } prev = pos;
       }
-      r.gagal = [r.lengan > BATAS.lengan && 'lengan', r.kaki > BATAS.kaki && 'kaki', r.genggam > BATAS.genggam && 'genggam', r.kepala < BATAS.kepala && 'kepala', r.telapak > BATAS.telapak && 'telapak', r.angguk > BATAS.telapak && 'angguk', r.lompat > Math.max(BATAS.lompat, r.mentahLompat * 1.15) && 'lompat'].filter(Boolean);
+      r.gagal = [r.lengan > BATAS.lengan && 'lengan', r.kaki > BATAS.kaki && 'kaki', r.genggam > BATAS.genggam && 'genggam', r.kepala < BATAS.kepala && 'kepala', r.hadap > BATAS.hadap && 'hadap', r.telapak > BATAS.telapak && 'telapak', r.angguk > BATAS.telapak && 'angguk', r.lompat > Math.max(BATAS.lompat, r.mentahLompat * 1.15) && 'lompat'].filter(Boolean);
       out.push(r);
     }
     return out;
   }, { daftar, BATAS });
   const f = x => (typeof x === 'number' ? x.toFixed(1) : x).toString().padStart(6);
-  console.log('gerak'.padEnd(28) + 'mentah lengan/lompat/guling°/angguk°  lengan  kaki  guling° angguk°  genggam kepala lompat(m/s @t)  gagal');
-  for (const r of hasil) console.log(r.n.padEnd(28) + f(r.mentahLengan) + f(r.mentahLompat) + f(r.mentahTelapak) + f(r.mentahAngguk) + '      ' + f(r.lengan) + f(r.kaki) + f(r.telapak) + f(r.angguk) + f(r.genggam) + f(r.kepala === 99 ? '-' : r.kepala) + f(r.lompat) + ' @' + r.tLompat.toFixed(2) + '  ' + r.gagal.join(','));
+  console.log('gerak'.padEnd(28) + 'mentah lengan/lompat/guling°/angguk°  lengan  kaki  guling° angguk°  genggam hadap° kepala lompat(m/s @t)  gagal');
+  for (const r of hasil) console.log(r.n.padEnd(28) + f(r.mentahLengan) + f(r.mentahLompat) + f(r.mentahTelapak) + f(r.mentahAngguk) + '      ' + f(r.lengan) + f(r.kaki) + f(r.telapak) + f(r.angguk) + f(r.genggam) + f(r.hadap == null ? '-' : r.hadap) + f(r.kepala === 99 ? '-' : r.kepala) + f(r.lompat) + ' @' + r.tLompat.toFixed(2) + '  ' + r.gagal.join(','));
   const g = hasil.filter(r => r.gagal.length); console.log(`\n${hasil.length - g.length}/${hasil.length} lulus` + (g.length ? '; gagal: ' + g.map(r => r.n + '(' + r.gagal + ')').join(' ') : ''));
   await b.close(); process.exit(g.length ? 1 : 0);
 })();

@@ -182,7 +182,19 @@
     const siku = S0.clone().addScaledVector(dn, ca * l1).addScaledVector(pp, sa * l1);
     A.arahkan(a, f, siku); A.arahkan(f, h, S0.clone().addScaledVector(dn, jarak));
   }
-  const arahTangan = (R, sisi, arah) => { const h = R.B[sisi + 'Hand'], m = R.B[sisi + 'HandMiddle1']; if (m) R.A.arahkan(h, m, R.A.P(h).add(arah)); };
+  // arah telapak (normal sisi dalam telapak) dari tulang jari: jari tengah = arah jari, telunjuk−kelingking = melintang ke ibu jari
+  function normalTelapak(R, sisi) {
+    const { A, B } = R, h = A.P(B[sisi + 'Hand']), f = A.P(B[sisi + 'HandMiddle1']).sub(h).normalize(), a = A.P(B[sisi + 'HandIndex1']).sub(A.P(B[sisi + 'HandPinky1'])).normalize();
+    return new R.THREE.Vector3().crossVectors(f, a).multiplyScalar(sisi === 'Left' ? 1 : -1).normalize();
+  }
+  // arahkan jari ke `arah`, lalu putar tangan pada sumbu jari supaya telapak menghadap `telapak` (kalau diberikan)
+  const arahTangan = (R, sisi, arah, telapak) => {
+    const { A, B } = R, h = B[sisi + 'Hand'], m = B[sisi + 'HandMiddle1']; if (!m) return; A.arahkan(h, m, A.P(h).add(arah));
+    if (!telapak || !B[sisi + 'HandIndex1'] || !B[sisi + 'HandPinky1']) return;
+    const f = A.P(m).sub(A.P(h)).normalize(), n = normalTelapak(R, sisi), a = n.addScaledVector(f, -n.dot(f)), b = telapak.clone().addScaledVector(f, -telapak.dot(f));
+    if (a.lengthSq() < 1e-8 || b.lengthSq() < 1e-8) return; a.normalize(); b.normalize();
+    A.putarSumbu(h, f, Math.sign(f.dot(new R.THREE.Vector3().crossVectors(a, b)) || 1) * Math.acos(jepit(a.dot(b), -1, 1)));
+  };
 
   /* ---------- rangka badan saat ini ---------- */
   function bingkai(R) {
@@ -251,7 +263,9 @@
     sn.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, arah, z)); if (sn.parent) sn.quaternion.premultiply(A.wq(sn.parent).invert());
     const L = (a, b, c) => sn.localToWorld(new THREE.Vector3(m(a), m(b), m(c)));
     const taruh = g => { sn.position.copy(sn.parent ? sn.parent.worldToLocal(g.clone()) : g); sn.updateMatrixWorld(true); };
-    const arahKiri = () => x.clone().multiplyScalar(.5).addScaledVector(arah, .2).addScaledVector(z, .8).normalize();
+    const arahKiri = () => x.clone().multiplyScalar(.4).addScaledVector(arah, .85).addScaledVector(z, .15).normalize();   // jari kiri: ke depan, sedikit menyilang ke kanan bawah laras
+    const telapakKiri = () => z.clone().addScaledVector(x, .25).normalize();   // telapak kiri menghadap ke atas, menyangga popor depan
+    const pergelanganKiri = () => L(0, U.depan, -U.depanBawah).addScaledVector(arahKiri(), -m(.06)).addScaledVector(z, -m(.02));
     taruh(gagang);
     // tangan (IK), lalu jaga badan: kalau lengan / senapan masuk badan, senapan didorong maju dan tangan diraih ulang
     const pasangTangan = () => {
@@ -261,14 +275,14 @@
     if (ku >= 0) { const tuas = L(...U.tuas), angkat = sst(.15, .35, ku) - sst(.7, .85, ku), tarik = sst(.35, .5, ku) - sst(.55, .7, ku);
       tuas.addScaledVector(z, m(.034) * angkat).addScaledVector(arah, -m(.09) * tarik); const pergi = sst(0, .15, ku) * (1 - sst(.85, 1, ku));
       tR = gR.clone().lerp(tuas, pergi); hR = dR.clone().lerp(x.clone().multiplyScalar(-.3).addScaledVector(z, -.9).normalize(), pergi).normalize(); }
-    ik(R, 'Right', tR.clone().addScaledVector(hR, -m(.06)), kanan.clone().multiplyScalar(.25).addScaledVector(UP, -1).addScaledVector(maju, -.1)); arahTangan(R, 'Right', hR);
-    ik(R, 'Left', gF.clone().addScaledVector(dF, -m(.06)), kiri.clone().multiplyScalar(.3).addScaledVector(UP, -1)); arahTangan(R, 'Left', dF);
+    ik(R, 'Right', tR.clone().addScaledVector(hR, -m(.06)), kanan.clone().multiplyScalar(.25).addScaledVector(UP, -1).addScaledVector(maju, -.1)); arahTangan(R, 'Right', hR, x.clone().negate().lerp(z.clone().negate(), ku >= 0 ? sst(0, .15, ku) * (1 - sst(.85, 1, ku)) : 0).normalize());
+    ik(R, 'Left', pergelanganKiri(), kiri.clone().multiplyScalar(.3).addScaledVector(UP, -1)); arahTangan(R, 'Left', dF, telapakKiri());
     return [tR, gF]; };
     // penyelesai: jangkauan kedua lengan + senapan/lengan tidak masuk badan, diulang sampai semua terpenuhi
     const rr = .042 / k, jang = s => (R.lengan[s][0] + R.lengan[s][1]) * .97; let tuju = null;
     for (let i = 0; i < 14; i++) {
       let ubah = false;
-      for (const [s2, titik] of [['Left', () => L(0, U.depan, -U.depanBawah).addScaledVector(arahKiri(), -m(.06))], ['Right', () => L(0, 0, 0).addScaledVector(x.clone().multiplyScalar(-.6).addScaledVector(arah, .5).addScaledVector(z, -.6).normalize(), -m(.06))]]) {
+      for (const [s2, titik] of [['Left', pergelanganKiri], ['Right', () => L(0, 0, 0).addScaledVector(x.clone().multiplyScalar(-.6).addScaledVector(arah, .5).addScaledVector(z, -.6).normalize(), -m(.06))]]) {
         const S0 = A.P(B[s2 + 'Arm']), w = titik(), dd = w.distanceTo(S0), j2 = jang(s2); if (dd > j2) { gagang.addScaledVector(S0.clone().sub(w).normalize(), dd - j2); taruh(gagang); ubah = true; } }
       tuju = pasangTangan();
       const M = keIstirahat(R); let d = 0, dorong = maju.clone();
@@ -337,10 +351,16 @@
       out.telapakMiring = +g.toFixed(1); out.telapakAngguk = +a.toFixed(1); }
     if (o.senjata) { const s = o.senjata, tg = s.tujuanTangan;
       out.genggam = [cm(A.P(B.RightHand).distanceTo(tg[0].clone().addScaledVector(A.P(B.RightHand).sub(tg[0]).normalize(), 0)) - .06 / k), cm(A.P(B.LeftHand).distanceTo(tg[1]) - .06 / k)].map(x => Math.max(0, x));
+      if (o.sn && B.LeftHandIndex1) { // telapak menghadap senapan: sudut normal telapak vs arah dari tengah telapak ke sumbu senapan
+        const o0 = o.sn.localToWorld(new R.THREE.Vector3()), ax = o.sn.localToWorld(new R.THREE.Vector3(0, 1, 0)).sub(o0).normalize();
+        // kanan: tengah telapak tepat di pergelangan popor (di sumbu), jadi diukur terhadap sisi kanan popor: telapak harus menghadap ke kiri senapan
+        const kiriSn = o.sn.localToWorld(new R.THREE.Vector3(-1, 0, 0)).sub(o0).normalize(), sd = (u, v) => +(Math.acos(jepit(u.dot(v), -1, 1)) * 180 / Math.PI).toFixed(0);
+        const cL = A.P(B.LeftHand).lerp(A.P(B.LeftHandMiddle1), .6), dL = o0.clone().addScaledVector(ax, cL.clone().sub(o0).dot(ax)).sub(cL).normalize();
+        out.telapakHadap = [sd(normalTelapak(R, 'Right'), kiriSn), sd(normalTelapak(R, 'Left'), dL)]; }
       if (o.sn) { const a = o.sn.localToWorld(new R.THREE.Vector3(0, -SENAPAN.popor / k, 0)), b = o.sn.localToWorld(new R.THREE.Vector3(0, SENAPAN.moncong / k, 0)), ab = b.clone().sub(a);
         const hc = B.HeadTop_End ? A.P(B.Head).lerp(A.P(B.HeadTop_End), .45) : A.P(B.Head), u = jepit(hc.clone().sub(a).dot(ab) / ab.lengthSq(), 0, 1); out.senapanKepala = cm(hc.distanceTo(a.addScaledVector(ab, u))); } }
     return out;
   }
 
-  return { rig, sumber, pemindah, tanah, telapak, senjata, jadwal, tabrak, ukur, ik, bingkai, SIKAP, SENAPAN, nm };
+  return { rig, sumber, pemindah, tanah, telapak, normalTelapak, senjata, jadwal, tabrak, ukur, ik, bingkai, SIKAP, SENAPAN, nm };
 });
