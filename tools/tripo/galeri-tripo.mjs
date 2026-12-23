@@ -64,7 +64,7 @@ const lt=new T.Mesh(new T.PlaneGeometry(60,60),new T.MeshLambertMaterial({color:
 const muat=b=>new Promise((r,j)=>new T.GLTFLoader().parse(Uint8Array.from(atob(b),c=>c.charCodeAt(0)).buffer,'',r,j));
 const g=await muat(__G),M=g.scene;S.add(M);M.traverse(o=>{if(o.isMesh){o.frustumCulled=false;o.material.side=T.DoubleSide}});   // mesh Tripo: sebagian sisi (mis. panel samping tas) normalnya terbalik, jadi dirender dua sisi
 const MX=new T.AnimationMixer(M),KL={};for(const [n,b] of Object.entries(__K)){const g2=await muat(b);KL[n]=MX.clipAction(g2.animations[0])}
-const R=GL.rig(T,M),SR=GL.sumber(T,D.RANGKA),PD=GL.pemindah(R,SR),k=R.k;
+const R=GL.rig(T,M),SR=GL.sumber(T,D.RANGKA),PD=GL.pemindah(R,SR,{acuan:D.V3['jalan-gagah']}),k=R.k;
 // senapan: pembungkus SN (origin gagang, +y laras, +z atas), isi GLB Tripo (panjang 1 satuan = 1,12 m)
 const SN=new T.Group();S.add(SN);let TS=null;
 if(__S){const gs=await muat(__S);TS=new T.Group();TS.scale.setScalar(1.12/k);gs.scene.rotation.x=Math.PI/2;gs.scene.position.set(0,.25,-.08);TS.add(gs.scene);SN.add(TS)}
@@ -80,8 +80,11 @@ document.getElementById('ly').onchange=e=>{LY=+e.target.value;maks={}};document.
 const pb=document.getElementById('p');pb.onclick=()=>{jalan=!jalan;pb.setAttribute('aria-pressed',jalan);pb.textContent=jalan?'⏸ Jeda':'▶ Putar'};
 const tl=document.getElementById('tl');tl.onclick=()=>{sk.visible=!sk.visible;tl.setAttribute('aria-pressed',sk.visible)};
 let hasil=null;
+// AnimationMixer hanya menulis tulang yang nilainya berubah sejak tulisan terakhirnya. Tulang yang sudah dikoreksi lapisan harus
+// dikembalikan dulu ke pose klip, kalau tidak koreksinya menumpuk (paling terlihat saat dijeda).
+let polos=null;const tlg=Object.values(R.B),pulih=()=>{if(polos)tlg.forEach((b,i)=>{b.position.copy(polos[i][0]);b.quaternion.copy(polos[i][1])})},simpan=()=>{polos=tlg.map(b=>[b.position.clone(),b.quaternion.clone()])};
 function pose(tt){const sekali=c.jenis==='sekali',tc=sekali?Math.min(tt%(dur+1),dur):tt%dur;
- if(c.tripo){MX.setTime(tc);const h=R.B.Hips;h.position.x=R.rest.Hips.p.x;h.position.z=R.rest.Hips.p.z;M.updateMatrixWorld(true);if(LY){GL.pijak(R);GL.telapak(R);GL.pijak(R);GL.telapak(R);GL.pijak(R)}}else PD.terap(c,tc,{tanah:!!LY});let s=null;SN.visible=!!j;kilat.visible=false;
+ if(c.tripo){const pasang=x=>{pulih();MX.setTime(x);simpan();const h=R.B.Hips;h.position.x=R.rest.Hips.p.x;h.position.z=R.rest.Hips.p.z;M.updateMatrixWorld(true)};if(LY&&!c.tripo._kal)c.tripo._kal=GL.kalibrasiTelapak(R,pasang,dur);pasang(tc);if(LY){GL.turunkan(R,c.tripo._kal.lantai);GL.terapKalibrasi(R,c.tripo._kal);GL.telapak(R)}}else PD.terap(c,tc,{tanah:!!LY});let s=null;SN.visible=!!j;kilat.visible=false;
  if(j){const st=j.pada(tc);st.t=tc;s=GL.senjata(R,SN,st);kilat.visible=!!(s&&s.kilat)}
  const tb=LY?GL.tabrak(R,{sisi:j?[]:['Left','Right']}):null;M.updateMatrixWorld(true);
  const u=GL.ukur(R,{senjata:s,sn:SN});u.kokang=!!(s&&s.kokang>=0);u.t=+tc.toFixed(2);hasil=u;return u}
@@ -95,7 +98,9 @@ const loop=()=>{const dt=Math.min(.1,clk.getDelta());if(jalan)t+=dt*sp;const u=p
  R.B.Hips.getWorldPosition(hp);const d=(window.__zd||4.8)/k*Math.max(1,1/cam.aspect),cy=(window.__zy||.92)/k;cam.position.set(hp.x+Math.sin(az)*Math.cos(el)*d,cy+Math.sin(el)*d,hp.z+Math.cos(az)*Math.cos(el)*d);if(window.__fokus){const f=R.B[window.__fokus].getWorldPosition(new T.Vector3());cam.position.add(f.clone().sub(new T.Vector3(hp.x,cy,hp.z)));cam.lookAt(f)}else cam.lookAt(hp.x,cy,hp.z);Rn.render(S,cam);requestAnimationFrame(loop)};
 pilih(ks.value='⚔angkat-bidik-tembak');
 window.__daftar=Object.keys(D.INFO);window.__pilih=n=>{ks.value=n;pilih(n)};window.__set=(tt,a)=>{jalan=false;t=tt;if(a!==undefined)az=a;return pose(tt)};window.__lapis=v=>{LY=v;document.getElementById('ly').value=v};
-window.__sendi=()=>{const o={};for(const n of ['LeftHand','RightHand','LeftFoot','RightFoot','Head','LeftForeArm','RightForeArm'])o[n]=R.B[n].getWorldPosition(new T.Vector3()).multiplyScalar(k);return o};window.__M=M;window.__R=R;window.__dur=()=>dur;window.__sekali=()=>c.jenis==='sekali';window.__siap=1;loop()})();
+window.__sendi=()=>{const o={};for(const n of ['LeftHand','RightHand','LeftFoot','RightFoot','Head','LeftForeArm','RightForeArm'])o[n]=R.B[n].getWorldPosition(new T.Vector3()).multiplyScalar(k);return o};window.__M=M;window.__R=R;window.__SR=SR;window.__sol=(()=>{const sm=R.sm,g=sm.geometry,si=g.attributes.skinIndex,sw=g.attributes.skinWeight,nb=sm.skeleton.bones.map(b=>GL.nm(b.name)),ids=[];
+ for(let i=0;i<g.attributes.position.count;i++){let w=0;for(let c=0;c<4;c++)if(/Foot|Toe/.test(nb[si.getComponent(i,c)]))w+=sw.getComponent(i,c);if(w>.5)ids.push(i)}
+ const v=new T.Vector3(),pk=ids.filter((_,i)=>i%3===0);return()=>{sm.skeleton.update();let m=1e9;for(const i of pk){sm.getVertexPosition(i,v);v.applyMatrix4(sm.matrixWorld);if(v.y<m)m=v.y}return m*k*100}})();window.__dur=()=>dur;window.__sekali=()=>c.jenis==='sekali';window.__siap=1;loop()})();
 </script></body></html>`;
 fs.mkdirSync(path.dirname(OUT), { recursive: true }); fs.writeFileSync(OUT, html);
 console.log(OUT, (html.length / 1048576).toFixed(1) + ' MB', Object.keys(V3).length + ' klip +', Object.keys(BERSENJATA).length, 'bersenjata');

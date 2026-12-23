@@ -20,6 +20,8 @@
   const RANTAI = [['LeftShoulder', 'LeftArm'], ['RightShoulder', 'RightArm'], ['LeftArm', 'LeftForeArm'], ['RightArm', 'RightForeArm'], ['LeftForeArm', 'LeftHand'], ['RightForeArm', 'RightHand'],
     ['LeftUpLeg', 'LeftLeg'], ['RightUpLeg', 'RightLeg'], ['LeftLeg', 'LeftFoot'], ['RightLeg', 'RightFoot'], ['LeftFoot', 'LeftToeBase'], ['RightFoot', 'RightToeBase']];
   const KAKI = ['LeftFoot', 'RightFoot', 'LeftToeBase', 'RightToeBase'];
+  // minimum lembut: seperti Math.min tapi mulus saat titik terendah berpindah (tumit → jari, kaki kiri → kanan), jadi pinggul tidak tersentak
+  const minLembut = (a, tau) => { const m = Math.min(...a); return m - tau * Math.log(a.reduce((s, x) => s + Math.exp(-(x - m) / tau), 0)); };
 
   /* ---------- alat dasar ---------- */
   function alat(THREE) {
@@ -50,6 +52,7 @@
     R.dada = B.Spine2 || B.Spine1;
     R.torso = ukurTorso(R);
     R.kepala = basisKepala(R);
+    R.sol = titikSol(R);
     return R;
   }
 
@@ -74,6 +77,18 @@
     return { y0, y1, cx, z0: rest.Hips.pw.z, pita: pita.map(b => ({ a: pc(b.x, .9, dw), zf: pc(b.zf, .9, .1 / R.k), zb: -pc(b.zb.map(z => -z), .75, .1 / R.k) })) };
   }
 
+  // titik sol sepatu: verteks telapak/jari yang paling bawah di pose istirahat; dipakai memastikan sol (bukan cuma tulang) tidak tembus tanah
+  function titikSol(R) {
+    const { THREE, sm, model, k } = R; if (!sm) return null;
+    const g = sm.geometry, si = g.attributes.skinIndex, sw = g.attributes.skinWeight, bones = sm.skeleton.bones.map(b => nm(b.name)), v = new THREE.Vector3(), id = [];
+    const ke = () => new THREE.Matrix4().copy(model.matrixWorld).invert().multiply(sm.matrixWorld);
+    sm.skeleton.update(); let M = ke(), lantai = Infinity;
+    for (let i = 0; i < g.attributes.position.count; i++) { let w = 0; for (let c = 0; c < 4; c++) if (/Foot|Toe/.test(bones[si.getComponent(i, c)])) w += sw.getComponent(i, c); if (w < .5) continue;
+      sm.getVertexPosition(i, v); const y = v.applyMatrix4(M).y; id.push([i, y]); lantai = Math.min(lantai, y); }
+    const pilih = id.filter(x => x[1] < lantai + .03 / k).map(x => x[0]);
+    return { lantai, terendah() { sm.skeleton.update(); M = ke(); let m = Infinity; for (const i of pilih) { sm.getVertexPosition(i, v); m = Math.min(m, v.applyMatrix4(M).y); } return m - lantai; } };   // tinggi sol terendah di atas lantai (satuan model)
+  }
+
   // sumbu kepala di pose istirahat: atas = Head→HeadTop_End (atau Neck→Head), muka = +z model
   function basisKepala(R) {
     const { THREE, B, rest } = R;
@@ -94,10 +109,15 @@
   }
 
   /* ---------- pemindah klip ---------- */
-  function pemindah(R, S) {
+  function pemindah(R, S, opsi = {}) {   // opsi.acuan: klip berjalan biasa, sumber kalibrasi telapak untuk klip yang jarang menapak
     const { THREE, B, rest, model } = R, A = R.A, { V, Q, P, wq } = A;
     const kor = {};
     for (const n in B) { kor[n] = Q(); const c = ANAK[n]; if (c && S.B[n] && S.B[c] && B[c]) { const ds = S.rest[c].pw.clone().sub(S.rest[n].pw).normalize(), dt = rest[c].pw.clone().sub(rest[n].pw).normalize(); kor[n].setFromUnitVectors(dt, ds); } }
+    // telapak: samakan rangka penuh (arah tumit→jari DAN arah atas), bukan hanya arah — kalau tidak, telapak sasaran membawa guling tetap
+    for (const sd of ['Left', 'Right']) { const n = sd + 'Foot', c = sd + 'ToeBase'; if (!B[n] || !B[c] || !S.B[n] || !S.B[c]) continue;
+      const bs = (a, b) => { const d = b.clone().sub(a).normalize(), up = new THREE.Vector3(0, 1, 0).addScaledVector(d, -d.y).normalize(), x = new THREE.Vector3().crossVectors(up, d);
+        return new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, up, d)); };
+      kor[n] = bs(S.rest[n].pw, S.rest[c].pw).multiply(bs(rest[n].pw, rest[c].pw).invert()); }
     if (B.LeftHand) kor.LeftHand = kor.LeftForeArm; if (B.RightHand) kor.RightHand = kor.RightForeArm;
     const skalaY = (rest.Hips.pw.y - R.kakiIstirahat) / (S.hip0 - S.kaki0), qa = Q(), qb = Q();
     // pose sumber pada waktu t (detik)
@@ -111,8 +131,36 @@
       else { x -= c.p[0][0]; z -= c.p[0][2]; }
       S.B.Hips.position.set(x, y, z); S.akar.updateMatrixWorld(true);
     }
+    // Geseran pinggul (satuan model) yang menapakkan kaki, dihitung sekali untuk seluruh klip lalu dihaluskan ±σ:
+    // menempelkan kaki ke tanah frame demi frame membuat pinggul tersentak setiap kaki berganti.
+    const SIGMA = .05;
+    function geserHalus(c) {
+      const N = c.n, siklus = c.jenis !== 'sekali', y = () => R.A.P(B.Hips).applyMatrix4(model.matrixWorld.clone().invert()).y, g = [];
+      for (let i = 0; i < N; i++) { terap(c, i / c.fps, { tanah: false }); const y0 = y(); terap(c, i / c.fps, { perFrame: true }); g.push(y() - y0); }
+      const L = Math.ceil(3 * SIGMA * c.fps);
+      return g.map((_, i) => { let a = 0, b = 0; for (let j = -L; j <= L; j++) { const q = i + j, x = siklus ? ((q % N) + N) % N : jepit(q, 0, N - 1), w = Math.exp(-.5 * (j / c.fps / SIGMA) ** 2); a += w * g[x]; b += w; } return a / b; });
+    }
+    // sol masih tembus tanah di suatu frame → pinggul diangkat secukupnya, dilebarkan lalu dihaluskan supaya tidak menyentak
+    function angkatSol(c) {
+      if (!R.sol) return; const N = c.n, siklus = c.jenis !== 'sekali', x = q => siklus ? ((q % N) + N) % N : jepit(q, 0, N - 1), L = Math.ceil(2 * SIGMA * c.fps), d = [];
+      for (let i = 0; i < N; i++) { terap(c, i / c.fps); d.push(Math.max(0, -R.sol.terendah())); }
+      const lebar = d.map((_, i) => { let m = 0; for (let j = -L; j <= L; j++) m = Math.max(m, d[x(i + j)]); return m; });
+      c._geser = c._geser.map((g, i) => { let a = 0, b = 0; for (let j = -L; j <= L; j++) { const w = Math.exp(-.5 * (j / c.fps / SIGMA) ** 2); a += w * lebar[x(i + j)]; b += w; } return g + a / b; });
+    }
+    function geserPada(c, t) {
+      const N = c.n, sekali = c.jenis === 'sekali'; let f = t * c.fps; f = sekali ? jepit(f, 0, N - 1) : ((f % N) + N) % N;
+      const a = Math.floor(f), b = sekali ? Math.min(N - 1, a + 1) : (a + 1) % N; return c._geser[a] + (c._geser[b] - c._geser[a]) * (f - a);
+    }
     // pasang pose sumber ke rig sasaran
     function terap(c, t, o = {}) {
+      if (o.tanah !== false && o.kalibrasi !== false && !o.perFrame && !c._geser) {   // sekali per klip, disimpan di klip
+        const ukurKlip = c2 => kalibrasiTelapak(R, t2 => terap(c2, t2, { kalibrasi: false }), (c2.jenis === 'sekali' ? c2.n - 1 : c2.n) / c2.fps);
+        const kal = ukurKlip(c);
+        if (opsi.acuan && ['Left', 'Right'].some(sd => kal[sd].n < 6)) { if (!opsi.acuan._kal) opsi.acuan._kal = ukurKlip(opsi.acuan);
+          for (const sd of ['Left', 'Right']) if (kal[sd].n < 6) kal[sd] = { ...opsi.acuan._kal[sd], acuan: true }; }
+        c._kal = kal;
+        c._geser = geserHalus(c); angkatSol(c);
+      }
       poseSumber(c, t);
       const qM = wq(model), skala = skalaY;
       for (const n of R.urut) {
@@ -124,25 +172,35 @@
       // pinggul: posisi sumber diskalakan ke tinggi kaki-pinggul sasaran
       const hs = S.B.Hips.position, lok = new THREE.Vector3(rest.Hips.pw.x + hs.x * skala, R.kakiIstirahat + (hs.y - S.kaki0) * skala, rest.Hips.pw.z + hs.z * skala);
       B.Hips.position.copy(B.Hips.parent.worldToLocal(model.localToWorld(lok))); model.updateMatrixWorld(true);
-      if (o.tanah !== false) { tanah(R, S, skala); telapak(R); tanah(R, S, skala); }
+      if (o.tanah === false) return;
+      if (o.kalibrasi === false) return void tanah(R, S, skala);
+      if (o.perFrame) { const tr = c._kal.lantai; tanah(R, S, skala, tr); terapKalibrasi(R, c._kal); tanah(R, S, skala, tr); telapak(R); tanah(R, S, skala, tr); return; }
+      turunkan(R, -geserPada(c, t)); terapKalibrasi(R, c._kal); telapak(R);
     }
     return { terap, poseSumber, kor };
   }
 
   /* ---------- 2. tanah: kontak kaki mengikuti sumber ---------- */
-  function tanah(R, S, skala) {
+  function tanah(R, S, skala, turun = 0) {
     const { B, model } = R, mi = model.matrixWorld.clone().invert();
-    const sRendah = Math.min(...KAKI.map(n => R.A.P(S.B[n]).y)) - S.kaki0;   // tinggi kaki terendah sumber di atas pijakan istirahat (px)
-    const tRendah = Math.min(...KAKI.filter(n => B[n]).map(n => R.A.P(B[n]).applyMatrix4(mi).y)) - R.kakiIstirahat;
-    const geser = sRendah * skala - tRendah; if (Math.abs(geser) < 1e-6) return;
+    const tS = .01 / R.k / skala, tT = .01 / R.k, sRendah = minLembut(KAKI.map(n => R.A.P(S.B[n]).y), tS) - minLembut(KAKI.map(n => S.rest[n].pw.y), tS);   // tinggi kaki terendah sumber di atas pijakan istirahat (px)
+    const tRendah = minLembut(KAKI.filter(n => B[n]).map(n => R.A.P(B[n]).applyMatrix4(mi).y), tT) - minLembut(KAKI.filter(n => B[n]).map(n => R.rest[n].pw.y), tT);
+    const geser = sRendah * skala - tRendah - turun; if (Math.abs(geser) < 1e-6) return;
     const h = R.A.P(B.Hips).applyMatrix4(mi); h.y += geser; B.Hips.position.copy(B.Hips.parent.worldToLocal(model.localToWorld(h))); model.updateMatrixWorld(true);
   }
 
   /* ---------- 2a. pijak: untuk klip asli rig (tanpa sumber), kaki terendah diletakkan tepat di tanah ---------- */
   function pijak(R) {
     const { B, model } = R, mi = model.matrixWorld.clone().invert();
-    const geser = R.kakiIstirahat - Math.min(...KAKI.filter(n => B[n]).map(n => R.A.P(B[n]).applyMatrix4(mi).y)); if (Math.abs(geser) < 1e-6) return;
+    const tau = .01 / R.k, kaki0 = minLembut(KAKI.filter(n => B[n]).map(n => R.rest[n].pw.y), tau);
+    const geser = kaki0 - minLembut(KAKI.filter(n => B[n]).map(n => R.A.P(B[n]).applyMatrix4(mi).y), tau); if (Math.abs(geser) < 1e-6) return;
     const h = R.A.P(B.Hips).applyMatrix4(mi); h.y += geser; B.Hips.position.copy(B.Hips.parent.worldToLocal(model.localToWorld(h))); model.updateMatrixWorld(true);
+  }
+
+  // turunkan pinggul dengan jarak tetap (kalibrasi.lantai): dipakai klip asli rig, supaya naik-turun pinggul tetap semulus klipnya
+  function turunkan(R, y) {
+    const { B, model } = R, h = R.A.P(B.Hips).applyMatrix4(model.matrixWorld.clone().invert()); h.y -= y;
+    B.Hips.position.copy(B.Hips.parent.worldToLocal(model.localToWorld(h))); model.updateMatrixWorld(true);
   }
 
   /* ---------- 2b. telapak: saat kaki dekat tanah, telapak rata (tak miring ke samping, tak menukik) ---------- */
@@ -154,29 +212,69 @@
       const f = B[s + 'Foot'], t = B[s + 'ToeBase']; if (!f || !t) continue;
       const tinggi = n => A.P(B[n]).applyMatrix4(mi).y - rest[n].pw.y, ha = tinggi(s + 'Foot'), ht = tinggi(s + 'ToeBase');
       const betis = A.P(B[s + 'Leg']).sub(A.P(f)).normalize(), tegak = sst(Math.cos(70 * Math.PI / 180), Math.cos(50 * Math.PI / 180), betis.y);   // betis rebah (berbaring, bangun) → telapak tidak dipaksa rata
-      const wr = (1 - sst(.06 / k, .16 / k, Math.min(ha, ht))) * tegak, wp = (1 - sst(.035 / k, .10 / k, Math.max(ha, ht))) * tegak;
-            // atas-telapak: sumbu dunia "atas" saat istirahat, dinyatakan di ruang lokal tulang kaki
-      const qM = A.wq(model), atasL = UP.clone().applyQuaternion(qM.clone().multiply(rest[s + 'Foot'].w).invert());
-      const fr = rest[s + 'ToeBase'].pw.clone().sub(rest[s + 'Foot'].pw).normalize(), er = Math.asin(jepit(fr.y, -1, 1));
-      if (wr > 1e-3) { const d = A.P(t).sub(A.P(f)).normalize(), uc = atasL.clone().applyQuaternion(A.wq(f));
-        const a = uc.clone().addScaledVector(d, -uc.dot(d)), b = UP.clone().addScaledVector(d, -UP.dot(d));
-        if (a.lengthSq() > 1e-8 && b.lengthSq() > 1e-8) { a.normalize(); b.normalize(); const sd = Math.sign(d.dot(new THREE.Vector3().crossVectors(a, b))); A.putarSumbu(f, d, sd * Math.acos(jepit(a.dot(b), -1, 1)) * wr); } }
-      if (wp > 1e-3) { const d = A.P(t).sub(A.P(f)).normalize(), ec = Math.asin(jepit(d.y, -1, 1)), sb = new THREE.Vector3().crossVectors(d, UP);
-        if (sb.lengthSq() > 1e-8) A.putarSumbu(f, sb.normalize(), (er - ec) * wp);
-        t.quaternion.slerp(rest[s + 'ToeBase'].l, wp); t.updateMatrixWorld(true); }
+      const wr = (1 - sst(.05 / k, .20 / k, Math.min(ha, ht))) * tegak, wp = (1 - sst(.03 / k, .30 / k, Math.max(ha, ht))) * tegak;   // dilepas pelan sepanjang ayunan, bukan mendadak saat tumit naik
+      // Kesalahan TETAP sudah dibetulkan kalibrasi; di sini hanya sisa kecil saat dekat tanah. Koreksinya lunak & berbatas
+      // (b·tanh(x/b)): sudut kecil dihapus penuh, sudut besar (tumit/jinjit sungguhan) hanya digeser ≤ b, dan lajunya tak pernah
+      // melebihi laju gerak aslinya, jadi tidak ada sentakan saat kaki menapak atau lepas.
+      const u = uraiTelapak(R, s); if (!u.datar) continue;
+      const lunak = (x, b) => b * Math.tanh(x / b), G = 30 * Math.PI / 180, T = 12 * Math.PI / 180, J = 25 * Math.PI / 180;
+      const wg = wr * (1 - sst(30, 60, Math.abs(u.tukik) * 180 / Math.PI));   // telapak menukik tajam: guling tak terdefinisi baik
+      A.putarSumbu(f, u.depan, lunak(u.guling, G) * wg);
+      if (R.catat) R.catat({ sisi: s, tumit: ha * k * 100, jari: ht * k * 100, wr, wg, wp, tukik: u.tukik * 180 / Math.PI, guling: u.guling * 180 / Math.PI });   // opsional: pemeriksaan
+      if (wp > 1e-3) { A.putarSumbu(f, uraiTelapak(R, s).samping.clone().normalize(), lunak(u.tukik, T) * wp); { const sj = t.quaternion.angleTo(rest[s + 'ToeBase'].l); if (sj > 1e-4) t.quaternion.slerp(rest[s + 'ToeBase'].l, wp * lunak(sj, J) / sj); } t.updateMatrixWorld(true); }
     }
     return hasil;
   }
-  // kemiringan telapak (derajat): guling = miring ke samping, angguk = selisih tukik dari pose istirahat; plus tinggi terendah ujung telapak (cm)
+
+  // uraian telapak dengan sumbu anatomis: depan = arah tumit→jari saat istirahat (didatarkan), samping = atas × depan.
+  // guling = sudut sumbu samping terhadap datar, diukur pada sumbu depan; tukik = sudut sumbu depan terhadap datar.
+  function uraiTelapak(R, s) {
+    const { THREE, B, A, rest, model } = R, qM = A.wq(model), UP = new THREE.Vector3(0, 1, 0);
+    const qR = qM.clone().multiply(rest[s + 'Foot'].w), qC = A.wq(B[s + 'Foot']), keLokal = qR.clone().invert();
+    const d0 = rest[s + 'ToeBase'].pw.clone().sub(rest[s + 'Foot'].pw).applyQuaternion(qM); d0.y = 0; d0.normalize();
+    const s0 = new THREE.Vector3().crossVectors(UP, d0).normalize();
+    const depan = d0.clone().applyQuaternion(keLokal).applyQuaternion(qC), samping = s0.clone().applyQuaternion(keLokal).applyQuaternion(qC);
+    const tukik = Math.asin(jepit(depan.y, -1, 1)), datar = new THREE.Vector3().crossVectors(UP, depan);
+    if (datar.lengthSq() < 1e-4) return { depan, samping, datar: null, guling: 0, tukik };   // telapak tegak lurus: guling tak terdefinisi (sumbu tetap ada)
+    datar.normalize(); const sp = samping.clone().addScaledVector(depan, -samping.dot(depan)).normalize();
+    const guling = Math.atan2(depan.dot(new THREE.Vector3().crossVectors(sp, datar)), jepit(sp.dot(datar), -1, 1));
+    return { depan, samping, datar, guling, tukik };
+  }
+  // kemiringan telapak (derajat): guling = sisa putaran di luar arah hadap & tukik, angguk = |tukik|; plus tinggi ujung telapak (cm)
   function miring(R, s) {
-    const { THREE, B, A, rest, model, k } = R, mi = model.matrixWorld.clone().invert(), UP = new THREE.Vector3(0, 1, 0), f = B[s + 'Foot'], t = B[s + 'ToeBase'];
-    const atasL = UP.clone().applyQuaternion(A.wq(model).multiply(rest[s + 'Foot'].w).invert()), uc = atasL.applyQuaternion(A.wq(f));
-    const d = A.P(t).sub(A.P(f)).normalize(), a = uc.clone().addScaledVector(d, -uc.dot(d)), b = UP.clone().addScaledVector(d, -UP.dot(d));
-    const guling = a.lengthSq() > 1e-8 && b.lengthSq() > 1e-8 ? Math.acos(jepit(a.normalize().dot(b.normalize()), -1, 1)) * 180 / Math.PI : 0;
-    const fr = rest[s + 'ToeBase'].pw.clone().sub(rest[s + 'Foot'].pw).normalize(), angguk = Math.abs(Math.asin(jepit(d.y, -1, 1)) - Math.asin(jepit(fr.y, -1, 1))) * 180 / Math.PI;
+    const { B, A, rest, model, k } = R, mi = model.matrixWorld.clone().invert(), u = uraiTelapak(R, s), f = B[s + 'Foot'];
     const y = n => (A.P(B[n]).applyMatrix4(mi).y - rest[n].pw.y) * k * 100;
     const tegak = A.P(B[s + 'Leg']).sub(A.P(f)).normalize().y > Math.cos(55 * Math.PI / 180);
-    return { tegak, guling, angguk, rendah: Math.min(y(s + 'Foot'), y(s + 'ToeBase')), tinggi: Math.max(y(s + 'Foot'), y(s + 'ToeBase')) };
+    return { tegak: tegak && !!u.datar, guling: u && Math.abs(u.tukik) < 25 * Math.PI / 180 ? Math.abs(u.guling) * 180 / Math.PI : 0, angguk: u ? Math.abs(u.tukik) * 180 / Math.PI : 0, rendah: Math.min(y(s + 'Foot'), y(s + 'ToeBase')), tinggi: Math.max(y(s + 'Foot'), y(s + 'ToeBase')) };
+  }
+
+  /* ---------- 2c. kalibrasi telapak per klip ----------
+     Guling/tukik telapak yang SAMA sepanjang klip (sisa beda pose istirahat sumber vs rig) dibetulkan dengan rotasi tetap
+     di ruang lokal tulang kaki. Rotasi lokal tetap tidak mengubah kecepatan putar sama sekali, jadi tak mungkin menimbulkan kedip;
+     lapisan telapak tinggal merapikan sisa kecil saat menapak. pasang(t) = pose klip pada t (dengan pijakan tanah, tanpa telapak). */
+  function kalibrasiTelapak(R, pasang, durasi, o = {}) {
+    const { B, A, rest, model, k } = R, langkah = o.langkah || 1 / 24, contoh = [];
+    for (let t = 0; t <= durasi + 1e-6; t += langkah) {
+      pasang(t); const mi = model.matrixWorld.clone().invert();
+      for (const s of ['Left', 'Right']) { if (!B[s + 'ToeBase']) continue;
+        const y = n => A.P(B[n]).applyMatrix4(mi).y - rest[n].pw.y;
+        const u = uraiTelapak(R, s); contoh.push({ s, yF: y(s + 'Foot'), yT: y(s + 'ToeBase'), betis: A.P(B[s + 'Leg']).sub(A.P(B[s + 'Foot'])).normalize().y, u: u.datar ? u : null }); }
+    }
+    // lantai: titik kaki terendah sepanjang klip (di atas pijakan istirahat). Klip sumber sering menaruh kaki sedikit melayang;
+    // diturunkan dengan geseran tetap, jadi kaki benar-benar menapak tetapi lompatan tetap lompatan.
+    const lantai = contoh.length ? Math.min(...contoh.map(c => Math.min(c.yF, c.yT))) : 0;
+    const kumpul = { Left: { g: [], a: [] }, Right: { g: [], a: [] } };
+    for (const c of contoh) { if (!c.u || c.betis < Math.cos(40 * Math.PI / 180) || Math.max(c.yF, c.yT) - lantai > .04 / k || Math.abs(c.u.tukik) > 30 * Math.PI / 180) continue;
+      kumpul[c.s].g.push(c.u.guling); kumpul[c.s].a.push(c.u.tukik); }
+    const median = a => { const b = a.slice().sort((x, y) => x - y); return b[Math.floor(b.length / 2)]; }, out = { lantai };
+    for (const s in kumpul) out[s] = kumpul[s].g.length >= 3 ? { guling: median(kumpul[s].g), tukik: median(kumpul[s].a), n: kumpul[s].g.length } : { guling: 0, tukik: 0, n: kumpul[s].g.length };
+    return out;
+  }
+  function terapKalibrasi(R, kal) {
+    if (!kal) return;
+    for (const s of ['Left', 'Right']) { const c = kal[s]; if (!c || (!c.guling && !c.tukik)) continue;
+      let u = uraiTelapak(R, s); R.A.putarSumbu(R.B[s + 'Foot'], u.depan, c.guling);
+      u = uraiTelapak(R, s); R.A.putarSumbu(R.B[s + 'Foot'], u.samping.clone().normalize(), c.tukik); }   // sumbu samping telapak (tetap di ruang lokal kaki), bukan sumbu datar dunia
   }
 
   /* ---------- IK dua ruas ---------- */
@@ -354,7 +452,8 @@
     const out = { lenganMasuk: cm(ukurLengan(R, (o.jariLengan || .042) / k)), kakiTembus: cm(Math.max(0, -(Math.min(...KAKI.filter(n => B[n]).map(n => A.P(B[n]).applyMatrix4(mi).y)) - R.kakiIstirahat + .02 / k))) };
     { // kaki tumpuan = ujung telapak paling dekat tanah di frame ini (tidak bergantung pada geseran pinggul)
       const ms = ['Left', 'Right'].filter(s => B[s + 'ToeBase']).map(s => miring(R, s)), dasar = Math.min(...ms.map(x => x.rendah));
-      let g = 0, a = 0; for (const x of ms.filter(x => x.tegak)) { if (x.rendah < 2.5 && x.rendah - dasar < 2.5) g = Math.max(g, x.guling); if (x.tinggi < 2.5) a = Math.max(a, x.angguk); }
+      // angguk hanya dihitung bila tumit & jari sama-sama menapak (gulir tumit-jari yang alami tidak dihitung)
+      let g = 0, a = 0; for (const x of ms.filter(x => x.tegak)) { if (x.rendah < 2.5 && x.rendah - dasar < 2.5) g = Math.max(g, x.guling); if (x.tinggi < 1.2) a = Math.max(a, x.angguk); }
       out.telapakMiring = +g.toFixed(1); out.telapakAngguk = +a.toFixed(1); }
     if (o.senjata) { const s = o.senjata, tg = s.tujuanTangan;
       out.genggam = [cm(A.P(B.RightHand).distanceTo(tg[0].clone().addScaledVector(A.P(B.RightHand).sub(tg[0]).normalize(), 0)) - .06 / k), cm(A.P(B.LeftHand).distanceTo(tg[1]) - .06 / k)].map(x => Math.max(0, x));
@@ -369,5 +468,5 @@
     return out;
   }
 
-  return { rig, sumber, pemindah, tanah, pijak, telapak, normalTelapak, senjata, jadwal, tabrak, ukur, ik, bingkai, SIKAP, SENAPAN, nm };
+  return { rig, sumber, pemindah, tanah, pijak, turunkan, telapak, kalibrasiTelapak, terapKalibrasi, uraiTelapak, normalTelapak, senjata, jadwal, tabrak, ukur, ik, bingkai, SIKAP, SENAPAN, nm };
 });
