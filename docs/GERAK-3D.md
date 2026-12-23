@@ -17,6 +17,7 @@ Dibuka saat membuat tokoh baru, atau memilih, menambah, dan memperbaiki gerak to
 | `assets/gerak/senjata.json` + `assets/gerak/v3/` | 30 gerak bersenjata + 17 klip mocap dasarnya |
 | `engine/gerak-lapis.js` | modul `YTGerakLapis`: kaki, senapan, lengan, tangan ke kepala, alat ukur |
 | `engine/muka-tripo.js`, `engine/ragam-tripo.js`, `engine/opa-tripo.js` | muka; variasi pakaian dan topi; kostum Opa |
+| `engine/orang-tripo.js`, `tools/tripo/studio-orang.mjs` | laci komponen + 20 tokoh; halaman pabrik karakter |
 | `assets/gerak/arsip/mocap/` | pustaka mocap lama (arsip, tidak dibaca build) |
 
 ## Tokoh baru
@@ -52,6 +53,15 @@ const R = GL.rig(THREE, M, { tinggi: V.tinggi }); V.pasang(R, peta);            
 - `gemuk` paling besar sekitar .14: di .32 lengan masuk badan saat membawa senapan (114/138).
 - Dipakai kalau potongan bajunya masih seragam dan celana. Mantel panjang bisa meniru cara Opa (di bawah). Kebaya, anak kecil, dan proporsi lain butuh model sendiri.
 - Tanpa lambang, pangkat, atau bendera di seragam.
+
+## Banyak orang dari laci komponen
+`engine/orang-tripo.js` (`YTOrangTripo`, muat **sesudah** `ragam-tripo.js`) menambah laci komponen ke resep di atas dan 20 tokoh siap pakai (pejabat, perwira, petani, profesor, nelayan, turis, dst.; daftar: `YTOrangTripo.TOKOH`). Tanpa kredit Tripo. Masih pratinjau, belum dipasang ke episode mana pun.
+- Laci (`YTOrangTripo.LACI`): 13 rambut, 15 topi, 3 janggut, 4 kumis, 3 kacamata, 5 potongan baju (termasuk seragam), 3 panjang lengan, 5 pola. Ditambah bentuk kepala, hidung, mata, alis, badan, tinggi, dan semua warna. Isi resep lengkap: komentar di atas berkas.
+- Beda muka saja tidak cukup: dari jauh orang dikenali dari **siluet** (rambut, topi, badan) dan **warna baju**. Tokoh yang tampil bersama harus beda di dua hal itu dulu, baru mukanya.
+- Tokoh baru = satu resep di `TOKOH`; `kantong: false` sudah bawaan. Resep hasil halaman pabrik (tombol Salin resep) bisa ditempel langsung.
+- Rambut, janggut, topi, dan muka dibuat di kepala asli lalu diubah bersama lewat `bentuk()`, jadi komponen baru cukup dicocokkan sekali.
+- Baju = cat ulang tekstur + geser titik sedikit. Rok, kebaya, sarung, dan jubah belum bisa; anak kecil butuh proporsi sendiri.
+- Halaman coba-coba: `node tools/tripo/studio-orang.mjs` → `dist/pabrik-karakter.html` (20 tokoh + racik sendiri). Urutan tokoh di `uji-gerak.cjs`: `TOKOH=5` sampai `24`.
 
 ## Opa Jenderal dari cetakan
 `engine/opa-tripo.js` (`YTOpaTripo`), dipakai lewat resep `opa` (muat berkas ini sebelum `ragam-tripo.js`). Tanpa kredit Tripo. Belum dipasang ke episode mana pun.

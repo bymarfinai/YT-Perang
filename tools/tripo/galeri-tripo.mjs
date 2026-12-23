@@ -11,6 +11,7 @@ const rd = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };
 const PRESET = path.join(ROOT, 'assets/gerak/tripo'), MODEL = arg('model', path.join(ROOT, 'assets/tokoh/infantri-tripo.glb')).split(','), SENAPAN = arg('senapan', path.join(ROOT, 'assets/tokoh/senapan-tripo.glb')), OUT = path.resolve(ROOT, arg('out', 'dist/gerak-tripo.html'));
 
+const HANYA = arg('klip', '') && new Set(arg('klip', '').split(','));   // --klip: hanya gerak ini (dipakai studio-orang.mjs)
 const V3 = {}, INFO = {};   // V3: hanya klip dasar gerak bersenjata
 for (const f of fs.readdirSync(path.join(ROOT, 'assets/gerak/v3')).sort()) if (f.endsWith('.json')) { const j = JSON.parse(rd('assets/gerak/v3/' + f)); delete j.sumber; V3[j.nama] = j; }
 const SJ = JSON.parse(rd('assets/gerak/senjata.json')), BERSENJATA = {};
@@ -23,9 +24,10 @@ const PS = JSON.parse(rd('tools/tripo/preset.json')), KLIP = {};
     if (p.senjata) BERSENJATA['tripo:' + n] = { sikap: p.senjata, dasar: 'tripo:' + n }; }
   for (const [n, [dasar, asal]] of Object.entries(PS.bersenjata)) if (KLIP['tripo:' + dasar] && SJ[asal]) { BERSENJATA[n] = { ...SJ[asal], dasar: 'tripo:' + dasar }; INFO['⚔' + n] = { k: 'tripo-senjata', c: 'Preset Tripo “' + dasar + '” + sikap senjata ' + asal + '.' }; }
 }
+if (HANYA) { for (const n of Object.keys(INFO)) if (!HANYA.has(n)) { delete INFO[n]; delete BERSENJATA[n.replace(/^⚔/, '')]; } const pakai = new Set([...HANYA, 'tripo:walk', ...Object.values(BERSENJATA).map(v => v.dasar)]); for (const n of Object.keys(KLIP)) if (!pakai.has(n)) delete KLIP[n]; for (const n of Object.keys(V3)) if (!pakai.has(n) && n !== 'jalan-gagah') delete V3[n]; }
 const NAMA = { 'infantri-tripo': 'Infantri (cetakan)' };
 // daftar karakter: tiap model apa adanya, lalu variasi cetakan (engine/ragam-tripo.js) dari model pertama
-await import('../../engine/ragam-tripo.js'); const RESEP = globalThis.YTRagamTripo.RESEP;
+await import('../../engine/ragam-tripo.js'); await import('../../engine/orang-tripo.js'); const RESEP = globalThis.YTRagamTripo.RESEP;
 const TOKOH = [...MODEL.map((m, i) => ({ g: i, l: NAMA[path.basename(m, '.glb')] || path.basename(m, '.glb') })), ...Object.entries(RESEP).map(([r, v]) => ({ g: 0, r, l: v.nama }))];
 const KEL = [['tripo-senjata', 'Tripo + senjata'], ...Object.entries(PS.kelompok).map(([k, v]) => ['tripo-' + k, 'Tripo: ' + v]), ['senjata', 'Bersenjata']];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -61,16 +63,16 @@ button[aria-pressed=true]{background:#2a2622;color:#fffaf0}button:focus-visible,
 <div id="info" aria-live="polite"></div><div id="ukur"></div>
 <canvas id="v" aria-label="Pratinjau 3D tokoh"></canvas>
 <script>${rd('engine/three.iife.min.js')}</script><script>${rd('engine/three-gltf.iife.min.js')}</script>
-<script>${rd('engine/gerak-lapis.js')}</script><script>${rd('engine/chars.js')}</script><script>${rd('engine/muka-tripo.js')}</script><script>${rd('engine/opa-tripo.js')}</script><script>${rd('engine/ragam-tripo.js')}</script>
+<script>${rd('engine/gerak-lapis.js')}</script><script>${rd('engine/chars.js')}</script><script>${rd('engine/muka-tripo.js')}</script><script>${rd('engine/opa-tripo.js')}</script><script>${rd('engine/ragam-tripo.js')}</script><script>${rd('engine/orang-tripo.js')}</script>
 <script>window.__D={V3:${JSON.stringify(V3)},SJ:${JSON.stringify(BERSENJATA)},INFO:${JSON.stringify(INFO)},RANGKA:${rd('assets/gerak/rangka-opa.json')},RANGKAT:${rd('assets/gerak/rangka-tripo.json')}};
 window.__T=${JSON.stringify(TOKOH)};window.__G=${JSON.stringify(MODEL.map(b64))};window.__K=${JSON.stringify(KLIP)};window.__P=${JSON.stringify(MODEL.map(m => { const f = m.replace(/\.glb$/, '.muka.json'); return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : null; }))};window.__E=${JSON.stringify(PS.muka)};window.__S=${SENAPAN ? '"' + b64(SENAPAN) + '"' : 'null'};</script>
 <script>
 (()=>{const T=THREE,GL=YTGerakLapis,cv=document.getElementById('v');
 const Rn=new T.WebGLRenderer({canvas:cv,antialias:true,preserveDrawingBuffer:true});Rn.outputColorSpace=T.SRGBColorSpace;Rn.setPixelRatio(Math.min(2,devicePixelRatio));
 let giliran=0;const tk=document.getElementById('tk');
-async function mulai(ke,awal){const no=__T[ke].g,rg=__T[ke].r;const gl=++giliran,D={...__D,V3:JSON.parse(JSON.stringify(__D.V3))};window.__siap=0;
-const S=new T.Scene();S.background=new T.Color('#e9dfc9');S.add(new T.HemisphereLight('#fff8ec','#8a7a62',1.7));const dl=new T.DirectionalLight('#fff',1.7);dl.position.set(-2,4,3);S.add(dl);
-const lt=new T.Mesh(new T.PlaneGeometry(60,60),new T.MeshLambertMaterial({color:'#d6c7a6'}));lt.rotation.x=-Math.PI/2;S.add(lt);
+let buangLama=null;async function mulai(ke,awal){const TK=typeof ke==='object'?{g:0,r:ke}:__T[ke],no=TK.g,rg=TK.r;const gl=++giliran,D={...__D,V3:JSON.parse(JSON.stringify(__D.V3))};window.__siap=0;
+const S=new T.Scene();S.background=new T.Color((window.__latar||['#e9dfc9'])[0]);S.add(new T.HemisphereLight('#fff8ec','#8a7a62',1.7));const dl=new T.DirectionalLight('#fff',1.7);dl.position.set(-2,4,3);S.add(dl);
+const lt=new T.Mesh(new T.PlaneGeometry(60,60),new T.MeshLambertMaterial({color:(window.__latar||[0,'#d6c7a6'])[1]}));lt.rotation.x=-Math.PI/2;S.add(lt);
 const muat=b=>new Promise((r,j)=>new T.GLTFLoader().parse(Uint8Array.from(atob(b),c=>c.charCodeAt(0)).buffer,'',r,j));
 const g=await muat(__G[no]),M=GL.tokoh(T,g.scene);S.add(M);M.traverse(o=>{if(o.isMesh){o.frustumCulled=false;o.material.side=T.DoubleSide}});   // mesh Tripo: sebagian sisi (mis. panel samping tas) normalnya terbalik, jadi dirender dua sisi
 const MX=new T.AnimationMixer(M),KL={},san=x=>T.PropertyBinding.sanitizeNodeName(x);
@@ -100,7 +102,7 @@ const tl=document.getElementById('tl');tl.onclick=()=>{sk.visible=!sk.visible;tl
 let hasil=null;const KO=V?V.pasang(R,__P[no]):null,KN={};window.__KO=KO;
 let F=null,bicara=false,dekat=false;const mk=document.getElementById('mk'),ek=document.getElementById('ek'),pasangMuka=()=>{if(F)F.lepas();F=mk.value&&__P[no]?YTMukaTripo.pasang(T,R,__P[no],{gaya:mk.value}):null};pasangMuka();mk.onchange=pasangMuka;
 const bc=document.getElementById('bc'),dk=document.getElementById('dk');bc.onclick=()=>{bicara=!bicara;bc.setAttribute('aria-pressed',bicara)};dk.onclick=()=>{dekat=!dekat;dk.setAttribute('aria-pressed',dekat);window.__fokus=dekat?'Head':null;window.__zd=dekat?1.9:null};bc.setAttribute('aria-pressed',false);dk.setAttribute('aria-pressed',!!window.__fokus);dekat=!!window.__fokus;
-const ucap=x=>Math.max(0,Math.sin(x*13)*.6+Math.sin(x*21.7)*.45)*(Math.sin(x*1.9)>-.5?1:0),muka=x=>{if(!F)return;const n=kl.replace(/^⚔/,''),d=D.SJ[n]&&D.SJ[n].dasar||kl,oto=__E[String(d).replace('tripo:','')]||(j?'stern':'neutral');F.pose(x,{expr:ek.value||oto,talk:bicara?ucap(x):0})};
+const ucap=x=>Math.max(0,Math.sin(x*13)*.6+Math.sin(x*21.7)*.45)*(Math.sin(x*1.9)>-.5?1:0),muka=x=>{if(!F)return;const n=kl.replace(/^⚔/,''),d=D.SJ[n]&&D.SJ[n].dasar||kl,oto=__E[String(d).replace('tripo:','')]||(j?'stern':'neutral'),rt=V&&V.resep.raut;F.pose(x,{expr:ek.value||(oto==='neutral'&&rt||oto),talk:bicara?ucap(x):0})};
 // AnimationMixer hanya menulis tulang yang nilainya berubah sejak tulisan terakhirnya. Tulang yang sudah dikoreksi lapisan harus
 // dikembalikan dulu ke pose klip, kalau tidak koreksinya menumpuk (paling terlihat saat dijeda).
 let polos=null;const henti=()=>{MX.stopAllAction();polos=null;for(const n in R.B){R.B[n].quaternion.copy(R.rest[n].l);R.B[n].position.copy(R.rest[n].p)}},/* pose klip lama tidak boleh terbawa ke klip berikutnya */tlg=Object.values(R.B),pulih=()=>{if(polos)tlg.forEach((b,i)=>{b.position.copy(polos[i][0]);b.quaternion.copy(polos[i][1])})},simpan=()=>{polos=tlg.map(b=>[b.position.clone(),b.quaternion.clone()])};
@@ -122,12 +124,13 @@ const cam=new T.PerspectiveCamera(30,1,.01,200),clk=new T.Clock(),hp=new T.Vecto
 const loop=()=>{if(gl!==giliran)return;const dt=Math.min(.1,clk.getDelta());if(jalan)t+=dt*sp;const u=pose(t);muka(t);tulisUkur(u);
  const w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==Math.round(w*Rn.getPixelRatio()))Rn.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
  R.B.Hips.getWorldPosition(hp);const d=(window.__zd||4.8)/k*Math.max(1,1/cam.aspect),cy=(window.__zy||.92)/k;cam.position.set(hp.x+Math.sin(az)*Math.cos(el)*d,cy+Math.sin(el)*d,hp.z+Math.cos(az)*Math.cos(el)*d);if(window.__fokus){const f=R.B[window.__fokus].getWorldPosition(new T.Vector3());cam.position.add(f.clone().sub(new T.Vector3(hp.x,cy,hp.z)));cam.lookAt(f)}else cam.lookAt(hp.x,cy,hp.z);Rn.render(S,cam);requestAnimationFrame(loop)};
+if(buangLama)buangLama();buangLama=()=>S.traverse(o=>{if(!o.isMesh)return;o.geometry.dispose();for(const m of [].concat(o.material)){for(const q in m)if(m[q]&&m[q].isTexture)m[q].dispose();m.dispose()}});   // tokoh lama dilepas dari memori kartu grafis
 pilih(ks.value=awal);
 window.__daftar=Object.keys(D.INFO);window.__pilih=n=>{ks.value=n;pilih(n)};window.__set=(tt,a)=>{jalan=false;t=tt;if(a!==undefined)az=a;return pose(tt)};window.__lapis=v=>{LY=v;document.getElementById('ly').value=v};
 window.__sendi=()=>{const o={};for(const n of ['LeftHand','RightHand','LeftFoot','RightFoot','Head','LeftForeArm','RightForeArm'])o[n]=R.B[n].getWorldPosition(new T.Vector3()).multiplyScalar(k);return o};window.__M=M;window.__muka=(gy,ex,x,bcr)=>{mk.value=gy;ek.value=ex||'';pasangMuka();bicara=!!bcr;muka(x||0)};window.__SN=SN;window.__R=R;window.__SR=SR;window.__sol=(()=>{const sm=R.sm,g=sm.geometry,si=g.attributes.skinIndex,sw=g.attributes.skinWeight,nb=sm.skeleton.bones.map(b=>GL.nm(b.name)),ids=[];
  for(let i=0;i<g.attributes.position.count;i++){let w=0;for(let c=0;c<4;c++)if(/Foot|Toe/.test(nb[si.getComponent(i,c)]))w+=sw.getComponent(i,c);if(w>.5)ids.push(i)}
  const v=new T.Vector3(),pk=ids.filter((_,i)=>i%3===0);return()=>{sm.skeleton.update();let m=1e9;for(const i of pk){sm.getVertexPosition(i,v);v.applyMatrix4(sm.matrixWorld);if(v.y<m)m=v.y}return m*k*100}})();window.__dur=()=>dur;window.__sekali=()=>c.jenis==='sekali';window.__siap=1;loop()}
-tk.onchange=()=>mulai(+tk.value,document.getElementById('k').value);window.__tokoh=n=>{tk.value=n;return mulai(n,document.getElementById('k').value)};mulai(0,'⚔angkat-bidik-tembak')})();
+tk.onchange=()=>mulai(+tk.value,document.getElementById('k').value);window.__resep=o=>mulai(o,document.getElementById('k').value);window.__tokoh=n=>{tk.value=n;return mulai(n,document.getElementById('k').value)};mulai(...(window.__awal||[0,'⚔angkat-bidik-tembak']))})();
 </script></body></html>`;
 fs.mkdirSync(path.dirname(OUT), { recursive: true }); fs.writeFileSync(OUT, html);
 console.log(OUT, (html.length / 1048576).toFixed(1) + ' MB', Object.keys(V3).length + ' klip dasar +', Object.keys(KLIP).length, 'preset Tripo +', Object.keys(BERSENJATA).length, 'bersenjata');
