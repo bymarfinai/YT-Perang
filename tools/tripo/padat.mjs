@@ -1,5 +1,5 @@
 /* Padatkan klip GLB Tripo (rangka saja, 30 fps, linear) jadi biner kecil untuk ditanam di halaman galeri.
-   Isi: rotasi semua tulang (int16, selisih antar-frame) + posisi pinggul (float32), lalu gzip. Tidak ada frame yang dibuang.
+   Isi: rotasi semua tulang (int16, selisih antar-frame) + posisi pinggul (float32), lalu gzip. Tidak ada frame yang dibuang, kecuali `potong` frame terakhir yang cacat di sumbernya.
    Laju maju klip berjalan dibuang (selisih posisi akhir-awal, linear) supaya bisa diulang di tempat; goyang pinggulnya tetap. */
 import fs from 'node:fs';
 import zlib from 'node:zlib';
@@ -17,8 +17,8 @@ export function bacaKlip(f) {
 
 const sudut = (v, a, b) => { let d = 0; for (let i = 0; i < 4; i++) d += v[a * 4 + i] * v[b * 4 + i]; return 2 * Math.acos(Math.min(1, Math.abs(d))) * 180 / Math.PI; };
 
-export function padatkan(f, { jalan = false } = {}) {
-  const k = bacaKlip(f), { n } = k, P = Float32Array.from(k.pinggul[1]);
+export function padatkan(f, { jalan = false, potong = 0 } = {}) {
+  const k = bacaKlip(f), n = k.n - potong, P = Float32Array.from(k.pinggul[1].subarray(0, n * 3));
   const badan = k.rot.filter(([b]) => !/Hand|End/.test(b)), beda = badan.reduce((a, [, v]) => a + sudut(v, 0, n - 1), 0) / badan.length;
   const geser = i => P[(n - 1) * 3 + i] - P[i], pindah = Math.hypot(geser(0), geser(1), geser(2));
   if (jalan) { const d = [geser(0), geser(1), geser(2)]; for (let t = 0; t < n; t++) for (let i = 0; i < 3; i++) P[t * 3 + i] -= d[i] * t / (n - 1); }

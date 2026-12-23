@@ -21,10 +21,12 @@ for (const f of fs.readdirSync(path.join(ROOT, 'assets/gerak/v3')).sort()) {
 }
 const SJ = JSON.parse(rd('assets/gerak/senjata.json')), BERSENJATA = {};
 for (const [n, v] of Object.entries(SJ)) { if (n === '_') continue; if (!V3[v.dasar]) { console.warn('lewati (klip dasar tidak ada di v3):', n, v.dasar); continue; } BERSENJATA[n] = v; INFO['⚔' + n] = { k: 'senjata', c: v.catatan || '' }; }
+const CARA = { tembak: 'dibidik lalu ditembakkan', 'tembak-klip': 'dibidik lalu ditembakkan', sandang: 'menyilang di dada', peluk: 'dipeluk dua tangan', tenteng: 'ditenteng tangan kanan', punggung: 'disandang di punggung', tanah: 'tergeletak di samping' };
 const PS = JSON.parse(rd('tools/tripo/preset.json')), KLIP = {};
 if (PRESET) {
   for (const [n, p] of Object.entries(PS.preset)) { const f = path.join(PRESET, n + '.glb'); if (!fs.existsSync(f)) { console.warn('klip preset tidak ada:', n); continue; }
-    KLIP['tripo:' + n] = padatkan(f, p); INFO['tripo:' + n] = { k: 'tripo-' + p.k, c: 'Preset Tripo “' + n + '”.', l: p.nama }; }
+    KLIP['tripo:' + n] = padatkan(f, p); INFO['tripo:' + n] = { k: 'tripo-' + p.k, c: 'Preset Tripo “' + n + '”.' + (p.senjata ? ' Senapan: ' + CARA[Array.isArray(p.senjata) ? p.senjata.at(-1)[1] : p.senjata] + '.' : ''), l: p.nama };
+    if (p.senjata) BERSENJATA['tripo:' + n] = { sikap: p.senjata, dasar: 'tripo:' + n }; }
   for (const [n, [dasar, asal]] of Object.entries(PS.bersenjata)) if (KLIP['tripo:' + dasar] && SJ[asal]) { BERSENJATA[n] = { ...SJ[asal], dasar: 'tripo:' + dasar }; INFO['⚔' + n] = { k: 'tripo-senjata', c: 'Preset Tripo “' + dasar + '” + sikap senjata ' + asal + '.' }; }
 }
 const KEL = [['tripo-senjata', 'Tripo + senjata'], ...Object.entries(PS.kelompok).map(([k, v]) => ['tripo-' + k, 'Tripo: ' + v]), ['senjata', 'Bersenjata'], ['perang', 'Aksi perang'], ['lokomosi', 'Lokomosi'], ['kerja', 'Kerja'], ['kerumunan', 'Kerumunan & emosi'], ['bola', 'Sepak bola'], ['lain', 'Lain']];
@@ -93,13 +95,14 @@ let hasil=null;
 // AnimationMixer hanya menulis tulang yang nilainya berubah sejak tulisan terakhirnya. Tulang yang sudah dikoreksi lapisan harus
 // dikembalikan dulu ke pose klip, kalau tidak koreksinya menumpuk (paling terlihat saat dijeda).
 let polos=null;const tlg=Object.values(R.B),pulih=()=>{if(polos)tlg.forEach((b,i)=>{b.position.copy(polos[i][0]);b.quaternion.copy(polos[i][1])})},simpan=()=>{polos=tlg.map(b=>[b.position.clone(),b.quaternion.clone()])};
-function pose(tt){const sekali=c.jenis==='sekali',tc=sekali?Math.min(tt%(dur+1),dur):tt%dur;
+function pose(tt){let baku=null;const sekali=c.jenis==='sekali',tc=sekali?Math.min(tt%(dur+1),dur):tt%dur;
  if(c.tripo){const pasang=x=>{pulih();MX.setTime(Math.min(x,dur-1e-5));simpan();M.updateMatrixWorld(true)};
   if(LY&&!c.tripo._kal){const ac=KL['tripo:walk'];if(ac&&ac!==c.tripo&&!ac._kal){MX.stopAllAction();ac.play();ac._kal=GL.siapkanKlip(R,pasang,ac.getClip().duration);MX.stopAllAction();c.tripo.play()}c.tripo._kal=GL.siapkanKlip(R,pasang,dur,{siklus:c.jenis==='siklus',acuan:ac&&ac!==c.tripo?ac._kal:null})}
-  pasang(tc);if(LY)GL.terapKlip(R,c.tripo._kal,tc)}else PD.terap(c,tc,{tanah:!!LY});let s=null;SN.visible=!!j;kilat.visible=false;
- if(j){const st=j.pada(tc);st.t=tc;s=GL.senjata(R,SN,st);kilat.visible=!!(s&&s.kilat)}
- const tb=LY?GL.tabrak(R,{sisi:j?[]:['Left','Right']}):null;M.updateMatrixWorld(true);
- const u=GL.ukur(R,{senjata:s,sn:SN});u.kokang=!!(s&&s.kokang>=0);u.t=+tc.toFixed(2);hasil=u;return u}
+  const badan=x=>{pasang(x);if(LY)GL.terapKlip(R,c.tripo._kal,x);M.updateMatrixWorld(true)},sk1=j&&D.SJ[kl]&&D.SJ[kl].sikap;
+  if(sk1==='peluk'||sk1==='tenteng'){const g=c.tripo._sn=c.tripo._sn||{};if(!g[LY])g[LY]=GL.siapkanSenjata(R,SN,sk1,badan,dur,{siklus:c.jenis==='siklus'});badan(tc);baku=g[LY](tc)}else badan(tc)}else PD.terap(c,tc,{tanah:!!LY});let s=null;SN.visible=!!j;kilat.visible=false;
+ if(j){const st=j.pada(tc);st.t=tc;st.baku=baku;s=GL.senjata(R,SN,st);kilat.visible=!!(s&&s.kilat)}
+ const tb=LY?GL.tabrak(R,{sisi:s?s.bebas||[]:['Left','Right']}):null;M.updateMatrixWorld(true);
+ const u=GL.ukur(R,{senjata:s,sn:SN});u.kokang=!!(s&&s.kokang>=0);u.bidik=s?s.bidik||0:0;u.t=+tc.toFixed(2);hasil=u;return u}
 const fmt=(n,v,bat,lbl)=>'<span class="'+(v>bat?'buruk':'ok')+'">'+lbl+' '+v+' cm</span>';
 function tulisUkur(u){for(const x of ['lenganMasuk','kakiTembus'])maks[x]=Math.max(maks[x]||0,u[x]);if(u.genggam)maks.genggam=Math.max(maks.genggam||0,...u.genggam);if(u.senapanKepala!=null)maks.kepala=Math.min(maks.kepala??99,u.senapanKepala);
  document.getElementById('ukur').innerHTML='Angka mutu (terburuk sejauh diputar): '+[fmt(0,+(maks.lenganMasuk||0).toFixed(1),1.5,'lengan masuk badan'),fmt(0,+(maks.kakiTembus||0).toFixed(1),1.5,'kaki tembus tanah'),maks.genggam!=null?fmt(0,+maks.genggam.toFixed(1),3,'tangan ke gagang'):'',maks.kepala!=null?'<span class="'+(maks.kepala<12?'buruk':'ok')+'">senapan ke pusat kepala '+maks.kepala.toFixed(1)+' cm</span>':''].filter(Boolean).join(' · ')}
@@ -110,7 +113,7 @@ const loop=()=>{const dt=Math.min(.1,clk.getDelta());if(jalan)t+=dt*sp;const u=p
  R.B.Hips.getWorldPosition(hp);const d=(window.__zd||4.8)/k*Math.max(1,1/cam.aspect),cy=(window.__zy||.92)/k;cam.position.set(hp.x+Math.sin(az)*Math.cos(el)*d,cy+Math.sin(el)*d,hp.z+Math.cos(az)*Math.cos(el)*d);if(window.__fokus){const f=R.B[window.__fokus].getWorldPosition(new T.Vector3());cam.position.add(f.clone().sub(new T.Vector3(hp.x,cy,hp.z)));cam.lookAt(f)}else cam.lookAt(hp.x,cy,hp.z);Rn.render(S,cam);requestAnimationFrame(loop)};
 pilih(ks.value='⚔angkat-bidik-tembak');
 window.__daftar=Object.keys(D.INFO);window.__pilih=n=>{ks.value=n;pilih(n)};window.__set=(tt,a)=>{jalan=false;t=tt;if(a!==undefined)az=a;return pose(tt)};window.__lapis=v=>{LY=v;document.getElementById('ly').value=v};
-window.__sendi=()=>{const o={};for(const n of ['LeftHand','RightHand','LeftFoot','RightFoot','Head','LeftForeArm','RightForeArm'])o[n]=R.B[n].getWorldPosition(new T.Vector3()).multiplyScalar(k);return o};window.__M=M;window.__R=R;window.__SR=SR;window.__sol=(()=>{const sm=R.sm,g=sm.geometry,si=g.attributes.skinIndex,sw=g.attributes.skinWeight,nb=sm.skeleton.bones.map(b=>GL.nm(b.name)),ids=[];
+window.__sendi=()=>{const o={};for(const n of ['LeftHand','RightHand','LeftFoot','RightFoot','Head','LeftForeArm','RightForeArm'])o[n]=R.B[n].getWorldPosition(new T.Vector3()).multiplyScalar(k);return o};window.__M=M;window.__SN=SN;window.__R=R;window.__SR=SR;window.__sol=(()=>{const sm=R.sm,g=sm.geometry,si=g.attributes.skinIndex,sw=g.attributes.skinWeight,nb=sm.skeleton.bones.map(b=>GL.nm(b.name)),ids=[];
  for(let i=0;i<g.attributes.position.count;i++){let w=0;for(let c=0;c<4;c++)if(/Foot|Toe/.test(nb[si.getComponent(i,c)]))w+=sw.getComponent(i,c);if(w>.5)ids.push(i)}
  const v=new T.Vector3(),pk=ids.filter((_,i)=>i%3===0);return()=>{sm.skeleton.update();let m=1e9;for(const i of pk){sm.getVertexPosition(i,v);v.applyMatrix4(sm.matrixWorld);if(v.y<m)m=v.y}return m*k*100}})();window.__dur=()=>dur;window.__sekali=()=>c.jenis==='sekali';window.__siap=1;loop()})();
 </script></body></html>`;
