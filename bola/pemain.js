@@ -6,14 +6,15 @@
    rambut muka: - bersih · s bekas cukur · b brewok tipis · t brewok tebal · f janggut penuh · d dagu + kumis tipis · k kumis tipis · K kumis tebal
    ciri: t180 tinggi cm · b1 lebih kekar (b-1 lebih kurus) · r1 rahang lebar · d1 dagu panjang · l1 muka lancip · w1 kepala lebar · k1 kepala panjang · h1.2,1,1.3 hidung lebar,tinggi,maju · B hidung berbatang
          a1.3 tebal alis · A1 alis menukik · q1 alis tinggi · m.9 besar mata · y.9 mata sipit · j1 jarak mata · p1 kelopak berat · s1 sudut mata naik · ib/ih/iz mata biru/hijau/hazel · M1.2 lebar mulut · S1.3 senyum lebar
-         T1.2 besar telinga · Gl garis rambut lurus · Gm mundur · Gt tinggi · Gp berponi · e:grin ekspresi diam · P1 pipi merah · F1 bintik · C kerut · L luka · Z#ffffff bando · W perempuan · V1.5 rambut lebih tebal · I rambut ikal · X kiper · n#hex warna sepatu */
+         T1.2 besar telinga · Gl garis rambut lurus · Gm mundur · Gt tinggi · Gp berponi · e:grin ekspresi diam · P1 pipi merah · F1 bintik · C kerut · L luka · c1 cuping hidung · u1 ujung hidung turun (u-1 naik) · v1 hidung bengkok · o1.3 bibir tebal · E1 lipatan kelopak · O1 mata cekung · U1 kantung mata · N1 garis senyum · D1 dagu belah
+         H1 pipi tirus · g1 tulang pipi lebar (g-1 sempit) · f1 dahi lebar (f-1 sempit) · J1 alis melengkung (J-1 turun) · Q1.2 panjang alis · x2.3 tinggi letak mata · z.1 mulut lebih turun · Z#ffffff bando · W perempuan · V1.5 rambut lebih tebal · I rambut ikal · X kiper · n#hex warna sepatu */
 (function (root) {
   root.YTPemainBola = {
     IDN: `Maarten Paes|1|2|rp|m|s|t191 b.5 k1 r.5 h1,1.1,1.3 ib X
 Emil Audero|22|3|rp|c|b|t192 k1 l.5 a1.3 h1,1.2,1.4 X
 Nadeo Argawinata|26|3|jb|h|-|t187 a1.2 h1.2,1,1 k.5 X
 Ernando Ari|21|4|ck|h|-|t182 h1.4,1,1 r.6 a1.2 X Gl
-Jay Idzes|4|2|rp|m|b|t191 b.5 r1 h1.1,1.2,1.3 ib a1.1
+Jay Idzes|4|2|rp|m|b|t191 b.5 r1 h1.1,1.2,1.3 ib a1.1 c.6 u.2 O.6 E.5 m.86 y.82 H.4 o1.1 Q1.1
 Rizky Ridho|5|4|fd|h|-|t183 h1.4,1,1 r.5 a1.3 A.3 V1.2
 Justin Hubner|3|4|fk|h|d|t187 a1.4 r.7 h1.3,1,1.2 A1
 Mees Hilgers|23|4|fk|h|s|t185 b1 r1 h1.3,1,1.2 a1.2
@@ -48,7 +49,7 @@ Dimas Drajad|9|4|fd|h|k|t178 h1.4,1,1 r.5 a1.2 b.4 V.8
 Jens Raven|19|1|bt|p|-|t191 k1 b-.4 h1,1.1,1.3 ib
 Arkhan Fikri|8|4|ac|h|-|t168 b-.6 h1.3,.9,.9 T1.1 Gp b-.8
 Stefano Lilipaly|21|4|fd|c|b|t181 C r.6 h1.2,1.1,1.3 a1.3`,
-    ARG: `Lionel Messi|10|2|rp|k|t|t170 h1.1,1.15,1.6 r.5 a1.1 m.88 B.5 C.4 e:smirk
+    ARG: `Lionel Messi|10|2|rp|k|t|t170 h1.1,1.15,1.6 r.5 a1.1 B.5 C.4 e:smirk c.7 u.6 E.6 O.4 N.5 Q1.1 m.86 y.86 g.4 H.3 o1.05
 Emiliano Martínez|23|2|fd|c|b|t195 b1 r1 k.6 h1.2,1.2,1.4 a1.3 S1.3 e:smirk X
 Cristian Romero|13|3|fd|h|b|t185 b.6 r.8 a1.5 A1 h1.2,1.1,1.3 e:stern
 Lisandro Martínez|6|2|fd|c|b|t175 r1 b.6 a1.4 A.8 h1.1,1.1,1.3 e:stern
@@ -99,7 +100,7 @@ Eduardo Camavinga|6|8|gp|h|-|t182 b-.3 h1.5,1,1 S1.3 m1.05
 Adrien Rabiot|14|2|gd|k|d|t188 k1 l.6 h1,1.2,1.5 a1 G131 p.5
 N'Golo Kanté|13|8|bz|h|s|t168 h1.6,1,1.1 S1.5 m1 b-.2 e:grin
 Warren Zaïre-Emery|18|7|cr|h|-|t178 b.4 h1.5,1,1 a1.1 r.4
-Kylian Mbappé|10|6|ck|h|-|t178 b.4 h1.5,1,1.15 a1.1 M1.2 S1.2 l.2 k.4 e:smirk
+Kylian Mbappé|10|6|ck|h|-|t178 b.4 h1.5,1,1.15 a1.1 M1.2 S1.2 l.2 k.4 e:smirk c1.2 o1.35 E.7 m.88 y.84 f.6 g.5 J-.2 Q1.1
 Ousmane Dembélé|7|7|fd|h|k|t178 b-.6 h1.5,1,1.2 k.8 l.5 a1.1 T1.1
 Michael Olise|11|5|af|h|d|t184 b-.3 h1.3,1,1.1 a1 p.6 e:deadpan
 Désiré Doué|20|7|gb|h|-|t181 h1.4,1,1 a1.1 b.2
@@ -110,8 +111,8 @@ Rayan Cherki|24|4|fd|h|b|t177 h1.2,1.1,1.3 a1.3 r.3
 Hugo Ekitike|26|7|cr|h|-|t190 b-.6 k.6 h1.4,1,1.1`,
     ENG: `Jordan Pickford|1|1|fd|m|-|t185 h1.1,1,1.3 ib r.5 P.4 e:stern X
 Dean Henderson|13|2|rp|k|s|t188 r.6 h1.1,1.1,1.3 X
-Harry Kane|9|2|rp|m|b|t188 k1 r.7 d1 h1,1.3,1.5 a1 p.5 b.5 C.3
-Jude Bellingham|10|5|fk|h|d|t186 b.6 h1.3,1,1.1 a1.2 r.4 A.4 e:smirk
+Harry Kane|9|2|rp|m|b|t188 k1 r.7 d1 h1,1.3,1.5 a1 p.5 b.5 C.3 c.6 u.7 O.6 E.4 m.82 y.8 N.6 U.4 Q.9 o1
+Jude Bellingham|10|5|fk|h|d|t186 b.6 h1.3,1,1.1 a1.2 r.4 A.4 e:smirk c1 o1.25 E.6 m.88 y.82 H.3 g.4 Q1.15 J.3
 Bukayo Saka|7|7|fk|h|d|t178 h1.5,1,1 a1 S1.4 m1.05 e:grin
 Declan Rice|4|2|jb|k|s|t188 b.5 r.6 h1.1,1.1,1.3 a1.1 ib S1.2
 Phil Foden|20|1|fd|k|-|t171 b-.4 h1,1,1.2 a1 T1.15 P.4
@@ -157,7 +158,7 @@ Gavi|9|2|ac|c|-|t173 Gp h1,1,1.2 a1.2 m1.05 b-.2 A.4
 Fermín López|15|2|fa|k|-|t174 h1,1,1.2 r.4 P.3
 Mikel Merino|6|2|rp|k|b|t189 k.6 h1,1.2,1.4 r.4 a1.1
 Dani Olmo|10|2|jb|k|b|t179 h1,1.1,1.4 a1.1 l.4
-Lamine Yamal|19|6|fk|h|k|t180 b-.6 h1.3,1,1.1 a1 S1.3 V1.3 q.4 e:grin
+Lamine Yamal|19|6|fk|h|k|t180 b-.6 h1.3,1,1.1 a1 S1.3 V1.3 q.4 e:grin c1.1 o1.3 E.6 m.9 y.85 f.3 J.3
 Nico Williams|11|7|gb|q|-|t181 h1.4,1,1.1 a1 l.4 b-.2 S1.2 aw:h
 Mikel Oyarzabal|21|2|rp|c|s|t181 h1.1,1.2,1.4 a1.2 k.5
 Ferran Torres|7|2|fd|c|b|t184 a1.4 h1,1.1,1.3 r.4
@@ -167,7 +168,7 @@ Alexia Putellas|11|2|kc|m|-|t173 W r.3 h.9,1,1.1 iz a1
 Salma Paralluelo|18|6|af|h|-|t175 W h1.2,.95,1 S1.2
 Mariona Caldentey|8|2|kc|c|-|t164 W h.9,1,1.1`,
     POR: `Diogo Costa|1|3|rp|h|b|t186 k.5 h1.1,1.1,1.3 a1.3 X
-Cristiano Ronaldo|7|3|fd|h|-|t187 b.8 r.9 l.3 a1.2 h1,1.1,1.3 k.4 S1.1 iz A.5 C.4 e:smirk V.6
+Cristiano Ronaldo|7|3|fd|h|-|t187 b.8 r1 l.2 d.5 k.6 a1.25 A.2 J1 Q1.1 h1.05,1.1,1.25 B.8 c.9 u.2 iz E.8 m.98 y.88 O.3 H.6 g.7 N.7 D.5 o1.05 M1.3 S1.1 C.3 V.7 Gl e:smirk
 Bruno Fernandes|8|2|rp|c|b|t179 k.6 l.5 h1.1,1.3,1.5 a1.1 b-.4
 Bernardo Silva|10|2|ac|c|t|t173 h1.1,1.2,1.4 a1.4 b-.6 l.3 iz
 Vitinha|23|3|fd|h|b|t172 h1.1,1.1,1.3 a1.3 b-.3
@@ -208,7 +209,7 @@ Nick Woltemade|11|1|bt|p|-|t198 k1 b-.4 h1,1.1,1.3 ib T1.1
 Niclas Füllkrug|9|2|ss|m|t|t189 b.8 r.5 h1.1,1.1,1.4 ib S1.3 e:grin
 Deniz Undav|26|4|fd|h|t|t179 b.8 r.7 a1.5 h1.3,1.1,1.3 S1.2`,
     NED: `Bart Verbruggen|1|1|rp|p|-|t193 k.8 h1,1.1,1.3 ib X
-Virgil van Dijk|4|5|cp|h|t|t195 b1 r.6 k.5 h1.4,1,1.2 a1.2 V1 Gl e:stern
+Virgil van Dijk|4|5|cp|h|t|t195 b1 r.6 k.5 h1.4,1,1.2 a1.2 V1 Gl e:stern c1 E.5 O.5 m.86 y.82 H.5 g.5 o1.2
 Matthijs de Ligt|3|1|rp|p|b|t189 b.9 r1 h1,1.1,1.3 ib
 Micky van de Ven|15|1|jb|m|-|t193 k.6 h1,1,1.3 ib P.3
 Nathan Aké|5|5|fk|h|b|t180 h1.3,1,1.1 a1.1
@@ -253,7 +254,7 @@ Moise Kean|11|8|gb|q|b|t182 b.8 h1.6,1,1.1 aw:h
 Giacomo Raspadori|10|2|rp|c|-|t172 h1.1,1,1.2 a1.2 P.3
 Federico Chiesa|14|2|bt|m|b|t175 h1,1.1,1.3 a1.1 iz`,
     CRO: `Dominik Livaković|1|2|rp|c|b|t188 a1.3 h1.1,1.1,1.4 r.4 X
-Luka Modrić|10|1|gd|p|s|t172 Z#f4f2ea G137 m.86 h1.1,1.4,1.8 B.9 l.8 b-1 C a.9 m.9 aw:m
+Luka Modrić|10|1|gd|p|s|t172 Z#f4f2ea G137 m.86 h1.1,1.4,1.8 B.9 l.8 b-1 C a.9 m.9 aw:m c.6 u.9 O.8 E.5 H1 g.6 N.8 U.6 o1
 Joško Gvardiol|4|2|fd|k|b|t185 b.8 r1 h1.1,1.1,1.3 a1.2
 Mateo Kovačić|8|2|rp|p|b|t177 r.6 h1.1,1.2,1.4 ib aw:k
 Marcelo Brozović|11|2|fd|c|d|t181 k.8 h1.1,1.3,1.6 a1.1 B.5
@@ -341,7 +342,7 @@ Seol Young-woo|22|2|ac|h|-|t180 Gp y.82 h1,.95,1
 Hwang In-beom|6|2|fd|p|-|t177 y.82 h1.1,.95,1 aw:c
 Lee Jae-sung|10|2|ac|h|-|t180 Gp y.8 h1,.95,1 k.4
 Lee Kang-in|19|2|bt|h|-|t173 y.88 h1,.95,1 S1.1 r.3
-Son Heung-min|7|2|ac|h|-|t183 Gp y.85 h1.1,.95,1 S1.4 r.4 T1.1 e:grin
+Son Heung-min|7|2|ac|h|-|t183 Gp y.85 h1.1,.95,1 S1.4 r.4 T1.1 e:grin c.8 u-.2 E.4 m.88 g.6 N.7 o1.1 J-.2 U.4
 Hwang Hee-chan|11|3|fd|h|b|t177 b.7 r.8 y.8 h1.2,.95,1 a1.2
 Oh Hyeon-gyu|18|2|fd|h|-|t185 b.6 r.5 y.82 h1.1,.95,1
 Cho Gue-sung|9|2|bt|h|-|t188 y.85 h1,1,1.1 a1.1 l.4 k.4`,
@@ -383,7 +384,7 @@ Samuel Chukwueze|11|8|fk|h|b|t172 h1.6,1,1 b-.3
 Ademola Lookman|7|8|gp|h|b|t174 h1.5,1,1.1
 Victor Osimhen|9|7|fd|p|b|t186 h1.6,1,1.1 k.7 l.4 b-.2 aw:h L`,
     EGY: `Mohamed El Shenawy|1|4|fd|h|b|t191 b.6 h1.2,1.1,1.3 a1.3 X
-Mohamed Salah|10|4|kr|h|f|t175 V1.8 h1.2,1.2,1.4 a1.3 S1.4 b.4 e:grin
+Mohamed Salah|10|4|kr|h|f|t175 V1.8 h1.2,1.2,1.4 a1.3 S1.4 b.4 e:grin c1 u.5 E.6 O.5 m.88 y.86 N.6 o1.2 Q1.15
 Omar Marmoush|22|4|kr|h|b|t183 h1.1,1.1,1.3 a1.3 k.4
 Mostafa Mohamed|11|4|fk|h|b|t185 h1.2,1.1,1.3 a1.3 b.4
 Trézéguet|7|4|fd|h|b|t179 h1.2,1.2,1.4 a1.3
@@ -413,7 +414,7 @@ Houssem Aouar|8|3|fd|h|b|t175 h1.1,1.1,1.3 a1.3
 Mohamed Amoura|18|4|fd|h|b|t170 h1.2,1.1,1.3 b-.2 a1.2
 Ismaël Bennacer|22|3|kr|h|f|t175 h1.1,1.2,1.4 a1.3`,
     NOR: `Ørjan Nyland|1|1|rp|p|b|t192 h1,1.1,1.3 ib X
-Erling Haaland|9|1|cp|p|-|t195 b1.1 r1 k.4 h1.1,1.1,1.3 ib a1 P.5 A.4 M1.15 aw:p e:smirk
+Erling Haaland|9|1|cp|p|-|t195 b1.1 r1 k.4 h1.1,1.1,1.3 ib a1 P.5 A.4 M1.15 aw:p e:smirk c.7 u.2 O.8 m.8 y.78 g.5 o1.35 Q.9 J-.3
 Martin Ødegaard|10|1|rp|m|-|t178 h1,1,1.3 ib P.3 b-.3 k.3
 Alexander Sørloth|7|1|bt|p|b|t195 b.8 r.6 h1,1.1,1.4 ib
 Antonio Nusa|20|6|fk|h|-|t180 h1.4,1,1 b-.3

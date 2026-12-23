@@ -96,7 +96,9 @@
       else if (f === 'I') r.ikal = true; else if (f === 'X' || f === 'W') { /* sudah dibaca */ } else if (f === 'C') w.kerut = .7; else if (f === 'L') w.luka = 1;
       else if (f[0] === 't') r.skala = Math.max(.9, Math.min(1.07, 1 + (v - 180) / 180 * .8)); else if (f[0] === 'b') r.gemuk = v > 0 ? v * .062 : v * .055;
       else if (f[0] === 'h') { const [a, b, c] = f.slice(1).split(',').map(Number); w.hidung = [.95 + (a - 1) * 1.35, 1.1 * b, 1.15 * c]; w.batang = w.batang || Math.max(0, .55 + (c - 1.1) * 1.3 - Math.max(0, a - 1.2) * 1.2); } else if (f[0] === 'k') { k.tinggi += .06 * v; k.lebar -= .02 * v; } else if (f[0] === 'w') k.lebar += .05 * v; else if (f[0] === 'r') k.rahang = .2 * v; else if (f[0] === 'l') { k.lancip = .13 * v; k.rahang -= .03 * v; } else if (f[0] === 'd') k.dagu = .12 * v;
-      else if (f[0] === 'B') w.batang = v; else if (f[0] === 'a') w.alis = v; else if (f[0] === 'A') w.alisMiring = v; else if (f[0] === 'q') w.alisTinggi = v; else if (f[0] === 'm') w.mata = v; else if (f[0] === 'y') w.mataY = v; else if (f[0] === 'j') w.jarak = v * .35; else if (f[0] === 'p') w.pelupuk = .24 * v; else if (f[0] === 's') w.miring = .1 * v;
+      else if (f[0] === 'B') w.batang = v; else if (f[0] === 'a') w.alis = v; else if (f[0] === 'A') w.alisMiring = v; else if (f[0] === 'q') w.alisTinggi = v; else if (f[0] === 'm') w.mata = v; else if (f[0] === 'y') w.mataY = v; else if (f[0] === 'j') w.jarak = v * .35; else if (f[0] === 'p') w.pelupuk = .24 * v; else if (f[0] === 's') { w.miring = .1 * v; w.sudutMata = .4 + v; } else if (f[0] === 'x') w.naik = v; else if (f[0] === 'z') w.mulutTurun = v;
+      else if (f[0] === 'c') w.cuping = v; else if (f[0] === 'u') w.ujung = v; else if (f[0] === 'v') w.bengkok = v; else if (f[0] === 'o') w.bibirTebal = v; else if (f[0] === 'E') w.lipatMata = v; else if (f[0] === 'O') w.soket = v; else if (f[0] === 'U') w.kantung = v; else if (f[0] === 'N') w.lipatan = v; else if (f[0] === 'D') w.belahDagu = v;
+      else if (f[0] === 'H') { w.cekung = v; k.tirus = .05 * v; } else if (f[0] === 'g') k.pipi = .07 * v; else if (f[0] === 'f') k.dahi = .06 * v; else if (f[0] === 'J') w.alisLengkung = v; else if (f[0] === 'Q') w.alisPanjang = v;
       else if (f[0] === 'M') w.mulut = v; else if (f[0] === 'S') w.senyum = v; else if (f[0] === 'T') r.telinga = v; else if (f[0] === 'G') r.panjangRambut = v; else if (f[0] === 'P') w.pipi = v; else if (f[0] === 'F') w.bintik = v; else if (f[0] === 'C') w.kerut = v; else if (f[0] === 'V') r.volume = v; else throw new Error(nama + ': ciri tak dikenal ' + f);
     }
     if (r.gaya === 'keriting' || r.gaya === 'afro') r.ikal = true;
@@ -105,6 +107,8 @@
     if ('sbt'.includes(bj)) r.brewok = { jenis: 'penuh', kuat: { s: .24, b: .5, t: .85 }[bj] * (+kl >= 7 ? 1 : .95), warna: wj }; else if (bj === 'd') r.brewok = { jenis: 'dagu', kuat: .7, warna: wj };
     else if (bj === 'f') { r.brewok = { jenis: 'penuh', kuat: .95, warna: wj }; r.janggut = 'penuh'; r.kumis = wj; r.bentukKumis = 'tebal'; } else if (bj === 'k') { r.kumis = wj; r.bentukKumis = 'tipis'; } else if (bj === 'K') { r.kumis = wj; r.bentukKumis = 'tebal'; }
     if (W) { w.bulu = 1; w.bibir = +kl > 5 ? '#8f463c' : '#c0605a'; r.pinggang = -.1; r.wanita = true; k.rahang -= .04; w.alis = (w.alis || 1) * .85; }
+    w.hidungRinci = w.mulutRinci = true; if (!w.bibir) { const c = [1, 3, 5].map(i => parseInt(KULIT[kl - 1].slice(i, i + 2), 16)), kr = +kl > 5 ? [.9, .76, .78] : [.93, .78, .74]; w.bibir = '#' + c.map((x, i) => Math.round(x * kr[i]).toString(16).padStart(2, '0')).join(''); }
+    if (+kl > 5) w.bayang = '22,8,4';
     let q = 7; for (const c of nama) q = q * 31 + c.charCodeAt(0) >>> 0; r.sepatu = r.sepatu || SEPATU[q % 8];
     // yang tidak ditulis di ciri dibedakan sedikit dari namanya (tetap sama tiap kali), supaya satu tim tidak kembar
     const acak = (n, a, b) => +(a + ((q >>> n) % 97) / 96 * (b - a)).toFixed(3);

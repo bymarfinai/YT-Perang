@@ -1,7 +1,7 @@
 /* YT-Perang · laci komponen tokoh (modular) di atas cetakan infantri: rambut, topi, janggut, kumis, kacamata, bentuk kepala, wajah, potongan & pola baju.
    Dipakai engine/ragam-tripo.js: tulis komponen di resep, sisanya otomatis. Muat berkas ini SESUDAH ragam-tripo.js (menambah 20 tokoh + 32 anggota pasukan ke YTRagamTripo.RESEP).
      { nama, kulit, rambut: warna, gaya: LACI.gaya, topi: LACI.topi, warnaTopi, pitaTopi, janggut, kumis: warna, bentukKumis, kacamata, warnaKacamata,
-       kepala: { lebar, tinggi, rahang }, wajah: { mata, mataX, mataY, jarak, iris, bulu, alis, hidung: [lebar, tinggi, maju], bibir, pipi, kerut, bintik, cukur, luka },
+       kepala: { lebar, tinggi, rahang, dagu, lancip, pipi, dahi, tirus }, wajah: { mata, mataX, mataY, jarak, iris, bulu, alis, hidung: [lebar, tinggi, maju], bibir, pipi, kerut, bintik, cukur, luka },
        atasan: LACI.atasan, lengan: LACI.lengan, pola: LACI.pola, warnaPola, dasi, bretel, rompi: warna, kancing: warna, masuk: baju dimasukkan ke celana, sabuk: false,
        celanaPanjang: menutup sepatu bot, raut: ekspresi diamnya, gemuk, pinggang, skala: tinggi badan relatif 175 cm }
    Semua bentuk kepala dibuat dalam cm di pose istirahat pada kepala cetakan, lalu diubah bersama lewat bentuk(), jadi tiap komponen cocok dengan tiap bentuk kepala. */
@@ -9,7 +9,7 @@
   const jepit = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), hl = x => { x = jepit(x); return x * x * (3 - 2 * x); }, PI = Math.PI, gs = (x, s) => Math.exp(-x * x / (s * s));
   const LACI = {
     gaya: { botak: 'Botak', cepak: 'Cepak', rapi: 'Belah samping', jambul: 'Jambul', keriting: 'Keriting', afro: 'Afro', acak: 'Acak-acakan', pinggir: 'Botak tengah', bob: 'Bob', sanggul: 'Sanggul', kuncir: 'Ekor kuda', kepang: 'Kepang dua', gulung: 'Ikal 1940-an',
-      fade: 'Fade pendek', fadeKeriting: 'Fade keriting', fadeAcak: 'Fade acak', sisir: 'Sisir ke belakang', belahTengah: 'Belah tengah', mohawk: 'Mohawk', cornrow: 'Cornrow', gimbal: 'Gimbal pendek', gimbalPanjang: 'Gimbal panjang', cepol: 'Cepol atas', gondrong: 'Gondrong' },
+      fade: 'Fade pendek', sisirFade: 'Fade, atas disisir ke belakang', fadeKeriting: 'Fade keriting', fadeAcak: 'Fade acak', sisir: 'Sisir ke belakang', belahTengah: 'Belah tengah', mohawk: 'Mohawk', cornrow: 'Cornrow', gimbal: 'Gimbal pendek', gimbalPanjang: 'Gimbal panjang', cepol: 'Cepol atas', gondrong: 'Gondrong' },
     topi: { '': 'Tanpa topi', helm: 'Helm baja', piring: 'Helm piring', peci: 'Peci', baret: 'Baret', pet: 'Topi perwira', petDatar: 'Topi pet', fedora: 'Fedora', jerami: 'Topi jerami', caping: 'Caping', kupluk: 'Kupluk', turban: 'Turban', penerbang: 'Topi penerbang', proyek: 'Helm proyek', bandana: 'Bandana', ikat: 'Ikat kepala', bando: 'Bando rambut' },
     janggut: { '': 'Tanpa janggut', penuh: 'Penuh', pendek: 'Pendek', kambing: 'Dagu saja' },
     kumis: { '': 'Tanpa kumis', sikat: 'Sikat', tebal: 'Tebal', tipis: 'Tipis', lancip: 'Lancip ke atas' },
@@ -22,8 +22,8 @@
 
   // ---------- bentuk kepala: satu fungsi untuk kulit, muka, rambut, dan topi (cm, di tempat) ----------
   function bentuk(r) {
-    const k = r.kepala; if (!k) return null; const L = k.lebar || 1, Tg = k.tinggi || 1, Rh = k.rahang || 0, Dg = k.dagu || 0, Lc = k.lancip || 0;
-    return v => { const m = hl((v.y - 127) / 9), f = 1 + (L * (1 + Rh * hl((149 - v.y) / 14)) - 1) * m, fz = 1 + (Rh * .35 * hl((149 - v.y) / 14) + (L - 1) * .5) * m; v.x *= f * (1 - Lc * hl((143 - v.y) / 13) * m); v.z = 1 + (v.z - 1) * fz; if (Dg && v.z > 1) v.y -= Dg * 10 * hl((137 - v.y) / 8) * hl((v.z - 1) / 9) * hl((v.y - 125.5) / 2.5); if (v.y > 131) v.y = 131 + (v.y - 131) * Tg; return v; };
+    const k = r.kepala; if (!k) return null; const L = k.lebar || 1, Tg = k.tinggi || 1, Rh = k.rahang || 0, Dg = k.dagu || 0, Lc = k.lancip || 0, Pp = k.pipi || 0, Dh = k.dahi || 0, Tr = k.tirus || 0;
+    return v => { const m = hl((v.y - 127) / 9), f = 1 + (L * (1 + Rh * hl((149 - v.y) / 14)) - 1) * m, fz = 1 + (Rh * .35 * hl((149 - v.y) / 14) + (L - 1) * .5) * m; v.x *= f * (1 - Lc * hl((143 - v.y) / 13) * m); if (Pp || Dh || Tr) v.x *= 1 + (Pp * Math.exp(-(((v.y - 138.5) / 5) ** 2)) + Dh * hl((v.y - 144) / 9) - Tr * Math.exp(-(((v.y - 133.5) / 4) ** 2))) * m; v.z = 1 + (v.z - 1) * fz; if (Dg && v.z > 1) v.y -= Dg * 10 * hl((137 - v.y) / 8) * hl((v.z - 1) / 9) * hl((v.y - 125.5) / 2.5); if (v.y > 131) v.y = 131 + (v.y - 131) * Tg; return v; };
   }
 
   // ---------- potongan baju: geser titik kulit (cm) sebelum tekstur dicat ----------
@@ -113,11 +113,13 @@
     mundur: [[0, 162.8], [.2, 163.4], [.42, 166.4], [.7, 163.5], [.86, 156], [1.02, 150], [1.12, 145], [1.38, 144.5], [1.48, 149.5], [1.85, 149.5], [2.05, 141], [2.5, 137.5], [3.15, 137]],
     tinggi: [[0, 164.4], [.45, 164], [.8, 158.5], [1.02, 150.5], [1.12, 145], [1.38, 144.5], [1.48, 149.5], [1.85, 149.5], [2.05, 141], [2.5, 137.5], [3.15, 137]] };
   // potongan fade: rambut tebal hanya di atas garis ini, sisi & tengkuk tinggal cat tipis
-  const FADE = [[0, 0], [.7, 0], [.86, 157], [1.2, 157.4], [2.1, 156.4], [3.15, 154.5]], PAKAI_FADE = { fade: 1, fadeKeriting: 1, fadeAcak: 1, mohawk: 1, cepol: 0 };
+  const FADE = [[0, 0], [.7, 0], [.86, 157], [1.2, 157.4], [2.1, 156.4], [3.15, 154.5]], PAKAI_FADE = { sisirFade: 1, fade: 1, fadeKeriting: 1, fadeAcak: 1, mohawk: 1, cepol: 0 };
+  const FADE_P = [[0, 0], [.74, 0], [.86, 158.4], [1.2, 159], [2.1, 158], [3.15, 156]];   // garis rambut persegi, sisi tipis
+  GARIS.sudut = [[0, 160.2], [.4, 160.2], [.62, 159.8], [.74, 158.4], [.84, 154], [.96, 152], [1.12, 148.5], [1.26, 144.5], [1.38, 144.5], [1.52, 148.5], [1.85, 149], [2.05, 141], [2.5, 137], [3.15, 136.5]];
   const lin = (T, a) => { a = Math.abs(a); for (let i = 1; i < T.length; i++) if (a <= T[i][0]) { const f = (a - T[i - 1][0]) / (T[i][0] - T[i - 1][0]); return T[i - 1][1] + (T[i][1] - T[i - 1][1]) * hl(f); } return T[T.length - 1][1]; };
   const garis = r => { const g = r.gaya; return !g ? null : a => g === 'botak' ? 999 : lin(GARIS[r.garisRambut] || (g === 'bob' ? GARIS.poni : GARIS.biasa), a); };
   /* cat kulit kepala: porsi rambut 0..1 di titik (x, y, z) */
-  const catRambut = r => { const G = garis(r); if (!G) return null; const topi = r.topi; return (x, y, z) => { const a = Math.atan2(x, z - 1), h = hl((y - G(a) - .2) / .8); return r.gaya === 'pinggir' ? h * hl((158.5 - y) / 1.2) * hl((Math.abs(a) - 1.12) / .08) : topi && y < 156.5 && Math.abs(a) < .75 ? 0 : PAKAI_FADE[r.gaya] ? h * (r.tipisSisi ?? .62) + h * (1 - (r.tipisSisi ?? .62)) * hl((y - lin(FADE, a) + 5) / 6) * (Math.abs(a) > .7 ? 1 : 1) : r.gaya === 'cornrow' && y > 150 ? h * (.72 + .28 * hl((Math.abs(Math.sin(x * 1.25)) - .25) / .2)) : h; }; };
+  const catRambut = r => { const G = garis(r); if (!G) return null; const topi = r.topi; return (x, y, z) => { const a = Math.atan2(x, z - 1), h = hl((y - G(a) - .2) / .8); if (r.garisRambut === 'sudut' && PAKAI_FADE[r.gaya]) return Math.abs(a) < .8 ? h : h * ((r.tipisSisi ?? .3) + (1 - (r.tipisSisi ?? .3)) * hl((y - 146) / 10.5)); return r.gaya === 'pinggir' ? h * hl((158.5 - y) / 1.2) * hl((Math.abs(a) - 1.12) / .08) : topi && y < 156.5 && Math.abs(a) < .75 ? 0 : PAKAI_FADE[r.gaya] ? h * (r.tipisSisi ?? .62) + h * (1 - (r.tipisSisi ?? .62)) * hl((y - lin(FADE, a) + 5) / 6) * (Math.abs(a) > .7 ? 1 : 1) : r.gaya === 'cornrow' && y > 150 ? h * (.72 + .28 * hl((Math.abs(Math.sin(x * 1.25)) - .25) / .2)) : h; }; };
 
   // bekas cukur: rahang, dagu, di atas bibir (0..1), dicat di kulit supaya tidak terpotong di tepi muka
   const cukur = (x, y, z) => { const a = Math.abs(Math.atan2(x, z - 1)); return hl((lin([[0, 137.6], [.42, 137.4], [.7, 138.6], [1, 142], [1.25, 147], [1.45, 149]], a) - y) / 3) * hl((1.5 - a) / .25) * (1 - .75 * gs(x, 4.6) * gs(y - 133.8, 1.7)); };
@@ -143,6 +145,7 @@
   // ketebalan rambut (cm) menurut titik kepala
   const TEBAL = {
     cepak: () => .55,
+    sisirFade: (x, y, z, a) => { const t = hl((y - 157) / 5), d = hl((z - 1) / 10); return .75 + t * (.9 + 2.3 * d * d) + (.06 + .12 * t) * Math.sin(x * 2.3 + z * .2) * hl((z + 14) / 10) * hl((171 - y) / 6); },
     fade: (x, y, z, a) => 1 + .7 * hl((y - 158) / 6) + .14 * Math.sin(x * 2.1 + z), fadeAcak: (x, y, z, a) => 1.5 + 1.5 * hl((y - 159) / 7) + 1.6 * Math.abs(Math.sin(x * .55 + z * .3)) * hl((y - 157) / 6) + 1.3 * hl((z - 6) / 9) * hl((y - 160) / 5),
     sisir: (x, y, z, a) => 1 + 1.7 * hl((y - 157) / 8) + .9 * hl((z - 2) / 10) * hl((y - 160) / 5) + .22 * Math.sin(x * 1.9), belahTengah: (x, y, z, a) => 1.3 + 2.3 * hl((y - 157) / 7) * hl((Math.abs(x) - .3) / 5) - .9 * gs(x, .8) * hl((y - 160) / 3) + .22 * Math.sin(z * 1.5 + Math.abs(x) * .6),
     mohawk: (x, y, z, a) => .35 + 4.6 * hl((5.6 - Math.abs(x)) / 2.2) * hl((y - 154) / 8) + .3 * Math.sin(z * 1.5) * hl((5.6 - Math.abs(x)) / 2.2), cornrow: (x, y, z, a) => .35 + .95 * Math.pow(Math.abs(Math.sin(x * 1.25)), .7) * hl((y - 146) / 5),
@@ -177,7 +180,7 @@
     // ---------- rambut ----------
     if (gaya && gaya !== 'botak' && topi !== 'penerbang') {
       const ikalan = r.ikal && gaya === 'gondrong' ? benjol(bola(230), .2) : null, VL = r.volume || 1, Gr = garis(r), dasar = TEBAL[gaya] || (gaya === 'fadeKeriting' ? (x, y, z) => .9 + 1.3 * hl((y - 157) / 7) * (r.volume || 1) + 1.1 * bulatLekuk(x - PUSAT[0], y - PUSAT[1], z - PUSAT[2]) : gaya === 'keriting' ? (x, y, z) => 1.5 * VL + 1.1 * VL * hl((y - 152) / 10) + (r.ikal ? 2.4 : 1.5) * bulatLekuk(x - PUSAT[0], y - PUSAT[1], z - PUSAT[2]) : (x, y, z) => 5.6 + 1.8 * hl((y - 155) / 12) + .7 * bulatLekuk(x - PUSAT[0], y - PUSAT[1], z - PUSAT[2])), tebal = (x, y, z, a) => { let t = dasar(x, y, z, a); if (r.volume && (gaya === 'fade' || gaya === 'fadeAcak')) t = .7 + (t - .7) * VL; if (ikalan) t = t * VL * .8 + 2.3 * ikalan(x - PUSAT[0], y - PUSAT[1], z - PUSAT[2]); if (TOPI_Y) { const k = hl((y - TOPI_Y + 3.2) / 3.4); t = Math.min(t, gaya === 'afro' ? 3.6 : 2.4) * (1 - k) + (-.2) * k; } return t; };
-      const t1 = a => sudutY(a, PAKAI_FADE[gaya] && !TOPI_Y ? Math.max(Gr(a), lin(FADE, a)) : TOPI_Y && Math.abs(a) < .8 ? Math.max(Gr(a), TOPI_Y + 1) : Gr(a));
+      const t1 = a => sudutY(a, PAKAI_FADE[gaya] && !TOPI_Y ? Math.max(Gr(a), lin(r.garisRambut === 'sudut' ? FADE_P : FADE, a)) : TOPI_Y && Math.abs(a) < .8 ? Math.max(Gr(a), TOPI_Y + 1) : Gr(a));
       if (gaya === 'bob' || gaya === 'gulung' || gaya === 'gondrong') { const yB = a => { const q = Math.abs(a), k = hl((q - .82) / .32); return Gr(a) * (1 - k) + (gaya === 'bob' ? 134.8 : gaya === 'gondrong' ? r.panjangRambut || 131.5 : 136.2) * k; }, KA = 160, KV = 56, KB = 22, ps = [], id = []; // tirai: ikut kepala sampai lebar terluar, lalu jatuh lurus dan melengkung ke dalam
         for (let i = 0; i <= KA; i++) { const a = (i / KA * 2 - 1) * PI, q = Math.abs(a), kt = hl((q - .82) / .32), tH = sudutY(a, Math.max(Gr(a), 150)), yb = yB(a); let ujung;
           for (let j = 0; j <= KV; j++) { const t = .001 + (tH - .001) * j / KV, p = titik(t, a), d = (tH - t) * rad(t, a), tp = kt > .01 ? Math.max(kt, Math.sqrt(1 - (1 - jepit(d / 2.4)) ** 2)) : Math.sqrt(1 - (1 - jepit(d / 2.4)) ** 2); ujung = titik(t, a, tebal(p.x, p.y, p.z, a) * tp - .45 * (1 - tp)); ps.push(ujung.x, ujung.y, ujung.z); }
