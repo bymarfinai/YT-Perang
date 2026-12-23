@@ -113,7 +113,8 @@
   "sing_03": { "k": "hiburan", "nama": "menyanyi 3" },
   "sing_04": { "k": "hiburan", "nama": "menyanyi 4" }
  },
- "bersenjata": {
+ "muka": {"fire": "tegang", "shoot": "stern", "dive": "teriak", "fall": "shock", "hurt": "sakit", "hit_to_head": "sakit", "hit_to_body_01": "sakit", "hit_to_body_02": "sakit", "hit_to_stomach": "sakit", "hit_to_side": "sakit", "slash": "teriak", "box_01": "tegang", "box_02": "tegang", "box_03": "tegang", "front_kick_01": "teriak", "front_kick_02": "teriak", "flee_01": "takut", "flee_02": "takut", "climb": "tegang", "jump_down": "shock", "defeat_02": "sad", "defeat_03": "sad", "swagger": "smirk", "depressed": "sad", "flip": "grin", "look_around": "worried", "fold_arms": "deadpan", "angry_01": "teriak", "angry_02": "stern", "angry_03": "teriak", "frustrated_01": "tegang", "frustrated_02": "stern", "complain_01": "stern", "complain_02": "stern", "afraid": "takut", "scared_01": "takut", "scared_02": "takut", "frightened": "shock", "freaky": "shock", "cry": "tangis", "sob": "tangis", "laugh_01": "tawa", "laugh_02": "tawa", "cheer": "grin", "victory_celebration": "grin", "clap": "grin", "greet_01": "grin", "greet_02": "grin", "greet_03": "grin", "greet_04": "grin", "wave_goodbye_01": "grin", "wave_goodbye_02": "sad", "hug": "grin", "heart_pose": "grin", "play_video_game": "tegang", "lift_heavy": "tegang", "chop": "tegang", "press-up": "tegang", "cross_body_crunch": "tegang", "football_save": "tegang", "surf": "grin", "dance_01": "grin", "dance_02": "grin", "dance_03": "grin", "dance_04": "grin", "dance_05": "grin", "dance_06": "grin"},
+  "bersenjata": {
   "tripo-patroli": ["walk", "patroli"],
   "tripo-jalan-sandang": ["walk", "jalan-sandang"],
   "tripo-lari-sandang": ["run", "sprint-sandang"],

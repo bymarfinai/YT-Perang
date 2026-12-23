@@ -3,11 +3,12 @@
    lalu ukur: lengan masuk badan, kaki tembus tanah, tangan ↔ gagang, senapan ↔ pusat kepala, lompatan pose (kecepatan sendi).
      node tools/tripo/uji-gerak.cjs <galeri.html> [nama,nama,...]  → tabel + ringkasan; kode keluar 1 kalau ada yang gagal */
 const { chromium } = require('playwright'), path = require('path');
+const LUNCUR = require('fs').existsSync('/opt/pw-browsers/chromium') ? { executablePath: '/opt/pw-browsers/chromium' } : {};   // Chromium bawaan sesi cloud
 const [, , HTML, PILIH] = process.argv;
 const BATAS = { lengan: 1.5, kaki: 1.5, genggam: 3, kepala: 12, kepalaBawa: 18, senapan: 3, lompat: 9, telapak: 8, guling: 12, hadap: 45 };   // + flicker: putar telapak (60 fps) ≤ maks(400°/s, 1,6 × mentah)   // cm, cm, cm, cm, m/dtk sendi, derajat telapak menapak (lompat dibanding mentah: lapisan tak boleh menambah sentakan)
 (async () => {
   const kerja = async (ke, dari) => {
-  const b = await chromium.launch(), p = await b.newPage(); p.on('pageerror', e => console.log('ERR', e.message));
+  const b = await chromium.launch(LUNCUR), p = await b.newPage(); p.on('pageerror', e => console.log('ERR', e.message));
   await p.goto('file://' + path.resolve(HTML)); await p.waitForFunction(() => window.__siap, null, { timeout: 120000 });
   if (+process.env.TOKOH) { await p.evaluate(n => __tokoh(n), +process.env.TOKOH); await p.waitForFunction(() => window.__siap, null, { timeout: 120000 }); }   // TOKOH=1: karakter kedua di galeri, dst.
   const semua = PILIH ? PILIH.split(',') : await p.evaluate(() => __daftar), daftar = semua.filter((_, i) => i % dari === ke);

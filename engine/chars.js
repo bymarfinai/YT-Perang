@@ -1072,5 +1072,5 @@
     g.restore();
   }
 
-  root.YTChars = { drawEmu, drawEmuV1, drawPigeonV1, drawBear, drawBearV1, drawPigeon, drawChicken, drawChickenV1, drawChar, LOOKS, INK, W: 560, H: 840, MUKA, mukaMix };
+  root.YTChars = { drawEmu, drawEmuV1, drawPigeonV1, drawBear, drawBearV1, drawPigeon, drawChicken, drawChickenV1, drawChar, LOOKS, INK, W: 560, H: 840, MUKA, mukaMix, wajah: { eyesP, browsP, mouthP } };
 })(typeof window !== 'undefined' ? window : globalThis);

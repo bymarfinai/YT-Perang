@@ -52,12 +52,15 @@ ${MODEL.length > 1 ? '<label for="tk">Karakter</label>' : ''}<select id="tk"${MO
 <button id="p" aria-pressed="true">⏸ Jeda</button>
 <label for="sp">Kecepatan</label><select id="sp"><option value="1">1×</option><option value="0.5">0,5×</option><option value="0.25">0,25×</option></select>
 <button id="tl" aria-pressed="false">Tulang</button></div>
+<div class="bar"><label for="mk">Muka</label><select id="mk"><option value="seri">A. Gaya seri</option><option value="bulat">B. Mata bulat</option><option value="3d">C. Muka 3D</option><option value="">Polos</option></select>
+<label for="ek">Ekspresi</label><select id="ek"><option value="">Ikut gerak</option>${[['neutral', 'Biasa'], ['smirk', 'Senyum miring'], ['grin', 'Senyum lebar'], ['tawa', 'Tertawa'], ['deadpan', 'Datar'], ['stern', 'Serius'], ['tegang', 'Tegang'], ['teriak', 'Teriak'], ['shock', 'Kaget'], ['takut', 'Takut'], ['worried', 'Cemas'], ['sad', 'Sedih'], ['tangis', 'Menangis'], ['sakit', 'Kesakitan'], ['dizzy', 'Pusing']].map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select>
+<button id="bc" aria-pressed="false">Bicara</button><button id="dk" aria-pressed="false">Dekatkan muka</button></div>
 <div id="info" aria-live="polite"></div><div id="ukur"></div>
 <canvas id="v" aria-label="Pratinjau 3D tokoh"></canvas>
 <script>${rd('engine/three.iife.min.js')}</script><script>${rd('engine/three-gltf.iife.min.js')}</script>
-<script>${rd('engine/gerak-lapis.js')}</script>
+<script>${rd('engine/gerak-lapis.js')}</script><script>${rd('engine/chars.js')}</script><script>${rd('engine/muka-tripo.js')}</script>
 <script>window.__D={V3:${JSON.stringify(V3)},SJ:${JSON.stringify(BERSENJATA)},INFO:${JSON.stringify(INFO)},RANGKA:${rd('assets/gerak/rangka-opa.json')},RANGKAT:${rd('assets/gerak/rangka-tripo.json')}};
-window.__G=${JSON.stringify(MODEL.map(b64))};window.__K=${JSON.stringify(KLIP)};window.__S=${SENAPAN ? '"' + b64(SENAPAN) + '"' : 'null'};</script>
+window.__G=${JSON.stringify(MODEL.map(b64))};window.__K=${JSON.stringify(KLIP)};window.__P=${JSON.stringify(MODEL.map(m => { const f = m.replace(/\.glb$/, '.muka.json'); return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : null; }))};window.__E=${JSON.stringify(PS.muka)};window.__S=${SENAPAN ? '"' + b64(SENAPAN) + '"' : 'null'};</script>
 <script>
 (()=>{const T=THREE,GL=YTGerakLapis,cv=document.getElementById('v');
 const Rn=new T.WebGLRenderer({canvas:cv,antialias:true,preserveDrawingBuffer:true});Rn.outputColorSpace=T.SRGBColorSpace;Rn.setPixelRatio(Math.min(2,devicePixelRatio));
@@ -92,6 +95,9 @@ document.getElementById('ly').onchange=e=>{LY=+e.target.value;maks={}};document.
 const pb=document.getElementById('p');pb.onclick=()=>{jalan=!jalan;pb.setAttribute('aria-pressed',jalan);pb.textContent=jalan?'⏸ Jeda':'▶ Putar'};
 const tl=document.getElementById('tl');tl.onclick=()=>{sk.visible=!sk.visible;tl.setAttribute('aria-pressed',sk.visible)};
 let hasil=null;
+let F=null,bicara=false,dekat=false;const mk=document.getElementById('mk'),ek=document.getElementById('ek'),pasangMuka=()=>{if(F)F.lepas();F=mk.value&&__P[no]?YTMukaTripo.pasang(T,R,__P[no],{gaya:mk.value}):null};pasangMuka();mk.onchange=pasangMuka;
+const bc=document.getElementById('bc'),dk=document.getElementById('dk');bc.onclick=()=>{bicara=!bicara;bc.setAttribute('aria-pressed',bicara)};dk.onclick=()=>{dekat=!dekat;dk.setAttribute('aria-pressed',dekat);window.__fokus=dekat?'Head':null;window.__zd=dekat?1.9:null};bc.setAttribute('aria-pressed',false);dk.setAttribute('aria-pressed',!!window.__fokus);dekat=!!window.__fokus;
+const ucap=x=>Math.max(0,Math.sin(x*13)*.6+Math.sin(x*21.7)*.45)*(Math.sin(x*1.9)>-.5?1:0),muka=x=>{if(!F)return;const n=kl.replace(/^⚔/,''),d=D.SJ[n]&&D.SJ[n].dasar||kl,oto=__E[String(d).replace('tripo:','')]||(j?'stern':'neutral');F.pose(x,{expr:ek.value||oto,talk:bicara?ucap(x):0})};
 // AnimationMixer hanya menulis tulang yang nilainya berubah sejak tulisan terakhirnya. Tulang yang sudah dikoreksi lapisan harus
 // dikembalikan dulu ke pose klip, kalau tidak koreksinya menumpuk (paling terlihat saat dijeda).
 let polos=null;const henti=()=>{MX.stopAllAction();polos=null;for(const n in R.B){R.B[n].quaternion.copy(R.rest[n].l);R.B[n].position.copy(R.rest[n].p)}},/* pose klip lama tidak boleh terbawa ke klip berikutnya */tlg=Object.values(R.B),pulih=()=>{if(polos)tlg.forEach((b,i)=>{b.position.copy(polos[i][0]);b.quaternion.copy(polos[i][1])})},simpan=()=>{polos=tlg.map(b=>[b.position.clone(),b.quaternion.clone()])};
@@ -108,12 +114,12 @@ function tulisUkur(u){for(const x of ['lenganMasuk','kakiTembus'])maks[x]=Math.m
  document.getElementById('ukur').innerHTML='Angka mutu (terburuk sejauh diputar): '+[fmt(0,+(maks.lenganMasuk||0).toFixed(1),1.5,'lengan masuk badan'),fmt(0,+(maks.kakiTembus||0).toFixed(1),1.5,'kaki tembus tanah'),maks.genggam!=null?fmt(0,+maks.genggam.toFixed(1),3,'tangan ke gagang'):'',maks.kepala!=null?'<span class="'+(maks.kepala<12?'buruk':'ok')+'">senapan ke pusat kepala '+maks.kepala.toFixed(1)+' cm</span>':''].filter(Boolean).join(' · ')}
 let az=.6,el=.12,drag=null;cv.onpointerdown=e=>{drag=[e.clientX,e.clientY,az,el];cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(!drag)return;az=drag[2]-(e.clientX-drag[0])/150;el=Math.max(-.2,Math.min(1.2,drag[3]+(e.clientY-drag[1])/200))};cv.onpointerup=()=>drag=null;
 const cam=new T.PerspectiveCamera(30,1,.01,200),clk=new T.Clock(),hp=new T.Vector3();
-const loop=()=>{if(gl!==giliran)return;const dt=Math.min(.1,clk.getDelta());if(jalan)t+=dt*sp;const u=pose(t);tulisUkur(u);
+const loop=()=>{if(gl!==giliran)return;const dt=Math.min(.1,clk.getDelta());if(jalan)t+=dt*sp;const u=pose(t);muka(t);tulisUkur(u);
  const w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==Math.round(w*Rn.getPixelRatio()))Rn.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
  R.B.Hips.getWorldPosition(hp);const d=(window.__zd||4.8)/k*Math.max(1,1/cam.aspect),cy=(window.__zy||.92)/k;cam.position.set(hp.x+Math.sin(az)*Math.cos(el)*d,cy+Math.sin(el)*d,hp.z+Math.cos(az)*Math.cos(el)*d);if(window.__fokus){const f=R.B[window.__fokus].getWorldPosition(new T.Vector3());cam.position.add(f.clone().sub(new T.Vector3(hp.x,cy,hp.z)));cam.lookAt(f)}else cam.lookAt(hp.x,cy,hp.z);Rn.render(S,cam);requestAnimationFrame(loop)};
 pilih(ks.value=awal);
 window.__daftar=Object.keys(D.INFO);window.__pilih=n=>{ks.value=n;pilih(n)};window.__set=(tt,a)=>{jalan=false;t=tt;if(a!==undefined)az=a;return pose(tt)};window.__lapis=v=>{LY=v;document.getElementById('ly').value=v};
-window.__sendi=()=>{const o={};for(const n of ['LeftHand','RightHand','LeftFoot','RightFoot','Head','LeftForeArm','RightForeArm'])o[n]=R.B[n].getWorldPosition(new T.Vector3()).multiplyScalar(k);return o};window.__M=M;window.__SN=SN;window.__R=R;window.__SR=SR;window.__sol=(()=>{const sm=R.sm,g=sm.geometry,si=g.attributes.skinIndex,sw=g.attributes.skinWeight,nb=sm.skeleton.bones.map(b=>GL.nm(b.name)),ids=[];
+window.__sendi=()=>{const o={};for(const n of ['LeftHand','RightHand','LeftFoot','RightFoot','Head','LeftForeArm','RightForeArm'])o[n]=R.B[n].getWorldPosition(new T.Vector3()).multiplyScalar(k);return o};window.__M=M;window.__muka=(gy,ex,x,bcr)=>{mk.value=gy;ek.value=ex||'';pasangMuka();bicara=!!bcr;muka(x||0)};window.__SN=SN;window.__R=R;window.__SR=SR;window.__sol=(()=>{const sm=R.sm,g=sm.geometry,si=g.attributes.skinIndex,sw=g.attributes.skinWeight,nb=sm.skeleton.bones.map(b=>GL.nm(b.name)),ids=[];
  for(let i=0;i<g.attributes.position.count;i++){let w=0;for(let c=0;c<4;c++)if(/Foot|Toe/.test(nb[si.getComponent(i,c)]))w+=sw.getComponent(i,c);if(w>.5)ids.push(i)}
  const v=new T.Vector3(),pk=ids.filter((_,i)=>i%3===0);return()=>{sm.skeleton.update();let m=1e9;for(const i of pk){sm.getVertexPosition(i,v);v.applyMatrix4(sm.matrixWorld);if(v.y<m)m=v.y}return m*k*100}})();window.__dur=()=>dur;window.__sekali=()=>c.jenis==='sekali';window.__siap=1;loop()}
 tk.onchange=()=>mulai(+tk.value,document.getElementById('k').value);window.__tokoh=n=>{tk.value=n;return mulai(n,document.getElementById('k').value)};mulai(0,'⚔angkat-bidik-tembak')})();
