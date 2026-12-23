@@ -24,6 +24,9 @@ const PS = JSON.parse(rd('tools/tripo/preset.json')), KLIP = {};
   for (const [n, [dasar, asal]] of Object.entries(PS.bersenjata)) if (KLIP['tripo:' + dasar] && SJ[asal]) { BERSENJATA[n] = { ...SJ[asal], dasar: 'tripo:' + dasar }; INFO['⚔' + n] = { k: 'tripo-senjata', c: 'Preset Tripo “' + dasar + '” + sikap senjata ' + asal + '.' }; }
 }
 const NAMA = { 'infantri-tripo': 'Infantri (cetakan)' };
+// daftar karakter: tiap model apa adanya, lalu variasi cetakan (engine/ragam-tripo.js) dari model pertama
+await import('../../engine/ragam-tripo.js'); const RESEP = globalThis.YTRagamTripo.RESEP;
+const TOKOH = [...MODEL.map((m, i) => ({ g: i, l: NAMA[path.basename(m, '.glb')] || path.basename(m, '.glb') })), ...Object.entries(RESEP).map(([r, v]) => ({ g: 0, r, l: v.nama }))];
 const KEL = [['tripo-senjata', 'Tripo + senjata'], ...Object.entries(PS.kelompok).map(([k, v]) => ['tripo-' + k, 'Tripo: ' + v]), ['senjata', 'Bersenjata']];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const opsi = KEL.map(([k, judul]) => { const isi = Object.keys(INFO).filter(n => INFO[n].k === k); if (!isi.length) return '';
@@ -46,7 +49,7 @@ button[aria-pressed=true]{background:#2a2622;color:#fffaf0}button:focus-visible,
 <header><h1>Galeri gerak infantri Tripo</h1>
 <p>Model dan rig dari Tripo (standar Mixamo). Geraknya dari preset Tripo dan pustaka mocap kita, dirapikan berlapis lewat <code>engine/gerak-lapis.js</code>: kontak kaki, senapan dan tangan, dan lengan tidak masuk badan. Seret untuk memutar kamera.</p></header>
 <div class="bar">
-${MODEL.length > 1 ? '<label for="tk">Karakter</label>' : ''}<select id="tk"${MODEL.length > 1 ? '' : ' hidden'}>${MODEL.map((m, i) => `<option value="${i}">${esc(NAMA[path.basename(m, '.glb')] || path.basename(m, '.glb'))}</option>`).join('')}</select>
+<label for="tk">Karakter</label><select id="tk">${TOKOH.map((x, i) => `<option value="${i}">${esc(x.l)}</option>`).join('')}</select>
 <label for="k">Gerak</label><select id="k">${opsi}</select>
 <label for="ly">Lapisan</label><select id="ly"><option value="1">Disempurnakan</option><option value="0">Mentah (hanya dipindah)</option></select>
 <button id="p" aria-pressed="true">⏸ Jeda</button>
@@ -58,20 +61,20 @@ ${MODEL.length > 1 ? '<label for="tk">Karakter</label>' : ''}<select id="tk"${MO
 <div id="info" aria-live="polite"></div><div id="ukur"></div>
 <canvas id="v" aria-label="Pratinjau 3D tokoh"></canvas>
 <script>${rd('engine/three.iife.min.js')}</script><script>${rd('engine/three-gltf.iife.min.js')}</script>
-<script>${rd('engine/gerak-lapis.js')}</script><script>${rd('engine/chars.js')}</script><script>${rd('engine/muka-tripo.js')}</script>
+<script>${rd('engine/gerak-lapis.js')}</script><script>${rd('engine/chars.js')}</script><script>${rd('engine/muka-tripo.js')}</script><script>${rd('engine/ragam-tripo.js')}</script>
 <script>window.__D={V3:${JSON.stringify(V3)},SJ:${JSON.stringify(BERSENJATA)},INFO:${JSON.stringify(INFO)},RANGKA:${rd('assets/gerak/rangka-opa.json')},RANGKAT:${rd('assets/gerak/rangka-tripo.json')}};
-window.__G=${JSON.stringify(MODEL.map(b64))};window.__K=${JSON.stringify(KLIP)};window.__P=${JSON.stringify(MODEL.map(m => { const f = m.replace(/\.glb$/, '.muka.json'); return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : null; }))};window.__E=${JSON.stringify(PS.muka)};window.__S=${SENAPAN ? '"' + b64(SENAPAN) + '"' : 'null'};</script>
+window.__T=${JSON.stringify(TOKOH)};window.__G=${JSON.stringify(MODEL.map(b64))};window.__K=${JSON.stringify(KLIP)};window.__P=${JSON.stringify(MODEL.map(m => { const f = m.replace(/\.glb$/, '.muka.json'); return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : null; }))};window.__E=${JSON.stringify(PS.muka)};window.__S=${SENAPAN ? '"' + b64(SENAPAN) + '"' : 'null'};</script>
 <script>
 (()=>{const T=THREE,GL=YTGerakLapis,cv=document.getElementById('v');
 const Rn=new T.WebGLRenderer({canvas:cv,antialias:true,preserveDrawingBuffer:true});Rn.outputColorSpace=T.SRGBColorSpace;Rn.setPixelRatio(Math.min(2,devicePixelRatio));
 let giliran=0;const tk=document.getElementById('tk');
-async function mulai(no,awal){const gl=++giliran,D={...__D,V3:JSON.parse(JSON.stringify(__D.V3))};window.__siap=0;
+async function mulai(ke,awal){const no=__T[ke].g,rg=__T[ke].r;const gl=++giliran,D={...__D,V3:JSON.parse(JSON.stringify(__D.V3))};window.__siap=0;
 const S=new T.Scene();S.background=new T.Color('#e9dfc9');S.add(new T.HemisphereLight('#fff8ec','#8a7a62',1.7));const dl=new T.DirectionalLight('#fff',1.7);dl.position.set(-2,4,3);S.add(dl);
 const lt=new T.Mesh(new T.PlaneGeometry(60,60),new T.MeshLambertMaterial({color:'#d6c7a6'}));lt.rotation.x=-Math.PI/2;S.add(lt);
 const muat=b=>new Promise((r,j)=>new T.GLTFLoader().parse(Uint8Array.from(atob(b),c=>c.charCodeAt(0)).buffer,'',r,j));
 const g=await muat(__G[no]),M=GL.tokoh(T,g.scene);S.add(M);M.traverse(o=>{if(o.isMesh){o.frustumCulled=false;o.material.side=T.DoubleSide}});   // mesh Tripo: sebagian sisi (mis. panel samping tas) normalnya terbalik, jadi dirender dua sisi
 const MX=new T.AnimationMixer(M),KL={},san=x=>T.PropertyBinding.sanitizeNodeName(x);
-const R=GL.rig(T,M),k=R.k,AL=GL.alihkan(R,GL.sumber(T,D.RANGKAT));
+const V=rg?YTRagamTripo.terap(T,M,rg):null,R=GL.rig(T,M,V?{tinggi:V.tinggi}:{}),k=R.k,AL=GL.alihkan(R,GL.sumber(T,D.RANGKAT));
 // klip preset padat (tools/tripo/padat.mjs) → AnimationClip; rig yang bukan cetakan diterjemahkan dulu (alihkan)
 const bukaKlip=async n=>{const p=__K[n],b=await new Response(new Blob([Uint8Array.from(atob(p.d),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(),N=p.n,B=p.tulang.length,q=new Int16Array(b,0,B*N*4),h=new Float32Array(b.slice(B*N*8)),tm=Float32Array.from({length:N},(_,i)=>i/p.fps);
  let q4=p.tulang.map((_,b)=>{const v=new Float32Array(N*4);for(let i=0;i<4;i++){let x=0;for(let t=0;t<N;t++){x=(x+q[b*N*4+i*N+t])<<16>>16;v[t*4+i]=x/32767}}for(let t=0;t<N;t++){const o=t*4,l=Math.hypot(v[o],v[o+1],v[o+2],v[o+3]);for(let i=0;i<4;i++)v[o+i]/=l}return v});
@@ -94,21 +97,22 @@ const ks=document.getElementById('k');ks.onchange=()=>pilih(ks.value);
 document.getElementById('ly').onchange=e=>{LY=+e.target.value;maks={}};document.getElementById('sp').onchange=e=>sp=+e.target.value;
 const pb=document.getElementById('p');pb.onclick=()=>{jalan=!jalan;pb.setAttribute('aria-pressed',jalan);pb.textContent=jalan?'⏸ Jeda':'▶ Putar'};
 const tl=document.getElementById('tl');tl.onclick=()=>{sk.visible=!sk.visible;tl.setAttribute('aria-pressed',sk.visible)};
-let hasil=null;
+let hasil=null;if(V)V.pasang(R,__P[no]);
 let F=null,bicara=false,dekat=false;const mk=document.getElementById('mk'),ek=document.getElementById('ek'),pasangMuka=()=>{if(F)F.lepas();F=mk.value&&__P[no]?YTMukaTripo.pasang(T,R,__P[no],{gaya:mk.value}):null};pasangMuka();mk.onchange=pasangMuka;
 const bc=document.getElementById('bc'),dk=document.getElementById('dk');bc.onclick=()=>{bicara=!bicara;bc.setAttribute('aria-pressed',bicara)};dk.onclick=()=>{dekat=!dekat;dk.setAttribute('aria-pressed',dekat);window.__fokus=dekat?'Head':null;window.__zd=dekat?1.9:null};bc.setAttribute('aria-pressed',false);dk.setAttribute('aria-pressed',!!window.__fokus);dekat=!!window.__fokus;
 const ucap=x=>Math.max(0,Math.sin(x*13)*.6+Math.sin(x*21.7)*.45)*(Math.sin(x*1.9)>-.5?1:0),muka=x=>{if(!F)return;const n=kl.replace(/^⚔/,''),d=D.SJ[n]&&D.SJ[n].dasar||kl,oto=__E[String(d).replace('tripo:','')]||(j?'stern':'neutral');F.pose(x,{expr:ek.value||oto,talk:bicara?ucap(x):0})};
 // AnimationMixer hanya menulis tulang yang nilainya berubah sejak tulisan terakhirnya. Tulang yang sudah dikoreksi lapisan harus
 // dikembalikan dulu ke pose klip, kalau tidak koreksinya menumpuk (paling terlihat saat dijeda).
 let polos=null;const henti=()=>{MX.stopAllAction();polos=null;for(const n in R.B){R.B[n].quaternion.copy(R.rest[n].l);R.B[n].position.copy(R.rest[n].p)}},/* pose klip lama tidak boleh terbawa ke klip berikutnya */tlg=Object.values(R.B),pulih=()=>{if(polos)tlg.forEach((b,i)=>{b.position.copy(polos[i][0]);b.quaternion.copy(polos[i][1])})},simpan=()=>{polos=tlg.map(b=>[b.position.clone(),b.quaternion.clone()])};
-function pose(tt){let baku=null;const sekali=c.jenis==='sekali',tc=sekali?Math.min(tt%(dur+1),dur):tt%dur;
+const KP={};function pose(tt){let r=dasar(tt);if(LY){let kp=KP[kl];if(!kp){kp=KP[kl]=GL.siapkanKepala(R,x=>dasar(x).bebas,dur,{siklus:c.jenis==='siklus'});r=dasar(tt)}kp(r.tc,r.bebas);M.updateMatrixWorld(true)}
+ const s=r.s,u=GL.ukur(R,{senjata:s,sn:SN,bebas:r.bebas});u.kokang=!!(s&&s.kokang>=0);u.bidik=s?s.bidik||0:0;u.t=+r.tc.toFixed(2);hasil=u;return u}
+function dasar(tt){let baku=null;const sekali=c.jenis==='sekali',tc=sekali?Math.min(tt%(dur+1),dur):tt%dur;
  if(c.tripo){let D1=dur;const pasang=x=>{pulih();MX.setTime(Math.min(x,D1-1e-5));simpan();M.updateMatrixWorld(true)};
   if(LY&&!c.tripo._kal){const ac=KL['tripo:walk'];if(ac&&ac!==c.tripo&&!ac._kal){henti();ac.play();D1=ac.getClip().duration;ac._kal=GL.siapkanKlip(R,pasang,D1);D1=dur;henti();c.tripo.play()}c.tripo._kal=GL.siapkanKlip(R,pasang,dur,{siklus:c.jenis==='siklus',acuan:ac&&ac!==c.tripo?ac._kal:null})}
   const badan=x=>{pasang(x);if(LY)GL.terapKlip(R,c.tripo._kal,x);M.updateMatrixWorld(true)},sk1=j&&D.SJ[kl]&&D.SJ[kl].sikap;
   if(sk1==='peluk'||sk1==='tenteng'){const g=c.tripo._sn=c.tripo._sn||{};if(!g[LY])g[LY]=GL.siapkanSenjata(R,SN,sk1,badan,dur,{siklus:c.jenis==='siklus'});badan(tc);baku=g[LY](tc)}else badan(tc)}else PD.terap(c,tc,{tanah:!!LY});let s=null;SN.visible=!!j;kilat.visible=false;
  if(j){const st=j.pada(tc);st.t=tc;st.baku=baku;s=GL.senjata(R,SN,st);kilat.visible=!!(s&&s.kilat)}
- const tb=LY?GL.tabrak(R,{sisi:s?s.bebas||[]:['Left','Right']}):null;M.updateMatrixWorld(true);
- const u=GL.ukur(R,{senjata:s,sn:SN});u.kokang=!!(s&&s.kokang>=0);u.bidik=s?s.bidik||0:0;u.t=+tc.toFixed(2);hasil=u;return u}
+ const bebas=s?s.bebas||[]:['Left','Right'];if(LY)GL.tabrak(R,{sisi:bebas});M.updateMatrixWorld(true);return{s,tc,bebas}}
 const fmt=(n,v,bat,lbl)=>'<span class="'+(v>bat?'buruk':'ok')+'">'+lbl+' '+v+' cm</span>';
 function tulisUkur(u){for(const x of ['lenganMasuk','kakiTembus'])maks[x]=Math.max(maks[x]||0,u[x]);if(u.genggam)maks.genggam=Math.max(maks.genggam||0,...u.genggam);if(u.senapanKepala!=null)maks.kepala=Math.min(maks.kepala??99,u.senapanKepala);
  document.getElementById('ukur').innerHTML='Angka mutu (terburuk sejauh diputar): '+[fmt(0,+(maks.lenganMasuk||0).toFixed(1),1.5,'lengan masuk badan'),fmt(0,+(maks.kakiTembus||0).toFixed(1),1.5,'kaki tembus tanah'),maks.genggam!=null?fmt(0,+maks.genggam.toFixed(1),3,'tangan ke gagang'):'',maks.kepala!=null?'<span class="'+(maks.kepala<12?'buruk':'ok')+'">senapan ke pusat kepala '+maks.kepala.toFixed(1)+' cm</span>':''].filter(Boolean).join(' · ')}

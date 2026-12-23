@@ -11,7 +11,7 @@
      sedikit cahaya sendiri (emissive) supaya bayangannya tetap ada tetapi tidak kusam. Sekali per tokoh. */
   const KREM = '#f4e9da', CAHAYA = .3;
   function kulitCerah(THREE, R) {
-    const m = R.sm.material; if (R._kulit) return R._kulit; const im = m.map && m.map.image; if (!im) return null;
+    const m = R.sm.material; if (R.sm.userData.kulit) return R.sm.userData.kulit; if (R._kulit) return R._kulit; const im = m.map && m.map.image; if (!im) return null;
     const L = Math.min(2048, im.width), cv = document.createElement('canvas'), ce = document.createElement('canvas'); cv.width = cv.height = L; ce.width = ce.height = 512; const c = new THREE.Color(KREM).getRGB({}, THREE.SRGBColorSpace);
     const cat = (k, n, isi) => { const g = k.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0, n, n); const d = g.getImageData(0, 0, n, n), a = d.data; for (let i = 0; i < a.length; i += 4) { const lo = Math.min(a[i], a[i + 1], a[i + 2]), hi = Math.max(a[i], a[i + 1], a[i + 2]), w = hl((lo - 185) / 30) * hl((30 - (hi - lo)) / 12); isi(a, i, w); } g.putImageData(d, 0, 0); };
     cat(cv, L, (a, i, w) => { const v = Math.min(1, a[i + 1] / 236); [c.r, c.g, c.b].forEach((x, k) => { a[i + k] += (x * 255 * v - a[i + k]) * w; }); });

@@ -91,6 +91,7 @@ Asisten di luar Claude Code (mis. ChatGPT) **tidak** memakai skill motion-format
 - **Infantri Tripo** (`assets/tokoh/infantri-tripo.glb`): cetakan untuk karakter ber-rig berikutnya, dengan gerak Tripo sebagai dasar gerak (keputusan user 23 Des 2026).
   - Baru dipakai di galeri: belum disambung ke jalur A maupun B.
   - Muka: gaya **mata bulat** (pilihan user), lewat `engine/muka-tripo.js`: 14 ekspresi, kedip, mulut bicara.
+  - Variasi tentara (seragam, warna kulit, topi, kumis, lebar badan) dibuat dari cetakan ini tanpa Tripo: `engine/ragam-tripo.js`.
   - Jangan dipasang ke episode sebelum user menyetujui pratinjaunya. Aturan TOKOH_V2 di atas tetap berlaku.
   - Standar dan cara pakai: `docs/GERAK-3D.md`.
 - **TOKOH_V3** (Opa berbadan Blender ber-rig, `window.TOKOH_V3=1`) masih **eksperimen**, bawaan mati. Sedang diuji di `episodes/001`. Jangan dipakai di episode lain sebelum disetujui user.

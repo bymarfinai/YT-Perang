@@ -15,7 +15,8 @@ Dibuka saat membuat tokoh baru, atau memilih, menambah, dan memperbaiki gerak to
 | `assets/gerak/tripo/*.json` | 101 preset Tripo, dipadatkan |
 | `tools/tripo/preset.json` | label, kelompok, dan sikap senapan tiap preset |
 | `assets/gerak/senjata.json` + `assets/gerak/v3/` | 30 gerak bersenjata + 17 klip mocap dasarnya |
-| `engine/gerak-lapis.js` | modul `YTGerakLapis`: kaki, senapan, lengan, alat ukur |
+| `engine/gerak-lapis.js` | modul `YTGerakLapis`: kaki, senapan, lengan, tangan ke kepala, alat ukur |
+| `engine/muka-tripo.js`, `engine/ragam-tripo.js` | muka; variasi pakaian dan topi |
 | `assets/gerak/arsip/mocap/` | pustaka mocap lama (arsip, tidak dibaca build) |
 
 ## Tokoh baru
@@ -40,6 +41,17 @@ const model = GL.tokoh(THREE, gltf.scene), R = GL.rig(THREE, model);
 const AL = GL.alihkan(R, GL.sumber(THREE, rangkaTripo));
 // AL.sama → klip bisa dipakai langsung; kalau tidak: AL.klip(tulang, n, (frame, i) => [x,y,z,w], pinggul)
 ```
+
+## Variasi tokoh dari cetakan (tanpa Tripo)
+`engine/ragam-tripo.js` (`YTRagamTripo`) mengubah infantri cetakan jadi orang lain. Rangka, gerak, dan muka tetap; yang berubah warna pakaian dan kulit, rambut, kumis, topi (`helm`, `peci`, `piring`, `baret`), ransel, kantong, dan lebar badan. Resep yang ada: `pejuang`, `inggris`, `baret`.
+```js
+const M = GL.tokoh(THREE, gltf.scene), V = YTRagamTripo.terap(THREE, M, 'pejuang');   // sebelum GL.rig
+const R = GL.rig(THREE, M, { tinggi: V.tinggi }); V.pasang(R, peta);                  // topi & kumis
+```
+- Tokoh baru = satu entri di `RESEP`; otomatis muncul di pilihan Karakter galeri. Lalu jalankan `TOKOH=<urutan> node tools/tripo/uji-gerak.cjs <galeri>`.
+- `gemuk` paling besar sekitar .14: di .32 lengan masuk badan saat membawa senapan (114/138).
+- Dipakai kalau potongan bajunya masih seragam dan celana. Rok, kebaya, jas panjang, anak kecil, dan Opa butuh model sendiri.
+- Tanpa lambang, pangkat, atau bendera di seragam.
 
 ## Muka
 `engine/muka-tripo.js` (`YTMukaTripo`) menempelkan muka di tulang Head: 14 ekspresi seri (`YTChars.MUKA`), kedip, lirikan, dan mulut bicara. **Gaya yang dipakai: `bulat`** (pilihan user 23 Des 2026, bawaan modul); `seri` dan `3d` hanya cadangan. Tokoh ber-rig berikutnya memakai gaya yang sama.
@@ -78,6 +90,7 @@ const jd = GL.jadwal('peluk', durasi);
 badan(t); const st = jd.pada(t); st.t = t; st.baku = jalur(t);
 const s = GL.senjata(R, senapan, st);
 GL.tabrak(R, { sisi: s.bebas || [] });   // tanpa senapan: ['Left', 'Right']
+kepala(t, s.bebas || []);   // sekali per klip sebelumnya: kepala = GL.siapkanKepala(R, t => { /* semua langkah di atas */ return tanganBebas; }, durasi, { siklus })
 ```
 
 ## Aturan
@@ -95,12 +108,13 @@ GL.tabrak(R, { sisi: s.bebas || [] });   // tanpa senapan: ['Left', 'Right']
 | lengan masuk badan, kaki tembus tanah | 1,5 cm |
 | senapan masuk badan atau kaki | 3 cm; tidak boleh di bawah tanah |
 | tangan ke gagang | 3 cm |
+| tangan atau lengan bawah masuk kepala, helm, topi | 1,5 cm |
 | senapan ke pusat kepala | 12 cm saat membidik, 18 cm selain itu |
 | kulit terendah | sol −1,5 cm, seluruh badan −2,5 cm |
 | telapak menapak | miring 12°, angguk 8° |
 | putar telapak (60 fps) | 400°/dtk atau 1,6 × klip mentah |
 
-Getar moncong ikut dicetak tetapi belum menjadi syarat lulus. Hasil cetakan: 135/138; yang masih gagal ringan: `golf`, `play_video_game` (telapak), `scared_02` (lengan). Hasilnya harus sama dalam urutan pemutaran apa pun. Jangan melonggarkan batas supaya lulus.
+Getar moncong ikut dicetak tetapi belum menjadi syarat lulus. Hasil: cetakan 135/138, `pejuang` 136, `baret` 135, `inggris` 133. Gagal di semua tokoh: `golf`, `play_video_game` (telapak). Selain itu: cetakan `scared_02` (lengan); `inggris` `sob`, `sing_01` (lengan), `dive` (senapan); `baret` `sing_03` (tangan ke kepala). Hasilnya harus sama dalam urutan pemutaran apa pun. Jangan melonggarkan batas supaya lulus.
 
 ## Jebakan
 - `AnimationMixer` hanya menulis tulang yang nilainya berubah. Kembalikan tulang ke pose klip sebelum `setTime`, kalau tidak koreksi menumpuk dan kaki terpuntir.
