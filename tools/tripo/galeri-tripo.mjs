@@ -52,7 +52,7 @@ ${MODEL.length > 1 ? '<label for="tk">Karakter</label>' : ''}<select id="tk"${MO
 <button id="p" aria-pressed="true">⏸ Jeda</button>
 <label for="sp">Kecepatan</label><select id="sp"><option value="1">1×</option><option value="0.5">0,5×</option><option value="0.25">0,25×</option></select>
 <button id="tl" aria-pressed="false">Tulang</button></div>
-<div class="bar"><label for="mk">Muka</label><select id="mk"><option value="seri">A. Gaya seri</option><option value="bulat">B. Mata bulat</option><option value="3d">C. Muka 3D</option><option value="">Polos</option></select>
+<div class="bar"><label for="mk">Muka</label><select id="mk"><option value="bulat">Mata bulat (dipakai)</option><option value="seri">Gaya seri</option><option value="3d">Muka 3D</option><option value="">Polos</option></select>
 <label for="ek">Ekspresi</label><select id="ek"><option value="">Ikut gerak</option>${[['neutral', 'Biasa'], ['smirk', 'Senyum miring'], ['grin', 'Senyum lebar'], ['tawa', 'Tertawa'], ['deadpan', 'Datar'], ['stern', 'Serius'], ['tegang', 'Tegang'], ['teriak', 'Teriak'], ['shock', 'Kaget'], ['takut', 'Takut'], ['worried', 'Cemas'], ['sad', 'Sedih'], ['tangis', 'Menangis'], ['sakit', 'Kesakitan'], ['dizzy', 'Pusing']].map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select>
 <button id="bc" aria-pressed="false">Bicara</button><button id="dk" aria-pressed="false">Dekatkan muka</button></div>
 <div id="info" aria-live="polite"></div><div id="ukur"></div>

@@ -4,7 +4,7 @@ Dibuka saat membuat tokoh baru, atau memilih, menambah, dan memperbaiki gerak to
 
 **Prinsip (keputusan user):** infantri Tripo adalah cetakan tokoh, dan gerak Tripo adalah dasar gerak. Tokoh lain mengikuti standar cetakan ini supaya bisa ditukar tanpa mengubah gerak. Gerak baru dikembangkan dari gerak Tripo, bukan dibuat dari nol.
 
-**Status 23 Des 2026:** baru dipakai di galeri. Belum disambung ke engine episode (`story-template.html`) dan muka infantri menunggu user memilih gayanya. Jangan dipasang ke episode sebelum user menyetujui pratinjaunya.
+**Status 23 Des 2026:** baru dipakai di galeri. Belum disambung ke engine episode (`story-template.html`). Muka sudah jadi (gaya mata bulat). Jangan dipasang ke episode sebelum user menyetujui pratinjaunya.
 
 ## Isi
 
@@ -42,9 +42,9 @@ const AL = GL.alihkan(R, GL.sumber(THREE, rangkaTripo));
 ```
 
 ## Muka
-`engine/muka-tripo.js` (`YTMukaTripo`) menempelkan muka di tulang Head: 14 ekspresi seri (`YTChars.MUKA`), kedip, lirikan, dan mulut bicara. Tiga gaya: `seri`, `bulat`, `3d`.
+`engine/muka-tripo.js` (`YTMukaTripo`) menempelkan muka di tulang Head: 14 ekspresi seri (`YTChars.MUKA`), kedip, lirikan, dan mulut bicara. **Gaya yang dipakai: `bulat`** (pilihan user 23 Des 2026, bawaan modul); `seri` dan `3d` hanya cadangan. Tokoh ber-rig berikutnya memakai gaya yang sama.
 1. Sekali per tokoh: `node tools/tripo/peta-muka.cjs <tokoh.glb> assets/tokoh/<tokoh>.muka.json` (kulit muka harus polos dan terang).
-2. `const F = YTMukaTripo.pasang(THREE, R, peta, { gaya })`, lalu tiap frame `F.pose(t, { expr, talk, look })`. `expr` boleh berupa jadwal: `[[0,'neutral'],[1.2,'shock']]`.
+2. `const F = YTMukaTripo.pasang(THREE, R, peta)`, lalu tiap frame `F.pose(t, { expr, talk, look })`. `expr` boleh berupa jadwal: `[[0,'neutral'],[1.2,'shock']]`.
 3. Ekspresi bawaan tiap gerak: bagian `muka` di `tools/tripo/preset.json`.
 
 ## Memilih gerak

@@ -1,6 +1,6 @@
 /* YT-Perang · muka untuk tokoh ber-rig (infantri Tripo): menempel di tulang Head, 14 ekspresi seri (YTChars.MUKA), kedip, lirikan, mulut bicara.
-   Gaya: 'seri' = gambar yang sama dengan tokoh 2D/TOKOH_V2 · 'bulat' = mata putih besar · '3d' = bola mata, kelopak & alis 3D.
-     const F = YTMukaTripo.pasang(THREE, R, peta, { gaya: 'bulat' });      // R = YTGerakLapis.rig, peta = assets/tokoh/<tokoh>.muka.json
+   Gaya: 'bulat' = bawaan, pilihan user 23 Des 2026 (mata putih besar) · 'seri' = gambar yang sama dengan tokoh 2D/TOKOH_V2 · '3d' = bola mata, kelopak & alis 3D.
+     const F = YTMukaTripo.pasang(THREE, R, peta);      // R = YTGerakLapis.rig, peta = assets/tokoh/<tokoh>.muka.json
      F.pose(t, { expr: 'stern' | [[0,'neutral'],[1.2,'shock']], talk: 0..1, look: -1..1 });
    pose() hanya bergantung pada t dan argumennya, jadi render per frame selalu sama. */
 (function (root) {
@@ -21,7 +21,7 @@
     return (R._kulit = { warna: new THREE.Color(KREM).multiply(m.color), pijar: new THREE.Color(KREM) });
   }
   function pasang(THREE, R, peta, o = {}) {
-    const YC = root.YTChars, MUKA = YC.MUKA, INK = YC.INK, gaya = o.gaya || 'seri', benih = o.benih || 0, k = R.k * 100;
+    const YC = root.YTChars, MUKA = YC.MUKA, INK = YC.INK, gaya = o.gaya || 'bulat', benih = o.benih || 0, k = R.k * 100;
     const { nx, ny, lx, y0, y1, z } = peta, G = new THREE.Group(), kulit = kulitCerah(THREE, R) || { warna: new THREE.Color(KREM), pijar: new THREE.Color(0) };
     // ruang G = cm di pose istirahat model, ikut tulang Head
     const h = R.rest.Head, qi = h.w.clone().invert(); G.name = 'muka'; G.quaternion.copy(qi); G.scale.setScalar(1 / k); G.position.copy(h.pw).negate().applyQuaternion(qi); R.B.Head.add(G);
