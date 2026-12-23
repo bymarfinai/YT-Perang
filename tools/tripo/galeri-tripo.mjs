@@ -9,7 +9,7 @@ import path from 'node:path';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 const rd = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };
-const MODEL = arg('model'), SENAPAN = arg('senapan'), OUT = path.resolve(ROOT, arg('out', 'dist/gerak-tripo.html'));
+const KLIP = (arg('klip', '') || '').split(',').filter(Boolean), MODEL = arg('model'), SENAPAN = arg('senapan'), OUT = path.resolve(ROOT, arg('out', 'dist/gerak-tripo.html'));
 if (!MODEL) { console.error('pakai: --model <tokoh.glb> [--senapan <senapan.glb>]'); process.exit(1); }
 
 const V3 = {}, INFO = {};
@@ -20,7 +20,10 @@ for (const f of fs.readdirSync(path.join(ROOT, 'assets/gerak/v3')).sort()) {
 }
 const SJ = JSON.parse(rd('assets/gerak/senjata.json')), BERSENJATA = {};
 for (const [n, v] of Object.entries(SJ)) { if (n === '_') continue; if (!V3[v.dasar]) { console.warn('lewati (klip dasar tidak ada di v3):', n, v.dasar); continue; } BERSENJATA[n] = v; INFO['⚔' + n] = { k: 'senjata', c: v.catatan || '' }; }
-const KEL = [['senjata', 'Bersenjata'], ['perang', 'Aksi perang'], ['lokomosi', 'Lokomosi'], ['kerja', 'Kerja'], ['kerumunan', 'Kerumunan & emosi'], ['bola', 'Sepak bola'], ['lain', 'Lain']];
+for (const f of KLIP) INFO['tripo:' + path.basename(f, '.glb')] = { k: 'tripo', c: 'Gerak asli Tripo untuk rig ini (tanpa pindah gerak, tanpa lapisan).' };
+for (const f of KLIP) { const b = 'tripo:' + path.basename(f, '.glb'); if (!/walk/.test(b)) continue;
+  for (const asal of ['patroli', 'jalan-sandang']) if (SJ[asal]) { const n = 'tripo-' + asal; BERSENJATA[n] = { ...SJ[asal], dasar: b }; INFO['⚔' + n] = { k: 'tripo', c: 'Jalan asli Tripo + lapisan senjata (sikap seperti ' + asal + ').' }; } }
+const KEL = [['tripo', 'Tripo asli'], ['senjata', 'Bersenjata'], ['perang', 'Aksi perang'], ['lokomosi', 'Lokomosi'], ['kerja', 'Kerja'], ['kerumunan', 'Kerumunan & emosi'], ['bola', 'Sepak bola'], ['lain', 'Lain']];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const opsi = KEL.map(([k, judul]) => { const isi = Object.keys(INFO).filter(n => INFO[n].k === k); if (!isi.length) return '';
   return `<optgroup label="${esc(judul)} (${isi.length})">` + isi.map(n => `<option value="${esc(n)}">${esc(n.replace(/^⚔/, ''))}</option>`).join('') + '</optgroup>'; }).join('');
@@ -52,7 +55,7 @@ button[aria-pressed=true]{background:#2a2622;color:#fffaf0}button:focus-visible,
 <script>${rd('engine/three.iife.min.js')}</script><script>${rd('engine/three-gltf.iife.min.js')}</script>
 <script>${rd('engine/gerak-lapis.js')}</script>
 <script>window.__D={V3:${JSON.stringify(V3)},SJ:${JSON.stringify(BERSENJATA)},INFO:${JSON.stringify(INFO)},RANGKA:${rd('assets/gerak/rangka-opa.json')}};
-window.__G="${b64(MODEL)}";window.__S=${SENAPAN ? '"' + b64(SENAPAN) + '"' : 'null'};</script>
+window.__G="${b64(MODEL)}";window.__K=${JSON.stringify(Object.fromEntries(KLIP.map(f => ['tripo:' + path.basename(f, '.glb'), b64(f)])))};window.__S=${SENAPAN ? '"' + b64(SENAPAN) + '"' : 'null'};</script>
 <script>
 (async()=>{const T=THREE,GL=YTGerakLapis,D=__D,cv=document.getElementById('v');
 const Rn=new T.WebGLRenderer({canvas:cv,antialias:true,preserveDrawingBuffer:true});Rn.outputColorSpace=T.SRGBColorSpace;Rn.setPixelRatio(Math.min(2,devicePixelRatio));
@@ -60,6 +63,7 @@ const S=new T.Scene();S.background=new T.Color('#e9dfc9');S.add(new T.Hemisphere
 const lt=new T.Mesh(new T.PlaneGeometry(60,60),new T.MeshLambertMaterial({color:'#d6c7a6'}));lt.rotation.x=-Math.PI/2;S.add(lt);
 const muat=b=>new Promise((r,j)=>new T.GLTFLoader().parse(Uint8Array.from(atob(b),c=>c.charCodeAt(0)).buffer,'',r,j));
 const g=await muat(__G),M=g.scene;S.add(M);M.traverse(o=>{if(o.isMesh){o.frustumCulled=false;o.material.side=T.DoubleSide}});   // mesh Tripo: sebagian sisi (mis. panel samping tas) normalnya terbalik, jadi dirender dua sisi
+const MX=new T.AnimationMixer(M),KL={};for(const [n,b] of Object.entries(__K)){const g2=await muat(b);KL[n]=MX.clipAction(g2.animations[0])}
 const R=GL.rig(T,M),SR=GL.sumber(T,D.RANGKA),PD=GL.pemindah(R,SR),k=R.k;
 // senapan: pembungkus SN (origin gagang, +y laras, +z atas), isi GLB Tripo (panjang 1 satuan = 1,12 m)
 const SN=new T.Group();S.add(SN);let TS=null;
@@ -68,7 +72,8 @@ else{const m=new T.Mesh(new T.BoxGeometry(.04/k,1.12/k,.06/k),new T.MeshLambertM
 const kilat=new T.Mesh(new T.SphereGeometry(.05/k,10,8),new T.MeshBasicMaterial({color:'#ffd36a'}));kilat.scale.set(.8,1.8,.8);kilat.position.set(0,.9/k,.02/k);SN.add(kilat);
 const sk=new T.SkeletonHelper(M);sk.material.depthTest=false;sk.visible=false;S.add(sk);
 let kl='',c=null,j=null,dur=1,t=0,jalan=true,sp=1,LY=1,maks={};
-const pilih=n=>{kl=n;const sj=D.SJ[n.replace(/^⚔/,'')];c=D.V3[sj?sj.dasar:n];dur=(c.jenis==='sekali'?c.n-1:c.n)/c.fps;j=sj?GL.jadwal(sj.sikap,dur,{laju:sj.laju&&sj.laju>1?sj.laju:undefined}):null;t=0;maks={};
+const pilih=n=>{kl=n;MX.stopAllAction();const sj0=D.SJ[n.replace(/^⚔/,'')];if(sj0&&KL[sj0.dasar]){const a=KL[sj0.dasar];c={jenis:'siklus',tripo:a};a.play();dur=a.getClip().duration;j=GL.jadwal(sj0.sikap,dur,{});t=0;maks={};document.getElementById('info').innerHTML='<b>'+n.replace(/^⚔/,'')+'</b> · '+dur.toFixed(1)+' dtk<br>'+D.INFO[n].c;return}if(KL[n]){c={jenis:'siklus',tripo:KL[n]};KL[n].play();dur=KL[n].getClip().duration;j=null;t=0;maks={};document.getElementById('info').innerHTML='<b>'+n+'</b> · '+dur.toFixed(1)+' dtk<br>'+D.INFO[n].c;return}
+ const sj=D.SJ[n.replace(/^⚔/,'')];c=D.V3[sj?sj.dasar:n];dur=(c.jenis==='sekali'?c.n-1:c.n)/c.fps;j=sj?GL.jadwal(sj.sikap,dur,{laju:sj.laju&&sj.laju>1?sj.laju:undefined}):null;t=0;maks={};
  const i=D.INFO[n];document.getElementById('info').innerHTML='<b>'+n.replace(/^⚔/,'')+'</b> · '+dur.toFixed(1)+' dtk'+(sj?' · dasar: '+sj.dasar+' + sikap senjata':'')+(i&&i.c?'<br>'+i.c.replace(/</g,'&lt;'):'')};
 const ks=document.getElementById('k');ks.onchange=()=>pilih(ks.value);
 document.getElementById('ly').onchange=e=>{LY=+e.target.value;maks={}};document.getElementById('sp').onchange=e=>sp=+e.target.value;
@@ -76,7 +81,7 @@ const pb=document.getElementById('p');pb.onclick=()=>{jalan=!jalan;pb.setAttribu
 const tl=document.getElementById('tl');tl.onclick=()=>{sk.visible=!sk.visible;tl.setAttribute('aria-pressed',sk.visible)};
 let hasil=null;
 function pose(tt){const sekali=c.jenis==='sekali',tc=sekali?Math.min(tt%(dur+1),dur):tt%dur;
- PD.terap(c,tc,{tanah:!!LY});let s=null;SN.visible=!!j;kilat.visible=false;
+ if(c.tripo){MX.setTime(tc);const h=R.B.Hips;h.position.x=R.rest.Hips.p.x;h.position.z=R.rest.Hips.p.z;M.updateMatrixWorld(true);if(LY){GL.pijak(R);GL.telapak(R);GL.pijak(R);GL.telapak(R);GL.pijak(R)}}else PD.terap(c,tc,{tanah:!!LY});let s=null;SN.visible=!!j;kilat.visible=false;
  if(j){const st=j.pada(tc);st.t=tc;s=GL.senjata(R,SN,st);kilat.visible=!!(s&&s.kilat)}
  const tb=LY?GL.tabrak(R,{sisi:j?[]:['Left','Right']}):null;M.updateMatrixWorld(true);
  const u=GL.ukur(R,{senjata:s,sn:SN});u.kokang=!!(s&&s.kokang>=0);u.t=+tc.toFixed(2);hasil=u;return u}

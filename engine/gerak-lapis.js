@@ -138,6 +138,13 @@
     const h = R.A.P(B.Hips).applyMatrix4(mi); h.y += geser; B.Hips.position.copy(B.Hips.parent.worldToLocal(model.localToWorld(h))); model.updateMatrixWorld(true);
   }
 
+  /* ---------- 2a. pijak: untuk klip asli rig (tanpa sumber), kaki terendah diletakkan tepat di tanah ---------- */
+  function pijak(R) {
+    const { B, model } = R, mi = model.matrixWorld.clone().invert();
+    const geser = R.kakiIstirahat - Math.min(...KAKI.filter(n => B[n]).map(n => R.A.P(B[n]).applyMatrix4(mi).y)); if (Math.abs(geser) < 1e-6) return;
+    const h = R.A.P(B.Hips).applyMatrix4(mi); h.y += geser; B.Hips.position.copy(B.Hips.parent.worldToLocal(model.localToWorld(h))); model.updateMatrixWorld(true);
+  }
+
   /* ---------- 2b. telapak: saat kaki dekat tanah, telapak rata (tak miring ke samping, tak menukik) ---------- */
   // tanahnya datar, jadi telapak yang menapak harus sejajar tanah seperti di pose istirahat; arah hadap (yaw) dari gerak tetap.
   // Guling (miring samping) diratakan sejak kaki turun; angguk (tumit/jinjit) hanya saat dua ujung telapak dekat tanah.
@@ -147,7 +154,7 @@
       const f = B[s + 'Foot'], t = B[s + 'ToeBase']; if (!f || !t) continue;
       const tinggi = n => A.P(B[n]).applyMatrix4(mi).y - rest[n].pw.y, ha = tinggi(s + 'Foot'), ht = tinggi(s + 'ToeBase');
       const betis = A.P(B[s + 'Leg']).sub(A.P(f)).normalize(), tegak = sst(Math.cos(70 * Math.PI / 180), Math.cos(50 * Math.PI / 180), betis.y);   // betis rebah (berbaring, bangun) → telapak tidak dipaksa rata
-      const wr = (1 - sst(.06 / k, .16 / k, Math.min(ha, ht))) * tegak, wp = (1 - sst(.025 / k, .09 / k, Math.max(ha, ht))) * tegak;
+      const wr = (1 - sst(.06 / k, .16 / k, Math.min(ha, ht))) * tegak, wp = (1 - sst(.035 / k, .10 / k, Math.max(ha, ht))) * tegak;
             // atas-telapak: sumbu dunia "atas" saat istirahat, dinyatakan di ruang lokal tulang kaki
       const qM = A.wq(model), atasL = UP.clone().applyQuaternion(qM.clone().multiply(rest[s + 'Foot'].w).invert());
       const fr = rest[s + 'ToeBase'].pw.clone().sub(rest[s + 'Foot'].pw).normalize(), er = Math.asin(jepit(fr.y, -1, 1));
@@ -362,5 +369,5 @@
     return out;
   }
 
-  return { rig, sumber, pemindah, tanah, telapak, normalTelapak, senjata, jadwal, tabrak, ukur, ik, bingkai, SIKAP, SENAPAN, nm };
+  return { rig, sumber, pemindah, tanah, pijak, telapak, normalTelapak, senjata, jadwal, tabrak, ukur, ik, bingkai, SIKAP, SENAPAN, nm };
 });
