@@ -62,8 +62,10 @@ kain(t, SN || null);                                                            
 ```
 - Baret, telinga, kacamata, kumis, lencana: kaku di tulang Head. Epolet, sabuk, kancing atas: mengikuti campuran tulang kulit di bawahnya.
 - Mantel bawah dihitung dari pose (paha mendorong, tangan dan senapan menekan, lantai menahan), lalu diratakan antar frame. Tanpa perataan waktu, titik kain meloncat sampai 27 cm walau tiap gambar tampak benar.
-- Ujung syal menggantung ke bawah saat badan condong. `O.tanpaTeropong = true` untuk gerak yang tangannya menyentuh dada (`O.kenaTeropong()`); saat memegang senapan teropong hilang sendiri.
-- Uji: `TOKOH=4 node tools/tripo/uji-kain.cjs <galeri>` di samping `uji-gerak.cjs`. Angka tangan dan kaki di sana batas atas (badan yang duduk atau menekuk sering salah terbaca), jadi lihat juga gambarnya; angka getar bisa dipercaya.
+- Tata dada sama dengan Opa 2D: syal di kanan pemakai; tali emas dan pita jasa polos di kiri pemakai. Bentuk tali emas tetap, hanya ujung atasnya yang ditarik bahu.
+- Ujung syal menggantung ke bawah saat badan condong, ditekan ke dada oleh lengan di depannya, dan bergeser ke samping kalau tidak muat. Geserannya juga diratakan per klip.
+- `R.tebalKaki` (cm) = tebal mantel di atas paha, supaya tangan berhenti di permukaan mantel. `O.tanpaTeropong = true` untuk gerak yang tangannya menyentuh dada (`O.kenaTeropong()`); saat memegang senapan teropong hilang sendiri.
+- Uji: `TOKOH=4 node tools/tripo/uji-kain.cjs <galeri>` di samping `uji-gerak.cjs`. Di dalam/luar mantel dihitung dari sudut ruang permukaan mantel tertutup, jadi tahan terhadap badan yang duduk atau menekuk. Angka tangan masih ikut naik saat tangan menekan kain (berkacak pinggang), jadi lihat juga gambarnya.
 
 ## Muka
 `engine/muka-tripo.js` (`YTMukaTripo`) menempelkan muka di tulang Head: 14 ekspresi seri (`YTChars.MUKA`), kedip, lirikan, dan mulut bicara. **Gaya yang dipakai: `bulat`** (pilihan user 23 Des 2026, bawaan modul); `seri` dan `3d` hanya cadangan. Tokoh ber-rig berikutnya memakai gaya yang sama.
@@ -121,18 +123,22 @@ kepala(t, s.bebas || []);   // sekali per klip sebelumnya: kepala = GL.siapkanKe
 | senapan masuk badan atau kaki | 3 cm; tidak boleh di bawah tanah |
 | tangan ke gagang | 3 cm |
 | tangan atau lengan bawah masuk kepala, helm, topi | 1,5 cm |
+| tangan masuk paha atau betis | 2,5 cm |
 | senapan ke pusat kepala | 12 cm saat membidik, 18 cm selain itu |
 | kulit terendah | sol −1,5 cm, seluruh badan −2,5 cm |
 | telapak menapak | miring 12°, angguk 8° |
 | putar telapak (60 fps) | 400°/dtk atau 1,6 × klip mentah |
 
-Getar moncong ikut dicetak tetapi belum menjadi syarat lulus. Hasil: cetakan 135/138, `pejuang` 136, `baret` 135, `inggris` 133. Gagal di semua tokoh: `golf`, `play_video_game` (telapak). Selain itu: cetakan `scared_02` (lengan); `inggris` `sob`, `sing_01` (lengan), `dive` (senapan); `baret` `sing_03` (tangan ke kepala). Hasilnya harus sama dalam urutan pemutaran apa pun. Jangan melonggarkan batas supaya lulus.
+Getar moncong ikut dicetak tetapi belum menjadi syarat lulus. Hasil: 138/138 untuk cetakan, `pejuang`, `inggris`, `baret`, dan `opa`. Hasilnya harus sama dalam urutan pemutaran apa pun. Jangan melonggarkan batas supaya lulus.
 
 ## Jebakan
 - `AnimationMixer` hanya menulis tulang yang nilainya berubah. Kembalikan tulang ke pose klip sebelum `setTime`, kalau tidak koreksi menumpuk dan kaki terpuntir.
 - Saat ganti klip, kembalikan semua tulang ke pose istirahat dulu. Klip acuan (`walk`) harus diukur sepanjang durasinya sendiri, bukan durasi klip yang sedang diputar.
 - Klip sumber bisa rusak: `dive` meloncat 1,7 m di 2 frame terakhir. Periksa lompatan pinggul di awal dan akhir klip.
 - Sambungan putaran klip dasar `menunggu` meloncat ±15 cm (`berdiri-siaga` dan sejenisnya). Potong adegan sebelum detik 6,4 sampai ini diperbaiki.
+- Garis luar badan disambung lurus antar pita tinggi. Kalau dibaca per pita, siku yang melewati batas pita meloncat 4 cm.
+- Klip bisa membawa salah pose telapak yang tetap (`golf`: miring 39°, tumit naik 25°). `kalibrasiTelapak` membetulkannya kalau telapaknya diam di sebagian besar klip.
+- Tangan yang masuk paha mendatar dinaikkan ke atas paha. Kalau hanya didorong ke arah terdekat, tangan bisa masuk ke sela paha.
 - Popor yang terjepit paha dan perut didorong bolak-balik kalau arah keluarnya selalu yang terdekat; pakai arah keluar tetap.
 - Klip ayunan pedang tidak cocok langsung untuk senapan: larasnya menembus helm.
 - Jari tokoh ini menyatu seperti sarung tangan dan tidak menekuk. Tali senapan di punggung belum ada.
