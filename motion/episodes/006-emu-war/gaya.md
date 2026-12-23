@@ -1,0 +1,14 @@
+# Lembar gaya — 006 Emu War
+- **Gaya:** Sejarah 3D Sinematik (motion-format), seri Opa Jenderal · konsep "perang yang kalah lucu": ladang gandum terik Australia Barat, kawanan emu lincah vs tiga tentara bersenapan
+- **Rasio:** 9:16, subtitle per kata (Schibsted Grotesk 800, kata kunci jingga #FFB547)
+- **Palet:**
+  - terik: zenit #2A5A96, cakrawala #EADFC2, matahari #FFF2D4, gandum #B09658/#D8C490
+  - sore (ditarik pulang): cakrawala #F0C890, matahari #FFC888
+  - meja perang seri: kayu gelap + lilin
+- **Font:** judul Gloock (kutipan miring), subtitle & label Schibsted Grotesk 800
+- **Aset Forma:** emu ×100 (kaki & leher berengsel), truk-30 (roda berputar, bak kayu) + senapan-mesin di tiang, senapan-mesin ×2 di atas peti, barang-amunisi ×9, barang-peti-kecil, rumah-ladang, kincir-angin (roda berputar), ayam + ayam-putih
+- **Detail Three.js:** LING.ladang (gandum dekat 2 × 8 bulir, kartu gandum jauh, pagar kawat 4 utas, kayu putih), 600 selongsong kuningan, kilat moncong + asap + debu tembakan meleset, debu jejak truk & emu, peta Australia Barat (sabuk gandum, panah serbuan, Campion), mobil pemadam mainan (tangga 9 anak, lonceng, gulungan selang, sirene), map berstempel
+- **Kamera:** setinggi kepala emu di atas gandum; di balik bahu penembak ke emu yang jauh; mengikuti truk dari seberang jalan
+- **Cahaya:** matahari terik tinggi, bayangan tegas; sore jingga saat pasukan pulang
+- **Tanda tangan gerak:** emu berlari menyamping melintasi frame lebih cepat dari apa pun di layar
+- **Beda dari 001–005:** ladang terbuka kuning terang (bukan laut/hutan), hewan sebagai "musuh", humor slapstick

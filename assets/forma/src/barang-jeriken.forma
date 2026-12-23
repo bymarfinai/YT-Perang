@@ -1,0 +1,11 @@
+# Kit benda 029–038 YT-Perang — "barang-jeriken" (dibuat oleh tools/forma/kit-benda2.mjs; edit generatornya, bukan file ini)
+# forma: no-strict
+badan = box(0.345,0.165,0.4) | bevel(vertical,0.03) | move(0,0,0.2) | mat("olive", color=(0.2108,0.2434,0.1394), roughness=0.6, metallic=0.3)
+bahu = extrude2d([(-0.1725,0.4),(-0.1425,0.45),(0.02,0.465),(0.0825,0.45),(0.1625,0.4)], z0=-0.0725, z1=0.0725) | rot(90,0,90) | rot(0,0,90) | mat("olive", color=(0.2108,0.2434,0.1394), roughness=0.6, metallic=0.3)
+rusuk0 = box(0.36,0.008,0.022) | rot(0,32,0) | move(0,-0.0835,0.2) | add(box(0.36,0.008,0.022) | rot(0,-32,0) | move(0,-0.0835,0.2)) | intersect(box(0.27499999999999997,0.4,0.32) | move(0,0,0.2)) | add(box(0.295,0.008,0.34) | cut(box(0.26499999999999996,0.1,0.31000000000000005)) | move(0,-0.0835,0.2)) | mat("olive", color=(0.2108,0.2434,0.1394), roughness=0.6, metallic=0.3)
+rusuk1 = box(0.36,0.008,0.022) | rot(0,32,0) | move(0,0.0835,0.2) | add(box(0.36,0.008,0.022) | rot(0,-32,0) | move(0,0.0835,0.2)) | intersect(box(0.27499999999999997,0.4,0.32) | move(0,0,0.2)) | add(box(0.295,0.008,0.34) | cut(box(0.26499999999999996,0.1,0.31000000000000005)) | move(0,0.0835,0.2)) | mat("olive", color=(0.2108,0.2434,0.1394), roughness=0.6, metallic=0.3)
+las = box(0.357,0.008,0.36000000000000004) | bevel(vertical,0.003) | move(0,0,0.2) | add(box(0.295,0.008,0.012) | move(0,0,0.004)) | mat("olive", color=(0.2108,0.2434,0.1394), roughness=0.6, metallic=0.3)
+pegangan = tube([(-0.135,-0.05,0.43),(-0.12,-0.05,0.485),(0.02,-0.05,0.495),(0.05,-0.05,0.466)], r=0.011) | add(tube([(-0.135,0,0.43),(-0.12,0,0.485),(0.02,0,0.495),(0.05,0,0.466)], r=0.011)) | add(tube([(-0.135,0.05,0.43),(-0.12,0.05,0.485),(0.02,0.05,0.495),(0.05,0.05,0.466)], r=0.011)) | mat("olive", color=(0.2108,0.2434,0.1394), roughness=0.6, metallic=0.3)
+corong = cyl(0.026,0.05,segs=20) | rot(0,-28,0) | move(0.1175,0,0.455) | mat("olive", color=(0.2108,0.2434,0.1394), roughness=0.6, metallic=0.3)
+tutup = cyl(0.031,0.014,segs=20) | rot(0,-28,0) | move(0.1305,0,0.48) | add(box(0.075,0.022,0.008) | rot(0,-28,0) | move(0.1225,0,0.494)) | add(cyl(0.006,0.05,segs=8,axis=y) | move(0.0875,0,0.472)) | mat("iron", color=(0.12,0.125,0.13), roughness=0.45, metallic=0.6)
+pin = cyl(0.004,0.03,segs=8,axis=y) | move(0.1605,0,0.498) | mat("zinc", color=(0.42,0.43,0.45), roughness=0.5, metallic=0.6)

@@ -1,0 +1,15 @@
+# Lembar gaya — 005 Project Azorian
+- **Gaya:** Sejarah 3D Sinematik (motion-format), seri Opa Jenderal · konsep "pencurian di dasar laut": permukaan Pasifik terbuka vs kegelapan 4.900 m yang hanya diterangi lampu sorot
+- **Rasio:** 9:16, subtitle per kata (Schibsted Grotesk 800, kata kunci jingga #FFC36A)
+- **Palet:**
+  - laut senja (hook): zenit #1E2A48, cakrawala #E0A070, matahari #FFB878
+  - laut siang (nama): zenit #2E5A8A, cakrawala #D6E2E8 · laut mendung (tiba): abu #8C969E
+  - dasar laut: palet "dalam" LING (biru-hitam #05141F, sorot #E4EEFF)
+  - perut kapal: hitam + lampu kerja dingin #E6EEF6 · kantor/aula: pijar hangat + tirai biru tua #1E2A44
+- **Font:** judul Gloock (kutipan miring), subtitle & label Schibsted Grotesk 800
+- **Aset Forma:** kapal-tambang (Hughes Glomar Explorer 1:1), capit (Clementine, 10 jari berengsel), kapal-selam ×3 (bangkai depan/belakang + mainan), kapal-kargo (pengawas, tanpa bendera), ruang-kantor + ruang-aula-pers + perabot (meja, kursi, lampu, telepon, lemari buku, arsip, jam, podium), map-rahasia
+- **Detail Three.js:** shader ombak Gerstner + buih di keliling lambung, LING.laut (riak sedimen, bintil mangan, spons kaca, puing), 260 nodul tambahan, bidang potong bangkai (patah dua), pipa baja bersambung, cincin sonar, asap sedimen + gelembung, kolam perut kapal berangka baja + pagar kuning, cetak biru kapal, mesin capit boneka mini (gantri, cakar 3 jari, lampu papan), tumpukan uang generik berpita, model kapal di dudukan, tirai berlipit + mikrofon
+- **Kamera:** rendah di atas ombak menengadah ke menara bor; menyamping di dasar laut mengikuti capit naik; dari balik kapal pengawas ke Explorer
+- **Cahaya:** senja keemasan di permukaan vs sorot putih kebiruan di kegelapan dasar laut; blitz kamera wartawan
+- **Tanda tangan gerak:** turun-naik vertikal — bangkai jatuh, capit turun, bangkai terangkat lalu separuhnya jatuh lagi
+- **Beda dari 001–004:** laut lepas + dunia bawah laut gelap (bukan darat/hutan), aksen jingga, benda terbelah dengan bidang potong

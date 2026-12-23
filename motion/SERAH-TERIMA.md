@@ -39,6 +39,16 @@ Mengubah episode 001–023 seri *Opa Jenderal* ke gaya **Sejarah 3D Sinematik** 
 - SFX: synth seri buatan sendiri (`engine/sfx.js`, resep `motion/episodes/NNN/sfx.mjs`, dirender dengan `motion/tools/sfx.mjs`).
 - Jangan habiskan kredit ElevenLabs tanpa persetujuan. Jangan minta atau menulis API key.
 
+**Episode baru (004 dst., alur cepat)**
+- `python3 motion/tools/kata-ep.py <EP>` → `output/mf/<EP>/kata.js` dari `episodes/<EP>/words.json` (+0,4 dtk, ejaan fonetis dikembalikan lewat `meta.json` fix).
+  Ejaan lisan beberapa kata digabung lewat `motion/episodes/<EP>/gabung.txt` (baris `Si Ai Ei => CIA`).
+- Tulis `output/mf/<EP>/ep.src` (bagian `//@@JUDUL`, `//@@GAYA`, `//@@BODY`, `//@@KEPALA`, `//@@PALET`, `//@@ISI`) + `motion/episodes/<EP>/glb.txt`.
+- `python3 motion/tools/ep-rakit.py <EP>`: kerangka (renderer, kabut, langit, pasca, kit vegetasi/kendaraan) diambil dari scene.html 003 hasil `siapkan.sh`,
+  lalu kit `forma`, `lingkungan`, `seri` disisipkan, glb-data + vo disalin, `mf.py rakit`. Kode template skill tidak pernah masuk repo.
+- `motion/kit/seri.js`: DUNIA, meja perang + `kertasMeja`/`lukisKertas`/`lukisDarat` (peta), `mapProyek(judul, stempel)`, `buatTokoh`, pose seri,
+  `tokoh()`/`opaMeja()`, kamera `geser/orbit/ikut/mejaLebar/mejaPeta/mejaDekat`, `buatAsap/semburAsap`, `LABEL`, `JUDUL`, `gambar(t)` via objek `EP`.
+- Simpan: `motion/tools/simpan.sh <EP>` (scene.ed); SFX: `node motion/tools/sfx.mjs <EP> x.wav` → ffmpeg mp3 128k → `assets/audio/sfx-NNN.mp3`.
+
 **Komunikasi**
 - Bahasa Indonesia santai.
 - Selalu tunjukkan gambar sebelum/sesudah dan pratinjau HTML.
@@ -51,13 +61,48 @@ Mengubah episode 001–023 seri *Opa Jenderal* ke gaya **Sejarah 3D Sinematik** 
 | 001 Czech Hedgehog | **Gerbang 3 disetujui** (Des 2026) | `munchen` sudah diganti konsep A (peta meja digunting), SFX baru |
 | 002 Ghost Army | **Gerbang 3 disetujui** (Des 2026) | aset karet + buldoser baru, kamera dirombak, map rahasia berisi, SFX baru |
 | 003 Great Panjandrum | Gerbang 1 & 2 disetujui · **Gerbang 3 (animasi + SFX) menunggu persetujuan** | 5 aset Forma baru (`kit-sejarah.mjs`), pantai Westward Ho!, api/asap roket, peta Selat Inggris |
-| 004–023 | belum | urutan batch di §6.4 |
+| 004 Ghost Tape No. 10 | **pratinjau penuh menunggu persetujuan** (dibuat mandiri, Des 2026) | hutan malam LING, heli/kapal patroli/corong + gelombang suara, ruang rekam, arwah; slug `97f890ad-615e-4900-8a2c-33075545b918` |
+| 005 Project Azorian | **pratinjau penuh menunggu persetujuan** (dibuat mandiri, Des 2026) | laut lepas (shader ombak), Glomar Explorer + kapal pengawas, dasar laut LING + bangkai terbelah (bidang potong), capit Clementine, kantor Hughes, aula pers, meja: peta Pasifik, mesin capit mini, uang, model kapal; slug `712e5773-cae8-4f4d-81be-66d86ab4f34c` |
+| 006 Emu War | **pratinjau penuh menunggu persetujuan** (dibuat mandiri, Des 2026) | ladang gandum LING, 100 emu Forma berlari, truk-30 + senapan Lewis, selongsong, meja: peta Australia Barat, mobil pemadam mainan vs ayam; slug `4e7c29ef-3545-45a7-93d1-527570e1730c` |
+| 008 Kryptos | **pratinjau penuh menunggu persetujuan** (dibuat mandiri, Des 2026) | halaman markas (patung-sandi + 192 kartu cahaya di balik huruf, kolam, granit Morse, mawar kompas), arsip museum (rak besi, kardus, kertas K4 disamarkan, segel 2075), ruang lelang (layar LOT, palu), studio Sanborn; meja: map K1–K4, TTS + laci guru, patung S mini; slug `38a24cc6-cea9-4004-8a8e-1d830053c820` |
+| 009 F-117 Nighthawk | **pratinjau penuh menunggu persetujuan** (dibuat mandiri, Des 2026) | gurun senja (hangar, menara, gudang radar, jet bersegi + 12 berkas radar memantul), lab komputer 70-an (papan rumus, 4 lemari pita), malam Serbia (peluncur rudal 2 tahap, truk radar, cincin radar, pintu bom menyala, ledakan, parasut); meja: cetak biru + berlian, CRT radar + kelereng, lemari petak umpet; slug `9d1a84dc-7888-47aa-9c0e-60afd1a6213e` |
+| 010 Bom Kelelawar | **pratinjau penuh menunggu persetujuan** (dibuat mandiri, Des 2026) | pangkalan gurun (barak kayu ×3, tangki BBM ×2, truk, pesawat, hangar + meja kerja tabung bom & peti pendingin, 5 titik api), gua senja + 700 siluet kelelawar spiral + 2 penangkap berjaring, ruang praktik dokter gigi (kursi gigi rinci, surat, poster gigi); meja: kelelawar + kapsul bom, kota kayu mini 12 rumah terbakar, 4 map berstempel, anjing mainan + sandal; slug `032daed8-9f72-45fc-a5ee-763a248f87d4` |
+| 011 U-2 dan UFO | **pratinjau penuh menunggu persetujuan** (dibuat mandiri, Des 2026) | ladang senja (rumah ladang, tiang telepon, lentera, warga) + kilau perak di langit, landasan gurun (U-2 lepas landas, roda pogo jatuh), stratosfer senja (U-2 + pesawat penumpang), aula pers (podium, papan 3 penjelasan, kilat kamera); meja: penggaris ketinggian km, tumpukan laporan + grafik, tabel laporan × jadwal berbenang, map RAHASIA/DIAKUI, rumah mini + senter loteng + kardus, studi 1997, piring UFO mainan; slug `24a04a6b-252e-481d-910a-b48980d5b4b3` |
+| 012 Operation Northwoods | **pratinjau penuh menunggu persetujuan** (dibuat mandiri, Des 2026) | tanpa reka adegan teror: ruang perang (meja rapat panjang + peta Karibia di meja & dinding, pin, asbak berasap, mesin tik + memo naik, lampu gantung), kantor menteri (map diserahkan & didorong balik), ruang arsip (39 rak besi, kardus NORTHWOODS 1962 dibuka); meja: peta Karibia + panah ke Soviet, memo daftar ide + stabilo, bidak pangkalan/kapal/kota bercincin putus-putus, memorandum bertanda tangan + stempel NYATA, surat sakit SAYA SENDIRI + termometer + pena, map DIBUKA 1997; slug `c974e012-83d7-47de-9ac5-1261026bf06a` |
+| 013 Peta Kabur di Papan Permainan | **pratinjau penuh menunggu persetujuan** (dibuat mandiri, Des 2026) | kamp tawanan malam bersalju (6 barak kayu, pagar kawat 13 segmen, 2 menara jaga + lampu sorot, salju turun), barak dalam (ranjang susun, kompor, lentera, papan berkantong rahasia), kantor MI9, pabrik cetak (2 mesin cetak berputar, gulungan sutra); meja: peta kertas berisik/robek/basah, kain peta sutra berkibar, papan EDISI KHUSUS + isi kantong (peta, kompas, gergaji, uang asli), paket amal vs Palang Merah (tulisan saja), titik merah parkir bebas, kue berisi kunci serep, map RAHASIA, kartu bebas dari penjara; slug `9ae863b5-b3b1-4d6b-9177-ebe0ff013f1d` |
+| 014 Project Pigeon | selesai: lab Skinner, hidung terpotong 3 merpati, vote 2 dari 3, museum; potret tanpa error, cmp SAMA | https://claude.ai/artifact/FJ8cfLe9zjYNA1N76yBat1 |
+| 016 Chicken Tax | selesai: pelabuhan + roro, peternak berspanduk, kantor 1963, pabrik van, penghancur kursi, sepatu bertali; potret tanpa error, cmp SAMA | https://claude.ai/artifact/3xy8GGNwwUwyiRe7mPuyTy |
+| 017 SR-71 Blackbird | selesai: landasan gurun bertetes + nampan, hangar berperancah, stratosfer (panas kulit, tanker, 6 rudal), meja titanium/panel merapat/JP-7/celana XXL; potret tanpa error, cmp SAMA | https://claude.ai/artifact/QmJ7MQAipRSqFRBsJxGBHJ |
+| 018 Project Habakkuk | selesai: Atlantik (kapal es 600 m, konvoi ditorpedo kapal selam), kantor Pyke, aula Quebec (pistol, es pecah 46 keping, peluru memantul), danau Kanada + prototipe, meja peta celah/baja/palu/pykrete/uji leleh/rumah es; potret tanpa error, cmp SAMA | https://claude.ai/artifact/Jmra9ZgLTe7qx62WUnGXTX |
+| 019 The Thing (Great Seal) | selesai: jalan Moskow siang/malam (fasad eropa, truk pemancar + antena, gelombang ke jendela & pantul), aula pelajar menyerahkan ukiran, ruang dubes (ukiran di dinding, detektor jarum diam, peralatan khusus 1952), meja sinar-X/baterai-kabel dicoret/garis waktu 7 tahun/e-money/THE THING; potret tanpa error, cmp SAMA | https://claude.ai/artifact/LYPQYjnmFG3uaJWXEZfcXi |
+| 020 Dazzle Camouflage | selesai: Atlantik 1917 (kapal dazzle, kapal selam + periskop naik, kargo kelabu, laut terbuka), studio Wilkinson (kuda-kuda + lukisan, meja putar model kelabu → dazzle), pandangan lingkar periskop, torpedo meleset di belakang buritan, armada dazzle; meja peta 8 kapal tenggelam/kuas + 3 pola/skema bidikan/laporan BELUM PASTI/zebra & singa; potret tanpa error, cmp SAMA | https://claude.ai/artifact/2czdgwp3F18WertMZaYrdi |
+| 021 Ekranoplan | selesai: Laut Kaspia (ekranoplan 92 m generik + huruf KM, semburan jejak, bantalan efek darat + garis aliran), dermaga (pesawat besar pembanding 92 m vs ±70 m, derek, gudang radar + berkas menyapu), biro Alekseyev (papan gambar + cetak biru), jatuh senja 1980 + tenggelam; meja foto satelit RAHASIA/timbangan 544 TON/3 kartu tebakan/papan selancar; kata-ep.py: token ejaan kosong dilebur; potret tanpa error, cmp SAMA | https://claude.ai/artifact/RgfNHLpsoVTAk85xUTqphT |
+| 022 Terowongan Berlin | selesai: terowongan sadap (5 ruas Forma, ujung ruas tengah dipotong; penggali + muka galian, siluet merah, ruang sadap + denyut sinyal, tentara bersenter + wartawan berkilat), Berlin 1954 (rumah Barat/Timur, jalur + pagar perbatasan, menara jaga, kabel & garis terowongan 450 m tembus tanah, gudang radar), dok malam (truk + karung), ruang rekam (pemutar pita), rapat London (sorot ke Blake), dua kamar lubang dinding; meja penampang/map OPERASI GOLD RAHASIA-BOCOR/pita ASLI/sekop mini; potret tanpa error, cmp SAMA | https://claude.ai/artifact/VrHpRfUphE5T8Tahfv39HQ |
+| 023 Project Stargate | selesai: ruang paranormal (meja berlampu, pemandang + jendela pikiran ungu dengan laut & kapal selam mini, amplop koordinat, 3 sketsa digores pensil), barak kayu di bawah hujan (700 tetes, genangan, atap bocor menetes ke ember + riak), ruang evaluasi (tumpukan laporan, cap TIDAK BERGUNA, grafik BERGUNA: 0); meja LAPORAN INTELIJEN/map STARGATE RAHASIA-DITUTUP/3 kartu TARGET/sketsa vs FOTO TARGET + MIRIP?/uang ± $20 JUTA/bola kristal + kunci motor + kalender 1975→1995; potret tanpa error, cmp SAMA | https://claude.ai/artifact/7ch6g33CyYb5uwAFsYvma3 |
 
 Pratinjau (artefak claude.ai, privat milik user):
 - 001: slug `f51d4728-e112-4379-99a3-57ce09d1c1a0`
 - 002: slug `0ad62eb2-773e-4cf0-80b0-d70af1692609`
 - 003 lembar aset Gerbang 1: slug `e12894bd-a6d1-4d04-becd-8ce5628428b1`
 - 003 storyboard Gerbang 2: slug `1ca3916f-4157-4d8a-831c-7122c9167788`
+- 004 pratinjau penuh: slug `97f890ad-615e-4900-8a2c-33075545b918`
+- 005 pratinjau penuh: slug `712e5773-cae8-4f4d-81be-66d86ab4f34c`
+- 006 pratinjau penuh: slug `4e7c29ef-3545-45a7-93d1-527570e1730c`
+- 008 pratinjau penuh: slug `38a24cc6-cea9-4004-8a8e-1d830053c820`
+- 009 pratinjau penuh: slug `9d1a84dc-7888-47aa-9c0e-60afd1a6213e`
+- 010 pratinjau penuh: slug `032daed8-9f72-45fc-a5ee-763a248f87d4`
+- 011 pratinjau penuh: slug `24a04a6b-252e-481d-910a-b48980d5b4b3`
+- 012 pratinjau penuh: slug `c974e012-83d7-47de-9ac5-1261026bf06a`
+- 013 pratinjau penuh: slug `9ae863b5-b3b1-4d6b-9177-ebe0ff013f1d`
+- 014 pratinjau penuh: slug `73c44734-7fd0-4227-aeb7-2b3e94c9a262`
+- 016 pratinjau penuh: slug `1802c5e7-eff8-496e-bff2-bb4ebe21b8fc`
+- 017 pratinjau penuh: slug `c071758c-40ea-4448-a072-4d9b565a1b01`
+- 018 pratinjau penuh: slug `8feea1f3-f918-41db-bc06-b7df21872702`
+- 019 pratinjau penuh: slug `9e3f7fe5-17c3-40b0-a771-d7ec001256f1`
+- 020 pratinjau penuh: slug `0d1fb01c-ccc3-4a59-95e9-ad755953ad9d`
+- 021 pratinjau penuh: slug `c7e4fab5-4599-4d00-9dba-4f46f431b086`
+- 022 pratinjau penuh: slug `e9a1b104-3ec1-4540-bab3-bfc3e59327b7`
+- 023 pratinjau penuh: slug `35929337-6104-429a-9b65-2986c39de624`
 - 003 pratinjau Gerbang 3: slug `b667699b-2533-4f70-81ff-14b82d0d9d90` (SFX sintetis `sfx.mjs`, tanpa kredit ElevenLabs)
 
 Untuk menerbitkan ulang: `list_files` dulu untuk ambil versi, lalu `publish_files` dengan `as: index.html`.
@@ -160,6 +205,31 @@ Jalankan satu episode, minta persetujuan user, baru lanjut ke episode berikutnya
 - Remix SFX 007.
 - Perbarui `meta.json` 007.
 
+### 6.6 Revisi user: aset harus detail 1:1, termasuk tulisan (Des 2026)
+- Permintaan user: "tidak ada tulisannya yg monopoli, buku juga … harusnya detil lengkap seperti 1:1 dengan aslinya".
+- **Tulisan & cetakan** = lapisan engine `FORMA_HIAS` di `motion/kit/forma.js` (otomatis lewat `formaAktor`, matikan dengan `hias: false`;
+  isi khusus episode lewat `hias: {kertas, kapur, label, stensil, tab, judul, isi}`). Sudah: papan MONOPOLY London 1935 (40 petak: nama jalan, harga £,
+  stasiun, CHANCE/COMMUNITY CHEST, 4 sudut, pita tengah, potongan gambar di tutup kantong, uang £1–£100, tutup kotak), lemari buku (buku satu-satu,
+  punggung bertulisan, set berjilid, tumpukan rebah), jam (angka Arab/Romawi), telepon (piringan 1–0 + huruf, kartu nomor), mesin tik (QWERTY + ketikan),
+  peta dinding dunia, papan kapur, label laci arsip, skala radio, kertas di meja kantor/rapat, karpet Persia, stensil peti/kardus/drum/amunisi (.303 BALL), label kaset, meter VU, label map.
+- **Perabot detail ulang** (`P_DETAIL` di `tools/forma/kit-ruang.mjs`): telepon meja 40-an, radio nisan, kursi kayu berbilah, lampu bankir, meja kantor berlaci,
+  sofa chesterfield, mesin tik bertuts bulat + keranjang huruf, papan tulis + kapur/penghapus, arsip + bingkai label. Posisi permukaan bertulisan dikunci ke FORMA_HIAS.
+- Lembar uji: `GLB_UJI=motion/pustaka/glb-hias.txt UJI_JS=motion/pustaka/uji-hias.js motion/tools/uji-aset.sh 002-ghost-army forma`.
+- Kapal & pesawat (lanjutan): `hiasTempel` di `motion/kit/forma.js` = stiker yang ditembak (raycast) ke permukaan di dalam kotak lambung/sirip,
+  jadi menempel di haluan melengkung & sirip miring. Catatan: `formaDandani` menggabung mesh per material → nama bagian GLB (hull, fin) hilang,
+  maka sasaran dipilih lewat kotak koordinat aset, bukan nama. Isi: draft marks (kaki tiap 2 ft; metrik "4M" untuk kapal selam & ekranoplan),
+  nama kapal haluan + buritan (kargo: nama fiktif acak; Glomar: HUGHES GLOMAR EXPLORER; roro: nama fiktif), nomor haluan kapal patroli,
+  nomor ekor: SR-71 merah 179xx, F-117 "HO" + nomor abu low-vis, U-2 56-66xx, tanker, pesawat penumpang (registrasi N…C), pesawat & heli.
+  Tanpa tulisan negara/lambang (sesuai catatan naskah). Isi khusus episode lewat o.hias: 005 pengawas Soviet `{nama: 'СБ-10'}`,
+  009 jet yang jatuh di Serbia `{nomor: '82-806'}`, 021 pesawat dermaga `{reg: '75913'}`. Lembar uji: motion/pustaka/uji-hias-kendaraan.js.
+- Revisi "keluar dari tembok" (user, Des 2026): 016 pikap kini keluar dari dek mobil roro (bukaan buritan gelap + lampu) menuruni rampa;
+  009 F-117 keluar lewat pintu hangar yang terbuka. Hangar (`kit-lingkungan`) sekarang berongga, muka pintu menghadap apron (−z engine),
+  6 daun pintu geser `r_daun0..5` → `bukaHangar(H, k)` di forma.js (010 juga dibuka: meja kerja di mulut hangar).
+  Van (`kit-darat`) punya pintu kargo `r_pintu1/2` (poros `VAN_POROS`); 016 membuka pintu saat kursi dipasang (Turki, meja pajak) & dicopot
+  (Baltimore: kursi ditarik lewat pintu, dibawa di depan badan, diangkat ke corong penghancur).
+  **Pelajaran:** rotasi/geser bagian (`userData.parts`) harus di kode frame — part baru ada setelah GLB termuat (async); di setup tidak berefek.
+- Belum: huruf patung Kryptos (008) masih acak (teks sandi asli perlu sumber yang pasti); kapal es Habakkuk & bom luncur tanpa tulisan.
+
 ## 7. Pustaka aset (rencana)
 
 Tanda: ✅ sudah ada dan layak · 🟡 ada tapi perlu dinaikkan · ⬜ belum ada.
@@ -187,6 +257,38 @@ Tanda: ✅ sudah ada dan layak · 🟡 ada tapi perlu dinaikkan · ⬜ belum ada
 | Pantai berpasir + punggung kerikil + laut dangkal, pondok pantai, tribun | 003, 005, 018, 021 | 🟡 003 (`tinggi()`, shader laut dangkal, Forma `pondok-pantai`/`tribun`) |
 | Barang kecil (peti, drum, karung pasir, jerigen) | banyak | ✅ `assets/forma/barang-*.glb` → `formaBarang('peti', …)` |
 | Bangunan/fasad | 010, 016, 019, 022, 023 | ✅ `assets/forma/fasad-*.glb` → `formaAktor('fasad-ceko', …)` |
+| Bioskop Rialto 1942 (marquee berlampu, loket, panggung belakang) | 024 | 🟡 `bioskop-rialto` (`tools/forma/kit-teater.mjs`, dari draf GPT + detail samping/belakang/atap; Sculta 0.4.7 = Forma versi baru), hias + `bioskopNyala(B, k)` di forma.js, lembar uji `motion/pustaka/uji-teater.js`; menunggu Gerbang 1 |
+| Kit stadion dan lingkungan sipil 1969 (tribun terbuka/beratap, bola, gawang, lampu, papan skor, dua rumah, jagung, papan pengumuman, palu) | 029 | 🟡 `kit-sepakbola-029.mjs`; 11 model, strict/loader 11/11, 78 setup; qa/eps029/ASET-029.md; menunggu Gerbang 1, status episode HOLD tetap |
+| Kit Lisbon dan properti meja klasik (dua fasad, meja, payung, lentera, buku, dokumen, stempel, medali generik, token) | 031 | 🟡 `kit-lisbon-031.mjs`; 13 model, strict/loader 13/13, 91 setup; qa/eps031/ASET-031.md; menunggu Gerbang 1 |
+| Meriam antipesawat + lampu sorot generik PD2 | 024 | 🟡 `meriam-antipesawat` (part `putar` + `laras`, elevasi maks 55°) dan `lampu-sorot` (part `putar` + `kepala`, lensa `skyglass`), `tools/forma/kit-artileri.mjs`; opsi `ARTILERI_OPSI[kunci]` + `sorotNyala(B, k)` (lensa + berkas cahaya) di forma.js, lembar uji `motion/pustaka/uji-artileri.js`; menunggu Gerbang 1 |
+| Meriam rel raksasa (47 m, dua jalur rel, laras 32,5 m) + peluru 0,8 m di troli | 027 | 🟡 `meriam-rel-raksasa` (part `laras`, elevasi maks 38°, opsi `ARTILERI_OPSI`), `peluru-raksasa`; `tools/forma/kit-artileri.mjs`, lembar uji `motion/pustaka/uji-artileri2.js`; menunggu Gerbang 1 |
+| Alat Turtle: bom mesiu (tong ek + jam pemicu + tali) dan bor tangan | 028 | 🟡 `barang-bom-mesiu`, `barang-bor-tangan` (`tools/forma/kit-artileri.mjs`), dipasang ke Turtle saat integrasi; menunggu Gerbang 1 |
+| Kendaraan lama: sedan 1930-an, lokomotif uap 4-6-0 + tender, derek gantri rangka kisi | 027 | 🟡 `sedan-30` (roda `fl/fr/rl/rr`), `lokomotif-uap` (opsi `LOKO_OPSI`, gerak roda + batang lewat `lokoJalan(B, sudut)` di forma.js; z = 0 di kepala rel), `tender-uap` (gandeng 9,5 m di belakang), `derek-gantri` (part `troli` geser x ±5 m); `tools/forma/kit-kereta.mjs`, lembar uji `motion/pustaka/uji-kereta.js`; menunggu Gerbang 1 |
+| Menara pemancar radio 28 m + rumah pemancar | 026 | 🟡 `menara-pemancar` (`tools/forma/kit-kereta.mjs`), lampu puncak `skyglass`; menunggu Gerbang 1 |
+| Roket: V-2 generik di meja luncur, roket bulan 3 tingkat 110 m, roket komando 21 m, silo potongan 27 m | 030, 038 | 🟡 `roket-v2`, `roket-saturnus` (part `tahap1`/`tahap2` untuk pisah tingkat), `roket-komando`, `silo-roket` (part `tutup`); `tools/forma/kit-roket.mjs`, lembar uji `motion/pustaka/uji-roket.js`; menunggu Gerbang 1 |
+| Armada: kapal perang uap 1896, kapal selam diesel 50-an, jet penumpang ekor-T + tangga beroda, motor mini | 033–037 | 🟡 `kapal-perang-1896` (part `meriam1`/`meriam2`, sarat 5 m), `kapal-selam-whiskey` (part `prop1`/`prop2`, garis air 4,5 m), `jet-ekor-t` (roda `r_roda*`, `kaki`), `tangga-pesawat` (bordes 2,3 m), `motor-mini` (part `setang`, `rodad`, `rodab`); opsi `PUSTAKA2_OPSI` di forma.js; `tools/forma/kit-armada.mjs`, lembar uji `motion/pustaka/uji-armada.js`; menunggu Gerbang 1 |
+| Benda kecil: 2 medali salib polos, lembar TTS + pensil, tagihan di map, jeriken, korek api, tiang bendera merah polos, rangka sayap kayu, anjing jaga | 029, 031, 032, 035, 036, 038 | 🟡 `barang-medali-salib-hitam`, `barang-medali-salib-perak`, `barang-lembar-tts`, `barang-tagihan`, `barang-jeriken`, `barang-korek-api` (part `laci`), `tiang-bendera` (part `bendera`), `barang-rangka-sayap`, `anjing-jaga` (part `kepala`, `ekor`); `tools/forma/kit-benda2.mjs`, lembar uji `motion/pustaka/uji-benda2.js`; menunggu Gerbang 1 |
+| Kafetaria Broadway 1928–1942 (tiga lengkung, kisi sulur, pintu & tangga servis) | 024 | 🟡 `fasad-kafetaria-broadway` (`tools/forma/kit-kota-la42.mjs`, hias generik + kotaNyala); strict lulus; menunggu Gerbang 1 (potret Motion-format ditunda); revisi: kisi ≥.065 m dan saling terkait, dapur belakang + cerobong; QA native belum |
+| Gedung sudut Moderne 1934 (kaca lengkung, sirip, kanopi) | 024 | 🟡 `gedung-sudut-moderne` (kit sama; terinspirasi Julian Medical Building, bukan lokasi Broadway); strict lulus; menunggu Gerbang 1 (potret Motion-format ditunda); revisi: lis menara, speed lines, panel generik, tangki air dan ruang mesin; QA native belum |
+| Toko foto Art Deco (fasad kamera, display lensa) | 024 | 🟡 `fasad-toko-foto-deco` (`tools/forma/kit-gedung-la42.mjs`, foto Wilshire 1938, merek generik); strict lulus; menunggu Gerbang 1; revisi: lensa glass terisolasi dari nyala jendela, bohlam kecil, atap darkroom; QA native belum |
+| Hotel bata 5 lantai (tangga darurat, toko) | 024 | 🟡 `gedung-hotel-bata` (kit sama, terinspirasi Mayan Hotel); strict lulus; menunggu Gerbang 1 |
+| Menara Art Deco LA (setback dan jam) | 024 | 🟡 `gedung-menara-deco-la` (kit sama, inspirasi Eastern Columbia); strict lulus; menunggu Gerbang 1; revisi: finial dan lis setback, ventilasi atas; QA native belum |
+| Gedung komersial prewar (arcade, atrium) | 024 | 🟡 `gedung-komersial-prewar-la` (kit sama, inspirasi Bradbury); strict lulus; menunggu Gerbang 1 |
+| Rumah Spanish Colonial & Craftsman, lampu jalan tunggal/ganda, sirene kota, gudang servis kilang | 024 | 🟡 Enam aset tambahan: kit-sipil-la42.mjs, strict 6/6; qa/eps024/ASET-SIPIL.md; lembar uji uji-sipil-la42.js, menunggu Gerbang 1 |
+| Properti visual LA 1942 tambahan (lampu sorot, truk komunikasi, konsol, tangki, tiang utilitas, kamera pers, siluet dekoratif) | 024 | 🟡 kit-prop-la42.mjs; 7 model baru, total 20 khusus 024, strict 20/20 dan loader asli 20/20, source identik, fixture 141 bidikan; qa/eps024/ASET-LENGKAP.md; produksi mesh selesai dengan reuse pustaka, menunggu Gerbang 1 visual |
+| Kit perkeretaapian/industri klasik (rel, lokomotif, tender, gerbong, sedan, bengkel, gantri, tenda, jam, miniatur pameran) | 027 | 🟡 `kit-perkeretaapian-027.mjs`; 10 model, strict dan loader 10/10, 71 setup; qa/eps027/ASET-027.md; miniatur stylized, bukan replika teknis; menunggu Gerbang 1 |
+
+| Tiga kondisi Vasa (1628, bangkai, museum), ponton, pelampung, motor mini, dudukan, platform, bollard | 033 | 🟡 9 model / 6192 bagian, strict/reproducible/loader 9/9; 66 setup numerik. `tools/forma/kit-vasa-033.mjs` + `qa/eps033/ASET-033.md`, `motion/pustaka/uji-vasa-033.js`, `qa/eps033/QA-TEKNIS.md`, `qa/eps033/PREVIEW.md`. Menunggu Gerbang 1; potret studio dan integrasi scene belum. Port dekoratif tidak tembus, meriam baru tidak termasuk. |
+
+| Whiskey pajangan, pion kapal, motor mini, peti suku cadang, papan bengkel, bollard | 034 | 🟡 6 model / 383 part, strict/reproducible/loader 6/6, 42 setup numerik. `tools/forma/kit-whiskey-034.mjs`, `motion/pustaka/uji-whiskey-034.js`, `qa/eps034/QA-TEKNIS.md`, `qa/eps034/PREVIEW.md`. Menunggu Gerbang 1 visual; kapal pajangan statis, propulsi dan perlengkapan militer tidak termasuk. |
+
+| Istana Swahili generik, beranda ukir, kantor kolonial, menara jam ilustratif, takhta, tagihan, papan sepak bola | 035 | 🟡 7 model / 2153 bagian, strict/reproducible/loader 7/7, 45 setup numerik. `tools/forma/kit-zanzibar-035.mjs`, `motion/pustaka/uji-zanzibar-035.js`, `qa/eps035/QA-TEKNIS.md`, `qa/eps035/PREVIEW.md`. Menunggu Gerbang 1 visual. Arsitektur fiktif berbasis gaya Stone Town, menara jam bukan rekonstruksi 1896; kapal perang dan amunisi baru tidak termasuk. |
+
+| Sayap kastil, kapel Renaissance, glider pajangan, fragmen kayu pameran, bak enamel, panci, kuas, papan, meja bengkel | 036 | 🟡 9 model / 1019 bagian, strict/reproducible/loader 9/9, 56 setup numerik. `tools/forma/kit-colditz-036.mjs`, `motion/pustaka/uji-colditz-036.js`, `qa/eps036/QA-TEKNIS.md`, `qa/eps036/PREVIEW.md`. Menunggu Gerbang 1 visual. Kastil artistik, glider nonfungsional, fragmen kayu generik; tidak ada perangkat peluncuran. Motif kain via hias, belum verifikasi piksel. |
+
+| Miniatur jet sipil generik, kursi retro tunggal, lilin penghormatan, tongkat, lampu jalan, paviliun fiktif | 037 | 🟡 6 model / 243 bagian, strict/reproducible/loader 6/6, 41 setup numerik. `tools/forma/kit-woyla-037.mjs`, `motion/pustaka/uji-woyla-037.js`, `qa/eps037/QA-TEKNIS.md`, `qa/eps037/PREVIEW.md`. Menunggu Gerbang 1 visual. Aset sipil generik dan penghormatan; tidak merekonstruksi pesawat, akses, konfigurasi kabin atau lokasi peristiwa. |
+
+| CRT sipil retro, lampu merah, kandang kayu, rantai, papan awas anjing, koran ilustratif | 038 | 🟡 6 model / 284 bagian, strict/reproducible/loader 6/6, 37 setup numerik. `tools/forma/kit-deadhand-038.mjs`, `motion/pustaka/uji-deadhand-038.js`, `qa/eps038/QA-TEKNIS.md`, `qa/eps038/PREVIEW.md`. Menunggu Gerbang 1 visual. Aset dekoratif sipil/analogi; tidak merekonstruksi sistem kendali nuklir, roket komando, silo atau peluncuran. Hias belum verifikasi piksel. |
 
 **Aset utama per episode**
 
@@ -283,6 +385,12 @@ Tanda: ✅ sudah ada dan layak · 🟡 ada tapi perlu dinaikkan · ⬜ belum ada
   `lambung()` kit-laut sekarang segaris dengan lambung (dulu 1,004× → tutup pita menonjol).
 
 Catatan merek dan desain: di episode yang menyebut produk (Monopoly, Volkswagen, Ford, Hughes Glomar, dan sejenisnya), **jangan menirukan desain atau logonya**. Pakai bentuk generik.
+
+- P9 / 025 Cod Wars — **menunggu Gerbang 1** (V2.1; produksi aset selesai): 19 aset, 9 direvisi menurut catatan Claude, 10 dipertahankan identik. Generator `tools/forma/kit-codwars.mjs`; `motion/pustaka/glb-codwars.txt` + `uji-codwars.js` memakai studio asli 002, daftar pivot dan target close-up dalam koordinat engine. Strict 19 aset tersedia (9 V2 lulus, 10 V1 tidak diubah). Sarat perkiraan 4,0 / 4,7 / 4,5 m (penjaga pantai / fregat / pukat). Preview geometri `qa/eps025/PREVIEW.md`. Loader asli 19/19, pivot/lampu diuji numerik; laporan qa/eps025/QA-TEKNIS.md. Potret studio dan persetujuan visual diserahkan kepada Claude/user.
+- P10 / 026 — **menunggu Gerbang 1** (produksi aset selesai): 10 aset Yogya 1949, tools/forma/kit-yogya49.mjs, qa/eps026/ASET-026.md, motion/pustaka/glb-yogya49.txt + uji-yogya49.js. Strict dan loader asli 10/10, uji numerik pivot/lampu lulus, preview qa/eps026/PREVIEW.md; potret studio asli dan persetujuan visual oleh reviewer. Tidak mengubah motion episode.
+- P11 / 028 — **menunggu Gerbang 1** (produksi aset selesai): enam aset Turtle 1775/1776, generator tools/forma/kit-turtle1776.mjs, referensi qa/eps028/ASET-028.md, fixture motion/pustaka/glb-turtle1776.txt + uji-turtle1776.js. Strict dan loader asli 6/6; QA numerik 41 setup; preview qa/eps028/PREVIEW.md. Turtle model solid nonfungsional dan kapal layar generik. Studio visual oleh reviewer; tidak mengubah motion episode.
+- Episode 030 Paperclip — **menunggu Gerbang 1** (produksi mesh selesai pada cakupan 11 model): 1059 pernyataan bagian; generator `tools/forma/kit-paperclip-030.mjs`, `qa/eps030/ASET-030.md`, fixture `motion/pustaka/glb-paperclip-030.txt` + `uji-paperclip-030.js`. Strict/reproducible/loader 11/11, 59 setup numerik. Tiga model dipoles setelah preview; `qa/eps030/PREVIEW.md` dan `qa/eps030/QA-TEKNIS.md`. Visual studio dan scene integration belum dikerjakan. Model roket visual eksterior, bukan replika teknik. V-2 baru tidak termasuk.
+- 032 — **menunggu Gerbang 1** (produksi aset selesai): 9 model, 1031 part; mansion Bletchley, bilik telepon, Enigma nonfungsional, stopwatch, pensil, koran, lapak, meja, surat. `tools/forma/kit-teka-teki-032.mjs` + `qa/eps032/ASET-032.md`; strict/reproducible/loader 9/9, 60 setup numerik. `qa/eps032/PREVIEW.md` dan `qa/eps032/QA-TEKNIS.md`; fixture `motion/pustaka/glb-teka-teki-032.txt` + `uji-teka-teki-032.js`. Hias dan part khusus 032 saja. Native visual reviewer belum, scene tetap.
 
 ## 8. Alat dan perintah (dari root repo, container cloud)
 

@@ -1,0 +1,21 @@
+# 20 model produksi khusus episode 024; aset reuse tercatat di qa/eps024/ASET-LENGKAP.md
+bioskop-rialto
+fasad-kafetaria-broadway
+gedung-sudut-moderne
+fasad-toko-foto-deco
+gedung-hotel-bata
+gedung-menara-deco-la
+gedung-komersial-prewar-la
+fasad-rumah-spanish-la42
+fasad-rumah-craftsman-la42
+barang-lampu-jalan-la42
+barang-lampu-jalan-ganda-la42
+barang-sirene-kota-la42
+gedung-gudang-kilang-la42
+barang-lampu-sorot-la42
+kendaraan-radio-la42
+perabot-konsol-radar-la42
+barang-tangki-industri-la42
+barang-tiang-utilitas-la42
+barang-kamera-pers-la42
+barang-siluet-meriam-la42

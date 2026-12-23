@@ -1,0 +1,17 @@
+fasad-eropa
+fasad-eropa2
+gedung-prewar
+truk-30
+ruang-aula
+perabot-lampu-gantung
+ukiran-elang
+alat-sadap
+ruang-kantor-lebar
+perabot-karpet
+perabot-meja-kantor
+perabot-kursi
+perabot-lemari-buku
+perabot-lampu-meja
+perabot-sofa
+perabot-telepon
+perabot-jam-dinding

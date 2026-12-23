@@ -1,0 +1,9 @@
+# barang-surat-bersegel — dibuat oleh tools/forma/kit-teka-teki-032.mjs; edit generatornya, bukan file ini.
+# Amplop kertas generik sesuai storyboard, lipatan dan segel lilin polos; bukan dokumen asli.
+# Meter; depan -Y, z atas. Dimensi dan sisi tak teramati adalah perkiraan.
+envelope_0001 = box(0.24,0.155,0.006) | bevel(sharp,0.001) | move(0,0,0.003) | mat("paint", color=(0.86,0.8,0.65), roughness=0.8, metallic=0)
+flap_0002 = extrude2d([(-.118,.074),(.118,.074),(0,-.020)],z0=.006,z1=.007) | mat("paint", color=(0.82,0.79,0.69), roughness=0.8, metallic=0)
+fold_0003 = box(0.154818,0.0012,0.0012) | rot(0,0,40.279863) | move(-0.059,-0.025,0.0065) | mat("paint", color=(0.82,0.79,0.69), roughness=0.8, metallic=0)
+fold_0004 = box(0.154818,0.0012,0.0012) | rot(0,0,139.720137) | move(0.059,-0.025,0.0065) | mat("paint", color=(0.82,0.79,0.69), roughness=0.8, metallic=0)
+seal_0005 = cyl(0.022,0.006,axis=z,segs=40) | move(0,-0.018,0.0095) | mat("paint", color=(0.48,0.055,0.047), roughness=0.8, metallic=0)
+seal_rim_0006 = torus(0.016,0.0015,segs=32) | move(0,-0.018,0.013) | mat("paint", color=(0.48,0.055,0.047), roughness=0.8, metallic=0)

@@ -57,13 +57,17 @@ function barrel(o = {}) {
   L.push(`head = cyl(${f(re - .015)},0.02,segs=24) | move(0,0,${f(h - .025)}) | ${WOOD2}`);
   return L;
 }
-// burlap sack, filled and tied: revolved soft profile, squashed, neck + rope tie
+// burlap sack, filled and tied: slumped lumpy body (loft of irregular rings), gathered neck, rope tie, flared tuft, seams
 function sack(o = {}) {
-  const { h = .62, r = .27, lying = false, col = '#b39a6b' } = o, L = [];
-  if (lying) return [`bag = box(0.85,0.5,0.28) | bevel(all,0.11,segs=3) | move(0,0,0.14) | ${M('sack', hex(col), .95)}`, `ear = box(0.1,0.3,0.14) | bevel(all,0.04,segs=2) | move(0.46,0,0.13) | ${M('sack', hex(col), .95)}`, `tie = cyl(0.07,0.03,axis=x) | move(0.43,0,0.13) | ${ROPE}`];
-  const pr = [[0, 0], [r * .8, .005], [r * 1.05, h * .15], [r * 1.08, h * .42], [r * 1.0, h * .66], [r * .72, h * .8], [r * .3, h * .86], [r * .15, h * .9], [r * .22, h * .98], [r * .3, h * 1.02], [0, h * 1.0]];
-  L.push(`body = revolve([${pr.map(([a, b]) => `(${f(a)},${f(b)})`).join(',')}], segs=20) | scale(1,0.78,1)${lying ? ` | rot(90,0,0) | move(0,${f(h * .5)},${f(r * .78)})` : ''} | ${M('sack', hex(col), .95)}`);
-  if (!lying) L.push(`tie = torus(${f(r * .16)},0.012,segs=16) | scale(1,0.78,1) | move(0,0,${f(h * .9)}) | ${ROPE}`);
+  const { h = .62, r = .27, lying = false, col = '#8f7550' } = o, L = [], S = M('sack', hex(col), .97), S2 = M('sack', hex(col).map(v => v * .82), .97);
+  if (lying) return [`bag = box(0.85,0.5,0.28) | bevel(all,0.11,segs=3) | move(0,0,0.14) | ${M('sack', hex('#b39a6b'), .95)}`, `ear = box(0.1,0.3,0.14) | bevel(all,0.04,segs=2) | move(0.46,0,0.13) | ${M('sack', hex('#b39a6b'), .95)}`, `tie = cyl(0.07,0.03,axis=x) | move(0.43,0,0.13) | ${ROPE}`];
+  const ring = (z, R, k) => '(' + f(z) + ',[' + Array.from({ length: 30 }, (_, i) => { const a = i / 30 * Math.PI * 2, w = 1 + .07 * Math.sin(a * 3 + k) + .05 * Math.cos(a * 2 - k); return '(' + f(R * w * Math.cos(a) * 1.08) + ',' + f(R * w * Math.sin(a) * .82) + ')'; }).join(',') + '])';
+  const st = [[0, r * .86], [h * .08, r * 1.06], [h * .3, r * 1.12], [h * .55, r * 1.05], [h * .7, r * .9], [h * .8, r * .55], [h * .86, r * .2], [h * .9, r * .16]];
+  L.push(`body = loft([${st.map(([z, R], i) => ring(z, R, i * 1.3)).join(',')}],segs=24) | ${S}`);
+  const tf = []; for (let k = 0; k < 7; k++) { const a = k / 7 * Math.PI * 2; tf.push(`sphere(1,segs=10) | scale(${f(r * .09)},${f(r * .05)},${f(h * .07)}) | rot(${f(18 * Math.sin(a))},${f(18 * Math.cos(a))},0) | move(${f(r * .1 * Math.cos(a))},${f(r * .1 * Math.sin(a))},${f(h * .97)})`); }
+  L.push(`tuft = ${tf.map((g, k) => k ? `add(${g})` : g).join(' | ')} | ${S2}`);
+  L.push(`tie = torus(${f(r * .17)},0.014,segs=16) | move(0,0,${f(h * .9)}) | add(torus(${f(r * .17)},0.012,segs=16) | move(0,0,${f(h * .87)})) | ${ROPE}`);
+  L.push(`tail = tube([${P(r * .17, 0, h * .89)},${P(r * .35, -.03, h * .82)},${P(r * .4, -.05, h * .7)}], r=0.008) | ${ROPE}`);
   return L;
 }
 // sandbag (60 × 35 × 15 cm): pillow made by beveling a box hard
@@ -101,14 +105,22 @@ function jerrycan(o = {}) {
   L.push(`spout = cyl(0.025,0.04) | rot(0,-30,0) | move(${f(w / 2 - .05)},0,${f(h - .03)}) | add(box(0.06,0.05,0.012) | move(${f(w / 2 - .04)},0,${f(h - .005)})) | ${IRON}`);
   return L;
 }
-// hurricane lantern: base tank, glass globe, wire guard, top cap, bail handle
+// hurricane lantern: fuel tank, two side air tubes, glowing globe (skyglass) with wire guards, vented top, bail
 function lantern() {
-  const L = [];
-  L.push(`tank = revolve([(0,0),(0.075,0),(0.08,0.03),(0.07,0.06),(0.03,0.07),(0,0.07)], segs=24) | ${PAINT('#7a1f1a')}`);
-  L.push(`globe = revolve([(0,0.07),(0.035,0.07),(0.065,0.12),(0.07,0.16),(0.05,0.2),(0.028,0.22),(0,0.22)], segs=24) | ${M('glass', [.9, .8, .55], .1)}`);
-  L.push(`guard = ${[0, 90, 180, 270].map((a, i) => { const x = .075 * Math.cos(a * Math.PI / 180), y = .075 * Math.sin(a * Math.PI / 180); return i ? `add(cyl(0.004,0.16) | move(${f(x)},${f(y)},0.15))` : `cyl(0.004,0.16) | move(${f(x)},${f(y)},0.15)`; }).join(' | ')} | ${IRON}`);
-  L.push(`cap = revolve([(0,0.22),(0.06,0.22),(0.055,0.25),(0.025,0.27),(0,0.27)], segs=24) | ${PAINT('#7a1f1a')}`);
-  L.push(`bail = arc_tube(center=(0,0,0.27), rx=0.08, rz=0.07, start=-90, end=90, r=0.004) | ${IRON}`);
+  const L = [], TIN = PAINT('#3c4a3a'), TIN2 = PAINT('#2c362c');
+  L.push(`tank = revolve([(0,0),(0.08,0),(0.085,0.012),(0.085,0.045),(0.07,0.065),(0.035,0.072),(0,0.072)], segs=28) | ${TIN}`);
+  L.push(`cap_fill = cyl(0.012,0.014) | move(0.05,0,0.07) | ${IRON}`);
+  L.push(`burner = cyl(0.03,0.02,segs=20) | move(0,0,0.082) | ${BRASS}`);
+  L.push(`wick_knob = cyl(0.009,0.03,axis=x,segs=12) | move(0.04,0,0.085) | ${BRASS}`);
+  L.push(`globe = revolve([(0,0.09),(0.038,0.09),(0.06,0.12),(0.066,0.16),(0.058,0.2),(0.036,0.225),(0,0.225)], segs=28) | ${M('skyglass', [1, .78, .45], .25)}`);
+  L.push(`flame = sphere(1,segs=12) | scale(0.012,0.012,0.028) | move(0,0,0.13) | ${M('skyglass', [1, .62, .25], .3)}`);
+  [-1, 1].forEach((s, i) => L.push(`airtube${i} = tube([${P(s * .078, 0, .06)},${P(s * .085, 0, .12)},${P(s * .085, 0, .22)},${P(s * .055, 0, .265)}], r=0.007) | ${TIN}`));
+  [45, 135, 225, 315].forEach((a, i) => { const x = .074 * Math.cos(a * Math.PI / 180), y = .074 * Math.sin(a * Math.PI / 180); L.push(`guard${i} = tube([${P(x * .6, y * .6, .095)},${P(x, y, .15)},${P(x * .8, y * .8, .22)}], r=0.0028) | ${IRON}`); });
+  L.push(`gring = torus(0.07,0.003,segs=24) | move(0,0,0.16) | ${IRON}`);
+  L.push(`top = revolve([(0,0.225),(0.062,0.225),(0.066,0.235),(0.045,0.26),(0.028,0.275),(0,0.275)], segs=28) | ${TIN2}`);
+  L.push(`vent = cyl(0.022,0.02,segs=16) | move(0,0,0.285) | add(cyl(0.03,0.004,segs=16) | move(0,0,0.297)) | ${TIN2}`);
+  L.push(`bail = arc_tube(center=(0,0,0.27), rx=0.09, rz=0.09, start=-90, end=90, r=0.0035) | ${IRON}`);
+  L.push(`grip = cyl(0.008,0.05,axis=x,segs=12) | move(0,0,0.36) | ${M('oak', [.3, .2, .12], .7)}`);
   return L;
 }
 // wooden bucket with iron bands + rope handle

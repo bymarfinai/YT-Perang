@@ -1,0 +1,12 @@
+# barang-medali-emas-pajangan (dibuat oleh tools/forma/kit-lisbon-031.mjs; edit generatornya, bukan file ini)
+# Medali penghargaan generik dan kotak pajangan; bukan replika penghargaan negara. Tidak ada logo atau simbol rezim.
+# Meter, depan -Y; ukuran, warna, sisi tersembunyi perkiraan.
+case_0001 = box(0.17,0.235,0.034) | bevel(sharp,0.008) | rot(0,0,0) | move(0,0,0.017) | mat("wood", color=(0.15,0.08,0.055), roughness=.83)
+lining_0002 = box(0.15,0.213,0.018) | bevel(sharp,0.006) | rot(0,0,0) | move(0,0,0.037) | mat("canvas", color=(0.3,0.075,0.095), roughness=.83)
+ribbon_0003 = box(0.055,0.083,0.007) | bevel(sharp,0.001) | rot(0,0,0) | move(0,0.05,0.05) | mat("canvas", color=(0.48,0.22,0.25), roughness=.83)
+ribbon_trim_0004 = box(0.006,0.081,0.002) | rot(0,0,0) | move(-0.021,0.05,0.054) | mat("canvas", color=(0.71,0.66,0.56), roughness=.83)
+ribbon_trim_0005 = box(0.006,0.081,0.002) | rot(0,0,0) | move(0.021,0.05,0.054) | mat("canvas", color=(0.71,0.66,0.56), roughness=.83)
+loop_0006 = torus(0.01,0.003,segs=48) | move(0,0.006,0.051) | mat("brass", color=(0.55,0.39,0.15), roughness=.31)
+disc_0007 = cyl(0.04,0.011,axis=z,segs=48) | move(0,-0.039,0.0515) | mat("brass", color=(0.55,0.39,0.15), roughness=.31)
+rim_0008 = torus(0.034,0.003,segs=48) | move(0,-0.039,0.0575) | mat("brass", color=(0.55,0.39,0.15), roughness=.31)
+ornament_0009 = extrude2d([(0.024,-0.039),(0.009708,-0.031947),(0.007416,-0.016175),(-0.003708,-0.027587),(-0.019416,-0.024893),(-0.012,-0.039),(-0.019416,-0.053107),(-0.003708,-0.050413),(0.007416,-0.061825),(0.009708,-0.046053)],.0575,.0615) | mat("brass", color=(0.55,0.39,0.15), roughness=.31)

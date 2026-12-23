@@ -1,0 +1,8 @@
+# barang-miniatur-kapal-selam — dibuat oleh tools/forma/kit-whiskey-034.mjs; edit generatornya, bukan file ini.
+# Pion meja dekoratif untuk peta dan perbandingan jumlah; desain simbolik nonfungsional.
+# Meter, x lebar, y kedalaman (depan -Y), z atas. Bagian tersembunyi perkiraan artistik.
+body_0001 = sphere(1,segs=32) | scale(0.012,0.045,0.014) | move(0,0,0.016) | mat("paint", color=(0.77,0.77,0.72), roughness=0.82, metallic=0)
+deck_0002 = sphere(1,segs=24) | scale(0.009,0.038,0.005) | move(0,0,0.025) | mat("paint", color=(0.29,0.33,0.35), roughness=0.82, metallic=0)
+tower_0003 = box(0.014,0.018,0.015) | bevel(sharp,0.003) | move(0,0.002,0.035) | mat("paint", color=(0.77,0.77,0.72), roughness=0.82, metallic=0)
+mast_0004 = cyl(0.0016,0.013,axis=z,segs=16) | move(0,0.002,0.048) | mat("iron", color=(0.19,0.21,0.22), roughness=0.82, metallic=0.45)
+base_0005 = box(0.027,0.094,0.003) | bevel(sharp,0.001) | move(0,0,0.0015) | mat("oak", color=(0.32,0.18,0.09), roughness=0.82, metallic=0)

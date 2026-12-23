@@ -1,0 +1,9 @@
+gedung-bletchley-park
+barang-bilik-telepon-london
+barang-mesin-enigma
+barang-stopwatch-klasik
+barang-pensil-kayu
+barang-tumpuk-koran
+barang-lapak-koran-london
+perabot-meja-tes-1940
+barang-surat-bersegel

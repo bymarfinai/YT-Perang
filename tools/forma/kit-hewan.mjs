@@ -58,6 +58,7 @@ const MATA = M('glass', [.02, .02, .025], .05, .3);   // bola mata hitam mengila
    gelap berbulu rambut, kulit leher bawah kebiruan, paruh pendek lebar gelap, mata coklat kemerahan.
    Part: r_leher (leher + kepala; pivot pangkal leher → mematuk/menoleh), r_kakil / r_kakir (seluruh kaki; pivot pinggul).
    ===================================================================================================== */
+export { ruas, lengkung, sapu, helai, kurva };
 export const EMU_POROS = { leher: [0, 1.1, .33], kakil: [.12, .92, -.02], kakir: [-.12, .92, -.02] };
 function emu() {
   const L = [], rnd = acak(61);

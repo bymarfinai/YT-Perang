@@ -1,0 +1,15 @@
+# Lembar gaya — 022 Terowongan Berlin (Operation Gold)
+- **Gaya:** Sejarah 3D Sinematik (motion-format), seri Opa Jenderal · konsep "menggali rahasia yang sudah bocor": terowongan sadap baja yang sempit & hangat, Berlin musim dingin kelabu, ruang rekam, ruang rapat London, meja Opa; tanpa bendera/lambang/tanda negara
+- **Rasio:** 9:16, subtitle per kata (Schibsted Grotesk 800, kata kunci kuning tembaga #F0B860)
+- **Palet:**
+  - terowongan: lampu pijar #FFD6A0, besi #4E4A42, karat #6A4A32, papan #7A6248, merah ancaman #D03A24
+  - Berlin dingin: langit #5E6E80 → cakrawala #D8DAD6, tanah bersalju #8E907E, jalur perbatasan #B8AC94
+  - tembus-tanah: garis terowongan #F0A040, kabel #6AC8FF; malam gudang #060A14 + pintu #B07840
+  - ruang rekam/rapat/meja: pijar #FFE0B0, kotak pita #C8B48A, cap merah #B01E12
+- **Font:** judul Gloock, subtitle & label Schibsted Grotesk 800
+- **Aset Forma:** terowongan ×5 ruas (Ø 1,9 m, cincin flens + baut, papan, 3 kabel, lampu berkurung, lemari sambungan), gudang-radar (kubah + antena berputar), pagar-perbatasan ×30, fasad Eropa/Ceko ×23, truk-30, karung ×9, ruang-bunker + pemutar-pita ×4 + meja/kursi/rak/mesin tik, ruang-kantor-lebar + meja rapat + peta dinding, sofa, telepon
+- **Detail Three.js:** muka galian + gundukan + sekop + debu, siluet merah di ujung, denyut sinyal di kabel, senter kerucut + kilat kamera wartawan, menara jaga kayu ×2, jalan Timur + garis, poplar ×26, garis terowongan 450 m tumbuh menembus tanah, 3 kabel tembus, pintu gulung bercahaya + karung di pundak, 60 + 48 kotak pita (tumpukan bertambah), sorot lampu ke Blake, dua kamar + lubang dinding; meja: penampang Barat–perbatasan–Timur dengan garis terowongan menyala, map OPERASI GOLD (RAHASIA / BOCOR), foto G. BLAKE + kartu SUDAH TAHU, tumpukan pita + kartu ASLI, sekop mini
+- **Kamera:** sempit di dalam terowongan (fov 50–58), udara tinggi menyusuri jalur terowongan, rendah di dok malam, close-up wajah Blake
+- **Cahaya:** pijar hangat di bawah tanah & ruangan, siang mendung di Berlin, malam biru dengan pintu oranye
+- **Tanda tangan gerak:** garis bercahaya yang tumbuh menembus tanah (peta meja → udara Berlin)
+- **Beda dari 021:** bawah tanah & spionase darat, palet kelabu-tembaga, ruang sempit, banyak tokoh (operator, tentara, wartawan, perwira)

@@ -1,0 +1,10 @@
+# aset Forma di lembar uji benda 029–038 (motion/pustaka/uji-benda2.js)
+barang-medali-salib-hitam
+barang-medali-salib-perak
+barang-lembar-tts
+barang-tagihan
+barang-jeriken
+barang-korek-api
+tiang-bendera
+barang-rangka-sayap
+anjing-jaga

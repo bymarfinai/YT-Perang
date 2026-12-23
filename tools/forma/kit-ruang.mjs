@@ -153,6 +153,106 @@ back = box(1.9,0.22,0.5) | bevel(all,0.06) | move(0,0.32,0.62) | ${M('canvas', [
 arms = box(0.22,0.85,0.3) | bevel(all,0.05) | move(-0.85,0,0.55) | add(box(0.22,0.85,0.3) | bevel(all,0.05), at=[(1.7,0,0)]) | ${M('canvas', [.38, .18, .14], .9)}
 cush = box(0.85,0.7,0.12) | bevel(all,0.04) | move(-0.43,-0.05,0.48) | add(box(0.85,0.7,0.12) | bevel(all,0.04), at=[(0.86,0,0)]) | ${M('canvas', [.46, .22, .17], .9)}`,
 };
+// ---- perabot detail (Des 2026): menimpa versi kotak di atas. Detail bisa dihitung; tulisan/angka ditempel engine (FORMA_HIAS di motion/kit/forma.js),
+//      jadi posisi permukaan bertulisan (piringan telepon, tuts mesin tik, kertas, piringan radio, laci arsip) jangan digeser tanpa menyesuaikan FORMA_HIAS.
+const CREAM = M('plate', [.86, .82, .7], .45), RUBBER = M('rubber', [.03, .03, .03], .9), CHROME = M('chrome', [.7, .72, .74], .25, 1), FELT = M('felt', [.3, .3, .32], .95);
+const pos3 = a => `[${a.map(p => `(${p.map(f).join(',')})`).join(',')}]`;
+const P_DETAIL = {
+  // telepon meja 40-an: piringan 10 lubang (angka = stiker), penahan jari, garpu gagang 2, gagang berbentuk (corong dengar + bicara), kabel kain, pelat nomor depan
+  'telepon': [
+    `base = box(0.17,0.21,0.05) | bevel(all,0.014,segs=3) | move(0,0,0.03) | ${BLACK}`,
+    `foot = box(0.182,0.222,0.008) | bevel(vertical,0.016,segs=2) | move(0,0,0.004) | ${RUBBER}`,
+    `dial = cyl(0.05,0.01,segs=48) | cut(cyl(0.0088,0.03,segs=20,at=${pos3([...Array(10)].map((_, d) => { const a = (30 + d * 30) / 57.2958; return [.034 * Math.cos(a), -.034 * Math.sin(a), 0]; }))})) | move(0,-0.03,0.065) | ${BLACK}`,
+    `dialring = torus(0.051,0.0025,segs=48) | move(0,-0.03,0.07) | ${CHROME}`,
+    `dialstop = box(0.004,0.012,0.006) | rot(0,0,25) | move(0.042,-0.05,0.073) | ${CHROME}`,
+    `cradle = box(0.022,0.03,0.05,at=[(-0.068,0.05,0.075),(0.068,0.05,0.075)]) | cut(box(0.03,0.04,0.02,at=[(-0.068,0.05,0.098),(0.068,0.05,0.098)])) | ${BLACK}`,
+    `handle = cyl(0.012,0.15,axis=x,segs=20) | move(0,0.05,0.112) | ${BLACK}`,
+    `necks = cyl(0.013,0.032,segs=20) | rot(0,-35,0) | move(-0.082,0.05,0.1) | ${BLACK}`,
+    `necks2 = cyl(0.013,0.032,segs=20) | rot(0,35,0) | move(0.082,0.05,0.1) | ${BLACK}`,
+    `ear = revolve([(0.0,0.0),(0.03,0.0),(0.032,0.006),(0.026,0.024),(0.012,0.03),(0.0,0.03)],segs=36) | move(-0.1,0.05,0.062) | ${BLACK}`,
+    `mouth = revolve([(0.0,0.0),(0.028,0.0),(0.03,0.006),(0.024,0.022),(0.012,0.028),(0.0,0.028)],segs=36) | move(0.1,0.05,0.064) | ${BLACK}`,
+    `earholes = cyl(0.0022,0.004,segs=8,at=${pos3([[0, 0, 0], ...[...Array(6)].map((_, k) => [.012 * Math.cos(k * 1.047), .012 * Math.sin(k * 1.047), 0])])}) | move(-0.1,0.05,0.0615) | ${M('black', [.01, .01, .01], .8)}`,
+    `cord = tube([(0.0,0.105,0.02),(0.03,0.13,0.012),(0.07,0.15,0.008),(0.11,0.15,0.008),(0.14,0.13,0.01),(0.16,0.1,0.02),(0.165,0.075,0.04),(0.15,0.055,0.058),(0.122,0.05,0.07)], r=0.0035) | ${M('canvas', [.15, .12, .1], .9)}`,
+    `numplate = box(0.05,0.003,0.016) | bevel(vertical,0.002) | move(0,-0.106,0.028) | ${CREAM}`,
+    `numring = box(0.056,0.002,0.022) | cut(box(0.05,0.01,0.016)) | move(0,-0.1075,0.028) | ${CHROME}`].join('\n'),
+  // radio meja nisan (tombstone) 40-an: lengkung atas, kisi kain + 7 bilah kayu berukir, bingkai, piringan skala (angka = stiker), 3 kenop bergerigi, alas & kaki
+  'radio': [
+    `case = cyl(0.17,0.24,axis=y,segs=56,at=(0,0,0.28)) | add(box(0.34,0.24,0.26,at=(0,0,0.15))) | cut(cyl(0.125,0.03,axis=y,segs=48,at=(0,-0.12,0.31))) | ${OAK}`,
+    `plinth = box(0.37,0.26,0.022) | bevel(top_rim,0.008) | move(0,0,0.011) | ${OAK2}`,
+    `feet = box(0.05,0.05,0.008,at=[(-0.15,-0.1,-0.004),(0.15,-0.1,-0.004),(-0.15,0.1,-0.004),(0.15,0.1,-0.004)]) | ${RUBBER}`,
+    `cloth = cyl(0.126,0.004,axis=y,segs=48) | move(0,-0.104,0.31) | ${M('canvas', [.55, .46, .32], .95)}`,
+    `frets = box(0.014,0.024,0.3,at=${pos3([-.09, -.06, -.03, 0, .03, .06, .09].map(x => [x, -.112, .31]))}) | intersect(cyl(0.126,0.04,axis=y,segs=48,at=(0,-0.112,0.31))) | ${OAK2}`,
+    `fretarch = torus(0.126,0.007,segs=48) | rot(90,0,0) | move(0,-0.121,0.31) | ${OAK2}`,
+    `inlay = torus(0.163,0.003,segs=56) | rot(90,0,0) | intersect(box(0.4,0.02,0.2,at=(0,0,0.1))) | move(0,-0.121,0.28) | ${M('oak2', [.7, .55, .32], .5)}`,
+    `dialface = cyl(0.042,0.006,axis=y,segs=40) | move(0,-0.123,0.115) | ${CREAM}`,
+    `dialbezel = torus(0.045,0.004,segs=40) | rot(90,0,0) | move(0,-0.124,0.115) | ${BRASS}`,
+    `knobs = cyl(0.02,0.022,axis=y,segs=18,at=[(-0.11,-0.131,0.07),(0.11,-0.131,0.07),(0,-0.131,0.045)]) | ${BLACK}`,
+    `knobcaps = cyl(0.012,0.006,axis=y,segs=18,at=[(-0.11,-0.144,0.07),(0.11,-0.144,0.07),(0,-0.144,0.045)]) | ${BRASS}`].join('\n'),
+  // kursi kantor kayu: dudukan berlekuk, 4 kaki + 6 palang, 2 tiang punggung, sandaran atas melengkung, palang tengah, 3 bilah
+  'kursi': [
+    `seat = box(0.46,0.44,0.035) | bevel(all,0.012,segs=2) | move(0,0,0.455) | ${OAK}`,
+    `legs = cyl(0.018,0.44,segs=14,at=[(-0.2,-0.18,0.22),(0.2,-0.18,0.22)]) | add(box(0.034,0.034,0.94,at=[(-0.2,0.19,0.47),(0.2,0.19,0.47)])) | ${OAK}`,
+    `rungs = cyl(0.009,0.38,axis=x,segs=10,at=[(0,-0.18,0.16),(0,0.19,0.16),(0,0.005,0.12)]) | add(cyl(0.009,0.36,axis=y,segs=10,at=[(-0.2,0.005,0.2),(0.2,0.005,0.2)])) | ${OAK2}`,
+    `toprail = box(0.46,0.03,0.085) | bevel(all,0.01,segs=2) | move(0,0.2,0.89) | ${OAK}`,
+    `midrail = box(0.4,0.022,0.035) | move(0,0.195,0.57) | ${OAK}`,
+    `slats = box(0.05,0.014,0.27,at=[(-0.1,0.195,0.72),(0,0.195,0.72),(0.1,0.195,0.72)]) | ${OAK2}`,
+    `apron = box(0.42,0.02,0.05,at=[(0,-0.2,0.415),(0,0.18,0.415)]) | add(box(0.02,0.36,0.05,at=[(-0.21,0,0.415),(0.21,0,0.415)])) | ${OAK}`].join('\n'),
+  // lampu meja bankir: alas kuningan berundak, tiang, lengan, kap kaca hijau setengah silinder bertutup ujung, bohlam, rantai tarik 9 butir
+  'lampu-meja': [
+    `base = box(0.2,0.13,0.018) | bevel(all,0.006,segs=2) | move(0,0,0.009) | add(box(0.15,0.09,0.012) | bevel(top_rim,0.004) | move(0,0.0,0.024)) | ${BRASS}`,
+    `stem = cyl(0.008,0.25,segs=16) | move(0,0.03,0.155) | ${BRASS}`,
+    `arm = box(0.012,0.05,0.012) | move(0,0.008,0.28) | ${BRASS}`,
+    `shade = pipe(0.066,0.06,0.27,axis=x,segs=40) | intersect(box(0.3,0.2,0.1,at=(0,0,0.05))) | add(cyl(0.066,0.005,axis=x,segs=40,at=[(-0.135,0,0),(0.135,0,0)]) | intersect(box(0.3,0.2,0.1,at=(0,0,0.05)))) | rot(-14,0,0) | move(0,-0.02,0.272) | ${M('green', [.08, .32, .18], .15, .3)}`,
+    `bulb = sphere(0.022,segs=16) | move(0,-0.02,0.262) | ${M('skyglass', [1, .9, .7], .2)}`,
+    `chain = sphere(0.0028,segs=8,at=${pos3([...Array(9)].map((_, k) => [.06, -.062, .262 - k * .007]))}) | add(cyl(0.005,0.012,segs=10,at=(0.06,-0.062,0.196))) | ${BRASS}`].join('\n'),
+  // meja kantor: daun bertepi, 2 lemari laci (3 laci + pelat kunci), laci tengah, panel belakang, alas tendang, blotter berujung kulit, kertas (stiker ketikan)
+  'meja-kantor': [
+    `top = box(1.6,0.8,0.05) | bevel(sharp,0.015) | move(0,0,0.76) | ${OAK}`,
+    `edge = box(1.62,0.82,0.02) | bevel(all,0.008) | move(0,0,0.725) | ${OAK2}`,
+    `peds = box(0.45,0.72,0.66,at=[(-0.57,0,0.39),(0.57,0,0.39)]) | ${OAK}`,
+    `kick = box(0.43,0.7,0.06,at=[(-0.57,0.01,0.03),(0.57,0.01,0.03)]) | ${M('oak', [.2, .12, .07], .6)}`,
+    `drw = box(0.4,0.03,0.19,at=${pos3([-.57, .57].flatMap(x => [.6, .38, .16].map(z => [x, -.37, z + .02])))}) | bevel(vertical,0.006) | ${OAK2}`,
+    `drwc = box(0.6,0.03,0.07) | bevel(vertical,0.006) | move(0,-0.37,0.69) | ${OAK2}`,
+    `back = box(0.7,0.02,0.56) | move(0,0.36,0.44) | ${OAK}`,
+    `pulls = box(0.1,0.02,0.018,at=${pos3([...[-.57, .57].flatMap(x => [.6, .38, .16].map(z => [x, -.392, z + .05])), [0, -.392, .69]])}) | bevel(all,0.005) | ${BRASS}`,
+    `locks = cyl(0.009,0.006,axis=y,segs=16,at=${pos3([[-.57, -.388, .69], [.57, -.388, .69], [.15, -.388, .69]])}) | ${BRASS}`,
+    `blot = box(0.6,0.4,0.008) | move(0,-0.05,0.789) | ${M('felt', [.18, .32, .22], .9)}`,
+    `blotends = box(0.05,0.4,0.012,at=[(-0.3,-0.05,0.79),(0.3,-0.05,0.79)]) | ${M('rug', [.3, .14, .08], .6)}`,
+    `papers = box(0.22,0.3,0.03) | move(0.45,0.1,0.8) | ${M('paint', [.94, .92, .86], .8)}`].join('\n'),
+  // sofa chesterfield: lengan menggulung, 2 baris kancing (punggung 2 × 9, lengan 2 × 3), 2 bantal, kaki bubut
+  'sofa': [
+    `base = box(1.9,0.85,0.36) | bevel(all,0.05) | move(0,0,0.25) | ${M('canvas', [.42, .2, .16], .9)}`,
+    `back = box(1.9,0.22,0.5) | bevel(all,0.06) | move(0,0.32,0.62) | ${M('canvas', [.42, .2, .16], .9)}`,
+    `arms = box(0.22,0.85,0.3,at=[(-0.85,0,0.52),(0.85,0,0.52)]) | add(cyl(0.13,0.87,axis=y,segs=28,at=[(-0.87,0,0.66),(0.87,0,0.66)])) | ${M('canvas', [.38, .18, .14], .9)}`,
+    `cush = box(0.85,0.7,0.12,at=[(-0.43,-0.05,0.49),(0.43,-0.05,0.49)]) | bevel(all,0.04) | ${M('canvas', [.46, .22, .17], .9)}`,
+    `buttons = sphere(0.011,segs=8,at=${pos3([[.66, .7], [.82, .55]].flatMap(([z, dx], r) => [...Array(9)].map((_, i) => [-.8 + i * .2 + (r ? .1 : 0) * (i < 8 ? 1 : 0), .205, z])).concat([-1, 1].flatMap(s => [-.25, 0, .25].map(y => [s * .87, y, .8]))))}) | ${M('canvas', [.3, .14, .1], .8)}`,
+    `feet = cyl(0.035,0.07,segs=14,at=[(-0.85,-0.36,0.035),(0.85,-0.36,0.035),(-0.85,0.36,0.035),(0.85,0.36,0.035)]) | ${M('oak', [.2, .12, .07], .5)}`].join('\n'),
+  // mesin tik 40-an: 30 tuts bulat bertangkai (huruf = stiker), tuts spasi, keranjang 24 batang huruf, 2 gulungan pita, rol + 2 kenop, tuas balik, penjepit kertas, kertas (ketikan = stiker)
+  'mesin-tik': [
+    `body = box(0.42,0.32,0.12) | bevel(sharp,0.03) | move(0,0,0.06) | ${BLACK}`,
+    `deck = box(0.38,0.12,0.03) | bevel(sharp,0.01) | rot(-12,0,0) | move(0,-0.06,0.12) | ${BLACK}`,
+    `stems = cyl(0.0028,0.03,segs=8,at=${pos3([0, 1, 2].flatMap(r => [...Array(10)].map((_, i) => [-.15 + .033 * i + .01 * r, -.1 + .04 * r, .118 + .01 * r])))}) | ${CHROME}`,
+    `keys = cyl(0.0118,0.005,segs=20,at=${pos3([0, 1, 2].flatMap(r => [...Array(10)].map((_, i) => [-.15 + .033 * i + .01 * r, -.1 + .04 * r, .135 + .01 * r])))}) | ${M('paint', [.85, .85, .8], .5)}`,
+    `keyrims = torus(0.0122,0.0014,segs=20,at=${pos3([0, 1, 2].flatMap(r => [...Array(10)].map((_, i) => [-.15 + .033 * i + .01 * r, -.1 + .04 * r, .136 + .01 * r])))}) | ${CHROME}`,
+    `space = box(0.2,0.016,0.008) | bevel(all,0.003) | move(0,-0.135,0.122) | ${CHROME}`,
+    ...[...Array(24)].map((_, i) => { const a = -66 + i * 132 / 23; return `tb${i} = box(0.0022,0.05,0.0018) | move(0,0.025,0) | rot(28,0,${f(a)}) | move(0,0.03,0.128) | ${CHROME}`; }),
+    `basket = arc_tube(center=(0,0.03,0.128), rx=0.065, rz=0.03, start=-90, end=90, r=0.003) | rot(90,0,0) | ${CHROME}`,
+    `spools = cyl(0.03,0.012,segs=28,at=[(-0.165,0.1,0.126),(0.165,0.1,0.126)]) | ${CHROME}`,
+    `ribbon = cyl(0.02,0.008,segs=24,at=[(-0.165,0.1,0.134),(0.165,0.1,0.134)]) | ${M('black', [.06, .04, .04], .6)}`,
+    `roller = cyl(0.035,0.5,axis=x,segs=32) | move(0,0.12,0.16) | ${BLACK}`,
+    `knobs = cyl(0.026,0.03,axis=x,segs=20,at=[(-0.265,0.12,0.16),(0.265,0.12,0.16)]) | ${BLACK}`,
+    `rail = box(0.52,0.05,0.018) | move(0,0.13,0.125) | ${CHROME}`,
+    `bail = cyl(0.0025,0.26,axis=x,segs=8,at=(0,0.086,0.18)) | add(cyl(0.008,0.012,axis=x,segs=14,at=[(-0.06,0.086,0.18),(0.06,0.086,0.18)])) | ${CHROME}`,
+    `lever = tube([(-0.24,0.11,0.17),(-0.27,0.06,0.2),(-0.3,0.0,0.215)], r=0.005) | ${CHROME}`,
+    `paper = box(0.22,0.01,0.2) | move(0,0.14,0.27) | ${M('paint', [.95, .94, .9], .8)}`].join('\n'),
+};
+P_DETAIL['papan-tulis'] = P['papan-tulis'] + `\nchalk = cyl(0.0055,0.07,axis=x,segs=10,at=[(-0.6,-0.1,0.907),(-0.48,-0.11,0.907),(0.3,-0.1,0.907)]) | ${M('paint', [.95, .95, .92], .9)}
+eraser = box(0.13,0.05,0.025,at=(0.65,-0.09,0.91)) | ${OAK2}
+eraserfelt = box(0.13,0.05,0.012,at=(0.65,-0.09,0.892)) | ${FELT}`;
+P_DETAIL['arsip'] = P['arsip'] + `\nholders = box(0.098,0.005,0.047,at=${pos3([0, 1, 2, 3].map(k => [0, -.3215, .23 + .31 * k]))}) | cut(box(0.088,0.02,0.039,at=${pos3([0, 1, 2, 3].map(k => [0, -.3215, .23 + .31 * k]))})) | ${BRASS}
+latches = box(0.04,0.012,0.01,at=${pos3([0, 1, 2, 3].map(k => [0, -.342, .265 + .31 * k]))}) | ${BRASS}
+grooves = box(0.46,0.006,0.008,at=${pos3([0, 1, 2, 3].map(k => [0, -.3, .348 + .31 * k]))}) | ${BLACK}`;
+Object.assign(P, P_DETAIL);
 if (import.meta.url === `file://${process.argv[1]}`) {
   for (const [k, s] of Object.entries(ROOMS)) fs.writeFileSync(`${OUT}/ruang-${k}.forma`, `# Kit ruangan YT-Perang — "${k}" (dibuat oleh tools/forma/kit-ruang.mjs)\n` + room(s));
   for (const [k, s] of Object.entries(P)) fs.writeFileSync(`${OUT}/perabot-${k}.forma`, `# Perabot YT-Perang — "${k}" (dibuat oleh tools/forma/kit-ruang.mjs)\n` + s.split('\n').map(relAdds).join('\n') + '\n');

@@ -1,0 +1,14 @@
+kapal-kargo
+kapal-dazzle
+kapal-tambang
+kapal-selam
+kapal-roro
+kapal-patroli
+ekranoplan
+jet-hitam
+jet-siluman
+jet-intai
+jet-tanker
+pesawat-penumpang
+pesawat
+heli

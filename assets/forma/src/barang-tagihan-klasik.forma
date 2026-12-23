@@ -1,0 +1,5 @@
+# barang-tagihan-klasik — dibuat oleh tools/forma/kit-zanzibar-035.mjs; edit generatornya, bukan file ini.
+# Lembar tagihan fiktif untuk analogi narasi, bukan arsip. Tulisan melalui FORMA_HIAS.
+# Meter, x lebar, depan -Y, z atas. Dimensi dan sisi tersembunyi perkiraan artistik.
+paper_0001 = box(0.26,0.54,0.004) | bevel(sharp,0.0006) | move(0,0,0.002) | mat("paint", color=(0.87,0.8,0.65), roughness=0.82, metallic=0)
+paper_back_0002 = box(0.25,0.53,0.0014) | bevel(sharp,0.0004) | move(0.002,0.003,0.0007) | mat("paint", color=(0.87,0.8,0.65), roughness=0.82, metallic=0)

@@ -5,7 +5,7 @@ import sys,glob,re,json
 ep=sys.argv[1];cfg=json.loads(sys.argv[2])
 d=glob.glob(f'episodes/{ep}-*/')[0];s=open(d+'story.legacy.js').read()
 parts=re.split(r'^//@@(SET|STORY|SFX|UPDATE)$',s,flags=re.M);P={parts[i]:parts[i+1] for i in range(1,len(parts),2)}
-SET=f"""// {ep} — ported from the first-generation episode.html (tools/port-legacy.py + port-wrap.py), then restyled.
+SET=f"""// {ep} — ported from the first-generation episode.html (tools/arsip/port-legacy.py + port-wrap.py), then restyled.
 CINE={cfg['cine']};
 ENVOPT={cfg['env']};
 {cfg.get('ground','')}

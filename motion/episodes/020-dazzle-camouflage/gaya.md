@@ -1,0 +1,15 @@
+# Lembar gaya — 020 Dazzle Camouflage
+- **Gaya:** Sejarah 3D Sinematik (motion-format), seri Opa Jenderal · konsep "bikin bingung, bukan sembunyi": Atlantik utara 1917 (kelabu & cerah), studio pelukis laut, meja Opa; kapal GENERIK, tanpa bendera/lambang/tanda negara
+- **Rasio:** 9:16, subtitle per kata (Schibsted Grotesk 800, kata kunci kuning #F2D060)
+- **Palet:**
+  - laut cerah: langit #3C5A7E → cakrawala #C8D0D2, laut #16303A, puncak ombak #3E6E74, buih #E8ECEA
+  - laut kelabu: langit #323E4E → cakrawala #AEB6BA
+  - cat dazzle: hitam #1A1C22, putih #E8E6DE, biru #3A5A8A, abu #8A9098
+  - studio & meja: pijar #FFD6A0, kayu panel; kertas peta #D9C49A
+- **Font:** judul Gloock, subtitle & label Schibsted Grotesk 800
+- **Aset Forma:** kapal-dazzle (utama + armada 8), kapal-kargo kelabu, kapal-selam (periskop naik), periskop, torpedo, ruang-kantor-lebar + karpet, meja kantor, kursi, lemari buku ×2, lampu meja, sofa, jam dinding, peta dinding; mini di meja: kapal-kargo, kapal-dazzle ×3, kapal-selam ×4, torpedo
+- **Detail Three.js:** laut Gerstner + buih lambung, jejak periskop + percikan, jejak torpedo; kuda-kuda 3 kaki + kanvas lukisan dazzle + palet 5 warna, meja putar 24 tanda + model kelabu → dazzle, 3 kaleng cat, sketsa; meja: peta Kepulauan Inggris + 8 kapal tenggelam (X merah) + 3 kapal selam + tag ± 8 KAPAL, kuas + cipratan + 4 kaleng + 3 kartu pola (zig-zag, kotak, lengkung), skema serangan (garis lintasan, garis bidik merah, cincin titik bidik, bayangan kapal, torpedo mini), map LAPORAN DAZZLE cap BELUM PASTI + grafik + 2 tanda tanya, 3 patung zebra bergaris + singa bersurai
+- **Kamera:** rendah di samping lambung lalu mundur; dari belakang menara kapal selam; tinggi di atas laut kosong; pandangan lingkar periskop (bidik silang); dari udara ke armada
+- **Cahaya:** matahari di belakang kamera di laut cerah; mendung di laut kelabu; pijar hangat studio & meja
+- **Tanda tangan gerak:** pola belang yang membuat bentuk kapal "pecah" dilihat dari jauh (lukisan → model → periskop → zebra)
+- **Beda dari 019:** laut terbuka & kapal, bukan ruang tertutup; tema mengelabui mata, bukan menyadap telinga

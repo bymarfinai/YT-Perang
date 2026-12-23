@@ -1,0 +1,15 @@
+# Lembar gaya — 023 Project Stargate
+- **Gaya:** Sejarah 3D Sinematik (motion-format), seri Opa Jenderal · konsep "mata-mata yang melihat lewat pikiran": ruang sunyi berlampu meja, jendela pikiran bercahaya ungu di atas kepala, barak kayu tua di bawah hujan, ruang evaluasi yang dingin, meja Opa; tanpa bendera/lambang/tanda negara
+- **Rasio:** 9:16, subtitle per kata (Schibsted Grotesk 800, kata kunci ungu lembut #B89CF0)
+- **Palet:**
+  - ruang paranormal & meja: hitam #000000, pijar lampu meja #FFE2B6, kertas sketsa #E4DECE, grafit #28282C
+  - jendela pikiran: cincin ungu #B89CF0 + biru laut dalam, label #EEE6FF
+  - barak hujan: langit #363E4C → cakrawala #9AA0A4, kabut #666C72, kayu lapuk cokelat kelabu
+  - evaluasi/meja: map manila, cap merah TIDAK BERGUNA, tumpukan uang hijau pudar
+- **Font:** judul Gloock, subtitle & label Schibsted Grotesk 800
+- **Aset Forma:** ruang-kantor + meja-paranormal (lampu meja, map, pensil), karpet, lemari buku, arsip, jam dinding, papan tulis, ember, kapal selam (mini di jendela pikiran), fasad barak kayu, drum, ruang-kantor-12 + meja rapat + kursi
+- **Detail Three.js:** jendela pikiran bercincin dengan laut & kapal selam mini + titik-titik pikiran, amplop koordinat, 3 sketsa (menara · kapal · pegunungan) digores pensil, hujan 700 tetes + genangan, tetes bocor jatuh ke ember + riak, tumpukan laporan, cap turun meninggalkan TIDAK BERGUNA, grafik BERGUNA: 0; meja: kartu LAPORAN INTELIJEN, map STARGATE (RAHASIA → DITUTUP), 3 kartu TARGET + kapal selam mini, sketsa vs FOTO TARGET + MIRIP?, tumpukan uang ± $20 JUTA, bola kristal + kunci motor + kalender 1975→1995
+- **Kamera:** dekat & pelan di ruang sunyi, dari sisi meja ke wajah pemandang, eksterior barak rendah di bawah hujan, close-up cap
+- **Cahaya:** satu lampu meja hangat di ruang gelap, cahaya ungu dari jendela pikiran, siang mendung berhujan di barak
+- **Tanda tangan gerak:** jendela pikiran yang mengembang dari kepala lalu menampilkan target jauh
+- **Beda dari 022:** tanpa ruang bawah tanah, aksen ungu (bukan tembaga), cerita psikologis-satir, satu tokoh pemandang utama

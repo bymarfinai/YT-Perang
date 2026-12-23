@@ -1,0 +1,15 @@
+# Lembar gaya — 008 Kryptos
+- **Gaya:** Sejarah 3D Sinematik (motion-format), seri Opa Jenderal · konsep "sandi yang kalah oleh kertas": patung tembaga S berlubang huruf yang menyala, lalu kardus arsip berdebu
+- **Rasio:** 9:16, subtitle per kata (Schibsted Grotesk 800, kata kunci emas #F2B04C)
+- **Palet:**
+  - senja (hook): cakrawala #E8A070, matahari #FFB070, huruf menyala emas
+  - cerah (halaman markas): zenit #2E5E96, cakrawala #E2E0D2, tembaga #9A6238 + patina hijau
+  - malam (K5): zenit #04070F, huruf menyala putih-biru, K4 merah #FF5A3C
+  - ruang (arsip, lelang, studio): lampu pijar #FFD6A0 + neon lorong #C8D8E8
+- **Font:** judul Gloock, subtitle & label Schibsted Grotesk 800, sandi Courier New
+- **Aset Forma:** patung-sandi (16 pelat × 12 baris × 4 huruf berlubang + kayu membatu), ruang-arsip-besar + rak-besi ×39 + kardus/kardus-buka, meja-rapat, lampu-gantung, map-terbuka/rahasia, gedung-slab ×2 + gedung-kaca, ruang-aula + podium, ruang-kantor + perabot studio
+- **Detail Three.js:** 192 kartu cahaya di balik baris huruf (K1–K4 diwarnai per bagian), kolam air mancur granit, 4 lempeng granit berpelat tembaga Morse (4 baut), mawar kompas 16 mata + batu magnet, pohon & semak, bangku 5 bilah, bola kertas remuk ×36, kertas K4 disamarkan, lakban DISEGEL + label S/D 2075, layar LOT berisi 97 huruf K4, palu lelang + tangan juru, papan nomor penawar, TTS 13×13, meja guru mini dengan laci bergagang kuningan
+- **Kamera:** menyapu dekat permukaan huruf; tinggi menyamping agar lengkung S terbaca; dorong pelan ke kardus/kertas
+- **Cahaya:** huruf menyala dari belakang (cahaya hanya lewat lubang), pijar hangat di arsip, lampu lorong padam satu per satu saat disegel
+- **Tanda tangan gerak:** gelombang cahaya menyapu huruf dari kiri ke kanan
+- **Beda dari 001–007:** tanpa perang/kendaraan; objek tunggal (patung) sebagai tokoh utama; dunia dalam ruang (arsip, lelang) lebih banyak

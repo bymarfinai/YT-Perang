@@ -1,5 +1,7 @@
 # YT-Perang: 3D Motion Shorts (Sejarah Perang)
 
+> **Mulai di sini:** baca [`AGENTS.md`](AGENTS.md) (peta repo: branch utama, dua jalur produksi, alat yang dipakai, karakter wajib TOKOH_V2, status episode, aturan).
+
 Short animasi vertikal 9:16 bergaya *faceless reel*: karakter kartun 2D di dunia 3D bergaya lukisan, garis tinta, caption kuning per kata, narasi ElevenLabs, musik mars, dan SFX.
 Setiap episode adalah **satu file HTML** (Three.js) yang di-render **frame demi frame jadi MP4 1080×1920 30 fps**.
 

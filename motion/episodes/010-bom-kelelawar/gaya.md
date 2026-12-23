@@ -1,0 +1,14 @@
+# Lembar gaya — 010 Bom Kelelawar
+- **Gaya:** Sejarah 3D Sinematik (motion-format), seri Opa Jenderal · konsep "ide gila yang membakar rumah sendiri": kawanan kelelawar, bom api sekecil kapsul, pangkalan gurun yang terbakar
+- **Rasio:** 9:16, subtitle per kata (Schibsted Grotesk 800, kata kunci jingga #FFB060)
+- **Palet:**
+  - senja gurun (hook, gua, pangkalan terbakar): langit ungu #1E2444 → cakrawala jingga #EC8E4C, api jingga-putih, asap #2E2824
+  - sore gurun (uji, lepas): langit biru #2E5A8E, pasir #C8A070, tangki perak
+  - ruang (praktik dokter gigi, meja Opa): pijar hangat #FFC890
+- **Font:** judul Gloock, subtitle & label Schibsted Grotesk 800, surat tulisan tangan Gloock italic, map Courier New
+- **Aset Forma:** kelelawar (sayap berengsel + kapsul bom), kelelawar-tidur ×12, tabung-bom-kelelawar (2 cangkang berengsel, 26 baki), hangar, menara-kontrol, fasad-barak-kayu ×3, tangki-bbm ×2, truk-30, drum ×8, peti ×3, pesawat, ruang-kantor + meja/kursi/lampu/lemari/jam
+- **Detail Three.js:** kawanan 700 siluet kelelawar bersayap gerigi (spiral keluar gua), gua dari 9 bongkah lengkung + 14 batu + gundukan, 2 jaring (gelang + 12 tali + 3 cincin), kursi gigi (alas, tiang hidrolik, pedal, sandaran kepala, 2 lengan, pijakan, tempat ludah + gelas + keran, lampu 2 ruas, baki 6 alat), poster anatomi gigi, surat + amplop + pena + papan nama, meja kerja + baki lepas 21 sel berisi kelelawar tidur, peti pendingin (tutup berengsel, gagang, gerendel, palang gantungan, uap dingin), pagar kawat 27 tiang, 5 titik api + asap + percik; meja: kota kayu mini 12 rumah (genteng 12 jalur, bubungan, pintu, 2 jendela kisi) + api mini, 4 map berstempel, anjing mainan kayu (4 kaki, ekor 3 ruas, kalung + liontin) + sandal jepit
+- **Kamera:** rendah di depan barak menyala; ikut seekor kelelawar dari meja kerja ke kolong tangki; udara saat pangkalan terbakar
+- **Cahaya:** matahari senja menyerempet tebing gua; api oranye dari bawah tangki & barak; pijar meja Opa
+- **Tanda tangan gerak:** kawanan kelelawar berputar spiral naik
+- **Beda dari 009:** hewan sebagai "senjata"; api & asap jadi tokoh; kota mini di meja Opa terbakar dua kali (rencana & tes)

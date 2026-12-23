@@ -1,0 +1,14 @@
+# barang-papan-pengumuman-desa (dibuat oleh tools/forma/kit-sepakbola-029.mjs; edit generatornya, bukan file ini)
+# Papan pengumuman desa, dua kaki kayu, panel kosong dan bingkai; teks nanti sebagai hias.
+# Meter; depan -Y; ukuran, warna, sisi tersembunyi perkiraan.
+post_0001 = box(0.13,0.14,2) | rot(0,0,0) | move(-0.43,0,1) | mat("wood", color=(0.31,0.18,0.1), roughness=.84)
+foot_0002 = box(0.29,0.3,0.18) | rot(0,0,0) | move(-0.43,0,0.09) | mat("stone", color=(0.5,0.47,0.4), roughness=.84)
+post_0003 = box(0.13,0.14,2) | rot(0,0,0) | move(0.43,0,1) | mat("wood", color=(0.31,0.18,0.1), roughness=.84)
+foot_0004 = box(0.29,0.3,0.18) | rot(0,0,0) | move(0.43,0,0.09) | mat("stone", color=(0.5,0.47,0.4), roughness=.84)
+board_0005 = box(1.11,0.13,0.91) | bevel(sharp,0.03) | rot(0,0,0) | move(0,-0.02,1.48) | mat("wood", color=(0.31,0.18,0.1), roughness=.84)
+blank_paper_0006 = box(0.88,0.025,0.73) | bevel(sharp,0.015) | rot(0,0,0) | move(0,-0.1,1.48) | mat("canvas", color=(0.78,0.72,0.58), roughness=.84)
+frame_0007 = box(0.065,0.065,0.83) | rot(0,0,0) | move(-0.49,-0.12,1.48) | mat("trim", color=(0.2,0.24,0.2), roughness=.84)
+frame_0008 = box(0.065,0.065,0.83) | rot(0,0,0) | move(0.49,-0.12,1.48) | mat("trim", color=(0.2,0.24,0.2), roughness=.84)
+frame_0009 = box(1.05,0.065,0.065) | rot(0,0,0) | move(0,-0.12,1.08) | mat("trim", color=(0.2,0.24,0.2), roughness=.84)
+frame_0010 = box(1.05,0.065,0.065) | rot(0,0,0) | move(0,-0.12,1.88) | mat("trim", color=(0.2,0.24,0.2), roughness=.84)
+rear_brace_0011 = box(0.95,0.09,0.14) | rot(0,0,0) | move(0,0.1,1.48) | mat("wood", color=(0.31,0.18,0.1), roughness=.84)

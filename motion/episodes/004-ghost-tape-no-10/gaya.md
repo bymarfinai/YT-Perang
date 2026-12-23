@@ -1,0 +1,15 @@
+# Lembar gaya — 004 Ghost Tape No. 10
+- **Gaya:** Sejarah 3D Sinematik (motion-format), seri Opa Jenderal · konsep "cerita hantu sebagai senjata": hutan malam bercahaya bulan, gelombang suara pucat-hijau mengembang dari corong
+- **Rasio:** 9:16, subtitle per kata (Schibsted Grotesk 800, kata kunci hijau pucat #9EE8C0)
+- **Palet:**
+  - malam bulan: zenit #060C18, tengah #14223A, cakrawala #34465A, bulan #AFC4EA
+  - hutan siang: palet "rimba" LING (hijau lembap, kabut lembah)
+  - arwah: kabut malam #2C3E4A + hantu #BFF0DA (aditif)
+  - ruang rekam: lampu pijar hangat #FFC27A + nyala VU hijau
+- **Font:** judul Gloock, subtitle & label Schibsted Grotesk 800
+- **Aset Forma:** heli (6 corong), kapal-patroli (4 corong), pengeras-suara, pemutar-pita, kaset, ruang-bunker + perabot (meja, radio, lampu, peta dinding, rak), peti
+- **Detail Three.js:** LING.hutan (banir, palem, bambu, pakis, sungai), lampu sorot + kerucut cahaya, cincin gelombang suara, lubang terowongan bertutup kamuflase, berkas cahaya kanopi, arwah tembus pandang + kabut, TV tabung 60-an di meja, mikrofon studio
+- **Kamera:** rendah di atas sungai menengadah ke heli; turun dari kanopi ke lantai hutan; makro di gulungan pita
+- **Cahaya:** bulan biru dingin vs lampu pijar ruang rekam; sorot heli/kapal memotong kabut
+- **Tanda tangan gerak:** cincin suara mengembang pelan dari setiap sumber (heli, kapal, corong) dan menembus tokoh
+- **Beda dari 001–003:** malam dan hijau-biru dingin (bukan siang hangat), ruang interior, efek gelombang suara

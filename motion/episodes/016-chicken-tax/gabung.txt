@@ -1,0 +1,3 @@
+Ditroit => Detroit
+Teks => Tax
+Boltimor => Baltimore

@@ -1,0 +1,119 @@
+# Panduan aset 3D (Sculta/Forma) — seri Opa Jenderal
+
+Untuk siapa pun yang membuat aset di repo ini (Claude, GPT, manusia). Ikuti cara kerja ini persis.
+Contoh yang sudah benar: `tools/forma/kit-teater.mjs` + `motion/pustaka/uji-teater.js`.
+Berlaku untuk semua aset di semua episode, bukan untuk satu episode tertentu.
+
+## 1. Alat & jalur file (WAJIB)
+- Modeling pakai Sculta (npm `sculta-3d`, dulu Forma; sintaks sama). Programnya JANGAN di-commit.
+- Generator JavaScript: `tools/forma/kit-<nama>.mjs` → menulis `assets/forma/src/<kunci>.forma`
+  (header: "dibuat oleh tools/forma/kit-…; edit generatornya, bukan file ini").
+- Kompilasi lewat alat repo: `FORMA=<wrapper sculta> node tools/forma-build.mjs <kunci>` → `assets/forma/<kunci>.glb`.
+- Nama kunci pola pustaka bahasa Indonesia: `fasad-…`, `gedung-…`, `bioskop-…`, `barang-…`, `kapal-…`, `pesawat-…`.
+- Kode harus bisa dibaca & direvisi: satu fungsi/blok per aset, komentar per bagian, satu pernyataan per baris.
+  Jangan dipadatkan jadi baris panjang.
+- Mulai branch dari `main` terbaru (lihat `AGENTS.md` di root), satu branch per episode. Jangan menghapus atau mengubah file
+  milik branch/aset lain (termasuk `qa/` milik episode lain).
+
+## 2. Kontrak dengan engine (`motion/kit/forma.js`)
+- Koordinat Sculta: x = lebar, y = kedalaman, DEPAN di y negatif, z = atas, meter ukuran asli.
+  Di engine depan jadi +z, tapak di y = 0 (tidak melayang/tenggelam). Kapal: lunas di z = 0, catat draft.
+- Material dipilih dari NAMA: plaster, concrete, stone, brick, wood/oak/door/planks/siding, tiles/shingle,
+  canvas/sack/rope, paint/iron/zinc/trim/black, brass/chrome, rubber, glass, skyglass.
+- Warna linear. Patokan pustaka: stone ≈ .50, brick ≈ .31/.16/.10, plaster ≈ .66. Bandingkan dengan aset lama,
+  jangan menebak.
+- `glass` = jendela yang bisa menyala acak saat malam. `skyglass` = lampu.
+  skyglass hanya untuk lampu kecil (bohlam, strip, lampu dinding). Bidang besar skyglass terlihat seperti
+  lampu sorot putih; pakai glass gelap + bingkai.
+- Bagian bergerak/menyala: node `r_<id>_…` → `g.userData.parts[id]` (lamps, prop, radar, roda, daun0, …).
+  Pivot harus dicek: putar part-nya di uji dan pastikan berputar di sumbu yang benar.
+- Tulisan/poster/angka = lapisan hias, BUKAN geometri: `hias<Nama>(isi, o, rnd)` di `motion/kit/forma.js`,
+  daftarkan di `FORMA_HIAS['<kunci>']`, pakai `HIAS_TEX` + `hiasTeks` + `hiasStiker`. Koordinat engine: Sculta (x,y,z) → (x, z, −y).
+- Aksi (lampu nyala/padam, pintu buka) = fungsi pembantu kecil di forma.js (contoh `bioskopNyala(B, k)`, `bukaHangar(H, k)`).
+
+## 3. Standar detail "1:1"
+- Referensi foto dulu; tulis ciri yang TERLIHAT. Yang tidak terlihat ditandai "perkiraan" di header generator.
+- Bukaan dipotong (`cut`) dan menjorok: kaca mundur ±0,3 m di belakang kusen. Jendela: kusen, ambang, lintel, munting.
+  Pintu: kusen, daun, pegangan, anak tangga.
+- Lapisan arsitektur: plinth, string course/cornice/dentil, pilaster, coping, talang & pipa turun.
+- SEMUA SISI berisi, termasuk samping, belakang, atap. Tembok polos lebar = GAGAL.
+- Siluet menarik dari jauh: beda tinggi massa, elemen menonjol. Benda ikonik kecil yang bikin "hidup".
+- Tanpa logo, lambang, bendera, tanda negara. Merek generik.
+- Terbaca dari jarak ¾ (bidikan normal di video 9:16): batang/kisi/ornamen ≥ .06 m, pola rapat & saling
+  terhubung. Detail yang cuma kelihatan di close-up tidak dihitung.
+- Jangan pakai cetakan sama untuk semua gedung. Belakang & atap tiap aset harus beda: posisi/ukuran rumah
+  tangga, jumlah skylight, letak pintu bongkar muat, tangki air, papan reklame kosong, cerobong. Kalau dipajang
+  berderet tidak boleh kelihatan kembar.
+- Bentuk organik (hewan, ikan, tubuh) harus halus: banyak segmen/loft, bukan bersegi. Warna sesuai spesies
+  (gradasi punggung → perut, bintik, garis lateral).
+- Detail minimum per jenis:
+  - Gedung: semua yang di atas + puncak/atap setback tidak kosong.
+  - Kapal: railing, tangga, sekoci + davit, jendela anjungan, jangkar, tali tambat, ventilasi, garis air, baling-baling.
+  - Kapal selam: garis pelat, menara + jendela + periskop/antena, sirip selam, sirip ekor salib, baling-baling, lubang lambung.
+  - Pesawat: garis panel, kaca kokpit, jendela, nacelle + baling-baling detail, roda, antena.
+  - Alat/benda kecil: fungsinya harus kebaca dari bentuknya (pengait, pisau, tuas, engsel). Gumpalan abstrak = GAGAL.
+
+### 3a. Kendaraan & alat transportasi (mobil, truk, kereta, sepeda, gerobak, derek)
+Kendaraan paling gampang kelihatan "mainan balok". Aturan tambahannya:
+- **Proporsi dari angka nyata.** Tulis di header generator: panjang, lebar, tinggi, jarak sumbu roda, lebar jejak, diameter roda
+  (dari satu kendaraan nyata sejenis, tanpa menyebut merek). Roda yang kekecilan/kebesaran langsung merusak semuanya.
+- **Bodi melengkung, bukan kotak.** Pakai teknik `tools/forma/kit-kendaraan.mjs`: siluet SAMPING (banyak titik, kurva `cr`)
+  ∩ DENAH (`rrect`, sudut membulat) ∩ PENAMPANG (sisi miring ke dalam di atas pinggang). Kaca, pilar, atap, bemper dipotong dari
+  solid yang sama supaya ikut lekuk bodi. Kap, spatbor, dan atap mobil lama harus kelihatan membulat dari ¾.
+- **Roda = aset kecil sendiri:** ban (torus, karet) + pelek + naf + lubang/jari-jari + mur. Lengkung spatbor mengikuti roda dengan
+  celah. Roda yang bisa berputar dipisah jadi `r_<id>_*` (poros sumbu x), roda depan bisa belok kalau perlu.
+- **Bagian bawah tidak kosong:** rangka/sasis, gandar, per daun atau suspensi, knalpot, tangki. Dari ¾ rendah kolong kelihatan.
+- **Detail wajib mobil/truk:** gril berkisi (potong, bukan tempel), lampu depan (reflektor + kaca `skyglass` kalau harus nyala) dan
+  lampu belakang, bemper, garis pintu + gagang + engsel, kaca spion, wiper, kaca menjorok dengan bingkai, pijakan kaki,
+  ban serep/kap mesin bergaris untuk mobil lama. Interior minimal: jok, setir, dasbor (kelihatan lewat kaca).
+- **Detail wajib kereta api:** ketel + gelang + kubah uap/pasir + cerobong + lampu, kabin berjendela, roda penggerak berjari-jari +
+  pemberat, **batang penggerak & batang kopel** (part terpisah kalau roda berputar), silinder uap + katup, pipa & pegangan sepanjang
+  ketel, tangga, penyangga (buffer) + kait, bogi + kotak gandar + per. Gerbong: rangka bawah, tiang, rem tangan, sambungan.
+  Rel: profil rel, bantalan, pelat + paku, balas.
+- **Detail wajib derek/alat berat:** rangka kisi (batang diagonal, bukan balok pejal), kabin, katrol + tali + kait, roda/rel,
+  tangga + pagar, pemberat.
+- **Sepeda/kendaraan ringan:** rangka pipa bulat, jari-jari, rantai + gir + pedal, rem, sadel berpegas, lampu, spatbor, standar.
+- **Kontrak part:** roda `r_fl/r_fr/r_rl/r_rr` (atau `r_roda<n>`), pintu `r_pintu_<sisi>`, bagian gerak lain bernama jelas. Tulis
+  di header: nama part, sumbu putar, arah positif, batas aman (supaya tidak menembus bodi), dan poros kalau bukan di tengah.
+- **Cek khusus:** potret samping murni (proporsi), ¾ depan, ¾ belakang, ¾ rendah (kolong + roda), dan satu potret roda diputar /
+  pintu dibuka kalau ada part gerak. Taruh di samping `truk-30` atau tokoh seri untuk cek skala.
+- **Contoh jadi yang bisa ditiru:** `tools/forma/kit-kereta.mjs` (`sedan-30`, `lokomotif-uap`, `tender-uap`, `derek-gantri`) dan
+  `tools/forma/kit-darat.mjs` (`truk-30`, `pikap`, `van`). Helper siap pakai dari kit-darat: `bodi` (siluet ∩ denah ∩ penampang),
+  `tembusX/tembusY` (lubang jendela), `spakbor`, `rodaJari`, `lampuBulat`, `seamV/seamH` (garis pintu).
+- **Rangka kisi** (derek, menara, jembatan): tali atas/bawah dari `box`, tegak dari `box`, diagonal dari `tube([...], r=)`. Batang
+  ≥ .04 m supaya kebaca dari jauh. Jangan ganti kisi dengan balok pejal.
+- **Mekanisme yang saling terhubung** (batang roda lokomotif, engkol, piston): bagian gerak jadi part terpisah DAN sediakan satu
+  fungsi penggerak di `motion/kit/forma.js` (contoh `lokoJalan(B, sudut)`) supaya semua part bergerak serempak dan tetap
+  tersambung. Part tanpa fungsi penggerak = setengah jadi. Simpan posisi awal part sekali, lalu hitung dari sudut — jangan menumpuk.
+- **Pose diam harus masuk akal:** pin engkol di bawah, pintu tertutup, kait tergantung lurus. Tulis pose diam itu di header.
+- **Kamera uji layar tegak 9:16:** lebar pandang cuma ±40% dari jarak kamera. Mobil 4,5 m butuh kamera ±9–11 m; kalau terlalu
+  dekat aset terpotong dan kelihatan "raksasa". Aset > 12 m: perkecil AKTORNYA di lembar uji (`s: .3`, tulis di judul potret),
+  asetnya tetap 1:1.
+- **Matahari studio datang dari arah −x, −z.** Untuk potret depan yang terang, putar aset 180° dan taruh kamera di sisi −x, −z.
+- **Senjata & benda militer:** kalau tidak bisa dibuat detail, JANGAN ganti dengan balok/siluet. Tulis di catatan episode bahwa
+  aset itu dilewati, supaya dikerjakan lewat `tools/forma/kit-artileri.mjs`.
+
+## 4. Cek sebelum diserahkan
+- Kompilasi `--strict` tanpa error; src harus sama persis dengan hasil generator.
+- Uji di engine ASLI (`motion/kit/forma.js`: `formaAktor` + `formaSiap`), bukan lighting buatan sendiri. Kalau tersedia, pakai
+  lembar uji repo: `motion/pustaka/glb-<nama>.txt` + `uji-<nama>.js` (contoh `uji-teater.js`).
+- Palet `siang` di uji: matahari dari BELAKANG, jadi ¾ depan kena bayangan. Wajib sudut: ¾ depan, ¾ belakang,
+  atap, senja (lampu nyala & padam kalau ada), plus 1–2 close-up. Kamera close-up diarahkan ke koordinat bagian yang
+  dimaksud (hitung dari generator), bukan ditebak.
+- Lihat sendiri tiap potret: objek kepotong, bidang polos, silau, tulisan tak terbaca, melayang/tembus, kembar.
+- Baris di `motion/SERAH-TERIMA.md` §7, status "menunggu Gerbang 1".
+- Semua catatan aset satu episode di **satu folder** `qa/eps<NNN>/` (lihat `qa/README.md`):
+  `ASET-<NNN>.md` (referensi foto + inventaris), `QA-TEKNIS.md` (strict/loader), `PREVIEW.md` (gambar preview),
+  `REVISI.md` (catatan review). Jangan menaruh catatan episode di `tools/forma/` atau langsung di `qa/`.
+
+## 5. Aturan repo
+- Commit + push di branch sendiri. Jangan merge, jangan PR kecuali diminta.
+- Jangan commit binary Sculta/Forma, API key, data pribadi. Jangan ubah efek layar (bloom, grain, vignette, tilt-shift).
+- Laporan akhir: detail yang ditambahkan, mana dari foto vs perkiraan, daftar sudut yang dipotret.
+
+## 6. Review & revisi
+- Panduan ini berlaku untuk SEMUA aset di SEMUA episode. Catatan revisi khusus satu episode tidak ditulis di sini,
+  tapi di catatan review episode itu (mis. `qa/eps<NNN>/…/REVISI.md` di branch asetnya).
+- Setiap aset dirender ulang di pipeline asli oleh reviewer sebelum Gerbang 1. Aset yang sudah dinilai bagus jangan diubah
+  saat mengerjakan revisi aset lain.
+- Kalau satu kesalahan muncul di lebih dari satu aset, tambahkan aturannya ke §2–§4 supaya tidak terulang.

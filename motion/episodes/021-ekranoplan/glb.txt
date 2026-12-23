@@ -1,0 +1,12 @@
+ekranoplan
+pesawat-penumpang
+derek-pelabuhan
+gudang-radar
+ruang-kantor-lebar
+perabot-karpet
+perabot-meja-kantor
+perabot-kursi
+perabot-lemari-buku
+perabot-lampu-meja
+perabot-jam-dinding
+perabot-papan-tulis

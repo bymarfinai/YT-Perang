@@ -1,0 +1,11 @@
+# barang-papan-banding-sepakbola — dibuat oleh tools/forma/kit-zanzibar-035.mjs; edit generatornya, bukan file ini.
+# Miniatur lapangan analogi durasi, dua balok grafis tanpa merek. Part bar0/bar1 skala Y, poros dasar.
+# Meter, x lebar, depan -Y, z atas. Dimensi dan sisi tersembunyi perkiraan artistik.
+base_0001 = box(0.64,0.44,0.026) | bevel(sharp,0.007) | move(0,0,0.013) | mat("oak", color=(0.31,0.16,0.07), roughness=0.82, metallic=0)
+field_0002 = box(0.6,0.4,0.008) | bevel(sharp,0.003) | move(0,0,0.03) | mat("paint", color=(0.15,0.34,0.095), roughness=0.82, metallic=0)
+rim_0003 = box(0.014,0.39,0.012) | move(-0.297,0,0.037) | mat("oak", color=(0.31,0.16,0.07), roughness=0.82, metallic=0)
+rim_0004 = box(0.014,0.39,0.012) | move(0.297,0,0.037) | mat("oak", color=(0.31,0.16,0.07), roughness=0.82, metallic=0)
+rim_0005 = box(0.59,0.014,0.012) | move(0,-0.195,0.037) | mat("oak", color=(0.31,0.16,0.07), roughness=0.82, metallic=0)
+rim_0006 = box(0.59,0.014,0.012) | move(0,0.195,0.037) | mat("oak", color=(0.31,0.16,0.07), roughness=0.82, metallic=0)
+r_bar0_column_0007 = box(0.06,0.06,0.45) | bevel(sharp,0.004) | move(-0.12,0,0.259) | mat("paint", color=(0.065,0.18,0.48), roughness=0.82, metallic=0)
+r_bar1_column_0008 = box(0.06,0.06,0.38) | bevel(sharp,0.004) | move(0.12,0,0.224) | mat("paint", color=(0.53,0.065,0.045), roughness=0.82, metallic=0)

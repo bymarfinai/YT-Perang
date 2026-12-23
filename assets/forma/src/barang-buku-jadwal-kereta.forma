@@ -1,0 +1,17 @@
+# barang-buku-jadwal-kereta (dibuat oleh tools/forma/kit-lisbon-031.mjs; edit generatornya, bukan file ini)
+# Buku jadwal kereta terbuka, dua halaman kertas dan lipatan tengah; tanpa jadwal atau teks aktual.
+# Meter, depan -Y; ukuran, warna, sisi tersembunyi perkiraan.
+cover_0001 = box(0.302,0.228,0.006) | bevel(sharp,0.002) | rot(0,0,0) | move(0,0,0.003) | mat("canvas", color=(0.35,0.15,0.1), roughness=.83)
+paper_stack_0002 = box(0.139,0.215,0.012) | bevel(sharp,0.001) | rot(0,-3,0) | move(-0.071,0,0.01) | mat("plaster", color=(0.77,0.71,0.57), roughness=.83)
+page_0003 = box(0.139,0.216,0.003) | bevel(sharp,0.001) | rot(0,-3,0) | move(-0.071,0,0.018) | mat("plaster", color=(0.8,0.75,0.62), roughness=.83)
+edge_0004 = box(0.001,0.209,0.001) | rot(0,0,0) | move(-0.14,0,0.006) | mat("wood", color=(0.58,0.51,0.4), roughness=.83)
+edge_0005 = box(0.001,0.209,0.001) | rot(0,0,0) | move(-0.14,0,0.009) | mat("wood", color=(0.58,0.51,0.4), roughness=.83)
+edge_0006 = box(0.001,0.209,0.001) | rot(0,0,0) | move(-0.14,0,0.012) | mat("wood", color=(0.58,0.51,0.4), roughness=.83)
+edge_0007 = box(0.001,0.209,0.001) | rot(0,0,0) | move(-0.14,0,0.015) | mat("wood", color=(0.58,0.51,0.4), roughness=.83)
+paper_stack_0008 = box(0.139,0.215,0.012) | bevel(sharp,0.001) | rot(0,3,0) | move(0.071,0,0.01) | mat("plaster", color=(0.77,0.71,0.57), roughness=.83)
+page_0009 = box(0.139,0.216,0.003) | bevel(sharp,0.001) | rot(0,3,0) | move(0.071,0,0.018) | mat("plaster", color=(0.8,0.75,0.62), roughness=.83)
+edge_0010 = box(0.001,0.209,0.001) | rot(0,0,0) | move(0.14,0,0.006) | mat("wood", color=(0.58,0.51,0.4), roughness=.83)
+edge_0011 = box(0.001,0.209,0.001) | rot(0,0,0) | move(0.14,0,0.009) | mat("wood", color=(0.58,0.51,0.4), roughness=.83)
+edge_0012 = box(0.001,0.209,0.001) | rot(0,0,0) | move(0.14,0,0.012) | mat("wood", color=(0.58,0.51,0.4), roughness=.83)
+edge_0013 = box(0.001,0.209,0.001) | rot(0,0,0) | move(0.14,0,0.015) | mat("wood", color=(0.58,0.51,0.4), roughness=.83)
+fold_0014 = box(0.218,0.002,0.002) | rot(0,0,90) | move(0,0,0.016) | mat("wood", color=(0.52,0.46,0.35), roughness=.83)

@@ -1,0 +1,14 @@
+kapal-dazzle
+kapal-kargo
+kapal-selam
+periskop
+torpedo
+ruang-kantor-lebar
+perabot-karpet
+perabot-meja-kantor
+perabot-kursi
+perabot-lemari-buku
+perabot-lampu-meja
+perabot-sofa
+perabot-jam-dinding
+perabot-peta-dinding

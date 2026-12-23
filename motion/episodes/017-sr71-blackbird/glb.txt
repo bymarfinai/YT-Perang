@@ -1,0 +1,6 @@
+jet-hitam
+jet-tanker
+hangar
+menara-kontrol
+tangki-bbm
+truk

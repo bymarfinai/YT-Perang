@@ -1,0 +1,6 @@
+# aset Forma di lembar uji armada (motion/pustaka/uji-armada.js)
+kapal-perang-1896
+kapal-selam-whiskey
+jet-ekor-t
+tangga-pesawat
+motor-mini

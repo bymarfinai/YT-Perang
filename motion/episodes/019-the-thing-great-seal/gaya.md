@@ -1,0 +1,14 @@
+# Lembar gaya — 019 The Thing (Great Seal)
+- **Gaya:** Sejarah 3D Sinematik (motion-format), seri Opa Jenderal · konsep "hadiah yang mendengar": jalan Moskow 1945 (siang & malam), aula sambutan, ruang kerja dubes; ukiran perisai elang GENERIK, tanpa lambang/tanda negara asli
+- **Rasio:** 9:16, subtitle per kata (Schibsted Grotesk 800, kata kunci tembaga #E0A070)
+- **Palet:**
+  - jalan siang: fasad abu-krem #C8C2B4, langit pucat #D8DCE0; malam: biru tua #1A2230 + lampu jalan #FFC880
+  - ruang dubes: dinding krem #E6DCC8, panel kayu #8A5E3A, pijar #FFD6A0
+  - sinar-X: biru #2A6AA0 tembus pandang; gelombang radio: cincin biru muda #8AC8F0
+- **Font:** judul Gloock, subtitle & label Schibsted Grotesk 800
+- **Aset Forma:** fasad-eropa, fasad-eropa2, gedung-prewar, truk-30 (+ antena piring), ruang-aula + lampu gantung, ukiran-elang, alat-sadap, ruang-kantor-lebar + karpet, meja kantor, kursi, lemari buku, lampu meja, sofa, telepon, jam dinding
+- **Detail Three.js:** 4 lampu jalan, jendela kediaman menyala, cincin gelombang pergi & pantul; buket bunga; detektor dengan jarum; peti peralatan; meja Opa: ukiran sinar-X + alat sadap bercahaya, baterai & kabel dicoret, garis waktu 1945–1952 + 4 bidak, kartu e-money + pembaca + gelombang, sorot "THE THING"
+- **Kamera:** turun dari jalan ke jendela kediaman; dari belakang barisan pelajar ke dubes; dekat ukiran di dinding; dekat petugas & peralatan
+- **Cahaya:** siang pucat Moskow; malam biru + pijar jalan; pijar hangat ruang dubes; biru dingin sinar-X
+- **Tanda tangan gerak:** ukiran berubah tembus (sinar-X) memperlihatkan alat sadap di dalamnya
+- **Beda dari 018:** kota & ruang dalam, bukan laut; benda kecil di tangan, bukan kapal raksasa

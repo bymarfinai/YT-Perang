@@ -1,0 +1,14 @@
+# Lembar gaya — 009 F-117 Nighthawk
+- **Gaya:** Sejarah 3D Sinematik (motion-format), seri Opa Jenderal · konsep "pesawat dari bidang datar": jet bersegi yang memantulkan berkas radar ke arah lain, lalu ketahuan saat pintu bom terbuka
+- **Rasio:** 9:16, subtitle per kata (Schibsted Grotesk 800, kata kunci emas #F2B04C)
+- **Palet:**
+  - senja gurun (hook, Lockheed, uji terbang): cakrawala jingga, pasir #C8A070, jet hitam bersegi dengan garis tepi menyala biru
+  - malam Serbia: zenit #060C1C, cakrawala #34445E, rudal putih-hijau, api jingga, parasut jingga-putih
+  - ruang (lab komputer 70-an): pijar #FFD6A0, lampu panel berkedip merah/hijau
+- **Font:** judul Gloock, subtitle & label Schibsted Grotesk 800, rumus Courier New
+- **Aset Forma:** jet-siluman (×3, pintu bom berengsel), hangar, menara-kontrol, gudang-radar, ruang-lab + papan-tulis + meja-lab, pemutar-pita ×4, truk (radar Serbia)
+- **Detail Three.js:** 12 pasang berkas radar (biru datang, jingga memantul), garis tepi segi jet menyala, piringan radar parabola berputar, 4 lemari komputer × 24 lampu + gulungan pita berputar, printer + kertas lipat, papan rumus, peluncur rudal 2 tahap dengan rel, cincin radar, ledakan + asap + parasut 24 panel dengan 16 tali, lampu sorot kerja, cetak biru + berlian mini + layar radar CRT dengan sapuan & kelereng, lemari petak umpet dengan pintu & semburan bersin
+- **Kamera:** menyapu rendah di bawah sayap; tampak atas untuk bidang-bidang datar; kejar dari belakang saat terbang
+- **Cahaya:** matahari senja menyerempet panel jet; malam Serbia diterangi api dan lampu sorot
+- **Tanda tangan gerak:** berkas radar biru masuk lalu memantul jingga menjauh dari penerima
+- **Beda dari 008:** kembali ke pesawat & langit; satu tokoh mesin (jet) dengan pantulan berkas sebagai bahasa visual; malam perang pertama sejak 006

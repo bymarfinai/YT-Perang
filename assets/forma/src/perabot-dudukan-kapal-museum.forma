@@ -1,0 +1,23 @@
+# perabot-dudukan-kapal-museum — dibuat oleh tools/forma/kit-vasa-033.mjs; edit generatornya, bukan file ini.
+# Dudukan visual generik berdasarkan foto museum, bukan rancangan beban nyata.
+# Meter, x lebar, y panjang (haluan -Y), z atas. Detail tersembunyi dan ukuran rinci perkiraan artistik.
+base_0001 = box(9.6,2.8,0.32) | bevel(sharp,0.04) | move(0,0,0.16) | mat("concrete", color=(0.4,0.38,0.34), roughness=0.82, metallic=0)
+foot_0002 = box(1.2,2.45,0.18) | bevel(sharp,0.025) | move(-3.75,0,0.41) | mat("iron", color=(0.18,0.19,0.19), roughness=0.82, metallic=0.45)
+diagonal_0003 = box(2.78438,0.38,0.38) | rot(0,-57.883277,0) | move(-3.025,0,1.645) | mat("iron", color=(0.18,0.19,0.19), roughness=0.82, metallic=0.45)
+rear_brace_0004 = box(2.96156,0.24,0.24) | rot(0,-51.82942,-36.679757) | move(-3.025,0.54,1.65) | mat("iron", color=(0.18,0.19,0.19), roughness=0.82, metallic=0.45)
+front_brace_0005 = box(2.96156,0.24,0.24) | rot(0,-51.82942,36.679757) | move(-3.025,-0.54,1.65) | mat("iron", color=(0.18,0.19,0.19), roughness=0.82, metallic=0.45)
+pad_0006 = box(0.85,1.35,0.3) | bevel(sharp,0.045) | move(-2.25,0,2.89) | mat("wood", color=(0.19,0.09,0.041), roughness=0.82, metallic=0)
+bolt_0007 = cyl(0.09,0.08,axis=z,segs=16) | move(-3.35,-0.9,0.54) | mat("iron", color=(0.18,0.19,0.19), roughness=0.82, metallic=0.45)
+bolt_0008 = cyl(0.09,0.08,axis=z,segs=16) | move(-4.15,-0.9,0.54) | mat("iron", color=(0.18,0.19,0.19), roughness=0.82, metallic=0.45)
+bolt_0009 = cyl(0.09,0.08,axis=z,segs=16) | move(-3.35,0.9,0.54) | mat("iron", color=(0.18,0.19,0.19), roughness=0.82, metallic=0.45)
+bolt_0010 = cyl(0.09,0.08,axis=z,segs=16) | move(-4.15,0.9,0.54) | mat("iron", color=(0.18,0.19,0.19), roughness=0.82, metallic=0.45)
+foot_0011 = box(1.2,2.45,0.18) | bevel(sharp,0.025) | move(3.75,0,0.41) | mat("iron", color=(0.18,0.19,0.19), roughness=0.82, metallic=0.45)
+diagonal_0012 = box(2.78438,0.38,0.38) | rot(0,-57.883277,180) | move(3.025,0,1.645) | mat("iron", color=(0.18,0.19,0.19), roughness=0.82, metallic=0.45)
+rear_brace_0013 = box(2.96156,0.24,0.24) | rot(0,-51.82942,-143.320243) | move(3.025,0.54,1.65) | mat("iron", color=(0.18,0.19,0.19), roughness=0.82, metallic=0.45)
+front_brace_0014 = box(2.96156,0.24,0.24) | rot(0,-51.82942,143.320243) | move(3.025,-0.54,1.65) | mat("iron", color=(0.18,0.19,0.19), roughness=0.82, metallic=0.45)
+pad_0015 = box(0.85,1.35,0.3) | bevel(sharp,0.045) | move(2.25,0,2.89) | mat("wood", color=(0.19,0.09,0.041), roughness=0.82, metallic=0)
+bolt_0016 = cyl(0.09,0.08,axis=z,segs=16) | move(3.35,-0.9,0.54) | mat("iron", color=(0.18,0.19,0.19), roughness=0.82, metallic=0.45)
+bolt_0017 = cyl(0.09,0.08,axis=z,segs=16) | move(4.15,-0.9,0.54) | mat("iron", color=(0.18,0.19,0.19), roughness=0.82, metallic=0.45)
+bolt_0018 = cyl(0.09,0.08,axis=z,segs=16) | move(3.35,0.9,0.54) | mat("iron", color=(0.18,0.19,0.19), roughness=0.82, metallic=0.45)
+bolt_0019 = cyl(0.09,0.08,axis=z,segs=16) | move(4.15,0.9,0.54) | mat("iron", color=(0.18,0.19,0.19), roughness=0.82, metallic=0.45)
+tie_0020 = box(7.5,0.45,0.27) | move(0,0,0.46) | mat("iron", color=(0.18,0.19,0.19), roughness=0.82, metallic=0.45)

@@ -1,0 +1,16 @@
+kapal-tambang
+capit
+kapal-selam
+kapal-kargo
+ruang-kantor
+ruang-aula-pers
+perabot-meja-kantor
+perabot-kursi
+perabot-lampu-meja
+perabot-telepon
+perabot-lemari-buku
+perabot-arsip
+perabot-peta-dinding
+perabot-podium
+perabot-jam-dinding
+map-rahasia
