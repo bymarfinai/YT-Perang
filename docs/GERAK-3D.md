@@ -55,7 +55,7 @@ const R = GL.rig(THREE, M, { tinggi: V.tinggi }); V.pasang(R, peta);            
 - Tanpa lambang, pangkat, atau bendera di seragam.
 
 ## Banyak orang dari laci komponen
-`engine/orang-tripo.js` (`YTOrangTripo`, muat **sesudah** `ragam-tripo.js`) menambah laci komponen ke resep di atas dan 20 tokoh siap pakai (pejabat, perwira, petani, profesor, nelayan, turis, dst.; daftar: `YTOrangTripo.TOKOH`). Tanpa kredit Tripo. Masih pratinjau, belum dipasang ke episode mana pun.
+`engine/orang-tripo.js` (`YTOrangTripo`, muat **sesudah** `ragam-tripo.js`) menambah laci komponen ke resep di atas dan 20 tokoh siap pakai (pejabat, perwira, petani, profesor, nelayan, turis, dst.; daftar: `YTOrangTripo.TOKOH`). Tanpa kredit Tripo. **Stok karakter seri, disetujui user 23 Des 2026**: tampilannya jangan diubah tanpa izin; orang baru ditambah sebagai resep baru. Belum dipasang ke episode mana pun.
 - Laci (`YTOrangTripo.LACI`): 13 rambut, 15 topi, 3 janggut, 4 kumis, 3 kacamata, 5 potongan baju (termasuk seragam), 3 panjang lengan, 5 pola. Ditambah bentuk kepala, hidung, mata, alis, badan, tinggi, dan semua warna. Isi resep lengkap: komentar di atas berkas.
 - Beda muka saja tidak cukup: dari jauh orang dikenali dari **siluet** (rambut, topi, badan) dan **warna baju**. Tokoh yang tampil bersama harus beda di dua hal itu dulu, baru mukanya.
 - Tokoh baru = satu resep di `TOKOH`; `kantong: false` sudah bawaan. Resep hasil halaman pabrik (tombol Salin resep) bisa ditempel langsung.
