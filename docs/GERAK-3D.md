@@ -42,6 +42,9 @@ const AL = GL.alihkan(R, GL.sumber(THREE, rangkaTripo));
 // AL.sama → klip bisa dipakai langsung; kalau tidak: AL.klip(tulang, n, (frame, i) => [x,y,z,w], pinggul)
 ```
 
+## Gambar acuan untuk Tripo
+Tokoh yang butuh model sendiri dibuatkan acuannya dulu dari cetakan, supaya proporsi, tangan, dan sepatunya satu gaya. Contoh: `node tools/tripo/acuan-opa.cjs <folder>` (Opa Jenderal, empat sisi, latar putih). Gambar `polos-*` untuk Tripo: muka kosong, tanpa kacamata, kumis, lencana, dan teropong; semua itu dipasang sendiri setelah modelnya jadi. Tunjukkan `muka-*` ke user dan minta izin kredit sebelum mengirim.
+
 ## Variasi tokoh dari cetakan (tanpa Tripo)
 `engine/ragam-tripo.js` (`YTRagamTripo`) mengubah infantri cetakan jadi orang lain. Rangka, gerak, dan muka tetap; yang berubah warna pakaian dan kulit, rambut, kumis, topi (`helm`, `peci`, `piring`, `baret`), ransel, kantong, dan lebar badan. Resep yang ada: `pejuang`, `inggris`, `baret`.
 ```js
