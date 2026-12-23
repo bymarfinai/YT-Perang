@@ -59,7 +59,7 @@ const Rn=new T.WebGLRenderer({canvas:cv,antialias:true,preserveDrawingBuffer:tru
 const S=new T.Scene();S.background=new T.Color('#e9dfc9');S.add(new T.HemisphereLight('#fff8ec','#8a7a62',1.7));const dl=new T.DirectionalLight('#fff',1.7);dl.position.set(-2,4,3);S.add(dl);
 const lt=new T.Mesh(new T.PlaneGeometry(60,60),new T.MeshLambertMaterial({color:'#d6c7a6'}));lt.rotation.x=-Math.PI/2;S.add(lt);
 const muat=b=>new Promise((r,j)=>new T.GLTFLoader().parse(Uint8Array.from(atob(b),c=>c.charCodeAt(0)).buffer,'',r,j));
-const g=await muat(__G),M=g.scene;S.add(M);M.traverse(o=>{if(o.isMesh)o.frustumCulled=false});
+const g=await muat(__G),M=g.scene;S.add(M);M.traverse(o=>{if(o.isMesh){o.frustumCulled=false;o.material.side=T.DoubleSide}});   // mesh Tripo: sebagian sisi (mis. panel samping tas) normalnya terbalik, jadi dirender dua sisi
 const R=GL.rig(T,M),SR=GL.sumber(T,D.RANGKA),PD=GL.pemindah(R,SR),k=R.k;
 // senapan: pembungkus SN (origin gagang, +y laras, +z atas), isi GLB Tripo (panjang 1 satuan = 1,12 m)
 const SN=new T.Group();S.add(SN);let TS=null;
@@ -90,7 +90,7 @@ const loop=()=>{const dt=Math.min(.1,clk.getDelta());if(jalan)t+=dt*sp;const u=p
  R.B.Hips.getWorldPosition(hp);const d=(window.__zd||4.8)/k*Math.max(1,1/cam.aspect),cy=(window.__zy||.92)/k;cam.position.set(hp.x+Math.sin(az)*Math.cos(el)*d,cy+Math.sin(el)*d,hp.z+Math.cos(az)*Math.cos(el)*d);cam.lookAt(hp.x,cy,hp.z);Rn.render(S,cam);requestAnimationFrame(loop)};
 pilih(ks.value='⚔angkat-bidik-tembak');
 window.__daftar=Object.keys(D.INFO);window.__pilih=n=>{ks.value=n;pilih(n)};window.__set=(tt,a)=>{jalan=false;t=tt;if(a!==undefined)az=a;return pose(tt)};window.__lapis=v=>{LY=v;document.getElementById('ly').value=v};
-window.__sendi=()=>{const o={};for(const n of ['LeftHand','RightHand','LeftFoot','RightFoot','Head','LeftForeArm','RightForeArm'])o[n]=R.B[n].getWorldPosition(new T.Vector3()).multiplyScalar(k);return o};window.__dur=()=>dur;window.__sekali=()=>c.jenis==='sekali';window.__siap=1;loop()})();
+window.__sendi=()=>{const o={};for(const n of ['LeftHand','RightHand','LeftFoot','RightFoot','Head','LeftForeArm','RightForeArm'])o[n]=R.B[n].getWorldPosition(new T.Vector3()).multiplyScalar(k);return o};window.__M=M;window.__dur=()=>dur;window.__sekali=()=>c.jenis==='sekali';window.__siap=1;loop()})();
 </script></body></html>`;
 fs.mkdirSync(path.dirname(OUT), { recursive: true }); fs.writeFileSync(OUT, html);
 console.log(OUT, (html.length / 1048576).toFixed(1) + ' MB', Object.keys(V3).length + ' klip +', Object.keys(BERSENJATA).length, 'bersenjata');
