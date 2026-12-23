@@ -11,6 +11,7 @@ Dibuka saat membuat tokoh baru, atau memilih, menambah, dan memperbaiki gerak to
 | Berkas | Isi |
 |---|---|
 | `assets/tokoh/infantri-tripo.glb`, `senapan-tripo.glb` | tokoh ber-rig (nama tulang Mixamo) dan senapan |
+| `assets/forma/senapan-bolt.glb` (`tools/forma/kit-senapan.mjs`) | senapan Sculta setara Tripo: asal = pelatuk, moncong ke depan, tuas kokang `parts.baut` (poros `ARTILERI_OPSI['senapan-bolt']`). Uji: `motion/pustaka/uji-senapan.js`. Belum dipasang ke tokoh |
 | `assets/gerak/rangka-tripo.json` | rangka cetakan, dibuat `tools/tripo/rangka-tripo.mjs` |
 | `assets/gerak/tripo/*.json` | 101 preset Tripo, dipadatkan |
 | `tools/tripo/preset.json` | label, kelompok, dan sikap senapan tiap preset |

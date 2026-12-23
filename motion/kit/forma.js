@@ -532,7 +532,8 @@ function bioskopNyala(B, k) { B.userData.malam(k); const L = (B.userData.parts |
 const ARTILERI_OPSI = {
   'meriam-antipesawat': {poros: {putar: [0, .7, 0], laras: [0, 1.95, -.35]}, anak: {laras: 'putar'}},
   'lampu-sorot': {poros: {putar: [0, .83, 0], kepala: [0, 2, 0]}, anak: {kepala: 'putar'}},
-  'meriam-rel-raksasa': {poros: {laras: [0, 7.2, -1]}}};   // 027: parts.laras.rotation.x = -elevasi (maks 38°)
+  'meriam-rel-raksasa': {poros: {laras: [0, 7.2, -1]}},   // 027: parts.laras.rotation.x = -elevasi (maks 38°)
+  'senapan-bolt': {poros: {baut: [0, .045, -.07]}}};   // kokang: parts.baut.rotation.z = -sudut (maks 90°), lalu parts.baut.position.z -= tarik (maks .10)
 function sorotNyala(B, k, o = {}) { const K = (B.userData.parts || {}).kepala; if (!K) return;
   K.traverse(m => { if (m.isMesh && m.name === 'skyglass') m.material.emissiveIntensity = .02 + 6 * k; });
   let S = K.userData.berkas;

@@ -1,0 +1,2 @@
+# aset Forma senapan genggam (motion/pustaka/uji-senapan.js)
+senapan-bolt
