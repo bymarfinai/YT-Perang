@@ -148,7 +148,7 @@ def p_kertas(k):
 def _tenun(k, s):
     a, b = datar(k); u, v = a / s, b / s; pr = (np.floor(u) + np.floor(v)) % 2; fu, fv = (u % 1) - .5, (v % 1) - .5
     lus = np.cos(fu * math.pi) * (.65 + .35 * np.cos(fv * math.pi)); pak = np.cos(fv * math.pi) * (.65 + .35 * np.cos(fu * math.pi)); return np.where(pr > 0, lus, pak)
-def _samar(mau, s): return min(1., 1.5 * mau / s)   # pola yang terlalu halus untuk ukuran texelnya memudar, bukan membesar
+def _samar(mau, s): return min(1., max(0., (1.5 * mau / s - .4) / .6))   # pola yang terlalu halus untuk ukuran texelnya memudar, bukan membesar
 def p_kain(k):
     if k.bs:   # aset adegan: tenunan samar + kerutan lembut
         s = max(.003, 3.4 * k.tx); m = _samar(.003, s); t = _tenun(k, s); nd = fbm(k.P * 5.4, 4, 71); lp = fbm(k.P * 10 + k.acak * 7, 3, 72)
