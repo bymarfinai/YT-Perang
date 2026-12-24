@@ -107,6 +107,29 @@ Mobil lapis baja Rolls-Royce 1914, BA-10, BA-64, Sd.Kfz. 222, Sd.Kfz. 234/2, Sd.
 - Modern: Nimitz, Gerald R. Ford, Charles de Gaulle, Queen Elizabeth, Kuznetsov, Liaoning/Shandong, Fujian, Vikrant, Izumo, Trieste LHD, America, Wasp, Mistral, Type 075, Canberra, San Antonio, Makassar (LPD Indonesia), Arleigh Burke IIA, Arleigh Burke III, Ticonderoga, Zumwalt, Type 45, Daring cukup satu, Horizon, FREMM, Sejong, Maya, Type 055, Type 052D, Type 054A, Martadinata (SIGMA 10514), PPA (Brawijaya), Type 26, Constellation, F126, Mogami, Gorshkov, Steregushchiy, Visby, Diponegoro (SIGMA 9113), Bung Tomo, Buyan-M, Karakurt, Independence LCS, Freedom LCS, KCR-60, Klewang, Skjold, kapal patroli lepas pantai, kapal rudal cepat Tarantul, penyapu ranjau Tripartite, LCAC, Zubr, CB90, RHIB, kapal tanker logistik, Virginia, Seawolf, Columbia, Astute, Vanguard, Barracuda, Triomphant, Yasen-M, Borei-A, Belgorod, Type 093, 094, 039C, Scorpène, Type 212, 214/Nagapasa, Soryu, Taigei, Gotland, Dolphin, Collins, pengangkut penyelam SDV.
 - Tanpa awak: Magura V5, Sea Baby, Sea Hunter, Orca XLUUV, REMUS, Sea Glider, drone kapal peledak berbalut kargo, Poseidon.
 
-## 4. Hasil
+## 4. Hasil (24 Des 2026): 1.127 aset, belum disetujui user
 
-Diisi tiap kit selesai: `qa/alutsista/<kit>.md` (daftar kunci, acuan, ukuran, yang belum pas, yang dilewati dan alasannya).
+| Halaman | Kit | Jumlah |
+|---|---|---|
+| Udara | `jet` 80, `baling` 65, `besar` 52, `heli` 49, `drone` 34 | 280 |
+| Darat | `tank` 136, `roda` 97, `artileri` 89 | 322 |
+| Laut | `laut` 180 (171 kapal/wahana + 9 ruang kapal) | 180 |
+| Senjata | `senjata` 149, `rudal` 124, `amunisi` 72 | 345 |
+
+28 di antaranya punya berkas interior sendiri (`<kunci>-dalam.glb`). Rincian tiap kit (kunci, acuan, ukuran, yang dilewati) di `qa/alutsista/<kit>.md`.
+
+**Alat**
+- Daftar gabungan: `stok-alutsista.mjs` (`STOK`, `ASAL`). Halaman lihat-lihat: `gudang-aset.mjs --stok alutsista --kit <kit,kit> --out dist/<nama>`.
+- Kepala awak menembus atap/dinding: `cek-awak.mjs <folder dist>`. Hasil terakhir 0 di semua kit. Yang diukur **hanya kepala dan helm**; badan, tangan, dan kaki baru dilihat dari contoh foto.
+- Pose duduk: `tools/tripo/beku-tentara.cjs … --duduk-alutsista`, dijalankan ulang kalau ada gaya duduk baru.
+
+**Yang belum pas**
+- Ukuran dan bentuk dari pengetahuan umum, tanpa cek sumber. Jenis terbaru dan purwarupa adalah perkiraan.
+- Selisih ukuran di atas 5% ada di puluhan aset (umumnya tinggi, karena antena atau senapan di atap ikut terukur); alasannya di catatan kit.
+- Selain wakil yang punya interior, kendaraan lapis baja dan kapal besar pejal di dalam.
+- Tangan awak belum memegang setir atau tuas. Senjata genggam belum diuji di tangan tokoh.
+- Batas gerak kapal baru dipotret terinci untuk sebagian.
+- Beberapa berkas sedikit di atas 260 KB.
+- `sikap` (pesawat roda ekor) baru dikenal halaman lihat-lihat, belum `medan-tempur.mjs`. Satu benda hanya boleh punya satu pasang rantai yang berjalan.
+
+**Awas:** jangan mengimpor semua `kit-*.mjs` sekaligus. Beberapa kit lama (rias episode) langsung menulis ke `episodes/` dan `assets/` saat diimpor. Impor hanya `kit-alut-*`, atau pakai `stok-alutsista.mjs`.

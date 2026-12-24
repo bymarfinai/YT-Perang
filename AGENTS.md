@@ -34,6 +34,7 @@ Kedua jalur memakai sumber yang sama:
   - Hasil render preview per aset: `qa/forma/`.
 - Daftar aset per pustaka/episode: `motion/pustaka/glb-*.txt`.
 - **Stok aset perang** (74 benda, bukan milik satu episode; 33 di antaranya punya berkas interior sendiri): daftar, poros, batas gerak, interior, dan titik duduk/berdiri/kamera di `tools/forma/stok-perang.mjs`; halaman lihat-lihat dibuat `tools/forma/gudang-aset.mjs`; catatan `qa/perang/ASET-PERANG.md`. Tanah berlubang, suspensi, rantai berjalan, dan jejak roda: `motion/kit/medan.js`, uji `motion/tools/uji-medan.cjs`, contoh `tools/forma/medan-tempur.mjs`. Cek daftar ini dulu sebelum membuat benda perang baru. **Belum disetujui user.**
+- **Stok alutsista** (1.127 aset: pesawat, heli, drone, tank, panser, truk, artileri, rudal, kapal, senjata, amunisi; generasi pertama sampai terbaru, termasuk milik Indonesia): daftar di `tools/forma/stok-alutsista.mjs`, generator `tools/forma/kit-alut-*.mjs`, aturan dan hasil `tools/forma/ALUTSISTA.md`, catatan per kit `qa/alutsista/`. Cek kepala awak: `tools/forma/cek-awak.mjs`. **Belum disetujui user.** Jangan mengimpor semua `kit-*.mjs` sekaligus: beberapa kit lama menulis ke `episodes/` saat diimpor.
 - **Semua catatan aset satu episode ada di satu folder `qa/eps<NNN>/`**: `ASET-<NNN>.md`, `QA-TEKNIS.md`, `PREVIEW.md`, `REVISI.md`. Lihat `qa/README.md`.
 - Isi folder aset lain:
   - `assets/polyfork/`: aset pihak ketiga; lihat `CREDITS.md`.
