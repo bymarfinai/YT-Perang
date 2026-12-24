@@ -206,7 +206,7 @@ D('tank-sedang-miring-43', ['#b19a66', '#99855a'], {
    Sopir kiri depan, mesin kanan depan di balik sekat, komandan berdiri di tengah, delapan prajurit berhadapan di dua bangku lipat. Atap asli hanya 1,2 m dari lantai: dudukan dibuat rendah. */
 D('pengangkut-kotak-64', ['#5c6442', '#4d5437'], {
   duduk: [[-.62, .56, 1.0, 0, 'sopir'], ...[.62, 1.2, 1.78].map(y => [-.6, .62, -y, 90, 'prajurit']), ...[.62, 1.2, 1.78].map(y => [.6, .62, -y, -90, 'prajurit'])], berdiri: [[0, .93, -.06, 0, 'komandan (palka)'], [0, .81, -1.15, 180, 'prajurit (palka belakang)']],
-  kamera: [[0, 1.5, -2.9, 0, 1.05, 1.0], [.35, 1.6, .15, -.3, 1.0, -2.2]],
+  kamera: [[0, 1.6, -1.95, 0, 1.05, 1.0], [.35, 1.6, .15, -.3, 1.0, -2.2]],
 }, (K, R) => {
   const LT = .48, YS = [.62, 1.2, 1.78]; pelapis(K, 'lapis', d => R.lambung(d), R.lubang, { bukaa: bukaan(R.zAtap, R.zs) }, CAT('#a9b39a', .75, .05)); K.add('lantai', kotak(1.66, 3.6, .025, 0, .3, LT + .002), ABU); K.ulang('lantai_alur', kotak(.12, .025, .01), deret(-.1, 2.0, 8).flatMap(y => [-.3, 0, .3].map(x => [x, y, LT + .017])), BESI);
   // sekat mesin (kanan depan) + mesin V
@@ -225,7 +225,7 @@ D('pengangkut-kotak-64', ['#5c6442', '#4d5437'], {
    Ruang pasukan dengan rampa terbuka: tiga orang per sisi berhadapan, rak rudal & peti peluru di sponson; menara dua orang bersisian dengan sungsang 25 mm di tengah; sopir kiri depan, mesin kanan depan. */
 D('kendaraan-tempur-gurun-88', ['#b7a47d', '#a1906c'], {
   duduk: [[-.6, .74, 1.42, 0, 'sopir'], [-.2, 1.4, .1, 0, 'penembak'], [.56, 1.4, .1, 0, 'komandan'], ...[1.2, 1.85, 2.5].map(y => [-.7, .78, -y, 90, 'prajurit']), ...[1.2, 1.85, 2.5].map(y => [.7, .78, -y, -90, 'prajurit'])], berdiri: [[0, .8, -1.95, 180, 'prajurit (palka belakang)']],
-  kamera: [[0, 1.75, -4.0, 0, 1.2, .5], [.45, 1.8, -.75, -.3, 1.1, -3.0], [.18, 2.5, -.3, .18, 1.95, 1.0]],
+  kamera: [[0, 1.8, -2.7, 0, 1.2, .5], [.45, 1.8, -.75, -.3, 1.1, -3.0], [.18, 2.5, -.3, .18, 1.95, 1.0]],
 }, (K, R) => {
   const LT = .49, YS = [1.2, 1.85, 2.5], X = .18, yc = -.15, KR = .98; pelapis(K, 'lapis', d => R.lambung(d), [...R.lubang, prismaZ(rrect(.25, .21, .06, .06, 3).map(([x, y]) => [x - .62, y - 1.98]), 1.4, 2.2)], { bukaa: bukaan(R.zAtap, R.zs) }, KREM); pelapis(K, 'lapis', d => R.menara(d), [...R.lubangM, kotak(5, 6, 1, 0, 0, 1.62), ...DUA.map(([s]) => silinder(.27, 1, X + s * .36, .1, 2.7, 'z', 20))], { bukam: KIRI_X(X) }, KREM, 'r_menara_');
   K.add('lantai', kotak(1.84, 5.1, .025, 0, .2, LT + .002), ABU); K.ulang('lantai_alur', kotak(.12, .025, .01), deret(.85, 2.7, 8).flatMap(y => [-.3, 0, .3].map(x => [x, y, LT + .017])), BESI);
