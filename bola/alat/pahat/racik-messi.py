@@ -1,7 +1,7 @@
 # Racik tokoh baru dari badan ronaldo.glb, TANPA Tripo: rangka, bobot, dan ukuran badan tetap (24 gerak tetap cocok),
 # yang diubah hanya kepala (bentuk, rambut, brewok, alis), warna kulit, dan baju.
 #   python3 bola/alat/pahat/racik-messi.py bola/tokoh/ronaldo.glb bola/tokoh/messi.glb        (numpy, scipy, Pillow, scikit-image)
-import sys,os;sys.dont_write_bytecode=True;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+import sys,os,re;sys.dont_write_bytecode=True;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from ambil import *
 from scipy import ndimage as nd
 from scipy.spatial import cKDTree
@@ -95,6 +95,11 @@ wl=np.where((X[:,1]>.243)&(X[:,1]<.292),1,np.where((X[:,1]>.085)&(X[:,1]<.198),1
 dl_=(wl[ed[:,0]]>0)&(wl[ed[:,1]]>0);Am=coo_matrix((np.ones(dl_.sum()),(ed[dl_,0],ed[dl_,1])),(nn,nn)).tocsr();Wk=diags(1/np.maximum(np.asarray(Am.sum(1)).ravel(),1))@Am;ada_=np.asarray(Am.sum(1)).ravel()>0
 for _ in range(40): Nk[ada_]=Nk[ada_]*.3+.7*(Wk@Nk)[ada_];Nk/=np.linalg.norm(Nk,axis=1)[:,None]+1e-12
 sl=(wl>0)[ke];N2[sl]=Nk[ke][sl]
+# tarikan lengan di dada dilepas (dialihkan ke punggung) supaya garis kaus tidak bengkok saat lengan naik
+nmj=[g['nodes'][j]['name'][10:] for j in g['skins'][0]['joints']];wf=W.astype(float)/(255. if W.dtype=='u1' else 1);J=J.astype('<u2')
+lgn=np.isin(J,[i for i,n in enumerate(nmj) if re.search('Arm|Hand',n)]);bw_=(1-sm(.056,.088,np.abs(P[:,0])))*(P[:,1]>.4)*(1-sm(.60,.63,P[:,1]))
+wf=np.where(lgn,wf*(1-bw_[:,None]),wf);sisa=1-wf.sum(1);kecil=wf.argmin(1);br=np.arange(len(P));tb_=(sisa>.3)            # hampir seluruhnya milik lengan → pindah ke Spine2
+J[br[tb_],kecil[tb_]]=nmj.index('Spine2');wf[br[tb_],kecil[tb_]]=sisa[tb_];W=(wf/wf.sum(1,keepdims=True)).astype('<f4')
 # lapisan muka ikut bentuk yang sama
 mP=acc(mp['attributes']['POSITION']);mN=acc(mp['attributes']['NORMAL']);t_=cKDTree(P);_,ii=t_.query(mP);mP2=P2[ii]+N2[ii]*.0008;mN2=N2[ii]
 

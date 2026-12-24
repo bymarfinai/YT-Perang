@@ -11,11 +11,11 @@
 | `pindah.js` | siapa main di klub mana, dan nomornya (dicek 23 Des 2026) |
 | `tim.js` | jersey kandang 61 timnas, dan pembaca semua berkas di atas |
 | `tokoh/ronaldo.glb` | Ronaldo pahatan Tripo, ber-rig, muka bisa berubah (disetujui disimpan 24 Des 2026); `ronaldo-ekspresi.jpg` = lembar mukanya, `ronaldo-gerak-bola.jpg`, `-2.jpg`, `-3.jpg` = lembar gerak bolanya |
-| `tokoh/messi.glb` | Messi, diracik dari badan Ronaldo **tanpa Tripo** (24 Des 2026); `messi.jpg` = bentuknya, `messi-ekspresi.jpg` = lembar mukanya. **Belum disetujui user** |
+| `tokoh/messi.glb` | Messi, diracik dari badan Ronaldo **tanpa Tripo** (24 Des 2026); `messi.jpg` = bentuknya, `messi-ekspresi.jpg` = lembar mukanya, `messi-selebrasi.jpg` = selebrasinya. Mukanya dinilai user "jauh lebih mirip" (24 Des 2026) |
 | `muka-pahat.js` | mesin ekspresi tokoh pahatan: 17 ekspresi, kedip, lirik, mulut bicara |
 | `bola.js` | bola klasik hitam-putih, gawang berjaring, dan pemutar gerak bola |
 | `gerak/ronaldo.json` | 24 gerak siap putar. **Semua disetujui user 24 Des 2026** untuk dipakai sebagai stok gerak: umpan (umpan = tahan lalu umpan, oper, terobosan, umpanJauh, umpanLambung, umpanSilang), tembak (tendangan, sundul, salto), kiper (terbang = tepis atas, terbangBawah, terbangTangkap, tepisMistar, tinju, tangkap, selamatkan), olah bola (giring, juggling, tekel), reaksi (selebrasi, kecewa, protes, kalah, tepuk). Jangan ubah tampilannya tanpa izin user |
-| `gerak/messi.json` | 16 gerak Messi. 10 gerak kaki dicerminkan karena Messi kidal; gerak kiper dan selebrasi lompat putar (ciri Ronaldo) sengaja tidak dipasang |
+| `gerak/messi.json` | 17 gerak Messi. 10 gerak kaki dicerminkan karena Messi kidal; selebrasinya sendiri `selebrasiLangit` (dua telunjuk ke langit). Gerak kiper dan selebrasi lompat putar (ciri Ronaldo) sengaja tidak dipasang. Belum disetujui user |
 | `alat/lapis-bola.js`, `adegan-bola.js`, `panggang.cjs` | pembuat gerak bola + gerbang mutunya |
 | `pratinjau-bola.cjs`, `lembar-bola.cjs` | halaman putar gerak bola, lembar kontak |
 | `alat/`, `pratinjau-tokoh.cjs`, `lembar-muka.cjs` | pembuat tokoh pahatan, halaman putar, lembar ekspresi |
