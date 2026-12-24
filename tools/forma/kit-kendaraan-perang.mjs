@@ -3289,6 +3289,15 @@ ASET['truk-bangkai-dalam'] = () => {
    4. TULIS BERKAS
    ===================================================================================================== */
 export { ASET as KENDARAAN_PERANG };
+// alat bantu bentuk, roda, rantai, dan perabot kabin: dipakai kit alutsista lain lewat tools/forma/alat-perang.mjs
+export {
+  titik3, deret, lingkar, DUA, Rakit, kotak, silinder, bola, pipa, prismaX, prismaY, prismaZ, pita, loftZ, loftY, bubut, bubutY, bubutX, telur, loftTelur,
+  CAT, KARET, BESI, BAJA_TUA, HITAM, SENJATA, KROM, KACA, LAMPU, LAMPU_MERAH, KAYU, GAGANG, KANVAS, KANVAS_TUA, KULIT, TALI,
+  sabukKetat, lintasanRantai, bagiLintasan, sepatu, rantai, rodaTank, rodaGigi, rodaBan, laras, senapanMesin, pegangan, jeriken, gulungan, alatSamping,
+  kabelDerek, lampuDepan, kait, antena, kupola, susut, lengkung, potong, KIRI, KANAN,
+  kursi, tuas, tuasKemudi, pedal, kemudi, papanJarum, jamBundar, radio, periskop, lampuKabin, kabelDinding, pemadam, kotakAlat, petiPeluru, ransel, senapan,
+  KREM, KREM2, BENING, rakTegak, rakRebah, sungsang, rodaPutar, keranjang, mesinV, mesinBaris, dindingApi, persneling, pelapis, palka,
+};
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   fs.mkdirSync(OUT, { recursive: true });
