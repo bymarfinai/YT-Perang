@@ -340,7 +340,7 @@ def p_karung(k):
 def p_genteng(k):
     q = k.P + k.acak * 9; nd = fbm(q * 4, 4, 291); n = fbm(q * 30, 4, 293); w = k.w * (.74 + .4 * nd)[:, None] * (.80 + .36 * n)[:, None] * (.90 + .24 * k.acak); w = campur(w, hexa('#4c4a38') * (.6 + .8 * n)[:, None], halus(nd + (1 - k.dekat) * .15, .56, .80) * .45); w, t = usang(k, w, .7, None, .55); return w, .88 + 0 * nd, 0 * nd, (n - .5) * .003
 def p_karat(k):
-    q = k.P + k.acak * 3; nd = fbm(q * 3.2, 5, 295); n = fbm(q * 26, 4, 297); hl = derau(q * fr(k, 240), 299); w = campur(hexa('#4a2a1c') + 0 * q, hexa('#a4562a') + 0 * q, halus(nd * .55 + n * .45, .34, .64)); w = campur(w, hexa('#c98246') + 0 * q, halus(n, .60, .78) * .6); w = w * (.6 + .4 * k.w / max(.05, k.w.max())) * (.80 + .36 * hl)[:, None]; w, t = usang(k, w, .3, None, .7); return w, .92 - .1 * nd, .12 * (1 - n), (n - .5) * .004 + (hl - .5) * .0008
+    q = k.P + k.acak * 3; nd = fbm(q * 3.2, 5, 295); n = fbm(q * 26, 4, 297); hl = derau(q * fr(k, 240), 299); w = campur(hexa('#4a2a1c') + 0 * q, hexa('#a4562a') + 0 * q, halus(nd * .55 + n * .45, .34, .64)); w = campur(w, hexa('#c98246') + 0 * q, halus(n, .60, .78) * (.3 if k.bs else .6)); w = campur(w, k.w * (.62 + .7 * nd)[:, None], .5) if k.bs else w; w = w * (.6 + .4 * k.w / max(.05, k.w.max())) * (.80 + .36 * hl)[:, None]; w, t = usang(k, w, .3, None, .7); return w, .92 - .1 * nd, .12 * (1 - n), (n - .5) * .004 + (hl - .5) * .0008
 def p_rumput(k):
     nd = fbm(k.P * 9 + k.acak * 5, 3, 301); z = (k.P[:, 2] - k.mn[2]) / max(1e-6, (k.mx - k.mn)[2]); n = derau(np.stack([k.P[:, 0] * 160, k.P[:, 1] * 160, k.P[:, 2] * 14], 1), 303); w = k.w * (.55 + .60 * z)[:, None] * (.75 + .45 * n)[:, None]; w = campur(w, hexa('#b5a05a') + 0 * w, halus(nd, .5, .8) * .4); return np.clip(w, 0, 1), .9 + 0 * nd, 0 * nd, n * .0008
 def lumpur(k, w, r, h, dasar_z, kuat):   # debu jalan di bagian bawah + debu tipis di permukaan atas
@@ -352,7 +352,7 @@ BAHAN = dict(oak='kayu', wood='kayu', oak2='kayu', iron='logam', chrome='logam',
 _LOGAM = {'dasar': 'logam', 'aus': .22}
 LOGAMAN = ('paint', 'olive', 'green', 'iron', 'black', 'rubber', 'chrome', 'brass', 'rust')
 BAWAAN = dict(paint=_LOGAM, olive=_LOGAM, green=_LOGAM, iron={'karat': .25}, leather={'butir': .003}, canvas={'benang': .0045}, oak={'skala': .6, 'kontras': .62}, wood={'skala': .6, 'kontras': .65}, planks={'skala': .55, 'kontras': .6})
-BAGIAN = [(r'kain|selimut|ransel|^tas$|perban|kasa|rumbai', {'pola': 'kain'}), (r'dinding_bak|ujung_bak|palang_|daun_jende|daun_kisi|pion|pensil', {'dasar': 'kayu', 'aus': .2}), (r'benang|jalan|jarum|pita|muka|meter|antena', {'pola': 'polos'})]
+BAGIAN = [(r'lambung_bawah|^skeg', {'pola': 'cat', 'dasar': 'logam', 'aus': .3}), (r'kain|selimut|ransel|^tas$|perban|kasa|rumbai', {'pola': 'kain'}), (r'dinding_bak|ujung_bak|palang_|daun_jende|daun_kisi|pion|pensil', {'dasar': 'kayu', 'aus': .2}), (r'benang|jalan|jarum|pita|muka|meter|antena', {'pola': 'polos'})]
 UTUH = ('glass', 'skyglass', 'clearglass', 'water')   # kaca & lampu tidak dilukis: bahan aslinya dipertahankan
 
 # ---------------------------------------------------------------- panggang
