@@ -1,5 +1,5 @@
 // Mengecilkan GLB aset perang sesudah forma-build: catatan penyunting Sculta dibuang, bentuknya tetap.
-// Pakai: node tools/forma/ringkas-glb.mjs [kunci …]   (kosong = semua aset di stok-perang.mjs)
+// Pakai: node tools/forma/ringkas-glb.mjs [kunci …]   (kosong = semua aset di stok-perang.mjs beserta berkas interiornya)
 import fs from 'node:fs';
 import { STOK } from './stok-perang.mjs';
 
@@ -23,7 +23,7 @@ function ringkasGlb(berkas) {
 
 const minta = process.argv.slice(2);
 let a = 0, b = 0;
-for (const { kunci } of STOK) {
+for (const kunci of STOK.flatMap(s => [s.kunci, s.isi].filter(Boolean))) {
   const p = `assets/forma/${kunci}.glb`;
   if ((minta.length && !minta.includes(kunci)) || !fs.existsSync(p)) continue;
   const [x, y] = ringkasGlb(p);

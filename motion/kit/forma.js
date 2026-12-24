@@ -13,6 +13,7 @@
    skalaTex, warna {namaMat: '#hex'} (timpa warna), cat '#hex' (timpa 'paint'), nyala (0..1 jendela menyala), env (envMap), lampu (terang lampu 'skyglass', 0,12),
    tex {namaMat: {map: Texture, skala: meter per ulangan}} (timpa tekstur, mis. cat dazzle di 'paint'; proyeksi kotak, sisi kapal = u panjang, v tinggi),
    poros {id: [x,y,z]} (pivot part dalam koordinat aset), anak {id: 'idInduk'} (part ikut part lain, mis. laras ikut kubah).
+   isi 'kunci-dalam' (berkas interior; ikut dimuat di glb.txt). Titik duduk/berdiri/kamera & part yang dibuka: tools/forma/stok-perang.mjs (isi, titik, buka).
    Butuh dari template: THREE, C, rng, kanvas, tekstur. Opsional: kabutkan, envLangit. Depan aset = +z, tapak di y = 0. */
 /* kedalaman 24-bit untuk RT multisample template: three r128 memberi renderbuffer DEPTH_COMPONENT16 kalau RT tanpa depthTexture →
    di adegan besar (kapal 200 m, pelabuhan) tutup dalam lambung menembus kulit luar jadi gigi gergaji. Ketelitian saja; efek layar tidak berubah. */
@@ -111,11 +112,21 @@ function formaDandani(root, o = {}) { const rnd = rng(o.benih ?? 1), grup = new 
   for (const [id, ind] of Object.entries(o.anak || {})) { const a = U.parts[id], b = U.parts[ind]; if (a && b) { a.position.sub(b.position); b.add(a); } }
   U.malam = k => U.nyalaMat.forEach(m => { m.emissiveIntensity = 1.6 * k; }); if (o.malam) U.malam(o.malam); return root; }
 
+/* --- isi ruang (berkas interior terpisah, titik asal sama): part bernama sama ikut part luarnya, sisanya masuk parts --- */
+function formaIsi(luar, o) { const d = GLB[o.isi]; if (!d) { console.warn('GLB belum ada di glb.txt: ' + o.isi); return; }
+  const U = luar.userData, poros = {}, pasak = id => { const v = V3(); for (let p = U.parts[id]; p && p !== luar; p = p.parent) v.add(p.position); return v; };
+  for (const id in U.parts) poros[id] = pasak(id).toArray();
+  const dl = d.scene.clone(true); luar.add(dl); formaDandani(dl, {...o, poros: {...o.poros, ...poros}, anak: {}}); const malam = U.malam; U.malam = k => { malam(k); dl.userData.malam(k); };
+  const baru = []; for (const [id, p] of Object.entries(dl.userData.parts)) { if (U.parts[id]) { p.position.set(0, 0, 0); U.parts[id].add(p); } else { U.parts[id] = p; baru.push(id); } }
+  for (const id of baru) { const ind = U.parts[o.anak?.[id]]; if (ind) { const v = pasak(o.anak[id]); U.parts[id].position.sub(v); ind.add(U.parts[id]); } } }
+/* tampilan potong: formaBuka(aktor, ['bukaa', …]) menyembunyikan atap/dinding/kulit; panggil dengan false untuk menutup lagi */
+const formaBuka = (g, ids, ya = true) => ids.forEach(id => { const p = g.userData.parts[id]; if (p) p.visible = !ya; });
+
 /* --- aktor: Group langsung dipakai (posisi/rotasi/skala), isi dimasukkan setelah GLB terurai --- */
 function formaAktor(kunci, o = {}) { const g = new THREE.Group(); g.name = kunci; g.userData.parts = {}; g.userData.malam = () => {};
   if (o.pos) g.position.set(...o.pos); if (o.ry) g.rotation.y = o.ry; if (o.s) typeof o.s === 'number' ? g.scale.setScalar(o.s) : g.scale.set(...o.s); if (o.induk) o.induk.add(g);
   FORMA_ANTRE.push(GLB_SIAP.then(() => { const d = GLB[kunci]; if (!d) { console.warn('GLB belum ada di glb.txt: ' + kunci); return; }
-    const isi = d.scene.clone(true); g.add(isi); formaDandani(isi, o); g.userData.parts = isi.userData.parts; g.userData.malam = isi.userData.malam;
+    const isi = d.scene.clone(true); g.add(isi); formaDandani(isi, o); g.userData.parts = isi.userData.parts; g.userData.malam = isi.userData.malam; if (o.isi) formaIsi(isi, o);
     if (o.hias !== false && typeof FORMA_HIAS !== 'undefined' && FORMA_HIAS[kunci]) { const F = HIAS_FONT();   // tunggu font dulu: tulisan dilukis sekali dengan huruf yang benar
       return Promise.all([document.fonts.load(`400 40px '${F.j}'`), document.fonts.load(`800 40px '${F.s}'`)]).catch(() => {}).then(() => FORMA_HIAS[kunci](isi, o, rng((o.benih ?? 1) * 131 + 7))); } }));
   return g; }

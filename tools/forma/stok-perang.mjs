@@ -3,8 +3,15 @@
 //   const s = STOK.find(x => x.kunci === 'jip-40'); formaAktor(s.kunci, { halus: s.halus, kotor: s.kotor, poros: s.poros, anak: s.anak })
 // gerak: { idPart: [sumbu, dari, sampai] }; sumbu x|y|z = rotasi (radian), px|py|pz = geser (meter). 'roda' = putar semua roda; ['lepas'] = part disembunyikan selama bergerak (palang gerbang).
 // orang: [x, z, y mulai, arah] = tentara pembanding di halaman gudang berdiri di dalam benda, bukan di sampingnya.
-import { PERANG_POROS, PERANG_ANAK } from './kit-kendaraan-perang.mjs';
+// buka: part yang disembunyikan untuk tampilan potong; titik: tempat duduk/berdiri/kamera di dalam (koordinat engine). isi: kunci berkas interior → formaAktor(s.kunci, { …, isi: s.isi }).
+import fs from 'node:fs';
+import * as KD from './kit-kendaraan-perang.mjs';
+import * as MD from './kit-medan-perang.mjs';
+import * as KP from './kit-kamp-perang.mjs';
 
+const gabung = n => Object.assign({}, KD[n], MD[n], KP[n]), POROS = gabung('PERANG_POROS'), ANAK = gabung('PERANG_ANAK'), TITIK = gabung('TITIK'), BUKA = gabung('BUKA'), ISI = gabung('ISI');
+const adaGlb = k => fs.existsSync(new URL(`../../assets/forma/${k}.glb`, import.meta.url));
+const isiDari = k => [ISI[k], k + '-isi', k + '-dalam'].find(i => typeof i === 'string' && adaGlb(i) && !DAFTAR['Parit & rintangan'][i]);
 const TANK = { menara: ['y', -.7, .7], laras: ['x', -.28, .04] };
 const RODA = 'roda';
 const tali = x => 1.95 - .13 * (1 - (x / 2.1) ** 2);   // tinggi tali jemuran di titik x
@@ -50,7 +57,7 @@ const DAFTAR = {
     'parit-belok': ['Parit belok luar', { halus: 45 }],
     'parit-belok-dalam': ['Parit belok dalam', { halus: 45 }],
     'parit-gua': ['Parit dengan lubang lindung', { halus: 45, orang: [-1, -.2, 1.5, 0] }],
-    'pos-karung-pasir': ['Pos karung pasir', { halus: 45 }],
+    'pos-karung-pasir': ['Pos karung pasir', { halus: 45, poros: { senapan: [0, .885, .58] }, gerak: { senapan: ['y', -.35, .35] } }],
     'tembok-karung-lurus': ['Tembok karung pasir', { halus: 45 }],
     'kawat-berduri-gulung': ['Kawat berduri gulung', {}],
     'kawat-berduri-tiang': ['Kawat berduri tiang', {}],
@@ -58,8 +65,8 @@ const DAFTAR = {
     'gigi-naga': ['Gigi naga beton', {}],
     'kawah-ledakan': ['Kawah ledakan', { halus: 45 }],
     'pos-penjagaan-portal': ['Pos jaga & portal', { poros: { palang: [-.55, 1.05, .35], pintu: [-2.61, 1.09, .7] }, gerak: { palang: ['z', 0, 1.3] } }],
-    'menara-jaga-kayu': ['Menara jaga kayu', {}],
-    'bunker-beton-kecil': ['Bunker beton', { halus: 45, poros: { pintu: [-.1, .92, -1.86] }, gerak: { pintu: ['y', 0, -.66] } }],
+    'menara-jaga-kayu': ['Menara jaga kayu', { poros: { gerbang: [.55, 4.3, -1.34], senapan: [.58, 4.935, .98] }, gerak: { gerbang: ['y', 0, 1.36], senapan: ['y', -.5, .5] } }],
+    'bunker-beton-kecil': ['Bunker beton', { halus: 45, poros: { pintu: [-.1, .92, -1.86], senapan: [0, 1.26, 1.12] }, gerak: { pintu: ['y', 0, -.66], senapan: ['y', -.1, .1] } }],
   },
   'Kamp': {
     'tenda-komando': ['Tenda komando', {}],
@@ -106,8 +113,11 @@ export const STOK = Object.entries(DAFTAR).flatMap(([kelompok, isi]) => Object.e
   kunci, nama, kelompok,
   halus: o.halus ?? halusBawaan[kelompok] ?? 35,
   kotor: o.kotor ?? .9,
-  poros: o.poros ?? PERANG_POROS[kunci] ?? {},
-  anak: o.anak ?? PERANG_ANAK[kunci] ?? {},
+  poros: { ...POROS[kunci], ...o.poros },
+  anak: { ...ANAK[kunci], ...o.anak },
   gerak: o.gerak ?? {},
   orang: o.orang,
+  isi: isiDari(kunci),
+  buka: BUKA[kunci] ?? [],
+  titik: TITIK[kunci] ?? {},
 })));
