@@ -35,6 +35,8 @@ Kedua jalur memakai sumber yang sama:
 - **Stok aset perang** (74 benda, bukan milik satu episode; 33 di antaranya punya berkas interior sendiri): daftar, poros, batas gerak, interior, dan titik duduk/berdiri/kamera di `tools/forma/stok-perang.mjs`; catatan `qa/perang/ASET-PERANG.md`. Tanah berlubang, suspensi, dan rantai berjalan: `motion/kit/medan.js`, uji `motion/tools/uji-medan.cjs`. Cek daftar ini dulu sebelum membuat benda perang baru. **Belum disetujui user.**
   - Bentuknya dibuat di branch `claude/gerak-mocap` (halaman gudang, pasukan, dan alutsista lanjutannya masih di sana); teksturnya ditanam di `claude/optimistic-goodall-dkc4dl` dari bentuk commit `f436a3c`.
   - **Waktu kedua branch digabung:** ambil `.glb` yang bertekstur. Kalau `.forma`-nya sudah berubah lagi, pakai bentuk baru lalu jalankan `tanam-tekstur.py` untuk aset itu.
+- **Cek berkedip** (dua warna menempel di bidang yang sama): `node tools/forma/cek-kedip.mjs <kunci…>`, dijalankan sesudah kompilasi dan **sebelum** tanam tekstur. Di atas 0,5% wajib dibetulkan di generatornya.
+- **Stok alutsista** (1.127 benda, masih ditambah) ada di branch `claude/gerak-mocap`, belum digabung ke sini. Hasil ceknya: `qa/alutsista/CEK-24DES.md` (semua belum bertekstur, sebagian berkedip).
 - **Gerbang 1 (lembar aset):** setiap aset baru atau revisi wajib dipotret dulu sebelum dipakai di adegan.
   - Alat: `motion/tools/uji-aset.sh`.
   - Hasil render preview per aset: `qa/forma/`.
