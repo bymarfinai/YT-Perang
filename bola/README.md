@@ -1,6 +1,6 @@
 # Pemain bola kartun (titipan sementara)
 
-549 pemain **aktif** dari 61 timnas, dibuat dari cetakan karakter yang sama dengan seri Opa Jenderal. Folder ini dititipkan di sini sampai repo cerita bola dibuat; tidak dipakai episode mana pun. **Belum disetujui user.**
+549 pemain **aktif** dari 61 timnas, dibuat dari cetakan karakter yang sama dengan seri Opa Jenderal. Folder ini dititipkan di sini sampai repo cerita bola dibuat; tidak dipakai episode mana pun. Tokoh dari cetakan ini dinilai user **kurang mirip**; bintang sekarang dibuat lewat jalur pahatan di bawah.
 
 ## Isi
 
@@ -10,10 +10,31 @@
 | `klub.js` | jersey kandang 192 klub musim 2026/27 |
 | `pindah.js` | siapa main di klub mana, dan nomornya (dicek 23 Des 2026) |
 | `tim.js` | jersey kandang 61 timnas, dan pembaca semua berkas di atas |
+| `tokoh/ronaldo.glb` | Ronaldo pahatan Tripo, ber-rig, muka bisa berubah (disetujui disimpan 24 Des 2026); `ronaldo-ekspresi.jpg` = lembar mukanya |
+| `muka-pahat.js` | mesin ekspresi tokoh pahatan: 17 ekspresi, kedip, lirik, mulut bicara |
+| `alat/`, `pratinjau-tokoh.cjs`, `lembar-muka.cjs` | pembuat tokoh pahatan, halaman putar, lembar ekspresi |
 | `potret.mjs` | potret kecil semua pemain → `dist/bola/timnas.webp`, `klub.webp` |
 | `pratinjau.mjs` | halaman pencarian + pemain 3D yang bisa diputar → `dist/bola/index.html` |
 
-## Pakai
+## Tokoh pahatan (jalur yang dipakai untuk pemain bintang)
+
+Gambar acuan → Tripo → diringankan sendiri → rig → muka dipisah. Gayanya memang beda dari Opa dan infantri (kepala kotak besar, tangan kartun 4 jari); khusus cerita bola.
+
+1. **Gambar acuan dulu**, gaya mainan kartun, badan utuh, pose A, tanpa logo. User yang memilih gambarnya. Jangan langsung text-to-3D: hasilnya jadi mirip anak kecil.
+2. Tripo image-to-model sekali, unduh GLB.
+3. Ringankan sendiri: `node bola/alat/ringankan.mjs hd.glb ringan.glb 0.032` (±40 ribu segitiga, 0 kredit). **Jangan pakai Smart Low Poly Tripo** (permintaan user, hemat kredit).
+4. Impor yang ringan ke Tripo, rig Mixamo, unduh sebagai `rig.glb`.
+5. Di folder kerja yang berisi `rig.glb`, jalankan berurutan `bola/alat/pahat/siapkan.py`, `bersih.py`, `halus.py`, `pisah.py` → `jadi.glb`. Perlu numpy, scipy, Pillow. Letak mata, pupil, alis, mulut, dan warna acuan di `bersih.py` dan `pisah.py` diukur untuk Ronaldo: **ukur ulang per orang** dari `depan.png` (satuan piksel 1000 × 1000).
+6. Periksa: `cek-tokoh.mjs`, `uji-gerak.cjs` (`TOKOH=1`), `lembar-muka.cjs`, lalu tunjukkan ke user.
+
+```js
+const F = YTMukaPahat.pasang(THREE, gltf.scene);              // butuh mesh "muka" di GLB-nya
+F.pose(detik, { expr: 'gol', talk: 0, look: [0, 0] });        // tiap frame; daftar ekspresi: YTMukaPahat.MUKA
+```
+
+Ronaldo diuji 24 Des 2026: 129/138 gerak lulus; 9 yang gagal semuanya gerak bersenapan. Yang belum ada: air mata, bola, tendangan ke gawang, selebrasi khas; mulut bicara belum disambung ke suara. "Cemas" dan "takut" masih mirip, dan garis lingkar mata terlihat dari dekat saat terpejam. Di galeri, gerak `football_*` ikut menampilkan senapan; sembunyikan untuk pemain bola.
+
+## Pakai (pemain dari cetakan)
 
 Muat berurutan: `engine/three.iife.min.js`, `three-gltf.iife.min.js`, `gerak-lapis.js`, `chars.js`, `muka-tripo.js`, `ragam-tripo.js`, `orang-tripo.js`, lalu `bola/pemain.js`, `klub.js`, `pindah.js`, `tim.js`.
 
@@ -36,6 +57,7 @@ const V = YTRagamTripo.terap(THREE, M, resep), R = YTGerakLapis.rig(THREE, M, { 
   - Tanpa desain musim ini (pakai warna khas): Guinea dan 28 klub di `YTKlubBolaBelum`.
   - Warna baju kiper sebagian besar perkiraan.
 - **Nomor**: nomor timnas ditulis dari ingatan. Nomor klub dicek; tanda `~` di `pindah.js` = sumbernya lama, bentrok, atau cuma satu.
+- `ronaldo.glb` dibuat dengan [Tripo AI](https://www.tripo3d.ai) dari gambar acuan pilihan user.
 - Tanpa lambang federasi/klub, sponsor, logo merek, dan garis bahu khas merek. Jangan ditambah.
 - Memakai rupa dan nama orang sungguhan untuk video komersial ada risikonya (hak atas citra diri), dan aturannya beda tiap negara. Putuskan dulu sebelum tayang; jangan membuat adegan yang menjatuhkan atau mengarang kelakuan orangnya.
 

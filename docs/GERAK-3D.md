@@ -27,6 +27,7 @@ Syarat model (tulis di prompt Tripo):
 - tangan sarung tinju (jari menyatu) seperti cetakan; jari yang terpisah mudah robek saat di-rig
 - proporsi mendekati cetakan (panjang lengan, lebar bahu, tinggi pinggul dalam ±25%)
 - tanpa logo atau simbol
+- buat gambar acuannya dulu dan minta user memilih, baru image-to-model; ringankan sendiri (`bola/alat/ringankan.mjs`), jangan pakai Smart Low Poly Tripo (permintaan user, hemat kredit)
 
 Langkah:
 1. Buat model di Tripo → **user memilih modelnya** → rig dengan rig Tripo (Mixamo) → unduh GLB → padatkan sampai ≤ 3 MB.
@@ -88,6 +89,8 @@ kain(t, SN || null);                                                            
 1. Sekali per tokoh: `node tools/tripo/peta-muka.cjs <tokoh.glb> assets/tokoh/<tokoh>.muka.json` (kulit muka harus polos dan terang).
 2. `const F = YTMukaTripo.pasang(THREE, R, peta)`, lalu tiap frame `F.pose(t, { expr, talk, look })`. `expr` boleh berupa jadwal: `[[0,'neutral'],[1.2,'shock']]`.
 3. Ekspresi bawaan tiap gerak: bagian `muka` di `tools/tripo/preset.json`.
+
+Tokoh pahatan yang alis, mata, dan mulutnya menyatu dengan kepala (gaya pemain bola) memakai `bola/muka-pahat.js`; caranya di `bola/README.md`.
 
 ## Memilih gerak
 1. Cari dulu di galeri: `node tools/tripo/galeri-tripo.mjs` → `dist/gerak-tripo.html`. User lebih suka gerak Tripo daripada mocap lama.
