@@ -191,6 +191,8 @@ export class Heli extends Rakit {
     }
     const K0 = kaca.map(j => j(0)), B0 = bukaan.map(j => j(0));
     if (kaca.length) this.temp(`${N}kaca`, gab(K0));
+    this.jendela = [...kaca, ...bukaan];
+    this.lubangKulit = [...K0, ...B0, ...kurang];
     const lubang = [...(ruang ? [`_${N}ruang`] : []), ...(kaca.length ? [`_${N}kaca`] : []), ...B0, ...kurang];
     const jadi = [`_${N}k`, ...lubang.map(b => `cut(${b})`)].join(' | ');
     const bagi = (nm, bentuk, bh) => {
@@ -209,14 +211,34 @@ export class Heli extends Rakit {
     if (kaca.length && ruang) bagi(`${N}_kaca`, `_${N}k | intersect(_${N}kaca) | cut(_${N}ruang)`, kacaBahan);
     // garis panel & bingkai: pita/pipa tipis yang mengikuti kulit
     const { cincin = [], datar = [], pintu = [] } = garis, rongga = [...(ruang ? [ruang] : []), ...(bak ? [bak] : [])];
-    const didalam = y => rongga.some(([p, q]) => y > p - .03 && y < q + .03), G = cincin.filter(y => !didalam(y)).map(y => lam.loft(.006, y - .008, y + .008));
+    const didalam = y => rongga.some(([p, q]) => y > p - .03 && y < q + .03), G = cincin.filter(y => !didalam(y)).map(y => lam.loft(.006, y - .008, y + .008)), jejakG = G.map((_, i) => [[-9, cincin.filter(y => !didalam(y))[i], 1.6]]);   // jejakG = titik tiap garis, dibaca belahSisi
     const dalam = cincin.filter(didalam);
     if (dalam.length) G.push(`${lam.loft(.006, Math.min(...dalam) - .1, Math.max(...dalam) + .1)} | cut(_${N}k) | intersect(${gab(dalam.map(y => kotak(9, .016, 9, 0, y, 2)))})${[...(kaca.length ? [`_${N}kaca`] : []), ...B0].map(q => ` | cut(${q})`).join('')}`);
+    if (dalam.length) jejakG.push(dalam.map(y => [-9, y, 1.6]));
+    if (datar.length) jejakG.push(datar.flatMap(([z, p, q]) => deret(p, q, 9).map(y => [-9, y, z])));
     if (datar.length) G.push(gab(datar.flatMap(([z, p, q]) => [1, -1].map(s => garis3(deret(p, q, Math.max(2, Math.round((q - p) / .6))).map(y => [s * lam.xs(y, z), y, z]), .009)))));
     const Gp = pintu.flatMap(j => lam.jejak(j)).map(t => garis3(t, .009));
-    if (Gp.length) G.push(gab(Gp));
-    G.forEach(q => bagi(`${N}_garis`, q, this.G));
+    if (Gp.length) { G.push(gab(Gp)); jejakG.push(pintu.flatMap(j => lam.jejak(j)).flat()); }
+    G.forEach((q, i) => { bagi(`${N}_garis`, q, this.G); this.isi.at(-1).jejak = jejakG[i]; });
     if (kaca.length && bingkai) bagi(`${N}_bingkai`, gab(kaca.flatMap(j => lam.jejak(j)).map(t => garis3(t, bingkai / 2))), bingkaiBahan);
+  }
+  /** Tampilan potong: dinding sisi x negatif (di luar x, ruas y, setinggi z) jadi part r_bukaa_*. belah = nama yang dibelah wilayah itu, pindah = nama yang ikut seluruhnya */
+  belahSisi({ x = -.35, y: [a, b], z: [c, d], belah = /^badan/, pindah = null }) {
+    const w = kotak(8, b - a, d - c, x - 4, (a + b) / 2, (c + d) / 2), baru = [];
+    this.isi.forEach(q => {
+      if (!q.nama || q.nama.startsWith('r_')) return baru.push(q);
+      if (pindah?.test(q.nama)) return baru.push({ ...q, nama: `r_bukaa_${q.nama}` });
+      const kena = ([px, py, pz]) => px < x && py > a + .02 && py < b - .02 && pz > c + .02 && pz < d - .02;
+      if (!belah.test(q.nama) || (q.jejak && !q.jejak.some(kena))) return baru.push(q);
+      if (q.titik) {   // benda berulang: dipilah per titik
+        [[true, 'r_bukaa_'], [false, '']].forEach(([ya, awal]) => { const T = q.titik.filter(p => kena(p) === ya); if (T.length) baru.push({ ...q, nama: awal + q.nama, titik: T, putar: q.putar?.filter((_, i) => kena(q.titik[i]) === ya) }); });
+        return;
+      }
+      const t = `sisi${this.seri++}`;
+      baru.push({ temp: `_${t} = ${q.bentuk}` }, { ...q, nama: `r_bukaa_${q.nama}`, bentuk: `_${t} | intersect(${w})` }, { ...q, bentuk: `_${t} | cut(${w})` });
+    });
+    this.isi = baru;
+    return w;
   }
   /** badan tambahan (selubung mesin, sponson, tonjolan) yang dipotong rongga kabin */
   tutup(nama, bentuk, bahan = this.A, kurang = []) { this.add(nama, [bentuk, ...(this.ruang ? [`cut(${this.ruang})`] : []), ...kurang.map(b => `cut(${b})`)].join(' | '), bahan); }
@@ -373,10 +395,17 @@ export class Heli extends Rakit {
     this.ulang(`${nama}_sabuk`, [-1, 1].map(s => `${kotak(.045, .012, .56, s * w * .22, dy - .05, .33, 0, [-7, 0, 0])} | add(${kotak(.18, .045, .012, s * w * .26, .02, .008, 0, [0, 0, s * 16])})`).reduce((p, q) => `${p} | add(${q})`), titik, M('canvas', hex('#cfc8ae'), .95), put);
   }
   /** Bangku pasukan lipat satuan: titik [[x,y,lantai, putarZ], …] (0 = menghadap depan) */
+  /** jarak x bangku yang punggungnya merapat ke dinding (tidak menembus kulit) */
+  rapat(x, y, lantai) { return this.ruang ? Math.sign(x) * Math.min(Math.abs(x), ...[.42, .75, 1.1].map(d => this.lam.x(y, lantai + d, -.05) - (d < .5 ? .22 : .29))) : x; }
   bangku(nama, titik, { h = .44, bahan = KANVAS, w = .46 } = {}) {
+    // bangku menghadap samping = bangku dinding: rapat ke kulit, hanya berkaki depan
+    const dinding = titik.filter(q => Math.abs(q[3]) === 90);
+    if (dinding.length && dinding.length < titik.length) { this.bangku(`${nama}_d`, dinding, { h, bahan, w }); titik = titik.filter(q => Math.abs(q[3]) !== 90); }
+    const wall = dinding.length === titik.length && dinding.length;
+    if (wall) titik = titik.map(([x, y, z, p]) => [this.rapat(x, y, z), y, z, p]);
     const T = titik.map(q => q.slice(0, 3)), put = titik.map(q => [0, 0, q[3] || 0]);
     this.ulang(`${nama}_kanvas`, `${kotak(w, .4, .035, 0, 0, h, .012)} | add(${kotak(w, .035, .56, 0, .22, h + .32, .012, [-6, 0, 0])})`, T, bahan, put);
-    this.ulang(`${nama}_rangka`, [-1, 1].map(s => pipa([[s * w * .5, -.2, 0], [s * w * .5, -.2, h - .01], [s * w * .5, .2, h - .01], [s * w * .5, .27, h + .64]], .014)).concat([kotak(w, .03, .03, 0, .27, h + .63)]).reduce((p, q) => `${p} | add(${q})`), T, ALU, put);
+    this.ulang(`${nama}_rangka`, [-1, 1].map(s => pipa([...(wall ? [[s * w * .5, -.12, .01]] : [[s * w * .5, -.2, 0]]), [s * w * .5, -.2, h - .01], [s * w * .5, .2, h - .01], [s * w * .5, .27, h + .64]], .014)).concat([kotak(w, .03, .03, 0, .27, h + .63)]).reduce((p, q) => `${p} | add(${q})`), T, ALU, put);
     this.ulang(`${nama}_sabuk`, [-1, 1].map(s => `${kotak(.045, .012, .5, s * w * .24, .19, h + .32, 0, [-6, 0, 0])}`).concat([kotak(w * .9, .045, .012, 0, 0, h + .025)]).reduce((p, q) => `${p} | add(${q})`), T, M('canvas', hex('#cfc8ae'), .95), put);
   }
   /** Kokpit dua kursi berdampingan. y,z = titik dudukan kursi; lantai; panel = [y, zBawah, zAtas, lebar] */
@@ -387,7 +416,7 @@ export class Heli extends Rakit {
     if (panel) {
       const [yp, z0, z1, w] = panel, ruang = this.ruang ? ` | intersect(${this.lam.loft(-.05, Math.max(this.lam.y0 + .08, yp - 1), yp + 1)})` : '';
       this.add(`${nama}_panel`, `${prismaX([[yp - .34, z0], [yp - .02, z0], [yp - .06, z1 - .03], [yp + .06, z1], [yp + .05, z1 + .035], [yp - .34, z1 + .01]], -w / 2, w / 2)}${ruang}`, HITAM);
-      const zm = (z0 + z1) / 2 + .02, T = (px, pz) => [px, yp - .035 - ((pz - z0) / (z1 - z0)) * .03, pz];
+      const zm = (z0 + z1) / 2 + .02, T = (px, pz) => [px, yp - .015 - ((pz - z0) / (z1 - .03 - z0)) * .04, pz];   // muka papan condong: alat duduk rata di permukaannya
       if (gaya === 'layar') {
         const n = satu ? 3 : w > 1.3 ? 6 : 4, xs = deret(-w / 2 + .17, w / 2 - .17, n);
         this.ulang(`${nama}_layar_bingkai`, kotak(.2, .02, .19, 0, 0, 0, .006), xs.map(q => T(q, zm)), CAT('#4a4d4e', .7));
@@ -564,9 +593,12 @@ export function ukur({ D, n, a0 = 0, badan: [ya, yb], T, y = 0, W = 0, c = .06 }
 }
 
 /** daftar(aset): kunci → {data, buat}. Mengembalikan fungsi aset(kunci, data, opsiHeli, K => …) yang mengisi ASET & DATA kit pemanggil */
+/** rakitan luar yang sudah jadi: dibaca kit interior (lam, lubangKulit, titik) */
+export const RAKITAN = {};
 export const pendaftar = (ASET, DT) => (kunci, data, opsi, buat) => {
   const K = new Heli(kunci, opsi);
   buat(K);
+  RAKITAN[kunci] = K;
   if (kunci.endsWith('-dalam')) { ASET[kunci] = () => K.baris; return; }
   DT[kunci] = { halus: 30, kotor: 0, ...data, poros: { ...K.poros, ...data.poros }, anak: { ...K.anak, ...data.anak }, gerak: { ...K.gerak, ...data.gerak }, titik: { ...K.titik, ...data.titik } };
   if (data.berdiri) DT[kunci].titik.berdiri = data.berdiri;
@@ -590,7 +622,7 @@ export function isiKabin(K, { y, z, langit, kok, bangku = [], sekatTengah = null
   if (sekatTengah) K.sekat('sekat_tengah', sekatTengah[0], { zBawah: z - .05, zAtas: sekatTengah[1] || langit, tebalKulit: t, pintu: sekatTengah[2] || null });
   if (kok) K.kokpit({ lantai: z, ...kok });
   if (bangku.length) K.bangku('bangku', bangku.map(([x, yy, p]) => [x, yy, z, p]));
-  bangku.forEach(([x, yy, p], i) => K.duduk(x, yy, z + .45, (-p * Math.PI) / 180, `pasukan ${i + 1}`));
+  bangku.forEach(([x, yy, p], i) => K.duduk(Math.abs(p) === 90 ? K.rapat(x, yy, z) : x, yy, z + .45, (p * Math.PI) / 180, `pasukan ${i + 1}`));
 }
 /** roket/rudal di gantungan samping kabin: palang + muatan */
 export function gantungan(K, x0, x1, y, z, jenis, { h = .14, dua = true, sisi = null, r = .035 } = {}) {

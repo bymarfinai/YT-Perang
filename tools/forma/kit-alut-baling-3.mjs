@@ -2,7 +2,7 @@
 // Pakai: node tools/forma/kit-alut-baling-3.mjs [kunci…]
 import { Bentuk, kulitBadan, sayapUtama, bidang, stabilo, siripTegak, ujungBulat, elips, pitaKamu, bercak, kokpit, kanopi, cowling, nasel, sumurRoda, runcing, kipas, knalpot, radiator, kakiUtama, rodaEkor, rodaPesawat, rodaBersepatu,
   larasMG, cermin, senapanCincin, senapanBola, hidungKaca, kubahBadan, kubahSenapan, kacaAngin, torpedoUdara, antenaKawat, pitot, lampuSayap, pilon, tangkiLuar, bomMulus, tempel, gelang, garisBadan, jendela, silinderRadial, tiangLicin, kawat,
-  Pesawat, daftar, DALAM, LOGAM, GELAP, KNALPOT, badan, cangkang, kotak, silinder, bubutY, bola, pipa, prismaX, prismaY, prismaZ, deret, lingkar, DUA, CAT, HITAM, BENING, KANVAS, KULIT, KROM, BESI, LAMPU, M, hex, rudal, tulis } from './kit-alut-baling.mjs';
+  Pesawat, daftar, DALAM, LOGAM, GELAP, KNALPOT, badan, cangkang, kotak, silinder, bubutY, bola, pipa, prismaX, prismaY, prismaZ, deret, lingkar, DUA, CAT, HITAM, BENING, KANVAS, KULIT, KROM, BESI, LAMPU, M, hex, rudal, tulis, rangkaGanda, bibirKokpit, diSayap, senapanTetap } from './kit-alut-baling.mjs';
 import { nol } from './kit-alut-baling-2.mjs';
 const ASET = {};
 export const DATA = {};
@@ -243,6 +243,35 @@ buat('serang-serbaguna-65', { nama: 'Pesawat serang bermuatan berat 1965', kelom
   lampuSayap(K, 7.5, -.2, Z + .16);
   pitot(K, -6.7, -.75, Z + .02, .55);
   antenaKawat(K, [0, 1.95, Z + .74], [0, 6.6, Z + 2.24], .4);
+});
+
+/* ---------- TORPEDO SAYAP GANDA 1939 ---------- Swordfish Mk I. P 10,87 × L 13,87 × T 3,76. Ciri: sayap ganda penuh kawat di zaman pesawat logam, mesin bundar bercincin, tiga kokpit terbuka, torpedo di antara kaki roda tetap. */
+buat('torpedo-sayap-ganda-39', { nama: 'Pesawat torpedo sayap ganda 1939', kelompok: KEL, acuan: 'Fairey Swordfish Mk I', tahun: 1939, ukuran: [13.87, 10.87, 3.9] }, K => {
+  const Z = 1.98, A = CAT('#6d7a74', .82), A2 = CAT('#59655a', .82), P = CAT('#b4bab4', .8), kamu = [{ bahan: A2, poli: [pitaKamu(-1.4, .8, .2, .25, .4), pitaKamu(.6, .8, -.2, .3, 1.7), pitaKamu(3.2, .9, .2, .3, 2.2), pitaKamu(6, .8, -.2, .3, 1)] }];
+  const B = new Bentuk([[-2.3, .48, .5, .52, Z], [-1.5, .5, .56, .62, Z, 2.4, 3], [-.4, .48, .56, .66, Z, 2.4, 4], [1.6, .46, .54, .62, Z, 2.4, 4], [3.2, .34, .42, .46, Z + .06, 2.4, 4], [5.6, .14, .22, .24, Z + .18, 3, 4], [7.1, .04, .1, .1, Z + .26, 3, 3]], { seg: 26 });
+  kokpit(K, B, { y: -.05, w: .34, z: Z + .02, depan: .7, belakang: .32, lantai: .36, bidik: true });
+  kokpit(K, B, { y: 1.05, w: .34, z: Z + .0, depan: .4, belakang: .36, lantai: .36, panel: false, tongkat: null, peran: 'pengamat' });
+  kokpit(K, B, { y: 1.95, w: .33, z: Z + .0, depan: .34, belakang: .4, lantai: .36, hadap: 180, panel: false, tongkat: null, peran: 'penembak belakang' });
+  kulitBadan(K, 'badan', B, { bahan: A, bawah: { bahan: P, k: .3 }, kamu, panel: [-1.5, -.8], garis: [[-25, 2.4, 6.6], [-50, 2.4, 6.6]] });
+  bibirKokpit(K, B, -.72, .26, .33); bibirKokpit(K, B, .68, 2.32, .33); kacaAngin(K, 0, -.75, Z + .5, .42, .28);
+  senapanCincin(K, 'mgbelakang', 0, 2.0, Z + .52, { R: .3, dongak: 14, L: .85, cincin: false });
+  silinderRadial(K, 'mesin', 0, -2.55, Z, .6, { n: 9, baris: 1 });
+  K.add('cincin_mesin', bubutY([[.6, 0], [.64, .03], [.69, -.02], [.7, -.3], [.69, -.42], [.67, -.42], [.67, -.1], [.63, -.02], [.6, 0]], 0, -2.85, Z, 28), CAT('#7a5a44', .5, .4));
+  K.add('gas', pipa([[.5, -2.3, Z - .35], [.62, -1.9, Z - .42], [.66, -.9, Z - .42]], .07), KNALPOT);
+  const At = [[.004, -1.3, 1.85, Z + 1.32, .1, .03, 0], [6.1, -1.0, 1.85, Z + 1.5, .09, .03, 0], [6.65, -.8, 1.55, Z + 1.51, .07, .02, 0], [6.935, -.4, .95, Z + 1.515, .05, .02, 0]], Bw = [[.47, -.95, 1.75, Z - .52, .1, .03, 0], [5.6, -.7, 1.75, Z - .32, .09, .03, 0], [6.1, -.5, 1.45, Z - .31, .07, .02, 0], [6.4, -.1, .9, Z - .305, .05, .02, 0]];
+  sayapUtama(K, 'sayapatas', At, { atas: A, bawah: P, kamu, ail: [3.5, 6.5, .76], rusuk: deret(.8, 6.0, 10), rusukBahan: A }); sayapUtama(K, 'sayapbawah', Bw, { atas: A, bawah: P, kamu, rusuk: deret(1.1, 5.5, 8), rusukBahan: A });
+  rangkaGanda(K, Bw, At, [[2.6, 2.7], [5.2, 5.4]], { xDalam: [.5, .6], bahan: A2 });
+  DUA.forEach(([s, n]) => { K.add('kabane_' + n, `${tiangLicin([s * .4, -.95, Z + .45], [s * .62, -.95, Z + 1.34], .1, .035)} | add(${tiangLicin([s * .4, .0, Z + .45], [s * .62, -.05, Z + 1.34], .1, .035)}) | add(${tiangLicin([s * .4, -.95, Z + .45], [s * .62, -.05, Z + 1.34], .07, .03)})`, A2);
+    rodaPesawat(K, 'f' + n, s * 1.45, -1.3, .4, .2, s); K.add('kaki_' + n, `${tiangLicin([s * 1.3, -1.3, .4], [s * 1.35, -.75, Z - .5], .14, .06)} | add(${tiangLicin([s * 1.3, -1.3, .42], [s * .45, -1.5, Z - .42], .1, .045)}) | add(${tiangLicin([s * 1.3, -1.26, .42], [s * .45, -.2, Z - .55], .1, .045)}) | add(${silinder(.03, .3, s * 1.36, -1.3, .4, 'x', 10)})`, A2);
+    K.add('tiang_ekor_' + n, tiangLicin([s * .14, 6.2, Z - .02], [s * 1.2, 6.25, Z + .5], .07, .03), A2); });
+  K.add('tangki_tengah', badan([[-1.25, .3, .06, .1, Z + 1.36, 3], [-.4, .5, .14, .12, Z + 1.36, 3], [.5, .3, .05, .08, Z + 1.36, 3]], { seg: 18 }), A);
+  torpedoUdara(K, 0, -2.0, Z - .98, .225, 4.95);
+  stabilo(K, ujungBulat([[.05, 5.55, 1.5, Z + .5, .08, 0, 0], [1.75, 5.65, 1.4, Z + .5, .07, 0, 0]], .5, .4), { atas: A, bawah: P, kamu, elev: [.1, 2.1, [6.3, 6.3]] });
+  siripTegak(K, 'sirip', [[Z + .15, 6.0, 1.45], [Z + .6, 5.9, 1.75], [Z + 1.1, 6.15, 1.5], [Z + 1.4, 6.45, 1.05], [Z + 1.5, 6.75, .6]], { bahan: A, kemudi: { z0: Z + .17, z1: Z + 1.47, u: [6.75, 6.8] } });
+  kipas(K, 'baling', 0, -2.95, Z, 1.6, 3, { lebar: .28, spinner: [.12, .22], bahan: CAT('#4d4f50', .5, .3) });
+  K.add('kait', pipa([[0, 4.8, Z - .3], [0, 6.2, Z - .12], [0, 6.32, Z - .2]], .022), GELAP);
+  rodaEkor(K, 0, 6.2, Z + .02, .15, .1, { zR: 1.25 });
+  lampuSayap(K, 6.75, -.5, Z + 1.54); antenaKawat(K, [0, 2.6, Z + .5], [0, 6.9, Z + 1.45], .3);
 });
 
 if (import.meta.url === `file://${process.argv[1]}`) tulis('kit-alut-baling-3.mjs', ASET);

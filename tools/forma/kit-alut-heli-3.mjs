@@ -128,8 +128,8 @@ function hidungMesin(K, o) {
   K.add('sekat_kokpit', `${lam.loft(-.041, yk + .53, yk + .56)} | intersect(${kotak(9, 9, zk - o.dasar + .5, 0, yk, (zk + o.dasar + .5) / 2)}) | cut(${kotak(.62, 1, 1.2, .0, yk + .5, zk + .55)})`, K.D);
   K.kokpit({ x: xk * .52, y: yk, z: zk + .34, lantai: zk, panel: [yk - .72, zk + .3, zk + .66, xk * 1.5], gaya: 'jarum', kursi: 'polos', atas: [yk + .05, o.langit - .06] });
   const Y = deret(o.bangku[0], o.bangku[1], o.bangku[2]), xb = o.bangku[3];
-  K.bangku('bangku', [...Y.map(y => [xb, y, o.dasar, 90]), ...Y.filter(y => y > pintu[1][0] || y < pintu[0][0] - .1).map(y => [-xb, y, o.dasar, -90])]);
-  Y.forEach((y, i) => { K.duduk(xb, y, o.dasar + .45, -Math.PI / 2, `pasukan ${i + 1}`); });
+  K.bangku('bangku', [...Y.map(y => [xb, y, o.dasar, -90]), ...Y.filter(y => y > pintu[1][0] || y < pintu[0][0] - .1).map(y => [-xb, y, o.dasar, 90])]);
+  Y.forEach((y, i) => { K.duduk(K.rapat(xb, y, o.dasar), y, o.dasar + .45, -Math.PI / 2, `pasukan ${i + 1}`); });
   // jendela kipas hidung (jala udara) + knalpot
   o.jala.forEach(([y, z, w, h], i) => DUA.forEach(([s, n]) => K.ulang(`jala_${i}${n}`, kotak(.03, w, .022), deret(z - h / 2, z + h / 2, 6).map(q => [s * (lam.xs(y, q) + .0), y, q]), HITAM)));
   K.jenjang([[yk - .2, o.dasar + .55], [yk - .15, o.dasar + 1.0]].filter(q => q[1] < zk - .1), { p: .3 });

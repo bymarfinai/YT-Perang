@@ -10,7 +10,7 @@ export const ASAL = {}, DATA = {};
 for (const k of fs.readdirSync(DIR).filter(n => /^kit-alut-.*\.mjs$/.test(n)).sort()) {
   try {
     const m = await import(new URL(k, DIR));
-    for (const [kunci, d] of Object.entries(m.DATA || {})) { DATA[kunci] = d; ASAL[kunci] = k; }
+    for (const [kunci, d] of Object.entries(m.DATA || {})) { if (kunci.endsWith('-dalam')) continue; DATA[kunci] = d; ASAL[kunci] = k; }   // berkas isi ikut luarnya, bukan benda sendiri
   } catch (e) { console.error('kit dilewati:', k, e.message.split('\n')[0]); }
 }
 const ada = k => fs.existsSync(new URL(`../../assets/forma/${k}.glb`, import.meta.url));

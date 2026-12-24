@@ -71,9 +71,9 @@ const G3 = 'Jet Perang Dingin 1960–1970', G4 = 'Jet tempur 1970–1990', GS = 
 
 /* Ciri: hidung menunduk, ujung sayap menekuk naik bergigi, ekor datar menukik ke bawah, mulut udara bersekat besar, dua kokpit berurutan, ekor menjulur di atas pipa buang. P 19,2 × L 11,71 × T 5,02 */
 jet('jet-serbaguna-dua-awak-67', ['Jet serbaguna dua awak 1967', G3, 'F-4E Phantom II', 1967, [11.71, 19.2, 5.02]], {
-  cat: { ...SEA.cat }, kamo: { warna: SEA.kamo, n: [6, 5], r: [1.8, 1.6], lebar: 5.5, benih: 31 }, panjang: 19.0, seg: 24, n: 2,
+  cat: { ...SEA.cat }, kamo: { warna: SEA.kamo, n: [5, 3], r: [2, 2], lebar: 5.5, benih: 31 }, panjang: 19.0, seg: 24, n: 2,
   badan: [[0, .012, .012, .012, 1.92], [.3, .13, .13, .13, 1.92], [1.6, .4, .41, .41, 1.96], [3.2, .57, .6, .6, 2.04], [5.2, .66, .76, .7, 2.1], [7.6, .74, .84, .66, 2.14, 2.2], [10, .84, .8, .6, 2.16, 2.4], [12.8, .8, .68, .45, 2.2, 2.4], [15, .5, .52, .2, 2.34], [17.6, .2, .27, .16, 2.5], [18.95, .06, .1, .08, 2.56]],
-  ruas: [[1.35, 'radom'], [14.6, 'atas'], [18.95, 'logam']], panel: [2.4, 8.3, 9.8, 11.4, 13, 14.58, 16.4],
+  ruas: [[1.35, 'radom'], [14.6, 'atas'], [18.95, 'logam']], panel: [2.4, 8.3, 10.4, 12.6, 14.58],
   kanopi: [{ st: [[3.3, .06, 2.72], [3.75, .3, 3.04], [4.4, .37, 3.24], [5.1, .37, 3.26], [5.5, .36, 3.24]], depan: 4.1, kursi: [[4.95]], jeruji: [1.0], maks: .7 }, { st: [[5.56, .36, 3.24], [6.1, .37, 3.28], [6.8, .34, 3.22], [7.5, .28, 3.08]], depan: 5.56, kursi: [[6.5, .04]], maks: .7, hud: 0 }],
   mulut: [{ x: .92, st: [[6.35, .3, .56, .56, 2.1, 3], [8, .4, .6, .6, 2.05, 3], [11, .46, .55, .6, 1.98, 2.6, 2.6, -.08], [13.6, .5, .5, .52, 1.85, 2.1, 2.1, -.26], [15.1, .5, .5, .5, 1.78, 2, 2, -.32]], miring: [0, 10], geser: .08, tebal: .025, dalam: .9, sekat: [.72, 5.75, .9, 2.12, 1.2, .1] }],
   sayap: { st: [[.75, 8.1, 6.4, 1.62, .34], [3.95, 12.1, 3.05, 1.62, .16], [3.97, 11.85, 3.3, 1.63, .16], [5.6, 14.05, 1.55, 1.98, .06], [5.855, 14.55, .8, 2.03, .03]], garis: [[1.4, .8, 3.9, .76], [4.05, .1, 5.5, .12], [1.4, .1, 3.8, .1]], rusuk: [3.93] },
@@ -81,7 +81,7 @@ jet('jet-serbaguna-dua-awak-67', ['Jet serbaguna dua awak 1967', G3, 'F-4E Phant
   ekor: { st: [[.22, 15.6, 2.75, 2.5, .16], [2.5, 17.75, 1.15, 1.6, .06], [2.7, 18.05, .65, 1.52, .03]], sPoros: 17.4 },
   nosel: { x: .6, s: 14.95, z: 1.78, R: .5, L: 1.2, R2: .43 },
   roda: { depan: [5.0, .23, .13, 2, 1.55], utama: [2.7, 10.9, .39, .28, 1] },
-  muatan: [['aim7', .62, { badan: 1, s: 11.0, z: 1.3, tiang: 0 }], ['aim9', 2.35, { ts: .2, s: 9.6, u: .4 }], ['tangki', 3.75, { R: .33, L: 5.2, w: '#b9bcb8', ts: .24, sirip: 1 }], ['mk82', 0, { s: 7.6, ts: .16, n: 3, baris: 2 }]],
+  muatan: [['aim7', .62, { badan: 1, s: 11.0, z: 1.3, tiang: 0 }], ['aim9', 2.35, { ts: .2, s: 9.6, u: .4 }], ['tangki', 3.75, { R: .33, L: 5.2, w: '#b9bcb8', ts: .24, sirip: 1 }], ['mk82', 0, { s: 8.6, ts: .16, n: 3 }]],
   antena: [[9.4, .28]],
 }, (K, J) => { K.add('wadah_gatling', new Kulit([[.9, .1, .1, .1, 1.5], [1.4, .16, .15, .15, 1.48], [3.2, .17, .16, .16, 1.46], [4.3, .03, .06, .05, 1.5]], { seg: 14, n: 3 }).loft(), J.B.bawah); K.add('moncong_gatling', silinder(.08, .08, 0, .88, 1.5, 'y', 12), HITAM); });
 
@@ -197,9 +197,9 @@ jet('jet-tegak-85', ['Jet lepas landas tegak', GS, 'AV-8B Harrier II', 1985, [9.
 
 /* Ciri: kanard besar berpunggung tinggi di depan sayap delta, badan gemuk, satu mesin besar, sirip bisa dilipat, roda utama berderet dua. P 16,3 × L 10,6 × T 5,9 */
 jet('jet-kanard-71', ['Jet delta berkanard 1971', G3, 'Saab AJ 37 Viggen', 1971, [10.6, 16.3, 5.9]], {
-  cat: { atas: '#5c6b52', bawah: '#a3adb0', sirip: '#5c6b52', radom: '#2b2d30', kilap: [.72, .08], garis: '#3b4236' }, kamo: { jenis: 'pecah', warna: ['#404b3c', '#8a7a58'], n: [7, 5], r: [1.6, 1.3], lebar: 5, benih: 27 }, panjang: 15.6, geser: .2, seg: 24, n: 2,
+  cat: { atas: '#5c6b52', bawah: '#a3adb0', sirip: '#5c6b52', radom: '#2b2d30', kilap: [.72, .08], garis: '#3b4236' }, kamo: { jenis: 'pecah', warna: ['#404b3c', '#8a7a58'], n: [5, 3], r: [1.8, 1.7], lebar: 5, benih: 27 }, panjang: 15.6, geser: .2, seg: 24, n: 2,
   badan: [[0, .012, .012, .012, 2.35], [.35, .13, .13, .13, 2.35], [1.8, .46, .46, .46, 2.38], [3.4, .62, .64, .62, 2.42], [5.4, .74, .82, .74, 2.45], [7.6, .84, .92, .78, 2.46, 2.2], [10, .84, .86, .78, 2.47, 2.2], [12.4, .74, .74, .72, 2.48], [14.4, .62, .62, .62, 2.5]],
-  radom: 1.75, panel: [2.5, 7.4, 9, 10.6, 12.2, 13.4], pitot: [0, 2.35, .04, .5],
+  radom: 1.75, panel: [2.5, 7.4, 10, 12.4], pelat: [], pitot: [0, 2.35, .04, .5],
   kanopi: { st: [[2.9, .08, 2.98], [3.4, .35, 3.32], [4.1, .43, 3.54], [5.0, .4, 3.54], [6.2, .24, 3.32]], depan: 3.75, kursi: [[4.75]], jeruji: [1.0], bingkai: [5.5] },
   mulut: [{ x: .84, st: [[5.1, .32, .56, .56, 2.5, 2.4], [6.4, .4, .6, .6, 2.48, 2.4], [9, .38, .56, .58, 2.44, 2.3], [11.6, .16, .34, .4, 2.46]], miring: [0, 12], geser: .08, tebal: .025, dalam: .8, sekat: [.62, 4.95, .35, 2.5, .85] }],
   kanard: { st: [[.75, 5.9, 3.1, 2.98, .18], [2.6, 8.45, 1.0, 3.04, .05], [2.73, 8.7, .55, 3.04, .03]], gerakan: [1.15, 2.55, .42, 'kanard'] },
@@ -430,7 +430,7 @@ jet('jet-kapal-induk-serbaguna-83', ['Jet kapal induk serbaguna', G4, 'F/A-18C H
 
 /* Keluarga MiG-29/35: sayap menyatu dengan bilah lebar, dua mesin terpisah di bawah, dua sirip, ekor datar menonjol, bola pencari panas di depan kaca. */
 export const fulkrum = (jet, kunci, info, o = {}, ciri) => jet(kunci, info, {
-  cat: { atas: '#8f9ba0', bawah: '#aeb8bc', sirip: '#8f9ba0', radom: '#6b757a', ...(o.cat || {}) }, kamo: o.kamo === undefined ? { warna: ['#6d7a70'], n: [6], r: [1.7], lebar: 5.2, benih: 71 } : o.kamo, panjang: 16.6, geser: .1, seg: 24,
+  cat: { atas: '#8f9ba0', bawah: '#aeb8bc', sirip: '#8f9ba0', radom: '#6b757a', ...(o.cat || {}) }, kamo: o.kamo === undefined ? { warna: ['#6d7a70'], n: [6], r: [1.7], lebar: 5.2, benih: 71 } : o.kamo, panjang: 16.6, geser: .1, seg: 22, n: 2,
   badan: [[0, .012, .012, .012, 1.95], [.35, .13, .13, .13, 1.96], [1.6, .42, .42, .42, 2.0], [3, .53, .58, .56, 2.1], [4.8, .58, .72, .6, 2.2], [6.8, .74, .66, .44, 2.3, 2.3], [9, 1.0, .46, .28, 2.32, 2.4], [12, 1.0, .3, .2, 2.28, 2.8], [14.6, .85, .14, .12, 2.24, 3], [16, .5, .06, .06, 2.24, 3]],
   radom: 1.7, panel: [2.5, 7.6, 9.2, 10.8, 12.4], pitot: [0, 1.95, .04, .75], era: o.era || 'jarum',
   kanopi: o.kanopi || { st: [[2.75, .06, 2.72], [3.2, .3, 3.02], [3.9, .38, 3.24], [4.7, .36, 3.24], [5.8, .22, 3.0]], depan: 3.55, kursi: [[4.4]] },
@@ -443,7 +443,7 @@ export const fulkrum = (jet, kunci, info, o = {}, ciri) => jet(kunci, info, {
   roda: { depan: [4.7, .29, .14, 2, 1.6], utama: [1.55, 9.2, .42, .28, 1, 1.7] },
   muatan: o.muatan || [['r27', 2.45, { ts: .24 }], ['r73', 3.4, { ts: .2 }], ['r60', 4.25, { ts: .18 }], ['tangki', 0, { R: .33, L: 5, s: 6.6, ts: .12, w: '#aeb8bc' }]],
   antena: [[8.4, .26]], lubang_meriam: [[.62, 2.42, 5.0, .5, .09, -1]],
-}, (K, J) => { K.add('pencari_panas', bola(.13, .15, .14, .2, 2.85, 2.7, 12), M('glass', hex('#26323a'), .1, .3)); DUA.forEach(([s, n]) => K.ulang('kisi_atas' + n, kotak(.42, .05, .02, 0, 0, 0), [0, 1, 2, 3, 4].map(i => [s * .92, 6.7 + i * .16, 2.33 + .17]), J.B.gelap)); ciri?.(K, J); });
+}, (K, J) => { K.add('pencari_panas', bola(.12, .16, .12, .2, 2.85, 2.63, 14), M('glass', hex('#26323a'), .1, .3)); DUA.forEach(([s, n]) => K.ulang('kisi_atas' + n, kotak(.42, .05, .02, 0, 0, 0), [0, 1, 2, 3, 4].map(i => [s * .92, 6.7 + i * .16, 2.33 + .17]), J.B.gelap)); ciri?.(K, J); });
 fulkrum(jet, 'jet-dua-sirip-83', ['Jet tempur garis depan', G4, 'MiG-29', 1983, [11.36, 17.32, 4.73]]);
 
 /* Keluarga Su-27: hidung menunduk seperti bangau, punggung melengkung, dua terowongan mesin terpisah jauh, "sengat" di ekor, dua sirip di balok luar. */
@@ -464,7 +464,7 @@ export const flanker = (jet, kunci, info, o = {}, ciri) => {
     roda: { depan: [6.3, .34, .2, 1, 2.1], utama: [2.15, 12.0, .52, .34, 1, 2.2], pintu: 1.2, ...(o.roda || {}) },
     muatan: o.muatan || [['r27', 0, { badan: 1, s: 8.6, z: 2.0, ts: .4 }], ['r27', 0, { badan: 1, s: 13.0, z: 2.0, ts: .4 }], ['r27', 3.5, { ts: .28 }], ['r73', 5.0, { ts: .24 }], ['r73', 6.98, { ujung: 1 }]],
     antena: [[9.8, .28]], lubang_meriam: [[.62, 3.0, 6.3, .6, .1, 1]],
-  }, (K, J) => { if (o.pencari !== 0) K.add('pencari_panas', bola(.15, .17, .16, o.xp || 0, 3.55, 3.24, 12), M('glass', hex('#26323a'), .1, .3)); ciri?.(K, J); });
+  }, (K, J) => { if (o.pencari !== 0) K.add('pencari_panas', bola(.135, .18, .135, o.xp || 0, 3.55, 3.16, 14), M('glass', hex('#26323a'), .1, .3)); ciri?.(K, J); });
 };
 flanker(jet, 'jet-bangau-85', ['Jet tempur unggul udara dua sirip', G4, 'Su-27S', 1985, [14.7, 21.94, 5.93]]);
 

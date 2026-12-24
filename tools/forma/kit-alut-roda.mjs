@@ -40,7 +40,10 @@ export function buat(DATA, ASET) {
       D.poros = {}; D.anak = {}; D.gerak = {}; D.titik = {}; D.buka = data.buka || [];
       PERANG_POROS[kunci] = D.poros; PERANG_ANAK[kunci] = D.anak;
       const K = new Kend(kunci, D);
+      BADAN.delete(D);
       fn(K);
+      // titik orang dari berkas interior (kit-alut-roda-5) digabung ke kunci luarnya
+      Object.entries(D.titikDalam || {}).forEach(([k, v]) => { D.titik[k] = [...(D.titik[k] || []), ...v]; });
       // cucu didahulukan: forma.js menghitung letak relatif anak sekali jalan
       const dalam = id => (D.anak[id] ? 1 + dalam(D.anak[id]) : 0);
       D.anak = Object.fromEntries(Object.entries(D.anak).sort((a, b) => dalam(b[0]) - dalam(a[0])));
@@ -80,6 +83,10 @@ const interp = (seg, a) => {   // nilai kedua terbesar di potongan garis pada ni
 };
 const garis = (p, tutup) => p.slice(0, tutup ? undefined : -1).map((q, i) => [q, p[(i + 1) % p.length]]);
 let nomor = 0;
+// badan berongga yang pernah dibuat, supaya berkas interior bisa melapisi dinding dalamnya: DATA[kunci] → [{B, tebal, rongga, lubang, buka}]
+export const BADAN = new Map();
+/** rongga yang menyempit di antara ruang roda: di bawah za selebar ±xa, di atasnya bebas */
+export const ruang = (xa, za, y0, y1, z0, z1) => `${kotak(9, y1 - y0, z1 - za, 0, (y0 + y1) / 2, (z1 + za) / 2)} | add(${kotak(2 * xa, y1 - y0, za - z0 + .05, 0, (y0 + y1) / 2, (z0 + za + .05) / 2)})`;
 export class Badan {
   /** sisi = [[y,z]…] tertutup · tampang = separuh [[x,z]…] bawah→atas · denah = separuh [[x,y]…] depan→belakang
    *  iris = [[titik],[normal keluar]] bidang pemotong (dicerminkan kiri-kanan) · arch = [{y,r,z,xin,gaya:'bundar'|'trapesium',bawah}] ruang roda */
@@ -138,6 +145,7 @@ export class Badan {
     daerah.forEach(([id, w]) => { K.temp(`${this.n}k${id}`, `${dasar} | intersect(${w})`); pecah(`_${this.n}k${id}`, `r_${id}_`, ''); });
     if (daerah.length) { K.temp(`${this.n}ks`, potong(dasar, daerah.map(q => q[1]))); pecah(`_${this.n}ks`, '', ''); } else pecah(dasar, '', '');
     this.rongga = rongga;
+    if (rongga && K.D) BADAN.set(K.D, [...(BADAN.get(K.D) || []), { B: this, tebal, rongga, lubang, buka }]);
     // dinding dalam ruang roda gelap + bibir spatbor
     this.arch.forEach((a, i) => DUA.forEach(([s, sd]) => {
       if (dalamArch) K.add(`arch_dalam${i}_${sd}`, `${prismaX(this.polaArch({ ...a, r: a.r - .015, rd: (a.rd ?? a.r) - .015, rb: (a.rb ?? a.r) - .015, tinggi: (a.tinggi ?? a.r) - .015 }), s * a.xin - .006, s * a.xin + .006)} | intersect(${kotak(9, 9, 4, 0, a.y, 2.35)})`, dalamArch);
@@ -510,15 +518,16 @@ const BTR = {
     asap(K, 'asap_l', -.62, y + .35, z + .36, -1, { jumlah: 3, awalan: 'r_menara_', arah: 25 });
     asap(K, 'asap_r', .62, y + .35, z + .36, 1, { jumlah: 3, awalan: 'r_menara_', arah: 25 });
   },
-  rakit(K, C, C2, { menara: m = 'kecil', loreng = [] } = {}) {
+  rakit(K, C, C2, { menara: m = 'kecil', loreng = [], jadi = {} } = {}) {
     const H = this.badan(K), Y = this.y;
-    H.jadi('lambung', C, { loreng });
-    semuaRoda(K, { x: 1.2, ys: Y, R: .565, Wd: .33, cat: C });
+    H.jadi('lambung', C, { loreng, ...jadi });
+    semuaRoda(K, { x: 1.2, ys: Y, R: .565, Wd: .33, cat: C, ...(jadi.rongga ? { suspensi: null } : {}) });
+    if (jadi.rongga) K.ulang('as_roda', silinder(.1, .24, 0, 0, 0, 'x', 14), Y.flatMap(y => DUA.map(([s]) => [s * 1.0, y, .565])), HITAM);   // lengan ayun akan menembus ruang dalam
     // jendela depan berpenutup baja terbuka (tutupnya terangkat)
     DUA.forEach(([s, sd]) => {
       const x = s * .42, yk = -2.52;
       H.tempel(`kaca_bingkai_${sd}`, kotak(.52, 1, .27, x, yk, 1.77), .03, C2);
-      H.tempel(`kaca_${sd}`, kotak(.42, 1, .19, x, yk, 1.77), .036, KACA);
+      H.tempel(`kaca_${sd}`, kotak(.42, 1, .19, x, yk, 1.77), .036, jadi.rongga ? BENING : KACA);
       K.add(`atap_tudung_${sd}`, `${kotak(.5, .34, .025, x, -2.44, 2.01, .008, [-14, 0, 0])} | add(${pipa([[x, -2.4, 1.96], [x, -2.52, 2.02]], .012)})`, C2);
       H.pelat(`lengkung_roda_${sd}`, s, [-3.05, 2.85], [1.2, 1.29], .05, C2, 0);
       // pintu samping belah dua (atas ke depan, bawah jadi tangga) di celah antara gandar 2 dan 3
@@ -551,14 +560,18 @@ const BTR = {
     baling(K, 'corong', 0, 3.86, .98, .27);
     K.add('corong_tutup', `${bubut([[0, 0], [.33, 0], [.33, .03], [0, .06]], 24)} | rot(-72,0,0) | move(0,3.9,1.4)`, C2);
     kabelDerek(K, 'kabel', [[-1.12, -1.9, 1.86], [-1.09, -.9, 1.93], [-1.1, .2, 1.92], [-1.1, 1.3, 1.92]], .018);
-    alatSamping(K, 'alat', 1, 1.3, 1.55, 1.62);
+    alatSamping(K, 'alat', 1, jadi.rongga ? 1.385 : 1.3, 1.55, 1.62);
     antena(K, 'antena_a', -.86, 1.62, 1.96, 1.9);
     antena(K, 'antena_b', .86, -2.1, 1.93, 1.4);
     m === 'kecil' ? this.menaraKecil(K, C, C2) : m === 'mg30' ? this.menara30(K, C, C2) : 0;
     return H;
   },
 };
-aset('panser-angkut-80', { nama: 'Panser angkut roda delapan 1980', kelompok: APC, acuan: 'BTR-80', tahun: 1984, ukuran: [2.9, 7.65, 2.41] }, K => { BTR.rakit(K, W.soviet, W.soviet2); });
+aset('panser-angkut-80', { nama: 'Panser angkut roda delapan 1980', kelompok: APC, acuan: 'BTR-80', tahun: 1984, ukuran: [2.9, 7.65, 2.41], buka: ['bukaa', 'pintul', 'palkal', 'palkabl'] }, K => {
+  // berongga dari kaca depan sampai sekat mesin; separuh kiri atas lambung = r_bukaa
+  BTR.rakit(K, W.soviet, W.soviet2, { jadi: { tebal: .045, rongga: kotak(9, 4.55, 1.6, 0, -.42, 1.38), lubang: [...DUA.map(([s]) => kotak(.42, .9, .19, s * .42, -2.6, 1.77)), silinder(.6, .5, 0, -.62, 1.95, 'z', 28), ...DUA.map(([s]) => kotak(.4, .4, .4, s * .42, -1.79, 1.95))], buka: { bukaa: kotak(4, 4.35, 3, -2.01, -.4, 2.68) } } });
+  K.pindah('bukaa', /^(lengkung_roda_l|tembak_l|periskop_l|kabel|antena_a|injak_l)/); K.pindah('bukaa', /^las(_\d+)?$/, 'belah');
+});
 aset('panser-angkut-meriam-13', { nama: 'Panser angkut bermeriam otomatis 2013', kelompok: APC, acuan: 'BTR-82A', tahun: 2013, ukuran: [2.9, 7.65, 2.8] }, K => {
   BTR.rakit(K, W.soviet, W.soviet2, { menara: 'mg30', loreng: [[belang(5, -3.8, 3.8, .4, 2.1, 4, .7), CAT('#7a6c4c')], [belang(9, -3.4, 3.4, .4, 2.1, 3, .45), W.loreng]] });
 });
@@ -619,7 +632,7 @@ const LORENG = { // pita warna: [benih, jumlah, lebar, warna]
 export const pitaLoreng = (nama, Y, Z = [.3, 3.6]) => LORENG[nama].map(([b, n, l, w]) => [belang(b, Y[0], Y[1], Z[0], Z[1], n, l), w]);
 
 // Ciri: lereng depan panjang dan rata, sisi miring masuk, dua pintu belakang; menara dua orang bermeriam 25 mm di tengah, baling-baling air.
-function lavStryker(K, C, C2, { stryker = false, loreng = [] } = {}) {
+function lavStryker(K, C, C2, { stryker = false, loreng = [], jadi = {} } = {}) {
   const S = stryker, yb = S ? 3.47 : 3.19, yd = -yb, zR = S ? 2.02 : 1.86, R = .55, ys = S ? [-2.2, -1.0, .42, 1.62] : [-2.0, -.92, .42, 1.5];
   const H = new Badan(K, 'H', {
     sisi: [[yd + .62, .5], [yd, .98], [yd + .05, 1.16], [yd + 1.75, zR - .03], [yd + 2.0, zR], [yb - .12, zR], [yb, zR - .35], [yb - .1, .56]],
@@ -627,7 +640,7 @@ function lavStryker(K, C, C2, { stryker = false, loreng = [] } = {}) {
     denah: [[.92, yd], [S ? 1.36 : 1.25, yd + 1.3], [S ? 1.36 : 1.25, yb - .1], [S ? 1.3 : 1.18, yb]],
     arch: ys.map(y => ({ y, r: .62, z: .58, xin: .78, tinggi: .6 })),
   });
-  H.jadi('lambung', C, { loreng, bibir: .022 });
+  H.jadi('lambung', C, { loreng, bibir: .022, ...jadi });
   semuaRoda(K, { x: S ? 1.13 : 1.06, ys, R, Wd: .32, cat: C });
   return { H, ys, yb, yd, zR };
 }
@@ -637,7 +650,7 @@ aset('panser-angkut-meriam-83', { nama: 'Panser amfibi bermeriam ringan 1983', k
   H.tempel('papan_ombak', kotak(1.7, .75, 3, 0, yd + .72, 1.4), .035, C2);
   tutup(K, 'palkas', [-.45, -.75, zR], { p: .56, a: .56, cat: C2 });
   tutup(K, 'palkap', [-.42, 2.2, zR], { p: .9, a: .6, arah: 'kiri', cat: C2 }); tutup(K, 'palkaq', [.42, 2.2, zR], { p: .9, a: .6, arah: 'kanan', cat: C2 });
-  H.belakang('pintul', [-.95, -.03], [.75, 1.7], C2, { engsel: 'kiri' }); H.belakang('pintur', [.03, .95], [.75, 1.7], C2, { engsel: 'kanan' });
+  H.belakang('pintubl', [-.95, -.03], [.75, 1.7], C2, { engsel: 'kiri' }); H.belakang('pintubr', [.03, .95], [.75, 1.7], C2, { engsel: 'kanan' });
   knalpot(K, 'knalpot', [[1.0, -1.5, 1.6], [1.3, -1.35, 1.62], [1.3, -.9, 1.66]], .06, { peredam: [1.27, -.55, 1.62, .8, .12, 'y'] });
   baling(K, 'airl', -.85, yb - .02, .62, .2); baling(K, 'airr', .85, yb - .02, .62, .2);
   menaraSegi(K, { y: .15, z: zR, h: .5, C, C2, dasar: [.86, 1.0, .85, { hd: .5, cf: .7, hb: .75, cb: .3 }], atas: [.62, .55, .7, { hd: .6, cf: .4, hb: .8, cb: .25 }], loreng: lr,
@@ -645,8 +658,8 @@ aset('panser-angkut-meriam-83', { nama: 'Panser amfibi bermeriam ringan 1983', k
     palka: [[-.3, .42], [.32, .42]], bidikan: [[.36, -.32, .24, .26, .2], [-.36, -.3, .22, .24, .16]], asapan: [.86, -.42, .2, { jumlah: 4, arah: 30 }], rakBelakang: [1.3, .36, .34, .08], antenaDi: [[-.5, .6, 1.5]] });
   senapanMesin(K, 'r_menara_mg', .1, .4, zR + .82, { k: .8, tiang: .3 });
 });
-function strykerUmum(K, C, C2, lr) {
-  const r = lavStryker(K, C, C2, { stryker: true, loreng: lr }), { H, yb, yd, zR } = r;
+function strykerUmum(K, C, C2, lr, jadi = {}) {
+  const r = lavStryker(K, C, C2, { stryker: true, loreng: lr, jadi }), { H, yb, yd, zR } = r;
   umum(K, H, C, C2, { lampu: [.92, 1.22, 'kotak', 1, yd + .12], lampuBelakang: [1.14, 1.6], sekel: [.55, .86, .8], periskop: [-.5, -1.52], antena: [[-1.0, 3.1, 2.0], [1.0, 3.1, 2.0]], injak: [-1.62, [1.25], 1.3], spion: [-2.15, 1.62], kisi: [[.55, -1.3, .8, .8]] });
   // pelat keramik berbaut di kedua sisi: kotak-kotak yang bikin sisinya tidak polos
   DUA.forEach(([s, sd]) => {
@@ -668,11 +681,13 @@ function strykerUmum(K, C, C2, lr) {
   return r;
 }
 const i_kanvas = s => (s > 0 ? KANVAS : KANVAS_TUA);
-aset('panser-angkut-stasiun-02', { nama: 'Panser angkut senapan kendali jauh 2002', kelompok: APC, acuan: 'Stryker M1126 ICV', tahun: 2002, ukuran: [2.72, 6.95, 2.64] }, K => {
-  const C = W.zaitun, C2 = W.zaitun2, { zR } = strykerUmum(K, C, C2, []);
+aset('panser-angkut-stasiun-02', { nama: 'Panser angkut senapan kendali jauh 2002', kelompok: APC, acuan: 'Stryker M1126 ICV', tahun: 2002, ukuran: [2.72, 6.95, 2.64], buka: ['bukaa', 'palkas', 'palkak'] }, K => {
+  // berongga: pos sopir kiri depan + ruang regu; separuh kiri atas lambung = r_bukaa
+  const C = W.zaitun, C2 = W.zaitun2, { zR } = strykerUmum(K, C, C2, [], { tebal: .05, rongga: ruang(.72, 1.25, -1.9, 3.36, .6, 1.965), lubang: [kotak(1.7, 1, .98, 0, 3.4, 1.3), silinder(.24, .3, -.45, .3, 2.0), kotak(.42, .42, .3, -.5, -1.12, 2.0)], buka: { bukaa: kotak(4, 4.95, 3, -2.01, .78, 2.72) } });
   tutup(K, 'palkak', [-.45, .62, zR], { p: .62, a: .5, bundar: true, cat: C2 });
   asap(K, 'asap_l', -1.05, -.55, zR + .06, -1, { jumlah: 4 }); asap(K, 'asap_r', 1.05, -.55, zR + .06, 1, { jumlah: 4 });
   stasiun(K, .35, .1, zR, C2, { k: 1 });
+  K.pindah('bukaa', /^(pelat_l|pelat_baut_l|rak_l|rak_ransel_l|asap_l|kabel)/); K.pindah('bukaa', /^periskop/, p => p[0] < 0);
 });
 aset('panser-angkut-meriam-18', { nama: 'Panser angkut menara meriam 30 mm 2018', kelompok: APC, acuan: 'Stryker Dragoon M1296', tahun: 2018, ukuran: [2.72, 6.95, 3.1] }, K => {
   const C = W.gurun, C2 = W.gurun2, { zR } = strykerUmum(K, C, C2, []);
@@ -742,7 +757,7 @@ aset('panser-angkut-indonesia-16', { nama: 'Panser angkut roda delapan Indonesia
     H.pintu(`pintu${sd}`, s, [-.62, .18], [1.27, 1.9], C2, { engsel: 'depan' });
     peti(K, `peti_${sd}`, s * 1.2, 2.6, 1.55, .16, .95, .34, C2);
   });
-  H.belakang('pintul', [-.9, -.03], [.74, 1.86], C2, { engsel: 'kiri' }); H.belakang('pintur', [.03, .9], [.74, 1.86], C2, { engsel: 'kanan' });
+  H.belakang('pintubl', [-.9, -.03], [.74, 1.86], C2, { engsel: 'kiri' }); H.belakang('pintubr', [.03, .9], [.74, 1.86], C2, { engsel: 'kanan' });
   jeriken(K, 'jeriken', -1.12, yb + .02, 1.1, C2, 90); jeriken(K, 'jeriken_b', 1.12, yb + .02, 1.1, C2, 90);
   tutup(K, 'palkas', [-.48, -.86, zR], { p: .54, a: .54, cat: C2 });
   tutup(K, 'palkap', [-.4, 2.45, zR], { p: .85, a: .6, arah: 'kiri', cat: C2 }); tutup(K, 'palkaq', [.4, 2.45, zR], { p: .85, a: .6, arah: 'kanan', cat: C2 });
@@ -901,7 +916,7 @@ function menara90(K, { y, z, C, C2, lr = [], w = 1, L = 3.0 }) {
 function badanAnoa(K, C, C2, lr, { zR = 2.17, buka = {}, penuh = true, pintuSamping = true } = {}) {
   const yd = -3.0, yb = 3.0;
   const H = lambung(K, C, { yd, yb, z0: .52, naik: .5, zh1: .92, zh2: 1.22, atas: [[-2.3, 1.5], [-1.92, 2.08]], ya: -1.75, zR, xb: .56, xs: .85, zs: .82, xw: 1.22, zw: 1.2, zw2: 1.34, xr: 1.02, xn: 1.0, yn: .7, ekorZ: zR - .16, ekorD: .06, ys: [-1.92, -.22, 1.38], R: .56, Wd: .34, rx: 1.06, loreng: lr, C2,
-    jadi: { rongga: kotak(9, penuh ? 5.0 : 2.0, 3, 0, penuh ? .42 : -1.08, 2.12), tebal: .06, buka },
+    jadi: { rongga: penuh ? ruang(.76, 1.28, -2.08, 2.92, .62, 3.6) : kotak(9, 2.0, 3, 0, -1.08, 2.12), tebal: .06, buka },
     kaca: (J) => { J.depan(segi(-.88, -.05, 1.62, 2.02), -1.4).depan(segi(.05, .88, 1.62, 2.02), -1.4).samping([[-1.72, 1.6], [-1.15, 1.6], [-1.15, 2.0], [-1.6, 2.0]], { part: 'pintu' }); } });
   umum(K, H, C, C2, { lampu: [.8, 1.08, 'kotak', 1, yd + .06], lampuBelakang: [1.05, 1.62], sekel: [.45, .82, .76], injak: [-1.42, [1.12]], spion: [-1.95, 1.62], las: [.62, 1.9] });
   // kap mesin & kisi hidung
@@ -919,11 +934,11 @@ function badanAnoa(K, C, C2, lr, { zR = 2.17, buka = {}, penuh = true, pintuSamp
   });
   return H;
 }
-aset('panser-angkut-indonesia-09', { nama: 'Panser angkut roda enam Indonesia', kelompok: APC, acuan: 'Pindad Anoa 6×6', tahun: 2009, ukuran: [2.5, 6.0, 2.9], buka: ['bukaa'] }, K => {
+aset('panser-angkut-indonesia-09', { nama: 'Panser angkut roda enam Indonesia', kelompok: APC, acuan: 'Pindad Anoa 6×6', tahun: 2009, ukuran: [2.5, 6.0, 2.9], buka: ['bukaa', 'menara', 'palkap', 'palkaq', 'palkas'] }, K => {
   const C = W.hutan, C2 = W.hutan2, lr = pitaLoreng('indo', [-3.1, 3.1]), zR = 2.17;
-  const H = badanAnoa(K, C, C2, lr, { buka: { bukaa: `${kotak(9, 6.2, 1.2, 0, 1.0, 2.7)} | add(${kotak(3, 5.0, 1.2, -1.75, 1.45, 1.96)})` } });
+  const H = badanAnoa(K, C, C2, lr, { buka: { bukaa: `${kotak(9, 6.2, 1.2, 0, 1.0, 2.66)} | add(${kotak(3, 5.0, 1.2, -1.75, 1.45, 1.96)})` } });
   isiKabin(K, { jok: [[.5, -1.25, 1.02, 'sopir'], [-.5, -1.25, 1.02, 'komandan']], lantai: .66, setir: [.5, -1.62, 1.42], dasbor: { y: -1.86, z: 1.38, w: 1.7 }, lantaiKotak: [1.5, 4.7, .03, 0, .45, .645] });
-  H.belakang('pintul', [-.86, -.02], [.72, 1.98], C2, { engsel: 'kiri', jendela: kotak(.3, 3, .18, -.44, 3, 1.72) }); H.belakang('pintur', [.02, .86], [.72, 1.98], C2, { engsel: 'kanan', jendela: kotak(.3, 3, .18, .44, 3, 1.72) });
+  H.belakang('pintubl', [-.86, -.02], [.72, 1.98], C2, { engsel: 'kiri', jendela: kotak(.3, 3, .18, -.44, 3, 1.72) }); H.belakang('pintubr', [.02, .86], [.72, 1.98], C2, { engsel: 'kanan', jendela: kotak(.3, 3, .18, .44, 3, 1.72) });
   tutup(K, 'palkap', [-.42, 1.95, zR], { p: 1.0, a: .56, arah: 'kiri', cat: C2 }); tutup(K, 'palkaq', [.42, 1.95, zR], { p: 1.0, a: .56, arah: 'kanan', cat: C2 });
   tutup(K, 'palkas', [.5, -1.0, zR], { p: .5, a: .5, cat: C2 });
   cincinTembak(K, -.3, -.2, zR, C2, { r: .36, tinggi: .42, k: .95 });
@@ -931,7 +946,7 @@ aset('panser-angkut-indonesia-09', { nama: 'Panser angkut roda enam Indonesia', 
   antena(K, 'antena_a', -.8, 2.6, zR, 1.9); antena(K, 'antena_b', .8, 2.6, zR, 1.9);
   knalpot(K, 'knalpot', [[1.05, .95, 1.98], [1.24, .85, 2.02], [1.24, .4, 2.04]], .05);
   alatSamping(K, 'alat', 1, H.x(2.3, 1.48) + .03, 2.3, 1.5);
-  jeriken(K, 'jeriken_l', -.95, 3.12, 1.0, C2, 90); jeriken(K, 'jeriken_r', .95, 3.12, 1.0, C2, 90);
+  jeriken(K, 'jeriken_l', -.95, 3.03, 1.0, C2, 90); jeriken(K, 'jeriken_r', .95, 3.03, 1.0, C2, 90); K.add('jeriken_rak', gabung(DUA.map(([s]) => kotak(.24, .34, .03, s * .95, 2.98, .985, .006))), BESI);
   K.pindah('bukaa', /^(antena|atap_|tembak_l|tembak_kaca_l|tembak_lubang_l|las$)/);
 });
 aset('panser-meriam-indonesia-14', { nama: 'Panser meriam 90 mm Indonesia', kelompok: TEMPUR, acuan: 'Pindad Badak 6×6', tahun: 2014, ukuran: [2.5, 6.6, 2.9] }, K => {
@@ -963,7 +978,7 @@ aset('panser-angkut-jerman-79', { nama: 'Panser angkut roda enam Jerman 1979', k
   umum(K, H, C, C2, { lampu: [.85, 1.44, 'jaga', 1.05, yd + .3], lampuBelakang: [1.14, 1.8], sekel: [.5, 1.0, .86], injak: [-1.45, [1.4, 1.1]], spion: [-1.95, 1.8], antena: [[-.95, 2.9, 2], [.95, 2.9, 2]], kisi: [[-.5, -.35, .9, .9]], las: [.35, 2.3], alat: [-1, 1.6, 1.8] });
   H.tempel('papan_ombak', kotak(1.8, .8, 3, 0, -2.9, 1.6), .035, C2);
   DUA.forEach(([s, sd]) => { H.pintu(`pintu${sd}`, s, [-1.9, -1.05], [1.42, 2.16], C2, { engsel: 'depan', jendela: prismaX([[-1.78, 1.72], [-1.15, 1.72], [-1.15, 2.1], [-1.66, 2.1]], s > 0 ? .4 : -3, s > 0 ? 3 : -.4) }); peti(K, `peti_${sd}`, s * 1.36, .75, 1.75, .18, 1.0, .36, C2); baling(K, `air${sd}`, s * .95, yb - .2, .8, .24); H.pelat(`pelat_${sd}`, s, [-2.6, 3.2], [1.26, 1.34], .05, C2, 0); });
-  H.belakang('pintul', [-.85, -.02], [.8, 2.05], C2, { engsel: 'kiri' }); H.belakang('pintur', [.02, .85], [.8, 2.05], C2, { engsel: 'kanan' });
+  H.belakang('pintubl', [-.85, -.02], [.8, 2.05], C2, { engsel: 'kiri' }); H.belakang('pintubr', [.02, .85], [.8, 2.05], C2, { engsel: 'kanan' });
   [[-.45, .75], [.45, .75], [0, 2.0]].forEach(([x, y], i) => tutup(K, `palka${'abc'[i]}`, [x, y, zR], { p: .62, a: .62, bundar: i === 2, cat: C2 }));
   senapanMesin(K, 'atap_mg', .5, -.95, zR + .42, { k: .9 });
   DUA.forEach(([s, sd]) => sd === 'l' && asap(K, 'asap_l', s * 1.2, .1, 2.06, s, { jumlah: 6 }));
@@ -982,7 +997,7 @@ aset('panser-angkut-prancis-76', { nama: 'Panser angkut roda empat Prancis 1976'
     [.6, 1.45, 2.3].forEach((y, i) => { H.pelat(`tutup_tembak_${sd}${i}`, s, [y - .24, y + .24], [1.6, 1.86], .03, C2, .04); K.add(`tembak_${sd}${i}`, silinder(.05, .05, s * (H.x(y, 1.72) + .03), y, 1.72, 'x', 14), HITAM); });
     baling(K, `air${sd}`, s * .82, yb + .02, .8, .24); peti(K, `peti_${sd}`, s * 1.16, -.2, 1.16, .2, .9, .4, C2);
   });
-  H.belakang('pintul', [-.62, -.02], [.8, 1.92], C2, { engsel: 'kiri', jendela: kotak(.28, 3, .2, -.32, 3, 1.66) }); H.belakang('pintur', [.02, .62], [.8, 1.92], C2, { engsel: 'kanan', jendela: kotak(.28, 3, .2, .32, 3, 1.66) });
+  H.belakang('pintubl', [-.62, -.02], [.8, 1.92], C2, { engsel: 'kiri', jendela: kotak(.28, 3, .2, -.32, 3, 1.66) }); H.belakang('pintubr', [.02, .62], [.8, 1.92], C2, { engsel: 'kanan', jendela: kotak(.28, 3, .2, .32, 3, 1.66) });
   tutup(K, 'palkap', [-.4, 1.9, zR], { p: .8, a: .56, arah: 'kiri', cat: C2 }); tutup(K, 'palkaq', [.4, 1.9, zR], { p: .8, a: .56, arah: 'kanan', cat: C2 });
   cincinTembak(K, .45, -1.3, zR, C2, { r: .33, tinggi: .32, k: .85 });
 });
@@ -1081,7 +1096,7 @@ aset('panser-meriam-amerika-79', { nama: 'Panser meriam roda enam Amerika', kelo
   umum(K, H, C, C2, { lampu: [.62, 1.3, 'jaga', 1, yd + .14], lampuBelakang: [1.0, 1.55], sekel: [.42, .98, .9], spion: [-1.9, 1.46], kisi: [[-.45, -.75, .7, .6]], alat: [1, -.75, 1.6], las: [.98, 1.9] });
   [-.62, -.2, .2, .62].forEach((x, i) => { H.tempel(`kaca_bingkai${i}`, kotak(.36, .8, .2, x, -1.76, 1.7), .025, C2); H.tempel(`kaca${i}`, kotak(.28, .8, .13, x, -1.76, 1.7), .032, KACA); });
   DUA.forEach(([s, sd]) => { H.pintu(`pintu${sd}`, s, [-1.2, -.5], [1.3, 1.9], C2, { engsel: 'depan' }); [1.2, 2.3].forEach((y, i) => K.add(`tembak_${sd}${i}`, silinder(.07, .05, s * (H.x(y, 1.62) + .01), y, 1.62, 'x', 14), HITAM)); peti(K, `peti_${sd}`, s * 1.16, 2.6, 1.55, .16, .8, .32, C2); });
-  H.belakang('pintul', [-.72, -.02], [.8, 1.8], C2, { engsel: 'kiri' }); H.belakang('pintur', [.02, .72], [.8, 1.8], C2, { engsel: 'kanan' });
+  H.belakang('pintubl', [-.72, -.02], [.8, 1.8], C2, { engsel: 'kiri' }); H.belakang('pintubr', [.02, .72], [.8, 1.8], C2, { engsel: 'kanan' });
   tutup(K, 'palkas', [-.4, -.82, zR], { p: .46, a: .5, cat: C2 });
   menara90(K, { y: .55, z: zR, C, C2, L: 3.0, w: .95 });
 });
@@ -1120,7 +1135,7 @@ aset('panser-angkut-inggris-52', { nama: 'Panser angkut Inggris 1952', kelompok:
   [-1.95, -1.6].forEach((y, i) => kisi(K, `kisi_atas${i}`, 0, y, H.z(0, y) + .02, .8, .28, C2, { bilah: 4 }));
   umum(K, H, C, C2, { lampu: [.72, 1.22, 'bulat', 1, -2.2], lampuBelakang: [.88, 1.1], sekel: [.35, .72, .68], antena: [[.6, 2.1, 1.8]] });
   H.tempel('visor', kotak(.7, .7, .26, 0, -1.15, 1.72), .03, C2); H.tempel('visor_celah', kotak(.5, .7, .09, 0, -1.15, 1.74), .036, KACA);
-  H.belakang('pintul', [-.62, -.02], [.72, 1.86], C2, { engsel: 'kiri' }); H.belakang('pintur', [.02, .62], [.72, 1.86], C2, { engsel: 'kanan' });
+  H.belakang('pintubl', [-.62, -.02], [.72, 1.86], C2, { engsel: 'kiri' }); H.belakang('pintubr', [.02, .62], [.72, 1.86], C2, { engsel: 'kanan' });
   menaraSegi(K, { y: .05, z: zR, h: .38, C, C2, cincin: .55, dasar: [.6, .6, .56, { hd: .6, cf: .3, hb: .7, cb: .25 }], atas: [.5, .46, .48, { hd: .6, cf: .25, hb: .7, cb: .22 }],
     senjata: { y: -.42, z: .2, maju: .16, ruas: [[.045, 0], [.045, .4], [.03, .42], [.024, .75], [.032, .76], [.032, .84]], kal: .012, mantel: { w: .3, h: .24, d: .2 }, bahan: SENJATA, naik: .7 }, palka: [[0, .28, { p: .46 }]] });
   tutup(K, 'palkap', [0, 1.55, zR], { p: .6, a: .7, cat: C2 });
@@ -1434,7 +1449,7 @@ function setengahRantaiJerman(K, C, C2, lr, { yd, yb, yRoda, gigi, jalan, malas,
   K.taruh('jok', [-.36, yKaca + .52, 1.08], 0, kursi({ h: .345, w: .42, d: .4, sandar: .36, bahan: KULIT, kaki: 'kotak' })); K.duduk(-.36, yKaca + .52, 1.08, 'sopir');
   K.taruh('jok', [.36, yKaca + .52, 1.08], 0, kursi({ h: .345, w: .42, d: .4, sandar: .36, bahan: KULIT, kaki: 'kotak' })); K.duduk(.36, yKaca + .52, 1.08, 'komandan');
   K.taruh('setir', [-.36, yKaca + .2, 1.32], 0, kemudi(.19, -62, .4)); K.taruh('panel', [.0, yKaca + .03, 1.4], 0, papanJarum(.5, .14, [[-.14, 0, .045, -40], [0, 0, .045, 20], [.14, 0, .045, 70]]));
-  H.belakang('pintul', [-.56, -.01], [.8, 1.62], C2, { engsel: 'kiri' }); H.belakang('pintur', [.01, .56], [.8, 1.62], C2, { engsel: 'kanan' });
+  H.belakang('pintubl', [-.56, -.01], [.8, 1.62], C2, { engsel: 'kiri' }); H.belakang('pintubr', [.01, .56], [.8, 1.62], C2, { engsel: 'kanan' });
   kisi(K, 'kisi_kap', 0, yd + .62, H.z(0, yd + .62) + .02, .5, .34, C2, { bilah: 5 }); H.tempel('kap', kotak(.9, (yKaca - .5 - yd) * .62, 2, 0, yKaca - .55 - (yKaca - .5 - yd) * .28, 1.5), .016, C2);
   K.add('bemper', `${silinder(.06, 1.5, 0, yd - .02, .66, 'x', 14)}`, C2); lampuBelakang(K, 'lampu_belakang', -.72, H.y(1.0) + .02, 1.0, { w: .07, h: .12 });
   // senapan mesin berperisai di tepi depan atap, satu lagi di belakang
@@ -1528,7 +1543,7 @@ aset('kendaraan-antiranjau-afrika-79', { nama: 'Kendaraan antiranjau perut V 197
   const C = CAT('#a08a62'), C2 = CAT('#8b7855'), R = .6;
   const zJ = [1.98, 2.5], jen = [[-.05, .75], [.87, 1.67], [1.79, 2.59]], pj = segi(-.98, -.25, ...zJ, .06);
   const H = badanKaca(K, { sisi: [[-3.1, .98], [-3.3, 1.12], [-3.24, 1.62], [-1.62, 1.8], [-1.3, 2.58], [-1.12, 2.8], [3.2, 2.8], [3.34, 2.6], [3.42, 1.35], [2.9, .86], [-1.0, .82]], tampang: [[.18, .82], [1.0, 1.46], [1.1, 2.05], [.96, 2.802]], denah: [[.5, -3.3], [.6, -1.8], [1.1, -1.3], [1.1, 3.42]] }, C, C2, { rongga: kotak(9, 4.6, 1.75, 0, 1.0, 2.03), lubang: [silinder(.3, 1, .4, -.5, 2.8)] },
-    J => { J.depan(segi(-.9, -.05, 1.92, 2.5), -1.0).depan(segi(.05, .9, 1.92, 2.5), -1.0).samping(pj); jen.forEach(q => J.samping(segi(...q, ...zJ, .06))); J.belakang(segi(-.62, -.12, 2.0, 2.45), 2.8, 'pintul').belakang(segi(.12, .62, 2.0, 2.45), 2.8, 'pintur'); });
+    J => { J.depan(segi(-.9, -.05, 1.92, 2.5), -1.0).depan(segi(.05, .9, 1.92, 2.5), -1.0).samping(pj); jen.forEach(q => J.samping(segi(...q, ...zJ, .06))); J.belakang(segi(-.62, -.12, 2.0, 2.45), 2.8, 'pintubl').belakang(segi(.12, .62, 2.0, 2.45), 2.8, 'pintubr'); });
   rangkaBawah(K, -3.2, 3.0, .74); semuaRoda(K, { x: .94, ys: [-2.3, 1.95], R, Wd: .36, cat: C, suspensi: 'daun' });
   isiKabin(K, { jok: [[.5, -.62, 1.6, 'sopir'], [-.5, -.62, 1.6, 'komandan']], lantai: 1.17, setir: [.5, -1.0, 1.88], dasbor: { y: -1.24, z: 1.78, w: 1.5 }, lantaiKotak: [1.2, 4.4, .03, 0, 1.0, 1.155] });
   bangkuDua(K, { x: .62, y0: -.1, y1: 2.95, z: 1.6, lantai: 1.17, n: 5, sandar: .3 });
@@ -1541,17 +1556,17 @@ aset('kendaraan-antiranjau-afrika-79', { nama: 'Kendaraan antiranjau perut V 197
     lampuBelakang(K, `lampu_belakang_${sd}`, s * .9, 3.42, 1.5);
   });
   kisi(K, 'radiator', 0, H.y(1.36, -1) - .02, 1.36, .78, .4, C2, { bidang: 'depan', bilah: 7 }); lampuPasang(K, .84, -3.14, 1.12, C2, 1.0, 'jaga'); bemper(K, 'bemper', -3.4, .86, 2.2, .24, C2);
-  H.belakang('pintul', [-.78, -.02], [1.42, 2.62], C2, { engsel: 'kiri', jendela: kotak(.5, 3, .45, -.37, 3.4, 2.225) }); H.belakang('pintur', [.02, .78], [1.42, 2.62], C2, { engsel: 'kanan', jendela: kotak(.5, 3, .45, .37, 3.4, 2.225) });
+  H.belakang('pintubl', [-.78, -.02], [1.42, 2.62], C2, { engsel: 'kiri', jendela: kotak(.5, 3, .45, -.37, 3.4, 2.225) }); H.belakang('pintubr', [.02, .78], [1.42, 2.62], C2, { engsel: 'kanan', jendela: kotak(.5, 3, .45, .37, 3.4, 2.225) });
   K.add('tangga', gabung([pipa([[-.4, 3.38, 1.3], [-.4, 3.5, .5]], .018), pipa([[.4, 3.38, 1.3], [.4, 3.5, .5]], .018), ...[.55, .85, 1.12].map(z => silinder(.018, .8, 0, 3.5 - (z - .5) * .15, z, 'x', 8))]), BESI);
   [[-.45, .7], [.45, .7], [-.45, 1.7], [.45, 1.7]].forEach(([x, y], i) => tutup(K, `palka${'abcd'[i]}`, [x, y, 2.8], { p: .7, a: .62, arah: x < 0 ? 'kiri' : 'kanan', cat: C2 }));
   cincinTembak(K, .4, -.5, 2.79, C2, { r: .33, perisai: false, tinggi: .2, k: .85 }); K.berdiri(.4, -.5, 1.17, 'penembak');
   antena(K, 'antena', -.8, 2.9, 2.79, 1.8);
 });
 // Ciri: kotak lurus tinggi di atas tiga gandar, hidung pendek menurun, jendela persegi kecil-kecil tebal, tangga belakang.
-aset('kendaraan-antiranjau-amerika-04', { nama: 'Kendaraan antiranjau roda enam', kelompok: RANJAU, acuan: 'Cougar 6×6', tahun: 2004, ukuran: [2.74, 7.08, 2.64] }, K => {
+aset('kendaraan-antiranjau-amerika-04', { nama: 'Kendaraan antiranjau roda enam', kelompok: RANJAU, acuan: 'Cougar 6×6', tahun: 2004, ukuran: [2.74, 7.08, 2.64], buka: ['bukaa', 'bukaal', 'palkal', 'palkar', 'menara'] }, K => {
   const C = CAT('#ab9a72'), C2 = CAT('#978761'), R = .58, zJ = [1.86, 2.26], pj = segi(-1.38, -.82, ...zJ, .06), jen = [[-.2, .3], [.62, 1.12], [1.44, 1.94], [2.26, 2.76]];
-  const H = badanKaca(K, { sisi: [[-3.0, .8], [-3.32, 1.0], [-3.3, 1.42], [-2.2, 1.62], [-1.85, 2.34], [-1.7, 2.46], [3.36, 2.46], [3.44, 2.3], [3.44, 1.1], [3.1, .74]], tampang: [[.4, .74], [1.14, 1.3], [1.18, 2.1], [1.08, 2.462]], denah: [[.72, -3.32], [.86, -2.35], [1.18, -1.8], [1.18, 3.44]] }, C, C2, { tebal: .08, rongga: kotak(9, 5.2, 1.7, 0, .75, 1.86), lubang: [silinder(.34, 1, 0, -.1, 2.4)] },
-    J => { J.depan(segi(-.98, -.06, 1.78, 2.22), -1.5).depan(segi(.06, .98, 1.78, 2.22), -1.5).samping(pj, { part: 'pintu' }); jen.forEach(q => J.samping(segi(...q, ...zJ, .06))); });
+  const H = badanKaca(K, { sisi: [[-3.0, .8], [-3.32, 1.0], [-3.3, 1.42], [-2.2, 1.62], [-1.85, 2.34], [-1.7, 2.46], [3.36, 2.46], [3.44, 2.3], [3.44, 1.1], [3.1, .74]], tampang: [[.4, .74], [1.14, 1.3], [1.18, 2.1], [1.08, 2.462]], denah: [[.72, -3.32], [.86, -2.35], [1.18, -1.8], [1.18, 3.44]] }, C, C2, { tebal: .08, rongga: kotak(9, 5.0, 1.7, 0, .85, 1.86), lubang: [silinder(.34, 1, 0, -.1, 2.4)], buka: { bukaa: `${kotak(9, 4.86, 2, 0, .92, 3.35)} | add(${kotak(4, 4.86, 1.2, -3.05, .92, 1.91)})` } },
+    J => { J.depan(segi(-.98, -.06, 1.78, 2.22), -1.5).depan(segi(.06, .98, 1.78, 2.22), -1.5).samping(pj, { part: 'pintu' }); jen.forEach(q => J.samping(segi(...q, ...zJ, .06), { sisi: 1 }).samping(segi(...q, ...zJ, .06), { sisi: -1, part: 'bukaa' })); });
   rangkaBawah(K, -3.1, 3.2, .72); semuaRoda(K, { x: 1.08, ys: [-2.4, 1.2, 2.5], R, Wd: .38, cat: C, suspensi: 'daun' });
   isiKabin(K, { jok: [[-.55, -1.05, 1.32, 'sopir'], [.55, -1.05, 1.32, 'komandan']], lantai: .92, setir: [-.55, -1.42, 1.62], dasbor: { y: -1.68, z: 1.56, w: 1.8 }, lantaiKotak: [1.3, 5.0, .03, 0, .8, .905] });
   bangkuDua(K, { x: .76, y0: -.3, y1: 3.1, z: 1.32, lantai: .92, n: 5, sandar: .3 });
@@ -1568,6 +1583,7 @@ aset('kendaraan-antiranjau-amerika-04', { nama: 'Kendaraan antiranjau roda enam'
   H.belakang('pintubl', [-.86, -.02], [1.0, 2.36], C2, { engsel: 'kiri', jendela: null }); H.belakang('pintubr', [.02, .86], [1.0, 2.36], C2, { engsel: 'kanan', jendela: null });
   K.add('tangga', gabung([...[-.36, .36].map(x => pipa([[x, 3.4, 1.0], [x, 3.58, .38]], .02)), ...[.45, .68, .9].map(z => kotak(.72, .1, .03, 0, 3.58 - (z - .38) * .29, z))]), BESI);
   cincinTembak(K, 0, -.1, 2.45, C2, { r: .42, tinggi: .5, k: .95 }); K.berdiri(0, -.1, 1.1, 'penembak'); antena(K, 'antena_a', -.95, -1.4, 2.45, 1.8); antena(K, 'antena_b', .95, 3.1, 2.45, 1.8);
+  K.pindah('bukaa', /^(baut_l|antena)/);
 });
 // Ciri: moncong truk komersial tinggi membulat, kotak lapis baja tinggi terpisah di belakang kabin, kubah penembak bersegi berkaca, pintu belakang ram kecil.
 aset('kendaraan-antiranjau-amerika-07', { nama: 'Kendaraan antiranjau moncong truk', kelompok: RANJAU, acuan: 'MaxxPro', tahun: 2007, ukuran: [2.59, 6.45, 3.05] }, K => {

@@ -186,6 +186,9 @@ export class Rakitan {
   celah(nama, r, d0, d1, z, n = 4) { this.ul(nama, `box(${f(r * .5 / 1e3)},${f((d1 - d0) / 1e3)},.0016) | move(0,0,${f(r / 1e3)})`, Array.from({ length: n }, () => [0, (d0 + d1) / 2, z]), HITAM, Array.from({ length: n }, (_, i) => [0, (360 * i) / n + 180 / n, 0])); }
 }
 
+/** haluskan titik kabel/selang (Catmull-Rom), n ruas per bagian */
+export const lentur = (pts, n = 4) => pts.flatMap((p, i) => { if (i === pts.length - 1) return [p]; const a = pts[Math.max(0, i - 1)], b = pts[i + 1], c = pts[Math.min(pts.length - 1, i + 2)]; return Array.from({ length: n }, (_, k) => { const t = k / n; return p.map((v, j) => .5 * (2 * v + (b[j] - a[j]) * t + (2 * a[j] - 5 * v + 4 * b[j] - c[j]) * t * t + (3 * v - a[j] - 3 * b[j] + c[j]) * t ** 3)); }); });
+
 /** anak part yang paling dalam lebih dulu: formaAktor menghitung posisi relatif satu per satu, jadi induk tidak boleh dipindah sebelum anaknya */
 const urutAnak = an => { const dalam = id => (an[id] ? 1 + dalam(an[id]) : 0); return Object.fromEntries(Object.entries(an).sort((a, b) => dalam(b[0]) - dalam(a[0]))); };
 /** pabrik kit: daftar(kunci, data, buat). Bentuk dibangun sekali waktu impor untuk tahu tinggi gagang, lalu ditapakkan di z = 0. */

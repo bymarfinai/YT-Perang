@@ -139,7 +139,7 @@ export function sasis(K, o) {
   const xr = W / 2 - WB / 2 - .01;
   if (!tanpaRoda) as.forEach((y, i) => {
     const g = ganda.includes(i);
-    K.add(`gandar${i}`, `${silinder(R * .13, xr * 2 - .1, 0, y, R, 'x', 12)} | add(${bola(R * .3, R * .32, R * .3, 0, y, R, 14)}) | add(${gab(DUA.map(([s]) => kotak(.1, .9, .07, s * xl, y, R + .16, .02)))}) | add(${gab(DUA.map(([s]) => kotak(.1, .12, zr - tr - R + .02, s * xl, y, (zr - tr + R) / 2)))})`, RG);
+    const gd = y => `${silinder(R * .13, xr * 2 - .1, 0, y, R, 'x', 12)} | add(${bola(R * .3, R * .32, R * .3, 0, y, R, 14)}) | add(${gab(DUA.map(([s]) => kotak(.1, .9, .07, s * xl, y, R + .16, .02)))}) | add(${gab(DUA.map(([s]) => kotak(.1, .12, zr - tr - R + .02, s * xl, y, (zr - tr + R) / 2)))})`; if (as.length < 7) K.add(`gandar${i}`, gd(y), RG); else if (!i) K.ulang('gandar', gd(0), as.map(q => [0, q, 0]), RG);
     DUA.forEach(([s, n]) => rodaTruk(K, `w${i + awal}${n}`, s, s * xr, y, R, g ? WB * .94 : WB, cat, { ganda: g ? WB * 1.12 : 0, kembang: as.length > 4 ? 12 : 14 }));
   });
   K.add('gardan', silinder(.05, Math.max(...as) - Math.min(...as), 0, (Math.max(...as) + Math.min(...as)) / 2, R + .02, 'y', 10), RG);
@@ -437,7 +437,7 @@ export function piring(K, n, x, y, z, a, b, d, { cat = CAT('#8b9288'), jala = fa
       L.add('_jala', gab([...deret(-.96, .96, nr).map(u => { const q = b * batas(u) ** (b / a < .7 ? .6 : 1); return pipa(deret(-q, q, 6).map(v => [u * a, lk(u * a, v), v]), .016); }), ...deret(-.94, .94, nl).map(u => { const q = a * batas(u) ** (b / a < .7 ? .35 : 1); return pipa(deret(-q, q, 9).map(v => [v, lk(v, u * b), u * b]), .018); })]), cat);
       L.add('_bingkai', gab([pipa([...lingkar(24, 1, (c, s) => { const p = Math.sign(c) * Math.abs(c) ** .6 * a, q = Math.sign(s) * Math.abs(s) ** .8 * b; return [p, lk(p, q) + .02, q]; }), [a, lk(a, 0) + .02, 0]], .028), pipa(deret(-a, a, 9).map(v => [v, lk(v, 0) + .06, 0]), .04)]), cat);
     }
-    L.add('_corong', `${gab([[a * .55, 0], [-a * .55, 0], [0, -b * .6]].map(([p, q]) => pipa([[p, -d * ((p / a) ** 2 + (q / b) ** 2), q], [p * .06, -corong, q * .06]], .02)))} | add(${bubutY([[0, -.1], [.1, -.1], [.14, -.02], [.14, .16], [0, .16]], 0, -corong, 0, 14)})`, HITAM);
+    if (corong) L.add('_corong', `${gab([[a * .55, 0], [-a * .55, 0], [0, -b * .6]].map(([p, q]) => pipa([[p, -d * ((p / a) ** 2 + (q / b) ** 2), q], [p * .06, -corong, q * .06]], .02)))} | add(${bubutY([[0, -.1], [.1, -.1], [.14, -.02], [.14, .16], [0, .16]], 0, -corong, 0, 14)})`, HITAM);
   });
 }
 /** Menara kisi segi empat meruncing: alas (x,y,z0) lebar w0 → w1 setinggi h; n ruas silang */

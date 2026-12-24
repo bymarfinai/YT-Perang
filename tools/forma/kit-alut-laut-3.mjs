@@ -395,7 +395,7 @@ kapal('korvet-konvoi-40', { nama: 'Korvet pengawal konvoi 1940', kelompok: 'Kapa
 const cepat = (K, o) => K.lambung({ haluan: [[0, o.L * .1], [o.T, o.L * .045], [o.D * 1.4, 0]], buritan: [[0, .3], [o.T, .1], [o.D, 0]], masuk: .55, keluar: .3, tajam: [1.35, 2.1], tr: .88, tampang: [[0, .1], [o.T * .75, .86], [o.T, .9], [o.D * .75, .96], [o.D * 1.4, 1]], tanpaBawah: false, titik: 26, tepiDek: .06, garis: .08, ...o });
 
 /* ---------- KAPAL TORPEDO KAYU AMERIKA 1943 ---------- P 24,4 × L 6,3; draf 1,2. Ciri: haluan lebar melengkung, empat tabung/rak torpedo miring keluar, dua kubah senapan mesin ganda di kiri-kanan kabin, meriam 40 mm di buritan, tiang radar lipat. */
-kapal('kapal-torpedo-kayu-43', { nama: 'Kapal torpedo kayu 1943', kelompok: 'Kapal cepat dan patroli', acuan: 'PT-109 / Elco 80 kaki', tahun: 1943, ukuran: [6.3, 24.4, 8.2], draf: 1.2, titik: { duduk: [], berdiri: [[-.75, 3.62, 1.6, 0, 'jurumudi'], [.75, 3.62, 1.6, 0, 'perwira']] } }, K => {
+kapal('kapal-torpedo-kayu-43', { nama: 'Kapal torpedo kayu 1943', kelompok: 'Kapal cepat dan patroli', acuan: 'PT-109 / Elco 80 kaki', tahun: 1943, ukuran: [6.3, 24.4, 8.2], draf: 1.2, titik: { duduk: [], berdiri: [[-.75, 2.68, 1.2, 0, 'juru mudi'], [.75, 2.68, 1.2, 0, 'perwira']] } }, K => {
   const hijau = CAT('#5d6e58', .65), tua = CAT('#3f4d40', .7), dek = CAT('#56604f', .85);
   K.warna = { lam: hijau, atas: hijau, dek, bawah: CAT('#6d3a30', .7), garis: GELAP };
   cepat(K, { L: 24.4, B: 6.2, D: 2.5, T: 1.2, dek: [[0, 3.5], [.2, 3.2], [.5, 2.75], [1, 2.4]] }); K.strip('rel_gosok', .01, .995, u => K.dz(u) - .15, .06, tua, 20);

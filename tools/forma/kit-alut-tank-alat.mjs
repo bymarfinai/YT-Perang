@@ -54,7 +54,7 @@ export class Tank extends Rakit {
     const r = acak(this.benih + geser), [y0, y1, lx, zc, zh, n] = luas, nb = this.W.belang.length;
     return this.W.belang.map((_, c) => satukan(Array.from({ length: n * 2 }, (_, i) => {
       const s = i % 2 ? 1 : -1, y = y0 + ((Math.floor(i / 2) + .1 + .45 * r() + c / nb) / n) * (y1 - y0), z = zc + zh * (r() * 2 - 1) * .7, L = lx * (1.15 + .5 * r()), a = zh * (.7 + .5 * r()), b = ((y1 - y0) / n / nb) * (.32 + .3 * r());
-      const kerucut = (dy, dz, k) => `cone(1,.35,${f(L)},segs=9) | scale${P(a * k, b * k, 1)} | rot(0,${-s * 90},0) | rot(${f(-30 + 60 * r())},0,${f(-24 + 48 * r())}) | move${P(s * (lx * 1.12 - L / 2), y + dy, z + dz)}`;
+      const kerucut = (dy, dz, k) => `cone(1,.35,${f(L)},segs=${this.segGumpal || 9}) | scale${P(a * k, b * k, 1)} | rot(0,${-s * 90},0) | rot(${f(-30 + 60 * r())},0,${f(-24 + 48 * r())}) | move${P(s * (lx * 1.12 - L / 2), y + dy, z + dz)}`;
       return `${kerucut(0, 0, 1)} | add(${kerucut(b * (r() < .5 ? -.7 : .7), a * (r() - .5), .72)})`;
     })));
   }
@@ -68,7 +68,7 @@ export class Tank extends Rakit {
       if (q.kulit) {
         out.push(`_s${i} = ${potong(q.bentuk, q.cuts)}`);
         const pm = ada && q.belang && q.nama.match(/^r_([a-z0-9]+)_/)?.[1], B = pm ? `_belang${pm}` : '_belang';
-        if (pm && !sudahM.has(pm)) { sudahM.add(pm); const [px, pz, py] = this.poros[pm], lm = this.luasMenara || [-1.2, 1.4, 1.1, .35, .5]; this.gumpal([-py + lm[0], -py + lm[1], lm[2], pz + lm[3], lm[4], 2], 31).forEach((g, k) => out.push(`${B}${k} = ${g} | move(${f(px)},0,0)`)); }
+        if (pm && !sudahM.has(pm)) { sudahM.add(pm); const [px, pz, py] = this.poros[pm], lm = this.luasMenara || [-1.2, 1.4, 1.1, .35, .5]; this.gumpal([-py + lm[0], -py + lm[1], lm[2], pz + lm[3], lm[4], this.jumlahMenara || 2], 31).forEach((g, k) => out.push(`${B}${k} = ${g} | move(${f(px)},0,0)`)); }
         const wilayah = q.buka ? [...Object.entries(q.buka).map(([id, w]) => [q.nama.replace(/^(r_[a-z0-9]+_)?/, `r_${id}_`), `intersect(${w})`]), [q.nama, Object.values(q.buka).map(w => `cut(${w})`).join(' | ')]] : [[q.nama, '']];
         wilayah.forEach(([nama, op]) => {
           const dasar = `_s${i}${op ? ' | ' + op : ''}`;
@@ -237,7 +237,7 @@ export const baut = (K, nama, titik, r = .022, sumbu = 'z', bahan = K.W.c) => K.
    MENARA, LARAS, PALKA, KUBAH
    ===================================================================================================== */
 /** cangkang cor: aras = [[z, a, depan, belakang, kekotakan], …]; yc = pusat denah */
-export const menaraCor = (K, aras, yc, { nama = 'cangkang', n = 3, seg = 36, ...o } = {}) => K.kulitC(nama, loftTelur(aras, yc, n, seg), o);
+export const menaraCor = (K, aras, yc, { nama = 'cangkang', n = K.W.belang.length ? 2 : 3, seg = K.W.belang.length ? 24 : 34, ...o } = {}) => K.kulitC(nama, loftTelur(aras, yc, n, seg), o);
 /** menara pelat las: [[z, [[x,y]…separuh kanan dari depan ke belakang]], …]; dicerminkan. sisi (y,z) opsional = memotong atap/dagu miring */
 export function menaraLas(K, aras, { nama = 'cangkang', sisi = null, tepi = .015, kurang = [], ...o } = {}) {
   const penuh = h => h.concat([...h].reverse().filter(([x]) => x > 1e-6).map(([x, y]) => [-x, y]));

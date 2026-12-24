@@ -935,7 +935,7 @@ jet('jet-mesin-tumpuk-59', ['Pencegat dua mesin tumpuk', G2, 'Lightning F.6', 19
 {
   const Z = 1.8;
   jet('jet-delta-61', ['Jet delta 1961', G2, 'Mirage IIIE', 1961, [8.22, 15.03, 4.5]], {
-    cat: { atas: '#8f8a6a', bawah: '#a9b4b9', sirip: '#8f8a6a', radom: '#33373a', kilap: [.7, .08], garis: '#5a5746' }, kamo: { warna: ['#7a5f48', '#5e6a50'], n: [4, 5], r: [1.4, 1.4], lebar: 4, benih: 14 }, panjang: 14.4,
+    cat: { atas: '#8f8a6a', bawah: '#a9b4b9', sirip: '#8f8a6a', radom: '#33373a', kilap: [.7, .08], garis: '#5a5746' }, kamo: { warna: ['#5e6a50'], n: [5], r: [1.5], lebar: 4, benih: 14 }, panjang: 14.4,
     badan: [[0, .012, .012, .012, Z - .02], [.3, .07, .07, .07, Z - .02], [1.3, .24, .23, .24, Z - .01], [2.7, .41, .41, .45, Z], [4.4, .5, .52, .56, Z], [6.2, .58, .54, .58, Z], [8.6, .6, .55, .58, Z], [11, .56, .54, .55, Z], [13.2, .47, .47, .47, Z]],
     radom: 1.55, panel: [2.2, 6.6, 8.2, 9.8, 11.4, 12.6], pitot: [0, Z - .02, .03, .65],
     kanopi: { st: [[3.0, .05, Z + .43], [3.5, .26, Z + .72], [4.1, .33, Z + .89], [4.8, .31, Z + .88], [5.8, .15, Z + .62]], depan: 3.75, kursi: [[4.55]], jeruji: [1.05] },

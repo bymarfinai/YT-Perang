@@ -38,7 +38,7 @@ pintu_belakang = box(1.2,0.05,0.85) | bevel(sharp,0.04) | move(0,3.11,1.355) | a
 lampu_belakang = inst(box(0.12,0.04,0.16) | move(0,0,0) | mat("skyglass", color=(0.7216,0.1569,0.1098), roughness=0.3, metallic=0), at=[(-0.905,3.11,1.6),(0.905,3.11,1.6)], name="lampu_belakang")
 mesin_kisi = box(1.6,0.7,0.03) | move(0,2.35,1.955) | mat("black", color=(0.149,0.1529,0.1647), roughness=0.65, metallic=0.1)
 mesin_kisi_bilah = inst(box(1.6,0.02,0.05) | rot(25,0,0) | move(0,0,0) | mat("paint", color=(0.4314,0.4235,0.302), roughness=0.72, metallic=0.1), at=[(0,2.05,1.975),(0,2.15,1.975),(0,2.25,1.975),(0,2.35,1.975),(0,2.45,1.975),(0,2.55,1.975),(0,2.65,1.975)], name="mesin_kisi_bilah")
-ombak = box(1.325,0.03,0.4) | bevel(sharp,0.01) | rot(33.1785,0,0) | move(0,-2.58,1.514) | mat("paint", color=(0.4314,0.4235,0.302), roughness=0.72, metallic=0.1)
+ombak = box(1.325,0.03,0.4) | bevel(sharp,0.01) | rot(-56.8215,0,0) | move(0,-2.58,1.494) | mat("paint", color=(0.4314,0.4235,0.302), roughness=0.72, metallic=0.1)
 kaca_depan = inst(box(0.72,0.05,0.34) | bevel(sharp,0.02) | move(0,0,0) | mat("glass", color=(0.2353,0.3137,0.3451), roughness=0.1, metallic=0.2), at=[(-0.45,-2.52,1.66),(0.45,-2.52,1.66)], rot=[(-54,0,0),(-54,0,0)], name="kaca_depan")
 r_alas_menara = revolve([(0,0),(0.72,0),(0.72,0.22),(0.56,0.34),(0,0.34)], segs=30) | move(0,0.35,1.95) | add(box(0.8,0.7,0.6) | bevel(sharp,0.06) | move(0,0.5,2.45)) | mat("paint", color=(0.5529,0.5412,0.3882), roughness=0.72, metallic=0.1)
 r_alas_optik = box(0.3,0.4,0.3) | bevel(sharp,0.04) | move(0.1,0.35,2.9) | mat("paint", color=(0.4314,0.4235,0.302), roughness=0.72, metallic=0.1)

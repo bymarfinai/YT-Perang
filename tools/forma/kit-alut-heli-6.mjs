@@ -9,7 +9,7 @@ const ASET = {};
 export const DATA = {};
 const aset = pendaftar(ASET, DATA);
 export const BERAT = 'Helikopter angkut berat', BARU = 'Rotor miring dan generasi baru';
-const berhadapan = (x, Y) => Y.flatMap(y => [[x, y, 90], [-x, y, -90]]);
+const berhadapan = (x, Y) => Y.flatMap(y => [[x, y, -90], [-x, y, 90]]);
 const bundar = (y, z, r, x0 = .8) => JX(lingkar(12, r, (a, b) => [y + a, z + b]), [x0, 6], { r: 0 });
 
 /* ---------- CH-47F ---------- badan 15,9, dua rotor Ø 18,29 (3 bilah), panjang total 30,1, tinggi 5,7. Ciri: DUA rotor depan-belakang, tiang belakang tinggi, dua mesin menempel di kiri-kanan tiang belakang, tangki panjang menempel sepanjang sisi bawah, empat kaki roda, pintu landai belakang, jendela bundar. */
@@ -51,10 +51,13 @@ export function chinook(K, { dalam = null } = {}) {
 const kotakP = (a, b) => `[${[[-a, -b], [a, -b], [a, b], [-a, b]].map(q => `(${q})`).join(',')}]`;
 /** iris tiang ekor (denah) untuk loft ke atas: tepi depan y, panjang c, setengah lebar w */
 const rr = (y, c, w) => { const N = 7, a = []; for (let i = 0; i <= N; i++) { const u = i / N, yy = y + c * u, t = w * Math.min(1, 1.25 * Math.sin(Math.PI * Math.min(1, u * 1.15 + .02) ** .72) ** .7 + .06); a.push([t, yy]); } return `[${[...a, ...a.slice().reverse().map(([x, yy]) => [-x, yy])].map(([x, yy]) => `(${x.toFixed(3)},${yy.toFixed(3)})`).join(',')}]`; };
-aset('heli-angkut-rotor-ganda-06', { nama: 'Helikopter angkut rotor ganda 2006', kelompok: BERAT, acuan: 'CH-47F Chinook', tahun: 2006, ukuran: [15.9, 30.18, 5.7] }, { cat: '#69704f', cat2: '#565c40', garis: '#454b33', kabin: '#454a3c' }, K => {
+aset('heli-angkut-rotor-ganda-06', { nama: 'Helikopter angkut rotor ganda 2006', kelompok: BERAT, acuan: 'CH-47F Chinook', tahun: 2006, ukuran: [15.9, 30.18, 5.7], buka: ['bukaa'] }, { cat: '#69704f', cat2: '#565c40', garis: '#454b33', kabin: '#454a3c' }, K => {
   chinook(K);
   isiKabin(K, { sekat: false, y: [-7.0, 4.42], z: .84, langit: 2.96, kok: { x: .6, y: -5.95, z: 1.28, panel: [-6.7, 1.2, 1.7, 1.75], atas: [-5.85, 2.84] }, bangku: berhadapan(.98, deret(-3.4, 4.0, 13)).filter(q => q[0] > 0 || q[1] > -3.7) });
   K.sekat('sekat_kokpit', -5.02, { zBawah: .8, zAtas: 2.96, pintu: [.85, 1.75, .84] });
+  K.belahSisi({ y: [-6.75, 4.4], z: [.855, 2.84], belah: /^(badan|gagang)/, pindah: /^(tangki_(pita_)?l|roda[db]_l_|lampu_l|wiper_l)/ });
+  K.titik.berdiri = [[0, .84, -3.9, 0, 'juru muat'], [.1, .84, 4.35, -1.57, 'penembak pintu'], [0, .84, .6, 0, 'pasukan berdiri']];
+  K.titik.kamera = [[0, 2.3, -4.1, 0, 1.45, 5], [0, 2.3, 4.75, 0, 1.3, -5], [0, 2.4, 5.15, 0, 1.7, 7.4]];
 });
 
 /* ---------- CH-46 ---------- badan 13,7, dua rotor Ø 15,54 (3 bilah), total 25,7, tinggi 5,09. Ciri: lebih kecil dan ramping dari kakaknya, roda hidung ganda + dua TONJOLAN SAYAP pendek berisi roda di belakang, mesin tersembunyi di tiang belakang dengan dua lubang hisap bundar, hidung membulat turun. */
@@ -181,8 +184,8 @@ aset('heli-derek-terbang-62', { nama: 'Helikopter derek terbang 1962', kelompok:
   K.pitot(.6, -7.0, .45); K.wiper(lam, -7.45, -6.9, .35); K.suar(0, 3.4, 3.38, .06); K.lampuNav(1.09, -5.0, 1.5); K.pisau('antena', [[0, 6.4, 3.36], [0, 8.2, 2.84, -1]]); K.sorot(.4, -6.6, 1.12); K.jenjang([[-5.95, 1.35]]);
 });
 
-/* ---------- Mi-26 ---------- badan 33,7, rotor Ø 32 (8 bilah), panjang total 40, tinggi 8,15. Helikopter produksi terbesar. Ciri: raksasa, delapan bilah, dua hisapan mesin bersaringan bola besar di atas kokpit, jendela gembung di sisi kokpit, tonjolan samping, enam roda ganda, pintu cangkang + landai belakang, tiang ekor sangat panjang, rotor ekor 5 bilah. */
-aset('heli-angkut-raksasa-83', { nama: 'Helikopter angkut raksasa 1983', kelompok: BERAT, acuan: 'Mi-26', tahun: 1983, ukuran: ukur({ D: 32, n: 8, a0: 10, badan: [-11.6, 24.05], T: 8.6, c: .035 }) }, { cat: '#76815f', cat2: '#606b4b', garis: '#4a533a', kabin: '#6f878a' }, K => {
+/* ---------- Mi-26 ---------- badan 33,7, rotor Ø 32 (8 bilah), panjang total 40, tinggi 8,15 di kepala rotor, 11,6 di ujung rotor ekor. Helikopter produksi terbesar. Ciri: raksasa, delapan bilah, dua hisapan mesin bersaringan bola besar di atas kokpit, jendela gembung di sisi kokpit, tonjolan samping, enam roda ganda, pintu cangkang + landai belakang, tiang ekor sangat panjang, rotor ekor 5 bilah. */
+aset('heli-angkut-raksasa-83', { nama: 'Helikopter angkut raksasa 1983', kelompok: BERAT, acuan: 'Mi-26', tahun: 1983, ukuran: ukur({ D: 32, n: 8, a0: 10, badan: [-11.6, 24.05], T: 11.6, c: .035 }) }, { cat: '#76815f', cat2: '#606b4b', garis: '#4a533a', kabin: '#6f878a' }, K => {
   const lam = new Lambung([[-11.5, .7, 1.35, 2.5, 2.2], [-10.8, 1.2, 1.02, 3.15, 2.3], [-9.8, 1.65, .82, 4.0, 2.5], [-8.6, 1.92, .74, 4.42, 2.8], [-7.4, 2.0, .7, 4.55, 3], [4.6, 2.0, .7, 4.55, 3], [6.8, 1.78, 1.3, 4.52, 2.8], [9.2, 1.12, 2.7, 4.42, 2.5], [10.6, .78, 3.2, 4.36, 2.3], [18.6, .42, 3.7, 4.42, 2.2], [20.0, .34, 3.8, 4.42, 2.2]], { hidung: [1.0, 1.9, 2.1], n: 4, seg: 30 });
   const L = landai({ y0: 4.7, z0: .9, y1: 7.2, z1: 1.75, zA: 3.6, w: 1.5, yb: 9, turun: .6, daun: false });
   L.lubang.pop();
@@ -206,10 +209,10 @@ aset('heli-angkut-raksasa-83', { nama: 'Helikopter angkut raksasa 1983', kelompo
     K.kisi(`kisi_${n}`, [[s * 1.385, .6, 5.1]], .014, .6, { n: 8 });
   });
   K.rodaTegak('roda_hidung', 0, -7.0, .95, .46, .27, { roda: 2, r: .085 });
-  K.add('sirip', sirip([[3.7, 18.0, 2.9, 0, .13], [4.8, 18.9, 2.4, 0, .14], [7.7, 20.7, 1.5, 0, .13], [7.9, 20.85, 1.2, 0, .1]]), K.A);
-  K.add('stabil', gab(DUA.map(([s]) => sayap(s, [[.1, 19.0, 1.3, 4.85, .11, 0], [3.0, 19.3, 1.0, 4.95, .1, 0]]))), K.A);
-  K.add('ekor_kotak', silinder(.32, .66, -.26, 20.3, 6.55, 'x', 18), K.G);
-  K.rotorEkor([-.68, 20.3, 6.55], 3.805, 5, { s: -1, lebar: .5, a0: 90, k: 1 });
+  K.add('sirip', sirip([[3.7, 18.0, 2.9, 0, .13], [4.8, 18.9, 2.4, 0, .14], [8.6, 21.0, 1.5, 0, .13], [8.8, 21.15, 1.2, 0, .1]]), K.A);
+  K.add('stabil', gab(DUA.map(([s]) => sayap(s, [[.1, 18.7, 1.35, 4.55, .11, 0], [3.0, 19.1, 1.0, 4.65, .1, 0]]))), K.A);
+  K.add('ekor_kotak', silinder(.32, .66, -.26, 20.55, 7.75, 'x', 18), K.G);
+  K.rotorEkor([-.68, 20.55, 7.75], 3.805, 5, { s: -1, lebar: .5, a0: 90, k: 1 });
   K.add('bumper', `${pipa([[0, 17.4, 3.7], [0, 18.6, 2.4]], .06)} | add(${bola(.14, .24, .08, 0, 18.65, 2.35, 14)})`, HITAM);
   K.rotor('rotor', [0, 0, 7.45], 16, 8, { a0: 10, arah: -1, lebar: .8, tiang: 5.85, kulai: .038, akar: .13, k: .72 });
   isiKabin(K, { sekat: false, t: .06, y: [-10.4, 4.65], z: .9, langit: 4.4, kok: { x: .85, y: -9.0, z: 2.16, lantai: 1.72, panel: [-9.85, 2.05, 2.55, 2.5], gaya: 'jarum', atas: [-8.9, 4.1] }, bangku: berhadapan(1.62, deret(-4.6, 4.2, 15)) });
@@ -249,7 +252,7 @@ export function miring22(K, { dalam = null } = {}) {
     K.add(`engsel_${n}`, silinder(.4, .7, s * 6.42, -.35, 3.5, 'x', 22), K.B);
     K.porosnya(`nasel${n}`, e, ['x', 0, 1.57]);
     const id = i ? 'rotorb' : 'rotor';
-    K.rotor(id, [e[0], e[1], e[2] + 2.72], 5.8, 3, { a0: 90, arah: -s, lebar: .72, akar: .12, kulai: 0, hub: 'karet', ujung: 'lancip', k: 1, strip: null });
+    K.rotor(id, [e[0], e[1], e[2] + 2.72], 5.8, 3, { a0: s > 0 ? 0 : 180, arah: -s, lebar: .72, akar: .12, kulai: 0, hub: 'karet', ujung: 'lancip', k: 1, strip: null });
     K.add(`r_${id}_kerucut`, bubut([[0, 0], [.42, 0], [.4, .2], [.26, .42], [.1, .55], [0, .56]], 24) + ` | move${P(e[0], e[1], e[2] + 2.78)}`, K.B);
     K.anak[id] = `nasel${n}`;
     K.tutup(`tonjolan_${n}`, new Lambung([[-2.6, .12, .9, 1.3, 2.4], [-1.7, .42, .66, 1.52, 2.8], [2.6, .42, .66, 1.52, 2.8], [4.0, .1, 1.0, 1.4, 2.4]], { xc: s * 1.42, seg: 20 }).loft());
@@ -258,7 +261,7 @@ export function miring22(K, { dalam = null } = {}) {
     K.add(`sirip_${n}`, sirip([[2.2, 8.3, 1.5, s * 2.72, .1], [2.75, 8.05, 1.85, s * 2.72, .1], [5.0, 8.75, 1.15, s * 2.72, .1]]), K.A);
     K.porosnya(`kemudi${n}`, [s * 2.72, 9.9, 3.6], ['y', -.4, .4]);
     K.add(`r_kemudi${n}_daun`, sirip([[2.75, 9.88, .5, s * 2.72, .07], [4.9, 9.88, .42, s * 2.72, .07]]), K.B);
-    K.add(`stabil_${n}`, sayap(s, [[0, 8.2, 1.5, 2.86, .12, 0], [2.74, 8.2, 1.4, 2.86, .1, 0]]), K.A);
+    K.add(`stabil_${n}`, sayap(s, [[0, 7.95, 1.6, 2.7, .13, 0], [2.74, 8.2, 1.4, 2.86, .1, 0]]), K.A);
   });
   K.rodaTegak('roda_hidung', 0, -5.1, .82, .28, .17, { roda: 2, r: .058 });
   K.add('pipa_isi', pipa(lengkung([[-.5, -6.2, 1.1], [-.62, -7.2, 1.2], [-.62, -8.6, 1.3]], 3), .065), K.B);
@@ -268,10 +271,13 @@ export function miring22(K, { dalam = null } = {}) {
   K.suarPanas('suar_panas', [[1.0, 6.2, 2.3], [-1.0, 6.2, 2.3]]);
   return { lam, pt };
 }
-aset('heli-rotor-miring-07', { nama: 'Pesawat rotor miring 2007', kelompok: BARU, acuan: 'MV-22 Osprey', tahun: 2007, ukuran: [25.78, 19.1, 6.73] }, { cat: '#79827f', cat2: '#656e6b', garis: '#4a5250', kabin: '#454a46' }, K => {
+aset('heli-rotor-miring-07', { nama: 'Pesawat rotor miring 2007', kelompok: BARU, acuan: 'MV-22 Osprey', tahun: 2007, ukuran: [25.78, 19.1, 6.73], buka: ['bukaa'] }, { cat: '#79827f', cat2: '#656e6b', garis: '#4a5250', kabin: '#454a46' }, K => {
   miring22(K);
   isiKabin(K, { sekat: false, y: [-6.15, 3.82], z: .76, langit: 2.78, kok: { x: .5, y: -4.95, z: 1.2, panel: [-5.8, 1.1, 1.52, 1.45], atas: [-4.85, 2.64] }, bangku: berhadapan(.86, deret(-2.7, 3.4, 11)) });
   K.sekat('sekat_kokpit', -4.42, { zBawah: .72, zAtas: 2.78, pintu: [.75, 1.65, .76] });
+  K.belahSisi({ y: [-6.0, 3.8], z: [.775, 2.66], belah: /^(badan|gagang)/, pindah: /^(tonjolan_l|roda_l_|lampu_l|wiper_l)/ });
+  K.titik.berdiri = [[0, .76, -3.4, 0, 'juru muat'], [.1, .76, 3.75, -1.57, 'awak pintu']];
+  K.titik.kamera = [[0, 2.2, -3.6, 0, 1.35, 4.6], [0, 2.2, 4.1, 0, 1.2, -4.4], [0, 2.3, 4.55, 0, 1.55, 6.6]];
 });
 
 /* ---------- MV-75 / V-280 ---------- badan 15,4, dua baling Ø 10,7, lebar total 24,9, tinggi ±5,8 (baling tegak; angka rotor perkiraan dari gambar purwarupa). Ciri: ekor V, sayap LURUS, badan mirip helikopter serbaguna berpintu geser besar, nasel mesin TETAP mendatar: hanya kepala balingnya yang menekuk. */
@@ -299,7 +305,7 @@ aset('heli-rotor-miring-26', { nama: 'Pesawat rotor miring 2026', kelompok: BARU
     K.add(`${N}_tiang`, T(silinder(.12, .5, 0, -1.92, 0, 'y', 16)), BESI);
     K.porosnya(`nasel${n}`, e, ['x', 0, 1.57]);
     const id = i ? 'rotorb' : 'rotor';
-    K.rotor(id, [e[0], e[1], e[2] + 2.15], 5.33, 3, { a0: 90, arah: -s, lebar: .62, akar: .12, kulai: 0, hub: 'karet', ujung: 'lancip', strip: null });
+    K.rotor(id, [e[0], e[1], e[2] + 2.15], 5.33, 3, { a0: s > 0 ? 0 : 180, arah: -s, lebar: .62, akar: .12, kulai: 0, hub: 'karet', ujung: 'lancip', strip: null });
     K.add(`r_${id}_kerucut`, bubut([[0, 0], [.38, 0], [.36, .18], [.22, .38], [.08, .48], [0, .49]], 24) + ` | move${P(e[0], e[1], e[2] + 2.2)}`, K.B);
     K.anak[id] = `nasel${n}`;
     // ekor V: dua daun miring
@@ -313,7 +319,7 @@ aset('heli-rotor-miring-26', { nama: 'Pesawat rotor miring 2026', kelompok: BARU
 });
 
 /* ---------- S-97 ---------- panjang ±11, rotor koaksial kaku Ø 10,4 (2×4 bilah), tinggi ±3,9. Ciri: dua rotor RAPAT bertumpuk tanpa tiang tinggi, BALING PENDORONG di ekor, badan licin mirip tetesan air, ekor bersirip ujung + dua sirip bawah, roda bisa dilipat. Purwarupa: ukuran dari data umum, detail perkiraan. */
-aset('heli-pendorong-ekor-15', { nama: 'Helikopter pendorong ekor 2015', kelompok: BARU, acuan: 'Sikorsky S-97 Raider', tahun: 2015, ukuran: ukur({ D: 10.4, n: 4, a0: 18, badan: [-4.3, 6.75], T: 3.9 }) }, { cat: '#4f5558', cat2: '#3e4346', garis: '#2c3032', kabin: '#30332f' }, K => {
+aset('heli-pendorong-ekor-15', { nama: 'Helikopter pendorong ekor 2015', kelompok: BARU, acuan: 'Sikorsky S-97 Raider', tahun: 2015, ukuran: ukur({ D: 10.4, n: 4, a0: 18, badan: [-4.3, 6.75], T: 3.9 }) }, { cat: '#62696c', cat2: '#4e5457', garis: '#2c3032', kabin: '#30332f' }, K => {
   const lam = new Lambung([[-4.2, .36, .92, 1.36, 2], [-3.5, .72, .68, 1.76, 2.1], [-2.6, .96, .54, 2.26, 2.3], [-1.7, 1.06, .5, 2.48, 2.5], [.6, 1.04, .5, 2.52, 2.6], [1.8, .84, .66, 2.42, 2.5], [3.4, .5, 1.0, 2.16, 2.3], [5.2, .28, 1.34, 1.92, 2.1], [6.0, .22, 1.44, 1.86, 2]], { hidung: [.9, 1.12, 2.1] });
   const pt = [[-.8, .68], [.45, .68], [.45, 1.98], [-.8, 1.98]];
   K.kulitUtama(lam, { ruang: [-3.4, 1.1], dasar: .56, langit: 2.38, bingkai: .022,

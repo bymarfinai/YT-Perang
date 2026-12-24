@@ -82,7 +82,11 @@ function elang(K, { khusus = false, lima = false } = {}) {
     K.mata('mata', 0, -3.95, .38, .16, { gantung: 1 });
   }
 }
-aset('heli-angkut-serbaguna-79', { nama: 'Helikopter angkut serbaguna 1979', kelompok: 'Helikopter angkut pasukan', acuan: 'UH-60L', tahun: 1979, ukuran: ukur({ D: 16.36, n: 4, a0: 18, badan: [-4.35, 11.6], T: 5.13 }) }, { cat: '#6d7355', kabin: '#3a3d36' }, K => elang(K));
+aset('heli-angkut-serbaguna-79', { nama: 'Helikopter angkut serbaguna 1979', kelompok: 'Helikopter angkut pasukan', acuan: 'UH-60L', tahun: 1979, ukuran: ukur({ D: 16.36, n: 4, a0: 18, badan: [-4.35, 11.6], T: 5.13 }), buka: ['bukaa', 'pintul'] }, { cat: '#6d7355', kabin: '#3a3d36' }, K => {
+  elang(K);
+  K.belahSisi({ y: [-3.55, 1.78], z: [.615, 2.2], belah: /^(badan|gagang)/, pindah: /^(roda_l_|jenjang_l|rel_pintu\dl|wiper_l)/ });
+  K.titik.kamera = [[.9, 2.1, -1.6, -.2, 1.0, 1.4], [.05, 1.95, 1.35, 0, 1.3, 4.2]];
+});
 aset('heli-pasukan-khusus-95', { nama: 'Helikopter pasukan khusus 1995', kelompok: 'Helikopter angkut pasukan', acuan: 'MH-60K/M', tahun: 1995, ukuran: ukur({ D: 16.36, n: 4, a0: 18, badan: [-6.25, 11.6], T: 5.13 }) }, { cat: '#4d5350', cat2: '#3f4442', garis: '#2c302e', kabin: '#30332f' }, K => elang(K, { khusus: true }));
 aset('heli-angkut-lima-bilah-18', { nama: 'Helikopter angkut lima bilah 2018', kelompok: 'Helikopter angkut pasukan', acuan: 'Harbin Z-20', tahun: 2018, ukuran: ukur({ D: 16.2, n: 5, a0: -82, badan: [-4.35, 11.6], T: 5.2 }) }, { cat: '#6f7f63', cat2: '#5c6a52', kabin: '#3a3d36' }, K => elang(K, { lima: true }));
 
@@ -269,7 +273,7 @@ aset('heli-serang-ramping-10', { nama: 'Helikopter serang ramping 2010', kelompo
 
 /* ---------- Mi-24 ---------- badan 17,51 m, rotor Ø 17,3 (5 bilah), sayap 6,54 menekuk ke bawah, tinggi 6,5 (rotor ekor), 3,97 ke kepala rotor.
    Ciri: dua kubah kokpit bertingkat, kabin 8 pasukan berpintu belah atas-bawah, sayap turun, dua mulut mesin bundar di atas kokpit, senapan putar di dagu. */
-aset('heli-serang-angkut-76', { nama: 'Helikopter serang pengangkut 1976', kelompok: 'Helikopter serang', acuan: 'Mi-24D/Mi-35', tahun: 1976, ukuran: ukur({ D: 17.3, n: 5, a0: -82, badan: [-5.25, 12.85], T: 6.4 }) }, { cat: '#8b8a63', cat2: '#5d6a48', garis: '#4a4c37', kabin: '#5a726f' }, K => {
+aset('heli-serang-angkut-76', { nama: 'Helikopter serang pengangkut 1976', kelompok: 'Helikopter serang', acuan: 'Mi-24D/Mi-35', tahun: 1976, ukuran: ukur({ D: 17.3, n: 5, a0: -82, badan: [-5.25, 12.85], T: 6.4 }), buka: ['bukaa'] }, { cat: '#8b8a63', cat2: '#5d6a48', garis: '#4a4c37', kabin: '#5a726f' }, K => {
   const lam = new Lambung([[-5.25, .34, .85, 1.42, 2.4], [-4.5, .5, .62, 1.62, 2.6], [-3.6, .62, .5, 1.8, 2.8], [-2.5, .74, .46, 2.05, 3], [-1.6, .85, .45, 2.42, 3.2], [-.6, .86, .45, 2.5, 3.4], [1.6, .84, .48, 2.48, 3.2], [3.0, .66, .72, 2.36, 2.8], [4.6, .44, 1.12, 2.22, 2.5], [9.4, .22, 1.72, 2.16, 2.2], [10.4, .14, 1.85, 2.16, 2.2]], { hidung: [.5, 1.12, 2.2, .1] });
   const depan = new Lambung([[-4.85, .2, .9, 1.55, 2.6], [-4.5, .38, .9, 1.98, 2.6], [-4.0, .46, .9, 2.22, 2.6], [-3.4, .47, .9, 2.24, 2.6], [-2.95, .42, .9, 2.12, 2.6]], { n: 3, seg: 22, buntut: [.35, 1.7, 2.2, .3] });
   const blkg = new Lambung([[-3.05, .3, .9, 2.15, 2.6], [-2.65, .46, .9, 2.62, 2.6], [-2.1, .5, .9, 2.82, 2.6], [-1.5, .5, .9, 2.82, 2.6], [-1.05, .44, .9, 2.68, 2.6]], { n: 3, seg: 22 });
@@ -334,6 +338,8 @@ aset('heli-serang-angkut-76', { nama: 'Helikopter serang pengangkut 1976', kelom
   K.kawat('antena_kawat', [[4.6, 1.9], [6.2, 1.95], [7.8, 1.98], [9.2, 1.98]]);
   K.suar(0, 7.6, 2.18, .05); K.lampuNav(2.83, .6, 1.62);
   K.suarPanas('suar_panas', [[.36, 5.6, 1.66], [-.36, 5.6, 1.66]]);
+  K.belahSisi({ x: -.2, y: [-4.6, 1.9], z: [.65, 2.3], belah: /^(badan|kubahb?_bak)/, pindah: /^(pintu_\w+_l|sayap_l|sayap_ujung_l|rudal_\w*l(_|$)|dalam_l|luar_l|roda_l_|lampu_l|pitot)/ });
+  K.titik.kamera = [[0, 1.95, -1.75, 0, 1.2, 1.2], [.22, 2.5, 1.7, 0, 1.75, 4.2], [.2, 2.0, 3.65, 0, 1.4, 5.1]];
 });
 
 /* ---------- Mi-28N ---------- badan 17,01, rotor Ø 17,2 (5 bilah), sayap 5,88, tinggi 4,7. Ciri: dua kokpit kaca datar tebal bertingkat, hidung paruh ber-radom, meriam 30 mm besar di dagu,

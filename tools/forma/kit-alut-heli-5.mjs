@@ -9,7 +9,7 @@ const ASET = {};
 export const DATA = {};
 const aset = pendaftar(ASET, DATA);
 const ANGKUT = 'Helikopter angkut pasukan', LAUT = 'Helikopter laut';
-const berhadapan = (x, Y) => Y.flatMap(y => [[x, y, 90], [-x, y, -90]]);
+const berhadapan = (x, Y) => Y.flatMap(y => [[x, y, -90], [-x, y, 90]]);
 
 /* ---------- Puma / Cougar ---------- badan 15,5, rotor Ø 15,58 (4 bilah), tinggi 4,92. Ciri: hidung kaca lebar, badan kotak panjang berpintu geser besar, dua mesin di atas kokpit bersaringan bulat, roda di tonjolan samping bawah, sirip ekor sapuan, rotor ekor di KANAN dan stabilo tunggal di kiri. Loreng. */
 aset('heli-angkut-sponson-78', { nama: 'Helikopter angkut sponson 1978', kelompok: ANGKUT, acuan: 'AS332/AS532 Super Puma–Cougar', tahun: 1978, ukuran: ukur({ D: 15.58, n: 4, a0: 18, badan: [-5.75, 10.9], T: 4.92 }) }, { cat: '#6f7a55', cat2: '#5a4c3a', garis: '#484f39', kabin: '#43463c' }, K => {
@@ -250,9 +250,12 @@ export function pekerjaKeras(K, { dalam = false } = {}) {
   return { lam, pt };
 }
 const loft4 = (w, h, y, x, z) => badan([[y, w, h, h, 0], [y + .05, w, h, h, 0]], { seg: 20, n: 2.6 }) + ` | move${P(x, 0, z)}`;
-aset('heli-angkut-jendela-bundar-77', { nama: 'Helikopter angkut jendela bundar 1977', kelompok: ANGKUT, acuan: 'Mi-8MT / Mi-17', tahun: 1977, ukuran: ukur({ D: 21.29, n: 5, a0: -82, badan: [-5.45, 14.3], T: 5.65 }) }, { cat: '#7a8560', cat2: '#646f4c', garis: '#4d563c', kabin: '#738a8c' }, K => {
+aset('heli-angkut-jendela-bundar-77', { nama: 'Helikopter angkut jendela bundar 1977', kelompok: ANGKUT, acuan: 'Mi-8MT / Mi-17', tahun: 1977, ukuran: ukur({ D: 21.29, n: 5, a0: -82, badan: [-5.45, 14.3], T: 5.65 }), buka: ['bukaa'] }, { cat: '#7a8560', cat2: '#646f4c', garis: '#4d563c', kabin: '#738a8c' }, K => {
   pekerjaKeras(K);
   isiKabin(K, { y: [-4.8, 3.38], z: .64, langit: 2.58, sekatTengah: [-3.0, 2.58, [.8, 1.75, .64]], kok: { x: .52, y: -3.72, z: 1.06, panel: [-4.5, 1.0, 1.42, 1.5], gaya: 'jarum', atas: [-3.7, 2.44] }, bangku: berhadapan(.88, [-1.5, -.98, -.46, .06, .58, 1.1, 1.62, 2.14, 2.66]).filter(q => !(q[0] > 0 && q[1] < -1.6)) });
+  K.belahSisi({ y: [-4.35, 3.3], z: [.655, 2.46], belah: /^(badan|gagang)/, pindah: /^(tangki_(pita_)?l|rak_l|roket[ab]_l|roda_l_|pemanas|lampu_l|wiper_l)/ });
+  K.titik.berdiri = [[0, .64, 1.7, 0, 'juru muat'], [.25, .64, -2.6, 0, 'pasukan berdiri']];
+  K.titik.kamera = [[0, 2.15, -2.9, 0, 1.35, 3.2], [0, 2.1, 2.7, 0, 1.2, -2.6], [0, 2.2, 3.05, 0, 1.45, 5.2]];
 });
 
 /* ---------- Ka-27 ---------- badan 11,3, dua rotor bertumpuk Ø 15,9 (3 bilah), tinggi 5,4. Ciri: TANPA rotor ekor, dua rotor koaksial, badan kotak pendek gemuk, radom cakram di dagu, ekor pendek dengan stabilo berdua sirip tegak besar, EMPAT roda, kotak pelampung di sisi. */
@@ -263,7 +266,7 @@ aset('heli-laut-kincir-tumpuk-82', { nama: 'Helikopter laut kincir bertumpuk 198
     kaca: [JY([[.05, 1.66], [.9, 1.6], [.95, 2.36], [.8, 2.56], [.05, 2.6]], [-4.2, -2.55], { dua: true, r: .05 }), JX([[-3.3, 1.5], [-2.05, 1.46], [-2.05, 2.5], [-2.85, 2.5]], [.6, 5], { r: .06 }), JX(lingkar(12, .26, (a, b) => [-1.45 + a, 1.9 + b]), [.6, 5], { r: 0 }), JX(segi(1.2, 1.6, 1.75, 2.15), [.6, 5], { r: .08 })],
     bukaan: [JX(pt, [.6, 5], { sisi: 1 })], garis: { cincin: [-1.85, 2.45, 3.6, 5], pintu: [JX([[-3.42, .96], [-1.92, .88], [-1.92, 2.62], [-2.92, 2.6]], [.4, 5]), JX(segi(2.7, 1.3, 3.4, 2.3), [.3, 5], { r: .05 })] } });
   K.pintuGeser(pt, 1.35, { sisi: [1], jendela: [lingkar(12, .22, (a, b) => [-.28 + a, 1.9 + b])] });
-  isiKabin(K, { y: [-3.45, 2.08], z: .82, langit: 2.74, sekatTengah: [-1.72, 2.74, [.75, 1.7, .82]], kok: { x: .56, y: -2.3, z: 1.22, panel: [-3.05, 1.12, 1.6, 1.7], gaya: 'jarum', atas: [-2.2, 2.62] }, bangku: [[-.95, .75, -90], [-.95, 1.3, -90]] });
+  isiKabin(K, { y: [-3.45, 2.08], z: .82, langit: 2.74, sekatTengah: [-1.72, 2.74, [.75, 1.7, .82]], kok: { x: .56, y: -2.3, z: 1.22, panel: [-3.05, 1.12, 1.6, 1.7], gaya: 'jarum', atas: [-2.2, 2.62] }, bangku: [[-.95, .75, 90], [-.95, 1.3, 90]] });
   // meja operator sonar menempel sekat
   K.add('meja_sonar', `${kotak(.75, .45, .75, -.62, -1.42, 1.2, .03)} | add(${kotak(.75, .16, .55, -.62, -1.58, 1.84, .03)})`, HITAM);
   K.ulang('meja_sonar_layar', silinder(.11, .02, 0, 0, 0, 'y', 18), [[-.8, -1.5, 1.88], [-.44, -1.5, 1.88]], M('glass', hex('#4f8f63'), .4));

@@ -150,7 +150,7 @@ export class Kapal extends Rakit {
     const T = B * .42, penampangS = (a, h, o) => Array.from({ length: 9 }, (_, i) => { const t = (i / 8) * Math.PI; return [-a * Math.cos(t), -h * Math.sin(t) ** .8 + o]; });
     const st = [[-.5, .06, .75, .16], [-.42, .55, .9, .08], [-.2, .95, 1, 0], [.15, 1, 1, 0], [.4, .75, .95, .06], [.5, .3, .8, .14]];
     const lam = `loft([${st.map(([y, a, h, o]) => `(${f(y * L)},${pts2(penampangS((a * B) / 2, h * T, o * T))})`).join(',')}]) | rot(90,0,0) | scale(1,-1,1)`;
-    const at = letak.map(([x, u, z]) => [x, this.y(u), z]);
+    const at = letak.map(([x, u, z]) => [x, this.y(u), z ?? this.dz(u)]);
     this.ulang('sekoci', lam, at.map(([x, y, z]) => [x, y, z + T * 1.15]), badanSekoci);
     const tutupan = k => [...st.map(([y, a]) => [(a * B * k) / 2, y * L * (k > .8 ? .97 : .9)]), ...st.map(([y, a]) => [(-a * B * k) / 2, y * L * (k > .8 ? .97 : .9)]).reverse()];
     this.ulang('sekoci_terpal', loftZ([[0, tutupan(.96)], [B * .07, tutupan(.75)], [B * .15, tutupan(.12)]]), at.map(([x, y, z]) => [x, y, z + T * 1.2]), tutup);
@@ -162,7 +162,7 @@ export class Kapal extends Rakit {
   /** Blok bangunan atas: u0..u1, lebar w, tinggi h, dasar z (bawaan geladak). miring [depan, belakang, sisi] = kemiringan ke dalam (m) sampai puncak; pot = [depan, belakang] potongan sudut (m); bulat = [jari depan, jari belakang].
       jend = {z, h, depan, sisi (u panjang ruas), tiang}: pita kaca anjungan · tingkap = [[tinggi, n], …] · pintu = n · pagar = pagar di atapnya. → z atap */
   blok(nama, u0, u1, w, h, o = {}) {
-    const y0 = o.y ? o.y[0] : this.y(u0), y1 = o.y ? o.y[1] : this.y(u1), z = o.z ?? this.dz((u0 + u1) / 2) - .05, [mf, mb, ms] = o.miring || [0, 0, 0], [pf, pb] = o.pot || [0, 0], [rf, rb] = o.bulat || [0, 0], x0 = o.x ?? 0, bahan = o.bahan || this.warna.atas;
+    (this.dataBlok ||= {})[nama] = { u0, u1, w, h, o }; const y0 = o.y ? o.y[0] : this.y(u0), y1 = o.y ? o.y[1] : this.y(u1), z = this.dataBlok[nama].z = o.z ?? this.dz((u0 + u1) / 2) - .05, [mf, mb, ms] = o.miring || [0, 0, 0], [pf, pb] = o.pot || [0, 0], [rf, rb] = o.bulat || [0, 0], x0 = o.x ?? 0, bahan = o.bahan || this.warna.atas;
     const denah = (k, d = 0) => {   // k = 0 dasar … 1 puncak, d = menggembung keluar
       const a = Math.max(w / 2 - ms * k + d, .05), y = [y0 + mf * k - d, y1 - mb * k + d];
       const sudut = (sx, sy, p, r) => {
@@ -271,7 +271,7 @@ export class Kapal extends Rakit {
     if (palka.length) this.pasang('palka', [[kotak(1.2, 1.2, .3, 0, 0, .15, .05), this.warna.atas], [`${kotak(1.0, 1.0, .07, 0, 0, .33, .03)} | add(torus(.16,.03,segs=10,rings=6) | move(0,0,.42))`, BAJA]], palka);
     tangga.forEach(([x, u, z0, z1, s = 1]) => { const y = this.y(u), h = z1 - z0, d = h * .62 * s, n = Math.max(3, Math.round(h / .32)); this.add('tangga_ibu', `${pipa([[x - .35, y, z0], [x - .35, y - d, z1]], .05)} | add(${pipa([[x + .35, y, z0], [x + .35, y - d, z1]], .05)})`, BAJA); this.ulang('tangga_anak', kotak(.7, .2, .04), deretan(0, 1, n).map(t => [x, y - d * t, z0 + h * t]), BAJA); });
   }
-  lampuJalan(u, x, z) { this.ulang('lampu_papan', kotak(.1, .9, .5), [[-x - .02, this.y(u) + .15, z], [x + .02, this.y(u) + .15, z]], this.warna.atas); x += .14; this.add('lampu_kiri', bola(.13, .16, .13, -x, this.y(u), z), LAMPU_MERAH); this.add('lampu_kanan', bola(.13, .16, .13, x, this.y(u), z), HIJAU_LAMPU); }
+  lampuJalan(u, x, z, k = Math.min(1, Math.max(.35, this.L / 30))) { this.ulang('lampu_papan', kotak(.1 * k, .9 * k, .5 * k), [[-x - .02, this.y(u) + .15 * k, z], [x + .02, this.y(u) + .15 * k, z]], this.warna.atas); x += .14 * k; this.add('lampu_kiri', bola(.13 * k, .16 * k, .13 * k, -x, this.y(u), z), LAMPU_MERAH); this.add('lampu_kanan', bola(.13 * k, .16 * k, .13 * k, x, this.y(u), z), HIJAU_LAMPU); }
   tali(nama, ruas, r = .018 + this.L * .00006, bahan = BAJA) { ruas.forEach(q => this.add(nama, pipa(q.map(([x, u, z]) => [x, this.y(u), z]), r), bahan)); }
 }
 const prismaY = (xz, y0, y1) => `extrude2d(${pts2(xz)}, z0=${f(-y1)}, z1=${f(-y0)}) | rot(90,0,0)`;
@@ -453,6 +453,38 @@ export function heliGeladak({ L = 13, R = 8, n = 4, cat = CAT('#8f999f'), koaksi
     [`${kotak(w * 1.5, .9, .75, 0, y(.105), z + h * .3, .15)} | add(${kotak(w * 2.04, 1, .6, 0, y(.2), z + h * .3, .03)})`, KACA_LAUT],
     [`${jumlah([...bil(zr), ...(koaksial ? bil(zr + 1.1) : [])])} | add(${silinder(.22, koaksial ? 1.8 : .8, 0, y(.36), zr - (koaksial ? -.2 : .3))})${koaksial ? '' : ` | add(${jumlah([0, 90].map(a => `box(.05,.16,2.2) | rot(${a + 20},0,0) | move(.22,${f(y(1.03))},${f(z + h * 2)})`))})`} | add(${jumlah([[-w, .22], [w, .22], [0, .72]].map(([x, k]) => `${kotak(.12, .12, z - h * .5, x, y(k), (z - h * .5) / 2 + .1)} | add(${silinder(.3, .22, x, y(k), .3, 'x', 12)})`))})`, GELAP]];
 }
+
+/* =====================================================================================================
+   KAPAL KECIL: lambung cepat bersudut, kursi, konsol kemudi, kabin berkaca bening berongga
+   ===================================================================================================== */
+/** lambung planing bersudut (chine) */
+export const cepat = (K, o) => K.lambung({ haluan: [[0, o.L * .1], [o.T, o.L * .045], [o.D * 1.4, 0]], buritan: [[0, .3], [o.T, .1], [o.D, 0]], masuk: .55, keluar: .3, tajam: [1.35, 2.1], tr: .88, tampang: [[0, .1], [o.T * .75, .86], [o.T, .9], [o.D * .75, .96], [o.D * 1.4, 1]], titik: 26, tepiDek: .04, garis: .06, bilga: .3, datar: .5, ...o });
+/** kursi awak di atas tiang; asal di lantai, menghadap −y; dudukan .44 m */
+export const kursiAwak = (cat = CAT('#4b5257', .7), jok = CAT('#23282b', .85), sandar = .62) => [[`${bubut([[0, 0], [.2, 0], [.17, .05], [.07, .09], [.07, .34], [0, .34]], 14)} | add(${kotak(.44, .44, .05, 0, 0, .36, .02)})`, cat], [`${kotak(.48, .48, .09, 0, 0, .41, .04)} | add(${kotak(.46, .1, sandar, 0, .27, .47 + sandar / 2, .045, [-9, 0, 0])}) | add(${kotak(.26, .1, .18, 0, .37, .47 + sandar + .1, .04, [-9, 0, 0])})`, jok], [`${jumlah([-1, 1].map(s => `${kotak(.06, .32, .05, s * .28, .06, .66, .02)} | add(${pipa([[s * .28, .2, .42], [s * .28, .2, .66]], .018)})`))}`, cat]];
+/** meja kemudi; asal di lantai, muka alat ke +y (juru mudi berdiri/duduk di y +.55); setir/tuas/layar = letak x */
+export const konsolKemudi = ({ w = 1.4, t = .95, setir = [0], tuas = [.42], layar = [], jam = 5, cat = CAT('#4b5257', .7), d = .42 } = {}) => {
+  const muka = `rot(-24,0,0) | move(0,0,${f(t)})`, D = [[`${prismaX([[-d / 2, 0], [d * .3, 0], [d * .38, t - .14], [-d / 2 + .02, t + .12], [-d / 2, t + .12]], -w / 2, w / 2)}`, cat]];
+  D.push([jumlah(deretan(-w * .42, w * .42, jam).map(x => `cyl(.06,.03,segs=14) | move(${f(x)},-.06,.03) | ${muka}`)), PUTIH], [jumlah(deretan(-w * .42, w * .42, jam).map((x, i) => `box(.012,.075,.01) | rot(0,0,${-40 + i * 23}) | move(${f(x)},-.06,.05) | ${muka}`)), HITAM]);
+  if (layar.length) { D.push([jumlah(layar.map(x => `${kotak(.38, .07, .3, x, -.1, t + .24, .02, [-10, 0, 0])}`)), GELAP], [jumlah(layar.map(x => kotak(.33, .01, .25, x, -.062, t + .243, 0, [-10, 0, 0]))), LAMPU_LAYAR]); }
+  if (setir.length) D.push([jumlah(setir.map(x => `torus(.19,.018,segs=20,rings=6) | add(${jumlah([0, 60, 120].map(a => `box(.37,.02,.02) | rot(0,0,${a})`))}) | rot(66,0,0) | move(${f(x)},${f(d * .38 + .14)},${f(t - .08)}) | add(${pipa([[x, d * .3, t - .16], [x, d * .38 + .14, t - .08]], .025)})`)), HITAM]);
+  if (tuas.length) D.push([jumlah(tuas.flatMap(x => [-.04, .04].map(k => `${pipa([[x + k, .02, t - .02], [x + k, -.03, t + .16]], .012)} | add(${bola(.028, .028, .028, x + k, -.03, t + .17, 8)})`))), MERAH_TUAS]);
+  return D;
+};
+export const LAMPU_LAYAR = CAT('#3f7f78', .35), MERAH_TUAS = CAT('#b23b2e', .5);
+Object.assign(Kapal.prototype, {
+  /** kabin berongga dengan kaca BENING: y0..y1 (meter), lebar w, lantai z, tinggi h, ambang = tinggi bawah kaca; miring [depan, belakang, sisi]; pintu 'belakang' */
+  kabin(nama, y0, y1, w, z, h, { ambang = .95, miring = [.3, .1, .08], bahan = this.warna.atas, atap = bahan, tiang = .9, pintu = .8, x = 0, sirip = .1, t = .06, r = .035, kaca = BENING, sisiKaca = true, r2 = .04 } = {}) {
+    const q = (k, d = 0) => { const a = w / 2 - miring[2] * k - d, b = y0 + miring[0] * k + d, c = y1 - miring[1] * k - d; return [[x - a, b], [x + a, b], [x + a, c], [x - a, c]]; }, ka = ambang / h, za = z + ambang, zt = z + h;
+    const pt = pintu ? ` | cut(${kotak(pintu, 1, h - .12, x, y1 - .1, z + (h - .12) / 2 + .02)})` : '';
+    this.add(nama + '_dinding', `${loftZ([[z, q(0)], [za, q(ka)]])} | cut(${loftZ([[z - .1, q(0, t)], [za + .1, q(ka, t)]])})${pt}`, bahan);
+    this.add(nama + '_kaca', `${loftZ([[za - .02, q(ka, .02)], [zt, q(1, .02)]])} | cut(${loftZ([[za - .1, q(ka, .035)], [zt + .1, q(1, .035)]])})${pt}`, kaca);
+    const A0 = q(ka, .015), A1 = q(1, .015), ruas = []; for (let i = 0; i < 4; i++) { const j = (i + 1) % 4, l = Math.hypot(A0[j][0] - A0[i][0], A0[j][1] - A0[i][1]), n = Math.max(1, Math.round(l / tiang)); for (let k = 0; k < n; k++) { const m = k / n, L = (a, b) => [a[0] + (b[0] - a[0]) * m, a[1] + (b[1] - a[1]) * m], p = L(A0[i], A0[j]), o = L(A1[i], A1[j]); if (i === 2 && pintu && Math.abs(p[0] - x) < pintu / 2 && k) continue; ruas.push(pipa([[p[0], p[1], za - .02], [o[0], o[1], zt]], r)); } }
+    this.add(nama + '_tiang', jumlah([...ruas, ...(pintu ? [-1, 1].map(s => pipa([[x + s * (pintu / 2 + .03), y1 - .01, z], [x + s * (pintu / 2 + .03), y1 - miring[1] - .01, zt]], r)) : [])]), bahan);
+    this.add(nama + '_atap', `${loftZ([[zt - .01, q(1, -sirip)], [zt + .07, q(1, -sirip)], [zt + .11, q(1, -sirip + .07)]])}`, atap); return zt + .11;
+  },
+  /** ruang cekung di geladak: dinding dari lambung yang dipotong (pakai `lubang` di lambung); ini lantai + bibirnya */
+  cekung(nama, x0, x1, y0, y1, z, { lantai = KAYU, bibir = 0, zd = 0, bahan = this.warna.atas } = {}) { this.add(nama + '_lantai', kotak(x1 - x0, y1 - y0, .05, (x0 + x1) / 2, (y0 + y1) / 2, z - .025), lantai); if (bibir) this.add(nama + '_bibir', `${kotak(x1 - x0 + .16, y1 - y0 + .16, bibir, (x0 + x1) / 2, (y0 + y1) / 2, zd + bibir / 2, .02)} | cut(${kotak(x1 - x0, y1 - y0, bibir * 4, (x0 + x1) / 2, (y0 + y1) / 2, zd)})`, bahan); },
+});
 
 /* ---------- geladak terbang ---------- */
 Object.assign(Kapal.prototype, {

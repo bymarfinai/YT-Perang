@@ -17,7 +17,7 @@ export function angkutHercules(K, { A, A2 = A, tambah = 0, baling = 4, muat = tr
   if (muat) part.push(T.bukaSisi('bukaa', -10.25 - d, 2.75 + d, 1.2, 3.95, .7));
   T.buat(A, { part, warna: [['radom', ANTARA(-40, -14.05 - d), GELAP]], ...cat });
   if (loreng) loreng(T);
-  T.cincin('garis', [-10.65 - d, -4.3, 4.6 + d, 9.4 + d], { luar: .008 }); T.jendela('jendela', [-9.2 - d, -5.4, 1.2 + d], 3.2, { w: .17, h: .17 });
+  T.cincin("garis", [-10.65 - d, -4.3, (potong.length ? 3.4 : 4.6) + d, 9.4 + d], { luar: .008 }); T.jendela('jendela', [-9.2 - d, -5.4, 1.2 + d], 3.2, { w: .17, h: .17 });
   T.pintu('pintu_awak', -1, -9.6 - d, 2.0, .8, 1.5); DUA.forEach(([s, n]) => T.pintu('pintu_terjun_' + n, s, 2.0 + d, 2.0, .95, 1.8)); bilahAntena(K, 'antena', T, [-8.4 - d, 4.6 + d]);
   const W = new Sayap([[0, -4.2, 4.9, 4.75, .16, .02], [6, -4.2, 4.9, 4.82, .16, .02], [19.6, -3.3, 2.6, 5.15, .13, .015], [20.2, -2.8, 1.6, 5.17, .1, .01]]);
   W.pasang(K, 'sayap', { bahan: A, flap: [[2.4, 11.8, .74], [12, 19.4, .74]], tepi: GELAP, rusuk: [7.6, 13.4] }); punggung(K, -4.6, 1.6, 1.75, 5.0, .42, A);
@@ -26,7 +26,7 @@ export function angkutHercules(K, { A, A2 = A, tambah = 0, baling = 4, muat = tr
   DUA.forEach(([s, n]) => { K.add('tangki_' + n, badan([[-5.4, .03, .03, .03, 0], [-4.4, .38, .38, .38, 0], [-2.6, .5, .5, .5, 0], [.4, .5, .5, .5, 0], [2.0, .3, .3, .3, 0], [2.7, .03, .03, .03, 0]], { seg: 18, n: 3 }) + ` | move(${s * 7.5},0,3.9)`, A); pilon(K, 'pilon_tangki_' + n, s * 7.5, 4.25, -3.4, 2.8, 4.9, -3.4, 2.8, { bahan: A, t: .08 }); });
   new Sayap([[.4, 9.7 + d, 3.6, 4.5, .12, 0], [7.6, 10.6 + d, 2.2, 4.75, .1, 0], [8, 10.9 + d, 1.5, 4.76, .08, 0]]).pasang(K, 'stabilo', { bahan: A, tepi: GELAP, kemudi: { id: 'elev', x0: 1.1, x1: 7.5, u: .66 } });
   new Sirip([[4.5, 7.6 + d, 6.6, 0, .12], [5.6, 9.1 + d, 5.0, 0, .12], [11, 11.8 + d, 2.5, 0, .1], [11.6, 12.3 + d, 1.6, 0, .07]]).pasang(K, 'sirip', { bahan: A, tepi: GELAP, kemudi: { z0: 5.7, z1: 10.9, u: .7, part: 1 }, rusuk: [7.6] });
-  gondola(K, 'gondola', 2.2, [[-3.9, .05, .1, .1, 1.35], [-2.6, .55, .62, .6, 1.35, 2.6], [2.6, .58, .62, .6, 1.35, 2.6], [4.6, .05, .15, .15, 1.6]], A);
+  gondola(K, 'gondola', 2.2, [[-3.9, .05, .1, .1, 1.35], [-2.6, .55, .62, .6, 1.35, 2.6], [2.6, .58, .62, .6, 1.35, 2.6], [4.6, .05, .15, .15, 1.6]], A, muat ? [() => T.padat(-10.4 - d, 2.8 + d, .1)] : []);
   roda(K, 'roda', cermin([[2.05, -1, .68], [2.05, .6, .68]]), .68, .5); K.ulang('roda_poros', silinder(.12, 1.5, 0, 0, 0, 'z', 10), cermin([[2.05, -1, 1.3], [2.05, .6, 1.3]]), LOGAM); kaki(K, 'hidung', [[0, -11.4 - d]], 1.3, .48, .3, { kolom: [-.24, .24] });
   return { T, W, e, d, Z };
 }
@@ -100,7 +100,7 @@ aset('angkut-jet-gemuk-93', { nama: 'Pesawat angkut jet gemuk 1993', kelompok: A
   mesinSayap(K, W, 'jet', [[8.6, 5.2, 2.0], [14.3, 5.0, 1.95]], 1.22, 4.4, { bahan: A, ekor: .6, bilah: 18, keluar: .84 });
   new Sirip([[7.2, 13.6, 10.4, 0, .13], [8.4, 14.8, 9.0, 0, .14], [16.1, 20.0, 6.3, 0, .11]]).pasang(K, 'sirip', { bahan: A, kemudi: { z0: 8.8, z1: 15.6, u: .74 }, rusuk: [10.8, 13.2] }); pucukT(K, 18.6, 27.2, 16.3, .5, A);
   new Sayap([[.1, 20.6, 5.6, 16.3, .1, 0], [9.2, 24.2, 2.7, 15.9, .09, 0], [9.9, 24.8, 1.5, 15.87, .07, 0]]).pasang(K, 'stabilo', { bahan: A, flap: [[1, 9, .7]] });
-  gondola(K, 'gondola', 3.2, [[-6.6, .05, .1, .1, 2.1], [-4.6, .98, 1.1, .95, 1.95, 2.8], [5.4, 1.0, 1.1, .95, 1.95, 2.8], [8.8, .05, .2, .2, 2.3]], A); kaki(K, 'utama', cermin([[3.1, -1.2], [3.1, 1.9]]), 1.9, .64, .46, { kolom: [-.72, 0, .72], tiang: .17 }); kaki(K, 'hidung', [[0, -19.4]], 1.6, .52, .36, { kolom: [-.34, .34] });
+  gondola(K, 'gondola', 3.2, [[-6.6, .05, .1, .1, 2.1], [-4.6, .98, 1.1, .95, 1.95, 2.8], [5.4, 1.0, 1.1, .95, 1.95, 2.8], [8.8, .05, .2, .2, 2.3]], A, [() => T.padat(-18, 7.3, .12)]); kaki(K, 'utama', cermin([[3.1, -1.2], [3.1, 1.9]]), 1.9, .64, .46, { kolom: [-.72, 0, .72], tiang: .17 }); kaki(K, 'hidung', [[0, -19.4]], 1.6, .52, .36, { kolom: [-.34, .34] });
 });
 
 /* ---------- ANGKUT EMPAT BALING 1959 ---------- 33,1 × 38,0 × 10,5 m. Ciri: hidung kaca navigator di bawah kokpit, sayap menukik di atas badan, empat mesin turboprop, menara senapan di ekor, sirip tegak bersirip punggung panjang. */

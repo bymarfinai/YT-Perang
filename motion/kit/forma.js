@@ -113,7 +113,8 @@ function formaDandani(root, o = {}) { const rnd = rng(o.benih ?? 1), grup = new 
   grup.forEach((gr, k) => taruh(root, gr, k));
   bagian.forEach((G, id) => { const bb = new THREE.Box3(); G.forEach(gr => gr.daftar.forEach(g => { g.computeBoundingBox(); bb.union(g.boundingBox); }));
     const c = o.poros?.[id] ? V3(...o.poros[id]) : bb.getCenter(V3()), pg = new THREE.Group(); pg.name = 'r_' + id; pg.position.copy(c); G.forEach((gr, k) => taruh(pg, gr, k, c)); root.add(pg); U.parts[id] = pg; });
-  for (const [id, ind] of Object.entries(o.anak || {})) { const a = U.parts[id], b = U.parts[ind]; if (a && b) { a.position.sub(b.position); b.add(a); } }
+  const tetap = {}; for (const id in U.parts) tetap[id] = U.parts[id].position.clone();   // letak asli dicatat dulu: part bertingkat (dudukan → laras → tabung) boleh ditulis dalam urutan apa pun
+  for (const [id, ind] of Object.entries(o.anak || {})) { const a = U.parts[id], b = U.parts[ind]; if (a && b) { a.position.copy(tetap[id]).sub(tetap[ind]); b.add(a); } }
   if (Object.keys(trek).length) formaTrek(root, trek, inv, buat, o);
   U.malam = k => U.nyalaMat.forEach(m => { m.emissiveIntensity = 1.6 * k; }); if (o.malam) U.malam(o.malam); return root; }
 

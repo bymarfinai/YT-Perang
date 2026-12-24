@@ -131,8 +131,8 @@ buat('pemburu-kanopi-kotak-43', { nama: 'Pemburu kanopi kotak 1943', kelompok: K
   knalpot(K, B, -1.95, -1.05, 6, Z - .02, { r: .034 });
   K.ulang('benjolan', bola(.09, .26, .09, 0, 0, 0, 12), cermin([.27, -.42, Z + .36]), A2);
   larasMG(K, 'senapan', cermin([.1, -1.55, Z + .36]), .35, .016);
-  K.add('mulut_udara', `${silinder(.1, .32, -.47, -.95, Z + .06, 'y', 14)} | cut(${silinder(.08, .3, -.47, -1.02, Z + .06, 'y', 14)})`, A2);
-  K.add('mulut_leher', kotak(.12, .26, .12, -.41, -.88, Z + .06, .02), A2);
+  K.add('mulut_udara', `${silinder(.1, .32, .47, -.95, Z + .06, 'y', 14)} | cut(${silinder(.08, .3, .47, -1.02, Z + .06, 'y', 14)})`, A2);
+  K.add('mulut_leher', kotak(.12, .26, .12, .41, -.88, Z + .06, .02), A2);
   radiator(K, 'pendingin_oli', 0, -1.5, Z - .38, .5, .75, .2, kuning, { kisi: 3 });
   radiator(K, 'radiator', [-1.35, 1.35], .75, Z - .4, 1.1, .95, .14, P, { kisi: 3 });
   sumurRoda(K, S, 1.0, -.25, .32, .15);

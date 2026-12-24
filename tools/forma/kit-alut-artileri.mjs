@@ -1,6 +1,6 @@
 // Kit alutsista: meriam tarik, mortir, meriam tanpa tolak balik, meriam antiudara tarik, meriam pantai. Swagerak ada di kit-alut-artileri-2.mjs.
 // Pakai: node tools/forma/kit-alut-artileri.mjs [kunci…] → FORMA=… node tools/forma-build.mjs <kunci>
-// Pose diam semua meriam tarik: siap tembak (ekor terbuka, laras mendongak). `ukuran` = ukuran pada pose itu; ukuran nyata tipe acuannya (panjang laras, roda) ada di komentar tiap aset.
+// Pose diam semua meriam tarik: siap tembak (ekor terbuka, laras mendongak). `ukuran` = [lebar, panjang, tinggi] kotak luar pada pose itu termasuk peluru di sekitarnya (bukan ukuran jalan di buku); ukuran nyata tipe acuannya (panjang laras, roda) ada di komentar tiap aset.
 import {
   Sub, pendaftar, cat, W, KUNINGAN, BAJA, larasMeriam, pasangLaras, rodaKayu, rodaPadat, rodaKaret, perisai, pipi, ekor, engkol, bidik, kursiTembak, granatTitik, perbekalan, dongkrak, batang, rad,
   kotak, silinder, bola, pipa, prismaX, prismaY, prismaZ, pita, bubut, bubutX, bubutY, loftZ, deret, lingkar, lengkung, DUA, CAT, KARET, BESI, BAJA_TUA, HITAM, SENJATA, KROM, KACA, LAMPU, KAYU, GAGANG, KANVAS, KULIT, TALI,
@@ -51,7 +51,7 @@ function duaRoda(K, { c: [A, B], T, dongak, laras, naik, arah = 25, as, py = 0, 
 const awak = (K, x, y, ryl = 0) => { K.berdiri(-x, y, 0, ryl, 'juru bidik'); K.berdiri(x + .1, y + .55, 0, -.4, 'pengisi'); K.berdiri(-x - .75, y + 1.3, 0, .3, 'komandan'); };
 
 /* ---------- 75 mm 1897 ---------- laras 2,72 m, roda kayu Ø 1,33, jejak 1,51 m. Ciri: ekor tiang tunggal, laras panjang di atas luncuran, perisai rendah dua keping bertekuk, rol di bawah moncong. */
-aset('meriam-lapangan-97', { nama: 'Meriam lapangan tembak cepat 1897', kelompok: LAMA, acuan: 'Canon de 75 mle 1897', tahun: 1897, ukuran: [1.86, 4.55, 1.72], halus: 30 }, K => {
+aset('meriam-lapangan-97', { nama: 'Meriam lapangan tembak cepat 1897', kelompok: LAMA, acuan: 'Canon de 75 mle 1897', tahun: 1897, ukuran: [2.34, 4.7, 1.59], halus: 30 }, K => {
   const c = cat('abuBiru', .7), [A, B] = c, R = .667;
   duaRoda(K, { c, T: [-.08, 1.0], dongak: 9, naik: [9, 18], arah: 3, as: [0, R, 1.5], py: 0, alas: [.12, .62, .7], bodi: [.3, .5, .1],
     laras: { kal: .075, depan: 1.86, belakang: .86, rb: .085, rm: .06, tebal: .55, rem: 'bibir', sungsang: 'ulir', sw: .2, sh: .22, sp: .22, naik: .13, poros: .42,
@@ -72,7 +72,7 @@ aset('meriam-lapangan-97', { nama: 'Meriam lapangan tembak cepat 1897', kelompok
 });
 
 /* ---------- 15 cm sFH 18 ---------- laras 4,44 m, roda baja Ø 1,2, ekor belah 3 m. Ciri: tabung pemulih di atas laras, sepasang tabung penyeimbang tegak, roda cor berjari-jari, tanpa perisai & tanpa rem moncong. */
-aset('howitzer-lapangan-33', { nama: 'Howitzer berat Jerman 1933', kelompok: LAMA, acuan: '15 cm sFH 18', tahun: 1933, ukuran: [3.65, 6.95, 2.55], halus: 26 }, K => {
+aset('howitzer-lapangan-33', { nama: 'Howitzer berat Jerman 1933', kelompok: LAMA, acuan: '15 cm sFH 18', tahun: 1933, ukuran: [4.05, 6.88, 2.75], halus: 26 }, K => {
   const c = cat('abuLapangan'), [A, B] = c, R = .6;
   duaRoda(K, { c, T: [.1, 1.32], dongak: 22, naik: [20, 22], arah: 28, as: [0, R, 1.75], py: 0, alas: [.34, .72, .82], bodi: [.75, .95, .2],
     laras: { kal: .149, depan: 3.05, belakang: 1.3, rb: .175, rm: .108, tebal: 1.1, rem: 'bibir', sungsang: 'mendatar', sw: .42, sh: .42, sp: .48, naik: .1, poros: .7, busur: .55, busurX: .16, jaga: .25,
@@ -91,7 +91,7 @@ aset('howitzer-lapangan-33', { nama: 'Howitzer berat Jerman 1933', kelompok: LAM
 });
 
 /* ---------- 7,5 cm Pak 40 ---------- laras 3,45 m + rem, tinggi 1,25 m, lebar 2,0 m, panjang 6,2 m. Ciri: sangat rendah, perisai pelat ganda bersudut dengan sayap menyudut, rem moncong dua sekat, roda cakram berlubang. */
-aset('meriam-antitank-41', { nama: 'Meriam antitank Jerman 1941', kelompok: ANTITANK, acuan: '7,5 cm Pak 40', tahun: 1941, ukuran: [2.35, 5.9, 1.3], halus: 24 }, K => {
+aset('meriam-antitank-41', { nama: 'Meriam antitank Jerman 1941', kelompok: ANTITANK, acuan: '7,5 cm Pak 40', tahun: 1941, ukuran: [2.88, 5.83, 1.3], halus: 24 }, K => {
   const c = cat('kuningTua'), [A, B] = c, R = .46;
   duaRoda(K, { c, T: [-.02, .92], dongak: 4, naik: [18, 8], arah: 30, as: [0, R, 1.42], py: 0, alas: [.24, .54, .6], bodi: [.6, .6, .14],
     laras: { kal: .075, depan: 2.75, belakang: .72, rb: .092, rm: .052, tebal: .5, rem: 'ganda', remSkala: 1.05, sungsang: 'mendatar', sw: .28, sh: .26, sp: .3, poros: .5, jaga: .22,
@@ -110,7 +110,7 @@ aset('meriam-antitank-41', { nama: 'Meriam antitank Jerman 1941', kelompok: ANTI
 });
 
 /* ---------- 77 mm FK 96 n.A. ---------- laras 2,08 m, roda kayu Ø 1,36, jejak 1,53 m. Ciri: laras pendek di buaian kotak penuh, perisai satu keping dengan bibir atas melengkung & lembar bawah berengsel, kotak pada ekor tunggal. */
-aset('meriam-lapangan-96', { nama: 'Meriam lapangan Jerman Perang Dunia I', kelompok: LAMA, acuan: '7,7 cm FK 96 n.A.', tahun: 1904, halus: 30 }, K => {
+aset('meriam-lapangan-96', { nama: 'Meriam lapangan Jerman Perang Dunia I', kelompok: LAMA, acuan: '7,7 cm FK 96 n.A.', tahun: 1904, ukuran: [2.4, 3.86, 1.61], halus: 30 }, K => {
   const c = cat('abuHijau'), [A, B] = c, R = .68;
   duaRoda(K, { c, T: [-.1, 1.02], dongak: 10, naik: [6, 20], arah: 4, as: [0, R, 1.5], py: 0, alas: [.14, .62, .7], bodi: [.32, .5, .1],
     laras: { kal: .077, depan: 1.3, belakang: .72, rb: .088, rm: .062, tebal: .4, rem: 'bibir', sungsang: 'mendatar', sw: .22, sh: .22, sp: .24, naik: .15, poros: .4,
@@ -128,7 +128,7 @@ aset('meriam-lapangan-96', { nama: 'Meriam lapangan Jerman Perang Dunia I', kelo
 });
 
 /* ---------- 42 cm "Big Bertha" ---------- laras 5,04 m (L/12), berat 42 ton. Ciri: laras pendek gemuk, roda besi besar berselop pelat (radgürtel), perisai melengkung, ekor kotak raksasa, bordes pengisi bertangga. */
-aset('mortir-raksasa-14', { nama: 'Howitzer pengepung raksasa 1914', kelompok: RAKSASA, acuan: '42 cm M-Gerät "Dicke Bertha"', tahun: 1914, halus: 24 }, K => {
+aset('mortir-raksasa-14', { nama: 'Howitzer pengepung raksasa 1914', kelompok: RAKSASA, acuan: '42 cm M-Gerät "Dicke Bertha"', tahun: 1914, ukuran: [3.34, 8.26, 4.97], halus: 24 }, K => {
   const c = cat(['#80867c', '#686e65']), [A, B] = c, R = .92, T = [-.3, 2.35];
   duaRoda(K, { c, T, dongak: 42, naik: [22, 40], arah: 4, as: [-.1, R + .08, 3.0], py: -.1, alas: [.7, 1.2, 1.36], bodi: [1.5, 2.2, .5],
     laras: { kal: .42, depan: 3.1, belakang: 1.65, rb: .42, rm: .34, tebal: 1.2, rem: 'bibir', remSkala: .4, sungsang: 'mendatar', sw: 1.15, sh: 1.05, sp: .85, poros: 1.5, busur: .95, busurX: .56, naik: .1,
@@ -164,7 +164,7 @@ aset('mortir-raksasa-14', { nama: 'Howitzer pengepung raksasa 1914', kelompok: R
 });
 
 /* ---------- 240 mm M1 ---------- laras 8,4 m, menembak tanpa roda. Ciri: laras sangat panjang di buaian besar, dua tabung pemulih atas-bawah, empat kaki cengkeram, sepasang ekor kotak besar bersekop lebar. */
-aset('howitzer-berat-43', { nama: 'Howitzer raksasa Amerika 1943', kelompok: RAKSASA, acuan: '240 mm howitzer M1', tahun: 1943, halus: 24 }, K => {
+aset('howitzer-berat-43', { nama: 'Howitzer raksasa Amerika 1943', kelompok: RAKSASA, acuan: '240 mm howitzer M1', tahun: 1943, ukuran: [6.47, 12.11, 4.79], halus: 24 }, K => {
   const c = cat('zaitun'), [A, B] = c, T = [0, 1.95];
   const L = larasMeriam({ kal: .24, depan: 6.1, belakang: 1.95, rb: .32, rm: .185, tebal: 1.9, rem: 'bibir', remSkala: .5, sungsang: 'ulir', sw: .78, sh: .78, sp: .7, naik: .1, poros: 1.4, busur: 1.0, busurX: .42, catA: A, catB: B, cincin: [[2.9, .3, .08]],
     buaian: { w: .8, h: .42, z: -.28, dari: -1.35, sampai: 2.35 }, tabung: [[-.21, .53, .125, -1.1, 2.2], [.21, .53, .125, -1.1, 2.2]], klem: [[.5, .36, .16, .82, .9], [1.9, .33, .16, .78, .84]] });
@@ -186,7 +186,7 @@ aset('howitzer-berat-43', { nama: 'Howitzer raksasa Amerika 1943', kelompok: RAK
 });
 
 /* ---------- 10,5 cm leFH 18 ---------- laras 2,94 m, lebar 1,98 m, tinggi 1,88 m, roda Ø 1,16. Ciri: tabung pemulih panjang di atas laras, buaian gemuk, perisai dengan bagian atas lipat & sudut terpotong, ekor belah kotak, roda berjari-jari lebar. */
-aset('howitzer-ringan-35', { nama: 'Howitzer ringan Jerman 1935', kelompok: LAMA, acuan: '10,5 cm leFH 18', tahun: 1935, halus: 26 }, K => {
+aset('howitzer-ringan-35', { nama: 'Howitzer ringan Jerman 1935', kelompok: LAMA, acuan: '10,5 cm leFH 18', tahun: 1935, ukuran: [3.2, 4.93, 1.96], halus: 26 }, K => {
   const c = cat('kuningTua'), [A, B] = c, R = .58;
   duaRoda(K, { c, T: [-.05, 1.12], dongak: 18, naik: [20, 22], arah: 28, as: [0, R, 1.5], py: 0, alas: [.27, .66, .74], bodi: [.6, .7, .16],
     laras: { kal: .105, depan: 1.95, belakang: .9, rb: .125, rm: .082, tebal: .75, rem: 'bibir', sungsang: 'mendatar', sw: .34, sh: .32, sp: .36, naik: .1, poros: .56, busur: .42, busurX: .13, jaga: .2,
@@ -202,7 +202,7 @@ aset('howitzer-ringan-35', { nama: 'Howitzer ringan Jerman 1935', kelompok: LAMA
 });
 
 /* ---------- 152 mm ML-20 ---------- laras 4,93 m termasuk rem, lebar 2,35, tinggi 2,27 m. Ciri: rem moncong bercelah banyak, dua tabung penyeimbang tegak mengapit laras, perisai besar bersudut, ban ganda. */
-aset('howitzer-berat-37', { nama: 'Howitzer-meriam Soviet 1937', kelompok: LAMA, acuan: '152 mm ML-20', tahun: 1937, halus: 26 }, K => {
+aset('howitzer-berat-37', { nama: 'Howitzer-meriam Soviet 1937', kelompok: LAMA, acuan: '152 mm ML-20', tahun: 1937, ukuran: [4, 7.24, 2.93], halus: 26 }, K => {
   const c = cat('hijauTimur'), [A, B] = c, R = .61;
   duaRoda(K, { c, T: [.05, 1.42], dongak: 20, naik: [26, 20], arah: 29, as: [0, R, 1.7], py: 0, alas: [.34, .8, .9], bodi: [.78, 1.0, .2],
     laras: { kal: .152, depan: 3.05, belakang: 1.25, rb: .175, rm: .116, tebal: 1.15, rem: 'celah', remSkala: .72, remN: 6, sungsang: 'ulir', sw: .42, sh: .42, sp: .44, naik: .1, poros: .74, busur: .55, busurX: .17,
@@ -218,7 +218,7 @@ aset('howitzer-berat-37', { nama: 'Howitzer-meriam Soviet 1937', kelompok: LAMA,
 });
 
 /* ---------- 122 mm M-30 ---------- laras 2,8 m, lebar 1,98, tinggi 1,82 m, roda Ø 1,2. Ciri: laras pendek tanpa rem, perisai tinggi berbahu miring dengan pelat tengah menonjol, ekor kotak berpaku, roda baja berlubang. */
-aset('howitzer-lapangan-38', { nama: 'Howitzer lapangan Soviet 1938', kelompok: LAMA, acuan: '122 mm M-30', tahun: 1938, halus: 26 }, K => {
+aset('howitzer-lapangan-38', { nama: 'Howitzer lapangan Soviet 1938', kelompok: LAMA, acuan: '122 mm M-30', tahun: 1938, ukuran: [3.39, 5.31, 2.03], halus: 26 }, K => {
   const c = cat('hijauTimur'), [A, B] = c, R = .6;
   duaRoda(K, { c, T: [-.02, 1.2], dongak: 18, naik: [40, 20], arah: 24, as: [0, R, 1.5], py: 0, alas: [.28, .68, .76], bodi: [.62, .75, .18],
     laras: { kal: .122, depan: 1.95, belakang: .88, rb: .14, rm: .098, tebal: .62, rem: 'bibir', remSkala: .8, sungsang: 'ulir', sw: .36, sh: .36, sp: .34, naik: .08, poros: .6, busur: .44, busurX: .15,
@@ -233,7 +233,7 @@ aset('howitzer-lapangan-38', { nama: 'Howitzer lapangan Soviet 1938', kelompok: 
 });
 
 /* ---------- 76 mm ZiS-3 ---------- laras 3,4 m + rem, lebar 1,6, tinggi 1,37 m. Ciri: ramping & ringan, rem dua sekat, tabung pemulih atas + rem hentak bawah di laras panjang tipis, perisai datar bertepi miring, ekor pipa bulat. */
-aset('meriam-divisi-42', { nama: 'Meriam divisi Soviet 1942', kelompok: LAMA, acuan: '76 mm ZiS-3', tahun: 1942, halus: 26 }, K => {
+aset('meriam-divisi-42', { nama: 'Meriam divisi Soviet 1942', kelompok: LAMA, acuan: '76 mm ZiS-3', tahun: 1942, ukuran: [2.82, 5.4, 1.47], halus: 26 }, K => {
   const c = cat('hijauTimur'), [A, B] = c, R = .48;
   duaRoda(K, { c, T: [-.05, .95], dongak: 8, naik: [28, 12], arah: 27, as: [0, R, 1.3], py: 0, alas: [.22, .56, .62], bodi: [.5, .55, .13],
     laras: { kal: .076, depan: 2.45, belakang: .72, rb: .09, rm: .053, tebal: .5, rem: 'ganda', remSkala: 1.05, sungsang: 'baji', sw: .26, sh: .28, sp: .28, naik: .04, poros: .46, jaga: .22,
@@ -248,7 +248,7 @@ aset('meriam-divisi-42', { nama: 'Meriam divisi Soviet 1942', kelompok: LAMA, ac
 });
 
 /* ---------- 25-pounder ---------- laras 2,47 m, lebar 2,13, tinggi 1,65 m. Ciri: ekor kotak punuk lengkung tunggal, meja bundar di bawah roda supaya bisa berputar penuh, perisai lebar rendah, rem dua sekat. */
-aset('meriam-howitzer-40', { nama: 'Meriam-howitzer Inggris 1940', kelompok: LAMA, acuan: 'Ordnance QF 25-pounder', tahun: 1940, halus: 26 }, K => {
+aset('meriam-howitzer-40', { nama: 'Meriam-howitzer Inggris 1940', kelompok: LAMA, acuan: 'Ordnance QF 25-pounder', tahun: 1940, ukuran: [2.84, 4.88, 1.78], halus: 26 }, K => {
   const c = cat('perunggu'), [A, B] = c, R = .6, H = .06;
   duaRoda(K, { c, T: [-.1, 1.12], dongak: 14, naik: [26, 18], arah: 4, as: [0, R + H, 1.6], py: 0, alas: [.2, .72, .8], bodi: [.4, .6, .12],
     laras: { kal: .0876, depan: 1.7, belakang: .78, rb: .105, rm: .066, tebal: .55, rem: 'ganda', remSkala: .92, sungsang: 'baji', sw: .3, sh: .32, sp: .32, naik: .06, poros: .52, busur: .36, busurX: .12,
@@ -273,7 +273,7 @@ aset('meriam-howitzer-40', { nama: 'Meriam-howitzer Inggris 1940', kelompok: LAM
 });
 
 /* ---------- 105 mm M101 ---------- laras 2,57 m, lebar 2,21, tinggi 1,73 m, roda Ø 1,07. Ciri: luncuran panjang di bawah laras + tabung pemulih di atasnya menonjol sampai dekat moncong, perisai dua sayap berengsel, ban pompa besar. */
-aset('howitzer-lapangan-40', { nama: 'Howitzer lapangan Amerika 105 mm', kelompok: LAMA, acuan: 'M2A1 / M101 105 mm', tahun: 1941, halus: 26 }, K => {
+aset('howitzer-lapangan-40', { nama: 'Howitzer lapangan Amerika 105 mm', kelompok: LAMA, acuan: 'M2A1 / M101 105 mm', tahun: 1941, ukuran: [3.56, 4.96, 1.75], halus: 26 }, K => {
   const c = cat('zaitun'), [A, B] = c, R = .53;
   duaRoda(K, { c, T: [-.05, 1.08], dongak: 16, naik: [40, 18], arah: 23, as: [0, R, 1.55], py: 0, alas: [.27, .62, .7], bodi: [.62, .7, .15],
     laras: { kal: .105, depan: 1.72, belakang: .84, rb: .122, rm: .086, tebal: .7, rem: 'bibir', remSkala: .5, sungsang: 'mendatar', sw: .34, sh: .32, sp: .36, naik: .04, poros: .56, busur: .4, busurX: .13,
@@ -295,7 +295,7 @@ aset('howitzer-lapangan-40', { nama: 'Howitzer lapangan Amerika 105 mm', kelompo
 });
 
 /* ---------- 155 mm M114 ---------- laras 3,79 m, lebar 2,44, tinggi 1,8 m. Ciri: laras tebal pendek dengan luncuran penuh, sepasang tabung penyeimbang miring ke depan, perisai kecil dua lembar, kaki tembak ulir di bawah hidung kereta. */
-aset('howitzer-lapangan-42', { nama: 'Howitzer Amerika 155 mm', kelompok: LAMA, acuan: 'M114 155 mm', tahun: 1942, halus: 26 }, K => {
+aset('howitzer-lapangan-42', { nama: 'Howitzer Amerika 155 mm', kelompok: LAMA, acuan: 'M114 155 mm', tahun: 1942, ukuran: [4.07, 6.7, 2.36], halus: 26 }, K => {
   const c = cat('zaitun'), [A, B] = c, R = .58;
   howitzer155(K, c, { depan: 2.55, rem: 'bibir', remSkala: .45, R });
   perbekalan(K, .15, 3.3, 4, { r: .0775, h: .64, n: 3, berdiri: 3, pelantak: 1.7 });
@@ -320,7 +320,7 @@ function howitzer155(K, c, { depan, rem, remSkala, R, dongak = 20, larasCat }) {
 }
 
 /* ---------- 155 mm M1 "Long Tom" ---------- laras 7,37 m, lebar 2,51, tinggi 2,6 m. Ciri: laras panjang sekali, delapan ban di dua gandar, sepasang tabung penyeimbang besar miring di depan, ekor kotak panjang bersekop. */
-aset('meriam-berat-40', { nama: 'Meriam berat laras panjang 1940', kelompok: LAMA, acuan: '155 mm Gun M1 "Long Tom"', tahun: 1940, halus: 24 }, K => {
+aset('meriam-berat-40', { nama: 'Meriam berat laras panjang 1940', kelompok: LAMA, acuan: '155 mm Gun M1 "Long Tom"', tahun: 1940, ukuran: [5.04, 11.01, 3.64], halus: 24 }, K => {
   const c = cat('zaitun'), [A, B] = c, R = .5;
   duaRoda(K, { c, T: [.25, 1.68], dongak: 18, naik: [45, 18], arah: 30, as: [-.62, R, 1.9], py: 0, alas: [.46, .96, 1.08], bodi: [1.0, 2.3, .34],
     laras: { kal: .155, depan: 5.5, belakang: 1.65, rb: .22, rm: .122, tebal: 1.7, rem: 'bibir', remSkala: .4, sungsang: 'ulir', sw: .5, sh: .5, sp: .5, naik: .1, poros: .9, busur: .68, busurX: .22, cincin: [[2.4, .19, .05]],
@@ -339,7 +339,7 @@ aset('meriam-berat-40', { nama: 'Meriam berat laras panjang 1940', kelompok: LAM
 });
 
 /* ---------- 3,7 cm Pak 36 ---------- laras 1,66 m, lebar 1,65, tinggi 1,17 m. Ciri: mungil, perisai miring rata dengan lembar atas lipat, buaian menonjol panjang di bawah laras tipis, roda baja cakram, ekor pipa. */
-aset('meriam-antitank-36', { nama: 'Meriam antitank ringan Jerman 1936', kelompok: ANTITANK, acuan: '3,7 cm Pak 36', tahun: 1936, halus: 26 }, K => {
+aset('meriam-antitank-36', { nama: 'Meriam antitank ringan Jerman 1936', kelompok: ANTITANK, acuan: '3,7 cm Pak 36', tahun: 1936, ukuran: [2.43, 3.76, 1.18], halus: 26 }, K => {
   const c = cat('abuLapangan'), [A, B] = c, R = .45;
   duaRoda(K, { c, T: [-.05, .76], dongak: 5, naik: [20, 8], arah: 30, as: [0, R, 1.25], py: 0, alas: [.17, .48, .54], bodi: [.4, .42, .1],
     laras: { kal: .037, depan: 1.42, belakang: .5, rb: .05, rm: .032, tebal: .35, rem: 'bibir', remSkala: 1.2, sungsang: 'mendatar', sw: .17, sh: .17, sp: .2, naik: .03, poros: .34, jaga: .16,
@@ -354,7 +354,7 @@ aset('meriam-antitank-36', { nama: 'Meriam antitank ringan Jerman 1936', kelompo
 });
 
 /* ---------- 6-pounder / 57 mm M1 ---------- laras 2,85 m, lebar 1,8, tinggi 1,28 m. Ciri: sangat rendah, perisai dua lembar rata rendah lebar bertepi atas bergerigi, laras tipis panjang, ban pompa kecil. */
-aset('meriam-antitank-42', { nama: 'Meriam antitank Inggris 1942', kelompok: ANTITANK, acuan: 'Ordnance QF 6-pounder / M1 57 mm', tahun: 1942, halus: 26 }, K => {
+aset('meriam-antitank-42', { nama: 'Meriam antitank Inggris 1942', kelompok: ANTITANK, acuan: 'Ordnance QF 6-pounder / M1 57 mm', tahun: 1942, ukuran: [2.7, 4.9, 1.26], halus: 26 }, K => {
   const c = cat('khaki'), [A, B] = c, R = .41;
   duaRoda(K, { c, T: [-.02, .84], dongak: 4, naik: [11, 6], arah: 45, as: [0, R, 1.3], py: 0, alas: [.21, .5, .56], bodi: [.5, .55, .13],
     laras: { kal: .057, depan: 2.2, belakang: .62, rb: .075, rm: .044, tebal: .42, rem: 'ganda', remSkala: .95, sungsang: 'baji', sw: .23, sh: .25, sp: .26, poros: .42, jaga: .2,
@@ -369,7 +369,7 @@ aset('meriam-antitank-42', { nama: 'Meriam antitank Inggris 1942', kelompok: ANT
 });
 
 /* ---------- 17-pounder ---------- laras 4,2 m + rem, lebar 2,2, tinggi 1,6 m. Ciri: laras sangat panjang, perisai baji dua lembar menyudut tajam ke belakang, ekor kotak berat, ban besar. */
-aset('meriam-antitank-43', { nama: 'Meriam antitank berat Inggris 1943', kelompok: ANTITANK, acuan: 'Ordnance QF 17-pounder', tahun: 1943, halus: 26 }, K => {
+aset('meriam-antitank-43', { nama: 'Meriam antitank berat Inggris 1943', kelompok: ANTITANK, acuan: 'Ordnance QF 17-pounder', tahun: 1943, ukuran: [3.46, 7.12, 1.56], halus: 26 }, K => {
   const c = cat('perunggu'), [A, B] = c, R = .52;
   duaRoda(K, { c, T: [0, 1.08], dongak: 5, naik: [12, 7], arah: 30, as: [0, R, 1.55], py: 0, alas: [.28, .62, .7], bodi: [.66, .75, .17],
     laras: { kal: .0762, depan: 3.45, belakang: .82, rb: .105, rm: .058, tebal: .8, rem: 'ganda', remSkala: 1.15, sungsang: 'baji', sw: .32, sh: .34, sp: .34, poros: .56, jaga: .24, naik: .02,
@@ -390,7 +390,7 @@ aset('meriam-antitank-43', { nama: 'Meriam antitank berat Inggris 1943', kelompo
 });
 
 /* ---------- meriam gunung 105 mm Mod 56 ---------- laras 1,48 m (L/14), lebar 1,5, tinggi 1,9 m. Ciri: pendek mungil, rem moncong bercelah, perisai bersudut, ekor tiga ruas berengsel, bisa dibongkar jadi 12 bagian (engsel & pasak menonjol). */
-aset('meriam-gunung-56', { nama: 'Meriam gunung bongkar pasang', kelompok: LAMA, acuan: 'OTO Melara Mod 56 105 mm', tahun: 1957, halus: 26 }, K => {
+aset('meriam-gunung-56', { nama: 'Meriam gunung bongkar pasang', kelompok: LAMA, acuan: 'OTO Melara Mod 56 105 mm', tahun: 1957, ukuran: [2.43, 3.58, 1.56], halus: 26 }, K => {
   const c = cat('hijauNato'), [A, B] = c, R = .42;
   duaRoda(K, { c, T: [.05, .92], dongak: 20, naik: [42, 22], arah: 18, as: [-.05, R, 1.2], py: 0, alas: [.22, .54, .62], bodi: [.46, .5, .13],
     laras: { kal: .105, depan: 1.02, belakang: .55, rb: .115, rm: .085, tebal: .35, rem: 'celah', remSkala: .5, remN: 4, sungsang: 'baji', sw: .3, sh: .32, sp: .3, naik: .07, poros: .5, busur: .34, busurX: .13,
@@ -432,7 +432,7 @@ function mesinBantu(K, x, y, z, w, d, h, [A, B], { sopir = 0 } = {}) {
 const kakiDasar = (K, y, z, r, [A, B]) => { K.add('dasar', `${bubut([[0, 0], [r, 0], [r, .035], [r * .72, .07], [r * .34, .1], [r * .3, z], [0, z]], 34)} | move(0,${y},0)`, B); K.ulang('dasar_rusuk', prismaX([[r * .3, .06], [r * .92, .035], [r * .3, z * .75]], -.012, .012), lingkar(6, 1, () => [0, y, 0]), A, lingkar(6, 1, (_, __, t) => [0, 0, (t * 180) / Math.PI])); };
 
 /* ---------- 152 mm D-20 ---------- laras 5,2 m + rem dua sekat, lebar 2,35, tinggi 1,93 m. Ciri: perisai tepi atas bergelombang dengan pelat geser tengah, roda besar, dongkrak bundar di bawah hidung, roda kecil di tiap ekor. */
-aset('howitzer-meriam-50', { nama: 'Howitzer-meriam Soviet 1950-an', kelompok: KINI, acuan: '152 mm D-20', tahun: 1950, halus: 26 }, K => {
+aset('howitzer-meriam-50', { nama: 'Howitzer-meriam Soviet 1950-an', kelompok: KINI, acuan: '152 mm D-20', tahun: 1950, ukuran: [4.15, 8.03, 2.69], halus: 26 }, K => {
   const c = cat('hijauTimur2'), [A, B] = c, R = .57;
   duaRoda(K, { c, T: [.05, 1.24], dongak: 16, naik: [28, 18], arah: 29, as: [0, R, 1.65], py: 0, alas: [.33, .72, .8], bodi: [.74, .9, .19],
     laras: { kal: .152, depan: 3.7, belakang: 1.1, rb: .17, rm: .112, tebal: 1.1, rem: 'ganda', remSkala: 1, sungsang: 'baji', sw: .42, sh: .46, sp: .44, naik: .06, poros: .72, busur: .52, busurX: .17, jaga: .26,
@@ -449,7 +449,7 @@ aset('howitzer-meriam-50', { nama: 'Howitzer-meriam Soviet 1950-an', kelompok: K
 });
 
 /* ---------- 130 mm M-46 ---------- laras 7,6 m dengan rem "lada", lebar 2,45, tinggi 2,55 (gerak), panjang 11,7 m. Ciri: laras luar biasa panjang & ramping, rem berlubang banyak, tabung pemulih panjang di atas-bawah, perisai kecil bersayap. */
-aset('meriam-lapangan-54', { nama: 'Meriam jarak jauh Soviet 1954', kelompok: KINI, acuan: '130 mm M-46', tahun: 1954, halus: 26 }, K => {
+aset('meriam-lapangan-54', { nama: 'Meriam jarak jauh Soviet 1954', kelompok: KINI, acuan: '130 mm M-46', tahun: 1954, ukuran: [4.47, 10.2, 3.21], halus: 26 }, K => {
   const c = cat('hijauTimur'), [A, B] = c, R = .6;
   duaRoda(K, { c, T: [.15, 1.32], dongak: 16, naik: [29, 18], arah: 25, as: [0, R, 1.75], py: 0, alas: [.36, .78, .86], bodi: [.8, 1.1, .2],
     laras: { kal: .13, depan: 5.6, belakang: 1.35, rb: .17, rm: .092, tebal: 1.5, rem: 'lada', remSkala: .85, remN: 7, sungsang: 'mendatar', sw: .42, sh: .4, sp: .46, naik: .06, poros: .76, busur: .56, busurX: .18, jaga: .26,
@@ -464,7 +464,7 @@ aset('meriam-lapangan-54', { nama: 'Meriam jarak jauh Soviet 1954', kelompok: KI
 });
 
 /* ---------- 152 mm 2A65 ---------- laras 7,2 m + rem tiga sekat, lebar 2,5 m. Ciri: rem moncong tiga sekat ramping, roda kembar, perisai kecil melengkung, piring dasar, ekor dengan roda bantu, tabung penyeimbang di depan. */
-aset('howitzer-meriam-86', { nama: 'Howitzer Soviet 1986 (152 mm)', kelompok: KINI, acuan: '2A65 Msta-B 152 mm', tahun: 1986, halus: 26 }, K => {
+aset('howitzer-meriam-86', { nama: 'Howitzer Soviet 1986 (152 mm)', kelompok: KINI, acuan: '2A65 Msta-B 152 mm', tahun: 1986, ukuran: [4.79, 9.86, 3.37], halus: 26 }, K => {
   const c = cat('hijauTimur2'), [A, B] = c, R = .54;
   duaRoda(K, { c, T: [.2, 1.3], dongak: 18, naik: [50, 20], arah: 27, as: [0, R, 1.8], py: 0, alas: [.36, .74, .84], bodi: [.82, 1.1, .22],
     laras: { kal: .152, depan: 5.1, belakang: 1.25, rb: .185, rm: .11, tebal: 1.6, rem: 'tiga', remSkala: 1, sungsang: 'baji', sw: .46, sh: .5, sp: .46, naik: .08, poros: .8, busur: .56, busurX: .19, jaga: .24, cincin: [[2.2, .17, .05]],
@@ -481,7 +481,7 @@ aset('howitzer-meriam-86', { nama: 'Howitzer Soviet 1986 (152 mm)', kelompok: KI
 });
 
 /* ---------- 105 mm M102 ---------- laras 3,38 m, lebar 1,96, tinggi 1,59, panjang 5,18 m. Ciri: ekor kotak aluminium melengkung seperti tulang garpu dengan roda gilas di ujungnya, piring dasar bundar di depan, sangat rendah, tanpa rem & tanpa perisai. */
-aset('howitzer-lintas-udara-64', { nama: 'Howitzer ringan lintas udara 1964', kelompok: KINI, acuan: 'M102 105 mm', tahun: 1964, halus: 26 }, K => {
+aset('howitzer-lintas-udara-64', { nama: 'Howitzer ringan lintas udara 1964', kelompok: KINI, acuan: 'M102 105 mm', tahun: 1964, ukuran: [2.38, 4.93, 2.02], halus: 26 }, K => {
   const c = cat('hijauNato'), [A, B] = c, T = [.62, .82];
   const L = larasMeriam({ kal: .105, depan: 2.55, belakang: .72, rb: .115, rm: .076, tebal: .8, rem: null, sungsang: 'baji', sw: .32, sh: .34, sp: .32, naik: .1, poros: .74, catA: A, catB: B, jaga: .18,
     buaian: { w: .28, h: .2, z: -.1, dari: -.6, sampai: 1.75 }, klem: [[.25, .13, .08, .27, .2], [1.55, .12, .08, .24, .18]], tabung: [[0, -.26, .05, -.2, 1.3]] });
@@ -510,7 +510,7 @@ aset('howitzer-lintas-udara-64', { nama: 'Howitzer ringan lintas udara 1964', ke
 });
 
 /* ---------- 105 mm L118/M119 ---------- panjang tembak 6,32 m, lebar 1,78, tinggi 2,13 m. Ciri: ekor pipa busur tunggal lebar terbuka, rem dua sekat pada laras ramping, piring dasar bundar, roda di luar lengan. */
-aset('howitzer-ringan-76', { nama: 'Howitzer ringan 105 mm modern', kelompok: KINI, acuan: 'L118 / M119A3 105 mm', tahun: 1976, halus: 26 }, K => {
+aset('howitzer-ringan-76', { nama: 'Howitzer ringan 105 mm modern', kelompok: KINI, acuan: 'L118 / M119A3 105 mm', tahun: 1976, ukuran: [2.92, 6.26, 2.24], halus: 26 }, K => {
   const c = cat('hijauKini'), [A, B] = c, T = [.18, .98];
   const L = larasMeriam({ kal: .105, depan: 3.0, belakang: .85, rb: .12, rm: .068, tebal: .8, rem: 'ganda', remSkala: 1.05, sungsang: 'baji', sw: .32, sh: .36, sp: .34, naik: .08, poros: .62, catA: A, catB: B, busur: .4, busurX: .16,
     buaian: { w: .26, h: .2, z: -.13, dari: -.7, sampai: 1.5 }, tabung: [[0, .2, .05, -.55, .9]], klem: [[.2, .14, .06, .28, .34], [1.3, .13, .02, .26, .3]] });
@@ -536,7 +536,7 @@ aset('howitzer-ringan-76', { nama: 'Howitzer ringan 105 mm modern', kelompok: KI
 });
 
 /* ---------- 155 mm M198 ---------- panjang tembak 11 m, lebar 2,8, laras 6,1 m. Ciri: menara atas menjulang dengan tabung penyeimbang berdiri miring, roda terangkat di samping, piring tembak bundar, ekor kotak lebar bersekop besar. */
-aset('howitzer-berat-79', { nama: 'Howitzer Amerika 155 mm 1979', kelompok: KINI, acuan: 'M198 155 mm', tahun: 1979, halus: 26 }, K => {
+aset('howitzer-berat-79', { nama: 'Howitzer Amerika 155 mm 1979', kelompok: KINI, acuan: 'M198 155 mm', tahun: 1979, ukuran: [4.93, 9.93, 3.43], halus: 26 }, K => {
   const c = cat('hijauNato'), [A, B] = c;
   duaRoda(K, { c, T: [.35, 1.34], dongak: 20, naik: [52, 22], arah: 22, as: [-.35, .72, 1.5], py: 0, alas: [.42, .78, .9], bodi: [.9, 1.6, .26],
     laras: { kal: .155, depan: 4.6, belakang: 1.2, rb: .18, rm: .108, tebal: 1.5, rem: 'ganda', remSkala: 1, sungsang: 'ulir', sw: .46, sh: .46, sp: .44, naik: .12, poros: .84, busur: .55, busurX: .2, cincin: [[1.95, .165, .05]],
@@ -552,7 +552,7 @@ aset('howitzer-berat-79', { nama: 'Howitzer Amerika 155 mm 1979', kelompok: KINI
 });
 
 /* ---------- 155 mm FH-70 ---------- panjang tembak 9,8 m, lebar 2,2 m, laras L/39 6,02 m. Ciri: mesin bantu + kursi sopir di hidung sehingga bisa jalan sendiri, baki pengisi peluru di sungsang, roda utama besar di tengah, dua roda kecil di ekor. */
-aset('howitzer-mesin-bantu-78', { nama: 'Howitzer bermesin bantu 1978', kelompok: KINI, acuan: 'FH-70 155 mm', tahun: 1978, halus: 26 }, K => {
+aset('howitzer-mesin-bantu-78', { nama: 'Howitzer bermesin bantu 1978', kelompok: KINI, acuan: 'FH-70 155 mm', tahun: 1978, ukuran: [4.97, 9.93, 3.26], halus: 26 }, K => {
   const c = cat('hijauNato'), [A, B] = c, R = .56;
   duaRoda(K, { c, T: [.5, 1.3], dongak: 18, naik: [50, 22], arah: 28, as: [-.2, R, 1.6], py: .25, alas: [.4, .78, .88], bodi: [.85, 1.7, .26],
     laras: { kal: .155, depan: 4.7, belakang: 1.15, rb: .18, rm: .11, tebal: 1.5, rem: 'ganda', remSkala: 1.05, sungsang: 'baji', sw: .5, sh: .52, sp: .46, naik: .1, poros: .84, busur: .55, busurX: .2, jaga: .22, cincin: [[2.1, .17, .06]],
@@ -570,7 +570,7 @@ aset('howitzer-mesin-bantu-78', { nama: 'Howitzer bermesin bantu 1978', kelompok
 });
 
 /* ---------- 155 mm TRF1 ---------- panjang tembak 10 m, laras L/40 6,2 m. Ciri: buaian kotak besar bersudut menutup pangkal laras, rem dua sekat lebar, mesin bantu di depan kiri, lengan pengisi hidraulik, ekor kotak lurus. */
-aset('howitzer-prancis-89', { nama: 'Howitzer Prancis 155 mm', kelompok: KINI, acuan: 'TRF1 155 mm', tahun: 1989, halus: 24 }, K => {
+aset('howitzer-prancis-89', { nama: 'Howitzer Prancis 155 mm', kelompok: KINI, acuan: 'TRF1 155 mm', tahun: 1989, ukuran: [5.04, 10.27, 3.08], halus: 24 }, K => {
   const c = cat(['#7b7c5e', '#63644b']), [A, B] = c, R = .56;
   duaRoda(K, { c, T: [.4, 1.28], dongak: 16, naik: [48, 20], arah: 30, as: [-.2, R, 1.65], py: .15, alas: [.42, .76, .88], bodi: [.95, 1.6, .28],
     laras: { kal: .155, depan: 4.75, belakang: 1.2, rb: .17, rm: .112, tebal: 1.2, rem: 'ganda', remSkala: 1.2, sungsang: 'mendatar', sw: .52, sh: .5, sp: .48, naik: .04, poros: .92, busur: .55, busurX: .24, jaga: .2,
@@ -589,7 +589,7 @@ aset('howitzer-prancis-89', { nama: 'Howitzer Prancis 155 mm', kelompok: KINI, a
 });
 
 /* ---------- 155 mm G5 ---------- laras L/45 6,98 m, panjang tembak 11 m, lebar 2,5 m. Ciri: rem moncong bercelah tunggal besar, empat roda utama berderet (dua gandar goyang), mesin bantu di hidung, piring tembak bundar, dua roda bantu di ekor. */
-aset('howitzer-jarak-jauh-83', { nama: 'Howitzer jarak jauh Afrika Selatan', kelompok: KINI, acuan: 'G5 155 mm', tahun: 1983, halus: 26 }, K => {
+aset('howitzer-jarak-jauh-83', { nama: 'Howitzer jarak jauh Afrika Selatan', kelompok: KINI, acuan: 'G5 155 mm', tahun: 1983, ukuran: [5.29, 10.92, 3.84], halus: 26 }, K => {
   const c = cat('pasir'), [A, B] = c, R = .48;
   duaRoda(K, { c, T: [.45, 1.36], dongak: 20, naik: [52, 23], arah: 32, as: [-.35, .72, 1.4], py: .1, alas: [.42, .84, .94], bodi: [.95, 1.9, .28],
     laras: { kal: .155, depan: 5.6, belakang: 1.25, rb: .185, rm: .112, tebal: 1.9, rem: 'tunggal', remSkala: 1.2, sungsang: 'ulir', sw: .48, sh: .48, sp: .46, naik: .1, poros: .86, busur: .58, busurX: .2, cincin: [[2.6, .175, .06]],
@@ -605,7 +605,7 @@ aset('howitzer-jarak-jauh-83', { nama: 'Howitzer jarak jauh Afrika Selatan', kel
 });
 
 /* ---------- 155 mm FH-2000 ---------- laras L/52 8,06 m, panjang tembak 11 m. Ciri: laras sangat panjang rem dua sekat, mesin bantu rapi berkap di hidung, roda besar, pelantak peluru otomatis di sungsang, cat hijau tua dua warna. */
-aset('howitzer-singapura-93', { nama: 'Howitzer 52 kaliber Asia Tenggara', kelompok: KINI, acuan: 'FH-2000 155 mm', tahun: 1993, halus: 26 }, K => {
+aset('howitzer-singapura-93', { nama: 'Howitzer 52 kaliber Asia Tenggara', kelompok: KINI, acuan: 'FH-2000 155 mm', tahun: 1993, ukuran: [5.24, 11.85, 3.92], halus: 26 }, K => {
   const c = cat('hijauKini'), [A, B] = c, R = .62;
   duaRoda(K, { c, T: [.6, 1.38], dongak: 18, naik: [52, 21], arah: 30, as: [-.15, R, 1.75], py: .3, alas: [.42, .86, .96], bodi: [.95, 1.7, .28],
     laras: { kal: .155, depan: 6.5, belakang: 1.3, rb: .195, rm: .112, tebal: 2.1, rem: 'ganda', remSkala: 1.1, sungsang: 'baji', sw: .52, sh: .54, sp: .48, naik: .1, poros: .88, busur: .58, busurX: .2, jaga: .24, cincin: [[2.3, .185, .05], [3.4, .165, .04]],
@@ -621,14 +621,14 @@ aset('howitzer-singapura-93', { nama: 'Howitzer 52 kaliber Asia Tenggara', kelom
 });
 
 /* ---------- 155 mm KH-179 ---------- laras L/39 di kereta gaya M114, panjang 10,4 m, lebar 2,44 m. Ciri: kereta tua (perisai kecil dua lembar, kaki tembak ulir) dengan laras baru panjang ber-rem dua sekat. */
-aset('howitzer-korea-83', { nama: 'Howitzer Korea 155 mm', kelompok: KINI, acuan: 'KH-179 155 mm', tahun: 1983, halus: 26 }, K => {
+aset('howitzer-korea-83', { nama: 'Howitzer Korea 155 mm', kelompok: KINI, acuan: 'KH-179 155 mm', tahun: 1983, ukuran: [4.07, 9.76, 3.16], halus: 26 }, K => {
   const c = cat(['#6d7355', '#575c43']);
   howitzer155(K, c, { depan: 4.75, rem: 'ganda', remSkala: 1.05, R: .58, dongak: 17 });
   perbekalan(K, .1, 3.5, 5, { r: .0775, h: .82, n: 4, berdiri: 0, pelantak: 1.8 });
 });
 
 /* ---------- 105 mm LG1 ---------- laras L/30 3,15 m, berat cuma 1,5 ton, dipakai Marinir Indonesia. Ciri: siluet rendah minimalis, roda menjadi sandaran tembak, rem dua sekat, ekor belah ramping dengan sekop bundar. */
-aset('howitzer-marinir-90', { nama: 'Howitzer ringan marinir 105 mm', kelompok: KINI, acuan: 'LG1 Mk II 105 mm', tahun: 1990, halus: 26 }, K => {
+aset('howitzer-marinir-90', { nama: 'Howitzer ringan marinir 105 mm', kelompok: KINI, acuan: 'LG1 Mk II 105 mm', tahun: 1990, ukuran: [3.37, 5.63, 2.06], halus: 26 }, K => {
   const c = cat('hijauNato'), [A, B] = c, R = .42;
   duaRoda(K, { c, T: [.15, .88], dongak: 20, naik: [50, 22], arah: 18, as: [-.1, R, 1.35], py: 0, alas: [.25, .54, .62], bodi: [.56, .8, .14],
     laras: { kal: .105, depan: 2.45, belakang: .72, rb: .118, rm: .07, tebal: .6, rem: 'ganda', remSkala: 1.1, sungsang: 'baji', sw: .32, sh: .34, sp: .32, naik: .06, poros: .56, busur: .38, busurX: .15,
@@ -645,7 +645,7 @@ aset('howitzer-marinir-90', { nama: 'Howitzer ringan marinir 105 mm', kelompok: 
    KELUARGA 2: MERIAM PASAK TENGAH (berputar 360°)
    ===================================================================================================== */
 /* ---------- 122 mm D-30 ---------- laras 4,66 m, tiga ekor 120°, roda terangkat. Ciri: rumah pemulih di ATAS laras, rem moncong bercelah + mata tarik di bawah moncong, tiga kaki menyebar, roda menggantung di samping. */
-aset('howitzer-tiga-kaki-60', { nama: 'Howitzer tiga kaki 1960', kelompok: KINI, acuan: '2A18 (D-30) 122 mm', tahun: 1960, ukuran: [4.4, 6.1, 2.35], halus: 26 }, K => {
+aset('howitzer-tiga-kaki-60', { nama: 'Howitzer tiga kaki 1960', kelompok: KINI, acuan: '2A18 (D-30) 122 mm', tahun: 1960, ukuran: [3.84, 6.2, 2.08], halus: 26 }, K => {
   const c = cat('hijauTimur2'), [A, B] = c, T = [.15, .98];
   const L = larasMeriam({ kal: .122, depan: 3.35, belakang: .95, rb: .135, rm: .085, tebal: .9, rem: 'celah', remSkala: 1.1, remN: 6, sungsang: 'baji', sw: .32, sh: .4, sp: .4, poros: .62, busur: .42, busurX: .2, jaga: .24, catA: A, catB: B,
     buaian: { w: .3, h: .2, z: .3, dari: -.62, sampai: 1.35 }, klem: [[1.2, .16, .12, .3, .46], [.35, .17, .12, .34, .48]], tabung: [[-.075, .32, .062, 1.3, 1.62], [.075, .32, .062, 1.3, 1.62]] });
@@ -678,7 +678,7 @@ aset('howitzer-tiga-kaki-60', { nama: 'Howitzer tiga kaki 1960', kelompok: KINI,
 });
 
 /* ---------- 155 mm M777 ---------- 39 kaliber, panjang tembak 10,7 m, lebar 3,72 m. Ciri: rangka titanium ramping, poros dongak rendah jauh di belakang, dua kaki depan menyebar bertapak, dua tabung besar mengapit laras, mata tarik di rem moncong. */
-aset('howitzer-ringan-05', { nama: 'Howitzer ringan titanium 2005', kelompok: KINI, acuan: 'M777A2 155 mm', tahun: 2005, ukuran: [3.72, 10.5, 3], halus: 24 }, K => {
+aset('howitzer-ringan-05', { nama: 'Howitzer ringan titanium 2005', kelompok: KINI, acuan: 'M777A2 155 mm', tahun: 2005, ukuran: [3.58, 9.11, 2.76], halus: 24 }, K => {
   const c = cat(['#8c8d70', '#71735b']), [A, B] = c, T = [1.25, .82];
   const L = larasMeriam({ kal: .155, depan: 5.35, belakang: .95, rb: .165, rm: .104, tebal: 1.5, rem: 'ganda', remSkala: .95, sungsang: 'ulir', sw: .44, sh: .44, sp: .42, naik: .14, poros: .84, jaga: .0, catA: A, catB: B, cincin: [[1.7, .175, .05], [3.0, .16, .05]],
     tabung: [[-.27, .2, .075, .1, 2.95], [.27, .2, .075, .1, 2.95], [0, -.14, .07, -.4, 2.7]] });
@@ -739,7 +739,7 @@ function keretaSilang(K, [A, B], { dp, bl, z = .55, w = .34, h = .22, samping, r
 const cincinBidik = (K, n, x, y, z, r = .1) => K.add(n, `torus(${f(r)},0.007,segs=22,rings=5) | rot(90,0,0) | move${P(x, y, z)} | add(torus(${f(r * .5)},0.005,segs=16,rings=5) | rot(90,0,0) | move${P(x, y, z)}) | add(${kotak(r * 2, .006, .008, x, y, z)}) | add(${kotak(.008, .006, r * 2, x, y, z)}) | add(${silinder(.009, .1, x, y, z - r - .045, 'z', 6)})`, SENJATA);
 
 /* ---------- 8,8 cm Flak 36 ---------- laras 4,93 m, kaki silang, berat 5 ton. Ciri: laras panjang bertingkat di atas tiang tinggi, tabung pemulih atas laras & rem bawah, dua tabung penyeimbang miring, perisai besar miring berlekuk, kaki samping lipat. */
-aset('meriam-antiudara-88', { nama: 'Meriam antiudara 88 mm', kelompok: UDARA, acuan: '8,8 cm Flak 36', tahun: 1936, halus: 26 }, K => {
+aset('meriam-antiudara-88', { nama: 'Meriam antiudara 88 mm', kelompok: UDARA, acuan: '8,8 cm Flak 36', tahun: 1936, ukuran: [3.82, 6.11, 3.06], halus: 26 }, K => {
   const c = cat('kuningTua'), [A, B] = c, T = [.12, 1.72];
   const L = larasMeriam({ kal: .088, depan: 3.75, belakang: 1.15, rb: .135, rm: .068, catA: A, catB: B, rem: 'bibir', remSkala: 1.1, ruas: [[.135, -.8], [.135, .55], [.115, .6], [.112, 1.6], [.09, 1.66], [.086, 2.6], [.074, 2.66], [.066, 3.75]],
     sungsang: 'mendatar', sw: .36, sh: .34, sp: .42, poros: .74, busur: .52, busurX: .2, jaga: .26, naik: .06,
@@ -767,7 +767,7 @@ aset('meriam-antiudara-88', { nama: 'Meriam antiudara 88 mm', kelompok: UDARA, a
 });
 
 /* ---------- Bofors 40 mm L/60 ---------- laras 2,25 m, panjang 6,5 m, lebar 1,83 m. Ciri: pegas pemulih besar melilit pangkal laras, corong peredam kilat, dua kursi penembak kiri-kanan dengan bidikan cincin, klip empat peluru masuk dari atas, kereta empat roda. */
-aset('meriam-antiudara-40', { nama: 'Meriam antiudara 40 mm', kelompok: UDARA, acuan: 'Bofors 40 mm L/60 (M1)', tahun: 1934, halus: 26 }, K => {
+aset('meriam-antiudara-40', { nama: 'Meriam antiudara 40 mm', kelompok: UDARA, acuan: 'Bofors 40 mm L/60 (M1)', tahun: 1934, ukuran: [3.32, 4.84, 2.53], halus: 26 }, K => {
   const c = cat('zaitun'), [A, B] = c, T = [.05, 1.28];
   keretaSilang(K, c, { dp: 1.85, bl: 1.85, z: .62, w: .32, h: .2, samping: 1.25, r: .42, roda: { R: .4, w: .2, x: .74 } });
   K.part('menara', [0, 0, .62], 'y', -3.14, 3.14);
@@ -796,7 +796,7 @@ aset('meriam-antiudara-40', { nama: 'Meriam antiudara 40 mm', kelompok: UDARA, a
 });
 
 /* ---------- 2 cm Flakvierling 38 ---------- lebar 2,4, tinggi 2,1 m. Ciri: empat laras ramping dua-dua di kiri-kanan, magasin kotak menonjol ke samping, perisai segi, alas segitiga berdongkrak tiga. */
-aset('meriam-antiudara-empat-38', { nama: 'Meriam antiudara empat laras', kelompok: UDARA, acuan: '2 cm Flakvierling 38', tahun: 1940, halus: 26 }, K => {
+aset('meriam-antiudara-empat-38', { nama: 'Meriam antiudara empat laras', kelompok: UDARA, acuan: '2 cm Flakvierling 38', tahun: 1940, ukuran: [2.66, 2.86, 1.87], halus: 26 }, K => {
   const c = cat('abuLapangan'), [A, B] = c, T = [.05, 1.12];
   const g = lingkar(3, 1.25, (a, b) => [a, b], -Math.PI / 2);
   K.add('alas', `${prismaZ(cr(g.flatMap(([x, y], i) => { const [p, q] = g[(i + 1) % 3]; return [[x * .96, y * .96], [(x + p) * .36, (y + q) * .36]]; }), 3, true), .26, .4)} | cut(${silinder(.34, 1, 0, 0, .3, 'z', 26)}) | bevel(sharp,0.015)`, A);
@@ -831,7 +831,7 @@ aset('meriam-antiudara-empat-38', { nama: 'Meriam antiudara empat laras', kelomp
 });
 
 /* ---------- Oerlikon 20 mm ---------- laras 1,4 m, tiang kerucut dek kapal. Ciri: tiang kerucut, magasin drum di atas, sandaran bahu lengkung + sabuk, perisai dua daun menyudut, pegas melilit pangkal laras. */
-aset('meriam-otomatis-dek-39', { nama: 'Meriam otomatis dek kapal 20 mm', kelompok: UDARA, acuan: 'Oerlikon 20 mm Mk 4', tahun: 1939, halus: 28 }, K => {
+aset('meriam-otomatis-dek-39', { nama: 'Meriam otomatis dek kapal 20 mm', kelompok: UDARA, acuan: 'Oerlikon 20 mm Mk 4', tahun: 1939, ukuran: [1.59, 2.45, 2.15], halus: 28 }, K => {
   const c = cat('abuBiru'), [A, B] = c, T = [0, 1.4];
   K.add('tiang', `${bubut([[0, 0], [.46, 0], [.46, .035], [.3, .08], [.24, .3], [.16, .85], [.15, 1.0], [0, 1.0]], 32)}`, A);
   K.ulang('tiang_baut', `${silinder(.024, .04, 0, 0, .045, 'z', 6)}`, lingkar(10, .39, (a, b) => [a, b, 0]), BESI);
@@ -860,7 +860,7 @@ aset('meriam-otomatis-dek-39', { nama: 'Meriam otomatis dek kapal 20 mm', kelomp
 });
 
 /* ---------- M45 Quadmount ---------- empat senapan mesin 12,7 mm di trailer M20. Ciri: penembak duduk di tengah di antara dua pelat miring, sepasang senapan di tiap sisi, peti peluru besar "batu nisan" berdiri di luar. */
-aset('senapan-mesin-empat-43', { nama: 'Senapan mesin berat empat laras', kelompok: UDARA, acuan: 'M45 Quadmount pada trailer M20', tahun: 1943, halus: 24 }, K => {
+aset('senapan-mesin-empat-43', { nama: 'Senapan mesin berat empat laras', kelompok: UDARA, acuan: 'M45 Quadmount pada trailer M20', tahun: 1943, ukuran: [1.96, 3.45, 1.73], halus: 24 }, K => {
   const c = cat('zaitun'), [A, B] = c, T = [.0, 1.12];
   // trailer rendah: bak + rangka + 4 dongkrak + 2 roda
   K.add('trailer', `${prismaZ(rrect(.72, 1.0, .14, .14, 4), .3, .44)} | bevel(sharp,0.015)`, A);
@@ -903,7 +903,7 @@ aset('senapan-mesin-empat-43', { nama: 'Senapan mesin berat empat laras', kelomp
 });
 
 /* ---------- ZU-23-2 ---------- lebar 1,83, panjang 4,57, tinggi 1,87 m. Ciri: dua laras kembar berujung corong, dua roda ditidurkan ke samping saat menembak, alas segitiga berdongkrak, peti sabuk peluru di luar kiri-kanan, dua kursi. */
-aset('meriam-antiudara-kembar-60', { nama: 'Meriam antiudara kembar 23 mm', kelompok: UDARA, acuan: 'ZU-23-2', tahun: 1960, halus: 26 }, K => {
+aset('meriam-antiudara-kembar-60', { nama: 'Meriam antiudara kembar 23 mm', kelompok: UDARA, acuan: 'ZU-23-2', tahun: 1960, ukuran: [2.76, 3.28, 1.93], halus: 26 }, K => {
   const c = cat('hijauTimur2'), [A, B] = c, T = [.1, .98];
   const kaki = [[0, -1.35], [-.82, .85], [.82, .85]];
   K.add('alas', `${kaki.map(([x, y]) => batang([0, 0, .3], [x, y, .26], .055)).reduce((a, b) => `${a} | add(${b})`)} | add(${bubut([[0, .2], [.42, .2], [.46, .26], [.46, .36], [0, .36]], 34)}) | add(${batang(...[[-.82, .85, .26], [.82, .85, .26]], .04)})`, A);
@@ -935,7 +935,7 @@ aset('meriam-antiudara-kembar-60', { nama: 'Meriam antiudara kembar 23 mm', kelo
 });
 
 /* ---------- 57 mm S-60 ---------- laras 4,39 m dengan rem "lada", lebar 2,05, tinggi 2,37 m (gerak). Ciri: laras tunggal ramping panjang, klip empat peluru rebah di baki kiri, perisai kecil, kereta empat roda, dua kursi. */
-aset('meriam-antiudara-50', { nama: 'Meriam antiudara 57 mm', kelompok: UDARA, acuan: 'S-60 57 mm', tahun: 1950, halus: 26 }, K => {
+aset('meriam-antiudara-50', { nama: 'Meriam antiudara 57 mm', kelompok: UDARA, acuan: 'S-60 57 mm', tahun: 1950, ukuran: [3.9, 5.42, 3.2], halus: 26 }, K => {
   const c = cat('hijauTimur2'), [A, B] = c, T = [.12, 1.42];
   keretaSilang(K, c, { dp: 2.15, bl: 2.15, z: .66, w: .36, h: .22, samping: 1.5, r: .52, roda: { R: .46, w: .22, x: .86 } });
   K.part('menara', [0, 0, .66], 'y', -3.14, 3.14);
@@ -960,7 +960,7 @@ aset('meriam-antiudara-50', { nama: 'Meriam antiudara 57 mm', kelompok: UDARA, a
 });
 
 /* ---------- 100 mm KS-19 ---------- laras 5,74 m + rem, panjang 9,3 (gerak), lebar 2,35, tinggi 2,2 m. Ciri: laras besar dengan rem dua sekat, perisai lebar, meja awak lebar berpagar, penyetel sumbu, kereta empat roda besar. */
-aset('meriam-antiudara-100', { nama: 'Meriam antiudara 100 mm', kelompok: UDARA, acuan: 'KS-19 100 mm', tahun: 1948, halus: 26 }, K => {
+aset('meriam-antiudara-100', { nama: 'Meriam antiudara 100 mm', kelompok: UDARA, acuan: 'KS-19 100 mm', tahun: 1948, ukuran: [4.75, 7.09, 3.95], halus: 26 }, K => {
   const c = cat('hijauTimur'), [A, B] = c, T = [.2, 1.72];
   keretaSilang(K, c, { dp: 2.6, bl: 2.6, z: .74, w: .46, h: .28, samping: 1.9, r: .66, roda: { R: .53, w: .27, x: .98 } });
   K.part('menara', [0, 0, .74], 'y', -3.14, 3.14);
@@ -980,7 +980,7 @@ aset('meriam-antiudara-100', { nama: 'Meriam antiudara 100 mm', kelompok: UDARA,
 });
 
 /* ---------- Oerlikon GDF 35 mm kembar ---------- panjang 7,8 (gerak), lebar 2,26, tinggi 2,6 m; laras 3,15 m. Ciri: dua laras berjauhan dengan ujung tebal pengukur kecepatan, peti peluru silinder kiri-kanan, satu penembak duduk di tengah belakang, kaki silang. */
-aset('meriam-antiudara-kembar-63', { nama: 'Meriam antiudara kembar 35 mm', kelompok: UDARA, acuan: 'Oerlikon GDF 35 mm', tahun: 1963, halus: 26 }, K => {
+aset('meriam-antiudara-kembar-63', { nama: 'Meriam antiudara kembar 35 mm', kelompok: UDARA, acuan: 'Oerlikon GDF 35 mm', tahun: 1963, ukuran: [3.62, 5.29, 3.04], halus: 26 }, K => {
   const c = cat('hijauNato'), [A, B] = c, T = [.1, 1.5];
   keretaSilang(K, c, { dp: 2.1, bl: 2.1, z: .7, w: .4, h: .24, samping: 1.6, r: .56, roda: { R: .43, w: .23, x: .88 } });
   K.part('menara', [0, 0, .7], 'y', -3.14, 3.14);
@@ -1024,7 +1024,7 @@ function tabungTanpaTolak({ kal, depan, belakang, r, kamar, corong, lubang = 0, 
 }
 
 /* ---------- M40 106 mm ---------- panjang 3,4 m, tinggi 1,12 m. Ciri: kamar besar berlubang banyak, corong buang di belakang, senapan bidik .50 menempel di atas laras, tripod dengan satu roda depan dan dua kaki belakang bergagang. */
-aset('meriam-tanpa-tolak-53', { nama: 'Meriam tanpa tolak balik 106 mm', kelompok: RINGAN, acuan: 'M40 106 mm', tahun: 1953, halus: 28 }, K => {
+aset('meriam-tanpa-tolak-53', { nama: 'Meriam tanpa tolak balik 106 mm', kelompok: RINGAN, acuan: 'M40 106 mm', tahun: 1953, ukuran: [2.46, 3.35, 1.28], halus: 28 }, K => {
   const [A, B] = cat('zaitun'), T = [.1, .92];
   const L = tabungTanpaTolak({ kal: .105, depan: 2.0, belakang: 1, r: .068, kamar: [.125, .28, .98], corong: [.1, .2], lubang: 6, catA: A, catB: B });
   // senapan bidik di atas laras
@@ -1048,7 +1048,7 @@ aset('meriam-tanpa-tolak-53', { nama: 'Meriam tanpa tolak balik 106 mm', kelompo
 });
 
 /* ---------- B-10 82 mm ---------- panjang 1,85 m, tinggi ±0,9 m. Ciri: ramping kecil, corong buang bersekat, tripod tiga kaki lipat dengan dua roda kecil di samping & satu roda mungil di bawah moncong. */
-aset('meriam-tanpa-tolak-54', { nama: 'Meriam tanpa tolak balik 82 mm', kelompok: RINGAN, acuan: 'B-10 82 mm', tahun: 1954, halus: 28 }, K => {
+aset('meriam-tanpa-tolak-54', { nama: 'Meriam tanpa tolak balik 82 mm', kelompok: RINGAN, acuan: 'B-10 82 mm', tahun: 1954, ukuran: [2.05, 2.26, 0.95], halus: 28 }, K => {
   const [A, B] = cat('hijauTimur'), T = [.05, .72];
   const L = tabungTanpaTolak({ kal: .082, depan: 1.12, belakang: .7, r: .05, kamar: [.078, .18, .52], corong: [.09, .16], catA: A, catB: B });
   L.add('roda_moncong', `${bubutX([[0, -.03], [.055, -.03], [.06, -.02], [.06, .02], [.055, .03], [0, .03]], 1, 0, -.98, -.13, 16)}`, KARET); L.add('roda_moncong_garpu', `${kotak(.012, .04, .1, -.04, -.98, -.09)} | add(${kotak(.012, .04, .1, .04, -.98, -.09)}) | add(${kotak(.092, .04, .012, 0, -.98, -.052)})`, B);
@@ -1104,7 +1104,7 @@ function mortirKaki(K, [A, B], { kal, p, dongak, yb = .3, zb, alas, kaki = .62, 
 }
 
 /* ---------- mortir 81 mm modern ---------- laras 1,28 m, berat ±42 kg. Ciri: kerucut peredam ledak di moncong, pangkal bersirip pendingin, alas bundar ringan, kaki K ramping. */
-aset('mortir-infanteri-84', { nama: 'Mortir infanteri 81 mm modern', kelompok: RINGAN, acuan: 'M252 / L16 81 mm', tahun: 1984, halus: 30 }, K => {
+aset('mortir-infanteri-84', { nama: 'Mortir infanteri 81 mm modern', kelompok: RINGAN, acuan: 'M252 / L16 81 mm', tahun: 1984, ukuran: [2.04, 1.52, 1.3], halus: 30 }, K => {
   const c = cat('hijauNato');
   mortirKaki(K, c, { kal: .081, p: 1.22, dongak: 58, zb: .15, alas: { bentuk: 'bundar', r: .275 }, lebar: .34, tinggi: .72, redam: .07 });
   K.add('r_awak_alas', kotak(.62, .42, .02, .82, .35, .011, .004), GAGANG); granatMortir(K, 'r_awak_granat', [[.62, .28, .02], [.76, .42, .02], [.9, .28, .02], [1.02, .43, .02]], .0405, .42);
@@ -1113,7 +1113,7 @@ aset('mortir-infanteri-84', { nama: 'Mortir infanteri 81 mm modern', kelompok: R
 });
 
 /* ---------- mortir 120 mm ---------- laras 1,86 m, dengan kereta tarik dua roda di sampingnya. Ciri: tabung besar, alas bundar besar berusuk, peredam di klem, kereta roda kecil terpisah. */
-aset('mortir-berat-38', { nama: 'Mortir berat 120 mm', kelompok: RINGAN, acuan: '120-PM-38 / M120', tahun: 1938, halus: 28 }, K => {
+aset('mortir-berat-38', { nama: 'Mortir berat 120 mm', kelompok: RINGAN, acuan: '120-PM-38 / M120', tahun: 1938, ukuran: [3.67, 2.08, 1.87], halus: 28 }, K => {
   const c = cat('hijauTimur'), [A, B] = c;
   mortirKaki(K, c, { kal: .12, p: 1.86, dongak: 60, yb: .45, zb: .22, alas: { bentuk: 'bundar', r: .5 }, kaki: .6, lebar: .52, tinggi: 1.05, tebal: 1.22 });
   // kereta roda dua di samping kanan
@@ -1125,7 +1125,7 @@ aset('mortir-berat-38', { nama: 'Mortir berat 120 mm', kelompok: RINGAN, acuan: 
 });
 
 /* ---------- mortir 240 mm M-240 ---------- laras 5,34 m, berat 4,15 ton, lebar 2,49, tinggi 2,2 m, panjang 6,5 m. Ciri: tabung raksasa di atas roda, diisi dari belakang dengan melipat tabung mendatar, alas bundar besar, busur dongak, rangka huruf A. */
-aset('mortir-raksasa-50', { nama: 'Mortir raksasa 240 mm', kelompok: RINGAN, acuan: 'M-240 240 mm', tahun: 1950, halus: 26 }, K => {
+aset('mortir-raksasa-50', { nama: 'Mortir raksasa 240 mm', kelompok: RINGAN, acuan: 'M-240 240 mm', tahun: 1950, ukuran: [3.19, 4.14, 4.79], halus: 26 }, K => {
   const c = cat('hijauTimur2'), [A, B] = c, T = [0, 1.45], D = 58;
   const L = new Sub(), r = .165;
   L.add('tabung', bubutY([[0, -1.15], [r * 1.15, -1.15], [r * 1.3, -1.05], [r * 1.3, -.75], [r, -.65], [r * .92, 3.4], [r * 1.05, 3.42], [r * 1.05, 3.55], [.12, 3.55], [.12, 2.9], [0, 2.9]], 0, 0, 0, 32), A);
@@ -1161,7 +1161,7 @@ aset('mortir-raksasa-50', { nama: 'Mortir raksasa 240 mm', kelompok: RINGAN, acu
 });
 
 /* ---------- Minenwerfer 25 cm ---------- laras ±0,75 m, berat 768 kg. Ciri: tabung pendek gemuk mendongak di antara dua silinder hentak, dudukan peti baja, dua roda kayu kecil, ranjau besar bersumbu kuningan, papan alas parit. */
-aset('mortir-parit-16', { nama: 'Pelontar ranjau parit Perang Dunia I', kelompok: RINGAN, acuan: '25 cm schwerer Minenwerfer', tahun: 1916, halus: 28 }, K => {
+aset('mortir-parit-16', { nama: 'Pelontar ranjau parit Perang Dunia I', kelompok: RINGAN, acuan: '25 cm schwerer Minenwerfer', tahun: 1916, ukuran: [2.63, 2.64, 1.54], halus: 28 }, K => {
   const c = cat('abuHijau'), [A, B] = c, T = [.1, .82], D = 50;
   const L = new Sub();
   L.add('tabung', bubutY([[0, -.42], [.1, -.42], [.17, -.36], [.175, -.2], [.165, -.12], [.155, .7], [.175, .72], [.175, .8], [.125, .8], [.125, -.1], [0, -.1]], 0, 0, 0, 34), A);
@@ -1198,7 +1198,7 @@ const PANTAI = {
   pintu: [kotak(1.1, .9, 2.0, 0, 2.6, 1.12), kotak(.9, 1.0, 1.95, -.8, 4.5, 1.095), kotak(.9, 1.0, 1.95, .8, 4.5, 1.095)],
   celah: [kotak(3.5, 1.4, 2.05, 0, -3.5, 1.975), kotak(4.5, 1.4, 2.25, 0, -4.55, 1.975), kotak(5.5, 1.0, 2.5, 0, -4.95, 1.99)],
 };
-aset('kasemat-meriam-pantai-42', { nama: 'Kasemat meriam pantai', kelompok: RAKSASA, acuan: 'Kasemat M272 dengan meriam 15 cm TbtsK C/36', tahun: 1942, halus: 26, buka: ['bukaa', 'bukab'] }, K => {
+aset('kasemat-meriam-pantai-42', { nama: 'Kasemat meriam pantai', kelompok: RAKSASA, acuan: 'Kasemat M272 dengan meriam 15 cm TbtsK C/36', tahun: 1942, ukuran: [12.63, 16.19, 5.66], halus: 26, buka: ['bukaa', 'bukab'] }, K => {
   const [A, B] = cat('abuLapangan'), BJ = cat('hijauTimur2')[1], T = [-1.2, 1.78];
   const luar = `${prismaX([[-5, 0], [-5, 3.5], [-5.35, 3.55], [-5.35, 4.05], [-4.7, 4.75], [6.9, 4.75], [7.2, 4.5], [7.2, 0]], -4.6, 4.6)} | bevel(sharp,0.05)`;
   // lorong menembus dinding belakang hanya setinggi pintu
