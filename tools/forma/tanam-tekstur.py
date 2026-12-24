@@ -154,7 +154,7 @@ def p_kain(k):
         s = max(.003, 3.4 * k.tx); m = _samar(.003, s); t = _tenun(k, s); nd = fbm(k.P * 5.4, 4, 71); lp = fbm(k.P * 10 + k.acak * 7, 3, 72)
         w = k.w * (.80 + .32 * nd)[:, None] * (1 - .24 * m + .30 * m * t)[:, None] * (.90 + .18 * lp)[:, None]; w, _ = usang(k, w, .35, None, .5)
         return w, np.clip(k.r + 0 * nd, 0, 1), 0 * nd, t * .0003 * m + (lp - .5) * .006
-    t = _tenun(k, max(k.o.get('benang', .0024 * max(1, k.uk / .4)), 3.4 * k.tx)); nd = fbm(k.P * (7 / k.uk), 4, 71)
+    s = max(k.o.get('benang', .0024 * max(1, k.uk / .4)), 3.4 * k.tx); m = _samar(.0035, s) if k.o.get('samar') else 1.; t = .8 + (_tenun(k, s) - .8) * m; nd = fbm(k.P * (7 / k.uk), 4, 71)   # opsi samar: anyaman memudar di benda besar (parasut)
     w = k.w * (.82 + .3 * nd)[:, None] * (.74 + .30 * t)[:, None]; w, _ = usang(k, w, .35, None, .5)
     return w, np.clip(k.r + 0 * nd, 0, 1), 0 * nd, t * .0003
 def p_beludru(k):
@@ -359,11 +359,11 @@ BAWAAN = dict(paint=_LOGAM, olive=_LOGAM, green=_LOGAM, iron={'karat': .25}, lea
 BAGIAN = [(r'lambung_bawah|^skeg', {'pola': 'cat', 'dasar': 'logam', 'aus': .3}), (r'kain|selimut|ransel|^tas$|perban|kasa|rumbai', {'pola': 'kain'}), (r'dinding_bak|ujung_bak|palang_|daun_jende|daun_kisi|pion|pensil', {'dasar': 'kayu', 'aus': .2}), (r'benang|jalan|jarum|pita|muka|meter|antena', {'pola': 'polos'})]
 # stok senjata & amunisi alutsista: di sumbernya hampir semua bagian berbahan 'paint'; bahan aslinya dibaca dari warna, kilap, dan nama bagian
 def gaya_senjata(k, nm, amunisi):
-    ada = lambda q: re.search(q, nm); c = k.w; s = float((c.max() - c.min()) / max(.02, c.max())); merah = c[0] > c[2] * 1.5 and c[0] > c[1] * 1.3; BAJA = {'pola': 'logam', 'logam': .66}; CAT = {'pola': 'cat', 'dasar': 'logam', 'aus': .3, 'belang': .3 if amunisi else .7}
+    ada = lambda q: re.search(q, nm); c = k.w; s = float((c.max() - c.min()) / max(.02, c.max())); merah = c[0] > c[2] * 1.5 and c[0] > c[1] * 1.3; BAJA = {'pola': 'logam', 'logam': .66, **({'bersih': .75} if amunisi and c.min() > .5 else {})}; CAT = {'pola': 'cat', 'dasar': 'logam', 'aus': .3, 'belang': .3 if amunisi else .7}
     if k.bahan == 'black': return {'pola': 'polos'} if ada('lubang|celah|alur|gelap|bintik|mulut|kasar|gerigi|lekuk|jendela|garis|knalpot|rambut|pantek|pita') else {'pola': 'kain'} if ada('lilit|tali|sabuk') else {**BAJA, 'logam': .5}
     if k.bahan in ('oak', 'wood'): return {'skala': .55, 'kontras': .42}
     if k.bahan != 'paint': return {}
-    if k.r >= .84: return {'pola': 'batu' if ada('batu') else 'tanah' if ada('tanah|gundukan') else 'kertas' if ada('^balok|^batang') else 'polimer' if ada('popor|kasar') else 'kain', 'gelap': 1}
+    if k.r >= .84: return {'pola': 'batu' if ada('batu') else 'tanah' if ada('tanah|gundukan') else 'kertas' if ada('^balok|^batang') else 'polimer' if ada('popor|kasar') else 'kain', 'gelap': 1, 'samar': 1}
     if merah and ada('gagang|popor|lengan|parit|pegangan|mata$|kayu'): return {'pola': 'kayu', 'skala': .55, 'kontras': .42}
     if ada('pita|garis|titik|tanda|sulur|kabel'): return {'pola': 'cat'}
     if s < .16 and (k.m < .06 or k.r > .72): return {'pola': 'polimer'}
