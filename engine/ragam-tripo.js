@@ -116,7 +116,8 @@
         const sisa = []; for (let f = 0; f < isi.length; f += 3) { const t = [isi[f], isi[f + 1], isi[f + 2]]; if (t.every(i => geser[i])) { const p3 = t.map(i => new THREE.Vector3().fromArray(pos, i * 3)); a.copy(p3[1]).sub(p3[0]); b.copy(p3[2]).sub(p3[0]); a.cross(b); const pjg = Math.max(p3[0].distanceTo(p3[1]), p3[1].distanceTo(p3[2]), p3[2].distanceTo(p3[0])), hd = t.reduce((q, i) => q + a.x * NB[i * 3] + a.y * NB[i * 3 + 1] + a.z * NB[i * 3 + 2], 0); if (a.length() / pjg < .04 * pjg || hd < 0) continue; } sisa.push(...t); } g.setIndex(sisa); } }
 
     if (OR) { sm.userData.bentuk = OR.bentuk(r); sm.userData.wajah = r.wajah; if (r.wajah && r.wajah.alisWarna) sm.userData.alis = r.wajah.alisWarna; }
-    return { resep: r, tinggi, skala: r.skala || 1, pasang: (R, peta) => r.kostum === 'opa' ? root.YTOpaTripo.pasang(THREE, R, r, peta) : (aksesori(THREE, R, r, peta), null) };   // kostum berkain mengembalikan { kain(o), ukur() }: panggil kain() tiap frame
+    const turun = r.proporsi && OR && OR.proporsi ? OR.proporsi(THREE, model, r, tinggi) : 0;   // tokoh berproporsi anak: turunkan tokoh sejauh ini supaya telapaknya di lantai
+    return { resep: r, tinggi, skala: r.skala || 1, turun, pasang: (R, peta) => r.kostum === 'opa' ? root.YTOpaTripo.pasang(THREE, R, r, peta) : (aksesori(THREE, R, r, peta), OR && OR.badan && OR.badan(THREE, R, r), null) };   // kostum berkain mengembalikan { kain(o), ukur() }: panggil kain() tiap frame
   }
 
   // ---------- topi & kumis: benda kaku di tulang Head, dibuat dalam cm pose istirahat ----------
