@@ -159,6 +159,18 @@ GL.tabrak(R, { sisi: s.bebas || [] });   // tanpa senapan: ['Left', 'Right']
 kepala(t, s.bebas || []);   // sekali per klip sebelumnya: kepala = GL.siapkanKepala(R, t => { /* semua langkah di atas */ return tanganBebas; }, durasi, { siklus })
 ```
 
+## Tanah tidak rata dan duduk di kendaraan
+```js
+// tanah tidak rata: hitung semuanya seperti di tanah datar, lalu PALING AKHIR (sesudah senapan, tangan, kain):
+model.position.set(x, MD.lembut(x, z), z);
+GL.pijakMedan(R, MD.tinggi, { y0: model.position.y, ikut: [senapan] });   // ikut = benda lepas yang digeser bersama badan
+// duduk: sesudah klip tripo:sit
+GL.duduk(R, 'selonjor', yJok);   // nama di GL.DUDUK: kursi, rendah, lesehan, selonjor, motor, bonceng; atau { lantai, maju, buka, dongak, lutut, tangan } dalam meter
+```
+- Kecepatan maju model harus sama dengan kecepatan klip (`tripo-patroli` 0,81 m/dtk untuk tokoh 1 satuan; kalikan skala), kalau tidak kaki selip.
+- `GL.duduk` mengembalikan `kurang`: jangkauan kaki/tangan yang tidak sampai. Kalau lebih dari 2 cm, kecilkan `maju` atau geser setirnya.
+- Medan, kendaraan, dan contoh: `qa/perang/ASET-PERANG.md`.
+
 ## Aturan
 1. **Klip asli dipertahankan.** Koreksi kecil, dibatasi, dan halus. Kalau hasil koreksi lebih aneh daripada klip mentah, koreksinya yang salah.
 2. **Koreksi dihitung per klip lalu dihaluskan di waktu.** Penyelesai yang bebas per frame membuat telapak atau senapan berkedip walau tiap frame tampak benar.

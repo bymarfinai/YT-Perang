@@ -13,6 +13,7 @@
    skalaTex, warna {namaMat: '#hex'} (timpa warna), cat '#hex' (timpa 'paint'), nyala (0..1 jendela menyala), env (envMap), lampu (terang lampu 'skyglass', 0,12),
    tex {namaMat: {map: Texture, skala: meter per ulangan}} (timpa tekstur, mis. cat dazzle di 'paint'; proyeksi kotak, sisi kapal = u panjang, v tinggi),
    poros {id: [x,y,z]} (pivot part dalam koordinat aset), anak {id: 'idInduk'} (part ikut part lain, mis. laras ikut kubah).
+   jalan: true (rantai tank bisa berputar & mengikuti tanah; pose lewat lajuKendaraan di motion/kit/medan.js).
    isi 'kunci-dalam' (berkas interior; ikut dimuat di glb.txt). Titik duduk/berdiri/kamera & part yang dibuka: tools/forma/stok-perang.mjs (isi, titik, buka).
    Butuh dari template: THREE, C, rng, kanvas, tekstur. Opsional: kabutkan, envLangit. Depan aset = +z, tapak di y = 0. */
 /* kedalaman 24-bit untuk RT multisample template: three r128 memberi renderbuffer DEPTH_COMPONENT16 kalau RT tanpa depthTexture →
@@ -75,6 +76,9 @@ const FORMA_NYALA = ['#ffc477', '#ffd9a0', '#fff1dc', '#d6e4ff', '#ffb35a'];
 function formaDandani(root, o = {}) { const rnd = rng(o.benih ?? 1), grup = new Map(), bagian = new Map(), inv = new THREE.Matrix4(), v = V3(), nn = V3(), jerat = [];
   root.updateMatrixWorld(true); inv.copy(root.matrixWorld).invert(); root.traverse(m => { if (m.isMesh) jerat.push(m); });
   const env = o.env ?? (typeof envLangit !== 'undefined' ? envLangit : null), kotor = o.kotor ?? .9;
+  // opsi jalan: sepatu rantai (r_…_rantai<l|r>_<potongan>_<urut>) tidak digabung, tapi jadi InstancedMesh yang bisa berputar (motion/kit/medan.js)
+  const trek = {}, RT_SEPATU = /^(?:r_([a-z0-9]+)_)?rantai([lr])_(\d+)_(\d+)$/; if (o.jalan) for (let i = jerat.length - 1; i >= 0; i--) { const m = jerat[i], q = (m.name || m.parent?.name || '').match(RT_SEPATU); if (!q) continue; jerat.splice(i, 1);
+    const T = trek[q[2]] || (trek[q[2]] = {induk: q[1], potong: {}, urut: []}); (T.potong[q[3]] = T.potong[q[3]] || [])[+q[4]] = m; }
   jerat.forEach(m => { const mat = m.material, nama = (mat.name || '').toLowerCase().replace(/[^a-z0-9].*$/, ''), kel = FORMA_KEL[nama];
     const geo = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone(); geo.deleteAttribute('uv'); geo.deleteAttribute('color');
     geo.applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv, m.matrixWorld)); if (o.halus) formaLipat(geo, o.halus); else geo.computeVertexNormals();
@@ -110,7 +114,21 @@ function formaDandani(root, o = {}) { const rnd = rng(o.benih ?? 1), grup = new 
   bagian.forEach((G, id) => { const bb = new THREE.Box3(); G.forEach(gr => gr.daftar.forEach(g => { g.computeBoundingBox(); bb.union(g.boundingBox); }));
     const c = o.poros?.[id] ? V3(...o.poros[id]) : bb.getCenter(V3()), pg = new THREE.Group(); pg.name = 'r_' + id; pg.position.copy(c); G.forEach((gr, k) => taruh(pg, gr, k, c)); root.add(pg); U.parts[id] = pg; });
   for (const [id, ind] of Object.entries(o.anak || {})) { const a = U.parts[id], b = U.parts[ind]; if (a && b) { a.position.sub(b.position); b.add(a); } }
+  if (Object.keys(trek).length) formaTrek(root, trek, inv, buat, o);
   U.malam = k => U.nyalaMat.forEach(m => { m.emissiveIntensity = 1.6 * k; }); if (o.malam) U.malam(o.malam); return root; }
+
+/* --- rantai hidup: tiap potongan sepatu = satu InstancedMesh; urutan & letak aslinya disimpan untuk poseTrek (medan.js) --- */
+function formaTrek(root, trek, inv, buat, o) { const U = root.userData, q = new THREE.Quaternion(), s = V3(), p = V3(), bb = new THREE.Box3(); U.trek = {};
+  for (const [sd, D] of Object.entries(trek)) { const G = new THREE.Group(); G.name = 'rantai' + sd; const mesh = [], P = Object.values(D.potong), M = m => new THREE.Matrix4().multiplyMatrices(inv, m.matrixWorld), pose = P[0].map(m => { M(m).decompose(p, q, s); return {x: p.x, y: p.y, z: p.z, a: 2 * Math.atan2(q.x, q.w)}; }), N = pose.length; bb.makeEmpty();
+    for (const L of P) { const m0 = L[0], mat = m0.material, nama = (mat.name || '').toLowerCase().replace(/[^a-z0-9].*$/, ''), kel = FORMA_KEL[nama], g = m0.geometry.index ? m0.geometry.toNonIndexed() : m0.geometry.clone(); g.deleteAttribute('uv'); g.deleteAttribute('color'); if (o.halus) formaLipat(g, o.halus); else g.computeVertexNormals(); g.computeBoundingBox(); bb.union(g.boundingBox);
+      const A = g.attributes.position, B = g.attributes.normal, n = A.count, uv = new Float32Array(n * 2), c = new Float32Array(n * 3), sk = kel ? FORMA_SKALA[kel] * (o.skalaTex ?? 1) : 1;
+      for (let i = 0; i < n; i++) { const ax = Math.abs(B.getX(i)), ay = Math.abs(B.getY(i)), az = Math.abs(B.getZ(i)); uv.set((ay > ax && ay > az ? [A.getX(i), A.getZ(i)] : ax > az ? [A.getZ(i), A.getY(i)] : [A.getX(i), A.getY(i)]).map(x => x / sk), i * 2); c.set([.8, .785, .765], i * 3); }
+      g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); g.setAttribute('color', new THREE.BufferAttribute(c, 3)); g.computeBoundingSphere();
+      const im = new THREE.InstancedMesh(g, buat({mat, nama, kel}, nama + '|' + mat.color.getHexString()), N); im.name = nama; im.castShadow = im.receiveShadow = true; im.frustumCulled = false; L.forEach((m, i) => im.setMatrixAt(i, M(m))); G.add(im); mesh.push(im); }
+    const ind = U.parts[D.induk] || root; if (ind !== root) G.position.copy(ind.position).negate(); ind.add(G);
+    // arah: di bagian bawah, urutan naik harus bergerak ke belakang (−z) saat maju; sudut: selisih putaran sepatu terhadap arah lintasan
+    const yb = Math.min(...pose.map(t => t.y)), i0 = pose.map((t, i) => [Math.abs(t.z) + (t.y > yb + .02 ? 99 : 0), i]).sort((a, b) => a[0] - b[0])[0][1], a = pose[(i0 + N - 1) % N], b = pose[(i0 + 1) % N];
+    U.trek[sd] = {x: pose[0].x, w: bb.max.x - bb.min.x, tebal: -bb.min.y, pose, mesh, bawah: yb, arah: b.z < a.z ? 1 : -1, sudut: pose[i0].a + Math.atan2(b.y - a.y, b.z - a.z)}; } }
 
 /* --- isi ruang (berkas interior terpisah, titik asal sama): part bernama sama ikut part luarnya, sisanya masuk parts --- */
 function formaIsi(luar, o) { const d = GLB[o.isi]; if (!d) { console.warn('GLB belum ada di glb.txt: ' + o.isi); return; }
@@ -126,7 +144,7 @@ const formaBuka = (g, ids, ya = true) => ids.forEach(id => { const p = g.userDat
 function formaAktor(kunci, o = {}) { const g = new THREE.Group(); g.name = kunci; g.userData.parts = {}; g.userData.malam = () => {};
   if (o.pos) g.position.set(...o.pos); if (o.ry) g.rotation.y = o.ry; if (o.s) typeof o.s === 'number' ? g.scale.setScalar(o.s) : g.scale.set(...o.s); if (o.induk) o.induk.add(g);
   FORMA_ANTRE.push(GLB_SIAP.then(() => { const d = GLB[kunci]; if (!d) { console.warn('GLB belum ada di glb.txt: ' + kunci); return; }
-    const isi = d.scene.clone(true); g.add(isi); formaDandani(isi, o); g.userData.parts = isi.userData.parts; g.userData.malam = isi.userData.malam; if (o.isi) formaIsi(isi, o);
+    const isi = d.scene.clone(true); g.add(isi); formaDandani(isi, o); g.userData.parts = isi.userData.parts; g.userData.malam = isi.userData.malam; g.userData.trek = isi.userData.trek; if (o.isi) formaIsi(isi, o);
     if (o.hias !== false && typeof FORMA_HIAS !== 'undefined' && FORMA_HIAS[kunci]) { const F = HIAS_FONT();   // tunggu font dulu: tulisan dilukis sekali dengan huruf yang benar
       return Promise.all([document.fonts.load(`400 40px '${F.j}'`), document.fonts.load(`800 40px '${F.s}'`)]).catch(() => {}).then(() => FORMA_HIAS[kunci](isi, o, rng((o.benih ?? 1) * 131 + 7))); } }));
   return g; }

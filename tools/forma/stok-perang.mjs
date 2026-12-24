@@ -14,6 +14,20 @@ const adaGlb = k => fs.existsSync(new URL(`../../assets/forma/${k}.glb`, import.
 const isiDari = k => [ISI[k], k + '-isi', k + '-dalam'].find(i => typeof i === 'string' && adaGlb(i) && !DAFTAR['Parit & rintangan'][i]);
 const TANK = { menara: ['y', -.7, .7], laras: ['x', -.28, .04] };
 const RODA = 'roda';
+// Gaya duduk per kursi (YTGerakLapis.duduk): nama di DUDUK, atau { lantai, maju, … } dalam meter. Jok yang tidak disebut = 'kursi' (lantai ±42 cm di bawah jok).
+// Masuk ke titik.duduk[i][5]; di adegan: GL.duduk(R, titik[5] || 'kursi', titik[1]).
+const setir = (dy, dz, r) => [r + .02, dy + .03, dz - .07], rendah = { lantai: .33, maju: .42 }, sel = 'selonjor';
+const GAYA = {
+  'tank-sedang-44': { sopir: { lantai: .2, maju: .45, dongak: .15, buka: .12, lutut: [.12, 1, .2] }, 'penembak depan': 'lesehan' },
+  'tank-miring-43': { sopir: sel, 'penembak depan': sel }, 'tank-ringan-42': { sopir: sel, 'penembak depan': sel }, 'panser-roda': { sopir: sel, 'pembantu sopir': sel },
+  'tank-berat-43': { sopir: { lantai: .08, maju: .57, buka: .13, dongak: .5, lutut: [.15, 1, 0] }, 'penembak depan': { lantai: .08, maju: .57, buka: .13, dongak: .5, lutut: [.15, 1, 0] } },
+  'tank-parit-17': { sopir: { lantai: .4, maju: .2 }, 'penembak kanan': rendah, 'penembak kiri': rendah, mekanik: { lantai: .32, maju: .1 } },
+  'setengah-rantai': { sopir: { lantai: .29, maju: .33, tangan: setir(.38, .33, .21) }, 'pembantu sopir': { lantai: .29, maju: .33 } },
+  'jip-40': { sopir: { lantai: .28, maju: .25, tangan: setir(.36, .33, .2) }, 'penumpang depan': { lantai: .28, maju: .25 }, 'penumpang belakang': { lantai: .3, maju: .4 } },
+  'truk-militer-kanvas': { sopir: { tangan: setir(.34, .345, .19) } }, 'ambulans-lapangan': { sopir: { tangan: setir(.325, .41, .19) } },
+  'motor-gandeng': { pengemudi: 'motor', pembonceng: 'bonceng', 'penumpang sespan': { lantai: .19, maju: .36, buka: .1, lutut: [.1, 1, .3] } },
+};
+const gayakan = (k, T) => GAYA[k] && T.duduk ? { ...T, duduk: T.duduk.map(d => GAYA[k][d[4]] ? [d[0], d[1], d[2], d[3] ?? 0, d[4], GAYA[k][d[4]]] : d) } : T;
 const tali = x => 1.95 - .13 * (1 - (x / 2.1) ** 2);   // tinggi tali jemuran di titik x
 const KAIN = Object.fromEntries([-1.6, -.86, -.12, .56, 1, 1.55].map((x, i) => ['kain' + i, [x, tali(x), 0]]));
 
@@ -23,7 +37,7 @@ const DAFTAR = {
     'tank-miring-43': ['Tank lapis miring 1943', { gerak: { palkak: ['x', 0, -1.5], palkas: ['x', 0, -1.4], ...TANK, [RODA]: 1 } }],
     'tank-berat-43': ['Tank berat 1943', { gerak: { palkak: ['x', 0, -1.5], palkas: ['x', 0, -1.5], ...TANK, [RODA]: 1 } }],
     'tank-ringan-42': ['Tank ringan 1942', { gerak: { palkak: ['x', 0, -1.5], ...TANK, [RODA]: 1 } }],
-    'tank-parit-17': ['Tank parit 1917', { gerak: { palkak: ['x', 0, -1.5], pintul: ['y', 0, 1.9], pintur: ['y', 0, -1.9], meriaml: ['y', 0, -.6], meriamr: ['y', 0, .6] } }],
+    'tank-parit-17': ['Tank parit 1917', { gerak: { palkak: ['x', 0, -1.5], pintul: ['y', 0, 1.9], pintur: ['y', 0, -1.9], meriaml: ['y', 0, -.6], meriamr: ['y', 0, .6], [RODA]: 1 } }],
     'panser-roda': ['Panser roda enam', { gerak: { palkas: ['x', 0, -1.5], palkad: ['x', 0, -1.5], ...TANK, [RODA]: 1 } }],
     'setengah-rantai': ['Setengah rantai', { gerak: { pintu: ['y', 0, -1.6], [RODA]: 1 } }],
     'tank-bangkai': ['Bangkai tank', {}],
@@ -34,7 +48,7 @@ const DAFTAR = {
     'ambulans-lapangan': ['Ambulans lapangan', { gerak: { pintul: ['y', 0, 1.8], pintur: ['y', 0, -1.8], [RODA]: 1 } }],
     'motor-gandeng': ['Motor gandeng', { gerak: { setang: ['y', -.32, .32], [RODA]: 1 } }],
     'kapal-pendarat': ['Kapal pendarat', { gerak: { palka: ['x', 0, -1.3], pintu: ['x', 0, 1.95], prop: ['z', 0, 25] } }],
-    'heli-angkut-68': ['Helikopter angkut', { gerak: { rotor: ['y', 0, 60], ekor: ['x', 0, 90], pintul: ['pz', 0, 2], pintur: ['pz', 0, 2] } }],
+    'heli-angkut-68': ['Helikopter angkut', { gerak: { rotor: ['y', 0, 60], ekor: ['x', 0, 90], pintul: ['pz', 0, .95], pintur: ['pz', 0, .95], mgl: ['y', -.45, .45], mgr: ['y', -.45, .45] } }],
     'truk-bangkai': ['Bangkai truk', {}],
   },
   'Meriam & senjata': {
@@ -66,7 +80,7 @@ const DAFTAR = {
     'kawah-ledakan': ['Kawah ledakan', { halus: 45 }],
     'pos-penjagaan-portal': ['Pos jaga & portal', { poros: { palang: [-.55, 1.05, .35], pintu: [-2.61, 1.09, .7] }, gerak: { palang: ['z', 0, 1.3] } }],
     'menara-jaga-kayu': ['Menara jaga kayu', { poros: { gerbang: [.55, 4.3, -1.34], senapan: [.58, 4.935, .98] }, gerak: { gerbang: ['y', 0, 1.36], senapan: ['y', -.5, .5] } }],
-    'bunker-beton-kecil': ['Bunker beton', { halus: 45, poros: { pintu: [-.1, .92, -1.86], senapan: [0, 1.26, 1.12] }, gerak: { pintu: ['y', 0, -.66], senapan: ['y', -.1, .1] } }],
+    'bunker-beton-kecil': ['Bunker beton', { halus: 45, poros: { pintu: [-.1, .92, -2.36], senapan: [0, 1.26, 1.12] }, gerak: { pintu: ['y', 0, -.66], senapan: ['y', -.1, .1] } }],
   },
   'Kamp': {
     'tenda-komando': ['Tenda komando', {}],
@@ -119,5 +133,5 @@ export const STOK = Object.entries(DAFTAR).flatMap(([kelompok, isi]) => Object.e
   orang: o.orang,
   isi: isiDari(kunci),
   buka: BUKA[kunci] ?? [],
-  titik: TITIK[kunci] ?? {},
+  titik: gayakan(kunci, TITIK[kunci] ?? {}),
 })));

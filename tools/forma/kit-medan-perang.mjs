@@ -19,7 +19,7 @@
 //   ranjau-darat           ranjau                   position.y = diangkat
 //   (semua meriam, howitzer, mortir, peluncur)  awak = perlengkapan awak di tanah; sembunyikan saat senjata ditarik/dipindah
 //   pos-penjagaan-portal   palang [−.55, 1.05, .35] rotation.z: + = naik (maks ±80°); pintu [−2.61, 1.09, .7] rotation.y
-//   bunker-beton-kecil     pintu [−.1, .92, −1.86]  rotation.y: −38° = tertutup (pose diam terbuka)
+//   bunker-beton-kecil     pintu [−.1, .92, −2.36]  rotation.y: −38° = tertutup (pose diam terbuka)
 //   menara-jaga-kayu       gerbang [.55, 4.3, −1.34] rotation.y: +78° = tertutup (pose diam terbuka ke dalam)
 //   berkas isi             senapan: bunker [0, 1.26, 1.12], menara [.58, 4.935, .98], pos karung [0, .885, .58];
 //                          rotation.y = arah, rotation.x = −dongak (di celah tembak cukup ±6°, di menara ±35°)
@@ -408,7 +408,8 @@ function petiTutup(w = .52, d = .36, t = .42) {
   ];
 }
 // ranjang susun memanjang x, kepala di −x; dua kasur + selimut + bantal
-function ranjangSusun(l = 1.85, w = .64, tingkat = [.4, 1.18]) {
+// empuk = tebal alas selimut di bawah badan (tokoh rebah: kepala di bantal tipis, badan bertumpu di alas ini)
+function ranjangSusun(l = 1.85, w = .64, tingkat = [.4, 1.18], empuk = 0) {
   const atas = tingkat[tingkat.length - 1] + .32;
   const bilah = tingkat.flatMap(z => deret(-l / 2 + .12, l / 2 - .12, 7).map(x => kotak(.09, w - .05, .018, x, 0, z - .035)));
   return [
@@ -417,16 +418,17 @@ function ranjangSusun(l = 1.85, w = .64, tingkat = [.4, 1.18]) {
     ['bilah', satu(bilah), KAYU_LAPUK],
     ['anak_tangga', satu([.62, .88].map(z => batangBulat([l / 2 - .03, -w / 2 + .04, z], [l / 2 - .03, w / 2 - .04, z], .015, 8))), KAYU],
     ['kasur', satu(tingkat.map(z => `${kotak(l - .13, w - .09, .085, 0, 0, z + .018, .03)}`)), KASUR],
-    ['selimut', satu(tingkat.map((z, i) => lembarKain(l * (.62 - i * .08), w - .04, l * .16 + i * .05, z + .068, .1 + i * .04, 3 + i))), SELIMUT],
-    ['lipatan', satu(tingkat.map((z, i) => kotak(.1, w - .06, .022, l * .16 + i * .05 - l * (.62 - i * .08) / 2 + .05, 0, z + .083, .009))), KASUR],
-    ['bantal', satu(tingkat.map((z, i) => `${bentukKarung(70 + i)} | scale(0.8,0.95,0.75) | rot(0,0,${90 + i * 6}) | move(${f(-l / 2 + .22)},0,${f(z + .11)})`)), M('sack', '#c4b99c', .97)]
+    ['selimut', satu(tingkat.map((z, i) => lembarKain(l * (.62 - i * .08), w - .04, l * .16 + i * .05, z + .068 + empuk, .1 + i * .04 + empuk, 3 + i, empuk ? 6 : 9))), SELIMUT],
+    ...(empuk ? [['alas', satu(tingkat.map((z, i) => kotak(l * (.62 - i * .08) - .06, w - .1, empuk, l * .16 + i * .05, 0, z + .058 + empuk / 2, .02))), SELIMUT]] : []),
+    ['lipatan', satu(tingkat.map((z, i) => kotak(.1, w - .06, .022, l * .16 + i * .05 - l * (.62 - i * .08) / 2 + .05, 0, z + .083 + empuk, .009))), KASUR],
+    ['bantal', satu(tingkat.map((z, i) => `${bentukKarung(70 + i)} | scale(0.8,0.95,${empuk ? .32 : .75}) | rot(0,0,${90 + i * 6}) | move(${f(-l / 2 + .22 + (empuk ? .04 : 0))},0,${f(z + (empuk ? .066 : .11))})`)), M('sack', '#c4b99c', .97)]
   ];
 }
 // kain berombak menutup kotak l × w berpusat di x, jatuh `turun` di kedua sisi panjang
-function lembarKain(l, w, x, z, turun, benih) {
+function lembarKain(l, w, x, z, turun, benih, ruas = 9) {
   const n = derau(benih * 7 + 3, 1);
   const lintang = [[-w / 2 - .012, -turun], [-w / 2 - .014, -.03], [-w / 2 + .03, .004], [-w / 4, .01], [0, .008], [w / 4, .012], [w / 2 - .03, .004], [w / 2 + .014, -.03], [w / 2 + .012, -turun]];
-  const baris = deret(-l / 2, l / 2, 9).map(u => `[${lintang.map(([y, dz]) => P(x + u, y, z + dz + .009 * n(u * 5, y * 7) * (dz < -.02 ? 2 : 1))).join(',')}]`);
+  const baris = deret(-l / 2, l / 2, ruas).map(u => `[${lintang.map(([y, dz]) => P(x + u, y, z + dz + .009 * n(u * 5, y * 7) * (dz < -.02 ? 2 : 1))).join(',')}]`);
   return `sheet([${baris.join(',')}], t=0.009) | smooth(60)`;
 }
 // meja papan; laci di sisi −y kalau diminta
@@ -2266,12 +2268,26 @@ function menaraJagaKayu() {
   return isi.L;
 }
 
-/* ---------- bunker-beton-kecil: pillbox segi delapan 4,4 × 4,0 m, tinggi ±2,5 m ----------
+/* ---------- bunker-beton-kecil: pillbox segi delapan 4,8 × 4,4 m, tinggi ±2,6 m ----------
    Tiga celah tembak bertangga (depan, serong kiri, serong kanan), pintu baja di belakang, atap tebal membulat.
-   Dinding setebal ±0,5 m, ruang dalam ±3,3 × 2,8 m, lantai z 0,07, langit-langit z 2,09. Atap + isinya = r_bukaa. */
+   Dinding setebal 0,46 m, ruang dalam 3,8 × 3,3 m (empat orang + ranjang 1,95 m), lantai z 0,07, langit-langit z 2,09. Atap + isinya = r_bukaa. */
+const BUNKER = {
+  luar: [[-1.25, -1.95], [1.25, -1.95], [2.35, -.85], [2.35, 1.6], [1.65, 2.3], [-1.65, 2.3], [-2.35, 1.6], [-2.35, -.85]],
+  // denah digeser ke dalam sejauh d dengan tebal rata (berlawanan jarum jam)
+  dalam: d => {
+    const p = BUNKER.luar, sisi = p.map(([x, y], i) => {
+      const [u, v] = p[(i + 1) % p.length], l = Math.hypot(u - x, v - y), n = [(v - y) / l, -(u - x) / l];
+      return [...n, n[0] * x + n[1] * y - d];
+    });
+    return p.map((_, i) => {
+      const [a, b, c] = sisi[(i + p.length - 1) % p.length], [e, g, h] = sisi[i], det = a * g - b * e;
+      return [(c * g - b * h) / det, (a * h - c * e) / det];
+    });
+  }
+};
 function bunkerBetonKecil() {
   const isi = lembar();
-  const luar = [[-1.05, -1.95], [1.05, -1.95], [2.15, -.85], [2.15, 1.1], [1.45, 1.8], [-1.45, 1.8], [-2.15, 1.1], [-2.15, -.85]];
+  const { luar, dalam } = BUNKER;
   const kecil = (p, k) => p.map(([x, y]) => {
     const l = Math.hypot(x, y);
     return [x * (1 - k / l), y * (1 - k / l)];
@@ -2280,21 +2296,21 @@ function bunkerBetonKecil() {
 
   // --- dinding: lima lapis cor dengan garis cetakan halus, rongga dalam, celah, pintu ---
   const lapis = deret(0, T, 6).slice(0, 5).map((z, i) => `extrude2d(${titik(kecil(luar, [.0, .012, .003, .014, .005][i]))}, z0=${f(z)}, z1=${f(z + T / 5 + .001)})`);
-  const rongga = `extrude2d(${titik(kecil(luar, .55))}, z0=0.06, z1=${T + 1})`;
+  const rongga = `extrude2d(${titik(dalam(.46))}, z0=0.06, z1=${T + 1})`;
   // celah tembak bertangga: makin ke luar makin lebar
   const celah = (sudut, jarak) => satu([[.5, .16, .9], [.78, .26, .42], [1.06, .38, .2]].map(([w, h, d], i) => `box(${w},${d},${h}) | move(0,${f(-[.0, .02, .0][i] - jarak + [.3, .19, .08][i])},1.28)`)) + ` | rot(0,0,${sudut})`;
-  const muka = [[0, 1.95], [45, 2.13], [-45, 2.13]];
-  const pintu = `box(0.92,1.4,1.87) | move(0.35,1.8,1.005)`;
-  const gompal = [[1.62, -1.42, 1.72, .28, 1], [-2.17, -.3, .5, .2, 2], [2.17, .4, 1.5, .17, 3], [-1.1, -1.97, .75, .2, 4], [.55, -1.98, .5, .13, 5], [-1.75, 1.5, 1.2, .2, 6], [2.16, -.5, .35, .16, 2]];
+  const muka = [[0, 1.95], [45, 2.263], [-45, 2.263]];
+  const pintu = `box(0.92,1.4,1.87) | move(0.35,2.2,1.005)`;
+  const gompal = [[1.82, -1.42, 1.72, .28, 1], [-2.37, -.3, .5, .2, 2], [2.37, .55, 1.5, .17, 3], [-1.2, -1.97, .75, .2, 4], [.55, -1.98, .5, .13, 5], [-1.95, 2.0, 1.2, .2, 6], [2.36, -.5, .35, .16, 2]];
   const peluru = [[-.85, -1.94, 1.6], [-.7, -1.94, 1.05], [.72, -1.94, 1.55], [.9, -1.94, 1.0], [.2, -1.94, .82], [-.35, -1.94, .55], [-.2, -1.94, 1.72]];
   isi.tambah('dinding', `${satu(lapis)} | cut(${rongga}) | ${muka.map(([a, d]) => `cut(${celah(a, d)})`).join(' | ')} | cut(${pintu}) | ${gompal.map(([x, y, z, s, v]) => `cut(${bentukBongkah(v + 30, .9)} | scale(${s},${s},${s}) | move${P(x, y, z)})`).join(' | ')} | ${peluru.map(([x, y, z], i) => `cut(sphere(${.035 + (i % 3) * .012},segs=10) | move${P(x, y, z)})`).join(' | ')} | smooth(28)`, BETON);
-  isi.tambah('lantai', `extrude2d(${titik(kecil(luar, .5))}, z0=0, z1=0.07)`, BETON_TUA);
+  isi.tambah('lantai', `extrude2d(${titik(dalam(.4))}, z0=0, z1=0.07)`, BETON_TUA);
   // tulangan besi mencuat di gompalan besar
-  isi.tambah('tulangan', satu([pipa(halus([[1.5, -1.2, 1.62], [1.62, -1.42, 1.66], [1.78, -1.5, 1.8]], 4), .012), pipa(halus([[1.42, -1.32, 1.8], [1.56, -1.5, 1.78], [1.6, -1.68, 1.7]], 4), .012), pipa(halus([[1.72, -1.15, 1.75], [1.78, -1.32, 1.74], [1.95, -1.36, 1.68]], 4), .012), pipa(halus([[-2.0, -.32, .52], [-2.16, -.28, .5], [-2.24, -.2, .56]], 4), .011)]), KARAT);
+  isi.tambah('tulangan', satu([pipa(halus([[1.7, -1.2, 1.62], [1.82, -1.42, 1.66], [1.98, -1.5, 1.8]], 4), .012), pipa(halus([[1.62, -1.32, 1.8], [1.76, -1.5, 1.78], [1.8, -1.68, 1.7]], 4), .012), pipa(halus([[1.92, -1.15, 1.75], [1.98, -1.32, 1.74], [2.15, -1.36, 1.68]], 4), .012), pipa(halus([[-2.2, -.32, .52], [-2.36, -.28, .5], [-2.44, -.2, .56]], 4), .011)]), KARAT);
 
   // --- atap: pelat tebal menjorok, tepi dibulatkan bertahap, kubah landai ---
   const tepi = (k, z) => `(${f(z)},${titik(kecil(luar, k))})`;
-  isi.tambah('r_bukaa_pelat', `loft([${[tepi(-.16, 1.94), tepi(-.2, 1.98), tepi(-.2, 2.2), tepi(-.17, 2.28), tepi(-.08, 2.35), tepi(.12, 2.4), tepi(.6, 2.45), tepi(1.2, 2.47)].join(',')}],exact=true) | cut(${bentukBongkah(41, .8)} | scale(0.3,0.26,0.2) | move(-1.35,-1.95,2.34)) | cut(${bentukBongkah(42, .8)} | scale(0.22,0.3,0.2) | move(2.3,0.5,2.3)) | cut(${bentukBongkah(43, .8)} | scale(0.2,0.2,0.16) | move(0.7,-2.12,2.02)) | smooth(24) | move(0,0,${f(NAIK)})`, BETON);
+  isi.tambah('r_bukaa_pelat', `loft([${[tepi(-.16, 1.94), tepi(-.2, 1.98), tepi(-.2, 2.2), tepi(-.17, 2.28), tepi(-.08, 2.35), tepi(.12, 2.4), tepi(.6, 2.45), tepi(1.2, 2.47)].join(',')}],exact=true) | cut(${bentukBongkah(41, .8)} | scale(0.3,0.26,0.2) | move(-1.5,-1.95,2.34)) | cut(${bentukBongkah(42, .8)} | scale(0.22,0.3,0.2) | move(2.5,0.6,2.3)) | cut(${bentukBongkah(43, .8)} | scale(0.2,0.2,0.16) | move(0.7,-2.12,2.02)) | smooth(24) | move(0,0,${f(NAIK)})`, BETON);
   isi.tambah('r_bukaa_alur', `loft([${[tepi(-.206, 2.05), tepi(-.206, 2.085)].join(',')}],exact=true) | move(0,0,${f(NAIK)})`, BETON_TUA);
 
   // --- bingkai baja celah + tutup celah terangkat ---
@@ -2305,34 +2321,34 @@ function bunkerBetonKecil() {
   });
 
   // --- pintu baja belakang: kusen, daun terbuka sedikit, roda pengunci, tangga masuk ---
-  isi.tambah('kusen_pintu', satu([kotak(.08, .3, 1.88, -.14, 1.72, .99, .01), kotak(.08, .3, 1.88, .84, 1.72, .99, .01), kotak(1.06, .3, .09, .35, 1.72, 1.965, .01)]), BESI);
-  const daun = e => `${e} | rot(0,0,38) | move(-0.1,1.86,0)`;
+  isi.tambah('kusen_pintu', satu([kotak(.08, .3, 1.88, -.14, 2.22, .99, .01), kotak(.08, .3, 1.88, .84, 2.22, .99, .01), kotak(1.06, .3, .09, .35, 2.22, 1.965, .01)]), BESI);
+  const daun = e => `${e} | rot(0,0,38) | move(-0.1,2.36,0)`;
   isi.tambah('r_pintu_daun', daun(`${kotak(.88, .05, 1.78, .45, 0, .98, .012)} | add(${kotak(.8, .07, .07, .45, 0, .45, .01)}) | add(${kotak(.8, .07, .07, .45, 0, 1.52, .01)})`), M('paint', '#66705c', .65, .1));
   isi.tambah('r_pintu_kunci', daun(`${cincin(.11, .013, .5, .08, .95, [90, 0, 0], 24, 8)} | add(${satu([0, 60, 120].map(a => `box(0.21,0.014,0.016) | rot(0,${a},0) | move(0.5,0.08,0.95)`))}) | add(${tabung(.02, .1, .5, .04, .95, 'y', 12)})`), BAJA);
   isi.tambah('r_pintu_paku', daun(satu(deret(.12, 1.84, 7).flatMap(z => [.05, .85].map(x => tabung(.014, .014, x, .03, z, 'y', 8))))), BAJA);
-  isi.tambah('engsel', satu([.4, 1.0, 1.65].map(z => tabung(.028, .14, -.1, 1.87, z, 'z', 12))), BESI);
-  isi.tambah('undakan', kotak(1.3, .45, .12, .35, 2.02, .06, .015), BETON_TUA);
+  isi.tambah('engsel', satu([.4, 1.0, 1.65].map(z => tabung(.028, .14, -.1, 2.37, z, 'z', 12))), BESI);
+  isi.tambah('undakan', kotak(1.3, .45, .12, .35, 2.52, .06, .015), BETON_TUA);
 
   // --- atap belakang: pipa napas, periskop, tangga besi dinding samping ---
   isi.tambah('r_bukaa_napas', satu([[-.9, .6], [-.5, .85]].map(([x, y], i) => pipa([[x, y, 2.4 + NAIK], ...busur(8, k => [x, y + .12 - .12 * Math.cos(Math.PI * k), 2.78 + NAIK + i * .1 + .12 * Math.sin(Math.PI * k)]), [x, y + .24, 2.72 + NAIK + i * .1]], .055, 14))), BESI);
   isi.tambah('r_bukaa_periskop', `${tabung(.12, .1, .7, -.1, 2.5 + NAIK, 'z', 22)} | add(${tabung(.045, .42, .7, -.1, 2.68 + NAIK, 'z', 16)}) | add(${kotak(.1, .13, .13, .7, -.12, 2.92 + NAIK, .015)})`, HIJAU_TUA);
   isi.tambah('r_bukaa_periskop_kaca', kotak(.07, .01, .07, .7, -.187, 2.93 + NAIK), KACA);
-  isi.tambah('tangga_besi', satu(deret(.35, 1.95, 6).map(z => pipa([[2.12, .3, z], [2.27, .3, z], [2.27, .72, z], [2.12, .72, z]], .016))), KARAT);
+  isi.tambah('tangga_besi', satu(deret(.35, 1.95, 6).map(z => pipa([[2.32, .3, z], [2.47, .3, z], [2.47, .72, z], [2.32, .72, z]], .016))), KARAT);
 
   // --- urukan tanah di kiri-kanan + rumput + karung di dekat pintu ---
   [[-1, 51], [1, 57]].forEach(([s, b], i) => {
     const d = derau(b, 1);
     const jari = a => .95 * (1 + .25 * d(Math.cos(a) * 1.4, Math.sin(a) * 1.4 + 3)) * (1 + .75 * Math.abs(Math.sin(a)));
     const t = (x, y) => .72 * Math.pow(1 - jepit(Math.hypot(x, y) / jari(Math.atan2(y, x)), 0, 1), 1.15) * (1 + .22 * d(x * 2, y * 2)) + .035 * d(x * 3.6, y * 3.6);
-    isi.tambah(`urukan${i}`, `${gundukan(jari, 40, 11, t)} | move(${s * 2.25},${s > 0 ? -.55 : .1},0) | cut(extrude2d(${titik(kecil(luar, .3))}, z0=-1, z1=2))`, TANAH);
+    isi.tambah(`urukan${i}`, `${gundukan(jari, 40, 11, t)} | move(${s * 2.45},${s > 0 ? -.55 : .1},0) | cut(extrude2d(${titik(kecil(luar, .3))}, z0=-1, z1=2))`, TANAH);
   });
   const r = acak(66);
   tebarBongkah(isi, 'puing', Array.from({ length: 30 }, (_, i) => {
-    const a = r() * 6.28, k = 2.35 + r() * .7;
-    return [Math.cos(a) * k * 1.05, Math.sin(a) * k - .05, .01, .03 + r() * r() * .1];
+    const a = r() * 6.28, k = 2.5 + r() * .7;
+    return [Math.cos(a) * k * 1.1, Math.sin(a) * k * 1.06 + .2, .01, .03 + r() * r() * .1];
   }).filter(([x, y]) => !(y > 1.6 && Math.abs(x - .35) < .8)), BETON, 13);
-  tebarRumput(isi, [[-2.7, -.6, .02, 1.3], [-3.0, .5, .02, 1.2], [2.9, -1.3, .02, 1.3], [3.0, .1, .02, 1.1], [-1.5, -2.0, 0, 1.2], [1.35, -2.2, 0, 1.1], [-1.9, 1.75, 0, 1.3], [2.0, 1.75, 0, 1.2], [-2.6, 1.1, .02, 1], [2.75, .8, .02, 1.2]], 9);
-  pasangKarung(isi, [[-.72, 2.0, .07, 4], [-.75, 2.02, .2, -8], [-1.25, 2.05, .07, 6], [-.98, 2.02, .33, 3], [-1.22, 2.05, .2, 0], [1.42, 2.06, .07, 10], [1.45, 2.05, .2, -4]], 63);
+  tebarRumput(isi, [[-2.9, -.6, .02, 1.3], [-3.2, .5, .02, 1.2], [3.1, -1.3, .02, 1.3], [3.2, .1, .02, 1.1], [-1.65, -2.0, 0, 1.2], [1.4, -2.2, 0, 1.1], [-2.1, 2.25, 0, 1.3], [2.2, 2.25, 0, 1.2], [-2.8, 1.3, .02, 1], [2.95, .95, .02, 1.2]], 9);
+  pasangKarung(isi, [[-.72, 2.5, .07, 4], [-.75, 2.52, .2, -8], [-1.25, 2.55, .07, 6], [-.98, 2.52, .33, 3], [-1.22, 2.55, .2, 0], [1.42, 2.56, .07, 10], [1.45, 2.55, .2, -4]], 63);
   return isi.L;
 }
 
@@ -2362,57 +2378,58 @@ const senapanSandar = (isi, letak) => pasang(isi, 'senapan', bagianSenapan(), le
 function bunkerDalam() {
   const isi = lembar(), L = .1;                                   // L = muka lantai papan
   // lantai papan mengikuti denah segi delapan
-  const denah = [[-1.466, .79], [-.648, 1.638], [.849, 1.66], [1.372, 1.105]];
+  const denah = BUNKER.dalam(.46).slice(1, 5).map(([x, y]) => [y, x]);
   const setengah = y => {
     const i = denah.findIndex(([v], k) => k && y <= v + .001), [a, b] = [denah[i - 1], denah[i]];
     return a[1] + (b[1] - a[1]) * (y - a[0]) / (b[0] - a[0]);
   };
-  isi.salin('papan_lantai', bentukPapan(1, .196, .03), KAYU_LAPUK, deret(-1.35, 1.25, 14).map((y, i) => [0, y, .085, 0, 0, i % 2 ? .3 : -.3, 2 * Math.min(setengah(y - .1), setengah(y + .1)) - .03, 1, 1]));
+  isi.salin('papan_lantai', bentukPapan(1, .196, .03), KAYU_LAPUK, deret(-1.38, 1.73, 17).map((y, i) => [0, y, .085, 0, 0, i % 2 ? .3 : -.3, 2 * Math.min(setengah(y - .1), setengah(y + .1)) - .03, 1, 1]));
 
   // --- meja celah tembak + senapan mesin (r_senapan, poros di dudukan garpu) ---
   pasang(isi, 'meja_tembak', mejaKayu(1.28, .48, .88, 0), [[0, -1.2, L]]);
   pasang(isi, 'dudukan', dudukanGarpu(.28), [[0, -1.12, L + .88]]);
   pasang(isi, 'r_senapan', senapanMesinRingan(), [[0, -1.12, L + 1.16]]);
   pasang(isi, 'peluru_buka', kotakPeluruBuka(), [[.3, -1.15, L + .88, 8]]);
-  pasang(isi, 'cangkir', cangkir(), [[-.42, -1.08, L + .88, 40], [1.32, .22, L + .76, -120]]);
+  pasang(isi, 'cangkir', cangkir(), [[-.42, -1.08, L + .88, 40], [1.56, .37, L + .76, -120]]);
   isi.salin('selongsong', SELONGSONG_KECIL, KUNINGAN, [[.12, -.8], [.2, -.62], [.3, -.72], [.36, -.55], [.05, -.55], [.22, -.42], [.44, -.68], [-.06, -.7], [.1, -.32]].map(([x, y], i) => [x, y, L + .009, 0, 0, i * 53]));
   // --- teropong berkaki di celah serong kiri, rak peluru di bawah celah serong kanan ---
-  pasang(isi, 'teropong', teropongKaki(1.27), [[-.93, -.81, L, -45]]);
-  pasang(isi, 'rak_peluru', rakPapan(.8, .27, [.08, .42, .76], .9), [[1.1, -.945, L, -135]]);
-  const diRak = (u, z) => [1.1 - .7071 * u, -.945 - .7071 * u, L + z, -135];
-  pasang(isi, 'kotak_peluru', kotakPeluru(), [-.26, 0, .26].flatMap((u, i) => [diRak(u, .092), ...(i < 2 ? [diRak(u, .432)] : [])]).map(p => [...p, 0, 0, .86]));
-  pasang(isi, 'ransum', kalengRansum(), [diRak(-.28, .772), diRak(-.18, .772), diRak(-.23, .878), diRak(.22, .432), diRak(.32, .432), [1.57, .62, L + 1.38, 20], [1.57, .72, L + 1.38, 70]]);
+  pasang(isi, 'teropong', teropongKaki(1.27), [[-1.09, -.97, L, -45]]);
+  pasang(isi, 'rak_peluru', rakPapan(.8, .27, [.08, .42, .76], .9), [[1.247, -1.092, L, -135]]);
+  const diRak = (u, z) => [1.247 - .7071 * u, -1.092 - .7071 * u, L + z, -135];
+  pasang(isi, 'kotak_peluru', kotakPeluru(), [-.26, 0, .26].flatMap((u, i) => [diRak(u, .092), ...(i < 1 ? [diRak(u, .432)] : [])]).map(p => [...p, 0, 0, .86]));
+  pasang(isi, 'ransum', kalengRansum(), [diRak(-.28, .772), diRak(-.18, .772), diRak(-.23, .878), diRak(.22, .432), diRak(.32, .432), [1.81, .91, L + 1.38, 20], [1.81, 1.01, L + 1.38, 70]]);
   pasang(isi, 'teropong_kecil', teropongKecil(), [diRak(.05, .772)]);
 
   // --- meja radio di dinding kanan: radio, telepon, peta di dinding, buku ---
-  pasang(isi, 'meja_radio', mejaKayu(.96, .48, .76, 2), [[1.375, -.1, L, -90]]);
-  pasang(isi, 'radio', radioMeja(.42), [[1.45, -.33, L + .76, -90]]);
-  pasang(isi, 'telepon', teleponLapangan(), [[1.44, .1, L + .76, -90]]);
-  pasang(isi, 'buku', bukuTerbuka(), [[1.25, -.03, L + .76, -86, 0, 0, .75]]);
-  pasang(isi, 'peta', petaPolos(.7, .46), [[1.638, -.12, L + 1.5, -90, 90]]);
-  isi.salin('paku_peta', 'cyl(0.011,0.012,segs=8,axis=x)', KUNINGAN, [[-.32, .2], [.32, .2], [-.32, -.2], [.32, -.2]].map(([y, z]) => [1.624, -.12 + y, L + 1.5 + z]));
-  pasang(isi, 'kursi', kursiKayu(), [[.86, -.1, L, 90]]);
+  pasang(isi, 'meja_radio', mejaKayu(.96, .48, .76, 2), [[1.615, .05, L, -90]]);
+  pasang(isi, 'radio', radioMeja(.42), [[1.69, -.18, L + .76, -90]]);
+  pasang(isi, 'telepon', teleponLapangan(), [[1.68, .25, L + .76, -90]]);
+  pasang(isi, 'buku', bukuTerbuka(), [[1.49, .12, L + .76, -86, 0, 0, .75]]);
+  pasang(isi, 'peta', petaPolos(.7, .46), [[1.876, .03, L + 1.5, -90, 90]]);
+  isi.salin('paku_peta', 'cyl(0.011,0.012,segs=8,axis=x)', KUNINGAN, [[-.32, .2], [.32, .2], [-.32, -.2], [.32, -.2]].map(([y, z]) => [1.862, .03 + y, L + 1.5 + z]));
+  pasang(isi, 'kursi', kursiKayu(), [[.96, .05, L, 90]]);
   // --- ranjang susun di dinding kiri ---
-  pasang(isi, 'ranjang', ranjangSusun(1.6, .6), [[-1.25, .16, L, 90]]);
+  pasang(isi, 'ranjang', ranjangSusun(1.95, .64, [.31, 1.17], .07), [[-1.56, .37, L, 90]]);
   // --- kompor + ketel di pojok kanan belakang, pipanya masuk dinding ---
-  pasang(isi, 'kompor', komporBesi(1.72, .26), [[1.19, .9, L, -43.3]]);
-  pasang(isi, 'ketel', ketel(), [[1.18, .86, L + .605, 200]]);
+  pasang(isi, 'kompor', komporBesi(1.72, .26), [[1.44, 1.455, L, -45]]);
+  pasang(isi, 'ketel', ketel(), [[1.43, 1.415, L + .605, 200]]);
   // --- dinding belakang: lentera di siku, jaket + ember; rak kecil di dinding kanan ---
-  pasang(isi, 'kait_lentera', kaitLentera(), [[-.3, 1.372, L + 1.72]]);
-  pasang(isi, 'lentera', lenteraMinyak(), [[-.3, 1.112, L + 1.43]]);
-  pasang(isi, 'jaket', jaketGantung(.85), [[-.76, 1.372, L + 1.62]]);
-  pasang(isi, 'ember', emberSeng(true), [[-.42, 1.14, L, 30]]);
-  pasang(isi, 'rak_dinding', papanDinding(.42, .17), [[1.652, .56, L + 1.38, -90]]);
-  pasang(isi, 'termos', termos(), [[1.57, .47, L + 1.38, -90]]);
+  pasang(isi, 'kait_lentera', kaitLentera(), [[-.3, 1.84, L + 1.72]]);
+  pasang(isi, 'lentera', lenteraMinyak(), [[-.3, 1.58, L + 1.43]]);
+  pasang(isi, 'jaket', jaketGantung(.85), [[-.76, 1.84, L + 1.62]]);
+  pasang(isi, 'ember', emberSeng(true), [[-.45, 1.6, L, 30]]);
+  pasang(isi, 'rak_dinding', papanDinding(.42, .17), [[1.89, .85, L + 1.38, -90]]);
+  pasang(isi, 'termos', termos(), [[1.81, .76, L + 1.38, -90]]);
   // --- udara: kotak saringan + pipa di dinding belakang kiri, naik ke langit-langit ---
-  isi.tambah('saringan', `${`${kotak(.34, .2, .26, 0, 0, 0, .02)} | add(${satu(deret(-.09, .09, 5).map(z => kotak(.26, .012, .014, 0, -.104, z)))}) | add(${tabung(.05, .05, .0, 0, .14, 'z', 14)}) | rot(0,0,43.3)`} | move(-1.27,1.05,1.75)`, HIJAU_TUA);
-  isi.tambah('pipa_udara', `${tabung(.042, .22, -1.27, 1.05, 1.98, 'z', 16)} | add(${tabung(.075, .02, -1.27, 1.05, 2.078, 'z', 18)}) | add(${tabung(.052, .025, -1.27, 1.05, 1.92, 'z', 16)})`, SENG);
+  isi.tambah('saringan', `${`${kotak(.34, .2, .26, 0, 0, 0, .02)} | add(${satu(deret(-.09, .09, 5).map(z => kotak(.26, .012, .014, 0, -.104, z)))}) | add(${tabung(.05, .05, .0, 0, .14, 'z', 14)}) | rot(0,0,45)`} | move(-1.48,1.648,1.75)`, HIJAU_TUA);
+  isi.tambah('pipa_udara', `${tabung(.042, .22, -1.48, 1.648, 1.98, 'z', 16)} | add(${tabung(.075, .02, -1.48, 1.648, 2.078, 'z', 18)}) | add(${tabung(.052, .025, -1.48, 1.648, 1.92, 'z', 16)})`, SENG);
   return isi.L;
 }
 TITIK['bunker-beton-kecil'] = {
-  duduk: [orang(.86, -.1, .56, 90, 'operator radio')],
-  berdiri: [orang(0, -.3, .1, 0, 'penembak'), orang(-.62, -.42, .1, -45, 'pengamat'), orang(.35, .75, .1, 0, 'komandan')],
-  kamera: [kamera([.42, 1.2, 1.85], [-.1, -1.2, .85]), kamera([-.55, -.75, 1.85], [1.1, .6, .75])]
+  duduk: [orang(.93, .05, .555, 90, 'operator radio')],
+  berdiri: [orang(0, -.3, .1, 0, 'penembak'), orang(-.62, -.5, .1, -45, 'pengamat'), orang(.1, .95, .1, 0, 'komandan')],
+  rebah: [orang(-1.56, .41, .48, 180, 'prajurit tidur bawah (kepala ke depan)'), orang(-1.56, .41, 1.34, 180, 'prajurit tidur atas (kepala ke depan)')],
+  kamera: [kamera([.45, 1.65, 1.85], [-.1, -1.2, .85]), kamera([-.6, -.8, 1.85], [1.3, .9, .75])]
 };
 BUKA['bunker-beton-kecil'] = ['bukaa'];
 
