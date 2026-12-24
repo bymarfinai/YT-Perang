@@ -93,7 +93,7 @@ Asisten di luar Claude Code (mis. ChatGPT) **tidak** memakai skill motion-format
   - Muka: gaya **mata bulat** (pilihan user), lewat `engine/muka-tripo.js`: 14 ekspresi, kedip, mulut bicara.
   - Variasi tentara (seragam, warna kulit, topi, kumis, lebar badan) dibuat dari cetakan ini tanpa Tripo: `engine/ragam-tripo.js`.
   - Orang banyak: laci komponen (rambut, topi, janggut, kacamata, baju, bentuk muka) + 20 tokoh siap pakai di `engine/orang-tripo.js`; halaman raciknya `tools/tripo/studio-orang.mjs`. **Disetujui user sebagai stok karakter seri (23 Des 2026):** pilih dari sini dulu sebelum membuat tokoh baru, dan jangan ubah tampilan ke-20 tokoh tanpa izin user. Belum tersambung ke jalur A maupun B.
-  - 20 contoh jenis baru (kapal layar, tank, pelaut, astronot, anak, nenek, dll.): `engine/orang-tambahan.js`. **Menunggu persetujuan user**; sesudah itu baru dibuat variannya (rencana total 62).
+  - 62 karakter dari 20 jenis baru (kapal layar, tank, pelaut, astronot, anak, nenek, dll.): `engine/orang-tambahan.js`. **Belum disetujui user sebagai stok**, jangan dipasang ke episode dulu.
   - Tentara berkelompok: 4 pasukan isi 8 orang (pejuang, Inggris, baret, infantri) lewat `YTOrangTripo.barisan()`, supaya barisan tidak kembar. Belum dilihat user.
   - Opa Jenderal versi ini juga dari cetakan yang sama: `engine/opa-tripo.js` (mantel dan syal ikut gerak). Masih pratinjau, belum disetujui untuk episode.
   - Jangan dipasang ke episode (termasuk tokoh stok) sebelum user menyetujui pratinjau adegannya. Aturan TOKOH_V2 di atas tetap berlaku.

@@ -29,10 +29,14 @@
   // ---------- potongan baju: geser titik kulit (cm) sebelum tekstur dicat ----------
   function ruasLengan(S, p) { const q = [0, 1, 2], pj = (a, b) => Math.hypot(...q.map(i => b[i] - a[i])), l1 = pj(S.A, S.E), l2 = pj(S.E, S.W), pro = (a, b, l) => q.reduce((t, i) => t + (p[i] - a[i]) * (b[i] - a[i]), 0) / l; let s = pro(S.A, S.E, l1), a = S.A, b = S.E, l = l1; if (s > l1) { const s2 = pro(S.E, S.W, l2); if (s2 > 0) { s = l1 + s2; a = S.E; b = S.W; l = l2; } } const u = (a === S.E ? s - l1 : s) / l; return { s, poros: q.map(i => a[i] + (b[i] - a[i]) * u), l1, l2 }; }
   const tepiCelana = r => r.selutut ? 48 : 56, ujungKaus = r => r.selutut ? 48 : r.kausY ?? 43;   // jersey bola: tepi celana pendek & ujung kaus kaki (cm); selutut = stoking zaman kapal layar
+  // kaki telanjang (r.nyeker): arah telapak tiap kaki dari titik kulitnya; maju = cm dari ujung jari, lin = 0 jempol … 1 kelingking
+  function telapakKaki(geo) { const T = {}; for (const s of [1, -1]) { const L = []; for (let i = 0; i < geo.n; i++) if (geo.jenis[i] === 'kaki' && geo.P[i * 3] * s > 0 && geo.P[i * 3 + 1] < 5) L.push([geo.P[i * 3], geo.P[i * 3 + 2]]); let mx = 0, mz = 0; for (const p of L) { mx += p[0] / L.length; mz += p[1] / L.length; } let a = 0, b = 0, c = 0; for (const p of L) { a += (p[0] - mx) ** 2; b += (p[0] - mx) * (p[1] - mz); c += (p[1] - mz) ** 2; } const t = .5 * Math.atan2(2 * b, a - c), k = Math.sin(t) < 0 ? -1 : 1, d = [Math.cos(t) * k, Math.sin(t) * k], n = [d[1] * s, -d[0] * s]; let u1 = -1e9, w0 = 1e9, w1 = -1e9; for (const p of L) u1 = Math.max(u1, (p[0] - mx) * d[0] + (p[1] - mz) * d[1]); for (const p of L) { const u = (p[0] - mx) * d[0] + (p[1] - mz) * d[1], w = (p[0] - mx) * n[0] + (p[1] - mz) * n[1]; if (u > u1 - 12) { w0 = Math.min(w0, w); w1 = Math.max(w1, w); } }
+      T[s] = { d, n, w0, w1, ke: (x, z) => { const u = (x - mx) * d[0] + (z - mz) * d[1], w = (x - mx) * n[0] + (z - mz) * n[1]; return { maju: u1 - u, lin: (w - w0) / (w1 - w0) }; } }; } return T; }
+  const SEKAT = [.36, .54, .7, .85];
   const BATAS = { gulung: .62, pendek: .33 };   // bagian lengan yang tertutup kain (0 bahu … 1 pergelangan)
   function potong(r, geo) {
     if (!r.masuk && !BATAS[r.lengan] && !r.celanaPanjang && !r.pinggang && !r.celanaPendek) return null;
-    const { P, n, jenis, arm, bahu, kaki } = geo, RD = {}, N = 24, HEM = tepiCelana(r);
+    const { P, n, jenis, arm, bahu, kaki } = geo, RD = {}, N = 24, HEM = tepiCelana(r), TP = r.nyeker && telapakKaki(geo);
     if (r.celanaPanjang || r.celanaPendek) for (const s of [1, -1]) { const a = Array(N).fill(0), c = Array(N).fill(0); for (let i = 0; i < n; i++) { if (jenis[i] !== 'kaki' || P[i * 3] * s < 0 || Math.abs(P[i * 3 + 1] - 46) > 3) continue; const [cx, cz] = kaki(s, P[i * 3 + 1]), dx = P[i * 3] - cx, dz = P[i * 3 + 2] - cz, e = Math.floor((Math.atan2(dx, dz) / (2 * PI) + 1) * N) % N; a[e] += Math.hypot(dx, dz); c[e]++; }
       const rt = a.reduce((x, y) => x + y, 0) / Math.max(1, c.reduce((x, y) => x + y, 0)); RD[s] = a.map((x, i) => { let t = 0, w = 0; for (let d = -2; d <= 2; d++) { const j = (i + d + N) % N; t += a[j]; w += c[j]; } return w ? t / w : rt; }); }
     return (i, v) => {
@@ -40,7 +44,8 @@
       if (b === 'badan' && arm[i] > .5 && BATAS[r.lengan]) { const S = bahu[v.x > 0 ? 1 : -1], q = ruasLengan(S, [v.x, v.y, v.z]), k = hl((q.s / (q.l1 + q.l2) - BATAS[r.lengan]) / .03) * .3; v.x += (q.poros[0] - v.x) * k; v.y += (q.poros[1] - v.y) * k; v.z += (q.poros[2] - v.z) * k; }
       else if ((b === 'badan' || b === 'sabuk') && arm[i] < .5) { if (r.pinggang) { const f = 1 + r.pinggang * (gs(v.y - 102, 9) - .45 * gs(v.y - 88, 7)); v.x *= f; v.z = 1 + (v.z - 1) * f; }
         if (r.masuk) { const k = b === 'sabuk' ? .035 : .135 * hl((97.5 - v.y) / 7); v.x *= 1 - k; v.z = 1 + (v.z - 1) * (1 - k); } }
-      else if (b === 'kaki') { if (r.pinggang && v.y > 70) { const f = 1 - r.pinggang * .45 * gs(v.y - 88, 9); v.x *= f; }
+      else if (b === 'kaki') { if (TP && v.y < 13) { const T = TP[v.x > 0 ? 1 : -1], { maju, lin: w } = T.ke(v.x, v.z), dp = hl((17 - maju) / 13), L = T.w1 - T.w0, g = -(w - .5) * L * .1 * hl((13 - v.y) / 3), m = dp * hl((9 - maju) / 7) * 3.4 * jepit(w - .3) - .0; v.y -= v.y * .34 * dp; v.x += T.n[0] * g - T.d[0] * m; v.z += T.n[1] * g - T.d[1] * m; }
+        if (r.pinggang && v.y > 70) { const f = 1 - r.pinggang * .45 * gs(v.y - 88, 9); v.x *= f; }
         if (r.celanaPendek && v.y < 64) { const s = v.x > 0 ? 1 : -1, y = v.y, [cx, cz] = kaki(s, y), dx = v.x - cx, dz = v.z - cz, l = Math.hypot(dx, dz) || 1;   // celana pendek melebar di tepi, di bawahnya betis berkaus kaki
           if (y > HEM) { const k = 1 + .07 * hl((64 - y) / 7); v.x = cx + dx * k; v.z = cz + dz * k; }
           else if (y > 11.5) { const e = ((Math.atan2(dx, dz) / (2 * PI) + 1) * N) % N - .5, e0 = Math.floor(e + N) % N, f = e - Math.floor(e), r0 = RD[s][e0] * (1 - f) + RD[s][(e0 + 1) % N] * f, pr = lin([[11.5, .62], [16, .62], [31, .8], [40, .74], [47, .78], [56, .84]], y), rr = y > 46 ? l + (r0 - l) * hl((50 - y) / 4) : r0, m = hl((y - 11.5) / 2.5) * hl((HEM + .6 - y) / 1.2); v.x += (cx + dx / l * rr * pr - v.x) * m; v.z += (cz + dz / l * rr * pr - v.z) * m; } }
@@ -83,7 +88,8 @@
     // nomor: digambar sekali di kanvas, lalu dibaca per titik baju (punggung besar, dada kecil)
     const NM = r.nomor ? (() => { const k = document.createElement('canvas'); k.width = 160; k.height = 120; const g = k.getContext('2d', { willReadFrequently: true }); g.font = '900 118px "Arial Black", Arial, "Liberation Sans", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; const l = g.measureText(String(r.nomor)).width; g.translate(80, 102); g.scale(Math.min(1, 150 / l), 1); g.fillText(String(r.nomor), 0, 0); const d = g.getImageData(0, 0, 160, 120).data; return (x, y, t) => { const a = Math.round(80 + x / t * 88), b = Math.round(60 - y / t * 88); return a >= 0 && a < 160 && b >= 0 && b < 120 ? d[(b * 160 + a) * 4 + 3] / 255 : 0; }; })() : null, jersey = r.atasan === 'jersey';
     const jas = r.atasan === 'jas', rompi = r.atasan === 'rompi', overall = r.atasan === 'overall', sipil = !!r.atasan, warnaRompi = c.rompi || c.celana, celana = c.celana;
-    return (x, y, z, b, arm, bahan) => {
+    const TP = r.nyeker && geo && telapakKaki(geo), F = (x, y, z, b, arm, bahan) => {
+      if (b === 2 && TP && y < 14) { const { maju, lin: w } = TP[x > 0 ? 1 : -1].ke(x, z), k = SEKAT.findIndex(q => w < q), a = k < 0 ? SEKAT[3] : k ? SEKAT[k - 1] : 0, e = k < 0 ? 1 : SEKAT[k], u = maju - Math.max(0, w - .3) * 0, sk = Math.min(...SEKAT.map(q => Math.abs(w - q))) * 11; if (y < 1.2) return { c: gelap(c.kulit, .72), rata: 1, kulit: 1 }; if (u < 5.2 && sk < .3) return { c: gelap(c.kulit, .62), rata: 1, kulit: 1 }; if (y > 2.6 && u < 3.4 && u > 1.1 && Math.abs(w - (a + e) / 2) < (e - a) * .3) return { c: camp(c.kulit, [255, 236, 222], .5), rata: 1, kulit: 1 }; return { c: c.kulit, rata: 1, kulit: 1 }; }
       if (b === 2 && r.celanaPendek) { if (y > HEM) { const [cx] = geo.kaki(x > 0 ? 1 : -1, y); return { c: c.lis && (Math.abs(x) - Math.abs(cx) > 5.2 && Math.abs(z) < 2.6 || y < HEM + 1.3) ? c.lis : y < HEM + .5 ? gelap(celana, .8) : celana, rata: 1 }; } if (y > KAUS) return { c: c.kulit, rata: 1, kulit: 1 }; const kk = c.kausKaki || c.baju; if (y > 11.6) return { c: y > KAUS - 3.4 && c.lis ? c.lis : y > KAUS - .5 ? gelap(kk, .8) : kk, rata: 1 }; return { c: y < 1.6 ? c.solSepatu || (r.selutut ? [40, 32, 28] : [238, 236, 230]) : y < 2.2 ? gelap(c.sepatu, .6) : c.sepatu, rata: 1 }; }
       if (b === 2) { if (r.celanaPanjang && y < 38) return y > 12.6 ? { c: celana, rata: 1 } : null; return null; }
       if (b !== 1 || y > 131) return null;
@@ -105,6 +111,7 @@
       const polos = sipil && (ax > 1.9 || !depan || y < 102) && y < 121.5; if (r.pola) return { c: motif(c.baju, u, y), rata: polos, pola: 1 };
       return sipil ? { c: jas && depan && ax < .25 && y < 104 ? gelap(c.baju, .6) : c.baju, rata: polos || jas } : null;
     };
+    F.motif = motif; return F;
   }
 
   // ---------- garis tumbuh rambut: tinggi terendah (cm) menurut arah (0 depan … π belakang) ----------
