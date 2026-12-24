@@ -144,6 +144,7 @@ Pelajaran dari perbandingan GPT vs Claude di 026: `motion/PANDUAN-PAPAN-CERITA.m
   - `claude/gerak-mocap` (TOKOH_V2/V3, mocap). Lanjutannya (karakter dan gerak Tripo, peta skill) digabung 23 Des 2026.
   - `chatgpt/eps026-pilot-paritas`.
 - Branch yang masih aktif dikerjakan sesudah tanggal itu: gabungkan `main` ke branch tersebut sebelum lanjut, supaya tidak tertinggal.
+- Pembagian kerja (24 Des 2026, permintaan user): karakter dan gerak **bola** dikerjakan di sesi sendiri, branch `claude/bola-karakter`, hanya di folder `bola/`. Branch `claude/gerak-mocap` khusus Opa Jenderal dan tentara.
 - **Arsip, tidak dipakai, jangan dijadikan dasar**:
   - Eksperimen 5–11 Des yang dasarnya `main` lama: `terapkan-standar-001`, `audit-mundur`, `gerbang-mutu`, `uji-901`, `perbaikan-001`, `standar-001`, `setup-motion-shorts`, `aset-1-1`, `karakter-3d`.
   - Branch claude lama: `claude/cozyclay-gerak*`, `claude/vibrant-volta-gx3k2e`.
