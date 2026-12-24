@@ -124,6 +124,11 @@ bagian tidak lulus kelas ini, sebagus apa pun bentuknya.
   - bentuk kembar yang kecil atau dari logam (sepatu rantai, roda, baut, peluru, duri kawat) berbagi satu lukisan. Generator cukup
     memakai bentuk yang sama berulang; jangan dibuat ulang satu-satu, karena berkasnya membengkak dan teksturnya jadi kabur.
   - Pilihan per bahan dan per nama bagian ada di `BAWAAN` dan `BAGIAN` di `tanam-tekstur.py`.
+- **Senjata dan amunisi alutsista** (hasil `kit-alut-senjata*` dan `kit-alut-amunisi*`) otomatis memakai `gaya_senjata`: di sumbernya
+  hampir semua bagian berbahan `paint`, jadi bahan aslinya dibaca dari warna, kilap, dan nama bagian.
+  - Abu-abu mengilap = baja, abu-abu kusam = plastik (digelapkan supaya beda dari baja), cokelat di gagang/popor = kayu, sangat kusam = kain.
+  - Badan bom, rudal, dan torpedo = cat pabrik rapi di atas logam; bilah = baja bersih; lubang dan celah tetap hitam polos.
+  - Kalau tebakannya salah untuk satu bagian, tulis polanya di baris `# lukis:` generatornya. Jangan ubah aturan umumnya.
 - Banyak aset sekaligus: jalankan beberapa proses bersamaan dengan `INTI=1`, satu kunci per proses (sekitar 1–3 menit per aset).
 - Pola halus (serat kayu, anyaman, garis panel) dicek di resolusi akhir. Draf 512 px bisa menipu: polanya jadi riak atau garisnya ketebalan.
 

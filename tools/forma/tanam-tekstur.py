@@ -109,17 +109,17 @@ def p_logam(k):
         w = campur(w, hexa('#7a4526') * (.7 + .6 * derau(k.P * (120 / u), 23))[:, None], m * .85)
     else: m = 0 * nd
     w, t = usang(k, w, .9, np.clip(k.w * .35 + np.array([.62, .64, .66], F32), 0, 1), .6)
-    return w, np.clip(k.r * (.72 + .6 * nd) + .35 * m - .1 * t, .12, 1), k.m * (1 - .8 * m), gor * -.00006
+    return w, np.clip(k.r * (.72 + .6 * nd) + .35 * m - .1 * t, .12, 1), k.o.get('logam', k.m) * (1 - .8 * m), gor * -.00006
 def p_kuning(k):   # kuningan / emas: celah menghitam, tepi mengilap
     nd = fbm(k.P * (10 / k.uk), 4, 31); hl = derau(k.P * fr(k, 260 / k.uk), 33)
     w = k.w * (.82 + .36 * nd)[:, None] * (.97 + .06 * hl)[:, None]
     w = campur(w, w * np.array([.62, .50, .36], F32), halus(nd, .55, .8) * .5)
     w, t = usang(k, w, .9, np.array([1, .90, .60], F32), .85)
     return w, np.clip(k.r * (.7 + .6 * nd) - .08 * t, .12, 1), k.m + 0 * nd, 0 * nd
-def p_cat(k):   # cat tebal; opsi dasar 'logam' | 'kayu' = yang tampak saat terkelupas
+def p_cat(k):   # cat tebal; opsi dasar 'logam' | 'kayu' = yang tampak saat terkelupas, belang = kuat noda (1 = cat lama, .3 = cat pabrik rapi)
     nd = fbm(k.P * (8 / k.uk), 4, 41); ku = derau(k.P * fr(k, 420 / k.uk), 43); d = k.o.get('dasar')
-    w = k.w * (.90 + .2 * nd)[:, None]; turun = k.P[:, 2]
-    luntur = derau(np.stack([k.P[:, 0] * 60 / k.uk, k.P[:, 1] * 60 / k.uk, turun * 5 / k.uk], 1), 45); w = w * (.95 + .1 * luntur)[:, None]
+    bl = k.o.get('belang', 1); w = k.w * (1 + bl * (.2 * nd - .10))[:, None]; turun = k.P[:, 2]
+    luntur = derau(np.stack([k.P[:, 0] * 60 / k.uk, k.P[:, 1] * 60 / k.uk, turun * 5 / k.uk], 1), 45); w = w * (1 + bl * (.1 * luntur - .05))[:, None]
     m = 0 * nd; h = ku * .00002
     if d:
         n = fbm(k.P * (38 / k.uk), 4, 47); m = halus(k.tepi * 1.1 + n * .75 - (.92 - .25 * k.o.get('aus', .3)), 0, .06)
@@ -128,7 +128,7 @@ def p_cat(k):   # cat tebal; opsi dasar 'logam' | 'kayu' = yang tampak saat terk
             pin = halus(k.tepi * 1.1 + n * .75 - (.84 - .25 * k.o.get('aus', .3)), 0, .06) * (1 - m); w = campur(w, hexa('#5f3a24'), pin * .55)
         h = h - m * .00015
     w, t = usang(k, w, .3 if d else .45, None, .5)
-    return w, np.clip(k.r * (.85 + .3 * nd) - .15 * m, .15, 1), (m * .6 if d == 'logam' else m * 0) + k.m * (1 - m), h
+    return w, np.clip(k.r * (1 + bl * (.3 * nd - .15)) - .15 * m, .15, 1), (m * .6 if d == 'logam' else m * 0) + k.m * (1 - m), h
 def p_kulit(k):
     s = max(k.o.get('butir', .0022 * max(1, k.uk / .35)), 3.6 * k.tx); d1, d2, idn = sel(k.P / s, 51); gar = halus(d2 - d1, .02, .22)
     if k.bs: m = _samar(.003, s); gar = 1 - m + m * gar; idn = .5 + (idn - .5) * m
@@ -310,6 +310,10 @@ def p_seng(k):   # seng berlapis: kembang kristal abu + bercak karat di sudut
     d1, d2, idn = sel(k.P / .021, 227); nd = fbm(k.P * (9 / k.uk), 4, 229); g = derau(k.P * (90 / k.uk), 231); w = hexa('#a3adb2') * (.80 + .24 * idn)[:, None] * (.84 + .3 * nd)[:, None]; k.o = {**k.o, 'karat': k.o.get('karat', .3)}; m = halus(fbm(k.P * (15 / k.uk), 4, 233) + (1 - k.dekat) * .4, .66, .86); w = campur(w, hexa('#7f4d2b') * (.7 + .6 * g)[:, None], m * .75); w, t = usang(k, w, .6, np.array([.78, .81, .83], F32), .6); return w, np.clip(.36 + .22 * idn + .35 * m, .15, 1), .62 * (1 - .8 * m), -m * .0002
 def p_polos(k):
     nd = fbm(k.P * (10 / k.uk), 3, 171); w = k.w * (.95 + .1 * nd)[:, None]; w, _ = usang(k, w, .3, None, .4); return w, k.r + 0 * nd, k.m + 0 * nd, 0 * nd
+def p_polimer(k):   # plastik senjata: butir halus, goresan tipis, tepi mengilap karena sering dipegang; opsi gelap = pengali warna
+    u = k.uk; nd = fbm(k.P * (11 / u), 4, 101); b = derau(k.P * fr(k, 900 / u), 103); a, p, q = sumbu(k); gor = halus(derau(np.stack([a * 22 / u + p * 50 / u, p * fr(k, 260 / u) - a * 16 / u, q * fr(k, 260 / u)], 1), 107), .87, .95) * halus(nd, .48, .7)
+    w = k.w * k.o.get('gelap', .74); w = w * (.86 + .26 * nd)[:, None] * (.95 + .1 * b)[:, None]; w = campur(w, np.clip(w * 1.35 + .05, 0, 1), gor * .5); w, t = usang(k, w, .55, np.clip(w * 1.3 + .05, 0, 1), .55)
+    return w, np.clip(k.r * (.90 + .16 * nd) - .20 * t + .05 * (b - .5), .3, 1), 0 * nd, (b - .5) * .00006 - gor * .00005
 # ---- bahan medan & bangunan (aset perang): ukuran pola dalam meter nyata
 def p_papan(k):   # papan luar ruang: serat kayu + abu cuaca + retak memanjang
     w, r, m, h = p_kayu(k); a, b, c = sumbu(k); nd = fbm(k.P * 3.1 + k.acak * 9, 4, 241); abu = halus(nd, .42, .75) * .45
@@ -353,6 +357,19 @@ _LOGAM = {'dasar': 'logam', 'aus': .22}
 LOGAMAN = ('paint', 'olive', 'green', 'iron', 'black', 'rubber', 'chrome', 'brass', 'rust')
 BAWAAN = dict(paint=_LOGAM, olive=_LOGAM, green=_LOGAM, iron={'karat': .25}, leather={'butir': .003}, canvas={'benang': .0045}, oak={'skala': .6, 'kontras': .62}, wood={'skala': .6, 'kontras': .65}, planks={'skala': .55, 'kontras': .6})
 BAGIAN = [(r'lambung_bawah|^skeg', {'pola': 'cat', 'dasar': 'logam', 'aus': .3}), (r'kain|selimut|ransel|^tas$|perban|kasa|rumbai', {'pola': 'kain'}), (r'dinding_bak|ujung_bak|palang_|daun_jende|daun_kisi|pion|pensil', {'dasar': 'kayu', 'aus': .2}), (r'benang|jalan|jarum|pita|muka|meter|antena', {'pola': 'polos'})]
+# stok senjata & amunisi alutsista: di sumbernya hampir semua bagian berbahan 'paint'; bahan aslinya dibaca dari warna, kilap, dan nama bagian
+def gaya_senjata(k, nm, amunisi):
+    ada = lambda q: re.search(q, nm); c = k.w; s = float((c.max() - c.min()) / max(.02, c.max())); merah = c[0] > c[2] * 1.5 and c[0] > c[1] * 1.3; BAJA = {'pola': 'logam', 'logam': .66}; CAT = {'pola': 'cat', 'dasar': 'logam', 'aus': .3, 'belang': .3 if amunisi else .7}
+    if k.bahan == 'black': return {'pola': 'polos'} if ada('lubang|celah|alur|gelap|bintik|mulut|kasar|gerigi|lekuk|jendela|garis|knalpot|rambut|pantek|pita') else {'pola': 'kain'} if ada('lilit|tali|sabuk') else {**BAJA, 'logam': .5}
+    if k.bahan in ('oak', 'wood'): return {'skala': .55, 'kontras': .42}
+    if k.bahan != 'paint': return {}
+    if k.r >= .84: return {'pola': 'batu' if ada('batu') else 'tanah' if ada('tanah|gundukan') else 'kertas' if ada('^balok|^batang') else 'polimer' if ada('popor|kasar') else 'kain', 'gelap': 1}
+    if merah and ada('gagang|popor|lengan|parit|pegangan|mata$|kayu'): return {'pola': 'kayu', 'skala': .55, 'kontras': .42}
+    if ada('pita|garis|titik|tanda|sulur|kabel'): return {'pola': 'cat'}
+    if s < .16 and (k.m < .06 or k.r > .72): return {'pola': 'polimer'}
+    if s < .16: return CAT if amunisi and k.r >= .5 and k.m < .2 else {**BAJA, 'bersih': .7, 'logam': .75} if ada('bilah|^mata') else BAJA
+    return {'pola': 'polimer', 'gelap': .9} if not amunisi and ada('gagang|popor|pelindung|pipi|pegangan') else CAT
+
 UTUH = ('glass', 'skyglass', 'clearglass', 'water')   # kaca & lampu tidak dilukis: bahan aslinya dipertahankan
 
 # ---------------------------------------------------------------- panggang
@@ -399,6 +416,9 @@ def garap(kunci):
             md = o.modifiers.new('n', 'WEIGHTED_NORMAL'); md.keep_sharp = True; md.weight = 50; bpy.ops.object.modifier_apply(modifier='n')
     M = {o.name: o.data.materials[0] for o in obs}; lukis = [o for o in obs if M[o.name].name.split('.')[0] not in UTUH]
     allP = np.concatenate([np.array([o.matrix_world @ v.co for v in o.data.vertices], F32) for o in semua]); mn, mx = allP.min(0), allP.max(0); uk = float(O.get('uk') or np.clip(np.sort(mx - mn)[1] * 1.6, .12, 40))
+    SJ = re.search(r'kit-alut-(senjata|amunisi)', open(src).readline())
+    if SJ and not (os.environ.get('PX') or O.get('px')):   # benda genggam cukup 1024; bom, rudal, dan torpedo yang panjang butuh lembar lebih besar
+        L = sum(sum(p.area for p in o.data.polygons) * float(np.prod(np.abs(o.matrix_world.to_scale()))) ** (2 / 3) for o in lukis); t1 = math.sqrt(L / .6); px = 1024 if t1 / 1024 < .0022 else 1536 if t1 / 1536 < .0035 else 2048
     jam('uv')
     if BS and not (os.environ.get('PX') or O.get('px')):   # ukuran lembar menurut luas permukaan: sasaran 2 mm per texel (isi ruang 3,5 mm)
         L = sum(sum(p.area for p in o.data.polygons) * float(np.prod(np.abs(o.matrix_world.to_scale()))) ** (2 / 3) for o in lukis); t1 = math.sqrt(L / .55) / (.0035 if isi else .002); px = 1024 if t1 < 1150 else 1536 if t1 < 1700 else 2048
@@ -444,6 +464,7 @@ def garap(kunci):
         if BS:   # aset adegan: pola dalam ukuran nyata, sumbu bagian sendiri, tiap keping beda
             lo, ro, sk = o.matrix_world.decompose(); RR = np.array(ro.to_matrix(), F32); k.P = (k.Pw - np.array(lo, F32)) @ RR; k.N = k.Nw @ RR; e = np.abs(np.array(sk, F32)); k.mn, k.mx = k.mn * e, k.mx * e; k.acak = float(_nilai[(i * 37 + 5) & 4095]); k.uk = min(uk, O.get('pola_uk', 1.3))
             k.o = {**BAWAAN.get(k.bahan, {}), **next((v for q, v in BAGIAN if re.search(q, nm)), {}), **k.o}
+        if SJ: k.o = {**gaya_senjata(k, nm, SJ[1] == 'amunisi'), **k.o}
         w, r, l, t = POLA[k.o.get('pola') or BAHAN.get(k.bahan, 'polos')](k)
         if BS and k.bahan in ('paint', 'olive', 'green', 'iron', 'black', 'rubber', 'canvas', 'planks', 'chrome'): w, r, t = lumpur(k, w, r, t, mn[2], O.get('lumpur', .3 if isi else .8) * (.3 if o in wakil and 'rantai' not in nm else 1))
         w = w * (.60 + .40 * k.ao)[:, None] * (.97 + .05 * k.N[:, 2])[:, None]; Wf[m] = np.clip(w, 0, 1); Rf[m] = r; Lf[m] = l; Tf[m] = t
