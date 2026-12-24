@@ -9,6 +9,8 @@ Blender (modul bpy, GPL) hanya alat kerja: jangan di-commit. Pasang di venv di l
 Cara kerja: Blender membuka UV dan memanggang posisi, oklusi, tepi, normal; lukisannya dihitung di sini per titik 3D (jadi sambungan UV tidak terlihat).
 Pola dipilih dari nama bahan Sculta; pola khusus per bagian ditulis generator sebagai baris komentar di .forma:
   # lukis: {"px": 1024, "bagian": {"badan": {"pola": "anyam", …}}}
+Aset adegan (kendaraan, bangunan, medan): BESAR=1 atau "besar": true di baris itu. Pola lalu memakai ukuran nyata dalam meter, tiap keping
+beda sedikit, dan bagian bawah kena debu jalan. Bakar di 2048 px; di 512 px adukan bata dan celah papan melebar jadi salah.
 """
 import sys, os, json, struct, math, io, re
 import numpy as np
@@ -300,9 +302,45 @@ def p_seng(k):   # seng berlapis: kembang kristal abu + bercak karat di sudut
     d1, d2, idn = sel(k.P / .021, 227); nd = fbm(k.P * (9 / k.uk), 4, 229); g = derau(k.P * (90 / k.uk), 231); w = hexa('#a3adb2') * (.80 + .24 * idn)[:, None] * (.84 + .3 * nd)[:, None]; k.o = {**k.o, 'karat': k.o.get('karat', .3)}; m = halus(fbm(k.P * (15 / k.uk), 4, 233) + (1 - k.dekat) * .4, .66, .86); w = campur(w, hexa('#7f4d2b') * (.7 + .6 * g)[:, None], m * .75); w, t = usang(k, w, .6, np.array([.78, .81, .83], F32), .6); return w, np.clip(.36 + .22 * idn + .35 * m, .15, 1), .62 * (1 - .8 * m), -m * .0002
 def p_polos(k):
     nd = fbm(k.P * (10 / k.uk), 3, 171); w = k.w * (.95 + .1 * nd)[:, None]; w, _ = usang(k, w, .3, None, .4); return w, k.r + 0 * nd, k.m + 0 * nd, 0 * nd
+# ---- bahan medan & bangunan (aset perang): ukuran pola dalam meter nyata
+def p_papan(k):   # papan luar ruang: serat kayu + abu cuaca + retak memanjang
+    w, r, m, h = p_kayu(k); a, b, c = sumbu(k); nd = fbm(k.P * 3.1 + k.acak * 9, 4, 241); abu = halus(nd, .42, .75) * .45
+    w = campur(w, np.array([.50, .47, .42], F32) * (w.mean(1, keepdims=True) * 1.6 + .25), abu); rt = halus(derau(np.stack([a * 2.2 + k.acak * 7, b * fr(k, 120), c * fr(k, 120)], 1), 243), .80, .88) * halus(nd, .4, .6)
+    return campur(w, w * .32, rt * .8), np.clip(r + .1 * abu, 0, 1), m, h - rt * .0012
+def p_batu(k):
+    q = k.P + k.acak * 11; nd = fbm(q * 5, 5, 245); b = fbm(q * 28, 4, 247); d1, d2, idn = sel(q * 38, 249); w = k.w * (.70 + .55 * nd)[:, None] * (.82 + .32 * b)[:, None]
+    w = campur(w, w * np.array([1.12, 1.03, .88], F32), halus(b, .5, .75) * .6); pr = halus(derau(q * fr(k, 210), 251), .74, .86); w = campur(w, w * .55, pr * .6); lm = halus(fbm(q * 3.3, 4, 253) + (1 - k.dekat) * .25 + .12 * k.Nw[:, 2], .60, .80); w = campur(w, hexa('#6d7446') * (.6 + .7 * b)[:, None], lm * .45)
+    w, t = usang(k, w, .5, None, .75); return w, np.clip(k.r + 0 * nd, 0, 1), 0 * nd, (nd - .5) * .010 + (b - .5) * .006 - pr * .0012
+def p_bata(k):   # tembok bata bersusun; keping lepas (sisi terpanjang < 0,4 m) tanpa adukan
+    a, b = datar(k); q = k.P + k.acak * 5; n = fbm(q * 22, 4, 255); hl = derau(q * fr(k, 260), 257); kecil = (k.mx - k.mn).max() < .4; pj, tg = .235, .077
+    if kecil: g = 0 * a; ac = np.full(len(a), k.acak, F32)
+    else:
+        a2, b2 = a + (n - .5) * .006, b + (n - .5) * .005; br = np.floor(b2 / tg); u = a2 / pj + .5 * (br % 2); kl = np.floor(u); e = np.minimum(np.abs((u % 1) - np.round(u % 1)) * pj, np.abs((b2 / tg % 1) - np.round(b2 / tg % 1)) * tg); lb = max(.0050, .6 * k.tx); g = 1 - halus(e, lb * .8, lb * 1.4); ac = _nilai[_h(kl.astype(np.int32), br.astype(np.int32), br.astype(np.int32) * 0, 259)]
+    w = k.w * (.66 + .5 * ac)[:, None] * (.78 + .34 * n)[:, None] * (.9 + .2 * hl)[:, None]; w = campur(w, w * np.array([.62, .55, .56], F32), (ac > .84) * .7); w = campur(w, hexa('#a89a86') * (.70 + .5 * n)[:, None], g * .92); jl = halus(fbm(k.P * 1.7, 4, 261), .52, .74); w = campur(w, w * .45, jl * .5); w, t = usang(k, w, .4, None, .7)
+    return w, .9 + 0 * n, 0 * n, -g * .006 + (n - .5) * .003
+def p_plester(k):
+    q = k.P; nd = fbm(q * 1.9, 5, 263); n = fbm(q * 24, 4, 265); al = derau(np.stack([q[:, 0] * 9, q[:, 1] * 9, q[:, 2] * .8], 1), 267); rt = np.abs(fbm(q * 2.6, 4, 269) - .5) * 2; rk = (1 - halus(rt, .004, .018)) * halus(nd, .45, .6)
+    w = k.w * (.80 + .32 * nd)[:, None] * (.92 + .14 * n)[:, None]; w = campur(w, w * np.array([.62, .55, .46], F32), halus(al * .6 + (1 - nd) * .6, .55, .85) * .55); w = campur(w, w * .35, rk * .8); w, t = usang(k, w, .35, None, .75); return w, .92 + 0 * nd, 0 * nd, (n - .5) * .0025 - rk * .002
+def p_beton(k):   # bekas papan cetakan, pori, rembesan
+    a, b = datar(k); nd = fbm(k.P * 1.6, 5, 271); n = fbm(k.P * 20, 4, 273); l = np.abs((b / .22 % 1) - .5) * 2; tegak = np.abs(k.N[:, 2]) < .5; ln = halus(l, 1 - max(.05, 2.5 * k.tx / .22), 1) * tegak; pr = halus(derau(k.P * fr(k, 95), 275), .83, .90); al = derau(np.stack([k.P[:, 0] * 8, k.P[:, 1] * 8, k.P[:, 2] * .7], 1), 277)
+    w = k.w * (.76 + .34 * nd)[:, None] * (.88 + .22 * n)[:, None]; w = campur(w, w * .60, ln * .6); w = campur(w, w * .45, pr * .7); w = campur(w, w * np.array([.55, .48, .40], F32), halus(al * .7 + (1 - nd) * .5, .62, .88) * .6 * tegak); w, t = usang(k, w, .45, None, .75); return w, .9 + 0 * nd, 0 * nd, (n - .5) * .003 - ln * .003 - pr * .003
+def p_tanah(k):
+    nd = fbm(k.P * 1.7, 5, 279); n = fbm(k.P * 17, 4, 281); d1, d2, idn = sel(k.P * 19, 283); kr = (1 - halus(d1, .16, .30)) * (idn > .55); hl = derau(k.P * fr(k, 190), 285)
+    w = k.w * (.62 + .45 * nd)[:, None] * (.70 + .5 * n)[:, None] * (.86 + .28 * hl)[:, None]; w = campur(w, w * np.array([.55, .52, .50], F32), halus(nd, .5, .72) * .5); w = campur(w, hexa('#93866f') * (.6 + .7 * idn)[:, None], kr * .7); w, t = usang(k, w, .1, None, .6); return w, .97 + 0 * nd, 0 * nd, (n - .5) * .022 + kr * .010 + (hl - .5) * .003
+def p_karung(k):
+    t = _tenun(k, max(.0055, 3.2 * k.tx)); q = k.P + k.acak * 9; nd = fbm(q * 3.4, 4, 287); n = fbm(q * 22, 3, 289); w = k.w * (.70 + .44 * nd)[:, None] * (.72 + .34 * t)[:, None] * (.90 + .2 * n)[:, None] * (.90 + .2 * k.acak); w = campur(w, w * np.array([.60, .50, .40], F32), halus(nd, .50, .75) * .55); w, _ = usang(k, w, .35, None, .85); return w, .96 + 0 * nd, 0 * nd, t * .0012 + (n - .5) * .006
+def p_genteng(k):
+    q = k.P + k.acak * 9; nd = fbm(q * 4, 4, 291); n = fbm(q * 30, 4, 293); w = k.w * (.74 + .4 * nd)[:, None] * (.80 + .36 * n)[:, None] * (.90 + .24 * k.acak); w = campur(w, hexa('#4c4a38') * (.6 + .8 * n)[:, None], halus(nd + (1 - k.dekat) * .15, .56, .80) * .45); w, t = usang(k, w, .7, None, .55); return w, .88 + 0 * nd, 0 * nd, (n - .5) * .003
+def p_karat(k):
+    q = k.P + k.acak * 3; nd = fbm(q * 3.2, 5, 295); n = fbm(q * 26, 4, 297); hl = derau(q * fr(k, 240), 299); w = campur(hexa('#4a2a1c') + 0 * q, hexa('#a4562a') + 0 * q, halus(nd * .55 + n * .45, .34, .64)); w = campur(w, hexa('#c98246') + 0 * q, halus(n, .60, .78) * .6); w = w * (.6 + .4 * k.w / max(.05, k.w.max())) * (.80 + .36 * hl)[:, None]; w, t = usang(k, w, .3, None, .7); return w, .92 - .1 * nd, .12 * (1 - n), (n - .5) * .004 + (hl - .5) * .0008
+def p_rumput(k):
+    nd = fbm(k.P * 9 + k.acak * 5, 3, 301); z = (k.P[:, 2] - k.mn[2]) / max(1e-6, (k.mx - k.mn)[2]); n = derau(np.stack([k.P[:, 0] * 160, k.P[:, 1] * 160, k.P[:, 2] * 14], 1), 303); w = k.w * (.55 + .60 * z)[:, None] * (.75 + .45 * n)[:, None]; w = campur(w, hexa('#b5a05a') + 0 * w, halus(nd, .5, .8) * .4); return np.clip(w, 0, 1), .9 + 0 * nd, 0 * nd, n * .0008
+def lumpur(k, w, r, h, dasar_z, kuat):   # debu jalan di bagian bawah + debu tipis di permukaan atas
+    n = fbm(k.Pw * 7, 4, 305); n2 = fbm(k.Pw * 30, 3, 307); z = k.Pw[:, 2] - dasar_z; m = np.clip((1 - halus(z + (n - .5) * .7, .05, .85)) * (.35 + .9 * n2) * kuat + halus(k.Nw[:, 2], .6, 1) * halus(n, .45, .8) * .28 * kuat, 0, .85); return campur(w, hexa('#8d7655') * (.65 + .6 * n2)[:, None], m), np.clip(r + .25 * m, 0, 1), h + m * .0006 * n2
+
 POLA = {n[2:]: f for n, f in globals().items() if n.startswith('p_')}
-BAHAN = dict(oak='kayu', wood='kayu', oak2='kayu', iron='logam', chrome='logam', zinc='logam', steel='logam', brass='kuning', paint='cat', olive='cat', green='cat', black='cat', trim='cat', leather='kulit', paper='kertas', canvas='kain', felt='kain', velvet='beludru', rope='tali', rubber='karet')
-UTUH = ('glass', 'skyglass')   # kaca & lampu tidak dilukis: bahan aslinya dipertahankan
+BAHAN = dict(oak='kayu', wood='kayu', oak2='kayu', iron='logam', chrome='logam', zinc='logam', steel='logam', brass='kuning', paint='cat', olive='cat', green='cat', black='cat', trim='cat', leather='kulit', paper='kertas', canvas='kain', felt='kain', velvet='beludru', rope='tali', rubber='karet', planks='papan', stone='batu', brick='bata', plaster='plester', concrete='beton', soil='tanah', sack='karung', tiles='genteng', rust='karat', grass='rumput')
+UTUH = ('glass', 'skyglass', 'clearglass', 'water')   # kaca & lampu tidak dilukis: bahan aslinya dipertahankan
 
 # ---------------------------------------------------------------- panggang
 def gambar(nama, px):
@@ -346,8 +384,8 @@ def garap(kunci):
     lk(geo.outputs['Position'], em.inputs[0]); bakar('pos', sampel=1)
     lk(geo.outputs['Normal'], em.inputs[0]); bakar('nor', sampel=1)
     at = N('Attribute'); at.attribute_name = 'bagian'; lk(at.outputs['Fac'], em.inputs[0]); bakar('id', sampel=1)
-    a1, a2, bv, vm, cb = N('AmbientOcclusion'), N('AmbientOcclusion'), N('Bevel'), N('VectorMath'), N('CombineXYZ'); a1.samples = a2.samples = 4; a1.inputs['Distance'].default_value = uk * .35; a2.inputs['Distance'].default_value = uk * .035
-    rb = O.get('tumpul', .0045) * uk; bv.inputs['Radius'].default_value = rb; bv.samples = 4; vm.operation = 'DOT_PRODUCT'; lk(bv.outputs[0], vm.inputs[0]); lk(geo.outputs['Normal'], vm.inputs[1]); lk(a1.outputs['AO'], cb.inputs[0]); lk(a2.outputs['AO'], cb.inputs[1]); lk(vm.outputs['Value'], cb.inputs[2]); lk(cb.outputs[0], em.inputs[0]); bakar('ao', sampel=int(os.environ.get('SAMPEL', 12)))
+    a1, a2, bv, vm, cb = N('AmbientOcclusion'), N('AmbientOcclusion'), N('Bevel'), N('VectorMath'), N('CombineXYZ'); a1.samples = a2.samples = 4; ua = min(uk, 1.6) if (O.get('besar') or os.environ.get('BESAR')) else uk; a1.inputs['Distance'].default_value = ua * .35; a2.inputs['Distance'].default_value = ua * .035
+    rb = O.get('tumpul', .0045) * ua; bv.inputs['Radius'].default_value = rb; bv.samples = 4; vm.operation = 'DOT_PRODUCT'; lk(bv.outputs[0], vm.inputs[0]); lk(geo.outputs['Normal'], vm.inputs[1]); lk(a1.outputs['AO'], cb.inputs[0]); lk(a2.outputs['AO'], cb.inputs[1]); lk(vm.outputs['Value'], cb.inputs[2]); lk(cb.outputs[0], em.inputs[0]); bakar('ao', sampel=int(os.environ.get('SAMPEL', 12)))
     df = N('BsdfDiffuse'); bv2 = N('Bevel'); bv2.samples = 4; bv2.inputs['Radius'].default_value = rb * .6; lk(bv2.outputs[0], df.inputs['Normal']); lk(df.outputs[0], out.inputs[0]); bakar('nt', 'NORMAL', 8)
     bpy.data.objects.remove(G)
     # --- lukis
@@ -360,7 +398,12 @@ def garap(kunci):
         nm = dasar(o.name); mat = M[o.name]; bs = next(n for n in mat.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'); k = K(); k.P = H['pos'][m][:, :3]; k.N = H['nor'][m][:, :3]; k.ao = ao[m]; k.dekat = dk[m]; k.tepi = np.clip(halus(te[m], .012, .16) * halus(k.dekat, .45, .8), 0, 1)
         c = np.array(bs.inputs['Base Color'].default_value[:3], F32); k.w = np.where(c <= .0031308, c * 12.92, 1.055 * np.maximum(c, 1e-6) ** (1 / 2.4) - .055).astype(F32); k.r = bs.inputs['Roughness'].default_value; k.m = bs.inputs['Metallic'].default_value; k.uk = uk
         k.tx = tx0; k.o = LB.get(nm, {}); vv = np.array([v.co for v in o.data.vertices], F32); k.mn, k.mx = vv.min(0), vv.max(0); k.bahan = mat.name.split('.')[0]
+        k.Pw, k.Nw, k.acak = k.P, k.N, 0.
+        if O.get('besar') or os.environ.get('BESAR'):   # aset adegan: pola dalam ukuran nyata, sumbu bagian sendiri, tiap keping beda
+            lo, ro, sk = o.matrix_world.decompose(); RR = np.array(ro.to_matrix(), F32); k.P = (k.Pw - np.array(lo, F32)) @ RR; k.N = k.Nw @ RR; e = np.abs(np.array(sk, F32)); k.mn, k.mx = k.mn * e, k.mx * e; k.acak = float(_nilai[(i * 37 + 5) & 4095]); k.uk = min(uk, O.get('pola_uk', 1.3))
+            k.o = {**({'dasar': 'logam', 'aus': .22} if k.bahan in ('paint', 'olive', 'green') else {'karat': .25} if k.bahan == 'iron' else {}), **k.o}
         w, r, l, t = POLA[k.o.get('pola') or BAHAN.get(k.bahan, 'polos')](k)
+        if (O.get('besar') or os.environ.get('BESAR')) and k.bahan in ('paint', 'olive', 'green', 'iron', 'black', 'rubber', 'canvas', 'planks', 'chrome'): w, r, t = lumpur(k, w, r, t, mn[2], O.get('lumpur', .8))
         w = w * (.60 + .40 * k.ao)[:, None] * (.97 + .05 * k.N[:, 2])[:, None]; W[m] = np.clip(w, 0, 1); R[m] = r; L[m] = l; T[m] = t
     nml = _normal(T, H['pos'][..., :3], ID, H['nt'][..., :3], O.get('timbul', 1)); W, R, L, AO, nml = [_lebar(x, ada) for x in (W, R, L, ao, nml)]
     g8 = lambda a: (np.clip(a, 0, 1) * 255 + .5).astype(np.uint8)[::-1]; orm = np.stack([AO, R, L], -1)
