@@ -37,7 +37,12 @@ export class Sub extends Rakit {
     return this;
   }
   // titik orang dalam koordinat Sculta → engine
-  duduk(x, y, z, ry, siapa, opsi) { (this.D.titik.duduk ||= []).push([+f(x), +f(z), +f(-y), ry, siapa, ...(opsi ? [opsi] : [])]); }
+kulit(nama, luar, lubang, buka, bahan, awalan = '') {                         // sama dengan Rakit.kulit, memakai nama acuan unik
+    const t = this.temp(`k${this.isi.length}`, [luar, ...lubang.map(b => `cut(${b})`)].join(' | '));
+    Object.entries(buka).forEach(([id, w]) => this.add(`r_${id}_${nama}`, `${t} | intersect(${w})`, bahan));
+    this.add(awalan + nama, [t, ...Object.values(buka).map(w => `cut(${w})`)].join(' | '), bahan);
+  }
+    duduk(x, y, z, ry, siapa, opsi) { (this.D.titik.duduk ||= []).push([+f(x), +f(z), +f(-y), ry, siapa, ...(opsi ? [opsi] : [])]); }
   berdiri(x, y, z, ry, siapa) { (this.D.titik.berdiri ||= []).push([+f(x), +f(z), +f(-y), ry, siapa]); }
   /** daftarkan part gerak: poros titik Sculta, sumbu, batas, induk */
   part(id, [x, y, z], sumbu, a, b, induk) { this.D.poros[id] = [+f(x), +f(z), +f(-y)]; if (sumbu) this.D.gerak[id] = [sumbu, a, b]; if (induk) this.D.anak[id] = induk; }
@@ -59,9 +64,9 @@ export function pendaftar() {
 
 /* ---------- warna cat ---------- */
 export const W = {
-  zaitun: ['#747a4c', '#5e653e'], zaitunTua: ['#666c49', '#525839'], hijauTimur: ['#6c8049', '#57693a'], hijauTimur2: ['#677c5b', '#53674a'], hijauNato: ['#66744f', '#515d3e'],
-  kuningTua: ['#b09a62', '#958150'], abuLapangan: ['#7b827a', '#656b63'], abuHijau: ['#828a70', '#6b725a'], abuBiru: ['#879aa3', '#6f808a'], khaki: ['#988c5e', '#7f744d'], perunggu: ['#637255', '#4f5c43'],
-  pasir: ['#bba677', '#a08c65'], hijauKini: ['#6e7a5a', '#586347'], abuKini: ['#8a918b', '#717873'], hijauTiongkok: ['#6f8050', '#5a6942'],
+  zaitun: ['#76774f', '#606240'], zaitunTua: ['#666c49', '#525839'], hijauTimur: ['#6d7850', '#58623f'], hijauTimur2: ['#6a7760', '#56624d'], hijauNato: ['#747d61', '#5d664c'],
+  kuningTua: ['#b09a62', '#958150'], abuLapangan: ['#7b827a', '#656b63'], abuHijau: ['#828a70', '#6b725a'], abuBiru: ['#879aa3', '#6f808a'], khaki: ['#988c5e', '#7f744d'], perunggu: ['#6a725b', '#555c48'],
+  pasir: ['#bba677', '#a08c65'], hijauKini: ['#7c8169', '#646a54'], abuKini: ['#8a918b', '#717873'], hijauTiongkok: ['#717a55', '#5b6344'],
 };
 export const cat = (n, r = .72) => (W[n] || n).map(h => CAT(h, r));
 export const KUNINGAN = M('brass', hex('#b8934c'), .35, .8);

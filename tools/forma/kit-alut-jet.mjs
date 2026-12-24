@@ -12,7 +12,7 @@
 //   r_kemudi (kemudil/kemudir bila sirip dua) · r_sayapl/r_sayapr (sayap ayun) · r_kakid, r_kakil, r_kakir = kaki roda depan/kiri/kanan ('lepas' = disembunyikan saat terbang)
 //   r_rudal<n>l/r, r_bom<n>…, r_tangki<n>…, r_roket<n>… = muatan gantung, tiap butir bisa dilepas/diluncurkan sendiri oleh adegan.
 import { Rakit, penampang, loftY, loftX, bubutY, kakiRoda, kotak, silinder, pipa, bola, prismaZ, deret, DUA, CAT, HITAM, BENING, KROM, LAMPU, LAMPU_MERAH, M, hex, f, pts2, tulis } from './alat-perang.mjs';
-export { DUA, CAT, HITAM, BENING, KROM, LAMPU, LAMPU_MERAH, M, hex, kotak, silinder, pipa, bola, bubutY, loftX, loftY, prismaZ, penampang, tulis, f, pts2, deret };
+export { kakiRoda, DUA, CAT, HITAM, BENING, KROM, LAMPU, LAMPU_MERAH, M, hex, kotak, silinder, pipa, bola, bubutY, loftX, loftY, prismaZ, penampang, tulis, f, pts2, deret };
 export const ASET = {}, DATA = {};
 
 /* ============================================================ 1. KULIT BADAN ============================================================ */
@@ -90,9 +90,9 @@ export class Kulit {
   /** garis panel melingkar (cincin tipis sedikit menonjol) */
   cincin(s, w = .02, g = .004) { const r = this.baris(s); return loftY([[s - w / 2, this.titik(r, g)], [s + w / 2, this.titik(r, g)]]); }
   /** pelat penutup tipis di kulit: u0..u1 = pecahan keliling dari pinggang (0) ke pinggang seberang (1); negatif = sisi bawah */
-  pelat(u0, u1, a, b, g = .004) {
-    const di = (p, u) => { const N = p.length, v = u >= 0 ? u * this.kiri : u * (N - this.kiri), i = Math.floor(v), t = v - i, A = p[((i % N) + N) % N], B = p[(((i + 1) % N) + N) % N]; return [A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t]; };
-    return loftY([a, (a + b) / 2, b].map(s => { const r = this.baris(s), L = this.titik(r, g), D = this.titik(r, -.03), U = deret(u0, u1, 4); return [s, [...U.map(u => di(D, u)).reverse(), ...U.map(u => di(L, u))]]; }));
+  pelat(u0, u1, a, b, g = .006) {
+    const N = this.titik(this.baris(a)).length, ix = u => Math.round(u >= 0 ? u * this.kiri : u * (N - this.kiri)), i0 = ix(u0), i1 = Math.max(ix(u1), i0 + 1), I = Array.from({ length: i1 - i0 + 1 }, (_, i) => (((i0 + i) % N) + N) % N);
+    return loftY(this.potong(a, b).map(r => { const L = this.titik(r, g), D = this.titik(r, -.03); return [r[0], [...I.map(i => D[i]).reverse(), ...I.map(i => L[i])]]; }));
   }
   /** garis panel memanjang di titik keliling ke-i (boleh pecahan) */
   garis(i, a, b, w = .018, g = .004) {
@@ -258,12 +258,14 @@ const acak = benih => { let a = benih * 7919 + 13; return () => { a |= 0; a = (a
 const didalam = (P, x, y) => { let d = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) if (P[i][1] > y !== P[j][1] > y && x < ((P[j][0] - P[i][0]) * (y - P[i][1])) / (P[j][1] - P[i][1]) + P[i][0]) d = !d; return d; };
 const KANVAS_K = M('canvas', hex('#5f5d46'), .95), KACA_L = M('glass', hex('#2f4a45'), .2), LOGAM = CAT('#8f8b84', .42, .55), NOSEL = CAT('#4b4a48', .45, .5);
 
+/** material seri menaikkan saturasi; warna kulit dilembutkan supaya kamuflase tidak mencolok */
+const lembut = (h, k = .62, t = 1.06) => { const c = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), m = (c[0] + c[1] + c[2]) / 3; return '#' + c.map(v => Math.min(255, Math.round((m + (v - m) * k) * t)).toString(16).padStart(2, '0')).join(''); };
 const gelapkan = (h, k) => '#' + [1, 3, 5].map(i => Math.round(parseInt(h.slice(i, i + 2), 16) * k).toString(16).padStart(2, '0')).join('');
 export class Jet {
   constructor(kunci, S) {
     this.k = kunci; this.S = S; this.K = new Rakit(kunci);
     this.poros = {}; this.gerak = {}; this.titik = { duduk: [] }; this.anak = {}; this.no = {};
-    const w = S.cat, [rr, mm] = w.kilap || [.62, .12];
+    const w = Object.fromEntries(Object.entries(S.cat).map(([k, v]) => [k, typeof v === 'string' && ['atas', 'bawah', 'sirip', 'tepi', 'bingkai'].includes(k) ? lembut(v) : v])), [rr, mm] = w.kilap || [.62, .12];
     this.B = { atas: CAT(w.atas, rr, mm), bawah: CAT(w.bawah || w.atas, rr, mm), radom: CAT(w.radom || '#3b3f43', .6), sirip: CAT(w.sirip || w.atas, rr, mm), garis: CAT(w.garis || '#5a6167', .7), tepi: CAT(w.tepi || w.atas, rr, mm), pelat: CAT(gelapkan(w.atas, .9), rr, mm), logam: LOGAM, hitam: HITAM, gelap: CAT('#2f3236', .6), kaki: CAT(w.kaki || '#d6d8d4', .5, .2), bingkai: CAT(w.bingkai || w.atas, rr, mm) };
     this.bd = new Kulit(S.badan, { seg: S.seg || 28, n: S.n || 3, sudut: S.sudut || 0 });
     this.L = S.panjang || this.bd.a1;
@@ -282,7 +284,7 @@ export class Jet {
       const Z = [], X = [], n = c.n?.[j] ?? 7, u = c.r?.[j] ?? 1.5;
       for (let i = 0; i < n; i++) Z.push(gumpal((((i * (j ? .382 : .618) + .13 + j * .3 + r() * .1) % 1) * 2 - 1) * lb * .85, Lp * (.04 + (.92 * (i + .5)) / n) + (r() - .5) * .8, u * (.8 + r() * .8), u * (.6 + r() * .6)));
       const zt = this.S.tinggi || 5; X.push(gumpal(Lp * (.72 + .12 * j), zt * (.5 + .22 * j), u * .75, zt * .1), gumpal(Lp * (.93 - .1 * j), zt * (.8 - .22 * j), u * .8, zt * .1));
-      return { bahan: CAT(w, ...(this.S.cat.kilap || [.62, .12])), Z, X };
+      return { bahan: CAT(lembut(w), ...(this.S.cat.kilap || [.62, .12])), Z, X };
     });
     this.kamo.forEach((m, j) => {
       m.adaZ = m.adaX = 0;
@@ -294,7 +296,9 @@ this.K.temp('kz' + j, m.Z.map((p, i) => (i ? ` | add(${prismaZ(p, -2, 9.03 + i *
   kulit(nama, bentuk, bahan, contoh, arah = 'Z') {
     const K = this.K; bahan = this.warna(bahan);
     if (!this.kamo || !contoh || (bahan !== this.B.atas && bahan !== this.B.sirip)) return K.add(nama, bentuk, bahan);
-    const kena = this.kamo.map((m, j) => contoh.filter(([x, s, z]) => m[arah].some(p => (arah === 'Z' ? didalam(p, x, s) : didalam(p, s, z)))).length), a = arah === 'Z' ? '_kz' : '_kx';
+    const a = arah === 'Z' ? '_kz' : '_kx', kena = this.kamo.map(() => 0);
+    contoh.forEach(([x, s, z]) => { for (let j = kena.length - 1; j >= 0; j--) if (this.kamo[j][arah].some(p => (arah === 'Z' ? didalam(p, x, s) : didalam(p, s, z)))) { kena[j]++; break; } });
+    kena.forEach((v, j) => { if (v < 2) kena[j] = 0; });   // sentuhan sangat tipis diabaikan
     if (!kena.some(Boolean)) return K.add(nama, bentuk, bahan);
     const t = 'd_' + nama; K.temp(t, bentuk);
     let sisa = '_' + t;
@@ -321,11 +325,13 @@ this.K.temp('kz' + j, m.Z.map((p, i) => (i ? ` | add(${prismaZ(p, -2, 9.03 + i *
       this.kulit(nm + '_a', bd.loft(s0, s1, 'atas', k) + lubang(s0, s1, 99), w, this.contohKulit(bd, s0, s1));
       K.add(nm + '_b', bd.loft(s0, s1, 'bawah', k) + lubang(s0, s1, zp), this.B.bawah);
     });
-    (S.panel || deret(bd.a0 + (bd.a1 - bd.a0) * .1, bd.a1 - .6, 8)).forEach((s, i) => { if (!(this.lubang || []).some(q => s > q.s0 - .05 && s < q.s1 + .05)) K.add('panel' + i, bd.cincin(s), this.B.garis); });
+const gabung = L => L.map((q, i) => (i ? `add(${q})` : q)).join(' | ');
+    const CC = (S.panel || deret(bd.a0 + (bd.a1 - bd.a0) * .1, bd.a1 - .6, 8)).filter(s => !(this.lubang || []).some(q => s > q.s0 - .05 && s < q.s1 + .05));
+    if (CC.length) K.add('panel', gabung(CC.map(s => bd.cincin(s))), this.B.garis);
     // pelat servis di sisi badan (nada sedikit lebih gelap) supaya kulit tidak polos
     const k0 = [].concat(S.kanopi || [])[0], sK = k0 ? k0.st[0][0] : 2, sB = k0 ? k0.st.at(-1)[0] : 4, sR = ruas[0][1] === 'radom' ? ruas[0][0] : bd.a0 + .4;
-    const PL = S.pelat || (bd.poli ? [] : [[.03, .17, sR + .12, Math.min(sR + .75, sK + .4)], [-.22, -.05, sK + .1, sK + .8], [.05, .2, sB - .9, sB - .35], [.12, .3, sB + .5, sB + 1.3], [-.2, .0, bd.a1 - 2.6, bd.a1 - 1.9], [.1, .32, bd.a1 - 1.75, bd.a1 - 1.1]]);
-    PL.forEach(([u0, u1, a, b], n) => DUA.forEach(([sd, m]) => K.add(`pelat${n}${m}`, sd > 0 ? bd.pelat(u0, u1, a, b) : u0 >= 0 ? bd.pelat(1 - u1, 1 - u0, a, b) : bd.pelat(-1 - u1, -1 - u0, a, b), this.B.pelat)));
+    const PL = S.pelat || (bd.poli || this.kamo ? [] : [[.03, .17, sR + .12, Math.min(sR + .75, sK + .4)], [-.22, -.05, sK + .1, sK + .8], [.05, .2, sB - .9, sB - .35], [.12, .3, sB + .5, sB + 1.3], [-.2, .0, bd.a1 - 2.6, bd.a1 - 1.9], [.1, .32, bd.a1 - 1.75, bd.a1 - 1.1]]);
+    if (PL.length) K.add('pelat', gabung(PL.flatMap(([u0, u1, a, b]) => [bd.pelat(u0, u1, a, b), u0 >= 0 ? bd.pelat(1 - u1, 1 - u0, a, b) : bd.pelat(-1 - u1, -1 - u0, a, b)])), this.B.pelat);
     (S.garis || []).forEach(([i, s0, s1], n) => [i, bd.kiri - i].forEach((j, m) => K.add(`grs${n}${m}`, bd.garis(j, s0, s1), this.B.garis)));
   }
   /* --- gelondong tambahan: nasel mesin, punuk, batang ekor, … --- */
@@ -351,9 +357,9 @@ this.K.temp('kz' + j, m.Z.map((p, i) => (i ? ` | add(${prismaZ(p, -2, 9.03 + i *
       const [rx, rz] = q.miring || [0, 0], iris = rx || rz ? ` | cut(${kotak(5, 3, 5, 0, -1.5, 0)} | rot(${rx},0,${sd * rz}) | move(${f(cx)},${f(s0 + (q.geser || .3))},${f(cz)}))` : '';
       const dua = q.dua && this.S.cat.bawah;
       if (dua) {
-        this.kulit(id + '_a', kl.loft(s0, kl.a1, 'atas', q.belah || 0) + iris + ` | cut(${rongga})`, q.warna || 'atas', this.contohKulit(kl, s0, kl.a1));
+        this.kulit(id + '_a', kl.loft(s0, kl.a1, 'atas', q.belah || 0) + iris + ` | cut(${rongga})`, q.warna || 'atas', this.contohKulit(kl, s0 + (q.geser || 0) + .5, kl.a1));
         K.add(id + '_b', kl.loft(s0, kl.a1, 'bawah', q.belah || 0) + iris + ` | cut(${rongga})`, this.B.bawah);
-      } else this.kulit(id, kl.loft() + iris + ` | cut(${rongga})`, q.warna || 'atas', this.contohKulit(kl, s0, kl.a1));
+      } else this.kulit(id, kl.loft() + iris + ` | cut(${rongga})`, q.warna || 'atas', this.contohKulit(kl, s0 + (q.geser || 0) + .5, kl.a1));
       const rd = kl.baris(s0 + dl - .02); K.add(id + '_dalam', loftY([[s0 + dl - .03, kl.titik(rd, -t + .004)], [s0 + dl + .02, kl.titik(rd, -t + .004)]]), HITAM);
       (q.panel || []).forEach((s, i) => K.add(`${id}_p${i}`, kl.cincin(s), this.B.garis));
       if (q.sekat) { const [x, s, p, z, h, m = 0] = q.sekat; K.add(id + '_sekat', `extrude2d(${pts2([[s + m, z - h / 2], [s + p, z - h / 2], [s + p, z + h / 2], [s, z + h / 2]])}, z0=-.014, z1=.014) | rot(90,0,90) | move(${f(sd * x)},0,0)`, this.B.atas); }
@@ -406,7 +412,7 @@ this.K.temp('kz' + j, m.Z.map((p, i) => (i ? ` | add(${prismaZ(p, -2, 9.03 + i *
         const m = diSayap(st, (Math.max(x0, xa) + x1) / 2); this.poros[idp + n] = [sd * m[0], m[1] + m[2] * fe(m), m[3]]; this.gerak[idp + n] = ['x', -.35, .35];
       } else pasang(id, xa, xb, d0, satu, w);
       if (q.utuh) { const m = diSayap(st, xa + (xb - xa) * .25); this.poros[q.part + n] = [sd * xa, q.sPoros ?? m[1] + m[2] * .45, m[3]]; this.gerak[q.part + n] = ['x', -(q.maks || .3), q.maks || .3]; }
-      if (q.ayun) { const [x, s, sudut] = q.ayun; this.poros[id + n] = [sd * x, s, diSayap(st, x)[3]]; this.gerak[id + n] = ['y', 0, sd * -sudut]; }
+      if (q.ayun) { const [x, s, sudut] = q.ayun; this.poros[id + n] = [sd * x, s, diSayap(st, x)[3]]; this.gerak[id + n] = ['y', 0, sd * sudut]; }
       const sp = xb - xa, x = u => xa + sp * u, G = q.garis ?? (id === 'sayap' ? [[x(.18), .77, x(.6), .77], [x(.62), .77, x(.93), .77], [x(.22), .1, x(.95), .1]] : []);
       G.forEach(([a, b, c, d], i) => K.add(`${aw}${id}_garis${n}${i}`, garisSayap(sd, st, a, b, c, d), this.B.garis));
       if (id === 'sayap' && q.rusuk !== 0) (q.rusuk || [x(.61)]).forEach((a, i) => { const r = diSayap(st, a); K.add(`${aw}rusuk${n}${i}`, loftX([[sd * a - .01, prof([r[0], r[1], r[2], r[3], r[4] + .012], .12, .98, 'semua')], [sd * a + .01, prof([r[0], r[1], r[2], r[3], r[4] + .012], .12, .98, 'semua')]]), this.B.garis); });
@@ -471,13 +477,13 @@ this.K.temp('kz' + j, m.Z.map((p, i) => (i ? ` | add(${prismaZ(p, -2, 9.03 + i *
     const denah = [...T.map(([x, s]) => [x, s]), ...T.map(([x, s]) => [-x, s]).reverse()];
     K.temp('bak' + (no || ''), prismaZ(denah, lantai, Math.max(...R.map(r => r[2] + r[3])) + .5));
     (this.lubang ||= []).push({ n: '_bak' + (no || ''), s0: T[0][1], s1: T.at(-1)[1], z0: lantai });
-    this.isiKokpit(kr.map(([s], i) => ({ s, z: Math.max(jok[i], lantai + .16), lb: di(s)[1], pan: di(Math.max(s - .8, a0 + .1)), bbr: di(s)[3], muka: Math.max(s - .8, a0 + .14) })), lantai, denah, q, no || 0);
+    this.isiKokpit(kr.map(([s, , x = 0], i) => ({ s, x, z: Math.max(jok[i], lantai + .16), lb: x ? di(s)[1] / 2 : di(s)[1], pan: di(Math.max(s - .8, a0 + .1)), bbr: di(s)[3], muka: Math.max(s - .8, a0 + .14) })), lantai, denah, q, no || 0);
   }
   /* --- isi kokpit: kursi lontar, panel, tameng silau, tongkat, tuas gas, konsol, teropong bidik --- */
   isiKokpit(D, lantai, denah, q, no) {
     const { K } = this, S = this.S, era = q.era || S.era || 'jarum', nn = no || '';
     K.add('kokpit_lantai' + nn, prismaZ(denah.map(([x, s]) => [x * .985, s]), lantai - .004, lantai + .025), HITAM);
-    const T = D.map(d => [0, d.s, d.z]), kc = Math.min(1, (D[0].lb - .05) / .3);
+    const T = D.map(d => [d.x, d.s, d.z]), kc = Math.min(1, (D[0].lb - .05) / .3);
     const lk = .42 * kc;
     K.ulang('kursi_rangka' + nn, `${kotak(lk + .05, .1, .92, 0, .25, .3, 0, [-15, 0, 0])}`, T, CAT('#33363a', .6));
     K.ulang('kursi_bak' + nn, kotak(lk + .04, .46, .16, 0, .0, -.14, .03), T, CAT('#3d4145', .6));
@@ -490,23 +496,25 @@ this.K.temp('kz' + j, m.Z.map((p, i) => (i ? ` | add(${prismaZ(p, -2, 9.03 + i *
     const kanan = S.tongkat === 'kanan';
     K.ulang('tongkat' + nn, `${pipa(kanan ? [[.2, -.2, -.02], [.2, -.22, .1]] : [[0, -.36, lantai - D[0].z], [0, -.34, -.02], [0, -.3, .13]], .014)}`, T, HITAM);
     K.ulang('tongkat_genggam' + nn, kotak(.036, .04, .11, kanan ? .2 : 0, kanan ? -.22 : -.3, .16, .01, [12, 0, 0]), T, HITAM);
+    const damping = D.length > 1 && D[0].x !== 0;
     D.forEach((d, i) => {
-      const xi = Math.min(d.lb - .1, .44), tz = d.bbr - .06 - lantai, no2 = nn + (i ? 'b' : '');
-      if (tz > .15) DUA.forEach(([sd, n]) => K.add(`konsol${n}${no2}`, kotak(.13, .8, Math.min(tz, .4), sd * xi, d.s - .22, d.bbr - .06 - Math.min(tz, .4) / 2), CAT('#4b5054')));
-      K.add('tuasgas' + no2, kotak(.05, .07, .09, -(xi - .03), d.s - .3, d.bbr + .0, .01, [-15, 0, 0]), HITAM);
+      const xi = Math.min((damping ? d.lb * 2 : d.lb) - .1, damping ? 2 : .44), tz = d.bbr - .06 - lantai, no2 = nn + (i ? 'b' : ''), xp = d.x;
+      if (tz > .15 && !(damping && i)) DUA.forEach(([sd, n]) => K.add(`konsol${n}${no2}`, kotak(.13, .8, Math.min(tz, .4), sd * xi, d.s - .22, d.bbr - .06 - Math.min(tz, .4) / 2), CAT('#4b5054')));
+      if (damping && !i) K.add('konsol_tengah' + no2, kotak(.14, .8, .3, 0, d.s - .25, d.z - .02), CAT('#4b5054'));
+      K.add('tuasgas' + no2, kotak(.05, .07, .09, damping ? (i ? .05 : -(xi - .03)) : -(xi - .03), d.s - .3, damping && i ? d.z + .16 : d.bbr, .01, [-15, 0, 0]), HITAM);
       // panel + tameng silau
-      const lp = Math.min(d.pan[1] * 1.55, .78), zp = d.pan[3] - .02, tg = Math.min(.36, zp + .1 - lantai);
-      K.add('panel_alat' + no2, kotak(lp, .06, tg, 0, d.muka, zp + .08 - tg / 2, .015), CAT('#2c2f32'));
-      K.add('tameng' + no2, kotak(lp * .96, .26, .05, 0, d.muka - .06, zp + .1, .02, [8, 0, 0]), HITAM);
-      if (era === 'layar') K.ulang('layar' + no2, kotak(.145, .012, .145), (lp > .5 ? [[-.19, -.06], [0, -.12], [.19, -.06]] : [[-.1, -.07], [.1, -.07]]).map(([x, z]) => [x, d.muka + .034, zp + z]), KACA_L);
-      else if (era === 'lebar') K.add('layar' + no2, kotak(lp * .86, .012, .2, 0, d.muka + .034, zp - .05), KACA_L);
+      const lp = Math.min(d.pan[1] * (damping ? .82 : 1.55), .78), zp = d.pan[3] - .02, tg = Math.min(.36, zp + .1 - lantai);
+      K.add('panel_alat' + no2, kotak(lp, .06, tg, xp, d.muka, zp + .08 - tg / 2, .015), CAT('#2c2f32'));
+      K.add('tameng' + no2, kotak(lp * .96, .26, .05, xp, d.muka - .06, zp + .1, .02, [8, 0, 0]), HITAM);
+      if (era === 'layar') K.ulang('layar' + no2, kotak(.145, .012, .145), (lp > .5 ? [[-.19, -.06], [0, -.12], [.19, -.06]] : [[-.1, -.07], [.1, -.07]]).map(([x, z]) => [xp + x, d.muka + .034, zp + z]), KACA_L);
+      else if (era === 'lebar') K.add('layar' + no2, kotak(lp * .86, .012, .2, xp, d.muka + .034, zp - .05), KACA_L);
       else {
-        const tt = [[-.18, .0], [-.06, .0], [.06, .0], [.18, .0], [-.12, -.12], [0, -.12], [.12, -.12]].filter(([x]) => Math.abs(x) < lp / 2 - .04).map(([x, z]) => [x, d.muka + .036, zp + z]);
+        const tt = [[-.18, .0], [-.06, .0], [.06, .0], [.18, .0], [-.12, -.12], [0, -.12], [.12, -.12]].filter(([x]) => Math.abs(x) < lp / 2 - .04).map(([x, z]) => [xp + x, d.muka + .036, zp + z]);
         K.ulang('jarum' + no2, silinder(.044, .014, 0, 0, 0, 'y', 12), tt, CAT('#c9cbc2'));
         K.ulang('jarum_muka' + no2, silinder(.036, .02, 0, 0, 0, 'y', 12), tt, HITAM);
       }
-      if (i === 0 && q.hud !== 0) { K.add('bidik' + no2, kotak(.1, .12, .06, 0, d.muka - .05, zp + .15, .01), HITAM); K.add('hud' + no2, kotak(era === 'jarum' ? .09 : .17, .01, .14, 0, d.muka - .06, zp + .25, 0, [-28, 0, 0]), BENING); }
-      this.titik.duduk.push([0, d.z, d.s, 0, 'pilot', { lantai: +(d.z - lantai).toFixed(2), maju: .45 }]);
+      if (i === 0 && q.hud !== 0) { K.add('bidik' + no2, kotak(.1, .12, .06, xp, d.muka - .05, zp + .15, .01), HITAM); K.add('hud' + no2, kotak(era === 'jarum' ? .09 : .17, .01, .14, xp, d.muka - .06, zp + .25, 0, [-28, 0, 0]), BENING); }
+      this.titik.duduk.push([d.x, d.z, d.s, 0, 'pilot', { lantai: +(d.z - lantai).toFixed(2), maju: .45 }]);
     });
   }
   /* --- kaki roda; semua ikut part kakid/kakil/kakir supaya bisa disembunyikan saat terbang --- */
@@ -543,10 +551,12 @@ this.K.temp('kz' + j, m.Z.map((p, i) => (i ? ` | add(${prismaZ(p, -2, 9.03 + i *
       const ht = o.ts ?? (o.ujung ? 0 : ada ? .26 : .1), z = o.z ?? (o.ujung ? w[3] : bw - ht - q.R), s = o.s ?? w[1] + w[2] * (o.u ?? .42) - q.L * .5;
       (x && o.sisi === undefined ? DUA : [[o.sisi || 1, x ? (o.sisi < 0 ? 'l' : 'r') : '']]).forEach(([sd, n]) => {
         const id = `r_${kel}${this.no[kel]}${n}`, X = sd * x;
-        if (o.ujung) this.K.add(`rel${kel}${this.no[kel]}${n}`, kotak(.07, Math.min(q.L * .75, 2.2), .07, X, s + q.L * .52, z, .02), this.B.bawah), senjata(this.K, id, jenis, X + sd * (q.R + .05), s, z, o);
+        if (o.pusat) senjata(this.K, id, jenis, X, s, z, o);
+        else if (o.ujung) this.K.add(`rel${kel}${this.no[kel]}${n}`, kotak(.07, Math.min(q.L * .75, 2.2), .07, X, s + q.L * .52, z, .02), this.B.bawah), senjata(this.K, id, jenis, X + sd * (q.R + .05), s, z, o);
         else {
           const pt = Math.min(q.L * .55, ada ? w[2] * .7 : 2), t0 = s + q.L * .5 - pt / 2, zb = z + q.R - .03, za = zb + ht + .07;
-          if (o.tiang !== 0 && ht > .02) this.K.add(`tiang${kel}${this.no[kel]}${n}`, `extrude2d(${pts2([[t0 + pt * .06, zb], [t0 + pt * .94, zb], [t0 + pt, za], [t0 - pt * .1, za]])}, z0=${o.tb ? f(-o.tb) : '-.045'}, z1=${o.tb ? f(o.tb) : '.045'}) | rot(90,0,90) | move(${f(X)},0,0)`, this.warna(o.wt || 'bawah'));
+          if (o.tiang !== 0 && !o.samping && ht > .02) this.K.add(`tiang${kel}${this.no[kel]}${n}`, `extrude2d(${pts2([[t0 + pt * .06, zb], [t0 + pt * .94, zb], [t0 + pt, za], [t0 - pt * .1, za]])}, z0=${o.tb ? f(-o.tb) : '-.045'}, z1=${o.tb ? f(o.tb) : '.045'}) | rot(90,0,90) | move(${f(X)},0,0)`, this.warna(o.wt || 'bawah'));
+          if (o.samping) this.K.add(`tiang${kel}${this.no[kel]}${n}`, kotak(o.samping + .1, Math.min(q.L * .4, 1.2), .05, X - sd * (o.samping / 2 + q.R - .02), s + q.L * .5, z), this.B.bawah);
           const jj = o.n === 2 ? [[-q.R * 1.15, -q.R * .3], [q.R * 1.15, -q.R * .3]] : o.n === 3 ? [[0, -q.R * .95], [-q.R * 1.7, q.R * .5], [q.R * 1.7, q.R * .5]] : [[0, 0]];
           if (o.n) this.K.add(`rak${kel}${this.no[kel]}${n}`, kotak(o.n === 3 ? q.R * 1.5 : q.R * 2.2, q.L * .6, o.n === 3 ? q.R * 1.2 : .08, X, s + q.L * .5, z + q.R * (o.n === 3 ? .75 : .95), .02), this.B.bawah);
           const baris = o.baris || 1;   // dua butir berderet depan-belakang
@@ -564,7 +574,7 @@ this.K.temp('kz' + j, m.Z.map((p, i) => (i ? ` | add(${prismaZ(p, -2, 9.03 + i *
     (S.pitot ? [].concat(S.pitot[0]?.length ? S.pitot : [S.pitot]) : []).forEach(([x, z, s, p], i) => { K.add('pitot' + i, silinder(.02, p * .45, x, s - p * .225, z, 'y', 8), this.B.garis); K.add('pitot_ujung' + i, silinder(.01, p * .6, x, s - p * .7, z, 'y', 6), KROM); });
     (S.meriam || []).forEach(([x, z, s, p, R = .022], i) => DUA.filter(([a]) => x || a > 0).forEach(([a, n]) => { K.add(`meriam${i}${n}`, `${silinder(R, p, a * x, s + p / 2, z, 'y', 10)}`, HITAM); if (S.selongsong !== 0) K.add(`selongsong${i}${n}`, new Kulit([[s + p * .35, R * 1.2, R * 1.2, R * 1.2, z], [s + p, R * 2.4, R * 2.2, R * 2.2, z], [s + p * 2.2, .01, .01, .01, z]], { seg: 10, n: 2, xc: a * x }).loft(), this.B.atas); }));
     (S.lubang_meriam || []).forEach(([x, z, s, p, h = .08, sisi], i) => DUA.filter(([a]) => !sisi || a === sisi).forEach(([a, n]) => K.add(`bekas${i}${n}`, bola(.03, p / 2, h / 2, a * x, s + p / 2, z), HITAM)));
-    K.add('lampu_ekor', bola(.03, .05, .03, 0, (S.lampuekor || [this.L * .985, 0])[0], S.lampuekor ? S.lampuekor[1] : bd.puncak(bd.a1) - .02, 6), LAMPU);
+    if (S.lampuekor !== 0) K.add('lampu_ekor', bola(.03, .05, .03, 0, (S.lampuekor || [this.L * .985, 0])[0], S.lampuekor ? S.lampuekor[1] : bd.puncak(bd.a1) - .02, 6), LAMPU);
   }
   bangun(ciri) {
     const { S, K } = this;
@@ -636,5 +646,356 @@ jet('jet-segitiga-59', ['Jet segitiga hidung kerucut', G2, 'MiG-21bis', 1972, [7
   muatan: [['r3', 2.0, { ts: .2 }], ['ub32', 2.75, { ts: .16 }], ['tangki', 0, { R: .3, L: 4.2, s: 5.2, ts: .12, sirip: 2 }]],
   antena: [[6.4, .22]], antenab: [[4.2, .18]],
 }, (K, J) => { K.add('pipa_meriam', silinder(.03, .7, 0, 5.4, .97, 'y', 8), HITAM); });
+
+
+/* Ciri: badan mirip hiu berpenampang segitiga, dua mesin tabung di bawah sayap, sayap sedikit tersapu, empat moncong meriam di hidung. P 10,6 × L 12,6 × T 3,5 */
+jet('jet-mesin-ganda-44', ['Jet tempur pertama 1944', G1, 'Me 262A-1a', 1944, [12.6, 10.6, 3.5]], {
+  cat: { atas: '#686d5a', bawah: '#a3b1b3', sirip: '#7e8a80', kilap: [.75, .05], garis: '#4a4f43' }, kamo: { warna: ['#4c5144'], n: [6], r: [1.5], lebar: 6, benih: 4 }, panjang: 10.5, belah: 1,
+  badan: [[0, .03, .03, .03, 1.42], [.25, .16, .17, .16, 1.42], [.9, .32, .36, .3, 1.4, 2, 2.4], [2, .47, .62, .38, 1.36, 1.8, 3], [3.6, .58, .84, .4, 1.34, 1.7, 3.4], [5.5, .6, .92, .4, 1.34, 1.7, 3.4], [7.2, .44, .8, .36, 1.42, 1.8, 2.8], [9, .22, .5, .28, 1.62, 1.9, 2.2], [10.5, .05, .2, .16, 1.86]],
+  panel: [.3, 1.9, 3.2, 6.6, 8.2], pelat: [[.1, .3, .7, 1.7], [.1, .3, 7.2, 7.9]],
+  kanopi: { st: [[3.75, .06, 2.16], [4.15, .27, 2.5], [4.7, .33, 2.62], [5.4, .3, 2.55], [6.1, .16, 2.3]], depan: 4.35, buka: 'samping', kursi: [[5.05]], jeruji: [1.0], bingkai: [5.55] },
+  sayap: { st: [[.35, 3.65, 2.75, 1.16, .3], [2.15, 4.2, 2.15, 1.3, .24], [5.9, 5.45, 1.15, 1.62, .11], [6.28, 5.75, .7, 1.65, .05]], gerakan: [3.9, 5.85, .3, 'aileron'], garis: [[.8, .8, 1.6, .8], [2.7, .8, 3.8, .78], [.8, .13, 5.9, .13]] },
+  lain: [{ id: 'mesin', x: 2.15, dua: 1, seg: 22, st: [[2.95, .26, .28, .28, 1.12], [3.1, .33, .35, .35, 1.12], [3.9, .43, .46, .46, 1.12], [5.4, .43, .46, .46, 1.12], [6.5, .3, .32, .32, 1.12]], panel: [3.5, 5.6] }],
+  sirip: [{ st: [[2.05, 7.95, 2.4, 0, .2], [3.2, 9.15, 1.15, 0, .1], [3.5, 9.5, .7, 0, .05]], kemudi: [2.3, 3.32, .5] }],
+  ekor: { st: [[.1, 8.75, 1.35, 2.22, .14], [1.75, 9.45, .75, 2.22, .06], [1.97, 9.65, .45, 2.22, .03]], gerakan: [.2, 1.85, .36, 'elev'] },
+  nosel: { x: 2.15, s: 6.45, z: 1.12, R: .3, L: .42, R2: .25, kelopak: 0, warna: 'logam' },
+  roda: { depan: [1.75, .32, .14, 1, 1.2], utama: [1.25, 5.15, .42, .2, 1, 1.25] },
+  antena: [[7.4, .25]],
+}, (K, J) => {
+  DUA.forEach(([s, n]) => {
+    K.add('mesin_mulut' + n, silinder(.24, .06, s * 2.15, 2.93, 1.12, 'y', 20), HITAM);
+    K.add('mesin_hidung' + n, bubutY([[0, .12], [.1, .02], [.13, -.12], [0, -.12]], s * 2.15, 2.96, 1.12, 14), J.B.logam);
+    K.ulang('moncong' + n, silinder(.035, .3, 0, 0, 0, 'y', 8), [[s * .17, .62, 1.62], [s * .09, .52, 1.66]], HITAM);
+    const rak = Array.from({ length: 6 }, (_, i) => [s * (3.0 + i * .13), 4.75 + i * .04, 1.22 + i * .01]);
+    K.add('rak_roket' + n, kotak(.86, .5, .03, s * 3.32, 5.15, 1.29), J.B.bawah);
+    K.ulang('roket_kecil' + n, bubutY([[0, 0], [.02, -.08], [.0275, -.16], [.0275, -.7], [.012, -.78], [0, -.78]], 0, 0, 0, 7), rak, CAT('#77786c'));
+  });
+});
+
+/* Ciri: pesawat roket gemuk tanpa ekor datar, sayap tersapu kecil, baling-baling mungil pembangkit listrik di hidung, lepas landas di atas kereta roda dengan papan luncur. P 5,98 × L 9,33 × T 2,75 */
+jet('jet-roket-44', ['Pesawat tempur roket 1944', G1, 'Me 163B', 1944, [9.33, 5.98, 2.75]], {
+  cat: { atas: '#686d5a', bawah: '#a3b1b3', sirip: '#7e8a80', kilap: [.75, .05], garis: '#4a4f43' }, kamo: { warna: ['#4c5144'], n: [4], r: [1.2], lebar: 4.5, benih: 9 }, panjang: 5.95,
+  badan: [[.12, .06, .06, .06, 1.2], [.35, .27, .3, .28, 1.2], [.9, .46, .5, .46, 1.22], [1.8, .56, .66, .52, 1.25], [2.8, .55, .68, .52, 1.27], [4, .42, .55, .42, 1.32], [5.2, .25, .34, .28, 1.4], [5.8, .16, .18, .18, 1.42]],
+  panel: [.6, 3.6, 4.7], pelat: [[.1, .3, 3.7, 4.3]],
+  kanopi: { st: [[1.0, .1, 1.76], [1.35, .3, 2.0], [1.9, .39, 2.17], [2.6, .37, 2.16], [3.4, .2, 1.96]], depan: 1.02, buka: 'samping', kursi: [[2.35]], bingkai: [1.5] },
+  sayap: { st: [[.4, 1.7, 2.1, 1.12, .28], [4.3, 3.6, 1.05, 1.24, .12], [4.66, 3.9, .7, 1.25, .05]], gerakan: [2.3, 4.25, .3, 'elev'], garis: [[2.4, .1, 4.2, .1], [.9, .8, 2.2, .8]] },
+  sirip: [{ st: [[1.7, 3.95, 1.75, 0, .16], [2.5, 4.7, 1.0, 0, .1], [2.75, 5.05, .55, 0, .04]], kemudi: [1.85, 2.6, .45] }, { id: 'perut', st: [[.98, 4.75, .8, 0, .05], [1.2, 4.4, 1.3, 0, .08]] }],
+  nosel: { s: 5.72, z: 1.42, R: .13, L: .2, R2: .11, kelopak: 0, warna: 'logam', inti: 0 },
+  roda: { depan: [null, .1, .1], utama: [.62, 2.55, .33, .15, 1, .6], pintu: 0, sisi: 1 },
+  antena: [[3.75, .35]],
+}, (K, J) => {
+  K.add('kincir_poros', bubutY([[0, .12], [.05, .04], [.07, -.04], [.07, -.12], [0, -.12]], 0, .04, 1.2, 12), J.B.gelap);
+  K.add('r_kincir_bilah', `${kotak(.62, .015, .055, 0, 0, 0)} | rot(0,20,0) | move(0,-.02,1.2)`, CAT('#b8452e')); J.poros.kincir = [0, -.02, 1.2]; J.gerak.kincir = ['z', 0, 40];
+  K.add('papan_luncur', `extrude2d([(.9,.62),(1.05,.52),(3.6,.52),(3.75,.6),(3.7,.66),(1.0,.66)], z0=-.13, z1=.13) | rot(90,0,90)`, J.B.gelap);
+  K.ulang('luncur_kaki', kotak(.08, .16, .34, 0, 0, 0), [[0, 1.5, .72], [0, 2.6, .72], [0, 3.4, .74]], J.B.kaki);
+  DUA.forEach(([s, n]) => K.add(`r_kaki${n}_poros`, silinder(.045, .56, s * .3, 2.55, .33, 'x', 10), J.B.kaki));
+  K.add('roda_ekor', silinder(.12, .08, 0, 5.0, .82, 'x', 16), HITAM); K.add('roda_ekor_garpu', kotak(.05, .1, .34, 0, 4.98, 1.0), J.B.kaki);
+  DUA.forEach(([s, n]) => K.add('moncong' + n, silinder(.035, .4, s * .58, 1.85, 1.14, 'y', 10), HITAM));
+});
+
+/* Ciri: mesin jet dipanggul di punggung, ekor datar mendongak dengan dua sirip di ujungnya, ujung sayap menekuk ke bawah. P 9,05 × L 7,2 × T 2,6 */
+jet('jet-punggung-45', ['Jet bermesin punggung 1945', G1, 'He 162A-2', 1945, [7.2, 9.05, 2.6]], {
+  cat: { atas: '#686d5a', bawah: '#a3b1b3', sirip: '#686d5a', kilap: [.75, .05], garis: '#4a4f43' }, kamo: { warna: ['#4c5144'], n: [5], r: [1.1], lebar: 3.6, benih: 6 }, panjang: 9.0,
+  badan: [[0, .03, .03, .03, 1.02], [.3, .2, .2, .19, 1.03], [1, .37, .38, .36, 1.05], [2, .43, .5, .44, 1.08], [3.6, .44, .52, .44, 1.1, 2.3], [5.4, .33, .42, .36, 1.16], [7.2, .2, .27, .24, 1.28], [8.6, .06, .1, .1, 1.4]],
+  panel: [.45, 1.2, 4.6, 6.3, 7.4], pelat: [[-.25, -.05, 1.2, 1.9], [.1, .3, 5.4, 6.0]],
+  kanopi: { st: [[1.05, .07, 1.47], [1.4, .27, 1.72], [1.9, .32, 1.86], [2.5, .29, 1.82], [3.0, .17, 1.68]], depan: 1.55, kursi: [[2.2]], jeruji: [1.05] },
+  lain: [{ id: 'mesin', st: [[2.75, .27, .3, .27, 2.12], [2.9, .34, .37, .33, 2.12], [3.6, .39, .47, .5, 2.12], [5.3, .39, .46, .6, 2.12], [6.35, .28, .29, .29, 2.12]], seg: 22, panel: [3.4, 4.6, 5.5] }],
+  sayap: { st: [[.25, 3.15, 2.1, 1.62, .26], [3.0, 3.6, 1.2, 1.76, .13], [3.15, 3.64, 1.12, 1.74, .1], [3.6, 3.95, .7, 1.45, .04]], gerakan: [1.7, 2.9, .28, 'aileron'], garis: [[.5, .8, 1.6, .78]] },
+  ekor: { st: [[.05, 7.35, 1.05, 1.42, .11], [1.3, 7.65, .8, 1.72, .07]], gerakan: [.12, 1.25, .28, 'elev'] },
+  sirip: [{ x: 1.3, st: [[1.12, 7.75, .7, 0, .04], [1.35, 7.5, 1.15, 0, .08], [2.0, 7.65, 1.05, 0, .08], [2.38, 7.95, .65, 0, .04]], kemudi: [1.35, 2.1, .38] }],
+  nosel: { s: 6.3, z: 2.12, R: .27, L: .5, R2: .22, kelopak: 0, warna: 'logam' },
+  roda: { depan: [.95, .2, .1, 1, .85], utama: [.82, 4.05, .3, .16, 1, .95], miring: .45 },
+  meriam: [[.24, .82, .9, .5, .022]], selongsong: 0,
+}, (K, J) => { K.add('mesin_mulut', silinder(.26, .05, 0, 2.74, 2.125, 'y', 20), HITAM); K.add('mesin_hidung', bubutY([[0, .1], [.09, .02], [.12, -.1], [0, -.1]], 0, 2.74, 2.125, 14), J.B.logam); });
+
+/* Ciri: dua mesin gemuk di tengah sayap lurus lebar, ekor salib (bidang datar di tengah sirip), kanopi gelembung. P 13,59 × L 11,33 × T 3,96 */
+jet('jet-mesin-sayap-49', ['Jet tempur mesin di sayap', G1, 'Gloster Meteor F.8', 1949, [11.33, 13.59, 3.96]], {
+  cat: { atas: '#5f6a5a', bawah: '#a7b0b2', sirip: '#5f6a5a', kilap: [.7, .08], garis: '#454b42' }, kamo: { warna: ['#6d747a'], n: [6], r: [1.6], lebar: 5.5, benih: 12 }, panjang: 13.55,
+  badan: [[0, .03, .03, .03, 1.62], [.3, .2, .2, .2, 1.62], [1.3, .42, .43, .43, 1.62], [3, .56, .62, .56, 1.62], [5, .6, .68, .58, 1.62], [7.5, .56, .66, .56, 1.64], [10, .4, .5, .44, 1.72], [12, .22, .3, .28, 1.84], [13.3, .06, .1, .1, 1.95]],
+  panel: [.6, 2.3, 6.2, 8.4, 10.4, 11.8], pelat: [[.05, .22, 1.2, 1.9], [.1, .3, 6.6, 7.4], [-.22, -.05, 8.8, 9.6]],
+  kanopi: { st: [[2.55, .06, 2.2], [3.0, .3, 2.6], [3.6, .38, 2.78], [4.4, .36, 2.75], [5.4, .2, 2.4]], depan: 3.1, buka: 'geser', kursi: [[4.0]], jeruji: [1.0] },
+  sayap: { st: [[.4, 4.75, 3.35, 1.42, .38], [2.75, 4.95, 3.0, 1.46, .34], [5.2, 5.5, 1.5, 1.72, .14], [5.66, 5.8, .9, 1.76, .05]], gerakan: [3.5, 5.15, .34, 'aileron'], garis: [[.8, .8, 1.5, .8], [3.0, .12, 5.2, .12]] },
+  lain: [{ id: 'mesin', x: 2.15, dua: 1, seg: 24, st: [[3.75, .44, .44, .44, 1.45], [3.95, .53, .54, .54, 1.45], [5.2, .6, .62, .62, 1.45], [6.8, .58, .6, .6, 1.45], [8.4, .4, .41, .41, 1.45]], panel: [4.6, 6.2, 7.6] }],
+  sirip: [{ st: [[2.05, 10.1, 2.9, 0, .22], [2.85, 11.2, 2.0, 0, .17], [3.75, 11.95, 1.2, 0, .1], [3.96, 12.15, .85, 0, .05]], kemudi: [3.0, 3.85, .5] }, { id: 'perut', st: [[1.22, 11.6, 1.2, 0, .05], [1.6, 10.9, 2.1, 0, .1]] }],
+  ekor: { st: [[.05, 11.5, 1.5, 2.85, .15], [2.2, 12.0, .95, 2.85, .07], [2.34, 12.15, .7, 2.85, .04]], gerakan: [.14, 2.2, .4, 'elev'] },
+  nosel: { x: 2.15, s: 8.3, z: 1.45, R: .4, L: .4, R2: .33, kelopak: 0, warna: 'logam' },
+  roda: { depan: [1.6, .28, .17, 1, 1.35], utama: [1.35, 6.1, .44, .22, 1, 1.45] },
+  muatan: [['tangki', 4.35, { R: .27, L: 3.1, w: '#5f6a5a', ts: .1 }]], antena: [[7.2, .3]],
+}, (K, J) => {
+  DUA.forEach(([s, n]) => {
+    K.add('mesin_mulut' + n, silinder(.41, .06, s * 2.15, 3.735, 1.45, 'y', 24), HITAM);
+    K.add('mesin_hidung' + n, bubutY([[0, .22], [.1, .14], [.16, -.02], [0, -.02]], s * 2.15, 3.73, 1.45, 16), J.B.logam);
+    K.ulang('moncong' + n, bola(.05, .28, .05, 0, 0, 0, 8), [[s * .5, 1.75, 1.78], [s * .52, 1.75, 1.46]], HITAM);
+  });
+});
+
+/* Ciri: sayap lurus tipis dengan tangki di ujung, mulut udara kecil di pangkal sayap, badan licin, kanopi gelembung. P 10,5 × L 12 × T 3,43 */
+jet('jet-sayap-lurus-45', ['Jet sayap lurus 1945', G1, 'P-80C', 1945, [12.0, 10.5, 3.43]], {
+  cat: { ...PERAK, radom: '#5a6350' }, panjang: 10.45,
+  badan: [[0, .03, .03, .03, 1.42], [.25, .17, .18, .17, 1.42], [1.1, .4, .42, .4, 1.44], [2.6, .56, .58, .54, 1.48], [4.4, .64, .64, .6, 1.5], [6, .64, .64, .6, 1.5], [7.8, .54, .56, .52, 1.52], [9.3, .39, .42, .4, 1.56], [10.0, .32, .33, .33, 1.58]],
+  radom: .3, panel: [1.4, 2.1, 5.2, 6.3, 7.4, 8.8],
+  kanopi: { st: [[2.1, .06, 2.06], [2.5, .28, 2.38], [3.1, .37, 2.57], [3.9, .35, 2.54], [4.9, .16, 2.22]], depan: 2.7, buka: 'geser', kursi: [[3.5]] },
+  mulut: [{ x: .62, st: [[3.35, .17, .3, .32, 1.42, 2.6], [4.3, .24, .34, .36, 1.42, 2.6], [5.8, .14, .24, .26, 1.45], [6.8, .04, .1, .1, 1.45]], miring: [0, 12], geser: .08, tebal: .018, dalam: .5 }],
+  sayap: { st: [[.4, 4.0, 2.75, 1.22, .32], [5.5, 4.95, 1.05, 1.46, .11], [5.68, 5.05, .85, 1.47, .06]], gerakan: [3.3, 5.45, .28, 'aileron'], garis: [[.9, .78, 3.2, .77], [.9, .13, 5.4, .13]] },
+  sirip: [{ st: [[1.95, 8.0, 2.05, 0, .2], [3.1, 8.95, 1.15, 0, .1], [3.43, 9.3, .7, 0, .05]], kemudi: [2.1, 3.25, .42] }],
+  ekor: { st: [[.15, 8.45, 1.3, 1.92, .13], [2.1, 8.95, .75, 1.92, .06], [2.27, 9.1, .55, 1.92, .03]], gerakan: [.32, 2.15, .34, 'elev'] },
+  nosel: { s: 9.92, z: 1.58, R: .32, L: .35, R2: .28, kelopak: 0, warna: 'logam' },
+  roda: { depan: [1.55, .26, .15, 1, 1.25], utama: [1.35, 5.35, .36, .18, 1] },
+  muatan: [['tangki', 5.72, { pusat: 1, ujung: 1, R: .29, L: 3.3, s: 3.9, w: '#aeb3b6' }], ['hvar', 2.6, { ts: .1 }], ['hvar', 3.1, { ts: .1 }], ['hvar', 3.6, { ts: .1 }]],
+  antena: [[6.0, .28]],
+}, (K) => DUA.forEach(([s, n]) => K.ulang('moncong' + n, silinder(.022, .3, 0, 0, 0, 'y', 8), [[s * .3, .72, 1.3], [s * .34, .8, 1.4], [s * .24, .66, 1.2]], HITAM)));
+
+/* Ciri: mulut udara di hidung berbibir atas menonjol, sayap tersapu 35°, kanopi gelembung besar digeser, ekor datar rendah tersapu. P 11,4 × L 11,31 × T 4,5 */
+jet('jet-sayap-sapu-49', ['Jet sayap sapu 1949', G1, 'F-86F', 1949, [11.31, 11.44, 4.5]], {
+  cat: { ...PERAK }, panjang: 11.4, geser: 0,
+  badan: [[0, .37, .38, .32, 1.58], [.3, .46, .47, .42, 1.6], [1.2, .57, .6, .56, 1.65], [2.8, .66, .72, .66, 1.7], [4.6, .72, .76, .72, 1.72], [6.4, .7, .74, .7, 1.75], [8.2, .58, .62, .56, 1.82], [9.8, .44, .47, .42, 1.92], [10.4, .4, .41, .4, 1.95]],
+  ruas: [[5.35, 'atas'], [6.15, '#c79f2e'], [10.4, 'atas']], hidung: { tebal: .035, dalam: .7 }, panel: [1.4, 5.33, 6.17, 7.2, 8.4, 9.6],
+  kanopi: { st: [[1.95, .07, 2.42], [2.4, .33, 2.78], [3.1, .42, 2.98], [3.9, .4, 2.97], [5.0, .22, 2.66]], depan: 2.75, buka: 'geser', kursi: [[3.5]], jeruji: [1.05] },
+  sayap: { st: [[.5, 3.6, 3.35, 1.4, .34], [5.3, 7.2, 1.55, 1.66, .13], [5.65, 7.5, 1.1, 1.68, .06]], garis: [[1.0, .77, 2.9, .76], [3.05, .76, 5.1, .75], [.9, .13, 5.3, .13]], rusuk: [2.98] },
+  lain: [{ id: 'radom_hidung', st: [[-.03, .1, .05, .06, 1.95], [.3, .2, .12, .1, 1.98], [1.0, .16, .1, .1, 2.1], [1.4, .02, .02, .02, 2.12]], warna: 'gelap', seg: 14, n: 2 }],
+  sirip: [{ st: [[2.25, 7.75, 2.9, 0, .24], [2.7, 8.5, 2.35, 0, .2], [4.3, 9.85, 1.35, 0, .1], [4.5, 10.1, .95, 0, .05]], kemudi: [2.75, 4.1, .5] }],
+  ekor: { st: [[.36, 9.05, 1.45, 2.05, .13], [2.0, 10.3, .75, 2.3, .06], [2.12, 10.42, .55, 2.31, .03]], sPoros: 9.85 },
+  nosel: { s: 10.32, z: 1.95, R: .4, L: .4, R2: .36, kelopak: 0, warna: 'logam' },
+  roda: { depan: [1.75, .28, .17, 1, 1.35], utama: [1.27, 5.3, .37, .2, 1] },
+  muatan: [['tangki', 2.75, { R: .27, L: 3.7, w: '#aeb3b6', ts: .2, sirip: 2 }], ['aim9b', 1.9, { ts: .2 }]],
+  antena: [[7.1, .26]],
+}, (K, J) => DUA.forEach(([s, n]) => { K.add('pelat_senapan' + n, J.bd.pelat(s > 0 ? -.06 : -1.24, s > 0 ? .24 : -.94, .95, 1.85), J.B.pelat); K.ulang('moncong' + n, bola(.035, .16, .035, 0, 0, 0, 6), [[s * .585, 1.15, 1.86], [s * .6, 1.15, 1.7], [s * .59, 1.15, 1.54]], HITAM); }));
+
+/* Ciri: hidung bolong bersekat, sayap tersapu 45° berpagar tiga, ekor datar tinggi di sirip, badan lebih panjang dengan pipa pembakar lanjut. P 11,26 × L 9,63 × T 3,8 */
+jet('jet-hidung-bolong-53', ['Jet hidung bolong 1953', G1, 'MiG-17F', 1953, [9.63, 11.26, 3.8]], {
+  cat: { atas: '#9aa39f', bawah: '#a9b6bb', kilap: [.6, .2], garis: '#666d6b' }, kamo: { warna: ['#767b69'], n: [6], r: [1.3], lebar: 5, benih: 8 }, panjang: 11.1,
+  badan: [[0, .37, .4, .4, 1.55], [.35, .47, .5, .5, 1.56], [1.2, .6, .62, .62, 1.58], [2.6, .7, .72, .7, 1.6], [4.8, .73, .74, .73, 1.6], [7, .69, .71, .67, 1.62], [9, .57, .59, .54, 1.67], [10.7, .42, .43, .4, 1.75]],
+  hidung: { tebal: .035, sekat: .1 }, panel: [.32, 1.3, 5.2, 6.4, 7.6, 9.6],
+  kanopi: { st: [[1.75, .06, 2.26], [2.1, .27, 2.55], [2.6, .33, 2.72], [3.2, .33, 2.72], [3.9, .25, 2.54], [4.5, .1, 2.37]], depan: 2.35, buka: 'geser', kursi: [[3.0]], bingkai: [3.6] },
+  sayap: { st: [[.55, 3.0, 3.3, 1.5, .28], [2.4, 4.95, 2.45, 1.44, .2], [4.6, 6.85, 1.6, 1.36, .1], [4.815, 7.15, 1.1, 1.35, .05]], pagar: [[1.85, .1, 1, .12], [2.95, .1, 1, .11], [3.95, .1, 1, .1]] },
+  sirip: [{ st: [[2.1, 6.9, 3.4, 0, .26], [2.95, 8.65, 2.05, 0, .18], [3.8, 9.95, 1.1, 0, .1]], kemudi: [2.98, 3.68, .42] }, { id: 'perut', st: [[.98, 9.0, .8, 0, .04], [1.2, 8.6, 1.4, 0, .05]] }],
+  ekor: { st: [[.05, 9.15, 1.45, 2.95, .13], [1.94, 10.55, .7, 2.95, .06]], gerakan: [.12, 1.86, .34, 'elev'] },
+  nosel: { s: 10.6, z: 1.755, R: .41, L: .4, R2: .37, kelopak: 12 },
+  roda: { depan: [1.15, .24, .15, 1, 1.15], utama: [1.9, 4.75, .33, .17], sisi: -1 },
+  muatan: [['tangki', 2.6, { R: .24, L: 2.8, w: '#a9b6bb', ts: .1 }], ['fab100', 3.5, { ts: .14 }]],
+  meriam: [[.3, 1.03, 1.0, 1.0, .024]], antena: [[5.0, .3]],
+});
+
+/* Ciri: badan polong pendek, dua batang ekor dihubungkan satu bidang datar, mulut udara segitiga di pangkal sayap. P 9,37 × L 11,58 × T 2,69 */
+jet('jet-ekor-ganda-45', ['Jet berbatang ekor ganda', G1, 'Vampire FB.5', 1948, [11.58, 9.37, 2.69]], {
+  cat: { atas: '#7d8a92', bawah: '#a8b4bc', sirip: '#7d8a92', kilap: [.6, .1] }, kamo: { warna: ['#5d6a5c'], n: [6], r: [1.5], lebar: 5.8, benih: 21 }, panjang: 9.3, lampuekor: 0,
+  badan: [[0, .05, .05, .05, 1.28], [.2, .23, .24, .23, 1.28], [.9, .45, .48, .44, 1.28], [2, .6, .64, .56, 1.3], [3.4, .66, .74, .6, 1.32], [4.8, .6, .66, .54, 1.33], [5.9, .4, .43, .38, 1.35], [6.3, .33, .35, .33, 1.36]],
+  panel: [.55, 3.6, 4.6, 5.5], pelat: [[.05, .22, .7, 1.2], [.1, .3, 4.0, 4.5]],
+  kanopi: { st: [[1.05, .08, 1.82], [1.45, .33, 2.16], [2.0, .4, 2.36], [2.7, .36, 2.33], [3.4, .18, 2.12]], depan: 1.6, buka: 'geser', maks: .7, kursi: [[2.35]], jeruji: [1.0] },
+  mulut: [{ x: .82, st: [[2.35, .3, .17, .2, 1.27, 2.2], [3.2, .4, .2, .22, 1.27, 2.4], [4.4, .3, .15, .15, 1.27]], miring: [0, 22], geser: .1, tebal: .025, dalam: .55 }],
+  sayap: { st: [[.4, 2.55, 2.75, 1.25, .34], [1.75, 2.85, 2.45, 1.29, .3], [5.45, 3.7, 1.15, 1.42, .12], [5.79, 4.0, .65, 1.43, .05]], gerakan: [3.4, 5.4, .3, 'aileron'], garis: [[1.9, .8, 3.3, .78], [1.9, .14, 5.4, .14], [.9, .82, 1.4, .82]], rusuk: [3.35] },
+  lain: [{ id: 'batang', x: 1.6, seg: 14, st: [[4.6, .1, .12, .12, 1.32], [5.4, .13, .16, .15, 1.36], [7.4, .11, .13, .13, 1.52], [8.9, .05, .07, .07, 1.66]], panel: [6.2] }],
+  ekor: { st: [[0, 7.75, 1.15, 1.98, .11], [1.62, 7.75, 1.15, 1.98, .11]], gerakan: [.02, 1.5, .34, 'elev'] },
+  sirip: [{ x: 1.6, st: [[1.28, 8.1, .65, 0, .05], [1.55, 7.7, 1.3, 0, .1], [2.2, 7.85, 1.3, 0, .1], [2.55, 8.15, .95, 0, .07], [2.69, 8.45, .55, 0, .04]], kemudi: [1.55, 2.5, .42] }],
+  nosel: { s: 6.2, z: 1.36, R: .33, L: .35, R2: .29, kelopak: 0, warna: 'logam' },
+  roda: { depan: [.95, .24, .14, 1, 1.0], utama: [1.95, 3.6, .33, .16, 1] },
+  muatan: [['hvar', 2.55, { ts: .1 }], ['hvar', 2.95, { ts: .1 }], ['tangki', 3.9, { R: .25, L: 2.7, ts: .12, w: '#a8b4bc' }]],
+}, (K) => DUA.forEach(([s, n]) => K.ulang('moncong' + n, bola(.045, .2, .045, 0, 0, 0, 6), [[s * .22, .55, 1.0], [s * .32, .62, 1.08]], HITAM)));
+
+/* Ciri: badan sangat licin, mulut udara segitiga di pangkal sayap, sayap tersapu 40° bergigi, dua benjol wadah selongsong di dagu. P 13,98 × L 10,26 × T 4,01 */
+jet('jet-serang-ramping-56', ['Jet tempur ramping 1956', G1, 'Hawker Hunter F.6', 1956, [10.26, 13.98, 4.01]], {
+  cat: { atas: '#6b7278', bawah: '#a9b2b6', sirip: '#6b7278', radom: '#3b3f43' }, kamo: { warna: ['#565f50'], n: [6], r: [1.6], lebar: 5, benih: 11 }, panjang: 13.9,
+  badan: [[0, .03, .03, .03, 1.6], [.2, .12, .12, .12, 1.6], [1, .32, .33, .33, 1.6], [2.4, .52, .54, .54, 1.62], [4.4, .64, .68, .64, 1.65], [6.5, .68, .7, .66, 1.68], [8.6, .64, .66, .62, 1.7], [11, .5, .52, .48, 1.76], [13.1, .37, .39, .37, 1.84]],
+  radom: .3, panel: [.85, 1.9, 5.6, 7.2, 9.0, 10.8, 12.2],
+  kanopi: { st: [[2.55, .06, 2.2], [3.0, .28, 2.52], [3.6, .35, 2.7], [4.3, .33, 2.68], [5.3, .14, 2.38]], depan: 3.2, buka: 'geser', kursi: [[4.0]], jeruji: [1.05] },
+  mulut: [{ x: .82, st: [[4.55, .32, .24, .24, 1.62, 1.7], [5.4, .42, .25, .25, 1.62, 2], [7, .36, .2, .2, 1.62, 2.4]], miring: [0, 38], geser: .28, tebal: .025, dalam: .85 }],
+  sayap: { st: [[.45, 4.75, 4.25, 1.6, .36], [1.4, 5.35, 3.6, 1.57, .32], [3.35, 7.05, 2.4, 1.5, .19], [3.37, 6.85, 2.6, 1.5, .19], [4.95, 8.25, 1.6, 1.44, .1], [5.13, 8.55, 1.1, 1.43, .05]], gerakan: [3.45, 4.9, .32, 'aileron'], garis: [[1.2, .8, 3.2, .78]] },
+  sirip: [{ st: [[2.1, 9.65, 3.5, 0, .22], [2.8, 11.1, 2.3, 0, .16], [3.85, 12.4, 1.2, 0, .08], [4.01, 12.65, .8, 0, .04]], kemudi: [2.85, 3.75, .4] }],
+  ekor: { st: [[.08, 11.35, 1.6, 2.5, .13], [1.68, 12.6, .75, 2.5, .06], [1.8, 12.75, .5, 2.5, .03]], gerakan: [.2, 1.72, .34, 'elev'] },
+  lain: [{ id: 'benjol', x: .3, seg: 12, warna: 'bawah', st: [[3.9, .03, .03, .03, 1.1], [4.4, .15, .1, .14, 1.08], [5.1, .15, .1, .14, 1.06], [5.7, .03, .03, .03, 1.06]] }],
+  nosel: { s: 13.0, z: 1.84, R: .37, L: .55, R2: .32, kelopak: 0, warna: 'logam' },
+  roda: { depan: [2.6, .27, .16, 1, 1.35], utama: [2.25, 7.75, .37, .2, 1] },
+  muatan: [['tangki', 2.25, { R: .27, L: 3.6, w: '#a9b2b6', ts: .18, sirip: 1 }], ['lau', 3.7, { ts: .15, w: '#8b9399' }]],
+  antena: [[6.2, .25]],
+}, (K) => DUA.forEach(([s, n]) => K.ulang('moncong' + n, bola(.04, .26, .04, 0, 0, 0, 6), [[s * .28, 2.75, 1.17], [s * .42, 3.0, 1.27]], HITAM)));
+
+/* Ciri: jet kapal induk sayap lurus dengan tangki tetap di ujung, mulut udara segitiga di pangkal sayap, pipa buang di bawah ekor yang menjulur, warna biru laut. P 11,35 × L 11,58 × T 3,45 */
+jet('jet-kapal-induk-49', ['Jet kapal induk 1949', G1, 'F9F-2 Panther', 1949, [11.58, 11.35, 3.45]], {
+  cat: { atas: '#33455f', bawah: '#33455f', sirip: '#33455f', radom: '#8d9296', kilap: [.45, .15], garis: '#1f2b3b' }, panjang: 11.2,
+  badan: [[0, .05, .05, .05, 1.35], [.2, .2, .2, .2, 1.35], [.9, .42, .43, .42, 1.37], [2.4, .6, .62, .58, 1.42], [4.4, .72, .72, .68, 1.47], [6.2, .72, .7, .66, 1.52], [8, .52, .56, .36, 1.62], [9.6, .3, .38, .16, 1.74], [10.9, .1, .18, .08, 1.86]],
+  radom: .75, panel: [1.4, 5.2, 6.6, 9.3],
+  kanopi: { st: [[2.2, .06, 2.04], [2.6, .3, 2.38], [3.2, .38, 2.58], [4.0, .35, 2.56], [5.0, .18, 2.28]], depan: 2.8, buka: 'geser', kursi: [[3.6]], jeruji: [1.05] },
+  mulut: [{ x: .92, st: [[3.85, .34, .2, .24, 1.35, 2], [4.8, .44, .22, .26, 1.35, 2.3], [6.2, .3, .16, .16, 1.35]], miring: [0, 26], geser: .16, tebal: .025, dalam: .7 }],
+  lain: [{ id: 'pipa', seg: 20, st: [[5.2, .5, .3, .6, 1.4], [6.6, .5, .4, .5, 1.36], [7.9, .33, .34, .33, 1.38]], warna: 'atas' }],
+  sayap: { st: [[.4, 4.1, 2.9, 1.25, .34], [1.6, 4.35, 2.55, 1.28, .3], [5.35, 5.05, 1.45, 1.52, .13]], gerakan: [3.4, 5.2, .32, 'aileron'], garis: [[1.4, .8, 3.2, .78], [1.5, .14, 5.2, .14], [2.45, .02, 2.47, .98]], rusuk: [3.3] },
+  sirip: [{ st: [[1.95, 8.3, 2.7, 0, .2], [2.6, 9.0, 2.0, 0, .16], [3.3, 9.75, 1.15, 0, .09], [3.45, 10.0, .75, 0, .05]], kemudi: [2.62, 3.25, .4] }],
+  ekor: { st: [[.05, 9.25, 1.4, 2.4, .13], [2.2, 10.05, .75, 2.4, .06], [2.35, 10.2, .5, 2.4, .03]], gerakan: [.16, 2.25, .34, 'elev'] },
+  nosel: { s: 7.85, z: 1.38, R: .33, L: .3, R2: .3, kelopak: 0, warna: 'logam' },
+  roda: { depan: [1.5, .24, .14, 1, 1.15], utama: [1.35, 5.7, .33, .18, 1] },
+  muatan: [['tangki', 5.52, { pusat: 1, ujung: 1, R: .27, L: 3.4, s: 4.05, w: '#33455f' }], ['hvar', 2.3, { ts: .1 }], ['hvar', 2.8, { ts: .1 }], ['mk82', 3.5, { ts: .14 }]],
+  antena: [[6.0, .28]],
+}, (K, J) => {
+  K.ulang('moncong', bola(.035, .14, .035, 0, 0, 0, 6), [[.2, .3, 1.28], [-.2, .3, 1.28], [.12, .24, 1.2], [-.12, .24, 1.2]], HITAM);
+  K.add('kait_ekor', pipa([[0, 8.4, 1.3], [0, 10.2, 1.35], [0, 10.45, 1.28]], .035), J.B.kaki);
+});
+
+/* Ciri: mulut udara lonjong pipih di hidung, sayap tersapu 45°, pantat logam gosong, sirip lebar, ekor datar rendah. P 15,2 (dengan pitot) × L 11,82 × T 4,95 */
+jet('jet-pertama-supersonik-54', ['Jet supersonik pertama', G2, 'F-100D', 1954, [11.82, 15.2, 4.95]], {
+  cat: { atas: '#8c8464', bawah: '#b3b6b2', sirip: '#8c8464', kilap: [.7, .08], garis: '#4d4b40' }, kamo: { warna: ['#5b6650', '#434e40'], n: [5, 4], r: [1.7, 1.5], lebar: 5.5, benih: 5 }, panjang: 14.3, geser: .5,
+  badan: [[0, .5, .25, .27, 1.62, 2.3], [.3, .6, .36, .38, 1.63, 2.3], [1.4, .7, .56, .56, 1.7, 2.3], [3, .78, .74, .7, 1.78, 2.3], [5, .84, .82, .8, 1.84, 2.3], [7.5, .84, .82, .82, 1.88, 2.3], [10, .74, .76, .74, 1.92], [12.4, .6, .62, .6, 1.97], [13.4, .54, .55, .54, 2.0]],
+  ruas: [[10.9, 'atas'], [13.4, 'logam']], hidung: { tebal: .03, dalam: .8 }, panel: [1.3, 2.1, 6, 7.6, 9.3, 10.88, 12.1],
+  kanopi: { st: [[2.6, .06, 2.52], [3.1, .3, 2.88], [3.8, .38, 3.08], [4.7, .34, 3.0], [5.8, .16, 2.68]], depan: 3.4, kursi: [[4.3]], jeruji: [1.0] },
+  sayap: { st: [[.6, 4.9, 4.7, 1.62, .32], [2.3, 6.6, 3.55, 1.6, .24], [5.5, 9.85, 1.85, 1.57, .1], [5.91, 10.4, 1.15, 1.56, .05]], garis: [[1.1, .78, 3.0, .76], [3.1, .76, 5.4, .74], [1.0, .12, 5.6, .12]], pagar: [[3.95, .02, .55, .1]] },
+  sirip: [{ st: [[2.45, 9.3, 4.0, 0, .25], [2.9, 10.1, 3.15, 0, .2], [4.7, 11.9, 1.75, 0, .1], [4.95, 12.25, 1.2, 0, .05]], kemudi: [2.75, 3.9, .55] }],
+  ekor: { st: [[.5, 11.35, 2.0, 1.55, .13], [2.6, 13.35, .95, 1.55, .06], [2.75, 13.55, .6, 1.55, .03]], sPoros: 12.7 },
+  nosel: { s: 13.3, z: 2.0, R: .54, L: .9, R2: .47, kelopak: 14 },
+  roda: { depan: [3.3, .25, .14, 2, 1.35], utama: [1.88, 8.1, .42, .22, 1] },
+  pitot: [0, 1.42, .5, 1.5],
+  muatan: [['tangki', 2.75, { R: .33, L: 4.6, w: '#b3b6b2', ts: .3, sirip: 2 }], ['mk82', 1.75, { ts: .22 }], ['napalm', 4.1, { ts: .22 }]],
+  antena: [[6.8, .3]],
+}, (K, J) => { K.ulang('moncong', bola(.035, .3, .035, 0, 0, 0, 6), [[.42, 2.3, 1.22], [-.42, 2.3, 1.22], [.3, 2.35, 1.17], [-.3, 2.35, 1.17]], HITAM); K.add('pipa_isi', pipa([[2.9, 6.9, 1.5], [2.9, 6.2, 1.36], [2.9, 4.6, 1.36]], .035), J.B.bawah); K.add('pipa_isi_kaki', kotak(.03, .3, .22, 2.9, 7.2, 1.52), J.B.bawah); });
+
+/* Ciri: "peluru bersayap": badan sangat panjang ramping, sayap trapesium mungil menukik ke bawah, ekor T, tangki di ujung sayap. P 16,66 × L 6,63 (tanpa tangki ujung) × T 4,09 */
+jet('jet-peluru-58', ['Jet peluru bersayap mungil', G2, 'F-104G', 1958, [7.3, 16.66, 4.09]], {
+  cat: { atas: '#6e7670', bawah: '#b0b6b8', sirip: '#6e7670', radom: '#c4c6bf', garis: '#494f4a' }, kamo: { warna: ['#5a6450'], n: [6], r: [1.4], lebar: 3.2, benih: 17 }, panjang: 16.3,
+  badan: [[0, .012, .012, .012, 1.62], [.3, .07, .07, .07, 1.62], [1.4, .24, .24, .24, 1.62], [2.8, .4, .4, .4, 1.63], [4.4, .47, .5, .48, 1.65], [6.4, .5, .52, .5, 1.66], [9, .56, .56, .55, 1.68], [11.5, .58, .58, .57, 1.7], [13.8, .53, .54, .53, 1.72], [15.4, .45, .45, .45, 1.74]],
+  radom: 1.7, panel: [2.5, 6.4, 8.3, 10, 11.8, 13.6], pitot: [0, 1.62, .03, .25],
+  kanopi: { st: [[3.2, .05, 2.1], [3.7, .25, 2.42], [4.4, .33, 2.62], [5.2, .32, 2.6], [6.1, .16, 2.3]], depan: 3.95, buka: 'samping', kursi: [[4.95]], jeruji: [1.05] },
+  mulut: [{ x: .5, st: [[6.05, .34, .4, .4, 1.68], [7.2, .4, .45, .46, 1.68], [9, .38, .44, .46, 1.68], [11.5, .16, .3, .3, 1.7]], miring: [0, 12], geser: .08, tebal: .02, dalam: .8, kerucut: [.55, 5.8, .26, .85, 1.68] }],
+  sayap: { st: [[.45, 7.75, 4.1, 1.66, .14], [.85, 8.1, 3.7, 1.6, .13], [3.24, 9.15, 1.9, 1.18, .06]], garis: [[1.0, .78, 2.0, .78], [2.1, .78, 3.1, .78], [1.0, .14, 3.1, .14]], rusuk: [2.05], lampu: 0 },
+  sirip: [{ st: [[2.1, 11.6, 4.1, 0, .22], [2.5, 12.9, 3.0, 0, .17], [3.95, 14.75, 1.7, 0, .09]], kemudi: [2.5, 3.6, .5] }, { id: 'perut', st: [[.72, 13.2, .9, 0, .04], [1.2, 12.6, 1.9, 0, .05]] }],
+  lain: [{ id: 'gandaran', seg: 12, st: [[14.6, .02, .02, .02, 4.0], [14.95, .08, .08, .08, 4.0], [16.0, .08, .08, .08, 4.0], [16.55, .02, .02, .02, 4.0]], warna: 'sirip' }],
+  ekor: { st: [[.05, 14.75, 1.75, 4.0, .1], [1.82, 15.55, .75, 4.0, .04]], sPoros: 15.6 },
+  nosel: { s: 15.3, z: 1.74, R: .45, L: .75, R2: .4, kelopak: 14 },
+  roda: { depan: [4.4, .24, .13, 1, 1.35], utama: [1.35, 8.75, .34, .18, 1, 1.4], miring: .8 },
+  muatan: [['tangki', 3.42, { pusat: 1, ujung: 1, R: .24, L: 4.6, s: 7.3, w: '#b0b6b8', sirip: 2 }], ['aim9b', 2.1, { ts: .18 }], ['nuklir', 0, { s: 7.6, ts: .1, R: .22 }]],
+  antena: [[7.4, .24]],
+}, (K, J) => K.add('lubang_gatling', bola(.06, .5, .1, -.44, 5.0, 1.42, 10), HITAM));
+
+/* Ciri: penerobos besar berhidung panjang, mulut udara menyerong ke depan di pangkal sayap, sayap kecil 45°, sirip tinggi bermulut udara di pangkalnya, sirip perut. P 19,6 × L 10,65 × T 5,99 */
+jet('jet-penerobos-61', ['Jet penerobos pembawa bom', G2, 'F-105D', 1961, [10.65, 19.6, 5.99]], {
+  cat: { atas: '#8c8464', bawah: '#b3b6b2', sirip: '#8c8464', radom: '#33373a', kilap: [.7, .08], garis: '#4d4b40' }, kamo: { warna: ['#5b6650', '#434e40'], n: [6, 5], r: [1.8, 1.6], lebar: 5, benih: 7 }, panjang: 19.2,
+  badan: [[0, .012, .012, .012, 2.3], [.3, .1, .1, .1, 2.3], [1.2, .32, .33, .33, 2.32], [2.8, .52, .55, .55, 2.36], [4.8, .62, .68, .68, 2.4], [7.5, .62, .76, .76, 2.42], [10.5, .58, .74, .76, 2.44], [13.5, .72, .78, .76, 2.46], [16, .7, .72, .7, 2.48], [18.0, .58, .58, .58, 2.5]],
+  ruas: [[1.35, 'radom'], [16.9, 'atas'], [18, 'logam']], panel: [2.4, 6.8, 8.4, 11, 12.9, 14.8, 16.88], pitot: [0, 2.3, .04, .7],
+  kanopi: { st: [[3.6, .06, 3.0], [4.1, .29, 3.32], [4.8, .37, 3.52], [5.6, .34, 3.48], [6.6, .17, 3.2]], depan: 4.4, kursi: [[5.3]], jeruji: [1.0] },
+  mulut: [{ x: .98, st: [[6.4, .44, .23, .23, 2.38, 1.8], [8.0, .5, .27, .27, 2.38, 2.2], [9.6, .3, .2, .2, 2.38]], miring: [0, -46], geser: .55, tebal: .025, dalam: 1.3 }],
+  sayap: { st: [[.55, 7.1, 5.3, 2.38, .3], [1.5, 8.0, 4.4, 2.36, .26], [4.95, 11.25, 2.1, 2.24, .1], [5.32, 11.75, 1.4, 2.23, .05]], garis: [[1.4, .8, 3.7, .77], [3.8, .77, 5.0, .75], [1.6, .12, 5.0, .12]], rusuk: [3.75] },
+  sirip: [{ st: [[3.05, 12.7, 5.1, 0, .32], [3.6, 14.4, 3.7, 0, .26], [5.6, 16.4, 1.85, 0, .12], [5.99, 16.95, 1.05, 0, .05]], kemudi: [3.55, 5.0, .62] }, { id: 'perut', st: [[1.22, 14.9, 1.7, 0, .06], [1.85, 14.0, 3.0, 0, .08]] }],
+  ekor: { st: [[.62, 14.75, 2.5, 2.2, .15], [2.5, 16.6, 1.2, 2.2, .06], [2.65, 16.85, .8, 2.2, .03]], sPoros: 16.3 },
+  nosel: { s: 17.9, z: 2.5, R: .59, L: 1.2, R2: .54, kelopak: 4 },
+  roda: { depan: [4.6, .28, .19, 1, 1.9], utama: [2.6, 10.8, .45, .25, 1], sisi: -1 },
+  muatan: [['tangki', 2.0, { R: .35, L: 5.6, w: '#b3b6b2', ts: .3, s: 7.6, sirip: 2 }], ['mk82', 3.4, { ts: .24, n: 2 }], ['mk83', 0, { s: 7.2, ts: .16, n: 2 }], ['mk83', 0, { s: 10.4, ts: .16, n: 2 }]],
+  antena: [[7.6, .3]],
+}, (K, J) => { K.add('mulut_sirip', new Kulit([[12.55, .1, .12, .1, 3.3], [13.6, .13, .16, .15, 3.32], [15.5, .1, .12, .12, 3.35]], { seg: 12, n: 2 }).loft(), J.B.sirip); K.add('mulut_sirip_dalam', silinder(.085, .03, 0, 12.54, 3.3, 'y', 12), HITAM); K.add('lubang_gatling', bola(.06, .5, .1, -.44, 2.6, 2.6, 10), HITAM); });
+
+/* Ciri: delta besar, badan "botol soda", mulut udara tinggi di belakang kokpit, sirip terpotong datar di ujung, tanpa ekor datar. P 21,55 × L 11,67 × T 6,18 */
+jet('jet-pencegat-delta-59', ['Pencegat delta jarak jauh', G2, 'F-106A', 1959, [11.67, 21.55, 6.18]], {
+  cat: { atas: '#8f989c', bawah: '#8f989c', sirip: '#8f989c', radom: '#33373a' }, panjang: 20.7,
+  badan: [[0, .012, .012, .012, 2.35], [.35, .1, .1, .1, 2.35], [1.6, .34, .33, .33, 2.36], [3.4, .55, .54, .56, 2.38], [5.6, .66, .7, .72, 2.42], [8.5, .7, .82, .82, 2.45, 2.3], [12, .66, .8, .8, 2.47, 2.2], [15.5, .74, .78, .78, 2.5], [18.6, .64, .66, .66, 2.55], [19.7, .57, .58, .58, 2.57]],
+  radom: 1.9, panel: [2.8, 7.2, 9.4, 11.6, 13.6, 15.8, 17.6], pitot: [0, 2.35, .04, .95],
+  kanopi: { st: [[3.7, .06, 2.98], [4.3, .3, 3.32], [5.1, .37, 3.52], [6.0, .34, 3.5], [7.2, .2, 3.28]], depan: 4.6, kursi: [[5.55]], jeruji: [Math.PI / 2 - .001], bingkai: [6.5] },
+  mulut: [{ x: .78, st: [[7.35, .3, .5, .46, 2.62, 3], [8.8, .34, .5, .5, 2.62, 3], [11, .3, .42, .46, 2.6, 2.4], [13.5, .08, .2, .2, 2.6]], miring: [0, 18], geser: .12, tebal: .025, dalam: 1.0, sekat: [.6, 7.05, .5, 2.62, .8] }],
+  lain: [{ id: 'punuk', st: [[6.9, .2, .3, .2, 3.05], [9, .22, .32, .2, 3.08], [13, .18, .26, .2, 3.08], [18.5, .1, .14, .2, 3.05]], seg: 14 }],
+  sayap: { st: [[.55, 7.6, 10.1, 1.95, .4], [5.55, 15.9, 1.75, 1.95, .07], [5.83, 16.7, .8, 1.95, .04]], gerakan: [1.0, 5.4, .75, 'elev'], garis: [[1.3, .1, 5.4, .13], [2.9, .87, 2.92, .99]], pagar: [[3.7, .0, .1, .12]], rusuk: [2.9] },
+  sirip: [{ st: [[3.1, 12.9, 5.4, 0, .34], [6.18, 16.8, 1.75, 0, .1]], kemudi: [3.6, 5.6, .7] }],
+  nosel: { s: 19.55, z: 2.57, R: .58, L: 1.15, R2: .5, warna: '#77706a' },
+  roda: { depan: [5.0, .25, .15, 2, 1.9], utama: [2.35, 12.6, .45, .22, 1] },
+  muatan: [['tangki', 1.95, { R: .33, L: 6.2, s: 9.6, ts: .16, sirip: 1 }], ['aim4', .22, { badan: 1, s: 8.4, z: 1.33, ts: .2 }]],
+  antena: [[9.6, .3]], antenab: [[5.9, .22]],
+}, (K, J) => { DUA.forEach(([s, n]) => K.add('pintu_rudal' + n, kotak(.02, 3.4, .36, s * .5, 10.0, 1.52, .01, [0, s * 14, 0]), J.B.atas)); });
+
+/* Ciri: mulut udara di bawah hidung kecil, sayap tinggi yang bisa dimiringkan, badan panjang seperti buaya, rudal di sisi badan. P 16,53 × L 10,87 × T 4,8 */
+jet('jet-buaya-57', ['Jet kapal induk sayap angkat', G2, 'F-8E Crusader', 1957, [10.87, 16.53, 4.8]], {
+  cat: { atas: '#959da0', bawah: '#d2d4d0', sirip: '#959da0', radom: '#33373a' }, panjang: 16.4,
+  badan: [[0, .012, .012, .012, 1.95], [.25, .09, .09, .09, 1.95], [.9, .27, .26, .3, 1.92], [1.8, .43, .42, .7, 1.86, 2, 2.4], [3.4, .56, .54, .84, 1.86, 2, 2.8], [5.4, .62, .66, .88, 1.88, 2.2, 3], [8, .64, .66, .88, 1.9, 2.4, 3], [11, .62, .64, .78, 1.92, 2.3, 2.5], [13.6, .56, .56, .62, 1.94], [15.0, .52, .52, .52, 1.95]],
+  radom: .8, ruas: [[.8, 'radom'], [12.9, 'atas'], [15, 'logam']], panel: [2.6, 9.9, 11.5, 12.88, 14.1], pitot: [0, 1.95, .04, .35], belah: 1,
+  kanopi: { st: [[2.0, .06, 2.38], [2.4, .27, 2.7], [3.0, .35, 2.9], [3.8, .33, 2.87], [4.7, .18, 2.6]], depan: 2.6, kursi: [[3.5]], jeruji: [1.0] },
+  mulut: [{ st: [[.95, .33, .2, .3, 1.42, 2.6], [1.8, .44, .28, .36, 1.4, 2.6], [3.4, .5, .3, .38, 1.4, 2.8], [4.6, .4, .2, .2, 1.4]], miring: [10, 0], geser: .06, tebal: .025, dalam: .8, warna: 'bawah', seg: 22 }],
+  lain: [{ id: 'punggung_sayap', st: [[5.4, .3, .1, .3, 2.45, 3], [6.4, .52, .32, .3, 2.42, 3.4], [9.2, .52, .3, .3, 2.4, 3.4], [10.2, .3, .1, .2, 2.4, 3]], seg: 20 }],
+  sayap: { st: [[.3, 5.9, 4.4, 2.58, .28], [3.3, 8.85, 2.55, 2.42, .16], [3.32, 8.6, 2.8, 2.42, .16], [5.1, 10.2, 1.6, 2.32, .08], [5.43, 10.75, .85, 2.3, .04]], garis: [[.9, .8, 3.1, .77], [3.45, .78, 5.0, .75], [.8, .1, 5.1, .13], [3.42, .03, 3.44, .97]], rusuk: [] },
+  sirip: [{ st: [[2.35, 9.6, 5.2, 0, .3], [2.85, 11.1, 3.8, 0, .24], [4.6, 13.55, 1.6, 0, .09], [4.8, 13.95, 1.05, 0, .04]], kemudi: [2.8, 3.95, .55] }, { id: 'perut', x: .42, warna: 'bawah', st: [[.88, 12.0, 1.1, .2, .04], [1.35, 11.4, 1.9, 0, .05]] }],
+  ekor: { st: [[.5, 12.7, 2.2, 1.85, .13], [2.6, 14.9, 1.0, 1.95, .06], [2.75, 15.15, .6, 1.96, .03]], sPoros: 14.2 },
+  nosel: { s: 14.9, z: 1.95, R: .52, L: .95, R2: .46, kelopak: 14 },
+  roda: { depan: [3.2, .25, .14, 2, 1.2], utama: [1.3, 9.3, .33, .19, 1, 1.35], miring: .75 },
+  muatan: [['aim9b', 1.0, { badan: 1, s: 3.9, z: 2.1, samping: .3 }], ['aim9b', 1.0, { badan: 1, s: 3.9, z: 1.62, samping: .3 }], ['mk82', 2.6, { ts: .26, n: 2 }]],
+  antena: [[5.0, .25]],
+}, (K, J) => { DUA.forEach(([s, n]) => K.ulang('moncong' + n, bola(.035, .22, .04, 0, 0, 0, 6), [[s * .54, 3.3, 1.55], [s * .57, 3.4, 1.7]], HITAM)); K.add('kait_ekor', pipa([[0, 12.6, 1.28], [0, 14.6, 1.15], [0, 14.85, 1.05]], .035), J.B.kaki); });
+
+/* Ciri: mulut udara bundar berkerucut di hidung, dua mesin ditumpuk atas-bawah, sayap delta yang belakangnya terpotong masuk, tangki perut besar, rudal di sisi hidung. P 16,84 × L 10,62 × T 5,97 */
+jet('jet-mesin-tumpuk-59', ['Pencegat dua mesin tumpuk', G2, 'Lightning F.6', 1959, [10.62, 16.84, 5.97]], {
+  cat: { ...PERAK, radom: '#3b3f43' }, panjang: 15.9, geser: .3,
+  badan: [[0, .47, .47, .47, 2.1], [.3, .53, .54, .54, 2.1], [1.6, .62, .68, .72, 2.12, 2.2], [3.4, .68, .86, .9, 2.14, 2.6], [5.5, .7, 1.0, .98, 2.14, 3], [8.5, .7, 1.02, 1.0, 2.16, 3], [11.5, .66, 1.0, .98, 2.2, 3], [13.8, .6, 1.02, 1.0, 2.24, 2.8], [15.2, .52, 1.0, 1.0, 2.26, 2.6]],
+  hidung: { tebal: .025, dalam: .9, kerucut: [-.35, .27, .8] }, panel: [1.0, 5.6, 7.5, 9.4, 11.4, 13.2, 14.4], belah: 0,
+  kanopi: { st: [[1.75, .07, 2.85], [2.2, .31, 3.2], [2.9, .4, 3.4], [3.8, .37, 3.38], [5.2, .2, 3.18]], depan: 2.65, kursi: [[3.5]], jeruji: [1.0], bingkai: [4.3] },
+  sayap: { st: [[.6, 5.35, 6.1, 2.2, .3], [2.2, 8.15, 4.3, 2.16, .22], [2.5, 8.7, 3.3, 2.15, .18], [4.95, 12.6, 1.95, 2.09, .09], [5.31, 13.5, .85, 2.08, .04]], garis: [[.9, .8, 2.15, .82], [2.6, .8, 4.9, .74], [1.0, .08, 5.0, .12]], rusuk: [2.45], pagar: [[4.3, 0, .12, .1]] },
+  sirip: [{ st: [[3.05, 10.4, 4.4, 0, .28], [3.6, 11.4, 3.6, 0, .22], [5.75, 13.45, 1.95, 0, .1], [5.97, 13.9, 1.35, 0, .05]], kemudi: [3.4, 5.3, .5] }],
+  ekor: { st: [[.55, 12.35, 2.3, 1.75, .14], [2.1, 14.7, 1.0, 1.75, .06], [2.25, 15.1, .5, 1.75, .03]], sPoros: 14.0 },
+  lain: [{ id: 'perut', st: [[3.6, .1, .3, .1, 1.35], [4.6, .5, .3, .3, 1.32, 2.4], [7, .6, .3, .36, 1.3, 2.4], [9.4, .52, .3, .32, 1.32, 2.4], [11.2, .1, .3, .1, 1.35]], warna: 'atas', panel: [5.6, 8.2] }],
+  nosel: [{ s: 15.1, z: 2.76, R: .48, L: .8, R2: .42, id: 'a' }, { s: 15.1, z: 1.76, R: .48, L: .8, R2: .42, id: 'b' }],
+  roda: { depan: [2.7, .26, .13, 1, 1.5], utama: [2.6, 9.0, .42, .16, 1], sisi: 1 },
+  pitot: [0, 1.66, .5, 1.2],
+  muatan: [['firestreak', 1.08, { badan: 1, s: 2.9, z: 1.85, samping: .4 }]],
+  antena: [[6.8, .26]],
+}, (K, J) => DUA.forEach(([s, n]) => {   // tangki feri di ATAS sayap, tanda pengenalnya
+  K.add('tiang_atas' + n, `extrude2d([(8.3,2.2),(10.1,2.2),(9.9,2.72),(8.6,2.72)], z0=-.05, z1=.05) | rot(90,0,90) | move(${f(s * 2.6)},0,0)`, J.B.bawah);
+  senjata(K, 'r_tangki1' + n, 'tangki', s * 2.6, 7.0, 2.98, { R: .32, L: 4.6, w: '#aeb3b6', sirip: 1 });
+}));
+
+/* Ciri: delta murni tanpa ekor datar, badan tawon, mulut udara setengah lingkaran berkerucut, hidung kerucut ramping. P 15,03 × L 8,22 × T 4,5 */
+{
+  const Z = 1.8;
+  jet('jet-delta-61', ['Jet delta 1961', G2, 'Mirage IIIE', 1961, [8.22, 15.03, 4.5]], {
+    cat: { atas: '#8f8a6a', bawah: '#a9b4b9', sirip: '#8f8a6a', radom: '#33373a', kilap: [.7, .08], garis: '#5a5746' }, kamo: { warna: ['#7a5f48', '#5e6a50'], n: [4, 5], r: [1.4, 1.4], lebar: 4, benih: 14 }, panjang: 14.4,
+    badan: [[0, .012, .012, .012, Z - .02], [.3, .07, .07, .07, Z - .02], [1.3, .24, .23, .24, Z - .01], [2.7, .41, .41, .45, Z], [4.4, .5, .52, .56, Z], [6.2, .58, .54, .58, Z], [8.6, .6, .55, .58, Z], [11, .56, .54, .55, Z], [13.2, .47, .47, .47, Z]],
+    radom: 1.55, panel: [2.2, 6.6, 8.2, 9.8, 11.4, 12.6], pitot: [0, Z - .02, .03, .65],
+    kanopi: { st: [[3.0, .05, Z + .43], [3.5, .26, Z + .72], [4.1, .33, Z + .89], [4.8, .31, Z + .88], [5.8, .15, Z + .62]], depan: 3.75, kursi: [[4.55]], jeruji: [1.05] },
+    mulut: [{ x: .5, st: [[5.0, .3, .45, .45, Z - .03], [6.2, .36, .48, .5, Z - .03], [8.2, .26, .4, .44, Z], [9.8, .08, .2, .2, Z]], miring: [0, 14], geser: .08, tebal: .02, dalam: .8, kerucut: [.54, 4.8, .22, .75, Z - .03] }],
+    lain: [{ id: 'punuk', st: [[5.5, .14, .3, .2, Z + .3], [7, .17, .3, .2, Z + .36], [10, .13, .2, .2, Z + .4], [12.4, .06, .1, .2, Z + .38]], seg: 12 }],
+    sayap: { st: [[.5, 5.85, 6.55, Z - .3, .26], [4.11, 12.0, .65, Z - .3, .03]], gerakan: [.8, 3.8, .55, 'elev'], garis: [[1.0, .09, 3.8, .12], [2.3, .9, 2.32, .99]], rusuk: [2.3], pagar: [[2.75, .0, .06, .1]] },
+    sirip: [{ st: [[Z + .45, 8.7, 4.4, 0, .2], [Z + .9, 9.9, 3.4, 0, .16], [4.5, 12.4, 1.1, 0, .05]], kemudi: [Z + .75, Z + 2.2, .6] }],
+    nosel: { s: 13.1, z: Z, R: .48, L: 1.1, R2: .4 },
+    roda: { depan: [4.35, .23, .13, 1, 1.4], utama: [1.57, 9.1, .38, .18, 1] },
+    muatan: [['aim9b', 3.3, { ts: .14 }], ['tangki', 2.05, { R: .27, L: 4.4, s: 7.4, w: '#a9b4b9', ts: .2 }], ['r530', 0, { s: 7.2, ts: .16 }]],
+    antena: [[7.6, .24]], antenab: [[4.2, .2]],
+  });
+}
+
+/* Ciri: delta ganda (pangkal lebar lalu ujung tersapu lebih landai), mulut udara lonjong di pangkal sayap, tanpa ekor datar. P 15,35 × L 9,42 × T 3,89 */
+jet('jet-delta-ganda-60', ['Jet delta ganda', G2, 'Saab J 35F Draken', 1960, [9.42, 15.35, 3.89]], {
+  cat: { atas: '#5c6e64', bawah: '#97a3a8', sirip: '#5c6e64', radom: '#33373a', garis: '#3c4842' }, kamo: { warna: ['#46546a'], n: [6], r: [1.6], lebar: 4.6, benih: 6 }, panjang: 15,
+  badan: [[0, .012, .012, .012, 1.72], [.3, .09, .09, .09, 1.72], [1.3, .31, .31, .31, 1.72], [2.8, .5, .5, .5, 1.72], [4.6, .6, .6, .58, 1.72], [7, .64, .64, .6, 1.72], [9.5, .62, .62, .6, 1.72], [12, .56, .56, .55, 1.74], [13.7, .5, .5, .5, 1.76]],
+  radom: 1.45, panel: [2.2, 6.4, 8, 9.8, 11.4, 12.8], pitot: [0, 1.72, .03, .5],
+  kanopi: { st: [[2.6, .06, 2.17], [3.1, .3, 2.5], [3.7, .37, 2.68], [4.5, .35, 2.66], [5.6, .2, 2.44]], depan: 3.35, kursi: [[4.2]], jeruji: [1.05], bingkai: [4.95] },
+  mulut: [{ x: .86, st: [[4.1, .3, .3, .3, 1.68, 2.1], [5.4, .44, .33, .33, 1.68, 2.2], [7.5, .5, .28, .3, 1.68, 2.2], [10, .4, .16, .2, 1.68]], miring: [0, 16], geser: .08, tebal: .022, dalam: .8 }],
+  sayap: { st: [[.5, 4.6, 8.8, 1.62, .52], [1.15, 5.0, 8.3, 1.62, .46], [2.55, 9.0, 4.45, 1.6, .24], [2.9, 9.5, 3.95, 1.59, .2], [4.5, 11.3, 1.65, 1.56, .06], [4.71, 11.75, 1.0, 1.55, .03]], gerakan: [1.2, 4.35, .62, 'elev'], garis: [[1.4, .07, 2.5, .08], [3.0, .12, 4.4, .14], [2.6, .84, 2.62, .99]], rusuk: [2.6] },
+  sirip: [{ st: [[2.2, 9.2, 4.7, 0, .28], [2.6, 10.6, 3.2, 0, .2], [3.7, 12.6, 1.45, 0, .09], [3.89, 13.0, .85, 0, .04]], kemudi: [2.55, 3.4, .5] }],
+  nosel: { s: 13.6, z: 1.76, R: .51, L: 1.1, R2: .43 },
+  roda: { depan: [4.0, .25, .14, 1, 1.35], utama: [1.35, 8.75, .37, .19, 1] },
+  muatan: [['aim4', 3.0, { ts: .16, w: '#c9ccc6' }], ['aim9b', .42, { badan: 1, s: 7.4, ts: .14 }], ['tangki', .42, { badan: 1, R: .24, L: 3.6, s: 9.3, ts: .12, w: '#97a3a8' }]],
+  antena: [[7.0, .22]],
+}, (K, J) => DUA.forEach(([s, n]) => { K.add('roda_ekor' + n, silinder(.09, .07, s * .22, 12.9, .82, 'x', 14), HITAM); K.add('roda_ekor_kaki' + n, kotak(.04, .08, .42, s * .22 + s * .055, 12.85, 1.05), J.B.kaki); }));
+
+/* Ciri: hidung bolong bersekat, dua mesin berdampingan, sayap tersapu tajam 55° berpagar tinggi, meriam di pangkal sayap. P 14,64 (dengan pitot) × L 9,0 × T 3,88 */
+jet('jet-hidung-bolong-55', ['Jet hidung bolong dua mesin', G2, 'MiG-19S', 1955, [9, 14.64, 3.88]], {
+  cat: { ...PERAK }, panjang: 12.5, geser: .9,
+  badan: [[0, .4, .42, .42, 1.58], [.4, .5, .52, .52, 1.58], [1.4, .62, .64, .64, 1.6], [3, .7, .72, .7, 1.62], [5, .74, .74, .7, 1.64], [7.4, .84, .7, .66, 1.65, 2.3], [9.6, .86, .58, .56, 1.67, 2.6], [11.4, .8, .46, .46, 1.7, 2.8]],
+  hidung: { tebal: .03, sekat: .09 }, panel: [.38, 1.5, 5.4, 6.8, 8.4, 9.8],
+  kanopi: { st: [[2.2, .06, 2.32], [2.6, .28, 2.62], [3.1, .34, 2.8], [3.8, .33, 2.79], [4.9, .17, 2.5]], depan: 2.9, buka: 'geser', kursi: [[3.55]], bingkai: [4.2] },
+  sayap: { st: [[.6, 3.9, 4.1, 1.6, .28], [4.3, 9.15, 1.75, 1.45, .09], [4.5, 9.6, 1.05, 1.44, .04]], pagar: [[2.35, .08, 1, .22]], garis: [[1.0, .8, 2.25, .78], [2.5, .77, 4.2, .74], [.9, .1, 4.3, .12]], rusuk: [] },
+  sirip: [{ st: [[2.2, 7.3, 4.0, 0, .24], [2.6, 8.5, 2.95, 0, .19], [3.7, 10.3, 1.5, 0, .09], [3.88, 10.7, .9, 0, .04]], kemudi: [2.55, 3.5, .45] }, { id: 'perut', st: [[.95, 9.6, 1.2, 0, .04], [1.25, 9.1, 1.9, 0, .05]] }],
+  ekor: { st: [[.7, 9.75, 1.75, 1.75, .12], [2.45, 11.9, .75, 1.75, .05], [2.58, 12.1, .4, 1.75, .03]], sPoros: 11.3 },
+  nosel: [{ x: .41, s: 11.3, z: 1.7, R: .4, L: .6, R2: .35, kelopak: 12 }],
+  roda: { depan: [1.9, .26, .13, 1, 1.15], utama: [2.05, 6.3, .36, .18], sisi: -1 },
+  pitot: [0, 1.28, .5, 2.8],
+  muatan: [['tangki', 2.75, { R: .26, L: 3.6, w: '#aeb3b6', ts: .16, sirip: 1 }], ['ub32', 1.55, { R: .16, L: 1.5, ts: .14 }]],
+  antena: [[5.6, .28]],
+}, (K, J) => { DUA.forEach(([s, n]) => { K.add('meriam_sayap' + n, silinder(.03, 1.5, s * .98, 3.95, 1.58, 'y', 10), HITAM); K.add('selongsong' + n, new Kulit([[4.1, .05, .05, .05, 1.58], [4.7, .08, .09, .09, 1.58], [5.6, .02, .02, .02, 1.58]], { seg: 10, n: 2, xc: s * .98 }).loft(), J.B.atas); }); K.add('meriam_hidung', silinder(.028, 1.2, .34, .95, 1.06, 'y', 10), HITAM); });
+
+/* Ciri: badan silinder besar berhidung bolong berkerucut kecil, sayap tersapu 62° berpagar dua, dua pipa saluran di punggung, dua pitot di hidung. P 18,0 (dengan pitot) × L 9,31 × T 4,99 */
+jet('jet-serang-pipa-59', ['Jet serang badan pipa', G2, 'Su-7BKL', 1959, [9.31, 18, 4.99]], {
+  cat: { atas: '#8b8463', bawah: '#a4b3bb', sirip: '#8b8463', kilap: [.7, .08], garis: '#55523f' }, kamo: { warna: ['#5f6a4d'], n: [7], r: [1.7], lebar: 4.6, benih: 13 }, panjang: 16.4, geser: .7,
+  badan: [[0, .5, .5, .5, 2.0], [.5, .57, .57, .57, 2.0], [1.8, .67, .68, .68, 2.0], [4, .74, .77, .75, 2.0], [7, .77, .78, .77, 2.0], [10, .77, .78, .77, 2.0], [12.8, .73, .73, .73, 2.0], [15.2, .6, .6, .6, 2.0]],
+  hidung: { tebal: .025, dalam: 1, kerucut: [-.2, .24, .75, '#3f6b57'] }, panel: [.5, 2, 6.4, 8, 9.8, 11.6, 13.4],
+  kanopi: { st: [[2.9, .06, 2.78], [3.3, .28, 3.08], [3.9, .35, 3.27], [4.6, .33, 3.24], [5.7, .18, 2.92]], depan: 3.65, buka: 'geser', kursi: [[4.35]], jeruji: [1.05] },
+  lain: [{ id: 'pipa_punggung', x: .24, st: [[5.3, .05, .05, .05, 2.74], [6, .09, .1, .1, 2.74], [11.5, .09, .1, .1, 2.74], [12.4, .03, .04, .04, 2.72]], seg: 10, n: 1 }],
+  sayap: { st: [[.6, 5.4, 5.7, 1.85, .34], [2.0, 8.0, 3.75, 1.8, .26], [4.4, 12.2, 1.85, 1.68, .1], [4.655, 12.75, 1.05, 1.67, .04]], pagar: [[2.6, .02, .85, .2], [4.35, .0, .5, .16]], garis: [[.95, .8, 2.5, .78], [2.8, .78, 4.2, .74]], rusuk: [] },
+  sirip: [{ st: [[2.65, 10.6, 4.4, 0, .28], [3.1, 11.7, 3.3, 0, .22], [4.8, 13.9, 1.65, 0, .1], [4.99, 14.3, 1.1, 0, .05]], kemudi: [2.95, 4.5, .55] }],
+  ekor: { st: [[.6, 12.75, 2.3, 1.95, .14], [2.2, 14.95, 1.1, 1.95, .06], [2.35, 15.2, .7, 1.95, .03]], sPoros: 14.4 },
+  nosel: { s: 15.1, z: 2.0, R: .6, L: .6, R2: .54 },
+  roda: { depan: [2.6, .29, .16, 1, 1.45], utama: [1.95, 8.5, .44, .22], sisi: -1 },
+  pitot: [[.2, 2.6, .5, 2.1], [-.2, 2.6, .5, 1.3]],
+  muatan: [['ub32', 2.95, { ts: .2 }], ['fab500', 1.35, { ts: .2 }], ['tangki', .4, { badan: 1, R: .3, L: 4.2, s: 6.2, w: '#a4b3bb', ts: .12, sirip: 1 }]],
+  antena: [[6.4, .3]], antenab: [[4.6, .2]],
+}, (K, J) => { DUA.forEach(([s, n]) => { K.add('meriam_sayap' + n, silinder(.03, .7, s * .86, 6.0, 1.86, 'y', 10), HITAM); K.add('gandaran' + n, new Kulit([[13.9, .01, .01, .01, 1.95], [14.6, .05, .05, .05, 1.95], [15.6, .04, .04, .04, 1.95]], { seg: 10, n: 2, xc: s * 2.3 }).loft(), J.B.atas); }); });
 
 if (import.meta.url === `file://${process.argv[1]}`) tulis('kit-alut-jet.mjs', ASET);

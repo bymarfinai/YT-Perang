@@ -38,6 +38,7 @@ export class Kapal extends Rakit {
     super(kunci);
     Object.assign(this, { poros: {}, gerak: {}, anak: {}, titik: { duduk: [], berdiri: [], kamera: [] }, warna: {} });
   }
+  unik(n) { const k = this.nama.get(n) || 0; this.nama.set(n, k + 1); return k ? `${n}_v${k}` : n; }
   ulangSkala(nama, bentuk, titik, bahan, putar, skala) { this.isi.push({ nama: this.unik(nama), bentuk, bahan, titik, putar, skala }); }
   get baris() {
     const t3 = a => `[${a.map(p => P(...p)).join(',')}]`, out = [];
@@ -74,7 +75,9 @@ export class Kapal extends Rakit {
       return Math.max(cu, (B / 2) * mid(z) * (1 - (1 - t) ** runc(z)) * (r + (1 - r) * (1 - (1 - s) ** q)));
     };
     this.ujung = z => [-L / 2 + hal(z), L / 2 - bur(z)];
-    const n = o.titik ?? 30, bagi = Array.from({ length: n }, (_, i) => { const t = i / (n - 1); return .5 * t + .5 * (t < .5 ? 2 * t * t * (t < .5 ? 1 : 0) : 1 - 2 * (1 - t) ** 2); });
+    const bd = o.bundar ?? 0;
+    if (bd) { const hb0 = this.hb; this.hb = (y, z) => { const b = L / 2 - bur(z), s = jepit((b - y) / (bd * L)); return Math.max(cu, hb0(y, z) * Math.sqrt(1 - (1 - s) ** 2)); }; }
+    const n = o.titik ?? 30, bagi0 = Array.from({ length: n }, (_, i) => { const t = i / (n - 1); return .5 * t + .5 * (t < .5 ? 2 * t * t * (t < .5 ? 1 : 0) : 1 - 2 * (1 - t) ** 2); }), bagi = bd ? [...bagi0.slice(0, -1), 1 - bd * .45, 1 - bd * .22, 1 - bd * .08, 1 - bd * .015, 1].sort((a, b) => a - b) : bagi0;
     this.garisAir = (z, d = 0) => { const [a, b] = this.ujung(z), ys = bagi.map(t => a + d + (b - a - 2 * d) * t); return [...ys.map(y => [Math.max(this.hb(y, z) - d, .03), y]), ...ys.map(y => [-Math.max(this.hb(y, z) - d, .03), y]).reverse()]; };
     const tingkat = (zs, d = 0) => loftZ([...new Set(zs.map(z => +z.toFixed(4)))].sort((a, b) => a - b).map(z => [z, this.garisAir(z, d)]));
     const patah = (o.tampang || []).map(p => p[0]).filter(z => z > T + g && z < zMaks - .05);
@@ -103,7 +106,7 @@ export class Kapal extends Rakit {
       ruas.filter(r => r.length > 1).forEach((r, i) => {
         const z0 = Math.min(...r.map(p => p[1])), z1 = Math.max(...r.map(p => p[1]));
         r = r.map((p, k) => [p[0] + (k === 0 && i > 0 ? .02 : k === r.length - 1 && i < ruas.length - 1 ? -.02 : 0), p[1]]);
-        this.add('geladak_' + i, `${tingkat(z1 - z0 > .1 ? deretan(z0 - .06, z1 + .03, 3) : [z0 - .06, z1 + .03], o.tepiDek ?? Math.min(.18, B * .02))} | intersect(${prismaX([...r.map(([y, z]) => [y, z - .05]), ...r.map(([y, z]) => [y, z + .028]).reverse()], -B, B)})`, (o.bahanDek || [])[i] || W.dek);
+        this.add('geladak_' + i, `${tingkat(z1 - z0 > .1 ? deretan(z0 - .06, z1 + .03, 3) : [z0 - .06, z1 + .03], o.tepiDek ?? Math.min(.18, B * .02))} | intersect(${prismaX([...r.map(([y, z]) => [y, z - .05]), ...r.map(([y, z]) => [y, z + .028]).reverse()], -B, B)})${(o.lubang || []).map(l => ` | cut(${l})`).join('')}`, (o.bahanDek || [])[i] || W.dek);
       });
     }
     return this;
@@ -419,9 +422,10 @@ export function pesawatBaling({ L = 10, S = 13, cat = CAT('#3c4f63'), perut = ca
   const dr = [[`${tubuh} | add(${sy(-1, z - R * .6)}) | add(${sy(1, z - R * .6)})${biplan ? ` | add(${sy(-1, z + R * 1.9)}) | add(${sy(1, z + R * 1.9)})` : ''}`, cat],
     [`${sayap(-1, [[0, 0, L * .13, 0, .09], [S * .17, L * .04, L * .07, 0, .08]], 4)} | add(${sayap(1, [[0, 0, L * .13, 0, .09], [S * .17, L * .04, L * .07, 0, .08]], 4)}) | move(0,${f(y(.86))},${f(z + R * .55)}) | add(${sirip([[z + R * .3, y(.8), L * .19, 0, .08], [z + L * .15, y(.9), L * .09, 0, .08]], 5)})`, cat],
     [`${bola(R * .55, L * (kaca > .5 ? .17 : .09), R * .75, 0, y(.4), z + R * .85, 12)}`, KACA_LAUT],
-    [`${bubutY([[0, -.1], [R * .4, -.1], [R * .3, R * .5], [0, R * .8]], 0, y(.02), z, 10)} | add(${jumlah([0, 1, 2].map(i => `box(${f(L * .022)},.05,${f(L * .16)}) | move(0,0,${f(L * .08)}) | rot(0,${i * 120 + 20},0) | move(0,${f(y(0))},${f(z)})`))}) | add(${jumlah(DUAS.map(s => `${silinder(L * .012, z - R - .1, s * S * .11, y(dorong + .04), (z - R * .6) / 2 + .1)} | add(${silinder(L * .038, L * .02, s * S * .11 + s * .1, y(dorong + .03), L * .038, 'x', 12)})`))}) | add(${silinder(L * .015, .1, 0, y(.93), L * .03, 'x', 8)}) | add(${kotak(.06, .06, z, 0, y(.93), z / 2)})`, GELAP]];
+    [`${bubutY([[0, -.1], [R * .4, -.1], [R * .3, R * .5], [0, R * .8]], 0, y(.02), z, 10)} | add(${jumlah([0, 1, 2].map(i => `box(${f(L * .022)},.05,${f(L * .16)}) | move(0,0,${f(L * .08)}) | rot(0,${i * 120 + 20},0) | move(0,${f(y(0))},${f(z)})`))}) | add(${jumlah(DUAS.map(s => `${silinder(L * .012, z - R - .1, s * S * .11, y(dorong + .04), (z - R * .6) / 2 + .1)} | add(${silinder(L * .038, L * .02, s * S * .11 + s * .1, y(dorong + .03), L * .038, 'x', 12)})`))}) | add(${silinder(L * .015, .1, 0, y(.93), L * .11, 'x', 8)}) | add(${kotak(.06, .06, z - L * .1, 0, y(.93), z / 2 + L * .05)})`, GELAP]];
   if (biplan) dr.push([jumlah(DUAS.flatMap(s => [.18, .36].map(k => kotak(.07, .07, R * 2.5, s * S * k, y(dorong) + akar * .3, z + R * .65)))), BAJA]);
-  return dr;
+  const yr = y(dorong + .03);   // berdiri di atas roda ekor: hidung mendongak
+  return dr.map(([b, m]) => [`${b} | move(0,${f(-yr)},0) | rot(-8.6,0,0) | move(0,${f(yr)},0)`, m]);
 }
 /** jet geladak: sayap [akar, ujung, sapuan] m; ekor 1|2; kanard; delta; lipat; hidung ke −y */
 export function pesawatJet({ L = 18, S = 13, cat = CAT('#8f999f'), gelap = CAT('#5f6a71'), akar = L * .3, ujung = L * .09, sapu = L * .17, ekor = 2, kanard = false, delta = false, lipat = .62, mesin = 2, w = L * .075, mulut = 'sisi', siluman = false, tanpaAwak = false } = {}) {
@@ -477,8 +481,8 @@ Object.assign(Kapal.prototype, {
   /** galeri samping geladak terbang (jalan sempit + pagar) sepanjang sisi */
   galeri(nama, x, u0, u1, z, w = 1.6) { const y0 = this.y(u0), y1 = this.y(u1), s = Math.sign(x); this.add(nama, kotak(w, y1 - y0, .16, x, (y0 + y1) / 2, z), this.warna.atas); this.pagar(nama + '_pagar', [[x + s * w * .48, y0, z], [x + s * w * .48, y1, z]], { jarak: 3.5 }); this.ulang(nama + '_siku', `${prismaY([[-s * w * .5, -.1], [-s * w * .5, -1.6], [s * w * .5, -.1]].sort((a, b) => 0), -.08, .08)}`, deretan(y0 + .5, y1 - .5, Math.max(2, Math.round((y1 - y0) / 7))).map(y => [x, y, z]), this.warna.atas); },
 });
-/** gandakan letak [x,u,z,arah] ke kiri-kanan */
-export const dua = letak => letak.flatMap(([x, u, z, a = 0]) => [[x, u, z, a], [-x, u, z, -a]]);
+/** gandakan letak [x,u,z,arah] ke kiri-kanan; laras dirapatkan sejajar kapal (sikap berlayar) kecuali tetap = true */
+export const dua = (letak, tetap) => letak.flatMap(([x, u, z, b = 0]) => { const a = tetap ? b : b > 50 && b <= 90 ? 16 : b > 90 && b < 130 ? 164 : b; return [[x, u, z, a], [-x, u, z, -a]]; });
 /** rakit apung lonjong tergantung di dinding */
 ALAT.carley = (cat = CATK) => [[`torus(.8,.17,segs=18,rings=8) | scale(1,1.7,1)`, cat], [`${kotak(1.2, 2.3, .06)}`, KANVAS]];
 /** pesawat apung + ketapel putar */

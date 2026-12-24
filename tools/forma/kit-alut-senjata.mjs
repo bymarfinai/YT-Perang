@@ -21,9 +21,9 @@ import { Rakit, bubutY, CAT, HITAM, KROM, KARET, KAYU, KULIT, KANVAS, BENING, M,
 const f = n => +(+n).toFixed(5);
 const T2 = a => `[${a.map(([a, b]) => `(${f(a)},${f(b)})`).join(',')}]`;
 const T3 = a => `[${a.map(p => `(${p.map(f).join(',')})`).join(',')}]`;
-export const BIRU = CAT('#596069', .42, .3), PARKER = CAT('#6a6e68', .6, .2), GELAP = CAT('#44474c', .55, .15), BAJA = CAT('#a3a8ac', .38, .45), POLIMER = CAT('#4a4c50', .8, .02);
-export const TAN = CAT('#b39c73', .7, .05), HIJAU = CAT('#59633f', .72, .05), ABU = CAT('#7d8284', .5, .4), KUNINGAN = M('brass', hex('#c9a04a'), .35, .6), TEMBAGA = M('brass', hex('#b06a3c'), .4, .5);
-export const WALNUT = M('oak', hex('#7b4a2a'), .6), BIRCH = M('oak', hex('#a5652f'), .55), MERAHKAYU = M('oak', hex('#8a3f22'), .5), BAKELIT = CAT('#6d3f2b', .5, .05), KAYUTUA = M('oak', hex('#553320'), .7);
+export const BIRU = CAT('#596069', .42, .3), PARKER = CAT('#6a6e68', .6, .2), GELAP = CAT('#565a60', .55, .12), BAJA = CAT('#a3a8ac', .38, .45), POLIMER = CAT('#5a5c60', .8, .02);
+export const TAN = CAT('#b39c73', .7, .05), HIJAU = CAT('#5f654c', .72, .05), ABU = CAT('#7d8284', .5, .4), KUNINGAN = M('brass', hex('#c9a04a'), .35, .6), TEMBAGA = M('brass', hex('#b06a3c'), .4, .5);
+export const WALNUT = M('oak', hex('#80543a'), .6), BIRCH = M('oak', hex('#a5652f'), .55), MERAHKAYU = M('oak', hex('#8a3f22'), .5), BAKELIT = CAT('#6d3f2b', .5, .05), KAYUTUA = M('oak', hex('#553320'), .7);
 export const LENSA = M('glass', hex('#4d7f93'), .08, .2), KRIM = CAT('#d9d2bd', .6), ZAITUN = CAT('#5c6340', .72, .1), PASIR = CAT('#b7a173', .72, .1);
 
 /** poligon membulat: [[a, b, jari?], …] → titik; tiap sudut punya jari-jari lengkung sendiri */
@@ -111,6 +111,8 @@ export class Rakitan {
   bola(nama, a, b, c, x, d, z, bahan, seg = 12) { this.lihat(z - c); this.jarak(d - b, d + b); this.K.add(nama, `sphere(1,segs=${seg}) | scale(${f(a / 1e3)},${f(b / 1e3)},${f(c / 1e3)}) | move(${f(x / 1e3)},${f(-d / 1e3)},${f(z / 1e3)})`, bahan); }
   /** satu bentuk kecil diulang di [x, d, z] */
   ul(nama, bentuk, t, bahan, putar) { this.K.ulang(nama, bentuk, t.map(([x, d, z]) => [x / 1e3, -d / 1e3, z / 1e3]), bahan, putar); }
+  /** semua yang dibuat di dalam fn masuk part r_<id>_* (yang sudah bernama r_… dibiarkan jadi part sendiri) */
+  bagian(id, fn) { const { add, ulang } = this.K, K = this.K; K.add = (n, ...a) => add.call(K, n.startsWith('r_') ? n : `r_${id}_${n}`, ...a); K.ulang = (n, ...a) => ulang.call(K, n.startsWith('r_') ? n : `r_${id}_${n}`, ...a); fn(); delete K.add; delete K.ulang; }
   gerak(id, sumbu, a, b, titik, induk) { this.ger[id] = [sumbu, a, b]; if (titik) this.por[id] = titik; if (induk) this.an[id] = induk; }
   kiri(x, d, z) { this.tan.kiri = [x, d, z]; }
   moncong(d, z) { this.akhir = [0, d, z]; }
@@ -184,6 +186,8 @@ export class Rakitan {
   celah(nama, r, d0, d1, z, n = 4) { this.ul(nama, `box(${f(r * .5 / 1e3)},${f((d1 - d0) / 1e3)},.0016) | move(0,0,${f(r / 1e3)})`, Array.from({ length: n }, () => [0, (d0 + d1) / 2, z]), HITAM, Array.from({ length: n }, (_, i) => [0, (360 * i) / n + 180 / n, 0])); }
 }
 
+/** anak part yang paling dalam lebih dulu: formaAktor menghitung posisi relatif satu per satu, jadi induk tidak boleh dipindah sebelum anaknya */
+const urutAnak = an => { const dalam = id => (an[id] ? 1 + dalam(an[id]) : 0); return Object.fromEntries(Object.entries(an).sort((a, b) => dalam(b[0]) - dalam(a[0]))); };
 /** pabrik kit: daftar(kunci, data, buat). Bentuk dibangun sekali waktu impor untuk tahu tinggi gagang, lalu ditapakkan di z = 0. */
 export function pabrik(ASET, DATA) {
   return (kunci, { nama, kelompok, acuan, tahun, p = 0, l = 0, t = 0, halus = 30, tanah = false, ...lain }, buat) => {
@@ -191,10 +195,10 @@ export function pabrik(ASET, DATA) {
     const nyata = (G.dMaks - G.dMin) / 1e3, kk = p && !tanah ? p / nyata : 1, [pd, pz] = G.pg || [0, 0], alas = -G.bawah / 1e3, h = alas + pz / 1e3, E = ([x, d, z]) => [f(x / 1e3), f(z / 1e3 + alas), f(((d - pd) * kk) / 1e3)];
     // panjang disamakan dengan tipe acuan (tarikan kecil searah laras)
     const k = kk;
-    if (Math.abs(k - 1) > .09) console.error(`${kunci}: panjang ${nyata.toFixed(3)} vs acuan ${p} (×${k.toFixed(3)})`);
+    if (Math.abs(k - 1) > .11) console.error(`${kunci}: panjang ${nyata.toFixed(3)} vs acuan ${p} (×${k.toFixed(3)})`);
     if (Math.abs(k - 1) > .004) { G.K.isi.forEach(q => { if (q.titik) { q.titik = q.titik.map(([x, y, z]) => [x, y * k, z]); if (!q.putar) q.bentuk += ` | scale(1,${f(k)},1)`; } else if (q.nama) q.bentuk += ` | scale(1,${f(k)},1)`; }); }
     G.K.geser(0, (pd * k) / 1e3, alas);
-    DATA[kunci] = { nama, kelompok, acuan, tahun, ukuran: [l, p, t], halus, kotor: 0, poros: Object.fromEntries(Object.entries(G.por).map(([k, v]) => [k, E(v)])), anak: G.an, gerak: G.ger, titik: {},
+    DATA[kunci] = { nama, kelompok, acuan, tahun, ukuran: [l, p, t], halus, kotor: 0, poros: Object.fromEntries(Object.entries(G.por).map(([k, v]) => [k, E(v)])), anak: urutAnak(G.an), gerak: G.ger, titik: {},
       ...(tanah ? {} : { tangan: { kanan: [0, f(h), 0], ...(G.tan.kiri ? { kiri: E(G.tan.kiri) } : {}) }, geser: [0, -f(h), 0] }), ...(G.akhir[1] ? { moncong: E(G.akhir) } : {}), ...lain };
     ASET[kunci] = () => G.K.baris;
   };
@@ -208,7 +212,7 @@ const buat = pabrik(ASET, DATA);
    ===================================================================================================== */
 const PISTOL = 'Pistol';
 /** alur jari di geser: n garis tegak mulai d0 */
-const gerigi = (G, nama, w, d0, n, z0, z1, bahan = HITAM, langkah = 4.2) => G.ul(nama, kecil(w, 1.7, z1 - z0), Array.from({ length: n }, (_, i) => [0, d0 + i * langkah, (z0 + z1) / 2]), bahan);
+export const gerigi = (G, nama, w, d0, n, z0, z1, bahan = HITAM, langkah = 4.2) => G.ul(nama, kecil(w, 1.7, z1 - z0), Array.from({ length: n }, (_, i) => [0, d0 + i * langkah, (z0 + z1) / 2]), bahan);
 
 /* Luger: laras telanjang meruncing, sambungan lutut di belakang dengan dua kenop bulat, gagang sangat miring, pejera berkaki di ujung laras. P 222 */
 buat('pistol-lutut-08', { nama: 'Pistol lutut 1908', kelompok: PISTOL, acuan: 'Luger P08', tahun: 1908, p: .222 }, G => {
@@ -232,7 +236,7 @@ const otomatis = (G, { geser, wG = 26, rangka, wR = 29, bahan = BIRU, bahanR = b
 };
 const bidik = (G, d0, d1, z, w = 18) => { G.kot('r_kokang_pisir', w, [d0, d0 + 11], [z - 2, z + 6], GELAP, { potong: [`${kecil(3.6, 30, 6)} | move(0,${-(d0 + 5) / 1e3},${(z + 6) / 1e3})`] }); G.pel('r_kokang_pejera', [[d1 - 13, z - 2], [d1, z - 2], [d1 - 1, z + 5.5], [d1 - 5, z + 5.5]], 4, GELAP, { b: .5 }); };
 const mulut = (G, d, z, r, bahan = BAJA, rb = 4.8) => G.sil('r_kokang_mulut', r, d - 10, d + .6, z, bahan, { bor: rb });
-const palu = (G, d, z, pts, bahan = BIRU) => { G.pel('r_palu_badan', pts, 8, bahan, { b: 1 }); G.gerak('palu', 'x', 0, -.6, [0, d, z]); };
+export const palu = (G, d, z, pts, bahan = BIRU) => { G.pel('r_palu_badan', pts, 8, bahan, { b: 1 }); G.gerak('palu', 'x', 0, -.6, [0, d, z]); };
 
 /* M1911: geser tinggi beratap bulat, pengaman gagang berekor, pelatuk pendek, gagang kayu bermotif belah ketupat dua sekrup, bantalan pegas utama melengkung. P 216 */
 buat('pistol-dinas-11', { nama: 'Pistol dinas 1911', kelompok: PISTOL, acuan: 'M1911A1', tahun: 1911, p: .216 }, G => {
@@ -510,7 +514,7 @@ buat('pistol-mitraliur-kotak-54', { nama: 'Pistol mitraliur kotak 1954', kelompo
   G.lar('mur_laras', [[168, 20], [186, 20], [190, 15]], 66, PARKER, { seg: 14 }); G.sil('laras', 9, 188, 226, 66, BIRU, { bor: 5 });
   G.pel('r_kokang_kenop', [[60, 93], [80, 93], [80, 106, 4], [60, 106, 4]], 18, POLIMER, { b: 3 }); G.kot('alur_kokang', 7, [-60, 100], [93.4, 95], HITAM, { b: .3 }); G.gerak('kokang', 'pz', 0, -.08); G.kot('lubang_selongsong', 6, [10, 62], [64, 80], HITAM, { x: 19.4, b: .5 });
   G.pejera(150, 93, 18, PARKER, 'telinga'); G.pisir(-106, 93, PARKER, 'lubang', 15); G.pelatuk(48, 34, BAJA, { t: 26, jaga: [[20, 20], [28, -2, 10], [42, -8, 8], [62, -6, 10], [70, 22]], bahanJaga: PARKER });
-  [-1, 1].forEach(s => { G.pel('r_popor_lengan', [[-118, 70, 4], [-116, 52, 4], [-270, 32, 4], [-400, 20, 4], [-400, 36, 4], [-270, 50, 4]], 5, PARKER, { x: s * 13, b: 1 }); }); G.poros('r_popor_sendi', 9, 34, 0, -262, 41, PARKER); G.pel('r_popor_alas', [[-414, 62, 6], [-400, 62, 5], [-398, -44, 5], [-410, -46, 6]], 32, PARKER, { b: 3 }); G.gerak('popor', 'x', 0, -2.6, [0, -118, 60]);
+  [-1, 1].forEach(s => { G.pel('r_popor_lengan', [[-118, 70, 4], [-116, 52, 4], [-270, 32, 4], [-400, 20, 4], [-400, 36, 4], [-270, 50, 4]], 5, PARKER, { x: s * 13, b: 1 }); }); G.poros('r_popor_sendi', 9, 34, 0, -262, 41, PARKER); G.pel('r_popor_alas', [[-414, 62, 6], [-400, 62, 5], [-398, -44, 5], [-410, -46, 6]], 32, PARKER, { b: 3 }); G.gerak('popor', 'x', 0, -2.95, [0, -118, 60]);
   G.pusat(-4, -22); G.moncong(226, 66); G.kiri(0, 116, 30);
 });
 
