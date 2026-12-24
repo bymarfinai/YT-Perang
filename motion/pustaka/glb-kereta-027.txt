@@ -8,3 +8,4 @@ barang-derek-gantri-industri
 barang-tenda-kanvas-klasik
 perabot-jam-meja-klasik
 barang-miniatur-kereta-meriam
+pesawat-pengebom-40an

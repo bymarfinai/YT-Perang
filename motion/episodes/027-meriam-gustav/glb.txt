@@ -1,0 +1,16 @@
+barang-rel-kereta-klasik
+kendaraan-lokomotif-uap-klasik
+kendaraan-tender-uap-klasik
+kendaraan-gerbong-datar-klasik
+kendaraan-sedan-1930
+gedung-bengkel-kereta-klasik
+barang-derek-gantri-industri
+barang-tenda-kanvas-klasik
+perabot-jam-meja-klasik
+pesawat-pengebom-40an
+meriam-rel-raksasa
+peluru-raksasa
+truk-30
+barang-kardus
+fasad-bunker
+barang-peti

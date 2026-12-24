@@ -1,0 +1,15 @@
+#!/bin/bash
+# Cek skill Claude yang dipakai repo ini, lalu ingatkan peta skill di AGENTS.md §4.
+# Hanya memeriksa, tidak memasang apa pun. Teks yang dicetak masuk ke konteks sesi.
+set -uo pipefail
+cari() { find "$HOME/.claude/skills" "$HOME/.claude/plugins" -maxdepth 3 -type d -name "$1" 2>/dev/null | head -1; }
+ada=(); hilang=()
+for s in motion-format opa-gerak-3d opa-explainer motion-shorts-3d; do
+  if [ -n "$(cari "$s")" ]; then ada+=("$s"); else hilang+=("$s"); fi
+done
+echo "[YT-Perang] Skill terpasang: ${ada[*]:-tidak ada}."
+if [ ${#hilang[@]} -gt 0 ]; then
+  echo "[YT-Perang] Skill TIDAK ada di sesi ini: ${hilang[*]}. Jangan menebak isinya. Beri tahu user di awal: skill itu perlu diunggah ke akun Claude-nya (zip miliknya) sebelum pekerjaan yang membutuhkannya."
+fi
+echo "[YT-Perang] Pilih skill sesuai pekerjaan menurut peta di AGENTS.md §4 (motion-format = jalur B motion; opa-gerak-3d = karakter/gerak 3D; opa-explainer = teknik penjelas; motion-shorts-3d = hanya engine A). Isi skill tidak boleh di-commit."
+exit 0

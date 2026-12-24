@@ -1,0 +1,11 @@
+# Lembar gaya — 027 Schwerer Gustav
+- **Gaya:** Sejarah 3D Sinematik Opa Jenderal. Inti cerita: ongkos raksasa untuk hasil kecil. Yang direka adalah meriam, rel, pekerja dan ledakan di sasaran kosong. Korban tidak direka.
+- **Rasio:** 9:16; Gloock + Schibsted Grotesk 800, subtitle maksimal 4 kata, aksen #FFC85A. Tanpa logo, bendera, lambang, salib, atau nomor unit.
+- **Palet:** fajar stepa #3A4A5C / #9A9088 / #F2BE86; siang stepa #5F7E9A / #A9B4B4 / #EADFC4; pabrik pagi #5E6E7C / #B4B2A8 / #E8D6B4; kelam akhir perang #3A3E46 / #6E6A68 / #B08868; meja Opa asli seri.
+- **Aset:** meriam-rel-raksasa + peluru-raksasa (kit-artileri), set kereta GPT 027, pesawat-pengebom-40an (baru, kit-pengebom), truk-30, kardus, bunker. Daftar: glb.txt.
+- **Kamera:** meriam utuh minimal 3 kali (hook, hasil, bobot). Pembanding skala selalu ada: orang di atas laras, mobil berjajar, lokomotif, truk dengan satu kardus.
+- **Cahaya:** stepa kering terang; pabrik berkabut; akhir perang kelabu kemerahan. Renderer, bloom, grain, tilt-shift dan vinyet tidak diubah.
+- **Tanda tangan gerak:** laras naik pelan → kilat moncong → cincin debu di tanah. Diulang di hook, hantam dan aus (penghitung 1 → 47).
+- **Beda dari 026:** dunia stepa Krimea yang kering dan baja kelabu, bukan kota kolonial. Pembanding ukuran jadi alat cerita utama.
+- **Opa:** di meja peta untuk pesanan, benteng yang dilewati, rute ke Krimea, dan penutup (±22% durasi).
+- **Audio:** VO +0,4 dtk. Efek dari engine/sfx.js (bigGun, boom, train, engineProp, tick). Waktu masih sementara sampai VO asli ada.

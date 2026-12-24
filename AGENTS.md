@@ -60,6 +60,11 @@ Kedua jalur memakai sumber yang sama:
 
 Kalau isi skill bertentangan dengan file ini, ikuti file ini.
 
+Supaya semua sesi Claude memakai skill yang sama:
+- Skill dipasang di **akun Claude user** (unggahan pribadi, bukan di repo), jadi ikut ke setiap sesi baru di akun itu. Empat skill di atas sudah begitu; **motion-format** juga harus diunggah user ke akunnya sendiri (pribadi, tidak dibagikan ke orang lain atau organisasi, sesuai lisensinya).
+- Hook `.claude/hooks/session-start.sh` jalan setiap sesi mulai: mencetak skill mana yang ada atau hilang, dan mengingatkan peta ini. Kalau ada yang hilang, sesi wajib memberi tahu user, bukan menebak isi skill.
+- ChatGPT dan asisten lain tidak bisa memakai skill Claude; mereka cukup membaca file ini dan `motion/PANDUAN-PAPAN-CERITA.md`.
+
 **Alat:**
 
 | Alat | Di mana | Boleh di repo? |
@@ -108,7 +113,8 @@ Asisten di luar Claude Code (mis. ChatGPT) **tidak** memakai skill motion-format
 |---|---|---|---|
 | 001–014, 016–023 | ada (lihat `EPISODES.md`) | **sudah dibangun**, pratinjau HTML privat. Gerak CozyClay terpasang di 003, 006, 016, 022 | selesai |
 | 015 Wojtek | ditahan | **dilewati** atas permintaan user | — |
-| 024–025, 027–038 | ada, VO menyusul | belum | **selesai** (generator GPT, dirapikan Claude). Catatan: `qa/eps0NN/` |
+| 024–025, 028–038 | ada, VO menyusul | belum | **selesai** (generator GPT, dirapikan Claude). Catatan: `qa/eps0NN/` |
+| 027 Schwerer Gustav | ada, VO menyusul | **draf versi Claude** (22 Des): 16 adegan, TOKOH_V2, SFX, pratinjau HTML privat. Papan: `papan-claude.md` | selesai + aset baru `pesawat-pengebom-40an` (`tools/forma/kit-pengebom.mjs`) |
 | 026 Serangan Umum 1 Maret | ada, VO menyusul | **pilot**, versi Claude: TOKOH_V2, aset dan adegan sudah diperbaiki. Papan GPT: `papan.md`; papan Claude: `papan-claude.md`. Timing kata GPT disimpan di `kata-gpt.js` | selesai |
 
 Pelajaran dari perbandingan GPT vs Claude di 026: `motion/PANDUAN-PAPAN-CERITA.md`, bagian "Pelajaran dari banding 026".
