@@ -2,6 +2,8 @@
 // DATA['<kunci>'] = { nama, kelompok, acuan, tahun, ukuran: [lebar, panjang, tinggi], halus, kotor, poros, anak, gerak, titik, buka, isi, draf }
 //   acuan = tipe nyata yang bentuk & ukurannya ditiru (hanya catatan, tidak pernah tertulis di benda) · draf = kedalaman garis air kapal (meter dari lunas)
 //   gerak { idPart: [sumbu, dari, sampai] }; sumbu x|y|z = putar (radian), px|py|pz = geser (meter); 'roda': 1 = semua roda & rantai berputar
+//   sikap [sudut, y, z] = sikap parkir pesawat beroda ekor: aset dibuat mendatar (sikap terbang), di tanah seluruh aktor diputar `sudut` radian di sumbu x
+//   terhadap titik (y, z) pusat roda utama; rumusnya di potret.mjs. Saat terbang abaikan.
 import fs from 'node:fs';
 const DIR = new URL('./', import.meta.url);
 export const ASAL = {}, DATA = {};
