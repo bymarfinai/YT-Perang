@@ -114,8 +114,17 @@ bagian tidak lulus kelas ini, sebagus apa pun bentuknya.
   (`px`, `uk` = ukuran acuan, dan pola per bagian). Barang genggam 512–1024 px; senjata dan kendaraan 2048 px.
 - **Kompilasi ulang menghapus tekstur.** Urutannya selalu: generator → `forma-build` → `tanam-tekstur`. Alatnya menolak GLB yang
   sudah bertekstur.
-- Engine memakai tekstur itu apa adanya; opsi `warna`, `cat`, `tex`, `skalaTex`, dan `halus` tidak berlaku. Bahan bernama `glass`
-  dan `skyglass` tidak dilukis.
+- Engine memakai tekstur itu apa adanya; opsi `warna`, `cat`, `tex`, `skalaTex`, dan `halus` tidak berlaku. Bahan bernama `glass`,
+  `clearglass`, `skyglass`, dan `water` tidak dilukis, jadi jendela, kaca bening, dan lampunya tetap bisa dinyalakan.
+- **Aset adegan** (kendaraan, bangunan, medan, isi ruangan) memakai mode besar: otomatis untuk hasil `kit-*-perang.mjs`, selain itu
+  `BESAR=1` di depan perintah atau `"besar": true` di baris `# lukis:`. Bedanya:
+  - pola memakai ukuran nyata (bata 23,5 cm, papan cetakan beton 22 cm), dan tiap keping sedikit beda warna;
+  - bagian bawah kena debu jalan (`lumpur` 0–1; isi ruangan .3);
+  - ukuran lembar 1024–2048 px dipilih dari luas permukaan;
+  - bentuk kembar yang kecil atau dari logam (sepatu rantai, roda, baut, peluru, duri kawat) berbagi satu lukisan. Generator cukup
+    memakai bentuk yang sama berulang; jangan dibuat ulang satu-satu, karena berkasnya membengkak dan teksturnya jadi kabur.
+  - Pilihan per bahan dan per nama bagian ada di `BAWAAN` dan `BAGIAN` di `tanam-tekstur.py`.
+- Banyak aset sekaligus: jalankan beberapa proses bersamaan dengan `INTI=1`, satu kunci per proses (sekitar 1–3 menit per aset).
 - Pola halus (serat kayu, anyaman, garis panel) dicek di resolusi akhir. Draf 512 px bisa menipu: polanya jadi riak atau garisnya ketebalan.
 
 **Lulus kalau**

@@ -422,6 +422,28 @@ const ASET = {
     ['pelampung', bubut([[0, .872], [.0030, .873], [.0035, .884], [.0145, .892], [.0162, .901], [0, .901]], 24) + ' | move(0,-0.1,0)', PUTIH],
     ['pelampung_atas', bubut([[0, .901], [.0162, .901], [.0140, .912], [.0060, .922], [.0030, .925], [.0025, .940], [0, .941]], 24) + ' | move(0,-0.1,0)', MERAH]
   ]; },
+  // bambu runcing: batang beruas (buku menonjol, ruas sedikit cekung), ujung dipotong miring sampai rongganya kelihatan; berdiri setinggi kepala
+  'bambu-runcing': () => { const RUAS = [-1.04, -.86, -.60, -.34, -.10, .15, .40, .64], R = z => .0172 + .0009 * Math.min(1, (z + 1.04) / .5) - .0016 * Math.max(0, z / .86);
+    const prof = RUAS.flatMap((z, i) => { const n = RUAS[i + 1] ?? .90, r = R(z); return [[r + (i ? .0021 : 0), z], [r + (i ? .0012 : .0004), z + .006], [r - .0004, z + .022], [r - .0008, (z + n) / 2], ...(RUAS[i + 1] ? [[r - .0003, n - .020], [r + .0014, n - .007], [r + .0004, n - .002]] : [[r - .0010, n]])]; });
+    const potong = `box(0.12,0.12,0.6) | move(0,-0.06,0.3) | rot(-8.1,0,0) | move(0,-0.0185,0.655)`;   // bidang potong miring: dari depan di z .655 ke punggung di pucuk
+    return [
+      ['batang', `${bubut([[0, -1.04], ...prof, [0, .90]], 32)} | cut(${tabung(.0118, .30, 0, 0, .85, 'z', 24)}) | cut(${potong})`, BAMBU, { arah: 'z', skala: .5, kontras: .55 }],
+      ['ruas', satu(RUAS.slice(1, 7).map(z => cincin(R(z) + .0010, .0011, 0, 0, z - .001, null, 32))), KAYU_TUA, { pola: 'polos' }],
+      ['tunas', satu([[-.60, 1], [-.10, 3.6], [.40, 5.2]].map(([z, t]) => `${bulat(.0042, .0030, .0095, 0, 0, 0, 14)} | rot(-14,0,${f(t * 180 / Math.PI)}) | move${P(-.0178 * Math.sin(t), .0178 * Math.cos(t), z + .008)}`)), BAMBU, { arah: 'z', skala: .2 }],
+      ['lilitan', pipa(Array.from({ length: 150 }, (_, i) => { const u = i / 149, t = u * 13 * 2 * Math.PI, r = .0193; return [r * Math.cos(t), r * Math.sin(t), -.058 + .116 * u]; }), .0040), TALI, { r: .0040, jalur: [Array.from({ length: 150 }, (_, i) => { const u = i / 149, t = u * 13 * 2 * Math.PI, r = .0193; return [r * Math.cos(t), r * Math.sin(t), -.058 + .116 * u]; })] }]
+    ]; },
+  // tombak: gagang kayu, mata besi bentuk daun berusuk tengah, selongsong berpaku, rumbai merah
+  'tombak': () => { const daun = halus([[.775, .0085, .0062], [.80, .0150, .0060], [.835, .0275, .0056], [.875, .0315, .0050], [.92, .0255, .0042], [.965, .0140, .0032], [.995, .0045, .0020], [1.004, .0012, .0010]], 5);
+    const N = 26, helai = Array.from({ length: N }, (_, i) => { const t = i * 2 * Math.PI / N + acak(i, 3) * .16, c = Math.cos(t), s = Math.sin(t), a = .0215 + .0025 * acak(i, 5), b = .030 + .009 * acak(i, 7), z = .548 + .030 * acak(i, 9); return pipa(halus([[.0185 * c, .0185 * s, .668], [a * c, a * s, .645], [.029 * c, .029 * s, .612], [b * c, b * s, z]], 3), .0033); });
+    return [
+      ['gagang', bubut([[0, -1.0], [.0150, -1.0], [.0160, -.6], [.0168, -.05], [.0165, .3], [.0152, .70], [0, .70]], 28), KAYU_TUA, { arah: 'z', skala: .8 }],
+      ['selongsong', `${bubut([[0, .655], [.0185, .655], [.0200, .660], [.0200, .668], [.0180, .673], [.0168, .70], [.0140, .735], [.0120, .765], [.0135, .772], [.0135, .780], [.0100, .787], [0, .788]], 28)} | add(${tabung(.0028, .038, 0, 0, .690, 'x', 12)})`, BESI, { karat: .3 }],
+      ['mata', loftZ(daun.map(([z, w, t]) => [z, belahKetupat(t, w, 0)]), 36) + ' | rot(0,0,90)', BAJA, { arah: 'z', halus: 20 }],
+      ['rumbai', satu(helai), MERAH, { pola: 'kain', benang: .0016 }],
+      ['ikat_rumbai', pipa(Array.from({ length: 60 }, (_, i) => { const u = i / 59, t = u * 4 * 2 * Math.PI; return [.0272 * Math.cos(t), .0272 * Math.sin(t), .634 + .020 * u]; }), .0021), TALI, { r: .0021 }],
+      ['ujung', bubut([[0, -1.055], [.0060, -1.053], [.0135, -1.035], [.0185, -.995], [.0190, -.975], [.0175, -.970], [0, -.970]], 28), BESI, { karat: .4 }],
+      ['lilitan', pipa(Array.from({ length: 200 }, (_, i) => { const u = i / 199, t = u * 18 * 2 * Math.PI; return [.0176 * Math.cos(t), .0176 * Math.sin(t), -.056 + .112 * u]; }), .0024), KULIT_TUA, { pola: 'kulit' }]
+    ]; },
   'kuas-lukis': () => [
     ['gagang', bubut(halus([[.0030, -.131], [.0052, -.126], [.0078, -.09], [.0112, -.04], [.0128, .0], [.0118, .035], [.0092, .066]], 4).reduce((a, p) => [...a, p], [[0, -.132]]).concat([[0, .066]]), 28), M('paint', '#8a2f24', .3), { dasar: 'kayu', aus: .35 }],
     ['pangkal_gagang', bubut([[0, -.1335], [.0028, -.133], [.0056, -.126], [.0084, -.086], [0, -.086]], 24), KAYU_MUDA, { skala: .3 }],
@@ -493,7 +515,7 @@ const ASET = {
   ]; }
 };
 // opsi lembar tekstur per aset: px = ukuran, uk = ukuran khas benda (m), halus = sudut lipat normal
-const OPSI = { 'senapan-lontak': { px: 1024, uk: .2 }, 'karabin': { uk: .22 }, 'bendera-polos': { uk: .35 }, 'pancing': { uk: .16 }, 'tongkat-tua': { uk: .16 }, 'cangkul': { uk: .22 }, 'pena-bulu': { uk: .14 }, 'keris': { uk: .16 }, 'kaca-mulut': { uk: .12, px: 512 }, 'kuas-lukis': { uk: .12, px: 512 }, 'lolipop': { px: 512 }, 'bola': { uk: .22, halus: 180 }, 'tongkat-raja': { uk: .16 }, 'tongkat-komando': { uk: .12 }, 'tongkat-jalan': { uk: .14 }, 'pedang-pelaut': { uk: .18 } };
+const OPSI = { 'senapan-lontak': { px: 1024, uk: .2 }, 'karabin': { uk: .22 }, 'bendera-polos': { uk: .35 }, 'pancing': { uk: .16 }, 'tongkat-tua': { uk: .16 }, 'bambu-runcing': { uk: .16 }, 'tombak': { uk: .16 }, 'cangkul': { uk: .22 }, 'pena-bulu': { uk: .14 }, 'keris': { uk: .16 }, 'kaca-mulut': { uk: .12, px: 512 }, 'kuas-lukis': { uk: .12, px: 512 }, 'lolipop': { px: 512 }, 'bola': { uk: .22, halus: 180 }, 'tongkat-raja': { uk: .16 }, 'tongkat-komando': { uk: .12 }, 'tongkat-jalan': { uk: .14 }, 'pedang-pelaut': { uk: .18 } };
 
 fs.mkdirSync(OUT, { recursive: true });
 const pilih = process.argv.slice(2), daftar = Object.keys(ASET).filter(k => !pilih.length || pilih.includes(k));

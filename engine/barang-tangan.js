@@ -31,6 +31,8 @@
     'keranjang-pala': { nama: 'Keranjang pala', sikap: 'gantung', tebal: .0125 },
     'tampah-pala': { nama: 'Tampah pala', sikap: 'nampan', tebal: .02 },
     'tongkat-tua': { nama: 'Tongkat kayu', sikap: 'tumpu', tebal: .02, kaki: 1.035 },
+    'bambu-runcing': { nama: 'Bambu runcing', sikap: 'tumpu', tebal: .018, kaki: 1.045 },
+    'tombak': { nama: 'Tombak', sikap: 'tumpu', tebal: .0165, kaki: 1.055 },
     'tongkat-jalan': { nama: 'Tongkat jalan', sikap: 'tumpu', tebal: .0165, kaki: .765, datar: true },
     'kunci-inggris': { nama: 'Kunci inggris', sikap: 'jinjing', tebal: .018 },
     'radio-genggam': { nama: 'Radio genggam', sikap: 'telinga', tebal: .02 },
@@ -184,8 +186,8 @@
         taruhTangan(s, it, c, H.x.clone().multiplyScalar(-sd * .5).addScaledVector(H.y, .35).addScaledVector(H.z, -.3), y, sikuBawah(F, s, .7)); const p = pusat(s, it); letak(it, p.p, p.a, H.x.clone().multiplyScalar(sd)); return null; },
       // tongkat/tiang bertumpu di tanah, ujungnya melangkah bersama kaki seberang
       tumpu(it, s, F) { const L = it.kaki, lw = s === 'Right' ? 'Left' : 'Right', h = A.P(B.Hips), kf = A.P(B[lw + 'Foot']), sd = arahB(F, 1, 0, 0, s); sd.y = 0; sd.normalize(); const mj = F.maju.clone(); mj.y = 0; mj.normalize();
-        const naik = Math.max(0, kf.y - tanah() - kakiDatar), z0 = kf.clone().sub(h).dot(mj), uj = h.clone().addScaledVector(sd, m(it.datar ? .3 : .36)).addScaledVector(mj, m(it.datar ? .1 : .16) + z0 * .75); uj.add(geser); uj.y = tanah() + m(.008) + naik * .6;
-        const at = h.clone().addScaledVector(sd, m(it.datar ? .27 : .33)).addScaledVector(mj, m(it.datar ? .12 : .2) + z0 * .22); at.add(geser); at.y = uj.y + m(L); const y = at.sub(uj).normalize(), c = uj.clone().addScaledVector(y, m(L));
+        const naik = Math.max(0, kf.y - tanah() - kakiDatar), z0 = kf.clone().sub(h).dot(mj), panjang = /bambu-runcing|tombak/.test(it.barang) ? .05 : 0 /* tiang setinggi kepala: sedikit lebih maju, supaya tidak kena lengan saat lari */, uj = h.clone().addScaledVector(sd, m(it.datar ? .3 : .36)).addScaledVector(mj, m(it.datar ? .1 : .16) + z0 * .75); uj.add(geser); uj.y = tanah() + m(.008) + naik * .6;
+        const at = h.clone().addScaledVector(sd, m(it.datar ? .27 : .33)).addScaledVector(mj, m(it.datar ? .12 : .2 + panjang) + z0 * .22); at.add(geser); at.y = uj.y + m(L); const y = at.sub(uj).normalize(), c = uj.clone().addScaledVector(y, m(L));
         if (it.datar) { letak(it, c, y, mj); catat(taruhTangan(s, it, c, arahB(F, .12, -1, .12, s), mj.clone(), sikuSamping(F, s))); }
         else { letak(it, c, y, it.barang === 'bendera-polos' ? mj.clone().multiplyScalar(s === 'Right' ? -1 : 1) : mj);   // kain bendera berkibar ke luar, tidak menutupi muka
           catat(taruhTangan(s, it, c, arahB(F, -.15, 0, 1, s), y, sikuBawah(F, s, .5))); } return null; },

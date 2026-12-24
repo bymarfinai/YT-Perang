@@ -9,8 +9,10 @@ Blender (modul bpy, GPL) hanya alat kerja: jangan di-commit. Pasang di venv di l
 Cara kerja: Blender membuka UV dan memanggang posisi, oklusi, tepi, normal; lukisannya dihitung di sini per titik 3D (jadi sambungan UV tidak terlihat).
 Pola dipilih dari nama bahan Sculta; pola khusus per bagian ditulis generator sebagai baris komentar di .forma:
   # lukis: {"px": 1024, "bagian": {"badan": {"pola": "anyam", …}}}
-Aset adegan (kendaraan, bangunan, medan): BESAR=1 atau "besar": true di baris itu. Pola lalu memakai ukuran nyata dalam meter, tiap keping
-beda sedikit, dan bagian bawah kena debu jalan. Bakar di 2048 px; di 512 px adukan bata dan celah papan melebar jadi salah.
+Aset adegan (kendaraan, bangunan, medan): otomatis untuk hasil kit-*-perang.mjs, selain itu BESAR=1 atau "besar": true di baris itu. Pola memakai
+ukuran nyata dalam meter, tiap keping beda sedikit, bagian bawah kena debu jalan, dan ukuran lembar dipilih dari luas permukaannya (1024–2048 px).
+Opsi per bahan dan per nama bagian: BAWAAN dan BAGIAN di bawah. Jangan menilai dari draf 512 px: adukan bata dan celah papan melebar jadi salah.
+WAKTU=1 mencetak lama tiap langkah; INTI=1 per proses lalu jalankan beberapa proses sekaligus paling cepat.
 """
 import sys, os, json, struct, math, io, re
 import numpy as np
@@ -340,6 +342,11 @@ def lumpur(k, w, r, h, dasar_z, kuat):   # debu jalan di bagian bawah + debu tip
 
 POLA = {n[2:]: f for n, f in globals().items() if n.startswith('p_')}
 BAHAN = dict(oak='kayu', wood='kayu', oak2='kayu', iron='logam', chrome='logam', zinc='logam', steel='logam', brass='kuning', paint='cat', olive='cat', green='cat', black='cat', trim='cat', leather='kulit', paper='kertas', canvas='kain', felt='kain', velvet='beludru', rope='tali', rubber='karet', planks='papan', stone='batu', brick='bata', plaster='plester', concrete='beton', soil='tanah', sack='karung', tiles='genteng', rust='karat', grass='rumput')
+# mode besar: opsi bawaan per bahan, lalu per nama bagian (benda yang bahannya 'paint' tapi aslinya kain, kayu, atau tulisan)
+_LOGAM = {'dasar': 'logam', 'aus': .22}
+LOGAMAN = ('paint', 'olive', 'green', 'iron', 'black', 'rubber', 'chrome', 'brass', 'rust')
+BAWAAN = dict(paint=_LOGAM, olive=_LOGAM, green=_LOGAM, iron={'karat': .25}, leather={'butir': .003}, canvas={'benang': .0045}, oak={'skala': .6, 'kontras': .62}, wood={'skala': .6, 'kontras': .65}, planks={'skala': .55, 'kontras': .6})
+BAGIAN = [(r'kain|selimut|ransel|^tas$|perban|kasa|rumbai', {'pola': 'kain'}), (r'dinding_bak|ujung_bak|palang_|daun_jende|daun_kisi|pion|pensil', {'dasar': 'kayu', 'aus': .2}), (r'benang|jalan|jarum|pita|muka|meter|antena', {'pola': 'polos'})]
 UTUH = ('glass', 'skyglass', 'clearglass', 'water')   # kaca & lampu tidak dilukis: bahan aslinya dipertahankan
 
 # ---------------------------------------------------------------- panggang
@@ -348,65 +355,95 @@ def gambar(nama, px):
 def baca(i, px):
     a = np.empty(px * px * 4, F32); i.pixels.foreach_get(a); return a.reshape(px, px, 4)
 def garap(kunci):
+    import time; T0 = [time.time(), 'buka']
+    def jam(n):
+        if os.environ.get('WAKTU'): print(f'   {T0[1]} {time.time() - T0[0]:.0f}s', flush=True)
+        T0[:] = [time.time(), n]
     src = f'{AKAR}/assets/forma/src/{kunci}.forma'; glb = f'{AKAR}/assets/forma/{kunci}.glb'; keluar = os.path.join(os.environ.get('KELUAR') or f'{AKAR}/assets/forma', kunci + '.glb')
     kop = [json.loads(l.split(':', 1)[1]) for l in open(src) if l.startswith('# lukis:')]; O = kop[0] if kop else {}; px = int(os.environ.get('PX') or O.get('px', 1024)); LB = O.get('bagian', {})
     if b'"images"' in open(glb, 'rb').read(4_000_000): raise SystemExit(f'{kunci}: sudah bertekstur; kompilasi ulang dulu dengan tools/forma-build.mjs')
     bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; bpy.ops.import_scene.gltf(filepath=glb)
     obs = [o for o in sc.objects if o.type == 'MESH']; tg = O.get('halus', 38)
-    for o in obs:   # bersihkan: satukan titik kembar, normal halus kecuali lipatan tajam
-        if o.data.users > 1: o.data = o.data.copy()
-        bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active = o
-        if o.data.has_custom_normals: bpy.ops.mesh.customdata_custom_splitnormals_clear()
-        for a in [a.name for a in o.data.attributes if a.name in ('sharp_edge', 'sharp_face')]: o.data.attributes.remove(o.data.attributes[a])
-        bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.mesh.remove_doubles(threshold=1e-6 * max(1, O.get('uk', 1))); bpy.ops.object.mode_set(mode='OBJECT')
-        nm = dasar(o.name); bpy.ops.object.shade_smooth_by_angle(angle=math.radians(LB.get(nm, {}).get('halus', tg)))
-        md = o.modifiers.new('n', 'WEIGHTED_NORMAL'); md.keep_sharp = True; md.weight = 50; bpy.ops.object.modifier_apply(modifier='n')
+    BS = bool(O.get('besar') or os.environ.get('BESAR') or re.search(r'kit-\w+-perang\.mjs', open(src).readline())); isi = kunci.endswith(('-dalam', '-isi'))
+    semua, kembar, wakil = obs, {}, set()
+    if BS:   # bentuk kembar yang kecil atau dari logam (sepatu rantai, roda, baut, peluru, duri kawat) berbagi satu lukisan: lebih tajam dan berkasnya jauh lebih kecil
+        grup = {}
+        for o in obs: grup.setdefault(o.data.name, []).append(o)
+        for g in (g for g in grup.values() if len(g) > 1):
+            besar, rantai = max(max(o.dimensions) for o in g), re.search(r'rantai[lr]_\d', g[0].name)
+            if rantai or besar < .16 or (g[0].data.materials[0].name.split('.')[0] in LOGAMAN and len(g) >= 4 and besar < 1.3):
+                w = min(g, key=lambda o: o.matrix_world.translation.z) if rantai else g[len(g) // 2]; kembar.update({o: w for o in g if o != w})
+        obs = [o for o in obs if o not in kembar]; wakil = set(kembar.values())
+    if BS:   # ratusan bagian: dibersihkan sekali jalan
+        for o in obs:
+            if o.data.users > 1: o.data = o.data.copy()
+            for a in [a.name for a in o.data.attributes if a.name in ('sharp_edge', 'sharp_face', 'custom_normal')]: o.data.attributes.remove(o.data.attributes[a])
+        bpy.ops.object.select_all(action='DESELECT'); [o.select_set(True) for o in obs]; bpy.context.view_layer.objects.active = obs[0]; bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.mesh.remove_doubles(threshold=1e-6 * max(1, O.get('uk', 1))); bpy.ops.object.mode_set(mode='OBJECT')
+        for o in obs:
+            me = o.data; me.shade_smooth(); me.set_sharp_from_angle(angle=math.radians(LB.get(dasar(o.name), {}).get('halus', tg))); md = o.modifiers.new('n', 'WEIGHTED_NORMAL'); md.keep_sharp = True; md.weight = 50
+        bpy.ops.object.convert(target='MESH')
+    else:
+        for o in obs:   # bersihkan: satukan titik kembar, normal halus kecuali lipatan tajam
+            if o.data.users > 1: o.data = o.data.copy()
+            bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active = o
+            if o.data.has_custom_normals: bpy.ops.mesh.customdata_custom_splitnormals_clear()
+            for a in [a.name for a in o.data.attributes if a.name in ('sharp_edge', 'sharp_face')]: o.data.attributes.remove(o.data.attributes[a])
+            bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.mesh.remove_doubles(threshold=1e-6 * max(1, O.get('uk', 1))); bpy.ops.object.mode_set(mode='OBJECT')
+            nm = dasar(o.name); bpy.ops.object.shade_smooth_by_angle(angle=math.radians(LB.get(nm, {}).get('halus', tg)))
+            md = o.modifiers.new('n', 'WEIGHTED_NORMAL'); md.keep_sharp = True; md.weight = 50; bpy.ops.object.modifier_apply(modifier='n')
     M = {o.name: o.data.materials[0] for o in obs}; lukis = [o for o in obs if M[o.name].name.split('.')[0] not in UTUH]
-    allP = np.concatenate([np.array([o.matrix_world @ v.co for v in o.data.vertices], F32) for o in obs]); mn, mx = allP.min(0), allP.max(0); uk = float(O.get('uk') or np.clip(np.sort(mx - mn)[1] * 1.6, .12, 40))
+    allP = np.concatenate([np.array([o.matrix_world @ v.co for v in o.data.vertices], F32) for o in semua]); mn, mx = allP.min(0), allP.max(0); uk = float(O.get('uk') or np.clip(np.sort(mx - mn)[1] * 1.6, .12, 40))
+    jam('uv')
+    if BS and not (os.environ.get('PX') or O.get('px')):   # ukuran lembar menurut luas permukaan: sasaran 2 mm per texel (isi ruang 3,5 mm, paling besar 1536)
+        L = sum(sum(p.area for p in o.data.polygons) * float(np.prod(np.abs(o.matrix_world.to_scale()))) ** (2 / 3) for o in lukis); t1 = math.sqrt(L / .55) / (.0035 if isi else .002); px = 1024 if t1 < 1150 else 1536 if t1 < 1700 or isi else 2048
     # --- UV satu lembar untuk semua bagian
     bpy.ops.object.select_all(action='DESELECT')
     for o in lukis: o.select_set(True); [o.data.uv_layers.remove(l) for l in list(o.data.uv_layers)]; o.data.uv_layers.new(name='UVMap')
     bpy.context.view_layer.objects.active = lukis[0]; bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT')
     bpy.ops.uv.smart_project(angle_limit=math.radians(62), island_margin=.003, area_weight=.2, correct_aspect=True, scale_to_bounds=False)
-    bpy.ops.uv.select_all(action='SELECT'); bpy.ops.uv.average_islands_scale(); bpy.ops.uv.pack_islands(rotate=True, margin=3 / px, shape_method='CONCAVE' if len(lukis) < 60 else 'AABB'); bpy.ops.object.mode_set(mode='OBJECT')
+    bpy.ops.uv.select_all(action='SELECT'); bpy.ops.uv.average_islands_scale(); bpy.ops.uv.pack_islands(rotate=True, margin=(2 if BS else 3) / px, margin_method='FRACTION' if BS else 'SCALED', shape_method='CONCAVE' if len(lukis) < 60 or BS else 'AABB'); bpy.ops.object.mode_set(mode='OBJECT')
+    jam('gabung')
     # --- salinan gabungan untuk dipanggang
     sal = []
     for i, o in enumerate(lukis):
         c = o.copy(); c.data = o.data.copy(); sc.collection.objects.link(c); a = c.data.attributes.new('bagian', 'FLOAT', 'POINT'); a.data.foreach_set('value', np.full(len(c.data.vertices), i + 1, F32)); c.data.materials.clear(); sal.append(c)
-    for o in obs: o.hide_render = o in lukis
+    for o in semua: o.hide_render = o in lukis   # yang kembar tetap ada: ikut menggelapkan celah
     bpy.ops.object.select_all(action='DESELECT'); [c.select_set(True) for c in sal]; bpy.context.view_layer.objects.active = sal[0]; bpy.ops.object.join(); G = sal[0]
     mt = bpy.data.materials.new('panggang'); mt.use_nodes = True; G.data.materials.append(mt); nt = mt.node_tree; nd = nt.nodes; nd.clear(); lk = nt.links.new; N = lambda t: nd.new('ShaderNode' + t)
     out, em, geo = N('OutputMaterial'), N('Emission'), N('NewGeometry'); im = N('TexImage'); nd.active = im; lk(em.outputs[0], out.inputs[0])
     sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'; cy.use_denoising = False; sc.render.threads_mode = 'FIXED'; sc.render.threads = int(os.environ.get('INTI', 4)); sc.world = bpy.data.worlds.new('w'); bk = sc.render.bake; bk.margin = 0; bk.use_clear = True
     H = {}
     def bakar(n, jenis='EMIT', sampel=1):
-        i = gambar(n, px); im.image = i; cy.samples = sampel; bpy.ops.object.bake(type=jenis, margin=0, use_clear=True); H[n] = baca(i, px)
+        jam(n); i = gambar(n, px); im.image = i; cy.samples = sampel; bpy.ops.object.bake(type=jenis, margin=0, use_clear=True); H[n] = baca(i, px)
     lk(geo.outputs['Position'], em.inputs[0]); bakar('pos', sampel=1)
     lk(geo.outputs['Normal'], em.inputs[0]); bakar('nor', sampel=1)
     at = N('Attribute'); at.attribute_name = 'bagian'; lk(at.outputs['Fac'], em.inputs[0]); bakar('id', sampel=1)
-    a1, a2, bv, vm, cb = N('AmbientOcclusion'), N('AmbientOcclusion'), N('Bevel'), N('VectorMath'), N('CombineXYZ'); a1.samples = a2.samples = 4; ua = min(uk, 1.6) if (O.get('besar') or os.environ.get('BESAR')) else uk; a1.inputs['Distance'].default_value = ua * .35; a2.inputs['Distance'].default_value = ua * .035
-    rb = O.get('tumpul', .0045) * ua; bv.inputs['Radius'].default_value = rb; bv.samples = 4; vm.operation = 'DOT_PRODUCT'; lk(bv.outputs[0], vm.inputs[0]); lk(geo.outputs['Normal'], vm.inputs[1]); lk(a1.outputs['AO'], cb.inputs[0]); lk(a2.outputs['AO'], cb.inputs[1]); lk(vm.outputs['Value'], cb.inputs[2]); lk(cb.outputs[0], em.inputs[0]); bakar('ao', sampel=int(os.environ.get('SAMPEL', 12)))
-    df = N('BsdfDiffuse'); bv2 = N('Bevel'); bv2.samples = 4; bv2.inputs['Radius'].default_value = rb * .6; lk(bv2.outputs[0], df.inputs['Normal']); lk(df.outputs[0], out.inputs[0]); bakar('nt', 'NORMAL', 8)
+    a1, a2, bv, vm, cb = N('AmbientOcclusion'), N('AmbientOcclusion'), N('Bevel'), N('VectorMath'), N('CombineXYZ'); a1.samples = a2.samples = 4; ua = min(uk, 1.6) if BS else uk; a1.inputs['Distance'].default_value = ua * .35; a2.inputs['Distance'].default_value = ua * .035
+    rb = O.get('tumpul', .0045) * ua; bv.inputs['Radius'].default_value = rb; bv.samples = 4; vm.operation = 'DOT_PRODUCT'; lk(bv.outputs[0], vm.inputs[0]); lk(geo.outputs['Normal'], vm.inputs[1]); lk(a1.outputs['AO'], cb.inputs[0]); lk(a2.outputs['AO'], cb.inputs[1]); lk(vm.outputs['Value'], cb.inputs[2]); lk(cb.outputs[0], em.inputs[0]); bakar('ao', sampel=int(os.environ.get('SAMPEL', 4 if BS else 12)))
+    df = N('BsdfDiffuse'); bv2 = N('Bevel'); bv2.samples = 4; bv2.inputs['Radius'].default_value = rb * .6; lk(bv2.outputs[0], df.inputs['Normal']); lk(df.outputs[0], out.inputs[0]); bakar('nt', 'NORMAL', 4 if BS else 8)
     bpy.data.objects.remove(G)
+    jam('lukis')
     # --- lukis
     ID = np.rint(H['id'][..., 0]).astype(int); ada = ID > 0; W = np.zeros((px, px, 3), F32); R = np.full((px, px), .8, F32); L = np.zeros((px, px), F32); T = np.zeros((px, px), F32)
     ao = _rata(H['ao'][..., 0], ID, 2); dk = _rata(H['ao'][..., 1], ID, 1); te = _rata(np.clip(1 - H['ao'][..., 2], 0, 1), ID, 1)
     q = (np.roll(ID, 1, 1) == ID) & ada; tx0 = max(1e-6, float(np.median(np.linalg.norm(H['pos'][..., :3] - np.roll(H['pos'][..., :3], 1, 1), axis=-1)[q])))   # ukuran satu texel (m)
+    fl = np.argsort(ID, axis=None, kind='stable'); bt = np.searchsorted(ID.ravel()[fl], np.arange(1, len(lukis) + 2)); Wf, Rf, Lf, Tf = W.reshape(-1, 3), R.reshape(-1), L.reshape(-1), T.reshape(-1); Pf, Nf = H['pos'].reshape(-1, 4), H['nor'].reshape(-1, 4); aof, dkf, tef = ao.reshape(-1), dk.reshape(-1), te.reshape(-1)
     for i, o in enumerate(lukis):
-        m = ID == i + 1
-        if not m.any(): continue
-        nm = dasar(o.name); mat = M[o.name]; bs = next(n for n in mat.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'); k = K(); k.P = H['pos'][m][:, :3]; k.N = H['nor'][m][:, :3]; k.ao = ao[m]; k.dekat = dk[m]; k.tepi = np.clip(halus(te[m], .012, .16) * halus(k.dekat, .45, .8), 0, 1)
+        m = fl[bt[i]:bt[i + 1]]
+        if not len(m): continue
+        nm = dasar(o.name); mat = M[o.name]; bs = next(n for n in mat.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'); k = K(); k.P = Pf[m][:, :3]; k.N = Nf[m][:, :3]; k.ao = aof[m]; k.dekat = dkf[m]; k.tepi = np.clip(halus(tef[m], .012, .16) * halus(k.dekat, .45, .8), 0, 1)
         c = np.array(bs.inputs['Base Color'].default_value[:3], F32); k.w = np.where(c <= .0031308, c * 12.92, 1.055 * np.maximum(c, 1e-6) ** (1 / 2.4) - .055).astype(F32); k.r = bs.inputs['Roughness'].default_value; k.m = bs.inputs['Metallic'].default_value; k.uk = uk
         k.tx = tx0; k.o = LB.get(nm, {}); vv = np.array([v.co for v in o.data.vertices], F32); k.mn, k.mx = vv.min(0), vv.max(0); k.bahan = mat.name.split('.')[0]
         k.Pw, k.Nw, k.acak = k.P, k.N, 0.
-        if O.get('besar') or os.environ.get('BESAR'):   # aset adegan: pola dalam ukuran nyata, sumbu bagian sendiri, tiap keping beda
+        if BS:   # aset adegan: pola dalam ukuran nyata, sumbu bagian sendiri, tiap keping beda
             lo, ro, sk = o.matrix_world.decompose(); RR = np.array(ro.to_matrix(), F32); k.P = (k.Pw - np.array(lo, F32)) @ RR; k.N = k.Nw @ RR; e = np.abs(np.array(sk, F32)); k.mn, k.mx = k.mn * e, k.mx * e; k.acak = float(_nilai[(i * 37 + 5) & 4095]); k.uk = min(uk, O.get('pola_uk', 1.3))
-            k.o = {**({'dasar': 'logam', 'aus': .22} if k.bahan in ('paint', 'olive', 'green') else {'karat': .25} if k.bahan == 'iron' else {}), **k.o}
+            k.o = {**BAWAAN.get(k.bahan, {}), **next((v for q, v in BAGIAN if re.search(q, nm)), {}), **k.o}
         w, r, l, t = POLA[k.o.get('pola') or BAHAN.get(k.bahan, 'polos')](k)
-        if (O.get('besar') or os.environ.get('BESAR')) and k.bahan in ('paint', 'olive', 'green', 'iron', 'black', 'rubber', 'canvas', 'planks', 'chrome'): w, r, t = lumpur(k, w, r, t, mn[2], O.get('lumpur', .8))
-        w = w * (.60 + .40 * k.ao)[:, None] * (.97 + .05 * k.N[:, 2])[:, None]; W[m] = np.clip(w, 0, 1); R[m] = r; L[m] = l; T[m] = t
+        if BS and k.bahan in ('paint', 'olive', 'green', 'iron', 'black', 'rubber', 'canvas', 'planks', 'chrome'): w, r, t = lumpur(k, w, r, t, mn[2], O.get('lumpur', .3 if isi else .8) * (.3 if o in wakil and 'rantai' not in nm else 1))
+        w = w * (.60 + .40 * k.ao)[:, None] * (.97 + .05 * k.N[:, 2])[:, None]; Wf[m] = np.clip(w, 0, 1); Rf[m] = r; Lf[m] = l; Tf[m] = t
     nml = _normal(T, H['pos'][..., :3], ID, H['nt'][..., :3], O.get('timbul', 1)); W, R, L, AO, nml = [_lebar(x, ada) for x in (W, R, L, ao, nml)]
     g8 = lambda a: (np.clip(a, 0, 1) * 255 + .5).astype(np.uint8)[::-1]; orm = np.stack([AO, R, L], -1)
+    jam('ekspor')
     # --- bahan akhir + ekspor
     tmp = {}
     for n, a in (('warna', W), ('orm', orm), ('normal', nml * .5 + .5)):
@@ -415,9 +452,10 @@ def garap(kunci):
     for n in tmp: tx[n].image = tmp[n]
     sp, nmn = nt.nodes.new('ShaderNodeSeparateColor'), nt.nodes.new('ShaderNodeNormalMap'); lk = nt.links.new; lk(tx['warna'].outputs[0], b.inputs['Base Color']); lk(tx['orm'].outputs[0], sp.inputs[0]); lk(sp.outputs[1], b.inputs['Roughness']); lk(sp.outputs[2], b.inputs['Metallic']); lk(tx['normal'].outputs[0], nmn.inputs['Color']); lk(nmn.outputs[0], b.inputs['Normal'])
     for o in lukis: o.data.materials.clear(); o.data.materials.append(mt)
-    for o in obs: o.hide_render = False
+    for o, w in kembar.items(): o.data = w.data
+    for o in semua: o.hide_render = False
     bpy.ops.export_scene.gltf(filepath=keluar, export_format='GLB', export_image_format='JPEG', export_jpeg_quality=int(os.environ.get('MUTU', 84)), export_yup=True, export_apply=True, export_extras=False, export_animations=False, export_skins=False, export_morph=False)
-    _oklusi(keluar); tri = sum(len(p.vertices) - 2 for o in obs for p in o.data.polygons); print(f'✔ {kunci}  {os.path.getsize(keluar) / 1024:.0f} KB  {tri} segitiga  {px}px  isi UV {ada.mean() * 100:.0f}%', flush=True)
+    _oklusi(keluar); tri = sum(len(p.vertices) - 2 for o in semua for p in o.data.polygons); print(f'✔ {kunci}  {os.path.getsize(keluar) / 1024:.0f} KB  {tri} segitiga  {px}px  isi UV {ada.mean() * 100:.0f}%', flush=True)
 dasar = lambda n: re.sub(r'\.\d{3}$', '', n)
 def _rata(a, ID, n):
     for _ in range(n):   # haluskan bintik sampel, hanya antar-texel bagian yang sama

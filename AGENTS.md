@@ -30,8 +30,11 @@ Kedua jalur memakai sumber yang sama:
   - Hasil kompilasi: `assets/forma/<kunci>.glb`, lewat `node tools/forma-build.mjs <kunci>`.
 - Program **Sculta** (npm `sculta-3d`, dulu Forma) dipakai untuk kompilasi tapi **tidak di-commit**.
 - **Langkah tekstur (baru, 24 Des 2026):** `tools/forma/tanam-tekstur.py <kunci>` menanam tekstur ke dalam `.glb` sesudah kompilasi. Berlaku untuk aset **kelas A** (dilihat dari dekat atau mau dijual), patokannya `assets/tokoh/senapan-tripo.glb`; aturannya di PANDUAN-ASET §3b.
-  - Sudah kelas A: 43 `genggam-*`, `senapan-bolt`, `pesawat-pengebom-40an`. Aset lain masih warna polos + tekstur bersama dari engine.
+  - Sudah kelas A: 45 `genggam-*`, `senapan-bolt`, `pesawat-pengebom-40an`, dan stok aset perang (107 berkas; penanaman masih berjalan 24 Des 2026, yang belum = GLB tanpa gambar di dalamnya). Aset lain masih warna polos + tekstur bersama dari engine.
   - **Kompilasi ulang menghapus teksturnya**, jadi sesudah `forma-build` wajib jalankan `tanam-tekstur` lagi untuk aset itu.
+- **Stok aset perang** (74 benda, bukan milik satu episode; 33 di antaranya punya berkas interior sendiri): daftar, poros, batas gerak, interior, dan titik duduk/berdiri/kamera di `tools/forma/stok-perang.mjs`; catatan `qa/perang/ASET-PERANG.md`. Tanah berlubang, suspensi, dan rantai berjalan: `motion/kit/medan.js`, uji `motion/tools/uji-medan.cjs`. Cek daftar ini dulu sebelum membuat benda perang baru. **Belum disetujui user.**
+  - Bentuknya dibuat di branch `claude/gerak-mocap` (halaman gudang, pasukan, dan alutsista lanjutannya masih di sana); teksturnya ditanam di `claude/optimistic-goodall-dkc4dl` dari bentuk commit `f436a3c`.
+  - **Waktu kedua branch digabung:** ambil `.glb` yang bertekstur. Kalau `.forma`-nya sudah berubah lagi, pakai bentuk baru lalu jalankan `tanam-tekstur.py` untuk aset itu.
 - **Gerbang 1 (lembar aset):** setiap aset baru atau revisi wajib dipotret dulu sebelum dipakai di adegan.
   - Alat: `motion/tools/uji-aset.sh`.
   - Hasil render preview per aset: `qa/forma/`.
