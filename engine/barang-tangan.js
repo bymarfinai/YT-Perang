@@ -31,6 +31,8 @@
     'keranjang-pala': { nama: 'Keranjang pala', sikap: 'gantung', tebal: .0125 },
     'tampah-pala': { nama: 'Tampah pala', sikap: 'nampan', tebal: .02 },
     'tongkat-tua': { nama: 'Tongkat kayu', sikap: 'tumpu', tebal: .02, kaki: 1.035 },
+    'bambu-runcing': { nama: 'Bambu runcing', sikap: 'tumpu', tebal: .018, kaki: 1.045 },
+    'tombak': { nama: 'Tombak', sikap: 'tumpu', tebal: .0165, kaki: 1.055 },
     'tongkat-jalan': { nama: 'Tongkat jalan', sikap: 'tumpu', tebal: .0165, kaki: .765, datar: true },
     'kunci-inggris': { nama: 'Kunci inggris', sikap: 'jinjing', tebal: .018 },
     'radio-genggam': { nama: 'Radio genggam', sikap: 'telinga', tebal: .02 },

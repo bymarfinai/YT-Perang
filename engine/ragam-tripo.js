@@ -34,7 +34,7 @@
     const OR = root.YTOrangTripo, arm = new Float32Array(n), kpB = new Float32Array(n), jenis = Array(n); { const LG = /^(Left|Right)(Arm|ForeArm|Hand)/; for (let i = 0; i < n; i++) { for (let k = 0; k < 4; k++) if (LG.test(TL[si.getComponent(i, k)])) arm[i] += sw.getComponent(i, k); else if (/^Head/.test(TL[si.getComponent(i, k)])) kpB[i] += sw.getComponent(i, k); const a = pulau[akar(rep[i])]; jenis[i] = a ? a.b : ''; } }
     const sendi = b => { const j = sm.skeleton.bones[TL.indexOf(b)]; return j.getWorldPosition(new THREE.Vector3()).applyMatrix4(new THREE.Matrix4().copy(model.matrixWorld).invert()).multiplyScalar(c).toArray(); }, sisiS = { 1: 'Left', '-1': 'Right' }, bahu = {}, tk0 = {}; for (const s of [1, -1]) { bahu[s] = { A: sendi(sisiS[s] + 'Arm'), E: sendi(sisiS[s] + 'ForeArm'), W: sendi(sisiS[s] + 'Hand') }; tk0[s] = ['UpLeg', 'Leg', 'Foot'].map(q => sendi(sisiS[s] + q)); }
     const kaki = (s, y) => { const [a, b, e] = tk0[s], [p, q] = y > b[1] ? [a, b] : [b, e], u = (y - q[1]) / (p[1] - q[1]); return [q[0] + (p[0] - q[0]) * u, q[2] + (p[2] - q[2]) * u]; };
-    const geo = { P, n, jenis, arm, bahu, kaki }, CAT = OR && OR.cat(r, geo), CR = OR && OR.catRambut(r), CK = OR && r.wajah && r.wajah.cukur; P.helm = Uint8Array.from(jenis, x => x === 'helm'); sm.userData.kepalaAsli = P;
+    const geo = { P, n, jenis, arm, bahu, kaki }, CAT = OR && OR.cat(r, geo), CR = OR && OR.catRambut(r), CK = OR && r.wajah && r.wajah.cukur; P.helm = Uint8Array.from(jenis, x => x === 'helm'); P.ransel = Uint8Array.from(jenis, x => x === 'ransel'); sm.userData.kepalaAsli = P;
 
     // ---------- cat ulang: tiap piksel tekstur tahu bagian & letaknya di badan ----------
     const m0 = sm.material, L = Math.min(2048, m0.map.image.width), D = 1024, bag = new Uint8Array(D * D), let3 = new Float32Array(D * D * 3), letL = new Float32Array(D * D), letK = new Float32Array(D * D), KODE = { badan: 1, kaki: 2, tangan: 3, helm: 4, ransel: 5, kantong: 6, sabuk: 7 };
@@ -50,7 +50,7 @@
     let asli = null; const kanvasDi = (a, b) => { const i = (Math.min(L - 1, Math.floor(b * L)) * L + Math.min(L - 1, Math.floor(a * L))) * 4, R0 = asli[i], G0 = asli[i + 1], B0 = asli[i + 2]; return R0 > 95 && R0 >= G0 && R0 < G0 * 1.25 && B0 < G0 * .85 ? 1 : 0; };   // warna tali kanvas di tekstur cetakan
     const kanv = (im, N) => { const k = document.createElement('canvas'); k.width = k.height = N; const x = k.getContext('2d', { willReadFrequently: true }); if (im) x.drawImage(im, 0, 0, N, N); const d = x.getImageData(0, 0, N, N); return { k, x, d, a: d.data, simpan() { x.putImageData(d, 0, 0); return k; } }; };
     const W = kanv(m0.map.image, L), E = kanv(null, 512), RM = kanv((m0.roughnessMap || m0.metalnessMap || {}).image, D), NO = kanv((m0.normalMap || {}).image, D); asli = W.a.slice();
-    const t = {}; for (const k of ['kulit', 'rambut', 'baju', 'celana', 'sepatu', 'tangan', 'kaos', 'kanvas', 'kulitnya']) if (r[k]) t[k] = hex(r[k]);
+    const t = {}; for (const k of ['kulit', 'rambut', 'baju', 'celana', 'sepatu', 'tangan', 'kaos', 'kanvas', 'kulitnya', 'warnaHelm']) if (r[k]) t[k] = hex(r[k]);
     const kulit = t.kulit || hex('#f4e9da'), rambut = t.rambut || kulit;
     // terang rata-rata tiap bahan di tekstur cetakan → bayangan & lipatan lama dipertahankan di atas warna baru
     const TERANG = { hijau: 84, kanvas: 146, coklat: 82, hitam: 27 };
@@ -68,6 +68,7 @@
         else if (py > 113 && Math.abs(px) < 9 && pz > 0 && bahan === 'kanvas') { if (t.kaos) cat(t.kaos, TERANG.kanvas, .6); }
         else if (t.baju && (bahan === 'hijau' || !r.ransel || bahan !== 'kanvas' || py < 97)) (!r.ransel && px > 8 && py > 97 && (bahan === 'kanvas' || bahan === 'coklat')) ? w = t.baju : cat(t.baju, bahan === 'kanvas' || bahan === 'coklat' || bahan === 'hitam' && !(py > 101 && py < 114 && pz > 8) || (!r.ransel && Math.abs(px) > 10.5 && py > 95 && lum < 74) ? Math.max(lum, 60) : TERANG.hijau, .85); else if (bahan === 'kanvas' && t.kanvas) cat(t.kanvas, TERANG.kanvas, .85); }
       else if (b === 2) { if (bahan === 'hitam' || py < 20) { if (t.sepatu) cat(t.sepatu, TERANG.hitam, .55); } else if (t.celana) cat(t.celana, bahan === 'hijau' ? TERANG.hijau : Math.max(lum, 60), .85); }
+      else if (b === 4 && t.warnaHelm) { if (bahan === 'hijau') cat(t.warnaHelm, TERANG.hijau, .85); }
       else if (b === 3) { if (r.tangan) cat(t.tangan, TERANG.hitam, .5); else { cat(kulit, TERANG.hitam, .12); isKulit = 1; } }
       else if (b === 7 && (Math.abs(px) > 4.6 || pz < 0) || b >= 5 && hijau) w = (t.kanvas || SABUK).map(q => q * jepit(lum / 90, .85, 1.05)); else if (b >= 5) { if (hi - lo < 28 && lum > 90) { /* gesper logam: biarkan */ } else if (bahan === 'kanvas' && t.kanvas) cat(t.kanvas, TERANG.kanvas, .85); else if (bahan === 'coklat' && t.kulitnya) cat(t.kulitnya, TERANG.coklat, .85); }
       if (!w) continue; a[i] = w[0]; a[i + 1] = w[1]; a[i + 2] = w[2];
@@ -104,7 +105,7 @@
     // ---------- lebar badan: hanya mesh yang bergeser, tulang tetap, jadi semua gerak & genggaman tetap cocok ----------
     { const pos = new Float32Array(n * 3), S = new THREE.Matrix4(), J = new THREE.Matrix4(), q = new THREE.Vector3(), PT = OR && OR.potong(r, geo), BK = OR && OR.bentuk(r), BADAN = /^(Hips|Spine\d?|Neck)$|UpLeg$/, SI = g.attributes.skinIndex, SW = g.attributes.skinWeight;
       for (let i = 0; i < n; i++) { v.fromBufferAttribute(po, i); const b = pulau[akar(rep[i])] ? pulau[akar(rep[i])].b : 'badan', x = P[i * 3], y = P[i * 3 + 1], z = P[i * 3 + 2]; let w = 0; for (let k = 0; k < 4; k++) if (BADAN.test(TL[SI.getComponent(i, k)])) w += SW.getComponent(i, k);
-        if (b === 'ransel' || b === 'kantong' || b === 'sabuk') w = 1; if (b === 'helm' || b === 'tangan') w = 0; const f = (r.gemuk || 0) * w * hl((y - 58) / 20) * (1 - hl((y - 98) / 24)), lbh = b === 'sabuk' && !r.ransel ? .03 : 0;
+        if (b === 'ransel' || b === 'kantong' || b === 'sabuk') w = 1; if (b === 'helm' || b === 'tangan') w = 0; const f = (r.gemuk || 0) * w * hl((y - 58) / 20) * (1 - hl((y - 98) / 24)), lbh = b === 'sabuk' && !r.ransel ? r.pasukan ? .055 : .03 : 0;
         const kpl = BK && (y > 127 && b === 'badan' || b === 'helm') && arm[i] < .1, ptg = PT && y < 131; if (f || lbh || geser[i] || kpl || ptg) { S.elements.fill(0); for (let k = 0; k < 4; k++) { const x2 = SW.getComponent(i, k); if (!x2) continue; const j = SI.getComponent(i, k); J.multiplyMatrices(sm.skeleton.bones[j].matrixWorld, sm.skeleton.boneInverses[j]); for (let e = 0; e < 16; e++) S.elements[e] += J.elements[e] * x2; }
           S.premultiply(sm.bindMatrixInverse).multiply(sm.bindMatrix).premultiply(ke); q.set(x * (1 + f + lbh), y, 1 + (z - 1) * (1 + f * (z > 1 ? 1.45 : .8) + lbh)); if (ptg) { const X0 = q.x, Z0 = q.z; PT(i, q); if (Math.abs(q.x - X0) + Math.abs(q.z - Z0) > .15 && y < 96) ubahN[i] = 1; } if (kpl) BK(q); q.multiplyScalar(1 / c); v.copy(q.applyMatrix4(S.invert())); }
         v.toArray(pos, i * 3); }

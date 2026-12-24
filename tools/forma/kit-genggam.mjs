@@ -201,6 +201,20 @@ const ASET = {
     ['lilitan', satu([-.052, -.032, -.012, .008, .028, .048].map(z => cincin(.0185, .0055, 0, 0, z, null, 18))), TALI],
     ['ujung', tabung(.021, .05, 0, .004, -1.01), BESI]
   ],
+  // bambu runcing: batang beruas, ujung dipotong miring; berdiri setinggi kepala
+  'bambu-runcing': () => [
+    ['batang', bubut([[.0001, -1.04], [.018, -1.04], [.018, .62], [.0001, .62]], 20), BAMBU],
+    ['ruas', satu([-.86, -.6, -.34, -.12, .14, .4, .6].map(z => cincin(.0175, .0042, 0, 0, z, null, 20))), KAYU_MUDA],
+    ['runcing', `loft([${[[.62, .018, 0], [.68, .0165, .0015], [.76, .0105, .0075], [.86, .0015, .0165]].map(([z, r, y]) => `(${f(z)},[${lingkar(16, t => P(r * Math.cos(t), y + r * Math.sin(t))).join(',')}])`).join(',')}],segs=16)`, KAIN]
+  ],
+  // tombak: gagang kayu, mata besi berbentuk daun, rumbai di pangkal mata
+  'tombak': () => [
+    ['gagang', tabung(.0165, 1.72, 0, 0, -.18, 'z', 20), KAYU_TUA],
+    ['selongsong', bubut([[.0001, .64], [.021, .64], [.019, .7], [.011, .78], [.0001, .78]], 20), BESI],
+    ['mata', bulat(.032, .0075, .13, 0, 0, .87, 28), BAJA],
+    ['rumbai', bubut([[.0001, .665], [.024, .665], [.034, .6], [.031, .56], [.0001, .575]], 22), MERAH],
+    ['ujung', tabung(.02, .06, 0, 0, -1.02), BESI]
+  ],
   // tongkat jalan nenek: gagang lengkung, ujung karet. Digenggam di puncak lengkung, batang di bawahnya
   'tongkat-jalan': () => [
     ['gagang', pipa(halus([[0, .062, -.06], [0, .064, -.022], [0, .046, .0], [0, .012, .006], [0, -.028, .004], [0, -.054, -.014], [0, -.06, -.05], [0, -.06, -.1]], 5), .0165), KAYU],

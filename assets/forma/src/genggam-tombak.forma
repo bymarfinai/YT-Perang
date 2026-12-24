@@ -1,0 +1,7 @@
+# genggam-tombak: dibuat oleh tools/forma/kit-genggam.mjs; edit generatornya, bukan file ini.
+# Meter; titik (0,0,0) = genggaman tangan, z searah gagang, depan -y.
+gagang = cyl(0.0165,1.72,segs=20,axis=z) | move(0,0,-0.18) | mat("oak", color=(0.3529,0.2196,0.1255), roughness=0.75, metallic=0)
+selongsong = revolve([(0.0001,0.64),(0.021,0.64),(0.019,0.7),(0.011,0.78),(0.0001,0.78)], segs=20) | mat("iron", color=(0.3647,0.3843,0.4), roughness=0.45, metallic=0.5)
+mata = sphere(1,segs=28) | scale(0.032,0.0075,0.13) | move(0,0,0.87) | mat("chrome", color=(0.7255,0.7451,0.7608), roughness=0.3, metallic=0.6)
+rumbai = revolve([(0.0001,0.665),(0.024,0.665),(0.034,0.6),(0.031,0.56),(0.0001,0.575)], segs=22) | mat("paint", color=(0.7608,0.2314,0.2039), roughness=0.5, metallic=0)
+ujung = cyl(0.02,0.06,segs=24,axis=z) | move(0,0,-1.02) | mat("iron", color=(0.3647,0.3843,0.4), roughness=0.45, metallic=0.5)

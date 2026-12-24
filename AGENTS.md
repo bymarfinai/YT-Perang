@@ -33,6 +33,7 @@ Kedua jalur memakai sumber yang sama:
   - Alat: `motion/tools/uji-aset.sh`.
   - Hasil render preview per aset: `qa/forma/`.
 - Daftar aset per pustaka/episode: `motion/pustaka/glb-*.txt`.
+- **Stok aset perang** (74 benda, bukan milik satu episode): daftar, poros, dan batas gerak di `tools/forma/stok-perang.mjs`; halaman lihat-lihat dibuat `tools/forma/gudang-aset.mjs`; catatan `qa/perang/ASET-PERANG.md`. Cek daftar ini dulu sebelum membuat benda perang baru. **Belum disetujui user.**
 - **Semua catatan aset satu episode ada di satu folder `qa/eps<NNN>/`**: `ASET-<NNN>.md`, `QA-TEKNIS.md`, `PREVIEW.md`, `REVISI.md`. Lihat `qa/README.md`.
 - Isi folder aset lain:
   - `assets/polyfork/`: aset pihak ketiga; lihat `CREDITS.md`.
@@ -101,6 +102,7 @@ Asisten di luar Claude Code (mis. ChatGPT) **tidak** memakai skill motion-format
   - 62 karakter dari 20 jenis baru (kapal layar, tank, pelaut, astronot, anak, nenek, dll.): `engine/orang-tambahan.js`, daftar per jenis di `YTOrangTambahan.JENIS`. **Disetujui user sebagai stok (24 Des 2026)**; aturannya sama dengan 20 tokoh di atas. Belum tersambung ke jalur A maupun B.
   - Barang di tangan untuk ke-82 tokoh stok (pedang, teropong, keranjang, kamera, dll.): `engine/barang-tangan.js`, bentuknya `assets/forma/genggam-*.glb` dari `tools/forma/kit-genggam.mjs`. Cara pakai: `docs/GERAK-3D.md` bagian "Barang di tangan". **Disetujui user sebagai stok (24 Des 2026)**; jangan ubah bentuk atau pemiliknya tanpa izin user. Belum tersambung ke jalur A maupun B.
   - Tentara berkelompok: 4 pasukan isi 8 orang (pejuang, Inggris, baret, infantri) lewat `YTOrangTripo.barisan()`, supaya barisan tidak kembar. Belum dilihat user.
+  - Pasukan perang: 26 pasukan (laskar kerajaan sampai modern) yang merekrut tentara berbeda sebanyak yang dibutuhkan, `engine/pasukan-perang.js`. Cara pakai: `docs/GERAK-3D.md` bagian "Pasukan perang". **Belum disetujui user.**
   - Opa Jenderal versi ini juga dari cetakan yang sama: `engine/opa-tripo.js` (mantel dan syal ikut gerak). Masih pratinjau, belum disetujui untuk episode.
   - Jangan dipasang ke episode (termasuk tokoh stok) sebelum user menyetujui pratinjau adegannya. Aturan TOKOH_V2 di atas tetap berlaku.
   - Standar dan cara pakai: `docs/GERAK-3D.md`.
