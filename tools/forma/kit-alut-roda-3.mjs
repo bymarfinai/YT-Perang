@@ -97,7 +97,7 @@ aset('truk-angkut-42', { nama: 'Truk angkut roda enam Amerika 1942', kelompok: L
 aset('truk-jerman-40', { nama: 'Truk angkut Jerman 1940', kelompok: LAMA, acuan: 'Opel Blitz 3,6 ton', tahun: 1940, ukuran: [2.27, 6.02, 2.8] }, K => {
   const C = CAT('#5f6467'), C2 = CAT('#4e5356'), R = .45, ys = [-1.98, 1.62];
   sasis(K, { yd: -2.6, yb: 2.8, z: .72, ys, R, X: .92, Wd: .19, cat: C2, ganda: [1], gaya: 'lubang' });
-  const { H, M: Mk } = kabinKap(K, C, C2, { yc: -1.22, yr: -.1, z0: .74, zb: 1.42, zr: 2.14, w: .9, wr: .78, dy: .2, bev: .2, xm: [.32, .56], yd: -2.62, zh: [1.38, 1.46], zk: .76, lantai: .8, zd: 1.02 });
+  const { H, M: Mk } = kabinKap(K, C, C2, { yc: -1.22, yr: -.1, z0: .74, zb: 1.42, zr: 2.14, w: .9, wr: .78, dy: .2, bev: .2, xm: [.32, .56], yd: -2.62, zh: [1.38, 1.46], zk: .76, lantai: .83, zd: 1.02 });
   grilTegak(K, Mk, 'gril', 1.04, .5, .52, 7, C2); K.add('gril_puncak', silinder(.05, .5, 0, -2.6, 1.34, 'x', 12), C2);
   DUA.forEach(([s, sd]) => { K.add(`spatbor_${sd}`, `${prismaX(pita(cr([[-2.62, .56], [-2.5, .84], [-2.24, 1.0], [-1.9, 1.02], [-1.56, .9], [-1.3, .66], [-1.1, .58]], 4), .035), s > 0 ? .42 : -1.06, s > 0 ? 1.06 : -.42)} | bevel(sharp,0.012)`, C); K.add(`injakan_${sd}`, kotak(.26, 1.05, .035, s * .92, -.62, .58, .01), C2); lampuBulat(K, `lampu_${sd}`, s * .6, -2.42, 1.16, .1, C2, { kaki: .12 }); spion(K, `spion_${sd}`, s, s * .88, -1.0, 1.5, { L: .2, w: .11, h: .16 }); K.add(`tongkat_${sd}`, `${silinder(.008, .42, s * 1.02, -2.4, 1.14, 'z', 6)} | add(${bola(.026, .026, .026, s * 1.02, -2.4, 1.36, 10)})`, BESI); });
   K.add('bemper', kotak(1.7, .05, .16, 0, -2.76, .6, .015), C2); K.add('bemper_kaki', gabung(DUA.map(([s]) => kotak(.06, .2, .1, s * .42, -2.68, .64))), HITAM); peti(K, 'peti_r', .8, .55, .74, .34, .9, .4, KAYU); serep(K, 'serep', [-.78, .62, .72], .42, .19, 'x', C2);
@@ -107,7 +107,7 @@ aset('truk-jerman-40', { nama: 'Truk angkut Jerman 1940', kelompok: LAMA, acuan:
 aset('truk-soviet-34', { nama: 'Truk angkut Soviet 1934', kelompok: LAMA, acuan: 'ZIS-5V', tahun: 1934, ukuran: [2.24, 6.06, 2.16] }, K => {
   const C = CAT('#69704a'), C2 = CAT('#5a613f'), R = .46, ys = [-1.96, 1.66];
   sasis(K, { yd: -2.6, yb: 2.9, z: .74, ys, R, X: .9, Wd: .19, cat: C2, ganda: [1] });
-  const { H, M: Mk } = kabinKap(K, C, C2, { yc: -1.2, yr: -.14, z0: .78, zb: 1.44, zr: 2.14, w: .82, wr: .8, dy: .02, bev: .05, xm: [.36, .46], yd: -2.5, zh: [1.4, 1.44], zk: .78, lantai: .84, zd: 1.02, jokX: .38 });
+  const { H, M: Mk } = kabinKap(K, C, C2, { yc: -1.2, yr: -.14, z0: .78, zb: 1.44, zr: 2.14, w: .82, wr: .8, dy: .02, bev: .05, xm: [.36, .46], yd: -2.5, zh: [1.4, 1.44], zk: .78, lantai: .86, zd: 1.02, jokX: .38 });
   grilTegak(K, Mk, 'gril', 1.1, .56, .54, 12, C2); DUA.forEach(([s, sd]) => K.ulang(`papan_${sd}`, kotak(.012, .012, .6), deret(-1.1, -.22, 6).map(y => [s * (.82 + .006), y, 1.12]), HITAM));
   DUA.forEach(([s, sd]) => { K.add(`spatbor_${sd}`, prismaX(pita([[-2.56, .72], [-2.4, 1.04], [-1.66, 1.04], [-1.32, .62], [-1.16, .58]], .025), s > 0 ? .4 : -1.02, s > 0 ? 1.02 : -.4), C); K.add(`injakan_${sd}`, kotak(.28, 1.0, .04, s * .88, -.66, .58, .006), KAYU); lampuBulat(K, `lampu_${sd}`, s * .62, -2.5, 1.22, .11, C2, { kaki: .12 }); });
   K.add('bemper', kotak(1.5, .06, .12, 0, -2.76, .7, .01), C2); K.add('bemper_kaki', gabung(DUA.map(([s]) => kotak(.06, .24, .1, s * .42, -2.66, .7))), HITAM); kait(K, 'kait_l', -.42, -2.8, .7, -1); kait(K, 'kait_r', .42, -2.8, .7, -1); K.add('engkol', pipa([[0, -2.55, .62], [0, -2.82, .62], [.16, -2.82, .62], [.16, -2.92, .62]], .014), BESI);
