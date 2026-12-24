@@ -290,7 +290,7 @@ Tanda: ✅ sudah ada dan layak · 🟡 ada tapi perlu dinaikkan · ⬜ belum ada
 
 | CRT sipil retro, lampu merah, kandang kayu, rantai, papan awas anjing, koran ilustratif | 038 | 🟡 6 model / 284 bagian, strict/reproducible/loader 6/6, 37 setup numerik. `tools/forma/kit-deadhand-038.mjs`, `motion/pustaka/uji-deadhand-038.js`, `qa/eps038/QA-TEKNIS.md`, `qa/eps038/PREVIEW.md`. Menunggu Gerbang 1 visual. Aset dekoratif sipil/analogi; tidak merekonstruksi sistem kendali nuklir, roket komando, silo atau peluncuran. Hias belum verifikasi piksel. |
 
-| **Stok perang umum** (74 benda: tank, truk, meriam, parit, rintangan, kamp, reruntuhan, benteng, benda Nusantara) | stok, bukan satu episode | 🟡 `kit-kendaraan-perang.mjs`, `kit-medan-perang.mjs`, `kit-kamp-perang.mjs`; strict 74/74; tiap benda dipotret depan dan belakang dengan `forma.js` + tentara 1,75 m. Nama, poros, dan batas gerak: `tools/forma/stok-perang.mjs`. Catatan: `qa/perang/ASET-PERANG.md`. Menunggu persetujuan user; belum diuji di adegan motion |
+| **Stok perang umum** (74 benda: tank, truk, meriam, parit, rintangan, kamp, reruntuhan, benteng, benda Nusantara) | stok, bukan satu episode | 🟡 `kit-kendaraan-perang.mjs`, `kit-medan-perang.mjs`, `kit-kamp-perang.mjs`; strict 74/74 + 33 berkas interior; tiap benda dipotret depan, belakang, dan dalam dengan `forma.js` + tentara 1,75 m. Nama, poros, dan batas gerak: `tools/forma/stok-perang.mjs`. Catatan: `qa/perang/ASET-PERANG.md`. Menunggu persetujuan user; belum diuji di adegan motion |
 
 **Aset utama per episode**
 

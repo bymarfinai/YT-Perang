@@ -33,7 +33,7 @@ Kedua jalur memakai sumber yang sama:
   - Alat: `motion/tools/uji-aset.sh`.
   - Hasil render preview per aset: `qa/forma/`.
 - Daftar aset per pustaka/episode: `motion/pustaka/glb-*.txt`.
-- **Stok aset perang** (74 benda, bukan milik satu episode): daftar, poros, dan batas gerak di `tools/forma/stok-perang.mjs`; halaman lihat-lihat dibuat `tools/forma/gudang-aset.mjs`; catatan `qa/perang/ASET-PERANG.md`. Cek daftar ini dulu sebelum membuat benda perang baru. **Belum disetujui user.**
+- **Stok aset perang** (74 benda, bukan milik satu episode; 33 di antaranya punya berkas interior sendiri): daftar, poros, batas gerak, interior, dan titik duduk/berdiri/kamera di `tools/forma/stok-perang.mjs`; halaman lihat-lihat dibuat `tools/forma/gudang-aset.mjs`; catatan `qa/perang/ASET-PERANG.md`. Cek daftar ini dulu sebelum membuat benda perang baru. **Belum disetujui user.**
 - **Semua catatan aset satu episode ada di satu folder `qa/eps<NNN>/`**: `ASET-<NNN>.md`, `QA-TEKNIS.md`, `PREVIEW.md`, `REVISI.md`. Lihat `qa/README.md`.
 - Isi folder aset lain:
   - `assets/polyfork/`: aset pihak ketiga; lihat `CREDITS.md`.
