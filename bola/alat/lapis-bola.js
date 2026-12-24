@@ -64,6 +64,8 @@ window.LapisBola = (() => {
   // pose akhir satu frame: badan, kaki, sol tidak tembus tanah, lengan keluar dari badan
   function wujud(X, o = {}) { pasang(X); let kurang = 0; if (X.kaki) for (const s of S2) { const f = X.kaki[s]; kurang = Math.max(kurang, kaki(s, f.p, f.q, f.u)); const y = rendah(TT['kaki' + s]); if (y < 0) kaki(s, f.p.clone().add(V(0, -y, 0)), f.q, f.u); } if (!o.tanpaLengan) GL.tabrak(R, { sisi: S2 }); segar(); return kurang; }
 
+  // badan yang rebah atau jatuh: seluruh tubuh dinaikkan halus supaya tidak ada kulit di bawah tanah
+  function naikkan(X, a, z) { for (let u = 0; u < 3; u++) { const m = X.map((Y, i) => { if (i < a || i > z) return 0; wujud(Y); return Math.max(0, -rendah(TT.semua)); }), lb = m.map((_, i) => Math.max(...m.slice(Math.max(0, i - 3), i + 4))), h = halus(lb, 2); if (Math.max(...m) < .002) break; X.forEach((Y, i) => { Y.h = Y.h.clone(); Y.h.y += h[i]; for (const s of S2) Y.kaki[s].p.y += h[i] * .6; }); } return X; }
   // klip yang melayang beberapa cm diturunkan sampai solnya benar-benar di tanah; udara = [detik, detik] saat memang melompat. → potret baru
   function tapakkan(L, udara) { const X = L.map(dariPose), n = X.length, di = i => udara && i / FPS > udara[0] && i / FPS < udara[1], h = Object.fromEntries(S2.map(s => [s, []])), jx = Object.fromEntries(S2.map(s => [s, []])); X.forEach(Y => { pasang(Y); for (const s of S2) { h[s].push(rendah(TT['kaki' + s])); jx[s].push(P(s + 'ToeBase')); } });
     const m = X.map((_, i) => Math.min(h.Left[i], h.Right[i])); if (udara) { const a = Math.floor(udara[0] * FPS), b = Math.ceil(udara[1] * FPS); for (let i = a + 1; i < b; i++) m[i] = m[a] + (m[b] - m[a]) * (i - a) / (b - a); } const mh = halus(m, 4);
@@ -93,5 +95,5 @@ window.LapisBola = (() => {
   // titik asal supaya bola tiba di C pada frame n dengan kecepatan datar dan waktu terbang tertentu
   const asalTerbang = (C, n, vx, vz, y0) => { const t = n / FPS, vy = (C.y - y0 + .5 * G * t * t) / t; return i => { const s = i / FPS; return V(C.x + vx * (s - t), y0 + vy * s - .5 * G * s * s, C.z + vz * (s - t)); }; };
 
-  return { T, GL, R, A, B, k, FPS, G, JR, V, Q, M, P, UP, rad, S2, tanda, NAMA, jepit, sst, ambil, pasang, campur, pindah, klip, kaki, kakiKini, titik, TT, jarak, rendah, karang, dariPose, putarX, pchip, kurva, rangkai, halus, kunciTapak, wujud, tapakkan, haluskanLengan, tangan, lekukJari, yawBadan, luncur, putaran, asalTerbang, segar, diam0 };
+  return { T, GL, R, A, B, k, FPS, G, JR, V, Q, M, P, UP, rad, S2, tanda, NAMA, jepit, sst, ambil, pasang, campur, pindah, klip, kaki, kakiKini, titik, TT, jarak, rendah, karang, dariPose, putarX, pchip, kurva, rangkai, halus, kunciTapak, wujud, naikkan, tapakkan, haluskanLengan, tangan, lekukJari, yawBadan, luncur, putaran, asalTerbang, segar, diam0 };
 })();

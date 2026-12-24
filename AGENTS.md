@@ -120,7 +120,7 @@ Pelajaran dari perbandingan GPT vs Claude di 026: `motion/PANDUAN-PAPAN-CERITA.m
 | `episodes/NNN-*/` | engine A per episode: `story.js`, `meta.json`, `voice.mp3`, `words.json`. Nomor 8xx/9xx = episode uji, bukan produksi |
 | `motion/` | jalur B: `episodes/` (resep `scene.ed`), `kit/`, `pustaka/`, `tools/`, panduan |
 | `tools/` | alat engine A (`build`, `qa-*`, `render`, `status`, …); `forma/` generator aset; `cozyclay/`, `baku/`, `tripo/` gerak dan rig; `arsip/` skrip sekali pakai |
-| `bola/` | **titipan sementara**, bukan bagian seri ini: 549 pemain bola aktif versi kartun + jersey timnas dan klub, serta Ronaldo pahatan Tripo (`bola/tokoh/ronaldo.glb`) dengan mesin ekspresinya dan 5 gerak bola (tendangan, umpan, tangkap, selamatkan, selebrasi; menunggu persetujuan user), untuk repo cerita bola nanti. Pemain bintang berikutnya dibuat dengan jalur yang sama. Lihat `bola/README.md` |
+| `bola/` | **titipan sementara**, bukan bagian seri ini: 549 pemain bola aktif versi kartun + jersey timnas dan klub, serta Ronaldo pahatan Tripo (`bola/tokoh/ronaldo.glb`) dengan mesin ekspresinya dan 15 gerak (tendangan, umpan, tangkap, selamatkan, selebrasi sudah disetujui; giring, juggling, sundul, salto, tekel, kiper terbang, dan 4 reaksi menunggu persetujuan user), untuk repo cerita bola nanti. Pemain bintang berikutnya dibuat dengan jalur yang sama. Lihat `bola/README.md` |
 | `qa/` | catatan QA per episode `qa/eps<NNN>/` + preview aset `qa/forma/` (lihat `qa/README.md`) |
 | `docs/` | `STYLE-GUIDE.md`, `GERAK-3D.md`, `PRODUKSI-TOP10.md` |
 | `output/`, `dist/` | hasil kerja lokal, tidak di-commit |

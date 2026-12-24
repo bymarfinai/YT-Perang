@@ -10,10 +10,10 @@
 | `klub.js` | jersey kandang 192 klub musim 2026/27 |
 | `pindah.js` | siapa main di klub mana, dan nomornya (dicek 23 Des 2026) |
 | `tim.js` | jersey kandang 61 timnas, dan pembaca semua berkas di atas |
-| `tokoh/ronaldo.glb` | Ronaldo pahatan Tripo, ber-rig, muka bisa berubah (disetujui disimpan 24 Des 2026); `ronaldo-ekspresi.jpg` = lembar mukanya, `ronaldo-gerak-bola.jpg` = lembar gerak bolanya |
+| `tokoh/ronaldo.glb` | Ronaldo pahatan Tripo, ber-rig, muka bisa berubah (disetujui disimpan 24 Des 2026); `ronaldo-ekspresi.jpg` = lembar mukanya, `ronaldo-gerak-bola.jpg` dan `-2.jpg` = lembar gerak bolanya |
 | `muka-pahat.js` | mesin ekspresi tokoh pahatan: 17 ekspresi, kedip, lirik, mulut bicara |
 | `bola.js` | bola klasik hitam-putih, gawang berjaring, dan pemutar gerak bola |
-| `gerak/ronaldo.json` | 5 gerak bola siap putar: tendangan, umpan, tangkap, selamatkan, selebrasi (**menunggu persetujuan user**) |
+| `gerak/ronaldo.json` | 15 gerak siap putar. Disetujui user 24 Des 2026: tendangan, umpan, tangkap, selamatkan, selebrasi. **Menunggu persetujuan user**: giring, juggling, sundul, salto, tekel, terbang (kiper), kecewa, protes, kalah, tepuk |
 | `alat/lapis-bola.js`, `adegan-bola.js`, `panggang.cjs` | pembuat gerak bola + gerbang mutunya |
 | `pratinjau-bola.cjs`, `lembar-bola.cjs` | halaman putar gerak bola, lembar kontak |
 | `alat/`, `pratinjau-tokoh.cjs`, `lembar-muka.cjs` | pembuat tokoh pahatan, halaman putar, lembar ekspresi |
@@ -43,7 +43,7 @@ Ronaldo diuji 24 Des 2026: 129/138 gerak lulus; 9 yang gagal semuanya gerak bers
 Umpan, tangkap, dan selamatkan memakai preset Tripo `football_*`; tendangan dan selebrasi dikarang sendiri, disambung dari preset `run`. Bola punya jalur sendiri, lalu kaki dan tangan yang dicocokkan ke bola. Tanpa kredit Tripo.
 
 ```bash
-node tools/tripo/galeri-tripo.mjs --model assets/tokoh/infantri-tripo.glb,bola/tokoh/ronaldo.glb --klip tripo:idle,tripo:walk,tripo:run,tripo:football_pass,tripo:football_catch,tripo:football_save --out dist/bola/galeri.html
+node tools/tripo/galeri-tripo.mjs --model assets/tokoh/infantri-tripo.glb,bola/tokoh/ronaldo.glb --klip tripo:idle,tripo:walk,tripo:run,tripo:football_pass,tripo:football_catch,tripo:football_save,tripo:frustrated_01,tripo:complain_01,tripo:defeat_02,tripo:clap --out dist/bola/galeri.html
 node bola/alat/panggang.cjs dist/bola/galeri.html bola/gerak/ronaldo.json            # tambah "umpan,tangkap" untuk sebagian saja
 node bola/pratinjau-bola.cjs bola/tokoh/ronaldo.glb bola/gerak/ronaldo.json dist/bola/gerak-bola.html
 node bola/lembar-bola.cjs dist/bola/gerak-bola.html lembar.jpg umpan -1.4 1.5 1.95 18 # gerak, arah kamera, dari, sampai, jumlah
@@ -55,6 +55,8 @@ const e = P.pose('tendangan', detik, B); F.pose(detik, { expr: e.expr, talk: e.b
 ```
 
 - Batas lulus (24 Des 2026, 5/5 lulus): bola masuk badan 0,5 cm; celah saat menyentuh 0,5 cm; sol tembus tanah 0,5 cm; telapak meluncur 2 cm. Kolom `melayang` dan `sentak` hanya catatan, jadi tetap lihat gambarnya.
+- Field tambahan per gerak: `ulang` (juggling: berputar mulus tanpa jeda), `gawang` (letak; `balik` = gawang di belakang kiper), `gol` (detik bola masuk). `kecewa`, `protes`, `kalah`, `tepuk` berasal dari preset Tripo; giring sampai terbang dikarang sendiri, tanpa kredit Tripo.
+- Lengan tokoh ini lebih pendek dari kepalanya: dua tangan rapat di atas kepala pasti menutupi muka, jadi kiper terbang menepis dengan satu tangan di samping kepala.
 - File gerak berlaku untuk **satu rangka**. Pemain lain dipanggang ulang dari GLB-nya sendiri; `panggang.cjs` memakai tokoh kedua di galeri.
 - Preset `football_*` aslinya melayang 2–7 cm di tokoh ini; `tapakkan` menurunkannya ke tanah.
 - Bola dan gawang dikecilkan supaya pas dengan proporsi kartun: jari-jari bola 11,5 cm untuk tokoh 1,75 m, gawang 5 × 2,05 m berjarak 7 m.

@@ -13,6 +13,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:gr
 header{position:fixed;left:16px;right:16px;top:14px;pointer-events:none}h1{font-size:26px;line-height:1.05;margin:0}header p{margin:4px 0 0}
 footer{position:fixed;left:0;right:0;bottom:0;padding:10px 16px 14px;background:var(--panel);display:grid;gap:8px;justify-items:center}
 .baris{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:100%}
+#gerak{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding:3px}#gerak button{flex:none}
 button{min-height:44px;padding:0 14px;border:1px solid currentColor;border-radius:8px;background:none;color:inherit;font:inherit;cursor:pointer}
 button[aria-pressed=true]{background:var(--aksen);border-color:var(--aksen);color:var(--pd);font-weight:600}
 button:focus-visible,input:focus-visible{outline:3px solid var(--aksen);outline-offset:2px}
@@ -21,7 +22,7 @@ input{width:min(760px,100%);height:28px;margin:0;accent-color:var(--aksen)}
 </style></head><body>
 <canvas id="c" aria-label="Pemain bola 3D di lapangan, bisa diputar"></canvas>
 <header><h1 id="judul">Gerak bola 3D</h1><p id="ket" aria-live="polite">Memuat model…</p></header>
-<footer><div class="baris" id="gerak"></div><input id="waktu" type="range" min="0" max="1" step="0.001" value="0" aria-label="Geser waktu">
+<footer><div class="baris" id="gerak" tabindex="0" aria-label="Pilih gerak"></div><input id="waktu" type="range" min="0" max="1" step="0.001" value="0" aria-label="Geser waktu">
 <div class="baris"><button id="jeda" aria-pressed="false">Jeda</button><button id="lambat" aria-pressed="false">Lambat</button><button data-a="0">Depan</button><button data-a="1.5708">Samping</button><button data-a="3.1416">Belakang</button><button id="dekat" aria-pressed="false">Dekat</button></div></footer>
 <script>${rd('../engine/three.iife.min.js')}</script><script>${rd('../engine/three-gltf.iife.min.js')}</script>
 <script>${rd('muka-pahat.js')}</script><script>${rd('bola.js')}</script>
@@ -37,10 +38,10 @@ const cat=new T.MeshBasicMaterial({color:0xf4f7f0,transparent:true,opacity:.85})
 const bola=YTBola3D.bola(T,DATA.jari2);bola.castShadow=true;S.add(bola);
 const gw=DATA.gerak.tendangan&&DATA.gerak.tendangan.gawang,gawang=new T.Group();let G=null;if(gw){G=YTBola3D.gawang(T,gw);G.traverse(o=>{if(o.isMesh)o.castShadow=true});G.position.z=gw.z;gawang.add(G,garis(0,gw.z,16,.07),garis(0,gw.z-2.1,gw.lebar+2.2,.07),garis(-(gw.lebar+2.2)/2,gw.z-1.05,.07,2.17),garis((gw.lebar+2.2)/2,gw.z-1.05,.07,2.17))}S.add(gawang);
 // sudut kamera awal tiap gerak: [arah, tinggi, jarak]
-const KAM={tendangan:[2.45,.16,1.25],umpan:[-.95,.1,1.05],tangkap:[.7,.05,1.15],selamatkan:[.75,.12,1.1],selebrasi:[.18,.04,1.2]},NAMA=Object.keys(DATA.gerak);
+const KAM={tendangan:[2.45,.16,1.25],giring:[-.9,.1,1.1],juggling:[.45,.06,1.15],sundul:[-1.9,.1,1.2],salto:[1.75,.08,1.2],tekel:[-1.1,.12,1.05],terbang:[.25,.08,1.25],kecewa:[.4,.05,1.1],protes:[.4,.05,1.1],kalah:[.4,.08,1.1],tepuk:[.3,.05,1.1],umpan:[-.95,.1,1.05],tangkap:[.7,.05,1.15],selamatkan:[.75,.12,1.1],selebrasi:[.18,.04,1.2]},NAMA=Object.keys(DATA.gerak);
 let main=null,muka=null,kini=NAMA[0],t=0,az=0,el=.1,z=1,taz=0,tz=1,jalan=true,laju=1,dekat=0,td=0;const tuju=new T.Vector3(0,.45,0),sasar=new T.Vector3();let pinggul;
-$('#gerak').innerHTML=NAMA.map(n=>'<button data-g="'+n+'" aria-pressed="false">'+DATA.gerak[n].l.split(' ')[0]+'</button>').join('');
-let sentuh=false;const pilih=(n,lompat)=>{kini=n;t=0;sentuh=false;taz=KAM[n][0];el=KAM[n][1];tz=KAM[n][2];if(lompat){az=taz;z=tz}document.querySelectorAll('[data-g]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===n));$('#judul').textContent=DATA.gerak[n].l;gawang.visible=n==='tendangan'};
+$('#gerak').innerHTML=NAMA.map(n=>'<button data-g="'+n+'" aria-pressed="false">'+(({tendangan:'Tendang',umpan:'Umpan',tangkap:'Tangkap',selamatkan:'Selamatkan',selebrasi:'Selebrasi',giring:'Giring',sundul:'Sundul',salto:'Salto',tekel:'Tekel'})[n]||DATA.gerak[n].l)+'</button>').join('');
+let sentuh=false;const pilih=(n,lompat)=>{kini=n;t=0;sentuh=false;taz=KAM[n][0];el=KAM[n][1];tz=KAM[n][2];if(lompat){az=taz;z=tz}document.querySelectorAll('[data-g]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===n));$('#judul').textContent=DATA.gerak[n].l;{const w=DATA.gerak[n].gawang;gawang.visible=!!w;if(w){gawang.rotation.y=w.balik?Math.PI:0;gawang.position.z=w.balik?w.z+gw.z:w.z-gw.z}}};
 document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>pilih(b.dataset.g));
 document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{sentuh=true;const a=+b.dataset.a;taz=a+Math.round((taz-a)/6.28318)*6.28318});
 const sakelar=(id,f)=>$(id).onclick=e=>{const v=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',v);f(v)};
@@ -52,18 +53,18 @@ cv.onpointerup=cv.onpointercancel=e=>{jari.delete(e.pointerId);cubit=0};cv.addEv
 const malam=matchMedia('(prefers-color-scheme: dark)'),tema=()=>{const a=document.documentElement.dataset.theme,d=a?a==='dark':malam.matches;S.fog.color.set(d?0x0d1b33:0xa9d8f0);hemi.intensity=d?1.15:1.9;sun.intensity=d?2.5:2.1;tanah.material.color.set(d?0x8aa39a:0xffffff)};tema();malam.addEventListener('change',tema);const pantauTema=new MutationObserver(tema);pantauTema.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 const kepala=new T.Vector3();let jam=0;
 function pasang(){const g=DATA.gerak[kini],w=Math.min(t,g.dur),e=main.pose(kini,w,bola);jam+=1/60;muka.pose(jam,{expr:e.expr,talk:e.bicara,look:main.lirik(bola),langsung:!!window.__uji});
- if(G){const b=bola.position,x=kini==='tendangan'?Math.max(0,b.z+DATA.jari2-(gw.z+.314+.343*(1-Math.min(1,b.y/gw.tinggi)))):0;G.userData.dorong(x>.004?[b.x,b.y,b.z-gw.z]:null,x)}
+ if(G){const b=bola.position,x=g.gol?Math.max(0,b.z+DATA.jari2-(gw.z+.314+.343*(1-Math.min(1,b.y/gw.tinggi)))):0;G.userData.dorong(x>.004?[b.x,b.y,b.z-gw.z]:null,x)}
  $('#waktu').value=w/g.dur}
 function gambar(d){const W=innerWidth,H=innerHeight,ft=window.__uji?0:document.querySelector('footer').offsetHeight,h=H-ft;R.setPixelRatio(Math.min(2,devicePixelRatio));if(cv.width!==Math.round(W*R.getPixelRatio())||cv.height!==Math.round(H*R.getPixelRatio()))R.setSize(W,H,false);
  const e=d?1-Math.exp(-d*7):1;az+=(taz-az)*e;z+=(tz-z)*e;dekat+=(td-dekat)*e;const p=pinggul.position;pinggul.getWorldPosition(sasar);sasar.y=.43+Math.max(0,sasar.y-.42)*.6;
  // bingkai: pemain dan bola sama-sama kelihatan; sesudah gol kamera kembali ke pemain
- let jauh=1.45;if(bola.visible){const b=bola.position,dx=b.x-sasar.x,dz=b.z-sasar.z,j=Math.hypot(dx,dz)||1e-6,g=DATA.gerak[kini],balik=g.gol?1-T.MathUtils.smoothstep(t,g.gol+.45,g.gol+.95):1,m=Math.min(j,g.gol?9:1.1)*balik,lebar=Math.abs(dx*Math.cos(az)-dz*Math.sin(az))/j;sasar.x+=dx/j*m*.5;sasar.z+=dz/j*m*.5;jauh+=m*(.3+.75*lebar)}
+ let jauh=1.45;if(bola.visible){const b=bola.position,dx=b.x-sasar.x,dz=b.z-sasar.z,j=Math.hypot(dx,dz)||1e-6,g=DATA.gerak[kini],balik=g.gol?1-T.MathUtils.smoothstep(t,g.gol+.45,g.gol+.95):1,m=Math.min(j,g.gol&&t<g.gol+1?9:1.1)*balik,lebar=Math.abs(dx*Math.cos(az)-dz*Math.sin(az))/j;sasar.x+=dx/j*m*.5;sasar.z+=dz/j*m*.5;jauh+=m*(.3+.75*lebar)}
  if(dekat>.01){main_kepala.getWorldPosition(kepala);kepala.y+=.06;sasar.lerp(kepala,dekat);jauh+=(.62-jauh)*dekat}
  tuju.lerp(sasar,d?1-Math.exp(-d*5):1);jr+=(jauh-jr)*(d?1-Math.exp(-d*4):1);cam.aspect=W/H;const r=jr/2/Math.tan(cam.fov*Math.PI/360)*z*Math.max(H/h,.82/cam.aspect);
  cam.position.set(tuju.x+Math.sin(az)*Math.cos(el)*r,tuju.y+Math.sin(el)*r,tuju.z+Math.cos(az)*Math.cos(el)*r);if(cam.position.y<.03)cam.position.y=.03;cam.setViewOffset(W,H,0,ft/2,W,H);cam.lookAt(tuju);cam.updateProjectionMatrix();
- sun.target.position.set(p.x,0,pinggul.getWorldPosition(kepala).z);if(bola.visible&&kini==='tendangan'){sun.target.position.lerp(bola.position,.5);const s=1.6+bola.position.distanceTo(kepala)*.5;if(Math.abs(s-sun.shadow.camera.right)>.1){Object.assign(sun.shadow.camera,{left:-s,right:s,top:s,bottom:-s});sun.shadow.camera.updateProjectionMatrix()}}sun.position.copy(sun.target.position).add(new T.Vector3(-1.6,4,1.4));R.render(S,cam)}
-let jr=1.6,main_kepala,t0=0;const putar=n=>{const d=Math.min(.05,(n-t0)/1000||0);t0=n;if(jalan){t+=d*laju;if(t>DATA.gerak[kini].dur+.7)t=0}
- const gl=DATA.gerak[kini].gol;if(gl&&!sentuh)taz=t>gl+.9?.5:KAM[kini][0];   // sesudah gol kamera memutar ke muka pemain
+ sun.target.position.set(p.x,0,pinggul.getWorldPosition(kepala).z);if(bola.visible&&DATA.gerak[kini].gol){sun.target.position.lerp(bola.position,.5);const s=1.6+bola.position.distanceTo(kepala)*.5;if(Math.abs(s-sun.shadow.camera.right)>.1){Object.assign(sun.shadow.camera,{left:-s,right:s,top:s,bottom:-s});sun.shadow.camera.updateProjectionMatrix()}}sun.position.copy(sun.target.position).add(new T.Vector3(-1.6,4,1.4));R.render(S,cam)}
+let jr=1.6,main_kepala,t0=0;const putar=n=>{const d=Math.min(.05,(n-t0)/1000||0);t0=n;if(jalan){t+=d*laju;const g=DATA.gerak[kini];if(g.ulang)t%=g.dur;else if(t>g.dur+.7)t=0}
+ const gl=DATA.gerak[kini].gol;if(gl&&!sentuh)taz=t>gl+.9?(kini==='salto'?2.7:.5):KAM[kini][0];   // sesudah gol kamera memutar ke muka pemain
  pasang();gambar(d);requestAnimationFrame(putar)};
 new T.GLTFLoader().parse(Uint8Array.from(atob(MODEL),c=>c.charCodeAt(0)).buffer,'',g=>{g.scene.traverse(o=>{if(o.isMesh){o.material.metalness=0;o.material.roughness=.8;o.frustumCulled=false;o.castShadow=o.name!=='muka';o.receiveShadow=o.name!=='muka'}if(o.isBone&&/Hips$/.test(o.name))pinggul=o;if(o.isBone&&/Head$/.test(o.name))main_kepala=o});
  g.scene.updateMatrixWorld(true);S.add(g.scene);main=YTBola3D.pemutar(T,g.scene,DATA);muka=YTMukaPahat.pasang(T,g.scene);pilih(kini,true);$('#ket').textContent='Geser untuk memutar, cubit atau gulir untuk mendekat.';
