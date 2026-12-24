@@ -29,6 +29,9 @@ Kedua jalur memakai sumber yang sama:
   - Hasil generator: `assets/forma/src/<kunci>.forma` (jangan diedit langsung).
   - Hasil kompilasi: `assets/forma/<kunci>.glb`, lewat `node tools/forma-build.mjs <kunci>`.
 - Program **Sculta** (npm `sculta-3d`, dulu Forma) dipakai untuk kompilasi tapi **tidak di-commit**.
+- **Langkah tekstur (baru, 24 Des 2026):** `tools/forma/tanam-tekstur.py <kunci>` menanam tekstur ke dalam `.glb` sesudah kompilasi. Berlaku untuk aset **kelas A** (dilihat dari dekat atau mau dijual), patokannya `assets/tokoh/senapan-tripo.glb`; aturannya di PANDUAN-ASET §3b.
+  - Sudah kelas A: 43 `genggam-*`, `senapan-bolt`, `pesawat-pengebom-40an`. Aset lain masih warna polos + tekstur bersama dari engine.
+  - **Kompilasi ulang menghapus teksturnya**, jadi sesudah `forma-build` wajib jalankan `tanam-tekstur` lagi untuk aset itu.
 - **Gerbang 1 (lembar aset):** setiap aset baru atau revisi wajib dipotret dulu sebelum dipakai di adegan.
   - Alat: `motion/tools/uji-aset.sh`.
   - Hasil render preview per aset: `qa/forma/`.
@@ -72,6 +75,7 @@ Supaya semua sesi Claude memakai skill yang sama:
 | Skill **motion-format** (berlisensi, milik user) | zip milik user → `~/.claude/skills/motion-format` | **Tidak.** Lisensinya melarang membagikan skill, sebagian atau seluruhnya. Adegan disimpan sebagai diff `scene.ed` lewat `motion/tools/simpan.sh` |
 | Kit motion kita | `motion/kit/` (`seri.js`, `forma.js`, `meja.js`, `tokoh.js`, …), `motion/tools/` | Ya |
 | Sculta/Forma | npm `sculta-3d` | Program tidak; generator, `.forma`, dan `.glb` ya |
+| Tanam tekstur (Blender `bpy`, GPL) | `tools/forma/tanam-tekstur.py`; `bpy` dipasang di venv di luar repo | Skrip kita ya; Blender tidak |
 | CozyClay (AGPL) | klon terpisah, hanya untuk memanggang gerak | Kodenya **tidak**; hasil panggang `assets/gerak/*.json` ya. Lihat `tools/cozyclay/README.md` |
 | Baku / Blender (rig kaki dan badan) | `tools/baku/` | Skrip ya |
 | Chromium untuk potret/render motion | `motion/tools/chrome-cloud.sh` | Ya |
@@ -99,7 +103,7 @@ Asisten di luar Claude Code (mis. ChatGPT) **tidak** memakai skill motion-format
   - Variasi tentara (seragam, warna kulit, topi, kumis, lebar badan) dibuat dari cetakan ini tanpa Tripo: `engine/ragam-tripo.js`.
   - Orang banyak: laci komponen (rambut, topi, janggut, kacamata, baju, bentuk muka) + 20 tokoh siap pakai di `engine/orang-tripo.js`; halaman raciknya `tools/tripo/studio-orang.mjs`. **Disetujui user sebagai stok karakter seri (23 Des 2026):** pilih dari sini dulu sebelum membuat tokoh baru, dan jangan ubah tampilan ke-20 tokoh tanpa izin user. Belum tersambung ke jalur A maupun B.
   - 62 karakter dari 20 jenis baru (kapal layar, tank, pelaut, astronot, anak, nenek, dll.): `engine/orang-tambahan.js`, daftar per jenis di `YTOrangTambahan.JENIS`. **Disetujui user sebagai stok (24 Des 2026)**; aturannya sama dengan 20 tokoh di atas. Belum tersambung ke jalur A maupun B.
-  - Barang di tangan untuk ke-82 tokoh stok (pedang, teropong, keranjang, kamera, dll.): `engine/barang-tangan.js`, bentuknya `assets/forma/genggam-*.glb` dari `tools/forma/kit-genggam.mjs`. Cara pakai: `docs/GERAK-3D.md` bagian "Barang di tangan". **Disetujui user sebagai stok (24 Des 2026)**; jangan ubah bentuk atau pemiliknya tanpa izin user. Belum tersambung ke jalur A maupun B.
+  - Barang di tangan untuk ke-82 tokoh stok (pedang, teropong, keranjang, kamera, dll.): `engine/barang-tangan.js`, bentuknya `assets/forma/genggam-*.glb` dari `tools/forma/kit-genggam.mjs`. Cara pakai: `docs/GERAK-3D.md` bagian "Barang di tangan". **Disetujui user sebagai stok (24 Des 2026)**; jangan ubah bentuk atau pemiliknya tanpa izin user. Bentuk dan teksturnya dibuat ulang 24 Des 2026 atas permintaan user (kelas A, lihat §3). Belum tersambung ke jalur A maupun B.
   - Tentara berkelompok: 4 pasukan isi 8 orang (pejuang, Inggris, baret, infantri) lewat `YTOrangTripo.barisan()`, supaya barisan tidak kembar. Belum dilihat user.
   - Opa Jenderal versi ini juga dari cetakan yang sama: `engine/opa-tripo.js` (mantel dan syal ikut gerak). Masih pratinjau, belum disetujui untuk episode.
   - Jangan dipasang ke episode (termasuk tokoh stok) sebelum user menyetujui pratinjau adegannya. Aturan TOKOH_V2 di atas tetap berlaku.
