@@ -136,6 +136,8 @@ Mobil lapis baja Rolls-Royce 1914, BA-10, BA-64, Sd.Kfz. 222, Sd.Kfz. 234/2, Sd.
 
 ## 5. Tambahan: alutsista China (permintaan user 24 Des 2026)
 
+**Selesai 24 Des 2026: 292 aset** (jet 12, baling 2, besar 14, drone 25, heli 10, tank 17, roda 14, artileri 15, rudal 51, senjata 49, amunisi 35, laut 48) dan 4 berkas interior `-dalam`. Kelemahan dan sumber per kit: `qa/alutsista/*-china.md`. Belum disetujui user.
+
 Yang sudah ada sebelumnya tidak dibuat ulang: J-10C, J-16, J-20, J-35, J-36, JF-17, Y-20, KJ-500, H-6K, Z-10, Z-19, Z-20, Wing Loong II, CH-4B, DF-5/17/21D/41, HQ-9, HQ-17A, KS-1/HQ-12, PL-15, PGZ-09, PHL-03, PHL-16, WM-80, WS-2, Type 59-II, 96A, 99A, Type 15, ZBD-04A, ZBL-08, ZTL-11, PLZ-05, QBZ-95, QBZ-191, Liaoning/Shandong, Fujian, Type 075, 055, 052D, 054A, 093, 094, 039C.
 Salinan persis tipe Soviet yang sudah ada juga dilewati: J-5, J-6, H-5, HQ-2, Type 54 (TT-33), Type 69 RPG, D-20, M-46, M-30, Osa/Type 021.
 

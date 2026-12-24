@@ -2,6 +2,7 @@
 // Pakai: node tools/forma/gudang-aset.mjs [--orang data-tentara.json] [--foto-saja kunci,kunci] [--out dist/gudang-aset]
 //   → folder berisi index.html, paket-*.bin (glb per kelompok), foto.json (potret tiap benda dibuat dari halaman itu sendiri). Benda yang belum ada glb-nya dilewati.
 //   --stok alutsista [--kit kit-alut-jet,kit-alut-heli] [--judul 'Alutsista udara']: isi dari stok-alutsista.mjs, bisa dipilih per kit (berkas lanjutan -2, -3 … ikut); ada kolom cari.
+//   --tanpa 'regex berkas kit': lewati kit yang masih dikerjakan.
 //   --tanpa-foto 1: halaman saja, untuk cek-awak.mjs.
 //   --orang, --duduk: tentara beku berdiri dan duduk, pembanding ukuran (tools/tripo/beku-tentara.cjs).
 import fs from 'node:fs';
@@ -15,7 +16,8 @@ import { STOK as STOK_ALUT, ASAL, gayaBulat } from './stok-alutsista.mjs';
 const ROOT = path.resolve(import.meta.dirname, '../..');
 const opsi = (n, d) => { const i = process.argv.indexOf('--' + n); return i > 0 ? process.argv[i + 1] : d; };
 const ALUT = opsi('stok', 'perang') === 'alutsista', KIT = opsi('kit', null)?.split(','), JUDUL = opsi('judul', 'Gudang aset perang');
-const STOK = ALUT ? STOK_ALUT.filter(s => !KIT || KIT.includes(ASAL[s.kunci].replace(/(-\d+)?\.mjs$/, ''))) : STOK_PERANG;
+const TANPA = opsi('tanpa', null) && new RegExp(opsi('tanpa'));
+const STOK = ALUT ? STOK_ALUT.filter(s => (!KIT || KIT.includes(ASAL[s.kunci].replace(/(-\d+)?\.mjs$/, ''))) && !(TANPA && TANPA.test(ASAL[s.kunci]))) : STOK_PERANG;
 const OUT = path.resolve(ROOT, opsi('out', 'dist/gudang-aset'));
 const ORANG = opsi('orang', null), DUDUK = opsi('duduk', null);
 const HANYA = opsi('foto-saja', null)?.split(',');
