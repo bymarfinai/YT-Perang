@@ -1,0 +1,6 @@
+# genggam-kaca-mulut: dibuat oleh tools/forma/kit-genggam.mjs; edit generatornya, bukan file ini.
+# Meter; titik (0,0,0) = genggaman tangan, z searah gagang, depan -y.
+gagang = revolve([(0,-0.09),(0.009,-0.09),(0.0115,-0.06),(0.0115,0.03),(0.007,0.06),(0.0045,0.14),(0,0.14)], segs=28) | mat("chrome", color=(0.7255,0.7451,0.7608), roughness=0.3, metallic=0.6)
+ulir = torus(0.0115,0.002,segs=18) | move(0,0,-0.045) | add(torus(0.0115,0.002,segs=18) | move(0,0,-0.03)) | add(torus(0.0115,0.002,segs=18) | move(0,0,-0.015)) | add(torus(0.0115,0.002,segs=18) | move(0,0,0)) | add(torus(0.0115,0.002,segs=18) | move(0,0,0.015)) | mat("iron", color=(0.3647,0.3843,0.4), roughness=0.45, metallic=0.5)
+bingkai = cyl(0.03,0.007,segs=28,axis=y) | rot(-38,0,0) | move(0,-0.012,0.165) | mat("chrome", color=(0.7255,0.7451,0.7608), roughness=0.3, metallic=0.6)
+cermin = cyl(0.026,0.0095,segs=28,axis=y) | rot(-38,0,0) | move(0,-0.012,0.165) | mat("glass", color=(0.498,0.6902,0.7686), roughness=0.12, metallic=0)

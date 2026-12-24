@@ -18,6 +18,7 @@ Dibuka saat membuat tokoh baru, atau memilih, menambah, dan memperbaiki gerak to
 | `engine/gerak-lapis.js` | modul `YTGerakLapis`: kaki, senapan, lengan, tangan ke kepala, alat ukur |
 | `engine/muka-tripo.js`, `engine/ragam-tripo.js`, `engine/opa-tripo.js` | muka; variasi pakaian dan topi; kostum Opa |
 | `engine/orang-tripo.js`, `tools/tripo/studio-orang.mjs` | laci komponen + 20 tokoh; halaman pabrik karakter |
+| `engine/barang-tangan.js`, `tools/forma/kit-genggam.mjs` | barang di tangan: 43 benda (`assets/forma/genggam-*.glb`), siapa memegang apa, sikap lengan |
 | `assets/gerak/arsip/mocap/` | pustaka mocap lama (arsip, tidak dibaca build) |
 
 ## Tokoh baru
@@ -67,11 +68,27 @@ const R = GL.rig(THREE, M, { tinggi: V.tinggi }); V.pasang(R, peta);            
   for (const o of YTOrangTripo.barisan('inggris', 12, { kolom: 4, baris: true, benih: 3 })) { /* o.resep, o.x, o.z, o.putar, o.mulai (detik), o.tempo */ }
   ```
   Orang yang sama tidak pernah bersebelahan, dan langkah tiap orang mulai di waktu sedikit berbeda.
-- Halaman coba-coba: `node tools/tripo/studio-orang.mjs` → `dist/pabrik-karakter.html` (20 tokoh, 4 pasukan, racik sendiri; `barisan-*.mp4` di folder yang sama ikut tampil). Urutan tokoh di `uji-gerak.cjs`: `TOKOH=5` sampai `24` = 20 tokoh, `25` sampai `56` = pasukan.
+- Halaman coba-coba: `node tools/tripo/studio-orang.mjs` → `dist/pabrik-karakter.html` (82 tokoh, 4 pasukan, ganti barang di tangan, racik sendiri; `barisan-*.mp4` di folder yang sama ikut tampil). Urutan tokoh di `uji-gerak.cjs`: `TOKOH=5` sampai `24` = 20 tokoh, `25` sampai `56` = pasukan.
 - **62 karakter dari 20 jenis baru** (`engine/orang-tambahan.js`, muat sesudah `orang-tripo.js`; **stok, disetujui user 24 Des 2026**: jangan ubah tampilannya tanpa izin): pelaut & pedagang abad ke-17, raja, nakhoda, pejuang 1775, warga Banda, awak tank, tentara Belanda 1949, Australia, Vietnam, penjaga penjara, pelaut Indonesia/asing, pasukan khusus, teknisi radio, fotografer, dokter gigi, astronot, anak kecil, nenek. `YTOrangTambahan.JENIS.<jenis>` = daftar nama variannya. Laci barunya (topi, kerah, `rok` = mantel/jubah/kain bermotif yang ikut paha, `nyeker`, kamera, headset, `proporsi` anak) ditulis di kepala berkas itu.
   - Anak kecil: `terap()` mengembalikan `turun`; pemanggil wajib `model.position.y = -turun` supaya telapaknya di lantai. Gerak bersenjata, `slash`, dan `make_a_call_02` tidak untuk anak.
   - Lihat geraknya: `node tools/tripo/galeri-tripo.mjs --tambahan` (tokoh baru di urutan paling bawah).
 - **Pemain bola**: data 549 pemain aktif dan jersey timnas/klub ada di folder terpisah `bola/` (sementara, nanti pindah ke repo sendiri); mesinnya (jersey, celana pendek, kaus kaki, nomor, rambut modern) ikut di `orang-tripo.js`, `ragam-tripo.js`, `muka-tripo.js`. Lihat `bola/README.md`.
+
+## Barang di tangan
+`engine/barang-tangan.js` (`YTBarangTangan`, muat sesudah `gerak-lapis.js`) memasang barang ke tangan 82 tokoh stok. Barangnya terpisah dari tokoh, jadi siapa pun bisa memegang apa pun. Buatan sendiri, tanpa kredit Tripo; senapan panjang tetap `assets/tokoh/senapan-tripo.glb`.
+```js
+const BT = YTBarangTangan, glb = {}; for (const n of BT.berkas(id)) glb[n] = (await muat(BT.jalur(n))).scene;   // id tokoh, mis. 'nakhoda'
+const P = BT.pasang(THREE, R, glb, id, 0);      // 0 = barang bawaan, 1 dst. = pilihan lain; atau [{ barang: 'lentera', tangan: 'Left' }]
+// tiap frame, sesudah badan(t):
+P.tampil(BT.cocok(namaKlip)); P.terap(t); GL.tabrak(R, { sisi: P.bebas });
+```
+- `MILIK` = siapa memegang apa, `BARANG` = daftar benda + sikap bawaannya. Satu tangan: `jinjing`, `gantung`, `tegak`, `acung`, `tulis`, `topang`, `kepit`, `telinga`, `tumpu`, `panggul`, `nampan` (palet). Dua tangan: `mata`, `baca`, `nampan`, `peluk`.
+- Jari menekuk mengikuti tebal gagang (`tebal`, meter). Ruas jari diukur dari irisan mesh tangan; kalau menambah barang cukup isi `tebal` yang benar.
+- Barang didorong keluar otomatis kalau menyentuh badan, rok, atau jubah. Bentuk badan diukur sekali per tokoh waktu `pasang()`.
+- Laras (`senapan-lontak`, `karabin`): isi pembungkus senapan dengan `P.laras()` dan set `R.senapan = P.ukuran`, lalu semua gerak bersenjata jalan seperti biasa.
+- `cocok(klip)` false = gerak akrobat atau kedua tangan terpakai; barang disembunyikan.
+- Barang baru: satu fungsi di `tools/forma/kit-genggam.mjs` (titik 0 = genggaman), kompilasi, potret, daftarkan di `BARANG`.
+- Lihat: `node tools/tripo/galeri-tripo.mjs --tambahan --barang`. Uji: `node tools/tripo/uji-barang.cjs <galeri>`; batasnya 1,5 cm masuk badan, 1 cm masuk tanah, 2 cm tangan meleset dari pegangan.
 
 ## Opa Jenderal dari cetakan
 `engine/opa-tripo.js` (`YTOpaTripo`), dipakai lewat resep `opa` (muat berkas ini sebelum `ragam-tripo.js`). Tanpa kredit Tripo. Belum dipasang ke episode mana pun.
@@ -163,7 +180,7 @@ Getar moncong ikut dicetak tetapi belum menjadi syarat lulus. Hasil: 138/138 unt
 - Tangan yang masuk paha mendatar dinaikkan ke atas paha. Kalau hanya didorong ke arah terdekat, tangan bisa masuk ke sela paha.
 - Popor yang terjepit paha dan perut didorong bolak-balik kalau arah keluarnya selalu yang terdekat; pakai arah keluar tetap.
 - Klip ayunan pedang tidak cocok langsung untuk senapan: larasnya menembus helm.
-- Jari tokoh ini menyatu seperti sarung tangan dan tidak menekuk. Tali senapan di punggung belum ada.
+- Jari tokoh ini menyatu seperti sarung tangan, tetapi ruasnya bisa ditekuk bersama (dipakai `barang-tangan.js`). Jari di gagang senapan panjang belum ditekuk. Tali senapan di punggung belum ada.
 
 ## Lisensi
 Paket Tripo berbayar: model boleh dipakai komersial. Paket gratis: tidak. Kredit di `assets/tokoh/CREDITS.md`. Repo ini publik.

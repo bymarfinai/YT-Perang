@@ -414,6 +414,7 @@
   SIKAP.tembak = SIKAP.bidik; SIKAP['tembak-pinggul'] = SIKAP.pinggul;
   // senapan: objek pembungkus (origin = gagang pelatuk, +y laras, +z atas, +x kanan); ukuran dalam meter
   const SENAPAN = { popor: .30, depan: .20, depanBawah: .025, tuas: [.056, .09, .056], moncong: .84 };
+  const ukuranSenapan = R => R.senapan || SENAPAN;   // R.senapan: ukuran senjata lain (engine/barang-tangan.js)
 
   /* jadwal dari daftar sikap [[pecahan, nama], ...] (seperti assets/gerak/senjata.json) → fungsi t → {bobot, tembak, kokang} */
   function jadwal(sikap, durasi, o = {}) {
@@ -431,7 +432,7 @@
 
   function senjata(R, sn, st, o = {}) {
     for (const n in st.bobot || {}) if (BAWA[n]) return bawa(R, sn, n, st);
-    const { THREE, B, A, k } = R, F = st.bobot && Object.keys(st.bobot).every(n => SIKAP[n] && SIKAP[n].ikut) ? bingkaiDada(R) : bingkai(R), { UP, kiri, kanan, maju } = F, U = SENAPAN, m = x => x / k;
+    const { THREE, B, A, k } = R, F = st.bobot && Object.keys(st.bobot).every(n => SIKAP[n] && SIKAP[n].ikut) ? bingkaiDada(R) : bingkai(R), { UP, kiri, kanan, maju } = F, U = ukuranSenapan(R), m = x => x / k;
     const t = st.t || 0, bobot = st.bobot || { bidik: 1 }; let tot = 0; for (const n in bobot) tot += bobot[n];
     const pk = []; for (const n in bobot) if (SIKAP[n]) pk.push([SIKAP[n], bobot[n] / (tot || 1)]);
     if (!pk.length) return null;
@@ -511,7 +512,7 @@
     const { THREE, A, B, k } = R, out = { dalam: 0, arah: new THREE.Vector3(0, 0, 1) }, catat = (d, a) => { if (d > out.dalam && a.lengthSq() > 1e-12) { out.dalam = d; out.arah = a.normalize(); } };
     const ruas = RUAS_KAKI.map(([a, b, r]) => [A.P(B[a]), A.P(B[b]), r / k]);
     if (rKepala) { const a = A.P(B.Head), b = B.HeadTop_End ? A.P(B.HeadTop_End) : a.clone(); ruas.push([a.clone().lerp(b, .3), a.clone().lerp(b, .6), rKepala / k]); }
-    for (let y = -.27; y <= .84; y += .06) { const p = sn.localToWorld(new THREE.Vector3(0, y / k, 0)), c = cekBadan(R, p, 0, M); if (c) catat(c.dalam, c.keluar.clone().sub(p));
+    for (let y = -.27; y <= ukuranSenapan(R).moncong; y += .06) { const p = sn.localToWorld(new THREE.Vector3(0, y / k, 0)), c = cekBadan(R, p, 0, M); if (c) catat(c.dalam, c.keluar.clone().sub(p));
       for (const [a, b, r] of ruas) { const ab = b.clone().sub(a), u = jepit(p.clone().sub(a).dot(ab) / Math.max(ab.lengthSq(), 1e-9), 0, 1), v = p.clone().sub(a.clone().addScaledVector(ab, u)), l = v.length(); if (l < r) catat(r - l, v); } }
     return out;
   }
@@ -525,7 +526,7 @@
       for (let d = -W; d <= W; d++) { const w = Math.exp(-.5 * (d / fps / SG) ** 2), a = Q[x(i + d)], s = a.dot(Q[i]) < 0 ? -w : w; p.addScaledVector(P[x(i + d)], w); q[0] += a.x * s; q[1] += a.y * s; q[2] += a.z * s; q[3] += a.w * s; b += w; }
       Ph.push(p.multiplyScalar(1 / b)); Qh.push(new THREE.Quaternion(...q).normalize()); }
     // titik pergelangan (ruang senapan, meter) yang harus terjangkau supaya tangan benar-benar memegang
-    const F1 = new THREE.Vector3(-.6, .5, -.6).normalize().multiplyScalar(-.06), F2 = new THREE.Vector3(.4, .85, .15).normalize().multiplyScalar(-.06).add(new THREE.Vector3(0, SENAPAN.depan, -SENAPAN.depanBawah - .02)), pegang = sikap === 'tenteng' ? [['Right', F1]] : [['Right', F1], ['Left', F2]];
+    const F1 = new THREE.Vector3(-.6, .5, -.6).normalize().multiplyScalar(-.06), F2 = new THREE.Vector3(.4, .85, .15).normalize().multiplyScalar(-.06).add(new THREE.Vector3(0, ukuranSenapan(R).depan, -ukuranSenapan(R).depanBawah - .02)), pegang = sikap === 'tenteng' ? [['Right', F1]] : [['Right', F1], ['Left', F2]];
     const jangkau = (p, q) => { for (let u = 0; u < 8; u++) for (const [sd, f] of pegang) { const w = f.clone().multiplyScalar(1 / R.k).applyQuaternion(q).add(p), v = A.P(R.B[sd + 'Arm']).sub(w), l = v.length(), mx = (R.lengan[sd][0] + R.lengan[sd][1]) * .985; if (l > mx) p.addScaledVector(v, (l - mx) / l); } return p; };
     const lepas = (sikap === 'peluk' ? new THREE.Vector3(0, .15, 1) : new THREE.Vector3(-.8, .1, .6)).normalize();   // arah keluar tetap di bingkai dada: tidak bolak-balik saat terjepit paha & perut
     // penghalusan bisa membuat senapan menyentuh badan lagi: ukur sisanya, dorong keluar dengan geseran yang juga halus, ulangi
@@ -537,13 +538,13 @@
       for (let i = 0; i < N; i++) { const v = new THREE.Vector3(); let b = 0, mk = 0; for (let d = -2 * W; d <= 2 * W; d++) { const e = D[x(i + d)]; if (!e[0]) continue; const w = Math.exp(-.5 * (d / fps / (1.4 * SG)) ** 2); v.addScaledVector(e[1], e[0] * w); b += w; mk = Math.max(mk, w); } if (b) Ph[i].addScaledVector(v, mk / b); } }
     return t => { const f = siklus ? ((t / durasi * N) % N + N) % N : jepit(t / durasi * (N - 1), 0, N - 1), i = Math.floor(f), j = x(i + 1), qd = A.wq(R.dada);
       const q = qd.clone().multiply(Qh[i].clone().slerp(Qh[j], f - i)), p = jangkau(Ph[i].clone().lerp(Ph[j], f - i).applyQuaternion(qd).add(A.P(R.dada)), q);
-      const y0 = (R.lantaiDunia || 0) + .045 / R.k, up = new THREE.Vector3(0, 1, 0).applyQuaternion(q), rendah = Math.min(p.y - up.y * SENAPAN.popor / R.k, p.y + up.y * SENAPAN.moncong / R.k); if (rendah < y0) p.y += y0 - rendah;
+      const y0 = (R.lantaiDunia || 0) + .045 / R.k, up = new THREE.Vector3(0, 1, 0).applyQuaternion(q), rendah = Math.min(p.y - up.y * ukuranSenapan(R).popor / R.k, p.y + up.y * ukuranSenapan(R).moncong / R.k); if (rendah < y0) p.y += y0 - rendah;
       return { p, q }; };
   }
   const RUAS_KAKI = [['LeftUpLeg', 'LeftLeg', .075], ['LeftLeg', 'LeftFoot', .06], ['RightUpLeg', 'RightLeg', .075], ['RightLeg', 'RightFoot', .06]];
   // popor & moncong tidak boleh di bawah tanah: gagang diangkat secukupnya, lalu kemiringan laras dibatasi (g dan arah diubah di tempat)
   function atasTanah(R, g, arah, rebah) {
-    const m = x => x / R.k, y0 = R.lantaiDunia || 0, tb = m(.055), pp = m(SENAPAN.popor), mc = m(SENAPAN.moncong);
+    const m = x => x / R.k, y0 = R.lantaiDunia || 0, tb = m(.055), pp = m(ukuranSenapan(R).popor), mc = m(ukuranSenapan(R).moncong);
     if (g.y < y0 + m(.07)) g.y = y0 + m(.07);
     const h = g.y - y0, lo = Math.max(-1, (tb - h) / mc), hi = Math.min(1, (h - tb) / pp); let y = jepit(arah.y, lo, hi);
     if (rebah && y > lo) y += (lo - y) * (1 - sst(m(.26), m(.6), h));   // tangan sudah di dekat tanah: moncong ikut rebah
@@ -551,7 +552,7 @@
     const d = Math.hypot(arah.x, arah.z), r = Math.sqrt(Math.max(0, 1 - y * y)); if (d < 1e-6) arah.set(r, y, 0); else arah.set(arah.x * r / d, y, arah.z * r / d);
   }
   function bawa(R, sn, cara, st) {
-    const { THREE, B, A, k } = R, m = x => x / k, V = (x, y, z) => new THREE.Vector3(x, y, z), U = SENAPAN;
+    const { THREE, B, A, k } = R, m = x => x / k, V = (x, y, z) => new THREE.Vector3(x, y, z), U = ukuranSenapan(R);
     const pasang = (g, q) => { sn.quaternion.copy(q); if (sn.parent) sn.quaternion.premultiply(A.wq(sn.parent).invert()); sn.position.copy(sn.parent ? sn.parent.worldToLocal(g.clone()) : g); sn.updateMatrixWorld(true); };
     const dasar = (arah, atas) => { const x = V(0, 0, 0).crossVectors(arah, atas).normalize(), z = V(0, 0, 0).crossVectors(x, arah).normalize(); return new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, arah, z)); };
     const hasil = { kilat: false, hentak: 0, kokang: -1, bidik: 0, cara, tujuanTangan: null, bebas: ['Left', 'Right'] };
@@ -712,13 +713,13 @@
         const kiriSn = o.sn.localToWorld(new R.THREE.Vector3(-1, 0, 0)).sub(o0).normalize(), sd = (u, v) => +(Math.acos(jepit(u.dot(v), -1, 1)) * 180 / Math.PI).toFixed(0);
         const cL = A.P(B.LeftHand).lerp(A.P(B.LeftHandMiddle1), .6), dL = o0.clone().addScaledVector(ax, cL.clone().sub(o0).dot(ax)).sub(cL).normalize();
         out.telapakHadap = [sd(normalTelapak(R, 'Right'), kiriSn), sd(normalTelapak(R, 'Left'), dL)]; }
-      if (o.sn) { const a = o.sn.localToWorld(new R.THREE.Vector3(0, -SENAPAN.popor / k, 0)), b = o.sn.localToWorld(new R.THREE.Vector3(0, SENAPAN.moncong / k, 0)), ab = b.clone().sub(a);
+      if (o.sn) { const a = o.sn.localToWorld(new R.THREE.Vector3(0, -ukuranSenapan(R).popor / k, 0)), b = o.sn.localToWorld(new R.THREE.Vector3(0, ukuranSenapan(R).moncong / k, 0)), ab = b.clone().sub(a);
         const hc = B.HeadTop_End ? A.P(B.Head).lerp(A.P(B.HeadTop_End), .45) : A.P(B.Head), u = jepit(hc.clone().sub(a).dot(ab) / ab.lengthSq(), 0, 1); out.senapanKepala = cm(hc.distanceTo(a.addScaledVector(ab, u))); } }
     if (o.senjata && o.sn) { // garis tengah senapan: kedalaman masuk badan/kaki dan titik terendahnya terhadap tanah (cm)
-      let rendah = 1e9; for (const y of [-.27, .84]) rendah = Math.min(rendah, o.sn.localToWorld(new R.THREE.Vector3(0, y / k, 0)).y - (R.lantaiDunia || 0));
+      let rendah = 1e9; for (const y of [-.27, ukuranSenapan(R).moncong]) rendah = Math.min(rendah, o.sn.localToWorld(new R.THREE.Vector3(0, y / k, 0)).y - (R.lantaiDunia || 0));
       out.senapanMasuk = cm(senapanKena(R, o.sn, keIstirahat(R)).dalam); out.senapanTanah = cm(rendah); }
     return out;
   }
 
-  return { tokoh, rig, sumber, alihkan, pemindah, tanah, pijak, turunkan, telapak, siapkanKlip, terapKlip, siapkanSenjata, kalibrasiTelapak, terapKalibrasi, uraiTelapak, normalTelapak, senjata, jadwal, tabrak, siapkanKepala, ukur, ik, bingkai, SIKAP, SENAPAN, nm };
+  return { tokoh, rig, sumber, alihkan, pemindah, tanah, pijak, turunkan, telapak, siapkanKlip, terapKlip, siapkanSenjata, kalibrasiTelapak, terapKalibrasi, uraiTelapak, normalTelapak, senjata, jadwal, tabrak, siapkanKepala, ukur, ik, bingkai, bingkaiDada, cekBadan, keIstirahat, SIKAP, SENAPAN, nm };
 });

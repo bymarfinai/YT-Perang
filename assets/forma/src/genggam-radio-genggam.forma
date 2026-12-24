@@ -1,0 +1,8 @@
+# genggam-radio-genggam: dibuat oleh tools/forma/kit-genggam.mjs; edit generatornya, bukan file ini.
+# Meter; titik (0,0,0) = genggaman tangan, z searah gagang, depan -y.
+badan = box(0.052,0.04,0.23) | bevel(sharp,0.012,segs=2) | move(0,0,0.01) | mat("olive", color=(0.3529,0.3765,0.2745), roughness=0.7, metallic=0)
+kepala = box(0.06,0.046,0.03) | bevel(sharp,0.008,segs=2) | move(0,0,0.135) | mat("black", color=(0.149,0.149,0.1647), roughness=0.55, metallic=0)
+dengar = revolve([(0,0),(0.024,0),(0.024,0.008),(0.02,0.012),(0,0.012)], segs=28) | rot(-90,0,0) | move(0,0.02,0.09) | mat("black", color=(0.149,0.149,0.1647), roughness=0.55, metallic=0)
+bicara = revolve([(0,0),(0.02,0),(0.02,0.006),(0.016,0.01),(0,0.01)], segs=28) | rot(-90,0,0) | move(0,0.02,-0.075) | mat("black", color=(0.149,0.149,0.1647), roughness=0.55, metallic=0)
+tombol = box(0.012,0.02,0.045) | bevel(sharp,0.004,segs=2) | move(0.029,0,0.03) | mat("black", color=(0.149,0.149,0.1647), roughness=0.55, metallic=0)
+antena = cyl(0.0045,0.2,segs=12,axis=z) | move(0.016,0,0.245) | add(cyl(0.008,0.022,segs=16,axis=z) | move(0.016,0,0.155)) | add(sphere(0.008,segs=16,rings=8) | move(0.016,0,0.346)) | mat("iron", color=(0.3647,0.3843,0.4), roughness=0.45, metallic=0.5)

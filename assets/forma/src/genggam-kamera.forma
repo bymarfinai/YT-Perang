@@ -1,0 +1,11 @@
+# genggam-kamera: dibuat oleh tools/forma/kit-genggam.mjs; edit generatornya, bukan file ini.
+# Meter; titik (0,0,0) = genggaman tangan, z searah gagang, depan -y.
+badan = box(0.17,0.052,0.084) | bevel(sharp,0.012,segs=2) | move(0,0,0) | mat("black", color=(0.149,0.149,0.1647), roughness=0.55, metallic=0)
+tutup = box(0.172,0.054,0.024) | bevel(sharp,0.007,segs=2) | move(0,0,0.052) | add(box(0.05,0.046,0.022) | bevel(sharp,0.007,segs=2) | move(0,0,0.07)) | mat("chrome", color=(0.7255,0.7451,0.7608), roughness=0.3, metallic=0.6)
+alas = box(0.172,0.054,0.012) | bevel(sharp,0.004,segs=2) | move(0,0,-0.044) | mat("chrome", color=(0.7255,0.7451,0.7608), roughness=0.3, metallic=0.6)
+lensa = cyl(0.036,0.02,segs=24,axis=y) | move(0,-0.034,-0.004) | add(cyl(0.032,0.026,segs=24,axis=y) | move(0,-0.052,-0.004)) | add(cyl(0.028,0.018,segs=24,axis=y) | move(0,-0.072,-0.004)) | mat("chrome", color=(0.7255,0.7451,0.7608), roughness=0.3, metallic=0.6)
+cincin_lensa = torus(0.0335,0.0025,segs=28) | rot(90,0,0) | move(0,-0.04,-0.004) | add(torus(0.0335,0.0025,segs=28) | rot(90,0,0) | move(0,-0.05,-0.004)) | add(torus(0.0335,0.0025,segs=28) | rot(90,0,0) | move(0,-0.06,-0.004)) | mat("black", color=(0.149,0.149,0.1647), roughness=0.55, metallic=0)
+kaca = sphere(1,segs=24) | scale(0.023,0.008,0.023) | move(0,-0.08,-0.004) | mat("glass", color=(0.498,0.6902,0.7686), roughness=0.12, metallic=0)
+bidik = box(0.024,0.008,0.014) | bevel(sharp,0.002,segs=2) | move(0,-0.026,0.07) | add(box(0.026,0.01,0.016) | bevel(sharp,0.003,segs=2) | move(0,0.026,0.07)) | mat("glass", color=(0.498,0.6902,0.7686), roughness=0.12, metallic=0)
+kenop = cyl(0.014,0.012,segs=18,axis=z) | move(0.058,0,0.07) | add(cyl(0.012,0.012,segs=18,axis=z) | move(-0.058,0,0.07)) | add(cyl(0.007,0.016,segs=14,axis=z) | move(-0.034,0,0.07)) | mat("iron", color=(0.3647,0.3843,0.4), roughness=0.45, metallic=0.5)
+tali_kait = torus(0.008,0.0022,segs=16) | rot(90,0,0) | move(-0.09,0,0.036) | add(torus(0.008,0.0022,segs=16) | rot(90,0,0) | move(0.09,0,0.036)) | mat("chrome", color=(0.7255,0.7451,0.7608), roughness=0.3, metallic=0.6)
