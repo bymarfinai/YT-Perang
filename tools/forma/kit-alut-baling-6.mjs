@@ -211,7 +211,7 @@ buat('pengebom-raksasa-44', { nama: 'Pengebom raksasa jarak jauh 1944', kelompok
 
 /* ---------- PENGEBOM MALAM 1943 ---------- Lancaster B Mk III. P 21,11 × L 31,09 × T 6,25. Ciri: kubah kaca hidung di atas gelembung pembidik, rumah kaca kokpit panjang di sisi depan, empat mesin sebaris ramping, dua sirip lonjong, ruang bom sangat panjang, hitam di bawah. */
 buat('pengebom-malam-43', { nama: 'Pengebom malam empat mesin 1943', kelompok: KEL, acuan: 'Avro Lancaster B Mk III', tahun: 1943, ukuran: [31.09, 21.11, 6.25] }, K => {
-  const Z = 3.4, A = CAT('#6d6b4d', .8), A2 = CAT('#5a4f3d', .8), H = CAT('#383a3e', .78);
+  const Z = 3.8, A = CAT('#6d6b4d', .8), A2 = CAT('#5a4f3d', .8), H = CAT('#383a3e', .78);
   const kamu = [{ bahan: A2, poli: [pitaKamu(-5.2, 1.7, .15, .4, .4, 17, 6), pitaKamu(-1.2, 1.8, -.1, .5, 1.7, 17, 6), pitaKamu(2.6, 1.7, .12, .4, 2.6, 17, 6), pitaKamu(6.6, 1.7, -.12, .4, .8, 17, 6), pitaKamu(10.8, 1.7, .1, .4, 1.2, 17, 6)] }];
   const B = new Bentuk([[-6.9, .5, .95, .1, Z - .05, 2.2], [-6.5, .72, 1.02, .55, Z - .05, 2.4], [-5.8, .84, 1.06, .85, Z - .03, 2.6], [-4.4, .9, 1.1, 1.08, Z, 2.8], [-2, .9, 1.12, 1.15, Z, 3], [4, .9, 1.12, 1.15, Z, 3], [7, .82, 1.0, .85, Z + .06, 2.7], [10.5, .58, .75, .55, Z + .28, 2.4], [13.0, .45, .55, .45, Z + .42, 2.2], [13.45, .44, .52, .44, Z + .44, 2.1]], { seg: 26 });
   kokpit(K, B, { y: -4.0, w: .62, z: Z + .5, depan: .9, belakang: .5, lantai: .42, dx: -.2, tongkat: 'setir', bidik: true });
@@ -241,7 +241,7 @@ buat('pengebom-malam-43', { nama: 'Pengebom malam empat mesin 1943', kelompok: K
     bidang(K, 'stabilo_' + n, s, [[.02, 11.4, 2.5, Z + .86, .11, 0, 0], [4.95, 11.95, 1.7, Z + .9, .1, 0, 0], [5.2, 12.1, 1.4, Z + .9, .07, 0, 0]], { atas: A, bawah: H, kamu, n: 5, kontrol: [{ id: 'elev' + n, x0: .55, x1: 4.75, u: [13.05, 13.0] }] }); K.gerak['elev' + n] = ['x', -.35, .35];
   });
   jendela(K, 'jendela', B, [-.6, .6], 26, .3, .22, { bingkai: A2 });
-  rodaEkor(K, 0, 9.4, Z - .3, .36, .24, { zR: 2.3 });
+  rodaEkor(K, 0, 9.4, Z - .3, .36, .24, { zR: 2.5 });
   lampuSayap(K, 15.2, .2, Z + 1.12); pitot(K, -.95, -4.9, Z + .3, .5);
   antenaKawat(K, [0, -1.5, Z + 1.18], [5.05, 12.4, Z + 3.1], .45);
 });
@@ -314,7 +314,7 @@ buat('pengebom-hidung-kaca-40', { nama: 'Pengebom hidung kaca 1940', kelompok: K
 
 /* ---------- PENGEBOM CEPAT SERBAGUNA 1941 ---------- Ju 88A-4. P 14,36 × L 20,08 × T 4,85. Ciri: kepala kaca segi-banyak seperti mata lalat, mesin sebaris berkedok bundar menonjol sejajar hidung, gondola perut miring, bom di gantungan antara badan dan mesin, bercak kelok. */
 buat('pengebom-cepat-serbaguna-41', { nama: 'Pengebom cepat serbaguna 1941', kelompok: KEL, acuan: 'Junkers Ju 88A-4', tahun: 1941, ukuran: [20.08, 14.36, 4.85] }, K => {
-  const Z = 2.45, xm = 2.7, A = CAT('#4c5a45', .75), A2 = CAT('#3b4638', .75), P = CAT('#9fb2bb', .72);
+  const Z = 2.62, xm = 2.7, A = CAT('#4c5a45', .75), A2 = CAT('#3b4638', .75), P = CAT('#9fb2bb', .72);
   const kamu = [{ bahan: A2, poli: [[[-11, -3], [-5.6, -3], [-4.2, 2], [-11, 2]], [[1.4, -4], [3.9, -4], [5.6, 2.4], [2, 2.4]], [[-1, -1], [1, 0], [1, 1.6], [-1, .6]], [[-1, 3.6], [1, 4.6], [1, 6.2], [-1, 5.2]], [[-5, 6.8], [-1, 6.8], [-.6, 9.4], [-5, 9.4]]] }];
   const B = new Bentuk([[-4.55, .22, .2, .25, Z - .1, 2.2], [-4.4, .42, .42, .46, Z - .1, 2.2], [-3.6, .6, .72, .74, Z - .05, 2.3], [-2.6, .66, .86, .84, Z, 2.4], [-1.2, .68, .84, .86, Z, 2.4], [1.5, .64, .78, .82, Z, 2.3], [4.5, .44, .56, .52, Z + .1], [7.4, .22, .32, .26, Z + .22], [9.2, .08, .14, .1, Z + .3]], { seg: 26 });
   hidungKaca(K, B, { sampai: -3.35, dalam: -2.7, bingkai: [-4.15, -3.75], rel: [90, 60, 120, 30, 150, 0, 180, -30, -150, -60, -120], warna: A2, bahan: DALAM.abu, lantai: -.45 });
@@ -341,14 +341,14 @@ buat('pengebom-cepat-serbaguna-41', { nama: 'Pengebom cepat serbaguna 1941', kel
     K.add('rem_' + n, pipa([[s * 3.7, -1.25, Z - .5], [s * 5.0, -1.0, Z - .38]], .02), GELAP); });
   stabilo(K, ujungBulat([[.05, 7.0, 1.95, Z + .42, .11, 0, 0], [3.6, 7.35, 1.35, Z + .42, .08, 0, 0]], .4, .5), { atas: A, bawah: P, kamu, elev: [.3, 3.7, [8.15, 8.1]] });
   siripTegak(K, 'sirip', [[Z + .1, 8.6, .8], [Z + .4, 7.6, 1.95], [Z + .7, 7.0, 2.6], [Z + 1.7, 7.6, 2.05], [Z + 2.4, 8.0, 1.6], [Z + 2.65, 8.2, 1.25], [Z + 2.74, 8.4, .9]], { bahan: A, kemudi: { z0: Z + .12, z1: Z + 2.72, u: [8.75, 8.6] } });
-  rodaEkor(K, 0, 6.9, Z - .05, .24, .16, { zR: 1.85 });
+  rodaEkor(K, 0, 6.9, Z - .05, .24, .16, { zR: 1.92 });
   lampuSayap(K, 9.95, .15, Z + .44); pitot(K, -8.4, -.55, Z + .28, .55);
   antenaKawat(K, [0, .2, Z + .82], [0, 8.4, Z + 2.44], .6);
 });
 
 /* ---------- PENGEBOM CERUTU 1941 ---------- G4M1. P 19,97 × L 24,89 × T 4,9. Ciri: badan gemuk seperti cerutu dari hidung sampai ekor, ekor kaca berbelah, sayap tengah melancip, gelembung senapan bening di sisi, hijau tua di atas perak. */
 buat('pengebom-cerutu-41', { nama: 'Pengebom badan cerutu 1941', kelompok: KEL, acuan: 'Mitsubishi G4M1', tahun: 1941, ukuran: [24.89, 19.97, 5.2] }, K => {
-  const Z = 2.72, xm = 3.05, A = CAT('#40523a', .78), P = CAT('#a9ada6', .5, .35), H = CAT('#25282d', .55), A2 = CAT('#6b6040', .78);
+  const Z = 3.0, xm = 3.05, A = CAT('#40523a', .78), P = CAT('#a9ada6', .5, .35), H = CAT('#25282d', .55), A2 = CAT('#6b6040', .78);
   const kamu = [{ bahan: A2, poli: [pitaKamu(-3.0, 1.3, .15, .35, .4, 14, 5), pitaKamu(1.2, 1.3, -.12, .4, 1.7, 14, 5), pitaKamu(5.6, 1.3, .12, .4, 2.6, 14, 5), pitaKamu(9.6, 1.2, -.12, .4, .8, 14, 5)] }];
   const B = new Bentuk([[-6.35, .12, .12, .12, Z - .1], [-6.2, .42, .42, .42, Z - .1], [-5.6, .74, .76, .78, Z - .08], [-4.4, .94, 1.0, 1.0, Z - .03], [-2.5, 1.0, 1.1, 1.1, Z], [2, 1.0, 1.1, 1.1, Z], [6, .88, .98, .92, Z + .08], [9.5, .64, .74, .66, Z + .2], [11.8, .46, .54, .48, Z + .28], [12.5, .42, .5, .44, Z + .3]], { seg: 26 });
   hidungKaca(K, B, { sampai: -5.05, dalam: -4.4, bingkai: [-5.95, -5.5], rel: [90, 45, 135, 0, 180, -45, -135], warna: A, lantai: -.42 });
@@ -370,7 +370,7 @@ buat('pengebom-cerutu-41', { nama: 'Pengebom badan cerutu 1941', kelompok: KEL, 
   DUA.forEach(([s, n]) => { kakiUtama(K, 'f' + n, { x: s * xm, y: -2.2, R: .6, W: .36, ya: -1.9, za: zn - .4, sisi: s, r: .085 }); K.ulang('pintu_' + n, kotak(.022, 1.5, .5, 0, -1.5, zn - .92, .01), [[s * xm - .46, 0, 0], [s * xm + .46, 0, 0]], P); });
   stabilo(K, runcing(.1, 2.7, 9.4, 4.7, 1.2, 10.6, { z: Z + .42, dih: 0, t0: .11, t1: .08, m: 0, r: .5 }), { atas: A, bawah: P, kamu, elev: [.6, 4.3, [11.3, 11.2]] });
   siripTegak(K, 'sirip', [[Z + .4, 11.2, 1.0], [Z + .8, 8.4, 3.9], [Z + 1.15, 9.3, 3.0], [Z + 2.1, 9.95, 2.4], [Z + 3.1, 10.6, 1.75], [Z + 3.65, 11.0, 1.2], [Z + 3.82, 11.3, .7]], { bahan: A, kamu, kemudi: { z0: Z + .68, z1: Z + 3.7, u: [11.5, 11.5] } });
-  rodaEkor(K, 0, 8.8, Z - .36, .26, .17, { zR: 1.95 });
+  rodaEkor(K, 0, 8.8, Z - .36, .26, .17, { zR: 2.1 });
   lampuSayap(K, 12.2, .3, Z + .8); pitot(K, -10.4, -.9, Z + .65, .55);
   antenaKawat(K, [0, -1.0, Z + 1.08], [0, 10.9, Z + 3.35], .55);
 });

@@ -5,6 +5,7 @@ import * as A from './kit-alut-tank-alat.mjs';
 const { Tank, pendaftar, kaki, lambung, spatbor, rok, kisi, bak, garis, baut, menaraCor, menaraLas, cincin, larasTank, mantel, palkaTank, kubah, periskopLuar, asap, senapanAtap, rakMenara, lampu, lampuBelakang,
   kaitTank, kabel, perkakas, drum, balok, bata, sangkar, knalpot, pegangan2, satukan, lingkar, deret, DUA, kotak, silinder, bola, pipa, prismaX, prismaY, prismaZ, pita, loftZ, loftTelur, bubut, bubutY, cr, rrect, f, P,
   CAT, KARET, BESI, BAJA_TUA, HITAM, SENJATA, KROM, KACA, LAMPU, GAGANG, KANVAS, KANVAS_TUA, KULIT, KAYU, M, hex, senapanMesin, gulungan, antena, potong, jeriken, tigaSisi, cermin, tulis } = A;
+import { berongga, ISI_TITIK } from './kit-alut-tank-6.mjs';
 const ASET = {};
 export const DATA = {};
 const T = pendaftar(ASET, DATA);
@@ -127,7 +128,7 @@ export function lambungPanther(K, { kasemat = false } = {}) {
   rok(K, { belang: false, x: 1.595, sisi: [[-2.75, 1.14], [-2.75, .86], [2.75, .86], [2.75, 1.14]], t: .015, n: 6, engsel: .06 });
   return zt;
 }
-T('tank-sedang-miring-43', { nama: 'Tank pelat miring laras panjang 1943', kelompok: PD2, acuan: 'Panther Ausf. G', tahun: 1943, ukuran: [3.42, 8.66, 2.99] }, ['#b19a66', '#99855a', '#75774c', '#8a6446'], K => {
+T('tank-sedang-miring-43', { nama: 'Tank pelat miring laras panjang 1943', kelompok: PD2, acuan: 'Panther Ausf. G', tahun: 1943, ukuran: [3.42, 8.66, 2.99], titik: ISI_TITIK['tank-sedang-miring-43'] }, ['#b19a66', '#99855a', '#75774c', '#8a6446'], K => {
   const zt = lambungPanther(K), yc = -.38, zr = zt + .02;
   K.part('menara', [0, yc, zr], ['y', -3.14, 3.14], () => {
     cincin(K, yc, zr, .9, .06);
@@ -145,6 +146,7 @@ T('tank-sedang-miring-43', { nama: 'Tank pelat miring laras panjang 1943', kelom
     });
   });
   antena(K, 'antena', -.95, 2.95, zt, 2.0);
+  berongga(K, 'tank-sedang-miring-43');
 });
 
 /* ---------- TANK MIRING MENARA BESAR 1944 ---------- acuan T-34/85. P 8,10 × L 3,00 × T 2,72.

@@ -718,7 +718,7 @@ buat('pemburu-hidung-kotak-18', { nama: 'Pesawat tempur hidung kotak 1918', kelo
 
 /* ---------- PENGEBOM KAIN DUA MESIN 1917 ---------- Gotha G.IV. P 12,2 × L 23,7 × T 4,3. Ciri: sayap ganda sangat lebar bertiang banyak, dua mesin mendorong dari belakang sayap, penembak di hidung dan di punggung, badan kotak panjang, roda kembar di bawah tiap mesin. */
 buat('pengebom-kain-17', { nama: 'Pengebom kain dua mesin 1917', kelompok: P1, acuan: 'Gotha G.IV', tahun: 1917, ukuran: [23.7, 12.2, 4.3] }, K => {
-  const Z = 1.95, xm = 2.15, A = CAT('#b9bfb6', .85), G = CAT('#8f9691', .6, .2), W = CAT('#8fa3a6', .85), kamu = undefined;
+  const Z = 2.2, xm = 2.15, A = CAT('#b9bfb6', .85), G = CAT('#8f9691', .6, .2), W = CAT('#8fa3a6', .85), kamu = undefined;
   const B = new Bentuk([[-4.0, .4, .35, .55, Z + .05, 3, 3], [-3.4, .55, .5, .68, Z, 4, 4], [-2.2, .6, .56, .72, Z, 5, 5], [.5, .58, .54, .68, Z, 5, 5], [3.5, .4, .4, .45, Z + .1, 5, 5], [7.0, .14, .16, .2, Z + .26, 5, 5], [7.8, .05, .08, .1, Z + .3, 4, 4]], { seg: 28 });
   kokpit(K, B, { y: -3.15, w: .42, z: Z - .05, depan: .4, belakang: .4, lantai: .42, panel: false, tongkat: null, peran: 'penembak depan', bahan: DALAM.kayu });
   kokpit(K, B, { y: -1.55, w: .46, z: Z - .05, depan: .72, belakang: .35, lantai: .42, dx: -.18, tongkat: 'setir', bahan: DALAM.kayu });

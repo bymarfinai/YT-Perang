@@ -2,6 +2,7 @@
 // Pakai: node tools/forma/gudang-aset.mjs [--orang data-tentara.json] [--foto-saja kunci,kunci] [--out dist/gudang-aset]
 //   → folder berisi index.html, paket-*.bin (glb per kelompok), foto.json (potret tiap benda dibuat dari halaman itu sendiri). Benda yang belum ada glb-nya dilewati.
 //   --stok alutsista [--kit kit-alut-jet,kit-alut-heli] [--judul 'Alutsista udara']: isi dari stok-alutsista.mjs, bisa dipilih per kit (berkas lanjutan -2, -3 … ikut); ada kolom cari.
+//   --tanpa-foto 1: halaman saja, untuk cek-awak.mjs.
 //   --orang, --duduk: tentara beku berdiri dan duduk, pembanding ukuran (tools/tripo/beku-tentara.cjs).
 import fs from 'node:fs';
 import path from 'node:path';
@@ -155,6 +156,7 @@ saklar('gerak', v => { jalan = v; t0 = performance.now(); if (!v) netral(); }); 
 }</script></body></html>
 `);
 
+if (opsi('tanpa-foto')) { console.log(OUT, ada.length + ' benda, tanpa potret'); process.exit(0); }
 // potret tiap benda dari halaman itu sendiri
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.jpg': 'image/jpeg', '.glb': 'model/gltf-binary' };
 const srv = http.createServer((q, r) => { const p = path.join(OUT, decodeURIComponent(q.url.split('?')[0]).replace(/^\/$/, '/index.html')); if (!p.startsWith(OUT) || !fs.existsSync(p)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': MIME[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(r); }).listen(0, '127.0.0.1');

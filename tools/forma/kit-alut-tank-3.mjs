@@ -5,6 +5,7 @@ import * as A from './kit-alut-tank-alat.mjs';
 const { Tank, pendaftar, kaki, lambung, spatbor, rok, kisi, bak, garis, baut, menaraCor, menaraLas, cincin, larasTank, mantel, palkaTank, kubah, periskopLuar, asap, senapanAtap, rakMenara, lampu, lampuBelakang,
   kaitTank, kabel, perkakas, drum, balok, bata, sangkar, knalpot, pegangan2, satukan, lingkar, deret, DUA, kotak, silinder, bola, pipa, prismaX, prismaY, prismaZ, pita, loftZ, loftTelur, bubut, bubutY, cr, rrect, f, P,
   CAT, KARET, BESI, BAJA_TUA, HITAM, SENJATA, KROM, KACA, LAMPU, GAGANG, KANVAS, KANVAS_TUA, KULIT, KAYU, M, hex, senapanMesin, gulungan, antena, potong, jeriken, tigaSisi, cermin, tulis, isiAtap, meriamUtama, geladak, stasiunSenjata, panorama, bidik, gelap, bakTerbuka, sungsangTank, rakPeluru, kursiTank, pintuTegak, SETIR_TANK, LAMPU_MERAH, loftY } = A;
+import { berongga, ISI_TITIK } from './kit-alut-tank-6.mjs';
 const ASET = {};
 export const DATA = {};
 const T = pendaftar(ASET, DATA);
@@ -83,9 +84,10 @@ function menaraTimur(K, { yc, zr, t = .72, a = 1.12, dp = 1.3, bl = 1.15, sorotK
 }
 /* ---------- TANK MENARA BUNDAR 1973 ---------- acuan T-72 Ural/T-72A. P 9,53 × L 3,59 × T 2,23. Ciri: 6 roda besar berongga + 3 rol, menara bundar, lampu sorot di kanan meriam, knalpot di sisi kiri belakang, 3 drum & balok kayu. */
 export const kakiT72 = { R: .375, lebar: .42, roda: deret(-2.32, 1.95, 6), gigi: [2.72, .74, .32], gigiN: 14, pemalas: [-2.84, .7, .25], idler: { gaya: 'jari', n: 7 }, gaya: 'jari', n: 6, ban: .13, rol: [[-1.5, .94], [-.1, .95], [1.3, .94]], rr: .09, kendur: .015 };
-T('tank-bundar-73', { nama: 'Tank menara bundar 1973', kelompok: DINGIN, acuan: 'T-72A', tahun: 1973, ukuran: [3.59, 9.53, 2.23] }, HIJAU_TIMUR, K => {
+T('tank-bundar-73', { nama: 'Tank menara bundar 1973', kelompok: DINGIN, acuan: 'T-72A', tahun: 1973, ukuran: [3.59, 9.53, 2.23], titik: ISI_TITIK['tank-bundar-73'] }, HIJAU_TIMUR, K => {
   const zt = 1.44, yc = -.5, zr = zt + .02; lambungSoviet(K, { d: -3.42, b: 3.28, zt, nz: .92, lereng: 68, x1: 1.74, zs: 1.04, xi: 1.05, kakiO: kakiT72, rokO: 'karet' });
   K.part('menara', [0, yc, zr], ['y', -3.14, 3.14], () => { menaraTimur(K, { yc, zr, t: .74, a: 1.16, dp: 1.32, bl: 1.18, sorotKanan: true, xk: .44, L: 4.15, asapnya: true }); mgTimur(K, .44, yc + .3, zr + .82, 1.15); K.add('tabung_selam', silinder(.13, 1.2, 0, yc + 1.45, zr + .5, 'x', 18), K.W.b); });
+  berongga(K, 'tank-bundar-73');
 });
 /* ---------- TANK TURBIN 1978 ---------- acuan T-80B. P 9,65 × L 3,58 × T 2,22. Ciri: 6 roda sedang berjarak tak rata + 5 rol, rok karet, corong turbin gas kotak besar di buntut, menara cor berpipi. */
 export const kakiT80 = { R: .335, lebar: .42, roda: [-2.42, -1.55, -.68, .12, .92, 1.86], gigi: [2.72, .74, .32], gigiN: 12, pemalas: [-2.92, .7, .27], idler: { gaya: 'jari', n: 8 }, gaya: 'cekung', baut: 10, ban: .13, rol: deret(-2.0, 1.9, 5).map(y => [y, .92]), rr: .08, kendur: .012, pola: 'karet', pitch: .165 };

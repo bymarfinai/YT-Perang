@@ -548,7 +548,7 @@ buat('pemburu-timur-bundar-44', { nama: 'Pemburu mesin bundar Timur 1944', kelom
 /* ---------- PEMBURU-PENGEBOM KAYU 1943 ---------- Mosquito FB Mk VI. P 12,47 × L 16,52 × T 4,65. Ciri: badan ramping mulus dari kayu, dua mesin sebaris yang naselnya melewati tepi belakang sayap, kokpit dua orang bersebelahan,
    empat meriam di dagu + empat senapan di hidung, sirip tegak tinggi membulat, radiator di tepi depan sayap. */
 buat('pemburu-pengebom-kayu-43', { nama: 'Pemburu-pengebom kayu 1943', kelompok: KEL, acuan: 'de Havilland Mosquito FB Mk VI', tahun: 1943, ukuran: [16.52, 12.47, 4.65] }, K => {
-  const Z = 2.12, xm = 2.45, A = CAT('#7a8487', .72), H = CAT('#4b5744', .75), P = CAT('#98a2a4', .72);
+  const Z = 2.25, xm = 2.45, A = CAT('#7a8487', .72), H = CAT('#4b5744', .75), P = CAT('#98a2a4', .72);
   const kamu = [{ bahan: H, poli: [pitaKamu(-2.8, 1.5, .1, .3, 0, 9, 5), pitaKamu(.6, 1.5, -.14, .35, 1, 9, 5), pitaKamu(4.0, 1.5, .12, .3, 2, 9, 5), pitaKamu(7.2, .9, -.1, .2, .5, 9, 5)] }];
   const B = new Bentuk([[-4.35, .1, .1, .1, Z + .1], [-4.1, .34, .33, .34, Z + .1], [-3.4, .54, .55, .6, Z + .12], [-2.4, .66, .68, .78, Z + .14, 2.1], [-.8, .68, .74, .8, Z + .16, 2.1], [1, .62, .68, .72, Z + .2], [3, .46, .54, .52, Z + .26], [5.4, .25, .33, .3, Z + .34], [7.2, .1, .18, .13, Z + .42], [7.8, .03, .06, .04, Z + .44]]);
   kokpit(K, B, { y: -1.95, w: .5, z: Z - .02, depan: .85, belakang: .4, lantai: .34, dx: -.24, tongkat: 'setir', bidik: true });
@@ -572,7 +572,7 @@ buat('pemburu-pengebom-kayu-43', { nama: 'Pemburu-pengebom kayu 1943', kelompok:
   });
   stabilo(K, ujungBulat([[.05, 5.9, 1.7, Z + .48, .1, 0, 0], [2.6, 6.35, .95, Z + .48, .08, 0, 0]], .55, .4), { atas: A, bawah: P, kamu, elev: [.2, 2.9, [7.0, 6.9]] });
   siripTegak(K, 'sirip', [[Z + .2, 7.3, .45], [Z + .45, 6.7, 1.2], [Z + .75, 5.7, 2.35], [Z + 1.2, 6.25, 1.75], [Z + 1.7, 6.75, 1.12], [Z + 2.0, 7.1, .62], [Z + 2.1, 7.3, .28]], { bahan: A, kamu, kemudi: { z0: Z + .21, z1: Z + 2.06, u: [7.35, 7.3] } });
-  rodaEkor(K, 0, 6.3, Z + .12, .19, .13, { zR: 1.75 });
+  rodaEkor(K, 0, 6.3, Z + .12, .19, .13, { zR: 1.78 });
   lampuSayap(K, 8.0, .2, Z + .4);
   antenaKawat(K, [0, .4, Z + .85], [0, 7.25, Z + 2.0], .5);
 });
