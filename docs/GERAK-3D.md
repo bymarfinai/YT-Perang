@@ -61,15 +61,15 @@ const R = GL.rig(THREE, M, { tinggi: V.tinggi }); V.pasang(R, peta);            
 - Beda muka saja tidak cukup: dari jauh orang dikenali dari **siluet** (rambut, topi, badan) dan **warna baju**. Tokoh yang tampil bersama harus beda di dua hal itu dulu, baru mukanya.
 - Tokoh baru = satu resep di `TOKOH`; `kantong: false` sudah bawaan. Resep hasil halaman pabrik (tombol Salin resep) bisa ditempel langsung.
 - Rambut, janggut, topi, dan muka dibuat di kepala asli lalu diubah bersama lewat `bentuk()`, jadi komponen baru cukup dicocokkan sekali.
-- Baju = cat ulang tekstur + geser titik sedikit. Rok, kebaya, sarung, dan jubah belum bisa; anak kecil butuh proporsi sendiri.
+- Baju = cat ulang tekstur + geser titik sedikit. Rok, sarung, mantel, dan jubah lewat `rok`; anak kecil lewat `proporsi` (keduanya di `engine/orang-tambahan.js`).
 - **Pasukan** (`YTOrangTripo.PASUKAN`): 4 regu isi 8 orang, `pejuang-1..8`, `inggris-1..8`, `baret-1..8`, `infantri-1..8`. Seragam sama, muka/badan/topi beda. Untuk adegan baris atau berkelompok:
   ```js
   for (const o of YTOrangTripo.barisan('inggris', 12, { kolom: 4, baris: true, benih: 3 })) { /* o.resep, o.x, o.z, o.putar, o.mulai (detik), o.tempo */ }
   ```
   Orang yang sama tidak pernah bersebelahan, dan langkah tiap orang mulai di waktu sedikit berbeda.
 - Halaman coba-coba: `node tools/tripo/studio-orang.mjs` → `dist/pabrik-karakter.html` (20 tokoh, 4 pasukan, racik sendiri; `barisan-*.mp4` di folder yang sama ikut tampil). Urutan tokoh di `uji-gerak.cjs`: `TOKOH=5` sampai `24` = 20 tokoh, `25` sampai `56` = pasukan.
-- **62 karakter dari 20 jenis baru** (`engine/orang-tambahan.js`, muat sesudah `orang-tripo.js`; **belum disetujui user sebagai stok**): pelaut & pedagang abad ke-17, raja, nakhoda, pejuang 1775, warga Banda, awak tank, tentara Belanda 1949, Australia, Vietnam, penjaga penjara, pelaut Indonesia/asing, pasukan khusus, teknisi radio, fotografer, dokter gigi, astronot, anak kecil, nenek. `YTOrangTambahan.JENIS.<jenis>` = daftar nama variannya. Laci barunya (topi, kerah, `rok` = mantel/jubah/kain bermotif yang ikut paha, `nyeker`, kamera, headset, `proporsi` anak) ditulis di kepala berkas itu.
-  - Anak kecil: `terap()` mengembalikan `turun`; pemanggil wajib `model.position.y = -turun` supaya telapaknya di lantai. Gerak bersenjata tidak untuk anak.
+- **62 karakter dari 20 jenis baru** (`engine/orang-tambahan.js`, muat sesudah `orang-tripo.js`; **stok, disetujui user 24 Des 2026**: jangan ubah tampilannya tanpa izin): pelaut & pedagang abad ke-17, raja, nakhoda, pejuang 1775, warga Banda, awak tank, tentara Belanda 1949, Australia, Vietnam, penjaga penjara, pelaut Indonesia/asing, pasukan khusus, teknisi radio, fotografer, dokter gigi, astronot, anak kecil, nenek. `YTOrangTambahan.JENIS.<jenis>` = daftar nama variannya. Laci barunya (topi, kerah, `rok` = mantel/jubah/kain bermotif yang ikut paha, `nyeker`, kamera, headset, `proporsi` anak) ditulis di kepala berkas itu.
+  - Anak kecil: `terap()` mengembalikan `turun`; pemanggil wajib `model.position.y = -turun` supaya telapaknya di lantai. Gerak bersenjata, `slash`, dan `make_a_call_02` tidak untuk anak.
   - Lihat geraknya: `node tools/tripo/galeri-tripo.mjs --tambahan` (tokoh baru di urutan paling bawah).
 - **Pemain bola**: data 549 pemain aktif dan jersey timnas/klub ada di folder terpisah `bola/` (sementara, nanti pindah ke repo sendiri); mesinnya (jersey, celana pendek, kaus kaki, nomor, rambut modern) ikut di `orang-tripo.js`, `ragam-tripo.js`, `muka-tripo.js`. Lihat `bola/README.md`.
 
