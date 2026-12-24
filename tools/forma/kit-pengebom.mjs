@@ -112,7 +112,7 @@ function pengebom() {
     // ---- baling-baling: tudung poros + tiga bilah airfoil yang terpuntir ----
     L.add(pr + '_spinner', bubutY(halus([[0.235, -4.44], [0.238, -4.56], [0.205, -4.74], [0.13, -4.89], [0.05, -4.955]], 4).reduce((a, p) => [...a, p], [[0, -4.44]]).concat([[0, -4.965]]), x, 0, z, 36), C.gelap, { dasar: 'logam', aus: 0.3 });
     const bilah = loftZ(halus([[0.12, 0.075, 0.075, 62], [0.26, 0.085, 0.066, 58], [0.42, 0.125, 0.040, 50], [0.75, 0.155, 0.026, 38], [1.10, 0.150, 0.019, 29], [1.45, 0.122, 0.013, 23], [1.66, 0.085, 0.009, 20], [1.75, 0.030, 0.005, 19]], 3).map(([h, c, t, p]) => { const a = (p * Math.PI) / 180; return [h, oval(c, t, 0, 0, 1, 28).map(([u, v]) => [u * Math.cos(a) - v * Math.sin(a), u * Math.sin(a) + v * Math.cos(a)])]; }), 32);
-    for (let j = 0; j < 3; j++) L.add(pr + '_blade', bilah + ' | rot(0,' + 120 * j + ',0) | move' + P(x, -4.62, z), C.gelap, { dasar: 'logam', aus: 0.4 });
+    for (let j = 0; j < 3; j++) L.add(pr + '_blade', bilah + ' | rot(0,' + 120 * j + ',0) | move' + P(x, -4.62, z), C.gelap, { dasar: 'logam', aus: 0.12 });
   }
 
   // ---- ekor: stabilizer datar + dua sirip tegak airfoil di ujungnya ----

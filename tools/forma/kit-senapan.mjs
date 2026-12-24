@@ -145,9 +145,9 @@ function senapanBolt() {
 
   // ---- pejera belakang: dudukan melengkung, daun tangga, penggeser berkenop ----
   L.add('rear_base', pelat(halus([[-0.128, BORE + 0.012], [-0.130, BORE + 0.0215], [-0.150, BORE + 0.0245], [-0.176, BORE + 0.0205], [-0.200, BORE + 0.0165], [-0.202, BORE + 0.010], [-0.165, BORE + 0.009]], 4, true), 0.0215) + ' | bevel(sharp,0.0016)', C.besi);
-  L.add('rear_leaf', 'box(0.0150,0.066,0.0034) | bevel(sharp,0.0007) | cut(' + gabung(seq(-0.026, 0.022, 9).map((y) => 'box(0.0052,0.0014,0.002) | move' + P(-0.0050, y, 0.0017))) + ') | rot(-5,0,0) | move' + P(0, -0.163, BORE + 0.0262), C.besiAus);
-  L.add('rear_slider', 'box(0.0245,0.0105,0.0085) | bevel(sharp,0.0016) | add(' + gabung([-1, 1].map((s) => CY(s * 0.0132, 0, 0, 0.0044, 0.0042, 'x', 18))) + ') | rot(-5,0,0) | move' + P(0, -0.170, BORE + 0.0262), C.besi);
-  L.add('rear_notch', B(0, -0.1315, BORE + 0.0315, 0.0165, 0.0042, 0.010) + ' | bevel(sharp,0.0009) | cut(box(0.0042,0.02,0.0042) | rot(0,45,0) | move' + P(0, -0.1315, BORE + 0.0362) + ')', C.besi);
+  L.add('rear_leaf', 'box(0.0150,0.066,0.0034) | bevel(sharp,0.0007) | cut(' + gabung(seq(-0.026, 0.022, 9).map((y) => 'box(0.0052,0.0014,0.002) | move' + P(-0.0050, y, 0.0017))) + ') | rot(8,0,0) | move' + P(0, -0.163, BORE + 0.0244) + ' | add(' + CY(0, -0.1945, BORE + 0.0186, 0.0030, 0.0185, 'x', 16) + ')', C.besiAus);
+  L.add('rear_slider', 'box(0.0245,0.0105,0.0085) | bevel(sharp,0.0016) | add(' + gabung([-1, 1].map((s) => CY(s * 0.0132, 0, 0, 0.0044, 0.0042, 'x', 18))) + ') | rot(8,0,0) | move' + P(0, -0.172, BORE + 0.0231), C.besi);
+  L.add('rear_notch', B(0, -0.1325, BORE + 0.0325, 0.0165, 0.0042, 0.010) + ' | bevel(sharp,0.0009) | cut(box(0.0042,0.02,0.0042) | rot(0,45,0) | move' + P(0, -0.1325, BORE + 0.0372) + ')', C.besi);
 
   // ---- magasen, pelindung pelatuk (satu busur pipih), pelatuk ----
   L.add('floorplate', loft(halus([[0.012, 0.0075, 1], [0.004, 0.0118, 1], [-0.020, 0.0128, 1], [-0.066, 0.0128, 1], [-0.090, 0.0105, 1], [-0.106, 0.0050, 1]], 3).map(([y, a]) => { const [, , b] = yAt(y); return [y, pen(a, b + 0.004, b - 0.0042, 0.62, 28)]; }), 32) + ' | add(' + CY(0, -0.002, -0.0352, 0.0032, 0.003, 'z', 14) + ')', C.besi);
@@ -155,7 +155,7 @@ function senapanBolt() {
   const pipih = (A, t) => { const o = [], n = []; A.forEach((p, i) => { const q = A[Math.min(A.length - 1, i + 1)], r = A[Math.max(0, i - 1)], d = [q[0] - r[0], q[1] - r[1]], l = Math.hypot(...d); o.push([p[0] - (d[1] / l) * t, p[1] + (d[0] / l) * t]); n.unshift([p[0] + (d[1] / l) * t, p[1] - (d[0] / l) * t]); }); return [...o, ...n]; };
   L.add('trigger_guard', pelat(pipih(busurP, 0.0017), 0.0108) + ' | bevel(sharp,0.0008) | add(' + loft(halus([[0.108, 0.0046, -0.0655], [0.094, 0.0068, -0.0610], [0.074, 0.0070, -0.0495], [0.056, 0.0068, -0.0385], [0.046, 0.0062, -0.0345]], 3).map(([y, a, z]) => [y, pen(a, z + 0.0035, z - 0.0030, 0.62, 24)]), 28) + ')', C.besi);
   L.add('trigger', pelat(halus([[0.004, -0.026], [0.006, -0.036], [0.0015, -0.046], [-0.0055, -0.0535], [-0.0085, -0.0530], [-0.0040, -0.0450], [-0.0015, -0.036], [-0.004, -0.026]], 4, true), 0.0066) + ' | bevel(sharp,0.0012)', C.besiAus);
-  L.add('guard_screw', gabung([sekrup(0, -0.094, yAt(-0.094)[2] - 0.0045, 0.0046, 'z'), sekrup(0, 0.082, -0.0578, 0.0044, 'z')]), C.besiAus);
+  L.add('guard_screw', gabung([sekrup(0, -0.050, yAt(-0.050)[2] - 0.0045, 0.0046, 'z'), sekrup(0, 0.082, -0.0562, 0.0044, 'z')]), C.besiAus);
   L.add('side_screw', gabung([-1, 1].flatMap((s) => [[-0.092, 0.010], [0.030, 0.008]].map(([y, z]) => sekrup(s * (yAt(y)[0] + 0.0004), y, z, 0.0052, 'x')))), C.besiAus);
 
   // ---- baut & tuas kokang (part r_baut) ----
