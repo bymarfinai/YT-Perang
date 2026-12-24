@@ -17,7 +17,7 @@ const BATAS = { badan: 1.5, tanah: 1, tangan: 2, lengan: 1.5, lompat: 9 };
         const tri = []; for (let t = 0; t < ix.length; t += 3) if (!(tangan[ix[t]] || tangan[ix[t + 1]] || tangan[ix[t + 2]])) tri.push(ix[t], ix[t + 1], ix[t + 2]);
         const O = BR.isi.map(it => { const L = []; it.g.traverse(o => { if (o.isMesh) L.push(o); }); const all = []; for (const o of L) { const q = o.geometry.attributes.position, s = Math.max(1, Math.floor(q.count / 40)); for (let i = 0; i < q.count; i += s) all.push([o, new T.Vector3().fromBufferAttribute(q, i)]); } return { n: it.barang, all, g: it.g, luar: it.luar }; }).filter(o => !o.luar);
         const P = new Float32Array(N * 3), v = new T.Vector3(), d = new T.Vector3(.31, .11, .944).normalize(), G = [];
-        for (const kl of GERAK) { if (!YTBarangTangan.cocok(kl)) continue; __pilih(kl); const dur = __dur(), r = { x, kl, badan: 0, tanah: 0, tangan: 0, lengan: 0, lompat: 0 };
+        for (const kl of GERAK) { if (!YTBarangTangan.cocok(kl, ...x.split('#'))) continue; __pilih(kl); const dur = __dur(), r = { x, kl, badan: 0, tanah: 0, tangan: 0, lengan: 0, lompat: 0 };
           for (let f = 0; f < 10; f++) { const u = __set(f / 10 * dur); r.lengan = Math.max(r.lengan, u.lenganMasuk); r.tangan = Math.max(r.tangan, BR.selisih * 100); sm.skeleton.update();
             for (let i = 0; i < N; i++) { sm.getVertexPosition(i, v); v.applyMatrix4(sm.matrixWorld); P[i * 3] = v.x; P[i * 3 + 1] = v.y; P[i * 3 + 2] = v.z; }
             // kotak per 64 segitiga: mempercepat

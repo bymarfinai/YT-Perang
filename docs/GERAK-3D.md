@@ -80,15 +80,15 @@ const R = GL.rig(THREE, M, { tinggi: V.tinggi }); V.pasang(R, peta);            
 const BT = YTBarangTangan, glb = {}; for (const n of BT.berkas(id)) glb[n] = (await muat(BT.jalur(n))).scene;   // id tokoh, mis. 'nakhoda'
 const P = BT.pasang(THREE, R, glb, id, 0);      // 0 = barang bawaan, 1 dst. = pilihan lain; atau [{ barang: 'lentera', tangan: 'Left' }]
 // tiap frame, sesudah badan(t):
-P.tampil(BT.cocok(namaKlip)); P.terap(t); GL.tabrak(R, { sisi: P.bebas });
+P.tampil(BT.cocok(namaKlip, id, 0)); P.terap(t); GL.tabrak(R, { sisi: P.bebas });
 ```
 - `MILIK` = siapa memegang apa, `BARANG` = daftar benda + sikap bawaannya. Satu tangan: `jinjing`, `gantung`, `tegak`, `acung`, `tulis`, `topang`, `kepit`, `telinga`, `tumpu`, `panggul`, `nampan` (palet). Dua tangan: `mata`, `baca`, `nampan`, `peluk`.
 - Jari menekuk mengikuti tebal gagang (`tebal`, meter). Ruas jari diukur dari irisan mesh tangan; kalau menambah barang cukup isi `tebal` yang benar.
 - Barang didorong keluar otomatis kalau menyentuh badan, rok, atau jubah. Bentuk badan diukur sekali per tokoh waktu `pasang()`.
 - Laras (`senapan-lontak`, `karabin`): isi pembungkus senapan dengan `P.laras()` dan set `R.senapan = P.ukuran`, lalu semua gerak bersenjata jalan seperti biasa.
-- `cocok(klip)` false = gerak akrobat atau kedua tangan terpakai; barang disembunyikan.
+- `cocok(klip, id, ke)` false = gerak akrobat, kedua tangan terpakai, atau badan membungkuk rapat (duduk jongkok, murung) dengan barang besar; barang disembunyikan.
 - Barang baru: satu fungsi di `tools/forma/kit-genggam.mjs` (titik 0 = genggaman), kompilasi, potret, daftarkan di `BARANG`.
-- Lihat: `node tools/tripo/galeri-tripo.mjs --tambahan --barang`. Uji: `node tools/tripo/uji-barang.cjs <galeri>`; batasnya 1,5 cm masuk badan, 1 cm masuk tanah, 2 cm tangan meleset dari pegangan.
+- Lihat: `node tools/tripo/galeri-tripo.mjs --tambahan --barang`. Uji: `node tools/tripo/uji-barang.cjs <galeri>`; batasnya 1,5 cm masuk badan, 1 cm masuk tanah, 2 cm tangan meleset dari pegangan. Hasil 24 Des 2026: 890/890 (semua barang × 13 gerak); popor senapan yang mengapit lengan bawah kanan tidak dihitung.
 
 ## Opa Jenderal dari cetakan
 `engine/opa-tripo.js` (`YTOpaTripo`), dipakai lewat resep `opa` (muat berkas ini sebelum `ragam-tripo.js`). Tanpa kredit Tripo. Belum dipasang ke episode mana pun.

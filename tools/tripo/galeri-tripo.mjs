@@ -122,7 +122,7 @@ function dasar(tt){let baku=null;const sekali=c.jenis==='sekali',tc=sekali?Math.
   const badan=x=>{pasang(x);if(LY)GL.terapKlip(R,c.tripo._kal,x);M.updateMatrixWorld(true)},sk1=j&&D.SJ[kl]&&D.SJ[kl].sikap;
   if(sk1==='peluk'||sk1==='tenteng'){const g=c.tripo._sn=c.tripo._sn||{};if(!g[LY])g[LY]=GL.siapkanSenjata(R,SN,sk1,badan,dur,{siklus:c.jenis==='siklus'});badan(tc);baku=g[LY](tc)}else badan(tc)}else PD.terap(c,tc,{tanah:!!LY});let s=null;SN.visible=!!j;kilat.visible=false;
  if(j){const st=j.pada(tc);st.t=tc;st.baku=baku;s=GL.senjata(R,SN,st);kilat.visible=!!(s&&s.kilat)&&!laras}
- const bw=BR&&!j&&LY&&YTBarangTangan.cocok(kl);if(BR){BR.tampil(bw);if(bw&&BR.adaLaras){SN.visible=true;s=GL.senjata(R,SN,{t:tc,bobot:{sandang:1}})}else if(bw)BR.terap(tc)}
+ const bw=BR&&!j&&LY&&YTBarangTangan.cocok(kl,...bgs.value.split('#'));if(BR){BR.tampil(bw);if(bw&&BR.adaLaras){SN.visible=true;s=GL.senjata(R,SN,{t:tc,bobot:{sandang:1}})}else if(bw)BR.terap(tc)}
  const bebas=s?s.bebas||[]:bw&&!BR.adaLaras?BR.bebas:['Left','Right'];if(LY)GL.tabrak(R,{sisi:bebas});M.updateMatrixWorld(true);return{s,tc,bebas}}
 const fmt=(n,v,bat,lbl)=>'<span class="'+(v>bat?'buruk':'ok')+'">'+lbl+' '+v+' cm</span>';
 function tulisUkur(u){for(const x of ['lenganMasuk','kakiTembus'])maks[x]=Math.max(maks[x]||0,u[x]);if(u.genggam)maks.genggam=Math.max(maks.genggam||0,...u.genggam);if(u.senapanKepala!=null)maks.kepala=Math.min(maks.kepala??99,u.senapanKepala);

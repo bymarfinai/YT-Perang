@@ -83,9 +83,11 @@
   };
   // gerak yang badannya rebah, terbalik, atau kedua tangannya terpakai: barang disimpan dulu
   const SIMPAN = /press-up|crunch|flip|swim|dive|fall|climb|jump_down|defeat|football|volleyball|baseball|basketball|dribble|golf|surf|warm_up|jump_rope|clap|hug|heart|shovel|dig|chop|lift_heavy|play_|cast_|dance|sob|cheer|victory|box_|kick|scared|afraid|frightened|freaky|make_a_call|wave|greet|fold_arms|scratch|complain|angry|frustrated|cry|sing|laugh|slash|shoot|fire|hit_|hurt|flee/;
-  const cocok = klip => !SIMPAN.test(klip);
 
   const daftar = (id, ke = 0) => { const m = typeof id === 'string' ? (MILIK[id] || [])[ke] : id; return (m || []).map((x, i) => typeof x === 'string' ? { barang: x, tangan: i ? 'Left' : 'Right' } : { tangan: i ? 'Left' : 'Right', ...x }); };
+  // pose membungkuk rapat: barang besar tidak muat di antara lutut dan dada, jadi ikut disimpan; barang satu tangan yang kecil tetap dipegang
+  const RAPAT = /(^|:)(sit|depressed)/, RAPAT_LARAS = /(^|:)(sit|depressed|bow|swagger)/, BESAR = /mata|baca|nampan|peluk|tumpu|panggul/;
+  const cocok = (klip, id, ke) => !SIMPAN.test(klip) && !(id && daftar(id, ke).some(x => { const b = BARANG[x.barang]; return b.jenis === 'laras' ? !/^⚔/.test(klip) && RAPAT_LARAS.test(klip) : RAPAT.test(klip) && BESAR.test(x.sikap || b.sikap); }));
   const berkas = (id, ke) => daftar(id, ke).map(x => x.barang);
   const jalur = n => BARANG[n].luar || 'assets/forma/genggam-' + n + '.glb';
 
@@ -142,7 +144,7 @@
         out.push({ n, b: B[n], keRest: B[n].matrixWorld.clone(), o, x, y, z, lo, hi, J }); }
       for (const n in simpan) { B[n].quaternion.copy(simpan[n][0]); B[n].position.copy(simpan[n][1]); } model.updateMatrixWorld(true); return out; })();
     // titik contoh di permukaan barang, di ruang barang itu sendiri
-    for (const t of badan) t.sela = m(/Leg|Head/.test(t.n) ? .026 : .008);   // paha & kepala dilonggarkan: kulitnya melebar waktu menekuk
+    for (const t of badan) t.sela = m(/Leg|Head/.test(t.n) ? .032 : .008);   // paha & kepala dilonggarkan: kulitnya melebar waktu menekuk
     for (const it of isi) { it.contoh = []; if (it.jenis === 'laras') continue; it.g.updateMatrixWorld(true); const inv = it.g.matrixWorld.clone().invert(), L = []; it.g.traverse(o => { if (o.isMesh) L.push(o); }); const v = V(0, 0, 0); for (const o of L) { const p = o.geometry.attributes.position, st = Math.max(1, Math.ceil(p.count / Math.max(14, 90 / L.length))); for (let i = 0; i < p.count; i += st) it.contoh.push(v.fromBufferAttribute(p, i).applyMatrix4(o.matrixWorld).applyMatrix4(inv).clone()); } }
     /* seberapa dalam barang (dan lengan pemegangnya) masuk badan, serta arah keluarnya */
     const mat = new THREE.Matrix4();
