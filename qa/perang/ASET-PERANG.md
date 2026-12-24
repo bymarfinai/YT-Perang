@@ -10,7 +10,9 @@ Dibuat 24 Des 2026 untuk adegan perang umum, belum terikat episode. Status: **be
 - Halaman lihat-lihat: `node tools/forma/gudang-aset.mjs --orang <tentara.json> --duduk <tentara-duduk.json>` → `dist/gudang-aset/`. Data tentara: `node tools/tripo/beku-tentara.cjs <galeri.html> amerika44-10 <tentara.json>` (duduk, semua gaya jok: ganti gerak dengan `--duduk`; galerinya butuh `--klip tripo:idle,tripo:sit,⚔angkat-bidik-tembak`).
 
 ## Tekstur (24 Des 2026)
-- (Masih berjalan) Semua 107 berkas bertekstur sendiri (warna, kasar/logam/oklusi, normal) lewat `tools/forma/tanam-tekstur.py`, 1024–2048 px. Aturannya di `tools/forma/PANDUAN-ASET.md` §3b.
+- Lembar gambar: `lembar-luar-1.jpg` sampai `lembar-luar-3.jpg` (74 bagian luar), `lembar-dalam.jpg` (interior dari kamera dalam), `lembar-banding.jpg` (atas = sebelum, bawah = sesudah tekstur).
+- Uji di mesin video: `motion/pustaka/uji-perang.js`. Uji jalan 11 kendaraan: `motion/tools/uji-medan.cjs`, semua lulus.
+- Semua 107 berkas bertekstur sendiri (warna, kasar/logam/oklusi, normal) lewat `tools/forma/tanam-tekstur.py`, 1024–2048 px. Aturannya di `tools/forma/PANDUAN-ASET.md` §3b.
 - Urutan kalau bentuknya diubah: kit → `forma-build` → `tanam-tekstur`. Kompilasi ulang menghapus tekstur. `ringkas-glb` tidak perlu lagi: `tanam-tekstur` sudah membuang catatan Sculta.
 - Opsi `halus`, `cat`, dan `warna` di `formaAktor` tidak berpengaruh ke bagian bertekstur; `poros`, `anak`, `isi`, `jalan`, `malam`, dan `lampu` tetap jalan.
 
