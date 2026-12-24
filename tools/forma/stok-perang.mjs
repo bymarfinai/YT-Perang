@@ -98,13 +98,13 @@ const DAFTAR = {
   },
   'Kuno & Nusantara': {
     'benteng-pagar-kayu': ['Pagar benteng kayu', {}],
-    'gerbang-benteng-kayu': ['Gerbang benteng kayu', { poros: { daun0: [-1.5, 0, 0], daun1: [1.5, 0, 0] }, gerak: { palang: ['lepas'], daun0: ['y', 0, 1.35], daun1: ['y', 0, -1.35] } }],
-    'menara-bambu': ['Menara bambu', {}],
+    'gerbang-benteng-kayu': ['Gerbang benteng kayu', { poros: { daun0: [-1.5, 0, 0], daun1: [1.5, 0, 0], lonceng: [-.72, 4.93, .2] }, gerak: { lonceng: ['x', -.25, .25], palang: ['lepas'], daun0: ['y', 0, 1.35], daun1: ['y', 0, -1.35] } }],
+    'menara-bambu': ['Menara bambu', { poros: { kentongan: [-.62, 5.3, .9] }, gerak: { kentongan: ['x', -.15, .15] } }],
     'gardu-ronda': ['Gardu ronda', { poros: { kentongan: [.62, 2.35, 1.12] }, gerak: { kentongan: ['x', -.15, .15] } }],
     'rintangan-bambu-runcing': ['Rintangan bambu runcing', {}],
-    'benteng-batu-kolonial': ['Dinding benteng batu', {}],
-    'gerobak-perbekalan': ['Gerobak perbekalan', { gerak: { [RODA]: 1 } }],
-    'panji-polos': ['Panji polos', { poros: { panji: [0, 4.2, .07] }, gerak: { panji: ['x', -.12, .02] } }],
+    'benteng-batu-kolonial': ['Dinding benteng batu', { poros: { meriam: [0, 1.26, .19] }, gerak: { meriam: ['x', -.05, .05] } }],
+    'gerobak-perbekalan': ['Gerobak perbekalan', { poros: { rem: [.8, .72, -.3] }, gerak: { [RODA]: 1, rem: ['x', 0, .4] } }],
+    'panji-polos': ['Panji polos', { poros: { panji: [0, 4.2, .62] }, gerak: { panji: ['x', -.2, .2] } }],
   },
 };
 
