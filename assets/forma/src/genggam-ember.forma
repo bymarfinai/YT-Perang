@@ -1,0 +1,8 @@
+# genggam-ember: dibuat oleh tools/forma/kit-genggam.mjs; edit generatornya, bukan file ini.
+# Meter; titik (0,0,0) = genggaman tangan, z searah gagang, depan -y.
+badan = revolve([(0,-0.42),(0.098,-0.42),(0.102,-0.41),(0.138,-0.195),(0.131,-0.195),(0.096,-0.405),(0,-0.405)], segs=32) | mat("chrome", color=(0.7255,0.7451,0.7608), roughness=0.3, metallic=0.6)
+rusuk = torus(0.1075,0.006,segs=32) | move(0,0,-0.375) | add(torus(0.127,0.006,segs=32) | move(0,0,-0.265)) | add(torus(0.138,0.006,segs=32) | move(0,0,-0.195)) | mat("iron", color=(0.3647,0.3843,0.4), roughness=0.45, metallic=0.5)
+air = cyl(0.125,0.006,segs=32,axis=z) | move(0,0,-0.24) | mat("glass", color=(0.498,0.6902,0.7686), roughness=0.12, metallic=0)
+telinga = box(0.03,0.012,0.04) | bevel(sharp,0.003,segs=2) | move(0,-0.14,-0.2) | add(box(0.03,0.012,0.04) | bevel(sharp,0.003,segs=2) | move(0,0.14,-0.2)) | mat("iron", color=(0.3647,0.3843,0.4), roughness=0.45, metallic=0.5)
+gagang = tube([(0,-0.146,-0.2),(0,-0.1438,-0.1653),(0,-0.1372,-0.1316),(0,-0.1264,-0.1),(0,-0.1118,-0.0714),(0,-0.0938,-0.0468),(0,-0.073,-0.0268),(0,-0.0499,-0.0121),(0,-0.0254,-0.003),(0,0,0),(0,0.0254,-0.003),(0,0.0499,-0.0121),(0,0.073,-0.0268),(0,0.0938,-0.0468),(0,0.1118,-0.0714),(0,0.1264,-0.1),(0,0.1372,-0.1316),(0,0.1438,-0.1653),(0,0.146,-0.2)],r=0.0055) | mat("iron", color=(0.3647,0.3843,0.4), roughness=0.45, metallic=0.5)
+kayu = cyl(0.0145,0.09,segs=18,axis=y) | move(0,0,0) | mat("oak", color=(0.5412,0.3529,0.2), roughness=0.75, metallic=0)

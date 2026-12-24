@@ -1,0 +1,6 @@
+# genggam-tongkat-komando: dibuat oleh tools/forma/kit-genggam.mjs; edit generatornya, bukan file ini.
+# Meter; titik (0,0,0) = genggaman tangan, z searah gagang, depan -y.
+batang = revolve([(0,-0.2),(0.011,-0.2),(0.0135,0),(0.0115,0.3),(0,0.3)], segs=28) | mat("oak", color=(0.3529,0.2196,0.1255), roughness=0.75, metallic=0)
+kepala = sphere(1,segs=24) | scale(0.021,0.021,0.024) | move(0,0,-0.21) | add(cyl(0.0155,0.035,segs=24,axis=z) | move(0,0,-0.18)) | mat("brass", color=(0.7882,0.5922,0.2471), roughness=0.35, metallic=0.6)
+ujung = revolve([(0,0.27),(0.014,0.27),(0.014,0.31),(0.008,0.335),(0,0.338)], segs=28) | mat("brass", color=(0.7882,0.5922,0.2471), roughness=0.35, metallic=0.6)
+lilitan = torus(0.0138,0.0045,segs=18) | move(0,0,-0.055) | add(torus(0.0138,0.0045,segs=18) | move(0,0,-0.04)) | add(torus(0.0138,0.0045,segs=18) | move(0,0,-0.025)) | add(torus(0.0138,0.0045,segs=18) | move(0,0,-0.01)) | add(torus(0.0138,0.0045,segs=18) | move(0,0,0.005)) | add(torus(0.0138,0.0045,segs=18) | move(0,0,0.02)) | add(torus(0.0138,0.0045,segs=18) | move(0,0,0.035)) | add(torus(0.0138,0.0045,segs=18) | move(0,0,0.05)) | mat("leather", color=(0.4784,0.2902,0.1647), roughness=0.7, metallic=0)

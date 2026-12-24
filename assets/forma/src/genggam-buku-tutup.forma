@@ -1,0 +1,6 @@
+# genggam-buku-tutup: dibuat oleh tools/forma/kit-genggam.mjs; edit generatornya, bukan file ini.
+# Meter; titik (0,0,0) = genggaman tangan, z searah gagang, depan -y.
+sampul = box(0.05,0.16,0.22) | bevel(sharp,0.006,segs=2) | move(0,-0.02,0) | cut(box(0.036,0.16,0.206) | move(0,-0.03,0)) | mat("leather", color=(0.4784,0.2902,0.1647), roughness=0.7, metallic=0)
+halaman = box(0.038,0.146,0.204) | bevel(sharp,0.002,segs=2) | move(0,-0.022,0) | mat("paper", color=(0.9373,0.8902,0.7686), roughness=0.9, metallic=0)
+punggung = box(0.056,0.012,0.01) | bevel(sharp,0.003,segs=2) | move(0,0.058,-0.075) | add(box(0.056,0.012,0.01) | bevel(sharp,0.003,segs=2) | move(0,0.058,-0.04)) | add(box(0.056,0.012,0.01) | bevel(sharp,0.003,segs=2) | move(0,0.058,0.04)) | add(box(0.056,0.012,0.01) | bevel(sharp,0.003,segs=2) | move(0,0.058,0.075)) | mat("brass", color=(0.7882,0.5922,0.2471), roughness=0.35, metallic=0.6)
+sudut = box(0.054,0.02,0.02) | bevel(sharp,0.004,segs=2) | move(0,-0.092,-0.101) | add(box(0.054,0.02,0.02) | bevel(sharp,0.004,segs=2) | move(0,-0.092,0.101)) | mat("brass", color=(0.7882,0.5922,0.2471), roughness=0.35, metallic=0.6)
