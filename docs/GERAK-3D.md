@@ -52,7 +52,7 @@ const M = GL.tokoh(THREE, gltf.scene), V = YTRagamTripo.terap(THREE, M, 'pejuang
 const R = GL.rig(THREE, M, { tinggi: V.tinggi }); V.pasang(R, peta);                  // topi & kumis
 ```
 - Tokoh baru = satu entri di `RESEP`; otomatis muncul di pilihan Karakter galeri. Lalu jalankan `TOKOH=<urutan> node tools/tripo/uji-gerak.cjs <galeri>`.
-- `gemuk` paling besar sekitar .14: di .32 lengan masuk badan saat membawa senapan (114/138).
+- `gemuk` paling besar .24 (teruji: `penjaga-3`). Di dada setebal itu senapan sikap `siaga` didorong lebih ke depan (`R.dadaTebal` di `gerak-lapis.js`). Di .32 lengan masuk badan saat membawa senapan (114/138, sebelum perbaikan itu).
 - Dipakai kalau potongan bajunya masih seragam dan celana. Mantel panjang bisa meniru cara Opa (di bawah). Kebaya, anak kecil, dan proporsi lain butuh model sendiri.
 - Tanpa lambang, pangkat, atau bendera di seragam.
 

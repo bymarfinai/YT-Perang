@@ -60,7 +60,7 @@
     const R = { THREE, A, model, B, sm, rest, H, k, urut, lengan: { Left: ruas('Left'), Right: ruas('Right') }, kakiIstirahat: Math.min(...KAKI.filter(n => B[n]).map(n => rest[n].pw.y)) };
     R.jariPalsu = jariPalsu; R.dada = B.Spine2 || B.Spine1;
     R.torso = ukurTorso(R);
-    // dada tebal (di atas 21,7 cm dari sumbu badan): penghindar senapan mendorong lebih ke depan daripada ke samping, supaya lengan kanan tidak tertarik lurus menyilang dada
+    // dada tebal (di atas 21,7 cm dari sumbu badan): penghindar senapan mendorong lebih ke depan daripada ke samping, supaya lengan kanan tidak tertarik lurus menyilang dada (hanya sikap siaga: saat menembak, gagang jadi di luar jangkauan)
     R.dadaTebal = .6 * jepit((Math.max(...R.torso.pita.slice(2, 6).map(p => p.zf)) * k * 100 - 21.7) / 1.3, 0, 1);
     R.kepala = basisKepala(R);
     R.sol = titikSol(R); R.badan = titikBadan(R); R._kk = sm ? null : []; ukurKaki(R);
@@ -483,7 +483,7 @@
     return [tR, gF]; };
     // penyelesai: jangkauan kedua lengan + senapan/lengan tidak masuk badan, diulang sampai semua terpenuhi
     if (st.baku) { const b = st.baku; gagang.copy(b.p); arah.set(0, 1, 0).applyQuaternion(b.q); x.set(1, 0, 0).applyQuaternion(b.q); z.set(0, 0, 1).applyQuaternion(b.q); sn.quaternion.copy(b.q); if (sn.parent) sn.quaternion.premultiply(A.wq(sn.parent).invert()); taruh(gagang, true); const tj = pasangTangan(); sikuLuar(R); return { kilat: false, hentak: 0, kokang: -1, tujuanTangan: tj, bidik: 0 }; }
-    const rr = .042 / k, jang = s => (R.lengan[s][0] + R.lengan[s][1]) * .97, dl = R.dadaTebal; let tuju = null;
+    const rr = .042 / k, jang = s => (R.lengan[s][0] + R.lengan[s][1]) * .97, dl = R.dadaTebal * (bobot.siaga || 0) / (tot || 1); let tuju = null;
     for (let i = 0; i < 14; i++) {
       let ubah = false;
       for (const [s2, titik] of [['Left', pergelanganKiri], ['Right', () => L(0, 0, 0).addScaledVector(x.clone().multiplyScalar(-.6).addScaledVector(arah, .5).addScaledVector(z, -.6).normalize(), -m(.06))]]) {
