@@ -11,7 +11,7 @@ Dibuka saat membuat tokoh baru, atau memilih, menambah, dan memperbaiki gerak to
 | Berkas | Isi |
 |---|---|
 | `assets/tokoh/infantri-tripo.glb`, `senapan-tripo.glb` | tokoh ber-rig (nama tulang Mixamo) dan senapan |
-| `assets/forma/senapan-bolt.glb` (`tools/forma/kit-senapan.mjs`) | senapan Sculta, **belum setara Tripo** (cek 24 Des 2026: warna polos tanpa tekstur, gagang pistol patah-patah, badan logam masih tabung polos): asal = pelatuk, moncong ke depan, tuas kokang `parts.baut` (poros `ARTILERI_OPSI['senapan-bolt']`). Uji: `motion/pustaka/uji-senapan.js`. Belum dipasang ke tokoh |
+| `assets/forma/senapan-bolt.glb` (`tools/forma/kit-senapan.mjs`) | senapan Sculta kelas A (dibuat ulang 24 Des 2026: popor kayu bertekstur, baut dan tuas terpisah): asal = pelatuk, moncong ke depan, tuas kokang `parts.baut` (poros `ARTILERI_OPSI['senapan-bolt']`). Uji: `motion/pustaka/uji-senapan.js`. Belum dipasang ke tokoh |
 | `assets/gerak/rangka-tripo.json` | rangka cetakan, dibuat `tools/tripo/rangka-tripo.mjs` |
 | `assets/gerak/tripo/*.json` | 101 preset Tripo, dipadatkan |
 | `tools/tripo/preset.json` | label, kelompok, dan sikap senapan tiap preset |
@@ -88,8 +88,8 @@ P.tampil(BT.cocok(namaKlip, id, 0)); P.terap(t); GL.tabrak(R, { sisi: P.bebas })
 - Barang didorong keluar otomatis kalau menyentuh badan, rok, atau jubah. Bentuk badan diukur sekali per tokoh waktu `pasang()`.
 - Laras (`senapan-lontak`, `karabin`): isi pembungkus senapan dengan `P.laras()` dan set `R.senapan = P.ukuran`, lalu semua gerak bersenjata jalan seperti biasa.
 - `cocok(klip, id, ke)` false = gerak akrobat, kedua tangan terpakai, atau badan membungkuk rapat (duduk jongkok, murung) dengan barang besar; barang disembunyikan.
-- Barang baru: satu fungsi di `tools/forma/kit-genggam.mjs` (titik 0 = genggaman), kompilasi, potret, daftarkan di `BARANG`.
-- Lihat: `node tools/tripo/galeri-tripo.mjs --tambahan --barang`. Uji: `node tools/tripo/uji-barang.cjs <galeri>`; batasnya 1,5 cm masuk badan, 1 cm masuk tanah, 2 cm tangan meleset dari pegangan. Hasil 24 Des 2026: 890/890 (semua barang × 13 gerak); popor senapan yang mengapit lengan bawah kanan tidak dihitung.
+- Barang baru: satu fungsi di `tools/forma/kit-genggam.mjs` (titik 0 = genggaman), kompilasi, `tools/forma/tanam-tekstur.py`, potret, daftarkan di `BARANG`. Standar bentuk dan teksturnya: `tools/forma/PANDUAN-ASET.md` §3b.
+- Lihat: `node tools/tripo/galeri-tripo.mjs --tambahan --barang`. Uji: `node tools/tripo/uji-barang.cjs <galeri>`; batasnya 1,5 cm masuk badan, 1 cm masuk tanah, 2 cm tangan meleset dari pegangan. Hasil 24 Des 2026 untuk bentuk kelas A: 556/556 (88 pasangan tokoh dan barang × 13 gerak, gerak yang menyimpan barang tidak dihitung). Tiga yang sempat gagal, dua karabin dan satu kantong koin, dibetulkan bentuknya lalu diuji ulang. Bentuk lama: 890/890 dengan pilihan gerak lain; popor senapan yang mengapit lengan bawah kanan tidak dihitung.
 
 ## Opa Jenderal dari cetakan
 `engine/opa-tripo.js` (`YTOpaTripo`), dipakai lewat resep `opa` (muat berkas ini sebelum `ragam-tripo.js`). Tanpa kredit Tripo. Belum dipasang ke episode mana pun.
