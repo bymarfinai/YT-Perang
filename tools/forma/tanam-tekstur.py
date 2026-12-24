@@ -131,6 +131,7 @@ def p_cat(k):   # cat tebal; opsi dasar 'logam' | 'kayu' = yang tampak saat terk
     return w, np.clip(k.r * (.85 + .3 * nd) - .15 * m, .15, 1), (m * .6 if d == 'logam' else m * 0) + k.m * (1 - m), h
 def p_kulit(k):
     s = max(k.o.get('butir', .0022 * max(1, k.uk / .35)), 3.6 * k.tx); d1, d2, idn = sel(k.P / s, 51); gar = halus(d2 - d1, .02, .22)
+    if k.bs: m = _samar(.003, s); gar = 1 - m + m * gar; idn = .5 + (idn - .5) * m
     nd = fbm(k.P * (9 / k.uk), 4, 53); lip = fbm(np.stack([k.P[:, 0] * 14, k.P[:, 1] * 14, k.P[:, 2] * 45], 1) / k.uk, 3, 55)
     w = k.w * (.78 + .44 * nd)[:, None] * (.86 + .14 * gar)[:, None] * (.96 + .08 * idn)[:, None]
     w = campur(w, np.clip(k.w * 1.5 + .05, 0, 1), halus(lip, .62, .8) * .28)
@@ -147,7 +148,12 @@ def p_kertas(k):
 def _tenun(k, s):
     a, b = datar(k); u, v = a / s, b / s; pr = (np.floor(u) + np.floor(v)) % 2; fu, fv = (u % 1) - .5, (v % 1) - .5
     lus = np.cos(fu * math.pi) * (.65 + .35 * np.cos(fv * math.pi)); pak = np.cos(fv * math.pi) * (.65 + .35 * np.cos(fu * math.pi)); return np.where(pr > 0, lus, pak)
+def _samar(mau, s): return min(1., 1.5 * mau / s)   # pola yang terlalu halus untuk ukuran texelnya memudar, bukan membesar
 def p_kain(k):
+    if k.bs:   # aset adegan: tenunan samar + kerutan lembut
+        s = max(.003, 3.4 * k.tx); m = _samar(.003, s); t = _tenun(k, s); nd = fbm(k.P * 5.4, 4, 71); lp = fbm(k.P * 10 + k.acak * 7, 3, 72)
+        w = k.w * (.80 + .32 * nd)[:, None] * (1 - .24 * m + .30 * m * t)[:, None] * (.90 + .18 * lp)[:, None]; w, _ = usang(k, w, .35, None, .5)
+        return w, np.clip(k.r + 0 * nd, 0, 1), 0 * nd, t * .0003 * m + (lp - .5) * .006
     t = _tenun(k, max(k.o.get('benang', .0024 * max(1, k.uk / .4)), 3.4 * k.tx)); nd = fbm(k.P * (7 / k.uk), 4, 71)
     w = k.w * (.82 + .3 * nd)[:, None] * (.74 + .30 * t)[:, None]; w, _ = usang(k, w, .35, None, .5)
     return w, np.clip(k.r + 0 * nd, 0, 1), 0 * nd, t * .0003
@@ -394,8 +400,8 @@ def garap(kunci):
     M = {o.name: o.data.materials[0] for o in obs}; lukis = [o for o in obs if M[o.name].name.split('.')[0] not in UTUH]
     allP = np.concatenate([np.array([o.matrix_world @ v.co for v in o.data.vertices], F32) for o in semua]); mn, mx = allP.min(0), allP.max(0); uk = float(O.get('uk') or np.clip(np.sort(mx - mn)[1] * 1.6, .12, 40))
     jam('uv')
-    if BS and not (os.environ.get('PX') or O.get('px')):   # ukuran lembar menurut luas permukaan: sasaran 2 mm per texel (isi ruang 3,5 mm, paling besar 1536)
-        L = sum(sum(p.area for p in o.data.polygons) * float(np.prod(np.abs(o.matrix_world.to_scale()))) ** (2 / 3) for o in lukis); t1 = math.sqrt(L / .55) / (.0035 if isi else .002); px = 1024 if t1 < 1150 else 1536 if t1 < 1700 or isi else 2048
+    if BS and not (os.environ.get('PX') or O.get('px')):   # ukuran lembar menurut luas permukaan: sasaran 2 mm per texel (isi ruang 3,5 mm)
+        L = sum(sum(p.area for p in o.data.polygons) * float(np.prod(np.abs(o.matrix_world.to_scale()))) ** (2 / 3) for o in lukis); t1 = math.sqrt(L / .55) / (.0035 if isi else .002); px = 1024 if t1 < 1150 else 1536 if t1 < 1700 else 2048
     # --- UV satu lembar untuk semua bagian
     bpy.ops.object.select_all(action='DESELECT')
     for o in lukis: o.select_set(True); [o.data.uv_layers.remove(l) for l in list(o.data.uv_layers)]; o.data.uv_layers.new(name='UVMap')
@@ -434,7 +440,7 @@ def garap(kunci):
         nm = dasar(o.name); mat = M[o.name]; bs = next(n for n in mat.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'); k = K(); k.P = Pf[m][:, :3]; k.N = Nf[m][:, :3]; k.ao = aof[m]; k.dekat = dkf[m]; k.tepi = np.clip(halus(tef[m], .012, .16) * halus(k.dekat, .45, .8), 0, 1)
         c = np.array(bs.inputs['Base Color'].default_value[:3], F32); k.w = np.where(c <= .0031308, c * 12.92, 1.055 * np.maximum(c, 1e-6) ** (1 / 2.4) - .055).astype(F32); k.r = bs.inputs['Roughness'].default_value; k.m = bs.inputs['Metallic'].default_value; k.uk = uk
         k.tx = tx0; k.o = LB.get(nm, {}); vv = np.array([v.co for v in o.data.vertices], F32); k.mn, k.mx = vv.min(0), vv.max(0); k.bahan = mat.name.split('.')[0]
-        k.Pw, k.Nw, k.acak = k.P, k.N, 0.
+        k.Pw, k.Nw, k.acak, k.bs = k.P, k.N, 0., BS
         if BS:   # aset adegan: pola dalam ukuran nyata, sumbu bagian sendiri, tiap keping beda
             lo, ro, sk = o.matrix_world.decompose(); RR = np.array(ro.to_matrix(), F32); k.P = (k.Pw - np.array(lo, F32)) @ RR; k.N = k.Nw @ RR; e = np.abs(np.array(sk, F32)); k.mn, k.mx = k.mn * e, k.mx * e; k.acak = float(_nilai[(i * 37 + 5) & 4095]); k.uk = min(uk, O.get('pola_uk', 1.3))
             k.o = {**BAWAAN.get(k.bahan, {}), **next((v for q, v in BAGIAN if re.search(q, nm)), {}), **k.o}
