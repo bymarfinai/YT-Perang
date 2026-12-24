@@ -32,14 +32,14 @@
     const D = M.userData.muka, [x0, x1, y0, y1] = D.kotak, SK = 1.024, cv = document.createElement('canvas'); cv.width = cv.height = 1024;
     const g = cv.getContext('2d'), tx = new T.CanvasTexture(cv); tx.flipY = false; tx.colorSpace = T.SRGBColorSpace; tx.anisotropy = 4;
     M.material = new T.MeshStandardMaterial({ map: tx, transparent: true, depthWrite: false, roughness: .8, metalness: 0, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }); M.renderOrder = 2; M.frustumCulled = false;
-    const kulit = `rgb(${D.kulit})`, lipat = `rgb(${D.kulit.map(v => Math.round(v * .72))})`;
+    const kulit = `rgb(${D.kulit})`, lipat = `rgb(${D.kulit.map(v => Math.round(v * .72))})`, lipatB = D.lipat ? `rgb(${D.lipat})` : lipat;
 
     // alis: dua benda 3D yang menempel di permukaan dahi, bentuknya dihitung ulang saat ekspresi berubah
     const iK = M.skeleton.bones.findIndex(b => /Head$/.test(b.name)), kepala = M.skeleton.bones[iK], ikat = M.skeleton.boneInverses[iK].clone().multiply(M.bindMatrix), BR = 9;
     const Z = (x, y) => { const [lx, ly, oy] = D.langkah, X = Math.min(Math.max(x / lx, 0), D.z[0].length - 1.001), Y = Math.min(Math.max((y - oy) / ly, 0), D.z.length - 1.001), i = X | 0, j = Y | 0, u = X - i, v = Y - j; return (D.z[j][i] * (1 - u) + D.z[j][i + 1] * u) * (1 - v) + (D.z[j + 1][i] * (1 - u) + D.z[j + 1][i + 1] * u) * v; };
     const alis = D.alis.map(kol => { const n = kol.length, ge = new T.BufferGeometry(), ix = []; ge.setAttribute('position', new T.BufferAttribute(new Float32Array(n * BR * 3), 3));
       for (let i = 0; i < n - 1; i++) for (let j = 0; j < BR - 1; j++) { const a = i * BR + j, b = a + 1, c = a + BR, d = c + 1; ix.push(a, b, c, b, d, c); } ge.setIndex(ix);
-      const m = new T.Mesh(ge, new T.MeshStandardMaterial({ color: ALIS, roughness: .85, metalness: 0, side: T.DoubleSide })); m.matrixAutoUpdate = false; m.matrix.copy(ikat); m.frustumCulled = false; kepala.add(m); return { kol, ge, m }; });
+      const m = new T.Mesh(ge, new T.MeshStandardMaterial({ color: D.warnaAlis ?? ALIS, roughness: .85, metalness: 0, side: T.DoubleSide })); m.matrixAutoUpdate = false; m.matrix.copy(ikat); m.frustumCulled = false; kepala.add(m); return { kol, ge, m }; });
     const bentukAlis = p => alis.forEach(({ kol, ge }, s) => { const n = kol.length, P = ge.attributes.position, xa = kol[0][0], xb = kol[n - 1][0], ek = s ? p.ka : 0, i_ = p.bi + ek * .6, m_ = p.bm + ek, o_ = p.bo + ek * .8;
       kol.forEach(([x, ta, ba], i) => { const e = (x - xa) / (xb - xa), u = s ? e : 1 - e, q = i_ * (1 - u) * (1 - 2 * u) + m_ * 4 * u * (1 - u) + o_ * u * (2 * u - 1), ujung = Math.sqrt(Math.max(0, 1 - (2 * e - 1) ** 8));
         for (let j = 0; j < BR; j++) { const v = (1 - Math.cos(Math.PI * j / (BR - 1))) / 2, y = ta + (ba - ta) * v - q, t = Math.sqrt(Math.max(0, 1 - (2 * v - 1) ** 2)) * ujung; const X = x + (s ? -1 : 1) * Math.max(0, q) * .75 * u ** 3; P.setXYZ(i * BR + j, x0 + X / 1000 * (x1 - x0), y1 - y / 1000 * (y1 - y0), Z(X, y) + .0004 + .0025 * u ** 6 + .0085 * t); } });
@@ -47,6 +47,7 @@
 
     const mata = (p, i, lx, ly, kedip) => { const [cx, cy, R] = D.mata[i], [px, py, pr] = D.pupil[i], d = i ? -1 : 1; g.save(); g.beginPath(); g.arc(cx, cy, R, 0, 7); g.clip(); const pt = g.createRadialGradient(cx, cy - 10, R * .4, cx, cy, R); pt.addColorStop(0, '#f3f0ec'); pt.addColorStop(1, '#dcd5cf'); g.fillStyle = pt; g.fillRect(cx - R, cy - R, 2 * R, 2 * R);
       const X = px + lx * 26, Y = py + ly * 20, r = pr * p.ps; g.fillStyle = '#241c1b'; g.beginPath(); g.ellipse(X, Y, r, r * 1.04, 0, 0, 7); g.fill(); g.strokeStyle = '#4a2f22'; g.lineWidth = 9; g.beginPath(); g.ellipse(X, Y, r - 9, r * 1.04 - 9, 0, 0, 7); g.stroke();
+      if (D.iris) { g.fillStyle = D.iris; g.beginPath(); g.ellipse(X, Y, r - 9, r * 1.04 - 9, 0, 0, 7); g.fill(); g.fillStyle = '#241c1b'; g.beginPath(); g.arc(X, Y, r * .56, 0, 7); g.fill(); }
       g.fillStyle = '#fff'; g.beginPath(); g.arc(X + 15, Y - 30, 19 * p.ps, 0, 7); g.fill(); g.restore(); g.strokeStyle = TINTA; g.lineWidth = 5; g.beginPath(); g.arc(cx, cy, R, 0, 7); g.stroke();
       const tutup = Math.max(p.tutup, kedip), L = p.lid + (1 - p.lid) * tutup, m = p.miring * (1 - tutup) * d, lk = p.tutup * p.lk, kaki = R + 6;
       const garis = (yy, len, ta) => { g.moveTo(cx - kaki, yy - m + ta); g.quadraticCurveTo(cx, yy + len, cx + kaki, yy + m + ta); };
@@ -65,7 +66,7 @@
         if (p.k > .4) { g.strokeStyle = 'rgba(80,45,38,.6)'; g.lineWidth = 4; const q = (a + b) / 2; g.beginPath(); g.moveTo(xl, (sl + q) / 2); g.quadraticCurveTo(cx, q + (q - tm) * .4, xr, (sr + q) / 2); g.stroke(); g.lineWidth = 3; for (let i = -3; i <= 3; i++) { g.beginPath(); g.moveTo(cx + i * w * .25, a - 30); g.lineTo(cx + i * w * .25, b + 30); g.stroke(); } }
         g.restore(); g.strokeStyle = TINTA; g.lineWidth = 8; g.beginPath(); g.moveTo(xl, sl); atas(); bawah(b); g.closePath(); g.stroke(); }
       else { g.strokeStyle = TINTA; g.lineWidth = 11; g.beginPath(); g.moveTo(xl, sl); atas(); g.stroke(); }
-      g.strokeStyle = lipat; g.lineWidth = 6; if (buka < 90) { g.beginPath(); g.moveTo(cx - 40, b + 40); g.quadraticCurveTo(cx, b + 48, cx + 40, b + 40); g.stroke(); } };   // bayang di bawah bibir
+      g.strokeStyle = lipatB; g.lineWidth = 6; if (buka < 90) { g.beginPath(); g.moveTo(cx - 40, b + 40); g.quadraticCurveTo(cx, b + 48, cx + 40, b + 40); g.stroke(); } };   // bayang di bawah bibir
 
     let kini = { ...MUKA.neutral }, lalu = null, sidik = '';
     const pose = (t, o = {}) => { const tj = MUKA[o.expr] || MUKA.neutral, dt = lalu === null || o.langsung ? 9 : Math.min(.1, Math.max(0, t - lalu)), k = 1 - Math.exp(-dt * 11); lalu = t; for (const q in kini) kini[q] += (tj[q] - kini[q]) * k;

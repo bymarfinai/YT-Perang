@@ -11,9 +11,11 @@
 | `pindah.js` | siapa main di klub mana, dan nomornya (dicek 23 Des 2026) |
 | `tim.js` | jersey kandang 61 timnas, dan pembaca semua berkas di atas |
 | `tokoh/ronaldo.glb` | Ronaldo pahatan Tripo, ber-rig, muka bisa berubah (disetujui disimpan 24 Des 2026); `ronaldo-ekspresi.jpg` = lembar mukanya, `ronaldo-gerak-bola.jpg`, `-2.jpg`, `-3.jpg` = lembar gerak bolanya |
+| `tokoh/messi.glb` | Messi, diracik dari badan Ronaldo **tanpa Tripo** (24 Des 2026); `messi.jpg` = bentuknya, `messi-ekspresi.jpg` = lembar mukanya. **Belum disetujui user** |
 | `muka-pahat.js` | mesin ekspresi tokoh pahatan: 17 ekspresi, kedip, lirik, mulut bicara |
 | `bola.js` | bola klasik hitam-putih, gawang berjaring, dan pemutar gerak bola |
 | `gerak/ronaldo.json` | 24 gerak siap putar. **Semua disetujui user 24 Des 2026** untuk dipakai sebagai stok gerak: umpan (umpan = tahan lalu umpan, oper, terobosan, umpanJauh, umpanLambung, umpanSilang), tembak (tendangan, sundul, salto), kiper (terbang = tepis atas, terbangBawah, terbangTangkap, tepisMistar, tinju, tangkap, selamatkan), olah bola (giring, juggling, tekel), reaksi (selebrasi, kecewa, protes, kalah, tepuk). Jangan ubah tampilannya tanpa izin user |
+| `gerak/messi.json` | 16 gerak Messi. 10 gerak kaki dicerminkan karena Messi kidal; gerak kiper dan selebrasi lompat putar (ciri Ronaldo) sengaja tidak dipasang |
 | `alat/lapis-bola.js`, `adegan-bola.js`, `panggang.cjs` | pembuat gerak bola + gerbang mutunya |
 | `pratinjau-bola.cjs`, `lembar-bola.cjs` | halaman putar gerak bola, lembar kontak |
 | `alat/`, `pratinjau-tokoh.cjs`, `lembar-muka.cjs` | pembuat tokoh pahatan, halaman putar, lembar ekspresi |
@@ -37,6 +39,19 @@ F.pose(detik, { expr: 'gol', talk: 0, look: [0, 0] });        // tiap frame; daf
 ```
 
 Ronaldo diuji 24 Des 2026: 129/138 gerak lulus; 9 yang gagal semuanya gerak bersenapan. Yang belum ada: air mata; mulut bicara belum disambung ke suara. "Cemas" dan "takut" masih mirip, dan garis lingkar mata terlihat dari dekat saat terpejam. Di galeri, gerak `football_*` ikut menampilkan senapan; sembunyikan untuk pemain bola.
+
+## Tokoh racikan, tanpa Tripo (keputusan user 24 Des 2026: jangan pakai Tripo lagi)
+
+Pemain bintang berikutnya diracik dari `ronaldo.glb`: rangka, bobot, dan ukuran badan tetap, jadi mesin muka dan semua gerak langsung cocok. Contoh lengkapnya `alat/pahat/racik-messi.py`:
+
+```
+python3 bola/alat/pahat/racik-messi.py bola/tokoh/ronaldo.glb bola/tokoh/messi.glb     # numpy, scipy, Pillow, scikit-image; ±10 detik
+```
+
+- Yang diubah: warna kulit, bentuk rahang, dagu, hidung, dan kuping (`bentuk`), brewok (`brewok`: warna + tebal), rambut baru dari helai (`helai`, `busur`), alis, warna mata, dan baju. Jambul lama ditekan ke batok lalu tertutup rambut baru.
+- Rambut harus tipis di samping dan tengkuk (batas `ye` di skrip). Kalau tidak, bentuknya mekar seperti jamur dan bola bisa menyerempet.
+- Pemain kidal: `KIDAL=oper,tendangan,… node bola/alat/panggang.cjs …` (`alat/kidal.js`).
+- Gerak tetap wajib dipanggang ulang per tokoh supaya gerbang mutunya jalan dengan bentuk kepala yang baru.
 
 ## Gerak bola
 
