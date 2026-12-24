@@ -6,7 +6,7 @@
            SCENE.muat: () => Promise.all([...font..., formaSiap()])     ← wajib, supaya potret/render menunggu GLB.
    Material dipilih dari NAMA material Forma: kayu (wood/oak/oak2/door/shutter/planks/siding), plester (plaster/concrete),
    batu (stone), bata (brick), genteng (tiles/tile/shingle), kain (canvas/sack/rug/felt/rope/cardboard/books),
-   cat logam (paint/iron/zinc/olive/green/black/trim/plate/rust), logam kilap (chrome/brass), rubber, glass, skyglass.
+   cat logam (paint/iron/zinc/olive/green/black/trim/plate/rust), logam kilap (chrome/brass), rubber, glass (gelap), clearglass (bening, untuk benda berinterior), skyglass.
    Node bernama r_<id>_* jadi Group sendiri berpivot di tengahnya → g.userData.parts[id] (roda, kubah, laras, baling-baling).
    Opsi: benih, kotor (tinggi lumpur/jelaga dari tanah, meter; 0 = mati), halus (sudut lipat normal, derajat; kit-militer 14, taksi 38;
    terlalu besar → bayangan bergerigi di lipatan tajam),
@@ -94,6 +94,7 @@ function formaDandani(root, o = {}) { const rnd = rng(o.benih ?? 1), grup = new 
   const buat = (gr, kunci) => { if (MC.has(kunci)) return MC.get(kunci); let m; const w = o.warna?.[gr.nama], col = w ? C(w) : gr.mat.color.clone();
     if (gr.nama === 'paint' && o.cat) col.copy(C(o.cat));
     if (gr.nama === 'skyglass') m = new THREE.MeshStandardMaterial({color: col, emissive: col.clone(), emissiveIntensity: o.lampu ?? .12, roughness: .2});   // lampu: siang redup, malam naikkan (o.lampu)
+    else if (gr.nama === 'clearglass') m = new THREE.MeshStandardMaterial({color: col, roughness: .08, metalness: 0, transparent: true, opacity: o.bening ?? .2, depthWrite: false, side: THREE.DoubleSide, envMap: env, envMapIntensity: .5});   // kaca bening: isi ruang & sopir kelihatan
     else if (gr.nama === 'glass') { const n = kunci.match(/\|n(\d)$/); m = new THREE.MeshStandardMaterial({color: C('#1d2630'), roughness: .12, metalness: env ? .6 : .3, envMap: env, envMapIntensity: .45,
       emissive: C(n ? FORMA_NYALA[+n[1]] : '#000000'), emissiveIntensity: 0}); if (n) U.nyalaMat.push(m); }
     else if (gr.nama === 'chrome' || gr.nama === 'brass') m = new THREE.MeshStandardMaterial({color: col, roughness: .28, metalness: env ? .9 : .45, envMap: env, envMapIntensity: 1, vertexColors: true});
@@ -103,7 +104,7 @@ function formaDandani(root, o = {}) { const rnd = rng(o.benih ?? 1), grup = new 
       metalness: Math.min(gr.mat.metalness ?? 0, env ? 1 : .2), envMap: env, envMapIntensity: .2, vertexColors: true});
     if (typeof kabutkan === 'function') kabutkan(m); MC.set(kunci, m); return m; };
   const taruh = (induk, gr, kunci, geser) => { const g = formaGabung(gr.daftar); if (geser) g.translate(-geser.x, -geser.y, -geser.z); g.computeBoundingSphere();
-    const x = new THREE.Mesh(g, buat(gr, kunci)); x.castShadow = x.receiveShadow = gr.nama !== 'skyglass'; x.name = gr.nama; induk.add(x); };
+    const x = new THREE.Mesh(g, buat(gr, kunci)); x.castShadow = x.receiveShadow = gr.nama !== 'skyglass' && gr.nama !== 'clearglass'; x.name = gr.nama; induk.add(x); };
   grup.forEach((gr, k) => taruh(root, gr, k));
   bagian.forEach((G, id) => { const bb = new THREE.Box3(); G.forEach(gr => gr.daftar.forEach(g => { g.computeBoundingBox(); bb.union(g.boundingBox); }));
     const c = o.poros?.[id] ? V3(...o.poros[id]) : bb.getCenter(V3()), pg = new THREE.Group(); pg.name = 'r_' + id; pg.position.copy(c); G.forEach((gr, k) => taruh(pg, gr, k, c)); root.add(pg); U.parts[id] = pg; });
