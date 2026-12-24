@@ -1,36 +1,38 @@
 // Halaman "Gudang aset perang": semua benda di stok-perang.mjs bisa diputar di browser dengan material asli seri (motion/kit/forma.js).
 // Pakai: node tools/forma/gudang-aset.mjs [--orang data-tentara.json] [--foto-saja kunci,kunci] [--out dist/gudang-aset]
 //   → folder berisi index.html, paket-*.bin (glb per kelompok), foto.json (potret tiap benda dibuat dari halaman itu sendiri). Benda yang belum ada glb-nya dilewati.
-//   --stok alutsista [--kit kit-alut-jet,kit-alut-heli] [--judul 'Alutsista udara']: isi dari stok-alutsista.mjs, bisa dipilih per kit; ada kolom cari.
+//   --stok alutsista [--kit kit-alut-jet,kit-alut-heli] [--judul 'Alutsista udara']: isi dari stok-alutsista.mjs, bisa dipilih per kit (berkas lanjutan -2, -3 … ikut); ada kolom cari.
 //   --orang, --duduk: tentara beku berdiri dan duduk, pembanding ukuran (tools/tripo/beku-tentara.cjs).
 import fs from 'node:fs';
 import path from 'node:path';
 import http from 'node:http';
+import { gzipSync } from 'node:zlib';
 import { createRequire } from 'node:module';
 import { STOK as STOK_PERANG } from './stok-perang.mjs';
-import { STOK as STOK_ALUT, ASAL } from './stok-alutsista.mjs';
+import { STOK as STOK_ALUT, ASAL, gayaBulat } from './stok-alutsista.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '../..');
 const opsi = (n, d) => { const i = process.argv.indexOf('--' + n); return i > 0 ? process.argv[i + 1] : d; };
 const ALUT = opsi('stok', 'perang') === 'alutsista', KIT = opsi('kit', null)?.split(','), JUDUL = opsi('judul', 'Gudang aset perang');
-const STOK = ALUT ? STOK_ALUT.filter(s => !KIT || KIT.includes(ASAL[s.kunci].replace('.mjs', ''))) : STOK_PERANG;
+const STOK = ALUT ? STOK_ALUT.filter(s => !KIT || KIT.includes(ASAL[s.kunci].replace(/(-\d+)?\.mjs$/, ''))) : STOK_PERANG;
 const OUT = path.resolve(ROOT, opsi('out', 'dist/gudang-aset'));
 const ORANG = opsi('orang', null), DUDUK = opsi('duduk', null);
 const HANYA = opsi('foto-saja', null)?.split(',');
 const ada = STOK.filter(s => fs.existsSync(path.join(ROOT, 'assets/forma', s.kunci + '.glb')));
+if (ALUT) for (const s of ada) if (s.titik.duduk) s.titik = { ...s.titik, duduk: s.titik.duduk.map(d => [...d.slice(0, 5), gayaBulat(d[5])]) };
 const lewat = STOK.filter(s => !ada.includes(s));
 if (lewat.length) console.log('belum ada glb:', lewat.map(s => s.kunci).join(' '));
 
 const CEK = path.join(OUT, ALUT ? '../gudang-cek-alut' : '../gudang-cek');   // potret depan & belakang untuk diperiksa, tidak ikut halaman
 for (const d of [OUT, CEK]) fs.mkdirSync(d, { recursive: true });
-// glb digabung dalam paket ≤ 8 MB per kelompok; tiap benda mencatat [paket, awal, panjang]
+// glb dipampatkan (gzip) lalu digabung dalam paket ≤ 8 MB per kelompok; tiap benda mencatat [paket, awal, panjang]
 const MAKS = 8e6;
 function kemas(awalan, daftar, kunciDari, catat) {
   let n = 0, awal = 0, isi = [];
   const tutup = () => { if (isi.length) fs.writeFileSync(path.join(OUT, `${awalan}-${n++}.bin`), Buffer.concat(isi)); awal = 0; isi = []; };
   for (const k of new Set(daftar.map(s => s.kelompok))) {
     for (const s of daftar.filter(s => s.kelompok === k)) {
-      const b = fs.readFileSync(path.join(ROOT, 'assets/forma', kunciDari(s) + '.glb'));
+      const b = gzipSync(fs.readFileSync(path.join(ROOT, 'assets/forma', kunciDari(s) + '.glb')), { level: 9 });
       if (awal && awal + b.length > MAKS) tutup();
       s[catat] = [`${awalan}-${n}.bin`, awal, b.length]; awal += b.length; isi.push(b);
     }
@@ -45,7 +47,11 @@ fs.copyFileSync(path.join(ROOT, 'engine/three-gltf.iife.min.js'), path.join(OUT,
 const kit = fs.readFileSync(path.join(ROOT, 'motion/kit/forma.js'), 'utf8');
 fs.writeFileSync(path.join(OUT, 'forma.js'), kit.slice(0, kit.indexOf('/* ============ [kit] HIAS FORMA')) + fs.readFileSync(path.join(ROOT, 'motion/kit/medan.js'), 'utf8'));
 if (ORANG) fs.copyFileSync(path.resolve(ROOT, ORANG), path.join(OUT, 'orang.json'));
-if (DUDUK) fs.copyFileSync(path.resolve(ROOT, DUDUK), path.join(OUT, 'duduk.json'));
+if (DUDUK) {   // hanya gaya duduk yang dipakai benda di halaman ini
+  const d = JSON.parse(fs.readFileSync(path.resolve(ROOT, DUDUK), 'utf8')), pakai = new Set(['kursi', ...ada.flatMap(s => s.titik.duduk || []).map(d => typeof d[5] === 'string' ? d[5] : JSON.stringify(d[5]))]);
+  const kurang = [...pakai].filter(k => k && !d.pose[k]); if (kurang.length) console.log('gaya duduk belum dibekukan:', kurang.join(' '));
+  for (const k in d.pose) if (!pakai.has(k)) delete d.pose[k]; fs.writeFileSync(path.join(OUT, 'duduk.json'), JSON.stringify(d));
+}
 fs.writeFileSync(path.join(OUT, 'stok.json'), '[\n' + ada.map(s => JSON.stringify(s)).join(',\n') + '\n]\n');
 
 fs.writeFileSync(path.join(OUT, 'index.html'), `<!DOCTYPE html>
@@ -109,11 +115,13 @@ async function muatOrang() { try { const g = await bekukan('orang.json'), bb = n
     awakPola = g.clone(); awakPola.remove(awakPola.children[awakPola.children.length - 1]); awakPola.children.forEach(x => x.position.set(0, -.011, 0));   // berdiri di dalam: tanpa senapan
     duduk = await bekuDuduk('duduk.json'); for (const k in duduk) { duduk[k].children.forEach(x => x.position.y = -.011 - .42 / s); duduk[k].scale.setScalar(s); } } catch (e) { if (!orang) $('orang').hidden = true; } }
 
+// kotak batas dari titik sebenarnya: pesawat yang parkir miring tidak terukur kebesaran
+function kotakPas(a) { const bb = new THREE.Box3(), v = V3(); a.updateMatrixWorld(true); a.traverse(m => { if (!m.isMesh) return; const P = m.geometry.attributes.position, M = new THREE.Matrix4(); if (m.isInstancedMesh) { m.geometry.computeBoundingBox(); const k = new THREE.Box3(); for (let j = 0; j < m.count; j++) { m.getMatrixAt(j, M); bb.union(k.copy(m.geometry.boundingBox).applyMatrix4(M.premultiply(m.matrixWorld))); } return; } for (let i = 0; i < P.count; i++) bb.expandByPoint(v.fromBufferAttribute(P, i).applyMatrix4(m.matrixWorld)); }); return bb; }
 function taruhOrang(s, bb) { if (!orang) return; orang.visible = $('orang').getAttribute('aria-pressed') === 'true';
   if (s.orang) { const [x, z, y = 1.4, ry = 0] = s.orang, k = new THREE.Raycaster(V3(x, y, z), V3(0, -1, 0)).intersectObject(aktor, true)[0]; orang.position.set(x, k ? k.point.y : 0, z); orang.rotation.y = ry; }
   else { orang.position.set(bb.min.x - .65, 0, Math.min(bb.max.z, (bb.min.z + bb.max.z) / 2 + 1)); orang.rotation.y = -.35; } }
 
-async function ambil([n, awal, pj]) { tersimpan[n] = tersimpan[n] || fetch(n).then(r => { if (!r.ok) throw Error(r.status); return r.arrayBuffer(); }); const b = (await tersimpan[n].catch(e => { delete tersimpan[n]; throw e; })).slice(awal, awal + pj); return new Promise((ok, gagal) => new THREE.GLTFLoader().parse(b, '', ok, gagal)); }
+async function ambil([n, awal, pj]) { tersimpan[n] = tersimpan[n] || fetch(n).then(r => { if (!r.ok) throw Error(r.status); return r.arrayBuffer(); }); const b = (await tersimpan[n].catch(e => { delete tersimpan[n]; throw e; })).slice(awal, awal + pj), glb = await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); return new Promise((ok, gagal) => new THREE.GLTFLoader().parse(glb, '', ok, gagal)); }
 // bagian dalam: kulit dibuka, awak ditaruh di titik duduk/berdiri; masuk = kamera di dalam ruang
 let terbuka = false, dimana = -1, awak = null, lihat = { az: 0, el: 0 };
 function pasangAwak(s) { awak = new THREE.Group(); const T = s.titik || {}; for (const [L, pola] of [[T.duduk, duduk], [T.berdiri, awakPola]]) if (L && pola) for (const [x, y, z, ry = 0, , gaya] of L) { if (L === T.duduk && (T.berdiri || []).some(b => Math.hypot(b[0] - x, b[2] - z) < .45 && Math.abs(b[1] - y) < 1.2)) continue; const o = (L === T.duduk ? (duduk[typeof gaya === 'string' ? gaya : gaya ? JSON.stringify(gaya) : 'kursi'] || duduk[JSON.stringify(gaya)] || duduk.kursi) : pola).clone(); o.position.set(x, y, z); o.rotation.y = ry; awak.add(o); } if (awakPola) for (const [x, y, z, ry = 0] of T.rebah || []) { const w = new THREE.Group(), o = awakPola.clone(); o.rotation.x = -Math.PI / 2; o.position.set(0, .22, .87); w.add(o); w.position.set(x, y, z); w.rotation.y = ry; awak.add(w); } aktor.add(awak); awak.visible = false; }
@@ -123,7 +131,7 @@ async function buka(k) { const s = STOK.find(x => x.kunci === k); if (!s) return
   try { if (!GLB[k]) GLB[k] = await ambil(s.paket); if (s.isi && !GLB[s.isi]) GLB[s.isi] = await ambil(s.paketIsi); } catch (e) { $('muat').textContent = 'Gagal memuat. Coba klik lagi.'; return; }
   if (g !== giliran) return; const a = formaAktor(k, { halus: s.halus, kotor: s.kotor, poros: s.poros, anak: s.anak, isi: s.isi, jalan: true }); await Promise.all(FORMA_ANTRE.splice(0)); if (g !== giliran) return;
   if (aktor) { S.remove(aktor); aktor.traverse(o => o.isMesh && o.geometry.dispose()); } aktor = a; S.add(a); if (s.sikap) { const [q, y, z] = s.sikap, c = Math.cos(q), n = Math.sin(q); a.rotation.x = q; a.position.set(0, y - y * c + z * n, z - y * n - z * c); } a.updateMatrixWorld(true); const huni = (s.titik.duduk || []).length + (s.titik.berdiri || []).length > 0, ada = !!(s.isi || s.buka.length || huni); $('dalam').hidden = !ada; $('dalam').textContent = s.buka.length ? 'Buka bagian dalam' : huni ? 'Isi dengan awak' : 'Buka bagian dalam'; if (!s.buka.length && !huni) $('dalam').hidden = true; $('masuk').hidden = !(s.titik.kamera || []).length;
-  const bb = new THREE.Box3().setFromObject(a), u = bb.getSize(V3()); pusat = bb.getCenter(V3()); rad = Math.max(1.1, u.length() / 2); taruhOrang(s, bb); if (!s.orang) { bb.expandByPoint(V3(bb.min.x - 1, 1.75, pusat.z)); pusat = bb.getCenter(V3()); rad = Math.max(1.1, bb.getSize(V3()).length() / 2); }
+  const bb = kotakPas(a), u = bb.getSize(V3()); pusat = bb.getCenter(V3()); rad = Math.max(1.1, u.length() / 2); taruhOrang(s, bb); if (!s.orang) { bb.expandByPoint(V3(bb.min.x - 1, 1.75, pusat.z)); pusat = bb.getCenter(V3()); rad = Math.max(1.1, bb.getSize(V3()).length() / 2); }
   $('nama').textContent = s.nama; const m = x => x.toFixed(x < 10 ? 1 : 0).replace('.', ','); $('ukuran').textContent = 'Lebar ' + m(u.x) + ' m, panjang ' + m(u.z) + ' m, tinggi ' + m(u.y) + ' m' + (s.acuan ? '. Bentuk mengikuti ' + s.acuan : ''); $('lambung').hidden = !s.draf; $('gerak').disabled = !Object.keys(s.gerak).length; if ($('gerak').disabled) { jalan = false; $('gerak').setAttribute('aria-pressed', false); }
   pasangAwak(s); dimana = -1; aturDalam(terbuka && ada); az = -.62; el = .3; zum = 1; t0 = performance.now(); cahaya($('senja').getAttribute('aria-pressed') === 'true'); $('muat').textContent = ''; window.__siap = k; }
 

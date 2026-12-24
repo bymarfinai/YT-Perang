@@ -473,9 +473,9 @@ export const konsolKemudi = ({ w = 1.4, t = .95, setir = [0], tuas = [.42], laya
 export const LAMPU_LAYAR = CAT('#3f7f78', .35), MERAH_TUAS = CAT('#b23b2e', .5);
 Object.assign(Kapal.prototype, {
   /** kabin berongga dengan kaca BENING: y0..y1 (meter), lebar w, lantai z, tinggi h, ambang = tinggi bawah kaca; miring [depan, belakang, sisi]; pintu 'belakang' */
-  kabin(nama, y0, y1, w, z, h, { ambang = .95, miring = [.3, .1, .08], bahan = this.warna.atas, atap = bahan, tiang = .9, pintu = .8, x = 0, sirip = .1, t = .06, r = .035, kaca = BENING, sisiKaca = true, r2 = .04 } = {}) {
+  kabin(nama, y0, y1, w, z, h, { ambang = .95, miring = [.3, .1, .08], bahan = this.warna.atas, atap = bahan, tiang = .9, pintu = .8, x = 0, sirip = .1, t = .06, r = .035, kaca = BENING, sisiKaca = true, r2 = .04, potong = '' } = {}) {
     const q = (k, d = 0) => { const a = w / 2 - miring[2] * k - d, b = y0 + miring[0] * k + d, c = y1 - miring[1] * k - d; return [[x - a, b], [x + a, b], [x + a, c], [x - a, c]]; }, ka = ambang / h, za = z + ambang, zt = z + h;
-    const pt = pintu ? ` | cut(${kotak(pintu, 1, h - .12, x, y1 - .1, z + (h - .12) / 2 + .02)})` : '';
+    const pt = (pintu ? ` | cut(${kotak(pintu, 1, h - .12, x, y1 - .1, z + (h - .12) / 2 + .02)})` : '') + (potong ? ` | cut(${potong})` : '');
     this.add(nama + '_dinding', `${loftZ([[z, q(0)], [za, q(ka)]])} | cut(${loftZ([[z - .1, q(0, t)], [za + .1, q(ka, t)]])})${pt}`, bahan);
     this.add(nama + '_kaca', `${loftZ([[za - .02, q(ka, .02)], [zt, q(1, .02)]])} | cut(${loftZ([[za - .1, q(ka, .035)], [zt + .1, q(1, .035)]])})${pt}`, kaca);
     const A0 = q(ka, .015), A1 = q(1, .015), ruas = []; for (let i = 0; i < 4; i++) { const j = (i + 1) % 4, l = Math.hypot(A0[j][0] - A0[i][0], A0[j][1] - A0[i][1]), n = Math.max(1, Math.round(l / tiang)); for (let k = 0; k < n; k++) { const m = k / n, L = (a, b) => [a[0] + (b[0] - a[0]) * m, a[1] + (b[1] - a[1]) * m], p = L(A0[i], A0[j]), o = L(A1[i], A1[j]); if (i === 2 && pintu && Math.abs(p[0] - x) < pintu / 2 && k) continue; ruas.push(pipa([[p[0], p[1], za - .02], [o[0], o[1], zt]], r)); } }

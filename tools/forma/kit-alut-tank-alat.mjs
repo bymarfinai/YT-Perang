@@ -138,10 +138,10 @@ function bentukGigi(R, W, { gigi = 13, cat, baja = BESI }) {
  *  rol = [[y, z], …] rol atas (kosong = rantai menumpang roda); seling = geser x roda selang-seling (roda bertumpuk); bb = setengah lebar lambung bawah (pangkal lengan) */
 export function kaki(K, o) {
   const { x, w, R, lebar = w * .62, t = .05, roda, gigi, pemalas, rol = [], rr = .1, gaya = 'cekung', ban = .14, dobel = true, n = 6, pola = 'karet', pitch = .155, kendur = .035,
-    cat = K.W.a, karet = KARET, lengan = 'ayun', seling = 0, bb = x - w * .62, gigiN = 13, idler = {}, sisi = DUA, naik = 0, arah = 1, awal = '', baut = 8, jalanAtas = 0 } = o;
+    cat = K.W.a, karet = KARET, lengan = 'ayun', seling = 0, bb = x - w * .62, gigiN = 13, idler = {}, sisi = DUA, naik = 0, arah = 1, awal = '', baut = 8, jalanAtas = 0, bantu = [] } = o; // bantu = [[y, z, R]]: lingkar tambahan yang ikut dililit rantai (roda ujung ketiga pada buldoser)
   const h = t / 2, zj = R + t + .02 + naik;
   if (!K.kering) sisi.forEach(([s, sd]) => {
-    const titik = bagiLintasan(lintasanRantai([[gigi[0], gigi[1], gigi[2]], [pemalas[0], pemalas[1], pemalas[2] + h], ...roda.map(y => [y, zj, R + h + .005])], kendur,
+    const titik = bagiLintasan(lintasanRantai([[gigi[0], gigi[1], gigi[2]], [pemalas[0], pemalas[1], pemalas[2] + h], ...roda.map(y => [y, zj, R + h + .005]), ...bantu.map(([y, z, r]) => [y, z, r + h])], kendur,
       rol.length ? rol.map(([y, z]) => [y, z, rr + h]) : jalanAtas ? [] : roda.map(y => [y, zj, R + h])), pitch);
     sepatuTank(pola, w, pitch, t).forEach(([b, m], i) => K.ulang(`rantai${awal}${sd}_${i}`, b, titik.map(q => [s * x, q.y, q.z]), m === 'karet' ? KARET : BESI, titik.map(q => [q.sudut, 0, 0])));
   });

@@ -37,7 +37,7 @@ export function ujungKaca(K, B, id, { depan = false, L = .7, gemuk = 1, bingkai 
   K.add(`${id}_kaca`, cangkang(G.st, .014, { buka: [!depan, depan], n: 1, seg: 20 }), BENING);
   K.add(`${id}_dasar`, badan([[y + k * .012 - .008, a * .93, ta * .93 * atas, tb * .93, zc, ea, eb], [y + k * .012 + .008, a * .93, ta * .93 * atas, tb * .93, zc, ea, eb]], { n: 1, seg: 22 }), HITAM);
   const Y = d => y + k * d;
-  [.01, ...deret(.3, .75, bingkai).map(u => u * L)].forEach(d => K.add(`${id}_gelung`, pipaH(deret(0, 360, 19).map(g => G.titik(Y(d), g, .002)), .016, 4), warna));
+  [.01, ...deret(.3, .75, bingkai).map(u => u * L), L * .95].forEach(d => K.add(`${id}_gelung`, pipaH(deret(0, 360, 19).map(g => G.titik(Y(d), g, .002)), .016, 4), warna));
   rel.forEach(g => K.add(`${id}_rel`, pipaH(deret(0, L * .95, 5).map(d => G.titik(Y(d), g, .002)), .014, 4), warna));
   if (tutup) K.add(`${id}_tutup`, `${badan(G.potong(G.st[0][0] + .01, G.st.at(-1)[0] - .01, .008), { n: 1, seg: 22 })} | cut(${kotak(4, L * 4, 4, 0, y, zc + ta * tutup - 2)})`, warna);
   const arah = depan ? 0 : 180, X = laras === 2 ? [-jarak, jarak] : [0], id2 = titik ?? id;
@@ -58,7 +58,7 @@ const kipasKe = (K, xs, f) => xs.sort((a, b) => a - b).forEach((x, i) => f(x, 'b
 /* ---------- PENGEBOM BENTENG 1943 ---------- B-17G. P 22,66 × L 31,62 × T 5,82. Ciri: sirip ekor raksasa yang memanjang di punggung, empat mesin bundar, sayap rendah lebar, senapan di mana-mana: dagu, punggung, bola perut, pinggang, ekor. Hijau zaitun, perut abu. */
 export const BENTENG = { Z: 2.78, st: Z => [[-6.95, .1, .1, .1, Z - .02], [-6.82, .42, .42, .4, Z - .02], [-6.35, .72, .74, .7, Z - .02], [-5.6, .92, .96, .92, Z], [-4.3, 1.08, 1.12, 1.1, Z], [-2.6, 1.16, 1.24, 1.2, Z], [1, 1.16, 1.24, 1.2, Z], [4, 1.08, 1.16, 1.1, Z + .02], [7, .86, .95, .88, Z + .1], [10.5, .56, .68, .6, Z + .26], [13.4, .38, .5, .44, Z + .42], [15.1, .33, .42, .36, Z + .5]] };
 /** badan + semua bukaan (dipakai kulit luar DAN pelapis dalam di kit-alut-baling-5): jendela hidung, radio, pinggang */
-export const PINGGANG = { y: 5.6, d: 14, uk: [.85, .5], geser: .35 };
+export const PINGGANG = { y: 5.1, d: 14, uk: [.85, .5], geser: .35 };
 export function bentengLuar(K) {
   const { Z } = BENTENG, A = CAT('#565c41', .8), P = CAT('#8c9291', .75), B = new Bentuk(BENTENG.st(Z), { seg: 26 });
   K.lubang ||= []; jendelaTembus(K, B, [-5.45], 18, .5, .3, { bingkai: A }); jendelaTembus(K, B, [1.75, 2.35], 32, .32, .3, { bingkai: A, buka: true });
@@ -75,7 +75,7 @@ buat('pengebom-benteng-43', { nama: 'Pengebom benteng empat mesin 1943', kelompo
   kubahBadan(K, B, 'kubahdagu', -5.75, .44, { bawah: true, tinggi: .42, L: .95, bahan: P, benam: .1, tutup: 1 });
   pinggang(K, B, PINGGANG.y, PINGGANG.d, PINGGANG.uk, { bingkai: A, geser: PINGGANG.geser, tembus: true, buka: true });
   kulitBadan(K, 'badan', B, { bahan: A, bawah: { bahan: P, k: .45 }, buka: { y0: -4.6, y1: 8.4, x: -.02, z: Z - .1 }, panel: [-4.8, -2.9, -1.6, 1.2, 2.6, 4.6, 7.2, 9.0, 11.0, 12.8], garis: [[50, -2.8, 13], [-22, -5, 13]] });
-  { const dl = badan(B.potong(-4.7, 8.58, -.045), { n: 1, seg: 26 }); K.add('geladak', `${kotak(2.2, 3.12, .05, 0, -3.14, Z - .147)} | intersect(${dl})`, DALAM.hijau); K.add('lantai', `${kotak(2.4, 7.4, .05, 0, 4.88, Z - .795)} | cut(${silinder(.485, .3, 0, 3.55, Z - .8, 'z', 22)}) | intersect(${dl})`, DALAM.kayu); }
+  { const dl = badan(B.potong(-4.7, 8.58, -.045), { n: 1, seg: 26 }); K.add('geladak', `${kotak(2.2, 3.12, .05, 0, -3.14, Z - .147)} | intersect(${dl})`, DALAM.hijau); K.add('lantai', `${kotak(2.4, 7.4, .05, 0, 4.88, Z - .835)} | cut(${silinder(.485, .3, 0, 3.55, Z - .8, 'z', 22)}) | intersect(${dl})`, DALAM.kayu); }
   kanopi(K, B, { st: [[-4.55, .62, Z + 1.16, 2.8], [-4.1, .8, Z + 1.55, 3], [-3.4, .82, Z + 1.68, 2.8], [-2.85, .7, Z + 1.55, 2.5], [-2.5, .4, Z + 1.24]], bingkai: [-4.12, -3.75, -3.3, -2.9], rel: [90, 60, 32], warna: A });
   ujungKaca(K, B, 'mgekor', { L: .62, warna: A, laras: 2, jarak: .1, tutup: .35 });
   K.add('r_bukaa_pintu_awak', tempel(B, 7.6, 172, [.72, .85, .02], { tanam: .75 }), CAT('#4b5038', .8));
@@ -91,13 +91,13 @@ buat('pengebom-benteng-43', { nama: 'Pengebom benteng empat mesin 1943', kelompo
   kipasKe(K, [-6.7, -3.2, 3.2, 6.7], (x, id) => { const a = Math.abs(x) > 5; kipas(K, id, x, (a ? -4.35 : -5.1) - .2, zN(Math.abs(x)), 1.77, 3, { lebar: .32, spinner: [.17, .32] }); });
   DUA.forEach(([s, n]) => { kakiUtama(K, 'f' + n, { x: s * 3.2, y: -2.35, R: .71, W: .42, ya: -2.0, za: zN(3.2) - .4, sisi: s, r: .085 }); K.add('sumur_' + n, kotak(.7, 1.5, .1, s * 3.2, -1.2, zN(3.2) - .62), HITAM); });
   stabilo(K, runcing(.1, 3.4, 10.4, 6.55, 1.75, 11.9, { z: Z + .5, dih: 0, t0: .11, t1: .08, m: 0, r: .6 }), { atas: A, bawah: P, elev: [.55, 6.0, [13.0, 13.0]] });
-  siripTegak(K, 'sirip', [[Z + .5, 13.6, 1.0], [Z + .85, 5.6, 9.0], [Z + 1.15, 7.6, 7.0], [Z + 1.65, 9.2, 5.35], [Z + 2.8, 10.55, 3.9], [Z + 4.0, 11.5, 2.75], [Z + 4.5, 12.05, 2.0], [Z + 4.68, 12.6, 1.1]], { bahan: A, kemudi: { z0: Z + .62, z1: Z + 4.55, u: [13.25, 13.15] } });
+  siripTegak(K, 'sirip', [[Z + .5, 13.6, 1.0], [Z + 1.02, 5.6, 9.0], [Z + 1.15, 7.6, 7.0], [Z + 1.65, 9.2, 5.35], [Z + 2.8, 10.55, 3.9], [Z + 4.0, 11.5, 2.75], [Z + 4.5, 12.05, 2.0], [Z + 4.68, 12.6, 1.1]], { bahan: A, kemudi: { z0: Z + .62, z1: Z + 4.55, u: [13.25, 13.15] } });
   rodaEkor(K, 0, 9.6, Z - .28, .33, .2, { zR: 1.75 });
   lampuSayap(K, 15.4, .5, Z + .66); pitot(K, 0, -6.2, Z - .7, .4);
   antenaKawat(K, [0, .2, Z + 1.22], [0, 12.2, Z + 4.52], .5);
   // awak yang berdiri/duduk di ruang dalam (isi: kit-alut-baling-5)
-  K.titik.duduk.push([.42, Z - .33, -2.42, 0, 'operator radio']);
-  K.titik.berdiri = [[0, Z - .12, 2.25, 0, 'penembak punggung'], [.15, Z - .77, -5.95, Math.PI / 2, 'penembak pinggang kiri'], [-.15, Z - .77, -5.25, -Math.PI / 2, 'penembak pinggang kanan']];
+  K.titik.duduk.push([.42, Z - .37, -2.42, 0, 'operator radio']);
+  K.titik.berdiri = [[0, Z - .12, 2.25, 0, 'penembak punggung'], [.08, Z - .81, -5.45, Math.PI / 2, 'penembak pinggang kiri'], [-.08, Z - .81, -4.75, -Math.PI / 2, 'penembak pinggang kanan']];
   K.titik.kamera = [[-.2, Z + .5, -7.95, .12, Z - .15, -4.0], [-.45, Z + .55, -2.95, .55, Z - .1, -1.3], [0, Z + .95, 1.9, 0, Z + .55, 5.2]];
 });
 

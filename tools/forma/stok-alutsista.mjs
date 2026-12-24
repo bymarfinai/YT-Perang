@@ -15,3 +15,7 @@ for (const k of fs.readdirSync(DIR).filter(n => /^kit-alut-.*\.mjs$/.test(n)).so
 }
 const ada = k => fs.existsSync(new URL(`../../assets/forma/${k}.glb`, import.meta.url));
 export const STOK = Object.entries(DATA).map(([kunci, d]) => ({ kunci, halus: 24, kotor: .5, poros: {}, anak: {}, gerak: {}, titik: {}, buka: [], ...d, isi: d.isi ?? (ada(kunci + '-dalam') ? kunci + '-dalam' : undefined) }));
+
+// gaya duduk dibulatkan (jok ke lantai per 6 cm, kaki ke depan per 10 cm) supaya halaman galeri cukup memakai ±27 pose beku; adegan tetap memakai angka aslinya
+const bulat = (v, q) => +(Math.round(v / q) * q).toFixed(2);
+export const gayaBulat = g => !g || typeof g === 'string' ? g : { lantai: bulat(g.lantai ?? .42, .06), maju: bulat(g.maju ?? .4, .1) };

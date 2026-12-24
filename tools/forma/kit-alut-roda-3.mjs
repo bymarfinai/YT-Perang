@@ -138,7 +138,7 @@ function kabinReo(K, C, C2) {
 const sasisReo = (K, C2) => { sasis(K, { yd: -3.15, yb: 3.1, z: .86, ys: [-2.36, 1.32, 2.5], R: .52, X: .98, Wd: .24, cat: C2, ganda: [1, 2] }); tangkiBbm(K, 'tangki_bbm', 1, .82, .16, .78, .9, .22, C2); peti(K, 'peti_l', -.84, .2, .8, .32, .8, .4, C2); };
 aset('truk-angkut-50', { nama: 'Truk angkut dua setengah ton', kelompok: LAMA, acuan: 'M35 (Reo)', tahun: 1950, ukuran: [2.44, 6.71, 2.95] }, K => {
   const C = W.zaitun, C2 = W.zaitun2; sasisReo(K, C2); kabinReo(K, C, C2); bakTruk(K, { y0: -.12, y1: 3.36, x: 1.18, z: 1.28, h: .56, cat: C }); bangkuBak(K, { y0: -.06, y1: 3.3, x: 1.16, z: 1.3, n: 6 }); tenda(K, { w: 2.36, y0: -.12, y1: 3.36, z0: 1.84, z1: 2.95, lengkungan: .24 });
-  DUA.forEach(([s, sd]) => K.add(`pagar_${sd}`, gabung([0, .16].map(d => kotak(.03, 3.4, .1, s * 1.17, 1.62, 1.94 + d, .006))), KAYU)); DUA.forEach(([s, sd]) => K.add(`lidah_${sd}`, kotak(.5, .02, .5, s * .86, 3.2, .72), KARET)); lampuPojok(K, .96, 3.34, 1.1);
+  DUA.forEach(([s, sd]) => K.add(`pagar_${sd}`, gabung([0, .16].map(d => kotak(.03, 3.4, .1, s * 1.135, 1.62, 1.94 + d, .006))), KAYU)); DUA.forEach(([s, sd]) => K.add(`lidah_${sd}`, kotak(.5, .02, .5, s * .86, 3.2, .72), KARET)); lampuPojok(K, .96, 3.34, 1.1);
 });
 // Ciri: kap panjang bersegi dengan spatbor menyambung tinggi, kabin kotak kecil, ban serep di belakang kabin, enam roda tunggal besar.
 export function kabinUral(K, C, C2) {

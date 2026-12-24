@@ -1,7 +1,7 @@
 // Kit alutsista: pesawat besar. Berkas ini = keluarga bentuk (badan, sayap, mesin, kaki roda, ruang muat, kokpit) + pengebom jet.
 // Lanjutannya: kit-alut-besar-2.mjs (angkut), kit-alut-besar-3.mjs (khusus), kit-alut-drone.mjs (tanpa awak); semuanya mengimpor alat dari sini.
 // Pakai: node tools/forma/kit-alut-besar.mjs [kunci…] → FORMA=… node tools/forma-build.mjs <kunci>
-// Koordinat: x kanan, y ke belakang (HIDUNG di −y), z atas, meter. DATA.poros memakai koordinat engine (x, z, −y).
+// Koordinat: x ke kanan LAYAR, y ke belakang (HIDUNG di −y), z atas, meter. Jadi sisi KIRI pilot = x positif (lampu merah, kursi pilot, pintu awak). DATA.poros memakai koordinat engine (x, z, −y).
 import {
   Rakit, badan, penampang, loftY, sayap, sirip, baling, airfoil, kotak, silinder, bola, pipa, bubut, bubutY, prismaX, prismaY, prismaZ, loftX, deret, lingkar, DUA, pts2, P, f, rudal,
   CAT, HITAM, BENING, KARET, KROM, KACA, KANVAS, KULIT, BESI, LAMPU, LAMPU_MERAH, M, hex, tulis,
@@ -92,7 +92,7 @@ export class Tubuh {
     ys.filter(kena).forEach((y, i) => this.tempel(`${nama}${i}`, y, y, satu(y), bahan));
   }
   /** wilayah pintu besar yang bisa terbuka di y0…y1: garis dan warna tempelan tidak boleh melintanginya */
-  /** jendela potong sisi kiri: kulit x < −x0 di kotak y0…y1 × z0…z1 menjadi part r_<id>; garis, jendela, warna di situ ikut dipisah */
+  /** jendela potong sisi x negatif (kontrak r_bukaa): kulit x < −x0 di kotak y0…y1 × z0…z1 menjadi part r_<id>; garis, jendela, warna di situ ikut dipisah */
   bukaSisi(id, y0, y1, z0, z1, x0) { this.sisi = { id, y0, y1, z0, z1, w: kotak(20, y1 - y0, z1 - z0, -x0 - 10, (y0 + y1) / 2, (z0 + z1) / 2) }; return [id, 'kulit', this.sisi.w]; }
   /** tambah tempelan kulit; bila melintasi bukaSisi, dibagi dua */
   tempel(nama, y0, y1, bentuk, bahan) {
@@ -111,8 +111,8 @@ export class Tubuh {
       this.K.ulang(a + nama, `sphere(1,segs=8) | scale${P(.022, w, h)}`, A, bahan, B); this.K.ulang(`${a}${nama}_bingkai`, `sphere(1,segs=8) | scale${P(.014, w * 1.25, h * 1.2)}`, A, GARIS, B); });
   }
   /** garis pintu (bingkai tipis pada kulit) + gagang + engsel */
-  pintu(nama, s, y, z, w, h, { bahan = GARIS, t = .04 } = {}) {
-    const S = this.sisi, a = S && s < 0 && y > S.y0 && y < S.y1 ? `r_${S.id}_` : ''; nama = a + nama;
+  pintu(nama, sisi, y, z, w, h, { bahan = GARIS, t = .04 } = {}) {   // sisi −1 = kiri menurut pilot (x positif, karena hidung di −y)
+    const s = -sisi, S = this.sisi, a = S && s < 0 && y > S.y0 && y < S.y1 ? `r_${S.id}_` : ''; nama = a + nama;
     const luar = kotak(4, w, h, s * 2.02, y, z), dalam = kotak(5, w - 2 * t, h - 2 * t, s * 2.02, y, z);
     this.K.add(nama, `${this.kulit(y - w / 2 - .1, y + w / 2 + .1, .008, .02)} | intersect(${luar}) | cut(${dalam})`, bahan);
     this.K.add(`${nama}_gagang`, kotak(.04, .16, .05, s * (this.x(y, z) + .012), y + w * .3, z), GELAP);
@@ -150,7 +150,7 @@ export function kokpit(K, T, { y0, y1, zl, yk, panes, yc = yk, lebar = .52, kurs
   if (!isi) return;
   const w = Math.max(.3, T.x(yk, zl + .5) - tebal - .04), X = kursi === 1 ? [0] : [-lebar, lebar];
   isiKokpit(K, { X, y: yk, zl, w, tinggi, panelY, dinding, yb: y1, wb: T.x(y1 - .05, zl + .6) - tebal, hb: Math.min(langit, T.z(y1 - .05)) - tebal - zl });
-  X.forEach((x, i) => K.duduk(x, yk, zl + tinggi, i || kursi === 1 ? (kursi === 1 ? 'pilot' : 'kopilot') : 'pilot', { lantai: tinggi }));
+  X.slice().reverse().forEach((x, i) => K.duduk(x, yk, zl + tinggi, i ? 'kopilot' : 'pilot', { lantai: tinggi }));   // pilot di kiri = x positif
   belakang.forEach(([x, y, ry]) => K.duduk(x, y, zl + tinggi, 'awak', { lantai: tinggi }, ry || 0));
   if (belakang.length) kursiAwak(K, 'kursi_awak', belakang.map(([x, y, ry]) => [x, y, zl + tinggi, (ry || 0) / RAD]));
 }
@@ -226,7 +226,7 @@ export class Sayap {
       L.forEach((l, i) => K.add(`${nama}_garis${i}_${q}`, `_${g} | intersect(${l})`, garis));
       if (tepi) K.add(`${nama}_tepi_${q}`, `_${g} | intersect(${this.pita(s, a, b, -.1, tepiU)})`, tepi);
       if (loreng) loreng.forEach(([warna, blobs], i) => K.add(`${nama}_loreng${i}_${q}`, `_${g} | intersect(${satukan(blobs.map(([x, u, rx, ry, k]) => prismaZ(ccw(bercak(s * x, this.y(x, u), rx, ry, k + (s > 0 ? 0 : 3))), 0, 60)))}) | intersect(${kotak(60, 90, 30, 0, 0, this.st[0][3] + 15 - .02 + Math.min(0, ...S.map(q => q[3] - S[0][3])))})`, warna));
-      if (ujungLampu) K.add(`${part ? `r_${part}${q}_` : ''}lampu_${q}`, `sphere(1,segs=8) | scale(.05,.12,.05) | move${P(s * (b + .01), this.y(b, .25), this.di(b)[3])}`, s < 0 ? LAMPU_MERAH : LAMPU_HIJAU);
+      if (ujungLampu) K.add(`${part ? `r_${part}${q}_` : ''}lampu_${q}`, `sphere(1,segs=8) | scale(.05,.12,.05) | move${P(s * (b + .01), this.y(b, .25), this.di(b)[3])}`, s > 0 ? LAMPU_MERAH : LAMPU_HIJAU);
     });
     return this;
   }
@@ -549,7 +549,7 @@ aset('pengebom-delta-56', { nama: 'Pengebom delta raksasa 1956', kelompok: PB, a
   const A = CAT('#6d775c', .65, .05), H = CAT('#59625f', .65, .05), B = CAT('#c6cbc8', .55), Z = 2.95;
   const T = new Tubuh(K, [[-15.2, .08, .08, .08, Z - .4], [-14.8, .5, .48, .45, Z - .38], [-13.6, .98, .95, .92, Z - .25], [-11.8, 1.35, 1.32, 1.3, Z - .05], [-9, 1.5, 1.5, 1.5, Z], [4, 1.45, 1.4, 1.35, Z], [9, 1.15, 1.1, .95, Z + .15], [13.6, .62, .7, .5, Z + .35], [15.2, .1, .15, .1, Z + .45]], { seg: 32 });
   kanopi(K, 'kanopi_', [[-12.4, .1, .06, .1, Z + 1.1], [-11.7, .62, .55, .2, Z + 1.12], [-10.9, .76, .84, .2, Z + 1.15], [-9.6, .7, .62, .2, Z + 1.2], [-8.0, .15, .12, .1, Z + 1.35]], Z + 1.12, { cincin: [-11.5, -10.7, -9.9], balok: true, badan: T, dalam: 1.35, sisip: .55 });
-  isiKokpit(K, { X: [-.34, .34], y: -10.7, zl: Z + .02, w: .7, tinggi: .35, panelY: .72, dinding: GELAP, yb: -9.9, wb: .5, hb: .8 }); [-.34, .34].forEach((x, i) => K.duduk(x, -10.7, Z + .37, i ? 'kopilot' : 'pilot'));
+  isiKokpit(K, { X: [-.34, .34], y: -10.7, zl: Z + .02, w: .7, tinggi: .35, panelY: .72, dinding: GELAP, yb: -9.9, wb: .5, hb: .8 }); [.34, -.34].forEach((x, i) => K.duduk(x, -10.7, Z + .37, i ? 'kopilot' : 'pilot'));
   ruangBom(K, T, -4.8, 3.6, .85, 1.6, { bahan: B });
   T.buat(A, { warna: [['perut', BAWAH(Z - .35), B], ['radom', ANTARA(-20, -14.1), GELAP]] });
   T.warna('loreng', -13, 13, [[-7.5, 2.1], [-1, 2.4], [6, 2.2], [11.8, 1.5]].map(([y, r], i) => `${prismaX(ccw(bercak(y, Z + 1.0, r, 1.4, i)), -5, 5)} | intersect(${ATAS(Z - .34)})`), H);
@@ -712,7 +712,7 @@ aset('pengebom-siluman-89', { nama: 'Pengebom siluman 1989', kelompok: PB, acuan
   DUA.forEach(([s, q]) => { K.add('ruang_bom_' + q, `${kotak(2.296, 5.996, 1.1, s * 1.35, -.6, zb + .3)} | cut(${kotak(2.2, 5.9, 1.4, s * 1.35, -.6, zb + .04)}) | intersect(_sayap0)`, CAT('#c9ccc0', .8)); [[-1, 'a'], [1, 'b']].forEach(([d, h]) => { const xe = s * 1.35 + d * 1.15; K.add(`r_bom${q}${h}_daun`, `_sayap0 | intersect(${kotak(1.12, 5.95, 4, s * 1.35 + d * .568, -.6, Z - 2.1)}) | cut(${sayapTerbang(st.map(([x, y, c, z, t, m]) => [x, y, c, z + .09, t, m]))})`, B); K.part(`bom${q}${h}`, [xe, -.6, Z - 1.2], ['z', 0, d * 1.4]); }); bom(K, 'bom' + q, [[s * .95, -1.6, zb + .35], [s * 1.75, -1.6, zb + .35], [s * .95, .9, zb + .35], [s * 1.75, .9, zb + .35]].map(([x, y, z]) => [x, y, z - .3]), .23, 2.2); });
   T.buat(A); garisSayapTerbang(K, st, { flap: [[8.4, 13.2, .86], [17.4, 20.2, .74], [20.4, 23.0, .74]], rusuk: [5.6, 12, 17.1], tepi: [.03, B] });
   punukMesin(K, 'mesin', [-4.75, 4.75], -4.4, 6.2, 1.85, 1.5, Z + .3, A); K.ulang('buang', kotak(2.4, 1.6, .05, 0, 0, 0, 0, [4, 0, 0]), cermin([[4.75, 6.6, Z + .52]]), PANAS);
-  K.ulang('cakar', kotak(1.3, .05, .02), cermin([[24.3, W0(st, 24.3, .5), Z + .55]]), GARIS); K.ulang('lampu', bola(.06, .14, .05), [[26.1, 6.55, Z + .27]], LAMPU_HIJAU); K.add('lampu_l', bola(.06, .14, .05, -26.1, 6.55, Z + .27), LAMPU_MERAH);
+  K.ulang('cakar', kotak(1.3, .05, .02), cermin([[24.3, W0(st, 24.3, .5), Z + .55]]), GARIS); K.ulang('lampu', bola(.06, .14, .05), [[26.1, 6.55, Z + .27]], LAMPU_MERAH); K.add('lampu_l', bola(.06, .14, .05, -26.1, 6.55, Z + .27), LAMPU_HIJAU);
   kaki(K, 'hidung', [[0, -6.4]], 1.9, .45, .3, { kolom: [-.3, .3], penopang: [1.4, 1.9] }); K.ulang('pintu_hidung', kotak(.05, 1.8, .95), cermin([[.62, -5.9, 1.55]]), B);
   kaki(K, 'utama', cermin([[6.1, 1.6]]), 2.2, .56, .36, { kolom: [-.42, .42], baris: [-.62, .62], tiang: .13 }); K.add('pintu_utama_r', prismaX([[-.4, 2.3], [3.9, 2.3], [3.6, 1.0], [.2, 1.0]], 7.0, 7.06), B); K.add('pintu_utama_l', prismaX([[-.4, 2.3], [3.9, 2.3], [3.6, 1.0], [.2, 1.0]], -7.06, -7.0), B);
 });
@@ -728,7 +728,7 @@ aset('pengebom-siluman-23', { nama: 'Pengebom siluman 2023', kelompok: PB, acuan
   garisSayapTerbang(K, st, { flap: [[8.6, 13.2, .74], [13.5, 18.0, .74]], rusuk: [6.2], tepi: [.03, B] });
   // mulut mesin pipih menyatu + buang di atas
   K.ulang('mesin', badan([[-4.2, .5, .1, .3, Z + .75, 3], [-2.6, 1.25, .5, .5, Z + .75, 2.8], [1, 1.3, .55, .5, Z + .6, 2.8], [4.4, 1.1, .1, .3, Z + .5, 3]], { seg: 22, n: 4 }), cermin([[2.75, 0, 0]]), A); K.ulang('mulut', prismaZ([[-.95, .55], [0, -.35], [.95, .55], [.75, .75], [0, .1], [-.75, .75]], -.02, .07) + ' | rot(16,0,0)', cermin([[2.75, -3.55, Z + .98]]), HITAM); K.ulang('buang', kotak(1.9, 1.3, .05, 0, 0, 0, 0, [5, 0, 0]), cermin([[2.75, 4.7, Z + .48]]), PANAS);
-  DUA.forEach(([s, q]) => { K.add('pintu_bom_' + q, `${kotak(.04, 4.6, .03, s * 1.35, -.2, T.z(0, 0, -1) - .9)}`, GARIS); K.add('lampu_' + q, bola(.06, .13, .05, s * 20.95, le(20.95) + .1, Z + .22), s < 0 ? LAMPU_MERAH : LAMPU_HIJAU); }); K.isi = K.isi.filter(q => !/^pintu_bom/.test(q.nama || ''));
+  DUA.forEach(([s, q]) => { K.add('pintu_bom_' + q, `${kotak(.04, 4.6, .03, s * 1.35, -.2, T.z(0, 0, -1) - .9)}`, GARIS); K.add('lampu_' + q, bola(.06, .13, .05, s * 20.95, le(20.95) + .1, Z + .22), s > 0 ? LAMPU_MERAH : LAMPU_HIJAU); }); K.isi = K.isi.filter(q => !/^pintu_bom/.test(q.nama || ''));
   kaki(K, 'hidung', [[0, -4.9]], 1.8, .4, .26, { kolom: [-.26, .26], penopang: [1.3, 1.8] }); K.ulang('pintu_hidung', kotak(.05, 1.7, .8), cermin([[.55, -4.4, 1.55]]), B); kaki(K, 'utama', cermin([[3.6, .9]]), 1.9, .52, .36, { kolom: [-.34, .34], tiang: .13 }); K.ulang('pintu_utama', prismaX([[-1.2, .6], [1.6, .6], [1.4, -.5], [-1.0, -.5]], -.03, .03), cermin([[4.45, .9, 1.5]]), B);
 });
 

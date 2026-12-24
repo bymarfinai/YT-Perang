@@ -315,7 +315,7 @@ export function hidungKaca(K, B, { sampai, dalam = sampai + .7, bingkai = [], re
   (K.lubang ||= []).push(kotak(6, sampai - y0 + 1, 6, B.xc, (sampai + y0 - 1) / 2, zc), badan(B.potong(sampai - .3, dalam, -.045), { n: 1, seg, xc: B.xc }));
   K.add('hidung_kaca', cangkang(q, .014, { buka: [false, true], n: 1, seg, xc: B.xc }), kaca);
   K.add('hidung_dinding', cangkang(B.potong(sampai + .02, dalam, -.04), .012, { buka: [true, false], n: 1, seg, xc: B.xc }), bahan);
-  [...bingkai, sampai].forEach(y => K.add('hidung_gelung', pipaH(deret(0, 360, 25).map(d => B.titik(y, d, .002)), r), warna));
+  [...(rel.length && !muka ? [y0 + .04] : []), ...bingkai, sampai].forEach(y => K.add('hidung_gelung', pipaH(deret(0, 360, 25).map(d => B.titik(y, d, .002)), r), warna));
   rel.forEach(d => { const [g, a, b] = Array.isArray(d) ? d : [d, y0 + .04, sampai]; K.add('hidung_rel', pipaH(deret(a, b, 7).map(y => B.titik(y, g, .002)), r * .9), warna); });
   if (muka) K.add('hidung_muka', silinder(muka, .03, B.xc, y0 + .01, B.st[0][4], 'y', 14), warna);
   if (isi) {
@@ -590,7 +590,7 @@ buat('monoplane-kawat-15', { nama: 'Pesawat tempur satu sayap 1915', kelompok: P
   stabilo(K, [[.04, 3.85, .95, Z + .1, .07, 0, 0], [1.0, 3.9, .9, Z + .1, .06, 0, 0], [1.42, 4.15, .55, Z + .1, .05, 0, 0]], { atas: A, bawah: A, elev: [.06, 1.38, [4.15, 4.2]] });
   // kemudi koma: seluruh sirip berputar
   K.add('r_kemudi_daun', prismaX([[4.32, Z + .16], [4.25, Z + .5], [4.36, Z + .78], [4.65, Z + .92], [4.92, Z + .8], [5.06, Z + .48], [5, Z + .12], [4.82, Z - .1], [4.66, Z - .12], [4.63, Z + .12]], -.018, .018), A);
-  K.add('r_kemudi_rangka', pipa([[0, 4.63, Z - .14], [0, 4.64, Z + .93]], .022), GELAP); K.poros.kemudi = [-0.3, Z, -4.93]; K.gerak.kemudi = ['y', -.4, .4];
+  K.add('r_kemudi_rangka', pipa([[0, 4.63, Z - .14], [0, 4.64, Z + .93]], .022), GELAP); K.poros.kemudi = [0, Z, -4.63]; K.gerak.kemudi = ['y', -.4, .4];
   kipas(K, 'baling', 0, -2.02, Z - .02, 1.25, 2, { lebar: .22, spinner: [.12, .2], catSpinner: LOGAM, ...balingKayu });
   senapanTetap(K, [[.1, -.62, Z + .47]], { L: 1.0 });
   kakiV(K, { x: .9, y: -.95, w: .3, y0: -1.15, y1: -.15, zb: Z - .38, bahan: GELAP, kain: A });
@@ -616,7 +616,7 @@ buat('pemburu-tiga-sayap-17', { nama: 'Pesawat tempur tiga sayap 1917', kelompok
   senapanTetap(K, cermin([.13, -.02, Z + .53]), { L: .95 });
   stabilo(K, [[.05, 2.7, 1.1, Z + .1, .08, 0, 0], [.7, 2.95, .85, Z + .1, .07, 0, 0], [1.42, 3.28, .5, Z + .1, .06, 0, 0], [1.55, 3.5, .25, Z + .1, .05, 0, 0]], { atas: A, bawah: P, elev: [.08, 1.45, [3.38, 3.4]] });
   K.add('r_kemudi_daun', prismaX([[3.32, Z + .2], [3.22, Z + .45], [3.32, Z + .72], [3.56, Z + .84], [3.78, Z + .72], [3.88, Z + .42], [3.8, Z + .1], [3.66, Z - .05], [3.53, Z - .04], [3.52, Z + .16]], -.018, .018), CAT('#d9d3c2', .8));
-  K.add('r_kemudi_rangka', pipa([[0, 3.53, Z - .08], [0, 3.54, Z + .85]], .02), GELAP); K.poros.kemudi = [-0.4, Z, -3.93]; K.gerak.kemudi = ['y', -.4, .4];
+  K.add('r_kemudi_rangka', pipa([[0, 3.53, Z - .08], [0, 3.54, Z + .85]], .02), GELAP); K.poros.kemudi = [0, Z, -3.53]; K.gerak.kemudi = ['y', -.4, .4];
   kipas(K, 'baling', 0, -1.7, Z, 1.3, 2, { lebar: .22, spinner: [.12, .2], catSpinner: LOGAM, ...balingKayu });
   kakiV(K, { x: .82, y: -.9, w: .3, y0: -1.0, y1: -.1, zb: Z - .42, bahan: GELAP, kain: A, sayap: .55 });
   tongkatEkor(K, 2.9, Z - .05, .82);

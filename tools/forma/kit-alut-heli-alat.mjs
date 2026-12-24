@@ -387,6 +387,9 @@ export class Heli extends Rakit {
   }
   /** kursi awak (menghadap depan) di titik [[x,y,z dudukan], …]; gaya perisai | polos | kanvas */
   kursi(nama, titik, { gaya = 'perisai', h = .4, w = .48, bahan = JOK, rangka = HITAM, putar = null } = {}) {
+    // perut badan yang melengkung naik memotong kaki kursi: pendekkan kakinya
+    const naik = Math.max(0, ...titik.flatMap(([x, y, z]) => [-.17, .23].map(d => this.perut(Math.abs(x) + w * .34 + .025, y + d) - (z - h))));
+    h -= naik;
     const put = putar ? putar.map(q => [0, 0, q]) : undefined, dy = .22;
     this.ulang(`${nama}_jok`, `${prismaZ(rrect(w / 2, .22, .07, .07, 3), -.09, 0)} | add(${prismaZ(rrect(w / 2 - .03, .035, .03, .03, 2), .04, .66)} | rot(-7,0,0) | move(0,${dy},0)) | add(${kotak(w * .52, .09, .2, 0, dy + .1, .78, .03)})`, titik, bahan, put);
     if (gaya === 'perisai') this.ulang(`${nama}_mangkuk`, `${kotak(w + .08, .05, .82, 0, dy + .1, .33, .015, [-7, 0, 0])} | add(${kotak(.035, .36, .34, -w / 2 - .03, .06, .02, .01)}) | add(${kotak(.035, .36, .34, w / 2 + .03, .06, .02, .01)}) | add(${kotak(.035, .2, .4, -w / 2 - .03, dy - .01, .34, .01)}) | add(${kotak(.035, .2, .4, w / 2 + .03, dy - .01, .34, .01)}) | add(${kotak(w + .02, .42, .03, 0, .02, -.11)})`, titik, rangka, put);
@@ -394,6 +397,8 @@ export class Heli extends Rakit {
     if (h > .16) this.ulang(`${nama}_kaki`, `${kotak(.05, .4, .03, -w * .34, .03, -h + .016)} | add(${kotak(.05, .4, .03, w * .34, .03, -h + .016)}) | add(${kotak(.04, .06, h - .13, -w * .34, -.08, -h / 2 - .05)}) | add(${kotak(.04, .06, h - .13, w * .34, -.08, -h / 2 - .05)}) | add(${kotak(.04, .06, h - .13, -w * .34, .16, -h / 2 - .05)}) | add(${kotak(.04, .06, h - .13, w * .34, .16, -h / 2 - .05)})`, titik, ALU, put);
     this.ulang(`${nama}_sabuk`, [-1, 1].map(s => `${kotak(.045, .012, .56, s * w * .22, dy - .05, .33, 0, [-7, 0, 0])} | add(${kotak(.18, .045, .012, s * w * .26, .02, .008, 0, [0, 0, s * 16])})`).reduce((p, q) => `${p} | add(${q})`), titik, M('canvas', hex('#cfc8ae'), .95), put);
   }
+  /** tinggi permukaan dalam perut badan di (x,y); sangat rendah bila tidak ada kabin */
+  perut(x, y) { return this.ruang && Math.abs(x) < this.lam.di(y)[0] ? this.lam.z(y, x, false) + .05 : -9; }
   /** Bangku pasukan lipat satuan: titik [[x,y,lantai, putarZ], …] (0 = menghadap depan) */
   /** jarak x bangku yang punggungnya merapat ke dinding (tidak menembus kulit) */
   rapat(x, y, lantai) { return this.ruang ? Math.sign(x) * Math.min(Math.abs(x), ...[.42, .75, 1.1].map(d => this.lam.x(y, lantai + d, -.05) - (d < .5 ? .22 : .29))) : x; }
@@ -404,8 +409,9 @@ export class Heli extends Rakit {
     const wall = dinding.length === titik.length && dinding.length;
     if (wall) titik = titik.map(([x, y, z, p]) => [this.rapat(x, y, z), y, z, p]);
     const T = titik.map(q => q.slice(0, 3)), put = titik.map(q => [0, 0, q[3] || 0]);
+    const kaki = wall ? Math.max(.01, ...titik.flatMap(([x, y, z]) => [-.23, .23].map(d => this.perut(Math.abs(x) - .1, y + d) - z))) : 0;   // ujung kaki bangku dinding di atas lengkung perut
     this.ulang(`${nama}_kanvas`, `${kotak(w, .4, .035, 0, 0, h, .012)} | add(${kotak(w, .035, .56, 0, .22, h + .32, .012, [-6, 0, 0])})`, T, bahan, put);
-    this.ulang(`${nama}_rangka`, [-1, 1].map(s => pipa([...(wall ? [[s * w * .5, -.12, .01]] : [[s * w * .5, -.2, 0]]), [s * w * .5, -.2, h - .01], [s * w * .5, .2, h - .01], [s * w * .5, .27, h + .64]], .014)).concat([kotak(w, .03, .03, 0, .27, h + .63)]).reduce((p, q) => `${p} | add(${q})`), T, ALU, put);
+    this.ulang(`${nama}_rangka`, [-1, 1].map(s => pipa([...(wall ? [[s * w * .5, -.12, kaki]] : [[s * w * .5, -.2, 0]]), [s * w * .5, -.2, h - .01], [s * w * .5, .2, h - .01], [s * w * .5, .27, h + .64]], .014)).concat([kotak(w, .03, .03, 0, .27, h + .63)]).reduce((p, q) => `${p} | add(${q})`), T, ALU, put);
     this.ulang(`${nama}_sabuk`, [-1, 1].map(s => `${kotak(.045, .012, .5, s * w * .24, .19, h + .32, 0, [-6, 0, 0])}`).concat([kotak(w * .9, .045, .012, 0, 0, h + .025)]).reduce((p, q) => `${p} | add(${q})`), T, M('canvas', hex('#cfc8ae'), .95), put);
   }
   /** Kokpit dua kursi berdampingan. y,z = titik dudukan kursi; lantai; panel = [y, zBawah, zAtas, lebar] */
@@ -445,9 +451,10 @@ export class Heli extends Rakit {
   /** tongkat kendali, tuas angkat, dan pedal untuk tiap kursi */
   tongkat(titik, lantai, nama = 'k') {
     const h = titik[0][2] - lantai, L = titik.map(([x, y]) => [x, y, lantai]);
-    this.ulang(`${nama}_tongkat`, `${pipa(lengkung([[0, -.42, 0], [0, -.52, h * .5], [0, -.4, h + .16]], 3), .014)} | add(${kotak(.045, .05, .15, 0, -.4, h + .21, .012)}) | add(${bubut([[0, 0], [.06, 0], [.02, .08], [0, .08]], 12)} | move(0,-0.42,0))`, L, HITAM);
-    this.ulang(`${nama}_angkat`, `${pipa([[.3, .12, .06], [.3, -.28, h * .72 + .08]], .016)} | add(${pipa([[.3, -.2, h * .58 + .08], [.3, -.32, h * .78 + .08]], .026)})`, L, HITAM);
-    this.ulang(`${nama}_pedal`, [-1, 1].map(s => `${kotak(.09, .02, .13, s * .11, -.76, .13, 0, [24, 0, 0])} | add(${pipa([[s * .11, -.77, .12], [s * .11, -.84, .01]], .01)})`).reduce((p, q) => `${p} | add(${q})`), L, ALU);
+    const alas = (x, y, z, ys, dx) => [x, y, Math.max(z, ...ys.map(d => this.perut(Math.abs(x) + dx, y + d)))];   // pedal & sepatu tongkat naik mengikuti lengkung hidung
+    this.ulang(`${nama}_tongkat`, `${pipa(lengkung([[0, -.42, 0], [0, -.52, h * .5], [0, -.4, h + .16]], 3), .014)} | add(${kotak(.045, .05, .15, 0, -.4, h + .21, .012)}) | add(${bubut([[0, 0], [.06, 0], [.02, .08], [0, .08]], 12)} | move(0,-0.42,0))`, L.map(([x, y, z]) => alas(x, y, z, [-.48, -.36], .06)), HITAM);
+    this.ulang(`${nama}_angkat`, `${pipa([[.3, .12, .06], [.3, -.28, h * .72 + .08]], .016)} | add(${pipa([[.3, -.2, h * .58 + .08], [.3, -.32, h * .78 + .08]], .026)})`, L.map(([x, y, z]) => alas(x, y, z - .06, [-.28, .12], x > 0 ? .33 : -.27)).map(([x, y, z], i) => [x, y, Math.max(L[i][2], z)]), HITAM);
+    this.ulang(`${nama}_pedal`, [-1, 1].map(s => `${kotak(.09, .02, .13, s * .11, -.76, .13, 0, [24, 0, 0])} | add(${pipa([[s * .11, -.77, .12], [s * .11, -.84, .01]], .01)})`).reduce((p, q) => `${p} | add(${q})`), L.map(([x, y, z]) => alas(x, y, z, [-.85, -.78], .15)), ALU);
   }
 
   /* ---------- senjata & alat ---------- */
@@ -622,7 +629,7 @@ export function isiKabin(K, { y, z, langit, kok, bangku = [], sekatTengah = null
   if (sekatTengah) K.sekat('sekat_tengah', sekatTengah[0], { zBawah: z - .05, zAtas: sekatTengah[1] || langit, tebalKulit: t, pintu: sekatTengah[2] || null });
   if (kok) K.kokpit({ lantai: z, ...kok });
   if (bangku.length) K.bangku('bangku', bangku.map(([x, yy, p]) => [x, yy, z, p]));
-  bangku.forEach(([x, yy, p], i) => K.duduk(Math.abs(p) === 90 ? K.rapat(x, yy, z) : x, yy, z + .45, (p * Math.PI) / 180, `pasukan ${i + 1}`));
+  bangku.forEach(([x, yy, p], i) => K.duduk(Math.abs(p) === 90 ? K.rapat(x, yy, z) - Math.sign(x) * .06 : x, yy, z + .45, (p * Math.PI) / 180, `pasukan ${i + 1}`));
 }
 /** roket/rudal di gantungan samping kabin: palang + muatan */
 export function gantungan(K, x0, x1, y, z, jenis, { h = .14, dua = true, sisi = null, r = .035 } = {}) {

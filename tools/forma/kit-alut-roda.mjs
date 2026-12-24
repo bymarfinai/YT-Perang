@@ -151,7 +151,8 @@ export class Badan {
       if (dalamArch) K.add(`arch_dalam${i}_${sd}`, `${prismaX(this.polaArch({ ...a, r: a.r - .015, rd: (a.rd ?? a.r) - .015, rb: (a.rb ?? a.r) - .015, tinggi: (a.tinggi ?? a.r) - .015 }), s * a.xin - .006, s * a.xin + .006)} | intersect(${kotak(9, 9, 4, 0, a.y, 2.35)})`, dalamArch);
       if (bibir) {
         const t = this.polaArch(a).slice(1, -1).filter(([, z]) => z > (a.bawah ?? Math.max(.5, this.Z[0] + .01)));
-        K.add(`arch_bibir${i}_${sd}`, pipa(t.map(([y, z]) => [s * (this.x(y, z) - .004), y, z]), bibir), cat);
+        const q = t.flatMap((a, j) => (j && this.x(...a) !== this.x(...t[j - 1]) ? [.25, .5, .75].map(f => a.map((v, c) => t[j - 1][c] + (v - t[j - 1][c]) * f)) : []).concat([a]));   // mengikuti lekuk badan di antara dua sudut
+        K.add(`arch_bibir${i}_${sd}`, pipa(q.map(([y, z]) => [s * (Math.min(this.x(y, z), this.X) - .004), y, z]), bibir), cat);
       }
     }));
     return this;

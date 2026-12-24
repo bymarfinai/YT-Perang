@@ -117,6 +117,7 @@ const senapanAmbang = () => L => {
 };
 /** rincian kokpit dua kursi: kompas, papan samping, alat dengar, peta, sekering, pelindung silau */
 function kokpit(D, E, { x, y, z, lantai, panel: [yp, z0, z1, w], sekat, pintu, langit, atas, mesin = 'jam' }) {
+  const muat = ` | intersect(${D.lam.loft(-.05, Math.max(D.lam.y0 + .1, y - 1), y + 1)})`;   // tidak boleh menembus kulit
   D.add('kompas', `${bola(.042, .042, .045, 0, yp - .06, z1 + .09, 12)} | add(${silinder(.012, .06, 0, yp - .06, z1 + .04, 'z', 8)})`, HITAM);
   D.add('kompas_muka', silinder(.028, .006, 0, yp - .017, z1 + .09, 'y', 12), KERTAS);
   DUA.forEach(([s, n]) => {
@@ -124,8 +125,8 @@ function kokpit(D, E, { x, y, z, lantai, panel: [yp, z0, z1, w], sekat, pintu, l
     const xw = Math.min(D.lam.x(y - .3, z + .02, -.06), D.lam.x(y + .3, z + .02, -.06)), xk = x + .36;
     if (xw - xk > .07) {
       const l = Math.min(.18, xw - xk), xc = s * (xk + l / 2);
-      D.add(`konsol_samping_${n}`, kotak(l, .7, .05, xc, y - .1, z + .06, .01), HITAM);
-      D.add(`konsol_kaki_${n}`, gab([-.36, .16].map(q => kotak(l * .6, .04, z - lantai + .05, xc, y + q, lantai + (z - lantai + .05) / 2))), D.D);
+      D.add(`konsol_samping_${n}`, kotak(l, .7, .05, xc, y - .1, z + .06, .01) + muat, HITAM);
+      D.add(`konsol_kaki_${n}`, gab([-.36, .16].map(q => kotak(l * .6, .04, z - lantai + .05, xc, y + q, lantai + (z - lantai + .05) / 2))) + muat, D.D);
       D.ulang(`konsol_saklar_${n}`, silinder(.009, .035, 0, 0, .017, 'z', 6), deret(-.36, .16, 7).flatMap(q => (l > .1 ? [-.03, .03] : [0]).map(p => [xc + p, y + q, z + .084])), KROM);
       D.ulang(`konsol_lampu_${n}`, bola(.011, .011, .008), [-.4, .2].map(q => [xc, y + q, z + .087]), LAMPU_MERAH);
     }
@@ -134,7 +135,10 @@ function kokpit(D, E, { x, y, z, lantai, panel: [yp, z0, z1, w], sekat, pintu, l
     D.add(`dengar_kait_${n}`, pipa([[s * x, y + .33, z + .8], [s * x, y + .43, z + .82]], .008), BESI);
     if (mesin === 'jam') D.taruh(`kipas_${n}`, [s * (w / 2 - .12), yp + .0, z1 + .035], s * 14, kipas());
     // pelindung matahari yang dilipat
-    if (atas) D.add(`pelindung_silau_${n}`, `${kotak(.4, .012, .14, s * x, atas[0] - .62, atas[1] - .1, 0, [-58, 0, 0])} | add(${gab([-.15, .15].map(q => pipa([[s * x + q, atas[0] - .565, atas[1] - .068], [s * x + q, atas[0] - .55, atas[1] - .005]], .008)))})`, CAT('#3d5a46', .5));
+    if (atas) {   // digantung di langit-langit, selalu di bawah kulit atap
+      const yv = atas[0] - .42, zv = Math.min(atas[1], D.lam.z(yv - .08, x + .2, true) - .06, D.lam.z(yv - .08, x - .2, true) - .06);
+      D.add(`pelindung_silau_${n}`, `${kotak(.4, .012, .14, s * x, yv, zv - .1, 0, [-58, 0, 0])} | add(${gab([-.15, .15].map(q => pipa([[s * x + q, yv + .055, zv - .068], [s * x + q, yv + .06, zv + .02]], .008)))})`, CAT('#3d5a46', .5));
+    }
   });
   D.taruh('peta', [0, y + .08, z - .015], 0, papanPeta(.2, .16));
   if (atas) D.ulang('saklar_warna', kotak(.02, .05, .016, 0, 0, 0, .003), [-.12, .12].map(q => [q, atas[0] - .29, atas[1] - .01]), MERAH);
@@ -181,9 +185,9 @@ dalam('heli-angkut-rotor-ganda-06', (D, E) => {
   D.taruh('pemadam', [.66, -4.93, 1.0], 0, pemadam());
   D.taruh('obat', [-.76, -4.98, 1.75], 0, tasObat());
   D.taruh('peluru', [-.62, -4.62, z], 90, petiPeluru(true)); D.taruh('peluru_b', [-.62, -4.42, z], 90, petiPeluru());
-  D.taruh('alat', [.92, -4.0, z], 90, kotakAlat());
+  D.taruh('alat', [.86, -4.0, z], 90, kotakAlat());
   // barang pasukan di bawah bangku dan muatan terikat di tengah belakang kokpit
-  D.taruh('ransel_a', [.92, -1.55, z], 90, ransel(false), .8); D.taruh('ransel_b', [.92, 2.15, z], 90, ransel(false), .8); D.taruh('ransel_c', [-.92, .3, z], -90, ransel(false), .8);
+  D.taruh('ransel_a', [.84, -1.55, z], 90, ransel(false), .8); D.taruh('ransel_b', [.84, 2.15, z], 90, ransel(false), .8); D.taruh('ransel_c', [-.84, .3, z], -90, ransel(false), .8);
   kokpit(D, E, { x: .6, y: -5.95, z: 1.28, lantai: z, panel: [-6.7, 1.2, 1.7, 1.75], sekat: -5.02, pintu: [.85, 1.75, .84], langit, atas: [-5.85, 2.84], mesin: 'layar' });
 });
 
@@ -196,9 +200,9 @@ dalam('heli-angkut-jendela-bundar-77', (D, E) => {
   cincin(D, deret(-2.4, 2.8, 6).flatMap(y => [[-.5, y, z], [.5, y, z]]));
   D.ulang('lantai_alur', kotak(.03, 5.6, .008), [-.3, -.15, 0, .15, .3].map(x => [x, .1, z + .004]), ALU);
   // derek kecil di atas pintu kiri-depan (x positif) + pegangan pintu
-  D.add('derek_lengan', `${pipa([[1.0, -2.95, 1.2], [1.0, -2.95, 2.3], [1.12, -2.7, 2.36]], .032)} | add(${silinder(.05, .12, 1.0, -2.95, 1.25, 'z', 14)})`, KUNING);
-  D.add('derek_gulung', silinder(.07, .16, .96, -2.87, 1.75, 'y', 16), BESI);
-  D.add('derek_kait', pipa([[1.12, -2.7, 2.34], [1.12, -2.7, 2.12], [1.14, -2.7, 2.07], [1.11, -2.7, 2.03], [1.08, -2.7, 2.08]], .009), KROM);
+  D.add('derek_lengan', `${pipa([[.88, -2.9, 1.0], [.88, -2.9, 1.98], [1.34, -2.56, 2.02]], .032)} | add(${silinder(.05, .12, .88, -2.9, 1.05, 'z', 14)}) | add(${pipa([[.88, -2.9, 1.7], [1.1, -2.735, 1.98]], .018)})`, KUNING);
+  D.add('derek_gulung', silinder(.07, .16, .8, -2.86, 1.5, 'y', 16), BESI);
+  D.add('derek_kait', pipa([[1.32, -2.57, 2.01], [1.32, -2.57, 1.82], [1.34, -2.57, 1.77], [1.31, -2.57, 1.73], [1.28, -2.57, 1.78]], .009), KROM);
   D.taruh('senapan_pintu', [1.02, -2.3, 1.24], 90, senapanAmbang());
   D.add('senapan_palang', pipa([[1.12, -2.8, 1.24], [1.12, -1.85, 1.24]], .024), BESI);
   // dinding belakang: pemadam, tas obat, rak alat, selimut gulung, pintu perawatan
@@ -212,7 +216,7 @@ dalam('heli-angkut-jendela-bundar-77', (D, E) => {
   D.taruh('radio', [-.78, -2.78, 1.3], 0, radio());
   D.add('radio_rak', `${kotak(.62, .3, .03, -.78, -2.8, 1.285, .006)} | add(${gab([-.22, .22].map(q => pipa([[-.78 + q, -2.67, 1.27], [-.78 + q, -2.96, 1.0]], .013)))})`, ALU);
   D.taruh('peluru', [.62, -2.72, z], 0, petiPeluru(true)); D.taruh('peluru_b', [.42, -2.72, z], 0, petiPeluru());
-  D.taruh('ransel_a', [-.84, -.72, z], -90, ransel(false), .8); D.taruh('ransel_b', [.84, 1.36, z], 90, ransel(false), .8); D.taruh('ransel_c', [-.84, 1.9, z], -90, ransel(false), .8);
+  D.taruh('ransel_a', [-.66, -.72, z], -90, ransel(false), .8); D.taruh('ransel_b', [.66, 1.36, z], 90, ransel(false), .8); D.taruh('ransel_c', [-.66, 1.9, z], -90, ransel(false), .8);
   // kursi juru mesin di ambang pintu kokpit
   D.add('kursi_mesin', prismaZ(tumpul([[-.2, -3.37], [.2, -3.37], [.2, -3.03], [-.2, -3.03]], .05), .44 + z, .5 + z), CAT('#4a4334', .9));
   D.add('kursi_mesin_kaki', gab([[-.17, -.14], [.17, -.14], [-.17, .14], [.17, .14]].map(([p, q]) => pipa([[p, q - 3.2, z + .44], [p * 1.05, q - 3.2, z + .005]], .013))), ALU);
@@ -307,10 +311,10 @@ dalam('heli-rotor-miring-07', (D, E) => {
     D.add(`lampu_hijau_${m}`, silinder(.032, .02, s * .74, 3.828, 2.33, 'y', 14), HIJAU);
   });
   D.taruh('radio', [.86, -3.75, 1.2], 90, radio(), .9);
-  D.add('radio_rak', `${kotak(.3, .58, .03, .86, -3.75, 1.185, .006)} | add(${gab([-.22, .22].map(q => pipa([[.73, -3.75 + q, 1.17], [1.02, -3.75 + q, .9]], .013)))})`, ALU);
+  D.add('radio_rak', `${kotak(.3, .58, .03, .86, -3.75, 1.185, .006)} | add(${gab([-.22, .22].map(q => pipa([[.73, -3.75 + q, 1.17], [.98, -3.75 + q, 1.0]], .013)))})`, ALU);
   D.taruh('pemadam', [.62, -4.33, .95], 0, pemadam()); D.taruh('obat', [-.66, -4.38, 1.6], 0, tasObat());
-  D.taruh('alat', [.84, -3.2, z], 90, kotakAlat());
-  D.taruh('ransel_a', [.8, -.26, z], 90, ransel(false), .8); D.taruh('ransel_b', [-.8, 1.57, z], -90, ransel(false), .8); D.taruh('ransel_c', [.8, 2.79, z], 90, ransel(false), .8);
+  D.taruh('alat', [.7, -3.2, z], 90, kotakAlat());
+  D.taruh('ransel_a', [.7, -.26, z], 90, ransel(false), .8); D.taruh('ransel_b', [-.7, 1.57, z], -90, ransel(false), .8); D.taruh('ransel_c', [.7, 2.79, z], 90, ransel(false), .8);
   kokpit(D, E, { x: .5, y: -4.95, z: 1.2, lantai: z, panel: [-5.8, 1.1, 1.52, 1.45], sekat: -4.42, pintu: [.75, 1.65, .76], langit, atas: [-4.85, 2.64], mesin: 'layar' });
 });
 

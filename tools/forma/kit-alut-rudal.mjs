@@ -32,7 +32,8 @@ export const buatDaftar = () => {
 };
 Object.assign(Rakit.prototype, {
   part(id, [x, y, z], { induk, gerak } = {}) { this.D.poros[id] = [x, z, -y]; if (induk) this.D.anak[id] = induk; if (gerak) this.D.gerak[id] = gerak; },
-  duduk(x, y, z, peran, o = {}, ry = 0) { (this.D.titik.duduk ||= []).push([x, z, -y, ry, peran, o]); },
+  // o.lantai di kit ini = tinggi lantai dari tanah; disimpan sebagai jarak jok ke lantai (arti `lantai` di engine/gerak-lapis.js)
+  duduk(x, y, z, peran, o = {}, ry = 0) { (this.D.titik.duduk ||= []).push([x, z, -y, ry, peran, o.lantai === undefined ? o : { ...o, lantai: +(z - o.lantai).toFixed(3) }]); },
   berdiri(x, y, z, peran, ry = 0) { (this.D.titik.berdiri ||= []).push([x, z, -y, ry, peran]); },
   sementara(bentuk) { const n = `t${this.isi.length}`; this.temp(n, bentuk); return '_' + n; },
   // rakit sekelompok benda di koordinat lokal lalu putar [rx, ry, rz] (urutan x→y→z) dan taruh di titik; dipakai rudal tegak, peluncur mendongak
