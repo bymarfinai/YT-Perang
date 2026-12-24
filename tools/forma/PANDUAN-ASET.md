@@ -129,6 +129,8 @@ bagian tidak lulus kelas ini, sebagus apa pun bentuknya.
   - Abu-abu mengilap = baja, abu-abu kusam = plastik (digelapkan supaya beda dari baja), cokelat di gagang/popor = kayu, sangat kusam = kain.
   - Badan bom, rudal, dan torpedo = cat pabrik rapi di atas logam; bilah = baja bersih; lubang dan celah tetap hitam polos.
   - Kalau tebakannya salah untuk satu bagian, tulis polanya di baris `# lukis:` generatornya. Jangan ubah aturan umumnya.
+- Gambar di dalam GLB disimpan sebagai JPEG 4:4:4 (warna tidak diperas). Jangan diganti ke JPEG biasa: sambungan lembar tekstur jadi
+  kelihatan sebagai garis dan bintik dari dekat. Aset yang ditanam sebelum 25 Des 2026 (stok perang, `genggam-*`) masih memakai cara lama.
 - Banyak aset sekaligus: jalankan beberapa proses bersamaan dengan `INTI=1`, satu kunci per proses (sekitar 1–3 menit per aset).
 - Pola halus (serat kayu, anyaman, garis panel) dicek di resolusi akhir. Draf 512 px bisa menipu: polanya jadi riak atau garisnya ketebalan.
 

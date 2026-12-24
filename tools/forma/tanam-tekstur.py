@@ -427,7 +427,7 @@ def garap(kunci):
     for o in lukis: o.select_set(True); [o.data.uv_layers.remove(l) for l in list(o.data.uv_layers)]; o.data.uv_layers.new(name='UVMap')
     bpy.context.view_layer.objects.active = lukis[0]; bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT')
     bpy.ops.uv.smart_project(angle_limit=math.radians(62), island_margin=.003, area_weight=.2, correct_aspect=True, scale_to_bounds=False)
-    bpy.ops.uv.select_all(action='SELECT'); bpy.ops.uv.average_islands_scale(); bpy.ops.uv.pack_islands(rotate=True, margin=(2 if BS else 3) / px, margin_method='FRACTION' if BS else 'SCALED', shape_method='CONCAVE' if len(lukis) < 60 or BS else 'AABB'); bpy.ops.object.mode_set(mode='OBJECT')
+    bpy.ops.uv.select_all(action='SELECT'); bpy.ops.uv.average_islands_scale(); bpy.ops.uv.pack_islands(rotate=True, margin=(2 if BS else 4 if SJ else 3) / px, margin_method='FRACTION' if BS or SJ else 'SCALED', shape_method='CONCAVE' if len(lukis) < 60 or BS else 'AABB'); bpy.ops.object.mode_set(mode='OBJECT')
     jam('gabung')
     # --- salinan gabungan untuk dipanggang
     sal = []
@@ -481,7 +481,7 @@ def garap(kunci):
     for o in lukis: o.data.materials.clear(); o.data.materials.append(mt)
     for o, w in kembar.items(): o.data = w.data
     for o in semua: o.hide_render = False
-    bpy.ops.export_scene.gltf(filepath=keluar, export_format='GLB', export_image_format='JPEG', export_jpeg_quality=int(os.environ.get('MUTU', 84)), export_yup=True, export_apply=True, export_extras=False, export_animations=False, export_skins=False, export_morph=False)
+    bpy.ops.export_scene.gltf(filepath=keluar, export_format='GLB', export_image_format='AUTO', export_yup=True, export_apply=True, export_extras=False, export_animations=False, export_skins=False, export_morph=False)
     _oklusi(keluar); tri = sum(len(p.vertices) - 2 for o in semua for p in o.data.polygons); print(f'✔ {kunci}  {os.path.getsize(keluar) / 1024:.0f} KB  {tri} segitiga  {px}px  isi UV {ada.mean() * 100:.0f}%', flush=True)
 dasar = lambda n: re.sub(r'\.\d{3}$', '', n)
 def _rata(a, ID, n):
@@ -501,8 +501,14 @@ def _lebar(a, ada, n=10):   # lebarkan warna keluar pulau UV supaya tidak ada ga
         for d in ((0, 1), (0, -1), (1, 0), (-1, 0)): s = np.roll(q, d, (0, 1)) & ~q; a[s] = np.roll(a, d, (0, 1))[s]; q |= s
     if a.ndim == 3 or True: a[~q] = np.median(a[ada], axis=0)
     return a
-def _oklusi(f):   # sambungkan saluran merah ORM sebagai oklusi (pengekspor tidak menulisnya)
-    b = open(f, 'rb').read(); n = struct.unpack('<I', b[12:16])[0]; j = json.loads(b[20:20 + n]); sisa = b[20 + n:]
+def _oklusi(f):   # sambungkan saluran merah ORM sebagai oklusi (pengekspor tidak menulisnya) + jadikan gambar JPEG tanpa peras warna (4:4:4): sambungan UV tidak ketahuan dan peta normal tidak rusak
+    b = open(f, 'rb').read(); n = struct.unpack('<I', b[12:16])[0]; j = json.loads(b[20:20 + n]); B = b[28 + n:]; mutu = int(os.environ.get('MUTU', 84)); V = j['bufferViews']; ganti = {}
+    for im in j.get('images', []):
+        v = V[im['bufferView']]; o = v.get('byteOffset', 0); q = io.BytesIO(); Image.open(io.BytesIO(B[o:o + v['byteLength']])).convert('RGB').save(q, 'JPEG', quality=mutu, subsampling=0, optimize=True); ganti[im['bufferView']] = q.getvalue(); im['mimeType'] = 'image/jpeg'
+    isi = b''
+    for i, v in enumerate(V):
+        o = v.get('byteOffset', 0); d = ganti.get(i) or B[o:o + v['byteLength']]; v['byteOffset'], v['byteLength'] = len(isi), len(d); isi += d + b'\0' * (-len(d) % 4)
+    j['buffers'][0]['byteLength'] = len(isi); sisa = struct.pack('<I', len(isi)) + b'BIN\0' + isi
     for m in j['materials']:
         t = m.get('pbrMetallicRoughness', {}).get('metallicRoughnessTexture')
         if t: m['occlusionTexture'] = {'index': t['index']}; m['doubleSided'] = False
