@@ -133,3 +133,23 @@ Mobil lapis baja Rolls-Royce 1914, BA-10, BA-64, Sd.Kfz. 222, Sd.Kfz. 234/2, Sd.
 - `sikap` (pesawat roda ekor) baru dikenal halaman lihat-lihat, belum `medan-tempur.mjs`. Satu benda hanya boleh punya satu pasang rantai yang berjalan.
 
 **Awas:** jangan mengimpor semua `kit-*.mjs` sekaligus. Beberapa kit lama (rias episode) langsung menulis ke `episodes/` dan `assets/` saat diimpor. Impor hanya `kit-alut-*`, atau pakai `stok-alutsista.mjs`.
+
+## 5. Tambahan: alutsista China (permintaan user 24 Des 2026)
+
+Yang sudah ada sebelumnya tidak dibuat ulang: J-10C, J-16, J-20, J-35, J-36, JF-17, Y-20, KJ-500, H-6K, Z-10, Z-19, Z-20, Wing Loong II, CH-4B, DF-5/17/21D/41, HQ-9, HQ-17A, KS-1/HQ-12, PL-15, PGZ-09, PHL-03, PHL-16, WM-80, WS-2, Type 59-II, 96A, 99A, Type 15, ZBD-04A, ZBL-08, ZTL-11, PLZ-05, QBZ-95, QBZ-191, Liaoning/Shandong, Fujian, Type 075, 055, 052D, 054A, 093, 094, 039C.
+Salinan persis tipe Soviet yang sudah ada juga dilewati: J-5, J-6, H-5, HQ-2, Type 54 (TT-33), Type 69 RPG, D-20, M-46, M-30, Osa/Type 021.
+
+| Kit | Daftar |
+|---|---|
+| `kit-alut-jet-4` | J-7E/G (sayap delta ganda), J-8II, J-15T, J-15D, J-16D (pod pengacau), J-20S dua awak, J-50 (sayap lambda tanpa ekor), JH-7A, Q-5, JL-8/K-8, JL-9, JL-10/L-15 |
+| `kit-alut-baling-7` | CJ-6, Y-5/An-2 |
+| `kit-alut-besar-5` | Y-7, Y-8, Y-9, KJ-200, KJ-600, KJ-2000, KJ-3000, YY-20 tanker, KQ-200, Y-9 pengacau, H-6N + rudal balistik udara, AG600 |
+| `kit-alut-drone-4` | GJ-11, GJ-21 (versi kapal), CH-7, CH-5, CH-3, CH-9, Wing Loong I, Wing Loong 3, WZ-7, WZ-8, WZ-9, WZ-10, TB-001, BZK-005, Jiu Tian (induk drone), FH-97A, dua drone tempur pendamping parade 2025, CH-901, ASN-301, truk peluncur kawanan drone, robot serigala |
+| `kit-alut-heli-8` | Z-8, Z-18, Z-9, Z-11, Z-15/AC352, Z-20F laut, Z-20T serbu, Z-21 |
+| `kit-alut-tank-7` | Type 62, Type 63A, Type 69, Type 79, Type 80/88, Type 96B, Type 98, VT-4, ZTZ-100, kendaraan pendamping Type 100, ZTD-05, ZBD-05, ZBD-03, ZBD-86, ZSD-63, ZSD-89 |
+| `kit-alut-roda-6` | ZSL-92, ZSL-92 meriam 105 (PTL-02), ZFB-05, Mengshi EQ2050, CSK-181, Mengshi generasi 3, BJ212, Jiefang CA-30, EQ240/Dongfeng, SX2190, Lynx CS/VP4, VP11, CJ-750 bersespan, truk WS2400 angkut |
+| `kit-alut-artileri-3` | PCL-181, PCL-171, PCL-161, PCL-09, PLZ-07, PLZ-89, PLZ-45, PLL-09, PLL-05, PLL-01, AH4, mortir PP-87, PP-89, W99, meriam 37 mm kembar Type 65 |
+| `kit-alut-rudal-6` | Balistik: DF-2, DF-3A, DF-4, DF-5C, DF-11A, DF-15B, DF-16, DF-26, DF-31, DF-31AG, DF-31BJ, DF-61. Jelajah/pantai: CJ-10, CJ-100/DF-100, YJ-62, YJ-12B, YJ-18B. Antiudara: HQ-6, HQ-7B, HQ-11, HQ-16, HQ-19, HQ-20, HQ-22, HQ-29, HQ-9C, FK-2000, FB-10, LD-2000, laser LY-1, OW5, PGZ-95, Type 80, Type 625. Radar: JY-26, JY-27A, YLC-8B, SLC-7. Roket: Type 63 tarik 107 mm, PHL-81, PHZ-89, PHL-11, SY-400, penebar ranjau PHL-84 |
+| `kit-alut-senjata-5` | Kuno: jian, dadao, guandao, chu-ko-nu, tombak api, meriam tangan. Senapan: Hanyang 88, Type 56 (bayonet lipat), Type 63, Type 81, QBZ-03, QBZ-95-1, QBU-88, QBU-10, QBU-191, CS/LR4, QTS-11. Mesin: ZB-26, Type 67, QJY-88, QJB-95, QJB-201, QJY-201, QJZ-89, QJZ-171. Genggam: Type 64, QSZ-92, QSW-06, Type 79, QCW-05, QCQ-171. Pelontar: Type 67 bertangkai, QLZ-87, QLZ-04, QLG-10, QLU-11, PF-89, PF-97, PF-98, DZJ-08, HJ-73, HJ-8, HJ-9, HJ-12, QW-2, FN-6 |
+| `kit-alut-amunisi-3` | Udara ke udara: PL-5, PL-8, PL-10, PL-11, PL-12, PL-17. Udara ke darat/kapal: YJ-83K, YJ-91, YJ-12, YJ-15, YJ-17, YJ-19, YJ-20, YJ-21, KD-63, KD-88, CJ-20, AKD-10. Laut/nuklir: JL-1, JL-2, JL-3, JingLei-1, bom atom 1964, bom hidrogen 1967. Bom: LS-6, LT-2, GB-6. Torpedo: Yu-6, Yu-7, Yu-8, Yu-10. Ranjau: Type 69, Type 72 |
+| `kit-alut-laut-10` | Kuno: kapal harta Zheng He, kapal menara louchuan, jung perang. Awal: Dingyuan, Zhiyuan, Zhongshan, Ning Hai. Kapal perang: 051, 051C, 052, 052B, 052C, 053H, 053H3, 054, 054B, 056A, 022, 037, 082II. Amfibi: 071, 072A, 073A, 076, 726, tongkang pendarat Shuiqiao. Bantu: 901, 903A, 920, 815A, penjaga pantai 12.000 ton, kapal nelayan milisi. Selam: 032, 035, 039, 039A, 091, 092, 093B, 095 dan 096 (perkiraan). Tanpa awak: JARI, JARI-A, HSU-001, AJX-002, HSU-100 |
