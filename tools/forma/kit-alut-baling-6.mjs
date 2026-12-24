@@ -283,16 +283,16 @@ buat('pengebom-hidung-kaca-40', { nama: 'Pengebom hidung kaca 1940', kelompok: K
   const B = new Bentuk([[-5.55, .1, .1, .1, Z - .15], [-5.4, .4, .4, .42, Z - .15], [-4.8, .7, .72, .74, Z - .1], [-3.8, .82, .92, .9, Z - .04], [-2.6, .85, 1.02, .98, Z], [1, .84, 1.0, .98, Z], [4, .66, .82, .74, Z + .08], [7, .4, .54, .44, Z + .2], [9.6, .15, .26, .2, Z + .34], [10.4, .05, .1, .08, Z + .38]], { seg: 26 });
   hidungKaca(K, B, { sampai: -3.35, dalam: -2.2, bingkai: [-5.25, -4.85, -4.4, -3.85], rel: [90, 65, 115, 38, 142, 12, 168, -14, -166, -45, -135], warna: A2, bahan: DALAM.abu, isi: false });
   K.add('lantai_hidung', kotak(1.3, 2.4, .04, 0, -3.55, Z - .5, .01), DALAM.abu);
-  kokpit(K, B, { y: -3.2, w: .75, z: Z - .05, depan: .75, belakang: .4, lantai: .42, dx: -.3, tongkat: 'setir', lubang: false, panel: false, bahan: DALAM.abu });
-  kokpit(K, B, { y: -3.6, w: .6, z: Z - .08, depan: .5, belakang: .4, lantai: .4, dx: .34, tongkat: null, lubang: false, panel: false, peran: 'pembidik', bahan: DALAM.abu });
+  kokpit(K, B, { y: -3.2, w: .75, z: Z - .27, depan: .75, belakang: .4, lantai: .2, dx: -.3, tongkat: 'setir', lubang: false, panel: false, bahan: DALAM.abu });
+  kokpit(K, B, { y: -3.35, w: .6, z: Z - .27, depan: .5, belakang: .4, lantai: .21, dx: .34, tongkat: null, lubang: false, panel: false, peran: 'pembidik', bahan: DALAM.abu });
   K.add('panel_atas', `${kotak(.85, .06, .16, 0, -3.95, Z + .52, .02)} | add(${kotak(.05, .05, .9, 0, -3.95, Z + .02)}) | add(${kotak(.5, .3, .06, 0, -3.95, Z + .02, .02)})`, HITAM);
   K.ulang('panel_jam', silinder(.05, .012, 0, .036, 0, 'y', 12), [-.3, -.1, .1, .3].map(x => [x, -3.95, Z + .52]), M('plaster', hex('#dcd8c4'), .6));
   senapanBola(K, 'mghidung', .12, -5.5, Z - .15, { L: .7, dongak: -4 });
-  kokpit(K, B, { y: 1.35, w: .42, z: Z + .28, depan: .5, belakang: .55, lantai: .5, hadap: 180, panel: false, tongkat: null, peran: 'penembak punggung', bahan: DALAM.abu });
+  kokpit(K, B, { y: 1.32, w: .42, z: Z + .28, depan: .5, belakang: .55, lantai: .5, hadap: 180, panel: false, tongkat: null, peran: 'penembak punggung', bahan: DALAM.abu });
   ruangBom(K, B, -1.7, .55, .5, { zA: Z + .5, bahan: P, bom: [[.25, Z - .5, .18, 1.5], [.25, Z - .05, .18, 1.5]] });
   kulitBadan(K, 'badan', B, { bahan: A, bawah: { bahan: P, k: .15 }, kamu, panel: [-1.85, .7, 2.4, 4.2, 5.8, 7.6], garis: [[25, -3.2, 8], [-20, -3.2, 7]] });
-  kanopi(K, B, { st: [[.55, .3, Z + 1.05, 2.4], [.95, .42, Z + 1.5, 2.5], [1.4, .42, Z + 1.56, 2.4], [1.62, .4, Z + 1.5, 2.4]], bingkai: [.95, 1.3], rel: [90, 50], warna: A2, nama: 'pelindung' });
-  senapanBola(K, 'mgpunggung', 0, 1.85, Z + 1.18, { arah: 180, dongak: 14, L: .85 });
+  kanopi(K, B, { st: [[.55, .3, Z + 1.05, 2.4], [.95, .42, Z + 1.5, 2.5], [1.4, .42, Z + 1.56, 2.4], [1.74, .4, Z + 1.5, 2.4]], bingkai: [.95, 1.3], rel: [90, 50], warna: A2, nama: 'pelindung' });
+  senapanBola(K, 'mgpunggung', 0, 1.94, Z + 1.18, { arah: 180, dongak: 14, L: .85, dalam: .22 });
   // gondola perut
   K.add('gondola', badan([[-.9 + 1.7, .1, .05, .08, Z - .85], [1.2, .4, .05, .42, Z - .88, 2.6], [2.6, .4, .05, .45, Z - .82, 2.6], [3.6, .3, .05, .2, Z - .72, 2.4]], { seg: 20 }), P);
   senapanBola(K, 'mgperut', 0, 3.3, Z - 1.05, { arah: 180, dongak: -10, L: .7 });
@@ -323,7 +323,7 @@ buat('pengebom-cepat-serbaguna-41', { nama: 'Pengebom cepat serbaguna 1941', kel
   ruangBom(K, B, -.55, 1.95, .42, { zA: Z + .3, bahan: P, bom: [[.21, Z - .45, .14, 1.1, -.4], [.21, Z - .45, .14, 1.1, .8], [.21, Z - .1, .14, 1.1, -.4], [.21, Z - .1, .14, 1.1, .8]] });
   kulitBadan(K, 'badan', B, { bahan: A, bawah: { bahan: P, k: .1 }, kamu, panel: [-.8, 2.2, 3.4, 4.8, 6.2, 7.6], garis: [[28, -.8, 8], [-18, -.8, 7]] });
   kanopi(K, B, { st: [[-3.0, .4, Z + .84, 2.8], [-2.6, .54, Z + 1.36, 3], [-1.9, .56, Z + 1.48, 2.8], [-1.25, .54, Z + 1.42, 2.6], [-.72, .44, Z + 1.12, 2.4]], bingkai: [-2.6, -2.25, -1.85, -1.45, -1.05], rel: [90, 60, 30], warna: A2 });
-  senapanBola(K, 'mgbelakang', -.18, -.8, Z + 1.16, { arah: 180, dongak: 10, L: .75 }); senapanBola(K, 'mgbelakang', .18, -.8, Z + 1.16, { arah: 180, dongak: 10, L: .75 }); K.poros.mgbelakang = [0, Z + 1.16, .8];
+  senapanBola(K, 'mgbelakang', -.18, -.72, Z + 1.16, { arah: 180, dongak: 10, L: .75, dalam: .3 }); senapanBola(K, 'mgbelakang', .18, -.72, Z + 1.16, { arah: 180, dongak: 10, L: .75, dalam: .3 }); K.poros.mgbelakang = [0, Z + 1.16, .72];
   senapanBola(K, 'mghidung', .25, -3.05, Z + .95, { L: .75, dongak: 2 });
   const Bg = new Bentuk([[-3.75, .1, .05, .1, Z - .72, 2.6], [-3.3, .3, .05, .4, Z - .74, 2.8], [-1.6, .32, .05, .48, Z - .74, 2.8], [-.85, .26, .05, .28, Z - .74, 2.6]], { xc: .18, seg: 20 });
   K.add('gondola', Bg.solid, P); jendela(K, 'jendela_gondola', Bg, [-2.9], -28, .5, .18, { bingkai: A2 }); senapanBola(K, 'mgperut', .18, -.95, Z - 1.0, { arah: 180, dongak: -12, L: .7 });
@@ -381,14 +381,14 @@ buat('pengebom-tukik-kembar-42', { nama: 'Pengebom tukik dua mesin 1942', kelomp
   const kamu = [{ bahan: A2, poli: [pitaKamu(-2.8, 1.0, .2, .3, .3), pitaKamu(.2, 1.1, -.2, .3, 1.8), pitaKamu(3.4, 1.0, .2, .3, .9), pitaKamu(6.4, .9, -.2, .3, 2)] }];
   const B = new Bentuk([[-4.3, .1, .1, .12, Z - .05], [-4.15, .3, .3, .34, Z - .05], [-3.5, .5, .52, .56, Z - .02], [-2.4, .58, .68, .7, Z, 2.1], [-.6, .58, .7, .74, Z, 2.1], [1.4, .52, .62, .66, Z], [4, .36, .44, .42, Z + .08], [6.6, .18, .26, .22, Z + .2], [8.2, .05, .1, .08, Z + .26]], { seg: 26 });
   kokpit(K, B, { y: -1.85, w: .44, z: Z + .12, depan: .85, belakang: .42, lantai: .38, tongkat: 'setir', bidik: true });
-  kokpit(K, B, { y: -.75, w: .42, z: Z + .12, depan: .5, belakang: .5, lantai: .38, hadap: 180, panel: false, tongkat: null, peran: 'navigator-penembak' });
+  kokpit(K, B, { y: -.82, w: .42, z: Z + .07, depan: .5, belakang: .5, lantai: .34, hadap: 180, panel: false, tongkat: null, peran: 'navigator-penembak' });
   ruangBom(K, B, .1, 1.75, .34, { zA: Z + .25, bahan: P, bom: [[.17, Z - .38, .13, 1.15], [.17, Z - .06, .13, 1.15]] });
   kulitBadan(K, 'badan', B, { bahan: A, bawah: { bahan: P, k: .3 }, kamu, panel: [-3.0, -.1, 2.0, 3.2, 4.6, 6.0], garis: [[-15, -3.2, 7]] });
   // jendela bidik di bawah hidung
   [-25, -60, 205, 240].forEach(d => K.add('jendela_bidik', tempel(B, -3.6, d, [.75, .3, .03], { tanam: .7 }), M('glass', hex('#33464f'), .12, .2)));
   larasMG(K, 'senapan', cermin([.2, -3.75, Z + .2]), .55, .018);
   kanopi(K, B, { st: [[-2.75, .3, Z + .68, 2.6], [-2.35, .43, Z + 1.18, 2.8], [-1.6, .45, Z + 1.3, 2.6], [-.85, .42, Z + 1.24, 2.5], [-.45, .36, Z + 1.05, 2.4]], bingkai: [-2.35, -1.85, -1.35, -.9], rel: [90, 55, 25], warna: A2 });
-  senapanBola(K, 'mgbelakang', 0, -.3, Z + .98, { arah: 180, dongak: 12, L: .85 });
+  senapanBola(K, 'mgbelakang', 0, -.17, Z + .98, { arah: 180, dongak: 12, L: .85, dalam: .22 });
   const S = [[.42, -1.55, 3.3, Z - .38, .16, .02, 0], [xm, -1.45, 3.0, Z - .32, .155, .02, 0], ...ujungBulat([[2.9, -1.35, 2.75, Z - .28, .15, .02, 0], [8.0, -.1, 1.15, Z + .38, .1, .02, 0]], .58, .4)];
   sayapUtama(K, 'sayap', S, { atas: A, bawah: P, kamu, ail: [4.8, 7.8, .8], flap: [.7, 4.7, .8] });
   const zn = Z - .3;

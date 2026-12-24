@@ -74,7 +74,7 @@ aset('heli-ambulans-gelembung-51', { nama: 'Helikopter ambulans gelembung kaca 1
   K.add('bingkai_tengah', `${gel.loft(.006, -1.32, -1.28)} | cut(${gel.loft(-.012, -1.5, -1.1)})`, K.A);
   K.add('dinding_api', `${gel.loft(-.02, -.6, -.57)} | intersect(${kotak(4, 1, 1.0, 0, -.6, 1.0)})`, K.A);
   K.lantai(.7, [-2.0, -.62], { tebalKulit: .018 });
-  K.kokpit({ x: .34, y: -.95, z: 1.0, lantai: .7, panel: [-1.72, .78, 1.2, .3], gaya: 'jarum', kursi: 'polos', konsol: false });
+  K.kokpit({ x: .34, y: -.95, z: .89, lantai: .7, panel: [-1.72, .78, 1.2, .3], gaya: 'jarum', kursi: 'polos', konsol: false });
   // mesin 6 silinder tegak + tangki pelana + kipas
   K.add('mesin', `${kotak(.5, .52, .5, 0, .02, .98, .04)} | add(${silinder(.26, .3, 0, .0, 1.42, 'z', 20)})`, CAT('#6a6d6c', .5, .3));
   K.ulang('silinder_mesin', `${kotak(.3, .13, .16, 0, 0, 0, .02)} | add(${gab([-.1, 0, .1].map(q => kotak(.02, .15, .19, q, 0, 0)))})`, DUA.flatMap(([s]) => [-.17, .02, .21].map(y => [s * .4, y, 1.02])), BESI);
@@ -123,10 +123,11 @@ function hidungMesin(K, o) {
   K.pintuGeser(pintu, pintu[1][0] - pintu[0][0] + .06, { sisi: [-1], jendela: o.kacaPintu ? [o.kacaPintu] : [] });
   // lantai kokpit di atas, kabin di bawah
   K.lantai(o.dasar, [o.api, o.sekat]);
-  K.lantai(zk, [o.api, yk + .55], { nama: 'lantai_kokpit' });
+  const zl = zk - (o.turun || 0);   // lantai kokpit diturunkan supaya kepala pilot muat di bawah atap; jendela tetap
+  K.lantai(zl, [o.api, yk + .55], { nama: 'lantai_kokpit' });
   K.sekat('sekat_belakang', o.sekat - .02, { zBawah: o.dasar - .05, zAtas: o.langit });
-  K.add('sekat_kokpit', `${lam.loft(-.041, yk + .53, yk + .56)} | intersect(${kotak(9, 9, zk - o.dasar + .5, 0, yk, (zk + o.dasar + .5) / 2)}) | cut(${kotak(.62, 1, 1.2, .0, yk + .5, zk + .55)})`, K.D);
-  K.kokpit({ x: xk * .52, y: yk, z: zk + .34, lantai: zk, panel: [yk - .72, zk + .3, zk + .66, xk * 1.5], gaya: 'jarum', kursi: 'polos', atas: [yk + .05, o.langit - .06] });
+  K.add('sekat_kokpit', `${lam.loft(-.041, yk + .53, yk + .56)} | intersect(${kotak(9, 9, zl - o.dasar + .5, 0, yk, (zl + o.dasar + .5) / 2)}) | cut(${kotak(.62, 1, 1.2, .0, yk + .5, zl + .55)})`, K.D);
+  K.kokpit({ x: xk * .52, y: yk, z: zl + (o.turun ? .3 : .34), lantai: zl, panel: [yk - .72, zk + .3, zk + .66, xk * 1.5], gaya: 'jarum', kursi: 'polos', atas: [yk + .05, o.langit - .06] });
   const Y = deret(o.bangku[0], o.bangku[1], o.bangku[2]), xb = o.bangku[3];
   K.bangku('bangku', [...Y.map(y => [xb, y, o.dasar, -90]), ...Y.filter(y => y > pintu[1][0] || y < pintu[0][0] - .1).map(y => [-xb, y, o.dasar, 90])]);
   Y.forEach((y, i) => { K.duduk(K.rapat(xb, y, o.dasar), y, o.dasar + .45, -Math.PI / 2, `pasukan ${i + 1}`); });
@@ -141,7 +142,7 @@ function hidungMesin(K, o) {
 aset('heli-angkut-hidung-gembung-50', { nama: 'Helikopter angkut hidung gembung 1950', kelompok: ANGKUT, acuan: 'Sikorsky H-19 Chickasaw', tahun: 1950, ukuran: ukur({ D: 16.15, n: 3, a0: -75, badan: [-3.3, 10.9], T: 4.45 }) }, { cat: '#6c7049', cat2: '#5b5f3d', kabin: '#5a6048' }, K => {
   const lam = hidungMesin(K, {
     st: [[-3.35, .55, .8, 1.75, 2.4], [-2.9, .76, .52, 2.2, 2.6], [-2.3, .84, .42, 3.0, 3], [-1.6, .86, .42, 3.24, 3.4], [-.6, .86, .42, 3.26, 3.6], [1.3, .86, .42, 3.24, 3.6], [1.95, .7, .72, 3.14, 3], [2.7, .42, 1.68, 2.98, 2.4], [4.2, .3, 2.0, 2.82, 2.2], [8.4, .16, 2.3, 2.7, 2.1]],
-    hidung: [.8, 1.3, 2.2], yk: -1.62, zk: 1.98, xk: .72, api: -2.15, sekat: 1.35, dasar: .6, langit: 3.18, pintu: [[-.75, .66], [.5, .66], [.5, 2.3], [-.75, 2.3]], kacaPintu: segi(-.4, 1.35, .15, 1.95), jendela: [[.95, 1.75, .22]], cincin: [-2.6, 1.5, 2.8, 4.2, 5.6, 7.0], bangku: [-.6, 1.05, 4, .52], jala: [[-2.85, 1.35, .34, .55]], hatch: [[-2.75, .7, -2.3, 1.7]],
+    hidung: [.8, 1.3, 2.2], yk: -1.62, zk: 1.98, turun: .24, xk: .72, api: -2.15, sekat: 1.35, dasar: .6, langit: 3.18, pintu: [[-.75, .66], [.5, .66], [.5, 2.3], [-.75, 2.3]], kacaPintu: segi(-.4, 1.35, .15, 1.95), jendela: [[.95, 1.75, .22]], cincin: [-2.6, 1.5, 2.8, 4.2, 5.6, 7.0], bangku: [-.6, 1.05, 4, .52], jala: [[-2.85, 1.35, .34, .55]], hatch: [[-2.75, .7, -2.3, 1.7]],
   });
   K.tutup('punggung', new Lambung([[-.75, .32, 3.0, 3.3, 2.6], [0, .42, 3.0, 3.6, 2.8], [1.0, .36, 3.0, 3.46, 2.6], [2.2, .16, 2.8, 3.1, 2.4]], { hidung: [.3, 3.2] }).loft());
   K.add('sirip', sirip([[1.35, 7.6, .55, 0, .1], [2.3, 7.75, 1.15, 0, .12], [3.45, 8.35, .62, 0, .12]]), K.A);
@@ -160,7 +161,7 @@ aset('heli-angkut-hidung-gembung-50', { nama: 'Helikopter angkut hidung gembung 
 aset('heli-angkut-punggung-landai-54', { nama: 'Helikopter angkut punggung landai 1954', kelompok: ANGKUT, acuan: 'Sikorsky H-34 Choctaw', tahun: 1954, ukuran: ukur({ D: 17.07, n: 4, a0: 18, badan: [-3.6, 11.9], T: 4.85 }) }, { cat: '#6a6f4d', cat2: '#585c40', kabin: '#5a6048' }, K => {
   const lam = hidungMesin(K, {
     st: [[-3.6, .5, .85, 1.7, 2.3], [-3.2, .72, .58, 2.1, 2.5], [-2.5, .88, .42, 2.95, 3], [-1.8, .92, .4, 3.36, 3.4], [-.6, .92, .4, 3.4, 3.6], [1.6, .92, .4, 3.36, 3.6], [3.0, .8, .55, 3.02, 3.2], [5.0, .5, .95, 2.45, 2.7], [7.6, .28, 1.35, 1.98, 2.4], [9.4, .14, 1.62, 1.95, 2.2]],
-    hidung: [.75, 1.25, 2.2], yk: -1.82, zk: 2.08, xk: .78, api: -2.4, sekat: 2.6, dasar: .58, langit: 3.28, pintu: [[-.7, .64], [.7, .64], [.7, 2.3], [-.7, 2.3]], kacaPintu: segi(-.35, 1.3, .35, 1.9), jendela: [[1.05, 1.65, .2], [1.85, 1.65, .2]], cincin: [-2.9, 1.2, 3.2, 4.6, 6.2, 7.8], bangku: [-.55, 2.2, 6, .56], jala: [[-3.0, 1.55, .3, .4]], hatch: [[-3.05, .75, -2.55, 1.9], [4.0, 1.2, 4.7, 1.9]],
+    hidung: [.75, 1.25, 2.2], yk: -1.82, zk: 2.08, turun: .24, xk: .78, api: -2.4, sekat: 2.6, dasar: .58, langit: 3.28, pintu: [[-.7, .64], [.7, .64], [.7, 2.3], [-.7, 2.3]], kacaPintu: segi(-.35, 1.3, .35, 1.9), jendela: [[1.05, 1.65, .2], [1.85, 1.65, .2]], cincin: [-2.9, 1.2, 3.2, 4.6, 6.2, 7.8], bangku: [-.55, 2.2, 6, .56], jala: [[-3.0, 1.55, .3, .4]], hatch: [[-3.05, .75, -2.55, 1.9], [4.0, 1.2, 4.7, 1.9]],
   });
   K.tutup('punggung', new Lambung([[-.95, .34, 3.1, 3.42, 2.6], [-.1, .48, 3.1, 3.78, 2.8], [1.3, .42, 3.1, 3.62, 2.6], [3.0, .2, 2.7, 3.12, 2.4]], { hidung: [.35, 3.3] }).loft());
   K.add('sirip', sirip([[1.75, 7.7, 2.1, 0, .11], [2.4, 8.4, 1.6, 0, .12], [3.7, 9.6, .85, 0, .12], [3.82, 9.7, .65, 0, .1]]), K.A);
@@ -180,7 +181,7 @@ aset('heli-angkut-hidung-mesin-53', { nama: 'Helikopter angkut hidung mesin 1953
   const biru = CAT('#8fa6ab', .65);
   const lam = hidungMesin(K, {
     st: [[-4.3, .62, 1.0, 1.95, 2.3], [-3.8, .88, .72, 2.45, 2.5], [-3.0, 1.0, .55, 3.2, 3], [-2.2, 1.04, .52, 3.6, 3.4], [-.8, 1.05, .52, 3.64, 3.6], [2.6, 1.05, .52, 3.6, 3.4], [3.9, .86, .9, 3.45, 2.8], [5.2, .55, 1.95, 3.25, 2.4], [7.0, .4, 2.3, 3.08, 2.2], [11.4, .22, 2.62, 3.02, 2.1]],
-    hidung: [.9, 1.5, 2.2], yk: -2.2, zk: 2.3, xk: .84, api: -2.85, sekat: 2.7, dasar: .78, langit: 3.52, pintu: [[-1.0, .84], [.35, .84], [.35, 2.5], [-1.0, 2.5]], kacaPintu: segi(-.6, 1.6, -.1, 2.1), jendela: [[.85, 1.95, .2], [1.6, 1.95, .2], [2.3, 1.95, .2]], cincin: [-3.4, 2.9, 4.4, 6, 7.8, 9.6], bangku: [-.8, 2.3, 6, .64], jala: [[-3.6, 1.75, .34, .5]], hatch: [[-3.75, .95, -3.15, 2.1]],
+    hidung: [.9, 1.5, 2.2], yk: -2.2, zk: 2.3, turun: .19, xk: .84, api: -2.85, sekat: 2.7, dasar: .78, langit: 3.52, pintu: [[-1.0, .84], [.35, .84], [.35, 2.5], [-1.0, 2.5]], kacaPintu: segi(-.6, 1.6, -.1, 2.1), jendela: [[.85, 1.95, .2], [1.6, 1.95, .2], [2.3, 1.95, .2]], cincin: [-3.4, 2.9, 4.4, 6, 7.8, 9.6], bangku: [-.8, 2.3, 6, .64], jala: [[-3.6, 1.75, .34, .5]], hatch: [[-3.75, .95, -3.15, 2.1]],
     loreng: () => [[biru, [kotak(9, 40, 2, 0, 0, .02, 0, [1.2, 0, 0])]]],
   });
   K.add('pintu_cangkang', kotak(.02, 1.9, .02, 0, 3.6, .9), K.G);

@@ -141,7 +141,7 @@ export function kokpit(K, T, { y0, y1, zl, yk, panes, yc = yk, lebar = .52, kurs
   const semua = panes.flatMap(([a, b, c, d]) => (a < 0 && b > 0 ? [[a, b, c, d]] : [[a, b, c, d], [-b, -a, c, d]]));
   const J = K.unik('_jend').slice(1), H = K.unik('_kab').slice(1);
   K.temp(J, satukan(semua.map(p => baji(yc, ...p))));
-  K.temp(H, `${T.padat(y0, y1, tebal)} | intersect(${kotak(20, 60, Math.min(langit, zl + 6) - zl, 0, 0, (zl + Math.min(langit, zl + 6)) / 2)})`);
+  K.temp(H, `${T.padat(y0, y1, tebal)} | intersect(${kotak(20, 90, Math.min(langit, zl + 6) - zl, 0, 0, (zl + Math.min(langit, zl + 6)) / 2)})`);
   T.lubang.push(`_${H}`, `_${J}`);
   const ya = Math.max(T.y0 + .12, yc - 9), yb = Math.min(T.y1, y1 + 1);
   K.temp(J + 'k', T.kulit(ya, yb, -.012, .035)); K.temp(J + 'b', T.kulit(ya, yb, .012, .03));
@@ -183,14 +183,14 @@ export function kanopi(K, awalan, st, alas, { cincin = [], balok = false, t = .0
   return T;
 }
 /** Hidung kaca berangka (pos pembidik/navigator): badan T dari ujung y0 sampai y1. rongga ikut dilubangi. */
-export function hidungKaca(K, T, y0, y1, { cincin = [], jari = 8, bingkai = GELAP, zl = null, wilayah = null, orang = true } = {}) {
+export function hidungKaca(K, T, y0, y1, { cincin = [], jari = 8, bingkai = GELAP, zl = null, wilayah = null, orang = true, jok = .3 } = {}) {
   const w = wilayah || ANTARA(y0 - 1, y1), zc = T.v(y1)[4], H = K.unik('_hk').slice(1), R = T.v(y1)[1];
   K.temp(H, `${T.padat(y0 + .03, y1 + R * 1.5, .07)}`); T.lubang.push(`_${H}`, w);
   K.add('hidung_kaca', `${T.padat(y0, y1 + .1, .004)} | cut(${T.padat(y0 + .03, y1 + .2, .03)}) | intersect(${w})`, BENING);
   const D = [...[...cincin, y1 - .03].map(y => kotak(12, .06, 12, 0, y, zc)), ...Array.from({ length: jari / 2 }, (_, i) => kotak(.05, 90, 12, 0, 0, zc, 0, [0, (i * 360) / jari, 0]))];
   K.temp(H + 'b', `${T.padat(y0, y1 + .1, -.008)} | cut(${T.padat(y0 + .04, y1 + .2, .045)}) | intersect(${w})`);
   K.add('hidung_rangka', `_${H}b | intersect(${satukan(D)})`, bingkai);
-  if (orang) { const z = (zl ?? T.z(y1, 0, -1) + .16) + .3; kursiAwak(K, 'kursi_bidik', [[0, y1 + R * .75, z]], { kepala: false }); K.add('alat_bidik', `${silinder(.07, .4, 0, y1 + R * .1, z + .1)} | add(${kotak(.26, .22, .2, 0, y1 + R * .1, z + .3, .03)})`, HITAM); K.duduk(0, y1 + R * .75, z, 'pembidik', { lantai: .3 }); }
+  if (orang) { const z = (zl ?? T.z(y1, 0, -1) + .16) + jok; kursiAwak(K, 'kursi_bidik', [[0, y1 + R * .75, z]], { kepala: false }); K.add('alat_bidik', `${silinder(.07, .4, 0, y1 + R * .1, z + .1)} | add(${kotak(.26, .22, .2, 0, y1 + R * .1, z + .3, .03)})`, HITAM); K.duduk(0, y1 + R * .75, z, 'pembidik', { lantai: jok }); }
 }
 
 /* =====================================================================================================
@@ -435,7 +435,7 @@ aset('pengebom-sayap-lebar-49', { nama: 'Pengebom jet sayap lebar 1949', kelompo
 aset('pengebom-hidung-kaca-48', { nama: 'Pengebom jet hidung kaca 1948', kelompok: PB, acuan: 'Il-28', tahun: 1948, ukuran: [21.45, 17.65, 6.7] }, K => {
   const A = CAT('#aeb5b3', .45, .35), Z = 2.3;
   const T = new Tubuh(K, [[-8.8, .25, .25, .25, Z - .1], [-8.5, .48, .5, .48, Z - .08], [-7.4, .7, .74, .74, Z - .04], [-6, .82, .86, .86, Z], [1.5, .84, .88, .86, Z], [5.5, .62, .7, .52, Z + .2], [7.9, .46, .5, .4, Z + .36], [8.8, .4, .46, .4, Z + .36]], { seg: 30 });
-  hidungKaca(K, T, -8.8, -7.3, { cincin: [-8.1], jari: 8 });
+  hidungKaca(K, T, -8.8, -7.3, { cincin: [-8.1], jari: 8, jok: .24 });
   kanopi(K, 'kanopi_', [[-6.1, .05, .05, .1, 3.02], [-5.5, .4, .42, .2, 3.02], [-4.7, .46, .6, .2, 3.02], [-3.9, .42, .52, .2, 3.02], [-2.6, .1, .12, .1, 3.04]], 3.05, { cincin: [-5.3, -3.9], badan: T });
   isiKokpit(K, { X: [0], y: -4.5, zl: 2.0, w: .46, tinggi: .4, panelY: .72, dinding: GELAP, yb: -3.9, wb: .4, hb: .7 }); K.duduk(0, -4.5, 2.4, 'pilot');
   // pos penembak ekor berkaca + dua meriam
@@ -518,8 +518,8 @@ aset('pengebom-delta-supersonik-56', { nama: 'Pengebom delta supersonik 1956', k
   const A = CAT('#bcc2c4', .34, .55), Z = 4.0;
   const T = new Tubuh(K, [[-13.2, .1, .1, .1, Z - .1], [-12, .34, .34, .34, Z - .06], [-10, .62, .66, .62, Z], [-7.5, .78, .86, .78, Z], [-3, .74, .86, .74, Z], [2, .62, .78, .62, Z], [7, .56, .7, .56, Z], [11, .34, .44, .34, Z + .05], [13.6, .08, .1, .08, Z + .1]], { seg: 28 });
   K.add('pitot', `${silinder(.03, 1.9, 0, -14.1, Z - .1, 'y', 8)} | add(cone(0.03,0.1,0.5,segs=12) | rot(90,0,0) | move(0,-13.2,${Z - .1}))`, HITAM);
-  kanopi(K, 'kanopi_', [[-11.3, .05, .05, .1, Z + .42], [-10.3, .42, .52, .2, Z + .42], [-9.2, .52, .74, .2, Z + .42], [-7.6, .3, .5, .2, Z + .5]], Z + .5, { cincin: [-10.3, -9.0], balok: true, badan: T, dalam: .75, sisip: .5 });
-  isiKokpit(K, { X: [0], y: -9.2, zl: Z - .12, w: .5, tinggi: .36, panelY: .7, dinding: GELAP, yb: -8.5, wb: .4, hb: .7 }); K.duduk(0, -9.2, Z + .24, 'pilot');
+  kanopi(K, 'kanopi_', [[-11.3, .05, .05, .1, Z + .42], [-10.3, .42, .52, .2, Z + .42], [-9.2, .52, .78, .2, Z + .42], [-7.6, .3, .5, .2, Z + .5]], Z + .5, { cincin: [-10.3, -9.0], balok: true, badan: T, dalam: .75, sisip: .5 });
+  isiKokpit(K, { X: [0], y: -9.2, zl: Z - .31, w: .5, tinggi: .33, panelY: .7, dinding: GELAP, yb: -8.5, wb: .4, hb: .7 }); K.duduk(0, -9.2, Z + .02, 'pilot', { lantai: .33 });
   T.jendela('jendela', [-7.0, -5.2], Z + .45, { w: .2, h: .16 });
   T.buat(A); T.cincin('garis', [-11.6, -7.9, -6.1, -4.2, -.5, 3.5, 7.4, 10]); T.warna('palka', -7.6, -4.4, [-6.9, -5.1].map(y => kotak(.8, 1.1, 2, 0, y, Z + 1.6)), CAT('#8f9698', .5, .3));
   const W = new Sayap([[.4, -6.6, 15.9, Z - .25, .045, 0], [2.9, -2.3, 11.4, Z - .27, .045, 0], [8.2, 6.9, 2.3, Z - .32, .04, 0], [8.65, 7.7, .9, Z - .33, .04, 0]]);
@@ -570,7 +570,7 @@ aset('pengebom-sayap-sabit-58', { nama: 'Pengebom sayap sabit 1958', kelompok: P
   const A = CAT('#d4d7d4', .5, .1), B = CAT('#aab0b0', .55), Z = 2.8;
   const T = new Tubuh(K, [[-16.2, .05, .05, .05, Z - .1], [-15.4, .32, .32, .34, Z - .12], [-14, .74, .82, .8, Z - .14], [-12.2, 1.2, 1.32, 1.35, Z - .16], [-10, 1.52, 1.6, 1.62, Z - .1], [-7, 1.55, 1.6, 1.7, Z], [2, 1.42, 1.4, 1.55, Z], [9, 1.1, 1.15, 1.0, Z + .2], [14.5, .62, .72, .55, Z + .5], [16.9, .32, .4, .3, Z + .6]], { seg: 32 });
   K.add('pitot', silinder(.035, 1.4, 0, -16.6, Z - .1, 'y', 8), HITAM);
-  kokpit(K, T, { y0: -14.6, y1: -11.4, zl: 2.25, yk: -12.3, yc: -11.9, lebar: .45, tinggi: .42, panes: [[2.5, 26, 3.05, 3.62], [29, 56, 3.05, 3.66], [60, 88, 3.1, 3.66], [92, 116, 3.2, 3.66]], panelY: .8 });
+  kokpit(K, T, { y0: -14.6, y1: -11.4, zl: 2.25, yk: -12.3, yc: -11.9, lebar: .45, tinggi: .35, panes: [[2.5, 26, 3.05, 3.62], [29, 56, 3.05, 3.66], [60, 88, 3.1, 3.66], [92, 116, 3.2, 3.66]], panelY: .8 });
   K.add('hidung_kaca', `${T.kulit(-15.2, -13.9, .008, .03)} | intersect(${satukan([-1, 1].map(s => kotak(.9, .8, .3, s * .8, -14.55, Z - .4)))})`, KACA);
   ruangBom(K, T, -3.4, 5.2, 1.0, 1.9, { bahan: B });
   T.buat(A); T.cincin('garis', [-14.9, -10.9, -7.2, -3.8, 5.6, 9.2, 13]); T.pintu('palka_awak', -1, -10.2, 2.5, .8, 1.4); bilahAntena(K, 'antena', T, [-8, 3]); T.jendela('jendela', [-9.0], 3.1, { w: .16, h: .16 });
@@ -628,7 +628,7 @@ function mulutKotak(K, nama, xc, y0, y1, w, h, z, bahan, { condong = 12, seg = 1
 aset('pengebom-sayap-ayun-83', { nama: 'Pengebom sayap ayun 1983', kelompok: PB, acuan: 'Tu-22M3', tahun: 1983, ukuran: [34.3, 42.5, 11.05] }, K => {
   const A = CAT('#8a9496', .6, .08), B = CAT('#d3d6d2', .55), Z = 3.15;
   const T = new Tubuh(K, [[-21.2, .04, .04, .04, Z + .1], [-20.4, .24, .24, .24, Z + .06], [-18.4, .68, .72, .66, Z], [-16, 1.0, 1.15, .95, Z], [-13.4, 1.1, 1.25, 1.08, Z], [-8, 1.2, 1.2, 1.15, Z, 2.4], [0, 1.7, 1.15, 1.2, Z, 2.8], [8, 1.75, 1.1, 1.15, Z, 2.8], [16, 1.6, 1.05, 1.0, Z + .1, 2.5], [19.3, 1.45, .92, .85, Z + .12, 2.4]], { seg: 32 });
-  kokpit(K, T, { y0: -17.4, y1: -12.6, zl: 2.75, yk: -15.2, yc: -14.7, lebar: .42, tebal: .07, panes: [[2.5, 26, 3.72, 4.2], [29, 60, 3.68, 4.22], [64, 90, 3.7, 4.22]], belakang: [[-.42, -13.5], [.42, -13.5]], panelY: .8 }); T.jendela('jendela', [-13.6], 3.95, { w: .26, h: .2 });
+  kokpit(K, T, { y0: -17.4, y1: -12.6, zl: 2.67, yk: -15.2, yc: -14.7, lebar: .42, tinggi: .4, tebal: .07, panes: [[2.5, 26, 3.72, 4.2], [29, 60, 3.68, 4.22], [64, 90, 3.7, 4.22]], belakang: [[-.42, -13.5], [.42, -13.5]], panelY: .8 }); T.jendela('jendela', [-13.6], 3.95, { w: .26, h: .2 });
   ruangBom(K, T, -3.4, 3.4, .75, 1.3, { bahan: B });
   T.buat(A, { warna: [['perut', BAWAH(Z - .5), B], ['radom', ANTARA(-30, -18.4), PUTIH]] }); T.cincin('garis', [-18.2, -12.4, 6, 10, 14]); T.jalur('garis_sisi', 2, 18, Z + .4, { n: 4 });
   K.add('belalai', `${silinder(.05, 1.6, 0, -20.6, Z + .62, 'y', 8)} | add(${prismaX([[-19.9, Z + .3], [-18.4, Z + .6], [-18.4, Z + .78], [-19.9, Z + .68]], -.07, .07)})`, A);
@@ -777,7 +777,7 @@ aset('pengebom-mach-tiga-64', { nama: 'Pengebom purwarupa mach tiga 1964', kelom
   const A = CAT('#e6e6e1', .45, .05), B = CAT('#b7bbba', .5), Z = 4.9;
   const T = new Tubuh(K, [[-26.4, .04, .04, .04, Z - .5], [-25.2, .32, .3, .32, Z - .45], [-22.6, .85, .8, .8, Z - .3], [-19.6, 1.12, 1.2, 1.05, Z - .1], [-16, 1.2, 1.35, 1.15, Z], [-6, 1.2, 1.3, 1.15, Z], [4, 1.15, 1.1, 1.0, Z - .05], [14, .8, .7, .7, Z - .15], [22, .2, .14, .2, Z - .2]], { seg: 30 });
   K.add('pitot', silinder(.04, 2.4, 0, -27.5, Z - .5, 'y', 8), HITAM);
-  kokpit(K, T, { y0: -21.4, y1: -17.4, zl: Z - .55, yk: -19.4, yc: -18.9, lebar: .45, panes: [[2.5, 26, Z + .45, Z + 1.0], [29, 56, Z + .42, Z + 1.02], [60, 84, Z + .45, Z + 1.0]], bingkai: GELAP }); T.jendela('jendela', [-17.6], Z + .55, { w: .24, h: .17 });
+  kokpit(K, T, { y0: -21.4, y1: -17.4, zl: Z - .55, yk: -19.4, yc: -18.9, lebar: .45, tinggi: .4, panes: [[2.5, 26, Z + .45, Z + 1.0], [29, 56, Z + .42, Z + 1.02], [60, 84, Z + .45, Z + 1.0]], bingkai: GELAP }); T.jendela('jendela', [-17.6], Z + .55, { w: .24, h: .17 });
   T.buat(A, { warna: [['radom', ANTARA(-40, -23.4), B]] }); T.cincin('garis', [-17.0, -13.5, -10, -6.5, -2], { bahan: B }); T.warna('antisilau', -23.2, -20.9, `${kotak(.9, 3, 4, 0, -22, Z + 2)}`, GELAP);
   new Sayap([[.7, -17.8, 5.6, Z + .85, .035, 0], [4.0, -15.0, 2.9, Z + .85, .035, 0], [4.4, -14.6, 2.3, Z + .85, .03, 0]]).pasang(K, 'kanard', { bahan: A, garis: B, kemudi: { id: 'kanard', x0: 1.4, x1: 4.35, u: .72 } });
   // delta + ujung sayap yang menekuk

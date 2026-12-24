@@ -12,11 +12,11 @@ Generator: `tools/forma/kit-alut-heli-alat.mjs` (alat, tanpa aset), `kit-alut-he
 ## Isi ruang (`-dalam`)
 | kunci | KB | `buka` | duduk / berdiri / kamera |
 |---|---|---|---|
-| heli-angkut-rotor-ganda-06-dalam | 290 | bukaa | 28 / 3 / 3 |
-| heli-angkut-jendela-bundar-77-dalam | 292 | bukaa | 21 / 2 / 3 |
-| heli-angkut-serbaguna-79-dalam | 193 | bukaa, pintul | 12 / 0 / 2 |
+| heli-angkut-rotor-ganda-06-dalam | 292 | bukaa | 28 / 3 / 3 |
+| heli-angkut-jendela-bundar-77-dalam | 295 | bukaa | 21 / 2 / 3 |
+| heli-angkut-serbaguna-79-dalam | 195 | bukaa, pintul | 12 / 0 / 2 |
 | heli-serang-angkut-76-dalam | 153 | bukaa | 10 / 0 / 3 |
-| heli-rotor-miring-07-dalam | 262 | bukaa | 24 / 2 / 3 |
+| heli-rotor-miring-07-dalam | 265 | bukaa | 24 / 2 / 3 |
 
 `bukaa` = dinding sisi x negatif + roda, tangki, dan sayap di sisi itu. Atap tidak ikut dibuka karena menopang mesin dan rotor. Tipe lain hanya berisi kokpit, lantai, dan bangku di berkas luarnya.
 
@@ -35,7 +35,7 @@ UH-60 dan Mi-24 tanpa titik berdiri: langit-langit kabinnya ±1,7 m. Bangku UH-6
 | heli-kincir-silang-42 | Flettner Fl 282 | 10.93 × 11.05 × 2.51 | 11.02 × 11.02 × 2.45 | -1% / 0% / +2% | 142 | dua rotor silang; poros part dibuat tegak, aslinya miring ±12° |
 | heli-latih-kain-44 | Sikorsky R-4B | 9.88 × 14.51 × 3.22 | 9.85 × 13.99 × 3.3 | 0% / +4% / -2% | 220 |  |
 | heli-ambulans-gelembung-51 | Bell H-13 Sioux | 3.41 × 12.17 × 2.93 | 3.5 × 12.84 × 2.95 | -3% / -5% / -1% | 166 | tandu samping, titik.rebah untuk korban |
-| heli-angkut-hidung-gembung-50 | Sikorsky H-19 Chickasaw | 13.75 × 17.75 × 4.36 | 13.74 × 18.76 × 4.45 | 0% / -5% / -2% | 251 | panjang −5%: posisi bilah diam |
+| heli-angkut-hidung-gembung-50 | Sikorsky H-19 Chickasaw | 13.75 × 17.75 × 4.36 | 13.74 × 18.76 × 4.45 | 0% / -5% / -2% | 250 | panjang −5%: posisi bilah diam |
 | heli-angkut-punggung-landai-54 | Sikorsky H-34 Choctaw | 16.42 × 19.49 × 4.84 | 16.39 × 20.1 × 4.85 | 0% / -3% / 0% | 261 |  |
 | heli-angkut-hidung-mesin-53 | Mi-4 | 20.07 × 23.37 × 5.09 | 20.17 × 23.98 × 5.2 | 0% / -3% / -2% | 283 | perut biru hampir tidak terlihat dari samping |
 | heli-intai-mesin-terbuka-60 | Alouette III (SA 316) | 9.36 × 12.7 × 3.03 | 9.38 × 12.72 × 3 | 0% / 0% / +1% | 256 |  |
@@ -58,7 +58,7 @@ UH-60 dan Mi-24 tanpa titik berdiri: langit-langit kabinnya ±1,7 m. Bangku UH-6
 | heli-angkut-rotor-ganda-64 | CH-46E Sea Knight | 13.7 × 25.7 × 5.09 | 13.5 × 25.7 × 5.09 | +1% / 0% / 0% | 366 | ramp + pintub |
 | heli-angkut-tujuh-bilah-81 | CH-53E Super Stallion | 23.64 × 30.04 × 8.9 | 23.8 × 30.2 × 8.97 | -1% / -1% / -1% | 369 | ramp |
 | heli-angkut-tujuh-bilah-22 | CH-53K King Stallion | 23.59 × 30.04 × 8.9 | 23.8 × 30.2 × 8.97 | -1% / -1% / -1% | 368 | ramp; badan lebih lebar, mesin lebih gemuk |
-| heli-derek-terbang-62 | CH-54 Tarhe | 21.95 × 25.75 × 7.64 | 21.95 × 25.67 × 7.75 | 0% / 0% / -1% | 290 | kotak muatan = part peti |
+| heli-derek-terbang-62 | CH-54 Tarhe | 21.95 × 25.75 × 7.64 | 21.95 × 25.67 × 7.75 | 0% / 0% / -1% | 292 | kotak muatan = part peti |
 | heli-angkut-raksasa-83 | Mi-26 | 31.6 × 39.6 × 11.46 | 31.61 × 39.86 × 11.6 | 0% / -1% / -1% | 431 | tinggi termasuk rotor ekor berputar (8,15 m sampai kepala rotor) |
 | heli-rotor-miring-07 | MV-22 Osprey | 25.5 × 19.19 × 6.89 | 25.78 × 19.1 × 6.73 | -1% / 0% / +2% | 353 | interior penuh; nasell/naselr 0 = tegak, 1,57 = rebah ke depan |
 | heli-rotor-miring-26 | MV-75 (V-280 Valor) | 24.9 × 15.6 × 5.74 | 24.93 × 15.6 × 5.8 | 0% / 0% / -1% | 277 | purwarupa: tinggi perkiraan |
@@ -67,15 +67,18 @@ UH-60 dan Mi-24 tanpa titik berdiri: langit-langit kabinnya ±1,7 m. Bangku UH-6
 | heli-angkut-serbaguna-79 | UH-60L | 15.86 × 19.59 × 5.21 | 15.71 × 19.46 × 5.13 | +1% / +1% / +2% | 330 | interior penuh; pintu geser dua sisi |
 | heli-pasukan-khusus-95 | MH-60K/M | 15.86 × 19.59 × 5.21 | 15.71 × 19.46 × 5.13 | +1% / +1% / +2% | 371 | pipa isi bahan bakar, bola optik + radar hidung |
 | heli-angkut-lima-bilah-18 | Harbin Z-20 | 15.42 × 19.73 × 5.21 | 15.41 × 19.65 × 5.2 | 0% / 0% / 0% | 333 | saudara 79 berotor 5 bilah |
-| heli-pengintai-telur-66 | OH-6A | 7.71 × 9.18 × 2.46 | 7.71 × 9.16 × 2.48 | 0% / 0% / -1% | 176 |  |
+| heli-pengintai-telur-66 | OH-6A | 7.71 × 9.18 × 2.46 | 7.71 × 9.16 × 2.48 | 0% / 0% / -1% | 174 |  |
 | heli-serang-pemburu-tank-84 | AH-64A | 14.22 × 17.78 × 4.64 | 14.05 × 17.72 × 4.67 | +1% / 0% / -1% | 302 |  |
 | heli-serang-radar-tiang-11 | AH-64E | 14.22 × 17.78 × 4.94 | 14.05 × 17.72 × 4.95 | +1% / 0% / 0% | 308 |  |
 | heli-serang-ramping-67 | AH-1G | 3.24 × 16.21 × 3.95 | 3.24 × 16.36 × 4.12 | 0% / -1% / -4% | 222 | rotor 2 bilah searah badan, jadi lebarnya kecil |
 | heli-serang-ramping-10 | AH-1Z | 14.18 × 17.18 × 4.39 | 14.09 × 17.35 × 4.37 | +1% / -1% / 0% | 283 |  |
-| heli-serang-angkut-76 | Mi-24D/Mi-35 | 16.44 × 20.9 × 6.18 | 16.45 × 21.45 × 6.4 | 0% / -3% / -3% | 434 | interior penuh; pintu belah atas-bawah diam TERBUKA (bukan part); ruang kepala penembak depan ±1,14 m |
+| heli-serang-angkut-76 | Mi-24D/Mi-35 | 16.44 × 20.9 × 6.18 | 16.45 × 21.45 × 6.4 | 0% / -3% / -3% | 434 | interior penuh; pintu belah atas-bawah diam TERBUKA (bukan part) |
 | heli-serang-malam-09 | Mi-28N | 16.25 × 20.9 × 5.25 | 16.36 × 20.95 × 5 | -1% / 0% / +5% | 360 | tinggi termasuk rotor ekor X |
+
+## Cek awak (`cek-awak.mjs`, tentara 1,75 m di semua titik duduk dan berdiri)
+0 dari 49 benda dengan kepala menembus. Yang dibetulkan (jok/lantai diturunkan, bentuk luar tetap): heli-angkut-punggung-landai-54, heli-angkut-hidung-gembung-50, heli-angkut-hidung-mesin-53 (lantai kokpit turun 19–24 cm), heli-intai-mesin-terbuka-60, heli-serang-ringan-90, heli-antitank-ringan-79, heli-serang-berundak-14, heli-ambulans-gelembung-51, heli-pengintai-telur-66, heli-intai-kipas-ekor-73, heli-serbaguna-mungil-65.
 
 ## Kelemahan yang masih ada
 - 39 dari 49 berkas luar di atas target 260 KB (rata-rata 299, terbesar 434 KB).
 - Loreng ikut tampil di dinding dalam kabin pada tipe berloreng yang tidak punya `-dalam` (mis. sponson-78, segi-enam-07).
-- Tokoh belum didudukkan sungguhan di titik duduk; muat atau tidaknya baru dihitung dari ukuran.
+- Alat cek awak hanya mengukur kepala. Siku, bahu, dan lutut tokoh belum diukur; bangku UH-60 dan Mi-17 rapat, bahu kemungkinan bersentuhan. Isi berkas `-dalam` ikut diukur, tapi benda berulang (InstancedMesh: kursi, bangku, tongkat) dilewati alat itu, jadi kepala terhadap sandaran kursi belum terukur.

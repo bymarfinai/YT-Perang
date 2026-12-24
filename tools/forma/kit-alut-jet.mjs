@@ -75,6 +75,10 @@ export class Kulit {
   }
   puncak(s) { return Math.max(...this.titik(this.baris(s)).map(p => p[1])); }
   perut(s) { return Math.min(...this.titik(this.baris(s)).map(p => p[1])); }
+  /** separuh lebar kulit pada ketinggian z (0 kalau di luar badan) */
+  separuh(s, z) { const p = this.titik(this.baris(s)); let x = 0; p.forEach((a, i) => { const b = p[(i + 1) % p.length]; if ((a[1] - z) * (b[1] - z) <= 0 && a[1] !== b[1]) x = Math.max(x, a[0] + ((b[0] - a[0]) * (z - a[1])) / (b[1] - a[1])); }); return x; }
+  /** ketinggian terendah yang separuh lebarnya sudah >= x */
+  dasarDi(s, x) { const z0 = this.perut(s); for (let z = z0; z < z0 + 1.2; z += .01) if (this.separuh(s, z) >= x) return z; return z0 + .07; }
   lebar(s) { return Math.max(...this.titik(this.baris(s)).map(p => p[0])); }
   /** loft antara a..b; bagian: 'semua' | 'atas' | 'bawah' (terbelah di pinggang, geser k titik) */
   loft(a = this.a0, b = this.a1, bagian = 'semua', k = 0, g = 0) {
@@ -471,22 +475,32 @@ const gabung = L => L.map((q, i) => (i ? `add(${q})` : q)).join(' | ');
     this.poros[id] = pr; this.gerak[id] = gr;
     // lubang kokpit mengikuti denah kanopi
     const kr = q.kursi, a0 = Math.max(s0 + (sp > s0 ? .22 : .5), kr[0][0] - 1.35), a1 = Math.min(s1 - .06, kr.at(-1)[0] + .52);
-    const jok = kr.map(([s, naik = 0]) => { const p = di(s); return Math.min(p[3] - .12, p[3] + p[2] - 1.09) + naik; });
+    // jok dibatasi lengkung kaca di atas helm tokoh kita (pusat kepala .86 di atas jok, jari-jari .2), termasuk kursi yang bergeser ke samping
+    const atap = (s, x) => { const p = di(s), u = Math.min(Math.abs(x) / p[1], .98); return p[3] + p[2] * (1 - u ** e) ** (1 / e); };
+    const muat = (s, x) => Math.min(...[-.16, 0, .16].flatMap(ds => deret(-1.2, 1.2, 6).map(u => atap(Math.min(Math.max(s + ds, s0 + .02), s1 - .02), x + .2 * Math.sin(u)) - .86 - .2 * Math.cos(u)))) - .05;
+    const jok = kr.map(([s, naik = 0, x = 0]) => { const p = di(s); return Math.min(p[3] - .12 + naik, p[3] + p[2] - 1.09 + naik, Math.max(muat(s, x), p[3] - .95)); });
     const dasar = Math.max(...deret(a0, a1, 6).map(s => bd.perut(s))) + .07, lantai = Math.max(Math.min(...jok) - .32, dasar);
     const T = [...ruas(a0, a1)].map(r => [Math.min(r[1] - .035, bd.lebar(r[0]) - .05), r[0]]).filter(p => p[0] > .06);
-    const denah = [...T.map(([x, s]) => [x, s]), ...T.map(([x, s]) => [-x, s]).reverse()];
-    K.temp('bak' + (no || ''), prismaZ(denah, lantai, Math.max(...R.map(r => r[2] + r[3])) + .5));
+    // bak bertingkat: bagian atas selebar kanopi, bagian kaki menyempit mengikuti perut badan supaya tidak menembus kulit bawah
+    const denahDi = z => { const h = T.map(([x, s]) => [Math.max(Math.min(x, bd.separuh(s, z) - .045), .05), s]); return [...h, ...h.map(([x, s]) => [-x, s]).reverse()]; };
+    let zw = lantai; while (zw < lantai + 1 && T.some(([x, s]) => bd.separuh(s, zw) - .045 < x && zw < bd.baris(s)[4] - .02)) zw += .02;
+    if (bd.poli) zw = Math.min(zw, lantai + .5);
+    const denah = [...T.map(([x, s]) => [x, s]), ...T.map(([x, s]) => [-x, s]).reverse()], kaki = denahDi(lantai), za = Math.max(...R.map(r => r[2] + r[3])) + .5;
+    K.temp('bak' + (no || ''), prismaZ(denah, zw, za) + (zw > lantai + .01 ? ` | add(${prismaZ(kaki, lantai, zw + .02)})` : ''));
     (this.lubang ||= []).push({ n: '_bak' + (no || ''), s0: T[0][1], s1: T.at(-1)[1], z0: lantai });
-    this.isiKokpit(kr.map(([s, , x = 0], i) => ({ s, x, z: Math.max(jok[i], lantai + .16), lb: x ? di(s)[1] / 2 : di(s)[1], pan: di(Math.max(s - .8, a0 + .1)), bbr: di(s)[3], muka: Math.max(s - .8, a0 + .14) })), lantai, denah, q, no || 0);
+    const lk = .42 * Math.min(1, (di(kr[0][0])[1] - .05) / .3) / 2 + .055;
+    const bawah = kr.map(([s, , x = 0]) => Math.max(lantai + .02, ...[-.23, .23].map(ds => bd.dasarDi(s + ds, Math.abs(x) + lk) + .03)));
+    const zj = kr.map((_, i) => Math.max(jok[i], lantai + .12, bawah[i] + .09)), dalam = Math.min(.22, ...zj.map((z, i) => z - bawah[i]));
+    this.isiKokpit(kr.map(([s, , x = 0], i) => ({ s, x, z: zj[i], lb: x ? di(s)[1] / 2 : di(s)[1], pan: di(Math.max(s - .8, a0 + .1)), bbr: di(s)[3], muka: Math.max(s - .8, a0 + .14) })), lantai, kaki, q, no || 0, dalam, zw);
   }
   /* --- isi kokpit: kursi lontar, panel, tameng silau, tongkat, tuas gas, konsol, teropong bidik --- */
-  isiKokpit(D, lantai, denah, q, no) {
+  isiKokpit(D, lantai, denah, q, no, dalam = .22, zw = lantai) {
     const { K } = this, S = this.S, era = q.era || S.era || 'jarum', nn = no || '';
     K.add('kokpit_lantai' + nn, prismaZ(denah.map(([x, s]) => [x * .985, s]), lantai - .004, lantai + .025), HITAM);
     const T = D.map(d => [d.x, d.s, d.z]), kc = Math.min(1, (D[0].lb - .05) / .3);
     const lk = .42 * kc;
-    K.ulang('kursi_rangka' + nn, `${kotak(lk + .05, .1, .92, 0, .25, .3, 0, [-15, 0, 0])}`, T, CAT('#33363a', .6));
-    K.ulang('kursi_bak' + nn, kotak(lk + .04, .46, .16, 0, .0, -.14, .03), T, CAT('#3d4145', .6));
+    K.ulang('kursi_rangka' + nn, `${kotak(lk + .05, .1, .7 + dalam, 0, .25 - (.22 - dalam) * .13, .41 - dalam / 2, 0, [-15, 0, 0])}`, T, CAT('#33363a', .6));
+    K.ulang('kursi_bak' + nn, kotak(lk + .04, .46, dalam - .06 + .03, 0, .0, -(dalam + .03) / 2, .01), T, CAT('#3d4145', .6));
     K.ulang('kursi_jok' + nn, kotak(lk - .04, .4, .07, 0, -.01, -.035, .025), T, KANVAS_K);
     K.ulang('kursi_punggung' + nn, kotak(lk - .06, .07, .6, 0, .185, .3, .025, [-15, 0, 0]), T, KANVAS_K);
     K.ulang('kursi_kepala' + nn, kotak(.24 * kc, .11, .19, 0, .33, .73, .03, [-15, 0, 0]), T, era === 'layar' ? CAT('#4d5237') : CAT('#6d3b2c'));
@@ -498,8 +512,8 @@ const gabung = L => L.map((q, i) => (i ? `add(${q})` : q)).join(' | ');
     K.ulang('tongkat_genggam' + nn, kotak(.036, .04, .11, kanan ? .2 : 0, kanan ? -.22 : -.3, .16, .01, [12, 0, 0]), T, HITAM);
     const damping = D.length > 1 && D[0].x !== 0;
     D.forEach((d, i) => {
-      const xi = Math.min((damping ? d.lb * 2 : d.lb) - .1, damping ? 2 : .44), tz = d.bbr - .06 - lantai, no2 = nn + (i ? 'b' : ''), xp = d.x;
-      if (tz > .15 && !(damping && i)) DUA.forEach(([sd, n]) => K.add(`konsol${n}${no2}`, kotak(.13, .8, Math.min(tz, .4), sd * xi, d.s - .22, d.bbr - .06 - Math.min(tz, .4) / 2), CAT('#4b5054')));
+      const xi = Math.min((damping ? d.lb * 2 : d.lb) - .1, damping ? 2 : .44), tz = d.bbr - .06 - Math.max(lantai, zw - .02), no2 = nn + (i ? 'b' : ''), xp = d.x;
+      if (tz > .08 && !(damping && i)) DUA.forEach(([sd, n]) => K.add(`konsol${n}${no2}`, kotak(.13, .8, Math.min(tz, .4), sd * xi, d.s - .22, d.bbr - .06 - Math.min(tz, .4) / 2), CAT('#4b5054')));
       if (damping && !i) K.add('konsol_tengah' + no2, kotak(.14, .8, .3, 0, d.s - .25, d.z - .02), CAT('#4b5054'));
       K.add('tuasgas' + no2, kotak(.05, .07, .09, damping ? (i ? .05 : -(xi - .03)) : -(xi - .03), d.s - .3, damping && i ? d.z + .16 : d.bbr, .01, [-15, 0, 0]), HITAM);
       // panel + tameng silau
@@ -698,7 +712,7 @@ jet('jet-punggung-45', ['Jet bermesin punggung 1945', G1, 'He 162A-2', 1945, [7.
   cat: { atas: '#686d5a', bawah: '#a3b1b3', sirip: '#686d5a', kilap: [.75, .05], garis: '#4a4f43' }, kamo: { warna: ['#4c5144'], n: [5], r: [1.1], lebar: 3.6, benih: 6 }, panjang: 9.0,
   badan: [[0, .03, .03, .03, 1.02], [.3, .2, .2, .19, 1.03], [1, .37, .38, .36, 1.05], [2, .43, .5, .44, 1.08], [3.6, .44, .52, .44, 1.1, 2.3], [5.4, .33, .42, .36, 1.16], [7.2, .2, .27, .24, 1.28], [8.6, .06, .1, .1, 1.4]],
   panel: [.45, 1.2, 4.6, 6.3, 7.4], pelat: [[-.25, -.05, 1.2, 1.9], [.1, .3, 5.4, 6.0]],
-  kanopi: { st: [[1.05, .07, 1.47], [1.4, .27, 1.72], [1.9, .32, 1.86], [2.5, .29, 1.82], [3.0, .17, 1.68]], depan: 1.55, kursi: [[2.2]], jeruji: [1.05] },
+  kanopi: { st: [[1.05, .07, 1.47], [1.4, .28, 1.77], [1.85, .34, 1.98], [2.4, .32, 1.97], [2.75, .24, 1.82], [3.0, .17, 1.68]], depan: 1.55, kursi: [[2.2]], jeruji: [1.05] },
   lain: [{ id: 'mesin', st: [[2.75, .27, .3, .27, 2.12], [2.9, .34, .37, .33, 2.12], [3.6, .39, .47, .5, 2.12], [5.3, .39, .46, .6, 2.12], [6.35, .28, .29, .29, 2.12]], seg: 22, panel: [3.4, 4.6, 5.5] }],
   sayap: { st: [[.25, 3.15, 2.1, 1.62, .26], [3.0, 3.6, 1.2, 1.76, .13], [3.15, 3.64, 1.12, 1.74, .1], [3.6, 3.95, .7, 1.45, .04]], gerakan: [1.7, 2.9, .28, 'aileron'], garis: [[.5, .8, 1.6, .78]] },
   ekor: { st: [[.05, 7.35, 1.05, 1.42, .11], [1.3, 7.65, .8, 1.72, .07]], gerakan: [.12, 1.25, .28, 'elev'] },

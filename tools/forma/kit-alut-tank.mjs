@@ -51,8 +51,8 @@ T('tank-ringan-menara-17', { nama: 'Tank kecil bermenara 1917', kelompok: PD1, a
       larasTank(K, { y: yc - .5, z: zr + .27, L: .52, r0: .055, r1: .036, bahan: SENJATA });
     });
   });
-  K.orang('berdiri', 0, yc + .1, .5, 'penembak');
-  K.orang('duduk', 0, -.45, .72, 'sopir');
+  K.lubangi('cangkang', silinder(.33, .45, 0, yc + .06, zr + .255, 'z', 24)); K.titik.duduk = [[0, .84, -(yc + .13), 0, 'penembak', { lantai: .42, maju: 0 }]];
+  A.dudukDalam(K, 0, -.36, 1.42, .42, ['lambung']);
 });
 
 /* =====================================================================================================
@@ -97,7 +97,7 @@ T('tank-sedang-ramping-41', { nama: 'Tank sedang gurun 1941', kelompok: PD2, acu
       larasTank(K, { y: yc - 1.3, z: zr + .27, L: 1.86, r0: .075, r1: .048 }); K.add('mg', silinder(.02, .34, .33, yc - 1.3, zr + .27, 'y', 10), SENJATA);
     });
   });
-  K.orang('duduk', -.5, -1.0, .75, 'sopir');
+  A.dudukDalam(K, -.5, -1.2, 1.66, .4, ['lambung', 'kotak_atas']);
 });
 
 /* ---------- TANK SEDANG MIRING 1943 ---------- acuan Panther Ausf. A/G. P 8,66 × L 3,27 × T 2,99.
@@ -320,7 +320,7 @@ T('tank-ringan-silinder-33', { nama: 'Tank ringan 1933', kelompok: AWAL, acuan: 
     K.ulang('periskop', bubut([[0, 0], [.055, 0], [.055, .12], [.03, .14], [0, .14]], 14), [[xc - .25, yc - .3, zr + .63], [xc + .25, yc - .3, zr + .63]], K.W.b); K.add('celah', satukan(DUA.map(([s]) => `${kotak(.03, .18, .03, xc + s * .6, yc, zr + .34)}`)), HITAM); keling(K, 'keling', [[[xc - .3, yc + .99, zr + .42], [xc + .3, yc + .99, zr + .42], 6]], .014, 'y');
     K.part('laras', [xc, yc - .5, zr + .28], ['x', -.4, .1], () => { K.add('mantel', `${bubut([[0, -.3], [.2, -.3], [.22, -.25], [.22, .25], [.2, .3], [0, .3]], 22)} | rot(0,90,0) | move${P(xc, yc - .56, zr + .28)}`, K.W.a); K.add('kerah', silinder(.09, .16, xc, yc - .8, zr + .28, 'y', 18), K.W.b); larasTank(K, { x: xc, y: yc - .8, z: zr + .28, L: 1.22, r0: .05, r1: .036 }); K.add('mg', silinder(.02, .24, xc + .17, yc - .84, zr + .28, 'y', 10), SENJATA); });
   });
-  K.orang('duduk', .3, -.75, .62, 'sopir');
+  A.dudukDalam(K, .3, -.7, 1.42, .38, ['bak', 'lambung', 'kotak_atas']);
 });
 
 /* ---------- TANK CEPAT RODA BESAR 1937 ---------- acuan BT-7. P 5,66 × L 2,29 × T 2,42.
@@ -341,7 +341,7 @@ T('tank-cepat-37', { nama: 'Tank cepat 1937', kelompok: AWAL, acuan: 'BT-7', tah
     K.ulang('periskop', bubut([[0, 0], [.05, 0], [.05, .11], [0, .12]], 14), [[-.25, yc - .33, zr + .64]], K.W.b); K.add('rel_antena', `${pipa(lingkar(20, .8, (a, b) => [a, yc + .08 + b * 1.05, zr + .66]).concat([[.8, yc + .08, zr + .66]]), .018)}`, K.W.b); K.ulang('rel_kaki', kotak(.02, .02, .3), lingkar(6, .77, (a, b) => [a, yc + .08 + b * 1.05, zr + .53], .5), K.W.b);
     K.part('laras', [0, yc - .5, zr + .27], ['x', -.4, .1], () => { K.add('mantel', `${kotak(.5, .2, .32, 0, yc - .62, zr + .27, .07)}`, K.W.a); K.add('kerah', silinder(.095, .16, 0, yc - .78, zr + .27, 'y', 18), K.W.b); larasTank(K, { y: yc - .8, z: zr + .27, L: 1.28, r0: .052, r1: .036 }); });
   });
-  K.orang('duduk', 0, -1.0, .62, 'sopir');
+  A.dudukDalam(K, 0, -.79, 1.55, .42, ['lambung', 'sisi']);
 });
 
 /** menara silinder berekor bermeriam pendek untuk tank bermenara banyak; o = [x, y, z, r, tinggi, id] */
@@ -401,7 +401,7 @@ T('tank-mini-34', { nama: 'Tank mini 1934', kelompok: AWAL, acuan: 'Panzer I Aus
     palkaTank(K, 'palkak', { x: xc, y: yc + .06, z: zr + .4, a: .27, b: .24, engsel: 'b', di: 'cangkang', orang: 'komandan' }); K.add('celah', satukan(DUA.map(([s]) => kotak(.03, .13, .03, xc + s * .43, yc + .05, zr + .26))), HITAM);
     K.part('laras', [xc, yc - .34, zr + .2], ['x', -.35, .2], () => { K.add('mantel', `${bubut([[0, -.24], [.14, -.24], [.16, -.2], [.16, .2], [.14, .24], [0, .24]], 20)} | rot(0,90,0) | move${P(xc, yc - .4, zr + .2)}`, K.W.b); K.ulang('mg', bubutY([[0, 0], [.03, 0], [.03, .34], [.018, .36], [.018, .46], [0, .46]], 0, 0, 0, 12), [[xc - .1, yc - .5, zr + .2], [xc + .1, yc - .5, zr + .2]], SENJATA); });
   });
-  K.orang('duduk', -.28, -.35, .5, 'sopir');
+  K.orang('duduk', -.33, -.45, .5, 'sopir');
 });
 
 /* ---------- TANK RINGAN MERIAM KECIL 1940 ---------- acuan Panzer II Ausf. F. P 4,81 × L 2,28 × T 2,15.
@@ -420,7 +420,7 @@ T('tank-ringan-meriam-kecil-40', { nama: 'Tank ringan meriam kecil 1940', kelomp
     kubah(K, 'palkak', { x: xc, y: yc + .2, z: zr + .46, r: .25, t: .14, kaca: 6 }); K.add('celah', satukan(DUA.map(([s]) => `${kotak(.05, .2, .1, xc + s * .55, yc + .05, zr + .26, .01, [0, -s * 19, 0])}`)), K.W.b);
     K.part('laras', [xc, yc - .58, zr + .24], ['x', -.35, .12], () => { K.add('mantel', `${bubut([[0, -.33], [.17, -.33], [.19, -.28], [.19, .28], [.17, .33], [0, .33]], 22)} | rot(0,90,0) | move${P(xc, yc - .62, zr + .24)}`, K.W.a); larasTank(K, { x: xc + .12, y: yc - .76, z: zr + .24, L: 1.05, r0: .034, r1: .022, profil: [[.045, 0], [.045, .3], [.028, .34], [.022, .98], [.032, .99], [.032, 1.05]], bahan: SENJATA }); K.add('mg', silinder(.02, .3, xc - .16, yc - .9, zr + .24, 'y', 10), SENJATA); });
   });
-  K.orang('duduk', -.35, -.85, .6, 'sopir');
+  A.dudukDalam(K, -.35, -.93, 1.38, .36, ['bak', 'lambung']);
 });
 
 /* =====================================================================================================

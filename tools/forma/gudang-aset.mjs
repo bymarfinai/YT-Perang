@@ -172,7 +172,7 @@ await Promise.all([0, 1].map(async w => {
   await p.evaluate(() => { window.__diam = 1; document.getElementById('panggung').style.cssText += ';width:480px;height:480px'; });
   for (let i = w; i < mau.length; i += 2) {
     const s = mau[i]; await p.evaluate(k => { window.__siap = 0; return __buka(k); }, s.kunci);
-    const f = await p.evaluate(kecil => { const L = [__foto(-.62, .3)]; if (kecil) { const c = document.createElement('canvas'); c.width = c.height = 260; c.getContext('2d').drawImage(document.getElementById('c'), 0, 0, 260, 260); L[0] = c.toDataURL('image/jpeg', .82); } L.push(__foto(2.5, .4, 1, 2.86)); return L; }, ALUT);   // foto kedua: sisi belakang, bagian gerak di ujung geraknya
+    const f = await p.evaluate(kecil => { const L = [__foto(-.62, .3, kecil ? 1.3 : 1)]; if (kecil) { const c = document.createElement('canvas'); c.width = c.height = 260; c.getContext('2d').drawImage(document.getElementById('c'), 0, 0, 260, 260); L[0] = c.toDataURL('image/jpeg', .82); } L.push(__foto(2.5, .4, 1, 2.86)); return L; }, ALUT);   // foto kedua: sisi belakang, bagian gerak di ujung geraknya
     fs.writeFileSync(path.join(CEK, s.kunci + '-a.jpg'), Buffer.from(f[0].split(',')[1], 'base64'));
     fs.writeFileSync(path.join(CEK, s.kunci + '-b.jpg'), Buffer.from(f[1].split(',')[1], 'base64'));
     if (s.isi || s.buka.length || (s.titik.duduk || []).length) { const g = await p.evaluate(n => { __dalam(true); __netral(); const L = [__foto(-.62, .42, 1.15), __foto(-2.4, .5, 1.15)]; for (let i = 0; i < n; i++) { __masuk(i); L.push(__foto(0, 0)); } __dalam(false); return L; }, (s.titik.kamera || []).length); g.forEach((x, i) => fs.writeFileSync(path.join(CEK, s.kunci + '-d' + i + '.jpg'), Buffer.from(x.split(',')[1], 'base64'))); }

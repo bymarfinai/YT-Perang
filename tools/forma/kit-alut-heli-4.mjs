@@ -18,7 +18,7 @@ aset('heli-intai-mesin-terbuka-60', { nama: 'Helikopter pengintai mesin terbuka 
     kaca: [JY([[.03, .72], [.66, .8], [.7, 1.75], [.5, 1.98], [.03, 2.02]], [-3.2, -1.98], { dua: true, r: .1 }), JX([[-1.9, .7], [-1.42, .62], [-1.42, 1.92], [-1.9, 1.9]], [.5, 5]), JX(segi(-1.34, .98, -.52, 1.92), [.5, 5]), JZ(segi(.06, -1.85, .5, -1.2), [1.9, 4], { dua: true })],
     bukaan: [JX(pt, [.5, 5])], garis: { cincin: [2.4, 3.8, 5.2], pintu: [JX([[-1.96, .58], [-.46, .54], [-.46, 1.97], [-1.96, 1.96]], [.4, 5])] } });
   K.pintuGeser(pt, .9, { jendela: [segi(-.32, 1.05, .32, 1.8)] });
-  isiKabin(K, { y: [-2.6, .58], z: .52, langit: 2.0, t: .035, kok: { x: .5, y: -1.45, z: .9, panel: [-2.15, .72, 1.12, .8], gaya: 'jarum', kursi: 'polos', konsol: false }, bangku: [[-.62, .22, 0], [0, .22, 0], [.62, .22, 0]] });
+  isiKabin(K, { y: [-2.6, .58], z: .52, langit: 2.0, t: .035, kok: { x: .5, y: -1.45, z: .9, panel: [-2.15, .72, 1.12, .8], gaya: 'jarum', kursi: 'polos', konsol: false }, h: .3, bangku: [[-.58, .22, 0], [0, .22, 0], [.58, .22, 0]] });
   // mesin terbuka di punggung: tabung bertingkat, pipa buang, rangka penyangga
   K.add('dek_mesin', kotak(1.2, 1.9, .05, 0, .3, 2.12, .02), K.B);
   K.add('gigi_rumah', bubut([[0, 2.05], [.36, 2.05], [.32, 2.25], [.2, 2.42], [0, 2.45]], 22), CAT('#6e716d', .5, .4));
@@ -47,7 +47,7 @@ aset('heli-intai-kipas-ekor-73', { nama: 'Helikopter intai kipas ekor 1973', kel
   K.kulitUtama(lam, { t: .03, ruang: [-2.68, .5], dasar: .5, langit: 1.92, bingkaiBahan: K.A, bingkai: .035, loreng: [[CAT('#5b4e3c', .65), K.gumpal(5, [.2, 6], [.6, 1.9], 4, .6)]],
     kaca: [JY([[.025, .68], [.62, .76], [.66, 1.6], [.42, 1.86], [.025, 1.93]], [-3.2, -1.62], { dua: true, r: .12 }), JX([[-1.55, .66], [-.72, .62], [-.72, 1.82], [-1.55, 1.82]], [.5, 5], { r: .1 }), JX(segi(-.6, 1.0, .3, 1.82), [.5, 5], { r: .1 }), JZ(segi(.05, -1.55, .5, -.8), [1.75, 4], { dua: true })],
     garis: { cincin: [1.7, 2.8, 4.2], pintu: [JX([[-1.62, .56], [-.66, .52], [-.66, 1.9], [-1.62, 1.9]], [.4, 5]), JX(segi(1.0, .9, 1.5, 1.4), [.2, 5], { r: .04 })] } });
-  isiKabin(K, { y: [-2.55, .48], z: .54, langit: 1.92, t: .03, kok: { x: .42, y: -1.15, z: .86, panel: [-1.9, .72, 1.1, .8], gaya: 'jarum', kursi: 'polos', konsol: false } });
+  isiKabin(K, { y: [-2.55, .48], z: .54, langit: 1.92, t: .03, kok: { x: .42, y: -1.15, z: .81, panel: [-1.9, .72, 1.1, .8], gaya: 'jarum', kursi: 'polos', konsol: false } });
   K.add('bangku_belakang', `${kotak(1.4, .42, .14, 0, .1, .8, .03)} | add(${kotak(1.4, .08, .55, 0, .36, 1.12, .03, [-8, 0, 0])})`, KANVAS);
   K.duduk(.4, .1, .87, 0, 'pasukan kiri', .33); K.duduk(-.4, .1, .87, 0, 'pasukan kanan', .33);
   K.tutup('punggung', new Lambung([[-.55, .26, 1.8, 2.12, 2.6], [0, .4, 1.8, 2.34, 2.8], [.8, .36, 1.8, 2.3, 2.6], [1.5, .2, 1.6, 1.98, 2.4]], { hidung: [.3, 2.0], seg: 22 }).loft());
@@ -73,7 +73,7 @@ aset('heli-antitank-ringan-79', { nama: 'Helikopter antitank ringan 1979', kelom
     kaca: [JY([[.05, 1.05], [.56, 1.02], [.6, 1.74], [.45, 1.9], [.05, 1.93]], [-2.6, -1.25], { dua: true, r: .05 }), JY([[.14, .72], [.42, .76], [.44, .98], [.14, .98]], [-2.6, -1.9], { dua: true, r: .05 }), JX([[-1.55, .98], [-.42, .94], [-.42, 1.84], [-1.1, 1.84]], [.4, 5]), JX(segi(.72, 1.1, 1.3, 1.8), [.4, 5])],
     bukaan: [JX(pt, [.4, 5])], garis: { cincin: [2.4, 3.4, 4.4], pintu: [JX([[-1.72, .62], [-.32, .58], [-.32, 1.92], [-1.18, 1.92]], [.3, 5]), JX(segi(1.42, .75, 1.85, 1.9), [.2, 5], { r: .04 })] } });
   K.pintuGeser(pt, .82, { jendela: [segi(-.12, 1.08, .45, 1.74)] });
-  isiKabin(K, { y: [-2.1, 1.28], z: .56, langit: 1.98, t: .035, kok: { x: .36, y: -.98, z: .92, panel: [-1.6, .82, 1.16, .9], gaya: 'jarum', kursi: 'polos', konsol: false }, bangku: [[-.45, .85, 0], [0, .85, 0], [.45, .85, 0]] });
+  isiKabin(K, { y: [-2.1, 1.28], z: .56, langit: 1.98, t: .035, kok: { x: .36, y: -.98, z: .86, panel: [-1.6, .82, 1.16, .9], gaya: 'jarum', kursi: 'polos', konsol: false }, h: .31, bangku: [[-.45, .85, 0], [0, .85, 0], [.45, .85, 0]] });
   K.tutup('punggung', new Lambung([[-.9, .3, 1.95, 2.2, 2.6], [-.3, .5, 1.95, 2.42, 2.8], [.9, .5, 1.95, 2.42, 2.8], [2.0, .4, 1.9, 2.32, 2.6], [2.6, .2, 1.8, 2.06, 2.4]], { hidung: [.4, 2.1] }).loft());
   DUA.forEach(([s, n]) => {
     K.knalpot(`knalpot_${n}`, s * .3, 1.55, 2.36, .11, .4, { yaw: 26, naik: 34 });
@@ -126,7 +126,7 @@ aset('heli-serang-ringan-90', { nama: 'Helikopter serang ringan 1990', kelompok:
     kaca: [JY([[.04, 1.0], [.64, .98], [.66, 1.74], [.48, 1.93], [.04, 1.96]], [-3.4, -1.78], { dua: true, r: .06 }), JX([[-2.28, .98], [-.75, .92], [-.75, 1.88], [-1.62, 1.9]], [.45, 5])],
     bukaan: [JX(pt, [.4, 5])], garis: { cincin: [1.8, 2.8, 4, 5.2], pintu: [JX([[-2.42, .62], [-.64, .56], [-.64, 1.98], [-1.7, 1.98]], [.3, 5]), JX(segi(.95, .85, 1.5, 1.5), [.2, 5], { r: .04 })] } });
   K.pintuGeser(pt, 1.02, { jendela: [segi(-.42, 1.02, .3, 1.8)] });
-  isiKabin(K, { y: [-2.75, .7], z: .56, langit: 2.02, t: .035, kok: { x: .42, y: -1.5, z: .92, panel: [-2.25, .78, 1.12, .8], gaya: 'jarum', kursi: 'polos', konsol: false }, bangku: [[-.6, .3, 0], [-.05, .3, 0], [.5, .3, 0]] });
+  isiKabin(K, { y: [-2.75, .7], z: .56, langit: 2.02, t: .035, kok: { x: .42, y: -1.5, z: .88, panel: [-2.25, .78, 1.12, .8], gaya: 'jarum', kursi: 'polos', konsol: false }, h: .3, bangku: [[-.58, .3, 0], [-.05, .3, 0], [.5, .3, 0]] });
   K.tutup('punggung', new Lambung([[-.85, .26, 2.0, 2.24, 2.8], [-.2, .42, 2.0, 2.52, 3.2], [1.0, .42, 2.0, 2.54, 3.4], [2.0, .3, 1.85, 2.38, 3], [2.3, .24, 1.85, 2.3, 2.8]], { hidung: [.35, 2.15] }).loft());
   K.knalpot('knalpot', 0, 2.2, 2.15, .15, .4, { naik: 12 });
   DUA.forEach(([s, n]) => { K.add(`isap_${n}`, kotak(.03, .5, .2, s * .42, .4, 2.3, .02), HITAM); K.kisi(`kisi_${n}`, [[s * .425, 1.15, 2.28]], .012, .22, { n: 5 }); });

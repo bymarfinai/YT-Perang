@@ -457,16 +457,17 @@ export function larasMG(K, nm, titik, L, r = .02, { selongsong = .6, bahan = SEN
 /** cermin: titik kanan → kanan + kiri */
 export const cermin = (...T) => T.flatMap(([x, y, z]) => [[x, y, z], [-x, y, z]]);
 /** Senapan mesin ringan awak belakang di cincin putar: part r_<id>; arah = derajat dari hidung (180 = ke belakang), dongak ° */
-export function senapanCincin(K, id, x, y, z, { R = .42, arah = 180, dongak = 18, laras: nl = 1, L = 1.0, cincin = true, t = .28, piringan = false, cat = GELAP } = {}) {
-  const T = q => `${q} | rot(${f(-dongak)},0,0) | rot(0,0,${f(arah)}) | move${P(x, y, z + t)}`, a = `r_${id}`, r = R * .75;
+export function senapanCincin(K, id, x, y, z, { R = .42, arah = 180, dongak = 18, laras: nl = 1, L = 1.0, cincin = true, t = .28, piringan = false, cat = GELAP, maju = 0 } = {}) {   // maju: senapan digeser keluar supaya pangkalnya ≥ .25 m dari kepala penembak
+  const a = `r_${id}`, r = R * .75, dt = cincin ? Math.min(r * .9 + maju, R) : r * .9 + maju, T = q => `${q} | move(0,${f(dt)},0) | rot(${f(-dongak)},0,0) | move(0,${f(-dt)},0) | rot(0,0,${f(arah)}) | move${P(x, y, z + t)}`;   // mendongak dari puncak tiang
   if (cincin) { K.add(`${id}_rel`, `torus(${f(R)},.022,segs=28,rings=6) | move${P(x, y, z)}`, cat); K.add(`${a}_cincin`, `torus(${f(R)},.026,segs=28,rings=6) | move${P(x, y, z + .045)}`, BESI); }
-  K.add(`${a}_tiang`, `${pipa([[x - R * .5, y, z + .05], [x, y, z + t], [x + R * .5, y, z + .05]].map(([p, q, s]) => { const c = Math.cos(arah / DEG), n = Math.sin(arah / DEG), dx = p - x, dy = -r * .9; return [x + dx * c - dy * n, y + dx * n + dy * c, s]; }), .016)}`, cat);
+  K.add(`${a}_tiang`, `${pipa([[x - R * .5, y, z + .05], [x, y, z + t], [x + R * .5, y, z + .05]].map(([p, q, s]) => { const c = Math.cos(arah / DEG), n = Math.sin(arah / DEG), dx = p - x, dy = -(cincin ? Math.min(r * .9 + maju, R) : r * .9 + maju); return [x + dx * c - dy * n, y + dx * n + dy * c, s]; }), .016)}`, cat);
   (nl === 2 ? [-.06, .06] : [0]).forEach((d, i) => {
-    K.add(`${a}_kotak${i}`, T(`${kotak(.06, .42, .1, d, -r * .75, .03, .01)} | add(${kotak(.05, .06, .13, d, -r * .75 + .2, -.05, .01)})`), SENJATA);
-    K.add(`${a}_laras${i}`, T(bubutY([[0, 0], [.028, 0], [.028, L * .5], [.013, L * .52], [.013, L - .06], [.022, L - .05], [.022, L], [.008, L], [.008, L - .04], [0, L - .04]], d, -r * .75 - .2, .04, 10)), SENJATA);
-    K.add(`${a}_magasin${i}`, T(piringan ? `cyl(.1,.05,segs=16) | move${P(d, -r * .75 - .06, .11)}` : kotak(.05, .13, .16, d, -r * .75 - .04, .14, .01)), GELAP);
+    K.add(`${a}_kotak${i}`, T(`${kotak(.06, .42, .1, d, -(r * .75 + maju), .03, .01)} | add(${kotak(.05, .06, .13, d, -(r * .75 + maju) + .2, -.05, .01)})`), SENJATA);
+    K.add(`${a}_laras${i}`, T(bubutY([[0, 0], [.028, 0], [.028, L * .5], [.013, L * .52], [.013, L - .06], [.022, L - .05], [.022, L], [.008, L], [.008, L - .04], [0, L - .04]], d, -(r * .75 + maju) - .2, .04, 10)), SENJATA);
+    K.add(`${a}_magasin${i}`, T(piringan ? `cyl(.1,.05,segs=16) | move${P(d, -(r * .75 + maju) - .06, .11)}` : kotak(.05, .13, .16, d, -(r * .75 + maju) - .04, .14, .01)), GELAP);
   });
-  K.poros[id] = [x, z, -y]; K.gerak[id] = ['y', -.9, .9];
+  { const d = cincin ? 0 : r * .9 + maju, c = arah / DEG; K.poros[id] = [x + d * Math.sin(c), z, -(y - d * Math.cos(c))]; }   // bercincin: pusat cincin; bertiang: kaki tiang
+  K.gerak[id] = ['y', -.9, .9];
 }
 /** Kubah senapan bertenaga: cincin alas + kubah kaca berusuk + laras ganda + jok. bawah = kubah perut. arah derajat dari hidung */
 export function kubahSenapan(K, id, x, y, z, R, { arah = 0, laras: nl = 2, tinggi = R * .85, bawah = false, L = 1.1, bahan = GELAP, dongak = 0, rusuk = 4, kaca = BENING, tutup = 0, jok = true, jarak = .3, elips: ep = 1 } = {}) {
@@ -725,7 +726,7 @@ buat('pengebom-kain-17', { nama: 'Pengebom kain dua mesin 1917', kelompok: P1, a
   kokpit(K, B, { y: 1.75, w: .4, z: Z + .0, depan: .4, belakang: .45, lantai: .42, hadap: 180, panel: false, tongkat: null, peran: 'penembak belakang', bahan: DALAM.kayu });
   kulitBadan(K, 'badan', B, { bahan: A, panel: [-2.6, -.8, 2.7], garis: [[42, -3.2, 7], [-42, -3.2, 7]] });
   bibirKokpit(K, B, -2.22, -1.22, .44); kacaAngin(K, 0, -2.25, Z + .54, .5, .24);
-  senapanCincin(K, 'mgdepan', 0, -3.12, Z + .5, { R: .42, arah: 0, dongak: 8, L: 1.0 }); senapanCincin(K, 'mgbelakang', 0, 1.78, Z + .5, { R: .4, arah: 180, dongak: 12, L: 1.0 });
+  senapanCincin(K, 'mgdepan', 0, -3.12, Z + .5, { R: .42, arah: 0, dongak: 8, L: 1.0, maju: .3 }); senapanCincin(K, 'mgbelakang', 0, 1.78, Z + .5, { R: .4, arah: 180, dongak: 12, L: 1.0, maju: .3 });
   const At = [[.004, -1.55, 2.25, Z + 1.75, .08, .04, 0], [2.5, -1.55, 2.25, Z + 1.75, .08, .04, 0], [10.9, -.9, 2.15, Z + 1.95, .07, .035, 0], [11.6, -.45, 1.75, Z + 1.96, .06, .03, 0], [11.85, .1, 1.1, Z + 1.965, .05, .02, 0]];
   const Bw = [[.56, -1.35, 2.15, Z - .55, .08, .04, 0], [2.5, -1.35, 2.15, Z - .55, .08, .04, 0], [10.0, -.72, 2.0, Z - .1, .07, .035, 0], [10.7, -.3, 1.6, Z - .08, .06, .03, 0], [10.95, .2, 1.0, Z - .075, .05, .02, 0]];
   sayapUtama(K, 'sayapatas', At, { atas: W, bawah: A, ail: [7.0, 11.5, .76], rusuk: deret(1.0, 10.8, 15), rusukBahan: W }); sayapUtama(K, 'sayapbawah', Bw, { atas: W, bawah: A, rusuk: deret(1.0, 9.9, 13), rusukBahan: W });

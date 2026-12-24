@@ -78,22 +78,22 @@ Pose diam = jalan, laras rebah ke depan. `ukuran` di data = ukuran asli tipe acu
 | `howitzer-gerak-tiongkok-05` | PLZ-05 | 3,4×11,6×3,35 | 3,42×11,65×3,27 | +1% / 0% / -2% | 281 | 281 KB |
 | `howitzer-gerak-amfibi-71` | 2S1 Gvozdika | 2,85×7,26×2,73 | 2,93×7,35×2,76 | +3% / +1% / +1% | 191 |  |
 | `howitzer-gerak-soviet-71` | 2S3 Akatsiya | 3,25×7,77×3,05 | 3,36×7,76×3,21 | +3% / 0% / +5% | 219 |  |
-| `howitzer-gerak-rusia-89` | 2S19 Msta-S | 3,58×11,92×2,99 | 3,59×11,93×3,05 | 0% / 0% / +2% | 283 | 283 KB |
-| `howitzer-gerak-rusia-15` | 2S35 Koalitsiya-SV | 3,6×11,9×3 | 3,62×11,76×3,09 | +1% / -1% / +3% | 217 | bentuk dari foto parade; ukuran asli perkiraan |
-| `mortir-gerak-lintas-udara-81` | 2S9 Nona-S | 2,63×6,02×2,3 | 2,69×6,15×2,39 | +2% / +2% / +4% | 169 |  |
+| `howitzer-gerak-rusia-89` | 2S19 Msta-S | 3,58×11,92×2,99 | 3,59×11,93×3,05 | 0% / 0% / +2% | 282 | 283 KB |
+| `howitzer-gerak-rusia-15` | 2S35 Koalitsiya-SV | 3,6×11,9×3 | 3,62×11,76×3,09 | +1% / -1% / +3% | 215 | bentuk dari foto parade; ukuran asli perkiraan |
+| `mortir-gerak-lintas-udara-81` | 2S9 Nona-S | 2,63×6,02×2,3 | 2,69×6,15×2,39 | +2% / +2% / +4% | 170 |  |
 | `meriam-gerak-terbuka-75` | 2S5 Giatsint-S | 3,25×8,33×2,76 | 3,36×8,55×2,86 | +3% / +3% / +4% | 240 |  |
 | `meriam-gerak-raksasa-75` | 2S7 Pion | 3,38×13,1×3 | 3,46×13,26×3,12 | +2% / +1% / +4% | 244 | laras rebah di atas kabin |
 | `mortir-gerak-raksasa-72` | 2S4 Tyulpan | 3,25×8,5×3,2 | 3,36×8,17×3,29 | +3% / -4% / +3% | 175 | laras.x −1,4 = mortir berdiri di belakang badan, alas menapak tanah |
 | `meriam-gerak-terbuka-62` | M107 175 mm | 3,15×11,3×3,47 | 3,25×11,67×3,08 | +3% / +3% / -11% | 243 | lebih rendah 11% dari buku; sasis dan dudukan dibuat sama dengan tipe 203 mm |
 | `howitzer-gerak-terbuka-77` | M110A2 203 mm | 3,15×10,73×3,14 | 3,25×10,9×3,12 | +3% / +2% / -1% | 240 |  |
 | `howitzer-gerak-kotak-42` | Bishop 25-pdr | 2,77×5,64×2,83 | 2,72×5,45×3,19 | -2% / -3% / +13% | 172 | tinggi lebih karena antena dan tutup atap |
-| `howitzer-gerak-mimbar-42` | M7 Priest | 2,87×6,02×2,95 | 2,85×5,77×2,98 | -1% / -4% / +1% | 218 |  |
+| `howitzer-gerak-mimbar-42` | M7 Priest | 2,87×6,02×2,95 | 2,85×5,77×2,97 | -1% / -4% / +1% | 219 |  |
 | `howitzer-gerak-kanada-43` | Sexton 25-pdr | 2,72×6,12×2,44 | 2,8×6,03×2,37 | +3% / -1% / -3% | 233 |  |
 | `howitzer-gerak-ringan-43` | Sd.Kfz. 124 Wespe | 2,28×4,81×2,3 | 2,32×4,72×2,26 | +2% / -2% / -2% | 212 |  |
 | `howitzer-gerak-berat-43` | Sd.Kfz. 165 Hummel | 2,97×7,17×2,81 | 2,97×6,66×2,94 | 0% / -7% / +5% | 235 | panjang kurang 7%: laras dipertahankan sesuai kaliber |
-| `mortir-gerak-raksasa-40` | Karl-Gerät 040 | 3,16×11,15×4,38 | 3,26×11,18×4,21 | +3% / 0% / -4% | 181 | geladak punya titik berdiri; granat 600 mm di dudukan kayu |
+| `mortir-gerak-raksasa-40` | Karl-Gerät 040 | 3,16×11,15×4,38 | 3,26×11,18×4,21 | +3% / 0% / -4% | 184 | geladak punya titik berdiri; granat 600 mm di dudukan kayu |
 | `meriam-gerak-ringan-42` | SU-76M | 2,74×4,97×2,1 | 2,73×5,21×2,41 | 0% / +5% / +15% | 203 | tinggi lebih karena antena |
-| `meriam-serbu-berat-43` | ISU-152 | 3,07×9,18×2,48 | 3,26×9,38×2,95 | +6% / +2% / +19% | 177 | tinggi 2,48 m tanpa senapan mesin atap |
+| `meriam-serbu-berat-44` | ISU-152 | 3,07×9,18×2,48 | 3,26×9,38×2,94 | +6% / +2% / +19% | 176 | tinggi 2,48 m tanpa senapan mesin atap |
 | `meriam-gerak-amerika-42` | M12 GMC | 2,67×6,73×2,7 | 2,8×6,18×2,64 | +5% / -8% / -2% | 220 | sekop terlipat, panjang kurang 8% |
 | `meriam-gerak-amerika-45` | M40 GMC | 3,15×9,1×2,84 | 3,28×9,16×2,67 | +4% / +1% / -6% | 234 | tinggi kurang 6% |
 | `meriam-tanpa-tolak-enam-55` | M50 Ontos | 2,6×3,83×2,13 | 2,62×3,71×2,09 | +1% / -3% / -2% | 160 |  |
@@ -101,12 +101,12 @@ Pose diam = jalan, laras rebah ke depan. `ukuran` di data = ukuran asli tipe acu
 | `meriam-truk-prancis-08` | CAESAR 6×6 | 2,55×10×3,7 | 2,98×10,26×3,36 | +17% / +3% / -9% | 232 | lebar terukur termasuk spion; tinggi kurang 9% |
 | `meriam-truk-israel-05` | ATMOS 2000 | 2,6×9,7×3,4 | 2,9×9,68×3,32 | +12% / 0% / -2% | 244 | lebar termasuk spion; kabin umum, bukan merek tertentu |
 | `meriam-truk-ukraina-18` | 2S22 Bohdana | 2,75×11,2×3,7 | 3,14×11,06×3,55 | +14% / -1% / -4% | 247 | lebar termasuk spion; ukuran asli perkiraan dari foto/sumber umum |
-| `meriam-truk-swedia-16` | Archer | 3×14,1×3,3 | 3,14×13,25×3,48 | +5% / -6% / +5% | 220 | laras kurang keluar ±0,8 m di depan kabin |
-| `meriam-beroda-ceko-81` | vz. 77 Dana | 3×11,16×3,35 | 3,2×11,08×3,33 | +7% / -1% / -1% | 215 | lebar termasuk spion |
-| `meriam-beroda-slowakia-18` | Zuzana 2 | 3×12,97×3,53 | 3,2×12,77×3,49 | +7% / -2% / -1% | 272 | 272 KB; lebar terukur termasuk spion |
-| `meriam-beroda-afrika-87` | G6 Rhino | 3,4×10,34×3,6 | 3,34×10,82×3,46 | -2% / +5% / -4% | 201 |  |
+| `meriam-truk-swedia-16` | Archer | 3×14,1×3,3 | 3,14×13,25×3,48 | +5% / -6% / +5% | 226 | laras kurang keluar ±0,8 m di depan kabin |
+| `meriam-beroda-ceko-81` | vz. 77 Dana | 3×11,16×3,35 | 3,2×11,08×3,33 | +7% / -1% / -1% | 219 | lebar termasuk spion |
+| `meriam-beroda-slowakia-18` | Zuzana 2 | 3×12,97×3,53 | 3,2×12,77×3,49 | +7% / -2% / -1% | 281 | 272 KB; lebar terukur termasuk spion |
+| `meriam-beroda-afrika-87` | G6 Rhino | 3,4×10,34×3,6 | 3,34×10,82×3,46 | -2% / +5% / -4% | 203 |  |
 | `howitzer-beroda-jerman-14` | RCH 155 | 2,99×10,4×3,6 | 3,2×10,91×3,76 | +7% / +5% / +4% | 247 | lebar termasuk spion |
-| `panser-mortir-05` | M1129 Stryker MC | 2,72×6,95×2,75 | 2,89×7,02×2,75 | +6% / +1% / 0% | 184 | lebar termasuk spion; dua daun atap terbuka saat diam, mortir terlihat |
+| `panser-mortir-05` | M1129 Stryker MC | 2,72×6,95×2,75 | 2,89×7,02×2,75 | +6% / +1% / 0% | 189 | lebar termasuk spion; dua daun atap terbuka saat diam, mortir terlihat |
 | `panser-mortir-menara-17` | NEMO di atas Patria AMV | 2,8×7,7×3,05 | 3×7,84×3,34 | +7% / +2% / +10% | 205 | tinggi lebih karena kamera atap; lebar termasuk spion |
 
 ## 3. Dilewati
@@ -123,5 +123,5 @@ Pose diam = jalan, laras rebah ke depan. `ukuran` di data = ukuran asli tipe acu
 
 - Enam howitzer gerak bercat belang/menara belah 272–283 KB, di atas patokan 260 KB. Penyebabnya potongan cat belang.
 - Badan meriam gerak beratap (selain M109A7) padat: palka yang dibuka memperlihatkan ceruk gelap, bukan ruang.
-- Titik duduk/berdiri dihitung dari bentuk, belum dicoba dengan tokoh sungguhan.
+- Titik duduk/berdiri diuji dengan tentara 1,75 m (cek-awak.mjs, benda berulang ikut dihitung): 89 benda berawak, 0 kepala menembus. Yang diperiksa alat hanya kepala dan helm; badan dan kaki baru dilihat di potret tembus pandang untuk 10 benda. Kabin Archer, Dana, Zuzana 2, dan G6 punya bak kaki di antara roda supaya awak muat di bawah atap.
 - Loreng memakai gumpalan besar, bukan pola asli tiap negara.

@@ -120,7 +120,7 @@ aset('heli-pengintai-telur-66', {
   K.lantai(.54, [-1.7, .7], { tebalKulit: .035 });
   K.sekat('sekat', -.24, { tebalKulit: .035, zAtas: 1.05, zBawah: .5 });
   K.sekat('sekat_belakang', .7, { tebalKulit: .035, zBawah: .5, zAtas: 1.8 });
-  K.kokpit({ x: .3, y: -.58, z: .78, lantai: .54, panel: [-1.28, .78, 1.12, .5], gaya: 'jarum', kursi: 'polos', konsol: false });
+  K.kokpit({ x: .3, y: -.58, z: .72, lantai: .54, panel: [-1.28, .78, 1.12, .5], gaya: 'jarum', kursi: 'polos', konsol: false });
   K.add('bangku_belakang', `${kotak(1.0, .42, .14, 0, .28, .68, .03)} | add(${kotak(1.0, .08, .55, 0, .56, 1.0, .03, [-8, 0, 0])})`, KANVAS);
   K.duduk(.27, .3, .75, 0, 'pasukan kiri', .2); K.duduk(-.27, .3, .75, 0, 'pasukan kanan', .2);
   // senapan putar di sisi kiri pilot + granat asap di rak

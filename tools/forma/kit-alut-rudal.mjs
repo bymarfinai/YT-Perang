@@ -250,7 +250,7 @@ export function kabinDatar(K, o) {
 
 /** TRUK BERMONCONG (1940–60-an): kap + gril + spatbor bundar + kabin tegak. o = { yd, kap = panjang kap, dk = panjang kabin, W, zf = tinggi rangka, zkap = tinggi kap, z1 = atap, yr = y gandar depan, R } */
 export function kabinBonet(K, o) {
-  const { cat, cat2, yd, kap = 1.6, dk = 1.35, W = 2.2, zr, z1, R, WB, yr, hk = .5, zkap = zr + .75, setirX = .48, lampuR = .11, spatHw = W / 2, gaya = 'bundar' } = o, yk = yd + kap, zl = o.zl ?? zr + .12, hw = o.hwKabin ?? W * .43;
+  const { cat, cat2, yd, kap = 1.6, dk = 1.35, W = 2.2, zr, z1, R, WB, yr, hk = .5, zkap = zr + .75, setirX = .48, lampuR = .11, spatHw = W / 2, gaya = 'bundar' } = o, yk = yd + kap, zl = o.zl ?? zr + .06, hw = o.hwKabin ?? W * .43;
   // kap mesin: melebar ke dinding api, atas membulat
   const irisan = (w, zt, e = 3.2) => A.penampang(w, zt - zr - .12, .12, zr + .12, e, 6, 24);
   K.add('kap', A.loftY([[yd + .12, irisan(hk * .86, zkap - .08)], [yd + .2, irisan(hk * .92, zkap - .03)], [yd + kap * .6, irisan(hk * 1.05, zkap + .02)], [yk + .03, irisan(hk * 1.25, zkap + .1)]]), cat);
@@ -274,7 +274,7 @@ export function kabinBonet(K, o) {
   const yb = yk + dk, zk = [zkap + .16, z1 - .2], m = o.miring ?? .14;
   const sisi = cr([[yk, zr - .02], [yk, zk[0] - .06], [yk + m, z1 - .13], [yk + m + .13, z1 - .02], [yb - .14, z1], [yb - .02, z1 - .12], [yb, zk[0]], [yb, zr - .02]], 1);
   const kb = kabin(K, 'kabin', { sisi, hw, ha: hw - .1, zt: zk[0], cat, cat2, kacaS: [[[yk + .2, zk[0] - .02], [yk + m + .14, zk[1]], [yb - .3, zk[1]], [yb - .24, zk[0] - .02]]], kacaD: [[-hw + .14, -.03], [.03, hw - .14]], zd: [zk[0], zk[1] - .01], yKaca: [yk - .3, yk + m + .12], kacaB: [[-.3, .3, zk[0] + .1, zk[1] - .02]],
-    pintu: [[[yk + .1, zr + .05], [yk + .1, zk[0] - .06], [yk + m + .06, zk[1] + .07], [yb - .16, zk[1] + .07], [yb - .16, zr + .05]]], kursi: [[setirX, 'sopir'], [-setirX, 'juru tembak']], ys: yb - .48, zl, hs: .4, setir: setirX, yDasbor: yk + .24, loreng: o.loreng });
+    pintu: [[[yk + .1, zr + .05], [yk + .1, zk[0] - .06], [yk + m + .06, zk[1] + .07], [yb - .16, zk[1] + .07], [yb - .16, zr + .05]]], kursi: [[setirX, 'sopir'], [-setirX, 'juru tembak']], ys: yb - .48, zl, hs: o.hs ?? .3, setir: setirX, yDasbor: yk + .24, loreng: o.loreng });
   aksesoriKabin(K, 'kabin', { hw, yd: yk + .1, zk: (zk[0] + zk[1]) / 2, pintu: [yb - .3, zk[0] - .16], pijakan: null, cat2, tz: .28, kipas: [[-hw * .5, yk - .02 + m * .2, zk[0] + .02, -8], [hw * .5, yk - .02 + m * .2, zk[0] + .02, -8]] });
   return { ...kb, yb };
 }
@@ -316,7 +316,7 @@ export function kabinRendah(K, o) {
   if (dua) ks.push([[p1 + .1, zk[0]], [p1 + .1, zk[1]], [yd + d - .22, zk[1]], [yd + d - .22, zk[0]]]);
   const garisP = [[ky(zk[0]) + .08, z0], [ky(zk[0]) + .08, zk[0]], [ky(zk[1]) + .12, zk[1] + .08], [p1, zk[1] + .08], [p1, z0]];
   const kb = kabin(K, 'kabin', { sisi, hw, ha: hw - .07, zt: zk[0], cat, cat2, kacaS: ks, kacaD: o.kacaDepan || [[-hw + .14, -.54], [-.46, .46], [.54, hw - .14]], zd: [zk[0] + .01, zk[1]], yKaca: [yd - .3, yd + kemiringan + .06], kacaB: null,
-    pintu: dua ? [garisP, [[p1 + .03, z0], [p1 + .03, zk[1] + .08], [yd + d - .12, zk[1] + .08], [yd + d - .12, z0]]] : [garisP], kursi: [[.95, 'sopir'], [0, 'komandan'], [-.95, 'juru tembak']], ys: yd + (o.jok ?? 1.12 + kemiringan * .25), zl, hs: .4, setir: .95, layar: -.95, yDasbor: yd + .3 + kemiringan * .4, loreng: o.loreng, benih: o.benih });
+    pintu: dua ? [garisP, [[p1 + .03, z0], [p1 + .03, zk[1] + .08], [yd + d - .12, zk[1] + .08], [yd + d - .12, z0]]] : [garisP], kursi: o.duaOrang ? [[.95, 'sopir'], [-.95, 'komandan']] : [[.95, 'sopir'], [0, 'komandan'], [-.95, 'juru tembak']], ys: yd + (o.jok ?? 1.12 + kemiringan * .25), zl, hs: .4, setir: .95, layar: -.95, yDasbor: yd + .3 + kemiringan * .4, loreng: o.loreng, benih: o.benih });
   aksesoriKabin(K, 'kabin', { hw, yd: ky(zk[1]), zk: (zk[0] + zk[1]) / 2, pintu: [p1 - .16, zk[0] - .18], pijakan: [yd + d * .4, z0 - .58, .28], cat2, kipas: [[-.8, ky(zk[0]) - .05, zk[0], -38], [.8, ky(zk[0]) - .05, zk[0], -38]] });
   K.add('bemper', `${prismaX([[yd + .05, z0 - .42], [yd - .1, z0 - .34], [yd - .1, z0 - .1], [yd + .06, z0 - .02], [yd + .35, z0 - .02], [yd + .35, z0 - .42]], -hw + .04, hw - .04)} | bevel(sharp,.02)`, cat2);
   DUA.forEach(([s, n]) => {
@@ -515,7 +515,7 @@ export function roketSiap(K, id, x, yMulut, z, R, L, { bahan = CAT('#8b8f82', .5
 aset('peluncur-roket-rel-41', { ...PR, nama: 'Peluncur roket rel 1941', acuan: 'BM-13N Katyusha (truk US6)', tahun: 1941, ukuran: [2.3, 7.47, 2.8] }, K => {
   const h = '#5f6b48', cat = CAT(h), cat2 = CAT(gelap(h)), yd = -3.6, R = .47, zr = .92;
   sasis(K, { cat, cat2, yd, yb: 3.55, W: 2.2, R, WB: .23, as: [-2.72, 1.45, 2.52], ganda: [1, 2], zr, spat: 'rata', tanpaSpatDepan: true });
-  kabinBonet(K, { cat, cat2, yd, kap: 1.62, dk: 1.2, W: 2.2, zr, z1: 2.24, R, WB: .23, yr: -2.72, hk: .44, zkap: 1.5, hwKabin: .88, zl: .82, setirX: .4 });
+  kabinBonet(K, { cat, cat2, yd, kap: 1.62, dk: 1.2, W: 2.2, zr, z1: 2.3, R, WB: .23, yr: -2.72, hk: .44, zkap: 1.5, hwKabin: .88, zl: .82, setirX: .4 });
   K.add('pelindung_kaca', gab(DUA.map(([s]) => kotak(.8, .02, .42, s * .44, -2.13, 1.98, 0, [-28, 0, 0]))), cat2);
   tangkiSolar(K, 'tangki', 1, 1.08, -.15, .72, .24, .8, cat2); petiSamping(K, 'peti', -1, -1.08, -.45, .35, .55, .9, .4, cat2);
   K.add('bingkai', `${kotak(1.5, 3.2, .12, 0, 1.35, 1.02)} | add(${gab([.55, 2.3].flatMap(y => DUA.map(([s]) => kotak(.1, .12, 1.05, s * .62, y, 1.55))))}) | add(${kotak(1.4, .1, .1, 0, .55, 2.05)}) | add(${kotak(1.4, .1, .1, 0, 2.3, 2.05)})`, cat2);

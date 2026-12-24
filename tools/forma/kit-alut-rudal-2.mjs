@@ -95,7 +95,7 @@ export function badanAmfibi(K, { cat, cat2, L, W, as, R, WB, z0, z1, LR, buka = 
   K.add('lambung', `${kulit} | cut(${ruang}) | cut(${kaca}) | cut(${kotak(buka, L * .68, .9, 0, y1 - L * .4, z1)})`, cat);
   if (LR) loreng(K, 'lambung', `${kulit} | cut(${ruang}) | cut(${kaca}) | cut(${kotak(buka, L * .68, .9, 0, y1 - L * .4, z1)})`, [0, 0, (z0 + z1) / 2], [hw, L / 2, (z1 - z0) / 2], LR, { n: 4, benih: 3 });
   K.add('lambung_kaca', `${kulit} | intersect(${kaca}) | cut(${ruang})`, BENING);
-  const zl = z0 + .3, ys = y0 + 1.55, zj = zl + .3;
+  const zl = z0 + .27, ys = y0 + 1.55, zj = zl + .2;
   DUA.forEach(([s, n]) => { K.add('jok' + n, `${kotak(.46, .44, .12, s * .52, ys, zj - .06, .04)} | add(${kotak(.46, .1, .5, s * .52, ys + .26, zj + .28, .04, [-10, 0, 0])}) | add(${kotak(.3, .3, zj - zl - .1, s * .52, ys, (zj + zl) / 2 - .05)})`, KANVAS_TUA); K.duduk(s * .52, ys, zj, s > 0 ? 'sopir' : 'komandan', { lantai: zl, maju: .5 }); });
   K.add('dasbor', kotak(W - 1.0, .16, .3, 0, y0 + .95, z1 - .75, .03), HITAM); K.add('setir', `torus(.19,.016,segs=18,rings=6) | rot(38,0,0) | move${P(.52, ys - .42, z1 - .72)} | add(${pipa([[.52, ys - .42, z1 - .72], [.52, y0 + .98, z1 - .85]], .02)})`, HITAM);
   DUA.forEach(([s, n]) => { lampuDepan(K, 'lampu' + n, s * (hw - .42), y0 + .02, z0 + .72, .11, cat2); K.add('kait_depan' + n, pipa([[s * .5 - .06, y0 + .25, z0 + .3], [s * .5 - .06, y0 + .02, z0 + .3], [s * .5 + .06, y0 + .02, z0 + .3], [s * .5 + .06, y0 + .25, z0 + .3]], .028), BESI); K.add('spion' + n, `${kotak(.05, .16, .24, s * (hw + .1), y0 + .95, z1 - .3, .02)} | add(${pipa([[s * (hw - .1), y0 + 1.0, z1 - .3], [s * (hw + .1), y0 + .95, z1 - .3]], .014)})`, HITAM); K.add('sekat_samping' + n, kotak(.03, L * .62, .04, s * (hw + .005), .4, z0 + .95), cat2); K.ulang('lubang_samping' + n, kotak(.03, .62, .42, 0, 0, 0, .012), [1.35, 1.4 + 2.2].filter(y => y < L / 2 - .6).map(y => [s * (hw + .004), y, z1 - .7]), cat2); });
@@ -136,7 +136,7 @@ aset('rudal-antarbenua-loreng-10', { ...RB, nama: 'Truk peluncur rudal antarbenu
 });
 /* ORESHNIK / RS-26: P 17,50 × L 3,30 × T 4,20 (perkiraan, rincian belum dipublikasikan). Ciri: enam gandar, tabung lebih pendek dan gemuk, kabin tunggal rendah. */
 aset('rudal-jarak-menengah-24', { ...RB, nama: 'Truk peluncur rudal jarak menengah 2024', acuan: 'Oreshnik / RS-26 (perkiraan)', tahun: 2024, ukuran: [3.3, 17.5, 4.2] }, K => {
-  const { cat, cat2, zr } = tel(K, { h: '#4e5b48', yd: -7.9, yb: 8.0, W: 3.3, R: .78, WB: .55, as: [-5.55, -3.65, -1.4, 1.6, 3.9, 5.8], kabin: 'rendah', kb: { d: 2.5, W: 3.3, z0: 1.2, z1: 2.62, kemiringan: .75 }, loker: [[-.35, .65, 1]], kaki: [-4.6, 7.2] });
+  const { cat, cat2, zr } = tel(K, { h: '#4e5b48', yd: -7.9, yb: 8.0, W: 3.3, R: .78, WB: .55, as: [-5.55, -3.65, -1.4, 1.6, 3.9, 5.8], kabin: 'rendah', kb: { d: 2.5, W: 3.3, z0: 1.2, z1: 2.62, kemiringan: .75, duaOrang: true }, loker: [[-.35, .65, 1]], kaki: [-4.6, 7.2] });
   K.add('ruang', kotak(3.1, .7, 1.1, 0, -5.0, 2.1, .05), cat); kisi(K, 'ruang_kisi', 0, -5.0, 2.66, 1.0, .5, 'z', 5, cat2);
   kapsul(K, { y0: -7.7, y1: 8.4, z: 3.22, R: .96, cat, catTutup: cat2, gelang: 8, spek: { ...RBENUA, ruas: [[0, .8, 6.5, .8, CAT('#3f473a', .6)], [6.5, .72, 9.3, .72, CAT('#49523f', .6)]], hidung: [9.3, .72, 4.4, CAT('#d5d6ce', .5), 'ogif'], gelang: [[6.45, .1, .8, CAT('#8b8f82')], [9.2, .1, .74, CAT('#8b8f82')]] }, Lr: 13.7, panjangKepala: .9 });
   buaian(K, { y0: -5.0, y1: 8.0, z: 3.22, R: .98, yp: 7.7, zp: 1.98, cat, cat2, zr, sadel: 5, dongkrakY: 3.6 });
@@ -145,7 +145,7 @@ aset('rudal-jarak-menengah-24', { ...RB, nama: 'Truk peluncur rudal jarak meneng
 /* ---------- keluarga Tiongkok ---------- */
 /* DF-21D: P 15,20 × L 3,00 × T 3,60 (perkiraan). Ciri: lima gandar, kabin rendah rata, tabung berloreng dengan kepala tumpul di atas kabin. */
 aset('rudal-antikapal-balistik-10', { ...RB, nama: 'Truk peluncur rudal penghancur kapal induk', acuan: 'DF-21D', tahun: 2010, ukuran: [3.05, 15.6, 3.7] }, K => {
-  const LR = ['#8b8457', '#364230'], { cat, cat2, zr } = tel(K, { h: '#5b6b4b', LR, yd: -7.2, yb: 7.3, W: 3.0, R: .68, WB: .46, as: [-5.0, -3.4, 2.3, 3.8, 5.3], kabin: 'rendah', benih: 5, kb: { d: 2.2, z0: 1.05, z1: 2.42, kemiringan: .5 }, loker: [[-2.4, 1.4, 3]], kaki: [6.6, -4.2] });
+  const LR = ['#8b8457', '#364230'], { cat, cat2, zr } = tel(K, { h: '#5b6b4b', LR, yd: -7.2, yb: 7.3, W: 3.0, R: .68, WB: .46, as: [-5.0, -3.4, 2.3, 3.8, 5.3], kabin: 'rendah', benih: 5, kb: { d: 2.2, z0: 1.05, z1: 2.42, kemiringan: .5, duaOrang: true }, loker: [[-2.4, 1.4, 3]], kaki: [6.6, -4.2] });
   kapsul(K, { y0: -7.6, y1: 7.7, z: 2.92, R: .76, cat, LR, benih: 3, catTutup: cat2, gelang: 9, spek: { seg: 26, ruas: [[0, .65, 7, .65, PUTIH]], hidung: [7, .65, 4.6, CAT('#3c4038'), 'kerucut', .1], gelang: [[3.5, .08, .65]], sirip: [[8.6, .7, .35, .28, .35, .42, .03, CAT('#3c4038')]] }, Lr: 11.8, panjangKepala: .7 });
   buaian(K, { y0: -4.6, y1: 7.3, z: 2.92, R: .78, yp: 7.0, zp: 1.75, cat, cat2, zr, sadel: 5, dongkrakY: 3.2 });
 });
@@ -165,7 +165,7 @@ aset('rudal-hipersonik-19', { ...RB, nama: 'Truk peluncur rudal hipersonik 2019'
 });
 /* DF-41: P 21,00 × L 3,30 × T 4,40. Ciri: delapan gandar, tabung hijau gemuk bergelang tebal, tutup kepala datar bertingkat menjorok jauh ke depan kabin tunggal. */
 aset('rudal-antarbenua-tiongkok-19', { ...RB, nama: 'Truk peluncur rudal antarbenua 2019', acuan: 'DF-41', tahun: 2019, ukuran: [3.35, 21.6, 4.5] }, K => {
-  const LR = ['#8e8658', '#3c4833'], { cat, cat2, zr } = tel(K, { h: '#5c6c4c', LR, yd: -9.0, yb: 9.9, W: 3.3, R: .76, WB: .52, as: [-6.75, -5.0, -3.0, -1.25, 2.3, 4.05, 5.8, 7.55], kabin: 'rendah', benih: 2, kb: { d: 2.3, W: 3.25, z0: 1.15, z1: 2.5, kemiringan: .3 }, loker: [[-.35, 1.4, 2]], kaki: [-5.88, .55, 9.2] });
+  const LR = ['#8e8658', '#3c4833'], { cat, cat2, zr } = tel(K, { h: '#5c6c4c', LR, yd: -9.0, yb: 9.9, W: 3.3, R: .76, WB: .52, as: [-6.75, -5.0, -3.0, -1.25, 2.3, 4.05, 5.8, 7.55], kabin: 'rendah', benih: 2, kb: { d: 2.3, W: 3.25, z0: 1.15, z1: 2.5, kemiringan: .3, duaOrang: true }, loker: [[-.35, 1.4, 2]], kaki: [-5.88, .55, 9.2] });
   kapsul(K, { y0: -10.6, y1: 10.4, z: 3.28, R: 1.0, cat, LR, benih: 11, catTutup: cat, kepala: 'datar', gelang: 12, wg: .12, tg: .05, spek: { ...RBENUA, ruas: [[0, .85, 8, .85, PUTIH], [8, .85, 12.6, .85, PUTIH]], hidung: [12.6, .85, 5.2, PUTIH, 'ogif'], gelang: [[7.95, .1, .86, HITAM], [12.5, .1, .86, HITAM]] }, Lr: 17.9 });
   buaian(K, { y0: -6.6, y1: 9.9, z: 3.28, R: 1.02, yp: 9.6, zp: 1.92, cat, cat2, zr, sadel: 6, dongkrakY: 4.9 });
 });
@@ -181,7 +181,7 @@ aset('rudal-antarbenua-22-roda-22', { ...RB, nama: 'Truk peluncur rudal raksasa 
 });
 /* HWASONG-18: P 21,50 × L 3,30 × T 4,40. Ciri: sembilan gandar, tabung loreng biru-hijau berkepala kubah besar, bahan bakar padat. */
 aset('rudal-antarbenua-18-roda-23', { ...RB, nama: 'Truk peluncur rudal bertabung 18 roda', acuan: 'Hwasong-18', tahun: 2023, ukuran: [3.35, 22.4, 4.4] }, K => {
-  const LR = ['#6a7f86', '#2e3a36'], { cat, cat2, zr } = tel(K, { h: '#5a6d5c', LR, yd: -9.8, yb: 10.4, W: 3.3, R: .7, WB: .46, as: [-7.6, -5.95, -4.0, -2.35, 1.2, 2.85, 5.0, 6.65, 8.3], kabin: 'rendah', benih: 6, kb: { d: 2.35, W: 3.25, z0: 1.08, z1: 2.42, kemiringan: .7 }, loker: [[-1.35, .1, 2]], kaki: [-6.78, .25, 9.6] });
+  const LR = ['#6a7f86', '#2e3a36'], { cat, cat2, zr } = tel(K, { h: '#5a6d5c', LR, yd: -9.8, yb: 10.4, W: 3.3, R: .7, WB: .46, as: [-7.6, -5.95, -4.0, -2.35, 1.2, 2.85, 5.0, 6.65, 8.3], kabin: 'rendah', benih: 6, kb: { d: 2.35, W: 3.25, z0: 1.08, z1: 2.42, kemiringan: .7, duaOrang: true }, loker: [[-1.35, .1, 2]], kaki: [-6.78, .25, 9.6] });
   kapsul(K, { y0: -10.6, y1: 10.9, z: 3.22, R: 1.06, cat, LR, benih: 9, catTutup: cat, gelang: 8, wg: .1, spek: { ...RBENUA, ruas: [[0, .95, 9, .95, PUTIH], [9, .9, 14, .9, PUTIH]], hidung: [14, .9, 3.4, CAT('#2f3230'), 'tumpul'], gelang: [[3, .6, .95, HITAM], [8.8, .3, .95, HITAM], [12, .4, .9, HITAM]] }, Lr: 17.5, panjangKepala: 1.05 });
   buaian(K, { y0: -7.0, y1: 10.4, z: 3.22, R: 1.08, yp: 10.1, zp: 1.8, cat, cat2, zr, sadel: 6, dongkrakY: 5.2 });
 });

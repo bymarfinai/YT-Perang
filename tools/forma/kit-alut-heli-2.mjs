@@ -45,9 +45,9 @@ aset('heli-serang-loreng-03', { nama: 'Helikopter serang loreng 2003', kelompok:
 /* ---------- T129 / A129 ---------- badan 12,5, rotor Ø 11,9 (5 bilah), tinggi 3,4. Ciri: badan kecil sempit, kokpit berundak tajam berkaca datar, bola optik di ujung hidung, senapan gatling 20 mm di dagu, dua mesin menempel di bahu, sayap tengah lurus, rotor ekor 2 bilah di kiri pilot, sirip bawah ekor. */
 aset('heli-serang-berundak-14', { nama: 'Helikopter serang berundak 2014', kelompok: 'Helikopter serang', acuan: 'T129 ATAK', tahun: 2014, ukuran: ukur({ D: 11.9, n: 5, a0: -82, badan: [-4.45, 8.9], T: 3.45 }) }, { cat: '#888b7a', cat2: '#6b7060', garis: '#4b4e44', kabin: '#34362f' }, K => {
   const lam = new Lambung([[-4.1, .26, .95, 1.42, 3], [-3.6, .36, .78, 1.55, 3.4], [-2.6, .44, .68, 1.7, 3.8], [-1.4, .47, .64, 1.95, 3.8], [-.3, .5, .64, 2.28, 3.6], [1.0, .5, .7, 2.32, 3.4], [2.3, .38, .95, 2.04, 3], [3.8, .24, 1.2, 1.78, 2.6], [6.9, .15, 1.42, 1.76, 2.4], [8.2, .1, 1.52, 1.78, 2.4]], { hidung: [.35, 1.2, 2.2, .3] });
-  const kan = new Lambung([[-3.75, .25, .9, 1.52, 5], [-3.3, .38, .9, 1.98, 6], [-2.35, .42, .9, 2.12, 6], [-2.18, .42, .9, 2.18, 6], [-1.7, .43, .9, 2.56, 6], [-.85, .43, .9, 2.6, 6], [-.35, .38, .9, 2.4, 6]], { n: 1, seg: 28 });
+  const kan = new Lambung([[-3.75, .25, .9, 1.52, 5], [-3.3, .38, .8, 1.98, 6], [-2.35, .42, .78, 2.12, 6], [-2.18, .42, .78, 2.18, 6], [-1.7, .43, .78, 2.56, 6], [-.85, .43, .78, 2.6, 6], [-.35, .38, .85, 2.4, 6]], { n: 1, seg: 28 });
   K.kulitUtama(lam, { kurang: [kan.bak()], bak: [-3.8, -.3], garis: { cincin: [1.3, 2.4, 3.9, 5.4, 6.9], pintu: [JX(segi(.2, .9, .9, 1.5), [.2, 3], { r: .04 }), JX(segi(2.7, 1.2, 3.4, 1.66), [.1, 3], { r: .04 }), JX(segi(-1.35, .8, -.6, 1.4), [.1, 3], { r: .04 })] } });
-  duaKokpit(K, { kan, Y: [-3.74, -3.3, -2.3, -1.68, -.8], ambang: [[-3.8, 1.58], [-2.4, 1.72], [-2.2, 1.86], [-.3, 2.02]], bak: 1.9, a: [-2.7, 1.04, .9, [-3.28, 1.16, 1.52, .58]], b: [-1.32, 1.36, .9, [-1.92, 1.48, 1.86, .6]] });
+  duaKokpit(K, { kan, Y: [-3.74, -3.3, -2.3, -1.68, -.8], ambang: [[-3.8, 1.58], [-2.4, 1.72], [-2.2, 1.86], [-.3, 2.02]], bak: 1.9, a: [-2.7, .94, .79, [-3.28, 1.16, 1.52, .58]], b: [-1.32, 1.36, .94, [-1.92, 1.48, 1.86, .6]] });
   K.mata('mata', 0, -4.2, 1.18, .25, { gantung: .7 });
   K.dagu(0, -3.35, .66, { jenis: 'gatling', p: 1.1, k: .95 });
   DUA.forEach(([s, n]) => {

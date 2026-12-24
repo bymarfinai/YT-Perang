@@ -15,13 +15,13 @@ buat('penukik-sayap-patah-40', { nama: 'Pengebom tukik bersirene 1940', kelompok
   const kamu = [{ bahan: A2, poli: [[[-7.5, -2], [-4.6, -2], [-3.2, 1.6], [-7.5, 1.6]], [[.8, -1.5], [2.6, -1.5], [4.2, 1.8], [1.2, 1.8]], [[-1, -2.6], [1, -1.6], [1, -.4], [-1, -1.2]], [[-1, 1.6], [1, 2.4], [1, 4], [-1, 3.2]], [[-3, 5.4], [-.6, 5.4], [-.2, 7.4], [-3, 7.4]]] }];
   const B = new Bentuk([[-2.7, .33, .33, .62, Z, 2, 2.6], [-2.2, .43, .4, .8, Z, 2.2, 2.8], [-1.2, .47, .45, .78, Z, 2.3, 2.6], [-.1, .49, .52, .7, Z, 2.3], [1.2, .47, .6, .62, Z, 2.2], [2.4, .4, .52, .52, Z, 2], [4.2, .26, .38, .34, Z + .05], [6.2, .1, .22, .16, Z + .1], [6.9, .04, .14, .08, Z + .12]]);
   kokpit(K, B, { y: .2, w: .35, z: Z - .02, depan: .82, belakang: .38, lantai: .34, bahan: DALAM.abu, bidik: true });
-  kokpit(K, B, { y: 1.5, w: .33, z: Z - .02, depan: .5, belakang: .5, lantai: .34, bahan: DALAM.abu, panel: false, tongkat: null, hadap: 180, peran: 'penembak belakang' });
+  kokpit(K, B, { y: 1.39, w: .33, z: Z - .07, depan: .5, belakang: .5, lantai: .3, bahan: DALAM.abu, panel: false, tongkat: null, hadap: 180, peran: 'penembak belakang' });
   K.lubang.push(badan([[-2.78, .25, .05, .3, Z - .42, 3, 2.6], [-2.35, .27, .05, .34, Z - .42, 3, 2.6]], { n: 1, seg: 18 }));
   kulitBadan(K, 'badan', B, { bahan: A, bawah: { bahan: P, k: .5 }, kamu, zona: [{ bahan: kuning, potong: kotak(3, .42, 3, 0, 3.1, Z) }], panel: [-2.1, -1.0, 2.2, 3.4, 4.7, 5.8], garis: [[30, -2.6, -.3], [-10, 2.2, 6.2]] });
   K.add('sarang', kotak(.5, .03, .36, 0, -2.36, Z - .58, .02), HITAM);
   K.ulang('sirip_dagu', kotak(.5, .03, .04, 0, 0, 0), deret(Z - .74, Z - .44, 4).map(z => [0, -2.66, z]), A);
   kanopi(K, B, { st: [[-.72, .26, Z + .54, 2.6], [-.35, .37, Z + 1.05, 2.8], [.4, .39, Z + 1.18, 2.7], [1.3, .37, Z + 1.12, 2.6], [2.15, .28, Z + .72, 2.3]], bingkai: [-.35, .05, .45, .85, 1.25, 1.65], rel: [52, 90, [24, -.35, 1.9]], ruas: [{ sampai: -.32 }, { sampai: .6, part: 'kanopi' }, { sampai: 1.25 }, { sampai: 2.15 }], geser: ['pz', 0, -.7], warna: A2 });
-  senapanBola(K, 'mgbelakang', 0, 1.92, Z + .92, { arah: 180, dongak: 14, L: .85 });
+  senapanBola(K, 'mgbelakang', 0, 1.92, Z + .92, { arah: 180, dongak: 14, L: .85, dalam: .22 });
   const S = [[.02, -1.15, 2.9, Z - .45, .17, .02, 0], [.45, -1.12, 2.85, Z - .5, .17, .02, 0], [2.05, -1.0, 2.55, Z - .98, .16, .02, 0], [6.1, -.45, 1.55, Z - .36, .12, .02, 0], [6.72, -.32, 1.3, Z - .27, .1, .015, 0], [6.9, -.15, .85, Z - .245, .07, .01, 0]];
   sayapUtama(K, 'sayap', S, { atas: A, bawah: P, kamu });
   // sayap ganda Junkers: bilah terpisah di belakang-bawah tepi sayap = flap dalam + aileron luar
@@ -58,10 +58,10 @@ buat('serang-lapis-baja-43', { nama: 'Pesawat serang lapis baja 1943', kelompok:
   const kamu = [{ bahan: A2, poli: [pitaKamu(-1.7, .9, .22, .25, .3), pitaKamu(1.5, 1.0, -.25, .3, 1.8), pitaKamu(4.7, 1.0, .25, .25, .9)] }, { bahan: A3, poli: [pitaKamu(-.2, .75, -.2, .22, 2.2), pitaKamu(3.1, .8, .22, .22, .2)] }];
   const B = new Bentuk([[-2.95, .34, .34, .36, Z], [-2.4, .44, .44, .56, Z, 2.2], [-1.3, .52, .54, .68, Z, 2.3], [0, .54, .6, .7, Z, 2.3], [1.3, .5, .66, .62, Z, 2.2], [2.4, .42, .6, .52, Z, 2], [4.2, .27, .42, .34, Z + .05], [6.2, .1, .24, .16, Z + .12], [7.3, .04, .14, .08, Z + .16]]);
   kokpit(K, B, { y: .1, w: .36, z: Z + .04, depan: .82, belakang: .38, lantai: .34, bidik: true });
-  kokpit(K, B, { y: 1.45, w: .34, z: Z + .02, depan: .45, belakang: .5, lantai: .34, panel: false, tongkat: null, hadap: 180, peran: 'penembak belakang' });
+  kokpit(K, B, { y: 1.58, w: .34, z: Z + .02, depan: .45, belakang: .5, lantai: .34, panel: false, tongkat: null, hadap: 180, peran: 'penembak belakang' });
   kulitBadan(K, 'badan', B, { bahan: A, bawah: { bahan: P, k: .55 }, kamu, panel: [-2.35, -1.55, -.75, 2.2, 3.4, 4.8, 6.0], garis: [[25, -2.8, -.6], [-12, -2.8, 2]] });
   kanopi(K, B, { st: [[-.78, .28, Z + .58, 2.6], [-.42, .37, Z + 1.05, 2.8], [.25, .39, Z + 1.17, 2.6], [.85, .37, Z + 1.12, 2.5], [1.35, .33, Z + .92, 2.3]], bingkai: [-.42, .62], rel: [50], ruas: [{ sampai: -.38 }, { sampai: .66, part: 'kanopi' }, { sampai: 1.35 }], geser: ['pz', 0, -.55], warna: A2 });
-  senapanCincin(K, 'mgbelakang', 0, 1.55, Z + .68, { R: .34, dongak: 14, L: 1.15, t: .26, cincin: false });
+  senapanCincin(K, 'mgbelakang', 0, 1.66, Z + .68, { R: .34, dongak: 14, L: 1.15, t: .26, cincin: false, maju: .2 });
   K.add('saringan', badan([[-2.35, .05, .1, .05, Z + .42], [-1.6, .14, .17, .05, Z + .5], [-1.0, .05, .07, .03, Z + .56]], { seg: 14, n: 2 }), A);
   const S = [[.02, -1.45, 3.1, Z - .5, .16, .02, 0], [2.15, -1.35, 2.95, Z - .5, .155, .02, 0], ...ujungBulat([[2.2, -1.35, 2.95, Z - .5, .155, .02, 0], [6.6, -.1, 1.5, Z - .1, .1, .02, 0]], .7, .4)];
   sayapUtama(K, 'sayap', S, { atas: A, bawah: P, kamu, ail: [4.0, 6.4, .78], flap: [.6, 3.9, .82] });
@@ -90,12 +90,12 @@ buat('penukik-kapal-induk-42', { nama: 'Pengebom tukik kapal induk 1942', kelomp
   const Z = 1.98, A = BIRU, P = ABU_LAUT, merah = CAT('#a13c30', .7);
   const B = new Bentuk([[-1.95, .63, .62, .66, Z, 2.05], [-1.1, .6, .6, .74, Z, 2.1], [0, .55, .62, .74, Z, 2.1], [1.4, .48, .62, .64, Z, 2.1], [2.6, .39, .52, .5, Z, 2], [4.2, .25, .36, .32, Z + .06], [5.7, .1, .22, .16, Z + .12], [6.4, .04, .12, .08, Z + .16]]);
   kokpit(K, B, { y: -.05, w: .36, z: Z + .0, depan: .85, belakang: .38, lantai: .34, bidik: true });
-  kokpit(K, B, { y: 1.55, w: .34, z: Z + .0, depan: .5, belakang: .55, lantai: .34, panel: false, tongkat: null, hadap: 180, peran: 'penembak belakang' });
+  kokpit(K, B, { y: 1.47, w: .34, z: Z - .05, depan: .5, belakang: .55, lantai: .3, panel: false, tongkat: null, hadap: 180, peran: 'penembak belakang' });
   kulitBadan(K, 'badan', B, { bahan: A, bawah: { bahan: P, k: .2 }, panel: [-1.05, -.4, 2.35, 3.4, 4.6, 5.6], garis: [[25, -1.8, -.4], [-10, 2.2, 6]] });
   cowling(K, 'mesin', 0, -2.78, Z, .66, .95, { mulut: .47, ekor: .64, bahan: A, n: 9, baris: 1, sirip: 14 });
   kanopi(K, B, { st: [[-.95, .28, Z + .6, 2.6], [-.58, .37, Z + 1.06, 2.7], [.2, .39, Z + 1.17, 2.5], [1.2, .37, Z + 1.12, 2.5], [1.95, .3, Z + .9, 2.3], [2.3, .2, Z + .62]], bingkai: [-.58, -.1, .32, .72, 1.12, 1.55], rel: [52, [90, .7, 1.2]], ruas: [{ sampai: -.55 }, { sampai: .7, part: 'kanopi' }, { sampai: 1.2 }, { sampai: 2.3, part: 'kanopib' }], geser: ['pz', 0, -.5], warna: A });
   K.gerak.kanopib = ['pz', 0, .5];
-  senapanBola(K, 'mgbelakang', 0, 2.0, Z + .95, { arah: 180, dongak: 16, L: .8 });
+  senapanBola(K, 'mgbelakang', 0, 2.09, Z + .95, { arah: 180, dongak: 16, L: .8, dalam: .22 });
   const S = [[.02, -1.25, 2.95, Z - .52, .15, .02, 0], [1.75, -1.2, 2.8, Z - .52, .15, .02, 0], ...ujungBulat([[1.8, -1.2, 2.8, Z - .52, .15, .02, 0], [5.6, -.45, 1.4, Z - .08, .1, .02, 0]], .73, .45)];
   sayapUtama(K, 'sayap', S, { atas: A, bawah: P, ail: [3.7, 5.5, .78], flap: [.7, 3.6, .76] });
   // lubang flap tukik + warna merah di sisi dalam
@@ -152,11 +152,11 @@ buat('penukik-bersepatu-41', { nama: 'Pengebom tukik roda bersepatu 1941', kelom
   const Z = 1.95, A = CAT('#3f5039', .78), P = CAT('#b0b3a0', .72), H = CAT('#25282d', .55), merah = CAT('#a5382a', .6);
   const B = new Bentuk([[-1.85, .6, .6, .62, Z], [-1.0, .56, .58, .66, Z, 2.1], [.2, .52, .6, .66, Z, 2.1], [1.6, .45, .58, .56, Z, 2.1], [2.8, .35, .46, .43, Z + .02], [4.4, .21, .32, .27, Z + .08], [6.2, .06, .15, .1, Z + .16]]);
   kokpit(K, B, { y: -.1, w: .35, z: Z - .04, depan: .82, belakang: .38, lantai: .33, bidik: true });
-  kokpit(K, B, { y: 1.5, w: .32, z: Z - .04, depan: .45, belakang: .5, lantai: .33, panel: false, tongkat: null, hadap: 180, peran: 'penembak belakang' });
+  kokpit(K, B, { y: 1.37, w: .32, z: Z - .13, depan: .45, belakang: .5, lantai: .26, panel: false, tongkat: null, hadap: 180, peran: 'penembak belakang' });
   kulitBadan(K, 'badan', B, { bahan: A, bawah: { bahan: P, k: .1 }, panel: [-.95, 2.3, 3.4, 4.7], garis: [[-12, 2.2, 5.9]] });
   cowling(K, 'mesin', 0, -2.7, Z, .63, 1.0, { mulut: .45, ekor: .61, bahan: H, n: 7, baris: 2, sirip: 14, siripBahan: H });
-  kanopi(K, B, { st: [[-.95, .27, Z + .56, 2.5], [-.58, .36, Z + 1.0, 2.6], [.2, .38, Z + 1.1, 2.5], [1.2, .35, Z + 1.03, 2.4], [2.15, .22, Z + .62, 2.2]], bingkai: [-.58, -.2, .2, .55, .95, 1.35, 1.75], rel: [55, [90, .5, 2.0], [26, -.5, 1.8]], r: .013, ruas: [{ sampai: -.55 }, { sampai: .4, part: 'kanopi' }, { sampai: 1.3 }, { sampai: 2.15 }], geser: ['pz', 0, -.6], warna: A });
-  senapanBola(K, 'mgbelakang', 0, 1.9, Z + .84, { arah: 180, dongak: 14, L: .8 });
+  kanopi(K, B, { st: [[-.95, .27, Z + .56, 2.5], [-.58, .36, Z + 1.0, 2.6], [.2, .38, Z + 1.1, 2.5], [1.2, .35, Z + 1.03, 2.4], [2.15, .24, Z + .68, 2.2]], bingkai: [-.58, -.2, .2, .55, .95, 1.35, 1.75], rel: [55, [90, .5, 2.0], [26, -.5, 1.8]], r: .013, ruas: [{ sampai: -.55 }, { sampai: .4, part: 'kanopi' }, { sampai: 1.3 }, { sampai: 2.15 }], geser: ['pz', 0, -.6], warna: A });
+  senapanBola(K, 'mgbelakang', 0, 1.9, Z + .84, { arah: 180, dongak: 14, L: .8, dalam: .22 });
   const S = [[.02, -1.15, 2.85, Z - .5, .15, .02, 0], [1.7, -1.1, 2.7, Z - .48, .145, .02, 0], ...elips(1.75, 7.18, 2.78, -.27, { g: .3, z: Z - .62, dih: .085, t0: .14, t1: .08, pangkat: .46, n: 8 })];
   sayapUtama(K, 'sayap', S, { atas: A, bawah: P, ail: [4.0, 6.3, [1.18, .6]], flap: [.7, 3.9, [1.2, 1.18]] });
   stabilo(K, elips(.05, 2.4, 1.5, 4.95, { g: .32, z: Z + .34, dih: 0, t0: .1, t1: .07, m: 0, n: 7 }), { atas: A, bawah: P, elev: [.2, 2.25, [5.5, 5.5]] });
@@ -186,11 +186,11 @@ buat('torpedo-tiga-awak-41', { nama: 'Pesawat torpedo tiga awak 1941', kelompok:
   const B = new Bentuk([[-1.75, .56, .56, .58, Z], [-1.0, .54, .56, .64, Z, 2.1], [.3, .5, .58, .64, Z, 2.1], [1.8, .45, .56, .56, Z, 2.1], [3.0, .36, .46, .44, Z + .02], [4.6, .21, .32, .27, Z + .08], [6.3, .05, .13, .1, Z + .15]]);
   kokpit(K, B, { y: -.3, w: .34, z: Z - .08, depan: .82, belakang: .38, lantai: .32, bidik: true });
   kokpit(K, B, { y: .95, w: .33, z: Z - .08, depan: .5, belakang: .4, lantai: .32, panel: false, tongkat: null, peran: 'pengamat' });
-  kokpit(K, B, { y: 2.15, w: .31, z: Z - .08, depan: .4, belakang: .5, lantai: .32, panel: false, tongkat: null, hadap: 180, peran: 'penembak belakang' });
+  kokpit(K, B, { y: 2.02, w: .31, z: Z - .18, depan: .4, belakang: .5, lantai: .24, kaki: { lantai: .24, maju: .2 }, panel: false, tongkat: null, hadap: 180, peran: 'penembak belakang' });
   kulitBadan(K, 'badan', B, { bahan: A, bawah: { bahan: P, k: .15 }, kamu, panel: [-.95, 3.0, 4.1, 5.2], garis: [[-12, 2.7, 6]] });
   cowling(K, 'mesin', 0, -2.6, Z, .59, .98, { mulut: .42, ekor: .57, bahan: H, n: 7, baris: 2, sirip: 14, siripBahan: H });
-  kanopi(K, B, { st: [[-1.12, .26, Z + .53, 2.5], [-.76, .34, Z + .96, 2.6], [.1, .36, Z + 1.06, 2.5], [1.7, .34, Z + 1.0, 2.4], [2.8, .2, Z + .56, 2.2]], bingkai: [-.76, -.35, .1, .5, .9, 1.3, 1.7, 2.1, 2.45], rel: [55, [90, .1, 2.7], [26, -.7, 2.4]], r: .012, ruas: [{ sampai: -.72 }, { sampai: .1, part: 'kanopi' }, { sampai: 1.7 }, { sampai: 2.8 }], geser: ['pz', 0, -.6], warna: A });
-  senapanBola(K, 'mgbelakang', 0, 2.55, Z + .8, { arah: 180, dongak: 14, L: .75 });
+  kanopi(K, B, { st: [[-1.12, .26, Z + .53, 2.5], [-.76, .34, Z + .96, 2.6], [.1, .36, Z + 1.06, 2.5], [1.7, .34, Z + 1.03, 2.4], [2.8, .22, Z + .62, 2.2]], bingkai: [-.76, -.35, .1, .5, .9, 1.3, 1.7, 2.1, 2.45], rel: [55, [90, .1, 2.7], [26, -.7, 2.4]], r: .012, ruas: [{ sampai: -.72 }, { sampai: .1, part: 'kanopi' }, { sampai: 1.7 }, { sampai: 2.8 }], geser: ['pz', 0, -.6], warna: A });
+  senapanBola(K, 'mgbelakang', 0, 2.55, Z + .8, { arah: 180, dongak: 14, L: .75, dalam: .22 });
   const S = [[.02, -1.25, 3.2, Z - .45, .15, .02, 0], [1.6, -1.15, 3.0, Z - .45, .145, .02, 0], ...ujungBulat([[1.65, -1.15, 3.0, Z - .45, .145, .02, 0], [6.7, -.35, 1.5, Z + .12, .1, .02, 0]], 1.06, .45)];
   sayapUtama(K, 'sayap', S, { atas: A, bawah: P, kamu, ail: [3.9, 6.5, .8], flap: [.7, 3.8, .8] });
   stabilo(K, ujungBulat([[.05, 4.75, 1.5, Z + .3, .1, 0, 0], [2.2, 5.1, .9, Z + .3, .08, 0, 0]], .4, .45), { atas: A, bawah: P, kamu, elev: [.2, 2.4, [5.68, 5.65]] });
@@ -254,7 +254,7 @@ buat('torpedo-sayap-ganda-39', { nama: 'Pesawat torpedo sayap ganda 1939', kelom
   kokpit(K, B, { y: 1.95, w: .33, z: Z + .0, depan: .34, belakang: .4, lantai: .36, hadap: 180, panel: false, tongkat: null, peran: 'penembak belakang' });
   kulitBadan(K, 'badan', B, { bahan: A, bawah: { bahan: P, k: .3 }, kamu, panel: [-1.5, -.8], garis: [[-25, 2.4, 6.6], [-50, 2.4, 6.6]] });
   bibirKokpit(K, B, -.72, .26, .33); bibirKokpit(K, B, .68, 2.32, .33); kacaAngin(K, 0, -.75, Z + .5, .42, .28);
-  senapanCincin(K, 'mgbelakang', 0, 2.0, Z + .52, { R: .3, dongak: 14, L: .85, cincin: false });
+  senapanCincin(K, 'mgbelakang', 0, 2.0, Z + .52, { R: .3, dongak: 14, L: .85, cincin: false, maju: .38 });
   silinderRadial(K, 'mesin', 0, -2.55, Z, .6, { n: 9, baris: 1 });
   K.add('cincin_mesin', bubutY([[.6, 0], [.64, .03], [.69, -.02], [.7, -.3], [.69, -.42], [.67, -.42], [.67, -.1], [.63, -.02], [.6, 0]], 0, -2.85, Z, 28), CAT('#7a5a44', .5, .4));
   K.add('gas', pipa([[.5, -2.3, Z - .35], [.62, -1.9, Z - .42], [.66, -.9, Z - .42]], .07), KNALPOT);

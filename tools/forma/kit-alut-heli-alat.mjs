@@ -622,14 +622,14 @@ export function duaKokpit(K, { kan, Y, ambang = null, zk = null, naik = 0, bak, 
   K.titik.duduk[1][4] = 'pilot';
 }
 
-/** isi kabin angkut: o = { y:[depan,belakang], z: lantai, langit, kok: opsi kokpit, bangku: [[x,y,putarZ]…], pintu? } → lantai + sekat belakang + kokpit + bangku + titik duduk */
-export function isiKabin(K, { y, z, langit, kok, bangku = [], sekatTengah = null, sekat = true, t = .045 }) {
+/** isi kabin angkut: o = { y:[depan,belakang], z: lantai, langit, kok: opsi kokpit, bangku: [[x,y,putarZ]…], h: tinggi dudukan bangku, pintu? } → lantai + sekat belakang + kokpit + bangku + titik duduk */
+export function isiKabin(K, { y, z, langit, kok, h = .44, bangku = [], sekatTengah = null, sekat = true, t = .045 }) {
   K.lantai(z, [y[0], y[1]], { tebalKulit: t });
   if (sekat) K.sekat('sekat', y[1] - .02, { zBawah: z - .05, zAtas: langit, tebalKulit: t });
   if (sekatTengah) K.sekat('sekat_tengah', sekatTengah[0], { zBawah: z - .05, zAtas: sekatTengah[1] || langit, tebalKulit: t, pintu: sekatTengah[2] || null });
   if (kok) K.kokpit({ lantai: z, ...kok });
-  if (bangku.length) K.bangku('bangku', bangku.map(([x, yy, p]) => [x, yy, z, p]));
-  bangku.forEach(([x, yy, p], i) => K.duduk(Math.abs(p) === 90 ? K.rapat(x, yy, z) - Math.sign(x) * .06 : x, yy, z + .45, (p * Math.PI) / 180, `pasukan ${i + 1}`));
+  if (bangku.length) K.bangku('bangku', bangku.map(([x, yy, p]) => [x, yy, z, p]), { h });
+  bangku.forEach(([x, yy, p], i) => K.duduk(Math.abs(p) === 90 ? K.rapat(x, yy, z) - Math.sign(x) * .06 : x, yy, z + h + .01, (p * Math.PI) / 180, `pasukan ${i + 1}`, h));
 }
 /** roket/rudal di gantungan samping kabin: palang + muatan */
 export function gantungan(K, x0, x1, y, z, jenis, { h = .14, dua = true, sisi = null, r = .035 } = {}) {

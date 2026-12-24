@@ -16,6 +16,12 @@ Disusun 24 Des 2026. 86 benda + 5 berkas interior. Seluruh daftar "Pesawat besar
 - Titik duduk, berdiri, dan kamera interior ada di DATA benda luarnya; ditulis oleh `kit-alut-besar-4.mjs` dan `kit-alut-drone-3.mjs`, jadi ambil lewat `stok-alutsista.mjs`.
 - Drone tanpa roda memakai `r_dudukan_*`, `r_rel_*`, atau `r_tabung_*`: sembunyikan saat adegan terbang. Di `drone-katapel-sayap-sapu-05` dronenya part `r_pesawat_*`, anak dari rel.
 
+## Cek awak (tentara 1,75 m berhelm di tiap titik duduk/berdiri)
+`awak.sh kit-alut-besar,kit-alut-drone`: 53 benda berawak, 0 kepala menembus. Yang dibetulkan:
+- Jok diturunkan 5–22 cm: B-58 (kanopi juga naik 4 cm), Il-28 (pembidik), Victor, Tu-22M3, XB-70, U-2.
+- C-17: titik penumpang dipindah tepat ke atas bangku. E-3: titik berdiri pengawas digeser menjauhi lampu konsol.
+- C-5: rongga kokpit ternyata hanya terpotong sebagian (awak terbenam di badan padat); sekarang berongga penuh.
+
 ## Kelemahan yang masih ada
 - Sembilan benda sedikit di atas 260 KB karena ruang muat berongga atau hidung kaca (terbesar Il-76, 283 KB).
 - Interior penuh hanya di C-130H, C-17, E-3, B-52H, dan pos kendali. Pesawat angkut lain punya ruang muat polos berbangku, kokpit lain hanya kursi, panel, dan kemudi.
@@ -35,7 +41,7 @@ Selisih = lebar / panjang / tinggi terhadap `ukuran` di DATA. Untuk benda gabung
 | angkut-empat-baling-99 | C-130J-30 Super Hercules | 40,52 × 34 × 11,6 | 0% / -1% / -2% | 254 | 9 part gerak. |
 | angkut-ekor-kembar-49 | C-119 Flying Boxcar | 33,32 × 26,1 × 8,1 | 0% / -1% / 0% | 228 | 8 part gerak. |
 | angkut-jet-ekor-t-65 | C-141B Starlifter | 48,82 × 51,1 × 11,91 | 0% / 0% / -1% | 268 | 3 part gerak. |
-| angkut-raksasa-70 | C-5M Galaxy | 68,02 × 75,3 × 19,8 | 0% / 0% / 0% | 264 | 4 part gerak. |
+| angkut-raksasa-70 | C-5M Galaxy | 68,02 × 75,3 × 19,8 | 0% / 0% / 0% | 266 | 4 part gerak. |
 | angkut-jet-gemuk-93 | C-17A Globemaster III | 51,71 × 53,3 × 16,8 | 0% / +1% / 0% | 269 | 2 part gerak. isi: `angkut-jet-gemuk-93-dalam` (359 KB). |
 | angkut-empat-baling-59 | An-12 | 38,12 × 33,32 × 10,5 | 0% / +1% / 0% | 268 | 6 part gerak. |
 | angkut-baling-raksasa-67 | An-22 Antei | 64,52 × 57,4 × 12,5 | 0% / -1% / 0% | 260 | 10 part gerak. |
@@ -85,7 +91,7 @@ Selisih = lebar / panjang / tinggi terhadap `ukuran` di DATA. Untuk benda gabung
 | pengebom-delta-56 | Avro Vulcan B.2 | 33,92 × 32,05 × 8,29 | 0% / 0% / 0% | 243 | 2 part gerak. |
 | pengebom-sayap-sabit-58 | Handley Page Victor | 33,62 × 35,6 × 8,44 | 0% / +2% / -2% | 214 | 2 part gerak. |
 | pengebom-baling-ganda-81 | Tu-95MS | 50,12 × 50,05 × 13,25 | 0% / +2% / 0% | 260 | 10 part gerak. |
-| pengebom-sayap-ayun-83 | Tu-22M3 | 34,42 × 42,55 × 11,05 | 0% / 0% / 0% | 205 | 4 part gerak. |
+| pengebom-sayap-ayun-83 | Tu-22M3 | 34,42 × 42,55 × 11,05 | 0% / 0% / 0% | 206 | 4 part gerak. |
 | pengebom-putih-sayap-ayun-87 | Tu-160 | 55,82 × 53,6 × 13,1 | 0% / -1% / 0% | 210 | 7 part gerak. |
 | pengebom-sayap-ayun-85 | B-1B | 41,82 × 44,4 × 10,4 | 0% / 0% / 0% | 230 | 6 part gerak. |
 | pengebom-siluman-89 | B-2A Spirit | 52,4 × 21 × 5,02 | 0% / 0% / -3% | 158 | 4 part gerak. |

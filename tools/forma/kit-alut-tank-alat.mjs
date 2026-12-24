@@ -90,7 +90,8 @@ export const pendaftar = (ASET, DATA) => (kunci, meta, warna, fn) => {
   const rakit = kering => { const K = new Tank(kunci, warna); K.kering = kering; K.benih = [...kunci].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 9973, 7); fn(K); return K; };
   let K;
   try { K = rakit(true); } catch (e) { return console.error(`✘ ${kunci}: ${e.message}`); }   // satu aset rusak tidak boleh mematikan seluruh kit
-  DATA[kunci] = { halus: 22, kotor: .55, ...meta, poros: { ...K.poros, ...meta.poros }, anak: { ...K.anak, ...meta.anak }, gerak: { ...K.gerak, roda: 1, ...meta.gerak }, titik: { ...K.titik, ...meta.titik }, buka: K.bagianBuka };
+  const sopirSumur = meta.titik?.duduk && !meta.titik.duduk.some(t => /sopir/.test(t[4])) ? (K.titik.duduk || []).filter(t => /sopir/.test(t[4]) && t[5]) : [];   // titik interior ditulis tangan; jok sopir di sumur palka ikut dari badan
+  DATA[kunci] = { halus: 22, kotor: .55, ...meta, poros: { ...K.poros, ...meta.poros }, anak: { ...K.anak, ...meta.anak }, gerak: { ...K.gerak, roda: 1, ...meta.gerak }, titik: { ...K.titik, ...meta.titik, ...(sopirSumur.length ? { duduk: [...meta.titik.duduk, ...sopirSumur] } : {}) }, buka: K.bagianBuka };
   ASET[kunci] = () => rakit(false).baris;
 };
 
@@ -281,7 +282,79 @@ export const mantel = (K, { x = 0, y, z, a, t, d = .3, e = 3, tirus = .7, nama =
 };
 
 /** Palka berengsel: bundar (r) atau persegi (a, b). engsel 'b' belakang | 'd' depan | 'l' | 'r'. di = nama kulit yang dilubangi; rx = kemiringan pelat; orang = nama awak yang bisa berdiri di situ */
+/** SUMUR SOPIR: palka yang berada di bawah laras/mantel tidak bisa dipakai menjulurkan kepala, jadi orangnya duduk utuh di bawah daun tertutup.
+ *  Angka = tinggi pelat dasar badan (m). Badan rendah dibantu bibir palka (≤6 cm) dan cekungan pelat dasar di bawah jok, seperti pada tank aslinya. */
+const SUMUR = {
+  'kendaraan-tempur-ganda-87': { palkas: 0.45 },
+  'kendaraan-tempur-terjun-04': { palkas: 0.45 },
+  'pengangkut-berat-gurun-08': { palkas: .5 },
+  'tank-pipih-gurun-20': { palkas: { zb: .48, rongga: 1 } },
+  'tank-bundar-73': { palkas: { zb: .47, rongga: 1 } },
+  'penghancur-tank-menara-terbuka-42': { palkasl: 0.44, palkasr: 0.44 },
+  'tank-anak-benua-01': { palkas: 0.47 },
+  'tank-baji-ekspor-80': { palkas: 0.47 },
+  'tank-berat-41': { palkap: 0.46 },
+  'tank-berat-akhir-45': { palkasl: 0.5, palkasr: 0.5 },
+  'tank-berat-menara-kotak-40': { palkap: 0.46 },
+  'tank-berat-penjaga-55': { palkas: 0.52 },
+  'tank-berat-raksasa-57': { palkas: 0.5 },
+  'tank-berperisai-43': { palkas: 0.4, palkar: 0.4 },
+  'tank-besar-anatolia-23': { palkas: 0.48 },
+  'tank-bundar-berbata-16': { palkas: 0.47 },
+  'tank-busur-09': { palkas: 0.48 },
+  'tank-domba-jantan-95': { palkas: 0.48 },
+  'tank-gunung-61': { palkas: 0.48 },
+  'tank-hibrida-22': { palkab: 0.48 },
+  'tank-hidung-tombak-53': { palkas: 0.48 },
+  'tank-jongkok-74': { palkas: 0.45 },
+  'tank-kandang-antidrone-24': { palkas: 0.47 },
+  'tank-kepala-hiu-67': { palkas: 0.52 },
+  'tank-las-bersudut-20': { palkas: 0.47 },
+  'tank-lincah-65': { palkas: 0.47 },
+  'tank-lintas-udara-67': { palkas: 0.5 },
+  'tank-macan-14': { palkas: 0.48 },
+  'tank-menara-jarum-60': { palkas: 0.48 },
+  'tank-menara-panah-14': { palkas: 0.48 },
+  'tank-menara-peti-53': { palkas: 0.52 },
+  'tank-meriam-130-22': { palkas: 0.48 },
+  'tank-mesin-depan-11': { palkas: 0.5 },
+  'tank-mesin-depan-79': { palkas: 0.5 },
+  'tank-panah-panjang-15': { palkas: 0.48 },
+  'tank-panah-timur-06': { palkas: 0.47 },
+  'tank-pegunungan-18': { palkas: 0.48 },
+  'tank-penjelajah-akhir-45': { palkas: 0.42, palkad: 0.42 },
+  'tank-penjelajah-cepat-44': { palkas: 0.42, palkad: 0.42 },
+  'tank-penyapu-ranjau-44': { palkasl: 0.44, palkasr: 0.44 },
+  'tank-perisai-aktif-25': { palkas: 0.48 },
+  'tank-perisai-baru-25': { palkas: 0.48 },
+  'tank-perisai-tebal-98': { palkas: 0.48 },
+  'tank-pipih-turbin-81': { palkas: 0.48 },
+  'tank-renang-51': { palkas: 0.45 },
+  'tank-ringan-51': { palkas: 0.46 },
+  'tank-ringan-pengintai-44': { palkasl: 0.45, palkasr: 0.45 },
+  'tank-ringkas-23': { palkas: 0.48 },
+  'tank-ringkas-timur-12': { palkas: 0.48 },
+  'tank-roda-kecil-67': { palkas: 0.47 },
+  'tank-sedang-laras-panjang-44': { palkasl: 0.44, palkasr: 0.44 },
+  'tank-telur-66': { palkas: 0.46 },
+  'tank-tempurung-53': { palkas: 0.48 },
+  'tank-turbin-78': { palkas: 0.47 },
+  'tank-turbin-berbata-17': { palkas: 0.47 },
+};
+/** palka sopir yang cukup digeser titiknya sedikit (masih di dalam lubang palka) */
+const GESER_TITIK = { 'tank-bersegi-90': [0, -.1], 'tank-menara-ayun-52': [-.05, 0], 'tank-tapal-kuda-37': [.02, -.05], 'tank-semenanjung-01': [0, -.05], 'kendaraan-tempur-amfibi-11': [0, -.05], 'kendaraan-tempur-kucing-18': [0, -.05], 'kendaraan-tempur-modul-15': [-.04, -.04] };
+function sumurSopir(K, id, data, { x, y, z, a, b, rx, orang }) {
+  const { zb, rongga } = typeof data === 'number' ? { zb: data } : data;
+  const naik = Math.min(.06, Math.max(0, .11 - (z - 1.075 - zb))), zl = z + naik, jok = zl - 1.075, ada = K.isi.find(q => q.kulit && /^(lambung|badan|atas|cangkang_badan)$/.test(q.kunciK) && !q.nama.startsWith('r_'));
+  if (ada) { const sumur = `${silinder(.27, .44, x, y, z - .03 - .26 * Math.abs(Math.tan((rx * Math.PI) / 180)) - .22, 'z', 26)} | add(${prismaZ(rrect(Math.max(a * .9, .2), Math.max(b * .9, .2), .08, .08, 3).map(([p, q]) => [p + x, q + y]), z - .3, z + .25)})`; K.isi.filter(q => q.kulit && !/^r_|rok|spat|sisi/.test(q.nama)).forEach(q => q.cuts.push(sumur)); K.add(`${id}_dasar`, silinder(.25, .02, x, y, z - .455, 'z', 24), HITAM); }
+  if (naik > .008) K.add(`${id}_bibir`, `${prismaZ(rrect(Math.max(a, .23) + .02, Math.max(b, .23) + .02, .1, .1, 4).map(([p, q]) => [p + x, q + y]), z - .05, zl + .002)} | cut(${prismaZ(rrect(Math.max(a * .9, .21), Math.max(b * .9, .21), .09, .09, 4).map(([p, q]) => [p + x, q + y]), z - .2, zl + .1)})`, K.W.a);
+  const dalamC = `${loftZ([[jok - .035, rrect(.24, .32, .09, .09, 4).map(([p, q]) => [p + x, q + y - .1])], [zb + .12, rrect(.34, .44, .11, .11, 4).map(([p, q]) => [p + x, q + y - .1])]])}`; if (rongga && jok - .05 < zb) K.lubangi(ada.kunciK, dalamC);
+  if (jok - .05 < zb) K.add(`${id}_cekungan`, `${rongga ? '(' : ''}${loftZ([[jok - .06, rrect(.26, .34, .1, .1, 4).map(([p, q]) => [p + x, q + y - .1])], [zb + .04, rrect(.36, .46, .12, .12, 4).map(([p, q]) => [p + x, q + y - .1])]])}${rongga ? `) | cut(${dalamC})` : ''}`, K.W.a);
+  (K.titik.duduk ||= []).push([f(x), f(jok), f(-y - .05), 0, orang, { lantai: .12, maju: .5 }]); return naik;
+}
 export function palkaTank(K, id, { x = 0, y, z, r = 0, a = r, b = r, engsel = 'b', di = null, rx = 0, tebal = .045, periskop = 0, orang = '', bantal = true, turun = 1.12, dalam = .34, bahan = K.W.b, pegang = true }) {
+  const zbSumur = orang && SUMUR[K.kunci]?.[id]; if (zbSumur) { z += sumurSopir(K, id, zbSumur, { x, y, z, a, b, rx, orang }); di = null; orang = ''; bantal = false; }
+  if (orang && !/sopir|depan/.test(orang)) turun -= .15;                    // awak menara: dagu di atas senapan atap
   const bulat = r > 0, ex = engsel === 'l' ? -a - .015 : engsel === 'r' ? a + .015 : 0, ey = engsel === 'b' ? b + .015 : engsel === 'd' ? -b - .015 : 0, sx = engsel === 'l' || engsel === 'r';
   const T = q => `${q}${rx ? ` | rot(${f(rx)},0,0)` : ''} | move${P(x, y, z)}`, c = Math.cos((rx * Math.PI) / 180), sn = Math.sin((rx * Math.PI) / 180);
   if (di) {
@@ -297,7 +370,13 @@ export function palkaTank(K, id, { x = 0, y, z, r = 0, a = r, b = r, engsel = 'b
     if (bantal) K.add('bantal', T(bulat ? silinder(r * .6, .03, 0, 0, -.018, 'z', 18) : kotak(a * 1.2, b * 1.2, .03, 0, 0, -.018, .01)), KULIT);
     if (periskop) { K.add('periskop', T(`${kotak(.19, .13, .09, 0, engsel === 'd' ? b * .3 : -b * .35, tebal + .04, .012)}`), K.W.a); K.add('periskop_kaca', T(kotak(.15, .015, .045, 0, (engsel === 'd' ? b * .3 : -b * .35) - .066, tebal + .05)), KACA); }
   });
-  if (orang) K.orang('berdiri', x, y, z - turun, orang);
+  if (orang) { const [gx, gy] = GESER_TITIK[K.kunci] && orang === 'sopir' ? GESER_TITIK[K.kunci] : [0, 0]; K.orang('berdiri', x + gx, y + gy, z - turun, orang); }
+}
+/** orang duduk utuh di dalam badan pejal tanpa palka di atasnya: rongga kepala digali di semua kulit yang disebut; atap = tinggi atap badan, zb = pelat dasar */
+export function dudukDalam(K, x, y, atap, zb, kulit, siapa = 'sopir') {
+  const jok = atap - 1.1; kulit.forEach(n => K.lubangi(n, silinder(.26, .46, x, y, atap - .26, 'z', 24)));
+  if (jok - .05 < zb) K.add('cekungan', `${loftZ([[jok - .06, rrect(.26, .34, .1, .1, 4).map(([p, q]) => [p + x, q + y - .1])], [zb + .04, rrect(.36, .46, .12, .12, 4).map(([p, q]) => [p + x, q + y - .1])]])}`, K.W.a);
+  (K.titik.duduk ||= []).push([f(x), f(jok), f(-y - .05), 0, siapa, { lantai: .12, maju: .5 }]);
 }
 /** Pintu tegak berengsel. sisi 'l'|'r' (samping), 'b' (belakang), 'd' (depan); (x,y,z) = tengah daun; w = lebar, t = tinggi; engsel = −1|+1: sisi samping → depan|belakang, sisi belakang/depan → kiri|kanan; miring = derajat condong pelat ke dalam di atas */
 export function pintuTegak(K, id, { x, y, z, w, t, sisi = 'b', engsel = 1, tebal = .045, miring = 0, bahan = K.W.b, sudut = .05, celah = false, induk = null, buka = 1.7 }) {

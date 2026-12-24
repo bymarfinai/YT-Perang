@@ -177,7 +177,7 @@ buat('pemburu-mesin-bundar-42', { nama: 'Pemburu mesin bundar 1942', kelompok: K
 buat('pemburu-gurun-41', { nama: 'Pemburu gurun 1941', kelompok: KEL, acuan: 'Macchi C.202 Folgore', tahun: 1941, ukuran: [10.58, 8.85, 3.49] }, K => {
   const Z = 1.8, A = CAT('#b39a63', .75), H = CAT('#54603a', .75), P = CAT('#9aa3a5', .75), putih = CAT('#dcdad0', .7);
   const B = new Bentuk([[-2.3, .3, .3, .31, Z], [-1.7, .36, .37, .44, Z, 2.2], [-.6, .4, .44, .54, Z, 2.3], [.4, .41, .48, .58, Z, 2.2], [1.15, .39, .76, .55, Z, 1.8, 2.2], [1.9, .34, .7, .46, Z, 1.7, 2.1], [3.4, .21, .42, .3, Z, 1.8], [5.0, .07, .2, .12, Z + .04]]);
-  kokpit(K, B, { y: .72, w: .3, z: Z - .12, depan: .75, belakang: .3, lantai: .3, bidik: true });
+  kokpit(K, B, { y: .72, w: .3, z: Z - .2, depan: .75, belakang: .3, lantai: .22, bidik: true });
   kulitBadan(K, 'badan', B, { bahan: A, bawah: { bahan: P, k: .5 }, zona: [{ bahan: putih, potong: kotak(3, .42, 3, 0, 2.95, Z) }], panel: [-1.65, -.5, 1.6, 2.4, 3.9], garis: [[40, -2.2, -.2], [-8, -2.2, -.5]] });
   // cincin asap: torus pipih menempel di sayap, badan, dan stabilo
   const S = [[.02, -.95, 2.35, Z - .42, .16, .02, 0], ...runcing(.4, 2.25, -.92, 5.29, .95, -.25, { z: Z - .44, dih: .085, t0: .155, t1: .1, r: .75, g: .45 })];
@@ -211,7 +211,7 @@ buat('pemburu-gurun-41', { nama: 'Pemburu gurun 1941', kelompok: KEL, acuan: 'Ma
 buat('pemburu-dagu-besar-41', { nama: 'Pemburu dagu besar 1941', kelompok: KEL, acuan: 'Curtiss P-40E Warhawk', tahun: 1941, ukuran: [11.38, 9.66, 3.76] }, K => {
   const Z = 2.0, A = CAT('#66643f', .75), P = CAT('#93999a', .7), merah = CAT('#93392c', .65);
   const B = new Bentuk([[-2.7, .33, .3, .7, Z, 2, 2.4], [-2.2, .4, .36, .85, Z, 2.1, 2.5], [-1.3, .43, .42, .8, Z, 2.2, 2.4], [-.2, .43, .46, .62, Z, 2.3], [.9, .43, .52, .58, Z, 2.2], [1.9, .38, .6, .5, Z, 1.9, 2.1], [3.4, .25, .42, .34, Z + .03], [5.0, .1, .24, .17, Z + .08], [5.7, .05, .15, .1, Z + .1]]);
-  kokpit(K, B, { y: .85, w: .31, z: Z - .1, depan: .78, belakang: .34, bidik: true });
+  kokpit(K, B, { y: .85, w: .31, z: Z - .15, depan: .78, belakang: .34, lantai: .25, bidik: true });
   kulitBadan(K, 'badan', B, { bahan: A, bawah: { bahan: P, k: y => (y < -1 ? .6 : .45) }, lubang: [badan([[-2.8, .27, .05, .38, Z - .32, 2.8, 2.3], [-2.35, .29, .05, .4, Z - .33, 2.8, 2.3]], { n: 1, seg: 20 })], panel: [-2.1, -1.0, .0, 2.5, 3.6, 4.7], garis: [[35, -2.6, -.1], [-12, -2.6, -.9]] });
   K.add('sarang', kotak(.5, .03, .4, 0, -2.36, Z - .5, .02), HITAM);
   K.ulang('sekat', kotak(.02, .3, .34, 0, -2.53, Z - .47), [[-.09, 0, 0], [.09, 0, 0]], A);
@@ -618,12 +618,12 @@ buat('pemburu-berat-dua-ekor-40', { nama: 'Pemburu berat dua ekor 1940', kelompo
   const kamu = [{ bahan: A2, poli: [[[-9, -1.6], [-4.6, -1.6], [-3.4, .4], [-9, .4]], [[1.0, -4.2], [3.5, -4.2], [3.2, .9], [.9, .5]], [[-.9, -.6], [.9, .8], [.9, 3.2], [-.9, 2.2]], [[-3, 5.6], [-.3, 5.4], [-.5, 6.4], [-3, 6.6]]] }];
   const B = new Bentuk([[-4.0, .08, .08, .08, Z - .02], [-3.8, .28, .27, .28, Z - .02], [-3.0, .43, .44, .48, Z], [-1.8, .48, .54, .62, Z + .02, 2.2], [0, .5, .56, .66, Z + .04, 2.2], [2.0, .45, .54, .58, Z + .06, 2.2], [4.0, .3, .4, .38, Z + .12], [6.4, .15, .24, .2, Z + .2], [7.6, .04, .08, .08, Z + .24]]);
   kokpit(K, B, { y: -1.15, w: .36, z: Z + .0, depan: .82, belakang: .36, lantai: .34, bahan: DALAM.abu, bidik: true });
-  kokpit(K, B, { y: 1.75, w: .34, z: Z + .02, depan: .45, belakang: .6, lantai: .34, bahan: DALAM.abu, panel: false, tongkat: null, hadap: 180, peran: 'penembak belakang' });
+  kokpit(K, B, { y: 1.59, w: .34, z: Z + .02, depan: .45, belakang: .6, lantai: .34, bahan: DALAM.abu, panel: false, tongkat: null, hadap: 180, peran: 'penembak belakang' });
   K.lubang.push(badan([[-.9, .33, .7, .1, Z + .55, 3], [1.4, .32, .7, .1, Z + .55, 3]], { n: 1, seg: 16 }));
   kulitBadan(K, 'badan', B, { bahan: A, bawah: { bahan: P, k: .1 }, kamu, panel: [-2.95, -2.1, 2.9, 4.2, 5.6], garis: [[-15, -3.4, 6.5]] });
   kanopi(K, B, { st: [[-2.0, .28, Z + .55, 2.6], [-1.6, .38, Z + 1.05, 2.8], [-.9, .4, Z + 1.18, 2.8], [.5, .39, Z + 1.18, 2.7], [1.7, .36, Z + 1.1, 2.6], [2.5, .28, Z + .72, 2.4]], bingkai: [-1.6, -1.15, -.65, -.1, .45, 1.0, 1.55, 2.1], rel: [55, [90, -1.6, 2.4], [25, -1.6, 2.2]], ruas: [{ sampai: -1.55 }, { sampai: -.65, part: 'kanopi' }, { sampai: 1.55 }, { sampai: 2.5, part: 'kanopib' }], warna: A2 });
   K.poros.kanopi = [.38, Z + .55, 1.1]; K.gerak.kanopi = ['z', 0, -1.3]; K.poros.kanopib = [0, Z + 1.1, -1.6]; K.gerak.kanopib = ['x', 0, .7];
-  senapanBola(K, 'mgbelakang', 0, 2.12, Z + .88, { arah: 180, dongak: 12, L: .8 });
+  senapanBola(K, 'mgbelakang', 0, 2.24, Z + .86, { arah: 180, dongak: 12, L: .8, dalam: .22 });
   larasMG(K, 'senapan', cermin([.1, -3.7, Z + .18], [.24, -3.5, Z + .14]), .45, .015);
   larasMG(K, 'meriam', cermin([.16, -3.4, Z - .36]), .35, .024);
   const S = [[.02, -1.45, 3.2, Z - .3, .16, .02, 0], [2.2, -1.25, 2.85, Z - .2, .155, .02, 0], [7.9, -.35, 1.3, Z + .3, .1, .02, 0], [8.08, -.22, 1.02, Z + .31, .08, .01, 0], [8.125, -.1, .8, Z + .315, .05, 0, 0]];

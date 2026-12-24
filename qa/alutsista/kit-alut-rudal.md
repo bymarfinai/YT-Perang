@@ -35,7 +35,7 @@ Ukuran L × P × T meter, diukur dari hasil render. Lebar truk +8…15% karena s
 
 | kunci | acuan | nyata (acuan) | selisih L/P/T | catatan |
 |---|---|---|---|---|
-| peluncur-roket-40-63 | BM-21 Grad (Ural-375D) | 2,76 × 7,7 × 4,18 (2,4 × 7,35 × 3,09) | +15% / +5% / +35% | tinggi terukur termasuk antena cambuk (tanpa antena 3,1 m); 179 KB |
+| peluncur-roket-40-63 | BM-21 Grad (Ural-375D) | 2,53 × 7,7 × 3,07 (2,4 × 7,35 × 3,09) | +5% / +5% / -1% | 179 KB |
 | peluncur-roket-rel-41 | BM-13N Katyusha (truk US6) | 2,23 × 7,55 × 2,73 (2,3 × 7,47 × 2,8) | -3% / +1% / -2% | 180 KB |
 | peluncur-roket-enam-laras-41 | 15 cm Nebelwerfer 41 | 1,65 × 3,53 × 1,44 (1,67 × 3,6 × 1,49) | -1% / -2% / -3% | 43 KB |
 | peluncur-roket-gandeng-44 | Land Mattress (30 laras) | 1,84 × 3,29 × 1,59 (1,8 × 3,75 × 1,65) | +2% / -12% / -4% | selisih > 5% belum dikoreksi; 51 KB |
@@ -109,7 +109,7 @@ Ukuran L × P × T meter, diukur dari hasil render. Lebar truk +8…15% karena s
 | rudal-antiudara-roda-empat-71 | Crotale (P4R) | 2,65 × 6,33 × 3,05 (2,65 × 6,2 × 3,2) | 0% / +2% / -5% | 94 KB |
 | rudal-antiudara-mobil-ringan-12 | Mistral di MPCV | 2,73 × 5,78 × 2,83 (2,4 × 5,4 × 2,95) | +14% / +7% / -4% | selisih > 5% belum dikoreksi; 129 KB |
 | rudal-antiudara-rantai-ringan-97 | Stormer HVM Starstreak | 2,7 × 5,53 × 2,86 (2,76 × 5,27 × 2,95) | -2% / +5% / -3% | 190 KB |
-| rudal-antiudara-mobil-menara-89 | AN/TWQ-1 Avenger | 2,47 × 5,06 × 2,5 (2,18 × 4,95 × 2,64) | +13% / +2% / -5% | 114 KB |
+| rudal-antiudara-mobil-menara-89 | AN/TWQ-1 Avenger | 2,47 × 5,06 × 2,6 (2,18 × 4,95 × 2,64) | +13% / +2% / -2% | atap kabin 1,92 m (asli 1,83) supaya awak muat; lantai kokpit cekung ke dalam bak; 120 KB |
 | rudal-antiudara-delapan-roda-21 | M-SHORAD (Stryker) | 2,72 × 7,09 × 3,43 (2,72 × 7 × 3,55) | 0% / +1% / -3% | 99 KB |
 | laser-antidrone-22 | DE M-SHORAD (laser 50 kW) | 2,72 × 7,08 × 3,36 (2,72 × 7 × 3,6) | 0% / +1% / -7% | selisih > 5% belum dikoreksi; 92 KB |
 | rudal-antiudara-tiga-rantai-67 | 2K12 Kub (2P25) | 3,1 × 7,16 × 3,31 (3,15 × 7,33 × 3,1) | -2% / -2% / +7% | selisih > 5% belum dikoreksi; 210 KB |
@@ -181,4 +181,8 @@ Ukuran L × P × T meter, diukur dari hasil render. Lebar truk +8…15% karena s
 - Rudal di dalam tabung hanya satu yang bisa meluncur; tabung lain bertutup.
 - Kendaraan rantai modern memakai satu keluarga lambung, jadi beberapa (Gepard, Type 87, PGZ-09, Tunguska) mirip di bagian bawah.
 - Cincin `revolve` yang profilnya tidak diulang ke titik pertama terisi penuh sampai sumbu. Sudah dibetulkan di silo, konsol, dan alat dengar; gelang di sekeliling tabung rudal masih cakram pejal, tidak terlihat kecuali rudal digeser melewati bagian dalam tabung.
-- Interior baru dilihat kosong dan dari beberapa kamera; belum dicoba dengan tokoh duduk.
+- Interior baru dilihat kosong dan dari beberapa kamera.
+
+## Awak
+
+`awak.sh kit-alut-rudal`: 78 benda berawak, 0 kepala menembus. Dibetulkan 12 benda: jok dan lantai kabin bermoncong serta kabin amfibi diturunkan (atap BM-13 dan pos kendali naik 6–8 cm), kabin mobil taktis dirombak, jok Ostwind dirapatkan ke tengah. Kursi tengah dihapus di empat truk yang tabung rudalnya menekan atap tengah kabin (Oreshnik, DF-21D, DF-41, Hwasong-18): sopir dan komandan tetap ada.
