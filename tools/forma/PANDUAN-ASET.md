@@ -93,6 +93,36 @@ Kendaraan paling gampang kelihatan "mainan balok". Aturan tambahannya:
 - **Senjata & benda militer:** kalau tidak bisa dibuat detail, JANGAN ganti dengan balok/siluet. Tulis di catatan episode bahwa
   aset itu dilewati, supaya dikerjakan lewat `tools/forma/kit-artileri.mjs`.
 
+### 3b. Kelas A: aset yang dilihat dari dekat (barang di tangan, senjata, aset yang mau dijual)
+Patokannya `assets/tokoh/senapan-tripo.glb`: bentuk mengalir, permukaan kayu dan logamnya terbaca, tepinya aus. Warna polos per
+bagian tidak lulus kelas ini, sebagus apa pun bentuknya.
+
+**Bentuk** (contoh: `kit-genggam.mjs`, `kit-senapan.mjs`, `kit-pengebom.mjs`)
+- Mulai dari ukuran benda nyata, tulis di komentar generatornya.
+- Badan memakai loft, revolve, atau sweep dengan penampang yang berubah. Balok dan tabung polos hanya untuk bagian yang aslinya memang begitu.
+- Kurva kontrol dihaluskan (`halus`, Catmull-Rom). Di sebelah garis lurus panjang kurva ini melenting keluar; untuk alur berujung
+  bulat pakai `kapsul()`.
+- Tepi dibulatkan atau di-bevel supaya menangkap cahaya. Bagian yang bertemu harus kelihatan sambungannya: sekrup, ring, jahitan, simpul.
+- Benda berongga (cangkir, ember, lubang laras, penutup mesin) benar-benar berongga. Profil `revolve` yang tidak menyentuh sumbu
+  harus ditutup sendiri; kalau lupa, Sculta mengisinya jadi pejal tanpa peringatan (dulu mesin pengebom hilang karena ini).
+- `tube` dan `sheet` gagal kalau menembus dirinya: belokan terlalu tajam, jarak lilitan < 2 × jari-jari, atau lebar mendekati 0.
+
+**Tekstur** (langkah kedua, sesudah kompilasi)
+- `python tools/forma/tanam-tekstur.py <kunci>` menanam peta warna, ORM (oklusi, kasar, logam), dan normal ke dalam `.glb`, jadi
+  asetnya tetap bertekstur di program lain. Cara pasang ada di kepala berkasnya. Tekstur dihitung dengan rumus, tidak ada foto atau logo.
+- Pola dipilih dari nama bahan. Untuk pola khusus, generator menulis baris `# lukis: {…}` di `.forma`
+  (`px`, `uk` = ukuran acuan, dan pola per bagian). Barang genggam 512–1024 px; senjata dan kendaraan 2048 px.
+- **Kompilasi ulang menghapus tekstur.** Urutannya selalu: generator → `forma-build` → `tanam-tekstur`. Alatnya menolak GLB yang
+  sudah bertekstur.
+- Engine memakai tekstur itu apa adanya; opsi `warna`, `cat`, `tex`, `skalaTex`, dan `halus` tidak berlaku. Bahan bernama `glass`
+  dan `skyglass` tidak dilukis.
+- Pola halus (serat kayu, anyaman, garis panel) dicek di resolusi akhir. Draf 512 px bisa menipu: polanya jadi riak atau garisnya ketebalan.
+
+**Lulus kalau**
+- Dari jarak dekat, orang langsung tahu bendanya apa dan bahannya apa, tanpa membaca judul.
+- Dijejerkan dengan `senapan-tripo.glb` di pencahayaan yang sama, tidak kelihatan seperti mainan polos.
+- Dipotret minimal dari dua sudut plus satu close-up, dan lulus uji pemakaiannya (barang di tangan: `tools/tripo/uji-barang.cjs`).
+
 ## 4. Cek sebelum diserahkan
 - Kompilasi `--strict` tanpa error; src harus sama persis dengan hasil generator.
 - Uji di engine ASLI (`motion/kit/forma.js`: `formaAktor` + `formaSiap`), bukan lighting buatan sendiri. Kalau tersedia, pakai

@@ -13,6 +13,8 @@
    skalaTex, warna {namaMat: '#hex'} (timpa warna), cat '#hex' (timpa 'paint'), nyala (0..1 jendela menyala), env (envMap), lampu (terang lampu 'skyglass', 0,12),
    tex {namaMat: {map: Texture, skala: meter per ulangan}} (timpa tekstur, mis. cat dazzle di 'paint'; proyeksi kotak, sisi kapal = u panjang, v tinggi),
    poros {id: [x,y,z]} (pivot part dalam koordinat aset), anak {id: 'idInduk'} (part ikut part lain, mis. laras ikut kubah).
+   GLB BERTEKSTUR (hasil tools/forma/tanam-tekstur.py: material 'aset' dengan peta warna + ORM + normal) dipakai apa adanya: uv, normal, dan ketiga
+   petanya dipertahankan; yang ditambahkan cuma lumpur dekat tanah, kabut, dan envMap. Opsi warna/cat/tex/skalaTex/halus tidak berlaku untuk bagian itu.
    Butuh dari template: THREE, C, rng, kanvas, tekstur. Opsional: kabutkan, envLangit. Depan aset = +z, tapak di y = 0. */
 /* kedalaman 24-bit untuk RT multisample template: three r128 memberi renderbuffer DEPTH_COMPONENT16 kalau RT tanpa depthTexture →
    di adegan besar (kapal 200 m, pelabuhan) tutup dalam lambung menembus kulit luar jadi gigi gergaji. Ketelitian saja; efek layar tidak berubah. */
@@ -73,27 +75,32 @@ function formaGabung(gs) { const out = new THREE.BufferGeometry();
 const FORMA_NYALA = ['#ffc477', '#ffd9a0', '#fff1dc', '#d6e4ff', '#ffb35a'];
 function formaDandani(root, o = {}) { const rnd = rng(o.benih ?? 1), grup = new Map(), bagian = new Map(), inv = new THREE.Matrix4(), v = V3(), nn = V3(), jerat = [];
   root.updateMatrixWorld(true); inv.copy(root.matrixWorld).invert(); root.traverse(m => { if (m.isMesh) jerat.push(m); });
+  const asli = jerat.some(m => m.material.map);   // aset bertekstur sendiri: kaca, permata, dan lampunya juga memakai warna asli
   const env = o.env ?? (typeof envLangit !== 'undefined' ? envLangit : null), kotor = o.kotor ?? .9;
   jerat.forEach(m => { const mat = m.material, nama = (mat.name || '').toLowerCase().replace(/[^a-z0-9].*$/, ''), kel = FORMA_KEL[nama];
-    const geo = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone(); geo.deleteAttribute('uv'); geo.deleteAttribute('color');
-    geo.applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv, m.matrixWorld)); if (o.halus) formaLipat(geo, o.halus); else geo.computeVertexNormals();
+    const lukis = !!mat.map, geo = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone(); if (!lukis) geo.deleteAttribute('uv'); geo.deleteAttribute('color'); geo.deleteAttribute('tangent');
+    geo.applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv, m.matrixWorld)); if (!lukis) { if (o.halus) formaLipat(geo, o.halus); else geo.computeVertexNormals(); }
     const P = geo.attributes.position, N = geo.attributes.normal;
-    const tt = o.tex?.[nama]; if (tt) geo.userData.tt = 1;
-    if (kel || tt) { const uv = new Float32Array(P.count * 2), sk = tt ? (tt.skala ?? 10) : FORMA_SKALA[kel] * (o.skalaTex ?? 1);   // proyeksi kotak (triplanar keras) dalam meter
+    const tt = lukis ? null : o.tex?.[nama]; if (tt) geo.userData.tt = 1;
+    if (!lukis && (kel || tt)) { const uv = new Float32Array(P.count * 2), sk = tt ? (tt.skala ?? 10) : FORMA_SKALA[kel] * (o.skalaTex ?? 1);   // proyeksi kotak (triplanar keras) dalam meter
       for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i); nn.fromBufferAttribute(N, i); const ax = Math.abs(nn.x), ay = Math.abs(nn.y), az = Math.abs(nn.z);
         const [a, b] = ay > ax && ay > az ? [v.x, v.z] : ax > az ? [v.z, v.y] : [v.x, v.y]; uv[i * 2] = a / sk; uv[i * 2 + 1] = b / sk; }
       geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); }
     const cw = new Float32Array(P.count * 3);   // lumpur/jelaga dekat tanah + sedikit gelap di sisi bawah (oklusi murah)
-    for (let i = 0; i < P.count; i++) { const y = P.getY(i), ny = N.getY(i), k = (kotor ? .74 + .26 * THREE.MathUtils.smoothstep(y, 0, kotor) : 1) * (.86 + .14 * (ny * .5 + .5)); cw.set([k, k * .985, k * .96], i * 3); }
+    for (let i = 0; i < P.count; i++) { const y = P.getY(i), ny = N.getY(i), k = (kotor ? .74 + .26 * THREE.MathUtils.smoothstep(y, 0, kotor) : 1) * (lukis ? 1 : .86 + .14 * (ny * .5 + .5)); cw.set([k, k * .985, k * .96], i * 3); }
     geo.setAttribute('color', new THREE.BufferAttribute(cw, 3));
-    let kunci = nama + '|' + mat.color.getHexString(); if (nama === 'glass') kunci += rnd() < (o.nyala ?? 0) ? '|n' + Math.floor(rnd() * FORMA_NYALA.length) : '|g';
+    let kunci = nama + '|' + (lukis ? mat.uuid : mat.color.getHexString()); if (nama === 'glass') kunci += rnd() < (o.nyala ?? 0) ? '|n' + Math.floor(rnd() * FORMA_NYALA.length) : '|g';
     const pm = (m.name || m.parent?.name || '').match(/^r_([a-z0-9]+)_/), G = pm ? (bagian.get(pm[1]) || bagian.set(pm[1], new Map()).get(pm[1])) : grup;
-    if (!G.has(kunci)) G.set(kunci, {mat, nama, kel, daftar: []}); G.get(kunci).daftar.push(geo); });
+    if (!G.has(kunci)) G.set(kunci, {mat, nama, kel, lukis, daftar: []}); G.get(kunci).daftar.push(geo); });
   while (root.children.length) root.remove(root.children[0]);
   const U = root.userData, MC = new Map(); U.nyalaMat = []; U.parts = {};
   const buat = (gr, kunci) => { if (MC.has(kunci)) return MC.get(kunci); let m; const w = o.warna?.[gr.nama], col = w ? C(w) : gr.mat.color.clone();
     if (gr.nama === 'paint' && o.cat) col.copy(C(o.cat));
-    if (gr.nama === 'skyglass') m = new THREE.MeshStandardMaterial({color: col, emissive: col.clone(), emissiveIntensity: o.lampu ?? .12, roughness: .2});   // lampu: siang redup, malam naikkan (o.lampu)
+    if (gr.lukis) { const a = gr.mat; m = new THREE.MeshStandardMaterial({map: a.map, normalMap: a.normalMap, normalScale: a.normalScale.clone(), roughnessMap: a.roughnessMap, metalnessMap: a.metalnessMap, color: C('#ffffff'),
+      roughness: 1, metalness: env ? .85 : .2, envMap: env, envMapIntensity: .45, vertexColors: true}); for (const t of [a.map, a.normalMap, a.roughnessMap]) if (t) t.anisotropy = 4; }   // aset bertekstur sendiri
+    else if (asli && gr.nama === 'glass') { const a = gr.mat, tb = a.transparent; m = new THREE.MeshStandardMaterial({color: col, roughness: a.roughness, metalness: Math.min(a.metalness, .5), envMap: env, envMapIntensity: .6, transparent: tb, opacity: a.opacity, depthWrite: !tb}); }
+    else if (asli && gr.nama === 'skyglass') m = new THREE.MeshStandardMaterial({color: col, emissive: gr.mat.emissive.clone(), emissiveIntensity: o.lampu ?? 1, roughness: .5});
+    else if (gr.nama === 'skyglass') m = new THREE.MeshStandardMaterial({color: col, emissive: col.clone(), emissiveIntensity: o.lampu ?? .12, roughness: .2});   // lampu: siang redup, malam naikkan (o.lampu)
     else if (gr.nama === 'glass') { const n = kunci.match(/\|n(\d)$/); m = new THREE.MeshStandardMaterial({color: C('#1d2630'), roughness: .12, metalness: env ? .6 : .3, envMap: env, envMapIntensity: .45,
       emissive: C(n ? FORMA_NYALA[+n[1]] : '#000000'), emissiveIntensity: 0}); if (n) U.nyalaMat.push(m); }
     else if (gr.nama === 'chrome' || gr.nama === 'brass') m = new THREE.MeshStandardMaterial({color: col, roughness: .28, metalness: env ? .9 : .45, envMap: env, envMapIntensity: 1, vertexColors: true});
@@ -103,7 +110,7 @@ function formaDandani(root, o = {}) { const rnd = rng(o.benih ?? 1), grup = new 
       metalness: Math.min(gr.mat.metalness ?? 0, env ? 1 : .2), envMap: env, envMapIntensity: .2, vertexColors: true});
     if (typeof kabutkan === 'function') kabutkan(m); MC.set(kunci, m); return m; };
   const taruh = (induk, gr, kunci, geser) => { const g = formaGabung(gr.daftar); if (geser) g.translate(-geser.x, -geser.y, -geser.z); g.computeBoundingSphere();
-    const x = new THREE.Mesh(g, buat(gr, kunci)); x.castShadow = x.receiveShadow = gr.nama !== 'skyglass'; x.name = gr.nama; induk.add(x); };
+    const x = new THREE.Mesh(g, buat(gr, kunci)); x.castShadow = x.receiveShadow = gr.nama !== 'skyglass' && !(asli && gr.mat.transparent); x.name = gr.nama; induk.add(x); };
   grup.forEach((gr, k) => taruh(root, gr, k));
   bagian.forEach((G, id) => { const bb = new THREE.Box3(); G.forEach(gr => gr.daftar.forEach(g => { g.computeBoundingBox(); bb.union(g.boundingBox); }));
     const c = o.poros?.[id] ? V3(...o.poros[id]) : bb.getCenter(V3()), pg = new THREE.Group(); pg.name = 'r_' + id; pg.position.copy(c); G.forEach((gr, k) => taruh(pg, gr, k, c)); root.add(pg); U.parts[id] = pg; });

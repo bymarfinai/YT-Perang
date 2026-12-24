@@ -1,0 +1,11 @@
+# aset bertekstur sendiri (motion/pustaka/uji-genggam.js)
+genggam-teropong-dua
+genggam-lentera
+genggam-keris
+genggam-kunci-inggris
+genggam-ikat-padi
+genggam-tas-kerja
+genggam-keranjang-pala
+genggam-jeriken
+senapan-bolt
+pesawat-pengebom-40an
