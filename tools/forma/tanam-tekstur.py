@@ -347,7 +347,7 @@ def lumpur(k, w, r, h, dasar_z, kuat):   # debu jalan di bagian bawah + debu tip
     n = fbm(k.Pw * 7, 4, 305); n2 = fbm(k.Pw * 30, 3, 307); z = k.Pw[:, 2] - dasar_z; m = np.clip((1 - halus(z + (n - .5) * .7, .05, .85)) * (.35 + .9 * n2) * kuat + halus(k.Nw[:, 2], .6, 1) * halus(n, .45, .8) * .28 * kuat, 0, .85); return campur(w, hexa('#8d7655') * (.65 + .6 * n2)[:, None], m), np.clip(r + .25 * m, 0, 1), h + m * .0006 * n2
 
 POLA = {n[2:]: f for n, f in globals().items() if n.startswith('p_')}
-BAHAN = dict(oak='kayu', wood='kayu', oak2='kayu', iron='logam', chrome='logam', zinc='logam', steel='logam', brass='kuning', paint='cat', olive='cat', green='cat', black='cat', trim='cat', leather='kulit', paper='kertas', canvas='kain', felt='kain', velvet='beludru', rope='tali', rubber='karet', planks='papan', stone='batu', brick='bata', plaster='plester', concrete='beton', soil='tanah', sack='karung', tiles='genteng', rust='karat', grass='rumput')
+BAHAN = dict(oak='kayu', wood='kayu', oak2='kayu', iron='logam', chrome='logam', zinc='logam', steel='logam', brass='kuning', paint='cat', olive='cat', green='cat', black='cat', trim='cat', leather='kulit', paper='kertas', canvas='kain', felt='kain', velvet='beludru', rope='tali', rubber='karet', planks='papan', stone='batu', brick='bata', plaster='plester', concrete='beton', soil='tanah', sack='karung', tiles='genteng', batu_muda='batu', kain_panji='kain', tepi_panji='kain', rust='karat', grass='rumput')
 # mode besar: opsi bawaan per bahan, lalu per nama bagian (benda yang bahannya 'paint' tapi aslinya kain, kayu, atau tulisan)
 _LOGAM = {'dasar': 'logam', 'aus': .22}
 LOGAMAN = ('paint', 'olive', 'green', 'iron', 'black', 'rubber', 'chrome', 'brass', 'rust')
