@@ -1,0 +1,38 @@
+{
+ "dasar": "pesawat",
+ "peta": "sayapbl sayapbr badan! badan*2 siripl! siripr! x*12 sayapbl! sayapbr! x*28 sayapbl! sayapbr! siripl! x*2 siripr! x*2 nasel1l! nasel1r! badan x*2 kakil kakir kakil kakir kakil kakir kakil kakir kakil kakir nasel1l! nasel1r! nasel1l nasel1r kakil kakir kakil kakir kakil*2 kakir*2 kakil kakir kakil kakir kakil*2 kakir*2 kakil kakir kakil kakir",
+ "rangka": [
+  {"j":"gading","id":"gading","dari":"^badan$","z":[-5.83,-5.51,-5.19,-4.87,-4.55,-4.24,-3.92,-3.6,-3.28,-2.96,-2.65,-2.33,-2.01,-1.69,-1.37],"y":[3.06,3.06,3.06,3.07,3.07,3.08,3.08,3.09,3.09,3.1,3.1,3.1,3.1,3.1,3.11],"xy":[0,0],"n":40,"dalam":0.115,"tebal":0.1,"senta":0,"celah":0.014,"warna":"#a7ab8c"}
+ ],
+ "isi": [
+  {"k":"mesin-turbofan","id":"mesin","p":[0,3.05,-3.824],"s":[1.028,1.028,0.874]},
+  {"k":"kotak-elektronik","id":"elektronik","p":[[-0.61,2.909,-2.877],[-0.6,2.854,-2.492],[-0.605,2.964,-3.37]],"s":0.646},
+  {"k":"pompa","id":"pompa","p":[-0.585,2.909,-4.38],"s":0.549},
+  {"k":"aki","id":"aki","p":[-0.641,2.964,-2.132],"s":0.69},
+  {"k":"tangki-bbm","id":"tangkisl","p":[-3,1.758,3.576],"s":1.016,"ulur":{"0":0.91,"2":1.82}},
+  {"k":"tangki-bbm","id":"tangkisl","p":[-3,1.758,-3.32],"s":1.016,"ulur":{"2":2.17}},
+  {"k":"kotak-elektronik","id":"elektronikl","p":[[-3,1.479,5.03],[-3,1.534,5.83]],"s":1.3},
+  {"k":"tangki-bbm","id":"tangkisr","p":[3,1.758,3.576],"s":1.016,"ulur":{"0":0.91,"2":1.82}},
+  {"k":"tangki-bbm","id":"tangkisr","p":[3,1.758,-3.32],"s":1.016,"ulur":{"2":2.17}},
+  {"k":"kotak-elektronik","id":"elektronikr","p":[[3,1.479,5.03],[3,1.534,5.83]],"s":1.3}
+ ],
+ "sayat": [
+  {"dari":"nasel1l","n":[0,1,0],"d":2.1,"atas":"nasela1l","bawah":"naselb1l"},
+  {"dari":"nasel1r","n":[0,1,0],"d":2.1,"atas":"nasela1r","bawah":"naselb1r"},
+  {"dari":"badan","n":[0,1,0],"d":3.062,"atas":"badanatas","bawah":"badanbawah"},
+  {"dari":"gading","n":[0,1,0],"d":3.062,"atas":"gadingatas","bawah":"gadingbawah"}
+ ],
+ "item": [
+  {"id":"mesin","pakai":"mesinjet"},
+  {"id":"nasela1l","pakai":"badankembar"},
+  {"id":"naselb1l","pakai":"badankembar"},
+  {"id":"tangkisl","pakai":"tangkijet","urai":[-4.8,4.8,0]},
+  {"id":"elektronikl","pakai":"elektronik","urai":[-4.8,4.08,1.92],"urut":3},
+  {"id":"nasela1r","pakai":"badankembar"},
+  {"id":"naselb1r","pakai":"badankembar"},
+  {"id":"tangkisr","pakai":"tangkijet","urai":[4.8,4.8,0]},
+  {"id":"elektronikr","pakai":"elektronik","urai":[4.8,4.08,1.92],"urut":3}
+ ],
+ "kali": 2.4,
+ "susun": {"jarak":0.82}
+}

@@ -1,0 +1,24 @@
+{
+ "dasar": "pesawat",
+ "peta": "badan badan!*2 mesinluar baling sayapl! sayapr! sirip! elevl! elevr! badan x*2 kamera*2",
+ "isi": [
+  {"k":"baterai-drone","id":"baterai","p":[0,0.036,0.054],"s":0.135},
+  {"k":"baterai-drone","id":"baterai","p":[0,0.019,0.162],"s":0.112},
+  {"k":"papan-drone","id":"kendali","p":[0,0.028,0.267],"s":0.145}
+ ],
+ "sayat": [
+  {"dari":"sayapl","n":[0.077,0.997,0],"d":0.169,"atas":"sayapal","bawah":"sayapbl"},
+  {"dari":"sayapr","n":[-0.077,0.997,0],"d":0.169,"atas":"sayapar","bawah":"sayapbr"},
+  {"dari":"badan","n":[0,1,0],"d":0.062,"atas":"badanatas","bawah":"badanbawah"}
+ ],
+ "item": [
+  {"id":"kamera","pakai":"kameradrone","urai":[0,-0.004,0.181],"urut":0,"baris":true,"belah":false},
+  {"id":"mesinluar","pakai":"motordrone","urai":[0,0.121,-0.151],"urut":1,"baris":true,"belah":false},
+  {"id":"baling","urai":[0,0.015,-0.211]}
+ ],
+ "belah": {"tebal":0.004},
+ "tebal": 0.004,
+ "batasKupas": 0.008,
+ "kali": 0.08,
+ "susun": {"jarak":0.03}
+}

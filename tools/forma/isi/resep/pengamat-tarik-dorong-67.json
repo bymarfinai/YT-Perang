@@ -1,0 +1,34 @@
+{
+ "dasar": "pesawat",
+ "peta": "[badan!*2,sayapal!*2,sayapar!*2,badan*2] x [badan!,sayapbl!*2,sayapbr!*2] badan!*2 badan panel*2 kursi*3 kakid badan*2 kakil*2 kakir*2 kanopi*2 badan! sayapbl sayapbr panel*2 sayapal sayapbl*2 sayapbr*2 baling*2 elevl!*2 elevr!*2 kakid*2 siripl! siripr! kakil*2 kakir*2 kursi*2 siripl!*3 siripr!*3 elevl!*6 elevr!*6 badan*2 baling*8 kakid*6 kakil*6 kakir*6 tangki1l tangki1r tangki1l*2 tangki1r*2 tangki1l tangki1r",
+ "rangka": [
+  {"j":"sayap","id":"rusukl","dari":"^sayap[ab]?l$","st":[-2.1,-2.5,-2.9,-3.3,-3.7,-4.1,-4.49,-4.89,-5.29,-5.69],"tiang":[0.2,0.45,0.68],"tebal":0.025,"celah":0.006,"warna":"#9a9a62"},
+  {"j":"sayap","id":"rusukr","dari":"^sayap[ab]?r$","st":[2.1,2.5,2.9,3.3,3.7,4.1,4.49,4.89,5.29,5.69],"tiang":[0.2,0.45,0.68],"tebal":0.025,"celah":0.006,"warna":"#9a9a62"},
+  {"j":"gading","id":"gadingbawah","dari":"^badan$","z":[-2.28,-1.8,2.58],"y":[1.67,1.7,1.3],"xy":[0,0],"n":40,"dalam":0.046,"tebal":0.04,"senta":0,"celah":0.014,"warna":"#9a9a62"}
+ ],
+ "isi": [
+  {"k":"mesin-datar","id":"mesin","p":[[0,1.38,-0.946,3.142]],"s":0.743},
+  {"k":"mesin-datar","id":"mesin","p":[0,1.14,1.83],"s":[0.743,0.743,0.55]},
+  {"k":"tangki-sayap","id":"tangkisl","p":[-2.296,2.429,0.489],"s":0.964,"ulur":{"0":0.31,"2":0.31}},
+  {"k":"tangki-sayap","id":"tangkisl","p":[-2.296,2.446,0.146],"s":0.68,"ulur":{"0":0.44,"2":0.33}},
+  {"k":"tangki-sayap","id":"tangkisr","p":[2.296,2.429,0.489],"s":0.964,"ulur":{"0":0.31,"2":0.31}},
+  {"k":"tangki-sayap","id":"tangkisr","p":[2.296,2.446,0.146],"s":0.68,"ulur":{"0":0.44,"2":0.33}},
+  {"k":"tangki-bbm","id":"tangki","p":[0,0.89,-0.09],"s":1.44,"ulur":{"2":0.44}},
+  {"k":"radio","id":"radio","p":[[0.024,1.056,-0.616,3.142]],"s":1.1},
+  {"k":"tangki-lonjong","id":"botol","p":[0.136,1.287,-1.274],"s":0.658},
+  {"k":"aki","id":"aki","p":[-0.024,1.343,-1.807]},
+  {"k":"kotak-elektronik","id":"elektronik","p":[[-0.16,1.119,-1.059,3.142]],"s":0.884},
+  {"k":"kotak-elektronik","id":"elektronik","p":[0,0.927,-0.675],"s":0.61}
+ ],
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":2.338,"atas":"badanatas","bawah":"badanbawah"}
+ ],
+ "item": [
+  {"id":"tangki1l","pakai":"tangkiluar","urai":[-2.52,0,0.5],"urut":0,"baris":true,"belah":"l"},
+  {"id":"tangki1r","pakai":"tangkiluar","urai":[2.52,0,0.5],"urut":0,"baris":true,"belah":false},
+  {"id":"mesin","pakai":"mesinpiston"},
+  {"id":"mesin","pakai":"mesinpiston"}
+ ],
+ "kali": 0.89,
+ "susun": {"jarak":0.3}
+}

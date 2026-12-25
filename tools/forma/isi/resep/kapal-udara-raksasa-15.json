@@ -1,0 +1,35 @@
+{
+ "dasar": "pesawat",
+ "peta": "[kokpit,gondola1*2] [badan,gondola2,gondola1] [badan!,gondola2,gondola1*3,badan*2,sayapl!,sayapr!] [badan!,x*12,sayapbr!,badan*7,sayapbl!,badan*3] [gondola1,gondola2,sayapl!,gondola2,sayapr!,gondola2,gondola1] x*6 gondola2*10 gondola1*10 badan baling*2 balingl balingr elevl! elevr! kemudi!*2 mgatas*2 gondola1 badan*6 gondola2*12 gondola1*21 baling*8 balingl*4 balingr*4 gondola1*8",
+ "rangka": [
+  {"j":"gading","id":"gading","dari":"^badan$","z":[-81.4,-72.38,-63.35,-54.33,-45.31,-36.28,-27.26,-18.24,-9.21,-0.19,8.84,17.86,26.88,35.91,44.93,53.95,62.98,72],"y":[14.2,14.2,14.2,14.2,14.2,14.2,14.2,14.2,14.2,14.2,14.2,14.2,14.2,14.2,14.2,14.2,14.2,14.2],"xy":[0,0],"n":40,"dalam":0.115,"tebal":0.1,"senta":0,"celah":0.014,"warna":"#a9814e"}
+ ],
+ "isi": [
+  {"k":"sel-gas","id":"selgas","p":[0,15.92,61.1],"s":[4.068,4.068,7.6]},
+  {"k":"sel-gas","id":"selgas","p":[0,16.167,52.2],"s":[6.08,6.08,7.6]},
+  {"k":"sel-gas","id":"selgas","p":[0,16.275,43.3],"s":[6.44,6.44,7.6]},
+  {"k":"sel-gas","id":"selgas","p":[0,16.288,34.4],"s":[6.494,6.494,7.6]},
+  {"k":"sel-gas","id":"selgas","p":[0,16.285,25.5],"s":[6.502,6.502,7.6]},
+  {"k":"sel-gas","id":"selgas","p":[0,16.287,16.6],"s":[6.506,6.506,7.6]},
+  {"k":"sel-gas","id":"selgas","p":[0,16.29,7.7],"s":[6.509,6.509,7.6]},
+  {"k":"sel-gas","id":"selgas","p":[0,16.293,-1.2],"s":[6.512,6.512,7.6]},
+  {"k":"sel-gas","id":"selgas","p":[0,16.296,-10.1],"s":[6.514,6.514,7.6]},
+  {"k":"sel-gas","id":"selgas","p":[0,16.299,-19],"s":[6.517,6.517,7.6]},
+  {"k":"sel-gas","id":"selgas","p":[0,16.302,-27.9],"s":[6.52,6.52,7.6]},
+  {"k":"sel-gas","id":"selgas","p":[0,16.293,-36.8],"s":[6.475,6.475,7.6]},
+  {"k":"sel-gas","id":"selgas","p":[0,16.164,-45.7],"s":[6.101,6.101,7.6]},
+  {"k":"sel-gas","id":"selgas","p":[0,15.968,-54.6],"s":[5.135,5.135,7.6]}
+ ],
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":16.304,"atas":"badanatas","bawah":"badanbawah"},
+  {"dari":"gading","n":[0,1,0],"d":16.304,"atas":"gadingatas","bawah":"gadingbawah"}
+ ],
+ "item": [
+  {"id":"gondola1","pakai":"gondola","urai":[0,-0.2,2],"urut":0,"belah":false},
+  {"id":"gondola2","pakai":"gondola","urai":[0,-0.2,-2],"urut":0,"belah":false},
+  {"id":"selgas","urai":[0,1.35,0],"urut":2,"belah":true}
+ ],
+ "dalam": "#cdb98d",
+ "kali": 8,
+ "susun": {"jarak":2.72}
+}

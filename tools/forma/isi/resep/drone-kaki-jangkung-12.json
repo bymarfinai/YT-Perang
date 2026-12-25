@@ -1,0 +1,40 @@
+{
+ "dasar": "pesawat",
+ "peta": "badan*2 [badan!*2,sayapl!,sayapr!] elevl! elevr! [badan*4,sayapl,sayapr,sayapl,sayapr,sayapl,sayapr,sayapl,sayapr,sayapl,sayapr,sayapl,sayapr] sayapl sayapr kamera*2 elevl! elevr! baling badan kakid*5 badan baling*6 rudal1l rudal1r rudal1l rudal1r rudal1l rudal1r rudal1l rudal1r kakil kakir kakil kakir",
+ "rangka": [
+  {"j":"sayap","id":"rusukl","dari":"^sayap[ab]?l$","st":[-0.44,-1.27,-2.09,-2.92,-3.75,-4.57,-5.4,-6.23,-7.05,-7.88],"tiang":[0.2,0.45,0.68],"tebal":0.024,"celah":0.006,"warna":"#a7ab8c"},
+  {"j":"sayap","id":"rusukr","dari":"^sayap[ab]?r$","st":[0.44,1.27,2.09,2.92,3.75,4.57,5.4,6.23,7.05,7.88],"tiang":[0.2,0.45,0.68],"tebal":0.024,"celah":0.006,"warna":"#a7ab8c"},
+  {"j":"gading","id":"gading","dari":"^badan$","z":[-3.4,-2.92,-2.44,-1.96,-1.48,-1,-0.52,-0.04,0.44,0.92,1.4,1.88,2.36,2.84,3.32,3.8],"y":[1.72,1.68,1.65,1.64,1.63,1.63,1.63,1.7,1.7,1.63,1.63,1.64,1.67,1.68,1.69,1.66],"xy":[0,0],"n":40,"dalam":0.046,"tebal":0.04,"senta":0,"celah":0.014,"warna":"#a7ab8c"}
+ ],
+ "isi": [
+  {"k":"mesin-datar","id":"mesin","p":[[0,1.748,-3.047,3.142]],"s":0.409},
+  {"k":"antena-piring","id":"antena","p":[-0.002,1.413,2.951],"s":0.76},
+  {"k":"tangki-bbm","id":"tangki","p":[[0,1.413,-1.831],[0,1.413,1.828]],"s":0.793,"ulur":{"0":0.68,"2":2.11}},
+  {"k":"tangki-bbm","id":"tangki","p":[0,1.413,-0.18],"s":0.793,"ulur":{"0":0.68,"2":1.77}},
+  {"k":"kotak-elektronik","id":"elektronik","p":[-0.073,1.547,3.453]},
+  {"k":"kotak-elektronik","id":"elektronik","p":[0.04,1.38,3.367],"s":0.734},
+  {"k":"kotak-elektronik","id":"elektronik","p":[[0,1.28,2.321],[0,1.28,1.794]],"s":0.476},
+  {"k":"papan-drone","id":"kendali","p":[-0.001,1.313,0.778],"s":0.524},
+  {"k":"pompa","id":"pompa","p":[0.12,1.447,-2.907],"s":0.68},
+  {"k":"aki","id":"aki","p":[0.161,1.413,0.773],"s":0.8}
+ ],
+ "sayat": [
+  {"dari":"sayapl","n":[0.018,1,0],"d":2.109,"atas":"sayapal","bawah":"sayapbl"},
+  {"dari":"sayapr","n":[-0.018,1,0],"d":2.109,"atas":"sayapar","bawah":"sayapbr"},
+  {"dari":"badan","n":[0,1,0],"d":1.625,"atas":"badanatas","bawah":"badanbawah"},
+  {"dari":"gading","n":[0,1,0],"d":1.625,"atas":"gadingatas","bawah":"gadingbawah"}
+ ],
+ "item": [
+  {"id":"mesin","pakai":"mesindrone"},
+  {"id":"antena","pakai":"antenasatelit","urai":[0,1.736,1.302],"urut":2},
+  {"id":"rudal1l","pakai":"rudal","urai":[-2.014,0,0.434],"urut":0,"baris":true,"belah":"l"},
+  {"id":"rudal1r","pakai":"rudal","urai":[2.014,0,0.434],"urut":0,"baris":true,"belah":false},
+  {"id":"kamera","pakai":"kameradrone","urai":[0,-0.043,2.083],"urut":0,"baris":true,"belah":false},
+  {"id":"baling","urai":[0,0.174,-2.43]}
+ ],
+ "belah": {"tebal":0.028},
+ "tebal": 0.028,
+ "batasKupas": 0.064,
+ "kali": 0.87,
+ "susun": {"jarak":0.3}
+}

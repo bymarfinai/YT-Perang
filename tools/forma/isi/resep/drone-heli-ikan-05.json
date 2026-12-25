@@ -1,0 +1,27 @@
+{
+ "dasar": "pesawat",
+ "peta": "badan! x badan! badan kamera*3 rotor rotorekor sirip! [kakil,kakir] elevl! elevr! rotor badan*2 rotor*2",
+ "isi": [
+  {"k":"gearbox-heli","id":"gearbox","p":[0,0.524,0],"s":0.203},
+  {"k":"mesin-boxer-kecil","id":"mesin","p":[0,0.696,-0.273],"s":0.688},
+  {"k":"tangki-bbm","id":"tangki","p":[0,0.454,0.385],"s":0.464,"ulur":{"0":0.9}},
+  {"k":"baterai-drone","id":"baterai","p":[0,0.467,0.843],"s":0.453},
+  {"k":"papan-drone","id":"kendali","p":[-0.019,0.395,-0.067],"s":0.551}
+ ],
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":0.589,"atas":"badanatas","bawah":"badanbawah"}
+ ],
+ "item": [
+  {"id":"gearbox","pakai":"gearboxheli","urai":[0,0.395,0],"urut":2},
+  {"id":"mesin","pakai":"mesindrone","urai":[0,0.372,-0.279]},
+  {"id":"tangki","pakai":"tangkijet"},
+  {"id":"kamera","pakai":"kameradrone","urai":[0,-0.012,0.558],"urut":0,"baris":true,"belah":false},
+  {"id":"rotor","urai":[0,1.208,0],"urut":0,"baris":true,"belah":false},
+  {"id":"rotorekor","urai":[0.372,0.186,-0.279],"urut":0,"baris":true,"belah":false}
+ ],
+ "belah": {"tebal":0.015},
+ "tebal": 0.015,
+ "batasKupas": 0.035,
+ "kali": 0.23,
+ "susun": {"jarak":0.08}
+}

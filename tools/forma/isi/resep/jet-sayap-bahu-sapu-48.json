@@ -1,0 +1,26 @@
+{
+ "dasar": "pesawat",
+ "peta": "badan badan!*2 panel elevl!*2 elevr!*2 elevl!*2 elevr!*2 elevl!*2 elevr!*2 panel badan*2 kanopi*4 badan panel*2 sayapal sayapar badan*2 nosel! nosel*2 sayapal*3 sayapar*3 x panel badan sayapbl!*2 sayapbr!*2 elevl!*2 elevr!*2 kakid*9 kakil*8 kakir*8 kanopi*5 kemudi! sayapal! sayapbl! sayapar! sayapbr! x*2 sayapal! sayapbl! sayapar! sayapbr! sayapal! sayapbl! sayapar! sayapbr! sirip!*3 panel kursi badan*14 kursi*7 badan*2 kursi*2",
+ "rangka": [
+  {"j":"saluran","id":"pipasembur","titik":[[0,1.76,-2.875,0.256,0.256],[0,1.786,-3.195,0.252,0.252],[0,1.834,-3.515,0.246,0.246],[0,1.86,-3.835,0.243,0.243]],"warna":"#8d8a80"},
+  {"j":"sayap","id":"rusukl","dari":"^sayap[ab]?l$","st":[-0.69,-1.09,-1.49,-1.89,-2.29,-2.69,-3.09,-3.49,-3.89,-4.29],"tiang":[0.2,0.45,0.68],"tebal":0.024,"celah":0.006,"warna":"#9a9a62"},
+  {"j":"sayap","id":"rusukr","dari":"^sayap[ab]?r$","st":[0.69,1.09,1.49,1.89,2.29,2.69,3.09,3.49,3.89,4.29],"tiang":[0.2,0.45,0.68],"tebal":0.024,"celah":0.006,"warna":"#9a9a62"},
+  {"j":"gading","id":"gading","dari":"^badan$","z":[-3.7,-3.19,-2.68,-2.16,-1.65,-1.14,-0.62,-0.11,0.4,3.48,3.99,4.5],"y":[1.86,1.83,1.78,1.74,1.69,1.66,1.64,1.62,1.61,1.54,1.52,1.52],"xy":[0,0],"n":40,"dalam":0.046,"tebal":0.04,"senta":0,"celah":0.014,"warna":"#9a9a62"}
+ ],
+ "isi": [
+  {"k":"mesin-sentrifugal","id":"mesin","p":[0,1.76,-2.097],"s":0.651},
+  {"k":"tangki-bbm","id":"tangki","p":[0,1.161,-0.268],"s":[1.5,1.584,1.5],"ulur":{"0":0.35,"2":1.33}},
+  {"k":"meriam-pesawat","id":"meriam","p":[[-0.14,1.12,3.791],[0.14,1.12,3.791]],"s":1.1},
+  {"k":"kotak-amunisi","id":"peluru","p":[-0.28,1.244,3.09],"s":0.95},
+  {"k":"radio","id":"radio","p":[[-0.087,1.325,3.605,3.142]]},
+  {"k":"tangki-lonjong","id":"botol","p":[0.44,1.523,0.214],"s":0.75},
+  {"k":"pompa","id":"pompa","p":[-0.44,1.444,0.672],"s":0.8},
+  {"k":"aki","id":"aki","p":[0.256,1.244,3.173]}
+ ],
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":1.6,"atas":"badanatas","bawah":"badanbawah"},
+  {"dari":"gading","n":[0,1,0],"d":1.6,"atas":"gadingatas","bawah":"gadingbawah"}
+ ],
+ "kali": 0.59,
+ "susun": {"jarak":0.2}
+}

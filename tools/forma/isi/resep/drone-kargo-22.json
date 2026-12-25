@@ -1,0 +1,23 @@
+{
+ "dasar": "pesawat",
+ "peta": "badan badan! [kakil,kakir] badan kamera*3 kargoluar baling1l baling1r baling2l baling2r baling3l baling3r baling4l baling4r baterailuar*2 baling1l baling1r baling1l baling1r baling1l baling1r baling1l baling1r kargoluar*8 x*2",
+ "isi": [
+  {"k":"tangki-bbm","id":"tangki","p":[0,0.863,-0.128],"s":[0.45,0.309,0.45],"ulur":{"0":0.78,"2":0.36}},
+  {"k":"baterai-drone","id":"baterai","p":[0,0.854,0.108],"s":0.324},
+  {"k":"papan-drone","id":"kendali","p":[-0.16,0.864,0.123],"s":0.327}
+ ],
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":0.921,"atas":"badanatas","bawah":"badanbawah"}
+ ],
+ "item": [
+  {"id":"tangki","pakai":"tangkijet"},
+  {"id":"kamera","pakai":"kameradrone","urai":[0,-0.007,0.333],"urut":0,"baris":true,"belah":false},
+  {"id":"kargoluar","pakai":"kargo","urai":[0,-0.007,0.306],"urut":0,"baris":true,"belah":false},
+  {"id":"baterailuar","pakai":"bateraidrone","urai":[0,0.583,0],"urut":0,"baris":true,"belah":false}
+ ],
+ "belah": {"tebal":0.008},
+ "tebal": 0.008,
+ "batasKupas": 0.019,
+ "kali": 0.14,
+ "susun": {"jarak":0.05}
+}

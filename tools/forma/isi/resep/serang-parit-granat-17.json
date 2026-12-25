@@ -1,0 +1,29 @@
+{
+ "dasar": "pesawat",
+ "peta": "kanopi*6 [badan!*2,badan,sirip!] [badan*4,x*2] [badan,kokpit*2,sayapal!,sayapbl,sayapbr,sayapar!,sayapar,sayapatl,sayapatl!,sayapbtr,sayapatr!,sayapbtr,elevr] [badan,sayapar!,sayapatl!,sayapatr!,elevr!*2,elevr] [badan!,sayapbl!,sayapbr!,sayapbtl!,sayapbtr!,elevl!,elevr!] kursi badan*2 kokpit badan [badan,sayapal*2,sayapbtr,sayapar,badan*3] sayapal sayapar badan x sayapbtl*3 sayapbtr*2 baling elevl!*2 elevr!*4 kakil*2 kakir*2 kemudi! mgbelakang*3 badan*3 [sayapal!,sayapar!,sayapatl!,sayapatr!*2,elevl!,elevr!,elevr] x*40 sayapbl sayapbr sayapal*2 sayapar*2 badan bom1l*5 bom1r*5 panel*24 baling*4 mgdepan*2 badan*11",
+ "rangka": [
+  {"j":"sayap","id":"rusukl","dari":"^sayap[ab]?l$","st":[-0.49,-0.99,-1.49,-1.99,-2.49,-2.98,-3.48,-3.98,-4.48,-4.98],"tiang":[0.2,0.45,0.68],"tebal":0.024,"celah":0.006,"warna":"#a9814e"},
+  {"j":"sayap","id":"rusukr","dari":"^sayap[ab]?r$","st":[0.49,0.99,1.49,1.99,2.49,2.98,3.48,3.98,4.48,4.98],"tiang":[0.2,0.45,0.68],"tebal":0.024,"celah":0.006,"warna":"#a9814e"},
+  {"j":"sayap","id":"rusuktl","dari":"^sayap[ab]?tl$","st":[-0.45,-0.98,-1.52,-2.05,-2.59,-3.12,-3.66,-4.19,-4.73,-5.26],"tiang":[0.2,0.45,0.68],"tebal":0.024,"celah":0.006,"warna":"#a9814e"},
+  {"j":"sayap","id":"rusuktr","dari":"^sayap[ab]?tr$","st":[0.45,0.98,1.52,2.05,2.59,3.12,3.66,4.19,4.73,5.26],"tiang":[0.2,0.45,0.68],"tebal":0.024,"celah":0.006,"warna":"#a9814e"},
+  {"j":"gading","id":"gading","dari":"^badan$","z":[-3.97,-3.49,-3.01,0.36,1.8],"y":[1.54,1.51,1.48,1.37,1.38],"xy":[0,0],"n":40,"dalam":0.046,"tebal":0.04,"senta":0,"celah":0.014,"warna":"#a9814e"}
+ ],
+ "isi": [
+  {"k":"mesin-segaris","id":"mesin","p":[0,1.22,1.232],"s":[0.891,0.891,0.66]},
+  {"k":"tangki-bbm","id":"tangki","p":[0,1.1,0.414],"s":0.857,"ulur":{"0":0.7,"2":0.49}}
+ ],
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":1.125,"atas":"badanatas","bawah":"badanbawah"},
+  {"dari":"gading","n":[0,1,0],"d":1.125,"atas":"gadingatas","bawah":"gadingbawah"}
+ ],
+ "item": [
+  {"id":"bom1l","pakai":"bomgantung","urai":[-1.88,0,0.5],"urut":0,"baris":true,"belah":"l"},
+  {"id":"bom1r","pakai":"bomgantung","urai":[1.88,0,0.5],"urut":0,"baris":true,"belah":false},
+  {"id":"mesin","pakai":"mesinsegaris"},
+  {"id":"mgbelakang","pakai":"senapanputar","urai":[0,4.6,-0.4],"urut":0,"belah":false,"baris":true},
+  {"id":"mgdepan","pakai":"senapanputar","urai":[0,4.6,-0.4],"urut":0,"belah":false,"baris":true}
+ ],
+ "dalam": "#cdb98d",
+ "kali": 0.83,
+ "susun": {"jarak":0.28}
+}

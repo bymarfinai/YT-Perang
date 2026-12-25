@@ -1,0 +1,30 @@
+{
+ "dasar": "pesawat",
+ "peta": "badan! [badan*2,x*3] [badan!*2,sayapbl,sayapbr,sayapbl!*2,sayapbr!*2,elevl!,elevr!] badan*2 kursi kokpit kakid [badan*3,sayapbl*2,sayapbr*2] badan kakil*2 kakir*2 [kanopi,badan,kanopi] kanopi sayapbl sayapbr x*2 badan sayapal sayapbl*2 sayapbr*2 baling elevl!*2 elevr!*2 kakid*2 kanopi*2 kemudi! kakil*2 kakir*2 kursi*2 [sayapal!*2,sayapar!*2,elevl!,elevr!] sayapbl sayapbr panel*48 badan*2 baling*8 kakid*6 kakil*6 kakir*6",
+ "rangka": [
+  {"j":"sayap","id":"rusukl","dari":"^sayap[ab]?l$","st":[-0.51,-1.01,-1.5,-2,-2.49,-2.99,-3.48,-3.98,-4.47,-4.97],"tiang":[0.2,0.45,0.68],"tebal":0.024,"celah":0.006,"warna":"#9a9a62"},
+  {"j":"sayap","id":"rusukr","dari":"^sayap[ab]?r$","st":[0.51,1.01,1.5,2,2.49,2.99,3.48,3.98,4.47,4.97],"tiang":[0.2,0.45,0.68],"tebal":0.024,"celah":0.006,"warna":"#9a9a62"},
+  {"j":"gading","id":"gading","dari":"^badan$","z":[-5.63,-5.06,-4.48,-3.91,-3.34],"y":[2.43,2.28,1.91,1.78,1.67],"xy":[0,0],"n":40,"dalam":0.046,"tebal":0.04,"senta":0,"celah":0.014,"warna":"#9a9a62"}
+ ],
+ "isi": [
+  {"k":"mesin-turboprop","id":"mesin","p":[0,1.45,1.982],"s":[0.914,0.914,0.786]},
+  {"k":"tangki-sayap","id":"tangkisl","p":[-0.758,1.049,-0.457],"s":1.148,"ulur":{"0":0.34,"2":0.35}},
+  {"k":"tangki-sayap","id":"tangkisl","p":[-0.758,1.059,-0.92],"s":0.964,"ulur":{"0":0.41,"2":0.38}},
+  {"k":"tangki-sayap","id":"tangkisr","p":[0.758,1.039,-0.457],"s":1.148,"ulur":{"0":0.34,"2":0.35}},
+  {"k":"tangki-sayap","id":"tangkisr","p":[0.758,1.059,-0.92],"s":0.964,"ulur":{"0":0.41,"2":0.38}},
+  {"k":"tangki-bbm","id":"tangki","p":[0,1.367,-2.656],"s":0.853,"ulur":{"0":0.46,"2":1.76}},
+  {"k":"radio","id":"radio","p":[[-0.036,0.999,-1.307,1.571]],"s":1.034},
+  {"k":"tangki-lonjong","id":"botol","p":[0.018,1.656,-3.893],"s":0.7},
+  {"k":"aki","id":"aki","p":[-0.024,1.071,-1.971]},
+  {"k":"kotak-elektronik","id":"elektronik","p":[0,1.181,-2.468],"s":0.884}
+ ],
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":1.455,"atas":"badanatas","bawah":"badanbawah"},
+  {"dari":"gading","n":[0,1,0],"d":1.455,"atas":"gadingatas","bawah":"gadingbawah"}
+ ],
+ "item": [
+  {"id":"mesin","pakai":"mesinturboprop"}
+ ],
+ "kali": 0.78,
+ "susun": {"jarak":0.27}
+}

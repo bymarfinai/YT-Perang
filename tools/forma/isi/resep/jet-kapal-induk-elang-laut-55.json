@@ -1,0 +1,44 @@
+{
+ "dasar": "pesawat",
+ "peta": "badan hidung! badan!*2 panel elevl!*2 elevr!*2 elevl!*2 elevr!*2 elevl!*2 elevr!*2 panel badan*2 kanopi*4 badan*3 panel*2 sayapbl sayapbr badan! badan badan! badan nosell! nosell noselr! noselr x panel badan sayapbl!*2 sayapbr!*2 elevl!*2 elevr!*2 kakid*9 kakil*7 kakir*7 kanopi*5 kemudi! roket1l*3 roket1r*3 roket2l*3 roket2r*3 tangki1l*3 tangki1r*3 x*2 sayapal! sayapbl! sayapar! sayapbr! x*4 sayapal! sayapbl! sayapar! sayapbr! sayapal! sayapbl! sayapar! sayapbr! sirip!*3 panel roket1l roket1r roket2l roket2r tangki1l tangki1r kursi badan*14 kursi*7 badan*4 kursi*2",
+ "rangka": [
+  {"j":"saluran","id":"pipal","titik":[[-0.8,1.18,-0.775,0.074,0.074],[-0.784,1.18,-1.095,0.073,0.073],[-0.756,1.18,-1.415,0.071,0.071],[-0.74,1.18,-1.735,0.07,0.07]],"warna":"#8d8a80"},
+  {"j":"saluran","id":"pipar","titik":[[0.8,1.18,-0.775,0.074,0.074],[0.784,1.18,-1.095,0.073,0.073],[0.756,1.18,-1.415,0.071,0.071],[0.74,1.18,-1.735,0.07,0.07]],"warna":"#8d8a80"},
+  {"j":"saluran","id":"saluranl","titik":[[-0.84,1.165,1.35,0.288,0.173],[-0.836,1.167,1.088,0.274,0.171],[-0.826,1.17,0.825,0.241,0.164],[-0.814,1.175,0.563,0.201,0.155],[-0.804,1.178,0.301,0.167,0.148],[-0.8,1.18,0.039,0.153,0.145]],"warna":"#b7b4a0"},
+  {"j":"saluran","id":"saluranr","titik":[[0.84,1.165,1.35,0.288,0.173],[0.836,1.167,1.088,0.274,0.171],[0.826,1.17,0.825,0.241,0.164],[0.814,1.175,0.563,0.201,0.155],[0.804,1.178,0.301,0.167,0.148],[0.8,1.18,0.039,0.153,0.145]],"warna":"#b7b4a0"},
+  {"j":"sayap","id":"rusukl","dari":"^sayap[ab]?l$","st":[-1.3,-1.8,-2.3,-2.81,-3.31,-3.81,-4.32,-4.82,-5.32,-5.83],"tiang":[0.2,0.45,0.68],"tebal":0.024,"celah":0.006,"warna":"#9a9a62"},
+  {"j":"sayap","id":"rusukr","dari":"^sayap[ab]?r$","st":[1.3,1.8,2.3,2.81,3.31,3.81,4.32,4.82,5.32,5.83],"tiang":[0.2,0.45,0.68],"tebal":0.024,"celah":0.006,"warna":"#9a9a62"},
+  {"j":"gading","id":"gading","dari":"^badan$","z":[-5.45,-4.77,-4.08,-3.4,-2.71,-2.03,-1.34,-0.66,0.03,0.71,4.82,5.5],"y":[1.5,1.47,1.43,1.4,1.37,1.34,1.32,1.3,1.29,1.29,1.15,1.13],"xy":[0,0],"n":40,"dalam":0.046,"tebal":0.04,"senta":0,"celah":0.014,"warna":"#9a9a62"}
+ ],
+ "isi": [
+  {"k":"mesin-sentrifugal","id":"mesinl","p":[-0.8,1.18,-0.378],"s":0.319},
+  {"k":"mesin-sentrifugal","id":"mesinr","p":[0.8,1.18,-0.378],"s":0.319},
+  {"k":"radar-hidung","id":"radar","p":[0,1.122,4.926],"s":0.819},
+  {"k":"tangki-bbm","id":"tangki","p":[0,0.839,0.784],"s":[1.5,1.584,1.5],"ulur":{"0":0.42,"2":0.95}},
+  {"k":"meriam-pesawat","id":"meriam","p":[[-0.08,0.78,4.291],[0.08,0.78,4.291]],"s":0.536},
+  {"k":"meriam-pesawat","id":"meriam","p":[-0.32,1.06,4.741],"s":[0.626,0.626,0.532]},
+  {"k":"meriam-pesawat","id":"meriam","p":[0.1,0.88,4.891],"s":[0.51,0.51,0.433]},
+  {"k":"kotak-amunisi","id":"peluru","p":[0,0.702,2.07],"s":0.95},
+  {"k":"kotak-elektronik","id":"elektronik","p":[0.2,1.062,4.245],"s":0.831},
+  {"k":"kotak-elektronik","id":"elektronik","p":[0,1.022,5.373],"s":0.69},
+  {"k":"kotak-elektronik","id":"elektronik","p":[-0.32,1.102,1.786]},
+  {"k":"kotak-elektronik","id":"elektronik","p":[0.35,1.102,1.77],"s":0.94},
+  {"k":"tangki-lonjong","id":"botol","p":[-0.48,1.14,0.864],"s":0.75},
+  {"k":"pompa","id":"pompa","p":[0,0.742,-0.231],"s":0.8},
+  {"k":"aki","id":"aki","p":[-0.295,1.102,4.42],"s":0.61}
+ ],
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":1.173,"atas":"badanatas","bawah":"badanbawah"},
+  {"dari":"gading","n":[0,1,0],"d":1.173,"atas":"gadingatas","bawah":"gadingbawah"}
+ ],
+ "item": [
+  {"id":"roket1l","pakai":"roketgantung","urai":[-2.7,0,0.5],"urut":0,"baris":true,"belah":"l"},
+  {"id":"roket1r","pakai":"roketgantung","urai":[2.7,0,0.5],"urut":0,"baris":true,"belah":false},
+  {"id":"roket2l","pakai":"roketgantung","urai":[-2.84,0,0.5],"urut":0,"baris":true,"belah":"l"},
+  {"id":"roket2r","pakai":"roketgantung","urai":[2.84,0,0.5],"urut":0,"baris":true,"belah":false},
+  {"id":"tangki1l","pakai":"tangkiluar","urai":[-2.48,0,0.5],"urut":0,"baris":true,"belah":"l"},
+  {"id":"tangki1r","pakai":"tangkiluar","urai":[2.48,0,0.5],"urut":0,"baris":true,"belah":false}
+ ],
+ "kali": 0.79,
+ "susun": {"jarak":0.27}
+}

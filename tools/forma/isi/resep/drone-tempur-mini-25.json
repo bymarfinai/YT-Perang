@@ -1,0 +1,33 @@
+{
+ "dasar": "pesawat",
+ "peta": "badan! x hidung! sayapl sayapr badan*2 elevl! elevr! kemudi! x*12 sayapl! sayapr! sayapl sayapr sirip! x sirip elevl! elevr! badan kakid*7 kakil kakir rudal1l rudal1r rudal1l rudal1r kakil kakir kakil kakir kakil kakir kakil kakir kakil kakir",
+ "rangka": [
+  {"j":"sayap","id":"rusukl","dari":"^sayap[ab]?l$","st":[-0.44,-0.78,-1.12,-1.45,-1.79,-2.13],"tiang":[0.2,0.45,0.68],"tebal":0.024,"celah":0.006,"warna":"#a7ab8c"},
+  {"j":"sayap","id":"rusukr","dari":"^sayap[ab]?r$","st":[0.44,0.78,1.12,1.45,1.79,2.13],"tiang":[0.2,0.45,0.68],"tebal":0.024,"celah":0.006,"warna":"#a7ab8c"},
+  {"j":"gading","id":"gading","dari":"^badan$","z":[-2.76,-2.43,-2.1,-1.78,-1.45,-1.12,-0.79,-0.46,-0.14,0.19,0.52,0.85,1.18,1.5,1.83,2.16],"y":[1.08,1.08,1.07,1.07,1.07,1.07,1.07,1.07,1.07,1.07,1.07,1.08,1.09,1.1,1.11,1.12],"xy":[0,0],"n":40,"dalam":0.046,"tebal":0.04,"senta":0,"celah":0.014,"warna":"#a7ab8c"}
+ ],
+ "isi": [
+  {"k":"mesin-turbofan","id":"mesin","p":[0,1.126,-1.878],"s":0.341},
+  {"k":"kotak-elektronik","id":"elektronik","p":[[-0.108,0.947,1.387],[0.045,0.947,1.894],[-0.127,0.947,0.855],[0.158,0.947,0.26]],"s":0.95},
+  {"k":"papan-drone","id":"kendali","p":[-0.191,0.979,-0.173],"s":0.722},
+  {"k":"pompa","id":"pompa","p":[0.215,0.947,-0.557],"s":0.646},
+  {"k":"aki","id":"aki","p":[0.179,0.916,0.747],"s":0.76}
+ ],
+ "sayat": [
+  {"dari":"sayapl","n":[-0.002,1,0],"d":1.076,"atas":"sayapal","bawah":"sayapbl"},
+  {"dari":"sayapr","n":[0.002,1,0],"d":1.076,"atas":"sayapar","bawah":"sayapbr"},
+  {"dari":"badan","n":[0,1,0],"d":1.051,"atas":"badanatas","bawah":"badanbawah"},
+  {"dari":"gading","n":[0,1,0],"d":1.051,"atas":"gadingatas","bawah":"gadingbawah"}
+ ],
+ "item": [
+  {"id":"mesin","pakai":"mesinjet"},
+  {"id":"rudal1l","pakai":"rudal","urai":[-0.885,0,0.204],"urut":0,"baris":true,"belah":"l"},
+  {"id":"rudal1r","pakai":"rudal","urai":[0.885,0,0.204],"urut":0,"baris":true,"belah":false},
+  {"id":"hidung","pakai":"hidungdrone","urai":[0,0,0.897]}
+ ],
+ "belah": {"tebal":0.027},
+ "tebal": 0.027,
+ "batasKupas": 0.061,
+ "kali": 0.41,
+ "susun": {"jarak":0.14}
+}

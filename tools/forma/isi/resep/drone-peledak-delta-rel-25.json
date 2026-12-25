@@ -1,0 +1,28 @@
+{
+ "dasar": "pesawat",
+ "peta": "[badan!,sayapl!,sayapr!] [badan*3,sayapl,sayapr,sayapl,sayapr,sayapl,sayapr] [hidung!,sayapl!,sayapr!,siripl!,siripr!] dudukan baling roket1 badan*3 dudukan*4 baling*4",
+ "isi": [
+  {"k":"mesin-boxer-kecil","id":"mesin","p":[[0,0.8,-0.855,3.142]],"s":0.765},
+  {"k":"tangki-bbm","id":"tangki","p":[0,0.667,-0.398],"s":0.476,"ulur":{"0":0.45,"2":1.09}},
+  {"k":"baterai-drone","id":"baterai","p":[0,0.686,0.38],"s":0.5},
+  {"k":"papan-drone","id":"kendali","p":[0.015,0.717,0.789],"s":0.537}
+ ],
+ "sayat": [
+  {"dari":"sayapl","n":[0,1,0],"d":0.78,"atas":"sayapal","bawah":"sayapbl"},
+  {"dari":"sayapr","n":[0,1,0],"d":0.78,"atas":"sayapar","bawah":"sayapbr"},
+  {"dari":"badan","n":[0,1,0],"d":0.8,"atas":"badanatas","bawah":"badanbawah"}
+ ],
+ "item": [
+  {"id":"mesin","pakai":"mesindrone"},
+  {"id":"tangki","pakai":"tangkijet"},
+  {"id":"roket1","pakai":"roketpendorong","urai":[0,-0.009,-0.472],"urut":0,"baris":true,"belah":false},
+  {"id":"dudukan","pakai":"dudukandrone","belah":false,"urai":[0,0,0],"urut":0},
+  {"id":"baling","urai":[0,0.036,-0.508]},
+  {"id":"hidung","pakai":"hidungdrone","urai":[0,0,0.399]}
+ ],
+ "belah": {"tebal":0.013},
+ "tebal": 0.013,
+ "batasKupas": 0.03,
+ "kali": 0.18,
+ "susun": {"jarak":0.06}
+}

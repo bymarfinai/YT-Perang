@@ -1,0 +1,25 @@
+{
+ "dasar": "pesawat",
+ "peta": "[badan!*2,sayapl!,sayapr!,siripr!,elevl!,elevr!] [badan*2,sayapl!,sayapr!,sayapl,sayapr,sayapl,sayapr,sayapl,sayapr,siripr!] [hidung!,badan!] badan! kamera dudukan*3 elevl! elevr! kemudi! baling badan baling*4",
+ "isi": [
+  {"k":"tangki-bbm","id":"tangki","p":[0,0.539,0.373],"s":[0.45,0.254,0.45],"ulur":{"0":0.33}},
+  {"k":"baterai-drone","id":"baterai","p":[0,0.519,0.823],"s":0.228},
+  {"k":"papan-drone","id":"kendali","p":[0,0.595,0.044],"s":0.216}
+ ],
+ "sayat": [
+  {"dari":"sayapl","n":[0.031,1,0],"d":0.688,"atas":"sayapal","bawah":"sayapbl"},
+  {"dari":"sayapr","n":[-0.031,1,0],"d":0.688,"atas":"sayapar","bawah":"sayapbr"},
+  {"dari":"badan","n":[0,1,0],"d":0.624,"atas":"badanatas","bawah":"badanbawah"}
+ ],
+ "item": [
+  {"id":"tangki","pakai":"tangkijet"},
+  {"id":"dudukan","pakai":"dudukandrone","belah":false,"urai":[0,0,0],"urut":0},
+  {"id":"kamera","pakai":"kameradrone","urai":[0,-0.011,0.538],"urut":0,"baris":true,"belah":false},
+  {"id":"hidung","pakai":"hidungdrone","urai":[0,0,0.493]}
+ ],
+ "belah": {"tebal":0.009},
+ "tebal": 0.009,
+ "batasKupas": 0.021,
+ "kali": 0.22,
+ "susun": {"jarak":0.08}
+}

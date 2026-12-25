@@ -1,0 +1,32 @@
+{
+ "dasar": "pesawat",
+ "peta": "badan badan!*2 panel elevl!*2 elevr!*2 elevl!*2 elevr!*2 elevl!*2 elevr!*2 panel badan*2 kanopi*4 badan panel*2 sirip sayapbl sayapbr nasell naselr nasell naselr nasell!*2 x*2 naselr!*2 x*2 nosell! nosell*2 noselr! noselr*2 x panel badan sayapbl!*2 sayapbr!*2 bom1*3 elevl!*2 elevr!*2 kakid*9 kakil*7 kakir*7 kanopi*6 kemudi! sayapal! sayapbl! sayapar! sayapbr! x*4 sayapal! sayapbl! sayapar! sayapbr! sayapal! sayapbl! sayapar! sayapbr! sirip!*3 panel bom1 kursi badan*14 kursi*9",
+ "rangka": [
+  {"j":"sayap","id":"rusukl","dari":"^sayap[ab]?l$","st":[-0.49,-0.98,-1.46,-1.95,-2.44,-2.93,-3.42,-3.9,-4.39,-4.88],"tiang":[0.2,0.45,0.68],"tebal":0.024,"celah":0.006,"warna":"#9a9a62"},
+  {"j":"sayap","id":"rusukr","dari":"^sayap[ab]?r$","st":[0.49,0.98,1.46,1.95,2.44,2.93,3.42,3.9,4.39,4.88],"tiang":[0.2,0.45,0.68],"tebal":0.024,"celah":0.006,"warna":"#9a9a62"},
+  {"j":"gading","id":"gading","dari":"^badan$","z":[-4.28,-3.73,-3.19,-2.64,-2.1,-1.56,-1.01,2.79,3.34,3.88,4.42],"y":[1.72,1.68,1.63,1.59,1.55,1.53,1.52,1.42,1.4,1.39,1.38],"xy":[0,0],"n":40,"dalam":0.046,"tebal":0.04,"senta":0,"celah":0.014,"warna":"#9a9a62"}
+ ],
+ "isi": [
+  {"k":"mesin-turbojet","id":"mesinl","p":[-1.75,1.02,0.354],"s":[0.693,0.693,0.596]},
+  {"k":"mesin-turbojet","id":"mesinr","p":[1.75,1.02,0.354],"s":[0.693,0.693,0.596]},
+  {"k":"tangki-bbm","id":"tangki","p":[0,1.294,-1.225],"s":0.711,"ulur":{"0":0.7,"2":2.25}},
+  {"k":"tangki-bbm","id":"tangki","p":[0,1.374,-2.342],"s":0.711,"ulur":{"0":0.49,"2":0.79}},
+  {"k":"radio","id":"radio","p":[[-0.195,1.185,2.718,1.571]]},
+  {"k":"tangki-lonjong","id":"botol","p":[0,1.143,-0.181],"s":0.75},
+  {"k":"pompa","id":"pompa","p":[0.08,1.024,2.207],"s":0.8},
+  {"k":"aki","id":"aki","p":[0.136,1.144,2.648]}
+ ],
+ "sayat": [
+  {"dari":"nasell","n":[0,1,0],"d":1,"atas":"naselal","bawah":"naselbl"},
+  {"dari":"naselr","n":[0,1,0],"d":1,"atas":"naselar","bawah":"naselbr"},
+  {"dari":"badan","n":[0,1,0],"d":1.33,"atas":"badanatas","bawah":"badanbawah"},
+  {"dari":"gading","n":[0,1,0],"d":1.33,"atas":"gadingatas","bawah":"gadingbawah"}
+ ],
+ "item": [
+  {"id":"bom1","pakai":"bomgantung","urai":[2.4,0,1.6],"urut":0,"baris":true,"belah":false},
+  {"id":"mesinl","urai":[-2,1.9,0.6]},
+  {"id":"mesinr","urai":[2,1.9,0.6]}
+ ],
+ "kali": 0.67,
+ "susun": {"jarak":0.23}
+}

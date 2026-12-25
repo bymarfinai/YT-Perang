@@ -1,11 +1,11 @@
 # Interior dan adegan BONGKAR alutsista
 
-Status 25 Des 2026: **gaya 5 contoh disetujui user; diteruskan ke semua aset yang punya ruang.** Keluarga pertama, **tank dan semua kendaraan berantai (348 aset), selesai**: 346 punya resep, 2 dilewati. Keluarga kedua, **kendaraan beroda, meriam gerak, dan kereta (351 aset yang punya ruang), selesai**: 337 punya resep (termasuk Anoa dari 5 contoh), 14 dilewati; 154 meriam tarik dan mortir memang tidak punya ruang. Keluarga ketiga, **peluncur, rudal di kendaraan, radar, meriam antiudara swagerak, gerbong, peti kemas, silo, dan bunker (363 aset), selesai**: 306 punya resep, 57 dilewati. Keluarga **helikopter (123 aset)**: 122 punya resep, 1 dilewati; keluarga **kapal dan kapal selam (621 aset)**: 606 punya resep, 15 dilewati (12 di antaranya memang pemandangan ruang dalam). Hasil semuanya belum dilihat user. Tidak ada `.glb`, `.forma`, atau kit lama yang diubah: isi dan pembongkaran menempel dari luar.
+Status 25 Des 2026: **gaya 5 contoh disetujui user; diteruskan ke semua aset yang punya ruang.** Keluarga pertama, **tank dan semua kendaraan berantai (348 aset), selesai**: 346 punya resep, 2 dilewati. Keluarga kedua, **kendaraan beroda, meriam gerak, dan kereta (351 aset yang punya ruang), selesai**: 337 punya resep (termasuk Anoa dari 5 contoh), 14 dilewati; 154 meriam tarik dan mortir memang tidak punya ruang. Keluarga ketiga, **peluncur, rudal di kendaraan, radar, meriam antiudara swagerak, gerbong, peti kemas, silo, dan bunker (363 aset), selesai**: 306 punya resep, 57 dilewati. Keluarga **pesawat dan drone (671 aset)**: 655 punya resep (termasuk F-16 dari 5 contoh), 16 dilewati. Keluarga **helikopter (123 aset)**: 122 punya resep, 1 dilewati; keluarga **kapal dan kapal selam (621 aset)**: 606 punya resep, 15 dilewati (12 di antaranya memang pemandangan ruang dalam). Hasil semuanya belum dilihat user. Tidak ada `.glb`, `.forma`, atau kit lama yang diubah: isi dan pembongkaran menempel dari luar.
 
 ## Cara kerja
 
-1. **Pustaka komponen bersama**: `tools/forma/kit-isi.mjs`, `kit-isi-2.mjs`, `kit-isi-3.mjs`, `kit-isi-4.mjs`, `kit-isi-5.mjs`, `kit-isi-7.mjs` (kapal) → `assets/forma/isi-<nama>.glb`. Kompilasi: `FORMA=<program sculta> node tools/forma/isi/bikin.mjs [nama …]`.
-2. **Resep per aset** (teks JSON): `tools/forma/isi/resep/<kunci>.json`, dihasilkan `node tools/forma/isi/buat.mjs [kunci …]` dari fungsi keluarga di `tools/forma/isi/keluarga.mjs` (5 contoh) `isi/tank.mjs` (semua kendaraan berantai), `isi/roda.mjs` (panser beroda, truk, jip, kereta), `isi/rudal.mjs` (peluncur, radar, gerbong, peti kemas, silo, bunker), `isi/heli.mjs` (helikopter), dan `isi/kapal.mjs` (kapal dan kapal selam). Ruang di dalam kulit diukur sendiri dari `.glb` (`isi/ukur.mjs`). Jangan edit resep langsung; ubah keluarganya atau pilihannya di `isi/daftar.mjs`.
+1. **Pustaka komponen bersama**: `tools/forma/kit-isi.mjs`, `kit-isi-2.mjs`, `kit-isi-3.mjs`, `kit-isi-4.mjs`, `kit-isi-5.mjs`, `kit-isi-6.mjs` (pesawat), `kit-isi-7.mjs` (kapal) → `assets/forma/isi-<nama>.glb`. Kompilasi: `FORMA=<program sculta> node tools/forma/isi/bikin.mjs [nama …]`.
+2. **Resep per aset** (teks JSON): `tools/forma/isi/resep/<kunci>.json`, dihasilkan `node tools/forma/isi/buat.mjs [kunci …]` dari fungsi keluarga di `tools/forma/isi/keluarga.mjs` (5 contoh) `isi/tank.mjs` (semua kendaraan berantai), `isi/roda.mjs` (panser beroda, truk, jip, kereta), `isi/rudal.mjs` (peluncur, radar, gerbong, peti kemas, silo, bunker), `isi/pesawat.mjs` (jet, baling-baling, pesawat besar, drone), `isi/heli.mjs` (helikopter), dan `isi/kapal.mjs` (kapal dan kapal selam). Ruang di dalam kulit diukur sendiri dari `.glb` (`isi/ukur.mjs`). Jangan edit resep langsung; ubah keluarganya atau pilihannya di `isi/daftar.mjs`.
 3. **Mesin** `motion/kit/bongkar.js`: menyayat kulit saat dimuat, membuat rangka (gading, sekat, geladak) mengikuti bentuk kulit, memasang komponen, lalu menggerakkan semuanya dari `(t, k)`.
 4. **Nama awam** semua bagian: `tools/forma/isi/nama.mjs`.
 
@@ -20,7 +20,7 @@ BK.kiri(false);     // sembunyikan belahan kiri supaya potongannya terlihat bers
 
 GLB yang harus dimuat: kunci aset + `bongkarPerlu(RESEP)`. Hasilnya fungsi dari `(t, k)` saja, jadi aman dirender per frame. Pada t = 0 dan k = 0 yang tampil adalah kulit aslinya. Menyusun aktor 0,6–2,1 detik sekali di awal (diukur di mesin tanpa GPU). Jarak dekat kamera (`near`) jangan terlalu kecil untuk benda besar: rangka bisa berbintik tembus kulit dari jauh.
 
-Halaman contoh: `node tools/forma/bongkar-contoh.mjs [--pilihan contoh|tank|roda|rudal|heli|kapal|semua] [--kunci a,b]` → `dist/bongkar/`; potret periksa di `dist/bongkar-cek/`. `contoh` = 5 contoh pertama (bawaan), `tank` = 12 tank paling beragam (`PILIHAN` di `isi/daftar-tank.mjs`), `roda` = 12 kendaraan beroda, meriam gerak, dan kereta (`PILIHAN_RODA` di `isi/daftar-roda.mjs`; ringkasannya `dist/bongkar-cek/roda.jpg`), `rudal` = 12 peluncur, radar, meriam antiudara, gerbong, silo, dan bunker (`PILIHAN_RUDAL` di `isi/daftar-rudal.mjs`; ringkasannya `dist/bongkar-cek/rudal.jpg`), `heli` = 4 helikopter (`PILIHAN_HELI` di `isi/daftar-heli.mjs`; ringkasannya `dist/bongkar-cek/heli.jpg`), `kapal` = 8 kapal dan kapal selam (`PILIHAN_KAPAL` di `isi/daftar-kapal.mjs`; ringkasannya `dist/bongkar-cek/kapal.jpg`), `semua` = semuanya.
+Halaman contoh: `node tools/forma/bongkar-contoh.mjs [--pilihan contoh|tank|roda|rudal|pesawat|heli|kapal|semua] [--kunci a,b]` → `dist/bongkar/`; potret periksa di `dist/bongkar-cek/`. `contoh` = 5 contoh pertama (bawaan), `tank` = 12 tank paling beragam (`PILIHAN` di `isi/daftar-tank.mjs`), `roda` = 12 kendaraan beroda, meriam gerak, dan kereta (`PILIHAN_RODA` di `isi/daftar-roda.mjs`; ringkasannya `dist/bongkar-cek/roda.jpg`), `rudal` = 12 peluncur, radar, meriam antiudara, gerbong, silo, dan bunker (`PILIHAN_RUDAL` di `isi/daftar-rudal.mjs`; ringkasannya `dist/bongkar-cek/rudal.jpg`), `pesawat` = 12 jet, pesawat baling-baling, pesawat besar, kapal udara, dan drone (`PILIHAN_PESAWAT` di `isi/daftar-pesawat.mjs`; ringkasannya `dist/bongkar-cek/pesawat.jpg`), `heli` = 4 helikopter (`PILIHAN_HELI` di `isi/daftar-heli.mjs`; ringkasannya `dist/bongkar-cek/heli.jpg`), `kapal` = 8 kapal dan kapal selam (`PILIHAN_KAPAL` di `isi/daftar-kapal.mjs`; ringkasannya `dist/bongkar-cek/kapal.jpg`), `semua` = semuanya.
 
 ## Pemeriksaan
 
@@ -182,6 +182,77 @@ Kelemahan keluarga ini:
 - Ruang kendaraan Osa, Tochka, Oka, Lance, dan peluncur berantai panjang tampak agak kosong. Kapsul kendali silo dan kasemat berisi perabot seperlunya.
 - Radar raksasa (Voronezh, menara Chain Home) isinya hanya di kotak atau gardu kecil di kakinya, hampir tidak terlihat dari jauh.
 
+## Keluarga pesawat dan drone (671 aset, kit-alut-jet*, -baling*, -besar*, -drone*)
+
+Perakitnya di `tools/forma/isi/pesawat.mjs`: `isiJet`, `isiBaling`, `isiBesar`, `isiDrone`, dan `isiKapalUdara`; aturan urainya `BK_DASAR.pesawat`. 652 resep dibuat otomatis; F-16 memakai resep contoh yang lama, dua truk peluncur drone sudah selesai di keluarga rudal.
+
+- **Kulit**: badan dibelah mendatar, sayap jadi kulit atas dan bawah dengan rusuk di dalamnya. Bagian-bagiannya dikenali dari nama dan letaknya di `.glb`; badan yang digabung di asetnya dipecah menurut benda yang tidak bersambung.
+- **Jet**: mesin menurut zamannya (sentrifugal, turbojet, turbofan, roket), saluran udara, kursi, panel, radar, kotak elektronik, tangki, amunisi meriam.
+- **Baling-baling**: mesin putar, segaris, V, bintang, bintang ganda, datar, atau turboprop di hidung dan di sayap; kokpit, tangki, meriam sayap, ruang bom, kursi atau peti di pesawat angkut. Pesawat kain memakai rangka kayu.
+- **Pesawat besar**: kokpit; ruang belakang menurut jenisnya: palet dan bangku pasukan, konsol operator, tangki tambahan, atau ruang bom; mesin di sayap.
+- **Kapal udara**: 14 sel gas di dalam rangka, mesin di gondola.
+- **Drone**: baterai, papan elektronik, motor atau mesin kecil, tangki. Isi kepala peledak tidak dibuat.
+- 68 aset disetel di `PESAWAT` (`isi/daftar-pesawat.mjs`), kebanyakan jenis atau letak mesin.
+
+| Kelompok | Aset | Punya resep | Komponen rata-rata | Resep rata-rata | Ada isi yang tidak muat |
+|---|---|---|---|---|---|
+| Jet siluman | 15 | 15 | 12 | 2,7 KB | 0 |
+| Jet perintis 1942–1955 | 32 | 32 | 10 | 2,7 KB | 10 |
+| Jet supersonik 1955–1965 | 29 | 29 | 12 | 2,9 KB | 8 |
+| Jet serang | 28 | 28 | 12 | 3,2 KB | 7 |
+| Jet Perang Dingin 1960–1970 | 10 | 10 | 11 | 3,3 KB | 0 |
+| Jet latih bersenjata | 20 | 20 | 10 | 3,0 KB | 4 |
+| Jet tempur 1970–1990 | 16 | 16 | 11 | 3,6 KB | 2 |
+| Jet tempur modern | 31 | 31 | 11 | 3,4 KB | 3 |
+| Pesawat tempur Perang Dunia II | 78 | 78 | 14 | 2,8 KB | 2 |
+| Pengintai ringan dan latih | 32 | 32 | 9 | 2,3 KB | 1 |
+| Pesawat serang dan torpedo | 23 | 23 | 12 | 3,0 KB | 0 |
+| Pesawat Perang Dunia I | 25 | 25 | 2 | 2,1 KB | 0 |
+| Serang ringan baling-baling | 6 | 6 | 13 | 3,1 KB | 2 |
+| Pengebom Perang Dunia II | 38 | 37 | 21 | 4,5 KB | 2 |
+| Angkut, glider, dan amfibi | 13 | 12 | 30 | 4,4 KB | 0 |
+| Balon dan kapal udara | 2 | 1 | 14 | 2,3 KB | 0 |
+| Pesawat angkut | 48 | 45 | 41 | 5,1 KB | 0 |
+| Pesawat patroli laut | 22 | 21 | 50 | 5,8 KB | 0 |
+| Pengebom jet | 28 | 27 | 34 | 5,3 KB | 0 |
+| Pesawat pengintai | 10 | 10 | 44 | 5,0 KB | 0 |
+| Pesawat tanker | 9 | 9 | 35 | 5,1 KB | 0 |
+| Pesawat khusus | 11 | 11 | 58 | 6,0 KB | 0 |
+| Pesawat radar terbang | 17 | 16 | 57 | 5,8 KB | 0 |
+| Drone kecil | 19 | 19 | 4 | 1,1 KB | 3 |
+| Drone tempur dan pengintai | 36 | 36 | 14 | 3,0 KB | 0 |
+| Drone jet dan siluman | 34 | 34 | 15 | 2,5 KB | 3 |
+| Drone peledak | 24 | 23 | 5 | 1,3 KB | 0 |
+| Drone multirotor dan heli | 12 | 7 | 7 | 1,4 KB | 1 |
+| Pos kendali dan truk peluncur drone | 3 | 2 | 8 | 1,0 KB | 0 |
+| **Jumlah** | **671** | **655** | 19 | **3,4 KB** (total 2.218 KB) | 48 |
+
+Dilewati (16), alasannya di `LEWAT_PESAWAT`:
+
+- Sudah punya berkas interior sendiri (`-dalam`), jadi tidak ditumpuk (9): C-47, B-17G, C-54, C-130H, C-17A, E-3, AG600, B-52H, dan pos kendali drone.
+- Drone rangka terbuka, baterai dan alatnya sudah terlihat (4): `drone-fpv-kabel-24`, `drone-fpv-peledak-22`, `drone-penjatuh-granat-22`, `drone-pencegat-peluru-25`.
+- `drone-heli-saku-13` badannya selebar 2 cm; `balon-pengamat-16` hanya berisi gas; `rak-peluncur-drone-23` berisi drone yang sudah punya resep sendiri.
+
+Yang diperiksa pada ke-652 resep akhir:
+
+- `cek-isi.mjs`: 0 komponen keluar kulit lebih dari 1 cm (titik contoh, bukan semua titik).
+- Berjajar di tanah (t = 1): 0 pasangan bertumpuk. Utuh (t = 0, k = 0): sama dengan `.glb` aslinya. Semua bagian punya nama awam.
+- Semua dilihat di lembar potret (belah samping, terurai, berjajar), 12 aset per lembar. Gambarnya kecil (±330 px per pose), jadi cacat kecil bisa terlewat. Tujuh jet besar yang semula tanpa mesin dan empat jet yang mesinnya salah letak ketahuan dari sini dan dari hitungan, lalu diperbaiki.
+- 1.718 resep lama (tank, roda, rudal, heli, kapal, dan contoh) di repo tidak berubah satu huruf pun; 43 di antaranya dibuat ulang sebagai contoh dan hasilnya sama. Potret 5 contoh dan 36 pilihan tank, roda, dan rudal (3 pose) dengan `bongkar.js` sebelum dan sesudah tahap ini: 0 piksel berbeda.
+- Halaman 65 pilihan dicoba di 390 px dan 1280 px dengan satu jet: tanpa galat konsol, tanpa permintaan ke luar, tanpa geser mendatar, sentuh menampilkan nama.
+
+Kelemahan keluarga pesawat:
+
+- Jenis mesin, letak tangki, dan isi ruang belakang dari ingatan dan dari bentuk aset, tidak dicek ke sumber satu per satu.
+- Mesin di sayap tidak tampak waktu dibelah samping, karena potongannya di tengah badan; baru terlihat waktu terurai.
+- Pesawat dengan empat mesin di pangkal sayap (Vulcan, Valiant, Victor, M-4, Nimrod) hanya mendapat satu mesin per sisi.
+- 48 aset kehilangan sebagian isi yang tidak muat, terutama saluran udara (30) dan tangki (12). Jet bermulut hidung tidak dibuatkan saluran udara.
+- 7 pesawat mesinnya dikecilkan sampai di bawah separuh ukuran komponennya karena badannya sempit: A-37, Sea Hawk, A-6E, Alpha Jet, Blériot XI, Wilga, Piper L-4.
+- Yang agak kosong: badan belakang pesawat tempur kecil, SR-71, perahu terbang besar (Emily, H6K), dan beberapa pesawat angkut yang hanya berisi bangku (C-119, Noratlas, MC-130J). Sayap tengah pesawat bersayap tiga tanpa rusuk.
+- Rudal dan bom satu sisi yang di asetnya terbenam di lorong mesin Su-34 dan Su-35S tidak ikut dibongkar.
+- Tanpa mesin: glider Waco dan Horsa (memang tidak punya); beberapa drone kecil motornya terlihat dari luar atau tidak muat (Raven, FlyEye, Luna, Molniya-2, Kargu-2, dua drone kargo berlengan, robot serigala); drone ramjet D-21 hanya pipa lurus.
+- Drone kecil isinya sedikit (rata-rata 4 komponen).
+
 ## Keluarga helikopter (123 aset, kit-alut-heli*)
 
 Diisi satu fungsi, `isiHeliUmum` di `tools/forma/isi/heli.mjs`; aturan urainya `BK_DASAR.heli`.
@@ -305,6 +376,8 @@ Sumber:
 | Resep 345 kendaraan berantai otomatis | rata-rata 2,7 KB |
 | Resep 336 kendaraan beroda, meriam gerak, kereta | rata-rata 1,9 KB |
 | Resep 306 peluncur, radar, gerbong, silo, bunker | rata-rata 1,3 KB |
+| Resep 652 pesawat dan drone otomatis | rata-rata 3,4 KB, paling besar 7,3 KB |
+| 19 komponen pesawat (`kit-isi-6.mjs`) | 400 KB `.glb`, terbesar 48 KB |
 | Resep 121 helikopter otomatis | rata-rata 1,7 KB |
 | Resep 605 kapal dan kapal selam otomatis | rata-rata 6,4 KB, paling besar 14,7 KB |
 | 22 komponen kapal (`kit-isi-7.mjs`) | 359 KB `.glb`, terbesar 33 KB |
@@ -319,7 +392,7 @@ Taksiran ±1.500 aset: resep ±4–8 MB (2,7 KB seperti tank sampai 5 KB) + pust
 2. `node tools/forma/isi/buat.mjs kunci`, lalu `node tools/forma/cek-isi.mjs kunci`.
 3. `node tools/forma/bongkar-contoh.mjs --kunci kunci`, lihat potretnya, perbaiki lewat pilihan.
 
-Kendaraan berantai baru: cukup masuk ke salah satu `KELOMPOK` di `isi/daftar-tank.mjs`, lalu langkah 2–3. Kendaraan beroda sama, lewat `KELOMPOK_RODA` di `isi/daftar-roda.mjs`; peluncur dan radar lewat `KELOMPOK_RUDAL` di `isi/daftar-rudal.mjs`; heli lewat `KELOMPOK_HELI` di `isi/daftar-heli.mjs`; kapal otomatis dari `KELOMPOK_KAPAL` di `isi/daftar-kapal.mjs`. Jet baru dicoba di satu aset; pilihannya masih banyak yang ditulis tangan, jadi **belum terbukti** secepat tank.
+Kendaraan berantai baru: cukup masuk ke salah satu `KELOMPOK` di `isi/daftar-tank.mjs`, lalu langkah 2–3. Kendaraan beroda sama, lewat `KELOMPOK_RODA` di `isi/daftar-roda.mjs`; peluncur dan radar lewat `KELOMPOK_RUDAL` di `isi/daftar-rudal.mjs`; pesawat dan drone lewat `KELOMPOK` di `isi/daftar-pesawat.mjs`; heli lewat `KELOMPOK_HELI` di `isi/daftar-heli.mjs`; kapal otomatis dari `KELOMPOK_KAPAL` di `isi/daftar-kapal.mjs`.
 
 ## Kelemahan
 
@@ -332,8 +405,8 @@ Kendaraan berantai baru: cukup masuk ke salah satu `KELOMPOK` di `isi/daftar-tan
 
 ## Keluarga yang masih perlu dibuat
 
-Jet bermesin dua, pesawat baling-baling (tempur, pengebom, angkut), pengebom jet, drone. Meriam tarik, mortir, senjata genggam, bom, peluru, dan ranjau tidak punya ruang: usulnya tidak dibuatkan. Komponen yang kira-kira kurang: mesin V pesawat, lift hanggar.
+Tidak ada lagi keluarga besar yang tersisa. Meriam tarik, mortir, senjata genggam, bom, peluru, dan ranjau tidak punya ruang: usulnya tidak dibuatkan. Komponen yang kira-kira kurang: lift hanggar.
 
 ## Daftar komponen
 
-`mesin-v12` (mesin diesel V12), `mesin-kapal-v16` (mesin diesel kapal dengan generator), `mesin-lurus6` (mesin diesel 6 silinder), `mesin-turbofan` (mesin jet turbofan), `mesin-turboshaft` (mesin turbin helikopter), `mesin-bintang` (mesin bintang 9 silinder), `motor-listrik-kapal` (motor listrik penggerak), `transmisi-tank` (transmisi dan rem), `gearbox-truk` (gearbox dan pembagi tenaga), `gardan` (gardan dan as roda), `poros` (poros penggerak), `gearbox-heli` (gearbox rotor utama), `gearbox-sudut` (gearbox rotor ekor), `batang-torsi` (batang torsi (pegas roda)), `peredam` (peredam kejut dan per), `radiator` (radiator dan kipas), `kipas-bundar` (kipas pendingin), `tangki-bbm` (tangki bahan bakar), `tangki-lonjong` (tabung udara bertekanan), `aki` (aki), `pipa-kabel` (pipa dan kabel), `pompa` (pompa), `kotak-elektronik` (kotak elektronik), `rak-elektronik` (lemari elektronik), `pemadam` (tabung pemadam api), `kursi-awak` (kursi awak), `kursi-lipat` (kursi pasukan), `kursi-bulat` (kursi penembak), `kemudi-tank` (kemudi, pedal, dan panel sopir), `kemudi-truk` (setir dan panel sopir), `panel-alat` (panel alat), `radio` (radio), `periskop-dalam` (teropong bidik), `keranjang-menara` (keranjang menara (lantai berputar)), `peti` (peti perbekalan), `ransel` (ransel dan bekal), `pangkal-meriam` (pangkal meriam), `rak-peluru` (rak amunisi), `rak-peluru-rebah` (rak amunisi belakang menara), `drum-peluru` (drum peluru), `kotak-amunisi` (kotak amunisi), `radar-hidung` (radar hidung), `tongkat-kemudi` (tongkat kemudi dan pedal), `kotak-sayap` (balok sayap), `lensa-hidung` (kamera dan alat bidik), `tabung-torpedo` (tabung torpedo), `rak-torpedo` (rak dan torpedo cadangan), `ranjang-susun` (tempat tidur susun), `meja-kendali` (meja kendali dan layar), `meja-peta` (meja peta), `periskop-kapal` (periskop), `baterai-selam` (ruang baterai), `dapur` (dapur kapal), `mesin-v12-lama` (V12 zaman lama), `mesin-v8` (V8), `mesin-v12-udara` (V12 berkipas atas), `mesin-datar` (mesin rebah), `mesin-bensin4` (empat silinder awal), `transmisi-depan` (transmisi depan zaman lama), `korsel` (rak melingkar, bentuk umum), `pangkal-otomatis` (pangkal senjata kecil), `tuas-kemudi` (dua tuas sopir), `winci` (penggulung kabel), `ketel-uap` (ketel uap lokomotif), `genset` (mesin listrik lapangan), dan dari `kit-isi-7.mjs`: `baling-lipat` (pesawat baling-baling berlipat), `bangku-dayung` (bangku dayung), `barbet` (menara putar di bawah kubah meriam), `buaian` (tempat tidur gantung), `heli-lipat` (heli berlipat), `jet-lipat` (jet berlipat), `ketel-kapal` (ketel uap kapal), `konsol-anjungan` (konsol anjungan), `meja-makan` (meja makan awak), `meriam-kayu` (meriam di kereta kayu), `mesin-kemudi` (mesin kemudi), `mesin-uap-torak` (mesin uap torak), `peluru-berdiri` (peluru besar berdiri), `reaktor` (reaktor, blok tertutup), `roda-kemudi` (roda kemudi), `sel-rudal` (sel peluncur tegak), `tabung-balistik` (tabung rudal balistik), `tank-muatan` (tank muatan), `tong` (tong), `truk-muatan` (truk muatan), `turbin-gas` (turbin gas), `turbin-uap` (turbin uap).
+`mesin-v12` (mesin diesel V12), `mesin-kapal-v16` (mesin diesel kapal dengan generator), `mesin-lurus6` (mesin diesel 6 silinder), `mesin-turbofan` (mesin jet turbofan), `mesin-turboshaft` (mesin turbin helikopter), `mesin-bintang` (mesin bintang 9 silinder), `motor-listrik-kapal` (motor listrik penggerak), `transmisi-tank` (transmisi dan rem), `gearbox-truk` (gearbox dan pembagi tenaga), `gardan` (gardan dan as roda), `poros` (poros penggerak), `gearbox-heli` (gearbox rotor utama), `gearbox-sudut` (gearbox rotor ekor), `batang-torsi` (batang torsi (pegas roda)), `peredam` (peredam kejut dan per), `radiator` (radiator dan kipas), `kipas-bundar` (kipas pendingin), `tangki-bbm` (tangki bahan bakar), `tangki-lonjong` (tabung udara bertekanan), `aki` (aki), `pipa-kabel` (pipa dan kabel), `pompa` (pompa), `kotak-elektronik` (kotak elektronik), `rak-elektronik` (lemari elektronik), `pemadam` (tabung pemadam api), `kursi-awak` (kursi awak), `kursi-lipat` (kursi pasukan), `kursi-bulat` (kursi penembak), `kemudi-tank` (kemudi, pedal, dan panel sopir), `kemudi-truk` (setir dan panel sopir), `panel-alat` (panel alat), `radio` (radio), `periskop-dalam` (teropong bidik), `keranjang-menara` (keranjang menara (lantai berputar)), `peti` (peti perbekalan), `ransel` (ransel dan bekal), `pangkal-meriam` (pangkal meriam), `rak-peluru` (rak amunisi), `rak-peluru-rebah` (rak amunisi belakang menara), `drum-peluru` (drum peluru), `kotak-amunisi` (kotak amunisi), `radar-hidung` (radar hidung), `tongkat-kemudi` (tongkat kemudi dan pedal), `kotak-sayap` (balok sayap), `lensa-hidung` (kamera dan alat bidik), `tabung-torpedo` (tabung torpedo), `rak-torpedo` (rak dan torpedo cadangan), `ranjang-susun` (tempat tidur susun), `meja-kendali` (meja kendali dan layar), `meja-peta` (meja peta), `periskop-kapal` (periskop), `baterai-selam` (ruang baterai), `dapur` (dapur kapal), `mesin-v12-lama` (V12 zaman lama), `mesin-v8` (V8), `mesin-v12-udara` (V12 berkipas atas), `mesin-datar` (mesin rebah), `mesin-bensin4` (empat silinder awal), `transmisi-depan` (transmisi depan zaman lama), `korsel` (rak melingkar, bentuk umum), `pangkal-otomatis` (pangkal senjata kecil), `tuas-kemudi` (dua tuas sopir), `winci` (penggulung kabel), `ketel-uap` (ketel uap lokomotif), `genset` (mesin listrik lapangan), dari `kit-isi-6.mjs`: `mesin-turbojet` (mesin turbojet), `mesin-sentrifugal` (mesin jet sentrifugal), `mesin-turbofan-besar` (mesin turbofan besar), `mesin-turboprop` (mesin turboprop), `mesin-v-pesawat` (mesin V pesawat), `mesin-bintang-ganda` (mesin bintang dua baris), `mesin-putar` (mesin putar), `mesin-segaris` (mesin segaris), `mesin-boxer-kecil` (mesin datar kecil), `mesin-roket` (mesin roket), `meriam-pesawat` (meriam pesawat), `rak-bom` (rak bom), `palet-kargo` (palet kargo), `tangki-sayap` (tangki sayap), `sel-gas` (sel gas kapal udara), `baterai-drone` (baterai drone), `papan-drone` (papan elektronik drone), `motor-listrik-kecil` (motor listrik kecil), `antena-piring` (antena piring), dan dari `kit-isi-7.mjs`: `baling-lipat` (pesawat baling-baling berlipat), `bangku-dayung` (bangku dayung), `barbet` (menara putar di bawah kubah meriam), `buaian` (tempat tidur gantung), `heli-lipat` (heli berlipat), `jet-lipat` (jet berlipat), `ketel-kapal` (ketel uap kapal), `konsol-anjungan` (konsol anjungan), `meja-makan` (meja makan awak), `meriam-kayu` (meriam di kereta kayu), `mesin-kemudi` (mesin kemudi), `mesin-uap-torak` (mesin uap torak), `peluru-berdiri` (peluru besar berdiri), `reaktor` (reaktor, blok tertutup), `roda-kemudi` (roda kemudi), `sel-rudal` (sel peluncur tegak), `tabung-balistik` (tabung rudal balistik), `tank-muatan` (tank muatan), `tong` (tong), `truk-muatan` (truk muatan), `turbin-gas` (turbin gas), `turbin-uap` (turbin uap).

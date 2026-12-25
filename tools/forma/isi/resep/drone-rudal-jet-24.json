@@ -1,0 +1,28 @@
+{
+ "dasar": "pesawat",
+ "peta": "badan! badan elevr!*2 elevl!*2 x hidung! kamera nasel! nasel*2 dudukan*7 x*6 sayapl! sayapr! dudukan*8",
+ "isi": [
+  {"k":"mesin-turbofan","id":"mesin","p":[0,1.1,-0.816],"s":[0.114,0.114,0.062]},
+  {"k":"tangki-bbm","id":"tangki","p":[0,0.655,-0.246],"s":[0.45,0.433,0.45],"ulur":{"0":0.43,"2":1.5}},
+  {"k":"baterai-drone","id":"baterai","p":[0,0.672,0.926],"s":0.454},
+  {"k":"papan-drone","id":"kendali","p":[-0.001,0.672,0.597],"s":0.459}
+ ],
+ "sayat": [
+  {"dari":"sayapl","n":[0.012,1,0],"d":0.953,"atas":"sayapal","bawah":"sayapbl"},
+  {"dari":"sayapr","n":[-0.012,1,0],"d":0.953,"atas":"sayapar","bawah":"sayapbr"},
+  {"dari":"nasel","n":[0,1,0],"d":1.1,"atas":"nasela","bawah":"naselb"},
+  {"dari":"badan","n":[0,1,0],"d":0.78,"atas":"badanatas","bawah":"badanbawah"}
+ ],
+ "item": [
+  {"id":"mesin","pakai":"mesinjet"},
+  {"id":"tangki","pakai":"tangkijet"},
+  {"id":"dudukan","pakai":"dudukandrone","belah":false,"urai":[0,0,0],"urut":0},
+  {"id":"kamera","pakai":"kameradrone","urai":[0,-0.012,0.567],"urut":0,"baris":true,"belah":false},
+  {"id":"hidung","pakai":"hidungdrone","urai":[0,0,0.52]}
+ ],
+ "belah": {"tebal":0.012},
+ "tebal": 0.012,
+ "batasKupas": 0.027,
+ "kali": 0.24,
+ "susun": {"jarak":0.08}
+}

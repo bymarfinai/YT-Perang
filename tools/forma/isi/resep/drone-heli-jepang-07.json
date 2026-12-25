@@ -1,0 +1,35 @@
+{
+ "dasar": "pesawat",
+ "peta": "badan badan! x badan badan! badan badan! kamera*3 rotor rotorekor sirip! kakid elevl! elevr! rotor badan*2 rotor*4 kakil kakir kakil kakir",
+ "rangka": [
+  {"j":"gading","id":"gading","dari":"^badan$","z":[-1.05,-0.73,-0.4,-0.08,0.25,0.57,0.9,1.22,1.55],"y":[0.94,0.88,0.85,0.93,0.93,0.85,0.85,0.84,0.78],"xy":[0,0],"n":40,"dalam":0.046,"tebal":0.04,"senta":0,"celah":0.014,"warna":"#a7ab8c"}
+ ],
+ "isi": [
+  {"k":"gearbox-heli","id":"gearbox","p":[0,0.773,0],"s":0.321},
+  {"k":"mesin-datar","id":"mesin","p":[0,0.773,-0.493],"s":0.405},
+  {"k":"tangki-bbm","id":"tangki","p":[0,0.593,0.497],"s":0.886,"ulur":{"0":0.61,"2":0.65}},
+  {"k":"tangki-bbm","id":"tangki","p":[0,0.59,-0.273],"s":[0.45,0.262,0.45],"ulur":{"0":1.01,"2":1.51}},
+  {"k":"kotak-elektronik","id":"elektronik","p":[-0.091,0.599,1.001],"s":0.849},
+  {"k":"kotak-elektronik","id":"elektronik","p":[0.091,0.769,1.173],"s":0.798},
+  {"k":"kotak-elektronik","id":"elektronik","p":[[0,0.627,1.389],[0,0.882,-0.92,3.142]],"s":0.586},
+  {"k":"papan-drone","id":"kendali","p":[-0.199,0.769,0.994],"s":0.474},
+  {"k":"pompa","id":"pompa","p":[[0.102,0.684,-0.767,3.142]],"s":0.331},
+  {"k":"aki","id":"aki","p":[0.167,0.571,0.936],"s":0.6}
+ ],
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":0.847,"atas":"badanatas","bawah":"badanbawah"},
+  {"dari":"gading","n":[0,1,0],"d":0.847,"atas":"gadingatas","bawah":"gadingbawah"}
+ ],
+ "item": [
+  {"id":"gearbox","pakai":"gearboxheli","urai":[0,0.683,0],"urut":2},
+  {"id":"mesin","pakai":"mesindrone","urai":[0,0.642,-0.482]},
+  {"id":"kamera","pakai":"kameradrone","urai":[0,-0.02,0.964],"urut":0,"baris":true,"belah":false},
+  {"id":"rotor","urai":[0,2.088,0],"urut":0,"baris":true,"belah":false},
+  {"id":"rotorekor","urai":[0.642,0.321,-0.482],"urut":0,"baris":true,"belah":false}
+ ],
+ "belah": {"tebal":0.024},
+ "tebal": 0.024,
+ "batasKupas": 0.055,
+ "kali": 0.4,
+ "susun": {"jarak":0.14}
+}

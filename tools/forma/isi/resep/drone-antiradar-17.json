@@ -1,0 +1,26 @@
+{
+ "dasar": "pesawat",
+ "peta": "badan! x*2 badan! badan mesinluar badan! baling sayapl! sayapr! siripl! siripr! sayapl*4 sayapr*4 x kakil kakir kakil kakir",
+ "isi": [
+  {"k":"mesin-boxer-kecil","id":"mesin","p":[[0,0.95,-0.479,3.142]],"s":0.865},
+  {"k":"tangki-bbm","id":"tangki","p":[0,0.804,0.189],"s":0.54,"ulur":{"0":0.46}},
+  {"k":"baterai-drone","id":"baterai","p":[0,0.859,0.707],"s":0.533},
+  {"k":"papan-drone","id":"kendali","p":[0,0.789,0.646],"s":0.308}
+ ],
+ "sayat": [
+  {"dari":"sayapl","n":[0,1,0],"d":0.93,"atas":"sayapal","bawah":"sayapbl"},
+  {"dari":"sayapr","n":[0,1,0],"d":0.93,"atas":"sayapar","bawah":"sayapbr"},
+  {"dari":"badan","n":[0,1,0],"d":0.949,"atas":"badanatas","bawah":"badanbawah"}
+ ],
+ "item": [
+  {"id":"mesin","pakai":"mesindrone"},
+  {"id":"tangki","pakai":"tangkijet"},
+  {"id":"mesinluar","pakai":"mesindrone","urai":[0,0.296,-0.37],"urut":1,"baris":true,"belah":false},
+  {"id":"baling","urai":[0,0.037,-0.517]}
+ ],
+ "belah": {"tebal":0.015},
+ "tebal": 0.015,
+ "batasKupas": 0.034,
+ "kali": 0.18,
+ "susun": {"jarak":0.06}
+}

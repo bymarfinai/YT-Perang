@@ -1,0 +1,39 @@
+{
+ "dasar": "pesawat",
+ "peta": "badan hidung! badan!*2 panel badan panel badan*2 kanopi*4 badan*2 panel panelb panel panelb badan badan! badan x*4 badan! badan x*4 nosell! nosell*3 noselr! noselr*3 [x*5,badan] panel panelb badan badan!*2 badan*2 elevl!*2 elevr!*2 kakid*11 kakil*7 kakir*7 kanopi*6 siripl! siripr! rudal1l*5 rudal1r*5 rudal2l*5 rudal2r*5 rudal3l*5 rudal3r*5 rudal4l*5 rudal4r*5 sayapbl x*3 sayapal! sayapbl! sayapbr x*3 sayapar! sayapbr! sayapal! sayapbl! sayapar! sayapbr! siripl! siripr! siripl! siripr! siripl! siripr! panel panelb rudal1l rudal1r rudal2l rudal2r rudal3l rudal3r rudal4l rudal4r kursi kursib badan*28 kursi kursib kursi kursib kursi kursib kursi kursib kursi kursib kursi kursib kursi kursib kursi kursib kursi kursib",
+ "rangka": [
+  {"j":"saluran","id":"saluranl","titik":[[-1.42,1.98,1.9,0.422,0.542],[-1.42,1.975,1.21,0.423,0.528],[-1.42,1.962,0.52,0.426,0.496],[-1.42,1.948,-0.169,0.43,0.458],[-1.42,1.935,-0.859,0.433,0.426],[-1.42,1.93,-1.549,0.434,0.412]],"warna":"#b7b4a0"},
+  {"j":"saluran","id":"saluranr","titik":[[1.42,1.98,1.9,0.422,0.542],[1.42,1.975,1.21,0.423,0.528],[1.42,1.962,0.52,0.426,0.496],[1.42,1.948,-0.169,0.43,0.458],[1.42,1.935,-0.859,0.433,0.426],[1.42,1.93,-1.549,0.434,0.412]],"warna":"#b7b4a0"},
+  {"j":"sayap","id":"rusukl","dari":"^sayap[ab]?l$","st":[-1.97,-2.83,-3.68,-4.53,-5.39,-6.24,-7.09,-7.95,-8.8,-9.65],"tiang":[0.2,0.45,0.68],"tebal":0.037,"celah":0.006,"warna":"#9a9a62"},
+  {"j":"sayap","id":"rusukr","dari":"^sayap[ab]?r$","st":[1.97,2.83,3.68,4.53,5.39,6.24,7.09,7.95,8.8,9.65],"tiang":[0.2,0.45,0.68],"tebal":0.037,"celah":0.006,"warna":"#9a9a62"},
+  {"j":"gading","id":"gading","dari":"^badan$","z":[-6.67,-5.65,-4.64,-3.62,-2.61,-1.59,-0.57,0.44,1.46,7.55],"y":[2.41,2.43,2.45,2.47,2.48,2.5,2.52,2.53,2.49,2.05],"xy":[0,0],"n":40,"dalam":0.068,"tebal":0.059,"senta":0,"celah":0.014,"warna":"#9a9a62"}
+ ],
+ "isi": [
+  {"k":"mesin-turbofan","id":"mesinl","p":[-1.42,1.93,-3.872],"s":0.967},
+  {"k":"mesin-turbofan","id":"mesinr","p":[1.42,1.93,-3.872],"s":0.967},
+  {"k":"radar-hidung","id":"radar","p":[0,2.038,7.334],"s":1.3},
+  {"k":"tangki-bbm","id":"tangki","p":[0,2.307,-0.295],"s":0.789,"ulur":{"0":1.9,"2":2.54}},
+  {"k":"tangki-bbm","id":"tangki","p":[0,2.106,1.552],"s":1.33,"ulur":{"0":0.8,"2":0.75}},
+  {"k":"kotak-elektronik","id":"elektronik","p":[[-0.2,1.729,6.339],[0.2,1.729,6.339],[0,1.773,7.978]]},
+  {"k":"kotak-elektronik","id":"elektronik","p":[-0.307,1.948,6.342],"s":0.94},
+  {"k":"tangki-lonjong","id":"botol","p":[-0.482,2.154,2.466],"s":0.75},
+  {"k":"pompa","id":"pompa","p":[0,2.254,-1.562],"s":0.8},
+  {"k":"aki","id":"aki","p":[-0.024,1.554,5.857]}
+ ],
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":1.97,"atas":"badanatas","bawah":"badanbawah"},
+  {"dari":"gading","n":[0,1,0],"d":1.97,"atas":"gadingatas","bawah":"gadingbawah"}
+ ],
+ "item": [
+  {"id":"rudal1l","pakai":"rudal","urai":[-1.89,0,0.5],"urut":0,"baris":true,"belah":"l"},
+  {"id":"rudal1r","pakai":"rudal","urai":[1.89,0,0.5],"urut":0,"baris":true,"belah":false},
+  {"id":"rudal2l","pakai":"rudal","urai":[-1.89,0,0.5],"urut":0,"baris":true,"belah":"l"},
+  {"id":"rudal2r","pakai":"rudal","urai":[1.89,0,0.5],"urut":0,"baris":true,"belah":false},
+  {"id":"rudal3l","pakai":"rudal","urai":[-2.41,0,0.5],"urut":0,"baris":true,"belah":"l"},
+  {"id":"rudal3r","pakai":"rudal","urai":[2.41,0,0.5],"urut":0,"baris":true,"belah":false},
+  {"id":"rudal4l","pakai":"rudal","urai":[-2.56,0,0.5],"urut":0,"baris":true,"belah":"l"},
+  {"id":"rudal4r","pakai":"rudal","urai":[2.56,0,0.5],"urut":0,"baris":true,"belah":false}
+ ],
+ "kali": 1.31,
+ "susun": {"jarak":0.44}
+}

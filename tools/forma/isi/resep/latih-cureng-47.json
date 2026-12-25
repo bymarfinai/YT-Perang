@@ -1,0 +1,30 @@
+{
+ "dasar": "pesawat",
+ "peta": "kanopi*12 [badan!,kokpit,sayapatl!,sayapatr!,sayapal!,sayapar!,sirip!,elevl!,elevr!] [badan*4,x*2] [badan!,sayapbtl!,sayapbtr!,sayapbl!,sayapbr!,elevl!,elevr!] kursi [badan,kokpit] badan [kokpit,badan,kokpit,badan,kokpit*2] [badan*2,sayapbl,sayapbr,elevl,elevr,sayapal*3,sayapar*3] badan [sayapal*2,sayapbtr*2,badan*4] sayapbtl sayapbtr x sayapbtl*2 sayapbtr*2 baling elevl!*2 elevr!*2 kakil*2 kakir*2 kemudi! kakid*2 kursi*2 x*34 panel*2 bom1l bom1r bom1l bom1r bom1l bom1r bom1l*4 bom1r*4 panel*48 x*9 badan x*9 baling*4 kakil*6 kakir*6 kakid*6",
+ "rangka": [
+  {"j":"sayap","id":"rusukl","dari":"^sayap[ab]?l$","st":[-0.51,-1.03,-1.55,-2.07,-2.58,-3.1,-3.62,-4.14,-4.66,-5.18],"tiang":[0.2,0.45,0.68],"tebal":0.024,"celah":0.006,"warna":"#9a9a62"},
+  {"j":"sayap","id":"rusukr","dari":"^sayap[ab]?r$","st":[0.51,1.03,1.55,2.07,2.58,3.1,3.62,4.14,4.66,5.18],"tiang":[0.2,0.45,0.68],"tebal":0.024,"celah":0.006,"warna":"#9a9a62"},
+  {"j":"sayap","id":"rusuktl","dari":"^sayap[ab]?tl$","st":[-0.47,-1.01,-1.56,-2.1,-2.65,-3.2,-3.74,-4.29,-4.83,-5.38],"tiang":[0.2,0.45,0.68],"tebal":0.024,"celah":0.006,"warna":"#9a9a62"},
+  {"j":"sayap","id":"rusuktr","dari":"^sayap[ab]?tr$","st":[0.47,1.01,1.56,2.1,2.65,3.2,3.74,4.29,4.83,5.38],"tiang":[0.2,0.45,0.68],"tebal":0.024,"celah":0.006,"warna":"#9a9a62"},
+  {"j":"gading","id":"gading","dari":"^badan$","z":[-4.38,-3.86,-3.34,-2.83,-0.24],"y":[1.88,1.86,1.83,1.8,1.7],"xy":[0,0],"n":40,"dalam":0.046,"tebal":0.04,"senta":0,"celah":0.014,"warna":"#9a9a62"}
+ ],
+ "isi": [
+  {"k":"mesin-bintang","id":"mesin","p":[0,1.72,1.565],"s":0.619},
+  {"k":"tangki-sayap","id":"tangkisl","p":[-0.769,1.269,0.267],"s":0.571,"ulur":{"0":0.73,"2":0.42}},
+  {"k":"tangki-sayap","id":"tangkisr","p":[0.769,1.269,0.267],"s":0.571,"ulur":{"0":0.73,"2":0.42}},
+  {"k":"tangki-bbm","id":"tangki","p":[0,1.668,-2.825],"s":[0.45,0.425,0.45],"ulur":{"0":0.68,"2":1.44}},
+  {"k":"radio","id":"radio","p":[[-0.038,1.476,-2.052,1.571]],"s":1.1},
+  {"k":"tangki-lonjong","id":"botol","p":[0.008,1.823,-3.524],"s":0.581}
+ ],
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":1.663,"atas":"badanatas","bawah":"badanbawah"},
+  {"dari":"gading","n":[0,1,0],"d":1.663,"atas":"gadingatas","bawah":"gadingbawah"}
+ ],
+ "item": [
+  {"id":"bom1l","pakai":"bomgantung","urai":[-2.13,0,0.5],"urut":0,"baris":true,"belah":"l"},
+  {"id":"bom1r","pakai":"bomgantung","urai":[2.13,0,0.5],"urut":0,"baris":true,"belah":false},
+  {"id":"mesin","pakai":"mesinbintangudara"}
+ ],
+ "kali": 0.85,
+ "susun": {"jarak":0.29}
+}

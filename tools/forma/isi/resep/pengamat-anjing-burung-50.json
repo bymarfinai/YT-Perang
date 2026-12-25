@@ -1,0 +1,32 @@
+{
+ "dasar": "pesawat",
+ "peta": "badan*2 [badan!,sayapl!*2,sayapr!*2,sirip!,elevl!,elevr!,sayapl,sayapr] [badan*2,x*3] badan kursi [badan,kokpit*3,badan,kokpit] badan*2 kanopi*2 sayapl sayapr x badan sayapbl sayapbr baling elevl! elevr! kakil*2 kakir*2 kemudi! kakid*2 kursi*2 panel*24 baling*4 kakil*6 kakir*6 kakid*6 roket1r roket1l roket1r roket1l roket1r roket1l roket1r roket1l roket1r roket1l roket1r roket1l",
+ "rangka": [
+  {"j":"sayap","id":"rusukl","dari":"^sayap[ab]?l$","st":[-0.46,-1,-1.55,-2.09,-2.64,-3.18,-3.73,-4.27,-4.82,-5.36],"tiang":[0.2,0.45,0.68],"tebal":0.024,"celah":0.006,"warna":"#9a9a62"},
+  {"j":"sayap","id":"rusukr","dari":"^sayap[ab]?r$","st":[0.46,1,1.55,2.09,2.64,3.18,3.73,4.27,4.82,5.36],"tiang":[0.2,0.45,0.68],"tebal":0.024,"celah":0.006,"warna":"#9a9a62"},
+  {"j":"gading","id":"gading","dari":"^badan$","z":[-4.31,-3.81,-3.32,-2.82,1.63],"y":[1.5,1.47,1.43,1.39,1.25],"xy":[0,0],"n":40,"dalam":0.046,"tebal":0.04,"senta":0,"celah":0.014,"warna":"#9a9a62"}
+ ],
+ "isi": [
+  {"k":"mesin-datar","id":"mesin","p":[0,1.1,0.931],"s":[0.56,0.56,0.482]},
+  {"k":"tangki-sayap","id":"tangkisl","p":[-0.728,2.314,-0.07],"s":0.964,"ulur":{"0":0.46,"2":0.33}},
+  {"k":"tangki-sayap","id":"tangkisl","p":[-0.728,2.331,-0.454],"s":0.571,"ulur":{"0":0.78,"2":0.5}},
+  {"k":"tangki-sayap","id":"tangkisr","p":[0.728,2.314,-0.07],"s":0.964,"ulur":{"0":0.46,"2":0.33}},
+  {"k":"tangki-sayap","id":"tangkisr","p":[0.728,2.331,-0.454],"s":0.571,"ulur":{"0":0.78,"2":0.5}},
+  {"k":"tangki-bbm","id":"tangki","p":[0,1.102,-2.077],"s":0.853,"ulur":{"0":0.41,"2":0.74}},
+  {"k":"radio","id":"radio","p":[[-0.032,1.263,-2.781,1.571]],"s":0.914},
+  {"k":"tangki-lonjong","id":"botol","p":[0.008,1.488,-3.487],"s":0.619}
+ ],
+ "sayat": [
+  {"dari":"sayapl","n":[0.021,1,0],"d":2.335,"atas":"sayapal","bawah":"sayapbl"},
+  {"dari":"sayapr","n":[-0.021,1,0],"d":2.335,"atas":"sayapar","bawah":"sayapbr"},
+  {"dari":"badan","n":[0,1,0],"d":1.277,"atas":"badanatas","bawah":"badanbawah"},
+  {"dari":"gading","n":[0,1,0],"d":1.277,"atas":"gadingatas","bawah":"gadingbawah"}
+ ],
+ "item": [
+  {"id":"roket1r","pakai":"roketgantung","urai":[2.51,0,0.5],"urut":0,"baris":true,"belah":false},
+  {"id":"roket1l","pakai":"roketgantung","urai":[-2.51,0,0.5],"urut":0,"baris":true,"belah":"l"},
+  {"id":"mesin","pakai":"mesinpiston"}
+ ],
+ "kali": 0.84,
+ "susun": {"jarak":0.29}
+}

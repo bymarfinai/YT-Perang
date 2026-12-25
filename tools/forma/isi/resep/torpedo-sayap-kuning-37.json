@@ -1,0 +1,30 @@
+{
+ "dasar": "pesawat",
+ "peta": "[sirip,badan*3,x] [kanopi,badan,sayapal,badan] [badan!,sayapbl,sayapbr,sayapbl!*2,sayapbr!*2,elevl!,elevr!,badan] [badan*2,x*4] kursi [kokpit*4,badan,kokpit*4] [badan,sayapbl*2,sayapbr*2] kakil*2 kakir*2 [kanopi,badan,kanopi*14] kanopi sayapbl sayapbr x badan sayapbl*2 sayapbr*2 baling elevl!*2 elevr!*2 kakil*2 kakir*2 kanopi*4 kemudi! mgbelakang*2 kakid*2 kursi*2 badan [sayapal!*2,sayapar!*2] x*16 [sirip!,elevl!,elevr!] sayapbl sayapbr badan!*2 panel*24 x*7 badan x*26 baling*6 kakil*6 kakir*6 kakid*6 torpedo1*10",
+ "rangka": [
+  {"j":"sayap","id":"rusukl","dari":"^sayap[ab]?l$","st":[-0.59,-1.36,-2.13,-2.89,-3.66,-4.43,-5.2,-5.96,-6.73,-7.5],"tiang":[0.2,0.45,0.68],"tebal":0.033,"celah":0.006,"warna":"#9a9a62"},
+  {"j":"sayap","id":"rusukr","dari":"^sayap[ab]?r$","st":[0.59,1.36,2.13,2.89,3.66,4.43,5.2,5.96,6.73,7.5],"tiang":[0.2,0.45,0.68],"tebal":0.033,"celah":0.006,"warna":"#9a9a62"},
+  {"j":"gading","id":"gading","dari":"^badan$","z":[-6.38,-5.83,-5.27,-4.72],"y":[2.65,2.6,2.55,2.51],"xy":[0,0],"n":40,"dalam":0.061,"tebal":0.053,"senta":0,"celah":0.014,"warna":"#9a9a62"}
+ ],
+ "isi": [
+  {"k":"mesin-bintang-ganda","id":"mesin","p":[0,2.37,1.709],"s":0.901},
+  {"k":"tangki-sayap","id":"tangkisl","p":[-0.974,1.709,-0.391],"s":[1.5,3.267,1.5],"ulur":{"0":0.45,"2":0.5}},
+  {"k":"tangki-sayap","id":"tangkisl","p":[-0.974,1.775,-1.191],"s":[1.5,2.305,1.5],"ulur":{"0":0.45,"2":0.46}},
+  {"k":"tangki-sayap","id":"tangkisr","p":[0.974,1.709,-0.391],"s":[1.5,3.267,1.5],"ulur":{"0":0.45,"2":0.5}},
+  {"k":"tangki-sayap","id":"tangkisr","p":[0.974,1.775,-1.191],"s":[1.5,2.305,1.5],"ulur":{"0":0.45,"2":0.46}},
+  {"k":"tangki-bbm","id":"tangki","p":[0,2.246,-4.341],"s":0.853,"ulur":{"0":0.33,"2":1.24}},
+  {"k":"radio","id":"radio","p":[[-0.005,2.039,-2.476,3.142]],"s":0.713},
+  {"k":"tangki-lonjong","id":"botol","p":[-0.012,2.573,-5.341],"s":0.7}
+ ],
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":2.401,"atas":"badanatas","bawah":"badanbawah"},
+  {"dari":"gading","n":[0,1,0],"d":2.401,"atas":"gadingatas","bawah":"gadingbawah"}
+ ],
+ "item": [
+  {"id":"mesin","pakai":"mesinbintangudara"},
+  {"id":"mgbelakang","pakai":"senapanputar","urai":[0,4.6,-0.4],"urut":0,"belah":false,"baris":true},
+  {"id":"torpedo1","pakai":"torpedogantung","urai":[2.2,0,0.8],"urut":0,"baris":true,"belah":false}
+ ],
+ "kali": 1.17,
+ "susun": {"jarak":0.4}
+}

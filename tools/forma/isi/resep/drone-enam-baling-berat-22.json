@@ -1,0 +1,22 @@
+{
+ "dasar": "pesawat",
+ "peta": "badan badan! baterailuar [kakil,kakir] badan kargoluar*8 kamera*3 baling1r baling3r baling2r baling1l baling3l baling2l dudukan badan baling1r baling3r baling1r baling1l baling3l baling1l badan*6",
+ "isi": [
+  {"k":"baterai-drone","id":"baterai","p":[[0,0.538,0.042],[0,0.538,-0.126]],"s":0.142},
+  {"k":"papan-drone","id":"kendali","p":[0,0.551,0.158],"s":0.152}
+ ],
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":0.605,"atas":"badanatas","bawah":"badanbawah"}
+ ],
+ "item": [
+  {"id":"dudukan","pakai":"dudukandrone","belah":false,"urai":[0,0,0],"urut":0},
+  {"id":"kamera","pakai":"kameradrone","urai":[0,-0.006,0.297],"urut":0,"baris":true,"belah":false},
+  {"id":"kargoluar","pakai":"kargo","urai":[0,-0.006,0.272],"urut":0,"baris":true,"belah":false},
+  {"id":"baterailuar","pakai":"bateraidrone","urai":[0,0.52,0],"urut":0,"baris":true,"belah":false}
+ ],
+ "belah": {"tebal":0.004},
+ "tebal": 0.004,
+ "batasKupas": 0.009,
+ "kali": 0.12,
+ "susun": {"jarak":0.04}
+}

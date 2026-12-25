@@ -1,0 +1,25 @@
+{
+ "dasar": "pesawat",
+ "peta": "[badan!,hidung!,sayapl!,sayapr!] elevl! elevr! [badan,sayapl!,sayapr!,sayapl,sayapr,sayapl,sayapr,sayapl,sayapr] hidung! dudukan*3 kamera*2 elevl! elevr! baling x*2 baling*4",
+ "isi": [
+  {"k":"motor-listrik-kecil","id":"mesin","p":[0,0.36,0.166],"s":0.207},
+  {"k":"baterai-drone","id":"baterai","p":[0,0.352,-0.111],"s":0.168},
+  {"k":"papan-drone","id":"kendali","p":[0,0.302,0.045],"s":0.17}
+ ],
+ "sayat": [
+  {"dari":"sayapl","n":[0.06,0.998,0],"d":0.401,"atas":"sayapal","bawah":"sayapbl"},
+  {"dari":"sayapr","n":[-0.06,0.998,0],"d":0.401,"atas":"sayapar","bawah":"sayapbr"},
+  {"dari":"badan","n":[0,1,0],"d":0.369,"atas":"badanatas","bawah":"badanbawah"}
+ ],
+ "item": [
+  {"id":"mesin","pakai":"motordrone"},
+  {"id":"dudukan","pakai":"dudukandrone","belah":false,"urai":[0,0,0],"urut":0},
+  {"id":"kamera","pakai":"kameradrone","urai":[0,-0.005,0.256],"urut":0,"baris":true,"belah":false},
+  {"id":"hidung","pakai":"hidungdrone","urai":[0,0,0.235]}
+ ],
+ "belah": {"tebal":0.006},
+ "tebal": 0.006,
+ "batasKupas": 0.014,
+ "kali": 0.11,
+ "susun": {"jarak":0.04}
+}

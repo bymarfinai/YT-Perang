@@ -1,0 +1,29 @@
+{
+ "dasar": "pesawat",
+ "peta": "[sirip,badan*3,x] [kanopi,sayapal,badan] [badan!,sayapal!*2,sayapar!*2,sayapbl*4,sayapbr*4,sirip!,elevl!,elevr!] [badan*2,x*4] [badan!,sayapbl!*2,sayapbr!*2,elevl!,elevr!] kursi kokpit badan kakil kakir [kanopi,badan,kanopi*10] kanopi sayapbl sayapbr x badan sayapbl*2 sayapbr*2 baling elevl!*2 elevr!*2 kakil*2 kakir*2 kanopi*4 kemudi! kakid*2 kursi*2 panel*48 x*9 badan*2 x*21 baling*4 kakil*6 kakir*6 kakid*6",
+ "rangka": [
+  {"j":"sayap","id":"rusukl","dari":"^sayap[ab]?l$","st":[-0.49,-1.08,-1.67,-2.25,-2.84,-3.43,-4.02,-4.6,-5.19,-5.78],"tiang":[0.2,0.45,0.68],"tebal":0.025,"celah":0.006,"warna":"#9a9a62"},
+  {"j":"sayap","id":"rusukr","dari":"^sayap[ab]?r$","st":[0.49,1.08,1.67,2.25,2.84,3.43,4.02,4.6,5.19,5.78],"tiang":[0.2,0.45,0.68],"tebal":0.025,"celah":0.006,"warna":"#9a9a62"},
+  {"j":"gading","id":"gading","dari":"^badan$","z":[-4.65,-4.16,-3.67,-3.18],"y":[2.08,2.04,2.01,1.97],"xy":[0,0],"n":40,"dalam":0.047,"tebal":0.041,"senta":0,"celah":0.014,"warna":"#9a9a62"}
+ ],
+ "isi": [
+  {"k":"mesin-bintang-ganda","id":"mesin","p":[0,1.8,1.006],"s":0.775},
+  {"k":"tangki-sayap","id":"tangkisl","p":[-0.784,1.354,-0.184],"s":1.366,"ulur":{"0":0.36,"2":0.31}},
+  {"k":"tangki-sayap","id":"tangkisl","p":[-0.784,1.382,-0.67],"s":1.148,"ulur":{"0":0.42,"2":0.34}},
+  {"k":"tangki-sayap","id":"tangkisr","p":[0.784,1.354,-0.184],"s":1.366,"ulur":{"0":0.36,"2":0.31}},
+  {"k":"tangki-sayap","id":"tangkisr","p":[0.784,1.382,-0.67],"s":1.148,"ulur":{"0":0.42,"2":0.34}},
+  {"k":"tangki-bbm","id":"tangki","p":[0,1.691,-2.621],"s":0.853,"ulur":{"0":0.42,"2":0.88}},
+  {"k":"radio","id":"radio","p":[[-0.028,1.847,-3.398,1.571]],"s":0.807},
+  {"k":"tangki-lonjong","id":"botol","p":[0.008,1.982,-3.97],"s":0.454},
+  {"k":"aki","id":"aki","p":[-0.015,1.494,-2.299],"s":0.648}
+ ],
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":1.819,"atas":"badanatas","bawah":"badanbawah"},
+  {"dari":"gading","n":[0,1,0],"d":1.819,"atas":"gadingatas","bawah":"gadingbawah"}
+ ],
+ "item": [
+  {"id":"mesin","pakai":"mesinbintangudara"}
+ ],
+ "kali": 0.91,
+ "susun": {"jarak":0.31}
+}
