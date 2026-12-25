@@ -2,7 +2,7 @@
 // Pakai: node tools/forma/kit-alut-besar-21.mjs [kunci…]   · resep: kit-alut-besar-10.mjs · kaca kokpit bergambar: kit-alut-besar-20-alat.mjs
 import { resep20, q, b, bs, benjol, bolaKamera, topang, gondolaSelang, AG, KH, PI } from './kit-alut-besar-20-alat.mjs';
 import { satukan, pilon, GELAP, LOGAM, PUTIH, GARIS } from './kit-alut-besar.mjs';
-import { badan, kotak, silinder, bola, pipa, sirip, DUA, CAT, HITAM, KACA, tulis } from './alat-perang.mjs';
+import { badan, baling, kotak, silinder, bola, pipa, sirip, DUA, CAT, HITAM, KACA, tulis } from './alat-perang.mjs';
 const ASET = {};
 export const DATA = {};
 const pes = resep20(ASET, DATA);
@@ -13,7 +13,7 @@ pes('angkut-cerutu-turboprop-57', ['Pesawat angkut badan cerutu 1957', AG, 'Doug
   A: PERAK, B: PERAK2, atap: [4.6, ATAP], n: 4, seg: 26,
   st: [[0, .12, .12, .12, 2.7], [.35, .55, .5, .5, 2.72], [1.6, 1.25, 1.15, 1.1, 2.85], [3.2, 1.85, 1.95, 1.65, 3.05], [5.2, 2.25, 2.35, 2.12, 3.2], [7.5, 2.4, 2.4, 2.35, 3.25], [30, 2.4, 2.4, 2.35, 3.25], [38, 1.6, 2.0, 1.2, 3.75], [45, .55, .9, .45, 4.8], [47.3, .15, .3, .15, 5.2]],
   kk: { s: 4.2, zl: 3.2, s0: 2.6, s1: 5.8, lebar: .62, tebal: .1, pita: { x: [0, .6, 1.12], z: [4.12, 4.78], w: [.75, .8, .7], k: .86, akhir: .6 } },
-  radom: .55, radomBahan: HITAM, garis: [2.4, 6.6, 12, 18, 24, 30, 36, 41], jalur: [[8, 40, 2.9]], pintu: [[-1, 7.2, 2.2, .95, 1.8], [-1, 27.6, 2.0, 2.6, 2.6], [1, 33.6, 2.7, .85, 1.7]], jendela: [[[9.4, 12.6, 26, 32], 0, 0, 3.9, { w: .22, h: .24 }]], antena: [9, 13, 30], lampu: 14,
+  radom: .55, radomBahan: HITAM, garis: [2.4, 6.6, 12, 18, 24, 30, 36, 41], jalur: [[8, 37, 2.9]], pintu: [[-1, 7.2, 2.2, .95, 1.8], [-1, 27.6, 2.0, 2.6, 2.6], [1, 33.6, 2.7, .85, 1.7]], jendela: [[[9.4, 12.6, 26, 32], 0, 0, 3.9, { w: .22, h: .24 }]], antena: [9, 13, 30], lampu: 14,
   sayap: { st: b([[.4, 14.8, 7.2, 5.45, .16, .018], [8, 15.6, 6.0, 5.65, .15, .018], [26.3, 18.6, 2.4, 6.2, .11, .012]], 1.08), flap: [[3, 15.4, .74], [15.8, 26, .74]], rusuk: [10, 18], tepi: GELAP }, punggung: [13.6, 23, 1.9, 5.4, .36],
   turbo: { at: [[6.6, 11.4, 5.3], [13.4, 12.5, 5.55]], R: .7, L: 7.2, Rp: 2.74, bilah: 3, lebar: .78, spinner: [.46, 1.3], naik: .1, dagu: 1.2, garis: [.13, .3] },
   sirip: [{ st: [[5.0, 32.0, 14.0, .02], [6.4, 37.6, 8.0, .1], [14.0, 42.6, 4.6, .1], [14.7, 43.3, 3.3, .07]], kemudi: [6.8, 13.8, .68], rusuk: [9, 11.4] }], stab: { st: b([[.4, 40.6, 5.4, 5.0, .11, 0], [8.6, 43.4, 2.8, 5.3, .1, 0]], .8), elev: [1.2, 8.4, .64] },
@@ -24,7 +24,7 @@ pes('angkut-penumpang-dua-turboprop-59', ['Pesawat penumpang militer dua turbopr
   A: CAT('#c8cccb', .45, .25), B: CAT('#a9b0b2', .5, .2), atap: [2.42, CAT('#eceee9', .45)], n: 4, seg: 24, zs: 0,
   st: [[0, .1, .1, .1, 1.95], [.25, .4, .4, .38, 1.96], [1.1, .82, .85, .75, 2.05], [2.2, 1.18, 1.3, 1.08, 2.18], [3.6, 1.42, 1.38, 1.28, 2.25], [14.4, 1.42, 1.38, 1.28, 2.25], [18.4, .98, 1.1, .78, 2.5], [22.4, .3, .5, .22, 3.0], [23.3, .1, .2, .1, 3.1]],
   kk: { s: 2.85, zl: 1.85, s0: 1.5, s1: 4.0, lebar: .44, pita: { x: [0, .3, .72], z: [2.5, 3.0], w: [.5, .55], k: .85, akhir: .7 }, atas: [q(.12, 2.35, .5, 2.4, .5, 2.8, .12, 2.8)] },
-  radom: .85, radomBahan: CAT('#d9dcd7', .5), garis: [1.9, 4.6, 8, 11.4, 14.6, 17.4], jalur: [[2.6, 20, 1.98, BIRU, .07]], jendela: [[5.4, 14.6, 9, 2.55, { w: .15, h: .2 }]], pintu: [[-1, 16.0, 1.6, .75, 1.4], [1, 4.4, 1.7, .9, 1.1]], antena: [5, 9.6], lampu: 7,
+  radom: .85, radomBahan: CAT('#d9dcd7', .5), garis: [1.9, 4.6, 8, 11.4, 14.6, 17.4], jalur: [[2.6, 18.2, 1.98, BIRU, .07]], jendela: [[5.4, 14.6, 9, 2.55, { w: .15, h: .2 }]], pintu: [[-1, 16.0, 1.6, .75, 1.4], [1, 4.4, 1.7, .9, 1.1]], antena: [5, 9.6], lampu: 7,
   sayap: { st: b([[.3, 7.6, 3.5, 3.72, .17, .018], [4.8, 7.8, 3.3, 3.76, .16, .018], [14.0, 9.3, 1.25, 3.62, .12, .012]], .6), flap: [[1.6, 3.4, .72], [5.2, 9.6, .72], [9.9, 13.8, .74]], rusuk: [6.4, 10.4], tepi: GELAP }, punggung: [7, 12, 1.0, 3.6, .22],
   turbo: { at: [[3.95, 4.9, 3.3]], R: .56, L: 7.6, Rp: 1.95, bilah: 4, lebar: .34, spinner: [.33, .85], naik: .1, dagu: 1, garis: [.13, .32] },
   sirip: [{ st: bs([[2.9, 14.6, 7.0, .02], [3.8, 18.0, 4.2, .1], [7.35, 20.6, 2.2, .1]], .97), kemudi: [3.7, 7.6, .64], rusuk: [5.2] }], stab: { st: b([[.2, 19.2, 2.7, 2.95, .11, 0], [4.05, 20.6, 1.4, 3.6, .1, 0]], .6), elev: [.5, 3.9, .64] },
@@ -74,11 +74,11 @@ pes('angkut-ringan-hidung-lancip-81', ['Pesawat angkut ringan hidung lancip 1981
   turbo: { at: [[2.35, 4.2, 2.35]], R: .32, L: 3.1, Rp: 1.35, bilah: 4, lebar: .22, spinner: [.2, .5], naik: .1, dagu: 1.1, garis: [.13, .32] },
   sirip: [{ st: [[2.1, 11.6, 4.4, .02], [2.6, 13.4, 2.6, .09], [4.5, 14.8, 1.45, .09], [4.86, 15.2, .8, .07]], kemudi: [2.6, 4.5, .62], rusuk: [] }], stab: { st: b([[.1, 13.8, 1.7, 2.05, .1, 0], [2.95, 14.5, 1.0, 2.08, .09, 0]], .28), elev: [.3, 2.85, .62] },
   gondola: [.9, [[6.0, .05, .08, .08, .78], [6.9, .4, .32, .26, .78, 2.8], [8.4, .4, .32, .26, .78, 2.8], [9.4, .05, .08, .08, .86]]], utama: { at: [[1.55, 7.6]], z: .85, R: .36, W: .24, kolom: [0], tiang: .08 }, hidung: { s: 2.0, z: .85, R: .26, W: .16, kolom: [0] },
-  ekstra: J => DUA.forEach(([s]) => topang(J, 'lengan_roda' + s, [s * .9, 7.6, .82], [s * 1.5, 7.6, .4], .07)),
+  ekstra: J => topang(J, 'lengan_roda', [.9, 7.6, .82], [1.5, 7.6, .4], .07),
 });
 /* ---------- PESAWAT KEPALA NEGARA GELADAK ATAS 1990 ---------- Boeing VC-25A (747-200B). P 70,66 × L 59,64 × T 19,33. Ciri: PUNUK geladak atas di depan dengan kokpit di puncaknya, empat mesin kipas besar, sayap bersapu tajam, biru muda-putih; tanpa lambang dan tulisan. */
 pes('pesawat-kepala-negara-90', ['Pesawat kepala negara bergeladak atas 1990', KH, 'Boeing VC-25A', 1990, [59.64, 70.66, 19.33]], {
-  A: CAT('#e9ebe8', .4), B: CAT('#c7ced0', .45, .2), perut: 3.75, atap: [40, PUTIH], n: 4, seg: 26,
+  A: CAT('#e9ebe8', .4), B: CAT('#c7ced0', .45, .2), perut: 3.75, n: 4, seg: 26,
   st: [[0, .2, .2, .2, 4.1], [.5, .95, 1.0, .9, 4.12], [2, 1.9, 2.1, 1.75, 4.3], [4, 2.55, 3.5, 2.3, 4.55, 2, 2], [6.4, 3.0, 5.05, 2.7, 4.75, 1.75, 2], [9, 3.25, 5.4, 2.95, 4.9, 1.7, 2], [18, 3.25, 5.3, 2.95, 4.9, 1.7, 2], [25, 3.25, 3.35, 2.95, 4.9, 2, 2], [48, 3.25, 3.25, 2.95, 4.9], [58, 2.2, 2.9, 1.6, 5.4], [66, .85, 1.5, .6, 6.7], [69.8, .2, .45, .25, 7.5]],
   kk: { s: 7.2, zl: 7.4, s0: 5.4, s1: 8.8, lebar: .6, tebal: .12, pita: { x: [0, .62, 1.15], z: [8.35, 8.95], w: [.7, .7], k: .9, akhir: .75 } },
   garis: [2.6, 11, 20, 30, 40, 50, 60], pita: [[1.0, 58, 5.35, 6.35, CAT('#6fa6c4', .45)], [1.2, 58, 5.12, 5.3, CAT('#c79c43', .4, .4)]], jendela: [[9.8, 20.4, 12, 8.45, { w: .26, h: .36 }], [9, 56, 34, 5.75, { w: .26, h: .36 }]], pintu: [[-1, 8.0, 5.0, 1.1, 1.9], [-1, 21, 5.0, 1.1, 1.9], [-1, 47, 5.0, 1.1, 1.9], [1, 21, 5.0, 1.1, 1.9]], antena: [23, 32, 40], lampu: 30,
@@ -91,7 +91,7 @@ pes('pesawat-kepala-negara-90', ['Pesawat kepala negara bergeladak atas 1990', K
 pes('pengintai-hutan-antena-84', ['Pesawat pengintai radio penuh antena 1984', PI, 'Beechcraft RC-12N Guardrail (tinggi sirip)', 1984, [17.7, 13.4, 4.4]], {
   A: CAT('#a7aeb0', .6), B: CAT('#b9bfc0', .6), seg: 22, n: 4,
   st: [[0, .06, .06, .06, 1.42], [.2, .22, .22, .22, 1.42], [1.2, .48, .44, .46, 1.46], [2.2, .62, .62, .6, 1.54, 2.4, 2.6], [3.1, .7, .98, .66, 1.6, 2.4, 2.8], [4.2, .72, 1.0, .68, 1.62, 2.4, 2.8], [8.2, .72, .98, .68, 1.62, 2.4, 2.8], [10.6, .46, .7, .4, 1.85], [12.6, .14, .3, .12, 2.2]],
-  kk: { s: 3.35, zl: 1.02, s0: 2.3, s1: 4.1, lebar: .3, tebal: .05, tinggi: .36, tb: .032, pita: { x: [0, .46], z: [1.98, 2.36], w: [.36, .46], k: .88, g: .06, akhir: .75 } },
+  kk: { s: 3.35, zl: 1.0, s0: 2.3, s1: 4.1, lebar: .3, tebal: .05, tinggi: .34, tb: .032, pita: { x: [0, .46], z: [1.98, 2.36], w: [.36, .46], k: .88, g: .06, akhir: .75 } },
   garis: [1.9, 4.4, 7.0, 9.4], jendela: [[4.9, 7.6, 4, 2.0, { bulat: 1, w: .15, h: .16 }]], pintu: [[1, 8.2, 1.15, .62, 1.2]], antena: [4.8, 6.2, 7.4, 8.8], antenaBawah: [3.6, 4.6, 7.8, 8.8], lampu: 5,
   sayap: { st: [[.6, 4.5, 2.2, 1.12, .16, .018, 2], [2.6, 4.7, 1.95, 1.3, .15, .018, 2], [8.5, 5.4, .95, 2.0, .12, .01]], flap: [[1.0, 1.9, .74], [3.3, 5.3, .74], [5.5, 8.3, .74]], rusuk: [4.4], tepi: GELAP },
   turbo: { at: [[2.6, 2.95, 1.5]], R: .32, L: 3.6, Rp: 1.22, bilah: 4, lebar: .2, spinner: [.18, .46], naik: .05, dagu: 1.1, garis: [.13, .32] },
@@ -111,7 +111,7 @@ pes('pengintai-satu-turboprop-06', ['Pesawat pengintai satu turboprop 2006', PI,
   sayap: { st: [[.6, 5.2, 2.2, 1.1, .16, .018, 2], [3, 5.5, 1.85, 1.35, .15, .018, 2], [7.75, 6.1, 1.05, 1.92, .12, .01], [7.95, 6.4, .8, 2.05, .1, 0], [8.1, 6.9, .45, 2.5, .09, 0]], flap: [[1.0, 5.2, .7], [5.4, 7.6, .74]], rusuk: [4], tepi: GELAP },
   sirip: [{ st: [[2.4, 9.8, 4.2, .02], [2.8, 11.2, 2.8, .09], [4.0, 12.3, 1.75, .1], [4.16, 12.4, 1.65, .1]], kemudi: [2.8, 3.9, .64], rusuk: [] }], stab: { st: b([[.05, 12.6, 1.4, 4.18, .1, 0], [2.4, 13.05, .9, 4.18, .09, 0]], .25), elev: [.3, 2.3, .62] },
   utama: { at: [[2.25, 6.5]], z: 1.2, R: .3, W: .2, kolom: [0], tiang: .07, pintu: [.24, .8, .4, .85] }, hidung: { s: 2.2, z: 1.2, R: .24, W: .16, kolom: [0], tiang: .06 },
-  ekstra: J => { const { K, Y, A } = J; K.baling('baling', [0, Y(.3), 1.62], 1.33, 5, { lebar: .22, spinner: [.24, .55] }); K.gerak.baling = ['z', 0, 24]; bolaKamera(J, 7.4, 0, .26);
+  ekstra: J => { const { K, Y, A } = J; baling(K, 'baling', 0, Y(.48), 1.62, 1.33, 5, { lebar: .22, spinner: [.25, .62] }); bolaKamera(J, 7.4, 0, .26);
     DUA.forEach(([s, n]) => K.add('knalpot_' + n, `${pipa([[s * .3, Y(1.5), 1.5], [s * .62, Y(1.75), 1.42], [s * .7, Y(2.3), 1.38]], .1)}`, CAT('#6d6259', .5, .5))); K.add('mulut_udara', kotak(.42, .1, .16, 0, Y(.66), 1.4, .05), HITAM); void A; },
 });
 void [pilon, gondolaSelang, PERAK2, GARIS, BIRU, HIDUNG, silinder, bola, KACA];

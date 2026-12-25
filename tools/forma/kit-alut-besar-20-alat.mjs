@@ -59,6 +59,8 @@ export function kaca(J, { s, zl, s0 = s - 1.5, s1 = s + 1.1, tinggi = .45, tebal
 }
 /** pendaftar resep gelombang 2: sama dengan resepBesar, ditambah `kk` (kaca kokpit bergambar), `sikap` (pesawat beroda ekor: {u: [s, R] roda utama, e: [s, z pusat, R] roda ekor}) */
 export const resep20 = (ASET, DATA) => { const pes = resepBesar(ASET, DATA); return (kunci, meta, p) => {
+  // ujung hidung membulat (elips dari stasiun ke-2, bukan cakram datar)
+  const [h, g] = p.st; if (!p.hk && h[1] <= .3) p = { ...p, st: [...[0, .05, .2, .5].map(t => { const r = t ? Math.sqrt(1 - (1 - t) ** 2) : .07; return [h[0] + (g[0] - h[0]) * t, g[1] * r, g[2] * r, g[3] * r, h[4] + (g[4] - h[4]) * t, ...g.slice(5)]; }), ...p.st.slice(1)] };
   pes(kunci, meta, { ...p, sebelum: J => { [].concat(p.kk || []).forEach(k => kaca(J, k)); return p.sebelum?.(J); } });
   if (p.sikap) { const { u: [su, R], e: [se, ze, Re] } = p.sikap, dy = se - su, dz = ze - R, o = p.o ?? -meta[4][1] * .45; let a = 0; for (let i = 0; i < 40; i++) a = Math.asin((R - Re + dz * Math.cos(a)) / dy); DATA[kunci].sikap = [-+a.toFixed(4), R, -(su + o)]; }
 }; };
