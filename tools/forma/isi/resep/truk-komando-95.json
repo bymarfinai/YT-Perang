@@ -1,0 +1,28 @@
+{
+ "dasar": "truk",
+ "pejal": ["^(lambung|boks|r_bukaa_boks)(_b?\\d+)*$"],
+ "isi": [
+  {"k":"aki","id":"aki","p":[[0.715,1.484,2.83,1.571]],"s":0.9},
+  {"k":"radio","id":"radio","p":[0.481,1.135,2.082],"s":0.8},
+  {"k":"rak-elektronik","id":"rak","p":[[0.844,1.624,-3.4,-1.571],[0.844,1.624,-2.68,-1.571],[0.844,1.624,-1.96,-1.571],[0.844,1.624,-1.24,-1.571],[0.844,1.624,-0.52,-1.571]]},
+  {"k":"meja-kendali","id":"meja","p":[[-0.722,1.624,-2.9,1.571],[-0.722,1.624,-1.4,1.571]],"s":0.95},
+  {"k":"kursi-bulat","id":"awak","p":[[-0.171,1.624,-2.9,-1.571],[-0.171,1.624,-1.4,-1.571]],"s":0.95},
+  {"k":"mesin-v8","id":"mesin","p":[0,0.41,1.727],"s":0.759},
+  {"k":"radiator","id":"radiator","p":[0,0.45,3.268],"s":0.752},
+  {"k":"gearbox-truk","id":"gearbox","p":[0,0.684,0.782],"s":0.721},
+  {"k":"peredam","id":"peredam","p":[-0.285,0.8,1.115],"s":0.9}
+ ],
+ "belah": {"x":-0.429},
+ "item": [
+  {"id":"mesin","pakai":"mesinv8"},
+  {"id":"bukaal","urai":[0,0.8,-1.8],"urut":0,"belah":"l"},
+  {"id":"pintubl","pakai":"pintu","urai":[-1.6,1.6,0],"urut":0},
+  {"id":"pintubr","pakai":"pintu","urai":[1.6,1.6,0],"urut":0},
+  {"id":"pintul","pakai":"pintu","urai":[-1.6,1.6,0],"urut":0,"belah":"l"},
+  {"id":"pintur","pakai":"pintu","urai":[1.6,1.6,0],"urut":0},
+  {"id":"piring","ikut":"bak"},
+  {"id":"tiang","urai":[0,0.8,-1.8],"urut":0}
+ ],
+ "kolong": ["mesin","radiator","gearbox","peredam"],
+ "kotakKolong": [-0.43,0.39,-3.75,0.43,1.64,3.65]
+}

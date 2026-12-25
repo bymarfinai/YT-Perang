@@ -1,11 +1,11 @@
 # Interior dan adegan BONGKAR alutsista
 
-Status 25 Des 2026: **gaya 5 contoh disetujui user; diteruskan ke semua aset yang punya ruang.** Keluarga pertama, **tank dan semua kendaraan berantai (348 aset), selesai**: 346 punya resep, 2 dilewati. Hasilnya belum dilihat user. Tidak ada `.glb`, `.forma`, atau kit lama yang diubah: isi dan pembongkaran menempel dari luar.
+Status 25 Des 2026: **gaya 5 contoh disetujui user; diteruskan ke semua aset yang punya ruang.** Keluarga pertama, **tank dan semua kendaraan berantai (348 aset), selesai**: 346 punya resep, 2 dilewati. Keluarga kedua, **kendaraan beroda, meriam gerak, dan kereta (351 aset yang punya ruang), selesai**: 337 punya resep (termasuk Anoa dari 5 contoh), 14 dilewati; 154 meriam tarik dan mortir memang tidak punya ruang. Hasil keduanya belum dilihat user. Tidak ada `.glb`, `.forma`, atau kit lama yang diubah: isi dan pembongkaran menempel dari luar.
 
 ## Cara kerja
 
-1. **Pustaka komponen bersama**: `tools/forma/kit-isi.mjs`, `kit-isi-2.mjs`, `kit-isi-3.mjs` → `assets/forma/isi-<nama>.glb`. Kompilasi: `FORMA=<program sculta> node tools/forma/isi/bikin.mjs [nama …]`.
-2. **Resep per aset** (teks JSON): `tools/forma/isi/resep/<kunci>.json`, dihasilkan `node tools/forma/isi/buat.mjs [kunci …]` dari fungsi keluarga di `tools/forma/isi/keluarga.mjs` (5 contoh) dan `isi/tank.mjs` (semua kendaraan berantai). Ruang di dalam kulit diukur sendiri dari `.glb` (`isi/ukur.mjs`). Jangan edit resep langsung; ubah keluarganya atau pilihannya di `isi/daftar.mjs`.
+1. **Pustaka komponen bersama**: `tools/forma/kit-isi.mjs`, `kit-isi-2.mjs`, `kit-isi-3.mjs`, `kit-isi-4.mjs` → `assets/forma/isi-<nama>.glb`. Kompilasi: `FORMA=<program sculta> node tools/forma/isi/bikin.mjs [nama …]`.
+2. **Resep per aset** (teks JSON): `tools/forma/isi/resep/<kunci>.json`, dihasilkan `node tools/forma/isi/buat.mjs [kunci …]` dari fungsi keluarga di `tools/forma/isi/keluarga.mjs` (5 contoh) `isi/tank.mjs` (semua kendaraan berantai), dan `isi/roda.mjs` (panser beroda, truk, jip, kereta). Ruang di dalam kulit diukur sendiri dari `.glb` (`isi/ukur.mjs`). Jangan edit resep langsung; ubah keluarganya atau pilihannya di `isi/daftar.mjs`.
 3. **Mesin** `motion/kit/bongkar.js`: menyayat kulit saat dimuat, membuat rangka (gading, sekat, geladak) mengikuti bentuk kulit, memasang komponen, lalu menggerakkan semuanya dari `(t, k)`.
 4. **Nama awam** semua bagian: `tools/forma/isi/nama.mjs`.
 
@@ -20,11 +20,11 @@ BK.kiri(false);     // sembunyikan belahan kiri supaya potongannya terlihat bers
 
 GLB yang harus dimuat: kunci aset + `bongkarPerlu(RESEP)`. Hasilnya fungsi dari `(t, k)` saja, jadi aman dirender per frame. Pada t = 0 dan k = 0 yang tampil adalah kulit aslinya. Menyusun aktor 0,6–2,1 detik sekali di awal (diukur di mesin tanpa GPU). Jarak dekat kamera (`near`) jangan terlalu kecil untuk benda besar: rangka bisa berbintik tembus kulit dari jauh.
 
-Halaman contoh: `node tools/forma/bongkar-contoh.mjs [--pilihan contoh|tank|semua] [--kunci a,b]` → `dist/bongkar/`; potret periksa di `dist/bongkar-cek/`. `contoh` = 5 contoh pertama (bawaan), `tank` = 12 tank paling beragam (`PILIHAN` di `isi/daftar-tank.mjs`).
+Halaman contoh: `node tools/forma/bongkar-contoh.mjs [--pilihan contoh|tank|roda|semua] [--kunci a,b]` → `dist/bongkar/`; potret periksa di `dist/bongkar-cek/`. `contoh` = 5 contoh pertama (bawaan), `tank` = 12 tank paling beragam (`PILIHAN` di `isi/daftar-tank.mjs`), `roda` = 12 kendaraan beroda, meriam gerak, dan kereta (`PILIHAN_RODA` di `isi/daftar-roda.mjs`; ringkasannya `dist/bongkar-cek/roda.jpg`), `semua` = ketiganya (29 benda).
 
 ## Pemeriksaan
 
-- `node tools/forma/cek-isi.mjs [kunci]`: komponen yang keluar kulit saat utuh. Kelima contoh lolos (208 komponen terpasang, batas 1 cm). Yang diperiksa contoh titik terluar tiap komponen, bukan semua titik. Rangka tidak diperiksa karena dibuat dari irisan kulit itu sendiri.
+- `node tools/forma/cek-isi.mjs [kunci]`: komponen yang keluar kulit saat utuh. Kelima contoh lolos (208 komponen terpasang, batas 1 cm). Yang diperiksa contoh titik terluar tiap komponen, bukan semua titik. Rangka tidak diperiksa karena dibuat dari irisan kulit itu sendiri. Komponen yang memang dipasang di kolong truk (di antara rel rangka, daftar `kolong` di resep) tidak punya kulit, jadi diperiksa terhadap kotak kolong yang diukur ulang dari `.glb`: lebar rel, dari sedikit di bawah gandar sampai 50 cm di atas rel.
 - `bongkar-contoh.mjs` melaporkan bagian yang bertumpuk: saat berjajar (t = 1) tidak ada, di kelima contoh. Angka saat melayang (t = .7) memakai kotak batas, jadi benda di dalam lambung terbuka memang tercatat; dinilai lewat gambar.
 - Halaman dicoba di 390 px dan 1280 px: tanpa galat konsol, tanpa permintaan ke luar, tanpa geser mendatar, sentuh/klik menampilkan nama.
 
@@ -69,6 +69,67 @@ Kelemahan keluarga ini:
 - Ruang belakang Merkava dan beberapa Sherman bermesin bintang tampak agak kosong. Peti dan rak kadang berdiri di tempat yang tidak lazim.
 - 7 aset yang sudah punya interior sendiri (T-72A, M113A1, Bradley, Panther G, dll.) memperlihatkan dinding dalam berwarna cat aslinya, bukan abu-abu gading seperti yang lain.
 
+## Keluarga beroda, meriam gerak, dan kereta (kit-alut-roda*, kit-alut-artileri*)
+
+Dua kit ini berisi 505 aset. 154 di antaranya tidak punya ruang dan dilewati per kelompok: meriam dan howitzer sampai 1945 (37), meriam antitank (19), meriam raksasa dan pantai (20), howitzer tarik modern (23), meriam antiudara (26), mortir dan meriam ringan (29). Di kelompok meriam raksasa ada dua yang sebenarnya berumah, `kasemat-meriam-pantai-42` (bangunan) dan `meriam-rel-berumah-amerika-18`; belum dibuatkan. Sisanya 351 aset.
+
+- **Panser, mobil lapis baja, antiranjau**: `isiPanserRoda`, memakai perakit tank tanpa batang torsi dan transmisi tank. Letak mesin dibaca dari kisi atau hidung kendaraannya. Laras kecil (senapan mesin, meriam otomatis) memakai kotak amunisi, bukan rak peluru besar.
+- **Truk, jip, pikap, setengah rantai terbuka, meriam di atas truk**: `isiTruk`. Mesin di dalam kap, rumah mesin, atau hidung; kalau kabinnya di atas mesin, di kolong antara dua rel rangka. Gearbox, poros, radiator, dan aki menyusul. Kabin tertutup yang modelnya kosong diberi kursi dan setir; boks komando diberi meja dan lemari alat; ambulans diberi usungan.
+- **Meriam gerak beroda rantai**: `isiMeriamGerak`, sama dengan tank, tetapi mesin depan, tengah, atau belakang dibaca dari kisinya.
+- **Kereta lapis baja**: `isiKereta`. Gerbong tidak bermesin (kursi, peti, radio, rak); lokomotif berisi komponen baru `ketel-uap` (39 KB), satu-satunya komponen baru di tahap ini.
+
+Anggota diambil otomatis menurut kelompok. Yang disetel tangan 50 aset, di `RODA` (`isi/daftar-roda.mjs`), kebanyakan hanya satu pilihan (letak mesin, bagian mana yang jadi badan, memakai fungsi mana). Jenis mesin meriam gerak tertentu disebut di tabel di berkas yang sama.
+
+| Kelompok | Aset | Punya resep | Komponen rata-rata | Resep rata-rata | Ada isi yang tidak muat |
+|---|---|---|---|---|---|
+| Mobil lapis baja lama | 33 | 33 | 16 | 2,3 KB | 24 |
+| Kendaraan intai lapis baja | 11 | 11 | 20 | 2,6 KB | 8 |
+| Panser Perang Dingin | 20 | 20 | 23 | 2,6 KB | 11 |
+| Panser bermeriam | 12 | 12 | 23 | 2,9 KB | 12 |
+| Kendaraan antiranjau | 20 | 20 | 18 | 2,1 KB | 1 |
+| Mobil taktis lapis baja ringan | 18 | 18 | 14 | 1,9 KB | 11 |
+| Panser angkut pasukan | 38 | 38 | 27 | 2,8 KB | 20 |
+| Jip & mobil lapangan | 29 | 26 | 6 | 0,8 KB | 5 |
+| Pikap & buggy bersenjata | 9 | 8 | 6 | 0,7 KB | 3 |
+| Truk angkut lama | 18 | 18 | 6 | 0,7 KB | 2 |
+| Truk angkut modern | 21 | 21 | 6 | 0,8 KB | 2 |
+| Pengangkut berat & traktor | 3 | 3 | 5 | 0,8 KB | 0 |
+| Kendaraan berat & penarik | 7 | 7 | 6 | 0,8 KB | 0 |
+| Truk khusus | 8 | 8 | 9 | 1,0 KB | 1 |
+| Meriam gerak di atas truk dan panser | 25 | 25 | 10 | 1,4 KB | 4 |
+| Motor & sepeda lapangan | 10 | 1 | 2 | 0,4 KB | 1 |
+| Zeni & jihandak | 4 | 3 | 8 | 1,0 KB | 0 |
+| Kereta lapis baja | 3 | 3 | 22 | 1,7 KB | 0 |
+| Howitzer gerak beratap, roda rantai | 27 | 27 | 23 | 2,8 KB | 17 |
+| Meriam gerak terbuka, roda rantai | 9 | 9 | 19 | 2,0 KB | 9 |
+| Meriam gerak Perang Dunia II | 13 | 13 | 18 | 2,1 KB | 12 |
+| Mortir gerak | 13 | 13 | 22 | 2,4 KB | 9 |
+| **Jumlah** | **351** | **337** | 16 | **1,9 KB** (total 639 KB) | 152 |
+
+Dilewati (14), alasannya tertulis di `RODA`:
+
+- Rangka terbuka, mesinnya sudah kelihatan dari luar (7): `motor-kurir-amerika-42`, `motor-kurir-inggris-42`, `motor-lipat-payung-42`, `motor-sespan-jerman-41`, `motor-sespan-timur-57`, `motor-trail-militer`, `motor-roda-empat-08`.
+- Sepeda (2): `sepeda-infanteri-jepang-41`, `sepeda-lipat-payung-42`.
+- Alas atau rangka pipa terbuka (3): `gerobak-motor-amerika-57`, `mobil-lapangan-mungil-59`, `buggy-gurun-91`.
+- Ruang mesinnya tidak ada di model (1): `mobil-lapangan-austria-71`. Robot pipih setinggi lutut (1): `robot-jihandak-05`.
+
+Yang diperiksa pada ke-336 resep baru:
+
+- `cek-isi.mjs`: 0 komponen keluar kulit atau kotak kolong lebih dari 1 cm (4.999 komponen, titik contoh).
+- Berjajar di tanah (t = 1): 0 pasangan bertumpuk. Utuh (t = 0, k = 0): sama dengan `.glb` aslinya. Semua bagian punya nama awam.
+- Dilihat semua di lembar potret (belah samping + terurai t = .7) dari resep akhir. 33 yang diubah sesudah itu dipotret dan dilihat lagi.
+- Resep 5 contoh dan 345 kendaraan berantai otomatis: tidak berubah satu huruf pun sesudah dibuat ulang. Potret 5 contoh (4 pose) dan 12 tank pilihan (2 pose) dengan `bongkar.js` lama dan baru sama persis.
+
+Kelemahan keluarga ini:
+
+- Jenis, letak, dan ukuran mesin serta susunan kursi dari ingatan dan dari bentuk aset, tidak dicek ke sumber satu per satu.
+- 152 aset kehilangan sebagian isi kecil karena ruangnya sempit, paling sering teropong, lantai menara, pangkal meriam, dan kursi tambahan.
+- Mesin sekitar 50 aset dikecilkan sampai di bawah separuh ukuran komponennya, terutama jip, mobil kecil, dan beberapa truk berkabin di atas mesin (Typhoon-K, Tatra 815, DITA).
+- Truk berkabin di atas mesin: mesin di kolong sebagian tertutup roda dan rangka waktu dibelah; paling jelas saat terurai.
+- Truk, jip, dan kendaraan terbuka isinya sedikit (rata-rata 6 komponen). Ruang belakang Ratel, Fuchs, Griffon, Fennek, dan `kendaraan-antiranjau-rusia-14` tampak agak kosong.
+- Mesin V-300 melintang dan mesin panser modern sering di tengah-depan, bukan di sisi kanan seperti aslinya.
+- Kursi gerbong pasukan di sisi yang dibelah berdiri di depan potongan; bagian dalam laci peluru dan muatan truk tidak dibuat.
+
 ## Lima contoh dan ukuran luar
 
 | Aset | Ukuran aset | Ukuran nyata | Selisih |
@@ -92,8 +153,9 @@ Sumber:
 
 | | Nyata |
 |---|---|
-| Pustaka, 63 komponen | 1.274 KB `.glb`, dipakai bersama. Tiga komponen di atas 60 KB: `mesin-kapal-v16` 86, `mesin-turbofan` 74, `mesin-v12` 69 |
+| Pustaka, 64 komponen | 1.313 KB `.glb`, dipakai bersama. Tiga komponen di atas 60 KB: `mesin-kapal-v16` 86, `mesin-turbofan` 74, `mesin-v12` 69 |
 | Resep 345 kendaraan berantai otomatis | rata-rata 2,7 KB |
+| Resep 336 kendaraan beroda, meriam gerak, kereta | rata-rata 1,9 KB |
 | Resep 5 contoh | panser 4,0 KB, tank 5,9, jet 6,3, heli 8,3, kapal selam 10,9; rata-rata 7,1 KB (**di atas target 2–5 KB**; setelah gzip 1,2–2,6 KB) |
 | `bongkar.js` | 48 KB, sekali saja |
 
@@ -105,7 +167,7 @@ Taksiran ±1.500 aset: resep ±4–8 MB (2,7 KB seperti tank sampai 5 KB) + pust
 2. `node tools/forma/isi/buat.mjs kunci`, lalu `node tools/forma/cek-isi.mjs kunci`.
 3. `node tools/forma/bongkar-contoh.mjs --kunci kunci`, lihat potretnya, perbaiki lewat pilihan.
 
-Kendaraan berantai baru: cukup masuk ke salah satu `KELOMPOK` di `isi/daftar-tank.mjs`, lalu langkah 2–3. Jet, heli, panser, dan kapal selam baru dicoba di satu aset masing-masing; pilihannya masih banyak yang ditulis tangan, jadi **belum terbukti** secepat tank.
+Kendaraan berantai baru: cukup masuk ke salah satu `KELOMPOK` di `isi/daftar-tank.mjs`, lalu langkah 2–3. Kendaraan beroda sama, lewat `KELOMPOK_RODA` di `isi/daftar-roda.mjs`. Jet, heli, dan kapal selam baru dicoba di satu aset masing-masing; pilihannya masih banyak yang ditulis tangan, jadi **belum terbukti** secepat tank.
 
 ## Kelemahan
 
@@ -118,8 +180,8 @@ Kendaraan berantai baru: cukup masuk ke salah satu `KELOMPOK` di `isi/daftar-tan
 
 ## Keluarga yang masih perlu dibuat
 
-Panser dan kendaraan beroda (paling dekat: `ruang.mjs` dan aturan awaknya bisa dipakai ulang), truk dan jip, meriam gerak di kit artileri, jet bermesin dua, pesawat baling-baling (tempur, pengebom, angkut), pengebom jet, heli angkut dan heli dua rotor, drone, kapal permukaan (cepat, fregat/perusak, induk, pendarat), kapal selam nuklir, meriam tarik, peluncur rudal. Senjata genggam, bom, peluru, dan ranjau tidak punya ruang: usulnya tidak dibuatkan. Komponen yang kira-kira kurang: turbin uap/gas kapal, mesin V pesawat, reaktor (bentuk umum), ketel, lift hanggar, ruang jaga kapal.
+Truk peluncur roket, meriam antiudara gerak, rudal antiudara di kendaraan, dan radar bergerak (ada di kit rudal, bukan di kit artileri; paling dekat, `isiTruk`, `isiPanserRoda`, dan `isiRantai` bisa langsung dipakai), jet bermesin dua, pesawat baling-baling (tempur, pengebom, angkut), pengebom jet, heli angkut dan heli dua rotor, drone, kapal permukaan (cepat, fregat/perusak, induk, pendarat), kapal selam nuklir. Meriam tarik, mortir, senjata genggam, bom, peluru, dan ranjau tidak punya ruang: usulnya tidak dibuatkan. Komponen yang kira-kira kurang: turbin uap/gas kapal, mesin V pesawat, reaktor (bentuk umum), lift hanggar, ruang jaga kapal.
 
 ## Daftar komponen
 
-`mesin-v12` (mesin diesel V12), `mesin-kapal-v16` (mesin diesel kapal dengan generator), `mesin-lurus6` (mesin diesel 6 silinder), `mesin-turbofan` (mesin jet turbofan), `mesin-turboshaft` (mesin turbin helikopter), `mesin-bintang` (mesin bintang 9 silinder), `motor-listrik-kapal` (motor listrik penggerak), `transmisi-tank` (transmisi dan rem), `gearbox-truk` (gearbox dan pembagi tenaga), `gardan` (gardan dan as roda), `poros` (poros penggerak), `gearbox-heli` (gearbox rotor utama), `gearbox-sudut` (gearbox rotor ekor), `batang-torsi` (batang torsi (pegas roda)), `peredam` (peredam kejut dan per), `radiator` (radiator dan kipas), `kipas-bundar` (kipas pendingin), `tangki-bbm` (tangki bahan bakar), `tangki-lonjong` (tabung udara bertekanan), `aki` (aki), `pipa-kabel` (pipa dan kabel), `pompa` (pompa), `kotak-elektronik` (kotak elektronik), `rak-elektronik` (lemari elektronik), `pemadam` (tabung pemadam api), `kursi-awak` (kursi awak), `kursi-lipat` (kursi pasukan), `kursi-bulat` (kursi penembak), `kemudi-tank` (kemudi, pedal, dan panel sopir), `kemudi-truk` (setir dan panel sopir), `panel-alat` (panel alat), `radio` (radio), `periskop-dalam` (teropong bidik), `keranjang-menara` (keranjang menara (lantai berputar)), `peti` (peti perbekalan), `ransel` (ransel dan bekal), `pangkal-meriam` (pangkal meriam), `rak-peluru` (rak amunisi), `rak-peluru-rebah` (rak amunisi belakang menara), `drum-peluru` (drum peluru), `kotak-amunisi` (kotak amunisi), `radar-hidung` (radar hidung), `tongkat-kemudi` (tongkat kemudi dan pedal), `kotak-sayap` (balok sayap), `lensa-hidung` (kamera dan alat bidik), `tabung-torpedo` (tabung torpedo), `rak-torpedo` (rak dan torpedo cadangan), `ranjang-susun` (tempat tidur susun), `meja-kendali` (meja kendali dan layar), `meja-peta` (meja peta), `periskop-kapal` (periskop), `baterai-selam` (ruang baterai), `dapur` (dapur kapal), `mesin-v12-lama` (V12 zaman lama), `mesin-v8` (V8), `mesin-v12-udara` (V12 berkipas atas), `mesin-datar` (mesin rebah), `mesin-bensin4` (empat silinder awal), `transmisi-depan` (transmisi depan zaman lama), `korsel` (rak melingkar, bentuk umum), `pangkal-otomatis` (pangkal senjata kecil), `tuas-kemudi` (dua tuas sopir), `winci` (penggulung kabel).
+`mesin-v12` (mesin diesel V12), `mesin-kapal-v16` (mesin diesel kapal dengan generator), `mesin-lurus6` (mesin diesel 6 silinder), `mesin-turbofan` (mesin jet turbofan), `mesin-turboshaft` (mesin turbin helikopter), `mesin-bintang` (mesin bintang 9 silinder), `motor-listrik-kapal` (motor listrik penggerak), `transmisi-tank` (transmisi dan rem), `gearbox-truk` (gearbox dan pembagi tenaga), `gardan` (gardan dan as roda), `poros` (poros penggerak), `gearbox-heli` (gearbox rotor utama), `gearbox-sudut` (gearbox rotor ekor), `batang-torsi` (batang torsi (pegas roda)), `peredam` (peredam kejut dan per), `radiator` (radiator dan kipas), `kipas-bundar` (kipas pendingin), `tangki-bbm` (tangki bahan bakar), `tangki-lonjong` (tabung udara bertekanan), `aki` (aki), `pipa-kabel` (pipa dan kabel), `pompa` (pompa), `kotak-elektronik` (kotak elektronik), `rak-elektronik` (lemari elektronik), `pemadam` (tabung pemadam api), `kursi-awak` (kursi awak), `kursi-lipat` (kursi pasukan), `kursi-bulat` (kursi penembak), `kemudi-tank` (kemudi, pedal, dan panel sopir), `kemudi-truk` (setir dan panel sopir), `panel-alat` (panel alat), `radio` (radio), `periskop-dalam` (teropong bidik), `keranjang-menara` (keranjang menara (lantai berputar)), `peti` (peti perbekalan), `ransel` (ransel dan bekal), `pangkal-meriam` (pangkal meriam), `rak-peluru` (rak amunisi), `rak-peluru-rebah` (rak amunisi belakang menara), `drum-peluru` (drum peluru), `kotak-amunisi` (kotak amunisi), `radar-hidung` (radar hidung), `tongkat-kemudi` (tongkat kemudi dan pedal), `kotak-sayap` (balok sayap), `lensa-hidung` (kamera dan alat bidik), `tabung-torpedo` (tabung torpedo), `rak-torpedo` (rak dan torpedo cadangan), `ranjang-susun` (tempat tidur susun), `meja-kendali` (meja kendali dan layar), `meja-peta` (meja peta), `periskop-kapal` (periskop), `baterai-selam` (ruang baterai), `dapur` (dapur kapal), `mesin-v12-lama` (V12 zaman lama), `mesin-v8` (V8), `mesin-v12-udara` (V12 berkipas atas), `mesin-datar` (mesin rebah), `mesin-bensin4` (empat silinder awal), `transmisi-depan` (transmisi depan zaman lama), `korsel` (rak melingkar, bentuk umum), `pangkal-otomatis` (pangkal senjata kecil), `tuas-kemudi` (dua tuas sopir), `winci` (penggulung kabel), `ketel-uap` (ketel uap lokomotif).

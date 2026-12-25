@@ -1,0 +1,44 @@
+{
+ "dasar": "roda",
+ "angkat": 0.7,
+ "pejal": ["^(lambung)(_b?\\d+)*$","^(r_menara_kulit)(_b?\\d+)*$"],
+ "lubang": [
+  {"dari":"badan","x":0,"z":-0.4,"r":0.61,"y0":1.79,"y1":1.95},
+  {"dari":"menara","x":0,"z":-0.4,"r":0.61,"y0":1.87,"y1":1.98}
+ ],
+ "isi": [
+  {"k":"mesin-lurus6","id":"mesin","p":[-0.036,0.764,1.552],"s":0.585},
+  {"k":"gearbox-truk","id":"gearbox","p":[-0.036,0.986,0.735],"s":0.585},
+  {"k":"poros","id":"poros","p":[-0.036,0.819,-1.053],"s":0.55,"ulur":{"2":5.081}},
+  {"k":"kursi-bulat","id":"sopir","p":[0.328,0.764,0.91],"s":0.92},
+  {"k":"pangkal-otomatis","id":"pangkal","p":[-0.15,2.3,-0.14],"s":0.566},
+  {"k":"kursi-bulat","id":"awak","p":[[0.335,0.764,-0.604],[0.342,0.764,-0.152],[-0.354,0.764,-0.591]],"s":0.94},
+  {"k":"periskop-dalam","id":"teropong","p":[0.294,2,-0.043],"s":0.703},
+  {"k":"radio","id":"radio","p":[-0.053,2.005,-0.737],"s":0.893},
+  {"k":"tangki-bbm","id":"tangkil","p":[-0.415,0.766,-1.32],"s":0.948,"ulur":{"0":0.475,"2":0.949}},
+  {"k":"tangki-bbm","id":"tangkir","p":[0.43,0.766,-1.6],"s":0.862,"ulur":{"0":0.394,"2":0.812}},
+  {"k":"radiator","id":"radiator","p":[0.004,0.764,2.208],"s":0.706},
+  {"k":"kotak-amunisi","id":"amunisi","p":[[-0.416,0.764,-0.1],[-0.416,0.764,0.36],[0.304,0.764,0.3]],"s":0.95},
+  {"k":"aki","id":"aki","p":[[-0.383,0.764,0.844],[-0.146,0.764,2.443,1.571]],"s":0.95},
+  {"k":"pemadam","id":"pemadam","p":[0.589,0.804,-0.017],"s":0.95},
+  {"k":"peti","id":"peti","p":[0.34,0.764,-1.06],"s":0.9}
+ ],
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":1.393,"atas":"lambungatas","bawah":"lambungbawah"},
+  {"dari":"menara","n":[0,1,0],"d":2.322,"atas":"menaraatas","bawah":"menarabawah"}
+ ],
+ "belah": {"x":-0.347},
+ "item": [
+  {"id":"laras","pakai":"laras","urai":[0,4.4,1.7],"urut":0,"belah":false},
+  {"id":"larasb","ikut":"menaraatas"},
+  {"id":"pintul","urai":[-1.5,0.4,0],"urut":0,"belah":"l"},
+  {"id":"pintur","urai":[1.5,0.4,0],"urut":0},
+  {"id":"mesin","pakai":"mesinbensin6","urai":[-0.3,1.6,1.1]},
+  {"id":"gearbox","urai":[0,1.15,-0.5]},
+  {"id":"awak","urai":[0,2.2,0],"pakai":"awakpasangan"},
+  {"id":"tangkil","pakai":"tangkibbm"},
+  {"id":"tangkir","pakai":"tangkibbm"},
+  {"id":"sopir","pakai":"sopirroda"},
+  {"id":"lambungbawah","inti":false,"urai":[0,0,0],"urut":1}
+ ]
+}

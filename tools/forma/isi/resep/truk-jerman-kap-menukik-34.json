@@ -1,0 +1,18 @@
+{
+ "dasar": "truk",
+ "pejal": ["^(lambung)(_b?\\d+)*$"],
+ "isi": [
+  {"k":"mesin-datar","id":"mesin","p":[0,0.654,1.518],"s":0.579},
+  {"k":"aki","id":"aki","p":[[-0.15,0.654,2.134,1.571]],"s":0.9},
+  {"k":"gearbox-truk","id":"gearbox","p":[0,0.364,0.752],"s":0.457},
+  {"k":"poros","id":"poros","p":[-0.21,0.364,-0.111],"s":0.5,"ulur":{"2":2.493}},
+  {"k":"tangki-lonjong","id":"tangkibbm","p":[0,0.492,-1.331],"s":0.452}
+ ],
+ "belah": {"x":-0.35},
+ "item": [
+  {"id":"mesin","pakai":"mesinboxer"},
+  {"id":"kaca","pakai":"kacadepan","urai":[0,3.2,0.4],"urut":0}
+ ],
+ "kolong": ["gearbox","poros","tangkibbm"],
+ "kotakKolong": [-0.35,0.15,-2.2,0.35,1.06,2.15]
+}

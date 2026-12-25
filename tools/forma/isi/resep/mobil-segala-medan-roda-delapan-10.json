@@ -1,0 +1,13 @@
+{
+ "dasar": "truk",
+ "pejal": ["^(badan|kap)(_b?\\d+)*$"],
+ "isi": [
+  {"k":"mesin-bensin4","id":"mesin","p":[[-0.026,0.397,1.4,1.571]],"s":0.465},
+  {"k":"aki","id":"aki","p":[[0.3,0.599,1.694,1.571]],"s":0.584}
+ ],
+ "belah": {"x":-0.385},
+ "item": [
+  {"id":"mesin","pakai":"mesin4"},
+  {"id":"menara","urai":[0,3.6,-0.5],"urut":0}
+ ]
+}

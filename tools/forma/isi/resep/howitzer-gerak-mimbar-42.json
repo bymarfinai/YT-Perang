@@ -1,0 +1,35 @@
+{
+ "dasar": "rantai",
+ "pejal": ["^(badan_depan|geladak_mesin|hidung|lambung_bawah)(_b?\\d+)*$"],
+ "rangka": [
+  {"j":"sekat","id":"sekat","dari":"^(badan_depan|geladak_mesin|hidung|lambung_bawah)(_b?\\d+)*$","z":-1.684,"xy":[0,0.79],"warna":"#b5ad93","tebal":0.04,"celah":0.035,"rusuk":4}
+ ],
+ "isi": [
+  {"k":"transmisi-depan","id":"transmisi","p":[[0,0.521,2.09,3.142]],"s":0.595,"ulur":{"0":2.622}},
+  {"k":"mesin-bintang","id":"mesin","p":[[0,0.795,-2.021,3.142]],"s":0.514},
+  {"k":"poros","id":"poros","p":[0,0.526,0.095],"s":0.62,"ulur":{"2":5.834}},
+  {"k":"tangki-bbm","id":"tangkil","p":[-0.575,0.466,-1.901],"s":0.948,"ulur":{"0":0.475,"2":0.949}},
+  {"k":"tangki-bbm","id":"tangkir","p":[0.575,0.466,-1.901],"s":0.948,"ulur":{"0":0.475,"2":0.949}},
+  {"k":"kotak-amunisi","id":"amunisi","p":[[0.52,0.464,0.363],[0.52,0.464,-0.137],[0.52,0.464,-0.637]],"s":0.95},
+  {"k":"aki","id":"aki","p":[[0.217,0.464,1.707],[0.507,0.464,1.707]],"s":0.95},
+  {"k":"radio","id":"radio","p":[[0.649,1.145,1.756,1.571]],"s":0.9},
+  {"k":"pemadam","id":"pemadam","p":[-0.691,0.464,0.447],"s":0.95},
+  {"k":"peti","id":"peti","p":[[-0.26,0.464,-0.237,1.571]],"s":0.9}
+ ],
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":0.823,"atas":"lambungatas","bawah":"lambungbawah"}
+ ],
+ "belah": {"x":-0.7},
+ "item": [
+  {"id":"rodal","pakai":"rodadepan"},
+  {"id":"rodar","pakai":"rodadepan"},
+  {"id":"laras","pakai":"laras","urai":[0,1.4,2.4],"urut":0,"belah":false},
+  {"id":"menara","urai":[0,3.7,0],"urut":0},
+  {"id":"mg","urai":[0,3.7,0],"urut":0},
+  {"id":"pintusopir","urai":[0,3.7,0],"urut":0,"belah":"l"},
+  {"id":"transmisi","urai":[0,1,1.7]},
+  {"id":"mesin","pakai":"mesinbintang"},
+  {"id":"tangkil","pakai":"tangkibbm"},
+  {"id":"tangkir","pakai":"tangkibbm"}
+ ]
+}

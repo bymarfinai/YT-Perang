@@ -1,0 +1,29 @@
+{
+ "dasar": "truk",
+ "pejal": ["^(lambung|r_bukaa_lambung)(_b?\\d+)*$"],
+ "isi": [
+  {"k":"mesin-v8","id":"mesin","p":[0,1.184,2.774],"s":0.95},
+  {"k":"radiator","id":"radiator","p":[0.035,1.114,3.561],"s":0.839},
+  {"k":"aki","id":"aki","p":[0.428,1.254,1.919],"s":0.9},
+  {"k":"radio","id":"radio","p":[0.626,1.57,0.482],"s":0.8},
+  {"k":"gearbox-truk","id":"gearbox","p":[0,0.667,1.805],"s":0.518},
+  {"k":"peredam","id":"peredam","p":[-0.25,0.78,-3.64],"s":0.621},
+  {"k":"tangki-lonjong","id":"tangkibbm","p":[0,0.96,-3.4],"s":0.63}
+ ],
+ "belah": {"x":-0.532},
+ "item": [
+  {"id":"mesin","pakai":"mesinv8"},
+  {"id":"bukaal","urai":[0,3.6,0],"urut":0,"belah":"l"},
+  {"id":"lengan","urai":[0,3.6,0],"urut":0},
+  {"id":"lengana","ikut":"lengan"},
+  {"id":"lenganb","ikut":"lengana"},
+  {"id":"palka0","ikut":"kabin"},
+  {"id":"palka1","ikut":"kabin"},
+  {"id":"palka2","ikut":"kabin"},
+  {"id":"pintub","pakai":"pintu","urai":[0,0.8,-1.6],"urut":0},
+  {"id":"pintul","pakai":"pintu","urai":[-1.6,1.6,0],"urut":0,"belah":"l"},
+  {"id":"pintur","pakai":"pintu","urai":[1.6,1.6,0],"urut":0}
+ ],
+ "kolong": ["gearbox","peredam","tangkibbm"],
+ "kotakKolong": [-0.43,0.43,-3.75,0.43,1.58,3.85]
+}

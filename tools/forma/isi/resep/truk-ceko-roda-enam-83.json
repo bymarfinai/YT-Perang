@@ -1,0 +1,18 @@
+{
+ "dasar": "truk",
+ "pejal": ["^(bak_depan|lambung)(_b?\\d+)*$"],
+ "isi": [
+  {"k":"aki","id":"aki","p":[0.638,1.289,3.224],"s":0.9},
+  {"k":"radio","id":"radio","p":[0.501,1.29,2.837],"s":0.8},
+  {"k":"mesin-v8","id":"mesin","p":[0,0.41,3.239],"s":0.463},
+  {"k":"peredam","id":"peredam","p":[-0.229,0.88,1.703],"s":0.9}
+ ],
+ "belah": {"x":-0.27},
+ "item": [
+  {"id":"mesin","pakai":"mesinv8"},
+  {"id":"pintul","pakai":"pintu","urai":[-1.6,1.6,0],"urut":0,"belah":"l"},
+  {"id":"pintur","pakai":"pintu","urai":[1.6,1.6,0],"urut":0}
+ ],
+ "kolong": ["mesin","peredam"],
+ "kotakKolong": [-0.31,0.39,-3.65,0.31,1.68,3.55]
+}

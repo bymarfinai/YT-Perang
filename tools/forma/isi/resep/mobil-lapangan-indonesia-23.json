@@ -1,0 +1,17 @@
+{
+ "dasar": "truk",
+ "pejal": ["^(lambung|lambung_loreng0|lambung_loreng1)(_b?\\d+)*$"],
+ "isi": [
+  {"k":"mesin-bensin4","id":"mesin","p":[0,0.643,1.37],"s":0.551},
+  {"k":"radiator","id":"radiator","p":[0,0.634,2.019],"s":0.697},
+  {"k":"aki","id":"aki","p":[0.393,0.634,1.355],"s":0.9}
+ ],
+ "belah": {"x":-0.218},
+ "item": [
+  {"id":"mesin","pakai":"mesin4"},
+  {"id":"pintubl","pakai":"pintu","urai":[-1.6,1.6,0],"urut":0,"belah":"l"},
+  {"id":"pintubr","pakai":"pintu","urai":[1.6,1.6,0],"urut":0},
+  {"id":"pintul","pakai":"pintu","urai":[-1.6,1.6,0],"urut":0,"belah":"l"},
+  {"id":"pintur","pakai":"pintu","urai":[1.6,1.6,0],"urut":0}
+ ]
+}

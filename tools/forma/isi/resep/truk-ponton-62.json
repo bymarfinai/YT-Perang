@@ -1,0 +1,22 @@
+{
+ "dasar": "truk",
+ "pejal": ["^(kap|lambung)(_b?\\d+)*$"],
+ "isi": [
+  {"k":"mesin-v8","id":"mesin","p":[0,1.074,2.546],"s":0.742},
+  {"k":"radiator","id":"radiator","p":[0,1.074,3.201],"s":0.742},
+  {"k":"aki","id":"aki","p":[[0.435,1.074,1.937,1.571]],"s":0.9},
+  {"k":"radio","id":"radio","p":[[0.007,1.18,0.994,1.571]],"s":0.8},
+  {"k":"gearbox-truk","id":"gearbox","p":[0,0.682,1.717],"s":0.662},
+  {"k":"peredam","id":"peredam","p":[-0.25,0.77,0.08],"s":0.9}
+ ],
+ "belah": {"x":-0.42},
+ "item": [
+  {"id":"mesin","pakai":"mesinv8"},
+  {"id":"pintul","pakai":"pintu","urai":[-1.6,1.6,0],"urut":0,"belah":"l"},
+  {"id":"pintur","pakai":"pintu","urai":[1.6,1.6,0],"urut":0},
+  {"id":"sayapl","urai":[0,0.8,-1.8],"urut":0,"belah":"l"},
+  {"id":"sayapr","urai":[0,0.8,-1.8],"urut":0}
+ ],
+ "kolong": ["gearbox","peredam"],
+ "kotakKolong": [-0.43,0.39,-3.95,0.43,1.59,3.45]
+}
