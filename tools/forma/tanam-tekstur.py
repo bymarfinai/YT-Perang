@@ -9,7 +9,9 @@ Blender (modul bpy, GPL) hanya alat kerja: jangan di-commit. Pasang di venv di l
 Cara kerja: Blender membuka UV dan memanggang posisi, oklusi, tepi, normal; lukisannya dihitung di sini per titik 3D (jadi sambungan UV tidak terlihat).
 Pola dipilih dari nama bahan Sculta; pola khusus per bagian ditulis generator sebagai baris komentar di .forma:
   # lukis: {"px": 1024, "bagian": {"badan": {"pola": "anyam", …}}}
-Aset adegan (kendaraan, bangunan, medan): otomatis untuk hasil kit-*-perang.mjs, selain itu BESAR=1 atau "besar": true di baris itu. Pola memakai
+Alutsista besar (kit-alut-tank/roda/rudal/artileri/baling/besar/jet/heli/drone/laut): otomatis; debu jalan hanya untuk darat, garis panel untuk pesawat, pelat las dan
+lelehan karat untuk kapal. Kapal: tanam tekstur dari .glb SEBELUM `kit-alut-laut.mjs --rapatkan`, karena nama bagiannya dipakai memilih pola.
+Aset adegan lain (kendaraan, bangunan, medan): otomatis untuk hasil kit-*-perang.mjs, selain itu BESAR=1 atau "besar": true di baris itu. Pola memakai
 ukuran nyata dalam meter, tiap keping beda sedikit, bagian bawah kena debu jalan, dan ukuran lembar dipilih dari luas permukaannya (1024–2048 px).
 Opsi per bahan dan per nama bagian: BAWAAN dan BAGIAN di bawah. Jangan menilai dari draf 512 px: adukan bata dan celah papan melebar jadi salah.
 WAKTU=1 mencetak lama tiap langkah; INTI=1 per proses lalu jalankan beberapa proses sekaligus paling cepat.
@@ -350,8 +352,28 @@ def p_rumput(k):
 def lumpur(k, w, r, h, dasar_z, kuat):   # debu jalan di bagian bawah + debu tipis di permukaan atas
     n = fbm(k.Pw * 7, 4, 305); n2 = fbm(k.Pw * 30, 3, 307); z = k.Pw[:, 2] - dasar_z; m = np.clip((1 - halus(z + (n - .5) * .7, .05, .85)) * (.35 + .9 * n2) * kuat + halus(k.Nw[:, 2], .6, 1) * halus(n, .45, .8) * .28 * kuat, 0, .85); return campur(w, hexa('#8d7655') * (.65 + .6 * n2)[:, None], m), np.clip(r + .25 * m, 0, 1), h + m * .0006 * n2
 
+# ---- alutsista besar (kit-alut-*): pola mengikuti ukuran texel, supaya kapal 300 m pun tidak berbintik seperti semen
+def _petak(a, b, j, l, geser=.5):
+    """petak pelat bersusun: jarak ke sambungan + angka acak tiap pelat"""
+    br = np.floor(b / l); u = a / j + geser * (br % 2); kl = np.floor(u); e = np.minimum(np.abs((u % 1) - np.round(u % 1)) * j, np.abs((b / l % 1) - np.round(b / l % 1)) * l); return e, _nilai[_h(kl.astype(np.int32), br.astype(np.int32), 0 * br.astype(np.int32), 311)]
+def p_kulit_terbang(k):   # kulit pesawat: garis panel tipis, baris keling, kusam mengikuti arah angin
+    j = max(1.0, 75 * k.tx) * k.o.get('jarak', 1); t = max(.006, .8 * k.tx); d = k.mx - k.mn; w, r, m, h = p_cat(k); a, b = datar(k); l = j * .8
+    if d[1] > 2.2 * max(d[0], d[2]) and min(d[0], d[2]) > .3 * max(d[0], d[2]):   # badan dan nasel: gelang melintang + garis memanjang keliling badan
+        c = (k.mx + k.mn) / 2; kl = math.pi * (d[0] + d[2]) / 2; n = max(6, round(kl / l)); a = k.P[:, 1]; l = kl / n; b = np.arctan2((k.P[:, 2] - c[2]) / max(d[2], .01), (k.P[:, 0] - c[0]) / max(d[0], .01)) / (2 * math.pi) * kl
+    e, ac = _petak(a, b, j, l, 0); g = 1 - halus(e, t * .45, t * 1.1); w = w * (.98 + .04 * ac)[:, None]; w = campur(w, w * .60, g * .36)
+    if k.tx < .014: pk = (1 - halus(np.abs(e - max(.045, 3 * k.tx)), t * .3, t * .8)) * halus(np.cos((a + b) * 2 * math.pi / max(.07, 5 * k.tx)), .35, .8); w = campur(w, w * .80, pk * .35)
+    ar = fbm(np.stack([k.P[:, 0] * 3 / k.uk, k.P[:, 1] * .35 / k.uk, k.P[:, 2] * 3 / k.uk], 1), 3, 313); w = w * (.93 + .14 * ar)[:, None]; return np.clip(w, 0, 1), np.clip(r + .10 * (ar - .5), .1, 1), m, h - g * .10 * t
+def p_kulit_kapal(k):   # pelat lambung dan bangunan kapal: sambungan las, lelehan karat tipis di dinding, geladak lebih kusam
+    w, r, m, h = p_cat(k); a, b = datar(k); l = max(2.4, 22 * k.tx); j = l * 3.2; t = max(.02, 1.0 * k.tx); e, ac = _petak(a, b, j, l); g = 1 - halus(e, t * .45, t * 1.1); w = w * (.985 + .03 * ac)[:, None]; w = campur(w, w * .74, g * .26); tegak = halus(1 - np.abs(k.N[:, 2]), .35, .7); q = k.P / max(1, 26 * k.tx)
+    ll = fbm(np.stack([q[:, 0] * 2.6, q[:, 1] * 2.6, q[:, 2] * .16], 1), 3, 315); kr = halus(ll, .60, .80) * tegak * k.o.get('leleh', .5); w = campur(w, campur(w, hexa('#6e4630') + 0 * w, .55), kr * .5); nd = fbm(q * .5, 4, 317); w = w * (.94 + .12 * nd)[:, None]; w = campur(w, w * .90, (1 - tegak) * halus(nd, .45, .7) * .6)
+    return np.clip(w, 0, 1), np.clip(r + .12 * kr + .08 * (1 - tegak), .1, 1), m * (1 - kr), h - g * .05 * t
+def p_kulit_kayu(k):   # lambung dan geladak kayu: papan panjang bersusun, dempul gelap di sela
+    a, b, c = sumbu(k); u, v = datar(k); ln = np.where(np.abs(k.N[:, 2]) > .7, k.P[:, 0], k.P[:, 2]); l = max(.22, 4.5 * k.tx); j = l * 26; e, ac = _petak(k.P[:, 1], ln, j, l, .37); t = max(.008, .8 * k.tx); g = 1 - halus(e, t * .4, t * 1.1); s = max(1, 60 * k.tx)
+    ser = derau(np.stack([k.P[:, 1] * 1.1 / s + ac * 9, ln * 26 / s, c * 26 / s], 1), 321); nd = fbm(k.P * .9 / s, 4, 323); w = k.w * (.80 + .34 * ac)[:, None] * (.80 + .34 * ser)[:, None] * (.86 + .28 * nd)[:, None]; w = campur(w, w * .42, g * .75); w, tt = usang(k, w, .3, None, .55)
+    return np.clip(w, 0, 1), np.clip(.78 + .1 * nd, 0, 1), 0 * nd, -g * .12 * t
+
 POLA = {n[2:]: f for n, f in globals().items() if n.startswith('p_')}
-BAHAN = dict(oak='kayu', wood='kayu', oak2='kayu', iron='logam', chrome='logam', zinc='logam', steel='logam', brass='kuning', paint='cat', olive='cat', green='cat', black='cat', trim='cat', leather='kulit', paper='kertas', canvas='kain', felt='kain', velvet='beludru', rope='tali', rubber='karet', planks='papan', stone='batu', brick='bata', plaster='plester', concrete='beton', soil='tanah', sack='karung', tiles='genteng', batu_muda='batu', kain_panji='kain', tepi_panji='kain', rust='karat', grass='rumput')
+BAHAN = dict(oak='kayu', wood='kayu', oak2='kayu', iron='logam', chrome='logam', zinc='logam', steel='logam', brass='kuning', paint='cat', olive='cat', green='cat', black='cat', trim='cat', leather='kulit', paper='kertas', canvas='kain', felt='kain', velvet='beludru', rope='tali', rubber='karet', planks='papan', stone='batu', brick='bata', plaster='plester', concrete='beton', soil='tanah', sack='karung', darkwood='kayu', cloth='kain', metal='logam', ground='tanah', plastic='polimer', tiles='genteng', batu_muda='batu', kain_panji='kain', tepi_panji='kain', rust='karat', grass='rumput')
 # mode besar: opsi bawaan per bahan, lalu per nama bagian (benda yang bahannya 'paint' tapi aslinya kain, kayu, atau tulisan)
 _LOGAM = {'dasar': 'logam', 'aus': .22}
 LOGAMAN = ('paint', 'olive', 'green', 'iron', 'black', 'rubber', 'chrome', 'brass', 'rust')
@@ -370,6 +392,22 @@ def gaya_senjata(k, nm, amunisi):
     if s < .16: return CAT if amunisi and k.r >= .5 and k.m < .2 else {**BAJA, 'bersih': .7, 'logam': .75} if ada('bilah|^mata') else BAJA
     return {'pola': 'polimer', 'gelap': .9} if not amunisi and ada('gagang|popor|pelindung|pipi|pegangan') else CAT
 
+# stok alutsista besar: keluarga dibaca dari nama kit di baris pertama .forma
+KELUARGA = dict(tank='darat', roda='darat', rudal='darat', artileri='darat', baling='udara', besar='udara', jet='udara', heli='udara', drone='udara', laut='laut')
+def gaya_alut(k, nm, kel, isi):
+    """→ (opsi pola, banyak debu jalan)"""
+    b = k.bahan; d = k.mx - k.mn; luas = float(np.sort(d)[-1] * np.sort(d)[-2]); cat = b in ('paint', 'olive', 'green') or b.startswith(('cat_', 'krem')); kayu = k.w[0] > k.w[2] * 1.35 and k.w[0] > k.w[1] * 1.12 and k.r > .6
+    if isi: return ({'belang': .4} if cat else {}), .08 if kel != 'laut' else 0
+    if kel == 'udara':
+        if b == 'rubber': return {}, .16
+        if cat: return ({'pola': 'kulit_terbang', 'belang': .30, 'aus': .10} if luas > .35 and not re.search('bilah|ban|kursi|jok|lantai', nm) else {'belang': .35, 'aus': .12}), 0
+        return ({'karat': 0} if b == 'iron' else {'belang': .4} if b == 'black' else {}), 0
+    if kel == 'laut':
+        if b in ('wood', 'darkwood', 'oak', 'planks') and luas > 2: return {'pola': 'kulit_kayu'}, 0
+        if cat: return ({'pola': 'kulit_kayu'} if kayu and luas > 2 and re.search('lambung|geladak|dek|lantai|benteng|dinding', nm) else {'pola': 'kulit_kapal', 'belang': .30, 'aus': .10} if luas > 2 else {'belang': .35, 'aus': .12}), 0
+        return ({'belang': .4} if b == 'black' else {'karat': .06} if b == 'iron' else {}), 0
+    return ({'belang': .7, 'aus': .2} if cat else {}), .5
+
 UTUH = ('glass', 'skyglass', 'clearglass', 'water')   # kaca & lampu tidak dilukis: bahan aslinya dipertahankan
 
 # ---------------------------------------------------------------- panggang
@@ -387,14 +425,14 @@ def garap(kunci):
     if b'"images"' in open(glb, 'rb').read(4_000_000): raise SystemExit(f'{kunci}: sudah bertekstur; kompilasi ulang dulu dengan tools/forma-build.mjs')
     bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; bpy.ops.import_scene.gltf(filepath=glb)
     obs = [o for o in sc.objects if o.type == 'MESH']; tg = O.get('halus', 38)
-    BS = bool(O.get('besar') or os.environ.get('BESAR') or re.search(r'kit-\w+-perang\.mjs', open(src).readline())); isi = kunci.endswith(('-dalam', '-isi'))
+    AL = re.search(r'kit-alut-(' + '|'.join(KELUARGA) + ')', open(src).readline()); AL = KELUARGA[AL[1]] if AL else None; BS = bool(AL or O.get('besar') or os.environ.get('BESAR') or re.search(r'kit-\w+-perang\.mjs', open(src).readline())); isi = kunci.endswith(('-dalam', '-isi')) or kunci.startswith('ruang-kapal-')
     semua, kembar, wakil = obs, {}, set()
     if BS:   # bentuk kembar yang kecil atau dari logam (sepatu rantai, roda, baut, peluru, duri kawat) berbagi satu lukisan: lebih tajam dan berkasnya jauh lebih kecil
-        grup = {}
+        grup = {}; pjg = float(np.ptp(np.array([o.matrix_world.translation for o in obs]), 0).max()) if AL and not isi else 0   # benda sepanjang apa: batas 'kecil' ikut membesar
         for o in obs: grup.setdefault(o.data.name, []).append(o)
         for g in (g for g in grup.values() if len(g) > 1):
             besar, rantai = max(max(o.dimensions) for o in g), re.search(r'rantai[lr]_\d', g[0].name)
-            if rantai or besar < .16 or (g[0].data.materials[0].name.split('.')[0] in LOGAMAN and len(g) >= 4 and besar < 1.3):
+            if rantai or besar < max(.16, .008 * pjg) or (g[0].data.materials[0].name.split('.')[0] in LOGAMAN and len(g) >= 4 and besar < max(1.3, .035 * pjg)):
                 w = min(g, key=lambda o: o.matrix_world.translation.z) if rantai else g[len(g) // 2]; kembar.update({o: w for o in g if o != w})
         obs = [o for o in obs if o not in kembar]; wakil = set(kembar.values())
     if BS:   # ratusan bagian: dibersihkan sekali jalan
@@ -422,12 +460,16 @@ def garap(kunci):
     jam('uv')
     if BS and not (os.environ.get('PX') or O.get('px')):   # ukuran lembar menurut luas permukaan: sasaran 2 mm per texel (isi ruang 3,5 mm)
         L = sum(sum(p.area for p in o.data.polygons) * float(np.prod(np.abs(o.matrix_world.to_scale()))) ** (2 / 3) for o in lukis); t1 = math.sqrt(L / .55) / (.0035 if isi else .002); px = 1024 if t1 < 1150 else 1536 if t1 < 1700 else 2048
+        if AL: px = 1536 if AL == 'laut' and not isi and (mx - mn).max() > 60 or isi and t1 > 1700 else 1024
     # --- UV satu lembar untuk semua bagian
     bpy.ops.object.select_all(action='DESELECT')
     for o in lukis: o.select_set(True); [o.data.uv_layers.remove(l) for l in list(o.data.uv_layers)]; o.data.uv_layers.new(name='UVMap')
     bpy.context.view_layer.objects.active = lukis[0]; bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT')
     bpy.ops.uv.smart_project(angle_limit=math.radians(62), island_margin=.003, area_weight=.2, correct_aspect=True, scale_to_bounds=False)
-    bpy.ops.uv.select_all(action='SELECT'); bpy.ops.uv.average_islands_scale(); bpy.ops.uv.pack_islands(rotate=True, margin=(2 if BS else 4 if SJ else 3) / px, margin_method='FRACTION' if BS or SJ else 'SCALED', shape_method='CONCAVE' if len(lukis) < 60 or BS else 'AABB'); bpy.ops.object.mode_set(mode='OBJECT')
+    bpy.ops.uv.select_all(action='SELECT'); bpy.ops.uv.average_islands_scale(); mg = (2 if BS else 4 if SJ else 3) / px; cara = 'FRACTION' if BS or SJ else 'SCALED'
+    if AL:   # sekali susun, jauh lebih cepat daripada FRACTION: jarak antarpulau dihitung dari luas UV
+        bpy.ops.object.mode_set(mode='OBJECT'); mg = 2 / px * math.sqrt(sum(map(_luas_uv, lukis)) / .55); cara = 'ADD'; bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.select_all(action='SELECT')
+    bpy.ops.uv.pack_islands(rotate=True, margin=mg, margin_method=cara, shape_method='CONCAVE' if len(lukis) < 60 or BS else 'AABB'); bpy.ops.object.mode_set(mode='OBJECT')
     jam('gabung')
     # --- salinan gabungan untuk dipanggang
     sal = []
@@ -444,7 +486,7 @@ def garap(kunci):
     lk(geo.outputs['Position'], em.inputs[0]); bakar('pos', sampel=1)
     lk(geo.outputs['Normal'], em.inputs[0]); bakar('nor', sampel=1)
     at = N('Attribute'); at.attribute_name = 'bagian'; lk(at.outputs['Fac'], em.inputs[0]); bakar('id', sampel=1)
-    a1, a2, bv, vm, cb = N('AmbientOcclusion'), N('AmbientOcclusion'), N('Bevel'), N('VectorMath'), N('CombineXYZ'); a1.samples = a2.samples = 4; ua = min(uk, 1.6) if BS else uk; a1.inputs['Distance'].default_value = ua * .35; a2.inputs['Distance'].default_value = ua * .035
+    a1, a2, bv, vm, cb = N('AmbientOcclusion'), N('AmbientOcclusion'), N('Bevel'), N('VectorMath'), N('CombineXYZ'); a1.samples = a2.samples = 4; ua = (max(min(uk, 1.6), .02 * float((mx - mn).max())) if AL and not isi else min(uk, 1.6)) if BS else uk; a1.inputs['Distance'].default_value = ua * .35; a2.inputs['Distance'].default_value = ua * .035
     rb = O.get('tumpul', .0045) * ua; bv.inputs['Radius'].default_value = rb; bv.samples = 4; vm.operation = 'DOT_PRODUCT'; lk(bv.outputs[0], vm.inputs[0]); lk(geo.outputs['Normal'], vm.inputs[1]); lk(a1.outputs['AO'], cb.inputs[0]); lk(a2.outputs['AO'], cb.inputs[1]); lk(vm.outputs['Value'], cb.inputs[2]); lk(cb.outputs[0], em.inputs[0]); bakar('ao', sampel=int(os.environ.get('SAMPEL', 4 if BS else 12)))
     df = N('BsdfDiffuse'); bv2 = N('Bevel'); bv2.samples = 4; bv2.inputs['Radius'].default_value = rb * .6; lk(bv2.outputs[0], df.inputs['Normal']); lk(df.outputs[0], out.inputs[0]); bakar('nt', 'NORMAL', 4 if BS else 8)
     bpy.data.objects.remove(G)
@@ -452,6 +494,7 @@ def garap(kunci):
     # --- lukis
     ID = np.rint(H['id'][..., 0]).astype(int); ada = ID > 0; W = np.zeros((px, px, 3), F32); R = np.full((px, px), .8, F32); L = np.zeros((px, px), F32); T = np.zeros((px, px), F32)
     ao = _rata(H['ao'][..., 0], ID, 2); dk = _rata(H['ao'][..., 1], ID, 1); te = _rata(np.clip(1 - H['ao'][..., 2], 0, 1), ID, 1)
+    if AL: ao, dk = .28 + .72 * ao, .22 + .78 * dk   # panel yang menempel rapat di badan jangan jadi hitam
     q = (np.roll(ID, 1, 1) == ID) & ada; tx0 = max(1e-6, float(np.median(np.linalg.norm(H['pos'][..., :3] - np.roll(H['pos'][..., :3], 1, 1), axis=-1)[q])))   # ukuran satu texel (m)
     fl = np.argsort(ID, axis=None, kind='stable'); bt = np.searchsorted(ID.ravel()[fl], np.arange(1, len(lukis) + 2)); Wf, Rf, Lf, Tf = W.reshape(-1, 3), R.reshape(-1), L.reshape(-1), T.reshape(-1); Pf, Nf = H['pos'].reshape(-1, 4), H['nor'].reshape(-1, 4); aof, dkf, tef = ao.reshape(-1), dk.reshape(-1), te.reshape(-1)
     for i, o in enumerate(lukis):
@@ -463,10 +506,12 @@ def garap(kunci):
         k.Pw, k.Nw, k.acak, k.bs = k.P, k.N, 0., BS
         if BS:   # aset adegan: pola dalam ukuran nyata, sumbu bagian sendiri, tiap keping beda
             lo, ro, sk = o.matrix_world.decompose(); RR = np.array(ro.to_matrix(), F32); k.P = (k.Pw - np.array(lo, F32)) @ RR; k.N = k.Nw @ RR; e = np.abs(np.array(sk, F32)); k.mn, k.mx = k.mn * e, k.mx * e; k.acak = float(_nilai[(i * 37 + 5) & 4095]); k.uk = min(uk, O.get('pola_uk', 1.3))
-            k.o = {**BAWAAN.get(k.bahan, {}), **next((v for q, v in BAGIAN if re.search(q, nm)), {}), **k.o}
+            if AL: k.uk = max(k.uk, 170 * k.tx)
+            ga, debu = gaya_alut(k, nm, AL, isi) if AL else ({}, .3 if isi else .8)
+            k.o = {**BAWAAN.get(k.bahan, _LOGAM if k.bahan.startswith(('cat_', 'krem')) else {}), **ga} if AL and 'pola' in ga else {**BAWAAN.get(k.bahan, {}), **ga, **next((v for q, v in BAGIAN if re.search(q, nm)), {}), **k.o}
         if SJ: k.o = {**gaya_senjata(k, nm, SJ[1] == 'amunisi'), **k.o}
-        w, r, l, t = POLA[k.o.get('pola') or BAHAN.get(k.bahan, 'polos')](k)
-        if BS and k.bahan in ('paint', 'olive', 'green', 'iron', 'black', 'rubber', 'canvas', 'planks', 'chrome'): w, r, t = lumpur(k, w, r, t, mn[2], O.get('lumpur', .3 if isi else .8) * (.3 if o in wakil and 'rantai' not in nm else 1))
+        w, r, l, t = POLA[k.o.get('pola') or BAHAN.get(k.bahan, 'cat' if k.bahan.startswith(('cat_', 'krem')) else 'polos')](k)
+        if BS and k.bahan in ('paint', 'olive', 'green', 'iron', 'black', 'rubber', 'canvas', 'planks', 'chrome'): w, r, t = lumpur(k, w, r, t, mn[2], O.get('lumpur', debu) * (.3 if o in wakil and 'rantai' not in nm else 1))
         w = w * (.60 + .40 * k.ao)[:, None] * (.97 + .05 * k.N[:, 2])[:, None]; Wf[m] = np.clip(w, 0, 1); Rf[m] = r; Lf[m] = l; Tf[m] = t
     nml = _normal(T, H['pos'][..., :3], ID, H['nt'][..., :3], O.get('timbul', 1)); W, R, L, AO, nml = [_lebar(x, ada) for x in (W, R, L, ao, nml)]
     g8 = lambda a: (np.clip(a, 0, 1) * 255 + .5).astype(np.uint8)[::-1]; orm = np.stack([AO, R, L], -1)
@@ -482,7 +527,10 @@ def garap(kunci):
     for o, w in kembar.items(): o.data = w.data
     for o in semua: o.hide_render = False
     bpy.ops.export_scene.gltf(filepath=keluar, export_format='GLB', export_image_format='AUTO', export_yup=True, export_apply=True, export_extras=False, export_animations=False, export_skins=False, export_morph=False)
-    _oklusi(keluar); tri = sum(len(p.vertices) - 2 for o in semua for p in o.data.polygons); print(f'✔ {kunci}  {os.path.getsize(keluar) / 1024:.0f} KB  {tri} segitiga  {px}px  isi UV {ada.mean() * 100:.0f}%', flush=True)
+    _oklusi(keluar, bool(AL)); tri = sum(len(p.vertices) - 2 for o in semua for p in o.data.polygons); print(f'✔ {kunci}  {os.path.getsize(keluar) / 1024:.0f} KB  {tri} segitiga  {px}px  isi UV {ada.mean() * 100:.0f}%', flush=True)
+def _luas_uv(o):
+    me = o.data; n = len(me.loops); u = np.empty(n * 2, F32); me.uv_layers.active.data.foreach_get('uv', u); u = u.reshape(-1, 2); me.calc_loop_triangles(); t = np.empty(len(me.loop_triangles) * 3, np.int32); me.loop_triangles.foreach_get('loops', t); q = u[t].reshape(-1, 3, 2); a, b = q[:, 1] - q[:, 0], q[:, 2] - q[:, 0]
+    return float(np.abs(a[:, 0] * b[:, 1] - a[:, 1] * b[:, 0]).sum() / 2)
 dasar = lambda n: re.sub(r'\.\d{3}$', '', n)
 def _rata(a, ID, n):
     for _ in range(n):   # haluskan bintik sampel, hanya antar-texel bagian yang sama
@@ -501,10 +549,10 @@ def _lebar(a, ada, n=10):   # lebarkan warna keluar pulau UV supaya tidak ada ga
         for d in ((0, 1), (0, -1), (1, 0), (-1, 0)): s = np.roll(q, d, (0, 1)) & ~q; a[s] = np.roll(a, d, (0, 1))[s]; q |= s
     if a.ndim == 3 or True: a[~q] = np.median(a[ada], axis=0)
     return a
-def _oklusi(f):   # sambungkan saluran merah ORM sebagai oklusi (pengekspor tidak menulisnya) + jadikan gambar JPEG tanpa peras warna (4:4:4): sambungan UV tidak ketahuan dan peta normal tidak rusak
+def _oklusi(f, hemat=False):   # sambungkan saluran merah ORM sebagai oklusi (pengekspor tidak menulisnya) + jadikan gambar JPEG tanpa peras warna (4:4:4): sambungan UV tidak ketahuan dan peta normal tidak rusak
     b = open(f, 'rb').read(); n = struct.unpack('<I', b[12:16])[0]; j = json.loads(b[20:20 + n]); B = b[28 + n:]; mutu = int(os.environ.get('MUTU', 84)); V = j['bufferViews']; ganti = {}
     for im in j.get('images', []):
-        v = V[im['bufferView']]; o = v.get('byteOffset', 0); q = io.BytesIO(); Image.open(io.BytesIO(B[o:o + v['byteLength']])).convert('RGB').save(q, 'JPEG', quality=mutu, subsampling=0, optimize=True); ganti[im['bufferView']] = q.getvalue(); im['mimeType'] = 'image/jpeg'
+        v = V[im['bufferView']]; o = v.get('byteOffset', 0); q = io.BytesIO(); g = Image.open(io.BytesIO(B[o:o + v['byteLength']])).convert('RGB'); nn = im.get('name', ''); g = g.resize((g.width // 2, g.height // 2), Image.BOX) if hemat and nn.endswith('orm') else g; g.save(q, 'JPEG', quality=mutu - (9 if hemat and nn.endswith(('orm', 'normal')) else 0), subsampling=0, optimize=True); ganti[im['bufferView']] = q.getvalue(); im['mimeType'] = 'image/jpeg'
     isi = b''
     for i, v in enumerate(V):
         o = v.get('byteOffset', 0); d = ganti.get(i) or B[o:o + v['byteLength']]; v['byteOffset'], v['byteLength'] = len(isi), len(d); isi += d + b'\0' * (-len(d) % 4)

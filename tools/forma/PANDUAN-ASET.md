@@ -129,6 +129,12 @@ bagian tidak lulus kelas ini, sebagus apa pun bentuknya.
   - Abu-abu mengilap = baja, abu-abu kusam = plastik (digelapkan supaya beda dari baja), cokelat di gagang/popor = kayu, sangat kusam = kain.
   - Badan bom, rudal, dan torpedo = cat pabrik rapi di atas logam; bilah = baja bersih; lubang dan celah tetap hitam polos.
   - Kalau tebakannya salah untuk satu bagian, tulis polanya di baris `# lukis:` generatornya. Jangan ubah aturan umumnya.
+- **Kendaraan, kapal, dan pesawat alutsista** (hasil `kit-alut-*` selain senjata dan amunisi) otomatis memakai `gaya_alut`,
+  dipilih dari nama kit: darat, udara, atau laut.
+  - Darat = cat lapangan aus + debu jalan. Udara = kulit pelat dengan garis panel tipis dan paku keling, tanpa lumpur.
+    Laut = pelat las, sedikit luntur karat, geladak lebih kusam; kapal kayu = papan lambung dan geladak.
+  - Lembar 1024 px; 1536 px untuk kapal lebih dari 60 m dan interior besar. Peta ORM-nya setengah ukuran supaya berkas tidak membengkak.
+  - **Kapal: tanam tekstur SEBELUM `kit-alut-laut.mjs --rapatkan`.** Langkah itu membuang nama bagian, padahal polanya dipilih dari nama.
 - Gambar di dalam GLB disimpan sebagai JPEG 4:4:4 (warna tidak diperas). Jangan diganti ke JPEG biasa: sambungan lembar tekstur jadi
   kelihatan sebagai garis dan bintik dari dekat. Aset yang ditanam sebelum 25 Des 2026 (stok perang, `genggam-*`) masih memakai cara lama.
 - Banyak aset sekaligus: jalankan beberapa proses bersamaan dengan `INTI=1`, satu kunci per proses (sekitar 1–3 menit per aset).
