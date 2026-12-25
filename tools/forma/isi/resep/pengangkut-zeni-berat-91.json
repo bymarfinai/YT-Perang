@@ -1,0 +1,42 @@
+{
+ "dasar": "rantai",
+ "pejal": ["^(kotak_tempur|lambung)(_b?\\d+)*$"],
+ "buang": ["palka.*_(dasar|cekungan)"],
+ "lubang": [
+  {"dari":"badan","x":0.45,"z":1.62,"r":0.308,"y0":1.096,"y1":1.616,"n":24},
+  {"dari":"badan","x":0.42,"z":0,"r":0.296,"y0":2.016,"y1":2.536,"n":24}
+ ],
+ "rangka": [
+  {"j":"sekat","id":"sekat","dari":"^(kotak_tempur|lambung)(_b?\\d+)*$","z":-0.959,"xy":[0,1.465],"warna":"#b5ad93","tebal":0.04,"celah":0.035,"rusuk":4}
+ ],
+ "isi": [
+  {"k":"transmisi-tank","id":"transmisi","p":[0,0.628,-2.848],"s":0.85,"ulur":{"0":2.212}},
+  {"k":"mesin-lurus6","id":"mesin","p":[-0.058,0.544,-1.643],"s":0.95},
+  {"k":"kursi-awak","id":"sopir","p":[0.447,0.543,1.482],"s":0.92},
+  {"k":"kemudi-tank","id":"sopir","p":[0.447,0.539,1.907],"s":0.85},
+  {"k":"kursi-awak","id":"kursiawak","p":[[-0.453,0.543,0.718],[0.447,0.543,0.518]],"s":0.92},
+  {"k":"tangki-bbm","id":"tangkil","p":[-1,1.226,-0.923],"s":1.034,"ulur":{"0":0.483,"2":1.257}},
+  {"k":"tangki-bbm","id":"tangkir","p":[1,1.226,-0.923],"s":1.034,"ulur":{"0":0.483,"2":1.257}},
+  {"k":"radiator","id":"radiatorl","p":[-0.528,0.905,-3.365],"s":0.72},
+  {"k":"radiator","id":"radiatorr","p":[0.528,0.905,-3.365],"s":0.72},
+  {"k":"aki","id":"aki","p":[[-0.223,0.544,1.904],[-0.553,0.544,1.904]],"s":0.95},
+  {"k":"radio","id":"radio","p":[[-1.089,1.225,1.527,-1.571]],"s":0.9},
+  {"k":"kotak-elektronik","id":"elektronik","p":[[1.27,1.224,0.589],[-1.27,1.224,0.589]],"s":0.95},
+  {"k":"pemadam","id":"pemadam","p":[0.829,0.544,0.323],"s":0.95},
+  {"k":"pipa-kabel","id":"pipar","p":[0.98,1.251,1.061],"ulur":{"2":2.679}}
+ ],
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":1.28,"atas":"lambungatas","bawah":"lambungbawah"}
+ ],
+ "belah": {"x":-0.86},
+ "item": [
+  {"id":"garu","urai":[0,0.15,1.9],"urut":0},
+  {"id":"mgb","urai":[0,3.7,0],"urut":0,"belah":"l"},
+  {"id":"palkakom","pakai":"palka","urai":[0,3.4,0],"urut":0},
+  {"id":"palkas","pakai":"palka","urai":[0,3.4,0],"urut":0},
+  {"id":"raknya","urai":[0,3.7,0],"urut":0},
+  {"id":"rws","urai":[0,3.7,0],"urut":0,"belah":"l"},
+  {"id":"transmisi","urai":[0,1,-1.7]},
+  {"id":"mesin","pakai":"mesin6"}
+ ]
+}

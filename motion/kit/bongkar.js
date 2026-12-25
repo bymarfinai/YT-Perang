@@ -157,8 +157,23 @@ function bkSusun1(B, o = {}) { const inti = B.filter(b => b.inti), sisa = B.filt
     for (const r of K) { const n = r.isi.length, g = n > 1 ? Math.min(jarak * 6, (lebar - r.w) / (n - 1) + jarak) : 0, w = r.isi.reduce((t, b) => t + pj(b), 0) + g * (n - 1); let a = a0 - w / 2; for (const b of r.isi.sort((p, q) => urut(p) - urut(q))) { const t = a + pj(b) / 2; H[b.id] = samping ? [d + r.d / 2, a0 * 2 - t] : [t, d + r.d / 2]; a += pj(b) + g; } d += r.d + jarak * 1.4; } }
   return H; }
 
+/* ---------- dasar keluarga: aturan yang sama untuk semua anggota ditulis sekali di sini, resepnya cukup menyebut dasar: 'rantai' ---------- */
+/** rantai = tank dan kendaraan berantai: pengelompokan roda/rantai/rok, arah lepas, dan urutan tiap bagian. Isi resep selalu menang atas dasar. */
+const BK_DASAR = {rantai() { const item = [], b = [], I = (id, urai, urut, x) => item.push({id, urai, urut, ...x});
+  for (const [s, d] of [[-1, 'l'], [1, 'r']]) { const kiri = s < 0 ? {belah: 'l'} : {};
+    b.push({id: 'rantai' + d, pola: '^(rantai|sirip_rantai)|^r_gandengan_rantai', sisi: d}, {id: 'roda' + d, pola: '^(r_([zg]|gandeng)?w\\d|rol|lengan|bogi|daun|per_|per[lr]|pegas|balok_ikat|roda_kecil)', sisi: d}, {id: 'rok' + d, pola: '^(r_bukaa_)?(rok|spatbor|braket_rok|tirai_(rantai|karet)|blok_rok|baut_rok|ubin_rok|bata_rok)', sisi: d});
+    I('rok' + d, [s * 1.5, .1, 0], 0, {pakai: 'rok', lajur: d + 3}); I('rantai' + d, [s * 1.05, 0, 0], 1, {pakai: 'rantai', lajur: d + 2}); I('roda' + d, [s * .62, 0, 0], 2, {pakai: 'roda', lajur: d + 1});
+    I('kipas' + d, [s * .15, 2.35, -.9], 2); I('radiator' + d, [s * .4, 2.2, -.7], 2); I('tangki' + d, [s * .75, 1.5, 0], 2, kiri); I('pipa' + d, [s * .55, 1.15, 0], 4, {tidur: [0, Math.PI / 2, 0], ...kiri}); I('kursi' + d, [s * .2, s > 0 ? 1.5 : 1.25, -.4], 3, kiri); }
+  b.push({id: 'geladak', pola: '^(r_bukaa_)?(kisi\\d?_(bilah|bingkai|dasar)|kisi_(a|b|atap|mesin|kap|kipas)_|tutup_mesin|engsel_mesin|kipas_)'});
+  I('lambungbawah', undefined, 0, {inti: true}); I('lambungatas', [0, 3, 0], 0); I('geladak', [0, 3.55, -.3], 0); I('menara', [0, 4.6, 0], 0); I('menarabawah', [0, 4.1, 0], 0); I('menaraatas', [0, 6, 0], 0);
+  I('transmisi', [0, 1, -1.7], 3); I('mesin', [0, 1.6, -.45], 3); I('poros', [0, .8, 0], 4, {tidur: [0, Math.PI / 2, 0]}); I('torsi', undefined, undefined, {ikut: 'lambungbawah', belah: true}); I('sekat', [0, 1.45, .3], 3); I('sopir', [.35, 1.35, .9], 4); I('aki', [0, 1, 1.35], 4); I('korsel', [0, 1.2, 0], 2); I('keranjang', [0, 3.55, 0], 1);
+  I('pangkal', [0, 4.95, .35], 2); I('pangkalkecil', [0, 4, .6], 2); I('awakkecil', [0, 1.5, .3], 3); I('kursiawak', [0, 1.6, 0], 3); I('teropong', [.45, 5.05, 0], 3); I('rakmenara', [.15, 5, -.5], 3); I('radio', [-.2, 2.1, -.4], 3); I('pemadam', [.3, 1.3, .2], 4); I('amunisi', [-.4, 1.5, .2], 4); I('elektronik', [.3, 1.8, 0], 4); I('layar', [0, 1.7, 1.2], 4); I('radiatorr', [0, 1.9, -.9], 2); I('peti', [-.4, 1.4, .3], 4); I('winci', [0, 1.8, .2], 3);
+  return {dalam: '#8f8c78', tebal: .055, bagian: b, item, belah: {tebal: .055}, susun: {jarak: .3, banding: 1}}; }};
+/** gabungkan resep dengan dasar keluarganya (resep tanpa `dasar` dipakai apa adanya) */
+function bkResep(r) { if (!r.dasar) return r; const d = BK_DASAR[r.dasar](), M = new Map(d.item.map(q => [q.id, q])); (r.item || []).forEach(q => M.set(q.id, {...(M.get(q.id) || {}), ...q})); return {...d, ...r, bagian: [...d.bagian, ...(r.bagian || [])], item: [...M.values()], belah: {...d.belah, ...r.belah}, susun: {...d.susun, ...r.susun}}; }
+
 /* ============ AKTOR ============ */
-function bongkarAktor(kunci, resep, o = {}) { const asal = GLB[kunci]; if (!asal) { console.warn('GLB belum ada: ' + kunci); return null; }
+function bongkarAktor(kunci, resep, o = {}) { resep = bkResep(resep); const asal = GLB[kunci]; if (!asal) { console.warn('GLB belum ada: ' + kunci); return null; }
   const NM = (id, u = {}) => { const n = u.nama ? [u.nama, u.info] : KAMUS[u.pakai || id] || KAMUS[id.replace(/[lr]$/, '')] || [id, '']; return {nama: n[0], info: n[1] || ''}; }, KAMUS = o.kamus || {}, grup = new THREE.Group(); grup.name = 'bongkar-' + kunci; const DLM = resep.dalam || '#c9c4ae', TB = resep.tebal ?? .05;
   // 1. tiap simpul GLB didandani sendiri-sendiri oleh forma.js (bahan, halus, uv persis sama), lalu dikelompokkan menurut aturan resep
   const akar = asal.scene.clone(true), simpul = [], bb = new THREE.Box3(), pt = V3(); akar.updateMatrixWorld(true); akar.traverse(m => { if (m.isMesh) simpul.push(m); });

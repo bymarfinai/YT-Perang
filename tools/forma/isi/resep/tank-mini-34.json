@@ -1,0 +1,49 @@
+{
+ "dasar": "rantai",
+ "pejal": ["^(kotak_atas|lambung)(_b?\\d+)*$","^(r_menara_cangkang)(_b?\\d+)*$"],
+ "buang": ["palka.*_(dasar|cekungan)"],
+ "lubang": [
+  {"dari":"badan","x":0.17,"z":0.02,"r":0.36,"y0":1.015,"y1":1.175},
+  {"dari":"menara","x":0.17,"z":0.02,"r":0.36,"y0":1.095,"y1":1.2},
+  {"dari":"menara","x":0.17,"z":-0.04,"r":0.297,"y0":1.036,"y1":1.556,"n":24}
+ ],
+ "rangka": [
+  {"j":"sekat","id":"sekat","dari":"^(kotak_atas|lambung)(_b?\\d+)*$","z":-0.39,"xy":[0,0.75],"warna":"#b5ad93","tebal":0.04,"celah":0.035,"rusuk":4}
+ ],
+ "isi": [
+  {"k":"transmisi-depan","id":"transmisi","p":[[0,0.358,0.476,3.142]],"s":0.662,"ulur":{"0":1.631}},
+  {"k":"mesin-lurus6","id":"mesin","p":[[0.031,0.384,-0.95,3.142]],"s":0.511},
+  {"k":"poros","id":"poros","p":[0,0.446,-0.137],"s":0.62,"ulur":{"2":1.319}},
+  {"k":"kursi-bulat","id":"sopir","p":[-0.33,0.384,0.095],"s":0.813},
+  {"k":"tuas-kemudi","id":"sopir","p":[-0.33,0.384,1.125],"s":0.664},
+  {"k":"kursi-bulat","id":"awak","p":[0.21,0.384,-0.066],"s":0.94},
+  {"k":"periskop-dalam","id":"teropong","p":[-0.114,0.633,-0.24],"s":0.748},
+  {"k":"tangki-bbm","id":"tangkil","p":[-0.39,0.386,-0.95],"s":0.862,"ulur":{"0":0.394,"2":0.812}},
+  {"k":"tangki-bbm","id":"tangkir","p":[0.39,0.386,-0.95],"s":0.862,"ulur":{"0":0.394,"2":0.812}},
+  {"k":"radiator","id":"radiator","p":[[0.031,0.384,-1.379,6.283]],"s":0.664},
+  {"k":"kotak-amunisi","id":"amunisi","p":[0.364,0.384,1.24],"s":0.95},
+  {"k":"kotak-amunisi","id":"amunisi","p":[[0.084,0.384,1.18],[-0.396,0.384,-0.241,1.571]],"s":0.742},
+  {"k":"aki","id":"aki","p":[[0.024,0.464,1.543,1.571]],"s":0.95},
+  {"k":"aki","id":"aki","p":[-0.371,0.464,1.465],"s":0.893},
+  {"k":"radio","id":"radio","p":[[0.492,0.825,-0.046,1.571]],"s":0.795},
+  {"k":"pemadam","id":"pemadam","p":[0.469,0.384,0.163],"s":0.95},
+  {"k":"peti","id":"peti","p":[-0.42,0.784,-0.242],"s":0.584}
+ ],
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":0.87,"atas":"lambungatas","bawah":"lambungbawah"}
+ ],
+ "belah": {"x":-0.16},
+ "item": [
+  {"id":"rodal","pakai":"rodadepan"},
+  {"id":"rodar","pakai":"rodadepan"},
+  {"id":"laras","pakai":"laras","urai":[0,4.4,1.7],"urut":0,"belah":false},
+  {"id":"palkak","pakai":"palka","urai":[0,6.6,0],"urut":0},
+  {"id":"pintul","urai":[-1.5,0.4,0],"urut":0,"belah":"l"},
+  {"id":"transmisi","urai":[0,1,1.7]},
+  {"id":"mesin","pakai":"mesinbensin6"},
+  {"id":"sopir","urai":[-0.35,1.35,0.9],"pakai":"sopirtuas"},
+  {"id":"awak","urai":[0,2.2,0],"pakai":"awakpasangan"},
+  {"id":"tangkil","pakai":"tangkibbm"},
+  {"id":"tangkir","pakai":"tangkibbm"}
+ ]
+}

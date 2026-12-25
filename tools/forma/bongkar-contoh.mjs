@@ -1,20 +1,22 @@
 // Halaman contoh "bongkar": aset alutsista yang punya resep isi (tools/forma/isi/resep/*.json) bisa diurai, dibelah samping, dan dipasang lagi di browser.
-// Pakai: node tools/forma/isi/buat.mjs && node tools/forma/bongkar-contoh.mjs [--kunci a,b] [--out dist/bongkar] [--tanpa-foto 1]
+// Pakai: node tools/forma/isi/buat.mjs && node tools/forma/bongkar-contoh.mjs [--pilihan contoh|tank|semua] [--kunci a,b] [--out dist/bongkar] [--tanpa-foto 1]
+//   pilihan: contoh = 5 contoh pertama (bawaan), tank = 12 tank paling beragam (PILIHAN di isi/daftar-tank.mjs), semua = contoh + tank. --kunci menerima aset mana pun yang sudah punya resep.
 //   → folder berisi index.html + berkas pendukung (tanpa CDN) dan foto.json; potret pemeriksaan t = 0/.35/.7/1 dan belah ada di dist/bongkar-cek/, bersama laporan tumpang tindih saat terurai.
 import fs from 'node:fs';
 import path from 'node:path';
 import http from 'node:http';
 import { gzipSync } from 'node:zlib';
 import { createRequire } from 'node:module';
-import { DAFTAR } from './isi/daftar.mjs';
+import { DAFTAR, semuaBaris } from './isi/daftar.mjs';
+import { PILIHAN } from './isi/daftar-tank.mjs';
 const bicara = [console.log, console.warn]; console.log = console.warn = () => {}; const { STOK } = await import('./stok-alutsista.mjs'); [console.log, console.warn] = bicara;
 
 const ROOT = path.resolve(import.meta.dirname, '../..'), opsi = (n, d) => { const i = process.argv.indexOf('--' + n); return i > 0 ? process.argv[i + 1] : d; };
-const OUT = path.resolve(ROOT, opsi('out', 'dist/bongkar')), CEK = OUT + '-cek', RESEP = path.join(import.meta.dirname, 'isi/resep'), HANYA = opsi('kunci', null)?.split(',');
-const daftar = DAFTAR.map(d => d[0]).filter(k => !HANYA || HANYA.includes(k)), JENIS = { isiTank: 'Tank', isiPanser: 'Panser', isiJet: 'Pesawat jet', isiHeli: 'Helikopter', isiSelam: 'Kapal selam' };
+const OUT = path.resolve(ROOT, opsi('out', 'dist/bongkar')), CEK = OUT + '-cek', RESEP = path.join(import.meta.dirname, 'isi/resep'), HANYA = opsi('kunci', null)?.split(','), PIL = opsi('pilihan', 'contoh');
+const BARIS = semuaBaris(STOK), daftar = HANYA ? HANYA.filter(k => BARIS.some(d => d[0] === k)) : [...(PIL === 'tank' ? [] : DAFTAR.map(d => d[0])), ...(PIL === 'contoh' ? [] : PILIHAN)], JENIS = { isiTank: 'Tank', isiPanser: 'Panser', isiJet: 'Pesawat jet', isiHeli: 'Helikopter', isiSelam: 'Kapal selam' };
 for (const d of [OUT, CEK]) fs.mkdirSync(d, { recursive: true });
 const glb = k => path.join(ROOT, 'assets/forma', k + '.glb'), pampat = (k, ke) => { const b = gzipSync(fs.readFileSync(glb(k)), { level: 9 }); fs.writeFileSync(path.join(OUT, ke), b); return b.length; };
-const contoh = daftar.map(k => { const s = STOK.find(q => q.kunci === k), resep = JSON.parse(fs.readFileSync(path.join(RESEP, k + '.json'))); return { kunci: k, nama: s.nama, jenis: JENIS[DAFTAR.find(d => d[0] === k)[1].name] || s.kelompok, acuan: s.acuan, halus: s.halus, kotor: s.kotor, resep }; });
+const contoh = daftar.map(k => { const s = STOK.find(q => q.kunci === k), resep = JSON.parse(fs.readFileSync(path.join(RESEP, k + '.json'))); return { kunci: k, nama: s.nama, jenis: JENIS[BARIS.find(d => d[0] === k)[1].name] || s.kelompok, acuan: s.acuan, halus: s.halus, kotor: s.kotor, resep }; });
 // pustaka komponen dipakai bersama: satu berkas untuk semua contoh
 const pakai = [...new Set(contoh.flatMap(c => c.resep.isi.map(q => 'isi-' + q.k)))].sort(), potong = []; let awal = 0; const letak = {}; for (const k of pakai) { const b = gzipSync(fs.readFileSync(glb(k)), { level: 9 }); letak[k] = [awal, b.length]; awal += b.length; potong.push(b); } fs.writeFileSync(path.join(OUT, 'isi.bin'), Buffer.concat(potong));
 for (const f of fs.readdirSync(OUT)) if (/^aset-.*\.bin$/.test(f)) fs.rmSync(path.join(OUT, f)); for (const c of contoh) pampat(c.kunci, `aset-${c.kunci}.bin`);

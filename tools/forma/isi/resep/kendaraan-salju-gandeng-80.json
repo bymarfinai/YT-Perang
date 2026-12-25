@@ -1,0 +1,24 @@
+{
+ "dasar": "rantai",
+ "pejal": ["^(depan_bak|gandeng_bak|kabin_depan|kabin_gandeng)(_b?\\d+)*$"],
+ "isi": [
+  {"k":"transmisi-tank","id":"transmisi","p":[[0,0.688,3.042,3.142]],"s":0.38,"ulur":{"0":0.947}},
+  {"k":"mesin-lurus6","id":"mesin","p":[[0.474,0.704,2.946,1.571]],"s":0.385},
+  {"k":"radiator","id":"radiator","p":[[0.474,0.704,3.141,3.142]],"s":0.487},
+  {"k":"aki","id":"aki","p":[[-0.383,0.704,2.954],[-0.693,0.704,2.954]],"s":0.95},
+  {"k":"pemadam","id":"pemadam","p":[0.752,0.704,2.817],"s":0.742}
+ ],
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":1.598,"atas":"lambungatas","bawah":"lambungbawah"}
+ ],
+ "belah": {"x":-0.12},
+ "item": [
+  {"id":"rodal","pakai":"rodadepan"},
+  {"id":"rodar","pakai":"rodadepan"},
+  {"id":"pintub","urai":[0,0.15,-1.7],"urut":0},
+  {"id":"pintul","urai":[-1.5,0.4,0],"urut":0,"belah":"l"},
+  {"id":"pintur","urai":[1.5,0.4,0],"urut":0},
+  {"id":"transmisi","urai":[0,1,1.7]},
+  {"id":"mesin","pakai":"mesin6","urai":[0.3,1.6,1.1]}
+ ]
+}
