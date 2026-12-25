@@ -1,0 +1,18 @@
+{
+ "_": "Awak Old 666 dari stok 'penerbang' (engine/orang-tripo.js). Tokoh bernama hanya dari belakang atau jauh. klip: [gerak galeri, mulai, akhir, ekspresi, fps rekaman (bawaan 20)].",
+ "raut": ["neutral", "worried", "takut", "shock", "stern", "tegang"],
+ "klip": {
+  "jongkok": ["tripo:shoot", 2.2, 6, "tegang"],
+  "diam": ["tripo:idle", 0, 5, "tegang", 8],
+  "duduk": ["tripo:sit", 1.9, 6.9, "tegang", 8],
+  "kena": ["tripo:hit_to_body_01", 0, 0, "shock"],
+  "lemah": ["tripo:hurt", 1, 6.5, "tegang", 10],
+  "toleh": ["tripo:look_around", 0, 7, "worried", 8]
+ },
+ "orang": {
+  "p": {"resep": "penerbang", "klip": ["duduk", "diam"]},
+  "k": {"resep": "penerbang", "ubah": {"warnaTopi": "#4a3524", "baju": "#5d4a33", "rambut": "#2a1e18"}, "klip": ["duduk", "diam"]},
+  "b": {"resep": "penerbang", "ubah": {"warnaTopi": "#7a5232", "baju": "#7d5a38"}, "klip": ["jongkok", "duduk"]},
+  "g": {"resep": "penerbang", "ubah": {"warnaTopi": "#553822", "baju": "#4f5236", "kulit": "#e2ad85"}, "klip": ["diam", "toleh"]}
+ }
+}

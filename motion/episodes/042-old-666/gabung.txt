@@ -1,0 +1,3 @@
+twenty two => 22
+nineteen forty three => 1943
+a hundred and eighty seven => 187
