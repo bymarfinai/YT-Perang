@@ -1,0 +1,6 @@
+# Kit alutsista YT-Perang — "granat-tongkat-tiongkok-67" (dibuat oleh tools/forma/kit-alut-senjata-7.mjs; edit generatornya, bukan file ini)
+tutup = revolve([(0,0),(0.017,0),(0.018,0.003),(0.018,0.014),(0.0155,0.017),(0,0.017)],segs=24) | move(0,0,0) | move(0,0,0) | mat("paint", color=(0.6392,0.6588,0.6745), roughness=0.38, metallic=0.45)
+gagang = revolve([(0,0.015),(0.015,0.015),(0.0165,0.03),(0.014,0.07),(0.0145,0.104),(0.0165,0.118),(0,0.118)],segs=24) | move(0,0,0) | move(0,0,0) | mat("oak", color=(0.6471,0.3961,0.1843), roughness=0.55, metallic=0)
+kerah = revolve([(0,0.112),(0.0185,0.112),(0.0195,0.115),(0.0195,0.124),(0.017,0.127),(0,0.127)],segs=24) | move(0,0,0) | move(0,0,0) | mat("paint", color=(0.6392,0.6588,0.6745), roughness=0.38, metallic=0.45)
+kepala = revolve([(0,0.124),(0.018,0.124),(0.023,0.13),(0.024,0.138),(0.024,0.19),(0.0215,0.199),(0.013,0.204),(0,0.204)],segs=24) | move(0,0,0) | move(0,0,0) | mat("paint", color=(0.298,0.3216,0.2784), roughness=0.6, metallic=0.25)
+alur = inst(torus(.0236,.0011,segs=24) | mat("paint", color=(0.298,0.3216,0.2784), roughness=0.6, metallic=0.25), at=[(0,0,0.142),(0,0,0.154),(0,0,0.166),(0,0,0.178),(0,0,0.189)], name="alur")
