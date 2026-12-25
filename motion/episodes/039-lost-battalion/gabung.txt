@@ -1,0 +1,3 @@
+nineteen eighteen => 1918
+five hundred and fifty => 550
+a hundred and ninety => 190

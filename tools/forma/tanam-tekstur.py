@@ -244,6 +244,25 @@ def p_helai(k):   # helai bulu unggas; opsi poros = titik tangkai [[x,y,z]…]; 
     s, th, d = _jalur(k.P, k.o['poros']); pj = s.max(); sisi = np.sign(np.sin(th) + 1e-6) if k.o.get('dua') else np.sign(k.P[:, 1] - np.interp(k.P[:, 2], [p[2] for p in k.o['poros']], [p[1] for p in k.o['poros']]))
     a = (s - d * 1.15) / pj * 46; f = np.abs((a % 1) - .5) * 2; n = derau(np.stack([a * 1.0, d * 60, sisi], 1), 131); big = derau(np.stack([a * .11, d * 6, sisi * 3], 1), 133); w = k.w * (.80 + .24 * halus(1 - f, 0, .8))[:, None] * (.88 + .2 * n)[:, None]
     uj = hexa(k.o.get('ujung', '#8d97a6')); w = campur(w, uj * (.7 + .5 * n)[:, None], halus(d / max(d.max(), 1e-6) + big * .35, .62, 1.05) * .55 + halus(s / pj, .72, 1) * .3); w, _ = usang(k, w, .25, None, .4); return w, .85 + 0 * n, 0 * n, (1 - f) * .0004
+def p_unggas(k):   # bulu badan unggas bertumpuk seperti genteng; opsi arah ('+y' = ujung bulu ke +y), baris, lebar, zona [[sumbu, dari, ke, warna]…], pita [[posisi, setengah lebar]…] + warnapita, kilau (leher berkilap hijau-ungu)
+    ar = k.o.get('arah', '+y'); i = 'xyz'.index(ar[1]); tanda = -1. if ar[0] == '-' else 1.; a = k.P[:, i] * tanda; j, l = [q for q in range(3) if q != i]; c = (k.mx + k.mn) / 2
+    if ar[1] == 'z': c = c.copy(); c[1] = np.interp(k.P[:, 2], *k.o['tengah']) if 'tengah' in k.o else c[1]
+    d = k.mx - k.mn; datarkah = d[2] < .3 * max(d[0], d[1]) or min(d) < .3 * sorted(d)[1]   # sayap: menyamping di bidangnya; badan: keliling
+    s = np.linalg.norm(k.P[:, [j, l]] - c[[j, l]], axis=1); lb = k.o.get('lebar', .008); br = k.o.get('baris', .008)
+    if datarkah: m = j if d[j] > d[l] else l; u = k.P[:, m] / lb
+    else: rr = max(float(np.median(s)), 1e-4); n0 = max(8, round(2 * math.pi * rr / lb)); u = np.arctan2(k.P[:, l] - c[l], k.P[:, j] - c[j]) / (2 * math.pi) * n0
+    v = a / br + .5 * (derau(k.P / (br * 3.2), 401) - .5) + .7 * (derau(k.P / (br * 1.15), 415) - .5); u = u + .30 * (derau(k.P / (lb * 3.5), 403) - .5)
+    h = np.zeros(len(a), F32); uj = h.copy(); idn = h.copy(); tk = h.copy(); isi = np.zeros(len(a), bool)
+    for q in (1, 0, -1):   # bulu yang pangkalnya lebih depan menutupi yang di belakangnya: baris terdepan yang masih menjangkau titik ini menang
+        b = np.floor(v) - q; kl = np.floor(u + .5 * (b % 2)); x = (u + .5 * (b % 2)) - kl - .5; y = (v - b) / 1.9; ac = _nilai[_h(kl.astype(np.int32), b.astype(np.int32), 0 * b.astype(np.int32), 405)]
+        dl = (np.abs(x) < .72 * np.sqrt(np.clip(1 - np.clip((y - .42) / .58, 0, 1) ** 2, 0, 1))) & (y >= 0) & (y < 1) & ~isi
+        h[dl] = (1 - y[dl]) * .3 + .7 * y[dl] * (1 - (x[dl] * 1.3) ** 2); uj[dl] = np.maximum(y[dl], np.abs(x[dl]) * 1.25); idn[dl] = ac[dl]; tk[dl] = np.abs(x[dl]); isi |= dl
+    sr = derau(np.stack([u * 9, v * 2.2 + tk * 9, idn * 9], 1), 407); nd = fbm(k.P * (9 / k.uk), 4, 409); w = np.repeat(k.w[:1], len(a), 0) if k.w.ndim > 1 else np.repeat(k.w[None], len(a), 0)
+    for sb, z0, z1, wr in k.o.get('zona', []): t = np.clip((k.P[:, 'xyz'.index(sb)] + (nd - .5) * abs(z1 - z0) * .9 - z0) / (z1 - z0), 0, 1); w = campur(w, hexa(wr) + 0 * w, t * t * (3 - 2 * t))
+    for ps, st in k.o.get('pita', []): t = 1 - halus(np.abs(a - ps * tanda + (nd - .5) * .006 + (idn - .5) * .004), st * .8, st * 1.25); w = campur(w, hexa(k.o.get('warnapita', '#23262c')) + 0 * w, t * .94)
+    if k.o.get('kilau'): f = derau(np.stack([u * .5, v * .5, idn * 3], 1), 411); w = campur(w, w * np.array([1.25, .86, 1.28], F32), halus(f, .55, .8) * .55)
+    w = w * (.86 + .22 * idn)[:, None] * (.92 + .16 * sr)[:, None] * (.92 + .16 * nd)[:, None]; w = campur(w, w * 1.16 + .02, halus(uj, .62, .90) * (1 - halus(uj, .93, 1)) * .6); w = campur(w, w * .66, halus(uj, .88, 1.0) * .55); w = campur(w, w * .74, (1 - halus(h, .0, .22)) * .5)
+    w, _ = usang(k, w, .12, None, .45); return np.clip(w, 0, 1), np.clip(k.r - (.12 * idn if k.o.get('kilau') else 0) + .06 * (sr - .5), .2, 1), 0 * nd, h * .00055
 def p_pamor(k):   # bilah keris: baja gelap berlapis nikel (garis pamor mengikuti panjang bilah)
     a, b, c = sumbu(k); u = k.uk; g = fbm(np.stack([a * 9 / u, b * 26 / u, c * 26 / u], 1), 4, 141); x = b / u * 40 + g * 6.5 + np.sin(a / u * 24) * .6; f = np.abs((x % 1) - .5) * 2; ln = halus(f, .50, .92) * halus(fbm(np.stack([a * 16 / u, b * 9 / u, c * 9 / u], 1), 3, 143), .30, .55)
     w = campur(k.w * (.7 + .5 * g)[:, None], hexa('#b9b6aa') + 0 * k.P, ln * .62); w, t = usang(k, w, .8, np.array([.86, .85, .80], F32), .5); return w, .48 - .16 * ln, .55 + .2 * ln, ln * .0002

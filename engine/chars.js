@@ -389,6 +389,10 @@
       celFill(g, p, c1, c2, [cx - .7 * w, top - 30, cx + .7 * w, top + .5 * h]); p(); outline(g, 7);
       g.strokeStyle = 'rgba(27,21,25,.55)'; g.lineWidth = 4;[-.28, 0, .28].forEach(o => { g.beginPath(); g.moveTo(cx + o * w, top - 18); g.lineTo(cx + o * w * .9, top + .17 * h); g.stroke(); });
     }
+    else if (L.hat === 'brodie') {                                   // helm baja 1916–1918: mangkuk ceper, pinggiran lebar
+      const p = () => { g.beginPath(); g.moveTo(cx - .52 * w, top + 8); g.quadraticCurveTo(cx - .4 * w, top - 52, cx + 4, top - 54); g.quadraticCurveTo(cx + .44 * w, top - 52, cx + .56 * w, top + 8); g.quadraticCurveTo(cx + .9 * w, top + 20, cx + .98 * w, top + 34); g.quadraticCurveTo(cx + 4, top + 12, cx - .92 * w, top + 34); g.quadraticCurveTo(cx - .84 * w, top + 20, cx - .52 * w, top + 8); g.closePath(); };
+      celFill(g, p, c1, c2, [cx - .95 * w, top - 56, cx + w, top + 36]); p(); outline(g, 7);
+    }
     else if (L.hat === 'm1') {
       const p = () => { g.beginPath(); g.moveTo(cx - .66 * w, top + .3 * h); g.quadraticCurveTo(cx - .66 * w, top - 34, cx + 4, top - 36); g.quadraticCurveTo(cx + .7 * w, top - 34, cx + .68 * w, top + .3 * h);
         g.quadraticCurveTo(cx + 4, top + .2 * h, cx - .66 * w, top + .3 * h); g.closePath(); };

@@ -1,6 +1,6 @@
 # Daftar Episode
 
-Target: **360 episode** · dibuat: **38** · idea: 0 · script: 0 · voiced: 0 · built: 15 · ready: 23 · rendered: 0 · posted: 0 · ditahan: 2
+Target: **360 episode** · dibuat: **39** · idea: 0 · script: 0 · voiced: 0 · built: 15 · ready: 23 · rendered: 0 · posted: 0 · ditahan: 2
 
 Status: `idea` → `script` → `voiced` → `built` → `ready` → `rendered` → `posted`
 
@@ -44,6 +44,7 @@ Status: `idea` → `script` → `voiced` → `built` → `ready` → `rendered` 
 | 036 | `036-pesawat-colditz` | Pesawat Colditz: Kabur Lewat Atap Penjara | built · VO menyusul |  |  |
 | 037 | `037-operasi-woyla` | Operasi Woyla: Tiga Menit di Bangkok | built · VO menyusul |  |  |
 | 038 | `038-dead-hand` | Dead Hand: Sistem Kiamat yang Dirahasiakan | built · VO menyusul |  |  |
+| 039 | `039-lost-battalion` | The Lost Battalion: Shelled by Their Own Side | draft · VO menyusul |  |  |
 
 ## Episode uji (800–999)
 

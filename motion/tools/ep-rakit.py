@@ -33,5 +33,9 @@ if vo.exists() and not (K / 'assets/audio/vo.mp3').exists(): shutil.copy(vo, K /
 glb = YTP / 'motion/episodes' / EP / 'glb.txt'
 if glb.exists() and (not (K / 'glb-data.js').exists() or glb.stat().st_mtime > (K / 'glb-data.js').stat().st_mtime):
     subprocess.run(['python3', str(YTP / 'motion/tools/glb-data.py'), str(K), str(glb)], check=True)
+if (YTP / 'motion/episodes' / EP / 'tentara.json').exists():   # tentara stok (kit tentara.js): paketnya dipanggang sekali, dibuat ulang kalau resepnya berubah
+    td = K / 'tentara-data.js'; rs = YTP / 'motion/episodes' / EP / 'tentara.json'
+    if not td.exists() or rs.stat().st_mtime > td.stat().st_mtime: subprocess.run(['node', str(YTP / 'tools/tripo/panggang-tokoh.cjs'), EP], check=True, cwd=YTP, env={**__import__('os').environ, 'NODE_PATH': subprocess.run(['npm', 'root', '-g'], capture_output=True, text=True).stdout.strip()})
+    h = (K / 'scene.html').read_text(encoding='utf-8'); (K / 'scene.html').write_text(h.replace('<script src="chars.js"></script>', '<script src="tentara-data.js"></script>\n<script src="chars.js"></script>', 1), encoding='utf-8')
 subprocess.run(['python3', str(MF / 'scripts/mf.py'), 'rakit', str(K)], check=True)
 print('scene.html', out.count('\n'), 'baris (sebelum kit)')

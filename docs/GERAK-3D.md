@@ -76,10 +76,10 @@ const R = GL.rig(THREE, M, { tinggi: V.tinggi }); V.pasang(R, peta);            
 - **Pemain bola**: data 549 pemain aktif dan jersey timnas/klub ada di folder terpisah `bola/` (sementara, nanti pindah ke repo sendiri); mesinnya (jersey, celana pendek, kaus kaki, nomor, rambut modern) ikut di `orang-tripo.js`, `ragam-tripo.js`, `muka-tripo.js`. Lihat `bola/README.md`.
 
 ## Pasukan perang (tentara sebanyak yang dibutuhkan)
-Status: **belum disetujui user**, jangan dipasang ke episode.
+Status: **belum disetujui user**. Baru dipakai di draf 039 atas permintaan user; jangan dipasang ke episode lain.
 
 - `engine/pasukan-perang.js`, dimuat **paling akhir** (sesudah `barang-tangan.js`).
-- 26 pasukan dari zaman kerajaan sampai modern. Seragam sama, orangnya diracik otomatis: muka, kulit, rambut, badan, dan tugas.
+- 28 pasukan dari zaman kerajaan sampai modern (dua terakhir: `amerika18`, `jerman18` untuk episode 039). Seragam sama, orangnya diracik otomatis: muka, kulit, rambut, badan, dan tugas.
   ```js
   YTPasukanPerang.rekrut('amerika44', 40);        // 40 id: 'amerika44-1' … 'amerika44-40'
   YTOrangTripo.barisan('laskar45', 24, { kolom: 6 }); // merekrut sendiri kalau kurang

@@ -1,0 +1,32 @@
+{
+  "no": 39,
+  "slug": "039-lost-battalion",
+  "title": "The Lost Battalion: Shelled by Their Own Side",
+  "status": "draft",
+  "lang": "en",
+  "voice": null,
+  "duration": null,
+  "sources": [
+    "https://prologue.blogs.archives.gov/2017/07/21/the-lost-battalion-of-world-war-i/",
+    "https://www.army.mil/article/211911",
+    "https://si.edu/es/object/cher-ami:nmah_425415",
+    "https://en.wikipedia.org/wiki/Cher_Ami"
+  ],
+  "caption": "Shelled by their own side. One pigeon left. #history",
+  "hashtags": [
+    "#ww1",
+    "#lostbattalion",
+    "#history",
+    "#battlefield",
+    "#shorts"
+  ],
+  "vo_pending": true,
+  "note": "Jalur B saja (motion/), tanpa story.js. VO menyusul: voice.mp3 = hening, words.json = timing ESTIMASI dari narasi.txt.",
+  "fix": {},
+  "proper": [
+    "france",
+    "american",
+    "whittlesey",
+    "germans"
+  ]
+}

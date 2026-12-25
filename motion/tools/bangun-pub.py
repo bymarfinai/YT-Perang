@@ -6,7 +6,10 @@ import base64, re, sys, pathlib
 D, OUT = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2]); EXTRA = sys.argv[3] if len(sys.argv) > 3 else ''
 h = (D / 'index.html').read_text()
 inl = lambda n: '<script>' + (D / n).read_text().replace('</script', '<\\/script') + '</script>'
-for n in ['three.min.js', 'gsap.min.js', 'GLTFLoader.js', 'glb-data.js', 'chars.js', 'chars3d.js']:
+BESAR = {n for n in ['glb-data.js', 'tentara-data.js'] if (D / n).exists() and (D / n).stat().st_size > 12e6}   # berkas > 12 MB ditaruh di samping HTML (batas halaman artefak 16 MB): terbitkan semuanya bersama
+for n in BESAR: (OUT.parent / n).write_bytes((D / n).read_bytes()); print('di samping HTML:', n)
+for n in ['three.min.js', 'gsap.min.js', 'GLTFLoader.js', 'glb-data.js', 'tentara-data.js', 'chars.js', 'chars3d.js']:
+    if n in BESAR: continue
     h = h.replace(f'<script src="{n}"></script>', inl(n) if (D / n).exists() else '', 1)
 srcs = sorted(set(re.findall(r"src: '(assets/audio/[^']+\.mp3)'", h)))
 au = {f'a{i}': base64.b64encode((D / s).read_bytes()).decode() for i, s in enumerate(srcs)}

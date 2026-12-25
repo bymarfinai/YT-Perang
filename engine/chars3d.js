@@ -327,6 +327,10 @@
       P(C.head, new THREE.SphereGeometry(66, 18, 10), h1, 0, hy + 4, -6, 3).scale.y = .55; P(C.head, new THREE.SphereGeometry(12, 10, 8), '#e3bf55', 0, hy - 22, 98, 2);
     } else if (L.hat === 'm1') {
       P(C.head, new THREE.SphereGeometry(100, 24, 14, 0, Math.PI * 2, 0, Math.PI / 2), h1, 0, -62, 0, 4).scale.y = .8; P(C.head, new THREE.TorusGeometry(100, 6, 8, 32).rotateX(Math.PI / 2), h2, 0, -62, 0, 2);
+    } else if (L.hat === 'brodie') {                                  // helm baja 1916–1918: mangkuk ceper + pinggiran lebar melengkung turun, tali dagu
+      const pr = [[0, 58], [26, 56], [50, 49], [70, 36], [84, 18], [93, 0], [104, -8], [124, -14], [141, -19], [143, -23], [139, -25], [122, -20], [100, -14], [88, -8]].map(([r, y]) => new THREE.Vector2(r, y));
+      const hl = P(C.head, new THREE.LatheGeometry(pr, 40), h1, 0, hy - 20, 0, 4); hl.rotation.x = .05; hl.scale.set(1, 1, 1.06); hl.material = hl.material.clone(); hl.material.side = THREE.DoubleSide;
+      [-1, 1].forEach(k => { const st = new THREE.Mesh(new THREE.CylinderGeometry(3.4, 3.4, 92, 6), mat('#4a3526')); st.position.set(k * 86, hy - 82, 26); st.rotation.z = k * .12; C.head.add(st); meshes.push(st); });
     } else if (L.hat) {                                               // topi lain: gambar 2D-nya dipasang menghadap depan
       const cv = document.createElement('canvas'); cv.width = 400; cv.height = 220; const g = cv.getContext('2d'); g.translate(-(CX - 200), -(TOP - 120));
       YC.drawChar(g, L, { part: 'head', sub: ['hat'] }); const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace;

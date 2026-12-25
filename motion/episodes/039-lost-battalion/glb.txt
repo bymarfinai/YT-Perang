@@ -1,0 +1,12 @@
+merpati-pos @1024
+merpati-pos-terbang @1024
+keranjang-merpati @1024
+rumah-merpati @1024
+tangan-tulis
+tangan-pegang
+pohon-hangus @1024
+tunggul-pecah @1024
+meriam-lapangan-97 @1024
+peluru-meriam-tumpuk
+senapan-tripo @1024
+barang-peti

@@ -1,0 +1,41 @@
+{
+  "_": "Tentara stok (engine/pasukan-perang.js) yang dipanggang untuk episode ini: node tools/tripo/panggang-tokoh.cjs 039-lost-battalion. klip: [gerak galeri, mulai, akhir, ekspresi, fps rekaman (bawaan 20)]; raut = ekspresi yang selalu ikut.",
+  "raut": ["neutral", "worried", "takut", "shock", "stern", "sad", "sakit", "tegang"],
+  "klip": {
+    "runduk": ["⚔merunduk-siaga", 0, 2.75, "tegang"],
+    "ngeri": ["tripo:scared_01", 0, 3.3, "shock"],
+    "takut": ["tripo:afraid", 0, 2.6, "takut"],
+    "kaget": ["tripo:frightened", 0, 3.3, "shock"],
+    "sakit": ["tripo:hurt", 1, 6.5, "sakit", 8],
+    "duduk": ["tripo:sit", 1.9, 6.9, "worried", 8],
+    "murung": ["tripo:sit", 1.9, 6.9, "sad", 8],
+    "bidik": ["⚔merunduk-bidik", 0, 2.75, "stern"],
+    "tegak": ["⚔berdiri-bidik", 0, 3, "stern"],
+    "tembak": ["⚔mengendap-bidik", 0, 0, "stern"],
+    "jongkok": ["tripo:shoot", 2.2, 6, "stern"],
+    "diam": ["tripo:idle", 0, 5, "worried", 8],
+    "toleh": ["tripo:look_around", 0, 7, "worried", 8],
+    "angkat": ["tripo:lift_heavy", 0, 4.5, "tegang"],
+    "lepas": ["tripo:cheer", 0, 3.5, "tegang"],
+    "lesu": ["tripo:depressed", 0, 0, "sad"],
+    "jalan": ["⚔tripo-jalan-sandang", 0, 0, "worried"],
+    "patroli": ["⚔tripo-patroli", 0, 0, "stern"],
+    "pincang": ["⚔pincang-siaga", 0, 0, "sakit"],
+    "bendera": ["tripo:walk", 0, 0, "worried"]
+  },
+  "orang": {
+    "a1": {"resep": "amerika18-2", "klip": ["runduk", "ngeri", "duduk", "jalan", "bidik"]},
+    "a2": {"resep": "amerika18-3", "klip": ["runduk", "takut", "duduk", "lesu", "bidik"]},
+    "a3": {"resep": "amerika18-4", "klip": ["runduk", "lepas", "kaget", "jalan", "tegak"]},
+    "a4": {"resep": "amerika18-5", "klip": ["takut", "murung", "pincang", "bidik"]},
+    "a5": {"resep": "amerika18-7", "klip": ["runduk", "duduk", "lesu", "jongkok"]},
+    "a6": {"resep": "amerika18-6", "klip": ["duduk", "lesu"]},
+    "a7": {"resep": "amerika18-8", "klip": ["diam", "toleh", "angkat", "jalan"]},
+    "a8": {"resep": "amerika18-9", "klip": ["diam", "toleh", "angkat", "lesu"]},
+    "a9": {"resep": "amerika18-10", "klip": ["diam", "toleh", "takut", "pincang"]},
+    "u1": {"resep": "amerika18-11", "ubah": {"topi": "", "ransel": false}, "bawa": "bendera-polos", "klip": ["bendera"]},
+    "j1": {"resep": "jerman18-1", "klip": ["tembak", "tegak", "patroli"]},
+    "j2": {"resep": "jerman18-2", "klip": ["tembak", "bidik", "patroli"]},
+    "j3": {"resep": "jerman18-3", "klip": ["jongkok", "tegak", "patroli"]}
+  }
+}
