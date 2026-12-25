@@ -1,0 +1,30 @@
+{
+  "no": 41,
+  "slug": "041-tanker-ohio",
+  "title": "The Tanker That Would Not Sink",
+  "status": "draft",
+  "lang": "en",
+  "voice": "belum direkam; rencana Vincent - Cinematic Documentary (qFd2mgmhi6tfhHlbdHsN)",
+  "duration": null,
+  "vo_pending": true,
+  "sources": [
+    "https://en.wikipedia.org/wiki/SS_Ohio",
+    "https://en.wikipedia.org/wiki/Operation_Pedestal",
+    "https://www.rmg.co.uk/collections/objects/rmgc-object-13081"
+  ],
+  "caption": "Two wrecked planes on deck. Ten thousand tons of fuel below. #history",
+  "hashtags": [
+    "#ww2",
+    "#malta",
+    "#history",
+    "#navy",
+    "#shorts"
+  ],
+  "note": "Jalur B saja. words.json = waktu PERKIRAAN 2,73 kata/dtk; voice.mp3 hening. Naskah belum disetujui kata per kata.",
+  "fix": {},
+  "proper": [
+    "ohio",
+    "malta",
+    "junkers"
+  ]
+}

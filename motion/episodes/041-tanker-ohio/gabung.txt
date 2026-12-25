@@ -1,0 +1,3 @@
+nineteen forty two => 1942
+eighty eight => 88
+ten thousand => 10,000

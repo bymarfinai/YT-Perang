@@ -1,0 +1,9 @@
+tanker-ohio-42
+perusak-pengapit-40 @1024
+perusak-penarik-39 @1024
+kapal-tunda-43 @1024
+bangkai-penukik-40 @1024
+bangkai-pengebom-41 @1024
+penukik-sayap-patah-40 @1024
+torpedo-uap-jerman-34
+meriam-otomatis-dek-39 @1024

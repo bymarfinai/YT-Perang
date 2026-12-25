@@ -1,0 +1,19 @@
+{
+  "_": "Awak kapal 041 dari stok (engine/orang-tambahan.js, engine/pasukan-perang.js). klip: [gerak galeri, mulai, akhir, ekspresi, fps rekaman (bawaan 20)].",
+  "raut": ["neutral", "worried", "takut", "shock", "stern", "tegang"],
+  "klip": {
+    "lari": ["tripo:run", 0, 0, "tegang"],
+    "tunduk": ["tripo:scared_01", 0, 3.3, "shock"],
+    "tarik": ["tripo:lift_heavy", 0, 4.5, "tegang"],
+    "diam": ["tripo:idle", 0, 5, "worried", 8],
+    "toleh": ["tripo:look_around", 0, 7, "worried", 8],
+    "sorak": ["tripo:cheer", 0, 3.5, "neutral"],
+    "lambai": ["tripo:wave_goodbye_01", 0, 4, "neutral"]
+  },
+  "orang": {
+    "p1": {"resep": "pelautAsing", "klip": ["tunduk", "tarik", "sorak"]},
+    "p2": {"resep": "pelautAsing-2", "klip": ["lari", "tarik", "diam"]},
+    "p3": {"resep": "pelautAsing-3", "klip": ["tarik", "toleh", "lambai"]},
+    "m1": {"resep": "inggris16-3", "klip": ["toleh", "tunduk", "lari"]}
+  }
+}
