@@ -20,7 +20,7 @@ Kolom Sumber: **ingatan** = angka dan bentuk dari pengetahuan umum, tidak dicek 
 | `truk-timur-98` | SX2190 (Shaanxi) | 2,57 × 8,05 × 3,26 | 2,50 × 7,99 × 3,20 | 196 | ingatan |  |
 | `truk-raksasa-kabin-belah-90` | Wanshan WS2400 | 3,14 × 11,59 × 2,97 | 3,05 × 11,44 × 2,97 | 185 | 7 |  |
 | `motor-sespan-timur-57` | CJ-750 | 1,58 × 2,31 × 0,99 | 1,60 × 2,40 × 1,05 | 104 | ingatan | tinggi 6% di bawah acuan |
-| `mobil-segala-medan-roda-delapan-10` | Lynx CS/VP4 | 1,77 × 3,97 × 1,82 | 1,79 × 3,84 × 1,80 | 121 | 8 | basis data menyebut 6 roda, dibuat 8 roda sesuai daftar tugas; perlu dicocokkan dengan foto |
+| `mobil-segala-medan-roda-delapan-10` | Lynx CS/VP4 | 1,77 × 3,97 × 1,82 | 1,79 × 3,84 × 1,80 | 121 | 8 | **dicek ulang 24 Des 2026: 8 roda benar.** CS/VP4 = varian 8×8; varian 6×6 dan 4×4 adalah anggota lain keluarga Lynx ([Wikipedia](https://en.wikipedia.org/wiki/Lynx_(ATV)), [Army Guide](https://www.army-guide.com/eng/product5723.html)); ukuran Army Guide 1,55 × 3,94 × 1,80 (badan tanpa ban/spatbor lebar). Bentuk tidak diubah |
 
 Truk memakai fungsi sasis bersama, jadi rangka dan rodanya mirip satu sama lain; pembedanya kabin, bak, dan jumlah gandar.
 
