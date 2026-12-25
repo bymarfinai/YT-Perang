@@ -36,7 +36,7 @@ Catatan kapal: hanya bagian yang bergerak (`r_*`) yang punya nama, sisanya tanpa
 
 Tabel dan uji di atas adalah keadaan sebelum ini. Semua aset `kit-alut-senjata*` (149) dan `kit-alut-amunisi*` (72) sudah ditanam tekstur, dari bentuk commit `eb21283`. Total 175 MB, paling berat 1,8 MB. Contoh: `senjata-banding.jpg` (kiri polos, kanan bertekstur), `senjata-mesin.jpg` (di mesin video).
 
-**Berkasnya belum ada di repo mana pun.** Repo ini publik sedangkan user mau menjual asetnya, jadi ditahan sampai user memutuskan; zip-nya dikirim ke user lewat chat. Kalau perlu dibuat ulang: `tanam-tekstur.py <kunci>` dari bentuk asli, sekitar 1 jam untuk semuanya (4 proses).
+Berkasnya di `assets/forma/<kunci>.glb` (branch `claude/optimistic-goodall-dkc4dl`), masuk repo publik atas izin user. Kalau perlu dibuat ulang: `tanam-tekstur.py <kunci>` dari bentuk asli, sekitar 1 jam untuk semuanya (4 proses).
 
 Yang dicek: 221 punya 3 gambar tekstur; nama bagian, ukuran, dan jumlah segitiga cocok dengan aslinya; semuanya dilihat dari 2 sudut; 8 aset dicoba di mesin video tanpa error (`motion/pustaka/uji-alut-senjata.js`). Belum dicoba di tangan tokoh.
 

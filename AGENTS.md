@@ -36,7 +36,7 @@ Kedua jalur memakai sumber yang sama:
   - Bentuknya dibuat di branch `claude/gerak-mocap` (halaman gudang, pasukan, dan alutsista lanjutannya masih di sana); teksturnya ditanam di `claude/optimistic-goodall-dkc4dl` dari bentuk commit `f436a3c`.
   - **Waktu kedua branch digabung:** ambil `.glb` yang bertekstur. Kalau `.forma`-nya sudah berubah lagi, pakai bentuk baru lalu jalankan `tanam-tekstur.py` untuk aset itu.
 - **Cek berkedip** (dua warna menempel di bidang yang sama): `node tools/forma/cek-kedip.mjs <kunci…>`, dijalankan sesudah kompilasi dan **sebelum** tanam tekstur. Di atas 0,5% wajib dibetulkan di generatornya.
-- **Stok alutsista** (1.127 benda, masih ditambah) ada di branch `claude/gerak-mocap`, belum digabung ke sini. Hasil ceknya: `qa/alutsista/CEK-24DES.md` (sebagian berkedip). Yang sudah bertekstur baru 221 senjata dan amunisi (25 Des 2026), tapi `.glb`-nya **belum di-commit**: repo publik dan user mau menjual asetnya, tunggu keputusan user.
+- **Stok alutsista** (1.127 benda, masih ditambah) ada di branch `claude/gerak-mocap`, belum digabung ke sini. Hasil ceknya: `qa/alutsista/CEK-24DES.md` (sebagian berkedip). Yang sudah bertekstur baru 221 senjata dan amunisi (`.glb` + `.forma` ada di branch `claude/optimistic-goodall-dkc4dl`, 25 Des 2026, atas izin user walau repo publik); generatornya `kit-alut-senjata*` dan `kit-alut-amunisi*` masih di `claude/gerak-mocap`. Sembilan di antaranya punya cacat bentuk, lihat catatan ceknya. Waktu branch digabung, ambil `.glb` yang bertekstur.
 - **Gerbang 1 (lembar aset):** setiap aset baru atau revisi wajib dipotret dulu sebelum dipakai di adegan.
   - Alat: `motion/tools/uji-aset.sh`.
   - Hasil render preview per aset: `qa/forma/`.
