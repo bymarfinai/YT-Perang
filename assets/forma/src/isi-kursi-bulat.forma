@@ -1,0 +1,5 @@
+# Pustaka isi alutsista YT-Perang — "isi-kursi-bulat" (dibuat oleh tools/forma/kit-isi*.mjs; edit generatornya, bukan file ini)
+jok = revolve([(0,0.44),(0.17,0.44),(0.19,0.47),(0.19,0.5),(0.16,0.525),(0,0.53)], segs=22) | mat("canvas", color=(0.4863,0.451,0.3451), roughness=0.95, metallic=0)
+tiang = cyl(0.03,0.44,segs=12,axis=z) | move(0,0,0.22) | add(cyl(0.14,0.025,segs=18,axis=z) | move(0,0,0.012)) | add(cyl(0.05,0.14,segs=12,axis=z) | move(0,0,0.3)) | mat("paint", color=(0.2706,0.2863,0.2941), roughness=0.6, metallic=0.25)
+sandar = box(0.32,0.05,0.2) | bevel(sharp,0.02) | move(0,0.24,0.78) | mat("canvas", color=(0.4863,0.451,0.3451), roughness=0.95, metallic=0)
+batang = tube([(0,0.1,0.43),(0,0.22,0.44),(0,0.26,0.55),(0,0.26,0.74)], r=0.014, segs=8) | mat("paint", color=(0.2706,0.2863,0.2941), roughness=0.6, metallic=0.25)

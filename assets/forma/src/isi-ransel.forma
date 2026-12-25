@@ -1,0 +1,6 @@
+# Pustaka isi alutsista YT-Perang — "isi-ransel" (dibuat oleh tools/forma/kit-isi*.mjs; edit generatornya, bukan file ini)
+badan = box(0.36,0.24,0.44) | bevel(sharp,0.06) | move(0,0,0.22) | mat("canvas", color=(0.5529,0.5294,0.3843), roughness=0.95, metallic=0)
+tutup = box(0.38,0.27,0.13) | bevel(sharp,0.045) | move(0,-0.005,0.42) | mat("canvas", color=(0.4196,0.4078,0.298), roughness=0.95, metallic=0)
+saku = box(0.13,0.08,0.18) | bevel(sharp,0.025) | move(-0.09,-0.14,0.16) | add(box(0.13,0.08,0.18) | bevel(sharp,0.025) | move(0.09,-0.14,0.16)) | mat("canvas", color=(0.4196,0.4078,0.298), roughness=0.95, metallic=0)
+sabuk = inst(box(0.022,0.28,0.3) | bevel(sharp,0.004) | move(0,0,0.3) | mat("canvas", color=(0.3686,0.2667,0.1882), roughness=0.85, metallic=0), at=[(-0.1,0,0),(0.1,0,0)], name="sabuk")
+gulung = cyl(0.08,0.4,segs=16,axis=x) | move(0,0.01,0.56) | mat("canvas", color=(0.5451,0.5804,0.6275), roughness=0.95, metallic=0)

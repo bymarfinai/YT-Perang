@@ -1,0 +1,6 @@
+# Pustaka isi alutsista YT-Perang — "isi-kotak-amunisi" (dibuat oleh tools/forma/kit-isi*.mjs; edit generatornya, bukan file ini)
+badan = box(0.3,0.46,0.3) | bevel(sharp,0.012) | move(0,0,0.15) | mat("paint", color=(0.4,0.4235,0.2941), roughness=0.7, metallic=0.1)
+tutup = box(0.32,0.48,0.035) | bevel(sharp,0.008) | move(0,0,0.305) | mat("paint", color=(0.4,0.4235,0.2941), roughness=0.7, metallic=0.1)
+rusuk = inst(box(0.31,0.02,0.26) | move(0,0,0.14) | mat("paint", color=(0.3412,0.3608,0.2471), roughness=0.7, metallic=0.1), at=[(0,-0.14,0),(0,0.14,0)], name="rusuk")
+gagang = tube([(0,-0.1,0.32),(0,-0.09,0.37),(0,0.09,0.37),(0,0.1,0.32)], r=0.012, segs=6) | mat("paint", color=(0.2706,0.2863,0.2941), roughness=0.6, metallic=0.25)
+kunci = inst(box(0.05,0.018,0.09) | move(0,0,0.27) | mat("paint", color=(0.4902,0.5137,0.5216), roughness=0.45, metallic=0.35), at=[(0,-0.24,0),(0,0.24,0)], name="kunci")

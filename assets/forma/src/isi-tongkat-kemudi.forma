@@ -1,0 +1,8 @@
+# Pustaka isi alutsista YT-Perang — "isi-tongkat-kemudi" (dibuat oleh tools/forma/kit-isi*.mjs; edit generatornya, bukan file ini)
+tongkat_batang = tube([(0,0,0),(0,0.01,0.23),(0,0.04,0.46)], r=0.013, segs=8) | move(0,0,0) | mat("iron", color=(0.3333,0.3333,0.3098), roughness=0.55, metallic=0.45)
+tongkat_pegangan = cyl(0.022,0.13,segs=8,axis=z) | move(0,0.04,0.49) | add(cyl(0.012,0.03,segs=8,axis=z) | move(0,0.04,0.56)) | move(0,0,0) | mat("black", color=(0.149,0.1529,0.1647), roughness=0.65, metallic=0.1)
+tongkat_sepatu = box(0.07,0.2,0.03) | bevel(sharp,0.008) | move(0,0,0.014) | add(revolve([(0,0),(0.045,0),(0.03,0.05),(0.016,0.08),(0,0.08)], segs=8) | move(0,0,0.02)) | move(0,0,0) | mat("black", color=(0.149,0.1529,0.1647), roughness=0.65, metallic=0.1)
+pedal_lengan = inst(tube([(0,-0.14,0.01),(0,-0.1,0.1),(0,-0.02,0.17)], r=0.011, segs=6) | mat("iron", color=(0.3333,0.3333,0.3098), roughness=0.55, metallic=0.45), at=[(-0.12,-0.42,0),(0.12,-0.42,0)], name="pedal_lengan")
+pedal_injakan = inst(box(0.085,0.022,0.12) | move(0,0,0) | add(box(0.03,0.016,0.1) | move(0,0.013,0)) | rot(32,0,0) | mat("rubber", color=(0.1686,0.1686,0.1725), roughness=0.9, metallic=0), at=[(-0.12,-0.42,0.18),(0.12,-0.42,0.18)], name="pedal_injakan")
+pedal_poros = cyl(0.014,0.34,segs=8,axis=x) | move(0,-0.14,0.02) | move(0,-0.42,0) | mat("black", color=(0.149,0.1529,0.1647), roughness=0.65, metallic=0.1)
+alas = box(0.3,0.34,0.03) | bevel(sharp,0.008) | move(0,0,0.015) | mat("paint", color=(0.2706,0.2863,0.2941), roughness=0.6, metallic=0.25)

@@ -1,0 +1,6 @@
+# Pustaka isi alutsista YT-Perang — "isi-gearbox-sudut" (dibuat oleh tools/forma/kit-isi*.mjs; edit generatornya, bukan file ini)
+rumah = sphere(1,segs=20) | scale(0.13,0.14,0.13) | move(0,0,0) | mat("paint", color=(0.3922,0.4902,0.5333), roughness=0.5, metallic=0.15)
+masuk = revolve([(0,0),(0.1,0),(0.08,0.1),(0.08,0.14),(0,0.14)], segs=18) | rot(90,0,0) | move(0,-0.08,0) | mat("paint", color=(0.4902,0.5137,0.5216), roughness=0.45, metallic=0.35)
+keluar = revolve([(0,0),(0.1,0),(0.08,0.1),(0.06,0.12),(0.06,0.2),(0,0.2)], segs=18) | rot(0,90,0) | move(0.08,0,0) | mat("paint", color=(0.4902,0.5137,0.5216), roughness=0.45, metallic=0.35)
+kaki = box(0.18,0.16,0.03) | bevel(sharp,0.01) | move(0,0,-0.14) | mat("paint", color=(0.2706,0.2863,0.2941), roughness=0.6, metallic=0.25)
+baut = inst(cyl(0.008,0.0128,segs=6,axis=y) | move(0,0,0) | mat("chrome", color=(0.7843,0.8,0.8157), roughness=0.25, metallic=0.8), at=[(0.0862,-0.1,0.0175),(0.0486,-0.1,0.0733),(-0.0175,-0.1,0.0862),(-0.0733,-0.1,0.0486),(-0.0862,-0.1,-0.0175),(-0.0486,-0.1,-0.0733),(0.0175,-0.1,-0.0862),(0.0733,-0.1,-0.0486)], name="baut")

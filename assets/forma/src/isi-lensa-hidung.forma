@@ -1,0 +1,4 @@
+# Pustaka isi alutsista YT-Perang — "isi-lensa-hidung" (dibuat oleh tools/forma/kit-isi*.mjs; edit generatornya, bukan file ini)
+badan = box(0.34,0.3,0.28) | bevel(sharp,0.03) | move(0,0.05,0) | mat("paint", color=(0.7255,0.7176,0.6588), roughness=0.6, metallic=0.1)
+lensa = inst(revolve([(0,0),(0.07,0),(0.07,0.08),(0.055,0.08),(0.05,0.05),(0,0.05)], segs=18) | rot(90,0,0) | move(0,0,0) | mat("paint", color=(0.2706,0.2863,0.2941), roughness=0.6, metallic=0.25), at=[(-0.08,-0.09,0.03),(0.09,-0.09,-0.02)], name="lensa")
+kaca = inst(sphere(1,segs=10) | scale(0.05,0.02,0.05) | move(0,-0.05,0) | mat("glass", color=(0.1843,0.3529,0.3333), roughness=0.15, metallic=0.1), at=[(-0.08,-0.09,0.03),(0.09,-0.09,-0.02)], name="kaca")
