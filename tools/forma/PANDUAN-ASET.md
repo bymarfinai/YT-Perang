@@ -140,6 +140,8 @@ bagian tidak lulus kelas ini, sebagus apa pun bentuknya.
 - **Cek tekstur melar** sesudah menanam: `python tools/forma/cek-melar.py <kunci…>`, wajib di bawah 1%. Bagian yang bentuknya sama tapi
   ditarik ke ukuran berbeda (dinding, papan, lantai kabin) dulu teksturnya tertarik sampai puluhan kali; sejak 25 Des 2026
   `tanam-tekstur.py` menerapkan ukuran aslinya dulu.
+- **Kembalikan urutan simpul** sesudah menanam: `python tools/forma/massal/urut.py <folder asal> <folder hasil> <kunci…>`, sebelum GLB polosnya ditimpa. Blender mengacak
+  urutan dan nama simpul, padahal resep bongkar membacanya. `cek-kedip.mjs` juga bisa dipakai pada GLB yang sudah bertekstur.
 - Gambar di dalam GLB disimpan sebagai JPEG 4:4:4 (warna tidak diperas). Jangan diganti ke JPEG biasa: sambungan lembar tekstur jadi
   kelihatan sebagai garis dan bintik dari dekat. Aset yang ditanam sebelum 25 Des 2026 (stok perang, `genggam-*`) masih memakai cara lama.
 - Banyak aset sekaligus: jalankan beberapa proses bersamaan dengan `INTI=1`, satu kunci per proses (sekitar 1–3 menit per aset).

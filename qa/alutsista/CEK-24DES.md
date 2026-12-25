@@ -104,7 +104,7 @@ Sisa ringan, tidak wajib: `angkut-rudal-tingkat-bawah-25`, `drone-badan-kembar-1
 
 ## Cara menggabung dengan `claude/gerak-mocap`
 
-- Perubahan generator ada di `tools/forma/perbaikan-alutsista-25des.patch` (17 kit, dari commit `45dcd0f`; sudah dicoba dan cocok di `4e5030f`). Pasang di branch itu: `git apply tools/forma/perbaikan-alutsista-25des.patch`. **Belum terpasang di sana**; tanpa ini, membangun ulang aset mengembalikan cacatnya.
+- **Sudah dipasang di branch `claude/tekstur-gelombang-2`; langkah berikut hanya untuk branch lain.** Perubahan generator ada di `tools/forma/perbaikan-alutsista-25des.patch` (17 kit, dari commit `45dcd0f`; sudah dicoba dan cocok di `4e5030f`). Pasang di branch itu: `git apply tools/forma/perbaikan-alutsista-25des.patch`. **Belum terpasang di sana**; tanpa ini, membangun ulang aset mengembalikan cacatnya.
 - Untuk `.glb` dan `.forma` yang ada di kedua branch, ambil yang dari `claude/optimistic-goodall-dkc4dl`. (Sudah digabung ke `main` 25 Des 2026 tanpa bentrok.)
 - Alat bersama yang berubah juga menggeser sedikit aset lain yang tidak bermasalah. Itu tidak dibangun ulang.
 - Urutan bangun: kit → `forma-build` → `ringkas-glb.mjs`. Khusus kapal tambah `node tools/forma/kit-alut-laut.mjs --rapatkan <kunci…>`. Lalu `cek-kedip.mjs`, baru tanam tekstur.
