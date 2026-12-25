@@ -1,0 +1,33 @@
+{
+ "dasar": "truk",
+ "pejal": ["^(kap|lambung)(_b?\\d+)*$"],
+ "isi": [
+  {"k":"mesin-v12","id":"mesin","p":[0.002,1.182,3.511],"s":0.748},
+  {"k":"radiator","id":"radiator","p":[0.002,1.182,4.42],"s":0.839},
+  {"k":"aki","id":"aki","p":[-0.647,1.182,3.495],"s":0.9},
+  {"k":"radio","id":"radio","p":[0.564,1.183,0.551],"s":0.552},
+  {"k":"gearbox-truk","id":"gearbox","p":[0,0.75,2.464],"s":0.71},
+  {"k":"tangki-lonjong","id":"tangkibbm","p":[0,1.114,-1.112],"s":1.1}
+ ],
+ "belah": {"x":-0.519},
+ "item": [
+  {"id":"mesin","pakai":"mesin"},
+  {"id":"gandeng","urai":[0,0.8,-1.8],"urut":0},
+  {"id":"pintul","pakai":"pintu","urai":[-1.6,1.6,0],"urut":0,"belah":"l"},
+  {"id":"pintur","pakai":"pintu","urai":[1.6,1.6,0],"urut":0},
+  {"id":"raml","ikut":"gandeng"},
+  {"id":"ramr","ikut":"gandeng"},
+  {"id":"t0l","ikut":"gandeng"},
+  {"id":"t0r","ikut":"gandeng"},
+  {"id":"t1l","ikut":"gandeng"},
+  {"id":"t1r","ikut":"gandeng"},
+  {"id":"t2l","ikut":"gandeng"},
+  {"id":"t2r","ikut":"gandeng"},
+  {"id":"t3l","ikut":"gandeng"},
+  {"id":"t3r","ikut":"gandeng"},
+  {"id":"t4l","ikut":"gandeng"},
+  {"id":"t4r","ikut":"gandeng"}
+ ],
+ "kolong": ["gearbox","tangkibbm"],
+ "kotakKolong": [-0.43,0.44,-4.15,0.43,1.74,4.45]
+}

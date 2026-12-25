@@ -1,0 +1,15 @@
+{
+ "dasar": "peluncur",
+ "pejal": ["^(rumah|rumah_lantai)(_b?\\d+)*$"],
+ "isi": [
+  {"k":"rak-peluru-rebah","id":"rakkereta","p":[[0.974,2.099,-9.6,-1.571],[0.974,2.099,-8.5,-1.571],[0.974,2.099,-7.47,-1.571]],"s":0.713},
+  {"k":"peti","id":"petikereta","p":[[-1.005,2.099,-9.8],[-1.005,2.099,-4.4]],"s":0.914},
+  {"k":"kursi-bulat","id":"kursiruang","p":[-0.905,2.1,-5.157]}
+ ],
+ "belah": {"x":-0.32},
+ "item": [
+  {"id":"bojib","urai":[3.2,0.1,0],"urut":1,"pakai":"bogi"},
+  {"id":"bojid","urai":[3.2,0.1,0],"urut":1,"pakai":"bogi"},
+  {"id":"laras","pakai":"laras","urai":[0,6.4,0.6],"urut":0,"belah":false}
+ ]
+}

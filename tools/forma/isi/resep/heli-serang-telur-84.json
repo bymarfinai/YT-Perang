@@ -1,0 +1,23 @@
+{
+ "dasar": "heli",
+ "besar": 0.84,
+ "tebal": 0.035,
+ "pejal": ["^(badan|punggung)$"],
+ "batasKupas": 0.1,
+ "buang": ["^badan_garis|_garis(_\\d+)?$"],
+ "bilah": {"rotor":[0.13,1.37,2.63,-2.39,-1.13]},
+ "belah": {"x":0},
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":0.965,"atas":"badanatas","bawah":"badanbawah"},
+  {"dari":"gading","n":[0,1,0],"d":0.965,"atas":"gadingatas","bawah":"gadingbawah"}
+ ],
+ "rangka": [
+  {"j":"gading","id":"gading","dari":"^(r_bukaa_)?(badan|gelembung|gondola)$","z":[-1.35,1.13],"y":[1.39,1.13],"xy":[0,0],"n":40,"dalam":0.05,"tebal":0.05,"celah":0.012,"warna":"#9a9a62"}
+ ],
+ "isi": [
+  {"k":"mesin-turboshaft","id":"mesin","p":[-0.001,1.328,-1.187],"s":0.417},
+  {"k":"gearbox-heli","id":"gearbox","p":[0,1.788,0],"s":[0.389,0.241,0.389]}
+ ],
+ "item": [],
+ "tempel": ["^(sirip)$"]
+}

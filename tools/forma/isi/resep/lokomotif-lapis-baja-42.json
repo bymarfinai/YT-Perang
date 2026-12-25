@@ -1,0 +1,22 @@
+{
+ "dasar": "truk",
+ "pejal": ["^(lambung)(_b?\\d+)*$"],
+ "isi": [
+  {"k":"ketel-uap","id":"ketel","p":[0,1.124,4.095],"s":1.06},
+  {"k":"kursi-bulat","id":"jok","p":[[-0.9,1.124,-0.857],[0.9,1.124,-0.857]]}
+ ],
+ "belah": {"x":-0.32},
+ "item": [
+  {"id":"palka","pakai":"palka","urai":[0,4.3,0],"urut":0},
+  {"id":"pintul","pakai":"pintu","urai":[-1.6,1.6,0],"urut":0,"belah":"l"},
+  {"id":"pintur","pakai":"pintu","urai":[1.6,1.6,0],"urut":0},
+  {"id":"ketel","urai":[0,1.6,0],"urut":3},
+  {"id":"pasukanl","pakai":"pasukangerbong","urai":[-0.5,1.5,0],"urut":2},
+  {"id":"pasukanr","pakai":"pasukangerbong","urai":[0.5,1.5,0],"urut":2},
+  {"id":"radiokereta","pakai":"radio","urai":[0,2.4,0],"urut":4},
+  {"id":"petikereta","pakai":"peti","urai":[0,2.3,0],"urut":4},
+  {"id":"rakkereta","pakai":"rak","urai":[0,2.1,0],"urut":3}
+ ],
+ "kolong": ["peredam","tangkibbm"],
+ "kotakKolong": [-0.44,0.44,-8.45,0.44,1.7,8.3]
+}

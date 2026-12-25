@@ -1,0 +1,27 @@
+{
+ "dasar": "pesawat",
+ "peta": "hidung! badan!*2 panel*2 kanopi*4 badan panel*2 nosel sayapal sayapbr panel badan! badan nosel! [nosel*2,noselr*6,nosell*6] nosel*3 x panel badan*3 sayapbl!*2 sayapbr!*2 kakid*9 kakil*7 kakir*7 kanopi*5 siripl! siripr! x*2 sayapal! sayapbl! sayapar! sayapbr! sayapal! sayapbl! sayapar! sayapbr! sayapal! sayapbl! sayapar! sayapbr! badan! panel kursi*10",
+ "rangka": [
+  {"j":"saluran","id":"pipasembur","titik":[[0,2.16,-6.275,0.337,0.337],[0,2.186,-6.495,0.333,0.333],[0,2.234,-6.715,0.325,0.325],[0,2.26,-6.935,0.321,0.321]],"warna":"#8d8a80"},
+  {"j":"saluran","id":"saluran","titik":[[0,1.645,3.05,0.76,0.3],[0,1.698,2.065,0.719,0.305],[0,1.826,1.079,0.62,0.316],[0,1.979,0.094,0.503,0.329],[0,2.106,-0.891,0.404,0.34],[0,2.16,-1.876,0.363,0.345]],"warna":"#b7b4a0"},
+  {"j":"sayap","id":"rusukl","dari":"^sayap[ab]?l$","st":[-1.24,-1.75,-2.26,-2.77,-3.28,-3.79,-4.3,-4.81,-5.32,-5.83],"tiang":[0.2,0.45,0.68],"tebal":0.029,"celah":0.006,"warna":"#9a9a62"},
+  {"j":"sayap","id":"rusukr","dari":"^sayap[ab]?r$","st":[1.24,1.75,2.26,2.77,3.28,3.79,4.3,4.81,5.32,5.83],"tiang":[0.2,0.45,0.68],"tebal":0.029,"celah":0.006,"warna":"#9a9a62"},
+  {"j":"gading","id":"gading","dari":"^badan$","z":[-6.95,-6.1,-5.25,-4.4,-3.55,-2.7,-1.85,-1,-0.15,0.7,1.55,5.8,6.65],"y":[2.22,2.2,2.19,2.19,2.2,2.21,2.24,2.26,2.27,2.21,2.16,2.3,2.27],"xy":[0,0],"n":40,"dalam":0.055,"tebal":0.047,"senta":0,"celah":0.014,"warna":"#9a9a62"}
+ ],
+ "isi": [
+  {"k":"mesin-turbofan","id":"mesin","p":[0,2.16,-4.086],"s":0.919},
+  {"k":"radar-hidung","id":"radar","p":[0,2.265,6.497],"s":1.115},
+  {"k":"tangki-bbm","id":"tangki","p":[0,1.558,-0.522],"s":[1.5,1.885,1.5],"ulur":{"0":0.59,"2":0.66}},
+  {"k":"tangki-bbm","id":"tangki","p":[0,2.197,0.933],"s":1.33,"ulur":{"0":0.4,"2":1.06}},
+  {"k":"kotak-elektronik","id":"elektronik","p":[[-0.24,1.986,5.606],[0.2,1.986,5.606],[0.36,2.186,5.606],[0,2.026,7.106]]},
+  {"k":"tangki-lonjong","id":"botol","p":[-0.68,1.625,1.464],"s":0.75},
+  {"k":"pompa","id":"pompa","p":[0.24,1.546,-1.626],"s":0.8},
+  {"k":"aki","id":"aki","p":[-0.024,2.066,7.663]}
+ ],
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":2.317,"atas":"badanatas","bawah":"badanbawah"},
+  {"dari":"gading","n":[0,1,0],"d":2.317,"atas":"gadingatas","bawah":"gadingbawah"}
+ ],
+ "kali": 1.05,
+ "susun": {"jarak":0.36}
+}

@@ -1,0 +1,26 @@
+{
+ "dasar": "pesawat",
+ "peta": "kanopi*6 [badan!,sayapatl!,sayapatr!,sayapal!,sayapar!,sirip!,elevl!,elevr!] [badan*2,x] [badan!,sayapbtl!,sayapbtr!,sayapbl!,sayapbr!,elevl!,elevr!] [badan!,x,badan,badan!] kursi badan kokpit badan [badan,sayapal,sayapbtl,sayapal,sayapbtl,sayapbtr,sayapar,sayapbtr,sayapar,sayapal,sayapbtr,badan*3] x sayapbtl*2 sayapbtr*2 baling elevl!*2 elevr!*2 kakil*2 kakir*2 kemudi! badan x*30 badan*2 sayapal*2 sayapar*2 badan panel*24 x*9 badan x*9 baling*4 mgdepan*4 badan*10",
+ "rangka": [
+  {"j":"sayap","id":"rusukl","dari":"^sayap[ab]?l$","st":[-0.41,-0.82,-1.24,-1.65,-2.07,-2.48,-2.9,-3.31,-3.73,-4.14],"tiang":[0.2,0.45,0.68],"tebal":0.024,"celah":0.006,"warna":"#a9814e"},
+  {"j":"sayap","id":"rusukr","dari":"^sayap[ab]?r$","st":[0.41,0.82,1.24,1.65,2.07,2.48,2.9,3.31,3.73,4.14],"tiang":[0.2,0.45,0.68],"tebal":0.024,"celah":0.006,"warna":"#a9814e"},
+  {"j":"sayap","id":"rusuktl","dari":"^sayap[ab]?tl$","st":[-0.4,-0.81,-1.23,-1.65,-2.06,-2.48,-2.9,-3.31,-3.73,-4.14],"tiang":[0.2,0.45,0.68],"tebal":0.024,"celah":0.006,"warna":"#a9814e"},
+  {"j":"sayap","id":"rusuktr","dari":"^sayap[ab]?tr$","st":[0.4,0.81,1.23,1.65,2.06,2.48,2.9,3.31,3.73,4.14],"tiang":[0.2,0.45,0.68],"tebal":0.024,"celah":0.006,"warna":"#a9814e"},
+  {"j":"gading","id":"gading","dari":"^badan$","z":[-2.52,-2.02,-1.51,-1,0.52],"y":[1.48,1.46,1.44,1.43,1.5],"xy":[0,0],"n":40,"dalam":0.046,"tebal":0.04,"senta":0,"celah":0.014,"warna":"#a9814e"}
+ ],
+ "isi": [
+  {"k":"mesin-putar","id":"mesin","p":[0,1.42,0.925],"s":0.916},
+  {"k":"tangki-bbm","id":"tangki","p":[0,1.246,0.389],"s":0.857,"ulur":{"0":0.7,"2":0.59}}
+ ],
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":1.37,"atas":"badanatas","bawah":"badanbawah"},
+  {"dari":"gading","n":[0,1,0],"d":1.37,"atas":"gadingatas","bawah":"gadingbawah"}
+ ],
+ "item": [
+  {"id":"mesin","pakai":"mesinputar"},
+  {"id":"mgdepan","pakai":"senapanputar","urai":[0,4.6,-0.4],"urut":0,"belah":false,"baris":true}
+ ],
+ "dalam": "#cdb98d",
+ "kali": 0.66,
+ "susun": {"jarak":0.22}
+}

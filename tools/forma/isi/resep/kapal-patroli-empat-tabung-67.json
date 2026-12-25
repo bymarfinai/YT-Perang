@@ -1,0 +1,46 @@
+{
+ "dasar": "kapal",
+ "besar": 0.65,
+ "panjang": 39.38,
+ "tebal": 0.08,
+ "batasKupas": 0.09,
+ "pejal": ["^(garis_air|lambung|lunas)$"],
+ "tempel": ["^(bangunan1|anjungan)$"],
+ "bagian": [
+  {"id":"tiang","kotak":[1.97,6.37,3.45,2.35,6.95,4.43]},
+  {"id":"tiang","kotak":[-2.35,6.37,3.45,-1.97,6.95,4.43]}
+ ],
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":3.79,"atas":"ka","bawah":"kb"},
+  {"dari":"ka","n":[0,0,1],"d":6.69,"atas":"atasd","bawah":"kax"},
+  {"dari":"kax","n":[0,0,1],"d":-6.69,"atas":"atast","bawah":"atasb"},
+  {"dari":"kb","n":[0,0,1],"d":6.69,"atas":"bawahd","bawah":"kbx"},
+  {"dari":"kbx","n":[0,0,1],"d":-6.69,"atas":"bawaht","bawah":"bawahb"}
+ ],
+ "rangka": [
+  {"j":"sekat","id":"sk0","dari":"badan","z":5.64,"xy":[0,2.48],"warna":"#cfd0c4","tebal":0.05,"celah":0.04,"rusuk":4,"pintu":[0,1.27,0.36,0.78]},
+  {"j":"geladak","id":"lt0","z":[6.74,14.33]},
+  {"j":"geladak","id":"lt1","z":[-6.64,6.64]},
+  {"j":"geladak","id":"lt2","z":[-13.35,-6.74]}
+ ],
+ "isi": [
+  {"k":"poros","id":"porosr","p":[1.8,1.384,-15.331],"s":0.5,"ulur":{"2":4.67},"cermin":1},
+  {"k":"meja-makan","id":"makanr","p":[0.97,0.253,2.373],"cermin":1},
+  {"k":"mesin-kapal-v16","id":"mesinr","p":[1.169,0.253,-5.713],"s":1.5},
+  {"k":"mesin-kapal-v16","id":"mesin","p":[0,0.653,-11.946],"s":1.5},
+  {"k":"ranjang-susun","id":"ranjangr","p":[[0.958,0.253,8.914],[1.678,0.403,-9.308]]},
+  {"k":"ranjang-susun","id":"ranjangl","p":[[-1.019,0.253,8.914],[-1.739,0.403,-9.308]]},
+  {"k":"meja-makan","id":"makanl","p":[-0.97,0.253,-2.767]},
+  {"k":"kursi-bulat","id":"kursiar","p":[[0.538,6.08,5.177,-1.571]],"cermin":1},
+  {"k":"konsol-anjungan","id":"konsol","p":[0,6.08,6.342]},
+  {"k":"meja-peta","id":"petaa","p":[0,6.08,3.427]},
+  {"k":"ranjang-susun","id":"ranjangar","p":[1.529,6.1,3.94]},
+  {"k":"ranjang-susun","id":"ranjangal","p":[-1.59,6.1,3.94]}
+ ],
+ "item": [
+  {"id":"lt0","ikut":"bawahd"},
+  {"id":"lt2","ikut":"bawahb"}
+ ],
+ "belah": {"x":0,"tebal":0.08,"jauh":12.89},
+ "baku": {"geladak":{"dari":"badan","y":0.25,"celah":0.04,"tebal":0.04,"langkah":0.66,"warna":"#a39c80"}}
+}

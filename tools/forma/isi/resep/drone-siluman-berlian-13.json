@@ -1,0 +1,27 @@
+{
+ "dasar": "pesawat",
+ "peta": "badan badan! x badan*3 kakid*12 badan*2 kakid*8",
+ "rangka": [
+  {"j":"gading","id":"gading","dari":"^badan$","z":[-4.64,-3.86,-3.08,-2.3,-1.52,-0.74,0.04,0.82,1.6,2.38,3.16,3.94,4.72],"y":[2.44,2.5,2.56,2.63,2.66,2.68,2.68,2.66,2.65,2.55,2.3,2.3,2.3],"xy":[0,0],"n":40,"dalam":0.049,"tebal":0.043,"senta":0,"celah":0.014,"warna":"#a7ab8c"}
+ ],
+ "isi": [
+  {"k":"mesin-turbofan","id":"mesin","p":[0,2.529,-1.426],"s":1.026},
+  {"k":"tangki-bbm","id":"tangki","p":[0,2.108,1.854],"s":[1.5,1.885,1.5],"ulur":{"0":1}},
+  {"k":"tangki-bbm","id":"tangki","p":[-0.882,1.778,-0.835],"s":[1.5,1.885,1.5],"ulur":{"0":0.5,"2":1.47}},
+  {"k":"tangki-bbm","id":"tangki","p":[1.47,2,0.052],"s":1.118,"ulur":{"0":1.34,"2":1.65}},
+  {"k":"tangki-bbm","id":"tangki","p":[0.882,1.911,-2.137],"s":1.33,"ulur":{"0":0.47,"2":1.65}},
+  {"k":"kotak-elektronik","id":"elektronik","p":[[-0.49,1.668,3.672],[0.49,1.668,3.672],[-0.588,1.503,2.33],[0.588,1.503,2.33]],"s":1.2},
+  {"k":"papan-drone","id":"kendali","p":[-0.001,1.448,1.813]},
+  {"k":"pompa","id":"pompa","p":[0.294,1.613,-0.708],"s":0.9},
+  {"k":"aki","id":"aki","p":[-0.208,1.448,2.377]}
+ ],
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":2.335,"atas":"badanatas","bawah":"badanbawah"},
+  {"dari":"gading","n":[0,1,0],"d":2.335,"atas":"gadingatas","bawah":"gadingbawah"}
+ ],
+ "item": [
+  {"id":"mesin","pakai":"mesinjet"}
+ ],
+ "kali": 0.95,
+ "susun": {"jarak":0.32}
+}

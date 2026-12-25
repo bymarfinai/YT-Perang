@@ -32,20 +32,20 @@ Kedua jalur memakai sumber yang sama:
 - **Langkah tekstur (baru, 24 Des 2026):** `tools/forma/tanam-tekstur.py <kunci>` menanam tekstur ke dalam `.glb` sesudah kompilasi. Berlaku untuk aset **kelas A** (dilihat dari dekat atau mau dijual), patokannya `assets/tokoh/senapan-tripo.glb`; aturannya di PANDUAN-ASET §3b.
   - Sudah kelas A: 45 `genggam-*`, `senapan-bolt`, `pesawat-pengebom-40an`, dan seluruh stok aset perang (107 berkas, selesai 24 Des 2026). Cek cepat: GLB tanpa gambar di dalamnya = belum bertekstur. Aset lain masih warna polos + tekstur bersama dari engine.
   - **Kompilasi ulang menghapus teksturnya**, jadi sesudah `forma-build` wajib jalankan `tanam-tekstur` lagi untuk aset itu.
-- **Stok aset perang** (74 benda, bukan milik satu episode; 33 di antaranya punya berkas interior sendiri): daftar, poros, batas gerak, interior, dan titik duduk/berdiri/kamera di `tools/forma/stok-perang.mjs`; catatan `qa/perang/ASET-PERANG.md`. Tanah berlubang, suspensi, dan rantai berjalan: `motion/kit/medan.js`, uji `motion/tools/uji-medan.cjs`. Cek daftar ini dulu sebelum membuat benda perang baru. **Belum disetujui user.**
-  - Bentuknya dibuat di branch `claude/gerak-mocap` (halaman gudang, pasukan, dan alutsista lanjutannya masih di sana); teksturnya ditanam di `claude/optimistic-goodall-dkc4dl` dari bentuk commit `f436a3c`.
-  - **Waktu kedua branch digabung:** ambil `.glb` yang bertekstur. Kalau `.forma`-nya sudah berubah lagi, pakai bentuk baru lalu jalankan `tanam-tekstur.py` untuk aset itu.
 - **Cek berkedip** (dua warna menempel di bidang yang sama): `node tools/forma/cek-kedip.mjs <kunci…>`, dijalankan sesudah kompilasi dan **sebelum** tanam tekstur. Di atas 0,5% wajib dibetulkan di generatornya.
 - **Stok alutsista**: 2.156 berkas (kendaraan, pesawat, kapal, drone, senjata, amunisi, dan interior), **semua bertekstur kelas A (25 Des 2026)**, ada di branch `claude/optimistic-goodall-dkc4dl` (`.glb` + `.forma`, atas izin user walau repo publik). Hasil cek dan daftar kelompok: `qa/alutsista/CEK-24DES.md`. Bentuknya sudah disetujui user dan ada di `main` (25 Des 2026), tapi **di `main` masih polos**. Tampilan bertekstur ini belum disetujui user.
   - **Belum bertekstur:** 1.589 berkas yang baru masuk `main` (1.483 alutsista gelombang 2 dan 106 komponen `isi-*`).
   - **Cacat bentuk senjata dan aset berkedip sudah dibetulkan (25 Des 2026)**: 9 senjata/amunisi, dan 88 aset yang wajib (sekarang 0).
-  - Perubahan generatornya di `tools/forma/perbaikan-alutsista-25des.patch`, **belum dipasang di `main` maupun `claude/gerak-mocap`**. Pasang (`git apply`) sebelum membangun ulang kit di sana.
+  - Perubahan generatornya di `tools/forma/perbaikan-alutsista-25des.patch`, **belum dipasang**, walau generatornya sudah ada di branch ini sejak `main` ditarik (25 Des 2026). Pasang (`git apply`) sebelum membangun ulang kit di sana.
   - Waktu branch ini digabung ke `main`, ambil `.glb` dan `.forma` dari sini kalau bentrok. Bentuknya sudah sama dengan `main` per 25 Des 2026, ditambah perbaikan berkedip.
 - **Cek tekstur melar**: `python tools/forma/cek-melar.py <kunci…>` sesudah tanam tekstur, wajib di bawah 1%.
 - **Gerbang 1 (lembar aset):** setiap aset baru atau revisi wajib dipotret dulu sebelum dipakai di adegan.
   - Alat: `motion/tools/uji-aset.sh`.
   - Hasil render preview per aset: `qa/forma/`.
 - Daftar aset per pustaka/episode: `motion/pustaka/glb-*.txt`.
+- **Stok aset perang** (74 benda, bukan milik satu episode; 33 di antaranya punya berkas interior sendiri): daftar, poros, batas gerak, interior, dan titik duduk/berdiri/kamera di `tools/forma/stok-perang.mjs`; halaman lihat-lihat dibuat `tools/forma/gudang-aset.mjs`; catatan `qa/perang/ASET-PERANG.md`. Tanah berlubang, suspensi, rantai berjalan, dan jejak roda: `motion/kit/medan.js`, uji `motion/tools/uji-medan.cjs`, contoh `tools/forma/medan-tempur.mjs`. Cek daftar ini dulu sebelum membuat benda perang baru. Semua 107 berkas bertekstur kelas A (24 Des 2026). **Belum disetujui user.**
+- **Stok alutsista** (3.606 aset, termasuk 1.483 gelombang 2; daftar per gelombang di `ALUTSISTA.md` §6: pesawat, heli, drone, tank, panser, truk, artileri, rudal, kapal, senjata, amunisi; generasi pertama sampai terbaru, termasuk milik Indonesia): daftar di `tools/forma/stok-alutsista.mjs`, generator `tools/forma/kit-alut-*.mjs`, aturan dan hasil `tools/forma/ALUTSISTA.md`, catatan per kit `qa/alutsista/`. Cek kepala awak: `tools/forma/cek-awak.mjs`. **Seluruhnya disetujui user sebagai stok (25 Des 2026)**: cek stok ini dulu sebelum membuat benda baru, jangan ubah tampilannya tanpa izin user, dan jangan dipasang ke episode sebelum user menyetujui pratinjau adegannya. Sebagian besar ukuran dari ingatan: cocokkan dulu ke foto/sumber kalau benda itu jadi fokus cerita. Jangan mengimpor semua `kit-*.mjs` sekaligus: beberapa kit lama menulis ke `episodes/` saat diimpor.
+- **Interior dan adegan bongkar** (terurai, dibelah samping, dipasang lagi): mesin `motion/kit/bongkar.js`, pustaka komponen `assets/forma/isi-*.glb`, resep ringan per aset `tools/forma/isi/`, cek `tools/forma/cek-isi.mjs`, catatan `qa/alutsista/BONGKAR.md`. Aset aslinya tidak diubah. **Interior 2.370 alutsista disetujui user sebagai stok (25 Des 2026)**: tank 346, kendaraan beroda dan artileri gerak 337, rudal/radar/antiudara 306, heli 122, kapal dan kapal selam 606, pesawat dan drone 655 (2 truk peluncur drone terhitung juga di rudal). Yang dilewati tidak punya ruang atau sudah punya berkas `-dalam`; senjata genggam, amunisi, dan rudal lepas memang tanpa interior. Jangan ubah tampilannya tanpa izin user, pakai resep yang ada sebelum membuat interior baru. Jenis mesin dan letak isi kebanyakan dari ingatan: cocokkan ke sumber kalau benda itu jadi fokus cerita. Pratinjau adegannya tetap harus disetujui user dulu. Belum dipasang ke episode.
 - **Semua catatan aset satu episode ada di satu folder `qa/eps<NNN>/`**: `ASET-<NNN>.md`, `QA-TEKNIS.md`, `PREVIEW.md`, `REVISI.md`. Lihat `qa/README.md`.
 - Isi folder aset lain:
   - `assets/polyfork/`: aset pihak ketiga; lihat `CREDITS.md`.
@@ -83,7 +83,7 @@ Supaya semua sesi Claude memakai skill yang sama:
 | Alat | Di mana | Boleh di repo? |
 |---|---|---|
 | Skill **motion-format** (berlisensi, milik user) | zip milik user → `~/.claude/skills/motion-format` | **Tidak.** Lisensinya melarang membagikan skill, sebagian atau seluruhnya. Adegan disimpan sebagai diff `scene.ed` lewat `motion/tools/simpan.sh` |
-| Kit motion kita | `motion/kit/` (`seri.js`, `forma.js`, `meja.js`, `tokoh.js`, …), `motion/tools/` | Ya |
+| Kit motion kita | `motion/kit/` (`seri.js`, `forma.js`, `meja.js`, `tokoh.js`, `medan.js`, …), `motion/tools/` | Ya |
 | Sculta/Forma | npm `sculta-3d` | Program tidak; generator, `.forma`, dan `.glb` ya |
 | Tanam tekstur (Blender `bpy`, GPL) | `tools/forma/tanam-tekstur.py`; `bpy` dipasang di venv di luar repo | Skrip kita ya; Blender tidak |
 | CozyClay (AGPL) | klon terpisah, hanya untuk memanggang gerak | Kodenya **tidak**; hasil panggang `assets/gerak/*.json` ya. Lihat `tools/cozyclay/README.md` |
@@ -115,6 +115,7 @@ Asisten di luar Claude Code (mis. ChatGPT) **tidak** memakai skill motion-format
   - 62 karakter dari 20 jenis baru (kapal layar, tank, pelaut, astronot, anak, nenek, dll.): `engine/orang-tambahan.js`, daftar per jenis di `YTOrangTambahan.JENIS`. **Disetujui user sebagai stok (24 Des 2026)**; aturannya sama dengan 20 tokoh di atas. Belum tersambung ke jalur A maupun B.
   - Barang di tangan untuk ke-82 tokoh stok (pedang, teropong, keranjang, kamera, dll.): `engine/barang-tangan.js`, bentuknya `assets/forma/genggam-*.glb` dari `tools/forma/kit-genggam.mjs`. Cara pakai: `docs/GERAK-3D.md` bagian "Barang di tangan". **Disetujui user sebagai stok (24 Des 2026)**; jangan ubah bentuk atau pemiliknya tanpa izin user. Bentuk dan teksturnya dibuat ulang 24 Des 2026 atas permintaan user (kelas A, lihat §3). Belum tersambung ke jalur A maupun B.
   - Tentara berkelompok: 4 pasukan isi 8 orang (pejuang, Inggris, baret, infantri) lewat `YTOrangTripo.barisan()`, supaya barisan tidak kembar. Belum dilihat user.
+  - Pasukan perang: 26 pasukan (laskar kerajaan sampai modern) yang merekrut tentara berbeda sebanyak yang dibutuhkan, `engine/pasukan-perang.js`. Cara pakai: `docs/GERAK-3D.md` bagian "Pasukan perang". **Belum disetujui user.**
   - Opa Jenderal versi ini juga dari cetakan yang sama: `engine/opa-tripo.js` (mantel dan syal ikut gerak). Masih pratinjau, belum disetujui untuk episode.
   - Jangan dipasang ke episode (termasuk tokoh stok) sebelum user menyetujui pratinjau adegannya. Aturan TOKOH_V2 di atas tetap berlaku.
   - Standar dan cara pakai: `docs/GERAK-3D.md`.
@@ -163,7 +164,7 @@ Pelajaran dari perbandingan GPT vs Claude di 026: `motion/PANDUAN-PAPAN-CERITA.m
 
 - Digabung ke `main` (22 Des 2026):
   - `claude/optimistic-goodall-dkc4dl`, yang sudah memuat semua branch `chatgpt/eps0NN-*-assets` 024–038 dan `chatgpt/eps026-motion`.
-  - `claude/gerak-mocap` (TOKOH_V2/V3, mocap). Lanjutannya (karakter dan gerak Tripo, peta skill) digabung 23 Des 2026; karakter stok, barang di tangan, dan folder `bola/` digabung 24 Des 2026.
+  - `claude/gerak-mocap` (TOKOH_V2/V3, mocap). Lanjutannya (karakter dan gerak Tripo, peta skill) digabung 23 Des 2026; karakter stok, barang di tangan, dan folder `bola/` digabung 24 Des 2026. Stok 3.606 alutsista dan interiornya, aset perang, pasukan perang, dan medan tempur digabung 25 Des 2026.
   - `chatgpt/eps026-pilot-paritas`.
 - Branch yang masih aktif dikerjakan sesudah tanggal itu: gabungkan `main` ke branch tersebut sebelum lanjut, supaya tidak tertinggal.
 - Pembagian kerja (24 Des 2026, permintaan user): karakter dan gerak **bola** dikerjakan di sesi sendiri, branch `claude/bola-karakter`, hanya di folder `bola/`. Branch `claude/gerak-mocap` khusus Opa Jenderal dan tentara.

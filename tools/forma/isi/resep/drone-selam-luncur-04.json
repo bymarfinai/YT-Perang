@@ -1,0 +1,40 @@
+{
+ "dasar": "selam",
+ "besar": 0.3,
+ "panjang": 1.8,
+ "tebal": 0.02,
+ "batasKupas": 0.03,
+ "pejalKotak": [
+  [-0.15,0.35,-0.9,0.15,0.65,0.9]
+ ],
+ "tempelKotak": [
+  [-0.27,0,-0.36,0.27,0.38,0.5]
+ ],
+ "bagian": [
+  {"id":"kelim","pas":[-0.15,0.35,0.36,0.15,0.65,0.36]},
+  {"id":"kelim","pas":[-0.15,0.35,0,0.15,0.65,0]},
+  {"id":"kelim","pas":[-0.16,0.34,0.41,0.16,0.66,0.43]},
+  {"id":"siripdiam","kotak":[-0.06,0.25,-0.89,0.06,0.79,-0.53]}
+ ],
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":0.53,"atas":"ka","bawah":"kb"},
+  {"dari":"ka","n":[0,0,1],"d":0.47,"atas":"atasd","bawah":"kax"},
+  {"dari":"kax","n":[0,0,1],"d":-0.36,"atas":"atast","bawah":"atasb"},
+  {"dari":"kb","n":[0,0,1],"d":0.47,"atas":"bawahd","bawah":"kbx"},
+  {"dari":"kbx","n":[0,0,1],"d":-0.36,"atas":"bawaht","bawah":"bawahb"},
+  {"dari":"gt","n":[0,1,0],"d":0.53,"atas":"gat","bawah":"gbt"}
+ ],
+ "rangka": [
+  {"j":"gading","id":"gt","dari":"badan","z":[0.08],"xy":[0,0.51],"n":36,"dalam":0.02,"tebal":0.02,"celah":0.01,"warna":"#8d8f6b"}
+ ],
+ "isi": [
+  {"k":"motor-listrik-kapal","id":"motor","p":[0,0.398,-0.04],"s":0.1},
+  {"k":"baterai-selam","id":"baterai","p":[0,0.398,0.248],"s":0.11},
+  {"k":"baterai-selam","id":"baterai","p":[0,0.386,0.402],"s":0.09},
+  {"k":"baterai-selam","id":"baterai","p":[0,0.398,0.546],"s":0.06},
+  {"k":"kotak-elektronik","id":"elektronik","p":[[0,0.369,0.09],[0,0.369,0.24]],"s":0.2},
+  {"k":"radar-hidung","id":"sonar","p":[0,0.386,-0.026],"s":0.08}
+ ],
+ "belah": {"x":0,"tebal":0.02,"jauh":0.48},
+ "baku": {}
+}

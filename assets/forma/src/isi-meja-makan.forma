@@ -1,0 +1,7 @@
+# Pustaka isi alutsista YT-Perang — "isi-meja-makan" (dibuat oleh tools/forma/kit-isi*.mjs; edit generatornya, bukan file ini)
+meja = box(0.75,1.8,0.05) | bevel(sharp,0.015) | move(0,0,0.74) | mat("paint", color=(0.6549,0.6745,0.651), roughness=0.45, metallic=0.3)
+kaki = inst(box(0.08,0.08,0.72) | bevel(sharp,0.01) | move(0,0,0.36) | mat("paint", color=(0.2706,0.2863,0.2941), roughness=0.6, metallic=0.25), at=[(0,-0.6,0),(0,0.6,0)], name="kaki")
+bangku = inst(box(0.3,1.75,0.06) | bevel(sharp,0.02) | move(0,0,0.45) | mat("paint", color=(0.5882,0.2235,0.1804), roughness=0.5, metallic=0.1), at=[(-0.62,0,0),(0.62,0,0)], name="bangku")
+kakibangku = inst(box(0.22,0.05,0.42) | bevel(sharp,0.01) | move(0,0,0.21) | mat("paint", color=(0.2706,0.2863,0.2941), roughness=0.6, metallic=0.25), at=[(-0.62,-0.6,0),(-0.62,0.6,0),(0.62,-0.6,0),(0.62,0.6,0)], name="kakibangku")
+piring = inst(cyl(0.12,0.025,segs=18,axis=z) | move(0,0,0.778) | mat("paint", color=(0.8471,0.8157,0.7059), roughness=0.7, metallic=0.1), at=[(-0.2,-0.5,0),(0.2,-0.5,0),(-0.2,0.15,0),(0.2,0.15,0),(-0.2,0.7,0),(0.2,0.7,0)], name="piring")
+cangkir = inst(cyl(0.04,0.09,segs=12,axis=z) | move(0,0,0.81) | mat("paint", color=(0.4902,0.5137,0.5216), roughness=0.45, metallic=0.35), at=[(-0.02,-0.35,0),(0.04,0.32,0)], name="cangkir")

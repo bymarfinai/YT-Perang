@@ -1,0 +1,26 @@
+{
+ "dasar": "pesawat",
+ "peta": "kanopi*6 [badan!*2,sirip!] [badan*4,x] [badan!,sayapbl!,sayapbr!,sayapbtl!,sayapbtr!,elevl!,elevr!] kursi badan*2 kokpit badan [badan,sayapal*2,sayapbtr,sayapar,badan*3] sayapal sayapar x [sayapbl,sayapbtl]*2 [sayapbr,sayapbtr]*2 baling elevl!*2 elevr!*2 kakil*2 kakir*2 kemudi! x sayapbtl badan [sayapal!,sayapar!,sayapatl!,sayapatr!,elevl!,elevr!] x*32 sayapbl sayapbr sayapal*2 sayapar*2 badan panel*24 badan*9 baling*8 mgdepan*4 badan*5 sayapatr*4 sayapbtr",
+ "rangka": [
+  {"j":"sayap","id":"rusukl","dari":"^sayap[ab]?l$","st":[-0.45,-0.84,-1.22,-1.61,-2,-2.39,-2.77,-3.16,-3.55,-3.93],"tiang":[0.2,0.45,0.68],"tebal":0.024,"celah":0.006,"warna":"#a9814e"},
+  {"j":"sayap","id":"rusukr","dari":"^sayap[ab]?r$","st":[0.45,0.84,1.22,1.61,2,2.39,2.77,3.16,3.55,3.93],"tiang":[0.2,0.45,0.68],"tebal":0.024,"celah":0.006,"warna":"#a9814e"},
+  {"j":"sayap","id":"rusuktl","dari":"^sayap[ab]?tl$","st":[-0.41,-0.8,-1.19,-1.58,-1.97,-2.37,-2.76,-3.15,-3.54,-3.93],"tiang":[0.2,0.45,0.68],"tebal":0.024,"celah":0.006,"warna":"#a9814e"},
+  {"j":"sayap","id":"rusuktr","dari":"^sayap[ab]?tr$","st":[0.41,0.8,1.19,1.58,1.97,2.37,2.76,3.15,3.54,3.93],"tiang":[0.2,0.45,0.68],"tebal":0.024,"celah":0.006,"warna":"#a9814e"},
+  {"j":"gading","id":"gading","dari":"^badan$","z":[-3.31,-2.82,-2.33,-1.84,-1.35,0.11],"y":[1.54,1.52,1.5,1.52,1.55,1.41],"xy":[0,0],"n":40,"dalam":0.046,"tebal":0.04,"senta":0,"celah":0.014,"warna":"#a9814e"}
+ ],
+ "isi": [
+  {"k":"mesin-v-pesawat","id":"mesin","p":[0,1.36,1.082],"s":[0.573,0.573,0.424]},
+  {"k":"tangki-bbm","id":"tangki","p":[0,1.16,0.276],"s":0.857,"ulur":{"0":0.7,"2":0.59}}
+ ],
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":1.41,"atas":"badanatas","bawah":"badanbawah"},
+  {"dari":"gading","n":[0,1,0],"d":1.41,"atas":"gadingatas","bawah":"gadingbawah"}
+ ],
+ "item": [
+  {"id":"mesin","pakai":"mesinpiston"},
+  {"id":"mgdepan","pakai":"senapanputar","urai":[0,4.6,-0.4],"urut":0,"belah":false,"baris":true}
+ ],
+ "dalam": "#cdb98d",
+ "kali": 0.62,
+ "susun": {"jarak":0.21}
+}

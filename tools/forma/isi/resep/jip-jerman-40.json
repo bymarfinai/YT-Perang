@@ -1,0 +1,22 @@
+{
+ "dasar": "truk",
+ "pejal": ["^(badan|kap_mesin)(_b?\\d+)*$"],
+ "isi": [
+  {"k":"mesin-datar","id":"mesin","p":[[0,0.524,-1.363,3.142]],"s":0.376},
+  {"k":"aki","id":"aki","p":[0.323,0.454,-1.378],"s":0.9},
+  {"k":"gearbox-truk","id":"gearbox","p":[[0,0.675,-0.29,3.142]],"s":0.398},
+  {"k":"tangki-lonjong","id":"tangkibbm","p":[0,0.292,-1.187],"s":0.455}
+ ],
+ "belah": {"x":-0.234},
+ "item": [
+  {"id":"mesin","pakai":"mesinboxer","urai":[0,1.05,-0.35]},
+  {"id":"gearbox","urai":[0,0.95,0.15]},
+  {"id":"kaca","pakai":"kacadepan","urai":[0,3.2,0.4],"urut":0},
+  {"id":"pintual","pakai":"pintu","urai":[-1.6,1.6,0],"urut":0,"belah":"l"},
+  {"id":"pintuar","pakai":"pintu","urai":[1.6,1.6,0],"urut":0},
+  {"id":"pintubl","pakai":"pintu","urai":[-1.6,1.6,0],"urut":0,"belah":"l"},
+  {"id":"pintubr","pakai":"pintu","urai":[1.6,1.6,0],"urut":0}
+ ],
+ "kolong": ["gearbox","tangkibbm"],
+ "kotakKolong": [-0.245,0.12,-1.45,0.245,0.91,1.45]
+}

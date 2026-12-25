@@ -1,0 +1,8 @@
+# Pustaka isi alutsista YT-Perang — "isi-periskop-kapal" (dibuat oleh tools/forma/kit-isi*.mjs; edit generatornya, bukan file ini)
+tiang = cyl(0.1,3,segs=20,axis=z) | move(0,0,1.5) | mat("chrome", color=(0.7843,0.8,0.8157), roughness=0.25, metallic=0.8)
+kepala = box(0.32,0.3,0.42) | bevel(sharp,0.05) | move(0,0,1.42) | add(cyl(0.17,0.08,segs=20,axis=z) | move(0,0,1.7)) | add(cyl(0.16,0.06,segs=20,axis=z) | move(0,0,1.17)) | mat("paint", color=(0.2706,0.2863,0.2941), roughness=0.6, metallic=0.25)
+mata = revolve([(0,0),(0.05,0),(0.05,0.07),(0.065,0.11),(0.03,0.11),(0.03,0.05),(0,0.05)], segs=16) | rot(-90,0,0) | move(-0.06,0.14,1.52) | add(revolve([(0,0),(0.05,0),(0.05,0.07),(0.065,0.11),(0.03,0.11),(0.03,0.05),(0,0.05)], segs=16) | rot(-90,0,0) | move(0.07,0.14,1.52)) | mat("rubber", color=(0.1686,0.1686,0.1725), roughness=0.9, metallic=0)
+gagang = tube([(-0.15,0,1.3),(-0.42,0.03,1.3)], r=0.026) | mat("chrome", color=(0.7843,0.8,0.8157), roughness=0.25, metallic=0.8)
+genggam = cyl(0.04,0.15,segs=12,axis=x) | move(-0.36,0.025,1.3) | mat("black", color=(0.149,0.1529,0.1647), roughness=0.65, metallic=0.1)
+gagang_1 = tube([(0.15,0,1.3),(0.42,0.03,1.3)], r=0.026) | mat("chrome", color=(0.7843,0.8,0.8157), roughness=0.25, metallic=0.8)
+genggam_1 = cyl(0.04,0.15,segs=12,axis=x) | move(0.36,0.025,1.3) | mat("black", color=(0.149,0.1529,0.1647), roughness=0.65, metallic=0.1)

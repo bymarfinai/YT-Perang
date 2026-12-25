@@ -1,0 +1,22 @@
+{
+ "dasar": "kapal",
+ "besar": 0.1,
+ "panjang": 3.34,
+ "tebal": 0.02,
+ "batasKupas": 0.03,
+ "pejal": ["^(garis_air|jok_dasar|lambung|lunas|rel_karet|rel_karet_v1)$"],
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":0.49,"atas":"atast","bawah":"bawaht"},
+  {"dari":"gt","n":[0,1,0],"d":0.49,"atas":"gat","bawah":"gbt"}
+ ],
+ "rangka": [
+  {"j":"sekat","id":"sk0","dari":"badan","z":0.35,"xy":[0,0.41],"warna":"#cfd0c4","tebal":0.05,"celah":0.04,"rusuk":4},
+  {"j":"gading","id":"gt","dari":"badan","z":[-1.06,-0.36,0.34,1.04],"xy":[0,0.35],"n":32,"dalam":0.04,"tebal":0.03,"celah":0.02,"warna":"#8d8f7c"}
+ ],
+ "isi": [
+  {"k":"tangki-lonjong","id":"solarr","p":[0.404,0.347,-0.919],"s":0.65,"cermin":1},
+  {"k":"mesin-bensin4","id":"mesin","p":[0,0.047,-0.779],"s":0.62}
+ ],
+ "belah": {"x":0,"tebal":0.02,"jauh":2.1},
+ "baku": {}
+}

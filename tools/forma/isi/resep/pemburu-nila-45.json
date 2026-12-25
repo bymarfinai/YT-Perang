@@ -1,0 +1,37 @@
+{
+ "dasar": "pesawat",
+ "peta": "[sirip,badan*4,x] [kanopi,sayapal,badan] [badan!*2,sayapal!*2,sayapar!*2,sirip!,elevl!,elevr!,badan] [badan*2,x*5] [badan!,sayapbl,sayapbr,sayapbl!*2,sayapbr!*2,elevl!,elevr!] kursi kokpit [badan,sayapbl*2,sayapbr*2] kakil*2 kakir*2 [kanopi,badan,kanopi*4,badan,kanopi*3] kanopi sayapbl sayapbr x badan sayapbl*2 sayapbr*2 baling elevl!*2 elevr!*2 kakil*2 kakir*2 kanopi*2 kemudi! kakid*2 badan sayapbl sayapbr panel*24 x*9 badan x*30 baling*8 kakil*6 kakir*6 kakid*6 sayapar sayapal sayapar sayapal",
+ "rangka": [
+  {"j":"sayap","id":"rusukl","dari":"^sayap[ab]?l$","st":[-0.54,-1.13,-1.73,-2.32,-2.91,-3.5,-4.1,-4.69,-5.28,-5.87],"tiang":[0.2,0.45,0.68],"tebal":0.026,"celah":0.006,"warna":"#9a9a62"},
+  {"j":"sayap","id":"rusukr","dari":"^sayap[ab]?r$","st":[0.54,1.13,1.73,2.32,2.91,3.5,4.1,4.69,5.28,5.87],"tiang":[0.2,0.45,0.68],"tebal":0.026,"celah":0.006,"warna":"#9a9a62"},
+  {"j":"gading","id":"gading","dari":"^badan$","z":[-5.51,-5.01,-4.52,-4.03,-3.54,-3.04,-2.55],"y":[2.15,2.13,2.11,2.08,2.06,2.03,2],"xy":[0,0],"n":40,"dalam":0.048,"tebal":0.041,"senta":0,"celah":0.014,"warna":"#9a9a62"}
+ ],
+ "isi": [
+  {"k":"mesin-bintang-ganda","id":"mesin","p":[0,1.9,1.069],"s":0.882},
+  {"k":"meriam-pesawat","id":"meriamsr","p":[2.35,1.7,0.402],"s":0.95},
+  {"k":"kotak-amunisi","id":"pelurusr","p":[2.13,1.62,-0.757],"s":[0.7,0.42,0.7]},
+  {"k":"meriam-pesawat","id":"meriamsl","p":[-2.38,1.7,0.402],"s":0.95},
+  {"k":"kotak-amunisi","id":"pelurusl","p":[-2.13,1.62,-0.757],"s":[0.7,0.42,0.7]},
+  {"k":"meriam-pesawat","id":"meriamsr","p":[2.78,1.74,0.322],"s":0.903},
+  {"k":"kotak-amunisi","id":"pelurusr","p":[3.09,1.692,-0.579],"s":[0.42,0.252,0.42]},
+  {"k":"meriam-pesawat","id":"meriamsl","p":[-2.75,1.74,0.322],"s":0.903},
+  {"k":"kotak-amunisi","id":"pelurusl","p":[-2.53,1.678,-0.779],"s":[0.55,0.33,0.55]},
+  {"k":"tangki-sayap","id":"tangkisl","p":[-0.836,1.445,-0.148],"s":[1.5,2.744,1.5],"ulur":{"0":0.33,"2":0.4}},
+  {"k":"tangki-sayap","id":"tangkisl","p":[-0.836,1.494,-0.805],"s":[1.5,1.626,1.5],"ulur":{"0":0.33,"2":0.37}},
+  {"k":"tangki-sayap","id":"tangkisr","p":[0.836,1.445,-0.148],"s":[1.5,2.744,1.5],"ulur":{"0":0.33,"2":0.4}},
+  {"k":"tangki-sayap","id":"tangkisr","p":[0.836,1.494,-0.805],"s":[1.5,1.626,1.5],"ulur":{"0":0.33,"2":0.37}},
+  {"k":"tangki-bbm","id":"tangki","p":[0,1.775,-1.955],"s":0.717,"ulur":{"0":0.63,"2":2.09}},
+  {"k":"radio","id":"radio","p":[[-0.034,1.843,-3.126,1.571]],"s":0.972},
+  {"k":"tangki-lonjong","id":"botol","p":[0.008,1.601,-1.66],"s":0.7},
+  {"k":"aki","id":"aki","p":[-0.024,1.266,-0.207]}
+ ],
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":1.942,"atas":"badanatas","bawah":"badanbawah"},
+  {"dari":"gading","n":[0,1,0],"d":1.942,"atas":"gadingatas","bawah":"gadingbawah"}
+ ],
+ "item": [
+  {"id":"mesin","pakai":"mesinbintangudara"}
+ ],
+ "kali": 0.92,
+ "susun": {"jarak":0.31}
+}

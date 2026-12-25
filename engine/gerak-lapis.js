@@ -380,6 +380,66 @@
     const siku = S0.clone().addScaledVector(dn, ca * l1).addScaledVector(pp, sa * l1);
     A.arahkan(a, f, siku); A.arahkan(f, h, S0.clone().addScaledVector(dn, jarak));
   }
+  /* ---------- 2d. tanah tidak rata ----------
+     Dipanggil paling akhir (sesudah klip, senapan, tangan). Klipnya tetap dihitung di tanah datar; di sini tiap kaki digeser setinggi tanah di bawahnya,
+     pinggul turun mengikuti kaki tumpuan yang lebih rendah, dan telapak dimiringkan mengikuti permukaan.
+     tinggi(x, z) → y dunia; o.y0 = tinggi dunia tempat pose datar berpijak (bawaan: letak model). o.ikut = benda lepas (senapan) yang digeser bersama badan.
+     → geseran pinggul (satuan dunia) */
+  function pijakMedan(R, tinggi, o = {}) {
+    const { THREE, B, A, model } = R, S = model.matrixWorld.getMaxScaleOnAxis(), m = x => x / R.k * S, y0 = o.y0 !== undefined ? o.y0 : A.P(model).y, UP = new THREE.Vector3(0, 1, 0), D = {};
+    for (const s of ['Left', 'Right']) { const f = A.P(B[s + 'Foot']), t = B[s + 'ToeBase'] ? A.P(B[s + 'ToeBase']) : f.clone(), dp = t.clone().sub(f); dp.y = 0; const L = dp.length() || 1; dp.divideScalar(L); const sp = new THREE.Vector3().crossVectors(UP, dp);
+      // bidang tanah di bawah sol: tumit, bola kaki, ujung jari, kiri-kanan
+      const pt = [[-m(.07), 0], [L * .5, -m(.045)], [L * .5, m(.045)], [L + m(.03), 0], [L + m(.09), 0]].map(([u, v]) => { const x = f.x + dp.x * u + sp.x * v, z = f.z + dp.z * u + sp.z * v; return [u, v, tinggi(x, z) - y0]; });
+      const n = pt.length, mu = pt.reduce((a, p) => a + p[0], 0) / n, mh = pt.reduce((a, p) => a + p[2], 0) / n, suu = pt.reduce((a, p) => a + (p[0] - mu) ** 2, 0), a = jepit(pt.reduce((q, p) => q + (p[0] - mu) * p[2], 0) / suu, -.6, .6), b = jepit((pt[2][2] - pt[1][2]) / (pt[2][1] - pt[1][1]), -.5, .5);
+      const h0 = mh - a * mu, angkat = Math.max(...pt.map(p => p[2] - (h0 + a * p[0] + b * p[1]))), rendah = Math.min(f.y - m(R.rest[s + 'Foot'].pw.y * R.k), t.y - m((R.rest[s + 'ToeBase'] || R.rest[s + 'Foot']).pw.y * R.k)) - y0;
+      D[s] = { f, q: A.wq(B[s + 'Foot']), lutut: A.P(B[s + 'Leg']), dy: h0 + angkat, w: 1 - sst(m(.04), m(.24), rendah), n: dp.clone().multiplyScalar(-a).addScaledVector(sp, -b).add(UP).normalize() }; }
+    // kaki yang sedang terayun tidak menarik pinggul turun ke lubang di bawahnya
+    const e = s => { const l = D[s === 'Left' ? 'Right' : 'Left']; return D[s].dy + (1 - D[s].w) * Math.max(0, l.dy - D[s].dy); }, geser = minLembut([e('Left'), e('Right')], m(.03)) + m(.03) * Math.log(2) * (1 - Math.min(1, Math.abs(e('Left') - e('Right')) / m(.06)));
+    const h = B.Hips; h.position.copy(h.parent.worldToLocal(A.P(h).add(new THREE.Vector3(0, geser, 0)))); model.updateMatrixWorld(true);
+    for (const x of o.ikut || []) { if (!x.parent) continue; x.position.copy(x.parent.worldToLocal(x.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0, geser, 0)))); x.updateMatrixWorld(true); }
+    for (const s of ['Left', 'Right']) { const d = D[s], a = B[s + 'UpLeg'], l = B[s + 'Leg'], f = B[s + 'Foot'], S0 = A.P(a), ke = d.f.clone(), pg = d.f.y - y0; ke.y += d.dy; ke.addScaledVector(new THREE.Vector3(d.n.x, 0, d.n.z), Math.min(pg, m(.16)) * d.w);   // pergelangan ada di atas sol: ikut condong bersama telapak
+      const l1 = A.P(l).distanceTo(S0), l2 = A.P(f).distanceTo(A.P(l)), v = ke.clone().sub(S0), j = jepit(v.length(), Math.abs(l1 - l2) + 1e-5, (l1 + l2) * .9995), dn = v.normalize();
+      const kt = d.lutut.clone(); kt.y += geser; kt.sub(S0); kt.addScaledVector(dn, -kt.dot(dn)); if (kt.lengthSq() < 1e-8 * S0.lengthSq()) kt.copy(bingkai(R).maju); const mj = bingkai(R).maju; kt.normalize().addScaledVector(mj, .15); kt.addScaledVector(dn, -kt.dot(dn)).normalize();
+      const ca = jepit((l1 * l1 + j * j - l2 * l2) / (2 * l1 * j), -1, 1), lt = S0.clone().addScaledVector(dn, ca * l1).addScaledVector(kt, Math.sqrt(1 - ca * ca) * l1); A.arahkan(a, l, lt); A.arahkan(l, f, S0.clone().addScaledVector(dn, j));
+      A.setW(f, new THREE.Quaternion().slerp(new THREE.Quaternion().setFromUnitVectors(UP, d.n), .25 + .75 * d.w).multiply(d.q)); }
+    model.updateMatrixWorld(true); return geser;
+  }
+
+  /* ---------- 2e. duduk di jok setinggi apa pun ----------
+     Dipanggil sesudah klip duduk (tripo:sit). Badan atas tetap dari klip; kaki ditata ulang supaya telapak pas di lantai kendaraan.
+     o = nama di DUDUK atau { lantai, maju, buka, dongak, lutut, pinggul } dalam meter (tokoh 1,75 m):
+       lantai = jarak permukaan jok ke lantai di bawah telapak · maju = pergelangan di depan pinggul · buka = pergelangan dari garis tengah
+       dongak = telapak mendongak (radian, tumit yang menapak) · lutut = [ke luar, ke atas, ke depan] arah tekuk
+     jok = tinggi dunia permukaan jok (bawaan: 0,42 m di atas alas model, sesuai klip)
+     tangan = [ke samping, di atas jok, di depan pinggul] letak pergelangan kiri-kanan (setir, setang); tanpa ini tangan tetap di paha
+     Hasil: kurang[sisi] = jangkauan yang kurang (0 = sampai). */
+  const DUDUK = {
+    kursi: { lantai: .42, maju: .4, buka: .1, dongak: 0, lutut: [.05, .6, 1] },
+    rendah: { lantai: .3, maju: .5, buka: .11, dongak: 0, lutut: [.1, 1, .5] },
+    lesehan: { lantai: .2, maju: .6, buka: .12, dongak: .25, lutut: [.12, 1, .2] },
+    selonjor: { lantai: .05, maju: .57, buka: .13, dongak: .5, lutut: [.15, 1, 0] },
+    motor: { lantai: .455, maju: -.06, buka: .27, dongak: 0, lutut: [.6, 0, 1], tangan: [.36, .3, .15] },
+    bonceng: { lantai: .42, maju: .12, buka: .3, dongak: 0, lutut: [.8, .2, 1] },
+  };
+  function duduk(R, o = 'kursi', jok) {
+    const { THREE, B, A, model } = R; o = Object.assign({}, DUDUK.kursi, typeof o === 'string' ? DUDUK[o] : o); model.updateMatrixWorld(true);
+    const S = model.matrixWorld.getMaxScaleOnAxis(), m = x => x / R.k * S, F = bingkai(R), UP = new THREE.Vector3(0, 1, 0), mj = F.maju.clone(); mj.y = 0; mj.normalize(); const kn = new THREE.Vector3().crossVectors(mj, UP), y0 = jok !== undefined ? jok : A.P(model).y + m(.42), pg = A.P(B.Hips), pas = {};
+    for (const s of ['Left', 'Right']) { const sd = s === 'Left' ? -1 : 1, a = B[s + 'UpLeg'], l = B[s + 'Leg'], f = B[s + 'Foot'], t = B[s + 'ToeBase'], S0 = A.P(a), rf = R.rest[s + 'Foot'], alas = R.sol ? R.sol.lantai : 0;
+      // tinggi pergelangan di atas tumit waktu telapak mendongak: tumit (7 cm di belakang pergelangan) yang menyentuh lantai
+      const hA = (rf.pw.y - alas) * S, tm = m(.06), hm = hA * Math.cos(o.dongak) + tm * Math.sin(o.dongak);
+      const ke = new THREE.Vector3(pg.x, y0 - m(o.lantai) + hm, pg.z).addScaledVector(mj, m(o.maju)).addScaledVector(kn, sd * m(o.buka));
+      const l1 = A.P(l).distanceTo(S0), l2 = A.P(f).distanceTo(A.P(l)), v = ke.clone().sub(S0), j = jepit(v.length(), Math.abs(l1 - l2) + 1e-5, (l1 + l2) * .995), dn = v.clone().normalize(); pas[s] = v.length() - j;
+      const kt = kn.clone().multiplyScalar(sd * o.lutut[0]).addScaledVector(UP, o.lutut[1]).addScaledVector(mj, o.lutut[2]); kt.addScaledVector(dn, -kt.dot(dn)).normalize();
+      const ca = jepit((l1 * l1 + j * j - l2 * l2) / (2 * l1 * j), -1, 1), lt = S0.clone().addScaledVector(dn, ca * l1).addScaledVector(kt, Math.sqrt(1 - ca * ca) * l1);
+      A.arahkan(a, l, lt); A.arahkan(l, f, S0.clone().addScaledVector(dn, j));
+      // telapak: rangka istirahat (menapak rata), diputar ke arah hadap lalu mendongak
+      const d0 = (R.rest[s + 'ToeBase'] || rf).pw.clone().sub(rf.pw); d0.y = 0; d0.normalize().applyQuaternion(A.wq(model)); const luar = sd * Math.min(.9, .12 + (o.lutut[0] > .5 ? .25 : 0)), arah = mj.clone().multiplyScalar(Math.cos(luar)).addScaledVector(kn, Math.sin(luar)), kiri = new THREE.Vector3().crossVectors(UP, arah);
+      A.setW(f, new THREE.Quaternion().setFromAxisAngle(kiri, -o.dongak).multiply(new THREE.Quaternion().setFromUnitVectors(d0, arah)).multiply(A.wq(model)).multiply(rf.w)); }
+    if (o.tangan) for (const s of ['Left', 'Right']) { const sd = s === 'Left' ? -1 : 1, ke = new THREE.Vector3(pg.x, y0 + m(o.tangan[1]), pg.z).addScaledVector(mj, m(o.tangan[2])).addScaledVector(kn, sd * m(o.tangan[0])), b = A.P(B[s + 'Arm']);
+      pas['tangan' + s] = Math.max(0, ke.distanceTo(b) - (R.lengan[s][0] + R.lengan[s][1]) * S); ik(R, s, ke, kn.clone().multiplyScalar(sd * .8).addScaledVector(UP, -1).addScaledVector(mj, -.3)); }
+    model.updateMatrixWorld(true); if (!o.tangan) tabrak(R, { sisi: ['Left', 'Right'] }); return pas;
+  }
+
   // arah telapak (normal sisi dalam telapak) dari tulang jari: jari tengah = arah jari, telunjuk−kelingking = melintang ke ibu jari
   function normalTelapak(R, sisi) {
     const { A, B } = R, h = A.P(B[sisi + 'Hand']), f = A.P(B[sisi + 'HandMiddle1']).sub(h).normalize(), a = A.P(B[sisi + 'HandIndex1']).sub(A.P(B[sisi + 'HandPinky1'])).normalize();
@@ -732,5 +792,5 @@
     return out;
   }
 
-  return { tokoh, rig, sumber, alihkan, pemindah, tanah, pijak, turunkan, telapak, siapkanKlip, terapKlip, siapkanSenjata, kalibrasiTelapak, terapKalibrasi, uraiTelapak, normalTelapak, senjata, jadwal, tabrak, siapkanKepala, ukur, ik, bingkai, bingkaiDada, cekBadan, keIstirahat, SIKAP, SENAPAN, nm };
+  return { tokoh, rig, sumber, alihkan, pemindah, tanah, pijak, turunkan, telapak, siapkanKlip, terapKlip, siapkanSenjata, kalibrasiTelapak, terapKalibrasi, uraiTelapak, normalTelapak, senjata, jadwal, tabrak, siapkanKepala, ukur, ik, pijakMedan, duduk, DUDUK, bingkai, bingkaiDada, cekBadan, keIstirahat, SIKAP, SENAPAN, nm };
 });

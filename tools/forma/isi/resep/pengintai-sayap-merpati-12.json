@@ -1,0 +1,22 @@
+{
+ "dasar": "pesawat",
+ "peta": "kanopi*12 [badan!,sirip!] [badan*4,x] [sayapbl,sayapbr,badan*2,sayapbtl,badan] kursi badan*2 kokpit [badan,sayapbtr!,sayapbtl!,sayapbl*2,sayapbr*2,badan*3] x baling elevl!*2 elevr!*2 kakil*3 kakir*3 kemudi! badan kursi*2 [sayapal!,sayapar!,elevl!,elevr!] [sayapbl!,sayapbr!,elevl!,elevr!] x*24 badan*2 sayapbl sayapbr badan panel*48 baling*4 kakil*16 kakir*16 badan*14",
+ "rangka": [
+  {"j":"sayap","id":"rusukl","dari":"^sayap[ab]?l$","st":[-0.45,-1.18,-1.91,-2.64,-3.38,-4.11,-4.84,-5.57,-6.3,-7.03],"tiang":[0.2,0.45,0.68],"tebal":0.031,"celah":0.006,"warna":"#a9814e"},
+  {"j":"sayap","id":"rusukr","dari":"^sayap[ab]?r$","st":[0.45,1.18,1.91,2.64,3.38,4.11,4.84,5.57,6.3,7.03],"tiang":[0.2,0.45,0.68],"tebal":0.031,"celah":0.006,"warna":"#a9814e"},
+  {"j":"gading","id":"gading","dari":"^badan$","z":[-4.77,-4.26,-3.74,-3.23,-2.71,-2.2,-1.69],"y":[1.69,1.67,1.66,1.64,1.62,1.6,1.59],"xy":[0,0],"n":40,"dalam":0.057,"tebal":0.05,"senta":0,"celah":0.014,"warna":"#a9814e"}
+ ],
+ "isi": [
+  {"k":"mesin-segaris","id":"mesin","p":[0,1.44,1.871],"s":0.782}
+ ],
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":1.587,"atas":"badanatas","bawah":"badanbawah"},
+  {"dari":"gading","n":[0,1,0],"d":1.587,"atas":"gadingatas","bawah":"gadingbawah"}
+ ],
+ "item": [
+  {"id":"mesin","pakai":"mesinsegaris"}
+ ],
+ "dalam": "#cdb98d",
+ "kali": 1.1,
+ "susun": {"jarak":0.37}
+}

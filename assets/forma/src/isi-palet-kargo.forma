@@ -1,0 +1,8 @@
+# Pustaka isi alutsista YT-Perang — "isi-palet-kargo" (dibuat oleh tools/forma/kit-isi*.mjs; edit generatornya, bukan file ini)
+papan = box(1.9,1.6,0.06) | bevel(sharp,0.012) | move(0,0,0.03) | mat("paint", color=(0.6549,0.6745,0.651), roughness=0.45, metallic=0.3)
+peti = inst(box(0.84,0.7,0.52) | bevel(sharp,0.015) | move(0,0,0.32) | mat("paint", color=(0.6627,0.5412,0.3529), roughness=0.9, metallic=0.1), at=[(-0.44,-0.37,0),(0.44,-0.37,0),(-0.44,0.37,0),(0.44,0.37,0)], name="peti")
+petib = inst(box(0.8,0.66,0.5) | bevel(sharp,0.015) | move(0,0,0.84) | mat("paint", color=(0.4,0.4235,0.2941), roughness=0.7, metallic=0.1), at=[(-0.42,-0.35,0),(0.42,0.35,0)], name="petib")
+petic = box(0.8,0.62,0.34) | bevel(sharp,0.015) | move(0.42,-0.35,0.76) | mat("paint", color=(0.5608,0.4784,0.3333), roughness=0.9, metallic=0.1)
+bilah = inst(box(0.05,0.72,0.54) | bevel(sharp,0.006) | move(0,0,0.32) | mat("paint", color=(0.4784,0.3843,0.251), roughness=0.9, metallic=0.1), at=[(-0.72,-0.37,0),(-0.72,0.37,0),(-0.16,-0.37,0),(-0.16,0.37,0),(0.16,-0.37,0),(0.16,0.37,0),(0.72,-0.37,0),(0.72,0.37,0)], name="bilah")
+tali = inst(box(1.76,0.03,0.02) | move(0,0,0) | mat("paint", color=(0.7255,0.5961,0.298), roughness=0.55, metallic=0.1), at=[(0,-0.735,0.32),(0,0.735,0.32),(0,-0.735,0.52),(0,0.735,0.52)], name="tali")
+pita = inst(box(0.04,1.5,0.02) | move(0,0,1.1) | add(box(0.04,0.02,1.05) | move(0,-0.745,0.58)) | add(box(0.04,0.02,1.05) | move(0,0.745,0.58)) | mat("paint", color=(0.7255,0.5961,0.298), roughness=0.55, metallic=0.1), at=[(-0.42,0,0),(0.42,0,0)], name="pita")

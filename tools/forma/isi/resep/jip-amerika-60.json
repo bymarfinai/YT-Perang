@@ -1,0 +1,15 @@
+{
+ "dasar": "truk",
+ "pejal": ["^(lambung)(_b?\\d+)*$"],
+ "isi": [
+  {"k":"mesin-bensin4","id":"mesin","p":[0,0.541,0.858],"s":0.405},
+  {"k":"radiator","id":"radiator","p":[0,0.534,1.397],"s":0.481},
+  {"k":"aki","id":"aki","p":[0.253,0.534,0.843],"s":0.9}
+ ],
+ "belah": {"x":-0.166},
+ "item": [
+  {"id":"mesin","pakai":"mesin4"},
+  {"id":"kaca","pakai":"kacadepan","urai":[0,3.2,0.4],"urut":0},
+  {"id":"mga","urai":[0,3.6,0],"urut":0}
+ ]
+}

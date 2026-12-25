@@ -1,0 +1,6 @@
+# Kit alutsista YT-Perang — "ranjau-mungil-55" (dibuat oleh tools/forma/kit-alut-amunisi-27.mjs; edit generatornya, bukan file ini)
+badan = revolve([(0,0),(0.025,0),(0.028,0.003),(0.028,0.028),(0.025,0.032),(0.021,0.033),(0,0.033)],segs=30) | move(0,0,0) | move(0,0,0) | mat("paint", color=(0.3647,0.3961,0.2784), roughness=0.65, metallic=0.08)
+rusuk = inst(box(0.003,0.0034,0.024) | mat("paint", color=(0.3647,0.3961,0.2784), roughness=0.65, metallic=0.08), at=[(0.0274,0,0.016),(0.0137,0.0237,0.016),(-0.0137,0.0237,0.016),(-0.0274,0,0.016),(-0.0137,-0.0237,0.016),(0.0137,-0.0237,0.016)], rot=[(0,0,0),(0,0,60),(0,0,120),(0,0,180),(0,0,240),(0,0,300)], name="rusuk")
+r_tutup_cakram = revolve([(0,0.031),(0.019,0.031),(0.019,0.037),(0.015,0.04),(0,0.04)],segs=26) | move(0,0,0) | move(0,0,0) | mat("paint", color=(0.2471,0.2902,0.2196), roughness=0.65, metallic=0.06)
+r_tutup_panah = inst(box(0.018,0.003,0.003) | mat("paint", color=(0.7882,0.6353,0.1529), roughness=0.55, metallic=0.1), at=[(0,0,0.04)], name="r_tutup_panah")
+tali = tube([(0.026,-0.01,0.026),(0.036,-0.018,0.014),(0.03,-0.03,0.002),(0.006,-0.038,0.002)], r=0.0013, segs=6) | move(0,0,0) | mat("rope", color=(0.7216,0.6039,0.4), roughness=0.95, metallic=0)

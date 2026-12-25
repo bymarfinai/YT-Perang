@@ -1,0 +1,24 @@
+{
+ "dasar": "pesawat",
+ "peta": "[siripr,badan*4] sayapr kamera*2 sayapl sayapr balingl balingr badan dudukan ekor! balingl balingr badan! [sayapl!,sayapr!,sayapl,sayapr,sayapl,sayapr] [sayapl!,sayapr!] x*2 [siripr!,ekor!] sayapr*2 ekor balingl*6 balingr*6",
+ "isi": [
+  {"k":"baterai-drone","id":"baterai","p":[0,0.315,0.583],"s":0.179},
+  {"k":"baterai-drone","id":"baterai","p":[0,0.315,0.454],"s":0.109},
+  {"k":"papan-drone","id":"kendali","p":[0.088,0.315,0.583],"s":0.181}
+ ],
+ "sayat": [
+  {"dari":"sayapl","n":[0.005,1,0],"d":0.325,"atas":"sayapal","bawah":"sayapbl"},
+  {"dari":"sayapr","n":[-0.005,1,0],"d":0.325,"atas":"sayapar","bawah":"sayapbr"},
+  {"dari":"badan","n":[0,1,0],"d":0.356,"atas":"badanatas","bawah":"badanbawah"}
+ ],
+ "item": [
+  {"id":"ekor","pakai":"elev","urai":[0,0.059,-0.19],"urut":1,"belah":false},
+  {"id":"dudukan","pakai":"dudukandrone","belah":false,"urai":[0,0,0],"urut":0},
+  {"id":"kamera","pakai":"kameradrone","urai":[0,-0.006,0.284],"urut":0,"baris":true,"belah":false}
+ ],
+ "belah": {"tebal":0.005},
+ "tebal": 0.005,
+ "batasKupas": 0.011,
+ "kali": 0.12,
+ "susun": {"jarak":0.04}
+}

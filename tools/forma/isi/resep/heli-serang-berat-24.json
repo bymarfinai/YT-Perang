@@ -1,0 +1,37 @@
+{
+ "dasar": "heli",
+ "besar": 1.19,
+ "tebal": 0.035,
+ "pejal": ["^(badan|pipi_l|pipi_r|punggung|punuk)$"],
+ "batasKupas": 0.1,
+ "buang": ["^badan_garis|_garis(_\\d+)?$"],
+ "bilah": {"rotor":[0.12,1.37,2.62,-2.4,-1.14]},
+ "belah": {"x":0},
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":1.909,"atas":"badanatas","bawah":"badanbawah"},
+  {"dari":"gading","n":[0,1,0],"d":1.909,"atas":"gadingatas","bawah":"gadingbawah"}
+ ],
+ "rangka": [
+  {"j":"gading","id":"gading","dari":"^(r_bukaa_)?(badan|gelembung|gondola)$","z":[-8.63,-5.94,-5.26,-4.59,-3.92,-3.25,-2.57,-1.9,-1.23,-0.55,0.12,0.79,1.46,2.14,2.81,3.48,4.15],"y":[1.86,2.23,1.83,2.16,2.01,1.87,1.91,1.94,2.06,2.03,2.03,2.21,1.72,1.91,1.76,1.73,1.46],"xy":[0,0],"n":40,"dalam":0.05,"tebal":0.05,"celah":0.012,"warna":"#9a9a62"}
+ ],
+ "isi": [
+  {"k":"mesin-turboshaft","id":"mesinl","p":[-1.041,2.318,-0.967],"s":1.023},
+  {"k":"mesin-turboshaft","id":"mesinr","p":[1.039,2.318,-0.967],"s":1.023},
+  {"k":"gearbox-heli","id":"gearbox","p":[0,2.777,0],"s":[0.46,0.285,0.46]},
+  {"k":"gearbox-sudut","id":"sudut","p":[0,2.468,-3.56],"s":0.476},
+  {"k":"tangki-bbm","id":"tangki","p":[0.3,1.589,-2.363],"s":0.689},
+  {"k":"kotak-elektronik","id":"elektronik","p":[[0,1.287,4.517,3.142]],"s":1.249},
+  {"k":"kotak-elektronik","id":"elektronik","p":[[-0.037,2.237,-2.183,-1.571],[0.063,2.737,-1.983,-1.571]],"s":1.171},
+  {"k":"aki","id":"aki","p":[0.08,0.937,3.444],"s":0.831},
+  {"k":"kotak-amunisi","id":"amunisi","p":[[0.05,2.237,1.517,1.571]],"s":1.35},
+  {"k":"kotak-amunisi","id":"amunisi","p":[[0.05,2.237,0.767,1.571]],"s":1.121},
+  {"k":"pemadam","id":"pemadam","p":[-0.261,1.787,0.85]},
+  {"k":"poros","id":"porosekor","p":[0,2.964,-1.034],"r":[0.076,0,0],"s":0.5,"ulur":{"2":2.884}},
+  {"k":"poros","id":"porosekor","p":[0,2.744,-2.531],"r":[-0.353,0,0],"s":0.5,"ulur":{"2":3.072}}
+ ],
+ "item": [
+  {"id":"nasell","potong":-1.04},
+  {"id":"naselr","potong":1.04}
+ ],
+ "tempel": ["^(knalpot_l|knalpot_r|mesin_l|mesin_r|sayap_l|sayap_r|sirip)$"]
+}

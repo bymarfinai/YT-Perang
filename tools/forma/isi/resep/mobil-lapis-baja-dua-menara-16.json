@@ -1,0 +1,44 @@
+{
+ "dasar": "roda",
+ "angkat": 0.7,
+ "pejal": ["^(lambung)(_b?\\d+)*$","^(r_menaraa_kulit|r_menarab_kulit)(_b?\\d+)*$"],
+ "isi": [
+  {"k":"mesin-bensin4","id":"mesin","p":[0,0.753,1.16],"s":0.55},
+  {"k":"gearbox-truk","id":"gearbox","p":[0,0.953,0.369],"s":0.55},
+  {"k":"poros","id":"poros","p":[0,0.799,-0.825],"s":0.55,"ulur":{"2":3.144}},
+  {"k":"kursi-bulat","id":"sopir","p":[0.306,0.744,0.27],"s":0.92},
+  {"k":"kemudi-truk","id":"sopir","p":[0.386,0.744,0.527],"s":0.487},
+  {"k":"pangkal-otomatis","id":"pangkalkecil","p":[[-0.4,2.2,0.22],[0.4,2.2,-0.42]],"s":0.486},
+  {"k":"kursi-bulat","id":"awakkecil","p":[[-0.4,0.744,-0.04],[0.4,0.744,-0.68]],"s":0.92},
+  {"k":"kursi-awak","id":"kursiawak","p":[[-0.309,0.743,-0.541],[0.303,0.743,-1.181]],"s":0.92},
+  {"k":"tangki-bbm","id":"tangkil","p":[-0.375,0.746,-1.32],"s":0.948,"ulur":{"0":0.475,"2":0.949}},
+  {"k":"tangki-bbm","id":"tangkir","p":[0.55,0.785,-0.24],"s":0.69,"ulur":{"0":0.377,"2":0.725}},
+  {"k":"radiator","id":"radiator","p":[0,0.744,1.882],"s":0.586},
+  {"k":"peti","id":"peti","p":[[-0.38,0.744,0.42,1.571]],"s":0.9}
+ ],
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":1.338,"atas":"lambungatas","bawah":"lambungbawah"}
+ ],
+ "belah": {"x":-0.315},
+ "item": [
+  {"id":"lambungatas","pakai":"badantua"},
+  {"id":"fl","urai":[-1.5,0.4,0],"urut":0,"belah":"l"},
+  {"id":"fr","urai":[1.5,0.4,0],"urut":0},
+  {"id":"larasa","ikut":"menaraa"},
+  {"id":"larasb","ikut":"menarab"},
+  {"id":"menaraa","urai":[0,3.7,0],"urut":0},
+  {"id":"menarab","urai":[0,3.7,0],"urut":0},
+  {"id":"palkaa","ikut":"menaraa"},
+  {"id":"palkab","ikut":"menarab"},
+  {"id":"pintul","urai":[-1.5,0.4,0],"urut":0,"belah":"l"},
+  {"id":"pintur","urai":[1.5,0.4,0],"urut":0},
+  {"id":"rl","urai":[-1.5,0.4,0],"urut":0,"belah":"l"},
+  {"id":"rr","urai":[1.5,0.4,0],"urut":0},
+  {"id":"mesin","pakai":"mesin4","urai":[-0.3,1.6,1.1]},
+  {"id":"gearbox","urai":[0,1.15,-0.5]},
+  {"id":"tangkil","pakai":"tangkibbm"},
+  {"id":"tangkir","pakai":"tangkibbm"},
+  {"id":"sopir","pakai":"sopirroda"},
+  {"id":"lambungbawah","inti":false,"urai":[0,0,0],"urut":1}
+ ]
+}

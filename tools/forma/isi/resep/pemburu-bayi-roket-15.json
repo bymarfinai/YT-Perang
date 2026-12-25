@@ -1,0 +1,28 @@
+{
+ "dasar": "pesawat",
+ "peta": "kanopi*6 [badan!*2,kemudi,kokpit,kemudi*3] badan [badan!,sayapal!,sayapbl,sayapbr,sayapatl!,sayapbtl,sayapatl!,sayapbtr] [badan,sayapar!,sayapbtr*2,kemudi,elevl,elevl!,elevr] [badan!,sayapbl!,sayapbr!,sayapbtl!,sayapbtr!,elevl!,elevr!] kursi [x,badan] badan kokpit badan*5 [badan,sayapbtl,sayapar,badan*3] x [sayapatl,sayapatr,sayapbtr] sayapbtl*3 sayapbtr*3 baling elevl!*3 elevr!*3 kakil*2 kakir*2 kemudi! badan [sayapal!,sayapar!,sayapatl!*2,sayapatr!,elevl!,elevl,elevr!,elevr] x*28 badan*2 sayapal sayapbtl sayapbr sayapbtr badan sayapbl sayapbr sayapal sayapar sayapbtl sayapbtr sayapbtl sayapbtr panel*24 badan*2 x*9 badan x*9 baling*4 roket1l roket1r roket1l roket1r roket1l roket1r roket1l roket1r mgdepan*2 sayapatr*5",
+ "rangka": [
+  {"j":"sayap","id":"rusukl","dari":"^sayap[ab]?l$","st":[-0.43,-0.77,-1.11,-1.45,-1.79,-2.12,-2.46,-2.8,-3.14,-3.48],"tiang":[0.2,0.45,0.68],"tebal":0.024,"celah":0.006,"warna":"#a9814e"},
+  {"j":"sayap","id":"rusukr","dari":"^sayap[ab]?r$","st":[0.43,0.77,1.11,1.45,1.79,2.12,2.46,2.8,3.14,3.48],"tiang":[0.2,0.45,0.68],"tebal":0.024,"celah":0.006,"warna":"#a9814e"},
+  {"j":"sayap","id":"rusuktl","dari":"^sayap[ab]?tl$","st":[-0.35,-0.72,-1.08,-1.45,-1.82,-2.18,-2.55,-2.92,-3.29,-3.65],"tiang":[0.2,0.45,0.68],"tebal":0.024,"celah":0.006,"warna":"#a9814e"},
+  {"j":"sayap","id":"rusuktr","dari":"^sayap[ab]?tr$","st":[0.35,0.72,1.08,1.45,1.82,2.18,2.55,2.92,3.29,3.65],"tiang":[0.2,0.45,0.68],"tebal":0.024,"celah":0.006,"warna":"#a9814e"},
+  {"j":"gading","id":"gading","dari":"^badan$","z":[-2.78,-2.31,-1.83,0.06,0.53],"y":[1.37,1.34,1.31,1.24,1.23],"xy":[0,0],"n":40,"dalam":0.046,"tebal":0.04,"senta":0,"celah":0.014,"warna":"#a9814e"}
+ ],
+ "isi": [
+  {"k":"mesin-putar","id":"mesin","p":[0,1.24,0.819],"s":0.761},
+  {"k":"tangki-bbm","id":"tangki","p":[0,1.023,0.266],"s":0.72,"ulur":{"0":0.83,"2":0.59}}
+ ],
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":1.265,"atas":"badanatas","bawah":"badanbawah"},
+  {"dari":"gading","n":[0,1,0],"d":1.265,"atas":"gadingatas","bawah":"gadingbawah"}
+ ],
+ "item": [
+  {"id":"roket1l","pakai":"roketgantung","urai":[-2.43,0,0.5],"urut":0,"baris":true,"belah":"l"},
+  {"id":"roket1r","pakai":"roketgantung","urai":[2.43,0,0.5],"urut":0,"baris":true,"belah":false},
+  {"id":"mesin","pakai":"mesinputar"},
+  {"id":"mgdepan","pakai":"senapanputar","urai":[0,4.6,-0.4],"urut":0,"belah":false,"baris":true}
+ ],
+ "dalam": "#cdb98d",
+ "kali": 0.58,
+ "susun": {"jarak":0.2}
+}

@@ -1,0 +1,3 @@
+# Pustaka isi alutsista YT-Perang — "isi-sel-gas" (dibuat oleh tools/forma/kit-isi*.mjs; edit generatornya, bukan file ini)
+kantong = revolve([(0,-0.5),(0.72,-0.5),(0.93,-0.44),(1,-0.3),(1,0.3),(0.93,0.44),(0.72,0.5),(0,0.5)], segs=28) | rot(90,0,0) | mat("paint", color=(0.851,0.8039,0.6588), roughness=0.95, metallic=0.1)
+tali = inst(revolve([(0.99,-0.006),(1.006,-0.006),(1.006,0.006),(0.99,0.006),(0.99,-0.006)], segs=28) | rot(90,0,0) | mat("paint", color=(0.6627,0.5059,0.3059), roughness=0.9, metallic=0.1), at=[(0,-0.18,0),(0,0.18,0)], name="tali")

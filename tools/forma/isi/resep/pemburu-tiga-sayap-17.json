@@ -1,0 +1,28 @@
+{
+ "dasar": "pesawat",
+ "peta": "[badan!,x,badan,badan!,sayapatl!,sayapatr!,sayapal!,sayapar!,sayapml!,sayapmr!,elevl!,elevr!] [badan*4,x] kursi badan kokpit [badan*2,sayapbr*2,badan,sayapbtr] badan*2 [badan*3,sayapbl] kakil kakir x sayapal sayapar sayapbtl*2 sayapbtr*2 baling elevl!*2 elevr!*2 kakil*2 kakir*2 kemudi!*2 badan sayapatl! sayapbtl! [sayapbtl!,sayapbtr!,sayapbl!,sayapbr!,sayapml!,sayapmr!,elevl!,elevr!] x*7 sayapatr! sayapbtr! x*35 sayapbl sayapbr sayapal sayapar badan panel*24 x*9 badan x*9 baling*4 mgdepan*4 badan*10",
+ "rangka": [
+  {"j":"sayap","id":"rusukl","dari":"^sayap[ab]?l$","st":[-0.43,-0.76,-1.09,-1.42,-1.75,-2.08,-2.41,-2.74],"tiang":[0.2,0.45,0.68],"tebal":0.024,"celah":0.006,"warna":"#a9814e"},
+  {"j":"sayap","id":"rusukr","dari":"^sayap[ab]?r$","st":[0.43,0.76,1.09,1.42,1.75,2.08,2.41,2.74],"tiang":[0.2,0.45,0.68],"tebal":0.024,"celah":0.006,"warna":"#a9814e"},
+  {"j":"sayap","id":"rusuktl","dari":"^sayap[ab]?tl$","st":[-0.43,-0.77,-1.1,-1.44,-1.78,-2.12,-2.46,-2.8,-3.14,-3.48],"tiang":[0.2,0.45,0.68],"tebal":0.024,"celah":0.006,"warna":"#a9814e"},
+  {"j":"sayap","id":"rusuktr","dari":"^sayap[ab]?tr$","st":[0.43,0.77,1.1,1.44,1.78,2.12,2.46,2.8,3.14,3.48],"tiang":[0.2,0.45,0.68],"tebal":0.024,"celah":0.006,"warna":"#a9814e"},
+  {"j":"gading","id":"gading","dari":"^badan$","z":[-2.82,-2.35,-1.87,-1.4],"y":[1.57,1.54,1.55,1.59],"xy":[0,0],"n":40,"dalam":0.046,"tebal":0.04,"senta":0,"celah":0.014,"warna":"#a9814e"}
+ ],
+ "isi": [
+  {"k":"mesin-putar","id":"mesin","p":[0,1.5,0.83],"s":0.971},
+  {"k":"tangki-bbm","id":"tangki","p":[0,1.248,0.317],"s":0.857,"ulur":{"0":0.7,"2":0.49}}
+ ],
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":1.495,"atas":"badanatas","bawah":"badanbawah"},
+  {"dari":"gading","n":[0,1,0],"d":1.495,"atas":"gadingatas","bawah":"gadingbawah"}
+ ],
+ "item": [
+  {"id":"mesin","pakai":"mesinputar"},
+  {"id":"sayapml","pakai":"sayap","urai":[-1.6,0.9,0],"urut":1,"baris":true,"belah":"l"},
+  {"id":"sayapmr","pakai":"sayap","urai":[1.6,0.9,0],"urut":1,"baris":true,"belah":false},
+  {"id":"mgdepan","pakai":"senapanputar","urai":[0,4.6,-0.4],"urut":0,"belah":false,"baris":true}
+ ],
+ "dalam": "#cdb98d",
+ "kali": 0.55,
+ "susun": {"jarak":0.19}
+}

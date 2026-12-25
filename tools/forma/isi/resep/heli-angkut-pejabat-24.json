@@ -1,0 +1,35 @@
+{
+ "dasar": "heli",
+ "besar": 0.88,
+ "tebal": 0.035,
+ "pejal": ["^(badan|punggung)$"],
+ "batasKupas": 0.1,
+ "buang": ["^badan_garis|_garis(_\\d+)?$"],
+ "bilah": {"rotor":[1.87,-2.85,-1.28,0.29]},
+ "belah": {"x":0},
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":1.084,"atas":"badanatas","bawah":"badanbawah"},
+  {"dari":"gading","n":[0,1,0],"d":1.084,"atas":"gadingatas","bawah":"gadingbawah"}
+ ],
+ "rangka": [
+  {"j":"gading","id":"gading","dari":"^(r_bukaa_)?(badan|gelembung|gondola)$","z":[-8.41,-7.72,-7.03,-6.34,-5.65,-2.88,-2.19,-1.5,-0.81,-0.12,0.57,1.26,1.95,3.34,4.03,4.72],"y":[2.07,2.07,2.04,2.04,1.87,1.28,1.28,1.28,1.28,1.28,1.28,1.28,1.28,1.28,1.3,1.54],"xy":[0,0],"n":40,"dalam":0.05,"tebal":0.05,"celah":0.012,"warna":"#9a9a62"}
+ ],
+ "isi": [
+  {"k":"mesin-turboshaft","id":"mesinl","p":[-0.741,2.844,-0.452],"s":0.799},
+  {"k":"mesin-turboshaft","id":"mesinr","p":[0.739,2.844,-0.452],"s":0.799},
+  {"k":"gearbox-heli","id":"gearbox","p":[0,2.382,0],"s":[1.15,0.713,1.15]},
+  {"k":"gearbox-sudut","id":"sudut","p":[0,2.639,-4.32],"s":0.648},
+  {"k":"tangki-bbm","id":"tangki","p":[[0,2.3,1.755,1.571]],"s":0.883},
+  {"k":"kotak-elektronik","id":"elektronik","p":[[-0.194,1.248,1.735,-1.571],[0.406,1.248,1.735,-1.571]],"s":1.035},
+  {"k":"aki","id":"aki","p":[0.178,1.248,4.554],"s":0.94},
+  {"k":"pemadam","id":"pemadam","p":[-0.511,1.048,3.49]},
+  {"k":"poros","id":"porosekor","p":[0,2.608,-1.062],"r":[0.901,0,0],"s":0.7,"ulur":{"2":1.52}},
+  {"k":"poros","id":"porosekor","p":[0,2.859,-2.805],"r":[-0.135,0,0],"s":0.7,"ulur":{"2":3.936}}
+ ],
+ "item": [
+  {"id":"nasell","potong":-0.74},
+  {"id":"naselr","potong":0.74}
+ ],
+ "pecah": {"pola":"^(r_bukaa_)?g\\d+$","isi":[["badan",1,-0.82,1.22,-9.6,0.82,2.28,-5.02],["badan",1,-1.09,2.12,-9.6,1.09,3.28,4.55],["nasell",0,-1.14,1.14,3.4,-0.04,2.31,5.4],["naselr",0,0.04,1.14,3.4,1.14,2.31,5.4],["sirip",0,-0.48,1.11,-10.55,2,4,-3.54],["lantai",0,-0.87,0.59,-3.2,0.87,0.64,4.8],["badan",1,-1.92,0.44,-5.42,1.92,2.12,5.6]]},
+ "tempel": ["^(knalpot_l|knalpot_r|mesin_l|mesin_r|sirip)$"]
+}

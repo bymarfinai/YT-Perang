@@ -1,0 +1,32 @@
+{
+ "dasar": "pesawat",
+ "peta": "[kanopi,badan*3,x] [kanopi,sayapl,badan] [badan!,sayapl,sayapr,sayapl!*2,sayapr!*2,elevl!,elevr!,badan] [badan*2,x*5] kursi kokpit [badan,sayapl*2,sayapr*2] kakil*2 kakir*2 [kanopi,badan,kanopi*9] kanopi sayapl sayapr x badan sayapbl sayapbr baling elevl!*2 elevr!*2 kakil*2 kakir*2 kanopi*2 kemudi! kakid*2 badan [sirip!,elevl!,elevr!] sayapl sayapr panel*24 x*7 badan x*26 baling*6 kakil*6 kakir*6 kakid*6 kakil kakir",
+ "rangka": [
+  {"j":"sayap","id":"rusukl","dari":"^sayap[ab]?l$","st":[-0.54,-1.08,-1.61,-2.15,-2.68,-3.22,-3.76,-4.29,-4.83,-5.37],"tiang":[0.2,0.45,0.68],"tebal":0.024,"celah":0.006,"warna":"#9a9a62"},
+  {"j":"sayap","id":"rusukr","dari":"^sayap[ab]?r$","st":[0.54,1.08,1.61,2.15,2.68,3.22,3.76,4.29,4.83,5.37],"tiang":[0.2,0.45,0.68],"tebal":0.024,"celah":0.006,"warna":"#9a9a62"},
+  {"j":"gading","id":"gading","dari":"^badan$","z":[-4.39,-3.89,-3.39,0.13],"y":[1.89,1.84,1.79,1.61],"xy":[0,0],"n":40,"dalam":0.046,"tebal":0.04,"senta":0,"celah":0.014,"warna":"#9a9a62"}
+ ],
+ "isi": [
+  {"k":"mesin-bintang-ganda","id":"mesin","p":[0,1.62,0.898],"s":0.825},
+  {"k":"tangki-sayap","id":"tangkisl","p":[-0.808,1.237,-0.455],"s":1.366,"ulur":{"0":0.32,"2":0.39}},
+  {"k":"tangki-sayap","id":"tangkisl","p":[-0.808,1.237,-1.05],"s":1.366,"ulur":{"0":0.32,"2":0.36}},
+  {"k":"tangki-sayap","id":"tangkisr","p":[0.808,1.227,-0.455],"s":1.366,"ulur":{"0":0.32,"2":0.39}},
+  {"k":"tangki-sayap","id":"tangkisr","p":[0.808,1.237,-1.05],"s":1.366,"ulur":{"0":0.32,"2":0.36}},
+  {"k":"tangki-bbm","id":"tangki","p":[0,1.318,0.089],"s":1.016,"ulur":{"0":0.83,"2":0.36}},
+  {"k":"tangki-bbm","id":"tangki","p":[0,1.429,-1.981],"s":0.853,"ulur":{"0":0.7,"2":1.24}},
+  {"k":"radio","id":"radio","p":[[-0.036,1.553,-2.925,1.571]],"s":1.034},
+  {"k":"tangki-lonjong","id":"botol","p":[0.008,1.305,-1.937],"s":0.658},
+  {"k":"aki","id":"aki","p":[-0.022,1.68,-3.525],"s":0.94}
+ ],
+ "sayat": [
+  {"dari":"sayapl","n":[0.061,0.998,0],"d":1.255,"atas":"sayapal","bawah":"sayapbl"},
+  {"dari":"sayapr","n":[-0.06,0.998,0],"d":1.255,"atas":"sayapar","bawah":"sayapbr"},
+  {"dari":"badan","n":[0,1,0],"d":1.619,"atas":"badanatas","bawah":"badanbawah"},
+  {"dari":"gading","n":[0,1,0],"d":1.619,"atas":"gadingatas","bawah":"gadingbawah"}
+ ],
+ "item": [
+  {"id":"mesin","pakai":"mesinbintangudara"}
+ ],
+ "kali": 0.84,
+ "susun": {"jarak":0.29}
+}

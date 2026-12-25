@@ -1,0 +1,16 @@
+{
+ "dasar": "peluncur",
+ "pejal": ["^(dinding|lantai|r_atapl_daun|r_atapr_daun|r_pintul_daun|r_pintur_daun)(_b?\\d+)*$"],
+ "isi": [
+  {"k":"genset","id":"genset","p":[-0.56,0.274,-5.515],"s":0.759}
+ ],
+ "belah": {"x":-0.32},
+ "item": [
+  {"id":"atapl","urai":[-1.7,4.17,0],"urut":0,"pakai":"atapluncur"},
+  {"id":"atapr","urai":[1.7,4.17,0],"urut":0,"pakai":"atapluncur"},
+  {"id":"peluncur","pakai":"tabungluncur","urai":[0,5.49,0],"urut":0},
+  {"id":"pintul","pakai":"pintu","urai":[-1.6,1.6,0],"urut":0},
+  {"id":"pintur","pakai":"pintu","urai":[1.6,1.6,0],"urut":0},
+  {"id":"rudal","pakai":"rudaljelajah","urai":[0,5.49,7.86],"urut":0,"belah":"l"}
+ ]
+}

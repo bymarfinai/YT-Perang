@@ -1,0 +1,55 @@
+{
+ "dasar": "kapal",
+ "besar": 0.6,
+ "panjang": 36.47,
+ "tebal": 0.07,
+ "batasKupas": 0.09,
+ "kubah": ["meriam1"],
+ "pejal": ["^(garis_air|lambung|lunas)$"],
+ "tempel": ["^(bangunan1|anjungan)$"],
+ "bagian": [
+  {"id":"tiang","kotak":[-0.64,7.74,4.11,0.64,9.34,5.38]},
+  {"id":"tiang","kotak":[-0.49,5.5,-4.73,0.49,7.33,-2.38]},
+  {"id":"tiang","kotak":[1.97,5.87,2.93,2.35,6.45,3.91]},
+  {"id":"tiang","kotak":[-2.35,5.87,2.93,-1.97,6.45,3.91]},
+  {"id":"tiang","kotak":[0.53,4,-8.89,2.87,5.87,-5.71]},
+  {"id":"tiang","kotak":[-2.87,4,-8.89,-0.53,5.87,-5.71]},
+  {"id":"tiang","kotak":[0.53,4,-12.54,2.87,5.87,-9.36]},
+  {"id":"tiang","kotak":[-2.87,4,-12.54,-0.53,5.87,-9.36]},
+  {"id":"tiang","kotak":[0.53,4,-16.19,2.87,5.87,-13.01]},
+  {"id":"tiang","kotak":[-2.87,4,-16.19,-0.53,5.87,-13.01]}
+ ],
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":3.6,"atas":"ka","bawah":"kb"},
+  {"dari":"ka","n":[0,0,1],"d":6.2,"atas":"atasd","bawah":"kax"},
+  {"dari":"kax","n":[0,0,1],"d":-6.2,"atas":"atast","bawah":"atasb"},
+  {"dari":"kb","n":[0,0,1],"d":6.2,"atas":"bawahd","bawah":"kbx"},
+  {"dari":"kbx","n":[0,0,1],"d":-6.2,"atas":"bawaht","bawah":"bawahb"}
+ ],
+ "rangka": [
+  {"j":"sekat","id":"sk0","dari":"badan","z":5.23,"xy":[0,2.35],"warna":"#cfd0c4","tebal":0.05,"celah":0.04,"rusuk":4,"pintu":[0,1.25,0.36,0.78]},
+  {"j":"geladak","id":"lt0","z":[6.25,12.79]},
+  {"j":"geladak","id":"lt1","z":[-6.15,6.15]},
+  {"j":"geladak","id":"lt2","z":[-12.46,-6.25]}
+ ],
+ "isi": [
+  {"k":"mesin-kapal-v16","id":"mesinr","p":[1.169,0.635,-5.537],"s":1.5,"cermin":1},
+  {"k":"meja-makan","id":"makanr","p":[0.97,0.235,2.199],"cermin":1},
+  {"k":"mesin-kapal-v16","id":"mesin","p":[0,0.635,-10.931],"s":1.25},
+  {"k":"poros","id":"porosl","p":[-1.5,0.934,-13.505],"s":0.5,"ulur":{"2":2.9}},
+  {"k":"poros","id":"porosr","p":[1.5,0.934,-13.43],"s":0.5,"ulur":{"2":2.6}},
+  {"k":"mesin-kemudi","id":"mkemudi","p":[0,0.594,-13.902],"s":0.6},
+  {"k":"ranjang-susun","id":"ranjangr","p":[0.82,0.385,8.259]},
+  {"k":"ranjang-susun","id":"ranjangl","p":[-0.701,0.235,8.259]},
+  {"k":"kursi-bulat","id":"kursiar","p":[[0.538,5.58,4.655,-1.571]],"cermin":1},
+  {"k":"ranjang-susun","id":"ranjangar","p":[1.529,5.6,3.285],"cermin":1},
+  {"k":"konsol-anjungan","id":"konsol","p":[0,5.58,5.82]},
+  {"k":"meja-peta","id":"petaa","p":[0,5.58,2.905]}
+ ],
+ "item": [
+  {"id":"lt0","ikut":"bawahd"},
+  {"id":"lt2","ikut":"bawahb"}
+ ],
+ "belah": {"x":0,"tebal":0.07,"jauh":9.96},
+ "baku": {"geladak":{"dari":"badan","y":0.23,"celah":0.04,"tebal":0.04,"langkah":0.61,"warna":"#a39c80"}}
+}

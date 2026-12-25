@@ -1,0 +1,14 @@
+{
+ "dasar": "truk",
+ "pejal": ["^(badan)(_b?\\d+)*$"],
+ "isi": [
+  {"k":"mesin-datar","id":"mesin","p":[[-0.002,0.689,-1.47,1.571]],"s":0.405},
+  {"k":"aki","id":"aki","p":[0.367,0.759,-1.444],"s":0.549}
+ ],
+ "belah": {"x":-0.32},
+ "item": [
+  {"id":"mesin","pakai":"mesinboxer","urai":[0,1.05,-0.35]},
+  {"id":"air","urai":[1.4,0.4,0],"urut":0},
+  {"id":"kaca","pakai":"kacadepan","urai":[0,3.2,0.4],"urut":0}
+ ]
+}

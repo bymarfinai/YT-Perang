@@ -1,0 +1,40 @@
+{
+ "dasar": "rantai",
+ "pejal": ["^(bak|lambung)(_b?\\d+)*$"],
+ "buang": ["palka.*_(dasar|cekungan)"],
+ "lubang": [
+  {"dari":"badan","x":-0.7,"z":1.45,"r":0.286,"y0":1.116,"y1":1.636,"n":24}
+ ],
+ "isi": [
+  {"k":"batang-torsi","id":"torsi","p":[[0,0.515,1.9],[0,0.515,1.13],[0,0.515,0.36],[0,0.515,-0.41],[0,0.515,-1.18],[0,0.515,-1.95]],"s":0.8,"ulur":{"0":2.175}},
+  {"k":"transmisi-tank","id":"transmisi","p":[[0,0.568,2.128,3.142]],"s":0.85,"ulur":{"0":2.024}},
+  {"k":"mesin-v8","id":"mesin","p":[[0,0.564,0.411,3.142]],"s":0.95},
+  {"k":"poros","id":"poros","p":[0,0.626,1.329],"s":0.62,"ulur":{"2":0.834}},
+  {"k":"kursi-awak","id":"sopir","p":[-0.743,0.563,1.312],"s":0.92},
+  {"k":"kemudi-tank","id":"sopir","p":[-0.303,0.561,1.352],"s":0.551},
+  {"k":"tangki-bbm","id":"tangkil","p":[-1.1,1.026,0.611],"s":0.806,"ulur":{"0":0.316,"2":1.613}},
+  {"k":"tangki-bbm","id":"tangkir","p":[1.06,1.026,0.611],"s":0.948,"ulur":{"0":0.316,"2":1.371}},
+  {"k":"radiator","id":"radiatorl","p":[-0.484,0.505,-0.207],"s":0.72},
+  {"k":"radiator","id":"radiatorr","p":[0.484,0.505,-0.207],"s":0.72},
+  {"k":"kotak-amunisi","id":"amunisi","p":[[0.692,0.564,0.27],[0.572,0.564,-0.63],[0.252,0.564,-0.73]],"s":0.95},
+  {"k":"aki","id":"aki","p":[[0.177,0.564,1.374],[1.027,1.124,2.094]],"s":0.95},
+  {"k":"radio","id":"radio","p":[[0.729,0.565,1.303,1.571]],"s":0.9},
+  {"k":"kotak-elektronik","id":"elektronik","p":[[-0.79,1.084,0.619],[1.07,1.124,1.459]],"s":0.95},
+  {"k":"pemadam","id":"pemadam","p":[-0.771,0.564,0.353],"s":0.95}
+ ],
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":1.07,"atas":"lambungatas","bawah":"lambungbawah"}
+ ],
+ "belah": {"x":-0.78},
+ "item": [
+  {"id":"rodal","pakai":"rodadepan"},
+  {"id":"rodar","pakai":"rodadepan"},
+  {"id":"laras","pakai":"laras","urai":[0,1.4,2.4],"urut":0,"belah":false},
+  {"id":"menara","urai":[0,3.7,0],"urut":0},
+  {"id":"mg","urai":[0,3.7,0],"urut":0},
+  {"id":"palkas","pakai":"palka","urai":[0,3.4,0],"urut":0},
+  {"id":"transmisi","urai":[0,1,1.7]},
+  {"id":"mesin","pakai":"mesinv8"},
+  {"id":"sopir","urai":[-0.35,1.35,0.9]}
+ ]
+}

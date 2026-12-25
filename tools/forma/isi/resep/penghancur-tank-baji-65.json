@@ -1,0 +1,48 @@
+{
+ "dasar": "rantai",
+ "pejal": ["^(lambung)(_b?\\d+)*$"],
+ "buang": ["palka.*_(dasar|cekungan)"],
+ "lubang": [
+  {"dari":"badan","x":-0.5,"z":-0.4,"r":0.308,"y0":1.256,"y1":1.776,"n":24},
+  {"dari":"badan","x":-0.58,"z":0.88,"r":0.308,"y0":1.256,"y1":1.776,"n":24},
+  {"dari":"badan","x":0.52,"z":-0.3,"r":0.327,"y0":1.396,"y1":1.916,"n":24}
+ ],
+ "rangka": [
+  {"j":"sekat","id":"sekat","dari":"^(lambung)(_b?\\d+)*$","z":-0.658,"xy":[0,1.14],"warna":"#b5ad93","tebal":0.04,"celah":0.035,"rusuk":4}
+ ],
+ "isi": [
+  {"k":"transmisi-tank","id":"transmisi","p":[0,0.568,-2.378],"s":0.85,"ulur":{"0":2.118}},
+  {"k":"mesin-v8","id":"mesin","p":[0,0.524,-1.236],"s":0.893},
+  {"k":"kursi-awak","id":"sopir","p":[-0.583,0.523,0.742],"s":0.92},
+  {"k":"tuas-kemudi","id":"sopir","p":[-0.583,0.524,1.215],"s":0.85},
+  {"k":"pangkal-meriam","id":"pangkal","p":[0.12,1.42,1.053],"s":0.99},
+  {"k":"kursi-awak","id":"kursiawak","p":[[0.197,0.523,-0.332],[-0.503,0.523,-0.332]],"s":0.92},
+  {"k":"tangki-bbm","id":"tangkil","p":[-0.88,1.126,-0.436],"s":1.017,"ulur":{"0":0.334,"2":1.278}},
+  {"k":"tangki-bbm","id":"tangkir","p":[0.88,1.126,0.564],"s":1.017,"ulur":{"0":0.334,"2":1.278}},
+  {"k":"radiator","id":"radiatorl","p":[[-0.699,0.925,-1.488,-1.571]],"s":0.72},
+  {"k":"radiator","id":"radiatorr","p":[[0.659,0.925,-1.488,1.571]],"s":0.72},
+  {"k":"rak-peluru","id":"rak","p":[[0.7,0.524,-0.336,1.571]],"s":0.789},
+  {"k":"rak-peluru","id":"rak","p":[-0.46,0.524,0.131],"s":0.839},
+  {"k":"aki","id":"aki","p":[[0.177,0.524,2.34],[0.507,0.524,2.34]],"s":0.95},
+  {"k":"radio","id":"radio","p":[[0.889,1.125,1.789,1.571]],"s":0.9},
+  {"k":"kotak-elektronik","id":"elektronik","p":[[-1.07,1.124,0.625],[0.75,0.524,0.625]],"s":0.95},
+  {"k":"pemadam","id":"pemadam","p":[-0.891,1.084,0.319],"s":0.95},
+  {"k":"pipa-kabel","id":"pipal","p":[-1.06,1.151,1.669],"ulur":{"2":1.407}},
+  {"k":"pipa-kabel","id":"pipar","p":[1.22,1.151,0.949],"ulur":{"2":2.814}}
+ ],
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":1.17,"atas":"lambungatas","bawah":"lambungbawah"}
+ ],
+ "belah": {"x":-0.82},
+ "item": [
+  {"id":"laras","pakai":"laras","urai":[0,1.4,2.4],"urut":0,"belah":false},
+  {"id":"palkak","pakai":"palka","urai":[0,3.4,0],"urut":0},
+  {"id":"palkap","pakai":"palka","urai":[0,3.4,0],"urut":0},
+  {"id":"palkas","pakai":"palka","urai":[0,3.4,0],"urut":0},
+  {"id":"pangkal","urai":[0,2.3,1.2]},
+  {"id":"transmisi","urai":[0,1,-1.7]},
+  {"id":"mesin","pakai":"mesinv8"},
+  {"id":"sopir","urai":[-0.35,1.35,0.9],"pakai":"sopirtuas"},
+  {"id":"rak","urai":[0.35,1.6,0.9]}
+ ]
+}

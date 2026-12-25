@@ -1,0 +1,50 @@
+{
+ "dasar": "pesawat",
+ "peta": "[badan*2,kanopi,hidung,badan] [badan,sayapal] [badan!*3,sayapal!,sayapbl,sayapal!,sayapar!,sayapbr,sayapar!*2,sayapar,sirip!,elevl!,elevr!] [badan*4,x*6] [badan!*2,hidung*15,kanopi*12,sayapal!,sayapbl,sayapal,sayapal!,badan,sayapar!,sayapbr*2,sayapar!,sayapbr,elevl!] [badan!*2,sayapbl!*2,sayapbr!*2,elevl!,elevr!] [hidung,badan*2] [badan!,hidung,badan!,badan] [hidung,kanopi] badan*4 kursi kursib [sirip!,nasell,naselr] kakil*3 kakir*3 sayapbl sayapbr x badan sayapbl*2 sayapbr*2 balingl balingr elevl!*3 elevr!*2 kakil*2 kakir*2 kemudi! mgbelakang*6 mghidung*3 mgperut*3 pintuboml pintubomr kakid*2 sayapbl sayapbr badan! kursi kursib badan bom*48 bom1l bom1r bom1l bom1r bom1l*4 bom1r*4 nasell naselr sayapbl sayapbr nasell*2 naselr*2 nasell*2 naselr*2 nasell*2 naselr*2 nasell*2 naselr*2 nasell*2 naselr*2 nasell*2 naselr*2 badan*2 panel*16 nasell*16 naselr*16 panel*8 nasell naselr x*2 nasell naselr x*32 nasell! naselr! x*4 nasell! naselr! nasell*2 naselr*2 balingl*6 balingr*6 kakil*6 kakir*6 pintuboml*3 pintubomr*3 kakid*6 badan*4",
+ "rangka": [
+  {"j":"sayap","id":"rusukl","dari":"^sayap[ab]?l$","st":[-0.69,-1.71,-2.74,-3.76,-4.79,-5.81,-6.84,-7.87,-8.89,-9.92],"tiang":[0.2,0.45,0.68],"tebal":0.043,"celah":0.006,"warna":"#9a9a62"},
+  {"j":"sayap","id":"rusukr","dari":"^sayap[ab]?r$","st":[0.69,1.71,2.74,3.76,4.79,5.81,6.84,7.87,8.89,9.92],"tiang":[0.2,0.45,0.68],"tebal":0.043,"celah":0.006,"warna":"#9a9a62"},
+  {"j":"gading","id":"gading","dari":"^badan$","z":[-9,-8.21,-7.42,-6.63,-5.84,-5.05,-4.26,-3.47,-2.68,-1.9,-1.11,-0.32,0.47],"y":[2.93,2.9,2.87,2.84,2.8,2.77,2.73,2.68,2.64,3.14,3.15,3.16,3.17],"xy":[0,0],"n":40,"dalam":0.08,"tebal":0.069,"senta":0,"celah":0.014,"warna":"#9a9a62"}
+ ],
+ "isi": [
+  {"k":"mesin-v-pesawat","id":"mesinl","p":[-2.7,2.4,2.682],"s":[1.02,1.02,0.877]},
+  {"k":"mesin-v-pesawat","id":"mesinr","p":[2.7,2.4,2.682],"s":[1.02,1.02,0.877]},
+  {"k":"tangki-sayap","id":"tangkisl","p":[-1.198,2.255,-0.22],"s":0.964,"ulur":{"0":0.96,"2":0.44}},
+  {"k":"tangki-sayap","id":"tangkisl","p":[-4.276,2.486,0.418],"s":[1.5,1.936,1.5],"ulur":{"0":0.62,"2":0.34}},
+  {"k":"tangki-sayap","id":"tangkisl","p":[-4.276,2.517,-0.25],"s":1.366,"ulur":{"0":0.57,"2":0.34}},
+  {"k":"tangki-sayap","id":"tangkisr","p":[1.198,2.221,0.568],"s":[1.5,3.267,1.5],"ulur":{"0":0.62,"2":0.53}},
+  {"k":"tangki-sayap","id":"tangkisr","p":[1.198,2.255,-0.22],"s":0.964,"ulur":{"0":0.81,"2":0.44}},
+  {"k":"tangki-bbm","id":"tangki","p":[0,2.351,-2.838],"s":1.016,"ulur":{"0":0.76,"2":1.57}},
+  {"k":"radio","id":"radio","p":[[-0.008,1.953,0.798,3.142]],"s":1.1},
+  {"k":"tangki-lonjong","id":"botol","p":[0.2,3.059,0.377],"s":0.7},
+  {"k":"aki","id":"aki","p":[-0.124,2.948,0.293]}
+ ],
+ "sayat": [
+  {"dari":"nasell","n":[0,1,0],"d":2.415,"atas":"naselal","bawah":"naselbl"},
+  {"dari":"naselr","n":[0,1,0],"d":2.415,"atas":"naselar","bawah":"naselbr"},
+  {"dari":"badan","n":[0,1,0],"d":2.615,"atas":"badanatas","bawah":"badanbawah"},
+  {"dari":"gading","n":[0,1,0],"d":2.615,"atas":"gadingatas","bawah":"gadingbawah"}
+ ],
+ "item": [
+  {"id":"bom1l","pakai":"bomgantung","urai":[-2.13,0,0.5],"urut":0,"baris":true,"belah":"l"},
+  {"id":"bom1r","pakai":"bomgantung","urai":[2.13,0,0.5],"urut":0,"baris":true,"belah":false},
+  {"id":"mesinl","pakai":"mesinpiston"},
+  {"id":"mesinr","pakai":"mesinpiston"},
+  {"id":"tangkisl","urai":[-1.7,0.75,0]},
+  {"id":"meriamsl","urai":[-1.7,0.75,0]},
+  {"id":"pelurusl","urai":[-1.7,0.75,0]},
+  {"id":"tangkisr","urai":[1.7,0.75,0]},
+  {"id":"meriamsr","urai":[1.7,0.75,0]},
+  {"id":"pelurusr","urai":[1.7,0.75,0]},
+  {"id":"hidung","pakai":"hidungkaca"},
+  {"id":"mgbelakang","pakai":"senapanputar","urai":[0,4.6,-0.4],"urut":0,"belah":false,"baris":true},
+  {"id":"mghidung","pakai":"senapanputar","urai":[0,0.2,2.8],"urut":0,"belah":false,"baris":true},
+  {"id":"mgperut","pakai":"senapanputar","urai":[0,0,-2.2],"urut":0,"belah":false,"baris":true},
+  {"id":"pintuboml","pakai":"pintubom","urai":[-1.4,0,0.2],"urut":0,"baris":true,"belah":"l"},
+  {"id":"pintubomr","pakai":"pintubom","urai":[1.4,0,0.2],"urut":0,"baris":true,"belah":false},
+  {"id":"kakil","ikut":"naselbl"},
+  {"id":"kakir","ikut":"naselbr"}
+ ],
+ "kali": 1.54,
+ "susun": {"jarak":0.53}
+}

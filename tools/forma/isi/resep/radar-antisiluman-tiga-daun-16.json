@@ -1,0 +1,15 @@
+{
+ "dasar": "peluncur",
+ "pejal": ["^(ruang|ruang_digital0|ruang_digital1)(_b?\\d+)*$"],
+ "isi": [
+  {"k":"rak-elektronik","id":"rakruang","p":[[1.007,1.367,3.696,-1.571],[1.007,1.367,4.704,-1.571]],"s":1.05},
+  {"k":"meja-kendali","id":"mejaruang","p":[[-0.884,1.367,4.2,1.571]]},
+  {"k":"kursi-bulat","id":"kursiruang","p":[[-0.287,1.367,4.2,-1.571]]}
+ ],
+ "belah": {"x":-0.32},
+ "item": [
+  {"id":"radar","pakai":"radardarat","urai":[0,2.2,0],"urut":0}
+ ],
+ "kolong": ["peredam"],
+ "kotakKolong": [-0.44,0.7,-6.35,0.44,1.785,6.35]
+}

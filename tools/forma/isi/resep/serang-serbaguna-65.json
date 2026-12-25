@@ -1,0 +1,41 @@
+{
+ "dasar": "pesawat",
+ "peta": "[badan*4,x] [badan,sayapal,badan] [badan!*4,badan,badan!,sayapal!,sayapbl,sayapal!,sayapal,sayapal!,sayapar!*2,sayapar,sayapbr,sayapar,sayapbr,sayapar!*2,sayapar,sayapbr,sayapar,sayapar!,sirip!,sirip,elevl!,elevr!,elevr*2,badan] [badan*4,x*6] [badan!*3,kanopi*5,sayapbl*2,sayapal!,sayapar!*3,sirip!,elevl!,elevr!,badan] [badan!*2,sayapbl,sayapal!,sayapbl,sayapal!*2,sayapal,sayapbr,sayapar!*2,sayapbr] [badan!,sayapbl,sayapbr,sayapbl!*2,sayapbr!*2,elevl!,elevr!,kokpit,badan!] badan*3 [badan*2,badan!] [sirip!,sayapbl*2,sayapbr*2] kakil*2 kakir*2 kanopi sayapal sayapar x badan sayapbl*3 sayapbr*3 baling elevl!*2 elevr!*3 kakil*2 kakir*2 kanopi*2 kemudi! kakid*2 badan sayapbl sayapbr bom1r bom1l bom1r bom1l bom1r bom1l*2 bom1r bom1l bom1r bom1l*4 bom1r*5 bom1l bom1r bom1l bom1r bom1l bom1r*4 bom1l*4 bom1r*4 bom1l*4 bom1r*4 bom1l*4 panel*32 sayapbr sayapbl sayapbr sayapal sayapbr sayapal x*9 badan x*34 sayapbr sayapbl sayapbr sayapbl sayapbr sayapbl sayapbr sayapbl sayapbr sayapbl sayapbr sayapbl baling*8 kakil*6 kakir*6 kakid*6 roket1r roket1l roket1r roket1l tangki1*2",
+ "rangka": [
+  {"j":"sayap","id":"rusukl","dari":"^sayap[ab]?l$","st":[-0.54,-1.32,-2.09,-2.86,-3.64,-4.41,-5.18,-5.96,-6.73,-7.5],"tiang":[0.2,0.45,0.68],"tebal":0.033,"celah":0.006,"warna":"#9a9a62"},
+  {"j":"sayap","id":"rusukr","dari":"^sayap[ab]?r$","st":[0.54,1.32,2.09,2.86,3.64,4.41,5.18,5.96,6.73,7.51],"tiang":[0.2,0.45,0.68],"tebal":0.033,"celah":0.006,"warna":"#9a9a62"},
+  {"j":"gading","id":"gading","dari":"^badan$","z":[-7,-6.42,-5.85,-5.27,-4.69,-4.12,-3.54,-2.96,-2.38,-1.81,1.08,1.65,2.23],"y":[2.63,2.61,2.58,2.55,2.52,2.5,2.47,2.44,2.43,2.19,2.15,2.33,1.84],"xy":[0,0],"n":40,"dalam":0.061,"tebal":0.053,"senta":0,"celah":0.014,"warna":"#9a9a62"}
+ ],
+ "isi": [
+  {"k":"mesin-bintang-ganda","id":"mesin","p":[0,2.4,2.668],"s":[0.601,0.601,0.372]},
+  {"k":"meriam-pesawat","id":"meriamsr","p":[[3.05,2.05,1.1],[4,2.15,1.1]]},
+  {"k":"kotak-amunisi","id":"pelurusr","p":[[2.83,1.97,-0.12],[3.78,2.07,-0.12]],"s":[0.7,0.42,0.7]},
+  {"k":"meriam-pesawat","id":"meriamsl","p":[[-3.02,2.02,1.25],[-4,2.15,1.1]]},
+  {"k":"kotak-amunisi","id":"pelurusl","p":[[-3.27,1.94,0.23],[-3.66,2.07,-0.12]],"s":[0.7,0.42,0.7]},
+  {"k":"tangki-sayap","id":"tangkisl","p":[-0.929,1.741,0.473],"s":[1.5,3.889,1.5],"ulur":{"0":0.38,"2":0.43}},
+  {"k":"tangki-sayap","id":"tangkisl","p":[-1.702,1.791,0.411],"s":[1.5,3.267,1.5],"ulur":{"0":0.45,"2":0.49}},
+  {"k":"tangki-sayap","id":"tangkisl","p":[-1.702,1.843,-0.374],"s":[1.5,2.305,1.5],"ulur":{"0":0.45,"2":0.45}},
+  {"k":"tangki-sayap","id":"tangkisr","p":[0.929,1.745,0.299],"s":1.366,"ulur":{"0":0.49,"2":0.39}},
+  {"k":"tangki-sayap","id":"tangkisr","p":[1.702,1.791,0.411],"s":[1.5,3.267,1.5],"ulur":{"0":0.45,"2":0.49}},
+  {"k":"tangki-sayap","id":"tangkisr","p":[1.702,1.843,-0.374],"s":[1.5,2.305,1.5],"ulur":{"0":0.45,"2":0.45}},
+  {"k":"tangki-bbm","id":"tangki","p":[0,2.069,-2.039],"s":1.209,"ulur":{"0":0.5,"2":1.24}},
+  {"k":"radio","id":"radio","p":[[-0.038,1.708,-0.898,1.571]],"s":1.1},
+  {"k":"tangki-lonjong","id":"botol","p":[0.273,2.038,-0.929],"s":0.7},
+  {"k":"aki","id":"aki","p":[-0.318,2.148,-1.086]},
+  {"k":"kotak-elektronik","id":"elektronik","p":[[0.257,2.148,-1.043],[0,1.781,-1.627]]}
+ ],
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":2.425,"atas":"badanatas","bawah":"badanbawah"},
+  {"dari":"gading","n":[0,1,0],"d":2.425,"atas":"gadingatas","bawah":"gadingbawah"}
+ ],
+ "item": [
+  {"id":"bom1r","pakai":"bomgantung","urai":[2.86,0,0.5],"urut":0,"baris":true,"belah":false},
+  {"id":"bom1l","pakai":"bomgantung","urai":[-2.86,0,0.5],"urut":0,"baris":true,"belah":"l"},
+  {"id":"roket1r","pakai":"roketgantung","urai":[3.09,0,0.5],"urut":0,"baris":true,"belah":false},
+  {"id":"roket1l","pakai":"roketgantung","urai":[-3.09,0,0.5],"urut":0,"baris":true,"belah":"l"},
+  {"id":"tangki1","pakai":"tangkiluar","urai":[2.4,0,1.6],"urut":0,"baris":true,"belah":false},
+  {"id":"mesin","pakai":"mesinbintangudara"}
+ ],
+ "kali": 1.17,
+ "susun": {"jarak":0.4}
+}

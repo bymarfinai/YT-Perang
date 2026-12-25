@@ -75,6 +75,19 @@ const R = GL.rig(THREE, M, { tinggi: V.tinggi }); V.pasang(R, peta);            
   - Lihat geraknya: `node tools/tripo/galeri-tripo.mjs --tambahan` (tokoh baru di urutan paling bawah).
 - **Pemain bola**: data 549 pemain aktif dan jersey timnas/klub ada di folder terpisah `bola/` (sementara, nanti pindah ke repo sendiri); mesinnya (jersey, celana pendek, kaus kaki, nomor, rambut modern) ikut di `orang-tripo.js`, `ragam-tripo.js`, `muka-tripo.js`. Lihat `bola/README.md`.
 
+## Pasukan perang (tentara sebanyak yang dibutuhkan)
+Status: **belum disetujui user**, jangan dipasang ke episode.
+
+- `engine/pasukan-perang.js`, dimuat **paling akhir** (sesudah `barang-tangan.js`).
+- 26 pasukan dari zaman kerajaan sampai modern. Seragam sama, orangnya diracik otomatis: muka, kulit, rambut, badan, dan tugas.
+  ```js
+  YTPasukanPerang.rekrut('amerika44', 40);        // 40 id: 'amerika44-1' … 'amerika44-40'
+  YTOrangTripo.barisan('laskar45', 24, { kolom: 6 }); // merekrut sendiri kalau kurang
+  ```
+- Nomor yang sama selalu orang yang sama, jadi satu tentara bisa muncul lagi di adegan lain.
+- Tiap 12 orang satu regu: ada pemimpin, radio, medis (ban putih, tanpa palang), pengintai, pengangkut, dan yang terluka.
+- Daftar pasukan: `Object.keys(YTPasukanPerang.PASUKAN)`. Uji 12 orang pertama tiap pasukan; nomor di atas itu memakai laci yang sama tapi belum dipotret.
+
 ## Barang di tangan
 `engine/barang-tangan.js` (`YTBarangTangan`, muat sesudah `gerak-lapis.js`) memasang barang ke tangan 82 tokoh stok. **Stok, disetujui user 24 Des 2026.** Barangnya terpisah dari tokoh, jadi siapa pun bisa memegang apa pun. Buatan sendiri, tanpa kredit Tripo; senapan panjang tetap `assets/tokoh/senapan-tripo.glb`.
 ```js
@@ -146,6 +159,18 @@ const s = GL.senjata(R, senapan, st);
 GL.tabrak(R, { sisi: s.bebas || [] });   // tanpa senapan: ['Left', 'Right']
 kepala(t, s.bebas || []);   // sekali per klip sebelumnya: kepala = GL.siapkanKepala(R, t => { /* semua langkah di atas */ return tanganBebas; }, durasi, { siklus })
 ```
+
+## Tanah tidak rata dan duduk di kendaraan
+```js
+// tanah tidak rata: hitung semuanya seperti di tanah datar, lalu PALING AKHIR (sesudah senapan, tangan, kain):
+model.position.set(x, MD.lembut(x, z), z);
+GL.pijakMedan(R, MD.tinggi, { y0: model.position.y, ikut: [senapan] });   // ikut = benda lepas yang digeser bersama badan
+// duduk: sesudah klip tripo:sit
+GL.duduk(R, 'selonjor', yJok);   // nama di GL.DUDUK: kursi, rendah, lesehan, selonjor, motor, bonceng; atau { lantai, maju, buka, dongak, lutut, tangan } dalam meter
+```
+- Kecepatan maju model harus sama dengan kecepatan klip (`tripo-patroli` 0,81 m/dtk untuk tokoh 1 satuan; kalikan skala), kalau tidak kaki selip.
+- `GL.duduk` mengembalikan `kurang`: jangkauan kaki/tangan yang tidak sampai. Kalau lebih dari 2 cm, kecilkan `maju` atau geser setirnya.
+- Medan, kendaraan, dan contoh: `qa/perang/ASET-PERANG.md`.
 
 ## Aturan
 1. **Klip asli dipertahankan.** Koreksi kecil, dibatasi, dan halus. Kalau hasil koreksi lebih aneh daripada klip mentah, koreksinya yang salah.

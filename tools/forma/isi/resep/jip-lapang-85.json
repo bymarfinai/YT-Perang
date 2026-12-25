@@ -1,0 +1,21 @@
+{
+ "dasar": "truk",
+ "pejal": ["^(bak|kap|lambung)(_b?\\d+)*$"],
+ "isi": [
+  {"k":"mesin-v8","id":"mesin","p":[0,0.614,1.436],"s":0.616},
+  {"k":"radiator","id":"radiator","p":[0,0.614,1.995],"s":0.512},
+  {"k":"aki","id":"aki","p":[0.43,0.719,1.981],"s":0.846},
+  {"k":"gearbox-truk","id":"gearbox","p":[0,0.802,0.51],"s":0.404},
+  {"k":"poros","id":"poros","p":[0,0.802,-0.224],"s":0.5,"ulur":{"2":2.949}}
+ ],
+ "belah": {"x":-0.352},
+ "item": [
+  {"id":"mesin","pakai":"mesinv8"},
+  {"id":"pintual","pakai":"pintu","urai":[-1.6,1.6,0],"urut":0,"belah":"l"},
+  {"id":"pintuar","pakai":"pintu","urai":[1.6,1.6,0],"urut":0},
+  {"id":"pintubl","pakai":"pintu","urai":[-1.6,1.6,0],"urut":0,"belah":"l"},
+  {"id":"pintubr","pakai":"pintu","urai":[1.6,1.6,0],"urut":0}
+ ],
+ "kolong": ["poros"],
+ "kotakKolong": [-0.405,0.365,-2.15,0.405,1.17,2.05]
+}

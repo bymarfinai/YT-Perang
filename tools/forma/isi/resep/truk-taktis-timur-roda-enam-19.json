@@ -1,0 +1,25 @@
+{
+ "dasar": "truk",
+ "pejal": ["^(bak_depan|kap|lambung|lambung_loreng0|lambung_loreng1)(_b?\\d+)*$"],
+ "isi": [
+  {"k":"mesin-lurus6","id":"mesin","p":[-0.039,0.732,1.673],"s":0.635},
+  {"k":"radiator","id":"radiator","p":[-0.039,0.732,2.321],"s":0.789},
+  {"k":"aki","id":"aki","p":[0.428,0.732,1.658],"s":0.9},
+  {"k":"gearbox-truk","id":"gearbox","p":[-0.039,1.031,0.311],"s":0.603},
+  {"k":"radio","id":"radio","p":[0.491,0.838,-0.328],"s":0.8},
+  {"k":"poros","id":"poros","p":[0,0.582,-0.765],"s":0.47,"ulur":{"2":3.84}},
+  {"k":"peredam","id":"peredam","p":[-0.25,0.51,-1.313],"s":0.9},
+  {"k":"tangki-lonjong","id":"tangkibbm","p":[0.175,0.764,-1.865],"s":1.1}
+ ],
+ "belah": {"x":-0.265},
+ "item": [
+  {"id":"mesin","pakai":"mesin6"},
+  {"id":"palkaa","pakai":"palka","urai":[0,4.3,0],"urut":0},
+  {"id":"pintual","pakai":"pintu","urai":[-1.6,1.6,0],"urut":0,"belah":"l"},
+  {"id":"pintuar","pakai":"pintu","urai":[1.6,1.6,0],"urut":0},
+  {"id":"pintubl","pakai":"pintu","urai":[-1.6,1.6,0],"urut":0,"belah":"l"},
+  {"id":"pintubr","pakai":"pintu","urai":[1.6,1.6,0],"urut":0}
+ ],
+ "kolong": ["poros","peredam","tangkibbm"],
+ "kotakKolong": [-0.43,0.425,-3.85,0.43,1.29,2.35]
+}

@@ -1,0 +1,39 @@
+{
+ "dasar": "rantai",
+ "pejal": ["^(lambung|lambung_bawah)(_b?\\d+)*$"],
+ "buang": ["palka.*_(dasar|cekungan)"],
+ "lubang": [
+  {"dari":"badan","x":-0.6,"z":1.75,"r":0.297,"y0":0.945,"y1":1.465,"n":24}
+ ],
+ "isi": [
+  {"k":"batang-torsi","id":"torsi","p":[[0,0.515,1.87],[0,0.515,1.11],[0,0.515,0.35],[0,0.515,-0.41],[0,0.515,-1.17],[0,0.515,-1.93]],"s":0.8,"ulur":{"0":2.375}},
+  {"k":"transmisi-tank","id":"transmisi","p":[[0,0.573,2.368,3.142]],"s":0.72,"ulur":{"0":2.611}},
+  {"k":"mesin-v8","id":"mesin","p":[[0,0.564,-0.048,3.142]],"s":0.95},
+  {"k":"poros","id":"poros","p":[0,0.622,1.259],"s":0.583,"ulur":{"2":2.088}},
+  {"k":"kursi-awak","id":"sopir","p":[0.43,0.563,1.633],"s":0.764},
+  {"k":"kemudi-tank","id":"sopir","p":[0.83,0.921,1.685],"s":0.518},
+  {"k":"kursi-awak","id":"kursiawak","p":[[-0.434,0.563,0.913],[0.43,0.563,0.913]],"s":0.764},
+  {"k":"tangki-bbm","id":"tangkil","p":[-1.14,0.866,0.152],"s":0.931,"ulur":{"0":0.322,"2":1.396}},
+  {"k":"tangki-bbm","id":"tangkir","p":[1.14,0.866,0.152],"s":0.931,"ulur":{"0":0.322,"2":1.396}},
+  {"k":"radiator","id":"radiatorl","p":[-0.528,0.865,-0.666],"s":0.72},
+  {"k":"radiator","id":"radiatorr","p":[0.528,0.865,-0.666],"s":0.72},
+  {"k":"aki","id":"aki","p":[[-0.263,0.564,1.676],[-1.153,0.964,2.316]],"s":0.95},
+  {"k":"radio","id":"radio","p":[[-1.089,0.965,1.778,-1.571]],"s":0.9},
+  {"k":"kotak-elektronik","id":"elektronik","p":[[1.07,0.964,1.001],[-0.83,0.924,0.641]],"s":0.95},
+  {"k":"pemadam","id":"pemadam","p":[0.829,0.564,0.375],"s":0.95}
+ ],
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":0.91,"atas":"lambungatas","bawah":"lambungbawah"}
+ ],
+ "belah": {"x":-0.71},
+ "item": [
+  {"id":"rodal","pakai":"rodadepan"},
+  {"id":"rodar","pakai":"rodadepan"},
+  {"id":"alas","pakai":"alasputar","urai":[0,3.4,0],"urut":0},
+  {"id":"palkad","pakai":"palka","urai":[0,3.4,0],"urut":0},
+  {"id":"peluncur","pakai":"tabungluncur","urai":[0,5.1,0],"urut":0},
+  {"id":"rudal","pakai":"rudalcegat","urai":[0,5.1,2.44],"urut":0,"belah":false},
+  {"id":"transmisi","urai":[0,1,1.7]},
+  {"id":"mesin","pakai":"mesinv8"}
+ ]
+}

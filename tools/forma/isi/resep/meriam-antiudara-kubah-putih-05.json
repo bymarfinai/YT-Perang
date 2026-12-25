@@ -1,0 +1,15 @@
+{
+ "dasar": "peluncur",
+ "pejal": ["^(pembangkit|pendingin|r_laras_badan)(_b?\\d+)*$"],
+ "isi": [
+  {"k":"genset","id":"genset","p":[0,1.274,2.6],"s":1.41},
+  {"k":"genset","id":"genset","p":[0,1.274,1.2],"s":1.035}
+ ],
+ "belah": {"x":-0.32},
+ "item": [
+  {"id":"alas","pakai":"alasputar","urai":[0,2.2,0],"urut":0},
+  {"id":"laras","pakai":"laras","urai":[0,5,0.6],"urut":0,"belah":false}
+ ],
+ "kolong": ["peredam","tangkibbm"],
+ "kotakKolong": [-0.44,0.6,-4.15,0.44,1.685,3.85]
+}

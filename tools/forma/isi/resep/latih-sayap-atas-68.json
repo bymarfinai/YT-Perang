@@ -1,0 +1,32 @@
+{
+ "dasar": "pesawat",
+ "peta": "[badan!,sayapl!*2,sayapr!*2,elevl!,elevr!,sayapl,sayapr] x badan panel*2 badan kursi*4 kakid badan*2 kakil*3 kakir*3 kanopi*2 badan! sayapl sayapr badan panel*2 sayapl sayapbl sayapbr baling elevl!*2 elevr!*2 kakid*2 kemudi! kakil*2 kakir*2 kursi*2 [sirip!,elevl!,elevr!] badan*4 baling*4 kakid*6 kakil*6 kakir*6",
+ "rangka": [
+  {"j":"sayap","id":"rusukl","dari":"^sayap[ab]?l$","st":[-0.57,-1.1,-1.63,-2.16,-2.69,-3.22,-3.75,-4.28,-4.81,-5.34],"tiang":[0.2,0.45,0.68],"tebal":0.024,"celah":0.006,"warna":"#9a9a62"},
+  {"j":"sayap","id":"rusukr","dari":"^sayap[ab]?r$","st":[0.57,1.1,1.63,2.16,2.69,3.22,3.75,4.28,4.81,5.34],"tiang":[0.2,0.45,0.68],"tebal":0.024,"celah":0.006,"warna":"#9a9a62"},
+  {"j":"gading","id":"gadingatas","dari":"^badan$","z":[-4.89,-4.38,-3.87,-3.35,-2.84],"y":[1.57,1.53,1.49,1.45,1.4],"xy":[0,0],"n":40,"dalam":0.046,"tebal":0.04,"senta":0,"celah":0.014,"warna":"#9a9a62"}
+ ],
+ "isi": [
+  {"k":"mesin-datar","id":"mesin","p":[0,1.06,1.402],"s":0.601},
+  {"k":"tangki-sayap","id":"tangkisl","p":[-0.836,2.281,-0.054],"s":1.148,"ulur":{"0":0.37,"2":0.24}},
+  {"k":"tangki-sayap","id":"tangkisl","p":[-0.836,2.316,-0.471],"s":0.68,"ulur":{"0":0.63,"2":0.43}},
+  {"k":"tangki-sayap","id":"tangkisr","p":[0.836,2.281,-0.054],"s":1.148,"ulur":{"0":0.37,"2":0.24}},
+  {"k":"tangki-sayap","id":"tangkisr","p":[0.836,2.316,-0.471],"s":0.68,"ulur":{"0":0.63,"2":0.43}},
+  {"k":"tangki-bbm","id":"tangki","p":[0,0.904,-0.994],"s":1.016,"ulur":{"0":0.75,"2":1.04}},
+  {"k":"radio","id":"radio","p":[[-0.038,1.059,-2.003,1.571]],"s":1.1},
+  {"k":"tangki-lonjong","id":"botol","p":[0.04,1.329,-2.84],"s":0.7},
+  {"k":"aki","id":"aki","p":[0.273,1.282,-1.862],"s":0.648},
+  {"k":"kotak-elektronik","id":"elektronik","p":[0,0.738,-0.662],"s":0.734},
+  {"k":"kotak-elektronik","id":"elektronik","p":[0,0.93,-1.791],"s":0.61}
+ ],
+ "sayat": [
+  {"dari":"sayapl","n":[0.029,1,0],"d":2.317,"atas":"sayapal","bawah":"sayapbl"},
+  {"dari":"sayapr","n":[-0.029,1,0],"d":2.317,"atas":"sayapar","bawah":"sayapbr"},
+  {"dari":"badan","n":[0,1,0],"d":1.197,"atas":"badanatas","bawah":"badanbawah"}
+ ],
+ "item": [
+  {"id":"mesin","pakai":"mesinpiston"}
+ ],
+ "kali": 0.84,
+ "susun": {"jarak":0.29}
+}

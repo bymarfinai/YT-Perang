@@ -1,0 +1,38 @@
+{
+ "dasar": "selam",
+ "besar": 0.3,
+ "panjang": 11.8,
+ "tebal": 0.02,
+ "batasKupas": 0.03,
+ "pejalKotak": [
+  [-0.53,0.06,-5.8,0.53,1.26,6]
+ ],
+ "tempelKotak": [
+  [-0.54,0.04,-3.23,0.54,1.28,3.23]
+ ],
+ "bagian": [
+  {"id":"siripdiam","kotak":[-0.56,0.1,-5.86,0.56,1.29,-5.51]}
+ ],
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":0.75,"atas":"ka","bawah":"kb"},
+  {"dari":"ka","n":[0,0,1],"d":3.17,"atas":"atasd","bawah":"kax"},
+  {"dari":"kax","n":[0,0,1],"d":-2.26,"atas":"atast","bawah":"atasb"},
+  {"dari":"kb","n":[0,0,1],"d":3.17,"atas":"bawahd","bawah":"kbx"},
+  {"dari":"kbx","n":[0,0,1],"d":-2.26,"atas":"bawaht","bawah":"bawahb"},
+  {"dari":"gd","n":[0,1,0],"d":0.75,"atas":"gad","bawah":"gbd"},
+  {"dari":"gt","n":[0,1,0],"d":0.75,"atas":"gat","bawah":"gbt"},
+  {"dari":"gb","n":[0,1,0],"d":0.75,"atas":"gab","bawah":"gbb"}
+ ],
+ "rangka": [
+  {"j":"gading","id":"gd","z":[3.84,4.29]},
+  {"j":"gading","id":"gt","z":[-1.54,-1.09,-0.64,-0.19,0.26,0.71,1.16,1.61,2.06,2.51]},
+  {"j":"gading","id":"gb","z":[-4.61,-4.16,-3.71,-3.26,-2.81]}
+ ],
+ "isi": [
+  {"k":"kursi-awak","id":"kursi","p":[0,0.085,0.808]},
+  {"k":"panel-alat","id":"panel","p":[0,0.117,1.658],"s":0.9},
+  {"k":"bangku-dayung","id":"bangku","p":[[0,0.189,-1.552],[0,0.189,-0.372],[0,0.189,0.308],[0,0.189,2.138]],"s":0.68}
+ ],
+ "belah": {"x":0,"tebal":0.02,"jauh":1.7},
+ "baku": {"gading":{"dari":"badan","xy":[0,0.73],"n":36,"dalam":0.02,"tebal":0.02,"celah":0.01,"warna":"#8d8f6b"}}
+}

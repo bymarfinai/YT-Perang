@@ -1,0 +1,22 @@
+{
+ "dasar": "peluncur",
+ "pejal": ["^(kabin)(_b?\\d+)*$"],
+ "isi": [
+  {"k":"aki","id":"aki","p":[0.428,1.279,3.535],"s":0.9},
+  {"k":"radio","id":"radio","p":[-0.544,1.385,3.719],"s":0.8},
+  {"k":"mesin-v8","id":"mesin","p":[0,0.552,3.287],"s":0.593},
+  {"k":"radiator","id":"radiator","p":[0,0.592,4.327],"s":0.552},
+  {"k":"gearbox-truk","id":"gearbox","p":[-0.175,0.766,2.59],"s":0.563},
+  {"k":"poros","id":"poros","p":[0.21,0.766,-1.194],"s":0.5,"ulur":{"2":13.785}},
+  {"k":"tangki-lonjong","id":"tangkibbm","p":[0.105,1.068,2.417],"s":0.807}
+ ],
+ "belah": {"x":-0.34},
+ "item": [
+  {"id":"mesin","pakai":"mesinv8"},
+  {"id":"alas","pakai":"alasputar","urai":[0,2.2,0],"urut":0},
+  {"id":"peluncur","pakai":"tabungluncur","urai":[0,2.79,0],"urut":0},
+  {"id":"rudal","pakai":"roketsalvo","urai":[0,2.79,7.65],"urut":0,"belah":false}
+ ],
+ "kolong": ["mesin","radiator","gearbox","poros","tangkibbm"],
+ "kotakKolong": [-0.41,0.532,-5.2,0.41,1.7,5.05]
+}

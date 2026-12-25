@@ -1,0 +1,8 @@
+# Pustaka isi alutsista YT-Perang — "isi-aki" (dibuat oleh tools/forma/kit-isi*.mjs; edit generatornya, bukan file ini)
+badan = box(0.26,0.4,0.2) | bevel(sharp,0.012) | move(0,0,0.1) | mat("black", color=(0.149,0.1529,0.1647), roughness=0.65, metallic=0.1)
+tutup = box(0.27,0.41,0.035) | bevel(sharp,0.01) | move(0,0,0.215) | mat("paint", color=(0.2706,0.2863,0.2941), roughness=0.6, metallic=0.25)
+sel = inst(cyl(0.018,0.014,segs=8,axis=z) | move(0,0,0.237) | mat("paint", color=(0.7255,0.7176,0.6588), roughness=0.6, metallic=0.1), at=[(0,-0.14,0),(0,-0.084,0),(0,-0.028,0),(0,0.028,0),(0,0.084,0),(0,0.14,0)], name="sel")
+kutub = cyl(0.02,0.05,segs=8,axis=z) | move(0.08,-0.15,0.25) | mat("paint", color=(0.5882,0.2235,0.1804), roughness=0.5, metallic=0.1)
+kutub_1 = cyl(0.02,0.05,segs=8,axis=z) | move(0.08,0.15,0.25) | mat("paint", color=(0.3922,0.4902,0.5333), roughness=0.5, metallic=0.15)
+kabel = tube([(0.08,-0.15,0.27),(0.1037,-0.1511,0.2763),(0.1363,-0.1522,0.2826),(0.16,-0.15,0.27),(0.1659,-0.1411,0.2196),(0.163,-0.1289,0.1504),(0.16,-0.12,0.1)], r=0.012, segs=6) | mat("paint", color=(0.5882,0.2235,0.1804), roughness=0.5, metallic=0.1)
+gagang = tube([(-0.05,-0.2,0.2),(-0.05,-0.23,0.2),(0.05,-0.23,0.2),(0.05,-0.2,0.2)], r=0.008, segs=4) | mat("paint", color=(0.4902,0.5137,0.5216), roughness=0.45, metallic=0.35)

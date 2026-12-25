@@ -1,0 +1,25 @@
+{
+ "dasar": "heli",
+ "besar": 0.75,
+ "tebal": 0.035,
+ "pejal": ["^(badan)$"],
+ "batasKupas": 0.1,
+ "buang": ["^badan_garis|_garis(_\\d+)?$"],
+ "bilah": {"rotor":[1.87,-2.85,-1.28,0.3]},
+ "belah": {"x":0},
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":1.25,"atas":"badanatas","bawah":"badanbawah"},
+  {"dari":"gading","n":[0,1,0],"d":1.25,"atas":"gadingatas","bawah":"gadingbawah"}
+ ],
+ "rangka": [
+  {"j":"gading","id":"gading","dari":"^(r_bukaa_)?(badan|gelembung|gondola)$","z":[-2.34,-1.72,-1.1,-0.48,0.14,1.38,2],"y":[1.36,1.32,1.22,1.26,1.26,1.2,1.14],"xy":[0,0],"n":40,"dalam":0.05,"tebal":0.05,"celah":0.012,"warna":"#9a9a62"}
+ ],
+ "isi": [
+  {"k":"mesin-turboshaft","id":"mesin","p":[-0.001,1.18,-0.722],"s":0.642},
+  {"k":"gearbox-heli","id":"gearbox","p":[0,1.14,0.08],"s":[0.642,0.398,0.642]},
+  {"k":"tangki-bbm","id":"tangki","p":[0,1.168,-1.645],"s":0.733},
+  {"k":"aki","id":"aki","p":[-0.019,1.007,2.137],"s":0.781}
+ ],
+ "item": [],
+ "tempel": ["^(mesin|sayap_l|sayap_r|sirip)$"]
+}

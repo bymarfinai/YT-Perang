@@ -1,0 +1,18 @@
+{
+ "dasar": "kapal",
+ "besar": 0.07,
+ "panjang": 3.54,
+ "tebal": 0.02,
+ "batasKupas": 0.03,
+ "pejal": ["^(dek_atas|lunas)$"],
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":0.29,"atas":"atast","bawah":"bawaht"},
+  {"dari":"gt","n":[0,1,0],"d":0.29,"atas":"gat","bawah":"gbt"}
+ ],
+ "rangka": [
+  {"j":"gading","id":"gt","dari":"badan","z":[-1.02,-0.32,0.38,1.08],"xy":[0,0.29],"n":32,"dalam":0.04,"tebal":0.03,"celah":0.02,"warna":"#8d8f7c"}
+ ],
+ "isi": [],
+ "belah": {"x":0,"tebal":0.02,"jauh":1.44},
+ "baku": {}
+}

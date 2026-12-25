@@ -1,0 +1,26 @@
+{
+ "dasar": "heli",
+ "besar": 1.06,
+ "tebal": 0.035,
+ "pejal": ["^(badan)$"],
+ "batasKupas": 0.1,
+ "buang": ["^badan_garis|_garis(_\\d+)?$"],
+ "bilah": {"rotor":[0.25,2.33,-1.86]},
+ "belah": {"x":0},
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":1.211,"atas":"badanatas","bawah":"badanbawah"},
+  {"dari":"gading","n":[0,1,0],"d":1.211,"atas":"gadingatas","bawah":"gadingbawah"}
+ ],
+ "rangka": [
+  {"j":"gading","id":"gading","dari":"^(r_bukaa_)?(badan|gelembung|gondola)$","z":[-3.8,-3.18,-2.56,-1.94,-1.32,-0.7,-0.08,0.54,1.16],"y":[1.44,1.42,1.4,1.36,1.26,1.48,1.58,1.42,1.36],"xy":[0,0],"n":40,"dalam":0.05,"tebal":0.05,"celah":0.012,"warna":"#9a9a62"}
+ ],
+ "isi": [
+  {"k":"mesin-datar","id":"mesin","p":[0,1.154,-1.064],"s":0.724},
+  {"k":"tangki-bbm","id":"tangki","p":[0,1.166,-2.238],"s":0.883},
+  {"k":"kotak-elektronik","id":"elektronik","p":[[0.033,1.324,-2.848,-1.571],[0.053,0.964,-1.948,-1.571]],"s":0.808},
+  {"k":"aki","id":"aki","p":[-0.024,1.324,-3.609]}
+ ],
+ "item": [],
+ "pecah": {"pola":"^(r_bukaa_)?g\\d+$","isi":[["sayapl",0,-0.81,0.69,-1.41,-0.49,1.97,1.37],["sayapr",0,0.49,0.69,-1.41,0.81,1.97,1.37],["sirip",0,-0.04,0.48,-7.81,0.2,2.02,-6.48],["lantai",0,-0.48,0.61,-0.28,0.48,0.66,1.64],["badan",1,-0.8,0.48,-7.4,0.8,2.5,2.25]]},
+ "tempel": ["^(sirip)$"]
+}

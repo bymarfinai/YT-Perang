@@ -1,0 +1,41 @@
+// Alat bersama rombongan amunisi China: salinan persis fungsi keluarga yang TIDAK diekspor kit-alut-amunisi.mjs dan -2.mjs
+// (kit lama tidak boleh diubah). Satu beda: pita rudal memakai jumlah sisi badan, supaya gelang tidak putus-putus di badan gemuk.
+// Tidak membuat aset. Dipakai kit-alut-amunisi-3/-4.mjs lewat keluarga(buat, DATA).
+import { HITAM, M, hex } from './alat-perang.mjs';
+import { GELAP, BAJA, KUNINGAN } from './kit-alut-senjata.mjs';
+import { f, m, P3, KELABUTUA, badanKotak, sirip, sayapSisi, ganjal } from './kit-alut-amunisi.mjs';
+export const GANJAL = M('oak', hex('#a77a48'), .8);
+export const ruas = (a, b, t) => { const L = b - a, h = t / 2; return [[0, a], [h, a + L * .18], [h, b - L * .25], [0, b], [-h, b - L * .25], [-h, a + L * .18]].map(([x, d]) => `(${m(x)},${m(-d)})`).reverse().join(','); };
+export const rel = (G, a, b, w, z0, t) => [-1, 1].forEach(s => G.K.add(`r_dudukan_rel${s > 0 ? 'r' : 'l'}`, `box(${m(t)},${m(b - a)},${m(t * .8)}) | bevel(sharp,${f(t * .0001)}) | move${P3(s * w, (a + b) / 2, z0 + t * .4)}`, GANJAL));
+export const pita = (G, z, L, daftar, seg = 24) => daftar.forEach(([s, w, b, r], i) => G.lar(`pita${i}`, [[s - L / 2, r], [s - L / 2 + w, r]], z, b, { seg }));
+export const nozel = (G, S, z, r, { d = 0, b = GELAP } = {}) => { const e = S(d), t = Math.max(3, r * .09); G.K.add('nosel', `cyl(${m(r)},${m(t * 2)},segs=22,axis=y) | cut(cyl(${m(r * .84)},${m(t * 5)},segs=22,axis=y)) | move${P3(0, e, z)}`, b); G.K.add('nosel_gelap', `cyl(${m(r * .86)},${m(t)},segs=22,axis=y) | move${P3(0, e, z)}`, HITAM); };
+export const corongUdara = (G, nama, a, b, w, h, z, bahan, { x = 0, putar = 0, sumbu = 0, miring = .3 } = {}) => { const p = [[a, -h / 2], [a + (b - a) * .12, -h / 2], [b, -h / 2], [b - h * miring, h / 2], [a - (b - a) * .1, h / 2]].map(([d, q]) => `(${m(-d)},${m(q)})`).join(','); const taruh = ` | rot(90,0,90) | move(${m(x)},0,${m(z)})` + (putar ? ` | rot(0,${putar},0)` : '') + (sumbu ? ` | move(0,0,${m(sumbu)})` : ''); G.K.add(nama, `extrude2d([${p}],z0=${m(-w / 2)},z1=${m(w / 2)}) | bevel(sharp,${f(Math.min(w, h) * .00012)})` + taruh, bahan); G.K.add(nama + '_mulut', `box(${m(w * .74)},${m(h * .1)},${m(h * .7)}) | rot(${f(Math.atan(miring) * 57.3)},0,0) | move${P3(0, b - h * miring * .5 + h * .012, 0)} | move(${m(x)},0,${m(z)})` + (putar ? ` | rot(0,${putar},0)` : '') + (sumbu ? ` | move(0,0,${m(sumbu)})` : ''), HITAM); };
+export const sayapLipat = (G, S, a, b, c, e, x0, x1, z, bahan, o = {}) => [[-1, 'l'], [1, 'r']].forEach(([s, k]) => { sayapSisi(G, `r_sayap${k}_bilah`, s, S(a), S(b), S(c), S(e), x0, x1, z, bahan, o); G.gerak(`sayap${k}`, 'y', 0, s * 1.5, [s * x0 * 1.4, S((a + b) / 2), z]); });
+export const ekorLepas = (nama, a, b, c, e, x, z, h, sudut, t = 20, b2) => ({ nama, b: b2, bentuk: S => `loft([(0,[${ruas(S(a), S(b), t)}]),(${m(h)},[${ruas(S(c), S(e), t * .5)}])]) | rot(0,${sudut},0) | move(${m(x)},0,${m(z)})` });
+export const empatCorong = (G, S, z, a, b, R, r, jauh, warna, { sudut = 45, ujung = 1.6 } = {}) => [0, 1, 2, 3].forEach(i => { const t = ((sudut + i * 90) * Math.PI) / 180, x = Math.sin(t) * jauh, zc = z + Math.cos(t) * jauh; G.lar(`corong${i}`, [[S(a), r * .82], [S(a) + r, r], [S(b), r], [S(b) + r * .15, r * .92]], zc, warna, { x, bor: r * .8, dalam: r * 1.4, seg: 20 }); G.lar(`corong_kerucut${i}`, [[S(b) - r * 1.2, r * .62], [S(b) + r * .1, r * .44], [S(b) + r * ujung, 0]], zc, KELABUTUA, { x, seg: 16 }); });
+export const baling = (G, S, z, r, s1, s2, bahan = KUNINGAN) => [[s1, 1, 5], [s2, -1, 4]].forEach(([s, arah, n], i) => { const id = `baling${i + 1}`; G.lar(`r_${id}_naf`, [[S(s) - r * .2, r * .24], [S(s) + r * .22, r * .3]], z, bahan, { seg: 16 }); G.K.ulang(`r_${id}_daun`, `loft([(${m(r * .2)},[${ruas(-r * .16, r * .16, r * .1)}]),(${m(r * .62)},[${ruas(-r * .26, r * .26, r * .06)}]),(${m(r)},[${ruas(-r * .08, r * .14, r * .03)}])]) | rot(0,0,${arah * 38})`, Array.from({ length: n }, () => [0, m(-S(s)), m(z)]), bahan, Array.from({ length: n }, (_, k) => [0, (360 * k) / n, 0])); G.gerak(id, 'z', 0, arah * 6.2832, [0, S(s), z]); });
+export const relBom = (G, a, b, w, t) => [-1, 1].forEach(s => G.K.add(`r_dudukan_rel${s > 0 ? 'r' : 'l'}`, `box(${m(t)},${m(b - a)},${m(t * .8)}) | bevel(sharp,${f(t * .0001)}) | move${P3(s * w, (a + b) / 2, t * .4)}`, GANJAL));
+export const tegak = (G, nama, st, bahan, { x = 0, d = 0, seg = 24, potong = [], akhir = '' } = {}) => { G.lihat(Math.min(...st.map(p => p[1]))); G.jarak(d - 1, d + 1); const p = [st[0][0] ? [0, st[0][1]] : null, ...st, st.at(-1)[0] ? [0, st.at(-1)[1]] : null].filter(Boolean); G.K.add(nama, `revolve([${p.map(q => `(${m(q[0])},${m(q[1])})`).join(',')}],segs=${seg})` + potong.map(c => ` | cut(${c})`).join('') + akhir + ` | move${P3(x, d, 0)}`, bahan); };
+/** rudal(), siluman(), dan bom() terikat ke ASET/DATA kit pemanggil */
+export function keluarga(buat, DATA) {
+const tinggi = {};
+const rudal = (kunci, data, o, tambahan) => buat(kunci, { tanah: true, halus: 30, ...data, p: o.L / 1e3 }, G => {
+  const { L, R, seg = 26 } = o, S = s => s - L / 2; let bawah = R;
+  (o.sirip || []).forEach(q => { for (let i = 0; i < (q.n ?? 4); i++) bawah = Math.max(bawah, -Math.cos(((q.sudut ?? 45) + (360 * i) / (q.n ?? 4)) * Math.PI / 180) * q.r); }); if (o.rendah) bawah = Math.max(bawah, o.rendah);
+  const jarak = Math.max(18, R * .3), z = bawah + jarak; G.bawah = 0;
+  o.badan.forEach((q, i) => G.lar(`badan${i}`, q.st.map(([s, r]) => [S(s), r]), z, q.b, { seg: q.seg ?? seg, bor: q.bor, borB: q.borB, dalam: q.dalam }));
+  (o.sirip || []).forEach((q, i) => sirip(G, `sirip${i}`, S(q.akar[0]), S(q.akar[1]), S(q.ujung[0]), S(q.ujung[1]), (q.r0 ?? R) * .9, q.r, z, q.n ?? 4, q.b ?? o.warna, { t: q.t ?? Math.max(6, R * .09), sudut: q.sudut ?? 45 }));
+  pita(G, z, L, o.pita || [], seg); (o.duduk || [.28, .7]).forEach((k, i) => ganjal(G, i, S(k * L), R, z, 0)); if (o.rel !== 0) rel(G, S((o.duduk?.[0] ?? .28) * L) - R, S((o.duduk?.[1] ?? .7) * L) + R, R * 1.05, 0, Math.max(18, R * .28));
+  if (tambahan) tambahan(G, S, z); G.gerak('dudukan', 'py', 0, -.4); tinggi[kunci] = m(z);
+}) || (DATA[kunci].sumbu = tinggi[kunci]);
+const siluman = (kunci, data, { L, st, warna, sayap, ekor, dudukan, tumpu = 60 }, tambahan) => buat(kunci, { tanah: true, ...data, p: L / 1e3 }, G => { const S = s => s - L / 2, zb = Math.min(...st.map(q => q[3] - q[2] / 2)), z0 = zb - tumpu; badanKotak(G, 'badan', st.map(q => [S(q[0]), ...q.slice(1)]), warna, 24); dudukan.forEach(([s, w], i) => { const q = st.reduce((a, b) => (Math.abs(b[0] - s) < Math.abs(a[0] - s) ? b : a)); G.K.add(`r_dudukan_blok${i}`, `box(${m(w)},.10,${m(q[3] - q[2] / 2 - z0 + 14)}) | bevel(sharp,.008) | move${P3(0, S(s), (z0 + q[3] - q[2] / 2 + 14) / 2)}`, GANJAL); }); G.lihat(z0); rel(G, S(dudukan[0][0]) - 120, S(dudukan[1][0]) + 120, dudukan[0][1] * .32, z0, 44); if (sayap) sayapLipat(G, S, ...sayap, warna, { t: 32 }); (ekor || []).forEach(q => G.K.add(q.nama, q.bentuk(S), q.b ?? warna)); tambahan?.(G, S); G.gerak('dudukan', 'py', 0, -.4); });
+const bom = (kunci, data, o, tambahan) => buat(kunci, { tanah: true, ...data, p: o.L / 1e3 }, G => {
+  const { L, R, seg = 28 } = o, S = s => s - L / 2, z = (o.rendah ?? R) + Math.max(16, R * .3); G.lihat(0); G.jarak(S(0), S(L)); tinggi[kunci] = m(z);
+  o.badan.forEach((q, i) => G.lar(`badan${i}`, q.st.map(([s, r]) => [S(s), r]), z, q.b, { seg, bor: q.bor, borB: q.borB, dalam: q.dalam }));
+  (o.sirip || []).forEach((q, i) => sirip(G, `sirip${i}`, S(q.akar[0]), S(q.akar[1]), S(q.ujung[0]), S(q.ujung[1]), q.r0 * .9, q.r, z, q.n ?? 4, q.b ?? o.warna, { t: q.t ?? Math.max(5, R * .05), sudut: q.sudut ?? 45 }));
+  (o.pita || []).forEach(([s, w, b, r], i) => G.lar(`pita${i}`, [[S(s), r], [S(s) + w, r]], z, b, { seg }));
+  (o.kuping || []).forEach((s, i) => { const h = Math.max(14, R * .14); G.K.add(`kuping${i}`, `torus(${m(h)},${m(h * .28)},segs=16) | rot(0,90,0) | move${P3(0, S(s), z + (o.rk ?? R) + h * .6)}`, BAJA); });
+  (o.duduk || [.4, .72]).forEach((k, i) => ganjal(G, i, S(k * L), o.rd?.[i] ?? R, z, 0)); relBom(G, S((o.duduk?.[0] ?? .4) * L) - R * .6, S((o.duduk?.[1] ?? .72) * L) + R * .6, R * 1.02, Math.max(16, R * .24)); G.gerak('dudukan', 'py', 0, -.4); tambahan?.(G, S, z);
+}) || (DATA[kunci].sumbu = tinggi[kunci]);
+return { rudal, siluman, bom };
+}

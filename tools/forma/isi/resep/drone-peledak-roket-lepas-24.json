@@ -1,0 +1,40 @@
+{
+ "dasar": "pesawat",
+ "peta": "badan [badan!,sayapl!,sayapr!,elevl!,elevr!] batangl! batangr! [badan*3,sayapl,sayapr,sayapl,sayapr,sayapl,sayapr,sayapl,sayapr] hidung! dudukan elevl! elevr! baling roket1 badan x*2 siripl! siripr! dudukan*4 baling*4",
+ "rangka": [
+  {"j":"sayap","id":"rusukl","dari":"^sayap[ab]?l$","st":[-0.31,-0.63,-0.95,-1.27,-1.6,-1.92,-2.24,-2.56,-2.88],"tiang":[0.2,0.45,0.68],"tebal":0.024,"celah":0.006,"warna":"#a7ab8c"},
+  {"j":"sayap","id":"rusukr","dari":"^sayap[ab]?r$","st":[0.31,0.63,0.95,1.27,1.6,1.92,2.24,2.56,2.88],"tiang":[0.2,0.45,0.68],"tebal":0.024,"celah":0.006,"warna":"#a7ab8c"},
+  {"j":"gading","id":"gading","dari":"^badan$","z":[-0.87,-0.56,-0.25,0.06,0.36,0.67,0.98,1.29],"y":[1.11,1.11,1.11,1.11,1.11,1.11,1.11,1.11],"xy":[0,0],"n":40,"dalam":0.046,"tebal":0.04,"senta":0,"celah":0.014,"warna":"#a7ab8c"}
+ ],
+ "isi": [
+  {"k":"mesin-datar","id":"mesin","p":[[0,1.073,-0.464,3.142]],"s":0.4},
+  {"k":"tangki-bbm","id":"tangki","p":[0,0.917,0.148],"s":0.667,"ulur":{"0":0.65,"2":0.8}},
+  {"k":"tangki-bbm","id":"tangki","p":[0,0.948,0.731],"s":0.56,"ulur":{"0":0.77,"2":0.8}},
+  {"k":"kotak-elektronik","id":"elektronik","p":[[-0.095,0.984,1.109],[0,0.898,-0.697]],"s":0.648},
+  {"k":"kotak-elektronik","id":"elektronik","p":[0.138,0.941,1.078],"s":0.42},
+  {"k":"kotak-elektronik","id":"elektronik","p":[[-0.13,0.92,-0.291,3.142]],"s":0.573},
+  {"k":"papan-drone","id":"kendali","p":[0.129,0.941,-0.301],"s":0.435},
+  {"k":"pompa","id":"pompa","p":[0.146,1.049,1.23],"s":0.414},
+  {"k":"aki","id":"aki","p":[0.169,0.941,-0.544],"s":0.381}
+ ],
+ "sayat": [
+  {"dari":"sayapl","n":[0.022,1,0],"d":1.244,"atas":"sayapal","bawah":"sayapbl"},
+  {"dari":"sayapr","n":[-0.022,1,0],"d":1.244,"atas":"sayapar","bawah":"sayapbr"},
+  {"dari":"badan","n":[0,1,0],"d":1.103,"atas":"badanatas","bawah":"badanbawah"},
+  {"dari":"gading","n":[0,1,0],"d":1.103,"atas":"gadingatas","bawah":"gadingbawah"}
+ ],
+ "item": [
+  {"id":"mesin","pakai":"mesindrone"},
+  {"id":"roket1","pakai":"roketpendorong","urai":[0,-0.016,-0.84],"urut":0,"baris":true,"belah":false},
+  {"id":"batangl","pakai":"batangekor","urai":[-0.355,0.032,-0.388],"urut":1,"belah":"l"},
+  {"id":"batangr","pakai":"batangekor","urai":[0.355,0.032,-0.388],"urut":1},
+  {"id":"dudukan","pakai":"dudukandrone","belah":false,"urai":[0,0,0],"urut":0},
+  {"id":"baling","urai":[0,0.065,-0.905]},
+  {"id":"hidung","pakai":"hidungdrone","urai":[0,0,0.711]}
+ ],
+ "belah": {"tebal":0.018},
+ "tebal": 0.018,
+ "batasKupas": 0.042,
+ "kali": 0.32,
+ "susun": {"jarak":0.11}
+}

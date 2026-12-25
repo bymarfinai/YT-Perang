@@ -1,0 +1,8 @@
+# Pustaka isi alutsista YT-Perang — "isi-meriam-pesawat" (dibuat oleh tools/forma/kit-isi*.mjs; edit generatornya, bukan file ini)
+laras = cyl(0.018,0.9,segs=8,axis=y) | move(0,0.45,0) | mat("paint", color=(0.2706,0.2863,0.2941), roughness=0.6, metallic=0.25)
+selubung = cyl(0.03,0.42,segs=12,axis=y) | move(0,0.74,0) | mat("paint", color=(0.4902,0.5137,0.5216), roughness=0.45, metallic=0.35)
+badan = box(0.09,0.62,0.11) | bevel(sharp,0.012) | move(0,1.24,0) | mat("paint", color=(0.2706,0.2863,0.2941), roughness=0.6, metallic=0.25)
+tutup = box(0.07,0.4,0.03) | bevel(sharp,0.008) | move(0,1.2,0.065) | mat("paint", color=(0.498,0.5451,0.502), roughness=0.5, metallic=0.25)
+saluran = tube([(0.04,1.1,0.02),(0.0681,1.1094,0.0362),(0.1,1.12,0.04),(0.1187,1.1262,-0.0088),(0.13,1.13,-0.06)], r=0.028) | mat("paint", color=(0.4902,0.5137,0.5216), roughness=0.45, metallic=0.35)
+belakang = cyl(0.03,0.14,segs=10,axis=y) | move(0,1.6,0) | mat("chrome", color=(0.7843,0.8,0.8157), roughness=0.25, metallic=0.8)
+dudukan = inst(box(0.13,0.05,0.05) | move(0,0,-0.06) | mat("paint", color=(0.7255,0.5961,0.298), roughness=0.55, metallic=0.1), at=[(0,1,0),(0,1.44,0)], name="dudukan")

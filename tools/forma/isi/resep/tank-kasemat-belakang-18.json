@@ -1,0 +1,31 @@
+{
+ "dasar": "rantai",
+ "pejal": ["^(lambung|rumah)(_b?\\d+)*$"],
+ "buang": ["palka.*_(dasar|cekungan)"],
+ "lubang": [
+  {"dari":"badan","x":0,"z":-1.25,"r":0.33,"y0":2.116,"y1":2.636,"n":24}
+ ],
+ "isi": [
+  {"k":"transmisi-depan","id":"transmisi","p":[0,0.812,-1.755],"s":0.85,"ulur":{"0":1.459}},
+  {"k":"mesin-bensin4","id":"mesin","p":[-0.311,0.658,1.299],"s":0.893},
+  {"k":"mesin-bensin4","id":"mesin","p":[0.347,0.658,1.302],"s":0.839},
+  {"k":"kursi-awak","id":"kursiawak","p":[[-0.291,0.643,0.424],[0.285,0.643,0.464]],"s":0.92},
+  {"k":"tangki-bbm","id":"tangkil","p":[-0.455,1.486,-1.197],"s":0.948,"ulur":{"0":0.475,"2":0.949}},
+  {"k":"tangki-bbm","id":"tangkir","p":[0.455,1.486,-1.197],"s":0.948,"ulur":{"0":0.475,"2":0.949}},
+  {"k":"radiator","id":"radiator","p":[-0.231,0.644,2.336],"s":0.85},
+  {"k":"peti","id":"peti","p":[[-0.34,0.644,-0.297,1.571]],"s":0.9}
+ ],
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":1.246,"atas":"lambungatas","bawah":"lambungbawah"}
+ ],
+ "belah": {"x":-0.5},
+ "item": [
+  {"id":"lambungatas","pakai":"badantua"},
+  {"id":"palka","pakai":"palka","urai":[0,3.4,0],"urut":0},
+  {"id":"pintu","urai":[0,3.7,0],"urut":0,"belah":"l"},
+  {"id":"transmisi","urai":[0,1,-1.7]},
+  {"id":"mesin","pakai":"mesintua","urai":[-0.3,1.6,1.1]},
+  {"id":"tangkil","pakai":"tangkibbm"},
+  {"id":"tangkir","pakai":"tangkibbm"}
+ ]
+}

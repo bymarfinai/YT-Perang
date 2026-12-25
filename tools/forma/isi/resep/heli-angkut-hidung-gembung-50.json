@@ -1,0 +1,30 @@
+{
+ "dasar": "heli",
+ "besar": 1.49,
+ "tebal": 0.035,
+ "pejal": ["^(badan|punggung)$"],
+ "batasKupas": 0.1,
+ "buang": ["^badan_garis|_garis(_\\d+)?$"],
+ "bilah": {"rotor":[0.25,2.33,-1.86]},
+ "belah": {"x":0},
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":1.398,"atas":"badanatas","bawah":"badanbawah"},
+  {"dari":"gading","n":[0,1,0],"d":1.398,"atas":"gadingatas","bawah":"gadingbawah"}
+ ],
+ "rangka": [
+  {"j":"gading","id":"gading","dari":"^(r_bukaa_)?(badan|gelembung|gondola)$","z":[-7.28,-6.66,-6.04,-5.42,-4.8,-3.56,-2.94,-2.32,-1.7,-1.08,-0.46,0.16,0.78,1.4,2.02],"y":[2.48,2.46,2.46,2.44,2.44,2.4,2.34,2.14,1.94,2.04,1.84,1.84,1.9,1.9,1.84],"xy":[0,0],"n":40,"dalam":0.05,"tebal":0.05,"celah":0.012,"warna":"#9a9a62"}
+ ],
+ "isi": [
+  {"k":"mesin-bintang","id":"mesin","p":[0,1.126,1.719],"s":0.716},
+  {"k":"gearbox-heli","id":"gearbox","p":[0,2.663,0],"s":[1.15,0.713,1.15]},
+  {"k":"peti","id":"peti","p":[0,0.664,-0.749],"s":0.954},
+  {"k":"tangki-bbm","id":"tangki","p":[0,1.866,-2.141],"s":1.131},
+  {"k":"kotak-elektronik","id":"elektronik","p":[[0,1.144,3.022,3.142]],"s":0.975},
+  {"k":"kotak-elektronik","id":"elektronik","p":[[-0.01,1.544,-1.925,-1.571]],"s":1.5},
+  {"k":"kotak-elektronik","id":"elektronik","p":[[0.086,1.184,-1.865,-1.571]],"s":1.41},
+  {"k":"aki","id":"aki","p":[-0.021,0.864,2.888],"s":0.884},
+  {"k":"pemadam","id":"pemadam","p":[-0.511,2.304,1.138]}
+ ],
+ "item": [],
+ "tempel": ["^(sirip)$"]
+}

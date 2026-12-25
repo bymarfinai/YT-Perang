@@ -1,0 +1,21 @@
+{
+ "dasar": "rantai",
+ "pejal": ["^(lambung|mesin_tutup)(_b?\\d+)*$"],
+ "isi": [
+  {"k":"transmisi-depan","id":"transmisi","p":[0,0.386,-1.18],"s":0.42,"ulur":{"0":0.9}},
+  {"k":"mesin-lurus6","id":"mesin","p":[-0.03,0.444,-0.485],"s":0.493},
+  {"k":"radiator","id":"radiatorl","p":[-0.02,0.659,-0.906],"s":0.388},
+  {"k":"kotak-amunisi","id":"amunisi","p":[[0.13,0.404,1.237,1.571]],"s":0.95},
+  {"k":"kotak-amunisi","id":"amunisi","p":[[-0.31,0.404,1.214,1.571]],"s":0.789},
+  {"k":"pemadam","id":"pemadam","p":[0.429,0.404,1.161],"s":0.95}
+ ],
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":0.655,"atas":"lambungatas","bawah":"lambungbawah"}
+ ],
+ "belah": {"x":-0.12},
+ "item": [
+  {"id":"laras","pakai":"laras","urai":[0,1.4,2.4],"urut":0,"belah":false},
+  {"id":"transmisi","urai":[0,1,-1.7]},
+  {"id":"mesin","pakai":"mesinbensin6"}
+ ]
+}

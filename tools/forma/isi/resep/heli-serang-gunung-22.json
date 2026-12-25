@@ -1,0 +1,32 @@
+{
+ "dasar": "heli",
+ "besar": 0.96,
+ "tebal": 0.035,
+ "pejal": ["^(badan|punggung)$"],
+ "batasKupas": 0.1,
+ "buang": ["^badan_garis|_garis(_\\d+)?$"],
+ "bilah": {"rotor":[1.86,-2.85,-1.28,0.29]},
+ "belah": {"x":0},
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":1.64,"atas":"badanatas","bawah":"badanbawah"},
+  {"dari":"gading","n":[0,1,0],"d":1.64,"atas":"gadingatas","bawah":"gadingbawah"}
+ ],
+ "rangka": [
+  {"j":"gading","id":"gading","dari":"^(r_bukaa_)?(badan|gelembung|gondola)$","z":[-2.37,-1.75,-1.13,-0.5,0.12,0.74,1.36,1.99,2.61,3.23,3.85],"y":[1.67,1.68,1.84,1.86,1.63,1.92,1.8,1.72,1.54,1.66,1.48],"xy":[0,0],"n":40,"dalam":0.05,"tebal":0.05,"celah":0.012,"warna":"#9a9a62"}
+ ],
+ "isi": [
+  {"k":"mesin-turboshaft","id":"mesinl","p":[-0.621,2.254,-0.882],"s":0.873},
+  {"k":"mesin-turboshaft","id":"mesinr","p":[0.619,2.254,-0.882],"s":0.873},
+  {"k":"gearbox-heli","id":"gearbox","p":[0,2.361,0],"s":[0.642,0.398,0.642]},
+  {"k":"tangki-bbm","id":"tangki","p":[0,2.25,-1.783],"s":0.733},
+  {"k":"aki","id":"aki","p":[-0.264,1.449,-2.09]},
+  {"k":"kotak-amunisi","id":"amunisi","p":[[-0.2,1.489,-0.513,1.571],[0.04,0.969,-0.593,1.571]],"s":1.35},
+  {"k":"pemadam","id":"pemadam","p":[-0.111,1.129,0.91]},
+  {"k":"poros","id":"porosekor","p":[0,2.447,-1.624],"r":[-0.18,0,0],"s":0.7,"ulur":{"2":3.475}}
+ ],
+ "item": [
+  {"id":"nasell","potong":-0.62},
+  {"id":"naselr","potong":0.62}
+ ],
+ "tempel": ["^(knalpot_l|knalpot_r|mesin_l|mesin_r|sayap_l|sayap_r|sirip)$"]
+}

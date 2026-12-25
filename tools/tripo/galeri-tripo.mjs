@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* Galeri gerak infantri Tripo (rig Mixamo) memakai engine/gerak-lapis.js: semua preset Tripo (assets/gerak/tripo) + gerak bersenjata
    (assets/gerak/senjata.json di atas klip dasar assets/gerak/v3), dengan pilihan lapisan aktif / mentah.
-     node tools/tripo/galeri-tripo.mjs [--model <tokoh.glb>[,<tokoh lain.glb>]] [--senapan <senapan.glb>] [--out dist/gerak-tripo.html] [--tambahan = ikutkan tokoh engine/orang-tambahan.js] [--barang = barang di tangan, engine/barang-tangan.js]
+     node tools/tripo/galeri-tripo.mjs [--model <tokoh.glb>[,<tokoh lain.glb>]] [--senapan <senapan.glb>] [--out dist/gerak-tripo.html] [--tambahan = ikutkan tokoh engine/orang-tambahan.js] [--barang = barang di tangan, engine/barang-tangan.js] [--perang = ikutkan pasukan engine/pasukan-perang.js (perlu --tambahan)]
    Label, kelompok & sikap senapan preset: tools/tripo/preset.json. Klip preset dibuat dengan tools/tripo/padat.mjs. */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -27,7 +27,7 @@ const PS = JSON.parse(rd('tools/tripo/preset.json')), KLIP = {};
 if (HANYA) { for (const n of Object.keys(INFO)) if (!HANYA.has(n)) { delete INFO[n]; delete BERSENJATA[n.replace(/^⚔/, '')]; } const pakai = new Set([...HANYA, 'tripo:walk', ...Object.values(BERSENJATA).map(v => v.dasar)]); for (const n of Object.keys(KLIP)) if (!pakai.has(n)) delete KLIP[n]; for (const n of Object.keys(V3)) if (!pakai.has(n) && n !== 'jalan-gagah') delete V3[n]; }
 const NAMA = { 'infantri-tripo': 'Infantri (cetakan)' };
 // daftar karakter: tiap model apa adanya, lalu variasi cetakan (engine/ragam-tripo.js) dari model pertama
-await import('../../engine/ragam-tripo.js'); await import('../../engine/orang-tripo.js'); const TAMBAH = process.argv.includes('--tambahan'); if (TAMBAH) await import('../../engine/orang-tambahan.js'); const RESEP = globalThis.YTRagamTripo.RESEP;
+await import('../../engine/ragam-tripo.js'); await import('../../engine/orang-tripo.js'); const TAMBAH = process.argv.includes('--tambahan'); if (TAMBAH) await import('../../engine/orang-tambahan.js'); const PERANG = process.argv.includes('--perang'); if (PERANG) { await import('../../engine/barang-tangan.js'); await import('../../engine/pasukan-perang.js'); } const RESEP = globalThis.YTRagamTripo.RESEP;
 const BARANG = process.argv.includes('--barang'), GB = {}; if (BARANG) { const { gzipSync } = await import('node:zlib'); await import('../../engine/barang-tangan.js'); const BT = globalThis.YTBarangTangan; for (const n of Object.keys(BT.BARANG)) if (!BT.BARANG[n].luar) GB[n] = gzipSync(fs.readFileSync(path.join(ROOT, BT.jalur(n))), { level: 9 }).toString('base64'); }
 const TOKOH = [...MODEL.map((m, i) => ({ g: i, l: NAMA[path.basename(m, '.glb')] || path.basename(m, '.glb') })), ...Object.entries(RESEP).map(([r, v]) => ({ g: 0, r, l: v.nama }))];
 const KEL = [['tripo-senjata', 'Tripo + senjata'], ...Object.entries(PS.kelompok).map(([k, v]) => ['tripo-' + k, 'Tripo: ' + v]), ['senjata', 'Bersenjata']];
@@ -64,7 +64,7 @@ ${BARANG ? '<label for="bg">Barang</label><select id="bg"></select>' : ''}<butto
 <div id="info" aria-live="polite"></div><div id="ukur"></div>
 <canvas id="v" aria-label="Pratinjau 3D tokoh"></canvas>
 <script>${rd('engine/three.iife.min.js')}</script><script>${rd('engine/three-gltf.iife.min.js')}</script>
-<script>${rd('engine/gerak-lapis.js')}</script><script>${rd('engine/chars.js')}</script><script>${rd('engine/muka-tripo.js')}</script><script>${rd('engine/opa-tripo.js')}</script><script>${rd('engine/ragam-tripo.js')}</script><script>${rd('engine/orang-tripo.js')}</script>${TAMBAH ? `<script>${rd('engine/orang-tambahan.js')}</script>` : ''}${BARANG ? `<script>${rd('engine/barang-tangan.js')};window.__B=${JSON.stringify(GB)}</script>` : ''}
+<script>${rd('engine/gerak-lapis.js')}</script><script>${rd('engine/chars.js')}</script><script>${rd('engine/muka-tripo.js')}</script><script>${rd('engine/opa-tripo.js')}</script><script>${rd('engine/ragam-tripo.js')}</script><script>${rd('engine/orang-tripo.js')}</script>${TAMBAH ? `<script>${rd('engine/orang-tambahan.js')}</script>` : ''}${BARANG ? `<script>${rd('engine/barang-tangan.js')};window.__B=${JSON.stringify(GB)}</script>` : ''}${PERANG ? `<script>${rd('engine/pasukan-perang.js')}</script>` : ''}
 <script>window.__D={V3:${JSON.stringify(V3)},SJ:${JSON.stringify(BERSENJATA)},INFO:${JSON.stringify(INFO)},RANGKA:${rd('assets/gerak/rangka-opa.json')},RANGKAT:${rd('assets/gerak/rangka-tripo.json')}};
 window.__T=${JSON.stringify(TOKOH)};window.__G=${JSON.stringify(MODEL.map(b64))};window.__K=${JSON.stringify(KLIP)};window.__P=${JSON.stringify(MODEL.map(m => { const f = m.replace(/\.glb$/, '.muka.json'); return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : null; }))};window.__E=${JSON.stringify(PS.muka)};window.__S=${SENAPAN ? '"' + b64(SENAPAN) + '"' : 'null'};</script>
 <script>

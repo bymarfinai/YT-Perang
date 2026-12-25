@@ -1,0 +1,6 @@
+# Pustaka isi alutsista YT-Perang — "isi-peti" (dibuat oleh tools/forma/kit-isi*.mjs; edit generatornya, bukan file ini)
+badan = box(0.6,0.4,0.3) | bevel(sharp,0.012) | move(0,0,0.15) | mat("oak", color=(0.6549,0.5137,0.3333), roughness=0.8, metallic=0)
+bilah = inst(box(0.06,0.42,0.31) | bevel(sharp,0.006) | move(0,0,0.152) | mat("paint", color=(0.4353,0.3843,0.2824), roughness=0.8, metallic=0.1), at=[(-0.22,0,0),(0.22,0,0)], name="bilah")
+tutup = box(0.62,0.42,0.04) | bevel(sharp,0.008) | move(0,0,0.31) | mat("oak", color=(0.6549,0.5137,0.3333), roughness=0.8, metallic=0)
+tali = inst(tube([(0,-0.06,0.16),(0,-0.05,0.1),(0,0.05,0.1),(0,0.06,0.16)], r=0.011, segs=6) | mat("canvas", color=(0.5529,0.5294,0.3843), roughness=0.95, metallic=0), at=[(-0.32,0,0),(0.32,0,0)], name="tali")
+kunci = inst(box(0.05,0.02,0.07) | move(0,-0.21,0.28) | mat("paint", color=(0.4902,0.5137,0.5216), roughness=0.45, metallic=0.35), at=[(-0.12,0,0),(0.12,0,0)], name="kunci")

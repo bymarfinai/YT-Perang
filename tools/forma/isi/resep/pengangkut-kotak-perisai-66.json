@@ -1,0 +1,42 @@
+{
+ "dasar": "rantai",
+ "pejal": ["^(lambung)(_b?\\d+)*$"],
+ "buang": ["palka.*_(dasar|cekungan)"],
+ "lubang": [
+  {"dari":"badan","x":-0.62,"z":1.12,"r":0.297,"y0":1.336,"y1":1.856,"n":24}
+ ],
+ "isi": [
+  {"k":"transmisi-tank","id":"transmisi","p":[[0,0.618,1.712,3.142]],"s":0.85,"ulur":{"0":1.835}},
+  {"k":"mesin-lurus6","id":"mesin","p":[[0.448,0.454,0.586,3.142]],"s":0.789},
+  {"k":"kursi-awak","id":"sopir","p":[-0.668,0.453,0.982],"s":0.92},
+  {"k":"tuas-kemudi","id":"sopir","p":[-0.988,1.094,1.458],"s":0.751},
+  {"k":"kursi-lipat","id":"kursil","p":[[-0.463,0.532,-2.05,1.571],[-0.463,0.332,-1.483,1.571],[-0.463,0.332,-0.917,1.571],[-0.463,0.332,-0.35,1.571]]},
+  {"k":"kursi-lipat","id":"kursir","p":[[0.463,0.532,-2.05,-1.571],[0.463,0.332,-1.483,-1.571],[0.463,0.332,-0.917,-1.571],[0.463,0.332,-0.35,-1.571]]},
+  {"k":"tangki-bbm","id":"tangkil","p":[-0.98,1.096,-0.397],"s":1.034,"ulur":{"0":0.29,"2":1.257}},
+  {"k":"tangki-bbm","id":"tangkir","p":[0.98,1.096,-0.397],"s":1.034,"ulur":{"0":0.29,"2":1.257}},
+  {"k":"radiator","id":"radiator","p":[[-0.352,0.454,0.396,3.142]],"s":0.85},
+  {"k":"aki","id":"aki","p":[[0.937,1.094,1.728],[0.947,1.094,1.288]],"s":0.95},
+  {"k":"radio","id":"radio","p":[[0.809,1.055,0.777,1.571]],"s":0.9},
+  {"k":"kotak-elektronik","id":"elektronik","p":[[-0.23,0.454,0.853],[0.63,0.454,1.373]],"s":0.95},
+  {"k":"pemadam","id":"pemadam","p":[-0.691,0.454,0.227],"s":0.95},
+  {"k":"peti","id":"peti","p":[[0.06,0.454,-0.297,1.571]],"s":0.9},
+  {"k":"pipa-kabel","id":"pipal","p":[-0.98,1.081,0.753],"ulur":{"2":0.949}}
+ ],
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":1.1,"atas":"lambungatas","bawah":"lambungbawah"}
+ ],
+ "belah": {"x":-0.7},
+ "item": [
+  {"id":"rodal","pakai":"rodadepan"},
+  {"id":"rodar","pakai":"rodadepan"},
+  {"id":"kubahmg","urai":[0,3.7,0],"urut":0},
+  {"id":"mgkanan","urai":[0,3.7,0],"urut":0},
+  {"id":"mgkiri","urai":[0,3.7,0],"urut":0,"belah":"l"},
+  {"id":"palkas","pakai":"palka","urai":[0,3.4,0],"urut":0},
+  {"id":"palkat","pakai":"palka","urai":[0,3.4,0],"urut":0},
+  {"id":"rampa","urai":[0,0.15,-1.7],"urut":0},
+  {"id":"transmisi","urai":[0,1,1.7]},
+  {"id":"mesin","pakai":"mesin6","urai":[0.3,1.6,1.1]},
+  {"id":"sopir","urai":[-0.35,1.35,0.9],"pakai":"sopirtuas"}
+ ]
+}

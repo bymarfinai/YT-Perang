@@ -1,0 +1,22 @@
+{
+ "dasar": "peluncur",
+ "pejal": ["^(kabin|ruang)(_b?\\d+)*$"],
+ "isi": [
+  {"k":"radio","id":"radio","p":[-0.944,1.525,4.195],"s":0.8},
+  {"k":"rak-elektronik","id":"rakruang","p":[[-0.867,1.349,2.88],[0,1.349,2.88],[0.867,1.349,2.88]],"s":0.82},
+  {"k":"mesin-v8","id":"mesin","p":[0,0.612,1.763],"s":0.671},
+  {"k":"radiator","id":"radiator","p":[0,0.652,2.754],"s":0.664},
+  {"k":"aki","id":"aki","p":[0.262,0.957,0.506],"s":0.751},
+  {"k":"gearbox-truk","id":"gearbox","p":[0,0.855,0.946],"s":0.637},
+  {"k":"poros","id":"poros","p":[-0.245,0.855,-2.288],"s":0.5,"ulur":{"2":11.408}},
+  {"k":"tangki-lonjong","id":"tangkibbm","p":[0,1.031,3.132],"s":0.592}
+ ],
+ "belah": {"x":-0.2},
+ "item": [
+  {"id":"mesin","pakai":"mesinv8"},
+  {"id":"peluncur","pakai":"tabungluncur","urai":[0,2.2,0],"urut":0},
+  {"id":"rudal","pakai":"rudalcegat","urai":[0,2.2,6.77],"urut":0,"belah":false}
+ ],
+ "kolong": ["mesin","radiator","aki","gearbox","poros","tangkibbm"],
+ "kotakKolong": [-0.44,0.592,-5.7,0.44,1.697,5.6]
+}

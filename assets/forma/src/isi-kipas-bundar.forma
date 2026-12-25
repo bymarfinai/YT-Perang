@@ -1,0 +1,5 @@
+# Pustaka isi alutsista YT-Perang — "isi-kipas-bundar" (dibuat oleh tools/forma/kit-isi*.mjs; edit generatornya, bukan file ini)
+gelang = revolve([(0.33,0),(0.36,0),(0.36,0.26),(0.33,0.26),(0.33,0)], segs=30) | mat("paint", color=(0.2706,0.2863,0.2941), roughness=0.6, metallic=0.25)
+naf = revolve([(0,0.03),(0.1,0.03),(0.1,0.2),(0.05,0.25),(0,0.25)], segs=18) | mat("paint", color=(0.4902,0.5137,0.5216), roughness=0.45, metallic=0.35)
+bilah = inst(box(0.23,0.11,0.012) | move(0.21,0,0) | rot(32,0,0) | mat("paint", color=(0.6549,0.6745,0.651), roughness=0.45, metallic=0.3), at=[(0,0,0.15),(0,0,0.15),(0,0,0.15),(0,0,0.15),(0,0,0.15),(0,0,0.15),(0,0,0.15),(0,0,0.15),(0,0,0.15)], rot=[(0,0,0),(0,0,40),(0,0,80),(0,0,120),(0,0,160),(0,0,200),(0,0,240),(0,0,280),(0,0,320)], name="bilah")
+palang = box(0.68,0.03,0.02) | move(0,0,0.02) | add(box(0.03,0.68,0.02) | move(0,0,0.02)) | mat("paint", color=(0.4902,0.5137,0.5216), roughness=0.45, metallic=0.35)

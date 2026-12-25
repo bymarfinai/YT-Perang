@@ -1,0 +1,7 @@
+# Pustaka isi alutsista YT-Perang — "isi-pompa" (dibuat oleh tools/forma/kit-isi*.mjs; edit generatornya, bukan file ini)
+motor = cyl(0.13,0.34,segs=20,axis=y) | move(0,0.12,0.17) | mat("paint", color=(0.5059,0.2824,0.2392), roughness=0.6, metallic=0.1)
+sirip = inst(revolve([(0.125,-0.008),(0.145,-0.008),(0.145,0.008),(0.125,0.008),(0.125,-0.008)], segs=20) | rot(90,0,0) | mat("paint", color=(0.2706,0.2863,0.2941), roughness=0.6, metallic=0.25), at=[(0,0,0.17),(0,0.048,0.17),(0,0.096,0.17),(0,0.144,0.17),(0,0.192,0.17),(0,0.24,0.17)], name="sirip")
+keong = revolve([(0,0),(0.17,0),(0.19,0.05),(0.17,0.1),(0.07,0.12),(0.07,0.2),(0,0.2)], segs=22) | rot(90,0,0) | move(0,-0.06,0.19) | add(cyl(0.05,0.2,segs=12,axis=z) | move(0.12,-0.11,0.32)) | mat("paint", color=(0.3922,0.4902,0.5333), roughness=0.5, metallic=0.15)
+mulut = cyl(0.085,0.025,segs=20,axis=y) | move(0,-0.27,0.19) | mat("paint", color=(0.4902,0.5137,0.5216), roughness=0.45, metallic=0.35)
+mulut_baut = inst(cyl(0.0085,0.0425,segs=6,axis=y) | move(0,0,0) | mat("chrome", color=(0.7843,0.8,0.8157), roughness=0.25, metallic=0.8), at=[(0.0663,-0.27,0.19),(0.0469,-0.27,0.2369),(0,-0.27,0.2563),(-0.0469,-0.27,0.2369),(-0.0663,-0.27,0.19),(-0.0469,-0.27,0.1431),(0,-0.27,0.1237),(0.0469,-0.27,0.1431)], name="mulut_baut")
+alas = box(0.34,0.62,0.04) | bevel(sharp,0.008) | move(0,0,0.02) | mat("paint", color=(0.2706,0.2863,0.2941), roughness=0.6, metallic=0.25)

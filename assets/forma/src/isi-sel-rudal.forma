@@ -1,0 +1,6 @@
+# Pustaka isi alutsista YT-Perang — "isi-sel-rudal" (dibuat oleh tools/forma/kit-isi*.mjs; edit generatornya, bukan file ini)
+tabung = inst(box(0.6,0.6,4.9) | bevel(sharp,0.03) | move(0,0,2.5) | mat("paint", color=(0.8471,0.8157,0.7059), roughness=0.7, metallic=0.1), at=[(-0.36,-1.05,0),(-0.36,-0.35,0),(-0.36,0.35,0),(-0.36,1.05,0),(0.36,-1.05,0),(0.36,-0.35,0),(0.36,0.35,0),(0.36,1.05,0)], name="tabung")
+tutup = inst(box(0.62,0.62,0.08) | bevel(sharp,0.01) | move(0,0,4.96) | mat("paint", color=(0.2706,0.2863,0.2941), roughness=0.6, metallic=0.25), at=[(-0.36,-1.05,0),(-0.36,-0.35,0),(-0.36,0.35,0),(-0.36,1.05,0),(0.36,-1.05,0),(0.36,-0.35,0),(0.36,0.35,0),(0.36,1.05,0)], name="tutup")
+pita = inst(box(1.5,2.92,0.1) | bevel(sharp,0.01) | move(0,0,0) | mat("paint", color=(0.2706,0.2863,0.2941), roughness=0.6, metallic=0.25), at=[(0,0,0.06),(0,0,1.7),(0,0,3.4)], name="pita")
+tiang = inst(box(0.08,0.08,4.9) | bevel(sharp,0.005) | move(0,0,2.5) | mat("paint", color=(0.2706,0.2863,0.2941), roughness=0.6, metallic=0.25), at=[(-0.71,-1.42,0),(0.71,-1.42,0),(-0.71,1.42,0),(0.71,1.42,0)], name="tiang")
+kabel = inst(cyl(0.03,4.7,segs=8,axis=z) | move(0,0,2.5) | mat("paint", color=(0.5059,0.2824,0.2392), roughness=0.6, metallic=0.1), at=[(0.7,-0.8,0),(0.7,-0.1,0),(0.7,0.6,0),(0.7,1.3,0)], name="kabel")

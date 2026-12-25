@@ -1,0 +1,25 @@
+{
+ "dasar": "peluncur",
+ "pejal": ["^(dinding_belakang|dinding_kanan|dinding_kiri|geladak|r_bukaa_atap|r_bukaa_dinding)(_b?\\d+)*$"],
+ "isi": [
+  {"k":"rak-elektronik","id":"rakruang","p":[[-2.6,3.119,-1.381,3.142],[-1.9,3.119,-1.381,3.142],[-1.2,3.119,-1.381,3.142],[-0.5,3.119,-1.381,3.142],[0.2,3.119,-1.381,3.142],[0.9,3.119,-1.381,3.142],[1.6,3.119,-1.381,3.142],[2.3,3.119,-1.381,3.142]],"s":1.2},
+  {"k":"meja-kendali","id":"mejaruang","p":[[-2.2,3.119,1.097],[3.403,3.119,0.2,-1.571]],"s":1.15},
+  {"k":"kursi-awak","id":"kursiruang","p":[[-2.203,3.118,0.256],[2.556,3.118,0.203,1.571]]},
+  {"k":"ranjang-susun","id":"ranjang","p":[[1.2,3.119,1.2,1.571]]},
+  {"k":"peti","id":"petikereta","p":[-3.9,3.119,-0.6]}
+ ],
+ "belah": {"x":-1.6},
+ "item": [
+  {"id":"pintu","pakai":"pintubaja","urai":[-2.6,0,0],"urut":0,"belah":"l"},
+  {"id":"kabin","pakai":"kapsulbunker","urai":[0,8.6,1.2],"urut":0},
+  {"id":"ruang","pakai":"ruangoperator","urai":[0,3.4,5.4],"urut":0},
+  {"id":"bak","pakai":"lantaigantung","urai":[0,0,5.4],"urut":1},
+  {"id":"sasis","pakai":"kapsulbunker","inti":true},
+  {"id":"rakruang","urai":[0,0.5,5.4],"urut":3},
+  {"id":"mejaruang","urai":[0,0.5,5.4],"urut":3},
+  {"id":"kursiruang","urai":[0,0.5,5.4],"urut":3},
+  {"id":"ranjang","urai":[0,0.5,5.4],"urut":3},
+  {"id":"petikereta","urai":[0,0.5,5.4],"urut":3},
+  {"id":"genset","urai":[0,0.5,5.4],"urut":3}
+ ]
+}

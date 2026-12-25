@@ -1,0 +1,34 @@
+{
+ "dasar": "kapal",
+ "besar": 0.58,
+ "panjang": 11.7,
+ "tebal": 0.02,
+ "batasKupas": 0.03,
+ "pejal": ["^(dek|pelat|rok_karet)$"],
+ "bagian": [
+  {"id":"tiang","kotak":[-1.28,2.76,-1.98,1.28,4.84,1.05]},
+  {"id":"tiang","kotak":[-2.21,1.06,-5.44,2.21,4.39,-3.66]},
+  {"id":"tiang","pas":[-1.23,2.79,0.65,1.23,2.91,3.65]},
+  {"id":"tiang","pas":[-1.22,1.93,0.75,1.22,2.8,3.9]},
+  {"id":"tiang","pas":[-1.26,1.92,0.71,1.26,2.81,3.94]},
+  {"id":"tiang","pas":[-1.35,1.1,-2.9,1.35,2.86,0.72]}
+ ],
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":1.04,"atas":"atast","bawah":"bawaht"},
+  {"dari":"gt","n":[0,1,0],"d":1.04,"atas":"gat","bawah":"gbt"}
+ ],
+ "rangka": [
+  {"j":"sekat","id":"sk0","z":1.25},
+  {"j":"sekat","id":"sk1","z":-2.07},
+  {"j":"gading","id":"gt","dari":"badan","z":[-4.55,-3.85,-3.15,-2.45,-1.75,-1.05,-0.35,0.35,1.05,1.75,2.45,3.15,3.85,4.55],"xy":[0,0.69],"n":32,"dalam":0.05,"tebal":0.04,"celah":0.02,"warna":"#8d8f7c"}
+ ],
+ "isi": [
+  {"k":"rak-elektronik","id":"elektronikr","p":[[3.09,0.076,-0.934,-1.571],[3.09,0.076,-0.234,-1.571],[3.09,0.076,0.466,-1.571]],"s":0.6,"cermin":1},
+  {"k":"tangki-lonjong","id":"solarr","p":[0.292,0.376,-3.198],"s":1.2,"cermin":1},
+  {"k":"mesin-lurus6","id":"mesinr","p":[0.38,0.076,-1.382],"s":0.8},
+  {"k":"mesin-lurus6","id":"mesinl","p":[-0.477,0.076,-1.382],"s":0.8},
+  {"k":"mesin-kemudi","id":"mkemudi","p":[0,0.072,-4.8],"s":0.6}
+ ],
+ "belah": {"x":0,"tebal":0.02,"jauh":11.52},
+ "baku": {"sekat":{"dari":"badan","xy":[0,0.69],"warna":"#cfd0c4","tebal":0.05,"celah":0.04,"rusuk":4}}
+}

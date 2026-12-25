@@ -1,0 +1,38 @@
+{
+ "dasar": "heli",
+ "besar": 1.04,
+ "tebal": 0.035,
+ "pejal": ["^(badan|pipi_l|pipi_r|punggung)$"],
+ "batasKupas": 0.1,
+ "buang": ["^badan_garis|_garis(_\\d+)?$"],
+ "bilah": {"rotor":[1.92,-2.79,-1.22,0.35]},
+ "belah": {"x":0},
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":1.73,"atas":"badanatas","bawah":"badanbawah"},
+  {"dari":"gading","n":[0,1,0],"d":1.73,"atas":"gadingatas","bawah":"gadingbawah"}
+ ],
+ "rangka": [
+  {"j":"gading","id":"gading","dari":"^(r_bukaa_)?(badan|gelembung|gondola)$","z":[-5.1,-4.39,-2.96,-2.25,-1.54,-0.82,-0.11,0.6,1.32,2.03,2.75,3.46,4.17],"y":[1.89,1.82,1.79,2.02,1.78,2.02,1.99,1.62,1.92,1.87,1.69,1.64,1.44],"xy":[0,0],"n":40,"dalam":0.05,"tebal":0.05,"celah":0.012,"warna":"#9a9a62"}
+ ],
+ "isi": [
+  {"k":"mesin-turboshaft","id":"mesinl","p":[-0.821,2.448,-0.792],"s":1.023},
+  {"k":"mesin-turboshaft","id":"mesinr","p":[0.819,2.448,-0.792],"s":1.023},
+  {"k":"gearbox-heli","id":"gearbox","p":[0,2.514,0],"s":[0.758,0.47,0.758]},
+  {"k":"gearbox-sudut","id":"sudut","p":[0,2.418,-2.62],"s":0.94},
+  {"k":"tangki-bbm","id":"tangki","p":[0.05,2.399,-1.723],"s":0.883},
+  {"k":"kotak-elektronik","id":"elektronik","p":[[0,1.247,4.743,3.142]],"s":0.81},
+  {"k":"kotak-elektronik","id":"elektronik","p":[[0.006,1.697,-1.843,-1.571]],"s":1.035},
+  {"k":"kotak-elektronik","id":"elektronik","p":[[0.052,1.147,-2.243,-1.571]],"s":0.973},
+  {"k":"aki","id":"aki","p":[0.226,1.647,-2.61]},
+  {"k":"kotak-amunisi","id":"amunisi","p":[[0,1.797,0.857,1.571]],"s":1.121},
+  {"k":"kotak-amunisi","id":"amunisi","p":[[0.05,1.747,-0.543,1.571]],"s":0.931},
+  {"k":"pemadam","id":"pemadam","p":[-0.211,1.797,0.24]},
+  {"k":"poros","id":"porosekor","p":[0,2.548,-0.673],"r":[1.012,0,0],"s":0.7,"ulur":{"2":1.009}},
+  {"k":"poros","id":"porosekor","p":[0,2.646,-1.688],"r":[-0.273,0,0],"s":0.7,"ulur":{"2":2.324}}
+ ],
+ "item": [
+  {"id":"nasell","potong":-0.82},
+  {"id":"naselr","potong":0.82}
+ ],
+ "tempel": ["^(knalpot_l|knalpot_r|mesin_l|mesin_r|sayap_l|sayap_r|sirip)$"]
+}

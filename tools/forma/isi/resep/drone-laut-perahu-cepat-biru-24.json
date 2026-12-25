@@ -1,0 +1,20 @@
+{
+ "dasar": "kapal",
+ "besar": 0.14,
+ "panjang": 4.97,
+ "tebal": 0.02,
+ "batasKupas": 0.03,
+ "pejal": ["^(garis_air|kokpit_lantai|lambung|lunas)$"],
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":0.35,"atas":"atast","bawah":"bawaht"},
+  {"dari":"gt","n":[0,1,0],"d":0.35,"atas":"gat","bawah":"gbt"}
+ ],
+ "rangka": [
+  {"j":"gading","id":"gt","dari":"badan","z":[-1.76,-1.06,-0.36,0.34,1.04,1.74],"xy":[0,0.25],"n":32,"dalam":0.04,"tebal":0.03,"celah":0.02,"warna":"#8d8f7c"}
+ ],
+ "isi": [
+  {"k":"tangki-lonjong","id":"solarr","p":[0.672,0.345,-1.365],"s":0.45,"cermin":1}
+ ],
+ "belah": {"x":0,"tebal":0.02,"jauh":2.9},
+ "baku": {}
+}

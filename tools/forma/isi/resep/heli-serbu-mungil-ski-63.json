@@ -1,0 +1,25 @@
+{
+ "dasar": "heli",
+ "besar": 0.8,
+ "tebal": 0.035,
+ "pejal": ["^(badan)$"],
+ "batasKupas": 0.1,
+ "buang": ["^badan_garis|_garis(_\\d+)?$"],
+ "bilah": {"rotor":[1.87,-2.84,-1.27,0.3]},
+ "belah": {"x":0},
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":1.139,"atas":"badanatas","bawah":"badanbawah"},
+  {"dari":"gading","n":[0,1,0],"d":1.139,"atas":"gadingatas","bawah":"gadingbawah"}
+ ],
+ "rangka": [
+  {"j":"gading","id":"gading","dari":"^(r_bukaa_)?(badan|gelembung|gondola)$","z":[-0.04,0.58,1.2,1.82],"y":[1.36,1.36,1.36,0.94],"xy":[0,0],"n":40,"dalam":0.05,"tebal":0.05,"celah":0.012,"warna":"#9a9a62"}
+ ],
+ "isi": [
+  {"k":"mesin-turboshaft","id":"mesin","p":[0.119,1.707,-1.177],"s":0.417},
+  {"k":"tangki-bbm","id":"tangki","p":[[-0.24,1.448,-1.008,1.571]],"s":0.476},
+  {"k":"aki","id":"aki","p":[0.142,1.448,-1.934],"s":0.734}
+ ],
+ "item": [],
+ "pecah": {"pola":"^(r_bukaa_)?g\\d+$","isi":[["nasell",0,-0.84,1.05,-0.76,0,2.12,2.35],["sayapl",0,-0.84,0.73,-0.21,-0.51,1.99,1.99],["naselr",0,0,1.23,-0.81,0.84,2.12,1.57],["sayapr",0,0.51,0.73,-0.21,0.84,1.99,1.99],["sirip",0,-0.95,1.04,-6.42,0.95,2.72,-3.77],["lantai",0,-0.58,0.67,-0.58,0.58,0.72,2.14],["badan",1,-0.84,0.6,-5.5,0.84,2.12,2.55]]},
+ "tempel": ["^(sirip|mesin_l|mesin_r)$"]
+}

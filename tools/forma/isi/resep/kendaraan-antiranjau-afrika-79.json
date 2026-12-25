@@ -1,0 +1,47 @@
+{
+ "dasar": "roda",
+ "angkat": 0.7,
+ "pejal": ["^(lambung)(_b?\\d+)*$"],
+ "buang": ["palka.*_(dasar|cekungan)"],
+ "lubang": [
+  {"dari":"badan","x":-0.08,"z":-0.7,"r":0.385,"y0":2.3,"y1":2.82,"n":24},
+  {"dari":"badan","x":0.08,"z":-0.7,"r":0.385,"y0":2.3,"y1":2.82,"n":24},
+  {"dari":"badan","x":-0.08,"z":-1.7,"r":0.385,"y0":2.3,"y1":2.82,"n":24},
+  {"dari":"badan","x":0.08,"z":-1.7,"r":0.385,"y0":2.3,"y1":2.82,"n":24}
+ ],
+ "isi": [
+  {"k":"mesin-lurus6","id":"mesin","p":[-0.04,0.984,1.924],"s":0.662},
+  {"k":"gearbox-truk","id":"gearbox","p":[-0.28,2.181,0.932],"s":0.623},
+  {"k":"poros","id":"poros","p":[-0.24,1.036,-1.225],"s":0.517,"ulur":{"2":6.489}},
+  {"k":"tangki-bbm","id":"tangkil","p":[-0.2,1.226,-0.46],"s":1.034,"ulur":{"0":0.329,"2":1.257}},
+  {"k":"tangki-bbm","id":"tangkir","p":[0.2,1.226,-0.46],"s":1.034,"ulur":{"0":0.329,"2":1.257}},
+  {"k":"radiator","id":"radiator","p":[[-0.04,1.064,2.443,3.142]],"s":0.751},
+  {"k":"aki","id":"aki","p":[[-0.343,1.224,1.024],[-0.633,1.944,1.064]],"s":0.95},
+  {"k":"radio","id":"radio","p":[[-0.289,1.225,-1.753,-1.571]],"s":0.9},
+  {"k":"kotak-elektronik","id":"elektronik","p":[-0.01,0.904,0.672],"s":0.893},
+  {"k":"kotak-elektronik","id":"elektronik","p":[0.01,0.904,1.189],"s":0.95},
+  {"k":"pemadam","id":"pemadam","p":[-0.411,1.224,0.283],"s":0.95},
+  {"k":"pipa-kabel","id":"pipal","p":[-0.46,1.29,-0.76],"s":0.94,"ulur":{"2":1.319}},
+  {"k":"pipa-kabel","id":"pipar","p":[0.5,1.33,-0.76],"s":0.94,"ulur":{"2":1.319}}
+ ],
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":1.66,"atas":"lambungatas","bawah":"lambungbawah"}
+ ],
+ "belah": {"x":-0.14},
+ "item": [
+  {"id":"fl","urai":[-1.5,0.4,0],"urut":0,"belah":"l"},
+  {"id":"fr","urai":[1.5,0.4,0],"urut":0},
+  {"id":"menara","urai":[0,3.7,0],"urut":0},
+  {"id":"palkaa","pakai":"palka","urai":[0,3.4,0],"urut":0},
+  {"id":"palkab","pakai":"palka","urai":[0,3.4,0],"urut":0},
+  {"id":"palkac","pakai":"palka","urai":[0,3.4,0],"urut":0},
+  {"id":"palkad","pakai":"palka","urai":[0,3.4,0],"urut":0},
+  {"id":"pintubl","urai":[0,0.15,-1.7],"urut":0},
+  {"id":"pintubr","urai":[0,0.15,-1.7],"urut":0},
+  {"id":"rl","urai":[-1.5,0.4,0],"urut":0,"belah":"l"},
+  {"id":"rr","urai":[1.5,0.4,0],"urut":0},
+  {"id":"mesin","pakai":"mesin6","urai":[-0.3,1.6,1.1]},
+  {"id":"gearbox","urai":[0,1.15,-0.5]},
+  {"id":"lambungbawah","inti":false,"urai":[0,0,0],"urut":1}
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "dasar": "pesawat",
+ "peta": "badan! hidung! badan dudukan hidung*2 badan! hidung*2 badan! badan*19 hidung badan*8 hidung*2 badan dudukan badan*2 kamera*2 badan*7",
+ "isi": [
+  {"k":"baterai-drone","id":"baterai","p":[[0,0.569,0.233],[0,0.594,-0.295]],"s":0.27},
+  {"k":"papan-drone","id":"kendali","p":[0,0.552,0.038],"s":0.29}
+ ],
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":0.66,"atas":"badanatas","bawah":"badanbawah"}
+ ],
+ "item": [
+  {"id":"dudukan","pakai":"dudukandrone","belah":false,"urai":[0,0,0],"urut":0},
+  {"id":"kamera","pakai":"kameradrone","urai":[0,-0.003,0.161],"urut":0,"baris":true,"belah":false},
+  {"id":"hidung","pakai":"hidungdrone","urai":[0,0,0.148]}
+ ],
+ "belah": {"tebal":0.007},
+ "tebal": 0.007,
+ "batasKupas": 0.016,
+ "kali": 0.07,
+ "susun": {"jarak":0.02}
+}

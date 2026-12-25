@@ -1,0 +1,14 @@
+{
+ "dasar": "peluncur",
+ "isi": [],
+ "pejal": [],
+ "bagian": [],
+ "item": [
+  {"id":"sasis","urai":[0,0,0],"urut":0,"pakai":"dindingsilo","inti":true},
+  {"id":"bak","urai":[0,0,6],"urut":2,"pakai":"lantaisilo","belah":false},
+  {"id":"ruang","urai":[0,0,0],"urut":0,"pakai":"dindingsilo"},
+  {"id":"tutup","urai":[0,6.4,0],"urut":0,"pakai":"pintusilo","belah":false},
+  {"id":"rudal","urai":[0,0.3,12.8],"urut":1,"pakai":"rudalbalistik","belah":false}
+ ],
+ "belah": {"x":0}
+}

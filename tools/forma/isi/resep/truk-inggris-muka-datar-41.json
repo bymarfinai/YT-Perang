@@ -1,0 +1,20 @@
+{
+ "dasar": "truk",
+ "pejal": ["^(bak_depan|lambung)(_b?\\d+)*$"],
+ "isi": [
+  {"k":"aki","id":"aki","p":[[0.472,1.144,1.63,1.571]],"s":0.748},
+  {"k":"radio","id":"radio","p":[-0.454,1.145,2.317],"s":0.8},
+  {"k":"mesin-lurus6","id":"mesin","p":[-0.039,0.31,1.044],"s":0.65},
+  {"k":"radiator","id":"radiator","p":[0,0.35,1.685],"s":0.625},
+  {"k":"gearbox-truk","id":"gearbox","p":[0,0.544,0.231],"s":0.617},
+  {"k":"peredam","id":"peredam","p":[-0.355,0.72,1.308],"s":0.795}
+ ],
+ "belah": {"x":-0.271},
+ "item": [
+  {"id":"mesin","pakai":"mesinbensin6"},
+  {"id":"pintul","pakai":"pintu","urai":[-1.6,1.6,0],"urut":0,"belah":"l"},
+  {"id":"pintur","pakai":"pintu","urai":[1.6,1.6,0],"urut":0}
+ ],
+ "kolong": ["mesin","radiator","gearbox","peredam"],
+ "kotakKolong": [-0.43,0.29,-2.8,0.43,1.52,2.7]
+}

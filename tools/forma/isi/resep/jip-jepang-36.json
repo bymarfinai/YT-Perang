@@ -1,0 +1,18 @@
+{
+ "dasar": "truk",
+ "pejal": ["^(lambung)(_b?\\d+)*$"],
+ "isi": [
+  {"k":"mesin-datar","id":"mesin","p":[0,0.609,0.982],"s":0.481},
+  {"k":"aki","id":"aki","p":[-0.327,0.889,0.655],"s":0.703},
+  {"k":"gearbox-truk","id":"gearbox","p":[0,0.364,-0.167],"s":0.457},
+  {"k":"peredam","id":"peredam","p":[-0.229,0.29,-0.405],"s":0.9},
+  {"k":"tangki-lonjong","id":"tangkibbm","p":[0.175,0.442,-0.647],"s":0.455}
+ ],
+ "belah": {"x":-0.294},
+ "item": [
+  {"id":"mesin","pakai":"mesinboxer","nama":"Mesin kecil","info":"Dua silinder, cukup didinginkan angin."},
+  {"id":"kaca","pakai":"kacadepan","urai":[0,3.2,0.4],"urut":0}
+ ],
+ "kolong": ["gearbox","peredam","tangkibbm"],
+ "kotakKolong": [-0.31,0.15,-1.35,0.31,0.99,1.35]
+}

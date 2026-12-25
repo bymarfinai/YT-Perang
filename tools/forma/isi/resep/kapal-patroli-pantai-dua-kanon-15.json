@@ -1,0 +1,45 @@
+{
+ "dasar": "kapal",
+ "besar": 0.51,
+ "panjang": 25.87,
+ "tebal": 0.06,
+ "batasKupas": 0.06,
+ "pejal": ["^(garis_air|lambung|lunas)$"],
+ "tempel": ["^(bangunan1|anjungan)$"],
+ "bagian": [
+  {"id":"tiang","kotak":[-0.44,6.24,0.6,0.44,7.5,1.47]},
+  {"id":"tiang","kotak":[-0.62,4.4,-6.6,0.62,5.63,-3.71]},
+  {"id":"tiang","kotak":[1.9,4.68,1.1,2.24,5.2,1.96]},
+  {"id":"tiang","kotak":[-2.24,4.68,1.1,-1.9,5.2,1.96]},
+  {"id":"tiang","kotak":[-0.72,3.01,-12.65,0.72,4.79,-10.03]}
+ ],
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":2.74,"atas":"ka","bawah":"kb"},
+  {"dari":"ka","n":[0,0,1],"d":4.4,"atas":"atasd","bawah":"kax"},
+  {"dari":"kax","n":[0,0,1],"d":-4.4,"atas":"atast","bawah":"atasb"},
+  {"dari":"kb","n":[0,0,1],"d":4.4,"atas":"bawahd","bawah":"kbx"},
+  {"dari":"kbx","n":[0,0,1],"d":-4.4,"atas":"bawaht","bawah":"bawahb"}
+ ],
+ "rangka": [
+  {"j":"sekat","id":"sk0","dari":"badan","z":3.71,"xy":[0,1.8],"warna":"#cfd0c4","tebal":0.05,"celah":0.04,"rusuk":4},
+  {"j":"geladak","id":"lt0","z":[4.45,8.02]},
+  {"j":"geladak","id":"lt1","z":[-4.35,4.35]},
+  {"j":"geladak","id":"lt2","z":[-8.86,-4.45]}
+ ],
+ "isi": [
+  {"k":"mesin-kapal-v16","id":"mesinr","p":[0.994,0.333,-4.38],"s":1.25,"cermin":1},
+  {"k":"meja-makan","id":"makanr","p":[0.97,0.183,1.556],"cermin":1},
+  {"k":"poros","id":"porosl","p":[-1.6,0.761,-8.154],"s":0.5,"ulur":{"2":7.7}},
+  {"k":"poros","id":"porosr","p":[1.6,0.761,-8.079],"s":0.5,"ulur":{"2":7.4}},
+  {"k":"mesin-kemudi","id":"mkemudi","p":[0,0.296,-9.052],"s":0.45},
+  {"k":"kursi-bulat","id":"kursiar","p":[[0.538,4.48,2.747,-1.571]],"cermin":1},
+  {"k":"konsol-anjungan","id":"konsol","p":[0,4.48,3.912]},
+  {"k":"meja-peta","id":"petaa","p":[0,4.48,0.997]}
+ ],
+ "item": [
+  {"id":"lt0","ikut":"bawahd"},
+  {"id":"lt2","ikut":"bawahb"}
+ ],
+ "belah": {"x":0,"tebal":0.06,"jauh":10.12},
+ "baku": {"geladak":{"dari":"badan","y":0.18,"celah":0.04,"tebal":0.04,"langkah":0.6,"warna":"#a39c80"}}
+}

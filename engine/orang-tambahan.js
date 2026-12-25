@@ -46,9 +46,10 @@
   };
 
   // benda putar tanpa sambungan di depan, garis luarnya dihaluskan
-  for (const k in TOPI) { const buat = TOPI[k].buat; TOPI[k].buat = a => { const { THREE, masuk } = a, putar = (pr, m, ubah) => { const kv = new THREE.CatmullRomCurve3(pr.map(p => new THREE.Vector3(p[0], p[1], 0)), false, 'centripetal'), T = kv.getPoints((pr.length - 1) * 6), N = 96, K = T.length, ps = [], id = [], v = new THREE.Vector3();
+  const haluskan = TOPI => { for (const k in TOPI) { const buat = TOPI[k].buat; TOPI[k].buat = a => { const { THREE, masuk } = a, putar = (pr, m, ubah) => { const kv = new THREE.CatmullRomCurve3(pr.map(p => new THREE.Vector3(p[0], p[1], 0)), false, 'centripetal'), T = kv.getPoints((pr.length - 1) * 6), N = 96, K = T.length, ps = [], id = [], v = new THREE.Vector3();
       for (let i = 0; i < N; i++) for (const t of T) { const h = i / N * 2 * PI, q = Math.max(0, t.x); v.set(Math.sin(h) * q, t.y, 1 + Math.cos(h) * q * 1.03); if (ubah) ubah(v); ps.push(v.x, v.y, v.z); } for (let i = 0; i < N; i++) for (let j = 0; j < K - 1; j++) { const o = i * K + j, q = (i + 1) % N * K + j; id.push(o, q, o + 1, o + 1, q, q + 1); }
-      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(ps, 3)); g.setIndex(id); return masuk(g, m); }; buat({ ...a, putar }); }; }
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(ps, 3)); g.setIndex(id); return masuk(g, m); }; buat({ ...a, putar }); }; } return TOPI; };
+  haluskan(TOPI);
 
   // ---------- alat kepala yang bukan topi ----------
   function alatKepala(a) { const { THREE, r, titik, sulur, masuk, letak, mt, sudutY, tebalRambut } = a;
@@ -61,7 +62,7 @@
     const { sm, model } = R, C = R.k * 100, g = sm.geometry, si = g.attributes.skinIndex, sw = g.attributes.skinWeight, ix = g.index, TL = sm.skeleton.bones.map(b => b.name.replace(/^.*mixamorig:?/i, '')), V3 = (x, y, z) => new THREE.Vector3(x, y, z), hasil = {};
     model.updateMatrixWorld(true); sm.skeleton.update(); const ke = new THREE.Matrix4().copy(model.matrixWorld).invert().multiply(sm.matrixWorld), v = V3(), n = g.attributes.position.count, P = new Float32Array(n * 3), pakai = new Set(ix.array), LG = /^(Left|Right)(Shoulder|Arm|ForeArm|Hand)/, iT = q => TL.indexOf(q), arm = new Float32Array(n), kpl = new Float32Array(n);
     for (const i of pakai) { sm.getVertexPosition(i, v); v.applyMatrix4(ke).multiplyScalar(C).toArray(P, i * 3); for (let k = 0; k < 4; k++) { const t = TL[si.getComponent(i, k)], w = sw.getComponent(i, k); if (/^(Left|Right)(Arm|ForeArm|Hand)/.test(t)) arm[i] += w; if (/^Head/.test(t)) kpl[i] += w; } }
-    const B0 = [...pakai].filter(i => arm[i] < .35 && kpl[i] < .5 && P[i * 3 + 1] < 131), alias = TL.map((t, i) => /^(Left|Right)(Foot|Toe)/.test(t) ? iT(t.replace(/(Foot|Toe).*/, 'Leg')) : i);
+    const RS = r.ransel && (sm.userData.kepalaAsli || {}).ransel, B0 = [...pakai].filter(i => !(RS && RS[i]) && arm[i] < .35 && kpl[i] < .5 && P[i * 3 + 1] < 131), alias = TL.map((t, i) => /^(Left|Right)(Foot|Toe)/.test(t) ? iT(t.replace(/(Foot|Toe).*/, 'Leg')) : i);
     // permukaan badan untuk menaruh benda
     const idx = []; for (let f = 0; f < ix.count; f += 3) { const t = [ix.getX(f), ix.getX(f + 1), ix.getX(f + 2)]; if (t.every(i => kpl[i] < .5 && P[i * 3 + 1] < 129)) idx.push(...t); } const gA = new THREE.BufferGeometry(); gA.setAttribute('position', new THREE.BufferAttribute(P, 3)); gA.setIndex(idx); const alas = new THREE.Mesh(gA, new THREE.MeshBasicMaterial({ side: THREE.DoubleSide })), RC = new THREE.Raycaster(); alas.updateMatrixWorld(true);
     const kena = (o, d) => { RC.set(V3(...o), V3(...d)); const h = RC.intersectObject(alas, false)[0]; return h ? h.point : null; }, depan = (x, y) => (kena([x, y, 90], [0, 0, -1]) || { z: 11 }).z;
@@ -222,5 +223,5 @@
   for (const t of Object.values(TOKOH)) if (t.kantong === undefined) t.kantong = false;
   if (OR) { for (const k in TOPI) OR.LACI.topi[k] = TOPI[k].l; Object.assign(OR, { topiTambahan: TOPI, alatKepala, badan, proporsi }); }
   if (root.YTRagamTripo) Object.assign(root.YTRagamTripo.RESEP, TOKOH);
-  root.YTOrangTambahan = { TOKOH, JENIS, TOPI, badan };
+  root.YTOrangTambahan = { TOKOH, JENIS, TOPI, badan, haluskan };
 })(typeof window !== 'undefined' ? window : globalThis);

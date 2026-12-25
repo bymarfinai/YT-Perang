@@ -1,0 +1,6 @@
+# Pustaka isi alutsista YT-Perang — "isi-peredam" (dibuat oleh tools/forma/kit-isi*.mjs; edit generatornya, bukan file ini)
+tabung = cyl(0.045,0.3,segs=12,axis=z) | move(0,0,0.2) | mat("paint", color=(0.2706,0.2863,0.2941), roughness=0.6, metallic=0.25)
+batang = cyl(0.02,0.5,segs=8,axis=z) | move(0,0,0.33) | mat("chrome", color=(0.7843,0.8,0.8157), roughness=0.25, metallic=0.8)
+ulir = inst(torus(0.075,0.014,segs=16,rings=6) | mat("paint", color=(0.7255,0.5961,0.298), roughness=0.55, metallic=0.1), at=[(0,0,0.12),(0,0,0.1675),(0,0,0.215),(0,0,0.2625),(0,0,0.31),(0,0,0.3575),(0,0,0.405),(0,0,0.4525),(0,0,0.5)], name="ulir")
+mata = cyl(0.04,0.07,segs=12,axis=x) | move(0,0,0.04) | add(cyl(0.04,0.07,segs=12,axis=x) | move(0,0,0.58)) | mat("paint", color=(0.4902,0.5137,0.5216), roughness=0.45, metallic=0.35)
+piring = cyl(0.09,0.02,segs=16,axis=z) | move(0,0,0.1) | add(cyl(0.09,0.02,segs=16,axis=z) | move(0,0,0.52)) | mat("paint", color=(0.4902,0.5137,0.5216), roughness=0.45, metallic=0.35)

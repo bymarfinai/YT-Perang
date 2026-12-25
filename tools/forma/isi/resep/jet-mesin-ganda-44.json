@@ -1,0 +1,33 @@
+{
+ "dasar": "pesawat",
+ "peta": "badan badan!*3 panel elevl!*2 elevr!*3 elevl!*2 elevr!*2 elevl!*3 elevr!*3 panel badan*2 kanopi*4 badan panel*2 sirip sayapbl sayapbr nasell naselr nasell naselr nasell!*3 x*2 naselr!*3 x*2 nosell! nosell*2 noselr! noselr*2 x panel badan sayapbl!*3 sayapbr!*2 elevl!*3 elevr!*2 kakid*9 kakil*7 kakir*7 kanopi*6 kemudi!*2 sayapbl sayapbr x*2 sayapal!*2 sayapbl! sayapar!*2 sayapbr! x*6 sayapal!*2 sayapbl! sayapar! sayapbr! sayapal! sayapbl! sayapar! sayapbr! sirip!*4 panel kursi badan*14 kursi*7 badan*4 sayapbl*6 sayapbr*6 kursi*2",
+ "rangka": [
+  {"j":"sayap","id":"rusukl","dari":"^sayap[ab]?l$","st":[-0.56,-1.18,-1.81,-2.43,-3.05,-3.67,-4.29,-4.92,-5.54,-6.16],"tiang":[0.2,0.45,0.68],"tebal":0.024,"celah":0.006,"warna":"#9a9a62"},
+  {"j":"sayap","id":"rusukr","dari":"^sayap[ab]?r$","st":[0.56,1.18,1.81,2.43,3.05,3.67,4.29,4.92,5.54,6.16],"tiang":[0.2,0.45,0.68],"tebal":0.024,"celah":0.006,"warna":"#9a9a62"},
+  {"j":"gading","id":"gading","dari":"^badan$","z":[-5,-4.37,-3.74,-3.11,-2.47,-1.84,-1.21,1.94,2.57,3.21,3.84,4.47,5.1],"y":[1.85,1.79,1.73,1.69,1.66,1.64,1.62,1.55,1.52,1.48,1.45,1.43,1.42],"xy":[0,0],"n":40,"dalam":0.046,"tebal":0.04,"senta":0,"celah":0.014,"warna":"#9a9a62"}
+ ],
+ "isi": [
+  {"k":"mesin-turbojet","id":"mesinl","p":[-2.15,1.12,0.363],"s":0.782},
+  {"k":"mesin-turbojet","id":"mesinr","p":[2.15,1.12,0.363],"s":0.782},
+  {"k":"tangki-bbm","id":"tangki","p":[0,1.375,-1.67],"s":0.847,"ulur":{"0":0.59,"2":1.89}},
+  {"k":"tangki-bbm","id":"tangki","p":[0,1.435,-3.109],"s":0.847,"ulur":{"0":0.35,"2":1.33}},
+  {"k":"meriam-pesawat","id":"meriam","p":[[-0.09,1.6,4.56],[0.09,1.78,3.76]],"s":1.1},
+  {"k":"kotak-amunisi","id":"peluru","p":[0,1.104,3.83],"s":0.95},
+  {"k":"radio","id":"radio","p":[[-0.087,1.065,2.135,3.142]]},
+  {"k":"tangki-lonjong","id":"botol","p":[0,1.183,-1.306],"s":0.75},
+  {"k":"pompa","id":"pompa","p":[0,0.984,1.711],"s":0.8},
+  {"k":"aki","id":"aki","p":[0.336,1.144,1.743]}
+ ],
+ "sayat": [
+  {"dari":"nasell","n":[0,1,0],"d":1.12,"atas":"naselal","bawah":"naselbl"},
+  {"dari":"naselr","n":[0,1,0],"d":1.12,"atas":"naselar","bawah":"naselbr"},
+  {"dari":"badan","n":[0,1,0],"d":1.375,"atas":"badanatas","bawah":"badanbawah"},
+  {"dari":"gading","n":[0,1,0],"d":1.375,"atas":"gadingatas","bawah":"gadingbawah"}
+ ],
+ "item": [
+  {"id":"mesinl","urai":[-2,1.9,0.6]},
+  {"id":"mesinr","urai":[2,1.9,0.6]}
+ ],
+ "kali": 0.84,
+ "susun": {"jarak":0.29}
+}
