@@ -188,6 +188,7 @@ export function kaki(K, o) {
    ===================================================================================================== */
 /** Lambung = siluet samping ∩ penampang ∩ denah. sisi [[y,z]…]; tampang = separuh kanan [[x,z]…] bawah → atas; denah [[x,y]…] opsional */
 export function lambung(K, { sisi, tampang, denah = null, nama = 'lambung', tepi = .018, ...o }) {
+  if (nama === 'bak') tampang = tampang.map(([x, z]) => [x - .008, z]);   // bak bawah 8 mm lebih sempit, supaya sisinya tidak sebidang dengan lambung di atasnya
   K.kulitC(nama, `${tigaSisi(sisi, cermin(tampang), denah)}${tepi ? ` | bevel(sharp,${tepi})` : ''}`, o);
 }
 /** spatbor dua sisi: x0..x1, y0..y1 di tinggi z; depan/belakang = [panjang, turun] lidah lengkung */
@@ -198,7 +199,7 @@ export function spatbor(K, { x0, x1, y0, y1, z, t = .03, depan = [.25, .16], bel
   sisi.forEach(([s]) => {
     const a = Math.min(s * x0, s * x1), b = Math.max(s * x0, s * x1);
     K.kulitC(nama, prismaX(pita(g, t), a, b), { belang });
-    if (lis) K.add(`${nama}_lis`, kotak(.018, y1 - y0, lis, s * (x1 - .009), (y0 + y1) / 2, z - lis / 2 + .008), K.W.b);
+    if (lis) K.add(`${nama}_lis`, kotak(.018, y1 - y0, lis, s * (x1 - .003), (y0 + y1) / 2, z - lis / 2 + .008), K.W.b);
     if (siku) K.ulang(`${nama}_siku`, prismaX([[-.012, 0], [.012, 0], [.012, -.12], [-.012, -.12]], -(x1 - x0) * .4, (x1 - x0) * .4), deret(y0 + .3, y1 - .3, siku).map(y => [s * (x0 + x1) / 2, y, z - .02]), K.W.c);
   });
 }

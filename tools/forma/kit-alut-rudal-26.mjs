@@ -12,7 +12,7 @@ const PR = { kelompok: 'Peluncur roket' }, HZ = CAT('#6d7358', .55);
 
 /** Banyak roket telanjang menghadap depan: T = [[x, z]…], yb = ekor, R jari, L panjang; hulu = [jari, panjang] kalau kepala lebih gemuk */
 function jajaran(K, a, n, T, yb, R, L, { bahan = HZ, hidung = bahan, hulu, sirip = .5 } = {}) {
-  const [H, l] = hulu || [R, L * .28], b = L - l; if (!T.length) return; K.ulang(a + n, bubutY([[0, 0], [R * .7, 0], [R, .04], [R, b], [0, b]], 0, yb, 0, 14), T.map(([x, z]) => [x, 0, z]), bahan); K.ulang(a + n + '_hulu', bubutY([[0, b - .04], [R, b - .04], [H, b + l * (hulu ? .16 : .02)], [H, b + l * .5], [H * .72, b + l * .8], [H * .2, b + l * .99], [0, b + l]], 0, yb, 0, 14), T.map(([x, z]) => [x, 0, z]), hidung);
+  const [H, l] = hulu || [R, L * .28], b = L - l; if (!T.length) return; K.ulang(a + n, bubutY([[0, 0], [R * .7, 0], [R, .04], [R, b], [0, b]], 0, yb, 0, 14), T.map(([x, z]) => [x, 0, z]), bahan); K.ulang(a + n + '_hulu', bubutY([[0, b - .04], [R * .985, b - .04], [H, b + l * (hulu ? .16 : .02)], [H, b + l * .5], [H * .72, b + l * .8], [H * .2, b + l * .99], [0, b + l]], 0, yb, 0, 14), T.map(([x, z]) => [x, 0, z]), hidung);
   if (sirip) K.ulang(a + n + '_sirip', kotak(.012, L * .09, R * 2 * (1 + sirip)), T.flatMap(([x, z]) => [[x, yb - L * .06, z], [x, yb - L * .06, z]]), bahan, T.flatMap(() => [[0, 45, 0], [0, -45, 0]]));
 }
 /** Satu roket telanjang sebagai part rudal */

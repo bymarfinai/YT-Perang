@@ -1033,7 +1033,7 @@ aset('meriam-tanpa-tolak-53', { nama: 'Meriam tanpa tolak balik 106 mm', kelompo
   L.ulang('bidik_klem', kotak(.06, .035, .13, 0, 0, .13, .008), [[0, -.55, 0], [0, .12, 0]], B);
   L.add('bidik_magasin', kotak(.03, .09, .12, 0, .06, .3, .008), B);
   L.add('teropong', `${silinder(.022, .3, -.17, .1, .16, 'y', 14)} | add(${silinder(.03, .05, -.17, .27, .16, 'y', 14)}) | add(${batang([-.06, .1, .06], [-.17, .1, .13], .014)})`, HITAM);
-  L.add('poros', silinder(.045, .34, 0, 0, -.06, 'x', 16), BAJA);
+  L.add('poros', silinder(.045, .36, 0, 0, -.06, 'x', 16), BAJA);
   pasangLaras(K, L, [0, ...T], 6, [22, 12]);
   K.part('menara', [0, .1, .5], 'y', -3.14, 3.14);
   K.add('r_menara_garpu', `${prismaY([[-.17, .56], [.17, .56], [.17, .9], [.12, .9], [.12, .64], [-.12, .64], [-.12, .9], [-.17, .9]], .02, .16)} | add(${silinder(.075, .16, 0, .1, .52, 'z', 20)})`, A);

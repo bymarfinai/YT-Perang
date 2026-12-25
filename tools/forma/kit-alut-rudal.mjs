@@ -185,12 +185,12 @@ export function kabin(K, nama, o) {
     ...kacaD.map(([a, c]) => { const at = z => { const k = Math.max(0, (z - zt) / (zb - zt)); return 1 - k * (1 - ha / hw); }; return prismaY([[a, zd[0]], [c, zd[0]], [c * at(zd[1]), zd[1]], [a * at(zd[1]), zd[1]]].map(([x, z]) => [x + xc, z]).map(([x, z], i) => [x + (i === 1 || i === 2 ? e : -e), z + (i < 2 ? -e : e)]), yKaca[0] - e / 2, yKaca[1] + e / 2); }),
     ...(kacaB ? kacaB.map(([a, c, z0, z1]) => prismaY(rrect((c - a) / 2 + e, (z1 - z0) / 2 + e, .05, .05, 2).map(([x, z]) => [x + (a + c) / 2 + xc, z + (z0 + z1) / 2]), yb - .3 - e / 2, yb + .3 + e / 2)) : [])];
   const jen = K.sementara(gab(lub())), c = [xc, (ya + yb) / 2, (za + zb) / 2], h = [hw, (yb - ya) / 2, (zb - za) / 2];
-  const kulit = K.sementara(`${luar} | cut(${ron}) | cut(${jen})`);
+  const kulit = K.sementara(`${luar} | cut(${ron}) | cut(${jen})`), ronL = K.sementara(`${prismaX(susut(sisi, t - .006), xc - hw - .4, xc + hw + .4)} | intersect(${prismaY(susut(muka, t - .006), ya - .4, yb + .4)})${busur(.039)}`);   // ronL: ruang dalam sedikit lebih besar, supaya karet tidak sebidang dengan dinding dalam
   K.add(nama, kulit, cat);
   if (o.loreng) loreng(K, nama, `${kulit}`, c, h, o.loreng, { benih: o.benih || 1, n: 2 });
   K.add(`${nama}_kaca`, `${luar} | intersect(${jen}) | cut(${ron})`, BENING);
-  K.add(`${nama}_karet`, `${gembung(luar, c, h, .009)} | intersect(${K.sementara(gab(lub(.03)))}) | cut(${jen}) | cut(${ron})`, HITAM);
-  pintu.forEach((p, i) => K.add(`${nama}_garis${i}`, `${gembung(luar, c, h, .005)} | intersect(${prismaX(p, xc - hw - .3, xc + hw + .3)} | cut(${prismaX(susut(p, .018), xc - hw - .4, xc + hw + .4)})) | cut(${jen}) | cut(${ron})`, HITAM));
+  K.add(`${nama}_karet`, `${gembung(luar, c, h, .009)} | intersect(${K.sementara(gab(lub(.03)))}) | cut(${K.sementara(gab(lub(-.005)))}) | cut(${ronL})`, HITAM);
+  pintu.forEach((p, i) => K.add(`${nama}_garis${i}`, `${gembung(luar, c, h, .005)} | intersect(${prismaX(p, xc - hw - .3, xc + hw + .3)} | cut(${prismaX(susut(p, .018), xc - hw - .4, xc + hw + .4)})) | cut(${jen}) | cut(${ronL})`, HITAM));
   // isi: lantai, jok, setir, dasbor
   if (KR.length) {
     const yd = yKaca ? Math.min(...sisi.filter(p => p[1] > zl + .5 && p[1] < zl + 1.0).map(p => p[0]), ys - .75) : ys - .75;

@@ -182,7 +182,7 @@ export function larasMeriam({ kal, depan, belakang = 1, rb = kal * 1.15, rm = ka
     else {
       const c = Math.min(w, h) * .22;
       L.add('buaian', `${prismaY([[-w / 2, z - h / 2 + c], [-w / 2 + c, z - h / 2], [w / 2 - c, z - h / 2], [w / 2, z - h / 2 + c], [w / 2, z + h / 2], [-w / 2, z + h / 2]], ty - p / 2, ty + p / 2)} | bevel(sharp,0.01)`, bahan);
-      L.add('buaian_rel', `${kotak(w * 1.12, p * .98, h * .12, 0, ty, z + h * .44)} | add(${kotak(w * .8, .03, h * .7, 0, -sampai - .012, z)})`, catB);
+      L.add('buaian_rel', `${kotak(w * 1.12, p * .98, h * .12, 0, ty, z + h * .44 + .005)} | add(${kotak(w * .8, .03, h * .7, 0, -sampai - .012, z)})`, catB);
       L.ulang('buaian_rusuk', prismaY([[-w / 2 - .012, z - h / 2 + c], [-w / 2 + c, z - h / 2 - .012], [w / 2 - c, z - h / 2 - .012], [w / 2 + .012, z - h / 2 + c], [w / 2 + .012, z + h * .38], [-w / 2 - .012, z + h * .38]], -.02, .02), deret(-dari - p * .14, -sampai + p * .14, Math.max(2, Math.round(p / .6))).map(y => [0, y, 0]), catB);
     }
   }
