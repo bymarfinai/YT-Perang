@@ -1,0 +1,15 @@
+{
+  "no": 47,
+  "slug": "047-kv-raseiniai",
+  "title": "One Tank on the Road",
+  "status": "draft",
+  "lang": "en",
+  "voice": "belum direkam",
+  "duration": null,
+  "vo_pending": true,
+  "sources": [
+    "https://en.wikipedia.org/wiki/Battle_of_Raseiniai"
+  ],
+  "note": "Naskah = draf asli. Usul perubahan fakta di qa/FAKTA-042-048.md belum diterapkan. words.json = waktu perkiraan.",
+  "fix": {}
+}

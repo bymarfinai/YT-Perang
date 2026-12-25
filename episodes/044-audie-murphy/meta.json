@@ -1,0 +1,17 @@
+{
+  "no": 44,
+  "slug": "044-audie-murphy",
+  "title": "Audie Murphy on the Burning Tank Destroyer",
+  "status": "draft",
+  "lang": "en",
+  "voice": "belum direkam",
+  "duration": null,
+  "vo_pending": true,
+  "sources": [
+    "https://en.wikipedia.org/wiki/Audie_Murphy",
+    "https://www.nationalww2museum.org/war/articles/medal-honor-recipient-audie-murphy-single-handedly-stopped-german-attack",
+    "https://newspapers.lib.utah.edu/details?id=8798215"
+  ],
+  "note": "Naskah = draf asli. Usul perubahan fakta di qa/FAKTA-042-048.md belum diterapkan. words.json = waktu perkiraan.",
+  "fix": {}
+}

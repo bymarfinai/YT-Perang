@@ -1,0 +1,15 @@
+{
+  "no": 45,
+  "slug": "045-st-nazaire",
+  "title": "The Ship That Was a Bomb",
+  "status": "draft",
+  "lang": "en",
+  "voice": "belum direkam",
+  "duration": null,
+  "vo_pending": true,
+  "sources": [
+    "https://en.wikipedia.org/wiki/St_Nazaire_Raid"
+  ],
+  "note": "Naskah = draf asli. Usul perubahan fakta di qa/FAKTA-042-048.md belum diterapkan. words.json = waktu perkiraan.",
+  "fix": {}
+}

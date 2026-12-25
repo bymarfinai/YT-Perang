@@ -1,0 +1,16 @@
+{
+  "no": 43,
+  "slug": "043-uss-johnston",
+  "title": "USS Johnston vs the Biggest Battleship",
+  "status": "draft",
+  "lang": "en",
+  "voice": "belum direkam",
+  "duration": null,
+  "vo_pending": true,
+  "sources": [
+    "https://en.wikipedia.org/wiki/USS_Johnston_(DD-557)",
+    "https://en.wikipedia.org/wiki/Battle_off_Samar"
+  ],
+  "note": "Naskah = draf asli. Usul perubahan fakta di qa/FAKTA-042-048.md belum diterapkan. words.json = waktu perkiraan.",
+  "fix": {}
+}

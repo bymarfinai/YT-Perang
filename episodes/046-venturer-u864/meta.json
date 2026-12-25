@@ -1,0 +1,16 @@
+{
+  "no": 46,
+  "slug": "046-venturer-u864",
+  "title": "The Only Underwater Submarine Kill",
+  "status": "draft",
+  "lang": "en",
+  "voice": "belum direkam",
+  "duration": null,
+  "vo_pending": true,
+  "sources": [
+    "https://en.wikipedia.org/wiki/Sinking_of_U-864",
+    "https://www.guinnessworldrecords.com/world-records/first-submarine-to-be-sunk-by-another-submerged-submarine"
+  ],
+  "note": "Naskah = draf asli. Usul perubahan fakta di qa/FAKTA-042-048.md belum diterapkan. words.json = waktu perkiraan.",
+  "fix": {}
+}

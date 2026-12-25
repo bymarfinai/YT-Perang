@@ -1,0 +1,16 @@
+{
+  "no": 48,
+  "slug": "048-pulau-wake",
+  "title": "Wake Island: Hold Your Fire",
+  "status": "draft",
+  "lang": "en",
+  "voice": "belum direkam",
+  "duration": null,
+  "vo_pending": true,
+  "sources": [
+    "https://en.wikipedia.org/wiki/Battle_of_Wake_Island",
+    "https://www.nps.gov/parkhistory/online_books/npswapa/extcontent/usmc/pcn-190-003119-00/sec2.htm"
+  ],
+  "note": "Naskah = draf asli. Usul perubahan fakta di qa/FAKTA-042-048.md belum diterapkan. words.json = waktu perkiraan.",
+  "fix": {}
+}
