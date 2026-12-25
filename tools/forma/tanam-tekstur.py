@@ -450,6 +450,14 @@ def garap(kunci):
     obs = [o for o in sc.objects if o.type == 'MESH']; tg = O.get('halus', 38)
     AL = re.search(r'kit-alut-(' + '|'.join(KELUARGA) + ')', open(src).readline()); AL = KELUARGA[AL[1]] if AL else None; BS = bool(AL or O.get('besar') or os.environ.get('BESAR') or re.search(r'kit-\w+-perang\.mjs', open(src).readline())); isi = kunci.endswith(('-dalam', '-isi')) or kunci.startswith('ruang-kapal-')
     semua, kembar, wakil = obs, {}, set()
+    tindih = {}
+    if AL:   # keping yang persis dobel di tempat yang sama (kisi mesin ganda di beberapa kit): lukisannya satu dan tidak saling menggelapkan
+        ada1 = {}
+        for o in obs:
+            v = np.empty(len(o.data.vertices) * 3, F32); o.data.vertices.foreach_get('co', v); w = next((q for q, u in ada1.setdefault((len(v), o.data.materials[0].name, *np.round(o.dimensions, 2)), []) if np.allclose(np.array(q.matrix_world), np.array(o.matrix_world), atol=1e-4) and np.allclose(u, v, atol=1e-4)), None)
+            if w: tindih[o] = w; o.data = w.data
+            else: ada1[(len(v), o.data.materials[0].name, *np.round(o.dimensions, 2))].append((o, v))
+        obs = [o for o in obs if o not in tindih]
     if BS:   # bentuk kembar yang kecil atau dari logam (sepatu rantai, roda, baut, peluru, duri kawat) berbagi satu lukisan: lebih tajam dan berkasnya jauh lebih kecil
         grup = {}; pjg = float(np.ptp(np.array([o.matrix_world.translation for o in obs]), 0).max()) if AL and not isi else 0   # benda sepanjang apa: batas 'kecil' ikut membesar
         for o in obs: grup.setdefault((o.data.name, *_banding(o)), []).append(o)
@@ -458,6 +466,7 @@ def garap(kunci):
             if rantai or besar < max(.16, .008 * pjg) or (g[0].data.materials[0].name.split('.')[0] in LOGAMAN and len(g) >= 4 and besar < max(1.3, .035 * pjg)):
                 w = min(g, key=lambda o: o.matrix_world.translation.z) if rantai else _menyendiri(g) if AL else g[len(g) // 2]; kembar.update({o: w for o in g if o != w})
         obs = [o for o in obs if o not in kembar]; wakil = set(kembar.values())
+    kembar.update({o: kembar.get(w, w) for o, w in tindih.items()})
     for o in obs:   # bentuk dasar yang ditarik ke ukuran lain (dinding, papan, lantai): ukuran aslinya diterapkan dulu, kalau tidak teksturnya melar
         sk = [abs(x) for x in o.scale]
         if max(sk) > 1.05 * min(sk) > 0 and not o.children:
@@ -506,7 +515,7 @@ def garap(kunci):
     sal = []
     for i, o in enumerate(lukis):
         c = o.copy(); c.data = o.data.copy(); sc.collection.objects.link(c); a = c.data.attributes.new('bagian', 'FLOAT', 'POINT'); a.data.foreach_set('value', np.full(len(c.data.vertices), i + 1, F32)); c.data.materials.clear(); sal.append(c)
-    for o in semua: o.hide_render = o in lukis   # yang kembar tetap ada: ikut menggelapkan celah
+    for o in semua: o.hide_render = o in lukis or o in tindih   # yang kembar tetap ada: ikut menggelapkan celah
     bpy.ops.object.select_all(action='DESELECT'); [c.select_set(True) for c in sal]; bpy.context.view_layer.objects.active = sal[0]; bpy.ops.object.join(); G = sal[0]
     mt = bpy.data.materials.new('panggang'); mt.use_nodes = True; G.data.materials.append(mt); nt = mt.node_tree; nd = nt.nodes; nd.clear(); lk = nt.links.new; N = lambda t: nd.new('ShaderNode' + t)
     out, em, geo = N('OutputMaterial'), N('Emission'), N('NewGeometry'); im = N('TexImage'); nd.active = im; lk(em.outputs[0], out.inputs[0])
@@ -524,12 +533,15 @@ def garap(kunci):
     jam('lukis')
     # --- lukis
     ID = np.rint(H['id'][..., 0]).astype(int); ada = ID > 0; W = np.zeros((px, px, 3), F32); R = np.full((px, px), .8, F32); L = np.zeros((px, px), F32); T = np.zeros((px, px), F32)
-    ao = _rata(H['ao'][..., 0], ID, 2); dk = _rata(H['ao'][..., 1], ID, 1); te = _rata(np.clip(1 - H['ao'][..., 2], 0, 1), ID, 1)
+    a0, d0, t0 = H['ao'][..., 0], H['ao'][..., 1], np.clip(1 - H['ao'][..., 2], 0, 1)
+    if AL: tp = (a0 < .02) & (d0 < .02) & ada; a0, d0, t0 = np.where(tp, .8, a0), np.where(tp, .9, d0), np.where(tp, 0, t0)   # tertutup total = terkubur (tak kelihatan) atau menempel persis di keping lain (palka ganda, kisi dobel): yang kedua kelihatan, jangan jadi hitam
+    ao = _rata(a0, ID, 2); dk = _rata(d0, ID, 1); te = _rata(t0, ID, 1)
     if AL: ao, dk = .28 + .72 * ao, .22 + .78 * dk   # panel yang menempel rapat di badan jangan jadi hitam
     q = (np.roll(ID, 1, 1) == ID) & ada; tx0 = max(1e-6, float(np.median(np.linalg.norm(H['pos'][..., :3] - np.roll(H['pos'][..., :3], 1, 1), axis=-1)[q])))   # ukuran satu texel (m)
     fl = np.argsort(ID, axis=None, kind='stable'); bt = np.searchsorted(ID.ravel()[fl], np.arange(1, len(lukis) + 2)); Wf, Rf, Lf, Tf = W.reshape(-1, 3), R.reshape(-1), L.reshape(-1), T.reshape(-1); Pf, Nf = H['pos'].reshape(-1, 4), H['nor'].reshape(-1, 4); aof, dkf, tef = ao.reshape(-1), dk.reshape(-1), te.reshape(-1)
     # loreng dipotong dari kulit yang sama: batas warnanya bukan tepi sungguhan, jadi catnya jangan terkelupas di situ
     LR = {n for n in map(lambda o: dasar(o.name), lukis) if re.search(r'loreng|kamu_|belang|_b\d+$', n)} if AL else set(); LR |= {re.sub(r'_(loreng|kamu_|belang|b\d+$).*', '', n) for n in LR}
+    PELAT = re.compile(r'^(lambung|lunas|garis_air|geladak|kulit|sabuk|tubuh)') if AL == 'laut' and not isi else None   # batas cat atas dan bawah air = satu kulit, bukan tepi yang bisa terkelupas
     for i, o in enumerate(lukis):
         m = fl[bt[i]:bt[i + 1]]
         if not len(m): continue
@@ -543,6 +555,7 @@ def garap(kunci):
             ga, debu = gaya_alut(k, nm, AL, isi, kunci) if AL else ({}, .3 if isi else .8)
             if AL and (mx - mn).max() < 2: debu *= .2   # benda yang dipegang atau dipasang tidak ikut kena debu jalan
             k.o = {**BAWAAN.get(k.bahan, _LOGAM if k.bahan.startswith(('cat_', 'krem')) else {}), **ga} if AL and 'pola' in ga else {**BAWAAN.get(k.bahan, {}), **ga, **next((v for q, v in (BAGIAN_ALUT if AL else BAGIAN) if re.search(q, nm)), {}), **k.o}
+        if PELAT and PELAT.match(nm): k.tepi = k.tepi * .25
         if nm in LR: k.tepi = k.tepi * .3; k.o = {**k.o, 'aus': .1}
         if SJ: k.o = {**gaya_senjata(k, nm, SJ[1] == 'amunisi'), **k.o}
         w, r, l, t = POLA[k.o.get('pola') or BAHAN.get(k.bahan, 'cat' if k.bahan.startswith(('cat_', 'krem')) else 'polos')](k)

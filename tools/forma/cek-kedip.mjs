@@ -3,6 +3,7 @@
 // Caranya: tiap aset dipotret dari 6 sudut, dua kali, dengan urutan menang-kalah antarwarna dibalik. Piksel yang berubah = berkedip.
 // Garis batas dua warna juga bisa ikut berubah padahal bukan kedip, jadi dicoba lagi dengan geseran sub-piksel, dan yang di atas 0,1% diulang di resolusi 2×.
 // --siapa 8 : sebutkan 8 pasang bagian terbanyak yang saling menempel + letaknya (meter, y ke atas, z ke depan).
+// --simpul 1 : tiap bagian diberi warna sendiri, jadi dua bagian SEWARNA yang menempel juga ketahuan (sesudah ditanam tekstur, tumpukan itu ikut berkedip atau jadi hitam).
 // Keluaran: persen piksel terburuk + sudutnya. Patokan: di atas 0,5% wajib dibetulkan, 0,1–0,5% dilihat dulu.
 // Hanya untuk GLB polos (warna di bahan). Yang sudah lewat tanam-tekstur.py satu bahan putih semua, jadi cek SEBELUM ditanam tekstur.
 import fs from 'node:fs';
@@ -16,8 +17,8 @@ const [b, n] = (O.bagian || '0/1').split('/').map(Number), SUDUT = [['depan kiri
 const HAL = `<!doctype html><canvas id=c></canvas><script src=/engine/three.iife.min.js></script><script src=/engine/three-gltf.iife.min.js></script><script>
 let W=720;const T=THREE,R=new T.WebGLRenderer({canvas:c,antialias:false,preserveDrawingBuffer:true});R.setSize(W,W);const S=new T.Scene();S.background=new T.Color('#ff00ff');const cam=new T.PerspectiveCamera(26,1,.1,10),gl=R.getContext();
 const baca=()=>{const b=new Uint8Array(W*W*4);gl.readPixels(0,0,W,W,gl.RGBA,gl.UNSIGNED_BYTE,b);return b};
-window.kedip=async(f,sudut,siapa,w=720)=>{W=w;R.setSize(W,W);const Z={};const s=(await new T.GLTFLoader().parseAsync(await(await fetch(f)).arrayBuffer(),'')).scene,urut={},M=[];let peta=false;S.add(s);
- s.traverse(o=>{if(!o.isMesh)return;const m=o.material;peta||=!!m.map;if(/clearglass/.test(m.name)||m.transparent){o.visible=false;return}const h=m.color.getHexString();urut[h]??=Object.keys(urut).length+1;o.material=new T.MeshBasicMaterial({color:m.color,side:m.side,polygonOffset:true,polygonOffsetFactor:0});M.push([o.material,urut[h],o,'#'+h,o.name||o.parent.name||'(tanpa nama)'])});
+const perSimpul=/[?&]simpul/.test(location.search);window.kedip=async(f,sudut,siapa,w=720)=>{W=w;R.setSize(W,W);const Z={};const s=(await new T.GLTFLoader().parseAsync(await(await fetch(f)).arrayBuffer(),'')).scene,urut={},M=[];let peta=false;S.add(s);
+ s.traverse(o=>{if(!o.isMesh)return;const m=o.material;peta||=!!m.map;if(/clearglass/.test(m.name)||m.transparent){o.visible=false;return}if(perSimpul){const c=(urut.n=(urut.n||0)+1)*2654435761>>>0;m.color=new T.Color().setRGB(((c>>>16)&255)/255,((c>>>8)&255)/255,(c&255)/255,T.SRGBColorSpace)}const h=m.color.getHexString()+(perSimpul?'-'+urut.n:'');urut[h]??=Object.keys(urut).length+1;o.material=new T.MeshBasicMaterial({color:m.color,side:m.side,polygonOffset:true,polygonOffsetFactor:0});M.push([o.material,urut[h],o,'#'+h,o.name||o.parent.name||'(tanpa nama)'])});
  const B=new T.Box3().setFromObject(s),C=B.getCenter(new T.Vector3()),L=B.getSize(new T.Vector3()).length(),d=L/2/Math.sin(13*Math.PI/180);cam.near=d-L*.52;cam.far=d+L*.52;cam.updateProjectionMatrix();const H=[];
  const beda=(P,Q,i)=>Math.abs(P[i]-Q[i])+Math.abs(P[i+1]-Q[i+1])+Math.abs(P[i+2]-Q[i+2])>24,dua=()=>[1,-1].map(q=>{M.forEach(([m,i])=>m.polygonOffsetUnits=q*i*12);R.render(S,cam);return baca()});
  for(const[,a,e]of sudut){const A=a*Math.PI/180,E=e*Math.PI/180;cam.position.set(C.x+d*Math.cos(E)*Math.sin(A),C.y+d*Math.sin(E),C.z+d*Math.cos(E)*Math.cos(A));cam.lookAt(C);let x=1e9,t=1;
@@ -31,10 +32,10 @@ window.kedip=async(f,sudut,siapa,w=720)=>{W=w;R.setSize(W,W);const Z={};const s=
  S.remove(s);s.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose()}});   // wajib: tanpa ini aset menumpuk dan saling menutupi
  return{H,peta,siap}};
 </script>`;
-const srv = http.createServer((q, r) => { const u = decodeURIComponent(q.url); if (u === '/') { r.setHeader('Content-Type', 'text/html'); return r.end(HAL); } fs.readFile(ROOT + u, (e, d) => { if (e) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'Content-Type': u.endsWith('.js') ? 'text/javascript' : 'application/octet-stream' }); r.end(d); }); });
+const srv = http.createServer((q, r) => { const u = decodeURIComponent(q.url); if (/^\/(\?|$)/.test(u)) { r.setHeader('Content-Type', 'text/html'); return r.end(HAL); } fs.readFile(ROOT + u, (e, d) => { if (e) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'Content-Type': u.endsWith('.js') ? 'text/javascript' : 'application/octet-stream' }); r.end(d); }); });
 await new Promise(o => srv.listen(0, '127.0.0.1', o));
 const { chromium } = createRequire(import.meta.url)('playwright'), br = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), p = await br.newPage();
-await p.goto(`http://127.0.0.1:${srv.address().port}/`);
+await p.goto(`http://127.0.0.1:${srv.address().port}/${O.simpul ? "?simpul" : ""}`);
 for (const k of K.filter((_, i) => i % n === b)) try {
   let { H, peta, siap } = await p.evaluate(a => kedip(...a), [`/assets/forma/${k}.glb`, SUDUT, +O.siapa || 0]);
   // yang dicurigai dicek ulang di resolusi 2×: bidang berimpit persennya tetap, garis batas warna mengecil
