@@ -499,6 +499,8 @@ def garap(kunci):
     if AL: ao, dk = .28 + .72 * ao, .22 + .78 * dk   # panel yang menempel rapat di badan jangan jadi hitam
     q = (np.roll(ID, 1, 1) == ID) & ada; tx0 = max(1e-6, float(np.median(np.linalg.norm(H['pos'][..., :3] - np.roll(H['pos'][..., :3], 1, 1), axis=-1)[q])))   # ukuran satu texel (m)
     fl = np.argsort(ID, axis=None, kind='stable'); bt = np.searchsorted(ID.ravel()[fl], np.arange(1, len(lukis) + 2)); Wf, Rf, Lf, Tf = W.reshape(-1, 3), R.reshape(-1), L.reshape(-1), T.reshape(-1); Pf, Nf = H['pos'].reshape(-1, 4), H['nor'].reshape(-1, 4); aof, dkf, tef = ao.reshape(-1), dk.reshape(-1), te.reshape(-1)
+    # loreng dipotong dari kulit yang sama: batas warnanya bukan tepi sungguhan, jadi catnya jangan terkelupas di situ
+    LR = {n for n in map(lambda o: dasar(o.name), lukis) if re.search(r'loreng|kamu_|belang|_b\d+$', n)} if AL else set(); LR |= {re.sub(r'_(loreng|kamu_|belang|b\d+$).*', '', n) for n in LR}
     for i, o in enumerate(lukis):
         m = fl[bt[i]:bt[i + 1]]
         if not len(m): continue
@@ -511,6 +513,7 @@ def garap(kunci):
             if AL: k.uk = max(k.uk, 170 * k.tx)
             ga, debu = gaya_alut(k, nm, AL, isi) if AL else ({}, .3 if isi else .8)
             k.o = {**BAWAAN.get(k.bahan, _LOGAM if k.bahan.startswith(('cat_', 'krem')) else {}), **ga} if AL and 'pola' in ga else {**BAWAAN.get(k.bahan, {}), **ga, **next((v for q, v in (BAGIAN_ALUT if AL else BAGIAN) if re.search(q, nm)), {}), **k.o}
+        if nm in LR: k.tepi = k.tepi * .3; k.o = {**k.o, 'aus': .1}
         if SJ: k.o = {**gaya_senjata(k, nm, SJ[1] == 'amunisi'), **k.o}
         w, r, l, t = POLA[k.o.get('pola') or BAHAN.get(k.bahan, 'cat' if k.bahan.startswith(('cat_', 'krem')) else 'polos')](k)
         if BS and k.bahan in ('paint', 'olive', 'green', 'iron', 'black', 'rubber', 'canvas', 'planks', 'chrome'): w, r, t = lumpur(k, w, r, t, mn[2], O.get('lumpur', debu) * (.3 if o in wakil and 'rantai' not in nm else 1))
