@@ -24,14 +24,14 @@ Permintaan user: "ok lanjutin sampai semuanya selesai". Contoh: `contoh-darat.jp
 Ditambah 221 senjata dan amunisi di bawah. Hitungannya per berkas, termasuk interior.
 
 Yang dicek:
-- semua berkas: tekstur tidak melar (0%), nama bagian, ukuran, dan segitiga cocok dengan bentuk aslinya, dan gambarnya dilihat minimal dari satu sudut;
+- semua berkas: tekstur melar di bawah 1% luas permukaan (2.014 di bawah 0,5%; 142 di antara 0,5 dan 1%, dari kloter awal, hampir semuanya bilah kisi mesin), nama bagian, ukuran, dan segitiga cocok dengan bentuk aslinya, dan gambarnya dilihat minimal dari satu sudut;
 - sebagian dilihat dari dekat; interior dari kamera dalam, satu arah;
 - 8 jenis dicoba di mesin video tanpa error (`motion/pustaka/uji-alut-besar.js`).
 
 Belum dicoba: di adegan sungguhan, di medan berlubang, di tangan tokoh.
 
 **Dua kesalahan alat yang sudah dibetulkan:**
-- *Tekstur melar.* Bagian yang bentuknya sama tapi ditarik ke ukuran berbeda, teksturnya ikut tertarik. 200 alutsista dan 78 aset lama (stok perang, senjata, amunisi) ditanam ulang. Alat ceknya: `tools/forma/cek-melar.py`.
+- *Tekstur melar.* Bagian yang bentuknya sama tapi ditarik ke ukuran berbeda, teksturnya ikut tertarik. 200 alutsista dan 78 aset lama (stok perang, senjata, amunisi) ditanam ulang, lalu 115 lagi yang masih 1–1,4%. Alat ceknya: `tools/forma/cek-melar.py`.
 - *Baja tampil seperti papan kayu.* Geladak merah, garis landasan kuning, dan badan drone selam kuning dikira kayu. 52 kapal ditanam ulang.
 
 Kapal di sini belum lewat `--rapatkan` (hanya mengecilkan berkas), jadi nama bagiannya masih lengkap.
