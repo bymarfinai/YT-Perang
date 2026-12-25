@@ -65,12 +65,12 @@
 
 - Kompilasi ketat lulus; L, P, T selisih ≤5%. Dipotret depan, belakang, samping, dekat hidung, dan `--ujung`; empat pintu landai juga dipotret terbuka.
 - Kepala awak: 34 benda berawak, 0 menembus.
-- Daun atas pintu landai di HH-3E, HH-53C, VH-92A, dan Mi-38 sempat menembus batang ekor saat dibuka; sekarang daun itu diam dan hanya landainya yang turun.
+- Daun atas pintu landai di HH-3E, VH-92A, dan Mi-38 sempat menembus batang ekor saat dibuka; sekarang daun itu diam dan hanya landainya yang turun.
 
-## Cacat di stok lama (tidak diubah)
+## Cacat stok lama yang sudah diperbaiki (izin user 25 Des 2026)
 
-- `heli-angkut-enam-bilah-66` (CH-53A): `r_pintub` menembus batang ekor kalau diputar. Jangan dipakai, atau pakai `daunTetap` dari `kit-alut-heli-20-alat.mjs`.
-- `heli-angkut-serbaguna-79` (UH-60) dan turunannya: rotor ekor di kiri pilot, aslinya di kanan.
+- `heli-angkut-enam-bilah-66` (CH-53A): `r_pintub` dulu menembus batang ekor. Sekarang panel perutnya saja yang bergerak dan melipat ke dalam kabin (`daunLipat` di `kit-alut-heli-alat.mjs`, x −0,95…0); sisi dan pangkal ekor diam. HH-53C ikut memakai pintu yang sama.
+- Rotor ekor pindah ke kanan pilot seperti aslinya: `heli-angkut-serbaguna-79`, `heli-pasukan-khusus-95`, `heli-angkut-lima-bilah-18`, `heli-laut-lima-bilah-24`, `heli-serbu-lima-bilah-25`.
 
 ## Kelemahan jujur
 

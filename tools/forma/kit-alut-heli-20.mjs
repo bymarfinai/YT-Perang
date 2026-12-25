@@ -71,7 +71,7 @@ aset('heli-penyelamat-pipa-67', { nama: 'Helikopter penyelamat berpipa 1967', ke
 
 /* ---------- HH-53C ---------- badan 20,47 + pipa, rotor Ø 22,02 (6 bilah), tinggi 7,6. Satu badan dengan CH-53A di stok; ciri: dua TANGKI LEPAS di tiang bersilang, pipa isi bahan bakar panjang di kanan, loreng Asia Tenggara, senapan putar di pintu landai dan jendela, lapis baja kokpit. */
 aset('heli-penyelamat-raksasa-68', { nama: 'Helikopter penyelamat raksasa 1968', kelompok: BERAT, acuan: 'Sikorsky HH-53B/C', tahun: 1968, ukuran: ukur({ D: 22.02, n: 6, a0: 10, badan: [-6.9, 15.1], T: 7.6, c: .1 }) }, { cat: '#5d6844', cat2: '#8f7d58', garis: '#3b432e', kabin: '#4a4d42' }, K => {
-  tiru(K, 'heli-angkut-enam-bilah-66', { buang: /^r_(ramp|pintub)_x/ }); daunTetap(K);
+  tiru(K, 'heli-angkut-enam-bilah-66', { buang: /^r_(ramp|pintub)_x/ });
   loreng(K, CAT('#94805a', .65), gab(K.gumpal(12, [-6, 13], [.8, 3.2], 7, 1.15)));
   tangki(K, [2.75, .1, 1.35, .36, .36, 4.4], [[[1.95, -.5, .95], [2.7, -.5, 1.15]], [[1.95, .7, .95], [2.7, .7, 1.15]], [[1.3, -.5, 2.2], [2.75, -.5, 1.6]], [[1.3, .7, 2.2], [2.75, .7, 1.6]]]);
   pipaIsi(K, -.95, -5.0, -9.6, .98, .06); K.add('pipa_isi_klem', kotak(.16, .5, .2, -.95, -5.1, .98, .03), K.B);

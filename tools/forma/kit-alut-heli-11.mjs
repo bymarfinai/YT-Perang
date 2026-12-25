@@ -4,7 +4,7 @@
 import { tulis } from './alat-perang.mjs';
 import { rapatKaki } from './kit-alut-heli-10-alat.mjs';
 import {
-  Lambung, isiKabin, gantungan, landai, JX, JY, JZ, segi, ukur, pendaftar, gab, ALU, KUNING,
+  Lambung, isiKabin, gantungan, landai, daunLipat, JX, JY, JZ, segi, ukur, pendaftar, gab, ALU, KUNING,
   sayap, sirip, badan, kotak, silinder, bola, pipa, bubut, bubutY, bubutX, deret, lingkar, lengkung, DUA, CAT, M, hex, P,
   HITAM, KANVAS, BESI, SENJATA,
 } from './kit-alut-heli-alat.mjs';
@@ -104,7 +104,7 @@ aset('heli-angkut-enam-bilah-66', { nama: 'Helikopter angkut enam bilah 1966', k
   const lam = new Lambung([[-6.7, .7, .95, 1.75, 2.4], [-6.1, 1.05, .72, 2.1, 2.6], [-5.2, 1.3, .58, 2.75, 2.8], [-4.3, 1.36, .54, 3.0, 3.4], [2.9, 1.36, .54, 3.0, 3.6], [4.6, 1.3, .92, 3.0, 3.2], [6.8, .92, 1.75, 2.98, 2.8], [8.2, .56, 2.15, 2.94, 2.4], [11.4, .32, 2.3, 2.9, 2.3]], { hidung: [.6, 1.3, 2.3, .2], n: 2, seg: 22 });
   const L = landai({ y0: 3.5, z0: .68, y1: 5.5, z1: 1.5, zA: 2.62, w: .98, yb: 7.0 }), pd = [[-3.9, .78], [-2.95, .78], [-2.95, 2.4], [-3.9, 2.4]];
   K.kulitUtama(lam, { t: .045, ruang: [-6.0, 6.4], dasar: .66, langit: 2.9, kaca: [JY([[.05, 1.66], [.94, 1.6], [.98, 2.42], [.05, 2.62]], [-7, -4.7], { dua: true, r: .06 }), JY([[.3, 1.02], [.8, 1.06], [.84, 1.4], [.3, 1.42]], [-7, -5.6], { dua: true, r: .06 }), JX([[-5.5, 1.5], [-4.35, 1.46], [-4.35, 2.5], [-5.2, 2.46]], [.8, 5], { r: .07 }), bundar(-2.2, 1.9, .2, .8), bundar(2.2, 1.9, .2, .8)], bukaan: [JX(pd, [.8, 5], { sisi: -1 })], kurang: L.lubang, garis: { cincin: [-4.15, 7.4, 9.4] } });
-  L.pasang(K); K.pintuGeser(pd, 1.0, { sisi: [-1], jendela: [segi(-3.7, 1.5, -3.2, 2.0)] }); const Y = deret(-1.8, 2.9, 6); isiKabin(K, { y: [-5.8, 3.5], z: .72, langit: 2.9, sekat: false, sekatTengah: [-4.1, 2.9, [.9, 1.85, .72]], kok: { x: .56, y: -4.85, z: 1.18, panel: [-5.6, 1.1, 1.52, 1.75], gaya: 'jarum', atas: [-4.75, 2.72] }, bangku: [...Y.map(y => [1.0, y, -90]), ...Y.map(y => [-1.0, y, 90])] });
+  L.pasang(K); daunLipat(K, { y0: 5.5, y1: 6.7, w: .6, zA: 2.62, yb: 7.0 }); K.pintuGeser(pd, 1.0, { sisi: [-1], jendela: [segi(-3.7, 1.5, -3.2, 2.0)] }); const Y = deret(-1.8, 2.9, 6); isiKabin(K, { y: [-5.8, 3.5], z: .72, langit: 2.9, sekat: false, sekatTengah: [-4.1, 2.9, [.9, 1.85, .72]], kok: { x: .56, y: -4.85, z: 1.18, panel: [-5.6, 1.1, 1.52, 1.75], gaya: 'jarum', atas: [-4.75, 2.72] }, bangku: [...Y.map(y => [1.0, y, -90]), ...Y.map(y => [-1.0, y, 90])] });
   K.tutup('punggung', new Lambung([[-4.0, .5, 2.9, 3.3, 2.8], [-2.6, .85, 2.9, 3.9, 3], [-.4, 1.0, 2.9, 4.25, 3], [2.4, .92, 2.9, 4.0, 3], [5.0, .5, 2.8, 3.4, 2.8], [7.4, .2, 2.7, 3.02, 2.6]], { hidung: [.5, 3.1], seg: 22 }).loft());
   DUA.forEach(([s, n]) => { K.nasel(`mesin_${n}`, new Lambung([[-1.9, .32, 3.0, 3.66, 2.2], [-1.4, .43, 2.9, 3.76, 2.4], [.7, .43, 2.9, 3.74, 2.4], [1.3, .34, 3.0, 3.62, 2.2]], { xc: s * 1.5, seg: 20 }), { isap: .3, buang: .3, bibir: ALU }); K.add(`mesin_tiang_${n}`, kotak(.7, 1.3, .3, s * 1.1, -.2, 3.3, .06), K.A); K.knalpot(`knalpot_${n}`, s * 1.55, 1.25, 3.31, .27, .35, { yaw: 25 });
     K.add(`tangki_${n}`, badan([[-2.1, .2, .2, .2, 1.0], [-1.4, .5, .44, .42, 1.0, 2.8], [2.4, .5, .44, .42, 1.0, 2.8], [3.6, .16, .16, .16, 1.05]], { seg: 20, n: 3, xc: s * 1.66 }), K.A); K.ulang(`roda_ban_${n}`, silinder(.38, .2, 0, 0, 0, 'x', 22, .06), [[s * 1.52, 1.9, .38], [s * 1.86, 1.9, .38]], CAT('#232323', .9)); K.add(`roda_kaki_${n}`, gab([silinder(.2, .58, s * 1.69, 1.9, .38, 'x', 14), pipa([[s * 1.69, 1.9, .4], [s * 1.69, 1.75, .95]], .08)]), ALU); });

@@ -663,6 +663,14 @@ export function landai({ y0, z0, y1, z1, zA, w, yb, turun = .55, daun = true, t 
     },
   };
 }
+/** ganti daun atas landai(): hanya panel perut (|x| < w, y0..y1) yang bergerak, melipat KE DALAM kabin pada engsel belakangnya; sisi & pangkal ekor diam. Panggil sesudah L.pasang(K). */
+export function daunLipat(K, { y0, y1, w, zA, yb, lebar = .98, t = .05, buka = -.95 }) {
+  const lam = K.lam, i = K.isi.findIndex(q => q.nama === 'r_pintub_kulit'), bahan = K.isi[i].bahan, m = .018, zE = lam.z(y1, w, false); K.isi.splice(i, 1);
+  const kotakY = (a, b, x, z0, z1) => prismaX([[a, z0], [b, z0], [b, z1], [a, z1]], -x, x), dalam = lam.loft(-t, y0 - .4, yb - t);
+  K.add('pangkal_ekor', `_badank | intersect(${kotakY(y0 + m, yb + 1, lebar - m, .2, zA - m)}) | cut(${dalam}) | cut(${kotakY(y0 - .2, y1 + m, w + m, .1, 2.0)})`, bahan);
+  K.add('r_pintub_kulit', `_badank | intersect(${kotakY(y0 + m, y1, w, .2, 1.98)}) | cut(${dalam})`, bahan);
+  K.porosnya('pintub', [0, y1, zE], ['x', buka, 0]);
+}
 /** baling pendorong di ekor, sumbu y: bilah n, jari R → r_pendorong_* (putar sumbu z) */
 export function pendorong(K, [x, y, z], R, n, { id = 'pendorong', lebar = R * .24, ujungBahan = KUNING } = {}) {
   const iris = (u, c, p) => [u * R, airfoil(-c / 2, c, 0, .11, 0, p, 5)], S = Array.from({ length: n }, (_, i) => [0, (360 * i) / n + 12, 0]), T = S.map(() => [x, y, z]);

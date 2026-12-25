@@ -38,8 +38,8 @@ function elang(K, { khusus = false, lima = false } = {}) {
   K.porosnya('stabil', [0, 9.7, 1.78], ['x', -.1, .6]);
   // sirip ekor + rotor ekor miring
   K.add('sirip', sirip([[1.6, 7.95, 2.35, 0, .11], [2.25, 8.5, 1.75, 0, .12], [3.95, 9.85, 1.06, 0, .13], [4.05, 9.98, .85, 0, .1]]), K.A);
-  K.add('ekor_kotak', bubutX([[0, 0], [.17, 0], [.14, .14], [.07, .26], [0, .26]], 1, 0.02, 9.98, 3.62, 16), K.G);
-  K.rotorEkor([.3, 9.98, 3.62], 1.675, 4, { s: 1, lebar: .25, miring: -20, a0: 10 });
+  K.add('ekor_kotak', bubutX([[0, 0], [.17, 0], [.14, .14], [.07, .26], [0, .26]], -1, -.02, 9.98, 3.62, 16), K.G);
+  K.rotorEkor([-.3, 9.98, 3.62], 1.675, 4, { s: -1, lebar: .25, miring: 20, a0: 10 });   // di KANAN pilot (−x), seperti aslinya
   K.roda('roda_ekor', 0, 7.35, .2, .14, { s: 1, batang: [[[0, 6.75, 1.3]]], r: .045, peredam: [[0, 7.35, .26], [0, 7.5, 1.3]] });
   if (lima) K.rotor('rotor', [0, 0, 3.66], 8.1, 5, { a0: -82, lebar: .5, ujung: 'rebah', tiang: 2.95, kulai: .034, hub: 'karet', ujungBahan: null, strip: .95 });
   else K.rotor('rotor', [0, 0, 3.62], 8.18, 4, { a0: 18, lebar: .53, ujung: 'sapu', tiang: 2.95, kulai: .035, ujungBahan: null, strip: .95 });
