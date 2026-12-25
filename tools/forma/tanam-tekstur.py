@@ -536,8 +536,9 @@ def garap(kunci):
     _oklusi(keluar, bool(AL)); tri = sum(len(p.vertices) - 2 for o in semua for p in o.data.polygons); print(f'✔ {kunci}  {os.path.getsize(keluar) / 1024:.0f} KB  {tri} segitiga  {px}px  isi UV {ada.mean() * 100:.0f}%', flush=True)
 def _menyendiri(g):   # wakil bentuk kembar = yang tetangganya paling jauh: roda tunggal depan, bukan roda ganda yang ketutup dan gelap
     if len(g) > 400: return g[len(g) // 2]
-    p = np.array([o.matrix_world.translation for o in g], F32); d = np.linalg.norm(p[:, None] - p[None], axis=-1); np.fill_diagonal(d, 1e9); d = np.round(d.min(1), 2)
-    return g[int(np.flatnonzero(d >= d.max() - .02)[(d >= d.max() - .02).sum() // 2])]
+    p = np.array([o.matrix_world.translation for o in g], F32); d = np.linalg.norm(p[:, None] - p[None], axis=-1); np.fill_diagonal(d, 1e9); d = d.min(1)
+    c = np.flatnonzero(d >= d.max() - .02); r = np.round(np.abs(p[c] - p.mean(0))[:, :2].min(1), 2)   # sama-sama ganda: ambil yang paling luar
+    c = c[r >= r.max() - .01]; return g[int(c[len(c) // 2])]
 def _luas_uv(o):
     me = o.data; n = len(me.loops); u = np.empty(n * 2, F32); me.uv_layers.active.data.foreach_get('uv', u); u = u.reshape(-1, 2); me.calc_loop_triangles(); t = np.empty(len(me.loop_triangles) * 3, np.int32); me.loop_triangles.foreach_get('loops', t); q = u[t].reshape(-1, 3, 2); a, b = q[:, 1] - q[:, 0], q[:, 2] - q[:, 0]
     return float(np.abs(a[:, 0] * b[:, 1] - a[:, 1] * b[:, 0]).sum() / 2)
