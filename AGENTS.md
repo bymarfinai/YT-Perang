@@ -85,6 +85,7 @@ Supaya semua sesi Claude memakai skill yang sama:
 |---|---|---|
 | Skill **motion-format** (berlisensi, milik user) | zip milik user → `~/.claude/skills/motion-format` | **Tidak.** Lisensinya melarang membagikan skill, sebagian atau seluruhnya. Adegan disimpan sebagai diff `scene.ed` lewat `motion/tools/simpan.sh` |
 | Waktu per kata untuk VO Inggris | `motion/tools/sejajar-vo.py` (pocketsphinx di venv di luar repo, tanpa kredit) | Ya |
+| SFX lebih heboh tanpa menutupi narator | `motion/tools/sfx-heboh.sh`, dijalankan sesudah `sfx.mjs`; di adegan pasang `vol: 1` | Ya |
 | Kit motion kita | `motion/kit/` (`seri.js`, `forma.js`, `meja.js`, `tokoh.js`, `medan.js`, …), `motion/tools/` | Ya |
 | Sculta/Forma | npm `sculta-3d` | Program tidak; generator, `.forma`, dan `.glb` ya |
 | Tanam tekstur (Blender `bpy`, GPL) | `tools/forma/tanam-tekstur.py`; `bpy` dipasang di venv di luar repo | Skrip kita ya; Blender tidak |

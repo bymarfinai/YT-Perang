@@ -22,8 +22,9 @@ const wav = await p.evaluate(async ({EV, END, AMB}) => {
   const X = YTSfx(oc, {out, T0: 0, END, ambience: tt => ({beds: AMB[Math.min(AMB.length - 1, Math.floor(tt * 10))]})});
   const tak = []; EV.forEach(([n, t, ...a]) => { if (X.S[n]) X.S[n](t, ...a); else tak.push(n); }); X.beds();
   const buf = await oc.startRendering(), L = buf.getChannelData(0), R = buf.getChannelData(1), n = L.length;
+  let pk = 0; for (let i = 0; i < n; i++) pk = Math.max(pk, Math.abs(L[i]), Math.abs(R[i])); if (pk > .98) for (let i = 0; i < n; i++) { L[i] *= .98 / pk; R[i] *= .98 / pk; }   // campuran ramai: kecilkan utuh, jangan terpotong
   const ab = new ArrayBuffer(44 + n * 4), v = new DataView(ab), ws = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
   ws(0, 'RIFF'); v.setUint32(4, 36 + n * 4, true); ws(8, 'WAVE'); ws(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 2, true); v.setUint32(24, sr, true); v.setUint32(28, sr * 4, true); v.setUint16(32, 4, true); v.setUint16(34, 16, true); ws(36, 'data'); v.setUint32(40, n * 4, true);
   for (let i = 0; i < n; i++) { v.setInt16(44 + i * 4, Math.max(-1, Math.min(1, L[i])) * 32767, true); v.setInt16(46 + i * 4, Math.max(-1, Math.min(1, R[i])) * 32767, true); }
-  let s = ''; const u = new Uint8Array(ab); for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode.apply(null, u.subarray(i, i + 32768)); return {b64: btoa(s), tak}; }, {EV, END, AMB});
-fs.writeFileSync(OUT, Buffer.from(wav.b64, 'base64')); console.log('ok', EP, END.toFixed(2) + ' dtk', EV.length + ' efek', wav.tak.length ? 'efek tak dikenal: ' + wav.tak.join(',') : '', errs.length ? 'error: ' + errs : ''); await b.close();
+  let s = ''; const u = new Uint8Array(ab); for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode.apply(null, u.subarray(i, i + 32768)); return {b64: btoa(s), tak, pk}; }, {EV, END, AMB});
+fs.writeFileSync(OUT, Buffer.from(wav.b64, 'base64')); console.log('ok', EP, END.toFixed(2) + ' dtk', EV.length + ' efek', wav.pk > .98 ? `dikecilkan ${(20 * Math.log10(wav.pk / .98)).toFixed(1)} dB` : '', wav.tak.length ? 'efek tak dikenal: ' + wav.tak.join(',') : '', errs.length ? 'error: ' + errs : ''); await b.close();

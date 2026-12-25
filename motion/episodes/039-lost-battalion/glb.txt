@@ -4,6 +4,7 @@ keranjang-merpati @1024
 rumah-merpati @1024
 tangan-tulis
 tangan-pegang
+tangan-tahan
 pohon-hangus @1024
 tunggul-pecah @1024
 meriam-lapangan-97 @1024
