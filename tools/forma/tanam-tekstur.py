@@ -512,6 +512,7 @@ def garap(kunci):
             lo, ro, sk = o.matrix_world.decompose(); RR = np.array(ro.to_matrix(), F32); k.P = (k.Pw - np.array(lo, F32)) @ RR; k.N = k.Nw @ RR; e = np.abs(np.array(sk, F32)); k.mn, k.mx = k.mn * e, k.mx * e; k.acak = float(_nilai[(i * 37 + 5) & 4095]); k.uk = min(uk, O.get('pola_uk', 1.3))
             if AL: k.uk = max(k.uk, 170 * k.tx)
             ga, debu = gaya_alut(k, nm, AL, isi) if AL else ({}, .3 if isi else .8)
+            if AL and (mx - mn).max() < 2: debu *= .2   # benda yang dipegang atau dipasang tidak ikut kena debu jalan
             k.o = {**BAWAAN.get(k.bahan, _LOGAM if k.bahan.startswith(('cat_', 'krem')) else {}), **ga} if AL and 'pola' in ga else {**BAWAAN.get(k.bahan, {}), **ga, **next((v for q, v in (BAGIAN_ALUT if AL else BAGIAN) if re.search(q, nm)), {}), **k.o}
         if nm in LR: k.tepi = k.tepi * .3; k.o = {**k.o, 'aus': .1}
         if SJ: k.o = {**gaya_senjata(k, nm, SJ[1] == 'amunisi'), **k.o}
