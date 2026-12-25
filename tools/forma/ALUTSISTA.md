@@ -126,7 +126,7 @@ Mobil lapis baja Rolls-Royce 1914, BA-10, BA-64, Sd.Kfz. 222, Sd.Kfz. 234/2, Sd.
 **Yang belum pas**
 - Ukuran dan bentuk dari pengetahuan umum, tanpa cek sumber. Jenis terbaru dan purwarupa adalah perkiraan.
 - Selisih ukuran di atas 5% ada di puluhan aset (umumnya tinggi, karena antena atau senapan di atap ikut terukur); alasannya di catatan kit.
-- Selain wakil yang punya interior, kendaraan lapis baja dan kapal besar pejal di dalam.
+- Berkas `.glb`-nya sendiri pejal di dalam. Interior 2.370 aset dipasang dari luar lewat resep bongkar, lihat `qa/alutsista/BONGKAR.md`.
 - Tangan awak belum memegang setir atau tuas. Senjata genggam belum diuji di tangan tokoh.
 - Batas gerak kapal baru dipotret terinci untuk sebagian.
 - Beberapa berkas sedikit di atas 260 KB.
