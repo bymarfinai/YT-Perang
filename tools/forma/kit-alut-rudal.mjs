@@ -66,12 +66,13 @@ export const muda = (h, k = .15) => '#' + [1, 3, 5].map(i => { const v = parseIn
 // kulit digelembungkan g meter dari pusatnya → lapisan tipis yang ikut lekuk (karet kaca, garis pintu, loreng)
 export const gembung = (kulit, [x, y, z], [a, b, c], g = .006) => `${kulit} | move${P(-x, -y, -z)} | scale${P(1 + g / a, 1 + g / b, 1 + g / c)} | move${P(x, y, z)}`;
 const kotakBatas = poli => { const a = [0, 1].map(i => Math.min(...poli.map(p => p[i]))), b = [0, 1].map(i => Math.max(...poli.map(p => p[i]))); return [a, b]; };
+// K.pusatLoreng = { nama: [x,y,z] }: pusat gembung lain, untuk lambung berhidung landai yang lorengnya masih menempel di lerengnya
 // loreng: pita bergelombang besar pada kulit yang sama. benih = pola, n = jumlah bercak, warna = [hex, …]
 export function loreng(K, nama, kulit, c, h, warna, { benih = 1, n = 3, sumbu = 'y' } = {}) {
   let a = benih * 97 + 13;
   const acak = () => (a = (a * 16807) % 2147483647) / 2147483647, tebal = Math.max(.007, Math.max(...h) * .0016);
   warna.forEach((w, j) => {
-    const kel = K.sementara(gembung(kulit, c, h, tebal * (1 + j * .6)));   // tiap warna selapis lebih luar supaya tidak berkelip di tempat bertumpuk
+    const kel = K.sementara(gembung(kulit, K.pusatLoreng?.[nama] || c, h, tebal * (1 + j * .6)));   // tiap warna selapis lebih luar supaya tidak berkelip di tempat bertumpuk
     const bercak = deret(-1, 1, n * 2 + 1).filter((_, i) => i % 2 === (j % 2)).slice(0, n + 1).map(u => {
       const pusat = u + (acak() - .5) * .25, lb = (.55 + acak() * .5) / (n * 2), miring = (acak() - .5) * .5;
       const kiri = deret(-1.15, 1.15, 6).map(v => [pusat - lb * (.7 + acak() * .7) + miring * v, v]), kanan = deret(-1.15, 1.15, 6).map(v => [pusat + lb * (.7 + acak() * .7) + miring * v, v]);

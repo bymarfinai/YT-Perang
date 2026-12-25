@@ -1,5 +1,5 @@
 # Kit alutsista YT-Perang — "rudal-pencegat-silo-kerucut-95" (dibuat oleh tools/forma/kit-alut-rudal-24.mjs; edit generatornya, bukan file ini)
-dinding = revolve([(1.47,0),(2.02,0),(2.02,14.6),(1.47,14.6),(1.47,0)], segs=40) | cut(box(20,12,50) | move(0,-6.4,10)) | mat("concrete", color=(0.6275,0.6118,0.5647), roughness=0.9, metallic=0)
+dinding = revolve([(1.47,0.5),(2.02,0.5),(2.02,14.6),(1.47,14.6),(1.47,0.5)], segs=40) | cut(box(20,12,50) | move(0,-6.4,10)) | mat("concrete", color=(0.6275,0.6118,0.5647), roughness=0.9, metallic=0)
 tabung = revolve([(1.35,0.5),(1.45,0.5),(1.45,14.5),(1.35,14.5),(1.35,0.5)], segs=40) | cut(box(20,12,50) | move(0,-6.4,10)) | mat("paint", color=(0.5412,0.5804,0.5608), roughness=0.5, metallic=0.1)
 tabung_rusuk = inst(revolve([(1.29,0),(1.37,0),(1.37,0.12),(1.29,0.12),(1.29,0)], segs=40) | cut(box(20,12,5) | move(0,-6.4,0)) | mat("paint", color=(0.4275,0.4667,0.451), roughness=0.5, metallic=0.1), at=[(0,0,2),(0,0,4.24),(0,0,6.48),(0,0,8.72),(0,0,10.96),(0,0,13.2)], name="tabung_rusuk")
 dasar = revolve([(0,0),(2.02,0),(2.02,0.5),(0,0.5)], segs=40) | mat("concrete", color=(0.6275,0.6118,0.5647), roughness=0.9, metallic=0)
