@@ -160,6 +160,8 @@ Salinan persis tipe Soviet yang sudah ada juga dilewati: J-5, J-6, H-5, HQ-2, Ty
 
 **Gelombang 1 selesai 25 Des 2026: 704 aset** (jet 45, baling 60, besar 40, drone 35, heli 30, tank 82, roda 55, artileri 45, rudal 70, senjata 92, amunisi 60, laut 90) dan 1 berkas interior `-dalam` (C-54). Total stok: **2.123 aset**, 33 punya berkas interior. Cek kepala awak seluruh stok: 0 menembus. Sebagian besar ukuran dari ingatan; sumber dan kelemahan per kit: `qa/alutsista/*-negara-lain.md`. Disetujui sebagai stok 25 Des 2026.
 
+**Gelombang 2 (diminta user 25 Des 2026, sedang dikerjakan):** semua sisa jet, baling, besar, drone, heli, tank, roda, artileri; kit mulai nomor `-20`. Senjata, amunisi, rudal, dan laut belum diminta.
+
 Tabel ini daftar **calon** (±2.100 butir). Dikerjakan bergelombang; **gelombang 1 = ±700**, dipilih dengan urutan: (1) terkenal dan sering muncul di cerita perang, (2) pernah dipakai atau dilawan Indonesia, (3) bentuknya paling beda dari stok, (4) tipe terbaru. Jatah gelombang 1: jet 45, baling 60, besar 40, drone 35, heli 30, tank 80, roda 55, artileri 45, rudal 70, senjata 90, amunisi 60, laut 90. Yang sudah jadi dilihat dari `acuan` di `stok-alutsista.mjs`; gelombang berikutnya hanya kalau user minta.
 
 Satu wakil per bentuk yang memang beda. Yang bentuk luarnya sama persis dengan stok dilewati dan dicatat. Cek `acuan` di `stok-alutsista.mjs` dulu. Stok lama (§3 ●) sudah punya Sherman, T-34/76, Tiger I, Stuart, Mark IV, M8 Greyhound, setengah rantai M3, jip, UH-1, V-2, Whiskey, LCVP, B-17/B-24.
