@@ -397,9 +397,10 @@ def gaya_senjata(k, nm, amunisi):
 
 # stok alutsista besar: keluarga dibaca dari nama kit di baris pertama .forma
 KELUARGA = dict(tank='darat', roda='darat', rudal='darat', artileri='darat', baling='udara', besar='udara', jet='udara', heli='udara', drone='udara', laut='laut')
-def gaya_alut(k, nm, kel, isi):
+GELADAK_BAJA = ('korvet-serbaguna-07',)   # geladak cokelat tapi bajanya dicat
+def gaya_alut(k, nm, kel, isi, kunci=''):
     """→ (opsi pola, banyak debu jalan)"""
-    b = k.bahan; d = k.mx - k.mn; luas = float(np.sort(d)[-1] * np.sort(d)[-2]); cat = b in ('paint', 'olive', 'green') or b.startswith(('cat_', 'krem')); kayu = k.w[0] > k.w[2] * 1.35 and k.w[0] > k.w[1] * 1.12 and k.r > .6
+    b = k.bahan; d = k.mx - k.mn; luas = float(np.sort(d)[-1] * np.sort(d)[-2]); cat = b in ('paint', 'olive', 'green') or b.startswith(('cat_', 'krem')); kayu = k.w[2] * 3.1 > k.w[0] > k.w[2] * 1.35 and k.w[1] * 1.55 > k.w[0] > k.w[1] * 1.12 and k.r > .6 and not re.match('garis|pipa|rel_|pagar', nm)   # merah pekat atau kuning pekat = baja dicat, bukan kayu
     if isi: return ({'belang': .4} if cat else {}), .08 if kel != 'laut' else 0
     if kel == 'udara':
         if b == 'rubber': return {}, .16
@@ -407,7 +408,7 @@ def gaya_alut(k, nm, kel, isi):
         return ({'karat': 0} if b == 'iron' else {'belang': .4} if b == 'black' else {}), 0
     if kel == 'laut':
         if b in ('wood', 'darkwood', 'oak', 'planks') and luas > 2: return {'pola': 'kulit_kayu'}, 0
-        if cat: return ({'pola': 'kulit_kayu'} if kayu and luas > 2 and re.search('lambung|geladak|dek|lantai|benteng|dinding', nm) else {'pola': 'kulit_kapal', 'belang': .30, 'aus': .10} if luas > 2 else {'belang': .35, 'aus': .12}), 0
+        if cat: return ({'pola': 'kulit_kayu'} if kayu and luas > 2 and re.search('lambung|geladak|dek|lantai|benteng|dinding', nm) and kunci not in GELADAK_BAJA else {'pola': 'kulit_kapal', 'belang': .30, 'aus': .10} if luas > 2 else {'belang': .35, 'aus': .12}), 0
         return ({'belang': .4} if b == 'black' else {'karat': .06} if b == 'iron' else {}), 0
     return ({'belang': .7, 'aus': .2} if cat else {}), .5
 
@@ -520,7 +521,7 @@ def garap(kunci):
         if BS:   # aset adegan: pola dalam ukuran nyata, sumbu bagian sendiri, tiap keping beda
             lo, ro, sk = o.matrix_world.decompose(); RR = np.array(ro.to_matrix(), F32); k.P = (k.Pw - np.array(lo, F32)) @ RR; k.N = k.Nw @ RR; k.atas = RR[2]; e = np.abs(np.array(sk, F32)); k.mn, k.mx = k.mn * e, k.mx * e; k.acak = float(_nilai[(i * 37 + 5) & 4095]); k.uk = min(uk, O.get('pola_uk', 1.3))
             if AL: k.uk = max(k.uk, 170 * k.tx)
-            ga, debu = gaya_alut(k, nm, AL, isi) if AL else ({}, .3 if isi else .8)
+            ga, debu = gaya_alut(k, nm, AL, isi, kunci) if AL else ({}, .3 if isi else .8)
             if AL and (mx - mn).max() < 2: debu *= .2   # benda yang dipegang atau dipasang tidak ikut kena debu jalan
             k.o = {**BAWAAN.get(k.bahan, _LOGAM if k.bahan.startswith(('cat_', 'krem')) else {}), **ga} if AL and 'pola' in ga else {**BAWAAN.get(k.bahan, {}), **ga, **next((v for q, v in (BAGIAN_ALUT if AL else BAGIAN) if re.search(q, nm)), {}), **k.o}
         if nm in LR: k.tepi = k.tepi * .3; k.o = {**k.o, 'aus': .1}
