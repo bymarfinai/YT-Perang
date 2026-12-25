@@ -378,7 +378,9 @@ BAHAN = dict(oak='kayu', wood='kayu', oak2='kayu', iron='logam', chrome='logam',
 _LOGAM = {'dasar': 'logam', 'aus': .22}
 LOGAMAN = ('paint', 'olive', 'green', 'iron', 'black', 'rubber', 'chrome', 'brass', 'rust')
 BAWAAN = dict(paint=_LOGAM, olive=_LOGAM, green=_LOGAM, iron={'karat': .25}, leather={'butir': .003}, canvas={'benang': .0045}, oak={'skala': .6, 'kontras': .62}, wood={'skala': .6, 'kontras': .65}, planks={'skala': .55, 'kontras': .6})
-BAGIAN = [(r'lambung_bawah|^skeg', {'pola': 'cat', 'dasar': 'logam', 'aus': .3}), (r'kain|selimut|ransel|^tas$|perban|kasa|rumbai', {'pola': 'kain'}), (r'dinding_bak|ujung_bak|palang_|daun_jende|daun_kisi|pion|pensil', {'dasar': 'kayu', 'aus': .2}), (r'benang|jalan|jarum|pita|muka|meter|antena', {'pola': 'polos'})]
+BAGIAN = [(r'lambung_bawah|^skeg', {'pola': 'cat', 'dasar': 'logam', 'aus': .3}), (r'kain|selimut|ransel|^tas$|perban|kasa|rumbai', {'pola': 'kain'}), (r'dinding_bak|ujung_bak|palang_|daun_jende|daun_kisi|(?<!s)pion|pensil', {'dasar': 'kayu', 'aus': .2}), (r'benang|jalan|jarum|pita|muka|meter|antena', {'pola': 'polos'})]
+# alutsista: nama bagiannya lain ("spion" bukan pion, "kanopi_muka" bukan muka jam), jadi aturannya sendiri
+BAGIAN_ALUT = [(r'kain|selimut|ransel|^tas$|perban|kasa|rumbai', {'pola': 'kain'}), (r'(^|_)(pion|pensil)\d*$', {'dasar': 'kayu', 'aus': .2}), (r'benang|jarum|jam_muka|^awak_.*_pita', {'pola': 'polos'})]
 # stok senjata & amunisi alutsista: di sumbernya hampir semua bagian berbahan 'paint'; bahan aslinya dibaca dari warna, kilap, dan nama bagian
 def gaya_senjata(k, nm, amunisi):
     ada = lambda q: re.search(q, nm); c = k.w; s = float((c.max() - c.min()) / max(.02, c.max())); merah = c[0] > c[2] * 1.5 and c[0] > c[1] * 1.3; BAJA = {'pola': 'logam', 'logam': .66, **({'bersih': .75} if amunisi and c.min() > .5 else {})}; CAT = {'pola': 'cat', 'dasar': 'logam', 'aus': .3, 'belang': .3 if amunisi else .7}
@@ -508,7 +510,7 @@ def garap(kunci):
             lo, ro, sk = o.matrix_world.decompose(); RR = np.array(ro.to_matrix(), F32); k.P = (k.Pw - np.array(lo, F32)) @ RR; k.N = k.Nw @ RR; e = np.abs(np.array(sk, F32)); k.mn, k.mx = k.mn * e, k.mx * e; k.acak = float(_nilai[(i * 37 + 5) & 4095]); k.uk = min(uk, O.get('pola_uk', 1.3))
             if AL: k.uk = max(k.uk, 170 * k.tx)
             ga, debu = gaya_alut(k, nm, AL, isi) if AL else ({}, .3 if isi else .8)
-            k.o = {**BAWAAN.get(k.bahan, _LOGAM if k.bahan.startswith(('cat_', 'krem')) else {}), **ga} if AL and 'pola' in ga else {**BAWAAN.get(k.bahan, {}), **ga, **next((v for q, v in BAGIAN if re.search(q, nm)), {}), **k.o}
+            k.o = {**BAWAAN.get(k.bahan, _LOGAM if k.bahan.startswith(('cat_', 'krem')) else {}), **ga} if AL and 'pola' in ga else {**BAWAAN.get(k.bahan, {}), **ga, **next((v for q, v in (BAGIAN_ALUT if AL else BAGIAN) if re.search(q, nm)), {}), **k.o}
         if SJ: k.o = {**gaya_senjata(k, nm, SJ[1] == 'amunisi'), **k.o}
         w, r, l, t = POLA[k.o.get('pola') or BAHAN.get(k.bahan, 'cat' if k.bahan.startswith(('cat_', 'krem')) else 'polos')](k)
         if BS and k.bahan in ('paint', 'olive', 'green', 'iron', 'black', 'rubber', 'canvas', 'planks', 'chrome'): w, r, t = lumpur(k, w, r, t, mn[2], O.get('lumpur', debu) * (.3 if o in wakil and 'rantai' not in nm else 1))
