@@ -1,0 +1,19 @@
+{
+ "_": "Marinir 048 dari stok (engine/pasukan-perang.js, resep inggris16: helm piring + seragam khaki, tanpa ransel). klip: [gerak galeri, mulai, akhir, ekspresi, fps rekaman (bawaan 20)].",
+ "raut": ["neutral", "worried", "stern", "tegang", "tawa"],
+ "klip": {
+  "duduk": ["tripo:sit", 1.9, 6.9, "stern", 8],
+  "diam": ["tripo:idle", 0, 5, "stern", 8],
+  "toleh": ["tripo:look_around", 0, 7, "worried", 8],
+  "tunduk": ["tripo:scared_01", 0, 3.3, "tegang"],
+  "jongkok": ["tripo:shoot", 2.2, 6, "stern"]
+ },
+ "orang": {
+  "g1": {"resep": "inggris16-2", "ubah": {"ransel": false}, "klip": ["duduk"]},
+  "g2": {"resep": "inggris16-3", "ubah": {"ransel": false}, "klip": ["duduk", "diam"]},
+  "g3": {"resep": "inggris16-5", "ubah": {"ransel": false}, "klip": ["diam", "toleh", "tunduk"]},
+  "g4": {"resep": "inggris16-7", "ubah": {"ransel": false}, "klip": ["diam", "toleh", "tunduk"]},
+  "g5": {"resep": "inggris16-4", "ubah": {"ransel": false}, "klip": ["diam", "toleh", "tunduk", "jongkok"]},
+  "g6": {"resep": "inggris16-6", "ubah": {"ransel": false}, "klip": ["toleh", "tunduk", "diam"]}
+ }
+}

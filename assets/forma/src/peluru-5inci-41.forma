@@ -1,0 +1,5 @@
+# Kit alutsista YT-Perang — "peluru-5inci-41" (dibuat oleh tools/forma/kit-wake.mjs; edit generatornya, bukan file ini)
+# lukis: {"px": 1024}
+badan = revolve([(0,0),(0.056,0),(0.0625,0.02),(0.0625,0.3),(0.058,0.37),(0.045,0.44),(0.025,0.5),(0.014,0.52),(0,0.52)], segs=26) | mat("paint_hijau", color=(0.349,0.3765,0.2471), roughness=0.65, metallic=0.15)
+gelang = revolve([(0.055,0.05),(0.0655,0.055),(0.0655,0.085),(0.055,0.09)], segs=26) | mat("brass_gelang", color=(0.6431,0.4,0.2275), roughness=0.45, metallic=0.6)
+hidung = revolve([(0,0.505),(0.016,0.505),(0.016,0.545),(0.008,0.56),(0,0.56)], segs=16) | mat("brass", color=(0.6588,0.5176,0.2353), roughness=0.4, metallic=0.7)
