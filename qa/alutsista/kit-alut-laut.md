@@ -11,6 +11,10 @@ Berkas terberat 407 KB. Semua lolos kompilasi strict.
 - Haluan kapal selam lama dibuat tegak dan agak tumpul.
 - Awak: `cek-awak.mjs` 0 kepala menembus dari 23 benda berawak. Titik yang dipindah karena kepala menembus: perahu-patroli-sungai-66, pinisi-bersenjata-46, kapal-patroli-pantai-65. Badan awak masih bersentuhan dengan sandaran kursi atau pegangan senapan sampai ±9 cm (diukur alat sementara, tidak termasuk cek resmi).
 
+## Perbaikan 25 Des 2026
+- **Jendela, pintu, dan kotak yang melayang** di bangunan bersudut (`K.blok` dengan `pot`/`miring` besar) dan lampu jalan yang lepas dari dinding: dibetulkan di `kit-alut-laut.mjs`. Dibangun ulang: 81 kapal yang kena ditambah 42 yang hanya lampunya. Semua lolos kompilasi ketat, tetapi yang dibandingkan gambar sebelum/sesudahnya hanya sekitar 8 kapal. Kolom KB di tabel bawah belum diperbarui untuk kapal-kapal itu.
+- **kapal-perusak-persegi-14 (Type 052D)** sekarang bercerobong satu. Sumber web yang dibuka tidak menyebut jumlah cerobong secara tertulis; dasarnya tata letak pendahulunya (052C) dan ingatan.
+
 ## Ruang dalam
 - Set film berdiri sendiri, bukan ukuran asli; `buka: ['bukab','bukaa']` (dinding dekat kamera, atap).
 - Dinding yang dibuka: kiri + belakang, jadi potongan terbaik dilihat dari kiri-belakang. Kecuali ruang-kapal-selam-kendali-41: kiri + depan.

@@ -173,6 +173,11 @@ export class Kapal extends Rakit {
       return [...sudut(1, 1, pb, rb), ...sudut(-1, 1, pb, rb).reverse(), ...sudut(-1, -1, pf, rf), ...sudut(1, -1, pf, rf).reverse()].map(([x, yy]) => [x0 + x, yy]);
     };
     this.add(nama, loftZ([[z, denah(0)], [z + h, denah(1)]]), bahan);
+    /* tempelan dinding (tingkap, pintu, kotak alat) hanya boleh di ruas LURUS: pada sudut terpotong/membulat besar dan muka miring, letak bawaannya melayang.
+       rapi(ys, tinggi[]) = letak asli bila semuanya menempel; kalau tidak, dibagi ulang di ruas lurus (kosong bila ruasnya < .7 m) */
+    const c0 = Math.min(Math.max(pf, rf), (w / 2 - ms) * .98, (y1 - y0) * .48), c1 = Math.min(Math.max(pb, rb), (w / 2 - ms) * .98, (y1 - y0) * .48), cy0 = pf && !rf && o.potY ? o.potY[0] : c0, cy1 = pb && !rb && o.potY ? o.potY[1] : c1;
+    const celah = (y, k) => { const a = y0 + mf * k, b = y1 - mb * k, tepi = (d, c, cy, r) => (d < -.02 ? 9 : d >= cy ? 0 : r ? c - Math.sqrt(Math.max(0, c * c - (c - d) ** 2)) : c * (1 - d / cy)); return Math.max(tepi(y - a, c0, cy0, rf), tepi(b - y, c1, cy1, rb)); };
+    const rapi = (ys, tinggi, jarak = 1.2) => { const K = tinggi.map(q => q / h); if (ys.every(y => K.every(k => celah(y, k) < .22))) return ys; const a = Math.max(...K.map(k => y0 + mf * k + cy0)) + .45, b = Math.min(...K.map(k => y1 - mb * k - cy1)) - .45; return b - a < -.2 ? [] : b - a < jarak ? [(a + b) / 2] : deretan(a, b, Math.min(ys.length, Math.floor((b - a) / jarak) + 1)); };
     if (o.atap !== 0) this.add(nama + '_atap', loftZ([[z + h - .02, denah(1, o.atap ?? .12)], [z + h + .09, denah(1, o.atap ?? .12)]]), o.bahanAtap || bahan);
     const muka = [];   // semua ruas dinding: untuk kaca dan tingkap
     if (o.jend) {
@@ -184,16 +189,16 @@ export class Kapal extends Rakit {
       if (at.length) this.ulang(nama + '_tiangkaca', kotak(Math.min(.12, J.tiang * .12), .09, J.h * 1.04), at, bahan, rot);
       this.add(nama + '_topi', `${loftZ([[z + J.z + J.h, denah(k1, .16)], [z + J.z + J.h + .1, denah(k1, .16)]])}${J.sisi >= 1 ? '' : ` | intersect(${kotak(w * 1.6, 400, h * 2, x0, yb - 200, z + h / 2)})`}`, bahan);
     }
-    (o.tingkap || []).forEach(([zz, n, r = .2]) => { const ys = deretan(y0 + 1 + mf, y1 - 1 - mb, n), k = zz / h, at = [-1, 1].flatMap(s => ys.map(y => [x0 + s * (w / 2 - ms * k), y, z + zz])); this.ulang(nama + '_tingkap', silinder(r, .1, 0, 0, 0, 'x', 10), at, KACA_LAUT); this.ulang(nama + '_tkbingkai', `torus(${f(r * 1.08)},${f(r * .2)},segs=10,rings=6) | rot(0,90,0)`, at, bahan); });
+    (o.tingkap || []).forEach(([zz, n, r = .2]) => { const ys = rapi(deretan(y0 + 1 + mf, y1 - 1 - mb, n), [zz]); if (!ys.length) return; const k = zz / h, at = [-1, 1].flatMap(s => ys.map(y => [x0 + s * (w / 2 - ms * k), y, z + zz])); this.ulang(nama + '_tingkap', silinder(r, .1, 0, 0, 0, 'x', 10), at, KACA_LAUT); this.ulang(nama + '_tkbingkai', `torus(${f(r * 1.08)},${f(r * .2)},segs=10,rings=6) | rot(0,90,0)`, at, bahan); });
     if (o.kotakjend) o.kotakjend.forEach(([zz, n, l, t]) => { const ys = deretan(y0 + (o.bulat?.[0] || o.pot?.[0] || 0) + l + .3, y1 - (o.bulat?.[1] || o.pot?.[1] || 0) - l - .3, n), k = zz / h; this.ulang(nama + '_kotakjend', kotak(.08, l, t), [-1, 1].flatMap(s => ys.map(y => [x0 + s * (w / 2 - ms * k), y, z + zz])), KACA_LAUT); });
-    if (o.pintu) { const ys = deretan(y0 + (y1 - y0) * .25, y0 + (y1 - y0) * .8, o.pintu), k = 1 / h, sm = (Math.atan2(ms, h) * 180) / Math.PI, at = [-1, 1].flatMap(s => ys.map(y => [x0 + s * (w / 2 - ms * k + .02), y, z + 1.08])), rot = [-1, 1].flatMap(s => ys.map(() => [0, -s * sm, 0]));
+    const yp = o.pintu ? rapi(deretan(y0 + (y1 - y0) * .25, y0 + (y1 - y0) * .8, o.pintu), [.1, Math.min(2, h)], 2) : []; if (yp.length) { const ys = yp, k = 1 / h, sm = (Math.atan2(ms, h) * 180) / Math.PI, at = [-1, 1].flatMap(s => ys.map(y => [x0 + s * (w / 2 - ms * k + .02), y, z + 1.08])), rot = [-1, 1].flatMap(s => ys.map(() => [0, -s * sm, 0]));
       this.ulang(nama + '_pintu', kotak(.09, .85, 1.85, 0, 0, 0, .03), at, this.warna.pintu || bahan, rot); this.ulang(nama + '_pintutepi', `${kotak(.05, 1.02, 2.02)}`, at, GELAP, rot); }
     // perlengkapan dinding: kotak alat, kisi angin, tangga tempel (supaya dinding panjang tidak polos)
     const pj = y1 - y0 - mf - mb; if ((o.tempelan ?? (h >= 1.9 && pj > 5 && !ms)) && !o.kotakjend) {
-      const n = Math.max(1, Math.round(pj / 5)), ys = deretan(y0 + pj * .12, y1 - pj * .1, n * 2), sisi = [-1, 1];
-      this.ulang(nama + '_kotakalat', `${kotak(.3, .7, .9, 0, 0, 0, .04)} | add(${kotak(.34, .76, .06, 0, 0, .46)})`, sisi.flatMap(s => ys.filter((_, i) => i % 2 === 0).map(y => [x0 + s * (w / 2 + .1), y, z + .5])), bahan);
-      this.ulang(nama + '_kisiangin', `${kotak(.1, .8, .55)} | add(${jumlah([-.18, 0, .18].map(k => kotak(.16, .7, .05, 0, 0, k)))})`, sisi.flatMap(s => ys.filter((_, i) => i % 2 === 1).map(y => [x0 + s * (w / 2 + .03), y, z + h - .55])), this.warna.pintu || bahan);
-      this.ulang(nama + '_tanggatempel', `${jumlah([-.2, .2].map(k => kotak(.05, .05, h, 0, k, h / 2)))} | add(${jumlah(deretan(.3, h - .15, Math.round(h / .4)).map(q => kotak(.05, .4, .04, 0, 0, q)))})`, sisi.map(s => [x0 + s * (w / 2 + .1), y1 - pj * .06, z]), BAJA);
+      const n = Math.max(1, Math.round(pj / 5)), ys = deretan(y0 + pj * .12, y1 - pj * .1, n * 2), sisi = [-1, 1], ya = rapi(ys.filter((_, i) => i % 2 === 0), [.05, .95], 2.4), yk = rapi(ys.filter((_, i) => i % 2 === 1), [h - .85, h - .25], 2.4), yt = rapi([y1 - pj * .06], [0, 1 * h]);
+      if (ya.length) this.ulang(nama + '_kotakalat', `${kotak(.3, .7, .9, 0, 0, 0, .04)} | add(${kotak(.34, .76, .06, 0, 0, .46)})`, sisi.flatMap(s => ya.map(y => [x0 + s * (w / 2 + .1), y, z + .5])), bahan);
+      if (yk.length) this.ulang(nama + '_kisiangin', `${kotak(.1, .8, .55)} | add(${jumlah([-.18, 0, .18].map(k => kotak(.16, .7, .05, 0, 0, k)))})`, sisi.flatMap(s => yk.map(y => [x0 + s * (w / 2 + .03), y, z + h - .55])), this.warna.pintu || bahan);
+      if (yt.length) this.ulang(nama + '_tanggatempel', `${jumlah([-.2, .2].map(k => kotak(.05, .05, h, 0, k, h / 2)))} | add(${jumlah(deretan(.3, h - .15, Math.round(h / .4)).map(q => kotak(.05, .4, .04, 0, 0, q)))})`, sisi.map(s => [x0 + s * (w / 2 + .1), yt[0], z]), BAJA);
     }
     if (o.pagar) { const a = w / 2 - ms - .12, ya = y0 + mf + .15, yb2 = y1 - mb - .15, p = Math.max(pf, rf) * .7, zz = z + h + .08; this.pagar(nama + '_pagar', [[x0 - a, yb2, zz], [x0 - a, ya + p, zz], [x0 - a + p, ya, zz], [x0 + a - p, ya, zz], [x0 + a, ya + p, zz], [x0 + a, yb2, zz], ...(o.pagar === 2 ? [[x0 - a, yb2, zz]] : [])], o.opsiPagar || {}); }
     return z + h + .08;
@@ -271,7 +276,11 @@ export class Kapal extends Rakit {
     if (palka.length) this.pasang('palka', [[kotak(1.2, 1.2, .3, 0, 0, .15, .05), this.warna.atas], [`${kotak(1.0, 1.0, .07, 0, 0, .33, .03)} | add(torus(.16,.03,segs=10,rings=6) | move(0,0,.42))`, BAJA]], palka);
     tangga.forEach(([x, u, z0, z1, s = 1]) => { const y = this.y(u), h = z1 - z0, d = h * .62 * s, n = Math.max(3, Math.round(h / .32)); this.add('tangga_ibu', `${pipa([[x - .35, y, z0], [x - .35, y - d, z1]], .05)} | add(${pipa([[x + .35, y, z0], [x + .35, y - d, z1]], .05)})`, BAJA); this.ulang('tangga_anak', kotak(.7, .2, .04), deretan(0, 1, n).map(t => [x, y - d * t, z0 + h * t]), BAJA); });
   }
-  lampuJalan(u, x, z, k = Math.min(1, Math.max(.35, this.L / 30))) { this.ulang('lampu_papan', kotak(.1 * k, .9 * k, .5 * k), [[-x - .02, this.y(u) + .15 * k, z], [x + .02, this.y(u) + .15 * k, z]], this.warna.atas); x += .14 * k; this.add('lampu_kiri', bola(.13 * k, .16 * k, .13 * k, -x, this.y(u), z), LAMPU_MERAH); this.add('lampu_kanan', bola(.13 * k, .16 * k, .13 * k, x, this.y(u), z), HIJAU_LAMPU); }
+  lampuJalan(u, x, z, k = Math.min(1, Math.max(.35, this.L / 30))) { 
+    // lampu yang melayang di samping blok bersudut besar ditarik ke dinding lurus blok itu
+    const y = this.y(u), B = Object.values(this.dataBlok || {}).filter(b => !b.o.x && z >= b.z - .05 && z <= b.z + b.h + .3 && y > this.y(b.u0) - .5 && y < this.y(b.u1) + .5).map(b => { const [mf, , ms] = b.o.miring || [0, 0, 0], q = (z - b.z) / b.h, c = Math.max(b.o.pot?.[0] || 0, b.o.bulat?.[0] || 0), a = this.y(b.u0) + mf * q, d = y - a, r = b.o.bulat?.[0], tepi = d < 0 ? 9 : d >= c ? 0 : r ? c - Math.sqrt(c * c - (c - d) ** 2) : c - d; return { a: b.w / 2 - ms * q, celah: tepi, ya: a + c + .5, yb: this.y(b.u1) }; });
+    const p = B.sort((a, b) => b.a - a.a)[0], g = p ? x - p.a + p.celah : 0; if (p && g > .3 && x - p.a < 2.5) { x = p.a + .02; if (p.celah > .05) u = Math.min(p.ya, p.yb - .5) / this.L + .5; }
+    this.ulang('lampu_papan', kotak(.1 * k, .9 * k, .5 * k), [[-x - .02, this.y(u) + .15 * k, z], [x + .02, this.y(u) + .15 * k, z]], this.warna.atas); x += .14 * k; this.add('lampu_kiri', bola(.13 * k, .16 * k, .13 * k, -x, this.y(u), z), LAMPU_MERAH); this.add('lampu_kanan', bola(.13 * k, .16 * k, .13 * k, x, this.y(u), z), HIJAU_LAMPU); }
   tali(nama, ruas, r = .018 + this.L * .00006, bahan = BAJA) { ruas.forEach(q => this.add(nama, pipa(q.map(([x, u, z]) => [x, this.y(u), z]), r), bahan)); }
 }
 const prismaY = (xz, y0, y1) => `extrude2d(${pts2(xz)}, z0=${f(-y1)}, z1=${f(-y0)}) | rot(90,0,0)`;
