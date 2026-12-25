@@ -1,0 +1,21 @@
+{
+  "no": 950,
+  "slug": "950-zona-merah-uji",
+  "title": "[UJI KONSEP] Zona Merah 1944: Masuk Rumah #2",
+  "status": "idea",
+  "voice": "Tigor (sxYRUJ3RFLJ2dEsIEqsa)",
+  "duration": null,
+  "sources": [],
+  "caption": "Rumah berikutnya nomor berapa? Tulis di komen.",
+  "hashtags": [],
+  "vo_pending": true,
+  "music": "eerie",
+  "note": "Prototipe seri interaktif (bukan seri sejarah). VO menyusul: voice.mp3 = hening, words.json = timing ESTIMASI.",
+  "glb": {
+    "perabot-kursi": "assets/forma/perabot-kursi.glb",
+    "perabot-sofa": "assets/forma/perabot-sofa.glb",
+    "perabot-karpet": "assets/forma/perabot-karpet.glb",
+    "perabot-arsip": "assets/forma/perabot-arsip.glb",
+    "perabot-jam-dinding": "assets/forma/perabot-jam-dinding.glb"
+  }
+}

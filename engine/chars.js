@@ -15,7 +15,7 @@
    ===================================================================== */
 (function (root) {
   const INK = '#1b1519';
-  const SKIN = '#f6f3ec', SKIN_SH = '#d8d2c6';
+  const SKIN0 = '#f6f3ec', SKIN_SH0 = '#d8d2c6'; let SKIN = SKIN0, SKIN_SH = SKIN_SH0;   // L.skin=[terang,bayang] mengganti warna kulit per tokoh (mis. zombie)
 
   const LOOKS = {
     soviet: {  // generic 1940s–50s Soviet-bloc officer (no insignia): peaked cap, khaki-brown tunic
@@ -39,6 +39,25 @@
     },
     colonial: { // 1776 continental soldier: tricorne-like hat, blue coat
       coat: ['#2f4370', '#1f2d4e'], coatLen: 640, hat: 'widebrim', hatC: ['#2a2622', '#161412'], buttons: '#e3bf55', belt: '#e8e2d2', boots: ['#2a2420', '#141110'], pockets: false, glasses: false, scarf: null,
+    },
+    kabut: {   // [Benteng Terakhir] 'Pasukan Kabut' fiktif: helm & mantel abu-abu gelap, tanpa lambang apa pun
+      coat: ['#4e4c5a', '#363442'], coatLen: 600, hat: 'm1', hatC: ['#3e3c48', '#2a2832'], strap: '#2a2622', belt: '#22201e', boots: ['#22201e', '#100e0c'], pockets: false, glasses: false, scarf: ['#2e2c36', '#1e1c24'],
+    },
+    zombie: {  // [Zona Merah] warga terinfeksi: kemeja kusam robek, kulit pucat kehijauan, tanpa darah (gaya kartun)
+      coat: ['#6a6e5a', '#4c5040'], coatLen: 560, hat: null, skin: ['#b8c8a0', '#8a9c78'], hair: '#2a2622', belt: '#3a3024',
+      boots: ['#2a2622', '#141210'], pockets: true, glasses: false, scarf: null, strap: null, stripes: '#3e4234',
+    },
+    survivor: { // [Zona Merah] Bima: jaket kerja cokelat, syal, tas selempang
+      coat: ['#7a5a3a', '#5a4028'], coatLen: 560, hat: null, scarf: ['#8a2a22', '#5e1c18'], strap: '#3a2a1e', bag: true, belt: '#2e241a',
+      boots: ['#3a2c22', '#1c1610'], pockets: true, glasses: false, hair: '#2a1e18',
+    },
+    samurai: { // [Turnamen Perang] samurai abad 13: zirah lempeng berlapis pernis merah tua, tali pengikat gelap, helm kabuto (3D)
+      coat: ['#8e2a22', '#621c17'], coatLen: 600, hat: 'kabuto', hatC: ['#2a2426', '#17131a'], stripes: '#3a1c18', belt: '#c9a44f',
+      boots: ['#2a2420', '#141110'], pockets: false, glasses: false, scarf: null, strap: null,
+    },
+    viking: {  // [Turnamen Perang] prajurit Viking: tunik wol biru-kelabu, sabuk kulit, helm besi TANPA tanduk + pelindung hidung, jenggot (3D)
+      coat: ['#5c6c7c', '#414e5c'], coatLen: 610, hat: 'vikinghelm', hatC: ['#9a9ca0', '#62646a'], belt: '#5a3a22', beard: ['#b8662c', '#8a4a1e'],
+      boots: ['#6a5238', '#3e2e20'], pockets: false, glasses: false, scarf: null, strap: null,
     },
     viewer: {  // civilian analyst / psychic: cardigan, no hat
       coat: ['#8a5a3a', '#6a4430'], coatLen: 560, hat: null, glasses: '#3a3436', belt: null, boots: ['#2a2420', '#141110'], pockets: false, scarf: null, strap: null,
@@ -396,6 +415,7 @@
 
   function drawChar(g, look, s = {}) {
     const L = typeof look === 'string' ? LOOKS[look] : look;
+    SKIN = L.skin ? L.skin[0] : SKIN0; SKIN_SH = L.skin ? L.skin[1] : SKIN_SH0;
     const cx = 280, bob = s.bob || 0, br = s.breath || 0;
     const hw = 168, hh = 190, top = 40 + bob;
     const shY = top + hh + 26, hem = L.coatLen + bob * .6;

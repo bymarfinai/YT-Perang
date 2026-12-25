@@ -52,7 +52,7 @@
     {
       const g = new THREE.LatheGeometry(prof, 32, -Math.PI / 2, Math.PI), p = g.attributes.position, uv = g.attributes.uv;
       for (let i = 0; i < p.count; i++) uv.setXY(i, (p.getX(i) + 112) / BW, 1 - ((HIP - p.getY(i)) - BY0) / BH);
-      const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: C.bodyTx, transparent: true, polygonOffset: true, polygonOffsetFactor: -2, toneMapped: false }));
+      const m = new THREE.Mesh(g, (opts.mat === 'std' ? new THREE.MeshStandardMaterial({ map: C.bodyTx, transparent: true, roughness: .9, polygonOffset: true, polygonOffsetFactor: -2 }) : new THREE.MeshBasicMaterial({ map: C.bodyTx, transparent: true, polygonOffset: true, polygonOffsetFactor: -2, toneMapped: false })));
       m.scale.set(1.012, 1, .75); C.torso.add(m); meshes.push(m); C.coatM.push(m);
     }
 
@@ -72,14 +72,14 @@
     // ---------- kepala: bola + wajah 2D di belahan depan ----------
     C.head = new THREE.Group(); C.head.position.y = HIP - NECK; C.torso.add(C.head);
     const hc = NECK - (TOP + HH / 2);                                  // neck → head centre (px)
-    { const sk = P(C.head, new THREE.SphereGeometry(84, 28, 20), '#f6f3ec', 0, hc, 0, 5); sk.scale.set(1, 1.12, .96); }
+    { const sk = P(C.head, new THREE.SphereGeometry(84, 28, 20), (L.skin ? L.skin[0] : '#f6f3ec'), 0, hc, 0, 5); sk.scale.set(1, 1.12, .96); }
     const FX0 = CX - 96, FY0 = TOP - 6, FW = 192, FH = HH + 30;
     C.faceCv = document.createElement('canvas'); C.faceCv.width = FW * 2; C.faceCv.height = FH * 2; C.faceTx = new THREE.CanvasTexture(C.faceCv); C.faceTx.colorSpace = THREE.SRGBColorSpace;
     {
       const g = new THREE.SphereGeometry(84.6, 32, 24, Math.PI * .14, Math.PI * .72); g.scale(1, 1.12, .96); g.translate(0, hc, 0);
       const p = g.attributes.position, uv = g.attributes.uv;
       for (let i = 0; i < p.count; i++) uv.setXY(i, (p.getX(i) + 96) / FW, 1 - ((NECK - p.getY(i)) - FY0) / FH);
-      const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: C.faceTx, transparent: true, toneMapped: false })); C.head.add(m); meshes.push(m);
+      const m = new THREE.Mesh(g, (opts.mat === 'std' ? new THREE.MeshStandardMaterial({ map: C.faceTx, transparent: true, roughness: .9 }) : new THREE.MeshBasicMaterial({ map: C.faceTx, transparent: true, toneMapped: false }))); C.head.add(m); meshes.push(m);
     }
     // ---------- topi 3D ----------
     C.hat = new THREE.Group(); C.hat.position.y = hc + 95; C.head.add(C.hat); const HEAD = C.head; C.head = C.hat;
@@ -138,6 +138,18 @@
       P(C.head, new THREE.SphereGeometry(66, 18, 10), h1, 0, hy + 4, -6, 3).scale.y = .55; P(C.head, new THREE.SphereGeometry(12, 10, 8), '#e3bf55', 0, hy - 22, 98, 2);
     } else if (L.hat === 'm1') {
       P(C.head, new THREE.SphereGeometry(100, 24, 14, 0, Math.PI * 2, 0, Math.PI / 2), h1, 0, -62, 0, 4).scale.y = .8; P(C.head, new THREE.TorusGeometry(100, 6, 8, 32).rotateX(Math.PI / 2), h2, 0, -62, 0, 2);
+    } else if (L.hat === 'kabuto') {                                  // helm samurai: kubah, pelindung leher melebar (terbuka di depan), tanduk emas kuwagata
+      P(C.head, new THREE.SphereGeometry(100, 24, 14, 0, Math.PI * 2, 0, Math.PI / 2), h1, 0, -64, 0, 4).scale.y = .86;
+      [0, 1, 2].forEach(j => { const sk = P(C.head, new THREE.CylinderGeometry(104 + j * 14, 118 + j * 14, 26, 28, 1, true, Math.PI * .36, Math.PI * 1.28), j % 2 ? '#621c17' : h1, 0, -74 - j * 22, 0, 3); sk.material.side = THREE.DoubleSide; });
+      [-1, 1].forEach(k => { const f = P(C.head, new THREE.BoxGeometry(46, 40, 8), '#8e2a22', k * 96, -76, 52, 3); f.rotation.y = k * .9; f.rotation.z = -k * .25; });
+      const kw = P(C.head, new THREE.TorusGeometry(54, 6, 6, 24, Math.PI), GOLD, 0, -6, 92, 2); kw.rotation.z = Math.PI; kw.scale.set(1, 1.5, 1); kw.position.y = 40;
+      P(C.head, new THREE.SphereGeometry(14, 12, 8), GOLD, 0, -48, 98, 2);
+    } else if (L.hat === 'vikinghelm') {                              // helm Viking: kubah besi agak lancip, pita, pelindung hidung. TANPA tanduk (tanduk = mitos)
+      const d = P(C.head, new THREE.SphereGeometry(98, 24, 14, 0, Math.PI * 2, 0, Math.PI / 2), h1, 0, -66, 0, 4); d.scale.y = 1.08;
+      P(C.head, new THREE.ConeGeometry(30, 34, 14), h1, 0, 52, 0, 2);
+      P(C.head, new THREE.TorusGeometry(99, 9, 8, 32).rotateX(Math.PI / 2), h2, 0, -64, 0, 2);
+      [0, Math.PI / 2].forEach(r => { const bd = P(C.head, new THREE.TorusGeometry(100, 6, 6, 24, Math.PI), h2, 0, -64, 0, 0); bd.rotation.y = r; bd.scale.y = 1.06; });
+      P(C.head, new THREE.BoxGeometry(16, 62, 10), h2, 0, -100, 99, 2).rotation.x = -.12;
     } else if (L.hat) {                                               // topi lain: gambar 2D-nya dipasang menghadap depan
       const cv = document.createElement('canvas'); cv.width = 400; cv.height = 220; const g = cv.getContext('2d'); g.translate(-(CX - 200), -(TOP - 120));
       YC.drawChar(g, L, { part: 'head', sub: ['hat'] }); const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace;
@@ -145,6 +157,11 @@
       pl.position.set(0, NECK - (TOP - 120) - 55 - (hc + 95), 40); C.head.add(pl); meshes.push(pl);
     }
 
+    if (L.beard) {                                                    // jenggot 3D di dagu (di kepala, bukan di topi)
+      const bd = P(HEAD, new THREE.SphereGeometry(70, 20, 14), L.beard[0], 0, hc - 72, 36, 4); bd.scale.set(1.02, .78, .7);
+      const bt = P(HEAD, new THREE.ConeGeometry(40, 60, 14), L.beard[0], 0, hc - 120, 46, 3); bt.rotation.x = Math.PI + .25;
+      [-1, 1].forEach(k => P(HEAD, new THREE.SphereGeometry(22, 12, 8), L.beard[1], k * 30, hc - 34, 80, 2).scale.set(1.5, .55, .6));
+    }
     if (L.headphones) {                                               // headset 3D: dua mangkuk telinga + bando melengkung
       [-1, 1].forEach(k => { P(C.head, new THREE.CylinderGeometry(27, 27, 22, 18).rotateZ(Math.PI / 2), '#2b2628', k * 94, -92, 0, 3); P(C.head, new THREE.CylinderGeometry(17, 17, 6, 14).rotateZ(Math.PI / 2), '#4a4245', k * 107, -92, 0, 0); });
       const band = P(C.head, new THREE.TorusGeometry(97, 7, 8, 28, Math.PI), '#4a4245', 0, -92, 0, 2); band.scale.y = 1.2;
@@ -156,7 +173,7 @@
     let faceKey = '', bodyKey = '';
     function paint(st) {
       const fk = JSON.stringify([st.expr, st.talk, st.blink, st.look]);
-      if (fk !== faceKey) { faceKey = fk; const g = C.faceCv.getContext('2d'); g.setTransform(2, 0, 0, 2, -FX0 * 2, -FY0 * 2); g.fillStyle = '#f6f3ec'; g.fillRect(0, 0, 560, 840); YC.drawChar(g, noHat, { ...st, part: 'head', sub: ['base', 'face'] }); C.faceTx.needsUpdate = true; }
+      if (fk !== faceKey) { faceKey = fk; const g = C.faceCv.getContext('2d'); g.setTransform(2, 0, 0, 2, -FX0 * 2, -FY0 * 2); g.fillStyle = (L.skin ? L.skin[0] : '#f6f3ec'); g.fillRect(0, 0, 560, 840); YC.drawChar(g, noHat, { ...st, part: 'head', sub: ['base', 'face'] }); C.faceTx.needsUpdate = true; }
       const bk = JSON.stringify([st.wind, st.breath]);
       if (bk !== bodyKey) { bodyKey = bk; const g = C.bodyCv.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, BW * 2, BH * 2); g.setTransform(2, 0, 0, 2, -BX0 * 2, -BY0 * 2); YC.drawChar(g, L, { ...st, part: 'body' }); C.bodyTx.needsUpdate = true; }
     }
