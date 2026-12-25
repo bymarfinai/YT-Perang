@@ -3,7 +3,7 @@
 Permintaan user (24 Des 2026, kata aslinya): "lanjutin untuk semua jenis pesawat, tank, dan seluruh alutsista lainnya … semua jenis / variannya ya sampai varian terbarunya".
 Tambahan yang tetap berlaku: "Untuk kendaraan, benteng rumah dll itu yg berhubungan dengan ruang itu detail dengan interior dan akesorisnya lengkap".
 Tipe nyata jumlahnya ribuan. Daftar di bawah memilih satu wakil untuk tiap bentuk yang memang berbeda, dari generasi pertama sampai yang terbaru.
-Status: **disetujui user sebagai stok seri (25 Des 2026)**, 2.123 aset (generasi awal, China, dan gelombang 1). Gelombang 2 (1.483 aset, §6) **belum disetujui**. Pemasangan ke episode tetap menunggu user menyetujui pratinjau adegannya.
+Status: **disetujui user sebagai stok seri (25 Des 2026)**, seluruh 3.606 aset di §4–§6 (2.123 aset pertama, lalu 1.483 gelombang 2 di hari yang sama). Pemasangan ke episode tetap menunggu user menyetujui pratinjau adegannya.
 
 ## 1. Berkas
 
@@ -160,7 +160,7 @@ Salinan persis tipe Soviet yang sudah ada juga dilewati: J-5, J-6, H-5, HQ-2, Ty
 
 **Gelombang 1 selesai 25 Des 2026: 704 aset** (jet 45, baling 60, besar 40, drone 35, heli 30, tank 82, roda 55, artileri 45, rudal 70, senjata 92, amunisi 60, laut 90) dan 1 berkas interior `-dalam` (C-54). Total stok: **2.123 aset**, 33 punya berkas interior. Cek kepala awak seluruh stok: 0 menembus. Sebagian besar ukuran dari ingatan; sumber dan kelemahan per kit: `qa/alutsista/*-negara-lain.md`. Disetujui sebagai stok 25 Des 2026.
 
-**Gelombang 2 selesai 25 Des 2026: 1.483 aset** (jet 44, baling 90, besar 39, drone 34, heli 34, tank 113, roda 98, artileri 92, laut 303, senjata 299, amunisi 223, rudal 114), kit mulai nomor `-20`. Total stok: **3.606 aset**. Daftar calon di bawah ini habis: dibuat, atau dilewati karena kembar dengan stok (alasannya di catatan). Ukuran, sumber, yang dilewati, dan kelemahan per kelompok: `qa/alutsista/*-gelombang-2.md`. Sebagian besar ukuran dari ingatan. **Belum disetujui user sebagai stok.**
+**Gelombang 2 selesai 25 Des 2026: 1.483 aset** (jet 44, baling 90, besar 39, drone 34, heli 34, tank 113, roda 98, artileri 92, laut 303, senjata 299, amunisi 223, rudal 114), kit mulai nomor `-20`. Total stok: **3.606 aset**. Daftar calon di bawah ini habis: dibuat, atau dilewati karena kembar dengan stok (alasannya di catatan). Ukuran, sumber, yang dilewati, dan kelemahan per kelompok: `qa/alutsista/*-gelombang-2.md`. Sebagian besar ukuran dari ingatan. Disetujui sebagai stok 25 Des 2026.
 
 Tabel ini daftar **calon** (±2.100 butir). Dikerjakan bergelombang; **gelombang 1 = ±700**, dipilih dengan urutan: (1) terkenal dan sering muncul di cerita perang, (2) pernah dipakai atau dilawan Indonesia, (3) bentuknya paling beda dari stok, (4) tipe terbaru. Jatah gelombang 1: jet 45, baling 60, besar 40, drone 35, heli 30, tank 80, roda 55, artileri 45, rudal 70, senjata 90, amunisi 60, laut 90. Yang sudah jadi dilihat dari `acuan` di `stok-alutsista.mjs`; gelombang berikutnya hanya kalau user minta.
 
