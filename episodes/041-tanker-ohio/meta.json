@@ -1,0 +1,18 @@
+{
+  "no": 41,
+  "slug": "041-tanker-ohio",
+  "title": "The Tanker That Refused to Sink",
+  "status": "draft",
+  "lang": "en",
+  "voice": "sementara (Kokoro am_michael, lokal, gratis); VO asli Vincent menunggu izin kredit",
+  "duration": 65.0,
+  "sources": [
+    "https://en.wikipedia.org/wiki/SS_Ohio_(1940)",
+    "https://en.wikipedia.org/wiki/Operation_Pedestal"
+  ],
+  "caption": "She was sinking the whole way there. #history",
+  "hashtags": ["#ww2", "#malta", "#history", "#battlefield", "#shorts"],
+  "note": "Jalur B saja (motion/), dibuat dari nol di sesi 039 tanpa melihat versi sesi lain. words.json dari motion/tools/sejajar-vo.py.",
+  "fix": {},
+  "proper": ["junkers", "ohio", "malta"]
+}

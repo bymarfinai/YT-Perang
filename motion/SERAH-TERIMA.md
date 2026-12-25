@@ -140,6 +140,25 @@ Status episode 024 ke atas ada di `AGENTS.md` §6. Rincian revisi: `qa/eps039/RE
    - Kalau efek sudah lewat `sfx-heboh.sh`, ubah volumenya di sana, bukan di adegan: peredamnya dihitung dari hubungan efek dan narator.
 5. **VO asli:** `ep-rakit.py` mengganti `vo.mp3` lama kalau isinya berbeda. Waktu kata Inggris dari `sejajar-vo.py`. Sesudah VO masuk, semua adegan dipotret ulang karena waktunya bergeser.
 
+## 4d. Pelajaran 041 (25 Des 2026): wajib untuk semua episode sesudahnya
+
+Versi pertama 041–048 (sesi lain) ditolak user: pesawat menembus kapal, pesawat berhenti di udara, aset hilang, suara tidak nyambung, cara bercerita beda dengan 039. Sebabnya: potret diam tidak menangkap gerak, dan delapan episode dikebut tanpa dilihat user. 041 lalu dibuat ulang dari nol.
+
+1. **Satu episode, lalu berhenti.** Tunjukkan pratinjau ke user dan tunggu jawabannya sebelum mulai episode berikutnya. User sedang tidur bukan izin untuk lanjut.
+2. **Cek gerak wajib**, sebelum pratinjau:
+   - `node motion/tools/cek-gerak.cjs <EP>`: benda yang berhenti mendadak, hilang, muncul, atau meloncat di dalam layar. Tiap temuan dibetulkan atau dijelaskan.
+   - `… --lembar [adegan,…] --fps 4`: lembar gerak tiap adegan, **dilihat satu-satu**. Yang ketahuan di 041 cuma dari sini: tiang lewat di depan kamera, laut di dalam tangki, gagang telepon tidak terpegang, bom tidak terlihat.
+3. **Cara bercerita mengikuti 039:**
+   - penonton ada di tempat kejadian, dan satu kalimat = satu kata kerja yang kelihatan dilakukan;
+   - akibat menetap: bangkai, lubang, dan kerusakan di satu adegan masih ada di adegan berikutnya;
+   - kamera punya alasan (ikut bom jatuh, keluar lewat jendela), dan penutup memperlihatkan arti kalimat terakhir.
+4. **Benda bergerak lewat garis yang terus maju** sampai keluar layar. Jangan menjepit waktunya (`clamp`) selama masih terlihat.
+5. **Yang bergantung pada tangan tokoh** (selang, kabel, semprotan) dihitung sesudah `pose()`, dengan `A.root.updateMatrixWorld(true)`.
+6. **Benda yang dipotong lewat `discard`** perlu `customDepthMaterial` dengan potongan yang sama, kalau tidak bagian yang tidak terlihat tetap menjatuhkan bayangan. Untuk `InstancedMesh`, kalikan `instanceMatrix` dulu.
+7. **Kotak hitam yang melebar di layar = normal kosong (NaN)**. Isi normal kosong dengan (0, 1, 0).
+8. **Suara:** pakai `motion/kit/suara.py` (butuh venv numpy + scipy di luar repo), contoh `motion/episodes/041-tanker-ohio/sfx.py`. Tiap bunyi menempel ke kejadian yang terlihat, benda yang lewat pakai `lewat()`. Sesudahnya tetap `sfx-heboh.sh` lalu `cek-campur.py`.
+9. **Laut, asap, api, semburan air:** `motion/kit/laut.js`, jangan membuat lagi dari nol.
+
 ## 5. Alur kerja baru: ASET DULU, baru animasi
 
 Satu episode per batch. Ada tiga gerbang persetujuan user:

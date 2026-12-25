@@ -10,3 +10,4 @@ episodes/qa/
 *.wav
 .DS_Store
 Thumbs.db
+__pycache__/

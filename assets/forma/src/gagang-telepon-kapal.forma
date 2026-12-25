@@ -1,0 +1,5 @@
+# Kit alutsista YT-Perang — "gagang-telepon-kapal" (dibuat oleh tools/forma/kit-malta.mjs; edit generatornya, bukan file ini)
+tangkai = tube([(0,-0.085,0.012),(0,-0.055,0.032),(0,0,0.04),(0,0.055,0.032),(0,0.085,0.012)], r=0.0125, segs=6) | mat("black", color=(0.149,0.1529,0.1647), roughness=0.65, metallic=0.1)
+dengar = revolve([(0,-0.022),(0.022,-0.022),(0.029,-0.012),(0.026,0.006),(0.012,0.018),(0,0.018)], segs=24) | move(0,-.088,0) | mat("black", color=(0.149,0.1529,0.1647), roughness=0.65, metallic=0.1)
+bicara = revolve([(0,-0.028),(0.026,-0.028),(0.031,-0.018),(0.026,0.004),(0.012,0.016),(0,0.016)], segs=24) | move(0,.09,0) | mat("black", color=(0.149,0.1529,0.1647), roughness=0.65, metallic=0.1)
+cincin = torus(.027,.0028,segs=24,rings=8) | move(0,-0.088,-.006) | add(torus(.027,.0028,segs=24,rings=8) | move(0,0.09,-.006)) | mat("brass", color=(0.6902,0.5412,0.2275), roughness=0.35, metallic=0.8)

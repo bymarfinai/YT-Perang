@@ -1,0 +1,37 @@
+/* Cek GERAK satu episode motion (bukan potret diam): benda yang berhenti mendadak, muncul/hilang di dalam layar, atau meloncat, di tengah adegan.
+   Lahir dari 041/042 (25 Des 2026): potret tiap ±1,5 dtk lolos, padahal pesawat berhenti di udara dan benda hilang.
+     node motion/tools/cek-gerak.cjs <EP>                      → daftar temuan (semua aktor GLB + tentara, 30 langkah/dtk, tanpa menggambar)
+     node motion/tools/cek-gerak.cjs <EP> --lembar [adegan,…]  → lembar gerak 6 gambar/dtk per adegan di output/mf/<EP>/gerak/NN-nama.jpg (wajib DILIHAT satu-satu)
+     pilihan: --fps 6  --kerja 3  --dari dtk --sampai dtk */
+const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), { spawnSync } = require('child_process');
+const R = path.resolve(__dirname, '../..'), A = process.argv.slice(2), EP = A[0], K = path.join(R, 'output/mf', EP), ops = (n, d) => { const i = A.indexOf('--' + n); return i < 0 ? d : A[i + 1]; };
+const lembar = A.includes('--lembar'), pilih = lembar && A[A.indexOf('--lembar') + 1] && !A[A.indexOf('--lembar') + 1].startsWith('--') ? A[A.indexOf('--lembar') + 1].split(',') : null, FPS = +ops('fps', 6), KERJA = +ops('kerja', 3);
+(async () => {
+  const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--allow-file-access-from-files', '--ignore-gpu-blocklist'] });
+  const buka = async () => { const p = await b.newPage({ viewport: { width: 1080, height: 1920 } }); p.on('pageerror', e => console.log('GALAT', e.message)); await p.goto('file://' + path.join(K, 'index.html') + '?clean=1'); await p.waitForFunction(() => { const O = window.MF || window.__O; return O && O.ready; }, null, { timeout: 100000 }); await p.evaluate(() => document.fonts.ready.then(() => 1)); return p; };
+  const p0 = await buka(), ad = await p0.evaluate(() => ADEGAN.map((a, i) => [a[0], a[1], ADEGAN[i + 1] ? ADEGAN[i + 1][0] : TOTAL]));
+  if (!lembar) {
+    const H = await p0.evaluate(async () => {
+      const O = window.MF, asli = REN.render.bind(REN); REN.render = () => {}; const out = [], V = new THREE.Vector3(), Q = new THREE.Vector3(), dt = 1 / 30;
+      const akt = []; S.traverse(o => { if (o.userData && o.userData.parts && o.name) akt.push([o.name, o]); else if (o.isGroup && o.children.some(c => c.isBone)) akt.push(['tentara', o]); });
+      const kotak = akt.map(([n, o]) => { const v = o.visible; o.updateMatrixWorld(true); const bx = new THREE.Box3(), inv = new THREE.Matrix4().copy(o.matrixWorld).invert(); if (n === 'tentara') bx.set(new THREE.Vector3(-.3, 0, -.3), new THREE.Vector3(.3, 1.76, .3)); else o.traverse(m => { if (m.isMesh) { if (!m.geometry.boundingBox) m.geometry.computeBoundingBox(); bx.union(m.geometry.boundingBox.clone().applyMatrix4(m.matrixWorld).applyMatrix4(inv)); } }); o.visible = v; return bx; });
+      const tampak = o => { for (let q = o; q; q = q.parent) if (!q.visible) return false; return true; };
+      const frus = new THREE.Frustum(), M = new THREE.Matrix4(), W3 = new THREE.Box3();
+      const ujung = (o, bx) => { let x0 = 9, x1 = -9, y0 = 9, y1 = -9, bel = 0; for (let i = 0; i < 8; i++) { V.set(i & 1 ? bx.max.x : bx.min.x, i & 2 ? bx.max.y : bx.min.y, i & 4 ? bx.max.z : bx.min.z).applyMatrix4(o.matrixWorld); Q.copy(V).applyMatrix4(cam.matrixWorldInverse); if (Q.z > -cam.near) { bel++; continue; } V.project(cam); x0 = Math.min(x0, V.x); x1 = Math.max(x1, V.x); y0 = Math.min(y0, V.y); y1 = Math.max(y1, V.y); } return { bel, x0, x1, y0, y1 }; };
+      for (let a = 0; a < ADEGAN.length; a++) { const t0 = ADEGAN[a][0], t1 = ADEGAN[a + 1] ? ADEGAN[a + 1][0] : TOTAL, n = ADEGAN[a][1]; const J = akt.map(() => []);
+        for (let t = t0 + .02; t < t1 - .02; t += dt) { T_NOW = t; gambar(t); S.updateMatrixWorld(true); cam.updateMatrixWorld(); cam.matrixWorldInverse.copy(cam.matrixWorld).invert();
+          akt.forEach(([k, o], i) => { const v = tampak(o); if (!v) { J[i].push(null); return; } W3.copy(kotak[i]).applyMatrix4(o.matrixWorld); M.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse); frus.setFromProjectionMatrix(M); const di = frus.intersectsBox(W3), u = di ? ujung(o, kotak[i]) : null; kotak[i].getCenter(V).applyMatrix4(o.matrixWorld); J[i].push([t, V.x, V.y, V.z, di ? (u.bel ? 1 : Math.min(1, (Math.min(1, u.y1) - Math.max(-1, u.y0)) / 2)) : 0, cam.position.x, cam.position.y, cam.position.z]); }); }
+        akt.forEach(([k, o], i) => { const L = J[i], N = L.length; if (!L.some(q => q && q[4] > .012)) return; let maks = 0; const v = (j) => L[j] && L[j - 1] ? Math.hypot(L[j][1] - L[j - 1][1], L[j][2] - L[j - 1][2], L[j][3] - L[j - 1][3]) / dt : null;
+          for (let j = 1; j < N; j++) { const x = L[j], y = L[j - 1]; const potong = (x && y) ? Math.hypot(x[5] - y[5], x[6] - y[6], x[7] - y[7]) > 3 : false;
+            if (x && !y && x[4] > .02) out.push([n, x[0], k, 'MUNCUL di dalam layar', (x[4] * 100).toFixed(0) + '% tinggi layar']); if (!x && y && y[4] > .02) out.push([n, y[0], k, 'HILANG di dalam layar', (y[4] * 100).toFixed(0) + '% tinggi layar']);
+            const s = v(j), s0 = v(j - 1), sb = j > 9 ? v(j - 6) : null; if (s !== null) maks = Math.max(maks, s); if (s === null || s0 === null) continue;
+            if (sb !== null && s0 > 1.5 && s < s0 * .08 && x[4] > .012) out.push([n, x[0], k, 'BERHENTI mendadak', s0.toFixed(1) + ' → ' + s.toFixed(2) + ' m/dtk']);
+            if (s > 6 && s > s0 * 6 + 4 && x[4] > .012 && !potong) out.push([n, x[0], k, 'MELONCAT', (s * dt).toFixed(2) + ' m dalam satu langkah']); } }); }
+      REN.render = asli; return out; });
+    const L = H.filter((h, i) => !H.slice(0, i).some(q => q[0] === h[0] && q[2] === h[2] && q[3] === h[3] && Math.abs(q[1] - h[1]) < .5));
+    console.log(`${EP}: ${L.length} temuan gerak`); L.forEach(h => console.log(`  ${h[1].toFixed(2).padStart(6)}  ${h[0].padEnd(10)} ${h[2].padEnd(28)} ${h[3]} (${h[4]})`)); fs.writeFileSync(path.join(K, 'cek-gerak.json'), JSON.stringify(L)); process.exitCode = L.length ? 1 : 0; await b.close(); return; }
+  const G = path.join(K, 'gerak'); fs.mkdirSync(G, { recursive: true }); const da = +ops('dari', 0), sa = +ops('sampai', 1e9), J = []; ad.forEach(([a, n, z], i) => { if (pilih && !pilih.includes(n)) return; const f = path.join(G, `.f-${i}`); fs.rmSync(f, { recursive: true, force: true }); fs.mkdirSync(f); let q = 0; for (let t = a + .03; t < z - .02; t += 1 / FPS) if (t >= da && t <= sa) J.push([t, path.join(f, String(q++).padStart(3, '0') + '.jpg'), i]); });
+  const hal = [p0]; while (hal.length < Math.min(KERJA, J.length)) hal.push(await buka()); let ix = 0;
+  await Promise.all(hal.map(async p => { while (ix < J.length) { const [t, f] = J[ix++]; await p.evaluate(async t => { const O = window.MF; await (O.seekFrame ? O.seekFrame(t) : O.seek(t)); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); }, t); await p.screenshot({ path: f, type: 'jpeg', quality: 88 }); } }));
+  ad.forEach(([a, n], i) => { const f = path.join(G, `.f-${i}`); if (!J.some(j => j[2] === i)) return; const m = fs.readdirSync(f).length, kol = Math.min(8, m); spawnSync('ffmpeg', ['-y', '-v', 'error', '-framerate', '1', '-i', path.join(f, '%03d.jpg'), '-vf', `scale=240:-2,tile=${kol}x${Math.ceil(m / kol)}:padding=3:color=0x222222`, '-frames:v', '1', path.join(G, `${String(i + 1).padStart(2, '0')}-${n}.jpg`)]); console.log(`${String(i + 1).padStart(2, '0')}-${n}.jpg`, a.toFixed(2) + ' dtk', m, 'gambar'); });
+  await b.close(); })();
