@@ -16,7 +16,7 @@ Ukuran L × P × T (meter). "sumber" = dicek ke tautan di bawah; "ingatan" = tid
 | radar-terbang-piringan-04 | KJ-2000 | 50,5×46,59×14,76 (sumber) | 0 | 248 | piringan TETAP, segitiga antena terlihat |
 | radar-terbang-gemuk-24 | KJ-3000 | 45×47×15 (perkiraan, badan Y-20B) | 0 | 247 | ukuran piringan perkiraan foto |
 | tanker-jet-gemuk-22 | YY-20 | 45×47×15 (ingatan) | 0 | 259 | tiga selang: `selangl`, `selangr`, `selangb` |
-| pengebom-rudal-balistik-19 | H-6N | 33×36,2×10,36 (ingatan, panjang dengan belalai) | 0 | 219 | rudal 11,6 m perkiraan; `r_rudal` turun 6 m, pakai hanya saat terbang |
+| pengebom-rudal-balistik-19 | H-6N | 33×36,2×10,36 (ingatan, panjang dengan belalai) | 0 | 219 | rudal 11,6 m perkiraan; `r_rudal` sekarang turun 0,5 m saja (dibatasi 25 Des 2026) |
 | amfibi-penyelamat-17 | AG600 | 38,8×36,9×12,1 (sumber) | 0 | 260 | kabin berongga, jendela sungguhan, `buka: bukaa` |
 | perahu-terbang-patroli-86 | SH-5 (tambahan) | 36×38,9×9,8 (sumber) | 0 | 258 | menara senapan berputar, ruang torpedo |
 | angkut-empat-baling-ekor-t-25 | Y-15 / Y-30 (tambahan) | 42×39,5×13 (perkiraan foto) | 1% | 247 | belum ada angka resmi |
@@ -33,4 +33,4 @@ Ukuran L × P × T (meter). "sumber" = dicek ke tautan di bawah; "ingatan" = tid
 - SH-5: wikipedia Harbin SH-5 · Y-15: twz.com, armyrecognition.com, ainonline.com (terbang perdana 16 Des 2025)
 
 ## Catatan teknis
-- Sekat belakang kokpit bawaan `kokpit()` berupa kotak lurus; sudut atasnya bisa menembus badan yang mengecil. Di kit ini dipotong lewat fungsi `kok()`. **Cacat yang sama terlihat di aset lama `radar-terbang-piringan-15`** (segitiga kecil di belakang jendela kokpit). Pesawat besar lama lain yang memakai `kokpit()` belum diperiksa; tidak ada yang diubah.
+- Sekat belakang kokpit bawaan `kokpit()` berupa kotak lurus; sudut atasnya bisa menembus badan yang mengecil. Di kit ini dipotong lewat fungsi `kok()`. **Cacat yang sama terlihat di aset lama `radar-terbang-piringan-15`** (segitiga kecil di belakang jendela kokpit). **Sudah dibetulkan 25 Des 2026:** `kokpit()` di `kit-alut-besar.mjs` sekarang memotong sekat mengikuti badan, dan 45 pesawat besar lama dibangun ulang.

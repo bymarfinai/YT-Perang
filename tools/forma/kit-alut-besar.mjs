@@ -150,6 +150,7 @@ export function kokpit(K, T, { y0, y1, zl, yk, panes, yc = yk, lebar = .52, kurs
   if (!isi) return;
   const w = Math.max(.3, T.x(yk, zl + .5) - tebal - .04), X = kursi === 1 ? [0] : [-lebar, lebar];
   isiKokpit(K, { X, y: yk, zl, w, tinggi, panelY, dinding, yb: y1, wb: T.x(y1 - .05, zl + .6) - tebal, hb: Math.min(langit, T.z(y1 - .05)) - tebal - zl });
+  const sk = K.isi.findLast(q => q.nama === 'sekat'); sk.bentuk = `(${sk.bentuk}) | intersect(${T.padat(y1 - .4, y1 + .2, .06)})`;   // sekat belakang mengikuti kulit badan, sudut atasnya tidak menembus
   X.slice().reverse().forEach((x, i) => K.duduk(x, yk, zl + tinggi, i ? 'kopilot' : 'pilot', { lantai: tinggi }));   // pilot di kiri = x positif
   belakang.forEach(([x, y, ry]) => K.duduk(x, y, zl + tinggi, 'awak', { lantai: tinggi }, ry || 0));
   if (belakang.length) kursiAwak(K, 'kursi_awak', belakang.map(([x, y, ry]) => [x, y, zl + tinggi, (ry || 0) / RAD]));
