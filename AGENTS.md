@@ -36,10 +36,11 @@ Kedua jalur memakai sumber yang sama:
   - Bentuknya dibuat di branch `claude/gerak-mocap` (halaman gudang, pasukan, dan alutsista lanjutannya masih di sana); teksturnya ditanam di `claude/optimistic-goodall-dkc4dl` dari bentuk commit `f436a3c`.
   - **Waktu kedua branch digabung:** ambil `.glb` yang bertekstur. Kalau `.forma`-nya sudah berubah lagi, pakai bentuk baru lalu jalankan `tanam-tekstur.py` untuk aset itu.
 - **Cek berkedip** (dua warna menempel di bidang yang sama): `node tools/forma/cek-kedip.mjs <kunci…>`, dijalankan sesudah kompilasi dan **sebelum** tanam tekstur. Di atas 0,5% wajib dibetulkan di generatornya.
-- **Stok alutsista** (1.127 benda, masih ditambah) ada di branch `claude/gerak-mocap`, belum digabung ke sini. Hasil cek dan perbaikannya: `qa/alutsista/CEK-24DES.md`. Yang sudah bertekstur baru 221 senjata dan amunisi (`.glb` + `.forma` ada di branch `claude/optimistic-goodall-dkc4dl`, 25 Des 2026, atas izin user walau repo publik); generatornya `kit-alut-senjata*` dan `kit-alut-amunisi*` masih di `claude/gerak-mocap`.
-  - **Cacat bentuk senjata dan aset berkedip sudah dibetulkan (25 Des 2026)**: 9 senjata/amunisi, dan 88 aset yang wajib (sekarang 0). 280 alutsista hasil perbaikan (masih polos) ada di branch `claude/optimistic-goodall-dkc4dl`.
+- **Stok alutsista**: 2.156 berkas (kendaraan, pesawat, kapal, drone, senjata, amunisi, dan interior), **semua bertekstur kelas A (25 Des 2026)**, ada di branch `claude/optimistic-goodall-dkc4dl` (`.glb` + `.forma`, atas izin user walau repo publik). Hasil cek dan daftar kelompok: `qa/alutsista/CEK-24DES.md`. Generatornya `kit-alut-*` masih di `claude/gerak-mocap`, yang juga masih menambah aset baru sesudah ini (yang baru itu belum bertekstur). **Belum disetujui user.**
+  - **Cacat bentuk senjata dan aset berkedip sudah dibetulkan (25 Des 2026)**: 9 senjata/amunisi, dan 88 aset yang wajib (sekarang 0).
   - Perubahan generatornya di `tools/forma/perbaikan-alutsista-25des.patch`, **belum dipasang di `claude/gerak-mocap`**. Pasang (`git apply`) sebelum membangun ulang kit di sana.
   - Waktu branch digabung, ambil `.glb` dan `.forma` dari `claude/optimistic-goodall-dkc4dl`.
+- **Cek tekstur melar**: `python tools/forma/cek-melar.py <kunci…>` sesudah tanam tekstur, wajib di bawah 1%.
 - **Gerbang 1 (lembar aset):** setiap aset baru atau revisi wajib dipotret dulu sebelum dipakai di adegan.
   - Alat: `motion/tools/uji-aset.sh`.
   - Hasil render preview per aset: `qa/forma/`.

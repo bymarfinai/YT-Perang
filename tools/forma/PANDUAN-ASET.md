@@ -133,6 +133,8 @@ bagian tidak lulus kelas ini, sebagus apa pun bentuknya.
   dipilih dari nama kit: darat, udara, atau laut.
   - Darat = cat lapangan aus + debu jalan. Udara = kulit pelat dengan garis panel tipis dan paku keling, tanpa lumpur.
     Laut = pelat las, sedikit luntur karat, geladak lebih kusam; kapal kayu = papan lambung dan geladak.
+  - Geladak bercat cokelat dianggap kayu. Merah atau kuning pekat, garis, dan pipa dianggap baja. Kapal modern yang geladak bajanya
+    cokelat didaftarkan di `GELADAK_BAJA`. Cek geladaknya dari dekat: di gambar kecil papan kayu dan pelat baja mirip.
   - Lembar 1024 px; 1536 px untuk kapal lebih dari 60 m dan interior besar. Peta ORM-nya setengah ukuran supaya berkas tidak membengkak.
   - **Kapal: tanam tekstur SEBELUM `kit-alut-laut.mjs --rapatkan`.** Langkah itu membuang nama bagian, padahal polanya dipilih dari nama.
 - **Cek tekstur melar** sesudah menanam: `python tools/forma/cek-melar.py <kunci…>`, wajib di bawah 1%. Bagian yang bentuknya sama tapi

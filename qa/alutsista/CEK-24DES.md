@@ -1,6 +1,40 @@
 # Cek stok alutsista (24 Des 2026, 22:40 UTC)
 
-Permintaan user: "Itu ada lagi tuh asset2 nya coba cek". Yang dicek: 1.155 berkas (1.127 benda + 28 interior) dari branch `claude/gerak-mocap`, commit `eb21283`. Berkasnya belum disalin ke branch ini dan tidak ada yang diubah.
+Permintaan user: "Itu ada lagi tuh asset2 nya coba cek". Yang dicek: 1.155 berkas (1.127 benda + 28 interior) dari branch `claude/gerak-mocap`, commit `eb21283`. Bagian Hasil dan Uji di bawah ini adalah keadaan 24 Des. **Keadaan sekarang: semua sudah bertekstur**, lihat bagian berikutnya.
+
+## 1.935 alutsista: semua bertekstur (25 Des 2026)
+
+Permintaan user: "ok lanjutin sampai semuanya selesai". Contoh: `contoh-darat.jpg`, `contoh-udara.jpg`, `contoh-laut.jpg`; di mesin video: `besar-mesin.jpg`.
+
+| Kelompok | Berkas |
+|---|---|
+| Tank dan kendaraan rantai | 242 |
+| Kendaraan roda | 172 |
+| Rudal, radar, peluncur roket | 248 |
+| Artileri | 151 |
+| Pesawat baling-baling | 129 |
+| Pesawat besar | 112 |
+| Jet | 137 |
+| Helikopter | 95 |
+| Drone | 95 |
+| Kapal, kapal selam, ruang kapal | 318 |
+| Senjata (di luar 149 yang pertama) | 141 |
+| Amunisi (di luar 72 yang pertama) | 95 |
+
+Ditambah 221 senjata dan amunisi di bawah. Hitungannya per berkas, termasuk interior.
+
+Yang dicek:
+- semua berkas: tekstur tidak melar (0%), nama bagian, ukuran, dan segitiga cocok dengan bentuk aslinya, dan gambarnya dilihat minimal dari satu sudut;
+- sebagian dilihat dari dekat; interior dari kamera dalam, satu arah;
+- 8 jenis dicoba di mesin video tanpa error (`motion/pustaka/uji-alut-besar.js`).
+
+Belum dicoba: di adegan sungguhan, di medan berlubang, di tangan tokoh.
+
+**Dua kesalahan alat yang sudah dibetulkan:**
+- *Tekstur melar.* Bagian yang bentuknya sama tapi ditarik ke ukuran berbeda, teksturnya ikut tertarik. 200 alutsista dan 78 aset lama (stok perang, senjata, amunisi) ditanam ulang. Alat ceknya: `tools/forma/cek-melar.py`.
+- *Baja tampil seperti papan kayu.* Geladak merah, garis landasan kuning, dan badan drone selam kuning dikira kayu. 52 kapal ditanam ulang.
+
+Kapal di sini belum lewat `--rapatkan` (hanya mengecilkan berkas), jadi nama bagiannya masih lengkap.
 
 ## Hasil
 
@@ -47,7 +81,7 @@ Permintaan user: "Benerin dl aja yg masih harus dibenerin". Sebelum/sesudah: `be
 - Garis dan gelang putus di rudal dan torpedo: cincinnya sekarang memakai jumlah segi yang sama dengan badannya; rudal berbadan kotak memakai cincin yang mengikuti kotaknya (`pitaKotak`).
 - `rencong` dan `pistol-batu-api`: gelang dibuat ulang, tidak pecah lagi.
 - `granat-lonjong-15`: sumbat tidak menembus blok. `granat-bola-68` dan `granat-telur-54`: badan halus.
-- Karena alatnya dipakai bersama, 36 aset ikut berubah. 33 yang bertekstur sudah ditanam tekstur ulang. Tiga rudal (`rudal-lepas-jelajah-82`, `rudal-lepas-jelajah-siluman-90`, `rudal-lepas-jelajah-turki-11`) masih polos karena memang belum masuk 221.
+- Karena alatnya dipakai bersama, 36 aset ikut berubah. 33 yang bertekstur sudah ditanam tekstur ulang. Tiga rudal (`rudal-lepas-jelajah-82`, `rudal-lepas-jelajah-siluman-90`, `rudal-lepas-jelajah-turki-11`) waktu itu masih polos; sekarang sudah bertekstur juga.
 - Dicek: nama bagian, ukuran, dan segitiga 33 aset cocok dengan bentuk barunya; semua dilihat dari 2 sudut.
 
 ## Berkedip: sudah dibetulkan (25 Des 2026)
