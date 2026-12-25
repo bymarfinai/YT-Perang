@@ -44,9 +44,9 @@ jet('jet-latih-aerobatik-biru-82', ['Jet latih aerobatik biru', GL, 'Aermacchi M
   S.cat = { atas: '#4f7480', bawah: '#4f7480', sirip: '#4f7480', radom: '#33393d', garis: '#33505a' }; S.kamo = { warna: ['#3d6272', '#5f7d6a'], n: [5, 3], r: [1.6, 1.4], lebar: 4, benih: 77 }; S.era = 'layar'; S.radom = 1.9; S.pitot = [0, 1.95, .03, .55]; S.panjang = 17.0;
   S.badan = [[0, .012, .012, .012, 1.95], [.35, .13, .13, .13, 1.95], [1.7, .39, .39, .39, 1.99], [3.2, .48, .54, .5, 2.06], [5.2, .54, .84, .57, 2.12], [7.4, .64, .74, .52, 2.16, 2.4], [10.6, .64, .56, .5, 2.18, 2.7], [13, .52, .46, .26, 2.28, 2.4], [15.2, .28, .3, .13, 2.44], [16.9, .06, .12, .08, 2.54]]; S.panel = [2.5, 7.2, 8.8, 10.4, 12, 13.6, 15.2];
   S.kanopi = { st: [[2.7, .06, 2.56], [3.1, .29, 2.88], [3.75, .36, 3.1], [4.5, .34, 3.1], [5.4, .22, 2.98]], depan: 3.45, kursi: [[4.2]], jeruji: [1.0], buka: 'belakang' };
-  S.mulut[0].st = S.mulut[0].st.map(([s, ...r]) => [s + p, ...r]); S.mulut[0].sekat[1] += p; const w = q => m(q).map(([x, s, c, z, t]) => [x * .905, s, c, z, t]); S.sayap.st = w(S.sayap.st); S.sayap.garis = [[.8, .8, 3.5, .76], [.8, .1, 3.7, .12]]; S.sayap.pagar = [[2.36, 0, .4, .12]];
+  S.mulut[0].st = S.mulut[0].st.map(([s, ...r]) => [s + p, ...r]); S.mulut[0].sekat[1] += p; const w = q => m(q).map(([x, s, c, z, t]) => [x * .87, s, c, z, t]); S.sayap.st = w(S.sayap.st); S.sayap.garis = [[.8, .8, 3.35, .76], [.8, .1, 3.55, .12]]; S.sayap.pagar = [[2.27, 0, .4, .12]];
   S.sirip = S.sirip.map((q, i) => ({ ...q, st: m(q.st).map(([z, ...r]) => [i ? z : 2.72 + (z - 2.7) * .805, ...r]), ...(i ? {} : { kemudi: [3.1, 4.1, .45] }) })); S.ekor.st = m(S.ekor.st); S.ekor.sPoros += p; S.nosel.s += p; S.nosel.L = .8; S.roda = { depan: [4.1, .26, .15, 1, 1.75], utama: [1.1, 9.0, .29, .17, 2, 1.8], miring: .5 };
-  S.muatan = [['aim9', 3.98, { ujung: 1 }], ['harpun', 2.6, { ts: .22 }], ['tangki', 1.7, { R: .28, L: 4.2, w: '#4f7480', ts: .2, s: 8.2 }]]; S.antena = [[7.4, .24]]; S.lubang_meriam = [[-.3, 1.68, 2.9, .6, .08, 0]];
+  S.muatan = [['aim9', 3.82, { ujung: 1 }], ['harpun', 2.6, { ts: .22 }], ['tangki', 1.7, { R: .28, L: 4.2, w: '#4f7480', ts: .2, s: 8.2 }]]; S.antena = [[7.4, .24]]; S.lubang_meriam = [[-.3, 1.68, 2.9, .6, .08, 0]];
   jet('jet-serang-laut-jepang-77', ['Jet serang laut Jepang', GS, 'Mitsubishi F-1', 1977, [7.88, 17.85, 4.48]], S);
 }
 
@@ -149,12 +149,12 @@ jet('jet-latih-supersonik-turki-23', ['Jet latih supersonik Turki', G45, 'TUSAŞ
   radom: 1.3, panel: [1.8, 6.8, 8.1, 9.4, 10.8], pitot: [0, 1.62, .03, .5],
   kanopi: { st: [[1.95, .07, 2.16], [2.4, .33, 2.54], [3.1, .41, 2.8], [4.3, .41, 3.0], [5.2, .35, 2.94], [6.4, .18, 2.64]], depan: 2.7, buka: 'samping', maks: .7, kursi: [[3.4], [4.8, .18]], bingkai: [4.1] },
   mulut: [{ x: .78, st: [[5.2, .3, .34, .42, 1.56, 5], [6.4, .36, .38, .44, 1.56, 4], [8.8, .28, .34, .4, 1.62, 3], [10.8, .08, .18, .2, 1.72]], miring: [14, 12], geser: .14, tebal: .022, dalam: .7, dua: 1, belah: -1 }],
-  sayap: { st: [[.48, 3.6, 6.9, 1.92, .12], [.85, 4.6, 5.9, 1.92, .18], [1.25, 6.4, 4.1, 1.91, .22], [4.4, 9.05, 1.5, 1.84, .07], [4.75, 9.4, .9, 1.83, .03]], gerakan: [1.5, 3.3, .5, 'flaperon'], garis: [[1.5, .12, 4.5, .13]], rusuk: [3.4], tepi: .09, tepiDari: 1.3, lampu: 0 },
+  sayap: { st: [[.48, 3.6, 6.9, 1.92, .12], [.85, 4.6, 5.9, 1.92, .18], [1.25, 6.4, 4.1, 1.91, .22], [4.2, 8.9, 1.55, 1.84, .07], [4.52, 9.25, .95, 1.83, .03]], gerakan: [1.5, 3.3, .5, 'flaperon'], garis: [[1.5, .12, 4.3, .13]], rusuk: [3.4], tepi: .09, tepiDari: 1.3, lampu: 0 },
   sirip: [{ st: [[2.3, 8.3, 4.0, 0, .24], [2.7, 9.4, 2.9, 0, .19], [3.92, 11.3, 1.5, 0, .09], [4.1, 11.6, .95, 0, .04]], kemudi: [2.65, 3.75, .5] }, { id: 'perut', x: .4, st: [[1.0, 10.4, .8, .22, .04], [1.44, 9.8, 1.5, 0, .05]] }],
   ekor: { st: [[.52, 10.9, 1.9, 1.76, .12], [2.3, 12.15, .95, 1.76, .05], [2.48, 12.4, .5, 1.76, .03]], sPoros: 12.0 },
   nosel: { s: 12.0, z: 1.84, R: .47, L: 1.05, R2: .37 },
   roda: { depan: [2.9, .23, .14, 1, 1.35], utama: [1.25, 7.5, .33, .2, 1, 1.45], miring: .6 },
-  muatan: [['aim9x', 4.75, { ujung: 1 }], ['mk82', 2.6, { ts: .2 }]], antena: [[7.6, .22]],
+  muatan: [['aim9x', 4.55, { ujung: 1 }], ['mk82', 2.6, { ts: .2 }]], antena: [[7.6, .22]],
 });
 
 /* Ciri: jet ringan dua mesin DUA KURSI: hidung radar hitam, kanopi dua tutup berundak naik tajam, rudal di ujung sayap mungil, loreng gurun biru muda. Bentuk F-5F, yang dibuat ulang Iran. P 15,65 × L 8,13 × T 4,13 */
@@ -162,8 +162,8 @@ jet('jet-latih-supersonik-turki-23', ['Jet latih supersonik Turki', G45, 'TUSAŞ
   const [S] = salin('jet-ringan-dua-mesin-72'), p = 1.0, g = q => q.map(([a, s, ...r]) => [a, s + p, ...r]);
   S.cat = { atas: '#b99a68', bawah: '#a9c0cc', sirip: '#b99a68', radom: '#33373a', garis: '#7a6644' }; S.kamo = { warna: ['#8a6a48', '#6d6b45'], n: [5, 4], r: [1.4, 1.2], lebar: 3.6, benih: 18 }; S.panjang = 15.2; S.era = 'layar'; S.radom = .95;
   S.badan = [[0, .012, .012, .012, 1.42], [.25, .1, .08, .08, 1.42], [1.4, .29, .26, .26, 1.45], [2.9, .38, .4, .38, 1.51], [4.8, .44, .6, .48, 1.56], [6.8, .48, .6, .5, 1.58], [10, .56, .5, .46, 1.6], [12.5, .58, .44, .4, 1.62, 2.4], [14, .52, .34, .33, 1.63, 2.8]]; S.panel = [1.9, 7.4, 8.8, 10.4, 12, 13.2]; S.kanopi = [{ st: [[2.7, .05, 1.96], [3.1, .25, 2.28], [3.7, .33, 2.5], [4.45, .33, 2.58]], depan: 3.35, kursi: [[4.05]], jeruji: [1.05], maks: .5 }, { st: [[4.52, .33, 2.6], [5.1, .34, 2.76], [5.9, .3, 2.74], [7.2, .13, 2.3]], depan: 4.52, kursi: [[5.55, .14]], bingkai: [5.1], hud: 0, maks: .5 }];
-  S.mulut[0].st = S.mulut[0].st.map(([s, ...r]) => [s + p, ...r]); S.mulut[0].sekat[1] += p; S.sayap.st = g(S.sayap.st).map(([x, ...r]) => [x > 4 ? 3.98 : x, ...r]); S.sirip[0].st = [[1.95, 10.2, 3.4, 0, .2], [2.4, 11.6, 2.0, 0, .14], [4.13, 13.35, .85, 0, .05]]; S.ekor.st = g(S.ekor.st); S.ekor.sPoros += p; S.nosel[0].s += p; S.roda = { depan: [3.7, .24, .14, 1, 1.25], utama: [1.7, 9.2, .31, .16, 1] };
-  S.muatan = [['aim9', 4.02, { ujung: 1 }], ['tangki', 0, { badan: 1, R: .28, L: 4.5, s: 7, ts: .14, w: '#a9c0cc' }], ['mk82', 2.2, { ts: .2 }]]; S.antena = [[8.6, .22]]; S.lubang_meriam = [[.2, 1.7, 1.6, .5, .07]];
+  S.mulut[0].st = S.mulut[0].st.map(([s, ...r]) => [s + p, ...r]); S.mulut[0].sekat[1] += p; S.sayap.st = g(S.sayap.st).map(([x, ...r]) => [x > 4 ? 3.82 : x, ...r]); S.sirip[0].st = [[1.95, 10.2, 3.4, 0, .2], [2.4, 11.6, 2.0, 0, .14], [4.13, 13.35, .85, 0, .05]]; S.ekor.st = g(S.ekor.st); S.ekor.sPoros += p; S.nosel[0].s += p; S.roda = { depan: [3.7, .24, .14, 1, 1.25], utama: [1.7, 9.2, .31, .16, 1] };
+  S.muatan = [['aim9', 3.86, { ujung: 1 }], ['tangki', 0, { badan: 1, R: .28, L: 4.5, s: 7, ts: .14, w: '#a9c0cc' }], ['mk82', 2.2, { ts: .2 }]]; S.antena = [[8.6, .22]]; S.lubang_meriam = [[.2, 1.7, 1.6, .5, .07]];
   jet('jet-ringan-tandem-gurun-18', ['Jet ringan dua mesin dua kursi', G4, 'F-5F Tiger II / HESA Kowsar', 2018, [8.13, 15.65, 4.13]], S);
 }
 
