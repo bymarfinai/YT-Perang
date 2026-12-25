@@ -1,0 +1,32 @@
+{
+ "_": "Tentara stok 045 (engine/pasukan-perang.js, orang-tambahan.js). klip: [gerak galeri, mulai, akhir, ekspresi, fps rekaman (bawaan 20)].",
+ "raut": ["neutral", "worried", "takut", "shock", "stern", "tegang"],
+ "klip": {
+  "duduk": ["tripo:sit", 1.9, 6.9, "tegang", 8],
+  "tunduk": ["tripo:scared_01", 0, 3.3, "tegang"],
+  "diam": ["tripo:idle", 0, 5, "stern", 8],
+  "toleh": ["tripo:look_around", 0, 7, "neutral", 8],
+  "jatuh": ["tripo:fall", 0, 3, "tegang"],
+  "kena": ["tripo:hit_to_body_01", 0, 0, "shock"],
+  "lari": ["tripo:run", 0, 0, "tegang"],
+  "larisenapan": ["⚔lari-siaga", 0, 0, "tegang"],
+  "siaga": ["⚔merunduk-siaga", 0, 2.75, "tegang"],
+  "bidik": ["⚔merunduk-bidik", 0, 2.75, "stern"],
+  "tegak": ["⚔berdiri-bidik", 0, 3, "stern"],
+  "jalan": ["tripo:walk", 0, 0, "neutral"],
+  "lompat": ["tripo:jump_down", 0, 0, "tegang"]
+ },
+ "orang": {
+  "k1": {"resep": "inggris16-2", "ubah": {"ransel": false}, "klip": ["duduk", "larisenapan", "bidik", "siaga"]},
+  "k2": {"resep": "inggris16-3", "ubah": {"ransel": false}, "klip": ["duduk", "larisenapan", "tegak", "tunduk"]},
+  "k3": {"resep": "inggris16-5", "ubah": {"ransel": false}, "klip": ["tunduk", "larisenapan", "bidik", "siaga"]},
+  "k4": {"resep": "inggris16-7", "ubah": {"ransel": false}, "klip": ["duduk", "larisenapan", "siaga"]},
+  "s1": {"resep": "pelautAsing", "klip": ["diam", "jatuh", "kena"]},
+  "s2": {"resep": "pelautAsing-2", "klip": ["diam", "kena", "lari", "jatuh"]},
+  "s3": {"resep": "pelautAsing-3", "klip": ["diam", "lari", "kena"]},
+  "o1": {"resep": "jerman44-1", "klip": ["jalan", "toleh", "diam"]},
+  "o2": {"resep": "jerman44-3", "klip": ["jalan", "toleh", "diam"]},
+  "o3": {"resep": "jerman44-5", "klip": ["jalan", "toleh", "diam"]},
+  "o4": {"resep": "jerman44-1", "ubah": {"rambut": "#4a3524", "baju": "#7a8276"}, "klip": ["jalan", "toleh", "diam"]}
+ }
+}

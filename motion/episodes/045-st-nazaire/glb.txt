@@ -1,0 +1,14 @@
+kapal-tabrak-samaran-42
+kapal-perusak-empat-cerobong-20 @512
+muatan-beton-42 @1024
+ruang-kemudi-kapal-42 @1024
+senapan-tripo @1024
+gerbang-dok-raksasa-42 @1024
+peluncur-motor-serbu-42 @1024
+kapal-tempur-besar-40 @1024
+meriam-antiudara-88 @1024
+meriam-antiudara-40 @1024
+lampu-sorot-lapangan @512
+barang-lampu-sorot-la42
+bunker-beton-kecil @512
+derek-gantri
