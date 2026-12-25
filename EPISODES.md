@@ -44,7 +44,7 @@ Status: `idea` → `script` → `voiced` → `built` → `ready` → `rendered` 
 | 036 | `036-pesawat-colditz` | Pesawat Colditz: Kabur Lewat Atap Penjara | built · VO menyusul |  |  |
 | 037 | `037-operasi-woyla` | Operasi Woyla: Tiga Menit di Bangkok | built · VO menyusul |  |  |
 | 038 | `038-dead-hand` | Dead Hand: Sistem Kiamat yang Dirahasiakan | built · VO menyusul |  |  |
-| 039 | `039-lost-battalion` | The Lost Battalion: Shelled by Their Own Side | draft · VO menyusul |  |  |
+| 039 | `039-lost-battalion` | The Lost Battalion: Shelled by Their Own Side | draft | 67.2 s |  |
 
 ## Episode uji (800–999)
 

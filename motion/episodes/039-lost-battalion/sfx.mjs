@@ -1,4 +1,4 @@
-// 039 — timing estimasi; sinkron ulang saat VO asli tersedia. B[] = batas adegan (sama dengan ADEGAN di scene).
+// 039 — timing mengikuti VO asli lewat kt(). B[] = batas adegan (sama dengan ADEGAN di scene).
 export default kt => {
  const B=[0, kt('=you',1)-.2, kt('=and',1)-.2, kt('=this')-.2, kt('=now')-.1, kt('=is',2)-.15, kt('=major')-.2, kt('=he')-.15, kt('=pigeon',1)-.5, kt('=straight')-.4, kt('=people')-.15, kt('=but')-.2, kt('=about',1)-.2, kt('=and',5)-.2, kt('=then')-.35, kt('=note')-.15, kt('=they')-.12, kt('=end')-.22, kt('=so')-.25];
  const END=kt('=back')+3.6;

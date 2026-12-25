@@ -1,5 +1,5 @@
 506,509c
-  audio: {vo: [{src: 'assets/audio/vo.mp3', at: .4, teks: "You're in a hole in the ground, shells are landing all around you, and they're coming from your own side."}], sfx: [{src: 'assets/audio/sfx-039.mp3', at: 0, vol: .75}], music: null},
+  audio: {vo: [{src: 'assets/audio/vo.mp3', at: .4, teks: "You're in a hole in the ground, shells are landing all around you, and they're coming from your own side."}], sfx: [{src: 'assets/audio/sfx-039.mp3', at: 0, vol: .6}], music: null},
   muat: () => Promise.all([document.fonts.load(`400 100px '${FONT.judul}'`), document.fonts.load(`italic 400 40px '${FONT.judul}'`), document.fonts.load(`800 60px '${FONT.sub}'`), formaSiap()]).then(petaSiap),
   build(tl) { grainOn(.06); pasangJudul(tl); },
   frame(t) { T_NOW = t; gambar(t); }

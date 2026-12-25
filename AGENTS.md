@@ -84,6 +84,7 @@ Supaya semua sesi Claude memakai skill yang sama:
 | Alat | Di mana | Boleh di repo? |
 |---|---|---|
 | Skill **motion-format** (berlisensi, milik user) | zip milik user → `~/.claude/skills/motion-format` | **Tidak.** Lisensinya melarang membagikan skill, sebagian atau seluruhnya. Adegan disimpan sebagai diff `scene.ed` lewat `motion/tools/simpan.sh` |
+| Waktu per kata untuk VO Inggris | `motion/tools/sejajar-vo.py` (pocketsphinx di venv di luar repo, tanpa kredit) | Ya |
 | Kit motion kita | `motion/kit/` (`seri.js`, `forma.js`, `meja.js`, `tokoh.js`, `medan.js`, …), `motion/tools/` | Ya |
 | Sculta/Forma | npm `sculta-3d` | Program tidak; generator, `.forma`, dan `.glb` ya |
 | Tanam tekstur (Blender `bpy`, GPL) | `tools/forma/tanam-tekstur.py`; `bpy` dipasang di venv di luar repo | Skrip kita ya; Blender tidak |
@@ -116,7 +117,7 @@ Asisten di luar Claude Code (mis. ChatGPT) **tidak** memakai skill motion-format
   - 62 karakter dari 20 jenis baru (kapal layar, tank, pelaut, astronot, anak, nenek, dll.): `engine/orang-tambahan.js`, daftar per jenis di `YTOrangTambahan.JENIS`. **Disetujui user sebagai stok (24 Des 2026)**; aturannya sama dengan 20 tokoh di atas. Belum tersambung ke jalur A maupun B.
   - Barang di tangan untuk ke-82 tokoh stok (pedang, teropong, keranjang, kamera, dll.): `engine/barang-tangan.js`, bentuknya `assets/forma/genggam-*.glb` dari `tools/forma/kit-genggam.mjs`. Cara pakai: `docs/GERAK-3D.md` bagian "Barang di tangan". **Disetujui user sebagai stok (24 Des 2026)**; jangan ubah bentuk atau pemiliknya tanpa izin user. Bentuk dan teksturnya dibuat ulang 24 Des 2026 atas permintaan user (kelas A, lihat §3). Belum tersambung ke jalur A maupun B.
   - Tentara berkelompok: 4 pasukan isi 8 orang (pejuang, Inggris, baret, infantri) lewat `YTOrangTripo.barisan()`, supaya barisan tidak kembar. Belum dilihat user.
-  - **Tentara stok di jalur B:** tulis `motion/episodes/<EP>/tentara.json` (siapa, klip apa, ekspresi), lalu `ep-rakit.py` memanggangnya lewat `tools/tripo/panggang-tokoh.cjs`; pemutarnya `motion/kit/tentara.js` (cara pakai di kepala berkasnya). Contoh: 039, atas permintaan user (25 Des 2026). Episode lain tetap menunggu persetujuan pratinjau adegannya.
+  - **Tentara stok di jalur B:** tulis `motion/episodes/<EP>/tentara.json` (siapa, klip apa, ekspresi), lalu `ep-rakit.py` memanggangnya lewat `tools/tripo/panggang-tokoh.cjs`; pemutarnya `motion/kit/tentara.js` (cara pakai di kepala berkasnya). Contoh: 039, tampilannya disetujui user (25 Des 2026). Episode lain tetap menunggu persetujuan pratinjau adegannya.
   - Pasukan perang: 28 pasukan (laskar kerajaan sampai modern) yang merekrut tentara berbeda sebanyak yang dibutuhkan, `engine/pasukan-perang.js`. Cara pakai: `docs/GERAK-3D.md` bagian "Pasukan perang". **Belum disetujui user.**
   - Opa Jenderal versi ini juga dari cetakan yang sama: `engine/opa-tripo.js` (mantel dan syal ikut gerak). Masih pratinjau, belum disetujui untuk episode.
   - Jangan dipasang ke episode (termasuk tokoh stok) sebelum user menyetujui pratinjau adegannya. Aturan TOKOH_V2 di atas tetap berlaku.
@@ -132,7 +133,7 @@ Asisten di luar Claude Code (mis. ChatGPT) **tidak** memakai skill motion-format
 | 015 Wojtek | ditahan | **dilewati** atas permintaan user | — |
 | 024–025, 028–038 | ada, VO menyusul | belum | **selesai** (generator GPT, dirapikan Claude). Catatan: `qa/eps0NN/` |
 | 027 Schwerer Gustav | ada, VO menyusul | **draf versi Claude** (22 Des): 16 adegan, TOKOH_V2, SFX, pratinjau HTML privat. Papan: `papan-claude.md` | selesai + aset baru `pesawat-pengebom-40an` (`tools/forma/kit-pengebom.mjs`) |
-| 039 Lost Battalion | tidak dibuat (hanya VO perkiraan bisu + naskah Inggris) | **draf** (25 Des): 19 adegan, episode pertama dengan tentara stok Tripo, SFX, pratinjau HTML privat. Belum disetujui user. Papan: `papan-claude.md` | 6 aset baru (`tools/forma/kit-argonne.mjs`, `pahat-tangan.py`), belum disetujui. Catatan: `qa/eps039/` |
+| 039 Lost Battalion | tidak dibuat (hanya naskah dan VO Inggris) | **VO asli terpasang** (25 Des, Vincent, 1 take): 19 adegan, episode pertama dengan tentara stok Tripo, SFX, pratinjau HTML privat. **Tampilan tentaranya disetujui user**; suara narator belum didengar user, MP4 belum dirender. Papan: `papan-claude.md` | 6 aset baru (`tools/forma/kit-argonne.mjs`, `pahat-tangan.py`), belum disetujui. Catatan: `qa/eps039/` |
 | 026 Serangan Umum 1 Maret | ada, VO menyusul | **pilot**, versi Claude: TOKOH_V2, aset dan adegan sudah diperbaiki. Papan GPT: `papan.md`; papan Claude: `papan-claude.md`. Timing kata GPT disimpan di `kata-gpt.js` | selesai |
 
 Pelajaran dari perbandingan GPT vs Claude di 026: `motion/PANDUAN-PAPAN-CERITA.md`, bagian "Pelajaran dari banding 026".

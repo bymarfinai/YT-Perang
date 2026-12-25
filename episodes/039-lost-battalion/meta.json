@@ -4,8 +4,8 @@
   "title": "The Lost Battalion: Shelled by Their Own Side",
   "status": "draft",
   "lang": "en",
-  "voice": null,
-  "duration": null,
+  "voice": "Vincent - Cinematic Documentary (qFd2mgmhi6tfhHlbdHsN)",
+  "duration": 67.24,
   "sources": [
     "https://prologue.blogs.archives.gov/2017/07/21/the-lost-battalion-of-world-war-i/",
     "https://www.army.mil/article/211911",
@@ -20,8 +20,7 @@
     "#battlefield",
     "#shorts"
   ],
-  "vo_pending": true,
-  "note": "Jalur B saja (motion/), tanpa story.js. VO menyusul: voice.mp3 = hening, words.json = timing ESTIMASI dari narasi.txt.",
+  "note": "Jalur B saja (motion/), tanpa story.js. VO asli 25 Des 2026, 1 take; words.json dari motion/tools/sejajar-vo.py.",
   "fix": {},
   "proper": [
     "france",

@@ -1,5 +1,5 @@
 # Naskah — 039 Lost Battalion (Argonne, 1918)
-Bahasa Inggris, ±65 detik, sudut pandang "you". Naskah lengkap: `episodes/039-lost-battalion/narasi.txt`. VO asli belum ada, waktu kata di `kata.js` perkiraan.
+Bahasa Inggris, ±65 detik, sudut pandang "you". Naskah lengkap: `episodes/039-lost-battalion/narasi.txt`. VO asli: Vincent - Cinematic Documentary (`qFd2mgmhi6tfhHlbdHsN`), ElevenLabs `eleven_v4`, 1 take; waktu kata dari `motion/tools/sejajar-vo.py`.
 
 | # | Adegan | Isi |
 |---|---|---|
