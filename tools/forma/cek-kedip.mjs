@@ -5,6 +5,7 @@
 // --siapa 8 : sebutkan 8 pasang bagian terbanyak yang saling menempel + letaknya (meter, y ke atas, z ke depan).
 // --simpul 1 : tiap bagian diberi warna sendiri, jadi dua bagian SEWARNA yang menempel juga ketahuan (sesudah ditanam tekstur, tumpukan itu ikut berkedip atau jadi hitam).
 // Keluaran: persen piksel terburuk + sudutnya. Patokan: di atas 0,5% wajib dibetulkan, 0,1–0,5% dilihat dulu.
+// Dorongan per bagian dibatasi 480 satuan kedalaman (setara cek polos), supaya aset ratusan bagian tidak dituduh berkedip di celah beberapa milimeter.
 // Utamanya untuk GLB polos, SEBELUM ditanam tekstur. GLB bertekstur juga bisa (gambarnya dipakai, tiap bagian ditukar urutannya): --akar <folder glb> untuk folder lain.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -20,11 +21,11 @@ const baca=()=>{const b=new Uint8Array(W*W*4);gl.readPixels(0,0,W,W,gl.RGBA,gl.U
 const perSimpul=/[?&]simpul/.test(location.search);window.kedip=async(f,sudut,siapa,w=720)=>{W=w;R.setSize(W,W);const Z={};const s=(await new T.GLTFLoader().parseAsync(await(await fetch(f)).arrayBuffer(),'')).scene,urut={},M=[];let peta=false;S.add(s);
  s.traverse(o=>{if(!o.isMesh)return;const m=o.material;peta||=!!m.map;if(/clearglass/.test(m.name)||m.transparent){o.visible=false;return}if(perSimpul||m.map)urut.n=(urut.n||0)+1;if(perSimpul&&!m.map){const c=urut.n*2654435761>>>0;m.color=new T.Color().setRGB(((c>>>16)&255)/255,((c>>>8)&255)/255,(c&255)/255,T.SRGBColorSpace)}const h=m.color.getHexString()+(perSimpul||m.map?'-'+urut.n:'');urut[h]??=Object.keys(urut).length+1;o.material=new T.MeshBasicMaterial({color:m.color,map:m.map||null,side:m.side,polygonOffset:true,polygonOffsetFactor:0});M.push([o.material,urut[h],o,'#'+h,o.name||o.parent.name||'(tanpa nama)'])});
  const B=new T.Box3().setFromObject(s),C=B.getCenter(new T.Vector3()),L=B.getSize(new T.Vector3()).length(),d=L/2/Math.sin(13*Math.PI/180);cam.near=d-L*.52;cam.far=d+L*.52;cam.updateProjectionMatrix();const H=[];
- const beda=(P,Q,i)=>Math.abs(P[i]-Q[i])+Math.abs(P[i+1]-Q[i+1])+Math.abs(P[i+2]-Q[i+2])>24,dua=()=>[1,-1].map(q=>{M.forEach(([m,i])=>m.polygonOffsetUnits=q*i*12);R.render(S,cam);return baca()});
+ const beda=(P,Q,i)=>Math.abs(P[i]-Q[i])+Math.abs(P[i+1]-Q[i+1])+Math.abs(P[i+2]-Q[i+2])>24,dua=()=>[1,-1].map(q=>{M.forEach(([m,i])=>m.polygonOffsetUnits=q*(perSimpul||peta?i*.618034%1*480:i*12));R.render(S,cam);return baca()});
  for(const[,a,e]of sudut){const A=a*Math.PI/180,E=e*Math.PI/180;cam.position.set(C.x+d*Math.cos(E)*Math.sin(A),C.y+d*Math.sin(E),C.z+d*Math.cos(E)*Math.cos(A));cam.lookAt(C);let x=1e9,t=1;
   // dua kali dengan geseran sub-piksel, ambil yang terkecil: batas dua warna yang kebetulan pas di tengah baris piksel bukan kedip
   for(const g of[0,.37]){cam.setViewOffset(W,W,g,g,W,W);const[P,Q]=dua();let n=0,u=0;for(let i=0;i<P.length;i+=4){if(P[i]===255&&P[i+1]===0&&P[i+2]===255)continue;u++;if(beda(P,Q,i))n++}if(n<x){x=n;t=u}if(!x)break;
-   if(siapa&&g){R.outputColorSpace=T.LinearSRGBColorSpace;const w=M.map(([m])=>m.color.clone());M.forEach(([m],i)=>m.color.setRGB(((i+1)>>8)/255,((i+1)&255)/255,0,T.LinearSRGBColorSpace));const[I,J]=dua();M.forEach(([m],i)=>m.color.copy(w[i]));R.outputColorSpace=T.SRGBColorSpace;
+   if(siapa&&g){R.outputColorSpace=T.LinearSRGBColorSpace;const w=M.map(([m])=>m.color.clone()),pt=M.map(([m])=>m.map);M.forEach(([m])=>{m.map=null;m.needsUpdate=true});M.forEach(([m],i)=>m.color.setRGB(((i+1)>>8)/255,((i+1)&255)/255,0,T.LinearSRGBColorSpace));const[I,J]=dua();M.forEach(([m],i)=>{m.color.copy(w[i]);m.map=pt[i];m.needsUpdate=true});R.outputColorSpace=T.SRGBColorSpace;
     for(let i=0;i<P.length;i+=4)if(beda(P,Q,i)){const a=I[i]*256+I[i+1]-1,b=J[i]*256+J[i+1]-1;if(!M[a]||!M[b])continue;const k=[a,b].sort((x,y)=>x-y).join();(Z[k]??={n:0,a,b,t:[]}).n++;Z[k].t.push([H.length,i/4])}}}
   cam.clearViewOffset();H.push(x/t*100)}
  const siap=Object.values(Z).sort((x,y)=>y.n-x.n).slice(0,siapa||0).map(z=>{const[h,i]=z.t[z.t.length>>1],[,a,e]=sudut[h],A=a*Math.PI/180,E=e*Math.PI/180;cam.position.set(C.x+d*Math.cos(E)*Math.sin(A),C.y+d*Math.sin(E),C.z+d*Math.cos(E)*Math.cos(A));cam.lookAt(C);cam.updateMatrixWorld();
