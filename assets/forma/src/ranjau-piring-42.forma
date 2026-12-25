@@ -1,0 +1,7 @@
+# Kit alutsista YT-Perang — "ranjau-piring-42" (dibuat oleh tools/forma/kit-alut-amunisi-2.mjs; edit generatornya, bukan file ini)
+piring = revolve([(0,0),(0.15,0),(0.158,0.008),(0.158,0.044),(0.146,0.062),(0.096,0.076),(0.076,0.078),(0,0.078)],segs=40) | move(0,0,0) | move(0,0,0) | mat("paint", color=(0.6275,0.5529,0.3882), roughness=0.7, metallic=0.1)
+r_tekan_tutup = revolve([(0,0.074),(0.072,0.074),(0.074,0.078),(0.074,0.092),(0.066,0.098),(0.03,0.098),(0.026,0.094),(0,0.094)],segs=32) | move(0,0,0) | move(0,0,0) | mat("paint", color=(0.6275,0.5529,0.3882), roughness=0.7, metallic=0.1)
+r_tekan_rusuk = inst(box(0.006,0.034,0.005) | move(0,.048,.0985) | mat("paint", color=(0.6275,0.5529,0.3882), roughness=0.7, metallic=0.1), at=[(0,0,0),(0,0,0),(0,0,0),(0,0,0),(0,0,0),(0,0,0),(0,0,0),(0,0,0)], rot=[(0,0,0),(0,0,45),(0,0,90),(0,0,135),(0,0,180),(0,0,225),(0,0,270),(0,0,315)], name="r_tekan_rusuk")
+r_tekan_sekrup = revolve([(0,0.092),(0.014,0.092),(0.014,0.101),(0,0.101)],segs=6) | move(0,0,0) | move(0,0,0) | mat("paint", color=(0.6392,0.6588,0.6745), roughness=0.38, metallic=0.45)
+gagang = tube([(-0.052,-0.148,0.03),(-0.048,-0.19,0.03),(0.048,-0.19,0.03),(0.052,-0.148,0.03)], r=0.005, segs=8) | move(0,0,0) | mat("paint", color=(0.6392,0.6588,0.6745), roughness=0.38, metallic=0.45)
+cincin = inst(torus(.158,.0035,segs=40) | mat("paint", color=(0.6275,0.5529,0.3882), roughness=0.7, metallic=0.1), at=[(0,0,0.044)], name="cincin")
