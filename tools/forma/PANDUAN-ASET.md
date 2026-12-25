@@ -135,6 +135,9 @@ bagian tidak lulus kelas ini, sebagus apa pun bentuknya.
     Laut = pelat las, sedikit luntur karat, geladak lebih kusam; kapal kayu = papan lambung dan geladak.
   - Lembar 1024 px; 1536 px untuk kapal lebih dari 60 m dan interior besar. Peta ORM-nya setengah ukuran supaya berkas tidak membengkak.
   - **Kapal: tanam tekstur SEBELUM `kit-alut-laut.mjs --rapatkan`.** Langkah itu membuang nama bagian, padahal polanya dipilih dari nama.
+- **Cek tekstur melar** sesudah menanam: `python tools/forma/cek-melar.py <kunci…>`, wajib di bawah 1%. Bagian yang bentuknya sama tapi
+  ditarik ke ukuran berbeda (dinding, papan, lantai kabin) dulu teksturnya tertarik sampai puluhan kali; sejak 25 Des 2026
+  `tanam-tekstur.py` menerapkan ukuran aslinya dulu.
 - Gambar di dalam GLB disimpan sebagai JPEG 4:4:4 (warna tidak diperas). Jangan diganti ke JPEG biasa: sambungan lembar tekstur jadi
   kelihatan sebagai garis dan bintik dari dekat. Aset yang ditanam sebelum 25 Des 2026 (stok perang, `genggam-*`) masih memakai cara lama.
 - Banyak aset sekaligus: jalankan beberapa proses bersamaan dengan `INTI=1`, satu kunci per proses (sekitar 1–3 menit per aset).
