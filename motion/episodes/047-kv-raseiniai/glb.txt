@@ -1,0 +1,14 @@
+tank-berat-41 @2048
+meriam-antitank-jerman-38 @1024
+meriam-antiudara-88 @1024
+tank-ringan-berpaku-35 @1024
+truk-jerman-40 @1024
+senapan-tripo @1024
+granat-tongkat-24 @512
+helm-baja-41 @512
+dalam-menara-kv-41 @1024
+gandeng-88 @1024
+ikat-peledak-41 @512
+lubang-tembus-88 @512
+gores-pantul-50 @512
+makam-tanpa-nama-41 @1024

@@ -1,0 +1,11 @@
+{"_": "Tentara stok 047. aw = awak tank (hanya dari belakang), pj = jenderal (dari belakang), j1-j6 = infanteri/kru meriam/zeni. klip: [gerak galeri, mulai, akhir, ekspresi, fps rekaman (bawaan 20)].",
+ "raut": ["neutral", "worried", "takut", "shock", "stern", "tegang"],
+ "klip": {"diam": ["tripo:idle", 0, 5, "stern", 8], "toleh": ["tripo:look_around", 0, 7, "worried", 8], "duduk": ["tripo:sit", 1.9, 6.9, "tegang", 8], "tunduk": ["tripo:scared_01", 0, 3.3, "tegang"], "lambai": ["tripo:wave_goodbye_01", 0, 4, "stern"], "kena": ["tripo:hit_to_side", 0, 1.6, "tegang"],
+  "jalan": ["tripo:walk", 0, 0, "neutral"], "lari": ["tripo:run", 0, 0, "tegang"], "kabur": ["⚔lari-sandang", 0, 0, "worried"], "patroli": ["⚔tripo-patroli", 0, 0, "stern"], "endap": ["⚔mengendap-bidik", 0, 0, "tegang"], "siaga": ["⚔berdiri-siaga", 0, 3, "stern"], "runduk": ["⚔merunduk-siaga", 0, 2.75, "tegang"], "tiarap": ["tripo:press-up", 0, 0, "tegang"], "lompat": ["tripo:jump_down", 0, 0, "tegang"]},
+ "orang": {
+  "aw": {"resep": "awakTank", "klip": ["duduk", "tunduk"]},
+  "pj": {"resep": "jerman44-1", "klip": ["diam", "toleh"]},
+  "j1": {"resep": "jerman44-2", "klip": ["diam", "tunduk", "jalan", "lari", "patroli", "tiarap", "endap", "lompat", "lambai"]},
+  "j2": {"resep": "jerman44-3", "klip": ["diam", "tunduk", "jalan", "lari", "patroli", "tiarap", "toleh"]},
+  "j3": {"resep": "jerman44-5", "klip": ["diam", "tunduk", "jalan", "lari", "kabur", "siaga", "patroli", "runduk", "tiarap"]},
+  "j4": {"resep": "jerman44-7", "klip": ["diam", "tunduk", "jalan", "lari", "kabur", "siaga", "patroli", "endap"]}}}

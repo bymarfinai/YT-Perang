@@ -1,0 +1,2 @@
+nineteen forty one => 1941
+eighty eight => 88
