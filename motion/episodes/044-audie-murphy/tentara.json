@@ -1,0 +1,239 @@
+{
+ "_": "Tentara 044 dari stok (engine/pasukan-perang.js). mu = Murphy, muka tidak direka: selalu dari belakang, siluet, atau tertutup bayangan helm. klip: [gerak galeri, mulai, akhir, ekspresi, fps rekaman (bawaan 20)].",
+ "raut": [
+  "neutral",
+  "worried",
+  "takut",
+  "shock",
+  "stern",
+  "tegang"
+ ],
+ "klip": {
+  "diam": [
+   "tripo:idle",
+   0,
+   5,
+   "stern",
+   8
+  ],
+  "toleh": [
+   "tripo:look_around",
+   0,
+   7,
+   "worried",
+   8
+  ],
+  "lambai": [
+   "tripo:wave_goodbye_01",
+   0,
+   4,
+   "stern"
+  ],
+  "sorak": [
+   "tripo:cheer",
+   0,
+   3.5,
+   "tegang"
+  ],
+  "kena": [
+   "tripo:hit_to_side",
+   0,
+   1.6,
+   "tegang"
+  ],
+  "duduk": [
+   "tripo:sit",
+   1.9,
+   6.9,
+   "neutral",
+   8
+  ],
+  "jalan": [
+   "tripo:walk",
+   0,
+   0,
+   "neutral"
+  ],
+  "pincang": [
+   "⚔pincang-siaga",
+   0,
+   0,
+   "stern"
+  ],
+  "lari": [
+   "⚔lari-siaga",
+   0,
+   0,
+   "tegang"
+  ],
+  "kabur": [
+   "⚔lari-sandang",
+   0,
+   0,
+   "worried"
+  ],
+  "siaga": [
+   "⚔berdiri-siaga",
+   0,
+   3,
+   "stern"
+  ],
+  "runduk": [
+   "⚔merunduk-bidik",
+   0,
+   2.75,
+   "stern"
+  ],
+  "maju": [
+   "⚔mengendap-bidik",
+   0,
+   0,
+   "stern"
+  ],
+  "tembak": [
+   "⚔maju-tembak",
+   0,
+   0,
+   "stern"
+  ],
+  "patroli": [
+   "⚔tripo-patroli",
+   0,
+   0,
+   "stern"
+  ],
+  "jongkok": [
+   "tripo:shoot",
+   2.2,
+   6,
+   "stern"
+  ]
+ },
+ "orang": {
+  "mu": {
+   "resep": "amerika44-2",
+   "ubah": {
+    "topi": "helm",
+    "ransel": false,
+    "lengan": null
+   },
+   "klip": [
+    "diam",
+    "toleh",
+    "lambai",
+    "sorak",
+    "kena",
+    "duduk",
+    "jalan",
+    "pincang",
+    "lari"
+   ]
+  },
+  "a1": {
+   "resep": "amerika44-4",
+   "ubah": {
+    "lengan": null
+   },
+   "klip": [
+    "kabur",
+    "lari",
+    "runduk",
+    "duduk"
+   ]
+  },
+  "a2": {
+   "resep": "amerika44-6",
+   "klip": [
+    "kabur",
+    "lari",
+    "siaga",
+    "duduk"
+   ]
+  },
+  "a3": {
+   "resep": "amerika44-8",
+   "ubah": {
+    "lengan": null
+   },
+   "klip": [
+    "kabur",
+    "lari",
+    "jongkok",
+    "duduk"
+   ]
+  },
+  "a4": {
+   "resep": "amerika44-10",
+   "klip": [
+    "kabur",
+    "lari",
+    "runduk"
+   ]
+  },
+  "a5": {
+   "resep": "amerika44-12",
+   "ubah": {
+    "lengan": null
+   },
+   "klip": [
+    "kabur",
+    "lari",
+    "siaga"
+   ]
+  },
+  "j1": {
+   "resep": "jerman44-2",
+   "klip": [
+    "maju",
+    "patroli",
+    "lari",
+    "tembak"
+   ]
+  },
+  "j2": {
+   "resep": "jerman44-3",
+   "klip": [
+    "maju",
+    "patroli",
+    "lari"
+   ]
+  },
+  "j3": {
+   "resep": "jerman44-5",
+   "klip": [
+    "patroli",
+    "tembak",
+    "jongkok"
+   ]
+  },
+  "j4": {
+   "resep": "jerman44-7",
+   "klip": [
+    "maju",
+    "patroli",
+    "lari"
+   ]
+  },
+  "s1": {
+   "resep": "fotografer",
+   "klip": [
+    "duduk",
+    "toleh"
+   ]
+  },
+  "s2": {
+   "resep": "teknisi",
+   "klip": [
+    "diam",
+    "toleh"
+   ]
+  },
+  "s3": {
+   "resep": "wartawan",
+   "klip": [
+    "diam",
+    "toleh"
+   ]
+  }
+ }
+}

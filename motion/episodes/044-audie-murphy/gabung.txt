@@ -1,0 +1,2 @@
+nineteen forty five => 1945
+two hundred and fifty => 250

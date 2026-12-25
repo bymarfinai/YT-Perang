@@ -1,0 +1,12 @@
+penghancur-tank-menara-terbuka-42 @2048
+senapan-mesin-berat-33 @1024
+tank-sedang-miring-43 @1024
+senapan-tripo @1024
+gagang-telepon-43 @512
+telepon-lapangan-43 @1024
+kamera-film-55 @1024
+helm-baja-41 @1024
+lampu-sorot-lapangan @1024
+kursi-lipat-lapangan @1024
+api-unggun-kamp @1024
+peti-peluru @1024
