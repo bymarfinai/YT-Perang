@@ -1,6 +1,6 @@
 # Senjata infanteri dan amunisi (221 aset)
 
-Status: **belum disetujui user**, jangan dipasang ke episode. Properti visual, bentuk luar saja; tanpa interior.
+Status: **disetujui user sebagai stok 25 Des 2026**, belum dipasang ke episode. Properti visual, bentuk luar saja; tanpa interior.
 
 | Generator | Jumlah | Kelompok |
 |---|---|---|

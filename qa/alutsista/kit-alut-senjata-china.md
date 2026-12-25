@@ -1,6 +1,6 @@
 # Senjata infanteri dan amunisi China (84 aset)
 
-Status: **belum disetujui user**, jangan dipasang ke episode. Properti visual, bentuk luar saja; tanpa interior.
+Status: **disetujui user sebagai stok 25 Des 2026**, belum dipasang ke episode. Properti visual, bentuk luar saja; tanpa interior.
 Kelanjutan `kit-alut-senjata.md` untuk baris `kit-alut-senjata-5` dan `kit-alut-amunisi-3` di `tools/forma/ALUTSISTA.md` §5, dipecah jadi lima kit.
 
 | Generator | Jumlah | Kelompok |

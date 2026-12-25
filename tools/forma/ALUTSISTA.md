@@ -3,7 +3,7 @@
 Permintaan user (24 Des 2026, kata aslinya): "lanjutin untuk semua jenis pesawat, tank, dan seluruh alutsista lainnya … semua jenis / variannya ya sampai varian terbarunya".
 Tambahan yang tetap berlaku: "Untuk kendaraan, benteng rumah dll itu yg berhubungan dengan ruang itu detail dengan interior dan akesorisnya lengkap".
 Tipe nyata jumlahnya ribuan. Daftar di bawah memilih satu wakil untuk tiap bentuk yang memang berbeda, dari generasi pertama sampai yang terbaru.
-Status: **belum disetujui user**. Jangan dipasang ke episode.
+Status: **disetujui user sebagai stok seri (25 Des 2026)**, seluruh 2.123 aset di §4–§6. Pemasangan ke episode tetap menunggu user menyetujui pratinjau adegannya.
 
 ## 1. Berkas
 
@@ -107,7 +107,7 @@ Mobil lapis baja Rolls-Royce 1914, BA-10, BA-64, Sd.Kfz. 222, Sd.Kfz. 234/2, Sd.
 - Modern: Nimitz, Gerald R. Ford, Charles de Gaulle, Queen Elizabeth, Kuznetsov, Liaoning/Shandong, Fujian, Vikrant, Izumo, Trieste LHD, America, Wasp, Mistral, Type 075, Canberra, San Antonio, Makassar (LPD Indonesia), Arleigh Burke IIA, Arleigh Burke III, Ticonderoga, Zumwalt, Type 45, Daring cukup satu, Horizon, FREMM, Sejong, Maya, Type 055, Type 052D, Type 054A, Martadinata (SIGMA 10514), PPA (Brawijaya), Type 26, Constellation, F126, Mogami, Gorshkov, Steregushchiy, Visby, Diponegoro (SIGMA 9113), Bung Tomo, Buyan-M, Karakurt, Independence LCS, Freedom LCS, KCR-60, Klewang, Skjold, kapal patroli lepas pantai, kapal rudal cepat Tarantul, penyapu ranjau Tripartite, LCAC, Zubr, CB90, RHIB, kapal tanker logistik, Virginia, Seawolf, Columbia, Astute, Vanguard, Barracuda, Triomphant, Yasen-M, Borei-A, Belgorod, Type 093, 094, 039C, Scorpène, Type 212, 214/Nagapasa, Soryu, Taigei, Gotland, Dolphin, Collins, pengangkut penyelam SDV.
 - Tanpa awak: Magura V5, Sea Baby, Sea Hunter, Orca XLUUV, REMUS, Sea Glider, drone kapal peledak berbalut kargo, Poseidon.
 
-## 4. Hasil (24 Des 2026): 1.127 aset, belum disetujui user
+## 4. Hasil (24 Des 2026): 1.127 aset, disetujui sebagai stok 25 Des 2026
 
 | Halaman | Kit | Jumlah |
 |---|---|---|
@@ -136,7 +136,7 @@ Mobil lapis baja Rolls-Royce 1914, BA-10, BA-64, Sd.Kfz. 222, Sd.Kfz. 234/2, Sd.
 
 ## 5. Tambahan: alutsista China (permintaan user 24 Des 2026)
 
-**Selesai 24 Des 2026: 292 aset** (jet 12, baling 2, besar 14, drone 25, heli 10, tank 17, roda 14, artileri 15, rudal 51, senjata 49, amunisi 35, laut 48) dan 4 berkas interior `-dalam`. Kelemahan dan sumber per kit: `qa/alutsista/*-china.md`. Belum disetujui user.
+**Selesai 24 Des 2026: 292 aset** (jet 12, baling 2, besar 14, drone 25, heli 10, tank 17, roda 14, artileri 15, rudal 51, senjata 49, amunisi 35, laut 48) dan 4 berkas interior `-dalam`. Kelemahan dan sumber per kit: `qa/alutsista/*-china.md`. Disetujui sebagai stok 25 Des 2026.
 
 Yang sudah ada sebelumnya tidak dibuat ulang: J-10C, J-16, J-20, J-35, J-36, JF-17, Y-20, KJ-500, H-6K, Z-10, Z-19, Z-20, Wing Loong II, CH-4B, DF-5/17/21D/41, HQ-9, HQ-17A, KS-1/HQ-12, PL-15, PGZ-09, PHL-03, PHL-16, WM-80, WS-2, Type 59-II, 96A, 99A, Type 15, ZBD-04A, ZBL-08, ZTL-11, PLZ-05, QBZ-95, QBZ-191, Liaoning/Shandong, Fujian, Type 075, 055, 052D, 054A, 093, 094, 039C.
 Salinan persis tipe Soviet yang sudah ada juga dilewati: J-5, J-6, H-5, HQ-2, Type 54 (TT-33), Type 69 RPG, D-20, M-46, M-30, Osa/Type 021.
@@ -158,7 +158,7 @@ Salinan persis tipe Soviet yang sudah ada juga dilewati: J-5, J-6, H-5, HQ-2, Ty
 
 ## 6. Tambahan: negara lain (permintaan user 24 Des 2026)
 
-**Gelombang 1 selesai 25 Des 2026: 704 aset** (jet 45, baling 60, besar 40, drone 35, heli 30, tank 82, roda 55, artileri 45, rudal 70, senjata 92, amunisi 60, laut 90) dan 1 berkas interior `-dalam` (C-54). Total stok: **2.123 aset**, 33 punya berkas interior. Cek kepala awak seluruh stok: 0 menembus. Sebagian besar ukuran dari ingatan; sumber dan kelemahan per kit: `qa/alutsista/*-negara-lain.md`. Belum disetujui user.
+**Gelombang 1 selesai 25 Des 2026: 704 aset** (jet 45, baling 60, besar 40, drone 35, heli 30, tank 82, roda 55, artileri 45, rudal 70, senjata 92, amunisi 60, laut 90) dan 1 berkas interior `-dalam` (C-54). Total stok: **2.123 aset**, 33 punya berkas interior. Cek kepala awak seluruh stok: 0 menembus. Sebagian besar ukuran dari ingatan; sumber dan kelemahan per kit: `qa/alutsista/*-negara-lain.md`. Disetujui sebagai stok 25 Des 2026.
 
 Tabel ini daftar **calon** (±2.100 butir). Dikerjakan bergelombang; **gelombang 1 = ±700**, dipilih dengan urutan: (1) terkenal dan sering muncul di cerita perang, (2) pernah dipakai atau dilawan Indonesia, (3) bentuknya paling beda dari stok, (4) tipe terbaru. Jatah gelombang 1: jet 45, baling 60, besar 40, drone 35, heli 30, tank 80, roda 55, artileri 45, rudal 70, senjata 90, amunisi 60, laut 90. Yang sudah jadi dilihat dari `acuan` di `stok-alutsista.mjs`; gelombang berikutnya hanya kalau user minta.
 

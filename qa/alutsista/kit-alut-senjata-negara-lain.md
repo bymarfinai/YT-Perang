@@ -1,6 +1,6 @@
 # Senjata infanteri dan amunisi negara lain, gelombang 1 (152 aset)
 
-Status: **belum disetujui user**, jangan dipasang ke episode. Properti visual untuk animasi: bentuk luar dan bagian yang bergerak saja.
+Status: **disetujui user sebagai stok 25 Des 2026**, belum dipasang ke episode. Properti visual untuk animasi: bentuk luar dan bagian yang bergerak saja.
 Baris `kit-alut-senjata-10` (92 senjata) dan `kit-alut-amunisi-10` (60 amunisi) di `tools/forma/ALUTSISTA.md` §6, dipecah jadi sembilan kit.
 
 | Generator | Jumlah | Kelompok |

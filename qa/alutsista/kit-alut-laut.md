@@ -1,6 +1,6 @@
 # Kit kapal: catatan QA
 
-180 berkas: 171 kapal dan wahana laut + 9 ruang dalam. Belum dilihat/disetujui user.
+180 berkas: 171 kapal dan wahana laut + 9 ruang dalam. Disetujui user sebagai stok 25 Des 2026.
 
 Generator: `tools/forma/kit-alut-laut.mjs` (alat, tanpa aset); `-2` 15, `-3` 29, `-4` 19, `-5` 17, `-6` 53, `-7` 9, `-8` 19, `-9` 19 aset (`-7` = ruang dalam).
 Berkas terberat 407 KB. Semua lolos kompilasi strict.

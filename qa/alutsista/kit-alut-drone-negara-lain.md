@@ -1,6 +1,6 @@
 # Drone negara lain, gelombang 1 (35 aset)
 
-Generator: `tools/forma/kit-alut-drone-10.mjs`, `-11`, `-12` (alat bersama `kit-alut-drone-10-alat.mjs`, tanpa aset). Belum disetujui user.
+Generator: `tools/forma/kit-alut-drone-10.mjs`, `-11`, `-12` (alat bersama `kit-alut-drone-10-alat.mjs`, tanpa aset). Disetujui user sebagai stok 25 Des 2026.
 
 "Sumber ukuran" berisi alamat berarti angkanya dicocokkan lewat ringkasan hasil pencarian, halamannya tidak dibuka satu per satu. "Ingatan" berarti belum dicocokkan dengan sumber mana pun. Selisih dihitung terhadap `ukuran` di DATA, jadi kalau acuannya dari ingatan, selisih kecil tidak membuktikan ukurannya benar.
 

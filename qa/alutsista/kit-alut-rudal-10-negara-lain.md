@@ -1,6 +1,6 @@
 # QA kit-alut-rudal-10 sampai -15: rudal, pertahanan udara, radar, dan roket negara lain (gelombang 1)
 
-Generator: tools/forma/kit-alut-rudal-10.mjs … -15.mjs. 70 aset. Belum disetujui user.
+Generator: tools/forma/kit-alut-rudal-10.mjs … -15.mjs. 70 aset. Disetujui user sebagai stok 25 Des 2026.
 
 Ukuran L × P × T meter dari hasil render. "Perkiraan" di acuan = tidak ada angka resmi yang saya pegang; angka acuannya disamakan dengan hasil rancangan, jadi selisih kecil di baris itu bukan bukti ketepatan.
 

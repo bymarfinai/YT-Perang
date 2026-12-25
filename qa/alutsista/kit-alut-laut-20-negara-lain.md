@@ -1,6 +1,6 @@
 # Kit alutsista laut, negara lain gelombang 1 (kit-alut-laut-20 … -26)
 
-90 berkas: 88 kapal/wahana dan 2 ruang dalam. Alat bersama: `tools/forma/kit-alut-laut-alat.mjs` (tidak membuat aset). Belum dilihat atau disetujui user.
+90 berkas: 88 kapal/wahana dan 2 ruang dalam. Alat bersama: `tools/forma/kit-alut-laut-alat.mjs` (tidak membuat aset). Disetujui user sebagai stok 25 Des 2026.
 
 ## Diperiksa
 - Kompilasi ketat lolos semua. Setiap benda dilihat dari depan-serong dan belakang-serong; ke-90 dipotret juga dengan part di ujung geraknya, tetapi hanya 18 di antaranya dalam ukuran cukup besar (380 piksel), sisanya hanya 120 piksel.

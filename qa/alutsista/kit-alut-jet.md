@@ -1,7 +1,7 @@
 # Jet tempur dan serang (80 aset)
 
 Generator: `tools/forma/kit-alut-jet.mjs` (mesin keluarga + generasi 1–2), `kit-alut-jet-2.mjs` (generasi 3–4), `kit-alut-jet-3.mjs` (4,5 sampai terbaru).
-Belum disetujui user.
+Disetujui user sebagai stok 25 Des 2026.
 
 - L = bentang sayap, P = panjang, T = tinggi. Panjang acuan umumnya sudah termasuk pipa pitot.
 - Semua: kanopi bisa dibuka, kokpit berisi, kemudi dan ekor bergerak, kaki roda dan muatan part terpisah berstatus `lepas` (bisa disembunyikan atau diluncurkan per butir).

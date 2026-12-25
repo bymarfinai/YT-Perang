@@ -1,6 +1,6 @@
 # Kit helikopter: catatan QA
 
-49 helikopter baru + 5 berkas isi ruang. Belum dilihat/disetujui user. UH-1 tidak dibuat lagi (sudah ada: `heli-angkut-68`).
+49 helikopter baru + 5 berkas isi ruang. Disetujui user sebagai stok 25 Des 2026. UH-1 tidak dibuat lagi (sudah ada: `heli-angkut-68`).
 
 Generator: `tools/forma/kit-alut-heli-alat.mjs` (alat, tanpa aset), `kit-alut-heli.mjs`, `kit-alut-heli-2.mjs` … `-6.mjs` (luar), `kit-alut-heli-7.mjs` (`-dalam`).
 

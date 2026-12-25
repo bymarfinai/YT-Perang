@@ -1,6 +1,6 @@
 # QA kit-alut-rudal: roket, rudal, radar, pertahanan udara
 
-Generator: tools/forma/kit-alut-rudal.mjs dan -2 s.d. -5. Belum disetujui user.
+Generator: tools/forma/kit-alut-rudal.mjs dan -2 s.d. -5. Disetujui user sebagai stok 25 Des 2026.
 
 Ukuran L × P × T meter, diukur dari hasil render. Lebar truk +8…15% karena spion dan kaki dongkrak ikut terukur; badan truknya sesuai acuan. Peluncur dimodelkan rebah (posisi jalan); part peluncur (x negatif) menegakkan, part rudal bergeser pz searah tabung.
 

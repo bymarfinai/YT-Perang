@@ -1,7 +1,7 @@
 # Tank dan kendaraan rantai (136 aset luar + 5 interior)
 
 Generator: `tools/forma/kit-alut-tank.mjs` (PD I, antarperang, PD II), `-2` (PD II lanjutan), `-3` (Perang Dingin), `-4` (modern), `-5` (pengangkut, tempur infanteri, teknik), `-6` (interior), pustaka bersama `kit-alut-tank-alat.mjs`.
-Belum disetujui user.
+Disetujui user sebagai stok 25 Des 2026.
 
 - L = lebar, P = panjang dengan laras, T = tinggi **tanpa** antena, senapan atap, stasiun senjata, dan teropong putar. Banyak T acuan justru menghitungnya; itu sebab selisih T yang besar (lihat Catatan).
 - Rantai: `kaki()` milik kit ini memakai lintasan bersama dan nama simpul yang sama dengan `rantai()`, jadi berjalan di medan. Satu benda hanya punya satu pasang rantai hidup; rantai gandengan `kendaraan-salju-gandeng-80` diam.

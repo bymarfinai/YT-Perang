@@ -1,6 +1,6 @@
 # QA kit-alut-rudal-6, -7, -8: rudal, pertahanan udara, radar, dan roket China
 
-Generator: tools/forma/kit-alut-rudal-6.mjs (balistik, jelajah/pantai, alat bersama), -7 (rudal antiudara), -8 (meriam antiudara, laser, radar, roket). Belum disetujui user.
+Generator: tools/forma/kit-alut-rudal-6.mjs (balistik, jelajah/pantai, alat bersama), -7 (rudal antiudara), -8 (meriam antiudara, laser, radar, roket). Disetujui user sebagai stok 25 Des 2026.
 
 Ukuran L × P × T meter dari hasil render. Lebar truk +9…13% karena spion dan kaki dongkrak ikut terukur. Peluncur dimodelkan rebah (posisi jalan). "Perkiraan" di acuan = tidak ada angka resmi, jadi selisih kecil di baris itu hanya berarti cocok dengan rancangan sendiri, bukan bukti ketepatan.
 
