@@ -1,0 +1,7 @@
+kapal-selam-pemburu-44
+kapal-selam-jauh-45
+torpedo-selam-46 @1024
+pos-dengar-selam-43 @1024
+panel-baterai-selam-43 @1024
+ruang-kapal-selam-kendali-41
+ruang-kapal-selam-torpedo-41

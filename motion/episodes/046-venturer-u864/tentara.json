@@ -1,0 +1,18 @@
+{
+ "_": "Awak 046 dari stok; pakaian diubah lewat ubah (tampilan stok aslinya tidak diubah). Launders hanya dari belakang. klip: [gerak galeri, mulai, akhir, ekspresi, fps rekaman (bawaan 20)].",
+ "raut": ["neutral", "worried", "takut", "shock", "stern", "tegang"],
+ "klip": {
+  "diam": ["tripo:idle", 0, 5, "tegang", 8],
+  "duduk": ["tripo:sit", 1.9, 6.9, "tegang", 8],
+  "toleh": ["tripo:look_around", 0, 7, "worried", 8],
+  "takut": ["tripo:scared_01", 0, 3.3, "shock"]
+ },
+ "orang": {
+  "c1": {"resep": "laksamana", "klip": ["diam"]},
+  "a1": {"resep": "pelautAsing-2", "ubah": {"topi": null, "headset": "#26282b", "baju": "#d8d2c2", "kaos": "#d8d2c2", "kerah": null, "simpul": null, "lengan": "gulung"}, "klip": ["duduk"]},
+  "t1": {"resep": "pelautAsing", "ubah": {"baju": "#5f7a92", "kaos": "#5f7a92", "kerah": null, "simpul": null, "lengan": "gulung"}, "klip": ["diam", "toleh"]},
+  "t2": {"resep": "pelautAsing-3", "ubah": {"baju": "#d8d2c2", "kaos": "#d8d2c2", "kerah": null, "simpul": null, "lengan": "gulung"}, "klip": ["diam", "toleh", "duduk"]},
+  "g1": {"resep": "pelautAsing-4", "ubah": {"topi": null, "headset": "#33363b", "baju": "#6a6f5c", "kaos": "#6a6f5c", "celana": "#3f4438", "warnaPola": null, "pola": null, "lengan": "gulung"}, "klip": ["duduk"]},
+  "g2": {"resep": "pelautAsing", "ubah": {"topi": null, "rambut": "#4a3524", "baju": "#4c5148", "kaos": "#4c5148", "celana": "#33382f", "kerah": null, "simpul": null}, "klip": ["takut", "toleh", "diam"]}
+ }
+}
