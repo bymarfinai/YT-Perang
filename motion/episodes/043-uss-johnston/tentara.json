@@ -1,0 +1,17 @@
+{
+ "_": "Awak kapal 043 dari stok, seragam kerja biru + rompi pelampung abu lewat ubah (tampilan stok aslinya tidak diubah). klip: [gerak galeri, mulai, akhir, ekspresi, fps rekaman (bawaan 20)].",
+ "raut": ["neutral", "worried", "takut", "shock", "stern", "tegang"],
+ "klip": {
+  "lari": ["tripo:run", 0, 0, "tegang"],
+  "tunduk": ["tripo:scared_01", 0, 3.3, "shock"],
+  "tarik": ["tripo:lift_heavy", 0, 4.5, "tegang"],
+  "diam": ["tripo:idle", 0, 5, "worried", 8],
+  "toleh": ["tripo:look_around", 0, 7, "worried", 8]
+ },
+ "orang": {
+  "k1": {"resep": "perwira", "ubah": {"warnaTopi": "#cbbb90", "pitaTopi": "#2a251e", "baju": "#c4b486", "celana": "#bcac7f", "kaos": "#cdbf96", "dasi": null, "kumis": null, "kepala": {"tinggi": 0.95}, "gaya": "pinggir"}, "klip": ["diam"]},
+  "p1": {"resep": "pelautAsing", "ubah": {"baju": "#6d8aa6", "kaos": "#6d8aa6", "celana": "#2b3850", "kerah": null, "simpul": null, "lengan": "gulung", "topi": "helm", "warnaHelm": "#5c6a74", "rompi": "#7c848a", "atasan": "rompi"}, "klip": ["lari", "tunduk", "diam", "tarik"]},
+  "p2": {"resep": "pelautAsing-2", "ubah": {"baju": "#6684a2", "kaos": "#6684a2", "celana": "#2b3850", "kerah": null, "simpul": null, "lengan": "gulung", "topi": "helm", "warnaHelm": "#5c6a74", "rompi": "#747c82", "atasan": "rompi"}, "klip": ["toleh", "tunduk", "diam", "tarik"]},
+  "p3": {"resep": "pelautAsing-4", "ubah": {"baju": "#7390ab", "kaos": "#7390ab", "celana": "#33415a", "warnaPola": null, "pola": null, "lengan": "gulung", "topi": "pelaut", "warnaTopi": "#f2efe6"}, "klip": ["toleh", "lari", "diam", "tunduk"]}
+ }
+}

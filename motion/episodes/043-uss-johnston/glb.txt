@@ -1,0 +1,11 @@
+kapal-tempur-raksasa-41 @1024
+kapal-tempur-pagoda-36 @1024
+tempur-dua-cerobong-44 @1024
+penjelajah-haluan-lepas-44
+kapal-perusak-42
+kapal-perusak-luka-44
+kapal-induk-pengawal-43 @1024
+menara-raksasa-utuh-41 @1024
+pemburu-gembung-terbang-41 @1024
+torpedo-perut-terbang-43 @1024
+torpedo-uap-jerman-34
