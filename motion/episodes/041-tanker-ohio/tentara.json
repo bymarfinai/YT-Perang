@@ -1,19 +1,61 @@
 {
-  "_": "Awak kapal 041 dari stok (engine/orang-tambahan.js, engine/pasukan-perang.js). klip: [gerak galeri, mulai, akhir, ekspresi, fps rekaman (bawaan 20)].",
-  "raut": ["neutral", "worried", "takut", "shock", "stern", "tegang"],
-  "klip": {
-    "lari": ["tripo:run", 0, 0, "tegang"],
-    "tunduk": ["tripo:scared_01", 0, 3.3, "shock"],
-    "tarik": ["tripo:lift_heavy", 0, 4.5, "tegang"],
-    "diam": ["tripo:idle", 0, 5, "worried", 8],
-    "toleh": ["tripo:look_around", 0, 7, "worried", 8],
-    "sorak": ["tripo:cheer", 0, 3.5, "neutral"],
-    "lambai": ["tripo:wave_goodbye_01", 0, 4, "neutral"]
+ "_": "Awak kapal 041 dari stok (engine/orang-tambahan.js, engine/pasukan-perang.js). klip: [gerak galeri, mulai, akhir, ekspresi, fps rekaman (bawaan 20)].",
+ "raut": ["neutral", "worried", "takut", "shock", "stern", "tegang"],
+ "klip": {
+  "lari": ["tripo:run", 0, 0, "tegang"],
+  "tunduk": ["tripo:scared_01", 0, 3.3, "shock"],
+  "tarik": ["tripo:lift_heavy", 0, 4.5, "tegang"],
+  "diam": ["tripo:idle", 0, 5, "worried", 8],
+  "toleh": ["tripo:look_around", 0, 7, "worried", 8],
+  "sorak": ["tripo:cheer", 0, 3.5, "neutral"],
+  "lambai": ["tripo:wave_goodbye_01", 0, 4, "neutral"],
+  "telepon": ["tripo:make_a_call_01", 0, 6, "stern"],
+  "kipas": ["tripo:clap", 0, 3, "neutral"]
+ },
+ "orang": {
+  "p1": {
+   "resep": "pelautAsing",
+   "klip": ["tunduk", "tarik", "sorak", "diam"]
   },
-  "orang": {
-    "p1": {"resep": "pelautAsing", "klip": ["tunduk", "tarik", "sorak"]},
-    "p2": {"resep": "pelautAsing-2", "klip": ["lari", "tarik", "diam"]},
-    "p3": {"resep": "pelautAsing-3", "klip": ["tarik", "toleh", "lambai"]},
-    "m1": {"resep": "inggris16-3", "klip": ["toleh", "tunduk", "lari"]}
+  "p2": {
+   "resep": "pelautAsing-2",
+   "klip": ["lari", "tarik", "diam"]
+  },
+  "p3": {
+   "resep": "pelautAsing-3",
+   "klip": ["tarik", "toleh", "lambai", "diam"]
+  },
+  "m1": {
+   "resep": "inggris16-3",
+   "klip": ["toleh", "tunduk", "lari"]
+  },
+  "c1": {
+   "resep": "laksamana",
+   "klip": ["diam"]
+  },
+  "w1": {
+   "resep": "nelayan",
+   "klip": ["sorak", "lambai"]
+  },
+  "w2": {
+   "resep": "buruh",
+   "klip": ["lambai", "kipas"]
+  },
+  "w3": {
+   "resep": "nona",
+   "klip": ["lambai", "sorak"]
+  },
+  "w4": {
+   "resep": "anak",
+   "klip": ["sorak"]
+  },
+  "w5": {
+   "resep": "nenek",
+   "klip": ["kipas", "lambai"]
+  },
+  "w6": {
+   "resep": "bapak",
+   "klip": ["sorak", "kipas"]
   }
+ }
 }

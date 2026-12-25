@@ -1,6 +1,6 @@
 // 041 — waktu lewat kt(), jadi ikut bergeser saat VO asli masuk. B[] = batas adegan (urutan papan-claude.md).
 export default kt => {
- const B=[0, kt('=under')-.2, kt('=somebody')-.2, kt('=weve')-.2, kt('=its')-.2, kt('=shes')-.2, kt('=first')-.25, kt('=deck',1)-.35, kt('=then')-.25, kt('=bombs')-.2, kt('=now')-.2, kt('=destroyer')-.35, kt('=bomb')-.35, kt('=so')-.25, kt('=whole',1)-.35, kt('=pump')-.4, kt('=settles')-.4, kt('=shed')-.25];
+ const B=[0, kt('=under')-.2, kt('=somebody')-.2, kt('=weve')-.2, kt('=its')-.2, kt('=shes')-.2, kt('=first')-.25, kt('=catches')-.12, kt('=then')-.25, kt('=bombs')-.2, kt('=now')-.2, kt('=destroyer')-.35, kt('=bomb')-.35, kt('=so')-.25, kt('=whole',1)-.35, kt('=pump')-.4, kt('=settles')-.4, kt('=shed')-.25];
  const END=kt('=first',1)+3.4;
  // tiap ledakan berlapis: nada rendah + letupan nada tengah (terdengar di speaker HP) + gema
  const ledak=(t,v)=>[['boom',t,Math.min(1.25,v*1.35)],['flak',t+.008,v*1.1,(t*7%1-.5)*.7],['bigGun',t+.03,v*.5],['rumble',t+.12,2.4,v*.7]];
