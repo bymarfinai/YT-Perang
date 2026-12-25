@@ -1,5 +1,5 @@
 # 047 — cek teknis (25 Des 2026)
-- Aset: `cek-kedip` 0,00% untuk enam aset; `cek-melar` 0,0% untuk `gores-pantul-50`, `lubang-tembus-88`, `makam-tanpa-nama-41`.
+- Aset: `cek-kedip` 0,00% untuk enam aset; `cek-melar` 0,0% untuk enam aset.
 - 24 adegan, ±70 detik, 242 efek suara. Sapuan tiap 1,2 detik (`potret.jpg`, 58 frame): nol galat halaman; dua frame gelap = pergantian adegan. Diuji sebagai halaman ukuran HP.
 - Kit `tentara.js` yang diubah saat 041 dibandingkan di episode 039: sembilan titik waktu, gambar identik.
 - SFX belum didengarkan manusia; `cek-campur.py` menunggu VO.
