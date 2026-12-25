@@ -1,6 +1,6 @@
 # Interior dan adegan BONGKAR alutsista
 
-Status 25 Des 2026: **sistem + 5 contoh, belum dinilai user.** Tidak ada `.glb`, `.forma`, atau kit lama yang diubah: isi dan pembongkaran menempel dari luar.
+Status 25 Des 2026: **gaya 5 contoh disetujui user; diteruskan ke semua aset yang punya ruang, mulai dari tank.** Tidak ada `.glb`, `.forma`, atau kit lama yang diubah: isi dan pembongkaran menempel dari luar.
 
 ## Cara kerja
 
