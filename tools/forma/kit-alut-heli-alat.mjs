@@ -650,9 +650,10 @@ export function landai({ y0, z0, y1, z1, zA, w, yb, turun = .55, daun = true, t 
       const lam = K.lam;
       K.add('r_ramp_kulit', `_badank | intersect(${bawah(m)}) | cut(${lam.loft(-t, y0 - .4, y1 + .4)})`, bahan);
       const n = Math.hypot(y1 - y0, z1 - z0), T = (u, d) => [y0 + (y1 - y0) * u - ((z1 - z0) / n) * d, z0 + (z1 - z0) * u + ((y1 - y0) / n) * d];
-      K.add('r_ramp_pelat', prismaX([T(.012, 0), T(.985, 0), T(.985, -.07), T(.012, -.07)].reverse(), -w + .05, w - .05), K.D);
+      // pelat & pijakan dipotong mengikuti kulit: perut yang membulat lebih sempit daripada pintunya
+      K.add('r_ramp_pelat', `${prismaX([T(.012, 0), T(.985, 0), T(.985, -.07), T(.012, -.07)].reverse(), -w + .05, w - .05)} | intersect(${lam.loft(-.02)})`, K.D);
       const ux = (Math.atan2(z1 - z0, y1 - y0) * 180) / Math.PI;
-      K.ulang('r_ramp_pijak', kotak(2 * w - .25, .05, .022, 0, 0, 0, 0, [ux, 0, 0]), deret(.1, .92, Math.max(4, Math.round(n / .35))).map(u => [0, ...T(u, .008)]), ALU);
+      K.add('r_ramp_pijak', gab(deret(.1, .92, Math.max(4, Math.round(n / .35))).map(u => { const [y, z] = T(u, .008), b = 2 * Math.min(w - .125, (lam.xs(y, z - .012) ?? 0) - .07); return b > .2 ? kotak(b, .05, .022, 0, y, z, 0, [ux, 0, 0]) : null; }).filter(Boolean)), ALU);
       K.ulang('r_ramp_engsel', silinder(.04, .16, 0, 0, 0, 'x', 10), [-.75, -.25, .25, .75].map(u => [u * w, y0, z0 - .03]), BESI);
       K.porosnya('ramp', [0, y0, z0], ['x', -turun, 0]);
       if (daun) {
