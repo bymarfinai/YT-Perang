@@ -87,7 +87,7 @@ aset('panser-intai-hongaria-70', { nama: 'Panser intai bermenara Hongaria 1970',
   tong(K, C, C2, { y: .1, z: zR, prof: [[.68, 0], [.69, .05], [.52, .38], [.46, .46]], seg: 26, senjata: [{ y: -.46, z: .24, maju: .08, ruas: [[.06, 0], [.06, .3], [.035, .34], [.024, 1.0], [.036, 1.02], [.036, 1.14]], kal: .016, mantel: { w: .4, h: .28, d: .22 }, koaks: [-.14, 0], naik: .5 }], palka: [0, .16, .46] });
 });
 // Ciri: seperti perahu rendah tanpa menara, empat roda besar dan roda perut kecil di antaranya, kabin rendah di tengah dengan jendela bertudung, geladak belakang panjang dua corong air.
-aset('kendaraan-intai-hongaria-64', { nama: 'Kendaraan intai amfibi tanpa menara Hongaria 1964', kelompok: INTAI, acuan: 'FUG (D-442)', tahun: 1964, ukuran: [2.5, 5.79, 1.91] }, K => {
+aset('kendaraan-intai-hongaria-64', { nama: 'Kendaraan intai amfibi tanpa menara Hongaria 1964', kelompok: INTAI, acuan: 'FUG (D-442) (tinggi badan)', tahun: 1964, ukuran: [2.5, 5.79, 1.91] }, K => {
   const [C, C2] = HUN, ys = [-1.72, 1.6], zR = 1.88;
   const H = laps(K, C, C2, {
     sisi: [[-1.95, .46], [-2.72, 1.0], [-2.84, 1.16], [-1.35, 1.42], [-1.0, 1.8], [-.85, zR], [.6, zR], [.85, 1.46], [2.6, 1.36], [2.88, 1.12], [2.5, .5]], tampang: [[.58, .46], [.84, .84], [1.12, 1.06], [1.16, 1.2], [.72, zR + .003]], denah: [[.62, -2.84], [1.16, -1.8], [1.16, 2.3], [.94, 2.88]],
@@ -108,7 +108,7 @@ aset('panser-angkut-rumania-71', { nama: 'Panser angkut roda delapan Rumania 197
   tong(K, C, C2, { y: -.5, z: zR, prof: [[.72, 0], [.73, .06], [.5, .5], [.42, .6]], seg: 26, senjata: [{ y: -.42, z: .34, maju: .1, ruas: [[.07, 0], [.07, .3], [.045, .34], [.04, .75], [.026, .77], [.022, 1.5], [.036, 1.52], [.036, 1.66]], kal: .016, mantel: { w: .44, h: .42, d: .3 }, koaks: [-.14, 0], naik: 1.48 }], lain: (x, y, z) => { K.add('r_menara_bidik_sisi', `${silinder(.06, .5, x - .56, y - .2, z + .36, 'y', 14)} | add(${kotak(.14, .2, .16, x - .52, y - .02, z + .32, .02)})`, C2); K.add('r_menara_bidik_kaca', silinder(.045, .02, x - .56, y - .455, z + .36, 'y', 14), KACA); } });
 });
 // Ciri: kotak lapis baja tanpa menara di atas sasis truk 4×4, muka tegak tinggi dengan dua kaca besar dan penutup, sisi miring dengan empat lubang tembak, palka-palka di atap.
-aset('panser-angkut-mesir-86', { nama: 'Panser angkut roda empat Mesir 1986', kelompok: DINGIN, acuan: 'Fahd', tahun: 1986, ukuran: [2.45, 6.0, 2.25] }, K => {
+aset('panser-angkut-mesir-86', { nama: 'Panser angkut roda empat Mesir 1986', kelompok: DINGIN, acuan: 'Fahd (tinggi badan)', tahun: 1986, ukuran: [2.45, 6.0, 2.25] }, K => {
   const [C, C2] = GUR, ys = [-1.72, 1.45], zR = 2.22;
   const H = laps(K, C, C2, {
     sisi: [[-2.75, .74], [-2.98, 1.02], [-2.94, 1.34], [-2.6, 1.5], [-2.28, 2.1], [-2.1, zR], [2.3, zR], [3.0, 1.7], [3.0, .9], [2.8, .74]], tampang: [[.76, .74], [.98, .9], [1.14, 1.42], [.92, zR + .003]], denah: [[.94, -2.98], [1.14, -2.4], [1.14, 2.8], [1.08, 3.0]],
@@ -136,7 +136,7 @@ aset('panser-komando-jepang-82', { nama: 'Panser komando roda enam Jepang 1982',
   const H = laps(K, C, C2, {
     sisi: [[-2.45, .54], [-2.84, .95], [-2.8, 1.2], [-2.2, 1.44], [-1.95, 1.94], [-1.75, zR], [.55, zR], [.72, zB], [2.6, zB], [2.86, 2.2], [2.86, 1.0], [2.6, .58]], tampang: [[.74, .54], [.98, .84], [1.2, 1.14], [1.24, 1.3], [1.12, 2.0], [1.04, zB + .003]], denah: [[.84, -2.84], [1.24, -2.1], [1.24, 2.86]],
     loreng: loreng(-2.8, 2.8, 2.5, ['#6a4f36']), arch: ys.map(y => [y, .62, .78]), roda: rodaM(1.07, ys, .56, .33), kacaDepan: [[-.5, .56, 1.72, .28, -2.06], [.5, .56, 1.72, .28, -2.06]], kacaSisi: [[-1.5, .4, 1.74, .22]], lampu: [.84, -2.66, 1.3, .1, .03, true], ekor: [1.0, 1.4], kait: [.5, -2.66, .82, 2.76, .84], pintu: [[-.92, -.28, 1.26, 1.98, { sisi: -1 }], [.9, 1.6, 1.3, 2.24]], intip: [[.2, 1.8, .2]], palka: [['palkas', [-.5, -1.3, zR], { p: .5, a: .5, per: true }], ['palkaa', [-.45, 1.5, zB], { p: .6, a: .7, arah: 'kiri' }]],
-    kisi: [[-.62, .1, .7, .8, 8], [.62, .1, .7, .8, 8]], antena: [[-.9, 2.5, zB - .02, 2], [.9, 2.5, zB - .02, 2]], spion: [1.16, -2.0, 1.72], alat: [1, .0, 1.5], peti: [[1.2, 2.2, 1.6, .16, .7, .36]],
+    kisi: [[-.62, .1, .7, .8, 8], [.62, .1, .7, .8, 8]], antena: [[-.9, 2.5, zB - .02, 2], [.9, 2.5, zB - .02, 2]], spion: [1.16, -2.0, 1.72], alat: [1, .0, 1.5], peti: [[1.16, 2.2, 1.6, .14, .7, .36]],
   });
   H.belakang('pintub', [-.5, .5], [.84, 2.1], C2, { engsel: 'kanan' }); DUA.forEach(([s, sd]) => asap(K, `asap_${sd}`, s * .98, -1.5, zR - .06, s, { jumlah: 3, arah: 25 }));
   K.add('mg_cincin', `${bubut([[.26, 0], [.34, 0], [.34, .06], [.26, .06], [.26, 0]], 24)} | move(.5,-1.2,${zR})`, HITAM); K.add('mg_tiang', silinder(.03, .24, .5, -1.5, zR + .12, 'z', 10), BESI); K.add('mg', `${kotak(.09, .56, .13, .5, -1.4, zR + .28, .012)} | add(${silinder(.02, .8, .5, -2.02, zR + .29, 'y', 10)})`, SENJATA); tutup(K, 'palkag', [.5, -1.2, zR + .06], { bundar: true, p: .56, a: .3, cat: C2 });
