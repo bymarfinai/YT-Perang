@@ -35,6 +35,7 @@ Kedua jalur memakai sumber yang sama:
 - **Cek berkedip** (dua warna menempel di bidang yang sama): `node tools/forma/cek-kedip.mjs <kunci…>`, dijalankan sesudah kompilasi dan **sebelum** tanam tekstur. Di atas 0,5% wajib dibetulkan di generatornya.
 - **Stok alutsista**: 2.156 berkas (kendaraan, pesawat, kapal, drone, senjata, amunisi, dan interior), **semua bertekstur kelas A (25 Des 2026)**, ada di `main` (`.glb` + `.forma`, atas izin user walau repo publik). Hasil cek dan daftar kelompok: `qa/alutsista/CEK-24DES.md`. Bentuknya sudah disetujui user. Versi bertekstur masuk `main` 25 Des 2026 atas permintaan user, tapi tampilan bertekstur ini belum disetujui user.
   - **Belum bertekstur:** 1.589 berkas (1.483 alutsista gelombang 2 dan 106 komponen `isi-*`).
+    Daftar, alat massal, dan jebakannya: `tools/forma/massal/README.md`.
   - **Cacat bentuk senjata dan aset berkedip sudah dibetulkan (25 Des 2026)**: 9 senjata/amunisi, dan 88 aset yang wajib (sekarang 0).
   - Perubahan generatornya di `tools/forma/perbaikan-alutsista-25des.patch`, **belum dipasang**. Pasang (`git apply`) sebelum membangun ulang kit alutsista, kalau tidak cacat lama dan warna berkedipnya kembali.
 - Khusus satu episode motion, tekstur aset bisa dikecilkan tanpa mengubah aslinya: tulis `kunci @1024` di `glb.txt`.
