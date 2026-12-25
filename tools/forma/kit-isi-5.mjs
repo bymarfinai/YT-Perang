@@ -1,0 +1,12 @@
+// Pustaka komponen dalam, bagian 5: isi truk peluncur, radar, dan bunker (tahap rudal). Kontrak & warna: lihat kit-isi.mjs. Bentuk umum saja, bukan gambar teknis.
+import { P, deret, kotak, silinder, bola, pipa, bubutX, KROM, HITAM } from './alat-perang.mjs';
+import { isi, ISI as SEMUA, BLOK, BLOK2, ALU, BAJA, GELAP, TEMBAGA, MERAH2 } from './kit-isi.mjs';
+export const ISI = {}; const daftar = (k, d, fn) => { isi(k, d, fn); ISI[k] = SEMUA[k]; };
+daftar('genset', { nama: 'Pembangkit listrik kecil', ulur: null }, K => { // memanjang di sumbu x 1,3 m × dalam 0,62 × tinggi 0,86: radiator, mesin kecil, dinamo, kotak saklar di atas satu rangka luncur
+  K.ulang('luncur', kotak(1.3, .07, .08, 0, 0, .04, .01), [[0, -.24, 0], [0, .24, 0]], GELAP); K.ulang('palang', kotak(.07, .5, .05, 0, 0, .07, .008), [[-.52, 0, 0], [.02, 0, 0], [.5, 0, 0]], GELAP);
+  K.add('blok', kotak(.46, .3, .34, -.18, 0, .28, .02), BLOK); K.add('kepala', kotak(.44, .2, .1, -.18, 0, .5, .02), BLOK2); K.add('karter', kotak(.38, .24, .08, -.18, 0, .12, .02), GELAP);
+  K.ulang('tutupkatup', silinder(.05, .035, 0, 0, .565, 'z', 14), deret(-.33, -.03, 3).map(x => [x, 0, 0]), ALU); K.add('buang', pipa([[-.34, .13, .46], [-.34, .2, .46], [-.1, .22, .47], [.0, .22, .6], [.0, .22, .8]], .026), TEMBAGA); K.ulang('cabang', silinder(.02, .1, 0, .15, .46, 'y', 10), [[-.2, 0, 0], [-.06, 0, 0]], TEMBAGA);
+  K.add('radiator', kotak(.08, .5, .56, -.58, 0, .38, .012), GELAP); K.ulang('sirip', kotak(.012, .44, .02, -.626, 0, 0, .002), deret(.16, .6, 9).map(z => [0, 0, z]), ALU); K.add('kipas', `${silinder(.19, .03, -.51, 0, .36, 'x', 24)}`, HITAM); K.add('puli', silinder(.05, .06, -.45, 0, .36, 'x', 14), KROM);
+  K.add('dinamo', bubutX([[0, .05], [.13, .05], [.17, .09], [.17, .42], [.13, .47], [0, .47]], 1, 0, 0, .29, 28), MERAH2); K.ulang('dinamosirip', bubutX([[.168, -.008], [.182, -.008], [.182, .008], [.168, .008], [.168, -.008]], 1, 0, 0, .29, 28), deret(.13, .38, 6).map(x => [x, 0, 0]), GELAP);
+  K.add('saklar', kotak(.24, .3, .24, .3, 0, .6, .015), BLOK2); K.add('muka', kotak(.2, .012, .19, .3, -.155, .6, .004), HITAM); K.ulang('jarum', silinder(.034, .016, 0, -.165, .645, 'y', 14), [[.25, 0, 0], [.35, 0, 0]], ALU); K.ulang('kenop', silinder(.012, .02, 0, -.168, .55, 'y', 8), [[.24, 0, 0], [.3, 0, 0], [.36, 0, 0]], KROM);
+  K.add('kabel', pipa([[.4, .1, .5], [.52, .16, .44], [.56, .16, .2], [.5, .16, .1]], .018), HITAM); K.add('saringan', silinder(.07, .16, -.3, -.2, .5, 'x', 16), BAJA); K.add('tutup', bola(.03, .03, .03, -.02, 0, .6), KROM); });

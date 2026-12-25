@@ -1,0 +1,12 @@
+{
+ "dasar": "peluncur",
+ "pejal": ["^(r_alas_pondok)(_b?\\d+)*$"],
+ "isi": [
+  {"k":"meja-peta","id":"mejaruang","p":[[-0.6,0.959,-0.6,1.571]],"s":0.8},
+  {"k":"kursi-bulat","id":"kursiruang","p":[[-0.154,0.959,-0.6,-1.571]],"s":0.734}
+ ],
+ "belah": {"x":-0.32},
+ "item": [
+  {"id":"alas","pakai":"alasputar","urai":[0,5.9,0],"urut":0}
+ ]
+}

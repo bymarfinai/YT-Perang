@@ -1,0 +1,27 @@
+{
+ "dasar": "peluncur",
+ "pejal": ["^(dinding|lantai|r_atap_daun)(_b?\\d+)*$"],
+ "isi": [
+  {"k":"genset","id":"genset","p":[0,1.464,-11.025],"s":1.5},
+  {"k":"rak-elektronik","id":"rakruang","p":[[-1.165,1.464,-9.925],[-0.4,1.464,-9.925],[0.4,1.464,-9.925],[1.13,1.464,-9.925]],"s":1.05}
+ ],
+ "belah": {"x":-0.32},
+ "item": [
+  {"id":"atap","urai":[0,5.84,0],"urut":0,"pakai":"atapluncur"},
+  {"id":"kakil0","urai":[-1.6,0.1,0],"urut":1,"belah":"l","pakai":"sangga"},
+  {"id":"kakil1","urai":[-1.6,0.1,0],"urut":1,"belah":"l","pakai":"sangga"},
+  {"id":"kakir0","urai":[1.6,0.1,0],"urut":1,"pakai":"sangga"},
+  {"id":"kakir1","urai":[1.6,0.1,0],"urut":1,"pakai":"sangga"},
+  {"id":"peluncur","pakai":"tabungluncur","urai":[0,6.5,0],"urut":0},
+  {"id":"roda0","urai":[1.4,0.4,0],"urut":0},
+  {"id":"roda1","urai":[1.4,0.4,0],"urut":0},
+  {"id":"roda2","urai":[1.4,0.4,0],"urut":0},
+  {"id":"roda3","urai":[1.4,0.4,0],"urut":0},
+  {"id":"roda4","urai":[1.4,0.4,0],"urut":0},
+  {"id":"roda5","urai":[1.4,0.4,0],"urut":0},
+  {"id":"roda6","urai":[1.4,0.4,0],"urut":0},
+  {"id":"roda7","urai":[1.4,0.4,0],"urut":0},
+  {"id":"rudal","pakai":"rudalbalistik","urai":[0,7,0],"urut":0,"belah":false},
+  {"id":"tutup","pakai":"tutuptabung","urai":[0,6.5,1.4],"urut":0}
+ ]
+}

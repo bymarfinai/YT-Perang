@@ -1,0 +1,45 @@
+{
+ "dasar": "roda",
+ "pejal": ["^(lambung)(_b?\\d+)*$","^(r_alas_menara)(_b?\\d+)*$"],
+ "lubang": [
+  {"dari":"badan","x":0,"z":-0.6,"r":0.77,"y0":2.2,"y1":2.36},
+  {"dari":"menara","x":0,"z":-0.6,"r":0.77,"y0":2.28,"y1":2.375}
+ ],
+ "rangka": [
+  {"j":"sekat","id":"sekat","dari":"^(lambung)(_b?\\d+)*$","z":-1.863,"xy":[0,1.482],"warna":"#b5ad93","tebal":0.04,"celah":0.035,"rusuk":4}
+ ],
+ "isi": [
+  {"k":"mesin-lurus6","id":"mesin","p":[[0.055,0.669,-3.023,3.142]],"s":0.903},
+  {"k":"gearbox-truk","id":"gearbox","p":[[0.055,0.992,-1.862,3.142]],"s":0.85},
+  {"k":"poros","id":"poros","p":[0.055,0.724,1.319],"s":0.55,"ulur":{"2":9.714}},
+  {"k":"kursi-awak","id":"awak","p":[0.421,0.668,-0.845],"s":0.94},
+  {"k":"kursi-bulat","id":"awak","p":[[0.431,0.669,-0.298],[-0.447,0.669,-0.852]],"s":0.94},
+  {"k":"periskop-dalam","id":"teropong","p":[0.332,2.443,-0.149],"s":0.9},
+  {"k":"radio","id":"radio","p":[-0.178,2.425,-1.098],"s":0.95},
+  {"k":"tangki-bbm","id":"tangkil","p":[-1.035,1.301,-2.823],"s":1.034,"ulur":{"0":0.406,"2":1.257}},
+  {"k":"tangki-bbm","id":"tangkir","p":[1.08,1.301,-2.823],"s":1.034,"ulur":{"0":0.406,"2":1.257}},
+  {"k":"radiator","id":"radiatorl","p":[-0.462,1.235,-3.688],"s":0.72},
+  {"k":"radiator","id":"radiatorr","p":[0.462,1.235,-3.688],"s":0.72},
+  {"k":"aki","id":"aki","p":[[-0.223,0.669,1.964],[-0.553,0.669,1.964]],"s":0.95},
+  {"k":"kotak-elektronik","id":"elektronik","p":[[1.07,1.299,0.049],[-1.07,1.299,0.049]],"s":0.95},
+  {"k":"pemadam","id":"pemadam","p":[0.709,0.669,-0.217],"s":0.95},
+  {"k":"pipa-kabel","id":"pipal","p":[-0.8,1.282,0.19],"ulur":{"2":3.58}},
+  {"k":"pipa-kabel","id":"pipar","p":[0.8,1.282,0.19],"ulur":{"2":3.58}}
+ ],
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":1.319,"atas":"lambungatas","bawah":"lambungbawah"},
+  {"dari":"menara","n":[0,1,0],"d":3.012,"atas":"menaraatas","bawah":"menarabawah"}
+ ],
+ "belah": {"x":-0.662},
+ "item": [
+  {"id":"peluncur","pakai":"petiluncur","urai":[0,6.94,0],"urut":0},
+  {"id":"radar","pakai":"radardarat","urai":[0,6.99,0],"urut":0},
+  {"id":"rudal","pakai":"rudalcegat","urai":[0,6.94,3.21],"urut":0,"belah":false},
+  {"id":"mesin","pakai":"mesin6"},
+  {"id":"gearbox","urai":[0,1.15,0.5]},
+  {"id":"awak","urai":[0,2.2,0]}
+ ],
+ "bagian": [
+  {"id":"menara","pola":"^r_alas_"}
+ ]
+}

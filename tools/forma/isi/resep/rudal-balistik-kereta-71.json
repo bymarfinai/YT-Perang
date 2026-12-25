@@ -1,0 +1,12 @@
+{
+ "dasar": "peluncur",
+ "pejal": ["^(peti)(_b?\\d+)*$"],
+ "isi": [],
+ "belah": {"x":-0.32},
+ "item": [
+  {"id":"peluncur","pakai":"relluncur","urai":[0,2.2,0],"urut":0},
+  {"id":"rudal","pakai":"rudalbalistik","urai":[0,4.87,0],"urut":0,"belah":false}
+ ],
+ "kolong": ["tangkibbm"],
+ "kotakKolong": [-0.44,0.432,-11.35,0.44,1.8,11.15]
+}

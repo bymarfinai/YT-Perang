@@ -1,0 +1,21 @@
+{
+ "dasar": "peluncur",
+ "pejal": ["^(kabin|kap)(_b?\\d+)*$"],
+ "isi": [
+  {"k":"mesin-lurus6","id":"mesin","p":[-0.032,0.604,1.609],"s":0.527},
+  {"k":"radiator","id":"radiator","p":[-0.032,0.604,2.106],"s":0.697},
+  {"k":"aki","id":"aki","p":[0.428,0.884,1.594],"s":0.9},
+  {"k":"gearbox-truk","id":"gearbox","p":[-0.032,0.864,0.568],"s":0.501},
+  {"k":"radio","id":"radio","p":[-0.464,0.675,0.717],"s":0.8},
+  {"k":"poros","id":"poros","p":[0,0.467,-0.572],"s":0.442,"ulur":{"2":2.242}}
+ ],
+ "belah": {"x":-0.05},
+ "item": [
+  {"id":"mesin","pakai":"mesin6"},
+  {"id":"alas","pakai":"alasputar","urai":[0,2.2,0],"urut":0},
+  {"id":"peluncur","pakai":"tabungluncur","urai":[0,2.49,0],"urut":0},
+  {"id":"rudal","pakai":"rudalcegat","urai":[0,2.49,1.76],"urut":0,"belah":false}
+ ],
+ "kolong": ["poros"],
+ "kotakKolong": [-0.289,0.312,-2.2,0.289,1.22,1.9]
+}

@@ -1,0 +1,22 @@
+{
+ "dasar": "peluncur",
+ "pejal": ["^(ruang|ruang_loreng0|ruang_loreng1|mesin)(_b?\\d+)*$"],
+ "isi": [
+  {"k":"rak-elektronik","id":"rakruang","p":[[0.836,1.113,-0.929,-1.571],[0.836,1.113,-0.164,-1.571],[0.836,1.113,0.6,-1.571],[0.836,1.113,1.364,-1.571],[0.836,1.113,2.129,-1.571]],"s":1.05},
+  {"k":"meja-kendali","id":"mejaruang","p":[[-0.713,1.113,-0.506,1.571],[-0.713,1.113,1.706,1.571]]},
+  {"k":"kursi-bulat","id":"kursiruang","p":[[-0.116,1.114,-0.506,-1.571],[-0.116,1.114,1.706,-1.571]]}
+ ],
+ "belah": {"x":-0.32},
+ "item": [
+  {"id":"alas","pakai":"alasputar","urai":[0,3.82,0],"urut":0},
+  {"id":"peluncur","pakai":"relluncur","urai":[0,5.71,0],"urut":0},
+  {"id":"rudal","pakai":"rudalcegat","urai":[0,5.93,0],"urut":0,"belah":"l"},
+  {"id":"rudalb","pakai":"rudalcegat","urai":[0,5.93,0],"urut":0,"belah":"l"},
+  {"id":"rudalc","pakai":"rudalcegat","urai":[0,6.29,0],"urut":0,"belah":"l"},
+  {"id":"rudald","pakai":"rudalcegat","urai":[0,5.93,0],"urut":0,"belah":false},
+  {"id":"rudale","pakai":"rudalcegat","urai":[0,5.93,0],"urut":0,"belah":false},
+  {"id":"rudalf","pakai":"rudalcegat","urai":[0,6.29,0],"urut":0,"belah":false}
+ ],
+ "kolong": ["peredam","tangkibbm"],
+ "kotakKolong": [-0.44,0.5,-3.05,0.44,1.585,2.85]
+}

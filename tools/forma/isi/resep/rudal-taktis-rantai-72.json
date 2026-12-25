@@ -1,0 +1,41 @@
+{
+ "dasar": "rantai",
+ "pejal": ["^(lambung|lambung_bawah)(_b?\\d+)*$"],
+ "buang": ["palka.*_(dasar|cekungan)"],
+ "lubang": [
+  {"dari":"badan","x":-0.55,"z":1.75,"r":0.33,"y0":1.16,"y1":1.68,"n":24},
+  {"dari":"badan","x":0.55,"z":1.75,"r":0.33,"y0":1.16,"y1":1.68,"n":24}
+ ],
+ "isi": [
+  {"k":"batang-torsi","id":"torsi","p":[[0,0.495,1.75],[0,0.495,0.95],[0,0.495,0.15],[0,0.495,-0.65],[0,0.495,-1.45]],"s":0.8,"ulur":{"0":2.075}},
+  {"k":"transmisi-tank","id":"transmisi","p":[[0,0.56,2.228,3.142]],"s":0.565,"ulur":{"0":2.901}},
+  {"k":"mesin-v8","id":"mesin","p":[[-0.426,0.864,1.463,1.571]],"s":0.811},
+  {"k":"kursi-awak","id":"sopir","p":[0.547,0.543,1.402],"s":0.92},
+  {"k":"kemudi-tank","id":"sopir","p":[0.907,0.86,2.396],"s":0.586},
+  {"k":"kursi-awak","id":"kursiawak","p":[-0.552,0.543,0.616],"s":0.597},
+  {"k":"kursi-awak","id":"kursiawak","p":[0.188,0.543,1.218],"s":0.635},
+  {"k":"tangki-bbm","id":"tangkil","p":[-1.04,0.766,-0.302],"s":0.759,"ulur":{"0":0.448,"2":1.714}},
+  {"k":"tangki-bbm","id":"tangkir","p":[1.04,0.766,-0.302],"s":0.759,"ulur":{"0":0.448,"2":1.714}},
+  {"k":"radiator","id":"radiator","p":[[-0.426,0.544,0.814,3.142]],"s":0.85},
+  {"k":"aki","id":"aki","p":[[-0.943,0.864,2.422],[-0.553,0.544,1.622]],"s":0.95},
+  {"k":"radio","id":"radio","p":[[-0.209,0.545,1.565,-1.571]],"s":0.9},
+  {"k":"kotak-elektronik","id":"elektronik","p":[[0.99,0.864,0.747],[-1.07,0.864,0.747]],"s":0.95},
+  {"k":"pemadam","id":"pemadam","p":[0.709,0.544,0.482],"s":0.95},
+  {"k":"pipa-kabel","id":"pipal","p":[-0.98,0.79,1.144],"s":0.94,"ulur":{"2":1.744}},
+  {"k":"pipa-kabel","id":"pipar","p":[0.98,0.79,1.144],"s":0.94,"ulur":{"2":1.744}}
+ ],
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":0.81,"atas":"lambungatas","bawah":"lambungbawah"}
+ ],
+ "belah": {"x":-0.74},
+ "item": [
+  {"id":"rodal","pakai":"rodadepan"},
+  {"id":"rodar","pakai":"rodadepan"},
+  {"id":"palkad","pakai":"palka","urai":[0,3.4,0],"urut":0},
+  {"id":"palkas","pakai":"palka","urai":[0,3.4,0],"urut":0},
+  {"id":"peluncur","pakai":"relluncur","urai":[0,3.4,0],"urut":0},
+  {"id":"rudal","pakai":"rudalbalistik","urai":[0,3.91,0],"urut":0,"belah":false},
+  {"id":"transmisi","urai":[0,1,1.7]},
+  {"id":"mesin","pakai":"mesinv8","urai":[-0.3,1.6,1.1]}
+ ]
+}

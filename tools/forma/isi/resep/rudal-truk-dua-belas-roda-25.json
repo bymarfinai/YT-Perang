@@ -1,0 +1,23 @@
+{
+ "dasar": "peluncur",
+ "pejal": ["^(kabinl|kabinl_digital0|kabinl_digital1|kabinl_digital2|kabinr|kabinr_digital0|kabinr_digital1|kabinr_digital2|moncong|gardu|gardu_digital0|gardu_digital1|gardu_digital2)(_b?\\d+)*$"],
+ "isi": [
+  {"k":"radiator","id":"radiator","p":[0,0.959,8.336],"s":0.8},
+  {"k":"aki","id":"aki","p":[-0.332,0.959,6.2],"s":0.9},
+  {"k":"radio","id":"radio","p":[-1.029,1.274,7.136],"s":0.8},
+  {"k":"mesin-v12","id":"mesin","p":[0.002,0.672,5.403],"s":0.597},
+  {"k":"gearbox-truk","id":"gearbox","p":[0,0.888,3.972],"s":0.567},
+  {"k":"poros","id":"poros","p":[-0.245,0.888,-2.304],"s":0.5,"ulur":{"2":23.744}},
+  {"k":"tangki-lonjong","id":"tangkibbm","p":[0.28,1.178,4.309],"s":0.859}
+ ],
+ "belah": {"x":-0.419},
+ "item": [
+  {"id":"mesin","pakai":"mesin"},
+  {"id":"peluncur","pakai":"relluncur","urai":[0,2.2,0],"urut":0},
+  {"id":"penutupl","ikut":"peluncur","pakai":"atapluncur","urai":[-1.7,3.11,0],"urut":0},
+  {"id":"penutupr","ikut":"peluncur","pakai":"atapluncur","urai":[1.7,3.11,0],"urut":0},
+  {"id":"rudal","pakai":"rudalbalistik","urai":[0,3.88,0],"urut":0,"belah":false}
+ ],
+ "kolong": ["mesin","gearbox","poros","tangkibbm"],
+ "kotakKolong": [-0.44,0.652,-8.8,0.44,1.802,8.4]
+}

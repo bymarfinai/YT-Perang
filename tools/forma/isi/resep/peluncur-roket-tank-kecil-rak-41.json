@@ -1,0 +1,42 @@
+{
+ "dasar": "rantai",
+ "pejal": ["^(kabin_sopir|lambung|lambung_bawah)(_b?\\d+)*$"],
+ "rangka": [
+  {"j":"sekat","id":"sekat","dari":"^(kabin_sopir|lambung|lambung_bawah)(_b?\\d+)*$","z":-0.701,"xy":[0,0.74],"warna":"#b5ad93","tebal":0.04,"celah":0.035,"rusuk":4}
+ ],
+ "isi": [
+  {"k":"batang-torsi","id":"torsi","p":[[0,0.435,1.03],[0,0.435,0.34],[0,0.435,-0.34],[0,0.435,-1.02]],"s":0.8,"ulur":{"0":1.875}},
+  {"k":"transmisi-depan","id":"transmisi","p":[[0,0.456,0.871,3.142]],"s":0.644,"ulur":{"0":2.297}},
+  {"k":"mesin-lurus6","id":"mesin","p":[[0.034,0.484,-1.172,3.142]],"s":0.563},
+  {"k":"poros","id":"poros","p":[0,0.546,-0.03],"s":0.62,"ulur":{"2":2.262}},
+  {"k":"kursi-awak","id":"sopir","p":[0.3,0.483,0.264],"s":0.635},
+  {"k":"tuas-kemudi","id":"sopir","p":[0.3,0.484,0.514],"s":0.85},
+  {"k":"kursi-awak","id":"kursiawak","p":[[-0.344,0.483,-0.378],[0.3,0.483,-0.436]],"s":0.635},
+  {"k":"tangki-bbm","id":"tangkil","p":[-0.9,0.865,-0.972],"s":0.328,"ulur":{"0":0.672,"2":3.968}},
+  {"k":"tangki-bbm","id":"tangkir","p":[0.9,0.865,-0.972],"s":0.328,"ulur":{"0":0.672,"2":3.968}},
+  {"k":"radiator","id":"radiatorl","p":[[-0.491,0.505,-1.255,-1.571]],"s":0.72},
+  {"k":"radiator","id":"radiatorr","p":[[0.491,0.505,-1.295,1.571]],"s":0.72},
+  {"k":"aki","id":"aki","p":[[-0.263,0.484,0.476],[-0.593,0.484,0.476]],"s":0.95},
+  {"k":"radio","id":"radio","p":[[0.631,0.485,-0.182,-1.571]],"s":0.9},
+  {"k":"pemadam","id":"pemadam","p":[0.629,0.484,0.375],"s":0.95},
+  {"k":"peti","id":"peti","p":[-0.5,0.484,-0.068],"s":0.9},
+  {"k":"pipa-kabel","id":"pipal","p":[-0.9,0.892,0.15],"ulur":{"2":0.903}},
+  {"k":"pipa-kabel","id":"pipar","p":[0.9,0.892,0.15],"ulur":{"2":0.903}}
+ ],
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":0.91,"atas":"lambungatas","bawah":"lambungbawah"}
+ ],
+ "belah": {"x":-0.66},
+ "item": [
+  {"id":"rodal","pakai":"rodadepan"},
+  {"id":"rodar","pakai":"rodadepan"},
+  {"id":"alas","pakai":"alasputar","urai":[0,3.48,0],"urut":0},
+  {"id":"peluncur","pakai":"relluncur","urai":[0,3.79,0],"urut":0},
+  {"id":"rudal","pakai":"roketsalvo","urai":[0,4.1,0],"urut":0,"belah":"l"},
+  {"id":"transmisi","urai":[0,1,1.7]},
+  {"id":"mesin","pakai":"mesinbensin6"},
+  {"id":"tangkil","pakai":"tangkibbm"},
+  {"id":"tangkir","pakai":"tangkibbm"},
+  {"id":"sopir","pakai":"sopirtuas"}
+ ]
+}

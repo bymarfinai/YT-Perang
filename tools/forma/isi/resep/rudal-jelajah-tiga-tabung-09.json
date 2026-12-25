@@ -1,0 +1,27 @@
+{
+ "dasar": "peluncur",
+ "pejal": ["^(kabin|kabin_loreng0|kabin_loreng1|gardu|gardu_loreng0|gardu_loreng1)(_b?\\d+)*$"],
+ "isi": [
+  {"k":"aki","id":"aki","p":[0.428,1.093,3.959],"s":0.9},
+  {"k":"radio","id":"radio","p":[-0.944,1.549,4.272],"s":0.8},
+  {"k":"rak-elektronik","id":"rakruang","p":[[-0.941,1.408,2.982],[0,1.408,2.982],[0.941,1.408,2.982]],"s":0.771},
+  {"k":"mesin-v8","id":"mesin","p":[0,0.632,2.918],"s":0.714},
+  {"k":"radiator","id":"radiator","p":[0,0.672,3.554],"s":0.707},
+  {"k":"gearbox-truk","id":"gearbox","p":[0,0.89,1.549],"s":0.678},
+  {"k":"poros","id":"poros","p":[-0.21,0.89,-2.049],"s":0.5,"ulur":{"2":12.765}},
+  {"k":"tangki-lonjong","id":"tangkibbm","p":[0.28,1.092,1.968],"s":0.759}
+ ],
+ "belah": {"x":-0.97},
+ "item": [
+  {"id":"mesin","pakai":"mesinv8"},
+  {"id":"peluncur","pakai":"tabungluncur","urai":[0,2.2,0],"urut":0},
+  {"id":"rudal","pakai":"rudaljelajah","urai":[0,2.2,6.83],"urut":0,"belah":false},
+  {"id":"rudalb","pakai":"rudaljelajah","urai":[0,2.2,6.83],"urut":0,"belah":false},
+  {"id":"rudalc","pakai":"rudaljelajah","urai":[0,2.2,6.83],"urut":0,"belah":false},
+  {"id":"tutup","pakai":"tutuptabung","urai":[0,2.2,8.62],"urut":0,"belah":"l"},
+  {"id":"tutupb","pakai":"tutuptabung","urai":[0,2.2,8.62],"urut":0},
+  {"id":"tutupc","pakai":"tutuptabung","urai":[0,2.2,8.62],"urut":0}
+ ],
+ "kolong": ["mesin","radiator","gearbox","poros","tangkibbm"],
+ "kotakKolong": [-0.44,0.612,-5.8,0.44,1.732,5.7]
+}

@@ -1,0 +1,13 @@
+{
+ "dasar": "peluncur",
+ "pejal": ["^(peti_daya)(_b?\\d+)*$"],
+ "isi": [
+  {"k":"genset","id":"genset","p":[0,1.424,-5.2],"s":1.5}
+ ],
+ "belah": {"x":-0.32},
+ "item": [
+  {"id":"radar","pakai":"radardarat","urai":[0,2.2,0],"urut":0}
+ ],
+ "kolong": ["peredam","tangkibbm"],
+ "kotakKolong": [-0.44,0.75,-6.55,0.44,1.835,6.55]
+}

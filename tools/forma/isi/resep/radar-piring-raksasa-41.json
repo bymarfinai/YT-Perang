@@ -1,0 +1,14 @@
+{
+ "dasar": "peluncur",
+ "pejal": ["^(r_radar_kabin)(_b?\\d+)*$"],
+ "isi": [
+  {"k":"radio","id":"rakruang","p":[-0.33,1.756,-1.386],"s":1.6},
+  {"k":"radio","id":"rakruang","p":[0.596,1.755,-1.43],"s":0.862},
+  {"k":"kursi-bulat","id":"kursiruang","p":[[-0.3,1.754,-0.418,3.142]]}
+ ],
+ "belah": {"x":-0.32},
+ "item": [
+  {"id":"angguk","pakai":"radardarat","urai":[0,6.48,0],"urut":0},
+  {"id":"radar","pakai":"radardarat","urai":[0,2.2,0],"urut":0}
+ ]
+}

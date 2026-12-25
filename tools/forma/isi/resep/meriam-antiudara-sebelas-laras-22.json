@@ -1,0 +1,24 @@
+{
+ "dasar": "peluncur",
+ "pejal": ["^(kabin|kabin_digital0|kabin_digital1|kabin_digital2|daya|daya_digital0|daya_digital1|daya_digital2)(_b?\\d+)*$"],
+ "isi": [
+  {"k":"aki","id":"aki","p":[0.428,1.221,4.58],"s":0.9},
+  {"k":"radio","id":"radio","p":[-0.474,1.221,3.737],"s":0.8},
+  {"k":"genset","id":"genset","p":[0,1.326,1.9],"s":0.859},
+  {"k":"mesin-v8","id":"mesin","p":[0,0.592,4.385],"s":0.492},
+  {"k":"radiator","id":"radiator","p":[0,0.632,4.871],"s":0.488},
+  {"k":"gearbox-truk","id":"gearbox","p":[0,0.77,3.298],"s":0.468},
+  {"k":"poros","id":"poros","p":[-0.245,0.77,-0.761],"s":0.5,"ulur":{"2":15.116}},
+  {"k":"tangki-lonjong","id":"tangkibbm","p":[0,1.029,2.201],"s":0.807}
+ ],
+ "belah": {"x":-0.286},
+ "item": [
+  {"id":"mesin","pakai":"mesinv8"},
+  {"id":"alas","pakai":"menara","urai":[0,2.2,0],"urut":0},
+  {"id":"gatling","ikut":"laras"},
+  {"id":"laras","pakai":"laras","urai":[0,5,0.6],"urut":0,"belah":false},
+  {"id":"radar","pakai":"radardarat","urai":[0,2.89,0],"urut":0}
+ ],
+ "kolong": ["mesin","radiator","gearbox","poros","tangkibbm"],
+ "kotakKolong": [-0.44,0.572,-5.1,0.44,1.662,5.1]
+}
