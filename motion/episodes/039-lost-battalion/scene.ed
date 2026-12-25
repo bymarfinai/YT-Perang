@@ -81,7 +81,9 @@ const salin = (asal, n) => { const L = Array.from({length: n}, () => { const g =
 /* keranjang merpati: satu terisi, dua kosong terbuka, di atas peti amunisi */
 const KP = V3(-3.4, 0, 9.2); KP.y = HS(KP.x, KP.z); const KDG = new THREE.Group(); KDG.position.copy(KP); KDG.rotation.y = .25; ARG.add(KDG);
 const PRS = {poros: {tutup: [0, .335, -.17]}};
-formaAktor('barang-peti', {induk: KDG, pos: [0, -.03, 0], benih: 3931, kotor: .3, halus: 14}); formaAktor('barang-peti', {induk: KDG, pos: [.86, -.05, -.16], ry: .3, benih: 3932, kotor: .3, halus: 14});
+/* peti senapan bertekstur, tutup rapat; dua ditumpuk, yang bawah setengah terbenam tanah */
+const petiTutup = o => { const g = formaAktor('peti-senjata', Object.assign({kotor: 0, poros: {tutup: [0, .352, -.262]}}, o)); FORMA_ANTRE.push(GLB_SIAP.then(() => new Promise(ok => setTimeout(() => { const q = (g.userData.parts || {}).tutup; if (!q) throw new Error('tutup peti tidak ada'); q.rotation.x = 1.885; ok(); }, 0)))); return g; };
+petiTutup({induk: KDG, pos: [.40, .085, -.02], ry: .05, benih: 3931}); petiTutup({induk: KDG, pos: [.46, -.30, -.05], ry: -.04, benih: 3932});
 const KRJ = formaAktor('keranjang-merpati', {induk: KDG, pos: [0, .48, .02], benih: 3933, kotor: 0, ...PRS}), KRJ2 = formaAktor('keranjang-merpati', {induk: KDG, pos: [.80, .46, -.12], ry: .28, benih: 3934, kotor: 0, ...PRS}), KRJ3 = formaAktor('keranjang-merpati', {induk: KDG, pos: [-.62, -.02, .16], ry: -.5, benih: 3935, kotor: 0, ...PRS});
 const MPT = formaAktor('merpati-pos', {induk: DUNIA, benih: 3936, kotor: 0, poros: {kepala: [0, .15, .05]}});
 const TRB = formaAktor('merpati-pos-terbang', {induk: DUNIA, benih: 3937, kotor: 0, poros: {sayapl: [.028, .165, .03], sayapr: [-.028, .165, .03], ujungl: [.165, .168, .042], ujungr: [-.165, .168, .042], ekor: [0, .152, -.1]}, anak: {ujungl: 'sayapl', ujungr: 'sayapr'}});
@@ -98,7 +100,7 @@ const HB = (x, z) => MB.tinggi(Math.max(-34, Math.min(34, x - BX)), Math.max(-34
 const fb = (k, o = {}) => formaAktor(k, Object.assign({induk: BAT, kotor: .5, halus: 14}, o));
 const MRP = [[-4.6, -1.6], [-1.4, -.5], [1.8, .6], [5.0, 1.7]].map(([x, z], i) => fb('meriam-lapangan-97', {pos: [x, HB(BX + x, z), z], ry: 0, benih: 3941 + i, poros: {laras: [0, 1.0, .1]}}));
 [[-3.0, -4.2, .3], [.3, -3.6, -.2], [3.6, -2.4, .5]].forEach(([x, z, ry], i) => fb('peluru-meriam-tumpuk', {pos: [x, HB(BX + x, z), z], ry, benih: 3951 + i}));
-[[-5.9, -4.2, .4], [6.4, -1.4, -.3], [5.7, -2.3, .9]].forEach(([x, z, ry], i) => fb('barang-peti', {pos: [x, HB(BX + x, z) - .03, z], ry, benih: 3955 + i}));
+[[-5.9, -4.2, .4], [6.4, -1.4, -.3], [5.7, -2.3, .9]].forEach(([x, z, ry], i) => petiTutup({induk: BAT, pos: [x, HB(BX + x, z) - .03, z], ry, benih: 3955 + i}));
 const RX = -15, RZ = 9, RMH = fb('rumah-merpati', {pos: [RX, HB(BX + RX, RZ) - .04, RZ], ry: .0, benih: 3961, kotor: .7});
 
 /* ============ [4c] ledakan, bongkah tanah, garis tembakan, bulu ============ */

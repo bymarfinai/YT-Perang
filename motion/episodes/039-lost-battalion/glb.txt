@@ -10,4 +10,4 @@ tunggul-pecah @1024
 meriam-lapangan-97 @1024
 peluru-meriam-tumpuk
 senapan-tripo @1024
-barang-peti
+peti-senjata @1024
