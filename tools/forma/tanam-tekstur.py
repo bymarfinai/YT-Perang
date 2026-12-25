@@ -19,6 +19,7 @@ WAKTU=1 mencetak lama tiap langkah; INTI=1 per proses lalu jalankan beberapa pro
 import sys, os, json, struct, math, io, re
 import numpy as np
 import bpy
+from mathutils import Matrix
 from PIL import Image
 
 AKAR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -120,8 +121,8 @@ def p_kuning(k):   # kuningan / emas: celah menghitam, tepi mengilap
     return w, np.clip(k.r * (.7 + .6 * nd) - .08 * t, .12, 1), k.m + 0 * nd, 0 * nd
 def p_cat(k):   # cat tebal; opsi dasar 'logam' | 'kayu' = yang tampak saat terkelupas, belang = kuat noda (1 = cat lama, .3 = cat pabrik rapi)
     nd = fbm(k.P * (8 / k.uk), 4, 41); ku = derau(k.P * fr(k, 420 / k.uk), 43); d = k.o.get('dasar')
-    bl = k.o.get('belang', 1); w = k.w * (1 + bl * (.2 * nd - .10))[:, None]; turun = k.P[:, 2]
-    luntur = derau(np.stack([k.P[:, 0] * 60 / k.uk, k.P[:, 1] * 60 / k.uk, turun * 5 / k.uk], 1), 45); w = w * (1 + bl * (.1 * luntur - .05))[:, None]
+    bl = k.o.get('belang', 1); w = k.w * (1 + bl * (.2 * nd - .10))[:, None]; at = getattr(k, 'atas', np.array([0, 0, 1], F32)); turun = k.P @ at   # lelehan ikut arah jatuh sebenarnya, walau bagiannya diputar
+    luntur = derau((k.P - turun[:, None] * at) * (60 / k.uk) + (turun * 5 / k.uk)[:, None] * at, 45); w = w * (1 + bl * (.1 * luntur - .05))[:, None]
     m = 0 * nd; h = ku * .00002
     if d:
         n = fbm(k.P * (38 / k.uk), 4, 47); m = halus(k.tepi * 1.1 + n * .75 - (.92 - .25 * k.o.get('aus', .3)), 0, .06)
@@ -431,12 +432,20 @@ def garap(kunci):
     semua, kembar, wakil = obs, {}, set()
     if BS:   # bentuk kembar yang kecil atau dari logam (sepatu rantai, roda, baut, peluru, duri kawat) berbagi satu lukisan: lebih tajam dan berkasnya jauh lebih kecil
         grup = {}; pjg = float(np.ptp(np.array([o.matrix_world.translation for o in obs]), 0).max()) if AL and not isi else 0   # benda sepanjang apa: batas 'kecil' ikut membesar
-        for o in obs: grup.setdefault(o.data.name, []).append(o)
+        for o in obs: grup.setdefault((o.data.name, *_banding(o)), []).append(o)
         for g in (g for g in grup.values() if len(g) > 1):
             besar, rantai = max(max(o.dimensions) for o in g), re.search(r'rantai[lr]_\d', g[0].name)
             if rantai or besar < max(.16, .008 * pjg) or (g[0].data.materials[0].name.split('.')[0] in LOGAMAN and len(g) >= 4 and besar < max(1.3, .035 * pjg)):
                 w = min(g, key=lambda o: o.matrix_world.translation.z) if rantai else _menyendiri(g) if AL else g[len(g) // 2]; kembar.update({o: w for o in g if o != w})
         obs = [o for o in obs if o not in kembar]; wakil = set(kembar.values())
+    for o in obs:   # bentuk dasar yang ditarik ke ukuran lain (dinding, papan, lantai): ukuran aslinya diterapkan dulu, kalau tidak teksturnya melar
+        sk = [abs(x) for x in o.scale]
+        if max(sk) > 1.05 * min(sk) > 0 and not o.children:
+            kb = [t for t, w in kembar.items() if w == o]
+            if any(t.children for t in kb): continue
+            o.data = o.data.copy(); o.data.transform(Matrix.Diagonal((*sk, 1)))
+            for t in [o, *kb]: t.data = o.data; t.scale = [x / y for x, y in zip(t.scale, sk)]
+    bpy.context.view_layer.update()
     if BS:   # ratusan bagian: dibersihkan sekali jalan
         for o in obs:
             if o.data.users > 1: o.data = o.data.copy()
@@ -509,7 +518,7 @@ def garap(kunci):
         k.tx = tx0; k.o = LB.get(nm, {}); vv = np.array([v.co for v in o.data.vertices], F32); k.mn, k.mx = vv.min(0), vv.max(0); k.bahan = mat.name.split('.')[0]
         k.Pw, k.Nw, k.acak, k.bs = k.P, k.N, 0., BS
         if BS:   # aset adegan: pola dalam ukuran nyata, sumbu bagian sendiri, tiap keping beda
-            lo, ro, sk = o.matrix_world.decompose(); RR = np.array(ro.to_matrix(), F32); k.P = (k.Pw - np.array(lo, F32)) @ RR; k.N = k.Nw @ RR; e = np.abs(np.array(sk, F32)); k.mn, k.mx = k.mn * e, k.mx * e; k.acak = float(_nilai[(i * 37 + 5) & 4095]); k.uk = min(uk, O.get('pola_uk', 1.3))
+            lo, ro, sk = o.matrix_world.decompose(); RR = np.array(ro.to_matrix(), F32); k.P = (k.Pw - np.array(lo, F32)) @ RR; k.N = k.Nw @ RR; k.atas = RR[2]; e = np.abs(np.array(sk, F32)); k.mn, k.mx = k.mn * e, k.mx * e; k.acak = float(_nilai[(i * 37 + 5) & 4095]); k.uk = min(uk, O.get('pola_uk', 1.3))
             if AL: k.uk = max(k.uk, 170 * k.tx)
             ga, debu = gaya_alut(k, nm, AL, isi) if AL else ({}, .3 if isi else .8)
             if AL and (mx - mn).max() < 2: debu *= .2   # benda yang dipegang atau dipasang tidak ikut kena debu jalan
@@ -534,6 +543,8 @@ def garap(kunci):
     for o in semua: o.hide_render = False
     bpy.ops.export_scene.gltf(filepath=keluar, export_format='GLB', export_image_format='AUTO', export_yup=True, export_apply=True, export_extras=False, export_animations=False, export_skins=False, export_morph=False)
     _oklusi(keluar, bool(AL)); tri = sum(len(p.vertices) - 2 for o in semua for p in o.data.polygons); print(f'✔ {kunci}  {os.path.getsize(keluar) / 1024:.0f} KB  {tri} segitiga  {px}px  isi UV {ada.mean() * 100:.0f}%', flush=True)
+def _banding(o):   # perbandingan ukuran, dibulatkan per kelipatan dua: kembar yang ditarik berbeda tidak berbagi lukisan
+    s = [max(abs(x), 1e-9) for x in o.scale]; return tuple(round(math.log2(x / max(s))) for x in s)
 def _menyendiri(g):   # wakil bentuk kembar = yang tetangganya paling jauh: roda tunggal depan, bukan roda ganda yang ketutup dan gelap
     if len(g) > 400: return g[len(g) // 2]
     p = np.array([o.matrix_world.translation for o in g], F32); d = np.linalg.norm(p[:, None] - p[None], axis=-1); np.fill_diagonal(d, 1e9); d = d.min(1)
