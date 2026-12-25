@@ -7,4 +7,4 @@
 - Belum diuji di HP. Berkas pratinjau ±49 MB (3 berkas), jadi muat pertama bisa lama.
 - **VO asli:** Vincent - Cinematic Documentary (`qFd2mgmhi6tfhHlbdHsN`), `eleven_v4`, 1 take, 67,2 dtk, 997 kredit. Waktu kata dari `motion/tools/sejajar-vo.py`: 183/183 kata cocok dengan naskah.
 - 25 potret di 19 adegan sesudah VO terpasang: tanpa error. 
-- Diukur dengan alat, belum didengarkan manusia: nada dan pengucapan narator menunggu user.
+- Diukur dengan alat, belum didengarkan manusia: lalu user menonton dan menilai hasilnya "udh bagus" (25 Des 2026).

@@ -120,6 +120,26 @@ Penyebabnya **bukan "skill gabungan"**. 007, 001, dan 002 dibuat dengan skill da
    - "Benda panjang jangan diambil dari samping lurus."
 5. **Kabut 10–40× lebih tebal dari 007** sempat membuat semuanya pucat. Sudah diperbaiki: `kd` sekarang di kisaran .0013–.0055. Pakai patokan ini.
 
+### 4b. Pelajaran 039 Lost Battalion (hasilnya disetujui user, 25 Des 2026)
+
+Status episode 024 ke atas ada di `AGENTS.md` §6. Rincian revisi: `qa/eps039/REVISI.md`.
+
+1. **Tentara:** episode perang memakai tentara stok kita (`tentara.json` + `motion/kit/tentara.js`), bukan tokoh lama. User menegur waktu draf pertama belum memakainya.
+2. **Bagian hitam dicari di semua adegan**, bukan hanya di yang dikeluhkan. Penyebab yang pernah terjadi:
+   - bayangan benda dekat kamera jatuh ke tanah → `castShadow = false` untuk kertas dan tangan POV;
+   - kamera melihat ke bawah tepi meja peta → geser kamera;
+   - lubang atau ruang tertutup → naikkan cahaya isi (`isi`, `hem`) suasana itu;
+   - peneduh teks di latar terang → tipiskan `.selubung` khusus episode itu;
+   - aset luar dengan normal bilangan bulat → `formaPolos()` di `motion/kit/forma.js`.
+   Semuanya isi adegan. Efek layar tetap tidak boleh diubah tanpa izin.
+3. **Tangan dan benda yang dipegang** diukur, tidak cukup dilihat: lihat `docs/GERAK-3D.md`, "Tangan dari dekat".
+4. **SFX perang:** satu `boom` tidak cukup, karena tenaganya di nada rendah yang tidak keluar di speaker HP.
+   - Lapis tiap ledakan: `boom` + `flak` + `bigGun` + `rumble`; tembakan pakai `gun` beruntun. Contoh: `ledak` dan `rentet` di `motion/episodes/039-lost-battalion/sfx.mjs`.
+   - Tembakan terbesar ditaruh di jeda kalimat.
+   - Urutan: `sfx.mjs` → `sfx-heboh.sh <wav> <vo> <mp3> 9` → `cek-campur.py`; di adegan `vol: 1`.
+   - Kalau efek sudah lewat `sfx-heboh.sh`, ubah volumenya di sana, bukan di adegan: peredamnya dihitung dari hubungan efek dan narator.
+5. **VO asli:** `ep-rakit.py` mengganti `vo.mp3` lama kalau isinya berbeda. Waktu kata Inggris dari `sejajar-vo.py`. Sesudah VO masuk, semua adegan dipotret ulang karena waktunya bergeser.
+
 ## 5. Alur kerja baru: ASET DULU, baru animasi
 
 Satu episode per batch. Ada tiga gerbang persetujuan user:

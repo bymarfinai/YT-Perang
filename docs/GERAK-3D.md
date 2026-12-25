@@ -4,7 +4,7 @@ Dibuka saat membuat tokoh baru, atau memilih, menambah, dan memperbaiki gerak to
 
 **Prinsip (keputusan user):** infantri Tripo adalah cetakan tokoh, dan gerak Tripo adalah dasar gerak. Tokoh lain mengikuti standar cetakan ini supaya bisa ditukar tanpa mengubah gerak. Gerak baru dikembangkan dari gerak Tripo, bukan dibuat dari nol.
 
-**Status 23 Des 2026:** baru dipakai di galeri. Belum disambung ke engine episode (`story-template.html`). Muka sudah jadi (gaya mata bulat). Jangan dipasang ke episode sebelum user menyetujui pratinjaunya.
+**Status 25 Des 2026:** tentara (`engine/pasukan-perang.js`) sudah dipakai di jalur B: episode 039, disetujui user. Caranya: `motion/episodes/<EP>/tentara.json` → `ep-rakit.py` memanggang lewat `tools/tripo/panggang-tokoh.cjs` → diputar `motion/kit/tentara.js`. Tokoh stok lain dan jalur A belum tersambung. Muka gaya mata bulat. Episode lain tetap menunggu persetujuan pratinjaunya.
 
 ## Isi
 
@@ -210,3 +210,9 @@ Getar moncong ikut dicetak tetapi belum menjadi syarat lulus. Hasil: 138/138 unt
 
 ## Lisensi
 Paket Tripo berbayar: model boleh dipakai komersial. Paket gratis: tidak. Kredit di `assets/tokoh/CREDITS.md`. Repo ini publik.
+
+## Tangan dari dekat (POV)
+Tangan tokoh stok berbentuk sarung tinju, jadi tidak cukup untuk bidikan dekat. Pakai `assets/forma/tangan-{tulis,pegang,tahan}.glb` dari `tools/forma/pahat-tangan.py` (contoh: 039, adegan `tulis`, `nota`, `tutup`).
+- Setelan yang disetujui di 039: skala 0,76 terhadap kertas ±20 × 26 cm; kulit warna polos kasar tanpa peta tekstur (peta tekstur menampakkan garis sambungan).
+- Memegang kertas: jempol di depan, jari di belakang, di sudut bawah. Menulis: pensil lewat di antara jempol dan telunjuk, dan tangan satunya minggir sebelum baris terakhir.
+- Cek: `tools/forma/cek-balik.py` (volume positif), jumlah segitiga tangan yang memotong kertas = 0, dan jarak kedua tangan di beberapa detik, bukan satu.

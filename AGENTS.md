@@ -86,6 +86,8 @@ Supaya semua sesi Claude memakai skill yang sama:
 | Skill **motion-format** (berlisensi, milik user) | zip milik user → `~/.claude/skills/motion-format` | **Tidak.** Lisensinya melarang membagikan skill, sebagian atau seluruhnya. Adegan disimpan sebagai diff `scene.ed` lewat `motion/tools/simpan.sh` |
 | Waktu per kata untuk VO Inggris | `motion/tools/sejajar-vo.py` (pocketsphinx di venv di luar repo, tanpa kredit) | Ya |
 | SFX lebih heboh tanpa menutupi narator | `motion/tools/sfx-heboh.sh`, dijalankan sesudah `sfx.mjs`; di adegan pasang `vol: 1` | Ya |
+| Cek narator kalah oleh efek | `motion/tools/cek-campur.py <EP> <sfx.mp3>` | Ya |
+| Cek jaring terbalik (tangan dan benda pahat) | `tools/forma/cek-balik.py` | Ya |
 | Kit motion kita | `motion/kit/` (`seri.js`, `forma.js`, `meja.js`, `tokoh.js`, `medan.js`, …), `motion/tools/` | Ya |
 | Sculta/Forma | npm `sculta-3d` | Program tidak; generator, `.forma`, dan `.glb` ya |
 | Tanam tekstur (Blender `bpy`, GPL) | `tools/forma/tanam-tekstur.py`; `bpy` dipasang di venv di luar repo | Skrip kita ya; Blender tidak |
@@ -111,7 +113,7 @@ Asisten di luar Claude Code (mis. ChatGPT) **tidak** memakai skill motion-format
     - Contoh lengkap: `motion/episodes/026-serangan-umum-1-maret/scene.ed`.
   - Gerak TOKOH_V2: klip CozyClay, daftar dan cara pakai di `tools/cozyclay/README.md`. Pustaka mocap CMU sudah diarsipkan.
 - **Infantri Tripo** (`assets/tokoh/infantri-tripo.glb`): cetakan untuk karakter ber-rig berikutnya, dengan gerak Tripo sebagai dasar gerak (keputusan user 23 Des 2026).
-  - Baru dipakai di galeri: belum disambung ke jalur A maupun B.
+  - Tentara (`pasukan-perang.js`) sudah tersambung ke jalur B lewat 039; tokoh stok lain belum, dan jalur A belum sama sekali.
   - Muka: gaya **mata bulat** (pilihan user), lewat `engine/muka-tripo.js`: 14 ekspresi, kedip, mulut bicara.
   - Variasi tentara (seragam, warna kulit, topi, kumis, lebar badan) dibuat dari cetakan ini tanpa Tripo: `engine/ragam-tripo.js`.
   - Orang banyak: laci komponen (rambut, topi, janggut, kacamata, baju, bentuk muka) + 20 tokoh siap pakai di `engine/orang-tripo.js`; halaman raciknya `tools/tripo/studio-orang.mjs`. **Disetujui user sebagai stok karakter seri (23 Des 2026):** pilih dari sini dulu sebelum membuat tokoh baru, dan jangan ubah tampilan ke-20 tokoh tanpa izin user. Belum tersambung ke jalur A maupun B.
@@ -134,7 +136,7 @@ Asisten di luar Claude Code (mis. ChatGPT) **tidak** memakai skill motion-format
 | 015 Wojtek | ditahan | **dilewati** atas permintaan user | — |
 | 024–025, 028–038 | ada, VO menyusul | belum | **selesai** (generator GPT, dirapikan Claude). Catatan: `qa/eps0NN/` |
 | 027 Schwerer Gustav | ada, VO menyusul | **draf versi Claude** (22 Des): 16 adegan, TOKOH_V2, SFX, pratinjau HTML privat. Papan: `papan-claude.md` | selesai + aset baru `pesawat-pengebom-40an` (`tools/forma/kit-pengebom.mjs`) |
-| 039 Lost Battalion | tidak dibuat (hanya naskah dan VO Inggris) | **VO asli terpasang** (25 Des, Vincent, 1 take): 19 adegan, episode pertama dengan tentara stok Tripo, SFX, pratinjau HTML privat. **Tampilan tentaranya disetujui user**; suara narator belum didengar user, MP4 belum dirender. Papan: `papan-claude.md` | 6 aset baru (`tools/forma/kit-argonne.mjs`, `pahat-tangan.py`), belum disetujui. Catatan: `qa/eps039/` |
+| 039 Lost Battalion | tidak dibuat (hanya naskah dan VO Inggris) | **VO asli terpasang** (25 Des, Vincent, 1 take): 19 adegan, episode pertama dengan tentara stok Tripo, SFX, pratinjau HTML privat. **Tampilan tentaranya disetujui user**; **hasil akhirnya dinilai user "udh bagus"** (25 Des, sesudah revisi tangan, bagian hitam, dan SFX); MP4 belum dirender. Jadikan contoh untuk episode perang berikutnya. Papan: `papan-claude.md` | 7 aset baru (`tools/forma/kit-argonne.mjs`, `pahat-tangan.py`), sudah dipakai di episode yang disetujui, belum disetujui sebagai stok. Catatan: `qa/eps039/` |
 | 026 Serangan Umum 1 Maret | ada, VO menyusul | **pilot**, versi Claude: TOKOH_V2, aset dan adegan sudah diperbaiki. Papan GPT: `papan.md`; papan Claude: `papan-claude.md`. Timing kata GPT disimpan di `kata-gpt.js` | selesai |
 
 Pelajaran dari perbandingan GPT vs Claude di 026: `motion/PANDUAN-PAPAN-CERITA.md`, bagian "Pelajaran dari banding 026".

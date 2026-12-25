@@ -115,6 +115,11 @@ contoh papan versi Claude: `motion/episodes/026-serangan-umum-1-maret/papan-clau
    - Menara sirene terbaca lampu jalan → aset wajib punya ciri fungsi yang jelas (4 corong pengeras, platform, tangga).
    - Teks di benda (kertas mesin tik, peti) harus bahasa adegan (Indonesia), bukan teks Inggris bawaan aset.
 
+**Pelajaran 039 (disetujui user, 25 Des 2026)**
+- Prajurit memakai tentara stok kita. Tulis di papan: pasukan, jumlah, gerak, dan ekspresi tiap orang; daftar pasukan di `docs/GERAK-3D.md`.
+- Tangan dari dekat: tulis apa yang dipegang dan posisi jempol serta jari.
+- Ledakan di `sfx.mjs` dibuat berlapis (`boom` + `flak` + `bigGun` + `rumble`), tembakan `gun` beruntun, yang terbesar di jeda kalimat VO. Penguatan akhirnya (`sfx-heboh.sh`) dikerjakan di sesi Claude.
+
 **Jumlah**
 - 10–15 adegan per episode, 3–6 detik per adegan. Momen penting (angka besar, ledakan, pengungkapan) diberi waktu lebih lama.
 

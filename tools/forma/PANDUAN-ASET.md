@@ -151,6 +151,7 @@ bagian tidak lulus kelas ini, sebagus apa pun bentuknya.
 - Dipotret minimal dari dua sudut plus satu close-up, dan lulus uji pemakaiannya (barang di tangan: `tools/tripo/uji-barang.cjs`).
 
 ## 4. Cek sebelum diserahkan
+- Aset yang tidak lewat Sculta (mis. `pahat-tangan.py`): `python tools/forma/cek-balik.py <glb>`; volume negatif = jaring terbalik, tampak bolong.
 - Kompilasi `--strict` tanpa error; src harus sama persis dengan hasil generator.
 - Uji di engine ASLI (`motion/kit/forma.js`: `formaAktor` + `formaSiap`), bukan lighting buatan sendiri. Kalau tersedia, pakai
   lembar uji repo: `motion/pustaka/glb-<nama>.txt` + `uji-<nama>.js` (contoh `uji-teater.js`).

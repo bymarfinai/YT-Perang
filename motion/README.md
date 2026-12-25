@@ -25,11 +25,7 @@ motion/tools/simpan.sh 007-pulau-run-manhattan                    # simpan balik
 ```
 
 ## Status
-| Episode | Status | Pratinjau |
-|---|---|---|
-| 007 Pulau Run ⇄ Manhattan | versi penuh + karakter seri (uji); SFX perlu dirapikan | artefak claude.ai (privat) |
-| 001 Czech Hedgehog | versi penuh, aset di-upgrade; adegan `munchen` akan diganti | artefak claude.ai (privat) |
-| 002 Ghost Army | versi penuh; aset & kamera perlu dikerjakan ulang | artefak claude.ai (privat) |
+Status semua episode: `AGENTS.md` §6 (001–023 juga di `SERAH-TERIMA.md` §3). Contoh episode perang terbaru yang disetujui user: 039.
 
 **Asisten lain (mis. ChatGPT)** yang menyiapkan bahan episode: baca [`PANDUAN-PAPAN-CERITA.md`](PANDUAN-PAPAN-CERITA.md) (papan cerita, naskah, aset, SFX; perakitan & render tetap di sesi Claude).
 
