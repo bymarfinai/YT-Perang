@@ -1,0 +1,5 @@
+# Kit alutsista YT-Perang — "ranjau-antitank-ring-jepang-33" (dibuat oleh tools/forma/kit-alut-amunisi-27.mjs; edit generatornya, bukan file ini)
+badan = revolve([(0,0),(0.078,0),(0.085,0.008),(0.085,0.03),(0.076,0.04),(0.04,0.045),(0,0.045)],segs=36) | move(0,0,0) | move(0,0,0) | mat("paint", color=(0.4863,0.4196,0.2471), roughness=0.6, metallic=0.1)
+r_tutup_kepala = revolve([(0,0.042),(0.02,0.042),(0.02,0.052),(0.014,0.058),(0.006,0.06),(0,0.06)],segs=20) | move(0,0,0) | move(0,0,0) | mat("brass", color=(0.7882,0.6275,0.2902), roughness=0.35, metallic=0.6)
+sabuk = inst(box(0.17,0.016,0.004) | mat("canvas", color=(0.5529,0.5294,0.3843), roughness=0.95, metallic=0), at=[(0,0,0.046)], name="sabuk")
+cincin = inst(torus(.011,.0024,segs=20) | mat("paint", color=(0.6392,0.6588,0.6745), roughness=0.38, metallic=0.45), at=[(0.091,0,0.024),(0,0.091,0.024),(-0.091,0,0.024),(0,-0.091,0.024)], rot=[(0,0,0),(0,0,90),(0,0,180),(0,0,270)], name="cincin")

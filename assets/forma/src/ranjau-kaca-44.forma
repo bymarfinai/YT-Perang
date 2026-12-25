@@ -1,0 +1,6 @@
+# Kit alutsista YT-Perang — "ranjau-kaca-44" (dibuat oleh tools/forma/kit-alut-amunisi-27.mjs; edit generatornya, bukan file ini)
+mangkuk = revolve([(0,0),(0.052,0),(0.06,0.006),(0.068,0.05),(0.071,0.082),(0.076,0.086),(0.076,0.096),(0,0.096)],segs=34) | move(0,0,0) | move(0,0,0) | mat("paint", color=(0.6157,0.7529,0.6824), roughness=0.12, metallic=0.05)
+r_tutup_piring = revolve([(0,0.095),(0.072,0.095),(0.074,0.1),(0.068,0.106),(0.02,0.108),(0,0.108)],segs=34) | move(0,0,0) | move(0,0,0) | mat("paint", color=(0.6157,0.7529,0.6824), roughness=0.12, metallic=0.05)
+r_tutup_kenop = revolve([(0,0.104),(0.018,0.104),(0.018,0.114),(0,0.114)],segs=20) | move(0,0,0) | move(0,0,0) | mat("paint", color=(0.3647,0.3922,0.4078), roughness=0.6, metallic=0.12)
+alur0 = revolve([(0,0.03),(0.0665,0.03),(0.0675,0.034),(0,0.034)],segs=34) | move(0,0,0) | move(0,0,0) | mat("paint", color=(0.5255,0.6706,0.6039), roughness=0.15, metallic=0.05)
+alur1 = revolve([(0,0.062),(0.071,0.062),(0.072,0.066),(0,0.066)],segs=34) | move(0,0,0) | move(0,0,0) | mat("paint", color=(0.5255,0.6706,0.6039), roughness=0.15, metallic=0.05)
