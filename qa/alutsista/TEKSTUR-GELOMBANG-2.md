@@ -37,7 +37,7 @@ Isi folder aset bertambah ±1,47 GB; data yang perlu diunduh dari git bertambah 
 - Rudal: letak loreng `radar-rantai-panel-rebah-83` dan `pengacau-rantai-tiang-duri-10`, perisai kabin `peluncur-roket-empat-rangka-panjang-52`, dinding silo `rudal-silo-dangkal-80` dan `rudal-pencegat-silo-kerucut-95`.
 - 2 kapal pangkalan modern (`kapal-pangkalan-geladak-panggung-17`, `kapal-pangkalan-tangki-21`) yang geladak bajanya terbaca sebagai papan kayu didaftarkan di `GELADAK_BAJA` (`tanam-tekstur.py`).
 - `kapal-selam-si-kecil-37`: sumbernya gagal dikompilasi karena garis air tepat di sambungan lambung. Garis airnya dinaikkan 2 cm.
-- Generator gelombang pertama yang ikut berubah memakai nilai bawaan lama, jadi aset gelombang pertama tidak berubah.
+- Tidak ada berkas aset gelombang pertama yang berubah. Tapi beberapa generatornya dan aturan kapal di `tanam-tekstur.py` ikut dibetulkan, jadi kalau aset gelombang pertama nanti dibangun atau ditekstur ulang, hasilnya bisa sedikit beda.
 
 ## Bentuk yang bergeser
 
