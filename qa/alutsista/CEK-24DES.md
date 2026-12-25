@@ -70,7 +70,7 @@ Catatan kapal: hanya bagian yang bergerak (`r_*`) yang punya nama, sisanya tanpa
 
 Tabel dan uji di atas adalah keadaan sebelum ini. Semua aset `kit-alut-senjata*` (149) dan `kit-alut-amunisi*` (72) sudah ditanam tekstur, dari bentuk commit `eb21283`. Total 175 MB, paling berat 1,8 MB. Contoh: `senjata-banding.jpg` (kiri polos, kanan bertekstur), `senjata-mesin.jpg` (di mesin video).
 
-Berkasnya di `assets/forma/<kunci>.glb` (branch `claude/optimistic-goodall-dkc4dl`), masuk repo publik atas izin user. Kalau perlu dibuat ulang: `tanam-tekstur.py <kunci>` dari bentuk asli, sekitar 1 jam untuk semuanya (4 proses).
+Berkasnya di `assets/forma/<kunci>.glb` (di `main` sejak 25 Des 2026), masuk repo publik atas izin user. Kalau perlu dibuat ulang: `tanam-tekstur.py <kunci>` dari bentuk asli, sekitar 1 jam untuk semuanya (4 proses).
 
 Yang dicek: 221 punya 3 gambar tekstur; nama bagian, ukuran, dan jumlah segitiga cocok dengan aslinya; semuanya dilihat dari 2 sudut; 8 aset dicoba di mesin video tanpa error (`motion/pustaka/uji-alut-senjata.js`). Belum dicoba di tangan tokoh.
 
@@ -105,7 +105,7 @@ Sisa ringan, tidak wajib: `angkut-rudal-tingkat-bawah-25`, `drone-badan-kembar-1
 ## Cara menggabung dengan `claude/gerak-mocap`
 
 - Perubahan generator ada di `tools/forma/perbaikan-alutsista-25des.patch` (17 kit, dari commit `45dcd0f`; sudah dicoba dan cocok di `4e5030f`). Pasang di branch itu: `git apply tools/forma/perbaikan-alutsista-25des.patch`. **Belum terpasang di sana**; tanpa ini, membangun ulang aset mengembalikan cacatnya.
-- Untuk `.glb` dan `.forma` yang ada di kedua branch, ambil yang dari `claude/optimistic-goodall-dkc4dl`.
+- Untuk `.glb` dan `.forma` yang ada di kedua branch, ambil yang dari `claude/optimistic-goodall-dkc4dl`. (Sudah digabung ke `main` 25 Des 2026 tanpa bentrok.)
 - Alat bersama yang berubah juga menggeser sedikit aset lain yang tidak bermasalah. Itu tidak dibangun ulang.
 - Urutan bangun: kit → `forma-build` → `ringkas-glb.mjs`. Khusus kapal tambah `node tools/forma/kit-alut-laut.mjs --rapatkan <kunci…>`. Lalu `cek-kedip.mjs`, baru tanam tekstur.
 - Cara menghindari kedip: beda minimal 5 mm (kendaraan) atau 3–5 cm (kapal), atau potong bagian yang tertutup.
