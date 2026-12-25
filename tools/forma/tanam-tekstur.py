@@ -380,7 +380,7 @@ LOGAMAN = ('paint', 'olive', 'green', 'iron', 'black', 'rubber', 'chrome', 'bras
 BAWAAN = dict(paint=_LOGAM, olive=_LOGAM, green=_LOGAM, iron={'karat': .25}, leather={'butir': .003}, canvas={'benang': .0045}, oak={'skala': .6, 'kontras': .62}, wood={'skala': .6, 'kontras': .65}, planks={'skala': .55, 'kontras': .6})
 BAGIAN = [(r'lambung_bawah|^skeg', {'pola': 'cat', 'dasar': 'logam', 'aus': .3}), (r'kain|selimut|ransel|^tas$|perban|kasa|rumbai', {'pola': 'kain'}), (r'dinding_bak|ujung_bak|palang_|daun_jende|daun_kisi|(?<!s)pion|pensil', {'dasar': 'kayu', 'aus': .2}), (r'benang|jalan|jarum|pita|muka|meter|antena', {'pola': 'polos'})]
 # alutsista: nama bagiannya lain ("spion" bukan pion, "kanopi_muka" bukan muka jam), jadi aturannya sendiri
-BAGIAN_ALUT = [(r'kain|selimut|ransel|^tas$|perban|kasa|rumbai', {'pola': 'kain'}), (r'(^|_)(pion|pensil)\d*$', {'dasar': 'kayu', 'aus': .2}), (r'benang|jarum|jam_muka|^awak_.*_pita', {'pola': 'polos'})]
+BAGIAN_ALUT = [(r'kain|selimut|ransel|^tas$|perban|kasa|rumbai', {'pola': 'kain'}), (r'(^|_)(pion|pensil)\d*$', {'dasar': 'kayu', 'aus': .2}), (r'benang|jarum|jam_muka|^awak_.*_pita|(layar|jam|peta|telegraf|trim|kertas|sekering)\w*_(garis|muka|kontur|jalur)|layar_kaca', {'pola': 'polos'})]
 # stok senjata & amunisi alutsista: di sumbernya hampir semua bagian berbahan 'paint'; bahan aslinya dibaca dari warna, kilap, dan nama bagian
 def gaya_senjata(k, nm, amunisi):
     ada = lambda q: re.search(q, nm); c = k.w; s = float((c.max() - c.min()) / max(.02, c.max())); merah = c[0] > c[2] * 1.5 and c[0] > c[1] * 1.3; BAJA = {'pola': 'logam', 'logam': .66, **({'bersih': .75} if amunisi and c.min() > .5 else {})}; CAT = {'pola': 'cat', 'dasar': 'logam', 'aus': .3, 'belang': .3 if amunisi else .7}
@@ -435,7 +435,7 @@ def garap(kunci):
         for g in (g for g in grup.values() if len(g) > 1):
             besar, rantai = max(max(o.dimensions) for o in g), re.search(r'rantai[lr]_\d', g[0].name)
             if rantai or besar < max(.16, .008 * pjg) or (g[0].data.materials[0].name.split('.')[0] in LOGAMAN and len(g) >= 4 and besar < max(1.3, .035 * pjg)):
-                w = min(g, key=lambda o: o.matrix_world.translation.z) if rantai else g[len(g) // 2]; kembar.update({o: w for o in g if o != w})
+                w = min(g, key=lambda o: o.matrix_world.translation.z) if rantai else _menyendiri(g) if AL else g[len(g) // 2]; kembar.update({o: w for o in g if o != w})
         obs = [o for o in obs if o not in kembar]; wakil = set(kembar.values())
     if BS:   # ratusan bagian: dibersihkan sekali jalan
         for o in obs:
@@ -533,6 +533,10 @@ def garap(kunci):
     for o in semua: o.hide_render = False
     bpy.ops.export_scene.gltf(filepath=keluar, export_format='GLB', export_image_format='AUTO', export_yup=True, export_apply=True, export_extras=False, export_animations=False, export_skins=False, export_morph=False)
     _oklusi(keluar, bool(AL)); tri = sum(len(p.vertices) - 2 for o in semua for p in o.data.polygons); print(f'✔ {kunci}  {os.path.getsize(keluar) / 1024:.0f} KB  {tri} segitiga  {px}px  isi UV {ada.mean() * 100:.0f}%', flush=True)
+def _menyendiri(g):   # wakil bentuk kembar = yang tetangganya paling jauh: roda tunggal depan, bukan roda ganda yang ketutup dan gelap
+    if len(g) > 400: return g[len(g) // 2]
+    p = np.array([o.matrix_world.translation for o in g], F32); d = np.linalg.norm(p[:, None] - p[None], axis=-1); np.fill_diagonal(d, 1e9); d = np.round(d.min(1), 2)
+    return g[int(np.flatnonzero(d >= d.max() - .02)[(d >= d.max() - .02).sum() // 2])]
 def _luas_uv(o):
     me = o.data; n = len(me.loops); u = np.empty(n * 2, F32); me.uv_layers.active.data.foreach_get('uv', u); u = u.reshape(-1, 2); me.calc_loop_triangles(); t = np.empty(len(me.loop_triangles) * 3, np.int32); me.loop_triangles.foreach_get('loops', t); q = u[t].reshape(-1, 3, 2); a, b = q[:, 1] - q[:, 0], q[:, 2] - q[:, 0]
     return float(np.abs(a[:, 0] * b[:, 1] - a[:, 1] * b[:, 0]).sum() / 2)
