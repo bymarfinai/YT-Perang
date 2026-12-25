@@ -118,7 +118,7 @@ aset('rudal-antiudara-blok-tanpa-meriam-24', { ...KR, nama: 'Truk delapan roda b
    C. AMERIKA SERIKAT
    ===================================================================================================== */
 /* LAV-AD: P 6,39 × L 2,5 m. Ciri: delapan roda kecil rapat, menara dengan MERIAM PUTAR lima laras di sisi kanan dan DUA KOTAK empat rudal di kiri-kanan. */
-aset('meriam-antiudara-laras-putar-delapan-roda-98', { ...MA, nama: 'Kendaraan delapan roda meriam putar dan rudal', acuan: 'LAV-AD (tinggi perkiraan)', tahun: 1998, ukuran: [2.5, 6.39, 2.95] }, K => {
+aset('meriam-antiudara-laras-putar-delapan-roda-98', { ...MA, nama: 'Kendaraan delapan roda meriam putar dan rudal 1998', acuan: 'LAV-AD (tinggi perkiraan)', tahun: 1998, ukuran: [2.5, 6.39, 2.95] }, K => {
   const LR = LORENG_NATO, cat = CAT(HIJAU_NATO), cat2 = CAT(gelap(HIJAU_NATO)), z1 = 1.9, y = .75, z = z1; ranrod(K, { cat, cat2, L: 6.3, W: 2.5, z0: .55, z1, as: [-2.05, -.95, .55, 1.65], R: .5, WB: .3, hidung: 1.7, zh: 1.02, LR, benih: 3, mesin: [-.5, -.75, .8, .7] });
   menara(K, { poli: [[-.42, y - .75], [.42, y - .75], [.6, y - .3], [.6, y + .75], [-.6, y + .75], [-.6, y - .3]], y, z, t: .72, k: .84, cat, cat2, LR, benih: 6, cincin: .75 }); palkaKecil(K, 'palkam', -.2, y + .3, z + .715, .26, .24, cat2, { induk: 'alas' }); optik(K, 'r_alas_', .28, y - .15, z + .9, .75, cat2);
   K.add('r_laras_as', silinder(.09, 1.5, 0, y, z + .42, 'x', 14), cat2); K.part('laras', [0, y, z + .42], { induk: 'alas', gerak: ['x', .14, -1.1] }); K.add('r_laras_rumah', `${kotak(.3, 1.0, .34, .74, y - .1, z + .3, .05)}`, cat2); gatling(K, 'putar', .74, y - .58, z + .3, { n: 5, L: 1.75, rk: .06, r: .018 });

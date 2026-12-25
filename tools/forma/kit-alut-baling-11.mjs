@@ -170,7 +170,7 @@ pesawat('penukik-ekor-besar-43', ['Pengebom tukik ekor besar', KS, 'Curtiss SB2C
 }, (K, J) => K.add('kait', pipa([[0, J.Y(9.4), 2.16], [0, J.Y(10.7), 2.38], [0, J.Y(10.85), 2.28]], .025), GELAP));
 
 /* Ciri: penerus Kate: badan ramping, baling empat bilah, sirip tegak MENDONGAK KE DEPAN khas, torpedo digantung agak ke kanan, tiga awak di kanopi panjang. P 10,87 × L 14,89 × T 3,8 */
-pesawat('torpedo-gunung-surga-43', ['Pesawat torpedo kapal induk 1943', KS, 'Nakajima B6N2 Tenzan', 1943, [14.89, 10.87, 3.8]], {
+pesawat('torpedo-gunung-surga-43', ['Pesawat torpedo kapal induk Jepang 1943', KS, 'Nakajima B6N2 Tenzan', 1943, [14.89, 10.87, 3.8]], {
   cat: { atas: '#3f4d3a', bawah: '#a9ada6', hidung: '#2b2d30', spinner: '#6a5648' }, k: .25, bidik: 1,
   badan: [[1.5, .64, .64, .68, 2.05, 2.05], [2.4, .62, .64, .74, 2.05, 2.1], [3.8, .56, .68, .72, 2.06, 2.1], [5.6, .46, .64, .62, 2.1], [7.4, .32, .46, .44, 2.16], [9.2, .15, .27, .22, 2.24], [10.6, .03, .1, .08, 2.32]],
   mesin: { s: .75, z: 2.05, R: .67, L: 1.0, mulut: .46, n: 7, baris: 2 }, kipas: { s: .5, z: 2.05, R: 1.7, n: 4, lebar: .28, spinner: [.24, .58] },

@@ -28,7 +28,7 @@ const benjol = (K, J, x, s, z, a, b, c) => DUA.forEach(([k, n]) => K.add('benjol
 
 /* ================= jet siluman ================= */
 /* Ciri: badan gemuk F-35 dengan sayap JAUH lebih lebar bergaris lipat, ekor besar, roda depan ganda berbatang katapel, kait pendarat. P 15,7 × L 13,11 × T 4,48 */
-siluman('jet-siluman-kapal-induk-19', ['Jet siluman kapal induk', G5, 'F-35C', 2019, [13.11, 15.7, 4.48]], {
+siluman('jet-siluman-kapal-induk-19', ['Jet siluman kapal induk satu mesin', G5, 'F-35C', 2019, [13.11, 15.7, 4.48]], {
   warnai: { atas: '#71797e', bawah: '#7c8489', sirip: '#71797e', radom: '#646c71' }, panjang: 15.6,
   badan: [lancip(0, 1.95), segi(.3, [2.09, .08, 2.08, .16, 2.03, .22, 1.94, .15, 1.84, .08, 1.8]), segi(1.2, [2.24, .16, 2.23, .33, 2.13, .44, 1.96, .32, 1.71, .16, 1.64]), segi(2.4, [2.34, .22, 2.32, .46, 2.2, .59, 1.99, .45, 1.65, .22, 1.55]), segi(3.8, [2.46, .3, 2.44, .6, 2.28, .76, 2.03, .6, 1.54, .3, 1.38]), segi(5.2, [2.62, .38, 2.58, .72, 2.36, .9, 2.08, .74, 1.45, .42, 1.2]), segi(7.2, [2.88, .4, 2.82, 1.02, 2.5, 1.42, 2.14, 1.22, 1.42, .72, 1.06]), segi(10, [2.92, .42, 2.86, 1.05, 2.5, 1.5, 2.12, 1.26, 1.42, .72, 1.06]), segi(12.5, [2.74, .4, 2.68, .92, 2.42, 1.3, 2.08, 1.0, 1.52, .55, 1.26]), segi(14.2, [2.52, .3, 2.48, .52, 2.32, .64, 2.0, .52, 1.62, .3, 1.46])],
   radom: 1.35, panel: [2.6, 5.9, 8.2, 10.4, 12.4],
