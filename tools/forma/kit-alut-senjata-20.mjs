@@ -45,7 +45,7 @@ const buat = pabrik(ASET, DATA);
    1. ZAMAN KUNO & TOMBAK PANJANG
    ===================================================================================================== */
 /* Helm Korintus: kubah perunggu menutup muka, lubang mata almond, pelindung hidung, celah tegak di mulut, jambul rambut kuda merah memanjang. T 420 dengan jambul */
-buat('helm-tertutup-yunani', { nama: 'Helm tertutup Yunani kuno', kelompok: TAJAM, acuan: 'helm Korintus', tahun: -500, tanah: true, t: .41 }, G => {
+buat('helm-tertutup-yunani', { nama: 'Helm tertutup Yunani kuno', kelompok: TAJAM, acuan: 'helm Korintus', tahun: -500, tanah: true, t: .38 }, G => {
   const luar = [[104, 0], [112, 20], [112, 70], [118, 130], [116, 180], [98, 232], [60, 266], [0, 278]], bubut = (p, k) => `revolve([(0,${m(p[0][1] - k)}),${p.map(([r, z]) => `(${m(Math.max(0, r - k))},${m(z - (z ? k : k))})`).join(',')}],segs=40)`;
   const cungkil = p => `extrude2d([${p.map(([x, z]) => `(${m(x)},${m(z)})`).join(',')}], z0=.03, z1=.22) | rot(90,0,0)`, mata = s => [[8, 104], [18, 88], [46, 92], [66, 108], [48, 126], [20, 126]].map(([x, z]) => [x * s, z]);
   const P = s => (s > 0 ? mata(1) : mata(-1).reverse());
@@ -54,11 +54,11 @@ buat('helm-tertutup-yunani', { nama: 'Helm tertutup Yunani kuno', kelompok: TAJA
   G.K.add('gelap', 'sphere(1,segs=24) | scale(.086,.115,.12) | move(0,0,.125)', HITAM); G.K.add('gelang', `torus(.1165,.004,segs=36) | scale(.86,1.12,1) | move(0,0,.176)`, KUNINGAN);
   G.pel('hidung', [[126, 148, 5], [140, 118, 10], [138, 70, 4], [128, 66, 3], [120, 110]], 13, PERUNGGU, { b: 3 });
   // jambul: alas logam mengikuti punggung kubah, rambut kuda berdiri di atasnya
-  const L = [[128, 172], [118, 224], [78, 268], [20, 290], [-40, 286], [-92, 254], [-124, 196], [-140, 126]]; G.pel('jambul_alas', pita(licin(L, 2), () => 18), 20, KUNINGAN, { b: 3 });
+  const L = [[128, 172], [118, 224], [78, 268], [20, 290], [-40, 286], [-92, 254], [-124, 196], [-140, 126]]; G.pel('jambul_alas', pita(licin(L, 2), () => 46), 20, KUNINGAN, { b: 3 });
   G.pel('jambul', [...licin(L, 2), ...licin([[-196, 90], [-186, 210], [-126, 318], [-44, 372], [34, 376], [106, 342], [150, 276], [164, 200]], 2)], 26, MERAHTUA, { b: 9, n: 2 });
 });
 /* Sarissa: tombak raksasa dua batang disambung selongsong besi di tengah, mata daun kecil, tapak lancip besar bersirip sebagai pemberat. P 5800, dipegang di seperempat belakang */
-buat('tombak-raksasa-makedonia', tajam('Tombak raksasa Makedonia', 'sarissa', -335, 5.8), G => {
+buat('tombak-raksasa-makedonia', tajam('Tombak raksasa Makedonia', 'sarissa', -335, 6.1), G => {
   tegak(G, 'batang', [[18, -1000], [19, 0], [18, 1300], [15.5, 4200], [14, 4330]], KAYUABU, { seg: 14 }); tegak(G, 'sambungan', [[20, 1220], [23, 1226], [23, 1394], [20, 1400]], BESITUA, { seg: 18 });
   duaMata(G, [[-1460, 1, 1], [-1330, 20, 20], [-1200, 14, 14]], BESITUA, 'tapak'); [0, 1].forEach(i => G.K.add('tapak_sirip' + i, `box(.05,.005,.17) | rot(0,0,${45 + i * 90}) | move(0,0,-1.29)`, BESITUA)); tegak(G, 'tapak_leher', [[14, -1210], [21, -1200], [21, -1000], [19, -985]], BESITUA, { seg: 14 });
   tegak(G, 'leher', [[16, 4310], [17, 4320], [10, 4420], [8, 4430]], BESITUA, { seg: 12 }); duaMata(G, [[4390, 6, 6], [4450, 24, 7], [4500, 22, 5], [4640, 1, 1]], BAJA); lilit(G, -70, 70, 12, 19.6, 19.6, KULIT, 2.4); G.kiri(0, 0, 700);
@@ -99,7 +99,7 @@ buat('gada-bersirip', tajam('Gada bersirip', 'flanged mace', 1480, .64), G => {
 });
 /* Pedang pelaut (cutlass): bilah pendek lebar agak lengkung, pelindung tangan pelat besi berbentuk angka delapan, gagang kayu/besi hitam. P 720 */
 buat('pedang-pendek-pelaut', tajam('Pedang pendek pelaut', 'cutlass angkatan laut 1804', 1804, .84), G => {
-  bilah(G, duaTepi(48, 740, 10, u => [-19 + 26 * u * u * .3 - 22 * u ** 2, 19 - 14 * u ** 2 - 30 * Math.max(0, u - .85) * 2]), 7); alur(G, 80, 560, 3.5, 7.6, GELAP, -8);
+  bilah(G, duaTepi(48, 740, 10, u => [-19 - 14 * u ** 2, 19 - 14 * u ** 2 - 150 * Math.max(0, u - .8) ** 1.1], [-31, 756]), 7); alur(G, 80, 560, 3.5, 7.6, GELAP, -8);
   G.K.add('cakram', `cyl(.046,.0035,segs=30) | add(cyl(.040,.0035,segs=30) | move(0,-.056,0)) | move(0,-.012,.046)`, GELAP); G.jarak(-34, 108); G.pel('busur_tangan', pita(licin([[96, 44], [92, 0], [70, -48], [30, -74], [-4, -80]], 3), () => 6), 30, GELAP, { b: 2 });
   tegak(G, 'gagang', [[13, -74], [15, -60], [14, 0], [15, 34], [13, 44]], GELAP, { seg: 18 }); lilit(G, -58, 30, 9, 15, 15, HITAM, 1.8); G.bola('kepala', 16, 17, 10, 0, 0, -78, GELAP, 16);
 });
@@ -114,7 +114,7 @@ buat('bayonet-jarum-segitiga', tajam('Bayonet jarum segitiga', 'bayonet soket se
   G.pel('siku', pita(licin([[12, 34], [26, 44], [32, 62], [33, 90]], 3), u => 13 - 3 * u), 11, BESITUA, { b: 3, n: 2 }); G.K.add('bilah', `loft([${[[84, 9.5], [120, 10], [330, 7.5], [462, 4], [476, .6]].map(([z, r]) => `(${m(z)},[${[[0, 1], [-.22, .1], [-.95, -.55], [0, -.32], [.95, -.55], [.22, .1]].map(([x, y]) => `(${m(x * r)},${m(y * r - 33)})`).join(',')}])`).join(',')}])`, BAJA); G.jarak(45);
 });
 /* Gada parit: tongkat kayu bubut dengan kepala dibungkus sabuk besi dan paku sol berderet, tali pergelangan. P 420 */
-buat('gada-parit-17', tajam('Gada parit 1917', 'trench club Perang Dunia I', 1917, .44), G => {
+buat('gada-parit-17', tajam('Gada parit 1917', 'trench club Perang Dunia I', 1917, .48), G => {
   tegak(G, 'tangkai', [[13, -110], [19, -98], [15, -80], [15, 0], [14, 90], [18, 160], [27, 200], [29, 260], [27, 310], [20, 324], [0, 326]], WALNUT, { seg: 20 }); [198, 246, 292].forEach((z, i) => tegak(G, 'sabuk' + i, [[29.5, z], [31, z + 2], [31, z + 18], [29.5, z + 20]], BESITUA, { seg: 22 }));
   G.K.ulang('paku', 'cone(.0062,.002,.013,segs=8) | rot(0,90,0) | move(.0355,0,0)', [208, 256, 302].flatMap(z => Array.from({ length: 9 }, () => [0, 0, z / 1e3])), BAJA, [0, 1, 2].flatMap(i => Array.from({ length: 9 }, (_, k) => [0, 0, k * 40 + i * 20]))); G.jarak(-42, 42);
   G.ul('pasak_atas', 'sphere(.006,segs=8)', [[0, 0, 326], [12, 0, 324], [-12, 0, 324], [0, 12, 324], [0, -12, 324]], BAJA); G.pip('tali', lentur([[0, 14, -92], [6, 34, -112], [4, 40, -138], [-6, 26, -146], [-4, 8, -124], [0, -14, -92]], 4), 2.4, KULIT); lilit(G, -66, 40, 10, 15.4, 15.4, TALI, 1.6);
@@ -133,7 +133,7 @@ buat('busur-silang-berengkol', { nama: 'Busur silang berengkol', kelompok: TAJAM
    3. TIMUR TENGAH, INDIA, FILIPINA
    ===================================================================================================== */
 /* Shamshir: bilah sangat ramping dengan lengkung dalam merata sampai ujung, pelindung silang kecil berlidah, gagang menekuk tajam ke depan, pangkal seperti kepala pistol. Tali 930 */
-buat('pedang-lengkung-persia', tajam('Pedang lengkung Persia', 'shamshir', 1650, .9), G => {
+buat('pedang-lengkung-persia', tajam('Pedang lengkung Persia', 'shamshir', 1650, .95), G => {
   const c = u => 26 * u - 175 * u * u; bilah(G, duaTepi(50, 830, 14, u => [c(u) - 15 + 6 * u, c(u) + 15 - 8 * u - 8 * Math.max(0, u - .9) * 10 * .5], [c(1) - 6, 846]), 6.5);
   G.pel('pelindung', [[-58, 34, 4], [-52, 46, 5], [-10, 48, 4], [0, 76, 4], [10, 48, 4], [52, 46, 5], [58, 34, 4], [52, 30, 4], [10, 28, 4], [0, 6, 4], [-10, 28, 4], [-52, 30, 4]], 13, KUNINGAN, { b: 3 });
   G.pel('gagang', pita(licin([[0, 34], [-2, 0], [2, -40], [16, -66], [44, -82]], 4), u => 28 - 3 * Math.sin(u * 3) + 3 * u), 25, GADING, { b: 9, n: 3 }); G.pel('tutup', [[34, -62, 5], [60, -66, 6], [58, -98, 8], [36, -100, 8]], 27, KUNINGAN, { b: 6, n: 2 }); G.ul('paku', 'cyl(.003,.0262,segs=8,axis=x)', [[0, -1, 14], [0, 0, -28]], BAJA);
@@ -159,7 +159,7 @@ const pedangJepang = (G, { L, lebar, tebal = 7, lengkung, tsuba, gagangP, saya =
 
 /* Wakizashi: pendamping katana, bilah 50 cm lengkung ringan, gagang satu tangan. P 720 */
 buat('pedang-pendamping-jepang', tajam('Pedang pendamping Jepang', 'wakizashi', 1600, .72), G => pedangJepang(G, { L: 500, lebar: 28, lengkung: 34, tsuba: 34, gagangP: 170, warna: CAT('#6d2a26', .8) }));
-/* Tanto: belati hampir lurus tanpa lekuk, pelindung kecil, sarung pernis merah terpisah di sampingnya (r_sarung) */
+/* Tanto: belati hampir lurus tanpa lekuk, pelindung kecil, gagang kulit pari berlilit tali. P 400 */
 buat('belati-jepang', tajam('Belati Jepang', 'tanto', 1550, .4), G => {
   pedangJepang(G, { L: 245, lebar: 27, lengkung: 5, tsuba: 25, gagangP: 118, warna: CAT('#22333a', .8) });
 });
@@ -199,8 +199,8 @@ buat('perisai-kulit-zulu', { nama: 'Perisai kulit Zulu', kelompok: TAJAM, acuan:
   G.pip('pegangan', lentur([[0, 10, 70], [0, -30, 40], [0, -34, 0], [0, -30, -40], [0, 10, -70]], 3), 8, KULIT); G.pusat(-26, 0);
 });
 /* Bumerang berburu: sudut lebar ±125 derajat, satu lengan lebih panjang, garis cat krem-oker. Rentang 700 */
-buat('bumerang-berburu', tajam('Bumerang berburu', 'bumerang Aborigin (kylie)', 1770, .52), G => {
-  const L = licin([[-14, -74], [0, 0], [26, 120], [82, 236], [178, 318], [300, 366], [404, 388]], 5); G.pel('badan', pita(L, u => 40 + 22 * Math.sin(Math.PI * Math.min(1, u * 1.05)) * (u < .97 ? 1 : .9)).map(p => [...p, 6]), 13, KAYUTUA, { b: 5.5, n: 2 });
+buat('bumerang-berburu', tajam('Bumerang berburu', 'bumerang Aborigin (kylie)', 1770, .48), G => {
+  const L = licin([[-14, -74], [0, 0], [26, 120], [82, 236], [178, 318], [300, 366], [404, 388]], 5); G.pel('badan', pita(L, u => 40 + 22 * Math.sin(Math.PI * Math.min(1, u * 1.05)) * 1 - 26 * Math.max(0, u - .93) * 12 - 20 * Math.max(0, .05 - u) * 14).map(p => [...p, 6]), 13, KAYUTUA, { b: 5.5, n: 2 });
   const garis = (i0, i1, geser) => pita(L.slice(i0, i1).map((p, i, a) => { const q = a[Math.min(a.length - 1, i + 1)], r = a[Math.max(0, i - 1)], l = Math.hypot(q[0] - r[0], q[1] - r[1]); return [p[0] + ((q[1] - r[1]) / l) * geser, p[1] - ((q[0] - r[0]) / l) * geser]; }), () => 5); [[8, 28, 12, KRIM_TALI], [8, 28, -12, KRIM_TALI], [10, 26, 0, CAT('#a4532c', .8)]].forEach(([a, b, g, w], i) => G.pel('garis' + i, garis(a, b, g), 13.8, w, { b: .4 })); lilit(G, -30, 34, 7, 22, 8, TALI, 2);
 });
 /* Macuahuitl: dayung kayu datar dengan bilah obsidian hitam berderet di kedua sisi, gagang bulat bertali. P 760 */
