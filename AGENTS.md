@@ -87,7 +87,7 @@ Supaya semua sesi Claude memakai skill yang sama:
 | SFX lebih heboh tanpa menutupi narator | `motion/tools/sfx-heboh.sh`, dijalankan sesudah `sfx.mjs`; di adegan pasang `vol: 1` | Ya |
 | Cek narator kalah oleh efek | `motion/tools/cek-campur.py <EP> <sfx.mp3>` | Ya |
 | Cek jaring terbalik (tangan dan benda pahat) | `tools/forma/cek-balik.py` | Ya |
-| Kit motion kita | `motion/kit/` (`seri.js`, `forma.js`, `meja.js`, `tokoh.js`, `medan.js`, `samudra.js` (laut lepas, ledakan, tiang air, tali, tangan IK), …), `motion/tools/` | Ya |
+| Kit motion kita | `motion/kit/` (`seri.js`, `forma.js`, `meja.js`, `tokoh.js`, `medan.js`, `samudra.js` (laut lepas, ledakan, tiang air, tali, tangan IK), `barisan.js` (barisan jauh dari tentara stok, jarak ±25 m ke atas), …), `motion/tools/` | Ya |
 | Sculta/Forma | npm `sculta-3d` | Program tidak; generator, `.forma`, dan `.glb` ya |
 | Tanam tekstur (Blender `bpy`, GPL) | `tools/forma/tanam-tekstur.py`; `bpy` dipasang di venv di luar repo | Skrip kita ya; Blender tidak |
 | CozyClay (AGPL) | klon terpisah, hanya untuk memanggang gerak | Kodenya **tidak**; hasil panggang `assets/gerak/*.json` ya. Lihat `tools/cozyclay/README.md` |
@@ -139,7 +139,8 @@ Asisten di luar Claude Code (mis. ChatGPT) **tidak** memakai skill motion-format
 | 041 Tanker Ohio | tidak dibuat (hanya naskah Inggris, VO belum ada, waktu kata perkiraan) | **draf dirakit** (25 Des): 18 adegan, laut lepas `motion/kit/samudra.js`, 11 tentara/warga stok, SFX, pratinjau HTML privat, tanpa narator. Belum dilihat user. Papan: `papan-claude.md` | 5 aset baru (`tools/forma/kit-pedestal.mjs`, `bangkai-pesawat.py`), belum disetujui user. Catatan: `qa/eps041/` |
 | 042 Old 666 | tidak dibuat (hanya naskah Inggris, VO belum ada, waktu kata perkiraan) | **draf dirakit** (25 Des): 19 adegan, pantai prosedural, 4 awak stok, SFX, pratinjau HTML privat, tanpa narator. Belum dilihat user. Papan: `papan-claude.md` | 3 aset baru (`tools/forma/kit-petapasifik.mjs`), belum disetujui user. Catatan: `qa/eps042/` |
 | 043 USS Johnston | tidak dibuat (hanya naskah Inggris, VO belum ada, waktu kata perkiraan) | **draf dirakit** (25 Des): 18 adegan, laut lepas dengan jejak kapal melengkung dan tiang air berwarna (`motion/kit/samudra.js`), awak stok berseragam kerja, SFX, pratinjau HTML privat, tanpa narator. Belum dilihat user. Papan: `papan-claude.md` | 6 aset baru (`tools/forma/kit-samar.mjs`), belum disetujui user. Catatan: `qa/eps043/` |
-| 044–048 | tidak dibuat (naskah Inggris draf, waktu kata perkiraan) | belum. Naskah draf `docs/NASKAH-PERANG-041-048.md`, cek fakta dan usul perubahan kalimat `qa/FAKTA-042-048.md` | belum; pilihan stok dan yang harus dibuat: `qa/ASET-042-048.md` |
+| 044 Audie Murphy | tidak dibuat (hanya naskah Inggris, VO belum ada, waktu kata perkiraan) | **draf dirakit** (25 Des): 19 adegan, padang salju, 13 tentara/kru stok + barisan jauh ±250 orang (`motion/kit/barisan.js`), SFX, pratinjau HTML privat, tanpa narator. Belum dilihat user. Papan: `papan-claude.md` | 4 aset baru (`tools/forma/kit-murphy.mjs`), belum disetujui user. Catatan: `qa/eps044/` |
+| 045–048 | tidak dibuat (naskah Inggris draf, waktu kata perkiraan) | belum. Naskah draf `docs/NASKAH-PERANG-041-048.md`, cek fakta dan usul perubahan kalimat `qa/FAKTA-042-048.md` | belum; pilihan stok dan yang harus dibuat: `qa/ASET-042-048.md` |
 | 026 Serangan Umum 1 Maret | ada, VO menyusul | **pilot**, versi Claude: TOKOH_V2, aset dan adegan sudah diperbaiki. Papan GPT: `papan.md`; papan Claude: `papan-claude.md`. Timing kata GPT disimpan di `kata-gpt.js` | selesai |
 
 Pelajaran dari perbandingan GPT vs Claude di 026: `motion/PANDUAN-PAPAN-CERITA.md`, bagian "Pelajaran dari banding 026".
