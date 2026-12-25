@@ -1,0 +1,23 @@
+{
+ "dasar": "heli",
+ "besar": 0.75,
+ "tebal": 0.035,
+ "pejal": ["^(badan)$"],
+ "batasKupas": 0.1,
+ "buang": ["^badan_garis|_garis(_\\d+)?$"],
+ "bilah": {"rotor":[0.25,2.33,-1.86]},
+ "belah": {"x":0},
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":1.261,"atas":"badanatas","bawah":"badanbawah"},
+  {"dari":"gading","n":[0,1,0],"d":1.261,"atas":"gadingatas","bawah":"gadingbawah"}
+ ],
+ "rangka": [
+  {"j":"gading","id":"gading","dari":"^(r_bukaa_)?(badan|gelembung|gondola)$","z":[-0.62,0.62],"y":[1.44,1.44],"xy":[0,0],"n":40,"dalam":0.05,"tebal":0.05,"celah":0.012,"warna":"#9a9a62"}
+ ],
+ "isi": [
+  {"k":"aki","id":"aki","p":[0.136,1.228,1.283]},
+  {"k":"pemadam","id":"pemadam","p":[-0.101,1.228,-2.102]}
+ ],
+ "item": [],
+ "tempel": ["^(sirip)$"]
+}

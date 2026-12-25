@@ -1,0 +1,49 @@
+{
+ "dasar": "selam",
+ "besar": 0.3,
+ "panjang": 11.5,
+ "tebal": 0.03,
+ "batasKupas": 0.03,
+ "pejalKotak": [
+  [-0.78,1.45,-5.75,0.78,2.1,5.75],
+  [-0.8,0.5,-5.75,0.8,1.45,5.75],
+  [-0.46,1.5,-4.6,0.46,2.17,5.18]
+ ],
+ "tempelKotak": [
+  [-0.7,0.76,-1.11,-0.5,1.1,2.49],
+  [0.5,0.76,-1.11,0.7,1.1,2.49],
+  [-0.89,0.28,-2.51,-0.35,0.82,3.89],
+  [0.35,0.28,-2.51,0.89,0.82,3.89]
+ ],
+ "bagian": [
+  {"id":"siripdiam","kotak":[-0.55,0.7,-6.23,0.55,1.8,-5.45]}
+ ],
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":1.35,"atas":"ka","bawah":"kb"},
+  {"dari":"ka","n":[0,0,1],"d":2.99,"atas":"atasd","bawah":"kax"},
+  {"dari":"kax","n":[0,0,1],"d":-2.3,"atas":"atast","bawah":"atasb"},
+  {"dari":"kb","n":[0,0,1],"d":2.99,"atas":"bawahd","bawah":"kbx"},
+  {"dari":"kbx","n":[0,0,1],"d":-2.3,"atas":"bawaht","bawah":"bawahb"},
+  {"dari":"gd","n":[0,1,0],"d":1.35,"atas":"gad","bawah":"gbd"},
+  {"dari":"gt","n":[0,1,0],"d":1.35,"atas":"gat","bawah":"gbt"},
+  {"dari":"gb","n":[0,1,0],"d":1.35,"atas":"gab","bawah":"gbb"}
+ ],
+ "rangka": [
+  {"j":"gading","id":"gd","z":[3.62,4.07,4.52]},
+  {"j":"gading","id":"gt","z":[-1.65,-1.2,-0.75,-0.3,0.15,0.6,1.05,1.5,1.95,2.4]},
+  {"j":"gading","id":"gb","z":[-4.15,-3.7,-3.25,-2.8]}
+ ],
+ "isi": [
+  {"k":"kursi-awak","id":"kursi","p":[0,0.534,0.69]},
+  {"k":"panel-alat","id":"panel","p":[0,0.581,1.54],"s":0.9},
+  {"k":"periskop-dalam","id":"periskop","p":[0,0.544,1.225]},
+  {"k":"motor-listrik-kapal","id":"motor","p":[0,0.69,-2.65],"s":0.34},
+  {"k":"baterai-selam","id":"baterai","p":[0,0.69,-1.04],"s":0.59},
+  {"k":"baterai-selam","id":"baterai","p":[[0,0.69,-1.73],[0,0.628,-0.35],[0,0.69,1.88],[0,0.69,2.57]],"s":0.49},
+  {"k":"baterai-selam","id":"baterai","p":[0,0.69,3.06],"s":0.33},
+  {"k":"kotak-elektronik","id":"elektronik","p":[0,0.534,0.075],"s":0.62},
+  {"k":"kotak-elektronik","id":"elektronik","p":[0,0.69,3.6],"s":1.25}
+ ],
+ "belah": {"x":0,"tebal":0.03,"jauh":2.56},
+ "baku": {"gading":{"dari":"badan","xy":[0,1.33],"n":36,"dalam":0.02,"tebal":0.02,"celah":0.01,"warna":"#8d8f6b"}}
+}

@@ -1,0 +1,33 @@
+{
+ "dasar": "heli",
+ "besar": 1.27,
+ "tebal": 0.035,
+ "pejal": ["^(badan)$"],
+ "batasKupas": 0.1,
+ "buang": ["^badan_garis|_garis(_\\d+)?$"],
+ "bilah": {"rotor":[0.17,1.41,2.67,-2.35,-1.08]},
+ "belah": {"x":0},
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":1.281,"atas":"badanatas","bawah":"badanbawah"},
+  {"dari":"gading","n":[0,1,0],"d":1.281,"atas":"gadingatas","bawah":"gadingbawah"}
+ ],
+ "rangka": [
+  {"j":"gading","id":"gading","dari":"^(r_bukaa_)?(badan|gelembung|gondola)$","z":[-3.2,-2.58,-1.96,-1.34,-0.72,-0.1,0.52,1.14,1.76,2.38,3.62],"y":[1.84,1.72,1.7,1.74,1.74,1.7,1.7,1.68,1.47,1.4,0.98],"xy":[0,0],"n":40,"dalam":0.05,"tebal":0.05,"celah":0.012,"warna":"#9a9a62"}
+ ],
+ "isi": [
+  {"k":"mesin-turboshaft","id":"mesin","p":[0.279,2.531,-1.117],"s":0.727},
+  {"k":"gearbox-heli","id":"gearbox","p":[0,2.496,-0.3],"s":[0.46,0.285,0.46]},
+  {"k":"gearbox-sudut","id":"sudut","p":[0,2.254,-3.52],"s":0.476},
+  {"k":"tangki-bbm","id":"tangki","p":[-0.2,1.509,-3.678],"s":0.506},
+  {"k":"kotak-elektronik","id":"elektronik","p":[[0,0.988,3.846,3.142]],"s":0.862},
+  {"k":"aki","id":"aki","p":[-0.178,1.588,-4.804],"s":0.734},
+  {"k":"kotak-amunisi","id":"amunisi","p":[[-0.08,0.628,1.417,1.571]],"s":1.121},
+  {"k":"kotak-amunisi","id":"amunisi","p":[[0.2,2.428,0.697,1.571]],"s":0.991},
+  {"k":"pemadam","id":"pemadam","p":[0.249,0.628,1.52]},
+  {"k":"poros","id":"porosekor","p":[0,2.598,-1.514],"s":0.7,"ulur":{"2":1.711}},
+  {"k":"poros","id":"porosekor","p":[0,2.442,-2.771],"r":[-0.246,0,0],"s":0.7,"ulur":{"2":1.767}}
+ ],
+ "item": [],
+ "pecah": {"pola":"^(r_bukaa_)?g\\d+$","isi":[["sayapl",0,-2.3,0.59,-0.75,-0.66,2.17,2.94],["sayapr",0,0.66,0.59,-0.75,2.3,2.17,2.94],["sirip",0,-1.6,1.1,-8.25,1.6,4.16,-4.59],["lantai",0,-0.54,0.54,-1.68,0.54,0.58,2.73],["badan",1,-1.04,0.5,-6.8,1.04,2.92,4.3]]},
+ "tempel": ["^(knalpot_l|knalpot_r|sirip)$"]
+}

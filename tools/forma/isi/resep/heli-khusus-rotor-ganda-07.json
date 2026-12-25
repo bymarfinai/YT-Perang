@@ -1,0 +1,36 @@
+{
+ "dasar": "heli",
+ "besar": 1.75,
+ "tebal": 0.035,
+ "pejal": ["^(badan|punggung)$"],
+ "batasKupas": 0.1,
+ "buang": ["^badan_garis|_garis(_\\d+)?$"],
+ "bilah": {"rotor":[-0.03,2.06,-2.14],"rotorb":[-3.11,-1,1.08]},
+ "belah": {"x":0},
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":1.757,"atas":"badanatas","bawah":"badanbawah"},
+  {"dari":"gading","n":[0,1,0],"d":1.757,"atas":"gadingatas","bawah":"gadingbawah"}
+ ],
+ "rangka": [
+  {"j":"gading","id":"gading","dari":"^(r_bukaa_)?(badan|gelembung|gondola)$","z":[-6.73,-6.02,-5.3,-4.59,-3.87,-3.15,-2.44,-1.72,-1.01,-0.29,0.43,1.14,1.86,2.57,3.29,4,4.72,5.44,6.15],"y":[2.33,2.22,1.95,1.84,1.82,1.82,1.82,1.82,1.82,1.82,1.82,1.82,1.82,1.82,1.82,1.98,2.22,2.29,2.27],"xy":[0,0],"n":40,"dalam":0.05,"tebal":0.05,"celah":0.012,"warna":"#9a9a62"}
+ ],
+ "isi": [
+  {"k":"mesin-turboshaft","id":"mesinl","p":[-1.121,3.376,-6.188],"s":0.974},
+  {"k":"mesin-turboshaft","id":"mesinr","p":[1.119,3.376,-6.188],"s":0.974},
+  {"k":"gearbox-heli","id":"gearbox","p":[0,3.187,5.87],"s":[0.824,0.511,0.824]},
+  {"k":"gearbox-heli","id":"gearboxb","p":[0,3.25,-5.95],"s":1.15},
+  {"k":"tangki-bbm","id":"tangki","p":[0,3.02,-4.538]},
+  {"k":"kotak-elektronik","id":"elektronik","p":[[0.002,3.018,-3.808,-1.571]],"s":0.973},
+  {"k":"kotak-elektronik","id":"elektronik","p":[[1.513,0.768,-4.608,-1.571]],"s":1.171},
+  {"k":"aki","id":"aki","p":[0.18,2.868,6.606],"s":0.831},
+  {"k":"pemadam","id":"pemadam","p":[-0.761,0.918,5.44]},
+  {"k":"poros","id":"poroshubung","p":[0,3.239,4.553],"r":[-0.166,0,0],"s":0.5,"ulur":{"2":3.382}},
+  {"k":"poros","id":"poroshubung","p":[0,3.139,0.236],"r":[0.013,0,0],"s":0.5,"ulur":{"2":13.696}}
+ ],
+ "item": [
+  {"id":"nasell","potong":-1.12},
+  {"id":"naselr","potong":1.12}
+ ],
+ "pecah": {"pola":"^(r_bukaa_)?g\\d+$","isi":[["badan",1,-0.4,2.96,-4.6,0.4,3.5,4.4],["badan",1,-0.6,2.7,-7.95,0.6,4.95,-3.68],["sirip",0,-1.28,0.69,-7.9,1.28,3.5,-4.29],["lantai",0,-0.9,0.79,-4.42,0.9,0.84,6.76],["badan",1,-2.12,0.56,-7.55,2.12,3.9,7.8]]},
+ "tempel": ["^(knalpot_l|knalpot_r|mesin_l|mesin_r|sirip)$"]
+}

@@ -1,0 +1,49 @@
+{
+ "dasar": "kapal",
+ "besar": 0.43,
+ "panjang": 24.96,
+ "tebal": 0.05,
+ "batasKupas": 0.06,
+ "pejal": ["^(garis_air|lambung|lunas)$"],
+ "tempel": ["^(bangunan1|anjungan)$"],
+ "bagian": [
+  {"id":"tiang","kotak":[-0.34,4.74,-0.34,0.34,5.83,0.34]},
+  {"id":"tiang","kotak":[-0.58,2.81,-11.56,0.58,4.59,-9.42]}
+ ],
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":2.45,"atas":"ka","bawah":"kb"},
+  {"dari":"ka","n":[0,0,1],"d":4.23,"atas":"atasd","bawah":"kax"},
+  {"dari":"kax","n":[0,0,1],"d":-4.26,"atas":"atast","bawah":"atasb"},
+  {"dari":"kb","n":[0,0,1],"d":4.23,"atas":"bawahd","bawah":"kbx"},
+  {"dari":"kbx","n":[0,0,1],"d":-4.26,"atas":"bawaht","bawah":"bawahb"},
+  {"dari":"gd","n":[0,1,0],"d":2.45,"atas":"gad","bawah":"gbd"},
+  {"dari":"gt","n":[0,1,0],"d":2.45,"atas":"gat","bawah":"gbt"},
+  {"dari":"gb","n":[0,1,0],"d":2.45,"atas":"gab","bawah":"gbb"}
+ ],
+ "rangka": [
+  {"j":"sekat","id":"sk0","dari":"badan","z":2.65,"xy":[0,1.6],"warna":"#cfd0c4","tebal":0.05,"celah":0.04,"rusuk":4},
+  {"j":"geladak","id":"lt0","z":[4.28,5.75]},
+  {"j":"geladak","id":"lt1","z":[-4.21,4.18]},
+  {"j":"geladak","id":"lt2","z":[-8.17,-4.31]},
+  {"j":"gading","id":"gd","z":[5.05,5.83,6.61,7.39,8.17,8.95,9.73]},
+  {"j":"gading","id":"gt","z":[-3.53,-2.75,-1.97,-1.19,-0.41,0.37,1.15,1.93,2.71,3.49]},
+  {"j":"gading","id":"gb","z":[-10.55,-9.77,-8.99,-8.21,-7.43,-6.65,-5.87,-5.09]}
+ ],
+ "isi": [
+  {"k":"mesin-kapal-v16","id":"mesinr","p":[0.994,0.563,-4.34],"s":1.25,"cermin":1},
+  {"k":"poros","id":"porosr","p":[1.5,0.748,-7.12],"s":0.5,"ulur":{"2":3.72},"cermin":1},
+  {"k":"ranjang-susun","id":"ranjangr","p":[0.622,0.563,4.416],"s":0.85,"cermin":1},
+  {"k":"rak-elektronik","id":"elektronikr","p":[[1.288,0.163,-0.517,-1.571],[1.168,0.163,0.183,-1.571]],"cermin":1},
+  {"k":"tangki-lonjong","id":"solarr","p":[[0.292,0.863,-8.841],[2.092,0.863,-4.841]],"s":1.2,"cermin":1},
+  {"k":"mesin-kemudi","id":"mkemudi","p":[0,0.163,-7.44],"s":0.45},
+  {"k":"kursi-bulat","id":"kursiar","p":[[0.538,3.58,0.51,-1.571]],"cermin":1},
+  {"k":"konsol-anjungan","id":"konsol","p":[0,3.58,1.6],"s":0.82},
+  {"k":"meja-peta","id":"petaa","p":[0,3.58,-0.84]}
+ ],
+ "item": [
+  {"id":"lt0","ikut":"bawahd"},
+  {"id":"lt2","ikut":"bawahb"}
+ ],
+ "belah": {"x":0,"tebal":0.05,"jauh":8.57},
+ "baku": {"geladak":{"dari":"badan","y":0.16,"celah":0.04,"tebal":0.04,"langkah":0.6,"warna":"#a39c80"},"gading":{"dari":"badan","xy":[0,1.6],"n":32,"dalam":0.11,"tebal":0.09,"celah":0.05,"warna":"#8d8f7c"}}
+}

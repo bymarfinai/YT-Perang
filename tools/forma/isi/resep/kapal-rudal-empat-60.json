@@ -1,0 +1,58 @@
+{
+ "dasar": "kapal",
+ "besar": 0.64,
+ "panjang": 38.43,
+ "tebal": 0.08,
+ "batasKupas": 0.09,
+ "kubah": ["m1","m2"],
+ "pejalKotak": [
+  [-3.43,1.8,-19.2,3.43,1.86,17.6],
+  [-3.68,3.65,-19.25,3.68,5.02,19.12],
+  [-3.72,1.86,-19.29,3.72,4.99,19.14],
+  [-3.42,0,-19.2,3.42,1.8,17.56]
+ ],
+ "tempelKotak": [
+  [-1.7,5.83,3.86,1.7,7.53,7.33]
+ ],
+ "bagian": [
+  {"id":"bangunan","kotak":[-3.3,5.71,2.46,3.3,999,8.73]},
+  {"id":"tiang","kotak":[1.5,3.87,-12.95,3.8,8.75,-4.65]},
+  {"id":"tiang","kotak":[-3.8,3.87,-12.95,-1.5,8.75,-4.65]},
+  {"id":"tiang","kotak":[-0.74,5.77,-6.92,0.74,8.3,-5.44]},
+  {"id":"cerobong","kotak":[-3.81,4.09,-2.91,-0.71,8.02,5.39]},
+  {"id":"cerobong","kotak":[0.71,4.09,-2.91,3.81,8.02,5.39]},
+  {"id":"tiang","pas":[-1.7,4.05,-8.49,1.7,5.75,8.49]},
+  {"id":"tiang","pas":[-1.52,5.73,-8.41,1.52,5.84,8.21]}
+ ],
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":3.67,"atas":"ka","bawah":"kb"},
+  {"dari":"ka","n":[0,0,1],"d":6.46,"atas":"atasd","bawah":"kax"},
+  {"dari":"kax","n":[0,0,1],"d":-6.61,"atas":"atast","bawah":"atasb"},
+  {"dari":"kb","n":[0,0,1],"d":6.46,"atas":"bawahd","bawah":"kbx"},
+  {"dari":"kbx","n":[0,0,1],"d":-6.61,"atas":"bawaht","bawah":"bawahb"}
+ ],
+ "rangka": [
+  {"j":"sekat","id":"sk0","z":5.44,"xy":[0,2.51]},
+  {"j":"sekat","id":"sk1","z":-8.02,"xy":[0,2.44]},
+  {"j":"geladak","id":"lt0","z":[6.51,7.62]},
+  {"j":"geladak","id":"lt1","z":[-6.56,6.41]},
+  {"j":"geladak","id":"lt2","z":[-17.37,-6.66]}
+ ],
+ "isi": [
+  {"k":"mesin-kapal-v16","id":"mesin","p":[[0,0.402,-5.728],[0,0.402,-11.954]],"s":1.5},
+  {"k":"poros","id":"porosl","p":[-1.9,0.92,-15.446],"s":0.5,"ulur":{"2":5.09}},
+  {"k":"poros","id":"poros","p":[0.001,0.62,-15.746],"s":0.5,"ulur":{"2":6.29}},
+  {"k":"poros","id":"porosr","p":[1.9,0.92,-15.596],"s":0.5,"ulur":{"2":5.69}},
+  {"k":"mesin-kemudi","id":"mkemudi","p":[0,0.252,-18.251],"s":0.45},
+  {"k":"kursi-bulat","id":"kursiar","p":[[0.888,5.91,5.419,-1.571]],"cermin":1},
+  {"k":"konsol-anjungan","id":"konsol","p":[0,5.91,6.584]},
+  {"k":"roda-kemudi","id":"rodakemudi","p":[0,5.91,5.219]}
+ ],
+ "item": [
+  {"id":"sk1","ikut":"bawahb"},
+  {"id":"lt0","ikut":"bawahd"},
+  {"id":"lt2","ikut":"bawahb"}
+ ],
+ "belah": {"x":0,"tebal":0.08,"jauh":11.91},
+ "baku": {"sekat":{"dari":"badan","warna":"#cfd0c4","tebal":0.05,"celah":0.04,"rusuk":4,"pintu":[0,1.27,0.36,0.78]},"geladak":{"dari":"badan","y":0.25,"celah":0.04,"tebal":0.04,"langkah":0.64,"warna":"#a39c80"}}
+}

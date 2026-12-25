@@ -1,0 +1,37 @@
+{
+ "dasar": "heli",
+ "besar": 1.01,
+ "tebal": 0.035,
+ "pejal": ["^(badan|punggung)$"],
+ "batasKupas": 0.1,
+ "buang": ["^badan_garis|_garis(_\\d+)?$"],
+ "bilah": {"rotor":[1.86,-2.85,-1.28,0.29]},
+ "belah": {"x":0},
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":1.224,"atas":"badanatas","bawah":"badanbawah"},
+  {"dari":"gading","n":[0,1,0],"d":1.224,"atas":"gadingatas","bawah":"gadingbawah"}
+ ],
+ "rangka": [
+  {"j":"gading","id":"gading","dari":"^(r_bukaa_)?(badan|gelembung|gondola)$","z":[-3.8,-3.18,-2.56,-1.94,-1.32,-0.7,-0.08,0.54,1.16,1.78,2.4],"y":[2.32,2.4,1.76,1.57,1.52,1.52,1.52,1.52,1.52,1.5,1.5],"xy":[0,0],"n":40,"dalam":0.05,"tebal":0.05,"celah":0.012,"warna":"#9a9a62"}
+ ],
+ "isi": [
+  {"k":"mesin-turboshaft","id":"mesinl","p":[-0.681,2.747,-0.352],"s":0.799},
+  {"k":"mesin-turboshaft","id":"mesinr","p":[0.679,2.747,-0.352],"s":0.799},
+  {"k":"mesin-turboshaft","id":"mesinr","p":[0.32,1.903,-2.405],"s":0.85},
+  {"k":"gearbox-heli","id":"gearbox","p":[0,2.554,0],"s":[0.758,0.47,0.758]},
+  {"k":"gearbox-sudut","id":"sudut","p":[0,2.344,-3.82],"s":0.781},
+  {"k":"tangki-bbm","id":"tangki","p":[-0.32,1.57,-2.245],"s":0.939},
+  {"k":"kotak-elektronik","id":"elektronik","p":[[-0.343,1.288,-2.175,-1.571]],"s":1.246},
+  {"k":"kotak-elektronik","id":"elektronik","p":[[0.521,1.408,-2.115,-1.571]],"s":1.325},
+  {"k":"aki","id":"aki","p":[-0.024,2.248,-3.242]},
+  {"k":"pemadam","id":"pemadam","p":[-0.751,0.888,1.69]},
+  {"k":"poros","id":"porosekor","p":[0,2.666,-2.085],"r":[-0.196,0,0],"s":0.7,"ulur":{"2":4.619}}
+ ],
+ "item": [
+  {"id":"nasell","potong":-0.68},
+  {"id":"naselr","potong":0.68},
+  {"id":"naselr","potong":0.53}
+ ],
+ "pecah": {"pola":"^(r_bukaa_)?g\\d+$","isi":[["badan",1,-0.7,2.05,-4,0.7,3.2,1.7],["nasell",0,-0.94,1.43,-4.95,0,3.1,4.21],["sayapl",0,-2.35,0.69,-0.75,-0.7,2.29,3.19],["naselr",0,0,1.1,-4.59,1.06,3.1,4.21],["sayapr",0,0.7,0.69,-0.75,2.35,2.29,3.19],["sirip",0,-1.6,1.22,-8.67,1.6,4.16,-4.91],["lantai",0,-0.78,0.65,-2.28,-0.01,0.69,1.4],["badan",1,-1.06,0.56,-7.4,1.06,2.48,4.45]]},
+ "tempel": ["^(knalpot_l|knalpot_r|sirip|mesin_r|mesin_l)$"]
+}

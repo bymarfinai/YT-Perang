@@ -1,11 +1,11 @@
 # Interior dan adegan BONGKAR alutsista
 
-Status 25 Des 2026: **gaya 5 contoh disetujui user; diteruskan ke semua aset yang punya ruang.** Keluarga pertama, **tank dan semua kendaraan berantai (348 aset), selesai**: 346 punya resep, 2 dilewati. Keluarga kedua, **kendaraan beroda, meriam gerak, dan kereta (351 aset yang punya ruang), selesai**: 337 punya resep (termasuk Anoa dari 5 contoh), 14 dilewati; 154 meriam tarik dan mortir memang tidak punya ruang. Keluarga ketiga, **peluncur, rudal di kendaraan, radar, meriam antiudara swagerak, gerbong, peti kemas, silo, dan bunker (363 aset), selesai**: 306 punya resep, 57 dilewati. Hasil ketiganya belum dilihat user. Tidak ada `.glb`, `.forma`, atau kit lama yang diubah: isi dan pembongkaran menempel dari luar.
+Status 25 Des 2026: **gaya 5 contoh disetujui user; diteruskan ke semua aset yang punya ruang.** Keluarga pertama, **tank dan semua kendaraan berantai (348 aset), selesai**: 346 punya resep, 2 dilewati. Keluarga kedua, **kendaraan beroda, meriam gerak, dan kereta (351 aset yang punya ruang), selesai**: 337 punya resep (termasuk Anoa dari 5 contoh), 14 dilewati; 154 meriam tarik dan mortir memang tidak punya ruang. Keluarga ketiga, **peluncur, rudal di kendaraan, radar, meriam antiudara swagerak, gerbong, peti kemas, silo, dan bunker (363 aset), selesai**: 306 punya resep, 57 dilewati. Keluarga **helikopter (123 aset)**: 122 punya resep, 1 dilewati; keluarga **kapal dan kapal selam (621 aset)**: 606 punya resep, 15 dilewati (12 di antaranya memang pemandangan ruang dalam). Hasil semuanya belum dilihat user. Tidak ada `.glb`, `.forma`, atau kit lama yang diubah: isi dan pembongkaran menempel dari luar.
 
 ## Cara kerja
 
-1. **Pustaka komponen bersama**: `tools/forma/kit-isi.mjs`, `kit-isi-2.mjs`, `kit-isi-3.mjs`, `kit-isi-4.mjs`, `kit-isi-5.mjs` → `assets/forma/isi-<nama>.glb`. Kompilasi: `FORMA=<program sculta> node tools/forma/isi/bikin.mjs [nama …]`.
-2. **Resep per aset** (teks JSON): `tools/forma/isi/resep/<kunci>.json`, dihasilkan `node tools/forma/isi/buat.mjs [kunci …]` dari fungsi keluarga di `tools/forma/isi/keluarga.mjs` (5 contoh) `isi/tank.mjs` (semua kendaraan berantai), `isi/roda.mjs` (panser beroda, truk, jip, kereta), dan `isi/rudal.mjs` (peluncur, radar, gerbong, peti kemas, silo, bunker). Ruang di dalam kulit diukur sendiri dari `.glb` (`isi/ukur.mjs`). Jangan edit resep langsung; ubah keluarganya atau pilihannya di `isi/daftar.mjs`.
+1. **Pustaka komponen bersama**: `tools/forma/kit-isi.mjs`, `kit-isi-2.mjs`, `kit-isi-3.mjs`, `kit-isi-4.mjs`, `kit-isi-5.mjs`, `kit-isi-7.mjs` (kapal) → `assets/forma/isi-<nama>.glb`. Kompilasi: `FORMA=<program sculta> node tools/forma/isi/bikin.mjs [nama …]`.
+2. **Resep per aset** (teks JSON): `tools/forma/isi/resep/<kunci>.json`, dihasilkan `node tools/forma/isi/buat.mjs [kunci …]` dari fungsi keluarga di `tools/forma/isi/keluarga.mjs` (5 contoh) `isi/tank.mjs` (semua kendaraan berantai), `isi/roda.mjs` (panser beroda, truk, jip, kereta), `isi/rudal.mjs` (peluncur, radar, gerbong, peti kemas, silo, bunker), `isi/heli.mjs` (helikopter), dan `isi/kapal.mjs` (kapal dan kapal selam). Ruang di dalam kulit diukur sendiri dari `.glb` (`isi/ukur.mjs`). Jangan edit resep langsung; ubah keluarganya atau pilihannya di `isi/daftar.mjs`.
 3. **Mesin** `motion/kit/bongkar.js`: menyayat kulit saat dimuat, membuat rangka (gading, sekat, geladak) mengikuti bentuk kulit, memasang komponen, lalu menggerakkan semuanya dari `(t, k)`.
 4. **Nama awam** semua bagian: `tools/forma/isi/nama.mjs`.
 
@@ -20,7 +20,7 @@ BK.kiri(false);     // sembunyikan belahan kiri supaya potongannya terlihat bers
 
 GLB yang harus dimuat: kunci aset + `bongkarPerlu(RESEP)`. Hasilnya fungsi dari `(t, k)` saja, jadi aman dirender per frame. Pada t = 0 dan k = 0 yang tampil adalah kulit aslinya. Menyusun aktor 0,6–2,1 detik sekali di awal (diukur di mesin tanpa GPU). Jarak dekat kamera (`near`) jangan terlalu kecil untuk benda besar: rangka bisa berbintik tembus kulit dari jauh.
 
-Halaman contoh: `node tools/forma/bongkar-contoh.mjs [--pilihan contoh|tank|roda|rudal|semua] [--kunci a,b]` → `dist/bongkar/`; potret periksa di `dist/bongkar-cek/`. `contoh` = 5 contoh pertama (bawaan), `tank` = 12 tank paling beragam (`PILIHAN` di `isi/daftar-tank.mjs`), `roda` = 12 kendaraan beroda, meriam gerak, dan kereta (`PILIHAN_RODA` di `isi/daftar-roda.mjs`; ringkasannya `dist/bongkar-cek/roda.jpg`), `rudal` = 12 peluncur, radar, meriam antiudara, gerbong, silo, dan bunker (`PILIHAN_RUDAL` di `isi/daftar-rudal.mjs`; ringkasannya `dist/bongkar-cek/rudal.jpg`), `semua` = keempatnya (41 benda).
+Halaman contoh: `node tools/forma/bongkar-contoh.mjs [--pilihan contoh|tank|roda|rudal|heli|kapal|semua] [--kunci a,b]` → `dist/bongkar/`; potret periksa di `dist/bongkar-cek/`. `contoh` = 5 contoh pertama (bawaan), `tank` = 12 tank paling beragam (`PILIHAN` di `isi/daftar-tank.mjs`), `roda` = 12 kendaraan beroda, meriam gerak, dan kereta (`PILIHAN_RODA` di `isi/daftar-roda.mjs`; ringkasannya `dist/bongkar-cek/roda.jpg`), `rudal` = 12 peluncur, radar, meriam antiudara, gerbong, silo, dan bunker (`PILIHAN_RUDAL` di `isi/daftar-rudal.mjs`; ringkasannya `dist/bongkar-cek/rudal.jpg`), `heli` = 4 helikopter (`PILIHAN_HELI` di `isi/daftar-heli.mjs`; ringkasannya `dist/bongkar-cek/heli.jpg`), `kapal` = 8 kapal dan kapal selam (`PILIHAN_KAPAL` di `isi/daftar-kapal.mjs`; ringkasannya `dist/bongkar-cek/kapal.jpg`), `semua` = semuanya.
 
 ## Pemeriksaan
 
@@ -182,6 +182,102 @@ Kelemahan keluarga ini:
 - Ruang kendaraan Osa, Tochka, Oka, Lance, dan peluncur berantai panjang tampak agak kosong. Kapsul kendali silo dan kasemat berisi perabot seperlunya.
 - Radar raksasa (Voronezh, menara Chain Home) isinya hanya di kotak atau gardu kecil di kakinya, hampir tidak terlihat dari jauh.
 
+## Keluarga helikopter (123 aset, kit-alut-heli*)
+
+Diisi satu fungsi, `isiHeliUmum` di `tools/forma/isi/heli.mjs`; aturan urainya `BK_DASAR.heli`.
+
+- Susunan rotor dibaca dari `.glb`: rotor tunggal, tandem, tumpuk, silang, dan rotor miring. Rotor, pintu, roda atau kaki luncur, dan senjata terlepas.
+- Mesin piston atau turbin menurut jenis dan zamannya, girboks utama, poros ekor atau poros penghubung, kursi pilot, panel, tuas, kursi penumpang atau peti, tangki, kotak elektronik; heli serang ditambah amunisi.
+- 3 aset disetel tangan di `HELI` (`isi/daftar-heli.mjs`); AH-64E memakai resep contoh yang lama.
+
+| Kelompok | Aset | Punya resep | Komponen rata-rata | Resep rata-rata | Ada isi yang tidak muat |
+|---|---|---|---|---|---|
+| Helikopter perintis | 8 | 7 | 4 | 0,9 KB | 6 |
+| Helikopter pengintai dan latih | 22 | 22 | 7 | 1,3 KB | 11 |
+| Helikopter laut | 16 | 16 | 11 | 1,7 KB | 8 |
+| Helikopter angkut pasukan | 27 | 27 | 10 | 1,7 KB | 5 |
+| Helikopter angkut berat | 18 | 18 | 12 | 1,9 KB | 7 |
+| Helikopter serang | 25 | 25 | 12 | 2,0 KB | 3 |
+| Rotor miring dan generasi baru | 6 | 6 | 10 | 1,6 KB | 0 |
+| Drone multirotor dan heli | 1 | 1 | 4 | 1,0 KB | 1 |
+| **Jumlah** | **123** | **122** | 10 | **1,7 KB** (total 203 KB) | 41 |
+
+Dilewati (1): `heli-layang-kapal-selam-42`, layang-layang rotor tanpa mesin dan tanpa badan.
+
+Kelemahan:
+
+- Jenis dan letak mesin, tangki, dan jumlah kursi dari ingatan dan dari bentuk aset, tidak dicek ke sumber satu per satu.
+- 41 aset kehilangan sebagian isi karena sempit: peti (15), poros ekor (10), girboks (8), tangki (8), mesin (±10). Heli mungil atau terbuka (H-13, C.30, Fl 282, TH-55, Alouette) paling banyak kurangnya; sebagian mesinnya memang sudah terlihat di asetnya.
+- Rotor tidak ikut dibelah, sama dengan contoh AH-64E.
+
+## Keluarga kapal dan kapal selam (621 aset, kit-alut-laut*)
+
+Dua fungsi di `tools/forma/isi/kapal.mjs`: `isiSelamUmum` (141 kapal selam, torpedo berawak, dan drone selam) dan `isiKapalUmum` (464 lainnya). Aturan urainya `BK_DASAR.selam` dan `BK_DASAR.kapal`. KRI Cakra memakai resep contoh yang lama.
+
+- **Kapal permukaan**: lambung dibelah menjadi geladak atas dan bawah, masing-masing tiga ruas. Geladak antara ditumpuk tiap ±2,5 m dan perabotnya diulang, bukan dibesarkan. Isinya ruang mesin (ketel dan turbin uap, mesin uap torak, diesel, turbin gas, atau reaktor sebagai blok tertutup, menurut zaman), poros, mesin kemudi, genset, pompa, tangki, ranjang, meja makan, dapur, ruang kendali, dan anjungan.
+- **Barbet dan peluru** di bawah menara meriam, **sel rudal** di bawah geladak peluncur tegak, **hanggar** dengan pesawat berlipat di kapal induk, **geladak kendaraan** di kapal pendarat.
+- **Kapal layar dan dayung**: tanpa mesin; geladak meriam, buaian, tong, peti, dan bangku dayung. Kapal besi abad ke-19 mendapat ketel dan mesin uap.
+- **Kapal selam**: tabung dan rak torpedo, ranjang, pusat kendali dan periskop, baterai, diesel atau reaktor (blok tertutup), motor, poros, tabung balistik kalau ada. Yang mini dan tanpa awak: baterai, motor, elektronik. Hunley diputar tangan, jadi hanya bangku pendayung.
+- 32 aset disetel di `KAPAL` (`isi/daftar-kapal.mjs`), kebanyakan hanya jenis tenaganya.
+- Tambahan kecil di mesin, tidak mengubah resep lama: `cermin` (pasangan kiri ditulis sekali), `baku` (sifat geladak, sekat, gading ditulis sekali), `pecah` dan `potong`, serta `renggang` (celah tipis di antara dua kulit yang berimpit, hanya untuk kapal dan kapal selam).
+
+| Kelompok | Aset | Punya resep | Komponen rata-rata | Resep rata-rata | Ada isi yang tidak muat |
+|---|---|---|---|---|---|
+| Kapal dayung dan layar kuno | 23 | 23 | 41 | 4,3 KB | 3 |
+| Kapal layar meriam dan kapal besi | 21 | 21 | 93 | 6,0 KB | 8 |
+| Kapal perang 1900–1918 | 19 | 19 | 214 | 7,8 KB | 16 |
+| Kapal tempur dan penjelajah | 47 | 47 | 291 | 10,0 KB | 30 |
+| Penjelajah dan perusak Perang Dingin | 40 | 40 | 218 | 7,0 KB | 34 |
+| Kapal perusak modern | 18 | 18 | 244 | 7,8 KB | 12 |
+| Fregat dan korvet Perang Dingin | 26 | 26 | 114 | 5,1 KB | 22 |
+| Fregat modern | 36 | 36 | 190 | 6,5 KB | 26 |
+| Korvet dan kapal pesisir modern | 18 | 18 | 107 | 4,9 KB | 14 |
+| Kapal cepat modern | 12 | 12 | 31 | 2,7 KB | 9 |
+| Kapal cepat dan patroli Perang Dingin | 18 | 18 | 27 | 2,6 KB | 12 |
+| Kapal patroli dan pembantu modern | 29 | 29 | 185 | 6,1 KB | 14 |
+| Kapal serbu dan pendarat modern | 24 | 24 | 247 | 7,3 KB | 20 |
+| Kapal bantalan udara dan perahu serbu | 14 | 12 | 16 | 2,1 KB | 7 |
+| Kapal selam Perang Dingin | 54 | 54 | 253 | 8,1 KB | 6 |
+| Kapal selam modern | 43 | 43 | 262 | 8,2 KB | 7 |
+| Kapal tanpa awak | 22 | 22 | 8 | 1,5 KB | 12 |
+| Kapal induk | 25 | 25 | 320 | 8,7 KB | 22 |
+| Kapal perusak dan pengawal | 23 | 23 | 91 | 5,2 KB | 20 |
+| Kapal selam lama | 33 | 33 | 99 | 4,6 KB | 16 |
+| Kapal pendarat dan pembantu | 31 | 30 | 145 | 5,1 KB | 22 |
+| Kapal induk Perang Dingin | 12 | 12 | 326 | 8,3 KB | 11 |
+| Kapal induk modern | 14 | 14 | 345 | 9,1 KB | 14 |
+| Kapal cepat dan patroli | 7 | 7 | 12 | 1,9 KB | 5 |
+| Ruang dalam kapal | 12 | 0 | — | — | — |
+| **Jumlah** | **621** | **606** | 181 | **6,4 KB** (total 3.875 KB) | 362 |
+
+Dilewati (15):
+
+- Ruang dalam kapal (12): asetnya memang sudah pemandangan bagian dalam, jadi tidak ditumpuk.
+- `perahu-karet-serbu-85` dan `kayak-lipat-komando-54`: terbuka, tanpa ruang dan tanpa mesin.
+- `dermaga-apung-empat-kaki-44`: ponton kotak kosong, bukan kapal.
+
+Jet ski hanya mendapat mesin dan tangki. Ekranoplan `kapal-terbang-rendah-rudal-87` tanpa mesin di lambung karena mesinnya di luar.
+
+Yang diperiksa pada ke-726 resep otomatis kedua keluarga ini (121 heli, 605 kapal):
+
+- `cek-isi.mjs`: 0 komponen keluar kulit lebih dari 1 cm (±110.500 komponen, titik contoh, bukan semua titik).
+- Berjajar di tanah (t = 1): 0 pasangan bertumpuk. Utuh (t = 0, k = 0): sama dengan `.glb` aslinya. Semua bagian punya nama awam.
+- Semua dilihat di lembar potret resep akhir (belah samping + terurai t = .7), 24 aset per lembar. Gambarnya kecil (±310 px per pose), jadi cacat kecil di kapal besar bisa terlewat.
+- 992 resep yang sudah ada dibuat ulang: tidak berubah satu huruf pun. Potret 5 contoh dan 36 pilihan tank, roda, dan rudal (3 pose) dengan `bongkar.js` lama dan baru: 0 piksel berbeda.
+- Halaman 12 pilihan dicoba di 390 px dan 1280 px: tanpa galat konsol, tanpa permintaan ke luar, tanpa geser mendatar, sentuh menampilkan nama.
+- Lama menyusun aktor di mesin tanpa GPU yang sedang sibuk: Yamato 2,9 detik (1,0 juta segitiga, 95 bagian), kapal induk Midway 2,2, USS South Dakota 1,8, USS Constitution 1,8, kapal selam Belgorod 1,2, Chinook 0,6.
+
+Kelemahan keluarga kapal:
+
+- Tata ruang bentuk umum, bukan denah kapal aslinya. Jenis tenaga ditebak dari tahun, panjang, dan kelompok; yang ketahuan salah disetel tangan, sisanya tidak dicek ke sumber satu per satu.
+- Resep rata-rata 6,4 KB dan paling besar 14,7 KB (`kapal-selam-torpedo-raksasa-25`), **di atas target 1–4 KB**, karena letak ratusan ranjang, meja, dan kursi ditulis satu per satu.
+- Kapal terbesar ±1 juta segitiga setelah diisi: aman untuk satu benda di adegan, berat kalau dipakai beberapa sekaligus atau di HP lama. Belum diukur di HP asli.
+- Di kapal di atas 150 m, perabot berukuran wajar hampir tidak terbaca dari jauh; yang terbaca susunan geladak, mesin, barbet, dan hanggar. Kamera harus mendekat ke satu ruang.
+- 362 aset kehilangan sebagian isi yang tidak muat, kebanyakan perabot di bangunan atas (ranjang, elektronik, makan, kursi). Barbet tidak muat di 18 kapal, antara lain monitor `kapal-monitor-meriam-raksasa-16`.
+- Kapal dan drone kecil isinya sedikit; `drone-laut-katamaran-mungil-16` lambungnya terlalu tipis sampai hampir kosong. Lambung kembar hanya diisi di badan tengahnya.
+- Drone selam nuklir Poseidon diisi baterai dan motor seperti drone selam lain, bukan reaktor.
+- Lift hanggar tidak dibuat. Layar, tiang, dan meriam geladak kapal layar terangkat sebagai satu kelompok.
+
 ## Lima contoh dan ukuran luar
 
 | Aset | Ukuran aset | Ukuran nyata | Selisih |
@@ -209,8 +305,11 @@ Sumber:
 | Resep 345 kendaraan berantai otomatis | rata-rata 2,7 KB |
 | Resep 336 kendaraan beroda, meriam gerak, kereta | rata-rata 1,9 KB |
 | Resep 306 peluncur, radar, gerbong, silo, bunker | rata-rata 1,3 KB |
+| Resep 121 helikopter otomatis | rata-rata 1,7 KB |
+| Resep 605 kapal dan kapal selam otomatis | rata-rata 6,4 KB, paling besar 14,7 KB |
+| 22 komponen kapal (`kit-isi-7.mjs`) | 359 KB `.glb`, terbesar 33 KB |
 | Resep 5 contoh | panser 4,0 KB, tank 5,9, jet 6,3, heli 8,3, kapal selam 10,9; rata-rata 7,1 KB (**di atas target 2–5 KB**; setelah gzip 1,2–2,6 KB) |
-| `bongkar.js` | 54 KB, sekali saja |
+| `bongkar.js` | ±80 KB, sekali saja |
 
 Taksiran ±1.500 aset: resep ±4–8 MB (2,7 KB seperti tank sampai 5 KB) + pustaka 1,5–3 MB = **±6–11 MB**. Kalau satu berkas interior per aset (±340 KB): ±500 MB.
 
@@ -220,7 +319,7 @@ Taksiran ±1.500 aset: resep ±4–8 MB (2,7 KB seperti tank sampai 5 KB) + pust
 2. `node tools/forma/isi/buat.mjs kunci`, lalu `node tools/forma/cek-isi.mjs kunci`.
 3. `node tools/forma/bongkar-contoh.mjs --kunci kunci`, lihat potretnya, perbaiki lewat pilihan.
 
-Kendaraan berantai baru: cukup masuk ke salah satu `KELOMPOK` di `isi/daftar-tank.mjs`, lalu langkah 2–3. Kendaraan beroda sama, lewat `KELOMPOK_RODA` di `isi/daftar-roda.mjs`; peluncur dan radar lewat `KELOMPOK_RUDAL` di `isi/daftar-rudal.mjs`. Jet, heli, dan kapal selam baru dicoba di satu aset masing-masing; pilihannya masih banyak yang ditulis tangan, jadi **belum terbukti** secepat tank.
+Kendaraan berantai baru: cukup masuk ke salah satu `KELOMPOK` di `isi/daftar-tank.mjs`, lalu langkah 2–3. Kendaraan beroda sama, lewat `KELOMPOK_RODA` di `isi/daftar-roda.mjs`; peluncur dan radar lewat `KELOMPOK_RUDAL` di `isi/daftar-rudal.mjs`; heli lewat `KELOMPOK_HELI` di `isi/daftar-heli.mjs`; kapal otomatis dari `KELOMPOK_KAPAL` di `isi/daftar-kapal.mjs`. Jet baru dicoba di satu aset; pilihannya masih banyak yang ditulis tangan, jadi **belum terbukti** secepat tank.
 
 ## Kelemahan
 
@@ -233,8 +332,8 @@ Kendaraan berantai baru: cukup masuk ke salah satu `KELOMPOK` di `isi/daftar-tan
 
 ## Keluarga yang masih perlu dibuat
 
-Jet bermesin dua, pesawat baling-baling (tempur, pengebom, angkut), pengebom jet, heli angkut dan heli dua rotor, drone, kapal permukaan (cepat, fregat/perusak, induk, pendarat), kapal selam nuklir. Meriam tarik, mortir, senjata genggam, bom, peluru, dan ranjau tidak punya ruang: usulnya tidak dibuatkan. Komponen yang kira-kira kurang: turbin uap/gas kapal, mesin V pesawat, reaktor (bentuk umum), lift hanggar, ruang jaga kapal.
+Jet bermesin dua, pesawat baling-baling (tempur, pengebom, angkut), pengebom jet, drone. Meriam tarik, mortir, senjata genggam, bom, peluru, dan ranjau tidak punya ruang: usulnya tidak dibuatkan. Komponen yang kira-kira kurang: mesin V pesawat, lift hanggar.
 
 ## Daftar komponen
 
-`mesin-v12` (mesin diesel V12), `mesin-kapal-v16` (mesin diesel kapal dengan generator), `mesin-lurus6` (mesin diesel 6 silinder), `mesin-turbofan` (mesin jet turbofan), `mesin-turboshaft` (mesin turbin helikopter), `mesin-bintang` (mesin bintang 9 silinder), `motor-listrik-kapal` (motor listrik penggerak), `transmisi-tank` (transmisi dan rem), `gearbox-truk` (gearbox dan pembagi tenaga), `gardan` (gardan dan as roda), `poros` (poros penggerak), `gearbox-heli` (gearbox rotor utama), `gearbox-sudut` (gearbox rotor ekor), `batang-torsi` (batang torsi (pegas roda)), `peredam` (peredam kejut dan per), `radiator` (radiator dan kipas), `kipas-bundar` (kipas pendingin), `tangki-bbm` (tangki bahan bakar), `tangki-lonjong` (tabung udara bertekanan), `aki` (aki), `pipa-kabel` (pipa dan kabel), `pompa` (pompa), `kotak-elektronik` (kotak elektronik), `rak-elektronik` (lemari elektronik), `pemadam` (tabung pemadam api), `kursi-awak` (kursi awak), `kursi-lipat` (kursi pasukan), `kursi-bulat` (kursi penembak), `kemudi-tank` (kemudi, pedal, dan panel sopir), `kemudi-truk` (setir dan panel sopir), `panel-alat` (panel alat), `radio` (radio), `periskop-dalam` (teropong bidik), `keranjang-menara` (keranjang menara (lantai berputar)), `peti` (peti perbekalan), `ransel` (ransel dan bekal), `pangkal-meriam` (pangkal meriam), `rak-peluru` (rak amunisi), `rak-peluru-rebah` (rak amunisi belakang menara), `drum-peluru` (drum peluru), `kotak-amunisi` (kotak amunisi), `radar-hidung` (radar hidung), `tongkat-kemudi` (tongkat kemudi dan pedal), `kotak-sayap` (balok sayap), `lensa-hidung` (kamera dan alat bidik), `tabung-torpedo` (tabung torpedo), `rak-torpedo` (rak dan torpedo cadangan), `ranjang-susun` (tempat tidur susun), `meja-kendali` (meja kendali dan layar), `meja-peta` (meja peta), `periskop-kapal` (periskop), `baterai-selam` (ruang baterai), `dapur` (dapur kapal), `mesin-v12-lama` (V12 zaman lama), `mesin-v8` (V8), `mesin-v12-udara` (V12 berkipas atas), `mesin-datar` (mesin rebah), `mesin-bensin4` (empat silinder awal), `transmisi-depan` (transmisi depan zaman lama), `korsel` (rak melingkar, bentuk umum), `pangkal-otomatis` (pangkal senjata kecil), `tuas-kemudi` (dua tuas sopir), `winci` (penggulung kabel), `ketel-uap` (ketel uap lokomotif), `genset` (mesin listrik lapangan).
+`mesin-v12` (mesin diesel V12), `mesin-kapal-v16` (mesin diesel kapal dengan generator), `mesin-lurus6` (mesin diesel 6 silinder), `mesin-turbofan` (mesin jet turbofan), `mesin-turboshaft` (mesin turbin helikopter), `mesin-bintang` (mesin bintang 9 silinder), `motor-listrik-kapal` (motor listrik penggerak), `transmisi-tank` (transmisi dan rem), `gearbox-truk` (gearbox dan pembagi tenaga), `gardan` (gardan dan as roda), `poros` (poros penggerak), `gearbox-heli` (gearbox rotor utama), `gearbox-sudut` (gearbox rotor ekor), `batang-torsi` (batang torsi (pegas roda)), `peredam` (peredam kejut dan per), `radiator` (radiator dan kipas), `kipas-bundar` (kipas pendingin), `tangki-bbm` (tangki bahan bakar), `tangki-lonjong` (tabung udara bertekanan), `aki` (aki), `pipa-kabel` (pipa dan kabel), `pompa` (pompa), `kotak-elektronik` (kotak elektronik), `rak-elektronik` (lemari elektronik), `pemadam` (tabung pemadam api), `kursi-awak` (kursi awak), `kursi-lipat` (kursi pasukan), `kursi-bulat` (kursi penembak), `kemudi-tank` (kemudi, pedal, dan panel sopir), `kemudi-truk` (setir dan panel sopir), `panel-alat` (panel alat), `radio` (radio), `periskop-dalam` (teropong bidik), `keranjang-menara` (keranjang menara (lantai berputar)), `peti` (peti perbekalan), `ransel` (ransel dan bekal), `pangkal-meriam` (pangkal meriam), `rak-peluru` (rak amunisi), `rak-peluru-rebah` (rak amunisi belakang menara), `drum-peluru` (drum peluru), `kotak-amunisi` (kotak amunisi), `radar-hidung` (radar hidung), `tongkat-kemudi` (tongkat kemudi dan pedal), `kotak-sayap` (balok sayap), `lensa-hidung` (kamera dan alat bidik), `tabung-torpedo` (tabung torpedo), `rak-torpedo` (rak dan torpedo cadangan), `ranjang-susun` (tempat tidur susun), `meja-kendali` (meja kendali dan layar), `meja-peta` (meja peta), `periskop-kapal` (periskop), `baterai-selam` (ruang baterai), `dapur` (dapur kapal), `mesin-v12-lama` (V12 zaman lama), `mesin-v8` (V8), `mesin-v12-udara` (V12 berkipas atas), `mesin-datar` (mesin rebah), `mesin-bensin4` (empat silinder awal), `transmisi-depan` (transmisi depan zaman lama), `korsel` (rak melingkar, bentuk umum), `pangkal-otomatis` (pangkal senjata kecil), `tuas-kemudi` (dua tuas sopir), `winci` (penggulung kabel), `ketel-uap` (ketel uap lokomotif), `genset` (mesin listrik lapangan), dan dari `kit-isi-7.mjs`: `baling-lipat` (pesawat baling-baling berlipat), `bangku-dayung` (bangku dayung), `barbet` (menara putar di bawah kubah meriam), `buaian` (tempat tidur gantung), `heli-lipat` (heli berlipat), `jet-lipat` (jet berlipat), `ketel-kapal` (ketel uap kapal), `konsol-anjungan` (konsol anjungan), `meja-makan` (meja makan awak), `meriam-kayu` (meriam di kereta kayu), `mesin-kemudi` (mesin kemudi), `mesin-uap-torak` (mesin uap torak), `peluru-berdiri` (peluru besar berdiri), `reaktor` (reaktor, blok tertutup), `roda-kemudi` (roda kemudi), `sel-rudal` (sel peluncur tegak), `tabung-balistik` (tabung rudal balistik), `tank-muatan` (tank muatan), `tong` (tong), `truk-muatan` (truk muatan), `turbin-gas` (turbin gas), `turbin-uap` (turbin uap).

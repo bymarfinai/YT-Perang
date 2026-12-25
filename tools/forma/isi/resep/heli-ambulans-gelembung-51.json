@@ -1,0 +1,16 @@
+{
+ "dasar": "heli",
+ "besar": 0.75,
+ "tebal": 0.035,
+ "pejal": ["^(gelembung)$"],
+ "batasKupas": 0.1,
+ "buang": ["^badan_garis|_garis(_\\d+)?$"],
+ "bilah": {"rotor":[-2.98,0.16]},
+ "belah": {"x":0},
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":1.113,"atas":"badanatas","bawah":"badanbawah"}
+ ],
+ "isi": [],
+ "item": [],
+ "tempel": ["^(knalpot_l|knalpot_r|mesin)$"]
+}

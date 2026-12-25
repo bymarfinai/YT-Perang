@@ -1,0 +1,40 @@
+{
+ "dasar": "selam",
+ "besar": 0.3,
+ "panjang": 5.7,
+ "tebal": 0.03,
+ "batasKupas": 0.03,
+ "pejalKotak": [
+  [-0.92,0.43,-2.85,0.92,2.07,2.85]
+ ],
+ "bagian": [
+  {"id":"kelim","pas":[-0.93,0.42,1.87,0.93,2.08,1.89]},
+  {"id":"kelim","pas":[-0.93,0.42,0.9,0.93,2.08,0.92]},
+  {"id":"kelim","pas":[-0.93,0.42,-0.13,0.93,2.08,-0.1]},
+  {"id":"kelim","pas":[-0.93,0.42,-1.04,0.93,2.08,-1.01]},
+  {"id":"siripdiam","kotak":[-0.55,0.7,-3.18,0.55,1.8,-2.74]}
+ ],
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":1.31,"atas":"ka","bawah":"kb"},
+  {"dari":"ka","n":[0,0,1],"d":1.48,"atas":"atasd","bawah":"kax"},
+  {"dari":"kax","n":[0,0,1],"d":-1.14,"atas":"atast","bawah":"atasb"},
+  {"dari":"kb","n":[0,0,1],"d":1.48,"atas":"bawahd","bawah":"kbx"},
+  {"dari":"kbx","n":[0,0,1],"d":-1.14,"atas":"bawaht","bawah":"bawahb"},
+  {"dari":"gd","n":[0,1,0],"d":1.31,"atas":"gad","bawah":"gbd"},
+  {"dari":"gt","n":[0,1,0],"d":1.31,"atas":"gat","bawah":"gbt"},
+  {"dari":"gb","n":[0,1,0],"d":1.31,"atas":"gab","bawah":"gbb"}
+ ],
+ "rangka": [
+  {"j":"gading","id":"gd","z":[2.09,2.54]},
+  {"j":"gading","id":"gt","z":[-0.48,-0.03,0.42,0.87]},
+  {"j":"gading","id":"gb","z":[-2.12,-1.67]}
+ ],
+ "isi": [
+  {"k":"motor-listrik-kapal","id":"motor","p":[0,0.508,-0.91],"s":0.65},
+  {"k":"baterai-selam","id":"baterai","p":[0,0.563,0.798],"s":0.95},
+  {"k":"baterai-selam","id":"baterai","p":[0,0.508,1.754],"s":0.57},
+  {"k":"kotak-elektronik","id":"elektronik","p":[[0,0.454,0.285],[0,0.563,2.21]],"s":0.58}
+ ],
+ "belah": {"x":0,"tebal":0.03,"jauh":2.94},
+ "baku": {"gading":{"dari":"badan","xy":[0,1.29],"n":36,"dalam":0.03,"tebal":0.03,"celah":0.02,"warna":"#8d8f6b"}}
+}

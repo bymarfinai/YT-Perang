@@ -1,0 +1,51 @@
+{
+ "dasar": "kapal",
+ "besar": 0.86,
+ "panjang": 24.4,
+ "tebal": 0.04,
+ "batasKupas": 0.06,
+ "pejal": ["^(dek|dek_muat|pelat|rok_karet|ruang_sisi)$"],
+ "bagian": [
+  {"id":"cerobong","kotak":[-4.75,1.71,-11.76,-0.65,7.45,-8.36]},
+  {"id":"cerobong","kotak":[0.65,1.71,-11.76,4.75,7.45,-8.36]},
+  {"id":"tiang","kotak":[2.31,3.86,6.14,4.69,6,9.04]},
+  {"id":"tiang","kotak":[-4.49,3.86,2.06,-2.71,4.43,3.94]},
+  {"id":"tiang","kotak":[-4.49,3.86,-0.94,-2.71,4.43,0.94]},
+  {"id":"tiang","kotak":[-4.49,3.86,-3.94,-2.71,4.43,-2.06]},
+  {"id":"tiang","kotak":[2.71,3.86,2.06,4.49,4.43,3.94]},
+  {"id":"tiang","kotak":[2.71,3.86,-0.94,4.49,4.43,0.94]},
+  {"id":"tiang","kotak":[2.71,3.86,-3.94,4.49,4.43,-2.06]},
+  {"id":"tiang","kotak":[-2.54,1.76,-8.24,2.54,3.94,-7.96]},
+  {"id":"tiang","kotak":[-4.51,2.9,-8.14,-3.89,3.5,-7.26]},
+  {"id":"tiang","kotak":[3.89,2.9,-8.14,4.51,3.5,-7.26]}
+ ],
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":1.75,"atas":"ka","bawah":"kb"},
+  {"dari":"ka","n":[0,0,1],"d":4.15,"atas":"atasd","bawah":"kax"},
+  {"dari":"kax","n":[0,0,1],"d":-4.15,"atas":"atast","bawah":"atasb"},
+  {"dari":"kb","n":[0,0,1],"d":4.15,"atas":"bawahd","bawah":"kbx"},
+  {"dari":"kbx","n":[0,0,1],"d":-4.15,"atas":"bawaht","bawah":"bawahb"},
+  {"dari":"gd","n":[0,1,0],"d":1.75,"atas":"gad","bawah":"gbd"},
+  {"dari":"gt","n":[0,1,0],"d":1.75,"atas":"gat","bawah":"gbt"},
+  {"dari":"gb","n":[0,1,0],"d":1.75,"atas":"gab","bawah":"gbb"}
+ ],
+ "rangka": [
+  {"j":"sekat","id":"sk0","z":2.6},
+  {"j":"sekat","id":"sk1","z":-5.43},
+  {"j":"gading","id":"gd","z":[4.96,5.72,6.48,7.24,8.01,8.77,9.53,10.29]},
+  {"j":"gading","id":"gt","z":[-3.43,-2.67,-1.91,-1.14,-0.38,0.38,1.14,1.91,2.67,3.43]},
+  {"j":"gading","id":"gb","z":[-10.29,-9.53,-8.77,-8.01,-7.24,-6.48,-5.72,-4.96]}
+ ],
+ "isi": [
+  {"k":"mesin-kapal-v16","id":"mesinr","p":[0.819,0.138,-3.764],"cermin":1},
+  {"k":"ranjang-susun","id":"ranjangr","p":[[4.319,0.138,7.053],[4.319,0.138,4.333]],"cermin":1},
+  {"k":"rak-elektronik","id":"elektronikr","p":[[4.56,0.138,-1.188,-1.571],[4.56,0.138,-0.488,-1.571],[4.56,0.138,0.212,-1.571]],"cermin":1},
+  {"k":"tangki-lonjong","id":"solarr","p":[[0.292,0.438,-8.669],[1.792,0.438,-4.669]],"s":1.2,"cermin":1},
+  {"k":"mesin-kemudi","id":"mkemudi","p":[0,0.098,-10.336],"s":0.6}
+ ],
+ "item": [
+  {"id":"sk1","ikut":"bawahb"}
+ ],
+ "belah": {"x":0,"tebal":0.04,"jauh":17.12},
+ "baku": {"sekat":{"dari":"badan","xy":[0,1.16],"warna":"#cfd0c4","tebal":0.05,"celah":0.04,"rusuk":4},"gading":{"dari":"badan","xy":[0,1.16],"n":32,"dalam":0.07,"tebal":0.06,"celah":0.03,"warna":"#8d8f7c"}}
+}

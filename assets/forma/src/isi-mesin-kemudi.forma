@@ -1,0 +1,8 @@
+# Pustaka isi alutsista YT-Perang — "isi-mesin-kemudi" (dibuat oleh tools/forma/kit-isi*.mjs; edit generatornya, bukan file ini)
+alas = box(2.4,1.4,0.1) | bevel(sharp,0.02) | move(0,0,0.05) | mat("paint", color=(0.2706,0.2863,0.2941), roughness=0.6, metallic=0.25)
+tangkai = cyl(0.17,1.2,segs=20,axis=z) | move(0,0,0.65) | mat("chrome", color=(0.7843,0.8,0.8157), roughness=0.25, metallic=0.8)
+lengan = box(0.5,1.1,0.2) | bevel(sharp,0.05) | move(0,0,0.8) | mat("paint", color=(0.4,0.4588,0.4196), roughness=0.55, metallic=0.25)
+silinder = inst(cyl(0.17,0.85,segs=18,axis=x) | move(0,0,0.8) | mat("paint", color=(0.5529,0.5843,0.6), roughness=0.6, metallic=0.1), at=[(-0.72,0.42,0),(0.72,0.42,0),(-0.72,-0.42,0),(0.72,-0.42,0)], name="silinder")
+batang = inst(cyl(0.07,0.9,segs=12,axis=x) | move(0,0,0.8) | mat("chrome", color=(0.7843,0.8,0.8157), roughness=0.25, metallic=0.8), at=[(0,0.42,0),(0,-0.42,0)], name="batang")
+kaki = inst(box(0.3,0.3,0.6) | bevel(sharp,0.02) | move(0,0,0.35) | mat("paint", color=(0.2706,0.2863,0.2941), roughness=0.6, metallic=0.25), at=[(-0.85,0.42,0),(0.85,0.42,0),(-0.85,-0.42,0),(0.85,-0.42,0)], name="kaki")
+pompa = cyl(0.18,0.4,segs=16,axis=x) | move(0,-0.45,0.32) | mat("paint", color=(0.5059,0.2824,0.2392), roughness=0.6, metallic=0.1)

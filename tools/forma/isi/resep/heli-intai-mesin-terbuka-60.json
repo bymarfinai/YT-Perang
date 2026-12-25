@@ -1,0 +1,26 @@
+{
+ "dasar": "heli",
+ "besar": 0.89,
+ "tebal": 0.035,
+ "pejal": ["^(badan|dek_mesin)$"],
+ "batasKupas": 0.1,
+ "buang": ["^badan_garis|_garis(_\\d+)?$"],
+ "bilah": {"rotor":[0.29,2.38,-1.81]},
+ "belah": {"x":0},
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":0.999,"atas":"badanatas","bawah":"badanbawah"},
+  {"dari":"gading","n":[0,1,0],"d":0.999,"atas":"gadingatas","bawah":"gadingbawah"}
+ ],
+ "rangka": [
+  {"j":"gading","id":"gading","dari":"^(r_bukaa_)?(badan|gelembung|gondola)$","z":[-1.24,0.62,1.24,1.86],"y":[1.28,1.26,1.26,1.26],"xy":[0,0],"n":40,"dalam":0.05,"tebal":0.05,"celah":0.012,"warna":"#9a9a62"}
+ ],
+ "isi": [
+  {"k":"mesin-turboshaft","id":"mesinr","p":[0.139,1.248,-0.987],"s":0.417},
+  {"k":"mesin-turboshaft","id":"mesinl","p":[-0.14,1.248,-1.014],"s":0.418},
+  {"k":"tangki-bbm","id":"tangki","p":[[0,0.829,-0.785,1.571]],"s":0.476},
+  {"k":"aki","id":"aki","p":[0.539,1.028,2.155],"s":0.884},
+  {"k":"pemadam","id":"pemadam","p":[-0.511,0.588,0.968]}
+ ],
+ "item": [],
+ "tempel": ["^(mesin)$"]
+}

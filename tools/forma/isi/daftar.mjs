@@ -3,8 +3,11 @@ import { isiTank, isiPanser, isiJet, isiHeli, isiSelam } from './keluarga.mjs';
 import { barisTank } from './daftar-tank.mjs';
 import { barisRoda } from './daftar-roda.mjs';
 import { barisRudal } from './daftar-rudal.mjs';
+import { barisPesawat } from './daftar-pesawat.mjs';
+import { barisHeli } from './daftar-heli.mjs';
+import { barisKapal } from './daftar-kapal.mjs';
 /** semua baris: yang ditulis tangan di bawah + keluarga yang diisi otomatis dari stok */
-export const semuaBaris = STOK => { const punya = new Set(DAFTAR.map(d => d[0])); return [...DAFTAR, ...barisTank(STOK, punya), ...barisRoda(STOK, punya), ...barisRudal(STOK, punya)]; };
+export const semuaBaris = STOK => { const punya = new Set(DAFTAR.map(d => d[0])); return [...DAFTAR, ...barisTank(STOK, punya), ...barisRoda(STOK, punya), ...barisRudal(STOK, punya), ...barisPesawat(STOK, punya), ...barisHeli(STOK, punya), ...barisKapal(STOK, punya)]; };
 export const DAFTAR = [
   ['tank-kavaleri-nusantara-17', isiTank, { sayatMenara: 2.32 }],
   ['panser-angkut-indonesia-09', isiPanser, { lantai: .665, rongga: [-1.2, .6, -2.93, 1.2, 2.12, 2.12], kap: [-1.3, 1.24, 2.3, 1.3, 1.6, 3.2], mesin: { z: [2.1, 2.84], y: .64, yr: .81, tr: .48, tinggi: .7, melintang: true, lebar: 1.45 }, rak: { x: .82, y: 1.2, z: .28, p: .95, t: .4 }, lantaiIsi: [['aki', 'aki', [.5, .68, .72], [.3, .3, .42]], ['amunisi', 'kotak-amunisi', [[.42, .68, .16], [.42, .68, -.02]].map(q => [...q, Math.PI / 2]).slice(0, 1), [.4, .3, .26]], ['ransel', 'ransel', [[.28, .68, -2.55, Math.PI], [.62, .68, -2.55, Math.PI]], [.3, .5, .28], [.3, 1.0, -.9]], ['pemadam', 'pemadam', [[.62, .68, .42]], [.17, .45, .2], [.6, 1.3, .2]]] }],

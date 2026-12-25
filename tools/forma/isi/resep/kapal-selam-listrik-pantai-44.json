@@ -1,0 +1,59 @@
+{
+ "dasar": "selam",
+ "besar": 0.47,
+ "panjang": 34.7,
+ "tebal": 0.05,
+ "batasKupas": 0.08,
+ "pejalKotak": [
+  [-1.5,0.05,-17.35,1.5,3.7,17.35]
+ ],
+ "tempelKotak": [
+  [-0.73,2.8,-17.35,0.73,4.6,17.35],
+  [-0.53,3.63,-16.15,0.53,4.61,16.15]
+ ],
+ "bagian": [
+  {"id":"layar","kotak":[-1.125,3.3,-1.55,1.125,99,3.29]}
+ ],
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":2.11,"atas":"ka","bawah":"kb"},
+  {"dari":"ka","n":[0,0,1],"d":4.27,"atas":"atasd","bawah":"kax"},
+  {"dari":"kax","n":[0,0,1],"d":-2.95,"atas":"atast","bawah":"atasb"},
+  {"dari":"kb","n":[0,0,1],"d":4.27,"atas":"bawahd","bawah":"kbx"},
+  {"dari":"kbx","n":[0,0,1],"d":-2.95,"atas":"bawaht","bawah":"bawahb"},
+  {"dari":"gd","n":[0,1,0],"d":2.11,"atas":"gad","bawah":"gbd"},
+  {"dari":"gt","n":[0,1,0],"d":2.11,"atas":"gat","bawah":"gbt"},
+  {"dari":"gb","n":[0,1,0],"d":2.11,"atas":"gab","bawah":"gbb"}
+ ],
+ "rangka": [
+  {"j":"gading","id":"gd","z":[5.46,6.56,7.66,8.76,9.86,10.96,12.06]},
+  {"j":"gading","id":"gt","z":[-2.07,-0.97,0.13,1.23,2.34,3.43]},
+  {"j":"gading","id":"gb","z":[-11.93,-10.83,-9.73,-8.63,-7.53,-6.43,-5.33,-4.23]},
+  {"j":"sekat","id":"sk0","z":4.15,"pintu":[0,1.78,0.34,0.76]},
+  {"j":"sekat","id":"sk1","z":-2.83,"pintu":[0,1.78,0.34,0.76]},
+  {"j":"sekat","id":"sk2","z":-8.59,"pintu":[0,1.78,0.34,0.76]},
+  {"j":"sekat","id":"sk3","z":10.43},
+  {"j":"geladak","id":"lt0","z":[4.39,11.63]},
+  {"j":"geladak","id":"lt1","z":[-2.83,4.15]}
+ ],
+ "isi": [
+  {"k":"tabung-torpedo","id":"tabungr","p":[[0.271,1.611,12.138],[0.271,2.132,12.138]],"s":0.62,"cermin":1},
+  {"k":"meja-kendali","id":"kendalir","p":[[0.749,0.761,-1.17,1.571],[0.749,0.761,2.49,1.571]],"s":0.98,"cermin":1},
+  {"k":"rak-elektronik","id":"elektronikr","p":[[0.89,0.761,-2.35,-1.571]],"cermin":1},
+  {"k":"mesin-kapal-v16","id":"mesinr","p":[0.618,0.717,-4.835],"s":0.7,"cermin":1},
+  {"k":"mesin-kapal-v16","id":"mesinr","p":[0.544,0.717,-7.5],"s":0.6,"cermin":1},
+  {"k":"tangki-bbm","id":"solarr","p":[0.398,0.277,-6.273],"s":[1,0.5,2],"cermin":1},
+  {"k":"rak-torpedo","id":"torpedor","p":[0.48,0.761,7.183]},
+  {"k":"tangki-lonjong","id":"udaral","p":[-0.436,0.627,7.452],"s":[1.4,1.2,1.5]},
+  {"k":"periskop-kapal","id":"periskop","p":[[0,0.781,1.369],[0,0.781,0.269]],"s":[1,0.69,1]},
+  {"k":"meja-peta","id":"peta","p":[0,0.771,-2.331]},
+  {"k":"motor-listrik-kapal","id":"motor","p":[0,0.662,-9.98],"s":0.61},
+  {"k":"poros","id":"poros","p":[0,1.602,-12.222],"s":0.8,"ulur":{"2":3.19}}
+ ],
+ "item": [
+  {"id":"sk2","ikut":"bawahb"},
+  {"id":"sk3","ikut":"bawahd"},
+  {"id":"lt0","ikut":"bawahd"}
+ ],
+ "belah": {"x":0,"tebal":0.05,"jauh":4.8},
+ "baku": {"gading":{"dari":"badan","xy":[0,2.09],"n":36,"dalam":0.06,"tebal":0.05,"celah":0.03,"warna":"#8d8f6b"},"sekat":{"dari":"badan","xy":[0,2.09],"warna":"#d2cbb0","tebal":0.07,"celah":0.06,"rusuk":4},"geladak":{"dari":"badan","y":0.76,"celah":0.12,"tebal":0.06,"langkah":1.2,"warna":"#a39c80"}}
+}

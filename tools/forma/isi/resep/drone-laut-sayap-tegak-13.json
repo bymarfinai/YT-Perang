@@ -1,0 +1,26 @@
+{
+ "dasar": "kapal",
+ "besar": 0.12,
+ "panjang": 7,
+ "tebal": 0.02,
+ "batasKupas": 0.03,
+ "pejalKotak": [
+  [-0.3,2.24,-3.29,0.3,2.28,3.08],
+  [-0.36,1.7,-3.5,0.36,2.26,3.5],
+  [-0.74,0,-1.63,0.74,1.78,1.63]
+ ],
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":2.2,"atas":"atast","bawah":"bawaht"},
+  {"dari":"gt","n":[0,1,0],"d":2.2,"atas":"gat","bawah":"gbt"}
+ ],
+ "rangka": [
+  {"j":"sekat","id":"sk0","z":0.75,"xy":[0,2.06]},
+  {"j":"sekat","id":"sk1","z":-1.03,"xy":[0,2.05]},
+  {"j":"gading","id":"gt","dari":"badan","z":[-2.45,-1.75,-1.05,-0.35,0.35,1.05,1.75,2.45],"xy":[0,2.06],"n":32,"dalam":0.04,"tebal":0.03,"celah":0.02,"warna":"#8d8f7c"}
+ ],
+ "isi": [
+  {"k":"tangki-lonjong","id":"solarr","p":[0.172,2.065,-1.913],"s":0.45,"cermin":1}
+ ],
+ "belah": {"x":0,"tebal":0.02,"jauh":2.35},
+ "baku": {"sekat":{"dari":"badan","warna":"#cfd0c4","tebal":0.05,"celah":0.04,"rusuk":4}}
+}

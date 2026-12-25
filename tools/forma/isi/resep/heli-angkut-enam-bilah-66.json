@@ -1,0 +1,38 @@
+{
+ "dasar": "heli",
+ "besar": 1.29,
+ "tebal": 0.035,
+ "pejal": ["^(badan|pangkal_ekor|punggung)$"],
+ "batasKupas": 0.1,
+ "buang": ["^badan_garis|_garis(_\\d+)?$"],
+ "bilah": {"rotor":[1.73,2.76,-2.47,-1.41,-0.38,0.67]},
+ "belah": {"x":0},
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":1.402,"atas":"badanatas","bawah":"badanbawah"},
+  {"dari":"gading","n":[0,1,0],"d":1.402,"atas":"gadingatas","bawah":"gadingbawah"}
+ ],
+ "rangka": [
+  {"j":"gading","id":"gading","dari":"^(r_bukaa_)?(badan|gelembung|gondola)$","z":[-10.9,-10.08,-9.25,-8.43,-7.61,-6.79,-5.96,-5.14,-4.32,-3.5,-2.67,-1.85,-1.03,-0.2,0.62,1.44,2.26,3.09,3.91,4.73,5.55],"y":[2.62,2.62,2.6,2.57,2.52,2.5,2.4,2.42,2.32,1.82,1.77,1.77,1.77,1.77,1.77,1.77,1.77,1.77,2,1.82,1.57],"xy":[0,0],"n":40,"dalam":0.05,"tebal":0.05,"celah":0.012,"warna":"#9a9a62"}
+ ],
+ "isi": [
+  {"k":"mesin-turboshaft","id":"mesinl","p":[-1.501,3.253,0.229],"s":1.089},
+  {"k":"mesin-turboshaft","id":"mesinr","p":[1.499,3.253,0.229],"s":1.089},
+  {"k":"gearbox-heli","id":"gearbox","p":[0,2.385,0],"s":1.15},
+  {"k":"gearbox-sudut","id":"sudut","p":[0,2.807,-7.66],"s":0.69},
+  {"k":"peti","id":"peti","p":[0,0.801,2.441],"s":1.9},
+  {"k":"peti","id":"peti","p":[0,0.801,4.107],"s":1.023},
+  {"k":"tangki-bbm","id":"tangki","p":[0,0.805,1.099],"s":1.856},
+  {"k":"kotak-elektronik","id":"elektronik","p":[[0,1.101,6.346,3.142]],"s":0.862},
+  {"k":"kotak-elektronik","id":"elektronik","p":[[-0.17,0.801,-0.193,-1.571]],"s":1.5},
+  {"k":"kotak-elektronik","id":"elektronik","p":[[-0.774,1.701,-0.543,-1.571]],"s":1.41},
+  {"k":"aki","id":"aki","p":[0.279,0.801,5.349],"s":0.884},
+  {"k":"pemadam","id":"pemadam","p":[-0.511,0.801,4.34]},
+  {"k":"poros","id":"porosekor","p":[0,2.992,-1.372],"r":[0.79,0,0],"s":0.7,"ulur":{"2":2.589}},
+  {"k":"poros","id":"porosekor","p":[0,3.247,-4.665],"r":[-0.154,0,0],"s":0.7,"ulur":{"2":7.533}}
+ ],
+ "item": [
+  {"id":"nasell","potong":-1.5},
+  {"id":"naselr","potong":1.5}
+ ],
+ "tempel": ["^(knalpot_l|knalpot_r|mesin_l|mesin_r|sirip)$"]
+}

@@ -1,0 +1,67 @@
+{
+ "dasar": "kapal",
+ "besar": 0.76,
+ "panjang": 53.97,
+ "tebal": 0.08,
+ "batasKupas": 0.13,
+ "kubah": ["m1"],
+ "pejalKotak": [
+  [-4.72,2.1,-26.83,4.72,2.24,26.85],
+  [-4.55,4.05,-26.51,4.55,5.21,26.82],
+  [-4.72,2.24,-26.97,4.72,5.2,27],
+  [-4.72,0,-26.7,4.72,2.1,26.84]
+ ],
+ "tempelKotak": [
+  [-2.7,4.2,-6.48,2.7,6.5,4.32],
+  [-2.1,6.58,-0.54,2.1,8.88,4.05],
+  [-2.5,8.96,0,2.5,11.06,3.94],
+  [-1.5,13.58,-2.85,1.5,16.16,0.15]
+ ],
+ "bagian": [
+  {"id":"bangunan","kotak":[-4.3,4.08,-7.88,4.3,999,5.72]},
+  {"id":"tiang","kotak":[-0.64,4.06,-18.74,0.64,8.24,-13.96]},
+  {"id":"tiang","kotak":[-3.81,4.06,-10.55,-2.48,6.76,-10.29]},
+  {"id":"tiang","kotak":[2.48,4.06,-10.55,3.81,6.76,-10.29]}
+ ],
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":3.95,"atas":"ka","bawah":"kb"},
+  {"dari":"ka","n":[0,0,1],"d":9.19,"atas":"atasd","bawah":"kax"},
+  {"dari":"kax","n":[0,0,1],"d":-9.16,"atas":"atast","bawah":"atasb"},
+  {"dari":"kb","n":[0,0,1],"d":9.19,"atas":"bawahd","bawah":"kbx"},
+  {"dari":"kbx","n":[0,0,1],"d":-9.16,"atas":"bawaht","bawah":"bawahb"}
+ ],
+ "rangka": [
+  {"j":"sekat","id":"sk0","z":11.03},
+  {"j":"sekat","id":"sk1","z":-0.25},
+  {"j":"geladak","id":"lt0","z":[-24.27,-15.34]},
+  {"j":"geladak","id":"lt1","z":[9.24,11.29]},
+  {"j":"geladak","id":"lt2","z":[-2.56,9.14]},
+  {"j":"geladak","id":"lt3","z":[13.55,23.76]}
+ ],
+ "isi": [
+  {"k":"rak-peluru","id":"pelurur","p":[[1.275,0.273,11.92,-1.571],[1.275,0.273,12.92,-1.571]],"cermin":1},
+  {"k":"mesin-kapal-v16","id":"mesinr","p":[[1.169,0.273,-6.571],[1.169,0.423,-12.922]],"s":1.5,"cermin":1},
+  {"k":"ranjang-susun","id":"ranjangr","p":[[1.534,1.616,20.399],[2.974,1.616,15.116],[4.114,1.616,-8.899]],"cermin":1},
+  {"k":"meja-makan","id":"makanr","p":[[0.97,1.616,8.392],[0.97,1.616,3.109]],"cermin":1},
+  {"k":"rak-elektronik","id":"elektronikr","p":[[2.735,1.616,-18.964,-1.571],[2.915,1.616,-18.264,-1.571]],"cermin":1},
+  {"k":"barbet","id":"barbet","p":[0,0.273,12.42],"s":[0.58,1,0.58],"ulur":{"1":4}},
+  {"k":"poros","id":"porosl","p":[-1.8,1.196,-17.91],"s":0.6,"ulur":{"2":9.23}},
+  {"k":"poros","id":"porosr","p":[1.8,1.196,-17.985],"s":0.6,"ulur":{"2":9.48}},
+  {"k":"mesin-kemudi","id":"mkemudi","p":[0,1.616,-22.002],"s":1.3},
+  {"k":"ranjang-susun","id":"ranjangr","p":[4.294,1.616,-3.615]},
+  {"k":"ranjang-susun","id":"ranjangl","p":[-4.235,1.616,-3.615]},
+  {"k":"rak-elektronik","id":"elektronikr","p":[[3.035,1.616,-17.564,-1.571]]},
+  {"k":"rak-elektronik","id":"elektronikl","p":[[-3.095,1.616,-17.564,1.571]]},
+  {"k":"ranjang-susun","id":"ranjangar","p":[[2.209,4.3,-3.78],[2.209,4.3,-1.08],[2.209,4.3,1.62]],"cermin":1},
+  {"k":"rak-elektronik","id":"elektronikar","p":[[1.73,6.68,1.755,-1.571]],"cermin":1},
+  {"k":"konsol-anjungan","id":"konsol","p":[0,13.66,-1.2],"s":0.82}
+ ],
+ "item": [
+  {"id":"sk0","ikut":"bawahd"},
+  {"id":"lt0","ikut":"bawahb"},
+  {"id":"lt1","ikut":"bawahd"},
+  {"id":"lt3","ikut":"bawahd"}
+ ],
+ "belah": {"x":0,"tebal":0.08,"jauh":15.12},
+ "baku": {"sekat":{"dari":"badan","xy":[0,2.63],"warna":"#cfd0c4","tebal":0.05,"celah":0.04,"rusuk":4,"pintu":[0,2.64,0.36,0.78]},"geladak":{"dari":"badan","y":1.62,"celah":0.06,"tebal":0.04,"langkah":0.9,"warna":"#a39c80"}}
+}

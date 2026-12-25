@@ -1,0 +1,36 @@
+{
+ "dasar": "heli",
+ "besar": 0.86,
+ "tebal": 0.035,
+ "pejal": ["^(badan|punggung)$"],
+ "batasKupas": 0.1,
+ "buang": ["^badan_garis|_garis(_\\d+)?$"],
+ "bilah": {"rotor":[1.86,-2.85,-1.28,0.29]},
+ "belah": {"x":0},
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":1.48,"atas":"badanatas","bawah":"badanbawah"},
+  {"dari":"gading","n":[0,1,0],"d":1.48,"atas":"gadingatas","bawah":"gadingbawah"}
+ ],
+ "rangka": [
+  {"j":"gading","id":"gading","dari":"^(r_bukaa_)?(badan|gelembung|gondola)$","z":[-6.86,-5.62,-5,-3.76,-3.14,-2.52,-1.9,-1.28,-0.66,-0.04,1.2,1.82,2.44,3.06,3.68,4.3],"y":[1.68,1.62,1.6,1.56,1.56,1.7,1.78,1.51,1.82,1.84,1.74,1.7,1.64,1.58,1.48,1.26],"xy":[0,0],"n":40,"dalam":0.05,"tebal":0.05,"celah":0.012,"warna":"#9a9a62"}
+ ],
+ "isi": [
+  {"k":"mesin-turboshaft","id":"mesinl","p":[-0.521,2.342,-0.744],"s":0.904},
+  {"k":"mesin-turboshaft","id":"mesinr","p":[0.519,2.342,-0.744],"s":0.904},
+  {"k":"gearbox-heli","id":"gearbox","p":[0,2.178,0],"s":0.5},
+  {"k":"gearbox-sudut","id":"sudut","p":[0,1.455,-4.6],"s":0.539},
+  {"k":"tangki-bbm","id":"tangki","p":[0,1.069,-1.925],"s":1.063},
+  {"k":"kotak-elektronik","id":"elektronik","p":[[0,1.107,4.526,3.142]],"s":0.862},
+  {"k":"kotak-elektronik","id":"elektronik","p":[[0.002,1.427,-2.903,-1.571],[0.062,1.227,-2.883,-1.571]],"s":0.973},
+  {"k":"aki","id":"aki","p":[-0.024,1.227,-3.32]},
+  {"k":"kotak-amunisi","id":"amunisi","p":[[-0.08,0.907,0.017,1.571],[0.12,1.027,-0.423,1.571]],"s":1.35},
+  {"k":"pemadam","id":"pemadam","p":[-0.331,0.867,0.44]},
+  {"k":"poros","id":"porosekor","p":[0,2.338,-0.699],"r":[0.616,0,0],"s":0.5,"ulur":{"2":1.786}},
+  {"k":"poros","id":"porosekor","p":[0,2.034,-2.644],"r":[-0.356,0,0],"s":0.5,"ulur":{"2":6.522}}
+ ],
+ "item": [
+  {"id":"nasell","potong":-0.52},
+  {"id":"naselr","potong":0.52}
+ ],
+ "tempel": ["^(knalpot_l|knalpot_r|mesin_l|mesin_r|sayap_l|sayap_r|sirip)$"]
+}

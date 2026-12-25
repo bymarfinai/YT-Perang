@@ -1,0 +1,46 @@
+{
+ "dasar": "kapal",
+ "besar": 0.78,
+ "panjang": 58,
+ "tebal": 0.1,
+ "batasKupas": 0.14,
+ "pejal": ["^(lambung|lunas)$"],
+ "bagian": [
+  {"id":"tiang","kotak":[-13.24,12.42,-29.69,13.24,14.38,-19.36]}
+ ],
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":5.06,"atas":"ka","bawah":"kb"},
+  {"dari":"ka","n":[0,0,1],"d":9.86,"atas":"atasd","bawah":"kax"},
+  {"dari":"kax","n":[0,0,1],"d":-9.86,"atas":"atast","bawah":"atasb"},
+  {"dari":"kb","n":[0,0,1],"d":9.86,"atas":"bawahd","bawah":"kbx"},
+  {"dari":"kbx","n":[0,0,1],"d":-9.86,"atas":"bawaht","bawah":"bawahb"}
+ ],
+ "rangka": [
+  {"j":"sekat","id":"sk0","z":12.61,"xy":[0,3.45]},
+  {"j":"sekat","id":"sk1","z":-0.29,"xy":[0,3.45]},
+  {"j":"sekat","id":"sk2","z":-13.2,"xy":[0,3.8]},
+  {"j":"geladak","id":"lt0","y":2.7,"z":[-19.35,-9.91]},
+  {"j":"geladak","id":"lt1","y":2.7,"z":[9.91,25.52]},
+  {"j":"geladak","id":"lt2","y":2.7,"z":[-2.82,9.81]},
+  {"j":"geladak","id":"lt3","y":0.71,"z":[9.91,22.2]},
+  {"j":"geladak","id":"lt4","y":0.71,"z":[-8.96,9.81]}
+ ],
+ "isi": [
+  {"k":"ranjang-susun","id":"ranjangr","p":[[1.209,2.705,21.907],[1.509,2.705,16.228],[1.509,2.705,-3.903],[1.509,2.705,-9.582]],"cermin":1},
+  {"k":"meja-makan","id":"makanr","p":[[0.97,2.705,9.002],[0.97,2.705,3.323]],"cermin":1},
+  {"k":"rak-elektronik","id":"elektronikr","p":[[0.61,2.855,-18.948,-1.571]],"cermin":1},
+  {"k":"tangki-lonjong","id":"solarr","p":[[0.372,1.007,17.068],[0.372,1.007,21.068]],"s":1.7,"cermin":1},
+  {"k":"peti","id":"gudangr","p":[[0.502,0.707,4.162],[0.502,0.707,6.162],[0.502,0.707,8.162]],"cermin":1},
+  {"k":"mesin-kapal-v16","id":"mesin","p":[0,1.107,-6.83],"s":1.5},
+  {"k":"mesin-kapal-v16","id":"mesin","p":[0,1.107,-10.565],"s":0.46}
+ ],
+ "item": [
+  {"id":"sk0","ikut":"bawahd"},
+  {"id":"sk2","ikut":"bawahb"},
+  {"id":"lt0","ikut":"bawahb"},
+  {"id":"lt1","ikut":"bawahd"},
+  {"id":"lt3","ikut":"bawahd"}
+ ],
+ "belah": {"x":0,"tebal":0.1,"jauh":9.28},
+ "baku": {"sekat":{"dari":"badan","warna":"#cfd0c4","tebal":0.05,"celah":0.04,"rusuk":4,"pintu":[0,3.72,0.36,0.78]},"geladak":{"dari":"badan","celah":0.06,"tebal":0.04,"langkah":0.97,"warna":"#a39c80"}}
+}

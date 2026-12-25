@@ -1,0 +1,41 @@
+{
+ "dasar": "kapal",
+ "besar": 0.36,
+ "panjang": 24.38,
+ "tebal": 0.04,
+ "batasKupas": 0.06,
+ "pejal": ["^(garis_air|lambung|lunas)$"],
+ "tempel": ["^(bangunan1|anjungan|menara1)$"],
+ "bagian": [
+  {"id":"tiang","kotak":[-0.28,3.67,-1.74,0.28,4.66,-1.19]},
+  {"id":"tiang","kotak":[-0.69,2.46,-2.98,0.69,4.54,-2.39]}
+ ],
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":1.88,"atas":"ka","bawah":"kb"},
+  {"dari":"ka","n":[0,0,1],"d":4.14,"atas":"atasd","bawah":"kax"},
+  {"dari":"kax","n":[0,0,1],"d":-4.15,"atas":"atast","bawah":"atasb"},
+  {"dari":"kb","n":[0,0,1],"d":4.14,"atas":"bawahd","bawah":"kbx"},
+  {"dari":"kbx","n":[0,0,1],"d":-4.15,"atas":"bawaht","bawah":"bawahb"},
+  {"dari":"gd","n":[0,1,0],"d":1.88,"atas":"gad","bawah":"gbd"},
+  {"dari":"gt","n":[0,1,0],"d":1.88,"atas":"gat","bawah":"gbt"},
+  {"dari":"gb","n":[0,1,0],"d":1.88,"atas":"gab","bawah":"gbb"}
+ ],
+ "rangka": [
+  {"j":"sekat","id":"sk0","dari":"badan","z":2.59,"xy":[0,1.23],"warna":"#cfd0c4","tebal":0.05,"celah":0.04,"rusuk":4},
+  {"j":"gading","id":"gd","z":[4.94,5.71,6.47,7.23,7.99,8.75,9.52,10.28]},
+  {"j":"gading","id":"gt","z":[-3.43,-2.67,-1.91,-1.15,-0.39,0.37,1.14,1.9,2.66,3.42]},
+  {"j":"gading","id":"gb","z":[-10.29,-9.53,-8.77,-8.01,-7.24,-6.48,-5.72,-4.96]}
+ ],
+ "isi": [
+  {"k":"poros","id":"porosr","p":[1.1,0.738,-7.423],"s":0.5,"ulur":{"2":8.7},"cermin":1},
+  {"k":"rak-elektronik","id":"elektronikr","p":[[1.384,0.127,-1.194,-1.571],[1.384,0.127,-0.494,-1.571],[1.324,0.127,0.206,-1.571]],"cermin":1},
+  {"k":"tangki-lonjong","id":"solarr","p":[[0.292,0.827,-8.67],[0.892,0.427,-4.67]],"s":1.2,"cermin":1},
+  {"k":"mesin-kapal-v16","id":"mesin","p":[0,0.127,-3.77]},
+  {"k":"mesin-kemudi","id":"mkemudi","p":[0,0.647,-10.165],"s":0.32},
+  {"k":"ranjang-susun","id":"ranjangr","p":[0.598,0.127,4.323],"s":0.85},
+  {"k":"ranjang-susun","id":"ranjangl","p":[-0.659,0.127,4.323],"s":0.85},
+  {"k":"konsol-anjungan","id":"konsol","p":[0,2.7,3.68],"s":0.5}
+ ],
+ "belah": {"x":0,"tebal":0.04,"jauh":7.15},
+ "baku": {"gading":{"dari":"badan","xy":[0,1.23],"n":32,"dalam":0.08,"tebal":0.07,"celah":0.04,"warna":"#8d8f7c"}}
+}

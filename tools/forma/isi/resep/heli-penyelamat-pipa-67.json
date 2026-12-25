@@ -1,0 +1,37 @@
+{
+ "dasar": "heli",
+ "besar": 1.56,
+ "tebal": 0.035,
+ "pejal": ["^(sponson_l|sponson_r|badan)$"],
+ "batasKupas": 0.1,
+ "buang": ["^badan_garis|_garis(_\\d+)?$"],
+ "bilah": {"rotor":[0.13,1.37,2.63,-2.4,-1.13]},
+ "belah": {"x":0},
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":1.573,"atas":"badanatas","bawah":"badanbawah"},
+  {"dari":"gading","n":[0,1,0],"d":1.573,"atas":"gadingatas","bawah":"gadingbawah"}
+ ],
+ "rangka": [
+  {"j":"gading","id":"gading","dari":"^(r_bukaa_)?(badan|gelembung|gondola)$","z":[-6.92,-2.75,-2.05,-1.35,-0.66,0.04,0.73],"y":[2.37,2.37,2.42,2.45,2.45,2.45,2.03],"xy":[0,0],"n":40,"dalam":0.05,"tebal":0.05,"celah":0.012,"warna":"#9a9a62"}
+ ],
+ "isi": [
+  {"k":"mesin-turboshaft","id":"mesinl","p":[-0.401,3.051,1.922],"s":0.743},
+  {"k":"mesin-turboshaft","id":"mesinr","p":[0.399,3.051,1.922],"s":0.743},
+  {"k":"mesin-turboshaft","id":"mesinl","p":[-0.196,2.434,-8.357],"s":0.632},
+  {"k":"mesin-turboshaft","id":"mesinr","p":[0.188,2.394,-8.498],"s":0.591},
+  {"k":"gearbox-heli","id":"gearbox","p":[0,2.998,0],"s":[0.59,0.366,0.59]},
+  {"k":"gearbox-sudut","id":"sudut","p":[0,3.026,-3.77],"s":0.506},
+  {"k":"tangki-bbm","id":"tangki","p":[-0.35,2.951,1.525],"s":0.538},
+  {"k":"kotak-elektronik","id":"elektronik","p":[[-0.198,2.5,2.205,-1.571],[0.352,2.5,2.205,-1.571]],"s":0.973},
+  {"k":"aki","id":"aki","p":[-0.068,1.4,4.828],"s":0.734},
+  {"k":"poros","id":"porosekor","p":[0,3.15,-2.008],"r":[-0.057,0,0],"s":0.7,"ulur":{"2":4.614}}
+ ],
+ "item": [
+  {"id":"nasell","potong":-0.4},
+  {"id":"naselr","potong":0.4},
+  {"id":"nasell","potong":-0.25},
+  {"id":"naselr","potong":0.25}
+ ],
+ "pecah": {"pola":"^(r_bukaa_)?g\\d+$","isi":[["nasell",0,-1.08,1.82,-9.49,0,3.42,3.1],["sayapl",0,-1.75,1,-3.6,-0.84,2.57,4.35],["naselr",0,0,1.53,-10.2,1.1,3.42,3.76],["sayapr",0,0.68,0.96,-5.45,1.75,2.29,-1.7],["sirip",0,-2,1.7,-11.15,0.55,4.42,-7.09],["lantai",0,-0.75,0.69,-3.2,0.75,0.74,4.14],["badan",1,-1.1,0.55,-10.2,1.1,3.52,5.1]]},
+ "tempel": ["^(knalpot_l|knalpot_r|sirip|mesin_l|mesin_r)$"]
+}

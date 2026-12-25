@@ -1,0 +1,26 @@
+{
+ "dasar": "kapal",
+ "besar": 0.21,
+ "panjang": 10.66,
+ "tebal": 0.03,
+ "batasKupas": 0.03,
+ "pejal": ["^(garis_air|lambung|lunas|atasan)$"],
+ "bagian": [
+  {"id":"tiang","kotak":[-0.6,1.98,-1.25,0.6,3.99,-0.95]}
+ ],
+ "sayat": [
+  {"dari":"badan","n":[0,1,0],"d":1.17,"atas":"atast","bawah":"bawaht"},
+  {"dari":"gt","n":[0,1,0],"d":1.17,"atas":"gat","bawah":"gbt"}
+ ],
+ "rangka": [
+  {"j":"sekat","id":"sk0","dari":"badan","z":1.07,"xy":[0,0.82],"warna":"#cfd0c4","tebal":0.05,"celah":0.04,"rusuk":4},
+  {"j":"gading","id":"gt","dari":"badan","z":[-4.27,-3.57,-2.87,-2.17,-1.47,-0.77,-0.07,0.63,1.33,2.03,2.73,3.43,4.13],"xy":[0,0.82],"n":32,"dalam":0.06,"tebal":0.05,"celah":0.03,"warna":"#8d8f7c"}
+ ],
+ "isi": [
+  {"k":"tangki-lonjong","id":"solarr","p":[0.292,0.384,-2.98],"s":1.2,"cermin":1},
+  {"k":"mesin-lurus6","id":"mesinr","p":[0.445,0.234,-1.506]},
+  {"k":"rak-elektronik","id":"elektronikl","p":[[-0.566,0.334,-0.98,1.571]],"s":0.85}
+ ],
+ "belah": {"x":0,"tebal":0.03,"jauh":4.22},
+ "baku": {}
+}
