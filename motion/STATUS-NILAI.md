@@ -14,7 +14,7 @@ Dipisah dari `AGENTS.md` (26 Des 2026) karena berkas itu ikut terbaca juri, pada
 | 050 | 9,8 (versi 20 adegan) | dipotong user sampai adegan 14 (54,5 dtk), berakhir menggantung; sudah digabung ke `main` |
 | 051 | 10,2 (versi 20 adegan, disetujui user) | dipotong user sampai adegan 14 (52,7 dtk), berakhir menggantung; menunggu user |
 | 052 | 8,8 | user: "udh cukup sih", jangan direvisi lagi; sudah digabung ke `main` atas permintaan user |
-| 053 | – | uji sekali jadi, sedang dikerjakan |
-| 054–059 | – | dibuka kalau 053 tembus 9 |
+| 053 | 9,6 (sudut 52%) | sekali jadi, dicek sesi induk; menunggu user |
+| 054–059 | – | sesi dibuka 26 Des, dua gelombang: 054–056, lalu 057–059 |
 
 **Narator mendahului gambar 0,4 dtk** (ketemu 26 Des): 042, 043, 045, 048–053 memakai `at: 0`. 044, 046, dan 047 sudah benar. Pemeriksaannya `motion/tools/cek-vo.py`, sudah masuk `gerbang.sh`. Episode yang sudah disetujui (042, 045, 051, 052) dibetulkan sesudah user mengizinkan.
