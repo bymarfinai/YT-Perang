@@ -25,3 +25,8 @@ Gerak lambat: satu kali, 58,1–60,35 dtk (jeda narator). Tiga torpedo pertama k
 Tanpa orang yang kelihatan (sengaja): 1, 3, 4, 5, 9, 11, 12, 13 dari luar kapal; 8–9 dan 16 dekat peta. Awak U-864 tidak diperlihatkan, ledakannya tidak dirayakan.
 
 **Temuan `cek-gerak.cjs` yang memang disengaja:** semua MUNCUL/HILANG/MELONCAT/BERHENTI ada di potongan gambar di dalam satu adegan (4,59 panel baterai · 13,4 pindah ke dek Venturer · 35,1 panel · 38,3 dekat peta · 44,1 dari peta ke laut · 47,5 ruang torpedo · 64,2 kembali ke ruang kendali · 66,8 ke menara). Torpedo MUNCUL 48,8 / 49,4 / 50,0 = keluar dari tabung haluan, tertutup semburan gelembung.
+
+**Revisi 26 Des (putaran 1):**
+- **Ledakan (adegan 13):** U-864 dipotong jadi dua di depan menara (`PCH`): kilat pendek, cangkang kejut, semburan gelembung bercabang (`ledakAir`), serpihan (`SERPIH`), udara bocor dari kedua ujung patah, lalu dua bagian tenggelam. Awan bulat yang lama dibuang.
+- **Baju awak:** jangan pakai `kerah: 'bulu'` untuk sweter; itu kerah bulu cerpelai (berbintik hitam, tepinya bergerigi). Sekarang tanpa kerah tambahan.
+- **Ruang kendali pembuka (adegan 2):** dua juru kemudi, juru waktu, dan juru katup kelihatan di posnya di sekitar kapten.
