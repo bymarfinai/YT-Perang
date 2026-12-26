@@ -16,5 +16,7 @@ for w in W:
     if b > a and b <= min(len(v), len(x)): o.append((db(v[a:b]) - db(x[a:b]), w['w'], w['t0']))
 r = np.array([q[0] for q in o]); print(f'narator di atas efek: median {np.median(r):.1f} dB | <3 dB: {(r < 3).sum()} | <0 dB: {(r < 0).sum()} dari {len(r)} kata')
 print('terlemah:', ' '.join(f'{b}@{c:.1f}:{a:.0f}' for a, b, c in sorted(o)[:12]))
-va, xa = geser(baca(VO, 'anull')), baca(F, 'anull') * V; n = min(len(va), len(xa)); m = va[:n] + xa[:n]
-print(f'puncak gabungan {abs(m).max():.2f} | sampel di atas 1 (pecah): {(abs(m) > 1).sum()}')
+# puncak dihitung per kanal di 44,1 kHz: '-ac 1' milik ffmpeg menjumlahkan kiri + kanan (+3 dB) dan membuat angka pecah ketinggian
+st = lambda f: np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-ar', '44100', '-af', 'aformat=channel_layouts=stereo' if f != VO else 'pan=stereo|c0=c0|c1=c0', '-ac', '2', '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32).reshape(-1, 2)
+xa = st(F) * V; va = np.concatenate([np.zeros((int(M * 44100), 2), np.float32), st(VO)]); n = min(len(va), len(xa)); m = va[:n] + xa[:n]
+print(f'puncak gabungan {abs(m).max():.2f} | sampel di atas 1 (pecah): {(abs(m) > 1).sum()} dari {m.size}')
