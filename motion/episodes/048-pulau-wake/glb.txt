@@ -23,3 +23,4 @@ sekoci-pendarat-asia-37 @1024
 pengebom-cerutu-41 @1024
 genggam-kunci-inggris @512
 gagang-telepon-kapal @512
+senapan-tripo @512

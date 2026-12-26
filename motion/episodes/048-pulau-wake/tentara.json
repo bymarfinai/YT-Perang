@@ -191,6 +191,12 @@
    {
     "tahan": true
    }
+  ],
+  "kawal": [
+   "⚔tripo-patroli",
+   0,
+   0,
+   "stern"
   ]
  },
  "orang": {
@@ -518,6 +524,13 @@
    "klip": [
     "diam",
     "toleh"
+   ]
+  },
+  "k1": {
+   "resep": "jepang42-2",
+   "ubah": {},
+   "klip": [
+    "kawal"
    ]
   }
  }
