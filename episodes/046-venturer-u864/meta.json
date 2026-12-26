@@ -8,8 +8,8 @@
     "https://www.guinnessworldrecords.com/world-records/first-submarine-to-be-sunk-by-another-submerged-submarine"
   ],
   "status": "script",
-  "voice": "belum dibuat; pakai narator gratis motion/tools/vo-gratis.py",
-  "vo_pending": true,
+  "voice": "Kokoro am_michael (gratis), motion/tools/vo-gratis.py; jeda 2,2 dtk untuk gerak lambat",
+  "vo_pending": false,
   "note": "Naskah versi urgensi, dipilih user 26 Des 2026 (docs/NASKAH-PERANG-042-048.md). Belum diproduksi; versi di branch claude/perang-041-048 ditolak user, jangan dipakai.",
   "fix": {}
 }

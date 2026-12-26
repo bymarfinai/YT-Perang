@@ -1,0 +1,60 @@
+# Produksi satu episode jalur B, cepat, dengan mutu 042
+
+Dibuat 26 Des 2026 atas permintaan user: produksi terlalu lama dan sesi panjang terlalu mahal. **Satu episode = satu sesi baru.** Sesi dimulai dari sini, lalu berhenti sesudah pratinjaunya ditunjukkan.
+Patokan mutu: 042 ("sumpah ini keren banget"), lalu 041 dan 039. Kecepatan datang dari alat dan rumus yang sudah jadi, **bukan** dari melewatkan pemeriksaan.
+
+## 1. Siapkan container (sekali)
+1. Skill motion-format. Kalau `~/.claude/skills/motion-format` belum ada, ambil titipan privat user: alat `mcp__claude-artifacts__read_file`, slug `c8d1bdca-0d61-4083-9deb-f058c70fff0a`, `paths: ["mf.txt"]`. Berkasnya tersimpan di scratchpad; lalu:
+   `mkdir -p ~/.claude/skills && base64 -d <mf.txt> > /tmp/mf.zip && unzip -qo /tmp/mf.zip -d ~/.claude/skills/ && rm /tmp/mf.zip`
+   Titipan itu hanya bisa dibuka dari akun user. Isi skill tidak pernah masuk repo, chat, atau prompt untuk asisten lain.
+2. `motion/tools/siap-alat.sh`
+3. **Jangan `npm install` di repo**: itu memasang Playwright versi lain dan semua alat potret mati.
+
+## 2. Yang dibaca (cukup ini)
+| Baca | Untuk |
+|---|---|
+| `motion/SERAH-TERIMA.md` **hanya §4d** | aturan wajib dan daftar cek |
+| `docs/NASKAH-PERANG-042-048.md`: bagian episodenya + baris episodenya di "Slow motion" dan "Siapa sedang apa" | naskah, jam yang habis, catatan fakta |
+| `qa/eps<NNN>/ASET-<NNN>.md` + `lembar.jpg` | benda per adegan, titik ujung laras, tempat berdiri |
+| `motion/episodes/042-old-666/papan-claude.md` | bentuk papan |
+| kepala berkas `motion/kit/{drama,efek,laut,tentara,suara.py}` (dan `alam`, `medan` kalau di darat) | cara pakai rumus yang sudah ada |
+
+Contoh kode dicari dengan `grep` di `motion/episodes/042-old-666/scene.ed` (udara), `041-tanker-ohio` (laut, geladak), `039-lost-battalion` (hutan, parit), `uji-alam` (tanah, tank, ledakan). Jangan dibaca utuh.
+
+## 3. Urutan kerja
+| # | Langkah | Perintah | Selesai kalau |
+|---|---|---|---|
+| 1 | **Papan**: 12–16 adegan di 3–4 tempat saja, dunia yang sama dipakai ulang | tulis `motion/episodes/<EP>/papan-claude.md` | tiap baris punya: siapa sedang apa, bidikan, angka di layar, bunyi + sumbernya; jam yang habis, satu gerak lambat, ending tidak gantung |
+| 2 | **Kerangka** jalan | `motion/tools/mulai.sh <EP>` | kapal, jam, gerak lambat, dan ledakan contoh kelihatan |
+| 3 | **Orang**: `motion/episodes/<EP>/tentara.json` (contoh 042), seragam yang belum ada diracik dari komponen `engine/orang-tripo.js`, `ragam-tripo.js`, `barang-tangan.js`; tokoh stok lama tidak diubah | dipanggang otomatis oleh `ep-rakit.py` | terlihat rapi dari dekat di dua sudut |
+| 4 | **Bentuk kasar SEMUA adegan dulu**: tempat, kamera, orang, waktu dari `kt()`; belum ada detail | `motion/tools/intip.sh <EP> "<satu detik per adegan>"` | satu lembar memperlihatkan ceritanya dari awal sampai akhir |
+| 5 | **Kirim lembar itu ke user**, lalu lanjut tanpa menunggu. Salah arah ketahuan di sini, bukan di akhir | SendUserFile | terkirim |
+| 6 | **Isi**: efek, orang tambahan, kerusakan yang menetap. Kerjakan 3–5 adegan sekaligus, lalu satu kali intip untuk semuanya | `intip.sh` | tiap adegan dilihat |
+| 7 | **Adegan terlemah** diperbaiki satu putaran khusus, dilihat ukuran besar | `intip.sh <EP> "…" --besar` | setara 042 |
+| 8 | **Suara**: `motion/episodes/<EP>/sfx.py`, detiknya sama dengan konstanta adegan | `motion/tools/suara.sh <EP>` | median sekitar 14 dB, kata di bawah 0 dB paling banyak sekitar 1 dari 15, tidak pecah |
+| 9 | **Gerbang** | `python3 motion/tools/bangun-pub.py output/mf/<EP> <pub>/index.html`, lalu `gerbang.sh <EP> <pub>` dan `cek-gerak.cjs <EP> --lembar` | titik rusak 0, tiap temuan dibetulkan atau dijelaskan, semua lembar gerak dilihat |
+| 10 | **Pratinjau** artefak privat; berkas data besar di samping `index.html`, di atas 64 MB kirim dua kali | `publish_files` | link sampai ke user |
+| 11 | **Simpan** | `motion/tools/simpan.sh <EP>`, perbarui `AGENTS.md` §6, commit, push | selesai, tunggu jawaban user |
+
+Suara narator dan waktu per kata 043–048 **sudah jadi** (`episodes/<EP>/voice.mp3`, `words.json`), termasuk jeda 2,2 detik untuk gerak lambat. Episode lain: `siap-alat.sh --narator`, `vo-gratis.py --lambat`, `sejajar-vo.py`.
+
+## 4. Yang membuat lama, jangan diulang
+- Potret satu detik per perintah. `intip.sh` memotret 6–12 detik sekaligus, sekitar setengah menit.
+- Menulis ulang peluru, selongsong, rel kamera, jam, ledakan, air, asap, tanah, pohon. Semuanya ada di kit.
+- Memoles adegan 1 sampai sempurna sebelum adegan lain ada.
+- Membaca seluruh dokumen, atau mencetak berkas data dan `index.html` ke chat.
+- Menjalankan gerbang berkali-kali. Cukup sesudah semua adegan jadi, dan sekali lagi sesudah perbaikan.
+- Membuat aset baru. Cek `qa/eps<NNN>/`, `stok-alutsista.mjs`, dan `stok-perang.mjs` dulu.
+
+## 5. Yang membuat hasilnya setara 042
+- **Satu kalimat = satu kata kerja yang kelihatan dilakukan.** Penonton ada di tempat kejadian, bukan melihat model kapal berputar.
+- **Kamera punya alasan** dan jarang melihat benda dari jauh terlalu lama. Dalam dan luar bergantian.
+- **Akibat menetap:** lubang, api, dan kerusakan ikut sampai adegan akhir.
+- **Tiap dentuman kelihatan sumbernya** pada detik yang sama, dan yang terbesar jatuh tepat saat waktu kembali normal.
+- **Orang bekerja**, bukan berdiri. Laut dan langit tidak kosong.
+- Asap `asapTerus` minimal 200 gumpalan supaya tidak bintik-bintik. Subtitle tidak menimpa muka atau orang utama.
+- Kapal, pesawat, dan peluru tidak berhenti di udara dan tidak saling menembus.
+- Tanpa bendera, lambang, atau logo; tokoh bernama hanya dari belakang atau siluet; luka dan jenazah tidak diperlihatkan; efek layar tidak disentuh.
+
+## 6. Merevisi episode di container baru
+`motion/tools/siapkan.sh <EP>`, lalu `python3 motion/tools/ep-urai.py <EP>` mengembalikan `ep.src`. Ubah, `intip.sh`, gerbang, `simpan.sh`. Hanya bagian yang diminta user yang berubah.

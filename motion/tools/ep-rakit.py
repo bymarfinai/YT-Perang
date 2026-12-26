@@ -15,7 +15,9 @@ gaya += ".judul.kecil{font-size:100px}\n.tanya{position:absolute;left:0;width:10
 kepala = d[:d.index('<style>')].split('\n', 2)[2]   # baris head (font, three, GLTF, chars) tanpa @TITLE/@RASIO
 render = antara('/* ============ [2] RENDERER', '/* --- palet per adegan --- */')
 alat = antara("let _pk = '';", '/*@KIT forma{*/')
-src = (K / 'ep.src').read_text(encoding='utf-8'); B = dict(re.findall(r'//@@(\w+)\n(.*?)(?=\n//@@|\Z)', src, re.S))
+src = (K / 'ep.src').read_text(encoding='utf-8'); B = dict(re.findall(r'//@@(\w+)\n(.*?)(?=\n?//@@|\Z)', src, re.S))
+if 'id="vSub"' not in B['BODY']:   # panggung bawaan (selubung judul, selubung subtitle, layar gelap) diambil dari kerangka, isi BODY episode di antaranya
+    P = [re.search(rf'<div[^>]*id="{i}"[^>]*></div>', d)[0] for i in ('vJudul', 'vSub', 'gelap')]; B['BODY'] = '\n'.join(P[:2] + [B['BODY'].strip()] + P[2:])
 out = (f"<!--@TITLE {B['JUDUL'].strip()}-->\n<!--@RASIO 9:16-->\n" + kepala + '<style>' + gaya + B.get('GAYA', '') + '</style>\n<!--@BODY-->\n' + B['BODY'].strip() + '\n<!--@SCRIPT-->\n'
        + "const KT = window.KATA || [];\nconst kt = (w, n = 0) => { const pas = w[0] === '=', ww = pas ? w.slice(1) : w, k = KT.filter(k => { const b = k.w.toLowerCase().replace(/[^a-z0-9-]/g, ''); return pas ? b === ww : b.startsWith(ww); }); return (k[Math.min(n, k.length - 1)] || {t0: 0}).t0; };\n"
        + 'const C = h => new THREE.Color(h).convertSRGBToLinear(), V3 = (x, y, z) => new THREE.Vector3(x, y, z), DEG = Math.PI / 180;\n'

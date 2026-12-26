@@ -1,0 +1,51 @@
+//@@JUDUL
+@NO@ — @JUDUL@ (Sejarah 3D Sinematik)
+//@@GAYA
+.judul.kecil small{letter-spacing:.12em}
+//@@BODY
+//@@KEPALA
+/* Kerangka awal dari mulai.sh: laut + dua kapal + jam + gerak lambat + ledakan. Jalan apa adanya, lalu GANTI isinya dengan adegan di papan.
+   ADEGAN: detik diambil dari kata naskah, kt('=kata', ke-n) (kata yang sama ke-2 = 1). Jangan mengetik detik sendiri. */
+document.querySelectorAll('.selubung').forEach(e => e.style.background = 'radial-gradient(ellipse 50% 44% at 50% 50%,rgba(6,12,20,.42),rgba(6,12,20,0) 100%)');
+const ADEGAN = [[0, 'hook'], [6, 'dekat'], [13, 'kena']];
+const TOTAL = 20;   // nanti: detik kata terakhir + 3..4
+const PAL = {zenit: '#2C6CA6', tengah: '#8DBAD6', cakrawala: '#DCE8EA', matahari: '#FFF0D2', kabut: '#A9C3CF', kabutMatahari: '#EADFC8', teks: '#F6F3EA', aksen: '#FFB02E', label: '#FFF4DA'};
+const FONT = {judul: 'Gloock', sub: 'Schibsted Grotesk'};
+const SL = {a: 11, b: 13, v: .17};   // gerak lambat: mulai, kembali normal (= awal adegan ledakan terbesar)
+//@@PALET
+  mendung: {zen: '#5E7488', mid: '#93A5AE', hor: '#D6D8CE', sun: '#FFE9C8', kb: '#A9B4B6', ks: '#DDD3BC', arah: [-.55, .42, .55], sI: 2.2, isi: .7, hem: .85, kd: .00035, kh: 900},
+//@@ISI
+// langit: cumulus
+/*@KIT langit*/
+/*@KIT laut*/
+/*@KIT efek*/
+/*@KIT drama*/
+let T_NOW = 0; TANAH = () => -500;
+const JW = jamLambat(SL);
+const KITA = formaAktor('kapal-perusak-biru-44', {induk: DUNIA, halus: 24, kotor: 0}), RAKSASA = formaAktor('kapal-tempur-raksasa-41', {induk: DUNIA, halus: 24, kotor: 0});
+const BOM = [[1.0, -13, -70, 1.6], [3.0, -15, -20, 1.9], [7.4, 18, -12, 1.6], [9.4, 17, -44, 2.0], [11.1, 17, 6, 1.7]];   // tiang air: detik (jam dunia), x, z, besar
+const BIDIKAN = [
+  [0, rel([[0, [-22, 7, 92], [4, 9, -10], 46], [6, [-19, 8.5, 88], [2, 10, -10], 44]])],
+  [6, rel([[6, [15, 13.5, 70], [-2, 9, -20], 48], [10, [17, 12, 74], [0, 9, 0], 46], [13, [19, 11, 70], [2, 9, 10], 44]])],
+  [13, rel([[13, [26, 13, 66], [0, 9, 20], 46], [20, [36, 17, 72], [0, 10, 10], 48]])]];
+const _bd = bidikanDari(BIDIKAN);
+BIDIK = t => { const B = _bd(t), w = JW(t), g = EFEK.guncang(w, [...BOM.map(([a, x, z, s]) => [a, x, z, s]), [JW(SL.b), 0, 24, 3]], B.p); return {p: B.p.map((v, j) => v + g[j]), s: B.s.map((v, j) => v + g[j] * .4), fov: B.fov, miring: g[3], goyang: .02}; };
+EP = {meja: new Set(), sambung: new Set(['kena']), pal: () => 'mendung', dekat: () => [.4, 20000], bayang: () => [0, 6, 20, 80, 260], pasca: () => ({ex: 1.0, hangat: .3}), subY: () => H * .735, mejaAdegan() {},
+  dunia(t, nama) { const w = JW(t); PUF.awal(); API.awal(); EFEK.awal(w, cam); DRAMA.awal();
+    KITA.position.set(0, -3.8 + .5 * ombakH(0, 0, w), 0); KITA.rotation.set(.012 * Math.sin(w * .8), 0, .03 * Math.sin(w * .6), 'YXZ'); RAKSASA.position.set(900, -1, -5200); RAKSASA.rotation.y = 1.2; LAUTU.uGeser.value.set(0, 14 * w); LAUTU.uK1.value.set(0, 0, 0, 57); LAUTU.uEkor.value = 1;
+    BOM.forEach(([a, x, z, s], i) => EFEK.air(w - a, x, 0, z, s, {benih: i + 1}));
+    rentetan(w, 6.4, 12.4, 9, 1.2, (tb, i) => [V3(-4, 12, 30), V3((hash(i) - .5) * 40 - 60, 30, 300)], {pj: 7, w: .07, moncong: 1});
+    if (nama === 'dekat') lempar('selongsong', w - 10.6, 60, (i, a, b, c) => [[15 + a * 2.4, 13 + b, 66 + 2 * c], [(a - .5) * 3, 1 + 2 * b, -2 - 2 * c], i * .02], {umur: 3, skala: 5});
+    kenaMesin(w - JW(SL.b), [0, 11, 24], [-2, 1.5, -5], {s: 2.2}); asapTerus(w, 200, 40, tb => tb < JW(SL.b) ? null : [0, 11, 24], {umur: 5, naik: 3, sebar: .8, w0: 1.4, w1: 9, alfa: .5, angin: [-1, -6], putih: .1}); }};
+window.KARAKTER = (t, nama) => { /* A.pose(...) tentara stok di sini */ DRAMA.akhir(); EFEK.akhir(); PUF.akhir(cam); API.akhir(); };
+AWANU.uAwan.value.set(.9, .85, 1.35);
+function hud(t) { HUD.tampil(t < 13.6 ? Math.ceil(hitung(t, [[0, 19], [13, 6]])) + '<small>MILES</small>' : '', Math.min(t / .15, (13.6 - t) / .25), 1 + .35 * Math.exp(-Math.max(0, t - SL.b) * 7) * (t >= SL.b)); }
+seriSiap({hook: 'Pembuka', dekat: 'Mendekat', kena: 'Kena'});
+const SCENE = {
+  dur: TOTAL,
+  sub: {gaya: 'polos', maks: 4, font: `800 60px '${FONT.sub}'`, warna: PAL.teks, aksen: PAL.aksen, kunci: ['nineteen'], y: () => ({x: W / 2, y: subY})},
+  audio: {vo: [{src: 'assets/audio/vo.mp3', at: 0, teks: ''}], sfx: [], music: null},   // sfx: [{src: 'assets/audio/sfx-@NO@.mp3', at: 0, vol: 1}] sesudah suara.sh
+  muat: () => Promise.all([document.fonts.load(`400 100px '${FONT.judul}'`), document.fonts.load(`800 60px '${FONT.sub}'`), formaSiap()]),
+  build(tl) { grainOn(.06); pasangJudul(tl); },
+  frame(t) { T_NOW = t; gambar(t); hud(t); }
+};
