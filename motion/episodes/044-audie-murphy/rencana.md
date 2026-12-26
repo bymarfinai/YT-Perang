@@ -1,5 +1,7 @@
 # Rencana 044 Audie Murphy (revisi 3, 26 Des 2026)
 
+> Dipotong sampai adegan 18 atas permintaan user (26 Des). Baris 19–21 dan pasangan gambar pertama ↔ terakhir di bawah tidak berlaku lagi.
+
 - Benda pengikat: pita peluru terakhir dan api di kendaraan. Pita di 1, 4, 8, 12, 14; api di 1, 2, 9, 10, 13, 16, 20, lalu dimatikan di 21.
 - Gambar pertama ↔ terakhir: muka Murphy di balik senapan, sendirian, api mengamuk di belakangnya ↔ muka dan tempat yang sama persis, tapi apinya dipadamkan kru film dan dia tidak sendirian lagi.
 - Palet dan titik balik: salju kelabu dingin dengan satu sumber warna, jingga api; makin merah senja selama satu jam bertahan; dibalik sekali jadi biru cerah studio film tepat di "ten years later".

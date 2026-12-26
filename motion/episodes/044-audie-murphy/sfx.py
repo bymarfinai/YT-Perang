@@ -2,10 +2,10 @@
 # Pakai (root repo): <venv numpy+scipy>/python motion/episodes/044-audie-murphy/sfx.py <keluar.wav>
 import sys, os; R = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../..')); sys.path.insert(0, R + '/motion/kit')
 from suara import *
-K = R + '/output/mf/044-audie-murphy/kata.js'; kt = kata(K); TOTAL = 72.6; C = Campur(TOTAL)
+K = R + '/output/mf/044-audie-murphy/kata.js'; kt = kata(K); TOTAL = 59.9; C = Campur(TOTAL)
 A = lambda w, n=0, d=.1: kt(w, n) - d
 sendiri, barisan, senj, prancis, murphy, hutan, telp, tembak, api_, jauh, tentara, kaki = A('and'), A('six'), A('and', 3), A('this', 0, .12), A('the', 2), A('and', 5), A('hes', 1), A('and', 6), A('and', 7), A('the', 7), A('but'), A('he', 1)
-jam1, jam2, jam3, belum, habis, turun_, jalan, serbu, mundur, sepi, film, tutup_ = A('ten'), A('thirty'), A('almost'), A('and', 9), A('then'), A('so', 1, .06), A('walks'), A('and', 10), A('and', 11), A('later'), A('ten', 1, .12), A('and', 12, .12)
+jam1, jam2, jam3, belum, habis, turun_, jalan, serbu, mundur, sepi = A('ten'), A('thirty'), A('almost'), A('and', 9), A('then'), A('so', 1, .06), A('walks'), A('and', 10), A('and', 11), TOTAL - .05   # berakhir di adegan 18
 SLa, SLb, V = 47.92, 50.30, .17                                # sama dengan SL di scene
 def _st(x): x = min(1, max(0, x)); return x * x * (3 - 2 * x)
 _N = 1400; _d = (SLb + .05 - SLa) / _N; _T = [SLa]             # jamLambat() dari motion/kit/drama.js
@@ -79,12 +79,5 @@ bakar(turun_, jalan, 1.0, 240, 1.8); C(LEPAS - .06, gedebuk(242, 76, .08), .6, 0
 C(jalan, saring(langkah(3, .46, 245), 300, 5200), .62, 0, .06, 'langkah di salju'); bakar(jalan, serbu, .4, 246); dingin(jalan, serbu, .7, 247)
 regu(serbu, mundur, .75, 250, .25); bakar(serbu, mundur, .5, 253); dingin(serbu, mundur, .6, 254); C(serbu + .2, saring(sorak(1.7, 255, 20), None, 2600), .34, 0, .25, 'pasukannya maju'); [C(serbu + t, saring(senapan(.09, 256 + i, 9), 200), .42, p, .25, 'senapan') for i, (t, p) in enumerate(((.35, -.5), (.8, .4), (1.15, -.2), (1.55, .5)))]
 regu(mundur, sepi, .6, 262, .23); rantai(mundur, sepi, .5, 266, 0, 600); dingin(mundur, sepi, .6, 269)
-# ladang yang sepi
-bakar(sepi, film, .85, 272, .9); dingin(sepi, film, .9, 273); [C(t, denting(275 + i, (700 - 60 * i, 1500), .07), .07, .1, .3) for i, t in enumerate((59.9, 62.2))]
-# lokasi syuting: klaper, kamera berputar, kru
-C(kt('movie') - .01, gedebuk(280, 150, .04), .75, .1, .15, 'KLAPER'); C(kt('movie'), denting(281, (980, 2300, 4100), .03), .8, .1, .2, 'KLAPER')
-z = TOTAL - film; C(film, saring(der(z, 283), 900, 4200, 1) * lambat(z, 284, 24, 0, 1) ** 3, .30, -.2, .04, 'kamera film berputar'); C(film, angin(z, 285, .2), .40); bakar(film, tutup_, .45, 286, 1.4); C(tutup_ - .1, tutup(api(2.4, 287, 1.2), .05, 1.6), .7, .1, .1, 'api dimatikan'); C(67.9, desis(.6, 291), .16, .1, .1, 'gas berhenti'); mg(film, film + 1.2, .4, 146); [C(68.4 + .19 * i + .05 * (i % 3), saring(der(.05, 500 + i), 900, 5200) * turun(.05, .02, .002), .45, (-.4, .4, 0)[i % 3], .15, 'kru tepuk tangan') for i in range(14)]
-C(tutup_ + .1, corong(2.4, 288), .10, .4, .15, 'kru'); C(tutup_ + .5, saring(langkah(7, .42, 289), 300, 4800), .22, .4); pass
-C(TOTAL - 2.6, denting(292, (880, 2000), .05), .22, -.2, .2, 'kamera dimatikan')
 C.minggir(K, 10.5)   # narator tetap jelas di tengah tembakan
 C.simpan(sys.argv[1])

@@ -1,6 +1,7 @@
 # 044 — papan versi Claude (dibuat dari nol, 26 Des 2026)
 
 > **Versi yang berlaku: revisi 3 (26 Des 2026), 21 adegan, urutannya di `rencana.md`.** Tabel di bawah adalah papan versi 1–2, disimpan sebagai riwayat.
+> - **Dipotong sampai adegan 18** (permintaan user, 26 Des): videonya berakhir di "and the Germans pull back", 59,9 dtk. Adegan 19–21 (sepi, film, tutup) tidak dipakai lagi; suara asli dan kode lengkapnya ada di riwayat git, commit b8bb10e2. Nilai di bawah untuk versi 21 adegan.
 > - Juri putaran 2: **9,3** (total 9,9, cerita 9,3), sudut berani 57%, lulus. Putaran 1: 9,2 tapi sudut berani baru 26%.
 > - Sesudah dinilai, empat adegan dibetulkan tanpa juri ulang: 3 (prajurit tidak muncul tiba-tiba), 8 (kamera ke gagang telepon), 17 (senapan tidak lagi menembus lengan, dua tangan lewat `pegang()`), 21 (mulutnya tidak menempel di gagang senapan).
 > - Muka Murphy **sekarang kelihatan dari depan** (permintaan user), kebalikan dari aturan lama di bawah.
