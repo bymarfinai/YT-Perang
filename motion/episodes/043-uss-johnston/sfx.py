@@ -11,13 +11,14 @@ def kapal(n, v=1., b=0, f=None):                                                
     a, z = A[n], akhir(n); d = z - a + .12; x = mesin(d, b); C(a - .05, saring(x, None, f) if f else x, .32 * v, 0, .04); C(a, belah(d, b + 1) if not f else saring(belah(d, b + 1), None, f * 2), .20 * v); C(a, angin(d, b + 2, .35), .13 * v)
 def hujan(n, v, b): C(A[n], saring(der(akhir(n) - A[n] + .1, b), 2600, 9000, 1) * lambat(akhir(n) - A[n] + .1, b + 1, 9, .7, 1), v)
 # meriam musuh di cakrawala (offset sama dengan kilat() di adegan), bunyinya menyusul kilat
-for n, L in dict(hook=(2.2, 3.3, 4.3), kabur=(.1, .8, 1.5), kapten=(.2, 1.2, 1.8), balik=(.15, .7, 1.05, 1.9), dekat=(.2, .55, 1.0, 1.5, 1.9, 2.3), gelap=(.5,), lagi=(.4, 1.1, 1.9)).items():
+for n, L in dict(hook=(2.2, 3.3, 4.3), kabur=(.1, .6, 1.1, 1.8), kapten=(.2, 1.2, 1.8), balik=(.15, .7, 1.2), dekat=(.2, .55, 1.0, 1.5, 1.9, 2.3), gelap=(.5,), lagi=(.4, 1.1, 1.9)).items():
     for i, o in enumerate(L): C(A[n] + o + .06, jauh(int(A[n] * 7) + i, 1.4), .85 if n in ('dekat', 'hook') else .62, (-.4, .4, -.2, .3, 0, .2)[i], .3, 'meriam jauh')
 # tiang air: tepat di waktu gambarnya
 for i, (n, t, x, z, s) in enumerate(b for b in J['bom'] if b[0] != 'hujan' or b[1] > A['hujan'] - .3):
-    dkt = {'hook': .52, 'balik': .42, 'maju': .95, 'hujan': 1.05, 'dekat': .8, 'kena': .85, 'kapten': .66}.get(n, .6); p = {'maju': .4, 'hujan': -.5}.get(n, (-.45 if i % 2 else .45)); datang(t, 300 + i, .30 * dkt, p); tiang(t, 340 + 3 * i, s, dkt, p)
+    dkt = {'hook': .52, 'balik': .30, 'maju': .95, 'hujan': 1.05, 'dekat': .8, 'kena': .85, 'kapten': .66}.get(n, .6); p = {'maju': .4, 'hujan': -.5}.get(n, (-.45 if i % 2 else .45)); dkt *= .45 if (n, i) == ("hook", 3) or (n == "balik" and t > A["balik"] + 1.4) else 1; datang(t, 300 + i, .30 * dkt, p); tiang(t, 340 + 3 * i, s, dkt, p)
 # 1 hook: anjungan, laut kelabu, raksasa di cakrawala
-for i, o in enumerate((.12, .24, .36, .86, .97, 1.08)): C(o, ledak(700 + i, 1.7), (1.25, .7, .7, 1.25, .7, .7)[i], (-.3, 0, .3)[i % 3], .25, 'salvo raksasa'); (i % 3 == 0) and C(o, gedebuk(710 + i, 34, .45), 1.0, 0, .2)      # bidikan 1: meriamnya persis di depan kamera
+C(0, erang(1.0, 699, 64, 1.3), .5, 0, .1, 'laras raksasa terangkat')
+for i, o in enumerate((.98, 1.06, 1.14)): C(o, ledak(700 + i, 1.9), (1.45, .85, .85)[i], (0, -.35, .35)[i], .25, 'salvo raksasa'); i == 0 and C(o, gedebuk(710, 34, .5), 1.2, 0, .2)      # bidikan 1: tiga laras persis di depan kamera
 kapal('hook', .9, 1); hujan('hook', .05, 4); C(kt('biggest') - .05, gedebuk(5, 38, .5), .8, 0, .25); C(kt('nineteen') - .05, gedebuk(6, 60, .16), .5); C(1.1, erang(1.6, 7, 58), .14, .4)
 # 2 tabung torpedo berputar ke luar
 kapal('tabung', .7, 11); C(A['tabung'], erang(1.5, 15, 118, 1.2), .34, -.2, .08, 'tabung berputar'); [C(A['tabung'] + .08 + .15 * i, denting(16 + i, (520, 1240, 2300), .02), .14, .2) for i in range(8)]; C(A['tabung'] + 1.25, gedebuk(31, 72, .14), .8, 0, .12, 'terkunci'); C(A['tabung'] + 1.0, angin(2.0, 33, .6), .30); C(A['tabung'] + 1.3, tutup(saring(der(1.8, 34), 300, 1500, 1) * np.linspace(1, .25, N(1.8)), .1, .6), .22, 0, .1, 'lingkaran melebar'); C(kt('six') - .08, gedebuk(35, 58, .2), .7); C(kt('six') - .08, denting(32, (330, 760, 1500), .2), .3)
@@ -26,7 +27,7 @@ C(A['kabur'], laut(akhir('kabur') - A['kabur'] + .1, 41, 1.5), .5); C(A['kabur']
 # 4 kapten memutar haluan
 kapal('kapten', .9, 51); C(A['kapten'] + .1, erang(1.8, 54, 74, 1.4), .34, .1, .12, 'kemudi'); [C(A['kapten'] + .2 + .2 * i, denting(55 + i, (240, 610), .03), .13, -.1) for i in range(8)]; C(kt('turned') - .05, dering(.45, 64), .18, .4); C(A['kapten'] + .15, belah(1.9, 57), .55, -.3); C(A['kapten'] + .3, erang(1.6, 58, 48, 1.5), .36, .2, .15, 'lambung miring')
 # 5 satu kapal berbalik
-C(A['balik'], belah(akhir('balik') - A['balik'], 71), .62, -.2); C(A['balik'], mesin(akhir('balik') - A['balik'], 72, lambda u: .8 + .25 * u), .6); C(A['balik'], angin(akhir('balik') - A['balik'], 73, .5), .3); C(kt('straight') - .04, gedebuk(74, 48, .3), .75, 0, .2)
+C(A['balik'], belah(akhir('balik') - A['balik'], 71), .62, -.2); C(A['balik'], mesin(akhir('balik') - A['balik'], 72, lambda u: .8 + .25 * u), .6); C(A['balik'], angin(akhir('balik') - A['balik'], 73, .5), .3); C(A['balik'], tutup(saring(mesin(1.7, 75), None, 700) * np.hanning(N(1.7)), .05, .1), .75, -.5, .1, 'kapal induk lewat berlawanan'); C(kt('straight') - .04, gedebuk(74, 48, .3), .75, 0, .2)
 # 6 Samar
 d = akhir('samar') - A['samar']; C(A['samar'], laut(d + .1, 81, 1.2), .50); C(A['samar'], saring(mesin(.95, 82), None, 700), .55, .3); C(A['samar'] + .02, belah(.8, 83), .5, .2); C(A['samar'] + .30, gedebuk(84, 48, .28), .8, .2, .1, 'lunas menyentuh pasir'); C(A['samar'] + .30, tutup(saring(der(.8, 85), 300, 2600, 1) * turun(.8, .3, .03)), .4, .2); C(A['samar'] + .62, erang(.45, 86, 150, 1.2), .35, .3); C(A['samar'] + 1.04, gedebuk(87, 70, .2), 1.0, .3, .12, 'pintu jatuh'); C(A['samar'] + 1.04, denting(88, (260, 610, 1150, 1900), .25), .5, .3); C(A['samar'] + 1.05, langkah(12, .2, 89), .5, .1); C(A['samar'] + 1.3, langkah(10, .22, 92), .4, -.2); C(A['samar'] + 1.9, camar(80), .10, -.5)
 # 7 meja peta
@@ -54,18 +55,18 @@ C.redam(a + .02, .25, .5); C(a, tutup(saring(coklat(z - a, 190, 120), None, 160)
 t = z; C(t, ledak(201, 1.9), 1.55, 0, .25, 'DENTUMAN'); C(t, gedebuk(202, 36, .5), 1.2, 0, .1); C(t + .02, plume(203, 1.6), 1.0, -.2, .25); C(t + .10, sobek(1.1, 204), .60, -.2, .2, 'haluan sobek'); C(t + .35, erang(1.9, 205, 44, 1.8), .42, 0, .25); C(t + .55, ledak(206, 1.1), .85, .4, .2); C(t + .55, plume(207, 1.), .6, .4, .2)
 C(t + .9, ledak(208, .8), .55, .3, .2); C(t + 1.35, plume(209, 1.4), .85, -.35, .25, 'haluan jatuh ke laut'); C(t + 1.7, ledak(210, .8), .5, .3, .2); C(t + .3, api(akhir('pecah') - t - .3, 211, 1.5), .40)
 # 13 tabung kosong
-kapal('habis', .55, 221); hujan('habis', .05, 224); C(A['habis'], desis(1.5, 225), .20); [C(A['habis'] + .2 + .42 * i, denting(226 + i, (190, 430, 800), .16), .13, .2, .2) for i in range(3)]; C(kt('none') - .02, denting(231, (150, 360, 690, 1200), .5), .42, 0, .3, 'kosong')
+kapal('habis', .55, 221); hujan('habis', .05, 224); C(A['habis'], desis(1.5, 225), .20); [C(A['habis'] + .2 + .42 * i, denting(226 + i, (190, 430, 800), .16), .13, .2, .2) for i in range(3)]; [C(A['habis'] + .45 + .12 * i, denting(232 + i, (210, 480, 900), .10), .34, (.4, -.4)[i], .5, 'tangan di bibir tabung') for i in range(2)]; C(kt('none') - .02, denting(231, (150, 360, 690, 1200), .5), .42, 0, .3, 'kosong')
 # 14 dihantam tiga kali
 kapal('kena', .8, 241)
 for i, t in enumerate(J['kena']): datang(t, 250 + i, .5, .4, .6); C(t, ledak(254 + i, 1.45), 1.30, (.4, 0, -.4)[i], .2, 'KENA'); C(t, gedebuk(258 + i, 42, .3), .95); C(t + .04, sobek(.55, 262 + i), .42, (.4, 0, -.4)[i], .15); C(t + .12, kena(266 + i, 9), .45, (.5, .1, -.5)[i], .12, 'serpihan')
 C(J['kena'][0], api(A['gelap'] - J['kena'][0], 271, 1.4), .35)
 # 15 listrik mati
-kapal('gelap', .6, 281, 600); m = J['mati']; C(A['gelap'], saring(api(akhir('gelap') - A['gelap'], 284), None, 1200), .30); C(m, denting(285, (900, 2100, 3600), .03), .40, 0, .1, 'putus'); C(m, nada(np.linspace(180, 38, N(.9))) * turun(.9, .45, .005), .42, 0, .1, 'dengung turun'); C(m + .02, gedebuk(286, 54, .2), .6); C(m - .5, erang(1.1, 287, 52, 1.4), .22)
+kapal('gelap', .6, 281, 600); m = J['mati']; C(A['gelap'], saring(api(akhir('gelap') - A['gelap'], 284), None, 1200), .30); C(m, denting(285, (900, 2100, 3600), .03), .40, 0, .1, 'putus'); [C(m + .10 * i + .02, denting(288 + i, (1500, 3300, 5200), .02), .34, (0, -.3, .3)[i], .05, 'lampu padam') for i in range(3)]; C(m, nada(np.linspace(180, 38, N(.9))) * turun(.9, .45, .005), .42, 0, .1, 'dengung turun'); C(m + .02, gedebuk(286, 54, .2), .6); C(m - .5, erang(1.1, 287, 52, 1.4), .22)
 # 16 geladak belakang terbakar: selang, rantai peluru, teriakan perintah
 d = akhir('luka') - A['luka']; C(A['luka'], saring(api(d + .1, 291, 1.6), None, 1800), .42, .3); C(A['luka'], saring(selang(d, 292), None, 2500), .12, .3); C(A['luka'], saring(mesin(d, 293), None, 600), .35); [C(A['luka'] + .02 + .28 * i, tutup(saring(der(.22, 294 + i), 900, 5200, 1) * np.hanning(N(.22))), .34, .2 * (-1) ** i, .02, 'kain dililit') for i in range(5)]; C(A['luka'] + 1.34, sobek(.16, 299), .10); C(A['luka'] + 1.36, tutup(saring(der(.12, 300), 700, 4200, 1) * turun(.12, .05)), .5, 0, .02, 'ditarik kencang'); C(A['luka'] + 1.75, gedebuk(301, 66, .16), .75, 0, .1)
-# 17 berbalik menyerang lagi: meriam depan menyalak
-kapal('lagi', 1.1, 401); C(A['lagi'], api(akhir('lagi') - A['lagi'], 404, 1.4), .34)
-for i, o in enumerate((.7, 1.35, 2.0)): C(A['lagi'] + o, ledak(405 + i, 1.0), 1.0, -.15, .16, 'meriam 5 inci'); C(A['lagi'] + o, gedebuk(409 + i, 58, .16), .7); C(A['lagi'] + o + .32, denting(413 + i, (620, 1500, 2500), .07), .24, .3)
+# 17 berbalik menyerang lagi: haluannya menembus tembok asap
+kapal('lagi', 1.25, 401); C(A['lagi'] + .3, belah(akhir('lagi') - A['lagi'] - .3, 402) * np.linspace(.3, 1.4, N(akhir('lagi') - A['lagi'] - .3)), .7, 0, .1, 'haluan menembus asap'); C(kt('back') - .04, gedebuk(403, 46, .3), .8, 0, .2); C(A['lagi'], api(akhir('lagi') - A['lagi'], 404, 1.4), .34)
+C(A['lagi'] + 1.0, erang(1.5, 409, 52, 1.5), .42, .2, .15, 'lambung menghantam ombak'); C(A['lagi'] + 1.9, plume(410, 1.3), .85, 0, .15, 'ombak haluan pecah di depan kamera')
 # 18 peta: armada bayangan
 d = akhir('hantu') - A['hantu']; C(A['hantu'], laut(d + .1, 420, .9), .34); C(A['hantu'], gemericik(d, 421, 14), .26, .1); C(A['hantu'], angin(d, 422, .5), .20); C(A['hantu'], saring(mesin(d, 423, lambda u: .7 + 0 * u), None, 260), .34)
 C(kt('works') - .03, gedebuk(424, 58, .2), .5); [C(A['hantu'] + a, saring(plume(425 + i, 1.1), None, 1400), .40, [-.4, .4, -.3, .3][i], .3, 'salvo dan tiang air') for i, a in enumerate([1.0, 2.0, 3.1])]

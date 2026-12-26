@@ -79,3 +79,12 @@ Sekarang 22 adegan: `peta` dipotong jadi 2,5 detik, sisanya jadi adegan baru `in
 - Awan: bagian teduhnya abu kebiruan (`uTeduh`), hanya di episode ini; kit langit tidak diubah.
 - Lewat hitam tinggal tiga: ke `peta`, `rakit`, dan `tutup`. Sisanya potong langsung (`EP.sambung`).
 - `cek-gerak` di `hantu`: kapal perusak hilang dan kapal induk muncul itu memang salah lihatnya; teropong meloncat tepat di potongan bidikan.
+
+## Versi 5 dan 6 (26 Des 2026): kartu skor dan sudut berani
+
+- Nilai juri: versi 4 **8,3** (belum lulus, kartu lama), versi 5 **9,2** (kartu lama), versi 6 **9,5** (kartu baru, sudut berani 55%). Isi tiap adegan versi 6: `rencana.md`.
+- Sudut khas versi 6: di depan mulut laras raksasa (1, 20), di atas tabung torpedo yang berputar (2), dek terbang kapal induk yang kabur (3), menempel di lambung dekat garis air (5), dari dalam kapal pendarat (6), bayangan musuh di lensa teropong (11), dari dalam tabung torpedo kosong (14).
+- Tangan: `pegang()` untuk kemudi (1, 4, 11) dan bibir tabung (14). `RODAP()` memisahkan roda kemudi dari kakinya supaya bisa berputar bersama tangan.
+- `cek-tembus`: NEMBUS 0. Sisa: kaki pelari di kapal pendarat (6) melayang 13–14 cm dan meluncur 0,5–1,0 m/dtk di pintu miring, satu di rakit 8 cm.
+- `cek-gerak`: kapal muncul dari kabut (8), ganti model rusak saat ledakan (15), kapal kecil berubah jadi kapal besar di dalam teropong (19), semuanya disengaja.
+- Adegan terlemah menurut juri: 22 (kapal menjauh dan mengecil), 8 (kapal kecil-kecil), 3.
