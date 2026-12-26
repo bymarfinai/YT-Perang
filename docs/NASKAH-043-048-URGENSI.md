@@ -1,5 +1,7 @@
 # Naskah 043–048, versi urgensi
 
+> **Arsip.** Teksnya sudah dipakai sesi video. Ubah naskah hanya di `docs/NASKAH-PERANG-042-048.md` pada `claude/optimistic-goodall-dkc4dl` (nanti `main`).
+
 26 Des 2026. **Draf, menunggu persetujuan user.** Dasarnya `docs/NASKAH-PERANG-042-048.md` dan `qa/FAKTA-042-048.md` di `main`; kalau disetujui, teks ini menggantikan `episodes/<EP>/narasi.txt`. Naskah 042 ada di `docs/NASKAH-042-URGENSI.md` (disetujui user). Resepnya di `docs/URGENSI-NASKAH-PERANG.md`.
 
 Tiap cerita punya satu jam yang habis, diingatkan 2–3 kali, dan kejadian terbesar jatuh waktu jamnya nol. Durasi dihitung 2,73 kata/detik, tanpa jeda. Muka tokoh bernama tidak direka, luka tidak diperlihatkan, tanpa lambang.
