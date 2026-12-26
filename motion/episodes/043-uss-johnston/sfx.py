@@ -1,0 +1,74 @@
+# 043 — tiap bunyi menempel ke kejadian di gambar. Waktu kejadian dibaca dari waktu.json (dicetak dari adegan: sudah jam NARATOR, gerak lambat sudah dihitung).
+# Pakai (root repo): motion/tools/suara.sh 043-uss-johnston
+import sys, os, json; D = os.path.dirname(os.path.abspath(__file__)); R = os.path.abspath(D + '/../../..'); sys.path.insert(0, R + '/motion/kit')
+from suara import *
+kt = kata(R + '/output/mf/043-uss-johnston/kata.js'); J = json.load(open(D + '/waktu.json')); A = J['adegan']; TOTAL = J['total']; C = Campur(TOTAL)
+U = list(A); akhir = lambda n: A[U[U.index(n) + 1]] if n != U[-1] else TOTAL
+def jauh(b, besar=1.): return saring(ledak(b, besar, .9), None, 900)                       # meriam raksasa di cakrawala: gemuruh, tanpa ketajaman
+def datang(t, b, v=.3, p=0., d=.75): C(t - d, saring(lintas(b, d + .35, 9, 260, 150, d / (d + .35)), 200, 3400), v, p, .1, 'peluru datang')   # desau peluru besar yang jatuh
+def tiang(t, b, s, v, p): C(t, plume(b, .55 + .22 * s), v, p, .22, 'tiang air'); C(t, gedebuk(b + 1, 44, .22), v * .75, p); C(t + .75, saring(der(1.3, b + 2), 700, 5200, 1) * turun(1.3, .5, .2), v * .16, p)
+def kapal(n, v=1., b=0, f=None):                                                          # mesin turbin + haluan membelah air + angin, sepanjang adegan
+    a, z = A[n], akhir(n); d = z - a + .12; x = mesin(d, b); C(a - .05, saring(x, None, f) if f else x, .32 * v, 0, .04); C(a, belah(d, b + 1) if not f else saring(belah(d, b + 1), None, f * 2), .20 * v); C(a, angin(d, b + 2, .35), .13 * v)
+def hujan(n, v, b): C(A[n], saring(der(akhir(n) - A[n] + .1, b), 2600, 9000, 1) * lambat(akhir(n) - A[n] + .1, b + 1, 9, .7, 1), v)
+# meriam musuh di cakrawala (offset sama dengan kilat() di adegan), bunyinya menyusul kilat
+for n, L in dict(hook=(.35, 1.3, 2.2, 3.3, 4.3), kabur=(.1, .8, 1.5), kapten=(.2, 1.2, 1.8), balik=(.15, .7, 1.2, 1.6), dekat=(.2, .55, 1.0, 1.5, 1.9, 2.3), gelap=(.5,), lagi=(.4, 1.1, 1.9)).items():
+    for i, o in enumerate(L): C(A[n] + o + .06, jauh(int(A[n] * 7) + i, 1.4), .85 if n in ('dekat', 'hook') else .62, (-.4, .4, -.2, .3, 0, .2)[i], .3, 'meriam jauh')
+# tiang air: tepat di waktu gambarnya
+for i, (n, t, x, z, s) in enumerate(J['bom']):
+    dkt = {'hook': .72, 'maju': .95, 'hujan': 1.05, 'dekat': .8, 'kena': .85, 'kapten': .66}.get(n, .6); p = {'maju': .4, 'hujan': -.5}.get(n, (-.45 if i % 2 else .45)); datang(t, 300 + i, .30 * dkt, p); tiang(t, 340 + 3 * i, s, dkt, p)
+# 1 hook: anjungan, laut kelabu, raksasa di cakrawala
+kapal('hook', .9, 1); hujan('hook', .05, 4); C(kt('biggest') - .05, gedebuk(5, 38, .5), .8, 0, .25); C(kt('nineteen') - .05, gedebuk(6, 60, .16), .5); C(1.1, erang(1.6, 7, 58), .14, .4)
+# 2 tabung torpedo berputar ke luar
+kapal('tabung', .7, 11); hujan('tabung', .06, 14); C(A['tabung'], erang(2.3, 15, 118, 1.2), .30, -.2, .08, 'tabung berputar'); [C(A['tabung'] + .15 + .16 * i, denting(16 + i, (520, 1240, 2300), .02), .12, .2) for i in range(14)]; C(kt('within') + .3, gedebuk(31, 72, .14), .7, 0, .12, 'terkunci'); C(kt('six') - .08, denting(32, (330, 760, 1500), .2), .3)
+# 3 semua kabur
+C(A['kabur'], laut(akhir('kabur') - A['kabur'] + .1, 41, 1.5), .5); C(A['kabur'], mesin(akhir('kabur') - A['kabur'] + .1, 42), .5, .2); C(A['kabur'] + .25, dering(1.0, 43), .20, -.4, .3, 'bel bahaya'); C(A['kabur'] + 1.4, dering(.8, 43), .16, -.4, .3)
+# 4 kapten memutar haluan
+kapal('kapten', .9, 51); C(A['kapten'] + .1, erang(1.8, 54, 74, 1.4), .34, .1, .12, 'kemudi'); [C(A['kapten'] + .2 + .2 * i, denting(55 + i, (240, 610), .03), .13, -.1) for i in range(8)]; C(kt('turned') - .05, dering(.45, 64), .18, .4)
+# 5 satu kapal berbalik
+C(A['balik'], belah(akhir('balik') - A['balik'], 71), .62, -.2); C(A['balik'], mesin(akhir('balik') - A['balik'], 72, lambda u: .8 + .25 * u), .6); C(A['balik'], angin(akhir('balik') - A['balik'], 73, .5), .3); C(kt('straight') - .04, gedebuk(74, 48, .3), .75, 0, .2)
+# 6 Samar
+kapal('samar', 1.0, 81); hujan('samar', .10, 84); C(A['samar'] + .15, gedebuk(85, 42, .4), .7, 0, .25)
+# 7 meja peta
+C(A['peta'], saring(laut(akhir('peta') - A['peta'], 90), None, 260), .34); C(A['peta'], kertas(91, .4), .24); C(kt('big'), gedebuk(92, 90, .07), .4, .2); C(kt('got') - .1, tutup(saring(der(1.5, 93), 300, 1800, 1) * .5, .2, .4), .20, .5, .05, 'bidak digeser')
+C(kt('handful') - .2, kertas(94, .3), .2); C(kt('small'), gedebuk(95, 120, .05), .32); C(kt('between') - .5, erang(2.0, 96, 46, 1.2), .30, -.2); C(kt('landing') - .02, gedebuk(97, 62, .14), .5)
+# 8 maju: angka jarak turun, tiap angka satu dentum
+kapal('maju', 1.25, 101); C(A['maju'], laut(akhir('maju') - A['maju'], 104, 1.6), .45)
+for w, b in (('fifteen', 105), ('twelve', 106), ('nine', 107), ('enough', 108)): C(kt(w) - .08, gedebuk(b, 50, .22), .72, 0, .15, 'angka')
+# 9 hujan peluru: orang mengoper peluru
+kapal('hujan', 1.1, 111); hujan('hujan', .08, 114); [C(A['hujan'] + .3 + .475 * i, denting(115 + i, (380, 900, 1700), .03), .15, .35) for i in range(9)]; [C(A['hujan'] + .5 + .95 * i, langkah(2, .2, 130 + i), .14, .3) for i in range(4)]
+# 10 sudah dekat
+kapal('dekat', .8, 141); C(A['dekat'] + .1, jantung(142), .45); C(A['dekat'] + 1.0, jantung(142), .5); C(kt('evans') - .1, jantung(142), .55)
+# 11 sepuluh torpedo: lima di waktu biasa, lalu semua menjauh dan melambat
+a, z = J['slow']; C(A['torpedo'], mesin(a - A['torpedo'] + .1, 151), .45); C(A['torpedo'], belah(a - A['torpedo'] + .1, 152), .35)
+def lepas(b, k=1.): d = .8 / k; return tutup(norm(saring(der(d, b), 260 * k, 3200 * k, 1) * turun(d, .16 / k, .004) + .9 * nada(70 * k + 60 * k * np.exp(-T(d) * 18 * k)) * turun(d, .12 / k, .003)), .002, .1)
+for i, t in enumerate(J['torpedo']):
+    if t < a: C(t, lepas(153 + i), .95, .2, .14, 'torpedo lepas'); C(t, denting(163 + i, (300, 720, 1350), .08), .22)
+    else: C(t, saring(lepas(153 + i, .42), None, 900), 1.05, -.2, .35, 'torpedo lepas (lambat)'); C(t + .03, saring(denting(173 + i, (150, 340, 610), .22), None, 1200), .30, .2, .4)
+for i, t in enumerate(J['air'][:3]): C(t, plume(183 + i, .35), .42 if t < a else .22, .3, .2, 'masuk air')
+C.redam(a + .02, .25, .5); C(a, tutup(saring(coklat(z - a, 190, 120), None, 160), .1, .06), .24); C(a + .1, tutup(saring(der(z - a - .1, 191), 90, 420, 1) * lambat(z - a - .1, 192, 2, .4, 1), .3, .1), .10); [C(a + .30 + .60 * i, jantung(193), .60 + .07 * i, 0, .08, 'jantung') for i in range(4)]
+# 12 haluan penjelajah pecah: dentuman terbesar
+t = z; C(t, ledak(201, 1.9), 1.55, 0, .25, 'DENTUMAN'); C(t, gedebuk(202, 36, .5), 1.2, 0, .1); C(t + .02, plume(203, 1.6), 1.0, -.2, .25); C(t + .10, sobek(1.1, 204), .60, -.2, .2, 'haluan sobek'); C(t + .35, erang(1.9, 205, 44, 1.8), .42, 0, .25); C(t + .55, ledak(206, 1.1), .85, .4, .2); C(t + .55, plume(207, 1.), .6, .4, .2)
+C(t + .9, ledak(208, .8), .55, .3, .2); C(t + 1.35, plume(209, 1.4), .85, -.35, .25, 'haluan jatuh ke laut'); C(t + 1.7, ledak(210, .8), .5, .3, .2); C(t + .3, api(akhir('pecah') - t - .3, 211, 1.5), .40)
+# 13 tabung kosong
+kapal('habis', .55, 221); hujan('habis', .05, 224); C(A['habis'], desis(1.5, 225), .20); [C(A['habis'] + .2 + .42 * i, denting(226 + i, (190, 430, 800), .16), .13, .2, .2) for i in range(3)]; C(kt('none') - .02, denting(231, (150, 360, 690, 1200), .5), .42, 0, .3, 'kosong')
+# 14 dihantam tiga kali
+kapal('kena', .8, 241)
+for i, t in enumerate(J['kena']): datang(t, 250 + i, .5, .4, .6); C(t, ledak(254 + i, 1.45), 1.30, (.4, 0, -.4)[i], .2, 'KENA'); C(t, gedebuk(258 + i, 42, .3), .95); C(t + .04, sobek(.55, 262 + i), .42, (.4, 0, -.4)[i], .15); C(t + .12, kena(266 + i, 9), .45, (.5, .1, -.5)[i], .12, 'serpihan')
+C(J['kena'][0], api(A['gelap'] - J['kena'][0], 271, 1.4), .35)
+# 15 listrik mati
+kapal('gelap', .6, 281, 600); m = J['mati']; C(A['gelap'], saring(api(akhir('gelap') - A['gelap'], 284), None, 1200), .30); C(m, denting(285, (900, 2100, 3600), .03), .40, 0, .1, 'putus'); C(m, nada(np.linspace(180, 38, N(.9))) * turun(.9, .45, .005), .42, 0, .1, 'dengung turun'); C(m + .02, gedebuk(286, 54, .2), .6); C(m - .5, erang(1.1, 287, 52, 1.4), .22)
+# 16 geladak belakang terbakar: selang, rantai peluru, teriakan perintah
+d = akhir('luka') - A['luka']; C(A['luka'], api(d + .1, 291, 1.8), .60, .1); C(A['luka'], selang(d, 292), .26, .3); C(A['luka'], mesin(d, 293), .35); [C(A['luka'] + .15 + .475 * i, denting(294 + i, (380, 900, 1700), .03), .16, -.3) for i in range(5)]; C(A['luka'] + .1, langkah(6, .3, 299), .20, .4); C(A['luka'] + .5, saring(corong(.8, 290), 200, 1800), .12, -.1, .1)
+# 17 berbalik menyerang lagi: meriam depan menyalak
+kapal('lagi', 1.1, 401); C(A['lagi'], api(akhir('lagi') - A['lagi'], 404, 1.4), .34)
+for i, o in enumerate((.7, 1.35, 2.0)): C(A['lagi'] + o, ledak(405 + i, 1.0), 1.0, -.15, .16, 'meriam 5 inci'); C(A['lagi'] + o, gedebuk(409 + i, 58, .16), .7); C(A['lagi'] + o + .32, denting(413 + i, (620, 1500, 2500), .07), .24, .3)
+# 18 peta: armada bayangan
+C(A['hantu'], saring(laut(akhir('hantu') - A['hantu'], 420), None, 260), .32); C(A['hantu'], kertas(421, .35), .22); C(kt('works') - .03, gedebuk(422, 58, .2), .6); C(kt('thinks'), erang(1.8, 423, 46, 1.3), .26); [C(kt('main') - .35 + .16 * i, gedebuk(424 + i, 82 - 7 * i, .09), .42 + .07 * i, -.3 + .2 * i, .12, 'kapal bayangan') for i in range(4)]
+# 19 seluruh armada berputar pulang
+d = akhir('mundur') - A['mundur']; C(A['mundur'], belah(d, 431), .55); C(A['mundur'], mesin(d, 432, lambda u: .75 + 0 * u), .7); C(A['mundur'], erang(d, 433, 38, 1.5), .34, .2, .25); C(A['mundur'], laut(d, 434, 1.6), .4); C(kt('off') - .03, gedebuk(435, 46, .3), .7, 0, .2)
+# 20 rakit: tenang; kapal mengerang lalu hilang
+d = akhir('rakit') - A['rakit']; C(A['rakit'], laut(d + .1, 441, .9), .42); C(A['rakit'], gemericik(d, 442, 9), .15, -.2); C(kt('sinks') - .5, saring(erang(2.4, 443, 36, 1.8), None, 700), .42, .2, .4, 'kapal tenggelam'); C(kt('sinks') + .5, saring(plume(444, 1.2), None, 900), .34, .2, .4); C(A['rakit'] + .3, angin(d - .3, 445, .5), .16)
+# 21 raksasa itu yang pergi
+d = TOTAL - A['tutup']; C(A['tutup'], laut(d, 451, 1.2), .50); C(A['tutup'], saring(mesin(d, 452, lambda u: .7 + 0 * u), None, 420) * np.linspace(1, .25, N(d)), .8); C(A['tutup'], angin(d, 453, .7), .22); C(kt('biggest', 1) - .05, gedebuk(454, 38, .5), .75, 0, .25); C(kt('turned', 1) - .04, gedebuk(455, 46, .3), .6, 0, .2); C(kt('away', 3) + .75, saring(erang(2.2, 456, 40, 1.4), None, 500), .26, 0, .5)
+C.minggir(R + '/output/mf/043-uss-johnston/kata.js', 11)
+C.simpan(sys.argv[1])

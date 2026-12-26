@@ -1,0 +1,435 @@
+{
+ "_": "Awak USS Johnston 1944: kemeja biru muda, celana biru tua, rompi pelampung abu, helm biru kelabu; kapten berseragam khaki, hanya dari belakang. Tanpa lambang.",
+ "raut": [
+  "neutral",
+  "worried",
+  "takut",
+  "shock",
+  "stern",
+  "sad",
+  "tegang",
+  "happy"
+ ],
+ "klip": {
+  "diam": [
+   "tripo:idle",
+   0,
+   5,
+   "neutral",
+   8
+  ],
+  "toleh": [
+   "tripo:look_around",
+   0,
+   7,
+   "worried",
+   8
+  ],
+  "takut": [
+   "tripo:afraid",
+   0,
+   2.6,
+   "takut"
+  ],
+  "kaget": [
+   "tripo:frightened",
+   0,
+   3.3,
+   "shock"
+  ],
+  "ngeri": [
+   "tripo:scared_01",
+   0,
+   3.3,
+   "shock"
+  ],
+  "lari": [
+   "tripo:run",
+   0,
+   0,
+   "tegang"
+  ],
+  "kabur": [
+   "tripo:flee_01",
+   0,
+   0,
+   "shock"
+  ],
+  "angkat": [
+   "tripo:lift_heavy",
+   0,
+   4.5,
+   "tegang"
+  ],
+  "telepon": [
+   "tripo:make_a_call_01",
+   0,
+   0,
+   "tegang"
+  ],
+  "tunjuk": [
+   "tripo:greet_01",
+   0,
+   0,
+   "shock"
+  ],
+  "aba": [
+   "tripo:greet_02",
+   0,
+   0,
+   "stern"
+  ],
+  "lipat": [
+   "tripo:fold_arms",
+   0,
+   5,
+   "stern",
+   8
+  ],
+  "bidik": [
+   "⚔berdiri-bidik",
+   0,
+   3,
+   "stern"
+  ],
+  "semprot": [
+   "⚔tembak-pinggul",
+   0,
+   3.0,
+   "tegang"
+  ],
+  "semprot2": [
+   "⚔kuda-kuda-bidik",
+   0,
+   3.0,
+   "tegang"
+  ],
+  "setir": [
+   "tripo:sit",
+   2.0,
+   6.8,
+   "tegang",
+   10,
+   {
+    "duduk": {
+     "maju": 0.45,
+     "tangan": [
+      0.17,
+      0.16,
+      0.46
+     ]
+    }
+   }
+  ],
+  "duduk": [
+   "tripo:sit",
+   1.9,
+   6.9,
+   "sad",
+   8,
+   {
+    "duduk": "lesehan"
+   }
+  ],
+  "lesu": [
+   "tripo:depressed",
+   0,
+   4,
+   "sad",
+   8
+  ],
+  "sorak": [
+   "tripo:cheer",
+   0,
+   0,
+   "happy"
+  ],
+  "santai": [
+   "tripo:standing_relax",
+   0,
+   6,
+   "neutral",
+   8
+  ]
+ },
+ "orang": {
+  "a1": {
+   "resep": "amerika44-1",
+   "ubah": {
+    "baju": "#8497ab",
+    "celana": "#2f3b52",
+    "kaos": "#8497ab",
+    "atasan": "rompi",
+    "rompi": "#8d8f7c",
+    "rompiPenuh": true,
+    "rompiDepan": false,
+    "lengan": "gulung",
+    "kantong": false,
+    "sabuk": false,
+    "ransel": false,
+    "celanaPanjang": true,
+    "sepatu": "#1f1b1a",
+    "topi": "helm",
+    "warnaHelm": "#55636f",
+    "warnaTopi": "#55636f",
+    "janggut": "",
+    "kumis": null,
+    "barang": null
+   },
+   "klip": [
+    "duduk",
+    "kabur",
+    "semprot",
+    "toleh"
+   ]
+  },
+  "a2": {
+   "resep": "amerika44-2",
+   "ubah": {
+    "baju": "#8497ab",
+    "celana": "#2f3b52",
+    "kaos": "#8497ab",
+    "atasan": "rompi",
+    "rompi": "#7f8474",
+    "rompiPenuh": true,
+    "rompiDepan": false,
+    "lengan": "gulung",
+    "kantong": false,
+    "sabuk": false,
+    "ransel": false,
+    "celanaPanjang": true,
+    "sepatu": "#1f1b1a",
+    "topi": "helm",
+    "warnaHelm": "#55636f",
+    "warnaTopi": "#55636f",
+    "janggut": "",
+    "kumis": null,
+    "barang": null
+   },
+   "klip": [
+    "angkat",
+    "duduk",
+    "sorak",
+    "tunjuk"
+   ]
+  },
+  "a3": {
+   "resep": "amerika44-3",
+   "ubah": {
+    "baju": "#7488a0",
+    "celana": "#2f3b52",
+    "kaos": "#7488a0",
+    "atasan": "rompi",
+    "rompi": "#8d8f7c",
+    "rompiPenuh": true,
+    "rompiDepan": false,
+    "lengan": "gulung",
+    "kantong": false,
+    "sabuk": false,
+    "ransel": false,
+    "celanaPanjang": true,
+    "sepatu": "#1f1b1a",
+    "topi": "helm",
+    "warnaHelm": "#55636f",
+    "warnaTopi": "#55636f",
+    "janggut": "",
+    "kumis": null,
+    "barang": null
+   },
+   "klip": [
+    "angkat",
+    "diam",
+    "setir"
+   ]
+  },
+  "a4": {
+   "resep": "amerika44-4",
+   "ubah": {
+    "baju": "#8497ab",
+    "celana": "#2f3b52",
+    "kaos": "#8497ab",
+    "atasan": "rompi",
+    "rompi": "#97957f",
+    "rompiPenuh": true,
+    "rompiDepan": false,
+    "lengan": "gulung",
+    "kantong": false,
+    "sabuk": false,
+    "ransel": false,
+    "celanaPanjang": true,
+    "sepatu": "#1f1b1a",
+    "topi": "helm",
+    "warnaHelm": "#55636f",
+    "warnaTopi": "#55636f",
+    "janggut": "",
+    "kumis": null,
+    "barang": null
+   },
+   "klip": [
+    "angkat",
+    "diam",
+    "duduk",
+    "setir",
+    "takut",
+    "toleh"
+   ]
+  },
+  "a5": {
+   "resep": "amerika44-5",
+   "ubah": {
+    "baju": "#8fa3b8",
+    "celana": "#2f3b52",
+    "kaos": "#e9e6da",
+    "atasan": "kemeja",
+    "rompi": "#8d8f7c",
+    "rompiPenuh": true,
+    "rompiDepan": false,
+    "lengan": "gulung",
+    "kantong": false,
+    "sabuk": false,
+    "ransel": false,
+    "celanaPanjang": true,
+    "sepatu": "#1f1b1a",
+    "topi": "helm",
+    "warnaHelm": "#55636f",
+    "warnaTopi": "#55636f",
+    "janggut": "",
+    "kumis": null,
+    "barang": null,
+    "masuk": true
+   },
+   "klip": [
+    "angkat",
+    "diam",
+    "lari",
+    "lesu",
+    "ngeri"
+   ]
+  },
+  "a6": {
+   "resep": "amerika44-6",
+   "ubah": {
+    "baju": "#8497ab",
+    "celana": "#2f3b52",
+    "kaos": "#8497ab",
+    "atasan": "rompi",
+    "rompi": "#86897a",
+    "rompiPenuh": true,
+    "rompiDepan": false,
+    "lengan": "gulung",
+    "kantong": false,
+    "sabuk": false,
+    "ransel": false,
+    "celanaPanjang": true,
+    "sepatu": "#1f1b1a",
+    "topi": "",
+    "warnaHelm": "#55636f",
+    "warnaTopi": "#55636f",
+    "janggut": "",
+    "kumis": null,
+    "barang": null
+   },
+   "klip": [
+    "duduk",
+    "kaget",
+    "telepon",
+    "toleh"
+   ]
+  },
+  "a7": {
+   "resep": "amerika44-7",
+   "ubah": {
+    "baju": "#8497ab",
+    "celana": "#2f3b52",
+    "kaos": "#8497ab",
+    "atasan": "rompi",
+    "rompi": "#8d8f7c",
+    "rompiPenuh": true,
+    "rompiDepan": false,
+    "lengan": "gulung",
+    "kantong": false,
+    "sabuk": false,
+    "ransel": false,
+    "celanaPanjang": true,
+    "sepatu": "#1f1b1a",
+    "topi": "pelaut",
+    "warnaHelm": "#55636f",
+    "warnaTopi": "#eceadf",
+    "janggut": "",
+    "kumis": null,
+    "barang": null
+   },
+   "klip": [
+    "diam",
+    "duduk",
+    "kabur",
+    "lari",
+    "semprot",
+    "takut"
+   ]
+  },
+  "a8": {
+   "resep": "amerika44-8",
+   "ubah": {
+    "baju": "#6f8298",
+    "celana": "#2f3b52",
+    "kaos": "#6f8298",
+    "atasan": "rompi",
+    "rompi": "#8d8f7c",
+    "rompiPenuh": true,
+    "rompiDepan": false,
+    "lengan": "gulung",
+    "kantong": false,
+    "sabuk": false,
+    "ransel": false,
+    "celanaPanjang": true,
+    "sepatu": "#1f1b1a",
+    "topi": "helm",
+    "warnaHelm": "#55636f",
+    "warnaTopi": "#55636f",
+    "janggut": "",
+    "kumis": null,
+    "barang": null
+   },
+   "klip": [
+    "bidik",
+    "duduk",
+    "lari",
+    "lesu",
+    "takut"
+   ]
+  },
+  "kp": {
+   "resep": "amerika44-9",
+   "ubah": {
+    "baju": "#b7a67c",
+    "celana": "#a8966c",
+    "kaos": "#b7a67c",
+    "atasan": "kemeja",
+    "rompi": "#8d8f7c",
+    "rompiPenuh": true,
+    "rompiDepan": false,
+    "lengan": "",
+    "kantong": false,
+    "sabuk": false,
+    "ransel": false,
+    "celanaPanjang": true,
+    "sepatu": "#1f1b1a",
+    "topi": "pet",
+    "warnaHelm": "#55636f",
+    "warnaTopi": "#b7a67c",
+    "janggut": "",
+    "kumis": null,
+    "barang": null,
+    "masuk": true,
+    "pitaTopi": "#4b3d2a",
+    "kulit": "#d9a27a",
+    "rambut": "#1d1613"
+   },
+   "klip": [
+    "aba",
+    "santai"
+   ]
+  }
+ }
+}

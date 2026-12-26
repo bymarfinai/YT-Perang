@@ -46,6 +46,18 @@ Suara narator dan waktu per kata 043–048 **sudah jadi** (`episodes/<EP>/voice.
 - Menjalankan gerbang berkali-kali. Cukup sesudah semua adegan jadi, dan sekali lagi sesudah perbaikan.
 - Membuat aset baru. Cek `qa/eps<NNN>/`, `stok-alutsista.mjs`, dan `stok-perang.mjs` dulu.
 
+- Jebakan yang memakan waktu di 043:
+  - Sesudah gerak lambat, jam dunia tertinggal dari narator. Semua kejadian di adegan sesudahnya memakai `JW(kt(…))` atau `JW(tl(…))`, kalau tidak ledakannya tidak muncul. Untuk `sfx.py` baliknya: cetak waktu dalam jam narator dari adegannya (`WAKTU()` di `scene.ed` 043, simpan jadi `waktu.json`), jangan disalin tangan.
+  - `kt('=kata')` tanpa nomor selalu mengambil kemunculan **pertama**. Cek kata yang diucapkan lebih dari sekali ("around", "biggest").
+  - `adegan(t)` mengembalikan nomor, bukan nama. Untuk angka di layar dan guncangan pakai `ADEGAN[adegan(t)][1]`.
+  - Mencari sudut kamera di tengah kapal: coba 5–6 calon sekaligus. Isi satu `RR()` dengan calon berbeda tiap 0,4 detik, `intip.sh` sekali, pilih yang terbaik.
+  - Anjungan yang ikut oleng bergeser sampai 0,8 m dari kamera dunia: orang yang "hilang" biasanya cuma keluar bingkai.
+  - `EFEK.air` dekat kamera: cangkang kejutnya terlihat seperti gelembung. Sembunyikan mesh bernama `kejut` di adegan itu.
+  - `cek-gerak.cjs --lembar` jangan tiga sekaligus (memori habis dan dua mati diam-diam). Satu per satu di latar belakang, dengan `--fps 4`.
+  - Buih `LAUTU.uK1` dihitung dari lambung yang lebih lebar daripada haluan kapal perusak. Kamera dekat haluan: kecilkan setengah panjangnya (043 memakai 40, bukan 57), kalau tidak buihnya jadi lembaran putih yang lepas dari kapal. Kelihatannya baru di `intip.sh --besar`.
+  - Data aset di atas 30 MB dipecah otomatis oleh `bangun-pub.py` (`glb-data-2.js`), karena artefak menolak berkas di atas 32 MiB. Terbitkan **semua** berkas di folder pub.
+  - Kalau `cek-campur.py` masih menghitung sampel pecah, ulangi `suara.sh` dengan `PLAFON=.90` di depannya.
+
 ## 5. Yang membuat hasilnya setara 042
 - **Satu kalimat = satu kata kerja yang kelihatan dilakukan.** Penonton ada di tempat kejadian, bukan melihat model kapal berputar.
 - **Kamera punya alasan** dan jarang melihat benda dari jauh terlalu lama. Dalam dan luar bergantian.
