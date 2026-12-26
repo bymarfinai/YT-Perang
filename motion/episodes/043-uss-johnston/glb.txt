@@ -18,3 +18,4 @@ isi-roda-kemudi
 isi-konsol-anjungan
 peluru-meriam-5inci-51 @1024
 nosel-selang-api
+genggam-teropong-dua @512

@@ -5,8 +5,8 @@ Empat tempat: kapal kita, laut dari udara, kapal penjelajah, meja peta.
 
 | # | Orang & aksi | Bidikan | Angka | Bunyi yang kelihatan sumbernya |
 |---|---|---|---|---|
-| 1 hook | dua pengintai di anjungan, satu menunjuk raksasa; penerus perintah bertelepon | dari belakang bahu mereka, mendekat | 19 MILES | kilat meriam di cakrawala, desau, empat tiang air |
-| 2 tabung | dua juru bidik duduk memutar tabung torpedo ke arah laut | rendah di atas tabung, kursi mereka ikut berputar | 6 MILES | roda gigi, terkunci |
+| 1 hook | juru lihat menurunkan teropong lalu menunjuk raksasa, seorang lari ke posnya, juru mudi memegang roda, penerus perintah bertelepon; semua merunduk saat semburan terdekat | dari belakang bahu mereka, mendekat | 19 MILES | kilat meriam di cakrawala, desau, empat tiang air |
+| 2 tabung | dua juru bidik duduk memutar tabung torpedo ke arah laut | dari belakang kursi, tangan mereka memutar roda; kursi, roda, dan torpedo ikut berputar bersama tabung | 6 MILES | roda gigi, terkunci |
 | 3 kabur | kapal induk kecil dan pengiring kabur, jejaknya sejajar | dari udara | — | mesin banyak kapal |
 | 4 kapten | juru mudi membanting roda; kapten dari belakang; penerus perintah | anjungan, dari belakang | 19 | lonceng, roda berputar |
 | 5 balik | satu kapal berputar balik ke arah lawan, jejaknya melengkung; dua kapal induk berlawanan arah | dari udara | 19 → 18 | mesin naik |
@@ -15,7 +15,7 @@ Empat tempat: kapal kita, laut dari udara, kapal penjelajah, meja peta.
 | 8 maju | haluan membelah ombak, tiang air rapat di kiri kanan | menempel di haluan | 15 → 12 | ledakan air |
 | 9 hujan | empat orang mengoper peluru meriam di geladak depan, satu berjongkok, satu kaget | dari haluan ke belakang, menyusuri lambung | 12 → 9 | enam ledakan air di sisi kapal |
 | 10 dekat | kapten dari belakang mengangkat tangan, pengintai di sebelahnya, penjelajah sudah besar | dari belakang bahunya | 7 → 6 | detak jantung |
-| 11 torpedo | awak tabung di kursinya, orang geladak menengok; lima torpedo di waktu biasa, lima lagi satu-satu | samping kapal → rapat ke mulut tabung belakang, **gerak lambat** | TORPEDOES 10 → 0 | sepuluh desis; yang lambat berat dan jauh, detak jantung |
+| 11 torpedo | awak geladak lari dan merunduk; delapan torpedo lepas cepat, dua terakhir di gerak lambat | samping kapal → sejajar arah torpedo, dekat muka air: torpedo meloncat ke arah kamera, menghantam air, butir air dan bunga api, topi kelasi terbang, **gerak lambat** | TORPEDOES 10 → 0 | sepuluh desis, hantaman air; yang lambat berat dan jauh, detak jantung |
 | 12 pecah | haluan penjelajah pecah | samping, setinggi air | — | dentuman terbesar tepat waktu normal kembali |
 | 13 habis | satu awak lesu di samping mulut tabung yang berasap, dua di kursinya | dari depan mulut tabung | TORPEDOES 0 | besi mendingin |
 | 14 kena | tiga hantaman, tiang patah, awak terpental ke belakang pelindung | samping kapal | — | tiga ledakan |
@@ -37,3 +37,6 @@ Kapten hanya dari belakang; jarinya dan korban tidak diperlihatkan. Kapal tengge
 - Kapal utuh `HILANG` dan kapal rusak `MUNCUL` di "kena": sengaja, ditukar tepat di balik ledakan pertama.
 - Torpedo `MELONCAT`: ditembakkan dari diam, laju awalnya memang besar.
 - Kapal induk besar `MUNCUL` di "hantu": sengaja, itu yang dibayangkan laksamana Jepang.
+- Revisi sesudah keluhan user (gerak, orang nembus, gerak lambat tidak terasa): `cek-tembus` 23 → 3 temuan. Sisa tiga `SELIP` ringan: hook 0,9 dtk (berhenti lari), dan dua juru bidik di tabung (lantainya yang berputar, kakinya diam di lantai itu).
+- `kapal-induk-pengawal-43` muncul di hantu: model di meja peta yang sengaja diletakkan.
+- Poros tabung torpedo di adegan wajib `putar: [0, 0, 0]` dengan roda, torpedo, dan tutup sebagai anaknya; tanpa itu putarannya meleset 0,5 m dan bagiannya tertinggal.

@@ -112,12 +112,14 @@
    10,
    {
     "duduk": {
-     "maju": 0.45,
+     "lantai": 0.44,
+     "maju": 0.33,
      "tangan": [
-      0.17,
-      0.16,
-      0.46
-     ]
+      0.15,
+      0.1,
+      0.47
+     ],
+     "kerja": "setir"
     }
    }
   ],
@@ -128,7 +130,11 @@
    "sad",
    8,
    {
-    "duduk": "lesehan"
+    "duduk": {
+     "lantai": 0.34,
+     "maju": 0.34,
+     "buka": 0.09
+    }
    }
   ],
   "lesu": [
@@ -150,6 +156,184 @@
    6,
    "neutral",
    8
+  ],
+  "kemudi": [
+   "tripo:idle",
+   0,
+   5,
+   "tegang",
+   10,
+   {
+    "pegang": {
+     "tangan": [
+      0.24,
+      1.12,
+      0.46
+     ],
+     "kerja": "setir"
+    }
+   }
+  ],
+  "gagang": [
+   "tripo:idle",
+   0,
+   5,
+   "tegang",
+   10,
+   {
+    "pegang": {
+     "tangan": [
+      0.24,
+      1.12,
+      0.42
+     ],
+     "kerja": "putar"
+    }
+   }
+  ],
+  "teropong": [
+   "tripo:idle",
+   0,
+   5,
+   "stern",
+   10,
+   {
+    "pegang": {
+     "tangan": [
+      0.085,
+      1.4,
+      0.27
+     ]
+    }
+   }
+  ],
+  "tunjukL": [
+   "tripo:idle",
+   0,
+   5,
+   "shock",
+   10,
+   {
+    "pegang": {
+     "tangan": [
+      0.1,
+      1.4,
+      0.5
+     ],
+     "tanganLeft": null,
+     "tanganRight": [
+      0.46,
+      1.48,
+      0.36
+     ]
+    }
+   }
+  ],
+  "jalan": [
+   "tripo:walk",
+   0,
+   0,
+   "stern"
+  ],
+  "setir2": [
+   "tripo:sit",
+   2.0,
+   6.8,
+   "tegang",
+   10,
+   {
+    "duduk": {
+     "lantai": 0.44,
+     "maju": 0.36,
+     "tangan": [
+      0.15,
+      0.12,
+      0.47
+     ],
+     "kerja": "putar"
+    }
+   }
+  ],
+  "dPeluk": [
+   "tripo:sit",
+   1.9,
+   6.9,
+   "sad",
+   8,
+   {
+    "duduk": {
+     "lantai": 0.34,
+     "maju": 0.26,
+     "buka": 0.09,
+     "tangan": [
+      0.05,
+      0.24,
+      0.34
+     ]
+    }
+   }
+  ],
+  "dTunjuk": [
+   "tripo:sit",
+   1.9,
+   6.9,
+   "worried",
+   8,
+   {
+    "duduk": {
+     "lantai": 0.41,
+     "maju": 0.34,
+     "buka": 0.09,
+     "tangan": [
+      0.18,
+      0.05,
+      0.26
+     ],
+     "tanganRight": [
+      0.16,
+      0.56,
+      0.52
+     ]
+    }
+   }
+  ],
+  "dTali": [
+   "tripo:sit",
+   1.9,
+   6.9,
+   "worried",
+   8,
+   {
+    "duduk": {
+     "lantai": 0.34,
+     "maju": 0.38,
+     "buka": 0.09,
+     "tangan": [
+      0.36,
+      0.04,
+      0.02
+     ]
+    }
+   }
+  ],
+  "dKepala": [
+   "tripo:sit",
+   1.9,
+   6.9,
+   "sad",
+   8,
+   {
+    "duduk": {
+     "lantai": 0.34,
+     "maju": 0.42,
+     "buka": 0.09,
+     "tangan": [
+      0.09,
+      0.6,
+      0.2
+     ]
+    }
+   }
   ]
  },
  "orang": {
@@ -180,7 +364,10 @@
     "duduk",
     "kabur",
     "semprot",
-    "toleh"
+    "toleh",
+    "dKepala",
+    "dTali",
+    "takut"
    ]
   },
   "a2": {
@@ -210,7 +397,11 @@
     "angkat",
     "duduk",
     "sorak",
-    "tunjuk"
+    "tunjuk",
+    "teropong",
+    "tunjukL",
+    "takut",
+    "dTunjuk"
    ]
   },
   "a3": {
@@ -271,7 +462,9 @@
     "duduk",
     "setir",
     "takut",
-    "toleh"
+    "toleh",
+    "setir2",
+    "dTali"
    ]
   },
   "a5": {
@@ -303,7 +496,8 @@
     "diam",
     "lari",
     "lesu",
-    "ngeri"
+    "ngeri",
+    "gagang"
    ]
   },
   "a6": {
@@ -333,7 +527,8 @@
     "duduk",
     "kaget",
     "telepon",
-    "toleh"
+    "toleh",
+    "ngeri"
    ]
   },
   "a7": {
@@ -365,7 +560,10 @@
     "kabur",
     "lari",
     "semprot",
-    "takut"
+    "takut",
+    "kemudi",
+    "tunjukL",
+    "dPeluk"
    ]
   },
   "a8": {
@@ -396,7 +594,10 @@
     "duduk",
     "lari",
     "lesu",
-    "takut"
+    "takut",
+    "gagang",
+    "dPeluk",
+    "dKepala"
    ]
   },
   "kp": {
@@ -428,7 +629,9 @@
    },
    "klip": [
     "aba",
-    "santai"
+    "santai",
+    "jalan",
+    "tunjukL"
    ]
   }
  }

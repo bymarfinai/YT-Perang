@@ -44,7 +44,7 @@ def lepas(b, k=1.): d = .8 / k; return tutup(norm(saring(der(d, b), 260 * k, 320
 for i, t in enumerate(J['torpedo']):
     if t < a: C(t, lepas(153 + i), .95, .2, .14, 'torpedo lepas'); C(t, denting(163 + i, (300, 720, 1350), .08), .22)
     else: C(t, saring(lepas(153 + i, .42), None, 900), 1.05, -.2, .35, 'torpedo lepas (lambat)'); C(t + .03, saring(denting(173 + i, (150, 340, 610), .22), None, 1200), .30, .2, .4)
-for i, t in enumerate(J['air'][:3]): C(t, plume(183 + i, .35), .42 if t < a else .22, .3, .2, 'masuk air')
+for i, t in enumerate(J['air']): C(t, plume(183 + i, .35), .34, .3, .2, 'masuk air') if t < a else C(t, saring(plume(183 + i, 1.1), None, 1500), .62, .3, .25, 'masuk air (lambat)')
 C.redam(a + .02, .25, .5); C(a, tutup(saring(coklat(z - a, 190, 120), None, 160), .1, .06), .24); C(a + .1, tutup(saring(der(z - a - .1, 191), 90, 420, 1) * lambat(z - a - .1, 192, 2, .4, 1), .3, .1), .10); [C(a + .30 + .60 * i, jantung(193), .60 + .07 * i, 0, .08, 'jantung') for i in range(4)]
 # 12 haluan penjelajah pecah: dentuman terbesar
 t = z; C(t, ledak(201, 1.9), 1.55, 0, .25, 'DENTUMAN'); C(t, gedebuk(202, 36, .5), 1.2, 0, .1); C(t + .02, plume(203, 1.6), 1.0, -.2, .25); C(t + .10, sobek(1.1, 204), .60, -.2, .2, 'haluan sobek'); C(t + .35, erang(1.9, 205, 44, 1.8), .42, 0, .25); C(t + .55, ledak(206, 1.1), .85, .4, .2); C(t + .55, plume(207, 1.), .6, .4, .2)
