@@ -465,7 +465,8 @@
     "takut",
     "toleh",
     "setir2",
-    "dTali"
+    "dTali",
+    "tunjuk"
    ]
   },
   "a5": {
@@ -500,7 +501,8 @@
     "ngeri",
     "gagang",
     "kabur",
-    "takut"
+    "takut",
+    "toleh"
    ]
   },
   "a6": {
@@ -531,7 +533,8 @@
     "kaget",
     "telepon",
     "toleh",
-    "ngeri"
+    "ngeri",
+    "takut"
    ]
   },
   "a7": {
@@ -637,6 +640,89 @@
     "santai",
     "jalan",
     "tunjukL"
+   ]
+  },
+  "lw": {
+   "resep": "jepang42-3",
+   "ubah": {
+    "baju": "#2c364a",
+    "celana": "#2c364a",
+    "kaos": "#e8e4d8",
+    "atasan": "kemeja",
+    "lengan": "",
+    "kantong": false,
+    "sabuk": false,
+    "ransel": false,
+    "celanaPanjang": true,
+    "sepatu": "#1f1b1a",
+    "topi": "pet",
+    "warnaTopi": "#2c364a",
+    "warnaHelm": "#4b5355",
+    "pitaTopi": "#1b2230",
+    "janggut": "",
+    "kumis": null,
+    "barang": null,
+    "masuk": true,
+    "rambut": "#17130f"
+   },
+   "klip": [
+    "teropong",
+    "tunjukL",
+    "diam"
+   ]
+  },
+  "l2": {
+   "resep": "jepang42-1",
+   "ubah": {
+    "baju": "#2c364a",
+    "celana": "#2c364a",
+    "kaos": "#e8e4d8",
+    "atasan": "kemeja",
+    "lengan": "",
+    "kantong": false,
+    "sabuk": false,
+    "ransel": false,
+    "celanaPanjang": true,
+    "sepatu": "#1f1b1a",
+    "topi": "pet",
+    "warnaTopi": "#2c364a",
+    "warnaHelm": "#4b5355",
+    "pitaTopi": "#1b2230",
+    "janggut": "",
+    "kumis": null,
+    "barang": null,
+    "masuk": true,
+    "rambut": "#17130f"
+   },
+   "klip": [
+    "diam"
+   ]
+  },
+  "l3": {
+   "resep": "jepang42-5",
+   "ubah": {
+    "baju": "#39445a",
+    "celana": "#39445a",
+    "kaos": "#e8e4d8",
+    "atasan": "kemeja",
+    "lengan": "",
+    "kantong": false,
+    "sabuk": false,
+    "ransel": false,
+    "celanaPanjang": true,
+    "sepatu": "#1f1b1a",
+    "topi": "helm",
+    "warnaTopi": "#39445a",
+    "warnaHelm": "#4b5355",
+    "pitaTopi": "#1b2230",
+    "janggut": "",
+    "kumis": null,
+    "barang": null,
+    "masuk": true,
+    "rambut": "#17130f"
+   },
+   "klip": [
+    "telepon"
    ]
   }
  }

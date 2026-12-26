@@ -63,3 +63,19 @@ Keluhan user: penggambarannya beda dari 041/042. Lima jawaban per adegan yang di
 Cacat yang ketemu dan dibetulkan: laut digeser sesudah tinggi kapal dihitung, jadi kamera dan kapal membaca ombak yang berbeda (muka naik turun di bingkai). Sekarang laut dulu, baru kapal (`letakKapal`).
 Temuan `cek-gerak` versi 3 semuanya disengaja: pergantian orang tepat di potongan bidikan, torpedo mulai jalan, kapal utuh → rusak saat kena, bidak peta.
 Temuan `cek-tembus` yang tersisa (7, ringan): `hujan` memang meloncat kaget; sisanya selip kaki duduk dan sentuhan singkat tertutup air.
+
+## Versi 4 (26 Des 2026): meja kertas diganti tempat aslinya
+
+Sekarang 22 adegan: `peta` dipotong jadi 2,5 detik, sisanya jadi adegan baru `induk`. Lembar: `qa/eps043/lembar-versi4.jpg`.
+
+| Adegan | Siapa, tangannya apa | Depan / tengah / belakang | Awal → akhir | Ukuran | Cahaya hangat |
+|---|---|---|---|---|---|
+| kapten | Evans dari belakang memberi isyarat tepat di "turned", lalu muka juru mudi yang takut | bahu / kaca / raksasa; roda / muka / laut | diam → isyarat → kapal berputar | badan → muka | lampu anjungan |
+| induk (baru) | awak kapal induk pengawal menatap cakrawala penuh kapal; satu menurunkan teropong | punggung / kapal perusak kecil / barisan raksasa | melihat → sadar → satu kapal kecil di tengah | badan → muka → besar | kilat meriam jauh |
+| dekat | pengintai membaca jarak dari samping, menunjuk; lalu Evans dari belakang | teropong / muka / juru mudi | 8 → 6 mil | muka → badan | lampu anjungan |
+| hantu | laksamana lawan (tanpa nama, tanpa lambang) meneropong; kapal perusak di kabut jadi kapal induk besar; mukanya ragu | jendela / muka / perwira; bahu / jendela / siluet | yakin → salah lihat → ragu | muka → besar → muka | lampu anjungan |
+| tutup | topi pelaut mengapung, rakit, lalu raksasa menjauh | topi / rakit / raksasa | permukaan air → naik → diam 3–4 dtk | kecil → besar | langit sore |
+
+- Awan: bagian teduhnya abu kebiruan (`uTeduh`), hanya di episode ini; kit langit tidak diubah.
+- Lewat hitam tinggal tiga: ke `peta`, `rakit`, dan `tutup`. Sisanya potong langsung (`EP.sambung`).
+- `cek-gerak` di `hantu`: kapal perusak hilang dan kapal induk muncul itu memang salah lihatnya; teropong meloncat tepat di potongan bidikan.
