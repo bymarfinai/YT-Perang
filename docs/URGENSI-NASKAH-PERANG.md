@@ -36,18 +36,18 @@ Tiga hari itu cocok kalau dihitung **dari kena torpedo** (12 Agustus malam) samp
 | Leonard Funk | detik | senjata sudah menempel di perut |
 
 ## Naskah contoh: Bom di bawah Tirpitz (1943)
-211 kata, sekitar 77 detik (2,73 kata/dtk). Draf, belum disetujui.
+188 kata, sekitar 69 detik (2,73 kata/dtk). Draf, belum disetujui.
 
 | Bagian · detik | Jam di layar | Naskah | Di layar | Suara |
 |---|---|---|---|---|
-| P · 0–11 | 1 JAM | There's a bomb under this battleship, and it goes off in about an hour. You know that, because you put it there. And now you're standing on the deck. | Sepatu basah di geladak baja; kamera turun menembus lambung ke dua peledak di dasar fjord | detak pelan, air |
-| U · 11–20 | berjalan | The Germans just pulled you out of the water. They know you did something down there, but they don't know what. So do you tell them? | Lingkaran pelaut mengepung empat orang basah kuyup; satu melirik jam | sepatu di baja, detak |
-| L · 20–30 | mundur ke pagi tadi | It's September nineteen forty three, in Norway. This is the Tirpitz, Germany's biggest battleship, and as long as she can sail, no convoy up here is safe. | Kapal raksasa di fjord sempit, jaring di sekelilingnya | dentum rendah |
-| L · 30–43 | mundur ke pagi tadi | You came in a submarine that only fits four people. The periscope was flooded, so you were driving almost blind. They spotted you, they threw grenades at you, and you dropped your bombs right under her. | Kapal selam mini di bawah bayangan lambung, granat meledak di permukaan, dua peledak lepas | lambung bergesek, ledakan air |
-| L · 43–54 | menit terakhir | So yeah, you tell them. Something's going to explode, and it's going to be soon. The captain tries to move the ship. But a ship like this doesn't just move. | Wajah-wajah berubah, awak berlari, tali tambang menegang, kapal bergeser sangat pelan | sirene, rantai, detak makin cepat |
-| S · 54–62 | NOL | And then it goes off. The whole ship jumps. A gun turret that weighs two thousand tons comes right off its mount. | Hening satu detik; air naik di kedua sisi, geladak terangkat, menara bergeser | detak berhenti, ledakan terbesar |
-| S · 62–71 | 6 BULAN | She doesn't sink, but she's out of the fight for six months. All four of you make it. Nine other men on that mission don't. | Kapal miring tipis di fjord sunyi; empat siluet digiring; laut kosong | logam berderit, angin |
-| E · 71–77 | — | You came to blow up that ship. And you were standing on it when it blew. | Kembali ke sepatu basah yang sama di geladak, sekarang retak | air |
+| P · 0–10 | 1 JAM | There's a bomb under this battleship, and it goes off in about an hour. You know, because you put it there. And you're standing on the deck. | Sepatu basah di geladak baja; kamera turun menembus lambung ke dua peledak di dasar fjord | detak pelan, air |
+| U · 10–18 | berjalan | The Germans just caught you. They know you did something down there, but they don't know what. So do you tell them? | Lingkaran pelaut mengepung empat orang basah kuyup; satu melirik jam | sepatu di baja, detak |
+| L · 18–27 | mundur ke pagi tadi | It's nineteen forty three, in Norway. This is the Tirpitz, Germany's biggest battleship, and while she can sail, no convoy up here is safe. | Kapal raksasa di fjord sempit, jaring di sekelilingnya | dentum rendah |
+| L · 27–37 | mundur ke pagi tadi | You came in a submarine that only fits four people. The periscope was flooded, they were throwing grenades at you, and you still dropped your bombs right under her. | Kapal selam mini di bawah bayangan lambung, granat meledak di permukaan, dua peledak lepas | lambung bergesek, ledakan air |
+| L · 37–48 | menit terakhir | So yeah, you tell them. The captain tries to move the ship, but a ship like this doesn't just move. And you know how much time is left. | Wajah-wajah berubah, awak berlari, tali tambang menegang, kapal bergeser sangat pelan | sirene, rantai, detak makin cepat |
+| S · 48–54 | NOL | Then it goes off. A gun turret that weighs two thousand tons jumps right off its mount. | Hening satu detik; air naik di kedua sisi, geladak terangkat, menara bergeser | detak berhenti, ledakan terbesar |
+| S · 54–63 | 6 BULAN | She doesn't sink, but she's out of the fight for six months. All four of you make it. Nine other men on that mission don't. | Kapal miring tipis di fjord sunyi; empat siluet digiring; laut kosong | logam berderit, angin |
+| E · 63–69 | — | You came to blow up that ship. And you were standing on it when it blew. | Kembali ke sepatu basah yang sama di geladak, sekarang retak | air |
 
 **Ending (aturan §4d no. 14):** pertanyaan pembuka = mereka ikut meledak tidak, dan memberi tahu atau tidak. Jawabannya "you tell them" dan "all four of you make it". Kalimat terakhir membalik ke gambar pertama.
 
