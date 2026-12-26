@@ -5,7 +5,7 @@ from suara import *
 K = R + '/output/mf/052-robert-johnson/kata.js'; kt = kata(K); TOTAL = kt('flying', 3) + 4.2; C = Campur(TOTAL)
 A = dict(hook=0, jebak=kt('trapped') - .25, belakang=kt('enemy') - .3, cermin=kt('right') - .1, tak=kt('fight') - .5, harap=kt('so') - .1, kilas=kt('its') - .15, johnson=kt('pilots') - .3, kawal=kt('covering') - .15, enam=kt('when') - .15, macet=kt('his') - .15, celah=kt('opens') - .25,
   s1=kt('german') - .25, s2=kt('comes') - .2, s3=kt('again', 1) - .1, sejajar=kt('then') - .1, lambai=kt('looks') - .1, mundur=kt('drops') - .3, habis=kt('then', 1) - .1, kosong=kt('hes') - .1, salam=kt('so', 1) - .1, pergi=kt('rocks') - .15, tebing=kt('johnson', 1) - .3, empat=kt('four') - .15, hitung=kt('tried') - .3, cahaya=kt('gave') - .2, lagi=kt('five') - .15)
-hp, b1, b2, b3, b4, stop = kt('runs') + .02, kt('opens', 1) + .02, kt('does') - .1, kt('again', 1) - .02, kt('starts') - .05, kt('stops') + .04; SLa = kt('stops') + .5
+hp, b1, b2, b3, b4, stop = kt('runs') + .02, kt('opens', 1) + .02, kt('does') - .1, kt('again', 1) - .02, kt('starts') - .05, kt('stops') + .04; SLa = kt('stops') + .18
 batuk = lambda u: 1 - .07 * (np.sin(TAU * 1.3 * u * 2.4) > .72)                                             # mesin yang rusak: tersendat
 def sakit(a, z, v, b): C(a - .05, radial(z - a + .15, b, 50, rpm=batuk, kasar=.95), v, 0, .05); C(a, angin(z - a + .1, b + 5, .35), v * .7)
 def kabin(a, z, v, b): C(a - .05, saring(radial(z - a + .15, b, 50, rpm=batuk, kasar=.9), None, 640), v * 1.2, 0, .04); C(a, angin(z - a + .1, b + 5, 1.1), v * 1.1, .1); C(a, saring(der(z - a, b + 9), 1500, 5000, 1) * lambat(z - a, b + 1, 38, 0, 1) ** 5, .16, .3)
@@ -49,7 +49,7 @@ C(A['lambai'], angin(A['mundur'] - A['lambai'], 192, .9), .8); C(A['lambai'], sa
 sakit(A['mundur'], A['habis'], .8, 200); C(A['mundur'] - .1, lintas(201, 1.8, 10, 70, 96, .4), .8, .4, .1, 'lawan mundur'); tembak(b4, stop - .06, 202, 1.05); tertembak(b4 + .1, stop - .35, 206, 13, .85); C(b4 + .9, sobek(.4, 220), .5, -.3, .12); C(b4 + .5, kaca(221, .8), .4, .2, .1)
 C(A['habis'], radial(SLa - A['habis'] + .1, 222, 92, kasar=.9), .7, .1, .05)
 # 19 berhenti: klik kosong, lalu hening; mesin berat, detak jantung
-[C(stop + .02 + .10 * i, denting(223 + i, (1700, 3300), .014), .62 - .07 * i, .1, .1, 'klik kosong') for i in range(4)]; C.redam(stop + .5, .3, .5)
+[C(stop + .02 + .10 * i, denting(223 + i, (1700, 3300), .014), .62 - .07 * i, .1, .1, 'klik kosong') for i in range(4)]; C.redam(stop + .3, .3, .5)
 d = A['kosong'] - SLa + .02; C(SLa, tutup(saring(radial(d, 230, 40, rpm=lambda u: .45 + .55 * np.exp(-u * 9)), None, 240), .02, .10), .85); C(SLa, tutup(saring(der(d - .06, 231), 90, 520, 1) * lambat(d - .06, 232, 2, .4, 1), .3, .12), .14)
 [C(SLa + .25 + .62 * i, jantung(233), .66 + .05 * i, 0, .08, 'jantung') for i in range(4)]; [C(SLa + .5 + .55 * i, denting(234 + i, (2100 + 170 * i, 3900), .10), .10, p, .4, 'selongsong') for i, p in enumerate((-.3, .4, .1))]
 # 20 waktu kembali: lawan menderu lewat di atas kamera (bunyi terbesar)

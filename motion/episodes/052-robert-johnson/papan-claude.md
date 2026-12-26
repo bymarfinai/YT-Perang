@@ -31,7 +31,7 @@ Angka yang habis: peluru lawan (pita `HIS BULLETS`) berkurang sementara lubang d
 | 26 cahaya | cahaya menembus lubang sayap di sebelahnya | dari bawah sayap | 200+ HOLES | dentum rendah |
 | 27 lagi | pesawat baru lepas landas, kru menonton di dekat ekor berlubang | jauh, menetap | — | lepas landas |
 
-Gerak lambat: satu kali, dari setengah detik sesudah "stops" sampai "He's out of bullets". Jam dunia dilambatkan ke 0,17 (`JW`), kamera tetap di waktu asli, suara ikut menjauh, lintasan terbesar tepat saat waktu kembali.
+Gerak lambat: satu kali, dari 0,18 detik sesudah "stops" sampai "He's out of bullets". Jam dunia dilambatkan ke 0,17 (`JW`), kamera tetap di waktu asli, selongsong terakhir masih melayang di sekitar laras, suara ikut menjauh, lintasan terbesar tepat saat waktu kembali.
 Sepi yang disengaja: seluruh adegan udara, karena ceritanya dua pilot sendirian di langit. Adegan 2 dan 14b dari mata Johnson, jadi hanya tangannya yang terlihat; 4 hanya cermin; 7 dan 10 dari jauh.
 
 ## Fakta yang belum pasti
@@ -39,3 +39,8 @@ Sepi yang disengaja: seluruh adegan udara, karena ceritanya dua pilot sendirian 
 - Empat pilot lain yang tidak pulang: sumbernya lemah, perlu dicek lagi sebelum tayang.
 - "Six inches" menurut cerita Johnson sendiri; hitungan lubang berhenti di 200, jadi ditulis 200+.
 - Helm stok memakai kacamata terbang di dahi; seingatku Johnson hari itu tidak memakainya (belum dicek), jadi tidak dibuat menonjol.
+
+## Gerak orang (sesudah masukan user soal 043–046)
+- Tangan kedua pilot di tongkat dan tuas gas; tongkat, tuas, dan tangan memakai angka gerak yang sama. Penembak memegang gagang senapan dan ikut berputar bersamanya.
+- Klip `tripo:sit` hanya dipakai di detik 0–1,9, karena sesudahnya badan membungkuk dalam.
+- `cek-tembus`: tidak ada orang menembus benda. Sisanya temuan ringan "kaku": orang yang memang duduk atau memegang senapan.

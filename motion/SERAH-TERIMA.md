@@ -241,6 +241,7 @@ Versi pertama 041–048 (sesi lain) ditolak user: pesawat menembus kapal, pesawa
    - Klip tenang sekarang bolak-balik otomatis (`motion/kit/tentara.js`). Mau tetap berhenti di gambar terakhir: `{tahan: true}` di `tentara.json`. Menoleh pelan: `tengok: [kiri/kanan, bawah]` di `.pose()`.
    - **Orang di depan alat harus memegangnya.** Duduk: `{duduk: {maju, tangan, kerja}}`. Berdiri: `{pegang: {tangan: [samping, tinggi, depan], kerja}}`. `kerja` = `setir`, `putar`, `tulis`, atau `ketik`; `tanganLeft`/`tanganRight` untuk letak sendiri per tangan. Rodanya ikut berputar searah tangan.
    - Orang yang cuma berdiri dengan tangan menggantung dan menghadap kamera tidak dihitung sebagai "ramai". Beri kata kerja: menunjuk, mengoper, berlari, membidik, menulis.
+   - **`tripo:sit` hanya tegak di detik 0–1,9** (juga 6,9–9). Di antaranya badan membungkuk dalam (kepala turun sekitar 18 cm, maju 25 cm). Potongan 2,0–6,8 yang lama kelihatan benar cuma karena membeku di gambar terakhir; sejak klip tenang bolak-balik, orangnya tenggelam di kokpit. Pakai `["tripo:sit", 0, 1.9, …]`, geraknya dari `kerja`, `campur`, dan `tengok` (ketahuan di 052).
    - Dua orang dengan klip yang sama di satu layar: geser waktunya paling sedikit 0,7 detik dan bedakan kecepatannya.
    - Orang naik, turun, atau memanjat: jejaknya di luar badan kendaraan sepanjang gerak, periksa 6 gambar per detik.
    - Jangan dipakai untuk orang yang gugur, dan tanpa mengubah efek layar.
