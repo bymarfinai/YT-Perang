@@ -241,6 +241,7 @@ Pelajaran dari perbandingan GPT vs Claude di 026: `motion/PANDUAN-PAPAN-CERITA.m
   - `claude/eps-051-penjara-amiens` digabung 26 Des 2026: episode 051 (52,7 detik, ending gantung di adegan 14 atas permintaan user) dan dua pohon papan bersalju.
   - `claude/eps-045-st-nazaire` digabung 26 Des 2026: episode 045 (66,5 detik, berhenti di adegan 15 atas permintaan user).
   - `claude/eps-047-kv-raseiniai` digabung 26 Des 2026: episode 047 (70,6 detik, berhenti di adegan 22 atas permintaan user), `rangkak()` di `raih.js`, dan cek tangan bersilang di `cek-tembus.cjs`.
+  - `claude/optimistic-goodall-dkc4dl` digabung lagi 26 Des 2026 (kelima): resep Sejarah 3D Sinematik wajib dan diperiksa `cek-resep.py`, aturan "jangan revisi tanpa akhir", `STATUS-NILAI.md`, dan kerangka episode tanpa kotak hitam.
   - `chatgpt/eps026-pilot-paritas`.
 - Branch yang masih aktif dikerjakan sesudah tanggal itu: gabungkan `main` ke branch tersebut sebelum lanjut, supaya tidak tertinggal.
 - Pembagian kerja (24 Des 2026, permintaan user): karakter dan gerak **bola** dikerjakan di sesi sendiri, branch `claude/bola-karakter`, hanya di folder `bola/`. Branch `claude/gerak-mocap` khusus Opa Jenderal dan tentara.
