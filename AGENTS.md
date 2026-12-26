@@ -87,6 +87,7 @@ Kedua jalur memakai sumber yang sama:
 | Membuat atau merevisi aset | tidak ada skill | Ikuti `tools/forma/PANDUAN-ASET.md` |
 
 Kalau isi skill bertentangan dengan file ini, ikuti file ini.
+Sesi episode motion wajib **memanggil** skill motion-format dan membaca resep `sejarah-3d`-nya sebelum menulis rencana, bukan hanya memasangnya (ketemu 26 Des: panduan lama tidak menyuruhnya).
 
 Supaya semua sesi Claude memakai skill yang sama:
 - Skill dipasang di **akun Claude user** (unggahan pribadi, bukan di repo), jadi ikut ke setiap sesi baru di akun itu. Empat skill di atas sudah begitu; **motion-format** juga harus diunggah user ke akunnya sendiri (pribadi, tidak dibagikan ke orang lain atau organisasi, sesuai lisensinya).
