@@ -155,7 +155,10 @@ Versi pertama 041–048 (sesi lain) ditolak user: pesawat menembus kapal, pesawa
 4. **Benda bergerak lewat garis yang terus maju** sampai keluar layar. Jangan menjepit waktunya (`clamp`) selama masih terlihat.
 5. **Yang bergantung pada tangan tokoh** (selang, kabel, semprotan) dihitung sesudah `pose()`, dengan `A.root.updateMatrixWorld(true)`.
 6. **Benda yang dipotong lewat `discard`** perlu `customDepthMaterial` dengan potongan yang sama, kalau tidak bagian yang tidak terlihat tetap menjatuhkan bayangan. Untuk `InstancedMesh`, kalikan `instanceMatrix` dulu.
-7. **Kotak hitam yang melebar di layar = normal kosong (NaN)**. Isi normal kosong dengan (0, 1, 0).
+7. **Kotak hitam yang melebar di layar = titik rusak (NaN)** yang disebarkan pengabur cahaya. Di mesin kita sering tidak kelihatan, di kartu grafis penonton jadi hitam.
+   - Wajib `node motion/tools/cek-titik.cjs <EP>` sampai 0 temuan. Alat ini meniru kartu grafis paling ketat dan menyebut bahan sumbernya.
+   - Penyebab yang pernah terjadi: normal kosong (isi dengan (0, 1, 0)), dan `pow()` dari angka minus tipis di laut saat kamera melihat lurus ke bawah. Di shader, selalu `pow(max(x, 0.), …)`.
+   - `seri.js` punya pengaman yang menahan titik rusak supaya tidak melebar. Sumbernya tetap harus dibetulkan.
 8. **Suara:** pakai `motion/kit/suara.py` (butuh venv numpy + scipy di luar repo), contoh `motion/episodes/041-tanker-ohio/sfx.py`. Tiap bunyi menempel ke kejadian yang terlihat, benda yang lewat pakai `lewat()`. Sesudahnya tetap `sfx-heboh.sh` lalu `cek-campur.py`.
 9. **Laut, asap, api, semburan air:** `motion/kit/laut.js`, jangan membuat lagi dari nol. Pasang `/*@KIT langit*/` tepat sebelum `/*@KIT laut*/`, karena laut memantulkan awannya.
    - Langit lain: `panggang-langit.py langit <nama> …` (awan-<nama>.webp), pilih dengan baris `// langit: <nama>` di ep.src. Arah, kepekatan, dan terangnya per adegan lewat `AWANU.uAwan`.

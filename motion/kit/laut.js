@@ -37,14 +37,14 @@ const GLSL_OMBAK = `uniform float uAmp;uniform vec2 uGeser;
      vec3 r1=riak(P,64.,-.28,3.6),r2=riak(P,37.,.62,2.7),r3=riak(P,13.,-.75,1.7),r4=riak(P,4.3,.35,1.05);
      g+=(r1.xy*.80+r2.xy*.62+r3.xy*.62+r4.xy*.60)*am;if(D<70.){vec3 r5=riak(P,1.35,-.2,.55);g+=r5.xy*.62*am*(1.-D/70.);}float kasar=(.025+.15*(1.-exp(-D/240.)))*am;
      vec3 N=normalize(vec3(-g.x,1.,-g.y));float nv0=dot(N,V),ndv=.5*(nv0+sqrt(nv0*nv0+.06));   /* sisi ombak yang membelakangi kamera tertutup ombak di depannya, jangan jadi cermin penuh */
-     float fr=.02+.98*pow(1.-ndv,5.*exp(-2.69*kasar))/(1.+22.7*pow(kasar,1.5));vec3 R=reflect(-V,normalize(vec3(-g.x*.6,1.,-g.y*.6)));R.y=abs(R.y)+.01;R=normalize(R);
+     float fr=.02+.98*pow(max(1.-ndv,0.),5.*exp(-2.69*kasar))/(1.+22.7*pow(kasar,1.5));vec3 R=reflect(-V,normalize(vec3(-g.x*.6,1.,-g.y*.6)));R.y=abs(R.y)+.01;R=normalize(R);
      float hl=max(dot(N,uSun),0.),tb=pow(clamp(dot(V,-normalize(uSun+N*.45))*.5+.5,0.,1.),3.);
      vec3 badan=uDeep*(.45+.75*hl)+uCrest*(.09+.20*ndv*ndv)*(.4+.6*hl)+uCrest*tb*clamp(vH*.55+.30+length(g)*.7,0.,1.4)*.85;
      /* benda panjang tepat di bawah permukaan (torpedo): bayangan gelap yang dibiaskan riak, tidak bergantung kedalaman jaring laut */
      float sosok=0.;if(uSosok.w>0.){vec2 q=vW.xz-uSosok.xy+g*.55;float lx=clamp(q.x,-uSosok.z+.3,uSosok.z-.3),dd=length(q-vec2(lx,0.));sosok=uSosok.w*smoothstep(.40,.24,dd*(1.+.5*smoothstep(-uSosok.z*.5,-uSosok.z,q.x)));
        badan=mix(badan,mix(vec3(.085,.125,.14),vec3(.24,.24,.20),smoothstep(uSosok.z-1.1,uSosok.z-.9,q.x))*(.45+.75*smoothstep(.22,.0,abs(q.y+.08))),sosok*.88);}
      vec3 c=mix(badan,mix(berawan(R,6.2),uMid*.9,.6),fr*.82*(1.-.65*sosok));
-     vec3 Hh=normalize(uSun+V);float nh=max(dot(N,Hh),1e-3),al=.028+kasar*.9,a2=al*al,c2=nh*nh,ks=exp((c2-1.)/(c2*a2))/(3.1416*a2*c2*c2);c+=uSunC*min(ks*(.02+.98*pow(1.-max(dot(V,Hh),0.),5.))*.22,9.);
+     vec3 Hh=normalize(uSun+V);float nh=max(dot(N,Hh),1e-3),al=.028+kasar*.9,a2=al*al,c2=nh*nh,ks=exp((c2-1.)/(c2*a2))/(3.1416*a2*c2*c2);c+=uSunC*min(ks*(.02+.98*pow(max(1.-dot(V,Hh),0.),5.))*.22,9.);
      /* buih: seberapa tertutup (tp), lalu dipecah jadi serat oleh gambar buih */
      vec3 b1=texture2D(tBuih,P/11.+r1.xy*.05).rgb,b2=texture2D(tBuih,P.yx/3.7+uT*.004).rgb;float aw=texture2D(tBuih,P/90.).b,serat=max(b1.r*.95,b2.r*.80)*.8+b2.g*.35;
      float tp=smoothstep(.30,1.1,r1.z*.75+r2.z*.55+vH*.45*step(.01,uAmp)+(aw-.55)*1.3)*.75*am*uAmp;
