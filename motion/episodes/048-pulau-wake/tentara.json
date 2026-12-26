@@ -11,24 +11,6 @@
   "happy"
  ],
  "klip": {
-  "roda": [
-   "tripo:sit",
-   2.0,
-   6.8,
-   "tegang",
-   10,
-   {
-    "duduk": {
-     "lantai": 0.52,
-     "maju": 0.42,
-     "tangan": [
-      0.13,
-      0.22,
-      0.46
-     ]
-    }
-   }
-  ],
   "setir": [
    "tripo:sit",
    2.0,
@@ -51,7 +33,25 @@
    1.9,
    6.9,
    "takut",
-   8
+   8,
+   {
+    "duduk": {
+     "lantai": 0.05,
+     "maju": 0.42,
+     "buka": 0.13,
+     "dongak": 0.2,
+     "lutut": [
+      0.12,
+      1,
+      0.3
+     ],
+     "tangan": [
+      0.17,
+      0.6,
+      0.1
+     ]
+    }
+   }
   ],
   "diam": [
    "tripo:idle",
@@ -151,6 +151,62 @@
    0,
    0,
    "stern"
+  ],
+  "bidik": [
+   "tripo:sit",
+   2.0,
+   6.8,
+   "tegang",
+   10,
+   {
+    "duduk": {
+     "lantai": 0.455,
+     "maju": 0.44,
+     "tangan": [
+      0.05,
+      0.33,
+      0.38
+     ],
+     "geser": 0.12,
+     "kerja": "setir"
+    }
+   }
+  ],
+  "arah": [
+   "tripo:sit",
+   2.0,
+   6.8,
+   "tegang",
+   10,
+   {
+    "duduk": {
+     "lantai": 0.455,
+     "maju": 0.44,
+     "tangan": [
+      0.05,
+      0.33,
+      0.38
+     ],
+     "geser": -0.12,
+     "kerja": "setir"
+    }
+   }
+  ],
+  "intip": [
+   "tripo:idle",
+   0,
+   5,
+   "tegang",
+   8,
+   {
+    "pegang": {
+     "tangan": [
+      0.07,
+      1.4,
+      0.27
+     ]
+    }
+   }
   ]
  },
  "orang": {
@@ -171,7 +227,8 @@
     "kulit": "#e8b793"
    },
    "klip": [
-    "roda",
+    "bidik",
+    "arah",
     "toleh",
     "sorak",
     "meringkuk",
@@ -194,7 +251,8 @@
     "kulit": "#d79f78"
    },
    "klip": [
-    "roda",
+    "bidik",
+    "arah",
     "takut",
     "menang",
     "jalan",
@@ -297,7 +355,8 @@
    },
    "klip": [
     "diam",
-    "toleh"
+    "toleh",
+    "intip"
    ],
    "bawa": "teropong-dua"
   },
@@ -464,7 +523,8 @@
    "bawa": "teropong-dua",
    "klip": [
     "diam",
-    "toleh"
+    "toleh",
+    "intip"
    ]
   },
   "s1": {

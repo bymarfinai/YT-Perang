@@ -35,12 +35,12 @@ alas(30.37, 31.45, .25, 190); [C(30.42 + .50 * i, jantung(191), .66, 0, .06, 'ja
 # 10 dua mil: menahan
 alas(31.45, 34.20, .4, 200); bom(31.9, .85, .3, 201); bom(33.2, .8, -.4, 206); [C(33.55 + .30 * i, denting(211, (2500, 4100), .012), .10 + .03 * i, .1, .02, 'detik') for i in range(6)]; C(32.6, denting(212, (420, 930, 1700), .06), .26, -.1, .06, 'roda bidik')
 # 11 perintah
-alas(34.20, SLa := 35.75, .3, 220); bom(34.5, .75, .4, 221); C(34.35, corong(.7, 226), .22, -.5); C(kt('comes') + .02, saring(der(.25, 227), 500, 2600, 1) * np.hanning(N(.25)), .30, .2, .05, 'tangan diturunkan'); C(kt('comes') + .25, denting(228, (800, 1900, 3300), .04), .40, .1, .06, 'tali picu')
-# 12 gerak lambat: semua menjauh, lalu api keluar pelan
-C.redam(SLa - .05, .35, .4); d = 37.85 - SLa
-C(SLa, tutup(saring(der(d, 230), 60, 300, 1) * lambat(d, 231, 2, .4, 1), .25, .1), .22); C(SLa + .06, jantung(232), .8, 0, .1, 'jantung')
-C(36.12, tutup(saring(ledak(233, 1.6), None, 210), .03, .3), 1.25, -.1, .45, 'laras meletus pelan'); C(36.14, tutup(saring(der(1.6, 234), 70, 420, 1) * np.exp(-T(1.6) * 1.1), .10, .25), .55, -.2, .3, 'api')
-C(36.95, jantung(235), .8, 0, .1); C(36.35, saring(lintas(236, 1.4, 5, 40, 46, .5), None, 600), .45, -.4, .3, 'peluru merayap'); C(37.35, tutup(np.cumsum(der(.5, 237)) * 0 + saring(der(.5, 237), 300, 2400, 1) * np.linspace(0, 1, N(.5)) ** 3, .02, .01), .42, 0, .1, 'waktu kembali')
+alas(34.20, SLa := 35.50, .3, 220); bom(34.5, .75, .4, 221); C(34.35, corong(.7, 226), .22, -.5); C(kt('comes') + .02, saring(der(.25, 227), 500, 2600, 1) * np.hanning(N(.25)), .30, .2, .05, 'tangan diturunkan'); C(kt('comes') + .25, denting(228, (800, 1900, 3300), .04), .40, .1, .06, 'tali picu')
+# 12 tembakan pertama: meletus dengan kecepatan normal, lalu waktunya melambat dan semua menjauh
+C(35.50, ledak(233, 1.5), 1.35, -.1, .22, 'MERIAM pertama'); C(35.50, gedebuk(229, 40, .4), .9, -.1); C(35.53, sobek(.22, 228), .20, .1)
+C.redam(SLa + .22, .35, .4); d = 37.85 - SLa
+C(SLa + .12, tutup(saring(der(d - .12, 230), 60, 300, 1) * lambat(d - .12, 231, 2, .4, 1), .25, .1), .24); C(35.78, tutup(saring(der(1.9, 234), 70, 420, 1) * np.exp(-T(1.9) * 1.0), .10, .25), .55, -.2, .3, 'api')
+[C(t, jantung(232 + i), .8, 0, .1, 'jantung') for i, t in enumerate((36.05, 36.95))]; C(36.0, saring(lintas(236, 1.7, 5, 40, 46, .5), None, 600), .50, -.4, .3, 'peluru merayap'); C(37.35, tutup(saring(der(.5, 237), 300, 2400, 1) * np.linspace(0, 1, N(.5)) ** 3, .02, .01), .42, 0, .1, 'waktu kembali')
 # 13 semua meriam: dentuman terbesar
 for t, p, v, b in ((37.85, 0, 1.7, 240), (37.97, -.5, 1.15, 243), (38.12, .5, 1.1, 246), (38.38, -.3, .8, 249)): C(t, ledak(b, 1.8), v, p, .22, 'MERIAM'); C(t, gedebuk(b + 1, 40, .4), v * .7, p)
 C(37.88, sobek(.25, 252), .22); C(38.2, denting(253, (310, 740, 1300, 2200), .22), .30, .2, .1, 'selongsong')

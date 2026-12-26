@@ -42,3 +42,10 @@ Tanpa orang yang kelihatan (sengaja): telat, dekat (lensa teropong); peta; atol,
 - **Angka di antaranya (3.3 sampai 2.5) dan jarak yang naik lagi saat armada lari itu hitungan antara, bukan catatan sejarah.**
 - Kisaragi: naskah menyebut satu bom; sumber lain menyebut dua. Naskah tidak diubah.
 - Seragam khaki dan helm awak dari ingatan, belum dicocokkan ke foto.
+
+## Revisi 26 Des (sebelum dinilai user)
+Sebabnya: keluhan user di 043–046 (orang nembus, gerakan off, gerak lambat tidak terasa).
+- Pembidik dan pemutar sekarang duduk pas di kursinya, kedua tangan memutar roda, dan ikut dudukan meriam berputar.
+- Yang berlindung duduk di tanah sambil memegangi helm; dulu duduk di udara.
+- Gerak lambat: 35,50–37,85. Meriam meletus dulu dengan kecepatan normal, baru waktu melambat ke 17% (2,1 dtk benar-benar lambat). Yang kelihatan melayang: peluru, bunga api, pasir, dan daun jaring. Angka waktu di atas yang berbeda dari ini adalah versi lama.
+- `cek-tembus.cjs`: dari 25 temuan menjadi 5, semuanya ringan: paha pembidik menempel di kursinya (3), awak yang melompat bersorak (1), dua pengintai berteropong yang diamnya mirip (1).
