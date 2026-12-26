@@ -1,0 +1,3 @@
+nineteen forty two => 1942
+sixteen => 16
+ten => 10
