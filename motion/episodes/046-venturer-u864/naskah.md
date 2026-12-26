@@ -15,6 +15,4 @@ Versi urgensi yang dipilih user 26 Des 2026 (`docs/NASKAH-PERANG-042-048.md`).
 
 > Now the Germans hear them coming. They dodge the first one. They dodge the second. They dodge the third. And they run right into the fourth.
 
-> All seventy three men on board are lost. Launders and his crew make it home.
-
-> And it's still the only known time one submarine has sunk another with both of them underwater.
+> All seventy three men on board are lost.
