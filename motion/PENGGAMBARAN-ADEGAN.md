@@ -147,3 +147,15 @@ Patokannya 042 `tukik`, `putar`, `pulang` (kamera 1,7–2,5); luar ruang 052 han
 | empat | lapangan kosong | muka kru menatap langit, satu menghitung dengan jari, lalu menurunkan tangannya |
 | cahaya, lagi | dua punggung 5,7 dtk | sinar dari lubang jatuh ke muka montir; lalu tangan Johnson menepuk badan pesawat baru, lepas landas di atas kamera, pesawat berlubang tertinggal di depan bingkai |
 | orang | muka Johnson kelihatan kecil di beberapa bidikan; tangan di `celah` tampak belang | tokoh bernama pakai kacamata terbang dan masker atau dari belakang; periksa tangan dari dekat |
+
+## Kesalahan yang berulang di 043–052 (periksa sebelum lapor)
+Ditemukan sesi induk waktu melihat sendiri versi rombakannya, 26 Des 2026.
+1. **Peta, kertas, atau diagram lebih dari 3 dtk.** Pakai sebentar untuk letak, lalu pindah ke tempat aslinya dengan orang di dalamnya.
+2. **Penutup 5–10 dtk yang hampir diam** (kamera di bawah 0,05). Boleh tenang, tapi mulai dari sesuatu yang dekat dan bercerita, baru diam 3–4 dtk terakhir.
+3. **Muka tokoh lain memenuhi layar tepat waktu narator menyebut nama atau "he".** Terbaca sebagai tokoh bernama itu, padahal mukanya tidak boleh direka. Di kata itu: punggung, tangan, atau siluet; muka orang lain sebelum atau sesudahnya.
+4. **Adegan besar tanpa orang sama sekali** (kapal lawan kapal, pesawat lawan pesawat). Sisipkan 1–1,5 dtk orang yang merasakan akibatnya.
+5. **Tiap adegan mulai dari hitam**, terasa berkedip kalau bidikannya pendek. Pakai `EP.sambung`; hitam hanya untuk 2–3 pergantian waktu yang besar.
+6. **Tiang air dan asap putih tebal seperti kapas** menutup benda yang kena. Taruh di sisinya dan biarkan jatuh; yang dilihat penonton harus kerusakannya.
+7. **Kapal atau sirip putih menyala di malam hari atau di bawah air.** Turunkan cahaya dasarnya, terang hanya di bagian yang kena lampu.
+8. **Tegang tapi ruangannya terang rata dan bersih.** Cahaya, asap, air, dan kemiringan ruang harus ikut memburuk bersama ceritanya.
+9. **Ekspresi salah nada**: tersenyum sesudah korban disebut, atau menyeringai waktu seharusnya takut.
