@@ -40,12 +40,10 @@ const kapalJepang = (K, { mutsuki = false } = {}) => {
 const kapal = (nama, acuan) => ({ nama, kelompok: KEL, acuan, tahun: 1941, ukuran: [9.16, 102.5, 0], kelas: Kapal, draf: 2.9, halus: 32, lukis: LAUT });
 buat('perusak-kamikaze-41', kapal('Kapal perusak Hayate', 'Kelas Kamikaze (Hayate), Desember 1941'), K => kapalJepang(K));
 buat('perusak-mutsuki-41', kapal('Kapal perusak Kisaragi', 'Kelas Mutsuki (Kisaragi), Desember 1941'), K => kapalJepang(K, { mutsuki: true }));
-buat('perusak-mutsuki-41-hancur', kapal('Kisaragi kena bom', 'Kelas Mutsuki; letak ledakan di belakang anjungan (perkiraan)'), K => {
-  kapalJepang(K, { mutsuki: true }); const y = K.y(.33);
-  hancur(K, { kena: /^(lambung|lunas|garis_air|geladak|rumah_ketel|anjungan|pagar_tepi|sekoci)/, kecuali: /jendela|tingkap|pintu|gelang|topi/, pusat: [2.6, y, 5.6], r: 4.4, g: [1, 1.5, .8], arah: [.6, .1, 1], benih: 12, sobek: 18, warna: '#2a211b', pelat: '#50575a', hangus: 1.7 });
-  K.isi = K.isi.filter(q => !/^(tali|kawat|tiang(_|$)|sorot)/.test(q.nama || ''));
-  // tiang depan rebah ke kanan belakang
-  K.add('tiang_rebah', gab([pipa([[1.2, K.y(.31), 7.6], [3.8, K.y(.36), 8.4], [7.4, K.y(.44), 6.4]], .16), pipa([[4.4, K.y(.4) + 1.6, 8.1], [6.6, K.y(.4) - 2.4, 7.0]], .09)]), ABU_TUA); K.titik.api = [[2.4, 5.4, -y, 0]];
+buat('perusak-mutsuki-41-hancur', kapal('Kisaragi kena bom', 'Kelas Mutsuki; ledakan di buritan, tempat bom dalam (letak persis perkiraan)'), K => {
+  kapalJepang(K, { mutsuki: true }); const y = K.y(.9); K.isi = K.isi.filter(q => !/^(pelontar|tali|kawat)/.test(q.nama || ''));
+  hancur(K, { kena: /^(lambung|lunas|garis_air|geladak|rumah_belakang|pagar_tepi|rel)/, kecuali: /jendela|tingkap|pintu|gelang|topi/, pusat: [1.5, y, 4.5], r: 3.7, g: [1, 1.5, .8], arah: [.9, .1, .8], benih: 21, sobek: 9, warna: '#242220', pelat: '#50575a', hangus: 1.7 });
+  K.titik.api = [[1.2, 4.2, -y, 0]];
 });
 /* Hayate patah dua di antara cerobong: dua badan terpisah supaya bisa tenggelam sendiri-sendiri */
 const yP = (.42 - .5) * 102.5 + 4.6, gerigi = (benih, maju) => { const R = acak(benih); return loftZ(deret(-2.13, 24.7, 26).map(z => [z, [[-9.31, yP - 58], [8.87, yP - 58], ...deret(-9.31, 8.87, 15).reverse().map(x => [x, yP + maju + 1.5 * gunung(x / 2.3, z / 1.7, 3, benih) + (R() - .5) * 1.4])]])); };
