@@ -101,3 +101,5 @@ Yang masih kurang:
 ## Sudut baru dan tangan (26 Des 2026)
 
 Tabel di atas adalah riwayat; yang berlaku sekarang ada di `rencana.md` bagian "Putaran sudut dan tangan". `cek-tembus.cjs`: 0 temuan.
+
+`cek-gerak.cjs`: 27 temuan, semuanya disengaja. 1.9, 7.8, 22.3, 27.0, 45.0, 53.4, dan 70.1 = pindah gambar di dalam adegan; 0.55 = torpedo melesat lewat kamera di dalam tabung; 37.3 = kapal menyentuh dasar laut.
