@@ -8,3 +8,4 @@ buku-sandi-42 @1024
 bundel-buku-sandi-42 @512
 senter-42 @512
 meja-pemecah-sandi-42 @1024
+genggam-cangkir @512
