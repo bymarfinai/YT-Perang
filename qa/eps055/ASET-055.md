@@ -1,5 +1,5 @@
 # Aset 055: "Snuffy" Smith (26 Des 2026)
-Generator: `tools/forma/kit-benteng.mjs`. Lembar gambar: `lembar.jpg`. **Menunggu penilaian user.**
+Generator: `tools/forma/kit-benteng.mjs`. Lembar gambar: `lembar.jpg`. **Disetujui user 26 Des 2026.** Pratinjau adegannya tetap harus disetujui dulu.
 
 | Baris naskah | Kunci | Bagian bergerak dan yang bisa disembunyikan |
 |---|---|---|
