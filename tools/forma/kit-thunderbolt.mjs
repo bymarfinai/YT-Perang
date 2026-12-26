@@ -9,7 +9,7 @@ const buat = pabrikCerita(ASET, DATA), KEL = '052 Thunderbolt', ZAITUN = CAT('#5
 
 /* ================= 1. KOKPIT ================= */
 // r_kanopi geser ke belakang (pz −): 0 = tertutup, −0,15 = macet 6 inci. r_minyak, r_retak, r_lubang bisa disembunyikan (kokpit sebelum kena).
-buat('kokpit-pemburu-gemuk-43', { nama: 'Kokpit pemburu gemuk', kelompok: KEL, acuan: 'Kokpit P-47C punggung pisau (letak jam perkiraan)', tahun: 1943, halus: 32, buka: ['luar'], lukis: { keluarga: 'udara', px: 2048, lepas: 'kanopi|minyak|retak|tongkat|pedal' } }, K => {
+buat('kokpit-pemburu-gemuk-43', { nama: 'Kokpit pemburu gemuk', kelompok: KEL, acuan: 'Kokpit P-47C punggung pisau (letak jam perkiraan)', tahun: 1943, halus: 32, buka: ['luar'], lukis: { keluarga: 'udara', px: 2048, lepas: 'kanopi|minyak|retak|tongkat|pedal', bagian: { minyak: { pola: 'polos' } } } }, K => {
   const zs = 1.0, st = [[-.95, .5, .82, zs, .75], [-.5, .5, .86, zs, .75], [.1, .5, .88, zs, .75], [.62, .48, .86, zs, .75], [.95, .46, .84, zs, .78]];
   kabin(K, { st, dalam: HIJAU, luar: ZAITUN, gading: [-.7, -.3, .1, .5, .85] }); K.add('lantai', gab([-1, 1].map(s => kotak(.18, 1.1, .02, s * .13, -.2, .14, .004)).concat([kotak(.6, .5, .015, 0, .35, .13, .004)])), ALU);
   K.add('ambang', gab([-1, 1].map(s => pipaH([[s * .5, -.95, zs], [s * .5, .1, zs], [s * .47, .95, zs]], .02, 8))), HIJAU_TUA);
