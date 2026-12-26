@@ -82,3 +82,4 @@ Sepi yang disengaja: seluruh adegan udara, karena ceritanya dua pilot sendirian 
 - Nilai juri: 8,1 (kartu lama) → 8,7 (kartu baru, juri sesi induk) → putaran 1: 8,9 (sudut berani 48%) → putaran 2: **8,8** (total 9,3, cerita 8,8, sudut berani 57%). Belum 9. Sesudah putaran 2, adegan 21 (kaca pucat dilepas) dan 22 (kamera mendekat) diperbaiki lagi dan **belum dinilai ulang**, karena jatahnya dua putaran.
 - Yang menahan nilai menurut juri: 27 dan 8 (keadaan tidak berubah), 7 (formasi kecil), 6 dan 13 (gambar serangan mirip), 2 (mengulang 1). Sebagian adegan pilihan user.
 - `cek-tembus`: NEMBUS 0, tangan TEMBUS 0. Sisa: telapak kaki 10 cm di atas lantai di `celah`, dan empat orang duduk yang gerakannya kecil.
+- User (26 Des): "udh cukup". Revisi tambahan untuk 7, 11, 21, 22, dan 27 dihentikan di tengah jalan dan tidak dipakai; versi yang berlaku tetap yang dinilai 8,8 ditambah perbaikan 21 dan 22 sesudahnya.
