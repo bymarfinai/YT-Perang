@@ -88,9 +88,10 @@ Dulu kaca kendaraan ini gelap dan badannya pejal. Sekarang jendelanya bening dan
   - Pakai `ruangKaca(K, {...})` di akhir resep aset: badan pejal dilubangi, kaca jadi bening, bingkai ditambahkan. Lalu `isiSopir`, `mejaKendali`, `lemariAlat`, atau `bangkuDuaSisi`.
   - Resep bongkarnya disusun ulang; rak, meja, dan kursi yang akan dobel dibuang (daftar `SUDAH` di `isi/buat.mjs`).
   - `rudal-antiudara-empat-roda-perahu-68` dan `rudal-antiudara-rantai-rendah-bola-kamera-13`: atapnya terlalu rendah untuk tentara duduk tegak, jadi ada jok tapi titik duduknya sengaja tidak didaftarkan.
+  - `rudal-antiudara-rantai-rel-udara-69`: kubah kaca penembaknya bening, dan kursinya masuk ke dalam lambung.
   - `rudal-scud-65`: kotak sampingnya hanya setinggi 1 m di dalam, jadi diisi lemari alat, bukan awak.
   - Mesin `rudal-antiudara-roda-empat-71`, `-enam-roda-piring-besar-90`, dan `-enam-roda-baja-05` di adegan bongkar dipindah dari hidung ke belakang, karena hidungnya sekarang ruang sopir. Kisi mesin di atap dua yang terakhir tetap di tempat lama.
-  - Hasil cek: kedip bertekstur paling tinggi 0,10%, `cek-isi` 30/30, `cek-awak` 0 kepala menembus, tekstur melar 30/30 lulus.
+  - Hasil cek: kedip bertekstur paling tinggi 0,12%, `cek-isi` 31/31, `cek-awak` 0 kepala menembus, tekstur melar 31/31 lulus.
   - Ukuran dan letak isinya perkiraan, dan sisi setir ditebak.
 - **Tetap gelap di kelompok ini, disengaja**: lensa dan kubah optik, layar di dalam kabin, celah periskop, kaca kecil di pintu `radar-kereta-kotak-43`.
 - **Temuan, belum diubah**: banyak truk lama bersetir kiri di modelnya ternyata setirnya di sisi kanan kendaraan (x negatif). Cocokkan ke foto sebelum dipakai sebagai fokus.

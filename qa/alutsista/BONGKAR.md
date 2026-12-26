@@ -80,7 +80,7 @@ Dua kit ini berisi 505 aset. 154 di antaranya tidak punya ruang dan dilewati per
 
 **26 Des 2026:** resep 61 kendaraan yang kini berkaca bening dan berkabin disusun ulang; jok dan setirnya sudah ada di asetnya, jadi tidak ditambahkan lagi (daftar di `TEKSTUR-GELOMBANG-2.md`).
 
-**26 Des 2026 (2):** resep 30 kendaraan rudal, radar, dan meriam gerak yang kini berkaca bening ikut disusun ulang; isi yang sudah ada di kabinnya tidak ditaruh dua kali.
+**26 Des 2026 (2):** resep 31 kendaraan rudal, radar, dan meriam gerak yang kini berkaca bening ikut disusun ulang; isi yang sudah ada di kabinnya tidak ditaruh dua kali.
 
 Anggota diambil otomatis menurut kelompok. Yang disetel tangan 50 aset, di `RODA` (`isi/daftar-roda.mjs`), kebanyakan hanya satu pilihan (letak mesin, bagian mana yang jadi badan, memakai fungsi mana). Jenis mesin meriam gerak tertentu disebut di tabel di berkas yang sama.
 

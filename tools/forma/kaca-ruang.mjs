@@ -55,7 +55,7 @@ export function lemariAlat(K, n, titik, z, { w = .55, d = .4, h = 1.3 } = {}) {
 }
 /** bangku kanvas memanjang di dua sisi, orang menghadap ke tengah */
 export const bangkuDuaSisi = (K, n, { x, y0, y1, z, lantai, w = .34 }) => DUA.forEach(([s, sd]) => { K.add(`${n}_bangku_${sd}`, `${kotak(w, y1 - y0, .05, s * x, (y0 + y1) / 2, z - .025, .01)} | add(${kotak(.03, y1 - y0, .34, s * (x + w / 2 - .015), (y0 + y1) / 2, z + .3, .008)})`, KANVAS_TUA); K.ulang(`${n}_bangku_kaki_${sd}`, kotak(w * .8, .04, z - .05 - lantai), [y0 + .15, y1 - .15].map(y => [s * x, y, (z - .05 + lantai) / 2]), HITAM); });
-export { silinder };
+export { silinder, BENING };
 /** rongga badan lapis baja bermuka miring (ranrod/ranpur): y0 ujung depan, hidung panjang muka miring, zd lantai badan, z1 atap, zh tinggi ujung depan, x0..x1 */
 export function potongBaja(y0, hidung, zd, z1, zh, xa, xb, ekor = 1.55) { const kz = y => zh + (z1 - zh) * (y - y0) / hidung - .09, a = y0 + hidung * .42, y1 = y0 + hidung; return prismaX([[a, zd + .06], [a, kz(a)], [y1 + .03, z1 - .06], [y1 + ekor, z1 - .06], [y1 + ekor, zd + .06]], xa, xb); }
 export const ruangBaja = (y0, hidung, zd, z1, zh, x) => [potongBaja(y0, hidung, zd, z1, zh + .04, -x, x)];
