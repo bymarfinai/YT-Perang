@@ -15,5 +15,7 @@ Pratinjau: artefak privat di akun user. **Versi 6** (sudut kamera berani dan tan
 | Suara (`cek-campur`) | narator median 12,7 dB di atas efek; 10 dari 191 kata di bawah 0 dB, paling parah "it." (16,0 dtk); tidak pecah |
 | Halaman (`cek-pub`) | lulus, tanpa galat, jeda 3,7 detik sesudah kata terakhir |
 
+**Versi 7 (60 detik, atas permintaan user), menggantikan versi 6 di pratinjau:** 59,9 detik, 19 adegan; `cek-titik` 0 dari 75; `cek-pub` lulus; `cek-tembus` 7 ringan, NEMBUS 0; `cek-gerak` hanya yang disengaja; narator median 14,2 dB di atas efek, 13 dari 165 kata di bawah 0 dB. Tidak dinilai ulang juri.
+
 Belum dicek: kelancaran di perangkat user. Suara narator gratis belum didengar user.
 Bikin ulang suara: `PLAFON=.90 motion/tools/suara.sh 043-uss-johnston`.

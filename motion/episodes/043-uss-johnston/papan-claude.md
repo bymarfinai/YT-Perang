@@ -88,3 +88,10 @@ Sekarang 22 adegan: `peta` dipotong jadi 2,5 detik, sisanya jadi adegan baru `in
 - `cek-tembus`: NEMBUS 0. Sisa: kaki pelari di kapal pendarat (6) melayang 13–14 cm dan meluncur 0,5–1,0 m/dtk di pintu miring, satu di rakit 8 cm.
 - `cek-gerak`: kapal muncul dari kabut (8), ganti model rusak saat ledakan (15), kapal kecil berubah jadi kapal besar di dalam teropong (19), semuanya disengaja.
 - Adegan terlemah menurut juri: 22 (kapal menjauh dan mengecil), 8 (kapal kecil-kecil), 3.
+
+## Versi 7 (26 Des 2026): 75 → 60 detik, atas permintaan user
+
+- Naskah dipotong 191 → 165 kata: "Everybody else is trying to get away.", "The big American fleet got lured away, so", "and nothing's hit him yet", "he's lost fingers on one hand". Kalimat lain tidak diubah.
+- Adegan `kabur` (3), `peta` (7), dan `luka` (17) hilang, jadi 19 adegan. Nomor di `rencana.md` masih nomor versi 6; versi 75 detik ada di commit 0d0a280b.
+- Narator dibuat ulang dengan Kokoro yang sama: `vo-gratis.py 043-uss-johnston --laju 1.16 --jeda .28 (delapan kali) --lambat 'all ten torpedoes,=2.2'`, lalu `sejajar-vo.py`.
+- Nilai 9,5 milik versi 6; versi 7 tidak dinilai ulang.

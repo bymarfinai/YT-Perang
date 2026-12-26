@@ -54,6 +54,8 @@ Sumber: https://en.wikipedia.org/wiki/Old_666 · https://www.historynet.com/suic
 ## 043 · USS Johnston
 *Samar, 25 Oktober 1944 · kapal perang · `episodes/043-uss-johnston/` · 191 kata, sekitar 70 detik*
 
+**Dipotong 26 Des 2026 atas permintaan user:** naskah yang dipakai ada di `episodes/043-uss-johnston/narasi.txt` (165 kata, 60 detik). Tabel di bawah versi awalnya.
+
 **Jamnya:** jarak. Lawan sudah bisa menembak dari 19 mil; torpedo baru dilepas di sekitar 6 mil.
 
 | # | Bagian · detik | Naskah | Jam di layar | Gambar | Suara |

@@ -97,7 +97,7 @@ const PTL = (() => { const c = document.createElement('canvas'); c.width = c.hei
   return {L, gambar(k) { const g = x.createLinearGradient(0, 0, 0, 512); g.addColorStop(0, '#5d6b75'); g.addColorStop(.52, '#c9cdc6'); g.addColorStop(.53, '#4e6a72'); g.addColorStop(1, '#142832'); x.fillStyle = g; x.fillRect(0, 0, 512, 512); x.save(); x.translate(256, 272); x.scale(k, k); x.fillStyle = '#20262a'; x.beginPath(); [[-120, 0], [-128, -16], [-70, -13], [-66, -24], [-44, -24], [-42, -14], [-34, -14], [-32, -30], [-24, -30], [-22, -62], [-18, -62], [-16, -78], [-6, -78], [-4, -62], [2, -58], [4, -30], [14, -30], [18, -52], [32, -50], [34, -26], [44, -26], [46, -40], [48, -26], [56, -14], [62, -14], [64, -24], [84, -24], [86, -13], [124, -15], [118, 0]].forEach((p, i) => i ? x.lineTo(...p) : x.moveTo(...p)); x.fill(); x.fillStyle = 'rgba(32,38,42,.35)'; x.fillRect(-116, 0, 232, 9); x.restore(); const r = x.createRadialGradient(256, 256, 120, 256, 256, 256); r.addColorStop(0, 'rgba(0,0,0,0)'); r.addColorStop(1, 'rgba(4,10,16,.85)'); x.fillStyle = r; x.fillRect(0, 0, 512, 512); x.fillStyle = 'rgba(255,255,255,.16)'; x.beginPath(); x.ellipse(170, 120, 90, 34, -.6, 0, 7); x.fill(); T.needsUpdate = true; }}; })();
 /* ============ [9] WAKTU KEJADIAN (jam dunia) ============ */
 const tKena = [.02, .66, .98].map(a => JW(kt('=find') + a)), tMati = kt('=out') - .16;
-const T0 = kt('=fires') - .02, LCR = [T0, T0 + .20, T0 + .40, T0 + .60, T0 + .80, wB - 1.66, wB - 1.40, wB - 1.12, wB - .78, wB - .40], tLuncur = i => LCR[i], tTopi = wB - .74;   // delapan lepas cepat; waktu melambat saat yang pertama dari tabung belakang masuk air, dua masih di udara, dan yang terakhir baru meloncat keluar
+const T0 = kt('=fires') - .02, LCR = [T0, T0 + .16, T0 + .32, T0 + .48, T0 + .64, wB - 1.66, wB - 1.40, wB - 1.12, wB - .78, wB - .40], tLuncur = i => LCR[i], tTopi = wB - .74;   // delapan lepas cepat; waktu melambat saat yang pertama dari tabung belakang masuk air, dua masih di udara, dan yang terakhir baru meloncat keluar
 const tTiba = 1.22, posTorpedo = (i, w) => { const m = TBG[i < 5 ? 0 : 1].position, k = i % 5, u = w - tLuncur(i), z = m.z + (k - 2) * .72, x = u < 0 ? .1 : .1 + 9 * u + 2.4 * u * u, uj = Math.max(0, u - .30), y = YT + 1.42 - 3.8 - (u < 0 ? 0 : 5.0 * uj * uj); return {x, y, z, u, miring: Math.min(.62, .62 * uj)}; };
 /* kapal tambahan: tiang musuh di cakrawala (induk) dan kapal kecil di kabut (hantu) */
 const TBH = ['kapal-tempur-pagoda-36', 'penjelajah-cerobong-gabung-condong-39', 'kapal-tempur-pagoda-dua-cerobong-40', 'penjelajah-cerobong-gabung-condong-39', 'kapal-perusak-42', 'kapal-perusak-42', 'kapal-perusak-42'].map(k => FA(k)); TBH.forEach((g, i) => { DRAF.set(g, [9.6, 6.9, 9.6, 6.9, 4.2, 4.2, 4.2][i]); LAIN.push(g); });
@@ -136,7 +136,6 @@ const RUSAK = new Set(['gelap', 'luka', 'lagi', 'rakit']), GELADAK = new Set(['m
 const BOM = [];
 const bom = (n, L) => L.forEach(([a, x, z, s]) => BOM.push([a, x, z, s, n]));
 bom('hook', [[1.5, -9, 104, 2.6], [2.5, 12, 96, 2.6], [kt('=already') - .05, 10.5, -30, 3.4], [kt('=reach') + .6, -12, -22, 3.6]]);
-bom('kabur', [[tl('kabur') + .1, 4, -330, 4.4], [tl('kabur') + .75, 88, -230, 4.4], [tl('kabur') + 1.35, 0, -200, 4.6]]);
 bom('kapten', [[tl('kapten') + 1.75, -12, 92, 2.8]]);
 bom('balik', [[tl('balik') + .1, -190, -330, 3.6], [tl('balik') + .8, -120, -420, 3.8], [tl('balik') + 1.6, -150, -300, 3.6]]);
 bom('maju', [[tl('maju') - .5, -16, 26, 2.8], [tl('maju') + .35, -12, 46, 2.6], [tl('maju') + .95, -20, 6, 3.4], [tl('maju') + 1.5, -11.5, 40, 3.0], [tl('maju') + 2.1, -15, 24, 3.0]]);
@@ -313,11 +312,9 @@ const BIDIKAN = [
     [1.45, [1.4, [-.1, 14.9, 19.0], [.5, 12.6, 40], 48], [3.4, [.05, 14.6, 20.2], [.9, 12.7, 40], 45]],
     [3.4, [3.4, [.15, 14.55, 27.9], [.1, 13.15, 24.4], 46], [-1, [.1, 14.4, 27.4], [.1, 13.2, 24.4], 43]]),
   ...CUT('tabung', [0, t => ({p: TBL(t, .36, 3.0 - .2 * SIAP(t), .1), s: TBL(t, .12, 1.55, 5.2), fov: 60})], [1.45, [1.45, [-34, 44, -12], [20, 4, 1], 50], [1.9, [-60, 74, -12], [34, 4, 1], 50], [2.8, [-190, 178, -20], [150, 0, 2], 50], [3.4, [-222, 196, -20], [205, 0, 2], 50], [-1, [-230, 200, -20], [212, 0, 2], 50]]),
-  [tl('kabur'), t => { const z = 17 * (t - tl('kabur')); return {p: [3.5, 25.5, z - 38], s: [1, 15.5, z - 110], fov: 54}; }],
   ...CUT('kapten', [0, [0, [-.56, 13.86, 23.98], [-.38, 13.02, 25.6], 72], [-1, [-.56, 13.86, 23.98], [-.34, 13.08, 25.6], 70]]),
   RR('balik', [0, [8.6, 1.6, 4], [8.5, 2.6, 60], 60], [-1, [8.4, 1.4, 8], [7.6, 2.8, 60], 58]),
   RR('samar', [0, [.05, 3.0, 5.35], [0, 2.45, 0], 66], [1.2, [.05, 3.0, 5.35], [0, 2.4, 0], 66], [-1, [.02, 2.95, 4.9], [0, 2.1, -4], 62]),
-  [tl('peta'), geser(tl('peta'), kt('=handful') - .2, [-.05, 1.05, .52], [-.06, .92, .46], [-.05, 0, .07], [-.07, 0, .09], 42)],
   RR('induk', [0, [2, 50, -92], [2, 21, 60], 35], [2.4, [2, 56, -98], [3, 27, 60], 32], [-1, [2, 58, -100], [4, 29, 60], 30]),
   RR('maju', [0, [.62, 7.95, 38.9], [.05, 6.6, 58], 56], [-1, [.55, 7.85, 39.4], [.05, 6.7, 58], 54]),
   [tl('hujan'), t => { const w = JW(t), q = w - TW('hujan'), z = 34 * q; return {p: [0, 285, z - 205], s: [0, 0, z + 2], fov: 42}; }],
@@ -330,11 +327,10 @@ const BIDIKAN = [
   ...CUT('kena', [0, [0, [5.0, 5.6, -7.5], [4.2, 5.7, 10], 52], [1.3, [4.9, 5.4, -8.5], [4.2, 5.6, 10], 54]],
     [1.3, [1.3, [44, 9, 37], [0, 9, 2], 48], [-1, [42, 8.5, 34], [0, 9, 0], 48]]),
   RR('gelap', [0, [.15, 13.52, 24.10], [.15, 13.47, 25.5], 50], [-1, [.15, 13.50, 24.25], [.15, 13.45, 25.5], 50]),
-  RR('luka', [0, [5.02, 5.86, -5.72], [4.90, 5.47, -6.40], 54], [1.5, [5.0, 5.82, -5.78], [4.89, 5.47, -6.42], 50], [-1, [5.0, 5.80, -5.76], [4.89, 5.53, -6.50], 54]),
   [tl('lagi'), t => { const w = JW(t), L = LTS.lagi, e = TW('lagi') + 2.64, p = L(e), a = arah(L, e), c = Math.cos(a), k = Math.sin(a), f = 84 - 4 * (t - tl('lagi')), P = [p[0] + 8.5 * c + f * k, 5.2, p[1] - 8.5 * k + f * c], q = L(w), b = arah(L, w); return {p: P, s: [q[0] + Math.sin(b) * 40, 11, q[1] + Math.cos(b) * 40], fov: 44}; }],
-  ...CUT('hantu', [0, [0, [.62, -2.22, 2.05], [.0, -2.26, .1], 40], [1.75, [.45, -2.22, 1.75], [.0, -2.26, .1], 38]],
-    [1.75, [1.75, [.5, 11, 6], [1, 11.6, 100], 37], [4.3, [.5, 11, 6], [0, 13.6, 100], 36]],
-    [4.28, [4.28, [.42, -2.22, 1.75], [.0, -2.40, .12], 36], [-1, [.34, -2.22, 1.55], [.0, -2.38, .12], 35]]),
+  ...(H1 => CUT('hantu', [0, [0, [.62, -2.22, 2.05], [.0, -2.26, .1], 40], [1.6, [.45, -2.22, 1.75], [.0, -2.26, .1], 38]],
+    [1.6, [1.6, [.5, 11, 6], [1, 11.6, 100], 37], [H1, [.5, 11, 6], [0, 13.6, 100], 36]],
+    [H1, [H1, [.42, -2.22, 1.75], [.0, -2.40, .12], 36], [-1, [.34, -2.22, 1.55], [.0, -2.38, .12], 35]]))(kt('=american') + .28 - tl('hantu')),
   RR('mundur', [0, [2.0, 12.8, 96], [.2, 11.4, 80], 46], [.5, [2.0, 12.9, 96], [.2, 11.8, 80], 46], [-1, [2.4, 15.5, 97], [-2, 12.5, 70], 50]),
   ...CUT('rakit', [0, [0, [-1.0, 3.0, 6.6], [1.2, 1.7, -10], 46], [2.6, [-1.5, 2.7, 5.6], [2.4, 1.5, -10], 44]],
     [2.6, [2.6, [3.2, 1.75, -1.3], [-.2, .95, .1], 42], [-1, [2.5, 1.6, -1.0], [-.25, .98, .1], 40]]),
@@ -361,13 +357,13 @@ function mejaAdegan(t, nama) { const Q = PTA.userData.parts || {}, a = tl('peta'
 /* ============ [14] ANGKA ============ */
 function hud(t) { document.getElementById('lensa').style.opacity = NM(t) === 'hantu' && BAG('hantu', t) === 1 ? 1 : 0; const Z = (a, b) => Math.min(clamp((t - a) / .12), clamp((b - t) / .2)), n = NM(t), mil = v => Math.round(v) + '<small>MILES</small>'; let h = '', a = 0, s = 1;
   if (t < tl('tabung')) { const q = kt('=19') || kt('=nineteen'); h = mil(19); a = Z(q - .05, tl('tabung')); s = 1 + .5 * Math.exp(-Math.max(0, t - q) * 8); }
-  else if (n === 'tabung') { const q = kt('=six') - .1; h = mil(6); a = Z(q, tl('kabur')); s = 1 + .5 * Math.exp(-Math.max(0, t - q) * 8); }
+  else if (n === 'tabung') { const q = kt('=six') - .1; h = mil(6); a = Z(q, tl('kapten')); s = 1 + .5 * Math.exp(-Math.max(0, t - q) * 8); }
   else if (n === 'kapten' || n === 'balik') { h = mil(hitung(t, [[tl('kapten'), 19], [tl('balik') + .6, 19], [tl('balik') + 1.9, 18]])); a = Z(tl('kapten') + .1, tl('samar')); }
-  else if (t >= tl('maju') && t < tl('torpedo')) { { let v = 16; [[kt('=fifteen') - .1, 15], [kt('=twelve') - .55, 14], [kt('=twelve') - .3, 13], [kt('=twelve') - .05, 12], [kt('=nothings'), 11], [kt('=yet') - .2, 10], [kt('=nine') - .05, 9], [kt('=nine') + .7, 8], [kt('=then') + .1, 7], [kt('=enough') - .1, 6]].forEach(([q, x]) => { if (t >= q) v = x; }); h = mil(v); } a = Z(tl('maju') + .05, tl('torpedo')); s = 1 + .3 * [kt('=fifteen'), kt('=twelve'), kt('=nine'), kt('=enough')].reduce((m, q) => m + (t >= q ? Math.exp(-(t - q) * 7) : 0), 0); }
+  else if (t >= tl('maju') && t < tl('torpedo')) { { let v = 16; [[kt('=fifteen') - .1, 15], [kt('=twelve') - .55, 14], [kt('=twelve') - .3, 13], [kt('=twelve') - .05, 12], [kt('=landing', 1) + .1, 11], [kt('=around', 1) + .1, 10], [kt('=nine') - .05, 9], [kt('=nine') + .7, 8], [kt('=then') + .1, 7], [kt('=enough') - .1, 6]].forEach(([q, x]) => { if (t >= q) v = x; }); h = mil(v); } a = Z(tl('maju') + .05, tl('torpedo')); s = 1 + .3 * [kt('=fifteen'), kt('=twelve'), kt('=nine'), kt('=enough')].reduce((m, q) => m + (t >= q ? Math.exp(-(t - q) * 7) : 0), 0); }
   else if (n === 'torpedo' || n === 'habis') { const w = JW(t); let k = 10; for (let i = 0; i < 10; i++) if (w >= tLuncur(i)) k--; h = k + '<small>TORPEDOES</small>'; a = n === 'torpedo' ? Z(tl('torpedo'), tl('pecah')) : Z(tl('habis'), tl('kena')); s = n === 'habis' ? 1 + .4 * Math.exp(-Math.max(0, t - kt('=none')) * 7) * (t >= kt('=none')) : 1 + .16 * LCR.reduce((m, q) => m + (w >= q ? Math.exp(-(w - q) * 14) : 0), 0); }
   HUD.tampil(h, a, s); }
 
-EP = {meja: new Set(['peta']), sambung: new Set(ADEGAN.map(a => a[1]).filter(n => !['peta', 'rakit'].includes(n))), pal: n => n === 'mundur' ? 'emas' : n === 'samar' || n === 'induk' ? 'pantai' : ['kabur', 'balik', 'hujan'].includes(n) ? 'udara' : ['torpedo', 'pecah', 'habis', 'kena', 'gelap', 'luka', 'lagi'].includes(n) ? 'laga' : n === 'hantu' ? (BAG('hantu', T_NOW) === 1 ? 'emas' : 'kabut') : n === 'tutup' ? 'akhir' : n === 'rakit' ? 'sepi' : 'kelabu',
+EP = {meja: new Set([]), sambung: new Set(ADEGAN.map(a => a[1]).filter(n => !['peta', 'rakit'].includes(n))), pal: n => n === 'mundur' ? 'emas' : n === 'samar' || n === 'induk' ? 'pantai' : ['kabur', 'balik', 'hujan'].includes(n) ? 'udara' : ['torpedo', 'pecah', 'habis', 'kena', 'gelap', 'luka', 'lagi'].includes(n) ? 'laga' : n === 'hantu' ? (BAG('hantu', T_NOW) === 1 ? 'emas' : 'kabut') : n === 'tutup' ? 'akhir' : n === 'rakit' ? 'sepi' : 'kelabu',
   dekat: n => n === 'samar' ? [.3, 20000] : (UDARA.has(n) && !['tabung', 'balik'].includes(n)) || n === 'pecah' ? [2, 20000] : n === 'tabung' || n === 'balik' ? [.5, 20000] : n === 'luka' ? [.05, 20000] : GELADAK.has(n) || n === 'induk' || n === 'hantu' ? [.15, 20000] : [.3, 20000],
   bayang: (BK, n) => ({hook: BK.p[2] > 500 ? [BK.s[0], 14, BK.s[2], 130, 500] : [0, 12, 30, 24, 90], kapten: [0, 13, 24, 9, 60], gelap: [0, 13, 24, 9, 60], dekat: [0, 13, 26, 12, 70], tabung: [0, 7, 0, 60, 260], habis: [0, 7, 0, 10, 70], torpedo: [6, 4, -6, 24, 90], luka: [4, 5, -17, 13, 60], maju: [0, 6, 40, 34, 120], kena: [0, 7, 0, 62, 200], samar: [0, 2, 2, 20, 90], mundur: [0, 14, 60, 90, 400],  pecah: [0, 10, 60, 90, 300], rakit: [-1, 0, -2, 9, 40], tutup: [LTT(JW(T_NOW))[0], 14, LTT(JW(T_NOW))[1], 170, 600], induk: [2, 3, 4, 40, 200], hantu: [0, 25, 0, 5, 40]}[n] || [KPL.position.x, 6, KPL.position.z, UDARA.has(n) && n !== 'lagi' ? 260 : 80, 600]),
   pasca: () => ({ex: 1.0, hangat: .22}), subY: (n, m) => m ? H * .77 : H * .735, mejaAdegan,
@@ -379,7 +375,7 @@ const TEDUH = {value: new THREE.Vector3(.97, 1, 1.03)};
 { const a = 'return mix(c,mix(w,c,.10),a);', b = 'float tb=dot(w,vec3(.3,.55,.15));w=mix((.075+tb)*uTeduh,w,smoothstep(.42,.85,tb)*.55);return mix(c,mix(w,c,.10),a);'; let n = 0;
   [langitM, ...(() => { const L = []; S.traverse(o => { if (o.material && o.material.fragmentShader && o.material !== langitM) L.push(o.material); }); return [...new Set(L)]; })()].forEach(m => { if (m.fragmentShader.includes(a)) { m.fragmentShader = 'uniform vec3 uTeduh;\n' + m.fragmentShader.replace(a, b); m.uniforms.uTeduh = TEDUH; m.needsUpdate = true; n++; } }); if (n < 2) console.warn('warna awan: hanya ' + n + ' bahan'); }
 JUDUL.push({id: '#tSamar', a: tl('samar') + .2, b: AKn('samar') - .12, y: 470, sel: 1, o: {st: .04, b: 14, d: .6}});
-seriSiap({hook: 'Raksasa 19 mil', tabung: 'Torpedo butuh 6 mil', kabur: 'Semua kabur', kapten: 'Kapten berbalik', balik: 'Satu kapal melawan arus', samar: 'Samar 1944', peta: 'Hanya kapal kecil', maju: 'Lima belas, dua belas', hujan: 'Hujan peluru', dekat: 'Sudah dekat', torpedo: 'Sepuluh torpedo (slow motion)', pecah: 'Haluan penjelajah pecah', habis: 'Torpedo habis', kena: 'Dihantam', gelap: 'Listrik mati', luka: 'Oper peluru dengan tangan', lagi: 'Masuk lagi', induk: 'Geladak kapal induk kecil', hantu: 'Disangka armada besar', mundur: 'Mereka mundur', rakit: 'Johnston tenggelam', tutup: 'Raksasa yang berbalik'});
+seriSiap({hook: 'Raksasa 19 mil', tabung: 'Torpedo butuh 6 mil', kapten: 'Kapten berbalik', balik: 'Satu kapal melawan arus', samar: 'Samar 1944', maju: 'Lima belas, dua belas', hujan: 'Hujan peluru', dekat: 'Sudah dekat', torpedo: 'Sepuluh torpedo (slow motion)', pecah: 'Haluan penjelajah pecah', habis: 'Torpedo habis', kena: 'Dihantam', gelap: 'Listrik mati', lagi: 'Masuk lagi', induk: 'Geladak kapal induk kecil', hantu: 'Disangka armada besar', mundur: 'Mereka mundur', rakit: 'Johnston tenggelam', tutup: 'Raksasa yang berbalik'});
 .
 341,369c
   const Pp = new Float32Array(n * 3), N = new Float32Array(n * 3), K = new Float32Array(n * 3); let o = 0;
@@ -537,10 +533,10 @@ REN.shadowMap.enabled = true; REN.shadowMap.type = THREE.PCFSoftShadowMap;
 .
 42,64c
 document.querySelectorAll('.selubung').forEach(e => e.style.background = 'radial-gradient(ellipse 50% 44% at 50% 50%,rgba(6,12,20,.46),rgba(6,12,20,0) 100%)');
-const ADEGAN = [[0, 'hook'], [kt('=to') - .15, 'tabung'], [kt('=everybody') - .15, 'kabur'], [kt('=and', 1) - .15, 'kapten'], [kt('=and', 2) - .1, 'balik'], [kt('=its') - .15, 'samar'], [kt('=big') - .25, 'peta'], [kt('=away', 2) + .52, 'induk'],
-  [kt('=fifteen') - .3, 'maju'], [kt('=shells') - .2, 'hujan'], [kt('=then') - .15, 'dekat'], [kt('=fires') - .15, 'torpedo'], [kt('=blows') - .08, 'pecah'], [kt('=now') - .15, 'habis'], [kt('=and', 6) - .1, 'kena'],
-  [kt('=powers') - .2, 'gelap'], [kt('=lost') - .35, 'luka'], [kt('=and', 7) - .1, 'lagi'], [kt('=and', 9) - .1, 'hantu'], [kt('=and', 10) - .1, 'mundur'], [kt('=johnston') - .25, 'rakit'], [kt('=but') - .2, 'tutup']];
-const TOTAL = kt('=away', 3) + 4.2;
+const ADEGAN = [[0, 'hook'], [kt('=to') - .15, 'tabung'], [kt('=and', 1) - .15, 'kapten'], [kt('=and', 2) - .1, 'balik'], [kt('=its') - .15, 'samar'], [kt('=handful') - .34, 'induk'],
+  [kt('=fifteen') - .3, 'maju'], [kt('=shells') - .2, 'hujan'], [kt('=then') - .15, 'dekat'], [kt('=fires') - .15, 'torpedo'], [kt('=blows') - .08, 'pecah'], [kt('=now') - .15, 'habis'], [kt('=and', 5) - .1, 'kena'],
+  [kt('=powers') - .2, 'gelap'], [kt('=and', 6) - .1, 'lagi'], [kt('=and', 8) - .1, 'hantu'], [kt('=and', 9) - .1, 'mundur'], [kt('=johnston') - .25, 'rakit'], [kt('=but') - .2, 'tutup']];
+const TOTAL = kt('=away', 1) + 3.95;
 const PAL = {zenit: '#4F5D69', tengah: '#7E8D96', cakrawala: '#C3C8C4', matahari: '#F0E8D6', kabut: '#98A4A8', kabutMatahari: '#C9C4B4', teks: '#F6F3EA', aksen: '#FFB02E', label: '#FFF4DA'};
 const FONT = {judul: 'Gloock', sub: 'Schibsted Grotesk'};
 const SL = {a: kt('=torpedoes', 1) + .78, b: kt('=blows') - .08, v: .2};
