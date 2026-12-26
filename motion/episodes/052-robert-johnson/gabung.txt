@@ -1,0 +1,2 @@
+nineteen forty three => 1943
+two hundred => 200
