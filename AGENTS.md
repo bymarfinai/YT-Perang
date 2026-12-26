@@ -245,7 +245,7 @@ Pelajaran dari perbandingan GPT vs Claude di 026: `motion/PANDUAN-PAPAN-CERITA.m
 - **Jangan revisi tanpa akhir** (user, 26 Des: "jangan revisi endlessly ya"). Paling banyak dua putaran juri per episode. Begitu nilainya 9, atau user bilang cukup, episode ditutup: temuan ringan dicatat saja. Sesudah ditutup hanya dibuka lagi kalau user meminta atau ada yang benar-benar rusak.
 - Adegan tidak boleh sepi (permintaan user, 26 Des): pakai stok tokoh secukupnya, tiap orang punya tugas yang menggambarkan situasinya; sepi hanya kalau itu ceritanya (`motion/SERAH-TERIMA.md` §4d no. 15).
 - SFX episode 041 adalah patokan heboh, volume 042 adalah patokan keras (`sfx-naik.py`, disetujui user 26 Des): episode berikutnya minimal seheboh itu, dan tiap dentuman punya efek gambarnya (`motion/SERAH-TERIMA.md` §4d no. 16–17).
-- Ending tidak boleh gantung: periksa naskahnya sebelum membangun adegan (`motion/SERAH-TERIMA.md` §4d no. 14).
+- Ending: berhenti di kalimat puncak dan boleh sengaja menggantung (user memotong 043, 046, 048, dan 050 seperti itu, 26 Des; panjangnya 51–69 dtk). Yang tidak boleh: suara atau gerak terputus di tengah. Beri 2–4 detik gambar sesudah kata terakhir (`motion/SERAH-TERIMA.md` §4d no. 14).
 - Jangan ubah efek layar (bloom, grain, vignette, tilt-shift) tanpa izin user.
 - Tanpa logo, simbol, atau lambang.
 

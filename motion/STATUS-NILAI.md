@@ -4,14 +4,14 @@ Dipisah dari `AGENTS.md` (26 Des 2026) karena berkas itu ikut terbaca juri, pada
 
 | Ep | Nilai juri | Status |
 |---|---|---|
-| 043 | 9,5 (versi 1:15) | dipotong jadi 1 menit atas permintaan user, belum dinilai ulang |
+| 043 | 9,5 (versi 1:15) | dipotong user sampai adegan 17 (51 dtk), berakhir menggantung; narator sudah serempak |
 | 044 | 9,3 | dicek sesi induk; menunggu user |
 | 045 | 9,2 | dinilai user "udh ok sih" |
 | 046 | 9,1 | **disetujui user**; lalu dipotong user sampai adegan 14 (68,6 dtk), berakhir menggantung |
 | 047 | 9,3 | dicek sesi induk; menunggu user |
-| 048 | 9,2 (sudut 46%) | dipotong user sampai adegan 18 (56,9 dtk), berakhir menggantung; belum dinilai ulang |
-| 049 | 9,3 | menunggu user |
-| 050 | 9,8 | adegan 18 dibetulkan sesudah dinilai, dicek sesi induk; menunggu user |
+| 048 | 9,2 (sudut 46%) | dipotong user sampai adegan 18 (56,9 dtk), berakhir menggantung; narator sudah serempak |
+| 049 | 9,3 | dicek sesi induk, ditutup; menunggu user |
+| 050 | 9,8 (versi 20 adegan) | dipotong user sampai adegan 14 (54,5 dtk), berakhir menggantung |
 | 051 | 10,2 | **disetujui user** |
 | 052 | 8,8 | user: "udh cukup sih", jangan direvisi lagi |
 | 053 | – | uji sekali jadi, sedang dikerjakan |
