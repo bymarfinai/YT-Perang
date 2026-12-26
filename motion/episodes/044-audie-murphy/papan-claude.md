@@ -35,3 +35,11 @@ Alat hitung orang menandai 11 dan 18 kosong: 11 berisi prajurit kecil dilihat da
 Pijakan Murphy: palka mesin kendaraannya terbuka, jadi ada tiga papan kayu khusus episode (`PIJAK`) di atasnya; tanpa papan ia berdiri di udara. Asetnya tidak diubah.
 
 Revisi 26 Des (atas masukan user): gerak lambat dibuat ulang, jejak lompat di luar badan kendaraan, jalan tidak bungkuk, lawan benar-benar berbalik, adegan "kenapa" berisi dua orang, kru film bekerja, telapak menapak. `cek-tembus`: 23 temuan → 5 ringan.
+
+Revisi penggambaran adegan (26 Des, atas masukan user, tabel 044 di `motion/PENGGAMBARAN-ADEGAN.md`):
+- Satu adegan boleh berisi beberapa bidikan (`K_[nama] = [[awal 0..1, kunci], …]`). Dipotong dua: hook, barisan, senapan, tembak, serbu, sepi, tutup.
+- hook dari samping-belakang senapan dengan selongsong; barisan dari sepatu naik ke muka, lalu tank di belakang barisan; tembak dari atas laras, ledakan di antara penyerbu; tentara membidik, lari, dan menembak; jam 10/30/60 = senapan, badan, seluruh kendaraan; serbu mulai dari muka anak buahnya; "they were killing my friends" memakai muka prajurit tanpa nama; tutup mulai dari juru kamera.
+- Murphy menunduk saat ledakan dekat, badannya terguncang saat menembak, laras menyapu lebih lebar. Mukanya tetap tidak pernah kelihatan.
+- Tepi ungu pohon dibuang di `tanpaUngu` (piksel gelap diberi batas bawah warna kayu).
+- `cek-bidikan` sebelum → sesudah: dekat 16 → 27%, muka 3 → 13%, kamera 0,13 → 0,23, 25 → 31 bidikan. `cek-tembus` 11 temuan ringan (kebanyakan kaki pelari meluncur sedikit).
+- Masih kurang: kamera jauh di bawah 042 (0,48); adegan "jauh" dan "prancis" tetap banyak salju; tidak ada tentara tiarap karena klipnya belum bisa dipanggang.

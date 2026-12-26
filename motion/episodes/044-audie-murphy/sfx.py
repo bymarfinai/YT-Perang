@@ -53,6 +53,10 @@ for i, (w, p, b) in enumerate(BOM):
     if b >= 2.4: C(t - .75, siul(.72, 190 + i), .16, p, .1, 'siul')
 C(30.62, gedebuk(199, 40, .42), 1.0, 0, .2); C(30.80, saring(der(1.3, 200), 900, 5200, 1) * turun(1.3, .5, .1), .22, 0, .1, 'salju jatuh')
 for i, (w, v, p) in enumerate(((9.6, .65, .1), (10.9, .40, -.4), (34.9, .7, .4), (46.2, .4, -.2), (jw(56.7), .4, -.4))): C(tw(w), saring(ledak(210 + i, .9, .2), 60, None), v, p, .3, 'meriam tank')
+# bidikan dekat: sepatu di salju (barisan), selongsong di dek (hook), langkah lari lewat (hutan, serbu)
+C(barisan + .05, saring(langkah(4, .42, 300), 250, 5200), .65, .1, .06, 'sepatu dekat'); [C(.62 + .11 * i, denting(302 + i, (1900 + 160 * (i % 3), 3600), .05), .22, (-.2, .2)[i % 2], .12, 'selongsong di dek') for i in range(8)]
+C(hutan + 1.4, saring(langkah(5, .27, 312), 250, 5200), .6, .1, .06, 'lari lewat'); C(serbu + .1, saring(langkah(5, .26, 314), 250, 5200), .6, 0, .06, 'lari ke kamera')
+[C(tentara + .15 + .37 * i, saring(senapan(.09, 320 + i, 9), 150), .5, (-.4, .3, -.1, .5)[i], .2, 'senapan lawan') for i in range(4)]
 # gerak lambat 47,92-50,30: tersedot, api dan angin jadi berat, tembakan terakhir satu-satu, selongsong berdenting panjang, jantung; KLIK kosong; lalu dentuman dekat bersama waktu normal
 d = SLb - SLa; C(SLa - .05, saring(der(.5, 219), 60, 900) * turun(.5, .3, .02), .5, 0, .2, 'waktu melambat')
 C(SLa, tutup(saring(api(d, 220, .8), None, 420), .1, .06), 1.1); C(SLa, tutup(saring(angin(d, 221, .15), None, 700), .3, .06), .55); C(SLa, tutup(saring(der(d, 223), 28, 75, 1), .25, .05), .55, 0, .1)
