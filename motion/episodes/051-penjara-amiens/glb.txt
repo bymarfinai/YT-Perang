@@ -12,3 +12,4 @@ kendaraan-sepeda-onthel @512
 cemara-salju-papan
 pohon-gundul-salju-papan
 senapan-tripo @1024
+bom-250kg-39 @512

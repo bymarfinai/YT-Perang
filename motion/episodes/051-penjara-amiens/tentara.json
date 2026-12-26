@@ -380,7 +380,8 @@
     "jalan",
     "lari",
     "kaget",
-    "takut"
+    "takut",
+    "tiarap"
    ]
   },
   "g1": {
@@ -468,7 +469,8 @@
     "diam",
     "lambai",
     "lesu",
-    "jalan"
+    "jalan",
+    "jongkok"
    ]
   },
   "w2": {
@@ -484,7 +486,7 @@
     "headset": null,
     "nama": "Warga tua",
     "gaya": "cepak",
-    "topi": "petDatar",
+    "topi": "",
     "warnaTopi": "#3d3a36",
     "baju": "#39424a",
     "celana": "#403c38",
@@ -495,7 +497,8 @@
     "lesu",
     "lambai",
     "jalan",
-    "jongkok"
+    "jongkok",
+    "tiarap"
    ]
   },
   "w3": {
