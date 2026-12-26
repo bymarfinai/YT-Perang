@@ -147,7 +147,7 @@ Sikap bisa berganti di tengah klip: `[[0,'siaga'],[0.16,'tembak']]` (pecahan dur
 
 Gerak bersenjata baru dari preset Tripo ditulis di `preset.json` bagian `bersenjata`: `[klip dasar, kunci senjata.json]`, atau langsung `[klip dasar, { nama, catatan, sikap, muka }]` (`muka`: `[[detik, ekspresi], …]`, dipakai galeri).
 
-### Kaget sambil pegang senapan (26 Des 2026, menunggu persetujuan user)
+### Kaget sambil pegang senapan (disetujui user sebagai stok, 26 Des 2026)
 Pengganti klip kaget tanpa senapan, supaya senapan tidak hilang sebentar saat disambung dengan klip bersenjata.
 
 | Klip | Pengganti untuk | Isi | Sambungan |

@@ -133,7 +133,7 @@ Asisten di luar Claude Code (mis. ChatGPT) **tidak** memakai skill motion-format
   - Pasukan perang: 28 pasukan (laskar kerajaan sampai modern) yang merekrut tentara berbeda sebanyak yang dibutuhkan, `engine/pasukan-perang.js`. Cara pakai: `docs/GERAK-3D.md` bagian "Pasukan perang". **Belum disetujui user.**
   - Opa Jenderal versi ini juga dari cetakan yang sama: `engine/opa-tripo.js` (mantel dan syal ikut gerak). Masih pratinjau, belum disetujui untuk episode.
   - Jangan dipasang ke episode (termasuk tokoh stok) sebelum user menyetujui pratinjau adegannya. Aturan TOKOH_V2 di atas tetap berlaku.
-  - Gerak kaget sambil pegang senapan (3 klip, 26 Des 2026) sudah jadi: `docs/GERAK-3D.md` bagian "Kaget sambil pegang senapan". **Belum disetujui user**, jangan dipasang ke episode dulu.
+  - Gerak kaget sambil pegang senapan (3 klip, 26 Des 2026) sudah jadi: `docs/GERAK-3D.md` bagian "Kaget sambil pegang senapan". **Disetujui user sebagai stok (26 Des 2026)**: pakai ini untuk tentara bersenjata yang kaget, jangan ubah geraknya tanpa izin user. Pratinjau adegannya tetap harus disetujui dulu.
   - Standar dan cara pakai: `docs/GERAK-3D.md`.
 - **TOKOH_V3** (Opa berbadan Blender ber-rig, `window.TOKOH_V3=1`) masih **eksperimen**, bawaan mati. Sedang diuji di `episodes/001`. Jangan dipakai di episode lain sebelum disetujui user.
 - Tokoh sejarah bernama tampil sebagai pion di meja peta Opa. Orang biasa boleh tampil sebagai tokoh kartun yang melakukan kata kerja di naskah.
