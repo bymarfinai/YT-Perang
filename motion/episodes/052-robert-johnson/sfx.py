@@ -65,6 +65,6 @@ C(A['empat'] - .05, angin(A['lagi'] - A['empat'] + .3, 270, .35), .5); [C(A['emp
 C(A['hitung'], langkah(5, .46, 292), .15, .1, .1); a, z = A['hitung'] + .25, kt('200') + .05; [C(a + (z - a) * (i / 30) ** .8, kena(300 + i, 1), .06 + .008 * i, (-1) ** i * .4, .12) for i in range(31)]; C(z + .05, gedebuk(340, 60, .2), .9, 0, .2, '200+')
 [C(A['hitung'] + t, denting(341 + i, (1250 - 90 * i, 2600), .04), .16, p, .25, 'kunci pas') for i, (t, p) in enumerate(((.7, .5), (1.25, .5), (3.1, -.4), (3.5, -.4)))]
 # 27 terbang lagi
-z = TOTAL - A['lagi']; C(A['lagi'] - .3, lintas(350, 5.2, 34, 34, 72, .5), 1.1, .2, .15, 'lepas landas'); C(A['lagi'], saring(radial(z, 351, 60), None, 1500) * np.interp(T(z), [0, .4, 2.6, z], [.2, .8, .9, .12]), .6, .2, .15); C(A['lagi'], angin(z, 352, .3), .25); [C(A['lagi'] + 2.8 + .55 * i, burung(353 + i), .07, (-.5, .5)[i % 2], .3) for i in range(5)]
+z = TOTAL - A['lagi']; C(A['lagi'] - .3, lintas(350, 5.9, 16, 26, 72, .92), 1.1, .2, .15, 'lepas landas'); C(A['lagi'], saring(radial(z, 351, 60), None, 1500) * np.interp(T(z), [0, .4, 2.6, z - .5, z], [.2, .6, .8, 1.0, .3]), .6, .2, .15); C(A['lagi'], angin(z, 352, .3), .25); [C(A['lagi'] + 2.8 + .55 * i, burung(353 + i), .07, (-.5, .5)[i % 2], .3) for i in range(5)]
 C.minggir(K, 8)
 C.simpan(sys.argv[1])

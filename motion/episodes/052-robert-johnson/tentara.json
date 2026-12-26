@@ -350,15 +350,15 @@
    {
     "pegang": {
      "tangan": [
-      0.1,
-      1.5,
-      0.2
+      0.12,
+      1.52,
+      0.34
      ],
      "tanganLeft": null,
      "tanganRight": [
-      0.02,
-      1.55,
-      0.24
+      0.0,
+      1.69,
+      0.36
      ]
     }
    }
@@ -595,7 +595,9 @@
     "headset": null,
     "kulit": "#8a5a3a",
     "rambut": "#17110f",
-    "baju": "#6b7048"
+    "baju": "#6b7048",
+    "kacamata": null,
+    "gaya": "cepak"
    },
    "klip": [
     "diam",
