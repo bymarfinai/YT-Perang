@@ -1,0 +1,63 @@
+#!/usr/bin/env python3
+"""Render MP4 satu episode motion per potongan 5 detik: bisa dilanjutkan kalau terputus, bisa beberapa pekerja sekaligus.
+Butuh: siapkan.sh <EP> sudah jalan (output/mf/<EP>/index.html ada) dan skill motion-format terpasang (mesinnya dipakai, tidak disalin).
+  render-mp4.py <EP> [--pekerja 2] [--crf 18]   → output/mp4/<EP>.mp4
+  render-mp4.py <EP> --ukur 6                   → hanya mengukur detik per frame"""
+import argparse, importlib.util, json, os, pathlib, subprocess, sys, time
+R = pathlib.Path(__file__).resolve().parents[2]
+ap = argparse.ArgumentParser(); ap.add_argument('ep'); ap.add_argument('--pekerja', type=int, default=2); ap.add_argument('--crf', type=int, default=18)
+ap.add_argument('--fps', type=int, default=30); ap.add_argument('--ukur', type=int, default=0); ap.add_argument('--kerja', type=int, default=-1); a = ap.parse_args()
+os.environ.setdefault('CHROME', str(R / 'motion/tools/chrome-cloud.sh'))
+for k in ('NO_PROXY', 'no_proxy'): os.environ[k] = '127.0.0.1,localhost'
+os.environ['MF_PORT'] = str(9400 + max(a.kerja, 0) + int(a.ep[:3]) * 4 % 400)
+MF = pathlib.Path(os.environ.get('MF', pathlib.Path.home() / '.claude/skills/motion-format')) / 'scripts/mf.py'
+sp = importlib.util.spec_from_file_location('mf', MF); mf = importlib.util.module_from_spec(sp); sys.dont_write_bytecode = True; sp.loader.exec_module(mf)
+P = R / 'output/mf' / a.ep; T = R / 'output/mp4/potongan' / a.ep; T.mkdir(parents=True, exist_ok=True); H = P / 'index.html'; ff = mf.cari_ffmpeg(); SEG = a.fps * 5
+def frame(x):   # hitung sendiri: ffmpeg versi baru tidak mencetak "frame=" saat menyalin
+    r = subprocess.run(['ffprobe', '-v', 'error', '-count_packets', '-select_streams', 'v:0', '-show_entries', 'stream=nb_read_packets', '-of', 'csv=p=0', str(x)], capture_output=True, text=True).stdout.strip().strip(',')
+    return int(r) if r.isdigit() else -1
+def buka():
+    h = mf.Halaman(H); return h, float(h.info['d'])
+if a.ukur:
+    h, d = buka()
+    try:
+        w = []
+        for i in range(a.ukur):
+            t = d * (i + .5) / a.ukur; h.ke(t); t0 = time.time(); h.ke(t + 1 / a.fps); f = h.foto(95); w.append(time.time() - t0)
+        print(f'{a.ep}: {d:.1f} dtk video, {sum(w) / len(w):.2f} dtk/frame (per titik: {" ".join("%.1f" % x for x in w)}), galat {h.errors()[:3]}')
+    finally: h.tutup()
+    sys.exit()
+if a.kerja >= 0:   # satu pekerja: ambil potongan yang belum ada
+    h, d = buka(); n = round(d * a.fps); info = {'d': d, 'n': n, 'a': h.info.get('a')}; (T / 'info.json').write_text(json.dumps(info)); lama = 0
+    try:
+        for s in range(0, n, SEG):
+            o = T / f'{s:05d}.mp4'; k = T / f'{s:05d}.kunci'
+            if o.exists(): continue
+            try: os.close(os.open(k, os.O_CREAT | os.O_EXCL))
+            except FileExistsError: continue
+            m = min(SEG, n - s); q = T / f'{s:05d}.tmp.mp4'; t0 = time.time()
+            e = subprocess.Popen([ff, '-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', str(a.fps), '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-preset', 'medium',
+                                  '-crf', str(a.crf), '-pix_fmt', 'yuv420p', '-threads', '2', str(q)], stdin=subprocess.PIPE)
+            for i in range(s, s + m): h.ke(i / a.fps); e.stdin.write(h.foto(95))
+            e.stdin.close()
+            if e.wait() or frame(q) != m: sys.exit(f'{a.ep}: potongan {s} gagal')
+            err = h.errors()
+            if err: sys.exit(f'{a.ep}: galat halaman di potongan {s}: {err[:3]}')
+            q.rename(o); k.unlink(); print(f'{time.strftime("%H:%M:%S")} {a.ep} {s}+{m}/{n} {(time.time() - t0) / m:.2f} dtk/frame', flush=True)
+    finally: h.tutup()
+    sys.exit()
+for k in [*T.glob('*.kunci'), *T.glob('*.tmp.mp4')]: k.unlink()   # sisa render yang terputus
+for putaran in range(3):
+    ps = [subprocess.Popen([sys.executable, __file__, a.ep, '--kerja', str(w), '--crf', str(a.crf), '--fps', str(a.fps)]) for w in range(a.pekerja)]
+    for p in ps: p.wait()
+    for k in T.glob('*.kunci'): k.unlink()
+    if (T / 'info.json').exists():
+        I = json.loads((T / 'info.json').read_text()); S = [T / f'{s:05d}.mp4' for s in range(0, I['n'], SEG)]
+        if all(x.exists() for x in S): break
+else: sys.exit(f'{a.ep}: GAGAL, masih ada potongan yang kurang')
+(T / 'daftar.txt').write_text(''.join(f"file '{x}'\n" for x in S)); diam, suara, O = T / 'diam.mp4', T / 'suara.m4a', R / 'output/mp4' / f'{a.ep}.mp4'
+subprocess.run([ff, '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', str(T / 'daftar.txt'), '-c', 'copy', str(diam)], check=True)
+if frame(diam) != I['n']: sys.exit(f'{a.ep}: jumlah frame tidak cocok')
+if not (I['a'] and mf.campur_audio(P, I['a'], I['d'], suara, ff)): sys.exit(f'{a.ep}: tanpa suara, tidak dipakai')
+subprocess.run([ff, '-y', '-loglevel', 'error', '-i', str(diam), '-i', str(suara), '-map', '0:v', '-map', '1:a', '-c', 'copy', '-movflags', '+faststart', str(O)], check=True)
+print(f'SELESAI {O} {O.stat().st_size / 1e6:.0f} MB {I["d"]:.1f} dtk', flush=True)
