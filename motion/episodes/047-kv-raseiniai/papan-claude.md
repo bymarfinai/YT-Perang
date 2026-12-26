@@ -89,3 +89,12 @@ Susunan per adegan sekarang ada di `rencana.md` (kalimat, awal → akhir, letak 
 - Tangan dipasang lewat `pegang()` untuk tuas, peluru, pipa dorong, engkol, peledak, dan granat.
 - Peralihan antar-adegan 7–8, 9, 13, 15, 17, 18 langsung memotong, tanpa pudar.
 - `cek-tembus.cjs` sekarang melewati geometri berinstans (rumput dan guguran kit alam): dulu cetakannya yang tidak tergambar ikut terhitung sebagai benda.
+
+## Putaran 5 (26 Des 2026): keluhan user sesudah menonton putaran 4
+
+- **Tangan menyilang** (1, 5, 15b, dan 19 yang belum disebut user): tangan kiri memegang tuas kanan dan sebaliknya. Ditukar. `cek-tembus.cjs` sekarang punya temuan `SILANG`.
+- **Orang tenggelam di tank** (5): lambung luar memotong badan sopir. Lambung dan dinding ruang sekarang dibelah dengan bidang potong, sopir dan kursinya utuh, dan irisan pelat depannya kelihatan tebal.
+- **Merangkak seperti berenang** (15a): klipnya memang `tripo:swim`. Diganti `rangkak()` di `motion/kit/raih.js`: telapak dan lutut bergantian menapak, titik tapaknya diam di tanah.
+- **Lengan baju kosong** (9, 22): klip jongkok potongan `tripo:shoot` mengerutkan lengan kanan sampai seperempat. Diganti `⚔merunduk-bidik` yang ditegakkan. `cek-tembus.cjs` sekarang punya temuan `KERUT`.
+- 22: kedua granat dan kedua tangan kelihatan. 21: tiang antena tidak lagi melintas di depan lensa. 9: orang ketiga menyiapkan peluru berikutnya, dulu menggenggam udara.
+- Juri tidak menilai ulang; angka di `skor.json` milik putaran 4.

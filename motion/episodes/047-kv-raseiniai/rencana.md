@@ -29,5 +29,5 @@
 | 19 | while another 88 gets in behind it. | tangan | peluru 88 | peluru didorong masuk → laras lurus ke punggung KV | 2,8 | di atas bahu pengisi peluru | peluru 88 |
 | 20 | That one goes through. | ikut peluru | peluru terbang | keluar laras → menara berlubang dua | 1,6 | di belakang peluru | — |
 | 21 | Soldiers walk up to look, and the turret starts moving again. | muka, menumpang laras | tentara di depan tank | santai mendekat → laras menyapu, mereka terlompat (gerak lambat) | 5,7 | di balik bahu, lalu di atas laras | senapan |
-| 22 | So they push grenades in through the holes, and it's over. | tangan, lalu dari dalam lubang | granat bergagang | mendekati lubang → masuk ke arah lensa → tank diam berasap | 4,0 | di antara dua prajurit, lalu di dalam menara | granat |
+| 22 | So they push grenades in through the holes, and it's over. | tangan, lalu dari dalam lubang | granat bergagang | mendekati lubang → masuk ke arah lensa → tank diam berasap | 4,0 | di antara dua prajurit, kedua tangan dan granatnya kelihatan, lalu di dalam menara | granat |
 | 23 | The German commander later wrote that they buried that crew with honors. And to this day, nobody knows their names. | sepi | makam tanpa nama | prajurit melepas helm → tinggal helm awak di patok | 10,5 | di balik punggung perwira, lalu menyusuri gundukan | helm baja |
