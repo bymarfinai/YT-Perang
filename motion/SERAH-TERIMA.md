@@ -250,6 +250,9 @@ Versi pertama 041–048 (sesi lain) ditolak user: pesawat menembus kapal, pesawa
    - Dua orang dengan klip yang sama di satu layar: geser waktunya paling sedikit 0,7 detik dan bedakan kecepatannya.
    - Orang naik, turun, atau memanjat: jejaknya di luar badan kendaraan sepanjang gerak, periksa 6 gambar per detik.
    - Jangan dipakai untuk orang yang gugur, dan tanpa mengubah efek layar.
+21. **Nilai minimal 9 di `motion/KARTU-SKOR.md`** (keputusan user, 26 Des), dinilai juri yang tidak tahu ceritanya, berdampingan dengan 039 dan 041. Tiga gerbang: rencana sebelum ada kode, bentuk kasar, versi jadi.
+    - Yang paling sering menurunkan nilai: adegan yang tidak mengubah apa-apa (C) dan adegan yang mengulang gambar sebelumnya (E). 044 punya lima adegan "masih menembak" dan ceritanya cuma 8,0 walau gambarnya bersih.
+    - Angka `cek-bidikan.cjs` bukan target. Memotong adegan tiap 2 detik supaya angkanya naik membuat cerita 043–052 terasa beda dari 039 dan 041.
 
 ## 5. Alur kerja baru: ASET DULU, baru animasi
 

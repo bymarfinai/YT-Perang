@@ -1,5 +1,7 @@
 # Cara menggambarkan adegan, supaya setara 039/041/042
 
+> **Penilaiannya sekarang di `motion/KARTU-SKOR.md` (minimal 9).** Kalau dokumen ini berbeda dengan kartu, kartunya yang benar. Angka `cek-bidikan.cjs` di bawah hanya petunjuk mencari masalah: mengejarnya membuat 043–052 dipotong tiap 2 detik dan cara berceritanya menjauh dari 039/041.
+
 User (26 Des 2026): "dr penggambaran scene aja kaya gua ngerasa beda". Penyebabnya bukan aset atau alat (sama semua), tapi **apa yang dipilih untuk dilihat kamera**. Lihat dulu `qa/contoh-adegan/banding.jpg`: baris atas yang disetujui, baris bawah yang kurang.
 
 ## Bedanya
@@ -43,7 +45,7 @@ Tambahan:
 | 045 revisi 1 | 4% | 6% | 0,24 | 3,2 |
 | 046 versi pertama | 16% | 2% | 0,21 | 2,5 |
 
-   042 dan 041 hidup karena kameranya; 039 kameranya tenang tapi mukanya kelihatan. Episode baru harus kuat di **salah satunya**, jangan lemah di dua-duanya. Angka ini cuma penunjuk tempat mencari; keputusannya dari melihat.
+   042 dan 041 hidup karena kameranya; 039 kameranya tenang tapi mukanya kelihatan. Angka ini cuma penunjuk tempat mencari; keputusannya dari kartu skor.
 2. **Uji berdampingan (wajib sebelum pratinjau):** satu gambar per adegan jadi satu lembar (`intip.sh`), taruh di sebelah `qa/contoh-adegan/banding.jpg`. Tanpa teks dan suara, apakah tiap gambar menceritakan kalimatnya? Tiga adegan terlemah dibuat ulang bidikannya, bukan dipoles.
 
 ## Arahan ulang 043–046
@@ -150,8 +152,8 @@ Patokannya 042 `tukik`, `putar`, `pulang` (kamera 1,7–2,5); luar ruang 052 han
 
 ## Kesalahan yang berulang di 043–052 (periksa sebelum lapor)
 Ditemukan sesi induk waktu melihat sendiri versi rombakannya, 26 Des 2026.
-1. **Peta, kertas, atau diagram lebih dari 3 dtk.** Pakai sebentar untuk letak, lalu pindah ke tempat aslinya dengan orang di dalamnya.
-2. **Penutup 5–10 dtk yang hampir diam** (kamera di bawah 0,05). Boleh tenang, tapi mulai dari sesuatu yang dekat dan bercerita, baru diam 3–4 dtk terakhir.
+1. **Peta, kertas, atau diagram yang diam.** Boleh lama (039: peta 8 dtk, surat 7 dtk) kalau isinya terus bertambah: pion muncul, kepungan menutup, tulisan terisi. Kalau tidak ada yang bertambah, pindah sesudah 2 dtk.
+2. **Penutup yang diam tanpa arti.** Diam boleh (039 menutup dengan kertas kosong 7 dtk) kalau bendanya sudah dikenal penonton dan gambarnya membalas pembuka. Pemandangan yang baru muncul di akhir tidak punya arti apa-apa.
 3. **Muka tokoh lain memenuhi layar tepat waktu narator menyebut nama atau "he".** Terbaca sebagai tokoh bernama itu, padahal mukanya tidak boleh direka. Di kata itu: punggung, tangan, atau siluet; muka orang lain sebelum atau sesudahnya.
 4. **Adegan besar tanpa orang sama sekali** (kapal lawan kapal, pesawat lawan pesawat). Sisipkan 1–1,5 dtk orang yang merasakan akibatnya.
 5. **Tiap adegan mulai dari hitam**, terasa berkedip kalau bidikannya pendek. Pakai `EP.sambung`; hitam hanya untuk 2–3 pergantian waktu yang besar.
