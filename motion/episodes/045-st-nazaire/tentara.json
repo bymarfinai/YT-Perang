@@ -145,7 +145,8 @@
     "runduk",
     "serbu",
     "tembak",
-    "kaget"
+    "kaget",
+    "diam"
    ]
   },
   "c2": {
@@ -168,7 +169,8 @@
     "serbu",
     "bidik",
     "kaget",
-    "lesu"
+    "lesu",
+    "diam"
    ]
   },
   "c3": {
@@ -190,7 +192,8 @@
     "serbu",
     "tembak",
     "intai",
-    "kaget"
+    "kaget",
+    "diam"
    ]
   },
   "c4": {
@@ -213,7 +216,9 @@
     "serbu",
     "jongkok",
     "kaget",
-    "bidik"
+    "bidik",
+    "diam",
+    "lesu"
    ]
   },
   "c5": {
@@ -234,7 +239,8 @@
     "runduk",
     "lari",
     "tembak",
-    "takut"
+    "takut",
+    "diam"
    ]
   },
   "p1": {

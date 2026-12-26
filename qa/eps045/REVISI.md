@@ -67,3 +67,24 @@ Bug lama yang ikut ketemu: dua senapan buritan (oerlikon 7 dan 8) larasnya mengh
 
 `cek-tembus`: 0 nembus. Sisa 2: SELIP 47,5 (terbaca melintasi potongan kamera) dan MELAYANG 44,3 (komando sedang melompat).
 Yang masih di bawah 042: kamera lebih diam. Dek dan sorot memakai sudut geladak yang mirip (sengaja, sebelum dan sesudah kena cahaya).
+
+## Revisi 4 (26 Des 2026): malam, gerak, dan adegan yang masih diam
+
+Sembilan catatan dari penilaian sesi induk (bukan dari user langsung). Naskah, suara, waktu kata, tampilan aset, dan efek layar tidak berubah.
+
+| Bagian | Sekarang |
+|---|---|
+| malam | cahaya dasar turun jauh, kapal jadi abu kebiruan; yang terang hanya yang kena lampu sorot atau api |
+| dok | tiga orang di tepi dok, bayangan kapal raksasa meluncur melewati mereka, lalu gerbang dari dekat |
+| gempur | penembak dari depan samping: laras, api moncong, selongsong, badan tersentak seirama; haluan datang setinggi air dan makin cepat |
+| kemudi | tiga bidikan: roda berputar liar dan kaca pecah, orang kedua kena, orang ketiga lari dan menyambar roda |
+| meter | orangnya berpegangan ke pagar dan menunduk, satu menatap gerbang (dulu membidik ke lantai) |
+| turun | lompatan dari bawah, mendarat di samping kamera; senapan diletakkan, tangan naik pelan, penjaga masuk |
+| api gudang | lidah api kecil bertumpuk di lereng atap, asap gelap, cahaya jingga di dinding |
+| akhir | kamera menyusuri lambung ke haluan, dua perwira berjalan di geladak, diam 3,6 detik |
+| sambungan | redup hitam hanya sebelum timer, pagi, dan kosong |
+
+Yang ikut dibetulkan: api moncong senapan 7 dan 8 dulu tidak menempel di ujung laras (letaknya sekarang diukur dari asetnya); pecahan besar tidak lagi menutup lensa.
+
+`cek-bidikan`: orang dekat 12%, muka 28%, kamera 0,33 (revisi 3: 13% / 22% / 0,27; 042: 12% / 6% / 0,48), 2,2 detik per bidikan.
+`cek-tembus`: 0 nembus. Sisa ringan: penembak dibaca kaku (tangannya memang di pegangan senapan), kaki meluncur di kemudi 36,1 (terlempar) dan turun 44,3 (melompat), sisanya terbaca di potongan kamera 45,1.

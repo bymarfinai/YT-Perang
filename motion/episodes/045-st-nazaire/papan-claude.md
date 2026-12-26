@@ -8,17 +8,17 @@ Dua jam beruntun: hitung mundur 12 menit ke gerbang (nolnya tepat saat haluan me
 | 3 sorot | awak memutar lampu; di geladak komando kena silau, menunduk, lalu mendongak ternganga | belakang awak lampu → muka komando tersapu cahaya → kapal putih menyala | 11:.. | sakelar lampu, dengung busur, jantung |
 | 4 isyarat | juru isyarat menarik tuas; penembak meriam memegang kemudi arah, perwira menahan lengannya, lalu keduanya diam memandang | sayap anjungan → dekat dua orang itu → lewat punggung mereka, kapal di antara laras | — | bilah lampu, lampu padam satu-satu |
 | 5 peta | bidak kapal menyusuri rute | meja | FRANCE · MARCH 1942 / SAINT-NAZAIRE | kertas |
-| 6 dok | penjaga di gerbang dan dermaga; bayangan kapal tempur raksasa pas di dalam dok | dari atas | — | baja besar mengerang |
-| 7 gempur | enam pelaut di senapan; satu dari dekat menembak, menoleh saat tiang air naik di sampingnya | belakang atas (1,7 dtk) → di samping penembak → haluan menerjang | 06:00 | meriam dua tepi, tiang air, pelat kena, mesin dipacu |
-| 8 kemudi | kemudi berputar kosong; pelaut kedua memegang, kena, jatuh keluar bingkai; tangan ketiga meraih; satu pelaut lain menyaksikan | belakang kemudi | — | pelat ditembus, kemudi berputar, tangan menangkap |
-| 9 meter | komando menunduk di geladak, satu berpegangan melotot; dua penjaga lari di atas gerbang | di geladak, gerbang membesar → sisi air, **gerak lambat** → muka yang berpegangan | 00:.. | semua menjauh, jantung |
+| 6 dok | tiga orang di tepi dok menengok mengikuti bayangan kapal tempur raksasa yang meluncur masuk di depan mereka | lewat punggung mereka → mendekat ke gerbang | — | baja besar mengerang |
+| 7 gempur | enam pelaut di senapan; satu menembak, badannya tersentak, selongsong jatuh, moncong menyala | belakang atas (1,7 dtk) → depan samping penembak → setinggi air, haluan datang makin cepat | 06:00 | meriam dua tepi, tiang air, pelat kena, mesin dipacu |
+| 8 kemudi | roda berputar liar dan kaca pecah, satu pelaut melongo; pelaut kedua memegang, kena, terlempar keluar; orang ketiga lari dan menyambar roda | rendah di samping roda → samping muka kedua → samping muka ketiga | — | pelat ditembus, kemudi berputar, tangan menangkap |
+| 9 meter | komando berpegangan ke pagar dan menunduk, satu menatap gerbang; dua penjaga lari di atas gerbang | di geladak, gerbang membesar → sisi air, **gerak lambat** → muka yang berpegangan | 00:.. | semua menjauh, jantung |
 | 10 hantam | orang di geladak | sisi haluan | 00:00 | benturan, gerbang berdentang, baja sobek |
-| 11 turun | komando lari di atas tangga dari haluan ke gerbang, melompat, menembak dari balik peti; lalu tinggal berempat | sisi haluan → dermaga → dekat muka | — | sepatu, senapan, kokang kosong |
+| 11 turun | komando melompat dari ujung papan, sepatunya mendarat di samping kamera; menembak dari balik peti; lalu senapan diletakkan, tangan naik pelan, penjaga masuk bingkai | dari bawah → dermaga → depan mereka | — | sepatu, senapan, kokang kosong |
 | 12 timer | tanpa orang: hanya drum | dekat drum | FUSE 00:09 | detak sumbu |
 | 13 pagi | penonton menunggu (satu menutup mulut, satu bersedekap); perwira naik tangga dari perahu; perwira lain berjalan di geladak, menengok | muka mereka → dari geladak ke bawah tangga → berjalan ke arah kita | FUSE 00:00 | camar, kaki di tangga |
 | 14 ledak | tanpa orang: senyap, camar terbang serentak, kilat, cincin kejut menyapu air ke kamera, baru api dan asap | dekat, laju biasa | — | ledakan, tiang air |
 | 15 kosong | tanpa orang: dok tanpa gerbang, papan hanyut | dari atas sungai | — | air |
-| 16 akhir | tanpa orang: kapal yang sama saat fajar | samping, kamera berhenti | — | camar, air |
+| 16 akhir | dua perwira berjalan di geladak depan, tidak tahu ada bom di bawahnya | menyusuri lambung ke haluan, diam 3,6 dtk terakhir | — | camar, air |
 
 Gerak lambat: satu kali, 39,0 sampai 41,4 (tumbukannya, sebelum "you slam"). Jam dunia 0,17 (`JW`), kamera di waktu asli.
 Tanpa orang (sengaja): 5 (meja), 12 (bomnya sendirian), 14 (jauh), 15 dan 16 (kosong itulah ceritanya).
