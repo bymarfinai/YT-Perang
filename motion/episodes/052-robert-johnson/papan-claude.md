@@ -3,32 +3,32 @@ Angka yang habis: peluru lawan (pita `HIS BULLETS`) berkurang sementara lubang d
 
 | # | Orang & aksi | Bidikan | Judul / angka | Bunyi yang kelihatan sumbernya |
 |---|---|---|---|---|
-| 1 hook | Johnson mendorong kanopi yang macet | samping, dekat | — | mesin batuk, hantaman kanopi |
-| 2 jebak | tangannya memukul kanopi, kaca penuh oli | dari matanya | — | pukulan, angin, panel bergetar |
-| 3 belakang | pemburu lawan muncul di belakang | dari depan pesawat | — | mesin lawan masuk |
-| 4 cermin | lawan makin besar di cermin | dekat cermin | pita peluru penuh | dentuman rendah |
-| 5 tak bisa | dari belakang ekor lawan | ikut lawan | pita peluru | dua mesin, detak |
-| 6 harap | tembakan pertama, pelat copot | dari sayap lawan | pita peluru | kokang, meriam, pelat sobek |
-| 7 kilas | pengebom berjajar, pengawal melesat di atasnya | menempel di depan pengebom terdepan | FRANCE · JUNE 1943 | mesin banyak |
-| 8 Johnson | Johnson di pesawat utuh | dari belakang bahu | — | mesin sehat |
+| 1 hook | dua tangannya memukul kanopi, kaca berlumur oli, lawan muncul di cermin | dari matanya | — | mesin batuk, hantaman kanopi |
+| 2 jebak | Johnson terkurung di kokpit; lalu kaca penuh oli | samping kokpit, lalu matanya | — | pukulan, angin, panel bergetar |
+| 3 belakang | pemburu lawan menyelip ke belakang ekor | menempel di belakang kokpit, melihat ke ekor | — | mesin lawan masuk |
+| 4 cermin | lawan membesar sampai memenuhi cermin | maju ke cermin | pita peluru penuh | dentuman rendah |
+| 5 tak bisa | Thunderbolt masuk lingkaran bidik; Johnson terkurung, tanah jauh di bawah | mata pilot lawan, lalu dari atas Johnson | pita peluru | dua mesin, detak |
+| 6 harap | tembakan pertama dari kaca bidik, pelat copot terbang ke kamera | mata pilot lawan, lalu di belakang ekor Johnson | pita peluru | kokang, meriam, pelat sobek |
+| 7 kilas | menembus formasi pengebom, pengawal melesat di atas | terbang di sela pengebom | FRANCE · JUNE 1943 | mesin banyak |
+| 8 Johnson | Johnson di pesawat utuh, pengebom dekat di sebelahnya | memutar di samping kokpit | — | mesin sehat |
 | 9 kawal | dua penembak samping di dalam pengebom | dalam badan | — | senapan diputar, menembak |
-| 10 enam belas | 16 pemburu menukik | dari bawah, lalu ikut menukik di belakang ekor lawan | 16 FIGHTERS | tukikan ramai |
+| 10 enam belas | pemburu menukik melewati kamera, lalu ke formasi | dari bawah, lalu di belakang ekor lawan | 16 FIGHTERS | tukikan ramai |
 | 11 macet | menarik kanopi | dari atas belakang kepalanya | — | tarikan logam |
-| 12 celah | kanopi mentok, syal tersedot angin | dari atas kepala + garis ukur | 6 INCHES | derit, angin menderu, mentok |
-| 13 serbu 1 | rentetan pertama | dari samping ekor | pita berkurang | meriam, peluru kena |
-| 14 serbu 2 | lawan memutar; dari dalam: sinar masuk lewat lubang | luar lalu mata Johnson | pita berkurang | peluru kena, kaca panel |
-| 15 serbu 3 | ekor sobek | samping ekor | pita berkurang | ekor sobek |
-| 16 sejajar | pilot lawan menengok, pesawat Johnson membesar di sebelahnya | dari belakang bahu pilot lawan | pita sisa 7 | mesin kedua mendekat |
-| 17 lambai | pilot lawan melihat lalu melambai | samping kokpit lawan | — | angin |
+| 12 celah | celah enam inci, syal tersedot keluar, tanah jauh di bawah | dari samping atas celah + garis ukur | 6 INCHES | derit, angin menderu, mentok |
+| 13 serbu 1 | rentetan pertama, **kemudi ekor sobek** (hilang sampai akhir) | menempel di dekat ekor | pita berkurang | meriam, ekor sobek |
+| 14 serbu 2 | Johnson tersentak di balik **pelat kursi**, percikan di belakangnya | dari depan samping kokpit | pita berkurang | peluru kena, kaca panel |
+| 15 serbu 3 | **oli menyembur** sampai kaca tertutup | dari matanya | pita berkurang | oli menyembur |
+| 16 sejajar | lawan masuk dan sejajar di sebelah, pilotnya menengok | dari samping Johnson lewat sayapnya | pita sisa 7 | mesin kedua mendekat |
+| 17 lambai | pilot lawan melihat kerusakan lalu melambai | dari atas sayap lawan, lalu dekat kokpitnya | — | angin |
 | 18 mundur | lawan mundur, menembak sampai habis | depan lawan | pita → 0 | rentetan terpanjang |
 | 19 habis | laras berasap, sunyi | dekat laras, **gerak lambat** | pita kosong | klik kosong, detak jantung |
 | 20 kosong | waktu kembali, lawan menderu lewat | dari bawah | pita kosong | lintasan terbesar |
 | 21 salam | Johnson di kokpit, lawan menyusul dari belakangnya | dari depan pesawat Johnson | — | dua mesin |
-| 22 pergi | sayap bergoyang, lawan pulang | dari kokpit Johnson | — | goyangan sayap, mesin menjauh |
-| 23 tebing | pesawat menuju tebing putih | menempel di samping kokpit | — | laut, camar |
+| 22 pergi | sayap lawan bergoyang, lalu berbelok pulang | dari samping Johnson | — | goyangan sayap, mesin menjauh |
+| 23 tebing | tebing putih membesar di balik kaca retak; mesin batuk asap di atas ombak | dari matanya, lalu di samping kokpit | — | mesin batuk, laut, camar |
 | 24 empat | kru cemas mencari ke langit lalu menunduk, petak di belakangnya kosong | muka dari depan | — | angin, burung |
 | 25 hitung | Johnson berjalan menghitung lubang, dua kru bekerja di bawah sayap | ikut dari belakang | 0 → 200+ HOLES | satu tok tiap lubang |
-| 26 cahaya | cahaya menembus lubang sayap di sebelahnya | dari bawah sayap | 200+ HOLES | dentum rendah |
+| 26 cahaya | montir menatap lubang, sinar jatuh lewat sayap | muka montir dari depan | 200+ HOLES | dentum rendah |
 | 27 lagi | dua kru tersenyum dan melambai di depan pesawat berlubang; pesawat baru lepas landas dan terbang mendekat | muka dari depan, lalu dari belakang mereka | — | lepas landas sampai lewat di atas |
 
 Gerak lambat: satu kali, dari 0,18 detik sesudah "stops" sampai "He's out of bullets". Jam dunia dilambatkan ke 0,17 (`JW`), kamera tetap di waktu asli, selongsong terakhir masih melayang di sekitar laras, suara ikut menjauh, lintasan terbesar tepat saat waktu kembali.
@@ -58,3 +58,10 @@ Sepi yang disengaja: seluruh adegan udara, karena ceritanya dua pilot sendirian 
 | lagi | dua punggung, pesawat kecil menjauh | dua muka, lalu pesawat terbang mendekat |
 
 `cek-bidikan`: orang dekat 14% → 20%, muka 5% → 11%, kamera 0,18 → 0,28 (042: 12%, 6%, 0,48).
+
+## Putaran ketiga (tabel "052 Robert Johnson" di `motion/PENGGAMBARAN-ADEGAN.md`)
+- Bidikan mengikuti tabel di atas. Kamera luar menempel dan ikut berguncang, pesawat Johnson oleng, gumpalan awan melintas dekat; awan panorama yang berpilin dibuat hampir tidak kelihatan.
+- `cek-bidikan`: orang dekat 20% → 29%, muka 11% → 21%, gerak kamera 0,28 → 0,34, 38 bidikan.
+- Baling lawan dulu berputar di titik yang salah (bilah tiga; titik tengah kotaknya meleset 38 cm). Sekarang memakai `poros`.
+- Muka Johnson ditutup masker dan kacamata gelap stok. Pada penerbangan aslinya kacamata terbangnya diceritakan tidak dipakai; ini sengaja, supaya mukanya tidak direka, dan **belum dicek ke sumber**.
+- Belum tercapai: penembak pengebom memutar senapan mengikuti pemburu (gerakannya kecil); satu kru menghitung dengan jari di `empat`; tangan Johnson menepuk pesawat baru di `lagi`; jari terjepit di `celah` belum terbaca jelas; `salam` masih dari depan, bukan dari kursi Johnson.

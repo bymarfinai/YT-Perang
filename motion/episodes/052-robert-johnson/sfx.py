@@ -14,7 +14,7 @@ def tembak(a, z, b, v=.7, dekat=1): x = meriam(b, max(3, int((z - a) / .09)), .0
 def tertembak(a, z, b, n, v=.7):
     for i in range(n): t = a + .06 + (z - a) * i / n; C(t, kena(b + i, 2 + i % 2), v * (.7 + .3 * ((i * 7) % 3) / 2), (-.4, .3, 0, .5)[i % 4], .10, 'peluru kena' if not i else '')
 # 1-2 terjebak: mesin tersendat, tangan menghantam kanopi, angin lewat lubang
-sakit(0, A['jebak'], 1.0, 10); C(.15, ledak(11, .5), .45, -.2, .2, 'letupan mesin'); [C(t, gedebuk(12 + i, 92, .07), .55, .1) for i, t in enumerate((.5, 1.08, 1.65))]; C(.9, erang(1.1, 16, 130, .9), .22)
+kabin(0, A['jebak'], 1.0, 10); C(.15, ledak(11, .5), .45, -.2, .2, 'letupan mesin'); [C(t, gedebuk(12 + i, 92, .07), .55, .1) for i, t in enumerate((.5, 1.08, 1.65))]; C(.9, erang(1.1, 16, 130, .9), .22)
 kabin(A['jebak'], A['belakang'], 1.0, 20); [C(A['jebak'] + .25 + .57 * i, gedebuk(21 + i, 84, .08), .75, (-.2, .2)[i % 2], .1, 'pukul kanopi') for i in range(5)]; [C(A['jebak'] + .27 + .57 * i, denting(27 + i, (420, 960, 1900), .05), .22, .1) for i in range(5)]
 # 3-4 pemburu lawan muncul di belakang, lalu di cermin
 sakit(A['belakang'], A['cermin'], .8, 30); C(A['belakang'] - .1, saring(lintas(31, 2.0, 22, 90, 104, .6), None, 3000), .95, .3, .15, 'lawan masuk')
@@ -40,8 +40,9 @@ C(A['s2'] - 1.5, lintas(140, 1.7, 6, 120, 108, .5), .6, .4, .1, 'lawan lewat')
 # 14 datang lagi: dari dalam kokpit
 C(A['s2'] - .1, lintas(145, 1.9, 24, 110, 104, .5), .4, .5, .15, 'lawan berputar'); C(A['s2'], radial(b2 + .2 - A['s2'], 146, 50, rpm=batuk, kasar=.95), .7, -.2); k2 = kt('again') - .1; kabin(k2, A['s3'], 1.0, 147)
 tembak(b2, b2 + 1.5, 148, .85); tertembak(b2 + .05, b2 + 1.5, 150, 13, 1.0); C(k2 + .15, kaca(164, .9), .55, .2, .1, 'kaca panel'); [C(k2 + .2 + .3 * i, desis(.5, 165 + i), .12, .3) for i in range(4)]
+C(b1 + .75, sobek(.6, 184), .9, .2, .15, 'ekor sobek'); C(b1 + .8, ledak(185, .5), .5, .1, .15)
 # 15 lagi: ekor sobek
-sakit(A['s3'], A['sejajar'], .6, 170); tembak(b3, b3 + .95, 171, 1.0); tertembak(b3, b3 + .95, 174, 9, .95); C(b3 + .35, sobek(.6, 184), .8, .2, .15, 'ekor sobek'); C(b3 + .4, ledak(185, .6), .6, .1, .15)
+kabin(A['s3'], A['sejajar'], .9, 170); tembak(b3, b3 + .95, 171, 1.0); tertembak(b3, b3 + .95, 174, 9, .95); C(b3 + .1, saring(angin(1.1, 184, 1.), 900) * np.interp(T(1.1), [0, .06, .5, 1.1], [0, 1, .5, 0]), 1.0, 0, .1, 'oli menyembur'); C(b3 + .4, ledak(185, .6), .6, .1, .15)
 # 16-17 berdampingan: tembakan berhenti, dua mesin, angin
 sakit(A['sejajar'], A['lambai'], .65, 190); C(A['sejajar'], radial(A['mundur'] - A['sejajar'] + .1, 191, 88) * np.clip(np.linspace(.2, 1.6, N(A['mundur'] - A['sejajar'] + .1)), 0, 1), .6, .5, .08, 'lawan mendekat')
 C(A['lambai'], angin(A['mundur'] - A['lambai'], 192, .9), .8); C(A['lambai'], saring(radial(A['mundur'] - A['lambai'], 193, 50, rpm=batuk), None, 500), .5, -.3); C(kt('waves') - .02, denting(194, (880, 1320, 1760), .25), .12, .3, .35)
@@ -58,7 +59,7 @@ k = A['kosong']; C(k - .02, gedebuk(240, 44, .4), 1.1, 0, .2, 'WAKTU KEMBALI'); 
 sakit(A['salam'], A['pergi'], .65, 250); C(A['salam'], radial(A['pergi'] - A['salam'] + .1, 251, 88) * np.linspace(.3, 1, N(A['pergi'] - A['salam'] + .1)), .55, .5, .08); C(A['pergi'], saring(radial(1.4, 252, 88), None, 1800), .5, .5); C(A['pergi'], angin(A['tebing'] - A['pergi'], 253, .6), .6)
 [C(kt('rocks') + .05 + .5 * i, tutup(saring(der(.42, 254 + i), 200, 1400, 1), .15, .2), .75, .4, .1, 'sayap bergoyang') for i in range(2)]; C(kt('rocks') + 1.1, saring(lintas(256, 2.4, 14, 80, 100, .2), None, 2600), .85, .5, .2, 'lawan pulang')
 # 23 tebing putih
-sakit(A['tebing'], A['empat'], .5, 260); C(A['tebing'], laut(A['empat'] - A['tebing'], 261, 1.2), .35); [C(A['tebing'] + t, camar(262 + i), .07, p, .3, 'camar') for i, (t, p) in enumerate(((.5, -.4), (1.3, .5), (1.9, .1)))]
+kabin(A['tebing'], A['tebing'] + 1.2, .8, 260); sakit(A['tebing'] + 1.2, A['empat'], .4, 265); [C(A['tebing'] + t, ledak(270 + i, .3), (.28, .28, .24, .1, .1)[i], .2, .1, 'mesin batuk') for i, t in enumerate((.15, .7, 1.05, 1.55, 2.0))]; C(A['tebing'], laut(A['empat'] - A['tebing'], 261, 1.2), .35); [C(A['tebing'] + t, camar(262 + i), .07, p, .3, 'camar') for i, (t, p) in enumerate(((.5, -.4), (1.3, .5), (1.9, .1)))]
 # 24-26 lapangan: angin, burung, langkah, satu tok kecil tiap lubang yang dihitung
 def burung(b): d = .16; t = T(d); return tutup(nada(3300 + 900 * np.sin(TAU * (7 + b % 4) * t), d), .01, .06)
 C(A['empat'] - .05, angin(A['lagi'] - A['empat'] + .3, 270, .35), .5); [C(A['empat'] + .3 + .47 * i, burung(271 + i), .07, (-.6, .5, .1, -.2)[i % 4], .3) for i in range(14)]; C(A['empat'] + .3, langkah(5, .5, 290), .16, .2, .1); C(kt('dont') - .02, gedebuk(291, 46, .4), .7, 0, .3, 'empat petak kosong')

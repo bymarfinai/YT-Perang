@@ -511,7 +511,9 @@
     "rambut": "#4a3324",
     "baju": "#6b4a2c",
     "warnaTopi": "#5a3b24",
-    "celana": "#6f6a4c"
+    "celana": "#6f6a4c",
+    "kacamata": "hitam",
+    "warnaKacamata": "#3a2a1e"
    },
    "klip": [
     "setir",
