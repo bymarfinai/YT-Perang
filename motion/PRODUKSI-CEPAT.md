@@ -1,7 +1,7 @@
 # Produksi satu episode jalur B, cepat, dengan mutu 042
 
 Dibuat 26 Des 2026 atas permintaan user: produksi terlalu lama dan sesi panjang terlalu mahal. **Satu episode = satu sesi baru.** Sesi dimulai dari sini, lalu berhenti sesudah pratinjaunya ditunjukkan.
-Patokan mutu: 042 ("sumpah ini keren banget"), lalu 041 dan 039. Kecepatan datang dari alat dan rumus yang sudah jadi, **bukan** dari melewatkan pemeriksaan.
+Patokan mutu: **nilai minimal 9 di `motion/KARTU-SKOR.md`**, setara 039 dan 041 (keputusan user, 26 Des). Rencananya harus sudah 9 **sebelum** ada kode. Kecepatan datang dari alat dan rumus yang sudah jadi, **bukan** dari melewatkan pemeriksaan.
 
 ## 1. Siapkan container (sekali)
 1. Skill motion-format. Kalau `~/.claude/skills/motion-format` belum ada, ambil titipan privat user: alat `mcp__claude-artifacts__read_file`, slug `c8d1bdca-0d61-4083-9deb-f058c70fff0a`, `paths: ["mf.txt"]`. Berkasnya tersimpan di scratchpad; lalu:
@@ -13,6 +13,7 @@ Patokan mutu: 042 ("sumpah ini keren banget"), lalu 041 dan 039. Kecepatan datan
 ## 2. Yang dibaca (cukup ini)
 | Baca | Untuk |
 |---|---|
+| **`motion/KARTU-SKOR.md`** + `qa/contoh-adegan/patokan-*.jpg` (lihat keempatnya dulu, sebelum membaca yang lain) | wujud nilai 9, isi `rencana.md`, tiga gerbang, cara memakai juri |
 | `motion/SERAH-TERIMA.md` **hanya §4d** | aturan wajib dan daftar cek |
 | **`motion/PENGGAMBARAN-ADEGAN.md`** + `qa/contoh-adegan/banding.jpg` | cara memilih yang dilihat kamera: lima hal per baris papan, uji berdampingan |
 | `docs/NASKAH-PERANG-042-048.md`: bagian episodenya + baris episodenya di "Slow motion" dan "Siapa sedang apa" | naskah, jam yang habis, catatan fakta |
@@ -25,15 +26,16 @@ Contoh kode dicari dengan `grep` di `motion/episodes/042-old-666/scene.ed` (udar
 ## 3. Urutan kerja
 | # | Langkah | Perintah | Selesai kalau |
 |---|---|---|---|
-| 1 | **Papan**: 12–16 adegan di 3–4 tempat saja, dunia yang sama dipakai ulang | tulis `motion/episodes/<EP>/papan-claude.md` | tiap baris menjawab lima hal di `PENGGAMBARAN-ADEGAN.md`, ditambah: siapa sedang apa, bidikan, angka di layar, bunyi + sumbernya; jam yang habis, satu gerak lambat, ending tidak gantung |
+| 1 | **Rencana**: 14–19 adegan di 3–4 tempat saja, dunia yang sama dipakai ulang, tiap adegan meniru satu bidikan yang sudah terbukti | `motion/episodes/<EP>/rencana.md` (bentuknya di `KARTU-SKOR.md`), lalu `juri.py siap <EP> --rencana` | **GERBANG 1: nilai ≥ 9.** Belum lulus = tulis ulang, jangan membangun. Sesudah lulus, lengkapi jadi `papan-claude.md` (siapa sedang apa, angka di layar, bunyi + sumbernya) |
 | 2 | **Kerangka** jalan | `motion/tools/mulai.sh <EP>` | kapal, jam, gerak lambat, dan ledakan contoh kelihatan |
 | 3 | **Orang**: `motion/episodes/<EP>/tentara.json` (contoh 042), seragam yang belum ada diracik dari komponen `engine/orang-tripo.js`, `ragam-tripo.js`, `barang-tangan.js`; tokoh stok lama tidak diubah | dipanggang otomatis oleh `ep-rakit.py` | terlihat rapi dari dekat di dua sudut |
 | 4 | **Bentuk kasar SEMUA adegan dulu**: tempat, kamera, orang, waktu dari `kt()`; belum ada detail | `motion/tools/intip.sh <EP> "<satu detik per adegan>"` | satu lembar memperlihatkan ceritanya dari awal sampai akhir |
-| 5 | **Kirim lembar itu ke user**, lalu lanjut tanpa menunggu. Salah arah ketahuan di sini, bukan di akhir | SendUserFile | terkirim |
+| 5 | **GERBANG 2**: `node motion/tools/lembar-juri.cjs <EP>`, bandingkan sendiri dengan `patokan-*.jpg`. Tidak ada A = 0 atau B = 0; yang gagal dibetulkan bidikannya sekarang. Lalu **kirim lembar itu ke user** dan lanjut tanpa menunggu. Salah arah ketahuan di sini, bukan di akhir | SendUserFile | terkirim |
 | 6 | **Isi**: efek, orang tambahan, kerusakan yang menetap. Kerjakan 3–5 adegan sekaligus, lalu satu kali intip untuk semuanya | `intip.sh` | tiap adegan dilihat |
-| 7 | **Adegan terlemah** diperbaiki satu putaran khusus, dilihat ukuran besar | `intip.sh <EP> "…" --besar` | setara 042 |
+| 7 | **Adegan terlemah** diperbaiki satu putaran khusus, dilihat ukuran besar | `intip.sh <EP> "…" --besar` | setara patokan |
 | 8 | **Suara**: `motion/episodes/<EP>/sfx.py`, detiknya sama dengan konstanta adegan | `motion/tools/suara.sh <EP>` | median sekitar 14 dB, kata di bawah 0 dB paling banyak sekitar 1 dari 15, tidak pecah |
 | 9 | **Gerbang** | `python3 motion/tools/bangun-pub.py output/mf/<EP> <pub>/index.html`, lalu `gerbang.sh <EP> <pub>` dan `cek-gerak.cjs <EP> --lembar` | titik rusak 0; orang nembus, beku, dan melayang dibetulkan (`cek-tembus`, §4d no. 20); gerak lambat terasa; `cek-bidikan.cjs` + uji berdampingan; semua lembar gerak dilihat |
+| 9b | **GERBANG 3**: juri baru pada versi jadi | `lembar-juri.cjs`, `juri.py siap`, dua juri, `juri.py nilai --simpan` | **≥ 9.** Di bawah itu: perbaiki hanya adegan yang dicetak, paling banyak dua putaran, lalu lapor nilai apa adanya |
 | 10 | **Pratinjau** artefak privat; berkas data besar di samping `index.html`, di atas 64 MB kirim dua kali | `publish_files` | link sampai ke user |
 | 11 | **Simpan** | `motion/tools/simpan.sh <EP>`, perbarui `AGENTS.md` §6, commit, push | selesai, tunggu jawaban user |
 
@@ -64,7 +66,7 @@ Episode 047–059: tugas dan catatan khususnya ada di `motion/TUGAS-047-059.md`.
   - Data aset di atas 30 MB dipecah otomatis oleh `bangun-pub.py` (`glb-data-2.js`), karena artefak menolak berkas di atas 32 MiB. Terbitkan **semua** berkas di folder pub.
   - Kalau `cek-campur.py` masih menghitung sampel pecah, ulangi `suara.sh` dengan `PLAFON=.90` di depannya.
 
-## 5. Yang membuat hasilnya setara 042
+## 5. Yang membuat hasilnya setara patokan
 - **Satu kalimat = satu kata kerja yang kelihatan dilakukan.** Penonton ada di tempat kejadian, bukan melihat model kapal berputar.
 - **Kamera punya alasan** dan jarang melihat benda dari jauh terlalu lama. Dalam dan luar bergantian.
 - **Akibat menetap:** lubang, api, dan kerusakan ikut sampai adegan akhir.
