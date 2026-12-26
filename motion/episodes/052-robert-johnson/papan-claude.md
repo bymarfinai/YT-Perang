@@ -74,3 +74,11 @@ Sepi yang disengaja: seluruh adegan udara, karena ceritanya dua pilot sendirian 
 - Tangan stok berupa kepalan tanpa jari terpisah, jadi "empat jari" di `celah` terbaca sebagai satu tangan yang mendorong.
 
 `cek-bidikan`: orang dekat 29% → 21%, muka 21% → 16% (salam, hitung, dan lagi sekarang dari kursi atau dekat tangan), gerak kamera 0,34 → 0,32, 40 bidikan.
+
+## Putaran kartu skor (26 Des)
+- Adegan 1–6, 8, 9, 13–15, 18–20, 23 dipilih user: kamera dan susunannya tidak diubah, hanya tangannya. Tangan memakai `pegang()` di gagang kanopi (1, 2, 11, 12, 15), gagang senapan mesin (9), bingkai kanopi (27), dan kapur (24, 25).
+- Sudut baru: 11 dari pangkuan pilot, 12 dari atas celah dengan ukuran 6 inci, 21 dari balik bahu pilot lawan, 22 mengikuti lawan menuju matahari, 24 papan tulis (empat pesawat dicoret), 25 lingkaran kapur di lubang, 26 kamera naik sampai seluruh pesawat kelihatan, 27 ditutup di depan baling-baling.
+- `celah`: badan Johnson dikecilkan 14% di adegan itu saja, supaya kepala besar gaya kartunnya muat di bawah kanopi.
+- Nilai juri: 8,1 (kartu lama) → 8,7 (kartu baru, juri sesi induk) → putaran 1: 8,9 (sudut berani 48%) → putaran 2: **8,8** (total 9,3, cerita 8,8, sudut berani 57%). Belum 9. Sesudah putaran 2, adegan 21 (kaca pucat dilepas) dan 22 (kamera mendekat) diperbaiki lagi dan **belum dinilai ulang**, karena jatahnya dua putaran.
+- Yang menahan nilai menurut juri: 27 dan 8 (keadaan tidak berubah), 7 (formasi kecil), 6 dan 13 (gambar serangan mirip), 2 (mengulang 1). Sebagian adegan pilihan user.
+- `cek-tembus`: NEMBUS 0, tangan TEMBUS 0. Sisa: telapak kaki 10 cm di atas lantai di `celah`, dan empat orang duduk yang gerakannya kecil.
