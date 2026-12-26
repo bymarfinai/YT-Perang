@@ -32,7 +32,7 @@ Contoh kode dicari dengan `grep` di `motion/episodes/042-old-666/scene.ed` (udar
 | 6 | **Isi**: efek, orang tambahan, kerusakan yang menetap. Kerjakan 3–5 adegan sekaligus, lalu satu kali intip untuk semuanya | `intip.sh` | tiap adegan dilihat |
 | 7 | **Adegan terlemah** diperbaiki satu putaran khusus, dilihat ukuran besar | `intip.sh <EP> "…" --besar` | setara 042 |
 | 8 | **Suara**: `motion/episodes/<EP>/sfx.py`, detiknya sama dengan konstanta adegan | `motion/tools/suara.sh <EP>` | median sekitar 14 dB, kata di bawah 0 dB paling banyak sekitar 1 dari 15, tidak pecah |
-| 9 | **Gerbang** | `python3 motion/tools/bangun-pub.py output/mf/<EP> <pub>/index.html`, lalu `gerbang.sh <EP> <pub>` dan `cek-gerak.cjs <EP> --lembar` | titik rusak 0, tiap temuan dibetulkan atau dijelaskan, semua lembar gerak dilihat |
+| 9 | **Gerbang** | `python3 motion/tools/bangun-pub.py output/mf/<EP> <pub>/index.html`, lalu `gerbang.sh <EP> <pub>` dan `cek-gerak.cjs <EP> --lembar` | titik rusak 0; orang nembus, beku, dan melayang dibetulkan (`cek-tembus`, §4d no. 20); gerak lambat terasa; semua lembar gerak dilihat |
 | 10 | **Pratinjau** artefak privat; berkas data besar di samping `index.html`, di atas 64 MB kirim dua kali | `publish_files` | link sampai ke user |
 | 11 | **Simpan** | `motion/tools/simpan.sh <EP>`, perbarui `AGENTS.md` §6, commit, push | selesai, tunggu jawaban user |
 

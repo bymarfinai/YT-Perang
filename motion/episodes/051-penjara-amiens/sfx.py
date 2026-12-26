@@ -7,7 +7,7 @@ A = lambda w, n=0, d=.1: kt(w, n) - d
 romb, sel, lorong, jam, udara, halaman, rendah, bom = A('and', 1), A('but'), A('some'), A('its', 0, .32), A('its', 1, .12), A('more'), A('the', 4), A('the', 6)
 asap, gedung, pintu, kejar, kokpit, lihat, lari, batal = A('nobody'), A('the', 8), A('blow'), A('and', 4), A('up'), A('and', 5), A('running', 0, .06), A('so', 1)
 desa, tangkap, sepi, pulang, tutup_ = A('two'), A('and', 7), A('a', 2), A('and', 9), A('and', 10)
-HT, HG, HP, SLa = kt('hit'), kt('hit', 1), kt('blow') + .08, 45.45
+HT, HG, HP, SLa = kt('hit'), kt('hit', 1), kt('blow') + .08, 45.62
 def dingin(a, z, v, b, s=.35): C(a - .1, angin(z - a + .25, b, s), v, 0, .08)
 def ruang(a, z, v, b): C(a - .1, saring(angin(z - a + .25, b, .1), None, 500), v, 0, .2)                        # gema ruang batu
 def terbang_(a, z, v, b, f=60, **k): C(a - .05, radial(z - a + .15, b, f, kasar=.8, **k), v, 0, .05); C(a, angin(z - a + .1, b + 5, .3), v * .6)
@@ -48,6 +48,7 @@ ruang(pintu, kejar, 1.0, 160); C(HP, ledak(161, 1.1), 1.15, 0, .3, 'pintu jebol'
 terbang_(kejar, kokpit, 1.15, 170, 62); C(kejar, gedebuk(171, 46, .3), .7, 0, .15); lewat_(kejar + 1.4, 172, .5, -.5); detik(kejar + .1, kokpit, .30, .42)
 kabin(kokpit, SLa, 1.15, 180); detik(kokpit + .1, SLa, .34, .62, .5); C(kokpit, saring(der(SLa - kokpit, 181), 1500, 5000, 1) * lambat(SLa - kokpit, 182, 38, 0, 1) ** 5, .16, .3, .05, 'panel bergetar'); C(kt('hole') - .05, gedebuk(183, 62, .14), .4, 0, .1); C(kt('call') - .03, gedebuk(184, 48, .28), .75, 0, .15); [C(t, denting(185 + i, (900, 2100), .02), .15, .3) for i, t in enumerate((40.3, 41.6, 42.5))]
 C(kt('sees') - .1, saring(radial(SLa - kt('sees') + .1, 189, 60, rpm=lambda u: 1 + .12 * u), None, 900), .5)
+[C(SLa - .40 + .09 * i, gedebuk(300 + i, 120 + 18 * i, .05), .45, (-.4, .4)[i % 2], .15, 'bata lepas') for i in range(4)]
 # 15 gerak lambat: semua menjauh, tinggal jantung
 d = lari - SLa; C(SLa - .02, gedebuk(190, 40, .4), .8, 0, .3); C(SLa, tutup(saring(radial(d, 191, 38, rpm=lambda u: .45 + .55 * np.exp(-u * 8)), None, 250), .02, .10), 1.0); C(SLa + .1, tutup(saring(angin(d - .1, 192, .2), None, 800), .3, .1), .45); [C(SLa + .22 + .60 * i, jantung(193), .66 + .05 * i, 0, .08, 'jantung') for i in range(4)]
 [C(SLa + .5 + .42 * i, saring(langkah(1, .3, 194 + i), 150, 1400), .22, (-.3, .3)[i % 2], .35, 'langkah lambat') for i in range(4)]
