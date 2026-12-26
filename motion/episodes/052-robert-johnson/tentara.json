@@ -1,0 +1,312 @@
+{
+ "_": "Pilot P-47 (hanya dari belakang/samping, bermasker oksigen), pilot lawan (siluet, tanpa nama), dua penembak pengebom, kru lapangan. node tools/tripo/panggang-tokoh.cjs 052-robert-johnson",
+ "raut": [
+  "neutral",
+  "worried",
+  "takut",
+  "shock",
+  "stern",
+  "sad",
+  "tegang"
+ ],
+ "klip": {
+  "setir": [
+   "tripo:sit",
+   2.0,
+   6.8,
+   "stern",
+   10,
+   {
+    "duduk": {
+     "lantai": 0.41,
+     "maju": 0.5,
+     "tangan": [
+      0.05,
+      0.1,
+      0.36
+     ]
+    }
+   }
+  ],
+  "dorong": [
+   "tripo:sit",
+   2.0,
+   6.8,
+   "tegang",
+   10,
+   {
+    "duduk": {
+     "lantai": 0.41,
+     "maju": 0.42,
+     "tangan": [
+      0.13,
+      0.84,
+      0.42
+     ]
+    }
+   }
+  ],
+  "dorong2": [
+   "tripo:sit",
+   2.0,
+   6.8,
+   "tegang",
+   10,
+   {
+    "duduk": {
+     "lantai": 0.41,
+     "maju": 0.42,
+     "tangan": [
+      0.14,
+      0.7,
+      0.26
+     ]
+    }
+   }
+  ],
+  "lindung": [
+   "tripo:sit",
+   2.0,
+   6.8,
+   "takut",
+   10,
+   {
+    "duduk": {
+     "lantai": 0.41,
+     "maju": 0.4,
+     "tangan": [
+      0.12,
+      0.8,
+      0.1
+     ]
+    }
+   }
+  ],
+  "lambaiA": [
+   "tripo:sit",
+   2.0,
+   6.8,
+   "neutral",
+   10,
+   {
+    "duduk": {
+     "lantai": 0.41,
+     "maju": 0.5,
+     "tangan": [
+      0.2,
+      0.84,
+      0.26
+     ]
+    }
+   }
+  ],
+  "lambaiB": [
+   "tripo:sit",
+   2.0,
+   6.8,
+   "neutral",
+   10,
+   {
+    "duduk": {
+     "lantai": 0.41,
+     "maju": 0.5,
+     "tangan": [
+      0.2,
+      0.78,
+      0.46
+     ]
+    }
+   }
+  ],
+  "tembak": [
+   "⚔berdiri-tembak",
+   0,
+   2.4,
+   "stern"
+  ],
+  "bidik": [
+   "⚔berdiri-bidik",
+   0,
+   3,
+   "stern"
+  ],
+  "lari": [
+   "tripo:run",
+   0,
+   0,
+   "tegang"
+  ],
+  "jalan": [
+   "tripo:walk",
+   0,
+   0,
+   "worried"
+  ],
+  "diam": [
+   "tripo:idle",
+   0,
+   5,
+   "sad",
+   8
+  ],
+  "lesu": [
+   "tripo:depressed",
+   0,
+   4,
+   "sad",
+   8
+  ],
+  "toleh": [
+   "tripo:look_around",
+   0,
+   7,
+   "worried",
+   8
+  ],
+  "lambai": [
+   "tripo:greet_01",
+   0,
+   0,
+   "neutral"
+  ],
+  "angkat": [
+   "tripo:lift_heavy",
+   0,
+   4.5,
+   "tegang"
+  ]
+ },
+ "orang": {
+  "rj": {
+   "resep": "penerbang",
+   "ubah": {
+    "kumis": null,
+    "kulit": "#e2b08a",
+    "rambut": "#4a3324",
+    "baju": "#6b4a2c",
+    "warnaTopi": "#5a3b24",
+    "celana": "#6f6a4c"
+   },
+   "klip": [
+    "setir",
+    "dorong",
+    "dorong2",
+    "lindung",
+    "jalan",
+    "toleh",
+    "diam"
+   ]
+  },
+  "mp": {
+   "resep": "penerbang",
+   "ubah": {
+    "kumis": null,
+    "kulit": "#d9a882",
+    "rambut": "#3a2a20",
+    "baju": "#4a5258",
+    "warnaTopi": "#2f2a26",
+    "celana": "#555c60"
+   },
+   "klip": [
+    "setir",
+    "lambaiA",
+    "lambaiB"
+   ]
+  },
+  "ga": {
+   "resep": "penerbang",
+   "ubah": {
+    "kulit": "#d9a07a",
+    "rambut": "#3a2a20",
+    "baju": "#6b5a3c",
+    "warnaTopi": "#7a5636"
+   },
+   "klip": [
+    "tembak",
+    "bidik",
+    "toleh"
+   ]
+  },
+  "gb": {
+   "resep": "penerbang",
+   "ubah": {
+    "kulit": "#8a5a3a",
+    "rambut": "#17110f",
+    "baju": "#74532f",
+    "warnaTopi": "#3f2c20",
+    "celana": "#857a58"
+   },
+   "klip": [
+    "tembak",
+    "bidik",
+    "toleh"
+   ]
+  },
+  "t1": {
+   "resep": "teknisi",
+   "ubah": {
+    "headset": null
+   },
+   "klip": [
+    "lari",
+    "diam",
+    "lesu",
+    "angkat",
+    "toleh",
+    "lambai",
+    "jalan"
+   ]
+  },
+  "t2": {
+   "resep": "teknisi",
+   "ubah": {
+    "headset": null,
+    "kulit": "#8a5a3a",
+    "rambut": "#17110f",
+    "baju": "#6b7048"
+   },
+   "klip": [
+    "lari",
+    "diam",
+    "lesu",
+    "angkat",
+    "toleh",
+    "lambai",
+    "jalan"
+   ]
+  },
+  "t3": {
+   "resep": "amerika44-8",
+   "ubah": {
+    "topi": null
+   },
+   "klip": [
+    "lari",
+    "diam",
+    "lesu",
+    "angkat",
+    "toleh",
+    "lambai",
+    "jalan"
+   ]
+  },
+  "t4": {
+   "resep": "penerbang",
+   "ubah": {
+    "kulit": "#edc0a0",
+    "baju": "#5c4a34",
+    "celana": "#6f6a4c",
+    "topi": null,
+    "rambut": "#8a5a34"
+   },
+   "klip": [
+    "lari",
+    "diam",
+    "lesu",
+    "toleh",
+    "lambai",
+    "jalan"
+   ]
+  }
+ }
+}
