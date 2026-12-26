@@ -1,6 +1,6 @@
 # Naskah 042 · Old 666, versi urgensi
 
-26 Des 2026. **Draf, menunggu persetujuan user.** Dasarnya naskah 042 di `main` (`docs/NASKAH-PERANG-042-048.md`); kalau disetujui, versi ini menggantikan teks di sana dan di `episodes/042-old-666/narasi.txt`. 200 kata, sekitar 73 detik (2,73 kata/dtk, tanpa jeda).
+26 Des 2026. **Disetujui user 26 Des 2026.** Dasarnya naskah 042 di `main` (`docs/NASKAH-PERANG-042-048.md`); versi ini menggantikan teks di sana dan di `episodes/042-old-666/narasi.txt`. 200 kata, sekitar 73 detik (2,73 kata/dtk, tanpa jeda).
 
 **Jamnya:** 22 menit terbang lurus. Yang mengejar: pesawat tempur yang harus naik ke 25.000 kaki. Di layar, jamnya berupa **pita foto pantai yang terisi**, bukan hanya angka, jadi penonton melihat sendiri tinggal berapa.
 

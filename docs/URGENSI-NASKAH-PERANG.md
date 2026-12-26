@@ -1,6 +1,6 @@
 # Urgensi: tiap cerita perang punya jam
 
-26 Des 2026, permintaan user: penonton harus merasa waktunya hampir habis. **Usulan, belum disetujui.**
+26 Des 2026, permintaan user: penonton harus merasa waktunya hampir habis. **Rasanya disetujui user** lewat contoh Tirpitz dan 042.
 
 ## Resep
 1. **Yang dipertaruhkan:** apa yang hilang kalau telat (pulau menyerah, kapal meledak).
