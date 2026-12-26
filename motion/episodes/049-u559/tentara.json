@@ -1,0 +1,479 @@
+{
+ "_": "Awak kapal perusak Inggris (sekoci, bom laut), dua orang yang masuk dan pelayan kantin (hanya dari belakang), awak kapal selam, pemecah sandi. Diracik dari komponen tokoh stok, tanpa lambang. node tools/tripo/panggang-tokoh.cjs 049-u559",
+ "raut": [
+  "neutral",
+  "worried",
+  "stern",
+  "tegang",
+  "takut",
+  "shock",
+  "sad"
+ ],
+ "klip": {
+  "diam": [
+   "tripo:idle",
+   0,
+   5,
+   "tegang",
+   8
+  ],
+  "toleh": [
+   "tripo:look_around",
+   0,
+   7,
+   "worried",
+   8
+  ],
+  "kaget": [
+   "tripo:frightened",
+   0,
+   3.3,
+   "shock"
+  ],
+  "panjat": [
+   "tripo:climb",
+   0,
+   0,
+   "tegang"
+  ],
+  "renang": [
+   "tripo:swim",
+   0,
+   0,
+   "tegang"
+  ],
+  "lesu": [
+   "tripo:depressed",
+   0,
+   4,
+   "sad",
+   8
+  ],
+  "dayung": [
+   "tripo:sit",
+   2.0,
+   6.8,
+   "tegang",
+   10,
+   {
+    "duduk": {"sikap": [6.7, 0.05], 
+     "lantai": 0.43,
+     "maju": 0.36,
+     "tangan": [
+      0.13,
+      0.4,
+      0.46
+     ]
+    }
+   }
+  ],
+  "juru": [
+   "tripo:sit",
+   2.0,
+   6.8,
+   "stern",
+   10,
+   {
+    "duduk": {"sikap": [6.7, 0.05], 
+     "lantai": 0.46,
+     "maju": 0.36,
+     "tangan": [
+      0.1,
+      0.4,
+      0.3
+     ]
+    }
+   }
+  ],
+  "tulis": [
+   "tripo:sit",
+   2.0,
+   6.8,
+   "stern",
+   10,
+   {
+    "duduk": {"sikap": [6.7, 0.05], 
+     "lantai": 0.46,
+     "maju": 0.36,
+     "tangan": [
+      0.13,
+      0.5,
+      0.5
+     ]
+    }
+   }
+  ],
+  "lambai": [
+   "tripo:greet_01",
+   0,
+   0,
+   "tegang"
+  ],
+  "aba": [
+   "tripo:greet_01",
+   0,
+   0,
+   "stern"
+  ],
+  "lari": [
+   "tripo:run",
+   0,
+   0,
+   "tegang"
+  ],
+  "angkat": [
+   "tripo:lift_heavy",
+   0,
+   4.5,
+   "tegang"
+  ],
+  "catat": [
+   "tripo:play_mobile_game",
+   0,
+   5,
+   "stern",
+   8
+  ]
+ },
+ "orang": {
+  "fs": {
+   "resep": "nelayan",
+   "ubah": {
+    "janggut": "",
+    "kumis": null,
+    "pola": "",
+    "atasan": "kemeja",
+    "topi": "",
+    "celana": "#252c40",
+    "sepatu": "#1a1a1e",
+    "wajah": {
+     "alis": 1.1,
+     "hidung": [
+      1,
+      1,
+      1.15
+     ],
+     "mata": 0.95
+    },
+    "nama": "Perwira basah",
+    "kulit": "#eebd98",
+    "rambut": "#33241c",
+    "gaya": "rapi",
+    "baju": "#d9d6ca",
+    "kaos": "#e6e2d6",
+    "lengan": "gulung"
+   },
+   "klip": [
+    "diam",
+    "toleh",
+    "kaget",
+    "panjat"
+   ]
+  },
+  "gz": {
+   "resep": "nelayan",
+   "ubah": {
+    "janggut": "",
+    "kumis": null,
+    "pola": "",
+    "atasan": "jersey",
+    "topi": "kupluk", "warnaTopi": "#4a463c", "pitaTopi": "#3e3a32",
+    "celana": "#232a3c",
+    "sepatu": "#1a1a1e",
+    "wajah": {
+     "alis": 1.1,
+     "hidung": [
+      1,
+      1,
+      1.15
+     ],
+     "mata": 0.95
+    },
+    "nama": "Kelasi basah",
+    "kulit": "#e8b48f",
+    "rambut": "#7a4a26",
+    "gaya": "cepak",
+    "baju": "#2f3d5c",
+    "lengan": "gulung",
+    "kaos": "#2f3d5c"
+   },
+   "klip": [
+    "diam",
+    "toleh",
+    "kaget",
+    "panjat"
+   ]
+  },
+  "br": {
+   "resep": "nelayan",
+   "ubah": {
+    "janggut": "",
+    "kumis": null,
+    "pola": "",
+    "atasan": "rompi",
+    "topi": "",
+    "celana": "#3a3a40",
+    "sepatu": "#1a1a1e",
+    "wajah": {
+     "alis": 1.1,
+     "hidung": [
+      1,
+      1,
+      1.15
+     ],
+     "mata": 0.95
+    },
+    "nama": "Pelayan kantin",
+    "kulit": "#f3cdb4",
+    "rambut": "#a87842",
+    "gaya": "acak",
+    "rompi": "#4a4238",
+    "baju": "#e4dfd0",
+    "kaos": "#e4dfd0",
+    "lengan": "gulung",
+    "gemuk": -0.04
+   },
+   "klip": [
+    "diam",
+    "panjat",
+    "renang",
+    "lesu"
+   ]
+  },
+  "s1": {
+   "resep": "nelayan",
+   "ubah": {
+    "janggut": "",
+    "kumis": null,
+    "pola": "",
+    "atasan": "jersey",
+    "topi": "kupluk",
+    "celana": "#232a3c",
+    "sepatu": "#1a1a1e",
+    "wajah": {
+     "alis": 1.1,
+     "hidung": [
+      1,
+      1,
+      1.15
+     ],
+     "mata": 0.95
+    },
+    "kulit": "#e2ad85",
+    "rambut": "#231b18",
+    "gaya": "cepak",
+    "warnaTopi": "#26304a",
+    "pitaTopi": "#202840",
+    "baju": "#2a3550",
+    "kaos": "#2a3550"
+   },
+   "klip": [
+    "dayung",
+    "diam",
+    "lambai",
+    "lari"
+   ]
+  },
+  "s2": {
+   "resep": "nelayan",
+   "ubah": {
+    "janggut": "",
+    "kumis": null,
+    "pola": "",
+    "atasan": "jersey",
+    "topi": "",
+    "celana": "#232a3c",
+    "sepatu": "#1a1a1e",
+    "wajah": {
+     "alis": 1.1,
+     "hidung": [
+      1,
+      1,
+      1.2
+     ],
+     "iris": "#4f8a6a",
+     "alisWarna": "#a3551f",
+     "bintik": 1
+    },
+    "kulit": "#f0c7a8",
+    "rambut": "#b5622c",
+    "gaya": "cepak",
+    "baju": "#c9bfa4",
+    "kaos": "#c9bfa4"
+   },
+   "klip": [
+    "dayung",
+    "diam",
+    "angkat",
+    "toleh",
+    "lambai"
+   ]
+  },
+  "s3": {
+   "resep": "nelayan",
+   "ubah": {
+    "janggut": "pendek",
+    "kumis": null,
+    "pola": "",
+    "atasan": "kemeja",
+    "topi": "piring",
+    "celana": "#2a3145",
+    "sepatu": "#1a1a1e",
+    "wajah": {
+     "alis": 1.1,
+     "hidung": [
+      1,
+      1,
+      1.15
+     ],
+     "mata": 0.95
+    },
+    "kulit": "#d9a07a",
+    "rambut": "#3a2a20",
+    "gaya": "cepak",
+    "warnaTopi": "#6d747c",
+    "baju": "#a48d63",
+    "kaos": "#a48d63"
+   },
+   "klip": [
+    "dayung",
+    "angkat",
+    "diam",
+    "toleh",
+    "lari"
+   ]
+  },
+  "s4": {
+   "resep": "nelayan",
+   "ubah": {
+    "janggut": "",
+    "kumis": null,
+    "pola": "",
+    "atasan": "jersey",
+    "topi": "piring",
+    "celana": "#232a3c",
+    "sepatu": "#1a1a1e",
+    "wajah": {
+     "alis": 1.1,
+     "hidung": [
+      1,
+      1,
+      1.15
+     ],
+     "mata": 0.95
+    },
+    "kulit": "#eebd98",
+    "rambut": "#4a3222",
+    "warnaTopi": "#5f666e",
+    "baju": "#2c3854",
+    "lengan": "gulung",
+    "kaos": "#2c3854"
+   },
+   "klip": [
+    "dayung",
+    "angkat",
+    "toleh",
+    "diam"
+   ]
+  },
+  "s5": {
+   "resep": "laksamana",
+   "ubah": {
+    "rambut": "#4a3a2c",
+    "janggut": "penuh",
+    "kumis": "#4a3a2c",
+    "warnaTopi": "#ece8dc",
+    "pitaTopi": "#1a1d26",
+    "baju": "#262c3c",
+    "kancing": "#262c3c",
+    "celana": "#232838"
+   },
+   "klip": [
+    "diam",
+    "aba",
+    "toleh",
+    "juru"
+   ]
+  },
+  "j1": {
+   "resep": "nelayan",
+   "ubah": {
+    "janggut": "pendek",
+    "kumis": null,
+    "pola": "",
+    "atasan": "kemeja",
+    "topi": "",
+    "celana": "#4b524f",
+    "sepatu": "#1a1a1e",
+    "wajah": {
+     "alis": 1.1,
+     "hidung": [
+      1,
+      1,
+      1.15
+     ],
+     "mata": 0.95
+    },
+    "kulit": "#efc3a2",
+    "rambut": "#8a6a3e",
+    "gaya": "acak",
+    "baju": "#5c6660",
+    "lengan": "gulung",
+    "kaos": "#5c6660"
+   },
+   "klip": [
+    "renang",
+    "panjat",
+    "lari",
+    "kaget"
+   ]
+  },
+  "j2": {
+   "resep": "nelayan",
+   "ubah": {
+    "janggut": "penuh",
+    "kumis": "#2a1e18",
+    "pola": "",
+    "atasan": "jersey",
+    "topi": "",
+    "celana": "#454a48",
+    "sepatu": "#1a1a1e",
+    "wajah": {
+     "alis": 1.1,
+     "hidung": [
+      1,
+      1,
+      1.15
+     ],
+     "mata": 0.95
+    },
+    "kulit": "#e3b08c",
+    "rambut": "#2a1e18",
+    "gaya": "cepak",
+    "baju": "#77756a",
+    "kaos": "#77756a"
+   },
+   "klip": [
+    "renang",
+    "panjat",
+    "lari",
+    "kaget"
+   ]
+  },
+  "pk": {
+   "resep": "penyandi",
+   "klip": [
+    "tulis",
+    "toleh"
+   ]
+  },
+  "pf": {
+   "resep": "profesor",
+   "klip": [
+    "diam",
+    "catat",
+    "toleh"
+   ]
+  }
+ }
+}
