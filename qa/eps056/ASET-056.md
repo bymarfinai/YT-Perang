@@ -16,6 +16,7 @@ Asap, api, ledakan, air, pohon, dan tanah tidak dibuat di sini: pakai kit alam d
 
 **Belum pasti**
 - Letak dahan dan bercak cat perkiraan. Warna kapal museum perkiraan.
+- Berkas `kapal-pulau-42` besar (20 MB) karena daunnya banyak: pakai `@1024` di `glb.txt` dan cukup satu di adegan.
 - Kemiripan belum dibandingkan dengan foto asli.
 - Seragam yang mungkin belum ada di tokoh stok: pelaut Belanda 1942 seragam tropis. Cek dulu sebelum merakit adegan.
 
