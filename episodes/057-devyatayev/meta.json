@@ -1,0 +1,15 @@
+{
+  "no": 57,
+  "slug": "057-devyatayev",
+  "title": "Stealing a Bomber",
+  "lang": "en",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Mikhail_Devyataev",
+    "https://historynet.com/devyatayev/"
+  ],
+  "status": "script",
+  "voice": "Kokoro am_michael (gratis), motion/tools/vo-gratis.py; jeda 2,2 dtk untuk gerak lambat",
+  "vo_pending": false,
+  "note": "Naskah: docs/NASKAH-049-052.md atau docs/NASKAH-053-059.md. Diminta diproduksi user 26 Des 2026.",
+  "fix": {}
+}
