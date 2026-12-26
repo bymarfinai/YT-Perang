@@ -1,0 +1,3 @@
+nineteen forty one => 1941
+an eighty eight => an 88
+another eighty eight => another 88

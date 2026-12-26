@@ -1,0 +1,395 @@
+{
+ "_": "Awak tank Soviet (racikan: awakTank + helm bantalan, terusan biru tua), infanteri dan awak meriam Jerman 1941 (jerman44, seragam sama, tanpa lambang). node tools/tripo/panggang-tokoh.cjs 047-kv-raseiniai",
+ "raut": [
+  "neutral",
+  "worried",
+  "takut",
+  "shock",
+  "stern",
+  "sad",
+  "tegang"
+ ],
+ "klip": {
+  "kemudi": [
+   "tripo:sit",
+   2.0,
+   6.8,
+   "tegang",
+   10,
+   {
+    "duduk": {
+     "maju": 0.5,
+     "tangan": [
+      0.2,
+      0.2,
+      0.38
+     ]
+    }
+   }
+  ],
+  "tembakmg": [
+   "tripo:sit",
+   2.0,
+   6.8,
+   "stern",
+   10,
+   {
+    "duduk": {
+     "maju": 0.42,
+     "tangan": [
+      0.07,
+      0.44,
+      0.44
+     ]
+    }
+   }
+  ],
+  "kaget": [
+   "tripo:frightened",
+   0,
+   3.3,
+   "shock"
+  ],
+  "takut": [
+   "tripo:afraid",
+   0,
+   2.6,
+   "takut"
+  ],
+  "jongkok": [
+   "tripo:shoot",
+   2.2,
+   6,
+   "stern"
+  ],
+  "angkat": [
+   "tripo:lift_heavy",
+   0,
+   4.5,
+   "tegang"
+  ],
+  "toleh": [
+   "tripo:look_around",
+   0,
+   7,
+   "worried",
+   8
+  ],
+  "diam": [
+   "tripo:idle",
+   0,
+   5,
+   "sad",
+   8
+  ],
+  "lesu": [
+   "tripo:depressed",
+   0,
+   4,
+   "sad",
+   8
+  ],
+  "jalan": [
+   "tripo:walk",
+   0,
+   0,
+   "tegang"
+  ],
+  "lari": [
+   "tripo:run",
+   0,
+   0,
+   "takut"
+  ],
+  "renang": [
+   "tripo:swim",
+   0,
+   0,
+   "tegang"
+  ],
+  "tunjuk": [
+   "tripo:greet_02",
+   0,
+   3,
+   "stern"
+  ],
+  "siagamundur": [
+   "⚔tripo-kaget-mundur",
+   0,
+   3.3,
+   "shock"
+  ],
+  "siagarunduk": [
+   "⚔tripo-kaget-merunduk",
+   0,
+   2.6,
+   "takut"
+  ],
+  "siaga": [
+   "⚔tripo-diam-siaga",
+   0,
+   3,
+   "stern"
+  ],
+  "patroli": [
+   "⚔tripo-patroli",
+   0,
+   0,
+   "stern"
+  ],
+  "runduk": [
+   "⚔merunduk-siaga",
+   0,
+   0,
+   "tegang"
+  ],
+  "laribawa": [
+   "⚔lari-siaga",
+   0,
+   0,
+   "tegang"
+  ],
+  "bidikjongkok": [
+   "⚔merunduk-bidik",
+   0,
+   2.75,
+   "stern"
+  ],
+  "barisjalan": [
+   "⚔jalan-sandang",
+   0,
+   0,
+   "stern"
+  ]
+ },
+ "orang": {
+  "s1": {
+   "resep": "awakTank",
+   "ubah": {
+    "kulit": "#edc0a0",
+    "baju": "#3b424c",
+    "celana": "#383f49",
+    "kaos": "#7a7350",
+    "warnaTopi": "#2a2826",
+    "pitaTopi": "#1b1a19",
+    "kulitnya": "#3a2a1f",
+    "rambut": "#4a3222"
+   },
+   "klip": [
+    "kemudi",
+    "lesu"
+   ]
+  },
+  "s2": {
+   "resep": "awakTank-2",
+   "ubah": {
+    "kulit": "#e2b08a",
+    "baju": "#3b424c",
+    "celana": "#383f49",
+    "kaos": "#7a7350",
+    "warnaTopi": "#2a2826",
+    "pitaTopi": "#1b1a19",
+    "kulitnya": "#3a2a1f",
+    "rambut": "#2a1e18"
+   },
+   "klip": [
+    "tembakmg",
+    "toleh"
+   ]
+  },
+  "s3": {
+   "resep": "awakTank-3",
+   "ubah": {
+    "kulit": "#f0c7a8",
+    "baju": "#3b424c",
+    "celana": "#383f49",
+    "kaos": "#7a7350",
+    "warnaTopi": "#2a2826",
+    "pitaTopi": "#1b1a19",
+    "kulitnya": "#3a2a1f",
+    "rambut": "#8a6a3c"
+   },
+   "klip": [
+    "tembakmg",
+    "kaget"
+   ]
+  },
+  "g1": {
+   "resep": "jerman44-2",
+   "ubah": {
+    "ransel": false,
+    "baju": "#6f7a70",
+    "celana": "#666c6c",
+    "topi": "helmJerman",
+    "warnaTopi": "#596058",
+    "pola": null,
+    "rambut": "#7a4a28"
+   },
+   "klip": [
+    "jongkok",
+    "angkat",
+    "lari",
+    "jalan",
+    "toleh",
+    "kaget",
+    "takut",
+    "tunjuk",
+    "renang"
+   ]
+  },
+  "g2": {
+   "resep": "jerman44-3",
+   "ubah": {
+    "pola": null,
+    "ransel": false,
+    "baju": "#6f7a70",
+    "celana": "#666c6c",
+    "topi": "helmJerman",
+    "warnaTopi": "#596058",
+    "rambut": "#4a3222"
+   },
+   "klip": [
+    "jongkok",
+    "angkat",
+    "lari",
+    "jalan",
+    "toleh",
+    "kaget",
+    "takut",
+    "renang",
+    "lesu"
+   ]
+  },
+  "g3": {
+   "resep": "jerman44-5",
+   "klip": [
+    "jongkok",
+    "angkat",
+    "lari",
+    "jalan",
+    "toleh",
+    "kaget",
+    "renang",
+    "diam"
+   ],
+   "ubah": {
+    "baju": "#6f7a70",
+    "celana": "#666c6c",
+    "topi": "helmJerman",
+    "warnaTopi": "#596058",
+    "pola": null,
+    "rambut": "#2f231a"
+   }
+  },
+  "g4": {
+   "resep": "jerman44-7",
+   "ubah": {
+    "pola": null,
+    "ransel": false,
+    "baju": "#6f7a70",
+    "celana": "#666c6c",
+    "topi": "helmJerman",
+    "warnaTopi": "#596058",
+    "rambut": "#8a6238"
+   },
+   "klip": [
+    "jongkok",
+    "angkat",
+    "lari",
+    "jalan",
+    "takut",
+    "kaget",
+    "renang",
+    "diam"
+   ]
+  },
+  "p1": {
+   "resep": "jerman44-10",
+   "ubah": {
+    "ransel": false,
+    "pola": null,
+    "baju": "#6f7a70",
+    "celana": "#666c6c",
+    "topi": "helmJerman",
+    "warnaTopi": "#596058",
+    "rambut": "#6a4028"
+   },
+   "klip": [
+    "patroli",
+    "siaga",
+    "siagamundur",
+    "runduk",
+    "laribawa",
+    "barisjalan"
+   ]
+  },
+  "p2": {
+   "resep": "jerman44-13",
+   "ubah": {
+    "pola": null,
+    "baju": "#6f7a70",
+    "celana": "#666c6c",
+    "topi": "helmJerman",
+    "warnaTopi": "#596058",
+    "rambut": "#3a2a1c"
+   },
+   "klip": [
+    "patroli",
+    "siaga",
+    "siagarunduk",
+    "bidikjongkok",
+    "runduk",
+    "laribawa",
+    "barisjalan"
+   ]
+  },
+  "p3": {
+   "resep": "jerman44-14",
+   "ubah": {
+    "baju": "#6f7a70",
+    "celana": "#666c6c",
+    "rambut": "#7a4a28",
+    "pola": null,
+    "topi": "helmJerman",
+    "warnaTopi": "#596058"
+   },
+   "klip": [
+    "patroli",
+    "siaga",
+    "siagamundur",
+    "runduk",
+    "bidikjongkok",
+    "barisjalan"
+   ]
+  },
+  "p4": {
+   "resep": "jerman44-17",
+   "ubah": {
+    "baju": "#6f7a70",
+    "celana": "#666c6c",
+    "rambut": "#4a3222",
+    "pola": null,
+    "topi": "helmJerman",
+    "warnaTopi": "#596058"
+   },
+   "klip": [
+    "patroli",
+    "siaga",
+    "siagarunduk",
+    "runduk",
+    "laribawa",
+    "barisjalan"
+   ]
+  },
+  "k1": {
+   "resep": "jerman44-1",
+   "klip": [
+    "tunjuk",
+    "toleh",
+    "kaget",
+    "lari",
+    "diam"
+   ]
+  }
+ }
+}

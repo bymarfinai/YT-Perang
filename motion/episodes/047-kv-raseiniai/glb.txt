@@ -1,0 +1,16 @@
+tank-berat-41 @1024
+tank-kv-penyok-41 @1024
+tank-kv-tembus-41 @1024
+ruang-tank-kv-41 @1024
+truk-jerman-terbakar-41 @1024
+truk-jerman-40 @1024
+meriam-antitank-jerman-38 @1024
+meriam-antitank-38-hancur @1024
+meriam-88-ditarik-41 @1024
+meriam-88-hancur-41 @1024
+meriam-antiudara-88 @1024
+tank-ringan-berpaku-35 @1024
+peledak-zeni-41 @512
+gundukan-makam-41 @1024
+granat-tongkat-24 @512
+senapan-tripo @1024
