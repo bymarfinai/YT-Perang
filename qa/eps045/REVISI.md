@@ -119,3 +119,11 @@ Gerbang: titik rusak 0, halaman lulus.
 Yang masih lemah menurut juri: `akhir` (pengandaian kapal kosong susah terbaca tanpa suara), `pagi` (genggaman di tangga kurang jelas dan sudutnya biasa), `sorot` (komando di tangga yang rebah sekilas tampak melayang), `kosong` (keadaannya tidak berubah).
 
 **Disetujui user (26 Des 2026): "udh ok sih".** Tidak ada putaran tambahan untuk sudut kamera. MP4 belum dirender.
+
+## Revisi 6 (26 Des 2026): selesai di adegan 15
+
+Permintaan user: "ini sampai adegan 15 aja cukup biar gantung". Adegan 16 (`akhir`) dibuang beserta tiga kalimat terakhir narator ("The bomb was late. If it had gone off on time, that ship might have been almost empty."). Kalimat terakhir sekarang "That dock was out of action for the rest of the war."
+
+- Panjang 72,4 menjadi 66,5 detik. `voice.mp3` hanya dipotong, tidak direkam ulang; `words.json` dan `kata.js` ikut dipotong. Versi utuhnya ada di riwayat git (commit e4787a4e).
+- Sesudah kata terakhir ada 3,5 detik: satu keping gerbang lagi patah dan jatuh ke air, lalu layar menggelap.
+- Gerbang: titik rusak 0, halaman lulus, 0 nembus. Nilai juri di `skor.json` milik versi 16 adegan; versi ini tidak dinilai ulang.

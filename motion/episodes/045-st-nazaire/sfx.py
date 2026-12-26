@@ -11,7 +11,7 @@ def K(w, d):                                             # kata w yang diucapkan
     return min(L, key=lambda x: abs(x - d))
 dek, sorot, isyarat, peta, dok, gempur, kemudi, meter = K('and', 4.56) - .1, K('and', 8.78) - .1, K('so', 13.75) - .12, K('this', 17.9) - .15, K('theres', 21.77) - .1, K('six', 27.31) - .12, K('the', 33.35) - .1, K('and', 38.1) - .08
 SLa, HTM = 39.02, K('you', 41.6) - .22; turunk, tembak, sisa, timer = K('commandos', 43.98) - .1, K('fight', 45.41) - .25, K('more', 47.77) - .1, K('and', 50.33) - .1
-pagi, naik, MLD, kosong, akhir = K('but', 52.5) - .1, K('so', 55.13) - .1, K('goes', 59.13) + .1, K('was', 61.0) - .05, K('the', 63.59) - .12; TOTAL = K('empty', 68.18) + 4.2; C = Campur(TOTAL)
+pagi, naik, MLD, kosong = K('but', 52.5) - .1, K('so', 55.13) - .1, K('goes', 59.13) + .1, K('was', 61.0) - .05; akhir = TOTAL = K('war', 62.55) + 4.0; C = Campur(TOTAL)
 def kapal(a, z, v, b, **k): C(a - .05, saring(mesin(z - a + .15, b, **k), None, 900), v, 0, .05)
 def air_(a, z, v, b): C(a, belah(z - a + .1, b), v, .2)
 def der_(a, z, v, b, laju=11, p=0, jauh=2200): C(a, saring(senapan(max(.3, z - a), b, laju), None, jauh), v, p, .22)
@@ -72,6 +72,6 @@ C(K('time', 52.67) + .1, denting(240, (1250, 2600), .06), .5, 0, .2, 'detak tera
 C.redam(MLD - .35, .33, .15); C(MLD, ledak(260, 2.6), 1.15, 0, .3, 'LEDAKAN'); C(MLD, gedebuk(261, 30, .8), 1.0); C(MLD + .06, ledak(262, 1.6, .5), 1.0, -.2, .3); C(MLD + .1, plume(263, 1.5), 1.0, -.3, .2, 'tiang air'); C(MLD + .2, plume(264, 1.3), .9, .3, .2); C(MLD + .35, sobek(.8, 265), .4, .2, .3); C(MLD + 1.0, gemericik(1.8, 266, 40), .5, 0, .2, 'puing jatuh')
 # 15 dok tanpa gerbang; 16 kapal yang sama saat fajar
 C(kosong, laut(akhir - kosong + .1, 270, .8), .62); C(kosong + .1, gemericik(akhir - kosong, 271, 8), .22); C(kosong + .7, gedebuk(272, 110, .05), .12, .3, .2, 'papan beradu'); C(kosong + .2, erang(1.6, 273, 60, .5), .26, .2, .2, 'sisa gerbang runtuh'); [C(kosong + t, plume(274 + i, .45), v, p, .15, 'pecahan jatuh ke air') for i, (t, v, p) in enumerate(((1.45, .30, .3), (2.0, .26, -.3)))]
-z = TOTAL - akhir; C(akhir, laut(z, 280, .8) * np.linspace(1, .5, N(z)), .60); C(akhir, angin(z, 281, .2), .30); [C(t, camar(282 + i), .22, p, .35, 'camar') for i, (t, p) in enumerate(((64.5, -.5), (66.2, .5), (69.6, -.4), (70.0, -.3)))]; C(akhir + 1.2, erang(2.2, 286, 52, .5), .16, .1, .3); C(K('empty', 68.18) + 1.5, denting(287, (140, 330, 610), .8), .32, .1, .4, 'lonceng kapal jauh')
+C(kosong + 2.45, erang(1.7, 286, 52, .5), .30, .2, .2, 'sisa terakhir patah'); C(kosong + 4.4, plume(287, .6), .34, .3, .2, 'jatuh ke air'); C(63.6, camar(282), .22, -.5, .35, 'camar')
 C.minggir(KF, 8)   # narator tetap jelas di tengah tembakan
 C.simpan(sys.argv[1])

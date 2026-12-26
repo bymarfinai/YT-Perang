@@ -1,6 +1,6 @@
 502,509c
   dur: TOTAL,
-  sub: {gaya: 'polos', maks: 4, font: `800 60px '${FONT.sub}'`, warna: PAL.teks, aksen: PAL.aksen, kunci: ['twelve', 'six', 'gate', 'timer', 'late', 'empty'], y: () => ({x: W / 2, y: subY})},
+  sub: {gaya: 'polos', maks: 4, font: `800 60px '${FONT.sub}'`, warna: PAL.teks, aksen: PAL.aksen, kunci: ['twelve', 'six', 'gate', 'timer'], y: () => ({x: W / 2, y: subY})},
   audio: {vo: [{src: 'assets/audio/vo.mp3', at: 0, teks: ''}], sfx: [{src: 'assets/audio/sfx-045.mp3', at: 0, vol: .93}], music: null},
   muat: () => Promise.all([document.fonts.load(`400 100px '${FONT.judul}'`), document.fonts.load(`800 60px '${FONT.sub}'`), formaSiap()]),
   build(tl) { grainOn(.06); pasangJudul(tl); },
@@ -121,7 +121,7 @@ const ZS = {isyarat: () => geserT('isyarat', T_NOW), sorot: () => geserT('sorot'
 const duniaTepi = (s, p, z) => [s * (80 - p[2]), p[1], z + s * p[0]];   // titik di model tepi → dunia (s = -1 kiri, 1 kanan)
 /* ---------- kamera ---------- */
 const cL = (a, K) => [a, rel(K)];
-const T1 = tl('dek'), T2 = tl('sorot'), T0b = K('four', 1.11) - .06, T1c = K('gate', 6.79) - .25, T2a = K('just', 9.69) - .02, T2b = K('be', 12.2) - .06, T3 = tl('isyarat'), T3b = K('and', 15.62) - .1, T3c = K('works', 16.8) - .12, T5 = tl('dok'), T6 = tl('gempur'), T6a = K('every', 28.9) - .1, T6b = K('so', 30.84) - .1, T7 = tl('kemudi'), T8 = tl('meter'), T7b = K('next', 35.44) - .42, T7c = K('somebody', 36.7) - .1, T5b = K('and', 25.35) - .1, T15b = TOTAL - 3.6, T8a = 38.76, T8c = 40.42, T8b = T8, T10 = tl('turun'), T10b = K('fight', 45.41) - .25, T10c = K('more', 47.77) - .1, T11 = tl('timer'), T12 = tl('pagi'), T12b = K('so', 55.13) - .1, T12c = K('look', 57.33) - .1, T13 = tl('ledak'), T14 = tl('kosong'), T15 = tl('akhir');
+const T1 = tl('dek'), T2 = tl('sorot'), T0b = K('four', 1.11) - .06, T1c = K('gate', 6.79) - .25, T2a = K('just', 9.69) - .02, T2b = K('be', 12.2) - .06, T3 = tl('isyarat'), T3b = K('and', 15.62) - .1, T3c = K('works', 16.8) - .12, T5 = tl('dok'), T6 = tl('gempur'), T6a = K('every', 28.9) - .1, T6b = K('so', 30.84) - .1, T7 = tl('kemudi'), T8 = tl('meter'), T7b = K('next', 35.44) - .42, T7c = K('somebody', 36.7) - .1, T5b = K('and', 25.35) - .1, T8a = 38.76, T8c = 40.42, T8b = T8, T10 = tl('turun'), T10b = K('fight', 45.41) - .25, T10c = K('more', 47.77) - .1, T11 = tl('timer'), T12 = tl('pagi'), T12b = K('so', 55.13) - .1, T12c = K('look', 57.33) - .1, T13 = tl('ledak'), T14 = tl('kosong'), T15 = TOTAL;
 const MLD0 = K('goes', 59.13) + .1, MLD = JW(K('goes', 59.13) + .1);   // ledakan
 const BIDIKAN = [
   cL(0, [[0, [.4, 1.7, -51.6], [-3.6, .72, -50.35], 48], [T0b, [-.5, 1.6, -51.2], [-3.6, .92, -50.2], 44]]),
@@ -155,8 +155,7 @@ const BIDIKAN = [
   cL(T12b, [[T12b, [-4.4, 4.2, -38.0], [-4.25, 3.45, -40.0], 56], [T12c, [-4.4, 5.3, -38.1], [-4.15, 4.6, -40.0], 52]]),
   cL(T12c, [[T12c, [-2.9, 8.35, 5.6], [-2.85, 7.75, 1.2], 48], [T13, [-3.0, 8.2, 5.2], [-2.85, 7.75, 1.2], 44]]),   // koordinat kapal
   cL(T13, [[T13, [-33, 13, -40], [.6, 5, -5], 44], [MLD0, [-33.5, 13, -40.6], [.6, 6, -4], 44], [T14, [-39, 14.5, -47], [.6, 13, -2], 50]]),
-  cL(T14, [[T14, [9, 34, -34], [.5, 0, 16], 58], [T15, [6, 42, -38], [0, 0, 20], 58]]),
-  cL(T15, [[T15, [-2.35, 1.35, -50.9], [-3.6, 1.15, -51.0], 44], [T15 + 1.5, [.6, 2.3, -51.4], [-4.2, 1.6, -51.0], 46], [T15 + 2.9, [4.6, 4.7, -52.3], [-4.7, 4.55, -50.7], 50], [T15b, [5.3, 4.9, -52.6], [-4.7, 4.6, -50.7], 49], [TOTAL, [5.6, 5.0, -52.7], [-4.7, 4.6, -50.7], 49]])];
+  cL(T14, [[T14, [9, 34, -34], [.5, 0, 16], 58], [T15, [6, 42, -38], [0, 0, 20], 58]])];
 const _bd = bidikanDari(BIDIKAN);
 /* dentuman yang menggoyang kamera: [detik dunia, x, z, besar] */
 const AIRL = [[T6 + .5, 16, 30, 1.5], [T6 + 1.3, -14, 4, 1.7], [T6 + 2.1, -8, -34, 2.3], [T6 + 2.9, -15, -40, 2.6], [T6b + .55, 10, 34, 1.7], [T6b + 1.35, -9, 20, 1.4], [T6b + 2.0, 13, 10, 1.6]];
@@ -282,11 +281,7 @@ const ISI = {
     else if (t >= T12c) { const u = t - T12c, dz = LJ('o20', 'jalan', w, JW(T12c)); kp('o20', -2.72, .6 + dz, 'jalan', w, 0, {raut: 'neutral', tengok: [-.55 * sst01(u / .5), .05], z: .6 + dz}); kp('j20', -2.72, -1.1, 'patroli', w, 0, {z: -1.1 + LJ('j20', 'patroli', w, JW(T12c)), raut: 'tegang'}); kp('j10', -2.75, -3.3, 'toleh', t, .2, {raut: 'worried'}); }
     else { const s = t - T12b; panjatTangga('o10', s); kp('o20', -2.75, 1.4, 'toleh', t - T12b, -1.4); kp('j10', -2.7, 3.6, 'toleh', t, -1.9); kp('j20', -2.5, -7.4, 'patroli', w, .1, {z: 5.4 + LJ('j20', 'patroli', w, JW(T12b))}); org('j31', RKT, 'toleh', t + 2, {x: -.35, y: .36, z: -1.2, ry: 1.4}); { RKT.updateMatrixWorld(true); const T = bg(TGG, 'tangga'); TGG.updateMatrixWorld(true); const pg = (sd, h) => RKT.worldToLocal(T.localToWorld(V3(sd * .23, h - 2.69, -.06))).toArray(); org('j30', RKT, 'toleh', t, {x: .72, y: .36, z: .02, ry: PI / 2, raut: 'tegang', condong: .05}, {Left: pg(-1, 1.45), Right: pg(1, 1.25)}); } } },
   ledak(t, w) { const u = w - MLD; burung(w - JW(T13) - .22, u); if (u < 0) { org('j10', DUNIA, 'toleh', t, {x: -14, y: 7.05, z: 4, ry: 2.6}); org('j20', DUNIA, 'diam', t, {x: -28.6, y: 7, z: -13, ry: 1.7}); } ledakBesar(u, w); },
-  kosong(t, w) { [.15, .7, 1.25].forEach((td, j) => potongan(t - T14 - td, 5, (i, a, b, c) => [[[-7, 8, -9][j] + 5 * a, 7.4 + 1.2 * b, -1 + 2 * c], [(j === 1 ? -1 : 1) * (1.5 + 2.5 * a), .3, 1.5 * b - 1], .9 + 1.6 * c, .05 * i], {benih: 21 + j, dasar: -.4, cebur: 1})); SRP.forEach(([g, x, z, r], i) => { g.position.set(x + .12 * w * (i % 2 ? 1 : -.6), .06 + .8 * ombakH(x, z, w), z); g.rotation.set(.05 * Math.sin(w * .9 + i), r + .05 * Math.sin(w * .3 + i), .06 * Math.sin(w * 1.1 + i * 2)); }); },
-  akhir(t, w) { BLH.position.set(-4.9, -AIR + .3 * ombakH(-5, -20, w), -17); BLH.rotation.set(0, PI, 0); LD.position.set(-2.3, 2.1, -50.5); LD.distance = 11; LD.intensity = 1.9; SMB.position.set(-3.4, 1.2, -51.0); SMB.rotation.set(0, .5, .06); sumbu(.03, t, false);
-    const h0 = K('almost', 67.8) - .85, kp = (k, x, z, kl, tt, r, o) => org(k, BLH, kl, tt, Object.assign({x, z, y: dekY(z), ry: r}, o));   // merekalah yang masih ada karena bomnya terlambat
-    [['o10', 'toleh', -1.25, 34.1, -1.9, 'neutral', 0], ['o20', 'lipat', -1.75, 32.6, -1.2, 'stern', 1], ['j10', 'toleh', -.9, 35.7, -1.5, 'neutral', 2], ['j11', 'toleh', -.2, 33.2, -2.0, 'neutral', 2], ['j20', 'diam', -1.9, 31.2, -1.4, 'neutral', 3], ['j21', 'santai', .5, 34.6, -1.8, 'neutral', 3], ['j30', 'toleh', -.6, 31.6, -1.3, 'neutral', 4], ['j31', 'santai', .9, 32.2, -1.7, 'neutral', 4]].forEach(([k, kl, x, z, r, raut, i]) => { kp(k, x, z, kl, t * (1 + .11 * x) + i * 1.7 + z * 1.3, r, {raut, condong: .03 * Math.sin(t * 1.5 + z * 2), tengok: [.32 * Math.sin(t * 1.25 + z * 2.3), .05]}); });
-    PDR.forEach((id, i) => pudar(1 - sst01((t - h0 - .36 * i) / .45), id)); }};
+  kosong(t, w) { potongan(t - T14 - 2.55, 4, (i, a, b, c) => [[7.5 + 2 * a, 7.6 + b, -1 + 2 * c], [-1.2 * a, .2, b - .5], 1.4 + 1.2 * c, .10 * i], {benih: 29, dasar: -.4, cebur: 1}); [.15, .7, 1.25].forEach((td, j) => potongan(t - T14 - td, 5, (i, a, b, c) => [[[-7, 8, -9][j] + 5 * a, 7.4 + 1.2 * b, -1 + 2 * c], [(j === 1 ? -1 : 1) * (1.5 + 2.5 * a), .3, 1.5 * b - 1], .9 + 1.6 * c, .05 * i], {benih: 21 + j, dasar: -.4, cebur: 1})); SRP.forEach(([g, x, z, r], i) => { g.position.set(x + .12 * w * (i % 2 ? 1 : -.6), .06 + .8 * ombakH(x, z, w), z); g.rotation.set(.05 * Math.sin(w * .9 + i), r + .05 * Math.sin(w * .3 + i), .06 * Math.sin(w * 1.1 + i * 2)); }); }};
 /* tembakan orang: irama per orang, badan tersentak dan laras menyala pada saat yang sama */
 const jedaT = i => 1.05 + .17 * (i % 4), sejakT = (w, i) => mod(w + i * .43, jedaT(i)), sentak = (w, i) => { const u = sejakT(w, i); return u < .05 ? u / .05 : Math.exp(-(u - .05) * 11); };
 const kilat = (A, w, i) => { const u = sejakT(w, i); if (u > .07 || !A.root.visible || !A.senapan.visible) return; A.root.updateMatrixWorld(true); const p = A.senapan.localToWorld(V3(0, .86, .06)), d = V3(0, 1, 0).transformDirection(A.senapan.matrixWorld); PUF.push(p.x, p.y, p.z, .34, .34, 1 - u / .07, .3 + i, {panas: 1.4, putih: .4}); PUF.push(p.x + d.x * .2, p.y + d.y * .2, p.z + d.z * .2, .2, .2, 1 - u / .07, .6 + i, {panas: 1.4, putih: .4}); };
@@ -358,7 +353,7 @@ JUDUL.push({id: '#tTempat', a: K('saint-nazaire', 18.26) - .15, b: T5 - .35, y: 
 const J1 = [[K('twelve', 7.38), 720], [T6, 360], [SL.a, 4], [SL.b, 0]];
 function hud(t) { let h = '', a = 0, s = 1; const S = [[K('twelve', 7.38) - .12, K('on', 10.21) + .5], [T6 + .05, T6b + .6], [T8 + .1, SL.b + .55]]; for (const [p, q] of S) if (t > p - .1 && t < q + .3) { h = mnt(hitung(t, J1)) + '<small>TO THE GATE</small>'; a = Math.min((t - p) / .2, (q + .25 - t) / .25); }
   if (t > SL.b - .02 && t < SL.b + 1) s = 1 + .3 * Math.exp(-(t - SL.b) * 6); const q0 = K('timer', 51.38) - .2, q1 = K('happens', 54.1) + .5; if (t > q0 && t < q1 + .3) { h = mnt(Math.max(0, hitung(t, [[q0, 9], [K('time', 52.67) + .1, 0]]))) + '<small>FUSE</small>'; a = Math.min((t - q0) / .2, (q1 + .25 - t) / .25); if (t > K('time', 52.67) + .1) s = 1 + .06 * pulsa((t - K('time', 52.67) - .1) % .6); } HUD.tampil(h, a, s); }
-seriSiap({hook: 'A ship full of explosives', dek: 'Twelve minutes', sorot: 'Searchlights', isyarat: 'The fake signal', peta: 'Saint-Nazaire', dok: 'The dock', gempur: 'Six minutes', kemudi: 'The wheel', meter: 'Last metres', hantam: 'Impact', turun: 'Ashore', timer: 'The timer', pagi: 'Morning', ledak: 'It goes off', kosong: 'No gate', akhir: 'Late'});
+seriSiap({hook: 'A ship full of explosives', dek: 'Twelve minutes', sorot: 'Searchlights', isyarat: 'The fake signal', peta: 'Saint-Nazaire', dok: 'The dock', gempur: 'Six minutes', kemudi: 'The wheel', meter: 'Last metres', hantam: 'Impact', turun: 'Ashore', timer: 'The timer', pagi: 'Morning', ledak: 'It goes off', kosong: 'No gate'});
 .
 341,369c
   const Pp = new Float32Array(n * 3), N = new Float32Array(n * 3), K = new Float32Array(n * 3); let o = 0;
@@ -524,8 +519,8 @@ document.querySelectorAll('.selubung').forEach(e => e.style.background = 'radial
 const K = (w, d) => { let b = 0, j = 1e9; for (let n = 0; n < 40; n++) { const x = kt('=' + w, n); if (Math.abs(x - d) < j) { j = Math.abs(x - d); b = x; } } return b; };
 const SL = {a: 39.02, b: K('you', 41.6) - .22, v: .17};   // gerak lambat: beberapa meter terakhir; normal lagi tepat saat haluan menyentuh gerbang
 const ADEGAN = [[0, 'hook'], [K('and', 4.56) - .1, 'dek'], [K('and', 8.78) - .1, 'sorot'], [K('so', 13.75) - .12, 'isyarat'], [K('this', 17.9) - .15, 'peta'], [K('theres', 21.77) - .1, 'dok'], [K('six', 27.31) - .12, 'gempur'], [K('the', 33.35) - .1, 'kemudi'],
-  [K('and', 38.1) - .08, 'meter'], [SL.b, 'hantam'], [K('commandos', 43.98) - .1, 'turun'], [K('and', 50.33) - .1, 'timer'], [K('but', 52.5) - .1, 'pagi'], [K('and', 58.48) - .1, 'ledak'], [K('was', 61.0) - .05, 'kosong'], [K('the', 63.59) - .12, 'akhir']];
-const TOTAL = K('empty', 68.18) + 4.2;
+  [K('and', 38.1) - .08, 'meter'], [SL.b, 'hantam'], [K('commandos', 43.98) - .1, 'turun'], [K('and', 50.33) - .1, 'timer'], [K('but', 52.5) - .1, 'pagi'], [K('and', 58.48) - .1, 'ledak'], [K('was', 61.0) - .05, 'kosong']];
+const TOTAL = K('war', 62.55) + 4.0;
 const PAL = {zenit: '#0D1B33', tengah: '#1D3450', cakrawala: '#3B5670', matahari: '#DCE8FF', kabut: '#22384F', kabutMatahari: '#4A6480', teks: '#F6F3EA', aksen: '#FFB02E', label: '#FFF4DA'};
 const FONT = {judul: 'Gloock', sub: 'Schibsted Grotesk'};
 const adegan = t => { let i = 0; while (i < ADEGAN.length - 1 && t >= ADEGAN[i + 1][0]) i++; return i; };
