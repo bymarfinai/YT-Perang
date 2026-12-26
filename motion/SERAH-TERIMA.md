@@ -1,6 +1,6 @@
 # Serah-terima: Opa Jenderal versi "Sejarah 3D Sinematik" (motion-format)
 
-**Mau membuat episode baru? Baca §4b (pelajaran 039) dan §4d (pelajaran 041 + daftar cek) lebih dulu.** Contoh yang disetujui user: 039 dan 041.
+**Mau membuat episode baru? Baca §4b (pelajaran 039) dan §4d (pelajaran 041 + daftar cek) lebih dulu.** Contoh yang disetujui user: 039, 041, dan 042.
 
 Dokumen ini untuk sesi baru. Baca sampai habis sebelum mengubah apa pun.
 Ditulis 10 Des 2026, setelah batch 1 (001 & 002) selesai dan dinilai **kualitasnya jauh di bawah 007**.
@@ -214,6 +214,7 @@ Versi pertama 041–048 (sesi lain) ditolak user: pesawat menembus kapal, pesawa
    - Tiap ledakan berlapis (`ledak()`/`plume()`), didahului siulan pendek, dan suara lain disunyikan sesaat dengan `C.redam()` supaya dentumannya terasa besar.
    - Sesudah dentuman ada ekornya: tanah atau air yang jatuh kembali, gema, besi yang mengerang. Alas (mesin, angin, air) tidak pernah kosong.
    - Bandingkan dengan `motion/episodes/041-tanker-ohio/assets/audio/`, lalu tetap `sfx-heboh.sh` dan `cek-campur.py`.
+   - **Volume akhir: patokannya 042** ("volume sudah pas", 26 Des). Urutan: `sfx-heboh.sh <wav> <vo> heboh.wav 5 0.4 0.80` → `sfx-naik.py <EP> heboh.wav <mp3> 3 5` → `cek-campur.py`. Puncak narator sekitar −2 dB, jangan mentok 0 dB, supaya ledakan punya ruang. Hasil 042: median 14,2 dB, 11 dari 191 kata di bawah 0 dB, tidak pecah.
 17. **Tiap bunyi besar punya gambarnya** (user: "VFX bisa ditambahin biar mendukung"): `motion/kit/efek.js`, pasang `/*@KIT efek*/` sesudah `langit` dan `laut`.
    - `EFEK.bom` (kilat, gelombang kejut, tanah tersembur, gumpalan jatuh, asap), `EFEK.air`, `EFEK.moncong`, `EFEK.pelacak`, `EFEK.hujam`, `EFEK.ciprat`, `EFEK.guncang` untuk kamera. Cara pakai di kepala berkasnya.
    - Detik ledakan di `ep.src` dan di `sfx.py` harus sama. Jumlah besar dan kecil dibedakan: tidak semua dentuman sebesar mungkin.
@@ -224,10 +225,10 @@ Versi pertama 041–048 (sesi lain) ditolak user: pesawat menembus kapal, pesawa
    - `AL.pantul(cam)` paling akhir, sesudah semua tokoh dan kendaraan diatur. Hanya adegan yang ada airnya yang memakai `cermin: true`, karena dunianya digambar dua kali.
    - Kendaraan dan orang yang melewati alur dalam memakai `AL.pijak()`, supaya tidak melayang.
    - **Tidak lebay:** tidak semua tanah becek dan tidak semua adegan perlu sungai. Gurun, kota, atau geladak tidak memakai kit ini.
-   - **Status kit alam dan efek: disetujui user (26 Des: "asli keren banget").** Pakai untuk adegan luar ruang dan ledakan di episode berikutnya, jangan membuat tanah, pohon, atau ledakan sendiri lagi. Tampilannya jangan diubah tanpa izin user. Pratinjau tiap episode tetap harus disetujui user. Episode yang sudah disetujui (039, 041) tidak diubah tanpa diminta.
+   - **Status kit alam dan efek: disetujui user (26 Des: "asli keren banget").** Pakai untuk adegan luar ruang dan ledakan di episode berikutnya, jangan membuat tanah, pohon, atau ledakan sendiri lagi. Tampilannya jangan diubah tanpa izin user. Pratinjau tiap episode tetap harus disetujui user. Episode yang sudah disetujui (039, 041, 042) tidak diubah tanpa diminta.
 19. **Tiap cerita perang punya angka yang habis** (permintaan user, naskah urgensi dipilih 26 Des), dan slow motion jatuh di angka nolnya.
    - **Jamnya:** waktu, jarak, peluru, atau baterai. Disebut di 10 detik pertama, diingatkan 2–3 kali makin kecil (narasi, tulisan kecil di layar, detak yang makin rapat). Kejadian terbesar tepat di nol: detak berhenti, hening, baru meledak. Angkanya tidak dikarang.
-   - **Slow motion: usulan, tampilannya belum disetujui user.** Contoh pertamanya sudah dipasang di 042 atas permintaan user (26 Des); episode lain menunggu user menilai 042. Cara membuatnya: satu jam dunia `JW(t)` untuk semua benda, kamera dan narator tetap memakai `t`. Titik tiap episode: `docs/NASKAH-PERANG-042-048.md`, bagian "Slow motion".
+   - **Slow motion: boleh dipakai.** Contohnya 042 (detik 46–48), yang disetujui user bersama seluruh episodenya (26 Des: "keren banget"; ia tidak memberi catatan khusus soal gerak lambatnya). Tepat saat waktu kembali normal harus ada kejadian yang kelihatan sebesar dentumannya, dan potongannya tanpa redup hitam (`EP.sambung`). Cara membuatnya: satu jam dunia `JW(t)` untuk semua benda, kamera dan narator tetap memakai `t`. Titik tiap episode: `docs/NASKAH-PERANG-042-048.md`, bagian "Slow motion".
    - **Satu kali per episode**, 1,5–2,5 dtk di layar, di jeda kalimat. Narator tidak pernah dilambatkan. Hitung tambahan detiknya sejak papan cerita.
    - **Tidak pernah sampai berhenti:** paling pelan sekitar 20% kecepatan, dan kamera tetap jalan normal. Benda yang diam di udara terlihat rusak (keluhan user di 041/042 lama).
    - **Satu waktu untuk seluruh dunia:** orang, peluru, asap, serpihan, air, dan guncangan memakai waktu lambat yang sama. Sesudahnya benda melanjutkan dari posisi terakhirnya, tidak meloncat.
