@@ -1,0 +1,535 @@
+{
+ "_": "Tahanan sipil Prancis, penjaga, penerbang Inggris (hanya dari belakang), warga. Diracik dari tokoh stok; tokoh stok tidak diubah.",
+ "raut": [
+  "neutral",
+  "worried",
+  "tegang",
+  "takut",
+  "shock",
+  "sad",
+  "stern"
+ ],
+ "klip": {
+  "diam": [
+   "tripo:idle",
+   0,
+   5,
+   "worried",
+   8
+  ],
+  "lesu": [
+   "tripo:depressed",
+   0,
+   4,
+   "sad",
+   8
+  ],
+  "toleh": [
+   "tripo:look_around",
+   0,
+   7,
+   "worried",
+   8
+  ],
+  "duduk": [
+   "tripo:sit",
+   2.0,
+   6.8,
+   "sad",
+   8,
+   {
+    "duduk": {
+     "maju": 0.3,
+     "tangan": [
+      0.13,
+      0.14,
+      0.34
+     ]
+    }
+   }
+  ],
+  "setir": [
+   "tripo:sit",
+   2.0,
+   6.8,
+   "stern",
+   10,
+   {
+    "duduk": {
+     "maju": 0.5,
+     "tangan": [
+      0.1,
+      0.2,
+      0.34
+     ]
+    }
+   }
+  ],
+  "jalan": [
+   "tripo:walk",
+   0,
+   0,
+   "worried"
+  ],
+  "lari": [
+   "tripo:run",
+   0,
+   0,
+   "tegang"
+  ],
+  "takut": [
+   "tripo:afraid",
+   0,
+   2.6,
+   "takut"
+  ],
+  "kaget": [
+   "tripo:frightened",
+   0,
+   3.3,
+   "shock"
+  ],
+  "tiarap": [
+   "tripo:fall",
+   0,
+   0,
+   "takut"
+  ],
+  "jongkok": [
+   "tripo:shoot",
+   0,
+   0,
+   "tegang"
+  ],
+  "angkat": [
+   "tripo:lift_heavy",
+   0,
+   4.5,
+   "tegang"
+  ],
+  "lambai": [
+   "tripo:greet_01",
+   0,
+   0,
+   "tegang"
+  ],
+  "sakit": [
+   "tripo:hurt",
+   0,
+   0,
+   "sakit"
+  ],
+  "siaga": [
+   "⚔berdiri-siaga",
+   0,
+   3,
+   "stern"
+  ],
+  "patroli": [
+   "⚔tripo-patroli",
+   0,
+   0,
+   "stern"
+  ],
+  "serbu": [
+   "⚔lari-siaga",
+   0,
+   0,
+   "tegang"
+  ],
+  "kagets": [
+   "⚔tripo-kaget-merunduk",
+   0,
+   2.55,
+   "shock"
+  ],
+  "setirp": [
+   "tripo:sit",
+   2.0,
+   6.8,
+   "stern",
+   10,
+   {
+    "duduk": {
+     "maju": 0.5,
+     "tangan": [
+      0.1,
+      0.2,
+      0.34
+     ],
+     "kerja": "setir"
+    }
+   }
+  ],
+  "bidik": [
+   "⚔berdiri-bidik",
+   0,
+   3,
+   "stern"
+  ]
+ },
+ "orang": {
+  "a1": {
+   "resep": "buruh",
+   "ubah": {
+    "kantong": false,
+    "sabuk": false,
+    "celanaPanjang": true,
+    "kacamata": "",
+    "pola": "",
+    "rompi": null,
+    "dasi": null,
+    "headset": null,
+    "nama": "Tahanan jendela",
+    "kulit": "#e8b893",
+    "rambut": "#2a1e18",
+    "gaya": "acak",
+    "topi": "",
+    "atasan": "jas",
+    "baju": "#5b5247",
+    "kaos": "#cfc6b0",
+    "celana": "#4a4640",
+    "lengan": "",
+    "masuk": false,
+    "kancing": "#3a332b",
+    "sepatu": "#2f2623",
+    "janggut": "pendek",
+    "kumis": null
+   },
+   "klip": [
+    "diam",
+    "toleh",
+    "jalan",
+    "lari",
+    "kaget",
+    "takut",
+    "lesu"
+   ]
+  },
+  "a2": {
+   "resep": "buruh",
+   "ubah": {
+    "kantong": false,
+    "sabuk": false,
+    "celanaPanjang": true,
+    "kacamata": "",
+    "pola": "",
+    "rompi": null,
+    "dasi": null,
+    "headset": null,
+    "nama": "Tahanan duduk",
+    "kulit": "#f0c7a8",
+    "rambut": "#8d8780",
+    "gaya": "pinggir",
+    "topi": "",
+    "atasan": "kemeja",
+    "baju": "#8b8676",
+    "kaos": "#8b8676",
+    "celana": "#55504a",
+    "lengan": "",
+    "masuk": false,
+    "sepatu": "#3a2a20",
+    "kumis": "#8d8780",
+    "bentukKumis": "sikat"
+   },
+   "klip": [
+    "diam",
+    "toleh",
+    "jalan",
+    "lari",
+    "kaget",
+    "duduk",
+    "takut",
+    "lesu"
+   ]
+  },
+  "a3": {
+   "resep": "buruh",
+   "ubah": {
+    "kantong": false,
+    "sabuk": false,
+    "celanaPanjang": true,
+    "kacamata": "",
+    "pola": "",
+    "rompi": "#4b4a45",
+    "dasi": null,
+    "headset": null,
+    "nama": "Tahanan muda",
+    "kulit": "#edc0a0",
+    "rambut": "#6b4526",
+    "gaya": "acak",
+    "topi": "",
+    "atasan": "rompi",
+    "baju": "#c9c0a8",
+    "kaos": "#c9c0a8",
+    "celana": "#4d5560",
+    "lengan": "gulung",
+    "masuk": true,
+    "sepatu": "#2f2623",
+    "wajah": {
+     "cukur": 0,
+     "alis": 1.0,
+     "hidung": [
+      1,
+      1,
+      1.15
+     ],
+     "iris": "#4a7391"
+    }
+   },
+   "klip": [
+    "diam",
+    "toleh",
+    "jalan",
+    "lari",
+    "kaget",
+    "angkat",
+    "sakit"
+   ]
+  },
+  "a4": {
+   "resep": "buruh",
+   "ubah": {
+    "kantong": false,
+    "sabuk": false,
+    "celanaPanjang": true,
+    "kacamata": "",
+    "pola": "",
+    "rompi": null,
+    "dasi": null,
+    "headset": null,
+    "nama": "Tahanan pet",
+    "kulit": "#e2ad85",
+    "rambut": "#17110f",
+    "gaya": "cepak",
+    "topi": "petDatar",
+    "warnaTopi": "#4a4a4e",
+    "atasan": "jas",
+    "baju": "#3f4650",
+    "kaos": "#b9b2a0",
+    "celana": "#3d3a38",
+    "lengan": "",
+    "masuk": false,
+    "kancing": "#2a2d33",
+    "sepatu": "#231d1a"
+   },
+   "klip": [
+    "diam",
+    "toleh",
+    "jalan",
+    "lari",
+    "kaget",
+    "angkat",
+    "takut"
+   ]
+  },
+  "a5": {
+   "resep": "buruh",
+   "ubah": {
+    "kantong": false,
+    "sabuk": false,
+    "celanaPanjang": true,
+    "kacamata": "",
+    "pola": "",
+    "rompi": null,
+    "dasi": null,
+    "headset": null,
+    "nama": "Tahanan sweter",
+    "kulit": "#f3cdb4",
+    "rambut": "#b5622c",
+    "gaya": "cepak",
+    "topi": "",
+    "atasan": "jersey",
+    "baju": "#6d5f4c",
+    "kaos": "#6d5f4c",
+    "celana": "#46424a",
+    "lengan": "",
+    "masuk": false,
+    "sepatu": "#2f2623",
+    "wajah": {
+     "bintik": 1,
+     "alis": 1.1,
+     "alisWarna": "#a3551f",
+     "iris": "#4f8a6a"
+    }
+   },
+   "klip": [
+    "diam",
+    "toleh",
+    "jalan",
+    "lari",
+    "kaget",
+    "takut",
+    "lambai"
+   ]
+  },
+  "a6": {
+   "resep": "profesor",
+   "ubah": {
+    "kantong": false,
+    "sabuk": false,
+    "celanaPanjang": true,
+    "kacamata": "bulat",
+    "pola": "",
+    "rompi": null,
+    "dasi": null,
+    "headset": null,
+    "nama": "Tahanan guru",
+    "rambut": "#6e675f",
+    "kumis": "#6e675f",
+    "baju": "#54493c",
+    "celana": "#4a443c",
+    "kaos": "#d6cfbd"
+   },
+   "klip": [
+    "diam",
+    "jalan",
+    "lari",
+    "kaget",
+    "takut",
+    "tiarap"
+   ]
+  },
+  "g1": {
+   "resep": "penjaga",
+   "ubah": {},
+   "klip": [
+    "siaga",
+    "patroli",
+    "kagets",
+    "toleh",
+    "bidik"
+   ],
+   "warnaTitik": true
+  },
+  "g2": {
+   "resep": "penjaga",
+   "ubah": {
+    "nama": "Penjaga 2",
+    "kulit": "#e2ad85",
+    "rambut": "#2a1e18",
+    "topi": "lipat",
+    "warnaTopi": "#5a625e",
+    "pitaTopi": "#4f5753",
+    "kumis": "#2a1e18",
+    "bentukKumis": "sikat"
+   },
+   "klip": [
+    "siaga",
+    "patroli",
+    "serbu",
+    "diam",
+    "jalan"
+   ],
+   "warnaTitik": true
+  },
+  "g3": {
+   "resep": "jerman44-8",
+   "ubah": {
+    "pola": "",
+    "topi": "helmJerman",
+    "baju": "#5b625a",
+    "celana": "#535a58",
+    "tangan": "#2e2a26",
+    "ransel": false
+   },
+   "klip": [
+    "patroli",
+    "siaga",
+    "serbu",
+    "bidik"
+   ]
+  },
+  "pl": {
+   "resep": "penerbang",
+   "ubah": {
+    "kumis": null
+   },
+   "klip": [
+    "setirp"
+   ]
+  },
+  "nv": {
+   "resep": "penerbang",
+   "ubah": {
+    "nama": "Navigator",
+    "kulit": "#e2b08a",
+    "rambut": "#2a1e18",
+    "baju": "#5d5a42",
+    "warnaTopi": "#4f3626",
+    "celana": "#5a5846"
+   },
+   "klip": [
+    "setir"
+   ]
+  },
+  "w1": {
+   "resep": "penyandi",
+   "ubah": {
+    "nama": "Warga perempuan",
+    "kacamata": "",
+    "rambut": "#4a2f1e",
+    "baju": "#7a4a42",
+    "kaos": "#7a4a42",
+    "celana": "#4a4048"
+   },
+   "klip": [
+    "diam",
+    "lambai",
+    "lesu",
+    "jalan",
+    "jongkok"
+   ]
+  },
+  "w2": {
+   "resep": "profesor",
+   "ubah": {
+    "kantong": false,
+    "sabuk": false,
+    "celanaPanjang": true,
+    "kacamata": "",
+    "pola": "",
+    "rompi": null,
+    "dasi": null,
+    "headset": null,
+    "nama": "Warga tua",
+    "gaya": "cepak",
+    "topi": "",
+    "warnaTopi": "#3d3a36",
+    "baju": "#39424a",
+    "celana": "#403c38",
+    "kaos": "#c9c0a8"
+   },
+   "klip": [
+    "diam",
+    "lesu",
+    "lambai",
+    "jalan",
+    "jongkok",
+    "tiarap"
+   ]
+  },
+  "w3": {
+   "resep": "nenek",
+   "ubah": {
+    "nama": "Warga nenek",
+    "kulit": "#f0c9ad",
+    "pola": "",
+    "baju": "#5a5f6a",
+    "kaos": "#5a5f6a",
+    "celana": "#3a3436",
+    "rok": {
+     "bawah": 14,
+     "atas": 99,
+     "lebar": 0.02,
+     "warna": "#4a4550"
+    }
+   },
+   "klip": [
+    "lesu",
+    "diam"
+   ],
+   "warnaTitik": true
+  }
+ }
+}
