@@ -208,6 +208,7 @@ Pelajaran dari perbandingan GPT vs Claude di 026: `motion/PANDUAN-PAPAN-CERITA.m
   - `claude/tekstur-gelombang-2` digabung 26 Des 2026: tekstur 1.589 aset gelombang 2, empat temuan, kaca depan 59 truk, serta kaca bening dan kabin 61 kendaraan beroda; digabung lagi 26 Des 2026: kaca bening dan ruang berisi 31 kendaraan rudal, radar, dan meriam gerak.
   - `claude/optimistic-goodall-dkc4dl` digabung lagi 26 Des 2026 (ketiga): episode 042 (disetujui user), suara udara di `suara.py`, `sfx-naik.py`, pohon papan, data aset gzip, dan `EP.sambung`.
   - `claude/aset-042-048` digabung 26 Des 2026: 89 aset khusus cerita 042–048 (disetujui user), kit dan alat cerita, serta opsi `lepas` di `tanam-tekstur.py`.
+  - `claude/optimistic-goodall-dkc4dl` digabung lagi 26 Des 2026 (keempat): panduan `motion/PRODUKSI-CEPAT.md`, kit `drama.js`, alat `siap-alat`/`mulai`/`intip`/`suara`/`ep-urai`, dan suara narator 043–048. Episode 043 dikerjakan di branch `claude/eps-043-uss-johnston`.
   - `chatgpt/eps026-pilot-paritas`.
 - Branch yang masih aktif dikerjakan sesudah tanggal itu: gabungkan `main` ke branch tersebut sebelum lanjut, supaya tidak tertinggal.
 - Pembagian kerja (24 Des 2026, permintaan user): karakter dan gerak **bola** dikerjakan di sesi sendiri, branch `claude/bola-karakter`, hanya di folder `bola/`. Branch `claude/gerak-mocap` khusus Opa Jenderal dan tentara.
