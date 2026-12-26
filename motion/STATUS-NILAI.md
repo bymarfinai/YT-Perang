@@ -19,6 +19,6 @@ Dipisah dari `AGENTS.md` (26 Des 2026) karena berkas itu ikut terbaca juri, pada
 
 **Narator mendahului gambar 0,4 dtk** (ketemu 26 Des): 042, 043, 045, 048–053 memakai `at: 0`. 044, 046, dan 047 sudah benar. Pemeriksaannya `motion/tools/cek-vo.py`, sudah masuk `gerbang.sh`. 042, 045, dan 052 dibiarkan (ditutup user). 053 belum pasti: lihat `cek-vo.py`.
 
-**Siap render (sudah di `main`):** 039, 041–052. Narator 042, 045, dan 052 tetap mendahului gambar 0,4 dtk: user memilih "Biarkan saja" (26 Des), jangan ditanyakan atau diubah lagi. Sesi 043, 046, 048–051 diarsipkan 26 Des atas permintaan user; render dari `main`.
+**Siap render (sudah di `main`):** 039, 041–052. Narator 042, 045, dan 052 tetap mendahului gambar 0,4 dtk: user memilih "Biarkan saja" (26 Des), jangan ditanyakan atau diubah lagi. Semua sesi 043–052 diarsipkan 26 Des atas permintaan user; render dari `main`.
 
 **Skill:** 044, 047, 050, dan 052 tidak pernah memanggil skill motion-format atau membaca resep `sejarah-3d`; panduan lama tidak menyuruhnya. Sejak 26 Des wajib (`PRODUKSI-CEPAT.md` §2).
