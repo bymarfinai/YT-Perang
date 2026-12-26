@@ -56,3 +56,10 @@
 
 Juri putaran 2 (terakhir): 9,8, sudut berani 50%, belum lulus karena adegan 18 (tangan penolong menembus kepala).
 Adegan 18 sudah dibetulkan sesudahnya dan **tidak dinilai ulang**. `cek-tembus`: 0 temuan.
+
+## Berhenti di adegan 14 (permintaan user, 26 Des 2026)
+
+Video sekarang 14 adegan, 54,5 dtk, sengaja menggantung: selesai di "a breathing bag that had never saved anybody from a real sinking", lalu 3 detik wajah yang bernapas lewat kantong itu, lampu berkedip, gelap.
+Nasib awaknya sengaja tidak dijawab, jadi aturan "ending tidak boleh gantung" tidak berlaku untuk episode ini.
+Adegan 15-20 tidak ditayangkan. Versi lengkap 20 adegan (73,3 dtk, dengan VO dan SFX-nya) ada di commit `4ec861a9`.
+Nilai juri 9,8 adalah untuk versi 20 adegan; versi pendek ini belum dinilai.

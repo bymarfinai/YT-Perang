@@ -103,3 +103,10 @@ Yang masih kurang:
 Tabel di atas adalah riwayat; yang berlaku sekarang ada di `rencana.md` bagian "Putaran sudut dan tangan". `cek-tembus.cjs`: 0 temuan.
 
 `cek-gerak.cjs`: 27 temuan, semuanya disengaja. 1.9, 7.8, 22.3, 27.0, 45.0, 53.4, dan 70.1 = pindah gambar di dalam adegan; 0.55 = torpedo melesat lewat kamera di dalam tabung; 37.3 = kapal menyentuh dasar laut.
+
+## Berhenti di adegan 14 (permintaan user, 26 Des 2026)
+
+Video sekarang 14 adegan, 54,5 dtk, sengaja menggantung: selesai di "a breathing bag that had never saved anybody from a real sinking", lalu 3 detik wajah yang bernapas lewat kantong itu, lampu berkedip, gelap.
+Nasib awaknya sengaja tidak dijawab, jadi aturan "ending tidak boleh gantung" tidak berlaku untuk episode ini.
+Adegan 15-20 tidak ditayangkan. Versi lengkap 20 adegan (73,3 dtk, dengan VO dan SFX-nya) ada di commit `4ec861a9`.
+Nilai juri 9,8 adalah untuk versi 20 adegan; versi pendek ini belum dinilai.

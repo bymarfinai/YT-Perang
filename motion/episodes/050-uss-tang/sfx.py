@@ -2,12 +2,11 @@
 # Pakai (root repo): <venv numpy+scipy>/python motion/episodes/050-uss-tang/sfx.py <keluar.wav>
 import sys, os; R = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../..')); sys.path.insert(0, R + '/motion/kit')
 from suara import *
-K = R + '/output/mf/050-uss-tang/kata.js'; kt = kata(K); TOTAL = kt('back', 2) + 4.0; C = Campur(TOTAL); ALAS = .38   # ALAS: kekuatan bunyi latar (air, mesin) di bawah narator
+K = R + '/output/mf/050-uss-tang/kata.js'; kt = kata(K); TOTAL = kt('sinking') + .6 + 3.2; C = Campur(TOTAL); ALAS = .38   # ALAS: kekuatan bunyi latar (air, mesin) di bawah narator
 anj, atas, cina, tang, msn, ekor, hit = kt('its', 1) - .15, kt('and', 1) - .1, kt('its', 2) - .15, kt('this') - .12, kt('captain') - .22, kt('and', 2) - .1, kt('fifteen') - .15
 TEN, FIVE, SLa, SLb = kt('ten') - .10, kt('five') - .10, kt('five') + .45, kt('it') - .09
-air, turun_, ruang, api_, alat, lub, kel, naik = kt('men') - .3, kt('goes') - .55, kt('now') - .3, kt('theres', 1) - .12, kt('so', 1) - .15, kt('go') - .55, kt('few') - .18, kt('thirteen') - .15
-pagi, semb, taw, akhir, DSR = kt('only', 1) - .1, kt('out', 3) - .12, kt('okanes') - .15, kt('shed') - .15, kt('feet'); W0 = .55; BUR = kt('everything') + .45
-tG0 = kt('fired', 1) - .05; tG1 = kt('on', 2) + .1; tL24 = kt('and', 10) - .05; tL25 = kt('back', 2) + .15
+air, turun_, ruang, api_, alat, lub, kel, naik = kt('men') - .3, kt('goes') - .55, kt('now') - .3, kt('theres', 1) - .12, kt('so', 1) - .15, TOTAL, TOTAL, TOTAL
+DSR = kt('feet'); W0 = .55; BUR = kt('everything') + .45
 def dengung(d, b, f=240., naik=0.):                      # motor listrik torpedo: dengung bernada + desis baling-baling
     t = T(d); u = t / d; g = f * (1 + naik * u); return tutup(norm(sum(nada(g * k * (1 + .004 * lambat(d, b + k, 6))) / k for k in (1, 2, 3, 5)) * .5 + saring(der(d, b), 500, 2600, 1) * lambat(d, b + 9, 28, .3, 1) * .8), .1, .1)
 def dalamair(d, b, v=1.): return tutup(coklat(d, b, 160) * .25 * v + saring(der(d, b + 1), 120, 520, 1) * lambat(d, b + 2, 1.5, .3, 1) * .5 * v, .06, .1) * ALAS
@@ -53,23 +52,9 @@ def dalam_(a, z, b, v=1.): C(a, coklat(z - a, b, 130) * .05, v); [C(a + .4 + 1.3
 dalam_(ruang, api_, 130); C(ruang, saring(der(2.1, 150), 160, 2800, 1) * lambat(2.1, 151, 12, .6, 1) * np.linspace(1, .5, N(2.1)), .6, 0, .15, 'air masuk'); C(ruang, gemericik(2.2, 152, 80), .6); [(C(ruang + a, gedebuk(153 + i, 50, .3), 1.0, .2, .2, 'lampu padam'), C(ruang + a, denting(155 + i, (2100, 3300), .05), .35, .2)) for i, a in enumerate((.50, 1.65))]; C(ruang + 2.0, denting(157, (240, 520, 1300), .3), .55, 0, .25, 'sekat ditutup'); [C(ruang + 2.6 + .75 * i, napas(158 + i), .35, (-1) ** i * .3) for i in range(3)]
 C(api_, saring(api(alat - api_, 160, 1.4), None, 1500), .75, -.2, .1, 'api di balik pintu'); C(api_ + .7, gedebuk(161, 55, .3), 1.0, 0, .2); C(api_ + .1, desis(alat - api_ - .1, 162), .30, -.3); dalam_(api_, alat, 165, .8)
 dalam_(alat, lub, 190); C(alat, saring(api(lub - alat, 191), None, 700), .4, -.2); [(C(alat + .35 + 1.05 * i, napas(192 + i), .75, 0, .08, 'tiup'), C(alat + .35 + 1.05 * i + .40, saring(der(.5, 196 + i), 300, 1500 + 500 * i, 1) * np.hanning(N(.5)), .45, 0, .08, 'kantong mengembang')) for i in range(4)]; C(kt('bag') - .1, gedebuk(201, 90, .06), .3)
-# 15–16 lubang keluar, naik
-C(lub, saring(der(kel - lub, 210), 200, 3200, 1) * lambat(kel - lub, 211, 14, .6, 1) * np.linspace(.6, 1, N(kel - lub)), .55, 0, .15, 'air mengisi'); C(lub, gemericik(kel - lub, 212, 70), .8); C(lub + .1, denting(213, (300, 700, 1400), .2), .5); C(kel - .25, gedebuk(214, 56, .2), .9, 0, .2, 'tutup dibuka')
-C(kel, dalamair(pagi - kel, 220, 1.1), .8); C(kel, gelembung(pagi - kel, 221, 95), .9, 0, .1, 'gelembung'); [C(t, napas(222 + i), .3, (-1) ** i * .3) for i, t in enumerate((kel + .3, naik - .1))]
-# 17 pagi
-C(pagi - .05, laut(taw - pagi, 230, 1.5), .41); C(pagi, gemericik(semb - pagi, 232, 34), .5); C(pagi + .1, saring(mesin(semb - pagi, 233, lambda u: .5 + .3 * u), None, 380), .8, .4, .1, 'kapal mendekat'); C(pagi + .8, camar(234), .14, -.4, .3)
-# 18 jala
-C(semb, saring(mesin(taw - semb, 240, lambda u: .5 + 0 * u), None, 420), .5); C(semb, gemericik(taw - semb, 241, 46), .4); [C(semb + .25 + .42 * i, erang(.35, 242 + i, 180 + 20 * (i % 3), 1.), .22, (-1) ** i * .3, .08, 'tali') for i in range(6)]; C(kt('nine') - .05, gedebuk(250, 42, .4), 1.1, 0, .25)
-# 19 sel: langkah masuk, pintu jeruji berderit lalu terkunci, hari-hari lewat
-TTP = kt('prisoners') + .10; C(taw, angin(akhir - taw + .1, 260, .4), .5); C(taw + .05, langkah(2, .45, 263), .7, 0, .2, 'langkah'); C(taw + .4, erang(TTP - taw - .4, 264, 210, .8), .5, .2, .15, 'engsel'); C(TTP, gedebuk(265, 60, .3), 1.3, 0, .3, 'PINTU'); C(TTP, denting(266, (380, 830, 1900, 3100), .35), .8, .1, .3); C(TTP + .16, denting(267, (1300, 2600), .06), .6, .2, .15, 'gembok')
-[C(TTP + .3 + (akhir - TTP - .3) * i / 3, denting(268 + i, (520, 1040), .5), .22, 0, .3, 'hari') for i in range(3)]
-# 20 dua puluh tiga melesat, yang terakhir pergi lalu kembali; dasar laut dan topi putih
-CUT = kt('back', 2) + .74; C(akhir, dalamair(TOTAL - akhir, 270), .7)
-for i in range(23): a = tG0 + (tG1 - tG0) * (i / 22) ** .8; C(a, saring(der(.5, 271 + i), 260, 1900, 1) * turun(.5, .12, .01), .45, .3 + .3 * (i % 2), .12); C(a, gedebuk(300 + i, 66, .08), .40, 0, .05)
-C(tL24, saring(der(.8, 325), 220, 2200, 1) * turun(.8, .2, .01), .8, .3, .15, 'yang terakhir'); C(tL24, gedebuk(326, 50, .25), 1.0); C(tL24, dengung(.7, 327, 250, -.2) * np.linspace(1, .2, N(.7)), .5, .5)
-d = CUT - tL24 - .50; C(CUT - d, dengung(d, 330, 170, .7) * np.linspace(.2, 1.3, N(d)) ** 1.5, 1.0, .15, .1, 'kembali'); C(CUT - d, gelembung(d, 331, 50), .4, .2); C(CUT - .08, gedebuk(332, 34, .8), 1.5, 0, .35, 'potong ke dasar')
-C(CUT + .2, erang(2.0, 333, 44, 1.5), .45, -.2, .3); C(CUT, gelembung(TOTAL - CUT - .4, 334, 14), .35); C(CUT + 1.75, gedebuk(335, 80, .10), .5, 0, .2, 'topi hinggap'); C(CUT + 1.75, saring(der(.6, 336), 200, 1200, 1) * turun(.6, .2, .03), .25)
+# penutup (video berhenti di 14): lampu berkedip, besi mengerang, satu tarikan napas terakhir lalu ditahan
+SK = kt('sinking') + .6; C(SK + .25, erang(1.9, 341, 46, 1.4), .6, -.2, .3, 'lambung mengerang'); [C(SK + a, denting(342 + i, (2100, 3300), .05), .22, .2, .1, 'lampu kedip') for i, a in enumerate((1.05, 1.35, 1.8))]
+C(SK + .1, jantung(345), .7); C(SK + 1.0, jantung(346), .8); C(SK + 1.9, jantung(347), .9); C(SK + 1.75, saring(der(.8, 348), 380, 2100, 1) * np.hanning(N(.8)), .8, 0, .1, 'tarikan napas terakhir')
 C.minggir(K, 16)
 C.simpan(sys.argv[1])
 
-if os.environ.get('CEKT'): print({k: round(float(v), 2) for k, v in dict(anj=anj, atas=atas, cina=cina, tang=tang, msn=msn, ekor=ekor, hit=hit, TEN=TEN, FIVE=FIVE, SLa=SLa, SLb=SLb, air=air, turun=turun_, ruang=ruang, api=api_, alat=alat, lubang=lub, kel=kel, naik=naik, pagi=pagi, semb=semb, taw=taw, akhir=akhir, DSR=DSR, tG0=tG0, tG1=tG1, tL24=tL24, tL25=tL25, TOTAL=TOTAL).items()})
