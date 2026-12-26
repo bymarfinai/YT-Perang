@@ -530,7 +530,7 @@ function hitungSikap(R) {
 /** daftar(ASET, DATA)(kunci, data, K => …): data boleh menimpa poros/gerak/titik/anak */
 export const daftar = (ASET, DATA) => (kunci, data, gambar) => {
   const K = new Pesawat(kunci); gambar(K); const b = K.baris;
-  ASET[kunci] = () => b;
+  ASET[kunci] = Object.assign(() => b, { buat: gambar });
   const bulat = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, Array.isArray(v) ? v.map(q => (typeof q === 'number' ? +q.toFixed(3) : q)) : v]));
   DATA[kunci] = { halus: 30, kotor: 0, ...data, poros: bulat({ ...K.poros, ...data.poros }), anak: { ...K.anak, ...data.anak }, gerak: { ...K.gerak, ...data.gerak }, titik: { ...K.titik, duduk: K.titik.duduk.map(d => d.map(q => (typeof q === 'number' ? +q.toFixed(3) : q))), ...data.titik } };
   const s = data.sikap ?? hitungSikap(K.roda); if (s) DATA[kunci].sikap = s;

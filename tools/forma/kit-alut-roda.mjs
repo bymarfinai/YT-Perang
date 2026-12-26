@@ -171,7 +171,7 @@ export class Badan {
   /** daun pintu samping mengikuti lekuk badan → part r_<id> (engsel tegak). engsel 'depan' | 'belakang' */
   pintu(id, s, [y0, y1], [z0, z1], cat, { engsel = 'depan', t = .022, port = null, jendela = null, gagang = true } = {}) {
     const K = this.K, sd = s > 0 ? 'r' : 'l', w = b => prismaX([[y0 + b, z0], [y1 - b, z0], [y1, z0 + b], [y1, z1 - b], [y1 - b, z1], [y0 + b, z1], [y0, z1 - b], [y0, z0 + b]], s > 0 ? .4 : -this.X - 1, s > 0 ? this.X + 1 : -.4);
-    let b = `${this.t(-t)} | intersect(${w(.06)}) | cut(${this.t(this.rongga ? .05 : .012)})`;
+    let b = `${this.t(-t)} | intersect(${w(.06)}) | cut(${this.t(this.rongga ? .042 : .012)})`;
     if (jendela) b += ` | cut(${jendela})`;
     K.add(`r_${id}_daun`, b, cat);
     const ye = engsel === 'depan' ? y0 : y1, yg = engsel === 'depan' ? y1 - .1 : y0 + .1, zm = (z0 + z1) / 2;
@@ -1709,7 +1709,7 @@ function trukBajaSoviet(K, C, C2, { yd, yb, ys, R, X, w, zT, zk, yk, xm, Wd, ban
     J => J.depan(segi(-w * .72, -.05, zk + .14, zT - .1), yk + .6).depan(segi(.05, w * .72, zk + .14, zT - .1), yk + .6).samping(segi(yk + .32, yk + .72, zT - .42, zT - .16, .04), { part: 'pintu' }));
   rangkaBawah(K, yd + .1, yb - .1, z0 - .1, .38); semuaRoda(K, { x: X, ys, R, Wd, cat: C2, gaya: 'lama', suspensi: 'daun', pr: .58 });
   isiKabin(K, { jok: [[-.42, yk + .72, zj, 'sopir'], [.42, yk + .72, zj, 'komandan']], lantai: z0 + .07, setir: [-.42, yk + .38, zj + .36], dasbor: { y: yk + .12, z: zk - .06, w: w * 1.5 }, sandar: .36, lantaiKotak: [w * 1.2, yb - yk - .1, .03, 0, (yb + yk) / 2 + .08, z0 + .055] });
-  bangkuDua(K, { x: w - .38, y0: yk + 1.35, y1: yb - .25, z: z0 + .44, lantai: z0 + .07, n: bangku, bahan: KAYU, sandar: 0, lebar: .36 });
+  bangkuDua(K, { x: w - .38, y0: yk + 1.35, y1: yb - .25, z: z0 + .475, lantai: z0 + .07, n: bangku, bahan: KAYU, sandar: 0, lebar: .36 });
   DUA.forEach(([s, sd]) => {
     spatbor(K, `spatbor_${sd}`, s, ys[0], R, R + .13, [xm * .82, X + Wd / 2 + .04], C, { a0: 20, a1: 160, ekor: [[yk + .1, z0 - .12]] }); K.add(`injakan_${sd}`, kotak(.3, ys[1] - yk - R - .4, .035, s * (X), (yk + .1 + ys[1] - R - .3) / 2, z0 - .12), C2);
     K.add(`spatbor_belakang_${sd}`, prismaX(pita([[ys[1] - R - .22, z0 - .1], [ys[1] - R + .02, 2 * R + .1], [ys.at(-1) + R - .02, 2 * R + .1], [ys.at(-1) + R + .2, z0]], .03), s > 0 ? w * .6 : -X - Wd / 2 - .04, s > 0 ? X + Wd / 2 + .04 : -w * .6), C);

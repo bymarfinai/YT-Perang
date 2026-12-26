@@ -17,8 +17,8 @@ const meriamDek = (k, c, pj = 3.3) => ({ rumah: [[`${bubut([[0, 0], [.8, 0], [.7
 /** panggung lonjong berpagar (tempat meriam udara) */
 const taman = (K, u, w, l, z, kaki = 1.6) => { const y = K.y(u), n = K.no('panggung'); K.add(n, `${loftZ([[z - .12, lensa(w / 2, y - l / 2, y + l / 2)], [z, lensa(w / 2, y - l / 2, y + l / 2)]])} | add(${silinder(w * .22, kaki, 0, y, z - kaki / 2, 'z', 16)})`, K.warna.atas); const p = deretan(-150, 150, 11).map(g => [w * .47 * Math.sin(g * Math.PI / 180), y + l * .45 * Math.cos(g * Math.PI / 180), z]); K.pagar(n + '_pagar', p, { h: .95, jarak: 1.2 }); };
 /** resep ringkas satu kapal selam; mengembalikan z lantai anjungan ke fungsi tambahan */
-const sl = (k, nama, acuan, tahun, ukuran, o, plus) => { const L = ukuran[1], y0 = (o.m[0] - .5) * L, zl = o.dek + o.m[3];
-  kapal(k, { nama, kelompok: KS, acuan, tahun, ukuran, draf: o.T, titik: { duduk: [], berdiri: [[0, +(zl + .02).toFixed(2), +(-(y0 + (o.jaga || 1.1))).toFixed(2), 0, 'komandan menara']], kamera: [[1.2, zl + .4, +(-(y0 + L * .28)).toFixed(1), 0, zl - 1.4, +(-y0).toFixed(1)]] } }, K => {
+const sl = (k, nama, acuan, tahun, ukuran, o, plus, kapalnya = kapal) => { const L = ukuran[1], y0 = (o.m[0] - .5) * L, zl = o.dek + o.m[3];
+  kapalnya(k, { nama, kelompok: KS, acuan, tahun, ukuran, draf: o.T, titik: { duduk: [], berdiri: [[0, +(zl + .02).toFixed(2), +(-(y0 + (o.jaga || 1.1))).toFixed(2), 0, 'komandan menara']], kamera: [[1.2, zl + .4, +(-(y0 + L * .28)).toFixed(1), 0, zl - 1.4, +(-y0).toFixed(1)]] } }, K => {
     const c = CAT(o.c, .62), t = CAT(o.t || '#4b5254', .8); selam(K, { ...o, L, R: o.R || ukuran[0] / 2, c, t }); const [u0, u1, w, h] = o.m, z = menaraSelam(K, u0, u1, w, h, { z: o.dek, rel: o.rel ?? 1.1, jend: o.jend !== false });
     if (o.bahu) K.add('bahu_menara', loftZ([[o.dek - .3, lensa(o.bahu[2] || w * .72, K.y(o.bahu[0]), K.y(o.bahu[1]))], [o.dek + o.bahu[3], lensa((o.bahu[2] || w * .72) * .82, K.y(o.bahu[0]) + .6, K.y(o.bahu[1]) - .6)]]), c);
     if (o.pelana) { const [a, b, r, zp] = o.pelana, l = (b - a) * L; [-1, 1].forEach(s => K.add('tangki_sisi' + (s > 0 ? 'k' : ''), bola(r, l / 2, r * 1.25, s * (ukuran[0] / 2 - r), K.y((a + b) / 2), zp, 22), zp > o.T - r * .2 ? c : t)); }
@@ -27,6 +27,8 @@ const sl = (k, nama, acuan, tahun, ukuran, o, plus) => { const L = ukuran[1], y0
     if (o.gergaji) { const q = K.y(.004), zz = o.dek + (o.naik ?? 1.4) - .1; K.add('gergaji_jaring', prismaX([[q, zz], [q + .7, zz + .9], [q + 1.1, zz + .75], [q + 1.5, zz + 1.1], [q + 1.9, zz + .8], [q + 2.4, zz + .95], [q + 4, zz - .2]], -.06, .06), BAJA); }
     K.pasang('bolder', [['cyl(.12,.4,segs=10) | move(0,-.26,.2) | add(cyl(.12,.4,segs=10) | move(0,.26,.2))', BAJA]], dua([[Math.min(.9, L * .009), .08], [Math.min(.7, L * .008), .9]])); plus?.(K, { c, t, z, zd: o.dek });
   }); };
+/** resep kapal selam yang sama untuk kit lain, tanpa mendaftarkannya ke stok ini: resepSelam([lebar, panjang, tinggi], o, plus)(K) */
+export const resepSelam = (ukuran, o, plus) => { const A2 = {}; sl('x', '', '', 0, ukuran, o, plus, galangan(A2, {})); return A2.x.buat; };
 
 /* II: kecil tanpa meriam dek, menara bulat mungil, 20 mm di depan menara */
 sl('kapal-selam-pantai-kano-39', 'Kapal selam pantai kano 1939', 'U-Boot tipe IID (42,7 × 4,9 m, sarat 3,9 m)', 1939, [4.9, 42.7, 10.8], { c: '#8f9a9b', T: 3.9, zc: 2.6, dek: 5.1, naik: 1, wd: 1.15, lubang: 34, m: [.41, .485, 1.9, 2.1], bahu: [.37, .55, 1.2, .7], a: [['oerlikon', .34, undefined, 0]], ti: [['peri', -1.6 + .5, 3.6], ['peri', -.8, 3]], pelana: [.25, .72, .75, 3.3], pk: [.14, .26, .6, .78], gergaji: true });

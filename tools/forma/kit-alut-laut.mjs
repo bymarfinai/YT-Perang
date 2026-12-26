@@ -106,7 +106,7 @@ export class Kapal extends Rakit {
       ruas.filter(r => r.length > 1).forEach((r, i) => {
         const z0 = Math.min(...r.map(p => p[1])), z1 = Math.max(...r.map(p => p[1]));
         r = r.map((p, k) => [p[0] + (k === 0 && i > 0 ? .02 : k === r.length - 1 && i < ruas.length - 1 ? -.02 : 0), p[1]]);
-        this.add('geladak_' + i, `${tingkat(z1 - z0 > .1 ? deretan(z0 - .06, z1 + .03, 3) : [z0 - .06, z1 + .03], o.tepiDek ?? Math.min(.18, B * .02))} | intersect(${prismaX([...r.map(([y, z]) => [y, z - .05]), ...r.map(([y, z]) => [y, z + .028]).reverse()], -B, B)})${(o.lubang || []).map(l => ` | cut(${l})`).join('')}`, (o.bahanDek || [])[i] || W.dek);
+        this.add('geladak_' + i, `${tingkat(z1 - z0 > .1 ? deretan(z0 - .06, z1 + .03, 3) : [z0 - .06, z1 + .03], o.tepiDek ?? Math.min(.18, B * .02))} | intersect(${prismaX([...r.map(([y, z]) => [y, z - .012]), ...r.map(([y, z]) => [y, z + .028]).reverse()], -B, B)})${(o.lubang || []).map(l => ` | cut(${l})`).join('')}`, (o.bahanDek || [])[i] || W.dek);
       });
     }
     return this;
@@ -289,7 +289,7 @@ const prismaY = (xz, y0, y1) => `extrude2d(${pts2(xz)}, z0=${f(-y1)}, z1=${f(-y0
 export const pabrik = (ASET, DATA) => (kunci, data, buat) => {
   let simpan;
   const bangun = () => { if (!simpan) { simpan = new Kapal(kunci); buat(simpan); } return simpan; };
-  ASET[kunci] = () => bangun().baris;
+  ASET[kunci] = Object.assign(() => bangun().baris, { buat });   // .buat: dipakai versi rusak di kit cerita (kit-johnston dst.)
   const d = { halus: 32, kotor: 0, ...data };
   for (const n of ['poros', 'gerak', 'anak', 'titik']) Object.defineProperty(d, n, { enumerable: true, get: () => ({ ...bangun()[n], ...(data[n] || {}) }) });
   DATA[kunci] = d;
@@ -492,7 +492,7 @@ Object.assign(Kapal.prototype, {
     this.add(nama + '_atap', `${loftZ([[zt - .01, q(1, -sirip)], [zt + .07, q(1, -sirip)], [zt + .11, q(1, -sirip + .07)]])}`, atap); return zt + .11;
   },
   /** ruang cekung di geladak: dinding dari lambung yang dipotong (pakai `lubang` di lambung); ini lantai + bibirnya */
-  cekung(nama, x0, x1, y0, y1, z, { lantai = KAYU, bibir = 0, zd = 0, bahan = this.warna.atas } = {}) { this.add(nama + '_lantai', kotak(x1 - x0, y1 - y0, .05, (x0 + x1) / 2, (y0 + y1) / 2, z - .025), lantai); if (bibir) this.add(nama + '_bibir', `${kotak(x1 - x0 + .16, y1 - y0 + .16, bibir, (x0 + x1) / 2, (y0 + y1) / 2, zd + bibir / 2, .02)} | cut(${kotak(x1 - x0, y1 - y0, bibir * 4, (x0 + x1) / 2, (y0 + y1) / 2, zd)})`, bahan); },
+  cekung(nama, x0, x1, y0, y1, z, { lantai = KAYU, bibir = 0, zd = 0, bahan = this.warna.atas } = {}) { this.add(nama + '_lantai', kotak(x1 - x0, y1 - y0, .05, (x0 + x1) / 2, (y0 + y1) / 2, z - .025), lantai); if (bibir) this.add(nama + '_bibir', `${kotak(x1 - x0 + .16, y1 - y0 + .16, bibir, (x0 + x1) / 2, (y0 + y1) / 2, zd + bibir / 2, .02)} | cut(${kotak(x1 - x0 - .02, y1 - y0 - .02, bibir * 4, (x0 + x1) / 2, (y0 + y1) / 2, zd)})`, bahan); },
 });
 
 /* ---------- geladak terbang ---------- */
@@ -509,7 +509,7 @@ Object.assign(Kapal.prototype, {
   /** lift pesawat sebagai part (naik turun) + garis tepi */
   lift(id, x0, x1, u0, u1, turun = 6, { dasar = true } = {}) {
     const x = (x0 + x1) / 2, y = (this.y(u0) + this.y(u1)) / 2, w = x1 - x0 - .12, l = this.y(u1) - this.y(u0) - .12, z = this.zt;
-    this.add(`r_${id}_pelat`, kotak(w, l, .5, x, y, z - .25), this.warna.lift || CAT('#5d666b', .8)); this.add(`r_${id}_garis`, `${kotak(w - .4, l - .4, .03, x, y, z + .012)} | cut(${kotak(w - 1, l - 1, .2, x, y, z)})`, GARIS_KUNING); this.part(id, [x, y, z], ['py', 0, -turun]);
+    this.add(`r_${id}_pelat`, kotak(w, l, .5, x, y, z - .19), this.warna.lift || CAT('#5d666b', .8)); this.add(`r_${id}_garis`, `${kotak(w - .4, l - .4, .03, x, y, z + .072)} | cut(${kotak(w - 1, l - 1, .2, x, y, z)})`, GARIS_KUNING); this.part(id, [x, y, z], ['py', 0, -turun]);
     if (dasar) this.add(id + '_dasar', kotak(w + .1, l + .1, .08, x, y, z - turun - .55), GELAP);
   },
   katapel(ruas, z = this.zt) { ruas.forEach(([x0, u0, x1, u1]) => { this.garis([[x0, u0, x1, u1]], .55, GELAP, z); const a = this.y(u0), b = this.y(u1), l = Math.hypot(x1 - x0, b - a), r = (Math.atan2(b - a, x1 - x0) * 180) / Math.PI; [-.45, .45].forEach(d => this.add('katapel_tepi', `${kotak(l, .08, .035)} | move(0,${d},0) | rot(0,0,${f(r)}) | move${P((x0 + x1) / 2, (a + b) / 2, z + .016)}`, GARIS_PUTIH)); }); },
