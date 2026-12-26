@@ -6,28 +6,30 @@
 
 | # | Tempat · air | Siapa sedang apa | Bidikan | Angka | Bunyi dan sumbernya |
 |---|---|---|---|---|---|
-| 1 hook | A · 0,16 m | Fasson membongkar laci, Grazier menyapu meja peta dengan senter, Brown di tangga menunggu | turun dari lubang tangga ke ruangan, lalu dekat ke laci | — | air jatuh dari lubang, besi mengerang |
-| 2 lompat | B | awak kapal selam melompat dan berenang ke jaring; pelaut Inggris menarik mereka | rendah di air, kapal selam di tengah sorot | — | cebur, ombak |
-| 3 naik | A · 0,30 | Grazier menahan pintu bocor, Fasson pindah laci | rendah di muka air, roda katup dan meja terbaca | — | semburan air dari sambungan |
+| 1 hook | A · 0,14 m | Fasson membongkar laci sendirian, kertas sandi hanyut | turun dari atas ruangan lalu dekat ke laci | — | air jatuh dari lubang, laci besi, besi mengerang |
+| 2 lompat | B | tiga awak kapal selam berenang, satu memanjat jaring; pelaut Inggris menarik dan melempar tali | dari geladak kapal perusak, kapal selam di tengah sorot | — | cebur, ombak |
+| 3 naik | A · naik | Grazier memutar roda katup, Brown di tangga | rendah di muka air, roda katup terbaca | — | roda katup berderit, air mencurah |
 | 4 apung | B | sekoci menempel, lima pendayung menahan jarak | dari sekoci ke menara | — | ombak memukul lambung |
 | 5 buru | B senja | tiga awak menggulirkan bom laut, satu menghitung di jam | buritan kapal perusak | OCTOBER 1942 lalu 0 → 16 HOURS | bom laut, air tersembur |
-| 6 muncul | B malam | penembak dan juru sorot mengarahkan lampu | hidung kapal selam menembus permukaan | 16 HOURS | air tumpah, sirene |
+| 6 muncul | B malam | hidung kapal selam menembus permukaan di bawah dua lampu sorot, kapal perusak menunggu | setinggi air | 16 HOURS | air tumpah, lambung mengerang |
 | 7 laci | A · 0,42 | Fasson membuka laci terkunci, senter Grazier dari belakang | dari balik bahu | — | laci besi, air |
 | 8 sandi | A dekat buku | dua tangan membuka halaman; tintanya luntur kena tetes | dekat buku | 10 MONTHS | tetes, kertas basah |
-| 9 ambil | A · 0,58 | keduanya menumpuk buku ke bundel | setinggi pinggang | — | langkah di air |
+| 9 ambil | A · 0,58 | Fasson dua kali mengambil bundel dari laci dan menaruhnya di tumpukan Grazier | setinggi pinggang | — | langkah di air |
 | 10 oper | A · 0,66 | Grazier mengoper ke atas, Brown menyambut di tangga | dari bawah tangga ke lubang | — | tangga besi |
-| 11 kantin | B menara | Brown keluar dari menara, menyerahkan ke sekoci | dari belakang Brown | — | angin, ombak |
+| 11 kantin | B geladak | Brown menyerahkan bundel ke pelaut di sekoci, empat pendayung dan juru kemudi menahan jarak | dari atas geladak, wajah Brown tidak dari depan | — | dayung, ombak |
 | 12 trip1 | A · 0,78 | tangan ke tangan | **bidikan tetap yang sama** | TRIP 1 | detak, air makin keras |
 | 13 trip2 | A · 0,98 | sama, meja mulai terendam, lampu lebih redup | sama | TRIP 2 | detak rapat |
 | 14 trip3 | A · 1,20 | bundel terakhir pindah tangan | sama lalu maju, **gerak lambat** | TRIP 3 | semua menjauh, detak jantung |
-| 15 jatuh | A · 1,3 → 1,9 | dua orang berbalik ke tangga saat ruangan menukik | kamera ikut miring | NOL | dentuman terbesar, sekat jebol |
-| 16 tenggelam | B | sekoci mendayung mundur; menara miring lalu hilang | dari sekoci | — | gemuruh, lalu hening |
+| 15 jatuh | A · 1,3 → 1,7 | dua orang berpegangan di tangga saat air menghantam dari sekat | kamera ikut miring | TRIP 3 memudar | dentuman terbesar, sekat jebol |
+| 16 tenggelam | B | sekoci mendayung mundur; menara miring lalu hilang, tinggal lingkaran buih | dari atas sekoci | — | gemuruh, lalu dentum dalam |
 | 17 bawah | C | Brown terseret, menendang lepas ke arah cahaya | dari bawah, siluet | — | dunia teredam, detak |
-| 18 kepala | B | kepala muncul, dua tangan menarik | setinggi air | — | satu tarikan napas |
+| 18 kepala | B | kepala muncul di samping sekoci, pelaut membungkuk meraih | dari samping atas | — | cebur, tetes |
 | 19 buku | B sekoci | pelaut memeluk bundel, lentera | dekat bundel | — | tetes, ombak kecil |
-| 20 meja | D | pemecah sandi menulis, huruf muncul satu per satu; dua orang lagi bekerja di belakang | dari belakang bahu lalu dekat kertas | — | pensil, kertas |
-| 21 tutup | B fajar | Brown dari belakang di pagar, selimut di bahu; awak jauh di belakang | mendekat pelan lalu berhenti | 16 YEARS OLD | ombak, memudar |
+| 20 meja | D | pemecah sandi menulis, huruf muncul satu per satu; satu orang di rak buku | halaman yang dijemur, lalu turun tegak lurus ke kertas | — | jam dinding, pensil per huruf |
+| 21 tutup | B fajar | Brown dari belakang di ujung buritan, selimut di bahu | mendekat pelan lalu berhenti | 16 YEARS OLD | ombak, satu dentang lonceng jauh |
 
-**Gerak lambat:** satu kali, di jeda narator sesudah "Three.". Normal lagi tepat waktu sekat jebol.
-**Sepi disengaja:** 8 (buku dari dekat), 16 (laut menutup), 17 (sendirian di bawah air), 21 (sendirian itulah ceritanya).
+**Gerak lambat:** satu kali, di jeda narator sesudah "Three.", tepat saat bundel terakhir pindah dari Grazier ke Brown. Normal lagi tepat waktu sekat jebol.
+**Sepi disengaja (hasil `cek-orang`):** 1, 7, 8 (Fasson sendirian di ruangan yang kebanjiran, itulah pembukanya), 6 (yang datang kapalnya, bukan orangnya), 17 (sendirian di bawah air), 20 (bidikan dekat kertas), 21 (sendirian itulah ceritanya).
 **Tokoh bernama** (Fasson, Grazier, Brown) hanya dari belakang, siluet, atau tertutup. Tenggelamnya dua orang tidak diperlihatkan. Tanpa bendera, nomor, lambang.
+
+**Temuan `cek-gerak` yang dijelaskan (versi final):** 6,83 lompat = awak yang meloncat dari dek, hilangnya di bawah permukaan air. 29,31 ambil = bundel baru, munculnya di dalam laci, sebelum ditarik keluar.
