@@ -2,7 +2,7 @@
 // Meter ukuran asli · depan = −y · tapak z = 0 · tanpa lambang/angka/tulisan. Alat: kit-alut-roda.mjs, -10, -21, dan -23.
 // Pakai: node tools/forma/kit-alut-roda-24.mjs [kunci…] → FORMA=… node tools/forma-build.mjs <kunci>. Catatan: qa/alutsista/kit-alut-roda-gelombang-2.md
 import { kotak, silinder, bubut, pipa, prismaX, prismaY, prismaZ, pita, deret, DUA, P, CAT, BESI, HITAM, SENJATA, KACA, BENING, KARET, KANVAS, KULIT, gulungan, jeriken, tulis } from './alat-perang.mjs';
-import { buat, daftarkan, gabung, W, belang, stasiun, cincinTembak, menaraSegi, asap, rak, peti, kisi, spatborKotak, tutup, bemper, LARAS } from './kit-alut-roda.mjs';
+import { buat, daftarkan, gabung, W, belang, stasiun, cincinTembak, menaraSegi, asap, rak, peti, kisi, spatborKotak, tutup, bemper, LARAS, kacaSudut } from './kit-alut-roda.mjs';
 import { cr3 } from './kit-alut-roda-2.mjs';
 import { serep } from './kit-alut-roda-3.mjs';
 import { laps, kabin, bangku, mgTiang } from './kit-alut-roda-10.mjs';
@@ -41,11 +41,11 @@ aset('kendaraan-antiranjau-afrika-78', { nama: 'Kendaraan antiranjau kabin tungg
 // Ciri: bersegi seperti kristal: kap panjang berlipat, kaca depan sangat miring menyatu ke atap, jendela sisi segitiga terpotong, spatbor bersudut besar menonjol.
 aset('mobil-taktis-israel-06', { nama: 'Mobil taktis bersegi kristal Israel 2006', kelompok: TAKTIS, acuan: 'Plasan SandCat (tinggi dengan kubah)', tahun: 2006, ukuran: [2.32, 5.94, 2.54] }, K => {
   const [C, C2] = [CAT('#a59c80'), CAT('#8d856a')], ys = [-1.95, 1.7], zR = 2.12;
-  const H = laps(K, C, C2, {
+  const H = laps(K, C, C2, { kacaSisi: [[[-.62, 1.52], [-.12, 1.92], [.2, 1.92], [.2, 1.52]], [[.54, 1.52], [.54, 1.92], [.96, 1.92], [1.1, 1.52]], [[1.4, 1.52], [1.34, 1.88], [1.8, 1.84], [2.2, 1.52]]].map(kacaSudut),
     sumur: [0, .3, zR], sisi: [[-2.65, .72], [-2.9, .94], [-2.86, 1.3], [-2.55, 1.48], [-1.55, 1.62], [-.55, zR - .04], [-.35, zR], [1.7, zR], [2.6, 1.9], [2.86, 1.42], [2.86, .9], [2.6, .72]], tampang: [[.5, .72], [.92, .94], [1.04, 1.16], [1.06, 1.5], [.78, zR + .003]], denah: [[.78, -2.9], [1.06, -2.3], [1.06, 2.3], [.92, 2.86]],
     arch: ys.map(y => [y, .62, .66]), roda: rodaM(.99, ys, .52, .32), kacaDepan: [[-.4, .68, 1.86, .34, -1.0], [.4, .68, 1.86, .34, -1.0]], radiator: [1.1, .9, .24, 6], lampu: [.74, -2.86, 1.12, .1, 0], ekor: [.86, 1.24], spion: [.96, -1.1, 1.6], antena: [[-.6, 1.6, zR - .02, 1.8]], pintu: [[-.72, .3, .9, 1.98], [.42, 1.2, .9, 1.98]], kisi: [], injak: [-.9, .95, 1.02, .2, .7],
   });
-  DUA.forEach(([s, sd]) => { H.tempel(`kaca_a_${sd}`, prismaX([[-.62, 1.52], [-.12, 1.92], [.2, 1.92], [.2, 1.52]], s > 0 ? .4 : -3, s > 0 ? 3 : -.4), .035, KACA); H.tempel(`kaca_b_${sd}`, prismaX([[.54, 1.52], [.54, 1.92], [.96, 1.92], [1.1, 1.52]], s > 0 ? .4 : -3, s > 0 ? 3 : -.4), .035, KACA); H.tempel(`kaca_c_${sd}`, prismaX([[1.4, 1.52], [1.34, 1.88], [1.8, 1.84], [2.2, 1.52]], s > 0 ? .4 : -3, s > 0 ? 3 : -.4), .035, KACA);
+  DUA.forEach(([s, sd]) => {   
     [[-1.95, 'a'], [1.7, 'b']].forEach(([y, q]) => K.add(`spatbor_${q}_${sd}`, `${prismaX([[y - .86, .8], [y - .62, 1.24], [y + .5, 1.3], [y + .84, .8]], s > 0 ? .94 : -1.16, s > 0 ? 1.16 : -.94)} | cut(${prismaX([[y - .66, .5], [y - .5, 1.12], [y + .46, 1.16], [y + .66, .5]], s > 0 ? .9 : -1.3, s > 0 ? 1.3 : -.9)})`, C)); });
   bemper(K, 'bemper', -2.88, .8, 1.7, .2, C2); buritan(H, C2, .5, .96, 1.9, 'satu'); penembak(K, C2, .1, zR, { tinggi: .34 });
 });
@@ -94,11 +94,11 @@ aset('mobil-taktis-ukraina-17', { nama: 'Mobil taktis pikap lapis baja Ukraina 2
 // Ciri: sempit dan jangkung: hidung tumpul pendek, badan bersudut dengan pinggang menonjol, jendela segi enam kecil, pintu belakang, perut V.
 aset('kendaraan-antiranjau-ukraina-14', { nama: 'Kendaraan antiranjau ramping Ukraina 2014', kelompok: RANJAU, acuan: 'Kozak-2 (tinggi atap)', tahun: 2014, ukuran: [1.95, 5.475, 2.3] }, K => {
   const [C, C2] = [CAT('#6b7159'), CAT('#595f48')], ys = [-1.68, 1.5], zR = 2.28;
-  const H = laps(K, C, C2, {
+  const H = laps(K, C, C2, { kacaSisi: [-.62, .4, 1.2, 1.95].map(y => kacaSudut([[y - .24, 1.8], [y - .14, 1.66], [y + .14, 1.66], [y + .24, 1.8], [y + .14, 1.96], [y - .14, 1.96]])),
     sisi: [[-2.4, .7], [-2.6, .9], [-2.58, 1.38], [-1.78, 1.56], [-1.2, 2.16], [-1.0, zR], [2.3, zR], [2.58, 2.0], [2.64, .94], [2.4, .7]], tampang: [[.3, .7], [.78, .98], [.93, 1.3], [.94, 1.42], [.72, zR + .003]], denah: [[.7, -2.6], [.94, -1.7], [.94, 2.3], [.84, 2.64]], arch: ys.map(y => [y, .56, .56]), roda: rodaM(.82, ys, .48, .28),
     kacaDepan: [[-.32, .54, 1.9, .36, -1.45], [.32, .54, 1.9, .36, -1.45]], pintu: [[-1.0, -.2, .96, 2.12], [-.1, .66, .96, 2.12, { sisi: 1 }]], radiator: [1.14, .8, .26, 5], lampu: [.64, -2.56, 1.08, .09, .02], ekor: [.74, 1.3], kait: [.38, -2.5, .8, 2.6, .8], spion: [.84, -1.36, 1.66], antena: [[-.56, 2.1, zR - .02, 1.8]], palka: duaPalka(zR, 1.2, { x: .32, p: .6, a: .46 }), injak: [-1.05, .7, .9, .16, .66],
   });
-  DUA.forEach(([s, sd]) => [-.62, .4, 1.2, 1.95].forEach((y, i) => { H.tempel(`kaca${i}_${sd}`, prismaX([[y - .24, 1.8], [y - .14, 1.66], [y + .14, 1.66], [y + .24, 1.8], [y + .14, 1.96], [y - .14, 1.96]], s > 0 ? .4 : -3, s > 0 ? 3 : -.4), .035, KACA); H.tempel(`tembak${i}_${sd}`, `${silinder(.06, 9, 0, y, 1.56, 'x', 14)}`, .035, C2); }));
+  DUA.forEach(([s, sd]) => [-.62, .4, 1.2, 1.95].forEach((y, i) => { H.tempel(`tembak${i}_${sd}`, `${silinder(.06, 9, 0, y, 1.56, 'x', 14)}`, .035, C2); }));
   bemper(K, 'bemper', -2.6, .8, 1.6, .2, C2); buritan(H, C2, .4, .98, 2.04, 'satu'); K.add('mg_tiang', silinder(.03, .24, 0, -.3, zR + .12, 'z', 10), BESI); K.add('mg', `${kotak(.08, .5, .11, 0, -.26, zR + .28, .01)} | add(${silinder(.018, .7, 0, -.82, zR + .29, 'y', 10)})`, SENJATA); tutup(K, 'palkag', [0, .3, zR], { bundar: true, p: .6, a: .3, cat: C2 });
 });
 // Ciri: truk lapis baja kabin di depan roda: muka datar tegak dengan kaca dua bidang besar, badan kotak panjang tinggi, kisi mesin di samping, roda truk besar.
@@ -123,11 +123,11 @@ aset('kendaraan-antiranjau-rusia-19', { nama: 'Kendaraan antiranjau bermeriam 30
 // Ciri: jip lapis baja besar beratap tinggi dengan pilar miring, moncong pendek menekuk, dua pintu per sisi berjendela trapesium, stasiun senapan dan rak.
 aset('mobil-taktis-rusia-20', { nama: 'Mobil taktis moncong menekuk Rusia 2020', kelompok: TAKTIS, acuan: 'VPK Atlet (tinggi atap)', tahun: 2020, ukuran: [2.6, 5.7, 2.6] }, K => {
   const [C, C2] = RUS, ys = [-1.75, 1.55], zR = 2.58;
-  const H = laps(K, C, C2, {
+  const H = laps(K, C, C2, { kacaSisi: [[[-.86, 1.92], [-.6, 2.34], [-.12, 2.34], [-.12, 1.92]], [[.2, 1.92], [.2, 2.34], [.86, 2.34], [.94, 1.92]], [[1.3, 1.92], [1.36, 2.34], [2.0, 2.3], [2.2, 1.92]]].map(kacaSudut),
     sisi: [[-2.45, .8], [-2.72, 1.0], [-2.7, 1.5], [-2.4, 1.7], [-1.5, 1.84], [-1.05, 2.46], [-.88, zR], [2.35, zR], [2.68, 2.3], [2.76, 1.6], [2.76, 1.0], [2.5, .8]], tampang: [[.4, .8], [1.0, 1.1], [1.2, 1.34], [1.22, 1.72], [.98, zR + .003]], denah: [[1.0, -2.72], [1.22, -2.1], [1.22, 2.76]], loreng: loreng(-2.7, 2.7, 2.6, ['#8b8060', '#33392f'], [4, 8]), arch: ys.map(y => [y, .66, .76]), roda: rodaM(1.11, ys, .59, .37),
     kacaDepan: [[-.48, .78, 2.18, .44, -1.28], [.48, .78, 2.18, .44, -1.28]], pintu: [[-.98, -.02, 1.1, 2.46], [.1, 1.02, 1.1, 2.46]], radiator: [1.28, 1.1, .3, 5], lampu: [.9, -2.72, 1.22, .11, 0], ekor: [1.06, 1.5], kait: [.5, -2.64, .92, 2.72, .92], spion: [1.12, -1.3, 1.92], antena: [[-.8, 2.2, zR - .02, 1.9]], palka: [['palkas', [-.44, -.5, zR], { p: .5, a: .5 }], ['palkaa', [0, 1.7, zR], { p: .7, a: .9 }]], kisi: [[0, -2.0, .9, .5, 6]], injak: [-1.0, .95, 1.18, .18, .84],
   });
-  DUA.forEach(([s, sd]) => [[[-.86, 1.92], [-.6, 2.34], [-.12, 2.34], [-.12, 1.92]], [[.2, 1.92], [.2, 2.34], [.86, 2.34], [.94, 1.92]], [[1.3, 1.92], [1.36, 2.34], [2.0, 2.3], [2.2, 1.92]]].forEach((p, i) => H.tempel(`kaca${i}_${sd}`, prismaX(p, s > 0 ? .4 : -3, s > 0 ? 3 : -.4), .035, KACA)));
+  
   bemper(K, 'bemper', -2.74, .92, 2.2, .26, C2); buritan(H, C2, .5, 1.1, 2.3, 'satu'); stasiun(K, .1, .4, zR, C2, { k: .95 }); asapDua(K, .92, -.7, zR, { jumlah: 3 });
 });
 if (import.meta.url === `file://${process.argv[1]}`) tulis('kit-alut-roda-24.mjs', ASET); else daftarkan(ASET);
