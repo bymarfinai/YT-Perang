@@ -7,3 +7,4 @@ peta-kejar-selam
 panel-baterai-selam-43 @1024
 jam-dinding-selam-43
 tangan-tulis
+isi-mesin-kapal-v16 @1024

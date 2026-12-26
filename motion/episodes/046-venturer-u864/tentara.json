@@ -1,6 +1,6 @@
 {
  "_": "Awak kapal selam Inggris 1945, diracik dari tokoh stok (sweter wol putih gading, celana biru tua, kupluk; tanpa lambang). Kapten hanya dari belakang. node tools/tripo/panggang-tokoh.cjs 046-venturer-u864",
- "raut": ["neutral", "worried", "stern", "tegang", "takut", "sad"],
+ "raut": ["neutral", "worried", "stern", "tegang", "takut", "sad", "sakit", "smirk"],
  "klip": {
   "dengar": ["tripo:sit", 2.0, 6.8, "tegang", 10, {"duduk": {"lantai": 0.46, "maju": 0.42, "tangan": [0.09, 0.60, 0.46], "kerja": "putar", "sikap": [6.72, 0.06]}}],
   "tulis": ["tripo:sit", 2.0, 6.8, "stern", 10, {"duduk": {"lantai": 0.46, "maju": 0.36, "tangan": [0.13, 0.50, 0.50], "kerja": "tulis", "sikap": [6.60, 0.07]}}],

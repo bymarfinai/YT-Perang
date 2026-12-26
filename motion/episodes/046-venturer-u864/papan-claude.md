@@ -83,3 +83,22 @@ Naskah, suara narator, waktu kata, tampilan aset, dan efek layar tidak berubah.
 - **Suara** ikut: baling-baling terdengar dari dalam U-864, lambung mengerang, awak terbanting; di penutup Venturer menjauh, udara terakhir naik. Median narator 13,2 dB di atas efek, 6 dari 190 kata di bawah 0 dB, tidak pecah.
 - **Tokoh baru:** `ua`, `ub`, `uc` (awak U-864, dari laci stok, tanpa lambang).
 - **Yang masih kurang:** ruang U-864 memakai ruangan yang sama dengan Venturer, dibedakan lampu dan orangnya; awak ketiga hampir tertutup; angka kamera masih di bawah 042; belum dicoba di HP asli.
+
+## Revisi 5 (26 Des 2026, kartu skor `motion/KARTU-SKOR.md`)
+
+Hanya baris yang dicetak juri yang ditulis ulang. Naskah, suara narator, waktu kata, tampilan aset, dan efek layar tidak berubah.
+
+| Adegan | Gambar (dibaca tanpa suara) | Yang berubah dari awal ke akhir | Meniru |
+|---|---|---|---|
+| 1 hook | juru dengar memegang pelantang; lalu kapal selam kecil kita sendirian di laut gelap | U-864 yang jauh lebih besar muncul di atasnya | 042: ancaman muncul dari ruang kosong |
+| 2 baterai | juru listrik memutar tuas di panel jarum | jarum jatuh, ia menoleh cemas ke kamera | 041: satu orang satu alat |
+| 3 zigzag | dari atas: U-864 menggores jejak gelembung berkelok, Venturer mengikuti | jejak lurus jadi zigzag; lalu baling-baling kita berhenti dan musuh hilang | 039: garis di peta yang tumbuh |
+| 5 Jepang + mesin | pion U-864 di peta dunia, rute merah dari Norwegia sampai Jepang; ruang mesin diesel | mesin mulai berasap dan batuk, awaknya menutup telinga | 041: awak dan mesin yang rusak |
+| 6 sonar mati | juru dengar, kotak sonar menyala | tangan kapten menurunkan tuas, lampu padam, ia menekan pelantang ke telinga | 042: tangan melakukan satu hal |
+| 10 tembak | juru torpedo menggenggam tuas | tuas ditarik, empat lampu merah jadi hijau, uap keluar | 041: muka + tangan + akibat |
+| 12 menghindar | awak U-864 mendengar, ruangan miring; dari atas tiga torpedo lewat di depan, belakang, dan bawah | tiga jejak lewat; lalu torpedo keempat dalam gerak lambat (tetap) | 039 dan 042 |
+| 16 akhir | seperti revisi 4 | bangkai U-864 lebih dekat dan lebih besar | — |
+
+- **Peta dunia**: garis pantai Natural Earth yang disederhanakan (domain publik), digambar di `scene.ed`; kotak peta tanpa batas negara dan tanpa lambang.
+- **Aset stok yang baru dipakai**: `isi-mesin-kapal-v16` (dikecilkan ke 1024 untuk episode ini). Tuas, kotak sonar, dan lampu dibuat di adegannya.
+- **Suara ikut**: daya turun, baling-baling melambat lalu berhenti, rute merayap di kertas, diesel batuk, tuas sonar, tuas tembak.
