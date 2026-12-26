@@ -8,6 +8,8 @@ import { bubut } from './kit-alut-laut.mjs';
 import { Sub, rodaKaret } from './kit-alut-artileri-alat.mjs';
 import { ASET as TANK } from './kit-alut-tank.mjs';
 import { ASET as MERIAM } from './kit-alut-artileri.mjs';
+import { Kend } from './kit-alut-roda.mjs';
+import { ASET as TRUK } from './kit-alut-roda-3.mjs';
 import { ASET as PAK } from './kit-alut-artileri-22.mjs';
 export const DATA = {}, ASET = {};
 const buat = pabrikCerita(ASET, DATA), KEL = '047 Raseiniai', DARAT = { keluarga: 'darat', px: 2048 };
@@ -50,7 +52,7 @@ buat('tank-kv-tembus-41', { nama: 'Tank KV dengan dua lubang di belakang menara'
 
 /* ================= 2. RUANG DALAM KV ================= */
 // Setengah depan lambung: sopir di tengah, penembak radio di kanan sopir (dilihat dari dalam ke depan = kiri tank). Lantai z = 0. Celah intip di pelat depan betul-betul lubang.
-buat('ruang-tank-kv-41', { nama: 'Ruang dalam tank KV, dari celah intip sopir', kelompok: KEL, acuan: 'KV-1 1941, pos sopir dan sungsang meriam 76 mm (tata letak umum)', tahun: 1941, halus: 26, buka: [], lukis: { ...DARAT, lumpur: .3 } }, K => {
+buat('ruang-tank-kv-41', { nama: 'Ruang dalam tank KV, dari celah intip sopir', kelompok: KEL, acuan: 'KV-1 1941, pos sopir dan sungsang meriam 76 mm (tata letak umum)', tahun: 1941, halus: 26, buka: [], lukis: { ...DARAT, lumpur: .3, lepas: 'jarum' } }, K => {
   const PUTIH = CAT('#c9ccc0', .62), PUTIH2 = CAT('#aeb2a5', .66), HT = CAT('#5a6843', .7), GELAP = CAT('#2b2e2b', .5, .4), KULIT = M('leather', hex('#3a2a1f'), .75), W = 1.0, T = 1.2, yd = -1.35, zc = .98;
   K.add('lantai', gab([kotak(2 * W, 3.5, .03, 0, .4, -.015), ...deret(-.8, .8, 9).map(x => kotak(.02, 3.4, .012, x, .4, .003))]), CAT('#4c4f48', .7, .3));
   // pelat depan setebal 7 cm, celah melebar ke dalam
@@ -165,5 +167,20 @@ buat('gundukan-makam-41', { nama: 'Makam tanpa nama', kelompok: KEL, acuan: 'Gun
   L = deret(0, 1, 240).map(() => { const a = R() * 6.283, d = 1 + .3 * R() ** 2; return [Math.cos(a) * 2.8 * d, Math.sin(a) * 1.65 * d, 0]; }); K.ulang('rumput', gab(deret(0, 288, 5).map((a, i) => `cone(.012,.002,${f(.2 + .05 * (i % 3))},segs=3) | rot(${16 + 6 * i},0,${a}) | move(0,0,.08)`)), L, M('grass', hex('#6f8440'), .95), L.map(() => [0, 0, R() * 360]));
   // sekop zeni ditancapkan, satu-satunya benda di dekatnya
   K.add('sekop_gagang', `${silinder(.017, 1.0, 0, 0, .62, 'z', 16)} | add(${silinder(.016, .13, 0, 0, 1.12, 'x', 14)}) | rot(7,-9,20) | move(2.75,.7,0)`, M('wood', hex('#8b6a43'), .8)); K.add('sekop_daun', `sheet([[(-.1,.02,.3),(0,0,.3),(.1,.02,.3)],[(-.105,.03,.12),(0,.008,.12),(.105,.03,.12)],[(-.05,.02,-.05),(0,.01,-.08),(.05,.02,-.05)]], t=.005) | rot(7,-9,20) | move(2.75,.7,0)`, CAT('#4a4d4c', .5, .5));
+});
+/* ================= 6. TRUK TERBAKAR (naskah urgensi, pembuka) ================= */
+// Bentuk dari stok truk-jerman-40. Terpal habis terbakar tinggal rusuknya, kaca hilang, kap menganga, ban depan habis. Api dan asap dari titik `api`.
+buat('truk-jerman-terbakar-41', { nama: 'Truk Jerman terbakar', kelompok: KEL, acuan: 'Opel Blitz 3,6 ton sesudah terbakar', tahun: 1941, kelas: Meriam, halus: 26, buka: [], lukis: { ...DARAT, lumpur: .5, awalan: 1, bagian: { ...(DARAT.bagian || {}), mati: { aus: -6, belang: .8 } } } }, K => {
+  const D = { poros: {}, anak: {}, gerak: {}, titik: {} }, T = new Kend('truk', D), L = new Sub(), KARAT = CAT('#5b4334', .92, .1), ARANG = M('wood', hex('#1f1b18'), .97), BANGUS = M('rubber', hex('#1b1a19'), .97); TRUK['truk-jerman-40'].gambar(T);
+  const buang = /^(kaca\d|r_pintu[lr]_kaca\d|r_tenda_(kain|tali|gulung)|jok_(dudukan|sandaran|jahitan|alas)|spion_r|tongkat|serep|lampu_[lr]_kaca|kap_garis)/, kayu = /^(bak_lantai|bak_sisi|bak_depan|r_pintubak_daun|bangku_[lr])/;
+  L.isi = T.isi.filter(q => q.temp || !buang.test(q.nama || '')); L.temp = (n, b) => { L.isi.push({ temp: `_${n} = ${b}` }); return `_${n}`; };
+  hancur(L, { kena: /^(kap|kap_kisi_[lr]|lambung|spatbor_r)$/, pusat: [.25, -1.95, 1.42], r: .42, g: [1.1, 1.3, .8], arah: [.3, 0, 1], benih: 5, sobek: 0, isi: false, warna: '#1d1a17', hangus: 1.9 });
+  hancur(L, { kena: /^(bak_lantai|bak_sisi_r|bak_bibir_r|bangku_r)$/, pusat: [.85, 1.2, 1.4], r: .55, g: [1, 1.5, .8], arah: [.4, 0, 1], benih: 9, sobek: 0, isi: false, warna: '#191715', hangus: 1.5 });
+  L.isi.forEach(q => { if (!q.nama) return; if (/^(jelaga|sobek|hangus|gosong|serpih|isi)/.test(q.nama)) { q.nama = 'mati_' + q.nama; return; } if (kayu.test(q.nama)) q.bahan = ARANG; else if (/_ban|_kembang/.test(q.nama)) q.bahan = BANGUS; else if (/^(lambung|spatbor|injakan|bemper|r_pintu[lr]_daun|kap)/.test(q.nama)) q.bahan = CAT(/^(lambung|r_pintu)/.test(q.nama) ? '#4b4641' : '#403a35', .9); else if (/engsel|gagang|kaca_bingkai|lampu_[lr]_|lampu_palang|kisi|spion|bangku_kaki|dasbor|mur$/.test(q.nama)) q.bahan = KARAT; else if (/^peti/.test(q.nama)) q.bahan = ARANG; else if (/tenda_rusuk|jok_rangka|gril|radiator|r_pintubak|bak_tiang|bak_bibir|bak_palang|pelek/.test(q.nama)) q.bahan = KARAT; q.nama = 'mati_' + q.nama.replace(/^r_/, ''); });
+  // ban depan kanan habis: truk turun di sudut itu
+  L.isi = L.isi.filter(q => !/^mati_fr_(ban|kembang)/.test(q.nama || '')); K.tempel(L, '', [0, 0, -.05], [1.6, 2.1, 0]);
+  const R = acak(27);
+  K.ulang('mati_serpihan', `sheet([[(-.1,-.06,0),(.11,-.04,.03)],[(-.06,.07,.03),(.07,.05,0)]], t=.008)`, deret(0, 1, 16).map(() => { const a = R() * 6.28, r = 1.35 + R() * 1.2; return [Math.cos(a) * r, Math.sin(a) * r * 1.5, .04]; }), JELAGA, deret(0, 1, 16).map(() => [R() * 40, R() * 40, R() * 360]));
+  K.titik.api = [[.25, 1.45, 1.95], [.5, 1.3, -1.2], [-.4, 1.5, .6]];
 });
 if (import.meta.url === `file://${process.argv[1]}`) tulisCerita('kit-raseiniai.mjs', ASET);
