@@ -234,6 +234,15 @@ Versi pertama 041–048 (sesi lain) ditolak user: pesawat menembus kapal, pesawa
    - **Satu waktu untuk seluruh dunia:** orang, peluru, asap, serpihan, air, dan guncangan memakai waktu lambat yang sama. Sesudahnya benda melanjutkan dari posisi terakhirnya, tidak meloncat.
    - **Harus ada yang enak dilihat:** selongsong, serpihan kaca, semburan air, salju, garis peluru. Tidak ada = tidak usah dilambatkan.
    - **Suara:** semua meredam rendah, hening sebentar, lalu dentuman terbesar tepat saat kecepatan kembali normal.
+   - **Harus terasa, bukan cuma terukur** (keluhan user 26 Des di 043–046: "tidak ada slow mo nya"). Yang dilambatkan adalah benda yang tepat sebelumnya kelihatan cepat dan banyak: puing, percikan, peluru, orang berlari. Kapal yang memang sudah pelan atau satu benda kecil sendirian tidak terasa lambat, malah terlihat berhenti. Turun ke sekitar 17% selama paling sedikit 2 detik, mulai sesudah gerak cepatnya terlihat sekitar setengah detik, lalu kecepatan normal kembali bersama kejadian terbesar. Lihat sendiri lembar 8 gambar per detik dari 1 detik sebelum sampai 1 detik sesudahnya.
+20. **Tokoh harus hidup dan menyentuh alatnya** (keluhan user 26 Des: "gerakan, org nembus, itu masih banyak yg off"). Sebabnya di 043–046: klip diam/duduk/menoleh cuma 3–7 detik, lalu membeku karena dipanggil dengan detik video; dan pemeriksaannya hanya potret diam.
+   - `node motion/tools/cek-tembus.cjs <EP>` wajib dijalankan (sudah masuk `gerbang.sh`): orang nembus benda, melayang, bertumpuk, kaki meluncur, beku, kembar, dan ukuran gerak lambat. `--potret 16` memotret temuan terberat. Pembandingnya 042: 12 temuan ringan. Yang berat dibetulkan, bukan dijelaskan.
+   - Alat ini tidak melihat: badan dan baju yang tebal, kerumunan instanced, benda menembus benda, dan **tangan kosong di depan alat**. Itu tetap dilihat di lembar gerak semua adegan (`cek-gerak.cjs <EP> --lembar --cepat`), bukan di potret pilihan.
+   - Klip tenang sekarang bolak-balik otomatis (`motion/kit/tentara.js`). Mau tetap berhenti di gambar terakhir: `{tahan: true}` di `tentara.json`. Menoleh pelan: `tengok: [kiri/kanan, bawah]` di `.pose()`.
+   - **Orang di depan alat harus memegangnya.** Duduk: `{duduk: {maju, tangan, kerja}}`. Berdiri: `{pegang: {tangan: [samping, tinggi, depan], kerja}}`. `kerja` = `setir`, `putar`, `tulis`, atau `ketik`; `tanganLeft`/`tanganRight` untuk letak sendiri per tangan. Rodanya ikut berputar searah tangan.
+   - Orang yang cuma berdiri dengan tangan menggantung dan menghadap kamera tidak dihitung sebagai "ramai". Beri kata kerja: menunjuk, mengoper, berlari, membidik, menulis.
+   - Dua orang dengan klip yang sama di satu layar: geser waktunya paling sedikit 0,7 detik dan bedakan kecepatannya.
+   - Orang naik, turun, atau memanjat: jejaknya di luar badan kendaraan sepanjang gerak, periksa 6 gambar per detik.
    - Jangan dipakai untuk orang yang gugur, dan tanpa mengubah efek layar.
 
 ## 5. Alur kerja baru: ASET DULU, baru animasi
