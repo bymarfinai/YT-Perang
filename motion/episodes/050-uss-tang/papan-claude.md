@@ -48,3 +48,34 @@ Sisa yang dibiarkan sesudah dilihat gambarnya:
 - mesin 22.3 dan sembilan 60.5 "selip": kaki bergeser sebentar waktu badan berputar.
 - lubang 53.2 dan naik 56.4: lengan menyentuh kantong napas, betis menyentuh tali, di dalam air.
 - tawanan 64.6: paha di bangku (duduk).
+
+## Rombak bidikan (26 Des 2026, menurut `motion/PENGGAMBARAN-ADEGAN.md`)
+
+`cek-bidikan.cjs`, sebelum → sesudah: dekat 22% → 35%, muka 11% → 35%, kamera 0,23 → 0,45, bidikan 24 → 28 (3,1 → 2,6 dtk/bidikan).
+Lembar gambarnya: `qa/eps050/satu-per-bidikan.jpg` (dibuat sebelum pelaut di `cina` dibuat menoleh).
+
+| Adegan | Sekarang (yang kalah) | Jadikan: siapa dan tangannya / depan–tengah–belakang / awal → akhir / ukuran / cahaya |
+|---|---|---|
+| hook | satu gambar jauh 4,3 dtk | torpedo menyembur ke arah kamera, lalu potong: torpedo berbelok melewati kamera / torpedo – haluan – laut / kecil → selebar layar / besar / sinar dari permukaan |
+| anjungan | tiga punggung | pelaut membalik badan, mulut terbuka; juru mudi pegang roda; kapten tetap dari belakang / muka – roda – jejak hijau / jejak makin dekat / badan → muka / lampu panel |
+| atas | 2/3 layar laut kosong | kapal di bawah, jejak melengkung mengisi layar, lalu potong ke haluan yang menjulang / buih – lambung – awan / peta → badan kapal / besar / bulan |
+| cina | kapal terbakar cuma titik | pelaut menaungi mata, lalu menoleh ke kita / pelaut – pagar – kapal terbakar / punggung → muka / badan / api di belakangnya |
+| tang | satu gambar jauh 5 dtk | potong ke pengintai di menara, dua tangan di pagar / pagar – muka – langit / kapal → muka / jauh → muka / bulan |
+| mesin | punggung kapten dan juru mudi | muka juru mudi di depan roda, tangan memutar, kapten membelakangi / roda – muka – kapten / roda lurus → miring / muka / lampu panel |
+| ekor | lambung dari jauh | pelaut di pagar menunjuk jejak yang mendekat / bahu – buih – jejak / tangan turun → menunjuk / badan / jejak menyala |
+| ruang | satu gambar lebar 4,9 dtk | di "About thirty" potong ke dua orang mengoper kantong napas / tangan – kantong – tangga / kiri → kanan / jauh → badan / lampu gantung |
+| api | belakang kepala | muka penahan pintu, tangan di roda pintu, cahaya merah; potong ke dua orang di ranjang menunggu / muka – roda – asap / kerja → menunggu / muka → badan / api di balik pintu |
+| alat | satu gambar 4,7 dtk | di "had never saved" potong ke satu muka memenuhi layar, selang di mulut / tangan – selang – muka / badan → muka / lampu gantung |
+| lubang, naik | pemanjat kecil | lebih dekat, muka pemanjat menghadap kamera / tali – muka – permukaan / 1 → 13 OUT / badan / cahaya permukaan |
+| pagi | lima kepala kecil | lensa dirapatkan, kapal perusak pas di belakang / pelampung – muka – kapal / kapal mendekat / badan / matahari pagi |
+| sembilan | punggung di jala | dari atas jala, orang naik ke arah kamera, laut jauh di bawah / jala – orang – buih / jauh → dekat / badan / pagi |
+| tawanan | semua punggung | dari belakang kapten ke muka anak buahnya, penjaga di belakang; lalu gambar lebar / punggung kapten – muka – penjaga / muka → sembilan orang / badan → jauh / pagi |
+
+Dibiarkan (sudah kuat): hitung, gerak lambat, kena, air, turun, akhir.
+
+Yang masih kurang:
+- `atas` masih tanpa orang dan bagian laut petanya lebih dari sepertiga layar.
+- `sembilan` dan `ekor`: mukanya hampir tidak kelihatan.
+- Muka di separuh pertama `tawanan` kecil (sekitar seperempat layar).
+- Tujuh temuan ringan `cek-tembus` di gerbang (terberat 2): kepala dan tangan sedikit bergerak (api, cina, mesin, tawanan), kaki menggantung di ranjang, kaki kapten bergeser waktu berputar.
+- Temuan `cek-gerak` baru di 44.98 dan 62.7: pindah gambar di tengah adegan, bukan benda hilang.
