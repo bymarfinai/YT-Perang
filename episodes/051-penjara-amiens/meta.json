@@ -1,0 +1,15 @@
+{
+  "no": 51,
+  "slug": "051-penjara-amiens",
+  "title": "Bomb the Prison",
+  "lang": "en",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Operation_Jericho",
+    "https://warfarehistorynetwork.com/article/operation-jericho-freed-resistance-fighters-at-amiens-ahead-of-d-day/"
+  ],
+  "status": "script",
+  "voice": "Kokoro am_michael (gratis), motion/tools/vo-gratis.py; jeda 2,2 dtk untuk gerak lambat",
+  "vo_pending": false,
+  "note": "Naskah: docs/NASKAH-049-052.md atau docs/NASKAH-053-059.md. Diminta diproduksi user 26 Des 2026.",
+  "fix": {}
+}

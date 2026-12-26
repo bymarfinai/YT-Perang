@@ -16,7 +16,9 @@ P = [p.strip().replace('\n', ' ') for p in open(f'{D}/narasi.txt', encoding='utf
 J = [float(x) for x in o.jeda.split(',')] if o.jeda else [.5] * (len(P) - 1) + [.2]; assert len(J) == len(P), f'{len(P)} paragraf tapi {len(J)} jeda'
 if o.lambat:   # potong paragrafnya di sana, beri jeda panjang
     f, d = o.lambat.rsplit('=', 1); n = [i for i, p in enumerate(P) if f in p]; assert len(n) == 1, f'"{f}" ada di {len(n)} paragraf'
-    i = n[0]; x, y = P[i].split(f, 1); P[i:i + 1] = [x + f, y.strip()]; J[i:i + 1] = [float(d), J[i]]
+    i = n[0]; x, y = P[i].split(f, 1)
+    if y.strip(): P[i:i + 1] = [x + f, y.strip()]; J[i:i + 1] = [float(d), J[i]]
+    else: J[i] = float(d)   # potongannya di ujung paragraf
 k = Kokoro(f'{M}/kokoro-v1.0.onnx', f'{M}/voices-v1.0.bin'); out = []
 for p, j in zip(P, J):
     x, sr = k.create(p, voice=o.suara, speed=o.laju, lang='en-us'); x = np.trim_zeros(x); out += [x, np.zeros(int(sr * j))]; print(f'{len(x) / sr:5.1f} dtk  {p[:60]}')
