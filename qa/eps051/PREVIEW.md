@@ -17,6 +17,8 @@ Papan: `motion/episodes/051-penjara-amiens/papan-claude.md`. Durasi 67,8 dtk, 20
 - Disalin dari branch 044: `cemara-salju-papan.glb`, `pohon-gundul-salju-papan.glb`, pilihan `--cepat` di `cek-gerak.cjs`, dan `warnaTitik` di `panggang-tokoh.cjs`. Kedua pohon papan belum dinilai user.
 - Volume: `PLAFON=.85 motion/tools/suara.sh 051-penjara-amiens` (dengan batas biasa ada 1–2 sampel yang pecah).
 
+**Pratinjau versi 20 adegan disetujui user (26 Des 2026).**
+
 ## Hasil versi terakhir (26 Des, versi 20 adegan)
 - Kartu skor: sebelum revisi 8,4 (belum lulus); putaran 1 9,9 tapi belum lulus karena pensil di adegan 2 tidak tergenggam; putaran 2 **10,2, lulus**, sudut berani 55%. Rencana: 9,3.
 - Satu penilaian di antaranya dibatalkan: 12 dari 20 adegan terpotret hitam karena memori habis. Sesudah pensil dan tiang dibetulkan, dipotret ulang dan dinilai dua juri baru. Jangan jalankan `lembar-juri` bersamaan dengan `gerbang.sh`.
