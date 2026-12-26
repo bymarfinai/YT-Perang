@@ -1,5 +1,5 @@
 # Kit cerita YT-Perang — "pos-pendengar-selam-43" (dibuat oleh tools/forma/kit-venturer.mjs; edit generatornya, bukan file ini)
-# lukis: {"awalan":1,"px":2048}
+# lukis: {"awalan":1,"px":2048,"lepas":"arah"}
 dengar_meja = (box(0.86,0.56,0.035) | bevel(sharp,0.008) | move(0,0.06,0.76) | add(box(0.04,0.04,0.745) | bevel(sharp,0.005) | move(-0.4,-0.18,0.372)) | add(box(0.04,0.04,0.745) | bevel(sharp,0.005) | move(-0.4,0.3,0.372)) | add(box(0.04,0.04,0.745) | bevel(sharp,0.005) | move(0.4,-0.18,0.372)) | add(box(0.04,0.04,0.745) | bevel(sharp,0.005) | move(0.4,0.3,0.372)) | add(box(0.8,0.03,0.1) | bevel(sharp,0.005) | move(0,0.31,0.7)) | add(box(0.8,0.03,0.06) | bevel(sharp,0.005) | move(0,-0.18,0.2))) | rot(0,0,180) | mat("wood", color=(0.4784,0.3216,0.1882), roughness=0.7, metallic=0)
 dengar_kotak = (box(0.8,0.26,0.62) | bevel(sharp,0.015) | move(0,-0.09,1.09) | cut(box(0.7,0.02,0.52) | bevel(sharp,0.01) | move(0,0.045,1.09))) | rot(0,0,180) | mat("paint", color=(0.498,0.5373,0.549), roughness=0.6, metallic=0.1)
 dengar_muka = (box(0.7,0.012,0.52) | bevel(sharp,0.006) | move(0,0.034,1.09)) | rot(0,0,180) | mat("paint", color=(0.0902,0.0941,0.102), roughness=0.45, metallic=0.1)

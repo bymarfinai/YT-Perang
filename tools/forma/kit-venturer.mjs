@@ -55,14 +55,14 @@ const mejaDengar = (id = '') => { const B = 'r_' + id + 'arah_', yk = .0, L = []
   L.push(['dengar_kenop', gab([[.15, 1.09, .024], [.23, 1.09, .024], [.31, 1.09, .016], [.15, .98, .02], [.23, .98, .03], [-.29, .9, .02], [-.2, .9, .016]].flatMap(([x, z, r]) => [`cyl(${r},.026,segs=20,axis=y) | move(${x},.054,${z})`, kotak(.004, .004, r * .8, x, .068, z + r * .4)])), KUN]); L.push(['dengar_saklar', gab([-.08, -.03, .02].map(x => `${silinder(.007, .02, x, .048, .9, 'y', 12)} | add(${kotak(.006, .03, .006, x, .066, .904, .002, [-18, 0, 0])})`)), KROM]); L.push(['dengar_lampu', gab([bola(.011, .009, .011, .31, .046, .98, 14)]), M('skyglass', hex('#d8452c'), .3)]);
   L.push(['dengar_buku', kotak(.2, .26, .008, .24, .2, .782, .002, [0, 0, -12]), KERTAS], ['dengar_bukugaris', gab(deret(-.1, .1, 11).map(y => `${kotak(.16, .0012, .001, 0, y, 0)} | rot(0,0,-12) | move(.24,.2,.7868)`)), CAT('#5b6d86', .9)], ['dengar_pensil', `${bubut([[0, -.08], [.0008, -.08], [.0038, -.066], [.0038, .08], [0, .08]], 8)} | rot(90,0,28) | move(.2,.2,.7915)`, CAT('#b98b2f', .5)]);
   L.push(['dengar_kait', pipa([[-.4, .02, 1.3], [-.44, .02, 1.3], [-.46, .02, 1.28], [-.47, .02, 1.31]], .005), KROM]); return L; };
-buat('pos-pendengar-selam-43', { nama: 'Meja pendengar bawah air', kelompok: KEL, acuan: 'Alat hidrofon Type 129 (susunan perkiraan)', tahun: 1943, halus: 24, lukis: { px: 2048 } }, K => {
+buat('pos-pendengar-selam-43', { nama: 'Meja pendengar bawah air', kelompok: KEL, acuan: 'Alat hidrofon Type 129 (susunan perkiraan)', tahun: 1943, halus: 24, lukis: { px: 2048, lepas: 'arah' } }, K => {
   // muka asetnya −y: seluruh meja diputar 180° supaya juru duduk di −y
   mejaDengar().forEach(([n, b, m]) => K.add(n, `(${b}) | rot(0,0,180)`, m)); pelantang('r_pelantang_').forEach(([n, b, m]) => K.add(n, `(${b}) | rot(90,0,0) | rot(0,0,35) | move(.06,-.2,.808)`, m));
   K.poros.arah = [.13, 1.12, 0]; K.gerak.arah = ['z', 0, 99]; K.poros.pelantang = [.06, .81, .2]; K.gerak.pelantang = ['y', -3, 3]; K.titik.duduk = [[0, .46, .62, Math.PI, 'juru dengar']];
 });
 
 /* ================= 3. PANEL BATERAI ================= */
-buat('panel-baterai-selam-43', { nama: 'Panel baterai kapal selam', kelompok: KEL, acuan: 'Papan saklar motor listrik kapal selam 1940-an (umum)', tahun: 1943, halus: 28, lukis: { px: 2048 } }, K => {
+buat('panel-baterai-selam-43', { nama: 'Panel baterai kapal selam', kelompok: KEL, acuan: 'Papan saklar motor listrik kapal selam 1940-an (umum)', tahun: 1943, halus: 28, lukis: { px: 2048, lepas: 'jarum' } }, K => {
   const W = 1.5, z0 = .35, H = 1.45; K.add('rangka', gab([[-1, 1].map(s => kotak(.06, .1, 1.95, s * W / 2, .02, .975, .008)), kotak(W + .12, .12, .06, 0, .02, 1.94, .01), kotak(W + .12, .12, .06, 0, .02, .32, .01), kotak(W + .2, .42, .08, 0, .1, .04, .01)].flat()), ABU); K.add('papan', kotak(W - .04, .045, H, 0, 0, z0 + H / 2 + .02, .006), EBONIT); K.add('baut', gab([-.68, .68].flatMap(x => deret(.45, 1.78, 5).map(z => silinder(.013, .014, x, -.028, z, 'y', 10)))), KUN);
   // tiga alat ukur besar; jarumnya bagian sendiri
   [[-.46, 1.5, .17], [0, 1.5, .2], [.46, 1.5, .17]].forEach(([x, z, r], i) => {
@@ -79,7 +79,7 @@ buat('panel-baterai-selam-43', { nama: 'Panel baterai kapal selam', kelompok: KE
 
 /* ================= 4. PETA KEJARAN DAN ALAT GAMBAR ================= */
 // Satu lembar kertas 0,96 × 0,64 m. Garis lawan dipecah per ruas supaya bisa muncul satu per satu: r_lawan1–8, r_tebak1–7, r_titik, r_kita.
-buat('peta-kejar-selam', { nama: 'Peta kejar-kejaran', kelompok: KEL, acuan: 'Lembar plot posisi kapal selam (dibuat sendiri; garis pantai umum)', tahun: 1945, halus: 24, lukis: { px: 2048 } }, K => {
+buat('peta-kejar-selam', { nama: 'Peta kejar-kejaran', kelompok: KEL, acuan: 'Lembar plot posisi kapal selam (dibuat sendiri; garis pantai umum)', tahun: 1945, halus: 24, lukis: { px: 2048, lepas: 1 } }, K => {
   const W = .96, D = .64, z = .021, garis = (a, b, w, m, n, h = .0006) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]); K.add(n, `${kotak(l, w, h, 0, 0, 0)} | rot(0,0,${f(Math.atan2(b[1] - a[1], b[0] - a[0]) * 57.2958)}) | move(${f((a[0] + b[0]) / 2)},${f((a[1] + b[1]) / 2)},${f(z + h / 2 + .0002)})`, m); };
   K.add('papan', kotak(1.08, .74, .018, 0, 0, .009, .004), KAYU); K.add('kertas', kotak(W, D, .002, 0, 0, z - .001, .0004), KERTAS); const TIPIS = CAT('#9a9c8d', .95), BIRU = CAT('#5d7f94', .95), TINTA = CAT('#20242b', .9), MR = CAT('#b2362a', .85);
   deret(-.4, .4, 9).forEach(x => garis([x, -D / 2 + .03], [x, D / 2 - .03], .0009, TIPIS, 'kisi')); deret(-.25, .25, 6).forEach(y => garis([-W / 2 + .03, y], [W / 2 - .03, y], .0009, TIPIS, 'kisi', .0004));
@@ -102,7 +102,7 @@ buat('peta-kejar-selam', { nama: 'Peta kejar-kejaran', kelompok: KEL, acuan: 'Le
 
 /* ================= 5. RUANG KENDALI INGGRIS ================= */
 // Dari ruang kendali stok, diubah: cat putih gading, pojok kanan belakang jadi meja pendengar, lampu merah, kursi pengemudi selam bundar kulit. Atap dan dinding dekat kamera bisa disembunyikan (bukaa, bukab).
-buat('ruang-kendali-selam-inggris-43', { nama: 'Ruang kendali kapal selam Inggris', kelompok: KEL, acuan: 'Ruang kendali kapal selam kelas U/V (susunan perkiraan, dari ruang stok)', tahun: 1943, halus: 28, buka: ['bukab', 'bukaa'], kelas: Kapal, lukis: { px: 2048, keluarga: 'laut' } }, K => {
+buat('ruang-kendali-selam-inggris-43', { nama: 'Ruang kendali kapal selam Inggris', kelompok: KEL, acuan: 'Ruang kendali kapal selam kelas U/V (susunan perkiraan, dari ruang stok)', tahun: 1943, halus: 28, buka: ['bukab', 'bukaa'], kelas: Kapal, lukis: { px: 2048, lepas: 'arah', keluarga: 'laut' } }, K => {
   Object.assign(K, { L: 30, B: 10, D: 1, T: 0, y: v => v, dz: () => 0 }); RUANG['ruang-kapal-selam-kendali-41'].buat(K); delete K.titik.duduk; K.titik = {};
   const buang = /^(manifol_trim|katup_trim|jam_trim|pompa|r_bukab_masker|pemadam)/, LAMPU_M = M('skyglass', hex('#ff3a24'), .3), PUTIH_G = CAT('#dcd9cb', .55); K.isi = K.isi.filter(q => !q.nama || !buang.test(q.nama));
   const KREM = new Set(K.isi.filter(q => /kulit_kanan|kulit_kiri|kulit_atas|gading|sekat|panel_kemudi|rangka_katup/.test(q.nama)).map(q => q.bahan)); K.isi.forEach(q => { if (KREM.has(q.bahan)) q.bahan = PUTIH_G; if (/lampu_1$|bohlam/.test(q.nama)) q.bahan = LAMPU_M; });
@@ -115,4 +115,12 @@ buat('ruang-kendali-selam-inggris-43', { nama: 'Ruang kendali kapal selam Inggri
   K.titik.duduk = [[.72, .485, -py, Math.PI / 2, 'juru dengar'], [1.0, .46, .95, Math.PI / 2, 'juru kemudi selam depan'], [1.0, .46, -.15, Math.PI / 2, 'juru kemudi selam belakang']]; K.titik.berdiri = [[0, 0, -.75, 0, 'kapten di periskop'], [-1.0, 0, .45, -Math.PI / 2, 'juru peta'], [-1.05, 0, -1.7, -Math.PI / 2, 'juru katup']]; K.titik.kamera = [[-.75, 1.75, -2.6, .9, 1.1, -1], [-1.3, 1.7, 2.3, .7, 1.2, -.5]];
 });
 
+/* ================= JAM DINDING ================= */
+buat('jam-dinding-selam-43', { nama: 'Jam dinding kapal selam', kelompok: KEL, acuan: 'Jam sekat kuningan kapal (muka 20 cm, umum, tanpa merek)', tahun: 1943, halus: 34, buka: [], lukis: { px: 1024, lepas: 1 } }, K => {
+  const r = .1, z = .15; K.add('papan', silinder(.15, .02, 0, .0, z, 'y', 64), KAYU); K.add('badan', bubutY([[0, -.012], [.118, -.012], [.122, -.02], [.122, -.028], [.112, -.034], [.112, -.06], [.104, -.068], [.1, -.066], [.1, -.045], [0, -.045]], 0, 0, z, 64), KUN); K.add('engsel', gab([silinder(.007, .04, -.119, -.045, z, 'z', 18), kotak(.02, .01, .016, .12, -.045, z, .003)]), KUN); K.ulang('sekrup', silinder(.006, .006, 0, -.0125, 0, 'y', 14), [45, 135, 225, 315].map(a => [.137 * Math.cos(a / 57.2958), 0, z + .137 * Math.sin(a / 57.2958)]), KUN);
+  K.add('muka', silinder(r * .985, .003, 0, -.0465, z, 'y', 60), GADING); K.add('garis', gab(deret(0, 354, 60).map((a, i) => `${kotak(i % 5 ? .0011 : .0034, .001, i % 5 ? .005 : .014, 0, 0, i % 5 ? .0915 : .087)} | rot(0,${a},0) | move(0,-.0484,${z})`)), HITAM);
+  // poros di pusat; nol = jam dua belas. Putar searah jarum jam = nilai z negatif.
+  [['jarumjam', .052, .0045, -.0508, HITAM], ['jarummenit', .08, .0034, -.0532, HITAM], ['jarumdetik', .084, .0012, -.0554, MERAH]].forEach(([id, l, w, y, b]) => { K.poros[id] = [0, z, -y]; K.gerak[id] = ['z', -40, 0]; K.add(`r_${id}_batang`, gab([`extrude2d([(${-w},-.018),(${w},-.018),(${w},${l * .8}),(0,${l}),(${-w},${l * .8})], z0=-.0006, z1=.0006) | rot(90,0,0) | move(0,${y},${z})`, silinder(.0065, .0012, 0, y, z, 'y', 24)]), b); }); K.add('paku_tengah', silinder(.0035, .012, 0, -.053, z, 'y', 18), KUN);
+  K.titik.poros = [[0, z, 0]];
+});
 if (import.meta.url === `file://${process.argv[1]}`) tulisCerita('kit-venturer.mjs', ASET);

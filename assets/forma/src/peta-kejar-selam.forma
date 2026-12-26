@@ -1,5 +1,5 @@
 # Kit cerita YT-Perang — "peta-kejar-selam" (dibuat oleh tools/forma/kit-venturer.mjs; edit generatornya, bukan file ini)
-# lukis: {"awalan":1,"px":2048}
+# lukis: {"awalan":1,"px":2048,"lepas":1}
 papan = box(1.08,0.74,0.018) | bevel(sharp,0.004) | move(0,0,0.009) | mat("wood", color=(0.4784,0.3216,0.1882), roughness=0.7, metallic=0)
 kertas = box(0.96,0.64,0.002) | bevel(sharp,0.0004) | move(0,0,0.02) | mat("paper", color=(0.8941,0.8627,0.7686), roughness=0.95, metallic=0)
 kisi = box(0.58,0.0009,0.0006) | move(0,0,0) | rot(0,0,90) | move(-0.4,0,0.0215) | mat("paint", color=(0.6039,0.6118,0.5529), roughness=0.95, metallic=0.1)
