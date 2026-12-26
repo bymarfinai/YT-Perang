@@ -1,6 +1,6 @@
 # Simpanan ide perang, batch 5: tidak hanya Perang Dunia II
 
-26 Des 2026. Syaratnya sama dengan batch 4: ada waktu yang habis, nasib orangnya terjawab, kalimat terakhir membalik cerita. **Dipilih user untuk disimpan (26 Des 2026): nomor 1 sampai 4.** Nomor 5 sampai 8 cadangan. Belum ada naskah. Skor = penilaian Claude, bukan data penonton.
+26 Des 2026. Syaratnya sama dengan batch 4: ada waktu yang habis, nasib orangnya terjawab, kalimat terakhir membalik cerita. **Dipilih user untuk disimpan (26 Des 2026): nomor 1 sampai 4.** Naskahnya di `docs/NASKAH-053-059.md` (053–056). Nomor 5 sampai 8 cadangan. Skor = penilaian Claude, bukan data penonton.
 
 | # | Cerita | Jagoan | Jam yang habis | Pembuka | Nasibnya | Kalimat terakhir | Skor |
 |---|---|---|---|---|---|---|---|

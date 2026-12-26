@@ -1,6 +1,6 @@
 # Simpanan ide perang, batch 6: dinilai dengan rubrik
 
-26 Des 2026. Belum disetujui user, belum ada naskah.
+26 Des 2026. **Nomor 1–3 dipilih user**, naskahnya di `docs/NASKAH-053-059.md` (057–059). Nomor 4–8 cadangan.
 
 **Rubrik (100):** pembuka 25 · jam yang habis 20 · penutup 20 · gambar dan aset 15 · kebaruan 10 · kekuatan fakta 10. **85 ke atas dibuat, 70–84 disimpan, di bawah itu dibuang.** Penutup belum ketemu = tidak lolos. Nilainya tetap penilaian Claude. **Kolom kebaruan hanya dugaan**: jumlah video di YouTube belum bisa dicek. Skor batch 1–5 tidak memakai rubrik ini, jadi jangan dibandingkan langsung.
 
