@@ -333,5 +333,6 @@ function gambar(t) {
 }
 let BATAS = [];
 /* panggil sesudah ADEGAN, BIDIKAN, EP siap */
-function seriSiap(namaBab) { BATAS = ADEGAN.slice(1).map(a => a[0]); S.traverse(o => { if (o.material) [].concat(o.material).forEach(kabutkan); });
+function seriSiap(namaBab) { BATAS = ADEGAN.slice(1).filter(a => !(EP.sambung && EP.sambung.has(a[1]))).map(a => a[0]);   /* EP.sambung: adegan yang dipotong langsung, tanpa kedip gelap (aksi yang menyambung, akhir gerak lambat) */
+  S.traverse(o => { if (o.material) [].concat(o.material).forEach(kabutkan); });
   window.BAB = ADEGAN.map(([t, n]) => [t, namaBab[n] || n]); }
