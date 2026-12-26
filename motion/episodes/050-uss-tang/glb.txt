@@ -1,0 +1,10 @@
+kapal-selam-armada-42
+anjungan-selam-armada-44 @1024
+torpedo-listrik-44 @1024
+ruang-torpedo-selam-armada-44
+lubang-keluar-selam-44 @1024
+alat-napas-44 @1024
+pelampung-tali-44 @512
+kapal-perusak-bulan-42 @1024
+kapal-kargo-konvoi-42 @512
+jala-panjat-62 @512
