@@ -5,7 +5,7 @@ Dipisah dari `AGENTS.md` (26 Des 2026) karena berkas itu ikut terbaca juri, pada
 | Ep | Nilai juri | Status |
 |---|---|---|
 | 043 | 9,5 (versi 1:15) | dipotong user sampai adegan 17 (51 dtk), berakhir menggantung; narator sudah serempak; sudah digabung ke `main` |
-| 044 | 9,3 (versi 21 adegan) | dipotong user sampai adegan 18 (59,9 dtk); di `main`. Diketahui: lengan orang di atas tank tertarik ke belakang badan (23,6–26,1 dtk), dibiarkan atas keputusan user |
+| 044 | 9,3 (versi 21 adegan) | dipotong user sampai adegan 18 (59,9 dtk); di `main`. Diketahui: lengan orang di atas tank tertarik ke belakang badan (23,6–26,1 dtk), sudah dibetulkan di branch dan pratinjau (0fca748c), belum di `main`, menunggu keputusan user |
 | 045 | 9,2 (versi 16 adegan) | dipotong user sampai adegan 15 (66,5 dtk), berakhir menggantung; narator masih mendahului 0,4 dtk |
 | 046 | 9,1 | **disetujui user**; lalu dipotong user sampai adegan 14 (68,6 dtk), berakhir menggantung; sudah digabung ke `main` |
 | 047 | 9,3 (sebelum putaran 5) | dipotong user sampai adegan 22 (70,6 dtk), berakhir menggantung; belum di `main` |
@@ -19,4 +19,4 @@ Dipisah dari `AGENTS.md` (26 Des 2026) karena berkas itu ikut terbaca juri, pada
 
 **Narator mendahului gambar 0,4 dtk** (ketemu 26 Des): 042, 043, 045, 048–053 memakai `at: 0`. 044, 046, dan 047 sudah benar. Pemeriksaannya `motion/tools/cek-vo.py`, sudah masuk `gerbang.sh`. 042, 045, dan 052 dibiarkan (ditutup user). 053 belum pasti: lihat `cek-vo.py`.
 
-**Skill:** 047, 050, dan 052 tidak pernah memanggil skill motion-format atau membaca resep `sejarah-3d`; panduan lama tidak menyuruhnya. Sejak 26 Des wajib (`PRODUKSI-CEPAT.md` §2).
+**Skill:** 044, 047, 050, dan 052 tidak pernah memanggil skill motion-format atau membaca resep `sejarah-3d`; panduan lama tidak menyuruhnya. Sejak 26 Des wajib (`PRODUKSI-CEPAT.md` §2).
