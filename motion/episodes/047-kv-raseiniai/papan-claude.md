@@ -80,3 +80,12 @@ Benda baru dibuat langsung di `scene.ed` (bukan aset stok, belum disetujui user)
 Jebakan: `lirik: 1` di tokoh stok memakai gambar mulut bicara, jadi muka cemas terlihat tersenyum. Pakai `-1` atau `tengok`. Tokoh baru wajib masuk `ORG`, kalau tidak ia tertinggal di layar.
 
 Hasil cek: orang dekat 28% → 34%, muka 32% → 31%, gerak kamera 0,17 → 0,23, bidikan 37 (2,1 dtk), titik rusak 0, halaman lulus.
+
+## Putaran 4 (26 Des 2026): kamera dirombak supaya setengah adegan bersudut khas
+
+Susunan per adegan sekarang ada di `rencana.md` (kalimat, awal → akhir, letak kamera, tangan memegang apa); nilai jurinya di `skor.json`. Narasi, waktu kata, dan SFX tidak berubah.
+
+- Sudut baru: potongan dinding depan (5), roda meriam 88 dari jalan (6), kolong truk (7), dari dalam laras beralur (9), roda terlempar ke lensa (12), kolong tank (15), di belakang tank ringan (18), ikut peluru (20), dari dalam lubang menara (22).
+- Tangan dipasang lewat `pegang()` untuk tuas, peluru, pipa dorong, engkol, peledak, dan granat.
+- Peralihan antar-adegan 7–8, 9, 13, 15, 17, 18 langsung memotong, tanpa pudar.
+- `cek-tembus.cjs` sekarang melewati geometri berinstans (rumput dan guguran kit alam): dulu cetakannya yang tidak tergambar ikut terhitung sebagai benda.
