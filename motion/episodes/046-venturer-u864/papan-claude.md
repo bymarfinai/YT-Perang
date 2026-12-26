@@ -64,3 +64,22 @@ Naskah, suara narator, waktu kata, dan efek layar tidak berubah. Ruang kendali (
 - **Alat:** `bangun-pub.py` membaca `window.PANAS` (daftar detik tambahan) supaya bidikan pendek ikut disiapkan sebelum diputar.
 - **Uji berdampingan:** yang paling lemah peta (tangan terpotong di pinggir), hindar bagian awal (terasa diam), dan muka di menara (terhalang). Ketiganya sudah dibidik ulang.
 - **Yang masih kurang:** kamera 0,30 masih di bawah 042 (0,48); baling-baling torpedo keempat keluar bingkai lagi sekitar 59,2–60,1; "titik" dan "akhir" tetap tenang tanpa orang; belum dicoba di HP asli.
+
+## Revisi 4 (26 Des 2026, enam catatan sesi induk)
+
+Naskah, suara narator, waktu kata, tampilan aset, dan efek layar tidak berubah.
+
+| Adegan | Yang berubah |
+|---|---|
+| 16 akhir | kertas 2,4 dtk (garis pensil sampai ke titik), lalu laut dalam: mulai dari Venturer yang menjauh di atas, kamera turun sampai U-864 yang patah tenggelam di bawahnya. Sesudah kata terakhir tetap 3,8 dtk tenang |
+| 12 hindar | bidikan baru 1,6 dtk di dalam U-864: lampu merah, satu awak menatap ke atas mendengar baling-baling, ruangan miring, ia memegang tiang, temannya berpegangan. Torpedo pertama dipelankan supaya U-864 sudah kelihatan sejak awal, butir air lebih cepat |
+| 12 torpedo keempat | utuh di dalam bingkai (hidung sampai baling-baling) sepanjang gerak lambat |
+| 7 jam dan ruang kendali | lampu ruang meredup mengikuti jarum baterai; di antara jam dinding dan jarum ada muka juru kemudi berkeringat, melirik ke atas (1,4 dtk) |
+| hook, buru, luncur | puncak terang di bawah air diredam di hitungan air adegan, jadi sirip haluan tidak putih lagi |
+| 15 pulang | empat orang: satu mengusap muka lalu menoleh ke temannya, dua lain kelihatan mukanya, kapten dari belakang |
+
+- **cek-bidikan** (revisi 3 → 4): orang dekat 24% → 26%, muka 12% → 15%, kamera 0,30 → 0,28, bidikan 36 → 38.
+- **cek-tembus** 0 dari 19 orang. **cek-titik** 0. 91 temuan `cek-gerak` semuanya di potongan gambar atau torpedo keluar tabung.
+- **Suara** ikut: baling-baling terdengar dari dalam U-864, lambung mengerang, awak terbanting; di penutup Venturer menjauh, udara terakhir naik. Median narator 13,2 dB di atas efek, 6 dari 190 kata di bawah 0 dB, tidak pecah.
+- **Tokoh baru:** `ua`, `ub`, `uc` (awak U-864, dari laci stok, tanpa lambang).
+- **Yang masih kurang:** ruang U-864 memakai ruangan yang sama dengan Venturer, dibedakan lampu dan orangnya; awak ketiga hampir tertutup; angka kamera masih di bawah 042; belum dicoba di HP asli.
