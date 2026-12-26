@@ -397,7 +397,7 @@ salju: {zen: '#2F527A', mid: '#86A0BA', hor: '#E8D8BE', sun: '#FFD6A0', kb: '#93
   kelabu: {zen: '#33485F', mid: '#7E8FA0', hor: '#D9C3A4', sun: '#FFC98C', kb: '#8595A6', ks: '#DDBE94', arah: [-.66, .24, -.46], sI: 2.5, isi: .22, hem: .32, kd: .0011, kh: 60},
   sel51: {zen: '#2F527A', mid: '#86A0BA', hor: '#E8D8BE', sun: '#FFD6A0', kb: '#93A8BE', ks: '#EFD8B4', arah: [-.60, .40, -.42], sI: 2.5, isi: .36, hem: .62, kd: .0010, kh: 60},
   desa: {zen: '#2F527A', mid: '#86A0BA', hor: '#E8D8BE', sun: '#FFD6A0', kb: '#93A8BE', ks: '#EFD8B4', arah: [-.70, .27, .34], sI: 2.8, isi: .24, hem: .34, kd: .0010, kh: 60},
-  depan: {zen: '#2F527A', mid: '#86A0BA', hor: '#E8D8BE', sun: '#FFD6A0', kb: '#93A8BE', ks: '#EFD8B4', arah: [-.52, .27, .80], sI: 2.8, isi: .24, hem: .34, kd: .0007, kh: 60},
+  depan: {zen: '#2F527A', mid: '#86A0BA', hor: '#E8D8BE', sun: '#FFD6A0', kb: '#93A8BE', ks: '#EFD8B4', arah: [-.52, .27, .80], sI: 2.35, isi: .24, hem: .34, kd: .0007, kh: 60},
   muka: {zen: '#2F527A', mid: '#86A0BA', hor: '#E8D8BE', sun: '#FFD6A0', kb: '#93A8BE', ks: '#EFD8B4', arah: [-.52, .27, .80], sI: 2.8, isi: .55, hem: .75, kd: .0007, kh: 60},
   terbang: {zen: '#2F527A', mid: '#86A0BA', hor: '#E8D8BE', sun: '#FFD6A0', kb: '#93A8BE', ks: '#EFD8B4', arah: [-.66, .27, -.46], sI: 2.8, isi: .24, hem: .34, kd: .00025, kh: 60},
   sisi: {zen: '#2F527A', mid: '#86A0BA', hor: '#E8D8BE', sun: '#FFD6A0', kb: '#93A8BE', ks: '#EFD8B4', arah: [-.22, .27, -.94], sI: 2.8, isi: .24, hem: .34, kd: .0007, kh: 60},

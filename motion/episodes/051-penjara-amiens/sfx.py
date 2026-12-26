@@ -21,7 +21,7 @@ def detik(a, z, v0, v1, dt=.5):
 ruang(0, romb, .8, 1); C(0, saring(radial(romb, 3, 54, kasar=.9), None, 900) * np.linspace(.35, 1.5, N(romb)), 1.0, .1, .15, 'dengung mendekat'); C(.02, denting(5, (210, 480, 900), .12), .5, -.1, .25, 'jeruji')
 C(kt('bombers') - .02, gedebuk(6, 48, .28), .6, 0, .2); [C(.6 + .59 * i, saring(der(.2, 8 + i), 1800, 6500, 1) * lambat(.2, 9 + i, 40, .3, 1), .10, -.5, .15, 'goresan') for i in range(6)]
 # 2 rombongan di atas salju
-terbang_(romb, sel, 1.0, 20, 60); C(romb, radial(3.4, 21, 60, kasar=.95) * np.linspace(.15, 1.1, N(3.4)), .7, 0, .08, 'mendekat'); lewat_(romb + 3.43, 22, 1.35, 0, 112, 2.0, 5); lewat_(romb + 3.95, 23, .8, .5); C(kt('bomb') - .03, gedebuk(25, 44, .34), .95, 0, .2)
+terbang_(romb, sel, 1.0, 20, 60); C(romb, radial(3.4, 21, 60, kasar=.95) * np.linspace(.15, 1.1, N(3.4)), .7, 0, .08, 'mendekat'); lewat_(romb + 3.2, 22, .42, 0, 112, 2.0, 5); lewat_(romb + 3.95, 23, .2, .5); C(kt('bomb') - .03, gedebuk(25, 44, .34), .7, 0, .2)
 # 3 sel, 4 lorong
 ruang(sel, lorong, 1.0, 30); [C(sel + .35 + .59 * i, saring(der(.2, 31 + i), 1800, 6500, 1) * lambat(.2, 35 + i, 40, .3, 1), .22, -.5, .2, 'goresan') for i in range(4)]; C(sel + .2, saring(langkah(4, .52, 39), 200, 2600), .4, .4, .35, 'langkah penjaga')
 ruang(lorong, udara, 1.0, 40); C(lorong, saring(der(jam - lorong, 41), 300, 2600, 1) * lambat(jam - lorong, 42, 13, .1, 1) ** 2, .30, 0, .2, 'roda troli'); [C(lorong + .25 + .5 * i, denting(43 + i, (1350 + 90 * i, 2900), .05), .16, (-.3, .3)[i % 2], .25, 'mangkuk') for i in range(5)]; C(lorong + .1, langkah(5, .5, 48), .34, .1, .3, 'langkah penjaga')
@@ -54,7 +54,7 @@ C(kt('sees') - .1, saring(radial(SLa - kt('sees') + .1, 189, 60, rpm=lambda u: 1
 d = lari - SLa; C(SLa - .02, gedebuk(190, 40, .4), .8, 0, .3); C(SLa, tutup(saring(radial(d, 191, 38, rpm=lambda u: .45 + .55 * np.exp(-u * 8)), None, 250), .02, .10), 1.0); C(SLa + .1, tutup(saring(angin(d - .1, 192, .2), None, 800), .3, .1), .45); [C(SLa + .22 + .60 * i, jantung(193), .66 + .05 * i, 0, .08, 'jantung') for i in range(4)]
 [C(SLa + .5 + .42 * i, saring(langkah(1, .3, 194 + i), 150, 1400), .22, (-.3, .3)[i % 2], .35, 'langkah lambat') for i in range(4)]
 # 16 waktu normal: tiga pesawat menderu di atas pelari = kejadian terbesar di detik itu
-C(lari - .02, ledak(200, 1.3), .9, 0, .25, 'DENTUMAN lintasan'); lewat_(lari + .62, 201, 1.45, 0, 114, 2.0, 5, 160); lewat_(lari + 1.03, 202, 1.1, -.5); lewat_(lari + 1.20, 203, 1.0, .5); orang(lari, batal, .85, 204, .22); dingin(lari, batal, .6, 207); C(lari + .1, saring(sorak(1.5, 208, 16), None, 2400), .26, 0, .2, 'orang berteriak')
+C(lari - .02, ledak(200, 1.3), .9, 0, .25, 'DENTUMAN lintasan'); lewat_(lari + .56, 201, 1.0, 0, 114, 2.0, 5, 160); lewat_(lari + 1.03, 202, .5, -.5); lewat_(lari + 1.20, 203, 1.0, .5); orang(lari, batal, .85, 204, .22); dingin(lari, batal, .6, 207); C(lari + .1, saring(sorak(1.5, 208, 16), None, 2400), .26, 0, .2, 'orang berteriak')
 # 17 berbelok pergi
 terbang_(batal, desa, 1.0, 210, 60, rpm=lambda u: 1 - .06 * u); lewat_(batal + .5, 212, .7, -.4); orang(batal, desa, .3, 213, .25); C(kt('off') - .03, gedebuk(216, 52, .25), .7, 0, .2)
 # 18 desa
