@@ -1,0 +1,14 @@
+penghancur-tank-terbakar-45
+penghancur-tank-menara-terbuka-42 @1024
+tank-berperisai-43 @1024
+ladang-salju-tepi-hutan @1024
+cemara-salju
+cemara-salju-papan
+pohon-gundul-salju @1024
+pohon-gundul-salju-papan
+telepon-lapangan-44 @512
+kamera-film-55 @1024
+papan-film-55 @512
+lampu-set-film-55 @1024
+kursi-lipat-lapangan @512
+senapan-tripo @1024

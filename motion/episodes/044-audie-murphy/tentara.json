@@ -1,0 +1,366 @@
+{
+ "_": "Infanteri Amerika & lawannya berseragam musim dingin (diracik dari tokoh stok: mantel = rok, sarung tangan, helm/kupluk; tokoh stok lama tidak diubah), Murphy hanya dari belakang/siluet, kru film 1955. node tools/tripo/panggang-tokoh.cjs 044-audie-murphy",
+ "raut": [
+  "neutral",
+  "worried",
+  "tegang",
+  "stern",
+  "shock"
+ ],
+ "klip": {
+  "tegak": [
+   "tripo:idle",
+   0,
+   5,
+   "stern",
+   10
+  ],
+  "jalan": [
+   "tripo:walk",
+   0,
+   0,
+   "neutral"
+  ],
+  "pincang": [
+   "⚔pincang-siaga",
+   0,
+   0,
+   "tegang"
+  ],
+  "panjat": [
+   "tripo:climb",
+   0,
+   0,
+   "tegang"
+  ],
+  "patroli": [
+   "⚔tripo-patroli",
+   0,
+   0,
+   "tegang"
+  ],
+  "serbu": [
+   "⚔lari-siaga",
+   0,
+   0,
+   "tegang"
+  ],
+  "runduk": [
+   "⚔merunduk-siaga",
+   0,
+   2.75,
+   "tegang"
+  ],
+  "bidik": [
+   "⚔merunduk-bidik",
+   0,
+   2.75,
+   "stern"
+  ],
+  "tembak": [
+   "⚔maju-tembak",
+   0,
+   0,
+   "stern"
+  ],
+  "sprint": [
+   "⚔sprint-sandang",
+   0,
+   0,
+   "tegang"
+  ],
+  "kaget": [
+   "⚔tripo-kaget-merunduk",
+   0,
+   2.55,
+   "shock"
+  ],
+  "mundur": [
+   "⚔tripo-kaget-mundur",
+   0,
+   3.3,
+   "shock"
+  ],
+  "siaga": [
+   "⚔berdiri-siaga",
+   0,
+   3,
+   "worried"
+  ],
+  "toleh": [
+   "tripo:look_around",
+   0,
+   7,
+   "worried",
+   8
+  ],
+  "lambai": [
+   "tripo:greet_01",
+   0,
+   0,
+   "tegang"
+  ],
+  "diam": [
+   "tripo:idle",
+   0,
+   5,
+   "neutral",
+   8
+  ]
+ },
+ "orang": {
+  "mp": {
+   "resep": "amerika44-2",
+   "ubah": {
+    "atasan": "kemeja",
+    "baju": "#6d6844",
+    "celana": "#5e5a3e",
+    "warnaHelm": "#565a3a",
+    "tangan": "#4a3a28",
+    "ransel": false,
+    "lengan": "",
+    "kumis": null,
+    "janggut": null,
+    "rok": {
+     "bawah": 74,
+     "atas": 96,
+     "lebar": 0.07,
+     "belah": 1.2,
+     "gelombang": 0.15,
+     "warna": "#6d6844"
+    }
+   },
+   "klip": [
+    "tegak",
+    "pincang",
+    "jalan",
+    "panjat"
+   ],
+   "warnaTitik": true
+  },
+  "u1": {
+   "resep": "amerika44-4",
+   "ubah": {
+    "atasan": "kemeja",
+    "lengan": "",
+    "baju": "#665f42",
+    "celana": "#5c573e",
+    "tangan": "#4a3a28",
+    "warnaHelm": "#565a3a",
+    "rok": {
+     "bawah": 46,
+     "atas": 90,
+     "lebar": 0.15,
+     "belah": 1.4,
+     "gelombang": 0.3,
+     "warna": "#665f42"
+    }
+   },
+   "klip": [
+    "sprint",
+    "serbu",
+    "siaga",
+    "runduk",
+    "toleh"
+   ],
+   "warnaTitik": true
+  },
+  "u2": {
+   "resep": "amerika44-6",
+   "ubah": {
+    "atasan": "kemeja",
+    "lengan": "",
+    "baju": "#7d7650",
+    "celana": "#625d42",
+    "tangan": "#3c332a",
+    "warnaHelm": "#4f5436",
+    "ransel": true
+   },
+   "klip": [
+    "sprint",
+    "serbu",
+    "siaga",
+    "runduk",
+    "bidik"
+   ]
+  },
+  "u3": {
+   "resep": "amerika44-12",
+   "ubah": {
+    "atasan": "kemeja",
+    "lengan": "",
+    "baju": "#5d583d",
+    "celana": "#56523a",
+    "tangan": "#4a3a28",
+    "topi": "helm",
+    "rok": {
+     "bawah": 46,
+     "atas": 90,
+     "lebar": 0.15,
+     "belah": 1.4,
+     "gelombang": 0.3,
+     "warna": "#5d583d"
+    },
+    "warnaHelm": "#4f5436",
+    "rambut": "#4a3524",
+    "gaya": "cepak"
+   },
+   "klip": [
+    "sprint",
+    "serbu",
+    "runduk",
+    "toleh",
+    "lambai"
+   ],
+   "warnaTitik": true
+  },
+  "u4": {
+   "resep": "amerika44-3",
+   "ubah": {
+    "atasan": "kemeja",
+    "lengan": "",
+    "baju": "#726b4a",
+    "celana": "#5e593f",
+    "tangan": "#3c332a",
+    "warnaHelm": "#565a3a",
+    "topi": "helm"
+   },
+   "klip": [
+    "sprint",
+    "serbu",
+    "siaga",
+    "runduk"
+   ]
+  },
+  "d1": {
+   "resep": "jerman44-2",
+   "ubah": {
+    "baju": "#4f5953",
+    "celana": "#4d5450",
+    "tangan": "#2e2a26",
+    "warnaTopi": "#4a524c",
+    "ransel": false,
+    "rok": {
+     "bawah": 46,
+     "atas": 90,
+     "lebar": 0.15,
+     "belah": 1.4,
+     "gelombang": 0.3,
+     "warna": "#4f5953"
+    }
+   },
+   "klip": [
+    "patroli",
+    "serbu",
+    "kaget",
+    "tembak",
+    "sprint"
+   ],
+   "warnaTitik": true
+  },
+  "d2": {
+   "resep": "jerman44-5",
+   "ubah": {
+    "pola": "",
+    "topi": "helmJerman",
+    "baju": "#c9c7bd",
+    "celana": "#b9b7ad",
+    "tangan": "#3a342d",
+    "warnaTopi": "#bfbdb3",
+    "pitaTopi": null,
+    "rok": {
+     "bawah": 46,
+     "atas": 90,
+     "lebar": 0.15,
+     "belah": 1.4,
+     "gelombang": 0.3,
+     "warna": "#c9c7bd"
+    }
+   },
+   "klip": [
+    "patroli",
+    "serbu",
+    "bidik",
+    "mundur",
+    "sprint"
+   ],
+   "warnaTitik": true
+  },
+  "d3": {
+   "resep": "jerman44-8",
+   "ubah": {
+    "pola": "",
+    "topi": "helmJerman",
+    "baju": "#5b625a",
+    "celana": "#535a58",
+    "tangan": "#2e2a26",
+    "warnaTopi": "#b5b3a8",
+    "ransel": true
+   },
+   "klip": [
+    "patroli",
+    "serbu",
+    "bidik",
+    "kaget",
+    "sprint"
+   ]
+  },
+  "d4": {
+   "resep": "jerman44-13",
+   "ubah": {
+    "pola": "",
+    "topi": "lipat",
+    "warnaTopi": "#4f5953",
+    "pitaTopi": "#454e48",
+    "baju": "#565f5a",
+    "celana": "#4d5450",
+    "tangan": "#2e2a26",
+    "rok": {
+     "bawah": 46,
+     "atas": 90,
+     "lebar": 0.15,
+     "belah": 1.4,
+     "gelombang": 0.3,
+     "warna": "#565f5a"
+    }
+   },
+   "klip": [
+    "patroli",
+    "serbu",
+    "lambai",
+    "mundur",
+    "sprint"
+   ],
+   "warnaTitik": true
+  },
+  "k1": {
+   "resep": "fotografer",
+   "klip": [
+    "diam",
+    "toleh"
+   ]
+  },
+  "k2": {
+   "resep": "wartawan",
+   "klip": [
+    "diam",
+    "lambai"
+   ]
+  },
+  "k3": {
+   "resep": "teknisi",
+   "klip": [
+    "diam",
+    "toleh",
+    "jalan"
+   ]
+  },
+  "k4": {
+   "resep": "nona",
+   "klip": [
+    "diam",
+    "toleh"
+   ]
+  }
+ }
+}
