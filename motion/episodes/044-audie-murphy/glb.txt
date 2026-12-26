@@ -12,3 +12,4 @@ papan-film-55 @512
 lampu-set-film-55 @1024
 kursi-lipat-lapangan @512
 senapan-tripo @1024
+helm-baja-45 @512

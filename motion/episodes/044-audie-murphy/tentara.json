@@ -1,11 +1,13 @@
 {
- "_": "Infanteri Amerika & lawannya berseragam musim dingin (diracik dari tokoh stok: mantel = rok, sarung tangan, helm/kupluk; tokoh stok lama tidak diubah), Murphy hanya dari belakang/siluet, kru film 1955. node tools/tripo/panggang-tokoh.cjs 044-audie-murphy",
+ "_": "Infanteri Amerika & lawannya berseragam musim dingin (diracik dari tokoh stok: mantel = rok, sarung tangan, helm/kupluk; tokoh stok lama tidak diubah), Murphy (mukanya kelihatan sejak revisi 3), kru film 1955. node tools/tripo/panggang-tokoh.cjs 044-audie-murphy",
  "raut": [
   "neutral",
   "worried",
   "tegang",
   "stern",
-  "shock"
+  "shock",
+  "sad",
+  "sakit"
  ],
  "klip": {
   "tegak": [
@@ -114,6 +116,37 @@
    5,
    "worried",
    10
+  ],
+  "pincang": [
+   "⚔pincang-siaga",
+   0,
+   0,
+   "sakit"
+  ],
+  "duduk": [
+   "tripo:sit",
+   1.9,
+   6.9,
+   "neutral",
+   8
+  ],
+  "kaget": [
+   "⚔tripo-kaget-mundur",
+   0,
+   3.3,
+   "shock"
+  ],
+  "heran": [
+   "⚔berdiri-siaga",
+   0,
+   3,
+   "worried"
+  ],
+  "tepuk": [
+   "tripo:clap",
+   0,
+   0,
+   "neutral"
   ]
  },
  "orang": {
@@ -144,7 +177,9 @@
     "lompat",
     "sandang",
     "serbu",
-    "jalan"
+    "jalan",
+    "pincang",
+    "duduk"
    ],
    "warnaTitik": true
   },
@@ -193,7 +228,8 @@
     "runduk",
     "bidik",
     "lari",
-    "santai"
+    "santai",
+    "duduk"
    ]
   },
   "u3": {
@@ -244,7 +280,8 @@
     "runduk",
     "lari",
     "santai",
-    "sandang"
+    "sandang",
+    "duduk"
    ]
   },
   "d1": {
@@ -269,7 +306,9 @@
     "serbu",
     "tembak",
     "lari",
-    "santai"
+    "santai",
+    "kaget",
+    "heran"
    ],
    "warnaTitik": true
   },
@@ -296,7 +335,9 @@
     "patroli",
     "serbu",
     "bidik",
-    "lari"
+    "lari",
+    "kaget",
+    "heran"
    ],
    "warnaTitik": true
   },
@@ -315,7 +356,9 @@
     "patroli",
     "serbu",
     "bidik",
-    "lari"
+    "lari",
+    "kaget",
+    "heran"
    ]
   },
   "d4": {
@@ -350,14 +393,16 @@
    "resep": "fotografer",
    "klip": [
     "diam",
-    "toleh"
+    "toleh",
+    "tepuk"
    ]
   },
   "k2": {
    "resep": "wartawan",
    "klip": [
     "diam",
-    "lambai"
+    "lambai",
+    "tepuk"
    ]
   },
   "k3": {
@@ -365,14 +410,16 @@
    "klip": [
     "diam",
     "toleh",
-    "jalan"
+    "jalan",
+    "tepuk"
    ]
   },
   "k4": {
    "resep": "nona",
    "klip": [
     "diam",
-    "toleh"
+    "toleh",
+    "tepuk"
    ]
   }
  }
