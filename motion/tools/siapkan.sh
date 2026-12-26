@@ -15,4 +15,5 @@ cp "$MF/assets/vendor/three.min.js" "$MF/assets/vendor/gsap.min.js" "$YTP/engine
 python3 "$YTP/motion/tools/gerak-lib.py" "$KERJA" >/dev/null   # pustaka gerak CozyClay (aktif hanya bila episode menyalakan GERAK_CC)
 [ -f "$YTP/episodes/$EP/voice.mp3" ] && cp "$YTP/episodes/$EP/voice.mp3" "$KERJA/assets/audio/vo.mp3"
 [ -f "$SRC/glb.txt" ] && python3 "$YTP/motion/tools/glb-data.py" "$KERJA" "$SRC/glb.txt"
+python3 "$YTP/motion/tools/data-ep.py" "$EP"   # gerak tentara, langit, alam
 python3 "$MF/scripts/mf.py" rakit "$KERJA"; echo "siap: $KERJA"

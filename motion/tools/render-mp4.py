@@ -31,6 +31,8 @@ def campur(plan, d, keluar):
     e = subprocess.run([ff, '-hide_banner', '-i', m, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr; k = -14 - float(re.findall(r'I: +(-?[\d.]+) LUFS', e)[-1])
     subprocess.run([ff, '-y', '-loglevel', 'error', '-i', m, '-af', f'volume={k:.2f}dB,aresample=176400,alimiter=limit=0.84:attack=1:release=60:level=false,aresample=44100', '-c:a', 'aac', '-b:a', '256k', str(keluar)], check=True)
     os.remove(m); print(f'{a.ep}: suara digeser {k:+.1f} dB rata', flush=True)
+kurang = [x for x in re.findall(r'<script src="([^":]+)"', H.read_text(encoding='utf-8')) if not (P / x).exists()]
+if kurang: sys.exit(f'{a.ep}: GAGAL, berkas hilang {kurang}; jalankan motion/tools/siapkan.sh {a.ep}')
 def buka():
     h = mf.Halaman(H); return h, float(h.info['d'])
 if a.ukur:
