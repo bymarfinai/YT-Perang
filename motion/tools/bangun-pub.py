@@ -49,7 +49,7 @@ LANCAR = r"""
   function ukur(){if(!siapSemua)return;if(hd){pakaiSkala(1);return;}const st=document.getElementById('stage').getBoundingClientRect();pakaiSkala(Math.min(1,st.height*Math.min(devicePixelRatio||1,2)/H)*turun);}
   let tk=0,nb=0,jml=0;function pantau(){const n=performance.now(),d=n-tk;tk=n;if(!siapSemua||hd||!live||tl.paused()||d>1500||d<=0){nb=jml=0;return;}nb++;jml+=d;if(nb>=36){const r=jml/nb;nb=jml=0;if(r>34&&turun>.45){turun*=r>60?.66:.8;ukur();}}}
   gsap.ticker.add(pantau);addEventListener('resize',()=>setTimeout(ukur,60));
-  async function siapkanSemua(tap){const teks=tap.textContent;tap.disabled=true;tap.style.opacity=.85;const M=(window.BAB||[]).map(b=>b[0]),L=[];M.forEach((a,i)=>{const b=i+1<M.length?M[i+1]:DUR;[.05,.5,.93].forEach(k=>L.push(a+(b-a)*k));});
+  async function siapkanSemua(tap){const teks=tap.textContent;tap.disabled=true;tap.style.opacity=.85;const M=(window.BAB||[]).map(b=>b[0]),L=[];M.forEach((a,i)=>{const b=i+1<M.length?M[i+1]:DUR;[.05,.5,.93].forEach(k=>L.push(a+(b-a)*k));});(window.PANAS||[]).forEach(t=>L.push(t));
     if(G3){{const w0=W/4,h0=H/4;skala=.25;REN.setSize(w0,h0,false);TGT.forEach(([t,k])=>t.setSize(w0/k|0,h0/k|0));}const gl=REN.getContext(),px=new Uint8Array(4);for(let i=0;i<L.length;i++){try{SCENE.frame(L[i]);REN.setRenderTarget(null);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);}catch(_){}tap.textContent='Menyiapkan… '+Math.round((i+1)/L.length*100)+'%';await new Promise(r=>setTimeout(r,0));}}
     if(tl.time()<.05&&!live)frame(0);tap.textContent=teks;tap.disabled=false;{const w=document.getElementById('mfTunggu');if(w)w.remove();}tap.style.opacity=1;siapSemua=true;{const b=document.getElementById('mfBar');if(b)b.style.pointerEvents='';}ukur();if(!live)frame(tl.time());}
 """
