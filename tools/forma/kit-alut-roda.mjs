@@ -52,6 +52,7 @@ export function buat(DATA, ASET) {
       D.gerak.roda = 1;
       return K.baris;
     };
+    ASET[kunci].gambar = fn;   // dipakai kit cerita untuk versi rusak
   };
 }
 // jalankan semua generator sekali supaya DATA (poros, gerak, titik) terisi saat diimpor

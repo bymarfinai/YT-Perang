@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Kit episode 043 (USS Johnston, Samar 1944). Alat: alat-cerita.mjs + kelas Kapal dari kit-alut-laut.mjs. Pakai: node tools/forma/kit-johnston.mjs [kunci…]
 // Kapal: haluan −y, lunas z = 0, garis air z = draf. Benda di geladak: depan −y, alas z = 0. Tanpa nomor lambung, bendera, atau tulisan.
-import { gunung, pabrikCerita, tulisCerita, gab, potong, pipaH, luwes, hancur, acak, jamPanel, SENJATA_GELAP, KUNINGAN, badan, kotak, silinder, bubutY as bubutBalik, bola, pipa, deret, lingkar, CAT, M, hex, HITAM, KROM, BESI, KANVAS, f } from './alat-cerita.mjs';
+import { gunung, pabrikCerita, tulisCerita, gab, potong, pipaH, luwes, hancur, acak, jamPanel, SENJATA_GELAP, KUNINGAN, badan, kotak, silinder, bubutY as bubutBalik, bola, pipa, deret, lingkar, CAT, M, hex, HITAM, KROM, BESI, KANVAS, f, P } from './alat-cerita.mjs';
 import { Kapal, ALAT as A, prismaX, prismaZ, bubut, loftZ, menara, deretan, jumlah, dua, GELAP, PUTIH, BAJA, MERAH_LUNAS } from './kit-alut-laut.mjs';
 import { ASET as LAMA3 } from './kit-alut-laut-3.mjs';
 import { ASET as LAMA31 } from './kit-alut-laut-31.mjs';
@@ -242,4 +242,21 @@ export function bekasPutus(K, y, arah, benih, { n: nDek = 4, sisa = 2.4, gerigi:
   K.add('pipa_putus', gab(deret(0, 1, 9).map(() => { const z = 2 + R() * (top - 3), x = (R() * 2 - 1) * hb(z) * .7, l = .8 + 1.6 * R(); return luwes([[x, yb, z], [x + .05, yb - arah * l, z], [x * .8, yb - arah * (l + 1), z - .4 - .6 * R()]], .045 + .05 * R(), .3); })), HANGUS);
 }
 
+/* ================= RAKIT PENOLONG ================= */
+// Rakit apung kapal perang: cincin oval berisi gabus dibungkus kanvas, lantai papan digantung jala di dalamnya. Muka air kira-kira z = 0,2.
+buat('rakit-penolong-44', { nama: 'Rakit penolong kapal perang', kelompok: '043 USS Johnston', acuan: 'Rakit apung oval kapal perang 1940-an (3,0 × 1,75 m, bentuk umum)', tahun: 1944, halus: 34, buka: [], lukis: { px: 2048, lumpur: 0, bagian: { cincin: { pola: 'kain' }, lantai: { pola: 'kayu' }, dayung: { pola: 'kayu' } } } }, K => {
+  const A = 1.29, B = .66, R = .2, zc = .24, oval = (n, k = 1, dz = 0) => deret(0, 360, n + 1).map(a => { const c = Math.cos(a / 57.2958), s = Math.sin(a / 57.2958), e = .72; return [Math.sign(s) * Math.abs(s) ** e * B * k, Math.sign(c) * Math.abs(c) ** e * A * k, zc + dz]; });
+  const KV = M('canvas', hex('#8b9296'), .92), TL = M('thread', hex('#c2ad82'), .95), PP = M('wood', hex('#a4835a'), .85);
+  K.add('cincin', `tube([${oval(72).slice(0, -1).map(q => P(...q)).join(',')}], r=${R}, segs=26, closed=true)`, KV);
+  const T = oval(24).slice(0, -1), arah = i => { const a = T[(i + 23) % 24], b = T[(i + 1) % 24]; return Math.atan2(b[1] - a[1], b[0] - a[0]) * 57.2958; };
+  K.ulang('balut', `torus(${R + .005},.013,segs=36,rings=10) | rot(0,90,0)`, T, TL, T.map((_, i) => [0, 0, arah(i)]));
+  // tali pegangan luar: melengkung turun di antara balutan
+  const L = oval(24, 1).slice(0, -1).map(([x, y], i) => { const n = (arah(i) - 90) / 57.2958; return [x + Math.cos(n) * (R + .03), y + Math.sin(n) * (R + .03)]; });
+  K.add('tali_luar', gab(L.map(([x, y], i) => { const [u, v] = L[(i + 1) % 24]; const mx = (x + u) / 2 * 1.02, my = (y + v) / 2 * 1.02; return pipa([[x, y, zc + .03], [mx, my, zc - .08], [u, v, zc + .03]], .009); })), TL);
+  K.add('lantai', gab(deret(-.3, .3, 6).map((x, i) => kotak(.095, 1.9 - Math.abs(x) * .7, .022, x, 0, .06, .004))), PP); K.add('lantai_palang', gab([-.7, 0, .7].map(y => kotak(.72, .07, .024, 0, y, .037, .004))), PP);
+  K.add('jala', gab(deret(0, 23, 24).map(i => { const [x, y] = T[i], k = .72, g = Math.max(.5, 1 - Math.abs(y) * .1); return pipa([[x * k, y * .86, zc - .08], [Math.max(-.36, Math.min(.36, x * .55 * g)), Math.max(-.93, Math.min(.93, y * .74)), .055]], .007); })), TL);
+  [[-.2, 18], [.24, -14]].forEach(([x, a], i) => K.add('dayung_' + i, `${silinder(.017, 1.3, 0, 0, 0, 'y', 16)} | add(${kotak(.13, .46, .018, 0, -.82, 0, .008)}) | rot(0,0,${a}) | move(${x},.1,.1)`, PP));
+  K.add('peti', kotak(.3, .22, .18, .02, .62, .165, .015), CAT('#7b6a43', .7)); K.add('peti_tali', gab([-.08, .08].map(x => kotak(.022, .228, .188, .02 + x, .62, .165, .003))), TL);
+  K.titik.duduk = T.filter((_, i) => i % 3 === 0).map(([x, y], i) => [+x.toFixed(2), .42, +(-y).toFixed(2), Math.round(Math.atan2(-x, y) * 57.3), 'awak']); K.titik.air = [[0, .2, 0]];
+});
 if (import.meta.url === `file://${process.argv[1]}`) tulisCerita('kit-johnston.mjs', ASET);

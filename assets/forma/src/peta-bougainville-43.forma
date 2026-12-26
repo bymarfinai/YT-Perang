@@ -1,5 +1,5 @@
 # Kit cerita YT-Perang — "peta-bougainville-43" (dibuat oleh tools/forma/kit-peta-cerita.mjs; edit generatornya, bukan file ini)
-# lukis: {"awalan":1,"px":2048}
+# lukis: {"awalan":1,"px":2048,"lepas":1}
 papan = box(0.98,0.7,0.018) | bevel(sharp,0.004) | move(0,0,0.009) | mat("wood", color=(0.4314,0.2784,0.1647), roughness=0.7, metallic=0)
 lembar = box(0.91,0.63,0.0012) | bevel(sharp,0.0003) | move(0,0,0.0186) | mat("paper", color=(0.9137,0.8824,0.7882), roughness=0.95, metallic=0)
 laut = box(0.84,0.56,0.0012) | move(0,0,0.0196) | mat("paper", color=(0.8745,0.8902,0.8392), roughness=0.95, metallic=0)
