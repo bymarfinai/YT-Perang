@@ -32,3 +32,17 @@ Gerak lambat: satu kali, 45,45 dtk sampai "running" (jeda narator). Jam dunia 0,
 Tanpa orang yang kelihatan (sengaja): 2, 13, 21 (pesawat), 5 (jam). Penutup (22) hanya satu penjaga di depan lubang.
 Berubah saat dibangun: 9 dan 11 mendapat penjaga di ladang; 10 tahanan mundur dari jendela (tidak tiarap); 12 tanpa adegan mengangkat balok; 18 warga menunggu di ladang, bukan di pintu; 19 tahanan mengangkat tangan di depan truk dan penjaga.
 Pickard dan navigator hanya dari belakang. Luka dan jenazah tidak diperlihatkan. Pesawatnya tidak diperlihatkan jatuh.
+
+## Rombakan penggambaran (26 Des, mengikuti `motion/PENGGAMBARAN-ADEGAN.md`)
+| Adegan | Sebelumnya | Jadinya |
+|---|---|---|
+| jendela | dua punggung 4,6 dtk | muka dua tahanan di balik jeruji dilihat dari luar, lalu dari belakang bahu saat pesawat datang; satu menunjuk, keduanya merunduk |
+| halaman | satu sudut 5,4 dtk | potong ke muka tahanan yang berjalan |
+| asap | muka terpotong di pinggir | dua muka ketakutan di tengah asap |
+| kejar | pesawat jauh | menempel di pesawat terdepan |
+| kokpit | dua helm dari belakang | "It's his call": muka navigator menunggu pilot; pilot tetap tidak direka mukanya |
+| lihat | orang kecil, kamera menembus rangka | lewat kaca depan, orang di lubang lebih besar, bata beterbangan melambat |
+| desa | punggung | pelari dari depan, penjara berasap di belakang mereka |
+| tangkap | kecil, sudah angkat tangan | dekat, tangan terangkat satu per satu, tembok jebol di belakang |
+| sunyi | punggung warga | reruntuhan, lalu muka warga yang mendongak |
+| tutup | punggung penjaga | muka penjaga, lalu mundur ke lubang |
