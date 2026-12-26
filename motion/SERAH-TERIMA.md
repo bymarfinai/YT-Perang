@@ -253,6 +253,7 @@ Versi pertama 041–048 (sesi lain) ditolak user: pesawat menembus kapal, pesawa
     - Angka `cek-bidikan.cjs` bukan target. Memotong adegan tiap 2 detik supaya angkanya naik membuat cerita 043–052 terasa beda dari 039 dan 041.
 22. **Tangan dan tembus adalah syarat mutlak, sudut kamera ikut dinilai** (permintaan user, 26 Des). Cara dan contohnya di `motion/KARTU-SKOR.md`: `pegang()`, `cek-tembus.cjs <EP> --tangan 48`, enam pertanyaan sudut, `motion/SUDUT.md`.
 23. **Dua jebakan tokoh stok** (dari 047, sudah dicek): `lirik: 1` memakai gambar mulut bicara, jadi muka takut terlihat tersenyum; untuk orang diam pakai `lirik: -1` atau `tengok`, dan simpan `lirik: 1` untuk yang sedang bicara. Tokoh tambahan wajib ikut disembunyikan di awal tiap frame (masukkan ke daftar orang adeganmu), kalau tidak ia tertinggal di adegan lain.
+24. **NEMBUS 0 belum berarti bersih** (dari 046, 26 Des). `cek-tembus.cjs` tidak menangkap tembus antara badan tokoh dan barang yang menempel di badannya (headphone, helm), dan muka yang masuk ke lingkaran roda kemudi. Setiap adegan dengan tangan atau muka di dekat benda wajib dipotret besar (`intip.sh <EP> <detik> --besar`) dan dilihat. Benda pegangan yang lebih tebal dari kepalan akan robek di sela jari: tipiskan jadi jari-jari sekitar 1,5 cm. Sesudah `git pull` atau pindah commit, jalankan `ep-urai.py <EP> --timpa`; tanpa `--timpa`, yang dirakit masih versi lama.
 
 ## 5. Alur kerja baru: ASET DULU, baru animasi
 
