@@ -14,19 +14,19 @@ def tembak(a, z, b, v=.7, dekat=1): x = meriam(b, max(3, int((z - a) / .09)), .0
 def tertembak(a, z, b, n, v=.7):
     for i in range(n): t = a + .06 + (z - a) * i / n; C(t, kena(b + i, 2 + i % 2), v * (.7 + .3 * ((i * 7) % 3) / 2), (-.4, .3, 0, .5)[i % 4], .10, 'peluru kena' if not i else '')
 # 1-2 terjebak: mesin tersendat, tangan menghantam kanopi, angin lewat lubang
-sakit(0, A['jebak'], 1.0, 10); [C(t, gedebuk(12 + i, 92, .07), .6, .1, .08, 'pukul kanopi') for i, t in enumerate((.12, .40, 1.25, 1.65, 1.95))]; C(.72, ledak(11, .6), .8, -.2, .2, 'pelat meledak lepas'); C(.80, sobek(.5, 17), .5, .3, .12); [C(.95 + .22 * i, sobek(.2, 18 + i), .22, (-.4, .4)[i % 2], .15) for i in range(3)]
-kabin(A['jebak'], A['belakang'], 1.0, 20); C(A['jebak'] + .3, desis(2.2, 26), .35, 0, .08, 'oli menutup kaca'); [C(A['jebak'] + .25 + .57 * i, gedebuk(21 + i, 84, .08), .75, (-.2, .2)[i % 2], .1, 'pukul kanopi') for i in range(5)]; [C(A['jebak'] + .27 + .57 * i, denting(27 + i, (420, 960, 1900), .05), .22, .1) for i in range(5)]
+kabin(0, A['jebak'], 1.0, 10); C(.15, ledak(11, .5), .45, -.2, .2, 'letupan mesin'); [C(t, gedebuk(12 + i, 92, .07), .55, .1) for i, t in enumerate((.5, 1.08, 1.65))]; C(.9, erang(1.1, 16, 130, .9), .22)
+kabin(A['jebak'], A['belakang'], 1.0, 20); [C(A['jebak'] + .25 + .57 * i, gedebuk(21 + i, 84, .08), .75, (-.2, .2)[i % 2], .1, 'pukul kanopi') for i in range(5)]; [C(A['jebak'] + .27 + .57 * i, denting(27 + i, (420, 960, 1900), .05), .22, .1) for i in range(5)]
 # 3-4 pemburu lawan muncul di belakang, lalu di cermin
 sakit(A['belakang'], A['cermin'], .8, 30); C(A['belakang'] - .1, saring(lintas(31, 2.0, 22, 90, 104, .6), None, 3000), .95, .3, .15, 'lawan masuk')
 kabin(A['cermin'], A['tak'], .8, 35); C(A['cermin'], gedebuk(36, 48, .3), .75, 0, .2, 'di cermin'); C(A['cermin'], radial(A['tak'] - A['cermin'], 37, 92, kasar=.9) * np.linspace(.3, 1, N(A['tak'] - A['cermin'])), .5, 0, .1)
 # 5 dari belakang ekor lawan: dua mesin, detak
-kabin(A['tak'], A['harap'], .8, 40); C(A['tak'], angin(A['harap'] - A['tak'], 41, .9), .7); [(C(A['tak'] + t, gedebuk(42 + i, 78, .12), .95, 0, .08, 'terbentur kanopi'), C(A['tak'] + t + .01, denting(44 + i, (360, 820, 1700), .09), .4, .1, .1)) for i, t in enumerate((.90, 1.62))]; C(A['harap'] - .55, gedebuk(48, 60, .15), .5, 0, .1, 'jatuh ke kursi')
+C(A['tak'] - .05, radial(A['harap'] - A['tak'] + .1, 40, 92, kasar=.9), .85, .1, .05); C(A['tak'], angin(A['harap'] - A['tak'], 41, .3), .6); [C(A['tak'] + .2 + .5 * i, denting(42, (2600, 4300), .012), .09 + .015 * i, .2, .02, 'detik') for i in range(6)]
 # 6 peluru atau pesawatnya yang habis duluan
 C(A['harap'] - .05, radial(A['kilas'] - A['harap'] + .1, 45, 90, kasar=.9), .8, 0, .05); C(A['harap'] + .4, denting(46, (700, 1600, 2900), .03), .2, .1, .08, 'kokang'); tembak(hp, hp + 1.5, 47, .85); tertembak(hp, hp + 1.5, 50, 8, .55)
 C(kt('before') - .1, sobek(.8, 60), .4, .3, .15, 'pelat copot'); [C(kt('before') + .25 + .33 * i, sobek(.25, 61 + i), .2, (-.4, .4)[i % 2], .15) for i in range(5)]; C(kt('plane') + .1, erang(1.0, 67, 84, 1.2), .4, .2)
 # 7-10 kilas balik: formasi pengebom, Johnson, penembak di pengebom, enam belas pemburu menukik
 C(A['kilas'], radial(A['johnson'] - A['kilas'] + .1, 70, 44), 1.0, -.3, .1); C(A['kilas'], radial(A['johnson'] - A['kilas'] + .1, 71, 47), .8, .3, .1); C(A['kilas'], angin(3, 72, .2), .35)
-sehat(A['johnson'], A['kawal'], 1.0, 75); C(A['johnson'] + .85, saring(der(.8, 76), 300, 2600, 1) * .5, .5, .1, .08, 'kanopi digeser'); C(A['johnson'] + 1.63, gedebuk(77, 110, .1), .95, 0, .08, 'kanopi menutup'); C(A['johnson'] + 1.65, denting(78, (520, 1150, 2300), .07), .5, .1, .1, 'kunci')
+sehat(A['johnson'], A['kawal'], 1.0, 75); C(A['johnson'] + .9, lintas(76, 2.2, 12, 60, 96, .5), .5, -.3, .1, 'pesawat kawan')
 C(A['kawal'] - .05, saring(radial(A['enam'] - A['kawal'] + .1, 80, 44), None, 800), 1.1); [C(A['kawal'] + t, denting(81 + i, (460, 980, 1900), .06), .32, p, .1, 'senapan diputar') for i, (t, p) in enumerate(((.25, -.4), (.7, .4)))]; C(A['kawal'] + .85, senapan(1.1, 84, 11), .85, -.2, .12, 'penembak pengebom')
 sehat(A['enam'], A['macet'], .55, 86)
 def tukikan(d): t = T(d); return radial(d, 88, 80, rpm=lambda u: 1 + .9 * u ** 1.5, kasar=.9) * np.linspace(.15, 1.2, N(d))
@@ -54,7 +54,7 @@ C(A['habis'], radial(SLa - A['habis'] + .1, 222, 92, kasar=.9), .7, .1, .05)
 d = A['kosong'] - SLa + .02; C(SLa, tutup(saring(radial(d, 230, 40, rpm=lambda u: .45 + .55 * np.exp(-u * 9)), None, 240), .02, .10), .85); C(SLa, tutup(saring(der(d - .06, 231), 90, 520, 1) * lambat(d - .06, 232, 2, .4, 1), .3, .12), .14)
 [C(SLa + .25 + .62 * i, jantung(233), .66 + .05 * i, 0, .08, 'jantung') for i in range(4)]; [C(SLa + .5 + .55 * i, denting(234 + i, (2100 + 170 * i, 3900), .10), .10, p, .4, 'selongsong') for i, p in enumerate((-.3, .4, .1))]
 # 20 waktu kembali: lawan menderu lewat di atas kamera (bunyi terbesar)
-k = A['kosong']; C(k - .02, gedebuk(240, 44, .4), 1.0, 0, .2, 'WAKTU KEMBALI'); C(k, saring(radial(A['salam'] - k, 243, 90, kasar=.9), None, 300), .8); [C(k + .08 + .075 * i, denting(244 + i, (900 + 60 * i, 2300, 4100), .03), .55, .3, .06, 'rantai peluru') for i in range(6)]; C(k + .52, denting(251, (420, 1000, 2600), .08), .7, .3, .1, 'pintu laci'); [C(k + .58 + .16 * i, denting(252 + i, (2100, 3900), .05), .34 - .04 * i, -.2 + .05 * i, .2, 'selongsong bergulir') for i in range(6)]
+k = A['kosong']; C(k - .02, gedebuk(240, 44, .4), 1.1, 0, .2, 'WAKTU KEMBALI'); C(k - .28, lintas(241, 2.0, 4, 90, 112, .38), 2.0, -.1, .12, 'LAWAN MENDERU LEWAT'); C(k, ledak(242, .9), .7, 0, .2); sakit(k, A['salam'], .7, 243); C(kt('bullets', 1) - .02, denting(244, (1500, 3100), .02), .5, .1, .1, 'klik kosong')
 # 21-22 mendekat sekali lagi, goyang sayap, pulang
 kabin(A['salam'], A['tebing'], .42, 250); C(A['salam'], radial(A['pergi'] - A['salam'] + 1.0, 251, 88) * np.interp(T(A['pergi'] - A['salam'] + 1.0), [0, 1.6, 3.2, A['pergi'] - A['salam'] + 1.0], [.15, .9, 1, .8]), .60, .45, .08, 'lawan di sebelah jendela'); C(kt('wings') + .1, lintas(252, 1.5, 9, 60, 96, .16), .75, .2, .1, 'membelok pergi'); [C(A['salam'] + .55 + .8 * i, denting(255 + i, (300, 640), .05), .16, .2, .1, 'rangka bergetar') for i in range(5)]
 [C(kt('rocks') + .05 + .5 * i, tutup(saring(der(.42, 254 + i), 200, 1400, 1), .15, .2), .75, .4, .1, 'sayap bergoyang') for i in range(2)]; C(kt('rocks') + 1.1, saring(lintas(256, 2.4, 14, 80, 100, .2), None, 2600), .85, .5, .2, 'lawan pulang')
