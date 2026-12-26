@@ -1068,7 +1068,7 @@ aset('kendaraan-intai-prancis-90', { nama: 'Kendaraan intai mungil 1990', kelomp
   isiKabin(K, { jok: [[.36, .05, .59, 'sopir'], [-.36, .05, .59, 'penembak'], [0, .82, .59, 'pengamat']], lantai: .44, setir: [.36, -.34, .94, .18], dasbor: { y: -.55, z: .94, w: 1.3, h: .2 }, w: .42 });
   umum(K, H, C, C2, { lampu: [.62, .84, 'kotak', .75, yd + .02], lampuBelakang: [.82, 1.02], sekel: [.35, .6, .58], spion: [-.7, 1.2], antena: [[-.5, 1.2, 1.7]] });
   H.tempel('kap', kotak(1.1, .7, 2, 0, -1.4, 1.0), .022, C2); kisi(K, 'kisi_kap', 0, -1.32, H.z(0, -1.32) + .03, .6, .35, C2, { bilah: 5 });
-  DUA.forEach(([s, sd]) => { H.pintu(`pintu${sd}`, s, [-.6, .32], [.7, 1.58], C2, { engsel: 'depan', jendela: prismaX([[-.5, 1.14], [.12, 1.14], [.12, 1.5], [-.34, 1.5]], s > 0 ? .3 : -3, s > 0 ? 3 : -.3) }); asap(K, `asap_${sd}`, s * .62, .55, 1.68, s, { jumlah: 2, r: .035 }); jeriken(K, `jeriken_${sd}`, s * .62, 1.98, .88, C2, 90); });
+  DUA.forEach(([s, sd]) => { H.pintu(`pintu${sd}`, s, [-.6, .32], [.7, 1.58], C2, { engsel: 'depan', buang: mukaMiring(-.95, .4, .4, 1.12, 1.62), jendela: prismaX([[-.5, 1.14], [.12, 1.14], [.12, 1.5], [-.34, 1.5]], s > 0 ? .3 : -3, s > 0 ? 3 : -.3) }); asap(K, `asap_${sd}`, s * .62, .55, 1.68, s, { jumlah: 2, r: .035 }); jeriken(K, `jeriken_${sd}`, s * .62, 1.98, .88, C2, 90); });
   H.belakang('pintub', [-.42, .42], [.7, 1.62], C2, { engsel: 'kanan', jendela: kotak(.6, 2, .24, 0, 1.8, 1.44) });
   cincinTembak(K, -.2, .45, zR, C2, { r: .28, perisai: false, k: .85, tinggi: .22 });
   K.add('serep', `${bubut([[.24, -.12], [.36, -.13], [.41, -.08], [.41, .08], [.36, .13], [.24, .12], [.24, -.12]], 24)} | rot(90,0,0) | move(0,2.05,1.1)`, KARET);
@@ -1521,6 +1521,8 @@ export function badanKaca(K, g, C, C2, o, kaca) {
   return H;
 }
 /** pintu kiri-kanan berjendela: poly sama dengan J.samping(poly,{part:id}) */
+/** wilayah muka kaca depan yang miring, dari (y0, zb) naik ke (y0 + dy, zr): dipakai sebagai `buang` pada pintu supaya daunnya tidak ikut melipat ke kaca depan */
+export const mukaMiring = (y0, dy, z0, zb, zr, m = .1) => prismaX([[y0 - 1, z0 - .5], [y0 + m, z0 - .5], [y0 + m, zb], [y0 + dy + m, zr], [y0 + dy + m, zr + .5], [y0 - 1, zr + .5]], -3, 3);
 export const pintuJendela = (H, id, y, z, poly, cat, o = {}) => DUA.forEach(([s, sd]) => H.pintu(id + sd, s, y, z, cat, { engsel: 'depan', ...o, jendela: poly && prismaX(poly, s > 0 ? .3 : -9, s > 0 ? 9 : -.3) }));
 /** spatbor bersegi di atas roda depan/belakang, berlubang roda; [y0,y1] rentang, zt atas */
 export function spatborKotak(K, n, s, y, R, [x0, x1], [y0, y1], zt, cat, { zb = .62, r = R + .1, serong = .16, tebal = null } = {}) {
@@ -1606,7 +1608,7 @@ aset('kendaraan-antiranjau-amerika-07', { nama: 'Kendaraan antiranjau moncong tr
     peti(K, `peti_${sd}`, s * 1.12, .55, 1.02, .3, 1.2, .46, C2); spion(K, `spion_${sd}`, s, s * 1.0, -1.32, 1.9, { h: .4 }); injakan(K, `injak_${sd}`, s, s * 1.1, -.68, [.8, 1.1]); lampuBelakang(K, `lampu_belakang_${sd}`, s * 1.0, 3.22, 1.36);
     H.pelat(`pelat_${sd}`, s, [.2, 3.0], [1.4, 1.78], .05, C2, .06);
   });
-  pintuJendela(H, 'pintu', [-1.28, -.28], [1.14, 2.5], pj, C2); bemper(K, 'bemper', -3.14, .82, 2.3, .28, C2);
+  pintuJendela(H, 'pintu', [-1.28, -.28], [1.14, 2.5], pj, C2, { buang: mukaMiring(-1.5, .48, 1.0, 1.66, 2.5) }); bemper(K, 'bemper', -3.14, .82, 2.3, .28, C2);
   H.belakang('ram', [-.72, .72], [1.1, 2.42], C2);
   // kubah penembak bersegi berkaca
   cincinTembak(K, 0, .55, 2.61, C2, { r: .46, tinggi: .56, k: .95, atap: false }); K.berdiri(0, .55, 1.24, 'penembak');
@@ -1658,7 +1660,7 @@ aset('kendaraan-antiranjau-inggris-12', { nama: 'Mobil patroli antiranjau Inggri
   rangkaBawah(K, -2.2, 2.2, .6, .34); semuaRoda(K, { x: .86, ys: [-1.75, 1.6], R, Wd: .32, cat: C });
   isiKabin(K, { jok: [[.44, -.48, .95, 'sopir'], [-.44, -.48, .95, 'komandan']], lantai: .76, setir: [.44, -.86, 1.26], dasbor: { y: -1.1, z: 1.26, w: 1.5 }, lantaiKotak: [1.1, 3.2, .03, 0, .6, .745] });
   bangkuDua(K, { x: .58, y0: .35, y1: 1.95, z: .95, lantai: .76, n: 2, sandar: .3 });
-  pintuJendela(H, 'pintu', [-1.14, -.24], [.94, 2.0], pj, C2);
+  pintuJendela(H, 'pintu', [-1.14, -.24], [.94, 2.0], pj, C2, { buang: mukaMiring(-1.42, .36, .62, 1.42, 2.02) });
   DUA.forEach(([s, sd]) => { [[.0, .9], [.96, 1.86]].forEach(([a, b], i) => H.pelat(`modul_${sd}${i}`, s, [a, b], [1.12, 1.48], .06, i ? C2 : C, .08)); spion(K, `spion_${sd}`, s, s * .86, -1.1, 1.58); lampuBelakang(K, `lampu_belakang_${sd}`, s * .8, 2.56, 1.12); asap(K, `asap_${sd}`, s * .74, -.75, 2.12, s, { jumlah: 2 }); injakan(K, `injak_${sd}`, s, s * .9, -.7, [.72]); });
   kisi(K, 'radiator', 0, H.y(1.02, -1) - .015, 1.02, .8, .22, C2, { bidang: 'depan', bilah: 5 }); lampuPasang(K, .56, H.y(1.12, -1) + .3, 1.18, C2, .85, 'jaga'); bemper(K, 'bemper', -2.58, .74, 1.6, .22, C2); H.tempel('kap', kotak(1.1, .7, 2, 0, -1.95, 1.4), .02, C2);
   H.belakang('pintubl', [-.62, -.02], [.86, 1.86], C2, { engsel: 'kiri' }); H.belakang('pintubr', [.02, .62], [.86, 1.86], C2, { engsel: 'kanan' });
