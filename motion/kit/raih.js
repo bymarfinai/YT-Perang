@@ -6,6 +6,7 @@
      pegang(A, 'Right' | 'Left', titik, sumbu, {tebal, jari, siku, k, geser})   MENGGENGGAM gagang: titik = tengah gagang, sumbu = arah gagang ke sisi IBU JARI, tebal = jari-jari gagang (meter, bawaan .018).
                        Kelima jari melingkar di gagangnya. Pakai ini untuk tuas, setir, gagang kanopi, pegangan senapan mesin, pistol, tali, pagar; bukan raih() dengan kepalan di dekatnya.
                        Lengan tokoh pendek: gagang di atas kepala paling tinggi sekitar setinggi mata, 0,3 m di depan. Kembalian > 0,03 = tangan TIDAK sampai: dekatkan orangnya atau gagangnya.
+     rangkak(A, klip, {x, z, ry, d, fase, tanah})   merangkak dengan telapak dan lutut di tanah; klip = klip badan rebah (mis. 'tripo:swim' dibekukan). Jangan memutar klip renang di tanah.
      pijak(A, 'Right' | 'Left', titik, {k, lutut})   telapak kaki di titik (anak tangga, bibir perahu)
    Kembalian raih/pijak = kurang jangkauan (meter); > 0,03 berarti orangnya perlu digeser. */
 const RAIH = (() => { const JR = ['Index', 'Middle', 'Pinky', 'Ring', 'Thumb'], HD = s => [s + 'Hand', ...JR.flatMap(j => [1, 2, 3, 4].map(i => s + 'Hand' + j + i))], q0 = new THREE.Quaternion(), m0 = new THREE.Matrix4(), m1 = new THREE.Matrix4();
@@ -42,5 +43,11 @@ const RAIH = (() => { const JR = ['Index', 'Middle', 'Pinky', 'Ring', 'Thumb'], 
   const ATAS = A => Object.keys(tb(A)).filter(n => !/Hips|Leg|Foot|Toe/.test(n));
   function tekuk(A, maju = 0, miring = 0, puter = 0) { const L = ATAS(A), q = new THREE.Quaternion().setFromEuler(new THREE.Euler(maju / 3, puter / 3, miring / 3, 'YXZ')); ['Spine', 'Spine1', 'Spine2'].forEach((r, i) => putar(A, L.filter(n => !(i > 0 && n === 'Spine') && !(i > 1 && n === 'Spine1')), tb(A)[r].position, q)); }
   function nunduk(A, x = 0, y = 0) { putar(A, ['Head', 'HeadTop_End'], tb(A).Neck.position, new THREE.Quaternion().setFromEuler(new THREE.Euler(x, y, 0, 'YXZ'))); }
-  return {raih, pegang, jariKe, pijak, tekuk, nunduk, putar, tb}; })();
-const {raih, pegang, pijak, tekuk, nunduk} = RAIH;
+  /* merangkak: telapak dan lutut bergantian menapak (tangan kiri bareng lutut kanan), titik tapaknya diam di tanah. d = jarak yang sudah ditempuh dari (x, z) ke arah ry */
+  function rangkak(A, klip, {x, z, ry = 0, d = 0, fase = 0, langkah = .44, tanah = () => 0, kepala = -.35, tekan = .26, naik = .055, raut}) {
+    const f = [Math.sin(ry), Math.cos(ry)], s = [Math.cos(ry), -Math.sin(ry)], c0 = d / langkah + fase, go = Math.sin(c0 * 2 * PI), X = x + f[0] * d + s[0] * go * .022, Z = z + f[1] * d + s[1] * go * .022;
+    A.pose(klip, 0, {x: X, z: Z, y: tanah(X, Z) + naik + .012 * Math.cos(c0 * 4 * PI), ry: ry + .05 * go, raut}); tekuk(A, tekan, 0, -.08 * go); nunduk(A, kepala - tekan + .04 * Math.cos(c0 * 4 * PI), .10 * Math.sin(c0 * 1.7 + fase * 9));
+    const kaki = (ph, depan, samping) => { const c = d / langkah + fase + ph, n = Math.floor(c), u = c - n, v = u < .6 ? 0 : (u - .6) / .4, sv = v * v * (3 - 2 * v), q = (n - ph - fase + .3 + sv) * langkah + depan, px = x + f[0] * q + s[0] * samping, pz = z + f[1] * q + s[1] * samping; return [px, tanah(px, pz), pz, Math.sin(PI * v)]; };
+    let kr = 0; for (const [n, ph, sg] of [['Left', 0, 1], ['Right', .5, -1]]) { const h = kaki(ph, .43, sg * .155); kr = Math.max(kr, raih(A, n, [h[0], h[1] + .022 + .075 * h[3], h[2]], {jari: [f[0], -.12 - .3 * h[3], f[1]], telapak: [0, -1, 0], siku: [s[0] * sg - f[0] * .5, .1, s[1] * sg - f[1] * .5]})); const l = kaki(ph + .5, -.36, sg * .10); pijak(A, n, [l[0], l[1] - .02 + .03 * l[3], l[2]], {lutut: [f[0] * .35, -1, f[1] * .35]}); } return kr; }
+  return {raih, pegang, jariKe, pijak, tekuk, nunduk, putar, tb, rangkak}; })();
+const {raih, pegang, pijak, tekuk, nunduk, rangkak} = RAIH;
