@@ -347,10 +347,10 @@ def p_batu(k):
     w = campur(w, w * np.array([1.12, 1.03, .88], F32), halus(b, .5, .75) * .6); pr = halus(derau(q * fr(k, 210), 251), .74, .86); w = campur(w, w * .55, pr * .6); lm = halus(fbm(q * 3.3, 4, 253) + (1 - k.dekat) * .25 + .12 * k.Nw[:, 2], .60, .80); w = campur(w, hexa('#6d7446') * (.6 + .7 * b)[:, None], lm * .45)
     w, t = usang(k, w, .5, None, .75); return w, np.clip(k.r + 0 * nd, 0, 1), 0 * nd, (nd - .5) * .010 + (b - .5) * .006 - pr * .0012
 def p_bata(k):   # tembok bata bersusun; keping lepas (sisi terpanjang < 0,4 m) tanpa adukan
-    a, b = datar(k); q = k.P + k.acak * 5; n = fbm(q * 22, 4, 255); hl = derau(q * fr(k, 260), 257); kecil = (k.mx - k.mn).max() < .4; pj, tg = .235, .077
+    a, b = datar(k); q = k.P + k.acak * 5; n = fbm(q * 22, 4, 255); hl = derau(q * fr(k, 260), 257); kecil = (k.mx - k.mn).max() < .4; sk = k.o.get('skala', 1); pj, tg = .235 * sk, .077 * sk   # opsi skala: susunan bata dibesarkan untuk gedung yang hanya dilihat dari jauh
     if kecil: g = 0 * a; ac = np.full(len(a), k.acak, F32)
     else:
-        a2, b2 = a + (n - .5) * .006, b + (n - .5) * .005; br = np.floor(b2 / tg); u = a2 / pj + .5 * (br % 2); kl = np.floor(u); e = np.minimum(np.abs((u % 1) - np.round(u % 1)) * pj, np.abs((b2 / tg % 1) - np.round(b2 / tg % 1)) * tg); lb = max(.0050, .6 * k.tx); g = 1 - halus(e, lb * .8, lb * 1.4); ac = _nilai[_h(kl.astype(np.int32), br.astype(np.int32), br.astype(np.int32) * 0, 259)]
+        a2, b2 = a + (n - .5) * .006, b + (n - .5) * .005; br = np.floor(b2 / tg); u = a2 / pj + .5 * (br % 2); kl = np.floor(u); e = np.minimum(np.abs((u % 1) - np.round(u % 1)) * pj, np.abs((b2 / tg % 1) - np.round(b2 / tg % 1)) * tg); lb = max(.0050 * sk, .6 * k.tx); g = 1 - halus(e, lb * .8, lb * 1.4); ac = _nilai[_h(kl.astype(np.int32), br.astype(np.int32), br.astype(np.int32) * 0, 259)]
     w = k.w * (.66 + .5 * ac)[:, None] * (.78 + .34 * n)[:, None] * (.9 + .2 * hl)[:, None]; w = campur(w, w * np.array([.62, .55, .56], F32), (ac > .84) * .7); w = campur(w, hexa('#a89a86') * (.70 + .5 * n)[:, None], g * .92); jl = halus(fbm(k.P * 1.7, 4, 261), .52, .74); w = campur(w, w * .45, jl * .5); w, t = usang(k, w, .4, None, .7)
     return w, .9 + 0 * n, 0 * n, -g * .006 + (n - .5) * .003
 def p_plester(k):
