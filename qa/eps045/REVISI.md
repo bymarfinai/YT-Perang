@@ -38,3 +38,32 @@ Suara: sesudah `suara.sh`, `sfx-045.mp3` dilewatkan `alimiter=limit=0.72:attack=
 - KAKU 10,6: awak lampu memegang lampu 2 detik, tangannya ikut lampu berputar (4 cm); dibiarkan.
 - `gerbang.sh` menulis GAGAL selama `cek-tembus` punya temuan apa pun, termasuk empat yang ringan ini; titik rusak 0 dan halaman lulus.
 - Komando ditambahkan di geladak haluan supaya terlihat terlempar saat gerak lambat.
+
+## Revisi 3 (26 Des 2026): "dr penggambaran scene aja kaya gua ngerasa beda"
+
+Bidikan dan kerja orang dirombak menurut `motion/PENGGAMBARAN-ADEGAN.md` (naskah, suara, waktu kata, dan efek layar tidak berubah).
+
+| Adegan | Dulu | Sekarang |
+|---|---|---|
+| hook | pelaut membelakangi kita | menyambung kabel merah ke drum, menoleh cemas, lalu mundur ke seluruh haluan |
+| dek | dari atas, komando kecil | muka mereka dari dekat, lalu lewat punggung ke haluan |
+| sorot | kapal lewat 3,5 detik | cahaya menyapu geladak: menunduk, lalu mendongak ternganga |
+| isyarat | empat orang berdiri menonton | perwira menahan lengan penembak, lalu keduanya memandang kapal lewat punggung mereka |
+| gempur | semua dari jauh | di samping penembak, tiang air naik di belakangnya |
+| kemudi | muka tertutup jari-jari roda | dari samping roda, mukanya jelas |
+| meter | dari luar | gerbang membesar dari geladak, tumbukan lambat, lalu muka yang berpegangan |
+| turun | punggung semua | dari depan samping, senapan terbidik, kapal di belakang |
+| pagi | kapal dari luar, orang di papan apung | muka yang menunggu, perwira naik tangga (perahu dayung), perwira berjalan di geladak |
+| ledak | langsung meledak | senyap, camar terbang, kilat, cincin kejut di air, baru api dan asap |
+
+Bug lama yang ikut ketemu: dua senapan buritan (oerlikon 7 dan 8) larasnya menghadap ke dalam kapal dan awaknya berdiri di ujung laras; dibalik.
+
+| `cek-bidikan` | revisi 1 | revisi 3 | 042 |
+|---|---|---|---|
+| orang dekat | 4% | 13% | 12% |
+| muka kelihatan | 6% | 22% | 6% |
+| kamera | 0,24 | 0,27 | 0,48 |
+| detik per bidikan | 3,2 | 2,3 | 2,7 |
+
+`cek-tembus`: 0 nembus. Sisa 2: SELIP 47,5 (terbaca melintasi potongan kamera) dan MELAYANG 44,3 (komando sedang melompat).
+Yang masih di bawah 042: kamera lebih diam. Dek dan sorot memakai sudut geladak yang mirip (sengaja, sebelum dan sesudah kena cahaya).
