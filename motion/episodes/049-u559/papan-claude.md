@@ -6,24 +6,24 @@
 
 | # | Tempat · air | Siapa sedang apa | Bidikan | Angka | Bunyi dan sumbernya |
 |---|---|---|---|---|---|
-| 1 hook | A · 0,14 m | Fasson membongkar laci, badan Grazier lewat di depan kamera, kertas sandi hanyut | 2 bidikan: rendah di muka air, lalu dekat ke tangan dan laci | — | air jatuh dari lubang, laci besi, besi mengerang |
-| 2 lompat | B | tiga awak kapal selam berenang; pelaut Inggris menarik tali jaring | dari balik bahu pelaut, kapal selam di belakang | — | cebur, ombak |
+| 1 hook | A · 0,12 → 0,50 m | Fasson menyentak laci yang macet, kertas hanyut lewat, ruangan oleng | 3 bidikan: dari lubang palka yang mengucurkan air turun ke tangan; rendah di muka air; laci terbuka tepat di kata "books" | — | air dari palka, laci menyentak lalu terbuka |
+| 2 lompat | B | satu awak kapal selam muncul megap-megap di depan kamera, pelaut di jaring mengulurkan tangan, tiga lagi berenang | setinggi air, menara di belakang | — | kepala menembus air, ombak |
 | 3 naik | A · naik | Grazier memutar roda katup, Brown di tangga | rendah di muka air, roda katup terbaca | — | roda katup berderit, air mencurah |
 | 4 apung | B | sekoci menempel, pendayung bekerja, satu orang menahan lambung kapal selam | kamera berjalan mendekat ke pendayung | — | ombak memukul lambung |
-| 5 buru | B senja | dua awak menggulirkan bom laut, perwira memberi aba-aba, semua tersentak tiap ledakan | 3 bidikan: lebar + semburan pertama, muka awak dari dekat, tinggi + semburan lain | OCTOBER 1942 lalu 0 → 16 HOURS | bom laut, air tersembur |
-| 6 muncul | B malam | hidung kapal selam menembus permukaan di bawah dua lampu sorot, kapal perusak menunggu | setinggi air | 16 HOURS | air tumpah, lambung mengerang |
+| 5 buru | B senja → malam | drum bom laut menggelinding ke luar buritan, perwira penghitung waktu melihat jam, awak di rak | 3 bidikan: di samping drum lalu ke semburan; muka perwira dari dekat; di atas geladak, senja jadi malam dalam satu gerak | OCTOBER 1942 lalu 0 → 16 HOURS | drum bergulir, bom laut |
+| 6 muncul | B malam | pengintai di pagar menunjuk, lampu sorot menyapu, haluan menembus air | dari balik bahu pengintai | 16 HOURS | air tumpah, lambung mengerang |
 | 7 laci | A · 0,42 | Fasson membungkuk di atas laci terbuka, bundel merah di dalamnya | dari atas bahu, makin dekat ke bundel | — | laci besi, air |
-| 8 sandi | A dekat buku | dua tangan membuka halaman; tintanya luntur kena tetes | dekat buku | 10 MONTHS | tetes, kertas basah |
+| 8 sandi | A dekat buku | tetes jatuh di halaman, tinta luntur di "able to read", senter goyang, buku ditutup lalu didekap ke dada | 2 bidikan: dekat buku sambil berputar, lalu tangan dan dada | 10 MONTHS | tetes, buku ditutup |
 | 9 ambil | A · 0,58 | Fasson dua kali mengambil bundel dari laci dan menaruhnya di tumpukan Grazier | setinggi pinggang | — | langkah di air |
 | 10 oper | A · 0,66 | Grazier mengoper ke atas, Brown menyambut di tangga | dari bawah tangga ke lubang | — | tangga besi |
-| 11 kantin | B geladak | Brown menyerahkan bundel ke pelaut di sekoci, empat pendayung dan juru kemudi menahan jarak | dari atas geladak, wajah Brown tidak dari depan | — | dayung, ombak |
+| 11 kantin | B menara | Brown di tangga besi sisi menara menyodorkan bundel, sekoci naik turun di bawahnya | dari sekoci, wajah Brown tidak kelihatan | — | anak tangga, dayung, ombak |
 | 12 trip1 | A · 0,78 | tangan ke tangan | **bidikan tetap yang sama** | TRIP 1 | detak, air makin keras |
 | 13 trip2 | A · 0,98 | sama, meja mulai terendam, lampu lebih redup | sama | TRIP 2 | detak rapat |
 | 14 trip3 | A · 1,20 | bundel terakhir pindah dari Grazier ke Brown, air sudah jatuh dari lubang | sama lalu maju, **gerak lambat**, tetesan ikut melambat | TRIP 3 | semua menjauh, detak jantung |
 | 15 jatuh | A · 1,3 → 1,7 | dua orang berpegangan di tangga saat air menghantam dari sekat | kamera ikut miring | TRIP 3 memudar | dentuman terbesar, sekat jebol |
-| 16 tenggelam | B | sekoci mundur; menara hilang; muka pendayung cemas, laut menutup di belakang mereka | 2 bidikan: dari atas sekoci, lalu dekat ke muka pendayung | — | gemuruh, lalu dentum dalam |
+| 16 tenggelam | B | menara hilang; pendayung melongo, satu orang berdiri menunjuk | 2 bidikan: jauh (sorotnya diredupkan), lalu di dalam sekoci dekat muka mereka | — | gemuruh, lalu dentum dalam |
 | 17 bawah | C | Brown terseret, menendang lepas ke arah cahaya | dari bawah, siluet | — | dunia teredam, detak |
-| 18 kepala | B | kepala muncul di samping sekoci, pelaut membungkuk meraih | dari samping atas | — | cebur, tetes |
+| 18 kepala | B | kepala menembus air di depan kamera (dari belakang), pelaut meraih dengan dua tangan | setinggi air | — | cebur, napas |
 | 19 buku | B sekoci | pelaut memeluk bundel, lentera | dekat bundel | — | tetes, ombak kecil |
 | 20 meja | D | pemecah sandi menulis, huruf muncul satu per satu; satu orang di rak buku | halaman yang dijemur, lalu turun tegak lurus ke kertas | — | jam dinding, pensil per huruf |
 | 21 tutup | B fajar | Brown dari belakang di ujung buritan, selimut di bahu | 2 bidikan: jauh, lalu dekat serong belakang mulai "He'd lied", berhenti pelan | 16 YEARS OLD | ombak, satu dentang lonceng jauh |
@@ -33,6 +33,6 @@
 **Tokoh bernama** (Fasson, Grazier, Brown) hanya dari belakang, samping, siluet, atau tertutup. Tenggelamnya dua orang tidak diperlihatkan. Tanpa bendera, nomor, lambang.
 **Warna hangat:** senter dan lampu ruang kendali di dalam, matahari senja di 5, meja pemecah sandi di 20, fajar di 21; laut malam sengaja dingin.
 
-**Hasil periksa versi pratinjau (26 Des):** `cek-titik` 0 dari 86 frame · `cek-pub` lulus (0 shader baru, jeda akhir 3,8 dtk) · `cek-tembus` 9 temuan ringan (042: 12) · gerak lambat 41,1–43,2 dtk, 17% · `cek-bidikan` orang dekat 39%, muka 10%, kamera 0,13 (042: 0,48), 2,6 dtk per bidikan · narator di atas efek median 13,9 dB, 5 dari 171 kata di bawah 0.
-**Temuan yang dijelaskan:** 29,31 ambil = bundel baru, munculnya di dalam laci sebelum ditarik keluar. `cek-tembus` 22,3 = lengan masuk ke laci; 51,9 = kaki berenang.
-**Masih kurang:** kamera lebih tenang dari 042; telapak kaki satu pendayung 13 cm di atas lantai sekoci (apung, kantin); satu dayung menyentuh badan pendayung di kantin dan tenggelam.
+**Hasil periksa pratinjau 2 (26 Des):** `cek-titik` 0 dari 86 frame · `cek-pub` lulus (0 shader baru, jeda akhir 3,8 dtk) · `cek-tembus` 8 temuan ringan · gerak lambat 41,1–43,2 dtk, 17% · `cek-bidikan` orang dekat 51% (tadinya 39%), muka 15% (10%), kamera 0,24 (0,13), 27 bidikan · `cek-campur` median 14,1 dB, 6 dari 171 kata di bawah 0, tidak pecah. Gambar: `qa/eps049/sebelum-sesudah.jpg`, `satu-per-bidikan.jpg`.
+**Temuan yang dijelaskan:** 28,29 = buku terbuka diganti buku tertutup tepat di pergantian bidikan; 29,31 = bundel baru muncul di dalam laci; 52,45 = kepala memang menyembul cepat; `cek-tembus` 22,3 = lengan masuk ke laci, 37,7 = kaki di anak tangga.
+**Masih kurang:** muka pengintai di 6 dan semua tokoh bernama memang tidak kelihatan; buku di 8 didekap ke dada, belum masuk ke balik baju; di 10–14 kamera sengaja tetap; satu dayung menyentuh badan pendayung di kantin.
