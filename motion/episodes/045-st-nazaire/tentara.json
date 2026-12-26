@@ -41,12 +41,6 @@
    3,
    "stern"
   ],
-  "endap": [
-   "⚔mengendap-bidik",
-   0,
-   0,
-   "stern"
-  ],
   "kaget": [
    "⚔tripo-kaget-merunduk",
    0,
@@ -71,12 +65,6 @@
    6.9,
    "worried",
    8
-  ],
-  "lompat": [
-   "tripo:jump_down",
-   0,
-   0,
-   "tegang"
   ],
   "lari": [
    "tripo:run",
@@ -118,30 +106,6 @@
    "neutral",
    8
   ],
-  "angkat": [
-   "tripo:lift_heavy",
-   0,
-   4.5,
-   "tegang"
-  ],
-  "pukul": [
-   "tripo:hit_to_body_01",
-   0,
-   0,
-   "sakit"
-  ],
-  "panjat": [
-   "tripo:climb",
-   0,
-   0,
-   "neutral"
-  ],
-  "tunjuk": [
-   "tripo:greet_01",
-   0,
-   0,
-   "stern"
-  ],
   "takut": [
    "tripo:afraid",
    0,
@@ -154,6 +118,12 @@
    4,
    "sad",
    8
+  ],
+  "jatuh": [
+   "tripo:fall",
+   0,
+   3,
+   "sakit"
   ]
  },
  "orang": {
@@ -175,8 +145,7 @@
     "runduk",
     "serbu",
     "tembak",
-    "kaget",
-    "endap"
+    "kaget"
    ]
   },
   "c2": {
@@ -263,7 +232,6 @@
    },
    "klip": [
     "runduk",
-    "lompat",
     "lari",
     "tembak",
     "takut"
@@ -286,8 +254,8 @@
    "klip": [
     "diam",
     "toleh",
-    "pukul",
-    "kaget"
+    "takut",
+    "lari"
    ]
   },
   "p2": {
@@ -306,8 +274,8 @@
    },
    "klip": [
     "diam",
-    "angkat",
     "lari",
+    "jatuh",
     "toleh"
    ]
   },
@@ -341,9 +309,7 @@
    "klip": [
     "diam",
     "toleh",
-    "angkat",
-    "tembak",
-    "tunjuk"
+    "tembak"
    ]
   },
   "j2": {
@@ -354,7 +320,6 @@
    },
    "klip": [
     "diam",
-    "angkat",
     "lari",
     "patroli",
     "santai"
@@ -392,10 +357,8 @@
    },
    "klip": [
     "jalan",
-    "panjat",
     "toleh",
-    "lipat",
-    "tunjuk"
+    "lipat"
    ]
   },
   "o2": {
@@ -412,7 +375,6 @@
    },
    "klip": [
     "jalan",
-    "panjat",
     "toleh",
     "santai",
     "lipat"
