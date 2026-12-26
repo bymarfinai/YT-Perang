@@ -160,6 +160,12 @@
      "kerja": "setir"
     }
    }
+  ],
+  "bidik": [
+   "⚔berdiri-bidik",
+   0,
+   3,
+   "stern"
   ]
  },
  "orang": {
@@ -391,7 +397,8 @@
     "siaga",
     "patroli",
     "kagets",
-    "toleh"
+    "toleh",
+    "bidik"
    ],
    "warnaTitik": true
   },
@@ -429,7 +436,8 @@
    "klip": [
     "patroli",
     "siaga",
-    "serbu"
+    "serbu",
+    "bidik"
    ]
   },
   "pl": {
