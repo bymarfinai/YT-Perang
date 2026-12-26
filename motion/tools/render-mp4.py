@@ -2,11 +2,12 @@
 """Render MP4 satu episode motion per potongan 5 detik: bisa dilanjutkan kalau terputus, bisa beberapa pekerja sekaligus.
 Butuh: siapkan.sh <EP> sudah jalan (output/mf/<EP>/index.html ada) dan skill motion-format terpasang (mesinnya dipakai, tidak disalin).
   render-mp4.py <EP> [--pekerja 2] [--crf 18]   → output/mp4/<EP>.mp4
+  render-mp4.py <EP> --suara                    → campur ulang suaranya saja, gambar yang sudah jadi dipakai lagi
   render-mp4.py <EP> --ukur 6                   → hanya mengukur detik per frame"""
-import argparse, importlib.util, json, os, pathlib, subprocess, sys, time
+import argparse, importlib.util, json, os, pathlib, re, subprocess, sys, time
 R = pathlib.Path(__file__).resolve().parents[2]
 ap = argparse.ArgumentParser(); ap.add_argument('ep'); ap.add_argument('--pekerja', type=int, default=2); ap.add_argument('--crf', type=int, default=18)
-ap.add_argument('--fps', type=int, default=30); ap.add_argument('--ukur', type=int, default=0); ap.add_argument('--kerja', type=int, default=-1); a = ap.parse_args()
+ap.add_argument('--fps', type=int, default=30); ap.add_argument('--ukur', type=int, default=0); ap.add_argument('--kerja', type=int, default=-1); ap.add_argument('--suara', action='store_true'); a = ap.parse_args()
 os.environ.setdefault('CHROME', str(R / 'motion/tools/chrome-cloud.sh'))
 for k in ('NO_PROXY', 'no_proxy'): os.environ[k] = '127.0.0.1,localhost'
 os.environ['MF_PORT'] = str(9400 + max(a.kerja, 0) + int(a.ep[:3]) * 4 % 400)
@@ -16,6 +17,20 @@ P = R / 'output/mf' / a.ep; T = R / 'output/mp4/potongan' / a.ep; T.mkdir(parent
 def frame(x):   # hitung sendiri: ffmpeg versi baru tidak mencetak "frame=" saat menyalin
     r = subprocess.run(['ffprobe', '-v', 'error', '-count_packets', '-select_streams', 'v:0', '-show_entries', 'stream=nb_read_packets', '-of', 'csv=p=0', str(x)], capture_output=True, text=True).stdout.strip().strip(',')
     return int(r) if r.isdigit() else -1
+def campur(plan, d, keluar):
+    # Keseimbangan narator dan SFX dibiarkan persis seperti pratinjau: satu geseran volume rata (ke -14 LUFS) + pembatas puncak.
+    # Pencampur bawaan mf.py memakai loudnorm satu langkah yang meratakan volume (042: sepi +2,5 dB, tempur -3,5 dB).
+    if plan.get('music') or plan.get('loops'): sys.exit(f'{a.ep}: ada musik/loop, pencampur ini belum mendukungnya')
+    L = [(x, 1) for x in plan.get('vo') or []] + [(x, .5) for x in plan.get('sfx') or []]; I = []; F = []
+    for i, (x, v) in enumerate(L):
+        if not (P / x['src']).exists(): sys.exit(f"{a.ep}: berkas suara tidak ada: {x['src']}")
+        I += ['-i', str(P / x['src'])]; ms = round(float(x.get('at', 0)) * 1000); F.append(f"[{i}:a]aresample=44100,aformat=channel_layouts=stereo,volume={x.get('vol', v)},adelay={ms}|{ms}[a{i}]")
+    if not L: sys.exit(f'{a.ep}: tanpa suara, tidak dipakai')
+    m = str(keluar) + '.wav'; F.append(''.join(f'[a{i}]' for i in range(len(L))) + f'amix=inputs={len(L)}:normalize=0:dropout_transition=0,apad=whole_dur={d:.3f},atrim=0:{d:.3f}[m]')
+    subprocess.run([ff, '-y', '-loglevel', 'error', *I, '-filter_complex', ';'.join(F), '-map', '[m]', '-c:a', 'pcm_f32le', m], check=True)
+    e = subprocess.run([ff, '-hide_banner', '-i', m, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr; k = -14 - float(re.findall(r'I: +(-?[\d.]+) LUFS', e)[-1])
+    subprocess.run([ff, '-y', '-loglevel', 'error', '-i', m, '-af', f'volume={k:.2f}dB,aresample=176400,alimiter=limit=0.84:attack=1:release=60:level=false,aresample=44100', '-c:a', 'aac', '-b:a', '256k', str(keluar)], check=True)
+    os.remove(m); print(f'{a.ep}: suara digeser {k:+.1f} dB rata', flush=True)
 def buka():
     h = mf.Halaman(H); return h, float(h.info['d'])
 if a.ukur:
@@ -46,9 +61,9 @@ if a.kerja >= 0:   # satu pekerja: ambil potongan yang belum ada
             q.rename(o); k.unlink(); print(f'{time.strftime("%H:%M:%S")} {a.ep} {s}+{m}/{n} {(time.time() - t0) / m:.2f} dtk/frame', flush=True)
     finally: h.tutup()
     sys.exit()
-for k in [*T.glob('*.kunci'), *T.glob('*.tmp.mp4')]: k.unlink()   # sisa render yang terputus
+for k in [] if a.suara else [*T.glob('*.kunci'), *T.glob('*.tmp.mp4')]: k.unlink()   # sisa render yang terputus
 for putaran in range(3):
-    ps = [subprocess.Popen([sys.executable, __file__, a.ep, '--kerja', str(w), '--crf', str(a.crf), '--fps', str(a.fps)]) for w in range(a.pekerja)]
+    ps = [] if a.suara else [subprocess.Popen([sys.executable, __file__, a.ep, '--kerja', str(w), '--crf', str(a.crf), '--fps', str(a.fps)]) for w in range(a.pekerja)]
     for p in ps: p.wait()
     for k in T.glob('*.kunci'): k.unlink()
     if (T / 'info.json').exists():
@@ -58,6 +73,6 @@ else: sys.exit(f'{a.ep}: GAGAL, masih ada potongan yang kurang')
 (T / 'daftar.txt').write_text(''.join(f"file '{x}'\n" for x in S)); diam, suara, O = T / 'diam.mp4', T / 'suara.m4a', R / 'output/mp4' / f'{a.ep}.mp4'
 subprocess.run([ff, '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', str(T / 'daftar.txt'), '-c', 'copy', str(diam)], check=True)
 if frame(diam) != I['n']: sys.exit(f'{a.ep}: jumlah frame tidak cocok')
-if not (I['a'] and mf.campur_audio(P, I['a'], I['d'], suara, ff)): sys.exit(f'{a.ep}: tanpa suara, tidak dipakai')
+campur(I['a'] or {}, I['n'] / a.fps, suara)
 subprocess.run([ff, '-y', '-loglevel', 'error', '-i', str(diam), '-i', str(suara), '-map', '0:v', '-map', '1:a', '-c', 'copy', '-movflags', '+faststart', str(O)], check=True)
 print(f'SELESAI {O} {O.stat().st_size / 1e6:.0f} MB {I["d"]:.1f} dtk', flush=True)
