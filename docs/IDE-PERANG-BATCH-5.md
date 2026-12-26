@@ -1,6 +1,6 @@
 # Simpanan ide perang, batch 5: tidak hanya Perang Dunia II
 
-26 Des 2026. Syaratnya sama dengan batch 4: ada waktu yang habis, nasib orangnya terjawab, kalimat terakhir membalik cerita. Belum disetujui user, belum ada naskah. Skor = penilaian Claude, bukan data penonton.
+26 Des 2026. Syaratnya sama dengan batch 4: ada waktu yang habis, nasib orangnya terjawab, kalimat terakhir membalik cerita. **Dipilih user untuk disimpan (26 Des 2026): nomor 1 sampai 4.** Nomor 5 sampai 8 cadangan. Belum ada naskah. Skor = penilaian Claude, bukan data penonton.
 
 | # | Cerita | Jagoan | Jam yang habis | Pembuka | Nasibnya | Kalimat terakhir | Skor |
 |---|---|---|---|---|---|---|---|
@@ -12,6 +12,8 @@
 | 6 | Fort Vaux, Verdun, Jun 1916 | lorong benteng, granat | air minum | You're holding a fort, the enemy's on the roof, and you just found out there's no water. | Menyerah sesudah tiga hari tanpa air | The enemy commander gave him a sword, because he'd lost his own in the fight. | 93 |
 | 7 | Long Tan, Vietnam, 18 Agu 1966 | infanteri + artileri + helikopter | peluru | There are a hundred and eight of you, it's raining so hard you can barely see, and you're running out of bullets. | 18 gugur; bantuan sampai | Belum ketemu | 93 |
 | 8 | Léo Major, Zwolle, 13–14 Apr 1945 | satu prajurit | penembakan artileri keesokan harinya | Tomorrow, your own guns are going to shell this city. And tonight, you're the only one inside it. | Jerman pergi, penembakan dibatalkan | Belum ketemu | 88 |
+
+Aset yang namanya cocok (tampilannya belum dilihat): nomor 1 `pengamat-anjing-burung-50`, nomor 4 `penyapu-ranjau-menyamar-pulau-42`.
 
 ## Yang sudah dan belum pasti
 1. Isi pesannya "I can fly for one hour more". Tiga kali mencoba menjatuhkan pesan. Nakhoda Chambers mengira akan diadili. Mendarat 29 atau 30 April: sumber berselisih.
