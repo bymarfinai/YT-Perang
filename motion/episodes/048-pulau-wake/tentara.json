@@ -11,23 +11,6 @@
   "happy"
  ],
  "klip": {
-  "setir": [
-   "tripo:sit",
-   2.0,
-   6.8,
-   "stern",
-   10,
-   {
-    "duduk": {
-     "maju": 0.5,
-     "tangan": [
-      0.06,
-      0.12,
-      0.4
-     ]
-    }
-   }
-  ],
   "meringkuk": [
    "tripo:sit",
    1.9,
@@ -60,13 +43,6 @@
    "tegang",
    8
   ],
-  "tunggu": [
-   "tripo:wait",
-   0,
-   0,
-   "tegang",
-   10
-  ],
   "toleh": [
    "tripo:look_around",
    0,
@@ -92,12 +68,6 @@
    2.6,
    "takut"
   ],
-  "kaget": [
-   "tripo:frightened",
-   0,
-   3.3,
-   "shock"
-  ],
   "telepon": [
    "tripo:make_a_call_02",
    0,
@@ -118,12 +88,6 @@
   ],
   "jalan": [
    "tripo:walk",
-   0,
-   0,
-   "sad"
-  ],
-  "lesu": [
-   "tripo:depressed",
    0,
    0,
    "sad"
@@ -216,6 +180,16 @@
       0.27
      ]
     }
+   }
+  ],
+  "terjun": [
+   "tripo:dive",
+   0.2,
+   1.7,
+   "shock",
+   16,
+   {
+    "tahan": true
    }
   ]
  },
@@ -342,10 +316,7 @@
    "klip": [
     "diam",
     "ngeri",
-    "tunggu",
-    "kaget",
-    "sorak",
-    "lesu"
+    "sorak"
    ]
   },
   "g6": {
@@ -417,8 +388,7 @@
     "tahan",
     "lambai",
     "diam",
-    "toleh",
-    "tunggu"
+    "toleh"
    ]
   },
   "h1": {
@@ -439,8 +409,7 @@
     "rambut": "#4a3222"
    },
    "klip": [
-    "jalan",
-    "lesu"
+    "jalan"
    ]
   },
   "h2": {
@@ -462,8 +431,7 @@
     "rambut": "#2a1e18"
    },
    "klip": [
-    "jalan",
-    "lesu"
+    "jalan"
    ]
   },
   "p1": {
@@ -472,7 +440,6 @@
     "kumis": null
    },
    "klip": [
-    "setir",
     "lari"
    ]
   },
@@ -488,7 +455,9 @@
     "lari",
     "lambai",
     "sorak",
-    "diam"
+    "diam",
+    "terjun",
+    "meringkuk"
    ]
   },
   "m2": {
@@ -513,8 +482,8 @@
     "angkat",
     "lari",
     "lambai",
-    "kaget",
-    "jongkok"
+    "jongkok",
+    "terjun"
    ]
   },
   "j1": {
@@ -541,8 +510,7 @@
    "resep": "pelautAsing",
    "klip": [
     "diam",
-    "toleh",
-    "lesu"
+    "toleh"
    ]
   },
   "s2": {

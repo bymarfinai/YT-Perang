@@ -19,7 +19,9 @@ alas(10.04, 12.85, .55, 80, 1.3); C(10.04, belah(2.8, 81), .32); C(10.04, mesin(
 # 4 teropong: jantung, mesin kapal makin dekat
 alas(12.85, 15.36, .30, 90); [C(12.95 + .72 * i, jantung(91), .60, 0, .06, 'jantung') for i in range(4)]; C(12.85, saring(mesin(2.5, 92), None, 200), .45)
 # 5 peta
-C(15.36, kertas(100, .35), .26); C(16.0, gedebuk(101, 100, .06), .36, -.2, .05, 'paku peta'); C(17.6, kertas(102, .4), .18, .2); C(18.35, gedebuk(103, 90, .06), .32, .3); C(15.36, saring(angin(4.1, 104), None, 500), .22)
+C(15.36, kertas(100, .35), .26); C(15.80, gedebuk(101, 100, .06), .36, -.2, .05, 'paku peta'); C(16.36, gedebuk(103, 90, .06), .32, .3); C(15.36, saring(angin(1.5, 104), None, 500), .22)
+# 5b landasan sesudah dibom: api, angin, langkah lari
+alas(16.86, 19.48, .4, 105); C(16.86, api(2.6, 106), .62, -.1, .1, 'api'); C(16.95, langkah(9, .24, 107), .30, -.2); C(17.7, denting(108, (420, 930, 1700), .08), .20, .3, .1, 'pelat jatuh'); C(18.5, saring(ledak(109, 1., .7), None, 300), .40, .5, .4, 'ledakan jauh')
 # 6 atol dari udara
 alas(19.48, 23.41, .55, 110, .8); C(19.5, angin(3.9, 111, .6), .55); [C(t, camar(112 + i), .10, p, .3) for i, (t, p) in enumerate(((20.3, -.4), (21.5, .4), (22.6, .1)))]
 # 7 landasan dibom
@@ -57,7 +59,7 @@ for i, (t, p) in enumerate(((45.75, -.2), (46.4, .1), (47.0, -.4), (47.55, .4)))
 C(45.56, saring(radial(2.5, 305, 84, kasar=.9), None, 1600), .26); C(45.8, sorak(1.7, 306, 14), .20, .5)
 # 17 menukik, bom, Kisaragi
 C(47.94, radial(.9, 310, 96, rpm=lambda u: 1 + .4 * u, kasar=.9), 1.1, 0, .05, 'menukik'); C(47.94, angin(.9, 311, .9), 1.0); C(47.98, saring(meriam(312, 7, .10), None, 2600), .34, .2, .3, 'tembakan kapal'); C(48.1, flak(313), .5, -.4); C(48.42, flak(314), .5, .5)
-C(48.50, siul(.62, 315), .55, .1, .1, 'bom jatuh'); lewat_(48.85, .4, .6, 316, 1.4, 170); alas(48.62, 52.26, .5, 317, 1.2)
+C(48.50, siul(.62, 315), .55, .1, .1, 'bom jatuh'); lewat_(48.85, .4, .6, 316, 1.4, 170); lewat_(50.15, .1, .8, 318, 1.3, 170); alas(48.62, 52.26, .5, 317, 1.2)
 C(49.12, ledak(320, 1.4), 1.30, -.1, .2, 'bom kena'); C(49.12, sobek(.4, 321), .34); C(49.2, plume(322, .9), .6, -.2); C(49.5, api(1.4, 323), .55, 0); C(50.1, erang(.8, 324, 84), .28)
 C.redam(50.70, .14, .5); C(50.85, ledak(325, 2.0), 1.75, 0, .25, 'KISARAGI MELEDAK'); C(50.85, gedebuk(326, 36, .5), 1.2); C(51.0, ledak(327, 1.5), .9, -.3, .2); C(51.0, plume(328, 1.4), .8, .1); C(51.3, api(1.0, 329), .5); C(51.3, erang(1.1, 330, 56, 1.4), .5, .1, .2)
 # 18 laut kosong: tenang sebentar

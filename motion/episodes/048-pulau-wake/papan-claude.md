@@ -74,3 +74,20 @@ Patokan: `motion/PENGGAMBARAN-ADEGAN.md`. Sebelumnya muka cuma kelihatan 2% dura
 - `cek-bidikan`: orang dekat 13% → 27%, muka 2% → 20%, kamera 0,28 → 0,29, 33 → 48 bidikan.
 - `cek-tembus`: 5 → 9 temuan, nembus 0. Sisanya: dua pelaut "meluncur" karena kapalnya jalan; empat awak yang memang menahan pose; dua orang di puncak lompat atau lari; satu selip kecil di adegan bom.
 - Tetap tanpa orang: peta, atol, belok, dekat, hayate, tenggelam, tukik, kisaragi, induk, jatuh, tutup.
+
+## Revisi 26 Des, putaran 3 (terakhir)
+Dua adegan baru: `asap` (16,86) dan `silau` (41,64), jadi 32 adegan. Lembar gambar: `qa/eps048/putaran-terakhir.jpg`. Kalau baris lama di atas berbeda, bagian ini yang berlaku.
+
+| Adegan | Jadinya |
+|---|---|
+| peta | 1,5 dtk, dua paku langsung masuk |
+| asap (baru) | landasan terbakar di "just days after Pearl Harbor", awak berlarian dan memberi isyarat |
+| atol | kamera naik menjauh sampai pulaunya mengecil ("tiny dot"), bukan turun ke landasan |
+| bom | kamera di bibir lubang perlindungan, satu orang meringkuk, satu melompat masuk, serpihan berjatuhan dekat lensa |
+| hayate | cipratan kecil di sisi jauh, pelat terlempar, api merambat, kapal oleng, baru meledak |
+| silau (baru) | muka awak meriam yang terlonjak, disapu cahaya |
+| tukik + kisaragi | satu jalur serangan: belakang ekor, bom lepas, lewat di atas tiang, ledakan di belakangnya |
+| tutup | mulai di geladak bersama enam pelaut, lalu kamera naik; jejak kapal melengkung |
+
+- Hitam di antara adegan hanya di pembuka, `peta`, `balik`, dan `bantuan` (`EP.sambung`).
+- SFX: paku peta dimajukan, suara landasan ditambah, satu pesawat lewat di 50,15.
