@@ -6,13 +6,14 @@
      const TK = formaAktor('tank-sedang-44', {…, jalan: true}); S.add(TK);          // jalan: true = rantai dipisah jadi sepatu hidup
      const L = lajuKendaraan(TK, MD, {lintasan: [[x, z], …], laju: 4});             // m/dtk, atau jarak: t => meter. SESUDAH formaSiap()
      tiap frame: L.pose(t)        badan mengayun di pegas, tiap roda naik-turun sendiri, roda & rantai berputar sejauh jalannya, roda depan membelok
+     ukir: (x, z, h) => h baru   membentuk tanah sendiri (mis. alurSungai().ukir di kit alam)
      MD.jejak(L, warna) → jejak rantai/ban di tanah; jejak.sampai(t)
    Semua fungsi dari t (dihitung dulu di awal), jadi aman diputar maju-mundur dan dirender per frame.
    Bangunan & parit: pakai `datar` supaya tanah di bawahnya rata. Tentara: YTGerakLapis.pijakMedan (engine/gerak-lapis.js). */
 const MEDAN_ACAK = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 const mHalus = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); }, mJepit = (x, a, b) => Math.min(b, Math.max(a, x));
 
-function medanTempur({w = 60, d = 40, benih = 1, sel = .25, kawah = 12, gelombang = .35, kasar = .035, datar = [], jalan = null, lebarJalan = 3.4, hias = true, warna = {}} = {}) {
+function medanTempur({w = 60, d = 40, benih = 1, sel = .25, kawah = 12, gelombang = .35, kasar = .035, datar = [], jalan = null, lebarJalan = 3.4, hias = true, warna = {}, ukir = null} = {}) {
   const r = MEDAN_ACAK(benih * 7919 + 11), nx = Math.round(w / sel), nz = Math.round(d / sel), H = new Float32Array((nx + 1) * (nz + 1)), LUBANG = new Float32Array(H.length), JL = new Float32Array(H.length);
   // derau nilai halus
   const T = Float32Array.from({length: 65536}, r), n2 = (x, z) => { const i = Math.floor(x), j = Math.floor(z), u = mHalus(0, 1, x - i), v = mHalus(0, 1, z - j), q = (a, b) => T[((a & 255) << 8) | (b & 255)]; return (q(i, j) * (1 - u) + q(i + 1, j) * u) * (1 - v) + (q(i, j + 1) * (1 - u) + q(i + 1, j + 1) * u) * v - .5; };
@@ -24,7 +25,7 @@ function medanTempur({w = 60, d = 40, benih = 1, sel = .25, kawah = 12, gelomban
     for (const [cx, cz, R, dl] of K) { const e = Math.hypot(x - cx, z - cz) / R * (1 + .16 * n2(x * 1.3 + cx, z * 1.3)); if (e > 1.9) continue;
       h += e < 1 ? -dl * (1 - e * e) ** 1.15 + dl * .3 * e ** 6 : dl * .3 * (1 - mHalus(1, 1.9, e)); lb = Math.max(lb, 1 - mHalus(.55, 1.5, e)); butir *= e < 1 ? .5 : 1; }
     if (jalan) { const u = 1 - mHalus(lebarJalan * .4, lebarJalan * .85, jarakJalan(x, z)); JL[q] = u; h = h * (1 - .45 * u); butir *= 1 - .4 * u; }
-    H[q] = h + butir; LUBANG[q] = lb; }
+    H[q] = ukir ? ukir(x, z, h + butir) : h + butir; LUBANG[q] = lb; }
   for (const [cx, cz, lb, pj, ry = 0] of datar) { const c = Math.cos(ry), s = Math.sin(ry), y0 = dasar(cx, cz);   // alas rata untuk bangunan, tepinya landai 1,6 m
     for (let j = 0; j <= nz; j++) for (let i = 0; i <= nx; i++) { const x = i * sel - w / 2 - cx, z = j * sel - d / 2 - cz, u = Math.abs(x * c - z * s) - lb / 2, v = Math.abs(x * s + z * c) - pj / 2, k = 1 - mHalus(.1, 1.6, Math.hypot(Math.max(u, 0), Math.max(v, 0))); if (k > 0) { const q = j * (nx + 1) + i; H[q] += (y0 - H[q]) * k; LUBANG[q] *= 1 - k; } } }
   // tinggi = interpolasi di segitiga yang sama dengan mesh, jadi roda & kaki tidak pernah meleset dari permukaan yang terlihat
@@ -65,7 +66,7 @@ function medanTempur({w = 60, d = 40, benih = 1, sel = .25, kawah = 12, gelomban
     // rumput di jalur roda rebah begitu tapak depan lewat
     const RB = []; if (rumputIM) { const m = new THREE.Matrix4(); for (let i = 0; i < rumputIM.count; i++) { rumputIM.getMatrixAt(i, m); const x = m.elements[12], z = m.elements[14]; let k = null; for (let s = 0; s <= L.panjang; s += .25) { const [px, pz, yw] = L.titik(s), dx = x - px, dz = z - pz, maju = dx * Math.sin(yw) + dz * Math.cos(yw); if (Math.abs(maju) > .15) continue; const lt = dx * Math.cos(yw) - dz * Math.sin(yw); for (const T of L.tapak) if (Math.abs(lt - T.x) < T.lebar / 2 + .06) k = s - T.depan; } if (k !== null) RB.push([i, k, m.clone(), m.clone().multiply(new THREE.Matrix4().makeScale(1.25, .16, 1.25)), 0]); } }
     grup.add(G); G.sampai = t => { const s = L.jarak(t); let ub = 0; for (const q of RB) { const v = s >= q[1] ? 1 : 0; if (v !== q[4]) { q[4] = v; rumputIM.setMatrixAt(q[0], q[v ? 3 : 2]); ub = 1; } } if (ub) rumputIM.instanceMatrix.needsUpdate = true; for (const [g, N, b] of T) g.setDrawRange(0, Math.max(0, Math.floor((s + b) / L.panjang * N)) * 24); }; return G; }
-  return {grup, mesh, tinggi, normal, lembut, taruh, jejak, kawah: K, w, d, boleh};
+  return {grup, mesh, tinggi, normal, lembut, taruh, jejak, kawah: K, w, d, boleh, H, LUBANG, JL, nx, nz, sel};
 }
 
 /* --- kendaraan di medan ---
