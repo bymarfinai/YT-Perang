@@ -14,6 +14,7 @@ Patokan mutu: 042 ("sumpah ini keren banget"), lalu 041 dan 039. Kecepatan datan
 | Baca | Untuk |
 |---|---|
 | `motion/SERAH-TERIMA.md` **hanya §4d** | aturan wajib dan daftar cek |
+| **`motion/PENGGAMBARAN-ADEGAN.md`** + `qa/contoh-adegan/banding.jpg` | cara memilih yang dilihat kamera: lima hal per baris papan, uji berdampingan |
 | `docs/NASKAH-PERANG-042-048.md`: bagian episodenya + baris episodenya di "Slow motion" dan "Siapa sedang apa" | naskah, jam yang habis, catatan fakta |
 | `qa/eps<NNN>/ASET-<NNN>.md` + `lembar.jpg` | benda per adegan, titik ujung laras, tempat berdiri |
 | `motion/episodes/042-old-666/papan-claude.md` | bentuk papan |
@@ -24,7 +25,7 @@ Contoh kode dicari dengan `grep` di `motion/episodes/042-old-666/scene.ed` (udar
 ## 3. Urutan kerja
 | # | Langkah | Perintah | Selesai kalau |
 |---|---|---|---|
-| 1 | **Papan**: 12–16 adegan di 3–4 tempat saja, dunia yang sama dipakai ulang | tulis `motion/episodes/<EP>/papan-claude.md` | tiap baris punya: siapa sedang apa, bidikan, angka di layar, bunyi + sumbernya; jam yang habis, satu gerak lambat, ending tidak gantung |
+| 1 | **Papan**: 12–16 adegan di 3–4 tempat saja, dunia yang sama dipakai ulang | tulis `motion/episodes/<EP>/papan-claude.md` | tiap baris menjawab lima hal di `PENGGAMBARAN-ADEGAN.md`, ditambah: siapa sedang apa, bidikan, angka di layar, bunyi + sumbernya; jam yang habis, satu gerak lambat, ending tidak gantung |
 | 2 | **Kerangka** jalan | `motion/tools/mulai.sh <EP>` | kapal, jam, gerak lambat, dan ledakan contoh kelihatan |
 | 3 | **Orang**: `motion/episodes/<EP>/tentara.json` (contoh 042), seragam yang belum ada diracik dari komponen `engine/orang-tripo.js`, `ragam-tripo.js`, `barang-tangan.js`; tokoh stok lama tidak diubah | dipanggang otomatis oleh `ep-rakit.py` | terlihat rapi dari dekat di dua sudut |
 | 4 | **Bentuk kasar SEMUA adegan dulu**: tempat, kamera, orang, waktu dari `kt()`; belum ada detail | `motion/tools/intip.sh <EP> "<satu detik per adegan>"` | satu lembar memperlihatkan ceritanya dari awal sampai akhir |
@@ -32,7 +33,7 @@ Contoh kode dicari dengan `grep` di `motion/episodes/042-old-666/scene.ed` (udar
 | 6 | **Isi**: efek, orang tambahan, kerusakan yang menetap. Kerjakan 3–5 adegan sekaligus, lalu satu kali intip untuk semuanya | `intip.sh` | tiap adegan dilihat |
 | 7 | **Adegan terlemah** diperbaiki satu putaran khusus, dilihat ukuran besar | `intip.sh <EP> "…" --besar` | setara 042 |
 | 8 | **Suara**: `motion/episodes/<EP>/sfx.py`, detiknya sama dengan konstanta adegan | `motion/tools/suara.sh <EP>` | median sekitar 14 dB, kata di bawah 0 dB paling banyak sekitar 1 dari 15, tidak pecah |
-| 9 | **Gerbang** | `python3 motion/tools/bangun-pub.py output/mf/<EP> <pub>/index.html`, lalu `gerbang.sh <EP> <pub>` dan `cek-gerak.cjs <EP> --lembar` | titik rusak 0; orang nembus, beku, dan melayang dibetulkan (`cek-tembus`, §4d no. 20); gerak lambat terasa; semua lembar gerak dilihat |
+| 9 | **Gerbang** | `python3 motion/tools/bangun-pub.py output/mf/<EP> <pub>/index.html`, lalu `gerbang.sh <EP> <pub>` dan `cek-gerak.cjs <EP> --lembar` | titik rusak 0; orang nembus, beku, dan melayang dibetulkan (`cek-tembus`, §4d no. 20); gerak lambat terasa; `cek-bidikan.cjs` + uji berdampingan; semua lembar gerak dilihat |
 | 10 | **Pratinjau** artefak privat; berkas data besar di samping `index.html`, di atas 64 MB kirim dua kali | `publish_files` | link sampai ke user |
 | 11 | **Simpan** | `motion/tools/simpan.sh <EP>`, perbarui `AGENTS.md` §6, commit, push | selesai, tunggu jawaban user |
 
