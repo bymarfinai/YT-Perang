@@ -649,4 +649,15 @@ buat('pohon-kelapa-pasifik', { nama: 'Pohon kelapa', kelompok: '042 Old 666', ac
 buat('pohon-hutan-pasifik', { nama: 'Pohon hutan tropis', kelompok: '042 Old 666', acuan: 'Pohon hutan pantai Bougainville (umum)', tahun: 1943, halus: 24, longgar: true, buka: [], lukis: TANAMAN }, K => pohonHutan(K, 5, 17, 5.2));
 buat('semak-pasifik', { nama: 'Semak pantai tropis', kelompok: '042 Old 666', acuan: 'Semak pantai tropis (umum)', tahun: 1943, halus: 24, longgar: true, buka: [], lukis: TANAMAN }, K => semakTropis(K, 2, 1.5));
 
+/* ================= 9. PITA FOTO PANTAI (naskah urgensi: kosong lalu terisi) ================= */
+// Delapan foto bersambung (potret pantai-bougainville-udara lurus dari atas, dijadikan hitam-putih). r_foto1–8 muncul satu per satu; alasnya kertas dengan garis pantai pensil.
+const PITA_N = 8, PF = .17, PL = PF + .006, pitaX = i => (i - (PITA_N + 1) / 2) * PL;
+buat('pita-foto-pantai-43', { nama: 'Pita foto garis pantai', kelompok: '042 Old 666', acuan: 'Lembar susun foto pemetaan (dibuat sendiri)', tahun: 1943, halus: 24, buka: [], lukis: { px: 2048, lepas: 1, uk: 1, bagian: Object.fromEntries(deret(1, PITA_N, PITA_N).map(i => [`r_foto${i}_gambar${i}`, { pola: 'foto', berkas: `tools/forma/gambar/042-pita-${i}.jpg`, sumbu: ['x', 'y'], kotak: [pitaX(i) - PF / 2, -PF / 2, pitaX(i) + PF / 2, PF / 2].map(q => +q.toFixed(4)) }])) } }, K => {
+  const W = PITA_N * PL + .05, D = PF + .07; K.add('alas', kotak(W, D, .0016, 0, 0, .0008, .0004), M('paper', hex('#e4dcc3'), .95));
+  const TP = CAT('#8d8a78', .95), PS = CAT('#3a3a38', .9); K.add('bingkai', gab(deret(1, PITA_N, PITA_N).flatMap(i => [-1, 1].flatMap(s => [kotak(PF, .0008, .0004, pitaX(i), s * PF / 2, .0019), kotak(.0008, PF, .0004, pitaX(i) + s * PF / 2, 0, .0019)]))), TP);
+  // pantai pensil: garis yang sama dengan pantai di foto (skala 260 m = satu foto, tengah foto z = 250)
+  const xs = deret(-1030, 1030, 140).map(x => [x, garisPantai(x)]).map(([x, y]) => [(x / 260) * PL, ((y + 250) / 260) * PF, .0021]).filter(q => Math.abs(q[1]) < PF / 2 - .003); K.add('garis_pantai', pipa(xs, .0009), PS);
+  K.ulang('pin', gab([silinder(.0012, .012, 0, 0, .006, 'z', 10), bola(.004, .004, .004, 0, 0, .013, 16)]), [-1, 1].flatMap(s => [-1, 1].map(t => [s * (W / 2 - .01), t * (D / 2 - .01), 0])), CAT('#b2362a', .4));
+  deret(1, PITA_N, PITA_N).forEach(i => { const at = [[pitaX(i), 0, 0]], id = `r_foto${i}_`; K.ulang(id + 'kertas', kotak(PF, PF, .0007, 0, 0, .0031, .0002), at, M('paper', hex('#e6e1d2'), .5)); K.ulang(`${id}gambar${i}`, kotak(PF - .006, PF - .006, .0006, 0, 0, .0037, .0001), at, M('paper', hex('#8a8a88'), .32)); K.poros[`foto${i}`] = [pitaX(i), .003, 0]; K.gerak[`foto${i}`] = ['y', -.5, .5]; });
+});
 if (import.meta.url === `file://${process.argv[1]}`) tulisCerita('kit-old666.mjs', ASET);
