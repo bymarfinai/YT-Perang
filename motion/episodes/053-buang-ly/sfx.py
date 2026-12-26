@@ -2,10 +2,10 @@
 # Pakai (root repo): <venv numpy+scipy>/python motion/episodes/053-buang-ly/sfx.py <keluar.wav>
 import sys, os; R = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../..')); sys.path.insert(0, R + '/motion/kit')
 from suara import *
-kt = kata(R + '/output/mf/053-buang-ly/kata.js'); TOTAL = kt('sea') + 4.2; C = Campur(TOTAL)
+kt = kata(R + '/output/mf/053-buang-ly/kata.js'); TOTAL = kt('safe') + 3.7; C = Campur(TOTAL)
 jarum, laut_, induk, peta, radio, putar, tulis, lempar = kt('and', 1) - .1, kt('theres', 1) - .1, kt('then') - .1, kt('its') - .12, kt('they') - .1, kt('so') - .1, kt('so', 1) - .12, kt('and', 4) - .06
 surat, bayang, wajah, toa, dorong, jatuh, belok, kawat, datang = kt('it', 2) - .1, kt('captain') - .2, kt('but', 1) - .1, kt('so', 2) - .1, kt('push') - .36, kt('over') - .08, kt('turns') + .16, kt('got') - .45, kt('he', 4) - .1
-henti, sorak_, tujuh, sidang, dasar = kt('and', 6) - .1, kt('and', 7) - .1, kt('because') - .1, kt('captain', 1) - .15, kt('and', 8) - .12
+henti, sorak_, tujuh = kt('and', 6) - .1, kt('and', 7) - .1, kt('because') - .1
 kempis, KN, tJ, tCb, SLa, SLb, sentuh = kt('five') + .15, kt('tries') + .12, jatuh, jatuh + .94, kt('once') + .42, henti, kt('bounces') + .05
 F0 = 66
 def bilah(d, b, laju=11.):                               # baling-baling helikopter: tepukan rendah berulang
@@ -62,11 +62,8 @@ z = sorak_ - SLb; C(SLb, radial(z, 204, F0, rpm=lambda u: np.clip(1 - .86 * u, .
 # 20 satu geladak bersorak, helm beterbangan
 z = tujuh - sorak_; C(sorak_ - .1, sorak(z + .3, 210, 70), 1.05, 0, .18, 'SORAK'); C(sorak_, sorak(z, 211, 50), .8, -.5, .2); C(sorak_ + .1, langkah(14, .09, 212), .45); [C(sorak_ + .75 + .13 * i, gedebuk(213 + i, 130 + 12 * i, .04), .34, (-1) ** i * .5, .1, 'helm jatuh') for i in range(6)]
 # 21 jendela dibuka, sorak masuk ke kabin
-z = sidang - tujuh; C(tujuh + .1, decit(.3, 220) * .5, .30, .3); C(tujuh + .25, denting(221, (420, 980, 1900), .06), .5, .3, .08, 'jendela dibuka'); s = saring(sorak(z + .1, 222, 60), None, 1500); C(tujuh, s * np.linspace(.4, 1.1, N(z + .1)), 1.0, 0, .15); C(tujuh, angin(z, 223, .15), .25); C(kt('safe') - .05, sorak(.95, 224, 40), .7, 0, .2)
-# 22 ruang sidang: langkah, kursi, detik jam
-C(sidang, coklat(dasar - sidang, 230, 120), .10); C(sidang + .05, langkah(3, .34, 231), .72, .1, .35, 'langkah'); C(sidang + 1.55, gedebuk(232, 80, .10), .75, 0, .35, 'duduk'); C(sidang + 1.5, erang(.35, 233, 210, 1.), .34, 0, .3); [C(sidang + .4 + .5 * i, denting(234, (2100, 3900), .012), .20, .3, .3, 'detik') for i in range(int((dasar - sidang - .4) / .5))]; C(kt('trial') + .05, gedebuk(235, 62, .16), .42, 0, .35, 'palu')
-# 23 dasar laut, lalu keluar dari air ke satu landasan kosong
-tS = kt('sea') + .18; C(dasar, plume(240, .9)[:N(1.4)], .55, 0, .3); C(dasar, tutup(saring(der(tS - dasar, 241), None, 190) , .1, .1), .9); [C(dasar + .3 + .5 * i, saring(gemericik(.5, 242 + i, 26), None, 1200), .55, (-1) ** i * .3, .3, 'gelembung') for i in range(int((tS - dasar - .4) / .5))]; C(kt('dollars') - .1, gedebuk(250, 38, .4), 1.15, 0, .3, 'menyentuh dasar'); C(kt('dollars') + .02, erang(1.5, 251, 48, 1.6), .55, 0, .35)
-C(tS, plume(252, 1.1), .85, 0, .2, 'keluar dari air'); C(tS, gemericik(1.4, 253, 50), .6); dek(tS + .1, TOTAL, 1.1, 254); C(tS + .4, saring(sorak(TOTAL - tS - .4, 255, 60), None, 2600) * np.linspace(1, .35, N(TOTAL - tS - .4)), .55, 0, .3); [C(tS + q, camar(256 + i), .16, p, .3, 'camar') for i, (q, p) in enumerate(((1.3, .5), (1.75, .4), (2.9, -.4)))]; C(TOTAL - .85, nada(np.full(N(.8), 88.)) * np.minimum(1, T(.8) * 6) * np.minimum(1, (.8 - T(.8)) * 3), .45, 0, .4, 'peluit kapal')
+z = TOTAL - tujuh; C(tujuh + .1, decit(.3, 220) * .5, .30, .3); C(tujuh + .25, denting(221, (420, 980, 1900), .06), .5, .3, .08, 'jendela dibuka'); s = saring(sorak(z + .1, 222, 60), None, 1500); C(tujuh, s * np.linspace(.4, 1.1, N(z + .1)), 1.0, 0, .15); C(tujuh, angin(z, 223, .15), .25); C(kt('safe') - .05, sorak(.95, 224, 40), .7, 0, .2)
+# penutup di adegan 21: sorak reda, geladak dan laut, peluit kapal
+dek(kt('safe') + .4, TOTAL, .9, 254); [C(kt('safe') + q, camar(256 + i), .16, p, .3, 'camar') for i, (q, p) in enumerate(((1.0, .5), (1.45, -.4)))]; C(TOTAL - .85, nada(np.full(N(.8), 88.)) * np.minimum(1, T(.8) * 6) * np.minimum(1, (.8 - T(.8)) * 3), .45, 0, .4, 'peluit kapal')
 C.minggir(R + '/output/mf/053-buang-ly/kata.js', 11)
 C.simpan(sys.argv[1])

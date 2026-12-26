@@ -1,5 +1,7 @@
 # Rencana 053 Buang-Ly & USS Midway (bentuk: motion/KARTU-SKOR.md)
 
+> Rencana versi lengkap. Atas permintaan user (26 Des), videonya berhenti sesudah baris 20 (adegan 21 di pratinjau); baris 21 dan 22 dibuang.
+
 - Benda pengikat: pesawat kecil berisi tujuh orang dan secarik surat. Kabinnya di 1, 2, 8, 12, 20; pesawatnya di 3, 4, 7, 11, 17, 18, 22; suratnya ditulis di 8, dikejar di 9, dibaca di 10, dipegang nakhoda di 11.
 - Gambar pertama ↔ gambar terakhir: satu keluarga berhimpit ketakutan di kabin sempit, di luar jendela cuma laut ↔ pesawat yang sama diam sendirian di geladak yang luas dan kosong, helikopternya ada di dasar laut.
 - Palet dan titik balik: pagi mendung biru kelabu dan dingin; awan terbuka dan semuanya jadi keemasan tepat waktu roda berhenti di 18.
