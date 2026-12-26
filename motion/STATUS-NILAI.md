@@ -1,6 +1,6 @@
 # Status dan nilai episode motion 043–059
 
-Dipisah dari `AGENTS.md` (26 Des 2026) karena berkas itu ikut terbaca juri, padahal juri harus menilai tanpa tahu nilai lama. **Juri jangan membuka berkas ini.** Episodenya ada di branch `claude/eps-0NN-*`, belum di `main` kecuali 043, 046, 048, dan 052. Kartu: `motion/KARTU-SKOR.md`.
+Dipisah dari `AGENTS.md` (26 Des 2026) karena berkas itu ikut terbaca juri, padahal juri harus menilai tanpa tahu nilai lama. **Juri jangan membuka berkas ini.** Episodenya ada di branch `claude/eps-0NN-*`, belum di `main` kecuali 043, 046, 048, 050, dan 052. Kartu: `motion/KARTU-SKOR.md`.
 
 | Ep | Nilai juri | Status |
 |---|---|---|
@@ -11,8 +11,8 @@ Dipisah dari `AGENTS.md` (26 Des 2026) karena berkas itu ikut terbaca juri, pada
 | 047 | 9,3 (sebelum putaran 5) | user mengeluhkan tangan menyilang, orang tenggelam di potongan tank, dan merangkak seperti berenang; sudah dibetulkan sesinya, menunggu user |
 | 048 | 9,2 (sudut 46%) | dipotong user sampai adegan 18 (56,9 dtk), berakhir menggantung; narator sudah serempak; sudah digabung ke `main` |
 | 049 | 9,3 (versi 21 adegan) | dipotong user sampai adegan 20 (62,7 dtk), berakhir menggantung; narator sudah serempak; menunggu user |
-| 050 | 9,8 (versi 20 adegan) | dipotong user sampai adegan 14 (54,5 dtk), berakhir menggantung |
-| 051 | 10,2 | **disetujui user** |
+| 050 | 9,8 (versi 20 adegan) | dipotong user sampai adegan 14 (54,5 dtk), berakhir menggantung; sudah digabung ke `main` |
+| 051 | 10,2 (versi 20 adegan, disetujui user) | dipotong user sampai adegan 14 (52,7 dtk), berakhir menggantung; menunggu user |
 | 052 | 8,8 | user: "udh cukup sih", jangan direvisi lagi; sudah digabung ke `main` atas permintaan user |
 | 053 | – | uji sekali jadi, sedang dikerjakan |
 | 054–059 | – | dibuka kalau 053 tembus 9 |
