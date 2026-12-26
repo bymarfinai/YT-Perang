@@ -53,8 +53,8 @@ C(tA + .15, gedebuk(143, 95, .06), .55, 0, .06, 'tangan menangkap kemudi'); C(tH
 kapal(meter, SLa + .2, 1.3, 150, rpm=lambda u: 1.5 + 0 * u); air_(meter, SLa + .2, 1.0, 151); der_(meter, SLa + .2, .6, 152, 11, -.5); der_(meter, SLa + .2, .5, 153, 10, .5); C(meter + .3, plume(154, .8), .9, .4, .15, 'tiang air')
 d = HTM - SLa; C(SLa, tutup(saring(mesin(d, 160, rpm=lambda u: .45 + .55 * np.exp(-u * 9)), None, 240), .02, .10), 1.25, 0, .05, 'gerak lambat'); C(SLa + .05, tutup(saring(belah(d, 161), None, 480), .2, .15), .6)
 [C(SLa + .22 + .66 * i, jantung(162), .85 + .07 * i, 0, .1, 'jantung') for i in range(4) if SLa + .22 + .66 * i < HTM - .25]; [C(t, saring(kena(163 + i, 1), None, 700), .5, p, .35, 'peluru merayap') for i, (t, p) in enumerate(((39.7, -.4), (40.5, .4), (40.95, -.2)))]
-# haluan menyentuh gerbang (awal gerak lambat): retak dan kayu patah, lalu semua teredam
-C(SLa - .02, saring(ledak(400, .9), None, 1400), .85, 0, .12, 'haluan menyentuh'); C(SLa, saring(sobek(.5, 401), None, 1800), .5, .1, .1, 'balok patah'); C(SLa + .45, saring(erang(1.7, 402, 40, 1.4), None, 320), .55, 0, .2, 'baja merayap'); C(SLa + .7, saring(kaca(403, .9), None, 900), .3, -.2, .3)
+# celah ke gerbang menutup (gerak lambat): baja mengerang pelan, belum ada benturan
+C(SLa + .45, saring(erang(1.7, 402, 40, 1.4), None, 320), .55, 0, .2, 'baja merayap')
 # 10 HANTAM
 C.redam(HTM - .12, .12, .2); C(HTM, ledak(170, 1.8), 1.1, 0, .22, 'BENTURAN'); C(HTM, gedebuk(171, 36, .55), .95); C(HTM + .01, denting(172, (92, 176, 311, 540, 870), .55), .8, 0, .25, 'gerbang berdentang'); C(HTM + .04, sobek(1.0, 173), .62, -.1, .15, 'haluan remuk'); C(HTM + .2, erang(2.3, 174, 58, 1.6), .42, .1, .2, 'baja mengerang'); C(HTM + .05, plume(175, 1.), .9, .4, .15); C(HTM + .12, plume(176, .9), .8, -.4, .15)
 [C(HTM + .16 * i + .1, kena(177 + i, 2), .5, (-1) ** i * .3, .12, 'percikan') for i in range(8)]; der_(HTM + .5, turunk, .42, 186, 10, -.5); C(HTM + 1.1, kaca(187, .8), .35, .3, .2); C(HTM + .3, api(turunk - HTM, 188), .5, .5)
