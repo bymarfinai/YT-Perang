@@ -4,7 +4,7 @@ import sys, os; R = os.path.abspath(os.path.join(os.path.dirname(__file__), '../
 from suara import *
 import json; KF = R + '/output/mf/049-u559/kata.js'; kt = kata(KF); AKHIR = [k for k in json.loads(open(KF).read().split('window.KATA=')[1].rstrip().rstrip(';'))][-1]['t0']; TOTAL = AKHIR + 4.2; C = Campur(TOTAL)
 lompat, naik, apung, buru, muncul, laci, sandi, ambil, oper, kantin = kt('crew') - .3, kt('waters') - .3, kt('nobody') - .15, kt('october') - .35, kt('finally') - .15, kt('somewhere') - .3, kt('havent') - .55, kt('tony') - .3, kt('hand') - .3, kt('works') - .25
-trip1, trip2, trip3, SLa, jatuh, tenggelam, bawah, kepala, buku, meja, tutup_ = kt('thats') - .15, kt('two') - .15, kt('higher', 1) - .12, kt('three') + .42, kt('theyre') - .25, kt('sinks') - .3, kt('brown', 1) - .15, kt('free') + .1, kt('saved') - .3, kt('codebreakers') - .35, kt('only') - .3
+trip1, trip2, trip3, SLa, jatuh, tenggelam, bawah, kepala, buku, meja, tutup_ = kt('thats') - .15, kt('two') - .15, kt('higher', 1) - .12, kt('three') + .28, kt('theyre') - .18, kt('sinks') - .3, kt('brown', 1) - .15, kt('free') + .1, kt('saved') - .3, kt('codebreakers') - .35, kt('only') - .3
 def ruang(a, z, v, b, deras=.5):   # di dalam kapal selam: air tercurah dari tangga dan pipa, lambung mengerang, tetesan
     v *= .58; d = z - a + .08; C(a - .04, selang(d, b), v * (.45 + .75 * deras), .25, .22); C(a, saring(selang(d, b + 1), None, 700), v * (.6 + deras), -.2, .15); C(a, gemericik(d, b + 2, 26 + 40 * deras), v * .55, -.35, .3); C(a, coklat(d, b + 3, 120), v * .16)
 def malam(a, z, v, b, besar=1.): v *= .75; C(a - .04, laut(z - a + .08, b, besar), v); C(a, angin(z - a, b + 1, .3), v * .35)
