@@ -74,7 +74,7 @@ Dibiarkan (sudah kuat): hitung, gerak lambat, kena, air, turun, akhir.
 
 ## Arahan ulang 11 adegan (26 Des 2026, tabel "050 USS Tang" di `motion/PENGGAMBARAN-ADEGAN.md`)
 
-`cek-bidikan.cjs`, sebelum → sesudah: dekat 35% → 44%, muka 35% → 41%, kamera 0,45 → 0,54, bidikan 28 → 33 (2,6 → 2,2 dtk/bidikan). Lembar gambarnya: `qa/eps050/satu-per-bidikan.jpg`.
+`cek-bidikan.cjs`, sebelum → sesudah: dekat 35% → 45%, muka 35% → 45%, kamera 0,45 → 0,54, bidikan 28 → 33 (2,6 → 2,2 dtk/bidikan). Lembar gambarnya: `qa/eps050/satu-per-bidikan.jpg`.
 
 | Adegan | Sekarang jadi | Tercapai |
 |---|---|---|
@@ -85,14 +85,15 @@ Dibiarkan (sudah kuat): hitung, gerak lambat, kena, air, turun, akhir.
 | kena | dari anjungan: kilat di belakang, semua terlempar; lalu satu gambar luar pendek | sebagian: buritan terangkat tertutup semburan air |
 | ruang | miring, lampu darurat merah berdenyut, air di lantai, asap; satu terpeleset, satu menariknya sambil berpegangan | ya |
 | api | api di celah pintu, asap keluar, tangan tersentak, lalu muka menoleh; dua orang di ranjang batuk dan menutup mulut | ya |
-| mesin | waktu "The captain, Richard O'Kane" yang tampil kapten dari belakang; muka juru mudi baru sesudahnya, supaya tidak terbaca sebagai O'Kane | ya |
+| sembilan | orang di jaring menoleh ke atas ke kamera, tangannya terangkat ke arah awak yang meraih dari geladak | ya, tangannya baru hampir bertemu di akhir |
+| mesin | waktu "The captain, Richard O'Kane" yang tampil kapten dari belakang, tangan di bahu juru mudi; muka juru mudi baru sesudahnya, supaya tidak terbaca sebagai O'Kane | ya |
 | alat | tambah bidikan tangan di katup dan tali; asap makin turun | ya, tapi tangannya cuma kelihatan memegang, bukan jelas memutar |
 | pagi | satu muka dekat, yang lain berjarak, percikan ombak lewat lensa, satu melambai | ya, tapi yang melambai jauh dan kecil |
 | tawanan | duduk di lantai geladak, kepala tertunduk, penjaga di pinggir bingkai | sebagian: laras cuma kelihatan ujungnya |
 | akhir | garis 2 dtk, lalu laut malam setinggi mata; satu lingkaran pendar pelan-pelan hilang | ya |
 
 Yang masih kurang:
-- `sembilan` dan `ekor`: mukanya hampir tidak kelihatan (tidak diminta diubah).
-- Sepuluh temuan ringan `cek-tembus` (terberat 2,0): kepala dan tangan sedikit bergerak, dua pasang tawanan seirama, kaki kapten bergeser waktu berputar, dan tiga orang terangkat di `kena` (sengaja, terlempar ledakan).
+- `ekor`: mukanya hampir tidak kelihatan (tidak diminta diubah).
+- Sembilan temuan ringan `cek-tembus` (terberat 2,0): kepala dan tangan sedikit bergerak, kaki kapten bergeser waktu berputar, dan tiga orang terangkat di `kena` (sengaja, terlempar ledakan).
 - Temuan `cek-gerak` di tengah adegan: pindah gambar, bukan benda hilang.
 - Miringnya ruang torpedo dipasang sekali di awal (`RT_.rotation`), jangan di `ruang()`: kamera dihitung lebih dulu, jadi gambarnya bisa meleset.
