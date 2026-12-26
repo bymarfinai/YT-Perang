@@ -2,6 +2,7 @@
 //   -20 balistik Barat & Soviet · -21 balistik Asia Timur & Selatan · -22 Iran, Yaman, Turki, pantai · -23 antiudara Barat · -24 antiudara Asia & Soviet · -25 radar, laser, pengacau · -26 roket artileri · -20-alat = fungsi bersama
 // Part: peluncur (x negatif = tegak) · alas (y = putar) · rudal (pz = meluncur, py kalau berdiri) · tutup (pz) · atapl/atapr (z = membuka) · roda w0l…
 // Pakai: node tools/forma/kit-alut-rudal-20.mjs [kunci…]
+import { ruangKaca, isiSopir } from './kaca-ruang.mjs';
 import {
   kotak, silinder, bola, pipa, prismaX, prismaY, prismaZ, bubut, bubutY, deret, lingkar, rrect, lampuDepan, DUA, CAT, BESI, BAJA_TUA, HITAM, KROM, KACA, LAMPU, LAMPU_MERAH, KARET, P, tulis,
   buatDaftar, tel, truk, tempel, pembawa, buaian, penegak, kapsul, diRel, berkas, keretaAlas, badanAmfibi, dudukanPeluncur, roketSiap, rudalTegak, rodaTruk, petiSamping, dongkrak, kisi, pagar, tanggaTegak, loreng, menaraKisi, gab, gelap, kisiTitik, palkaKecil, periskopLuar, blokPeti,
@@ -88,6 +89,7 @@ aset('rudal-antarbenua-kura-kura-88', { ...RB, nama: 'Kendaraan rudal antarbenua
   daunAtap(K, { y0: -3.85, y1: 13.85, z: 2.74, w: 2.0, cat, cat2, n: 9, buka: 2.3 });
   kapsul(K, { y0: -3.6, y1: 11.6, z: 2.02, R: .64, cat: CAT('#7e826d', .5), catTutup: cat2, gelang: 7, wg: .12, kepala: 'datar', Lr: 13.4, spek: sp(.55, 13.4, RUDAL_PUTIH, { h: 2.6, bh: HULU_GELAP, j: 'ogif', g: [4.8, 8.3] }), seg: 24 });
   K.add('r_peluncur_alas', `${gab(DUA.map(([s]) => kotak(.14, 13, .16, s * .42, 5.0, 1.54, .02)))} | add(${silinder(.11, 1.7, 0, 13.0, 1.75, 'x', 16)}) | add(${gab(DUA.map(([s]) => prismaX([[10.8, 1.5], [13.1, 1.62], [13.1, 1.88], [10.8, 1.9]], s * .6 - .05, s * .6 + .05)))})`, cat2); K.part('peluncur', [0, 13.0, 1.75], { gerak: TEGAK });
+  ruangKaca(K, { badan: /^traktor(_loreng\d+)?$/, ruang: [prismaX([[-13.6, 1.0], [-13.6, 1.82], [-12.85, 2.38], [-11.75, 2.4], [-11.75, 1.0]], -1.12, 1.12)], kaca: /^kaca_depan$/, bingkai: HITAM, buang: /^kaca_bingkai$/ }); isiSopir(K, { jok: DUA.map(([s]) => [s * .62, -12.2, 1.28]), lantai: 1.0, setir: [.62, -12.7, 1.72], dasbor: [-13.05, 1.76, 2.1] });
 });
 /* BLUE STREAK: T 18,75 × Ø 3,05 m. Ciri: tabung baja polos GEMUK PENDEK, sepertiga bawah berusuk gelap seperti kaleng, dua nosel besar rapat, bahu kerucut ke hulu kecil; meja peluncur berkaki empat + menara kisi pendek. */
 aset('rudal-balistik-kaleng-baja-60', { ...RB, nama: 'Rudal balistik baja berusuk bawah', acuan: 'Blue Streak (landasan perkiraan)', tahun: 1960, ukuran: [7.4, 8.3, 21.4], halus: 28 }, K => {

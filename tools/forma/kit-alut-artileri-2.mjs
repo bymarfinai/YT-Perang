@@ -2,6 +2,7 @@
 // Pakai: node tools/forma/kit-alut-artileri-2.mjs [kunci…] → FORMA=… node tools/forma-build.mjs <kunci>
 // Kaki rantai, lambung, palka, dan perlengkapan luar memakai alat kit tank (kit-alut-tank-alat.mjs); laras & rem moncong memakai alat kit artileri.
 // Pose diam: jalan (laras rebah ke depan). `ukuran` = [lebar, panjang termasuk laras, tinggi] tipe acuan. Antena diikat ke depan supaya tinggi terukur tetap jujur.
+import { ruangKaca, isiSopir } from './kaca-ruang.mjs';
 import {
   pendaftar, kaki, lambung, spatbor, rok, kisi, bak, garis, baut, menaraLas, menaraCor, cincin, mantel, palkaTank, pintuTegak, kubah, periskopLuar, asap, stasiunSenjata, panorama, bidik, rakMenara, lampu, lampuBelakang,
   kaitTank, kabel, perkakas, drum, knalpot, tigaSisi, cermin, satukan, senapanMesin, gulungan,
@@ -816,6 +817,7 @@ T('panser-mortir-menara-17', { nama: 'Panser mortir berkubah 120 mm', kelompok: 
   const g = [[0, -.55], [.45, -.55], [.95, .05], [1.02, .4], [1.0, 1.75], [.75, 2.1], [0, 2.1]];
   menaraBesar(K, { ring: [.85, .9], z0: zd, zm: 2.45, z1: 2.95, g, atas: [.4, .65, .35], bawah: [.12, .15, .15, .05], mt: { kotak: kotak(.42, .3, .3, 0, -.38, 2.62, .03), a: .22, t: .2, d: .4, e: 4, tirus: .7, y: -.45 }, meriam: { y: .1, z: 2.62, naik: 85, turun: 3, kal: .12, depan: 2.75, rb: .1, rm: .078, tebal: .9, rem: 'bibir', remSkala: .7, selubung: [.105, .5, 1.6], poros: .34 }, fn(M) {
       panorama(K, 'panorama', .35, .7, 2.95, { r: .09, t: .16, tiang: .04, kotakan: true }); palkaTank(K, 'palkap', { x: -.28, y: 1.0, z: 2.95, a: .3, b: .28, di: 'cangkang', orang: 'penembak' }); asapDi(K, M, 1, .5, 2.52, { n: 3 }); K.ulang('garis_sisi', kotak(.02, .02, .3), DUA.flatMap(([s]) => [.7, 1.35].map(y => [s * .915, y, 2.62])), K.W.c); antena(K, 'antena', .35, 1.6, 2.93, 1.2); } });
+  ruangKaca(K, { badan: /^lambung$/, ruang: [prismaX([[-2.85, .78], [-2.85, 1.83], [-1.88, 2.22], [-1.0, 2.22], [-1.0, .78]], -1.0, -.1)], kaca: /^kaca_sopir$/, bingkai: K.W.b }); isiSopir(K, { siapa: false, jok: [[-.6, -1.5, 1.1]], lantai: .78, setir: [-.58, -1.92, 1.55, .17], dasbor: [-2.35, 1.6, .8, -.55] });
 });
 
 if (import.meta.url === `file://${process.argv[1]}`) tulis('kit-alut-artileri-2.mjs', ASET);

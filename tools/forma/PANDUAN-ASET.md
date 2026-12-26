@@ -112,6 +112,7 @@ bagian tidak lulus kelas ini, sebagus apa pun bentuknya.
   asetnya tetap bertekstur di program lain. Cara pasang ada di kepala berkasnya. Tekstur dihitung dengan rumus, tidak ada foto atau logo.
 - Pola dipilih dari nama bahan. Untuk pola khusus, generator menulis baris `# lukis: {…}` di `.forma`
   (`px`, `uk` = ukuran acuan, dan pola per bagian). Barang genggam 512–1024 px; senjata dan kendaraan 2048 px.
+- Benda dengan bagian yang bergerak atau muncul di atas permukaan (jarum di muka jam, ruas rute di peta, foto di lembar susun): tulis `"lepas": 1` (semua `r_`) atau `"lepas": "jarum"` (regex id) di baris `# lukis:`. Tanpa itu bayangan posisi awalnya ikut tercetak, jadi rutenya sudah kelihatan sebelum digambar. Ceknya: potret dengan `--pose` bagian itu dipindah.
 - **Kompilasi ulang menghapus tekstur.** Urutannya selalu: generator → `forma-build` → `tanam-tekstur`. Alatnya menolak GLB yang
   sudah bertekstur.
 - Engine memakai tekstur itu apa adanya; opsi `warna`, `cat`, `tex`, `skalaTex`, dan `halus` tidak berlaku. Bahan bernama `glass`,
