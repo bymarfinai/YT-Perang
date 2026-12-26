@@ -26,15 +26,15 @@ Contoh kode dicari dengan `grep` di `motion/episodes/042-old-666/scene.ed` (udar
 ## 3. Urutan kerja
 | # | Langkah | Perintah | Selesai kalau |
 |---|---|---|---|
-| 1 | **Rencana**: 14–19 adegan di 3–4 tempat saja, dunia yang sama dipakai ulang, tiap adegan meniru satu bidikan yang sudah terbukti | `motion/episodes/<EP>/rencana.md` (bentuknya di `KARTU-SKOR.md`), lalu `juri.py siap <EP> --rencana` | **GERBANG 1: nilai ≥ 9.** Belum lulus = tulis ulang, jangan membangun. Sesudah lulus, lengkapi jadi `papan-claude.md` (siapa sedang apa, angka di layar, bunyi + sumbernya) |
+| 1 | **Rencana**: 14–19 adegan di 3–4 tempat saja, dunia yang sama dipakai ulang, setengahnya memakai sudut kamera yang mengagetkan (enam pertanyaan di kartu, daftar terpakai di `motion/SUDUT.md`) | `motion/episodes/<EP>/rencana.md` (bentuknya di `KARTU-SKOR.md`), lalu `juri.py siap <EP> --rencana` | **GERBANG 1: nilai ≥ 9.** Belum lulus = tulis ulang, jangan membangun. Sesudah lulus, lengkapi jadi `papan-claude.md` (siapa sedang apa, angka di layar, bunyi + sumbernya) |
 | 2 | **Kerangka** jalan | `motion/tools/mulai.sh <EP>` | kapal, jam, gerak lambat, dan ledakan contoh kelihatan |
 | 3 | **Orang**: `motion/episodes/<EP>/tentara.json` (contoh 042), seragam yang belum ada diracik dari komponen `engine/orang-tripo.js`, `ragam-tripo.js`, `barang-tangan.js`; tokoh stok lama tidak diubah | dipanggang otomatis oleh `ep-rakit.py` | terlihat rapi dari dekat di dua sudut |
 | 4 | **Bentuk kasar SEMUA adegan dulu**: tempat, kamera, orang, waktu dari `kt()`; belum ada detail | `motion/tools/intip.sh <EP> "<satu detik per adegan>"` | satu lembar memperlihatkan ceritanya dari awal sampai akhir |
 | 5 | **GERBANG 2**: `node motion/tools/lembar-juri.cjs <EP>`, bandingkan sendiri dengan `patokan-*.jpg`. Tidak ada A = 0 atau B = 0; yang gagal dibetulkan bidikannya sekarang. Lalu **kirim lembar itu ke user** dan lanjut tanpa menunggu. Salah arah ketahuan di sini, bukan di akhir | SendUserFile | terkirim |
-| 6 | **Isi**: efek, orang tambahan, kerusakan yang menetap. Kerjakan 3–5 adegan sekaligus, lalu satu kali intip untuk semuanya | `intip.sh` | tiap adegan dilihat |
+| 6 | **Isi**: tangan menggenggam lewat `pegang()` di `raih.js`, efek, orang tambahan, kerusakan yang menetap. Kerjakan 3–5 adegan sekaligus, lalu satu kali intip untuk semuanya | `intip.sh` | tiap adegan dilihat |
 | 7 | **Adegan terlemah** diperbaiki satu putaran khusus, dilihat ukuran besar | `intip.sh <EP> "…" --besar` | setara patokan |
 | 8 | **Suara**: `motion/episodes/<EP>/sfx.py`, detiknya sama dengan konstanta adegan | `motion/tools/suara.sh <EP>` | median sekitar 14 dB, kata di bawah 0 dB paling banyak sekitar 1 dari 15, tidak pecah |
-| 9 | **Gerbang** | `python3 motion/tools/bangun-pub.py output/mf/<EP> <pub>/index.html`, lalu `gerbang.sh <EP> <pub>` dan `cek-gerak.cjs <EP> --lembar` | titik rusak 0; orang nembus, beku, dan melayang dibetulkan (`cek-tembus`, §4d no. 20); gerak lambat terasa; `cek-bidikan.cjs` + uji berdampingan; semua lembar gerak dilihat |
+| 9 | **Gerbang** | `python3 motion/tools/bangun-pub.py output/mf/<EP> <pub>/index.html`, lalu `gerbang.sh <EP> <pub>` dan `cek-gerak.cjs <EP> --lembar` | titik rusak 0; orang nembus, beku, dan melayang dibetulkan (`cek-tembus`, §4d no. 20); **`cek-tembus.cjs <EP> --tangan 48`: tiap tangan benar menggenggam, `NEMBUS` 0**; gerak lambat terasa; `cek-bidikan.cjs` + uji berdampingan; semua lembar gerak dilihat |
 | 9b | **GERBANG 3**: juri baru pada versi jadi | `lembar-juri.cjs`, `juri.py siap`, dua juri, `juri.py nilai --simpan` | **≥ 9.** Di bawah itu: perbaiki hanya adegan yang dicetak, paling banyak dua putaran, lalu lapor nilai apa adanya |
 | 10 | **Pratinjau** artefak privat; berkas data besar di samping `index.html`, di atas 64 MB kirim dua kali | `publish_files` | link sampai ke user |
 | 11 | **Simpan** | `motion/tools/simpan.sh <EP>`, perbarui `AGENTS.md` §6, commit, push | selesai, tunggu jawaban user |
@@ -78,3 +78,6 @@ Episode 047–059: tugas dan catatan khususnya ada di `motion/TUGAS-047-059.md`.
 
 ## 6. Merevisi episode di container baru
 `motion/tools/siapkan.sh <EP>`, lalu `python3 motion/tools/ep-urai.py <EP>` mengembalikan `ep.src`. Ubah, `intip.sh`, gerbang, `simpan.sh`. Hanya bagian yang diminta user yang berubah.
+
+## Kena limit pemakaian
+Commit + push tiap satu tahap selesai, supaya sesi yang berhenti di tengah tidak kehilangan kerja. Kalau disuruh lanjut: cek `git status`, simpan dulu, lalu teruskan dari titik terakhir. Sesi induk menjalankan **paling banyak 5 sesi episode bersamaan** (26 Des: 11 sesi sekaligus kena limit 5 jam semua).
