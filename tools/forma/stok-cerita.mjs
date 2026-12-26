@@ -1,7 +1,7 @@
-// Aset khusus cerita 042–048 (bukan stok alutsista): gabungan DATA dari kit per episode, bentuk datanya sama dengan stok-alutsista.mjs.
+// Aset khusus cerita 042–059 (bukan stok alutsista): gabungan DATA dari kit per episode, bentuk datanya sama dengan stok-alutsista.mjs.
 // Dipakai potret.mjs dan nanti adegan: poros, gerak, anak, titik, draf tiap aset ada di sini. Tidak menulis berkas apa pun saat diimpor.
 import fs from 'node:fs';
-export const KIT = { '042': 'kit-old666.mjs', '043': 'kit-johnston.mjs', '044': 'kit-holtzwihr.mjs', '045': 'kit-stnazaire.mjs', '046': 'kit-venturer.mjs', '047': 'kit-raseiniai.mjs', '048': 'kit-wake.mjs', peta: 'kit-peta-cerita.mjs' };
+export const KIT = { '042': 'kit-old666.mjs', '043': 'kit-johnston.mjs', '044': 'kit-holtzwihr.mjs', '045': 'kit-stnazaire.mjs', '046': 'kit-venturer.mjs', '047': 'kit-raseiniai.mjs', '048': 'kit-wake.mjs', '049': 'kit-u559.mjs', '050': 'kit-tang.mjs', '051': 'kit-amiens.mjs', '052': 'kit-thunderbolt.mjs', '053': 'kit-midway.mjs', '054': 'kit-sundowner.mjs', '055': 'kit-benteng.mjs', '056': 'kit-crijnssen.mjs', '057': 'kit-peenemunde.mjs', '058': 'kit-aru.mjs', '059': 'kit-cabanatuan.mjs', peta: 'kit-peta-cerita.mjs' };
 export const DATA = {}, ASAL = {};
 for (const [ep, k] of Object.entries(KIT)) {
   const u = new URL(k, import.meta.url);

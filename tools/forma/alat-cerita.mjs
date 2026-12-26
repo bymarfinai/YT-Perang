@@ -1,4 +1,4 @@
-// Alat bersama kit episode 042–048: penulis .forma dengan baris `# lukis:`, senapan mesin 12,7 mm, sabuk peluru, jam panel, lubang tembakan.
+// Alat bersama kit episode 042–059: penulis .forma dengan baris `# lukis:`, senapan mesin 12,7 mm, sabuk peluru, jam panel, lubang tembakan.
 // Tidak membuat aset sendiri. Koordinat Sculta: x kanan, DEPAN di −y, z atas, meter ukuran asli.
 import fs from 'node:fs';
 import { badan, cangkang, kotak, silinder, bubutY, bola, pipa, deret, lingkar, CAT, M, hex, HITAM, KROM, BESI, KULIT, KANVAS, f, P } from './alat-perang.mjs';
@@ -299,4 +299,30 @@ export const tanam = (K, nama, alat, L) => alat.forEach(([b, m, n], i) => {
   const s = [...new Set(L.map(q => q[4] ?? 1))];
   s.forEach((k, j) => { const P1 = L.filter(q => (q[4] ?? 1) === k); K.ulang(`${nama}_${n ?? i}${j || ''}`, k === 1 ? b : `(${b}) | scale(${k})`, P1.map(q => q.slice(0, 3)), m, P1.map(q => [0, 0, q[3] ?? 0])); });
 });
+/* ---------- turunan dari aset stok (stoknya tidak diubah) ---------- */
+/** salin baris .forma aset stok ke K; buang = regex nama bagian yang dilewati, ganti = (baris, nama) => baris baru. data = DATA kunci itu (poros, gerak, anak, titik) */
+export function dariStok(K, kunci, { buang = /^$/, ganti = b => b, data } = {}) {
+  fs.readFileSync(new URL(`../../assets/forma/src/${kunci}.forma`, import.meta.url), 'utf8').split('\n').forEach(b => { const m = b.match(/^([a-zA-Z_0-9]+) = /); if (!m || (m[1][0] !== '_' && buang.test(m[1]))) return; K.nama.set(m[1], 1); K.isi.push({ temp: ganti(b, m[1]) }); });
+  if (data) for (const q of ['poros', 'gerak', 'anak', 'titik']) K[q] = { ...K[q], ...structuredClone(data[q] || {}) };
+}
+/** n titik acak di permukaan aset stok yang sudah jadi (.glb) → [[titik Sculta, arah luar]…]; saring(p, nama, arah) → boleh? Sebaran menurut luas, tetap untuk benih yang sama */
+export function titikDiStok(kunci, n, { benih = 1, saring = () => true } = {}) {
+  const b = fs.readFileSync(new URL(`../../assets/forma/${kunci}.glb`, import.meta.url)), nj = b.readUInt32LE(12), j = JSON.parse(b.subarray(20, 20 + nj)), bin = b.subarray(28 + nj), T = [], R = acak(benih * 97); let tot = 0;
+  const baca = i => { const a = j.accessors[i], v = j.bufferViews[a.bufferView], C = { 5126: [Float32Array, 4], 5123: [Uint16Array, 2], 5125: [Uint32Array, 4] }[a.componentType], k = a.type === 'VEC3' ? 3 : 1, o = (v.byteOffset || 0) + (a.byteOffset || 0), st = v.byteStride || C[1] * k, out = []; for (let q = 0; q < a.count; q++) for (let w = 0; w < k; w++) { const at = o + q * st + w * C[1]; out.push(C[1] === 2 ? bin.readUInt16LE(at) : k === 3 ? bin.readFloatLE(at) : bin.readUInt32LE(at)); } return out; };
+  j.nodes.forEach(q => { if (q.mesh === undefined || q.translation || q.rotation || q.scale || q.matrix) return; j.meshes[q.mesh].primitives.forEach(p => { if (/glass/.test(j.materials[p.material]?.name || '')) return; const P = baca(p.attributes.POSITION), I = baca(p.indices); for (let i = 0; i < I.length; i += 3) { const v = [0, 1, 2].map(w => { const o = I[i + w] * 3; return [P[o], -P[o + 2], P[o + 1]]; }), e = v[1].map((c, w) => c - v[0][w]), g = v[2].map((c, w) => c - v[0][w]), c = [e[1] * g[2] - e[2] * g[1], e[2] * g[0] - e[0] * g[2], e[0] * g[1] - e[1] * g[0]], l = Math.hypot(...c); if (l < 1e-9) continue; T.push([tot += l, v, c.map(w => w / l), q.name]); } }); });
+  const out = []; for (let t = 0; t < n * 400 && out.length < n; t++) { const h = R() * tot; let a = 0, z = T.length - 1; while (a < z) { const m = (a + z) >> 1; T[m][0] < h ? (a = m + 1) : (z = m); } const [, v, d, nama] = T[a]; let u = R(), w = R(); if (u + w > 1) { u = 1 - u; w = 1 - w; } const p = [0, 1, 2].map(i => v[0][i] + u * (v[1][i] - v[0][i]) + w * (v[2][i] - v[0][i]) + d[i] * .002); if (saring(p, nama, d)) out.push([p, d]); }
+  return out;
+}
+
+/* ---------- perahu papan bersusun (sekoci, kapal pesiar) ---------- */
+/** kulit perahu berongga dari papan bertumpuk. L panjang, B lebar, z(u) lunas, tepi(u) bibir atas, n jumlah papan tiap sisi, lancip = pangkat keruncingan ujung, tr = lebar cermin buritan 0..1 (0 = runcing dua ujung).
+    → { papan(i, s) bentuk sheet, titik(u, k) → [x,y,z] sisi kanan, u 0 = haluan (−y), k 0 = lunas … 1 = bibir } */
+export function perahuPapan({ L, B, lunas, tepi, n = 9, lancip = 2.4, tr = 0, linggi = .05, t = .018, nu = 21, tumpuk = .012 }) {
+  const lebar = u => { const h = 1 - Math.abs(1 - 2 * Math.min(u, .5)) ** lancip, b = u > .5 ? tr + (1 - tr) * (1 - (2 * u - 1) ** lancip) : 1; return Math.max(.03, (B / 2) * h * b); };
+  const titik = (u, k, d = 0) => { const a = k * Math.PI / 2, z0 = lunas(u), z1 = tepi(u), q = tr && u > .5 ? .25 : Math.abs(2 * u - 1) ** 2, w = lebar(u); return [w * ((1 - q) * Math.sin(a) ** .82 + q * k) + d * Math.min(1, w / .2), (u - .5) * L * (1 - linggi * (1 - k) * (u < .5 || !tr ? 1 : .3)), z0 + (z1 - z0) * ((1 - q) * (1 - Math.cos(a)) ** 1.05 + q * k)]; };
+  const papan = (i, s) => { const k0 = i ? i / n : .03, k1 = (i + 1) / n + .012, L2 = [[k0, tumpuk], [(k0 + k1) / 2, tumpuk * .5], [k1, 0]]; return `sheet([${deret(0, 1, nu).map(u => { const b = L2.map(([k, d]) => { const [x, y, z] = titik(u, Math.min(1, k), d); return `(${f(s * x)},${f(y)},${f(z)})`; }); return `[${(s > 0 ? b : b.reverse()).join(',')}]`; }).join(',')}], t=${t})`; };
+  return { papan, titik, lebar };
+}
+/** bubutan di sumbu y dengan urutan titik [r, y] yang menaik, muka depan di −y */
+export const putarY = (T, x = 0, y = 0, z = 0, seg = 32) => bubutY(T, x, y, z, seg);
 export { badan, cangkang, kotak, silinder, bubutY, bola, pipa, deret, lingkar, CAT, M, hex, HITAM, KROM, BESI, KULIT, KANVAS, f, P, Pesawat };

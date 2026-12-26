@@ -1,0 +1,15 @@
+{
+  "no": 55,
+  "slug": "055-snuffy-smith",
+  "title": "Ninety Minutes of Fire",
+  "lang": "en",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Maynard_Harrison_Smith",
+    "https://historynet.com/the-checkered-life-of-snuffy-smith/"
+  ],
+  "status": "script",
+  "voice": "Kokoro am_michael (gratis), motion/tools/vo-gratis.py; jeda 2,2 dtk untuk gerak lambat",
+  "vo_pending": false,
+  "note": "Naskah: docs/NASKAH-049-052.md atau docs/NASKAH-053-059.md. Diminta diproduksi user 26 Des 2026.",
+  "fix": {}
+}

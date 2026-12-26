@@ -1,0 +1,15 @@
+{
+  "no": 56,
+  "slug": "056-kapal-pulau",
+  "title": "The Ship That Became an Island",
+  "lang": "en",
+  "sources": [
+    "https://en.wikipedia.org/wiki/HNLMS_Abraham_Crijnssen_(1936",
+    "https://seapower.navy.gov.au/hmas-abraham-crijnssen"
+  ],
+  "status": "script",
+  "voice": "Kokoro am_michael (gratis), motion/tools/vo-gratis.py; jeda 2,2 dtk untuk gerak lambat",
+  "vo_pending": false,
+  "note": "Naskah: docs/NASKAH-049-052.md atau docs/NASKAH-053-059.md. Diminta diproduksi user 26 Des 2026.",
+  "fix": {}
+}
