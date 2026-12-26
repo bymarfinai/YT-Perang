@@ -16,3 +16,10 @@ Papan: `motion/episodes/051-penjara-amiens/papan-claude.md`. Durasi 67,8 dtk, 22
 - Nama palet `dalam` sudah dipakai kit laut (gelap, di dalam air) dan menimpa palet episode. Ruang dalam di sini memakai nama `sel51`.
 - Disalin dari branch 044: `cemara-salju-papan.glb`, `pohon-gundul-salju-papan.glb`, pilihan `--cepat` di `cek-gerak.cjs`, dan `warnaTitik` di `panggang-tokoh.cjs`. Kedua pohon papan belum dinilai user.
 - Volume: `PLAFON=.88 motion/tools/suara.sh 051-penjara-amiens` (dengan batas biasa ada 1–2 sampel yang pecah).
+
+## Hasil gerbang versi terakhir
+- Titik rusak 0 dari 85 gambar. Halaman pratinjau lulus (32 program shader, tidak ada yang baru saat main).
+- Gerak: 10 temuan, semuanya pergantian tembok/gedung di atas. Lembar gerak ke-22 adegan dilihat (4 gambar/dtk; tujuh adegan yang berubah dipotret ulang).
+- Suara: narator di atas efek median 14,2 dB, 3 dari 188 kata di bawah 0 dB, tidak pecah.
+- Belum dicek: didengar telinga manusia, diputar di HP, MP4.
+- Pratinjau privat: https://claude.ai/artifact/4RCfi1UT1PhKNXSeQrzvrv
