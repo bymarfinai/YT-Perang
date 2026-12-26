@@ -19,13 +19,7 @@
    "tripo:walk",
    0,
    0,
-   "neutral"
-  ],
-  "pincang": [
-   "⚔pincang-siaga",
-   0,
-   0,
-   "tegang"
+   "stern"
   ],
   "panjat": [
    "tripo:climb",
@@ -69,18 +63,6 @@
    0,
    "tegang"
   ],
-  "kaget": [
-   "⚔tripo-kaget-merunduk",
-   0,
-   2.55,
-   "shock"
-  ],
-  "mundur": [
-   "⚔tripo-kaget-mundur",
-   0,
-   3.3,
-   "shock"
-  ],
   "siaga": [
    "⚔berdiri-siaga",
    0,
@@ -97,8 +79,9 @@
   "lambai": [
    "tripo:greet_01",
    0,
-   0,
-   "tegang"
+   2.6,
+   "tegang",
+   12
   ],
   "diam": [
    "tripo:idle",
@@ -106,6 +89,31 @@
    5,
    "neutral",
    8
+  ],
+  "lompat": [
+   "tripo:jump_down",
+   0,
+   3.7,
+   "stern"
+  ],
+  "sandang": [
+   "⚔tripo-jalan-sandang",
+   0,
+   0,
+   "stern"
+  ],
+  "lari": [
+   "⚔tripo-lari-sandang",
+   0,
+   0,
+   "tegang"
+  ],
+  "santai": [
+   "⚔tripo-menunggu-sandang",
+   0,
+   5,
+   "worried",
+   10
   ]
  },
  "orang": {
@@ -132,9 +140,11 @@
    },
    "klip": [
     "tegak",
-    "pincang",
-    "jalan",
-    "panjat"
+    "panjat",
+    "lompat",
+    "sandang",
+    "serbu",
+    "jalan"
    ],
    "warnaTitik": true
   },
@@ -157,11 +167,12 @@
     }
    },
    "klip": [
-    "sprint",
     "serbu",
     "siaga",
     "runduk",
-    "toleh"
+    "toleh",
+    "lari",
+    "santai"
    ],
    "warnaTitik": true
   },
@@ -177,11 +188,12 @@
     "ransel": true
    },
    "klip": [
-    "sprint",
     "serbu",
     "siaga",
     "runduk",
-    "bidik"
+    "bidik",
+    "lari",
+    "santai"
    ]
   },
   "u3": {
@@ -206,11 +218,12 @@
     "gaya": "cepak"
    },
    "klip": [
-    "sprint",
     "serbu",
     "runduk",
     "toleh",
-    "lambai"
+    "lambai",
+    "lari",
+    "santai"
    ],
    "warnaTitik": true
   },
@@ -226,10 +239,12 @@
     "topi": "helm"
    },
    "klip": [
-    "sprint",
     "serbu",
     "siaga",
-    "runduk"
+    "runduk",
+    "lari",
+    "santai",
+    "sandang"
    ]
   },
   "d1": {
@@ -252,9 +267,9 @@
    "klip": [
     "patroli",
     "serbu",
-    "kaget",
     "tembak",
-    "sprint"
+    "lari",
+    "santai"
    ],
    "warnaTitik": true
   },
@@ -281,8 +296,7 @@
     "patroli",
     "serbu",
     "bidik",
-    "mundur",
-    "sprint"
+    "lari"
    ],
    "warnaTitik": true
   },
@@ -301,8 +315,7 @@
     "patroli",
     "serbu",
     "bidik",
-    "kaget",
-    "sprint"
+    "lari"
    ]
   },
   "d4": {
@@ -328,8 +341,8 @@
     "patroli",
     "serbu",
     "lambai",
-    "mundur",
-    "sprint"
+    "lari",
+    "santai"
    ],
    "warnaTitik": true
   },

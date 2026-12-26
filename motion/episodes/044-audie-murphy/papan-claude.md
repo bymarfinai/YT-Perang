@@ -1,5 +1,5 @@
 # 044 — papan versi Claude (dibuat dari nol, 26 Des 2026)
-Yang habis: pita peluru di atas layar (penuh → ¾ → ½ → hampir habis → 0). Nolnya = selongsong terakhir jatuh ke salju, satu-satunya gerak lambat. Dunia: satu ladang salju, satu kendaraan terbakar (`TD`) di titik nol, lawan datang dari +z, hutan kita di −z. Hari berjalan: siang kelabu → sore → senja → siang cerah (lokasi syuting).
+Yang habis: pita peluru di atas layar (penuh → ¾ → ½ → hampir habis → 0). Nolnya = tembakan terakhir, satu-satunya gerak lambat. Dunia: satu ladang salju, satu kendaraan terbakar (`TD`) di titik nol, lawan datang dari +z, hutan kita di −z. Hari berjalan: siang kelabu → sore → senja → siang cerah (lokasi syuting).
 
 | # | Orang & aksi | Bidikan | Judul / angka | Bunyi yang kelihatan sumbernya |
 |---|---|---|---|---|
@@ -18,17 +18,20 @@ Yang habis: pita peluru di atas layar (penuh → ¾ → ½ → hampir habis → 
 | 13 kaki | dia tersentak, kembali memegang senapan | belakang | — | tok di pelat |
 | 14–16 jam1–3 | selongsong menumpuk, api membesar, langit makin gelap | samping, makin dekat tiap lompatan | 10 → 30 → ~60 MINUTES | satu dentum tiap lompatan |
 | 17 belum | siluet di balik api | samping rendah | pita hampir habis | detik |
-| 18 habis | ujung pita lewat, selongsong terakhir jatuh | ikut selongsong sampai ke salju | pita 0 | **gerak lambat**: jantung, klik kosong, selongsong |
-| 19 turun | turun lewat bagian belakang kendaraan | belakang | — | sepatu di baja |
-| 20 jalan | berjalan pincang ke tepi hutan | belakang | — | langkah |
+| 18 habis | tembakan terakhir: puluhan selongsong melayang, percikan di baja, api, mantel berkibar; senapan kosong; ledakan dekat | samping belakang, mundur sampai seluruh badannya kelihatan | pita 0 | **gerak lambat 17%**: tembakan satu-satu, jantung, klik kosong; lalu **dentuman** bersama waktu normal |
+| 19 turun | berdiri di bibir belakang geladak, lompat, mendarat di salju | dari geladak, di belakang punggungnya | — | menolak dari baja, mendarat |
+| 20 jalan | jalan biasa yang lelah, kepala menunduk | belakang | — | langkah |
 | 21 serbu | delapan orang maju bersama dia | belakang barisan | — | langkah, sorakan |
-| 22 mundur | lawan berbalik, tank ikut mundur | dari belakang mereka | — | artileri, langkah lari |
-| 23 sepi | anak buahnya memandangi kendaraan yang terbakar | belakang bahu | — | api pelan, angin |
+| 22 mundur | lawan masih maju, lalu tiap orang membelok 180° dan lari menjauh; kerumunan di belakang ikut | setinggi dada, dari sisi kita | — | dua ledakan artileri, langkah lari |
+| 23 sepi | Murphy dan satu anak buahnya berhenti berdampingan, yang satu menoleh bertanya | belakang bahu keduanya | — | api pelan, angin |
 | 24 film | gambar yang sama dengan hook, lalu klaper masuk | sama dengan hook | — | klaper, kamera berputar |
 | 25 tutup | kru film, pemain dua pihak mengobrol, sosok yang sama naik ke dek | mundur pelan | Audie Murphy · AS AUDIE MURPHY | kamera, kru; diam di akhir |
 
-Gerak lambat: satu kali, dari 48,3 dtk sampai "So he climbs down" (jeda narator). Jam dunia 0,42 (`SL`/`JW`), kamera di waktu asli.
+Gerak lambat: satu kali, 47,92–50,30 dtk (17%, sekitar 2,1 dtk benar-benar lambat), didahului tembakan cepat. Jam dunia `SL`/`JW`, kamera di waktu asli; `sfx.py` memakai rumus jam yang sama.
 Murphy sendirian (sengaja): 1, 4, 8, 9, 10, 13–20. Itu inti ceritanya; lawan atau tepi hutan tetap kelihatan di belakangnya kalau bidikannya memungkinkan.
 Murphy tidak pernah kelihatan mukanya (jaring mukanya dimatikan). Luka dan korban tidak diperlihatkan. Kendaraannya tidak meledak.
 Kamera tidak boleh ke depan Murphy: kepalanya polos tanpa wajah dan langsung kelihatan (adegan 10 sempat begitu, sudut kameranya dipindah).
-Alat hitung orang menandai 11 dan 18 kosong: 11 berisi prajurit kecil dilihat dari atas, 18 memang dekat ke selongsong.
+Alat hitung orang menandai 11 dan 18 kosong: 11 berisi prajurit kecil dilihat dari atas, 18 memang dekat ke Murphy sendirian.
+Pijakan Murphy: palka mesin kendaraannya terbuka, jadi ada tiga papan kayu khusus episode (`PIJAK`) di atasnya; tanpa papan ia berdiri di udara. Asetnya tidak diubah.
+
+Revisi 26 Des (atas masukan user): gerak lambat dibuat ulang, jejak lompat di luar badan kendaraan, jalan tidak bungkuk, lawan benar-benar berbalik, adegan "kenapa" berisi dua orang, kru film bekerja, telapak menapak. `cek-tembus`: 23 temuan → 5 ringan.
