@@ -21,7 +21,7 @@ const jalurW = (i, q) => { const a = q - wl('kejar'), d = [0, -3, 2.5, 6][i] * M
 /* laras yang masih berasap sesudah menang */
 function larasBerasap(w) { const [p] = ujung(0); asapTerus(w, 60, 930, (tb, i) => [p.x, p.y + .05, p.z + .05, 1], {umur: 2.4, naik: .75, sebar: .12, w0: .10, w1: .75, alfa: .42, putih: .45, angin: [.5, .1]}); }
 /* pantai kosong, armada mengecil sampai hilang di cakrawala */
-function pergi(t, w, u) { larasBerasap(w); for (let j = 0; j < 4; j++) { const g = ARM[j], z = 620 * Math.pow(6, u / 3.0) + j * 130, x = (-120 + j * 78) * Math.pow(z / 700, .55); apung(g, x, z, .02 * (j - 1.5), w, {k: j < 3 ? j + 1 : 0}); asapTerus(w, 44, 300 + j * 70, tb => { const q = 620 * Math.pow(6, Math.max(0, tb - wl('pergi')) / 3.0) + j * 130; return [(-120 + j * 78) * Math.pow(q / 700, .55), 24, q, .8]; }, {umur: 2.6, naik: 5, sebar: 3, w0: 7, w1: 44, alfa: .42, putih: .05, angin: [8, 0]}); } }
+function pergi(t, w, u) { larasBerasap(w); for (let j = 0; j < 4; j++) { const g = ARM[j], z = 620 * Math.pow(6, u / 3.9) + j * 130, x = (-120 + j * 78) * Math.pow(z / 700, .55); apung(g, x, z, .02 * (j - 1.5), w, {k: j < 3 ? j + 1 : 0}); asapTerus(w, 44, 300 + j * 70, tb => { const q = 620 * Math.pow(6, Math.max(0, tb - wl('pergi')) / 3.9) + j * 130; return [(-120 + j * 78) * Math.pow(q / 700, .55), 24, q, .8]; }, {umur: 2.6, naik: 5, sebar: 3, w0: 7, w1: 44, alfa: .42, putih: .05, angin: [8, 0]}); } }
 const jalurL = (s, R = 110) => s < PI / 2 * R ? [-110 + R * Math.sin(s / R), 1290 + R * Math.cos(s / R), PI / 2 + s / R] : [0, 1290 - (s - PI / 2 * R), PI];
 function armada(t, w, nama, u) { const jauh = {hook: 1250, tahan: 1180, enam: 1150, telat: 520, terima: 1300, dua: 960, tembak: 960}[nama];
   if (nama === 'belok') { const R = 110, f = jalurL; [40, -95, -215].forEach((s0, j) => { const s = s0 + 57 * u + 3 * u * u, [x, z, y] = s < 0 ? [-110 + s, 1400, PI / 2] : f(s), g = ARM[j]; apung(g, x, z, y, w, {k: j + 1, guling: -.09 * Math.sin(clamp(s / (PI / 2 * R)) * PI)}); asapKapal(w, g, 22, {benih: 300 + j * 60}); kilatKapal(w, g, wl('belok') + 1.0 + j * .7, 6); }); return; }
@@ -105,14 +105,14 @@ function hud(t) { const n = AN(t); $('#vSub').style.opacity = KATA.reduce((m, k)
   else if (t < tl('peta') - .02) { h = hitung(t, JRK).toFixed(1) + '<small>MILES</small>'; a = Math.min(t / .15, 1); }
   else if (t >= tl('belok') && t < kt('=comes')) { h = hitung(t, JRK2).toFixed(1) + '<small>MILES</small>'; const d = t - kt('=two', 0); s = 1 + .30 * (d > 0 ? Math.exp(-d * 7) : 0); }
   else if (t >= kt('=comes') && t < tl('tembak') + .34) { h = 'FIRE'; const d = t - kt('=comes'); s = 1 + .5 * Math.exp(-d * 9); a = Math.min(1, (tl('tembak') + .34 - t) / .15); }
-  else if (n === 'pergi') { const m = 3.4 * Math.pow(9, clamp((u - .1) / 2.9)); h = (m < 10 ? m.toFixed(1) : Math.round(m)) + '<small>MILES</small>'; a = Math.min(1, u / .15); }
+  else if (n === 'pergi') { const m = 3.4 * Math.pow(9, clamp((u - .1) / 3.8)); h = (m < 10 ? m.toFixed(1) : Math.round(m)) + '<small>MILES</small>'; a = Math.min(1, u / .15); }
   else if (n === 'induk') { const d = t - kt('twelve'); h = '12<small>DAYS LATER</small>'; a = clamp(d / .12); s = 1 + .35 * Math.exp(-Math.max(0, d) * 8); }
   HUD.tampil(h, a, s); }
 { const a = tl('peta'), b = AKn('peta') - .04, P = q => () => [q[0], .05, q[1]]; LABEL.push({L: LBL({dx: -40, dy: 95, teks: 'Pearl Harbor'}), a: a + .15, b: a + 1.7, di: P(PH)}, {L: LBL({dx: 70, dy: -110, teks: 'Wake'}), a: a + 2.0, b: b - .4, di: P(PW)});
-  LABEL.push({L: LBL({dx: 0, dy: -40, teks: 'WAKE ↑'}), a: tl('putar') + .1, b: AKn('putar') - .1, di: () => [130, 0, 700]}); }
+  if (ADEGAN.some(a => a[1] === 'putar')) LABEL.push({L: LBL({dx: 0, dy: -40, teks: 'WAKE ↑'}), a: tl('putar') + .1, b: AKn('putar') - .1, di: () => [130, 0, 700]}); }
 const u01 = (t, a, b) => (t - a) / (b - a);
 JUDUL.push({id: '#tWake', a: tl('atol') + .25, b: AKn('atol') - .12, y: 500, sel: 1, o: {st: .04, b: 14, d: .6}});
-seriSiap({hook: 'Dihujani dari laut', tahan: 'Jangan tembak', enam: 'Enam meriam', empat: 'Empat pesawat', dini: 'Kalau tembak terlalu dini', telat: 'Kalau terlalu lama', peta: 'Dari Pearl Harbor ke Wake', atol: 'Pulau Wake', bom: 'Dibom berhari-hari', terima: 'Kru bertahan', belok: 'Kapal berbelok mendekat', dua: 'Dua mil, lalu perintah', tembak: 'Gerak lambat', hayate: 'Hayate', tenggelam: 'Hilang', kejar: 'Armada kabur, dikejar', kisaragi: 'Kisaragi', pergi: 'Pantai kosong', induk: '12 hari kemudian', jatuh: 'Pulau jatuh', tawanan: 'Tawanan', putar: 'Penolong dipanggil pulang', tutup: 'Akankah kau berbalik?'});
+seriSiap({hook: 'Dihujani dari laut', tahan: 'Jangan tembak', enam: 'Enam meriam', empat: 'Empat pesawat', dini: 'Kalau tembak terlalu dini', telat: 'Kalau terlalu lama', peta: 'Dari Pearl Harbor ke Wake', atol: 'Pulau Wake', bom: 'Dibom berhari-hari', terima: 'Kru bertahan', belok: 'Kapal berbelok mendekat', dua: 'Dua mil, lalu perintah', tembak: 'Gerak lambat', hayate: 'Hayate', tenggelam: 'Hilang', kejar: 'Armada kabur, dikejar', kisaragi: 'Kisaragi', pergi: 'Pantai kosong'});
 .
 371,496c
 const R = rng(1943);
@@ -292,12 +292,7 @@ const BIDIKAN = [
   q0('tenggelam', [[0, [70, 1.9, 1136], [30, 9, 1151], 58], [2.3, [66, 1.6, 1137], [30, 7, 1151], 56]]),
   q0('kejar', [[0, [10, 40, 700], [-85, 8, 1060], 42], [3.9, [-10, 34, 900], [-40, 12, 1300], 40]]),
   q0('kisaragi', [[0, [150, 26, 880], [4, 16, 1000], 44], [3.6, [138, 30, 880], [-14, 14, 1000], 44]]),
-  q0('pergi', [[0, [.42, 5.0, 1.2], [-.1, 3.2, 40], 46], [4, [.38, 5.05, 1.9], [-.1, 2.6, 60], 40]]),
-  q0('induk', [[0, [-.2, 17.0, 108], [-26, 21, -40], 56], [5, [-.2, 16.8, 104], [-26, 25, -40], 60]]),
-  q0('jatuh', [[0, [-1.45, 4.0, 7.7], [-.95, 4.75, 0], 50], [2.6, [-1.5, 4.05, 7.3], [-.95, 4.0, 0], 48]]),
-  q0('tawanan', [[0, [-1.15, 3.28, 1.05], [.10, 3.86, -5], 54], [3.1, [-1.12, 3.24, .95], [.05, 3.86, -5], 52]]),
-  q0('putar', [[0, [40, 560, -640], [50, 0, 190], 46], [2.8, [150, 600, -600], [120, 0, 200], 46]]),
-  q0('tutup', [[0, [-120, 210, -330], [170, 0, 150], 46], [5.6, [-52, 455, -330], [182, 0, 170], 46]])];
+  q0('pergi', [[0, [.42, 5.0, 1.2], [-.1, 3.2, 40], 46], [4, [.38, 5.05, 1.9], [-.1, 2.6, 60], 40]])];
 const _bd = bidikanDari(BIDIKAN);
 /* bom yang jatuh di pantai/landasan/laut: [detik jam dunia, x, z, besar]; dipakai gambar, guncangan, dan sfx.py */
 const JTH = {hook: [[.30, 4.6, 16, 2.6], [.95, .6, 12, 2.2], [1.62, 5.5, -13, 2.8], [2.25, .5, -12, 2.5]], tahan: [[3.35, -7.5, -25, 3.0], [4.75, 5.5, -18, 3.0], [6.15, -3.2, -12.5, 3.0]], enam: [], bom: [[23.62, 1.5, 17, 3.2], [24.2, 9.6, 12, 2.6], [24.86, 3.6, 7.5, 2.4], [25.4, 8.6, 5.5, 2.2]], terima: [[25.98, 5.2, 13, 2.6], [26.75, 2.2, 8.6, 3.0]], dua: [[31.9, 7, 20, 2.2], [33.2, -9, 24, 2.4]], jatuh: [[JW(kt('=this', 1)), -9, 9, 2.6], [JW(kt('=this', 1) + .35), -4.6, -2.2, 3.4]]};
@@ -509,8 +504,8 @@ document.querySelectorAll('.selubung').forEach(e => e.style.background = 'radial
 const tTbk = 35.50, tSal = 37.85;   /* meriam kita menembak (kecepatan normal, lalu waktunya melambat) · salvo penuh = waktu normal lagi */
 const ADEGAN = [[0, 'hook'], [kt('=and') - .15, 'tahan'], [kt('youve') - .1, 'enam'], [kt('=four') - .15, 'empat'], [kt('=fire') - .12, 'dini'], [kt('=wait') - .12, 'telat'], [kt('its') - .2, 'peta'], [kt('=this') - .2, 'atol'], [kt('theyve') - .2, 'bom'], [kt('=so') - .15, 'terima'],
   [kt('ships') - .2, 'belok'], [kt('=now') - .15, 'dua'], [35.30, 'tembak'], [tSal, 'hayate'], [kt('gone') - .3, 'tenggelam'], [kt('fleet', 1) - .2, 'kejar'], [kt('=one', 1) - .2, 'kisaragi'],
-  [kt('whole') - .25, 'pergi'], [kt('twelve') - .15, 'induk'], [kt('=this', 1) - .15, 'jatuh'], [kt('falls') + .25, 'tawanan'], [kt('rescue') - .15, 'putar'], [kt('would') - .2, 'tutup']];
-const TOTAL = 65.8;
+  [kt('whole') - .25, 'pergi']];
+const TOTAL = 56.9;
 const PAL = {zenit: '#2C6CA6', tengah: '#8DBAD6', cakrawala: '#DCE8EA', matahari: '#FFF0D2', kabut: '#A9C3CF', kabutMatahari: '#EADFC8', teks: '#F6F3EA', aksen: '#FFB02E', label: '#FFF4DA'};
 const FONT = {judul: 'Gloock', sub: 'Schibsted Grotesk'};
 const SL = {a: 35.50, b: tSal, v: .17};

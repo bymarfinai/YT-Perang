@@ -2,7 +2,7 @@
 # Pakai (root repo): <venv numpy+scipy>/python motion/episodes/048-pulau-wake/sfx.py <keluar.wav>
 import sys, os; R = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../..')); sys.path.insert(0, R + '/motion/kit')
 from suara import *
-K = R + '/output/mf/048-pulau-wake/kata.js'; kt = kata(K); TOTAL = 65.8; C = Campur(TOTAL)
+K = R + '/output/mf/048-pulau-wake/kata.js'; kt = kata(K); TOTAL = 56.9; C = Campur(TOTAL)
 def alas(a, z, v=.5, b=1, n=1.0): v *= .7; C(a - .08, laut(z - a + .16, b, n), v); C(a - .08, angin(z - a + .16, b + 1, .2), v * .55)
 def bom(t, v, p, b, s=1.3): v *= .64; C(t - .62, siul(.60, b), .20 * v, p); C(t, ledak(b + 1, s), v, p, .18, 'peluru jatuh'); C(t, gedebuk(b + 2, 46, .28), v * .6, p); C(t + .25, gemericik(1.3, b + 3, 30), .22 * v, p)
 def lewat_(t, p, v, b, lama=1.6, cepat=150, f=104): C(t - lama / 2, lintas(b, lama, 8, cepat, f), v, p, .1, 'pesawat lewat')
@@ -58,16 +58,6 @@ C(48.50, siul(.62, 315), .55, .1, .1, 'bom jatuh'); lewat_(48.85, .4, .6, 316, 1
 C(49.12, ledak(320, 1.4), 1.30, -.1, .2, 'bom kena'); C(49.12, sobek(.4, 321), .34); C(49.2, plume(322, .9), .6, -.2); C(49.5, api(1.4, 323), .55, 0); C(50.1, erang(.8, 324, 84), .28)
 C.redam(50.70, .14, .5); C(50.85, ledak(325, 2.0), 1.75, 0, .25, 'KISARAGI MELEDAK'); C(50.85, gedebuk(326, 36, .5), 1.2); C(51.0, ledak(327, 1.5), .9, -.3, .2); C(51.0, plume(328, 1.4), .8, .1); C(51.3, api(1.0, 329), .5); C(51.3, erang(1.1, 330, 56, 1.4), .5, .1, .2)
 # 18 laut kosong: tenang sebentar
-a0 = kt('whole') - .25; b0 = kt('twelve') - .15; d = b0 - a0; alas(a0, b0, .75, 340); C(a0, langkah(8, .19, 339), .34, .1, .05, 'lari di pasir'); C(a0 + .5, sorak(d - .5, 341, 30), .62, 0, .1, 'sorakan'); C(a0, saring(mesin(2.4, 342), None, 260) * np.linspace(1, 0, N(2.4)), .5, 0, .2, 'kapal menjauh'); C(a0 + 1.6, camar(343), .12, .4, .3)
-# 19 dua belas hari kemudian: pesawat lepas dari geladak satu per satu
-a0 = b0; b0 = kt('this', 1) - .15; d = b0 - a0; alas(a0, b0, .6, 380, 1.4); C(a0, gedebuk(350, 42, .5), 1.0, 0, .2); C(a0, mesin(d, 381), .45); C(a0, belah(d, 382), .34, .2); C(a0, saring(radial(d, 383, 74, kasar=.8), None, 1300), .55)
-for i in range(4): lewat_(a0 + .25 + .45 * i, (.4, -.4)[i % 2], .62, 351 + i, 1.4, 120)
-# 20 pulau jatuh, tawanan
-a0 = b0; C(a0, api(1.7, 390), .60, .3, .1, 'api'); bom(a0 + .15, .8, -.5, 394); bom(a0 + .50, 1.5, 0, 399, 1.8); C(a0 + .52, sobek(.4, 396), .4); C(a0 + .92, denting(392, (180, 430, 910), .30), .75, -.1, .2, 'laras jatuh'); C(a0 + .92, gedebuk(393, 55, .3), 1.0); C(a0 + 1.18, denting(397, (210, 480, 990), .20), .35)
-a0 = kt('falls') + .25; b0 = kt('rescue') - .15; alas(a0, b0, .5, 400); C(a0, angin(b0 - a0, 391, .5), .5); C(a0 + .05, langkah(6, .23, 401), .46, .1, .08, 'langkah tawanan'); C(a0 + .15, langkah(4, .29, 402), .28, -.3)
-# 21 kapal penolong, dipanggil pulang
-a0 = b0; b0 = kt('would') - .2; d = b0 - a0; alas(a0, b0, .6, 410, 1.3); C(a0, mesin(d, 411), .45); C(a0, angin(d, 412, .5), .45); C(a0, belah(d, 413), .40); C(a0 + .9, erang(d - .9, 423, 62), .34, .1, .2, 'lambung berbelok')
-alas(b0, TOTAL, .75, 420, 1.2); C(b0, saring(mesin(TOTAL - b0, 422), None, 260) * np.linspace(.8, .25, N(TOTAL - b0)), .7, 0, .1, 'mesin menjauh'); C(b0 + .5, langkah(3, .24, 424), .22)
-C(kt('around') + .15, tutup(sum(nada(f, 1.3) / k for k, f in ((1, 98), (2, 147), (3, 196))) , .12, .7), .34, -.1, .3, 'peluit kapal jauh')
+a0 = kt('whole') - .25; b0 = TOTAL; d = b0 - a0; alas(a0, b0, .75, 340); C(a0, langkah(8, .19, 339), .34, .1, .05, 'lari di pasir'); C(a0 + .5, sorak(d - .5, 341, 30), .62, 0, .1, 'sorakan'); C(a0, saring(mesin(2.4, 342), None, 260) * np.linspace(1, 0, N(2.4)), .5, 0, .2, 'kapal menjauh'); C(a0 + 1.6, camar(343), .12, .4, .3)
 C.minggir(K, 13)
 C.simpan(sys.argv[1])

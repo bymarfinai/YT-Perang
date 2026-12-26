@@ -14,7 +14,7 @@ Gaya PULSE, sudut pandang "you", dibuka di tengah kejadian. Detik = perkiraan (2
 | 045 | St Nazaire | 197 | 72 | 12 menit ke gerbang, lalu waktu bom |
 | 046 | Venturer vs U-864 | 193 | 71 | baterai, tiga jam |
 | 047 | Tank KV di Raseiniai | 198 | 73 | percobaan lawan: 1, 2, 3, 4 |
-| 048 | Pulau Wake | 172 | 66 | jarak kapal, perintah belum menembak |
+| 048 | Pulau Wake | 148 | 57 | jarak kapal, perintah belum menembak |
 
 ## 042 · Old 666
 *Bougainville, 16 Juni 1943 · pesawat · `episodes/042-old-666/` · 200 kata, sekitar 73 detik*
@@ -188,7 +188,7 @@ Sumber: https://en.wikipedia.org/wiki/Sinking_of_U-864 · https://uboat.net/boat
 Sumber: https://en.wikipedia.org/wiki/Battle_of_Raseiniai · https://www.tankarchives.com/2013/03/battle-of-raseiniai.html
 
 ## 048 · Pulau Wake
-*Pasifik, 11 Desember 1941 · artileri pantai · `episodes/048-pulau-wake/` · 172 kata, sekitar 66 detik (penutup dipadatkan atas permintaan user, 26 Des)*
+*Pasifik, 11 Desember 1941 · artileri pantai · `episodes/048-pulau-wake/` · 148 kata, sekitar 57 detik (atas permintaan user, 26 Des: berhenti saat armada pergi, sengaja menggantung)*
 
 **Jamnya:** jarak kapal lawan, dan perintah untuk belum menembak.
 
@@ -200,10 +200,9 @@ Sumber: https://en.wikipedia.org/wiki/Battle_of_Raseiniai · https://www.tankarc
 | 4 | L · 26–34 | So everybody sits there and takes it. The ships turn. They come closer. And closer. Now they're a little over two miles out. | 2.3 MILES | Kapal berbelok sejajar pantai, makin besar sampai memenuhi teropong | detak makin rapat, lalu berhenti |
 | 5 | L · 34–43 | And then the order comes. A destroyer called the Hayate takes a couple of hits, it blows up, and it's gone in two minutes. | FIRE | Meriam pantai menyala; kapal meledak, lalu laut menutup | salvo, ledakan magasin |
 | 6 | L · 43–51 | The fleet turns to run, and those four planes go after it. One bomb hits a second destroyer, and that one's gone too. | jarak naik lagi | Pesawat menukik ke kapal yang menjauh; ledakan di buritan | mesin menukik, bom, ledakan |
-| 7 | S · 52–60 | The whole invasion leaves without landing a man. Twelve days later they're back, and this time, the island falls. | 12 DAYS | Laut kosong; bayangan banyak pesawat melintas di atas pulau; meriam diam | sunyi, dengung banyak mesin, hening |
-| 8 | E · 60–66 | Rescue ships were called back that same day. Would you have turned around? | — | Jejak kapal di laut berbelok balik; kamera naik pelan dan berhenti | ombak, memudar |
+| 7 | E · 52–57 | The whole invasion leaves without landing a man. | jarak naik terus | Laut kosong dari laras yang masih berasap; pasukan bersorak | sorakan, mesin menjauh |
 
-**Ending:** pertanyaannya, mereka menembak tepat waktu tidak, dan pulaunya selamat tidak? Jawabannya: "The whole invasion leaves", lalu "the island falls"; tawanannya diperlihatkan lewat gambar, tanpa kata.
+**Ending:** atas permintaan user, berhenti di "The whole invasion leaves without landing a man." Pulau yang jatuh 12 hari kemudian, tawanan, dan pasukan penolong tidak diceritakan.
 
 **Catatan fakta:**
 - Perintah menahan tembakan sampai lawan dekat: artikel Wake Island. Hayate tenggelam dari sekitar 4.000 yard (2,3 mil), minimal dua tembakan, dalam dua menit.

@@ -2,11 +2,11 @@
 
 - Benda pengikat: meriam yang sama dari ujung larasnya: ditahan (2), menembak (12–13), jatuh (20), lalu roda bidiknya kosong (21). Angka mil turun sampai FIRE, naik lagi waktu armada pergi.
 - Gambar pertama ↔ terakhir: punggung awak meriam yang menatap armada datang ↔ punggung pelaut di kapal penolong yang menjauh; di gambar terakhir satu orang berbalik menatap penonton.
-- Palet dan titik balik: biru toska cerah sampai kemenangan (18); jadi kelabu di 19, tepat di "twelve days later"; senja di 22–23.
+- Palet dan titik balik: biru toska cerah sampai akhir (18); video berhenti di situ atas permintaan user (26 Des).
 - Angka yang habis: mil, 3,4 sampai 2,3; meriam dihitung sampai 6, pesawat sampai 4.
 - Puncak: 13–14, tembakan pertama dan Hayate; dibalas senyap di 18.
 
-Dari 32 potongan jadi 23. Sudut diganti di 1–9, 11–16, 18–21 (26 Des).
+Dari 32 potongan jadi 18. Sudut diganti di 1–9, 11–16, 18 (26 Des).
 
 | # | Kalimat | Jenis gambar | Yang dilihat (satu hal) | Awal → akhir (kata kerja) | Dtk | Kamera ada di mana | Tangan memegang apa |
 |---|---|---|---|---|---|---|---|
@@ -27,9 +27,4 @@ Dari 32 potongan jadi 23. Sudut diganti di 1–9, 11–16, 18–21 (26 Des).
 | 15 | and it's gone in two minutes. | senyap | dua potong badan kapal | tegak lalu tenggelam | 1,8 | serendah air, di samping haluan yang terangkat | - |
 | 16 | The fleet turns to run, and those four planes go after it. | ikut benda yang bergerak | empat pesawat dari belakangnya | armada berbalik, pesawat masuk dari atas kepala dan mengejar | 3,8 | menempel di bawah sayap pesawat pertama | - |
 | 17 | One bomb hits a second destroyer, and that one's gone too. | ikut benda yang bergerak | pesawat dan bomnya | menukik, bom lepas, kena, meledak | 4,3 | di ekor pesawat yang menukik, lalu di haluan korban | - |
-| 18 | The whole invasion leaves without landing a man. | banyak orang | awak lari ke pantai yang kosong | keluar dari pos, bersorak; kapal mengecil sampai hilang | 3,3 | menempel di laras yang masih berasap | - |
-| 19 | Twelve days later they're back, | besar melawan kecil | geladak kapal induk | geladak ditinggalkan, dua kapal induk mengecil, pesawat lain menyusul | 1,9 | di bawah ekor pesawat yang lepas landas, menoleh ke belakang | - |
-| 20 | and this time, the island falls. | benda tunggal | meriam yang tadi menembak | dihantam bom, larasnya terkulai, terbakar | 1,5 | tepat di depan mulut laras yang jatuh | - |
-| 21 | (tanpa kata) | banyak orang | tawanan lewat di belakang kursi penembak yang kosong | tiga tawanan bertangan di kepala dikawal satu tentara lawan, lalu tinggal kursi kosong dan roda yang berhenti berputar | 1,5 | di lantai pos, di bawah roda bidik dan kursi kosong | tawanan: kedua tangan di kepala; pengawal: senapan |
-| 22 | Rescue ships were called back that same day. | peta yang bergerak | jejak putih kapal penolong | lurus ke arah Wake, lalu memutar balik | 2,7 | tegak dari atas | - |
-| 23 | Would you have turned around? | muka, pertanyaan ke penonton | pelaut di buritan | semua membelakangi, lalu satu orang berbalik menatap kita | 2,6 | di tengah barisan pelaut | - |
+| 18 | The whole invasion leaves without landing a man. | banyak orang | awak lari ke pantai yang kosong | keluar dari pos, bersorak; kapal mengecil sampai hilang | 5,1 | menempel di laras yang masih berasap | - |
