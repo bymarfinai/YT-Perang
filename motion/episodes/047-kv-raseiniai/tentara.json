@@ -409,6 +409,40 @@
    "ubah": {
     "kulit": "#e2b08a"
    }
+  },
+  "h1": {
+   "resep": "jerman44-3",
+   "ubah": {
+    "pola": null,
+    "ransel": false,
+    "baju": "#6f7a70",
+    "celana": "#666c6c",
+    "topi": null,
+    "warnaTopi": "#596058",
+    "rambut": "#4a3222",
+    "kulit": "#edc2a0",
+    "gaya": "cepak"
+   },
+   "klip": [
+    "diam"
+   ]
+  },
+  "h2": {
+   "resep": "jerman44-7",
+   "ubah": {
+    "pola": null,
+    "ransel": false,
+    "baju": "#6f7a70",
+    "celana": "#666c6c",
+    "topi": null,
+    "warnaTopi": "#596058",
+    "rambut": "#8a6238",
+    "kulit": "#eabd9a",
+    "gaya": "cepak"
+   },
+   "klip": [
+    "diam"
+   ]
   }
  }
 }

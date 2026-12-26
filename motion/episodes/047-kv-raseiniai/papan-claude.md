@@ -60,3 +60,23 @@ Adegan tanpa orang sengaja: hujan, kena, menara, ringan, tembus (tank jadi pusat
 
 Hasil cek (sebelum → sesudah): orang dekat 9% → 28%, muka 6% → 32%, gerak kamera 0,09 → 0,17 (042: 0,48), bidikan 25 → 38; temuan tokoh 25 → 16 (nembus 7 → 1); titik rusak 0. Temuan gerak 65, semuanya di pergantian bidikan, aset utuh diganti yang rusak, atau orang mendarat. Suara: median narator 13,1 dB di atas efek, 5 dari 192 kata di bawah 0 dB, pecah 0.
 Masih kurang: kaki lari kadang meluncur sedikit, penembak di kursi sebelah sopir hampir diam di 12,4, dan kamera masih lebih tenang daripada 042.
+
+## Putaran 3 (26 Des 2026): titik terakhir dari sesi induk
+
+Naskah, suara, waktu kata, tampilan aset, dan efek layar tidak berubah.
+
+| Adegan | Jadikan |
+|---|---|
+| dalam, getar | muka sopir cemas lalu kaget tiap hantaman (tidak menyeringai), bahu naik, debu jatuh, cahaya lampu bergoyang; penembak di sebelahnya bergerak terus |
+| kv, putar | kamera mendorong ke arah tank |
+| kena, tembus, ringan | kilat pendek, percikan terarah, serpih, asap yang menetap; bekas hantaman kelihatan |
+| malam | kamera rendah di samping zeni yang merayap, tank di depannya; peledak ditempel dari dekat, dahi berkeringat |
+| ledak | tiga zeni terlempar lalu tiarap menutup kepala, bola api di belakang mereka |
+| dekat | dari belakang bahu; muka penasaran jadi kaget; laras menyapu di atas kepala selama gerak lambat |
+| makam | komandan hormat dari belakang; prajurit menurunkan helm dan menunduk; kamera menyusuri gundukan ke helm awak tank di atas patok kayu polos, lalu diam |
+
+Benda baru dibuat langsung di `scene.ed` (bukan aset stok, belum disetujui user): helm baja lepas, helm awak tank, patok kayu polos. Dua prajurit tanpa helm: `h1`, `h2` di `tentara.json`.
+
+Jebakan: `lirik: 1` di tokoh stok memakai gambar mulut bicara, jadi muka cemas terlihat tersenyum. Pakai `-1` atau `tengok`. Tokoh baru wajib masuk `ORG`, kalau tidak ia tertinggal di layar.
+
+Hasil cek: orang dekat 28% → 34%, muka 32% → 31%, gerak kamera 0,17 → 0,23, bidikan 37 (2,1 dtk), titik rusak 0, halaman lulus.
