@@ -4,7 +4,7 @@
 
 Gaya PULSE, sudut pandang "you", dibuka di tengah tembakan. Detik = perkiraan (2,73 kata/dtk, tanpa jeda). Produksi di jalur B (motion), **satu per satu dan hanya kalau user meminta**; contoh mutu: 039 dan 041. 040 (Hürtgen) **tidak diproduksi**, keputusan user.
 
-**Berlaku untuk semua:** ledakan berlapis dan yang terbesar di jeda kalimat; prajurit memakai tentara stok; tokoh bernama tidak direka mukanya (dari belakang atau siluet); luka tidak diperlihatkan; tanpa bendera dan lambang; aturan ending di `motion/SERAH-TERIMA.md` §4d no. 14. Cek fakta dan ukuran benda: `qa/FAKTA-042-048.md`.
+**Berlaku untuk semua:** ledakan berlapis dan yang terbesar di jeda kalimat; prajurit memakai tentara stok; tokoh bernama tidak direka mukanya (dari belakang atau siluet); luka tidak diperlihatkan; tanpa bendera dan lambang; aturan ending di `motion/SERAH-TERIMA.md` §4d no. 14. Adegan tidak boleh sepi (no. 15); isinya di "Siapa sedang apa" di bagian akhir. Cek fakta dan ukuran benda: `qa/FAKTA-042-048.md`.
 
 | No | Judul | Kata | Detik | Yang diganti |
 |---|---|---|---|---|
@@ -169,3 +169,17 @@ Sumber: https://en.wikipedia.org/wiki/Battle_of_Raseiniai
 - Semua yang masih di pulau ditawan. Nasib mereka sesudah itu kelam; tidak dibahas di naskah.
 
 Sumber: https://en.wikipedia.org/wiki/Battle_of_Wake_Island · https://www.nps.gov/parkhistory/online_books/npswapa/extcontent/usmc/pcn-190-003119-00/sec2.htm
+
+## Siapa sedang apa (usulan untuk papan cerita)
+
+Permintaan user (26 Des): tokoh kita banyak, jadi adegan jangan sepi, dan tiap orang menggambarkan situasinya. Aturan dan patokan jumlah: `motion/SERAH-TERIMA.md` §4d no. 15. Ini usulan arah, bukan fakta baru: jumlah awak dan pos kerja yang jadi sorotan dicek ke sumber waktu papan dibuat.
+
+| Ep | Yang mengisi adegan | Sengaja sepi |
+|---|---|---|
+| 042 | Di pesawat: penembak samping berputar mengikuti musuh, juru foto menukar pelat, juru radio di mejanya, kopilot menahan kemudi bersama pilot. Di landasan musuh: awak darat mendorong pesawat, pilot berlari. Saat mendarat: orang darat berlari mengejar pesawat, tandu dan truk menunggu. | kursi penembak kosong di akhir |
+| 043 | Di geladak: regu meriam mengoper peluru, regu torpedo memutar tabung, pengintai menunjuk raksasa, orang membawa selang sesudah kena tembak, regu mengoper peluru dengan tangan waktu listrik padam. Anjungan: juru mudi, penerus perintah, pengamat berteropong. | siluet raksasa mengecil |
+| 044 | Pembuka: anak buah mundur ke tepi hutan sambil menengok ke belakang. Ladang: barisan lawan maju berpencar, ada yang tiarap, ada yang memberi aba-aba. Sesudahnya: prajurit bangkit satu-satu mengikuti Murphy. Akhir: penonton bioskop dari belakang. | Murphy sendirian di atas kendaraan: itu inti ceritanya |
+| 045 | Geladak: komando merunduk berjajar di balik pelat, awak meriam siap, juru mudi berganti. Tepi sungai: awak lampu sorot dan meriam. Dermaga: komando melompat turun membawa ransel peledak, saling melindungi. Pagi: perwira naik, penjaga di tangga, orang menonton dari dermaga. | dok kosong di akhir |
+| 046 | Ruang kendali: dua orang di kemudi kedalaman, pendengar berpelantang telinga, juru gambar di peta, satu mengamati jam, kapten di tengah (dari belakang). Ruang torpedo: regu bersiap di tabung. Semua menahan suara, gerak pelan. | permukaan laut di akhir |
+| 047 | Di luar: regu tiap meriam mengisi, membidik, lalu berlari mencari tempat berlindung; pasukan dan truk tertahan di belakang; zeni merayap malam hari; prajurit mendekat hati-hati lalu meloncat mundur waktu menara bergerak. Di dalam: awak tank di pos masing-masing. | tank diam dan gundukan tanah di akhir |
+| 048 | Baterai: penutup meriam, pengoper peluru, pengamat berteropong, orang telepon, semuanya menahan diri lalu serempak bekerja. Landasan: awak darat memasang bom dan memutar baling-baling. Geladak kapal penyelamat: awak menatap ke arah pulau waktu kapal berputar. | pulau dari udara |

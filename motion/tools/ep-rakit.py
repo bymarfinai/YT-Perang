@@ -42,5 +42,9 @@ if '/*@KIT langit*/' in B['ISI']:   # gambar awan, riak, dan buih (kit langit.js
     import base64; LG = YTP / 'assets/langit'; aw = re.search(r'// langit: (\S+)', src); aw = aw[1] if aw else 'cumulus'
     (K / 'langit-data.js').write_text('window.__LANGIT={' + ','.join(f'{k}:"data:image/webp;base64,{base64.b64encode((LG / n).read_bytes()).decode()}"' for k, n in (('awan', f'awan-{aw}.webp'), ('ombak', 'ombak.webp'), ('buih', 'buih.webp'))) + '};\n')
     h = (K / 'scene.html').read_text(encoding='utf-8'); (K / 'scene.html').write_text(h.replace('<script src="chars.js"></script>', '<script src="langit-data.js"></script>\n<script src="chars.js"></script>', 1), encoding='utf-8')
+if '/*@KIT alam*/' in B['ISI']:   # tekstur tanah, kulit, dan daun (kit alam.js)
+    import base64; AG = YTP / 'assets/alam'; nm = {'tanah': 'tanah', 'tanahN': 'tanah-n', 'serasah': 'serasah', 'serasahN': 'serasah-n', 'kerikil': 'kerikil', 'kerikilN': 'kerikil-n', 'kulit': 'kulit', 'kulitN': 'kulit-n', 'daun': 'daun'}
+    (K / 'alam-data.js').write_text('window.__ALAM={' + ','.join(f'{k}:"data:image/webp;base64,{base64.b64encode((AG / (n + ".webp")).read_bytes()).decode()}"' for k, n in nm.items()) + '};\n')
+    h = (K / 'scene.html').read_text(encoding='utf-8'); (K / 'scene.html').write_text(h.replace('<script src="chars.js"></script>', '<script src="alam-data.js"></script>\n<script src="chars.js"></script>', 1), encoding='utf-8')
 subprocess.run(['python3', str(MF / 'scripts/mf.py'), 'rakit', str(K)], check=True)
 print('scene.html', out.count('\n'), 'baris (sebelum kit)')

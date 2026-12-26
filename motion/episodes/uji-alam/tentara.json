@@ -1,0 +1,95 @@
+{
+ "_": "Uji kit alam: patroli kecil. node tools/tripo/panggang-tokoh.cjs uji-alam",
+ "raut": [
+  "neutral",
+  "worried",
+  "takut",
+  "shock",
+  "stern",
+  "sad",
+  "sakit",
+  "tegang"
+ ],
+ "klip": {
+  "runduk": [
+   "⚔merunduk-siaga",
+   0,
+   2.75,
+   "tegang"
+  ],
+  "jalan": [
+   "⚔tripo-jalan-sandang",
+   0,
+   0,
+   "worried"
+  ],
+  "ngeri": [
+   "tripo:scared_01",
+   0,
+   3.3,
+   "shock"
+  ],
+  "bidik": [
+   "⚔merunduk-bidik",
+   0,
+   2.75,
+   "stern"
+  ],
+  "diam": [
+   "tripo:idle",
+   0,
+   5,
+   "worried",
+   8
+  ],
+  "lari": [
+   "tripo:run",
+   0,
+   0,
+   "tegang"
+  ],
+  "duduk": [
+   "tripo:sit",
+   1.9,
+   6.9,
+   "worried",
+   8
+  ],
+  "toleh": [
+   "tripo:look_around",
+   0,
+   7,
+   "worried",
+   8
+  ]
+ },
+ "orang": {
+  "a1": {
+   "resep": "amerika18-2",
+   "klip": [
+    "jalan",
+    "runduk",
+    "ngeri"
+   ]
+  },
+  "a2": {
+   "resep": "amerika18-3",
+   "klip": [
+    "jalan",
+    "runduk",
+    "bidik",
+    "duduk"
+   ]
+  },
+  "a3": {
+   "resep": "amerika18-4",
+   "klip": [
+    "jalan",
+    "lari",
+    "diam",
+    "duduk",
+    "toleh"
+   ]
+  }
+ }
+}
