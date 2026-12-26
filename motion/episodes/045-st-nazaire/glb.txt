@@ -1,0 +1,22 @@
+kapal-penabrak-dok-42
+kapal-penabrak-dok-42-belah
+kapal-penabrak-dok-42-remuk
+ruang-kemudi-berpelat-42
+dok-kering-raksasa
+gerbang-dok-raksasa
+gerbang-dok-raksasa-hancur @1024
+gudang-dermaga-42 @1024
+derek-dermaga-42 @1024
+rumah-pompa-dok @1024
+tepi-sungai-loire @1024
+kasemat-meriam-pantai-42 @1024
+lampu-sorot-lapangan
+lampu-isyarat-42
+tangga-naik-kapal-42 @1024
+peta-muara-loire-42
+kapal-tempur-raksasa-41 @1024
+peti-dek-kayu-42 @512
+barang-karung-pasir @512
+perahu-meriam-cepat-42 @1024
+senapan-tripo @1024
+meriam-antiudara-88 @1024
