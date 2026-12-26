@@ -11,12 +11,13 @@ def kapal(n, v=1., b=0, f=None):                                                
     a, z = A[n], akhir(n); d = z - a + .12; x = mesin(d, b); C(a - .05, saring(x, None, f) if f else x, .32 * v, 0, .04); C(a, belah(d, b + 1) if not f else saring(belah(d, b + 1), None, f * 2), .20 * v); C(a, angin(d, b + 2, .35), .13 * v)
 def hujan(n, v, b): C(A[n], saring(der(akhir(n) - A[n] + .1, b), 2600, 9000, 1) * lambat(akhir(n) - A[n] + .1, b + 1, 9, .7, 1), v)
 # meriam musuh di cakrawala (offset sama dengan kilat() di adegan), bunyinya menyusul kilat
-for n, L in dict(hook=(.35, 1.3, 2.2, 3.3, 4.3), kabur=(.1, .8, 1.5), kapten=(.2, 1.2, 1.8), balik=(.15, .7, 1.2, 1.6), dekat=(.2, .55, 1.0, 1.5, 1.9, 2.3), gelap=(.5,), lagi=(.4, 1.1, 1.9)).items():
+for n, L in dict(hook=(2.2, 3.3, 4.3), kabur=(.1, .8, 1.5), kapten=(.2, 1.2, 1.8), balik=(.15, .7, 1.05, 1.9), dekat=(.2, .55, 1.0, 1.5, 1.9, 2.3), gelap=(.5,), lagi=(.4, 1.1, 1.9)).items():
     for i, o in enumerate(L): C(A[n] + o + .06, jauh(int(A[n] * 7) + i, 1.4), .85 if n in ('dekat', 'hook') else .62, (-.4, .4, -.2, .3, 0, .2)[i], .3, 'meriam jauh')
 # tiang air: tepat di waktu gambarnya
 for i, (n, t, x, z, s) in enumerate(J['bom']):
-    dkt = {'hook': .72, 'maju': .95, 'hujan': 1.05, 'dekat': .8, 'kena': .85, 'kapten': .66}.get(n, .6); p = {'maju': .4, 'hujan': -.5}.get(n, (-.45 if i % 2 else .45)); datang(t, 300 + i, .30 * dkt, p); tiang(t, 340 + 3 * i, s, dkt, p)
+    dkt = {'hook': .52, 'balik': .42, 'maju': .95, 'hujan': 1.05, 'dekat': .8, 'kena': .85, 'kapten': .66}.get(n, .6); p = {'maju': .4, 'hujan': -.5}.get(n, (-.45 if i % 2 else .45)); datang(t, 300 + i, .30 * dkt, p); tiang(t, 340 + 3 * i, s, dkt, p)
 # 1 hook: anjungan, laut kelabu, raksasa di cakrawala
+for i, o in enumerate((.12, .24, .36, .86, .97, 1.08)): C(o, ledak(700 + i, 1.7), (1.25, .7, .7, 1.25, .7, .7)[i], (-.3, 0, .3)[i % 3], .25, 'salvo raksasa'); (i % 3 == 0) and C(o, gedebuk(710 + i, 34, .45), 1.0, 0, .2)      # bidikan 1: meriamnya persis di depan kamera
 kapal('hook', .9, 1); hujan('hook', .05, 4); C(kt('biggest') - .05, gedebuk(5, 38, .5), .8, 0, .25); C(kt('nineteen') - .05, gedebuk(6, 60, .16), .5); C(1.1, erang(1.6, 7, 58), .14, .4)
 # 2 tabung torpedo berputar ke luar
 kapal('tabung', .7, 11); hujan('tabung', .06, 14); C(A['tabung'], erang(2.3, 15, 118, 1.2), .30, -.2, .08, 'tabung berputar'); [C(A['tabung'] + .15 + .16 * i, denting(16 + i, (520, 1240, 2300), .02), .12, .2) for i in range(14)]; C(kt('within') + .3, gedebuk(31, 72, .14), .7, 0, .12, 'terkunci'); C(kt('six') - .08, denting(32, (330, 760, 1500), .2), .3)
@@ -34,6 +35,7 @@ C(kt('handful') - .2, kertas(94, .3), .2); C(kt('small'), gedebuk(95, 120, .05),
 # 8 maju: angka jarak turun, tiap angka satu dentum
 kapal('maju', 1.25, 101); C(A['maju'], laut(akhir('maju') - A['maju'], 104, 1.6), .45)
 for w, b in (('fifteen', 105), ('twelve', 106), ('nine', 107), ('enough', 108)): C(kt(w) - .08, gedebuk(b, 50, .22), .72, 0, .15, 'angka')
+C(A['maju'] + .85, plume(720, 1.5), .95, 0, .15, 'air menyapu haluan'); C(A['maju'] + 1.0, saring(der(1.5, 721), 700, 6000, 1) * turun(1.5, .55, .08), .42, .1)
 # 9 hujan peluru: orang mengoper peluru
 kapal('hujan', 1.1, 111); hujan('hujan', .08, 114); [C(A['hujan'] + .3 + .475 * i, denting(115 + i, (380, 900, 1700), .03), .15, .35) for i in range(9)]; [C(A['hujan'] + .5 + .95 * i, langkah(2, .2, 130 + i), .14, .3) for i in range(4)]
 # 10 sudah dekat

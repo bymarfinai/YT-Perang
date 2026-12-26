@@ -40,3 +40,26 @@ Kapten hanya dari belakang; jarinya dan korban tidak diperlihatkan. Kapal tengge
 - Revisi sesudah keluhan user (gerak, orang nembus, gerak lambat tidak terasa): `cek-tembus` 23 → 3 temuan. Sisa tiga `SELIP` ringan: hook 0,9 dtk (berhenti lari), dan dua juru bidik di tabung (lantainya yang berputar, kakinya diam di lantai itu).
 - `kapal-induk-pengawal-43` muncul di hantu: model di meja peta yang sengaja diletakkan.
 - Poros tabung torpedo di adegan wajib `putar: [0, 0, 0]` dengan roda, torpedo, dan tutup sebagai anaknya; tanpa itu putarannya meleset 0,5 m dan bagiannya tertinggal.
+
+## Versi 3 (26 Des 2026): apa yang dilihat kamera
+
+Keluhan user: penggambarannya beda dari 041/042. Lima jawaban per adegan yang dirombak (aturan `motion/PENGGAMBARAN-ADEGAN.md`). Tabel di atas tetap berlaku untuk cerita dan bunyinya; bidikannya mengikuti tabel ini.
+
+| Adegan | Siapa, tangannya apa | Depan / tengah / belakang | Awal → akhir | Ukuran | Cahaya hangat |
+|---|---|---|---|---|---|
+| hook | (a) raksasa menembak; (b) pengintai lari ke posnya; (c) muka pengintai, juru mudi, dan awak berteropong | busa / meriam / asap; bahu / kaca / raksasa jauh; kaca / muka / tiang air | meriam menyala → kena jarak → semua kaget | besar → badan → muka | lidah api meriam |
+| tabung | juru bidik memutar roda | roda / muka / laut dan tabung | muka → seluruh dudukan berputar | muka → besar | lampu kecil di bawah atap pelindung |
+| kabur | kapal induk lari | laut / kapal induk / kapal lain | mendekat → lewat | besar | — |
+| kapten | juru mudi membanting roda, lalu kapten dari belakang memberi arah | roda / muka / laut | lurus → miring | muka → badan | lampu anjungan |
+| balik | kapal kita berbelok, kamera menempel di buritan | jejak putih / kapal / kapal induk berlawanan arah | berpapasan → tinggal sendiri | besar | — |
+| maju | tiga orang mengangkat peluru, satu berdiri kaget | tonggak tambat / orang / anjungan | kering → tersapu air → lanjut kerja | badan | — |
+| hujan | orang mengoper peluru; lalu muka satu awak yang kaget | lambung / barisan / tiang air | cemas → meloncat kaget | badan → muka | semburan di belakang |
+| torpedo | tabung menembak dari dekat, lalu gerak lambat dari depan mulut tabung | mulut tabung / torpedo / awak | 10 → 0 | besar | api pelontar |
+| habis | satu awak lesu sendirian | pagar / muka / lima tabung kosong | berasap → kosong | badan | — |
+| kena | awak lari membawa kabar, ledakan di belakangnya | orang / tiang meriam / tiang patah | tenang → terlempar; lalu dari luar | badan → besar | ledakan |
+| gelap | juru mudi, rodanya tidak menurut | roda / muka / gelap | cemas → kaget saat lampu mati | muka | api dari bawah |
+| rakit | awak melihat kapalnya tenggelam, lalu muka mereka | rakit / orang / kapal tenggelam | kapal ada → hilang → menunduk | badan → muka | — |
+
+Cacat yang ketemu dan dibetulkan: laut digeser sesudah tinggi kapal dihitung, jadi kamera dan kapal membaca ombak yang berbeda (muka naik turun di bingkai). Sekarang laut dulu, baru kapal (`letakKapal`).
+Temuan `cek-gerak` versi 3 semuanya disengaja: pergantian orang tepat di potongan bidikan, torpedo mulai jalan, kapal utuh → rusak saat kena, bidak peta.
+Temuan `cek-tembus` yang tersisa (7, ringan): `hujan` memang meloncat kaget; sisanya selip kaki duduk dan sentuhan singkat tertutup air.

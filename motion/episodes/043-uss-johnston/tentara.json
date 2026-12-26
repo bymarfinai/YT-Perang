@@ -430,7 +430,8 @@
    "klip": [
     "angkat",
     "diam",
-    "setir"
+    "setir",
+    "takut"
    ]
   },
   "a4": {
@@ -497,7 +498,9 @@
     "lari",
     "lesu",
     "ngeri",
-    "gagang"
+    "gagang",
+    "kabur",
+    "takut"
    ]
   },
   "a6": {
@@ -597,7 +600,9 @@
     "takut",
     "gagang",
     "dPeluk",
-    "dKepala"
+    "dKepala",
+    "kabur",
+    "kaget"
    ]
   },
   "kp": {
