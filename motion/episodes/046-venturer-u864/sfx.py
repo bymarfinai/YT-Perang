@@ -55,7 +55,8 @@ z = putus - tLaut; C(tLaut, dalamair(z + .1, 100), 1.2); C(tLaut, baling(z + .1,
 # 9 tidak bisa menunggu
 ruang(putus, tTab, .9, 11); [C(putus + .1 + .52 * i, jantung(103), .24 + .05 * i, 0, .06, 'jantung' if i == 0 else '') for i in range(3)]; C(putus + .1, saring(baling(tTab - putus, 104, 5.6), 200, 1300, 1), .55, .3)
 ruang(tTab, luncur, .9, 12); C(tTab + .16, gedebuk(106, 84, .10), 1.0, -.1, .12, 'tuas tembak ditarik'); C(tTab + .16, denting(105, (420, 900, 1700), .07), .5, -.2, .1); [C(tTab + .26 + .10 * k, denting(108, (980 + 90 * k, 1960), .05), .22, -.2, .05) for k in range(4)]; C(tTab + .22, desis(.6, 107), .7, .2, .1); C(tTab + .24, embus(109), .6, 0, .15)
-# 10 empat torpedo, satu demi satu, lalu menyelam
+# 10 empat torpedo, satu demi satu, lalu menyelam (0,86 dtk pertama dari dalam tabung)
+C(luncur, saring(embus(180), 90, 900, 1), 1.0, 0, .45, 'dari dalam tabung'); C(luncur + .04, gedebuk(181, 70, .16), .8, 0, .4); C(luncur + .25, gemericik(.7, 182, 60), .5, 0, .35)
 z = hindar - luncur; C(luncur, dalamair(z + .1, 110), 1.2); C(luncur, baling(z + .1, 111, lambda u: 2.8 + 1.8 * u), .4)
 for i in range(4): a = luncur + .02 + .62 * i; C(a, embus(112 + i), .52, (-.3, .3, -.15, .15)[i], .15, f'torpedo {i + 1} keluar'); C(a + .05, torpedo(116 + i, 2.6, 20, 7, .45), .24, (-.6, .4, -.4, .3)[i], .12)
 a = kt('dives') - .35; C(a, gemericik(hindar - a, 120, 60), .14, 0, .1, 'tangki terisi'); C(a + .2, erang(1.3, 121, 54, 1.), .08, -.2, .3)
@@ -72,8 +73,8 @@ C(60.35, plume(150, 1.6), 1.5, 0, .35, 'DENTUMAN BAWAH AIR'); C(60.35, saring(le
 z = tDen - 60.35; C(60.55, gemericik(z, 154, 90), .34, 0, .2, 'gelembung'); C(60.4, dalamair(z, 157), .9)
 ruang(tDen, hilang, .7, 13); C(tDen + .16, saring(plume(158, 1.5), None, 420), .85, 0, .35, 'dentuman sampai ke ruang kendali'); C(tDen + .18, gedebuk(159, 44, .4), .9); C(tDen + .26, saring(gemericik(1.3, 151, 60), 1800, 6000, 1), .22, .2, .1, 'debu dan kaca lampu bergetar'); C(62.3, erang(1.3, 156, 38, 1.4), .15, .3, .4)
 # 14 air kosong, lalu ruang yang diam
-z = tKru - hilang; C(hilang, dalamair(z + .1, 160), .9); C(hilang, gemericik(z + .1, 161, 26), .75, 0, .3)
-ruang(tKru, pulang, .55, 14); C(tKru + .5, detik(162), .20); C(tKru + 1.0, detik(162), .20); C(tKru + 1.35, bisik(.35, 163) * .6, .12, .4, .3)
+z = pulang - hilang; C(hilang, dalamair(z + .1, 160), .9); C(hilang, gemericik(z + .1, 161, 26), .75, 0, .3)
+C(hilang + .3, erang(1.4, 162, 42, 1.3), .32, -.3, .4, 'bangkai tenggelam'); C(tKru, gemericik(pulang - tKru, 163, 14), .45, .2, .4)
 # 15 pulang: haluan memecah permukaan, camar
 z = akhir - pulang; C(pulang, laut(z + .2, 170, 1.6), .5); C(pulang + .05, belah(1.9, 171), .6, .2, .15, 'haluan memecah air'); C(pulang + .12, gedebuk(172, 48, .28), .8, 0, .2); C(pulang + .5, gemericik(1.2, 173, 70), 1.0, .3)
 C(tMen, belah(akhir - tMen, 174), .9, -.2); C(tMen, angin(akhir - tMen + .1, 175, .3), .6); C(tMen + .12, belah(.9, 179), .8, .1, .05, 'air menyiram menara'); C(tMen + .3, gemericik(1.0, 25, 60), .5, .2); C(tMen + .25, camar(176), .22, .5, .3, 'camar'); C(tMen + .85, camar(177), .16, .3, .3); C(tMen, saring(mesin(akhir - tMen, 178, lambda u: .8 + 0 * u), None, 500), .5)

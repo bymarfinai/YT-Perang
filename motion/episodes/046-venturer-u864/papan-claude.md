@@ -102,3 +102,29 @@ Hanya baris yang dicetak juri yang ditulis ulang. Naskah, suara narator, waktu k
 - **Peta dunia**: garis pantai Natural Earth yang disederhanakan (domain publik), digambar di `scene.ed`; kotak peta tanpa batas negara dan tanpa lambang.
 - **Aset stok yang baru dipakai**: `isi-mesin-kapal-v16` (dikecilkan ke 1024 untuk episode ini). Tuas, kotak sonar, dan lampu dibuat di adegannya.
 - **Suara ikut**: daya turun, baling-baling melambat lalu berhenti, rute merayap di kertas, diesel batuk, tuas sonar, tuas tembak.
+
+### Putaran 2 (26 Des 2026): sudut berani, tangan, dan tidak ada yang tembus
+
+Kamera adegan yang lemah diganti; adegan yang sudah kuat dibiarkan. Peristiwa, naskah, dan waktunya tetap.
+
+| Adegan | Kamera ada di mana | Tangan |
+|---|---|---|
+| 1 hook | di geladak Venturer, di belakang menara; U-864 lewat di atas kepala | memegang pelantang |
+| 2 baterai | menempel di panel; lalu **di balik kaca jarum baterai**, muka juru listrik terlihat di antara angkanya | gagang sakelar digenggam |
+| 4 Norwegia | setinggi air, periskop menyembul tepat di depan lensa | — |
+| 6 sonar | dari mata kapten; lalu menempel di pelantang telinga | tuas sonar dan roda hidrofon |
+| 7 jam | menempel di jam dinding; lalu dari balik roda kemudi | dua tangan di roda kemudi |
+| 8 peta | setinggi ujung pensil di atas kertas | pensil dijepit jari |
+| 10 tembak | di atas deretan lampu, menghadap juru torpedo | gagang tuas digenggam |
+| 11 luncur | **di dalam tabung torpedo**, melihat torpedo keluar | — |
+| 12 menghindar | di lantai U-864 yang miring | dua awak berpegangan tiang |
+| 14 73 orang | di atas bangkai yang tenggelam, dua topi pelaut jatuh melewati lensa | — |
+| 15 pulang | dari atas anjungan, tiga muka lega | mengusap muka |
+
+Orang di anjungan (adegan 15) dulu berdiri 30 cm di bawah lantai; sekarang tepat di atasnya.
+
+Nilai juri (dua juri tanpa konteks, `motion/tools/juri.py`): sebelum revisi 8,9 (kartu lama) → putaran 1 9,0 (kartu lama) → putaran 2 **9,1**, sudut berani 50%, lulus (kartu baru).
+
+Sesudah putaran 2, adegan 8, 9, dan 16 diubah sekali lagi tanpa dinilai ulang: kedua juri bilang pensil seperti mencuat dari kepalan. Kamera pindah ke sisi kiri tangan supaya jepitan jarinya kelihatan, dan garis merah tumbuh persis dari ujung pensil.
+
+Yang masih lemah menurut juri: 16 (rekor sama-sama menyelam tidak terbaca tanpa suara), 12 (tiga torpedo yang meleset mirip satu sama lain), 6 (alasan sonar dimatikan tidak terbaca).
