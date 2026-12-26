@@ -19,3 +19,5 @@ penukik-bersepatu-41 @1024
 pemburu-lincah-induk-40 @1024
 kapal-induk-cerobong-raksasa-41 @1024
 kapal-perusak-42 @1024
+sekoci-pendarat-asia-37 @1024
+pengebom-cerutu-41 @1024
