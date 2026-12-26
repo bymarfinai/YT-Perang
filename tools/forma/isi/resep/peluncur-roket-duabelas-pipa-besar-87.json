@@ -2,8 +2,8 @@
  "dasar": "peluncur",
  "pejal": ["^(kabin|kabin_awak|kabin_loreng0)(_b?\\d+)*$"],
  "isi": [
-  {"k":"aki","id":"aki","p":[-0.472,1.248,2.121],"s":0.9},
-  {"k":"radio","id":"radio","p":[-0.685,1.284,2.923],"s":0.8},
+  {"k":"aki","id":"aki","p":[-0.717,1.283,2.856],"s":0.9},
+  {"k":"radio","id":"radio","p":[-0.685,1.284,3.728],"s":0.8},
   {"k":"mesin-v12","id":"mesin","p":[0.001,0.532,2.556],"s":0.412},
   {"k":"radiator","id":"radiator","p":[0,0.572,3.105],"s":0.458},
   {"k":"gearbox-truk","id":"gearbox","p":[0,0.703,1.473],"s":0.45},

@@ -14,7 +14,7 @@ Dibuka saat membuat tokoh baru, atau memilih, menambah, dan memperbaiki gerak to
 | `assets/forma/senapan-bolt.glb` (`tools/forma/kit-senapan.mjs`) | senapan Sculta kelas A (dibuat ulang 24 Des 2026: popor kayu bertekstur, baut dan tuas terpisah): asal = pelatuk, moncong ke depan, tuas kokang `parts.baut` (poros `ARTILERI_OPSI['senapan-bolt']`). Uji: `motion/pustaka/uji-senapan.js`. Belum dipasang ke tokoh |
 | `assets/gerak/rangka-tripo.json` | rangka cetakan, dibuat `tools/tripo/rangka-tripo.mjs` |
 | `assets/gerak/tripo/*.json` | 101 preset Tripo, dipadatkan |
-| `tools/tripo/preset.json` | label, kelompok, dan sikap senapan tiap preset |
+| `tools/tripo/preset.json` | label, kelompok, dan sikap senapan tiap preset; gerak bersenjata dari preset |
 | `assets/gerak/senjata.json` + `assets/gerak/v3/` | 30 gerak bersenjata + 17 klip mocap dasarnya |
 | `engine/gerak-lapis.js` | modul `YTGerakLapis`: kaki, senapan, lengan, tangan ke kepala, alat ukur |
 | `engine/muka-tripo.js`, `engine/ragam-tripo.js`, `engine/opa-tripo.js` | muka; variasi pakaian dan topi; kostum Opa |
@@ -144,6 +144,21 @@ Tokoh pahatan yang alis, mata, dan mulutnya menyatu dengan kepala (gaya pemain b
 | `tanah` | duduk terluka: tergeletak di samping |
 
 Sikap bisa berganti di tengah klip: `[[0,'siaga'],[0.16,'tembak']]` (pecahan durasi). `peluk` dan `tenteng` harus satu sikap untuk seluruh klip.
+
+Gerak bersenjata baru dari preset Tripo ditulis di `preset.json` bagian `bersenjata`: `[klip dasar, kunci senjata.json]`, atau langsung `[klip dasar, { nama, catatan, sikap, muka }]` (`muka`: `[[detik, ekspresi], …]`, dipakai galeri).
+
+### Kaget sambil pegang senapan (disetujui user sebagai stok, 26 Des 2026)
+Pengganti klip kaget tanpa senapan, supaya senapan tidak hilang sebentar saat disambung dengan klip bersenjata.
+
+| Klip | Pengganti untuk | Isi | Sambungan |
+|---|---|---|---|
+| `⚔tripo-kaget-mundur` (3,4 dtk) | `tripo:frightened` | mundur selangkah, senapan ditarik ke dada, celingukan | awal dan akhir siaga |
+| `⚔tripo-kaget-merunduk` (2,6 dtk) | `tripo:afraid` | tersentak merunduk, lalu tegak | awal dan akhir siaga |
+| `⚔tripo-takut-sandang` (3,3 dtk) | `tripo:scared_01` | gemetar dan menoleh, senapan didekap; bisa diulang | sikap `sandang`: sambung dengan klip sandang |
+
+- Awal dan akhir dua klip kaget cocok dengan `⚔tripo-diam-siaga` (selisih senapan di bawah 3 cm dan 1°) dan `⚔tripo-patroli` (8 cm, 2°). Dengan `⚔berdiri-siaga` selisihnya ±30 cm dan 37°, jadi perlu perpindahan yang lebih panjang.
+- Di `tentara.json` isi detik akhirnya, mis. `["⚔tripo-kaget-mundur", 0, 3.3, "shock"]`. Kalau 0, klip dianggap berulang dan badannya ikut maju pelan.
+- Uji: 141/141 di cetakan (gerak lama ikut diuji), 3/3 di empat seragam, dan 193 tokoh stok tanpa gagal (sampel 3 dari 12 orang per pasukan perang). Tidak untuk anak kecil.
 
 ## Urutan per frame
 ```js

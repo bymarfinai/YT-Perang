@@ -21,7 +21,7 @@ export const RODA = {
   'panser-tempur-afrika-76': { b: 'b' }, 'panser-intai-prancis-51': { b: 't', mesinP: [0, 0, 0], tengah: true },
   'jip-jepang-36': { item: { mesin: { nama: 'Mesin kecil', info: 'Dua silinder, cukup didinginkan angin.' } } }, 'mobil-van-lapangan-soviet-65': { m: 'b4', besar: .7 },
   'gerbong-pasukan-lapis-baja-42': { fn: isiKereta, penuh: true }, 'gerbong-meriam-lapis-baja-42': { fn: isiKereta }, 'lokomotif-lapis-baja-42': { fn: isiKereta, ketel: 4 },
-  'pikap-rudal-gurun-87': { jokBaru: true, barisJok: 1 }, 'jip-ambulans-amerika-85': { boks: 'ambulans', item: { usungan: { urai: [0, 3.0, -.3], urut: 3 }, petiobat: { urai: [0, 2.2, -.3], urut: 4 } } },
+  
   'kendaraan-antiranjau-afrika-78': { belah: .12 },
   'jip-indonesia-20': { tanpa: /^radio$/ },
   'robot-jihandak-05': { lewat: 'robot jihandak setinggi lutut: badannya cuma kotak pipih, tidak ada ruang untuk isi' }, 'robot-angkut-roda-delapan-18': { fn: isiPanserRoda, robot: true },

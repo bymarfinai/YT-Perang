@@ -78,6 +78,10 @@ Dua kit ini berisi 505 aset. 154 di antaranya tidak punya ruang dan dilewati per
 - **Meriam gerak beroda rantai**: `isiMeriamGerak`, sama dengan tank, tetapi mesin depan, tengah, atau belakang dibaca dari kisinya.
 - **Kereta lapis baja**: `isiKereta`. Gerbong tidak bermesin (kursi, peti, radio, rak); lokomotif berisi komponen baru `ketel-uap` (39 KB), satu-satunya komponen baru di tahap ini.
 
+**26 Des 2026:** resep 61 kendaraan yang kini berkaca bening dan berkabin disusun ulang; jok dan setirnya sudah ada di asetnya, jadi tidak ditambahkan lagi (daftar di `TEKSTUR-GELOMBANG-2.md`).
+
+**26 Des 2026 (2):** resep 31 kendaraan rudal, radar, dan meriam gerak yang kini berkaca bening ikut disusun ulang; isi yang sudah ada di kabinnya tidak ditaruh dua kali.
+
 Anggota diambil otomatis menurut kelompok. Yang disetel tangan 50 aset, di `RODA` (`isi/daftar-roda.mjs`), kebanyakan hanya satu pilihan (letak mesin, bagian mana yang jadi badan, memakai fungsi mana). Jenis mesin meriam gerak tertentu disebut di tabel di berkas yang sama.
 
 | Kelompok | Aset | Punya resep | Komponen rata-rata | Resep rata-rata | Ada isi yang tidak muat |

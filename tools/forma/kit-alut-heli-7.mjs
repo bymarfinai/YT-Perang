@@ -229,7 +229,7 @@ dalam('heli-angkut-serbaguna-79', (D, E) => {
   const z = .6, langit = 2.3, X = [-.72, -.24, .24, .72], bk = [...X.map(x => [x, 1.4, z, 0]), ...X.map(x => [x, -.05, z, 180])];
   dinding(D, E, { y: [-1.95, 1.77], z, langit, ys: [-1.9, -1.33, .62, 1.18, 1.73], bahan: CAT('#4c5145', .95), belah: [-3.55, 1.78], balok: false });
   D.ulang('balok_atap', kotak(1.9, .05, .05, 0, 0, 0, .01), [-1.33, -.35, .62, 1.55].map(y => [0, y, langit - .024]), D.G);
-  D.ulang('pelapis_atap', `${kotak(.86, .8, .03, 0, 0, 0, .015)}`, [-.86, .13, 1.08].flatMap(y => [-.45, .45].map(x => [x, y, langit - .014])), CAT('#4c5145', .95));
+  D.ulang('pelapis_atap', `${kotak(.86, .8, .03, 0, 0, 0, .015)}`, [-.86, .13, 1.08].flatMap(y => [-.45, .45].map(x => [x, y, langit - .022])), CAT('#4c5145', .95));
   atap(D, { y: [-1.85, 1.7], langit, x: .82, klem: [-1.6, -.6, .4, 1.4], tali: 0, lampu: [-.35, 1.05], pipaX: [0, .05, .1] });
   jaring(D, E, bk, .44, .46, CAT('#6b5f45', .95));
   cincin(D, [-1.5, -.65, .68, 1.0].flatMap(y => [[-.9, y, z], [-.3, y, z], [.3, y, z], [.9, y, z]]));

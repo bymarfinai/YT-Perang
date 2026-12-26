@@ -6,12 +6,9 @@
  ],
  "isi": [
   {"k":"batang-torsi","id":"torsi","p":[[0,0.6,3.1],[0,0.6,1.54],[0,0.6,-0.02],[0,0.6,-1.59],[0,0.6,-3.15]],"s":0.8,"ulur":{"0":2.375}},
-  {"k":"transmisi-tank","id":"transmisi","p":[[0,0.748,3.553,3.142]],"s":0.85,"ulur":{"0":2.212}},
+  {"k":"transmisi-tank","id":"transmisi","p":[[0,0.703,3.508,3.142]],"s":0.85,"ulur":{"0":2.212}},
   {"k":"mesin-lurus6","id":"mesin","p":[[0.048,0.649,-3.13,3.142]],"s":0.789},
-  {"k":"poros","id":"poros","p":[0,0.711,0.245],"s":0.62,"ulur":{"2":8.929}},
-  {"k":"kursi-awak","id":"sopir","p":[0.43,0.648,0.313],"s":0.764},
-  {"k":"tuas-kemudi","id":"sopir","p":[0.43,0.649,0.752],"s":0.85},
-  {"k":"kursi-awak","id":"kursiawak","p":[[-0.434,0.648,-0.407],[0.43,0.648,-0.607]],"s":0.764},
+  {"k":"poros","id":"poros","p":[0,0.711,0.222],"s":0.62,"ulur":{"2":8.857}},
   {"k":"tangki-bbm","id":"tangkil","p":[-0.735,0.651,-3.13],"s":0.948,"ulur":{"0":0.475,"2":0.949}},
   {"k":"tangki-bbm","id":"tangkir","p":[0.735,0.651,-3.13],"s":0.948,"ulur":{"0":0.475,"2":0.949}},
   {"k":"radiator","id":"radiatorl","p":[-0.528,2.735,-3.676],"s":0.72},
@@ -20,8 +17,8 @@
   {"k":"radio","id":"radio","p":[[-0.824,1.19,0.818,-1.571]],"s":0.9},
   {"k":"kotak-elektronik","id":"elektronik","p":[[1.23,1.234,0.641],[-1.23,1.234,0.641]],"s":0.95},
   {"k":"pemadam","id":"pemadam","p":[0.829,0.649,0.375],"s":0.95},
-  {"k":"pipa-kabel","id":"pipal","p":[-1.1,1.161,0.867],"ulur":{"2":3.751}},
-  {"k":"pipa-kabel","id":"pipar","p":[1.1,1.161,0.867],"ulur":{"2":3.751}}
+  {"k":"pipa-kabel","id":"pipal","p":[-1.1,1.161,0.845],"ulur":{"2":3.706}},
+  {"k":"pipa-kabel","id":"pipar","p":[1.1,1.161,0.845],"ulur":{"2":3.706}}
  ],
  "sayat": [
   {"dari":"badan","n":[0,1,0],"d":1.657,"atas":"lambungatas","bawah":"lambungbawah"}
@@ -32,7 +29,6 @@
   {"id":"rodar","pakai":"rodadepan"},
   {"id":"radar","pakai":"radardarat","urai":[0,3.4,0],"urut":0},
   {"id":"transmisi","urai":[0,1,1.7]},
-  {"id":"mesin","pakai":"mesin6"},
-  {"id":"sopir","pakai":"sopirtuas"}
+  {"id":"mesin","pakai":"mesin6"}
  ]
 }

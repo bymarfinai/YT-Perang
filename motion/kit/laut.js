@@ -74,12 +74,12 @@ const PUF = (() => { const N = 2600, g = new THREE.InstancedBufferGeometry(), q 
      void main(){float r=length(vU);if(r>1.)discard;vec2 s=vec2(vL*37.,vL*91.),p=vU*mix(1.5,2.6,max(vS.w,0.))+s;vec3 q=derau(p,max(-vS.w,0.)*3.4);float n=q.x;
       float a=smoothstep(1.,.35,r+(n-.5)*1.25)*smoothstep(1.,.86,r)*vA;if(a<.004)discard;
       vec3 N=normalize(vec3(vM*(vU*.95-q.yz*5.),sqrt(max(1.-r*r,0.))+.25)),W=normalize((vec4(N,0.)*viewMatrix).xyz);
-      float l=clamp(dot(W,uSun)*.62+.38,0.,1.);l=l*(.72+.5*n);vec3 alb=mix(vec3(.030,.027,.026),vec3(.80,.86,.87),vS.z);
+      float l=clamp(dot(W,uSun)*.62+.38,0.,1.);l=l*(.72+.5*n);vec3 alb=vS.z<0.?mix(vec3(.060,.040,.025),vec3(.40,.30,.20),-vS.z):mix(vec3(.030,.027,.026),vec3(.80,.86,.87),vS.z);
       vec3 c=alb*(uCahaya*l+uTeduh*(.65+.35*W.y));float h=vS.y;if(h>0.)c+=bara(clamp(h*(1.25-r*.75)+(n-.5)*1.5*min(h*1.6,1.),0.,1.));
       gl_FragColor=vec4(kabut(c,vRel),a);}`});
   const M = new THREE.Mesh(g, m); M.frustumCulled = false; M.renderOrder = 5; DUNIA.add(M); let L = [];
   return {M, U: m.uniforms, awal() { L = []; },
-    /* x,y,z pusat; w,h ukuran penuh (m); a pekat 0..1; benih; o: {putar, panas 0..1, putih 0 hitam..1 putih, halus 0..1 butir (−1 = debu lembut tanpa butir), d: [dx,dy,dz] arah lonjong} */
+    /* x,y,z pusat; w,h ukuran penuh (m); a pekat 0..1; benih; o: {putar, panas 0..1, putih 0 hitam..1 putih, minus = warna tanah (−.1 gelap..−1 debu terang), halus 0..1 butir (−1 = debu lembut tanpa butir), d: [dx,dy,dz] arah lonjong} */
     push(x, y, z, w, h, a, benih, o) { if (a > .004 && w > 0) L.push([x, y, z, w, h, a, benih % 1, o.putar || 0, o.panas || 0, o.putih ?? 1, o.halus || 0, o.d]); },
     akhir(cam) { const c = cam.position, f = cam.getWorldDirection(new THREE.Vector3()); L.forEach(q => { q.k = (q[0] - c.x) * f.x + (q[1] - c.y) * f.y + (q[2] - c.z) * f.z; }); L = L.filter(q => q.k > -q[3]); L.sort((a, b) => b.k - a.k); if (L.length > N) L = L.slice(L.length - N);
       L.forEach((q, i) => { P.setXYZ(i, q[0], q[1], q[2]); U.setXYZW(i, q[3], q[4], q[5] * clamp((q.k - q[3] * .12) / (q[3] * .5 + .3)), q[6]); V.setXYZW(i, q[7], q[8], q[9], q[10]); if (q[11]) D.setXYZ(i, q[11][0], q[11][1], q[11][2]); else D.setXYZ(i, 0, 0, 0); }); g.instanceCount = L.length; M.visible = L.length > 0; [P, U, V, D].forEach(a => { a.needsUpdate = true; });

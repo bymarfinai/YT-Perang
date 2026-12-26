@@ -6,9 +6,13 @@ import base64, re, sys, pathlib
 D, OUT = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2]); EXTRA = sys.argv[3] if len(sys.argv) > 3 else ''
 h = (D / 'index.html').read_text()
 inl = lambda n: '<script>' + (D / n).read_text().replace('</script', '<\\/script') + '</script>'
-BESAR = {n for n in ['glb-data.js', 'tentara-data.js'] if (D / n).exists() and (D / n).stat().st_size > 12e6}   # berkas > 12 MB ditaruh di samping HTML (batas halaman artefak 16 MB): terbitkan semuanya bersama
+_DATA = {n: (D / n).stat().st_size for n in ['glb-data.js', 'tentara-data.js', 'alam-data.js', 'langit-data.js'] if (D / n).exists()}
+BESAR = {n for n, u in _DATA.items() if u > 12e6}   # berkas > 12 MB ditaruh di samping HTML (batas halaman artefak 16 MB): terbitkan semuanya bersama
+for n, u in sorted(_DATA.items(), key=lambda x: -x[1]):   # jumlah kecil-kecil juga bisa lewat batas: keluarkan yang terbesar dulu sampai sisanya < 11 MB (belum termasuk suara dan mesin)
+    if sum(v for k, v in _DATA.items() if k not in BESAR) < 11e6: break
+    BESAR.add(n)
 for n in BESAR: (OUT.parent / n).write_bytes((D / n).read_bytes()); print('di samping HTML:', n)
-for n in ['three.min.js', 'gsap.min.js', 'GLTFLoader.js', 'glb-data.js', 'tentara-data.js', 'langit-data.js', 'chars.js', 'chars3d.js']:
+for n in ['three.min.js', 'gsap.min.js', 'GLTFLoader.js', 'glb-data.js', 'tentara-data.js', 'langit-data.js', 'alam-data.js', 'chars.js', 'chars3d.js']:
     if n in BESAR: continue
     h = h.replace(f'<script src="{n}"></script>', inl(n) if (D / n).exists() else '', 1)
 srcs = sorted(set(re.findall(r"src: '(assets/audio/[^']+\.mp3)'", h)))

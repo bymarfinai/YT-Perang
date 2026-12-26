@@ -137,9 +137,13 @@ bagian tidak lulus kelas ini, sebagus apa pun bentuknya.
     cokelat didaftarkan di `GELADAK_BAJA`. Cek geladaknya dari dekat: di gambar kecil papan kayu dan pelat baja mirip.
   - Lembar 1024 px; 1536 px untuk kapal lebih dari 60 m dan interior besar. Peta ORM-nya setengah ukuran supaya berkas tidak membengkak.
   - **Kapal: tanam tekstur SEBELUM `kit-alut-laut.mjs --rapatkan`.** Langkah itu membuang nama bagian, padahal polanya dipilih dari nama.
+- **Cek rantai menembus spatbor** (kendaraan berantai, sebelum menanam): `python tools/forma/cek-rantai.py <folder glb> <kunci…>`. Tanda ✘ wajib dilihat dari dekat;
+  tank memakai `kaki()` + `spatbor()` dari `kit-alut-tank-alat.mjs` supaya tinggi rantainya disetel otomatis.
 - **Cek tekstur melar** sesudah menanam: `python tools/forma/cek-melar.py <kunci…>`, wajib di bawah 1%. Bagian yang bentuknya sama tapi
   ditarik ke ukuran berbeda (dinding, papan, lantai kabin) dulu teksturnya tertarik sampai puluhan kali; sejak 25 Des 2026
   `tanam-tekstur.py` menerapkan ukuran aslinya dulu.
+- **Kembalikan urutan simpul** sesudah menanam: `python tools/forma/massal/urut.py <folder asal> <folder hasil> <kunci…>`, sebelum GLB polosnya ditimpa. Blender mengacak
+  urutan dan nama simpul, padahal resep bongkar membacanya. `cek-kedip.mjs` juga bisa dipakai pada GLB yang sudah bertekstur.
 - Gambar di dalam GLB disimpan sebagai JPEG 4:4:4 (warna tidak diperas). Jangan diganti ke JPEG biasa: sambungan lembar tekstur jadi
   kelihatan sebagai garis dan bintik dari dekat. Aset yang ditanam sebelum 25 Des 2026 (stok perang, `genggam-*`) masih memakai cara lama.
 - Banyak aset sekaligus: jalankan beberapa proses bersamaan dengan `INTI=1`, satu kunci per proses (sekitar 1–3 menit per aset).

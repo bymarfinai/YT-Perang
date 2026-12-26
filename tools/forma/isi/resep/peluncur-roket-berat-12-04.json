@@ -3,7 +3,6 @@
  "pejal": ["^(kabin|kabin_loreng0|kabin_loreng1|ruang_awak)(_b?\\d+)*$"],
  "isi": [
   {"k":"radio","id":"radio","p":[-0.944,1.374,4.342],"s":0.8},
-  {"k":"rak-elektronik","id":"rakruang","p":[[-0.967,1.373,3.079],[0,1.373,3.079],[0.967,1.373,3.079]],"s":0.872},
   {"k":"mesin-v8","id":"mesin","p":[0,0.652,2.67],"s":0.759},
   {"k":"radiator","id":"radiator","p":[0,0.692,3.337],"s":0.752},
   {"k":"aki","id":"aki","p":[0.261,1.06,1.354],"s":0.799},

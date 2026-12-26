@@ -116,11 +116,10 @@ aset('panser-amfibi-italia-09', { nama: 'Panser amfibi roda delapan Italia 2009'
 // Ciri: muka lebar dengan kaca panorama melengkung lima ruas tempat sopir dan komandan duduk berdampingan, badan delapan roda ramping, menara kendali jauh ringan.
 aset('panser-tempur-turki-10', { nama: 'Panser berkaca panorama Turki 2010', kelompok: APC, acuan: 'FNSS Pars III 8×8 (tinggi badan)', tahun: 2010, ukuran: [2.7, 8.0, 2.17] }, K => {
   const [C, C2] = GUR, ys = [-2.65, -1.3, .75, 2.1], zR = 2.17;
-  const H = laps(K, C, C2, {
+  const H = laps(K, C, C2, { kacaDepan: [[-.36, .62, 1.8, .3, -3.5], [.36, .62, 1.8, .3, -3.5], [-.88, .26, 1.8, .3, -3.24], [.88, .26, 1.8, .3, -3.24]], kacaSisi: [[-2.82, .36, 1.8, .3]],
     sisi: [[-3.4, .56], [-3.9, .94], [-3.94, 1.2], [-3.55, 1.5], [-3.05, 2.06], [-2.8, zR], [3.75, zR], [3.98, 2.0], [3.98, .9], [3.7, .58]], tampang: [[.66, .56], [.96, .86], [1.26, 1.08], [1.3, 1.22], [1.22, 1.9], [1.08, zR + .003]], denah: [[.78, -3.94], [1.12, -3.5], [1.3, -2.9], [1.3, 3.8], [1.22, 3.98]], iris: [[[1.02, -3.2, 1.8], [.6, -.74, .3]]],
     arch: ys.map(y => [y, .65, .82]), roda: rodaM(1.13, ys, .59, .37), lampu: [.84, -3.84, 1.18, .1, 0], ekor: [1.1, 1.6], kait: [.5, -3.76, .88, 3.96, .9], palka: [...depanPalka(zR, -2.35, .5, .54), ...duaPalka(zR, 2.6, { x: .46, p: 1.1 })], kisi: [[-.5, -1.1, .8, .9, 9]], antena: [[-.96, 3.6, zR - .02, 2], [.96, 3.6, zR - .02, 2]], alat: [1, 1.4, 1.6], pintu: [[-.35, .35, 1.24, 2.02, { sisi: 1 }]], peti: [[1.24, 2.9, 1.5, .14, 1.0, .36]],
   });
-  H.tempel('panorama_bingkai', `${kotak(9, 1.5, .42, 0, -3.35, 1.8, .03)}`, .018, C2); [[-.36, .62, 0], [.36, .62, 0]].forEach(([x, w], i) => H.tempel(`panorama${i}`, kotak(w, 1.0, .3, x, -3.5, 1.8, .02), .026, KACA)); DUA.forEach(([s, sd]) => { H.tempel(`panorama_pojok_${sd}`, kotak(.28, .5, .3, s * .88, -3.24, 1.8, .02), .026, KACA); H.tempel(`panorama_sisi_${sd}`, kotak(.5, .36, .3, s * 1.2, -2.82, 1.8, .02), .026, KACA); });
   buritan(H, C2, .88, .8, 2.02); modul(H, C2, [-1.6, 1.4], .5, 1.34, 1.86, .035); stasiun(K, 0, .3, zR, C2, { gaya: 'mk30', k: 1.1 }); asapDua(K, 1.02, -1.9, zR + .02);
 });
 // Ciri: badan delapan roda jangkung bersisi lurus dengan kisi besar di kanan depan, menara kerucut rendah dua orang bermeriam 30 mm dan peluncur granat, corong air ganda.

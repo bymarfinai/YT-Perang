@@ -16,9 +16,9 @@ export const kubah145 = (K, C, C2, { y, z, k = 1, naik = .6, L = 1.6, x = 0 }) =
   tong(K, C, C2, { x, y, z, prof: [[.74 * k, 0], [.75 * k, .05], [.48 * k, .35], [.42 * k, .4]], seg: 26, senjata: [{ y: -.5 * k, z: .22, maju: .06, ruas: [[.07, 0], [.07, .3], [.045, .34], [.04, .75], [.026, .77], [.022, L - .16], [.036, L - .14], [.036, L]], kal: .016, mantel: { w: .42 * k, h: .26, d: .22 }, koaks: [-.13, 0], naik }] });
   bidik(K, 'bidik', x + .3 * k, y - .2, z + .27, .16, .2, .18, C2, { mata: 1 });
 };
-/** kaca depan lapis baja bertudung terangkat (gaya panser timur) */
+/** tudung baja terangkat di atas kaca depan (gaya panser timur); kacanya sendiri lewat kacaDepan: duaKaca(...) dengan angka yang sama */
+export const duaKaca = (x, y, z, w = .5, h = .24) => DUA.map(([s]) => [s * x, w - .1, z, h - .08, y]);
 export const tudung = (K, H, C2, x, y, z, w = .5, h = .24) => DUA.forEach(([s, sd]) => {
-  H.tempel(`kaca_bingkai_${sd}`, kotak(w, .9, h, s * x, y, z), .028, C2); H.tempel(`kaca_${sd}`, kotak(w - .1, .9, h - .08, s * x, y, z), .034, KACA);
   const yt = H.y(z + h / 2, -1), zt = z + h / 2; K.add(`tudung_${sd}`, `${kotak(w, .3, .025, 0, 0, 0, .008)} | rot(-12,0,0) | move${P(s * x, yt - .08, zt + .05)}`, C2);
 });
 export const knalpotSamping = (K, C2, x, y, z, L = .9, r = .11) => DUA.forEach(([s, sd]) => knalpot(K, `knalpot_${sd}`, [[s * (x - .28), y - L / 2 - .2, z + .06], [s * x, y - L / 2 - .08, z + .02]], .05, { peredam: [s * x, y, z, L, r, 'y'] }));
@@ -28,7 +28,7 @@ export const depanPalka = (z, y, x = .44, a = .5) => [['palkas', [-x, y, z], { p
 // Ciri: badan delapan roda lebih ceper dan rata daripada pendahulunya, dua jendela bertudung, pintu kecil segitiga rendah di antara roda tengah, sepasang knalpot di pundak belakang.
 aset('panser-angkut-soviet-72', { nama: 'Panser angkut roda delapan ceper Soviet 1972', kelompok: DINGIN, acuan: 'BTR-70', tahun: 1972, ukuran: [2.8, 7.535, 2.32] }, K => {
   const [C, C2] = SOV, ys = [-2.2, -.85, .72, 2.05], zR = 1.9;
-  const H = laps(K, C, C2, {
+  const H = laps(K, C, C2, { kacaDepan: duaKaca(.42, -2.46, 1.7),
     sisi: [[-3.0, .48], [-3.62, .98], [-3.76, 1.14], [-2.62, 1.58], [-2.3, 1.84], [-2.05, zR], [2.3, zR], [3.5, 1.72], [3.76, 1.36], [3.4, .52]], tampang: [[.7, .48], [.9, .8], [1.32, 1.12], [1.4, 1.24], [1.0, zR + .003]], denah: [[.74, -3.76], [1.14, -3.0], [1.4, -2.3], [1.4, 3.1], [1.2, 3.76]], iris: [[[1.2, -2.5, 1.5], [.72, -.42, .5]]],
     arch: ys.map(y => [y, .62, .8]), roda: rodaM(1.18, ys, .55, .33, { gaya: 'lama' }), loreng: loreng(-3.7, 3.7, 2.1, ['#4b5236']), lampu: [.78, -3.38, 1.38, .1, .02, true], ekor: [1.02, 1.42], kait: [.5, -3.46, .92, 3.58, .92], intip: [[-1.4, 1.62, .16], [.95, 1.62, .16]],
     palka: [...depanPalka(zR, -1.6), ...duaPalka(zR, 1.15, { p: .56 })], kisi: [[-.42, 2.45, .7, .7, 7], [.42, 2.45, .7, .7, 7]], alat: [1, 1.3, 1.55], antena: [[-.8, .4, 1.86, 1.9]],
@@ -53,7 +53,7 @@ aset('panser-tempur-rusia-94', { nama: 'Panser tempur bermenara dua orang Rusia 
 // Ciri: badan delapan roda dengan rok pelat di atas roda, atap pasukan ditinggikan di belakang, menara tak berawak bermeriam luar, sepasang rudal di kanan.
 aset('panser-tempur-ukraina-01', { nama: 'Panser tempur bermenara luar Ukraina 2001', kelompok: APC, acuan: 'BTR-3', tahun: 2001, ukuran: [2.9, 7.65, 2.8] }, K => {
   const [C, C2] = UKR, ys = [-2.4, -.98, .72, 2.1], zR = 2.0;
-  const H = laps(K, C, C2, {
+  const H = laps(K, C, C2, { kacaDepan: duaKaca(.42, -2.54, 1.78, .54, .26),
     sisi: [[-3.1, .52], [-3.7, 1.0], [-3.82, 1.18], [-2.7, 1.62], [-2.35, 1.94], [-2.1, zR], [.95, zR], [1.35, 2.2], [3.45, 2.2], [3.78, 1.9], [3.82, 1.4], [3.5, .56]], tampang: [[.72, .52], [.92, .8], [1.4, 1.18], [1.45, 1.36], [1.1, 1.98], [.98, 2.203]], denah: [[.8, -3.82], [1.2, -3.1], [1.45, -2.4], [1.45, 3.2], [1.34, 3.82]], iris: [[[1.25, -2.6, 1.5], [.72, -.42, .5]]],
     arch: ys.map(y => [y, .64, .86]), roda: rodaM(1.22, ys, .57, .35), loreng: loreng(-3.8, 3.8, 2.4, ['#8b8055', '#39402e']), lampu: [.84, -3.4, 1.44, .1, .02, true], ekor: [1.18, 1.5], kait: [.55, -3.5, .92, 3.66, .92], pintu: [[-.44, .36, 1.36, 1.94]], intip: [[-1.3, 1.7, .18], [1.0, 1.74, .18], [1.9, 1.74, .18]],
     palka: [...depanPalka(zR, -1.72), ...duaPalka(2.2, 2.05, { x: .46, p: .8 })], kisi: [[0, 3.1, 1.3, .5, 6]], alat: [-1, 1.4, 1.6], antena: [[.8, 1.6, 2.18, 1.9]], spion: [1.12, -2.3, 1.84],
@@ -89,7 +89,7 @@ aset('panser-intai-hongaria-70', { nama: 'Panser intai bermenara Hongaria 1970',
 // Ciri: seperti perahu rendah tanpa menara, empat roda besar dan roda perut kecil di antaranya, kabin rendah di tengah dengan jendela bertudung, geladak belakang panjang dua corong air.
 aset('kendaraan-intai-hongaria-64', { nama: 'Kendaraan intai amfibi tanpa menara Hongaria 1964', kelompok: INTAI, acuan: 'FUG (D-442) (tinggi badan)', tahun: 1964, ukuran: [2.5, 5.79, 1.91] }, K => {
   const [C, C2] = HUN, ys = [-1.72, 1.6], zR = 1.88;
-  const H = laps(K, C, C2, {
+  const H = laps(K, C, C2, { kacaDepan: duaKaca(.32, -1.2, 1.64, .44, .22),
     sisi: [[-1.95, .46], [-2.72, 1.0], [-2.84, 1.16], [-1.35, 1.42], [-1.0, 1.8], [-.85, zR], [.6, zR], [.85, 1.46], [2.6, 1.36], [2.88, 1.12], [2.5, .5]], tampang: [[.58, .46], [.84, .84], [1.12, 1.06], [1.16, 1.2], [.72, zR + .003]], denah: [[.62, -2.84], [1.16, -1.8], [1.16, 2.3], [.94, 2.88]],
     arch: ys.map(y => [y, .66, .72]), roda: rodaM(1.06, ys, .58, .36, { gaya: 'lama' }), pintu: [], intip: [[-.4, 1.62, .18], [.3, 1.62, .18]], lampu: [.7, -2.46, 1.34, .1, .06, true], ekor: [.86, 1.1], kait: [.4, -2.6, .84, 2.76, .84], palka: [['palkaa', [-.32, -.1, zR], { p: .8, a: .46, arah: 'kiri' }], ['palkab', [.32, -.1, zR], { p: .8, a: .46, arah: 'kanan' }]], kisi: [[-.42, 1.45, .6, .7, 7], [.42, 1.45, .6, .7, 7]], antena: [[-.8, .95, 1.42, 1.8]], alat: [1, .1, 1.26],
   });
@@ -100,7 +100,7 @@ aset('kendaraan-intai-hongaria-64', { nama: 'Kendaraan intai amfibi tanpa menara
 // Ciri: badan delapan roda dengan sisi tegak di atas roda, menara kerucut kecil bersenapan mendongak sangat tinggi dan alat bidik menonjol di kiri, knalpot panjang di pundak.
 aset('panser-angkut-rumania-71', { nama: 'Panser angkut roda delapan Rumania 1971', kelompok: DINGIN, acuan: 'TAB-71', tahun: 1971, ukuran: [2.83, 7.22, 2.7] }, K => {
   const [C, C2] = [CAT('#55604a'), CAT('#465039')], ys = [-2.1, -.8, .66, 1.96], zR = 2.08;
-  const H = laps(K, C, C2, {
+  const H = laps(K, C, C2, { kacaDepan: duaKaca(.42, -2.36, 1.86),
     sisi: [[-2.9, .52], [-3.5, 1.02], [-3.61, 1.22], [-2.55, 1.7], [-2.2, 2.0], [-1.98, zR], [3.1, zR], [3.52, 1.9], [3.61, 1.42], [3.2, .56]], tampang: [[.68, .52], [.92, .84], [1.36, 1.14], [1.415, 1.3], [1.36, 1.44], [.98, zR + .003]], denah: [[.78, -3.61], [1.415, -2.2], [1.415, 3.0], [1.24, 3.61]],
     arch: ys.map(y => [y, .62, .84]), roda: rodaM(1.2, ys, .55, .34, { gaya: 'lama' }), lampu: [.8, -3.3, 1.5, .1, .02, true], ekor: [1.1, 1.4], kait: [.5, -3.36, .94, 3.4, .92], palka: [...depanPalka(zR, -1.62), ['palkaa', [-.42, 1.2, zR], { p: .7, a: .56, arah: 'kiri' }]], pintu: [[-.4, .24, 1.4, 1.98, { sisi: -1 }], [1.05, 1.75, 1.4, 1.98]], intip: [[-1.3, 1.78, .16], [.7, 1.78, .16]], kisi: [[-.42, 2.5, .7, .7, 7], [.42, 2.5, .7, .7, 7]], antena: [[.8, 1.9, zR - .02, 1.9]], alat: [1, -.6, 1.6],
   });

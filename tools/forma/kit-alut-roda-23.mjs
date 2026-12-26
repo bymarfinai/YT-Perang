@@ -2,7 +2,7 @@
 // Meter ukuran asli · depan = −y · tapak z = 0 · tanpa lambang/angka/tulisan. Alat: kit-alut-roda.mjs, -10, dan -21.
 // Pakai: node tools/forma/kit-alut-roda-23.mjs [kunci…] → FORMA=… node tools/forma-build.mjs <kunci>. Catatan: qa/alutsista/kit-alut-roda-gelombang-2.md
 import { kotak, silinder, bubut, pipa, prismaX, prismaY, pita, deret, DUA, P, CAT, BESI, HITAM, SENJATA, KACA, KARET, KANVAS, gulungan, jeriken, tulis } from './alat-perang.mjs';
-import { buat, daftarkan, gabung, W, belang, stasiun, cincinTembak, menaraSegi, asap, rak, peti, kisi, spatborKotak, tutup, bemper, sekel, LARAS } from './kit-alut-roda.mjs';
+import { buat, daftarkan, gabung, W, belang, stasiun, cincinTembak, menaraSegi, asap, rak, peti, kisi, spatborKotak, tutup, bemper, sekel, LARAS, segi } from './kit-alut-roda.mjs';
 import { serep } from './kit-alut-roda-3.mjs';
 import { laps, tong, MG } from './kit-alut-roda-10.mjs';
 import { loreng, rodaM, duaPalka, depanPalka } from './kit-alut-roda-21.mjs';
@@ -35,9 +35,9 @@ aset('kendaraan-antiranjau-inggris-08', { nama: 'Kendaraan antiranjau pelat teba
   const [C, C2] = PAS, ys = [-1.75, 1.6], zR = 2.62;
   const H = laps(K, C, C2, {
     sumur: [0, .3, zR], sisi: [[-2.75, .82], [-2.86, 1.05], [-2.84, 1.6], [-1.86, 1.76], [-1.6, 2.44], [-1.4, zR], [2.7, zR], [2.88, 2.44], [2.88, 1.05], [2.6, .8]], tampang: [[.3, .8], [.98, 1.2], [1.14, 1.4], [1.16, 2.3], [1.0, zR + .003]], denah: [[.78, -2.86], [.86, -1.9], [1.16, -1.6], [1.16, 2.88]], rangka: [-2.7, 2.7, .74, .38, .16], roda: { x: 1.05, ys, R: .6, Wd: .36, gaya: 'modern', suspensi: 'daun' },
-    kacaDepan: [[-.44, .72, 2.12, .42, -1.72], [.44, .72, 2.12, .42, -1.72]], kacaSisi: [[-1.05, .5, 2.12, .38]], radiator: [1.32, 1.1, .4, 8], lampu: [.9, -2.72, 1.24, .1, .06], ekor: [1.0, 1.5], spion: [1.08, -1.7, 1.94], pintu: [[-1.36, -.62, 1.42, 2.46]], antena: [[-.8, 2.6, zR - .02, 2], [.8, 2.6, zR - .02, 2]], palka: duaPalka(zR, 1.7, { p: .6 }), injak: [-1.4, -.6, 1.06, .22, 1.0],
+    kacaDepan: [[-.44, .72, 2.12, .42, -1.72], [.44, .72, 2.12, .42, -1.72]], kacaSisi: [[-1.05, .5, 2.12, .38], [.2, .36, 2.12, .22], [1.05, .36, 2.12, .22], [1.9, .36, 2.12, .22]], radiator: [1.32, 1.1, .4, 8], lampu: [.9, -2.72, 1.24, .1, .06], ekor: [1.0, 1.5], spion: [1.08, -1.7, 1.94], pintu: [[-1.36, -.62, 1.42, 2.46]], antena: [[-.8, 2.6, zR - .02, 2], [.8, 2.6, zR - .02, 2]], palka: duaPalka(zR, 1.7, { p: .6 }), injak: [-1.4, -.6, 1.06, .22, 1.0],
   });
-  DUA.forEach(([s, sd]) => { H.pelat(`pelat_${sd}`, s, [-.45, 2.75], [1.36, 2.36], .16, C, .08); H.pelat(`pelat_garis_${sd}`, s, [-.4, 2.7], [1.82, 1.87], .175, C2, 0); [.2, 1.05, 1.9].forEach((y, i) => K.add(`kaca_sisi${i}_${sd}`, kotak(.03, .36, .22, s * 1.325, y, 2.12, .01), KACA)); });
+  DUA.forEach(([s, sd]) => { H.tempel(`pelat_${sd}`, `${prismaX(segi(-.45, 2.75, 1.36, 2.36, .08), s > 0 ? .3 : -3, s > 0 ? 3 : -.3)}${[.2, 1.05, 1.9].map(y => ` | cut(${kotak(9, .44, .3, 0, y, 2.12, .02)})`).join('')}`, .16, C); H.pelat(`pelat_garis_${sd}`, s, [-.4, 2.7], [1.82, 1.87], .175, C2, 0); });
   pitaSpat(K, 'spatbor', segiSpat(-1.75, .6), .82, 1.26, C); pitaSpat(K, 'spatbor_belakang', segiSpat(1.6, .6), .9, 1.26, C); buritan(H, C2, .72, 1.2, 2.46); bemper(K, 'bemper', -2.92, .84, 2.2, .28, C2); K.add('jeruji', gabung([...deret(1.24, 1.6, 4).map(z => kotak(1.2, .03, .03, 0, -2.95, z)), ...DUA.map(([s]) => kotak(.04, .04, .72, s * .6, -2.94, 1.28))]), HITAM); penembak(K, C2, .2, zR); asapDua(K, 1.0, -1.2, zR + .02, { jumlah: 3 }); 
 });
 // Ciri: panser mungil sangat rendah berhidung panjang landai tanpa jendela depan besar, empat roda besar relatif badan, palka komandan bundar berperiskop dan senapan bertiang.

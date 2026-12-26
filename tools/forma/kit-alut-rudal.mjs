@@ -9,6 +9,7 @@
 // Aset didaftarkan lewat aset(kunci, data, fn): fn(K) mengisi K dan mencatat K.part(id, poros, {induk, gerak}) serta K.duduk(…) sendiri,
 //   jadi poros/anak/gerak/titik di DATA selalu cocok dengan bentuknya. Titik & poros ditulis dalam koordinat Sculta (x, y, z), diubah otomatis ke engine.
 // Pakai: node tools/forma/kit-alut-rudal.mjs [kunci…]
+import { ruangKaca, isiSopir } from './kaca-ruang.mjs';
 import * as A from './alat-perang.mjs';
 import {
   Rakit, badan, sirip, kotak, silinder, bola, pipa, prismaX, prismaY, prismaZ, bubut, bubutY, bubutX, deret, lingkar, pita, susut, rrect, cr, kursi, kemudi, papanJarum, tuas,
@@ -66,12 +67,13 @@ export const muda = (h, k = .15) => '#' + [1, 3, 5].map(i => { const v = parseIn
 // kulit digelembungkan g meter dari pusatnya → lapisan tipis yang ikut lekuk (karet kaca, garis pintu, loreng)
 export const gembung = (kulit, [x, y, z], [a, b, c], g = .006) => `${kulit} | move${P(-x, -y, -z)} | scale${P(1 + g / a, 1 + g / b, 1 + g / c)} | move${P(x, y, z)}`;
 const kotakBatas = poli => { const a = [0, 1].map(i => Math.min(...poli.map(p => p[i]))), b = [0, 1].map(i => Math.max(...poli.map(p => p[i]))); return [a, b]; };
+// K.pusatLoreng = { nama: [x,y,z] }: pusat gembung lain, untuk lambung berhidung landai yang lorengnya masih menempel di lerengnya
 // loreng: pita bergelombang besar pada kulit yang sama. benih = pola, n = jumlah bercak, warna = [hex, …]
 export function loreng(K, nama, kulit, c, h, warna, { benih = 1, n = 3, sumbu = 'y' } = {}) {
   let a = benih * 97 + 13;
   const acak = () => (a = (a * 16807) % 2147483647) / 2147483647, tebal = Math.max(.007, Math.max(...h) * .0016);
   warna.forEach((w, j) => {
-    const kel = K.sementara(gembung(kulit, c, h, tebal * (1 + j * .6)));   // tiap warna selapis lebih luar supaya tidak berkelip di tempat bertumpuk
+    const kel = K.sementara(gembung(kulit, K.pusatLoreng?.[nama] || c, h, tebal * (1 + j * .6)));   // tiap warna selapis lebih luar supaya tidak berkelip di tempat bertumpuk
     const bercak = deret(-1, 1, n * 2 + 1).filter((_, i) => i % 2 === (j % 2)).slice(0, n + 1).map(u => {
       const pusat = u + (acak() - .5) * .25, lb = (.55 + acak() * .5) / (n * 2), miring = (acak() - .5) * .5;
       const kiri = deret(-1.15, 1.15, 6).map(v => [pusat - lb * (.7 + acak() * .7) + miring * v, v]), kanan = deret(-1.15, 1.15, 6).map(v => [pusat + lb * (.7 + acak() * .7) + miring * v, v]);
@@ -588,6 +590,7 @@ aset('peluncur-roket-berat-12-87', { ...PR, nama: 'Truk peluncur 12 roket berat 
   petiSamping(K, 'peti_l', -1, -1.5, -.75, .95, 1.0, 1.5, .5, cat, { sekat: 2 }); petiSamping(K, 'peti_r', 1, 1.5, -.75, .95, 1.0, 1.5, .5, cat, { sekat: 2 });
   K.add('geladak', kotak(2.7, 7.9, .07, 0, 1.75, zr + .06, .015), cat2); DUA.forEach(([s, n]) => dongkrak(K, 'kaki' + n, s, s * 1.28, .55, 1.3, { cat: cat2, r: .09 }));
   peluncurPipa(K, { titik: titikDuaBelas(2.42, .165), y0: -2.2, y1: 5.6, r: .163, yT: 3.0, zT: zr + .1, yp: 4.3, zp: 1.72, cat, cat2, roket: 1, pelat: 5, R0: .95, naik: -.96, hidung: CAT('#70765c') });
+  ruangKaca(K, { badan: /^(kabin_awak|awak_pintu)$/, ruang: [kotak(.88, 1.58, 1.23, 1.0, -3.15, 2.05)], kaca: /^awak_kaca$/, bingkai: cat2 }); isiSopir(K, { a: 'awak_', jok: [[1.0, -3.0, 1.62]], lantai: 1.435, w: .46 });
 });
 
 /* ---------- 9A52-4 (Tornado generasi baru di KamAZ) ---------- P 11,20 × L 2,50 × T 3,10. Ciri: kabin datar KamAZ delapan roda, satu paket enam pipa 300 mm berbingkai kotak, dongkrak belakang. */
@@ -714,6 +717,7 @@ aset('peluncur-roket-berat-12-04', { ...PR, nama: 'Truk peluncur 12 roket berat 
   K.add('ruang_awak', kotak(2.9, 1.15, 1.45, 0, -3.1, 2.05, .05), cat); kisi(K, 'awak_kisi', 0, -3.1, 2.78, 2.0, .7, 'z', 7, cat2); DUA.forEach(([s, n]) => { K.add('awak_pintu' + n, kotak(.03, .8, 1.2, s * 1.455, -3.1, 2.02, .01), cat2); K.add('awak_kaca' + n, kotak(.03, .4, .3, s * 1.465, -3.1, 2.4), KACA); petiSamping(K, 'peti' + n, s, s * 1.5, -.55, 1.2, .95, 1.42, .5, cat, { sekat: 3 }); dongkrak(K, 'kaki' + n, s, s * 1.3, 3.2, 1.3, { cat: cat2, r: .095 }); });
   K.add('geladak', kotak(2.8, 8.3, .07, 0, 1.75, zr + .06, .015), cat2);
   peluncurPipa(K, { titik: titikDuaBelas(2.62, .165, .16), y0: -2.2, y1: 5.6, r: .163, yT: 3.0, zT: zr + .1, yp: 4.4, zp: 1.88, cat, cat2, roket: 2, pelat: 6, R0: .95, hidung: CAT('#70765c') });
+  ruangKaca(K, { badan: /^(ruang_awak|awak_pintu[lr])$/, ruang: [kotak(2.78, 1.03, 1.33, 0, -3.1, 2.05)], kaca: /^awak_kaca[lr]$/, bingkai: cat2 }); isiSopir(K, { jok: [-.95, 0, .95].map(x => [x, -3.0, 1.62]), lantai: 1.385, w: .48 });
 });
 /* PHL-16 / PCL-191: P 12,20 × L 3,05 × T 3,40 (perkiraan foto). Ciri: dua kotak roket persegi panjang (4 roket 370 mm per kotak) rata tinggi di belakang kabin, bisa diganti dua rudal besar. */
 aset('peluncur-roket-berat-pod-19', { ...PR, nama: 'Truk peluncur roket jarak jauh 2019', acuan: 'PHL-16 (PCL-191)', tahun: 2019, ukuran: [3.05, 12.2, 3.4] }, K => {
@@ -766,6 +770,7 @@ aset('peluncur-roket-dua-blok-85', { ...PR, nama: 'Truk peluncur 40 roket 1985',
   petiSamping(K, 'peti_l', -1, -1.24, -.6, .9, .7, 1.15, .5, cat, { sekat: 2 }); tangkiSolar(K, 'tangki', 1, 1.24, .1, .85, .3, 1.2, cat2);
   K.add('geladak', kotak(2.4, 4.9, .07, 0, 1.85, zr + .06, .015), cat2); DUA.forEach(([s, n]) => dongkrak(K, 'kaki' + n, s, s * 1.08, 4.05, 1.2, { cat: cat2 }));
   peluncurPipa(K, { titik: [-1, 1].flatMap(s => kisiTitik(5, 4, .185, .185, s * .56, 2.55)), y0: .35, y1: 3.7, r: .084, yT: 2.3, zT: zr + .1, yp: 2.9, zp: 1.85, cat, cat2, roket: 17, pelat: 4, hidung: CAT('#6d7358') });
+  ruangKaca(K, { badan: /^pos_(awak|pintu[lr])$/, ruang: [prismaX([[-2.28, 1.27], [-2.28, 2.48], [-2.17, 2.65], [-.98, 2.65], [-.87, 2.48], [-.87, 1.27]], -1.13, 1.13)], kaca: /^pos_kaca[lr]$/, bingkai: cat2 }); isiSopir(K, { jok: [-.75, 0, .75].map(x => [x, -1.45, 1.55]), lantai: 1.27, w: .46 });
 });
 
 /* ---------- LRSVM Morava ---------- P 7,20 × L 2,50 × T 2,95 (perkiraan). Ciri: truk pendek enam roda, dua modul campuran (pipa 122 mm di satu sisi, pipa 262/128 mm di sisi lain). */

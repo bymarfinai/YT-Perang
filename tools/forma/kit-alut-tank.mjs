@@ -25,7 +25,7 @@ T('tank-ringan-menara-17', { nama: 'Tank kecil bermenara 1917', kelompok: PD1, a
     K.add('per', `${silinder(.05, .5, s * .7, -.75, .98, 'y', 12)} | add(${silinder(.03, .8, s * .7, -.7, .98, 'y', 8)})`, BESI);
     K.add('tiang_rol', `${kotak(.04, .06, .5, s * .62, -.45, 1.0)} | add(${kotak(.04, .06, .5, s * .62, .75, 1.0)})`, K.W.c);
   });
-  kaki(K, { x: .69, w: .32, R: .1, lebar: .2, ban: 0, roda: deret(-1.15, 1.3, 8), gigi: [1.78, .68, .28], pemalas: [-1.72, .62, .5], idler: { gaya: 'jari', n: 8, ban: .08, cat: KAYU, dobel: false }, rol: deret(-1.0, 1.1, 5).map(y => [y, 1.1]), rr: .05, pola: 'pelat', pitch: .22, t: .045, lengan: '', bb: .42, dobel: false, kendur: .01 });
+  kaki(K, { x: .69, w: .32, R: .1, lebar: .2, ban: 0, roda: deret(-1.15, 1.3, 8), gigi: [1.78, .68, .28], pemalas: [-1.72, .62, .5], idler: { isi: .65, gaya: 'jari', n: 8, ban: .08, cat: KAYU, dobel: false }, rol: deret(-1.0, 1.1, 5).map(y => [y, 1.1]), rr: .05, pola: 'pelat', pitch: .22, t: .045, lengan: '', bb: .42, dobel: false, kendur: .01 });
   baut(K, 'keling_sisi', DUA.flatMap(([s]) => deret(-.5, 1.6, 9).map(y => [s * .505, y, 1.14 - Math.max(0, y - 1.1) * .1])), .017, 'x');
   // pintu sopir dua daun depan + celah intip
   K.add('pintu_sopir', `${kotak(.36, .04, .42, -.19, -.7, 1.2, .01, [-14, 0, 0])} | add(${kotak(.36, .04, .42, .19, -.7, 1.2, .01, [-14, 0, 0])})`, K.W.b);
@@ -490,7 +490,7 @@ T('tank-berat-menara-panjang-44', { nama: 'Tank berat raksasa 1944', kelompok: P
 T('tank-super-berat-44', { nama: 'Tank super berat 1944', kelompok: PD2, acuan: 'Panzer VIII Maus', tahun: 1944, ukuran: [3.71, 10.2, 3.63] }, ['#ad9a6a', '#96855b', '#6f7550', '#87634a'], K => {
   K.luas = [-4.3, 4.6, 1.8, 2.2]; const zt = 2.08;
   lambung(K, { sisi: [[-4.45, 1.15], [-4.0, .52], [3.9, .52], [4.55, 1.2], [4.5, 1.75], [4.2, 2.0], [-3.2, zt], [-4.4, 1.35]], tampang: [[.72, 0], [.72, 1.02], [1.84, 1.03], [1.84, 1.76], [1.72, zt + .02], [1.72, 4]] });
-  DUA.forEach(([s]) => K.kulitC('rok', `${prismaX([[-3.6, .62], [-4.05, 1.1], [4.1, 1.1], [3.6, .62], [3.3, .52], [-3.3, .52]], s * 1.79 - .05, s * 1.79 + .05)} | bevel(sharp,0.012)`));
+  DUA.forEach(([s]) => K.kulitC('rok', `${prismaX([[-3.6, .62], [-4.05, 1.1], [4.1, 1.1], [3.6, .62], [3.3, .52], [-3.3, .52]], s * 1.80 - .05, s * 1.80 + .05)} | bevel(sharp,0.012)`));
   kaki(K, { x: 1.2, w: 1.05, R: .27, lebar: .6, roda: deret(-2.9, 2.8, 12), gigi: [3.7, .82, .4], pemalas: [-3.72, .82, .38], idler: { gaya: 'datar' }, ban: .06, karet: BESI, rol: [], pola: 'gerigi', pitch: .22, t: .06, bb: .7, kendur: .02, jalanAtas: 1, gaya: 'datar' });
   palkaTank(K, 'palkas', { x: -.45, y: -2.85, z: zt - .01, r: .3, di: 'lambung', orang: 'sopir' }); periskopLuar(K, 'periskop', [[-.45, -3.24, zt - .02], [.1, -3.2, zt - .02]]); lampu(K, 'lampu', [[0, -3.95, 1.62]], .1, { jaga: false }); kaitTank(K, 'kait', [[-.9, -4.4, 1.0], [.9, -4.4, 1.0]]); kaitTank(K, 'kait_belakang', [[-.9, 4.5, 1.15], [.9, 4.5, 1.15]], 1);
   DUA.forEach(([s]) => { kisi(K, 'kisi', { x: s * 1.15, y: -1.9, z: zt + .004, w: .9, d: .9, n: 8 }); kisi(K, 'kisi_b', { x: s * 1.15, y: 3.55, z: 2.028, w: .8, d: .8, n: 7, rx: -.6 }); }); K.add('tangki_luar', `${silinder(.36, 2.1, 0, 4.72, 1.75, 'x', 26)} | add(${kotak(.08, .5, .1, -.7, 4.5, 1.72)}) | add(${kotak(.08, .5, .1, .7, 4.5, 1.72)})`, K.W.b); K.ulang('tangki_pita', silinder(.375, .06, 0, 0, 0, 'x', 26), [[-.7, 4.72, 1.75], [.7, 4.72, 1.75]], K.W.c);
