@@ -42,6 +42,8 @@ Kedua jalur memakai sumber yang sama:
   - **Cacat bentuk senjata dan aset berkedip sudah dibetulkan (25 Des 2026)**: 9 senjata/amunisi, dan 88 aset yang wajib (sekarang 0).
   - Perubahan generatornya (`tools/forma/perbaikan-alutsista-25des.patch`) **sudah dipasang** (ada di `main`); jangan dipasang lagi.
 - **Aset khusus cerita 042–048** (bukan stok alutsista): satu kit per episode, `kit-old666`, `kit-johnston`, `kit-holtzwihr`, `kit-stnazaire`, `kit-venturer`, `kit-raseiniai`, `kit-wake`, plus peta kertas `kit-peta-cerita`. Data poros, gerak, dan titiknya digabung di `tools/forma/stok-cerita.mjs`; alat bersamanya `tools/forma/alat-cerita.mjs` (pohon, lubang peluru, `hancur()` untuk versi rusak).
+  - Disesuaikan dengan naskah versi urgensi (26 Des 2026): 10 benda baru (pita foto, rakit penolong, alat set film, pita peluru, lampu isyarat, tangga, jam dinding, truk terbakar), ledakan Kisaragi pindah ke buritan. Total 89 aset baru, semua bertekstur. Titik ujung laras, jarak roda, dan tempat awak ada di `qa/eps0NN/ASET-0NN.md` bagian "Titik untuk adegan".
+  - Bagian bergerak di atas permukaan: pakai opsi `lepas` (PANDUAN-ASET §3b) supaya tidak meninggalkan bayangan di tekstur.
   - Potret: `potret.mjs` punya `--timpa <folder>` (pakai `.glb` lain tanpa menyalin ke `assets/`), `--susun` (benda pasangan), `--tanah 0`, `--laut <y>`, `--langit`. Lembar per episode: `tools/forma/lembar-episode.py`.
 - Khusus satu episode motion, tekstur aset bisa dikecilkan tanpa mengubah aslinya: tulis `kunci @1024` di `glb.txt`.
 - **Cek tekstur melar**: `python tools/forma/cek-melar.py <kunci…>` sesudah tanam tekstur, wajib di bawah 1%.
