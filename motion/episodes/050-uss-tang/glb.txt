@@ -8,3 +8,5 @@ pelampung-tali-44 @512
 kapal-perusak-bulan-42 @1024
 kapal-kargo-konvoi-42 @512
 jala-panjat-62 @512
+genggam-teropong-dua @512
+senapan-bolt @512

@@ -52,7 +52,6 @@ Sisa yang dibiarkan sesudah dilihat gambarnya:
 ## Rombak bidikan (26 Des 2026, menurut `motion/PENGGAMBARAN-ADEGAN.md`)
 
 `cek-bidikan.cjs`, sebelum → sesudah: dekat 22% → 35%, muka 11% → 35%, kamera 0,23 → 0,45, bidikan 24 → 28 (3,1 → 2,6 dtk/bidikan).
-Lembar gambarnya: `qa/eps050/satu-per-bidikan.jpg` (dibuat sebelum pelaut di `cina` dibuat menoleh).
 
 | Adegan | Sekarang (yang kalah) | Jadikan: siapa dan tangannya / depan–tengah–belakang / awal → akhir / ukuran / cahaya |
 |---|---|---|
@@ -73,9 +72,26 @@ Lembar gambarnya: `qa/eps050/satu-per-bidikan.jpg` (dibuat sebelum pelaut di `ci
 
 Dibiarkan (sudah kuat): hitung, gerak lambat, kena, air, turun, akhir.
 
+## Arahan ulang 11 adegan (26 Des 2026, tabel "050 USS Tang" di `motion/PENGGAMBARAN-ADEGAN.md`)
+
+`cek-bidikan.cjs`, sebelum → sesudah: dekat 35% → 44%, muka 35% → 44%, kamera 0,45 → 0,55, bidikan 28 → 32 (2,6 → 2,3 dtk/bidikan). Lembar gambarnya: `qa/eps050/satu-per-bidikan.jpg`.
+
+| Adegan | Sekarang jadi | Tercapai |
+|---|---|---|
+| hook | torpedo menyembur ke kamera; potong ke pengawas yang lega, menoleh ke laut, lalu kaget; pendar melengkung di belakangnya | ya |
+| atas | peta 1,5 dtk; lalu setinggi air, pendar melaju ke kamera di sisi lambung | ya |
+| cina | pengawas berteropong, muka kena cahaya api, kapal terbakar lebih dekat; lalu menurunkan teropong dan menoleh | ya |
+| tang | menyusuri geladak melewati orang dan meriam, potong ke muka pengintai di menara | sebagian: tidak berakhir di bahu penembak, orang geladak cuma lewat |
+| kena | dari anjungan: kilat di belakang, semua terlempar; lalu satu gambar luar pendek | sebagian: buritan terangkat tertutup semburan air |
+| ruang | miring, lampu darurat merah berdenyut, air di lantai, asap; satu terpeleset, satu menariknya sambil berpegangan | ya |
+| api | api di celah pintu, asap keluar, tangan tersentak, lalu muka menoleh | ya |
+| alat | tambah bidikan tangan di katup dan tali; asap makin turun | ya, tapi tangannya cuma kelihatan memegang, bukan jelas memutar |
+| pagi | satu muka dekat, yang lain berjarak, percikan ombak lewat lensa, satu melambai | ya, tapi yang melambai jauh dan kecil |
+| tawanan | duduk di lantai geladak, kepala tertunduk, penjaga di pinggir bingkai | sebagian: laras cuma kelihatan ujungnya |
+| akhir | garis 2 dtk, lalu laut malam setinggi mata; satu lingkaran pendar pelan-pelan hilang | ya |
+
 Yang masih kurang:
-- `atas` masih tanpa orang dan bagian laut petanya lebih dari sepertiga layar.
-- `sembilan` dan `ekor`: mukanya hampir tidak kelihatan.
-- Muka di separuh pertama `tawanan` kecil (sekitar seperempat layar).
-- Tujuh temuan ringan `cek-tembus` di gerbang (terberat 2): kepala dan tangan sedikit bergerak (api, cina, mesin, tawanan), kaki menggantung di ranjang, kaki kapten bergeser waktu berputar.
-- Temuan `cek-gerak` baru di 44.98 dan 62.7: pindah gambar di tengah adegan, bukan benda hilang.
+- `sembilan` dan `ekor`: mukanya hampir tidak kelihatan (tidak diminta diubah).
+- Sepuluh temuan ringan `cek-tembus` (terberat 2,1): kepala dan tangan sedikit bergerak, dua pasang tawanan seirama, kaki kapten bergeser waktu berputar, dan tiga orang terangkat di `kena` (sengaja, terlempar ledakan).
+- Temuan `cek-gerak` di tengah adegan: pindah gambar, bukan benda hilang.
+- Miringnya ruang torpedo dipasang sekali di awal (`RT_.rotation`), jangan di `ruang()`: kamera dihitung lebih dulu, jadi gambarnya bisa meleset.
