@@ -97,3 +97,7 @@ Yang masih kurang:
 - Sembilan temuan ringan `cek-tembus` (terberat 2,0): kepala dan tangan sedikit bergerak, kaki kapten bergeser waktu berputar, dan tiga orang terangkat di `kena` (sengaja, terlempar ledakan).
 - Temuan `cek-gerak` di tengah adegan: pindah gambar, bukan benda hilang.
 - Miringnya ruang torpedo dipasang sekali di awal (`RT_.rotation`), jangan di `ruang()`: kamera dihitung lebih dulu, jadi gambarnya bisa meleset.
+
+## Sudut baru dan tangan (26 Des 2026)
+
+Tabel di atas adalah riwayat; yang berlaku sekarang ada di `rencana.md` bagian "Putaran sudut dan tangan". `cek-tembus.cjs`: 0 temuan.

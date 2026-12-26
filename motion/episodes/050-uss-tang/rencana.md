@@ -28,3 +28,31 @@
 | 18 | up. Out of eighty seven, nine live. | orang mengerjakan | satu awak memanjat jala | menoleh ke atas, tangannya bertemu tangan penolong | 2,9 | 041 `pompa` |
 | 19 | O'Kane's one of them, and they're prisoners until the war ends. | benda tunggal | pintu jeruji, kapten dari belakang di baliknya | pintu berayun dan terkunci di depan kita, lalu cahaya jendela menyapu dinding berkali-kali | 3,9 | 039 `tigahari` |
 | 20 | She'd fired twenty four torpedoes on that trip. And the last one came back. | senyap | tumpukan 24 torpedo, lalu topi pelaut putih di dasar laut | melesat satu per satu sampai habis; yang terakhir pergi lalu kembali; di dasar, topi putih turun dan hinggap di depan haluan yang diam | 8,5 | 039 `mendarat`, `tutup` |
+
+## Putaran sudut dan tangan (26 Des 2026)
+
+| # | Kamera ada di mana | Tangan memegang apa |
+|---|---|---|
+| 1 | di dalam tabung torpedo, lalu di muka awak di anjungan | roda kemudi |
+| 2 | di jalur torpedo, bawah air | - |
+| 3 | tegak dari atas, lalu menunggang torpedo yang memutar balik | - |
+| 4 | di balik lensa teropong pengintai, lalu di sampingnya | teropong, dua tangan |
+| 5 | menempel di dinding menara | kuas |
+| 6 | belakang kapten, depan roda, lalu di samping baling-baling | roda kemudi |
+| 7 | tinggi di belakang buritan, diam terhadap laut | pagar |
+| 8 | depan anjungan, lalu di samping torpedo | roda kemudi, pagar |
+| 9 | setinggi geladak, di sebelah awak | - (terhuyung) |
+| 10 | setinggi air | - (berenang) |
+| 11 | dari bawah, kapal turun tegak ke dasar | - |
+| 12 | luar lambung yang dibelah | tepi ranjang |
+| 13 | rendah di samping roda pintu | roda pintu, dua tangan |
+| 14 | dari bawah kantong napas | selang napas, dua tangan |
+| 15 | di ruang palka, garis air melewati lensa | selang napas, tali |
+| 16 | dari atas, menyusuri tali | tali, dua tangan |
+| 17 | menembus lubang pelampung | pelampung, dua tangan |
+| 18 | di bahu penolong, melihat ke bawah jala | jala; penolong menggenggam lengan yang selamat |
+| 19 | luar jeruji | - (duduk) |
+| 20 | depan tumpukan torpedo, lalu di pasir dekat topi | - |
+
+Juri putaran 2 (terakhir): 9,8, sudut berani 50%, belum lulus karena adegan 18 (tangan penolong menembus kepala).
+Adegan 18 sudah dibetulkan sesudahnya dan **tidak dinilai ulang**. `cek-tembus`: 0 temuan.
