@@ -1,0 +1,76 @@
+# 046 — tegang yang sunyi: tidak ada tembakan. Dengung motor listrik, detak baling-baling yang makin rapat, bisikan, desis torpedo lewat, sunyi, satu dentuman dalam.
+# Detiknya sama dengan konstanta di scene (TL4, TH, SL, tPan, tLol, tMes, tMen).  Pakai (root repo): <venv>/python motion/episodes/046-venturer-u864/sfx.py <keluar.wav>
+import sys, os; R = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../..')); sys.path.insert(0, R + '/motion/kit')
+from suara import *
+kt = kata(R + '/output/mf/046-venturer-u864/kata.js'); TOTAL = 78.0; C = Campur(TOTAL)
+dalam, buru, nor, uboat, dengar, jam, peta, titik, putus, luncur, hindar, kena_, hilang, pulang, akhir = kt('you') - .15, kt('its') - .15, kt('its', 1) - .15, kt('the') - .1, kt('the', 1) - .1, kt('one', 1) - .12, kt('but', 1) - .1, kt('hes', 2) - .12, kt('he', 2) - .15, kt('all') + .1, kt('now') - .12, 60.35, kt('all', 1) + .55, kt('launders', 1) - .15, kt('and', 8) - .2
+tPan, tLol, tMes, tLaut, tTab, tKru, tMen, SLa, TH = kt('batteries') - .12, kt('and', 2) - .08, kt('but') - .1, kt('its', 4) - .1, kt('fires') - .1, kt('on', 1) + .1, kt('make') - .1, 58.1, (54.75, 56.45, 57.80)
+def rms(x, r): return x * r / (np.sqrt(np.mean(x ** 2)) + 1e-9)
+def dalamair(d, b): return rms(saring(der(d, b), None, 190) * lambat(d, b + 1, .7, .6, 1) + .10 * saring(der(d, b + 2), 260, 900, 1) * lambat(d, b + 3, 1.3, .3, 1), .045)                                  # gemuruh laut dari dalam
+def motor(d, b, f=62.): t = T(d); return rms(sum(nada(f * k * (1 + .003 * np.sin(TAU * .4 * t + k))) / k ** 1.1 for k in (1, 2, 3, 5)) * lambat(d, b, 2, .85, 1) + .25 * saring(der(d, b + 1), 90, 500, 1), .040)      # motor listrik merayap
+def baling(d, b, hz, f=170., batuk=0.):                                                                                                                                                                  # baling-baling di dalam air: syuh-syuh-syuh; hz boleh fungsi u 0..1
+    t = T(d); k = np.broadcast_to(np.asarray(hz(t / d) if callable(hz) else hz, float), t.shape); ph = np.cumsum(k) / SR; e = np.exp(-((ph % 1) * 4.2)) * np.minimum(1, (ph % 1) * 14); aks = 1 - .4 * ((np.floor(ph) % 3) > 0)
+    x = (saring(der(d, b), 180, 1100, 1) + .8 * nada(f * .5, d) * .5 + .4 * coklat(d, b + 1, 160) * .3) * e * aks
+    if batuk: x = x * (1 - batuk * (np.sin(TAU * 1.05 * t) + np.sin(TAU * 1.73 * t + 1) > .9))
+    return rms(x, .045)
+def torpedo(b, lama, v, dekat, pas=.5):                                                                                                                                                                 # desis + siul baling-baling; paling dekat di pas*lama
+    t = T(lama) - lama * pas; j = np.sqrt((t * v) ** 2 + dekat ** 2)
+    s = lambda d: .55 * saring(der(d, b), 900, 5200, 1) + .5 * saring(der(d, b + 1), 220, 900, 1) + .16 * (nada(410 * (1 + .01 * lambat(d, b, 30))) + .6 * nada(823, d)) * lambat(d, b + 2, 60, .4, 1); return tutup(lewat(j, s, 12), .15, .3)
+def bisik(d, b): t = T(d); e = np.clip(np.sin(TAU * 3.3 * t + 1.4 * np.sin(TAU * .8 * t + b)), 0, 1) ** .7; return tutup(rms(reso(der(d, b), [900, 1700, 2900], 5) * e, .05), .04, .12)
+def detik(b, v=1.): return denting(b, (2100, 3700), .012) * v
+def embus(b, d=.9): t = T(d); return tutup(norm(saring(der(d, b), 160, 2600, 1) * np.minimum(1, t / .03) * np.exp(-t / .30) + .9 * nada(70 * np.exp(-t * 5) + 34) * turun(d, .22, .004)), .002, .2)    # udara mampat menendang torpedo
+def ruang(a, z, v=1., b=0): C(a, motor(z - a + .1, 200 + b), .85 * v); C(a, dalamair(z - a + .1, 230 + b), .55 * v)
+# 1 dari gelap: laut dalam, satu kapal merayap
+C(0, dalamair(dalam + .1, 1), 1.5); C(0, baling(dalam + .1, 2, 2.6), 1.1, .1); C(.12, denting(3, (196, 294, 392), 1.1), .16, 0, .5); C(1.9, erang(1.5, 4, 58, .8), .32, -.3, .4, 'lambung mengerang')
+# 2 ruang kendali, panel baterai
+ruang(dalam, buru, 1.1, 1); C(dalam + .10, gedebuk(5, 90, .05), .20, .3); C(dalam + .45, bisik(.6, 6), .22, -.4, .2); C(tPan, denting(7, (480, 1130, 2100), .05), .22, .1); C(tPan, tutup(rms(nada(118, buru - tPan) + .5 * nada(236, buru - tPan), .03), .1, .1), .6); C(kt('running') + .05, denting(8, (900, 1700), .03), .20, .2, .1, 'jarum turun')
+# 3 kejar-kejaran: detak lawan makin rapat, lalu lolos menjauh
+z = tLol - buru; C(buru, dalamair(z + .1, 10), 1.2); C(buru, baling(z + .1, 11, lambda u: 4.2 + 1.2 * u), .85, .15, .12, 'baling-baling U-864'); C(buru, baling(z + .1, 12, 2.4, 120), .55, -.4); C(kt('changing') - .5, torpedo(13, 2.0, 7, 9), .30, .4, .3); C(11.6, erang(1.2, 14, 64, .9), .30, .3, .4)
+z = nor - tLol; C(tLol, dalamair(z, 15), 1.2); C(tLol, baling(z, 16, lambda u: 5.2 - .8 * u) * np.linspace(1.5, .25, N(z)), 1.3, .1, .2, 'lolos'); C(tLol, tutup(rms(motor(z, 17), .05) * np.linspace(1, .3, N(z)), .1, .2), .7)
+# 4 permukaan Norwegia: angin, laut, pipa napas
+z = uboat - nor; C(nor, laut(z + .15, 20, 1.4), 1.05); C(nor, angin(z + .15, 21, .6), .75); C(nor, saring(mesin(z + .1, 22, lambda u: .9 + 0 * u), None, 420), .55, -.3); C(nor + .1, denting(23, (147, 220, 330), 1.3), .18, 0, .5); C(nor + 1.4, gemericik(1.4, 24), .45, -.3)
+# 5 U-864: mesin tersendat, tiap batuk = satu riak di gambar
+z = tMes - uboat; C(uboat, dalamair(z + .1, 30), 1.2); C(uboat, baling(z + .1, 31, 4.6), .85, -.1, .12, 'U-864 lewat'); C(uboat + .2, torpedo(32, 2.6, 6, 8), .30, .2)
+z = dengar - tMes; C(tMes, dalamair(z + .1, 33), 1.1); C(tMes, baling(z + .1, 34, 4.6, batuk=.85), .75, .1)
+t, i = tMes + .12, 0
+while t < dengar - .05: C(t, saring(gedebuk(35 + i, 88, .07), None, 900), .62, (-.2, .2)[i % 2], .30, 'mesin batuk' if i < 3 else ''); C(t + .02, denting(50 + i, (233, 377, 610), .16), .26, .1, .3); t += (.52, .30, .74, .26, .48, .92, .34)[i % 7]; i += 1
+# 6 mendengarkan: semua orang menahan suara
+ruang(dengar, jam, .8, 5); C(dengar + .3, bisik(.8, 60), .20, -.5, .2, 'bisik'); C(kt('sonar') - .1, denting(61, (640, 1500), .03), .16, .3)
+z = jam - kt('so'); C(kt('so') - .1, saring(baling(z + .2, 62, lambda u: 3.2 + .8 * u, batuk=.6), 250, 1700, 1), .85, .35, .1, 'detak di pengeras telinga')
+# 7 satu, dua, tiga jam: detik jam makin rapat, baling-baling makin dekat
+ruang(jam, peta, .75, 7)
+t = jam + .05
+while t < peta - .1: C(t, detik(70), .42 + .16 * (t - jam) / (peta - jam), .1, .05, 'detik jam' if t < jam + .2 else ''); t += .5 - .24 * (t - jam) / (peta - jam)
+for k, w in enumerate((kt('one', 1), kt('two'), kt('three'))): C(w - .02, denting(72 + k, (330 - 40 * k, 660 - 80 * k, 1010), .30), .34, 0, .3, 'jam lewat'); C(w, gedebuk(75 + k, 62, .12), .42)
+C(jam, saring(baling(peta - jam + .1, 78, lambda u: 3.8 + 2.4 * u), 200, 1500, 1), .75, .3); C(kt('dropping'), nada(np.linspace(330, 150, N(.7))) * turun(.7, .3, .02), .16, 0, .2, 'jarum jatuh'); C(kt('needle') + .1, jantung(79), .5); C(kt('dropping') + .1, jantung(79), .55)
+# 8 peta: pensil menggores tiap belokan
+ruang(peta, tLaut, .75, 9); a, z = kt('working') - .55 + .15, kt('stops') - .1
+[C(a + (z - a) * i / 8, saring(kertas(80 + i, (z - a) / 8 * .85), 1700, 6500, 1), .30, .15 * (-1) ** i, .05, 'pensil' if i == 0 else '') for i in range(8)]; C(peta + .3, bisik(.5, 89), .16, .4, .2); C(peta, saring(baling(titik - peta, 90, 5.0), 200, 1300, 1), .42, .3)
+[C(titik - .05 + (tLaut - .2 - titik) * i / 7, saring(kertas(91 + i, .09), 1500, 6500, 1), .36, 0, .05) for i in range(7)]; C(tLaut - .22, gedebuk(99, 120, .03), .4, 0, .1, 'silang')
+z = putus - tLaut; C(tLaut, dalamair(z + .1, 100), 1.2); C(tLaut, baling(z + .1, 101, 5.0), 1.0, .1); C(tLaut + .02, denting(102, (262, 392, 523), .7), .24, 0, .5, 'titik kosong di laut')
+# 9 tidak bisa menunggu
+ruang(putus, tTab, .9, 11); [C(putus + .1 + .52 * i, jantung(103), .24 + .05 * i, 0, .06, 'jantung' if i == 0 else '') for i in range(3)]; C(putus + .1, saring(baling(tTab - putus, 104, 5.6), 200, 1300, 1), .55, .3)
+ruang(tTab, luncur, .9, 12); C(tTab + .10, denting(105, (420, 900, 1700), .07), .42, -.3, .1); C(tTab + .32, gedebuk(106, 60, .15), .85, 0, .15, 'tuas tabung'); C(tTab + .36, desis(.6, 107), .5, .2, .1)
+# 10 empat torpedo, satu demi satu, lalu menyelam
+z = hindar - luncur; C(luncur, dalamair(z + .1, 110), 1.2); C(luncur, baling(z + .1, 111, lambda u: 2.8 + 1.8 * u), .4)
+for i in range(4): a = luncur + .02 + .62 * i; C(a, embus(112 + i), .52, (-.3, .3, -.15, .15)[i], .15, f'torpedo {i + 1} keluar'); C(a + .05, torpedo(116 + i, 2.6, 20, 7, .45), .24, (-.6, .4, -.4, .3)[i], .12)
+a = kt('dives') - .35; C(a, gemericik(hindar - a, 120, 60), .14, 0, .1, 'tangki terisi'); C(a + .2, erang(1.3, 121, 54, 1.), .08, -.2, .3)
+# 11 menghindar: tiga torpedo lewat
+z = SLa - hindar; C(hindar, dalamair(z, 130), 1.0); C(hindar, baling(z, 131, lambda u: 5.0 + 1.6 * u), .30, .1); C(hindar, torpedo(132, 2.2, 12, 6, .5), .34, .2, .1)
+for i, (w, p) in enumerate(zip(TH, (.5, -.5, .3))): C(w - 1.05, torpedo(133 + i, 2.0, 46, 5, .525), (.34, .32, .50)[i], p, .15, f'torpedo {i + 1} lewat'); C(w - .55, erang(1.0, 137 + i, 66, 1.1), .10, -p, .3)
+# 12 gerak lambat: hampir sunyi. dengung rendah, jantung, desis yang ditahan
+d = 60.35 - SLa; C.redam(SLa - .05, .12, .4); C(SLa, tutup(rms(coklat(d, 140, 90), .05), .08, .02), .9); C(SLa, tutup(rms(saring(der(d, 141), 300, 900, 1) * lambat(d, 142, 5, .5, 1), .02) * np.linspace(.3, 1.3, N(d)), .3, .01), .8, 0, .2, 'desis lambat'); [C(SLa + .22 + .68 * i, jantung(143), .60 + .10 * i, 0, .10, 'jantung') for i in range(3)]
+# 13 kena: satu dentuman dalam, lalu gelembung dan besi
+C(60.35, plume(150, 1.6), 1.5, 0, .35, 'DENTUMAN BAWAH AIR'); C(60.35, saring(ledak(151, 1.9), None, 900), 1.35, 0, .30); C(60.35, gedebuk(152, 36, .5), 1.1); C(60.47, plume(153, 1.), .6, .3, .4)
+z = hilang - 60.35; C(60.55, gemericik(z + .6, 154, 90), .34, 0, .2, 'gelembung'); C(61.15, erang(2.0, 155, 44, 1.5), .13, -.2, .4, 'lambung runtuh'); C(62.2, erang(1.4, 156, 38, 1.4), .18, .3, .4); C(60.4, dalamair(z, 157), .9)
+# 14 air kosong, lalu ruang yang diam
+z = tKru - hilang; C(hilang, dalamair(z + .1, 160), .9); C(hilang, gemericik(z + .1, 161, 26), .75, 0, .3)
+ruang(tKru, pulang, .55, 14); C(tKru + .5, detik(162), .20); C(tKru + 1.0, detik(162), .20); C(tKru + 1.35, bisik(.35, 163) * .6, .12, .4, .3)
+# 15 pulang: haluan memecah permukaan, camar
+z = akhir - pulang; C(pulang, laut(z + .2, 170, 1.6), .5); C(pulang + .05, belah(1.9, 171), .6, .2, .15, 'haluan memecah air'); C(pulang + .12, gedebuk(172, 48, .28), .8, 0, .2); C(pulang + .5, gemericik(1.2, 173, 70), 1.0, .3)
+C(tMen, belah(akhir - tMen, 174), .9, -.2); C(tMen, angin(akhir - tMen + .1, 175, .3), .6); C(tMen + .25, camar(176), .22, .5, .3, 'camar'); C(tMen + .85, camar(177), .16, .3, .3); C(tMen, saring(mesin(akhir - tMen, 178, lambda u: .8 + 0 * u), None, 500), .5)
+# 16 garis pensil sampai ke titik, lalu berhenti
+ruang(akhir, TOTAL - .2, .45, 16); a, b = akhir + .55, kt('underwater', 1) - .10; C(a, saring(kertas(180, b - a), 1700, 6500, 1) * np.linspace(1, .55, N(b - a)), .55, .1, .06, 'garis pensil'); C(b, gedebuk(181, 130, .03), .45, 0, .1, 'berhenti di titik'); C(b + .62, denting(182, (520, 1200), .03), .16, .3, .1); C(b + .1, denting(183, (147, 220, 294), 1.6), .22, 0, .6)
+[C.redam(t, d, .55) for t, d in ((45.75, .45), (50.38, .6), (53.55, .7), (56.6, .3), (61.5, .9), (72.4, .4))]   # narator tetap jelas di bagian yang paling ramai
+C.minggir(R + '/output/mf/046-venturer-u864/kata.js', 11, bebas=[(60.2, 61.0)])
+C.simpan(sys.argv[1])
