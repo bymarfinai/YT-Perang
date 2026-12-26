@@ -15,7 +15,7 @@ Kalau isi dokumen lain bertentangan dengan file ini, ikuti file ini. Kalau keada
 | Jalur | Folder | Alat | Keadaan |
 |---|---|---|---|
 | **A. Engine lama ("STANDAR 819")** | `episodes/NNN-*/story.js`, `engine/`, `tools/*.mjs` | `npm run build NNN`, `npm run gate`, `npm run render` | 001–038 sudah ada. Acuan mutu: `docs/STYLE-GUIDE.md` |
-| **B. Sejarah 3D Sinematik (motion)** | `motion/` | skill **motion-format** (lihat §4) + kit kita `motion/kit/` | **Jalur yang sedang dikembangkan.** Baca `motion/README.md` lalu `motion/SERAH-TERIMA.md` |
+| **B. Sejarah 3D Sinematik (motion)** | `motion/` | skill **motion-format** (lihat §4) + kit kita `motion/kit/` | **Jalur yang sedang dikembangkan.** **Membuat episode: mulai dari `motion/PRODUKSI-CEPAT.md`** (satu halaman; satu episode = satu sesi baru) |
 
 Kedua jalur memakai sumber yang sama:
 - VO: `episodes/NNN/voice.mp3` + `words.json`. Untuk 024–038 masih VO perkiraan (bisu), VO asli menyusul.
@@ -45,11 +45,12 @@ Kedua jalur memakai sumber yang sama:
   - Disesuaikan dengan naskah versi urgensi (26 Des 2026): 10 benda baru (pita foto, rakit penolong, alat set film, pita peluru, lampu isyarat, tangga, jam dinding, truk terbakar), ledakan Kisaragi pindah ke buritan. Total 89 aset baru, semua bertekstur. Titik ujung laras, jarak roda, dan tempat awak ada di `qa/eps0NN/ASET-0NN.md` bagian "Titik untuk adegan".
   - Bagian bergerak di atas permukaan: pakai opsi `lepas` (PANDUAN-ASET §3b) supaya tidak meninggalkan bayangan di tekstur.
   - Potret: `potret.mjs` punya `--timpa <folder>` (pakai `.glb` lain tanpa menyalin ke `assets/`), `--susun` (benda pasangan), `--tanah 0`, `--laut <y>`, `--langit`. Lembar per episode: `tools/forma/lembar-episode.py`.
-- **Aset khusus cerita 049–059** (52 aset baru, 26 Des 2026, branch `claude/aset-049-059`; **disetujui user 26 Des 2026**, jangan ubah tampilannya tanpa izin user; pratinjau adegannya tetap harus disetujui dulu): satu kit per episode, `kit-u559`, `kit-tang`, `kit-amiens`, `kit-thunderbolt`, `kit-midway`, `kit-sundowner`, `kit-benteng`, `kit-crijnssen`, `kit-peenemunde`, `kit-aru`, `kit-cabanatuan`, plus dua peta di `kit-peta-cerita`. Semua bertekstur; datanya ikut di `stok-cerita.mjs`; catatan, titik awak dan kamera, serta hal yang belum pasti di `qa/eps0NN/`.
+- **Aset khusus cerita 049–059** (52 aset baru, 26 Des 2026, sudah di `main`; **disetujui user 26 Des 2026**, jangan ubah tampilannya tanpa izin user; pratinjau adegannya tetap harus disetujui dulu): satu kit per episode, `kit-u559`, `kit-tang`, `kit-amiens`, `kit-thunderbolt`, `kit-midway`, `kit-sundowner`, `kit-benteng`, `kit-crijnssen`, `kit-peenemunde`, `kit-aru`, `kit-cabanatuan`, plus dua peta di `kit-peta-cerita`. Semua bertekstur; datanya ikut di `stok-cerita.mjs`; catatan, titik awak dan kamera, serta hal yang belum pasti di `qa/eps0NN/`.
   - Kokpit dari dekat: alat bersama `tools/forma/alat-kokpit.mjs` (rangka kaca, panel jam, kursi, tuas, pedal). Kulit luarnya bagian terpisah `r_luar`, disembunyikan kalau kamera di dalam.
   - Versi rusak atau berubah dari pesawat dan kapal stok: `dariStok()` di `alat-cerita.mjs`, dengan kunci baru; stoknya sendiri tidak diubah.
   - Benda berukuran sekitar 3 cm (jam tangan) dibangun 10 kali lebih besar lalu diperkecil di akhir; kalau tidak, bentuknya jadi bersudut.
 - Khusus satu episode motion, tekstur aset bisa dikecilkan tanpa mengubah aslinya: tulis `kunci @1024` di `glb.txt`.
+- **Pohon papan untuk adegan motion** (26 Des 2026): `node tools/forma/papan-pohon.mjs <kunci…>` membuat `<kunci>-papan.glb`, versi ringan dari pohon yang ada (dua papan bersilang) untuk hutan jauh; pohon di dekat kamera tetap pakai aslinya.
 - **Cek tekstur melar**: `python tools/forma/cek-melar.py <kunci…>` sesudah tanam tekstur, wajib di bawah 1%.
 - **Gerbang 1 (lembar aset):** setiap aset baru atau revisi wajib dipotret dulu sebelum dipakai di adegan.
   - Alat: `motion/tools/uji-aset.sh`.
@@ -99,15 +100,19 @@ Supaya semua sesi Claude memakai skill yang sama:
 | Skill **motion-format** (berlisensi, milik user) | zip milik user → `~/.claude/skills/motion-format` | **Tidak.** Lisensinya melarang membagikan skill, sebagian atau seluruhnya. Adegan disimpan sebagai diff `scene.ed` lewat `motion/tools/simpan.sh` |
 | Waktu per kata untuk VO Inggris | `motion/tools/sejajar-vo.py` (pocketsphinx di venv di luar repo, tanpa kredit) | Ya |
 | SFX lebih heboh tanpa menutupi narator | `motion/tools/sfx-heboh.sh`, dijalankan sesudah `sfx.mjs`; di adegan pasang `vol: 1` | Ya |
+| SFX dinaikkan lagi tanpa menutupi narator dan tanpa pecah (dipakai 042 atas permintaan user): keluarkan `sfx-heboh.sh` ke `.wav` dengan batas 0.80, lalu alat ini | `motion/tools/sfx-naik.py <EP> <heboh.wav> <keluar.mp3> 3 5`; narator jangan mentok di 0 dB (042: puncak −1,9 dB) | Ya |
 | **Gerbang sebelum pratinjau motion (wajib):** titik rusak + gerak + halaman pratinjau dalam satu perintah | `motion/tools/gerbang.sh <EP> <folder pub>`; daftar lengkap `motion/SERAH-TERIMA.md` §4d | Ya |
-| Narator Inggris gratis (Kokoro, tanpa kredit), dipakai 041 | `motion/tools/vo-gratis.py`; program dan modelnya di luar repo | Skrip kita ya; modelnya tidak |
+| **Mulai episode baru:** pasang alat, buat kerangka yang langsung jalan, potret banyak detik jadi satu lembar, seluruh rantai suara, kembalikan `ep.src` | `motion/tools/siap-alat.sh`, `mulai.sh`, `intip.sh`, `suara.sh`, `ep-urai.py`; urutan di `motion/PRODUKSI-CEPAT.md` | Ya |
+| Narator Inggris gratis (Kokoro, tanpa kredit), dipakai 041 dan 042; `--lambat` memberi jeda untuk gerak lambat | `motion/tools/vo-gratis.py`; program dan modelnya di luar repo | Skrip kita ya; modelnya tidak |
 | **Cek gerak (wajib sebelum pratinjau motion):** benda berhenti, hilang, meloncat + lembar gerak per adegan | `motion/tools/cek-gerak.cjs <EP>` lalu `--lembar`; aturan lengkap `motion/SERAH-TERIMA.md` §4d | Ya |
 | Hitung orang yang kelihatan per adegan (adegan jangan sepi) | `motion/tools/cek-orang.cjs <EP>`; aturan `motion/SERAH-TERIMA.md` §4d no. 15 | Ya |
 | **Cek titik rusak (wajib sebelum pratinjau motion):** penyebab kotak hitam di perangkat penonton yang tidak kelihatan di mesin kita | `motion/tools/cek-titik.cjs <EP>`, harus 0; aturan `motion/SERAH-TERIMA.md` §4d no. 7 | Ya |
 | Efek suara berlapis (ledakan, plume air, pesawat lewat, besi sobek, sorakan) | `motion/kit/suara.py` (venv numpy + scipy di luar repo), contoh `motion/episodes/041-tanker-ohio/sfx.py` | Ya |
+| Suara udara: mesin radial, pemburu lewat, senapan mesin, peluru kena pelat, kaca pecah, rana kamera, detak jantung; `C.minggir()` supaya narator tetap jelas di tengah tembakan | `motion/kit/suara.py`, contoh `motion/episodes/042-old-666/sfx.py` | Ya |
+| Data aset motion dipadatkan (gzip) otomatis; tokoh duduk memegang kemudi/senapan: elemen ke-6 `{duduk: …}` di klip `tentara.json` | `motion/tools/glb-data.py`, `tools/tripo/panggang-tokoh.cjs` | Ya |
 | Cek narator kalah oleh efek | `motion/tools/cek-campur.py <EP> <sfx.mp3>` | Ya |
 | Cek jaring terbalik (tangan dan benda pahat) | `tools/forma/cek-balik.py` | Ya |
-| Kit motion kita | `motion/kit/` (`seri.js`, `forma.js`, `meja.js`, `tokoh.js`, `medan.js`, `langit.js` untuk langit berawan, `laut.js` untuk laut/asap/api/semburan (butuh `langit.js`), `alam.js` untuk tanah becek/jejak/rumput/pohon fraktal/sungai, `efek.js` untuk ledakan dan tembakan, …; **`alam.js` dan `efek.js` disetujui user (26 Des 2026): wajib dipakai untuk adegan luar ruang dan ledakan di episode berikutnya**, contoh `motion/episodes/uji-alam`, aturan `motion/SERAH-TERIMA.md` §4d no. 16–18), `motion/tools/` | Ya |
+| Kit motion kita | `motion/kit/` (`seri.js`, `forma.js`, `meja.js`, `tokoh.js`, `medan.js`, `langit.js` untuk langit berawan, `laut.js` untuk laut/asap/api/semburan (butuh `langit.js`), `alam.js` untuk tanah becek/jejak/rumput/pohon fraktal/sungai, `efek.js` untuk ledakan dan tembakan, `drama.js` untuk rumus 042: gerak lambat, rel kamera, angka di layar, peluru, selongsong, …; **`alam.js` dan `efek.js` disetujui user (26 Des 2026): wajib dipakai untuk adegan luar ruang dan ledakan di episode berikutnya**, contoh `motion/episodes/uji-alam`, aturan `motion/SERAH-TERIMA.md` §4d no. 16–18), `motion/tools/` | Ya |
 | Sculta/Forma | npm `sculta-3d` | Program tidak; generator, `.forma`, dan `.glb` ya |
 | Tanam tekstur (Blender `bpy`, GPL) | `tools/forma/tanam-tekstur.py`; `bpy` dipasang di venv di luar repo | Skrip kita ya; Blender tidak |
 | CozyClay (AGPL) | klon terpisah, hanya untuk memanggang gerak | Kodenya **tidak**; hasil panggang `assets/gerak/*.json` ya. Lihat `tools/cozyclay/README.md` |
@@ -159,8 +164,9 @@ Asisten di luar Claude Code (mis. ChatGPT) **tidak** memakai skill motion-format
 | 039 Lost Battalion | tidak dibuat (hanya naskah dan VO Inggris) | **VO asli terpasang** (25 Des, Vincent, 1 take): 19 adegan, episode pertama dengan tentara stok Tripo, SFX, pratinjau HTML privat. **Tampilan tentaranya disetujui user**; **hasil akhirnya dinilai user "udh bagus"** (25 Des, sesudah revisi tangan, bagian hitam, dan SFX); MP4 belum dirender. Jadikan contoh untuk episode perang berikutnya. Papan: `papan-claude.md` | 7 aset baru (`tools/forma/kit-argonne.mjs`, `pahat-tangan.py`), sudah dipakai di episode yang disetujui, belum disetujui sebagai stok. Catatan: `qa/eps039/` |
 | 041 Tanker Ohio | tidak dibuat (hanya naskah dan VO Inggris) | **dibuat ulang dari nol** (25 Des): 17 adegan, tentara dan orang stok Tripo, SFX baru, pratinjau HTML privat. 26 Des: laut, langit, dan pemutarnya diperbarui atas keluhan user (macet, laut dan langit kurang, kotak hitam di adegan bom), **disetujui user (26 Des)**. Suara tetap narator gratis Kokoro, atas pilihan user (tanpa Vincent). MP4 belum dirender. Bersama 039, jadikan contoh untuk episode perang berikutnya. Papan: `papan-claude.md` | 11 aset baru (`tools/forma/kit-malta.mjs`), belum disetujui sebagai stok. Catatan: `qa/eps041/` |
 | 040 Hürtgen | — | **tidak diproduksi**, keputusan user (26 Des): naskahnya jelek. Jangan dikerjakan | — |
-| 042–048 | naskah baru saja (`narasi.txt`), belum ada suara | naskah: `docs/NASKAH-PERANG-042-048.md` (26 Des, ending dibereskan). Adegannya **ditahan**: versi di branch `claude/perang-041-048` ditolak user (25 Des); jangan dilanjutkan atau dijadikan contoh. 041 sudah disetujui, jadi boleh dikerjakan lagi **satu per satu, dari nol**, kalau user meminta. Baca `motion/SERAH-TERIMA.md` §4d dulu | **selesai, 89 aset baru disetujui user (26 Des)**, sudah di `main`. Catatan dan lembar gambar: `qa/eps042/` sampai `qa/eps048/` |
-| 049–059 | naskah saja, belum ada suara | naskah: `docs/NASKAH-049-052.md`, `docs/NASKAH-053-059.md`. Adegan belum dikerjakan | **selesai, 52 aset baru disetujui user (26 Des)**. Catatan dan lembar gambar: `qa/eps049/` sampai `qa/eps059/` |
+| 042 Old 666 | tidak dibuat (hanya naskah dan VO Inggris) | **dibuat dari nol** (26 Des): 22 adegan, naskah versi urgensi, jam hitung mundur + pita foto, gerak lambat satu kali di foto terakhir, tentara stok, SFX, pratinjau HTML privat. **Disetujui user (26 Des, "keren banget")**, volume SFX sesudah dinaikkan sekitar 3 dB juga "sudah pas". Jadikan contoh utama untuk episode perang berikutnya, bersama 039 dan 041. MP4 belum dirender. Papan: `papan-claude.md` | aset `kit-old666` **disetujui user** (26 Des); 3 pohon papan baru, belum dinilai. Catatan: `qa/eps042/` |
+| 043–048 | naskah baru dan suara narator gratis + waktu per kata (26 Des), belum didengar user | naskah: `docs/NASKAH-PERANG-042-048.md` (**versi urgensi, dipilih user 26 Des**; gerak lambat: `motion/SERAH-TERIMA.md` §4d no. 19). Adegannya **ditahan**: versi di branch `claude/perang-041-048` ditolak user (25 Des); jangan dilanjutkan atau dijadikan contoh. 041 sudah disetujui, jadi boleh dikerjakan lagi **satu per satu, dari nol**, kalau user meminta. Baca `motion/SERAH-TERIMA.md` §4d dulu | **selesai, 89 aset baru disetujui user (26 Des)**, sudah di `main`. Catatan dan lembar gambar: `qa/eps042/` sampai `qa/eps048/` |
+| 049–059 | naskah draf di `docs/NASKAH-049-052.md` dan `docs/NASKAH-053-059.md`; idenya dipilih user, naskahnya menunggu dibaca user | belum | **selesai, 52 aset baru disetujui user (26 Des)**, sudah di `main`. Catatan dan lembar gambar: `qa/eps049/` sampai `qa/eps059/` |
 | uji-alam (bukan episode) | — | adegan uji 37 dtk untuk kit alam + kit efek (26 Des), pratinjau HTML privat. **Disetujui user (26 Des)**; jadikan contoh mutu alam dan ledakan | — |
 | 026 Serangan Umum 1 Maret | ada, VO menyusul | **pilot**, versi Claude: TOKOH_V2, aset dan adegan sudah diperbaiki. Papan GPT: `papan.md`; papan Claude: `papan-claude.md`. Timing kata GPT disimpan di `kata-gpt.js` | selesai |
 
@@ -184,6 +190,7 @@ Pelajaran dari perbandingan GPT vs Claude di 026: `motion/PANDUAN-PAPAN-CERITA.m
 
 | Dokumen | Isi |
 |---|---|
+| `motion/PRODUKSI-CEPAT.md` | cara membuat satu episode jalur B di sesi baru |
 | `motion/README.md`, `motion/SERAH-TERIMA.md` | alur motion, aturan, pelajaran batch |
 | `docs/NASKAH-PERANG-042-048.md`, `qa/FAKTA-042-048.md` | naskah perang yang belum dibuat dan cek faktanya |
 | `motion/PANDUAN-PAPAN-CERITA.md` | papan cerita, naskah, aset, SFX (untuk semua asisten) |
@@ -203,7 +210,10 @@ Pelajaran dari perbandingan GPT vs Claude di 026: `motion/PANDUAN-PAPAN-CERITA.m
   - `claude/optimistic-goodall-dkc4dl` digabung lagi 26 Des 2026: episode 041 (disetujui user), kit laut dan langit, gerbang sebelum pratinjau, narator gratis, aturan ending, dan naskah baru 042–048.
   - `claude/optimistic-goodall-dkc4dl` digabung lagi 26 Des 2026 (kedua): kit alam dan kit efek ledakan (disetujui user), adegan uji `uji-alam`, aturan adegan jangan sepi + `cek-orang.cjs`, dan SFX 041 sebagai patokan.
   - `claude/tekstur-gelombang-2` digabung 26 Des 2026: tekstur 1.589 aset gelombang 2, empat temuan, kaca depan 59 truk, serta kaca bening dan kabin 61 kendaraan beroda; digabung lagi 26 Des 2026: kaca bening dan ruang berisi 31 kendaraan rudal, radar, dan meriam gerak.
+  - `claude/optimistic-goodall-dkc4dl` digabung lagi 26 Des 2026 (ketiga): episode 042 (disetujui user), suara udara di `suara.py`, `sfx-naik.py`, pohon papan, data aset gzip, dan `EP.sambung`.
   - `claude/aset-042-048` digabung 26 Des 2026: 89 aset khusus cerita 042–048 (disetujui user), kit dan alat cerita, serta opsi `lepas` di `tanam-tekstur.py`.
+  - `claude/optimistic-goodall-dkc4dl` digabung lagi 26 Des 2026 (keempat): panduan `motion/PRODUKSI-CEPAT.md`, kit `drama.js`, alat `siap-alat`/`mulai`/`intip`/`suara`/`ep-urai`, dan suara narator 043–048. Episode 043 dikerjakan di branch `claude/eps-043-uss-johnston`.
+  - `claude/aset-049-059` digabung 26 Des 2026: 52 aset khusus cerita 049–059 (disetujui user), alat kokpit jarak dekat, dan `dariStok()` untuk versi rusak dari benda stok.
   - `chatgpt/eps026-pilot-paritas`.
 - Branch yang masih aktif dikerjakan sesudah tanggal itu: gabungkan `main` ke branch tersebut sebelum lanjut, supaya tidak tertinggal.
 - Pembagian kerja (24 Des 2026, permintaan user): karakter dan gerak **bola** dikerjakan di sesi sendiri, branch `claude/bola-karakter`, hanya di folder `bola/`. Branch `claude/gerak-mocap` khusus Opa Jenderal dan tentara.
@@ -225,7 +235,7 @@ Pelajaran dari perbandingan GPT vs Claude di 026: `motion/PANDUAN-PAPAN-CERITA.m
 
 **Tampilan video**
 - Adegan tidak boleh sepi (permintaan user, 26 Des): pakai stok tokoh secukupnya, tiap orang punya tugas yang menggambarkan situasinya; sepi hanya kalau itu ceritanya (`motion/SERAH-TERIMA.md` §4d no. 15).
-- SFX episode 041 adalah patokan: episode berikutnya minimal seheboh itu, dan tiap dentuman punya efek gambarnya (`motion/SERAH-TERIMA.md` §4d no. 16–17).
+- SFX episode 041 adalah patokan heboh, volume 042 adalah patokan keras (`sfx-naik.py`, disetujui user 26 Des): episode berikutnya minimal seheboh itu, dan tiap dentuman punya efek gambarnya (`motion/SERAH-TERIMA.md` §4d no. 16–17).
 - Ending tidak boleh gantung: periksa naskahnya sebelum membangun adegan (`motion/SERAH-TERIMA.md` §4d no. 14).
 - Jangan ubah efek layar (bloom, grain, vignette, tilt-shift) tanpa izin user.
 - Tanpa logo, simbol, atau lambang.

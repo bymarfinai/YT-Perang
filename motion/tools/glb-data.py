@@ -1,10 +1,10 @@
 """Bundel GLB Forma untuk satu folder kerja motion-format (badan statis aset seri, lihat motion/kit/forma.js).
-- tulis <kerja>/glb-data.js  → window.__GLB = {kunci: base64}  (kunci = nama file tanpa .glb di assets/forma/)
+- tulis <kerja>/glb-data.js  → window.__GLB = {kunci: base64 dari GLB yang di-gzip}  (kunci = nama file tanpa .glb di assets/forma/)
 - salin motion/kit/vendor/GLTFLoader.js (three r128, MIT) ke <kerja>/
 - sisipkan <script src="GLTFLoader.js"> + <script src="glb-data.js"> ke kepala scene.html (sekali saja)
 Baris "kunci @1024" = tekstur di dalam GLB dikecilkan ke 1024 px untuk episode ini saja (berkas di assets/forma tidak berubah).
 Pakai: python3 motion/tools/glb-data.py <kerja> <daftar.txt | kunci1 kunci2 ...>"""
-import base64, io, json, pathlib, shutil, struct, sys
+import base64, gzip, io, json, pathlib, shutil, struct, sys
 def kecilkan(b, px):   # tulis ulang potongan biner GLB dengan gambar yang lebih kecil
     from PIL import Image
     n = struct.unpack('<I', b[12:16])[0]; j = json.loads(b[20:20 + n]); biner = b[28 + n:]; gb = {i['bufferView'] for i in j.get('images', [])}; out = bytearray()
@@ -29,7 +29,7 @@ for k in kunci:
     f = YTP / 'assets/forma' / f'{k}.glb'
     if not f.exists(): f = YTP / 'assets/tokoh' / f'{k}.glb'
     if not f.exists(): sys.exit(f'GLB tidak ada: {f}')
-    b = f.read_bytes(); b = kecilkan(b, int(px)) if px else b; total += len(b); isi.append(f'"{k}":"{base64.b64encode(b).decode()}"')
+    b = f.read_bytes(); b = kecilkan(b, int(px)) if px else b; total += len(b); isi.append(f'"{k}":"{base64.b64encode(gzip.compress(b, 9)).decode()}"')
 (D / 'glb-data.js').write_text('/* dibuat motion/tools/glb-data.py — jangan disunting */\nwindow.__GLB={' + ',\n'.join(isi) + '};\n')
 shutil.copy(YTP / 'motion/kit/vendor/GLTFLoader.js', D / 'GLTFLoader.js')
 p = D / 'scene.html'; s = p.read_text()

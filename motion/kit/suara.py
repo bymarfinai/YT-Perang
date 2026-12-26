@@ -127,6 +127,39 @@ def langkah(n, laju=.5, b=1):
     return x
 def camar(b=1): d = .42; t = T(d); u = t / d; f = 1500 + 900 * np.sin(PI_ * u ** .7) - 500 * u; return tutup(sum(nada(f * k) / k ** 1.3 for k in (1, 2, 3)) * (.6 + .4 * np.sin(TAU * 28 * t)), .03, .12)
 def kertas(b=1, d=.28): return tutup(saring(der(d, b), 1200, 7000, 1) * lambat(d, b + 1, 40, 0, 1) ** 2, .02, .1)
+# ---------- pesawat baling-baling, tembakan, kaca (042) ----------
+def radial(d, b=1, f0=56., rpm=lambda u: 1. + 0 * u, kasar=.5):  # mesin bintang: letupan silinder + baling-baling; f0 = letupan/dtk; rpm(u) pengali nada
+    t = T(d); k = np.broadcast_to(np.asarray(rpm(t / d), float), t.shape); out = 0
+    for e, (m, g) in enumerate(((1, 1), (1.013, .8))):        # dua mesin tidak pernah persis sama: nadanya mengayun
+        ph = np.cumsum(f0 * m * k * (1 + .012 * (lambat(d, b + e, 7) - .5))) / SR; a = np.zeros(len(t))
+        for h in range(1, 15): a += np.cos(TAU * h * ph + h * h * .7) / h ** (.55 + .3 * (1 - kasar))
+        out = out + g * np.tanh(.8 * a) * (.75 + .25 * np.cos(TAU * ph / 3 + e))
+    x = np.tanh(saring(out, 45, 2600, 1) + .30 * saring(der(d, b + 9), 200, 2600, 1) * (.6 + .4 * np.cos(TAU * np.cumsum(f0 * .5 * k) / SR))); return tutup(saring(x, None, 330) + .10 * x, .08, .15)
+def pemburu(b=1, f0=104.): return lambda d: radial(d, b, f0, kasar=.9) * 5 + .22 * saring(der(d, b + 3), 900, 5000, 1)   # sumber untuk lewat()
+def lintas(b=1, lama=1.6, dekat=9., v=130., f0=104., pas=.5):  # pesawat lewat; titik terdekat di pas*lama
+    t = T(lama) - lama * pas; return tutup(lewat(np.sqrt((t * v) ** 2 + dekat ** 2), pemburu(b, f0), 20), .12, .2)
+def senapan(d, b=1, laju=12.5, berat=1.):                # senapan mesin berat 12,7 mm: ledakan pendek, tiap peluru sedikit beda, gema badan
+    n = max(1, int(d * laju)); x = np.zeros(N(d + .7)); g = rg(b)
+    for i in range(n):
+        q = .34; r = der(q, b * 53 + i); w = np.tanh(3.4 * (.9 * saring(r, 1400) * turun(q, .007, .0003) + 1.5 * saring(r, 220, 1700) * turun(q, .030, .0006) + 1.25 * berat * nada(128 * np.exp(-T(q) * 26) + 58) * turun(q, .042, .001)))
+        k = N(i / laju + .003 * g.random()); x[k:k + len(w)] += w * (.82 + .18 * g.random())
+        s = N(i / laju + .038); c = reso(der(.05, b * 59 + i), [2300, 3900], 22) * turun(.05, .008); x[s:s + len(c)] += .6 * c
+    return tutup(norm(np.tanh(1.2 * x)), .001, .3)
+def kena(b=1, n=6, laju=.055):                           # peluru menembus kulit aluminium: tok tajam + dengung pelat
+    d = n * laju + .5; x = np.zeros(N(d)); g = rg(b)
+    for i in range(n):
+        q = .30; w = 1.2 * saring(der(q, b * 61 + i), 900, 6000) * turun(q, .008, .0003) + .8 * nada(190 + 90 * g.random(), q) * turun(q, .03, .001) + .5 * reso(der(q, b * 67 + i), [820 + 300 * g.random(), 2100 + 600 * g.random()], 18) * turun(q, .06)
+        k = N(i * laju * (.7 + .6 * g.random())); w = np.tanh(2 * w); x[k:k + len(w)] += w * (.6 + .4 * g.random())
+    return tutup(norm(x), .001, .2)
+def kaca(b=1, besar=1.):                                 # kaca pecah: hentakan lalu serpihan berjatuhan
+    d = 1.6; g = rg(b); x = 1.3 * saring(der(d, b), 1500) * turun(d, .03, .0005) + .8 * saring(der(d, b + 1), 300, 1800) * turun(d, .05, .001)
+    for _ in range(int(60 * besar)):
+        i = N(.02 + 1.1 * g.random() ** 1.8); f = 2200 + 5200 * g.random(); q = .14; w = (nada(f, q) + .6 * nada(f * 1.53, q)) * turun(q, .012 + .03 * g.random(), .0005) * g.random() * .35; x[i:i + len(w)] += w[:len(x) - i]
+    return tutup(norm(x), .001, .2)
+def jepret(b=1): x = np.zeros(N(.55)); [x.__setitem__(slice(N(a), N(a) + len(w)), x[N(a):N(a) + len(w)] + w * v) for a, v, w in ((0, 1, denting(b, (900, 2100, 3700), .02)), (.05, .6, denting(b + 1, (640, 1500, 2900), .025)), (.17, .5, saring(der(.24, b + 2), 700, 3600, 1) * np.abs(np.sin(np.linspace(0, 38, N(.24)))) ** 2 * .8), (.42, .7, denting(b + 3, (520, 1300, 2500), .02)))]; return norm(x)   # rana + film digulung
+def jantung(b=1): x = np.zeros(N(.8)); [x.__setitem__(slice(N(a), N(a) + len(w)), x[N(a):N(a) + len(w)] + w * v) for a, v, w in ((0, 1, gedebuk(b, 52, .055)), (.26, .7, gedebuk(b + 1, 46, .06)))]; return norm(x)
+def angin(d, b=1, siulan=.4): return tutup(saring(der(d, b), 180, 1500, 1) * lambat(d, b + 1, 4, .5, 1) + siulan * reso(der(d, b + 2), [610, 930], 14) * lambat(d, b + 3, 2.2, 0, 1) ** 2, .08, .2)
+def decit(d, b=1): t = T(d); return tutup(np.tanh(1.4 * nada(980 * (1 - .25 * t / d) * (1 + .02 * (lambat(d, b, 30) - .5)))) * .4 * lambat(d, b + 1, 26, .2, 1) + saring(der(d, b + 2), 700, 3600, 1) * lambat(d, b + 3, 30, .4, 1), .01, .2)
 # ---------- keras yang seragam ----------
 # alas (bunyi terus-menerus) disamakan RMS-nya, jadi v di resep = keras relatif yang bisa dibandingkan; hentakan disamakan puncaknya
 def _alas(f, r):
@@ -134,6 +167,7 @@ def _alas(f, r):
     return g
 api, selang, desis, laut, belah, gemericik, mesin, pompa, corong = [_alas(f, .045) for f in (api, selang, desis, laut, belah, gemericik, mesin, pompa, corong)]
 erang = _alas(erang, .085)
+radial, angin, decit = _alas(radial, .022), _alas(angin, .006), _alas(decit, .030)
 # ---------- meja campur ----------
 class Campur:
     def __init__(s, dur): s.x = np.zeros((2, N(dur) + SR * 6)); s.g = np.zeros((2, N(dur) + SR * 6)); s.dur = dur; s.log = []; s.tekan = np.ones(N(dur) + SR * 6)
@@ -144,8 +178,15 @@ class Campur:
         s.x[0, i:i + len(y)] += y * v * L; s.x[1, i:i + len(y)] += y * v * R; s.g[0, i:i + len(y)] += y * v * gema * L; s.g[1, i:i + len(y)] += y * v * gema * R; s.log.append((t, nama, v))
     def redam(s, t, lama=.9, ke=.35):                    # sunyikan semua yang sudah ditaruh sesaat (sebelum ledakan, atau sesudahnya)
         i, n = N(t), N(lama); s.tekan[i:i + n] = np.minimum(s.tekan[i:i + n], np.interp(np.arange(n), [0, n * .12, n * .6, n], [1, ke, ke, 1]))
+    def minggir(s, f, dB=8., bebas=()):                  # selama kata diucapkan, nada 350 Hz ke atas turun dB; dentum rendah tetap. bebas: [(a, z)] detik yang tidak disentuh
+        e = np.zeros(s.x.shape[1])
+        for k in json.loads(open(f).read().split('window.KATA=')[1].rstrip().rstrip(';')):
+            if not any(a <= k['t0'] < z for a, z in bebas): e[N(max(0, k['t0'] - .03)):N(k['t1'] + .02)] = 1
+        m = N(.05); e = np.convolve(e, np.hanning(m) / np.hanning(m).sum(), 'same'); s.sisih = 10 ** (-dB * e / 20)
     def simpan(s, f, puncak=.97):
         s.x *= s.tekan
+        if hasattr(s, 'sisih'):
+            for q in (s.x, s.g): lo = np.stack([saring(c, None, 350, 2) for c in q]); q[:] = lo + (q - lo) * s.sisih
         g = rg(5); n = N(2.0); ir = np.stack([saring(g.standard_normal(n), 120, 3400, 1) * np.exp(-T(2.0) / .5) for _ in range(2)]); ir /= np.sqrt((ir ** 2).sum(1, keepdims=True))
         y = s.x + np.stack([fftconvolve(s.g[c], ir[c])[:s.x.shape[1]] for c in (0, 1)]) * 2.2; y = y[:, :N(s.dur)]; y[:, -N(.8):] *= np.linspace(1, 0, N(.8)); y = np.tanh(y * .9) ; y *= puncak / np.abs(y).max()
         import wave; w = wave.open(f, 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((y.T * 32767).astype('<i2').tobytes()); w.close(); print(f'{f}: {s.dur:.2f} dtk, {len(s.log)} bunyi')
