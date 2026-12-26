@@ -1,6 +1,6 @@
 # Status dan nilai episode motion 043–059
 
-Dipisah dari `AGENTS.md` (26 Des 2026) karena berkas itu ikut terbaca juri, padahal juri harus menilai tanpa tahu nilai lama. **Juri jangan membuka berkas ini.** Episodenya ada di branch `claude/eps-0NN-*`, belum di `main` kecuali 043, 044, 046, dan 048–052. **Semua episode sebelum 053 ditutup user (26 Des), jangan direvisi lagi.** Kartu: `motion/KARTU-SKOR.md`.
+Dipisah dari `AGENTS.md` (26 Des 2026) karena berkas itu ikut terbaca juri, padahal juri harus menilai tanpa tahu nilai lama. **Juri jangan membuka berkas ini.** Episode 039–053 (kecuali 040) sudah di `main`. **Semua episode sebelum 053 ditutup user (26 Des), jangan direvisi lagi.** Kartu: `motion/KARTU-SKOR.md`.
 
 | Ep | Nilai juri | Status |
 |---|---|---|
@@ -14,11 +14,11 @@ Dipisah dari `AGENTS.md` (26 Des 2026) karena berkas itu ikut terbaca juri, pada
 | 050 | 9,8 (versi 20 adegan) | dipotong user sampai adegan 14 (54,5 dtk), berakhir menggantung; sudah digabung ke `main` |
 | 051 | 10,2 (versi 20 adegan) | user memilih versi 14 adegan (52,7 dtk), berakhir menggantung; narator sudah serempak; sudah di `main` |
 | 052 | 8,8 | user: "udh cukup sih", jangan direvisi lagi; sudah digabung ke `main` atas permintaan user |
-| 053 | 9,6 (sudut 52%) | sekali jadi, dicek sesi induk; ditahan user |
+| 053 | 9,6 (versi 23 adegan, sudut 52%) | sekali jadi; dipotong sampai adegan 21 (67 dtk) dan digabung ke `main` atas permintaan user di sesinya |
 | 054–059 | – | **ditahan user** (26 Des, "052-059 nnti dulu"); sesi 054–056 sempat dibuka, dihentikan di awal |
 
-**Narator mendahului gambar 0,4 dtk** (ketemu 26 Des): 042, 043, 045, 048–053 memakai `at: 0`. 044, 046, dan 047 sudah benar. Pemeriksaannya `motion/tools/cek-vo.py`, sudah masuk `gerbang.sh`. 042, 045, dan 052 dibiarkan (ditutup user). 053 belum pasti: lihat `cek-vo.py`.
+**Narator mendahului gambar 0,4 dtk** (ketemu 26 Des): 042, 043, 045, 048–053 memakai `at: 0`. 044, 046, dan 047 sudah benar. Pemeriksaannya `motion/tools/cek-vo.py`, sudah masuk `gerbang.sh`. 042, 045, dan 052 dibiarkan (ditutup user). 053 sudah benar.
 
-**Siap render (sudah di `main`):** 039, 041–052. Narator 042, 045, dan 052 tetap mendahului gambar 0,4 dtk: user memilih "Biarkan saja" (26 Des), jangan ditanyakan atau diubah lagi. Semua sesi 043–052 diarsipkan 26 Des atas permintaan user; render dari `main`.
+**Siap render (sudah di `main`):** 039, 041–053. Narator 042, 045, dan 052 tetap mendahului gambar 0,4 dtk: user memilih "Biarkan saja" (26 Des), jangan ditanyakan atau diubah lagi. Semua sesi 043–052 diarsipkan 26 Des atas permintaan user; render dari `main`.
 
 **Skill:** 044, 047, 050, dan 052 tidak pernah memanggil skill motion-format atau membaca resep `sejarah-3d`; panduan lama tidak menyuruhnya. Sejak 26 Des wajib (`PRODUKSI-CEPAT.md` §2).

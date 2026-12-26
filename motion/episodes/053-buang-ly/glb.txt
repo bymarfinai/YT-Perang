@@ -1,0 +1,13 @@
+geladak-induk-75
+kokpit-pengamat-75 @1024
+surat-minta-tolong-75
+pengamat-sipil-75 @1024
+heli-angkut-dua-bilah-70 @1024
+heli-angkut-rotor-ganda-64 @1024
+pengeras-suara @512
+radio-lapangan @512
+isi-radio @512
+perabot-kursi @512
+tangan-tulis
+tangan-pegang
+tangan-tahan
