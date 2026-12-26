@@ -5,7 +5,7 @@ Dipisah dari `AGENTS.md` (26 Des 2026) karena berkas itu ikut terbaca juri, pada
 | Ep | Nilai juri | Status |
 |---|---|---|
 | 043 | 9,5 (versi 1:15) | dipotong user sampai adegan 17 (51 dtk), berakhir menggantung; narator sudah serempak; sudah digabung ke `main` |
-| 044 | 9,3 | dicek sesi induk; menunggu user |
+| 044 | 9,3 | lengan tentara di adegan hutan (23,6–26,1 dtk) sedang dibetulkan, tanpa juri lagi; sesudah itu menunggu user |
 | 045 | 9,2 (versi 16 adegan) | dipotong user sampai adegan 15 (66,5 dtk), berakhir menggantung; narator masih mendahului 0,4 dtk |
 | 046 | 9,1 | **disetujui user**; lalu dipotong user sampai adegan 14 (68,6 dtk), berakhir menggantung; sudah digabung ke `main` |
 | 047 | 9,3 (sebelum putaran 5) | user mengeluhkan tangan menyilang, orang tenggelam di potongan tank, dan merangkak seperti berenang; sudah dibetulkan sesinya, menunggu user |
