@@ -41,3 +41,26 @@ Tanpa orang yang kelihatan (sengaja): 1, 3, 4, 5, 9, 11, 12, 13 dari luar kapal;
 - **cek-tembus:** sebelum 9 temuan (8 kaku, 1 kaki meluncur), sesudah 0.
 - **cek-gerak:** 41 temuan, semuanya di pergantian gambar di dalam adegan (4,6; 13,42; 35,1; 38,3; 44,05; 47,45; 57,6; 64,25; 66,8) atau torpedo keluar tabung (48,79; 49,43; 50,03).
 - **Yang masih kurang:** di 58,35–60,0 baling-baling dan gelembung torpedo keempat ada di luar bingkai (yang kelihatan badan dan hidungnya); belum dicoba di HP asli.
+
+## Revisi 3 (26 Des 2026, penggambaran adegan; panduan `motion/PENGGAMBARAN-ADEGAN.md`)
+
+Naskah, suara narator, waktu kata, dan efek layar tidak berubah. Ruang kendali (adegan 2, 6, 7, 10) tidak diubah. Baris di bawah menggantikan tabel di atas untuk adegan yang sama.
+
+| Adegan | Siapa, tangannya apa | Depan / tengah / belakang | Gambar pertama → terakhir | Ukuran | Cahaya |
+|---|---|---|---|---|---|
+| 1 hook | juru dengar menekan pelantang; lalu Venturer | muka / meja / ruang; lalu geladak / U-864 / permukaan | muka serius memenuhi layar → buritan U-864 tepat di depan haluan | sangat dekat → besar | lampu hangat dari meja → biru |
+| 3 buru | Venturer; awak panel melonggarkan kerah | geladak / U-864 / permukaan; lalu muka / ruang | U-864 menyilang → sekali dari atas, berbelok → lewat di atas kepala sampai baling-baling → muka cemas, lampu meredup → U-864 mengecil | besar, jauh, sangat besar, muka, besar | permukaan terang di belakang siluet |
+| 4 norwegia | periskop Venturer | percikan / tiang / gunung salju | laut kosong → tiang memecah air, air mengalir turun → lewat lensa, garis bidik bertemu pipa napas U-864 | sedang → sangat dekat → bulat lensa | matahari dari samping |
+| 5 uboat | U-864 | geladak / menara / jejak | haluan → pipa napas dan menara lewat di depan kamera | sangat besar | sinar dari permukaan |
+| 8 peta | tangan juru peta menarik garis | lengan / garis / meja | pensil di ujung garis → garis zigzag sampai pinggir | dekat; kamera ikut pensil | lampu meja |
+| 11 luncur | torpedo | hidung torpedo / haluan / menara | moncong tabung → menempel torpedo kedua yang menjauh → Venturer menukik di depan kamera | besar | sinar miring |
+| 12 hindar | torpedo ke-1; lalu buritan U-864; lalu torpedo ke-4 | baling-baling / lambung / permukaan | U-864 kecil di kejauhan → haluannya lewat besar di samping; torpedo ke-4 utuh dengan baling-baling dan gelembungnya, lalu lambung mengisi layar | sedang → sangat besar | gelap ke arah lambung |
+| 13 kena | sekali dari luar; lalu juru dengar tersentak | muka / jam / dinding | ledakan → ruangan tenang, dentuman sampai, debu jatuh dan lampu bergetar → muka sedih | jauh sekali → muka | lampu meja bergetar |
+| 15 pulang | awak menghirup udara, tersiram air laut | bibir menara / muka / kapten dari belakang | haluan menembus permukaan → muka cemas jadi lega | besar → muka | matahari rendah |
+
+- **cek-bidikan** (sebelum → sesudah): orang dekat 16% → 24%, muka kelihatan 4% → 12%, kamera 0,25 → 0,30, bidikan 31 → 36 (2,5 → 2,2 dtk per bidikan). Pembanding 042: 12% / 6% / 0,48 / 2,7.
+- **cek-tembus** 0. **cek-titik** 0. Temuan `cek-gerak` semuanya di potongan gambar di dalam adegan, atau torpedo keluar tabung.
+- **SFX** ikut: detak di pelantang telinga di detik 0, baling-baling lewat di atas kepala, daya meredup, periskop memecah air, dentuman yang sampai ke ruang kendali, air menyiram menara.
+- **Alat:** `bangun-pub.py` membaca `window.PANAS` (daftar detik tambahan) supaya bidikan pendek ikut disiapkan sebelum diputar.
+- **Uji berdampingan:** yang paling lemah peta (tangan terpotong di pinggir), hindar bagian awal (terasa diam), dan muka di menara (terhalang). Ketiganya sudah dibidik ulang.
+- **Yang masih kurang:** kamera 0,30 masih di bawah 042 (0,48); baling-baling torpedo keempat keluar bingkai lagi sekitar 59,2–60,1; "titik" dan "akhir" tetap tenang tanpa orang; belum dicoba di HP asli.
