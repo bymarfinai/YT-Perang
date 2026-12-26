@@ -1,7 +1,7 @@
 502,509c
   dur: TOTAL,
   sub: {gaya: 'polos', maks: 4, font: `800 60px '${FONT.sub}'`, warna: PAL.teks, aksen: PAL.aksen, kunci: ['shoot', 'back.', 'six', 'four', 'early,', 'beach.', '1941,', 'Wake', 'days.', 'closer.', 'two', 'miles', 'Hayate,', 'gone', 'run.', 'bomb', 'leaves.', 'twelve', 'carriers', 'falls.', 'prisoner.', 'save', 'back', 'around?'], y: (n, m) => ({x: W / 2, y: subY})},
-  audio: {vo: [{src: 'assets/audio/vo.mp3', at: 0, teks: ''}], sfx: [{src: 'assets/audio/sfx-048.mp3', at: 0, vol: 1}], music: null},
+  audio: {vo: [{src: 'assets/audio/vo.mp3', at: .4, teks: ''}], sfx: [{src: 'assets/audio/sfx-048.mp3', at: 0, vol: 1}], music: null},
   muat: () => Promise.all([document.fonts.load(`400 100px '${FONT.judul}'`), document.fonts.load(`800 60px '${FONT.sub}'`), formaSiap()]),
   build(tl) { grainOn(.06); pasangJudul(tl); },
   frame(t) { T_NOW = t; gambar(t); hud(t); }
