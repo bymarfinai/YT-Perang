@@ -15,6 +15,8 @@ const SL = {a: 11, b: 13, v: .17};   // gerak lambat: mulai, kembali normal (= a
 //@@PALET
   mendung: {zen: '#5E7488', mid: '#93A5AE', hor: '#D6D8CE', sun: '#FFE9C8', kb: '#A9B4B6', ks: '#DDD3BC', arah: [-.55, .42, .55], sI: 2.2, isi: .7, hem: .85, kd: .00035, kh: 900},
 //@@ISI
+/* warna per titik di tepi segitiga bisa keluar dari 0–1, pantulan logamnya jadi minus = kotak hitam (ketemu di 053): jepit, hanya bahan berpencahayaan */
+THREE.ShaderChunk.color_fragment = THREE.ShaderChunk.color_fragment.replace(/(diffuseColor\.rgb)\s*\*=\s*vColor\s*;/g, '\n#ifdef STANDARD\n$1 *= clamp(vColor, vec3(0.), vec3(1.));\n#else\n$1 *= vColor;\n#endif\n');
 // langit: cumulus
 /*@KIT langit*/
 /*@KIT laut*/
@@ -44,7 +46,7 @@ seriSiap({hook: 'Pembuka', dekat: 'Mendekat', kena: 'Kena'});
 const SCENE = {
   dur: TOTAL,
   sub: {gaya: 'polos', maks: 4, font: `800 60px '${FONT.sub}'`, warna: PAL.teks, aksen: PAL.aksen, kunci: ['nineteen'], y: () => ({x: W / 2, y: subY})},
-  audio: {vo: [{src: 'assets/audio/vo.mp3', at: 0, teks: ''}], sfx: [], music: null},   // sfx: [{src: 'assets/audio/sfx-@NO@.mp3', at: 0, vol: 1}] sesudah suara.sh
+  audio: {vo: [{src: 'assets/audio/vo.mp3', at: .4, teks: ''}], sfx: [], music: null},   // sfx: [{src: 'assets/audio/sfx-@NO@.mp3', at: 0, vol: 1}] sesudah suara.sh
   muat: () => Promise.all([document.fonts.load(`400 100px '${FONT.judul}'`), document.fonts.load(`800 60px '${FONT.sub}'`), formaSiap()]),
   build(tl) { grainOn(.06); pasangJudul(tl); },
   frame(t) { T_NOW = t; gambar(t); hud(t); }

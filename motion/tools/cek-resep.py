@@ -1,0 +1,23 @@
+#!/usr/bin/env python3
+"""Bukti sesi ini benar-benar memanggil skill motion-format dan membaca resep Sejarah 3D Sinematik.
+Yang dibaca catatan sesi (transkrip) di mesin ini, bukan pengakuan di rencana.md. Wajib untuk episode 054 ke atas:
+dipanggil otomatis oleh mulai.sh, juri.py --rencana, dan gerbang.sh.   Pakai: cek-resep.py <EP>"""
+import glob, json, os, re, sys
+EP = sys.argv[1] if len(sys.argv) > 1 else '999'
+n = re.match(r'\d+', EP)
+if not n or int(n[0]) < 54: sys.exit(0)
+skill = resep = False
+for f in glob.glob(os.path.expanduser('~/.claude/projects/**/*.jsonl'), recursive=True):
+    for l in open(f, errors='ignore'):
+        if 'motion-format' not in l and 'sejarah-3d' not in l: continue
+        try: isi = json.loads(l).get('message', {}).get('content')
+        except Exception: continue
+        for c in isi if isinstance(isi, list) else []:
+            if not isinstance(c, dict) or c.get('type') != 'tool_use': continue
+            i = c.get('input') or {}
+            if c['name'] == 'Skill' and str(i.get('skill', '')).split(':')[-1] == 'motion-format': skill = True
+            if c['name'] == 'Read' and str(i.get('file_path', '')).endswith('gaya/sejarah-3d.md') and not i.get('limit'): resep = True
+            if c['name'] == 'Bash' and re.search(r'(^|[;&\n]\s*)(cat|sed -n [\'"]?1,\d{3,}p[\'"]?) +\S*gaya/sejarah-3d\.md[\'"]?\s*($|[;&\n])', str(i.get('command', ''))): resep = True
+if skill and resep: print('resep Sejarah 3D Sinematik: sudah dipanggil dan dibaca'); sys.exit(0)
+print('BERHENTI: ' + ' dan '.join((['skill motion-format belum dipanggil (alat Skill)'] if not skill else []) + (['references/gaya/sejarah-3d.md belum dibaca utuh (alat Read)'] if not resep else [])) + '. Lihat motion/PRODUKSI-CEPAT.md §2.')
+sys.exit(1)

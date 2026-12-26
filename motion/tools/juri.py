@@ -4,7 +4,7 @@
   juri.py siap <EP> --rencana  gerbang 1: yang dibandingkan tabel rencana.md, tanpa kalimatnya
   juri.py nilai <EP> [--rencana] [--simpan]   hitung; --simpan menulis motion/episodes/<EP>/skor.json. Keluar 0 kalau lulus (>= 9,0)
 Total = 9 + (angka episode - angka patokan); cerita = 9 + selisih A, C, E saja (skala 10); NILAI = yang terendah, dirata-rata dua juri."""
-import glob, hashlib, json, os, random, re, shutil, signal, sys, tempfile
+import glob, hashlib, json, os, random, re, shutil, signal, sys, tempfile, subprocess
 signal.signal(signal.SIGPIPE, signal.SIG_DFL)
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), '../..')); C = f'{R}/qa/contoh-adegan'
 A = [a for a in sys.argv[1:] if not a.startswith('--')]; mode, EP = A[0], A[1]; REN, SIMPAN = '--rencana' in sys.argv, '--simpan' in sys.argv
@@ -20,6 +20,7 @@ def rencana(p, tuju):  # kolom: # | Kalimat | Jenis gambar | Yang dilihat | Awal
     open(f'{tuju[0]}', 'w').write(''.join(atas) + '\n| # | Jenis gambar | Yang dilihat | Awal → akhir | Kamera | Dtk |\n|---|---|---|---|---|---|\n' + ''.join(f'| {b[0]} | {b[2]} | {b[3]} | {b[4]} | {b[6]} | {b[5]} |\n' for b in B))
     open(f'{tuju[1]}', 'w').write('| # | dtk | kalimat |\n|---|---|---|\n' + ''.join(f'| {b[0]} | {b[5]} | {b[1]} |\n' for b in B)); return [float(b[5].replace(',', '.')) for b in B], [b[2] for b in B]
 def siap():
+    if REN and subprocess.call([sys.executable, f'{R}/motion/tools/cek-resep.py', EP]): sys.exit(1)
     shutil.rmtree(M, ignore_errors=True); K = {}
     for k, pat in enumerate(('039', '041'), 1):
         D = f'{M}/{k}'; os.makedirs(D); hrf = ['P', 'Q']; random.shuffle(hrf); K[str(k)] = {'patokan': pat, 'P' if hrf[0] == 'P' else 'Q': 'episode', 'Q' if hrf[0] == 'P' else 'P': 'patokan'}; ringkas = []
