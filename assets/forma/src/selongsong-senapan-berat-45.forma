@@ -1,0 +1,4 @@
+# Kit cerita YT-Perang — "selongsong-senapan-berat-45" (dibuat oleh tools/forma/kit-holtzwihr.mjs; edit generatornya, bukan file ini)
+# lukis: {"awalan":1,"px":512,"bagian":{"selongsong":{"pola":"kuning"}}}
+selongsong = revolve([(0,0.037),(0.009,0.036),(0.0085,-0.025),(0.0064,-0.034),(0.0064,-0.0495),(0.0071,-0.0495),(0.0072,-0.034),(0.0094,-0.026),(0.0102,0.039),(0.0085,0.042),(0.0085,0.045),(0.0102,0.0465),(0.0102,0.049),(0.0095,0.05),(0,0.05)], segs=36) | rot(90,0,0) | move(0,0,0.0102) | mat("brass", color=(0.7255,0.5608,0.2706), roughness=0.34, metallic=0.75)
+selongsong_penyulut = revolve([(0,0.0495),(0.004,0.0495),(0.004,0.0508),(0.0038,0.0512),(0,0.0512)], segs=32) | rot(90,0,0) | move(0,0,0.0102) | mat("paint", color=(0.4275,0.2941,0.1647), roughness=0.5, metallic=0.6)
