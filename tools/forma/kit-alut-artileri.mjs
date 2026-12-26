@@ -172,7 +172,7 @@ aset('howitzer-berat-43', { nama: 'Howitzer raksasa Amerika 1943', kelompok: RAK
   pasangLaras(K, L, [0, ...T], 24, [38, 20]);
   K.part('menara', [0, 0, .7], 'y', -.38, .38);
   pipi(K, 'r_menara_', [[-1.15, .72], [-1.0, 1.1], [-.4, 2.05], [.2, 2.2], [.5, 2.0], [1.2, .95], [1.3, .72]], .58, .08, T, { bahan: A, bahan2: B, lubang: [[-.4, 1.25, .16], [.35, 1.25, .2]], rb: .17 });
-  K.add('r_menara_lantai', `${kotak(1.24, 2.2, .1, 0, .05, .77, .02)} | add(${silinder(.62, .1, 0, 0, .7, 'z', 36)})`, B);
+  K.add('r_menara_lantai', `${kotak(1.21, 2.2, .1, 0, .05, .77, .02)} | add(${silinder(.62, .1, 0, 0, .7, 'z', 36)})`, B);
   DUA.forEach(([s, d]) => K.add('r_menara_imbang' + d, `${batang([s * .78, -1.05, .85], [s * .78, -.75, 2.1], .13)} | add(${batang([s * .78, -.75, 2.05], [s * .7, -.62, 2.7], .06)}) | add(${kotak(.26, .3, .2, s * .7, -1.0, .88, .03)})`, B));
   engkol(K, 'r_menara_engkol0', -.86, .55, 1.6, .2, -1, .26); engkol(K, 'r_menara_engkol1', -.86, 1.02, 1.2, .18, -1, .26);
   K.add('r_menara_braket', pipa([[-.6, .2, 1.95], [-.86, .2, 2.0], [-.86, .2, 2.12]], .028), B); bidik(K, 'r_menara_bidik', -.86, .2, 2.1, 1.3);
@@ -1033,7 +1033,7 @@ aset('meriam-tanpa-tolak-53', { nama: 'Meriam tanpa tolak balik 106 mm', kelompo
   L.ulang('bidik_klem', kotak(.06, .035, .13, 0, 0, .13, .008), [[0, -.55, 0], [0, .12, 0]], B);
   L.add('bidik_magasin', kotak(.03, .09, .12, 0, .06, .3, .008), B);
   L.add('teropong', `${silinder(.022, .3, -.17, .1, .16, 'y', 14)} | add(${silinder(.03, .05, -.17, .27, .16, 'y', 14)}) | add(${batang([-.06, .1, .06], [-.17, .1, .13], .014)})`, HITAM);
-  L.add('poros', silinder(.045, .34, 0, 0, -.06, 'x', 16), BAJA);
+  L.add('poros', silinder(.045, .36, 0, 0, -.06, 'x', 16), BAJA);
   pasangLaras(K, L, [0, ...T], 6, [22, 12]);
   K.part('menara', [0, .1, .5], 'y', -3.14, 3.14);
   K.add('r_menara_garpu', `${prismaY([[-.17, .56], [.17, .56], [.17, .9], [.12, .9], [.12, .64], [-.12, .64], [-.12, .9], [-.17, .9]], .02, .16)} | add(${silinder(.075, .16, 0, .1, .52, 'z', 20)})`, A);

@@ -416,7 +416,7 @@ def gaya_senjata(k, nm, amunisi):
 
 # stok alutsista besar: keluarga dibaca dari nama kit di baris pertama .forma
 KELUARGA = dict(tank='darat', roda='darat', rudal='darat', artileri='darat', baling='udara', besar='udara', jet='udara', heli='udara', drone='udara', laut='laut')
-GELADAK_BAJA = ('korvet-serbaguna-07',)   # geladak cokelat tapi bajanya dicat
+GELADAK_BAJA = ('korvet-serbaguna-07', 'kapal-pangkalan-geladak-panggung-17', 'kapal-pangkalan-tangki-21')   # geladak cokelat tapi bajanya dicat
 def gaya_alut(k, nm, kel, isi, kunci=''):
     """→ (opsi pola, banyak debu jalan)"""
     b = k.bahan; d = k.mx - k.mn; luas = float(np.sort(d)[-1] * np.sort(d)[-2]); cat = b in ('paint', 'olive', 'green') or b.startswith(('cat_', 'krem')); kayu = k.w[2] * 3.1 > k.w[0] > k.w[2] * 1.35 and k.w[1] * 1.55 > k.w[0] > k.w[1] * 1.12 and k.r > .6 and not re.match('garis|pipa|rel_|pagar', nm)   # merah pekat atau kuning pekat = baja dicat, bukan kayu
@@ -448,8 +448,17 @@ def garap(kunci):
     if b'"images"' in open(glb, 'rb').read(4_000_000): raise SystemExit(f'{kunci}: sudah bertekstur; kompilasi ulang dulu dengan tools/forma-build.mjs')
     bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; bpy.ops.import_scene.gltf(filepath=glb)
     obs = [o for o in sc.objects if o.type == 'MESH']; tg = O.get('halus', 38)
-    AL = re.search(r'kit-alut-(' + '|'.join(KELUARGA) + ')', open(src).readline()); AL = KELUARGA[AL[1]] if AL else 'laut' if kunci.startswith('kapal-tanker') else None; BS = bool(AL or O.get('besar') or os.environ.get('BESAR') or re.search(r'kit-\w+-perang\.mjs', open(src).readline())); isi = kunci.endswith(('-dalam', '-isi')) or kunci.startswith('ruang-kapal-')
+    KOMP = kunci.startswith('isi-')   # komponen bongkar: nama bahan dipertahankan (motion/kit/bongkar.js bisa mewarnai ulang 'paint'), noda dan debu tipis
+    AL = re.search(r'kit-alut-(' + '|'.join(KELUARGA) + ')', open(src).readline()); AL = KELUARGA[AL[1]] if AL else 'laut' if kunci.startswith('kapal-tanker') else None; BS = bool(AL or KOMP or O.get('besar') or os.environ.get('BESAR') or re.search(r'kit-\w+-perang\.mjs', open(src).readline())); isi = kunci.endswith(('-dalam', '-isi')) or kunci.startswith('ruang-kapal-')
     semua, kembar, wakil = obs, {}, set()
+    tindih = {}
+    if AL:   # keping yang persis dobel di tempat yang sama (kisi mesin ganda di beberapa kit): lukisannya satu dan tidak saling menggelapkan
+        ada1 = {}
+        for o in obs:
+            v = np.empty(len(o.data.vertices) * 3, F32); o.data.vertices.foreach_get('co', v); w = next((q for q, u in ada1.setdefault((len(v), o.data.materials[0].name, *np.round(o.dimensions, 2)), []) if np.allclose(np.array(q.matrix_world), np.array(o.matrix_world), atol=1e-4) and np.allclose(u, v, atol=1e-4)), None)
+            if w: tindih[o] = w; o.data = w.data
+            else: ada1[(len(v), o.data.materials[0].name, *np.round(o.dimensions, 2))].append((o, v))
+        obs = [o for o in obs if o not in tindih]
     if BS:   # bentuk kembar yang kecil atau dari logam (sepatu rantai, roda, baut, peluru, duri kawat) berbagi satu lukisan: lebih tajam dan berkasnya jauh lebih kecil
         grup = {}; pjg = float(np.ptp(np.array([o.matrix_world.translation for o in obs]), 0).max()) if AL and not isi else 0   # benda sepanjang apa: batas 'kecil' ikut membesar
         for o in obs: grup.setdefault((o.data.name, *_banding(o)), []).append(o)
@@ -458,6 +467,7 @@ def garap(kunci):
             if rantai or besar < max(.16, .008 * pjg) or (g[0].data.materials[0].name.split('.')[0] in LOGAMAN and len(g) >= 4 and besar < max(1.3, .035 * pjg)):
                 w = min(g, key=lambda o: o.matrix_world.translation.z) if rantai else _menyendiri(g) if AL else g[len(g) // 2]; kembar.update({o: w for o in g if o != w})
         obs = [o for o in obs if o not in kembar]; wakil = set(kembar.values())
+    kembar.update({o: kembar.get(w, w) for o, w in tindih.items()})
     for o in obs:   # bentuk dasar yang ditarik ke ukuran lain (dinding, papan, lantai): ukuran aslinya diterapkan dulu, kalau tidak teksturnya melar
         sk = [abs(x) for x in o.scale]
         if max(sk) > 1.05 * min(sk) > 0 and not o.children:
@@ -506,7 +516,7 @@ def garap(kunci):
     sal = []
     for i, o in enumerate(lukis):
         c = o.copy(); c.data = o.data.copy(); sc.collection.objects.link(c); a = c.data.attributes.new('bagian', 'FLOAT', 'POINT'); a.data.foreach_set('value', np.full(len(c.data.vertices), i + 1, F32)); c.data.materials.clear(); sal.append(c)
-    for o in semua: o.hide_render = o in lukis   # yang kembar tetap ada: ikut menggelapkan celah
+    for o in semua: o.hide_render = o in lukis or o in tindih   # yang kembar tetap ada: ikut menggelapkan celah
     bpy.ops.object.select_all(action='DESELECT'); [c.select_set(True) for c in sal]; bpy.context.view_layer.objects.active = sal[0]; bpy.ops.object.join(); G = sal[0]
     mt = bpy.data.materials.new('panggang'); mt.use_nodes = True; G.data.materials.append(mt); nt = mt.node_tree; nd = nt.nodes; nd.clear(); lk = nt.links.new; N = lambda t: nd.new('ShaderNode' + t)
     out, em, geo = N('OutputMaterial'), N('Emission'), N('NewGeometry'); im = N('TexImage'); nd.active = im; lk(em.outputs[0], out.inputs[0])
@@ -524,12 +534,15 @@ def garap(kunci):
     jam('lukis')
     # --- lukis
     ID = np.rint(H['id'][..., 0]).astype(int); ada = ID > 0; W = np.zeros((px, px, 3), F32); R = np.full((px, px), .8, F32); L = np.zeros((px, px), F32); T = np.zeros((px, px), F32)
-    ao = _rata(H['ao'][..., 0], ID, 2); dk = _rata(H['ao'][..., 1], ID, 1); te = _rata(np.clip(1 - H['ao'][..., 2], 0, 1), ID, 1)
+    a0, d0, t0 = H['ao'][..., 0], H['ao'][..., 1], np.clip(1 - H['ao'][..., 2], 0, 1)
+    if AL: tp = (a0 < .02) & (d0 < .02) & ada; a0, d0, t0 = np.where(tp, .8, a0), np.where(tp, .9, d0), np.where(tp, 0, t0)   # tertutup total = terkubur (tak kelihatan) atau menempel persis di keping lain (palka ganda, kisi dobel): yang kedua kelihatan, jangan jadi hitam
+    ao = _rata(a0, ID, 2); dk = _rata(d0, ID, 1); te = _rata(t0, ID, 1)
     if AL: ao, dk = .28 + .72 * ao, .22 + .78 * dk   # panel yang menempel rapat di badan jangan jadi hitam
     q = (np.roll(ID, 1, 1) == ID) & ada; tx0 = max(1e-6, float(np.median(np.linalg.norm(H['pos'][..., :3] - np.roll(H['pos'][..., :3], 1, 1), axis=-1)[q])))   # ukuran satu texel (m)
     fl = np.argsort(ID, axis=None, kind='stable'); bt = np.searchsorted(ID.ravel()[fl], np.arange(1, len(lukis) + 2)); Wf, Rf, Lf, Tf = W.reshape(-1, 3), R.reshape(-1), L.reshape(-1), T.reshape(-1); Pf, Nf = H['pos'].reshape(-1, 4), H['nor'].reshape(-1, 4); aof, dkf, tef = ao.reshape(-1), dk.reshape(-1), te.reshape(-1)
     # loreng dipotong dari kulit yang sama: batas warnanya bukan tepi sungguhan, jadi catnya jangan terkelupas di situ
     LR = {n for n in map(lambda o: dasar(o.name), lukis) if re.search(r'loreng|kamu_|belang|_b\d+$', n)} if AL else set(); LR |= {re.sub(r'_(loreng|kamu_|belang|b\d+$).*', '', n) for n in LR}
+    PELAT = re.compile(r'^(lambung|lunas|garis_air|geladak|kulit|sabuk|tubuh)') if AL == 'laut' and not isi else None   # batas cat atas dan bawah air = satu kulit, bukan tepi yang bisa terkelupas
     for i, o in enumerate(lukis):
         m = fl[bt[i]:bt[i + 1]]
         if not len(m): continue
@@ -540,9 +553,11 @@ def garap(kunci):
         if BS:   # aset adegan: pola dalam ukuran nyata, sumbu bagian sendiri, tiap keping beda
             lo, ro, sk = o.matrix_world.decompose(); RR = np.array(ro.to_matrix(), F32); k.P = (k.Pw - np.array(lo, F32)) @ RR; k.N = k.Nw @ RR; k.atas = RR[2]; e = np.abs(np.array(sk, F32)); k.mn, k.mx = k.mn * e, k.mx * e; k.acak = float(_nilai[(i * 37 + 5) & 4095]); k.uk = min(uk, O.get('pola_uk', 1.3))
             if AL: k.uk = max(k.uk, 170 * k.tx)
-            ga, debu = gaya_alut(k, nm, AL, isi, kunci) if AL else ({}, .3 if isi else .8)
+            ga, debu = gaya_alut(k, nm, AL, isi, kunci) if AL else ({}, .1 if KOMP else .3 if isi else .8)
             if AL and (mx - mn).max() < 2: debu *= .2   # benda yang dipegang atau dipasang tidak ikut kena debu jalan
             k.o = {**BAWAAN.get(k.bahan, _LOGAM if k.bahan.startswith(('cat_', 'krem')) else {}), **ga} if AL and 'pola' in ga else {**BAWAAN.get(k.bahan, {}), **ga, **next((v for q, v in (BAGIAN_ALUT if AL else BAGIAN) if re.search(q, nm)), {}), **k.o}
+        if KOMP: k.o = {**k.o, 'belang': .35}
+        if PELAT and PELAT.match(nm): k.tepi = k.tepi * .25
         if nm in LR: k.tepi = k.tepi * .3; k.o = {**k.o, 'aus': .1}
         if SJ: k.o = {**gaya_senjata(k, nm, SJ[1] == 'amunisi'), **k.o}
         w, r, l, t = POLA[k.o.get('pola') or BAHAN.get(k.bahan, 'cat' if k.bahan.startswith(('cat_', 'krem')) else 'polos')](k)
@@ -558,11 +573,12 @@ def garap(kunci):
     mt = bpy.data.materials.new(O.get('nama', 'aset')); mt.use_nodes = True; nt = mt.node_tree; b = nt.nodes['Principled BSDF']; tx = {n: nt.nodes.new('ShaderNodeTexImage') for n in tmp}
     for n in tmp: tx[n].image = tmp[n]
     sp, nmn = nt.nodes.new('ShaderNodeSeparateColor'), nt.nodes.new('ShaderNodeNormalMap'); lk = nt.links.new; lk(tx['warna'].outputs[0], b.inputs['Base Color']); lk(tx['orm'].outputs[0], sp.inputs[0]); lk(sp.outputs[1], b.inputs['Roughness']); lk(sp.outputs[2], b.inputs['Metallic']); lk(tx['normal'].outputs[0], nmn.inputs['Color']); lk(nmn.outputs[0], b.inputs['Normal'])
-    for o in lukis: o.data.materials.clear(); o.data.materials.append(mt)
+    if KOMP: BN = {}; [BN.setdefault(M[o.name].name.split('.')[0], None) for o in lukis]; BN = {n: mt.copy() for n in BN}
+    for o in lukis: bn = BN[M[o.name].name.split('.')[0]] if KOMP else mt; o.data.materials.clear(); o.data.materials.append(bn)
     for o, w in kembar.items(): o.data = w.data
     for o in semua: o.hide_render = False
     bpy.ops.export_scene.gltf(filepath=keluar, export_format='GLB', export_image_format='AUTO', export_yup=True, export_apply=True, export_extras=False, export_animations=False, export_skins=False, export_morph=False)
-    _oklusi(keluar, bool(AL)); tri = sum(len(p.vertices) - 2 for o in semua for p in o.data.polygons); print(f'✔ {kunci}  {os.path.getsize(keluar) / 1024:.0f} KB  {tri} segitiga  {px}px  isi UV {ada.mean() * 100:.0f}%', flush=True)
+    _oklusi(keluar, bool(AL) or KOMP, {b.name: n for n, b in BN.items()} if KOMP else {}); tri = sum(len(p.vertices) - 2 for o in semua for p in o.data.polygons); print(f'✔ {kunci}  {os.path.getsize(keluar) / 1024:.0f} KB  {tri} segitiga  {px}px  isi UV {ada.mean() * 100:.0f}%', flush=True)
 def _banding(o):   # perbandingan ukuran, dibulatkan per kelipatan dua: kembar yang ditarik berbeda tidak berbagi lukisan
     s = [max(abs(x), 1e-9) for x in o.scale]; return tuple(round(math.log2(x / max(s))) for x in s)
 def _menyendiri(g):   # wakil bentuk kembar = yang tetangganya paling jauh: roda tunggal depan, bukan roda ganda yang ketutup dan gelap
@@ -591,7 +607,7 @@ def _lebar(a, ada, n=10):   # lebarkan warna keluar pulau UV supaya tidak ada ga
         for d in ((0, 1), (0, -1), (1, 0), (-1, 0)): s = np.roll(q, d, (0, 1)) & ~q; a[s] = np.roll(a, d, (0, 1))[s]; q |= s
     if a.ndim == 3 or True: a[~q] = np.median(a[ada], axis=0)
     return a
-def _oklusi(f, hemat=False):   # sambungkan saluran merah ORM sebagai oklusi (pengekspor tidak menulisnya) + jadikan gambar JPEG tanpa peras warna (4:4:4): sambungan UV tidak ketahuan dan peta normal tidak rusak
+def _oklusi(f, hemat=False, nama={}):   # sambungkan saluran merah ORM sebagai oklusi (pengekspor tidak menulisnya) + jadikan gambar JPEG tanpa peras warna (4:4:4): sambungan UV tidak ketahuan dan peta normal tidak rusak
     b = open(f, 'rb').read(); n = struct.unpack('<I', b[12:16])[0]; j = json.loads(b[20:20 + n]); B = b[28 + n:]; mutu = int(os.environ.get('MUTU', 84)); V = j['bufferViews']; ganti = {}
     for im in j.get('images', []):
         v = V[im['bufferView']]; o = v.get('byteOffset', 0); q = io.BytesIO(); g = Image.open(io.BytesIO(B[o:o + v['byteLength']])).convert('RGB'); nn = im.get('name', ''); g = g.resize((g.width // 2, g.height // 2), Image.BOX) if hemat and nn.endswith('orm') else g; g.save(q, 'JPEG', quality=mutu - (9 if hemat and nn.endswith(('orm', 'normal')) else 0), subsampling=0, optimize=True); ganti[im['bufferView']] = q.getvalue(); im['mimeType'] = 'image/jpeg'
@@ -600,6 +616,7 @@ def _oklusi(f, hemat=False):   # sambungkan saluran merah ORM sebagai oklusi (pe
         o = v.get('byteOffset', 0); d = ganti.get(i) or B[o:o + v['byteLength']]; v['byteOffset'], v['byteLength'] = len(isi), len(d); isi += d + b'\0' * (-len(d) % 4)
     j['buffers'][0]['byteLength'] = len(isi); sisa = struct.pack('<I', len(isi)) + b'BIN\0' + isi
     for m in j['materials']:
+        m['name'] = nama.get(m.get('name'), m.get('name'))
         t = m.get('pbrMetallicRoughness', {}).get('metallicRoughnessTexture')
         if t: m['occlusionTexture'] = {'index': t['index']}; m['doubleSided'] = False
     j['asset'] = {'version': '2.0', 'generator': 'YT-Perang tanam-tekstur'}; s = json.dumps(j, separators=(',', ':')).encode(); s += b' ' * (-len(s) % 4); open(f, 'wb').write(b'glTF' + struct.pack('<III', 2, 20 + len(s) + len(sisa), len(s)) + b'JSON' + s + sisa)

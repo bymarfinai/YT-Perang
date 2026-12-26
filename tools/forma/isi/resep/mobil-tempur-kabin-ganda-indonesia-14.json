@@ -3,25 +3,21 @@
  "angkat": 0.7,
  "pejal": ["^(lambung|lambung_loreng0|lambung_loreng1)(_b?\\d+)*$"],
  "isi": [
-  {"k":"mesin-lurus6","id":"mesin","p":[-0.036,0.744,1.662],"s":0.585},
-  {"k":"gearbox-truk","id":"gearbox","p":[-0.036,0.926,0.845],"s":0.585},
-  {"k":"poros","id":"poros","p":[-0.036,0.799,-0.868],"s":0.55,"ulur":{"2":4.808}},
-  {"k":"kursi-awak","id":"sopir","p":[0.441,0.743,0.359],"s":0.92},
-  {"k":"kemudi-truk","id":"sopir","p":[0.441,0.825,0.724],"s":0.706},
-  {"k":"kursi-awak","id":"kursiawak","p":[-0.406,0.743,0.378],"s":0.764},
-  {"k":"tangki-bbm","id":"tangkil","p":[0.265,0.746,-1.172],"s":0.948,"ulur":{"0":0.475,"2":0.949}},
-  {"k":"tangki-bbm","id":"tangkir","p":[0.31,0.746,-1.972],"s":0.862,"ulur":{"0":0.394,"2":0.812}},
-  {"k":"radiator","id":"radiator","p":[-0.036,0.704,2.293],"s":0.85},
-  {"k":"aki","id":"aki","p":[[-0.423,0.984,1.232],[-0.553,0.744,0.872]],"s":0.95},
-  {"k":"radio","id":"radio","p":[[-0.569,1.065,1.854,-1.571]],"s":0.9},
-  {"k":"kotak-elektronik","id":"elektronik","p":[0.51,1.064,1.397],"s":0.95},
-  {"k":"kotak-elektronik","id":"elektronik","p":[0.61,1.064,1.92],"s":0.893},
-  {"k":"pemadam","id":"pemadam","p":[0.749,1.064,0.731],"s":0.95}
+  {"k":"mesin-lurus6","id":"mesin","p":[-0.036,0.744,1.672],"s":0.585},
+  {"k":"gearbox-truk","id":"gearbox","p":[0.444,1.326,0.295],"s":0.585},
+  {"k":"poros","id":"poros","p":[0.644,0.904,-0.632],"s":0.404,"ulur":{"2":2.241}},
+  {"k":"tangki-bbm","id":"tangkil","p":[-0.58,1.106,-0.252],"s":1.034,"ulur":{"0":0.213,"2":1.257}},
+  {"k":"tangki-bbm","id":"tangkir","p":[0.58,1.106,-0.532],"s":1.034,"ulur":{"0":0.213,"2":0.87}},
+  {"k":"radiator","id":"radiator","p":[-0.036,0.704,2.303],"s":0.85},
+  {"k":"aki","id":"aki","p":[[0.177,0.784,0.672],[0.467,1.024,1.352]],"s":0.95},
+  {"k":"radio","id":"radio","p":[[0.329,0.745,1.462,1.571]],"s":0.9},
+  {"k":"kotak-elektronik","id":"elektronik","p":[[-0.47,1.064,1.397],[0.59,1.064,1.917]],"s":0.95},
+  {"k":"pemadam","id":"pemadam","p":[-0.331,0.784,0.571],"s":0.95}
  ],
  "sayat": [
-  {"dari":"badan","n":[0,1,0],"d":1.448,"atas":"lambungatas","bawah":"lambungbawah"}
+  {"dari":"badan","n":[0,1,0],"d":1.292,"atas":"lambungatas","bawah":"lambungbawah"}
  ],
- "belah": {"x":-0.62},
+ "belah": {"x":-0.34},
  "item": [
   {"id":"fl","urai":[-1.5,0.4,0],"urut":0,"belah":"l"},
   {"id":"fr","urai":[1.5,0.4,0],"urut":0},
@@ -32,9 +28,8 @@
   {"id":"pintur","urai":[1.5,0.4,0],"urut":0},
   {"id":"rl","urai":[-1.5,0.4,0],"urut":0,"belah":"l"},
   {"id":"rr","urai":[1.5,0.4,0],"urut":0},
-  {"id":"mesin","pakai":"mesin6","urai":[-0.3,1.6,1.1]},
+  {"id":"mesin","pakai":"mesin6","urai":[0.3,1.6,1.1]},
   {"id":"gearbox","urai":[0,1.15,-0.5]},
-  {"id":"sopir","pakai":"sopirroda"},
   {"id":"lambungbawah","inti":false,"urai":[0,0,0],"urut":1}
  ]
 }

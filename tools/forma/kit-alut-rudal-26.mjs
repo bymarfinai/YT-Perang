@@ -12,7 +12,7 @@ const PR = { kelompok: 'Peluncur roket' }, HZ = CAT('#6d7358', .55);
 
 /** Banyak roket telanjang menghadap depan: T = [[x, z]…], yb = ekor, R jari, L panjang; hulu = [jari, panjang] kalau kepala lebih gemuk */
 function jajaran(K, a, n, T, yb, R, L, { bahan = HZ, hidung = bahan, hulu, sirip = .5 } = {}) {
-  const [H, l] = hulu || [R, L * .28], b = L - l; if (!T.length) return; K.ulang(a + n, bubutY([[0, 0], [R * .7, 0], [R, .04], [R, b], [0, b]], 0, yb, 0, 14), T.map(([x, z]) => [x, 0, z]), bahan); K.ulang(a + n + '_hulu', bubutY([[0, b - .04], [R, b - .04], [H, b + l * (hulu ? .16 : .02)], [H, b + l * .5], [H * .72, b + l * .8], [H * .2, b + l * .99], [0, b + l]], 0, yb, 0, 14), T.map(([x, z]) => [x, 0, z]), hidung);
+  const [H, l] = hulu || [R, L * .28], b = L - l; if (!T.length) return; K.ulang(a + n, bubutY([[0, 0], [R * .7, 0], [R, .04], [R, b], [0, b]], 0, yb, 0, 14), T.map(([x, z]) => [x, 0, z]), bahan); K.ulang(a + n + '_hulu', bubutY([[0, b - .04], [R * .985, b - .04], [H, b + l * (hulu ? .16 : .02)], [H, b + l * .5], [H * .72, b + l * .8], [H * .2, b + l * .99], [0, b + l]], 0, yb, 0, 14), T.map(([x, z]) => [x, 0, z]), hidung);
   if (sirip) K.ulang(a + n + '_sirip', kotak(.012, L * .09, R * 2 * (1 + sirip)), T.flatMap(([x, z]) => [[x, yb - L * .06, z], [x, yb - L * .06, z]]), bahan, T.flatMap(() => [[0, 45, 0], [0, -45, 0]]));
 }
 /** Satu roket telanjang sebagai part rudal */
@@ -48,7 +48,7 @@ aset('peluncur-roket-sangkar-bundar-duabelas-51', { ...PR, nama: 'Truk peluncur 
 aset('peluncur-roket-empat-rangka-panjang-52', { ...PR, nama: 'Truk peluncur empat roket rangka panjang', acuan: 'BMD-20 (ZiS-151; ukuran perkiraan)', tahun: 1952, ukuran: [2.35, 7.2, 2.85] }, K => {
   const { cat, cat2, zr } = truk(K, { h: '#505d40', yd: -3.5, yb: 3.45, W: 2.28, R: .5, WB: .26, as: [-2.55, 1.15, 2.35], ganda: [1, 2], kabin: 'moncong', kb: { kap: 1.55, dk: 1.25, z1: 2.36, zk0: 1.46, zk1: 1.56, hw: .97, miring: .1 }, kaki: [3.2] }), X = deret(-.78, .78, 4), z = 2.52, y0 = -.95, y1 = 2.9; dudukanPeluncur(K, { yT: 1.6, zT: zr + .1, yp: 2.1, zp: 1.7, w: 1.4, R0: .74, cat, cat2, naik: -.95, putar: .3 });
   K.ulang('r_peluncur_rangka', gab([...[-1, 1].flatMap(a => [-1, 1].map(b => kotak(.035, y1 - y0, .035, a * .21, (y0 + y1) / 2, b * .21))), ...deret(y0 + .02, y1 - .02, 6).flatMap(y => [kotak(.44, .035, .035, 0, y, .21), kotak(.44, .035, .035, 0, y, -.21), kotak(.035, .035, .44, .21, y, 0), kotak(.035, .035, .44, -.21, y, 0)])]), X.map(x => [x, 0, z]), cat); K.add('r_peluncur_alas', `${gab(DUA.map(([s]) => kotak(.12, 3.2, .16, s * .5, .95, z - .31, .015)))} | add(${gab(DUA.map(([s]) => prismaX([[1.6, z - .3], [2.4, z - .3], [2.2, 1.62], [2.0, 1.62]], s * .5 - .04, s * .5 + .04)))})`, cat2);
-  const o = { bahan: CAT('#8d9580', .5), hidung: CAT('#7a3a2e', .5), sirip: .75 }; jajaran(K, 'r_peluncur_', 'roket', X.slice(1).map(x => [x, z]), 2.6, .1, 3.1, o); satu(K, [X[0], z], 2.6, .1, 3.1, o); K.add('perisai_kabin', kotak(2.1, .04, .5, 0, -.72, 2.05, .01), cat2);
+  const o = { bahan: CAT('#8d9580', .5), hidung: CAT('#7a3a2e', .5), sirip: .75 }; jajaran(K, 'r_peluncur_', 'roket', X.slice(1).map(x => [x, z]), 2.6, .1, 3.1, o); satu(K, [X[0], z], 2.6, .1, 3.1, o); K.add('perisai_kabin', kotak(2.1, .04, .5, 0, -.715, 2.05, .01), cat2);
 });
 
 /* =====================================================================================================

@@ -2,23 +2,20 @@
  "dasar": "roda",
  "pejal": ["^(lambung|lambung_loreng0|lambung_loreng1)(_b?\\d+)*$"],
  "isi": [
-  {"k":"mesin-lurus6","id":"mesin","p":[-0.038,0.764,1.653],"s":0.623},
-  {"k":"gearbox-truk","id":"gearbox","p":[-0.038,1.001,0.81],"s":0.623},
-  {"k":"poros","id":"poros","p":[-0.038,0.859,-0.947],"s":0.55,"ulur":{"2":4.885}},
-  {"k":"kursi-awak","id":"sopir","p":[0.213,0.803,-1.048],"s":0.92},
-  {"k":"kemudi-truk","id":"sopir","p":[0.573,0.965,-0.764],"s":0.706},
-  {"k":"tangki-bbm","id":"tangkil","p":[-0.64,0.966,-0.42],"s":1.034,"ulur":{"0":0.251,"2":1.257}},
-  {"k":"tangki-bbm","id":"tangkir","p":[0.64,0.966,0.34],"s":1.034,"ulur":{"0":0.251,"2":1.257}},
-  {"k":"radiator","id":"radiator","p":[0.522,1.044,1.144],"s":0.799},
-  {"k":"aki","id":"aki","p":[[-0.303,0.804,-0.376],[-0.393,0.844,0.064]],"s":0.95},
-  {"k":"radio","id":"radio","p":[[-0.369,0.845,0.627,-1.571]],"s":0.9},
-  {"k":"kotak-elektronik","id":"elektronik","p":[[0.55,1.204,1.389],[-0.75,1.044,0.629]],"s":0.95},
-  {"k":"pemadam","id":"pemadam","p":[0.349,0.804,0.363],"s":0.95}
+  {"k":"mesin-lurus6","id":"mesin","p":[-0.033,0.804,1.98],"s":0.55},
+  {"k":"gearbox-truk","id":"gearbox","p":[-0.033,1.093,0.869],"s":0.55},
+  {"k":"tangki-bbm","id":"tangkil","p":[-0.74,1.246,-0.34],"s":1.034,"ulur":{"0":0.29,"2":0.58}},
+  {"k":"tangki-bbm","id":"tangkir","p":[0.74,1.246,-0.34],"s":1.034,"ulur":{"0":0.29,"2":0.58}},
+  {"k":"radiator","id":"radiator","p":[[0.007,0.764,1.456,3.142]],"s":0.624},
+  {"k":"aki","id":"aki","p":[[-0.103,0.884,-0.576],[-0.553,1.244,0.464]],"s":0.95},
+  {"k":"radio","id":"radio","p":[0.327,1.245,0.411],"s":0.9},
+  {"k":"kotak-elektronik","id":"elektronik","p":[[0.67,1.204,1.629],[-0.39,0.924,0.869]],"s":0.95},
+  {"k":"pemadam","id":"pemadam","p":[0.749,1.244,0.363],"s":0.95}
  ],
  "sayat": [
-  {"dari":"badan","n":[0,1,0],"d":1.368,"atas":"lambungatas","bawah":"lambungbawah"}
+  {"dari":"badan","n":[0,1,0],"d":1.44,"atas":"lambungatas","bawah":"lambungbawah"}
  ],
- "belah": {"x":-0.38},
+ "belah": {"x":-0.46},
  "item": [
   {"id":"fl","urai":[-1.5,0.4,0],"urut":0,"belah":"l"},
   {"id":"fr","urai":[1.5,0.4,0],"urut":0},
@@ -30,7 +27,6 @@
   {"id":"rl","urai":[-1.5,0.4,0],"urut":0,"belah":"l"},
   {"id":"rr","urai":[1.5,0.4,0],"urut":0},
   {"id":"mesin","pakai":"mesin6","urai":[-0.3,1.6,1.1]},
-  {"id":"gearbox","urai":[0,1.15,-0.5]},
-  {"id":"sopir","pakai":"sopirroda"}
+  {"id":"gearbox","urai":[0,1.15,-0.5]}
  ]
 }

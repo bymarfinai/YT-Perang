@@ -66,12 +66,13 @@ export const muda = (h, k = .15) => '#' + [1, 3, 5].map(i => { const v = parseIn
 // kulit digelembungkan g meter dari pusatnya → lapisan tipis yang ikut lekuk (karet kaca, garis pintu, loreng)
 export const gembung = (kulit, [x, y, z], [a, b, c], g = .006) => `${kulit} | move${P(-x, -y, -z)} | scale${P(1 + g / a, 1 + g / b, 1 + g / c)} | move${P(x, y, z)}`;
 const kotakBatas = poli => { const a = [0, 1].map(i => Math.min(...poli.map(p => p[i]))), b = [0, 1].map(i => Math.max(...poli.map(p => p[i]))); return [a, b]; };
+// K.pusatLoreng = { nama: [x,y,z] }: pusat gembung lain, untuk lambung berhidung landai yang lorengnya masih menempel di lerengnya
 // loreng: pita bergelombang besar pada kulit yang sama. benih = pola, n = jumlah bercak, warna = [hex, …]
 export function loreng(K, nama, kulit, c, h, warna, { benih = 1, n = 3, sumbu = 'y' } = {}) {
   let a = benih * 97 + 13;
   const acak = () => (a = (a * 16807) % 2147483647) / 2147483647, tebal = Math.max(.007, Math.max(...h) * .0016);
   warna.forEach((w, j) => {
-    const kel = K.sementara(gembung(kulit, c, h, tebal * (1 + j * .6)));   // tiap warna selapis lebih luar supaya tidak berkelip di tempat bertumpuk
+    const kel = K.sementara(gembung(kulit, K.pusatLoreng?.[nama] || c, h, tebal * (1 + j * .6)));   // tiap warna selapis lebih luar supaya tidak berkelip di tempat bertumpuk
     const bercak = deret(-1, 1, n * 2 + 1).filter((_, i) => i % 2 === (j % 2)).slice(0, n + 1).map(u => {
       const pusat = u + (acak() - .5) * .25, lb = (.55 + acak() * .5) / (n * 2), miring = (acak() - .5) * .5;
       const kiri = deret(-1.15, 1.15, 6).map(v => [pusat - lb * (.7 + acak() * .7) + miring * v, v]), kanan = deret(-1.15, 1.15, 6).map(v => [pusat + lb * (.7 + acak() * .7) + miring * v, v]);
@@ -185,12 +186,12 @@ export function kabin(K, nama, o) {
     ...kacaD.map(([a, c]) => { const at = z => { const k = Math.max(0, (z - zt) / (zb - zt)); return 1 - k * (1 - ha / hw); }; return prismaY([[a, zd[0]], [c, zd[0]], [c * at(zd[1]), zd[1]], [a * at(zd[1]), zd[1]]].map(([x, z]) => [x + xc, z]).map(([x, z], i) => [x + (i === 1 || i === 2 ? e : -e), z + (i < 2 ? -e : e)]), yKaca[0] - e / 2, yKaca[1] + e / 2); }),
     ...(kacaB ? kacaB.map(([a, c, z0, z1]) => prismaY(rrect((c - a) / 2 + e, (z1 - z0) / 2 + e, .05, .05, 2).map(([x, z]) => [x + (a + c) / 2 + xc, z + (z0 + z1) / 2]), yb - .3 - e / 2, yb + .3 + e / 2)) : [])];
   const jen = K.sementara(gab(lub())), c = [xc, (ya + yb) / 2, (za + zb) / 2], h = [hw, (yb - ya) / 2, (zb - za) / 2];
-  const kulit = K.sementara(`${luar} | cut(${ron}) | cut(${jen})`);
+  const kulit = K.sementara(`${luar} | cut(${ron}) | cut(${jen})`), ronL = K.sementara(`${prismaX(susut(sisi, t - .006), xc - hw - .4, xc + hw + .4)} | intersect(${prismaY(susut(muka, t - .006), ya - .4, yb + .4)})${busur(.039)}`);   // ronL: ruang dalam sedikit lebih besar, supaya karet tidak sebidang dengan dinding dalam
   K.add(nama, kulit, cat);
   if (o.loreng) loreng(K, nama, `${kulit}`, c, h, o.loreng, { benih: o.benih || 1, n: 2 });
   K.add(`${nama}_kaca`, `${luar} | intersect(${jen}) | cut(${ron})`, BENING);
-  K.add(`${nama}_karet`, `${gembung(luar, c, h, .009)} | intersect(${K.sementara(gab(lub(.03)))}) | cut(${jen}) | cut(${ron})`, HITAM);
-  pintu.forEach((p, i) => K.add(`${nama}_garis${i}`, `${gembung(luar, c, h, .005)} | intersect(${prismaX(p, xc - hw - .3, xc + hw + .3)} | cut(${prismaX(susut(p, .018), xc - hw - .4, xc + hw + .4)})) | cut(${jen}) | cut(${ron})`, HITAM));
+  K.add(`${nama}_karet`, `${gembung(luar, c, h, .009)} | intersect(${K.sementara(gab(lub(.03)))}) | cut(${K.sementara(gab(lub(-.005)))}) | cut(${ronL})`, HITAM);
+  pintu.forEach((p, i) => K.add(`${nama}_garis${i}`, `${gembung(luar, c, h, .005)} | intersect(${prismaX(p, xc - hw - .3, xc + hw + .3)} | cut(${prismaX(susut(p, .018), xc - hw - .4, xc + hw + .4)})) | cut(${jen}) | cut(${ronL})`, HITAM));
   // isi: lantai, jok, setir, dasbor
   if (KR.length) {
     const yd = yKaca ? Math.min(...sisi.filter(p => p[1] > zl + .5 && p[1] < zl + 1.0).map(p => p[0]), ys - .75) : ys - .75;
