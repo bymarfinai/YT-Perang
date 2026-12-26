@@ -1,0 +1,20 @@
+{
+  "no": 58,
+  "slug": "058-laut-aru",
+  "title": "Three Boats at Arafura",
+  "lang": "en",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Battle_of_Arafura_Sea",
+    "https://www.historischnieuwsblad.nl/de-slag-bij-vlakke-hoek/",
+    "https://anderetijden.nl/aflevering/564/De-slag-bij-Vlakke-Hoek",
+    "https://www.historia.id/article/posisi-au-dalam-insiden-laut-aru-dpgjm",
+    "https://www.tribunnewswiki.com/amp/2021/08/19/pertempuran-laut-aru",
+    "https://www.liputan6.com/news/read/3227388/yos-sudarso-dan-ambisi-tak-tercapai-di-irian-barat",
+    "https://tirto.id/gugurnya-yos-sudarso-benarkah-pertempuran-laut-aru-ilegal-cg1U"
+  ],
+  "status": "script",
+  "voice": "Kokoro am_michael (gratis), motion/tools/vo-gratis.py; jeda 2,2 dtk untuk gerak lambat",
+  "vo_pending": false,
+  "note": "Naskah: docs/NASKAH-049-052.md atau docs/NASKAH-053-059.md. Diminta diproduksi user 26 Des 2026.",
+  "fix": {}
+}
