@@ -19,3 +19,8 @@ isi-konsol-anjungan
 peluru-meriam-5inci-51 @1024
 nosel-selang-api
 genggam-teropong-dua @512
+pantai-pendaratan-pasifik @1024
+pohon-kelapa-pasifik-papan
+kapal-pendarat-sedang-42 @1024
+tangan-tahan @512
+tangan-tulis @512

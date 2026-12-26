@@ -360,7 +360,7 @@
     "kumis": null,
     "barang": null
    },
-   "klip": [
+   "klip": ["lari", 
     "duduk",
     "kabur",
     "semprot",
@@ -393,7 +393,7 @@
     "kumis": null,
     "barang": null
    },
-   "klip": [
+   "klip": ["lari", 
     "angkat",
     "duduk",
     "sorak",
@@ -457,7 +457,7 @@
     "kumis": null,
     "barang": null
    },
-   "klip": [
+   "klip": ["lari", 
     "angkat",
     "diam",
     "duduk",
