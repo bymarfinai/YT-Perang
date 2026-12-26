@@ -294,6 +294,11 @@ let subY = H * .72;
 function atasBayangan(tx, ty, tz, r, jarak) { const sc = matahari.shadow.camera; if (sc.right !== r || sc.far !== jarak * 2.5) { Object.assign(sc, {left: -r, right: r, top: r, bottom: -r, near: Math.max(.05, jarak * .05), far: jarak * 2.5}); sc.updateProjectionMatrix(); }
   matahari.target.position.set(tx, ty, tz); matahari.position.copy(ARAH_MATAHARI).multiplyScalar(jarak).add(matahari.target.position); }
 let BIDIK = () => ({p: [0, 1, 5], s: [0, 1, 0], fov: 40}), EP = {};
+/* pengaman kotak hitam: satu titik rusak (NaN/Inf) di gambar mentah ditahan di sini, supaya tidak disebarkan pengabur cahaya. Titik yang sehat tidak berubah.
+   Sumbernya tetap wajib dibetulkan: motion/tools/cek-titik.cjs */
+{ const R = 'bool rusak(vec3 c){return any(equal(floatBitsToUint(c)&uvec3(0x7f800000u),uvec3(0x7f800000u)));}\n', awal = s => s.replace('void main(){', R + 'void main(){');
+  pSalin.fragmentShader = awal(pSalin.fragmentShader).replace('gl_FragColor=texture2D(t,vUv);', 'vec4 c=texture2D(t,vUv);if(rusak(c.rgb))c=vec4(0.,0.,0.,1.);gl_FragColor=c;');
+  const a = AKHIR.fragmentShader, b = awal(a).replace('texture2D(tS,vUv-o).b);', 'texture2D(tS,vUv-o).b);if(rusak(c))c=texture2D(tT,vUv).rgb;'); if (b.includes('if(rusak(c))')) AKHIR.fragmentShader = b; else console.warn('pengaman titik rusak tidak terpasang'); }
 function gambar(t) {
   const ai = adegan(t), nama = ADEGAN[ai][1], diMeja = EP.meja.has(nama);
   pakaiPalet(diMeja ? 'meja' : EP.pal(nama));

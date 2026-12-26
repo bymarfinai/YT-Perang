@@ -1,0 +1,15 @@
+{
+  "no": 46,
+  "slug": "046-venturer-u864",
+  "title": "The Only Underwater Submarine Kill",
+  "lang": "en",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Sinking_of_U-864",
+    "https://www.guinnessworldrecords.com/world-records/first-submarine-to-be-sunk-by-another-submerged-submarine"
+  ],
+  "status": "script",
+  "voice": "belum dibuat; pakai narator gratis motion/tools/vo-gratis.py",
+  "vo_pending": true,
+  "note": "Naskah baru 26 Des 2026 (ending tidak gantung). Belum diproduksi; versi di branch claude/perang-041-048 ditolak user, jangan dipakai.",
+  "fix": {}
+}

@@ -1,0 +1,276 @@
+{
+ "_": "Awak tanker, juru tembak, kapten (hanya dari belakang), awak perusak, warga Malta. Dipanggang: node tools/tripo/panggang-tokoh.cjs 041-tanker-ohio",
+ "raut": [
+  "neutral",
+  "worried",
+  "takut",
+  "shock",
+  "stern",
+  "sad",
+  "tegang",
+  "happy"
+ ],
+ "klip": {
+  "semprot": [
+   "⚔tembak-pinggul",
+   0,
+   3.0,
+   "tegang"
+  ],
+  "semprot2": [
+   "⚔kuda-kuda-bidik",
+   0,
+   3.0,
+   "tegang"
+  ],
+  "telepon": [
+   "tripo:make_a_call_01",
+   0,
+   0,
+   "shock"
+  ],
+  "telepon2": [
+   "tripo:make_a_call_02",
+   0,
+   0,
+   "neutral"
+  ],
+  "tembak": [
+   "⚔berdiri-tembak",
+   0,
+   2.4,
+   "stern"
+  ],
+  "bidik": [
+   "⚔berdiri-bidik",
+   0,
+   3,
+   "stern"
+  ],
+  "takut": [
+   "tripo:afraid",
+   0,
+   2.6,
+   "takut"
+  ],
+  "kaget": [
+   "tripo:frightened",
+   0,
+   3.3,
+   "shock"
+  ],
+  "ngeri": [
+   "tripo:scared_01",
+   0,
+   3.3,
+   "shock"
+  ],
+  "lari": [
+   "tripo:run",
+   0,
+   0,
+   "tegang"
+  ],
+  "kabur": [
+   "tripo:flee_01",
+   0,
+   0,
+   "shock"
+  ],
+  "jalan": [
+   "tripo:walk",
+   0,
+   0,
+   "neutral"
+  ],
+  "diam": [
+   "tripo:idle",
+   0,
+   5,
+   "neutral",
+   8
+  ],
+  "toleh": [
+   "tripo:look_around",
+   0,
+   7,
+   "worried",
+   8
+  ],
+  "santai": [
+   "tripo:standing_relax",
+   0,
+   6,
+   "neutral",
+   8
+  ],
+  "lipat": [
+   "tripo:fold_arms",
+   0,
+   5,
+   "neutral",
+   8
+  ],
+  "duduk": [
+   "tripo:sit",
+   1.9,
+   6.9,
+   "sad",
+   8
+  ],
+  "angkat": [
+   "tripo:lift_heavy",
+   0,
+   4.5,
+   "tegang"
+  ],
+  "sorak": [
+   "tripo:cheer",
+   0,
+   0,
+   "happy"
+  ],
+  "menang": [
+   "tripo:victory_celebration",
+   0,
+   0,
+   "happy"
+  ],
+  "tepuk": [
+   "tripo:clap",
+   0,
+   0,
+   "happy"
+  ],
+  "lambai": [
+   "tripo:greet_01",
+   0,
+   0,
+   "happy"
+  ],
+  "lambai2": [
+   "tripo:wave_goodbye_01",
+   0,
+   0,
+   "happy"
+  ]
+ },
+ "orang": {
+  "a1": {
+   "resep": "pelautAsing",
+   "klip": [
+    "semprot",
+    "telepon",
+    "takut",
+    "toleh",
+    "sorak"
+   ]
+  },
+  "a2": {
+   "resep": "pelautAsing-2",
+   "klip": [
+    "semprot2",
+    "kaget",
+    "santai",
+    "tepuk"
+   ]
+  },
+  "a3": {
+   "resep": "pelautAsing-3",
+   "klip": [
+    "semprot",
+    "takut",
+    "duduk",
+    "kabur",
+    "lambai",
+    "toleh"
+   ]
+  },
+  "a4": {
+   "resep": "pelautAsing-4",
+   "klip": [
+    "ngeri",
+    "santai",
+    "jalan",
+    "lipat",
+    "duduk"
+   ]
+  },
+  "b1": {
+   "resep": "inggris",
+   "klip": [
+    "tembak",
+    "bidik",
+    "kaget",
+    "toleh",
+    "sorak"
+   ]
+  },
+  "b2": {
+   "resep": "inggris-2",
+   "klip": [
+    "tembak",
+    "takut",
+    "jalan",
+    "lambai2"
+   ]
+  },
+  "b3": {
+   "resep": "inggris-3",
+   "klip": [
+    "ngeri",
+    "diam",
+    "lambai",
+    "duduk"
+   ]
+  },
+  "n1": {
+   "resep": "pelautIndonesia-4",
+   "ubah": {
+    "kulit": "#e2ad8a"
+   },
+   "klip": [
+    "telepon2",
+    "lipat"
+   ]
+  },
+  "m1": {
+   "resep": "buruh",
+   "klip": [
+    "sorak",
+    "tepuk",
+    "menang"
+   ]
+  },
+  "m2": {
+   "resep": "nona",
+   "klip": [
+    "tepuk",
+    "lambai",
+    "lambai2"
+   ]
+  },
+  "m3": {
+   "resep": "nelayan",
+   "klip": [
+    "sorak",
+    "lambai2"
+   ]
+  },
+  "m4": {
+   "resep": "anak",
+   "klip": [
+    "menang",
+    "lambai",
+    "sorak"
+   ]
+  },
+  "m5": {
+   "resep": "nenek",
+   "klip": [
+    "tepuk",
+    "lambai2"
+   ]
+  }
+ }
+}

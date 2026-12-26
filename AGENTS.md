@@ -51,6 +51,7 @@ Kedua jalur memakai sumber yang sama:
 - **Semua catatan aset satu episode ada di satu folder `qa/eps<NNN>/`**: `ASET-<NNN>.md`, `QA-TEKNIS.md`, `PREVIEW.md`, `REVISI.md`. Lihat `qa/README.md`.
 - Isi folder aset lain:
   - `assets/polyfork/`: aset pihak ketiga; lihat `CREDITS.md`.
+  - `assets/langit/`: awan, ombak, dan buih hasil hitungan sendiri (`motion/tools/panggang-langit.py`), dipakai `motion/kit/langit.js` dan `laut.js`.
   - `assets/gerak/`: data gerak, yaitu:
     - `*.json`: hasil panggang CozyClay, dipakai kedua jalur.
     - `tripo/`: 101 gerak Tripo, dasar gerak untuk karakter ber-rig.
@@ -87,9 +88,14 @@ Supaya semua sesi Claude memakai skill yang sama:
 | Skill **motion-format** (berlisensi, milik user) | zip milik user → `~/.claude/skills/motion-format` | **Tidak.** Lisensinya melarang membagikan skill, sebagian atau seluruhnya. Adegan disimpan sebagai diff `scene.ed` lewat `motion/tools/simpan.sh` |
 | Waktu per kata untuk VO Inggris | `motion/tools/sejajar-vo.py` (pocketsphinx di venv di luar repo, tanpa kredit) | Ya |
 | SFX lebih heboh tanpa menutupi narator | `motion/tools/sfx-heboh.sh`, dijalankan sesudah `sfx.mjs`; di adegan pasang `vol: 1` | Ya |
+| **Gerbang sebelum pratinjau motion (wajib):** titik rusak + gerak + halaman pratinjau dalam satu perintah | `motion/tools/gerbang.sh <EP> <folder pub>`; daftar lengkap `motion/SERAH-TERIMA.md` §4d | Ya |
+| Narator Inggris gratis (Kokoro, tanpa kredit), dipakai 041 | `motion/tools/vo-gratis.py`; program dan modelnya di luar repo | Skrip kita ya; modelnya tidak |
+| **Cek gerak (wajib sebelum pratinjau motion):** benda berhenti, hilang, meloncat + lembar gerak per adegan | `motion/tools/cek-gerak.cjs <EP>` lalu `--lembar`; aturan lengkap `motion/SERAH-TERIMA.md` §4d | Ya |
+| **Cek titik rusak (wajib sebelum pratinjau motion):** penyebab kotak hitam di perangkat penonton yang tidak kelihatan di mesin kita | `motion/tools/cek-titik.cjs <EP>`, harus 0; aturan `motion/SERAH-TERIMA.md` §4d no. 7 | Ya |
+| Efek suara berlapis (ledakan, plume air, pesawat lewat, besi sobek, sorakan) | `motion/kit/suara.py` (venv numpy + scipy di luar repo), contoh `motion/episodes/041-tanker-ohio/sfx.py` | Ya |
 | Cek narator kalah oleh efek | `motion/tools/cek-campur.py <EP> <sfx.mp3>` | Ya |
 | Cek jaring terbalik (tangan dan benda pahat) | `tools/forma/cek-balik.py` | Ya |
-| Kit motion kita | `motion/kit/` (`seri.js`, `forma.js`, `meja.js`, `tokoh.js`, `medan.js`, …), `motion/tools/` | Ya |
+| Kit motion kita | `motion/kit/` (`seri.js`, `forma.js`, `meja.js`, `tokoh.js`, `medan.js`, `langit.js` untuk langit berawan, `laut.js` untuk laut/asap/api/semburan (butuh `langit.js`), …), `motion/tools/` | Ya |
 | Sculta/Forma | npm `sculta-3d` | Program tidak; generator, `.forma`, dan `.glb` ya |
 | Tanam tekstur (Blender `bpy`, GPL) | `tools/forma/tanam-tekstur.py`; `bpy` dipasang di venv di luar repo | Skrip kita ya; Blender tidak |
 | CozyClay (AGPL) | klon terpisah, hanya untuk memanggang gerak | Kodenya **tidak**; hasil panggang `assets/gerak/*.json` ya. Lihat `tools/cozyclay/README.md` |
@@ -138,6 +144,9 @@ Asisten di luar Claude Code (mis. ChatGPT) **tidak** memakai skill motion-format
 | 024–025, 028–038 | ada, VO menyusul | belum | **selesai** (generator GPT, dirapikan Claude). Catatan: `qa/eps0NN/` |
 | 027 Schwerer Gustav | ada, VO menyusul | **draf versi Claude** (22 Des): 16 adegan, TOKOH_V2, SFX, pratinjau HTML privat. Papan: `papan-claude.md` | selesai + aset baru `pesawat-pengebom-40an` (`tools/forma/kit-pengebom.mjs`) |
 | 039 Lost Battalion | tidak dibuat (hanya naskah dan VO Inggris) | **VO asli terpasang** (25 Des, Vincent, 1 take): 19 adegan, episode pertama dengan tentara stok Tripo, SFX, pratinjau HTML privat. **Tampilan tentaranya disetujui user**; **hasil akhirnya dinilai user "udh bagus"** (25 Des, sesudah revisi tangan, bagian hitam, dan SFX); MP4 belum dirender. Jadikan contoh untuk episode perang berikutnya. Papan: `papan-claude.md` | 7 aset baru (`tools/forma/kit-argonne.mjs`, `pahat-tangan.py`), sudah dipakai di episode yang disetujui, belum disetujui sebagai stok. Catatan: `qa/eps039/` |
+| 041 Tanker Ohio | tidak dibuat (hanya naskah dan VO Inggris) | **dibuat ulang dari nol** (25 Des): 17 adegan, tentara dan orang stok Tripo, SFX baru, pratinjau HTML privat. 26 Des: laut, langit, dan pemutarnya diperbarui atas keluhan user (macet, laut dan langit kurang, kotak hitam di adegan bom), **disetujui user (26 Des)**. Suara tetap narator gratis Kokoro, atas pilihan user (tanpa Vincent). MP4 belum dirender. Bersama 039, jadikan contoh untuk episode perang berikutnya. Papan: `papan-claude.md` | 11 aset baru (`tools/forma/kit-malta.mjs`), belum disetujui sebagai stok. Catatan: `qa/eps041/` |
+| 040 Hürtgen | — | **tidak diproduksi**, keputusan user (26 Des): naskahnya jelek. Jangan dikerjakan | — |
+| 042–048 | naskah baru saja (`narasi.txt`), belum ada suara | naskah: `docs/NASKAH-PERANG-042-048.md` (26 Des, ending dibereskan). Adegannya **ditahan**: versi di branch `claude/perang-041-048` ditolak user (25 Des); jangan dilanjutkan atau dijadikan contoh. 041 sudah disetujui, jadi boleh dikerjakan lagi **satu per satu, dari nol**, kalau user meminta. Baca `motion/SERAH-TERIMA.md` §4d dulu | — |
 | 026 Serangan Umum 1 Maret | ada, VO menyusul | **pilot**, versi Claude: TOKOH_V2, aset dan adegan sudah diperbaiki. Papan GPT: `papan.md`; papan Claude: `papan-claude.md`. Timing kata GPT disimpan di `kata-gpt.js` | selesai |
 
 Pelajaran dari perbandingan GPT vs Claude di 026: `motion/PANDUAN-PAPAN-CERITA.md`, bagian "Pelajaran dari banding 026".
@@ -161,6 +170,7 @@ Pelajaran dari perbandingan GPT vs Claude di 026: `motion/PANDUAN-PAPAN-CERITA.m
 | Dokumen | Isi |
 |---|---|
 | `motion/README.md`, `motion/SERAH-TERIMA.md` | alur motion, aturan, pelajaran batch |
+| `docs/NASKAH-PERANG-042-048.md`, `qa/FAKTA-042-048.md` | naskah perang yang belum dibuat dan cek faktanya |
 | `motion/PANDUAN-PAPAN-CERITA.md` | papan cerita, naskah, aset, SFX (untuk semua asisten) |
 | `tools/forma/PANDUAN-ASET.md` | standar mutu aset 3D (wajib) |
 | `tools/cozyclay/README.md` | gerak CozyClay, TOKOH_V2, arsip mocap |
@@ -174,6 +184,7 @@ Pelajaran dari perbandingan GPT vs Claude di 026: `motion/PANDUAN-PAPAN-CERITA.m
   - `claude/optimistic-goodall-dkc4dl`, yang sudah memuat semua branch `chatgpt/eps0NN-*-assets` 024–038 dan `chatgpt/eps026-motion`.
   - `claude/gerak-mocap` (TOKOH_V2/V3, mocap). Lanjutannya (karakter dan gerak Tripo, peta skill) digabung 23 Des 2026; karakter stok, barang di tangan, dan folder `bola/` digabung 24 Des 2026. Stok 3.606 alutsista dan interiornya, aset perang, pasukan perang, dan medan tempur digabung 25 Des 2026.
   - `claude/optimistic-goodall-dkc4dl` digabung lagi 25 Des 2026: tekstur kelas A (barang genggam, aset perang, 2.156 alutsista), episode 039, narator, dan alat SFX.
+  - `claude/optimistic-goodall-dkc4dl` digabung lagi 26 Des 2026: episode 041 (disetujui user), kit laut dan langit, gerbang sebelum pratinjau, narator gratis, aturan ending, dan naskah baru 042–048.
   - `chatgpt/eps026-pilot-paritas`.
 - Branch yang masih aktif dikerjakan sesudah tanggal itu: gabungkan `main` ke branch tersebut sebelum lanjut, supaya tidak tertinggal.
 - Pembagian kerja (24 Des 2026, permintaan user): karakter dan gerak **bola** dikerjakan di sesi sendiri, branch `claude/bola-karakter`, hanya di folder `bola/`. Branch `claude/gerak-mocap` khusus Opa Jenderal dan tentara.
@@ -194,6 +205,7 @@ Pelajaran dari perbandingan GPT vs Claude di 026: `motion/PANDUAN-PAPAN-CERITA.m
 - Jangan ubah branch milik asisten lain; menyalin file darinya boleh.
 
 **Tampilan video**
+- Ending tidak boleh gantung: periksa naskahnya sebelum membangun adegan (`motion/SERAH-TERIMA.md` §4d no. 14).
 - Jangan ubah efek layar (bloom, grain, vignette, tilt-shift) tanpa izin user.
 - Tanpa logo, simbol, atau lambang.
 

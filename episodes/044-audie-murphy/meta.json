@@ -1,0 +1,16 @@
+{
+  "no": 44,
+  "slug": "044-audie-murphy",
+  "title": "Audie Murphy on the Burning Tank Destroyer",
+  "lang": "en",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Audie_Murphy",
+    "https://www.nationalww2museum.org/war/articles/medal-honor-recipient-audie-murphy-single-handedly-stopped-german-attack",
+    "https://newspapers.lib.utah.edu/details?id=8798215"
+  ],
+  "status": "script",
+  "voice": "belum dibuat; pakai narator gratis motion/tools/vo-gratis.py",
+  "vo_pending": true,
+  "note": "Naskah baru 26 Des 2026 (ending tidak gantung). Belum diproduksi; versi di branch claude/perang-041-048 ditolak user, jangan dipakai.",
+  "fix": {}
+}

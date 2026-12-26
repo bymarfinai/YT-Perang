@@ -1,0 +1,14 @@
+{
+  "no": 45,
+  "slug": "045-st-nazaire",
+  "title": "The Ship That Was a Bomb",
+  "lang": "en",
+  "sources": [
+    "https://en.wikipedia.org/wiki/St_Nazaire_Raid"
+  ],
+  "status": "script",
+  "voice": "belum dibuat; pakai narator gratis motion/tools/vo-gratis.py",
+  "vo_pending": true,
+  "note": "Naskah baru 26 Des 2026 (ending tidak gantung). Belum diproduksi; versi di branch claude/perang-041-048 ditolak user, jangan dipakai.",
+  "fix": {}
+}

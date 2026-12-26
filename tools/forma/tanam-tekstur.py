@@ -449,7 +449,7 @@ def garap(kunci):
     bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; bpy.ops.import_scene.gltf(filepath=glb)
     obs = [o for o in sc.objects if o.type == 'MESH']; tg = O.get('halus', 38)
     KOMP = kunci.startswith('isi-')   # komponen bongkar: nama bahan dipertahankan (motion/kit/bongkar.js bisa mewarnai ulang 'paint'), noda dan debu tipis
-    AL = re.search(r'kit-alut-(' + '|'.join(KELUARGA) + ')', open(src).readline()); AL = KELUARGA[AL[1]] if AL else None; BS = bool(AL or KOMP or O.get('besar') or os.environ.get('BESAR') or re.search(r'kit-\w+-perang\.mjs', open(src).readline())); isi = kunci.endswith(('-dalam', '-isi')) or kunci.startswith('ruang-kapal-')
+    AL = re.search(r'kit-alut-(' + '|'.join(KELUARGA) + ')', open(src).readline()); AL = KELUARGA[AL[1]] if AL else 'laut' if kunci.startswith('kapal-tanker') else None; BS = bool(AL or KOMP or O.get('besar') or os.environ.get('BESAR') or re.search(r'kit-\w+-perang\.mjs', open(src).readline())); isi = kunci.endswith(('-dalam', '-isi')) or kunci.startswith('ruang-kapal-')
     semua, kembar, wakil = obs, {}, set()
     tindih = {}
     if AL:   # keping yang persis dobel di tempat yang sama (kisi mesin ganda di beberapa kit): lukisannya satu dan tidak saling menggelapkan

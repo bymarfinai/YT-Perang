@@ -1,0 +1,18 @@
+kapal-tanker-malta-42
+mulut-tangki-minyak @1024
+rumpun-katup-dek @1024
+titian-pipa-dek @1024
+nosel-selang-api
+telepon-kapal
+gagang-telepon-kapal
+panel-tekanan-mesin
+bolder-tarik-kapal @1024
+kota-benteng-malta
+penukik-sayap-patah-40
+pengebom-cepat-serbaguna-41
+perusak-satu-cerobong-armada-39
+meriam-otomatis-dek-39
+torpedo-uap-jerman-34 @512
+bom-tukik-kecil-39 @512
+genggam-cangkir @512
+peti-dek-kayu-42 @1024

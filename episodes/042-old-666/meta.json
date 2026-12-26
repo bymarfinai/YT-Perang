@@ -1,0 +1,15 @@
+{
+  "no": 42,
+  "slug": "042-old-666",
+  "title": "Old 666: The Bomber That Flew Straight",
+  "lang": "en",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Old_666",
+    "https://www.historynet.com/suicide-run-final-flight-old-666.htm"
+  ],
+  "status": "script",
+  "voice": "belum dibuat; pakai narator gratis motion/tools/vo-gratis.py",
+  "vo_pending": true,
+  "note": "Naskah baru 26 Des 2026 (ending tidak gantung). Belum diproduksi; versi di branch claude/perang-041-048 ditolak user, jangan dipakai.",
+  "fix": {}
+}

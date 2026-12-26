@@ -1,6 +1,6 @@
 # Daftar Episode
 
-Target: **360 episode** · dibuat: **39** · idea: 0 · script: 0 · voiced: 0 · built: 15 · ready: 23 · rendered: 0 · posted: 0 · ditahan: 2
+Target: **360 episode** · dibuat: **47** · idea: 0 · script: 7 · voiced: 0 · built: 15 · ready: 23 · rendered: 0 · posted: 0 · ditahan: 2
 
 Status: `idea` → `script` → `voiced` → `built` → `ready` → `rendered` → `posted`
 
@@ -45,6 +45,14 @@ Status: `idea` → `script` → `voiced` → `built` → `ready` → `rendered` 
 | 037 | `037-operasi-woyla` | Operasi Woyla: Tiga Menit di Bangkok | built · VO menyusul |  |  |
 | 038 | `038-dead-hand` | Dead Hand: Sistem Kiamat yang Dirahasiakan | built · VO menyusul |  |  |
 | 039 | `039-lost-battalion` | The Lost Battalion: Shelled by Their Own Side | draft | 67.2 s |  |
+| 041 | `041-tanker-ohio` | The Tanker That Refused to Sink | draft | 65.0 s |  |
+| 042 | `042-old-666` | Old 666: The Bomber That Flew Straight | script · VO menyusul |  |  |
+| 043 | `043-uss-johnston` | USS Johnston vs the Biggest Battleship | script · VO menyusul |  |  |
+| 044 | `044-audie-murphy` | Audie Murphy on the Burning Tank Destroyer | script · VO menyusul |  |  |
+| 045 | `045-st-nazaire` | The Ship That Was a Bomb | script · VO menyusul |  |  |
+| 046 | `046-venturer-u864` | The Only Underwater Submarine Kill | script · VO menyusul |  |  |
+| 047 | `047-kv-raseiniai` | One Tank on the Road | script · VO menyusul |  |  |
+| 048 | `048-pulau-wake` | Wake Island: Hold Your Fire | script · VO menyusul |  |  |
 
 ## Episode uji (800–999)
 

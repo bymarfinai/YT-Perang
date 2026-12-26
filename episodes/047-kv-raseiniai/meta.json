@@ -1,0 +1,14 @@
+{
+  "no": 47,
+  "slug": "047-kv-raseiniai",
+  "title": "One Tank on the Road",
+  "lang": "en",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Battle_of_Raseiniai"
+  ],
+  "status": "script",
+  "voice": "belum dibuat; pakai narator gratis motion/tools/vo-gratis.py",
+  "vo_pending": true,
+  "note": "Naskah baru 26 Des 2026 (ending tidak gantung). Belum diproduksi; versi di branch claude/perang-041-048 ditolak user, jangan dipakai.",
+  "fix": {}
+}
