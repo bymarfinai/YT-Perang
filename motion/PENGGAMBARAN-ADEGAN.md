@@ -96,3 +96,54 @@ Ruang kendalinya sudah kuat. Yang lemah adegan luar.
 | hindar | kamera menumpang torpedo; lambung U-864 mengisi layar saat meleset |
 | kena | dari ruang kendali: semua diam, dentuman sampai, debu jatuh dan lampu bergetar, muka juru dengar; gambar luar cukup sekali |
 | pulang | muka awak di menara menghirup udara, air laut menyiram |
+
+## Arahan ulang 050–052
+Dinilai sesi induk 26 Des 2026 (user: "yg 50 keatas jg masih kureng"). Versi yang dilihat: 050 `721c61aa`, 051 `29738484`, 052 `0fcdba2c`. Nilai dibanding 041/042 = 10. Kalau versi terbaru sudah lebih baik di satu baris, baris itu selesai.
+
+### 050 USS Tang (6,5): ruang dalam lumayan, bagian luar gelap, jauh, dan seperti diagram
+| Adegan | Sekarang | Jadikan |
+|---|---|---|
+| hook | 4,3 dtk bawah air gelap, torpedo sebesar jarum, tanpa orang | (a) torpedo keluar tepat di depan kamera dan melesat; (b) di anjungan dari depan: muka pengawas yang tadinya lega berubah kaget, pendar melengkung balik di belakangnya |
+| atas | diagram 4,8 dtk | dari atas cukup 1,5 dtk, lalu setinggi air: pendar melaju ke kamera, kapal di belakangnya |
+| cina | kapal terbakar kecil di laut kosong | siluet pengawas berteropong besar di depan, muka kena cahaya api, kapal terbakar di antara dia dan cakrawala |
+| tang | dari samping, awak noktah | menyusuri geladak dekat orang yang bekerja, berakhir di bahu penembak |
+| kena | tiang air putih dari jauh | dari anjungan: kilat di belakang mereka, semua terlempar, buritan terangkat; baru satu bidikan luar pendek |
+| ruang | berdiri tegak di ruang krem yang terang dan bersih | ruang miring, lampu darurat merah, air di lantai, asap; mereka berpegangan ke ranjang, terpeleset, saling menarik |
+| api | 3,5 dtk punggung; kalimatnya "a fire" tapi api tidak kelihatan | cahaya api berkedip di celah pintu, asap merayap keluar, tangannya tersentak karena panas, lalu mukanya menoleh ke yang lain |
+| alat | muka bagus, kamera diam 4,7 dtk | tambah bidikan tangan menarik tali dan memutar katup; asap makin turun |
+| pagi | lima kepala sejajar | jarak berbeda-beda, satu muka dekat kamera, ombak lewat menutup lensa, satu melambai |
+| tawanan | duduk rapi di bangku seperti penumpang kapal wisata | duduk di lantai geladak, merapat, kepala tertunduk; bayangan dan laras penjaga di depan bingkai |
+| akhir | diagram garis 8,5 dtk | garis cukup 2 dtk, lalu laut malam sungguhan setinggi air: satu lingkaran pendar pelan-pelan hilang |
+
+### 051 Penjara Amiens (6,5; versi sebelumnya 5,5): muka sudah hidup, gambarnya masih pucat
+| Adegan | Sekarang | Jadikan |
+|---|---|---|
+| semua luar ruang | pesawat, salju, dan langit satu warna susu | kabut dunia ditipiskan di jarak dekat dan sedang, matahari rendah yang hangat, bayangan jelas; pesawat dan orang harus lebih gelap dari latarnya. Ini cahaya adegan, bukan efek layar |
+| hook | gambar pertama matanya terpejam, jeruji menutup hidung | mata terbuka dan melihat ke pesawat; kedip dipindah |
+| rombongan | 4,2 dtk dari samping, pesawat seperti diam | dari depan dan rendah: salju tersapu baling-baling, dahan bergoyang, satu lewat di atas kamera |
+| udara | 4 dtk hampir diam | melayang turun melewati tembok sampai ke orang di halaman, menyambung ke adegan berikutnya |
+| rendah, bom | orang berdiri, ledakan pucat | pesepeda menjatuhkan diri, topi terbang; bom memantul di salju lalu menghantam tembok, bata beterbangan ke kamera, asapnya gelap |
+| puing | bongkahan sebesar badan, seperti balok mainan | tampilan aset tidak diubah: tutup dengan serpihan bata kecil, debu, dan salju, dan jangan didekati lama |
+| kokpit | muka pilot kelihatan tepat di kalimat "It's his call", jadi terbaca sebagai Pickard | tokoh bernama tidak bermuka: tangannya di tuas gas, matanya tertutup pantulan kacamata terbang, atau navigator yang jelas-jelas duduk di sebelahnya |
+| lari | menggerombol di satu titik | tersebar, satu jatuh dan ditarik, satu lewat dekat kamera, pesawat menderu rendah di atas kepala |
+| sunyi | perempuan bermantel merah tua tampak seperti berkumis | lihat dari dekat, betulkan raciknya |
+| pulang | dua pesawat menempel di langit kosong 3,2 dtk | dari belakang bahu pengejar atau dari sayap Pickard: peluru lewat, asap, awan menyambar |
+| tutup | punggung penjaga 6,5 dtk | mulai dari jejak kaki dekat kamera yang pelan tertutup salju, naik ke lubang |
+
+### 052 Robert Johnson (6): cerita paling tegang, tapi pesawatnya seperti mainan yang dijajarkan
+Patokannya 042 `tukik`, `putar`, `pulang` (kamera 1,7–2,5); luar ruang 052 hanya 0,05–0,2.
+| Adegan | Sekarang | Jadikan |
+|---|---|---|
+| semua luar ruang | dari samping, jarak sama, pesawat tidak berguncang; awan berpilin seperti marmer | kamera menempel di sayap, ekor, atau baling-baling dan ikut berguncang; awan dan ladang melaju; pesawat oleng dan turun. Awan pakai gumpalan seperti 042 |
+| hook | pesawat dari samping, pilot kecil | di dalam: dua tangan memukul kanopi, kaca berlumur oli, lawan muncul di cermin dalam bidikan yang sama |
+| cermin | lawan kecil di cermin kecil | lawan membesar sampai memenuhi cermin |
+| tak, harap | dua pesawat melayang | dari balik kaca bidik lawan: Thunderbolt masuk lingkaran bidik; pelat copot terbang ke kamera |
+| kilas, johnson | 7 dtk terbang tenang | menembus sela-sela formasi pengebom, dekat sekali; satu bidikan saja |
+| enambelas | titik-titik | menukik melewati kamera satu per satu, penembak pengebom memutar senapan mengikutinya |
+| celah | helm menutup 60% layar | dari samping celah: jari terjepit keluar, syal tersedot, tanah kelihatan jauh di bawah |
+| serbu 1–3 | tiga kali mirip | tiga tempat dan tiga akibat: (1) ekor sobek, (2) di balik pelat kursi: hantaman, percikan, badan tersentak, (3) oli menyembur menutup kaca. Kerusakannya menetap |
+| sejajar, lambai, salam | dua mainan bersebelahan | dari kursi Johnson lewat kaca samping: lawan mengisi jendela, pilotnya menatap kerusakan, lalu melambai |
+| tebing | pesawat kecil di laut | rendah di atas ombak, mesin batuk, tebing membesar lewat kaca yang retak |
+| empat | lapangan kosong | muka kru menatap langit, satu menghitung dengan jari, lalu menurunkan tangannya |
+| cahaya, lagi | dua punggung 5,7 dtk | sinar dari lubang jatuh ke muka montir; lalu tangan Johnson menepuk badan pesawat baru, lepas landas di atas kamera, pesawat berlubang tertinggal di depan bingkai |
+| orang | muka Johnson kelihatan kecil di beberapa bidikan; tangan di `celah` tampak belang | tokoh bernama pakai kacamata terbang dan masker atau dari belakang; periksa tangan dari dekat |
