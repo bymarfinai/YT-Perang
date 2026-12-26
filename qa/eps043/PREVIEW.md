@@ -4,7 +4,7 @@ Pratinjau: artefak privat di akun user. Versi 3 (penggambaran adegan dirombak, s
 
 | Cek | Hasil |
 |---|---|
-| Titik rusak (`cek-titik`) | 300 gambar, 0 rusak (sebelum satu orang di `kena` digeser) |
+| Titik rusak (`cek-titik`) | 300 gambar, 0 rusak |
 | Gerak (`cek-gerak`) | versi 3: semuanya disengaja; penjelasan di `papan-claude.md` |
 | Lembar gerak | versi 3: semua 12 adegan yang dirombak dilihat (torpedo termasuk gerak lambat); perubahan kecil sesudahnya dicek lewat potret |
 | Tokoh (`cek-tembus`) | versi 1: 23 temuan (10 nembus, 9 melayang) → versi 2: 3 → versi 3: 7 temuan ringan (2 melayang, 3 selip, 2 nembus singkat) |
