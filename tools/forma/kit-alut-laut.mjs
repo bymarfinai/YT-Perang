@@ -289,7 +289,7 @@ const prismaY = (xz, y0, y1) => `extrude2d(${pts2(xz)}, z0=${f(-y1)}, z1=${f(-y0
 export const pabrik = (ASET, DATA) => (kunci, data, buat) => {
   let simpan;
   const bangun = () => { if (!simpan) { simpan = new Kapal(kunci); buat(simpan); } return simpan; };
-  ASET[kunci] = () => bangun().baris;
+  ASET[kunci] = Object.assign(() => bangun().baris, { buat });   // .buat: dipakai versi rusak di kit cerita (kit-johnston dst.)
   const d = { halus: 32, kotor: 0, ...data };
   for (const n of ['poros', 'gerak', 'anak', 'titik']) Object.defineProperty(d, n, { enumerable: true, get: () => ({ ...bangun()[n], ...(data[n] || {}) }) });
   DATA[kunci] = d;

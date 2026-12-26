@@ -13,6 +13,7 @@ Alutsista besar (kit-alut-tank/roda/rudal/artileri/baling/besar/jet/heli/drone/l
 lelehan karat untuk kapal. Kapal: tanam tekstur dari .glb SEBELUM `kit-alut-laut.mjs --rapatkan`, karena nama bagiannya dipakai memilih pola.
 Aset adegan lain (kendaraan, bangunan, medan): otomatis untuk hasil kit-*-perang.mjs, selain itu BESAR=1 atau "besar": true di baris itu. Pola memakai
 ukuran nyata dalam meter, tiap keping beda sedikit, bagian bawah kena debu jalan, dan ukuran lembar dipilih dari luas permukaannya (1024–2048 px).
+Kit episode (bukan kit-alut-*): tulis "keluarga": "laut" | "udara" | "darat" di baris # lukis supaya memakai aturan alutsista yang sama.
 Opsi per bahan dan per nama bagian: BAWAAN dan BAGIAN di bawah. Jangan menilai dari draf 512 px: adukan bata dan celah papan melebar jadi salah.
 WAKTU=1 mencetak lama tiap langkah; INTI=1 per proses lalu jalankan beberapa proses sekaligus paling cepat.
 """
@@ -369,6 +370,24 @@ def p_karat(k):
     q = k.P + k.acak * 3; nd = fbm(q * 3.2, 5, 295); n = fbm(q * 26, 4, 297); hl = derau(q * fr(k, 240), 299); w = campur(hexa('#4a2a1c') + 0 * q, hexa('#a4562a') + 0 * q, halus(nd * .55 + n * .45, .34, .64)); w = campur(w, hexa('#c98246') + 0 * q, halus(n, .60, .78) * (.3 if k.bs else .6)); w = campur(w, k.w * (.62 + .7 * nd)[:, None], .5) if k.bs else w; w = w * (.6 + .4 * k.w / max(.05, k.w.max())); w = campur(w, np.repeat(w.mean(1, keepdims=True), 3, 1), .25) if k.bs else w; w = w * (.80 + .36 * hl)[:, None]; w, t = usang(k, w, .3, None, .7); return w, .92 - .1 * nd, .12 * (1 - n), (n - .5) * .004 + (hl - .5) * .0008
 def p_rumput(k):
     nd = fbm(k.P * 9 + k.acak * 5, 3, 301); z = (k.P[:, 2] - k.mn[2]) / max(1e-6, (k.mx - k.mn)[2]); n = derau(np.stack([k.P[:, 0] * 160, k.P[:, 1] * 160, k.P[:, 2] * 14], 1), 303); w = k.w * (.55 + .60 * z)[:, None] * (.75 + .45 * n)[:, None]; w = campur(w, hexa('#b5a05a') + 0 * w, halus(nd, .5, .8) * .4); return np.clip(w, 0, 1), .9 + 0 * nd, 0 * nd, n * .0008
+def p_medan(k):   # tanah luas (landasan, pantai, ladang): bercak besar dan kecil, warna kedua, jejak; opsi warna2, skala (m), jejak [arah x|y], halus
+    s = max(k.o.get('skala', 8), 8 * k.tx); q = k.P / s; a = fbm(q * 1.0, 5, 401); b = fbm(q * 6.3, 4, 403); c = fbm(k.P * min(24, .3 / k.tx), 3, 405)
+    w2 = hexa(k.o['warna2']) if 'warna2' in k.o else k.w * np.array([.72, .70, .66], F32)
+    w = campur(k.w, w2 + 0 * k.w, halus(a * .65 + b * .35, .40, .62)); w = w * (.86 + .28 * b)[:, None] * (.84 + .32 * c)[:, None]
+    if 'jejak' in k.o:
+        i, j = (0, 1) if k.o['jejak'] == 'y' else (1, 0); g = derau(np.stack([k.P[:, i] / max(.45, 3 * k.tx), k.P[:, j] / (s * 5), 0 * a], 1), 407); w = w * (.86 + .28 * halus(g, .3, .75))[:, None]
+    c0 = halus(1 - k.dekat, .15, .8) * .5; w = campur(w, w * np.array([.45, .42, .38], F32), c0)
+    return np.clip(w, 0, 1), np.clip(k.r + .1 * (b - .5), 0, 1), 0 * a, ((b - .5) * .05 + (c - .5) * .025) * min(1, s / 8)
+def p_tajuk(k):   # daun rimbun: gumpal bertumpuk, puncak terang, sela gelap; opsi skala = lebar gumpal (m), warna2 = daun muda
+    s = max(k.o.get('skala', .35), 5 * k.tx); g = k.P + (fbm(k.P / s * .7, 3, 411)[:, None] - .5) * s * 1.2; d1, d2, idn = sel(g / s, 413); e1, e2, idm = sel(g / (s * .37), 415)
+    nd = fbm(k.P / (s * 9), 4, 417); w2 = hexa(k.o['warna2']) if 'warna2' in k.o else np.clip(k.w * 1.35 + np.array([.03, .04, 0], F32), 0, 1)
+    t = np.clip((1 - d1) * .75 + (1 - e1) * .35, 0, 1); w = campur(k.w, w2 + 0 * k.w, np.clip(.55 * idn + .5 * nd - .15, 0, 1)); w = w * (.22 + 1.1 * halus(t, .25, .9))[:, None] * (.86 + .28 * idm)[:, None]
+    w = campur(w, w * .35, halus(1 - k.dekat, .1, .8) * .7); return np.clip(w, 0, 1), .88 + 0 * nd, 0 * nd, (t - .5) * .30 * s
+def p_foto(k):   # gambar dari berkas (buatan sendiri) di muka datar; opsi berkas (dari akar repo), sumbu ['x','y'], kotak [x0, y0, x1, y1]
+    im = np.asarray(Image.open(os.path.join(AKAR, k.o['berkas'])).convert('RGB'), F32) / 255; i, j = ['xyz'.index(q) for q in k.o.get('sumbu', ['x', 'y'])]; x0, y0, x1, y1 = k.o['kotak']
+    u = np.clip((k.P[:, i] - x0) / (x1 - x0), 0, 1) * (im.shape[1] - 1); v = np.clip(1 - (k.P[:, j] - y0) / (y1 - y0), 0, 1) * (im.shape[0] - 1); a, b = u.astype(int), v.astype(int); a1, b1 = np.minimum(a + 1, im.shape[1] - 1), np.minimum(b + 1, im.shape[0] - 1); fu, fv = (u - a)[:, None], (v - b)[:, None]
+    w = (im[b, a] * (1 - fu) + im[b, a1] * fu) * (1 - fv) + (im[b1, a] * (1 - fu) + im[b1, a1] * fu) * fv; nd = fbm(k.P * (9 / k.uk), 3, 421)
+    return np.clip(w * (.94 + .1 * nd)[:, None], 0, 1), k.r + 0 * nd, 0 * nd, 0 * nd
 def lumpur(k, w, r, h, dasar_z, kuat):   # debu jalan di bagian bawah + debu tipis di permukaan atas
     n = fbm(k.Pw * 7, 4, 305); n2 = fbm(k.Pw * 30, 3, 307); z = k.Pw[:, 2] - dasar_z; m = np.clip((1 - halus(z + (n - .5) * .7, .05, .85)) * (.35 + .9 * n2) * kuat + halus(k.Nw[:, 2], .6, 1) * halus(n, .45, .8) * .28 * kuat, 0, .85); return campur(w, hexa('#8d7655') * (.65 + .6 * n2)[:, None], m), np.clip(r + .25 * m, 0, 1), h + m * .0006 * n2
 
@@ -449,7 +468,7 @@ def garap(kunci):
     bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; bpy.ops.import_scene.gltf(filepath=glb)
     obs = [o for o in sc.objects if o.type == 'MESH']; tg = O.get('halus', 38)
     KOMP = kunci.startswith('isi-')   # komponen bongkar: nama bahan dipertahankan (motion/kit/bongkar.js bisa mewarnai ulang 'paint'), noda dan debu tipis
-    AL = re.search(r'kit-alut-(' + '|'.join(KELUARGA) + ')', open(src).readline()); AL = KELUARGA[AL[1]] if AL else 'laut' if kunci.startswith('kapal-tanker') else None; BS = bool(AL or KOMP or O.get('besar') or os.environ.get('BESAR') or re.search(r'kit-\w+-perang\.mjs', open(src).readline())); isi = kunci.endswith(('-dalam', '-isi')) or kunci.startswith('ruang-kapal-')
+    AL = re.search(r'kit-alut-(' + '|'.join(KELUARGA) + ')', open(src).readline()); AL = KELUARGA[AL[1]] if AL else O.get('keluarga') or ('laut' if kunci.startswith('kapal-tanker') else None); BS = bool(AL or KOMP or O.get('besar') or os.environ.get('BESAR') or re.search(r'kit-\w+-perang\.mjs', open(src).readline())); isi = kunci.endswith(('-dalam', '-isi')) or kunci.startswith('ruang-kapal-')
     semua, kembar, wakil = obs, {}, set()
     tindih = {}
     if AL:   # keping yang persis dobel di tempat yang sama (kisi mesin ganda di beberapa kit): lukisannya satu dan tidak saling menggelapkan
@@ -548,7 +567,7 @@ def garap(kunci):
         if not len(m): continue
         nm = dasar(o.name); mat = M[o.name]; bs = next(n for n in mat.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'); k = K(); k.P = Pf[m][:, :3]; k.N = Nf[m][:, :3]; k.ao = aof[m]; k.dekat = dkf[m]; k.tepi = np.clip(halus(tef[m], .012, .16) * halus(k.dekat, .45, .8), 0, 1)
         c = np.array(bs.inputs['Base Color'].default_value[:3], F32); k.w = np.where(c <= .0031308, c * 12.92, 1.055 * np.maximum(c, 1e-6) ** (1 / 2.4) - .055).astype(F32); k.r = bs.inputs['Roughness'].default_value; k.m = bs.inputs['Metallic'].default_value; k.uk = uk
-        k.tx = tx0; k.o = LB.get(nm, {}); vv = np.array([v.co for v in o.data.vertices], F32); k.mn, k.mx = vv.min(0), vv.max(0); k.bahan = mat.name.split('.')[0]
+        k.tx = tx0; k.o = LB.get(nm) or (next((LB[q] for q in sorted(LB, key=len, reverse=True) if re.match(r'(r_)?' + re.escape(q) + r'(_|\d|$)', nm)), {}) if O.get('awalan') else {}); vv = np.array([v.co for v in o.data.vertices], F32); k.mn, k.mx = vv.min(0), vv.max(0); k.bahan = mat.name.split('.')[0]
         k.Pw, k.Nw, k.acak, k.bs = k.P, k.N, 0., BS
         if BS:   # aset adegan: pola dalam ukuran nyata, sumbu bagian sendiri, tiap keping beda
             lo, ro, sk = o.matrix_world.decompose(); RR = np.array(ro.to_matrix(), F32); k.P = (k.Pw - np.array(lo, F32)) @ RR; k.N = k.Nw @ RR; k.atas = RR[2]; e = np.abs(np.array(sk, F32)); k.mn, k.mx = k.mn * e, k.mx * e; k.acak = float(_nilai[(i * 37 + 5) & 4095]); k.uk = min(uk, O.get('pola_uk', 1.3))

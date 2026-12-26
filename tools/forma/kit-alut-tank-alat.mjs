@@ -93,7 +93,7 @@ export const pendaftar = (ASET, DATA) => (kunci, meta, warna, fn) => {
   try { K = rakit(true); setel = setelRantai(K); if (setel) K = rakit(true); } catch (e) { return console.error(`✘ ${kunci}: ${e.message}`); }   // satu aset rusak tidak boleh mematikan seluruh kit
   const sopirSumur = meta.titik?.duduk && !meta.titik.duduk.some(t => /sopir/.test(t[4])) ? (K.titik.duduk || []).filter(t => /sopir/.test(t[4]) && t[5]) : [];   // titik interior ditulis tangan; jok sopir di sumur palka ikut dari badan
   DATA[kunci] = { halus: 22, kotor: .55, ...meta, poros: { ...K.poros, ...meta.poros }, anak: { ...K.anak, ...meta.anak }, gerak: { ...K.gerak, roda: 1, ...meta.gerak }, titik: { ...K.titik, ...meta.titik, ...(sopirSumur.length ? { duduk: [...meta.titik.duduk, ...sopirSumur] } : {}) }, buka: K.bagianBuka };
-  ASET[kunci] = () => rakit(false).baris;
+  ASET[kunci] = Object.assign(() => rakit(false).baris, { buat: fn, warna });   // buat: untuk aset turunan (mis. versi rusak) di kit cerita
 };
 
 /* =====================================================================================================

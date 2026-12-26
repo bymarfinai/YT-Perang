@@ -5,7 +5,7 @@ import * as A from './kit-alut-tank-alat.mjs';
 const { Tank, pendaftar, kaki, lambung, spatbor, rok, kisi, bak, garis, baut, menaraCor, menaraLas, cincin, larasTank, mantel, palkaTank, kubah, periskopLuar, asap, senapanAtap, rakMenara, lampu, lampuBelakang,
   kaitTank, kabel, perkakas, drum, balok, bata, sangkar, knalpot, pegangan2, satukan, lingkar, deret, DUA, kotak, silinder, bola, pipa, prismaX, prismaY, prismaZ, pita, loftZ, loftTelur, bubut, bubutY, cr, rrect, f, P,
   CAT, KARET, BESI, BAJA_TUA, HITAM, SENJATA, KROM, KACA, LAMPU, GAGANG, KANVAS, KANVAS_TUA, KULIT, KAYU, M, hex, senapanMesin, gulungan, antena, potong, jeriken, tigaSisi, cermin, tulis, bakTerbuka, sungsangTank, rakPeluru, kursiTank, pintuTegak, SETIR_TANK, LAMPU_MERAH, loftY } = A;
-const ASET = {};
+export const ASET = {};
 export const DATA = {};
 const T = pendaftar(ASET, DATA);
 const KREMA = M('krem_alat', hex('#ddd3b4'), .6, 0);

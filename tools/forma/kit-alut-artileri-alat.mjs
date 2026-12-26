@@ -57,7 +57,7 @@ export function pendaftar() {
     buat(K);
     if (!Object.keys(D.anak).length) delete D.anak;
     const baris = K.baris;
-    ASET[kunci] = () => baris; DATA[kunci] = D;
+    ASET[kunci] = Object.assign(() => baris, { buat }); DATA[kunci] = D;   // buat: untuk aset turunan di kit cerita
   };
   return { ASET, DATA, aset };
 }

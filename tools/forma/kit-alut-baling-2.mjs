@@ -3,7 +3,7 @@
 import { Bentuk, kulitBadan, sayapUtama, bidang, stabilo, siripTegak, ujungBulat, elips, pitaKamu, bercak, kokpit, kanopi, cowling, nasel, sumurRoda, runcing, kipas, knalpot, radiator, kakiUtama, rodaEkor, rodaPesawat, larasMG, cermin, senapanCincin,
   antenaKawat, pitot, lampuSayap, pilon, tangkiLuar, bomMulus, tempel, gelang, garisBadan, jendela, kacaAngin, senapanBola, hidungKaca, kubahBadan, silinderRadial, tiangLicin, kubahSenapan, Pesawat, daftar, DALAM, LOGAM, GELAP, KNALPOT,
   badan, cangkang, kotak, silinder, bubutY, bola, pipa, prismaX, prismaY, prismaZ, deret, lingkar, DUA, CAT, HITAM, BENING, KANVAS, KULIT, KROM, BESI, LAMPU, M, hex, tulis } from './kit-alut-baling.mjs';
-const ASET = {};
+export const ASET = {};
 export const DATA = {};
 /** stabilo lurus menerus dari −b ke +b (ekor kembar), elevator di tengah */
 function bidangTengah(K, nama, b, y, c, z, atas, bawah) {

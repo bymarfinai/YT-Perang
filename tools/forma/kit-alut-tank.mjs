@@ -6,7 +6,7 @@ const { Tank, pendaftar, kaki, lambung, spatbor, rok, kisi, bak, garis, baut, me
   kaitTank, kabel, perkakas, drum, balok, bata, sangkar, knalpot, pegangan2, satukan, lingkar, deret, DUA, kotak, silinder, bola, pipa, prismaX, prismaY, prismaZ, pita, loftZ, loftTelur, bubut, bubutY, cr, rrect, f, P,
   CAT, KARET, BESI, BAJA_TUA, HITAM, SENJATA, KROM, KACA, LAMPU, GAGANG, KANVAS, KANVAS_TUA, KULIT, KAYU, M, hex, senapanMesin, gulungan, antena, potong, jeriken, tigaSisi, cermin, tulis } = A;
 import { berongga, ISI_TITIK } from './kit-alut-tank-6.mjs';
-const ASET = {};
+export const ASET = {};
 export const DATA = {};
 const T = pendaftar(ASET, DATA);
 const PD1 = 'Tank Perang Dunia I', AWAL = 'Tank antarperang', PD2 = 'Tank Perang Dunia II', SERBU = 'Penghancur tank dan meriam serbu';

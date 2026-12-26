@@ -8,7 +8,7 @@ import {
   f, M, hex, P, pts2, cr, rrect, tulis,
 } from './kit-alut-artileri-alat.mjs';
 const { ASET, DATA, aset } = pendaftar();
-export { DATA };
+export { ASET, DATA };
 const LAMA = 'Meriam dan howitzer sampai 1945', KINI = 'Howitzer tarik modern', ANTITANK = 'Meriam antitank', UDARA = 'Meriam antiudara', RINGAN = 'Mortir dan meriam ringan', RAKSASA = 'Meriam raksasa dan pantai';
 
 /* =====================================================================================================
