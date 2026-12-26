@@ -1,6 +1,6 @@
 # Serah-terima: Opa Jenderal versi "Sejarah 3D Sinematik" (motion-format)
 
-**Mau membuat episode baru? Baca §4c (pelajaran 039) dan §4d (pelajaran 041 + daftar cek) lebih dulu.** Contoh yang disetujui user: 039 dan 041.
+**Mau membuat episode baru? Baca §4b (pelajaran 039) dan §4d (pelajaran 041 + daftar cek) lebih dulu.** Contoh yang disetujui user: 039 dan 041.
 
 Dokumen ini untuk sesi baru. Baca sampai habis sebelum mengubah apa pun.
 Ditulis 10 Des 2026, setelah batch 1 (001 & 002) selesai dan dinilai **kualitasnya jauh di bawah 007**.
