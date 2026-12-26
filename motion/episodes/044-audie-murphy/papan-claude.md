@@ -1,4 +1,12 @@
 # 044 — papan versi Claude (dibuat dari nol, 26 Des 2026)
+
+> **Versi yang berlaku: revisi 3 (26 Des 2026), 21 adegan, urutannya di `rencana.md`.** Tabel di bawah adalah papan versi 1–2, disimpan sebagai riwayat.
+> - Juri putaran 2: **9,3** (total 9,9, cerita 9,3), sudut berani 57%, lulus. Putaran 1: 9,2 tapi sudut berani baru 26%.
+> - Sesudah dinilai, empat adegan dibetulkan tanpa juri ulang: 3 (prajurit tidak muncul tiba-tiba), 8 (kamera ke gagang telepon), 17 (senapan tidak lagi menembus lengan, dua tangan lewat `pegang()`), 21 (mulutnya tidak menempel di gagang senapan).
+> - Muka Murphy **sekarang kelihatan dari depan** (permintaan user), kebalikan dari aturan lama di bawah.
+> - Sudut khas: dari dasar kotak peluru saat pita ditarik; menyusuri laras dari moncong ke mukanya; tank melindas lensa di salju; menunggang laras tank musuh yang mundur; dari celah intip tank musuh; bot menginjak lensa.
+> - `cek-tembus`: NEMBUS 0, sisa 3 MELAYANG dan 4 SELIP. `kaki` 46 cm diukur ke badan kendaraan, bukan ke papan pijakan; di gambar botnya menapak di papan.
+> - Yang masih lemah menurut juri: 4 (gelap, tidak terbaca pelurunya tinggal sedikit) dan 10 (tank tidak terbaca menahan diri).
 Yang habis: pita peluru di atas layar (penuh → ¾ → ½ → hampir habis → 0). Nolnya = tembakan terakhir, satu-satunya gerak lambat. Dunia: satu ladang salju, satu kendaraan terbakar (`TD`) di titik nol, lawan datang dari +z, hutan kita di −z. Hari berjalan: siang kelabu → sore → senja → siang cerah (lokasi syuting).
 
 | # | Orang & aksi | Bidikan | Judul / angka | Bunyi yang kelihatan sumbernya |

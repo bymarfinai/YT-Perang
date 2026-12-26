@@ -21,7 +21,7 @@ def regu(a, z, v, b, laju=.27, pan=0.):                        # langkah banyak 
     for i in range(3): C(a + .07 * i, saring(langkah(max(2, int((z - a) / laju)), laju, b + i), 350, 5200), v, pan + (-.35, 0, .35)[i], .05)
 def mg(a, z, v, b, **k): C(a, senapan(z - a, b, 9, 1.1), v, k.get('pan', .05), .12, 'senapan mesin')
 # api di bawah kakinya: dekat, jauh, dekat
-bakar(0, sendiri, .95, 1, 1.6); dingin(0, sendiri, .5, 2); bakar(sendiri, barisan, .5, 4); dingin(sendiri, barisan, .7, 5); regu(sendiri, barisan, .20, 6, .30)
+bakar(0, sendiri, .95, 1, 1.6); dingin(0, sendiri, .5, 2); bakar(sendiri, barisan, .5, 4); dingin(sendiri, barisan, .7, 5); regu(sendiri, barisan, .5, 6, .27)
 C(MLD, ledak(9, 1.1, .05), .8, 0, .15, 'api meletup di belakangnya'); C(MLD, gedebuk(7, 50, .25), .8, 0, .15); C(MLD + .02, api(1.2, 8, 2.2) * turun(1.2, .4, .02), .9, .2, .1)
 # enam tank dan 250 orang
 rantai(barisan, senj, .95, 10); rantai(barisan + .1, senj, .7, 14, -.5); regu(barisan, senj, .38, 18, .5); dingin(barisan, senj, .5, 21); C(kt('six') - .06, gedebuk(22, 48, .3), .9, 0, .2); C(kt('two') - .06, gedebuk(23, 42, .34), 1.0, 0, .2)
