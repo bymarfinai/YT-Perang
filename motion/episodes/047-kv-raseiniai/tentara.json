@@ -23,6 +23,10 @@
       0.2,
       0.2,
       0.38
+     ],
+     "sikap": [
+      6.7,
+      0.06
      ]
     }
    }
@@ -40,6 +44,10 @@
       0.07,
       0.44,
       0.44
+     ],
+     "sikap": [
+      6.7,
+      0.06
      ]
     }
    }
@@ -223,7 +231,8 @@
     "topi": "helmJerman",
     "warnaTopi": "#596058",
     "pola": null,
-    "rambut": "#7a4a28"
+    "rambut": "#7a4a28",
+    "kulit": "#e6b692"
    },
    "klip": [
     "jongkok",
@@ -246,7 +255,8 @@
     "celana": "#666c6c",
     "topi": "helmJerman",
     "warnaTopi": "#596058",
-    "rambut": "#4a3222"
+    "rambut": "#4a3222",
+    "kulit": "#edc2a0"
    },
    "klip": [
     "jongkok",
@@ -278,7 +288,8 @@
     "topi": "helmJerman",
     "warnaTopi": "#596058",
     "pola": null,
-    "rambut": "#2f231a"
+    "rambut": "#2f231a",
+    "kulit": "#d9a67e"
    }
   },
   "g4": {
@@ -290,7 +301,8 @@
     "celana": "#666c6c",
     "topi": "helmJerman",
     "warnaTopi": "#596058",
-    "rambut": "#8a6238"
+    "rambut": "#8a6238",
+    "kulit": "#eabd9a"
    },
    "klip": [
     "jongkok",
@@ -312,7 +324,8 @@
     "celana": "#666c6c",
     "topi": "helmJerman",
     "warnaTopi": "#596058",
-    "rambut": "#6a4028"
+    "rambut": "#6a4028",
+    "kulit": "#e9bd98"
    },
    "klip": [
     "patroli",
@@ -331,7 +344,8 @@
     "celana": "#666c6c",
     "topi": "helmJerman",
     "warnaTopi": "#596058",
-    "rambut": "#3a2a1c"
+    "rambut": "#3a2a1c",
+    "kulit": "#dba882"
    },
    "klip": [
     "patroli",
@@ -351,7 +365,8 @@
     "rambut": "#7a4a28",
     "pola": null,
     "topi": "helmJerman",
-    "warnaTopi": "#596058"
+    "warnaTopi": "#596058",
+    "kulit": "#eec6a4"
    },
    "klip": [
     "patroli",
@@ -370,7 +385,8 @@
     "rambut": "#4a3222",
     "pola": null,
     "topi": "helmJerman",
-    "warnaTopi": "#596058"
+    "warnaTopi": "#596058",
+    "kulit": "#e3b38e"
    },
    "klip": [
     "patroli",
@@ -389,7 +405,10 @@
     "kaget",
     "lari",
     "diam"
-   ]
+   ],
+   "ubah": {
+    "kulit": "#e2b08a"
+   }
   }
  }
 }

@@ -6,7 +6,7 @@ KF = R + '/output/mf/047-kv-raseiniai/kata.js'; kt = kata(KF); TOTAL = kt('names
 celah, incar, hujan, getar, besar, antre, kv = kt('and') - .1, kt('so') - .15, kt('shell') - .2, kt('nothings') - .1, kt('but') - .15, 16.21, kt('and', 2) - .1
 pak, kenaA, menara, balas, mundur, putar, malam = kt('first') - .2, 29.15, kt('then') - .15, 32.94, kt('next') - .2, kt('gets') - .62, kt('then', 1) - .2
 BOOM = kt('big') - .08; ledakM, pagi, ringan, siap, tembus, dekat = BOOM - .34, 49.42, kt('light') - .35, kt('while') - .1, kt('goes') - .65, kt('soldiers', 1) - .2
-SLa, SLb = 61.95, kt('push') - .42; makam = kt('commander') - .6; RED = 67.2; T88, TT1, TT2 = kt('goes') - .87, kt('goes') - .30, kt('through', 1) + .30
+SLa, SLb, GR = 61.72, 63.86, kt('push') - .42; makam = kt('commander') - .6; RED = 67.2; T88, TT1, TT2 = kt('goes') - .87, kt('goes') - .30, kt('through', 1) + .30
 def senyap(d, b=1): return tutup(angin(d, b, .15) * .5 + saring(der(d, b + 7), 3800, 5200, 1) * lambat(d, b + 8, 9, 0, 1) ** 3 * .25, .1, .2)   # angin ladang + serangga
 def pelat(b, f=1.): return norm(kena(b, 2) + .8 * np.pad(denting(b + 1, (310 * f, 790 * f, 1370 * f, 2350 * f), .28), (0, max(0, len(kena(b, 2)) - len(denting(b + 1, (310 * f, 790 * f, 1370 * f, 2350 * f), .28)))))[:len(kena(b, 2))])
 def lonceng(b, f=1.): return denting(b, (240 * f, 610 * f, 1180 * f, 1990 * f, 3300 * f), .42)             # peluru memantul dari baja tebal: badan tank berdengung
@@ -17,10 +17,11 @@ def tembak(t, b, s=1.4, p=0.): C(t, ledak(b, s), 1.15, p, .22, 'meriam'); C(t, g
 # 1-2 di dalam tank: mesin pelan, tuas, lalu lewat celah: truk terbakar, tembakan, teriakan jauh
 dalamnya(0, celah, .9, 1); C(.55, denting(3, (380, 910), .05), .25, -.2); C(1.9, gedebuk(4, 80, .08), .3, .3); [C(t, ledak(5 + i, .8, .85), .42, p, .4, 'ledakan jauh') for i, (t, p) in enumerate(((.15, -.5), (1.6, .5), (2.7, -.3)))]
 dalamnya(celah, incar, .6, 8); C(celah, saring(api(incar - celah, 9), None, 1800), .45); C(celah + .1, langkah(7, .28, 10), .14, .3); [C(t, senapan(.35, 12 + i, 9), .34, p, .3) for i, (t, p) in enumerate(((3.9, .5), (5.2, -.5)))]
+C(1.46, saring(lonceng(400, .7), None, 1700), .9, -.4, .3, 'hantaman di dalam'); C(1.46, gedebuk(401, 46, .25), .8); C(5.12, ledak(402, 1.3), .9, .3, .2, 'ledakan di belakang yang lari'); C(5.4, kena(403, 4), .3, .3, .2); C(4.5, langkah(6, .24, 404), .3)
 # 3 mereka mengincar
-C(incar, api(hujan - incar, 14), .5, .3); [C(t, ledak(15 + i, 1.0), .85, p, .2, 'tembakan') for i, (t, p) in enumerate(((6.95, -.4), (7.75, .4)))]; C(7.2, ledak(18, 1.1), .7, .3, .2); C(7.25, denting(19, (700, 1500, 2600), .03), .2)
+C(incar, api(hujan - incar, 14), .5, .3); [C(t, ledak(15 + i, 1.0), .85, p, .2, 'tembakan') for i, (t, p) in enumerate(((6.95, -.4), (7.75, .4)))]; C(7.2, ledak(18, 1.4), .95, .4, .2); [C(t, senapan(.12, 405 + i, 9), .6, p, .15, 'senapan') for i, (t, p) in enumerate(((6.62, .2), (7.5, -.3), (8.15, .2)))]; C(7.25, denting(19, (700, 1500, 2600), .03), .2)
 # 4 empat hantaman di pelat, 5 dirasakan dari dalam
-for i, (t, p) in enumerate(((8.98, .3), (9.52, -.1), (10.02, .35), (10.42, .1))): hantam(t, 20 + 5 * i, (1., 1., .95, .5)[i], p, 1 - .06 * i)
+for i, (t, p) in enumerate(((8.98, .3), (9.52, -.1), (10.02, .35), (10.42, .1))): hantam(t, 20 + 5 * i, (1., 1., .95, .32)[i], p, 1 - .06 * i)
 dalamnya(getar, besar, .8, 42)
 for i, (t, p, v) in enumerate(((11.12, -.5, .85), (11.72, .5, .5), (12.2, 0, .7))): C(t, saring(lonceng(44 + i, .7), None, 1500), 1.0 * v, p, .35, 'hantaman dari dalam'); C(t, gedebuk(48 + i, 44, .3), .95 * v); C(t + .08, saring(der(1.1, 52 + i), 1800, 6000, 1) * turun(1.1, .3, .02), .10 * v, p)
 # 6 meriam 88 didorong
@@ -56,10 +57,12 @@ C.redam(T88 - .24, .24, .35); tembak(T88, 295, 2.0, .2)
 for i, t in enumerate((TT1, TT2)): C(t, sobek(.5, 300 + i), .75, 0, .2, 'TEMBUS'); C(t, lonceng(303 + i, .62), .9, 0, .3); C(t, ledak(306 + i, 1.3), 1.1, 0, .2); C(t + .05, gedebuk(309 + i, 44, .35), .8)
 C(tembus + .4, desis(dekat - tembus, 312), .12)
 # 21 mendekat; menara bergerak; gerak lambat
-C(dekat, senyap(SLa - dekat, 320), .55); C(dekat + .1, langkah(11, .42, 321), .24, 0, .08); C(60.72, erang(SLa - 60.72, 323, 60, 1.6), .7, 0, .25, 'menara bergerak lagi'); C(60.72, gedebuk(324, 50, .2), .6)
-d = SLb - SLa; C(SLa - .1, tutup(saring(erang(d + .1, 330, 36, 1.8), None, 420), .05, .05), .9, 0, .4, 'menara pelan'); C(SLa, tutup(saring(angin(d, 331, .1), None, 300), .1, .05), .7); [C(SLa + .15 + .62 * i, jantung(332), .6 + .06 * i, 0, .08, 'jantung') for i in range(3)]
+C(dekat, senyap(SLa - dekat, 320), .55); C(dekat + .1, langkah(11, .42, 321), .24, 0, .08); C(60.68, erang(SLa - 60.68, 323, 72, 2.0), .9, 0, .2, 'menara bergerak lagi'); C(60.68, gedebuk(324, 48, .28), .9)
+C(61.16, sobek(SLa - 61.16, 325), .55, .1, .15, 'cincin menara menggesek'); C(61.2, kena(326, 6), .4, -.2, .2, 'serpih berhamburan'); C(61.42, langkah(4, .08, 327), .5, 0, .1, 'mereka meloncat mundur')
+d = SLb - SLa; C.redam(SLa - .02, .10, .3); C(SLa, gedebuk(328, 34, .7), 1.1, 0, .4, 'waktu melambat'); C(SLa, tutup(saring(erang(d, 330, 30, 1.8), None, 380), .05, .05), 1.0, 0, .4, 'menara pelan'); C(SLa, tutup(saring(angin(d, 331, .1), None, 300), .1, .05), .8); [C(SLa + .15 + .62 * i, jantung(332), .75 + .08 * i, 0, .08, 'jantung') for i in range(3)]
+C(SLb, tutup(saring(erang(.35, 333, 72, 2.0), 80, 2600), .02, .1), .8, 0, .2, 'waktu kembali'); [C(63.95 + .06 * i, gedebuk(334 + i, 72 - 5 * i, .12), .75, (-.3, .2, .4)[i], .1, 'mendarat') for i in range(3)]; C(63.93, kena(338, 5), .35, .2, .2)
 # 22 waktu normal kembali: sepatu di atas pelat, granat didorong, ledakan teredam di dalam
-C(SLb, gedebuk(340, 56, .25), 1.0, 0, .2, 'naik ke tank'); C(SLb + .04, denting(341, (260, 640, 1100), .2), .55, 0, .2); C(SLb + .25, langkah(3, .16, 342), .3); C(SLb + .85, denting(343, (520, 1250, 2300), .06), .4, -.2, .1, 'granat masuk'); C(SLb + 1.2, denting(344, (480, 1150, 2100), .06), .4, .2, .1); C(66.05, langkah(4, .18, 345), .28, -.3); C(66.5, gedebuk(346, 84, .1), .4, -.4)
+C(GR, gedebuk(340, 56, .25), 1.0, 0, .2, 'naik ke tank'); C(GR + .04, denting(341, (260, 640, 1100), .2), .55, 0, .2); C(GR + .25, langkah(3, .16, 342), .3); C(GR + .85, denting(343, (520, 1250, 2300), .06), .4, -.2, .1, 'granat masuk'); C(GR + 1.2, denting(344, (480, 1150, 2100), .06), .4, .2, .1); C(66.05, langkah(4, .18, 345), .28, -.3); C(66.62, gedebuk(346, 78, .14), .6, .3)
 C.redam(RED - .2, .2, .3); C(RED, saring(ledak(350, 1.8), None, 520), 1.6, 0, .25, 'ledakan di dalam'); C(RED, gedebuk(351, 40, .45), 1.1); C(RED + .05, lonceng(352, .5), .6, 0, .4); C(RED + .2, desis(1.0, 353), .16)
 # 23 makam: angin, burung, sunyi; satu dentang pelan di akhir
 C(makam, angin(TOTAL - makam, 360, .5) * np.linspace(.8, 1, N(TOTAL - makam)), .85); C(makam, senyap(TOTAL - makam, 361), .35); C(68.6, kertas(362, .4), .10)

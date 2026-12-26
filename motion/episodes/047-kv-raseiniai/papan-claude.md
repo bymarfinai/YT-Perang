@@ -31,3 +31,32 @@ Pertanyaan pembuka: berapa lama tank ini bertahan? Jawaban: "it's over", lalu aw
 
 Gerak lambat satu kali: sesudah "and the turret starts moving again" (61,4–63,7 dtk). Tepat saat waktu normal kembali, orang di geladak menyerbu maju ke lubang. Bagian granat tidak dilambatkan.
 Tanpa orang yang kelihatan (sengaja): 4, 8, 10, 11, 20 karena musuhnya tidak terlihat dari tank dan yang jadi cerita adalah pelat bajanya (11: menara berputar ke arah penonton).
+
+## Putaran 2 (26 Des 2026): bidikan dan kerja orang dirombak
+
+Alasan: penilaian user atas episode lain (gerak, orang nembus, gerak lambat tidak terasa) dan `motion/PENGGAMBARAN-ADEGAN.md`. Naskah, suara narator, waktu kata, tampilan aset, dan efek layar tidak berubah.
+
+| Adegan | Sebelumnya | Jadikan |
+|---|---|---|
+| dalam | satu bidikan, punggung sopir | punggung sopir, hantaman kecil di 1,46, lalu mukanya memenuhi layar; tangan di tuas, kaki di pedal |
+| celah | hanya lewat celah | celah, lalu dua prajurit lari ke arah kita, KV dan ledakan di belakang mereka |
+| incar | barisan dari samping | dari arah tank: barisan maju dan membidik ke arah kita, muka kelihatan, tembakan dan ledakan |
+| hujan | kamera hampir diam | kamera mendekat sepanjang empat hantaman |
+| getar | paha sopir menembus ruang tank | duduk dibetulkan, muka sopir memenuhi layar dan kaget tiap hantaman |
+| besar, mundur | meriam dari jauh | kamera ikut di samping pendorong, lalu laras 88 lewat (besar) atau punggung KV terungkap (mundur) |
+| antre | satu bidikan jauh 5,6 dtk | barisan truk, lalu muka dua prajurit berjalan, kamera mundur di depannya |
+| kv | tank saja | prajurit berhenti mendadak dan mundur, baru KV dari bawah |
+| pak | empat meriam dari jauh | dekat di samping awak yang menembak, lalu dari depan laras |
+| menara | diam | kamera bergeser ke depan moncong selagi menara berputar |
+| balas | dari belakang tank saja | dari belakang tank, lalu awak lari ke arah kita dan meriam meledak di belakangnya |
+| malam | kaki perayap masuk tanah | perayap dinaikkan ke atas tanah, lalu zeni dari samping, disinari sumbu |
+| ringan | jauh | kamera menempel di belakang tank ringan |
+| siap | pengisi menembus kaki meriam | dari belakang meriam, lalu awak merunduk di samping laras |
+| dekat | gerak lambat 24% pada debu | muka prajurit mendekat; menara bergerak; cincinnya menyemburkan percikan dan orang meloncat dengan kecepatan penuh setengah detik, lalu 17% selama 2,1 dtk sementara laras lewat di atas mereka |
+| granat | satu prajurit melayang 33 cm | keduanya menapak di dek; lalu dari tanah: mereka meloncat turun, prajurit di depan menunduk saat ledakan |
+| makam | orang kaku | komandan dari belakang memberi hormat; muka prajurit menunduk; gundukan dan KV |
+
+Adegan tanpa orang sengaja: hujan, kena, menara, ringan, tembus (tank jadi pusat), dan bidikan terakhir makam.
+
+Hasil cek (sebelum → sesudah): orang dekat 9% → 28%, muka 6% → 32%, gerak kamera 0,09 → 0,17 (042: 0,48), bidikan 25 → 38; temuan tokoh 25 → 16 (nembus 7 → 1); titik rusak 0. Temuan gerak 65, semuanya di pergantian bidikan, aset utuh diganti yang rusak, atau orang mendarat. Suara: median narator 13,1 dB di atas efek, 5 dari 192 kata di bawah 0 dB, pecah 0.
+Masih kurang: kaki lari kadang meluncur sedikit, penembak di kursi sebelah sopir hampir diam di 12,4, dan kamera masih lebih tenang daripada 042.
