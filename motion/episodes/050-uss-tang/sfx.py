@@ -18,7 +18,7 @@ def diesel(a, z, v, b, k=1.): C(a - .05, mesin(z - a + .12, b, lambda u: k * np.
 C(0, dalamair(anj, 1), .75); C(W0 - .12, gedebuk(2, 46, .3), .8, 0, .2, 'tabung'); C(W0 - .05, saring(der(1.3, 3), 180, 2600, 1) * turun(1.3, .32, .02), .8, 0, .15, 'udara'); C(W0, gelembung(2.6, 4, 60), .6)
 C(W0 + .1, dengung(anj - W0 - .1, 5, 250, -.12) * np.linspace(1, .45, N(anj - W0 - .1)), .5, .1, .1, 'dengung'); C(kt('turning') - .15, erang(1.1, 6, 95, 1.), .28, .4)
 # 2 torpedo tepat ke arah kita, di bawah air: dengungnya naik sampai lewat di depan muka
-d = atas - anj; C(anj, dalamair(d, 11, 1.1), .8); C(anj, dengung(d, 14, 190, .55) * np.linspace(.3, .8, N(d)) ** 1.4, .7, .15, .1, 'mendekat'); C(anj, gelembung(d, 16, 50) * np.linspace(.3, 1, N(d)), .5); C(kt('straight') - .05, jantung(15), .6); C(atas - .10, gedebuk(12, 44, .35), 1.1, .2, .2, 'lewat')
+d = atas - anj; C(anj, dalamair(d, 11, 1.1), .8); C(anj, dengung(d, 14, 190, .55) * np.linspace(.3, .8, N(d)) ** 1.4, .5, .15, .1, 'mendekat'); C(anj, gelembung(d, 16, 50) * np.linspace(.3, 1, N(d)), .32); C(kt('straight') - .05, jantung(15), .6); C(atas - .10, gedebuk(12, 44, .35), 1.1, .2, .2, 'lewat')
 # 3 menunggang torpedo yang memutar balik: air membelah, dengung dekat, dua puluh detik
 C(atas + 1.5, belah(cina - atas - 1.5, 24), .7); C(atas + 1.5, gemericik(cina - atas - 1.5, 25, 60), .55)
 C(atas, dalamair(cina - atas, 20), .6); C(atas, dengung(cina - atas, 21, 200, .3) * np.linspace(.4, 1, N(cina - atas)), .42, .5, .1, 'mendekat'); C(kt('twenty') - .05, gedebuk(22, 44, .35), 1.0, 0, .2)
@@ -59,7 +59,7 @@ C(kel, dalamair(pagi - kel, 220, 1.1), .8); C(kel, gelembung(pagi - kel, 221, 95
 # 17 pagi
 C(pagi - .05, laut(taw - pagi, 230, 1.5), .41); C(pagi, gemericik(semb - pagi, 232, 34), .5); C(pagi + .1, saring(mesin(semb - pagi, 233, lambda u: .5 + .3 * u), None, 380), .8, .4, .1, 'kapal mendekat'); C(pagi + .8, camar(234), .14, -.4, .3)
 # 18 jala
-C(semb, saring(mesin(taw - semb, 240, lambda u: .5 + 0 * u), None, 420), .8); C(semb, gemericik(taw - semb, 241, 46), .6); [C(semb + .25 + .42 * i, erang(.35, 242 + i, 180 + 20 * (i % 3), 1.), .22, (-1) ** i * .3, .08, 'tali') for i in range(6)]; C(kt('nine') - .05, gedebuk(250, 42, .4), 1.1, 0, .25)
+C(semb, saring(mesin(taw - semb, 240, lambda u: .5 + 0 * u), None, 420), .5); C(semb, gemericik(taw - semb, 241, 46), .4); [C(semb + .25 + .42 * i, erang(.35, 242 + i, 180 + 20 * (i % 3), 1.), .22, (-1) ** i * .3, .08, 'tali') for i in range(6)]; C(kt('nine') - .05, gedebuk(250, 42, .4), 1.1, 0, .25)
 # 19 sel: langkah masuk, pintu jeruji berderit lalu terkunci, hari-hari lewat
 TTP = kt('prisoners') + .10; C(taw, angin(akhir - taw + .1, 260, .4), .5); C(taw + .05, langkah(2, .45, 263), .7, 0, .2, 'langkah'); C(taw + .4, erang(TTP - taw - .4, 264, 210, .8), .5, .2, .15, 'engsel'); C(TTP, gedebuk(265, 60, .3), 1.3, 0, .3, 'PINTU'); C(TTP, denting(266, (380, 830, 1900, 3100), .35), .8, .1, .3); C(TTP + .16, denting(267, (1300, 2600), .06), .6, .2, .15, 'gembok')
 [C(TTP + .3 + (akhir - TTP - .3) * i / 3, denting(268 + i, (520, 1040), .5), .22, 0, .3, 'hari') for i in range(3)]
