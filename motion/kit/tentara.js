@@ -1,7 +1,7 @@
 /* Tentara stok (Tripo, engine/pasukan-perang.js) di jalur motion. Paketnya dibuat tools/tripo/panggang-tokoh.cjs dari motion/episodes/<EP>/tentara.json,
    jadi kaki, tangan di senapan, dan anti-tembus sudah beres; di sini tinggal diputar. Semua hanya bergantung pada t.
      const A = tentara('a1', {induk, tinggi: 1.76, senapan: true});       // boleh banyak salinan dari orang yang sama (bentuk & tekstur dipakai bersama)
-     A.pose('runduk', detik, {x, z, y, ry, laju, raut: 'takut', lirik: -1|0|1, campur: ['duduk', detik2, 0..1], tengok: [kiri/kanan, bawah]});   // panggil tiap frame; A.sembunyi()
+     A.pose('runduk', detik, {x, z, y, ry, laju, raut: 'takut', lirik: -1|0|1 (1 = mulut bicara, jangan untuk muka takut), campur: ['duduk', detik2, 0..1], tengok: [kiri/kanan, bawah]});   // panggil tiap frame; A.sembunyi()
      A.jalan('jalan', detik, {x, z, ry, mulai: detikAwal})  → berjalan lurus dari (x, z), telapak tidak selip;  A.maju('jalan', detik) → jarak tempuh untuk jalur sendiri;  A.tulang('RightHand', v) → posisi dunia
      TENTARA_LAJU('a1','jalan') → meter/detik klip itu */
 const _TD = window.__TENTARA || {}, _TB = {}, _bk = (s, K) => { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return new K(u.buffer); };

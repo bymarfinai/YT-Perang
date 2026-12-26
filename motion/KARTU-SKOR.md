@@ -18,7 +18,7 @@ Yang **bukan** penyebabnya: potongan cepat, banyak muka dekat, atau kamera yang 
 <!-- KARTU -->
 Tiap jawaban 0, 1, atau 2. Ragu = angka yang lebih rendah.
 
-**Per adegan (A–E)**
+**Per adegan (A–E dan S)**
 | | Pertanyaan | 2 | 1 | 0 |
 |---|---|---|---|---|
 | A **Terbaca** | Tebakan dari gambar bisu cocok dengan kalimatnya? | siapa dan kejadian utamanya benar | tempat atau topiknya benar, kejadian utamanya tidak | salah atau tidak tahu |
@@ -26,6 +26,9 @@ Tiap jawaban 0, 1, atau 2. Ragu = angka yang lebih rendah.
 | C **Kejadian** | Apa yang berubah dari gambar pertama ke terakhir? Kamera yang bergerak dan tulisan yang muncul TIDAK dihitung | keadaan orang, benda, atau pengetahuan kita berubah (terisi, pecah, kosong, terungkap, sampai) | bergerak atau berpindah, keadaannya tetap | hampir sama |
 | D **Bersih** | Ada yang salah? (gayanya memang kartun, itu bukan kesalahan) | tidak ada | satu hal mengganggu: terlalu pucat atau terang, terpotong janggal, ekspresi salah nada | tembus, melayang, hilang, rusak |
 | E **Baru** | Dibanding SEMUA adegan sebelumnya | jenis gambarnya beda dan informasinya baru | salah satu saja | mengulang |
+| S **Sudut** | Kameranya ditaruh di mana? | di tempat yang mengagetkan dan cuma ada di cerita ini: menempel di benda, dari mata pelakunya, lewat celah atau cermin, atau benda berdetail memenuhi layar | rapi tapi biasa: dari samping atau depan setinggi mata | jauh, datar, asal kelihatan |
+
+Tangan yang dekat ke kamera tapi tidak menggenggam bendanya, atau badan dan tangan yang menembus benda: D = 0.
 
 Senyap yang disengaja boleh C = 2 kalau kalimatnya memang tentang senyap atau itu penutup, paling banyak dua adegan per video.
 
@@ -48,7 +51,10 @@ Dua nilai dihitung, **yang terendah yang dipakai**, dirata-rata dari dua juri:
 - **Total** = 9 + (angka episode − angka patokan).
 - **Cerita** = 9 + selisih A, C, dan E saja, dalam skala 10. Dipisah karena di sinilah episode baru kalah: 044 lolos di total berkat gambarnya yang bersih, padahal kejadiannya (0,94 lawan 1,20) dan kebaruannya (1,46 lawan 1,68) di bawah patokan; lima adegannya sama-sama "masih menembak". Gambar bagus tidak boleh menambal cerita yang berputar di tempat.
 
-Lulus = 9,0 ke atas, dan tidak ada adegan yang menurut kedua juri tidak terbaca (A = 0) atau rusak (D = 0).
+Lulus = 9,0 ke atas, dan:
+- tidak ada adegan yang menurut kedua juri tidak terbaca (A = 0) atau rusak (D = 0);
+- **paling sedikit setengah adegannya S = 2** (052: 15 dari 27 adegan dipilih user sebagai "dramatis banget");
+- **syarat mutlak tangan dan tembus** di bawah ini terpenuhi. Nilai 9,5 pun tidak lulus kalau ini gagal.
 
 Yang menilai bukan yang membuat, karena pembuat sudah tahu maksudnya. Juri = agen baru tanpa konteks (alat Agent, `general-purpose`), dua sekaligus.
 ```bash
@@ -57,6 +63,33 @@ python3 motion/tools/juri.py siap <EP>        # mencetak dua perintah juri, sali
 python3 motion/tools/juri.py nilai <EP> --simpan   # sesudah kedua juri selesai
 ```
 Gerbang 1 memakai perintah yang sama dengan `--rencana` dan tanpa `lembar-juri.cjs`. Jangan memberi tahu juri mana patokannya, jangan menambah penjelasan, dan jangan mengulang juri sampai dapat angka yang enak: nilai pertama yang dipakai, ulang hanya sesudah adegannya berubah.
+
+## Syarat mutlak: tangan menggenggam, tidak ada yang tembus
+User, 26 Des: *"harus ada nilai tangan sih menggenggam apapun bendanya seperti pistol, trus yg stuck dia mau buka kaca pesawat di atas, megang senjata di pesawat, setir, dll itu harus bener"*, *"tembus itu gaboleh ada juga tembus di dalem pesawat, di pinggir kapal dll"*.
+Contoh: `qa/contoh-adegan/tangan-benar.jpg` lawan `tangan-salah.jpg` (kepalan melayang di depan gagang, dari 052).
+- **Pakai `pegang(A, 'Right', titik, sumbu, {tebal})` dari `motion/kit/raih.js`**: jarinya melingkar di gagang. Untuk gagang kanopi, tuas, setir, pegangan senapan mesin, pistol, tali, pagar, teropong. `raih()` tanpa jari hanya untuk menyentuh atau menepuk. Kembaliannya di atas 0,03 = tangannya tidak sampai; dekatkan orang atau gagangnya. Lengan tokoh pendek: gagang di atas kepala paling tinggi setinggi mata.
+- Gagangnya sendiri harus ada dan sebesar tangan (jari-jari 1,5–3 cm). Tidak ada gagang = tambahkan benda kecil di adegan itu, jangan biarkan tangan mengepal udara. Benda bergerak (setir berputar, kanopi bergetar) → titik dan sumbunya ikut dihitung tiap frame.
+- Barang kecil yang dibawa (pistol, radio, teropong): `engine/barang-tangan.js` lewat `tentara.json`, jarinya sudah pas.
+- **Periksa**: `node motion/tools/cek-tembus.cjs <EP> --tangan 48`, lalu lihat **setiap** kotak di `output/mf/<EP>/tangan/lembar-*.jpg`. `KOSONG` = tidak ada benda dalam jangkauan telapak: boleh hanya kalau memang melambai, menunjuk, atau menggantung di samping badan. `sentuh` belum tentu menggenggam, tetap dilihat.
+- Alat yang sama sekarang juga mengukur bahu, batok kepala, dan lengan bawah terhadap dinding, pagar, dan **kaca** (kepala nongol dari kanopi, bahu masuk dinding kabin, lengan menembus tepi kapal). Baris `NEMBUS` harus 0. Kalau yakin salah lapor, lampirkan gambarnya (`--potret 16`).
+- Pratinjau tidak boleh ditunjukkan ke user selama masih ada tangan yang salah atau yang tembus.
+
+## Sudut kamera: berani, tapi bukan jiplakan
+User, 26 Des, tentang 052: *"itu keren krna memanfaatkan sudut2 yg bagus banget sehingga org tuh kagum. soalnya asset yg kita pegang udh sangat detil sayang banget kalo gak dipake shot2 dramatisnya"*. Pilihannya ada di `qa/contoh-adegan/sudut-052.jpg`. Lalu: *"jangan niru plek ketiplek nnti malah berulang yaa itu contoh inovatif"*, *"dipake lagi sesekali gapapa, tapi jangan terus2 an"*.
+
+Yang ditiru **cara mikirnya**. Untuk tiap adegan tanya enam hal ini, ambil jawaban yang paling mengagetkan:
+1. **Kamera bisa menempel di mana?** Ekor, sayap, laras, roda, tali, peluru, tutup palka, bukan melayang di udara kosong. (052: di atas ekor, lawan membesar di belakang)
+2. **Dari mata siapa?** Pelakunya, lalu lawannya, lalu orang ketiga. (052: kokpit kita, lalu lewat bidikan lawan)
+3. **Lewat apa melihatnya?** Cermin, lubang peluru, celah palka, teropong, sela roda, pantulan. (052: cermin kokpit)
+4. **Bagian mana dari aset yang paling detail?** Penuhi layar dengan bagian itu saat ia bekerja. (052: moncong senapan, selongsong berjatuhan, lalu berhenti)
+5. **Apa yang lewat dekat sekali di depan lensa?** (052: perut pesawat menutup layar, lalu menjauh)
+6. **Lensanya sendiri bisa berubah?** Kena oli, embun, air, debu, asap, retak. (052: kaca depan jadi gelap total)
+
+Aturannya:
+- Tiap episode mencari sudut dari **bendanya sendiri**: kapal selam punya periskop, tabung torpedo, dan palka; tank punya celah intip dan rantai; surat punya sela jari.
+- Sudut yang sudah tercatat di `motion/SUDUT.md` boleh dipakai lagi **paling banyak 3 adegan per episode**, dan bukan sudut khas episode tepat sebelumnya.
+- Berani bukan berarti bingung: A tetap 2. Sudut yang bikin penonton bertanya "ini apa?" diganti.
+- Tidak semua adegan harus berani. Setengahnya cukup; sisanya tenang supaya yang berani terasa.
 
 ## Tiga gerbang: salah ketahuan waktu masih murah
 | Gerbang | Yang dinilai | Lulus | Kalau tidak lulus |
@@ -72,11 +105,11 @@ Kerja paling mahal ada di antara gerbang 2 dan 3. Dengan rencana yang sudah 9, g
 ### Isi `rencana.md`
 Contoh jadinya: `qa/contoh-adegan/rencana-039.md` dan `rencana-041.md`. Di atas tabel, lima baris berawalan `- `: **benda pengikat** (muncul di adegan mana saja), **gambar pertama ↔ gambar terakhir**, **palet dan titik baliknya**, **angka yang habis**, **puncak dan gerak lambatnya**.
 
-| # | Kalimat | Jenis gambar | Yang dilihat (satu hal) | Awal → akhir (kata kerja) | Dtk | Contoh yang ditiru |
-|---|---|---|---|---|---|---|
-| 7 | down to his last bird | benda tunggal | sangkar berisi di sebelah sangkar kosong | kamera bergeser dari yang kosong, satu demi satu, sampai satu-satunya yang berisi | 3,3 | 039 `bekal` |
+| # | Kalimat | Jenis gambar | Yang dilihat (satu hal) | Awal → akhir (kata kerja) | Dtk | Kamera ada di mana | Tangan memegang apa |
+|---|---|---|---|---|---|---|---|
+| 7 | down to his last bird | benda tunggal | sangkar berisi di sebelah sangkar kosong | melewati yang kosong satu demi satu sampai satu-satunya yang berisi | 3,3 | setinggi sangkar, melihat lewat jeruji sangkar kosong | tidak ada tangan |
 
-Kolom terakhir wajib: tiru susunan bidikan yang sudah terbukti, ganti isinya. Kodenya dicari dengan `grep` nama adegan itu di `scene.ed` episodenya.
+Kolom **kamera** menyebut tempat yang nyata ("menempel di laras", "dari celah palka"), bukan "close-up" atau "dinamis". Kolom **tangan** menyebut gagangnya; kalau bendanya tidak punya gagang, tulis apa yang ditambahkan. Susunan bidikan 039/041/042 di tabel bawah boleh jadi bahan, bukan untuk disalin.
 
 ### Jenis gambar dan contohnya
 Minimal 7 jenis per episode, dan jenis yang sama tidak dua kali berturut-turut.
