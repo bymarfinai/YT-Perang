@@ -117,3 +117,5 @@ Tangan: `raih.js` di kabel, pagar, kemudi, dan tangga. `cek-tembus`: **0 nembus*
 Gerbang: titik rusak 0, halaman lulus.
 
 Yang masih lemah menurut juri: `akhir` (pengandaian kapal kosong susah terbaca tanpa suara), `pagi` (genggaman di tangga kurang jelas dan sudutnya biasa), `sorot` (komando di tangga yang rebah sekilas tampak melayang), `kosong` (keadaannya tidak berubah).
+
+**Disetujui user (26 Des 2026): "udh ok sih".** Tidak ada putaran tambahan untuk sudut kamera. MP4 belum dirender.
