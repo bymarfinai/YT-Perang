@@ -36,3 +36,4 @@ Papan: `motion/episodes/051-penjara-amiens/papan-claude.md`. Durasi 67,8 dtk, 20
 - Gerbang: titik rusak 0 dari 66, NEMBUS 0, halaman lulus, jeda akhir 3,3 dtk. Suara: median 15,3 dB, tidak pecah.
 - Belum dinilai juri lagi; nilai 10,2 milik versi 20 adegan. Menunggu penilaian user.
 - Kode versi 20 adegan: commit `15348879`.
+- Narator tadinya mendahului gambar 0,4 dtk (`at: 0`); dibetulkan ke `at: .4` di versi gantung, `cek-vo.py` lulus. Versi 20 adegan yang disetujui tidak disentuh, jadi masih begitu.
