@@ -224,7 +224,7 @@ Versi pertama 041–048 (sesi lain) ditolak user: pesawat menembus kapal, pesawa
    - `AL.pantul(cam)` paling akhir, sesudah semua tokoh dan kendaraan diatur. Hanya adegan yang ada airnya yang memakai `cermin: true`, karena dunianya digambar dua kali.
    - Kendaraan dan orang yang melewati alur dalam memakai `AL.pijak()`, supaya tidak melayang.
    - **Tidak lebay:** tidak semua tanah becek dan tidak semua adegan perlu sungai. Gurun, kota, atau geladak tidak memakai kit ini.
-   - **Status kit alam dan efek: belum disetujui user.** Jangan dipasang ke episode sebelum user menyetujui pratinjau `uji-alam`.
+   - **Status kit alam dan efek: disetujui user (26 Des: "asli keren banget").** Pakai untuk adegan luar ruang dan ledakan di episode berikutnya, jangan membuat tanah, pohon, atau ledakan sendiri lagi. Tampilannya jangan diubah tanpa izin user. Pratinjau tiap episode tetap harus disetujui user. Episode yang sudah disetujui (039, 041) tidak diubah tanpa diminta.
 
 ## 5. Alur kerja baru: ASET DULU, baru animasi
 
