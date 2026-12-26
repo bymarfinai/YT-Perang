@@ -1,16 +1,16 @@
 # Status dan nilai episode motion 043–059
 
-Dipisah dari `AGENTS.md` (26 Des 2026) karena berkas itu ikut terbaca juri, padahal juri harus menilai tanpa tahu nilai lama. **Juri jangan membuka berkas ini.** Episodenya ada di branch `claude/eps-0NN-*`, belum di `main` kecuali 046 dan 052. Kartu: `motion/KARTU-SKOR.md`.
+Dipisah dari `AGENTS.md` (26 Des 2026) karena berkas itu ikut terbaca juri, padahal juri harus menilai tanpa tahu nilai lama. **Juri jangan membuka berkas ini.** Episodenya ada di branch `claude/eps-0NN-*`, belum di `main` kecuali 043, 046, 048, dan 052. Kartu: `motion/KARTU-SKOR.md`.
 
 | Ep | Nilai juri | Status |
 |---|---|---|
-| 043 | 9,5 (versi 1:15) | dipotong user sampai adegan 17 (51 dtk), berakhir menggantung; narator sudah serempak |
+| 043 | 9,5 (versi 1:15) | dipotong user sampai adegan 17 (51 dtk), berakhir menggantung; narator sudah serempak; sudah digabung ke `main` |
 | 044 | 9,3 | dicek sesi induk; menunggu user |
-| 045 | 9,2 | dinilai user "udh ok sih" |
+| 045 | 9,2 (versi 16 adegan) | dipotong user sampai adegan 15 (66,5 dtk), berakhir menggantung; narator masih mendahului 0,4 dtk |
 | 046 | 9,1 | **disetujui user**; lalu dipotong user sampai adegan 14 (68,6 dtk), berakhir menggantung; sudah digabung ke `main` |
 | 047 | 9,3 (sebelum putaran 5) | user mengeluhkan tangan menyilang, orang tenggelam di potongan tank, dan merangkak seperti berenang; sudah dibetulkan sesinya, menunggu user |
-| 048 | 9,2 (sudut 46%) | dipotong user sampai adegan 18 (56,9 dtk), berakhir menggantung; narator sudah serempak |
-| 049 | 9,3 | dicek sesi induk, ditutup; menunggu user |
+| 048 | 9,2 (sudut 46%) | dipotong user sampai adegan 18 (56,9 dtk), berakhir menggantung; narator sudah serempak; sudah digabung ke `main` |
+| 049 | 9,3 (versi 21 adegan) | dipotong user sampai adegan 20 (62,7 dtk), berakhir menggantung; narator sudah serempak; menunggu user |
 | 050 | 9,8 (versi 20 adegan) | dipotong user sampai adegan 14 (54,5 dtk), berakhir menggantung |
 | 051 | 10,2 | **disetujui user** |
 | 052 | 8,8 | user: "udh cukup sih", jangan direvisi lagi; sudah digabung ke `main` atas permintaan user |
