@@ -60,7 +60,7 @@
      "tangan": [
       0.1,
       0.2,
-      0.42
+      0.34
      ]
     }
    }
@@ -142,6 +142,24 @@
    0,
    2.55,
    "shock"
+  ],
+  "setirp": [
+   "tripo:sit",
+   2.0,
+   6.8,
+   "stern",
+   10,
+   {
+    "duduk": {
+     "maju": 0.5,
+     "tangan": [
+      0.1,
+      0.2,
+      0.34
+     ],
+     "kerja": "setir"
+    }
+   }
   ]
  },
  "orang": {
@@ -419,7 +437,7 @@
     "kumis": null
    },
    "klip": [
-    "setir"
+    "setirp"
    ]
   },
   "nv": {
