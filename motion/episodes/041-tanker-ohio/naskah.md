@@ -8,5 +8,5 @@ Dari dokumen naskah user; dua kalimat diubah sedikit supaya penonton jadi pelaku
 > So they strap warships to her sides, and they basically carry her in. The whole harbor is cheering. You pump out the fuel, and as the last of it leaves, she settles on the bottom.
 > She'd been sinking the whole time. She just got the job done first.
 
-**Suara:** sementara Kokoro `am_michael` (gratis, 65 dtk). VO asli (Vincent, ±960 karakter ElevenLabs) menunggu izin user.
+**Suara:** Kokoro `am_michael` (gratis, 65 dtk), dipakai seterusnya atas pilihan user. Jeda per paragraf: `--jeda .35,.45,.55,.75,1.0,.9,.6,.8`.
 **Sumber:** en.wikipedia.org/wiki/SS_Ohio_(1940), en.wikipedia.org/wiki/Operation_Pedestal. Tiba di Malta 15 Agustus 1942.

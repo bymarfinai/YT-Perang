@@ -25,7 +25,9 @@ motion/tools/simpan.sh 007-pulau-run-manhattan                    # simpan balik
 ```
 
 ## Status
-Status semua episode: `AGENTS.md` §6 (001–023 juga di `SERAH-TERIMA.md` §3). Contoh episode perang terbaru yang disetujui user: 039.
+Status semua episode: `AGENTS.md` §6 (001–023 juga di `SERAH-TERIMA.md` §3). Contoh episode perang yang disetujui user: 039 dan 041.
+
+**Sebelum pratinjau ditunjukkan ke user:** `motion/tools/gerbang.sh <EP> <folder pub>` dan daftar cek di `SERAH-TERIMA.md` §4d.
 
 **Asisten lain (mis. ChatGPT)** yang menyiapkan bahan episode: baca [`PANDUAN-PAPAN-CERITA.md`](PANDUAN-PAPAN-CERITA.md) (papan cerita, naskah, aset, SFX; perakitan & render tetap di sesi Claude).
 

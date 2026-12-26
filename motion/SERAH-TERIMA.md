@@ -1,5 +1,7 @@
 # Serah-terima: Opa Jenderal versi "Sejarah 3D Sinematik" (motion-format)
 
+**Mau membuat episode baru? Baca §4c (pelajaran 039) dan §4d (pelajaran 041 + daftar cek) lebih dulu.** Contoh yang disetujui user: 039 dan 041.
+
 Dokumen ini untuk sesi baru. Baca sampai habis sebelum mengubah apa pun.
 Ditulis 10 Des 2026, setelah batch 1 (001 & 002) selesai dan dinilai **kualitasnya jauh di bawah 007**.
 
@@ -142,7 +144,17 @@ Status episode 024 ke atas ada di `AGENTS.md` §6. Rincian revisi: `qa/eps039/RE
 
 ## 4d. Pelajaran 041 (25 Des 2026): wajib untuk semua episode sesudahnya
 
-Versi pertama 041–048 (sesi lain) ditolak user: pesawat menembus kapal, pesawat berhenti di udara, aset hilang, suara tidak nyambung, cara bercerita beda dengan 039. Sebabnya: potret diam tidak menangkap gerak, dan delapan episode dikebut tanpa dilihat user. 041 lalu dibuat ulang dari nol.
+Versi pertama 041–048 (sesi lain) ditolak user: pesawat menembus kapal, pesawat berhenti di udara, aset hilang, suara tidak nyambung, cara bercerita beda dengan 039. Sebabnya: potret diam tidak menangkap gerak, dan delapan episode dikebut tanpa dilihat user. 041 lalu dibuat ulang dari nol, direvisi (macet, laut dan langit kurang, kotak hitam), dan **disetujui user 26 Des 2026**.
+
+**Daftar cek sebelum pratinjau ditunjukkan ke user:**
+- [ ] `motion/tools/gerbang.sh <EP> <folder pub>` lulus: titik rusak 0, tidak ada shader baru saat main, tidak ada galat
+- [ ] setiap temuan gerak dari gerbang itu dibetulkan atau dijelaskan
+- [ ] lembar gerak (`cek-gerak.cjs <EP> --lembar`) semua adegan dilihat satu-satu
+- [ ] adegan yang ada laut, langit, api, atau asap dilihat ukuran penuh, bukan cuma lembar kecil
+- [ ] `cek-campur.py`: narator tidak kalah oleh efek suara
+- [ ] tidak ada benda yang menembus benda lain, terutama tangan, pesawat di geladak, dan tali
+- [ ] bilang jujur ke user apa yang belum dicek; kelancaran di perangkat user tidak bisa diukur dari mesin kita
+
 
 1. **Satu episode, lalu berhenti.** Tunjukkan pratinjau ke user dan tunggu jawabannya sebelum mulai episode berikutnya. User sedang tidur bukan izin untuk lanjut.
 2. **Cek gerak wajib**, sebelum pratinjau:
@@ -167,7 +179,9 @@ Versi pertama 041–048 (sesi lain) ditolak user: pesawat menembus kapal, pesawa
    - Kunci `customProgramCacheKey` harus dipakai bersama oleh bahan yang kodenya sama. Jangan pakai uuid per bahan: 041 sempat punya 84 program, sekarang 55 (039: 39). Cek `REN.info.programs.length`.
    - Noise dibaca dari tekstur (`derau()` di `langit.js`), jangan dihitung berlapis per titik.
    - `bangun-pub.py` menggambar semua adegan dulu ("Menyiapkan… %") dan menyesuaikan resolusi dengan layar (tombol Auto/HD). Render MP4 tidak terpengaruh. Pratinjau lama baru mendapatkannya kalau dibangun ulang.
-11. **Kapal dibelah:** potong kapalnya sedikit di belakang isi tangki. Kalau pas di bidang yang sama, muncul garis hitam tipis.
+11. **Suara narator:** 041 memakai Kokoro gratis (`motion/tools/vo-gratis.py`) dan user setuju tanpa Vincent. Untuk episode lain, tunjukkan dulu dengan suara gratis; ElevenLabs hanya dengan izin.
+12. **Menyuruh sesi lain:** beri tahu cara berceritanya, daftar cek di atas, dan 039 + 041 sebagai contoh. Sesi yang hanya diberi naskah dan daftar alat menghasilkan video yang ditolak user.
+13. **Kapal dibelah:** potong kapalnya sedikit di belakang isi tangki. Kalau pas di bidang yang sama, muncul garis hitam tipis.
 
 ## 5. Alur kerja baru: ASET DULU, baru animasi
 

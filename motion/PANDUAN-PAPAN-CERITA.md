@@ -120,6 +120,13 @@ contoh papan versi Claude: `motion/episodes/026-serangan-umum-1-maret/papan-clau
 - Tangan dari dekat: tulis apa yang dipegang dan posisi jempol serta jari.
 - Ledakan di `sfx.mjs` dibuat berlapis (`boom` + `flak` + `bigGun` + `rumble`), tembakan `gun` beruntun, yang terbesar di jeda kalimat VO. Penguatan akhirnya (`sfx-heboh.sh`) dikerjakan di sesi Claude.
 
+**Pelajaran 041 (disetujui user, 26 Des 2026)**
+- Tulis di papan arah gerak tiap benda dari masuk sampai keluar layar. Pesawat dan bom tidak boleh berhenti di udara.
+- Tulis apa yang tertinggal: bangkai, lubang, dan kerusakan di satu adegan masih ada di adegan berikutnya.
+- Satu kalimat VO = satu kata kerja yang kelihatan dilakukan, dan penonton ada di tempat kejadian.
+- Tiap bunyi menempel ke kejadian yang terlihat: tulis benda apa yang berbunyi dan di kata mana.
+- Adegan luar ruang: tulis keadaan langit (cerah, berawan, senja) dan laut (tenang, berombak).
+
 **Jumlah**
 - 10–15 adegan per episode, 3–6 detik per adegan. Momen penting (angka besar, ledakan, pengungkapan) diberi waktu lebih lama.
 

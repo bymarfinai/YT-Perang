@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Gerbang sebelum pratinjau motion ditunjukkan ke user: titik rusak (kotak hitam), gerak, dan halaman pratinjau.
+# Pakai (dari root repo, sesudah ep-rakit dan bangun-pub):  motion/tools/gerbang.sh <EP> <folder pub>
+# Lembar gerak tetap wajib DILIHAT sendiri: node motion/tools/cek-gerak.cjs <EP> --lembar
+set -uo pipefail
+EP="$1"; PUB="${2:-}"; export NODE_PATH="${NODE_PATH:-$(npm root -g)}"; cd "$(dirname "$0")/../.."; G=0
+echo "== 1. titik rusak (harus 0)"; node motion/tools/cek-titik.cjs "$EP" --langkah "${LANGKAH:-.8}" || G=1
+echo "== 2. gerak (tiap temuan dibetulkan atau dijelaskan)"; node motion/tools/cek-gerak.cjs "$EP" 2>&1 | grep -v GL_
+if [ -n "$PUB" ]; then echo "== 3. halaman pratinjau"; node motion/tools/cek-pub.cjs "$PUB" || G=1; else echo "== 3. halaman pratinjau: DILEWATI (folder pub tidak disebut)"; fi
+[ $G = 0 ] && echo "GERBANG: titik dan halaman lulus. Sisanya: baca temuan gerak, lihat lembar gerak, cek-campur.py untuk suara." || echo "GERBANG: ADA YANG GAGAL, jangan ditunjukkan dulu."; exit $G
