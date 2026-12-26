@@ -4,8 +4,9 @@ Pakai: python motion/tools/sfx-naik.py <EP> <sfx-heboh.wav> <keluar.mp3> [naik_d
   1. semua efek naik naik_dB; nada 350 Hz ke atas (tempat suara orang) tidak ikut naik selama kata diucapkan, dentum rendah tetap ikut
   2. kata yang masih kalah: efeknya minggir lagi (paling banyak 7 dB) hanya selama kata itu, sampai narator menang target_dB
   3. pembatas mengikuti narator: jumlah SFX + narator dijaga di bawah 0,9 sebelum jadi mp3, jadi tidak pecah; di sela kata efek boleh lebih tinggi
+Masih ada sampel di atas 1 (mp3 menambah sedikit)? Ulangi dengan PLAFON=.90 di depan perintah (bawaan .94).
 Sesudahnya ukur dengan cek-campur.py."""
-import json, subprocess, sys
+import json, os, subprocess, sys
 import numpy as np
 from scipy.ndimage import maximum_filter1d, minimum_filter1d
 from scipy.signal import butter, sosfiltfilt
@@ -25,7 +26,7 @@ for w in W:
     if kurang > 0: d[a:b] = np.maximum(d[a:b], min(7, kurang))
 G = 10 ** (NAIK / 20); mid = 10 ** (-(NAIK * halus(e, .10) + halus(d, .08)) / 20)
 lo = sosfiltfilt(butter(2, 350, fs=SR, output='sos'), x, axis=1); y = (lo + (x - lo) * mid) * G
-batas = np.maximum(.25, .94 - maximum_filter1d(np.abs(v), int(.03 * SR))); g = np.minimum(1, batas / np.maximum(maximum_filter1d(np.abs(y).max(0), int(.004 * SR)), 1e-6))
+batas = np.maximum(.25, float(os.environ.get("PLAFON", .94)) - maximum_filter1d(np.abs(v), int(.03 * SR))); g = np.minimum(1, batas / np.maximum(maximum_filter1d(np.abs(y).max(0), int(.004 * SR)), 1e-6))
 g = halus(minimum_filter1d(g, int(.015 * SR)), .015); y *= g
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-b:a', '160k', OUT], input=y.T.astype('<f4').tobytes(), check=True)
 sela = halus(e, .1) < .05; k = lambda a: 20 * np.log10(np.sqrt(np.mean(a[:, sela] ** 2)) + 1e-9)

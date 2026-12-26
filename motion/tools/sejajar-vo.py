@@ -16,6 +16,8 @@ asing = sorted({w for w in norm if d.lookup_word(w) is None})
 if asing: sys.exit('kata tidak dikenal, beri cara bacanya: ' + ', '.join(asing))
 d.set_align_text(' '.join(norm)); d.start_utt(); d.process_raw(raw, full_utt=True); d.end_utt()
 seg = [(re.sub(r'\(\d+\)', '', s.word), s.start_frame / 100, (s.end_frame + 1) / 100) for s in d.seg() if s.word[0] not in '<[']
+if [s[0] for s in seg] == norm[:-1]:   # kata penutup yang pendek ("it", "him") kadang menempel ke kata sebelumnya: bagi dua
+    w, x, y = seg[-1]; m = x + (y - x) * .55; seg[-1] = (w, x, m); seg.append((norm[-1], m, y + .12))
 if [s[0] for s in seg] != norm: sys.exit(f'tidak cocok: {len(seg)} kata terdengar, {len(norm)} kata di naskah')
 (EP / 'words.json').write_text(json.dumps([[a, round(s[1], 3), round(s[2], 3)] for a, s in zip(asli, seg)], ensure_ascii=False))
 b = Decoder(samprate=16000, loglevel='FATAL'); b.start_utt(); b.process_raw(raw, full_utt=True); b.end_utt()
