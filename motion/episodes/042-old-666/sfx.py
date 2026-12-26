@@ -72,9 +72,9 @@ C(hening, angin(pantai - hening + .2, 220, .5), .62); [C(t, denting(221 + i, (12
 # 17 foto-fotonya dipakai; pendaratan
 C(hasil + .1, kertas(230, .3), .3); C(kt('pictures', 1) - .05, gedebuk(231, 110, .05), .34, -.2); C(kt('pictures', 1) + .35, kertas(232, .25), .24, .3)
 z = kursi - pantai; C(pantai, laut(z - .05, 240, 1.6), .80); C(pantai, mesin(z, 241), .8, .3); C(pantai + .12, denting(242, (180, 420, 760, 1300), .16), .5, .3, .15, 'pintu perahu jatuh'); C(pantai + .14, gedebuk(243, 56, .18), .6, .3); C(pantai + .2, langkah(11, .24, 244), .34, .1, .08); C(pantai + .2, gemericik(z - .35, 245, 46), .55, .1)
-[C(pantai + t, ledak(246 + i, .8, .85), .36, p, .4, 'tembakan jauh') for i, (t, p) in enumerate(((.55, -.6), (1.45, .5), (2.3, -.3)))]
+[C(pantai + t, ledak(246 + i, .8, .85), .36, p, .4, 'tembakan jauh') for i, (t, p) in enumerate(((.55, -.6), (1.45, .5), (2.05, -.3)))]
 # 18 kursi kosong: angin lewat kaca yang pecah, rantai peluru berayun; berakhir dengan satu jepret pelan sesudah pertanyaannya
-C(kursi + .1, angin(TOTAL - kursi - .1, 260, 1.0) * np.linspace(.5, 1, N(TOTAL - kursi - .1)), 1.0); C(kursi, saring(radial(TOTAL - kursi, 261, 50), None, 240), .55); [C(kursi + t, denting(262 + i, (1900 + 130 * i, 3700), .03), .09, p, .25) for i, (t, p) in enumerate(((.5, .2), (1.3, -.2), (2.5, .3), (3.6, 0)))]
+C(kursi + .35, angin(TOTAL - kursi - .35, 260, 1.0) * np.linspace(.3, 1, N(TOTAL - kursi - .35)), 1.0); C(kursi, saring(radial(TOTAL - kursi, 261, 50), None, 240) * np.clip(np.linspace(0, (TOTAL - kursi) / 1.2, N(TOTAL - kursi)), 0, 1), .45); [C(kursi + t, denting(262 + i, (1900 + 130 * i, 3700), .03), .09, p, .25) for i, (t, p) in enumerate(((.5, .2), (1.3, -.2), (2.5, .3), (3.6, 0)))]
 C(kt('straight', 2) + 1.15, jepret(270), .75, 0, .35, 'jepret penutup'); C(kt('straight', 2) + 1.17, gedebuk(271, 46, .35), .7, 0, .25)
 C.minggir(R + '/output/mf/042-old-666/kata.js', 8)   # narator tetap jelas di tengah tembakan
 C.simpan(sys.argv[1])

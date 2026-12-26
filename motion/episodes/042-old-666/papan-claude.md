@@ -10,7 +10,7 @@ Angka yang habis: hitung mundur 22 menit + pita 10 foto. Nolnya = foto terakhir,
 | 5 lurus | pesawat terbang lurus di atas pantai, bingkai foto berjajar | dari atas | — | angin, rana |
 | 6 sunyi | pesawat kecil di atas pulau | jauh | BOUGAINVILLE · SOUTH PACIFIC · JUNE 1943 | mesin jauh |
 | 7 peta | bidak kapal, foto jatuh ke peta | meja | — | kertas, bidak |
-| 8 naik | pemburu mendaki dari bawah | dari atas | 25,000 feet | mesin pemburu mendekat |
+| 8 naik | pemburu mendaki dari bawah | dari atas | — | mesin pemburu mendekat |
 | 9 lomba | dua penembak samping bersiap | dalam badan | — | detik makin rapat, kokang |
 | 10 serang | pemburu datang dari depan, kaca hidung pecah | dalam hidung | — | senapan, kaca, pelat kena |
 | 11 lempar | pembidik terlempar | dalam hidung | — | ledakan, jatuh |
