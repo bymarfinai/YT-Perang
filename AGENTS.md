@@ -144,7 +144,8 @@ Asisten di luar Claude Code (mis. ChatGPT) **tidak** memakai skill motion-format
 | 027 Schwerer Gustav | ada, VO menyusul | **draf versi Claude** (22 Des): 16 adegan, TOKOH_V2, SFX, pratinjau HTML privat. Papan: `papan-claude.md` | selesai + aset baru `pesawat-pengebom-40an` (`tools/forma/kit-pengebom.mjs`) |
 | 039 Lost Battalion | tidak dibuat (hanya naskah dan VO Inggris) | **VO asli terpasang** (25 Des, Vincent, 1 take): 19 adegan, episode pertama dengan tentara stok Tripo, SFX, pratinjau HTML privat. **Tampilan tentaranya disetujui user**; **hasil akhirnya dinilai user "udh bagus"** (25 Des, sesudah revisi tangan, bagian hitam, dan SFX); MP4 belum dirender. Jadikan contoh untuk episode perang berikutnya. Papan: `papan-claude.md` | 7 aset baru (`tools/forma/kit-argonne.mjs`, `pahat-tangan.py`), sudah dipakai di episode yang disetujui, belum disetujui sebagai stok. Catatan: `qa/eps039/` |
 | 041 Tanker Ohio | tidak dibuat (hanya naskah dan VO Inggris) | **dibuat ulang dari nol** (25 Des): 17 adegan, tentara dan orang stok Tripo, SFX baru, pratinjau HTML privat. 26 Des: laut, langit, dan pemutarnya diperbarui atas keluhan user (macet, laut dan langit kurang, kotak hitam di adegan bom), **disetujui user (26 Des)**. Suara tetap narator gratis Kokoro, atas pilihan user (tanpa Vincent). MP4 belum dirender. Bersama 039, jadikan contoh untuk episode perang berikutnya. Papan: `papan-claude.md` | 11 aset baru (`tools/forma/kit-malta.mjs`), belum disetujui sebagai stok. Catatan: `qa/eps041/` |
-| 042–048 | — | **ditahan.** Versi di branch `claude/perang-041-048` ditolak user (25 Des); jangan dilanjutkan atau dijadikan contoh. 041 sudah disetujui, jadi boleh dikerjakan lagi **satu per satu, dari nol**, kalau user meminta. Baca `motion/SERAH-TERIMA.md` §4d dulu | — |
+| 040 Hürtgen | — | **tidak diproduksi**, keputusan user (26 Des): naskahnya jelek. Jangan dikerjakan | — |
+| 042–048 | naskah baru saja (`narasi.txt`), belum ada suara | naskah: `docs/NASKAH-PERANG-042-048.md` (26 Des, ending dibereskan). Adegannya **ditahan**: versi di branch `claude/perang-041-048` ditolak user (25 Des); jangan dilanjutkan atau dijadikan contoh. 041 sudah disetujui, jadi boleh dikerjakan lagi **satu per satu, dari nol**, kalau user meminta. Baca `motion/SERAH-TERIMA.md` §4d dulu | — |
 | 026 Serangan Umum 1 Maret | ada, VO menyusul | **pilot**, versi Claude: TOKOH_V2, aset dan adegan sudah diperbaiki. Papan GPT: `papan.md`; papan Claude: `papan-claude.md`. Timing kata GPT disimpan di `kata-gpt.js` | selesai |
 
 Pelajaran dari perbandingan GPT vs Claude di 026: `motion/PANDUAN-PAPAN-CERITA.md`, bagian "Pelajaran dari banding 026".
@@ -168,6 +169,7 @@ Pelajaran dari perbandingan GPT vs Claude di 026: `motion/PANDUAN-PAPAN-CERITA.m
 | Dokumen | Isi |
 |---|---|
 | `motion/README.md`, `motion/SERAH-TERIMA.md` | alur motion, aturan, pelajaran batch |
+| `docs/NASKAH-PERANG-042-048.md`, `qa/FAKTA-042-048.md` | naskah perang yang belum dibuat dan cek faktanya |
 | `motion/PANDUAN-PAPAN-CERITA.md` | papan cerita, naskah, aset, SFX (untuk semua asisten) |
 | `tools/forma/PANDUAN-ASET.md` | standar mutu aset 3D (wajib) |
 | `tools/cozyclay/README.md` | gerak CozyClay, TOKOH_V2, arsip mocap |
@@ -181,6 +183,7 @@ Pelajaran dari perbandingan GPT vs Claude di 026: `motion/PANDUAN-PAPAN-CERITA.m
   - `claude/optimistic-goodall-dkc4dl`, yang sudah memuat semua branch `chatgpt/eps0NN-*-assets` 024–038 dan `chatgpt/eps026-motion`.
   - `claude/gerak-mocap` (TOKOH_V2/V3, mocap). Lanjutannya (karakter dan gerak Tripo, peta skill) digabung 23 Des 2026; karakter stok, barang di tangan, dan folder `bola/` digabung 24 Des 2026. Stok 3.606 alutsista dan interiornya, aset perang, pasukan perang, dan medan tempur digabung 25 Des 2026.
   - `claude/optimistic-goodall-dkc4dl` digabung lagi 25 Des 2026: tekstur kelas A (barang genggam, aset perang, 2.156 alutsista), episode 039, narator, dan alat SFX.
+  - `claude/optimistic-goodall-dkc4dl` digabung lagi 26 Des 2026: episode 041 (disetujui user), kit laut dan langit, gerbang sebelum pratinjau, narator gratis, aturan ending, dan naskah baru 042–048.
   - `chatgpt/eps026-pilot-paritas`.
 - Branch yang masih aktif dikerjakan sesudah tanggal itu: gabungkan `main` ke branch tersebut sebelum lanjut, supaya tidak tertinggal.
 - Pembagian kerja (24 Des 2026, permintaan user): karakter dan gerak **bola** dikerjakan di sesi sendiri, branch `claude/bola-karakter`, hanya di folder `bola/`. Branch `claude/gerak-mocap` khusus Opa Jenderal dan tentara.

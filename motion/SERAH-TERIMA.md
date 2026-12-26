@@ -189,7 +189,7 @@ Versi pertama 041–048 (sesi lain) ditolak user: pesawat menembus kapal, pesawa
    - **Kalau naskahnya gantung:** jangan diam-diam ditambah dan jangan dibiarkan. Bilang ke user apa yang belum terjawab, usulkan **satu** kalimat penutup yang ada sumbernya, tunggu setuju, baru bikin VO dan adegan. Akhir "bersambung" hanya kalau user minta.
    - **Gambar terakhir** memperlihatkan arti kalimat terakhir. Kamera melambat sampai tenang, gerak orang dan benda selesai, tidak ada benda atau kejadian baru yang baru mulai.
    - **Waktu:** 3–5 dtk sesudah kata terakhir (039: 3,1; 041: 3,3), dicek otomatis oleh `cek-pub.cjs`. Musik dan efek memudar, tidak putus di tengah bunyi; dengarkan 5 detik terakhir.
-   - **Contoh gantung:** naskah 045 St Nazaire. Pembukanya bilang Inggris mau dok itu hancur, penutupnya hanya bilang bomnya telat. Nasib doknya tidak pernah disebut. Betulkan dulu sebelum dikerjakan.
+   - **Contoh gantung:** naskah lama 045 St Nazaire. Pembukanya bilang Inggris mau dok itu hancur, penutupnya hanya bilang bomnya telat. Nasib doknya tidak pernah disebut. Sudah dibetulkan 26 Des dengan satu kalimat ("And that dock was out of action for the rest of the war."); lihat `docs/NASKAH-PERANG-042-048.md`.
 
 ## 5. Alur kerja baru: ASET DULU, baru animasi
 
