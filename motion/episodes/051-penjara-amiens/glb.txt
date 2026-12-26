@@ -7,8 +7,6 @@ kokpit-pemburu-kayu-43
 pemburu-pengebom-kayu-43
 pemburu-mesin-bundar-42 @1024
 ladang-salju-tepi-hutan @1024
-truk-jerman-40 @1024
-kendaraan-sepeda-onthel @512
 cemara-salju-papan
 pohon-gundul-salju-papan
 senapan-tripo @1024
