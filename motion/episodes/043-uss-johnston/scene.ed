@@ -1,7 +1,7 @@
 502,509c
   dur: TOTAL,
   sub: {gaya: 'polos', maks: 4, font: `800 60px '${FONT.sub}'`, warna: PAL.teks, aksen: PAL.aksen, kunci: ['biggest', 'nineteen', 'miles', 'reach', 'six.', 'away.', 'turned', 'around,', 'straight', 'Philippines.', 'lured', 'small', 'landing.', 'Fifteen', 'Twelve.', 'Nine.', 'close', 'ten', 'torpedoes,', 'front', 'none', 'battleships', "power's", 'out,', 'fingers', 'back', 'works.', 'main', 'off.', 'sinks', 'hundred', 'eighty', 'one'], y: () => ({x: W / 2, y: subY})},
-  audio: {vo: [{src: 'assets/audio/vo.mp3', at: 0, teks: ''}], sfx: [{src: 'assets/audio/sfx-043.mp3', at: 0, vol: 1}], music: null},
+  audio: {vo: [{src: 'assets/audio/vo.mp3', at: .4, teks: ''}], sfx: [{src: 'assets/audio/sfx-043.mp3', at: 0, vol: 1}], music: null},
   muat: () => Promise.all([document.fonts.load(`400 100px '${FONT.judul}'`), document.fonts.load(`800 60px '${FONT.sub}'`), formaSiap()]).then(petaSiap),
   build(tl) { grainOn(.06); pasangJudul(tl); },
   frame(t) { T_NOW = t; gambar(t); hud(t); }

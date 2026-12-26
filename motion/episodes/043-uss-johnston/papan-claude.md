@@ -101,3 +101,4 @@ Sekarang 22 adegan: `peta` dipotong jadi 2,5 detik, sisanya jadi adegan baru `in
 - Permintaan user: "sampai 17 aja biar gantung tuh cerita". Naskah berhenti di "and he calls the whole thing off." (135 kata, 50,9 detik, 17 adegan). Rakit, tenggelamnya Johnston, dan kalimat penutup dibuang. Ini pengecualian dari aturan ending untuk episode ini saja.
 - Bidikan baru di ujung adegan 17: Johnston terbakar sendirian tapi masih mengapung, armada musuh mengecil di cakrawala, 3,5 detik.
 - Narator dipotong dari rekaman versi 7, tidak dibuat ulang. Versi 7 (60 detik) ada di commit 96575e9e.
+- Narator digeser ke 0,4 detik (`at: .4`): sebelumnya mendahului gambar, subtitle, dan SFX. `cek-vo.py` lulus.
