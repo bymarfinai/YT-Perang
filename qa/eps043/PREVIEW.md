@@ -17,5 +17,7 @@ Pratinjau: artefak privat di akun user. **Versi 6** (sudut kamera berani dan tan
 
 **Versi 7 (60 detik, atas permintaan user), menggantikan versi 6 di pratinjau:** 59,9 detik, 19 adegan; `cek-titik` 0 dari 75; `cek-pub` lulus; `cek-tembus` 7 ringan, NEMBUS 0; `cek-gerak` hanya yang disengaja; narator median 14,2 dB di atas efek, 13 dari 165 kata di bawah 0 dB. Tidak dinilai ulang juri.
 
+**Versi 8 (berhenti di adegan 17, sengaja menggantung, permintaan user), yang sekarang di pratinjau:** 50,9 detik, 17 adegan; `cek-titik` 0 dari 64; `cek-pub` lulus; `cek-tembus` 7 ringan, NEMBUS 0; narator median 11,8 dB di atas efek, 13 dari 135 kata di bawah 0 dB. Tidak dinilai ulang juri.
+
 Belum dicek: kelancaran di perangkat user. Suara narator gratis belum didengar user.
 Bikin ulang suara: `PLAFON=.90 motion/tools/suara.sh 043-uss-johnston`.

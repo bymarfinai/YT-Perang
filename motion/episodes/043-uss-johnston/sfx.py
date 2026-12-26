@@ -66,10 +66,8 @@ d = akhir('hantu') - A['hantu']; C(A['hantu'], laut(d + .1, 420, .9), .34); C(A[
 C(kt('works') - .03, gedebuk(424, 58, .2), .5); [C(A['hantu'] + a, saring(plume(425 + i, 1.1), None, 1400), .40, [-.4, .4, -.3, .3][i], .3, 'salvo dan tiang air') for i, a in enumerate([1.0, 2.0, 3.1])]
 C(kt('found') - .3, erang(2.2, 429, 40, 1.5), .42, 0, .3, 'kapal bayangan membesar'); [C(kt('main') - .15 + .22 * i, gedebuk(430 + i, 60 - 7 * i, .16), .44 + .06 * i, -.3 + .3 * i, .15) for i in range(3)]
 # 19 seluruh armada berputar pulang
-d = akhir('mundur') - A['mundur']; C(A['mundur'], belah(d, 431), .55); C(A['mundur'], mesin(d, 432, lambda u: .75 + 0 * u), .7); C(A['mundur'], erang(d, 433, 38, 1.5), .34, .2, .25); C(A['mundur'], laut(d, 434, 1.6), .4); C(kt('off') - .03, gedebuk(435, 46, .3), .7, 0, .2)
-# 20 rakit: tenang; kapal mengerang lalu hilang
-d = akhir('rakit') - A['rakit']; C(A['rakit'], laut(d + .1, 441, .9), .42); C(A['rakit'], gemericik(d, 442, 9), .15, -.2); C(kt('sinks') - .5, saring(erang(2.4, 443, 36, 1.8), None, 700), .42, .2, .4, 'kapal tenggelam'); C(kt('sinks') + .5, saring(plume(444, 1.2), None, 900), .34, .2, .4); C(A['rakit'] + .3, angin(d - .3, 445, .5), .16)
-# 21 raksasa itu yang pergi
-d = TOTAL - A['tutup']; C(A['tutup'], laut(d, 451, 1.2), .50); C(A['tutup'], saring(mesin(d, 452, lambda u: .7 + 0 * u), None, 420) * np.linspace(1, .25, N(d)), .8); C(A['tutup'], angin(d, 453, .7), .22); C(kt('biggest', 1) - .05, gedebuk(454, 38, .5), .75, 0, .25); C(kt('turned', 1) - .04, gedebuk(455, 46, .3), .6, 0, .2); C(kt('away', 1) + .75, saring(erang(2.2, 456, 40, 1.4), None, 500), .26, 0, .5); C(A['tutup'] + .4, erang(3.0, 457, 36, 1.5), .45, .2, .4, 'lambung raksasa memutar'); C(A['tutup'] + .2, belah(4.2, 458), .30, .1)
+d = akhir('mundur') - A['mundur']; C(A['mundur'], belah(d, 431), .55); C(A['mundur'], mesin(d, 432, lambda u: .75 + 0 * u), .7); C(A['mundur'], erang(d, 433, 38, 1.5), .34, .2, .25); C(A['mundur'], laut(d, 434, 1.6), .4); C(kt('off', 1) - .03, gedebuk(435, 46, .3), .7, 0, .2)
+# penutup: Johnston sendirian, api dan laut; musik mesin raksasa menjauh
+z = kt('off', 1) + .55; d = TOTAL - z; C(z, laut(d, 451, 1.1), .50); C(z, api(d, 452, 1.4), .42); C(z, saring(mesin(d, 453, lambda u: .7 + 0 * u), None, 300) * np.linspace(1, .2, N(d)), .45); C(z, angin(d, 454, .6), .22); C(z + .1, gedebuk(455, 40, .5), .8, 0, .3); C(z + .6, saring(erang(2.2, 456, 40, 1.6), None, 700), .42, .1, .4, 'lambung mengerang'); C(z + 1.2, jantung(457), .5)
 C.minggir(R + '/output/mf/043-uss-johnston/kata.js', 14)
 C.simpan(sys.argv[1])

@@ -95,3 +95,9 @@ Sekarang 22 adegan: `peta` dipotong jadi 2,5 detik, sisanya jadi adegan baru `in
 - Adegan `kabur` (3), `peta` (7), dan `luka` (17) hilang, jadi 19 adegan. Nomor di `rencana.md` masih nomor versi 6; versi 75 detik ada di commit 0d0a280b.
 - Narator dibuat ulang dengan Kokoro yang sama: `vo-gratis.py 043-uss-johnston --laju 1.16 --jeda .28 (delapan kali) --lambat 'all ten torpedoes,=2.2'`, lalu `sejajar-vo.py`.
 - Nilai 9,5 milik versi 6; versi 7 tidak dinilai ulang.
+
+## Versi 8 (26 Des 2026): berhenti di adegan 17, sengaja menggantung
+
+- Permintaan user: "sampai 17 aja biar gantung tuh cerita". Naskah berhenti di "and he calls the whole thing off." (135 kata, 50,9 detik, 17 adegan). Rakit, tenggelamnya Johnston, dan kalimat penutup dibuang. Ini pengecualian dari aturan ending untuk episode ini saja.
+- Bidikan baru di ujung adegan 17: Johnston terbakar sendirian tapi masih mengapung, armada musuh mengecil di cakrawala, 3,5 detik.
+- Narator dipotong dari rekaman versi 7, tidak dibuat ulang. Versi 7 (60 detik) ada di commit 96575e9e.
