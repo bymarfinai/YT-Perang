@@ -78,3 +78,6 @@ Episode 047–059: tugas dan catatan khususnya ada di `motion/TUGAS-047-059.md`.
 
 ## 6. Merevisi episode di container baru
 `motion/tools/siapkan.sh <EP>`, lalu `python3 motion/tools/ep-urai.py <EP>` mengembalikan `ep.src`. Ubah, `intip.sh`, gerbang, `simpan.sh`. Hanya bagian yang diminta user yang berubah.
+
+## Kena limit pemakaian
+Commit + push tiap satu tahap selesai, supaya sesi yang berhenti di tengah tidak kehilangan kerja. Kalau disuruh lanjut: cek `git status`, simpan dulu, lalu teruskan dari titik terakhir. Sesi induk menjalankan **paling banyak 5 sesi episode bersamaan** (26 Des: 11 sesi sekaligus kena limit 5 jam semua).
