@@ -2,10 +2,10 @@
 # Detiknya sama dengan konstanta di scene (TL4, TH, SL, tPan, tLol, tMes, tMen).  Pakai (root repo): <venv>/python motion/episodes/046-venturer-u864/sfx.py <keluar.wav>
 import sys, os; R = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../..')); sys.path.insert(0, R + '/motion/kit')
 from suara import *
-kt = kata(R + '/output/mf/046-venturer-u864/kata.js'); TOTAL = 78.0; C = Campur(TOTAL)
-dalam, buru, nor, uboat, dengar, jam, peta, titik, putus, luncur, hindar, kena_, hilang, pulang, akhir = kt('you') - .15, kt('its') - .15, kt('its', 1) - .15, kt('the') - .1, kt('the', 1) - .1, kt('one', 1) - .12, kt('but', 1) - .1, kt('hes', 2) - .12, kt('he', 2) - .15, kt('all') + .1, kt('now') - .12, 60.35, kt('all', 1) + .55, kt('launders', 1) - .15, kt('and', 8) - .2
-tPan, tLol, tMes, tLaut, tTab, tKru, tMen, SLa, TH = kt('batteries') - .12, kt('and', 2) - .08, kt('but') - .1, kt('its', 4) - .1, kt('fires') - .1, kt('on', 1) + .1, kt('make') - .1, 58.1, (54.85, 56.25, 57.36)
-tSon = kt('use') + .10; tBuru, B2, tPg, tLns, tDen, tUa, tUb, tDlm = kt('hunting') - .10, kt('and', 1) - .10, kt('gets') - .20, kt('off') - .30, kt('into') + .06, kt('now') - .12 + .55, kt('dodge') - .02, kt('submarine', 3) - .08
+kt = kata(R + '/output/mf/046-venturer-u864/kata.js'); TOTAL = 68.6; C = Campur(TOTAL)
+dalam, buru, nor, uboat, dengar, jam, peta, titik, putus, luncur, hindar, kena_, hilang = kt('you') - .15, kt('its') - .15, kt('its', 1) - .15, kt('the') - .1, kt('the', 1) - .1, kt('one', 1) - .12, kt('but', 1) - .1, kt('hes', 2) - .12, kt('he', 2) - .15, kt('all') + .1, kt('now') - .12, 60.35, kt('all', 1) + .55
+tPan, tLol, tMes, tLaut, tTab, tKru, SLa, TH = kt('batteries') - .12, kt('and', 2) - .08, kt('but') - .1, kt('its', 4) - .1, kt('fires') - .1, kt('on', 1) + .1, 58.1, (54.85, 56.25, 57.36)
+tSon = kt('use') + .10; tBuru, B2, tPg, tLns, tDen, tUa, tUb = kt('hunting') - .10, kt('and', 1) - .10, kt('gets') - .20, kt('off') - .30, kt('into') + .06, kt('now') - .12 + .55, kt('dodge') - .02
 def rms(x, r): return x * r / (np.sqrt(np.mean(x ** 2)) + 1e-9)
 def dalamair(d, b): return rms(saring(der(d, b), None, 190) * lambat(d, b + 1, .7, .6, 1) + .10 * saring(der(d, b + 2), 260, 900, 1) * lambat(d, b + 3, 1.3, .3, 1), .045)                                  # gemuruh laut dari dalam
 def motor(d, b, f=62.): t = T(d); return rms(sum(nada(f * k * (1 + .003 * np.sin(TAU * .4 * t + k))) / k ** 1.1 for k in (1, 2, 3, 5)) * lambat(d, b, 2, .85, 1) + .25 * saring(der(d, b + 1), 90, 500, 1), .040)      # motor listrik merayap
@@ -72,15 +72,9 @@ d = 60.35 - SLa; C.redam(SLa - .05, .12, .4); C(SLa, tutup(rms(coklat(d, 140, 90
 C(60.35, plume(150, 1.6), 1.5, 0, .35, 'DENTUMAN BAWAH AIR'); C(60.35, saring(ledak(151, 1.9), None, 900), 1.35, 0, .30); C(60.35, gedebuk(152, 36, .5), 1.1); C(60.47, plume(153, 1.), .6, .3, .4)
 z = tDen - 60.35; C(60.55, gemericik(z, 154, 90), .34, 0, .2, 'gelembung'); C(60.4, dalamair(z, 157), .9)
 ruang(tDen, hilang, .7, 13); C(tDen + .16, saring(plume(158, 1.5), None, 420), .85, 0, .35, 'dentuman sampai ke ruang kendali'); C(tDen + .18, gedebuk(159, 44, .4), .9); C(tDen + .26, saring(gemericik(1.3, 151, 60), 1800, 6000, 1), .22, .2, .1, 'debu dan kaca lampu bergetar'); C(62.3, erang(1.3, 156, 38, 1.4), .15, .3, .4)
-# 14 air kosong, lalu ruang yang diam
-z = pulang - hilang; C(hilang, dalamair(z + .1, 160), .9); C(hilang, gemericik(z + .1, 161, 26), .75, 0, .3)
-C(hilang + .3, erang(1.4, 162, 42, 1.3), .32, -.3, .4, 'bangkai tenggelam'); C(tKru, gemericik(pulang - tKru, 163, 14), .45, .2, .4)
-# 15 pulang: haluan memecah permukaan, camar
-z = akhir - pulang; C(pulang, laut(z + .2, 170, 1.6), .5); C(pulang + .05, belah(1.9, 171), .6, .2, .15, 'haluan memecah air'); C(pulang + .12, gedebuk(172, 48, .28), .8, 0, .2); C(pulang + .5, gemericik(1.2, 173, 70), 1.0, .3)
-C(tMen, belah(akhir - tMen, 174), .9, -.2); C(tMen, angin(akhir - tMen + .1, 175, .3), .6); C(tMen + .12, belah(.9, 179), .8, .1, .05, 'air menyiram menara'); C(tMen + .3, gemericik(1.0, 25, 60), .5, .2); C(tMen + .25, camar(176), .22, .5, .3, 'camar'); C(tMen + .85, camar(177), .16, .3, .3); C(tMen, saring(mesin(akhir - tMen, 178, lambda u: .8 + 0 * u), None, 500), .5)
-# 16 garis pensil sampai ke titik, lalu berhenti
-ruang(akhir, tDlm, .45, 16); a, b = akhir + .12, tDlm - .28; C(a, saring(kertas(180, b - a), 1700, 6500, 1) * np.linspace(1, .55, N(b - a)), .55, .1, .06, 'garis pensil'); C(b, gedebuk(181, 130, .03), .45, 0, .1, 'berhenti di titik')
-z = TOTAL - .2 - tDlm; C(tDlm, dalamair(z, 195) * np.linspace(1, .5, N(z)), 1.1, 0, 0, 'laut dalam'); C(tDlm, baling(z, 196, lambda u: 3.0 - .1 * u) * np.linspace(1, .15, N(z)), .55, .3, .15, 'Venturer menjauh'); C(tDlm + .3, gemericik(z - .5, 197, 34) * np.linspace(1, .3, N(z - .5)), .5, -.3, .2, 'udara terakhir naik'); C(tDlm + 1.4, erang(2.6, 198, 34, 1.4), .24, -.2, .5, 'lambung yang tenggelam'); C(74.4, erang(2.4, 199, 28, 1.4), .22, .1, .6); C(tDlm + .05, denting(183, (147, 220, 294), 1.6), .22, 0, .6)
-[C.redam(t, d, .55) for t, d in ((45.75, .45), (50.38, .6), (53.55, .7), (56.6, .3), (61.5, .9), (72.4, .4))]   # narator tetap jelas di bagian yang paling ramai
+# 14 air kosong: penutup. bangkai turun, suaranya menjauh sampai tinggal laut dalam
+z = TOTAL - .1 - hilang; C(hilang, dalamair(z, 160) * np.linspace(1, .7, N(z)), 1.0, 0, 0, 'laut dalam'); C(hilang, gemericik(z - .3, 161, 26) * np.linspace(1, .25, N(z - .3)), .75, 0, .3, 'udara terakhir naik')
+C(hilang + .3, erang(1.4, 162, 42, 1.3), .32, -.3, .4, 'bangkai tenggelam'); C(65.5, erang(2.6, 198, 32, 1.4), .34, -.2, .55, 'lambung yang tenggelam makin jauh')
+[C.redam(t, d, .55) for t, d in ((45.75, .45), (50.38, .6), (53.55, .7), (56.6, .3), (61.5, .9))]   # narator tetap jelas di bagian yang paling ramai
 C.minggir(R + '/output/mf/046-venturer-u864/kata.js', 11, bebas=[(60.2, 61.0)])
 C.simpan(sys.argv[1])

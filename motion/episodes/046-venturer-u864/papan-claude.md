@@ -130,3 +130,5 @@ Sesudah putaran 2, adegan 8, 9, dan 16 diubah sekali lagi tanpa dinilai ulang: k
 Yang masih lemah menurut juri: 16 (rekor sama-sama menyelam tidak terbaca tanpa suara), 12 (tiga torpedo yang meleset mirip satu sama lain), 6 (alasan sonar dimatikan tidak terbaca).
 
 Perbaikan tangan (26 Des, sesudah kartu skor, tanpa juri lagi): telapak menempel di luar bantalan headphone (adegan 1 dan 13); gagang T tuas tembak ditipiskan dengan bola di kedua ujung (10); juru kemudi mundur supaya mukanya tidak menembus roda, rodanya warna kayu (7); mulut bicara tidak lagi dipakai di muka takut (7 dan 12).
+
+Versi 14 adegan (26 Des, permintaan user: "sampai 14 aja biar ngegantung gitu aja"): adegan 15 (pulang) dan 16 (rekor) dibuang, narasi berhenti di "All seventy three men on board are lost.". Adegan 14 dipanjangkan sampai 68,6 dtk: topi pelaut turun, bangkai menjauh, gelap. Suara dan waktu kata di `episodes/046-venturer-u864/` ikut dipotong; versi 16 adegan ada di commit eba031f0. Narator sekarang mulai di 0,4 dtk seperti waktu katanya (`vo at: .4`); sebelumnya `at: 0`, jadi suara 0,4 dtk mendahului subtitle, gerak, dan SFX.
