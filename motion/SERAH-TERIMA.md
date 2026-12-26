@@ -225,6 +225,15 @@ Versi pertama 041–048 (sesi lain) ditolak user: pesawat menembus kapal, pesawa
    - Kendaraan dan orang yang melewati alur dalam memakai `AL.pijak()`, supaya tidak melayang.
    - **Tidak lebay:** tidak semua tanah becek dan tidak semua adegan perlu sungai. Gurun, kota, atau geladak tidak memakai kit ini.
    - **Status kit alam dan efek: disetujui user (26 Des: "asli keren banget").** Pakai untuk adegan luar ruang dan ledakan di episode berikutnya, jangan membuat tanah, pohon, atau ledakan sendiri lagi. Tampilannya jangan diubah tanpa izin user. Pratinjau tiap episode tetap harus disetujui user. Episode yang sudah disetujui (039, 041) tidak diubah tanpa diminta.
+19. **Tiap cerita perang punya angka yang habis** (permintaan user, naskah urgensi dipilih 26 Des), dan slow motion jatuh di angka nolnya.
+   - **Jamnya:** waktu, jarak, peluru, atau baterai. Disebut di 10 detik pertama, diingatkan 2–3 kali makin kecil (narasi, tulisan kecil di layar, detak yang makin rapat). Kejadian terbesar tepat di nol: detak berhenti, hening, baru meledak. Angkanya tidak dikarang.
+   - **Slow motion: usulan, tampilannya belum disetujui user.** Jangan dipasang di episode sebelum user menyetujui contohnya. Titik tiap episode: `docs/NASKAH-PERANG-042-048.md`, bagian "Slow motion".
+   - **Satu kali per episode**, 1,5–2,5 dtk di layar, di jeda kalimat. Narator tidak pernah dilambatkan. Hitung tambahan detiknya sejak papan cerita.
+   - **Tidak pernah sampai berhenti:** paling pelan sekitar 20% kecepatan, dan kamera tetap jalan normal. Benda yang diam di udara terlihat rusak (keluhan user di 041/042 lama).
+   - **Satu waktu untuk seluruh dunia:** orang, peluru, asap, serpihan, air, dan guncangan memakai waktu lambat yang sama. Sesudahnya benda melanjutkan dari posisi terakhirnya, tidak meloncat.
+   - **Harus ada yang enak dilihat:** selongsong, serpihan kaca, semburan air, salju, garis peluru. Tidak ada = tidak usah dilambatkan.
+   - **Suara:** semua meredam rendah, hening sebentar, lalu dentuman terbesar tepat saat kecepatan kembali normal.
+   - Jangan dipakai untuk orang yang gugur, dan tanpa mengubah efek layar.
 
 ## 5. Alur kerja baru: ASET DULU, baru animasi
 

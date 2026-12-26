@@ -10,6 +10,6 @@
   "status": "script",
   "voice": "belum dibuat; pakai narator gratis motion/tools/vo-gratis.py",
   "vo_pending": true,
-  "note": "Naskah baru 26 Des 2026 (ending tidak gantung). Belum diproduksi; versi di branch claude/perang-041-048 ditolak user, jangan dipakai.",
+  "note": "Naskah versi urgensi, dipilih user 26 Des 2026 (docs/NASKAH-PERANG-042-048.md). Belum diproduksi; versi di branch claude/perang-041-048 ditolak user, jangan dipakai.",
   "fix": {}
 }
