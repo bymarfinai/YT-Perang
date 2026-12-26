@@ -157,7 +157,14 @@ Versi pertama 041–048 (sesi lain) ditolak user: pesawat menembus kapal, pesawa
 6. **Benda yang dipotong lewat `discard`** perlu `customDepthMaterial` dengan potongan yang sama, kalau tidak bagian yang tidak terlihat tetap menjatuhkan bayangan. Untuk `InstancedMesh`, kalikan `instanceMatrix` dulu.
 7. **Kotak hitam yang melebar di layar = normal kosong (NaN)**. Isi normal kosong dengan (0, 1, 0).
 8. **Suara:** pakai `motion/kit/suara.py` (butuh venv numpy + scipy di luar repo), contoh `motion/episodes/041-tanker-ohio/sfx.py`. Tiap bunyi menempel ke kejadian yang terlihat, benda yang lewat pakai `lewat()`. Sesudahnya tetap `sfx-heboh.sh` lalu `cek-campur.py`.
-9. **Laut, asap, api, semburan air:** `motion/kit/laut.js`, jangan membuat lagi dari nol.
+9. **Laut, asap, api, semburan air:** `motion/kit/laut.js`, jangan membuat lagi dari nol. Pasang `/*@KIT langit*/` tepat sebelum `/*@KIT laut*/`, karena laut memantulkan awannya.
+   - Langit lain: `panggang-langit.py langit <nama> …` (awan-<nama>.webp), pilih dengan baris `// langit: <nama>` di ep.src. Arah, kepekatan, dan terangnya per adegan lewat `AWANU.uAwan`.
+   - Benda tepat di bawah permukaan (torpedo): `LAUTU.uSosok`, bukan mesh yang ditenggelamkan. Ombak melengkung, jadi benda lurus akan timbul-tenggelam.
+10. **Pratinjau macet** hampir selalu karena shader dirakit saat adegan pertama kali muncul, bukan karena jumlah segitiga.
+   - Kunci `customProgramCacheKey` harus dipakai bersama oleh bahan yang kodenya sama. Jangan pakai uuid per bahan: 041 sempat punya 84 program, sekarang 55 (039: 39). Cek `REN.info.programs.length`.
+   - Noise dibaca dari tekstur (`derau()` di `langit.js`), jangan dihitung berlapis per titik.
+   - `bangun-pub.py` menggambar semua adegan dulu ("Menyiapkan… %") dan menyesuaikan resolusi dengan layar (tombol Auto/HD). Render MP4 tidak terpengaruh. Pratinjau lama baru mendapatkannya kalau dibangun ulang.
+11. **Kapal dibelah:** potong kapalnya sedikit di belakang isi tangki. Kalau pas di bidang yang sama, muncul garis hitam tipis.
 
 ## 5. Alur kerja baru: ASET DULU, baru animasi
 

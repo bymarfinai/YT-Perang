@@ -50,6 +50,7 @@ Kedua jalur memakai sumber yang sama:
 - **Semua catatan aset satu episode ada di satu folder `qa/eps<NNN>/`**: `ASET-<NNN>.md`, `QA-TEKNIS.md`, `PREVIEW.md`, `REVISI.md`. Lihat `qa/README.md`.
 - Isi folder aset lain:
   - `assets/polyfork/`: aset pihak ketiga; lihat `CREDITS.md`.
+  - `assets/langit/`: awan, ombak, dan buih hasil hitungan sendiri (`motion/tools/panggang-langit.py`), dipakai `motion/kit/langit.js` dan `laut.js`.
   - `assets/gerak/`: data gerak, yaitu:
     - `*.json`: hasil panggang CozyClay, dipakai kedua jalur.
     - `tripo/`: 101 gerak Tripo, dasar gerak untuk karakter ber-rig.
@@ -90,7 +91,7 @@ Supaya semua sesi Claude memakai skill yang sama:
 | Efek suara berlapis (ledakan, plume air, pesawat lewat, besi sobek, sorakan) | `motion/kit/suara.py` (venv numpy + scipy di luar repo), contoh `motion/episodes/041-tanker-ohio/sfx.py` | Ya |
 | Cek narator kalah oleh efek | `motion/tools/cek-campur.py <EP> <sfx.mp3>` | Ya |
 | Cek jaring terbalik (tangan dan benda pahat) | `tools/forma/cek-balik.py` | Ya |
-| Kit motion kita | `motion/kit/` (`seri.js`, `forma.js`, `meja.js`, `tokoh.js`, `medan.js`, `laut.js` untuk laut/asap/api/semburan, …), `motion/tools/` | Ya |
+| Kit motion kita | `motion/kit/` (`seri.js`, `forma.js`, `meja.js`, `tokoh.js`, `medan.js`, `langit.js` untuk langit berawan, `laut.js` untuk laut/asap/api/semburan (butuh `langit.js`), …), `motion/tools/` | Ya |
 | Sculta/Forma | npm `sculta-3d` | Program tidak; generator, `.forma`, dan `.glb` ya |
 | Tanam tekstur (Blender `bpy`, GPL) | `tools/forma/tanam-tekstur.py`; `bpy` dipasang di venv di luar repo | Skrip kita ya; Blender tidak |
 | CozyClay (AGPL) | klon terpisah, hanya untuk memanggang gerak | Kodenya **tidak**; hasil panggang `assets/gerak/*.json` ya. Lihat `tools/cozyclay/README.md` |
@@ -139,7 +140,7 @@ Asisten di luar Claude Code (mis. ChatGPT) **tidak** memakai skill motion-format
 | 024–025, 028–038 | ada, VO menyusul | belum | **selesai** (generator GPT, dirapikan Claude). Catatan: `qa/eps0NN/` |
 | 027 Schwerer Gustav | ada, VO menyusul | **draf versi Claude** (22 Des): 16 adegan, TOKOH_V2, SFX, pratinjau HTML privat. Papan: `papan-claude.md` | selesai + aset baru `pesawat-pengebom-40an` (`tools/forma/kit-pengebom.mjs`) |
 | 039 Lost Battalion | tidak dibuat (hanya naskah dan VO Inggris) | **VO asli terpasang** (25 Des, Vincent, 1 take): 19 adegan, episode pertama dengan tentara stok Tripo, SFX, pratinjau HTML privat. **Tampilan tentaranya disetujui user**; **hasil akhirnya dinilai user "udh bagus"** (25 Des, sesudah revisi tangan, bagian hitam, dan SFX); MP4 belum dirender. Jadikan contoh untuk episode perang berikutnya. Papan: `papan-claude.md` | 7 aset baru (`tools/forma/kit-argonne.mjs`, `pahat-tangan.py`), sudah dipakai di episode yang disetujui, belum disetujui sebagai stok. Catatan: `qa/eps039/` |
-| 041 Tanker Ohio | tidak dibuat (hanya naskah dan VO Inggris) | **dibuat ulang dari nol** (25 Des): 17 adegan, tentara dan orang stok Tripo, SFX baru, pratinjau HTML privat. VO masih sementara (Kokoro), **belum dinilai user**. Papan: `papan-claude.md` | 11 aset baru (`tools/forma/kit-malta.mjs`), belum disetujui sebagai stok. Catatan: `qa/eps041/` |
+| 041 Tanker Ohio | tidak dibuat (hanya naskah dan VO Inggris) | **dibuat ulang dari nol** (25 Des): 17 adegan, tentara dan orang stok Tripo, SFX baru, pratinjau HTML privat. 26 Des: laut, langit, dan pemutarnya diperbarui atas keluhan user (macet, laut dan langit kurang), menunggu penilaian user. VO masih sementara (Kokoro). Papan: `papan-claude.md` | 11 aset baru (`tools/forma/kit-malta.mjs`), belum disetujui sebagai stok. Catatan: `qa/eps041/` |
 | 042–048 | — | **ditahan.** Versi di branch `claude/perang-041-048` ditolak user (25 Des); jangan dilanjutkan atau dijadikan contoh. Dikerjakan lagi satu per satu sesudah 041 disetujui | — |
 | 026 Serangan Umum 1 Maret | ada, VO menyusul | **pilot**, versi Claude: TOKOH_V2, aset dan adegan sudah diperbaiki. Papan GPT: `papan.md`; papan Claude: `papan-claude.md`. Timing kata GPT disimpan di `kata-gpt.js` | selesai |
 

@@ -1,7 +1,8 @@
 /* ============ [kit] LAUT, AIR, API, ASAP (seri Opa Jenderal) ============
    Semua fungsi dari t (tidak ada keadaan yang disimpan antar-frame). Butuh THREE, UK, UL, GLSL_KABUT, GLSL_LANGIT, GLSL_NOISE, V3, C, hash, clamp, lerp.
      LAUT           grup laut Gerstner (y = 0). LAUTU.uAmp tinggi ombak · uGeser laut yang bergerak (kapal diam di tempat, laut lewat: gerak maju murah)
-                    · uK1/uK2 buih sekeliling lambung [x, z, yaw, setengah panjang] · uTorp jejak torpedo [x awal, x kepala, z, kuat] · uPotong 1 = belahan: laut di x > 0 hilang
+                    · uK1/uK2 buih sekeliling lambung [x, z, yaw, setengah panjang] · uTorp jejak torpedo [x awal, x kepala, z, kuat] · uSosok benda di bawah permukaan [x, z, setengah panjang, kuat] · uPotong 1 = belahan: laut di x > 0 hilang
+     Butuh kit langit (GLSL_AWAN, GLSL_DERAU, gambarData) dipasang lebih dulu: awan terpantul di laut, riak dan buih dari assets/langit/.
      ombakH(x, z, t)            tinggi air (sama dengan shader)
      PUF            satu sistem gumpalan untuk semrotan air, uap, asap, dan bola api. Tiap frame: PUF.awal(); PUF.push(...); …; PUF.akhir(cam);  (diurut dari jauh ke dekat)
      API            lidah api: API.awal(); API.push(x, y, z, lebar, tinggi, benih, kuat); API.akhir();
@@ -9,61 +10,76 @@
      ledakan(u, x, y, z, s, o)               ledakan di darat/geladak: kilat, bola api, asap, pecahan
      asapTerus(t, n, benih, sumber(tb, i), o) asap mengepul terus   ·   semprotAir(t, dari, arah, laju, o) air dari selang, jatuh menurut gravitasi */
 const LAUT = new THREE.Group(); DUNIA.add(LAUT);
-const LAUTU = {uDeep: {value: C('#0B3F5C')}, uCrest: {value: C('#2C8FA6')}, uBuih: {value: C('#F2F6F4')}, uK1: {value: new THREE.Vector4()}, uK2: {value: new THREE.Vector4()}, uK3: {value: new THREE.Vector4()}, uTorp: {value: new THREE.Vector4()}, uEkor: {value: 0},
+const LAUTU = {uDeep: {value: C('#0B3F5C')}, uCrest: {value: C('#2C8FA6')}, uBuih: {value: C('#F2F6F4')}, uK1: {value: new THREE.Vector4()}, uK2: {value: new THREE.Vector4()}, uK3: {value: new THREE.Vector4()}, uTorp: {value: new THREE.Vector4()}, uSosok: {value: new THREE.Vector4()}, uEkor: {value: 0},
   uAmp: {value: 1}, uGeser: {value: new THREE.Vector2()}, uPotong: {value: 0}};
-const GLSL_OMBAK = `uniform float uAmp;uniform vec2 uGeser;void wv(vec2 p,vec2 d,float a,float L,inout float h,inout vec2 g){float k=6.2832/L;vec2 n=normalize(d);float f=dot(n,p)*k-uT*sqrt(9.8*k);h+=a*sin(f);g+=a*k*cos(f)*n;}
- float ombak(vec2 q,out vec2 g){vec2 p=q+uGeser;float h=0.;g=vec2(0.);wv(p,vec2(.3,1.),.5,62.,h,g);wv(p,vec2(-.45,1.),.3,31.,h,g);wv(p,vec2(.8,.6),.16,14.,h,g);wv(p,vec2(-.7,.7),.08,6.8,h,g);wv(p,vec2(.1,-1.),.035,3.2,h,g);h*=uAmp;g*=uAmp;return h;}`;
-{ const g = new THREE.PlaneGeometry(2, 2, 380, 380); g.rotateX(-Math.PI / 2); const p = g.attributes.position, f = v => Math.sign(v) * Math.pow(Math.abs(v), 2.5) * 5000; for (let i = 0; i < p.count; i++) { p.setX(i, f(p.getX(i))); p.setZ(i, f(p.getZ(i))); }
-  const m = new THREE.ShaderMaterial({uniforms: Object.assign({}, LAUTU, UK, UL),
-    vertexShader: `uniform float uT;varying vec3 vW,vN;varying float vH;${GLSL_OMBAK}
-    void main(){vec3 w=(modelMatrix*vec4(position,1.)).xyz;vec2 g;float h=ombak(w.xz,g);float f=1.-smoothstep(300.,1600.,length(w.xz-cameraPosition.xz));h*=f;g*=f;
-     w.y+=h;vW=w;vH=h;vN=normalize(vec3(-g.x,1.,-g.y));gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);}`,
-    fragmentShader: `uniform float uT,uAmp,uPotong,uEkor;uniform vec2 uGeser;uniform vec3 uDeep,uCrest,uBuih;uniform vec4 uK1,uK2,uK3,uTorp;varying vec3 vW,vN;varying float vH;
-    ${GLSL_KABUT}${GLSL_LANGIT}${GLSL_NOISE}
-    float f3(vec2 p){return n2(p)*.55+n2(p*2.1+5.)*.3+n2(p*4.3+9.)*.15;}
-    vec2 dn(vec2 p){float e=.2,a=f3(p);return vec2(f3(p+vec2(e,0.))-a,f3(p+vec2(0.,e))-a)/e;}
+/* lima ombak besar (gerak kapal ikut ini); riak kecilnya dari ubin gambar supaya halus di kejauhan dan ringan */
+const _OMB = [[.3, 1, .5, 62], [-.45, 1, .3, 31], [.8, .6, .16, 14], [-.7, .7, .08, 6.8], [.1, -1, .035, 3.2]].map(([a, b, A, L]) => { const n = Math.hypot(a, b); return [a / n, b / n, A, 2 * Math.PI / L]; }), _g = v => v.toFixed(5);
+const GLSL_OMBAK = `uniform float uAmp;uniform vec2 uGeser;
+ float ombak(vec2 q,out vec2 g){vec2 p=q+uGeser;float h=0.,f;g=vec2(0.);${_OMB.map(([a, b, A, k]) => `f=dot(vec2(${_g(a)},${_g(b)}),p)*${_g(k)}-uT*${_g(Math.sqrt(9.8 * k))};h+=${_g(A)}*sin(f);g+=${_g(A * k)}*cos(f)*vec2(${_g(a)},${_g(b)});`).join('')}h*=uAmp;g*=uAmp;return h;}
+ vec2 runcing(vec2 q){vec2 p=q+uGeser,d=vec2(0.);float f;${_OMB.map(([a, b, A, k]) => `f=dot(vec2(${_g(a)},${_g(b)}),p)*${_g(k)}-uT*${_g(Math.sqrt(9.8 * k))};d+=${_g(A * 1.1)}*cos(f)*vec2(${_g(a)},${_g(b)});`).join('')}return d*uAmp;}`;
+{ /* jaring melingkar yang selalu berpusat di kamera: rapat di dekat, renggang di jauh */
+  const RN = 190, SN = 300, P = new Float32Array((RN * SN + 1) * 3), I = []; for (let r = 0; r < RN; r++) { const R = .6 * Math.pow(9000 / .6, r / (RN - 1)); for (let s = 0; s < SN; s++) { const a = (s + (r % 2) * .5) / SN * 2 * Math.PI, i = (r * SN + s + 1) * 3; P[i] = Math.cos(a) * R; P[i + 2] = Math.sin(a) * R; } }
+  for (let s = 0; s < SN; s++) I.push(0, 1 + (s + 1) % SN, 1 + s); for (let r = 0; r < RN - 1; r++) for (let s = 0; s < SN; s++) { const a = 1 + r * SN + s, b = 1 + r * SN + (s + 1) % SN, c = a + SN, d = b + SN; if (r % 2) I.push(a, b, d, a, d, c); else I.push(a, b, c, b, d, c); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setIndex(I);
+  const m = new THREE.ShaderMaterial({uniforms: Object.assign({tOmbak: {value: gambarData('ombak')}, tBuih: {value: gambarData('buih')}}, LAUTU, UK, UL, AWANU),
+    vertexShader: `uniform float uT;varying vec3 vW;varying vec2 vP;varying float vH;${GLSL_OMBAK}
+    void main(){vec2 q=position.xz+cameraPosition.xz,g;float f=1.-smoothstep(350.,1800.,length(position.xz)),h=ombak(q,g)*f;vP=q;vH=h;vW=vec3(q.x,h,q.y);vW.xz+=runcing(q)*f;gl_Position=projectionMatrix*viewMatrix*vec4(vW,1.);}`,
+    fragmentShader: `uniform float uT,uPotong,uEkor;uniform vec3 uDeep,uCrest,uBuih;uniform vec4 uK1,uK2,uK3,uTorp,uSosok;uniform sampler2D tOmbak,tBuih;varying vec3 vW;varying vec2 vP;varying float vH;
+    ${GLSL_KABUT}${GLSL_LANGIT}${GLSL_AWAN}${GLSL_OMBAK}
     vec2 lok(vec2 p,vec4 k){vec2 q=p-k.xy;float c=cos(k.z),s=sin(k.z);return vec2(c*q.x-s*q.y,s*q.x+c*q.y);}
     /* badan kapal: tengah lurus, haluan meruncing, buritan membulat → jarak kira-kira (meter) dari garis air */
     float lambung(vec2 p,vec4 k,float r){vec2 q=lok(p,k);float u=q.y/k.w,b=k.w*r*(u>0.?1.-pow(clamp((u-.5)/.5,0.,1.),1.7):1.-.55*pow(clamp((-u-.6)/.4,0.,1.),2.2));return max(abs(q.x)-b,(abs(u)-1.)*k.w);}
     float ekor(vec2 p,vec4 k,float r){vec2 q=lok(p,k);float d=-q.y-k.w*.96;if(d<0.)return 0.;float b=k.w*r*.72+d*.11;return smoothstep(b,b*.35,abs(q.x))*exp(-d/130.);}
-    void main(){if(uPotong>.5&&(vW.x>0.||(vW.x>-9.6&&abs(vW.z)<66.)))discard;vec3 rel=vW-cameraPosition;float D=length(rel);vec3 V=-rel/D;vec2 P=vW.xz+uGeser;
-     float dk=exp(-D/220.),am=.35+.65*min(uAmp,1.);vec2 g=(dn(P*.3+uT*vec2(.08,.28))*.5+dn(P*1.2-uT*vec2(.2,.45))*.24+dn(P*4.1+uT*vec2(.5,-.3))*.08)*dk*am;
-     vec3 N=normalize(vN+vec3(-g.x,0.,-g.y));float ndv=max(dot(N,V),0.);
-     float fr=.02+.98*pow(1.-ndv,5.);vec3 R=reflect(-V,N);R.y=abs(R.y)+.015;R=normalize(R);
-     vec3 badan=uDeep*(.5+.6*max(dot(N,uSun),0.))+uCrest*(clamp(vH*.7+.25,0.,1.)*pow(max(dot(-V,uSun)*.5+.5,0.),2.)*.75+.10*pow(ndv,2.));
-     vec3 c=mix(badan,langit(R),fr*.82);float sr=max(dot(R,uSun),0.);c+=uSunC*(pow(sr,900.)*9.+pow(sr,60.)*.16)*mix(.35,1.,dk);
-     float nb=n2(P*.22+vec2(uT*.05,-uT*.2))*.6+n2(P*1.1-uT*vec2(.1,.3))*.4,nr=f3(P*1.7+vec2(0.,uT*.4))*.6+f3(P*5.3)*.4;
-     float buih=smoothstep(.72,.95,nb*(vH*.9+.75))*.4*dk*uAmp;
+    /* satu lapis riak: ubin selebar L meter, diputar a, merambat v m/dtk ke arah ombaknya */
+    vec3 riak(vec2 p,float L,float a,float v){float c=cos(a),s=sin(a);vec2 q=vec2(c*p.x+s*p.y,-s*p.x+c*p.y);q.y-=uT*v;vec3 t=texture2D(tOmbak,q/L).rgb;vec2 g=(t.xy-.5)*1.2;return vec3(c*g.x-s*g.y,s*g.x+c*g.y,t.z);}
+    void main(){if(uPotong>.5&&(vW.x>0.||(vW.x>-9.6&&abs(vW.z)<66.)))discard;vec3 rel=vW-cameraPosition;float D=length(rel);vec3 V=-rel/D;vec2 P=vP+uGeser,g;
+     float am=.35+.65*min(uAmp,1.);ombak(vP,g);g*=1.-smoothstep(150.,900.,D);
+     vec3 r1=riak(P,64.,-.28,3.6),r2=riak(P,37.,.62,2.7),r3=riak(P,13.,-.75,1.7),r4=riak(P,4.3,.35,1.05);
+     g+=(r1.xy*.80+r2.xy*.62+r3.xy*.62+r4.xy*.60)*am;if(D<70.){vec3 r5=riak(P,1.35,-.2,.55);g+=r5.xy*.62*am*(1.-D/70.);}float kasar=(.025+.15*(1.-exp(-D/240.)))*am;
+     vec3 N=normalize(vec3(-g.x,1.,-g.y));float nv0=dot(N,V),ndv=.5*(nv0+sqrt(nv0*nv0+.06));   /* sisi ombak yang membelakangi kamera tertutup ombak di depannya, jangan jadi cermin penuh */
+     float fr=.02+.98*pow(1.-ndv,5.*exp(-2.69*kasar))/(1.+22.7*pow(kasar,1.5));vec3 R=reflect(-V,normalize(vec3(-g.x*.6,1.,-g.y*.6)));R.y=abs(R.y)+.01;R=normalize(R);
+     float hl=max(dot(N,uSun),0.),tb=pow(clamp(dot(V,-normalize(uSun+N*.45))*.5+.5,0.,1.),3.);
+     vec3 badan=uDeep*(.45+.75*hl)+uCrest*(.09+.20*ndv*ndv)*(.4+.6*hl)+uCrest*tb*clamp(vH*.55+.30+length(g)*.7,0.,1.4)*.85;
+     /* benda panjang tepat di bawah permukaan (torpedo): bayangan gelap yang dibiaskan riak, tidak bergantung kedalaman jaring laut */
+     float sosok=0.;if(uSosok.w>0.){vec2 q=vW.xz-uSosok.xy+g*.55;float lx=clamp(q.x,-uSosok.z+.3,uSosok.z-.3),dd=length(q-vec2(lx,0.));sosok=uSosok.w*smoothstep(.40,.24,dd*(1.+.5*smoothstep(-uSosok.z*.5,-uSosok.z,q.x)));
+       badan=mix(badan,mix(vec3(.085,.125,.14),vec3(.24,.24,.20),smoothstep(uSosok.z-1.1,uSosok.z-.9,q.x))*(.45+.75*smoothstep(.22,.0,abs(q.y+.08))),sosok*.88);}
+     vec3 c=mix(badan,mix(berawan(R,6.2),uMid*.9,.6),fr*.82*(1.-.65*sosok));
+     vec3 Hh=normalize(uSun+V);float nh=max(dot(N,Hh),1e-3),al=.028+kasar*.9,a2=al*al,c2=nh*nh,ks=exp((c2-1.)/(c2*a2))/(3.1416*a2*c2*c2);c+=uSunC*min(ks*(.02+.98*pow(1.-max(dot(V,Hh),0.),5.))*.22,9.);
+     /* buih: seberapa tertutup (tp), lalu dipecah jadi serat oleh gambar buih */
+     vec3 b1=texture2D(tBuih,P/11.+r1.xy*.05).rgb,b2=texture2D(tBuih,P.yx/3.7+uT*.004).rgb;float aw=texture2D(tBuih,P/90.).b,serat=max(b1.r*.95,b2.r*.80)*.8+b2.g*.35;
+     float tp=smoothstep(.30,1.1,r1.z*.75+r2.z*.55+vH*.45*step(.01,uAmp)+(aw-.55)*1.3)*.75*am*uAmp;
      vec4 K[3];K[0]=uK1;K[1]=uK2;K[2]=uK3;for(int i=0;i<3;i++){if(K[i].w<=0.)continue;float r=i==0?.133:.1,e=lambung(vW.xz,K[i],r);
-      buih+=smoothstep(2.2,0.,e)*smoothstep(-.8,.0,e+.6)*smoothstep(.30,.62,nr+.28*smoothstep(1.6,0.,e))*.95+uEkor*smoothstep(7.,0.,e)*smoothstep(.45,.75,nr)*.5;
-      buih+=uEkor*ekor(vW.xz,K[i],r)*smoothstep(.28,.62,nr);}
-     if(uTorp.w>0.&&vW.x>uTorp.x&&vW.x<uTorp.y){float u=(uTorp.y-vW.x),b=.35+u*.03;buih+=uTorp.w*smoothstep(b*1.5,b*.3,abs(vW.z-uTorp.z+(n2(vec2(vW.x*.5,1.))-.5)*.6))*(.45+.7*nr)*exp(-u/60.);}
-     buih=clamp(buih,0.,1.);c=mix(c,uBuih*(.42+.62*max(dot(N,uSun),0.)),buih*.9);
+      tp+=smoothstep(2.6,0.,e)*step(-1.2,e)*(.35+.55*aw)+uEkor*smoothstep(9.,0.,e)*step(-1.2,e)*(.30+.35*aw);
+      tp+=uEkor*ekor(vW.xz,K[i],r)*(.45+.6*aw);}
+     if(uTorp.w>0.&&vW.x>uTorp.x&&vW.x<uTorp.y){float u=(uTorp.y-vW.x),b=(.12+.26*min(u/7.,1.)+u*.022);tp+=uTorp.w*smoothstep(b*1.9,b*.1,abs(vW.z-uTorp.z+(b1.b-.5)*.6))*(.55+.45*aw)*exp(-u/55.);}
+     tp=clamp(tp,0.,1.15);float jauh=smoothstep(60.,420.,D),buih=mix(clamp((serat+tp*1.45-1.)/.42,0.,1.),tp*.8,jauh)*smoothstep(.02,.2,tp);
+     c+=uCrest*tp*.22*(1.-buih);c=mix(c,uBuih*(.40+.62*hl)*(.82+.18*b2.r),buih*.94);
      c=kabut(c,rel);gl_FragColor=vec4(c,1.);}`});
-  m.side = THREE.DoubleSide; const M = new THREE.Mesh(g, m); M.frustumCulled = false; LAUT.add(M); LAUT.userData.M = M; }
-const _OMB = [[.3, 1, .5, 62], [-.45, 1, .3, 31], [.8, .6, .16, 14], [-.7, .7, .08, 6.8]].map(([a, b, A, L]) => { const n = Math.hypot(a, b); return [a / n, b / n, A, 2 * Math.PI / L]; });
-const ombakH = (x, z, t) => { const G = LAUTU.uGeser.value; return LAUTU.uAmp.value * _OMB.reduce((s, [a, b, A, k]) => s + A * Math.sin((a * (x + G.x) + b * (z + G.y)) * k - t * Math.sqrt(9.8 * k)), 0); };
+  m.side = THREE.DoubleSide; const M = new THREE.Mesh(g, m); M.frustumCulled = false; M.renderOrder = 8;   /* digambar sesudah kapal: bagian yang tertutup tidak dihitung */
+  LAUT.add(M); LAUT.userData.M = M; }
+/* tinggi air di titik dunia (x, z): ombaknya meruncing (bergeser mendatar), jadi titik asalnya dicari dulu */
+const ombakH = (x, z, t) => { const G = LAUTU.uGeser.value, A = LAUTU.uAmp.value; let u = x, v = z; for (let n = 0; n < 2; n++) { let dx = 0, dz = 0; for (const [a, b, h, k] of _OMB) { const c = Math.cos((a * (u + G.x) + b * (v + G.y)) * k - t * Math.sqrt(9.8 * k)) * h * 1.1 * A; dx += a * c; dz += b * c; } u = x - dx; v = z - dz; }
+  return A * _OMB.reduce((s, [a, b, h, k]) => s + h * Math.sin((a * (u + G.x) + b * (v + G.y)) * k - t * Math.sqrt(9.8 * k)), 0); };
 
 /* ---------- gumpalan: air, uap, asap, bola api ---------- */
 const GLSL_BARA = `vec3 bara(float h){return h<=0.?vec3(0.):mix(mix(vec3(.42,.035,.004),vec3(1.5,.30,.025),smoothstep(.05,.5,h)),vec3(2.6,1.25,.30),smoothstep(.5,1.,h))*smoothstep(0.,.18,h);}`;
 const PUF = (() => { const N = 2600, g = new THREE.InstancedBufferGeometry(), q = new THREE.PlaneGeometry(1, 1); g.index = q.index; g.setAttribute('position', q.attributes.position); g.setAttribute('uv', q.attributes.uv);
   const mk = (n, k) => { const a = new THREE.InstancedBufferAttribute(new Float32Array(N * k), k); a.setUsage(THREE.DynamicDrawUsage); g.setAttribute(n, a); return a; }, P = mk('iP', 3), U = mk('iU', 4), V = mk('iV', 4), D = mk('iD', 3);
-  const m = new THREE.ShaderMaterial({transparent: true, depthWrite: false, uniforms: Object.assign({uCahaya: {value: new THREE.Vector3()}, uTeduh: {value: new THREE.Vector3()}}, UK, UL),
+  const m = new THREE.ShaderMaterial({transparent: true, depthWrite: false, uniforms: Object.assign({uCahaya: {value: new THREE.Vector3()}, uTeduh: {value: new THREE.Vector3()}, tDerau: {value: DERAU}}, UK, UL),
     vertexShader: `attribute vec3 iP,iD;attribute vec4 iU,iV;varying vec2 vU;varying vec4 vS;varying float vA,vL;varying vec3 vRel;varying mat2 vM;
      void main(){vU=uv*2.-1.;vS=iV;vA=iU.z;vL=iU.w;vec4 c=viewMatrix*vec4(iP,1.);float a=iV.x;vec2 dv=(viewMatrix*vec4(iD,0.)).xy;float ld=length(dv);vec2 y=ld>.001?dv/ld:vec2(sin(a),cos(a)),x=vec2(y.y,-y.x);vM=mat2(x,y);
       c.xy+=x*position.x*iU.x+y*position.y*iU.y;vec3 r=c.xyz;vRel=(vec4(r,0.)*viewMatrix).xyz;gl_Position=projectionMatrix*c;}`,
     fragmentShader: `uniform vec3 uCahaya,uTeduh;varying vec2 vU;varying vec4 vS;varying float vA,vL;varying vec3 vRel;varying mat2 vM;
-     ${GLSL_KABUT}${GLSL_NOISE}${GLSL_BARA}
-     float f3(vec2 p){return n2(p)*.55+n2(p*2.1+5.)*.3+n2(p*4.3+9.)*.15;}
-     void main(){float r=length(vU);if(r>1.)discard;vec2 s=vec2(vL*37.,vL*91.),p=vU*mix(1.5,2.6,vS.w)+s;float e=.22,n=f3(p),nx=f3(p+vec2(e,0.)),ny=f3(p+vec2(0.,e));
+     ${GLSL_KABUT}${GLSL_DERAU}${GLSL_BARA}
+     void main(){float r=length(vU);if(r>1.)discard;vec2 s=vec2(vL*37.,vL*91.),p=vU*mix(1.5,2.6,max(vS.w,0.))+s;vec3 q=derau(p,max(-vS.w,0.)*3.4);float n=q.x;
       float a=smoothstep(1.,.35,r+(n-.5)*1.25)*smoothstep(1.,.86,r)*vA;if(a<.004)discard;
-      vec3 N=normalize(vec3(vM*(vU*.95-vec2(nx-n,ny-n)*5.),sqrt(max(1.-r*r,0.))+.25)),W=normalize((vec4(N,0.)*viewMatrix).xyz);
+      vec3 N=normalize(vec3(vM*(vU*.95-q.yz*5.),sqrt(max(1.-r*r,0.))+.25)),W=normalize((vec4(N,0.)*viewMatrix).xyz);
       float l=clamp(dot(W,uSun)*.62+.38,0.,1.);l=l*(.72+.5*n);vec3 alb=mix(vec3(.030,.027,.026),vec3(.80,.86,.87),vS.z);
       vec3 c=alb*(uCahaya*l+uTeduh*(.65+.35*W.y));float h=vS.y;if(h>0.)c+=bara(clamp(h*(1.25-r*.75)+(n-.5)*1.5*min(h*1.6,1.),0.,1.));
       gl_FragColor=vec4(kabut(c,vRel),a);}`});
   const M = new THREE.Mesh(g, m); M.frustumCulled = false; M.renderOrder = 5; DUNIA.add(M); let L = [];
   return {M, U: m.uniforms, awal() { L = []; },
-    /* x,y,z pusat; w,h ukuran penuh (m); a pekat 0..1; benih; o: {putar, panas 0..1, putih 0 hitam..1 putih, halus 0..1 butir, d: [dx,dy,dz] arah lonjong} */
+    /* x,y,z pusat; w,h ukuran penuh (m); a pekat 0..1; benih; o: {putar, panas 0..1, putih 0 hitam..1 putih, halus 0..1 butir (−1 = debu lembut tanpa butir), d: [dx,dy,dz] arah lonjong} */
     push(x, y, z, w, h, a, benih, o) { if (a > .004 && w > 0) L.push([x, y, z, w, h, a, benih % 1, o.putar || 0, o.panas || 0, o.putih ?? 1, o.halus || 0, o.d]); },
     akhir(cam) { const c = cam.position, f = cam.getWorldDirection(new THREE.Vector3()); L.forEach(q => { q.k = (q[0] - c.x) * f.x + (q[1] - c.y) * f.y + (q[2] - c.z) * f.z; }); L = L.filter(q => q.k > -q[3]); L.sort((a, b) => b.k - a.k); if (L.length > N) L = L.slice(L.length - N);
       L.forEach((q, i) => { P.setXYZ(i, q[0], q[1], q[2]); U.setXYZW(i, q[3], q[4], q[5] * clamp((q.k - q[3] * .12) / (q[3] * .5 + .3)), q[6]); V.setXYZW(i, q[7], q[8], q[9], q[10]); if (q[11]) D.setXYZ(i, q[11][0], q[11][1], q[11][2]); else D.setXYZ(i, 0, 0, 0); }); g.instanceCount = L.length; M.visible = L.length > 0; [P, U, V, D].forEach(a => { a.needsUpdate = true; });
@@ -72,11 +88,10 @@ const PUF = (() => { const N = 2600, g = new THREE.InstancedBufferGeometry(), q 
 /* ---------- lidah api ---------- */
 const API = (() => { const N = 260, g = new THREE.InstancedBufferGeometry(), q = new THREE.PlaneGeometry(1, 1); g.index = q.index; g.setAttribute('position', q.attributes.position); g.setAttribute('uv', q.attributes.uv);
   const mk = (n, k) => { const a = new THREE.InstancedBufferAttribute(new Float32Array(N * k), k); a.setUsage(THREE.DynamicDrawUsage); g.setAttribute(n, a); return a; }, P = mk('iP', 3), U = mk('iU', 4);
-  const m = new THREE.ShaderMaterial({transparent: true, depthWrite: false, uniforms: {uT: UL.uT}, vertexShader: `attribute vec3 iP;attribute vec4 iU;varying vec2 vU;varying float vB,vK;void main(){vU=vec2(uv.x*2.-1.,uv.y);vB=iU.z;vK=iU.w;vec3 R=vec3(viewMatrix[0][0],0.,viewMatrix[2][0]);R=normalize(R);vec3 w=iP+R*position.x*iU.x+vec3(0.,1.,0.)*(position.y+.44)*iU.y;gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);}`,
-    fragmentShader: `uniform float uT;varying vec2 vU;varying float vB,vK;${GLSL_NOISE}${GLSL_BARA}
-     float f3(vec2 p){return n2(p)*.55+n2(p*2.1+5.)*.3+n2(p*4.3+9.)*.15;}
-     void main(){float y=vU.y,T=uT*(1.5+.5*fract(vB*7.));vec2 s=vec2(vB*53.,vB*17.);float x=vU.x+(f3(vec2(vU.x*.8,y*1.7-T*1.1)+s)-.5)*1.5*y;
-      float n=f3(vec2(x*2.3,y*2.2-T*1.7)+s*1.7),b=.78*pow(max(1.-y,0.),.55)*smoothstep(-.02,.20,y);float v=(1.-abs(x)/max(b,.001))*.75+(n-.52)*1.9-y*.35;v*=smoothstep(.0,.16,y+.5*(n-.5)*.3)*smoothstep(1.,.82,abs(vU.x))*smoothstep(1.,.8,y);
+  const m = new THREE.ShaderMaterial({transparent: true, depthWrite: false, uniforms: {uT: UL.uT, tDerau: {value: DERAU}}, vertexShader: `attribute vec3 iP;attribute vec4 iU;varying vec2 vU;varying float vB,vK;void main(){vU=vec2(uv.x*2.-1.,uv.y);vB=iU.z;vK=iU.w;vec3 R=vec3(viewMatrix[0][0],0.,viewMatrix[2][0]);R=normalize(R);vec3 w=iP+R*position.x*iU.x+vec3(0.,1.,0.)*(position.y+.44)*iU.y;gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);}`,
+    fragmentShader: `uniform float uT;varying vec2 vU;varying float vB,vK;${GLSL_DERAU}${GLSL_BARA}
+     void main(){float y=vU.y,T=uT*(1.5+.5*fract(vB*7.));vec2 s=vec2(vB*53.,vB*17.);float x=vU.x+(derau(vec2(vU.x*.8,y*1.7-T*1.1)+s).x-.5)*1.5*y;
+      float n=derau(vec2(x*2.3,y*2.2-T*1.7)+s*1.7).x,b=.78*pow(max(1.-y,0.),.55)*smoothstep(-.02,.20,y);float v=(1.-abs(x)/max(b,.001))*.75+(n-.52)*1.9-y*.35;v*=smoothstep(.0,.16,y+.5*(n-.5)*.3)*smoothstep(1.,.82,abs(vU.x))*smoothstep(1.,.8,y);
       float a=smoothstep(.02,.34,v)*vK;if(a<.01)discard;gl_FragColor=vec4(bara(clamp(v*1.15+.12-y*.25,0.,1.))*(.75+.5*vK),a*.94);}`});
   const M = new THREE.Mesh(g, m); M.frustumCulled = false; M.renderOrder = 4; DUNIA.add(M); let n = 0;
   return {M, awal() { n = 0; }, push(x, y, z, w, h, benih, k = 1) { if (n >= N || k <= .01) return; P.setXYZ(n, x, y, z); U.setXYZW(n, w, h, benih % 1, k); n++; }, akhir() { g.instanceCount = n; M.visible = n > 0; P.needsUpdate = U.needsUpdate = true; }}; })();

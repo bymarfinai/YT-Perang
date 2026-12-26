@@ -21,6 +21,7 @@ const envLangit = (() => { const c = kanvas(512, 256), x = c.getContext('2d'), g
 /*@KIT forma*/
 /*@KIT lingkungan*/
 /*@KIT seri*/
+/*@KIT langit*/
 /*@KIT laut*/
 /*@KIT tentara*/
 let T_NOW = 0; TANAH = () => -500;
@@ -44,9 +45,9 @@ function potongin(m, blk, o = {}) { const n = m.clone(), lama = m.onBeforeCompil
     sh.vertexShader = 'uniform mat4 uInvK;varying vec3 vLk;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n{vec4 _q=vec4(transformed,1.);\n#ifdef USE_INSTANCING\n_q=instanceMatrix*_q;\n#endif\nvLk=(uInvK*modelMatrix*_q).xyz;}');
     sh.fragmentShader = `uniform float uX,uG,uGx,uLub;varying vec3 vLk;float _hh(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}float _nn(float x){float i=floor(x),f=fract(x);return mix(_hh(vec2(i,1.)),_hh(vec2(i+1.,1.)),f);}\n` + sh.fragmentShader.replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
       {float q=vLk.x+vLk.y*1.3,j=${Z0.toFixed(1)}+(_nn(q*.8)-.5)*1.5+(_nn(q*2.9+7.)-.5)*.6,g=uG*smoothstep(0.,2.5,vLk.x-uGx);${blk ? 'if(vLk.z>j-g)discard;' : 'if(vLk.z<j+g)discard;'}
-       if(uX>.5&&vLk.x>0.)discard;if(uLub>.5){vec3 w=vLk-vec3(-10.4,8.6,${Z0.toFixed(1)});float a=atan(w.y,w.z);if(length(w)<2.7+(_nn(a*4.+20.)-.5)*1.7)discard;}}`)
+       if(uX>.5&&vLk.x>-.17)discard;if(uLub>.5){vec3 w=vLk-vec3(-10.4,8.6,${Z0.toFixed(1)});float a=atan(w.y,w.z);if(length(w)<2.7+(_nn(a*4.+20.)-.5)*1.7)discard;}}`)
       .replace('#include <fog_fragment>', `if(uLub>.5){vec3 w=vLk-vec3(-10.4,8.6,${Z0.toFixed(1)});gl_FragColor.rgb*=mix(.12,1.,smoothstep(2.4,7.5,length(w)+(_nn(vLk.x*3.+vLk.z*2.)-.5)*2.));}\n#include <fog_fragment>`); };
-  n.customProgramCacheKey = () => 'ptg' + (blk ? 'B' : 'D') + m.uuid; return n; }
+  n.customProgramCacheKey = () => 'ptg' + (blk ? 'B' : 'D') + lama; return n; }
 const BYG_ = [false, true].map(blk => { const m = potongin(new THREE.MeshDepthMaterial({depthPacking: THREE.RGBADepthPacking}), blk); return m; }), bayangin = (g, blk) => g.traverse(o => { if (o.isMesh) o.customDepthMaterial = BYG_[+blk]; });   /* bayangan ikut terpotong: tanpa ini separuh kapal yang disembunyikan tetap menggelapkan geladak */
 const siapkan = (g, blk) => FORMA_ANTRE.push(GLB_SIAP.then(() => { g.traverse(o => { if (o.isMesh) o.material = Array.isArray(o.material) ? o.material.map(m => potongin(m, blk)) : potongin(o.material, blk); }); bayangin(g, blk); }));
 const LMB = [DEPAN, BLK].map((g, i) => { const k = formaAktor('kapal-tanker-malta-42', {induk: g, kotor: 0}); siapkan(k, i === 1); return k; });
@@ -93,7 +94,7 @@ function rusak(g, o) { FORMA_ANTRE.push(GLB_SIAP.then(() => { g.updateMatrixWorl
   g.traverse(m => { if (!m.isMesh) return; const ge = m.geometry = m.geometry.clone(), M = _m4.clone().multiplyMatrices(inv, m.matrixWorld), I = M.clone().invert(), p = ge.attributes.position, A = new Float32Array(p.count * 3), kc = new Float32Array(p.count * 3), buang = new Uint8Array(p.count);
     for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).applyMatrix4(M); buang[i] = v.y < o.dasar - .05 ? 1 : 0; const h = o.hangus(v.x, v.y, v.z); kc.fill(1 - .93 * clamp(h + (nz(v.x * 1.7, v.y * 1.7, v.z * 1.7 + 9) * .5) * (h > .02 ? 1 : 0)), i * 3, i * 3 + 3); o.lipat(v); const n = o.kusut || .06; v.x += n * nz(v.x * 1.4, v.y * 1.4, v.z * 1.4 + 3) * h; v.y += n * nz(v.x * 1.4 + 7, v.y * 1.4, v.z * 1.4) * h; v.y = Math.max(v.y, o.dasar); v.applyMatrix4(I); A[i * 3] = v.x; A[i * 3 + 1] = v.y; A[i * 3 + 2] = v.z; }
     ge.setAttribute('position', new THREE.BufferAttribute(A, 3)); ge.setAttribute('color', new THREE.BufferAttribute(kc, 3)); const ix = ge.index ? Array.from(ge.index.array) : Array.from({length: p.count}, (_, i) => i), b = []; for (let i = 0; i < ix.length; i += 3) if (!(buang[ix[i]] && buang[ix[i + 1]] && buang[ix[i + 2]])) b.push(ix[i], ix[i + 1], ix[i + 2]); ge.setIndex(b); ge.computeVertexNormals(); { const N = ge.attributes.normal.array; for (let i = 0; i < N.length; i += 3) if (!(Math.hypot(N[i], N[i + 1], N[i + 2]) > .5)) { N[i] = 0; N[i + 1] = 1; N[i + 2] = 0; } } ge.computeBoundingSphere();
-    const m0 = m.material, mt = m0.clone(); mt.onBeforeCompile = m0.onBeforeCompile; mt.customProgramCacheKey = () => 'rsk' + m0.uuid; mt.userData.kb = 1; mt.vertexColors = true; mt.side = THREE.DoubleSide; m.material = mt; }); })); }
+    const m0 = m.material, mt = m0.clone(); mt.onBeforeCompile = m0.onBeforeCompile; mt.customProgramCacheKey = () => 'rsk' + m0.onBeforeCompile; mt.userData.kb = 1; mt.vertexColors = true; mt.side = THREE.DoubleSide; m.material = mt; }); })); }
 const STK = formaAktor('penukik-sayap-patah-40', {induk: BLK, pos: [2.4, D - 1.12, -17], ry: .95, kotor: 0, benih: 4131}); STK.rotation.z = 0;
 rusak(STK, {dasar: 1.12, lepas: ['fl', 'fr', 'rc'], kusut: .22, hangus: (x, y, z) => clamp(1.15 - Math.hypot(x * .33, (z - .8) * .24)), lipat: v => { if (v.z > 2.0) { v.z = 2.0 + (v.z - 2) * .5; v.y -= (v.z - 2) * .55; } if (v.x > 3.4) { const d = v.x - 3.4; v.y -= d * .42; v.z -= d * .5; v.x = 3.4 + d * .86; } if (v.x < -3.6) { const d = -3.6 - v.x; v.y += d * .10; v.z -= d * .08; } if (v.z < -3.2) { const d = -3.2 - v.z; v.x += d * .34; v.y -= d * .20; v.z = -3.2 - d * .92; } }});
 const JNK = formaAktor('pengebom-cepat-serbaguna-41', {induk: DEPAN, pos: [.4, D - 1.62, 45], ry: PI + .62, kotor: 0, benih: 4132});
@@ -193,7 +194,7 @@ function aturDunia(t, nama, BK) { const u = t - tl(nama), ada = (...n) => n.incl
   ANJ.visible = nama === 'kapten'; TLP.visible = nama === 'telepon'; MRM.visible = ada('tukik', 'angkat', 'tarik'); STK.visible = ada('hook', 'telepon', 'kapten', 'gandeng', 'sorak', 'tutup'); JNK.visible = ada('hook', 'telepon', 'kapten', 'gandeng', 'sorak', 'tutup');
   STK.position.x = 2.4; PTK.forEach(g => { g.visible = nama === 'tutup'; }); BLD.visible = true; SLG.forEach(s => { s.visible = false; }); KBT.forEach(s => { s.visible = false; }); PMP.forEach(s => { s.visible = false; }); KBL.visible = false; GGT.forEach(g => { g.visible = false; }); BOM.forEach(b => { b.visible = false; b.scale.setScalar(1.9); }); TKK.forEach(b => { b.visible = false; }); TRP.visible = false;
   PALKA.forEach((g, i) => { const P = (g.userData.parts || {}).tutup; if (P) P.rotation.x = nama === 'pompa' && i === 0 ? -1.75 : 0; }); TITI.forEach((g, i) => { g.visible = !(LUMPUH.has(nama) && i === 5 && (nama !== 'patah' || t > tBom)); });
-  LAUTU.uK1.value.set(0, 0, 0, nama === 'angkat' && KPL.position.y > -5.5 ? 0 : ada('pompa', 'bawah') ? 0 : 77); LAUTU.uK2.value.w = LAUTU.uK3.value.w = 0; LAUTU.uTorp.value.w = 0; if (ada('pompa', 'tutup', 'sorak')) LAUTU.uK1.value.w = 0;
+  LAUTU.uK1.value.set(0, 0, 0, nama === 'angkat' && KPL.position.y > -5.5 ? 0 : ada('pompa', 'bawah') ? 0 : 77); LAUTU.uK2.value.w = LAUTU.uK3.value.w = 0; LAUTU.uTorp.value.w = LAUTU.uSosok.value.w = 0; if (ada('pompa', 'tutup', 'sorak')) LAUTU.uK1.value.w = 0;
   /* kapal pengiring */
   PRS.forEach((g, i) => { let q = null; if (nama === 'ohio') q = i ? [150, -210, .02] : [-150, -330, -.02]; else if (nama === 'tarik') q = i ? null : [0, 228, 0]; else if (nama === 'gandeng') q = [i ? 16.35 : -16.35, i ? 3 : -9, 0]; else if (nama === 'angkat') q = i ? [-230, -190, .1] : [210, -260, .1]; else if (nama === 'torpedo') q = i ? null : [240, -160, 0]; g.visible = !!q; if (!q) return; const [x, z, ry] = q; g.position.set(x, -3.8 + .6 * ombakH(x, z, t), z); g.rotation.set(.008 * Math.sin(t * .8 + i), ry, .018 * Math.sin(t * .7 + i * 2) * (nama === 'gandeng' ? .15 : 1), 'YXZ'); LAUTU['uK' + (i + 2)].value.set(x, z, ry, 53);
     const P = g.userData.parts || {}; ['prop1', 'prop2'].forEach(k => { if (P[k]) P[k].rotation.z = t * 9; }); if (ada('ohio', 'tarik', 'gandeng')) asapTerus(t, 26, 300 + i * 50, () => [x, 19.5, z + 2.5], {umur: 5, naik: 1.5, sebar: .5, w0: 1.4, w1: 6.5, alfa: .34, angin: [.8, nama === 'gandeng' ? -2.6 : -5], putih: .16}); });
@@ -205,7 +206,7 @@ function aturDunia(t, nama, BK) { const u = t - tl(nama), ada = (...n) => n.incl
   if (nama === 'kapten') { LP[1].color.copy(C('#FFE6C0')); LP[1].position.set(...WK(-.6, AY + 2.1, 24.0)); LP[1].distance = 6; LP[1].intensity = 1.5 * (1 - sst(JK + .4, JK + 1.2, t)); asapTerus(t, 30, 700, (tb, i) => WB(1.2 + hash(i) * 1.5, D + 1.2, 44 + hash(i * 3) * 2), {umur: 4, naik: 1.1, sebar: .5, w0: .5, w1: 2.6, alfa: .26, angin: [1.4, -.9], putih: .2}); }
   if (ada('ohio', 'torpedo')) haluan(t, 1);
   /* torpedo */
-  if (nama === 'torpedo') { const x = posTorp(t), kena = t > tKena; TRP.visible = !kena; TRP.position.set(x - 3.5, ombakH(x - 3.5, Z0, t) - .57, Z0); TRP.rotation.set(0, PI / 2, 0); const P = TRP.userData.parts || {}; if (P.baling1) P.baling1.rotation.z = t * 50; if (P.baling2) P.baling2.rotation.z = -t * 50; if (P.dudukan) P.dudukan.visible = false; LAUTU.uTorp.value.set(-140, Math.min(x - 4, -11), Z0, 1);
+  if (nama === 'torpedo') { const x = posTorp(t), kena = t > tKena; TRP.visible = !kena; TRP.position.set(x - 3.5, ombakH(x - 3.5, Z0, t) - 1.5, Z0); TRP.rotation.set(0, PI / 2, 0); const P = TRP.userData.parts || {}; if (P.baling1) P.baling1.rotation.z = t * 50; if (P.baling2) P.baling2.rotation.z = -t * 50; if (P.dudukan) P.dudukan.visible = false; LAUTU.uTorp.value.set(-140, Math.min(x - 6.4, -11), Z0, 1); LAUTU.uSosok.value.set(x - 3.5, Z0, 3.4, kena ? 0 : 1);
     if (!kena) for (let i = 0; i < 60; i++) { const h1 = hash(i * 1.7), h2 = hash(i * 2.9 + 3), q = t * 1.8 + i / 60, v = q - Math.floor(q), xx = x - 3.6 - 23 * .55 * v; PUF.push(xx - .3, .02 + ombakH(xx, Z0, t) + v * .4 * h2, Z0 + (h1 - .5) * (.3 + 1.8 * v), .25 + v * 1.1 * (.5 + h2), .16 + v * .5 * h2, .6 * (1 - v), h1 * 5, {putih: 1, halus: .9}); }
     kolomAir(t - tKena, -12.5, 0, Z0, 34, 5.2, {benih: 5, n: 320}); ledakan(t - tKena, -10.6, 2.2, Z0, 3.4, {benih: 3}); const e = pulsa(t - tKena, 1.4); LP[1].position.set(-14, 4, Z0); LP[1].intensity = 14 * e; LP[1].distance = 60; }
   if (nama === 'api') { const k = 1 - sst(kt('=you') + .25, kt('=out') + .15, t), uap = sst(kt('=you') + .1, kt('=out'), t) * (1 - .55 * sst(kt('=going'), AKn('api'), t)); kebakaran(t, nama, -4.6, D + .05, .2, 1.9, Math.max(0, k), {tinggi: 4.4, n: 15, lampu: 5});
@@ -228,7 +229,7 @@ function aturDunia(t, nama, BK) { const u = t - tl(nama), ada = (...n) => n.incl
     asapTerus(t, 40, 660, (tb, i) => tb < tBom ? null : WB(-9.5 + hash(i) * 2, D - 1, Z0 - 1), {umur: 3.4, naik: 3, sebar: .7, w0: 1, w1: 5.4, alfa: .6, angin: [-2, -1.5], panas: .6, dingin: 8}); }
   if (ada('gandeng', 'sorak')) asapTerus(t, 24, 680, (tb, i) => WB(-8.6, D - 1, Z0), {umur: 5, naik: 1.6, sebar: .6, w0: .7, w1: 4.4, alfa: .26, angin: [-1.6, -2], putih: .12});
   if (nama === 'pompa') { const k = sst(kt('=pump') - .2, kt('=leaves'), t); isiTangki(lerp(.90, 0, k), 1); PMP.forEach((s, i) => { s.atur([[-3.3 + i * .3, D - 2.2, -10.4 - i * .25], [-3.3 + i * .3, D + .75, -10.3 - i * .25], [-4.0, D + 1.35, -10.6 - i * .8], [-5.2, D + .35, -11.6 - i * 1.3], [-7.6, D + .14, -12.2 - i * 1.5], [-10.3, D + .9, -12.6 - i * 1.6], [-13.5, D + 1.6, -13 - i * 1.7]].map(p => WK(...p))); });
-    const d = t - tDasar + .35; if (d > 0) for (let i = 0; i < 90; i++) { const h1 = hash(i * 1.7), h2 = hash(i * 2.3 + 5), s = h2 < .5 ? -1 : 1, z = -30 + 60 * h1; const a = d - .25 * h2; if (a > 0) PUF.push(.6 + .8 * h2, -10.9 + .5 * h2 + (1 - Math.exp(-a * 1.2)) * (.6 + 1.6 * hash(i * 7)), z, 1.4 + a * 1.7, 1.0 + a * .9, .55 * clamp(a * 4) * Math.exp(-a * .35), h1 * 7, {putih: .36, halus: .3}); } }
+    const d = t - tDasar + .35; if (d > 0) for (let i = 0; i < 90; i++) { const h1 = hash(i * 1.7), h2 = hash(i * 2.3 + 5), s = h2 < .5 ? -1 : 1, z = -30 + 60 * h1; const a = d - .25 * h2; if (a > 0) PUF.push(.6 + .8 * h2, -10.9 + .5 * h2 + (1 - Math.exp(-a * 1.2)) * (.6 + 1.6 * hash(i * 7)), z, 1.4 + a * 1.7, 1.0 + a * .9, .55 * clamp(a * 4) * Math.exp(-a * .35), h1 * 7, {putih: .5, halus: -1}); } }
   }
 const posTorp = t => -10.6 - (tKena - t) * 23;
 
@@ -507,6 +508,7 @@ if(!THREE.CapsuleGeometry)THREE.CapsuleGeometry=class extends THREE.LatheGeometr
 </script>
 <script src="GLTFLoader.js"></script><script src="glb-data.js"></script>
 <script src="tentara-data.js"></script>
+<script src="langit-data.js"></script>
 <script src="chars.js"></script><script src="chars3d.js"></script>
 .
 4c
