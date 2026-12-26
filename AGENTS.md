@@ -242,6 +242,7 @@ Pelajaran dari perbandingan GPT vs Claude di 026: `motion/PANDUAN-PAPAN-CERITA.m
 - Tangan harus benar menggenggam bendanya dan tidak boleh ada yang tembus, termasuk di dalam pesawat dan di tepi kapal (permintaan user, 26 Des): `pegang()` di `motion/kit/raih.js`, dicek `cek-tembus.cjs <EP> --tangan 48`.
 - Setengah adegan bersudut kamera dramatis seperti 052, tanpa menjiplak (permintaan user, 26 Des): `motion/KARTU-SKOR.md`, sudut yang sudah terpakai di `motion/SUDUT.md`.
 - Episode motion minimal nilai **9** di `motion/KARTU-SKOR.md`, setara 039 dan 041 (keputusan user, 26 Des). Rencana yang belum 9 tidak boleh dibangun.
+- **Jangan revisi tanpa akhir** (user, 26 Des: "jangan revisi endlessly ya"). Paling banyak dua putaran juri per episode. Begitu nilainya 9, atau user bilang cukup, episode ditutup: temuan ringan dicatat saja. Sesudah ditutup hanya dibuka lagi kalau user meminta atau ada yang benar-benar rusak.
 - Adegan tidak boleh sepi (permintaan user, 26 Des): pakai stok tokoh secukupnya, tiap orang punya tugas yang menggambarkan situasinya; sepi hanya kalau itu ceritanya (`motion/SERAH-TERIMA.md` §4d no. 15).
 - SFX episode 041 adalah patokan heboh, volume 042 adalah patokan keras (`sfx-naik.py`, disetujui user 26 Des): episode berikutnya minimal seheboh itu, dan tiap dentuman punya efek gambarnya (`motion/SERAH-TERIMA.md` §4d no. 16–17).
 - Ending tidak boleh gantung: periksa naskahnya sebelum membangun adegan (`motion/SERAH-TERIMA.md` §4d no. 14).
