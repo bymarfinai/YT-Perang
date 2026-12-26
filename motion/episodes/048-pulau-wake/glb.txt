@@ -1,0 +1,26 @@
+pantai-wake @1024
+pos-meriam-pantai-41 @1024
+meriam-pantai-5inci-41
+peluru-meriam-5inci-51 @512
+perusak-kamikaze-41 @1024
+perusak-kamikaze-41-haluan @1024
+perusak-kamikaze-41-buritan @1024
+perusak-mutsuki-41 @1024
+perusak-mutsuki-41-hancur @1024
+pemburu-wake-41 @1024
+atol-wake-udara @1024
+landasan-karang-pasifik @1024
+peta-pasifik-41 @1024
+semak-pasifik-papan
+genggam-teropong-dua @512
+telepon-lapangan-44 @512
+kapal-induk-pulau-kiri-39 @1024
+penukik-bersepatu-41 @1024
+pemburu-lincah-induk-40 @1024
+kapal-induk-cerobong-raksasa-41 @1024
+kapal-perusak-42 @1024
+sekoci-pendarat-asia-37 @1024
+pengebom-cerutu-41 @1024
+genggam-kunci-inggris @512
+gagang-telepon-kapal @512
+senapan-tripo @512

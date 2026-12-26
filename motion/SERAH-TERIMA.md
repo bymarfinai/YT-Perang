@@ -242,9 +242,11 @@ Versi pertama 041–048 (sesi lain) ditolak user: pesawat menembus kapal, pesawa
    - **Orang di depan alat harus memegangnya.** Duduk: `{duduk: {maju, tangan, kerja}}`. Berdiri: `{pegang: {tangan: [samping, tinggi, depan], kerja}}`. `kerja` = `setir`, `putar`, `tulis`, atau `ketik`; `tanganLeft`/`tanganRight` untuk letak sendiri per tangan. Rodanya ikut berputar searah tangan.
    - **Isi klip dilihat dari awal sampai habis, jangan percaya namanya** (temuan sesi 045). Yang sekarang dibereskan otomatis saat memanggang: klip membidik/merunduk/siaga yang dipotong hanya memakai jendela mantapnya (dulu badan memutar 50–80° atau jongkok lalu berdiri lagi, dan larasnya menyamping di detik pertama); `run` tidak lagi 0,7 m di depan titik pijaknya. Laras kini lurus ke +z orangnya, jadi putaran `ry` yang dulu dipakai untuk mengoreksi arah tembak harus dihapus.
    - Klip `tripo:sit` membungkuk dalam di detik 2,3–6,4: orang duduk yang bekerja pakai `sikap: [6.7, .06]` (046). Tangan sampai ke titik tanpa memanggang ulang: `motion/kit/raih.js` (049).
+   - Baling berbilah tiga harus diberi `poros` di `formaAktor` (`poros: {baling: [x, y, z]}`). Tanpa itu pusat putarnya titik tengah kotak benda, meleset seperempat panjang bilah, dan balingnya bergoyang (ketahuan di 052).
    - Yang tetap harus diingat: `greet_01` itu jalan di tempat sambil hormat, bukan menunjuk; lari jangan dipercepat lebih dari sekitar 1,4 kali; orang yang tiba atau pergi harus berlari atau berjalan, tidak meluncur dengan pose diam.
    - Kapal atau kendaraan yang menabrak harus melambat sesudahnya, dan orang di atasnya terlempar ke depan.
    - Orang yang cuma berdiri dengan tangan menggantung dan menghadap kamera tidak dihitung sebagai "ramai". Beri kata kerja: menunjuk, mengoper, berlari, membidik, menulis.
+   - **`tripo:sit` hanya tegak di detik 0–1,9** (juga 6,9–9). Di antaranya badan membungkuk dalam (kepala turun sekitar 18 cm, maju 25 cm). Potongan 2,0–6,8 yang lama kelihatan benar cuma karena membeku di gambar terakhir; sejak klip tenang bolak-balik, orangnya tenggelam di kokpit. Pakai `["tripo:sit", 0, 1.9, …]`, geraknya dari `kerja`, `campur`, dan `tengok` (ketahuan di 052).
    - Dua orang dengan klip yang sama di satu layar: geser waktunya paling sedikit 0,7 detik dan bedakan kecepatannya.
    - Orang naik, turun, atau memanjat: jejaknya di luar badan kendaraan sepanjang gerak, periksa 6 gambar per detik.
    - Jangan dipakai untuk orang yang gugur, dan tanpa mengubah efek layar.
@@ -252,6 +254,7 @@ Versi pertama 041–048 (sesi lain) ditolak user: pesawat menembus kapal, pesawa
     - Yang paling sering menurunkan nilai: adegan yang tidak mengubah apa-apa (C) dan adegan yang mengulang gambar sebelumnya (E). 044 punya lima adegan "masih menembak" dan ceritanya cuma 8,0 walau gambarnya bersih.
     - Angka `cek-bidikan.cjs` bukan target. Memotong adegan tiap 2 detik supaya angkanya naik membuat cerita 043–052 terasa beda dari 039 dan 041.
 22. **Tangan dan tembus adalah syarat mutlak, sudut kamera ikut dinilai** (permintaan user, 26 Des). Cara dan contohnya di `motion/KARTU-SKOR.md`: `pegang()`, `cek-tembus.cjs <EP> --tangan 48`, enam pertanyaan sudut, `motion/SUDUT.md`.
+23. **Dua jebakan tokoh stok** (dari 047, sudah dicek): `lirik: 1` memakai gambar mulut bicara, jadi muka takut terlihat tersenyum; untuk orang diam pakai `lirik: -1` atau `tengok`, dan simpan `lirik: 1` untuk yang sedang bicara. Tokoh tambahan wajib ikut disembunyikan di awal tiap frame (masukkan ke daftar orang adeganmu), kalau tidak ia tertinggal di adegan lain.
 
 ## 5. Alur kerja baru: ASET DULU, baru animasi
 

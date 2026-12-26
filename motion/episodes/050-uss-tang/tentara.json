@@ -1,0 +1,412 @@
+{
+ "_": "Awak kapal selam Amerika 1944 (racikan dari komponen stok: kemeja biru, celana biru tua, topi pelaut/kupluk; tanpa lambang) dan awak kapal perusak. Kapten hanya dari belakang.",
+ "raut": [
+  "neutral",
+  "worried",
+  "stern",
+  "tegang",
+  "takut",
+  "sad",
+  "shock"
+ ],
+ "klip": {
+  "diam": [
+   "tripo:idle",
+   0,
+   5,
+   "tegang",
+   8
+  ],
+  "toleh": [
+   "tripo:look_around",
+   0,
+   7,
+   "worried",
+   8
+  ],
+  "aba": [
+   "tripo:greet_01",
+   0,
+   0,
+   "tegang"
+  ],
+  "takut": [
+   "tripo:afraid",
+   0,
+   2.6,
+   "takut"
+  ],
+  "kaget": [
+   "tripo:frightened",
+   0,
+   3.3,
+   "shock"
+  ],
+  "tegak": [
+   "tripo:shoot",
+   0,
+   0,
+   "tegang"
+  ],
+  "tarik": [
+   "tripo:chop",
+   0,
+   0,
+   "tegang"
+  ],
+  "panjat": [
+   "tripo:climb",
+   0,
+   0,
+   "tegang"
+  ],
+  "renang": [
+   "tripo:swim",
+   0,
+   0,
+   "tegang"
+  ],
+  "tunggu": [
+   "tripo:wait",
+   0,
+   5,
+   "worried",
+   8
+  ],
+  "lesu": [
+   "tripo:depressed",
+   0,
+   4,
+   "sad",
+   8
+  ],
+  "kerja": [
+   "tripo:clap",
+   0,
+   3,
+   "stern",
+   10
+  ],
+  "angkat": [
+   "tripo:lift_heavy",
+   0,
+   4.5,
+   "tegang"
+  ],
+  "duduk": [
+   "tripo:sit",
+   2.0,
+   6.8,
+   "sad",
+   10
+  ],
+  "lari": [
+   "tripo:run",
+   0,
+   0,
+   "tegang"
+  ],
+  "seru": [
+   "tripo:complain_01",
+   0,
+   4,
+   "tegang"
+  ]
+ },
+ "orang": {
+  "kp": {
+   "resep": "nelayan",
+   "ubah": {
+    "nama": "Kapten",
+    "kulit": "#eebd98",
+    "rambut": "#3a2a20",
+    "gaya": "cepak",
+    "topi": "pet",
+    "janggut": "",
+    "kumis": null,
+    "pola": "",
+    "atasan": "kemeja",
+    "baju": "#a89668",
+    "kaos": "#a89668",
+    "lengan": "",
+    "celana": "#a08e62",
+    "sepatu": "#1f1b1b",
+    "warnaTopi": "#a89668",
+    "pitaTopi": "#5a4a30"
+   },
+   "klip": [
+    "diam",
+    "aba",
+    "toleh",
+    "duduk",
+    "renang"
+   ]
+  },
+  "a1": {
+   "resep": "nelayan",
+   "ubah": {
+    "nama": "Pengawas 1",
+    "kulit": "#f0c7a8",
+    "rambut": "#8a5a2e",
+    "gaya": "cepak",
+    "topi": "pelaut",
+    "janggut": "",
+    "kumis": null,
+    "pola": "",
+    "atasan": "kemeja",
+    "baju": "#7f98b4",
+    "kaos": "#7f98b4",
+    "lengan": "gulung",
+    "celana": "#2c3850",
+    "sepatu": "#1f1b1b",
+    "warnaTopi": "#a9a79f"
+   },
+   "klip": [
+    "toleh",
+    "aba",
+    "takut",
+    "tegak",
+    "seru",
+    "kaget"
+   ]
+  },
+  "a2": {
+   "resep": "nelayan",
+   "ubah": {
+    "nama": "Pengawas 2",
+    "kulit": "#8a5a3a",
+    "rambut": "#17110f",
+    "gaya": "cepak",
+    "topi": "kupluk",
+    "janggut": "",
+    "kumis": null,
+    "pola": "",
+    "atasan": "kemeja",
+    "baju": "#39435c",
+    "kaos": "#39435c",
+    "lengan": "",
+    "celana": "#2c3850",
+    "sepatu": "#1f1b1b",
+    "warnaTopi": "#28304a",
+    "pitaTopi": "#222a40"
+   },
+   "klip": [
+    "toleh",
+    "aba",
+    "takut",
+    "tegak",
+    "kaget",
+    "lari"
+   ]
+  },
+  "b1": {
+   "resep": "nelayan",
+   "ubah": {
+    "nama": "Awak 1",
+    "kulit": "#efc3a2",
+    "rambut": "#6b4526",
+    "gaya": "cepak",
+    "topi": "",
+    "janggut": "",
+    "kumis": null,
+    "pola": "",
+    "atasan": "kemeja",
+    "baju": "#8fa6be",
+    "kaos": "#8fa6be",
+    "lengan": "gulung",
+    "celana": "#2c3850",
+    "sepatu": "#1f1b1b"
+   },
+   "klip": [
+    "renang",
+    "tunggu",
+    "toleh",
+    "tegak",
+    "tarik",
+    "duduk",
+    "panjat",
+    "kerja",
+    "diam",
+    "takut"
+   ]
+  },
+  "b2": {
+   "resep": "nelayan",
+   "ubah": {
+    "nama": "Awak 2",
+    "kulit": "#d9a07a",
+    "rambut": "#2a1e18",
+    "gaya": "cepak",
+    "topi": "",
+    "janggut": "pendek",
+    "kumis": null,
+    "pola": "",
+    "atasan": "jersey",
+    "baju": "#e6e0d0",
+    "kaos": "#e6e0d0",
+    "lengan": "pendek",
+    "celana": "#2c3850",
+    "sepatu": "#1f1b1b"
+   },
+   "klip": [
+    "renang",
+    "tunggu",
+    "toleh",
+    "kerja",
+    "takut",
+    "duduk",
+    "panjat",
+    "diam"
+   ]
+  },
+  "b3": {
+   "resep": "nelayan",
+   "ubah": {
+    "nama": "Awak 3",
+    "kulit": "#f3cdb4",
+    "rambut": "#b5622c",
+    "gaya": "acak",
+    "topi": "",
+    "janggut": "",
+    "kumis": null,
+    "pola": "",
+    "atasan": "kemeja",
+    "baju": "#6d87a4",
+    "kaos": "#6d87a4",
+    "lengan": "gulung",
+    "celana": "#2c3850",
+    "sepatu": "#1f1b1b"
+   },
+   "klip": [
+    "kaget",
+    "renang",
+    "tunggu",
+    "lesu",
+    "kerja",
+    "angkat",
+    "duduk",
+    "panjat",
+    "diam"
+   ]
+  },
+  "b4": {
+   "resep": "nelayan",
+   "ubah": {
+    "nama": "Awak 4",
+    "kulit": "#7a4c30",
+    "rambut": "#17110f",
+    "gaya": "cepak",
+    "topi": "",
+    "janggut": "",
+    "kumis": null,
+    "pola": "",
+    "atasan": "jersey",
+    "baju": "#dcd6c4",
+    "kaos": "#dcd6c4",
+    "lengan": "pendek",
+    "celana": "#343c50",
+    "sepatu": "#1f1b1b"
+   },
+   "klip": [
+    "renang",
+    "tunggu",
+    "tegak",
+    "lesu",
+    "kerja",
+    "duduk",
+    "panjat",
+    "diam",
+    "takut"
+   ]
+  },
+  "b5": {
+   "resep": "nelayan",
+   "ubah": {
+    "nama": "Awak 5",
+    "kulit": "#e8b48f",
+    "rambut": "#4a3222",
+    "gaya": "rapi",
+    "topi": "",
+    "janggut": "",
+    "kumis": "#4a3222",
+    "pola": "",
+    "atasan": "kemeja",
+    "baju": "#7f98b4",
+    "kaos": "#7f98b4",
+    "lengan": "gulung",
+    "celana": "#2c3850",
+    "sepatu": "#1f1b1b",
+    "bentukKumis": "sikat"
+   },
+   "klip": [
+    "renang",
+    "tunggu",
+    "takut",
+    "angkat",
+    "duduk",
+    "panjat",
+    "diam",
+    "toleh"
+   ]
+  },
+  "s1": {
+   "resep": "nelayan",
+   "ubah": {
+    "nama": "Awak perusak 1",
+    "kulit": "#dcab7c",
+    "rambut": "#17110f",
+    "gaya": "cepak",
+    "topi": "pelautPita",
+    "janggut": "",
+    "kumis": null,
+    "pola": "",
+    "atasan": "kemeja",
+    "baju": "#e4dfd0",
+    "kaos": "#e4dfd0",
+    "lengan": "",
+    "celana": "#e4dfd0",
+    "sepatu": "#1f1b1b",
+    "warnaTopi": "#e4dfd0",
+    "pitaTopi": "#20242e",
+    "celanaPanjang": true
+   },
+   "klip": [
+    "diam",
+    "toleh",
+    "tarik",
+    "angkat",
+    "aba",
+    "tunggu"
+   ]
+  },
+  "s2": {
+   "resep": "nelayan",
+   "ubah": {
+    "nama": "Awak perusak 2",
+    "kulit": "#cf9c6e",
+    "rambut": "#17110f",
+    "gaya": "cepak",
+    "topi": "pelautPita",
+    "janggut": "",
+    "kumis": null,
+    "pola": "",
+    "atasan": "kemeja",
+    "baju": "#d8d3c2",
+    "kaos": "#d8d3c2",
+    "lengan": "",
+    "celana": "#e4dfd0",
+    "sepatu": "#1f1b1b",
+    "warnaTopi": "#d8d3c2",
+    "pitaTopi": "#20242e",
+    "celanaPanjang": true
+   },
+   "klip": [
+    "diam",
+    "toleh",
+    "tarik",
+    "angkat",
+    "tunggu"
+   ]
+  }
+ }
+}
