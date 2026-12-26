@@ -21,3 +21,5 @@ kapal-induk-cerobong-raksasa-41 @1024
 kapal-perusak-42 @1024
 sekoci-pendarat-asia-37 @1024
 pengebom-cerutu-41 @1024
+genggam-kunci-inggris @512
+gagang-telepon-kapal @512

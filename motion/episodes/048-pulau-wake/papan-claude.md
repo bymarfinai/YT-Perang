@@ -1,4 +1,6 @@
 # 048 — papan versi Claude (dibuat dari nol, 26 Des 2026)
+
+> Papan ini versi pertama (32 potongan). Susunan yang sekarang dipakai, 23 adegan dengan letak kamera dan pegangan tangannya, ada di `rencana.md`.
 Angka yang habis: jarak kapal ke pantai, 3.4 → 2.3 MILES → FIRE. Dunia: satu pos meriam yang sama dari awal sampai pulau jatuh; kawah di pasir tidak hilang, posnya kosong di akhir.
 
 | # | Orang & aksi | Bidikan | Judul / angka | Bunyi yang kelihatan sumbernya |
