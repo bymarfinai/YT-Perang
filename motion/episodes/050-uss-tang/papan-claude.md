@@ -22,10 +22,16 @@ Torpedonya listrik, jadi tanpa jejak putih: arahnya terbaca dari pendar laut yan
 | 15 lubang | tiga orang di lubang keluar, air naik → keluar di geladak | dalam → luar | 1 OUT … | air mengisi, gelembung |
 | 16 naik | orang naik mengikuti tali | bawah air, ke atas | 13 OUT | gelembung |
 | 17 pagi | lima orang di pelampung, kapal perusak datang | setinggi air | 5 | pagi, mesin mendekat |
-| 18 sembilan | yang selamat naik jala, awak kapal menarik | sisi lambung | 87 → 9 | air, tali |
+| 18 sembilan | yang selamat naik jala, awak kapal menunggu di pagar | sisi lambung | 87 → 9 | air, tali |
 | 19 tawanan | sembilan orang duduk membelakangi kamera, dijaga | geladak | — | angin, mesin |
 | 20 akhir | 23 garis lurus menyebar, satu melingkar balik, riaknya hilang | tegak dari atas, diam | 24 | dengung memudar |
 
 Gerak lambat: satu kali, di jeda narator sesudah "Five".
-Tanpa orang (sengaja): 1, 3, 4, 7, 9, 11 dari luar kapal; 20 karena laut kosong itulah ceritanya.
+Tanpa orang (sengaja): 1, 3, 7, 9, 11 karena yang dilihat kapal dan torpedonya dari luar; 20 karena laut kosong itulah ceritanya.
 Luka, api pada orang, dan yang gugur tidak diperlihatkan. Wajah kapten tidak pernah kelihatan.
+
+Temuan `cek-gerak.cjs` yang memang disengaja:
+- 0.55: torpedo keluar dari tabung, tertutup semburan udara.
+- 27.0 dan 53.4: pindah gambar di dalam adegan yang sama (anjungan ke bawah air, lubang keluar ke geladak luar).
+- 37.31: kapal menyentuh dasar laut.
+- 54.50: orang berikutnya muncul dari bawah geladak lewat lubang.

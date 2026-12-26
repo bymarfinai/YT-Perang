@@ -7,7 +7,7 @@ anj, atas, cina, tang, msn, ekor, hit = kt('its', 1) - .15, kt('and', 1) - .1, k
 TEN, FIVE, SLa, SLb = kt('ten') - .10, kt('five') - .10, kt('five') + .45, kt('it') - .09
 air, turun_, ruang, api_, alat, lub, kel, naik = kt('men') - .3, kt('goes') - .55, kt('now') - .3, kt('theres', 1) - .12, kt('so', 1) - .15, kt('go') - .55, kt('few') - .18, kt('thirteen') - .15
 pagi, semb, taw, akhir, DSR = kt('only', 1) - .1, kt('out', 3) - .12, kt('okanes') - .15, kt('shed') - .15, kt('feet'); W0 = .55; BUR = kt('everything') + .45
-tG0 = kt('fired', 1) - .05; tG1 = kt('on', 2) + .1; tL24 = kt('and', 9) - .05; tL25 = kt('back', 2) + .15
+tG0 = kt('fired', 1) - .05; tG1 = kt('on', 2) + .1; tL24 = kt('and', 10) - .05; tL25 = kt('back', 2) + .15
 def dengung(d, b, f=240., naik=0.):                      # motor listrik torpedo: dengung bernada + desis baling-baling
     t = T(d); u = t / d; g = f * (1 + naik * u); return tutup(norm(sum(nada(g * k * (1 + .004 * lambat(d, b + k, 6))) / k for k in (1, 2, 3, 5)) * .5 + saring(der(d, b), 500, 2600, 1) * lambat(d, b + 9, 28, .3, 1) * .8), .1, .1)
 def dalamair(d, b, v=1.): return tutup(coklat(d, b, 160) * .25 * v + saring(der(d, b + 1), 120, 520, 1) * lambat(d, b + 2, 1.5, .3, 1) * .5 * v, .06, .1) * ALAS
@@ -66,3 +66,5 @@ C(tL24, dengung(tL25 - tL24, 330, 210, .35) * np.linspace(.4, 1.2, N(tL25 - tL24
 C(tL25 + 1.4, jantung(334), .5, 0, .2)
 C.minggir(K, 16)
 C.simpan(sys.argv[1])
+
+if os.environ.get('CEKT'): print({k: round(float(v), 2) for k, v in dict(anj=anj, atas=atas, cina=cina, tang=tang, msn=msn, ekor=ekor, hit=hit, TEN=TEN, FIVE=FIVE, SLa=SLa, SLb=SLb, air=air, turun=turun_, ruang=ruang, api=api_, alat=alat, lubang=lub, kel=kel, naik=naik, pagi=pagi, semb=semb, taw=taw, akhir=akhir, DSR=DSR, tG0=tG0, tG1=tG1, tL24=tL24, tL25=tL25, TOTAL=TOTAL).items()})
