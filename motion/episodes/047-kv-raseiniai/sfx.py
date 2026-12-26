@@ -2,11 +2,11 @@
 # Pakai (root repo): <venv numpy+scipy>/python motion/episodes/047-kv-raseiniai/sfx.py <keluar.wav>
 import sys, os; R = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../..')); sys.path.insert(0, R + '/motion/kit')
 from suara import *
-KF = R + '/output/mf/047-kv-raseiniai/kata.js'; kt = kata(KF); TOTAL = kt('names') + 4.0; C = Campur(TOTAL)
+KF = R + '/output/mf/047-kv-raseiniai/kata.js'; kt = kata(KF); TOTAL = 70.6; C = Campur(TOTAL)
 celah, incar, hujan, getar, besar, antre, kv = kt('and') - .1, kt('so') - .15, kt('shell') - .2, kt('nothings') - .1, kt('but') - .15, 16.21, kt('and', 2) - .1
 pak, kenaA, menara, balas, mundur, putar, malam = kt('first') - .2, 29.15, kt('then') - .15, 32.94, kt('next') - .2, kt('gets') - .62, kt('then', 1) - .2
 BOOM = kt('big') - .08; ledakM, pagi, ringan, siap, tembus, dekat = BOOM - .34, 49.42, kt('light') - .35, kt('while') - .1, kt('goes') - .65, kt('soldiers', 1) - .2
-SLa, SLb, GR = 61.72, 63.86, kt('push') - .42; makam = kt('commander') - .6; RED = 67.2; T88, TT1, TT2 = kt('goes') - .87, kt('goes') - .30, kt('through', 1) + .30
+SLa, SLb, GR = 61.72, 63.86, kt('push') - .42; akhir = 67.75; RED = 67.2; T88, TT1, TT2 = kt('goes') - .87, kt('goes') - .30, kt('through', 1) + .30
 def senyap(d, b=1): return tutup(angin(d, b, .15) * .5 + saring(der(d, b + 7), 3800, 5200, 1) * lambat(d, b + 8, 9, 0, 1) ** 3 * .25, .1, .2)   # angin ladang + serangga
 def pelat(b, f=1.): return norm(kena(b, 2) + .8 * np.pad(denting(b + 1, (310 * f, 790 * f, 1370 * f, 2350 * f), .28), (0, max(0, len(kena(b, 2)) - len(denting(b + 1, (310 * f, 790 * f, 1370 * f, 2350 * f), .28)))))[:len(kena(b, 2))])
 def lonceng(b, f=1.): return denting(b, (240 * f, 610 * f, 1180 * f, 1990 * f, 3300 * f), .42)             # peluru memantul dari baja tebal: badan tank berdengung
@@ -64,9 +64,8 @@ C(SLb, tutup(saring(erang(.35, 333, 72, 2.0), 80, 2600), .02, .1), .8, 0, .2, 'w
 # 22 waktu normal kembali: sepatu di atas pelat, granat didorong, ledakan teredam di dalam
 C(GR, gedebuk(340, 56, .25), 1.0, 0, .2, 'naik ke tank'); C(GR + .04, denting(341, (260, 640, 1100), .2), .55, 0, .2); C(GR + .25, langkah(3, .16, 342), .3); C(GR + .85, denting(343, (520, 1250, 2300), .06), .4, -.2, .1, 'granat masuk'); C(GR + 1.2, denting(344, (480, 1150, 2100), .06), .4, .2, .1); C(66.05, langkah(4, .18, 345), .28, -.3); C(66.62, gedebuk(346, 78, .14), .6, .3)
 C.redam(RED - .2, .2, .3); C(RED, saring(ledak(350, 1.8), None, 520), 1.6, 0, .25, 'ledakan di dalam'); C(RED, gedebuk(351, 40, .45), 1.1); C(RED + .05, lonceng(352, .5), .6, 0, .4); C(RED + .2, desis(1.0, 353), .16)
-# 23 makam: angin, burung, sunyi; satu dentang pelan di akhir
-C(makam, angin(TOTAL - makam, 360, .5) * np.linspace(.8, 1, N(TOTAL - makam)), .85); C(makam, senyap(TOTAL - makam, 361), .35); C(68.6, kertas(362, .4), .10)
-[C(t, tutup(nada(f + 600 * np.sin(TAU * 9 * T(.22)), .22), .03, .08), .035, p, .4) for t, f, p in ((69.4, 3300, -.5), (69.75, 3500, -.5), (72.1, 3100, .6), (72.45, 3400, .6), (76.3, 3200, -.4))]
-C(kt('names') + 1.1, denting(370, (196, 392, 588, 790), .9), .30, 0, .45, 'dentang penutup')
+# akhir gantung: angin, bara, lalu satu dentang rendah saat gambar menggelap
+C(akhir, angin(TOTAL - akhir, 360, .5) * np.linspace(.8, 1, N(TOTAL - akhir)), .85); C(akhir, senyap(TOTAL - akhir, 361), .35)
+C(69.0, denting(370, (98, 196, 294, 395), .9), .34, 0, .45, 'dentang penutup')
 C.minggir(KF, 11)   # narator tetap jelas di tengah tembakan
 C.simpan(sys.argv[1])

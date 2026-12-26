@@ -98,3 +98,9 @@ Susunan per adegan sekarang ada di `rencana.md` (kalimat, awal → akhir, letak 
 - **Lengan baju kosong** (9, 22): klip jongkok potongan `tripo:shoot` mengerutkan lengan kanan sampai seperempat. Diganti `⚔merunduk-bidik` yang ditegakkan. `cek-tembus.cjs` sekarang punya temuan `KERUT`.
 - 22: kedua granat dan kedua tangan kelihatan. 21: tiang antena tidak lagi melintas di depan lensa. 9: orang ketiga menyiapkan peluru berikutnya, dulu menggenggam udara.
 - Juri tidak menilai ulang; angka di `skor.json` milik putaran 4.
+
+## Putaran 6 (26 Des 2026): berhenti di adegan 22, atas permintaan user
+
+- Adegan 23 (makam) dan dua kalimat terakhir narasi dibuang. Video selesai di "and it's over.": tank berasap, tentara menatap, gelap di 70,6 dtk.
+- Ending gantung ini pilihan user untuk 047 saja; aturan umum "ending tidak boleh gantung" tetap berlaku untuk episode lain.
+- `voice.mp3`, `words.json`, dan `narasi.txt` di `episodes/047-kv-raseiniai/` ikut dipotong. Versi lengkapnya ada di riwayat git (commit 573d54d1).
