@@ -2,9 +2,9 @@
 # Pakai (root repo): <venv numpy+scipy>/python motion/episodes/049-u559/sfx.py <keluar.wav>
 import sys, os; R = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../..')); sys.path.insert(0, R + '/motion/kit')
 from suara import *
-import json; KF = R + '/output/mf/049-u559/kata.js'; kt = kata(KF); AKHIR = [k for k in json.loads(open(KF).read().split('window.KATA=')[1].rstrip().rstrip(';'))][-1]['t0']; TOTAL = AKHIR + 4.2; C = Campur(TOTAL)
+import json; KF = R + '/output/mf/049-u559/kata.js'; kt = kata(KF); AKHIR = [k for k in json.loads(open(KF).read().split('window.KATA=')[1].rstrip().rstrip(';'))][-1]['t0']; TOTAL = AKHIR + 4.1; C = Campur(TOTAL)
 lompat, naik, apung, buru, muncul, laci, sandi, ambil, oper, kantin = kt('crew') - .3, kt('waters') - .3, kt('nobody') - .15, kt('october') - .35, kt('finally') - .15, kt('somewhere') - .3, kt('havent') - .55, kt('tony') - .3, kt('hand') - .3, kt('works') - .25
-trip1, trip2, trip3, SLa, jatuh, tenggelam, bawah, kepala, buku, meja, tutup_ = kt('thats') - .15, kt('two') - .15, kt('higher', 1) - .12, kt('three') + .28, kt('theyre') - .18, kt('sinks') - .3, kt('brown', 1) - .15, kt('free') - .30, kt('saved') - .22, kt('codebreakers') - .35, kt('only') - .3
+trip1, trip2, trip3, SLa, jatuh, tenggelam, bawah, kepala, buku, meja = kt('thats') - .15, kt('two') - .15, kt('higher', 1) - .12, kt('three') + .28, kt('theyre') - .18, kt('sinks') - .3, kt('brown', 1) - .15, kt('free') - .30, kt('saved') - .22, kt('codebreakers') - .35
 def ruang(a, z, v, b, deras=.5):   # di dalam kapal selam: air tercurah dari tangga dan pipa, lambung mengerang, tetesan
     v *= .58; d = z - a + .08; C(a - .04, selang(d, b), v * (.45 + .75 * deras), .25, .22); C(a, saring(selang(d, b + 1), None, 700), v * (.6 + deras), -.2, .15); C(a, gemericik(d, b + 2, 26 + 40 * deras), v * .55, -.35, .3); C(a, coklat(d, b + 3, 120), v * .16)
 def malam(a, z, v, b, besar=1.): v *= .75; C(a - .04, laut(z - a + .08, b, besar), v); C(a, angin(z - a, b + 1, .3), v * .35)
@@ -57,7 +57,7 @@ C(kepala + .60, gedebuk(256, 90, .08), .5, .1, .1, 'dicengkeram'); C(kepala + .4
 # 16 bundel selamat; laut menutup
 malam(buku, meja, .9, 260, 1.1); C(kt('books') - .05, gedebuk(262, 84, .08), .5, 0, .15); dayung(buku + .3, meja, 263, .34)
 # 17 meja pemecah sandi: jam dinding, pensil per huruf
-d = tutup_ - meja; C(meja, saring(coklat(d, 270, 180), None, 220), .16); [C(meja + .2 + .5 * i, denting(271, (1500, 2900), .014), .13, -.4, .15, 'jam dinding') for i in range(int(d / .5))]; [C(meja + (i + 1) / 3.1, saring(der(.13, 272 + i), 1800, 6000) * lambat(.13, 273 + i, 40, .2, 1), .34, .15, .05, 'pensil') for i in range(12) if (i + 1) / 3.1 < d]; C(meja + .3, kertas(290, .3), .28, .2)
-# 18 fajar: laut tenang, mesin jauh, angin; berakhir dengan satu dentang jauh sesudah kalimat terakhir
-d = TOTAL - tutup_; C(tutup_ - .04, laut(d, 300, .9) * np.linspace(1, .8, N(d)), .8); C(tutup_, angin(d, 301, .7), .6); C(tutup_, saring(mesin(d, 302), None, 260), .55); [C(tutup_ + t, camar(303 + i), .10, p, .4) for i, (t, p) in enumerate(((1.6, .5), (5.9, -.4)))]; C(kt('16', 1) + .02, gedebuk(306, 52, .25), .55, 0, .3); C(AKHIR + 1.0, denting(307, (330, 662, 1010), 1.0), .42, 0, .6, 'lonceng kapal'); C(AKHIR + 1.02, gedebuk(308, 44, .35), .5, 0, .3)
+d = TOTAL - meja; C(meja, saring(coklat(d, 270, 180), None, 220), .16); [C(meja + .2 + .5 * i, denting(271, (1500, 2900), .014), .13, -.4, .15, 'jam dinding') for i in range(int(d / .5))]; [C(meja + (i + 1) / 3.1, saring(der(.13, 272 + i), 1800, 6000) * lambat(.13, 273 + i, 40, .2, 1), .34, .15, .05, 'pensil') for i in range(12) if (i + 1) / 3.1 < d]; C(meja + .3, kertas(290, .3), .28, .2)
+# penutup (adegan 21 dilepas atas permintaan user): satu dentang jauh sesudah kalimat terakhir
+C(AKHIR + 1.0, denting(307, (330, 662, 1010), 1.0), .42, 0, .6, 'lonceng'); C(AKHIR + 1.02, gedebuk(308, 44, .35), .5, 0, .3)
 C.minggir(KF, 13); C.simpan(sys.argv[1])

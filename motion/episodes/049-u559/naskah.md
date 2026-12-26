@@ -1,5 +1,5 @@
 # 049 — U-559 (naskah)
-Versi urgensi dari `docs/NASKAH-049-052.md`, tidak diubah.
+Versi urgensi dari `docs/NASKAH-049-052.md`, hanya dipotong di akhir.
 
 > You're inside an enemy submarine, it's sinking, and you can't leave without the books.
 
@@ -17,4 +17,4 @@ Versi urgensi dari `docs/NASKAH-049-052.md`, tidak diubah.
 
 > But they saved the books. And that got the codebreakers back in, right up to the end of the war.
 
-> And the only one who made it out was sixteen. He'd lied about his age to be there.
+*(Kalimat penutup "And the only one who made it out was sixteen…" dan adegan 21 dilepas atas permintaan user, 26 Des.)*

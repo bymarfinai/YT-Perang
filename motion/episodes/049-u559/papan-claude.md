@@ -4,6 +4,8 @@
 
 **Tempat (4):** A ruang kendali (satu ruangan yang sama, airnya naik terus, miringnya bertambah) · B laut malam: kapal selam, kapal perusak, sekoci · C bawah air (satu potongan) · D meja pemecah sandi.
 
+**Perubahan sesudah pratinjau 3 (26 Des):** atas permintaan user video selesai di adegan 20; adegan 21 dan kalimat "And the only one who made it out was sixteen…" dilepas (VO, `words.json`, dan narasi ikut dipotong; versi utuhnya ada di riwayat git). Penutupnya: huruf selesai, tangan menjauh, satu dentang jauh. Panjang 62,7 dtk. Narator digeser ke `at: .4` supaya pas dengan subtitle dan gambar (`cek-vo.py`). SFX dibuat dengan kuat 3,5 di `sfx-heboh.sh` (bukan 5), karena tanpa adegan 21 yang tenang campurannya jadi lebih menekan narator. Kartu skor 9,3 dinilai waktu adegan 21 masih ada; versi 20 adegan belum dinilai ulang.
+
 **Yang berlaku sekarang: pratinjau 3** (rencana lengkapnya di `rencana.md`). Tabel lama di bawahnya milik pratinjau 2, disimpan sebagai riwayat.
 
 | # | Yang terjadi (pratinjau 3) | Kamera |
@@ -27,7 +29,7 @@
 | 18 kepala | kepala menyembul, kedua lengannya digenggam | setinggi air, dari belakang |
 | 19 buku | bundel terakhir ditaruh di tumpukan | dari permukaan tumpukan buku |
 | 20 meja | huruf muncul satu per satu | tegak di atas kertas |
-| 21 tutup | Brown sendirian, tiga cangkir di peti | jauh, lalu dari balik cangkir |
+| ~~21 tutup~~ (dilepas) | Brown sendirian, tiga cangkir di peti | jauh, lalu dari balik cangkir |
 
 **Hasil periksa pratinjau 3 (26 Des):** `cek-tembus` NEMBUS 0 (tadinya 7), juga pada langkah 0,15 dtk; sisanya 2–3 temuan ringan kaki (orang melompat dan berenang) · tiap kotak `--tangan 48` dilihat · `cek-titik` 0 dari 86 · `cek-pub` lulus · puncak suara 0,92, tidak pecah.
 **Temuan gerak yang dijelaskan:** 2,75 = pergantian bidikan di 1; 20,10 dan 52,45 = memang menyembul cepat; 28,29 = buku terbuka diganti buku tertutup; 30,21 dan 31,41 = bundel dan orangnya muncul di balik tumpukan; 35,10 dan 39,50 = akhir serah terima.
