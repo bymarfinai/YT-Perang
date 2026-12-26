@@ -1,7 +1,7 @@
 # 051 — papan versi Claude (versi 20 adegan, 26 Des 2026)
 Menggantikan papan 22 adegan sebelumnya (ada di riwayat git). Isi cerita per adegan: `rencana.md`; nilai juri: `skor.json`.
 
-**Versi gantung (user, 26 Des): videonya berhenti di adegan 14, total 52,2 dtk.** Sesudah "across the snow." tidak ada narator lagi: jam muncul lagi di 00:00, tiga pengebom gelombang terakhir lewat di atas orang yang lari menuju lubang, lalu gelap dan suaranya putus. Adegan 15–20 tetap ada di kode tapi tidak tampil; versi lengkapnya di commit `15348879`. Suara dan kata lengkap: `voice-penuh.mp3` dan `words-penuh.json` di `episodes/051-penjara-amiens/`.
+**Versi gantung (user, 26 Des): videonya berhenti di adegan 14, total 52,7 dtk.** Sesudah "across the snow." tidak ada narator lagi: jam muncul lagi di 00:00, tiga pengebom gelombang terakhir lewat di atas orang yang lari menuju lubang, lalu gelap dan suaranya putus. Adegan 15–20 tetap ada di kode tapi tidak tampil; versi lengkapnya di commit `15348879`. Suara dan kata lengkap: `voice-penuh.mp3` dan `words-penuh.json` di `episodes/051-penjara-amiens/`.
 
 Yang habis: 10 menit menuju gelombang pengebom terakhir. **Angka jamnya dramatisasi.** Nolnya tepat di gerak lambat, saat orang keluar dari lubang.
 Dunia: satu ladang salju. Penjara salib di titik nol, tembok belakang di z = −48. Lubang, puing, asap, dan jejak kaki menetap sampai akhir.

@@ -29,3 +29,10 @@ Papan: `motion/episodes/051-penjara-amiens/papan-claude.md`. Durasi 67,8 dtk, 20
 - Suara: PLAFON=.85; median narator di atas efek sekitar 15 dB, tidak pecah.
 - Belum dicek: didengar telinga manusia, diputar di HP, MP4.
 - Pratinjau privat: https://claude.ai/artifact/4RCfi1UT1PhKNXSeQrzvrv
+
+## Versi gantung (user, 26 Des: "sampai 14 aja biar ngegantung")
+- 14 adegan, 52,7 dtk. Penutup baru: jam 00:00 muncul lagi, tiga pengebom lewat di atas orang yang lari, gelap, suara putus.
+- Pratinjau privat: https://claude.ai/artifact/QNSfuzZiC6785FcNV6LsTc. Pratinjau versi 20 adegan tetap di tautan di atas.
+- Gerbang: titik rusak 0 dari 66, NEMBUS 0, halaman lulus, jeda akhir 3,3 dtk. Suara: median 15,3 dB, tidak pecah.
+- Belum dinilai juri lagi; nilai 10,2 milik versi 20 adegan. Menunggu penilaian user.
+- Kode versi 20 adegan: commit `15348879`.

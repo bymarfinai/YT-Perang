@@ -2,7 +2,7 @@
 # Pakai (root repo): <venv numpy+scipy>/python motion/episodes/051-penjara-amiens/sfx.py <keluar.wav>
 import sys, os; R = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../..')); sys.path.insert(0, R + '/motion/kit')
 from suara import *
-K = R + '/output/mf/051-penjara-amiens/kata.js'; kt = kata(K); TOTAL = 52.2; C = Campur(TOTAL)
+K = R + '/output/mf/051-penjara-amiens/kata.js'; kt = kata(K); TOTAL = 52.7; C = Campur(TOTAL)
 A = lambda w, n=0, d=.1: kt(w, n) - d
 perintah, tiang, jam, peta, halaman, rendah, bom = A('and', 1), A('but'), A('its', 0, .32), A('its', 1, .12), A('more'), A('the', 4), A('the', 6)
 asap, gedung, pintu, palka, kokpit, tombol, lari = A('nobody'), A('the', 8), A('blow'), A('and', 4), A('up'), A('its', 2, .06), A('running', 0, .06); AKHIR = TOTAL - .45   # versi gantung: berhenti di adegan 14; suara adegan 15-20 ada di riwayat git (commit 15348879)
@@ -55,8 +55,8 @@ d = lari - SLa; C(SLa - .02, gedebuk(190, 40, .4), .8, 0, .3); C(SLa, tutup(sari
 [C(SLa + .5 + .42 * i, saring(langkah(1, .3, 194 + i), 150, 1400), .22, (-.3, .3)[i % 2], .35, 'langkah lambat') for i in range(4)]
 # waktu normal dari udara: puluhan orang lari di padang salju
 C(lari - .02, gedebuk(200, 44, .4), .8, 0, .25); lewat_(lari + .5, 201, .55, 0, 114, 2.0, 5, 160); terbang_(lari, TOTAL, .7, 202, 60); orang(lari, TOTAL, .7, 204, .22); dingin(lari, TOTAL, .7, 207); C(lari + .1, saring(sorak(1.5, 208, 16), None, 2400), .28, 0, .2, 'orang berteriak')
-# akhir gantung: gelombang terakhir lewat di atas orang yang lari (50.7 dtk), jantung, lalu putus mendadak
+# akhir gantung: gelombang terakhir lewat di atas orang yang lari (51.1 dtk), jantung, lalu putus mendadak
 C(49.55, tutup(radial(AKHIR - 49.55, 400, 58, kasar=.9, rpm=lambda u: 1 + .10 * u), .9, .03) * lambat(AKHIR - 49.55, 401, 1, .9, 1), 1.0, 0, .02, 'gelombang terakhir mendekat')
-[lewat_(50.95 + .28 * i, 402 + i, 1.0, (0, -.5, .5)[i], (112, 104, 118)[i], 1.4, 5, 150) for i in range(3)]; [C(49.75 + .5 * i, jantung(405), .75, 0, .05, 'jantung') for i in range(4)]; C(AKHIR, gedebuk(406, 36, .5), .9, 0, .25, 'gelap')
+[lewat_(51.33 + .28 * i, 402 + i, 1.0, (0, -.5, .5)[i], (112, 104, 118)[i], 1.4, 5, 150) for i in range(3)]; [C(49.75 + .5 * i, jantung(405), .75, 0, .05, 'jantung') for i in range(5)]; C(AKHIR, gedebuk(406, 36, .5), .9, 0, .25, 'gelap')
 C.minggir(K, 9)   # narator tetap jelas di tengah ledakan
 C.simpan(sys.argv[1])
