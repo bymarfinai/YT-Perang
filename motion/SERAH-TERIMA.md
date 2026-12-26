@@ -154,6 +154,7 @@ Versi pertama 041–048 (sesi lain) ditolak user: pesawat menembus kapal, pesawa
 - [ ] `cek-campur.py`: narator tidak kalah oleh efek suara
 - [ ] tidak ada benda yang menembus benda lain, terutama tangan, pesawat di geladak, dan tali
 - [ ] tidak sepi (no. 15): tiap `SENDIRI`/`KOSONG` dari `cek-orang.cjs` punya alasan di papan, dan tiap orang kelihatan mengerjakan sesuatu
+- [ ] suara seheboh 041 (no. 16) dan tiap dentuman kelihatan di gambar pada detik yang sama (no. 17)
 - [ ] ending tidak gantung (no. 14): cerita terjawab, gambar terakhir selesai bergerak, suara tidak putus
 - [ ] bilang jujur ke user apa yang belum dicek; kelancaran di perangkat user tidak bisa diukur dari mesin kita
 
@@ -209,6 +210,21 @@ Versi pertama 041–048 (sesi lain) ditolak user: pesawat menembus kapal, pesawa
    - **Hemat:** satu resep orang ±2,3 MB di `tentara-data.js`, tapi salinannya (`tentara('a1', {benih: 2})`) gratis. 10–14 resep + salinan cukup untuk satu episode; yang jauh pakai salinan.
    - **Cek:** `node motion/tools/cek-orang.cjs <EP>` menghitung orang yang benar-benar kelihatan per adegan (ikut jalan di `gerbang.sh`). Tiap `SENDIRI` atau `KOSONG` harus punya alasan di papan.
    - Contoh memperbaiki 041 "tarik" (satu orang di haluan): dua orang mengulur tali tarik, satu memberi aba-aba tangan ke perusak, satu berlari membawa kabar, dua menengok air yang masuk di belakang.
+16. **SFX 041 adalah patokan** (user, 26 Des: "udh keren jadi pertahanan harus sebombastis itu"). Episode berikutnya minimal seheboh itu:
+   - Tiap ledakan berlapis (`ledak()`/`plume()`), didahului siulan pendek, dan suara lain disunyikan sesaat dengan `C.redam()` supaya dentumannya terasa besar.
+   - Sesudah dentuman ada ekornya: tanah atau air yang jatuh kembali, gema, besi yang mengerang. Alas (mesin, angin, air) tidak pernah kosong.
+   - Bandingkan dengan `motion/episodes/041-tanker-ohio/assets/audio/`, lalu tetap `sfx-heboh.sh` dan `cek-campur.py`.
+17. **Tiap bunyi besar punya gambarnya** (user: "VFX bisa ditambahin biar mendukung"): `motion/kit/efek.js`, pasang `/*@KIT efek*/` sesudah `langit` dan `laut`.
+   - `EFEK.bom` (kilat, gelombang kejut, tanah tersembur, gumpalan jatuh, asap), `EFEK.air`, `EFEK.moncong`, `EFEK.pelacak`, `EFEK.hujam`, `EFEK.ciprat`, `EFEK.guncang` untuk kamera. Cara pakai di kepala berkasnya.
+   - Detik ledakan di `ep.src` dan di `sfx.py` harus sama. Jumlah besar dan kecil dibedakan: tidak semua dentuman sebesar mungkin.
+   - Efek layar (bloom, grain, vignette, tilt-shift) tetap tidak disentuh.
+18. **Tanah, rumput, pohon, dan air tawar:** `motion/kit/alam.js` (permintaan user, 26 Des), pasang `/*@KIT langit*/ /*@KIT medan*/ … /*@KIT alam*/`.
+   - Isinya: tanah bertonjolan sungguhan, genangan becek, bekas ban/rantai/sepatu yang muncul tepat saat dilewati, kawah bom, rumput per helai kena angin, pohon fraktal 5 jenis, sungai mengalir dengan pantulan dan buih, partikel.
+   - Contoh lengkap: `motion/episodes/uji-alam/` (adegan uji, bukan episode). Gambarnya di `assets/alam/`, dibuat `motion/tools/panggang-alam.py`.
+   - `AL.pantul(cam)` paling akhir, sesudah semua tokoh dan kendaraan diatur. Hanya adegan yang ada airnya yang memakai `cermin: true`, karena dunianya digambar dua kali.
+   - Kendaraan dan orang yang melewati alur dalam memakai `AL.pijak()`, supaya tidak melayang.
+   - **Tidak lebay:** tidak semua tanah becek dan tidak semua adegan perlu sungai. Gurun, kota, atau geladak tidak memakai kit ini.
+   - **Status kit alam dan efek: belum disetujui user.** Jangan dipasang ke episode sebelum user menyetujui pratinjau `uji-alam`.
 
 ## 5. Alur kerja baru: ASET DULU, baru animasi
 
