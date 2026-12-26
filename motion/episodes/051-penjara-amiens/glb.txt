@@ -13,3 +13,6 @@ cemara-salju-papan
 pohon-gundul-salju-papan
 senapan-tripo @1024
 bom-250kg-39 @512
+tangan-tulis @512
+tangan-tahan @512
+tangan-pegang @512
