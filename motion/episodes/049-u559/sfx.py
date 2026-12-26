@@ -17,9 +17,9 @@ ruang(0, lompat, .62, 10, .35); C(.02, ledak(9, 1.1, .5), .55, .2, .3, 'dentum j
 C(-.04, tutup(selang(2.4, 24), .02, .9), .62, 0, .15, 'air dari palka'); [C(t, gemericik(.5, 25 + i, 80), .34, (-1) ** i * .3, .1, 'air bergolak') for i, t in enumerate((2.5, 3.3, 4.1))]
 z = kt('books') - .06; C(z - .06, saring(erang(.24, 26, 300, 1.), 220), .5, .15, .1, 'laci menyentak'); C(z + .10, gedebuk(27, 74, .10), .75, .15, .2, 'laci terbuka'); C(z + .11, denting(28, (420, 980, 1900), .09), .42, .2, .2)
 # 2 awaknya melompat; lampu sorot; tali jaring
-malam(lompat, naik, .8, 30, 1.2); C(lompat + .05, mesin(naik - lompat, 32), .42, -.3); [C(t, plume(33 + i, .25), v, p, .15, 'ceburan') for i, (t, v, p) in enumerate(((lompat + .16, .95, .1), (lompat + .85, .40, .3), (lompat + 1.35, .35, .5)))]; C(lompat + .3, corong(1.3, 37), .12, -.4, .2)
+malam(lompat, naik, .8, 30, 1.2); C(lompat + .05, mesin(naik - lompat, 32), .42, -.3); [C(t, plume(33 + i, .25), v, p, .15, 'ceburan') for i, (t, v, p) in enumerate(((lompat + 1.06, .95, .1), (lompat + 1.44, .70, .4)))]; C(lompat + .3, corong(1.3, 37), .12, -.4, .2)
 # 3 air tercurah; roda katup diputar
-ruang(naik, apung, .85, 40, .8); [C(t, saring(erang(.42, 44 + i, 330, 1.), 180), .36, -.35, .15, 'roda katup') for i, t in enumerate((naik + .15, naik + .75, naik + 1.25))]; erangan(naik + .3, 1.2, 47, 62, .5)
+ruang(naik, apung, .85, 40, .8); [C(t, saring(erang(.42, 44 + i, 330, 1.), 180), .36, -.35, .15, 'roda katup') for i, t in enumerate((naik + .15, naik + .75, naik + 1.25))]; C(naik + .66, denting(48, (520, 1240, 2100), .16), .60, -.3, .2, 'pipa pecah'); C(naik + .68, selang(apung - naik - .68, 49) * np.geomspace(1.3, .6, N(apung - naik - .68)), .80, -.35, .12, 'semburan pipa'); C(naik + .68, gedebuk(46, 80, .10), .6, -.3, .1); erangan(naik + .3, 1.2, 47, 62, .5)
 # 4 sekoci menempel di lambung
 malam(apung, buru, .85, 50, 1.2); dayung(apung + .2, buru, 52, .42); C(apung + .8, gedebuk(60, 72, .14), .5, .2, .2, 'sekoci membentur lambung'); C(apung + 2.0, gedebuk(61, 66, .14), .42, .2, .2); erangan(apung + .6, 2., 62, 52, .5, .3)
 # 5 perburuan: tong bom bergulir, tiga semburan raksasa
@@ -36,9 +36,9 @@ ruang(sandi, ambil, .55, 120, .3); [C(t, kertas(122 + i, .34), .34, (-1) ** i * 
 # 8 Fasson dan Grazier mengambil buku, lalu mengoper ke atas
 ruang(ambil, oper, .85, 130, .6); [C(t, gedebuk(134 + i, 100, .06), .40, .15, .15, 'buku ditumpuk') for i, t in enumerate((ambil + .5, ambil + 1.4, ambil + 2.4, ambil + 3.3))]; [C(t, gemericik(.6, 138 + i, 70), .55, -.2, .15, 'langkah di air') for i, t in enumerate((ambil + .2, ambil + 1.1, ambil + 2.0, ambil + 3.0, ambil + 3.8))]; erangan(ambil + 1.6, 1.8, 144, 52, .6)
 ruang(oper, kantin, .9, 150, .8); [C(t, denting(152 + i, (310, 720, 1330), .09), .32, .1, .3, 'anak tangga') for i, t in enumerate((oper + .2, oper + .75, oper + 1.3, oper + 1.8))]; C(kt('tommy') - .1, gedebuk(157, 96, .06), .4, .1, .2)
-# 9 bundel dioper ke sekoci
-malam(kantin, trip1, .85, 160, 1.2); dayung(kantin + .1, trip1, 162, .36); C(kantin + 1.4, gedebuk(168, 88, .08), .55, .1, .15, 'bundel diterima'); C(kantin + .5, gedebuk(169, 70, .14), .4, .25, .2)
-C(kantin + .15, denting(170, (310, 720, 1330), .09), .32, -.2, .2, 'anak tangga')
+# 9 kantin kapal: hangat dan tenang di antara dua ribut; cangkir digeser, diangkat, ditiup
+d = trip1 - kantin; C(kantin - .03, saring(mesin(d + .06, 160), None, 420), .62); C(kantin, saring(coklat(d, 161, 160), None, 260), .22); [C(kantin + t, saring(erang(.34, 162 + i, 520, .8), 400, 5000), .26, p, .08, 'cangkir digeser') for i, (t, p) in enumerate(((.10, -.2), (.34, .2)))]
+[C(kantin + t, denting(164 + i, f, .06), v, p, .12, 'cangkir') for i, (t, f, v, p) in enumerate(((.72, (1250, 2700, 4300), .30, -.2), (1.06, (1380, 2950, 4600), .22, -.3), (1.30, (1180, 2600, 4100), .22, .3)))]; C(kantin + .55, erang(1.3, 168, 150, .7), .16, .5, .3, 'lampu kabin berayun')
 # 10 tiga kali naik turun: air makin tinggi, makin deras, dentum hitungan makin berat
 for i, (a, z) in enumerate(((trip1, trip2), (trip2, trip3), (trip3, SLa))):
     ruang(a, z, .85 + .12 * i, 170 + 10 * i, .5 + .2 * i); C(a + .12, gedebuk(175 + 10 * i, 60 - 7 * i, .22 + .05 * i), .55 + .15 * i, 0, .3, 'trip'); erangan(a + .1, max(.6, z - a), 176 + 10 * i, 60 - 6 * i, .6 + .1 * i, (-1) ** i * .3); C(a + .3, denting(177 + 10 * i, (310, 720, 1330), .09), .34, .1, .3); C(a + .45, plume(178 + 10 * i, .22), .22, -.3, .2)
