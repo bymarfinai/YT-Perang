@@ -12,8 +12,8 @@ Yang habis: pita peluru di atas layar (penuh → ¾ → ½ → hampir habis → 
 | 7 hutan | 4 orang mundur, 4 menunggu di tepi hutan | dari hutan | — | langkah di salju |
 | 8 telepon | gagang telepon di telinga, tangan lain di senapan | belakang | — | suara di telepon, siul, ledakan |
 | 9 tembak | menembak sambil artileri jatuh | belakang samping | pita ¾ | **dentuman terbesar** (30,62), artileri |
-| 10 api | kendaraan ditelan api, dia tetap di atas | depan rendah, siluet | pita | api menggila |
-| 11 jauh | tank berbelok menjauh, jejaknya melengkung | dari atas | — | rantai menjauh |
+| 10 api | kendaraan ditelan api, dia tetap di atas | samping belakang rendah, api di antara dia dan musuh | pita | api menggila |
+| 11 jauh | tank berbelok menjauh, jejaknya melengkung | dari atas, dekat dua tank yang berbalik di antara prajuritnya | — | rantai menjauh |
 | 12 tentara | prajurit terus maju, menembak | setinggi orang | pita ½ | langkah rapat |
 | 13 kaki | dia tersentak, kembali memegang senapan | belakang | — | tok di pelat |
 | 14–16 jam1–3 | selongsong menumpuk, api membesar, langit makin gelap | samping, makin dekat tiap lompatan | 10 → 30 → ~60 MINUTES | satu dentum tiap lompatan |
@@ -30,3 +30,5 @@ Yang habis: pita peluru di atas layar (penuh → ¾ → ½ → hampir habis → 
 Gerak lambat: satu kali, dari 48,3 dtk sampai "So he climbs down" (jeda narator). Jam dunia 0,42 (`SL`/`JW`), kamera di waktu asli.
 Murphy sendirian (sengaja): 1, 4, 8, 9, 10, 13–20. Itu inti ceritanya; lawan atau tepi hutan tetap kelihatan di belakangnya kalau bidikannya memungkinkan.
 Murphy tidak pernah kelihatan mukanya (jaring mukanya dimatikan). Luka dan korban tidak diperlihatkan. Kendaraannya tidak meledak.
+Kamera tidak boleh ke depan Murphy: kepalanya polos tanpa wajah dan langsung kelihatan (adegan 10 sempat begitu, sudut kameranya dipindah).
+Alat hitung orang menandai 11 dan 18 kosong: 11 berisi prajurit kecil dilihat dari atas, 18 memang dekat ke selongsong.
