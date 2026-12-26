@@ -1,0 +1,9 @@
+kokpit-pemburu-gemuk-43 @1024
+pemburu-gemuk-lubang-43 @1024
+pemburu-gemuk-punggung-pisau-43 @1024
+pemburu-mesin-bundar-42 @1024
+pengebom-benteng-43 @1024
+lorong-pengebom-43 @1024
+barang-tangga @512
+barang-drum-olive @512
+jip-40 @1024
