@@ -35,3 +35,16 @@ Temuan `cek-gerak.cjs` yang memang disengaja:
 - 27.0 dan 53.4: pindah gambar di dalam adegan yang sama (anjungan ke bawah air, lubang keluar ke geladak luar).
 - 37.31: kapal menyentuh dasar laut.
 - 54.50: orang berikutnya muncul dari bawah geladak lewat lubang.
+
+## Revisi gerak dan orang nembus (26 Des 2026)
+
+`cek-tembus.cjs`: 48 temuan (kit terbaru, sebelum adegan diubah) → 9 temuan ringan pada langkah rapat, 3 di gerbang (langkah .4).
+- Pembantu baru di adegan: `raih()` (tangan atau kaki sampai ke satu titik), `diRoda()` (dua tangan di roda), `anakTangga()` (pegangan jaring), `kayuh()` (mengapung).
+- Juru mudi memegang roda; penahan pintu memegang roda pintu; dua orang mengoper kantong napas; saling mengencangkan; pemanjat memegang jaring dan tali; tidak ada lagi orang di dalam ember.
+- Gerak lambat: kamera diam dan lebar sejak "Five", torpedo melintas selayar dalam setengah detik, lalu torpedo, baling-baling, dan gelembung melambat bersama ke 17%.
+
+Sisa yang dibiarkan sesudah dilihat gambarnya:
+- ruang 38.3 "melayang": orang duduk di tepi ranjang, kakinya memang menggantung.
+- mesin 22.3 dan sembilan 60.5 "selip": kaki bergeser sebentar waktu badan berputar.
+- lubang 53.2 dan naik 56.4: lengan menyentuh kantong napas, betis menyentuh tali, di dalam air.
+- tawanan 64.6: paha di bangku (duduk).
