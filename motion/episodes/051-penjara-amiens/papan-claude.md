@@ -46,3 +46,20 @@ Pickard dan navigator hanya dari belakang. Luka dan jenazah tidak diperlihatkan.
 | tangkap | kecil, sudah angkat tangan | dekat, tangan terangkat satu per satu, tembok jebol di belakang |
 | sunyi | punggung warga | reruntuhan, lalu muka warga yang mendongak |
 | tutup | punggung penjaga | muka penjaga, lalu mundur ke lubang |
+
+## Putaran cahaya dan kejadian (26 Des, tabel 051 di `motion/PENGGAMBARAN-ADEGAN.md`)
+| Adegan | Jadinya |
+|---|---|
+| semua luar ruang | kabut tipis, matahari rendah hangat, bayangan panjang; palet dibedakan menurut arah kamera (`depan`, `sisi`, `muka`, `terbang`) |
+| jendela | gambar pertama dua muka dengan mata terbuka di sela jeruji |
+| rombongan | kamera rendah di depan, dahan bergoyang, satu pesawat lewat di atas kamera |
+| udara | melayang melewati tembok sampai ke orang di halaman, menyambung ke `halaman` |
+| rendah | topi terbang, sepeda jatuh, pesepeda menjatuhkan diri; warga kedua melindungi kepala |
+| bom | bom memantul di salju lalu menghantam tembok, bata ke arah kamera, asap gelap, satu penjaga lari |
+| kokpit | "It's his call": tangan di tuas gas (menggantikan muka navigator) |
+| lari | tersebar, satu jatuh dan ditarik, dua lewat dekat kamera, pesawat rendah di atas atap |
+| sunyi | "kumis" ternyata bentuk mulut sedih; diganti raut cemas |
+| pulang | dari sayap Pickard ke arah pengejar: peluru, asap, awan menyambar |
+| tutup | jejak kaki dekat kamera pelan tertutup salju, lalu naik ke lubang |
+
+Adegan tanpa orang: rombongan, jam, kejar, pulang (pesawat atau jam yang jadi pokoknya). Penutup sengaja satu penjaga.
