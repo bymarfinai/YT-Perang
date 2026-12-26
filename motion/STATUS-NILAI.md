@@ -1,0 +1,20 @@
+# Status dan nilai episode motion 043–059
+
+Dipisah dari `AGENTS.md` (26 Des 2026) karena berkas itu ikut terbaca juri, padahal juri harus menilai tanpa tahu nilai lama. **Juri jangan membuka berkas ini.** Episodenya ada di branch `claude/eps-0NN-*`, belum di `main`. Kartu: `motion/KARTU-SKOR.md`.
+
+| Ep | Nilai juri | Status |
+|---|---|---|
+| 043 | 9,5 (versi 1:15) | dipotong jadi 1 menit atas permintaan user, belum dinilai ulang |
+| 044 | 9,3 | dicek sesi induk; menunggu user |
+| 045 | 9,2 | dinilai user "udh ok sih" |
+| 046 | 9,1 | **disetujui user**; lalu dipotong user sampai adegan 14 (68,6 dtk), berakhir menggantung |
+| 047 | 9,3 | dicek sesi induk; menunggu user |
+| 048 | 9,2 (sudut 46%) | dipotong user sampai adegan 18 (56,9 dtk), berakhir menggantung; belum dinilai ulang |
+| 049 | 9,3 | menunggu user |
+| 050 | 9,8 | adegan 18 dibetulkan sesudah dinilai, dicek sesi induk; menunggu user |
+| 051 | 10,2 | **disetujui user** |
+| 052 | 8,8 | user: "udh cukup sih", jangan direvisi lagi |
+| 053 | – | uji sekali jadi, sedang dikerjakan |
+| 054–059 | – | dibuka kalau 053 tembus 9 |
+
+**Narator mendahului gambar 0,4 dtk** (ketemu 26 Des): 042, 043, 045, 048–053 memakai `at: 0`. 044, 046, dan 047 sudah benar. Pemeriksaannya `motion/tools/cek-vo.py`, sudah masuk `gerbang.sh`. Episode yang sudah disetujui (042, 045, 051, 052) dibetulkan sesudah user mengizinkan.
