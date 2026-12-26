@@ -411,7 +411,7 @@
        lantai = jarak permukaan jok ke lantai di bawah telapak · maju = pergelangan di depan pinggul · buka = pergelangan dari garis tengah
        dongak = telapak mendongak (radian, tumit yang menapak) · lutut = [ke luar, ke atas, ke depan] arah tekuk
      jok = tinggi dunia permukaan jok (bawaan: 0,42 m di atas alas model, sesuai klip)
-     tangan = [ke samping, di atas jok, di depan pinggul] letak pergelangan kiri-kanan (setir, setang); tanpa ini tangan tetap di paha
+     tangan = [ke samping, di atas jok, di depan pinggul] letak pergelangan kiri-kanan (setir, setang); tanpa ini tangan tetap di paha; tanganLeft / tanganRight = letak sendiri untuk satu tangan
      Hasil: kurang[sisi] = jangkauan yang kurang (0 = sampai). */
   const DUDUK = {
     kursi: { lantai: .42, maju: .4, buka: .1, dongak: 0, lutut: [.05, .6, 1] },
@@ -435,7 +435,7 @@
       // telapak: rangka istirahat (menapak rata), diputar ke arah hadap lalu mendongak
       const d0 = (R.rest[s + 'ToeBase'] || rf).pw.clone().sub(rf.pw); d0.y = 0; d0.normalize().applyQuaternion(A.wq(model)); const luar = sd * Math.min(.9, .12 + (o.lutut[0] > .5 ? .25 : 0)), arah = mj.clone().multiplyScalar(Math.cos(luar)).addScaledVector(kn, Math.sin(luar)), kiri = new THREE.Vector3().crossVectors(UP, arah);
       A.setW(f, new THREE.Quaternion().setFromAxisAngle(kiri, -o.dongak).multiply(new THREE.Quaternion().setFromUnitVectors(d0, arah)).multiply(A.wq(model)).multiply(rf.w)); }
-    if (o.tangan) for (const s of ['Left', 'Right']) { const sd = s === 'Left' ? -1 : 1, ke = new THREE.Vector3(pg.x, y0 + m(o.tangan[1]), pg.z).addScaledVector(mj, m(o.tangan[2])).addScaledVector(kn, sd * m(o.tangan[0])), b = A.P(B[s + 'Arm']);
+    if (o.tangan) for (const s of ['Left', 'Right']) { const sd = s === 'Left' ? -1 : 1, tg = o['tangan' + s] || o.tangan, ke = new THREE.Vector3(pg.x, y0 + m(tg[1]), pg.z).addScaledVector(mj, m(tg[2])).addScaledVector(kn, sd * m(tg[0])), b = A.P(B[s + 'Arm']);
       pas['tangan' + s] = Math.max(0, ke.distanceTo(b) - (R.lengan[s][0] + R.lengan[s][1]) * S); ik(R, s, ke, kn.clone().multiplyScalar(sd * .8).addScaledVector(UP, -1).addScaledVector(mj, -.3)); }
     model.updateMatrixWorld(true); if (!o.tangan) tabrak(R, { sisi: ['Left', 'Right'] }); return pas;
   }
@@ -445,6 +445,18 @@
     const { A, B } = R, h = A.P(B[sisi + 'Hand']), f = A.P(B[sisi + 'HandMiddle1']).sub(h).normalize(), a = A.P(B[sisi + 'HandIndex1']).sub(A.P(B[sisi + 'HandPinky1'])).normalize();
     return new R.THREE.Vector3().crossVectors(f, a).multiplyScalar(sisi === 'Left' ? 1 : -1).normalize();
   }
+  /* ---------- 2f. berdiri memegang alat ----------
+     Dipanggil sesudah klip berdiri. Tubuh dan kaki tetap dari klip; kedua tangan ditaruh di alatnya (roda kemudi, tuas, tombol, tali).
+     o.tangan = [ke samping, di atas lantai, di depan pijakan] letak pergelangan kiri-kanan dalam meter (tokoh 1,75 m); tanganLeft / tanganRight = letak sendiri untuk satu tangan, null = tangan itu dibiarkan dari klip
+     Hasil: jangkauan yang kurang (0 = sampai). */
+  function pegang(R, o) {
+    const { THREE, B, A, model } = R; model.updateMatrixWorld(true); const S = model.matrixWorld.getMaxScaleOnAxis(), m = x => x / R.k * S, UP = new THREE.Vector3(0, 1, 0), q = A.wq(model), mj = new THREE.Vector3(0, 0, 1).applyQuaternion(q), kn = new THREE.Vector3().crossVectors(mj, UP), p0 = A.P(model), pas = {};
+    for (const s of ['Left', 'Right']) { const sd = s === 'Left' ? -1 : 1, tg = o['tangan' + s] !== undefined ? o['tangan' + s] : o.tangan; if (!tg) continue;
+      const ke = p0.clone().addScaledVector(UP, m(tg[1])).addScaledVector(mj, m(tg[2])).addScaledVector(kn, sd * m(tg[0])), b = A.P(B[s + 'Arm']); pas['tangan' + s] = Math.max(0, ke.distanceTo(b) - (R.lengan[s][0] + R.lengan[s][1]) * S);
+      ik(R, s, ke, kn.clone().multiplyScalar(sd * .8).addScaledVector(UP, -1).addScaledVector(mj, -.3)); }
+    model.updateMatrixWorld(true); return pas;
+  }
+
   // arahkan jari ke `arah`, lalu putar tangan pada sumbu jari supaya telapak menghadap `telapak` (kalau diberikan)
   const arahTangan = (R, sisi, arah, telapak) => {
     const { A, B } = R, h = B[sisi + 'Hand'], m = B[sisi + 'HandMiddle1']; if (!m) return; A.arahkan(h, m, A.P(h).add(arah));
@@ -792,5 +804,5 @@
     return out;
   }
 
-  return { tokoh, rig, sumber, alihkan, pemindah, tanah, pijak, turunkan, telapak, siapkanKlip, terapKlip, siapkanSenjata, kalibrasiTelapak, terapKalibrasi, uraiTelapak, normalTelapak, senjata, jadwal, tabrak, siapkanKepala, ukur, ik, pijakMedan, duduk, DUDUK, bingkai, bingkaiDada, cekBadan, keIstirahat, SIKAP, SENAPAN, nm };
+  return { tokoh, rig, sumber, alihkan, pemindah, tanah, pijak, turunkan, telapak, siapkanKlip, terapKlip, siapkanSenjata, kalibrasiTelapak, terapKalibrasi, uraiTelapak, normalTelapak, senjata, jadwal, tabrak, siapkanKepala, ukur, ik, pijakMedan, duduk, pegang, DUDUK, bingkai, bingkaiDada, cekBadan, keIstirahat, SIKAP, SENAPAN, nm };
 });
