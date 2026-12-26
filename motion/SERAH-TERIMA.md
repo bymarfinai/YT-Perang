@@ -153,6 +153,7 @@ Versi pertama 041–048 (sesi lain) ditolak user: pesawat menembus kapal, pesawa
 - [ ] adegan yang ada laut, langit, api, atau asap dilihat ukuran penuh, bukan cuma lembar kecil
 - [ ] `cek-campur.py`: narator tidak kalah oleh efek suara
 - [ ] tidak ada benda yang menembus benda lain, terutama tangan, pesawat di geladak, dan tali
+- [ ] ending tidak gantung (no. 14): cerita terjawab, gambar terakhir selesai bergerak, suara tidak putus
 - [ ] bilang jujur ke user apa yang belum dicek; kelancaran di perangkat user tidak bisa diukur dari mesin kita
 
 
@@ -182,6 +183,13 @@ Versi pertama 041–048 (sesi lain) ditolak user: pesawat menembus kapal, pesawa
 11. **Suara narator:** 041 memakai Kokoro gratis (`motion/tools/vo-gratis.py`) dan user setuju tanpa Vincent. Untuk episode lain, tunjukkan dulu dengan suara gratis; ElevenLabs hanya dengan izin.
 12. **Menyuruh sesi lain:** beri tahu cara berceritanya, daftar cek di atas, dan 039 + 041 sebagai contoh. Sesi yang hanya diberi naskah dan daftar alat menghasilkan video yang ditolak user.
 13. **Kapal dibelah:** potong kapalnya sedikit di belakang isi tangki. Kalau pas di bidang yang sama, muncul garis hitam tipis.
+14. **Ending tidak boleh gantung** (permintaan user, 26 Des). Diperiksa di naskah dulu, **sebelum** adegan dibangun:
+   - **Cerita terjawab.** Tulis satu pertanyaan yang ditanam pembuka ("dok itu hancur tidak?", "mereka selamat tidak?"), lalu tunjuk kalimat yang menjawabnya. Tidak ada kalimatnya = gantung.
+   - **Kalimat terakhir** salah satu dari dua: kenyataan yang membalik cerita (041: "She'd been sinking the whole time. She just got the job done first."), atau pertanyaan pendapat ke penonton (039: "what would you write back?"). Pertanyaan hanya boleh dipakai **sesudah** nasib orang dan hasilnya jelas, bukan untuk menutupi jawaban yang belum ada.
+   - **Kalau naskahnya gantung:** jangan diam-diam ditambah dan jangan dibiarkan. Bilang ke user apa yang belum terjawab, usulkan **satu** kalimat penutup yang ada sumbernya, tunggu setuju, baru bikin VO dan adegan. Akhir "bersambung" hanya kalau user minta.
+   - **Gambar terakhir** memperlihatkan arti kalimat terakhir. Kamera melambat sampai tenang, gerak orang dan benda selesai, tidak ada benda atau kejadian baru yang baru mulai.
+   - **Waktu:** 3–5 dtk sesudah kata terakhir (039: 3,1; 041: 3,3), dicek otomatis oleh `cek-pub.cjs`. Musik dan efek memudar, tidak putus di tengah bunyi; dengarkan 5 detik terakhir.
+   - **Contoh gantung:** naskah 045 St Nazaire. Pembukanya bilang Inggris mau dok itu hancur, penutupnya hanya bilang bomnya telat. Nasib doknya tidak pernah disebut. Betulkan dulu sebelum dikerjakan.
 
 ## 5. Alur kerja baru: ASET DULU, baru animasi
 
