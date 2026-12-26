@@ -1,0 +1,387 @@
+{
+ "_": "Awak Old 666 (tokoh stok Penerbang, warna jaket beda per orang; pilot dan pembidik hanya dari belakang), kru lapangan lawan, marinir, kru lapangan. node tools/tripo/panggang-tokoh.cjs 042-old-666",
+ "raut": [
+  "neutral",
+  "worried",
+  "takut",
+  "shock",
+  "stern",
+  "sad",
+  "tegang",
+  "sakit"
+ ],
+ "klip": {
+  "setir": [
+   "tripo:sit",
+   2.0,
+   6.8,
+   "stern",
+   10,
+   {
+    "duduk": {
+     "maju": 0.5,
+     "tangan": [
+      0.165,
+      0.12,
+      0.5
+     ]
+    }
+   }
+  ],
+  "bidikan": [
+   "tripo:sit",
+   2.0,
+   6.8,
+   "tegang",
+   10,
+   {
+    "duduk": {
+     "maju": 0.42,
+     "tangan": [
+      0.06,
+      0.42,
+      0.5
+     ]
+    }
+   }
+  ],
+  "radio": [
+   "tripo:sit",
+   2.0,
+   6.8,
+   "worried",
+   10,
+   {
+    "duduk": {
+     "maju": 0.42,
+     "tangan": [
+      0.2,
+      0.24,
+      0.42
+     ]
+    }
+   }
+  ],
+  "tembak": [
+   "⚔berdiri-tembak",
+   0,
+   2.4,
+   "stern"
+  ],
+  "bidik": [
+   "⚔berdiri-bidik",
+   0,
+   3,
+   "stern"
+  ],
+  "pukul": [
+   "tripo:hit_to_body_01",
+   0,
+   0,
+   "sakit"
+  ],
+  "jatuh": [
+   "tripo:fall",
+   0,
+   0,
+   "sakit"
+  ],
+  "sakit": [
+   "tripo:hurt",
+   0,
+   0,
+   "sakit"
+  ],
+  "panjat": [
+   "tripo:climb",
+   0,
+   0,
+   "tegang"
+  ],
+  "jongkok": [
+   "tripo:shoot",
+   0,
+   0,
+   "stern"
+  ],
+  "angkat": [
+   "tripo:lift_heavy",
+   0,
+   4.5,
+   "tegang"
+  ],
+  "toleh": [
+   "tripo:look_around",
+   0,
+   7,
+   "worried",
+   8
+  ],
+  "takut": [
+   "tripo:afraid",
+   0,
+   2.6,
+   "takut"
+  ],
+  "kaget": [
+   "tripo:frightened",
+   0,
+   3.3,
+   "shock"
+  ],
+  "lari": [
+   "tripo:run",
+   0,
+   0,
+   "tegang"
+  ],
+  "jalan": [
+   "tripo:walk",
+   0,
+   0,
+   "worried"
+  ],
+  "diam": [
+   "tripo:idle",
+   0,
+   5,
+   "sad",
+   8
+  ],
+  "lesu": [
+   "tripo:depressed",
+   0,
+   4,
+   "sad",
+   8
+  ],
+  "lambai": [
+   "tripo:greet_01",
+   0,
+   0,
+   "tegang"
+  ],
+  "serbu": [
+   "⚔lari-siaga",
+   0,
+   0,
+   "tegang"
+  ],
+  "patroli": [
+   "⚔tripo-patroli",
+   0,
+   0,
+   "tegang"
+  ],
+  "runduk": [
+   "⚔merunduk-siaga",
+   0,
+   2.75,
+   "tegang"
+  ]
+ },
+ "orang": {
+  "pl": {
+   "resep": "penerbang",
+   "ubah": {
+    "kumis": null
+   },
+   "klip": [
+    "setir",
+    "diam"
+   ]
+  },
+  "kp": {
+   "resep": "penerbang",
+   "ubah": {
+    "kulit": "#e2b08a",
+    "rambut": "#2a1e18",
+    "baju": "#7d5f3c",
+    "warnaTopi": "#4f3626",
+    "celana": "#7a7050"
+   },
+   "klip": [
+    "setir",
+    "lesu"
+   ]
+  },
+  "bm": {
+   "resep": "penerbang",
+   "ubah": {
+    "kulit": "#edc0a0",
+    "baju": "#5c4a34",
+    "celana": "#6f6a4c",
+    "warnaTopi": "#58402c"
+   },
+   "klip": [
+    "bidikan",
+    "tembak",
+    "pukul",
+    "jatuh",
+    "sakit",
+    "panjat"
+   ]
+  },
+  "ga": {
+   "resep": "penerbang",
+   "ubah": {
+    "kulit": "#d9a07a",
+    "rambut": "#3a2a20",
+    "baju": "#6b5a3c",
+    "warnaTopi": "#7a5636"
+   },
+   "klip": [
+    "tembak",
+    "bidik",
+    "toleh",
+    "kaget",
+    "lesu",
+    "lari"
+   ]
+  },
+  "gb": {
+   "resep": "penerbang",
+   "ubah": {
+    "kulit": "#8a5a3a",
+    "rambut": "#17110f",
+    "baju": "#74532f",
+    "warnaTopi": "#3f2c20",
+    "celana": "#857a58"
+   },
+   "klip": [
+    "tembak",
+    "bidik",
+    "toleh",
+    "takut",
+    "lesu",
+    "lari"
+   ]
+  },
+  "ft": {
+   "resep": "penerbang",
+   "ubah": {
+    "kulit": "#f0c7a8",
+    "rambut": "#b5622c",
+    "baju": "#7b7a56",
+    "celana": "#6a6746",
+    "warnaTopi": "#6a4a30"
+   },
+   "klip": [
+    "jongkok",
+    "angkat",
+    "toleh",
+    "takut",
+    "diam"
+   ]
+  },
+  "rd": {
+   "resep": "penerbang",
+   "ubah": {
+    "kulit": "#e8b893",
+    "rambut": "#6b4526",
+    "baju": "#80683f",
+    "topi": null,
+    "headset": "#2b2a28",
+    "gaya": "rapi"
+   },
+   "klip": [
+    "radio"
+   ]
+  },
+  "j1": {
+   "resep": "jepang42-1",
+   "klip": [
+    "lari",
+    "lambai",
+    "toleh",
+    "angkat"
+   ]
+  },
+  "j2": {
+   "resep": "jepang42-2",
+   "klip": [
+    "lari",
+    "lambai",
+    "toleh",
+    "angkat"
+   ]
+  },
+  "j5": {
+   "resep": "penerbang",
+   "ubah": {
+    "kulit": "#dcab7c",
+    "rambut": "#17110f",
+    "baju": "#6d6340",
+    "celana": "#6d6340",
+    "warnaTopi": "#5a3d28",
+    "wajah": {
+     "iris": "#3a2a20",
+     "hidung": [
+      1.1,
+      0.9,
+      0.9
+     ]
+    }
+   },
+   "klip": [
+    "lari"
+   ]
+  },
+  "m1": {
+   "resep": "amerika44-1",
+   "klip": [
+    "serbu",
+    "patroli",
+    "runduk"
+   ]
+  },
+  "m2": {
+   "resep": "amerika44-2",
+   "klip": [
+    "serbu",
+    "patroli",
+    "runduk"
+   ]
+  },
+  "m3": {
+   "resep": "amerika44-3",
+   "klip": [
+    "serbu",
+    "patroli",
+    "runduk"
+   ]
+  },
+  "m4": {
+   "resep": "amerika44-4",
+   "klip": [
+    "serbu",
+    "patroli",
+    "runduk"
+   ]
+  },
+  "t1": {
+   "resep": "teknisi",
+   "ubah": {
+    "headset": null
+   },
+   "klip": [
+    "lari",
+    "diam",
+    "lesu",
+    "angkat"
+   ]
+  },
+  "t3": {
+   "resep": "amerika44-8",
+   "ubah": {
+    "topi": null
+   },
+   "klip": [
+    "lari",
+    "diam",
+    "lesu",
+    "angkat"
+   ]
+  }
+ }
+}

@@ -24,7 +24,8 @@ if (typeof RT !== 'undefined' && RT.isWebGLMultisampleRenderTarget && !RT.depthT
 const GLB_DATA = window.__GLB || {}, GLB = {}, FORMA_ANTRE = [];
 const GLB_SIAP = (async () => { if (!THREE.GLTFLoader) { if (Object.keys(GLB_DATA).length) console.warn('GLTFLoader belum dimuat'); return; }
   const L = new THREE.GLTFLoader();
-  for (const [k, b64] of Object.entries(GLB_DATA)) { const s = atob(b64), b = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i);
+  for (const [k, b64] of Object.entries(GLB_DATA)) { const s = atob(b64); let b = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i);
+    if (b[0] === 31 && b[1] === 139) b = new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());   // data ringkas (glb-data.py): ±25% lebih kecil
     GLB[k] = await new Promise((ok, gagal) => L.parse(b.buffer, '', ok, gagal)); } })();
 const formaSiap = () => GLB_SIAP.then(() => Promise.all(FORMA_ANTRE));
 

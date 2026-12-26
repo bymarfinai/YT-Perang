@@ -1,0 +1,5 @@
+nineteen forty three => 1943
+twenty two => 22
+twenty five thousand => 25,000
+forty => 40
+a hundred and eighty seven => 187

@@ -1,0 +1,17 @@
+pengebom-pengintai-42 @1024
+pengebom-pengintai-42-lubang @1024
+hidung-pengebom-42 @1024
+hidung-pengebom-42-pecah @1024
+kokpit-pengebom-42-hancur @1024
+kamera-foto-udara-42 @1024
+landasan-karang-pasifik
+pantai-bougainville-udara
+pantai-pendaratan-pasifik
+foto-udara-pantai @1024
+peta-bougainville-43 @1024
+pohon-kelapa-pasifik-papan
+pohon-hutan-pasifik-papan
+semak-pasifik-papan
+pemburu-lincah-induk-40 @1024
+kapal-pendarat @1024
+ambulans-lapangan @512
