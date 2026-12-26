@@ -4,7 +4,7 @@ import sys, os; R = os.path.abspath(os.path.join(os.path.dirname(__file__), '../
 from suara import *
 kt = kata(R + '/output/mf/046-venturer-u864/kata.js'); TOTAL = 78.0; C = Campur(TOTAL)
 dalam, buru, nor, uboat, dengar, jam, peta, titik, putus, luncur, hindar, kena_, hilang, pulang, akhir = kt('you') - .15, kt('its') - .15, kt('its', 1) - .15, kt('the') - .1, kt('the', 1) - .1, kt('one', 1) - .12, kt('but', 1) - .1, kt('hes', 2) - .12, kt('he', 2) - .15, kt('all') + .1, kt('now') - .12, 60.35, kt('all', 1) + .55, kt('launders', 1) - .15, kt('and', 8) - .2
-tPan, tLol, tMes, tLaut, tTab, tKru, tMen, SLa, TH = kt('batteries') - .12, kt('and', 2) - .08, kt('but') - .1, kt('its', 4) - .1, kt('fires') - .1, kt('on', 1) + .1, kt('make') - .1, 58.1, (54.75, 56.45, 57.80)
+tPan, tLol, tMes, tLaut, tTab, tKru, tMen, SLa, TH = kt('batteries') - .12, kt('and', 2) - .08, kt('but') - .1, kt('its', 4) - .1, kt('fires') - .1, kt('on', 1) + .1, kt('make') - .1, 58.1, (54.75, 56.45, 57.36)
 def rms(x, r): return x * r / (np.sqrt(np.mean(x ** 2)) + 1e-9)
 def dalamair(d, b): return rms(saring(der(d, b), None, 190) * lambat(d, b + 1, .7, .6, 1) + .10 * saring(der(d, b + 2), 260, 900, 1) * lambat(d, b + 3, 1.3, .3, 1), .045)                                  # gemuruh laut dari dalam
 def motor(d, b, f=62.): t = T(d); return rms(sum(nada(f * k * (1 + .003 * np.sin(TAU * .4 * t + k))) / k ** 1.1 for k in (1, 2, 3, 5)) * lambat(d, b, 2, .85, 1) + .25 * saring(der(d, b + 1), 90, 500, 1), .040)      # motor listrik merayap
@@ -58,6 +58,7 @@ a = kt('dives') - .35; C(a, gemericik(hindar - a, 120, 60), .14, 0, .1, 'tangki 
 # 11 menghindar: tiga torpedo lewat
 z = SLa - hindar; C(hindar, dalamair(z, 130), 1.0); C(hindar, baling(z, 131, lambda u: 5.0 + 1.6 * u), .30, .1); C(hindar, torpedo(132, 2.2, 12, 6, .5), .34, .2, .1)
 for i, (w, p) in enumerate(zip(TH, (.5, -.5, .3))): C(w - 1.05, torpedo(133 + i, 2.0, 46, 5, .525), (.34, .32, .50)[i], p, .15, f'torpedo {i + 1} lewat'); C(w - .55, erang(1.0, 137 + i, 66, 1.1), .10, -p, .3)
+C(57.60, torpedo(139, 1.2, 46, 9, .8), .46, -.2, .15, 'torpedo 4 melesat')
 # 12 gerak lambat: hampir sunyi. dengung rendah, jantung, desis yang ditahan
 d = 60.35 - SLa; C.redam(SLa - .05, .12, .4); C(SLa, tutup(rms(coklat(d, 140, 90), .05), .08, .02), .9); C(SLa, tutup(rms(saring(der(d, 141), 300, 900, 1) * lambat(d, 142, 5, .5, 1), .02) * np.linspace(.3, 1.3, N(d)), .3, .01), .8, 0, .2, 'desis lambat'); [C(SLa + .22 + .68 * i, jantung(143), .60 + .10 * i, 0, .10, 'jantung') for i in range(3)]
 # 13 kena: satu dentuman dalam, lalu gelembung dan besi

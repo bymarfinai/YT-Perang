@@ -30,3 +30,14 @@ Tanpa orang yang kelihatan (sengaja): 1, 3, 4, 5, 9, 11, 12, 13 dari luar kapal;
 - **Ledakan (adegan 13):** U-864 dipotong jadi dua di depan menara (`PCH`): kilat pendek, cangkang kejut, semburan gelembung bercabang (`ledakAir`), serpihan (`SERPIH`), udara bocor dari kedua ujung patah, lalu dua bagian tenggelam. Awan bulat yang lama dibuang.
 - **Baju awak:** jangan pakai `kerah: 'bulu'` untuk sweter; itu kerah bulu cerpelai (berbintik hitam, tepinya bergerigi). Sekarang tanpa kerah tambahan.
 - **Ruang kendali pembuka (adegan 2):** dua juru kemudi, juru waktu, dan juru katup kelihatan di posnya di sekitar kapten.
+
+## Revisi 2 (26 Des 2026, atas penilaian user: gerak masih kaku, orang menembus benda, gerak lambat tidak terasa)
+
+- **Gerak lambat (58,1–60,35):** kamera pindah ke depan torpedo keempat. Setengah detik ia melesat mendekat dengan kecepatan biasa, lalu waktu turun ke 17% selama 2,0 detik; torpedo lewat di samping kamera dan masuk ke lambung, kamera bergeser menyamping. Normal lagi tepat di ledakan. Torpedo ketiga dimajukan ke 57,36 supaya ada tempat; suaranya ikut, ditambah bunyi torpedo keempat melesat.
+- **Kena:** kamera dari sekitar 162 m jadi 75 m, ledakan dan patahan memenuhi lebar layar.
+- **Awak:** semua yang duduk sekarang tegak dan tangannya bekerja (memutar kenop, menulis, menyetir). Klip duduk stok membungkuk dalam di tengahnya; itu yang dulu membuat kepala masuk ke peta dan juru dengar tiba-tiba tegak. Dipakai opsi baru `sikap` di `panggang-tokoh.cjs`: badan bertahan di satu sikap, tangan tetap bekerja.
+- **Kapten:** memberi isyarat tahan waktu "won't use his sonar", menunjuk waktu "longer" lewat perpindahan halus (kaki tidak meluncur lagi), menunduk pelan di "lost".
+- **Buru (13–16):** U-864 menyilang di depan haluan sambil meninggalkan jejak, kamera bergerak maju sepanjang geladak.
+- **cek-tembus:** sebelum 9 temuan (8 kaku, 1 kaki meluncur), sesudah 0.
+- **cek-gerak:** 41 temuan, semuanya di pergantian gambar di dalam adegan (4,6; 13,42; 35,1; 38,3; 44,05; 47,45; 57,6; 64,25; 66,8) atau torpedo keluar tabung (48,79; 49,43; 50,03).
+- **Yang masih kurang:** di 58,35–60,0 baling-baling dan gelembung torpedo keempat ada di luar bingkai (yang kelihatan badan dan hidungnya); belum dicoba di HP asli.
