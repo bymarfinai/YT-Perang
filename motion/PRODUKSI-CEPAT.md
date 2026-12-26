@@ -38,12 +38,17 @@ Contoh kode dicari dengan `grep` di `motion/episodes/042-old-666/scene.ed` (udar
 
 Suara narator dan waktu per kata 043–048 **sudah jadi** (`episodes/<EP>/voice.mp3`, `words.json`), termasuk jeda 2,2 detik untuk gerak lambat. Episode lain: `siap-alat.sh --narator`, `vo-gratis.py --lambat`, `sejajar-vo.py`.
 
+### Tiga aturan pengecekan (diminta user, 26 Des 2026)
+1. **Cek besar di tengah jalan.** Adegan yang dekat ke muka, tangan, atau senjata dilihat sekali dengan `intip.sh … --besar` begitu isinya jadi (langkah 6), jangan menunggu akhir. Gambar kecil tidak memperlihatkan tangan tembus benda, muka aneh, atau kaki melayang.
+2. **Benda yang dipakai bersama berubah = semua adegannya dicek ulang.** Kapal, pesawat, tokoh, kerusakan, cahaya, dan fungsi di kit dipakai banyak adegan. Potret satu detik dari **setiap** adegan yang memakainya, bukan hanya adegan yang sedang dikerjakan.
+3. **Sesudah perbaikan kecil, cek adegan itu dan sambungannya saja**: `intip.sh` di adegan itu, di detik terakhir adegan sebelumnya, dan detik pertama adegan sesudahnya, lalu `cek-gerak.cjs <EP> --lembar <adegan,…>`. Gerbang lengkap (langkah 9) tetap dijalankan sekali lagi pada versi terakhir yang ditonton user.
+
 ## 4. Yang membuat lama, jangan diulang
 - Potret satu detik per perintah. `intip.sh` memotret 6–12 detik sekaligus, sekitar setengah menit.
 - Menulis ulang peluru, selongsong, rel kamera, jam, ledakan, air, asap, tanah, pohon. Semuanya ada di kit.
 - Memoles adegan 1 sampai sempurna sebelum adegan lain ada.
 - Membaca seluruh dokumen, atau mencetak berkas data dan `index.html` ke chat.
-- Menjalankan gerbang berkali-kali. Cukup sesudah semua adegan jadi, dan sekali lagi sesudah perbaikan.
+- Menjalankan gerbang lengkap tiap habis perbaikan kecil. Cukup sesudah semua adegan jadi, dan sekali lagi pada versi terakhir.
 - Membuat aset baru. Cek `qa/eps<NNN>/`, `stok-alutsista.mjs`, dan `stok-perang.mjs` dulu.
 
 ## 5. Yang membuat hasilnya setara 042
