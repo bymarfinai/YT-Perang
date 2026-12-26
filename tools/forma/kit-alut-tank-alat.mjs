@@ -25,7 +25,7 @@ export class Tank extends Rakit {
     super(kunci);
     const [a, b = gelap(a), ...belang] = [].concat(warna);
     this.W = { a: CAT(a), b: CAT(b), c: CAT(gelap(a, .72)), belang: belang.map(h => CAT(h)) };
-    Object.assign(this, { poros: {}, anak: {}, gerak: {}, titik: {}, bagianBuka: [], awalan: '', idKini: '', kering: false, benih: 1 });
+    Object.assign(this, { poros: {}, anak: {}, gerak: {}, titik: {}, bagianBuka: [], awalan: '', idKini: '', kering: false, benih: 1, catatRantai: [], catatSpatbor: [], setel: null });
   }
   add(n, b, m) { super.add(n.startsWith('r_') ? n : this.awalan + n, b, m); }
   ulang(n, b, t, m, r) { if (t.length) super.ulang(n.startsWith('r_') ? n : this.awalan + n, b, t, m, r); }
@@ -87,9 +87,10 @@ export class Tank extends Rakit {
 
 /** daftar satu kendaraan di DATA & ASET milik kit */
 export const pendaftar = (ASET, DATA) => (kunci, meta, warna, fn) => {
-  const rakit = kering => { const K = new Tank(kunci, warna); K.kering = kering; K.benih = [...kunci].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 9973, 7); fn(K); return K; };
+  let setel = null;
+  const rakit = kering => { const K = new Tank(kunci, warna); K.setel = setel; K.kering = kering; K.benih = [...kunci].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 9973, 7); fn(K); return K; };
   let K;
-  try { K = rakit(true); } catch (e) { return console.error(`✘ ${kunci}: ${e.message}`); }   // satu aset rusak tidak boleh mematikan seluruh kit
+  try { K = rakit(true); setel = setelRantai(K); if (setel) K = rakit(true); } catch (e) { return console.error(`✘ ${kunci}: ${e.message}`); }   // satu aset rusak tidak boleh mematikan seluruh kit
   const sopirSumur = meta.titik?.duduk && !meta.titik.duduk.some(t => /sopir/.test(t[4])) ? (K.titik.duduk || []).filter(t => /sopir/.test(t[4]) && t[5]) : [];   // titik interior ditulis tangan; jok sopir di sumur palka ikut dari badan
   DATA[kunci] = { halus: 22, kotor: .55, ...meta, poros: { ...K.poros, ...meta.poros }, anak: { ...K.anak, ...meta.anak }, gerak: { ...K.gerak, roda: 1, ...meta.gerak }, titik: { ...K.titik, ...meta.titik, ...(sopirSumur.length ? { duduk: [...meta.titik.duduk, ...sopirSumur] } : {}) }, buka: K.bagianBuka };
   ASET[kunci] = () => rakit(false).baris;
@@ -111,7 +112,7 @@ function sepatuTank(pola, w, p, t) {
 }
 
 // bentuk roda di titik asal, muka luar ke +x → [[akhiran, bentuk, bahan], …]
-function bentukRoda(R, W, { gaya = 'cekung', ban = .14, dobel = true, n = 6, cat, karet = KARET, seg = 22, baut = 8 }) {
+function bentukRoda(R, W, { gaya = 'cekung', ban = .14, dobel = true, n = 6, cat, karet = KARET, seg = 22, baut = 8, isi = .8 }) {
   const h = W / 2, ri = R * (1 - ban), g = W * .09, k = (pr, s = seg) => `${bubut(pr, s)} | rot(0,90,0)`;
   const dalam = R - (R - ri) * .7, out = [];
   if (ban) out.push(['ban', k(dobel ? [[ri * .97, -h], [R * .97, -h], [R, -h * .84], [R, -g], [dalam, -g], [dalam, g], [R, g], [R, h * .84], [R * .97, h], [ri * .97, h], [ri * .97, -h]] : [[ri * .97, -h], [R * .97, -h], [R, -h * .8], [R, h * .8], [R * .97, h], [ri * .97, h], [ri * .97, -h]]), karet]);
@@ -121,8 +122,8 @@ function bentukRoda(R, W, { gaya = 'cekung', ban = .14, dobel = true, n = 6, cat
   if (gaya === 'cekung') out.push(['piring', k(mangkuk(.3)), cat]), mur(ri * .62, baut, h * .4);
   if (gaya === 'datar') out.push(['piring', k([[0, -h * .9], [ri, -h * .9], [ri, h * .8], [ri * .5, h * .7], [ri * .46, h], [ri * .2, h * 1.15], [0, h * 1.15]]), cat]), mur(ri * .34, baut, h * 1.06);
   if (gaya === 'bintang') out.push(['piring', satukan([k(mangkuk(-.1, 1.25)), ...keliling(n, prismaY([[h * -.2, ri * .4], [h * .92, ri * .4], [h * .8, ri * .84], [h * -.2, ri * .88]], -ri * .1, ri * .1))]), cat]), mur(ri * .32, 8, h * 1.1);
-  if (gaya === 'lubang') out.push(['piring', potong(k(mangkuk(.35)), keliling(n, silinder(ri * .15, W * 3, 0, 0, ri * .66, 'x', 12))), cat]), out.push(['isi', silinder(ri * .8, W * .1, -h * .8, 0, 0, 'x', 18), HITAM]), mur(ri * .32, baut, h * 1.05);
-  if (gaya === 'jari') out.push(['piring', potong(k(mangkuk(.45)), keliling(n, `${prismaX([[-.13, .45], [.13, .45], [.26, .8], [0, .84], [-.26, .8]].map(([a, b]) => [a * ri * 5.4 / n, b * ri]), -W, W)}`)), cat]), out.push(['isi', silinder(ri * .82, W * .1, -h * .8, 0, 0, 'x', 18), HITAM]);
+  if (gaya === 'lubang') out.push(['piring', potong(k(mangkuk(.35)), keliling(n, silinder(ri * .15, W * 3, 0, 0, ri * .66, 'x', 12))), cat]), out.push(['isi', silinder(ri * .8, W * .1, -h * isi, 0, 0, 'x', 18), HITAM]), mur(ri * .32, baut, h * 1.05);
+  if (gaya === 'jari') out.push(['piring', potong(k(mangkuk(.45)), keliling(n, `${prismaX([[-.13, .45], [.13, .45], [.26, .8], [0, .84], [-.26, .8]].map(([a, b]) => [a * ri * 5.4 / n, b * ri]), -W, W)}`)), cat]), out.push(['isi', silinder(ri * .82, W * .1, -h * isi, 0, 0, 'x', 18), HITAM]);
   return out;
 }
 function bentukGigi(R, W, { gigi = 13, cat, baja = BESI }) {
@@ -135,15 +136,75 @@ function bentukGigi(R, W, { gigi = 13, cat, baja = BESI }) {
     ['baut', satukan(lingkar(9, R * .8, (a, b) => silinder(R * .05, .035, W * .36 + .025, a, b, 'x', 6))), baja]];
 }
 
+const titikRantai = ({ R, t = .05, roda, gigi, pemalas, rol = [], rr = .1, pitch = .155, kendur = .035, naik = 0, jalanAtas = 0, bantu = [] }) => {
+  const h = t / 2, zj = R + t + .02 + naik;
+  return bagiLintasan(lintasanRantai([[gigi[0], gigi[1], gigi[2]], [pemalas[0], pemalas[1], pemalas[2] + h], ...roda.map(y => [y, zj, R + h + .005]), ...bantu.map(([y, z, r]) => [y, z, r + h])], kendur,
+    rol.length ? rol.map(([y, z]) => [y, z, rr + h]) : jalanAtas ? [] : roda.map(y => [y, zj, R + h])), pitch);
+};
+/** puncak luar mata rantai di paruh atas: [[y, z], …] (dua sudut luar tiap mata) */
+const puncakRantai = (o, renggang = 0) => {
+  const { t = .05, pitch = .155 } = o, e = t / 2 + .017 + renggang, T = titikRantai(o), zt = (Math.min(...T.map(q => q.z)) + Math.max(...T.map(q => q.z))) / 2;
+  return T.filter(q => q.z > zt).flatMap(q => { const a = q.sudut * Math.PI / 180, l = [Math.cos(a), Math.sin(a)], n = [Math.sin(a), -Math.cos(a)]; return [-.47, -.3, -.15, 0, .15, .3, .47].map(u => [q.y + l[0] * u * pitch + n[0] * e, q.z + l[1] * u * pitch + n[1] * e]); });
+};
+/** Rantai tidak boleh menembus spatbor: rol, roda gigi, dan pemalas diturunkan secukupnya, lalu lidah spatbor dinaikkan mengikuti busur rantai. Hasilnya dipakai kaki() dan spatbor() lewat K.setel; null = tidak perlu diubah */
+const RANTAI_TETAP = new Set(`howitzer-gerak-jerman-98 howitzer-gerak-korea-99 howitzer-gerak-polandia-08 howitzer-gerak-timur-07 howitzer-gerak-timur-89 howitzer-gerak-timur-97 howitzer-gerak-tiongkok-05
+  kendaraan-derek-pemulihan-91 kendaraan-jembatan-lipat-63 kendaraan-pengintai-berat-20 kendaraan-tempur-alpen-02 kendaraan-tempur-amfibi-11 kendaraan-tempur-amfibi-prancis-73
+  kendaraan-tempur-anatolia-13 kendaraan-tempur-baji-66 kendaraan-tempur-baji-menara-segi-00 kendaraan-tempur-berat-15 kendaraan-tempur-ganda-87 kendaraan-tempur-gurun-88
+  kendaraan-tempur-kucing-18 kendaraan-tempur-modul-15 kendaraan-tempur-panah-02 kendaraan-tempur-prajurit-87 kendaraan-tempur-ramping-80 kendaraan-tempur-rendah-58
+  kendaraan-tempur-semenanjung-09 kendaraan-tempur-terjun-04 kendaraan-tempur-terjun-kecil-03 kendaraan-tempur-timur-89 kendaraan-tempur-utara-93 mortir-gerak-lintas-udara-81
+  pelontar-tali-peledak-78 peluncur-rudal-muncul-79 peluncur-rudal-radar-05 penembus-ranjau-10 pengangkut-berat-menara-anjing-90 pengangkut-empat-roda-63 pengangkut-kotak-inggris-63
+  pengangkut-kotak-modern-23 pengangkut-menara-geser-66 pengangkut-panjang-89 pengangkut-renang-54 pengangkut-rendah-64 pengangkut-rendah-timur-60 pengangkut-ringan-inggris-81
+  pengangkut-semenanjung-85 penghancur-tank-lapis-miring-43 penghancur-tank-laras-seratus-44 penghancur-tank-menara-belakang-89 penghancur-tank-terbuka-43 penghancur-tank-terjun-05
+  robot-tempur-rantai-16 tank-bersegi-90 tank-besar-anatolia-23 tank-busur-09 tank-domba-jantan-95 tank-ekspor-inggris-65 tank-ekspor-selatan-85 tank-hibrida-22
+  tank-jembatan-geser-73 tank-jembatan-gunting-06 tank-kandang-antidrone-24 tank-kapsul-awak-15 tank-kavaleri-nusantara-17 tank-kota-bilah-06 tank-kotak-persia-10 tank-macan-14
+  tank-medium-nusantara-20 tank-menara-kotak-85 tank-menara-panah-14 tank-menara-tegak-99 tank-menengah-tudung-25 tank-meriam-130-22 tank-miring-menara-besar-44
+  tank-mungil-rumania-37 tank-panah-ekspor-14 tank-panah-knalpot-ekor-16 tank-panah-panjang-15 tank-panjang-43 tank-pegunungan-18 tank-pendukung-23 tank-penyembur-api-44
+  tank-perisai-aktif-25 tank-perisai-baru-25 tank-perisai-tebal-98 tank-pipih-gurun-20 tank-pipih-laras-tebal-85 tank-pipih-semenanjung-87 tank-pipih-turbin-81
+  tank-ringan-himalaya-24 tank-ringan-jangkung-36 tank-ringan-menara-prisma-42 tank-ringkas-23 tank-ringkas-timur-12 tank-semenanjung-01 tank-zeni-pelontar-bom-44`.split(/\s+/));   // sudah disetujui dan rantainya tidak kelihatan tembus dari luar (ukuran 26 Des 2026): jangan diubah
+function setelRantai(K) {
+  if (RANTAI_TETAP.has(K.kunci)) return null;
+  const rantai = K.catatRantai.map(() => ({})), sp = K.catatSpatbor.map(() => ({})), sisa = []; let ubah = false;
+  K.catatRantai.forEach((asli, i) => {
+    const xa = Math.abs(asli.x), S = K.catatSpatbor.map((s, k) => [s, k]).filter(([s]) => Math.min(xa + asli.w / 2, Math.max(Math.abs(s.x0), Math.abs(s.x1))) - Math.max(xa - asli.w / 2, Math.min(Math.abs(s.x0), Math.abs(s.x1))) > asli.w * .2);
+    if (!S.length) return;
+    const o = { ...asli, gigi: [...asli.gigi], pemalas: [...asli.pemalas], rol: (asli.rol || []).map(q => [...q]) }, batas = (y, tepi = 0) => Math.min(...S.filter(([s]) => y >= s.y0 - tepi && y <= s.y1 + tepi).map(([s]) => s.z - (s.t ?? .03) - .006));
+    let ganti = false, P = puncakRantai(o);
+    const permukaan = (s, y) => { if (y >= s.y0 && y <= s.y1) return s.z; const [a, e, v] = y < s.y0 ? [-1, s.y0, s.depan === undefined ? [.25, .16] : s.depan] : [1, s.y1, s.belakang === undefined ? [.12, .14] : s.belakang], u = (y - e) * a; if (!v || u > v[0]) return 99; const g = lidah(a, e, s.z, v).map(p => [(p[0] - e) * a, p[1]]), j = g.findIndex((p, q) => q && u <= p[0] + 1e-9); return j < 1 ? s.z - v[1] : g[j - 1][1] + (g[j][1] - g[j - 1][1]) * (u - g[j - 1][0]) / (g[j][0] - g[j - 1][0] || 1); };
+    if (!P.some(([y, z]) => S.some(([s]) => z > permukaan(s, y) - .003))) return;   // tidak ada mata rantai yang muncul di atas pelat: biarkan apa adanya
+    for (let k = 0; k < 10; k++) {
+      const T = [o.gigi, o.pemalas, ...o.rol], perlu = T.map(() => 0);
+      P.forEach(([y, z]) => { const d = z - batas(y, .02); if (!(d > .0005)) return; let b = 0; T.forEach((q, j) => { if (Math.abs(q[0] - y) < Math.abs(T[b][0] - y)) b = j; }); perlu[b] = Math.max(perlu[b], d); });
+      if (!perlu.some(d => d > 0)) break;
+      T.forEach((q, j) => { const d = perlu[j]; if (!d) return; ganti = true; if (j > 1) q[1] -= d; else { const awal = (j ? asli.pemalas : asli.gigi)[2], r = Math.max(awal * .88, q[2] - d / 2); q[1] -= d - (q[2] - r); q[2] = r; } });
+      P = puncakRantai(o);
+    }
+    if (ganti && o.rol.length) { const T = titikRantai(o), tg = T.reduce((m, q) => m + q.z, 0) / T.length; o.rol.forEach((q, j) => { const dekat = T.filter(p => p.z > tg).sort((p, r) => Math.abs(p.y - q[0]) - Math.abs(r.y - q[0]))[0]; q[1] = Math.min(asli.rol[j][1], Math.max(q[1], dekat.z - (o.rr ?? .1) - (o.t ?? .05) / 2)); }); }   // rol tidak turun lebih dari rantainya
+    if (ganti) { ubah = true; rantai[i] = { gigi: o.gigi, pemalas: o.pemalas, rol: o.rol }; }
+    sisa.push(Math.max(0, ...P.map(([y, z]) => z - batas(y, .02))));
+    S.forEach(([s, k]) => [['depan', -1, s.y0, s.depan === undefined ? [.25, .16] : s.depan], ['belakang', 1, s.y1, s.belakang === undefined ? [.12, .14] : s.belakang]].forEach(([id, a, y, v]) => {
+      if (!v) return; const g = lidah(a, y, s.z, v), jauh = v[0], minta = puncakRantai(o, (s.t ?? .03) + .014).map(([py, pz]) => [(py - y) * a, pz]).filter(([u]) => u > 0 && u <= jauh + .02).map(([u, z]) => [Math.min(u, jauh), Math.min(z, s.z)]);
+      const L = puncakRantai(o, (s.t ?? .03) + .014).map(([py, pz]) => [(py - y) * a, pz]).sort((p, q) => p[0] - q[0]), n = L.findIndex(p => p[0] >= jauh);   // tepat di bibir lidah: tanpa titik ini ujungnya jatuh tegak menembus rantai
+      if (n > 0) { const [p, q] = [L[n - 1], L[n]]; minta.push([jauh, Math.min(s.z, Math.max(p[1] + (q[1] - p[1]) * (jauh - p[0]) / (q[0] - p[0] || 1), q[1]))]); }
+      const asal = u => { for (let q = 0; q + 1 < g.length; q++) { const [b, c] = [g[q], g[q + 1]].map(p => [(p[0] - y) * a, p[1]]); if (u >= b[0] - 1e-9 && u <= c[0] + 1e-9) return b[1] + (c[1] - b[1]) * (u - b[0]) / (c[0] - b[0] || 1); } return s.z - v[1]; };
+      if (!minta.some(([u, z]) => z > asal(u) + .01)) return;
+      const Q = [...(sp[k][id] || g).map(p => [(p[0] - y) * a, p[1]]), ...minta].map(([u, z]) => [+u.toFixed(5), z]).sort((p, q) => p[0] - q[0] || q[1] - p[1]), H = [];   // jarak ke rantai diukur tegak lurus lengkungnya; selubung atas: cembung, jadi lengkungnya tetap mulus
+      for (const p of Q) { if (H.length && p[0] - H.at(-1)[0] < 1e-6) continue; while (H.length > 1 && (H.at(-1)[0] - H.at(-2)[0]) * (p[1] - H.at(-2)[1]) - (H.at(-1)[1] - H.at(-2)[1]) * (p[0] - H.at(-2)[0]) >= 0) H.pop(); H.push(p); }
+      ubah = true; sp[k][id] = H.reduce((h, p, j) => { if (!j || j === H.length - 1) { if (j && h.length > 1 && Math.hypot(p[0] - h.at(-1)[0], p[1] - h.at(-1)[1]) < .03) h.pop(); h.push(p); } else if (p[0] - h.at(-1)[0] > .012) h.push(p); return h; }, []).map(([u, z]) => [y + a * u, z]);
+    }));
+  });
+  if (process.env.SETEL && ubah) console.log('SETEL', K.kunci, JSON.stringify({ sisa: sisa.map(d => +d.toFixed(3)), rantai: rantai.map((q, i) => q.gigi && { gigi: [K.catatRantai[i].gigi, q.gigi.map(v => +v.toFixed(3))], pemalas: [K.catatRantai[i].pemalas, q.pemalas.map(v => +v.toFixed(3))], rol: q.rol.map((r, j) => +(K.catatRantai[i].rol[j][1] - r[1]).toFixed(3)) }), lidah: sp.map(q => Object.keys(q)) }));
+  return ubah ? { rantai, spatbor: sp } : null;
+}
+
 /** Kaki rantai dua sisi. x = tengah rantai, w = lebar rantai, R/lebar = roda jalan, roda = daftar y; gigi & pemalas = [y, z, R];
  *  rol = [[y, z], …] rol atas (kosong = rantai menumpang roda); seling = geser x roda selang-seling (roda bertumpuk); bb = setengah lebar lambung bawah (pangkal lengan) */
 export function kaki(K, o) {
+  K.catatRantai.push(o); if (K.setel) o = { ...o, ...K.setel.rantai[K.catatRantai.length - 1] };
   const { x, w, R, lebar = w * .62, t = .05, roda, gigi, pemalas, rol = [], rr = .1, gaya = 'cekung', ban = .14, dobel = true, n = 6, pola = 'karet', pitch = .155, kendur = .035,
     cat = K.W.a, karet = KARET, lengan = 'ayun', seling = 0, bb = x - w * .62, gigiN = 13, idler = {}, sisi = DUA, naik = 0, arah = 1, awal = '', baut = 8, jalanAtas = 0, bantu = [] } = o; // bantu = [[y, z, R]]: lingkar tambahan yang ikut dililit rantai (roda ujung ketiga pada buldoser)
   const h = t / 2, zj = R + t + .02 + naik;
   if (!K.kering) sisi.forEach(([s, sd]) => {
-    const titik = bagiLintasan(lintasanRantai([[gigi[0], gigi[1], gigi[2]], [pemalas[0], pemalas[1], pemalas[2] + h], ...roda.map(y => [y, zj, R + h + .005]), ...bantu.map(([y, z, r]) => [y, z, r + h])], kendur,
-      rol.length ? rol.map(([y, z]) => [y, z, rr + h]) : jalanAtas ? [] : roda.map(y => [y, zj, R + h])), pitch);
+    const titik = titikRantai(o);
     sepatuTank(pola, w, pitch, t).forEach(([b, m], i) => K.ulang(`rantai${awal}${sd}_${i}`, b, titik.map(q => [s * x, q.y, q.z]), m === 'karet' ? KARET : BESI, titik.map(q => [q.sudut, 0, 0])));
   });
   const depan = gigi[0] < pemalas[0] ? 'gigi' : 'pemalas', belakang = depan === 'gigi' ? 'pemalas' : 'gigi', urut = [...roda].sort((a, b) => a - b);
@@ -191,11 +252,14 @@ export function lambung(K, { sisi, tampang, denah = null, nama = 'lambung', tepi
   if (nama === 'bak') tampang = tampang.map(([x, z]) => [x - .008, z]);   // bak bawah 8 mm lebih sempit, supaya sisinya tidak sebidang dengan lambung di atasnya
   K.kulitC(nama, `${tigaSisi(sisi, cermin(tampang), denah)}${tepi ? ` | bevel(sharp,${tepi})` : ''}`, o);
 }
+/** garis lidah spatbor dari ujung datar (y, z) ke luar; a = −1 depan, 1 belakang; v = [panjang, turun] */
+const lidah = (a, y, z, v) => a < 0 ? cr([[y - v[0], z - v[1]], [y - v[0] * .72, z - v[1] * .38], [y - v[0] * .3, z - .01], [y, z]], 3).reverse() : cr([[y, z], [y + v[0] * .4, z - .01], [y + v[0] * .8, z - v[1] * .4], [y + v[0], z - v[1]]], 2);
 /** spatbor dua sisi: x0..x1, y0..y1 di tinggi z; depan/belakang = [panjang, turun] lidah lengkung */
 export function spatbor(K, { x0, x1, y0, y1, z, t = .03, depan = [.25, .16], belakang = [.12, .14], lis = .05, nama = 'spatbor', sisi = DUA, belang = false, siku = 0 }) {
-  const g = [];
-  if (depan) g.push(...cr([[y0 - depan[0], z - depan[1]], [y0 - depan[0] * .72, z - depan[1] * .38], [y0 - depan[0] * .3, z - .01], [y0, z]], 3)); else g.push([y0, z]);
-  if (belakang) g.push(...cr([[y1, z], [y1 + belakang[0] * .4, z - .01], [y1 + belakang[0] * .8, z - belakang[1] * .4], [y1 + belakang[0], z - belakang[1]]], 2)); else g.push([y1, z]);
+  const setel = K.setel?.spatbor[K.catatSpatbor.length] || {}, g = [];
+  K.catatSpatbor.push({ x0, x1, y0, y1, z, t, depan, belakang });
+  if (depan) g.push(...(setel.depan ? [...setel.depan].reverse() : lidah(-1, y0, z, depan).reverse())); else g.push([y0, z]);
+  if (belakang) g.push(...(setel.belakang || lidah(1, y1, z, belakang))); else g.push([y1, z]);
   sisi.forEach(([s]) => {
     const a = Math.min(s * x0, s * x1), b = Math.max(s * x0, s * x1);
     K.kulitC(nama, prismaX(pita(g, t), a, b), { belang });

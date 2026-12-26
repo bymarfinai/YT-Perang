@@ -137,6 +137,8 @@ bagian tidak lulus kelas ini, sebagus apa pun bentuknya.
     cokelat didaftarkan di `GELADAK_BAJA`. Cek geladaknya dari dekat: di gambar kecil papan kayu dan pelat baja mirip.
   - Lembar 1024 px; 1536 px untuk kapal lebih dari 60 m dan interior besar. Peta ORM-nya setengah ukuran supaya berkas tidak membengkak.
   - **Kapal: tanam tekstur SEBELUM `kit-alut-laut.mjs --rapatkan`.** Langkah itu membuang nama bagian, padahal polanya dipilih dari nama.
+- **Cek rantai menembus spatbor** (kendaraan berantai, sebelum menanam): `python tools/forma/cek-rantai.py <folder glb> <kunci…>`. Tanda ✘ wajib dilihat dari dekat;
+  tank memakai `kaki()` + `spatbor()` dari `kit-alut-tank-alat.mjs` supaya tinggi rantainya disetel otomatis.
 - **Cek tekstur melar** sesudah menanam: `python tools/forma/cek-melar.py <kunci…>`, wajib di bawah 1%. Bagian yang bentuknya sama tapi
   ditarik ke ukuran berbeda (dinding, papan, lantai kabin) dulu teksturnya tertarik sampai puluhan kali; sejak 25 Des 2026
   `tanam-tekstur.py` menerapkan ukuran aslinya dulu.

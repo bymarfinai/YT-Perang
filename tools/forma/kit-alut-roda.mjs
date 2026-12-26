@@ -169,13 +169,14 @@ export class Badan {
   garis(nama, ys, bahan, l = .022, t = .008) { ys.forEach(y => this.tempel(nama, kotak(9, l, 9, 0, y, 1.5), t, bahan)); }
   baut(nama, s, titik, r = .02, bahan = BESI) { this.K.ulang(nama, silinder(r, .035, 0, 0, 0, 'x', 6), titik.map(([y, z]) => [s * (this.x(y, z) + .004), y, z]), bahan); }
   /** daun pintu samping mengikuti lekuk badan → part r_<id> (engsel tegak). engsel 'depan' | 'belakang' */
-  pintu(id, s, [y0, y1], [z0, z1], cat, { engsel = 'depan', t = .022, port = null, jendela = null, gagang = true } = {}) {
+  pintu(id, s, [y0, y1], [z0, z1], cat, { engsel = 'depan', t = .022, port = null, jendela = null, gagang = true, buang = null } = {}) {   // buang = wilayah yang tidak boleh ditempati daun (mis. muka kaca depan yang miring)
     const K = this.K, sd = s > 0 ? 'r' : 'l', w = b => prismaX([[y0 + b, z0], [y1 - b, z0], [y1, z0 + b], [y1, z1 - b], [y1 - b, z1], [y0 + b, z1], [y0, z1 - b], [y0, z0 + b]], s > 0 ? .4 : -this.X - 1, s > 0 ? this.X + 1 : -.4);
     let b = `${this.t(-t)} | intersect(${w(.06)}) | cut(${this.t(this.rongga ? .042 : .012)})`;
     if (jendela) b += ` | cut(${jendela})`;
+    if (buang) b += ` | cut(${buang})`;
     K.add(`r_${id}_daun`, b, cat);
     const ye = engsel === 'depan' ? y0 : y1, yg = engsel === 'depan' ? y1 - .1 : y0 + .1, zm = (z0 + z1) / 2;
-    [z0 + (z1 - z0) * .2, z0 + (z1 - z0) * .8].forEach(z => K.add(`r_${id}_engsel`, `${silinder(.024, .13, s * (this.x(ye, z) + t), ye, z, 'z', 10)} | add(${kotak(.03, .14, .05, s * (this.x(ye, z) + t), ye + (engsel === 'depan' ? .08 : -.08), z)})`, BESI));
+    [z0 + (z1 - z0) * (buang ? .12 : .2), z0 + (z1 - z0) * (buang ? .42 : .8)].forEach(z => K.add(`r_${id}_engsel`, `${silinder(.024, .13, s * (this.x(ye, z) + t), ye, z, 'z', 10)} | add(${kotak(.03, .14, .05, s * (this.x(ye, z) + t), ye + (engsel === 'depan' ? .08 : -.08), z)})`, BESI));
     if (gagang) K.add(`r_${id}_gagang`, pipa([[s * (this.x(yg, zm - .08) + t - .01), yg, zm - .08], [s * (this.x(yg, zm) + t + .045), yg, zm - .07], [s * (this.x(yg, zm) + t + .045), yg, zm + .07], [s * (this.x(yg, zm + .08) + t - .01), yg, zm + .08]], .013), BESI);
     const xe = s * (this.x(ye, zm) + t);
     K.poros(id, xe, ye, zm, ['y', 0, (engsel === 'depan' ? -s : s) * 1.7]);
@@ -382,10 +383,10 @@ export function meriam(K, { id = 'laras', anak = 'menara', x = 0, y, z, maju = .
   K.poros(id, x, y, z, ['x', -naik, turun], anak);
 }
 /** Menara bersegi: tingkat = [[z, separuh denah [[x,y]…] depan→belakang]…] di koordinat badan; pusat putar (x0,y0) */
-export function menara(K, { id = 'menara', x0 = 0, y0 = 0, tingkat, cat, z, cincin = .8, lubang = [], loreng = [], bev = .015, nama = 'kulit', putar = [-3.14, 3.14] }) {
+export function menara(K, { id = 'menara', x0 = 0, y0 = 0, tingkat, cat, z, cincin = .8, lubang = [], loreng = [], pisah = false, bev = .015, nama = 'kulit', putar = [-3.14, 3.14] }) {
   const n = `r_${id}_`, zb = z ?? tingkat[0][0];
   K.temp(`mnr_${id}`, `${loftZ(tingkat.map(([zz, p]) => [zz, cermin(p).map(([a, b]) => [a + x0, b])]))}${bev ? ` | bevel(sharp,${bev})` : ''}${lubang.map(l => ` | cut(${l})`).join('')}`);
-  loreng.forEach(([w, b], i) => K.add(`${n}${nama}_loreng${i}`, `_mnr_${id} | intersect(${w})`, b));
+  loreng.forEach(([w, b], i) => K.add(`${n}${nama}_loreng${i}`, `_mnr_${id} | intersect(${w})${pisah ? loreng.slice(0, i).map(q => ` | cut(${q[0]})`).join('') : ''}`, b));   // pisah: dua pita loreng yang bersilang tidak menempel di bidang yang sama
   K.add(`${n}${nama}`, potong(`_mnr_${id}`, loreng.map(q => q[0])), cat);
   if (cincin) K.add(`${n}cincin`, `${bubut([[0, -.04], [cincin, -.04], [cincin, .05], [0, .05]], 32)} | move${P(x0, y0, zb)}`, HITAM);
   K.poros(id, x0, y0, zb, ['y', ...putar]);
@@ -583,11 +584,11 @@ aset('panser-angkut-meriam-13', { nama: 'Panser angkut bermeriam otomatis 2013',
 // separuh denah menara: w = setengah lebar, Lf/Lb = panjang ke depan/belakang dari pusat, hd/hb = lebar hidung/ekor (bagian dari w), cf/cb = panjang serongan
 export const denahMenara = (w, Lf, Lb, { hd = .55, cf = .4, hb = .8, cb = .2 } = {}, y = 0) => [[w * hd, y - Lf], [w, y - Lf + cf], [w, y + Lb - cb], [w * hb, y + Lb]];
 /** Menara lapis baja bersegi lengkap. dasar/atas = argumen denahMenara; senjata = argumen meriam (y, z relatif ke pusat menara) */
-export function menaraSegi(K, { x = 0, y, z, h, dasar, atas, tengah = null, C, C2, cincin = .7, senjata = {}, palka = [], bidikan = [], asapan = null, rakBelakang = null, loreng = [], kotakSisi = null, antenaDi = [], bev = .015, panel = dasar[2] > 1.3 ? [[-.45, .2], [.27, .85], [.92, 1.5]] : null }) {
+export function menaraSegi(K, { x = 0, y, z, h, dasar, atas, tengah = null, C, C2, cincin = .7, senjata = {}, palka = [], bidikan = [], asapan = null, rakBelakang = null, loreng = [], pisah = false, kotakSisi = null, antenaDi = [], bev = .015, panel = dasar[2] > 1.3 ? [[-.45, .2], [.27, .85], [.92, 1.5]] : null }) {
   const T = [[z + .02, denahMenara(...dasar, y)]];
   if (tengah) T.push([z + h * tengah[0], denahMenara(...tengah[1], y)]);
   T.push([z + h, denahMenara(...atas, y)]);
-  menara(K, { x0: x, y0: y, tingkat: T, cat: C, cincin, loreng, z, bev });
+  menara(K, { x0: x, y0: y, tingkat: T, cat: C, cincin, loreng, pisah, z, bev });
   if (panel) {   // pelat tambahan berbaut di sisi menara, mengikuti kemiringannya
     const tebal = T.map(([zz, p]) => [zz, p.map(([a, b], i) => [a + .035, b + (i < 2 ? -.02 : .02)])]);
     K.add('r_menara_panel', `${loftZ(tebal.map(([zz, p]) => [zz, cermin(p).map(([a, b]) => [a + x, b])]))} | intersect(${gabung(panel.map(([a, b]) => kotak(9, b - a, h * .78, 0, y + (a + b) / 2, z + h * .47)))}) | cut(_mnr_menara)`, C2);
@@ -834,8 +835,8 @@ aset('panser-tempur-timur-08', { nama: 'Panser tempur infanteri Asia Timur 2008'
   const C = CAT('#707a5c'), C2 = CAT('#606a4e'), lr = pitaLoreng('tiongkok', [-4, 4]), zR = 2.1, H = badanTimur(K, C, C2, lr, zR);
   H.belakang('pintu', [-.55, .55], [.76, 1.9], C2, { engsel: 'kanan' });
   kisi(K, 'kisi_a', .55, -1.2, zR + .012, .8, .8, C2);
-  tutup(K, 'palkap', [-.4, 3.0, zR], { p: .8, a: .6, arah: 'kiri', cat: C2 }); tutup(K, 'palkaq', [.4, 3.0, zR], { p: .8, a: .6, arah: 'kanan', cat: C2 });
-  menaraSegi(K, { y: .55, z: zR, h: .56, C, C2, cincin: .8, loreng: lr, dasar: [.95, 1.1, 1.0, { hd: .45, cf: .8, hb: .6, cb: .5 }], atas: [.66, .55, .75, { hd: .6, cf: .4, hb: .7, cb: .3 }],
+  tutup(K, 'palkap', [-.4, 3.0, zR], { p: .36, a: .6, arah: 'kiri', cat: C2 }); tutup(K, 'palkaq', [.4, 3.0, zR], { p: .36, a: .6, arah: 'kanan', cat: C2 });
+  menaraSegi(K, { y: .55, z: zR, h: .56, C, C2, cincin: .8, loreng: lr, pisah: true, dasar: [.95, 1.1, 1.0, { hd: .45, cf: .8, hb: .6, cb: .5 }], atas: [.66, .55, .75, { hd: .6, cf: .4, hb: .7, cb: .3 }],
     senjata: { y: -.72, z: .28, maju: .25, ruas: LARAS.otomatis(.025, 2.2), kal: .03, mantel: { w: .48, h: .36, d: .34, gaya: 'baji' }, koaks: [.18, .0], bahan: SENJATA, naik: .9 },
     palka: [[-.32, .5], [.32, .5]], bidikan: [[.38, -.3, .28, .3, .22]], asapan: [.92, .1, .24, { jumlah: 3 }], rakBelakang: [1.2, .32, .3, .08] });
   DUA.forEach(([s, sd]) => tabungRudal(K, `rudal_${sd}`, s * 1.02, .3, zR + .55, { jumlah: 1, r: .08, L: 1.25 }));
@@ -844,7 +845,7 @@ aset('panser-meriam-timur-11', { nama: 'Panser meriam 105 mm Asia Timur', kelomp
   const C = CAT('#707a5c'), C2 = CAT('#606a4e'), lr = pitaLoreng('tiongkok', [-4, 4]), zR = 1.98, H = badanTimur(K, C, C2, lr, zR);
   H.belakang('pintu', [-.5, .5], [.76, 1.75], C2, { engsel: 'kanan' });
   kisi(K, 'kisi_a', .0, 3.1, zR + .012, 1.5, .8, C2);
-  menaraSegi(K, { y: .65, z: zR, h: .66, C, C2, cincin: .95, loreng: lr, dasar: [1.2, 1.35, 1.75, { hd: .3, cf: 1.0, hb: .85, cb: .3 }], tengah: [.4, [1.24, 1.45, 1.8, { hd: .28, cf: 1.05, hb: .85, cb: .3 }]], atas: [.96, .8, 1.6, { hd: .5, cf: .5, hb: .85, cb: .3 }],
+  menaraSegi(K, { y: .65, z: zR, h: .66, C, C2, cincin: .95, loreng: lr, pisah: true, dasar: [1.2, 1.35, 1.75, { hd: .3, cf: 1.0, hb: .85, cb: .3 }], tengah: [.4, [1.24, 1.45, 1.8, { hd: .28, cf: 1.05, hb: .85, cb: .3 }]], atas: [.96, .8, 1.6, { hd: .5, cf: .5, hb: .85, cb: .3 }],
     senjata: { y: -1.0, z: .34, maju: .4, ...meriamTank(.105, 3.75, { evak: .52, rem: true }), mantel: { w: .62, h: .46, d: .5 }, koaks: [.24, .02] },
     palka: [[-.45, .4], [.45, .4]], bidikan: [[.55, -.45, .34, .36, .26], [-.3, -.35, .26, .28, .3]], asapan: [1.12, .55, .26, { jumlah: 4 }], rakBelakang: [1.9, .42, .42, .1], antenaDi: [[-.7, 1.4, 1.6], [.7, 1.4, 1.6]] });
   senapanMesin(K, 'r_menara_mg', .45, -.05, zR + 1.02, { k: .9, tiang: .3 });
@@ -1167,7 +1168,7 @@ aset('panser-tempur-afrika-76', { nama: 'Panser tempur infanteri Afrika', kelomp
     [.2, 1.0, 1.8, 2.6].forEach((y, i) => { H.pelat(`intip_${sd}${i}`, s, [y - .22, y + .22], [1.68, 1.9], .025, C2, .03); H.tempel(`intip_kaca_${sd}${i}`, kotak(3, .28, .1, s * 1.7, y, 1.82), .032, KACA); K.add(`tembak_${sd}${i}`, silinder(.045, .05, s * (H.x(y, 1.6) + .01), y, 1.6, 'x', 12), HITAM); });
   });
   H.belakang('pintub', [.15, .85], [.85, 1.9], C2, { engsel: 'kanan' }); kisi(K, 'kisi_belakang', -.42, H.y(1.6) + .02, 1.6, .7, .5, C2, { bidang: 'belakang' });
-  [[-.45, .6], [.45, .6], [-.45, 1.8], [.45, 1.8]].forEach(([x, y], i) => tutup(K, `palka${'abcd'[i]}`, [x, y, zR], { p: .72, a: .5, arah: x < 0 ? 'kiri' : 'kanan', cat: C2 }));
+  [[-.45, .6], [.45, .6], [-.45, 1.8], [.45, 1.8]].forEach(([x, y], i) => tutup(K, `palka${'abcd'[i]}`, [x, y, zR], { p: .41, a: .5, arah: x < 0 ? 'kiri' : 'kanan', cat: C2 }));
   menaraSegi(K, { y: -1.05, z: zR, h: .58, C, C2, cincin: .66, dasar: [.72, .8, .72, { hd: .55, cf: .42, hb: .65, cb: .32 }], atas: [.5, .46, .56, { hd: .6, cf: .28, hb: .7, cb: .25 }],
     senjata: { y: -.56, z: .28, maju: .2, ruas: LARAS.otomatis(.019, 1.7), kal: .02, mantel: { w: .42, h: .32, d: .3 }, koaks: [.15, .0], bahan: SENJATA, naik: .7 }, palka: [[-.24, .3, { p: .46 }], [.26, .3, { p: .4 }]], asapan: [.66, .12, .2, { jumlah: 2 }], bidikan: [[.26, -.22, .2, .22, .18, { mata: 1 }]] });
 });
@@ -1560,7 +1561,7 @@ aset('kendaraan-antiranjau-afrika-79', { nama: 'Kendaraan antiranjau perut V 197
   kisi(K, 'radiator', 0, H.y(1.36, -1) - .02, 1.36, .78, .4, C2, { bidang: 'depan', bilah: 7 }); lampuPasang(K, .84, -3.14, 1.12, C2, 1.0, 'jaga'); bemper(K, 'bemper', -3.4, .86, 2.2, .24, C2);
   H.belakang('pintubl', [-.78, -.02], [1.42, 2.62], C2, { engsel: 'kiri', jendela: kotak(.5, 3, .45, -.37, 3.4, 2.225) }); H.belakang('pintubr', [.02, .78], [1.42, 2.62], C2, { engsel: 'kanan', jendela: kotak(.5, 3, .45, .37, 3.4, 2.225) });
   K.add('tangga', gabung([pipa([[-.4, 3.38, 1.3], [-.4, 3.5, .5]], .018), pipa([[.4, 3.38, 1.3], [.4, 3.5, .5]], .018), ...[.55, .85, 1.12].map(z => silinder(.018, .8, 0, 3.5 - (z - .5) * .15, z, 'x', 8))]), BESI);
-  [[-.45, .7], [.45, .7], [-.45, 1.7], [.45, 1.7]].forEach(([x, y], i) => tutup(K, `palka${'abcd'[i]}`, [x, y, 2.8], { p: .7, a: .62, arah: x < 0 ? 'kiri' : 'kanan', cat: C2 }));
+  [[-.45, .7], [.45, .7], [-.45, 1.7], [.45, 1.7]].forEach(([x, y], i) => tutup(K, `palka${'abcd'[i]}`, [x, y, 2.8], { p: .41, a: .62, arah: x < 0 ? 'kiri' : 'kanan', cat: C2 }));
   cincinTembak(K, .4, -.5, 2.79, C2, { r: .33, perisai: false, tinggi: .2, k: .85 }); K.berdiri(.4, -.5, 1.17, 'penembak');
   antena(K, 'antena', -.8, 2.9, 2.79, 1.8);
 });
