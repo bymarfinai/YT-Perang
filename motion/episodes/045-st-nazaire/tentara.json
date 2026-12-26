@@ -1,0 +1,400 @@
+{
+ "_": "Komando dan pelaut Inggris 1942 (racikan baru dari komponen stok, tali kanvas putih), awak meriam/lampu sorot dan perwira lawan (tanpa lambang). node tools/tripo/panggang-tokoh.cjs 045-st-nazaire",
+ "raut": [
+  "neutral",
+  "worried",
+  "takut",
+  "shock",
+  "stern",
+  "sad",
+  "tegang",
+  "sakit"
+ ],
+ "klip": {
+  "runduk": [
+   "⚔merunduk-siaga",
+   0,
+   2.75,
+   "tegang"
+  ],
+  "intai": [
+   "⚔merunduk-bidik",
+   0,
+   2.75,
+   "stern"
+  ],
+  "serbu": [
+   "⚔lari-siaga",
+   0,
+   0,
+   "tegang"
+  ],
+  "tembak": [
+   "⚔berdiri-tembak",
+   0,
+   2.4,
+   "stern"
+  ],
+  "bidik": [
+   "⚔berdiri-bidik",
+   0,
+   3,
+   "stern"
+  ],
+  "kaget": [
+   "⚔tripo-kaget-merunduk",
+   0,
+   2.55,
+   "shock"
+  ],
+  "patroli": [
+   "⚔tripo-patroli",
+   0,
+   0,
+   "stern"
+  ],
+  "jongkok": [
+   "tripo:shoot",
+   2.2,
+   6,
+   "stern"
+  ],
+  "duduk": [
+   "tripo:sit",
+   1.9,
+   6.9,
+   "worried",
+   8
+  ],
+  "lari": [
+   "tripo:run",
+   0,
+   0,
+   "tegang"
+  ],
+  "jalan": [
+   "tripo:walk",
+   0,
+   0,
+   "neutral"
+  ],
+  "diam": [
+   "tripo:idle",
+   0,
+   5,
+   "tegang",
+   8
+  ],
+  "toleh": [
+   "tripo:look_around",
+   0,
+   7,
+   "worried",
+   8
+  ],
+  "santai": [
+   "tripo:standing_relax",
+   0,
+   6,
+   "neutral",
+   8
+  ],
+  "lipat": [
+   "tripo:fold_arms",
+   0,
+   5,
+   "neutral",
+   8
+  ],
+  "takut": [
+   "tripo:afraid",
+   0,
+   2.6,
+   "takut"
+  ],
+  "lesu": [
+   "tripo:depressed",
+   0,
+   4,
+   "sad",
+   8
+  ],
+  "jatuh": [
+   "tripo:fall",
+   0,
+   3,
+   "sakit"
+  ]
+ },
+ "orang": {
+  "c1": {
+   "resep": "inggris16-2",
+   "ubah": {
+    "kanvas": "#e8e2d0",
+    "kulitnya": "#e2dbc6",
+    "kaos": "#8c8258",
+    "sepatu": "#2a201a",
+    "kantong": true,
+    "baju": "#7b7046",
+    "celana": "#6f653f",
+    "topi": "piring",
+    "warnaTopi": "#5f6144",
+    "ransel": true
+   },
+   "klip": [
+    "runduk",
+    "serbu",
+    "tembak",
+    "kaget",
+    "diam"
+   ]
+  },
+  "c2": {
+   "resep": "inggris16-3",
+   "ubah": {
+    "kanvas": "#e8e2d0",
+    "kulitnya": "#e2dbc6",
+    "kaos": "#8c8258",
+    "sepatu": "#2a201a",
+    "kantong": true,
+    "baju": "#857549",
+    "celana": "#74683f",
+    "topi": "kupluk",
+    "warnaTopi": "#6b6a42",
+    "pitaTopi": "#5b5a37",
+    "ransel": true
+   },
+   "klip": [
+    "runduk",
+    "serbu",
+    "bidik",
+    "kaget",
+    "lesu",
+    "diam"
+   ]
+  },
+  "c3": {
+   "resep": "inggris16-5",
+   "ubah": {
+    "kanvas": "#e8e2d0",
+    "kulitnya": "#e2dbc6",
+    "kaos": "#8c8258",
+    "sepatu": "#2a201a",
+    "kantong": true,
+    "baju": "#75693f",
+    "celana": "#6b6039",
+    "topi": "piring",
+    "warnaTopi": "#676848",
+    "ransel": false
+   },
+   "klip": [
+    "runduk",
+    "serbu",
+    "tembak",
+    "intai",
+    "kaget",
+    "diam"
+   ]
+  },
+  "c4": {
+   "resep": "inggris16-7",
+   "ubah": {
+    "kanvas": "#e8e2d0",
+    "kulitnya": "#e2dbc6",
+    "kaos": "#8c8258",
+    "sepatu": "#2a201a",
+    "kantong": true,
+    "baju": "#80734a",
+    "celana": "#6d6440",
+    "topi": "kupluk",
+    "warnaTopi": "#58593a",
+    "pitaTopi": "#4b4c31",
+    "ransel": true
+   },
+   "klip": [
+    "runduk",
+    "serbu",
+    "jongkok",
+    "kaget",
+    "bidik",
+    "diam",
+    "lesu"
+   ]
+  },
+  "c5": {
+   "resep": "inggris16-9",
+   "ubah": {
+    "kanvas": "#e8e2d0",
+    "kulitnya": "#e2dbc6",
+    "kaos": "#8c8258",
+    "sepatu": "#2a201a",
+    "kantong": true,
+    "baju": "#786c44",
+    "celana": "#70663e",
+    "topi": "piring",
+    "warnaTopi": "#585a40",
+    "ransel": true
+   },
+   "klip": [
+    "runduk",
+    "lari",
+    "tembak",
+    "takut",
+    "diam"
+   ]
+  },
+  "p1": {
+   "resep": "inggris16-4",
+   "ubah": {
+    "baju": "#33415f",
+    "celana": "#2c3750",
+    "kaos": "#e9e6dc",
+    "kanvas": "#c9c2ac",
+    "kulitnya": "#3a3f4a",
+    "sepatu": "#17171b",
+    "kantong": false,
+    "ransel": false,
+    "topi": "piring",
+    "warnaTopi": "#8b9499"
+   },
+   "klip": [
+    "diam",
+    "toleh",
+    "takut",
+    "lari"
+   ]
+  },
+  "p2": {
+   "resep": "inggris16-6",
+   "ubah": {
+    "baju": "#3b4a68",
+    "celana": "#2c3750",
+    "kaos": "#d8d4c6",
+    "kanvas": "#c9c2ac",
+    "kulitnya": "#3a3f4a",
+    "sepatu": "#17171b",
+    "kantong": false,
+    "ransel": false,
+    "topi": "piring",
+    "warnaTopi": "#8b9499"
+   },
+   "klip": [
+    "diam",
+    "lari",
+    "jatuh",
+    "toleh"
+   ]
+  },
+  "p3": {
+   "resep": "inggris16-8",
+   "ubah": {
+    "baju": "#33415f",
+    "celana": "#2c3750",
+    "kaos": "#e9e6dc",
+    "kanvas": "#c9c2ac",
+    "kulitnya": "#3a3f4a",
+    "sepatu": "#17171b",
+    "kantong": false,
+    "ransel": false,
+    "topi": "kupluk",
+    "warnaTopi": "#26304a",
+    "pitaTopi": "#1f283f"
+   },
+   "klip": [
+    "diam",
+    "jongkok",
+    "lari",
+    "takut"
+   ]
+  },
+  "j1": {
+   "resep": "jerman44-1",
+   "ubah": {
+    "ransel": false,
+    "kulit": "#d0a585"
+   },
+   "klip": [
+    "diam",
+    "toleh",
+    "tembak"
+   ]
+  },
+  "j2": {
+   "resep": "jerman44-5",
+   "ubah": {
+    "ransel": false,
+    "pola": null
+   },
+   "klip": [
+    "diam",
+    "lari",
+    "patroli",
+    "santai"
+   ]
+  },
+  "j3": {
+   "resep": "jerman44-9",
+   "ubah": {
+    "ransel": false,
+    "pola": null,
+    "topi": "lipat",
+    "warnaTopi": "#6f7a70",
+    "pitaTopi": "#626c63",
+    "rambut": "#7d5f34",
+    "alisWarna": "#6a4f2a",
+    "kulit": "#d0a585"
+   },
+   "klip": [
+    "diam",
+    "toleh",
+    "tembak",
+    "santai",
+    "jongkok"
+   ]
+  },
+  "o1": {
+   "resep": "jerman44-12",
+   "ubah": {
+    "baju": "#3c4658",
+    "celana": "#343d4d",
+    "kaos": "#e6e2d6",
+    "ransel": false,
+    "pola": null,
+    "kantong": false,
+    "topi": "pet",
+    "warnaTopi": "#38425a",
+    "pitaTopi": "#232a38",
+    "kulit": "#d0a585",
+    "rambut": "#6b5030",
+    "alisWarna": "#5a4228"
+   },
+   "klip": [
+    "jalan",
+    "toleh",
+    "lipat"
+   ]
+  },
+  "o2": {
+   "resep": "jerman44-14",
+   "ubah": {
+    "baju": "#7b8375",
+    "celana": "#6a7168",
+    "ransel": false,
+    "pola": null,
+    "kantong": false,
+    "topi": "pet",
+    "warnaTopi": "#757d70",
+    "pitaTopi": "#3c443e",
+    "rambut": "#5b5148",
+    "alisWarna": "#4d443c",
+    "kulit": "#c99f80"
+   },
+   "klip": [
+    "jalan",
+    "toleh",
+    "santai",
+    "lipat"
+   ]
+  }
+ }
+}
