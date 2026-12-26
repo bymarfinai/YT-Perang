@@ -1,6 +1,6 @@
 # Status dan nilai episode motion 043–059
 
-Dipisah dari `AGENTS.md` (26 Des 2026) karena berkas itu ikut terbaca juri, padahal juri harus menilai tanpa tahu nilai lama. **Juri jangan membuka berkas ini.** Episodenya ada di branch `claude/eps-0NN-*`, belum di `main`. Kartu: `motion/KARTU-SKOR.md`.
+Dipisah dari `AGENTS.md` (26 Des 2026) karena berkas itu ikut terbaca juri, padahal juri harus menilai tanpa tahu nilai lama. **Juri jangan membuka berkas ini.** Episodenya ada di branch `claude/eps-0NN-*`, belum di `main` kecuali 052. Kartu: `motion/KARTU-SKOR.md`.
 
 | Ep | Nilai juri | Status |
 |---|---|---|
@@ -13,7 +13,7 @@ Dipisah dari `AGENTS.md` (26 Des 2026) karena berkas itu ikut terbaca juri, pada
 | 049 | 9,3 | dicek sesi induk, ditutup; menunggu user |
 | 050 | 9,8 (versi 20 adegan) | dipotong user sampai adegan 14 (54,5 dtk), berakhir menggantung |
 | 051 | 10,2 | **disetujui user** |
-| 052 | 8,8 | user: "udh cukup sih", jangan direvisi lagi |
+| 052 | 8,8 | user: "udh cukup sih", jangan direvisi lagi; sudah digabung ke `main` atas permintaan user |
 | 053 | – | uji sekali jadi, sedang dikerjakan |
 | 054–059 | – | dibuka kalau 053 tembus 9 |
 
