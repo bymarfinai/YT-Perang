@@ -19,4 +19,4 @@ Dipisah dari `AGENTS.md` (26 Des 2026) karena berkas itu ikut terbaca juri, pada
 
 **Narator mendahului gambar 0,4 dtk** (ketemu 26 Des): 042, 043, 045, 048–053 memakai `at: 0`. 044, 046, dan 047 sudah benar. Pemeriksaannya `motion/tools/cek-vo.py`, sudah masuk `gerbang.sh`. 042, 045, dan 052 dibiarkan (ditutup user). 053 belum pasti: lihat `cek-vo.py`.
 
-**Skill:** 050 dan 052 tidak pernah memanggil skill motion-format atau membaca resep `sejarah-3d`; panduan lama tidak menyuruhnya. Sejak 26 Des wajib (`PRODUKSI-CEPAT.md` §2).
+**Skill:** 047, 050, dan 052 tidak pernah memanggil skill motion-format atau membaca resep `sejarah-3d`; panduan lama tidak menyuruhnya. Sejak 26 Des wajib (`PRODUKSI-CEPAT.md` §2).
