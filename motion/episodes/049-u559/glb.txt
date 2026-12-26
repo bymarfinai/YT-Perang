@@ -1,0 +1,10 @@
+ruang-kendali-selam-tenggelam-42
+kapal-selam-serang-41 @1024
+perusak-satu-cerobong-armada-39 @1024
+sekoci-kapal-perusak-42 @1024
+jaring-panjat-kapal-42 @1024
+bom-kedalaman-39 @1024
+buku-sandi-42 @1024
+bundel-buku-sandi-42 @512
+senter-42 @512
+meja-pemecah-sandi-42 @1024
