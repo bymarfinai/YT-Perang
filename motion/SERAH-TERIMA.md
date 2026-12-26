@@ -253,6 +253,8 @@ Versi pertama 041–048 (sesi lain) ditolak user: pesawat menembus kapal, pesawa
 21. **Nilai minimal 9 di `motion/KARTU-SKOR.md`** (keputusan user, 26 Des), dinilai juri yang tidak tahu ceritanya, berdampingan dengan 039 dan 041. Tiga gerbang: rencana sebelum ada kode, bentuk kasar, versi jadi.
     - Yang paling sering menurunkan nilai: adegan yang tidak mengubah apa-apa (C) dan adegan yang mengulang gambar sebelumnya (E). 044 punya lima adegan "masih menembak" dan ceritanya cuma 8,0 walau gambarnya bersih.
     - Angka `cek-bidikan.cjs` bukan target. Memotong adegan tiap 2 detik supaya angkanya naik membuat cerita 043–052 terasa beda dari 039 dan 041.
+22. **Tangan dan tembus adalah syarat mutlak, sudut kamera ikut dinilai** (permintaan user, 26 Des). Cara dan contohnya di `motion/KARTU-SKOR.md`: `pegang()`, `cek-tembus.cjs <EP> --tangan 48`, enam pertanyaan sudut, `motion/SUDUT.md`.
+23. **Dua jebakan tokoh stok** (dari 047, sudah dicek): `lirik: 1` memakai gambar mulut bicara, jadi muka takut terlihat tersenyum; untuk orang diam pakai `lirik: -1` atau `tengok`, dan simpan `lirik: 1` untuk yang sedang bicara. Tokoh tambahan wajib ikut disembunyikan di awal tiap frame (masukkan ke daftar orang adeganmu), kalau tidak ia tertinggal di adegan lain.
 
 ## 5. Alur kerja baru: ASET DULU, baru animasi
 
