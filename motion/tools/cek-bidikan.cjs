@@ -1,3 +1,4 @@
+// Angkanya petunjuk mencari masalah, BUKAN target: yang menentukan motion/KARTU-SKOR.md.
 /* Cek BIDIKAN satu episode: seberapa dekat kamera ke orang, muka kelihatan atau punggung terus, seberapa hidup kameranya, dan berapa bidikan per adegan. Dibandingkan dengan 042/041/039 (disetujui user).
      node motion/tools/cek-bidikan.cjs <EP> [--langkah .2]      → satu baris per adegan + ringkasan; angka = alat bantu melihat, bukan pengganti melihat */
 const { chromium } = require('playwright'), path = require('path'); const R = path.resolve(__dirname, '../..'), A = process.argv.slice(2), EP = A[0], ops = (n, d) => { const i = A.indexOf('--' + n); return i < 0 ? d : A[i + 1]; };
