@@ -1,5 +1,5 @@
 # Aset 046: Venturer lawan U-864 (26 Des 2026)
-Generator: `tools/forma/kit-venturer.mjs`. Lembar gambar: `lembar.jpg`. **Menunggu penilaian user.**
+Generator: `tools/forma/kit-venturer.mjs`. Lembar gambar: `lembar.jpg`. **Disetujui user (26 Des 2026).**
 
 Urutan baris mengikuti naskah pilihan user (26 Des 2026).
 

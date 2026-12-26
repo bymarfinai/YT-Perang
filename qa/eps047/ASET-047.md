@@ -1,5 +1,5 @@
 # Aset 047: Tank KV di Raseiniai (26 Des 2026)
-Generator: `tools/forma/kit-raseiniai.mjs`, peta `tools/forma/kit-peta-cerita.mjs`. Lembar gambar: `lembar.jpg`. **Menunggu penilaian user.**
+Generator: `tools/forma/kit-raseiniai.mjs`, peta `tools/forma/kit-peta-cerita.mjs`. Lembar gambar: `lembar.jpg`. **Disetujui user (26 Des 2026).**
 
 Tanknya **KV-1, bukan KV-2**: buktinya lebih kuat, tapi belum pasti (lihat `qa/FAKTA-042-048.md`).
 

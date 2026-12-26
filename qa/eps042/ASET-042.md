@@ -1,5 +1,5 @@
 # Aset 042: Old 666 (26 Des 2026)
-Generator: `tools/forma/kit-old666.mjs`, peta `tools/forma/kit-peta-cerita.mjs`. Lembar gambar: `lembar.jpg`. **Menunggu penilaian user.**
+Generator: `tools/forma/kit-old666.mjs`, peta `tools/forma/kit-peta-cerita.mjs`. Lembar gambar: `lembar.jpg`. **Disetujui user (26 Des 2026).**
 
 Urutan baris mengikuti naskah pilihan user (26 Des 2026).
 
