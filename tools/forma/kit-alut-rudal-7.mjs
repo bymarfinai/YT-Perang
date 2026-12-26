@@ -1,6 +1,7 @@
 // Kit alutsista: rudal China bagian 2, rudal antiudara di kendaraan (daftar: ALUTSISTA.md §5). Alat tambahan ada di kit-alut-rudal-6.mjs.
 // Part: alas (putar) · peluncur (dongak/tegak) · rudal, rudalb (pz = meluncur) · tutup (pz) · radar (putar) · laras (dongak) · gatlingl/gatlingr (z, putar terus)
 // Pakai: node tools/forma/kit-alut-rudal-7.mjs [kunci…]
+import { ruangKaca, isiSopir, ruangBaja } from './kaca-ruang.mjs';
 import { kotak, silinder, bola, prismaX, prismaY, bubut, bubutY, deret, lingkar, rrect, DUA, CAT, BESI, HITAM, KACA, SENJATA, M, hex, P, tulis } from './alat-perang.mjs';
 import { buatDaftar, petiSamping, dongkrak, kisi, loreng, gembung, gab, gelap, kisiTitik, panelRadar, piring, dudukanPeluncur, roketSiap, PUTIH } from './kit-alut-rudal.mjs';
 import { kapsul } from './kit-alut-rudal-2.mjs';
@@ -45,6 +46,7 @@ aset('rudal-antiudara-enam-roda-baja-05', { ...KR, nama: 'Kendaraan lapis baja e
   cincin(K, 0, y, z1, .8, cat2); K.add('r_alas_menara', `${kubahMenara([[-.42, y - .55], [.42, y - .55], [.55, y - .3], [.55, y + .7], [-.55, y + .7], [-.55, y - .3]], z1 + .1, z1 + .95, .88)}`, cat); piring(K, 'r_alas_piring', 0, y - .58, z1 + .62, .43, .43, .12, { cat: CAT('#a5a68e', .6), corong: .3 }); optik(K, 'r_alas_', .1, y - .05, z1 + 1.2, .8, cat2);
   K.add('r_peluncur_lengan', `${silinder(.09, 1.9, 0, y + .1, z1 + .75, 'x', 16)} | add(${gab(DUA.map(([s]) => prismaX([[y - .55, z1 + .42], [y + .6, z1 + .42], [y + .5, z1 + 1.15], [y - .4, z1 + 1.15]], s * .76 - .05, s * .76 + .05)))})`, cat2); K.part('peluncur', [0, y + .1, z1 + .75], { induk: 'alas', gerak: ['x', .05, -.75] });
   berkas(K, { titik: DUA.flatMap(([s]) => [z1 + .57, z1 + 1.0].map(z => [s * 1.0, z])), y0: y - 2.3, y1: y + .7, r: .19, cat, gelang: 4, seg: 18, bahan: PUTIH });
+  ruangKaca(K, { pangkas: 0.03, badan: /^lambung(_loreng\d+)?$/, ruang: ruangBaja(-3.45, 1.6, .72, z1, 1.2, .88), kaca: /^kaca_depan$/, bingkai: cat2, geser: { kaca_depan: ([x, y, z]) => [x, y, z - .025] } }); isiSopir(K, { jok: DUA.map(([s]) => [s * .44, -1.5, .93]), lantai: .78, setir: [.44, -1.95, 1.32, .17], dasbor: [-2.3, 1.4, 1.6] });
 });
 /* HQ-11: P ±10,6 × L 2,8 × T ±3,7. Ciri: truk delapan roda, DELAPAN peti persegi kecil dua baris pendek di ekor yang menegak, ruang kendali dan generator besar di depannya. */
 aset('rudal-antiudara-delapan-sel-truk-22', { ...KR, nama: 'Truk delapan roda delapan sel rudal tegak', acuan: 'HQ-11 (ukuran perkiraan)', tahun: 2022, ukuran: [2.8, 10.7, 3.35] }, K => {

@@ -2,6 +2,7 @@
 // Pakai: node tools/forma/kit-alut-artileri-3.mjs [kunci…] → FORMA=… node tools/forma-build.mjs <kunci>
 // Alat keluarga di bawah disalin dari kit-alut-artileri.mjs, kit-alut-artileri-2.mjs, dan kit-alut-tank-7.mjs (tidak diekspor di sana).
 // Swagerak: pose jalan, laras rebah ke depan. Tarik & mortir: pose siap tembak, `ukuran` = kotak luar pada pose itu. Sumber ukuran: qa/alutsista/kit-alut-artileri-china.md.
+import { ruangKaca, isiSopir } from './kaca-ruang.mjs';
 import {
   BAJA_TUA, BENING, BESI, CAT, DUA, GAGANG, HITAM, KACA, KANVAS, KANVAS_TUA, KAYU, KROM, M, P, SENJATA, asap, bak, baut, bidik, bola, bubut, bubutY, cermin, cincin, deret, drum, f, garis, kabel, 
   kaitTank, kaki, kisi, knalpot, kotak, kubah, lambung, lampu, lampuBelakang, lingkar, mantel, menaraLas, palkaTank, panorama, periskopLuar, perkakas, pintuTegak, pipa, prismaX, prismaY, prismaZ, 
@@ -337,6 +338,7 @@ T('meriam-truk-timur-09', { nama: 'Meriam truk 6 roda 122 mm Asia Timur 2009', k
   DUA.forEach(([s, d]) => bak(K, 'bak_peluru' + d, [[s * .86, .05, 1.34, .62, 1.3, .5]])); drum(K, 'tangki', [[-1.0, -.4, .8]], .24, 1.0, 'y', K.W.b); bak(K, 'peti_kanan', [[1.0, -.4, .56, .4, 1.1, .5]]); sangga(K, -.6, 1.34, 2.86, { a: .3, r: .1, rebah: 0 });
   dudukanTerbuka(K, { ring: [2.75, .7], z0: 1.36, T: [2.5, 2.86], w: .3, tebal: .08, pipi: [[2.05, 1.46], [3.3, 1.46], [3.15, 2.1], [2.75, 3.02], [2.3, 3.02], [2.05, 2.3]], putar: .4, kursi: [[-1, 2.9, .3]], meriam: { naik: 68, turun: 0, kal: .122, depan: 5.2, belakang: 1.0, rb: .13, rm: .084, tebal: 1.4, rem: 'ganda', remSkala: 1.2, sungsang: 'baji', sw: .38, sh: .38, sp: .4, poros: .74, klem: [[.5, .16, .07, .3, .46], [1.7, .14, .07, .28, .44]], tabung: [[-.08, .23, .06, -.6, 1.9], [.08, .23, .06, -.6, 1.9]] }, fn() { K.add('perisai', `${prismaY([[-.78, 2.35], [-.78, 2.95], [-.62, 3.1], [-.24, 3.1], [-.24, 2.35]], 1.94, 1.956)} | add(${prismaY([[.78, 2.35], [.78, 2.95], [.62, 3.1], [.24, 3.1], [.24, 2.35]].reverse(), 1.94, 1.956)}) | add(${gabungDua(s => batang([s * .3, 2.3, 2.6], [s * .5, 1.95, 2.6], .022))})`, K.W.a); } });
   penopang(K, [[-1.05, .92], [1.05, .92], [-1.05, 3.85], [1.05, 3.85]].map(([x, y]) => [x, y > 2 ? 3.72 : .62]), .96, .44); K.orang('berdiri', -.4, 5.1, 0, 'pengisi'); K.orang('berdiri', .8, 4.9, 0, 'pengisi'); K.add('tangga_ekor', satukan([pipa([[-.35, 4.2, 1.0], [-.35, 4.3, .5], [.35, 4.3, .5], [.35, 4.2, 1.0]], .02), batang([-.33, 4.25, .76], [.33, 4.25, .76], .018)]), BESI); antena(K, 'antena', -1.0, -1.1, 2.68);
+  ruangKaca(K, { badan: /^ruang_awak$/, ruang: [prismaX([[-2.13, 1.4], [-2.13, 2.59], [-2.09, 2.63], [-.98, 2.63], [-.94, 2.59], [-.94, 1.4]], -1.14, 1.14)], kaca: /^ruang_awak_kaca$/, bingkai: K.W.b }); isiSopir(K, { jok: [-.75, 0, .75].map(x => [x, -1.42, 1.5]), lantai: 1.4, sandar: .55 });
 });
 
 /* =====================================================================================================
@@ -359,6 +361,7 @@ T('mortir-beroda-timur-05', { nama: 'Mortir-howitzer panser 6 roda 120 mm', kelo
   const g = [[0, -.72], [.42, -.72], [.88, -.2], [1.02, .2], [1.02, 1.35], [.8, 1.72], [0, 1.72]];
   menaraBesar(K, { ring: [1.0, .92], z0: zd, zm: 2.3, z1: 2.74, g: g.map(([x, y]) => [x, y + .5]), atas: [.24, .42, .24], bawah: [.08, .1, .1, .05], mt: { y: .0, a: .27, t: .24, d: .32, e: 4, tirus: .7 }, meriam: { y: .35, z: 2.42, naik: 80, turun: 4, kal: .12, depan: 2.35, rb: .11, rm: .084, tebal: .9, rem: 'bibir', remSkala: .8, evak: [1.15, .5, .135], poros: .34 }, fn(M) {
     kubah(K, 'palkak', { x: .42, y: 1.35, z: 2.74, r: .28, t: .13 }); senapanMesin(K, 'mg', .42, .9, 2.98, { tiang: .2, k: .8 }); palkaTank(K, 'palkap', { x: -.42, y: 1.4, z: 2.735, r: .27, di: 'cangkang', orang: 'penembak' }); bidikDi(K, M, -.4, { d: .28, w: .28 }); asapDi(K, M, 2, .5, 2.42, { n: 3 }); bak(K, 'peti_ekor', [[0, 2.28, 2.3, 1.2, .22, .3]]); antena(K, 'antena', -.7, 1.9, 2.7, 1.2); } });
+  ruangKaca(K, { badan: /^lambung$/, ruang: [prismaX([[-1.95, .7], [-1.95, 1.5], [-1.76, 1.6], [-1.4, 2.01], [-1.3, 2.01], [-1.3, .7]], -.9, .9)], kaca: /^kaca_depan[lr]$/, bingkai: K.W.b, buang: /^kaca_bingkai[lr]$/ }); isiSopir(K, { siapa: false, jok: DUA.map(([s]) => [s * .56, -1.0, .92]), lantai: .66, setir: [-.5, -1.42, 1.34, .17], dasbor: [-1.62, 1.44, 1.7] });
 });
 
 /* =====================================================================================================

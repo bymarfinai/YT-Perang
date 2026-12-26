@@ -1,6 +1,7 @@
 // Kit alutsista: rudal balistik dan jelajah darat, silo (berkas 2 dari 5; fungsi keluarga ada di kit-alut-rudal.mjs).
 // Kendaraan peluncur: part `peluncur` = rudal/tabung + buaian, tegak dengan rotation.x −1,57 (poros di engsel belakang) · `tutup` = kepala tabung (pz = terlontar) ·
 //   `rudal` = rudal di dalam/di atas buaian (pz = meluncur sepanjang sumbunya, anak peluncur). Pakai: node tools/forma/kit-alut-rudal-2.mjs [kunci…]
+import { ruangKaca, lemariAlat } from './kaca-ruang.mjs';
 import { Rakit, badan, sayap, kotak, silinder, bola, pipa, prismaX, prismaY, prismaZ, bubut, bubutY, deret, lingkar, pita, rrect, cr, lampuDepan, DUA, CAT, KARET, BESI, BAJA_TUA, HITAM, KROM, KACA, LAMPU, LAMPU_MERAH, BENING, KANVAS_TUA, KULIT, M, hex, P, f, pts2, tulis } from './alat-perang.mjs';
 import { buatDaftar, sasis, kabinDatar, kabinBonet, kabinBelah, kabinRendah, petiSamping, tangkiSolar, dongkrak, kisi, pagar, tanggaTegak, rudalTegak, tabung, loreng, lambungRantai, palkaKecil, periskopLuar, kisiTitik, menaraKisi, dudukanPeluncur, roketSiap, himars, gab, gelap, muda, rodaTruk, HIJAU, HIJAU_NATO, PASIR, ZAITUN, PUTIH, KUNING, MERAH, ALU, SELANG } from './kit-alut-rudal.mjs';
 const { DATA, ASET, aset } = buatDaftar();
@@ -71,6 +72,7 @@ aset('rudal-scud-65', { ...RB, nama: 'Truk peluncur rudal balistik 1965', acuan:
   K.add('r_peluncur_tangga', gab(DUA.map(([s]) => pipa([[s * .56, -3.2, z - .2], [s * .56, 5.2, z - .2]], .035)))+'', cat2); K.ulang('r_peluncur_anak', kotak(.03, .03, .5), deret(-3, 5, 14).flatMap(y => DUA.map(([s]) => [s * .56, y, z - .42])), cat2);
   K.ulang('r_peluncur_jepit', `${bubut([[.45, -.06], [.52, -.06], [.52, .06], [.45, .06]], 26)} | rot(90,0,0)`, [[0, -1.6, z], [0, 2.6, z]], cat);
   K.add('r_meja_peluncur', `${bubutY([[0, -.1], [.66, -.1], [.72, 0], [.72, .1], [.3, .12], [0, .12]], 0, 6.4, z, 24)} | add(${gab(lingkar(4, .56, (a, b) => kotak(.1, .5, .1, a, 6.6, z + b, .01), Math.PI / 4))})`, BAJA_TUA); K.part('meja', [0, 6.45, z], { induk: 'peluncur' });
+  DUA.forEach(([s, n]) => { ruangKaca(K, { badan: new RegExp(`^pos${n}$`), ruang: [kotak(.6, 3.46, 1.03, s * 1.13, -1.6, 2.0)], kaca: new RegExp(`^pos_kaca${n}$`), bingkai: cat2 }); lemariAlat(K, 'pos' + n, [-2.6, -1.95, -1.3, -.65].map(y => [s * .96, y, -s * 90]), 1.49, { w: .55, d: .24, h: .92 }); });
 });
 
 /* ---------- TOCHKA-U ---------- P 9,48 × L 2,78 × T 2,37. Ciri: kendaraan amfibi enam roda (jarak rata), badan perahu tertutup, kaca depan rendah lebar, pintu atap belah dua, satu rudal gemuk bersirip kisi. */

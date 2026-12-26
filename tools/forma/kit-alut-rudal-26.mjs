@@ -1,6 +1,7 @@
 // Kit alutsista: rudal negara lain gelombang 2, bagian 7: peluncur roket (daftar: ALUTSISTA.md §6). Fungsi bersama: kit-alut-rudal-20-alat.mjs
 // Part: alas (y = putar) · peluncur (x negatif = dongak) · rudal (pz = satu roket meluncur) · roda w0l…
 // Pakai: node tools/forma/kit-alut-rudal-26.mjs [kunci…]
+import { ruangKaca, isiSopir } from './kaca-ruang.mjs';
 import {
   kotak, silinder, bola, pipa, prismaX, prismaY, bubut, bubutY, deret, lingkar, DUA, CAT, BESI, BAJA_TUA, HITAM, KROM, KACA, KAYU, P, tulis,
   buatDaftar, truk, dudukanPeluncur, peluncurPipa, pod, petiSamping, dongkrak, kisi, loreng, gab, gelap, kisiTitik, ruangAlat, keretaAlas, ranpur, meja, rodaTruk, rudalTegak, roketSiap,
@@ -79,11 +80,13 @@ aset('peluncur-roket-bingkai-jendela-81', { ...PR, nama: 'Truk peluncur 36 roket
 aset('peluncur-roket-kabin-antiranjau-89', { ...PR, nama: 'Truk antiranjau peluncur 40 roket', acuan: 'Bateleur 127 mm (SAMIL 100, 9,3 × 2,35 m; tinggi perkiraan)', tahun: 1989, ukuran: [2.5, 9.3, 3.15] }, K => {
   const { cat, cat2, zr } = truk(K, { h: '#927f55', yd: -4.65, yb: 4.5, W: 2.45, R: .58, WB: .34, as: [-3.3, 1.9, 3.3], ganda: [1, 2], kabin: 'baja', kb: { d: 2.0, z1: 2.85 }, loker: [[-1.9, .9, 3]], kaki: [4.0] }); const kb = `${prismaX([[-2.35, zr + .1], [-.9, zr + .1], [-.9, zr + 1.35], [-1.1, zr + 1.55], [-2.2, zr + 1.55], [-2.35, zr + 1.4]], -1.12, 1.12)} | bevel(sharp,.04)`; K.add('peti_awak', kb, cat); K.ulang('peti_awak_kaca', kotak(.04, .4, .26, 0, 0, 0, .03), DUA.map(([s]) => [s * 1.125, -1.65, zr + 1.1]), KACA); K.add('peti_awak_ban', silinder(.5, .3, 0, -1.62, zr + 1.72, 'z', 24), HITAM);
   peluncurPipa(K, { titik: kisiTitik(10, 4, .19, .19, 0, 2.62), y0: .1, y1: 3.0, r: .076, yT: 2.3, zT: zr + .1, yp: 2.8, zp: 1.85, cat, cat2, roket: 39, R0: .85, pelat: 4, hidung: CAT('#5d5a3c'), naik: -.95 });
+  ruangKaca(K, { badan: /^peti_awak$/, ruang: [prismaX([[-2.28, zr + .17], [-.97, zr + .17], [-.97, zr + 1.32], [-1.13, zr + 1.48], [-2.17, zr + 1.48], [-2.28, zr + 1.37]], -1.05, 1.05)], kaca: /^peti_awak_kaca$/, bingkai: cat2 }); isiSopir(K, { jok: [-.68, 0, .68].map(x => [x, -1.5, zr + .4]), lantai: zr + .17, w: .46 });
 });
 /* M-87 ORKAN: P 9 × L 2,64 × T 3,84 m. Ciri: truk DELAPAN RODA berkabin tegak lebar, 12 PIPA BESAR 4×3 di bingkai tinggi, KABIN AWAK KEDUA di belakang kabin, empat kaki hidrolik. */
 aset('peluncur-roket-duabelas-pipa-besar-87', { ...PR, nama: 'Truk delapan roda dua belas pipa besar', acuan: 'M-87 Orkan / Ababil-50 (FAP 2832, 9,0 × 2,64 × 3,84 m)', tahun: 1987, ukuran: [2.68, 9.0, 3.8] }, K => {
   const LR = ['#7a6f48'], { cat, cat2, zr } = truk(K, { h: '#596442', LR, benih: 9, yd: -4.45, yb: 4.3, W: 2.6, R: .6, WB: .38, as: [-3.35, -1.95, 1.75, 3.1], kabin: 'kotak', kb: { d: 1.9, z1: 2.85 }, kaki: [3.95, -1.05] }); K.add('kabin_awak', `${kotak(2.4, 1.2, 1.55, 0, -1.8, zr + .9, .07)}`, cat); K.ulang('kabin_awak_kaca', kotak(.04, .55, .45, 0, 0, 0, .04), DUA.map(([s]) => [s * 1.21, -1.8, zr + 1.2]), KACA);
   peluncurPipa(K, { titik: kisiTitik(4, 3, .42, .42, 0, 3.05), y0: -1.05 + .1, y1: 3.75, r: .165, yT: 2.0, zT: zr + .1, yp: 2.9, zp: 2.0, cat, cat2, roket: 0, R0: .95, pelat: 5, hidung: CAT('#7a3a2e'), naik: -.85 });
+  ruangKaca(K, { badan: /^kabin_awak$/, ruang: [kotak(2.28, 1.08, 1.43, 0, -1.8, zr + .9)], kaca: /^kabin_awak_kaca$/, bingkai: cat2 }); isiSopir(K, { jok: [-.75, 0, .75].map(x => [x, -1.72, zr + .47]), lantai: zr + .19, w: .46 });
 });
 /* VERBA: KrAZ-6322, P ±8,9 m. Ciri: truk moncong BESAR BERHIDUNG LEBAR dengan spatbor persegi, 40 pipa 10×4 tersembunyi di balik PENUTUP PELAT samping dan atas, enam roda sangat besar. */
 aset('peluncur-roket-moncong-lebar-berpelat-15', { ...PR, nama: 'Truk moncong lebar peluncur 40 roket', acuan: 'Verba (KrAZ-6322; ukuran perkiraan)', tahun: 2015, ukuran: [2.8, 9.0, 3.3] }, K => {

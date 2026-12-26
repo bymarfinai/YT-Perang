@@ -1,6 +1,7 @@
 // Kit alutsista: rudal negara lain gelombang 2, bagian 4: antiudara Barat, Israel, Turki, Polandia (daftar: ALUTSISTA.md §6). Fungsi bersama: kit-alut-rudal-20-alat.mjs
 // Part: alas (y = putar) · peluncur atau laras (x negatif = dongak; sel yang sudah tegak: x positif = rebah) · rudal (pz, atau py kalau berdiri) · tutup · radar (y) · roda w0l…
 // Pakai: node tools/forma/kit-alut-rudal-23.mjs [kunci…]
+import { ruangKaca, isiSopir, ruangBaja } from './kaca-ruang.mjs';
 import {
   kotak, silinder, bola, pipa, prismaX, prismaY, bubut, bubutY, deret, lingkar, DUA, CAT, BESI, BAJA_TUA, HITAM, KROM, KACA, P, tulis,
   buatDaftar, truk, tempel, dudukanPeluncur, roketSiap, rudalTegak, petiSamping, dongkrak, kisi, loreng, gab, gelap, kisiTitik, ruangAlat, blokPeti, keretaAlas, ranpur, ranrod, mobilTaktis, meja, piring, panelRadar, palkaKecil, periskopLuar, kotakTabung, optik, asap, LARAS, laras, diRel, rodaTruk, tanggaTegak,
@@ -93,6 +94,7 @@ aset('rudal-antiudara-enam-roda-piring-besar-90', { ...KR, nama: 'Lapis baja ena
   const LR = ['#97946c', '#2c3329'], h = '#4f6246', cat = CAT(h), cat2 = CAT(gelap(h)), z1 = 2.3, y = 1.05, z = z1; ranrod(K, { cat, cat2, L: 7.35, W: 2.9, z0: .72, z1, as: [-2.3, .7, 2.1], R: .62, WB: .4, hidung: 1.15, zh: 1.25, LR, benih: 7, mesin: [-.8, -1.5, .9, .8] }); K.ulang('kaca_depan', kotak(.7, .05, .36, 0, 0, 0, .02), [[-.48, -2.87, 1.99], [.48, -2.87, 1.99]], KACA, [[-47, 0, 0], [-47, 0, 0]]);
   menara(K, { poli: lingkar(10, 1, (a, b) => [a * .72, y + b * .85]), y, z, t: .95, k: .9, cat, cat2, LR, benih: 5, cincin: 1.0 }); K.add('r_alas_piring', `${bubutY([[0, -.02], [.42, -.02], [.46, .06], [.4, .22], [0, .26]], 0, y - .92, z + .55, 28)}`, CAT('#d6d8cd', .55)); K.add('r_alas_piring_cincin', bubutY([[.41, -.06], [.5, -.06], [.5, .1], [.41, .1], [.41, -.06]], 0, y - .94, z + .55, 28), cat2); K.add('r_alas_kamera', `${kotak(.3, .3, .22, .0, y - .7, z + 1.08, .04)}`, cat2); K.add('r_alas_kamera_kaca', silinder(.07, .02, 0, y - .86, z + 1.08, 'y', 16), KACA); radarCari(K, 0, y + .35, z + .92, { w: 1.5, h: .26, tiang: .2, bentuk: 'batang', cat, cat2 });
   K.add('r_peluncur_as', silinder(.1, 2.0, 0, y, z + .72, 'x', 16), cat2); K.part('peluncur', [0, y, z + .72], { induk: 'alas', gerak: ['x', .08, -.7] }); DUA.forEach(([s, n]) => kotakTabung(K, n, s * 1.08, z + .74, y - 1.5, y + .72, 2, 2, { w: .48, h: .52, r: .1, cat, cat2, siap: s > 0 ? 'rudal' : null }));
+  ruangKaca(K, { pangkas: 0.03, badan: /^lambung(_loreng\d+)?$/, ruang: ruangBaja(-3.675, 1.15, .72, z1, 1.25, .92), kaca: /^kaca_depan$/, bingkai: cat2 }); isiSopir(K, { jok: DUA.map(([s]) => [s * .46, -2.12, 1.15]), lantai: .78, setir: [.46, -2.58, 1.56, .17], dasbor: [-2.82, 1.62, 1.75] });
 });
 /* MARKSMAN: menara di sasis tank lima roda. Ciri: MENARA KOTAK TINGGI bersisi tegak seperti lemari, SATU LARAS 35 mm panjang di tiap sisi tengah menara, radar bundar kecil di atap belakang, sasis tank bulat lima roda besar. */
 aset('meriam-antiudara-menara-lemari-35mm-90', { ...MA, nama: 'Tank antiudara menara tinggi dua meriam 35 mm', acuan: 'Marksman (sasis T-55; tinggi perkiraan)', tahun: 1990, ukuran: [3.3, 7.7, 3.8] }, K => {
