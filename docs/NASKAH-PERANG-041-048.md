@@ -1,5 +1,7 @@
 # Naskah perang 041–048 (bahasa Inggris, satu senjata per episode)
 
+> **Usang (26 Des 2026).** Pakai `docs/NASKAH-PERANG-042-048.md` di `main`; 041 sudah jadi.
+
 Draf 25 Des 2026, **belum disetujui user**, belum direkam. Gaya PULSE, sudut pandang "you", dibuka di tengah tembakan. Detik = perkiraan (2,73 kata/dtk, laju VO 039). Produksi di jalur B (motion); contoh mutu: 039 Lost Battalion.
 
 **Berlaku untuk semua:** ledakan berlapis dan yang terbesar ditaruh di jeda kalimat (seperti 039); prajurit memakai tentara stok; bagian hitam dicek di semua adegan; tokoh bernama tidak direka mukanya (dari belakang atau siluet); luka tidak diperlihatkan; tanpa bendera dan lambang. Fakta terutama dari Wikipedia; cek sumber kedua sebelum rekaman.
