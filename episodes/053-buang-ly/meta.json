@@ -1,0 +1,15 @@
+{
+  "no": 53,
+  "slug": "053-buang-ly",
+  "title": "One Hour of Fuel",
+  "lang": "en",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Lawrence_Chambers",
+    "https://historynet.com/maj-buang-lys-daring-feat-to-save-his-family/"
+  ],
+  "status": "script",
+  "voice": "Kokoro am_michael (gratis), motion/tools/vo-gratis.py; jeda 2,2 dtk untuk gerak lambat",
+  "vo_pending": false,
+  "note": "Naskah: docs/NASKAH-049-052.md atau docs/NASKAH-053-059.md. Diminta diproduksi user 26 Des 2026.",
+  "fix": {}
+}

@@ -1,0 +1,14 @@
+{
+  "no": 59,
+  "slug": "059-cabanatuan",
+  "title": "Thirty Minutes at Cabanatuan",
+  "lang": "en",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Raid_at_Cabanatuan"
+  ],
+  "status": "script",
+  "voice": "Kokoro am_michael (gratis), motion/tools/vo-gratis.py; jeda 2,2 dtk untuk gerak lambat",
+  "vo_pending": false,
+  "note": "Naskah: docs/NASKAH-049-052.md atau docs/NASKAH-053-059.md. Diminta diproduksi user 26 Des 2026.",
+  "fix": {}
+}

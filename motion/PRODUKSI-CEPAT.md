@@ -32,18 +32,23 @@ Contoh kode dicari dengan `grep` di `motion/episodes/042-old-666/scene.ed` (udar
 | 6 | **Isi**: efek, orang tambahan, kerusakan yang menetap. Kerjakan 3–5 adegan sekaligus, lalu satu kali intip untuk semuanya | `intip.sh` | tiap adegan dilihat |
 | 7 | **Adegan terlemah** diperbaiki satu putaran khusus, dilihat ukuran besar | `intip.sh <EP> "…" --besar` | setara 042 |
 | 8 | **Suara**: `motion/episodes/<EP>/sfx.py`, detiknya sama dengan konstanta adegan | `motion/tools/suara.sh <EP>` | median sekitar 14 dB, kata di bawah 0 dB paling banyak sekitar 1 dari 15, tidak pecah |
-| 9 | **Gerbang** | `python3 motion/tools/bangun-pub.py output/mf/<EP> <pub>/index.html`, lalu `gerbang.sh <EP> <pub>` dan `cek-gerak.cjs <EP> --lembar` | titik rusak 0, tiap temuan dibetulkan atau dijelaskan, semua lembar gerak dilihat |
+| 9 | **Gerbang** | `python3 motion/tools/bangun-pub.py output/mf/<EP> <pub>/index.html`, lalu `gerbang.sh <EP> <pub>` dan `cek-gerak.cjs <EP> --lembar` | titik rusak 0; orang nembus, beku, dan melayang dibetulkan (`cek-tembus`, §4d no. 20); gerak lambat terasa; semua lembar gerak dilihat |
 | 10 | **Pratinjau** artefak privat; berkas data besar di samping `index.html`, di atas 64 MB kirim dua kali | `publish_files` | link sampai ke user |
 | 11 | **Simpan** | `motion/tools/simpan.sh <EP>`, perbarui `AGENTS.md` §6, commit, push | selesai, tunggu jawaban user |
 
-Suara narator dan waktu per kata 043–048 **sudah jadi** (`episodes/<EP>/voice.mp3`, `words.json`), termasuk jeda 2,2 detik untuk gerak lambat. Episode lain: `siap-alat.sh --narator`, `vo-gratis.py --lambat`, `sejajar-vo.py`.
+Episode 047–059: tugas dan catatan khususnya ada di `motion/TUGAS-047-059.md`. Suara narator dan waktu per kata 043–059 **sudah jadi** (`episodes/<EP>/voice.mp3`, `words.json`), termasuk jeda 2,2 detik untuk gerak lambat. Episode lain: `siap-alat.sh --narator`, `vo-gratis.py --lambat`, `sejajar-vo.py`.
+
+### Tiga aturan pengecekan (diminta user, 26 Des 2026)
+1. **Cek besar di tengah jalan.** Adegan yang dekat ke muka, tangan, atau senjata dilihat sekali dengan `intip.sh … --besar` begitu isinya jadi (langkah 6), jangan menunggu akhir. Gambar kecil tidak memperlihatkan tangan tembus benda, muka aneh, atau kaki melayang.
+2. **Benda yang dipakai bersama berubah = semua adegannya dicek ulang.** Kapal, pesawat, tokoh, kerusakan, cahaya, dan fungsi di kit dipakai banyak adegan. Potret satu detik dari **setiap** adegan yang memakainya, bukan hanya adegan yang sedang dikerjakan.
+3. **Sesudah perbaikan kecil, cek adegan itu dan sambungannya saja**: `intip.sh` di adegan itu, di detik terakhir adegan sebelumnya, dan detik pertama adegan sesudahnya, lalu `cek-gerak.cjs <EP> --lembar <adegan,…>`. Gerbang lengkap (langkah 9) tetap dijalankan sekali lagi pada versi terakhir yang ditonton user.
 
 ## 4. Yang membuat lama, jangan diulang
 - Potret satu detik per perintah. `intip.sh` memotret 6–12 detik sekaligus, sekitar setengah menit.
 - Menulis ulang peluru, selongsong, rel kamera, jam, ledakan, air, asap, tanah, pohon. Semuanya ada di kit.
 - Memoles adegan 1 sampai sempurna sebelum adegan lain ada.
 - Membaca seluruh dokumen, atau mencetak berkas data dan `index.html` ke chat.
-- Menjalankan gerbang berkali-kali. Cukup sesudah semua adegan jadi, dan sekali lagi sesudah perbaikan.
+- Menjalankan gerbang lengkap tiap habis perbaikan kecil. Cukup sesudah semua adegan jadi, dan sekali lagi pada versi terakhir.
 - Membuat aset baru. Cek `qa/eps<NNN>/`, `stok-alutsista.mjs`, dan `stok-perang.mjs` dulu.
 
 - Jebakan yang memakan waktu di 043:
