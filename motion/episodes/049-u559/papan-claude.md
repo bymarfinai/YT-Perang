@@ -36,3 +36,21 @@
 **Hasil periksa pratinjau 2 (26 Des):** `cek-titik` 0 dari 86 frame · `cek-pub` lulus (0 shader baru, jeda akhir 3,8 dtk) · `cek-tembus` 8 temuan ringan · gerak lambat 41,1–43,2 dtk, 17% · `cek-bidikan` orang dekat 51% (tadinya 39%), muka 15% (10%), kamera 0,24 (0,13), 27 bidikan · `cek-campur` median 14,1 dB, 6 dari 171 kata di bawah 0, tidak pecah. Gambar: `qa/eps049/sebelum-sesudah.jpg`, `satu-per-bidikan.jpg`.
 **Temuan yang dijelaskan:** 28,29 = buku terbuka diganti buku tertutup tepat di pergantian bidikan; 29,31 = bundel baru muncul di dalam laci; 52,45 = kepala memang menyembul cepat; `cek-tembus` 22,3 = lengan masuk ke laci, 37,7 = kaki di anak tangga.
 **Masih kurang:** muka pengintai di 6 dan semua tokoh bernama memang tidak kelihatan; buku di 8 didekap ke dada, belum masuk ke balik baju; di 10–14 kamera sengaja tetap; satu dayung menyentuh badan pendayung di kantin.
+
+## Kartu skor pratinjau 2 (26 Des, penilaian pertama, adegan tidak diubah)
+```
+049-u559 · gerbang jadi
+  lawan 039: total 9.9 · cerita 9.7   A 1.76/1.89  B 1.29/1.42  C 1.43/1.00  D 1.71/1.74  E 1.52/1.42   F1/2 G1/1 H2/1 I2/1 J2/1
+  lawan 041: total 9.7 · cerita 8.7   A 1.76/1.88  B 1.52/1.53  C 1.43/1.24  D 1.48/1.53  E 1.43/1.71   F2/2 G1/2 H2/1 I2/1 J2/1
+  NILAI 9.2  (total 9.8 · cerita 9.2, dipakai yang terendah)  LULUS
+  yang paling menurunkan nilai:
+   10  -0.26  A1B0C1D1E1 belakang kepala menutup serah terima buku | A1B1C1D1E1 A: bukunya tidak terbaca; B: kepala depan menutupi; C: hanya naik; D: kepala menutup serah terima; E: tangga yang sama
+    1  -0.23  A2B1C2D1E2 kepala terpotong dan tiga bidikan bersaing | A2B1C2D1E2 B: tiga bidikan bersaing; D: kepala terpotong
+    4  -0.21  A1B1C1D2E2 sekoci merapat, waktu apung yang tak pasti tidak terbaca | A1B1C1D2E1 A: terbaca sekoci mendekat, bukan waktu yang tak pasti; B: banyak awak kecil; C: hanya bergerak; E: informasinya tidak jelas
+    7  -0.18  A2B2C1D2E0 laci merah yang sama dengan no. 1 | A2B2C1D2E0 C: laci sudah terbuka; E: mengulang laci adegan 1
+    9  -0.18  A2B1C2D2E1 dua orang dan tumpukan bersaing; ruang mirip | A2B2C2D1E1 D: tumpukan buku seperti melayang; E: ruang dan buku yang sama
+   20  -0.17  A2B1C2D1E2 kepala menutup kertas, pusat berpindah | A2B1C2D1E2 B: kertas, pensil, jemuran bersaing; D: bahu depan menutupi
+   14  -0.15  A2B1C1D2E1 serah terima mirip no. 12-13, pusatnya tertutup kepala | A2B2C2D1E1 D: kepala depan menutupi; E: bidikan sejenis
+    2  -0.15  A1B1C1D1E2 terbaca penyelamatan, bukan awak yang melompat; pose di jaring kaku | A1B1C1D1E2 A: terbaca sebagai penolongan, bukan awak yang sudah melompat; B: penolong dan perenang bersaing; C: hanya bergerak; D: pose di jaring kaku
+```
+Nilainya milik versi yang sama persis dengan pratinjau 2. Kalau nanti direvisi, mulai dari adegan 10 `oper` (kepala menutup serah terima buku; kedua juri menunjuknya), lalu 4 `apung`, 7 `laci`, 2 `lompat`, 13 `trip2`.
