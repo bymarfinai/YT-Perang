@@ -32,11 +32,11 @@ Contoh kode dicari dengan `grep` di `motion/episodes/042-old-666/scene.ed` (udar
 | 6 | **Isi**: efek, orang tambahan, kerusakan yang menetap. Kerjakan 3–5 adegan sekaligus, lalu satu kali intip untuk semuanya | `intip.sh` | tiap adegan dilihat |
 | 7 | **Adegan terlemah** diperbaiki satu putaran khusus, dilihat ukuran besar | `intip.sh <EP> "…" --besar` | setara 042 |
 | 8 | **Suara**: `motion/episodes/<EP>/sfx.py`, detiknya sama dengan konstanta adegan | `motion/tools/suara.sh <EP>` | median sekitar 14 dB, kata di bawah 0 dB paling banyak sekitar 1 dari 15, tidak pecah |
-| 9 | **Gerbang** | `python3 motion/tools/bangun-pub.py output/mf/<EP> <pub>/index.html`, lalu `gerbang.sh <EP> <pub>` dan `cek-gerak.cjs <EP> --lembar` | titik rusak 0, tiap temuan dibetulkan atau dijelaskan, semua lembar gerak dilihat |
+| 9 | **Gerbang** | `python3 motion/tools/bangun-pub.py output/mf/<EP> <pub>/index.html`, lalu `gerbang.sh <EP> <pub>` dan `cek-gerak.cjs <EP> --lembar` | titik rusak 0; orang nembus, beku, dan melayang dibetulkan (`cek-tembus`, §4d no. 20); gerak lambat terasa; semua lembar gerak dilihat |
 | 10 | **Pratinjau** artefak privat; berkas data besar di samping `index.html`, di atas 64 MB kirim dua kali | `publish_files` | link sampai ke user |
 | 11 | **Simpan** | `motion/tools/simpan.sh <EP>`, perbarui `AGENTS.md` §6, commit, push | selesai, tunggu jawaban user |
 
-Suara narator dan waktu per kata 043–048 **sudah jadi** (`episodes/<EP>/voice.mp3`, `words.json`), termasuk jeda 2,2 detik untuk gerak lambat. Episode lain: `siap-alat.sh --narator`, `vo-gratis.py --lambat`, `sejajar-vo.py`.
+Episode 047–059: tugas dan catatan khususnya ada di `motion/TUGAS-047-059.md`. Suara narator dan waktu per kata 043–059 **sudah jadi** (`episodes/<EP>/voice.mp3`, `words.json`), termasuk jeda 2,2 detik untuk gerak lambat. Episode lain: `siap-alat.sh --narator`, `vo-gratis.py --lambat`, `sejajar-vo.py`.
 
 ### Tiga aturan pengecekan (diminta user, 26 Des 2026)
 1. **Cek besar di tengah jalan.** Adegan yang dekat ke muka, tangan, atau senjata dilihat sekali dengan `intip.sh … --besar` begitu isinya jadi (langkah 6), jangan menunggu akhir. Gambar kecil tidak memperlihatkan tangan tembus benda, muka aneh, atau kaki melayang.
@@ -50,6 +50,18 @@ Suara narator dan waktu per kata 043–048 **sudah jadi** (`episodes/<EP>/voice.
 - Membaca seluruh dokumen, atau mencetak berkas data dan `index.html` ke chat.
 - Menjalankan gerbang lengkap tiap habis perbaikan kecil. Cukup sesudah semua adegan jadi, dan sekali lagi pada versi terakhir.
 - Membuat aset baru. Cek `qa/eps<NNN>/`, `stok-alutsista.mjs`, dan `stok-perang.mjs` dulu.
+
+- Jebakan yang memakan waktu di 043:
+  - Sesudah gerak lambat, jam dunia tertinggal dari narator. Semua kejadian di adegan sesudahnya memakai `JW(kt(…))` atau `JW(tl(…))`, kalau tidak ledakannya tidak muncul. Untuk `sfx.py` baliknya: cetak waktu dalam jam narator dari adegannya (`WAKTU()` di `scene.ed` 043, simpan jadi `waktu.json`), jangan disalin tangan.
+  - `kt('=kata')` tanpa nomor selalu mengambil kemunculan **pertama**. Cek kata yang diucapkan lebih dari sekali ("around", "biggest").
+  - `adegan(t)` mengembalikan nomor, bukan nama. Untuk angka di layar dan guncangan pakai `ADEGAN[adegan(t)][1]`.
+  - Mencari sudut kamera di tengah kapal: coba 5–6 calon sekaligus. Isi satu `RR()` dengan calon berbeda tiap 0,4 detik, `intip.sh` sekali, pilih yang terbaik.
+  - Anjungan yang ikut oleng bergeser sampai 0,8 m dari kamera dunia: orang yang "hilang" biasanya cuma keluar bingkai.
+  - `EFEK.air` dekat kamera: cangkang kejutnya terlihat seperti gelembung. Sembunyikan mesh bernama `kejut` di adegan itu.
+  - `cek-gerak.cjs --lembar` jangan tiga sekaligus (memori habis dan dua mati diam-diam). Satu per satu di latar belakang, dengan `--fps 4`.
+  - Buih `LAUTU.uK1` dihitung dari lambung yang lebih lebar daripada haluan kapal perusak. Kamera dekat haluan: kecilkan setengah panjangnya (043 memakai 40, bukan 57), kalau tidak buihnya jadi lembaran putih yang lepas dari kapal. Kelihatannya baru di `intip.sh --besar`.
+  - Data aset di atas 30 MB dipecah otomatis oleh `bangun-pub.py` (`glb-data-2.js`), karena artefak menolak berkas di atas 32 MiB. Terbitkan **semua** berkas di folder pub.
+  - Kalau `cek-campur.py` masih menghitung sampel pecah, ulangi `suara.sh` dengan `PLAFON=.90` di depannya.
 
 ## 5. Yang membuat hasilnya setara 042
 - **Satu kalimat = satu kata kerja yang kelihatan dilakukan.** Penonton ada di tempat kejadian, bukan melihat model kapal berputar.

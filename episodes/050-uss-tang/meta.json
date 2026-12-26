@@ -1,0 +1,15 @@
+{
+  "no": 50,
+  "slug": "050-uss-tang",
+  "title": "The Torpedo That Came Back",
+  "lang": "en",
+  "sources": [
+    "https://en.wikipedia.org/wiki/USS_Tang_(SS-306",
+    "https://www.history.navy.mil/browse-by-topic/ships/submarines/tang-ss-306.html"
+  ],
+  "status": "script",
+  "voice": "Kokoro am_michael (gratis), motion/tools/vo-gratis.py; jeda 2,2 dtk untuk gerak lambat",
+  "vo_pending": false,
+  "note": "Naskah: docs/NASKAH-049-052.md atau docs/NASKAH-053-059.md. Diminta diproduksi user 26 Des 2026.",
+  "fix": {}
+}

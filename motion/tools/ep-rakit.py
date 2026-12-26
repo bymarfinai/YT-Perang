@@ -38,7 +38,7 @@ if glb.exists() and (not (K / 'glb-data.js').exists() or glb.stat().st_mtime > (
     subprocess.run(['python3', str(YTP / 'motion/tools/glb-data.py'), str(K), str(glb)], check=True)
 if (YTP / 'motion/episodes' / EP / 'tentara.json').exists():   # tentara stok (kit tentara.js): paketnya dipanggang sekali, dibuat ulang kalau resepnya berubah
     td = K / 'tentara-data.js'; rs = YTP / 'motion/episodes' / EP / 'tentara.json'
-    if not td.exists() or rs.stat().st_mtime > td.stat().st_mtime: subprocess.run(['node', str(YTP / 'tools/tripo/panggang-tokoh.cjs'), EP], check=True, cwd=YTP, env={**__import__('os').environ, 'NODE_PATH': subprocess.run(['npm', 'root', '-g'], capture_output=True, text=True).stdout.strip()})
+    if not td.exists() or max(rs.stat().st_mtime, (YTP / 'tools/tripo/panggang-tokoh.cjs').stat().st_mtime) > td.stat().st_mtime: subprocess.run(['node', str(YTP / 'tools/tripo/panggang-tokoh.cjs'), EP], check=True, cwd=YTP, env={**__import__('os').environ, 'NODE_PATH': subprocess.run(['npm', 'root', '-g'], capture_output=True, text=True).stdout.strip()})
     h = (K / 'scene.html').read_text(encoding='utf-8'); (K / 'scene.html').write_text(h.replace('<script src="chars.js"></script>', '<script src="tentara-data.js"></script>\n<script src="chars.js"></script>', 1), encoding='utf-8')
 if '/*@KIT langit*/' in B['ISI']:   # gambar awan, riak, dan buih (kit langit.js + laut.js); awan bisa dipilih lewat baris `// langit: <nama>` di ep.src
     import base64; LG = YTP / 'assets/langit'; aw = re.search(r'// langit: (\S+)', src); aw = aw[1] if aw else 'cumulus'
