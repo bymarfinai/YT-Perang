@@ -160,15 +160,20 @@
    10,
    {
     "duduk": {
-     "lantai": 0.455,
+     "lantai": 0.565,
      "maju": 0.44,
      "tangan": [
-      0.05,
-      0.33,
-      0.38
+      0.13,
+      0.24,
+      0.5
      ],
-     "geser": 0.12,
-     "kerja": "setir"
+     "kerja": "engkol",
+     "sisi": "Left",
+     "sikap": [
+      6.6,
+      0.14,
+      2.9
+     ]
     }
    }
   ],
@@ -180,15 +185,20 @@
    10,
    {
     "duduk": {
-     "lantai": 0.455,
+     "lantai": 0.565,
      "maju": 0.44,
      "tangan": [
-      0.05,
-      0.33,
-      0.38
+      0.13,
+      0.24,
+      0.5
      ],
-     "geser": -0.12,
-     "kerja": "setir"
+     "kerja": "engkol",
+     "sisi": "Right",
+     "sikap": [
+      6.6,
+      0.14,
+      2.9
+     ]
     }
    }
   ],

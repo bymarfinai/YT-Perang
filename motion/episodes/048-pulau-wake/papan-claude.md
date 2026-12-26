@@ -49,3 +49,28 @@ Sebabnya: keluhan user di 043–046 (orang nembus, gerakan off, gerak lambat tid
 - Yang berlindung duduk di tanah sambil memegangi helm; dulu duduk di udara.
 - Gerak lambat: 35,50–37,85. Meriam meletus dulu dengan kecepatan normal, baru waktu melambat ke 17% (2,1 dtk benar-benar lambat). Yang kelihatan melayang: peluru, bunga api, pasir, dan daun jaring. Angka waktu di atas yang berbeda dari ini adalah versi lama.
 - `cek-tembus.cjs`: dari 25 temuan menjadi 5, semuanya ringan: paha pembidik menempel di kursinya (3), awak yang melompat bersorak (1), dua pengintai berteropong yang diamnya mirip (1).
+
+## Revisi 26 Des, putaran 2: penggambaran adegan
+Patokan: `motion/PENGGAMBARAN-ADEGAN.md`. Sebelumnya muka cuma kelihatan 2% durasi dan 13 dari 30 bidikan tanpa orang. Bidikan kedua ada di tabel `POT` di `scene.ed`. Kalau baris lama di atas berbeda, bagian ini yang berlaku.
+
+| Adegan | Tadinya | Jadinya |
+|---|---|---|
+| hook | satu bidikan dari belakang | lalu muka pembidik ketakutan, ledakan di belakangnya |
+| tahan | punggung semua | lalu perwira dari depan, tangannya menahan |
+| dini | punggung pengintai | lalu pengintai kapal dari samping |
+| telat | lensa saja | lalu muka pengintai di pantai, teropong turun, mulut menganga |
+| bom (dirombak) | orang noktah di lapangan | lari ke arah kamera, ledakan mengejar |
+| terima | yang berlindung dari jauh | lalu satu muka dari dekat |
+| dua | punggung | lalu pembidik memutar engkol, perwira di belakangnya |
+| tembak (dirombak) | hanya semburan | di tengah gerak lambat pindah ke belakang awak, api menggantung di depan mereka |
+| salvo (dirombak) | hampir kosong | semburan, lalu muka pembidik meriam sebelah |
+| hayate, belok, induk | kapal kecil | kapal lebih besar di layar |
+| lari, pergi | punggung | lalu muka yang bersorak / perwira yang lega |
+| kejar | landasan kosong | dua awak darat di kiri-kanan pesawat yang lewat |
+| tawanan | punggung saja | lalu barisan dari depan |
+| bantuan, putar | kapal dari jauh | lalu pelaut di geladak; di putar mukanya sedih |
+
+- Pembidik memutar engkol dengan satu tangan dan rodanya ikut berputar (`kerja: 'engkol'` di `panggang-tokoh.cjs`).
+- `cek-bidikan`: orang dekat 13% → 27%, muka 2% → 20%, kamera 0,28 → 0,29, 33 → 48 bidikan.
+- `cek-tembus`: 5 → 9 temuan, nembus 0. Sisanya: dua pelaut "meluncur" karena kapalnya jalan; empat awak yang memang menahan pose; dua orang di puncak lompat atau lari; satu selip kecil di adegan bom.
+- Tetap tanpa orang: peta, atol, belok, dekat, hayate, tenggelam, tukik, kisaragi, induk, jatuh, tutup.
