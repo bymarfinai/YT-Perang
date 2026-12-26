@@ -1,0 +1,705 @@
+{
+ "_": "Keluarga (7), awak geladak berjaket warna (6), kapten hanya dari belakang, operator radio.",
+ "raut": [
+  "neutral",
+  "worried",
+  "takut",
+  "shock",
+  "stern",
+  "tegang",
+  "happy",
+  "sad"
+ ],
+ "klip": {
+  "setir": [
+   "tripo:sit",
+   2.0,
+   6.8,
+   "tegang",
+   10,
+   {
+    "duduk": {
+     "maju": 0.42,
+     "tangan": [
+      0.06,
+      0.16,
+      0.4
+     ],
+     "kerja": "setir",
+     "sikap": [
+      6.7,
+      0.06
+     ]
+    }
+   }
+  ],
+  "setir2": [
+   "tripo:sit",
+   2.0,
+   6.8,
+   "happy",
+   10,
+   {
+    "duduk": {
+     "maju": 0.42,
+     "tangan": [
+      0.12,
+      0.12,
+      0.36
+     ],
+     "sikap": [
+      6.7,
+      0.06
+     ]
+    }
+   }
+  ],
+  "dudukt": [
+   "tripo:sit",
+   2.0,
+   6.8,
+   "takut",
+   10,
+   {
+    "duduk": {
+     "maju": 0.3,
+     "tangan": [
+      0.08,
+      0.22,
+      0.24
+     ],
+     "sikap": [
+      6.7,
+      0.1,
+      1.7
+     ]
+    }
+   }
+  ],
+  "duduk": [
+   "tripo:sit",
+   2.0,
+   6.8,
+   "worried",
+   10,
+   {
+    "duduk": {
+     "maju": 0.4,
+     "tangan": [
+      0.16,
+      0.1,
+      0.3
+     ],
+     "sikap": [
+      6.7,
+      0.06
+     ]
+    }
+   }
+  ],
+  "radio": [
+   "tripo:sit",
+   2.0,
+   6.8,
+   "worried",
+   10,
+   {
+    "duduk": {
+     "maju": 0.42,
+     "tangan": [
+      0.16,
+      0.3,
+      0.46
+     ],
+     "kerja": "putar",
+     "sikap": [
+      6.7,
+      0.05
+     ]
+    }
+   }
+  ],
+  "takut": [
+   "tripo:afraid",
+   0,
+   2.6,
+   "takut"
+  ],
+  "kaget": [
+   "tripo:frightened",
+   0,
+   3.3,
+   "shock"
+  ],
+  "ngeri": [
+   "tripo:scared_01",
+   0,
+   3.3,
+   "shock"
+  ],
+  "diam": [
+   "tripo:idle",
+   0,
+   5,
+   "neutral",
+   8
+  ],
+  "diamt": [
+   "tripo:idle",
+   0,
+   5,
+   "worried",
+   8
+  ],
+  "toleh": [
+   "tripo:look_around",
+   0,
+   7,
+   "worried",
+   8
+  ],
+  "lari": [
+   "tripo:run",
+   0,
+   0,
+   "tegang"
+  ],
+  "jalan": [
+   "tripo:walk",
+   0,
+   0,
+   "neutral"
+  ],
+  "jongkok": [
+   "tripo:shoot",
+   0,
+   0,
+   "tegang"
+  ],
+  "angkat": [
+   "tripo:lift_heavy",
+   0,
+   4.5,
+   "tegang"
+  ],
+  "sorak": [
+   "tripo:cheer",
+   0,
+   0,
+   "happy"
+  ],
+  "menang": [
+   "tripo:victory_celebration",
+   0,
+   0,
+   "happy"
+  ],
+  "tepuk": [
+   "tripo:clap",
+   0,
+   0,
+   "happy"
+  ],
+  "lompat": [
+   "tripo:jump",
+   0,
+   0,
+   "happy"
+  ],
+  "terkam": [
+   "tripo:dive",
+   0,
+   0,
+   "tegang",
+   30,
+   {
+    "tahan": true
+   }
+  ],
+  "tangkap": [
+   "tripo:football_catch",
+   0,
+   0,
+   "tegang"
+  ],
+  "tiarap": [
+   "tripo:press-up",
+   0,
+   0,
+   "tegang"
+  ],
+  "lambai": [
+   "tripo:greet_01",
+   0,
+   0,
+   "tegang"
+  ],
+  "ka": [
+   "tripo:sit",
+   2.0,
+   6.8,
+   "takut",
+   10,
+   {
+    "duduk": {
+     "maju": 0.24,
+     "tangan": [
+      0.07,
+      0.12,
+      0.16
+     ],
+     "sikap": [
+      6.7,
+      0.1,
+      1.7
+     ]
+    }
+   }
+  ],
+  "kb": [
+   "tripo:sit",
+   2.0,
+   6.8,
+   "happy",
+   10,
+   {
+    "duduk": {
+     "maju": 0.26,
+     "tangan": [
+      0.09,
+      0.08,
+      0.18
+     ],
+     "sikap": [
+      6.7,
+      0.1,
+      1.3
+     ]
+    }
+   }
+  ]
+ },
+ "orang": {
+  "ay": {
+   "resep": "penerbang",
+   "ubah": {
+    "kulit": "#d9a574",
+    "rambut": "#17120f",
+    "topi": null,
+    "gaya": "rapi",
+    "headset": "#2b2a28",
+    "baju": "#59603f",
+    "celana": "#4f5638",
+    "kaos": "#59603f",
+    "wajah": {
+     "iris": "#2a1a12",
+     "hidung": [
+      1.0,
+      0.85,
+      0.85
+     ]
+    },
+    "skala": 0.95
+   },
+   "klip": [
+    "setir",
+    "setir2"
+   ]
+  },
+  "ib": {
+   "resep": "nona",
+   "ubah": {
+    "kulit": "#e2b48a",
+    "rambut": "#17120f",
+    "gaya": "sanggul",
+    "baju": "#8d6aa0",
+    "kaos": "#8d6aa0",
+    "celana": "#2f2b33",
+    "wajah": {
+     "bulu": 1.0,
+     "bibir": "#a8483f",
+     "alis": 0.8,
+     "pipi": 0.4,
+     "iris": "#2a1a12",
+     "hidung": [
+      0.8,
+      0.75,
+      0.75
+     ]
+    }
+   },
+   "klip": [
+    "dudukt",
+    "duduk"
+   ]
+  },
+  "k1": {
+   "resep": "anak",
+   "ubah": {
+    "kulit": "#dcaa7c",
+    "rambut": "#17120f",
+    "baju": "#d8a03a",
+    "kaos": "#d8a03a",
+    "pola": "",
+    "wajah": {
+     "mata": 1.12,
+     "alis": 0.7,
+     "pipi": 0.6,
+     "hidung": [
+      0.85,
+      0.7,
+      0.7
+     ],
+     "iris": "#2a1a12"
+    }
+   },
+   "klip": [
+    "ka",
+    "kb",
+    "takut"
+   ]
+  },
+  "k2": {
+   "resep": "anak",
+   "ubah": {
+    "kulit": "#dcaa7c",
+    "rambut": "#17120f",
+    "baju": "#c8584a",
+    "kaos": "#c8584a",
+    "pola": "",
+    "wajah": {
+     "mata": 1.12,
+     "alis": 0.7,
+     "pipi": 0.6,
+     "hidung": [
+      0.85,
+      0.7,
+      0.7
+     ],
+     "iris": "#2a1a12"
+    },
+    "gaya": "bob"
+   },
+   "klip": [
+    "ka",
+    "kb",
+    "takut"
+   ]
+  },
+  "k3": {
+   "resep": "anak",
+   "ubah": {
+    "kulit": "#dcaa7c",
+    "rambut": "#17120f",
+    "baju": "#4f87a8",
+    "kaos": "#4f87a8",
+    "pola": "",
+    "wajah": {
+     "mata": 1.12,
+     "alis": 0.7,
+     "pipi": 0.6,
+     "hidung": [
+      0.85,
+      0.7,
+      0.7
+     ],
+     "iris": "#2a1a12"
+    },
+    "gaya": "cepak"
+   },
+   "klip": [
+    "ka",
+    "kb",
+    "takut"
+   ]
+  },
+  "k4": {
+   "resep": "anak",
+   "ubah": {
+    "kulit": "#dcaa7c",
+    "rambut": "#17120f",
+    "baju": "#e7ddc6",
+    "kaos": "#e7ddc6",
+    "pola": "",
+    "wajah": {
+     "mata": 1.12,
+     "alis": 0.7,
+     "pipi": 0.6,
+     "hidung": [
+      0.85,
+      0.7,
+      0.7
+     ],
+     "iris": "#2a1a12"
+    },
+    "gaya": "kuncir",
+    "celana": "#7a3f55"
+   },
+   "klip": [
+    "ka",
+    "kb",
+    "takut"
+   ]
+  },
+  "k5": {
+   "resep": "anak",
+   "ubah": {
+    "kulit": "#dcaa7c",
+    "rambut": "#17120f",
+    "baju": "#6f9a5a",
+    "kaos": "#6f9a5a",
+    "pola": "",
+    "wajah": {
+     "mata": 1.12,
+     "alis": 0.7,
+     "pipi": 0.6,
+     "hidung": [
+      0.85,
+      0.7,
+      0.7
+     ],
+     "iris": "#2a1a12"
+    },
+    "gaya": "acak",
+    "kepala": {
+     "tinggi": 0.92,
+     "pipi": 0.12,
+     "rahang": -0.08
+    }
+   },
+   "klip": [
+    "ka",
+    "kb",
+    "takut"
+   ]
+  },
+  "c1": {
+   "resep": "penerbang",
+   "ubah": {
+    "kulit": "#eebd98",
+    "rambut": "#6b4526",
+    "baju": "#d9b024",
+    "warnaTopi": "#d9b024",
+    "pitaTopi": "#23262a",
+    "celana": "#2b3240",
+    "kulitnya": "#23262a",
+    "kaos": "#d9b024",
+    "sepatu": "#1d1b1c",
+    "celanaPanjang": true,
+    "wajah": {
+     "iris": "#4a3a2a",
+     "hidung": [
+      1.1,
+      1.0,
+      1.1
+     ]
+    }
+   },
+   "klip": [
+    "lari",
+    "jongkok",
+    "terkam",
+    "sorak",
+    "diamt",
+    "jalan",
+    "tiarap",
+    "lambai"
+   ]
+  },
+  "c2": {
+   "resep": "penerbang",
+   "ubah": {
+    "kulit": "#8a5a3a",
+    "rambut": "#17110f",
+    "baju": "#3f7a4a",
+    "warnaTopi": "#3f7a4a",
+    "pitaTopi": "#23262a",
+    "celana": "#2b3240",
+    "kulitnya": "#23262a",
+    "kaos": "#3f7a4a",
+    "sepatu": "#1d1b1c",
+    "celanaPanjang": true,
+    "wajah": {
+     "iris": "#4a3a2a",
+     "hidung": [
+      1.1,
+      1.0,
+      1.1
+     ]
+    }
+   },
+   "klip": [
+    "lari",
+    "jongkok",
+    "tiarap",
+    "menang",
+    "toleh",
+    "jalan",
+    "angkat"
+   ]
+  },
+  "c3": {
+   "resep": "penerbang",
+   "ubah": {
+    "kulit": "#e2b08a",
+    "rambut": "#2a1e18",
+    "baju": "#6a4a86",
+    "warnaTopi": "#6a4a86",
+    "pitaTopi": "#23262a",
+    "celana": "#2b3240",
+    "kulitnya": "#23262a",
+    "kaos": "#6a4a86",
+    "sepatu": "#1d1b1c",
+    "celanaPanjang": true,
+    "wajah": {
+     "iris": "#4a3a2a",
+     "hidung": [
+      1.1,
+      1.0,
+      1.1
+     ]
+    }
+   },
+   "klip": [
+    "lari",
+    "jongkok",
+    "tiarap",
+    "lompat",
+    "diamt",
+    "jalan",
+    "tangkap"
+   ]
+  },
+  "c4": {
+   "resep": "penerbang",
+   "ubah": {
+    "kulit": "#f0c7a8",
+    "rambut": "#b5622c",
+    "baju": "#b23a30",
+    "warnaTopi": "#b23a30",
+    "pitaTopi": "#23262a",
+    "celana": "#2b3240",
+    "kulitnya": "#23262a",
+    "kaos": "#b23a30",
+    "sepatu": "#1d1b1c",
+    "celanaPanjang": true,
+    "wajah": {
+     "iris": "#4a3a2a",
+     "hidung": [
+      1.1,
+      1.0,
+      1.1
+     ]
+    }
+   },
+   "klip": [
+    "lari",
+    "jongkok",
+    "kaget",
+    "tepuk",
+    "toleh",
+    "jalan",
+    "tiarap"
+   ]
+  },
+  "c5": {
+   "resep": "penerbang",
+   "ubah": {
+    "kulit": "#6a4430",
+    "rambut": "#17110f",
+    "baju": "#3e6aa0",
+    "warnaTopi": "#3e6aa0",
+    "pitaTopi": "#23262a",
+    "celana": "#2b3240",
+    "kulitnya": "#23262a",
+    "kaos": "#3e6aa0",
+    "sepatu": "#1d1b1c",
+    "celanaPanjang": true,
+    "wajah": {
+     "iris": "#4a3a2a",
+     "hidung": [
+      1.1,
+      1.0,
+      1.1
+     ]
+    }
+   },
+   "klip": [
+    "lari",
+    "jongkok",
+    "tiarap",
+    "sorak",
+    "toleh",
+    "jalan",
+    "angkat"
+   ]
+  },
+  "c6": {
+   "resep": "penerbang",
+   "ubah": {
+    "kulit": "#d9a07a",
+    "rambut": "#3a2a20",
+    "baju": "#d8d4c8",
+    "warnaTopi": "#d8d4c8",
+    "pitaTopi": "#23262a",
+    "celana": "#2b3240",
+    "kulitnya": "#23262a",
+    "kaos": "#d8d4c8",
+    "sepatu": "#1d1b1c",
+    "celanaPanjang": true,
+    "wajah": {
+     "iris": "#4a3a2a",
+     "hidung": [
+      1.1,
+      1.0,
+      1.1
+     ]
+    }
+   },
+   "klip": [
+    "lari",
+    "jongkok",
+    "ngeri",
+    "menang",
+    "diamt",
+    "jalan",
+    "terkam"
+   ]
+  },
+  "kp": {
+   "resep": "perwira",
+   "ubah": {
+    "kulit": "#7c4e32",
+    "rambut": "#17110f",
+    "kumis": null,
+    "baju": "#a89468",
+    "celana": "#a08c60",
+    "warnaTopi": "#c9b98e",
+    "pitaTopi": "#23262a",
+    "kaos": "#a89468",
+    "dasi": null
+   },
+   "klip": [
+    "diam",
+    "jalan",
+    "duduk",
+    "toleh"
+   ]
+  },
+  "rd": {
+   "resep": "teknisi",
+   "ubah": {
+    "baju": "#5d7890",
+    "kaos": "#5d7890",
+    "dasi": null,
+    "celana": "#2f3a4c",
+    "headset": "#26282a",
+    "kacamata": null
+   },
+   "klip": [
+    "radio",
+    "diamt"
+   ]
+  }
+ }
+}
