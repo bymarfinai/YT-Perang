@@ -304,7 +304,8 @@
   "j1": {
    "resep": "jerman44-1",
    "ubah": {
-    "ransel": false
+    "ransel": false,
+    "kulit": "#d0a585"
    },
    "klip": [
     "diam",
@@ -332,7 +333,10 @@
     "pola": null,
     "topi": "lipat",
     "warnaTopi": "#6f7a70",
-    "pitaTopi": "#626c63"
+    "pitaTopi": "#626c63",
+    "rambut": "#7d5f34",
+    "alisWarna": "#6a4f2a",
+    "kulit": "#d0a585"
    },
    "klip": [
     "diam",
@@ -353,7 +357,10 @@
     "kantong": false,
     "topi": "pet",
     "warnaTopi": "#38425a",
-    "pitaTopi": "#232a38"
+    "pitaTopi": "#232a38",
+    "kulit": "#d0a585",
+    "rambut": "#6b5030",
+    "alisWarna": "#5a4228"
    },
    "klip": [
     "jalan",
@@ -371,7 +378,10 @@
     "kantong": false,
     "topi": "pet",
     "warnaTopi": "#757d70",
-    "pitaTopi": "#3c443e"
+    "pitaTopi": "#3c443e",
+    "rambut": "#5b5148",
+    "alisWarna": "#4d443c",
+    "kulit": "#c99f80"
    },
    "klip": [
     "jalan",

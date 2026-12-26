@@ -10,7 +10,7 @@ def K(w, d):                                             # kata w yang diucapkan
         except (Exception, SystemExit): break
     return min(L, key=lambda x: abs(x - d))
 dek, sorot, isyarat, peta, dok, gempur, kemudi, meter = K('and', 4.56) - .1, K('and', 8.78) - .1, K('so', 13.75) - .12, K('this', 17.9) - .15, K('theres', 21.77) - .1, K('six', 27.31) - .12, K('the', 33.35) - .1, K('and', 38.1) - .08
-SLa, HTM = 38.95, K('you', 41.6) - .22; turunk, tembak, sisa, timer = K('commandos', 43.98) - .1, K('fight', 45.41) - .25, K('more', 47.77) - .1, K('and', 50.33) - .1
+SLa, HTM = 39.02, K('you', 41.6) - .22; turunk, tembak, sisa, timer = K('commandos', 43.98) - .1, K('fight', 45.41) - .25, K('more', 47.77) - .1, K('and', 50.33) - .1
 pagi, naik, MLD, kosong, akhir = K('but', 52.5) - .1, K('so', 55.13) - .1, K('goes', 59.13) + .1, K('was', 61.0) - .05, K('the', 63.59) - .12; TOTAL = K('empty', 68.18) + 4.2; C = Campur(TOTAL)
 def kapal(a, z, v, b, **k): C(a - .05, saring(mesin(z - a + .15, b, **k), None, 900), v, 0, .05)
 def air_(a, z, v, b): C(a, belah(z - a + .1, b), v, .2)
@@ -53,8 +53,10 @@ C(tA + .15, gedebuk(143, 95, .06), .55, 0, .06, 'tangan menangkap kemudi'); C(tH
 kapal(meter, SLa + .2, 1.3, 150, rpm=lambda u: 1.5 + 0 * u); air_(meter, SLa + .2, 1.0, 151); der_(meter, SLa + .2, .6, 152, 11, -.5); der_(meter, SLa + .2, .5, 153, 10, .5); C(meter + .3, plume(154, .8), .9, .4, .15, 'tiang air')
 d = HTM - SLa; C(SLa, tutup(saring(mesin(d, 160, rpm=lambda u: .45 + .55 * np.exp(-u * 9)), None, 240), .02, .10), 1.25, 0, .05, 'gerak lambat'); C(SLa + .05, tutup(saring(belah(d, 161), None, 480), .2, .15), .6)
 [C(SLa + .22 + .66 * i, jantung(162), .85 + .07 * i, 0, .1, 'jantung') for i in range(4) if SLa + .22 + .66 * i < HTM - .25]; [C(t, saring(kena(163 + i, 1), None, 700), .5, p, .35, 'peluru merayap') for i, (t, p) in enumerate(((39.7, -.4), (40.5, .4), (40.95, -.2)))]
+# haluan menyentuh gerbang (awal gerak lambat): retak dan kayu patah, lalu semua teredam
+C(SLa - .02, saring(ledak(400, .9), None, 1400), .85, 0, .12, 'haluan menyentuh'); C(SLa, saring(sobek(.5, 401), None, 1800), .5, .1, .1, 'balok patah'); C(SLa + .45, saring(erang(1.7, 402, 40, 1.4), None, 320), .55, 0, .2, 'baja merayap'); C(SLa + .7, saring(kaca(403, .9), None, 900), .3, -.2, .3)
 # 10 HANTAM
-C.redam(HTM - .12, .12, .2); C(HTM, ledak(170, 1.8), 1.25, 0, .22, 'BENTURAN'); C(HTM, gedebuk(171, 36, .55), .95); C(HTM + .01, denting(172, (92, 176, 311, 540, 870), .55), .8, 0, .25, 'gerbang berdentang'); C(HTM + .04, sobek(1.0, 173), .62, -.1, .15, 'haluan remuk'); C(HTM + .2, erang(2.3, 174, 58, 1.6), .42, .1, .2, 'baja mengerang'); C(HTM + .05, plume(175, 1.), .9, .4, .15); C(HTM + .12, plume(176, .9), .8, -.4, .15)
+C.redam(HTM - .12, .12, .2); C(HTM, ledak(170, 1.8), 1.1, 0, .22, 'BENTURAN'); C(HTM, gedebuk(171, 36, .55), .95); C(HTM + .01, denting(172, (92, 176, 311, 540, 870), .55), .8, 0, .25, 'gerbang berdentang'); C(HTM + .04, sobek(1.0, 173), .62, -.1, .15, 'haluan remuk'); C(HTM + .2, erang(2.3, 174, 58, 1.6), .42, .1, .2, 'baja mengerang'); C(HTM + .05, plume(175, 1.), .9, .4, .15); C(HTM + .12, plume(176, .9), .8, -.4, .15)
 [C(HTM + .16 * i + .1, kena(177 + i, 2), .5, (-1) ** i * .3, .12, 'percikan') for i in range(8)]; der_(HTM + .5, turunk, .42, 186, 10, -.5); C(HTM + 1.1, kaca(187, .8), .35, .3, .2); C(HTM + .3, api(turunk - HTM, 188), .5, .5)
 # 11 komando turun lewat tangga, berlari, menembak sampai habis
 C(turunk, api(timer - turunk, 190), .55, .5, .1); der_(turunk, sisa, .42, 191, 9, .6); [C(turunk + .02 + .05 * i, langkah(8, .28, 192 + i), .30, (.2, -.2, 0)[i], .06, 'sepatu di tangga') for i in range(3)]
@@ -67,7 +69,7 @@ C(timer, saring(coklat(pagi - timer, 230, 90) * .1, None, 120), .8); C(timer + .
 C(K('time', 52.67) + .1, denting(240, (1250, 2600), .06), .5, 0, .2, 'detak terakhir'); C(pagi, laut(MLD - pagi, 241, .9), .70); C(pagi, angin(MLD - pagi, 242, .2), .35); [C(t, camar(243 + i), .30, p, .3, 'camar') for i, (t, p) in enumerate(((53.1, -.5), (53.5, -.4), (54.7, .5), (56.9, .4), (57.4, .5)))]
 [C(naik + .2 + .625 * i, denting(250 + i, (380, 860, 1700), .05), .30, 0, .1, 'kaki di tangga') for i in range(5)]; C(naik + .3, langkah(6, .56, 256), .26, .3, .1, 'langkah di baja'); C(K('around', 57.58), langkah(3, .5, 257), .18, -.3, .1); C(naik + .1, erang(1.6, 258, 66, .5), .14, 0, .2)
 # 14 meledak, satu kali; gemanya panjang, tanpa sorak
-C.redam(MLD - .35, .33, .15); C(MLD, ledak(260, 2.4), 1.3, 0, .3, 'LEDAKAN'); C(MLD, gedebuk(261, 30, .8), 1.0); C(MLD + .06, ledak(262, 1.6, .5), 1.0, -.2, .3); C(MLD + .1, plume(263, 1.5), 1.0, -.3, .2, 'tiang air'); C(MLD + .2, plume(264, 1.3), .9, .3, .2); C(MLD + .35, sobek(.8, 265), .4, .2, .3); C(MLD + 1.0, gemericik(1.8, 266, 40), .5, 0, .2, 'puing jatuh')
+C.redam(MLD - .35, .33, .15); C(MLD, ledak(260, 2.6), 1.15, 0, .3, 'LEDAKAN'); C(MLD, gedebuk(261, 30, .8), 1.0); C(MLD + .06, ledak(262, 1.6, .5), 1.0, -.2, .3); C(MLD + .1, plume(263, 1.5), 1.0, -.3, .2, 'tiang air'); C(MLD + .2, plume(264, 1.3), .9, .3, .2); C(MLD + .35, sobek(.8, 265), .4, .2, .3); C(MLD + 1.0, gemericik(1.8, 266, 40), .5, 0, .2, 'puing jatuh')
 # 15 dok tanpa gerbang; 16 kapal yang sama saat fajar
 C(kosong, laut(akhir - kosong + .1, 270, .8), .62); C(kosong + .1, gemericik(akhir - kosong, 271, 8), .22); C(kosong + .7, gedebuk(272, 110, .05), .12, .3, .2, 'papan beradu')
 z = TOTAL - akhir; C(akhir, laut(z, 280, .8) * np.linspace(1, .5, N(z)), .60); C(akhir, angin(z, 281, .2), .30); [C(t, camar(282 + i), .22, p, .35, 'camar') for i, (t, p) in enumerate(((64.5, -.5), (66.2, .5), (69.6, -.4), (70.0, -.3)))]; C(akhir + 1.2, erang(2.2, 286, 52, .5), .16, .1, .3); C(K('empty', 68.18) + 1.5, denting(287, (140, 330, 610), .8), .32, .1, .4, 'lonceng kapal jauh')
