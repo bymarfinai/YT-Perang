@@ -25,7 +25,7 @@ C(sorot + .12, denting(20, (300, 720, 1500), .10), .8, -.1, .15, 'sakelar lampu 
 for i in range(3): C(sorot + 1.05 + .3 * i + .55, denting(25 + i, (280, 690, 1400), .09), .42, (-.5, .5, .2)[i], .25, 'lampu menyala'); C(sorot + 1.6 + .3 * i, gedebuk(28 + i, 74, .10), .4, (-.5, .5, .2)[i], .2)
 kapal(sorot + 2, isyarat, .85, 31); [C(K('pretending', 11.54) + .62 * i, jantung(33), .42, 0, .1, 'jantung') for i in range(3)]
 # 4 lampu isyarat: bilah penutup berderak sesuai kedipnya; lalu semua menahan napas
-kapal(isyarat, peta, .55, 40); a0 = K('flash', 14.02) - .25
+kapal(isyarat, peta, .55, 40); a0 = isyarat - .06
 for r in (0, 2.3):
     for i, d in enumerate((0, .16, .30, .62, .92, 1.06, 1.38, 1.52, 1.66, 2.0)):
         t = a0 + r + d
@@ -71,7 +71,7 @@ C(K('time', 52.67) + .1, denting(240, (1250, 2600), .06), .5, 0, .2, 'detak tera
 # 14 meledak, satu kali; gemanya panjang, tanpa sorak
 C.redam(MLD - .35, .33, .15); C(MLD, ledak(260, 2.6), 1.15, 0, .3, 'LEDAKAN'); C(MLD, gedebuk(261, 30, .8), 1.0); C(MLD + .06, ledak(262, 1.6, .5), 1.0, -.2, .3); C(MLD + .1, plume(263, 1.5), 1.0, -.3, .2, 'tiang air'); C(MLD + .2, plume(264, 1.3), .9, .3, .2); C(MLD + .35, sobek(.8, 265), .4, .2, .3); C(MLD + 1.0, gemericik(1.8, 266, 40), .5, 0, .2, 'puing jatuh')
 # 15 dok tanpa gerbang; 16 kapal yang sama saat fajar
-C(kosong, laut(akhir - kosong + .1, 270, .8), .62); C(kosong + .1, gemericik(akhir - kosong, 271, 8), .22); C(kosong + .7, gedebuk(272, 110, .05), .12, .3, .2, 'papan beradu')
+C(kosong, laut(akhir - kosong + .1, 270, .8), .62); C(kosong + .1, gemericik(akhir - kosong, 271, 8), .22); C(kosong + .7, gedebuk(272, 110, .05), .12, .3, .2, 'papan beradu'); C(kosong + .2, erang(1.6, 273, 60, .5), .26, .2, .2, 'sisa gerbang runtuh'); [C(kosong + t, plume(274 + i, .45), v, p, .15, 'pecahan jatuh ke air') for i, (t, v, p) in enumerate(((1.45, .30, .3), (2.0, .26, -.3)))]
 z = TOTAL - akhir; C(akhir, laut(z, 280, .8) * np.linspace(1, .5, N(z)), .60); C(akhir, angin(z, 281, .2), .30); [C(t, camar(282 + i), .22, p, .35, 'camar') for i, (t, p) in enumerate(((64.5, -.5), (66.2, .5), (69.6, -.4), (70.0, -.3)))]; C(akhir + 1.2, erang(2.2, 286, 52, .5), .16, .1, .3); C(K('empty', 68.18) + 1.5, denting(287, (140, 330, 610), .8), .32, .1, .4, 'lonceng kapal jauh')
 C.minggir(KF, 8)   # narator tetap jelas di tengah tembakan
 C.simpan(sys.argv[1])

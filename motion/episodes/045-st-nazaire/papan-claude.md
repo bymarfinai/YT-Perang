@@ -36,3 +36,7 @@ Angka di antara 12:00, 06:00, dan 00:00 dihitung lurus dari jam 01.22, 01.28, 01
 | meter | gerbang | berpegangan | utuh jadi patah | gerbang, lalu muka |
 | pagi | kapal berisi bom yang mereka naiki | menunggu, memanjat, menengok | dari dermaga ke atas kapal | muka |
 | ledak | bom | (camar terbang) | cerah jadi asap | kilat |
+
+## Revisi 5
+
+Kamera dan genggaman berubah di sebagian besar adegan. Keadaan terakhir tiap adegan ada di `qa/eps045/REVISI.md` bagian Revisi 5; kalau berbeda dari tabel di atas, ikuti yang itu.

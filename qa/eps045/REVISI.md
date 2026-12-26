@@ -88,3 +88,32 @@ Yang ikut dibetulkan: api moncong senapan 7 dan 8 dulu tidak menempel di ujung l
 
 `cek-bidikan`: orang dekat 12%, muka 28%, kamera 0,33 (revisi 3: 13% / 22% / 0,27; 042: 12% / 6% / 0,48), 2,2 detik per bidikan.
 `cek-tembus`: 0 nembus. Sisa ringan: penembak dibaca kaku (tangannya memang di pegangan senapan), kaki meluncur di kemudi 36,1 (terlempar) dan turun 44,3 (melompat), sisanya terbaca di potongan kamera 45,1.
+
+## Revisi 5 (26 Des 2026): sudut kamera, tangan, dan kartu skor
+
+Dua putaran, sesuai batas dari sesi induk. Naskah, narator, waktu kata, tampilan aset, dan efek layar tidak berubah.
+
+| | revisi 4 | putaran 1 | putaran 2 (dipakai) |
+|---|---|---|---|
+| nilai juri (terendah dari total dan cerita) | 8,9 | 9,4 | **9,2** |
+| sudut berani (perlu 50%) | lihat `skor.json` lama di riwayat git | 34% | **41%, belum lulus** |
+
+Juri tiap putaran orang yang berbeda, jadi selisih 9,4 dan 9,2 tidak berarti banyak. Putaran 2 dipakai karena sudutnya lebih berani.
+
+| Bagian | Sekarang |
+|---|---|
+| dek | gerbang tembus pandang di ujung haluan sebagai tujuan |
+| sorot | komando dari atas, lalu kapal dari setinggi air |
+| isyarat | lampu berkedip dekat sekali, lalu dari balik laras meriam pantai yang turun |
+| dok | tegak lurus dari atas: bayangan kapal raksasa masuk pas ke dok, lalu hilang |
+| kemudi | tangan benar-benar memegang roda |
+| meter | dari celah antara haluan dan gerbang; gerak lambat hanya sebelum kena |
+| hantam | dari permukaan air di depan haluan; haluan ringsek dan menetap |
+| timer dan akhir | sumbu yang dimakan cairan; di akhir belum habis |
+| kosong | dari atas gerbang yang bolong, sisa besi jatuh ke air |
+| akhir | kapal dibelah: orang di geladak, bom di bawahnya, lalu orangnya menghilang satu per satu |
+
+Tangan: `raih.js` di kabel, pagar, kemudi, dan tangga. `cek-tembus`: **0 nembus**. Sisa 9: KAKU 5 (tiga di `akhir` dan satu di `isyarat` terbaca sebelum orangnya masuk layar; penembak di `gempur`), SELIP 3 (terlempar, melompat, potongan kamera), MELAYANG 1 (sedang melompat).
+Gerbang: titik rusak 0, halaman lulus.
+
+Yang masih lemah menurut juri: `akhir` (pengandaian kapal kosong susah terbaca tanpa suara), `pagi` (genggaman di tangga kurang jelas dan sudutnya biasa), `sorot` (komando di tangga yang rebah sekilas tampak melayang), `kosong` (keadaannya tidak berubah).
