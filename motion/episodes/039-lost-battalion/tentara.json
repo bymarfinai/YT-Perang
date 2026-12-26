@@ -1,4 +1,5 @@
 {
+  "tanpaTenang": true,
   "_": "Tentara stok (engine/pasukan-perang.js) yang dipanggang untuk episode ini: node tools/tripo/panggang-tokoh.cjs 039-lost-battalion. klip: [gerak galeri, mulai, akhir, ekspresi, fps rekaman (bawaan 20)]; raut = ekspresi yang selalu ikut.",
   "raut": ["neutral", "worried", "takut", "shock", "stern", "sad", "sakit", "tegang"],
   "klip": {
