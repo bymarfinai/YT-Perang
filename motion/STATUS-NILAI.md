@@ -21,4 +21,6 @@ Dipisah dari `AGENTS.md` (26 Des 2026) karena berkas itu ikut terbaca juri, pada
 
 **Siap render (sudah di `main`):** 039, 041–053. Narator 042, 045, dan 052 tetap mendahului gambar 0,4 dtk: user memilih "Biarkan saja" (26 Des), jangan ditanyakan atau diubah lagi. Semua sesi 043–052 diarsipkan 26 Des atas permintaan user; render dari `main`.
 
-**Skill:** 044, 047, 050, 053, dan 052 tidak pernah memanggil skill motion-format atau membaca resep `sejarah-3d`; panduan lama tidak menyuruhnya. Sejak 26 Des wajib (`PRODUKSI-CEPAT.md` §2).
+**Skill:** 044, 047, 050, 052, dan 053 tidak pernah memanggil skill motion-format atau membaca resep `sejarah-3d.md`; panduan lama tidak menyuruhnya. Sesi pembuat 039, 041, dan 042 memanggil skill-nya dan memakai template adegannya, tapi `sejarah-3d.md` baru dibaca 26 Des, sesudah ketiganya jadi. Sejak 26 Des wajib dan diperiksa `motion/tools/cek-resep.py`.
+
+**054–059:** sesi 054–056 diarsipkan 26 Des atas permintaan user (belum ada isinya). Mulai lagi di sesi baru hanya kalau user meminta. Naskah, suara, dan aset yang disetujui tetap ada.

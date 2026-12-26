@@ -14,7 +14,7 @@ Patokan mutu: **nilai minimal 9 di `motion/KARTU-SKOR.md`**, setara 039 dan 041 
 | Baca | Untuk |
 |---|---|
 | **`motion/KARTU-SKOR.md`** + `qa/contoh-adegan/patokan-*.jpg` (lihat keempatnya dulu, sebelum membaca yang lain) | wujud nilai 9, isi `rencana.md`, tiga gerbang, cara memakai juri |
-| **Skill motion-format**: panggil lewat alat Skill, lalu baca resep `references/gaya/sejarah-3d.md` di folder skill-nya, utuh, SEBELUM menulis `rencana.md` | rasa Sejarah 3D Sinematik: cahaya, kabut, gerak kamera, tekstur, jebakan. Memasang skill saja belum cukup. Kalau bertentangan dengan dokumen repo ini (mis. orang dekat kamera, volume SFX, subtitle), dokumen repo yang menang. Catat `Resep sejarah-3d dibaca: ya` di baris pertama `rencana.md`; isinya jangan dikutip ke repo |
+| **Skill motion-format**: panggil lewat alat Skill, lalu baca resep `references/gaya/sejarah-3d.md` di folder skill-nya, utuh, SEBELUM menulis `rencana.md` | rasa Sejarah 3D Sinematik: cahaya, kabut, gerak kamera, tekstur, jebakan. Memasang skill saja belum cukup. Kalau bertentangan dengan dokumen repo ini (mis. orang dekat kamera, volume SFX, subtitle), dokumen repo yang menang. Diperiksa `cek-resep.py` dari catatan sesi (054 ke atas): tanpa itu `mulai.sh`, `juri.py --rencana`, dan `gerbang.sh` berhenti. Isinya jangan dikutip ke repo |
 | `motion/SERAH-TERIMA.md` **hanya §4d** | aturan wajib dan daftar cek |
 | **`motion/PENGGAMBARAN-ADEGAN.md`** + `qa/contoh-adegan/banding.jpg` | cara memilih yang dilihat kamera: lima hal per baris papan, uji berdampingan |
 | `docs/NASKAH-PERANG-042-048.md`: bagian episodenya + baris episodenya di "Slow motion" dan "Siapa sedang apa" | naskah, jam yang habis, catatan fakta |

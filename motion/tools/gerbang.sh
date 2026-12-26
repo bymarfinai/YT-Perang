@@ -5,6 +5,7 @@
 set -uo pipefail
 EP="$1"; PUB="${2:-}"; export NODE_PATH="${NODE_PATH:-$(npm root -g)}"; cd "$(dirname "$0")/../.."; G=0
 echo "== 0. narator, subtitle, dan gambar mulai bersamaan"; python3 motion/tools/cek-vo.py "$EP" || G=1
+echo "== 0b. resep Sejarah 3D Sinematik (054 ke atas)"; python3 motion/tools/cek-resep.py "$EP" || G=1
 echo "== 1. titik rusak (harus 0)"; node motion/tools/cek-titik.cjs "$EP" --langkah "${LANGKAH:-.8}" || G=1
 echo "== 2. gerak (tiap temuan dibetulkan atau dijelaskan)"; node motion/tools/cek-gerak.cjs "$EP" 2>&1 | grep -v GL_
 echo "== 2b. orang yang kelihatan (SENDIRI/KOSONG harus ada alasannya di papan)"; node motion/tools/cek-orang.cjs "$EP" || G=1
