@@ -2,11 +2,10 @@
 # Pakai (root repo): <venv numpy+scipy>/python motion/episodes/051-penjara-amiens/sfx.py <keluar.wav>
 import sys, os; R = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../..')); sys.path.insert(0, R + '/motion/kit')
 from suara import *
-K = R + '/output/mf/051-penjara-amiens/kata.js'; kt = kata(K); TOTAL = 67.8; C = Campur(TOTAL)
+K = R + '/output/mf/051-penjara-amiens/kata.js'; kt = kata(K); TOTAL = 52.2; C = Campur(TOTAL)
 A = lambda w, n=0, d=.1: kt(w, n) - d
 perintah, tiang, jam, peta, halaman, rendah, bom = A('and', 1), A('but'), A('its', 0, .32), A('its', 1, .12), A('more'), A('the', 4), A('the', 6)
-asap, gedung, pintu, palka, kokpit, tombol, lari, batal = A('nobody'), A('the', 8), A('blow'), A('and', 4), A('up'), A('its', 2, .06), A('running', 0, .06), A('so', 1)
-desa, tangkap, sepi, pulang, tutup_ = A('two'), A('and', 7), A('a', 2), A('and', 9), A('and', 10)
+asap, gedung, pintu, palka, kokpit, tombol, lari = A('nobody'), A('the', 8), A('blow'), A('and', 4), A('up'), A('its', 2, .06), A('running', 0, .06); AKHIR = TOTAL - .45   # versi gantung: berhenti di adegan 14; suara adegan 15-20 ada di riwayat git (commit 15348879)
 HT, HG, HP, SLa = kt('hit'), kt('hit', 1), kt('doors') - .02, A('and', 5) + .62; VB = 26
 def dingin(a, z, v, b, s=.35): C(a - .1, angin(z - a + .25, b, s), v, 0, .08)
 def ruang(a, z, v, b): C(a - .1, saring(angin(z - a + .25, b, .1), None, 500), v, 0, .2)                        # gema ruang batu
@@ -55,18 +54,9 @@ C(tombol + .12, denting(301, (900, 2300), .03), .5, .1, .03, 'tutup tombol'); C(
 d = lari - SLa; C(SLa - .02, gedebuk(190, 40, .4), .8, 0, .3); C(SLa, tutup(saring(radial(d, 191, 38, rpm=lambda u: .45 + .55 * np.exp(-u * 8)), None, 250), .02, .10), 1.0); C(SLa + .1, tutup(saring(angin(d - .1, 192, .2), None, 800), .3, .1), .45); [C(SLa + .22 + .60 * i, jantung(193), .66 + .05 * i, 0, .08, 'jantung') for i in range(4)]
 [C(SLa + .5 + .42 * i, saring(langkah(1, .3, 194 + i), 150, 1400), .22, (-.3, .3)[i % 2], .35, 'langkah lambat') for i in range(4)]
 # waktu normal dari udara: puluhan orang lari di padang salju
-C(lari - .02, gedebuk(200, 44, .4), .8, 0, .25); lewat_(lari + .5, 201, .55, 0, 114, 2.0, 5, 160); terbang_(lari, batal, .7, 202, 60); orang(lari, batal, .7, 204, .22); dingin(lari, batal, .7, 207); C(lari + .1, saring(sorak(1.5, 208, 16), None, 2400), .28, 0, .2, 'orang berteriak')
-# 15 batal: tutup turun, lampu mati
-kabin(batal, desa, .85, 210); C(batal + .84, denting(212, (420, 1050, 2100), .09), .95, .1, .05, 'tutup pengaman'); C(batal + .85, gedebuk(213, 80, .08), .6, 0, .05); C(batal + .93, denting(214, (900, 2400), .03), .45, .1, .03, 'lampu mati'); C(kt('off') - .03, gedebuk(216, 52, .25), .6, 0, .2)
-# 16 dari dalam rumah: teredam, langkahnya makin dekat
-C(desa, saring(angin(tangkap - desa, 220, .4), None, 900), .8); [C(t, langkah(1, .2, 221 + i), .25 + .10 * i, 0, .15, 'langkah mendekat') for i, t in enumerate(np.arange(desa + .05, tangkap - .1, .27))]; [C(desa + .15 + .95 * i, saring(denting(232 + i, (262, 540, 790, 1310), .7), None, 1800), .35, .2, .35, 'lonceng gereja') for i in range(2)]; C(desa + .3, saring(sorak(1.5, 236, 10), None, 1300), .22, .1, .2, 'warga memanggil'); C(tangkap - .22, saring(langkah(1, .2, 237), 60, 900), .9, 0, .1, 'lantai papan')
-# 17 tertangkap: senapan diangkat, dikokang, langkahnya berhenti
-dingin(tangkap, sepi, .8, 240); orang(tangkap, tangkap + .5, .7, 241, .25, 0, 1); [C(tangkap + .22 + .13 * i, denting(243 + i, ((620, 1400, 2600), (480, 1100, 2100), (560, 1300, 2400))[i], .05), .75, (-.4, .4, 0)[i], .1, 'kokang') for i in range(3)]; C(tangkap + .58, gedebuk(246, 52, .3), .8, 0, .2, 'berhenti'); [C(tangkap + .75 + .5 * i, jantung(247), .45, 0, .08) for i in range(2)]
-# 18 sunyi: angin, api kecil di puing, satu lonceng
-dingin(sepi, pulang, 1.0, 340, .6); C(sepi, api(pulang - sepi, 241, .5), .32, .3); C(kt('two', 1) - .05, denting(242, (196, 402, 590, 980), 1.0), .5, 0, .45, 'lonceng'); C(kt('killed') + .5, gedebuk(243, 100, .05), .22, .4, .1, 'bata')
-# 19 pulang: ditembak dari belakang, mesin batuk
-terbang_(pulang, tutup_, 1.0, 250, 60, rpm=lambda u: 1 - .06 * (np.sin(TAU * 4 * u) > .6) - .04 * u); C(pulang + .45, senapan(1.05, 251, 13), .62, .3, .15, 'senapan pemburu'); C(pulang + .75, senapan(1.25, 252, 12), .5, -.3, .15); C(pulang + 1.15, kena(253, 6), .8, 0, .15, 'kena'); C(pulang + 1.16, ledak(254, .9, .1), .8, 0, .2, 'mesin terbakar'); lewat_(pulang + 1.9, 255, .35, .5, 118); C(pulang + 1.9, desis(1.1, 256), .14)
-# 20 kertas perintah di depan lubang: kertas bergetar, diturunkan, tinggal angin dan lonceng jauh
-kb = kt('for', 1) - .15; dingin(tutup_, TOTAL, 1.1, 260, .8); C(tutup_ + .05, saring(der(kb - tutup_, 261), 1500, 6500, 1) * lambat(kb - tutup_, 262, 11, 0, 1) ** 2, .22, 0, .05, 'kertas bergetar'); C(kb, saring(der(.9, 263), 700, 4500, 1) * np.hanning(N(.9)), .14, 0, .06, 'kertas turun'); [C(t, gedebuk(264 + i, 130 - 15 * i, .045), .24, p, .2, 'bata jatuh') for i, (t, p) in enumerate(((tutup_ + 1.6, -.3), (kb + 1.3, .3)))]; [C(t, saring(denting(267 + i, (262, 540, 790), 1.1), None, 1800), .36, .3, .5, 'lonceng jauh') for i, t in enumerate((kb + .9, kb + 2.3))]
+C(lari - .02, gedebuk(200, 44, .4), .8, 0, .25); lewat_(lari + .5, 201, .55, 0, 114, 2.0, 5, 160); terbang_(lari, TOTAL, .7, 202, 60); orang(lari, TOTAL, .7, 204, .22); dingin(lari, TOTAL, .7, 207); C(lari + .1, saring(sorak(1.5, 208, 16), None, 2400), .28, 0, .2, 'orang berteriak')
+# akhir gantung: gelombang terakhir lewat di atas orang yang lari (50.7 dtk), jantung, lalu putus mendadak
+C(49.55, tutup(radial(AKHIR - 49.55, 400, 58, kasar=.9, rpm=lambda u: 1 + .10 * u), .9, .03) * lambat(AKHIR - 49.55, 401, 1, .9, 1), 1.0, 0, .02, 'gelombang terakhir mendekat')
+[lewat_(50.95 + .28 * i, 402 + i, 1.0, (0, -.5, .5)[i], (112, 104, 118)[i], 1.4, 5, 150) for i in range(3)]; [C(49.75 + .5 * i, jantung(405), .75, 0, .05, 'jantung') for i in range(4)]; C(AKHIR, gedebuk(406, 36, .5), .9, 0, .25, 'gelap')
 C.minggir(K, 9)   # narator tetap jelas di tengah ledakan
 C.simpan(sys.argv[1])
