@@ -128,3 +128,5 @@ Nilai juri (dua juri tanpa konteks, `motion/tools/juri.py`): sebelum revisi 8,9 
 Sesudah putaran 2, adegan 8, 9, dan 16 diubah sekali lagi tanpa dinilai ulang: kedua juri bilang pensil seperti mencuat dari kepalan. Kamera pindah ke sisi kiri tangan supaya jepitan jarinya kelihatan, dan garis merah tumbuh persis dari ujung pensil.
 
 Yang masih lemah menurut juri: 16 (rekor sama-sama menyelam tidak terbaca tanpa suara), 12 (tiga torpedo yang meleset mirip satu sama lain), 6 (alasan sonar dimatikan tidak terbaca).
+
+Perbaikan tangan (26 Des, sesudah kartu skor, tanpa juri lagi): telapak menempel di luar bantalan headphone (adegan 1 dan 13); gagang T tuas tembak ditipiskan dengan bola di kedua ujung (10); juru kemudi mundur supaya mukanya tidak menembus roda, rodanya warna kayu (7); mulut bicara tidak lagi dipakai di muka takut (7 dan 12).
