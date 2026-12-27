@@ -95,8 +95,8 @@
       f: o => t => { const u = halus(uu(o, t)), c = nilai(o.pusat, t), n = sat(nilai(o.normal ?? [1, 0, 0], t)), r = samping(kl(n, -1));
         return jadi(tb(tb(c, kl(n, o.jarak ?? 6)), tb([0, o.naik ?? .8, 0], kl(r, (o.geser ?? .6) * (u - .5)))), c, fovU(o.fov ?? [40, 36], u), Object.assign({goyang: .006}, o)); } },
   };
-  const RK = { R, daftar: () => Object.keys(R) };
-  for (const [k, v] of Object.entries(R)) RK[k] = o => { if (!o || o.a === undefined || o.b === undefined) throw new Error('RK.' + k + ': butuh {a, b} (detik awal dan akhir adegan)'); return v.f(o); };
+  const RK = { R, daftar: () => Object.keys(R), dipakai: {} };   // dipakai: 'nama|a|b' → [nama, a, b], dibaca lembar-juri.cjs untuk mencocokkan rencana dengan kode
+  for (const [k, v] of Object.entries(R)) RK[k] = o => { if (!o || o.a === undefined || o.b === undefined) throw new Error('RK.' + k + ': butuh {a, b} (detik awal dan akhir adegan)'); RK.dipakai[k + '|' + o.a + '|' + o.b] = [k, o.a, o.b]; return v.f(o); };
   root.RK = RK;
   if (typeof process !== 'undefined' && process.argv && /resep-kamera\.js$/.test(process.argv[1] || '') && process.argv[2] === 'uji') {
     const M = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 3, 50, -2, 1], jalur = w => [w * 20, 4 + Math.sin(w), w * 5], benda = () => M, umum = {a: 0, b: 3, benda, penembak: benda, jalur, sasaran: [0, 50, 0], mulut: [0, 1, 0], celah: [0, 1, 0], lihat: [0, 1, 5], kaca: [0, 1.2, 0], muka: [0, 1.3, -.4], titik: [0, 0, 0], pusat: [0, 0, 0], dari: [0, 0, 0], atas: [0, 3, 0], bawah: [0, -2, 0], detail: [0, 1, 0], lewat: 1.5, kepala: [0, 1.6, 0]};

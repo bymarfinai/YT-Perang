@@ -24,7 +24,7 @@ Tiap baris papan menjawab lima hal. Kalau salah satunya kosong, adegannya belum 
 
 Tambahan:
 - **Detik 0–3**: dua bidikan. Bahaya + orang yang bekerja, lalu mukanya. Pola: 041 `hook`.
-- **Muka**: minimal 3 adegan yang mukanya jelas dan ekspresinya cocok, satu di antaranya memenuhi layar (041 `telepon`, 039 `lubang`). Tokoh sejarah bernama tetap dari belakang; ambil **muka orang di sebelahnya** yang bereaksi, atau tangannya dari dekat.
+- **Muka**: minimal 3 adegan yang mukanya jelas dan ekspresinya cocok, satu di antaranya memenuhi layar (041 `telepon`, 039 `lubang`). Muka tokoh bernama **boleh tampil**, juga dari depan, seperti Audie Murphy di 044 (keputusan user, 27 Des; larangan lama tidak berlaku lagi).
 - **Adegan lebih dari 3,5 detik**: ganti bidikan di tengah, atau kejadian baru di tengah. Peta dan penutup boleh lebih lama.
 - **Kamera mengikuti sesuatu yang bergerak** (torpedo, bom, orang lari, selongsong), bukan mengelilingi benda diam. Adegan luar yang cepat: menempel di kendaraan atau berpapasan dekat.
 - **Bidikan jauh** hanya untuk tempat dan jumlah, maksimal sekitar 3 detik, dan tetap ada satu hal yang terjadi di dalamnya.
@@ -154,7 +154,7 @@ Patokannya 042 `tukik`, `putar`, `pulang` (kamera 1,7–2,5); luar ruang 052 han
 Ditemukan sesi induk waktu melihat sendiri versi rombakannya, 26 Des 2026.
 1. **Peta, kertas, atau diagram yang diam.** Boleh lama (039: peta 8 dtk, surat 7 dtk) kalau isinya terus bertambah: pion muncul, kepungan menutup, tulisan terisi. Kalau tidak ada yang bertambah, pindah sesudah 2 dtk.
 2. **Penutup yang diam tanpa arti.** Diam boleh (039 menutup dengan kertas kosong 7 dtk) kalau bendanya sudah dikenal penonton dan gambarnya membalas pembuka. Pemandangan yang baru muncul di akhir tidak punya arti apa-apa.
-3. **Muka tokoh lain memenuhi layar tepat waktu narator menyebut nama atau "he".** Terbaca sebagai tokoh bernama itu, padahal mukanya tidak boleh direka. Di kata itu: punggung, tangan, atau siluet; muka orang lain sebelum atau sesudahnya.
+3. **Muka tokoh lain memenuhi layar tepat waktu narator menyebut nama atau "he".** Terbaca sebagai tokoh bernama itu, padahal orang lain. Di kata itu tampilkan tokohnya sendiri (mukanya boleh tampil, 27 Des); muka orang lain sebelum atau sesudahnya.
 4. **Adegan besar tanpa orang sama sekali** (kapal lawan kapal, pesawat lawan pesawat). Sisipkan 1–1,5 dtk orang yang merasakan akibatnya.
 5. **Tiap adegan mulai dari hitam**, terasa berkedip kalau bidikannya pendek. Pakai `EP.sambung`; hitam hanya untuk 2–3 pergantian waktu yang besar.
 6. **Tiang air dan asap putih tebal seperti kapas** menutup benda yang kena. Taruh di sisinya dan biarkan jatuh; yang dilihat penonton harus kerusakannya.

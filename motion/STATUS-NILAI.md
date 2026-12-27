@@ -24,3 +24,15 @@ Dipisah dari `AGENTS.md` (26 Des 2026) karena berkas itu ikut terbaca juri, pada
 **Skill:** 044, 047, 050, 052, dan 053 tidak pernah memanggil skill motion-format atau membaca resep `sejarah-3d.md`; panduan lama tidak menyuruhnya. Sesi pembuat 039, 041, dan 042 memanggil skill-nya dan memakai template adegannya, tapi `sejarah-3d.md` baru dibaca 26 Des, sesudah ketiganya jadi. Sejak 26 Des wajib dan diperiksa `motion/tools/cek-resep.py`.
 
 **054–059:** sesi 054–056 diarsipkan 26 Des atas permintaan user (belum ada isinya). Mulai lagi di sesi baru hanya kalau user meminta. Naskah, suara, dan aset yang disetujui tetap ada.
+
+## Uji ukur alur juri baru: episode 056 (belum dikerjakan)
+Pertanyaannya: apakah nilai lembar kasar meramal nilai jadi, dan berapa ongkosnya. Diisi sesi 056 dari `juri.py banding <EP>` dan skill `/token`. Sebelum ada buktinya, juri penuh tetap ada.
+
+| Tahap | Nilai | Sudut berani | Ongkos (token / biaya) | Catatan |
+|---|---|---|---|---|
+| Juri lembar kasar | – | – | – | – |
+| Revisi lembar kasar (0–2) | – | – | – | – |
+| Juri penuh | – | – | – | – |
+| Revisi jadi (0–1) | – | – | – | – |
+
+Beda per adegan dan korelasinya: belum ada.

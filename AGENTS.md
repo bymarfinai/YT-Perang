@@ -109,10 +109,10 @@ Supaya semua sesi Claude memakai skill yang sama:
 | Narator Inggris gratis (Kokoro, tanpa kredit), dipakai 041 dan 042; `--lambat` memberi jeda untuk gerak lambat | `motion/tools/vo-gratis.py`; program dan modelnya di luar repo | Skrip kita ya; modelnya tidak |
 | **Cek gerak (wajib sebelum pratinjau motion):** benda berhenti, hilang, meloncat + lembar gerak per adegan | `motion/tools/cek-gerak.cjs <EP>` lalu `--lembar`; aturan lengkap `motion/SERAH-TERIMA.md` §4d | Ya |
 | **Cek tokoh (wajib, sudah masuk `gerbang.sh`):** orang nembus benda, melayang, beku, kembar, kaki meluncur, dan gerak lambat yang tidak terasa | `motion/tools/cek-tembus.cjs <EP>` (`--potret 16` untuk gambarnya); aturan `motion/SERAH-TERIMA.md` §4d no. 19–20 | Ya |
-| **Kartu skor (wajib, minimal 9, keputusan user 26 Des):** patokan 039 dan 041, dinilai juri tanpa konteks di tiga gerbang: rencana sebelum ada kode, bentuk kasar, versi jadi | `motion/KARTU-SKOR.md`; `motion/tools/lembar-juri.cjs <EP>` (tes bisu), `motion/tools/juri.py`; wujud nilai 9 di `qa/contoh-adegan/patokan-*.jpg` | Ya |
+| **Kartu skor (wajib, minimal 9, keputusan user 26 Des):** patokan 039 dan 041, dinilai juri tanpa konteks di dua tahap (27 Des): lembar kasar dan versi jadi. Rencana tulisan tidak dinilai lagi. Tiap revisi butuh "jalan ke 9" ≥ 9,3 | `motion/KARTU-SKOR.md`; `motion/tools/lembar-juri.cjs <EP>` (tes bisu), `motion/tools/juri.py` (`siap`, `nilai`, `jalan`, `banding`), `motion/tools/cek-alur.py`; wujud nilai 9 di `qa/contoh-adegan/patokan-*.jpg` | Ya |
 | **Cek bidikan:** orang dekat, muka, kamera, dan jumlah bidikan dibanding 039/041/042; cara menggambarkan adegan di `motion/PENGGAMBARAN-ADEGAN.md` (wajib dibaca sebelum menulis papan) | `motion/tools/cek-bidikan.cjs <EP>` | Ya |
 | **Pesan pembuka sesi episode (056 ke atas, wajib dibaca utuh):** pengganti sesi pengawas; user cukup menulis "kerjakan 0NN, ikuti motion/PESAN-SESI.md"; pelajaran baru ditambahkan di bagian akhirnya | `motion/PESAN-SESI.md`, diperiksa `motion/tools/cek-resep.py` | Ya |
-| **Katalog pusat (wajib dicari sebelum membuat sudut, suasana, gerak, atau benda):** satu daftar untuk semua bahan dari semua branch, dengan nilai rata-rata per resep (penilaian user lebih berat dari juri) | `node katalog/katalog.cjs cari <kata>` (`--jenis kamera\|suasana\|gerak\|benda\|kit\|suara`), `cek`, `mulai`; dicek `cek-resep.py` untuk 057 ke atas | Ya |
+| **Katalog pusat (wajib dicari sebelum membuat sudut, suasana, gerak, atau benda):** satu daftar untuk semua bahan dari semua branch, dengan nilai rata-rata per resep (penilaian user lebih berat dari juri) | `node katalog/katalog.cjs cari <kata>` (`--jenis kamera\|suasana\|gerak\|benda\|kit\|suara`), `cek`, `mulai`; dicek `cek-resep.py` untuk 056 ke atas | Ya |
 | **Resep kamera** (27 Des, **disetujui user**): 21 sudut khas 039–053 diambil dari kode adegannya, jadi fungsi `RK.<nama>({a, b, benda/jalur, …})`; satu resep paling banyak 3 adegan per episode | `motion/kit/resep-kamera.js` (`node … uji`), contoh kode asli `motion/resep/contoh-kamera.md`, lembar `motion/resep/kamera.jpg` (`motion/resep/pratinjau.sh`), asal per adegan `motion/resep/asal.json` | Ya |
 | **Resep suasana** (27 Des, **disetujui user**): 25 nama untuk cahaya, cuaca, warna, kabut, dan bunyi latar dari episode yang disetujui; efek layar tidak disentuh | `motion/kit/resep-suasana.js` (`RS.pasang()`, `RS.dunia()`), bunyi `motion/kit/suasana.py` (`latar(C, nama, …)` + bunyi hasil panen 043–053), lembar `motion/resep/suasana.jpg` | Ya |
 | **Kit hasil panen** (27 Des, disalin, episode asal tidak diubah): air dalam dengan sinar, salju laut, gelembung `motion/kit/bawahlaut.js` (dari 046); tanah bersalju, jejak, salju turun `motion/kit/salju.js` (dari 044) | penanda `/*@KIT bawahlaut*/`, `/*@KIT salju*/`, cara pakai di kepala berkas | Ya |
@@ -165,7 +165,7 @@ Asisten di luar Claude Code (mis. ChatGPT) **tidak** memakai skill motion-format
   - Gerak kaget sambil pegang senapan (3 klip, 26 Des 2026) sudah jadi: `docs/GERAK-3D.md` bagian "Kaget sambil pegang senapan". **Disetujui user sebagai stok (26 Des 2026)**: pakai ini untuk tentara bersenjata yang kaget, jangan ubah geraknya tanpa izin user. Pratinjau adegannya tetap harus disetujui dulu.
   - Standar dan cara pakai: `docs/GERAK-3D.md`.
 - **TOKOH_V3** (Opa berbadan Blender ber-rig, `window.TOKOH_V3=1`) masih **eksperimen**, bawaan mati. Sedang diuji di `episodes/001`. Jangan dipakai di episode lain sebelum disetujui user.
-- Tokoh sejarah bernama tampil sebagai pion di meja peta Opa. Orang biasa boleh tampil sebagai tokoh kartun yang melakukan kata kerja di naskah.
+- Tokoh sejarah bernama tampil sebagai pion di meja peta Opa. Orang biasa boleh tampil sebagai tokoh kartun yang melakukan kata kerja di naskah. Di jalur B muka tokoh bernama boleh tampil, seperti Audie Murphy di 044 (disetujui user).
 
 ## 6. Status per episode (perbarui saat berubah)
 
@@ -215,7 +215,7 @@ Pelajaran dari perbandingan GPT vs Claude di 026: `motion/PANDUAN-PAPAN-CERITA.m
 
 | Dokumen | Isi |
 |---|---|
-| `motion/KARTU-SKOR.md` | standar nilai episode motion: minimal 9, dinilai sebelum dibangun |
+| `motion/KARTU-SKOR.md` | standar nilai episode motion: minimal 9, dinilai sejak lembar kasar |
 | `motion/SUDUT.md` | sudut kamera khas yang sudah dipakai tiap episode |
 | `motion/PRODUKSI-CEPAT.md` | cara membuat satu episode jalur B di sesi baru |
 | `katalog/KATALOG.md`, `motion/resep/README.md` | daftar pusat bahan; resep kamera dan suasana, asal dan nilainya |
@@ -257,7 +257,7 @@ Pelajaran dari perbandingan GPT vs Claude di 026: `motion/PANDUAN-PAPAN-CERITA.m
   - `claude/optimistic-goodall-dkc4dl` digabung lagi 27 Des 2026 (keenam): alat render MP4 (`render-mp4.py` dengan campuran suara sama dengan pratinjau dan penjaga pekerja beku, `data-ep.py`), serta catatan bahwa 039 dan 041–053 sudah dirender.
   - `claude/optimistic-goodall-dkc4dl` digabung lagi 27 Des 2026 (ketujuh): pustaka gerak (`motion/PUSTAKA-GERAK.md`), aturan pakai yang sudah ada dulu, kit 039 dan 041 di stok cerita, catatan 055, dan pesan pembuka sesi `motion/PESAN-SESI.md` yang dicek `cek-resep.py`.
   - `claude/optimistic-goodall-dkc4dl` digabung lagi 27 Des 2026 (kedelapan): cek per adegan lalu dicentang, gerbang akhir cukup dibaca teksnya.
-  - `claude/pustaka-bersama` digabung 27 Des 2026: katalog pusat (`katalog/katalog.cjs`, ikut hook awal sesi), resep kamera dan suasana (disetujui user), kit hasil panen `bawahlaut.js` dan `salju.js`, `suasana.py`, `cek-panen.py`, serta cek katalog dan kolom resep di `cek-resep.py` untuk 057 ke atas.
+  - `claude/pustaka-bersama` digabung 27 Des 2026: katalog pusat (`katalog/katalog.cjs`, ikut hook awal sesi), resep kamera dan suasana (disetujui user), kit hasil panen `bawahlaut.js` dan `salju.js`, `suasana.py`, `cek-panen.py`, serta cek katalog dan kolom resep di `cek-resep.py` untuk 056 ke atas.
   - `chatgpt/eps026-pilot-paritas`.
 - Branch yang masih aktif dikerjakan sesudah tanggal itu: gabungkan `main` ke branch tersebut sebelum lanjut, supaya tidak tertinggal.
 - Pembagian kerja (24 Des 2026, permintaan user): karakter dan gerak **bola** dikerjakan di sesi sendiri, branch `claude/bola-karakter`, hanya di folder `bola/`. Branch `claude/gerak-mocap` khusus Opa Jenderal dan tentara.
@@ -280,8 +280,8 @@ Pelajaran dari perbandingan GPT vs Claude di 026: `motion/PANDUAN-PAPAN-CERITA.m
 **Tampilan video**
 - Tangan harus benar menggenggam bendanya dan tidak boleh ada yang tembus, termasuk di dalam pesawat dan di tepi kapal (permintaan user, 26 Des): `pegang()` di `motion/kit/raih.js`, dicek `cek-tembus.cjs <EP> --tangan 48`.
 - Setengah adegan bersudut kamera dramatis seperti 052, tanpa menjiplak (permintaan user, 26 Des): `motion/KARTU-SKOR.md`, sudut yang sudah terpakai di `motion/SUDUT.md`.
-- Episode motion minimal nilai **9** di `motion/KARTU-SKOR.md`, setara 039 dan 041 (keputusan user, 26 Des). Rencana yang belum 9 tidak boleh dibangun.
-- **Jangan revisi tanpa akhir** (user, 26 Des: "jangan revisi endlessly ya"). Paling banyak dua putaran juri per episode. Begitu nilainya 9, atau user bilang cukup, episode ditutup: temuan ringan dicatat saja. Sesudah ditutup hanya dibuka lagi kalau user meminta atau ada yang benar-benar rusak.
+- Episode motion minimal nilai **9** di `motion/KARTU-SKOR.md`, setara 039 dan 041 (keputusan user, 26 Des). Lembar kasar yang belum 9 tidak boleh dilanjutkan ke efek dan suara (27 Des; juri rencana tulisan dihapus user).
+- **Jangan revisi tanpa akhir** (user, 26 Des: "jangan revisi endlessly ya"). Batasnya (user, 27 Des; dipaksa `juri.py`): lembar kasar paling banyak dua revisi, lalu satu juri penuh dan satu revisi. Masih di bawah 9 = tutup dan lapor, user yang memutuskan. Begitu nilainya 9, atau user bilang cukup, episode ditutup: temuan ringan dicatat saja. Sesudah ditutup hanya dibuka lagi kalau user meminta atau ada yang benar-benar rusak.
 - **Episode sebelum 053 sudah ditutup** (user, 26 Des: "yg sblm 053 gausah di revisi lagi ya udh"): jangan diubah, termasuk narator 042, 045, 052 yang mendahului gambar 0,4 dtk, kecuali user meminta..
 - Adegan tidak boleh sepi (permintaan user, 26 Des): pakai stok tokoh secukupnya, tiap orang punya tugas yang menggambarkan situasinya; sepi hanya kalau itu ceritanya (`motion/SERAH-TERIMA.md` §4d no. 15).
 - SFX episode 041 adalah patokan heboh, volume 042 adalah patokan keras (`sfx-naik.py`, disetujui user 26 Des): episode berikutnya minimal seheboh itu, dan tiap dentuman punya efek gambarnya (`motion/SERAH-TERIMA.md` §4d no. 16–17).

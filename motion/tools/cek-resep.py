@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Bukti sesi ini benar-benar memanggil skill motion-format dan membaca resep Sejarah 3D Sinematik.
 Yang dibaca catatan sesi (transkrip) di mesin ini, bukan pengakuan di rencana.md. Wajib untuk episode 054 ke atas (056 ke atas: juga motion/PESAN-SESI.md utuh):
-057 ke atas: juga sudah mencari di katalog pusat (node katalog/katalog.cjs cari …, tercatat di dist/katalog/cari.log),
+056 ke atas: juga sudah mencari di katalog pusat (node katalog/katalog.cjs cari …, tercatat di dist/katalog/cari.log),
 dan kalau rencana.md sudah ada, tabelnya punya kolom 'Resep kamera' dan 'Resep suasana'.
-dipanggil otomatis oleh mulai.sh, juri.py --rencana, dan gerbang.sh.   Pakai: cek-resep.py <EP>"""
+dipanggil otomatis oleh mulai.sh, juri.py siap, dan gerbang.sh.   Pakai: cek-resep.py <EP>"""
 import glob, json, os, re, sys
 EP = sys.argv[1] if len(sys.argv) > 1 else '999'
 n = re.match(r'\d+', EP)
@@ -23,7 +23,7 @@ for f in glob.glob(os.path.expanduser('~/.claude/projects/**/*.jsonl'), recursiv
             if c['name'] == 'Read' and str(i.get('file_path', '')).endswith('motion/PESAN-SESI.md') and not i.get('limit') and not i.get('offset'): pesan = True
             if c['name'] == 'Bash' and re.search(r'(^|[;&\n]\s*)cat +\S*motion/PESAN-SESI\.md\s*($|[;&\n])', str(i.get('command', ''))): pesan = True
 kurang = []
-if int(n[0]) >= 57:
+if int(n[0]) >= 56:
     R = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../..'))
     log = os.path.join(R, 'dist/katalog/cari.log')
     if not (os.path.exists(log) and any(l.strip() for l in open(log, errors='ignore'))): kurang.append('katalog pusat belum dicari (node katalog/katalog.cjs cari <kata>, sebelum membuat sudut, suasana, gerak, atau benda)')

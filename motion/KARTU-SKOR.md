@@ -1,4 +1,4 @@
-# Kartu skor episode: minimal 9, dinilai SEBELUM dibangun
+# Kartu skor episode: minimal 9, dinilai sejak LEMBAR KASAR
 
 User, 26 Des 2026: *"gua mau semua 1:1 sprti 039 dan 041 skor 9"*, *"mestinya lu punya skor card dong supaya jadi standard"*, *"single shot sekali jadi langsung udh 9"*.
 **9 = setara 039 dan 041.** Lihat dulu wujudnya: `qa/contoh-adegan/patokan-039-1.jpg`, `patokan-039-2.jpg`, `patokan-041-1.jpg`, `patokan-041-2.jpg`. Tiap kotak satu adegan: awal, tengah, akhir, tanpa subtitle.
@@ -62,7 +62,7 @@ node motion/tools/lembar-juri.cjs <EP>        # potret bisu, sekitar 2 menit
 python3 motion/tools/juri.py siap <EP>        # mencetak dua perintah juri, salin apa adanya
 python3 motion/tools/juri.py nilai <EP> --simpan   # sesudah kedua juri selesai
 ```
-Gerbang 1 memakai perintah yang sama dengan `--rencana` dan tanpa `lembar-juri.cjs`. Jangan memberi tahu juri mana patokannya, jangan menambah penjelasan, dan jangan mengulang juri sampai dapat angka yang enak: nilai pertama yang dipakai, ulang hanya sesudah adegannya berubah.
+Lembar kasar memakai perintah yang sama dengan `--kasar`. Untuk 056 ke atas nilainya selalu tersimpan (`skor-kasar.json`, `skor.json`). Jangan memberi tahu juri mana patokannya, jangan menambah penjelasan, dan jangan mengulang juri sampai dapat angka yang enak: nilai pertama yang dipakai, ulang hanya sesudah adegannya berubah.
 
 ## Syarat mutlak: tangan menggenggam, tidak ada yang tembus
 User, 26 Des: *"harus ada nilai tangan sih menggenggam apapun bendanya seperti pistol, trus yg stuck dia mau buka kaca pesawat di atas, megang senjata di pesawat, setir, dll itu harus bener"*, *"tembus itu gaboleh ada juga tembus di dalem pesawat, di pinggir kapal dll"*.
@@ -91,16 +91,34 @@ Aturannya:
 - Berani bukan berarti bingung: A tetap 2. Sudut yang bikin penonton bertanya "ini apa?" diganti.
 - Tidak semua adegan harus berani. Setengahnya cukup; sisanya tenang supaya yang berani terasa.
 
-## Tiga gerbang: salah ketahuan waktu masih murah
-| Gerbang | Yang dinilai | Lulus | Kalau tidak lulus |
+## Alur juri (keputusan user, 27 Des 2026; berlaku 056 ke atas)
+Juri rencana tulisan **dihapus**. Buktinya 054: tulisannya lulus 9,3, videonya 8,0 lalu 8,2, karena revisinya memilih dua cacat kecil dan kelemahan besarnya tidak disentuh.
+
+| Tahap | Juri | Revisi | Kalau tidak lulus |
 |---|---|---|---|
-| **1. Rencana** (belum ada kode, sekitar 5 menit) | `rencana.md`, satu baris per adegan. Juri membaca kolom gambarnya **tanpa kalimatnya**, dibandingkan dengan rencana 039 dan 041 | `juri.py nilai --rencana` **≥ 9** | tulis ulang baris yang dicetak. **Jangan mulai membangun** |
-| **2. Kasar** (semua adegan ada, belum ada efek dan detail) | `lembar-juri.cjs`, lalu **pembuatnya sendiri** membandingkan lembarnya dengan `patokan-*.jpg` di A, B, dan C (tanpa juri) | tidak ada A = 0 atau B = 0 | betulkan bidikannya sekarang, sebelum efek dan suara |
-| **3. Jadi** | `lembar-juri.cjs` + `juri.py`, gerbang teknis (`gerbang.sh`, `cek-tembus`), suara | **≥ 9** | perbaiki hanya adegan yang dicetak `juri.py`, paling banyak dua putaran, lalu lapor apa adanya |
+| **Rencana** (`rencana.md`) | tidak ada. Tetap ditulis: kolomnya dipakai alat (`cek-resep.py`, `cek-alur.py`) | – | – |
+| **1. Lembar kasar**: semua adegan sudah ada (stok, posisi orang, kamera dari resep, waktu dari narator); belum ada gerak halus, efek, suara | dua juri tanpa konteks, `lembar-juri.cjs` + `juri.py siap <EP> --kasar`. Juri diberi tahu bahwa efek dan detail belum ada, dan mendapat gambar kecil resep kameranya | **paling banyak 2** | berhenti sebelum masuk tahap mahal, lapor ke user |
+| **2. Jadi** (juri penuh) + gerbang teknis (`gerbang.sh`, `cek-tembus`) + suara | satu kali, `juri.py siap <EP>` | **1 kali**, yang dinilai ulang hanya adegan yang diubah (`--adegan 3,7`), digabung dengan nilai adegan lain | tutup, lapor ke user: adegan mana dan kurang berapa. User yang memutuskan |
+
+Lulus tetap **≥ 9** di kedua tahap. `juri.py` menolak putaran di atas batas; `--izin-user` hanya kalau user sendiri yang meminta lanjut.
+
+### Jalan ke 9 (wajib sebelum tiap revisi)
+```bash
+python3 motion/tools/juri.py jalan <EP> [--kasar]                          # semua kelemahan, dari kenaikan terbesar
+python3 motion/tools/juri.py jalan <EP> [--kasar] --pilih "16:CS,18:E,8:A"  # hitung perkiraannya, tercatat di jalan.json
+```
+- Paling atas selalu yang wajib: adegan bernilai 0 dan syarat sudut berani 50%.
+- **Revisi baru boleh mulai kalau perkiraannya ≥ 9,3** (cadangan 0,3). Diperiksa `juri.py siap` dan `cek-alur.py` (ikut `gerbang.sh`).
+- Pilih yang memang akan dikerjakan, bukan yang membuat angkanya cukup. Perkiraan menganggap tiap perbaikan berhasil penuh (jadi 2 di kedua juri).
+- F sampai J hanya bisa dipilih di lembar kasar. Di tahap jadi juri cuma melihat adegan yang diubah, jadi kelemahan video utuh (pembuka, puncak, irama) harus beres di lembar kasar.
+- Kalau tidak ada pilihan masuk akal yang sampai 9,3: jangan revisi, lapor ke user.
+
+### Yang dicek alat, bukan juri
+`motion/tools/cek-alur.py <EP>`: resep di `rencana.md` = resep yang dipanggil kode adegan itu; satu resep paling banyak 3 adegan; peringatan kalau resepnya dipakai episode sebelumnya atau nilainya rendah di katalog. Juri **tidak** diberi tahu riwayat resep, supaya nilainya tidak ikut-ikutan. Sesudah juri penuh, resep tiap adegan otomatis tercatat di `motion/resep/asal.json`.
 
 **Paling sering kalah di C dan E.** Sebelum menulis baris, tanya: apa yang *berubah*, dan sudah pernahkah penonton melihat gambar ini? Kalimat yang isinya "masih begitu" ("ten minutes, thirty, almost an hour", "he keeps firing") digambar lewat akibatnya yang bertambah: selongsong setinggi lutut, laras merah, musuh sudah di jarak lempar.
 
-Kerja paling mahal ada di antara gerbang 2 dan 3. Dengan rencana yang sudah 9, gerbang 3 biasanya tinggal soal D.
+Kerja paling mahal ada di antara lembar kasar dan versi jadi, jadi kelemahan besar (kejadian, adegan mirip, sudut) dibereskan di lembar kasar.
 
 ### Isi `rencana.md`
 Contoh jadinya: `qa/contoh-adegan/rencana-039.md` dan `rencana-041.md`. Di atas tabel, lima baris berawalan `- `: **benda pengikat** (muncul di adegan mana saja), **gambar pertama ↔ gambar terakhir**, **palet dan titik baliknya**, **angka yang habis**, **puncak dan gerak lambatnya**.
@@ -109,7 +127,7 @@ Contoh jadinya: `qa/contoh-adegan/rencana-039.md` dan `rencana-041.md`. Di atas 
 |---|---|---|---|---|---|---|---|---|---|
 | 7 | down to his last bird | benda tunggal | sangkar berisi di sebelah sangkar kosong | melewati yang kosong satu demi satu sampai satu-satunya yang berisi | 3,3 | setinggi sangkar, melihat lewat jeruji sangkar kosong | tidak ada tangan | lewatCelah | kabut-hutan |
 
-Kolom **kamera** menyebut tempat yang nyata ("menempel di laras", "dari celah palka"), bukan "close-up" atau "dinamis". Kolom **tangan** menyebut gagangnya; kalau bendanya tidak punya gagang, tulis apa yang ditambahkan. Kolom **resep kamera** dan **resep suasana** (wajib 057 ke atas, diperiksa `cek-resep.py`) berisi nama dari `node katalog/katalog.cjs cari --jenis kamera|suasana …`, atau `-` kalau sudutnya buatan sendiri; juri tidak membaca kedua kolom ini. Susunan bidikan 039/041/042 di tabel bawah boleh jadi bahan, bukan untuk disalin.
+Kolom **kamera** menyebut tempat yang nyata ("menempel di laras", "dari celah palka"), bukan "close-up" atau "dinamis". Kolom **tangan** menyebut gagangnya; kalau bendanya tidak punya gagang, tulis apa yang ditambahkan. Kolom **resep kamera** dan **resep suasana** (wajib 056 ke atas, diperiksa `cek-resep.py` dan `cek-alur.py`) berisi nama dari `node katalog/katalog.cjs cari --jenis kamera|suasana …`, atau `-` kalau sudutnya buatan sendiri; juri tidak membaca kolomnya, tapi di lembar kasar mendapat gambar kecil resep kameranya. Susunan bidikan 039/041/042 di tabel bawah boleh jadi bahan, bukan untuk disalin.
 
 ### Jenis gambar dan contohnya
 Minimal 7 jenis per episode, dan jenis yang sama tidak dua kali berturut-turut.
