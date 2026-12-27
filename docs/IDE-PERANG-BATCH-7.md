@@ -1,6 +1,6 @@
 # Simpanan ide perang, batch 7
 
-27 Des 2026. **Belum dipilih user.** Rubrik sama dengan batch 6 (100 poin; 85 ke atas dibuat, 70–84 disimpan). Nilainya penilaian Claude; **kolom kebaruan hanya dugaan**, jumlah video di YouTube belum dicek.
+27 Des 2026. **Dipilih user: nomor 1, 2, dan 4** (naskahnya di `docs/NASKAH-060-062.md`); sisanya disimpan. Rubrik sama dengan batch 6 (100 poin; 85 ke atas dibuat, 70–84 disimpan). Nilainya penilaian Claude; **kolom kebaruan hanya dugaan**, jumlah video di YouTube belum dicek.
 
 | # | Cerita | Pembuka 25 | Jam 20 | Penutup 20 | Gambar 15 | Baru 10 | Fakta 10 | Total |
 |---|---|---|---|---|---|---|---|---|
