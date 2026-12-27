@@ -3,6 +3,7 @@
      const A = tentara('a1', {induk, tinggi: 1.76, senapan: true});       // boleh banyak salinan dari orang yang sama (bentuk & tekstur dipakai bersama)
      A.pose('runduk', detik, {x, z, y, ry, laju, raut: 'takut', lirik: -1|0|1 (1 = mulut bicara, jangan untuk muka takut), campur: ['duduk', detik2, 0..1], tengok: [kiri/kanan, bawah]});   // panggil tiap frame; A.sembunyi()
      A.jalan('jalan', detik, {x, z, ry, mulai: detikAwal})  → berjalan lurus dari (x, z), telapak tidak selip;  A.maju('jalan', detik) → jarak tempuh untuk jalur sendiri;  A.tulang('RightHand', v) → posisi dunia
+     A.kepala(false) → kepala disembunyikan (kamera dari matanya sendiri), A.kepala(true) → kembali. Ukuran tulang terkunci, tidak bisa diubah kode episode.
      TENTARA_LAJU('a1','jalan') → meter/detik klip itu */
 const _TD = window.__TENTARA || {}, _TB = {}, _bk = (s, K) => { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return new K(u.buffer); };
 const TENTARA_LAJU = (id, klip) => _TD[id].klip[klip].laju;
@@ -15,8 +16,11 @@ function _paketTentara(id) { if (_TB[id]) return _TB[id]; const d = _TD[id]; if 
   const inv = []; for (let i = 0; i < d.inv.length; i += 16) inv.push(new THREE.Matrix4().fromArray(d.inv, i));
   const klip = {}; for (const k in d.klip) klip[k] = Object.assign({}, d.klip[k], {p: _bk(d.klip[k].p, Int16Array), q: _bk(d.klip[k].q, Int16Array)});
   return _TB[id] = {d, inv, klip, badan: geo(d.badan), polos: geo(d.polos), muka: geo(d.muka), mB: (() => { const t = tek(d.badan.map, d.badan.flip); return mat({map: t, emissiveMap: t, emissive: new THREE.Color(1, .80, .62), emissiveIntensity: .11}); })(), mP: mat({vertexColors: true}), tM: d.muka.map}; }
+/* Ukuran tulang DIKUNCI (user, 27 Des 2026: "ukuran tokoh yaa harusnya gak berubah"). Yang boleh hanya menyembunyikan (< .01, mis. kepala untuk bidikan dari mata pelakunya) dan kembali;
+   nilai lain diabaikan dan selalu kembali ke ukuran aslinya. Asalnya: 055, kepala dan leher Smith menyusut ke 57% karena dikembalikan ke 1, padahal aslinya 1,75. */
+function _kunciUkuran(s, asli) { const pas = v => { const k = v < .01 ? v : asli; s.x = s.y = s.z = k; return s; }; s.setScalar = pas; s.set = x => pas(x); s.copy = q => pas(q.x); s.multiplyScalar = s.multiply = s.lerp = () => s; }
 const _te = new THREE.Euler(), _tp = new THREE.Vector3(), _tq = new THREE.Quaternion(), _tr = new THREE.Quaternion(), _ts = new THREE.Vector3();
-function tentara(id, o = {}) { const K = _paketTentara(id), d = K.d, nt = d.tl.length, root = new THREE.Group(), tulang = d.tl.map((n, i) => { const b = new THREE.Bone(); b.name = n; b.scale.setScalar(d.skala[i]); root.add(b); return b; });
+function tentara(id, o = {}) { const K = _paketTentara(id), d = K.d, nt = d.tl.length, root = new THREE.Group(), tulang = d.tl.map((n, i) => { const b = new THREE.Bone(); b.name = n; b.scale.setScalar(d.skala[i]); _kunciUkuran(b.scale, d.skala[i]); root.add(b); return b; });
   root.scale.setScalar((o.tinggi || 1.76) / 1.76); root.visible = false; (o.induk || DUNIA).add(root); const sk = new THREE.Skeleton(tulang, K.inv);
   /* muka: tekstur sendiri per orang supaya ekspresi bisa beda (geser uv, gambarnya sama) */
   if (!K.imM) { K.imM = new THREE.Texture(); FORMA_ANTRE.push(new Promise(ok => { const im = new Image(); im.onload = () => { K.imM.image = im; (K.tMs || []).forEach(t => { t.image = im; t.needsUpdate = true; }); ok(); }; im.onerror = ok; im.src = K.tM; })); }
@@ -30,7 +34,8 @@ function tentara(id, o = {}) { const K = _paketTentara(id), d = K.d, nt = d.tl.l
   const baca = ([c, a, b, u], j, p, q) => { const nb = nt + 1, i = (a * nb + j), l = (b * nb + j); p.set(c.p[i * 3] + (c.p[l * 3] - c.p[i * 3]) * u, c.p[i * 3 + 1] + (c.p[l * 3 + 1] - c.p[i * 3 + 1]) * u, c.p[i * 3 + 2] + (c.p[l * 3 + 2] - c.p[i * 3 + 2]) * u).multiplyScalar(1e-4);
     q.set(c.q[i * 4], c.q[i * 4 + 1], c.q[i * 4 + 2], c.q[i * 4 + 3]).normalize(); _tr.set(c.q[l * 4], c.q[l * 4 + 1], c.q[l * 4 + 2], c.q[l * 4 + 3]).normalize(); q.slerp(_tr, u); };
   const pA = new THREE.Vector3(), qA = new THREE.Quaternion();
-  const A = {id, root, senapan: SN, klip: K.klip, sembunyi() { root.visible = false; }, tulang(n, v) { root.updateMatrixWorld(true); return tulang[d.tl.indexOf(n)].getWorldPosition(v || new THREE.Vector3()); },
+  root.userData.ukuran = root.scale.x;
+  const A = {id, root, senapan: SN, kepala(ada) { ['Neck', 'Head', 'HeadTop_End'].forEach(n => { const b = tulang[d.tl.indexOf(n)]; if (b) b.scale.setScalar(ada ? 1 : .001); }); return A; }, klip: K.klip, sembunyi() { root.visible = false; }, tulang(n, v) { root.updateMatrixWorld(true); return tulang[d.tl.indexOf(n)].getWorldPosition(v || new THREE.Vector3()); },
     pose(k, tt, p = {}) { const F = ambil(k, tt), G = p.campur && p.campur[2] > 0 ? ambil(p.campur[0], p.campur[1]) : null, w = G ? p.campur[2] : 0; root.visible = true; root.userData.klip = w > .5 ? p.campur[0] : k; const x = p.x || 0, z = p.z || 0; root.position.set(x, p.y !== undefined ? p.y : TANAH(x, z), z); root.rotation.set(p.condong || 0, p.ry || 0, 0, 'YXZ');
       for (let j = 0; j <= nt; j++) { const b = j < nt ? tulang[j] : SN; baca(F, j, b.position, b.quaternion); if (G) { baca(G, j, pA, qA); b.position.lerp(pA, w); b.quaternion.slerp(qA, w); } } SN.visible = !!(w > .5 ? G[0] : F[0]).sn;
       { const c = F[0], hd = tulang[d.tl.indexOf('Head')], T = T_NOW * .55 + benih, L = p.tengok || (c.tenang && !c.sn && w < .5 ? [.11 * Math.sin(T) + .07 * Math.sin(T * 2.3 + 1), .05 * Math.sin(T * 1.4 + 2)] : null); if (hd && L) { _tr.setFromEuler(_te.set(L[1], L[0], 0, 'YXZ')); hd.quaternion.premultiply(_tr); } }   /* kepala hidup: lirikan kecil untuk klip tenang; p.tengok = [kiri/kanan, bawah] (radian) menimpanya */
