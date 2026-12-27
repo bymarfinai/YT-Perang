@@ -38,17 +38,22 @@ Contoh kode dicari dengan `grep` di `motion/episodes/042-old-666/scene.ed` (udar
 | 6 | **Isi**: tangan menggenggam lewat `pegang()` di `raih.js`, efek, orang tambahan, kerusakan yang menetap. Kerjakan 3–5 adegan sekaligus, lalu satu kali intip untuk semuanya | `intip.sh` | tiap adegan dilihat |
 | 7 | **Adegan terlemah** diperbaiki satu putaran khusus, dilihat ukuran besar | `intip.sh <EP> "…" --besar` | setara patokan |
 | 8 | **Suara**: `motion/episodes/<EP>/sfx.py`, detiknya sama dengan konstanta adegan | `motion/tools/suara.sh <EP>` | median sekitar 14 dB, kata di bawah 0 dB paling banyak sekitar 1 dari 15, tidak pecah |
-| 9 | **Gerbang** | `python3 motion/tools/bangun-pub.py output/mf/<EP> <pub>/index.html`, lalu `gerbang.sh <EP> <pub>` dan `cek-gerak.cjs <EP> --lembar` | titik rusak 0; orang nembus, beku, dan melayang dibetulkan (`cek-tembus`, §4d no. 20); **`cek-tembus.cjs <EP> --tangan 48`: tiap tangan benar menggenggam, `NEMBUS` 0**; gerak lambat terasa; `cek-bidikan.cjs` + uji berdampingan; semua lembar gerak dilihat |
+| 9 | **Gerbang akhir, cukup teks** | `python3 motion/tools/bangun-pub.py output/mf/<EP> <pub>/index.html`, lalu `gerbang.sh <EP> <pub>` | narator sejajar, resep, titik rusak 0, halaman lulus, tidak ada NEMBUS. Gambar **tidak** dibuka ulang: tiap adegan sudah dicek dan dicentang (aturan pengecekan no. 4). Temuan di satu adegan = buka gambar adegan itu saja |
 | 9b | **GERBANG 3**: juri baru pada versi jadi | `lembar-juri.cjs`, `juri.py siap`, dua juri, `juri.py nilai --simpan` | **≥ 9.** Di bawah itu: perbaiki hanya adegan yang dicetak, paling banyak dua putaran, lalu lapor nilai apa adanya |
 | 10 | **Pratinjau** artefak privat; berkas data besar di samping `index.html`, di atas 64 MB kirim dua kali | `publish_files` | link sampai ke user |
 | 11 | **Simpan** | `motion/tools/simpan.sh <EP>`, perbarui `AGENTS.md` §6, commit, push | selesai, tunggu jawaban user |
 
 Episode 047–059: tugas dan catatan khususnya ada di `motion/TUGAS-047-059.md`. Suara narator dan waktu per kata 043–059 **sudah jadi** (`episodes/<EP>/voice.mp3`, `words.json`), termasuk jeda 2,2 detik untuk gerak lambat. Episode lain: `siap-alat.sh --narator`, `vo-gratis.py --lambat`, `sejajar-vo.py`.
 
-### Tiga aturan pengecekan (diminta user, 26 Des 2026)
+### Aturan pengecekan (diminta user, 26–27 Des 2026)
 1. **Cek besar di tengah jalan.** Adegan yang dekat ke muka, tangan, atau senjata dilihat sekali dengan `intip.sh … --besar` begitu isinya jadi (langkah 6), jangan menunggu akhir. Gambar kecil tidak memperlihatkan tangan tembus benda, muka aneh, atau kaki melayang.
 2. **Benda yang dipakai bersama berubah = semua adegannya dicek ulang.** Kapal, pesawat, tokoh, kerusakan, cahaya, dan fungsi di kit dipakai banyak adegan. Potret satu detik dari **setiap** adegan yang memakainya, bukan hanya adegan yang sedang dikerjakan.
 3. **Sesudah perbaikan kecil, cek adegan itu dan sambungannya saja**: `intip.sh` di adegan itu, di detik terakhir adegan sebelumnya, dan detik pertama adegan sesudahnya, lalu `cek-gerak.cjs <EP> --lembar <adegan,…>`. Gerbang lengkap (langkah 9) tetap dijalankan sekali lagi pada versi terakhir yang ditonton user.
+4. **Cek per adegan, centang, jangan diulang** (user, 27 Des: "udh lu ceklist"). Begitu satu adegan jadi atau diubah, cek adegan itu saja:
+   - `intip.sh <EP> "<detik adegan itu>" --besar`;
+   - `cek-gerak.cjs <EP> --lembar <adegan>`;
+   - `cek-tembus.cjs <EP> --adegan <nama> --tangan 48`.
+   Lihat gambarnya, lalu beri tanda ✓ di baris adegan itu di `rencana.md`. Adegan yang sudah ✓ tidak dipotret lagi, kecuali diubah atau kena aturan no. 2. Gerbang akhir (langkah 9) cukup dibaca teksnya.
 
 ## 4. Yang membuat lama, jangan diulang
 - Potret satu detik per perintah. `intip.sh` memotret 6–12 detik sekaligus, sekitar setengah menit.

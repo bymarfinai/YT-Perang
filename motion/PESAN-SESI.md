@@ -32,6 +32,7 @@ Buat satu episode motion seri Opa Jenderal (`<NNN>-<kunci>`) **sekali jadi**. Ja
    - SFX setara 041 dan 042;
    - aturan tetap `AGENTS.md` §10.
 7. **Hemat token:**
+   - cek **per adegan** waktu adegan itu jadi atau diubah, beri ✓ di `rencana.md`, dan jangan potret ulang adegan yang sudah ✓ (`PRODUKSI-CEPAT.md` §3, aturan pengecekan no. 3–4); gerbang akhir cukup dibaca teksnya;
    - jangan membaca dokumen utuh kalau cukup sebagiannya (kecuali resep di no. 2 dan berkas ini);
    - potret pakai `intip.sh` banyak detik sekaligus;
    - jangan cetak berkas data atau `index.html` ke chat.
