@@ -52,8 +52,12 @@ def persen(a, b):
 
 def main():
     mode = sys.argv[1].lower() if len(sys.argv) > 1 else ""
-    if mode not in ("", "hari", "semua"):
-        sys.exit("Pilihan: (kosong), hari, atau semua")
+    if mode not in ("", "hari", "semua", "perang"):
+        sys.exit("Pilihan: (kosong), hari, semua, atau perang")
+    if mode == "perang":
+        sys.dont_write_bytecode = True
+        import token_perang
+        return token_perang.main()
     sesi, harian = ambil("session").get("sessions", []), ambil("daily").get("daily", [])
     s = sesi_ini(sesi)
     if not s:
