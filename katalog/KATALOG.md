@@ -930,25 +930,30 @@ Benda 3D yang hanya ada di cabang: 40 (claude/perang-041-048, claude/cool-newton
 
 | Kelompok | Nama | Kunci | Keterangan | Letak | Ada di |
 |---|---|---|---|---|---|
-| Gerak bersenjata | Afraid · {'nama': 'kaget, merunduk', 'catatan': 'kaget (siaga, senapan ditarik ke dada, si | `⚔tripo-kaget-merunduk` | klip "⚔tripo-kaget-merunduk" · dipakai 3 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
 | Gerak bersenjata | Baris-berbaris bersenjata | `⚔baris-sandang` | klip "⚔baris-sandang" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Berbalik, laras ke bawah | `⚔tripo-balik-siaga` | klip "⚔tripo-balik-siaga" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Berdiri diam, laras ke bawah | `⚔tripo-diam-siaga` | klip "⚔tripo-diam-siaga" · dipakai 1 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
 | Gerak bersenjata | Berdiri jaga, laras ke bawah | `⚔berdiri-siaga` | klip "⚔berdiri-siaga" · dipakai 3 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
 | Gerak bersenjata | Berdiri membidik | `⚔berdiri-bidik` | klip "⚔berdiri-bidik" · dipakai 6 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
 | Gerak bersenjata | Berdiri menembak satu-satu | `⚔berdiri-tembak` | klip "⚔berdiri-tembak" · dipakai 3 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
 | Gerak bersenjata | Berdiri, senapan menyilang di dada | `⚔berdiri-sandang` | klip "⚔berdiri-sandang" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Celingak-celinguk, laras ke bawah | `⚔tripo-celingukan-siaga` | klip "⚔tripo-celingukan-siaga" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
 | Gerak bersenjata | Dari diam langsung lari, senapan diangkat ke dada | `⚔mulai-lari-sandang` | klip "⚔mulai-lari-sandang" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
 | Gerak bersenjata | Dari siaga: angkat, bidik, tembak, turun lagi | `⚔angkat-bidik-tembak` | klip "⚔angkat-bidik-tembak" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | Frightened · {'nama': 'kaget, mundur selangkah', 'catatan': 'kaget (siaga, senapan ditarik | `⚔tripo-kaget-mundur` | klip "⚔tripo-kaget-mundur" · dipakai 2 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | Idle · berdiri-siaga | `⚔tripo-diam-siaga` | klip "⚔tripo-diam-siaga" · dipakai 1 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
 | Gerak bersenjata | Jalan patroli, laras ke bawah | `⚔patroli` | klip "⚔patroli" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
 | Gerak bersenjata | Jalan tegap, senapan di dada | `⚔jalan-sandang` | klip "⚔jalan-sandang" · dipakai 1 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Jalan, laras ke bawah | `⚔tripo-patroli` | klip "⚔tripo-patroli" · dipakai 7 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Jalan, senapan di dada | `⚔tripo-jalan-sandang` | klip "⚔tripo-jalan-sandang" · dipakai 3 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Kaget, merunduk, membawa senapan | `⚔tripo-kaget-merunduk` | klip "⚔tripo-kaget-merunduk" · dipakai 3 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Kaget, mundur selangkah, membawa senapan | `⚔tripo-kaget-mundur` | klip "⚔tripo-kaget-mundur" · dipakai 2 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Ketakutan, senapan didekap | `⚔tripo-takut-sandang` | klip "⚔tripo-takut-sandang" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
 | Gerak bersenjata | Kuda-kuda tempur, membidik | `⚔kuda-kuda-bidik` | klip "⚔kuda-kuda-bidik" · dipakai 2 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
 | Gerak bersenjata | Kuda-kuda tempur, menembak | `⚔kuda-kuda-tembak` | klip "⚔kuda-kuda-tembak" · dipakai 1 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
 | Gerak bersenjata | Lari kecil, laras ke bawah | `⚔lari-siaga` | klip "⚔lari-siaga" · dipakai 5 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
 | Gerak bersenjata | Lari kecil, senapan di dada | `⚔lari-sandang` | klip "⚔lari-sandang" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
 | Gerak bersenjata | Lari kencang membawa senapan | `⚔sprint-sandang` | klip "⚔sprint-sandang" · dipakai 1 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
 | Gerak bersenjata | Lari, berhenti, langsung membidik | `⚔lari-berhenti-bidik` | klip "⚔lari-berhenti-bidik" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | Look_around · berdiri-siaga | `⚔tripo-celingukan-siaga` | klip "⚔tripo-celingukan-siaga" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Lari, senapan di dada | `⚔tripo-lari-sandang` | klip "⚔tripo-lari-sandang" · dipakai 1 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
 | Gerak bersenjata | Maju cepat menembak dari pinggul | `⚔serbu-tembak-pinggul` | klip "⚔serbu-tembak-pinggul" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
 | Gerak bersenjata | Maju pelan sambil membidik | `⚔patroli-bidik` | klip "⚔patroli-bidik" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
 | Gerak bersenjata | Maju ragu-ragu, senapan dipeluk | `⚔takut-siaga` | klip "⚔takut-siaga" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
@@ -960,20 +965,15 @@ Benda 3D yang hanya ada di cabang: 40 (claude/perang-041-048, claude/cool-newton
 | Gerak bersenjata | Mengendap sambil membidik | `⚔mengendap-bidik` | klip "⚔mengendap-bidik" · dipakai 1 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
 | Gerak bersenjata | Menjatuhkan diri tiarap lalu membidik | `⚔tiarap-bidik` | klip "⚔tiarap-bidik" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
 | Gerak bersenjata | Menoleh waspada sambil siaga | `⚔awas-sekeliling` | klip "⚔awas-sekeliling" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Menunggu, senapan di dada | `⚔tripo-menunggu-sandang` | klip "⚔tripo-menunggu-sandang" · dipakai 1 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
 | Gerak bersenjata | Merunduk berlindung, senapan siap | `⚔merunduk-siaga` | klip "⚔merunduk-siaga" · dipakai 6 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
 | Gerak bersenjata | Merunduk lalu membidik | `⚔merunduk-bidik` | klip "⚔merunduk-bidik" · dipakai 5 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
 | Gerak bersenjata | Mundur sambil menembak (tembakan perlindungan) | `⚔mundur-tembak` | klip "⚔mundur-tembak" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
 | Gerak bersenjata | Prajurit terluka tetap membawa senapan | `⚔pincang-siaga` | klip "⚔pincang-siaga" · dipakai 2 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | Run · sprint-sandang | `⚔tripo-lari-sandang` | klip "⚔tripo-lari-sandang" · dipakai 1 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | Scared_01 · {'nama': 'ketakutan, senapan didekap', 'catatan': 'sandang', 'sikap': 'sandang | `⚔tripo-takut-sandang` | klip "⚔tripo-takut-sandang" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
 | Gerak bersenjata | Tembakan beruntun cepat | `⚔tembak-cepat` | klip "⚔tembak-cepat" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
 | Gerak bersenjata | Tiarap lalu menembak | `⚔tiarap-tembak` | klip "⚔tiarap-tembak" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | Turn · berdiri-siaga | `⚔tripo-balik-siaga` | klip "⚔tripo-balik-siaga" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
 | Gerak bersenjata | Turun jongkok lalu membidik | `⚔jongkok-bidik` | klip "⚔jongkok-bidik" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
 | Gerak bersenjata | Turun jongkok lalu menembak | `⚔jongkok-tembak` | klip "⚔jongkok-tembak" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | Wait · berdiri-sandang | `⚔tripo-menunggu-sandang` | klip "⚔tripo-menunggu-sandang" · dipakai 1 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | Walk · jalan-sandang | `⚔tripo-jalan-sandang` | klip "⚔tripo-jalan-sandang" · dipakai 3 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | Walk · patroli | `⚔tripo-patroli` | klip "⚔tripo-patroli" · dipakai 7 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
 | Gerak tanpa senjata | Angkat beban berat | `tripo:lift_heavy` | klip "tripo:lift_heavy" · dipakai 11 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
 | Gerak tanpa senjata | Berbalik | `tripo:turn` | klip "tripo:turn" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
 | Gerak tanpa senjata | Berdiri diam | `tripo:idle` | klip "tripo:idle" · dipakai 30 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
