@@ -52,16 +52,16 @@ Senapan sudah menempel di tangan, kaki menapak, anti-tembus sudah beres.
 | `⚔jongkok-tembak` | Turun jongkok lalu menembak. |  |
 | `⚔tiarap-bidik` | Menjatuhkan diri tiarap lalu membidik. |  |
 | `⚔tiarap-tembak` | Tiarap lalu menembak. |  |
-| `⚔tripo-patroli` | walk · patroli | 7 |
-| `⚔tripo-jalan-sandang` | walk · jalan-sandang | 3 |
-| `⚔tripo-lari-sandang` | run · sprint-sandang | 1 |
-| `⚔tripo-diam-siaga` | idle · berdiri-siaga | 1 |
-| `⚔tripo-celingukan-siaga` | look_around · berdiri-siaga |  |
-| `⚔tripo-menunggu-sandang` | wait · berdiri-sandang | 1 |
-| `⚔tripo-balik-siaga` | turn · berdiri-siaga |  |
-| `⚔tripo-kaget-mundur` | frightened · {'nama': 'kaget, mundur selangkah', 'catatan': 'kaget (siaga, senapan ditarik | 2 |
-| `⚔tripo-kaget-merunduk` | afraid · {'nama': 'kaget, merunduk', 'catatan': 'kaget (siaga, senapan ditarik ke dada, si | 3 |
-| `⚔tripo-takut-sandang` | scared_01 · {'nama': 'ketakutan, senapan didekap', 'catatan': 'sandang', 'sikap': 'sandang |  |
+| `⚔tripo-patroli` | Jalan, laras ke bawah. | 7 |
+| `⚔tripo-jalan-sandang` | Jalan, senapan di dada. | 3 |
+| `⚔tripo-lari-sandang` | Lari, senapan di dada. | 1 |
+| `⚔tripo-diam-siaga` | Berdiri diam, laras ke bawah. | 1 |
+| `⚔tripo-celingukan-siaga` | Celingak-celinguk, laras ke bawah. |  |
+| `⚔tripo-menunggu-sandang` | Menunggu, senapan di dada. | 1 |
+| `⚔tripo-balik-siaga` | Berbalik, laras ke bawah. |  |
+| `⚔tripo-kaget-mundur` | Kaget, mundur selangkah, membawa senapan. | 2 |
+| `⚔tripo-kaget-merunduk` | Kaget, merunduk, membawa senapan. | 3 |
+| `⚔tripo-takut-sandang` | Ketakutan, senapan didekap. |  |
 
 Kaget sambil memegang senapan (`⚔tripo-kaget-*`, disetujui user): `docs/GERAK-3D.md` bagian "Kaget sambil pegang senapan".
 

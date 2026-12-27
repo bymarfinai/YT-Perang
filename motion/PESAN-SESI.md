@@ -53,6 +53,7 @@ Buat satu episode motion seri Opa Jenderal (`<NNN>-<kunci>`) **sekali jadi**. Ja
    - pratinjau artefak privat sampai ke user dan `motion/tools/simpan.sh <EP>`;
    - `AGENTS.md` §6 diperbarui: lama sesi berjalan, model yang dipakai, nilai juri;
    - commit dan push di branch sesi ini, tanpa merge ke `main` dan tanpa PR;
+   - **beri nama (wajib)**: gerak racikan baru di `tentara.json` ditulis nama Indonesianya di `katalog/nama.json` bagian `racikan` (`"056:klip": ["Duduk memutar katup", "kata cari lain"]`); benda baru cukup punya `nama`, `acuan`, dan `tahun` di `DATA` kit-nya. Yang terlewat ditunjukkan `node katalog/katalog.cjs cek`
    - **panen (wajib)**: jalankan `python3 motion/tools/cek-panen.py <EP>` (juga ikut di `gerbang.sh`). Kode yang bisa dipakai ulang (benda dibangun di kode, shader, bunyi di `sfx.py`, gerak racikan, sudut atau suasana baru) **disalin** ke `motion/kit/` (catat asalnya di kepala berkas), resep baru ditambah di `resep-kamera.js` / `resep-suasana.js` dan dicatat di `motion/resep/asal.json`, lalu `node katalog/katalog.cjs` dijalankan. Kolom 'Resep kamera' dan 'Resep suasana' di `rencana.md` terisi (nama resep atau '-');
    - lapor ke user: link pratinjau, durasi video, nilai juri, jumlah gerak pustaka dan resep yang dipakai, apa yang dipanen.
 

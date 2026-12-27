@@ -35,15 +35,15 @@ Sudah dibuat sesi lain tapi belum digabung. Pakai dari cabangnya (`git show orig
 | Jenis | Nama | Kunci | Letak | Cabang |
 |---|---|---|---|---|
 | alat | Bangkai pesawat untuk 041: aset stok dipotong jadi beberapa keping, tiap keping… | `tools/forma/bangkai-pesawat.py` | `tools/forma/bangkai-pesawat.py` | claude/perang-041-048 |
-| gerak | duduk (tripo:sit + duduk) | `054:duduk` | `motion/episodes/054-lightoller-dunkirk/tentara.json` | claude/eps-054-lightoller-dunkirk |
-| gerak | dudukl (tripo:sit + duduk) | `054:dudukl` | `motion/episodes/054-lightoller-dunkirk/tentara.json` | claude/eps-054-lightoller-dunkirk |
-| gerak | gosok (tripo:idle + pegang setir) | `055:gosok` | `motion/episodes/055-snuffy-smith/tentara.json` | claude/eps-055-alur-baru, claude/eps-055-snuffy-smith |
-| gerak | gulung (tripo:idle + pegang putar) | `054:gulung` | `motion/episodes/054-lightoller-dunkirk/tentara.json` | claude/eps-054-lightoller-dunkirk |
-| gerak | kemudi (tripo:idle + pegang setir) | `054:kemudi` | `motion/episodes/054-lightoller-dunkirk/tentara.json` | claude/eps-054-lightoller-dunkirk |
-| gerak | pegang (tripo:idle + pegang) | `055:pegang` | `motion/episodes/055-snuffy-smith/tentara.json` | claude/eps-055-alur-baru |
-| gerak | semprot (tripo:idle + pegang) | `055:semprot` | `motion/episodes/055-snuffy-smith/tentara.json` | claude/eps-055-alur-baru, claude/eps-055-snuffy-smith |
-| gerak | tembak (tripo:idle + pegang) | `055:tembak` | `motion/episodes/055-snuffy-smith/tentara.json` | claude/eps-055-snuffy-smith |
-| gerak | turun (tripo:jump_down + tahan) | `054:turun` | `motion/episodes/054-lightoller-dunkirk/tentara.json` | claude/eps-054-lightoller-dunkirk |
+| gerak | Berdiri memegang gagang setinggi pinggang | `055:pegang` | `motion/episodes/055-snuffy-smith/tentara.json` | claude/eps-055-alur-baru |
+| gerak | Berdiri memegang roda kemudi kapal | `054:kemudi` | `motion/episodes/054-lightoller-dunkirk/tentara.json` | claude/eps-054-lightoller-dunkirk |
+| gerak | Berdiri menembakkan senapan mesin samping | `055:tembak` | `motion/episodes/055-snuffy-smith/tentara.json` | claude/eps-055-snuffy-smith |
+| gerak | Berdiri menggosok atau mengelap | `055:gosok` | `motion/episodes/055-snuffy-smith/tentara.json` | claude/eps-055-alur-baru, claude/eps-055-snuffy-smith |
+| gerak | Berdiri menggulung tali | `054:gulung` | `motion/episodes/054-lightoller-dunkirk/tentara.json` | claude/eps-054-lightoller-dunkirk |
+| gerak | Berdiri menyemprotkan pemadam api | `055:semprot` | `motion/episodes/055-snuffy-smith/tentara.json` | claude/eps-055-alur-baru, claude/eps-055-snuffy-smith |
+| gerak | Duduk cemas | `054:duduk` | `motion/episodes/054-lightoller-dunkirk/tentara.json` | claude/eps-054-lightoller-dunkirk |
+| gerak | Duduk lesu | `054:dudukl` | `motion/episodes/054-lightoller-dunkirk/tentara.json` | claude/eps-054-lightoller-dunkirk |
+| gerak | Melompat turun lalu diam | `054:turun` | `motion/episodes/054-lightoller-dunkirk/tentara.json` | claude/eps-054-lightoller-dunkirk |
 | kit | // tiap frame; jarakTempuh (m) menentukan fase langkah, jadi telapak tidak seli… | `barisan.js:atur` | `motion/kit/barisan.js` | claude/perang-041-048 |
 | kit | BARISAN JAUH: ratusan tentara stok yang berjalan, murah digambar | `barisan.js` | `motion/kit/barisan.js` | claude/perang-041-048 |
 | kit | SAMUDRA — laut lepas, tiang air, api & asap tebal, tali, jangkauan tangan (041,… | `samudra.js` | `motion/kit/samudra.js` | claude/perang-041-048 |
@@ -202,115 +202,149 @@ Benda 3D yang hanya ada di cabang: 40 (claude/perang-041-048, claude/cool-newton
 
 | Kelompok | Jumlah | Contoh kunci |
 |---|---|---|
-| Rudal | 429 | `rudal-antarbenua-16-roda-97`, `rudal-antarbenua-18-roda-23`, `rudal-antarbenua-22-roda-22`, `rudal-antarbenua-baja-59` |
-| Kapal | 399 | `kapal-penabrak-dok-42-remuk`, `kapal-penabrak-dok-42`, `kapal-selam-inggris-43`, `kapal-bantalan-patroli-rawa-66` |
-| Senapan | 243 | `senapan-alur-inggris-00`, `senapan-antimateriel-20mm-98`, `senapan-antimateriel-azerbaijan-08`, `senapan-antimateriel-prancis-93` |
-| Tank | 234 | `tank-pendamping-13`, `tank`, `tank-amfibi-pelampung-42`, `tank-anak-benua-01` |
-| Jet | 187 | `jet-anggun-dua-awak-58`, `jet-badai-gurun-52`, `jet-bangau-14`, `jet-bangau-85` |
-| Meriam | 177 | `meriam-jip-amerika-17`, `meriam-truk-belanda-93`, `meriam-truk-korea-18`, `meriam-truk-india-21` |
+| Kapal | 260 | `kapal-penabrak-dok-42-remuk`, `kapal-penabrak-dok-42`, `kapal-selam-inggris-43`, `kapal-bantalan-patroli-rawa-66` |
+| Senapan | 241 | `senapan-alur-inggris-00`, `senapan-antimateriel-20mm-98`, `senapan-antimateriel-azerbaijan-08`, `senapan-antimateriel-prancis-93` |
+| Tank | 228 | `tank-pendamping-13`, `tank`, `tank-amfibi-pelampung-42`, `tank-anak-benua-01` |
+| Rudal | 184 | `rudal-lepas-antikapal-77`, `rudal-lepas-antikapal-79`, `rudal-antikapal-empat-corong-77`, `rudal-antikapal-heli-inggris-82` |
+| Meriam | 142 | `meriam-jip-amerika-17`, `meriam-truk-belanda-93`, `meriam-truk-korea-18`, `meriam-truk-india-21` |
 | Drone | 141 | `drone-dua-baling-21`, `drone-dua-turboprop-19`, `drone-kanard-08`, `drone-raksasa-eropa-27` |
 | Barang kecil | 108 | `barang-amplop-surat-klasik`, `barang-amunisi`, `barang-bak-mandi-enamel`, `barang-bangku` |
-| Helikopter | 105 | `heli-autogiro-34`, `heli-layang-kapal-selam-42`, `heli`, `heli-angkut-68` |
+| Helikopter | 104 | `heli-autogiro-34`, `heli-layang-kapal-selam-42`, `heli`, `heli-ambulans-gelembung-51` |
 | Pistol | 102 | `pistol-batu-api`, `pistol-rusia-96`, `pistol-gelombang-97`, `pistol-dinas-11` |
-| Pesawat pemburu | 101 | `pemburu-amuk-laut-47`, `pemburu-anak-anjing-16`, `pemburu-anak-panah-44`, `pemburu-anjing-italia-43` |
-| Peluncur | 93 | `peluncur-roket-sekali-pakai-43`, `peluncur-motor-pemburu-selam-41`, `peluncur-motor-serbu-42`, `peluncur-roket-40-63` |
-| Bom | 86 | `bom-100kg-indonesia-12`, `bom-250kg-39`, `bom-landasan-77`, `bom-atom-gemuk-45` |
-| Howitzer | 82 | `howitzer-singapura-93`, `howitzer-lapangan-42`, `howitzer-berat-79`, `howitzer-berat` |
-| Panser | 76 | `panser-angkut-kecil-50`, `panser-tempur-india-14`, `panser-angkut-meriam-83`, `panser-amfibi-marinir-20` |
-| Kendaraan | 72 | `kendaraan-antiranjau-timur-14`, `kendaraan-antiranjau-afrika-96`, `kendaraan-antiranjau-rusia-19`, `kendaraan-antiranjau-turki-19` |
-| Pesawat pengebom | 72 | `pengebom-cerutu-41`, `pengebom-baling-ganda-81`, `pengebom-benteng-43`, `pengebom-benteng-patah-43` |
-| Fregat | 64 | `fregat-antiselam-ombak-60`, `fregat-kotak-panjang-77`, `fregat-bola-08`, `fregat-haluan-ganda-22` |
+| Rudal balistik | 91 | `rudal-balistik-gerbong-datar-99`, `rudal-gerbong-kembar-21`, `rudal-antarbenua-gerbong-86`, `rudal-gerbong-delapan-gandar-87` |
+| Bom | 81 | `bom-100kg-indonesia-12`, `bom-250kg-39`, `bom-landasan-77`, `bom-atom-gemuk-45` |
+| Howitzer | 81 | `howitzer-singapura-93`, `howitzer-lapangan-42`, `howitzer-berat-79`, `howitzer-berat-inggris-41` |
+| Rudal antiudara di kendaraan | 80 | `rudal-antiudara-amfibi-80`, `rudal-antiudara-delapan-roda-21`, `rudal-antiudara-enam-roda-baja-05`, `laser-antidrone-22` |
+| Panser | 75 | `panser-angkut-kecil-50`, `panser-tempur-india-14`, `panser-angkut-meriam-83`, `panser-amfibi-marinir-20` |
+| Kendaraan | 72 | `kendaraan-gerbong-datar-klasik`, `kendaraan-antiranjau-timur-14`, `kendaraan-antiranjau-afrika-96`, `kendaraan-antiranjau-rusia-19` |
+| Senjata tajam & kuno | 65 | `badik`, `bayonet-jarum-segitiga`, `bayonet-pisau-98`, `belati-jarum-italia` |
+| Peluncur roket | 63 | `peluncur-roket-gerobak-empatpuluh-80`, `gerobak-panah-api-1451`, `roket-mysore-gerobak-bambu-1792`, `peluncur-roket-rantai-600mm-19` |
 | Mobil | 60 | `mobil-angkut-senjata-42`, `mobil-intai-inggris-52`, `mobil-intai-inggris-73`, `mobil-intai-inggris-40` |
-| Angkut | 56 | `angkut-cerutu-turboprop-57`, `angkut-dua-baling-54`, `angkut-dua-geladak-55`, `angkut-dua-tingkat-52` |
-| Truk | 53 | `truk-raksasa-roda-delapan-rusia-04`, `truk`, `truk-30`, `truk-ambulans-inggris-40` |
-| Radar | 50 | `radar-terbang-balok-06`, `radar-terbang-piringan-84`, `radar-terbang-piringan-15`, `radar-terbang-gemuk-24` |
-| Torpedo | 47 | `torpedo-perut-besar-43`, `torpedo-sayap-ganda-39`, `torpedo-tiga-awak-41`, `torpedo` |
+| Pesawat tempur Perang Dunia II | 57 | `pemburu-badai-44`, `pemburu-mundur-45`, `pemburu-berat-tawon-43`, `pemburu-naga-dua-kursi-42` |
+| Truk | 49 | `truk-raksasa-roda-delapan-rusia-04`, `truk`, `truk-30`, `truk-ambulans-inggris-40` |
+| Kapal selam Perang Dingin | 48 | `batiskaf-laut-dalam-53`, `kapal-selam-balistik-enam-belas-63`, `kapal-selam-balistik-punggung-rata-67`, `kapal-selam-balistik-punuk-tinggi-76` |
 | Barang genggam | 45 | `genggam-bambu-runcing`, `genggam-bendera-polos`, `genggam-bola`, `genggam-boneka` |
-| Penjelajah | 44 | `penjelajah-antiselam-cerobong-besar-73`, `penjelajah-antiselam-menara-piramida-69`, `penjelajah-antiudara-tepi-meriam-72`, `penjelajah-berat-belang-tajam-43` |
-| Ranjau | 41 | `ranjau-antitank-62`, `ranjau-antitank-amerika-53`, `ranjau-antitank-ring-jepang-33`, `ranjau-antitank-soviet-46` |
-| Mortir | 37 | `mortir-raksasa-14`, `mortir`, `mortir-berat-soviet-49`, `mortir-batalion-soviet-37` |
+| Torpedo | 43 | `torpedo-perut-besar-43`, `torpedo-sayap-ganda-39`, `torpedo-tiga-awak-41`, `torpedo` |
+| Radar dan pengacau | 42 | `alat-dengar-pesawat-35`, `pengacau-drone-buggy-19`, `radar-gedung-dua-muka-21`, `pengacau-rantai-tiang-duri-10` |
+| Peluncur | 38 | `peluncur-roket-sekali-pakai-43`, `peluncur-motor-pemburu-selam-41`, `peluncur-motor-serbu-42`, `peluncur-api-88` |
+| Rudal serang darat & antikapal | 37 | `bom-luncur-kotak-98`, `rudal-antikapal-alri-60`, `rudal-jelajah-bomber-62`, `rudal-antikapal-raksasa-83` |
+| Mortir | 36 | `mortir-raksasa-14`, `mortir-berat-soviet-49`, `mortir-batalion-soviet-37`, `mortir-berat-prancis-73` |
 | Perabot | 34 | `perabot-arsip`, `perabot-dudukan-kapal-museum`, `perabot-gantungan`, `perabot-jam-dinding` |
+| Penjelajah | 33 | `penjelajah-haluan-lepas-44`, `penjelajah-berat-belang-tajam-43`, `penjelajah-ketapel-haluan-31`, `penjelajah-panel-83` |
+| Rudal jelajah dan pantai | 33 | `bom-terbang-rel-44`, `rudal-pantai-nirawak-22`, `rudal-pantai-gudang-kembar-78`, `rudal-pantai-rantai-empat-tabung-17` |
 | Fasad | 32 | `fasad-adobe`, `fasad-adobe2`, `fasad-amerika50`, `fasad-amerika50b` |
-| Pelontar | 30 | `pelontar-tabung-tanam-inggris-17`, `pelontar-pemberat-raksasa`, `pelontar-batu-romawi`, `pelontar-bom-laut-42` |
-| Ruang | 30 | `ruang-kapal-anjungan-42`, `ruang-kapal-anjungan-modern-15`, `ruang-kapal-geladak-meriam-05`, `ruang-kapal-hanggar-43` |
-| Peluru | 26 | `peluru-kaliber-kecil`, `peluru-meriam-57`, `peluru-5inci-41`, `peluru-meriam-5inci-51` |
-| Granat | 25 | `granat-antitank-50`, `granat-asap-42`, `granat-asap-putih-59`, `granat-bakelit-40` |
+| Jet perintis 1942–1955 | 32 | `jet-ekor-ganda-45`, `jet-batang-ekor-tangki-54`, `jet-punggung-45`, `jet-hidung-bolong-53` |
+| Pesawat pengebom | 32 | `pengebom-cerutu-41`, `pengebom-baling-ganda-81`, `pengebom-benteng-43`, `pengebom-benteng-patah-43` |
+| Jet tempur modern | 31 | `jet-delta-kapal-induk-04`, `jet-delta-dagu-03`, `jet-delta-mungil-15`, `jet-delta-ringan-19` |
+| Pesawat pemburu | 31 | `pemburu-badan-kembar-43`, `pemburu-berat-dua-ekor-40`, `pemburu-berat-torpedo-43`, `pemburu-dagu-besar-41` |
+| Penjelajah dan perusak Perang Dingin | 30 | `fregat-tiang-cerobong-kotak-74`, `fregat-hanggar-ganda-79`, `fregat-kubah-putih-dua-cerobong-75`, `fregat-kubah-raksasa-67` |
+| Jet supersonik 1955–1965 | 29 | `jet-harimau-aerobatik-57`, `jet-delta-61`, `jet-delta-ganda-60`, `jet-delta-serang-67` |
+| Ruang | 29 | `ruang-kapal-anjungan-42`, `ruang-kapal-anjungan-modern-15`, `ruang-kapal-geladak-meriam-05`, `ruang-kapal-hanggar-43` |
+| Jet serang | 28 | `jet-tegak-85`, `jet-tegak-laut-76`, `jet-penyerang-sirip-raksasa-79`, `jet-serang-pipa-sayap-ayun-80` |
+| Meriam antiudara swagerak | 27 | `meriam-antiudara-loreng-09`, `meriam-antiudara-empat-laras-64`, `meriam-antiudara-campuran-86`, `meriam-antiudara-delapan-roda-24` |
+| Pengebom Perang Dunia II | 27 | `patroli-momok-atlantik-40`, `patroli-sirip-tinggi-44`, `pengebom-nasel-penembak-41`, `pengebom-mesin-gandeng-42` |
+| Pesawat angkut | 27 | `angkut-cerutu-turboprop-57`, `angkut-paus-roda-ekor-44`, `angkut-mesin-atas-sayap-76`, `angkut-telinga-gajah-77` |
+| Kapal selam lama | 26 | `kapal-selam-armada-42`, `kapal-selam-armada-dua-meriam-45`, `kapal-selam-belang-hijau-40`, `kapal-selam-minyak-10` |
+| Pelontar | 26 | `pelontar-tabung-tanam-inggris-17`, `pelontar-pemberat-raksasa`, `pelontar-batu-romawi`, `pelontar-granat-bawah-laras-78` |
+| Ranjau | 26 | `ranjau-antitank-amerika-53`, `ranjau-antitank-ring-jepang-33`, `ranjau-antitank-soviet-46`, `ranjau-tongkat-miring-60` |
+| Rudal antiudara | 26 | `rudal-antiudara-kereta-kabin-98`, `rudal-pencegat-dua-belas-17`, `rudal-pencegat-antariksa-17`, `rudal-antiudara-empat-kotak-84` |
+| Granat & pelontar granat | 25 | `botol-bakar-39`, `granat-antitank-50`, `granat-asap-42`, `granat-asap-putih-59` |
+| Peluru | 25 | `peluru-kaliber-kecil`, `peluru-mortir`, `klip-peluru-40`, `peluru-meriam-57` |
 | Pengangkut | 25 | `pengangkut-amfibi-72`, `pengangkut-berat-menara-anjing-90`, `pengangkut-kotak-perisai-66`, `pengangkut-menara-geser-66` |
+| Pengintai ringan dan latih | 25 | `intai-apung-sayap-ganda-41`, `pengamat-tarik-dorong-67`, `pengamat-anjing-burung-50`, `intai-apung-ketapel-40` |
+| Angkut | 24 | `angkut-baling-pedang-13`, `angkut-baling-raksasa-67`, `angkut-dua-baling-67`, `angkut-dua-baling-88` |
+| Fregat | 24 | `fregat-kotak-panjang-77`, `fregat-bola-08`, `fregat-haluan-ganda-22`, `fregat-panel-26` |
 | Penghancur | 24 | `penghancur-tank-terjun-05`, `penghancur-tank-baji-65`, `penghancur-tank-terbuka-43`, `penghancur-tank-terbuka-gurun-42` |
-| Roket | 24 | `roket-atom-rel-53`, `roket-komando`, `roket-laut-kapal-selam-65`, `roket-mysore-gerobak-bambu-1792` |
-| Jip | 23 | `jip-40`, `jip-amerika-60`, `jip-timur-65`, `jip-prancis-81` |
-| Korvet | 21 | `korvet-antiselam-81`, `korvet-antiselam-badan-x-14`, `korvet-antiselam-lebar-70`, `korvet-enam-tabung-rudal-69` |
-| Pedang | 20 | `pedang-berluk-moro`, `pedang-cakram-india`, `pedang-dua-tangan-raksasa`, `pedang-dua-tangan-skotlandia` |
-| Perahu | 20 | `perahu-cepat-roket-84`, `perahu-karet-serbu-85`, `perahu-karet-tempur-98`, `perahu-kora-kora-maluku-00` |
+| Jip | 22 | `jip-amerika-60`, `jip-timur-65`, `jip-prancis-81`, `jip-kabin-maju-swedia-63` |
+| Fregat modern | 21 | `fregat-blok-menara-panel-02`, `fregat-cerobong-v-97`, `fregat-cerobong-serong-papan-hitam-04`, `fregat-cerobong-tepi-13` |
+| Jet latih bersenjata | 20 | `jet-latih-aerobatik-biru-82`, `jet-latih-berdampingan-55`, `jet-latih-tandem-48`, `jet-latih-ekor-merah-23` |
+| Fregat dan korvet Perang Dingin | 19 | `fregat-dua-meriam-terbuka-64`, `fregat-antiselam-ombak-60`, `fregat-garis-yacht-74`, `fregat-cerobong-belakang-61` |
 | Karabin | 19 | `karabin-bayonet-lipat-45`, `karabin-bayonet-samping-44`, `karabin-selubung-88`, `karabin-hutan-44` |
-| Gedung | 18 | `gedung-bengkel-kereta-klasik`, `gedung-bletchley-park`, `gedung-deco`, `gedung-gudang-kilang-la42` |
-| Mr | 18 | `mr-019-0`, `mr-020-0`, `mr-021-0`, `mr-022-0` |
-| Perusak | 18 | `perusak-satu-cerobong-armada-39`, `perusak-kubah-haluan-berat-42`, `perusak-cerobong-besar-laut-tengah-38`, `perusak-darurat-cerobong-pisah-44` |
-| Latih | 17 | `latih-aerobatik-soviet-76`, `latih-cukiu-45`, `latih-kedok-benjol-46`, `latih-komposit-13` |
-| Serang | 17 | `serang-serbaguna-65`, `serang-ekor-t-75`, `serang-lapis-baja-43`, `serang-dua-ekor-68` |
-| Patroli | 16 | `patroli-laut-baling-68`, `patroli-laut-baling-jet-55`, `patroli-laut-baling-lawan-57`, `patroli-laut-dua-baling-08` |
-| Pengintai | 16 | `pengintai-cepat-dinah-41`, `pengintai-dua-kipas-12`, `pengintai-empat-baling-kano-69`, `pengintai-hutan-antena-84` |
+| Gedung | 18 | `gedung-bengkel-kereta-klasik`, `gedung-deco`, `gedung-slab`, `gedung-bletchley-park` |
+| Mr | 18 | `mr-037-0`, `mr-036-0`, `mr-029-0`, `mr-031-0` |
+| Pesawat Perang Dunia I | 18 | `pemburu-ikan-perak-17`, `pemburu-dua-awak-17`, `pemburu-hidung-persegi-17`, `pemburu-pendorong-16` |
+| Ranjau & penjinak | 18 | `bom-pinggir-jalan`, `kotak-peledak`, `ranjau-antitank-62`, `ranjau-serang-atas-21` |
+| Kapal pendarat dan pembantu | 17 | `kapal-dermaga-serbu-65`, `kapal-kargo-konvoi-42`, `kapal-logistik-pendarat-68`, `kapal-pendarat-bak-42` |
+| Roket | 17 | `roket-komando`, `roket-laut-kapal-selam-65`, `roket-pandu-70mm-12`, `roket-pesawat-122mm-83` |
+| Jet tempur 1970–1990 | 16 | `jet-delta-dua-awak-88`, `jet-delta-cita-93`, `jet-delta-84`, `jet-kucing-laut-74` |
+| 042 Old 666 | 15 | `foto-udara-pantai`, `pantai-bougainville-udara`, `hidung-pengebom-42-pecah`, `hidung-pengebom-42` |
+| Jet siluman | 15 | `jet-siluman-pipih-20`, `jet-siluman-naga-17`, `jet-siluman-naga-tandem-21`, `jet-siluman-laut-25` |
+| Kamp | 15 | `api-unggun-kamp`, `dapur-lapangan`, `jaring-kamuflase`, `jemuran-seragam` |
+| Kapal patroli dan pembantu modern | 15 | `kapal-jaga-nasional-putih-08`, `kapal-jaga-nusantara-putih-18`, `kapal-jaga-pantai-putih-12`, `kapal-jaga-samudra-putih-67` |
+| Pesawat patroli laut | 15 | `amfibi-penolong-53`, `pemburu-selam-jet-74`, `pemburu-selam-kapal-induk-62`, `perahu-terbang-penolong-07` |
+| Pesawat serang dan torpedo | 14 | `serang-pembuka-kaleng-43`, `serang-kunang-laut-44`, `pemburu-selam-gannet-58`, `torpedo-apung-hindia-36` |
 | Helikopter serang | 13 | `heli-serang-pemburu-tank-84`, `heli-serang-berundak-14`, `heli-serang-gurun-99`, `heli-serang-paruh-12` |
-| Tombak | 13 | `tombak-api`, `tombak-bilah-lengkung-jepang`, `tombak-bulan-sabit-guandao`, `tombak-kapak` |
-| Kapal selam lama | 12 | `kapal-selam-armada-42`, `kapal-selam-minyak-10`, `kapal-selam-jelajah-dua-meriam-18`, `kapal-selam-listrik-44` |
-| Kapal selam Perang Dingin | 12 | `batiskaf-laut-dalam-53`, `kapal-selam-serang-kecil-80`, `kapal-selam-diesel-jelajah-57`, `kapal-selam-diesel-senyap-80` |
+| Meriam & senjata | 13 | `bola-meriam-tumpuk`, `howitzer-berat`, `meriam-antitank`, `meriam-benteng-kuno` |
+| Parit & rintangan | 13 | `bunker-beton-kecil`, `gigi-naga`, `kawah-ledakan`, `kawat-berduri-gulung` |
+| Perahu | 13 | `perahu-cepat-roket-84`, `perahu-karet-serbu-85`, `perahu-karet-tempur-98`, `perahu-kora-kora-maluku-00` |
+| Perusak | 13 | `perusak-penarik-39`, `perusak-pengapit-40`, `perusak-satu-cerobong-armada-39`, `perusak-kubah-haluan-berat-42` |
+| Kapal selam modern | 12 | `kapal-selam-badan-berlian-29`, `kapal-selam-balistik-empat-tutup-16`, `kapal-selam-diesel-ekor-lebar-23`, `kapal-selam-diesel-ekor-x-singa-23` |
 | Kapal tempur dan penjelajah | 12 | `kapal-tempur-belang-42`, `kapal-tempur-besar-40`, `kapal-tempur-cepat-43`, `kapal-tempur-jelajah-20` |
-| Menara | 11 | `menara-bambu`, `menara-jaga-kayu`, `menara-jam-pesisir-klasik`, `menara-kontrol` |
-| Motor | 10 | `motor-sespan-timur-57`, `motor-sespan-jerman-41`, `motor-gandeng`, `motor-kurir-amerika-42` |
-| Pos | 10 | `pos-komando-rantai-63`, `pos-pendengar-selam-43`, `pos-komando-terbang-89`, `pos-dengar-selam-43` |
+| Pengebom jet | 11 | `pengebom-roda-sepeda-55`, `pengebom-berat-sirip-lonjong-45`, `pengebom-perut-hitam-56`, `pengebom-enam-baling-dorong-53` |
+| Jet Perang Dingin 1960–1970 | 10 | `jet-kanard-71`, `jet-singa-muda-76`, `jet-pencegat-jarum-71`, `jet-pencegat-terbesar-65` |
+| Korvet | 10 | `korvet-antiselam-81`, `korvet-enam-tabung-rudal-69`, `korvet-katamaran-bersudut-14`, `korvet-modular-07` |
 | Revolver | 10 | `revolver-dinas-95`, `revolver-prancis-92`, `revolver-geser-01`, `revolver-kaliber-besar-55` |
-| Tanker | 10 | `tanker-dua-jet-11`, `tanker-dua-jet-19`, `tanker-empat-jet-57`, `tanker-jet-ekor-t-87` |
-| 042 Old 666 | 9 | `foto-udara-pantai`, `pantai-bougainville-udara`, `kamera-foto-udara-42`, `landasan-karang-pasifik` |
+| Kapal serbu dan pendarat modern | 9 | `kapal-angkut-katamaran-cepat-12`, `kapal-bantuan-menara-terpadu-15`, `kapal-dermaga-geladak-separuh-98`, `kapal-dermaga-logistik-06` |
+| Menara | 9 | `menara-jam-pesisir-klasik`, `menara-kontrol`, `menara-lampu-stadion-klasik`, `menara-raksasa-utuh-41` |
+| Motor | 9 | `motor-sespan-timur-57`, `motor-sespan-jerman-41`, `motor-kurir-amerika-42`, `motor-kurir-inggris-42` |
 | Peta | 9 | `peta-bougainville-43`, `peta-jawa-australia-42`, `peta-kejar-selam`, `peta-arafura-62` |
+| Radar | 9 | `radar-terbang-balok-06`, `radar-terbang-piringan-84`, `radar-terbang-piringan-15`, `radar-terbang-gemuk-24` |
+| Reruntuhan & alam | 9 | `jembatan-kayu-darurat`, `jembatan-hancur`, `pagar-kayu-rusak`, `pohon-hangus` |
 | 043 Johnston | 8 | `geladak-perusak-42`, `haluan-penjelajah-lepas`, `meriam-5inci-dek-42`, `penjelajah-haluan-putus-44` |
-| Pengacau | 8 | `pengacau-drone-buggy-19`, `pengacau-jet-bisnis-24`, `pengacau-kereta-empat-papan-08`, `pengacau-piring-truk-13` |
-| Robot | 8 | `robot-gendong-rantai-19`, `robot-jihandak-05`, `robot-penjinak-02`, `robot-serigala-25` |
+| Kapal cepat dan patroli Perang Dingin | 8 | `kapal-cepat-fyord-enam-rudal-77`, `kapal-meriam-patroli-cepat-66`, `kapal-patroli-buritan-kotak-77`, `kapal-patroli-empat-tabung-67` |
+| Kendaraan tempur | 8 | `tank-bangkai`, `panser-roda`, `setengah-rantai`, `tank-berat-43` |
+| Korvet dan kapal pesisir modern | 8 | `kapal-misi-pesisir-jendela-keliling-17`, `korvet-antiselam-badan-x-14`, `korvet-menara-panorama-17`, `korvet-menara-persegi-20` |
+| Kuno & Nusantara | 8 | `benteng-batu-kolonial`, `gardu-ronda`, `gerbang-benteng-kayu`, `gerobak-perbekalan` |
+| Pesawat radar terbang | 8 | `radar-darat-perut-kano-96`, `radar-terbang-balok-kecil-97`, `radar-terbang-hidung-gembung-93`, `radar-terbang-jet-pensil-99` |
 | Traktor | 8 | `traktor-artileri-rantai-42`, `traktor-meriam-berat-inggris-37`, `traktor-meriam-inggris-39`, `traktor-meriam-38` |
-| Laser | 7 | `laser-antidrone-22`, `laser-antidrone-truk-24`, `laser-antiroket-kontainer-25`, `laser-kapal-truk-25` |
-| Penukik | 7 | `penukik-sayap-patah-40`, `penukik-kapal-induk-42`, `penukik-bersepatu-41`, `penukik-ekor-besar-43` |
+| Angkut, glider, dan amfibi | 7 | `angkut-raksasa-enam-mesin-42`, `kapal-terbang-landak-40`, `kapal-terbang-emily-42`, `perahu-terbang-penolong-36` |
+| Angkutan | 7 | `ambulans-lapangan`, `truk-bangkai`, `heli-angkut-68`, `jip-40` |
+| Jet | 7 | `jet-hitam`, `jet-intai`, `jet-ekor-t`, `jet-siluman` |
 | Penyembur | 7 | `penyembur-api-35`, `penyembur-api-41`, `penyembur-api-43`, `penyembur-api-jepang-40` |
-| Pesawat | 7 | `pesawat`, `pesawat-kepala-negara-90`, `pesawat-layang-colditz-pajangan`, `pesawat-patroli-maritim` |
-| Rumah | 7 | `rumah-hancur-eropa`, `rumah-kampung-terbakar`, `rumah-ladang`, `rumah-limasan-jawa` |
-| Busur | 6 | `busur-lengkung-balik`, `busur-panah`, `busur-silang`, `busur-silang-berengkol` |
+| Pesawat khusus | 7 | `angkut-pasukan-khusus-11`, `pesawat-kepala-negara-90`, `meriam-terbang-roda-ekor-64`, `meriam-terbang-ekor-kembar-69` |
+| Robot | 7 | `robot-gendong-rantai-19`, `robot-jihandak-05`, `robot-serigala-25`, `robot-tempur-rantai-16` |
+| Kapal cepat modern | 6 | `kapal-cepat-rudal-kubah-98`, `kapal-cepat-teluk-kotak-rudal-06`, `kapal-patroli-pantai-dua-kanon-15`, `kapal-patroli-pantai-lincah-88` |
 | Kapal induk | 6 | `kapal-induk-hanggar-38`, `kapal-induk-armada-43`, `kapal-induk-tertutup-38`, `kapal-induk-asia-41` |
-| Kapal pendarat dan pembantu | 6 | `kapal-kargo-konvoi-42`, `kapal-pendarat-bak-42`, `kapal-pendarat-sedang-42`, `kapal-pendarat-tank-43` |
-| Kokpit | 6 | `kokpit-pemburu-gemuk-43`, `kokpit-pengebom-42`, `kokpit-pengebom-42-hancur`, `kokpit-pengebom-hidung-kaca-45` |
+| Kapal induk Perang Dingin | 6 | `kapal-induk-pulau-besar-82`, `kapal-induk-ringan-dek-geser-53`, `kapal-induk-ringan-pulau-belakang-88`, `kapal-induk-ringan-pulau-panjang-85` |
+| Pesawat pengintai | 6 | `pengintai-sayap-raksasa-64`, `pengintai-dua-kipas-12`, `pengintai-empat-baling-kano-69`, `pengintai-hutan-antena-84` |
 | Pikap | 6 | `pikap`, `pikap-meriam-kembar`, `pikap-senapan-mesin`, `pikap-rudal-gurun-87` |
+| Serang | 6 | `serang-serbaguna-65`, `serang-ekor-t-75`, `serang-lapis-baja-43`, `serang-dua-ekor-68` |
+| Tanker | 6 | `tanker-ohio-42`, `tanker-dua-jet-11`, `tanker-dua-jet-19`, `tanker-empat-jet-57` |
+| 048 Pulau Wake | 5 | `perusak-kamikaze-41-buritan`, `perusak-kamikaze-41-haluan`, `perusak-kamikaze-41`, `perusak-mutsuki-41` |
 | Gatling | 5 | `gatling-roda-62`, `gatling-helikopter-soviet-73`, `gatling-listrik-63`, `gatling-mikro-66` |
-| Gerbang | 5 | `gerbang-benteng-kayu`, `gerbang-dok-raksasa`, `gerbang-dok-raksasa-42`, `gerbang-dok-raksasa-hancur` |
 | Gudang | 5 | `gudang-dermaga-42`, `gudang-ikan-inggris`, `gudang-ikan-islandia`, `gudang-pelabuhan` |
+| Kapal induk modern | 5 | `kapal-induk-drone-loncatan-25`, `kapal-induk-mini-97`, `kapal-induk-pulau-raksasa-13`, `kapal-induk-ski-kiri-08` |
 | Kapal perusak dan pengawal | 5 | `kapal-perusak-torpedo-28`, `kapal-perusak-42`, `kapal-perusak-suku-38`, `kapal-perusak-tua-22` |
-| Lampu | 5 | `lampu-isyarat-42`, `lampu-jalan-kolonial`, `lampu-set-film-55`, `lampu-sorot` |
-| Parit | 5 | `parit-belok`, `parit-belok-dalam-isi`, `parit-belok-isi`, `parit-gua` |
+| Patroli | 5 | `patroli-laut-baling-69`, `patroli-laut-baling-ganda-75`, `patroli-laut-baling-15`, `patroli-laut-jet-83` |
 | Perisai | 5 | `perisai-bundar-yunani`, `perisai-kulit-zulu`, `perisai-lengkung-romawi`, `perisai-salawaku` |
-| Setengah | 5 | `setengah-rantai`, `setengah-rantai-jerman-39`, `setengah-rantai-jerman-41`, `setengah-rantai-peti-roket-samping-40` |
-| Tabung | 5 | `tabung-bom-kelelawar`, `tabung-meriam-20mm`, `tabung-bangalore-12`, `tabung-roket-19` |
-| Alat | 4 | `alat-dengar-pesawat-35`, `alat-napas-44`, `alat-pemotong-jaring`, `alat-sadap` |
-| Amfibi | 4 | `amfibi-jet-pemadam-98`, `amfibi-penolong-53`, `amfibi-sayap-camar-65`, `amfibi-penyelamat-17` |
-| Intai | 4 | `intai-apung-ketapel-40`, `intai-apung-sayap-ganda-41`, `intai-apung-tiga-awak-41`, `intai-dua-pelampung-39` |
-| Meja | 4 | `meja-paranormal`, `meja-pemecah-sandi-42`, `meja-peta-lapangan`, `meja-teh-dermaga-40` |
+| Pesawat | 5 | `pesawat`, `pesawat-layang-colditz-pajangan`, `pesawat-patroli-maritim`, `pesawat-pengebom-40an` |
+| Pos | 5 | `pos-komando-rantai-63`, `pos-dengar-selam-43`, `pos-pendengar-selam-43`, `pos-komando-terbang-89` |
+| Rumah | 5 | `rumah-ladang`, `rumah-limasan-jawa`, `rumah-merpati`, `rumah-pompa-dok` |
+| Torpedo, roket & tabung meriam | 5 | `pelontar-bom-laut-42`, `pelontar-tiga-laras-43`, `pelontar-dua-laras-swedia-55`, `pelontar-tapal-kuda-61` |
+| Bom raksasa & nuklir | 4 | `bom-atom-tiongkok-64`, `bom-raksasa-9-ton-54`, `bom-tong-tongkat-70`, `peluru-meriam-atom-53` |
+| Busur | 4 | `busur-silang`, `busur-silang-berengkol`, `busur-silang-berulang`, `busur-tinggi-jepang` |
+| Gerbang | 4 | `gerbang-dok-raksasa`, `gerbang-dok-raksasa-42`, `gerbang-dok-raksasa-hancur`, `gerbang-kamp-45` |
+| Kokpit | 4 | `kokpit-pemburu-gemuk-43`, `kokpit-pengebom-hidung-kaca-45`, `kokpit-pemburu-kayu-43`, `kokpit-pengamat-75` |
+| Lampu | 4 | `lampu-isyarat-42`, `lampu-jalan-kolonial`, `lampu-set-film-55`, `lampu-sorot` |
+| Latih | 4 | `latih-roda-hidung-60`, `latih-lanjut-41`, `latih-cureng-47`, `latih-sayap-ganda-39` |
 | Merpati | 4 | `merpati`, `merpati-pos`, `merpati-pos-terbang`, `merpati-terbang` |
-| Pengamat | 4 | `pengamat-anjing-burung-50`, `pengamat-tarik-dorong-67`, `pengamat-ringan-43`, `pengamat-sipil-75` |
-| Peti | 4 | `peti-dek-kayu-42`, `peti-granat`, `peti-peluru`, `peti-senjata` |
-| Tembok | 4 | `tembok-atlantik`, `tembok-karung-lurus`, `tembok-penjara-jebol-44`, `tembok-roboh-bata` |
+| Pengintai | 4 | `pengintai-kaki-panjang-41`, `pengintai-mach-tiga-66`, `pengintai-sinyal-72`, `pengintai-tinggi-81` |
+| Pesawat tanker | 4 | `tanker-dua-gelembung-53`, `tanker-baling-jet-57`, `tanker-baling-selang-61`, `tanker-tiga-jet-81` |
+| Tabung | 4 | `tabung-bom-kelelawar`, `tabung-meriam-20mm`, `tabung-bangalore-12`, `tabung-roket-19` |
+| Alat | 3 | `alat-napas-44`, `alat-pemotong-jaring`, `alat-sadap` |
 | Ayam | 3 | `ayam`, `ayam-beku`, `ayam-putih` |
-| Belati | 3 | `belati-jarum-italia`, `belati-jepang`, `belati-tinju-india` |
-| Benteng | 3 | `benteng-batu-kolonial`, `benteng-laut-dua-silinder-42`, `benteng-pagar-kayu` |
 | Buggy | 3 | `buggy-ringan-09`, `buggy-gurun-91`, `buggy-serbu-ringan-amerika-13` |
 | Derek | 3 | `derek-dermaga-42`, `derek-gantri`, `derek-pelabuhan` |
-| Gada | 3 | `gada-bersirip`, `gada-bola-berduri`, `gada-parit-17` |
-| Gerobak | 3 | `gerobak-motor-amerika-57`, `gerobak-panah-api-1451`, `gerobak-perbekalan` |
 | Helikopter angkut pasukan | 3 | `heli-angkut-lima-bilah-18`, `heli-angkut-serbaguna-79`, `heli-pasukan-khusus-95` |
-| Helm | 3 | `helm-baja-45`, `helm-baja-41`, `helm-tertutup-yunani` |
-| Hidung | 3 | `hidung-merpati`, `hidung-pengebom-42`, `hidung-pengebom-42-pecah` |
+| Helm | 3 | `helm-baja-41`, `helm-baja-45`, `helm-tertutup-yunani` |
 | Jung | 3 | `jung-perang-badan-merah-00`, `jung-perang-bilah-61`, `jung-perang-nusantara-13` |
 | Kota | 3 | `kota-benteng-malta`, `kota-lampu`, `kota-taksi` |
+| Meja | 3 | `meja-pemecah-sandi-42`, `meja-paranormal`, `meja-teh-dermaga-40` |
+| Penukik | 3 | `penukik-sayap-patah-40`, `penukik-kapal-induk-42`, `penukik-bersepatu-41` |
 | Penyapu | 3 | `penyapu-ranjau-kayu-kecil-40`, `penyapu-ranjau-menyamar-pulau-42`, `penyapu-ranjau-rantai-pukul-97` |
-| Rak | 3 | `rak-peluncur-drone-23`, `rak-peluru-5inci-41`, `rak-senapan` |
 | Tangan | 3 | `tangan-pegang`, `tangan-tahan`, `tangan-tulis` |
 | Telepon | 3 | `telepon-kapal`, `telepon-lapangan-43`, `telepon-lapangan-44` |
-| Tenda | 3 | `tenda-bundar-kuno`, `tenda-komando`, `tenda-prajurit` |
-| Tokoh dan senapan pahatan | 3 | `infantri-tripo`, `opa-badan`, `senapan-tripo` |
+| Tokoh dan senapan pahatan | 3 | `opa-badan`, `senapan-tripo`, `infantri-tripo` |
 | Tongkang | 3 | `tongkang-dermaga-delapan-kaki-25`, `tongkang-jembatan-pantai-25`, `tongkang-sungai-pendarat-40` |
 | Tribun | 3 | `tribun`, `tribun-stadion-1969`, `tribun-stadion-atap-1969` |
 | Truk khusus | 3 | `jip-ambulans-amerika-85`, `truk-sendi-dua-badan-69`, `truk-gurun-prancis-67` |
@@ -318,71 +352,59 @@ Benda 3D yang hanya ada di cabang: 40 (claude/perang-041-048, claude/cool-newton
 | Balon dan kapal udara | 2 | `balon-pengamat-16`, `kapal-udara-raksasa-15` |
 | Bangkai | 2 | `bangkai-pengebom-41`, `bangkai-penukik-40` |
 | Barak | 2 | `barak-bambu-45`, `barak-hancur-41` |
-| Bayonet | 2 | `bayonet-jarum-segitiga`, `bayonet-pisau-98` |
 | Bioskop | 2 | `bioskop-rialto`, `bioskop-layar-55` |
 | Buldoser | 2 | `buldoser-lapis-baja-00`, `buldoser-tempur-mangkuk-86` |
 | Cemara | 2 | `cemara-lituania`, `cemara-salju` |
-| Dapur | 2 | `dapur-barak-43`, `dapur-lapangan` |
 | Dermaga | 2 | `dermaga-apung-empat-kaki-44`, `dermaga-kayu` |
-| Gagang | 2 | `gagang-telepon-43`, `gagang-telepon-kapal` |
-| Gelombang | 2 | `gelombang-mikro-kereta-panel-23`, `gelombang-mikro-peti-kemas-piring-19` |
+| Gagang | 2 | `gagang-telepon-kapal`, `gagang-telepon-43` |
 | Gerbong | 2 | `gerbong-meriam-lapis-baja-42`, `gerbong-pasukan-lapis-baja-42` |
 | Glider | 2 | `glider-kayu-43`, `glider-serbu-43` |
-| Golok | 2 | `golok`, `golok-besar-dadao` |
 | Helikopter pengintai dan latih | 2 | `heli-pengintai-telur-66`, `heli-serbaguna-mungil-65` |
 | Jam | 2 | `jam-dinding-selam-43`, `jam-tangan-45` |
-| Jaring | 2 | `jaring-kamuflase`, `jaring-panjat-kapal-42` |
-| Jembatan | 2 | `jembatan-hancur`, `jembatan-kayu-darurat` |
 | Kamera | 2 | `kamera-film-55`, `kamera-peta-udara-40` |
-| Kapak | 2 | `kapak-perang-berjanggut`, `kapak-perang-berkuda` |
+| Kapal bantalan udara dan perahu serbu | 2 | `kapal-serbu-pasukan-khusus-95`, `perahu-penyusup-siluman-rendah-13` |
 | Kapal cepat dan patroli | 2 | `kapal-torpedo-cepat-41`, `kapal-torpedo-kayu-43` |
-| Kapal induk modern | 2 | `kapal-induk-drone-loncatan-25`, `kapal-perusak-geladak-heli-09` |
-| Kawah | 2 | `kawah-salju-45`, `kawah-ledakan` |
-| Kawat | 2 | `kawat-berduri-gulung`, `kawat-berduri-tiang` |
+| Kapal perusak modern | 2 | `kapal-perusak-cerobong-condong-kembar-03`, `kapal-perusak-panel-depan-belakang-10` |
 | Kelelawar | 2 | `kelelawar`, `kelelawar-tidur` |
-| Kotak | 2 | `kotak-peledak`, `kotak-peluru-terbakar-43` |
-| Kursi | 2 | `kursi-lipat-lapangan`, `kursi-van` |
-| Lembing | 2 | `lembing-lempar-afrika`, `lembing-romawi` |
 | Lokomotif | 2 | `lokomotif-lapis-baja-42`, `lokomotif-uap` |
 | Lorong | 2 | `lorong-pengebom-43`, `lorong-penjara-44` |
 | Lubang | 2 | `lubang-keluar-selam-44`, `lubang-tembus-88` |
 | Map | 2 | `map-rahasia`, `map-terbuka` |
-| Pagar | 2 | `pagar-kayu-rusak`, `pagar-perbatasan` |
 | Panel | 2 | `panel-baterai-selam-43`, `panel-tekanan-mesin` |
-| Panjandrum | 2 | `panjandrum`, `panjandrum-3` |
+| Panjandrum | 2 | `panjandrum-3`, `panjandrum` |
 | Papan | 2 | `papan-film-55`, `papan-permainan` |
+| Parit | 2 | `parit-belok-dalam-isi`, `parit-belok-isi` |
 | Peledak | 2 | `peledak-zeni-41`, `peledak-kendali-kabel-42` |
 | Pendarat | 2 | `pendarat-meriam-sirip-44`, `pendarat-rantai-sirip-44` |
+| Pengacau | 2 | `pengacau-terbang-83`, `pengacau-terbang-23` |
+| Pengamat | 2 | `pengamat-ringan-43`, `pengamat-sipil-75` |
 | Penjara | 2 | `penjara-amiens-44`, `penjara-amiens-44-jebol` |
-| Pisau | 2 | `pisau-bengkok-nepal`, `pisau-komando-41` |
-| Pohon | 2 | `pohon-gundul-salju`, `pohon-hangus` |
+| Peti | 2 | `peti-dek-kayu-42`, `peti-peluru` |
+| Rak | 2 | `rak-peluncur-drone-23`, `rak-peluru-5inci-41` |
 | Sekoci | 2 | `sekoci-kapal-perusak-42`, `sekoci-pendarat-asia-37` |
 | Sepeda | 2 | `sepeda-infanteri-jepang-41`, `sepeda-lipat-payung-42` |
+| Serang ringan baling-baling | 2 | `serang-latih-troya-61`, `serang-turbin-turki-17` |
+| Setengah | 2 | `setengah-rantai-jerman-39`, `setengah-rantai-jerman-41` |
 | Tangga | 2 | `tangga-naik-kapal-42`, `tangga-pesawat` |
+| Tembok | 2 | `tembok-atlantik`, `tembok-penjara-jebol-44` |
 | Terowongan | 2 | `terowongan`, `terowongan-industri-lengkung` |
 | 043 USS Johnston | 1 | `rakit-penolong-44` |
-| Ambulans | 1 | `ambulans-lapangan` |
+| Amfibi | 1 | `amfibi-penyelamat-17` |
 | Amunisi | 1 | `amunisi-cerdas-drone-15` |
 | Anjing | 1 | `anjing-jaga` |
 | Anjungan | 1 | `anjungan-selam-armada-44` |
-| Api | 1 | `api-unggun-kamp` |
 | Atol | 1 | `atol-wake-udara` |
-| Badik | 1 | `badik` |
+| Benteng | 1 | `benteng-laut-dua-silinder-42` |
 | Birch | 1 | `birch-lituania` |
 | Blok | 1 | `blok-peledak-plastik-60` |
-| Bola | 1 | `bola-meriam-tumpuk` |
 | Bolder | 1 | `bolder-tarik-kapal` |
 | Bombard | 1 | `bombard-raksasa-abad-15` |
-| Botol | 1 | `botol-bakar-39` |
 | Buku | 1 | `buku-sandi-42` |
-| Bumerang | 1 | `bumerang-berburu` |
 | Bundel | 1 | `bundel-buku-sandi-42` |
-| Bunker | 1 | `bunker-beton-kecil` |
-| Cabang | 1 | `cabang` |
 | Capit | 1 | `capit` |
-| Celurit | 1 | `celurit` |
 | Dahan | 1 | `dahan-potong-42` |
 | Dalam | 1 | `dalam-menara-kv-41` |
+| Dapur | 1 | `dapur-barak-43` |
 | Deretan | 1 | `deretan-magasin-senapan` |
 | Detektor | 1 | `detektor-ranjau` |
 | Dok | 1 | `dok-kering-raksasa` |
@@ -390,54 +412,48 @@ Benda 3D yang hanya ada di cabang: 40 (claude/perang-041-048, claude/cool-newton
 | Ekranoplan | 1 | `ekranoplan` |
 | Emu | 1 | `emu` |
 | Gandeng | 1 | `gandeng-88` |
-| Gardu | 1 | `gardu-ronda` |
 | Geladak | 1 | `geladak-induk-75` |
 | Gergaji | 1 | `gergaji` |
+| Gerobak | 1 | `gerobak-motor-amerika-57` |
 | Ghali | 1 | `ghali-nusantara-20` |
-| Gigi | 1 | `gigi-naga` |
 | Gores | 1 | `gores-pantul-50` |
+| Granat | 1 | `granat-tongkat-tiongkok-67` |
 | Gundukan | 1 | `gundukan-makam-41` |
 | Hangar | 1 | `hangar` |
 | Helikopter laut | 1 | `heli-laut-bilah-dayung-88` |
+| Hidung | 1 | `hidung-merpati` |
 | Hulu | 1 | `hulu-ledak-banyak-86` |
 | Ikan | 1 | `ikan-kod` |
 | Ikat | 1 | `ikat-peledak-41` |
 | Jala | 1 | `jala-panjat-62` |
 | Jalan | 1 | `jalan-hutan-lituania` |
+| Jaring | 1 | `jaring-panjat-kapal-42` |
 | Jebakan | 1 | `jebakan-bambu-runcing-65` |
-| Jemuran | 1 | `jemuran-seragam` |
 | Kabin | 1 | `kabin-kapal-pesiar-40` |
 | Kaleng | 1 | `kaleng-cat-42` |
 | Kano | 1 | `kano-perang-ukir-pasifik-69` |
 | Kantong | 1 | `kantong-mesiu-5inci-41` |
-| Kapal cepat dan patroli Perang Dingin | 1 | `kapal-terbang-rendah-angkut-79` |
-| Kapal serbu dan pendarat modern | 1 | `kapal-angkut-katamaran-cepat-12` |
 | Kasemat | 1 | `kasemat-meriam-pantai-42` |
 | Kaset | 1 | `kaset` |
-| Katana | 1 | `katana` |
+| Kawah | 1 | `kawah-salju-45` |
 | Kayak | 1 | `kayak-lipat-komando-54` |
-| Kelewang | 1 | `kelewang-marsose-11` |
 | Kendaraan antiranjau | 1 | `truk-lapis-baja-rusia-14` |
-| Kerambit | 1 | `kerambit` |
 | Keranjang | 1 | `keranjang-merpati` |
 | Kerbau | 1 | `kerbau-lumpur` |
 | Kereta | 1 | `kereta-tali-pembuka-jalan-88` |
 | Kincir | 1 | `kincir-angin` |
-| Klip | 1 | `klip-peluru-40` |
 | Kompas | 1 | `kompas` |
-| Kujang | 1 | `kujang` |
+| Kotak | 1 | `kotak-peluru-terbakar-43` |
+| Kursi | 1 | `kursi-van` |
 | Ladang | 1 | `ladang-salju-tepi-hutan` |
-| Landak | 1 | `landak-baja` |
 | Makam | 1 | `makam-tanpa-nama-41` |
-| Mandau | 1 | `mandau` |
 | Monoplane | 1 | `monoplane-kawat-15` |
 | Mortir dan meriam ringan | 1 | `meriam-mortir-soviet-86` |
 | Muatan | 1 | `muatan-beton-42` |
 | Mulut | 1 | `mulut-tangki-minyak` |
 | Nosel | 1 | `nosel-selang-api` |
-| Panji | 1 | `panji-polos` |
+| Pagar | 1 | `pagar-perbatasan` |
 | Pantai | 1 | `pantai-wake` |
-| Parang | 1 | `parang` |
 | Patung | 1 | `patung-sandi` |
 | Pedati | 1 | `pedati-kerbau-45` |
 | Pelampung | 1 | `pelampung-tali-44` |
@@ -446,24 +462,17 @@ Benda 3D yang hanya ada di cabang: 40 (claude/perang-041-048, claude/cool-newton
 | Pemimpin | 1 | `pemimpin-perusak-biru-langit-39` |
 | Pemutar | 1 | `pemutar-pita` |
 | Penarik | 1 | `penarik-berat-soviet-60` |
-| Penebar | 1 | `penebar-ranjau-roket-84` |
 | Penembus | 1 | `penembus-ranjau-10` |
 | Pengendus | 1 | `pengendus-nuklir-65` |
 | Pengeras | 1 | `pengeras-suara` |
-| Perintis | 1 | `perintis-rangka-kayu-09` |
 | Periskop | 1 | `periskop` |
 | Pinisi | 1 | `pinisi-bersenjata-46` |
 | Pita | 1 | `pita-peluru-127-45` |
+| Pohon | 1 | `pohon-gundul-salju` |
 | Pondok | 1 | `pondok-pantai` |
 | Pos kendali | 1 | `pos-kendali-drone-08` |
 | Prototipe | 1 | `prototipe-es` |
 | Proyektor | 1 | `proyektor-film-55` |
-| Puing | 1 | `puing-tumpuk` |
-| Radio | 1 | `radio-lapangan` |
-| Ranjang | 1 | `ranjang-lapangan` |
-| Rencong | 1 | `rencong` |
-| Rintangan | 1 | `rintangan-bambu-runcing` |
-| Rudal serang darat & antikapal | 1 | `rudal-jelajah-mini-israel-99` |
 | Rumpun | 1 | `rumpun-katup-dek` |
 | Sabuk | 1 | `sabuk-peluru-127` |
 | Sedan | 1 | `sedan-30` |
@@ -471,8 +480,6 @@ Benda 3D yang hanya ada di cabang: 40 (claude/perang-041-048, claude/cool-newton
 | Selongsong | 1 | `selongsong-senapan-berat-45` |
 | Semak | 1 | `semak-lituania` |
 | Senter | 1 | `senter-42` |
-| Serbaguna | 1 | `serbaguna-gelatik-64` |
-| Sewar | 1 | `sewar` |
 | Silo | 1 | `silo-roket` |
 | Sloop | 1 | `sloop-pemburu-tiga-kubah-39` |
 | Suar | 1 | `suar-parasut-62` |
@@ -480,27 +487,19 @@ Benda 3D yang hanya ada di cabang: 40 (claude/perang-041-048, claude/cool-newton
 | Surat | 1 | `surat-minta-tolong-75` |
 | Tameng | 1 | `tameng-huru-hara` |
 | Tanaman | 1 | `tanaman-jagung-dewasa` |
-| Tandu | 1 | `tandu-lapangan` |
 | Tangki | 1 | `tangki-bbm` |
 | Tas | 1 | `tas-peledak-44` |
 | Tempat | 1 | `tempat-cukur-45` |
 | Tempur | 1 | `tempur-dua-cerobong-44` |
 | Tender | 1 | `tender-uap` |
 | Tepi | 1 | `tepi-sungai-loire` |
-| Terminal | 1 | `terminal-satelit-lapangan-05` |
 | Tiang | 1 | `tiang-bendera` |
 | Titian | 1 | `titian-pipa-dek` |
-| Tnt | 1 | `tnt-tali-peledak` |
 | Truk angkut modern | 1 | `truk-soviet-roda-enam-66` |
 | Tugu | 1 | `tugu-pal-putih` |
-| Tumbuk | 1 | `tumbuk-lada` |
-| Tumpukan | 1 | `tumpukan-ransum` |
-| Tunggul | 1 | `tunggul-pecah` |
 | Ukiran | 1 | `ukiran-elang` |
 | Van | 1 | `van` |
-| Wadah | 1 | `wadah-bom-landasan-85` |
 | Wahana | 1 | `wahana-modul-bulan` |
-| Wedhung | 1 | `wedhung` |
 | Zeni & jihandak | 1 | `robot-angkut-roda-delapan-18` |
 
 ## Komponen interior (isi-*)
@@ -931,220 +930,220 @@ Benda 3D yang hanya ada di cabang: 40 (claude/perang-041-048, claude/cool-newton
 
 | Kelompok | Nama | Kunci | Keterangan | Letak | Ada di |
 |---|---|---|---|---|---|
-| Gerak bersenjata | ⚔angkat-bidik-tembak | `⚔angkat-bidik-tembak` | Dari siaga: angkat, bidik, tembak, turun lagi. | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | ⚔awas-sekeliling | `⚔awas-sekeliling` | Menoleh waspada sambil siaga. | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | ⚔baris-sandang | `⚔baris-sandang` | Baris-berbaris bersenjata. | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | ⚔berdiri-bidik | `⚔berdiri-bidik` | Berdiri membidik. · dipakai 6 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | ⚔berdiri-sandang | `⚔berdiri-sandang` | Berdiri, senapan menyilang di dada. | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | ⚔berdiri-siaga | `⚔berdiri-siaga` | Berdiri jaga, laras ke bawah. · dipakai 3 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | ⚔berdiri-tembak | `⚔berdiri-tembak` | Berdiri menembak satu-satu. · dipakai 3 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | ⚔geser-bidik | `⚔geser-bidik` | Melangkah ke samping sambil membidik. | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | ⚔jalan-sandang | `⚔jalan-sandang` | Jalan tegap, senapan di dada. · dipakai 1 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | ⚔jongkok-bidik | `⚔jongkok-bidik` | Turun jongkok lalu membidik. | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | ⚔jongkok-tembak | `⚔jongkok-tembak` | Turun jongkok lalu menembak. | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | ⚔kuda-kuda-bidik | `⚔kuda-kuda-bidik` | Kuda-kuda tempur, membidik. · dipakai 2 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | ⚔kuda-kuda-tembak | `⚔kuda-kuda-tembak` | Kuda-kuda tempur, menembak. · dipakai 1 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | ⚔lari-berhenti-bidik | `⚔lari-berhenti-bidik` | Lari, berhenti, langsung membidik. | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | ⚔lari-sandang | `⚔lari-sandang` | Lari kecil, senapan di dada. | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | ⚔lari-siaga | `⚔lari-siaga` | Lari kecil, laras ke bawah. · dipakai 5 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | ⚔lompat-rintangan-sandang | `⚔lompat-rintangan-sandang` | Melompati rintangan sambil membawa senapan. | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | ⚔maju-tembak | `⚔maju-tembak` | Maju sambil menembak. · dipakai 1 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | ⚔mengendap-bidik | `⚔mengendap-bidik` | Mengendap sambil membidik. · dipakai 1 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | ⚔mengendap-siaga | `⚔mengendap-siaga` | Mengendap merunduk, senapan siap. | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | ⚔merunduk-bidik | `⚔merunduk-bidik` | Merunduk lalu membidik. · dipakai 5 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | ⚔merunduk-siaga | `⚔merunduk-siaga` | Merunduk berlindung, senapan siap. · dipakai 6 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | ⚔mulai-lari-sandang | `⚔mulai-lari-sandang` | Dari diam langsung lari, senapan diangkat ke dada. | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | ⚔mundur-tembak | `⚔mundur-tembak` | Mundur sambil menembak (tembakan perlindungan). | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | ⚔patroli | `⚔patroli` | Jalan patroli, laras ke bawah. | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | ⚔patroli-bidik | `⚔patroli-bidik` | Maju pelan sambil membidik. | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | ⚔pincang-siaga | `⚔pincang-siaga` | Prajurit terluka tetap membawa senapan. · dipakai 2 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | ⚔serbu-tembak-pinggul | `⚔serbu-tembak-pinggul` | Maju cepat menembak dari pinggul. | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | ⚔sprint-sandang | `⚔sprint-sandang` | Lari kencang membawa senapan. · dipakai 1 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | ⚔takut-siaga | `⚔takut-siaga` | Maju ragu-ragu, senapan dipeluk. | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | ⚔tembak-cepat | `⚔tembak-cepat` | Tembakan beruntun cepat. | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | ⚔tembak-pinggul | `⚔tembak-pinggul` | Menembak dari pinggul. · dipakai 2 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | ⚔tiarap-bidik | `⚔tiarap-bidik` | Menjatuhkan diri tiarap lalu membidik. | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | ⚔tiarap-tembak | `⚔tiarap-tembak` | Tiarap lalu menembak. | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | ⚔tripo-balik-siaga | `⚔tripo-balik-siaga` | turn · berdiri-siaga | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | ⚔tripo-celingukan-siaga | `⚔tripo-celingukan-siaga` | look_around · berdiri-siaga | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | ⚔tripo-diam-siaga | `⚔tripo-diam-siaga` | idle · berdiri-siaga · dipakai 1 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | ⚔tripo-jalan-sandang | `⚔tripo-jalan-sandang` | walk · jalan-sandang · dipakai 3 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | ⚔tripo-kaget-merunduk | `⚔tripo-kaget-merunduk` | afraid · {'nama': 'kaget, merunduk', 'catatan': 'kaget (siaga, senapan ditarik ke dada, si · dipakai 3 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | ⚔tripo-kaget-mundur | `⚔tripo-kaget-mundur` | frightened · {'nama': 'kaget, mundur selangkah', 'catatan': 'kaget (siaga, senapan ditarik · dipakai 2 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | ⚔tripo-lari-sandang | `⚔tripo-lari-sandang` | run · sprint-sandang · dipakai 1 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | ⚔tripo-menunggu-sandang | `⚔tripo-menunggu-sandang` | wait · berdiri-sandang · dipakai 1 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | ⚔tripo-patroli | `⚔tripo-patroli` | walk · patroli · dipakai 7 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | ⚔tripo-takut-sandang | `⚔tripo-takut-sandang` | scared_01 · {'nama': 'ketakutan, senapan didekap', 'catatan': 'sandang', 'sikap': 'sandang | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:afraid | `tripo:afraid` | takut · dipakai 10 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:agree | `tripo:agree` | mengangguk setuju | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:angry_01 | `tripo:angry_01` | marah 1 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:angry_02 | `tripo:angry_02` | marah 2 (sambil jalan) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:angry_03 | `tripo:angry_03` | marah 3 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:basketball_shot | `tripo:basketball_shot` | tembakan basket | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:bow | `tripo:bow` | membungkuk hormat | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:box_01 | `tripo:box_01` | tinju 1 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:box_02 | `tripo:box_02` | tinju 2 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:box_03 | `tripo:box_03` | tinju 3 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:cast_a_spell | `tripo:cast_a_spell` | merapal mantra | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:cheer | `tripo:cheer` | bersorak · dipakai 5 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:chop | `tripo:chop` | membacok / menebang · dipakai 2 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:clap | `tripo:clap` | tepuk tangan · dipakai 4 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:climb | `tripo:climb` | memanjat naik · dipakai 5 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:complain_01 | `tripo:complain_01` | mengeluh 1 · dipakai 1 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:complain_02 | `tripo:complain_02` | mengeluh 2 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:cross_body_crunch | `tripo:cross_body_crunch` | sit-up silang | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:crossover_dribble | `tripo:crossover_dribble` | giring silang basket | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:cry | `tripo:cry` | menangis | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:dance_01 | `tripo:dance_01` | joget 1 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:dance_02 | `tripo:dance_02` | joget 2 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:dance_03 | `tripo:dance_03` | joget 3 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:dance_04 | `tripo:dance_04` | joget 4 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:dance_05 | `tripo:dance_05` | joget 5 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:dance_06 | `tripo:dance_06` | joget 6 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:defeat_02 | `tripo:defeat_02` | kalah 1 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:defeat_03 | `tripo:defeat_03` | kalah 2 (ambruk) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:depressed | `tripo:depressed` | jalan lesu · dipakai 10 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:dig | `tripo:dig` | menggali | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:dive | `tripo:dive` | terjun berguling · dipakai 2 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:dribble | `tripo:dribble` | menggiring bola basket | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:fall | `tripo:fall` | jatuh roboh · dipakai 3 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:fire | `tripo:fire` | tembak (diam) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:flee_01 | `tripo:flee_01` | kabur 1 · dipakai 2 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:flee_02 | `tripo:flee_02` | kabur 2 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:flip | `tripo:flip` | salto | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:fold_arms | `tripo:fold_arms` | lipat tangan · dipakai 4 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:football_catch | `tripo:football_catch` | kiper menangkap bola · dipakai 1 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:football_pass | `tripo:football_pass` | umpan bola | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:football_save | `tripo:football_save` | kiper menyelamatkan bola | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:freaky | `tripo:freaky` | gemetar aneh | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:frightened | `tripo:frightened` | kaget ketakutan · dipakai 9 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:front_kick_01 | `tripo:front_kick_01` | tendang depan 1 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:front_kick_02 | `tripo:front_kick_02` | tendang depan 2 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:frustrated_01 | `tripo:frustrated_01` | frustrasi 1 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:frustrated_02 | `tripo:frustrated_02` | frustrasi 2 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:golf | `tripo:golf` | golf | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:greet_01 | `tripo:greet_01` | menyapa 1 (sambil jalan) · dipakai 11 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:greet_02 | `tripo:greet_02` | menyapa 2 · dipakai 3 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:greet_03 | `tripo:greet_03` | menyapa 3 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:greet_04 | `tripo:greet_04` | menyapa 4 (sambil jalan) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:heart_pose | `tripo:heart_pose` | pose hati | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:hit_to_body_01 | `tripo:hit_to_body_01` | kena pukul badan 1 · dipakai 1 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:hit_to_body_02 | `tripo:hit_to_body_02` | kena pukul badan 2 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:hit_to_head | `tripo:hit_to_head` | kena pukul kepala | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:hit_to_side | `tripo:hit_to_side` | kena pukul samping | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:hit_to_stomach | `tripo:hit_to_stomach` | kena pukul perut | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:hug | `tripo:hug` | berpelukan | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:hurt | `tripo:hurt` | kesakitan (duduk di tanah) · dipakai 3 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:idle | `tripo:idle` | berdiri diam · dipakai 30 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:jump | `tripo:jump` | lompat · dipakai 1 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:jump_down | `tripo:jump_down` | lompat turun · dipakai 1 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:jump_rope_01 | `tripo:jump_rope_01` | lompat tali 1 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:jump_rope_02 | `tripo:jump_rope_02` | lompat tali 2 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:laugh_01 | `tripo:laugh_01` | tertawa 1 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:laugh_02 | `tripo:laugh_02` | tertawa 2 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:lift_heavy | `tripo:lift_heavy` | angkat beban berat · dipakai 11 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:look_around | `tripo:look_around` | celingak-celinguk · dipakai 16 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:make_a_call_01 | `tripo:make_a_call_01` | menelepon 1 (duduk) · dipakai 2 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:make_a_call_02 | `tripo:make_a_call_02` | menelepon 2 · dipakai 2 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:pitch_baseball | `tripo:pitch_baseball` | lempar bisbol | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:play_mobile_game | `tripo:play_mobile_game` | main HP (duduk) · dipakai 2 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:play_video_game | `tripo:play_video_game` | main gim (duduk) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:press-up | `tripo:press-up` | push-up · dipakai 1 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:run | `tripo:run` | lari · dipakai 11 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:run_upstairs | `tripo:run_upstairs` | lari naik tangga | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:scared_01 | `tripo:scared_01` | ngeri 1 · dipakai 6 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:scared_02 | `tripo:scared_02` | ngeri 2 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:scratch | `tripo:scratch` | peregangan | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:shoot | `tripo:shoot` | maju lalu menembak jongkok · dipakai 8 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:shovel | `tripo:shovel` | menyekop | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:sing_01 | `tripo:sing_01` | menyanyi 1 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:sing_02 | `tripo:sing_02` | menyanyi 2 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:sing_03 | `tripo:sing_03` | menyanyi 3 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:sing_04 | `tripo:sing_04` | menyanyi 4 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:sit | `tripo:sit` | duduk · dipakai 51 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:slash | `tripo:slash` | menebas | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:sob | `tripo:sob` | tersedu | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:standing_relax | `tripo:standing_relax` | berdiri santai · dipakai 4 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:surf | `tripo:surf` | berselancar | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:swagger | `tripo:swagger` | jalan petantang-petenteng | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:swim | `tripo:swim` | berenang · dipakai 3 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:turn | `tripo:turn` | berbalik | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:victory_celebration | `tripo:victory_celebration` | rayakan menang · dipakai 3 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:volleyball | `tripo:volleyball` | voli | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:wait | `tripo:wait` | menunggu · dipakai 2 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:walk | `tripo:walk` | jalan · dipakai 11 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:warm_up | `tripo:warm_up` | pemanasan | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:wave_goodbye_01 | `tripo:wave_goodbye_01` | dadah 1 (duduk) · dipakai 1 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | tripo:wave_goodbye_02 | `tripo:wave_goodbye_02` | dadah 2 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| racikan episode | arah (tripo:sit + duduk engkol) | `048:arah` | ["tripo:sit", 2, 6.8, "tegang", 10, {duduk: …}] · salin dari motion/episodes/048-pulau-wake/tentara.json | `motion/episodes/048-pulau-wake/tentara.json` | main +14 cabang |
-| racikan episode | bidik (tripo:sit + duduk engkol) | `048:bidik` | ["tripo:sit", 2, 6.8, "tegang", 10, {duduk: …}] · salin dari motion/episodes/048-pulau-wake/tentara.json | `motion/episodes/048-pulau-wake/tentara.json` | main +14 cabang |
-| racikan episode | bidikan (tripo:sit + duduk) | `042:bidikan` | ["tripo:sit", 2, 6.8, "tegang", 10, {duduk: …}] · salin dari motion/episodes/042-old-666/tentara.json | `motion/episodes/042-old-666/tentara.json` | main +20 cabang |
-| racikan episode | dadah (tripo:idle + pegang) | `052:dadah` | ["tripo:idle", 0, 5, "neutral", 10, {pegang: …}] · salin dari motion/episodes/052-robert-johnson/tentara.json | `motion/episodes/052-robert-johnson/tentara.json` | main +17 cabang |
-| racikan episode | dadah2 (tripo:idle + pegang) | `052:dadah2` | ["tripo:idle", 0, 5, "neutral", 10, {pegang: …}] · salin dari motion/episodes/052-robert-johnson/tentara.json | `motion/episodes/052-robert-johnson/tentara.json` | main +17 cabang |
-| racikan episode | dayung (tripo:sit + duduk) | `049:dayung` | ["tripo:sit", 2, 6.8, "tegang", 10, {duduk: …}] · salin dari motion/episodes/049-u559/tentara.json | `motion/episodes/049-u559/tentara.json` | main +12 cabang |
-| racikan episode | dengar (tripo:sit + duduk putar) | `046:dengar` | ["tripo:sit", 2, 6.8, "tegang", 10, {duduk: …}] · salin dari motion/episodes/046-venturer-u864/tentara.json | `motion/episodes/046-venturer-u864/tentara.json` | main +16 cabang |
-| racikan episode | dKepala (tripo:sit + duduk) | `043:dKepala` | ["tripo:sit", 1.9, 6.9, "sad", 8, {duduk: …}] · salin dari motion/episodes/043-uss-johnston/tentara.json | `motion/episodes/043-uss-johnston/tentara.json` | main +15 cabang |
-| racikan episode | dorong (tripo:sit + duduk) | `052:dorong` | ["tripo:sit", 0, 1.9, "tegang", 10, {duduk: …}] · salin dari motion/episodes/052-robert-johnson/tentara.json | `motion/episodes/052-robert-johnson/tentara.json` | main +17 cabang |
-| racikan episode | dorong2 (tripo:sit + duduk) | `052:dorong2` | ["tripo:sit", 0, 1.9, "tegang", 10, {duduk: …}] · salin dari motion/episodes/052-robert-johnson/tentara.json | `motion/episodes/052-robert-johnson/tentara.json` | main +17 cabang |
-| racikan episode | dPeluk (tripo:sit + duduk) | `043:dPeluk` | ["tripo:sit", 1.9, 6.9, "sad", 8, {duduk: …}] · salin dari motion/episodes/043-uss-johnston/tentara.json | `motion/episodes/043-uss-johnston/tentara.json` | main +15 cabang |
-| racikan episode | dTali (tripo:sit + duduk) | `043:dTali` | ["tripo:sit", 1.9, 6.9, "worried", 8, {duduk: …}] · salin dari motion/episodes/043-uss-johnston/tentara.json | `motion/episodes/043-uss-johnston/tentara.json` | main +15 cabang |
-| racikan episode | dTunjuk (tripo:sit + duduk) | `043:dTunjuk` | ["tripo:sit", 1.9, 6.9, "worried", 8, {duduk: …}] · salin dari motion/episodes/043-uss-johnston/tentara.json | `motion/episodes/043-uss-johnston/tentara.json` | main +15 cabang |
-| racikan episode | duduk (tripo:sit + duduk) | `043:duduk` | ["tripo:sit", 1.9, 6.9, "sad", 8, {duduk: …}] · salin dari motion/episodes/043-uss-johnston/tentara.json | `motion/episodes/043-uss-johnston/tentara.json` | main +15 cabang |
-| racikan episode | duduk (tripo:sit + duduk) | `051:duduk` | ["tripo:sit", 2, 6.8, "sad", 8, {duduk: …}] · salin dari motion/episodes/051-penjara-amiens/tentara.json | `motion/episodes/051-penjara-amiens/tentara.json` | main +11 cabang |
-| racikan episode | duduk (tripo:sit + duduk) | `053:duduk` | ["tripo:sit", 2, 6.8, "worried", 10, {duduk: …}] · salin dari motion/episodes/053-buang-ly/tentara.json | `motion/episodes/053-buang-ly/tentara.json` | main +9 cabang |
-| racikan episode | duduk (tripo:sit + duduk) | `054:duduk` | ["tripo:sit", 0, 1.9, "worried", 10, {duduk: …}] · salin dari motion/episodes/054-lightoller-dunkirk/tentara.… | `motion/episodes/054-lightoller-dunkirk/tentara.json` | cabang claude/eps-054-lightoller-dunkirk |
-| racikan episode | dudukl (tripo:sit + duduk) | `054:dudukl` | ["tripo:sit", 0, 1.9, "sad", 10, {duduk: …}] · salin dari motion/episodes/054-lightoller-dunkirk/tentara.json | `motion/episodes/054-lightoller-dunkirk/tentara.json` | cabang claude/eps-054-lightoller-dunkirk |
-| racikan episode | dudukt (tripo:sit + duduk) | `053:dudukt` | ["tripo:sit", 2, 6.8, "takut", 10, {duduk: …}] · salin dari motion/episodes/053-buang-ly/tentara.json | `motion/episodes/053-buang-ly/tentara.json` | main +9 cabang |
-| racikan episode | gagang (tripo:idle + pegang putar) | `043:gagang` | ["tripo:idle", 0, 5, "tegang", 10, {pegang: …}] · salin dari motion/episodes/043-uss-johnston/tentara.json | `motion/episodes/043-uss-johnston/tentara.json` | main +15 cabang |
-| racikan episode | gosok (tripo:idle + pegang setir) | `055:gosok` | ["tripo:idle", 0, 5, "neutral", 8, {pegang: …}] · salin dari motion/episodes/055-snuffy-smith/tentara.json | `motion/episodes/055-snuffy-smith/tentara.json` | cabang claude/eps-055-alur-baru, claude/eps-055-snuffy-smith |
-| racikan episode | gulung (tripo:idle + pegang putar) | `054:gulung` | ["tripo:idle", 0, 5, "neutral", 8, {pegang: …}] · salin dari motion/episodes/054-lightoller-dunkirk/tentara.j… | `motion/episodes/054-lightoller-dunkirk/tentara.json` | cabang claude/eps-054-lightoller-dunkirk |
-| racikan episode | intip (tripo:idle + pegang) | `048:intip` | ["tripo:idle", 0, 5, "tegang", 8, {pegang: …}] · salin dari motion/episodes/048-pulau-wake/tentara.json | `motion/episodes/048-pulau-wake/tentara.json` | main +14 cabang |
-| racikan episode | jaga (tripo:idle + pegang) | `052:jaga` | ["tripo:idle", 0, 5, "stern", 10, {pegang: …}] · salin dari motion/episodes/052-robert-johnson/tentara.json | `motion/episodes/052-robert-johnson/tentara.json` | main +17 cabang |
-| racikan episode | jaga2 (tripo:look_around + pegang) | `052:jaga2` | ["tripo:look_around", 0, 7, "stern", 10, {pegang: …}] · salin dari motion/episodes/052-robert-johnson/tentara… | `motion/episodes/052-robert-johnson/tentara.json` | main +17 cabang |
-| racikan episode | juru (tripo:sit + duduk) | `049:juru` | ["tripo:sit", 2, 6.8, "stern", 10, {duduk: …}] · salin dari motion/episodes/049-u559/tentara.json | `motion/episodes/049-u559/tentara.json` | main +12 cabang |
-| racikan episode | ka (tripo:sit + duduk) | `053:ka` | ["tripo:sit", 2, 6.8, "takut", 10, {duduk: …}] · salin dari motion/episodes/053-buang-ly/tentara.json | `motion/episodes/053-buang-ly/tentara.json` | main +9 cabang |
-| racikan episode | katup (tripo:idle + pegang setir) | `046:katup` | ["tripo:idle", 0, 5, "stern", 10, {pegang: …}] · salin dari motion/episodes/046-venturer-u864/tentara.json | `motion/episodes/046-venturer-u864/tentara.json` | main +16 cabang |
-| racikan episode | kb (tripo:sit + duduk) | `053:kb` | ["tripo:sit", 2, 6.8, "happy", 10, {duduk: …}] · salin dari motion/episodes/053-buang-ly/tentara.json | `motion/episodes/053-buang-ly/tentara.json` | main +9 cabang |
-| racikan episode | kemudi (tripo:idle + pegang setir) | `043:kemudi` | ["tripo:idle", 0, 5, "tegang", 10, {pegang: …}] · salin dari motion/episodes/043-uss-johnston/tentara.json | `motion/episodes/043-uss-johnston/tentara.json` | main +15 cabang |
-| racikan episode | kemudi (tripo:idle + pegang setir) | `054:kemudi` | ["tripo:idle", 0, 5, "stern", 8, {pegang: …}] · salin dari motion/episodes/054-lightoller-dunkirk/tentara.json | `motion/episodes/054-lightoller-dunkirk/tentara.json` | cabang claude/eps-054-lightoller-dunkirk |
-| racikan episode | kemudi (tripo:sit + duduk setir) | `046:kemudi` | ["tripo:sit", 2, 6.8, "stern", 10, {duduk: …}] · salin dari motion/episodes/046-venturer-u864/tentara.json | `motion/episodes/046-venturer-u864/tentara.json` | main +16 cabang |
-| racikan episode | kemudi (tripo:sit + duduk) | `047:kemudi` | ["tripo:sit", 2, 6.8, "tegang", 10, {duduk: …}] · salin dari motion/episodes/047-kv-raseiniai/tentara.json | `motion/episodes/047-kv-raseiniai/tentara.json` | main +10 cabang |
-| racikan episode | kemudi (tripo:sit + duduk) | `052:kemudi` | ["tripo:sit", 0, 1.9, "stern", 10, {duduk: …}] · salin dari motion/episodes/052-robert-johnson/tentara.json | `motion/episodes/052-robert-johnson/tentara.json` | main +17 cabang |
-| racikan episode | kemudi2 (tripo:sit + duduk) | `052:kemudi2` | ["tripo:sit", 0, 1.9, "stern", 10, {duduk: …}] · salin dari motion/episodes/052-robert-johnson/tentara.json | `motion/episodes/052-robert-johnson/tentara.json` | main +17 cabang |
-| racikan episode | lambaiA (tripo:sit + duduk) | `052:lambaiA` | ["tripo:sit", 0, 1.9, "neutral", 10, {duduk: …}] · salin dari motion/episodes/052-robert-johnson/tentara.json | `motion/episodes/052-robert-johnson/tentara.json` | main +17 cabang |
-| racikan episode | lambaiB (tripo:sit + duduk) | `052:lambaiB` | ["tripo:sit", 0, 1.9, "neutral", 10, {duduk: …}] · salin dari motion/episodes/052-robert-johnson/tentara.json | `motion/episodes/052-robert-johnson/tentara.json` | main +17 cabang |
-| racikan episode | meringkuk (tripo:sit + duduk) | `048:meringkuk` | ["tripo:sit", 1.9, 6.9, "takut", 8, {duduk: …}] · salin dari motion/episodes/048-pulau-wake/tentara.json | `motion/episodes/048-pulau-wake/tentara.json` | main +14 cabang |
-| racikan episode | pegang (tripo:idle + pegang) | `055:pegang` | ["tripo:idle", 0, 5, "tegang", 8, {pegang: …}] · salin dari motion/episodes/055-snuffy-smith/tentara.json | `motion/episodes/055-snuffy-smith/tentara.json` | cabang claude/eps-055-alur-baru |
-| racikan episode | periksa (tripo:idle + pegang) | `052:periksa` | ["tripo:idle", 0, 5, "shock", 10, {pegang: …}] · salin dari motion/episodes/052-robert-johnson/tentara.json | `motion/episodes/052-robert-johnson/tentara.json` | main +17 cabang |
-| racikan episode | periksa2 (tripo:idle + pegang) | `052:periksa2` | ["tripo:idle", 0, 5, "worried", 10, {pegang: …}] · salin dari motion/episodes/052-robert-johnson/tentara.json | `motion/episodes/052-robert-johnson/tentara.json` | main +17 cabang |
-| racikan episode | radio (tripo:sit + duduk putar) | `053:radio` | ["tripo:sit", 2, 6.8, "worried", 10, {duduk: …}] · salin dari motion/episodes/053-buang-ly/tentara.json | `motion/episodes/053-buang-ly/tentara.json` | main +9 cabang |
-| racikan episode | radio (tripo:sit + duduk) | `042:radio` | ["tripo:sit", 2, 6.8, "worried", 10, {duduk: …}] · salin dari motion/episodes/042-old-666/tentara.json | `motion/episodes/042-old-666/tentara.json` | main +20 cabang |
-| racikan episode | semprot (tripo:idle + pegang) | `055:semprot` | ["tripo:idle", 0, 5, "tegang", 8, {pegang: …}] · salin dari motion/episodes/055-snuffy-smith/tentara.json | `motion/episodes/055-snuffy-smith/tentara.json` | cabang claude/eps-055-alur-baru, claude/eps-055-snuffy-smith |
-| racikan episode | setir (tripo:sit + duduk setir) | `043:setir` | ["tripo:sit", 2, 6.8, "tegang", 10, {duduk: …}] · salin dari motion/episodes/043-uss-johnston/tentara.json | `motion/episodes/043-uss-johnston/tentara.json` | main +15 cabang |
-| racikan episode | setir (tripo:sit + duduk setir) | `053:setir` | ["tripo:sit", 2, 6.8, "tegang", 10, {duduk: …}] · salin dari motion/episodes/053-buang-ly/tentara.json | `motion/episodes/053-buang-ly/tentara.json` | main +9 cabang |
-| racikan episode | setir (tripo:sit + duduk) | `042:setir` | ["tripo:sit", 2, 6.8, "stern", 10, {duduk: …}] · salin dari motion/episodes/042-old-666/tentara.json | `motion/episodes/042-old-666/tentara.json` | main +20 cabang |
-| racikan episode | setir (tripo:sit + duduk) | `051:setir` | ["tripo:sit", 2, 6.8, "stern", 10, {duduk: …}] · salin dari motion/episodes/051-penjara-amiens/tentara.json | `motion/episodes/051-penjara-amiens/tentara.json` | main +11 cabang |
-| racikan episode | setir (tripo:sit + duduk) | `052:setir` | ["tripo:sit", 0, 1.9, "stern", 10, {duduk: …}] · salin dari motion/episodes/052-robert-johnson/tentara.json | `motion/episodes/052-robert-johnson/tentara.json` | main +17 cabang |
-| racikan episode | setir2 (tripo:sit + duduk putar) | `043:setir2` | ["tripo:sit", 2, 6.8, "tegang", 10, {duduk: …}] · salin dari motion/episodes/043-uss-johnston/tentara.json | `motion/episodes/043-uss-johnston/tentara.json` | main +15 cabang |
-| racikan episode | setir2 (tripo:sit + duduk) | `052:setir2` | ["tripo:sit", 0, 1.9, "stern", 10, {duduk: …}] · salin dari motion/episodes/052-robert-johnson/tentara.json | `motion/episodes/052-robert-johnson/tentara.json` | main +17 cabang |
-| racikan episode | setir2 (tripo:sit + duduk) | `053:setir2` | ["tripo:sit", 2, 6.8, "happy", 10, {duduk: …}] · salin dari motion/episodes/053-buang-ly/tentara.json | `motion/episodes/053-buang-ly/tentara.json` | main +9 cabang |
-| racikan episode | setirp (tripo:sit + duduk setir) | `051:setirp` | ["tripo:sit", 2, 6.8, "stern", 10, {duduk: …}] · salin dari motion/episodes/051-penjara-amiens/tentara.json | `motion/episodes/051-penjara-amiens/tentara.json` | main +11 cabang |
-| racikan episode | silau (tripo:idle + pegang) | `052:silau` | ["tripo:idle", 0, 5, "neutral", 10, {pegang: …}] · salin dari motion/episodes/052-robert-johnson/tentara.json | `motion/episodes/052-robert-johnson/tentara.json` | main +17 cabang |
-| racikan episode | takut (tripo:sit + duduk) | `052:takut` | ["tripo:sit", 0, 1.9, "takut", 10, {duduk: …}] · salin dari motion/episodes/052-robert-johnson/tentara.json | `motion/episodes/052-robert-johnson/tentara.json` | main +17 cabang |
-| racikan episode | takut2 (tripo:sit + duduk) | `052:takut2` | ["tripo:sit", 0, 1.9, "takut", 10, {duduk: …}] · salin dari motion/episodes/052-robert-johnson/tentara.json | `motion/episodes/052-robert-johnson/tentara.json` | main +17 cabang |
-| racikan episode | tarik (tripo:sit + duduk) | `052:tarik` | ["tripo:sit", 0, 1.9, "tegang", 10, {duduk: …}] · salin dari motion/episodes/052-robert-johnson/tentara.json | `motion/episodes/052-robert-johnson/tentara.json` | main +17 cabang |
-| racikan episode | tarik2 (tripo:sit + duduk) | `052:tarik2` | ["tripo:sit", 0, 1.9, "tegang", 10, {duduk: …}] · salin dari motion/episodes/052-robert-johnson/tentara.json | `motion/episodes/052-robert-johnson/tentara.json` | main +17 cabang |
-| racikan episode | telinga (tripo:sit + duduk) | `046:telinga` | ["tripo:sit", 2, 6.8, "tegang", 10, {duduk: …}] · salin dari motion/episodes/046-venturer-u864/tentara.json | `motion/episodes/046-venturer-u864/tentara.json` | main +16 cabang |
-| racikan episode | tembak (tripo:idle + pegang) | `055:tembak` | ["tripo:idle", 0, 5, "stern", 8, {pegang: …}] · salin dari motion/episodes/055-snuffy-smith/tentara.json | `motion/episodes/055-snuffy-smith/tentara.json` | cabang claude/eps-055-snuffy-smith |
-| racikan episode | tembakmg (tripo:sit + duduk) | `047:tembakmg` | ["tripo:sit", 2, 6.8, "stern", 10, {duduk: …}] · salin dari motion/episodes/047-kv-raseiniai/tentara.json | `motion/episodes/047-kv-raseiniai/tentara.json` | main +10 cabang |
-| racikan episode | terjun (tripo:dive + tahan) | `048:terjun` | ["tripo:dive", 0.2, 1.7, "shock", 16, {tahan: …}] · salin dari motion/episodes/048-pulau-wake/tentara.json | `motion/episodes/048-pulau-wake/tentara.json` | main +14 cabang |
-| racikan episode | terkam (tripo:dive + tahan) | `053:terkam` | ["tripo:dive", 0, 0, "tegang", 30, {tahan: …}] · salin dari motion/episodes/053-buang-ly/tentara.json | `motion/episodes/053-buang-ly/tentara.json` | main +9 cabang |
-| racikan episode | teropong (tripo:idle + pegang) | `043:teropong` | ["tripo:idle", 0, 5, "stern", 10, {pegang: …}] · salin dari motion/episodes/043-uss-johnston/tentara.json | `motion/episodes/043-uss-johnston/tentara.json` | main +15 cabang |
-| racikan episode | tulis (tripo:sit + duduk tulis) | `046:tulis` | ["tripo:sit", 2, 6.8, "stern", 10, {duduk: …}] · salin dari motion/episodes/046-venturer-u864/tentara.json | `motion/episodes/046-venturer-u864/tentara.json` | main +16 cabang |
-| racikan episode | tulis (tripo:sit + duduk) | `049:tulis` | ["tripo:sit", 2, 6.8, "stern", 10, {duduk: …}] · salin dari motion/episodes/049-u559/tentara.json | `motion/episodes/049-u559/tentara.json` | main +12 cabang |
-| racikan episode | tunjuk (tripo:idle + pegang) | `046:tunjuk` | ["tripo:idle", 0, 5, "stern", 8, {pegang: …}] · salin dari motion/episodes/046-venturer-u864/tentara.json | `motion/episodes/046-venturer-u864/tentara.json` | main +16 cabang |
-| racikan episode | tunjukL (tripo:idle + pegang) | `043:tunjukL` | ["tripo:idle", 0, 5, "shock", 10, {pegang: …}] · salin dari motion/episodes/043-uss-johnston/tentara.json | `motion/episodes/043-uss-johnston/tentara.json` | main +15 cabang |
-| racikan episode | turun (tripo:jump_down + tahan) | `054:turun` | ["tripo:jump_down", 0, 0, "tegang", 30, {tahan: …}] · salin dari motion/episodes/054-lightoller-dunkirk/tenta… | `motion/episodes/054-lightoller-dunkirk/tentara.json` | cabang claude/eps-054-lightoller-dunkirk |
+| Gerak bersenjata | Afraid · {'nama': 'kaget, merunduk', 'catatan': 'kaget (siaga, senapan ditarik ke dada, si | `⚔tripo-kaget-merunduk` | klip "⚔tripo-kaget-merunduk" · dipakai 3 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Baris-berbaris bersenjata | `⚔baris-sandang` | klip "⚔baris-sandang" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Berdiri jaga, laras ke bawah | `⚔berdiri-siaga` | klip "⚔berdiri-siaga" · dipakai 3 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Berdiri membidik | `⚔berdiri-bidik` | klip "⚔berdiri-bidik" · dipakai 6 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Berdiri menembak satu-satu | `⚔berdiri-tembak` | klip "⚔berdiri-tembak" · dipakai 3 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Berdiri, senapan menyilang di dada | `⚔berdiri-sandang` | klip "⚔berdiri-sandang" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Dari diam langsung lari, senapan diangkat ke dada | `⚔mulai-lari-sandang` | klip "⚔mulai-lari-sandang" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Dari siaga: angkat, bidik, tembak, turun lagi | `⚔angkat-bidik-tembak` | klip "⚔angkat-bidik-tembak" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Frightened · {'nama': 'kaget, mundur selangkah', 'catatan': 'kaget (siaga, senapan ditarik | `⚔tripo-kaget-mundur` | klip "⚔tripo-kaget-mundur" · dipakai 2 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Idle · berdiri-siaga | `⚔tripo-diam-siaga` | klip "⚔tripo-diam-siaga" · dipakai 1 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Jalan patroli, laras ke bawah | `⚔patroli` | klip "⚔patroli" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Jalan tegap, senapan di dada | `⚔jalan-sandang` | klip "⚔jalan-sandang" · dipakai 1 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Kuda-kuda tempur, membidik | `⚔kuda-kuda-bidik` | klip "⚔kuda-kuda-bidik" · dipakai 2 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Kuda-kuda tempur, menembak | `⚔kuda-kuda-tembak` | klip "⚔kuda-kuda-tembak" · dipakai 1 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Lari kecil, laras ke bawah | `⚔lari-siaga` | klip "⚔lari-siaga" · dipakai 5 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Lari kecil, senapan di dada | `⚔lari-sandang` | klip "⚔lari-sandang" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Lari kencang membawa senapan | `⚔sprint-sandang` | klip "⚔sprint-sandang" · dipakai 1 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Lari, berhenti, langsung membidik | `⚔lari-berhenti-bidik` | klip "⚔lari-berhenti-bidik" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Look_around · berdiri-siaga | `⚔tripo-celingukan-siaga` | klip "⚔tripo-celingukan-siaga" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Maju cepat menembak dari pinggul | `⚔serbu-tembak-pinggul` | klip "⚔serbu-tembak-pinggul" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Maju pelan sambil membidik | `⚔patroli-bidik` | klip "⚔patroli-bidik" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Maju ragu-ragu, senapan dipeluk | `⚔takut-siaga` | klip "⚔takut-siaga" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Maju sambil menembak | `⚔maju-tembak` | klip "⚔maju-tembak" · dipakai 1 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Melangkah ke samping sambil membidik | `⚔geser-bidik` | klip "⚔geser-bidik" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Melompati rintangan sambil membawa senapan | `⚔lompat-rintangan-sandang` | klip "⚔lompat-rintangan-sandang" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Menembak dari pinggul | `⚔tembak-pinggul` | klip "⚔tembak-pinggul" · dipakai 2 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Mengendap merunduk, senapan siap | `⚔mengendap-siaga` | klip "⚔mengendap-siaga" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Mengendap sambil membidik | `⚔mengendap-bidik` | klip "⚔mengendap-bidik" · dipakai 1 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Menjatuhkan diri tiarap lalu membidik | `⚔tiarap-bidik` | klip "⚔tiarap-bidik" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Menoleh waspada sambil siaga | `⚔awas-sekeliling` | klip "⚔awas-sekeliling" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Merunduk berlindung, senapan siap | `⚔merunduk-siaga` | klip "⚔merunduk-siaga" · dipakai 6 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Merunduk lalu membidik | `⚔merunduk-bidik` | klip "⚔merunduk-bidik" · dipakai 5 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Mundur sambil menembak (tembakan perlindungan) | `⚔mundur-tembak` | klip "⚔mundur-tembak" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Prajurit terluka tetap membawa senapan | `⚔pincang-siaga` | klip "⚔pincang-siaga" · dipakai 2 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Run · sprint-sandang | `⚔tripo-lari-sandang` | klip "⚔tripo-lari-sandang" · dipakai 1 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Scared_01 · {'nama': 'ketakutan, senapan didekap', 'catatan': 'sandang', 'sikap': 'sandang | `⚔tripo-takut-sandang` | klip "⚔tripo-takut-sandang" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Tembakan beruntun cepat | `⚔tembak-cepat` | klip "⚔tembak-cepat" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Tiarap lalu menembak | `⚔tiarap-tembak` | klip "⚔tiarap-tembak" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Turn · berdiri-siaga | `⚔tripo-balik-siaga` | klip "⚔tripo-balik-siaga" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Turun jongkok lalu membidik | `⚔jongkok-bidik` | klip "⚔jongkok-bidik" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Turun jongkok lalu menembak | `⚔jongkok-tembak` | klip "⚔jongkok-tembak" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Wait · berdiri-sandang | `⚔tripo-menunggu-sandang` | klip "⚔tripo-menunggu-sandang" · dipakai 1 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Walk · jalan-sandang | `⚔tripo-jalan-sandang` | klip "⚔tripo-jalan-sandang" · dipakai 3 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Walk · patroli | `⚔tripo-patroli` | klip "⚔tripo-patroli" · dipakai 7 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Angkat beban berat | `tripo:lift_heavy` | klip "tripo:lift_heavy" · dipakai 11 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Berbalik | `tripo:turn` | klip "tripo:turn" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Berdiri diam | `tripo:idle` | klip "tripo:idle" · dipakai 30 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Berdiri santai | `tripo:standing_relax` | klip "tripo:standing_relax" · dipakai 4 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Berenang | `tripo:swim` | klip "tripo:swim" · dipakai 3 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Berpelukan | `tripo:hug` | klip "tripo:hug" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Berselancar | `tripo:surf` | klip "tripo:surf" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Bersorak | `tripo:cheer` | klip "tripo:cheer" · dipakai 5 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Celingak-celinguk | `tripo:look_around` | klip "tripo:look_around" · dipakai 16 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Dadah 1 (duduk) | `tripo:wave_goodbye_01` | klip "tripo:wave_goodbye_01" · dipakai 1 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Dadah 2 | `tripo:wave_goodbye_02` | klip "tripo:wave_goodbye_02" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Duduk | `tripo:sit` | klip "tripo:sit" · dipakai 51 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Frustrasi 1 | `tripo:frustrated_01` | klip "tripo:frustrated_01" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Frustrasi 2 | `tripo:frustrated_02` | klip "tripo:frustrated_02" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Gemetar aneh | `tripo:freaky` | klip "tripo:freaky" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Giring silang basket | `tripo:crossover_dribble` | klip "tripo:crossover_dribble" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Golf | `tripo:golf` | klip "tripo:golf" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Jalan | `tripo:walk` | klip "tripo:walk" · dipakai 11 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Jalan lesu | `tripo:depressed` | klip "tripo:depressed" · dipakai 10 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Jalan petantang-petenteng | `tripo:swagger` | klip "tripo:swagger" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Jatuh roboh | `tripo:fall` | klip "tripo:fall" · dipakai 3 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Joget 1 | `tripo:dance_01` | klip "tripo:dance_01" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Joget 2 | `tripo:dance_02` | klip "tripo:dance_02" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Joget 3 | `tripo:dance_03` | klip "tripo:dance_03" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Joget 4 | `tripo:dance_04` | klip "tripo:dance_04" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Joget 5 | `tripo:dance_05` | klip "tripo:dance_05" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Joget 6 | `tripo:dance_06` | klip "tripo:dance_06" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Kabur 1 | `tripo:flee_01` | klip "tripo:flee_01" · dipakai 2 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Kabur 2 | `tripo:flee_02` | klip "tripo:flee_02" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Kaget ketakutan | `tripo:frightened` | klip "tripo:frightened" · dipakai 9 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Kalah 1 | `tripo:defeat_02` | klip "tripo:defeat_02" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Kalah 2 (ambruk) | `tripo:defeat_03` | klip "tripo:defeat_03" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Kena pukul badan 1 | `tripo:hit_to_body_01` | klip "tripo:hit_to_body_01" · dipakai 1 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Kena pukul badan 2 | `tripo:hit_to_body_02` | klip "tripo:hit_to_body_02" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Kena pukul kepala | `tripo:hit_to_head` | klip "tripo:hit_to_head" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Kena pukul perut | `tripo:hit_to_stomach` | klip "tripo:hit_to_stomach" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Kena pukul samping | `tripo:hit_to_side` | klip "tripo:hit_to_side" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Kesakitan (duduk di tanah) | `tripo:hurt` | klip "tripo:hurt" · dipakai 3 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Kiper menangkap bola | `tripo:football_catch` | klip "tripo:football_catch" · dipakai 1 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Kiper menyelamatkan bola | `tripo:football_save` | klip "tripo:football_save" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Lari | `tripo:run` | klip "tripo:run" · dipakai 11 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Lari naik tangga | `tripo:run_upstairs` | klip "tripo:run_upstairs" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Lempar bisbol | `tripo:pitch_baseball` | klip "tripo:pitch_baseball" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Lipat tangan | `tripo:fold_arms` | klip "tripo:fold_arms" · dipakai 4 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Lompat | `tripo:jump` | klip "tripo:jump" · dipakai 1 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Lompat tali 1 | `tripo:jump_rope_01` | klip "tripo:jump_rope_01" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Lompat tali 2 | `tripo:jump_rope_02` | klip "tripo:jump_rope_02" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Lompat turun | `tripo:jump_down` | klip "tripo:jump_down" · dipakai 1 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Main gim (duduk) | `tripo:play_video_game` | klip "tripo:play_video_game" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Main HP (duduk) | `tripo:play_mobile_game` | klip "tripo:play_mobile_game" · dipakai 2 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Maju lalu menembak jongkok | `tripo:shoot` | klip "tripo:shoot" · dipakai 8 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Marah 1 | `tripo:angry_01` | klip "tripo:angry_01" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Marah 2 (sambil jalan) | `tripo:angry_02` | klip "tripo:angry_02" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Marah 3 | `tripo:angry_03` | klip "tripo:angry_03" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Memanjat naik | `tripo:climb` | klip "tripo:climb" · dipakai 5 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Membacok / menebang | `tripo:chop` | klip "tripo:chop" · dipakai 2 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Membungkuk hormat | `tripo:bow` | klip "tripo:bow" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Menangis | `tripo:cry` | klip "tripo:cry" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Menebas | `tripo:slash` | klip "tripo:slash" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Menelepon 1 (duduk) | `tripo:make_a_call_01` | klip "tripo:make_a_call_01" · dipakai 2 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Menelepon 2 | `tripo:make_a_call_02` | klip "tripo:make_a_call_02" · dipakai 2 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Mengangguk setuju | `tripo:agree` | klip "tripo:agree" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Mengeluh 1 | `tripo:complain_01` | klip "tripo:complain_01" · dipakai 1 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Mengeluh 2 | `tripo:complain_02` | klip "tripo:complain_02" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Menggali | `tripo:dig` | klip "tripo:dig" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Menggiring bola basket | `tripo:dribble` | klip "tripo:dribble" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Menunggu | `tripo:wait` | klip "tripo:wait" · dipakai 2 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Menyanyi 1 | `tripo:sing_01` | klip "tripo:sing_01" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Menyanyi 2 | `tripo:sing_02` | klip "tripo:sing_02" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Menyanyi 3 | `tripo:sing_03` | klip "tripo:sing_03" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Menyanyi 4 | `tripo:sing_04` | klip "tripo:sing_04" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Menyapa 1 (sambil jalan) | `tripo:greet_01` | klip "tripo:greet_01" · dipakai 11 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Menyapa 2 | `tripo:greet_02` | klip "tripo:greet_02" · dipakai 3 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Menyapa 3 | `tripo:greet_03` | klip "tripo:greet_03" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Menyapa 4 (sambil jalan) | `tripo:greet_04` | klip "tripo:greet_04" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Menyekop | `tripo:shovel` | klip "tripo:shovel" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Merapal mantra | `tripo:cast_a_spell` | klip "tripo:cast_a_spell" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Ngeri 1 | `tripo:scared_01` | klip "tripo:scared_01" · dipakai 6 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Ngeri 2 | `tripo:scared_02` | klip "tripo:scared_02" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Pemanasan | `tripo:warm_up` | klip "tripo:warm_up" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Peregangan | `tripo:scratch` | klip "tripo:scratch" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Pose hati | `tripo:heart_pose` | klip "tripo:heart_pose" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Push-up | `tripo:press-up` | klip "tripo:press-up" · dipakai 1 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Rayakan menang | `tripo:victory_celebration` | klip "tripo:victory_celebration" · dipakai 3 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Salto | `tripo:flip` | klip "tripo:flip" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Sit-up silang | `tripo:cross_body_crunch` | klip "tripo:cross_body_crunch" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Takut | `tripo:afraid` | klip "tripo:afraid" · dipakai 10 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Tembak (diam) | `tripo:fire` | klip "tripo:fire" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Tembakan basket | `tripo:basketball_shot` | klip "tripo:basketball_shot" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Tendang depan 1 | `tripo:front_kick_01` | klip "tripo:front_kick_01" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Tendang depan 2 | `tripo:front_kick_02` | klip "tripo:front_kick_02" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Tepuk tangan | `tripo:clap` | klip "tripo:clap" · dipakai 4 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Terjun berguling | `tripo:dive` | klip "tripo:dive" · dipakai 2 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Tersedu | `tripo:sob` | klip "tripo:sob" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Tertawa 1 | `tripo:laugh_01` | klip "tripo:laugh_01" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Tertawa 2 | `tripo:laugh_02` | klip "tripo:laugh_02" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Tinju 1 | `tripo:box_01` | klip "tripo:box_01" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Tinju 2 | `tripo:box_02` | klip "tripo:box_02" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Tinju 3 | `tripo:box_03` | klip "tripo:box_03" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Umpan bola | `tripo:football_pass` | klip "tripo:football_pass" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Voli | `tripo:volleyball` | klip "tripo:volleyball" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| racikan episode | Anak duduk di pangkuan, ketakutan | `053:ka` | ["tripo:sit", 2, 6.8, "takut", 10, {duduk: …}] · salin dari motion/episodes/053-buang-ly/tentara.json | `motion/episodes/053-buang-ly/tentara.json` | main +9 cabang |
+| racikan episode | Anak duduk di pangkuan, senang | `053:kb` | ["tripo:sit", 2, 6.8, "happy", 10, {duduk: …}] · salin dari motion/episodes/053-buang-ly/tentara.json | `motion/episodes/053-buang-ly/tentara.json` | main +9 cabang |
+| racikan episode | Berdiri melambai, tangan di atas | `052:dadah` | ["tripo:idle", 0, 5, "neutral", 10, {pegang: …}] · salin dari motion/episodes/052-robert-johnson/tentara.json | `motion/episodes/052-robert-johnson/tentara.json` | main +17 cabang |
+| racikan episode | Berdiri melambai, tangan ke samping | `052:dadah2` | ["tripo:idle", 0, 5, "neutral", 10, {pegang: …}] · salin dari motion/episodes/052-robert-johnson/tentara.json | `motion/episodes/052-robert-johnson/tentara.json` | main +17 cabang |
+| racikan episode | Berdiri memegang gagang setinggi pinggang | `055:pegang` | ["tripo:idle", 0, 5, "tegang", 8, {pegang: …}] · salin dari motion/episodes/055-snuffy-smith/tentara.json | `motion/episodes/055-snuffy-smith/tentara.json` | cabang claude/eps-055-alur-baru |
+| racikan episode | Berdiri memegang roda kemudi kapal | `043:kemudi` | ["tripo:idle", 0, 5, "tegang", 10, {pegang: …}] · salin dari motion/episodes/043-uss-johnston/tentara.json | `motion/episodes/043-uss-johnston/tentara.json` | main +15 cabang |
+| racikan episode | Berdiri memegang roda kemudi kapal | `054:kemudi` | ["tripo:idle", 0, 5, "stern", 8, {pegang: …}] · salin dari motion/episodes/054-lightoller-dunkirk/tentara.json | `motion/episodes/054-lightoller-dunkirk/tentara.json` | cabang claude/eps-054-lightoller-dunkirk |
+| racikan episode | Berdiri memegang senapan di depan badan | `052:jaga` | ["tripo:idle", 0, 5, "stern", 10, {pegang: …}] · salin dari motion/episodes/052-robert-johnson/tentara.json | `motion/episodes/052-robert-johnson/tentara.json` | main +17 cabang |
+| racikan episode | Berdiri memegang senapan sambil menoleh | `052:jaga2` | ["tripo:look_around", 0, 7, "stern", 10, {pegang: …}] · salin dari motion/episodes/052-robert-johnson/tentara… | `motion/episodes/052-robert-johnson/tentara.json` | main +17 cabang |
+| racikan episode | Berdiri memutar gagang | `043:gagang` | ["tripo:idle", 0, 5, "tegang", 10, {pegang: …}] · salin dari motion/episodes/043-uss-johnston/tentara.json | `motion/episodes/043-uss-johnston/tentara.json` | main +15 cabang |
+| racikan episode | Berdiri memutar katup | `046:katup` | ["tripo:idle", 0, 5, "stern", 10, {pegang: …}] · salin dari motion/episodes/046-venturer-u864/tentara.json | `motion/episodes/046-venturer-u864/tentara.json` | main +16 cabang |
+| racikan episode | Berdiri menahan silau dengan tangan di dahi | `052:silau` | ["tripo:idle", 0, 5, "neutral", 10, {pegang: …}] · salin dari motion/episodes/052-robert-johnson/tentara.json | `motion/episodes/052-robert-johnson/tentara.json` | main +17 cabang |
+| racikan episode | Berdiri menembakkan senapan mesin samping | `055:tembak` | ["tripo:idle", 0, 5, "stern", 8, {pegang: …}] · salin dari motion/episodes/055-snuffy-smith/tentara.json | `motion/episodes/055-snuffy-smith/tentara.json` | cabang claude/eps-055-snuffy-smith |
+| racikan episode | Berdiri meneropong | `043:teropong` | ["tripo:idle", 0, 5, "stern", 10, {pegang: …}] · salin dari motion/episodes/043-uss-johnston/tentara.json | `motion/episodes/043-uss-johnston/tentara.json` | main +15 cabang |
+| racikan episode | Berdiri menggosok atau mengelap | `055:gosok` | ["tripo:idle", 0, 5, "neutral", 8, {pegang: …}] · salin dari motion/episodes/055-snuffy-smith/tentara.json | `motion/episodes/055-snuffy-smith/tentara.json` | cabang claude/eps-055-alur-baru, claude/eps-055-snuffy-smith |
+| racikan episode | Berdiri menggulung tali | `054:gulung` | ["tripo:idle", 0, 5, "neutral", 8, {pegang: …}] · salin dari motion/episodes/054-lightoller-dunkirk/tentara.j… | `motion/episodes/054-lightoller-dunkirk/tentara.json` | cabang claude/eps-054-lightoller-dunkirk |
+| racikan episode | Berdiri mengintip lewat alat bidik | `048:intip` | ["tripo:idle", 0, 5, "tegang", 8, {pegang: …}] · salin dari motion/episodes/048-pulau-wake/tentara.json | `motion/episodes/048-pulau-wake/tentara.json` | main +14 cabang |
+| racikan episode | Berdiri menunjuk | `046:tunjuk` | ["tripo:idle", 0, 5, "stern", 8, {pegang: …}] · salin dari motion/episodes/046-venturer-u864/tentara.json | `motion/episodes/046-venturer-u864/tentara.json` | main +16 cabang |
+| racikan episode | Berdiri menunjuk ke depan, kaget | `043:tunjukL` | ["tripo:idle", 0, 5, "shock", 10, {pegang: …}] · salin dari motion/episodes/043-uss-johnston/tentara.json | `motion/episodes/043-uss-johnston/tentara.json` | main +15 cabang |
+| racikan episode | Berdiri menyemprotkan pemadam api | `055:semprot` | ["tripo:idle", 0, 5, "tegang", 8, {pegang: …}] · salin dari motion/episodes/055-snuffy-smith/tentara.json | `motion/episodes/055-snuffy-smith/tentara.json` | cabang claude/eps-055-alur-baru, claude/eps-055-snuffy-smith |
+| racikan episode | Berdiri meraba badan pesawat, cemas | `052:periksa2` | ["tripo:idle", 0, 5, "worried", 10, {pegang: …}] · salin dari motion/episodes/052-robert-johnson/tentara.json | `motion/episodes/052-robert-johnson/tentara.json` | main +17 cabang |
+| racikan episode | Berdiri meraba lubang peluru, kaget | `052:periksa` | ["tripo:idle", 0, 5, "shock", 10, {pegang: …}] · salin dari motion/episodes/052-robert-johnson/tentara.json | `motion/episodes/052-robert-johnson/tentara.json` | main +17 cabang |
+| racikan episode | Duduk bekerja di meja alat | `049:juru` | ["tripo:sit", 2, 6.8, "stern", 10, {duduk: …}] · salin dari motion/episodes/049-u559/tentara.json | `motion/episodes/049-u559/tentara.json` | main +12 cabang |
+| racikan episode | Duduk berpegangan tali di kiri kanan | `043:dTali` | ["tripo:sit", 1.9, 6.9, "worried", 8, {duduk: …}] · salin dari motion/episodes/043-uss-johnston/tentara.json | `motion/episodes/043-uss-johnston/tentara.json` | main +15 cabang |
+| racikan episode | Duduk cemas | `054:duduk` | ["tripo:sit", 0, 1.9, "worried", 10, {duduk: …}] · salin dari motion/episodes/054-lightoller-dunkirk/tentara.… | `motion/episodes/054-lightoller-dunkirk/tentara.json` | cabang claude/eps-054-lightoller-dunkirk |
+| racikan episode | Duduk cemas, tangan di pangkuan | `053:duduk` | ["tripo:sit", 2, 6.8, "worried", 10, {duduk: …}] · salin dari motion/episodes/053-buang-ly/tentara.json | `motion/episodes/053-buang-ly/tentara.json` | main +9 cabang |
+| racikan episode | Duduk di kokpit, tangan kiri di gas rendah | `052:kemudi` | ["tripo:sit", 0, 1.9, "stern", 10, {duduk: …}] · salin dari motion/episodes/052-robert-johnson/tentara.json | `motion/episodes/052-robert-johnson/tentara.json` | main +17 cabang |
+| racikan episode | Duduk di kokpit, tongkat ke samping, gas rendah | `052:kemudi2` | ["tripo:sit", 0, 1.9, "stern", 10, {duduk: …}] · salin dari motion/episodes/052-robert-johnson/tentara.json | `motion/episodes/052-robert-johnson/tentara.json` | main +17 cabang |
+| racikan episode | Duduk di kokpit: tangan kanan tongkat kemudi, kiri tuas gas | `052:setir` | ["tripo:sit", 0, 1.9, "stern", 10, {duduk: …}] · salin dari motion/episodes/052-robert-johnson/tentara.json | `motion/episodes/052-robert-johnson/tentara.json` | main +17 cabang |
+| racikan episode | Duduk di kokpit: tongkat didorong ke samping, gas penuh | `052:setir2` | ["tripo:sit", 0, 1.9, "stern", 10, {duduk: …}] · salin dari motion/episodes/052-robert-johnson/tentara.json | `motion/episodes/052-robert-johnson/tentara.json` | main +17 cabang |
+| racikan episode | Duduk ketakutan di kokpit | `052:takut` | ["tripo:sit", 0, 1.9, "takut", 10, {duduk: …}] · salin dari motion/episodes/052-robert-johnson/tentara.json | `motion/episodes/052-robert-johnson/tentara.json` | main +17 cabang |
+| racikan episode | Duduk ketakutan di kokpit, tongkat ke samping | `052:takut2` | ["tripo:sit", 0, 1.9, "takut", 10, {duduk: …}] · salin dari motion/episodes/052-robert-johnson/tentara.json | `motion/episodes/052-robert-johnson/tentara.json` | main +17 cabang |
+| racikan episode | Duduk ketakutan, tangan didekap | `053:dudukt` | ["tripo:sit", 2, 6.8, "takut", 10, {duduk: …}] · salin dari motion/episodes/053-buang-ly/tentara.json | `motion/episodes/053-buang-ly/tentara.json` | main +9 cabang |
+| racikan episode | Duduk lesu | `054:dudukl` | ["tripo:sit", 0, 1.9, "sad", 10, {duduk: …}] · salin dari motion/episodes/054-lightoller-dunkirk/tentara.json | `motion/episodes/054-lightoller-dunkirk/tentara.json` | cabang claude/eps-054-lightoller-dunkirk |
+| racikan episode | Duduk lesu di rakit | `043:duduk` | ["tripo:sit", 1.9, 6.9, "sad", 8, {duduk: …}] · salin dari motion/episodes/043-uss-johnston/tentara.json | `motion/episodes/043-uss-johnston/tentara.json` | main +15 cabang |
+| racikan episode | Duduk lesu, tangan di pangkuan | `051:duduk` | ["tripo:sit", 2, 6.8, "sad", 8, {duduk: …}] · salin dari motion/episodes/051-penjara-amiens/tentara.json | `motion/episodes/051-penjara-amiens/tentara.json` | main +11 cabang |
+| racikan episode | Duduk melambai, tangan di atas | `052:lambaiA` | ["tripo:sit", 0, 1.9, "neutral", 10, {duduk: …}] · salin dari motion/episodes/052-robert-johnson/tentara.json | `motion/episodes/052-robert-johnson/tentara.json` | main +17 cabang |
+| racikan episode | Duduk melambai, tangan di depan | `052:lambaiB` | ["tripo:sit", 0, 1.9, "neutral", 10, {duduk: …}] · salin dari motion/episodes/052-robert-johnson/tentara.json | `motion/episodes/052-robert-johnson/tentara.json` | main +17 cabang |
+| racikan episode | Duduk membidik lewat alat bidik bom | `042:bidikan` | ["tripo:sit", 2, 6.8, "tegang", 10, {duduk: …}] · salin dari motion/episodes/042-old-666/tentara.json | `motion/episodes/042-old-666/tentara.json` | main +20 cabang |
+| racikan episode | Duduk memegang kemudi pesawat | `042:setir` | ["tripo:sit", 2, 6.8, "stern", 10, {duduk: …}] · salin dari motion/episodes/042-old-666/tentara.json | `motion/episodes/042-old-666/tentara.json` | main +20 cabang |
+| racikan episode | Duduk memegang kemudi pesawat | `051:setir` | ["tripo:sit", 2, 6.8, "stern", 10, {duduk: …}] · salin dari motion/episodes/051-penjara-amiens/tentara.json | `motion/episodes/051-penjara-amiens/tentara.json` | main +11 cabang |
+| racikan episode | Duduk memegang kemudi, tersenyum | `053:setir2` | ["tripo:sit", 2, 6.8, "happy", 10, {duduk: …}] · salin dari motion/episodes/053-buang-ly/tentara.json | `motion/episodes/053-buang-ly/tentara.json` | main +9 cabang |
+| racikan episode | Duduk memegang kepala | `043:dKepala` | ["tripo:sit", 1.9, 6.9, "sad", 8, {duduk: …}] · salin dari motion/episodes/043-uss-johnston/tentara.json | `motion/episodes/043-uss-johnston/tentara.json` | main +15 cabang |
+| racikan episode | Duduk memegang roda kemudi kapal selam | `046:kemudi` | ["tripo:sit", 2, 6.8, "stern", 10, {duduk: …}] · salin dari motion/episodes/046-venturer-u864/tentara.json | `motion/episodes/046-venturer-u864/tentara.json` | main +16 cabang |
+| racikan episode | Duduk memegang setir | `043:setir` | ["tripo:sit", 2, 6.8, "tegang", 10, {duduk: …}] · salin dari motion/episodes/043-uss-johnston/tentara.json | `motion/episodes/043-uss-johnston/tentara.json` | main +15 cabang |
+| racikan episode | Duduk memegang tongkat kemudi pesawat kecil, tegang | `053:setir` | ["tripo:sit", 2, 6.8, "tegang", 10, {duduk: …}] · salin dari motion/episodes/053-buang-ly/tentara.json | `motion/episodes/053-buang-ly/tentara.json` | main +9 cabang |
+| racikan episode | Duduk memegang tuas kemudi tank | `047:kemudi` | ["tripo:sit", 2, 6.8, "tegang", 10, {duduk: …}] · salin dari motion/episodes/047-kv-raseiniai/tentara.json | `motion/episodes/047-kv-raseiniai/tentara.json` | main +10 cabang |
+| racikan episode | Duduk memeluk lutut | `043:dPeluk` | ["tripo:sit", 1.9, 6.9, "sad", 8, {duduk: …}] · salin dari motion/episodes/043-uss-johnston/tentara.json | `motion/episodes/043-uss-johnston/tentara.json` | main +15 cabang |
+| racikan episode | Duduk memutar engkol meriam, tangan kanan | `048:arah` | ["tripo:sit", 2, 6.8, "tegang", 10, {duduk: …}] · salin dari motion/episodes/048-pulau-wake/tentara.json | `motion/episodes/048-pulau-wake/tentara.json` | main +14 cabang |
+| racikan episode | Duduk memutar engkol meriam, tangan kiri | `048:bidik` | ["tripo:sit", 2, 6.8, "tegang", 10, {duduk: …}] · salin dari motion/episodes/048-pulau-wake/tentara.json | `motion/episodes/048-pulau-wake/tentara.json` | main +14 cabang |
+| racikan episode | Duduk memutar roda meriam | `043:setir2` | ["tripo:sit", 2, 6.8, "tegang", 10, {duduk: …}] · salin dari motion/episodes/043-uss-johnston/tentara.json | `motion/episodes/043-uss-johnston/tentara.json` | main +15 cabang |
+| racikan episode | Duduk memutar tombol radio | `053:radio` | ["tripo:sit", 2, 6.8, "worried", 10, {duduk: …}] · salin dari motion/episodes/053-buang-ly/tentara.json | `motion/episodes/053-buang-ly/tentara.json` | main +9 cabang |
+| racikan episode | Duduk menarik gagang atap kokpit, tangan di depan | `052:tarik` | ["tripo:sit", 0, 1.9, "tegang", 10, {duduk: …}] · salin dari motion/episodes/052-robert-johnson/tentara.json | `motion/episodes/052-robert-johnson/tentara.json` | main +17 cabang |
+| racikan episode | Duduk menarik gagang atap kokpit, tangan ditarik ke badan | `052:tarik2` | ["tripo:sit", 0, 1.9, "tegang", 10, {duduk: …}] · salin dari motion/episodes/052-robert-johnson/tentara.json | `motion/episodes/052-robert-johnson/tentara.json` | main +17 cabang |
+| racikan episode | Duduk mendayung | `049:dayung` | ["tripo:sit", 2, 6.8, "tegang", 10, {duduk: …}] · salin dari motion/episodes/049-u559/tentara.json | `motion/episodes/049-u559/tentara.json` | main +12 cabang |
+| racikan episode | Duduk mendengarkan hidrofon sambil memutar roda | `046:dengar` | ["tripo:sit", 2, 6.8, "tegang", 10, {duduk: …}] · salin dari motion/episodes/046-venturer-u864/tentara.json | `motion/episodes/046-venturer-u864/tentara.json` | main +16 cabang |
+| racikan episode | Duduk mendorong atap kokpit, tangan kanan di atas | `052:dorong2` | ["tripo:sit", 0, 1.9, "tegang", 10, {duduk: …}] · salin dari motion/episodes/052-robert-johnson/tentara.json | `motion/episodes/052-robert-johnson/tentara.json` | main +17 cabang |
+| racikan episode | Duduk mendorong atap kokpit, tangan kiri di atas | `052:dorong` | ["tripo:sit", 0, 1.9, "tegang", 10, {duduk: …}] · salin dari motion/episodes/052-robert-johnson/tentara.json | `motion/episodes/052-robert-johnson/tentara.json` | main +17 cabang |
+| racikan episode | Duduk menekan penyuara telinga | `046:telinga` | ["tripo:sit", 2, 6.8, "tegang", 10, {duduk: …}] · salin dari motion/episodes/046-venturer-u864/tentara.json | `motion/episodes/046-venturer-u864/tentara.json` | main +16 cabang |
+| racikan episode | Duduk menembakkan senapan mesin | `047:tembakmg` | ["tripo:sit", 2, 6.8, "stern", 10, {duduk: …}] · salin dari motion/episodes/047-kv-raseiniai/tentara.json | `motion/episodes/047-kv-raseiniai/tentara.json` | main +10 cabang |
+| racikan episode | Duduk menggerakkan kemudi pesawat | `051:setirp` | ["tripo:sit", 2, 6.8, "stern", 10, {duduk: …}] · salin dari motion/episodes/051-penjara-amiens/tentara.json | `motion/episodes/051-penjara-amiens/tentara.json` | main +11 cabang |
+| racikan episode | Duduk mengoperasikan radio | `042:radio` | ["tripo:sit", 2, 6.8, "worried", 10, {duduk: …}] · salin dari motion/episodes/042-old-666/tentara.json | `motion/episodes/042-old-666/tentara.json` | main +20 cabang |
+| racikan episode | Duduk menulis di meja | `046:tulis` | ["tripo:sit", 2, 6.8, "stern", 10, {duduk: …}] · salin dari motion/episodes/046-venturer-u864/tentara.json | `motion/episodes/046-venturer-u864/tentara.json` | main +16 cabang |
+| racikan episode | Duduk menulis di meja | `049:tulis` | ["tripo:sit", 2, 6.8, "stern", 10, {duduk: …}] · salin dari motion/episodes/049-u559/tentara.json | `motion/episodes/049-u559/tentara.json` | main +12 cabang |
+| racikan episode | Duduk sambil menunjuk | `043:dTunjuk` | ["tripo:sit", 1.9, 6.9, "worried", 8, {duduk: …}] · salin dari motion/episodes/043-uss-johnston/tentara.json | `motion/episodes/043-uss-johnston/tentara.json` | main +15 cabang |
+| racikan episode | Melompat menerkam lalu diam | `053:terkam` | ["tripo:dive", 0, 0, "tegang", 30, {tahan: …}] · salin dari motion/episodes/053-buang-ly/tentara.json | `motion/episodes/053-buang-ly/tentara.json` | main +9 cabang |
+| racikan episode | Melompat tiarap lalu diam | `048:terjun` | ["tripo:dive", 0.2, 1.7, "shock", 16, {tahan: …}] · salin dari motion/episodes/048-pulau-wake/tentara.json | `motion/episodes/048-pulau-wake/tentara.json` | main +14 cabang |
+| racikan episode | Melompat turun lalu diam | `054:turun` | ["tripo:jump_down", 0, 0, "tegang", 30, {tahan: …}] · salin dari motion/episodes/054-lightoller-dunkirk/tenta… | `motion/episodes/054-lightoller-dunkirk/tentara.json` | cabang claude/eps-054-lightoller-dunkirk |
+| racikan episode | Meringkuk di lantai, tangan menutup kepala | `048:meringkuk` | ["tripo:sit", 1.9, 6.9, "takut", 8, {duduk: …}] · salin dari motion/episodes/048-pulau-wake/tentara.json | `motion/episodes/048-pulau-wake/tentara.json` | main +14 cabang |
 
 ## Kit dunia dan efek (motion/kit)
 

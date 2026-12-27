@@ -10,6 +10,11 @@ for f in glob.glob(os.path.join(R, 'motion/episodes/*/tentara.json')):
     try: pakai.update(v[0] for v in json.load(open(f)).get('klip', {}).values())
     except Exception: pass
 def nama(v): return v.get('nama', '') if isinstance(v, dict) else ''
+GAYA = {'patroli': 'laras ke bawah', 'berdiri-siaga': 'laras ke bawah', 'jalan-sandang': 'senapan di dada', 'berdiri-sandang': 'senapan di dada', 'sprint-sandang': 'senapan di dada'}
+def tr(v):   # gerak tripo yang dipasangi senapan: [klip, sikap senapan atau {nama, …}]
+    d = v[1] if isinstance(v, list) and len(v) > 1 else ''
+    if isinstance(d, dict): x = d.get('nama', '').capitalize(); return x + ('.' if 'senapan' in x else ', membawa senapan.')
+    return nama(P['preset'].get(v[0], {})).capitalize() + ', ' + GAYA.get(d, d) + '.'
 def sn(v): return isinstance(v, str) and v or (isinstance(v, dict) and (v.get('catatan') or v.get('nama')) or '')
 L = ['# Pustaka gerak untuk tentara stok (jalur motion)', '',
      'Dibuat otomatis oleh `motion/tools/pustaka-gerak.py`, jangan diedit tangan. **Pilih gerak dari sini dulu.** Memutar tulang sendiri hanya untuk yang benar-benar tidak ada, dan sebisa mungkin lewat `motion/kit/raih.js`.',
@@ -24,7 +29,7 @@ L += ['## Gerak bersenjata (`⚔nama`)', '', 'Senapan sudah menempel di tangan, 
 for k, v in S.items():
     if k != '_': L.append('| `⚔%s` | %s | %s |' % (k, sn(v).replace('|', '/')[:90], pakai.get('⚔' + k, '')))
 for k, v in P['bersenjata'].items():
-    L.append('| `⚔%s` | %s | %s |' % (k, (' · '.join(map(str, v)) if isinstance(v, list) else sn(v)).replace('|', '/')[:90], pakai.get('⚔' + k, '')))
+    L.append('| `⚔%s` | %s | %s |' % (k, (tr(v) if isinstance(v, list) else sn(v)).replace('|', '/')[:90], pakai.get('⚔' + k, '')))
 L += ['', 'Kaget sambil memegang senapan (`⚔tripo-kaget-*`, disetujui user): `docs/GERAK-3D.md` bagian "Kaget sambil pegang senapan".', '']
 kel = P['kelompok']
 L += ['## Gerak tanpa senjata (`tripo:nama`)', '']
