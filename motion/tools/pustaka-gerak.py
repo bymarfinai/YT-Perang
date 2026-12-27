@@ -5,6 +5,12 @@ import json, os, glob, collections
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 P = json.load(open(os.path.join(R, 'tools/tripo/preset.json')))
 S = json.load(open(os.path.join(R, 'assets/gerak/senjata.json')))
+RG = json.load(open(os.path.join(R, 'motion/ruang-gerak.json')))   # motion/tools/ukur-gerak.cjs
+def rg(k):   # kolom Ruang: depan / belakang / samping / tinggi (m)
+    r = RG.get(k)
+    if not r: return 'TIDAK BISA DIPAKAI (klip dasarnya diarsipkan)'
+    f = lambda x: ('%.1f' % (int(x * 10 + .999) / 10)).replace('.', ',')
+    return '%s / %s / %s / %s%s' % (f(r['depan']), f(r['belakang']), f(max(r['kiri'], r['kanan'])), f(r['tinggi']), ' · berpindah %s' % f(r['pindah']) if r.get('pindah') else '')
 pakai = collections.Counter()
 for f in glob.glob(os.path.join(R, 'motion/episodes/*/tentara.json')):
     try: pakai.update(v[0] for v in json.load(open(f)).get('klip', {}).values())
@@ -25,18 +31,21 @@ L = ['# Pustaka gerak untuk tentara stok (jalur motion)', '',
      '- Opsi `{duduk: {...}}` untuk `tripo:sit` (jok, setir, tuas), `{pegang: {tangan: [...], kerja}}` untuk orang berdiri yang memegang alat. Rinciannya di kepala `tools/tripo/panggang-tokoh.cjs`.',
      '- Tangan menggenggam benda di adegan: `pegang()`; badan membungkuk `tekuk()`; kepala `nunduk()`; kaki di anak tangga `pijak()`; merangkak `rangkak()`. Semua di kepala `motion/kit/raih.js`.',
      '- Melihat geraknya: `node tools/tripo/galeri-tripo.mjs --tambahan --perang` → `dist/gerak-tripo.html`. Aturan dan jebakan: `docs/GERAK-3D.md`.', '']
-L += ['## Gerak bersenjata (`⚔nama`)', '', 'Senapan sudah menempel di tangan, kaki menapak, anti-tembus sudah beres.', '', '| Klip | Keterangan | Dipakai |', '|---|---|---|']
+L += ['## Ruang tiap gerak', '',
+      'Kolom **Ruang** = titik terjauh badan, tangan, kaki, dan ujung laras dari pinggang di awal klip: **depan / belakang / samping / tinggi**, meter, untuk orang 1,76 m (kalikan kalau tokohnya lebih besar). "Berpindah" = badannya sendiri bergeser. Diukur sepanjang klip oleh `motion/tools/ukur-gerak.cjs` (`motion/ruang-gerak.json`), jadi bukan perkiraan.',
+      'Benda, dinding, atau orang lain harus lebih jauh dari angka itu, kecuali yang memang disentuh lewat `raih.js` atau opsi `{duduk}` / `{pegang}`. Ditulis di tabel "Orang dan jarak" di `rencana.md` dan dicek `cek-alur.py` (056 ke atas).', '']
+L += ['## Gerak bersenjata (`⚔nama`)', '', 'Senapan sudah menempel di tangan, kaki menapak, anti-tembus sudah beres.', '', '| Klip | Keterangan | Dipakai | Ruang |', '|---|---|---|---|']
 for k, v in S.items():
-    if k != '_': L.append('| `⚔%s` | %s | %s |' % (k, sn(v).replace('|', '/')[:90], pakai.get('⚔' + k, '')))
+    if k != '_': L.append('| `⚔%s` | %s | %s | %s |' % (k, sn(v).replace('|', '/')[:90], pakai.get('⚔' + k, ''), rg('⚔' + k)))
 for k, v in P['bersenjata'].items():
-    L.append('| `⚔%s` | %s | %s |' % (k, (tr(v) if isinstance(v, list) else sn(v)).replace('|', '/')[:90], pakai.get('⚔' + k, '')))
+    L.append('| `⚔%s` | %s | %s | %s |' % (k, (tr(v) if isinstance(v, list) else sn(v)).replace('|', '/')[:90], pakai.get('⚔' + k, ''), rg('⚔' + k)))
 L += ['', 'Kaget sambil memegang senapan (`⚔tripo-kaget-*`, disetujui user): `docs/GERAK-3D.md` bagian "Kaget sambil pegang senapan".', '']
 kel = P['kelompok']
 L += ['## Gerak tanpa senjata (`tripo:nama`)', '']
 for g, judul in kel.items():
-    L += ['### ' + judul, '', '| Klip | Gerak | Dipakai |', '|---|---|---|']
+    L += ['### ' + judul, '', '| Klip | Gerak | Dipakai | Ruang |', '|---|---|---|---|']
     for k, v in P['preset'].items():
-        if isinstance(v, dict) and v.get('k') == g: L.append('| `tripo:%s` | %s | %s |' % (k, nama(v), pakai.get('tripo:' + k, '')))
+        if isinstance(v, dict) and v.get('k') == g: L.append('| `tripo:%s` | %s | %s | %s |' % (k, nama(v), pakai.get('tripo:' + k, ''), rg('tripo:' + k)))
     L.append('')
 L.append('Kolom "Dipakai" = berapa kali muncul di `tentara.json` semua episode. Yang kosong belum pernah dicoba: periksa dulu di galeri sebelum memutar tulang sendiri.')
 open(os.path.join(R, 'motion/PUSTAKA-GERAK.md'), 'w').write('\n'.join(L) + '\n')

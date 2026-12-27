@@ -57,6 +57,19 @@ Episode 047–059: tugas dan catatan khususnya ada di `motion/TUGAS-047-059.md`.
    - `cek-tembus.cjs <EP> --adegan <nama> --tangan 48`.
    Lihat gambarnya, lalu beri tanda ✓ di baris adegan itu di `rencana.md`. Adegan yang sudah ✓ tidak dipotret lagi, kecuali diubah atau kena aturan no. 2. Gerbang akhir (langkah 9) cukup dibaca teksnya.
 
+## 3b. Cegah tembus: tabel "Orang dan jarak" di `rencana.md` (wajib 056 ke atas)
+Satu baris per orang per adegan, dicek `cek-alur.py`. Kolom pertama nama orang, bukan nomor.
+
+| Orang | Adegan | Gerak | Tempat | Benda terdekat | Jarak (m) |
+|---|---|---|---|---|---|
+| penembak | 3 | ⚔berdiri-bidik | luas | tembok karung | 1,6 depan |
+| pilot | 4 | tripo:sit + duduk | sempit: lorong-pengebom-43 duduk[0] | - | - |
+| - | 5 | - | - | - | - |
+
+- Jarak harus lebih besar dari kolom **Ruang** gerak itu di `PUSTAKA-GERAK.md`, kecuali yang memang disentuh: `+ duduk`, `+ pegang`, atau fungsi `raih.js` (`+ pijak`, `+ tekuk`, `rangkak`).
+- Ruang sempit (kokpit, kapal selam, parit, kabin): titik dari `node motion/tools/titik.mjs <kunci>`, gerak duduk atau pegang; gerak berayun bebas ditolak. Ruang buatan sendiri: tulis `tanpa titik stok`.
+- Sebelum juri lembar kasar (055 ke atas): `node motion/tools/cek-tembus.cjs <EP> --potret 16` harus NEMBUS 0, kalau tidak `juri.py siap` berhenti. Cara mengecualikan salah lapor ada di kepala alat itu.
+
 ## 4. Yang membuat lama, jangan diulang
 - Potret satu detik per perintah. `intip.sh` memotret 6–12 detik sekaligus, sekitar setengah menit.
 - Menulis ulang peluru, selongsong, rel kamera, jam, ledakan, air, asap, tanah, pohon. Semuanya ada di kit.

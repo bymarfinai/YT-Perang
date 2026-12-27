@@ -30,6 +30,25 @@ Kolom "di bawah 2": bagian dari 270 adegan. Kolom sebab: jumlah adegan yang alas
 
 Nilai seluruh video (F sampai J) yang tertahan di bawah 2 pada penilaian terakhir: 055: G Utas dan penutup 1/1, H Suasana 1/1, I Irama 1/2, J Puncak 1/1.
 
+### Yang menembus, dan sebabnya
+
+14 temuan dari episode 053, 055. Dicatat otomatis oleh `cek-tembus.cjs` (termasuk yang akhirnya dibetulkan). **Hindari pasangan gerak dan tempat ini di tabel "Orang dan jarak".** Tembus = syarat mutlak: nilai 9 pun tidak lulus.
+
+| Bagian badan | Menembus | Berapa kali | Contoh (gerak dan benda) |
+|---|---|---|---|
+| sepatu | bagian tempatnya (dinding, lantai, ambang) | 3 | 053 no. 1: gerak tidak tercatat lewat kokpit-pengamat-75; 053 no. 9: gerak tidak tercatat lewat geladak-induk-75; 053 no. 21: gerak tidak tercatat lewat kokpit-pengamat-75 |
+| dada | badan orang lain | 2 | 055 no. 18: ⚔pincang-siaga lewat badan orang lain; 055 no. 18: tripo:walk lewat badan orang lain |
+| lengan bawah | bagian tempatnya (dinding, lantai, ambang) | 2 | 055 no. 13: tripo:idle (pegang) lewat lorong-pengebom-43; 055 no. 15: tripo:hurt lewat lorong-pengebom-43 |
+| perut | bagian tempatnya (dinding, lantai, ambang) | 1 | 055 no. 6: tripo:look_around lewat lorong-pengebom-43 |
+| batok kepala | bagian tempatnya (dinding, lantai, ambang) | 1 | 055 no. 1: tripo:idle lewat lorong-pengebom-43 |
+| betis | badan orang lain | 1 | 053 no. 1: gerak tidak tercatat lewat badan orang lain |
+| paha | bagian tempatnya (dinding, lantai, ambang) | 1 | 053 no. 1: gerak tidak tercatat lewat kokpit-pengamat-75 |
+| perut | badan orang lain | 1 | 053 no. 12: gerak tidak tercatat lewat badan orang lain |
+| lengan atas | badan orang lain | 1 | 053 no. 12: gerak tidak tercatat lewat badan orang lain |
+| lengan bawah | badan orang lain | 1 | 053 no. 12: gerak tidak tercatat lewat badan orang lain |
+
+Gerak yang paling sering tembus: `tripo:look_around` (1), `tripo:idle` (1), `⚔pincang-siaga` (1), `tripo:idle (pegang)` (1), `tripo:walk` (1). Ruang tiap gerak ada di `motion/PUSTAKA-GERAK.md`.
+
 ## 3. Perbaikan yang terbukti menaikkan nilai, dan yang tidak
 
 Dari 30 perbaikan yang diusulkan juri, dikerjakan, lalu dinilai ulang juri baru (055). "Berhasil" = kedua juri memberi nilai yang dijanjikan.

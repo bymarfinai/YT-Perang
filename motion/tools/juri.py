@@ -61,6 +61,13 @@ def lembar_resep(rs, tuju):  # gambar kecil resep dari motion/resep/kamera.jpg, 
     I.save(tuju, quality=85); return True
 def boleh(n, tercatat=False):  # revisi ke-n sudah punya rencana 'jalan ke 9' yang memenuhi syarat?
     p = f'{ED}/jalan.json'; return os.path.exists(p) and any(x['gerbang'] == JENIS and x['dari_skor_riwayat'] == n and (x['boleh'] or tercatat) for x in json.load(open(p))['putaran'])
+def tembus():  # 055 ke atas: orang tidak boleh menembus apa pun SEBELUM juri dipanggil (user, 27 Des 2026). Hasilnya dari cek-tembus.cjs cara ketat pada halaman yang sama persis
+    P, H = f'{O}/cek-tembus-ketat.json', f'{O}/index.html'; cara = f'node motion/tools/cek-tembus.cjs {EP} --potret 16'
+    if not os.path.exists(P): return f'cek tembus belum dijalankan: {cara}'
+    x = json.load(open(P)); kini = hashlib.sha1(b''.join(open(f, 'rb').read() for f in [H] + sorted(glob.glob(f'{O}/*.js')))).hexdigest() if os.path.exists(H) else ''; belum = [a for a in x['semua'] if a not in x['adegan']]; kena = {a: v for a, v in x['adegan'].items() if v}
+    if x['sidik'] != kini: return f'halaman berubah sesudah cek tembus terakhir, jalankan lagi: {cara}'
+    if belum: return f'cek tembus baru sebagian (belum: {", ".join(belum)}), jalankan tanpa --adegan: {cara}'
+    if kena: return f'masih ada yang tembus, harus NEMBUS 0 dulu: ' + '; '.join(f'{a}: {v[0]["apa"]}' + (f' (gerak {v[0]["gerak"]})' if v[0].get('gerak') else '') + (f' +{len(v) - 1} lagi' if len(v) > 1 else '') for a, v in kena.items())
 def siap():
     if BARU:
         if subprocess.call([sys.executable, f'{R}/motion/tools/cek-resep.py', EP]) or subprocess.call([sys.executable, f'{R}/motion/tools/cek-alur.py', EP]): sys.exit(1)
@@ -70,6 +77,8 @@ def siap():
         elif riw and lalu.get('lulus'): alasan = f'{JENIS} sudah lulus, jangan dinilai lagi'
         elif riw and not boleh(len(riw)): alasan = f'revisi belum punya "jalan ke 9" yang boleh (perkiraan >= 9,3): juri.py jalan {EP}{" --kasar" if KASAR else ""} --pilih "..."'
         elif riw and not KASAR and not ULANG: alasan = 'revisi video jadi hanya menilai ulang adegan yang diubah: pakai --adegan <nomor,nomor>'
+        tb = tembus()
+        if tb: sys.exit('BERHENTI: ' + tb)
         if alasan and not IZIN: sys.exit('BERHENTI: ' + alasan)
         if IZIN and riw and not boleh(len(riw), True): sys.exit(f'BERHENTI: izin user melewati batas putaran dan syarat 9,3, tapi pilihannya tetap harus tercatat dulu supaya janjinya bisa dicek: juri.py jalan {EP}{" --kasar" if KASAR else ""} --pilih "..."')
     shutil.rmtree(M, ignore_errors=True); K = {}
