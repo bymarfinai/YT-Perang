@@ -112,7 +112,7 @@ function rakit() {
   const NR = nilaiResep(C.find(c => c.nama === 'main') ? (C.some(c => c.ref === 'HEAD') ? 'HEAD' : 'main') : 'HEAD'), D = [...M.values()];
   for (const a of D) {
     if (a.j === 'benda' || a.j === 'komponen interior') { const d = NAMA[a.k]; if (d) { a.n = d.n; if (d.kel) a.kel = d.kel; a.ket = [d.acuan && 'mirip ' + d.acuan, SISI[a.k] && 'ada versi ' + [...SISI[a.k]].join(' + ')].filter(Boolean).join(' · '); a.status = STATUS_ASET(d.kit); a.kit = d.kit; } else if (SISI[a.k]) a.ket = 'ada versi ' + [...SISI[a.k]].join(' + '); }
-    if (a.j === 'suara') { const g = NS.diganti[a.k], v = NS.versi[a.k]; a.status = g ? 'dinilai user kurang, pakai ' + g : NS.bagus.includes(a.k) ? 'disetujui user (27 Des)' : v && !NS.bagus.includes(a.k + '@' + v) ? 'dibuat ulang, versi ' + v + ' belum dinilai user' : v ? 'disetujui user' : 'belum dinilai user'; a.usang = !!g; }
+    if (a.j === 'suara') { const g = NS.diganti[a.k], v = NS.versi[a.k]; a.status = g ? 'dinilai user kurang, pakai ' + g : NS.bagus.includes(a.k) || NS.bagus.includes(a.k + '@' + (v || 2)) ? 'disetujui user (27 Des)' : v && !NS.bagus.includes(a.k + '@' + v) ? 'dibuat ulang, versi ' + v + ' belum dinilai user' : v ? 'disetujui user' : 'belum dinilai user'; a.usang = !!g; }
     if (a.j === 'kamera' || a.j === 'suasana') { const n = NR[a.j + '|' + a.k]; a.nilai = n ? { pakai: n.pakai, S: n.rS, E: n.rE, user: n.rU, gabung: n.gabung, ep: n.ep } : null; a.ket = (n ? n.teks : 'belum dipakai adegan mana pun') + ' · ' + a.ket; a.status = 'disetujui user (27 Des)'; }
     a.ket = a.ket || KATA.ket[a.j + '|' + a.k] || '';
     if (!a.status) a.status = a.ada.includes('main') ? ((KATA.status.find(([p]) => a.letak.startsWith(p)) || [])[1] || '') : 'belum di main';
