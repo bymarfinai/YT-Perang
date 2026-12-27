@@ -163,7 +163,7 @@ Pengganti klip kaget tanpa senapan, supaya senapan tidak hilang sebentar saat di
 ## Gerak racikan (tanpa kredit Tripo)
 Gerak yang tidak ada di preset Tripo dibuat dari klip Tripo yang sudah ada: `node tools/tripo/racik-gerak.cjs [nama]`. Resepnya di `tools/tripo/racik/*.js`, dijalankan di halaman galeri, lalu dipanggang ke format `padat.mjs` (`assets/gerak/tripo/<nama>.json`). Jadi galeri, `uji-gerak.cjs`, dan `panggang-tokoh.cjs` langsung bisa membacanya (`tripo:<nama>`). Di `preset.json` entrinya ditandai `"racik"`, dan `padat.mjs` melewatinya.
 
-**Status: belum disetujui user sebagai stok** (pratinjau 27 Des 2026). Jangan dipasang ke episode.
+**Status: kelompok 1–7 disetujui user sebagai stok (27 Des 2026)**: pakai ini dulu sebelum membuat gerak baru, dan jangan ubah geraknya tanpa izin user. Pratinjau adegannya tetap harus disetujui sebelum dipasang ke episode. Kelompok sesudahnya belum disetujui sampai dinyatakan.
 
 | Klip | Isi | Dari |
 |---|---|---|
@@ -179,7 +179,7 @@ Gerak yang tidak ada di preset Tripo dibuat dari klip Tripo yang sudah ada: `nod
 - **Batasan**: tokoh berjubah panjang (`raja`) waktu turun: ujung jubah belakang masuk anak tangga di atasnya 3,2 cm saat lutut menekuk. Jubahnya ikut paha (stok yang disetujui, tidak diubah). Untuk tokoh seperti itu, pakai bidikan yang tidak memperlihatkan ujung jubah, atau minta izin user untuk mengubah jubahnya.
 - Lembar kontak dan potret dekat: buat galeri dengan `--klip tripo:naik_tangga,tripo:turun_tangga`, lalu potret dari samping dan dari depan serong.
 
-### Kelompok 1: pindah tempat (27 Des 2026, belum disetujui user)
+### Kelompok 1: pindah tempat (27 Des 2026, disetujui user)
 Resep di `tools/tripo/racik/pindah.js`, daftarnya `tools/tripo/racik/daftar.cjs`, alat bersama `tools/tripo/racik/alat.js` (`window.__RK`: telapak rata, IK kaki dan lengan, langkah, jejak, genggam, panggang). Racik: `node tools/tripo/racik-gerak.cjs <nama,…>`. Uji umum untuk semua racikan: `node tools/tripo/uji-racik.cjs <galeri> [klip,…] [--tokoh 0,1,…]` (lantai, tangga, benda di klip, pasangan; sol, badan, dan orang 1,5 cm, geser 0,6 cm/frame).
 
 | Klip | Jenis | Isi |
@@ -202,7 +202,7 @@ Resep di `tools/tripo/racik/pindah.js`, daftarnya `tools/tripo/racik/daftar.cjs`
 - **Batasan**: tangga tegak di tokoh berbahu lebar (`raja`, 99): kelingking menyentuh tiang 1,8–1,9 cm, karena tangannya jatuh lebih ke luar. Tiangnya sudah dilebarkan ke ±0,37; untuk tokoh seperti ini pakai tangga lebih lebar atau bidikan yang tidak memperlihatkan tangan. Turun tangga biasa: batasan jubah `raja` di atas tetap berlaku.
 
 
-### Kelompok 2: duduk dan bangun (27 Des 2026, belum disetujui user)
+### Kelompok 2: duduk dan bangun (27 Des 2026, disetujui user)
 Resep `tools/tripo/racik/duduk.js`. Semua sekali main kecuali `tidur` dan `terbaring_luka` (berulang).
 
 | Klip | Isi |
@@ -220,7 +220,7 @@ Resep `tools/tripo/racik/duduk.js`. Semua sekali main kecuali `tidur` dan `terba
 - Perbaikan 27 Des 2026 untuk semua racikan: tinggi sol kiri dan kanan dipisah (`K.a0s`). Sebelumnya telapak kiri melayang ±1 cm saat diam. Klip kelompok 1 sudah diracik ulang.
 
 
-### Kelompok 3: dua orang (27 Des 2026, belum disetujui user)
+### Kelompok 3: dua orang (27 Des 2026, disetujui user)
 Resep `tools/tripo/racik/dua.js`. Tiap gerak terdiri dari dua klip dengan titik asal yang sama: `<nama>_a` (tokoh utama, di asal, menghadap +z) dan `<nama>_b` (pasangan). Di adegan, pasang kedua tokoh di titik asal yang sama dan putar kedua klip bersamaan. Klip `_a` membawa `meta.pasangan` (galeri memutar keduanya) dan `meta.sentuh` (bagian yang memang bersentuhan, tidak dihitung tembus).
 
 | Gerak | Isi |
@@ -236,7 +236,7 @@ Resep `tools/tripo/racik/dua.js`. Tiap gerak terdiri dari dua klip dengan titik 
 - Tokoh pasangan di galeri tampil tanpa muka (tampilan galeri saja).
 - Perbaikan alat: galeri memasang tokoh pasangan berurutan (dulu dua panggilan bersamaan membuat dua tokoh pasangan dan uji membaca yang diam); `K.putarAsal(yaw, C)` memutar seluruh pose di sekitar titik C; `K.tertinggi()`.
 
-### Kelompok 4: pintu dan benda (27 Des 2026, belum disetujui user)
+### Kelompok 4: pintu dan benda (27 Des 2026, disetujui user)
 Resep `tools/tripo/racik/benda.js`. Benda diletakkan dulu (ada di `meta.benda` klip, ukurannya meter), tangan menyusul. Di adegan, pasang aset seukuran di titik yang sama.
 
 | Gerak | Isi |
@@ -260,7 +260,7 @@ Resep `tools/tripo/racik/benda.js`. Benda diletakkan dulu (ada di `meta.benda` k
 - Batasan: pintu dan meja di klip berupa kotak; gagang `tarik_pintu` tegak. Tokoh 59 (berjanggut) minum dengan botol 2 cm dari janggut. Hasil panggang sedikit berbeda tiap kali dijalankan (bukan karena perubahan alat), jadi klip lama tidak dipanggang ulang tanpa perlu.
 - Galeri: kelompok `benda` ("Pintu & benda") ditambahkan di `tools/tripo/preset.json`; tanpa itu klipnya tidak muncul di pilihan dan uji gagal saat ganti tokoh.
 
-### Kelompok 5: kendaraan dan hewan (27 Des 2026, belum disetujui user)
+### Kelompok 5: kendaraan dan hewan (27 Des 2026, disetujui user)
 Resep `tools/tripo/racik/kendaraan.js`. Jip = stok `jip-40` (`tools/forma/kit-kendaraan-perang.mjs`), dibangun ulang sebagai kotak di `meta.benda` dengan ukuran yang sama: pusat jip di x −1,15, z 0,1 dari tokoh; lantai 51,5 cm; jok sopir 79 cm (sudut membulat r 7 cm, seperti kursi di kit); setir r 20 cm miring 48°, pusat (−0,79; 1,15; 0,31). Kuda, unta, dan sampan belum ada di stok: di klip berupa silinder dan kotak seukuran (kuda punggung 1,55 m, unta punuk 2 m, sampan 3,6 m).
 
 | Gerak | Isi |
@@ -278,7 +278,7 @@ Resep `tools/tripo/racik/kendaraan.js`. Jip = stok `jip-40` (`tools/forma/kit-ke
 - Batasan (belum lulus): tokoh 4 (barang gantung di pinggang) menembus jok dan bangku 2–5 cm; tokoh 59 (`raja`, mantel panjang) menembus pelana dan bangku 2–3 cm, dan lututnya kena dasbor jip; tokoh 99 lututnya kena dasbor saat `naik_jip`/`turun_jip` (6 cm); 66 dan 99 ambles 2 cm ke bangku sampan. Kabin jip-40 memang sempit: tokoh berbadan besar perlu jok dimundurkan di adegan. `duduk_kursi` di 59 juga sudah 2,2 cm sejak kelompok 2. Ujung sepatu kanan menyentuh dinding jip 0,9 cm saat naik.
 - Galeri: kelompok `kendaraan` ("Kendaraan & hewan") di `tools/tripo/preset.json`.
 
-### Kelompok 6: ngobrol (27 Des 2026, belum disetujui user)
+### Kelompok 6: ngobrol (27 Des 2026, disetujui user)
 Resep `tools/tripo/racik/ngobrol.js`. Badan atas dari `tripo:idle`, telapak di tempat; kepala dan tangan digerakkan di atasnya. Tangan yang dekat muka memakai titik dari kulit kepala tokoh sendiri (dagu = kulit kepala terendah di depan leher), dan membawa `meta.tangan` supaya penghindar tabrakan galeri tidak mendorongnya menjauh dari muka.
 
 | Gerak | Isi |
@@ -295,7 +295,7 @@ Resep `tools/tripo/racik/ngobrol.js`. Badan atas dari `tripo:idle`, telapak di t
 - Batasan: ekspresi muka tidak diubah (pakai `engine/muka-tripo.js` di adegan, mis. marah untuk `berdebat`). Ujung jari `berbisik` menyentuh janggut tokoh 59. Lawan bicara tidak ada di klip.
 - Galeri: kelompok `ngobrol` ("Ngobrol") di `tools/tripo/preset.json`.
 
-### Kelompok 7: kerja (27 Des 2026, belum disetujui user)
+### Kelompok 7: kerja (27 Des 2026, disetujui user)
 Resep `tools/tripo/racik/kerja.js`. Benda dulu, tangan menyusul ke gagangnya (`genggam()`: batang di sisi telapak, jari tegak lurus batang); semua benda ada di `meta.benda` (meter).
 
 | Gerak | Isi |
@@ -309,6 +309,28 @@ Resep `tools/tripo/racik/kerja.js`. Benda dulu, tangan menyusul ke gagangnya (`g
 - Batasan: benda masih kotak dan silinder (belum ada palu, gergaji, sumur, atau joran di stok aset; pakai aset seukuran di titik yang sama). Palu dan gergaji tidak diuji tabrakan dengan papan. Jempol kiri menempel ke papan tepat di batas uji (1,5 cm).
 - Galeri: memakai kelompok `kerja` yang sudah ada di `tools/tripo/preset.json`.
 - Ketujuh kelompok selesai tanpa kredit Tripo: semua gerak punya dasar klip Tripo yang ada atau dibangun dari pose diam.
+
+### Kelompok 8: gerak naskah 055–059 (27 Des 2026, belum disetujui user)
+Diminta user sesudah kelompok 1–7 disetujui. Resep `tools/tripo/racik/tolong.js`, kelompok galeri `naskah`. Gerak berpasangan memakai aturan kelompok 3: semua klip satu gerak punya titik asal yang sama, `_a` di asal menghadap +z.
+
+| Gerak | Naskah | Isi |
+|---|---|---|
+| `balut_a` / `balut_b` (siklus 2,4 dtk) | 055 | `_b` duduk di peti 42 cm menyodorkan lengan kiri; `_a` berlutut satu kaki, tangan kanan memutar gulungan perban mengelilingi lengan bawah `_b` (tiga lilitan), tangan kiri menyangga pergelangannya |
+| `ambang_a` / `ambang_b` (4,5 dtk) | 055 | `_a` melangkahkan kaki kanan melewati ambang pintu 10 cm sambil bertumpu di kusen dan condong ke luar; `_b` di belakang-kiri meraih tali ransel `_a` dan menarik sambil mundur, `_a` melangkah balik. Tinggi telapak `_a` dihitung dari letaknya terhadap ambang, supaya tidak tersandung |
+| `mengecat` (siklus 1,6 dtk) | 056 | kuas disapukan naik-turun di dinding atau lambung, kaleng cat di tangan kiri |
+| `menahan_dahan` (siklus 3 dtk) | 056 | agak merunduk menahan dahan berdaun di atas kepala dengan dua tangan, kepala menengadah, dahan bergoyang sedikit |
+| `kemudi_a` / `kemudi_b` / `kemudi_c` (4,5 dtk) | 057 | gerak tiga orang pertama: pilot duduk dengan dua tangan di roda kemudi, dua penolong berdiri di kiri dan kanan depan kursi dengan dua tangan di tanduk roda; tuas ditarik bersama ke arah pilot (pesawat naik), badan menahan tenaga, lalu ditahan |
+| `angkat_tangan` (4 dtk) | 057 | menyerah: tangan naik lewat depan dada ke atas kepala, telapak terbuka ke depan, ditahan sambil sedikit gemetar |
+| `tarik_air_a` / `tarik_air_b` (4,5 dtk) | 058 | `_a` berlutut dua kaki di tepi geladak 1,1 m, membungkuk meraih kedua pergelangan `_b`, lalu menarik sambil menegakkan badan; `_b` di air setinggi dada, terangkat sampai dadanya di tepi geladak |
+| `gendong_a` / `gendong_b` (siklus 1,4 dtk, 0,3 m/dtk) | 059 | `_a` berjalan membungkuk menggendong `_b` di punggung (di belakang ransel), tangan menahan paha; lengan `_b` melingkar di depan bahu, kaki menggantung di samping |
+| `bercukur` (siklus 2,4 dtk) | 059 | di depan cermin, kepala menoleh dan menengadah, pisau cukur turun di pipi kanan dua kali, jari kiri menahan pipi kiri |
+| memapah orang jalan | 059 | sudah ada di kelompok 3: `memapah_a` / `memapah_b` |
+
+- Galeri dan uji sekarang bisa memutar lebih dari satu tokoh pasangan: `meta.pasangan` boleh berupa daftar nama klip (`kemudi_a` membawa `kemudi_b` dan `kemudi_c`). `window.__pasanganSemua()` memberi semua tokoh pasangan, `__pasangan()` tetap yang pertama.
+- `tarik_air`: galeri belum bisa menggambar lantai berlubang, jadi geladaknya panggung 1,1 m (`benda`), dan `_a` berlutut di atasnya (`berlutut1(..., {y0})`). Permukaan air di 0,93 m hanya gambar.
+- Jangkauan lengan tokoh stok hanya sekitar 42 cm (kepala besar, bahu rendah). Benda yang dipegang harus dekat; ini yang menentukan jarak antarorang di gerak berpasangan.
+- Uji 27 Des 2026: 15 klip lulus di cetakan, `pejuang`, `inggris`, `baret`, 59, 66, 74, dan 99. Tokoh 4 (`opa`) masih kena di tiga klip: barang gantung di pinggangnya menembus peti `balut_b` (11 cm) dan kursi `kemudi_a` (4 cm), dan menyentuh tepi geladak di `tarik_air_b` (2 cm). Di adegan, pakai tokoh lain untuk peran itu atau sembunyikan barangnya. Kursi dan peti dibuat dangkal (30 cm) dan memakai `meta.jok` dengan `jokMaks: .14` (galeri boleh mengangkat tokoh tebal sampai 14 cm, bawaannya 7 cm), supaya paha dan betis tokoh tebal tidak ambles. Klip lama (`salaman_a`, `serah_terima_a`, `bopong_a`, `memapah_a`, `angkat_peti_a`, `naik_jip`, `berkuda`) diuji ulang sesudah galeri bisa memutar banyak pasangan, dan hasilnya sama seperti sebelumnya.
+- Batasan: benda masih kotak, silinder, dan bola (pintu, kuas, dahan, pisau cukur, roda kemudi; pakai aset seukuran di titik yang sama). Perban tidak ikut memanjang saat dililit, dan cat tidak menempel di dinding.
 
 ## Urutan per frame
 ```js

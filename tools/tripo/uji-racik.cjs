@@ -17,7 +17,7 @@ const RINCI = process.argv.includes('--rinci');   // --rinci: tulis juga titik k
     await p.goto('file://' + path.resolve(HTML)); await p.waitForFunction(() => window.__siap, null, { timeout: 120000 });
     if (tk) { await p.evaluate(n => __tokoh(n), tk); await p.waitForFunction(() => window.__siap, null, { timeout: 120000 }); }
     const daftar = PILIH ? PILIH.split(',') : await p.evaluate(() => __daftar.filter(n => __K[n] && __K[n].kakiTetap)), out = [];
-    for (const n of daftar) { await p.evaluate(n => __pilih(n), n); if (await p.evaluate(n => !!__K[n].pasangan, n)) await p.waitForFunction(() => window.__pasangan && __pasangan(), null, { timeout: 60000 });
+    for (const n of daftar) { await p.evaluate(n => __pilih(n), n); if (await p.evaluate(n => !!__K[n].pasangan, n)) await p.waitForFunction(() => window.__pasangan && __pasangan() && (!window.__pasanganSemua || __pasanganSemua()), null, { timeout: 60000 });
       out.push(await p.evaluate(({ n, BATAS, RINCI }) => {
       const T = THREE, R = __R, k = R.k, KL = __K[n], v = new T.Vector3();
       const titik = []; __M.updateMatrixWorld(true);
@@ -34,8 +34,8 @@ const RINCI = process.argv.includes('--rinci');   // --rinci: tulis juga titik k
       let kena = ''; const sdf = (P, t, bag) => { let d = lantai(P), d2 = 9; kena = 'lantai'; benda.forEach((b, i) => { if (b.uji === false) return; const f = b.f ? b.f[Math.min(b.f.length - 1, Math.round(t * 30))] : null, x = sdfB(b, P, f); if (b.re && b.re.test(bag)) { d2 = Math.min(d2, x); return; } if (x < d) { d = x; kena = 'benda' + i; } }); return [d, Math.min(d, d2)]; };
       // pasangan: kapsul per tulang
       const KP = [['Hips', 'Spine2', .13], ['Spine2', 'Neck', .14], ['Neck', 'Head', .06], ['LeftUpLeg', 'LeftLeg', .075], ['RightUpLeg', 'RightLeg', .075], ['LeftLeg', 'LeftFoot', .05], ['RightLeg', 'RightFoot', .05], ['LeftArm', 'LeftForeArm', .045], ['RightArm', 'RightForeArm', .045], ['LeftForeArm', 'LeftHand', .038], ['RightForeArm', 'RightHand', .038]];
-      const M2 = KL.pasangan && __pasangan(), tb2 = {}; if (M2) M2.traverse(o => { if (o.isBone) tb2[YTGerakLapis.nm(o.name)] = o; });
-      const reS = KL.sentuh ? new RegExp(KL.sentuh) : null, kaps = () => KP.map(([a, b2, r]) => [tb2[a].getWorldPosition(new T.Vector3()).multiplyScalar(k), tb2[b2].getWorldPosition(new T.Vector3()).multiplyScalar(k), r, a]).concat([[tb2.Head.getWorldPosition(new T.Vector3()).multiplyScalar(k).add(new T.Vector3(0, .09, 0)), tb2.Head.getWorldPosition(new T.Vector3()).multiplyScalar(k).add(new T.Vector3(0, .09, 0)), .1, 'Head']]);
+      const MS = KL.pasangan ? (window.__pasanganSemua ? __pasanganSemua() : [__pasangan()]) : null, M2 = MS && MS[0], TB = (MS || []).map(M => { const tb = {}; M.traverse(o => { if (o.isBone) tb[YTGerakLapis.nm(o.name)] = o; }); return tb; });   // satu atau lebih tokoh pasangan
+      const reS = KL.sentuh ? new RegExp(KL.sentuh) : null, kaps = () => TB.flatMap((tb2, ip) => KP.map(([a, b2, r]) => [tb2[a].getWorldPosition(new T.Vector3()).multiplyScalar(k), tb2[b2].getWorldPosition(new T.Vector3()).multiplyScalar(k), r, (ip ? ip + ':' : '') + a]).concat([[tb2.Head.getWorldPosition(new T.Vector3()).multiplyScalar(k).add(new T.Vector3(0, .09, 0)), tb2.Head.getWorldPosition(new T.Vector3()).multiplyScalar(k).add(new T.Vector3(0, .09, 0)), .1, (ip ? ip + ':' : '') + 'Head']]));
       const dKap = (P, [a, b2, r]) => { const ab = b2.clone().sub(a), u = Math.max(0, Math.min(1, P.clone().sub(a).dot(ab) / (ab.lengthSq() || 1))); return P.distanceTo(a.clone().addScaledVector(ab, u)) - r; };
       const dur = __dur(), N = Math.round(dur * 30) + 1, laju = KL.jenis === 'siklus' && KL.laju ? new T.Vector3(...KL.laju) : null;
       const r = { n, sol: 0, badan: 0, orang: 0, bagBadan: '', bagOrang: '', tSol: 0, tBadan: 0, tOrang: 0, geserBola: 0, geserTumit: 0, napak: 0 };
