@@ -11,6 +11,8 @@ Patokan mutu: **nilai minimal 9 di `motion/KARTU-SKOR.md`**, setara 039 dan 041 
 3. **Jangan `npm install` di repo**: itu memasang Playwright versi lain dan semua alat potret mati.
 
 ## 2. Yang dibaca (cukup ini)
+
+Episode 056 ke atas: baca `motion/PESAN-SESI.md` utuh paling dulu (diperiksa `cek-resep.py`).
 | Baca | Untuk |
 |---|---|
 | **`motion/KARTU-SKOR.md`** + `qa/contoh-adegan/patokan-*.jpg` (lihat keempatnya dulu, sebelum membaca yang lain) | wujud nilai 9, isi `rencana.md`, tiga gerbang, cara memakai juri |
