@@ -1,0 +1,37 @@
+{
+ "putaran": [
+  {
+   "gerbang": "kasar",
+   "ke": 1,
+   "dari_nilai": 6.81,
+   "dari_skor_riwayat": 1,
+   "pilih": "2:A,2:C,8:A,8:C,15:A,15:C,9:D,3:C,12:A,14:A,8:E,4:C,15:E,16:A,14:D,1:B,16:B,9:A,9:C,14:C,14:S,8:S,2:S,9:S,16:S,12:S,1:A,1:C,17:A,6:A,6:C,12:C,18:A,19:A",
+   "perkiraan": 8.27,
+   "sudut_perkiraan": 0.66,
+   "boleh": false,
+   "waktu": "2026-12-27 04:34"
+  },
+  {
+   "gerbang": "kasar",
+   "ke": 2,
+   "dari_nilai": 6.81,
+   "dari_skor_riwayat": 1,
+   "pilih": "2:A,2:C,8:A,8:C,15:A,15:C,9:D,3:C,12:A,14:A,8:E,4:C,15:E,16:A,14:D,1:B,16:B,9:A,9:C,14:C,14:S,8:S,2:S,9:S,16:S,12:S,1:A,1:C,17:A,6:A,6:C,12:C,18:A,19:A,12:E,18:C,18:E,9:E,5:C,10:A,10:E,7:C,13:C,3:A,16:C,16:E,19:C,4:A,10:C,11:A,11:C,17:C,13:A,5:A,7:A,17:B,17:D,17:S,18:B,18:D,6:B,6:D,2:B,2:D,8:D,15:D,3:D,3:S,13:B,13:D,13:S,7:B,7:D,1:D,6:S",
+   "perkiraan": 9.13,
+   "sudut_perkiraan": 0.82,
+   "boleh": false,
+   "waktu": "2026-12-27 04:34"
+  },
+  {
+   "gerbang": "kasar",
+   "ke": 3,
+   "dari_nilai": 6.81,
+   "dari_skor_riwayat": 1,
+   "pilih": "1:A,1:B,1:C,1:D,1:E,1:S,2:A,2:B,2:C,2:D,2:E,2:S,3:A,3:B,3:C,3:D,3:E,3:S,4:A,4:B,4:C,4:D,4:E,4:S,5:A,5:B,5:C,5:D,5:E,5:S,6:A,6:B,6:C,6:D,6:E,6:S,7:A,7:B,7:C,7:D,7:E,7:S,8:A,8:B,8:C,8:D,8:E,8:S,9:A,9:B,9:C,9:D,9:E,9:S,10:A,10:B,10:C,10:D,10:E,10:S,11:A,11:B,11:C,11:D,11:E,11:S,12:A,12:B,12:C,12:D,12:E,12:S,13:A,13:B,13:C,13:D,13:E,13:S,14:A,14:B,14:C,14:D,14:E,14:S,15:A,15:B,15:C,15:D,15:E,15:S,16:A,16:B,16:C,16:D,16:E,16:S,17:A,17:B,17:C,17:D,17:E,17:S,18:A,18:B,18:C,18:D,18:E,18:S,19:A,19:B,19:C,19:D,19:E,19:S",
+   "perkiraan": 9.53,
+   "sudut_perkiraan": 1.0,
+   "boleh": true,
+   "waktu": "2026-12-27 04:34"
+  }
+ ]
+}
