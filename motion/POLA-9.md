@@ -21,12 +21,12 @@ Kolom "di bawah 2": bagian dari 280 adegan. Kolom sebab: jumlah adegan yang alas
 
 | Kriteria | Di bawah 2 | Nilai 0 | Sebabnya (jumlah adegan, contoh) |
 |---|---|---|---|
-| **D Bersih** | 63% | 10 | 16× tangan atau genggaman tidak meyakinkan (055 lama no. 8: "usul: Semburan keluar dari corong ke arah api di bawah, bukan …"; 055 no. 9: "Perban bergerigi seperti kertas robek; muka perawat gelap dan …")<br>15× cacat lain (ekspresi salah nada, tertutup, pose kaku) (055 lama no. 7: "usul: Dinding luar dibuka dengan tepi potongan rapi, api berdiri di …"; 055 no. 3: "usul: Ganti seringai dengan mulut terbuka kesakitan, alis naik, mata …")<br>9× melayang, menembus, atau menempel di tempat yang salah (055 lama no. 1: "usul: Hilangkan lidah api yang terpotong di tepi kiri dan benda …"; 049 no. 9: "tumpukan buku seperti melayang")<br>8× muka, kepala, atau benda terpotong tepi gambar (055 lama no. 3: "usul: Muka utuh di dalam bingkai (tidak terpotong tepi kanan), alis …"; 055 no. 5: "usul: Seluruh pesawat masuk bingkai, sayap tidak terpotong dan asap …") |
-| **S Sudut** | 53% | 1 | 21× rapi tapi biasa, setinggi mata; juri minta kamera menempel di benda, rebah di lantai, atau dari mata pelakunya (055 lama no. 1: "usul: Kamera menempel di luar ambang pintu menghadap ke dalam: …"; 055 no. 1: "usul: Lensa menempel di lantai di antara selongsong, sepatu awak …")<br>3× dari belakang badan orang (049 no. 21: "dari belakang, biasa"; 049 no. 15: "dari belakang, biasa") |
-| **C Kejadian** | 53% | 12 | 25× hanya bergerak, berdiri, atau berpindah; keadaan orang dan bendanya tetap (055 lama no. 1: "usul: Awalnya tiga awak berdiri di pintu, lalu tinggal dua, akhirnya …"; 055 no. 1: "usul: Badan pesawat masih utuh di gambar awal, lalu api menjebol …") |
-| **B Satu pusat** | 51% | 0 | 18× pusatnya terlalu kecil, jauh, atau gelap (055 lama no. 6: "usul: Muka dan kedua tangan Smith keluar dari lubang palka di tengah …"; 055 no. 3: "usul: Kaki di depan digelapkan dan digeser ke tepi, orang yang luka …")<br>17× beberapa hal bersaing di layar; juri minta sisanya disingkirkan (055 lama no. 1: "usul: Pintu lompat yang terang di tengah layar dengan siluet …"; 055 no. 9: "Perban bergerigi seperti kertas robek; muka perawat gelap dan …")<br>7× benda atau muka penting tertutup kepala atau badan orang lain (055 lama no. 17: "usul: Pesawat besar memenuhi lebar layar dan garis patahnya di …"; 055 no. 5: "Asap menutupi badan pesawat, yang berubah hanya asap dan posisi.") |
-| **E Baru** | 28% | 2 | 15× mengulang jenis gambar atau benda dari adegan sebelumnya (055 lama no. 3: "usul: Ganti close-up muka dengan badan orang luka terbaring penuh di …"; 054 no. 18: "mirip adegan 7") |
-| **A Terbaca** | 17% | 1 | 21× kejadian yang disebut kalimatnya tidak kelihatan (luka, api padam, lompat, isi peti) (055 lama no. 1: "usul: Smith di depan dengan api di belakangnya, tiga awak melompat …"; 055 no. 3: "usul: Noda darah gelap di baju dan lantai, ia memegang pinggang yang …") |
+| **D Bersih** | 64% | 10 | 18× tangan atau genggaman tidak meyakinkan (055 lama no. 8: "usul: Semburan keluar dari corong ke arah api di bawah, bukan …"; 055 no. 2: "parasut menjauh tapi keadaan tetap; paha dan tangan kaku")<br>17× cacat lain (ekspresi salah nada, tertutup, pose kaku) (055 lama no. 7: "usul: Dinding luar dibuka dengan tepi potongan rapi, api berdiri di …"; 055 no. 3: "usul: luka dan perban terlihat jelas, asap merah tidak menutupi …")<br>10× melayang, menembus, atau menempel di tempat yang salah (055 lama no. 1: "usul: Hilangkan lidah api yang terpotong di tepi kiri dan benda …"; 055 no. 9: "tangan penolong melayang, tidak memegang perban")<br>10× pucat, putih, atau kabur (055 lama no. 17: "usul: Landasan abu-abu bertekstur dengan garis dan rumput …"; 055 no. 6: "panel putih terlalu terang") |
+| **S Sudut** | 53% | 1 | 22× rapi tapi biasa, setinggi mata; juri minta kamera menempel di benda, rebah di lantai, atau dari mata pelakunya (055 lama no. 1: "usul: Kamera menempel di luar ambang pintu menghadap ke dalam: …"; 055 no. 1: "usul: kamera menempel di lantai di antara selongsong, api menyambar …")<br>3× dari belakang badan orang (049 no. 21: "dari belakang, biasa"; 049 no. 15: "dari belakang, biasa") |
+| **C Kejadian** | 52% | 11 | 26× hanya bergerak, berdiri, atau berpindah; keadaan orang dan bendanya tetap (055 lama no. 1: "usul: Awalnya tiga awak berdiri di pintu, lalu tinggal dua, akhirnya …"; 055 no. 2: "usul: kursi di sebelah terisi awak ketiga di awal, ia melompat, lalu …") |
+| **B Satu pusat** | 51% | 0 | 21× beberapa hal bersaing di layar; juri minta sisanya disingkirkan (055 lama no. 1: "usul: Pintu lompat yang terang di tengah layar dengan siluet …"; 055 no. 3: "hampir diam, luka tidak terlihat, sol sepatu bersaing")<br>20× pusatnya terlalu kecil, jauh, atau gelap (055 lama no. 6: "usul: Muka dan kedua tangan Smith keluar dari lubang palka di tengah …"; 055 no. 3: "usul: sepatu yang terluka digeser ke samping sehingga wajah dan …")<br>8× benda atau muka penting tertutup kepala atau badan orang lain (055 lama no. 17: "usul: Pesawat besar memenuhi lebar layar dan garis patahnya di …"; 055 no. 3: "kaki orang lain dan sol sepatu menutupi korban") |
+| **E Baru** | 29% | 2 | 16× mengulang jenis gambar atau benda dari adegan sebelumnya (055 lama no. 3: "usul: Ganti close-up muka dengan badan orang luka terbaring penuh di …"; 055 no. 10: "usul: gambar akhir diambil dari balik peti amunisi yang pecah, bukan …") |
+| **A Terbaca** | 16% | 1 | 21× kejadian yang disebut kalimatnya tidak kelihatan (luka, api padam, lompat, isi peti) (055 lama no. 1: "usul: Smith di depan dengan api di belakangnya, tiga awak melompat …"; 055 no. 3: "usul: Noda darah gelap di baju dan lantai, ia memegang pinggang yang …") |
 
 Nilai seluruh video (F sampai J) yang tertahan di bawah 2 pada penilaian terakhir: 055 lama: G Utas dan penutup 1/1, H Suasana 1/1, I Irama 1/2, J Puncak 1/1; 055: G Utas dan penutup 1/1, H Suasana 1/1, J Puncak 1/1.
 
@@ -81,29 +81,29 @@ Tiru cara berpikirnya, bukan gambarnya. Nomor = baris `rencana.md` episode itu (
 - **043 no. 12** (12/12) *"fires all ten torpedoes,"*: sepuluh tabung penuh jadi kosong, torpedo meluncur masuk air satu-satu dalam gerak lambat
 - **051 no. 3** (12/12) *"But you don't know that. All you know is, some people in here are …"*: halaman kosong bertiang tiga; seorang tahanan digiring penjaga sampai berdiri di tiang tengah, dan regu bersenapan berbaris menghadapnya
 - **053 no. 8** (12/12) *"So he writes a note,"*: kertas kosong terisi tulisan "MOVE THESE HELICOPTER", tangannya terguncang; jarum bensin di atasnya tinggal seperempat
-- **055 no. 2** (12/12) *"three of your crew just jumped, and it's your first mission. You …"*: parasut mengembang satu, dua, tiga lalu mengecil; sepatu kita maju melewati ambang, lalu ditarik mundur; langit kosong dan sepatu di dalam → tiga parasut jauh dan satu sepatu sudah di luar ambang
 - **044 no. 3** (11/12) *"Six tanks and about two hundred and fifty men are coming at you …"*: tepi hutan yang kosong; satu tank keluar menerobos kabut, disusul lima tank lagi dan ratusan tentara, sampai seluruh lebar ladang penuh
+- **047 no. 15** (11/12) *"Then it gets dark. Engineers crawl up and strap explosives on"*: jauh → sampai di depan lensa; peledak diikat, sumbunya menyala
 
 **E Baru: gambar yang belum pernah muncul**
 
 - **043 no. 16** (12/12) *"The power's out,"*: muka bereaksi; jarum listrik di panel anjungan
 - **051 no. 12** (12/12) *"And the last group's only minutes away."*: benda tunggal; perut pesawat gelombang terakhir, dari bawah
-- **055 no. 6** (12/12) *"Maynard Smith climbs out of the turret under the plane,"*: orang mengerjakan; muka Smith muncul dari lubang bulat menara di lantai
-- **047 no. 15** (11/12) *"Then it gets dark. Engineers crawl up and strap explosives on"*: malam; zeni merangkak
 - **048 no. 8** (11/12) *"This is Wake Island, a tiny dot in the Pacific,"*: udara; pulau kecil di laut kosong
+- **049 no. 2** (11/12) *"The crew already jumped."*: orang mengerjakan; awak kapal selam melompat dari geladaknya sendiri
+- **055 no. 1** (11/12) *"Your bomber's on fire,"*: muka bereaksi; Smith terhuyung keluar dari pintu ruang radio, api menyembur di belakangnya Gambar: `qa/pola-9/055-01.jpg`.
 
 **S Sudut: kamera di tempat yang mengagetkan**
 
-- **049 no. 9** (11/12) *"So Tony Fasson and Colin Grazier grab everything they can,"*: tergeletak di atas meja di belakang tumpukan
 - **050 no. 4** (11/12) : di balik lensa teropong pengintai, lalu di sampingnya
 - **047 no. 19** (11/12) *"while another 88 gets in behind it."*: di atas bahu pengisi peluru
 - **048 no. 11** (11/12) *"The ships turn. They come closer. And closer."*: lewat teropong pengamat
+- **049 no. 9** (11/12) *"So Tony Fasson and Colin Grazier grab everything they can,"*: tergeletak di atas meja di belakang tumpukan
 - **053 no. 1** (11/12) *"You're flying a plane with two seats, your wife and five kids are in …"*: di antara kursi depan dan kursi belakang, menempel di sandaran kursi ayah, lalu berbalik di tempat
 
 **B Satu pusat: satu hal yang langsung ditangkap mata**
 
 - **044 no. 1** (11/12) *"You're standing on a burning tank destroyer. It could blow up any …"*: satu tentara muda di atas kendaraan tempur yang terbakar, dari depan, api setinggi orang di belakangnya
-- **049 no. 2** (11/12) *"The crew already jumped."*: awak kapal selam melompat dari geladaknya sendiri
+- **055 no. 6** (11/12) *"Maynard Smith climbs out of the turret under the plane,"*: muka Smith muncul dari lubang bulat menara di lantai Gambar: `qa/pola-9/055-06.jpg`.
 - **043 no. 11** (11/12) *"Then he's close enough. The captain, Ernest Evans,"*: muka pelaut di balik teropong
 - **047 no. 17** (11/12) *"And in the morning, it's still fighting."*: menara melawan matahari
 - **048 no. 14** (11/12) *"A destroyer called the Hayate takes a couple of hits, it blows up,"*: Hayate

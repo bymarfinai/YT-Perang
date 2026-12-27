@@ -2087,5 +2087,57 @@
 "pal": "emas",
 "nama": null
 }
+],
+"055": [
+{
+"no": 1,
+"kamera": "lensaTanah",
+"suasana": "kabin-pesawat"
+},
+{
+"no": 2,
+"kamera": null,
+"suasana": "langit-tinggi"
+},
+{
+"no": 3,
+"kamera": "lewatCelah",
+"suasana": "kabin-pesawat"
+},
+{
+"no": 4,
+"kamera": null,
+"suasana": "kabin-pesawat"
+},
+{
+"no": 5,
+"kamera": null,
+"suasana": "siang-laut"
+},
+{
+"no": 6,
+"kamera": "tegakLurus",
+"suasana": "kabin-pesawat"
+},
+{
+"no": 7,
+"kamera": null,
+"suasana": "kabin-pesawat"
+},
+{
+"no": 8,
+"kamera": "lensaTanah",
+"suasana": "kabin-pesawat"
+},
+{
+"no": 9,
+"kamera": null,
+"suasana": "kabin-pesawat"
+},
+{
+"no": 10,
+"kamera": null,
+"suasana": "kabin-pesawat"
+}
 ]
 }

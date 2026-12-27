@@ -1,0 +1,104 @@
+{
+ "putaran": [
+  {
+   "gerbang": "jadi",
+   "ke": 1,
+   "dari_nilai": 9.63,
+   "dari_skor_riwayat": 1,
+   "pilih": "9:D,9:B,10:D,4:C,8:D",
+   "adegan": [
+    "4",
+    "8",
+    "9",
+    "10"
+   ],
+   "kunci": [
+    "1",
+    "6"
+   ],
+   "jaga": {
+    "4": "ADES",
+    "8": "ABCE",
+    "9": "ACES",
+    "10": "ABCS"
+   },
+   "versi": "4d7ee818",
+   "janji": {
+    "4:C": {
+     "dari": [
+      1,
+      1
+     ],
+     "jadi": [
+      2,
+      2
+     ],
+     "ubah": [
+      "api merambat ke bibir peti, kayunya menghitam dan peluru terdepan mulai membara merah",
+      "tepi peti mulai terbakar dan peluru terdepan berubah dari kuningan ke merah membara"
+     ]
+    },
+    "8:D": {
+     "dari": [
+      1,
+      1
+     ],
+     "jadi": [
+      2,
+      2
+     ],
+     "ubah": [
+      "tabung merah terpotong di depan lensa diganti tabung kosong yang utuh terlihat menggelinding di lantai",
+      "tabung kosong dilempar terlihat jelas, lalu tangan mengambil tabung kedua dari dinding tanpa terputus"
+     ]
+    },
+    "9:B": {
+     "dari": [
+      1,
+      1
+     ],
+     "jadi": [
+      2,
+      2
+     ],
+     "ubah": [
+      "perban putih dan lengan memenuhi tengah gambar, wajah penolong blur di belakang",
+      "api belakang diredupkan, hanya perban dan muka Smith yang terang"
+     ]
+    },
+    "9:D": {
+     "dari": [
+      0,
+      0
+     ],
+     "jadi": [
+      2,
+      2
+     ],
+     "ubah": [
+      "jari penolong menggenggam gulungan perban dan melilitkannya ke lengan; tangan putih tidak lagi berupa gumpalan",
+      "jari Smith memegang ujung perban dan melilitkannya rapat di lengan korban"
+     ]
+    },
+    "10:D": {
+     "dari": [
+      1,
+      1
+     ],
+     "jadi": [
+      2,
+      2
+     ],
+     "ubah": [
+      "gambar akhir tidak meredup: awak, api, dan peluru pecah tetap terang dan tajam sampai potong",
+      "gambar akhir lebih terang, tepi badan Smith diterangi api sehingga posenya terbaca"
+     ]
+    }
+   },
+   "perkiraan": 10.04,
+   "sudut_perkiraan": 0.65,
+   "boleh": false,
+   "waktu": "2026-12-27 08:36"
+  }
+ ]
+}

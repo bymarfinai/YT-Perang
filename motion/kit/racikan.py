@@ -145,5 +145,10 @@ def waktu_melambat(C, t, v=1.1, b=1): C(t, gedebuk(b, 34, .7), v, 0, .4, 'waktu 
 def jantung_lambat(C, a, z, v=.66, b=1): [C(a + .22 + .62 * i, jantung(b), v + .06 * i, 0, .08, 'jantung') for i in range(max(1, int((z - a - .3) / .62)))]   # 042–053: detak jantung selama gerak lambat, makin keras
 def dentuman_puncak(C, t, v=1., b=1): C.redam(t - .16, .15, .15); C(t, ledak(b, 1.8), 1.5 * v, 0, .25, 'DENTUMAN'); C(t, gedebuk(b + 1, 36, .5), 1.1 * v)   # 042–050: waktu kembali normal: sunyi sekejap lalu dentuman
 
+# ---------- panenan 055 (potongan 34 detik, 27 Des 2026), belum dinilai user ----------
+def pemadam_api(C, a, z, v=1., p=-.2, b=1): C(a, desis(z - a, b) * np.interp(T(z - a), [0, .35, .5], [.4, .5, 1]), 1.9 * v, p, .1, 'busa menyembur'); C(z - .15, desis(.35, b + 1) * np.linspace(1, 0, N(.35)), 1.6 * v, p, .1, 'habis')   # 055: pemadam api menyembur dari detik a sampai z lalu habis
+def tabung_jatuh(C, t, v=1., p=-.3, b=1): C(t, denting(b, (260, 610, 1180, 2050, 3100), .26), v, p, .25, 'tabung jatuh'); C(t, gedebuk(b + 1, 74, .10), .7 * v, p); C(t + .24, denting(b + 2, (280, 640, 1230, 2100), .18), .5 * v, p, .25, 'tabung mental')   # 055: tabung besi kosong jatuh ke lantai dan mental sekali
+def tutup_palka(C, t, v=1., b=1): C(t - .02, denting(b, (420, 960, 1800), .05), .5 * v, 0, .1, 'kunci tutup'); C(t, derit_engsel(.5, b + 1), .5 * v, 0, .1, 'engsel'); C(t + .52, denting(b + 2, (170, 390, 760, 1400), .22), .75 * v, 0, .2, 'tutup membentur lantai'); C(t + .52, gedebuk(b + 3, 70, .12), .7 * v)   # 055: tutup palka besi dibuka: kunci lepas, engsel berderit, tutupnya membentur lantai
+
 RACIKAN = {k: v for k, v in globals().items() if callable(v) and getattr(v, '__module__', '') == __name__}
 if __name__ == '__main__': print(len(RACIKAN), 'racikan:', ', '.join(sorted(RACIKAN)))
