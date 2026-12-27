@@ -30,7 +30,7 @@ Pertanyaannya: berapa ongkos tiap tahap alur `motion/PANDUAN.md` §3, dan apakah
 
 | Tahap | Ongkos (token / biaya) | Putaran betulkan | Catatan |
 |---|---|---|---|
-| 1: rencana sampai bentuk kasar | 12,6 juta token (94,5% baca ulang) / **$9,28**, **±33 menit** (12:50–13:23 UTC, 27 Des) | 2 dari 2, ditambah 3 koreksi kecil khusus nembus | perkiraan $3,6 dan 15 menit **tidak tercapai** (±2,6× biaya, ±2,2× waktu). Angka diambil sebelum penutupan sesi. Sebagian karena rencana dan ukur ruang diulang: `main` mendapat 80 gerak baru 9 menit sesudah sesi mulai. NEMBUS 0, ruang 12/12 |
+| 1: rencana sampai bentuk kasar | 12,6 juta token (94,5% baca ulang) / **$9,28**, **±30 menit** (12:50–13:20 UTC, 27 Des) | 2 dari 2, ditambah 3 koreksi kecil khusus nembus | perkiraan $3,6 dan 15 menit **tidak tercapai** (±2,6× biaya, ±2× waktu). Angka diambil sebelum penutupan sesi. Sebagian karena rencana dan ukur ruang diulang: `main` mendapat 80 gerak baru 9 menit sesudah sesi mulai. NEMBUS 0, ruang 12/12 |
 | 2: isi sampai pratinjau | – | – | – |
 
 ## Keadaan per episode (dipindah dari `AGENTS.md`, 27 Des 2026)
