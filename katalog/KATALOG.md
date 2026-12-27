@@ -26,7 +26,7 @@ Nilai resep: dari `motion/resep/asal.json` (adegan 039–053 yang memakai resep 
 | [Kit dunia dan efek (motion/kit)](#kit-dunia-dan-efek-motion-kit) | 66 | 7 |
 | [Efek suara (suara.py)](#efek-suara-suara-py) | 170 | 0 |
 | [Tekstur hasil hitungan sendiri](#tekstur-hasil-hitungan-sendiri) | 8 | 0 |
-| [Alat](#alat) | 76 | 2 |
+| [Alat](#alat) | 77 | 1 |
 
 ## Baru di cabang, belum di main
 
@@ -34,7 +34,6 @@ Sudah dibuat sesi lain tapi belum digabung. Pakai dari cabangnya (`git show orig
 
 | Jenis | Nama | Kunci | Letak | Cabang |
 |---|---|---|---|---|
-| alat | Pola 9 py | `motion/tools/pola-9.py` | `motion/tools/pola-9.py` | claude/pustaka-bersama |
 | alat | Bangkai pesawat untuk 041: aset stok dipotong jadi beberapa keping, tiap keping… | `tools/forma/bangkai-pesawat.py` | `tools/forma/bangkai-pesawat.py` | claude/perang-041-048 |
 | gerak | duduk (tripo:sit + duduk) | `054:duduk` | `motion/episodes/054-lightoller-dunkirk/tentara.json` | claude/eps-054-lightoller-dunkirk |
 | gerak | dudukl (tripo:sit + duduk) | `054:dudukl` | `motion/episodes/054-lightoller-dunkirk/tentara.json` | claude/eps-054-lightoller-dunkirk |
@@ -1446,7 +1445,7 @@ Benda 3D yang hanya ada di cabang: 40 (claude/perang-041-048, claude/cool-newton
 | motion/tools | Pasang pustaka gerak CozyClay (assets/gerak/*.json, data hasil panggang) ke folder kerja … | `motion/tools/gerak-lib.py` |  | `motion/tools/gerak-lib.py` | main +44 cabang |
 | motion/tools | Pasang semua kebutuhan jalur B di container baru (sekitar 1–2 menit), di luar repo. Aman … | `motion/tools/siap-alat.sh` |  | `motion/tools/siap-alat.sh` | main +20 cabang |
 | motion/tools | Pembungkus Chromium untuk container cloud Claude Code (tanpa GPU, root): dipakai mf.py po… | `motion/tools/chrome-cloud.sh` |  | `motion/tools/chrome-cloud.sh` | main +46 cabang |
-| motion/tools | Pola 9 py | `motion/tools/pola-9.py` |  | `motion/tools/pola-9.py` | cabang claude/pustaka-bersama |
+| motion/tools | Pola 9 py | `motion/tools/pola-9.py` |  | `motion/tools/pola-9.py` | main +1 cabang |
 | motion/tools | Potret cepat beberapa detik sekaligus. Dipanggil intip.sh; argumen: <EP> <folder> <detik,… | `motion/tools/intip.cjs` |  | `motion/tools/intip.cjs` | main +20 cabang |
 | motion/tools | Pustaka gerak py | `motion/tools/pustaka-gerak.py` |  | `motion/tools/pustaka-gerak.py` | main +6 cabang |
 | motion/tools | Rakit adegan uji aset (SERAH-TERIMA §5 tahap A) dari adegan episode yang sudah disiapkan … | `motion/tools/uji-aset.sh` |  | `motion/tools/uji-aset.sh` | main +45 cabang |
