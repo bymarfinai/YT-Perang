@@ -20,7 +20,7 @@ const CARA = { tembak: 'dibidik lalu ditembakkan', 'tembak-klip': 'dibidik lalu 
 const PS = JSON.parse(rd('tools/tripo/preset.json')), KLIP = {};
 {
   for (const [n, p] of Object.entries(PS.preset)) { const f = path.join(PRESET, n + '.json'); if (!fs.existsSync(f)) { console.warn('klip preset tidak ada:', n); continue; }
-    KLIP['tripo:' + n] = JSON.parse(fs.readFileSync(f, 'utf8')); INFO['tripo:' + n] = { k: 'tripo-' + p.k, c: 'Preset Tripo “' + n + '”.' + (p.senjata ? ' Senapan: ' + CARA[Array.isArray(p.senjata) ? p.senjata.at(-1)[1] : p.senjata] + '.' : ''), l: p.nama };
+    KLIP['tripo:' + n] = JSON.parse(fs.readFileSync(f, 'utf8')); INFO['tripo:' + n] = { k: 'tripo-' + p.k, c: (p.catatan || 'Preset Tripo “' + n + '”.') + (p.senjata ? ' Senapan: ' + CARA[Array.isArray(p.senjata) ? p.senjata.at(-1)[1] : p.senjata] + '.' : ''), l: p.nama };
     if (p.senjata) BERSENJATA['tripo:' + n] = { sikap: p.senjata, dasar: 'tripo:' + n }; }
   for (const [n, [dasar, asal]] of Object.entries(PS.bersenjata)) if (KLIP['tripo:' + dasar] && (SJ[asal] || typeof asal === 'object')) { const sj = SJ[asal] || asal; BERSENJATA[n] = { ...sj, dasar: 'tripo:' + dasar }; INFO['⚔' + n] = { k: 'tripo-senjata', c: 'Preset Tripo “' + dasar + '” + sikap senjata ' + (sj.catatan || asal) + '.', l: sj.nama }; }
 }
@@ -82,7 +82,7 @@ const V=rg?YTRagamTripo.terap(T,M,rg):null,R=GL.rig(T,M,V?{tinggi:V.tinggi}:{}),
 const bukaKlip=async n=>{const p=__K[n],b=await new Response(new Blob([Uint8Array.from(atob(p.d),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(),N=p.n,B=p.tulang.length,q=new Int16Array(b,0,B*N*4),h=new Float32Array(b.slice(B*N*8)),tm=Float32Array.from({length:N},(_,i)=>i/p.fps);
  let q4=p.tulang.map((_,b)=>{const v=new Float32Array(N*4);for(let i=0;i<4;i++){let x=0;for(let t=0;t<N;t++){x=(x+q[b*N*4+i*N+t])<<16>>16;v[t*4+i]=x/32767}}for(let t=0;t<N;t++){const o=t*4,l=Math.hypot(v[o],v[o+1],v[o+2],v[o+3]);for(let i=0;i<4;i++)v[o+i]/=l}return v});
  return()=>{let tl=p.tulang,hh=h,qq=q4;if(!AL.sama){const r=AL.klip(p.tulang,N,(f,b)=>q4[b].subarray(f*4,f*4+4),h);tl=r.tulang.map(x=>R.B[x].name);qq=r.tulang.map(x=>r.q[x]);hh=r.pinggul}
-  const tr=tl.map((nm,b)=>new T.QuaternionKeyframeTrack(san(nm)+'.quaternion',tm,qq[b]));tr.push(new T.VectorKeyframeTrack(san(R.B.Hips.name)+'.position',tm,hh));const a=MX.clipAction(new T.AnimationClip(n,(N-1)/p.fps,tr));a._jenis=p.jenis;q4=null;return a}};
+  const tr=tl.map((nm,b)=>new T.QuaternionKeyframeTrack(san(nm)+'.quaternion',tm,qq[b]));tr.push(new T.VectorKeyframeTrack(san(R.B.Hips.name)+'.position',tm,hh));const a=MX.clipAction(new T.AnimationClip(n,(N-1)/p.fps,tr));a._jenis=p.jenis;a._kakiTetap=p.kakiTetap;a._tangga=p.tangga;q4=null;return a}};
 for(const n of Object.keys(__K)){const f=await bukaKlip(n);let a=null;Object.defineProperty(KL,n,{get:()=>a||(a=f())})}if(gl!==giliran)return;
 const SR=GL.sumber(T,D.RANGKA),PD=GL.pemindah(R,SR,{acuan:D.V3['jalan-gagah']});
 // senapan: pembungkus SN (origin gagang, +y laras, +z atas), isi GLB Tripo (panjang 1 satuan = 1,12 m)
@@ -96,9 +96,12 @@ const kamKalung=[];const pasangBarang=async v=>{kamKalung.length=0;M.traverse(o=
  BR=BT.pasang(T,R,gl,id,+ke);if(b.includes('kamera'))for(const o of kamKalung)o.visible=false;const l=BR.laras();if(l){if(BT.BARANG[l.userData.barang].luar)laras=null;else{laras=l;l.position.set(0,0,0);l.quaternion.set(0,Math.SQRT1_2,Math.SQRT1_2,0);SN.add(l);l.visible=true;if(TS)TS.visible=false;R.senapan=BR.ukuran}BR.adaLaras=1}};
 if(bgs){const id=rg&&typeof rg==='string'?rg:'',L=YTBarangTangan.MILIK[id]||[];const nmB=x=>x.map(n=>YTBarangTangan.BARANG[n].nama).join(' + '),ada=new Set(L.map(nmB)),op=(v,x)=>'<option value="'+v+'">'+nmB(x)+'</option>',lain=[];for(const[q,v]of Object.entries(YTBarangTangan.MILIK))v.forEach((x,i)=>{if(!ada.has(nmB(x))){ada.add(nmB(x));lain.push([nmB(x),op(q+'#'+i,x)])}});bgs.innerHTML='<option value="">Tangan kosong</option>'+L.map((x,i)=>op(id+'#'+i,x)).join('')+'<optgroup label="Barang lain">'+lain.sort((a,b)=>a[0]<b[0]?-1:1).map(x=>x[1]).join('')+'</optgroup>';bgs.value=L.length?id+'#0':'';await pasangBarang(bgs.value);bgs.onchange=()=>pasangBarang(bgs.value).then(()=>{for(const n in KL){const a=KL[n];if(a)a._sn=null}});window.__barang=v=>{bgs.value=v;return pasangBarang(v)};window.__BR=()=>BR}
 const sk=new T.SkeletonHelper(M);sk.material.depthTest=false;sk.visible=false;S.add(sk);
+// klip racikan tangga (tools/tripo/racik-gerak.cjs): anak tangga seukuran yang dipakai klip, supaya pijakannya bisa dilihat
+let TG=null;const gambarTangga=g=>{if(TG){S.remove(TG);TG=null}if(!g)return;TG=new T.Group();const mt=new T.MeshLambertMaterial({color:'#a08260'}),mt2=new T.MeshLambertMaterial({color:'#8a6d4f'}),L=g.lebar||1,kotak=(y0,y1,z0,z1,m)=>{const b=new T.Mesh(new T.BoxGeometry(L/k,(y1-y0)/k,(z1-z0)/k),m);b.position.set(0,(y0+y1)/2/k,(z0+z1)/2/k);TG.add(b)};
+ for(let j=1;j<=g.n;j++){const y=g.arah==='naik'?j*g.h:(g.n-j)*g.h,z0=(j-1)*g.d,z1=j===g.n?z0+1.6:j*g.d;if(y>0)kotak(0,y,z0,z1,j%2?mt:mt2)}if(g.arah!=='naik')kotak(0,g.n*g.h,-1.6,0,mt2);S.add(TG)};
 let kl='',c=null,j=null,dur=1,t=0,jalan=true,sp=1,LY=1,maks={};
 const pilih=n=>{kl=n;henti();const sj0=D.SJ[n.replace(/^⚔/,'')],a=KL[sj0?sj0.dasar:n];
- if(a){c={jenis:a._jenis,tripo:a};a.play();dur=a.getClip().duration;j=sj0?GL.jadwal(sj0.sikap,dur,{}):null;t=0;maks={};document.getElementById('info').innerHTML='<b>'+(D.INFO[n].l||n.replace(/^⚔/,''))+'</b> · '+dur.toFixed(1)+' dtk · '+(c.jenis==='siklus'?'berulang':'sekali main')+'<br>'+D.INFO[n].c;return}
+ gambarTangga(a&&a._tangga);if(a){c={jenis:a._jenis,tripo:a};a.play();dur=a.getClip().duration;j=sj0?GL.jadwal(sj0.sikap,dur,{}):null;t=0;maks={};document.getElementById('info').innerHTML='<b>'+(D.INFO[n].l||n.replace(/^⚔/,''))+'</b> · '+dur.toFixed(1)+' dtk · '+(c.jenis==='siklus'?'berulang':'sekali main')+'<br>'+D.INFO[n].c;return}
  const sj=D.SJ[n.replace(/^⚔/,'')];c=D.V3[sj?sj.dasar:n];dur=(c.jenis==='sekali'?c.n-1:c.n)/c.fps;j=sj?GL.jadwal(sj.sikap,dur,{laju:sj.laju&&sj.laju>1?sj.laju:undefined}):null;t=0;maks={};
  const i=D.INFO[n];document.getElementById('info').innerHTML='<b>'+n.replace(/^⚔/,'')+'</b> · '+dur.toFixed(1)+' dtk'+(sj?' · dasar: '+sj.dasar+' + sikap senjata':'')+(i&&i.c?'<br>'+i.c.replace(/</g,'&lt;'):'')};
 const ks=document.getElementById('k');ks.onchange=()=>pilih(ks.value);
@@ -117,8 +120,8 @@ const KP={};function pose(tt){let r=dasar(tt);if(LY){let kp=KP[kl];if(!kp){kp=KP
  const s=r.s,u=GL.ukur(R,{senjata:s,sn:SN,bebas:r.bebas});u.kokang=!!(s&&s.kokang>=0);u.bidik=s?s.bidik||0:0;u.t=+r.tc.toFixed(2);if(KO&&window.__ukurKain)Object.assign(u,KO.ukur());hasil=u;return u}
 function dasar(tt){let baku=null;const sekali=c.jenis==='sekali',tc=sekali?Math.min(tt%(dur+1),dur):tt%dur;
  if(c.tripo){let D1=dur;const pasang=x=>{pulih();MX.setTime(Math.min(x,D1-1e-5));simpan();M.updateMatrixWorld(true)};
-  if(LY&&!c.tripo._kal){const ac=KL['tripo:walk'];if(ac&&ac!==c.tripo&&!ac._kal){henti();ac.play();D1=ac.getClip().duration;ac._kal=GL.siapkanKlip(R,pasang,D1);D1=dur;henti();c.tripo.play()}c.tripo._kal=GL.siapkanKlip(R,pasang,dur,{siklus:c.jenis==='siklus',acuan:ac&&ac!==c.tripo?ac._kal:null})}
-  const badan=x=>{pasang(x);if(LY)GL.terapKlip(R,c.tripo._kal,x);M.updateMatrixWorld(true)},sj1=j&&D.SJ[kl.replace(/^⚔/,'')],sk1=sj1&&sj1.sikap;
+  if(LY&&!c.tripo._kal&&!c.tripo._kakiTetap){const ac=KL['tripo:walk'];if(ac&&ac!==c.tripo&&!ac._kal){henti();ac.play();D1=ac.getClip().duration;ac._kal=GL.siapkanKlip(R,pasang,D1);D1=dur;henti();c.tripo.play()}c.tripo._kal=GL.siapkanKlip(R,pasang,dur,{siklus:c.jenis==='siklus',acuan:ac&&ac!==c.tripo?ac._kal:null})}
+  const badan=x=>{pasang(x);if(LY&&c.tripo._kal)GL.terapKlip(R,c.tripo._kal,x);M.updateMatrixWorld(true)},sj1=j&&D.SJ[kl.replace(/^⚔/,'')],sk1=sj1&&sj1.sikap;
   if(sk1==='peluk'||sk1==='tenteng'){const g=c.tripo._sn=c.tripo._sn||{};if(!g[LY])g[LY]=GL.siapkanSenjata(R,SN,sk1,badan,dur,{siklus:c.jenis==='siklus'});badan(tc);baku=g[LY](tc)}else badan(tc)}else PD.terap(c,tc,{tanah:!!LY});let s=null;SN.visible=!!j;kilat.visible=false;
  if(j){const st=j.pada(tc);st.t=tc;st.baku=baku;s=GL.senjata(R,SN,st);kilat.visible=!!(s&&s.kilat)&&!laras}
  const bw=BR&&!j&&LY&&YTBarangTangan.cocok(kl,...bgs.value.split('#'));if(BR){BR.tampil(bw);if(bw&&BR.adaLaras){SN.visible=true;s=GL.senjata(R,SN,{t:tc,bobot:{sandang:1}})}else if(bw)BR.terap(tc)}
@@ -130,7 +133,7 @@ let az=.6,el=.12,drag=null;cv.onpointerdown=e=>{drag=[e.clientX,e.clientY,az,el]
 const cam=new T.PerspectiveCamera(30,1,.01,200),clk=new T.Clock(),hp=new T.Vector3();
 const loop=()=>{if(gl!==giliran)return;const dt=Math.min(.1,clk.getDelta());if(jalan)t+=dt*sp;const u=pose(t);muka(t);tulisUkur(u);
  const w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==Math.round(w*Rn.getPixelRatio()))Rn.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
- R.B.Hips.getWorldPosition(hp);const d=(window.__zd||4.8)/k*Math.max(1,1/cam.aspect),cy=(window.__zy||.92)/k;cam.position.set(hp.x+Math.sin(az)*Math.cos(el)*d,cy+Math.sin(el)*d,hp.z+Math.cos(az)*Math.cos(el)*d);if(window.__fokus){const f=R.B[window.__fokus].getWorldPosition(new T.Vector3());cam.position.add(f.clone().sub(new T.Vector3(hp.x,cy,hp.z)));cam.lookAt(f)}else cam.lookAt(hp.x,cy,hp.z);Rn.render(S,cam);requestAnimationFrame(loop)};
+ R.B.Hips.getWorldPosition(hp);const d=(window.__zd||4.8)/k*Math.max(1,1/cam.aspect),cy=(window.__zy||.92)/k+(TG?hp.y-.77/k:0);cam.position.set(hp.x+Math.sin(az)*Math.cos(el)*d,cy+Math.sin(el)*d,hp.z+Math.cos(az)*Math.cos(el)*d);if(window.__fokus){const f=R.B[window.__fokus].getWorldPosition(new T.Vector3());cam.position.add(f.clone().sub(new T.Vector3(hp.x,cy,hp.z)));cam.lookAt(f)}else cam.lookAt(hp.x,cy,hp.z);Rn.render(S,cam);requestAnimationFrame(loop)};
 if(buangLama)buangLama();buangLama=()=>S.traverse(o=>{if(!o.isMesh)return;o.geometry.dispose();for(const m of [].concat(o.material)){for(const q in m)if(m[q]&&m[q].isTexture)m[q].dispose();m.dispose()}});   // tokoh lama dilepas dari memori kartu grafis
 pilih(ks.value=awal);
 window.__daftar=Object.keys(D.INFO);window.__pilih=n=>{ks.value=n;pilih(n)};window.__putar=a=>{az=a};window.__set=(tt,a)=>{jalan=false;t=tt;if(a!==undefined)az=a;return pose(tt)};window.__lapis=v=>{LY=v;document.getElementById('ly').value=v};

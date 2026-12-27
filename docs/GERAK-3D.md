@@ -160,6 +160,25 @@ Pengganti klip kaget tanpa senapan, supaya senapan tidak hilang sebentar saat di
 - Di `tentara.json` isi detik akhirnya, mis. `["⚔tripo-kaget-mundur", 0, 3.3, "shock"]`. Kalau 0, klip dianggap berulang dan badannya ikut maju pelan.
 - Uji: 141/141 di cetakan (gerak lama ikut diuji), 3/3 di empat seragam, dan 193 tokoh stok tanpa gagal (sampel 3 dari 12 orang per pasukan perang). Tidak untuk anak kecil.
 
+## Gerak racikan (tanpa kredit Tripo)
+Gerak yang tidak ada di preset Tripo dibuat dari klip Tripo yang sudah ada: `node tools/tripo/racik-gerak.cjs [nama]`. Resepnya di `tools/tripo/racik/*.js`, dijalankan di halaman galeri, lalu dipanggang ke format `padat.mjs` (`assets/gerak/tripo/<nama>.json`). Jadi galeri, `uji-gerak.cjs`, dan `panggang-tokoh.cjs` langsung bisa membacanya (`tripo:<nama>`). Di `preset.json` entrinya ditandai `"racik"`, dan `padat.mjs` melewatinya.
+
+**Status: belum disetujui user sebagai stok** (pratinjau 27 Des 2026). Jangan dipasang ke episode.
+
+| Klip | Isi | Dari |
+|---|---|---|
+| `tripo:naik_tangga` (6,0 dtk) | berdiri di lantai, naik 6 anak tangga satu kaki per anak, kaki dirapatkan di atas | badan atas `walk`, sikap awal/akhir `idle`; kaki diletakkan sendiri |
+| `tripo:turun_tangga` (5,8 dtk) | berdiri di atas, turun 6 anak tangga, kaki dirapatkan di lantai bawah | sama; mendarat dengan bola kaki, lalu tumit |
+
+- **Ukuran tangga ikut klipnya**: tinggi anak 17 cm, dalam 28 cm, mulai z = 0 (naik: muka anak pertama; turun: bibir lantai atas). Tokoh menghadap +z dan mulai di z −0,29 (naik) atau −0,20 (turun). Data ini ada di klip (`tangga: {arah, n, h, d, z0}`); galeri menggambar tangganya. Di adegan, pakai tangga seukuran itu dan pasang di tempat yang sama terhadap tokoh. Ukuran atau jumlah anak lain: ubah `RESEP` di `racik-gerak.cjs` dan racik ulang dengan nama baru.
+- Klip ini sekali main dan membawa naik-turunnya sendiri (pinggul pindah 1,8 m ke depan dan ±1 m ke atas/bawah). Jangan dimajukan lagi dengan `laju`.
+- `kakiTetap: true`: lapisan kaki galeri (lantai datar) tidak dipasang lagi, karena kakinya sudah diletakkan di anak tangga. Lapisan lengan dan kepala tetap jalan.
+- Cara racik: telapak rata diukur dari kulit sol (tumit dan ujung sama tinggi); tiap telapak diletakkan dulu di anak tangganya, lalu tungkai di-IK ke situ. Saat tumit terangkat, telapak berputar di sendi bola kaki dan jari ditahan di lantai. Waktu terayun, kaki naik lurus dulu melewati bibir anak tangga, baru menjangkau. Pinggul mengikuti titik kunci dan diturunkan sendiri kalau tungkai tidak sampai (dihaluskan di waktu). Laju putar jari dibatasi 10°/frame.
+- Sepatu tokoh ±31 cm, lebih panjang dari anak 28 cm. Waktu naik, tumit sedikit menggantung di bibir (pergelangan 3 cm di belakang muka anak), supaya ujung sepatu tidak kena anak berikutnya. Waktu turun, ujung sepatu menggantung di bibir.
+- Uji: `node tools/tripo/uji-tangga.cjs <galeri> [klip] [--tokoh 0,1,2]`. Seluruh kulit dan benda tokoh dicek terhadap tangga (batas 1,5 cm), lalu titik sol yang menempel tidak boleh bergeser lebih dari 0,6 cm per frame. Hasil 27 Des 2026: 0,4 cm masuk, geser ≤0,3 cm/frame, di cetakan, `pejuang`, `inggris`, `baret`, `opa`, penjaga, astronot, dan `penjaga-3` (badan .24). `uji-gerak.cjs` juga lulus untuk dua klip ini.
+- **Batasan**: tokoh berjubah panjang (`raja`) waktu turun: ujung jubah belakang masuk anak tangga di atasnya 3,2 cm saat lutut menekuk. Jubahnya ikut paha (stok yang disetujui, tidak diubah). Untuk tokoh seperti itu, pakai bidikan yang tidak memperlihatkan ujung jubah, atau minta izin user untuk mengubah jubahnya.
+- Lembar kontak dan potret dekat: buat galeri dengan `--klip tripo:naik_tangga,tripo:turun_tangga`, lalu potret dari samping dan dari depan serong.
+
 ## Urutan per frame
 ```js
 const GL = YTGerakLapis, R = GL.rig(THREE, model);

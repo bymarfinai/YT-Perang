@@ -38,6 +38,8 @@
   "swagger": { "k": "lokomosi", "nama": "jalan petantang-petenteng", "jalan": 1 },
   "depressed": { "k": "lokomosi", "nama": "jalan lesu", "jalan": 1 },
   "run_upstairs": { "k": "lokomosi", "nama": "lari naik tangga", "jalan": 1 },
+    "naik_tangga": { "k": "lokomosi", "nama": "naik tangga (jalan)", "racik": "tangga.js", "catatan": "Racikan dari walk + idle (tools/tripo/racik-gerak.cjs): 6 anak tangga 17 × 28 cm, mulai berdiri di lantai, berakhir berdiri di atas." },
+    "turun_tangga": { "k": "lokomosi", "nama": "turun tangga (jalan)", "racik": "tangga.js", "catatan": "Racikan dari walk + idle (tools/tripo/racik-gerak.cjs): 6 anak tangga 17 × 28 cm, mulai berdiri di atas, berakhir berdiri di lantai bawah." },
   "turn": { "k": "lokomosi", "nama": "berbalik" },
   "jump": { "k": "lokomosi", "nama": "lompat" },
   "flip": { "k": "lokomosi", "nama": "salto" },
