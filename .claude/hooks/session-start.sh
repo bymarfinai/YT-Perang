@@ -14,7 +14,7 @@ fi
 echo "[YT-Perang] Pilih skill sesuai pekerjaan menurut peta di AGENTS.md §4 (motion-format = jalur B motion; opa-gerak-3d = karakter/gerak 3D; opa-explainer = teknik penjelas; motion-shorts-3d = hanya engine A). Isi skill tidak boleh di-commit."
 echo "[YT-Perang] Membuat atau merevisi episode motion: mulai dari motion/PRODUKSI-CEPAT.md (satu episode = satu sesi). Skill motion-format hilang? Cara mengambilnya ada di §1 dokumen itu."
 echo "[YT-Perang] WAJIB untuk episode motion baru, sebelum menulis rencana: panggil skill motion-format lewat alat Skill, lalu baca references/gaya/sejarah-3d.md utuh. Terpasang saja belum cukup; motion/tools/cek-resep.py menghentikan mulai.sh, juri.py siap, dan gerbang.sh kalau belum."
-echo "[YT-Perang] Episode motion 056 ke atas: baca motion/PESAN-SESI.md UTUH dulu (pesan pembuka pengganti sesi pengawas; diperiksa cek-resep.py)."
+echo "[YT-Perang] Episode motion 055 ke atas: baca motion/PESAN-SESI.md UTUH dulu (pesan pembuka pengganti sesi pengawas; diperiksa cek-resep.py)."
 echo "[YT-Perang] Episode motion: contoh yang disetujui user 039, 041, dan 042. Sebelum pratinjau ditunjukkan, wajib motion/tools/gerbang.sh dan daftar cek motion/SERAH-TERIMA.md §4d. Satu episode, lalu tunggu jawaban user."
 # daftar pusat bahan (katalog/katalog.cjs): cepat karena hanya berkas yang berubah yang dibaca ulang (cache dist/katalog/)
 ( cd "$(dirname "$0")/../.." && timeout 45 node katalog/katalog.cjs mulai 2>/dev/null ) || echo "[YT-Perang] Daftar pusat bahan belum bisa dibuat; jalankan: node katalog/katalog.cjs"

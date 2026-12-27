@@ -6,9 +6,9 @@ Alur sejak 27 Des 2026 (keputusan user): juri rencana tulisan DIHAPUS; lembar ka
   juri.py siap <EP> --adegan 3,7   nilai ulang hanya adegan yang diubah (lembar-juri.cjs <EP> --adegan 3,7 dulu); digabung dengan nilai adegan lain
   juri.py nilai <EP> [--kasar] [--adegan …] [--simpan]   hitung; --simpan menulis skor-kasar.json / skor.json + catat ke motion/resep/asal.json. Keluar 0 kalau lulus (>= 9,0)
   juri.py jalan <EP> [--kasar] [--pilih "16:C,18:B"]   "jalan ke 9": tiap kelemahan + kenaikan nilainya; --pilih menghitung perkiraan dan menulis jalan.json (revisi hanya boleh kalau >= 9,3)
-  juri.py banding <EP>          uji ukur: nilai lembar kasar lawan nilai jadi per adegan (056)
+  juri.py banding <EP>          uji ukur: nilai lembar kasar lawan nilai jadi per adegan (055 ulang)
 Total = 9 + (angka episode - angka patokan); cerita = 9 + selisih A, C, E saja (skala 10); NILAI = yang terendah, dirata-rata dua juri.
-Untuk 056 ke atas nilai SELALU disimpan, dan siap menolak: putaran di atas batas, revisi tanpa jalan.json yang boleh (>= 9,3), juri penuh tanpa lembar kasar yang lulus,
+Untuk 055 ke atas nilai SELALU disimpan, dan siap menolak: putaran di atas batas, revisi tanpa jalan.json yang boleh (>= 9,3), juri penuh tanpa lembar kasar yang lulus,
 serta resep yang tidak cocok dengan kode (cek-alur.py). --izin-user hanya kalau user sendiri yang meminta lanjut; tercatat di riwayat.
 Angka episode = 70% rata-rata adegan (ditimbang durasi, tiap adegan /12) + 30% F..J."""
 import glob, hashlib, json, os, random, re, shutil, signal, sys, tempfile, subprocess
@@ -20,7 +20,7 @@ def opsi(n):
 A = [a for i, a in enumerate(sys.argv[1:], 1) if not a.startswith('--') and sys.argv[i - 1] not in ('--adegan', '--pilih')]
 if len(A) < 2: sys.exit(__doc__)
 mode, EP = A[0], A[1]; SIMPAN, KASAR = '--simpan' in sys.argv, '--kasar' in sys.argv
-IZIN = '--izin-user' in sys.argv; BARU = (re.match(r'\d+', EP) or [0])[0]; BARU = int(BARU) >= 56
+IZIN = '--izin-user' in sys.argv; BARU = (re.match(r'\d+', EP) or [0])[0]; BARU = int(BARU) >= 55
 if BARU and mode == 'nilai': SIMPAN = True
 BATAS = 3 if KASAR else 2   # penilaian: yang pertama + revisi (kasar 2, jadi 1)
 ULANG = [x.strip() for x in opsi('--adegan').split(',') if x.strip()]

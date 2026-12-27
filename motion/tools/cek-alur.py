@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Cek alur juri (keputusan user 27 Des 2026, motion/KARTU-SKOR.md), untuk episode 056 ke atas. Yang dicek alat, bukan juri:
+"""Cek alur juri (keputusan user 27 Des 2026, motion/KARTU-SKOR.md), untuk episode 055 ke atas. Yang dicek alat, bukan juri:
 - nama di kolom 'Resep kamera' rencana.md memang ada, dan kode adegan itu benar-benar memanggilnya (output/mf/<EP>/juri/resep.json dari lembar-juri.cjs);
 - satu resep paling banyak 3 adegan; peringatan kalau resepnya juga dipakai episode sebelumnya atau nilai gabungannya di bawah 1,2;
 - tiap revisi yang sudah dinilai punya rencana 'jalan ke 9' dengan perkiraan >= 9,3 (jalan.json), dan jumlah putarannya tidak lewat batas.
 Dipanggil juri.py siap dan gerbang.sh.   Pakai: cek-alur.py <EP> [--akhir]   (--akhir = gerbang akhir: lembar kasar juga harus sudah dinilai)"""
 import collections, glob, json, os, re, sys
 R = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../..')); EP = sys.argv[1]; n = re.match(r'\d+', EP)
-if not n or int(n[0]) < 56: sys.exit(0)
+if not n or int(n[0]) < 55: sys.exit(0)
 ED = (glob.glob(f'{R}/motion/episodes/{EP}') or glob.glob(f'{R}/motion/episodes/{EP[:3]}-*') or [f'{R}/motion/episodes/{EP}'])[0]
 salah, ingat = [], []
 def muat(p, d=None): return json.load(open(p)) if os.path.exists(p) else d

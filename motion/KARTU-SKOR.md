@@ -62,7 +62,7 @@ node motion/tools/lembar-juri.cjs <EP>        # potret bisu, sekitar 2 menit
 python3 motion/tools/juri.py siap <EP>        # mencetak dua perintah juri, salin apa adanya
 python3 motion/tools/juri.py nilai <EP> --simpan   # sesudah kedua juri selesai
 ```
-Lembar kasar memakai perintah yang sama dengan `--kasar`. Untuk 056 ke atas nilainya selalu tersimpan (`skor-kasar.json`, `skor.json`). Jangan memberi tahu juri mana patokannya, jangan menambah penjelasan, dan jangan mengulang juri sampai dapat angka yang enak: nilai pertama yang dipakai, ulang hanya sesudah adegannya berubah.
+Lembar kasar memakai perintah yang sama dengan `--kasar`. Untuk 055 ke atas nilainya selalu tersimpan (`skor-kasar.json`, `skor.json`). Jangan memberi tahu juri mana patokannya, jangan menambah penjelasan, dan jangan mengulang juri sampai dapat angka yang enak: nilai pertama yang dipakai, ulang hanya sesudah adegannya berubah.
 
 ## Syarat mutlak: tangan menggenggam, tidak ada yang tembus
 User, 26 Des: *"harus ada nilai tangan sih menggenggam apapun bendanya seperti pistol, trus yg stuck dia mau buka kaca pesawat di atas, megang senjata di pesawat, setir, dll itu harus bener"*, *"tembus itu gaboleh ada juga tembus di dalem pesawat, di pinggir kapal dll"*.
@@ -91,7 +91,7 @@ Aturannya:
 - Berani bukan berarti bingung: A tetap 2. Sudut yang bikin penonton bertanya "ini apa?" diganti.
 - Tidak semua adegan harus berani. Setengahnya cukup; sisanya tenang supaya yang berani terasa.
 
-## Alur juri (keputusan user, 27 Des 2026; berlaku 056 ke atas)
+## Alur juri (keputusan user, 27 Des 2026; berlaku 055 ke atas)
 Juri rencana tulisan **dihapus**. Buktinya 054: tulisannya lulus 9,3, videonya 8,0 lalu 8,2, karena revisinya memilih dua cacat kecil dan kelemahan besarnya tidak disentuh.
 
 | Tahap | Juri | Revisi | Kalau tidak lulus |
@@ -127,7 +127,7 @@ Contoh jadinya: `qa/contoh-adegan/rencana-039.md` dan `rencana-041.md`. Di atas 
 |---|---|---|---|---|---|---|---|---|---|
 | 7 | down to his last bird | benda tunggal | sangkar berisi di sebelah sangkar kosong | melewati yang kosong satu demi satu sampai satu-satunya yang berisi | 3,3 | setinggi sangkar, melihat lewat jeruji sangkar kosong | tidak ada tangan | lewatCelah | kabut-hutan |
 
-Kolom **kamera** menyebut tempat yang nyata ("menempel di laras", "dari celah palka"), bukan "close-up" atau "dinamis". Kolom **tangan** menyebut gagangnya; kalau bendanya tidak punya gagang, tulis apa yang ditambahkan. Kolom **resep kamera** dan **resep suasana** (wajib 056 ke atas, diperiksa `cek-resep.py` dan `cek-alur.py`) berisi nama dari `node katalog/katalog.cjs cari --jenis kamera|suasana …`, atau `-` kalau sudutnya buatan sendiri; juri tidak membaca kolomnya, tapi di lembar kasar mendapat gambar kecil resep kameranya. Susunan bidikan 039/041/042 di tabel bawah boleh jadi bahan, bukan untuk disalin.
+Kolom **kamera** menyebut tempat yang nyata ("menempel di laras", "dari celah palka"), bukan "close-up" atau "dinamis". Kolom **tangan** menyebut gagangnya; kalau bendanya tidak punya gagang, tulis apa yang ditambahkan. Kolom **resep kamera** dan **resep suasana** (wajib 055 ke atas, diperiksa `cek-resep.py` dan `cek-alur.py`) berisi nama dari `node katalog/katalog.cjs cari --jenis kamera|suasana …`, atau `-` kalau sudutnya buatan sendiri; juri tidak membaca kolomnya, tapi di lembar kasar mendapat gambar kecil resep kameranya. Susunan bidikan 039/041/042 di tabel bawah boleh jadi bahan, bukan untuk disalin.
 
 ### Jenis gambar dan contohnya
 Minimal 7 jenis per episode, dan jenis yang sama tidak dua kali berturut-turut.

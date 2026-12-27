@@ -1,4 +1,4 @@
-# Pesan pembuka sesi episode motion (056 ke atas)
+# Pesan pembuka sesi episode motion (055 ke atas)
 
 Sesi yang membuat satu episode motion membaca berkas ini **utuh** sebelum mulai. Ini pesan yang dulu ditulis sesi induk untuk 054, ditambah koreksi user, supaya sesi baru tidak perlu sesi pengawas.
 Diperiksa `motion/tools/cek-resep.py`: mulai.sh, juri.py siap, dan gerbang.sh berhenti kalau berkas ini belum dibaca utuh.
@@ -15,7 +15,7 @@ Buat satu episode motion seri Opa Jenderal (`<NNN>-<kunci>`) **sekali jadi**. Ja
    - §3 urutan kerja 1–11.
 2. **Panggil skill motion-format lewat alat Skill**, lalu baca `references/gaya/sejarah-3d.md` di folder skill itu **utuh** dengan alat Read. Keduanya sebelum menulis rencana. Isi skill jangan dikutip ke repo.
 3. **Langkah persetujuan di alur skill dilewati.** Gaya, gambar uji, naskah, dan suara sudah diputuskan di repo, jadi jangan berhenti menunggu user di tengah jalan. Yang ditunjukkan ke user: lembar kasar (dikirim, lanjut tanpa menunggu) dan pratinjau akhir. Berhenti di tengah hanya kalau lembar kasar masih di bawah 9 sesudah 2 revisi.
-4. **Pakai yang sudah ada dulu, wajib.** Yang benar-benar tidak ada baru dibuat. **Mulai dari katalog pusat**: `node katalog/katalog.cjs cari <kata>` (Indonesia atau Inggris, mis. `cari kapal selam`, `cari --jenis kamera kokpit`, `cari --jenis suasana malam`) sebelum membuat sudut kamera, suasana, gerak, atau benda. Pencarian tercatat di `dist/katalog/cari.log` dan diperiksa `cek-resep.py` (056 ke atas). Daftar yang dicek ada di `PRODUKSI-CEPAT.md` §4:
+4. **Pakai yang sudah ada dulu, wajib.** Yang benar-benar tidak ada baru dibuat. **Mulai dari katalog pusat**: `node katalog/katalog.cjs cari <kata>` (Indonesia atau Inggris, mis. `cari kapal selam`, `cari --jenis kamera kokpit`, `cari --jenis suasana malam`) sebelum membuat sudut kamera, suasana, gerak, atau benda. Pencarian tercatat di `dist/katalog/cari.log` dan diperiksa `cek-resep.py` (055 ke atas). Daftar yang dicek ada di `PRODUKSI-CEPAT.md` §4:
    - **Sudut kamera:** `motion/kit/resep-kamera.js` (21 resep dari 039–053, `RK.<nama>({a, b, …})`, nilainya di katalog). Satu resep paling banyak 3 adegan per episode.
    - **Suasana:** `motion/kit/resep-suasana.js` (25 resep: cahaya, cuaca, warna, kabut, `bunyi` untuk `suasana.py`). Efek layar tidak diubah.
    - **Benda:** `qa/eps<NNN>/ASET-<NNN>.md` dan `lembar.jpg` (disetujui user, jangan diubah) → `stok-cerita.mjs`, `stok-alutsista.mjs`, `stok-perang.mjs` → `ls assets/forma`. Aset baru mengikuti `tools/forma/PANDUAN-ASET.md`.
@@ -51,5 +51,5 @@ Buat satu episode motion seri Opa Jenderal (`<NNN>-<kunci>`) **sekali jadi**. Ja
 
 - 27 Des, 055: skill dan resep saja, tanpa kartu skor dan juri, dinilai user 4 (Opus 5.5, ±40 menit, 19 temuan tembus dibiarkan). Kartu skor dan juri jangan dilewati.
 - 27 Des, 054: rencana tulisan lulus 9,3, videonya 8,0 lalu 8,2. Revisinya cuma membetulkan tangan di adegan 2 dan 10, sedangkan kejadian adegan 16, kemiripan adegan 18 dengan 7, dan sudut berani 42% dibiarkan. Karena itu ada juri lembar kasar dan "jalan ke 9".
-- **056 adalah uji ukur alur juri baru.** Catat `/token` di awal dan akhir tiap tahap (juri lembar kasar, juri penuh, revisi), jalankan `juri.py banding <EP>` sesudah juri penuh, lalu isi tabelnya di `motion/STATUS-NILAI.md`. Juri penuh jangan dikurangi sebelum ada buktinya.
+- **055 (dibuat ulang) adalah uji ukur alur juri baru.** Catat `/token` di awal dan akhir tiap tahap (juri lembar kasar, juri penuh, revisi), jalankan `juri.py banding <EP>` sesudah juri penuh, lalu isi tabelnya di `motion/STATUS-NILAI.md`. Juri penuh jangan dikurangi sebelum ada buktinya.
 - 27 Des, 054: sesi memotong naskah sendiri dan membuat ulang narator (70 → 58,7 dtk). User membiarkannya untuk 054, tapi episode berikutnya jangan begitu (lihat no. 5).

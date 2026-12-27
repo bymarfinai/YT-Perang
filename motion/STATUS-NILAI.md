@@ -25,8 +25,8 @@ Dipisah dari `AGENTS.md` (26 Des 2026) karena berkas itu ikut terbaca juri, pada
 
 **054–059:** sesi 054–056 diarsipkan 26 Des atas permintaan user (belum ada isinya). Mulai lagi di sesi baru hanya kalau user meminta. Naskah, suara, dan aset yang disetujui tetap ada.
 
-## Uji ukur alur juri baru: episode 056 (belum dikerjakan)
-Pertanyaannya: apakah nilai lembar kasar meramal nilai jadi, dan berapa ongkosnya. Diisi sesi 056 dari `juri.py banding <EP>` dan skill `/token`. Sebelum ada buktinya, juri penuh tetap ada.
+## Uji ukur alur juri baru: episode 055 dibuat ulang (belum dikerjakan)
+Pertanyaannya: apakah nilai lembar kasar meramal nilai jadi, dan berapa ongkosnya. Diisi sesi 055 baru dari `juri.py banding <EP>` dan skill `/token`. Sebelum ada buktinya, juri penuh tetap ada.
 
 | Tahap | Nilai | Sudut berani | Ongkos (token / biaya) | Catatan |
 |---|---|---|---|---|
