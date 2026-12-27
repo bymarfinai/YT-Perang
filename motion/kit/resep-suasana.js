@@ -1,5 +1,5 @@
 /* ============ [kit] RESEP SUASANA: satu nama untuk cahaya, langit, kabut, laut, cuaca, dan bunyi latar (seri Opa Jenderal) ============
-   Angkanya disalin dari PALET episode yang disetujui (039, 041–053); asal tiap resep ditulis di `asal`. Status: BELUM DISETUJUI user sebagai resep (27 Des 2026).
+   Angkanya disalin dari PALET episode yang disetujui (039, 041–053); asal tiap resep ditulis di `asal`. Status: DISETUJUI user (27 Des 2026): jangan ubah angka resep tanpa izin user; resep baru boleh ditambah.
    Efek layar (bloom, grain, vignette, tilt-shift) TIDAK diatur di sini dan tidak boleh diubah.
    Pasang sesudah blok PALET episode (butuh PALET dan pakaiPalet dari kerangka):  penanda KIT resep-suasana
      RS.pasang()                       semua resep masuk PALET dengan kuncinya sendiri ('malam-laut', 'kokpit', …), lalu EP.pal = n => 'malam-laut' seperti biasa

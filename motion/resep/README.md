@@ -1,6 +1,6 @@
 # Resep kamera dan suasana (27 Des 2026)
 
-**Status: belum disetujui user.** Lembar pratinjau: `kamera.jpg` (21 resep) dan `suasana.jpg` (25 resep). Buat ulang dengan `motion/resep/pratinjau.sh`.
+**Status: disetujui user (27 Des 2026).** Jangan ubah angka resep yang ada tanpa izin user; resep baru boleh ditambah (catat asalnya). Lembar pratinjau: `kamera.jpg` (21 resep) dan `suasana.jpg` (25 resep). Buat ulang dengan `motion/resep/pratinjau.sh`.
 
 | Berkas | Isi |
 |---|---|

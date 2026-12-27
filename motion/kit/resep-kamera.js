@@ -1,5 +1,5 @@
 /* ============ [kit] RESEP KAMERA: sudut khas 039–053 jadi fungsi siap pakai (seri Opa Jenderal) ============
-   Diambil dari BIDIKAN di scene.ed episode yang disetujui (asal tiap resep ditulis di `asal`, nilainya di katalog). Status: BELUM DISETUJUI user sebagai resep (27 Des 2026).
+   Diambil dari BIDIKAN di scene.ed episode yang disetujui (asal tiap resep ditulis di `asal`, nilainya di katalog). Status: DISETUJUI user (27 Des 2026): jangan ubah angka resep tanpa izin user; resep baru boleh ditambah.
    Aturan tetap berlaku (motion/KARTU-SKOR.md, motion/SUDUT.md): satu sudut khas paling banyak 3 adegan per episode, dan paling sedikit setengah adegan S = 2.
    Resep ini memberi LETAK kamera; yang membuatnya mengagetkan tetap benda ceritanya sendiri (apa yang lewat, apa yang ada di depan lensa).
    Pasang di mana saja sebelum BIDIKAN (tidak butuh kit lain):  penanda KIT resep-kamera
