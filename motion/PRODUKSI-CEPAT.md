@@ -19,6 +19,7 @@ Patokan mutu: **nilai minimal 9 di `motion/KARTU-SKOR.md`**, setara 039 dan 041 
 | **`motion/PENGGAMBARAN-ADEGAN.md`** + `qa/contoh-adegan/banding.jpg` | cara memilih yang dilihat kamera: lima hal per baris papan, uji berdampingan |
 | `docs/NASKAH-PERANG-042-048.md`: bagian episodenya + baris episodenya di "Slow motion" dan "Siapa sedang apa" | naskah, jam yang habis, catatan fakta |
 | `qa/eps<NNN>/ASET-<NNN>.md` + `lembar.jpg` | benda per adegan, titik ujung laras, tempat berdiri |
+| **`motion/PUSTAKA-GERAK.md`** | 145 gerak siap pakai untuk `tentara.json` (bersenjata, kerja, emosi, jalan, jatuh, …). **Pilih dari sini dulu**; memutar tulang sendiri hanya kalau benar-benar tidak ada, lewat `motion/kit/raih.js` |
 | `motion/episodes/042-old-666/papan-claude.md` | bentuk papan |
 | kepala berkas `motion/kit/{drama,efek,laut,tentara,suara.py}` (dan `alam`, `medan` kalau di darat) | cara pakai rumus yang sudah ada |
 
