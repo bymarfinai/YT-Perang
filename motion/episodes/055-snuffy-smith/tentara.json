@@ -1,0 +1,15 @@
+{"_": "Smith (pendek, topi penerbang) dan penembak yang terluka. node tools/tripo/panggang-tokoh.cjs 055-snuffy-smith",
+ "raut": ["neutral", "worried", "takut", "shock", "stern", "sad", "tegang", "sakit"],
+ "klip": {
+  "jalan": ["tripo:walk", 0, 0, "takut"],
+  "diam": ["tripo:idle", 0, 5, "tegang", 8],
+  "semprot": ["tripo:idle", 0, 5, "tegang", 8, {"pegang": {"tangan": [0.12, 1.0, 0.34], "tanganRight": [0.02, 1.08, 0.36], "tanganLeft": [0.02, 0.78, 0.34]}}],
+  "luka": ["tripo:hurt", 0, 0, "sakit"],
+  "duduk": ["tripo:sit", 0, 1.9, "sakit", 10, {"duduk": {"maju": 0.2, "tangan": [0.12, 0.2, 0.3]}}],
+  "takut": ["tripo:afraid", 0, 2.6, "takut"],
+  "kaget": ["tripo:frightened", 0, 3.3, "shock"]
+ },
+ "orang": {
+  "sm": {"resep": "penerbang", "ubah": {"kumis": null, "kulit": "#e8b893", "rambut": "#5a3a22", "baju": "#7a5230", "warnaTopi": "#5a3b24", "celana": "#7a7050", "wajah": {"iris": "#4a7391", "hidung": [0.95, 1.0, 1.0]}}, "klip": ["jalan", "diam", "semprot", "takut", "kaget"]},
+  "wd": {"resep": "penerbang", "ubah": {"kumis": null, "topi": null, "gaya": "rapi", "kulit": "#f0c7a8", "rambut": "#b5622c", "baju": "#7b7a56", "celana": "#6a6746"}, "klip": ["luka", "duduk", "takut", "diam"]}
+ }}
