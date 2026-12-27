@@ -110,6 +110,7 @@ Supaya semua sesi Claude memakai skill yang sama:
 | **Cek gerak (wajib sebelum pratinjau motion):** benda berhenti, hilang, meloncat + lembar gerak per adegan | `motion/tools/cek-gerak.cjs <EP>` lalu `--lembar`; aturan lengkap `motion/SERAH-TERIMA.md` §4d | Ya |
 | **Cek tokoh (wajib, sudah masuk `gerbang.sh`):** orang nembus benda, melayang, beku, kembar, kaki meluncur, dan gerak lambat yang tidak terasa | `motion/tools/cek-tembus.cjs <EP>` (`--potret 16` untuk gambarnya); aturan `motion/SERAH-TERIMA.md` §4d no. 19–20 | Ya |
 | **Kartu skor (wajib, minimal 9, keputusan user 26 Des):** patokan 039 dan 041, dinilai juri tanpa konteks di dua tahap (27 Des): lembar kasar dan versi jadi. Rencana tulisan tidak dinilai lagi. Tiap revisi butuh "jalan ke 9" ≥ 9,3 yang dihitung dari usul juri (`jadi`), paling banyak 8 adegan per putaran, dan janjinya dicek di penilaian berikutnya (diperbaiki 27 Des dari data 055) | `motion/KARTU-SKOR.md`; `motion/tools/lembar-juri.cjs <EP>` (tes bisu), `motion/tools/juri.py` (`siap`, `nilai`, `jalan`, `usul`, `banding`), `motion/tools/cek-alur.py`; wujud nilai 9 di `qa/contoh-adegan/patokan-*.jpg` | Ya |
+| **Pola nilai 9** (27 Des): catatan juri tiap putaran tersimpan di `motion/episodes/<EP>/juri/`, dirangkum otomatis jadi `motion/POLA-9.md`; wajib dibaca sebelum menulis rencana (056 ke atas), **tidak boleh diberikan ke juri**. Penilaian user ditambahkan di `motion/pola-user.json` | `motion/tools/pola-9.py` (dipanggil `juri.py nilai --simpan`) | Ya |
 | **Cek bidikan:** orang dekat, muka, kamera, dan jumlah bidikan dibanding 039/041/042; cara menggambarkan adegan di `motion/PENGGAMBARAN-ADEGAN.md` (wajib dibaca sebelum menulis papan) | `motion/tools/cek-bidikan.cjs <EP>` | Ya |
 | **Pesan pembuka sesi episode (055 ke atas, wajib dibaca utuh):** pengganti sesi pengawas; user cukup menulis "kerjakan 0NN, ikuti motion/PESAN-SESI.md"; pelajaran baru ditambahkan di bagian akhirnya | `motion/PESAN-SESI.md`, diperiksa `motion/tools/cek-resep.py` | Ya |
 | **Katalog pusat (wajib dicari sebelum membuat sudut, suasana, gerak, atau benda):** satu daftar untuk semua bahan dari semua branch, dengan nilai rata-rata per resep (penilaian user lebih berat dari juri) | `node katalog/katalog.cjs cari <kata>` (`--jenis kamera\|suasana\|gerak\|benda\|kit\|suara`), `cek`, `mulai`; dicek `cek-resep.py` untuk 055 ke atas | Ya |
@@ -217,6 +218,7 @@ Pelajaran dari perbandingan GPT vs Claude di 026: `motion/PANDUAN-PAPAN-CERITA.m
 | Dokumen | Isi |
 |---|---|
 | `motion/KARTU-SKOR.md` | standar nilai episode motion: minimal 9, dinilai sejak lembar kasar |
+| `motion/POLA-9.md` | pola adegan bernilai 9 dan kesalahan yang berulang, dari catatan juri dan penilaian user |
 | `motion/SUDUT.md` | sudut kamera khas yang sudah dipakai tiap episode |
 | `motion/PRODUKSI-CEPAT.md` | cara membuat satu episode jalur B di sesi baru |
 | `katalog/KATALOG.md`, `motion/resep/README.md` | daftar pusat bahan; resep kamera dan suasana, asal dan nilainya |

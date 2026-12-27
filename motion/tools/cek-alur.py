@@ -2,6 +2,7 @@
 """Cek alur juri (keputusan user 27 Des 2026, motion/KARTU-SKOR.md), untuk episode 055 ke atas. Yang dicek alat, bukan juri:
 - nama di kolom 'Resep kamera' rencana.md memang ada, dan kode adegan itu benar-benar memanggilnya (output/mf/<EP>/juri/resep.json dari lembar-juri.cjs);
 - satu resep paling banyak 3 adegan; peringatan kalau resepnya juga dipakai episode sebelumnya atau nilai gabungannya di bawah 1,2;
+- 056 ke atas: kolom 'Yang berubah (keadaan)' dan 'Kejadian kunci di lembar kasar' terisi benar untuk tiap adegan (motion/POLA-9.md bagian 5);
 - tiap revisi yang sudah dinilai punya rencana 'jalan ke 9' dengan perkiraan >= 9,3 (jalan.json), dan jumlah putarannya tidak lewat batas.
 Dipanggil juri.py siap dan gerbang.sh.   Pakai: cek-alur.py <EP> [--akhir]   (--akhir = gerbang akhir: lembar kasar juga harus sudah dinilai)"""
 import collections, glob, json, os, re, sys
@@ -44,6 +45,20 @@ else:
     kat = muat(f'{R}/katalog/katalog.json', {}); L = kat.get('aset', [])
     for a in L:
         if a.get('j') == 'kamera' and a.get('k') in pakai.values() and (a.get('nilai') or {}).get('gabung') is not None and a['nilai']['gabung'] < 1.2: ingat.append(f"resep {a['k']} bernilai rendah di episode lama (gabungan {a['nilai']['gabung']:.1f})")
+kb, kk = kolom('yang berubah'), kolom('kejadian kunci')
+if int(n[0]) >= 56 or kb is not None or kk is not None:   # periksa diri terhadap POLA-9.md
+    for nm, K in (('Yang berubah (keadaan)', kb), ('Kejadian kunci di lembar kasar', kk)):
+        if K is None: salah.append(f"rencana.md belum punya kolom '{nm}' (motion/POLA-9.md bagian 5)")
+    for k, v in (kb or {}).items():
+        x = re.sub(r'\s+', ' ', v); a, p, z = (x.partition('→') if '→' in x else x.partition('->')); a, z = a.strip().lower(), z.strip().lower()
+        if x.lower().startswith('senyap'): continue
+        if not p or len(a) < 4 or len(z) < 4 or a == z: salah.append(f"adegan {k}: 'Yang berubah' harus berbentuk keadaan awal → keadaan akhir (atau diawali 'senyap' kalau memang disengaja), sekarang: '{x[:60]}'")
+        elif re.match(r'(kamera|zoom|bidikan)\b', a) and re.match(r'(kamera|zoom|bidikan|dekat|jauh)\b', z): salah.append(f"adegan {k}: 'Yang berubah' hanya gerak kamera; tulis apa yang berubah pada orang, benda, atau pengetahuan kita")
+    if sum(v.lower().startswith('senyap') for v in (kb or {}).values()) > 2: salah.append("lebih dari dua adegan 'senyap' (KARTU-SKOR.md: paling banyak dua)")
+    for k, v in (kk or {}).items():
+        if len(v) < 6 or re.search(r'\b(nanti|menyusul|belum ada)\b', v.lower()): salah.append(f"adegan {k}: 'Kejadian kunci' harus menyebut apa yang SUDAH terlihat di lembar kasar, sekarang: '{v[:60]}'")
+    for K in (kb, kk):
+        if K is not None and rk: [salah.append(f'adegan {k}: kolom periksa diri kosong') for k in rk if k not in K]
 JL = (muat(f'{ED}/jalan.json') or {}).get('putaran', [])
 for g, batas in (('kasar', 3), ('jadi', 2)):
     S = muat(f'{ED}/skor-kasar.json' if g == 'kasar' else f'{ED}/skor.json'); riw = (S or {}).get('riwayat', [])

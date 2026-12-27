@@ -1,0 +1,14 @@
+{
+ "_ket": "Penilaian user, dipakai motion/tools/pola-9.py. Lebih berat dari juri: kalau bertentangan, ini yang menang. Tambahkan di sini tiap kali user menilai episode atau adegan (kutip apa adanya).",
+ "contoh": {"039": "\"udh bagus\"", "041": "disetujui", "042": "\"keren banget\""},
+ "suka": [
+  {"ep": "052", "adegan": [1, 2, 3, 4, 5, 6, 8, 9, 13, 14, 15, 18, 19, 20, 23], "kata": "itu keren krna memanfaatkan sudut2 yg bagus banget sehingga org tuh kagum", "gambar": "qa/contoh-adegan/sudut-052.jpg"}
+ ],
+ "keluhan": [
+  {"ep": "045", "kata": "gerakannya masih banyak yg off", "artinya": "tiap orang punya kerja yang selesai di adegannya; cek gerak dulu sebelum pratinjau"},
+  {"ep": "043, 046", "kata": "", "artinya": "gerak kaku, orang menembus benda, gerak lambat tidak terasa"},
+  {"ep": "052", "kata": "harus ada nilai tangan sih menggenggam apapun bendanya", "artinya": "tangan melingkar di gagang benda, tidak mengepal di udara"},
+  {"ep": "052", "kata": "jangan niru plek ketiplek nnti malah berulang", "artinya": "tiru cara mencari sudutnya, bukan sudutnya"},
+  {"ep": "055 (eksperimen, tanpa juri dan tanpa kartu)", "kata": "4", "artinya": "sekali jadi tanpa lembar kasar yang dinilai, 29 adegan dalam 72 detik dan temuan tembus dibiarkan: jangan diulang"}
+ ]
+}

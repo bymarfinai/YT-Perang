@@ -4,7 +4,7 @@ Alur sejak 27 Des 2026 (keputusan user): juri rencana tulisan DIHAPUS; lembar ka
   juri.py siap <EP> --kasar     lembar kasar (semua adegan ada, belum ada gerak halus, efek, suara); juri diberi tahu itu, plus gambar kecil resep kamera
   juri.py siap <EP>             video jadi (juri penuh)
   juri.py siap <EP> --adegan 3,7   nilai ulang hanya adegan yang diubah (lembar-juri.cjs <EP> --adegan 3,7 dulu); digabung dengan nilai adegan lain
-  juri.py nilai <EP> [--kasar] [--adegan …] [--simpan]   hitung; --simpan menulis skor-kasar.json / skor.json + catat ke motion/resep/asal.json. Keluar 0 kalau lulus (>= 9,0)
+  juri.py nilai <EP> [--kasar] [--adegan …] [--simpan]   hitung; --simpan menulis skor-kasar.json / skor.json + catatan juri tiap putaran di motion/episodes/<EP>/juri/ + catat ke motion/resep/asal.json, lalu memperbarui motion/POLA-9.md (pola-9.py). Keluar 0 kalau lulus (>= 9,0)
   juri.py jalan <EP> [--kasar] [--pilih "16:C,18:B,J"]   "jalan ke 9": tiap kelemahan + usul juri + kenaikannya; --pilih menghitung perkiraan dan menulis jalan.json (revisi hanya boleh kalau >= 9,3 dan paling banyak 8 adegan)
      Perkiraan memakai angka "jadi" yang DITULIS JURI, bukan anggapan semua naik ke 2 (055: perkiraan 9,53 dan 10,67, hasilnya 8,1 dua kali). Juri berbeda = yang lebih rendah; tanpa usul = tidak naik.
      Di penilaian berikutnya, nilai yang didapat dibandingkan dengan janji itu dan selisihnya dicatat di jalan.json ("hasil").
@@ -143,8 +143,13 @@ def nilai():
         sebelum = [x for x in lalu.get('riwayat', []) if x.get('meja') != meja]; riw = sebelum + [{'nilai': round(N, 2), 'lulus': ok, 'adegan_diulang': ULANG, 'meja': meja, **({'izin_user': True} if IZIN else {}), 'waktu': __import__('time').strftime('%Y-%m-%d %H:%M')}]
         json.dump({'gerbang': JENIS, 'lulus': ok, 'nilai': round(N, 1), 'total': round(NT, 1), 'cerita': round(NC, 1), 'sudut': round(sud, 2), 'adegan': g, 'riwayat': riw,
                    'mentah': [{'patokan': K[k]['patokan'], 'p': {x: p[x] for x in ('n', 'ad', 'r', 'e')}, 'a': e['a'], 'e': e['e'], 'd': e['d'], 'usul': e['usul']} for (p, e), k in zip(H, K)]}, open(SKOR, 'w'), indent=1)
-        print('  disimpan:', os.path.relpath(SKOR, R)); cek_janji(H, N, len(sebelum)); KASAR or catat_resep(g)
+        print('  disimpan:', os.path.relpath(SKOR, R)); janji_lalu = cek_janji(H, N, len(sebelum)); KASAR or catat_resep(g)
+        catat_juri({'episode': os.path.basename(ED), 'gerbang': JENIS, 'ke': len(riw), 'waktu': riw[-1]['waktu'], 'meja': meja, 'nilai': round(N, 2), 'total': round(NT, 2), 'cerita': round(NC, 2), 'sudut': round(sud, 2), 'lulus': ok, 'adegan_diulang': ULANG,
+                    'juri': [{'patokan': K[k]['patokan'], 'adegan': e['a'], 'episode': e['e'], 'catatan': e['c'], 'usul': e['usul'], 'nilai_patokan': {'adegan': p.get('a'), 'episode': p['e']}} for (p, e), k in zip(H, K)], **({'janji': janji_lalu} if janji_lalu else {})})
     sys.exit(0 if ok else 1)
+def catat_juri(x):  # alasan, usul, dan janji lawan hasil tiap putaran: di-commit, dibaca pola-9.py (motion/POLA-9.md). Juri tidak pernah membacanya
+    P = f"{ED}/juri/{x['gerbang']}-{x['ke']}.json"; os.makedirs(os.path.dirname(P), exist_ok=True); json.dump(x, open(P, 'w'), ensure_ascii=False, indent=1); print('  catatan juri:', os.path.relpath(P, R), '(ikut di-commit)')
+    subprocess.call([sys.executable, f'{R}/motion/tools/pola-9.py', '--potret', EP] if x['gerbang'] == 'jadi' else [sys.executable, f'{R}/motion/tools/pola-9.py'])
 def cek_janji(H, N, n):  # nilai yang didapat lawan "jadi" yang dijanjikan juri sebelumnya untuk butir yang dipilih
     P = f'{ED}/jalan.json'; J = json.load(open(P)) if os.path.exists(P) else {}; x = next((x for x in sorted(reversed(J.get('putaran', [])), key=lambda x: not x['boleh']) if x['gerbang'] == JENIS and x['dari_skor_riwayat'] == n), None)
     if not n or not x: return
@@ -154,6 +159,7 @@ def cek_janji(H, N, n):  # nilai yang didapat lawan "jadi" yang dijanjikan juri 
         if v: B[b] = {'janji': j['jadi'], 'dapat': v, 'selisih': round(sum(v) / len(v) - sum(j['jadi']) / len(j['jadi']), 2)}
     x['hasil'] = {'nilai': round(N, 2), 'selisih_nilai': round(N - x['perkiraan'], 2), 'butir': B, **({'tercapai': sum(b['selisih'] >= 0 for b in B.values()), 'dari': len(B), 'selisih_rata': round(sum(b['selisih'] for b in B.values()) / len(B), 2)} if B else {})}
     json.dump(J, open(P, 'w'), indent=1, ensure_ascii=False); print(f'  janji lawan hasil: perkiraan {x["perkiraan"]:.2f}, didapat {N:.2f} ({N - x["perkiraan"]:+.2f})' + (f'; {x["hasil"]["tercapai"]} dari {len(B)} butir tercapai. Meleset: ' + (', '.join(f'{b} {v["selisih"]:+.1f}' for b, v in sorted(B.items(), key=lambda t: t[1]['selisih']) if v['selisih'] < 0) or 'tidak ada') if B else ' (dibuat sebelum ada janji per butir)'))
+    return {**{k: v for k, v in x['hasil'].items() if k != 'butir'}, 'perkiraan': x['perkiraan'], 'butir': {b: {**v, 'dari': (x.get('janji') or {})[b].get('dari'), 'ubah': (x.get('janji') or {})[b].get('ubah')} for b, v in B.items()}}
 def catat_resep(g):  # nilai per adegan otomatis tercatat ke resep yang dipakai (katalog membaca motion/resep/asal.json + skor.json)
     rk, rs = kolom(f'{ED}/rencana.md', 'resep kamera'), kolom(f'{ED}/rencana.md', 'resep suasana')
     if not rk and not rs: print('  (rencana.md belum punya kolom Resep kamera / Resep suasana: nilai tidak tercatat ke resep)'); return
@@ -226,7 +232,10 @@ def usul():  # nilai lama tanpa usul: tiap juri baru hanya mengusulkan perbaikan
             f = f'{U}/{q + 1}/usul.json'
             if not os.path.exists(f): sys.exit('juri belum selesai: ' + f)
             u = json.load(open(f)); u = u.get('usul', u); periksa_usul(u, e['a'], e['e'], f); S['mentah'][q]['usul'] = u
-        json.dump(S, open(SKOR, 'w'), indent=1, ensure_ascii=False); print(f'usul juri masuk ke {os.path.relpath(SKOR, R)}; nilainya tidak berubah. Lanjut: juri.py jalan {EP}{" --kasar" if KASAR else ""}'); return
+        json.dump(S, open(SKOR, 'w'), indent=1, ensure_ascii=False); cj = f"{ED}/juri/{JENIS}-{len(S.get('riwayat', []))}.json"
+        if os.path.exists(cj):
+            x = json.load(open(cj)); [y.update(usul=m['usul']) for y, m in zip(x['juri'], S['mentah'])]; catat_juri(x)
+        print(f'usul juri masuk ke {os.path.relpath(SKOR, R)}; nilainya tidak berubah. Lanjut: juri.py jalan {EP}{" --kasar" if KASAR else ""}'); return
     F = sorted(glob.glob(f'{O}/juri/bisu-*.jpg')); T = f'{O}/juri/kalimat.md'
     if not F or not os.path.exists(T): sys.exit('belum ada lembar: node motion/tools/lembar-juri.cjs ' + EP)
     B = baris(T)

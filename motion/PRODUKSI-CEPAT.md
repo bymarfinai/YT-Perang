@@ -16,6 +16,7 @@ Episode 055 ke atas: baca `motion/PESAN-SESI.md` utuh paling dulu (diperiksa `ce
 | Baca | Untuk |
 |---|---|
 | **`motion/KARTU-SKOR.md`** + `qa/contoh-adegan/patokan-*.jpg` (lihat keempatnya dulu, sebelum membaca yang lain) | wujud nilai 9, isi `rencana.md`, alur juri (lembar kasar, juri penuh, jalan ke 9) |
+| **`motion/POLA-9.md`** (utuh, sebelum menulis `rencana.md`; jangan diberikan ke juri) | kesalahan yang berulang di episode lama, perbaikan yang terbukti menaikkan nilai, contoh adegan bernilai 2, dan dua kolom periksa diri. Diperiksa `cek-resep.py` dan `cek-alur.py` (056 ke atas) |
 | **Skill motion-format**: panggil lewat alat Skill, lalu baca resep `references/gaya/sejarah-3d.md` di folder skill-nya, utuh, SEBELUM menulis `rencana.md` | rasa Sejarah 3D Sinematik: cahaya, kabut, gerak kamera, tekstur, jebakan. Memasang skill saja belum cukup. Kalau bertentangan dengan dokumen repo ini (mis. orang dekat kamera, volume SFX, subtitle), dokumen repo yang menang. Diperiksa `cek-resep.py` dari catatan sesi (054 ke atas): tanpa itu `mulai.sh`, `juri.py siap`, dan `gerbang.sh` berhenti. Isinya jangan dikutip ke repo |
 | `motion/SERAH-TERIMA.md` **hanya §4d** | aturan wajib dan daftar cek |
 | **`motion/PENGGAMBARAN-ADEGAN.md`** + `qa/contoh-adegan/banding.jpg` | cara memilih yang dilihat kamera: lima hal per baris papan, uji berdampingan |
@@ -31,7 +32,7 @@ Contoh kode dicari dengan `grep` di `motion/episodes/042-old-666/scene.ed` (udar
 ## 3. Urutan kerja
 | # | Langkah | Perintah | Selesai kalau |
 |---|---|---|---|
-| 1 | **Rencana**: 14–19 adegan di 3–4 tempat saja, dunia yang sama dipakai ulang, setengahnya memakai sudut kamera yang mengagetkan (enam pertanyaan di kartu, daftar terpakai di `motion/SUDUT.md`) | `motion/episodes/<EP>/rencana.md` (bentuknya di `KARTU-SKOR.md`), kolom resep kamera dan suasana diisi dari katalog | tabelnya lengkap. **Tidak dinilai juri** (dihapus user, 27 Des). Lengkapi jadi `papan-claude.md` (siapa sedang apa, angka di layar, bunyi + sumbernya) |
+| 1 | **Rencana**: 14–19 adegan di 3–4 tempat saja, dunia yang sama dipakai ulang, setengahnya memakai sudut kamera yang mengagetkan (enam pertanyaan di kartu, daftar terpakai di `motion/SUDUT.md`) | `motion/episodes/<EP>/rencana.md` (bentuknya di `KARTU-SKOR.md`), kolom resep kamera dan suasana diisi dari katalog; kolom 'Yang berubah (keadaan)' dan 'Kejadian kunci di lembar kasar' diisi sesudah membaca `POLA-9.md` | tabelnya lengkap. **Tidak dinilai juri** (dihapus user, 27 Des). Lengkapi jadi `papan-claude.md` (siapa sedang apa, angka di layar, bunyi + sumbernya) |
 | 2 | **Kerangka** jalan | `motion/tools/mulai.sh <EP>` | kapal, jam, gerak lambat, dan ledakan contoh kelihatan |
 | 3 | **Orang**: `motion/episodes/<EP>/tentara.json` (contoh 042), seragam yang belum ada diracik dari komponen `engine/orang-tripo.js`, `ragam-tripo.js`, `barang-tangan.js`; tokoh stok lama tidak diubah | dipanggang otomatis oleh `ep-rakit.py` | terlihat rapi dari dekat di dua sudut |
 | 4 | **Bentuk kasar SEMUA adegan dulu**: tempat, kamera, orang, waktu dari `kt()`; belum ada detail, tapi **kejadian kunci tiap kalimat sudah terlihat** (api mengecil, perban, benda patah) | `motion/tools/intip.sh <EP> "<satu detik per adegan>"` | satu lembar memperlihatkan ceritanya dari awal sampai akhir |

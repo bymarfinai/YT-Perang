@@ -129,12 +129,16 @@ python3 motion/tools/juri.py jalan <EP> [--kasar] --pilih "16:CS,18:E,8:A"  # pa
 
 Kerja paling mahal ada di antara lembar kasar dan versi jadi, jadi kelemahan besar (kejadian, adegan mirip, sudut) dibereskan di lembar kasar.
 
+### Catatan juri disimpan, lalu jadi pola (27 Des)
+`juri.py nilai --simpan` menulis alasan, usul, dan janji lawan hasil tiap putaran ke `motion/episodes/<EP>/juri/<kasar|jadi>-<putaran>.json` (ikut di-commit), lalu `motion/tools/pola-9.py` memperbarui **`motion/POLA-9.md`**: kesalahan yang berulang, perbaikan yang terbukti berhasil, dan contoh adegan bernilai 2. Sesi episode membacanya **sebelum** menulis rencana. **Juri tidak pernah diberi `POLA-9.md`, folder `juri/`, atau `motion/pola-user.json`.** Kata-kata user tentang sebuah episode ditambahkan di `motion/pola-user.json`, lalu `python3 motion/tools/pola-9.py`.
+
 ### Isi `rencana.md`
+Kolom tambahan wajib untuk 056 ke atas, diperiksa `cek-alur.py` (penjelasan dan contohnya di `POLA-9.md` bagian 5): **Yang berubah (keadaan)**, bentuknya `keadaan awal → keadaan akhir`, bukan gerak kamera, atau diawali `senyap` (paling banyak dua adegan); dan **Kejadian kunci di lembar kasar**, yaitu apa yang sudah terlihat walau bentuknya kasar.
 Contoh jadinya: `qa/contoh-adegan/rencana-039.md` dan `rencana-041.md`. Di atas tabel, lima baris berawalan `- `: **benda pengikat** (muncul di adegan mana saja), **gambar pertama ↔ gambar terakhir**, **palet dan titik baliknya**, **angka yang habis**, **puncak dan gerak lambatnya**.
 
-| # | Kalimat | Jenis gambar | Yang dilihat (satu hal) | Awal → akhir (kata kerja) | Dtk | Kamera ada di mana | Tangan memegang apa | Resep kamera | Resep suasana |
-|---|---|---|---|---|---|---|---|---|---|
-| 7 | down to his last bird | benda tunggal | sangkar berisi di sebelah sangkar kosong | melewati yang kosong satu demi satu sampai satu-satunya yang berisi | 3,3 | setinggi sangkar, melihat lewat jeruji sangkar kosong | tidak ada tangan | lewatCelah | kabut-hutan |
+| # | Kalimat | Jenis gambar | Yang dilihat (satu hal) | Awal → akhir (kata kerja) | Dtk | Kamera ada di mana | Tangan memegang apa | Yang berubah (keadaan) | Kejadian kunci di lembar kasar | Resep kamera | Resep suasana |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 7 | down to his last bird | benda tunggal | sangkar berisi di sebelah sangkar kosong | melewati yang kosong satu demi satu sampai satu-satunya yang berisi | 3,3 | setinggi sangkar, melihat lewat jeruji sangkar kosong | tidak ada tangan | kita mengira masih banyak burung → tinggal satu | sangkar-sangkar kosong dan satu burung di sangkar terakhir | lewatCelah | kabut-hutan |
 
 Kolom **kamera** menyebut tempat yang nyata ("menempel di laras", "dari celah palka"), bukan "close-up" atau "dinamis". Kolom **tangan** menyebut gagangnya; kalau bendanya tidak punya gagang, tulis apa yang ditambahkan. Kolom **resep kamera** dan **resep suasana** (wajib 055 ke atas, diperiksa `cek-resep.py` dan `cek-alur.py`) berisi nama dari `node katalog/katalog.cjs cari --jenis kamera|suasana …`, atau `-` kalau sudutnya buatan sendiri; juri tidak membaca kolomnya, tapi di lembar kasar mendapat gambar kecil resep kameranya. Susunan bidikan 039/041/042 di tabel bawah boleh jadi bahan, bukan untuk disalin.
 
