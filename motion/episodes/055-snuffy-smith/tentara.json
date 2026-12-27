@@ -1,0 +1,19 @@
+{
+ "_": "055 dari nol (27 Des 2026). sm = Maynard Smith, lk = penembak ekor yang luka, pj = pelompat (tiga salinan). Semua dari stok 'penerbang', hanya warna yang diubah.",
+ "raut": ["tegang", "worried", "takut", "shock", "stern", "sad", "sakit", "neutral"],
+ "klip": {
+  "diam": ["tripo:idle", 0, 5, "tegang", 8],
+  "ngeri": ["tripo:scared_02", 0, 3.2, "takut", 10],
+  "jalan": ["tripo:walk", 0, 0, "tegang"],
+  "luka": ["tripo:hurt", 0, 4, "sakit", 8],
+  "balut": ["tripo:balut_a", 0, 0, "tegang", 12],
+  "dibalut": ["tripo:balut_b", 0, 0, "sakit", 8],
+  "ambil": ["tripo:ambil_lantai", 0.8, 3.8, "tegang", 12],
+  "keluar": ["tripo:naik_tangga_tegak", 2.6, 6.2, "tegang", 12]
+ },
+ "orang": {
+  "sm": {"resep": "penerbang", "ubah": {"baju": "#8a5f38", "celana": "#75704f", "warnaTopi": "#5d3b24", "kumis": null, "wajah": {"iris": "#4a7391", "hidung": [0.95, 1.1, 1.3]}}, "klip": ["diam", "ngeri", "jalan", "balut", "ambil", "keluar"]},
+  "lk": {"resep": "penerbang", "ubah": {"kulit": "#e6b48e", "rambut": "#2a1e18", "baju": "#4c4a33", "celana": "#4f4a38", "warnaTopi": "#3f2c1f", "kumis": null, "wajah": {"iris": "#5a4630", "hidung": [1.05, 1.0, 1.1]}}, "klip": ["luka", "dibalut"]},
+  "pj": {"resep": "penerbang", "ubah": {"baju": "#6b4a2c", "celana": "#6f6a4c", "kumis": null}, "klip": ["diam"]}
+ }
+}

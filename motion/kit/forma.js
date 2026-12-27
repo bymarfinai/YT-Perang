@@ -8,6 +8,7 @@
    batu (stone), bata (brick), genteng (tiles/tile/shingle), kain (canvas/sack/rug/felt/rope/cardboard/books),
    cat logam (paint/iron/zinc/olive/green/black/trim/plate/rust), logam kilap (chrome/brass), rubber, glass (gelap), clearglass (bening, untuk benda berinterior), skyglass.
    Node bernama r_<id>_* jadi Group sendiri berpivot di tengahnya → g.userData.parts[id] (roda, kubah, laras, baling-baling).
+   pisah: {bola: /^bola_(badan|jok)/} = simpul TANPA r_ yang cocok ikut jadi parts.bola, supaya bisa disembunyikan sendiri (mis. adegan dibelah).
    Opsi: benih, kotor (tinggi lumpur/jelaga dari tanah, meter; 0 = mati), halus (sudut lipat normal, derajat; kit-militer 14, taksi 38;
    terlalu besar → bayangan bergerigi di lipatan tajam),
    skalaTex, warna {namaMat: '#hex'} (timpa warna), cat '#hex' (timpa 'paint'), nyala (0..1 jendela menyala), env (envMap), lampu (terang lampu 'skyglass', 0,12),
@@ -102,7 +103,7 @@ function formaDandani(root, o = {}) { const rnd = rng(o.benih ?? 1), grup = new 
     for (let i = 0; i < P.count; i++) { const y = P.getY(i), ny = N.getY(i), k = (kotor ? .74 + .26 * THREE.MathUtils.smoothstep(y, 0, kotor) : 1) * (lukis ? 1 : .86 + .14 * (ny * .5 + .5)); cw.set([k, k * .985, k * .96], i * 3); }
     geo.setAttribute('color', new THREE.BufferAttribute(cw, 3));
     let kunci = nama + '|' + (lukis ? mat.uuid : mat.color.getHexString()); if (nama === 'glass') kunci += rnd() < (o.nyala ?? 0) ? '|n' + Math.floor(rnd() * FORMA_NYALA.length) : '|g';
-    const pm = (m.name || m.parent?.name || '').match(/^r_([a-z0-9]+)_/), G = pm ? (bagian.get(pm[1]) || bagian.set(pm[1], new Map()).get(pm[1])) : grup;
+    const nm = m.name || m.parent?.name || '', ps = o.pisah && Object.keys(o.pisah).find(k => o.pisah[k].test(nm)), pm = ps ? [0, ps] : nm.match(/^r_([a-z0-9]+)_/), G = pm ? (bagian.get(pm[1]) || bagian.set(pm[1], new Map()).get(pm[1])) : grup;
     if (!G.has(kunci)) G.set(kunci, {mat, nama, kel, lukis, daftar: []}); G.get(kunci).daftar.push(geo); });
   while (root.children.length) root.remove(root.children[0]);
   const U = root.userData, MC = new Map(); U.nyalaMat = []; U.parts = {};

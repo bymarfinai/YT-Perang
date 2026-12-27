@@ -1,0 +1,17 @@
+{
+ "orang": {"sm": {"tinggi": 1.62}, "lk": {"tinggi": 1.68}},
+ "adegan": [
+  {"ad": "1 api", "orang": "sm", "gerak": "ngeri", "tempat": "lorong-pengebom-43", "tanpa": ["r_pintuawak"], "dekat": [0.08, -1.95], "hadap": 180, "geser": 0.35},
+  {"ad": "2 lompat", "orang": "sm", "gerak": "diam", "tempat": "lorong-pengebom-43", "tanpa": ["r_pintuawak"], "dekat": [-0.45, -4.72], "hadap": -90, "kanan": {"titik": [-0.95, 1.12, -5.085], "sumbu": [0, 1, 0], "tebal": 0.035}, "kiri": {"titik": [-0.95, 1.12, -4.355], "sumbu": [0, 1, 0], "tebal": 0.035}},
+  {"ad": "3 luka", "orang": "lk", "gerak": "luka", "tempat": "lorong-pengebom-43", "tanpa": ["r_pintuawak", "r_pemadam2"], "dekat": [0.4, -4.0], "hadap": -40, "geser": 0.6, "putar": 60, "kanan": {"titik": [0.2, 0.62, -3.75]}},
+  {"ad": "3 luka", "orang": "sm", "gerak": "diam", "tempat": "lorong-pengebom-43", "tanpa": ["r_pintuawak", "r_pemadam2"], "dekat": [-0.5, -4.75], "hadap": -30, "kanan": {"titik": [-0.95, 1.12, -4.355], "sumbu": [0, 1, 0], "tebal": 0.035}},
+  {"ad": "6 menara", "orang": "sm", "gerak": "keluar", "tempat": "lorong-pengebom-43", "tanpa": ["r_pintuawak", "bola_badan", "bola_jok", "r_palkabola", "bola_rok"], "dekat": [0, -1.235], "hadap": 0, "lantai": -1.42, "geser": 0.04, "turun": 0, "kanan": {"titik": [-0.34, 0.062, -1.0], "telapak": [0, -1, 0]}, "kiri": {"titik": [0.34, 0.062, -1.0], "telapak": [0, -1, 0]}},
+  {"ad": "7 pemadam", "orang": "sm", "gerak": "diam", "tempat": "lorong-pengebom-43", "tanpa": ["r_pintuawak", "r_pemadam"], "dekat": [0.1, -0.66], "hadap": 0, "geser": 0.12, "kanan": {"titik": [0.02, 0.9, -0.25], "sumbu": [1, 0.08, 0], "tebal": 0.016}, "kiri": {"titik": [0.139, 0.59, -0.32], "telapak": [-1, 0, 0]}},
+  {"ad": "7b ambil", "orang": "sm", "gerak": "ambil", "tempat": "lorong-pengebom-43", "tanpa": ["r_pintuawak", "r_pemadam"], "dekat": [0.11, -0.66], "hadap": 0, "geser": 0.1, "turun": 0},
+  {"ad": "8 balut", "orang": "sm", "gerak": "balut", "tempat": "lorong-pengebom-43", "tanpa": ["r_pintuawak", "r_pemadam2"], "dekat": [-0.12, -4.75], "hadap": 0, "geser": 0.01, "putar": 0, "turun": 0},
+  {"ad": "8 balut", "orang": "lk", "gerak": "dibalut", "tempat": "lorong-pengebom-43", "tanpa": ["r_pintuawak", "r_pemadam2"], "dekat": [0.19, -3.98], "hadap": 0, "geser": 0.06, "putar": 10, "turun": 0, "kiri": {"titik": [-0.085, 0.69, -4.45], "telapak": [0, -1, 0]}},
+  {"ad": "9 balik", "orang": "sm", "gerak": "jalan", "tempat": "lorong-pengebom-43", "tanpa": ["r_pintuawak", "r_pemadam", "r_palkabola"], "dekat": [0.02, -1.7], "ke": [0.02, -0.7], "hadap": 0, "geser": 0.2, "putar": 0},
+  {"ad": "10 meletus", "orang": "sm", "gerak": "ngeri", "tempat": "lorong-pengebom-43", "tanpa": ["r_pintuawak", "r_pemadam"], "dekat": [0.15, -1.9], "hadap": 0, "geser": 0.35},
+  {"ad": "10 meletus", "orang": "lk", "gerak": "dibalut", "tempat": "lorong-pengebom-43", "tanpa": ["r_pintuawak", "r_pemadam"], "dekat": [-0.36, -3.7], "hadap": 180, "geser": 0.05, "putar": 20, "turun": 0, "kiri": {"titik": [-0.44, 0.72, -3.37], "telapak": [0, 0, -1]}}
+ ]
+}

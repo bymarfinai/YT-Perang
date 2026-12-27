@@ -1,0 +1,74 @@
+[
+ {
+  "kunci": "balut|lengan bawah|tanpa nama (CylinderGeometry #dccfb2, 312)|tripo:balut_b",
+  "no": 8,
+  "adegan": "balut",
+  "bagian": "lengan bawah",
+  "benda": "tanpa nama (CylinderGeometry #dccfb2, 312)",
+  "gerak": "tripo:balut_b",
+  "besar": false
+ },
+ {
+  "kunci": "menara|lengan atas|tanpa nama (SphereGeometry c24, 6120)|tripo:naik_tangga_tegak",
+  "no": 6,
+  "adegan": "menara",
+  "bagian": "lengan atas+lengan bawah",
+  "benda": "tanpa nama (SphereGeometry #282c24, 6120)",
+  "gerak": "tripo:naik_tangga_tegak",
+  "besar": false
+ },
+ {
+  "kunci": "pemadam|lengan bawah|aset < lorong-pengebom-43|tripo:idle",
+  "no": 7,
+  "adegan": "pemadam",
+  "bagian": "lengan bawah",
+  "benda": "aset < lorong-pengebom-43",
+  "gerak": "tripo:idle",
+  "besar": false
+ },
+ {
+  "kunci": "meletus|lengan bawah|tanpa nama (CylinderGeometry #dccfb2, 312)|tripo:balut_b",
+  "no": 10,
+  "adegan": "meletus",
+  "bagian": "lengan bawah",
+  "benda": "tanpa nama (CylinderGeometry #dccfb2, 312)",
+  "gerak": "tripo:balut_b",
+  "besar": false
+ },
+ {
+  "kunci": "menara|perut|tanpa nama (BoxGeometry , 36)|tripo:naik_tangga_tegak",
+  "no": 6,
+  "adegan": "menara",
+  "bagian": "perut",
+  "benda": "tanpa nama (BoxGeometry #424638, 36)",
+  "gerak": "tripo:naik_tangga_tegak",
+  "besar": false
+ },
+ {
+  "kunci": "menara|betis|tanpa nama (SphereGeometry c24, 6120)|tripo:naik_tangga_tegak",
+  "no": 6,
+  "adegan": "menara",
+  "bagian": "betis",
+  "benda": "tanpa nama (SphereGeometry #282c24, 6120)",
+  "gerak": "tripo:naik_tangga_tegak",
+  "besar": false
+ },
+ {
+  "kunci": "pemadam|paha|aset < lorong-pengebom-43|tripo:idle",
+  "no": 7,
+  "adegan": "pemadam",
+  "bagian": "paha+lengan bawah",
+  "benda": "aset < lorong-pengebom-43",
+  "gerak": "tripo:idle",
+  "besar": true
+ },
+ {
+  "kunci": "menara|betis|tanpa nama (BoxGeometry , 36)|tripo:naik_tangga_tegak",
+  "no": 6,
+  "adegan": "menara",
+  "bagian": "betis",
+  "benda": "tanpa nama (BoxGeometry #424638, 36)",
+  "gerak": "tripo:naik_tangga_tegak",
+  "besar": false
+ }
+]
