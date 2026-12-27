@@ -21,7 +21,13 @@ Buat satu episode motion seri Opa Jenderal (`<NNN>-<kunci>`) **sekali jadi**. Ja
    - **Benda:** `qa/eps<NNN>/ASET-<NNN>.md` dan `lembar.jpg` (disetujui user, jangan diubah) → `stok-cerita.mjs`, `stok-alutsista.mjs`, `stok-perang.mjs` → `ls assets/forma`. Aset baru mengikuti `tools/forma/PANDUAN-ASET.md`.
    - **Dunia:** kit `laut`, `langit`, `alam`, `medan`, `vegetasi`, `lingkungan`, `efek`, `genang`, `bawahlaut` (air dalam 046), `salju` (ladang salju 044).
    - **Orang:** tentara stok, `orang-tripo` (20), `orang-tambahan` (62), `barang-tangan`.
-   - **Gerak:** `motion/PUSTAKA-GERAK.md` (145 gerak) → `motion/kit/raih.js` → memutar tulang sendiri hanya kalau tidak ada.
+   - **Gerak:** kembangkan dari yang sudah ada, urut seperti ini (user, 27 Des; 039–053 rata-rata memutar tulang sendiri ±20 kali per episode, hasilnya kaku dan mirip):
+     1. cari di katalog (`cari --jenis gerak <kata>`) dan `motion/PUSTAKA-GERAK.md` (145 gerak);
+     2. hampir cocok → racik di `tentara.json`: potong `dari`/`sampai`, ubah kecepatan (`fps`), opsi `{duduk}` / `{pegang}`;
+     3. menyentuh benda → `motion/kit/raih.js` (`pegang()`, `tekuk()`, `nunduk()`, `pijak()`, `rangkak()`) di atas gerak pustaka;
+     4. masih kurang → putar tulang **di atas gerak pustaka**, jangan dari pose diam;
+     5. benar-benar tidak ada → gerak baru dari teks di Tripo: **makan kredit, tanya user dulu**;
+     6. hasil langkah 2–5 **wajib dipanen**: klip racikan diberi nama yang jelas di `tentara.json` (katalog mencatatnya); putaran tulang yang bisa dipakai lagi disalin jadi fungsi bernama di `motion/kit/` (kalimat pertama komentar = keterangannya, supaya masuk katalog), asalnya dicatat di kepala berkas.
 5. **Bahan yang sudah jadi, jangan diubah tanpa izin user:**
    - suara narator dan waktu per kata di `episodes/<NNN>-<kunci>/`;
    - naskah dan fakta di `docs/NASKAH-053-059.md`;
