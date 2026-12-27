@@ -99,6 +99,14 @@ def buat():
         o.append(f'| **{h} {NAMA[h]}** | {kurang[h][0] / n:.0%} | {kurang[h][1]} | ' + '<br>'.join(f'{m}× {s} (' + '; '.join(f'{e} no. {a}: "{ptg(v[e, a], 70)}"' for e, a in selang(v, 2)) + ')' for m, s, v in L[:4]) + ' |')
     ev = [(ep, x['juri']) for ep, x in C if all(j.get('episode') for j in x['juri'])]; akhir = {ep: J for ep, J in ev}
     if akhir: o += ['', 'Nilai seluruh video (F sampai J) yang tertahan di bawah 2 pada penilaian terakhir: ' + '; '.join(f'{ep}: ' + ', '.join(f'{h} {NAMA[h]} {"/".join(str(j["episode"][h]) for j in J)}' for h in HP if min(j['episode'][h] for j in J) < 2) for ep, J in akhir.items()) + '.']
+    # 2b. tembus: sebab yang dicatat cek-tembus.cjs (cara ketat) tiap episode + catatan awal motion/pola-tembus.json
+    TB = [(x['ep'], x) for x in muat(f'{R}/motion/pola-tembus.json')] + [(ep3(os.path.dirname(p)), x) for p in sorted(glob.glob(f'{E}/*/tembus.json')) for x in muat(p)]
+    if TB:
+        kl = collections.defaultdict(list); rapi = lambda s: 'bagian tempatnya (dinding, lantai, ambang)' if re.search(r'lorong|kokpit|kabin|geladak|parit|dinding|lantai|kapal|tank|badan-', s) and 'orang' not in s else 'badan orang lain' if 'orang' in s else 'barang yang sedang dipakai atau di dekatnya'
+        for e, x in TB: kl['barang di tangan' if x['bagian'].startswith('barang') else x['bagian'].split('+')[0], rapi(x['benda'])].append((e, x))
+        o += ['', '### Yang menembus, dan sebabnya', '', f'{len(TB)} temuan dari episode {", ".join(sorted({e for e, _ in TB}))}. Dicatat otomatis oleh `cek-tembus.cjs` (termasuk yang akhirnya dibetulkan). **Hindari pasangan gerak dan tempat ini di tabel "Orang dan jarak".** Tembus = syarat mutlak: nilai 9 pun tidak lulus.', '', '| Bagian badan | Menembus | Berapa kali | Contoh (gerak dan benda) |', '|---|---|---|---|']
+        o += [f'| {b} | {k} | {len(v)} | ' + '; '.join(f'{e} no. {x["no"]}: {x["gerak"] or "gerak tidak tercatat"} lewat {x["benda"].split(" < ")[-1]}' for e, x in v[:3]) + ' |' for (b, k), v in sorted(kl.items(), key=lambda t: -len(t[1]))]
+        gk = collections.Counter(x['gerak'] for _, x in TB if x['gerak']).most_common(5); o += ['', 'Gerak yang paling sering tembus: ' + ', '.join(f'`{g}` ({m})' for g, m in gk) + '. Ruang tiap gerak ada di `motion/PUSTAKA-GERAK.md`.'] if gk else []
     # 3. perbaikan yang terbukti
     B = [(ep, x['ke'], b, v) for ep, x in C for b, v in ((x.get('janji') or {}).get('butir') or {}).items()]; rt = lambda a: sum(a) / len(a)
     o += ['', '## 3. Perbaikan yang terbukti menaikkan nilai, dan yang tidak', '']

@@ -26,7 +26,7 @@ Nilai resep: dari `motion/resep/asal.json` (adegan 039–053 yang memakai resep 
 | [Kit dunia dan efek (motion/kit)](#kit-dunia-dan-efek-motion-kit) | 66 | 7 |
 | [Efek suara (suara.py)](#efek-suara-suara-py) | 170 | 0 |
 | [Tekstur hasil hitungan sendiri](#tekstur-hasil-hitungan-sendiri) | 8 | 0 |
-| [Alat](#alat) | 77 | 1 |
+| [Alat](#alat) | 77 | 3 |
 
 ## Baru di cabang, belum di main
 
@@ -34,6 +34,8 @@ Sudah dibuat sesi lain tapi belum digabung. Pakai dari cabangnya (`git show orig
 
 | Jenis | Nama | Kunci | Letak | Cabang |
 |---|---|---|---|---|
+| alat | Titik mjs | `motion/tools/titik.mjs` | `motion/tools/titik.mjs` | claude/pustaka-bersama |
+| alat | Ukur gerak cjs | `motion/tools/ukur-gerak.cjs` | `motion/tools/ukur-gerak.cjs` | claude/pustaka-bersama |
 | alat | Bangkai pesawat untuk 041: aset stok dipotong jadi beberapa keping, tiap keping… | `tools/forma/bangkai-pesawat.py` | `tools/forma/bangkai-pesawat.py` | claude/perang-041-048 |
 | gerak | Berdiri memegang gagang setinggi pinggang | `055:pegang` | `motion/episodes/055-snuffy-smith/tentara.json` | claude/eps-055-alur-baru |
 | gerak | Berdiri memegang roda kemudi kapal | `054:kemudi` | `motion/episodes/054-lightoller-dunkirk/tentara.json` | claude/eps-054-lightoller-dunkirk |
@@ -1458,7 +1460,9 @@ Benda 3D yang hanya ada di cabang: 40 (claude/perang-041-048, claude/cool-newton
 | motion/tools | Sfx naik py | `motion/tools/sfx-naik.py` |  | `motion/tools/sfx-naik.py` | main +20 cabang |
 | motion/tools | Simpan hasil kerja satu episode dari output/mf/<EP> ke motion/episodes/<EP> (scene jadi r… | `motion/tools/simpan.sh` |  | `motion/tools/simpan.sh` | main +46 cabang |
 | motion/tools | Terapkan / buat resep perubahan (format `diff -e`) terhadap template resep skill motion-f… | `motion/tools/edpatch.py` |  | `motion/tools/edpatch.py` | main +46 cabang |
+| motion/tools | Titik mjs | `motion/tools/titik.mjs` |  | `motion/tools/titik.mjs` | cabang claude/pustaka-bersama |
 | motion/tools | Uji medan cjs | `motion/tools/uji-medan.cjs` |  | `motion/tools/uji-medan.cjs` | main +25 cabang |
+| motion/tools | Ukur gerak cjs | `motion/tools/ukur-gerak.cjs` |  | `motion/tools/ukur-gerak.cjs` | cabang claude/pustaka-bersama |
 | motion/tools | Vo gratis py | `motion/tools/vo-gratis.py` |  | `motion/tools/vo-gratis.py` | main +24 cabang |
 | motion/tools | words.json (VO asli ElevenLabs) → kata.js untuk subtitle motion-format. | `motion/tools/kata-ep.py` |  | `motion/tools/kata-ep.py` | main +44 cabang |
 | tools/forma | Alat bersama kit episode 042–059: penulis .forma dengan baris `# lukis:`, senapan mesin 1… | `tools/forma/alat-cerita.mjs` |  | `tools/forma/alat-cerita.mjs` | main +21 cabang |

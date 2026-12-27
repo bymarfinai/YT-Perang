@@ -32,11 +32,11 @@ Contoh kode dicari dengan `grep` di `motion/episodes/042-old-666/scene.ed` (udar
 ## 3. Urutan kerja
 | # | Langkah | Perintah | Selesai kalau |
 |---|---|---|---|
-| 1 | **Rencana**: 14–19 adegan di 3–4 tempat saja, dunia yang sama dipakai ulang, setengahnya memakai sudut kamera yang mengagetkan (enam pertanyaan di kartu, daftar terpakai di `motion/SUDUT.md`) | `motion/episodes/<EP>/rencana.md` (bentuknya di `KARTU-SKOR.md`), kolom resep kamera dan suasana diisi dari katalog; kolom 'Yang berubah (keadaan)' dan 'Kejadian kunci di lembar kasar' diisi sesudah membaca `POLA-9.md` | tabelnya lengkap. **Tidak dinilai juri** (dihapus user, 27 Des). Lengkapi jadi `papan-claude.md` (siapa sedang apa, angka di layar, bunyi + sumbernya) |
+| 1 | **Rencana**: 14–19 adegan di 3–4 tempat saja, dunia yang sama dipakai ulang, setengahnya memakai sudut kamera yang mengagetkan (enam pertanyaan di kartu, daftar terpakai di `motion/SUDUT.md`) | `motion/episodes/<EP>/rencana.md` (bentuknya di `KARTU-SKOR.md`), kolom resep kamera dan suasana diisi dari katalog; kolom 'Yang berubah (keadaan)' dan 'Kejadian kunci di lembar kasar' diisi sesudah membaca `POLA-9.md` | tabelnya lengkap, termasuk tabel "Orang dan jarak" (§3b). **Tidak dinilai juri** (dihapus user, 27 Des). Lengkapi jadi `papan-claude.md` (siapa sedang apa, angka di layar, bunyi + sumbernya) |
 | 2 | **Kerangka** jalan | `motion/tools/mulai.sh <EP>` | kapal, jam, gerak lambat, dan ledakan contoh kelihatan |
 | 3 | **Orang**: `motion/episodes/<EP>/tentara.json` (contoh 042), seragam yang belum ada diracik dari komponen `engine/orang-tripo.js`, `ragam-tripo.js`, `barang-tangan.js`; tokoh stok lama tidak diubah | dipanggang otomatis oleh `ep-rakit.py` | terlihat rapi dari dekat di dua sudut |
 | 4 | **Bentuk kasar SEMUA adegan dulu**: tempat, kamera, orang, waktu dari `kt()`; belum ada detail, tapi **kejadian kunci tiap kalimat sudah terlihat** (api mengecil, perban, benda patah) | `motion/tools/intip.sh <EP> "<satu detik per adegan>"` | satu lembar memperlihatkan ceritanya dari awal sampai akhir |
-| 5 | **JURI LEMBAR KASAR**: dua juri menilai bentuk kasarnya. Lalu **kirim lembar itu ke user** dan lanjut tanpa menunggu | `lembar-juri.cjs <EP>`, `juri.py siap <EP> --kasar`, dua juri, `juri.py nilai <EP> --kasar` | **≥ 9.** Di bawah itu: `juri.py jalan <EP> --kasar --pilih …` (paling banyak 8 adegan, perkiraan dari usul juri) ≥ 9,3, baru revisi, **paling banyak 2 kali**. Adegan yang sudah ≥ 9 dikunci, dan butir di daftar JAGA tidak ikut berubah. Masih di bawah 9: berhenti, lapor ke user |
+| 5 | **JURI LEMBAR KASAR**: dua juri menilai bentuk kasarnya. Lalu **kirim lembar itu ke user** dan lanjut tanpa menunggu | `cek-tembus.cjs <EP> --potret 16` sampai NEMBUS 0, lalu `lembar-juri.cjs <EP>`, `juri.py siap <EP> --kasar`, dua juri, `juri.py nilai <EP> --kasar` | **≥ 9.** Di bawah itu: `juri.py jalan <EP> --kasar --pilih …` (paling banyak 8 adegan, perkiraan dari usul juri) ≥ 9,3, baru revisi, **paling banyak 2 kali**. Adegan yang sudah ≥ 9 dikunci, dan butir di daftar JAGA tidak ikut berubah. Masih di bawah 9: berhenti, lapor ke user |
 | 6 | **Isi**: tangan menggenggam lewat `pegang()` di `raih.js`, efek, orang tambahan, kerusakan yang menetap. Kerjakan 3–5 adegan sekaligus, lalu satu kali intip untuk semuanya | `intip.sh` | tiap adegan dilihat |
 | 7 | **Adegan terlemah** diperbaiki satu putaran khusus, dilihat ukuran besar | `intip.sh <EP> "…" --besar` | setara patokan |
 | 8 | **Suara**: `motion/episodes/<EP>/sfx.py`, detiknya sama dengan konstanta adegan. Cari bunyinya dulu: `node katalog/katalog.cjs cari --jenis suara <kata>`; ledakan, benturan, pintu, tembakan, dan sejenisnya sudah jadi satu perintah di `racikan.py` | `motion/tools/suara.sh <EP>` | median sekitar 14 dB, kata di bawah 0 dB paling banyak sekitar 1 dari 15, tidak pecah |
@@ -56,6 +56,19 @@ Episode 047–059: tugas dan catatan khususnya ada di `motion/TUGAS-047-059.md`.
    - `cek-gerak.cjs <EP> --lembar <adegan>`;
    - `cek-tembus.cjs <EP> --adegan <nama> --tangan 48`.
    Lihat gambarnya, lalu beri tanda ✓ di baris adegan itu di `rencana.md`. Adegan yang sudah ✓ tidak dipotret lagi, kecuali diubah atau kena aturan no. 2. Gerbang akhir (langkah 9) cukup dibaca teksnya.
+
+## 3b. Cegah tembus: tabel "Orang dan jarak" di `rencana.md` (wajib 056 ke atas)
+Satu baris per orang per adegan, dicek `cek-alur.py`. Kolom pertama nama orang, bukan nomor.
+
+| Orang | Adegan | Gerak | Tempat | Benda terdekat | Jarak (m) |
+|---|---|---|---|---|---|
+| penembak | 3 | ⚔berdiri-bidik | luas | tembok karung | 1,6 depan |
+| pilot | 4 | tripo:sit + duduk | sempit: lorong-pengebom-43 duduk[0] | - | - |
+| - | 5 | - | - | - | - |
+
+- Jarak harus lebih besar dari kolom **Ruang** gerak itu di `PUSTAKA-GERAK.md`, kecuali yang memang disentuh: `+ duduk`, `+ pegang`, atau fungsi `raih.js` (`+ pijak`, `+ tekuk`, `rangkak`).
+- Ruang sempit (kokpit, kapal selam, parit, kabin): titik dari `node motion/tools/titik.mjs <kunci>`, gerak duduk atau pegang; gerak berayun bebas ditolak. Ruang buatan sendiri: tulis `tanpa titik stok`.
+- Sebelum juri lembar kasar (055 ke atas): `node motion/tools/cek-tembus.cjs <EP> --potret 16` harus NEMBUS 0, kalau tidak `juri.py siap` berhenti. Cara mengecualikan salah lapor ada di kepala alat itu.
 
 ## 4. Yang membuat lama, jangan diulang
 - Potret satu detik per perintah. `intip.sh` memotret 6–12 detik sekaligus, sekitar setengah menit.
