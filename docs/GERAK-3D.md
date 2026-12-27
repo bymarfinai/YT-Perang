@@ -179,6 +179,28 @@ Gerak yang tidak ada di preset Tripo dibuat dari klip Tripo yang sudah ada: `nod
 - **Batasan**: tokoh berjubah panjang (`raja`) waktu turun: ujung jubah belakang masuk anak tangga di atasnya 3,2 cm saat lutut menekuk. Jubahnya ikut paha (stok yang disetujui, tidak diubah). Untuk tokoh seperti itu, pakai bidikan yang tidak memperlihatkan ujung jubah, atau minta izin user untuk mengubah jubahnya.
 - Lembar kontak dan potret dekat: buat galeri dengan `--klip tripo:naik_tangga,tripo:turun_tangga`, lalu potret dari samping dan dari depan serong.
 
+### Kelompok 1: pindah tempat (27 Des 2026, belum disetujui user)
+Resep di `tools/tripo/racik/pindah.js`, daftarnya `tools/tripo/racik/daftar.cjs`, alat bersama `tools/tripo/racik/alat.js` (`window.__RK`: telapak rata, IK kaki dan lengan, langkah, jejak, genggam, panggang). Racik: `node tools/tripo/racik-gerak.cjs <nama,…>`. Uji umum untuk semua racikan: `node tools/tripo/uji-racik.cjs <galeri> [klip,…] [--tokoh 0,1,…]` (lantai, tangga, benda di klip, pasangan; sol, badan, dan orang 1,5 cm, geser 0,6 cm/frame).
+
+| Klip | Jenis | Isi |
+|---|---|---|
+| `tripo:jalan_mundur` | siklus, 0,64 m per 1,33 dtk | mundur, ujung menapak dulu |
+| `tripo:geser_kiri`, `tripo:geser_kanan` | siklus, 0,28 m per 1,0 dtk | melangkah menyamping, kaki dirapatkan |
+| `tripo:belok_kiri`, `tripo:belok_kanan`, `tripo:balik_badan` | sekali | belok 90° / 180° di tempat, kaki berputar di bola kaki |
+| `tripo:mulai_jalan`, `tripo:berhenti_jalan` | sekali | dari diam ke irama `walk` dan sebaliknya; ujungnya menyambung ke `idle` dan `walk` |
+| `tripo:jalan_terseok` | siklus, 0,62 m per 1,4 dtk | kaki kanan diseret, badan miring ke kiri |
+| `tripo:naik_lereng`, `tripo:turun_lereng` | sekali | lereng 15° sepanjang 3,4 m; telapak mengikuti kemiringan |
+| `tripo:naik_tangga_tegak`, `tripo:turun_tangga_tegak` | sekali, 6,2 dtk | tangga tegak 12 anak (jarak 28 cm, tiang di x ±0,37, z 0,34); tangan menggenggam anak tangga, tangan dan kaki bergantian |
+| `tripo:lompat_parit` | sekali, 3,7 dtk | tiga langkah lari kecil, tolakan kaki kanan, melompati parit 80 cm (z 0…0,8), mendarat kaki kiri |
+| `tripo:merangkak` | siklus, 0,26 m per 1,6 dtk | tangan dan lutut, kepala tegak |
+| `tripo:merayap` | siklus, 0,36 m per 2,4 dtk | tiarap tanpa senjata, siku dan lutut menyamping bergantian |
+
+- Benda yang dipakai (lereng, tangga, parit) disimpan di klipnya (`benda`, `lubang`); galeri menggambarnya. Di adegan, letakkan benda seukuran itu di tempat yang sama terhadap tokoh.
+- Klip siklus dipanggang di tempat; majunya di `laju` (meter per putaran), seperti `walk`.
+- Klip rendah (`rendah: true`, merangkak dan merayap): tokoh yang lebih tebal dari cetakan diangkat secukupnya oleh `YTGerakLapis.siapkanAngkat` (dihitung dari semua kulit, termasuk jubah). Galeri memanggilnya sendiri.
+- Uji 27 Des 2026 (`uji-racik`): semua 16 klip lulus di cetakan, `pejuang`, `inggris`, `baret`, `opa`, tokoh 66, dan merangkak/merayap juga di `raja` (59) dan tokoh tebal 99.
+- **Batasan**: tangga tegak di tokoh berbahu lebar (`raja`, 99): kelingking menyentuh tiang 1,8–1,9 cm, karena tangannya jatuh lebih ke luar. Tiangnya sudah dilebarkan ke ±0,37; untuk tokoh seperti ini pakai tangga lebih lebar atau bidikan yang tidak memperlihatkan tangan. Turun tangga biasa: batasan jubah `raja` di atas tetap berlaku.
+
 ## Urutan per frame
 ```js
 const GL = YTGerakLapis, R = GL.rig(THREE, model);

@@ -368,6 +368,18 @@
     kal.angkat = halus(lebar); kal.angkatPada = t => pada(kal.angkat, t);
     return kal;
   }
+  // klip racikan rendah (merangkak, merayap): tokoh lain yang lebih tebal dari cetakan diangkat secukupnya supaya badannya tidak masuk tanah.
+  // pasang(t) memasang pose klip; hasilnya fungsi t → tinggi angkat (satuan model), dilebarkan lalu dihaluskan seperti angkatSol.
+  function siapkanAngkat(R, pasang, durasi, o = {}) {
+    if (!R.badan) return () => 0; const SG = .05, fps = 30, siklus = !!o.siklus, N = Math.max(2, Math.round(durasi * fps) + (siklus ? 0 : 1)), x = q => siklus ? ((q % N) + N) % N : jepit(q, 0, N - 1), L = Math.ceil(2 * SG * fps), waktu = i => i * durasi / (siklus ? N : N - 1), d = [];
+    const { model, THREE } = R, v = new THREE.Vector3(), M = new THREE.Matrix4(), ms = []; model.traverse(m => { if (m.isMesh && m.visible) ms.push(m); });   // semua kulit yang kelihatan, termasuk jubah dan kain
+    const rendah = () => { model.updateMatrixWorld(true); const inv = model.matrixWorld.clone().invert(); let mn = Infinity; for (const m of ms) { if (m.isSkinnedMesh) m.skeleton.update(); M.copy(inv).multiply(m.matrixWorld); const n = m.geometry.attributes.position.count; for (let i = 0; i < n; i += 3) { m.isSkinnedMesh ? m.getVertexPosition(i, v) : v.fromBufferAttribute(m.geometry.attributes.position, i); mn = Math.min(mn, v.applyMatrix4(M).y); } } return mn - (R.sol ? R.sol.lantai : 0); };
+    for (let i = 0; i < N; i++) { pasang(waktu(i)); d.push(Math.max(0, -rendah() + (o.sela || 0))); }
+    if (Math.max(...d) <= 0) return () => 0;
+    const lebar = d.map((_, i) => { let m = 0; for (let q = -L; q <= L; q++) m = Math.max(m, d[x(i + q)]); return m; });
+    const h = lebar.map((_, i) => { let a = 0, b = 0; for (let q = -L; q <= L; q++) { const w = Math.exp(-.5 * (q / fps / SG) ** 2); a += w * lebar[x(i + q)]; b += w; } return a / b; });
+    return t => { const f = siklus ? ((t / durasi * N) % N + N) % N : jepit(t / durasi * (N - 1), 0, N - 1), i = Math.floor(f); return h[i] + (h[x(i + 1)] - h[i]) * (f - i); };
+  }
   function terapKlip(R, kal, t) { turunkan(R, kal.lantai - (kal.angkatPada ? kal.angkatPada(t) : 0)); terapKalibrasi(R, kal); telapak(R, kal.bobotPada ? { bobot: kal.bobotPada(t), sisa: kal.sisaPada && kal.sisaPada(t) } : {}); }
 
   /* ---------- IK dua ruas ---------- */
@@ -804,5 +816,5 @@
     return out;
   }
 
-  return { tokoh, rig, sumber, alihkan, pemindah, tanah, pijak, turunkan, telapak, siapkanKlip, terapKlip, siapkanSenjata, kalibrasiTelapak, terapKalibrasi, uraiTelapak, normalTelapak, senjata, jadwal, tabrak, siapkanKepala, ukur, ik, pijakMedan, duduk, pegang, DUDUK, bingkai, bingkaiDada, cekBadan, keIstirahat, SIKAP, SENAPAN, nm };
+  return { tokoh, rig, sumber, alihkan, pemindah, tanah, pijak, turunkan, telapak, siapkanKlip, terapKlip, siapkanAngkat, siapkanSenjata, kalibrasiTelapak, terapKalibrasi, uraiTelapak, normalTelapak, senjata, jadwal, tabrak, siapkanKepala, ukur, ik, pijakMedan, duduk, pegang, DUDUK, bingkai, bingkaiDada, cekBadan, keIstirahat, SIKAP, SENAPAN, nm };
 });
