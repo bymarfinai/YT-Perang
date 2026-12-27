@@ -1,8 +1,15 @@
 # Lanjut 055 Snuffy Smith (penuh, 72,9 dtk)
 
-## KEADAAN SEKARANG: Tahap 1 untuk 37 detik sisanya selesai (27 Des), menunggu tanggapan user
-Branch `claude/eps-055-lanjutan`. Berikutnya Tahap 2 (PANDUAN §3 langkah 10 dan seterusnya) dari berkas ini dan `rencana.md`.
+## KEADAAN SEKARANG: Tahap 2 selesai (27 Des), pratinjau penuh menunggu tanggapan user
+Branch `claude/eps-055-lanjutan`. Pratinjau privat: https://claude.ai/artifact/HkFzS3g85bYpgeYFaKay1T (pratinjau 34 detik yang disetujui tidak ditimpa).
+- Gerbang: GAGAL 0, LEMAH 6 (empat dari adegan terkunci 2, 2, 3, 7; dua baru: 14 awal mirip akhir, 16 berhenti mendadak di 46,3). Putaran gerbang: 1.
+- Suara lengkap: median 12,9 dB, 10 dari 206 kata di bawah 0 dB (batasnya 1 dari 15), tidak pecah. `PLAFON=.90 motion/tools/suara.sh 055-snuffy-smith`.
+- Adegan 1–10 dibandingkan lagi di 16 titik: sama (beda paling besar 0,006 dari 255). Suara adegan 10 disambung ke adegan 11, tidak lagi ditutup ledakan.
+- Tiga yang lemah di Tahap 1 (12, 21, 25) sudah dibetulkan atas permintaan user: muka Smith kelihatan di atas peti, perut pesawat diterangi, barisan bergerak.
+- Belum dicek: kelancaran di HP user. Belum didengar manusia: campuran suara adegan 11–26.
+- `W['letup2']` untuk suara adegan 11: waktu layar letupan di gerak lambat dibalik lewat `JW` di `WAKTU()`.
 
+## Catatan Tahap 1 untuk 37 detik sisanya
 **Sudah jadi**
 - Adegan 11–26 di `scene.ed`; narator penuh terpasang; kata kunci dan hitungan 0–90 MIN ada.
 - Adegan 1–10 dikunci: 16 potret dibandingkan dengan versi yang disetujui, sama (beda rata-rata paling besar 0,006 dari 255). Ekornya dipotong di 31,17 dtk.
@@ -10,15 +17,6 @@ Branch `claude/eps-055-lanjutan`. Berikutnya Tahap 2 (PANDUAN §3 langkah 10 dan
 - Ukuran badan 100%: sm/sj/sk 1,62 m, lk 1,68 m, pw 1,76 m, br dan mk sekitar 1,70 m.
 - Putaran betulkan: 2 dari 2, ditambah 4 koreksi kecil (pegangan peti, papahan, muka di adegan 17, noda di laut adegan 24).
 - Beda dari `ruang.json` sesudah cek tembus: 11 Smith z −1,00 dan tangan 34 cm dari tengah peti; 15 berhenti di z −1,34; 23 lk 52 cm di samping Smith.
-
-**Belum**
-- Suara (`sfx.py`) baru sampai adegan 10. Detik kejadian baru sudah ada di `WAKTU()`: `lempar2`, `lewat2`, `boom`, `tembak2`, `pukul`, `sentuh`, `patah`, `henti`, `pintu`.
-- `gerbang.sh` dan pratinjau. Pratinjau 34 detik yang disetujui jangan ditimpa: buat artefak baru.
-
-**Yang lemah menurut gua sendiri**
-- 12: Smith hampir tertutup petinya waktu melempar.
-- 21: perut pesawat gelap sekitar setengah detik waktu lewat di atas kamera.
-- 25: `cek-tembus` memberi peringatan sebagian barisan diam dan mirip satu sama lain (bukan gagal).
 
 **Gerak yang kurang** (sudah dicari di katalog dan `PUSTAKA-GERAK.md`; adegannya tetap jalan dengan pengganti)
 

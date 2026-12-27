@@ -133,5 +133,14 @@
   "benda": "aset < pengebom-benteng-patah-43",
   "gerak": "tripo:cheer",
   "besar": false
+ },
+ {
+  "kunci": "lempar|lengan bawah|aset < lorong-pengebom-43|tripo:idle",
+  "no": 12,
+  "adegan": "lempar",
+  "bagian": "lengan bawah",
+  "benda": "aset < lorong-pengebom-43",
+  "gerak": "tripo:idle",
+  "besar": true
  }
 ]
