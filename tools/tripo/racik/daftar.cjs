@@ -2,7 +2,7 @@
    nama klip: [berkas resep di racik/, fungsi di window.__racik, opsi, klip bahan tambahan selain walk + idle] */
 const r = (f, fn, o = {}, bahan = [], info) => [f, '__racik.' + fn, o, bahan, info];
 const Pk = (k, f) => (nama, catatan) => ({ k, nama, catatan: catatan + ' Racikan tanpa kredit (racik/' + f + '), belum disetujui user.' });
-const P = Pk('lokomosi', 'pindah.js'), PD = Pk('diam', 'duduk.js'), PS = Pk('sosial', 'dua.js');
+const P = Pk('lokomosi', 'pindah.js'), PD = Pk('diam', 'duduk.js'), PS = Pk('sosial', 'dua.js'), PB = Pk('benda', 'benda.js');
 module.exports = {
   jalan_mundur: r('pindah.js', 'mundur', {}, [], P('jalan mundur', 'Melangkah mundur 32 cm per langkah, bola kaki mendarat dulu, lengan berayun kecil. Berulang di tempat, laju di `laju`.')),
   geser_kiri: r('pindah.js', 'samping', { arah: 'kiri' }, [], P('melangkah ke samping kiri', 'Kaki kiri menjauh 28 cm, kaki kanan menyusul (1 dtk per langkah). Berulang di tempat, laju di `laju` (m per klip).')),
@@ -37,4 +37,17 @@ module.exports = {
   memapah_b: r('dua.js', 'memapah', { peran: 'b' }, [], PS('memapah (yang dipapah)', 'Pasangan memapah_a: jalan terseok (kaki kanan luka) 44 cm di kanan, lengan kiri merangkul bahu, tangan kanan memegang perut.')),
   bopong_a: r('dua.js', 'bopong', { peran: 'a' }, [], PS('membopong teman luka (tokoh utama)', 'Berjalan pelan membopong teman di depan dada: lengan kanan di bawah lutut, lengan kiri menahan punggung. Berulang 1,4 dtk, 0,31 m/dtk. Pasangannya bopong_b.')),
   bopong_b: r('dua.js', 'bopong', { peran: 'b' }, [], PS('dibopong (pasangan)', 'Pasangan bopong_a: telentang miring di lengan, kepala di kiri yang membopong, lengan kanan merangkul leher, lengan kiri terkulai.')),
+  ketuk_pintu: r('benda.js', 'ketukPintu', {}, [], PB('mengetuk pintu', 'Tangan kanan mengepal dan mengetuk tiga kali di daun pintu (muka pintu di z 0,42, ada di klip).')),
+  dorong_pintu: r('benda.js', 'dorongPintu', {}, [], PB('mendorong pintu', 'Telapak kanan mendorong daun pintu sampai terbuka sambil condong; pintu terus berayun (engsel di x 0,45, z 0,44; ada di klip).')),
+  tarik_pintu: r('benda.js', 'tarikPintu', {}, [], PB('menarik pintu', 'Tangan kanan menggenggam gagang, menarik sambil mundur serong dua langkah (40 cm) sampai pintu terbuka sekitar 40°, lalu dilepas (engsel di x 0,8, z 0,5; ada di klip).')),
+  ambil_lantai: r('benda.js', 'ambilLantai', {}, [], PB('mengambil benda dari lantai', 'Jongkok condong, dua tangan memegang sisi peti kecil di lantai, berdiri sambil membawanya di depan pinggang.')),
+  taruh_meja: r('benda.js', 'taruhMeja', {}, [], PB('menaruh benda di meja', 'Peti kecil dibawa di depan dada, diletakkan di meja (tinggi 74 cm, ada di klip), tangan dilepas.')),
+  minum: r('benda.js', 'minum', {}, [], PB('minum dari botol', 'Botol air di tangan kanan dibawa ke mulut, dimiringkan, kepala menengadah, lalu turun.')),
+  makan: r('benda.js', 'makan', {}, [], PB('makan dari mangkuk', 'Tangan kiri memegang mangkuk di depan dada, tangan kanan menyendok lalu ke mulut. Berulang 2,4 dtk.')),
+  baca_surat: r('benda.js', 'bacaSurat', {}, [], PB('membaca surat', 'Dua tangan memegang ujung atas kertas di depan dada, kepala menunduk mengikuti baris. Berulang 4 dtk.')),
+  tunjuk_peta: r('benda.js', 'tunjukPeta', {}, [], PB('menunjuk peta di meja', 'Condong ke meja, telapak kiri bertumpu, telunjuk kanan berpindah ke tiga titik di peta (meja 76 cm, tepi depannya 37 cm di depan tokoh; ada di klip).')),
+  dorong_gerobak: r('benda.js', 'dorongGerobak', {}, [], PB('mendorong gerobak', 'Berjalan condong mendorong gerobak tangan, dua tangan di ujung gagang. Berulang 1,24 dtk, 0,48 m/dtk; gerobak ada di klip dan ikut maju.')),
+  tarik_gerobak: r('benda.js', 'tarikGerobak', {}, [], PB('menarik gerobak', 'Berjalan di antara dua gagang, tangan memegang gagang di sisi pinggang, gerobak di belakang. Berulang 1,32 dtk, 0,45 m/dtk.')),
+  angkat_peti_a: r('benda.js', 'angkatPeti', { peran: 'a' }, [], PB('mengangkat peti berdua (tokoh utama)', 'Jongkok, pegang tali di ujung peti besar, berdiri bersama pasangan sampai peti setinggi pinggang. Pasangannya angkat_peti_b, berhadapan 1,7 m.')),
+  angkat_peti_b: r('benda.js', 'angkatPeti', { peran: 'b' }, [], PB('mengangkat peti berdua (pasangan)', 'Pasangan angkat_peti_a, di ujung peti yang lain (z 1,7 menghadap −z).')),
 };

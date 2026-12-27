@@ -236,6 +236,30 @@ Resep `tools/tripo/racik/dua.js`. Tiap gerak terdiri dari dua klip dengan titik 
 - Tokoh pasangan di galeri tampil tanpa muka (tampilan galeri saja).
 - Perbaikan alat: galeri memasang tokoh pasangan berurutan (dulu dua panggilan bersamaan membuat dua tokoh pasangan dan uji membaca yang diam); `K.putarAsal(yaw, C)` memutar seluruh pose di sekitar titik C; `K.tertinggi()`.
 
+### Kelompok 4: pintu dan benda (27 Des 2026, belum disetujui user)
+Resep `tools/tripo/racik/benda.js`. Benda diletakkan dulu (ada di `meta.benda` klip, ukurannya meter), tangan menyusul. Di adegan, pasang aset seukuran di titik yang sama.
+
+| Gerak | Isi |
+|---|---|
+| `ketuk_pintu` (3,4 dtk) | tangan kanan mengepal, mengetuk tiga kali; muka pintu di z 0,42 |
+| `dorong_pintu` (3,8 dtk) | telapak kanan mendorong daun pintu sampai terbuka, pintu terus berayun; engsel di x 0,45, z 0,44 |
+| `tarik_pintu` (4,2 dtk) | tangan kanan menggenggam gagang, menarik sambil mundur serong dua langkah (40 cm) sampai pintu terbuka sekitar 40°, lalu dilepas; engsel di x 0,8, z 0,5 |
+| `ambil_lantai` (4,2 dtk) | jongkok condong, dua tangan di sisi peti kecil (20×12×15 cm) di lantai, diangkat lurus lalu dibawa di depan pinggang |
+| `taruh_meja` (3,8 dtk) | peti kecil dari depan dada ke meja 74 cm, tangan diangkat dulu baru dilepas |
+| `minum` (4,6 dtk) | botol air di tangan kanan ke mulut, dimiringkan, kepala menengadah |
+| `makan` (siklus 2,4 dtk) | mangkuk di telapak kiri, tangan kanan menyendok lalu ke mulut |
+| `baca_surat` (siklus 4 dtk) | dua tangan memegang ujung atas kertas, kepala mengikuti baris |
+| `tunjuk_peta` (5,4 dtk) | condong ke meja 76 cm, telapak kiri bertumpu, telunjuk kanan ke tiga titik di peta |
+| `dorong_gerobak` (siklus 1,24 dtk, 0,48 m/dtk) | jalan condong, dua tangan di ujung gagang gerobak tangan |
+| `tarik_gerobak` (siklus 1,32 dtk, 0,45 m/dtk) | jalan di antara dua gagang, tangan memegang gagang di sisi pinggang, gerobak di belakang |
+| `angkat_peti` `_a`/`_b` (5 dtk) | berhadapan 1,7 m, jongkok, pegang tali di ujung peti besar (45×35×90 cm), berdiri bersama |
+
+- **Tangan ke titik benda (alat baru, berlaku untuk semua tokoh).** Klip menyimpan putaran tulang cetakan, jadi tokoh yang lengannya lebih panjang menekan meja atau peti 4–7 cm lebih dalam. Sekarang klip racikan yang memegang benda membawa `meta.tangan` = `{Left|Right: per frame [x, y, z, jari xyz, telapak xyz, bobot]}` (pergelangan dalam meter, bingkai sama dengan `meta.benda`), dan `YTGerakLapis.tanganKe(R, meta.tangan, t)` meraih titik itu dengan IK lengan tokoh sendiri lalu mengarahkan tangan lagi. Di resep cukup `K.pg = { Right: bobot }` per frame; `K.panggang` yang mencatat. Galeri memanggilnya sesudah klip, dan sekali lagi sesudah lapisan kain (kain bisa menggeser lengan). **Pemutar tentara di jalur B (`motion/kit/tentara.js`, `panggang-tokoh.cjs`) belum memanggilnya**: sambungkan dulu sebelum gerak ini dipakai di adegan.
+- Alat resep baru: `K.terjauh(re, arah)` (titik kulit terjauh, sarung tangan dan mantel ikut), `K.genggam(s, w, ibu, {Index: .05})` (tekuk per jari, mis. telunjuk lurus), `K.rencanaJalan` dan `K.jalanRencana` (dipindah dari `dua.js` ke `alat.js`). Di `benda.js`: `raih()` (tangan berangkat dari posisinya di pose diam lewat garis lurus; mencampur pose diam dan pose akhir membuat jempol menyapu benda), `tempel()` (geser tangan sampai kulitnya tepat di permukaan).
+- Uji 27 Des 2026: semua lulus di cetakan, `pejuang`, `inggris`, `baret`, `opa`, `raja` (59), 66, 74, dan 99 (`uji-racik.cjs`, sekarang dengan `--rinci` untuk titik terdalam). Klip kelompok lama diuji ulang di cetakan dan `pejuang`: tetap lulus.
+- Batasan: pintu dan meja di klip berupa kotak; gagang `tarik_pintu` tegak. Tokoh 59 (berjanggut) minum dengan botol 2 cm dari janggut. Hasil panggang sedikit berbeda tiap kali dijalankan (bukan karena perubahan alat), jadi klip lama tidak dipanggang ulang tanpa perlu.
+- Galeri: kelompok `benda` ("Pintu & benda") ditambahkan di `tools/tripo/preset.json`; tanpa itu klipnya tidak muncul di pilihan dan uji gagal saat ganti tokoh.
+
 ## Urutan per frame
 ```js
 const GL = YTGerakLapis, R = GL.rig(THREE, model);

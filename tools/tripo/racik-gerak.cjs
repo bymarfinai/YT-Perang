@@ -31,7 +31,7 @@ function padatkan(r) {   // sama dengan padat.mjs: rotasi int16 selisih antar-fr
   const G = path.join(tmp, 'galeri-bahan.html');
   const bahan = new Set(BAHAN); for (const n of pilih) for (const x of RESEP[n][3] || []) bahan.add(x);
   execFileSync('node', [path.join(ROOT, 'tools/tripo/galeri-tripo.mjs'), '--klip', ['⚔angkat-bidik-tembak', ...bahan].join(','), '--out', G], { stdio: 'ignore' });
-  const b = await chromium.launch(LUNCUR), p = await b.newPage(); p.on('pageerror', e => console.log('ERR', e.message));
+  const b = await chromium.launch(LUNCUR), p = await b.newPage(); p.on('pageerror', e => console.log('ERR', e.message)); if (process.env.LOG) p.on('console', m => console.log('LOG', m.text()));
   await p.goto('file://' + G); await p.waitForFunction(() => window.__siap, null, { timeout: 120000 });
   await p.addScriptTag({ content: fs.readFileSync(path.join(__dirname, 'racik/alat.js'), 'utf8') });
   for (const f of new Set(pilih.map(n => RESEP[n][0]))) await p.addScriptTag({ content: fs.readFileSync(path.join(__dirname, 'racik', f), 'utf8') });

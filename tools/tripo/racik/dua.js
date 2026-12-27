@@ -31,15 +31,7 @@ window.__racik = window.__racik || {};
       if (b) K.putarAsal(Math.PI, C);
       return b ? s : { sisa: s, benda: [[0, y, zA(t), 0, 0, 0, 1]] }; }, b ? {} : { benda: [kotak], pasangan: 'tripo:serah_terima_b', sentuh: 'Hand' }); };
 
-  // jalan berdua (klip berulang, dipanggang di tempat): langkah bergantian dengan asal digeser (ox, oz) dan fase (detik)
-  const rencana = (K, { Ts, d, ox = 0, oz = 0, fase = 0, tinggi = .06 }) => {
-    const lb = K.lebarKaki * .95, ay = .72, v = d / Ts, L = { Left: [], Right: [] }, awal = {}, pos = (s, k) => ({ x: ox + (s === 'Left' ? 1 : -1) * lb, z: oz + k * d - v * fase, yaw: 0 });
-    for (let k = -4; k <= 8; k++) { const s = k % 2 === 0 ? 'Right' : 'Left'; if (!(s in awal)) awal[s] = pos(s, k - 1); L[s].push({ t0: k * Ts - fase, t1: k * Ts - fase + ay * Ts, ke: pos(s, k), jenis: 'maju', tinggi }); }
-    const kaki = { Left: K.langkah('Left', awal.Left, L.Left), Right: K.langkah('Right', awal.Right, L.Right) }, tg = K.tengah(kaki, Ts);
-    return { kaki, v, ay, pinggulDi: t => { const c = tg(t); return K.V(c[0] + .012 * Math.sin(Math.PI * (t + fase - ay * Ts) / Ts), K.pinggulDiam - .025 - .012 * (.5 + .5 * Math.cos(2 * Math.PI * (t + fase - ay * Ts) / Ts)), c[1] + .03); } }; };
-  const jalanBerdua = (K, R0, { Ts, fase = 0, condong = .04, wl = .5, sesudah, meta = {} }) => K.jalan({ DUR: 2 * Ts, kaki: R0.kaki, meta: { jenis: 'siklus', laju: [0, 0, +(R0.v * 2 * Ts).toFixed(4)], ...meta }, geser: t => [0, R0.v * t],
-    pinggul: t => { const h = R0.pinggulDi(t); return [h.x, h.y, h.z, 0, condong]; },
-    atas: t => { const u = (t + fase) / Ts, k = Math.floor(u), s = ((k % 2) + 2) % 2 === 0 ? 'Right' : 'Left'; return { tau: K.tauWalk(s, u - k), w: .5, wl }; }, sesudah });
+  const rencana = (K, o) => K.rencanaJalan(o), jalanBerdua = (K, R0, o) => K.jalanRencana(R0, o);   // di alat.js
 
   // menuntun: _a berjalan di depan sambil menggandeng tangan kiri _b dengan tangan kanannya ke belakang; _b mengikuti di belakang-kanan (45 cm, 38 cm)
   RK.menuntun = o => { const K = siap(), b = o.peran === 'b', Ts = .6, d = .3, OX = -.46, OZ = -.45, RA = rencana(K, { Ts, d }), RB = rencana(K, { Ts, d, ox: OX, oz: OZ, fase: Ts * .5 });

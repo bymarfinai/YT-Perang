@@ -2,7 +2,7 @@
 /* Uji gerak racikan (tools/tripo/racik-gerak.cjs) di halaman galeri. Tiap frame (30/dtk) seluruh kulit tokoh dan bendanya diperiksa terhadap
    lantai, tangga seukuran klip, benda klip (meta 'benda': kotak/silinder/bola, diam atau bergerak), dan tokoh pasangan (meta 'pasangan',
    didekati kapsul per tulang); lalu telapak yang menapak diperiksa tidak bergeser (klip berulang: laju klip ditambahkan dulu).
-     node tools/tripo/uji-racik.cjs <galeri.html> [klip,klip] [--tokoh 0,1,5]   → tabel; kode keluar 1 kalau ada yang gagal
+     node tools/tripo/uji-racik.cjs <galeri.html> [klip,klip] [--tokoh 0,1,5] [--rinci]   → tabel; kode keluar 1 kalau ada yang gagal
    Batas sama dengan uji-tangga.cjs: sol 1,5 cm, badan 1,5 cm, orang 1,5 cm, geser 0,6 cm per frame (titik sol yang sama, menempel < 4 mm di dua frame).
    Pengecualian yang disengaja ditulis di klipnya: benda.abaikan (regex tulang yang boleh menyentuh benda itu, mis. tangan yang menggenggam),
    meta.sentuh (regex tulang tokoh yang boleh menyentuh pasangan), meta.lubang [[x0,x1,z0,z1]] (lantai tidak ada, mis. parit). */
@@ -10,6 +10,7 @@ const { chromium } = require('playwright'), path = require('path');
 const LUNCUR = require('fs').existsSync('/opt/pw-browsers/chromium') ? { executablePath: '/opt/pw-browsers/chromium' } : {};
 const arg = process.argv.slice(2).filter((x, i, a) => !x.startsWith('--') && !(a[i - 1] || '').startsWith('--')), [HTML, PILIH] = arg, ai = process.argv.indexOf('--tokoh'), TOKOH = ai > 0 ? process.argv[ai + 1].split(',').map(Number) : [0];
 const BATAS = { sol: 1.5, badan: 1.5, orang: 1.5, geser: .6 };
+const RINCI = process.argv.includes('--rinci');   // --rinci: tulis juga titik kulit terdalam (meter) di kolom badan
 (async () => {
   const kerja = async tk => {
     const b = await chromium.launch(LUNCUR), p = await b.newPage(); p.on('pageerror', e => console.log('ERR', e.message));
@@ -17,7 +18,7 @@ const BATAS = { sol: 1.5, badan: 1.5, orang: 1.5, geser: .6 };
     if (tk) { await p.evaluate(n => __tokoh(n), tk); await p.waitForFunction(() => window.__siap, null, { timeout: 120000 }); }
     const daftar = PILIH ? PILIH.split(',') : await p.evaluate(() => __daftar.filter(n => __K[n] && __K[n].kakiTetap)), out = [];
     for (const n of daftar) { await p.evaluate(n => __pilih(n), n); if (await p.evaluate(n => !!__K[n].pasangan, n)) await p.waitForFunction(() => window.__pasangan && __pasangan(), null, { timeout: 60000 });
-      out.push(await p.evaluate(({ n, BATAS }) => {
+      out.push(await p.evaluate(({ n, BATAS, RINCI }) => {
       const T = THREE, R = __R, k = R.k, KL = __K[n], v = new T.Vector3();
       const titik = []; __M.updateMatrixWorld(true);
       __M.traverse(m => { if (!m.isMesh || !m.visible) return; let o = m; while (o) { if (!o.visible) return; o = o.parent; } const g = m.geometry, nn = g.attributes.position.count, sk = m.isSkinnedMesh, nb = sk ? m.skeleton.bones.map(b => YTGerakLapis.nm(b.name)) : null;
@@ -43,7 +44,7 @@ const BATAS = { sol: 1.5, badan: 1.5, orang: 1.5, geser: .6 };
         const sentuh = { Left: [9, 9], Right: [9, 9] }, ttk = { Left: [null, null], Right: [null, null] };
         for (const q of titik) { q.m.getVertexPosition(q.i, v); v.applyMatrix4(q.m.matrixWorld).multiplyScalar(k); q.p = v.clone(); if (geser) q.p.add(geser); const [dd, dAll] = sdf(v, t, q.bag), d = -dd * 100;
           if (q.sol) { const e = sentuh[q.sisi], c = q.depan ? 1 : 0; if (dAll < e[c]) { e[c] = dAll; ttk[q.sisi][c] = q; } if (d > r.sol) { r.sol = d; r.tSol = t; r.bagSol = q.bag; } }
-          else if (d > r.badan) { r.badan = d; r.tBadan = t; r.bagBadan = q.bag + '/' + kena; }
+          else if (d > r.badan) { r.badan = d; r.tBadan = t; r.bagBadan = q.bag + '/' + kena + (RINCI ? ' di ' + v.toArray().map(x => x.toFixed(3)) : ''); }
           if (K2 && !(reS && reS.test(q.bag))) for (const c of K2) { const x = -dKap(v, c) * 100; if (x > r.orang) { r.orang = x; r.tOrang = t; r.bagOrang = q.bag + '→' + c[3]; } } }
         for (const s of ['Left', 'Right']) { const L0 = lalu[s], hb = sentuh[s][1], ht = sentuh[s][0], qb = ttk[s][1], qt = ttk[s][0];
           if (L0) { if (hb < .008) r.napak++; const dist = q => q ? Math.abs(sdf(q.p.clone().sub(geser || new T.Vector3()), t, q.bag)[1]) : 9;
@@ -52,7 +53,7 @@ const BATAS = { sol: 1.5, badan: 1.5, orang: 1.5, geser: .6 };
           lalu[s] = { bl: qb && qb.p.clone(), tm: qt && qt.p.clone(), hb, ht, qb, qt }; } }
       const tanpaPijak = KL.tanpaPijak;   // klip yang memang tidak menapak (berbaring, digendong, berkuda): syarat menapak tidak dipakai
       r.gagal = [r.sol > BATAS.sol && 'sol', r.badan > BATAS.badan && 'badan', r.orang > BATAS.orang && 'orang', (r.geserBola > BATAS.geser || r.geserTumit > BATAS.geser) && 'geser', !tanpaPijak && r.napak < N * .5 && 'tidak-menapak'].filter(Boolean);
-      return r; }, { n, BATAS })); }
+      return r; }, { n, BATAS, RINCI })); }
     await b.close(); return out.map(x => ({ ...x, tk }));
   };
   const hasil = (await Promise.all(TOKOH.map(kerja))).flat(), f = x => (typeof x === 'number' ? x.toFixed(1) : String(x)).padStart(7);

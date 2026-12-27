@@ -457,6 +457,19 @@
     const { A, B } = R, h = A.P(B[sisi + 'Hand']), f = A.P(B[sisi + 'HandMiddle1']).sub(h).normalize(), a = A.P(B[sisi + 'HandIndex1']).sub(A.P(B[sisi + 'HandPinky1'])).normalize();
     return new R.THREE.Vector3().crossVectors(f, a).multiplyScalar(sisi === 'Left' ? 1 : -1).normalize();
   }
+  /* ---------- 2e2. tangan ke titik benda (klip racikan) ----------
+     Klip racikan yang memegang benda membawa meta.tangan = { Left|Right: per frame (30/dtk) [x, y, z, jx, jy, jz, nx, ny, nz, w] }: pergelangan (meter, bingkai
+     yang sama dengan meta.benda), arah jari dan arah telapak (vektor satuan), bobot. Klip menyimpan putaran tulang cetakan, jadi tokoh yang lengannya lebih
+     panjang menekan benda lebih dalam; di sini tiap tokoh meraih titik pergelangan yang sama dengan IK lengannya sendiri, lalu tangan diarahkan lagi. */
+  function tanganKe(R, T, t) {
+    const { THREE, A, B, model } = R; if (!T) return; model.updateMatrixWorld(true); const pa = model.parent, V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+    for (const s of ['Left', 'Right']) { const L = T[s]; if (!L || !L.length || !B[s + 'Hand']) continue; const f = L[Math.min(L.length - 1, Math.max(0, Math.round(t * 30)))], w = f[9]; if (!(w > 0)) continue;
+      const tg = V3(f[0], f[1], f[2]).divideScalar(R.k), dj = V3(f[3], f[4], f[5]), dn = V3(f[6], f[7], f[8]); if (pa) { pa.localToWorld(tg); dj.transformDirection(pa.matrixWorld); dn.transformDirection(pa.matrixWorld); }
+      const h = A.P(B[s + 'Hand']), a = A.P(B[s + 'Arm']), e = A.P(B[s + 'ForeArm']), tuju = h.clone().lerp(tg, w), kutub = e.clone().sub(a.clone().add(tuju).multiplyScalar(.5));
+      const j0 = A.P(B[s + 'HandMiddle1']).sub(h).normalize(), n0 = normalTelapak(R, s);
+      ik(R, s, tuju, kutub); model.updateMatrixWorld(true);
+      arahTangan(R, s, j0.lerp(dj, w).normalize(), n0.lerp(dn, w).normalize()); model.updateMatrixWorld(true); }
+  }
   /* ---------- 2f. berdiri memegang alat ----------
      Dipanggil sesudah klip berdiri. Tubuh dan kaki tetap dari klip; kedua tangan ditaruh di alatnya (roda kemudi, tuas, tombol, tali).
      o.tangan = [ke samping, di atas lantai, di depan pijakan] letak pergelangan kiri-kanan dalam meter (tokoh 1,75 m); tanganLeft / tanganRight = letak sendiri untuk satu tangan, null = tangan itu dibiarkan dari klip
@@ -816,5 +829,5 @@
     return out;
   }
 
-  return { tokoh, rig, sumber, alihkan, pemindah, tanah, pijak, turunkan, telapak, siapkanKlip, terapKlip, siapkanAngkat, siapkanSenjata, kalibrasiTelapak, terapKalibrasi, uraiTelapak, normalTelapak, senjata, jadwal, tabrak, siapkanKepala, ukur, ik, pijakMedan, duduk, pegang, DUDUK, bingkai, bingkaiDada, cekBadan, keIstirahat, SIKAP, SENAPAN, nm };
+  return { tokoh, rig, sumber, alihkan, pemindah, tanah, pijak, turunkan, telapak, siapkanKlip, terapKlip, siapkanAngkat, siapkanSenjata, kalibrasiTelapak, terapKalibrasi, uraiTelapak, normalTelapak, senjata, jadwal, tabrak, siapkanKepala, ukur, ik, tanganKe, pijakMedan, duduk, pegang, DUDUK, bingkai, bingkaiDada, cekBadan, keIstirahat, SIKAP, SENAPAN, nm };
 });

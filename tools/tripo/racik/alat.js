@@ -92,8 +92,8 @@ window.__RK = (() => {
     const M0 = new T.Matrix4().makeBasis(Pj, n0, Pj.clone().cross(n0)), M1 = new T.Matrix4().makeBasis(f, nb, f.clone().cross(nb)), d = new T.Quaternion().setFromRotationMatrix(M1).multiply(new T.Quaternion().setFromRotationMatrix(M0).invert());
     return d.multiply(q0); };
   // genggam: tekuk jari (0 = lurus, 1 = kepal), ibu jari ikut separuh
-  K.genggam = (s, w = 1, ibu = .6) => { for (const n in B) { const mm = n.match(new RegExp('^' + s + 'Hand(Index|Middle|Ring|Pinky|Thumb)([123])$')); if (!mm) continue; const ib = mm[1] === 'Thumb';   // jari menekuk ke telapak: sumbu x lokal negatif; ibu jari: sumbu y (kiri −, kanan +) — diukur di cetakan
-    const a = ib ? ibu * (mm[2] === '1' ? .35 : .6) * (s === 'Left' ? -1 : 1) : -w * (mm[2] === '1' ? 1.0 : mm[2] === '2' ? 1.25 : .9); B[n].quaternion.copy(R.rest[n].l).multiply(new T.Quaternion().setFromAxisAngle(ib ? V(0, 1, 0) : V(1, 0, 0), a)); } K.segar(); };
+  K.genggam = (s, w = 1, ibu = .6, jari = {}) => { for (const n in B) { const mm = n.match(new RegExp('^' + s + 'Hand(Index|Middle|Ring|Pinky|Thumb)([123])$')); if (!mm) continue; const ib = mm[1] === 'Thumb';   // jari: {Index: .1} = tekuk per jari (mis. telunjuk lurus untuk menunjuk)   // jari menekuk ke telapak: sumbu x lokal negatif; ibu jari: sumbu y (kiri −, kanan +) — diukur di cetakan
+    const a = ib ? ibu * (mm[2] === '1' ? .35 : .6) * (s === 'Left' ? -1 : 1) : -(jari[mm[1]] ?? w) * (mm[2] === '1' ? 1.0 : mm[2] === '2' ? 1.25 : .9); B[n].quaternion.copy(R.rest[n].l).multiply(new T.Quaternion().setFromAxisAngle(ib ? V(0, 1, 0) : V(1, 0, 0), a)); } K.segar(); };
   // langkah kaki di tanah: rencana per kaki = [{t0, t1, ke: {x, z, yaw}, tinggi}] (urut waktu) + awal {x, z, yaw}. Hasil: fungsi t → {p, yaw, a, j, E, tapak}
   //   jenis 'maju' (tumit dulu), 'mundur' (bola kaki dulu), 'samping'/'putar' (telapak hampir rata)
   K.langkah = (s, awal, L, o = {}) => { const uL = .18, uD = .80, tp = c => K.tapak(s, c.x, c.z, c.yaw || 0), jariDi = Q => Q.p.clone().add(K.ujung[s].clone().applyQuaternion(rotY(Q.yaw).multiply(rotX(Q.a || 0))));
@@ -124,6 +124,16 @@ window.__RK = (() => {
     const h = c.pinggul(t); K.pinggul(V(h[0], h[1] - turun, h[2]).sub(G), h[3] || 0, h[4] || 0, h[5] || 0); if (c.sesudah) c.sesudah(t, G);
     let s = 0; for (const sd of ['Left', 'Right']) { const ft = c.kaki[sd](t); ft.p = ft.p.clone().sub(G); if (ft.E) ft.E = ft.E.clone().sub(G); s = Math.max(s, K.pijak(sd, ft, c.lutut ? { lutut: c.lutut(sd, t) } : {})); }
     if (c.akhir) c.akhir(t, G); return c.benda ? { sisa: s, benda: c.benda(t, G) } : s; }, c.meta);
+  // jalan berencana (klip berulang, dipanggang di tempat; dipakai gerak berdua dan gerak dengan benda): langkah bergantian dengan asal digeser (ox, oz) dan fase (detik)
+  K.rencanaJalan = ({ Ts, d, ox = 0, oz = 0, fase = 0, tinggi = .06 }) => {
+    const lb = K.lebarKaki * .95, ay = .72, v = d / Ts, L = { Left: [], Right: [] }, awal = {}, pos = (s, k) => ({ x: ox + (s === 'Left' ? 1 : -1) * lb, z: oz + k * d - v * fase, yaw: 0 });
+    for (let k = -4; k <= 8; k++) { const s = k % 2 === 0 ? 'Right' : 'Left'; if (!(s in awal)) awal[s] = pos(s, k - 1); L[s].push({ t0: k * Ts - fase, t1: k * Ts - fase + ay * Ts, ke: pos(s, k), jenis: 'maju', tinggi }); }
+    const kaki = { Left: K.langkah('Left', awal.Left, L.Left), Right: K.langkah('Right', awal.Right, L.Right) }, tg = K.tengah(kaki, Ts);
+    return { kaki, v, ay, pinggulDi: t => { const c = tg(t); return K.V(c[0] + .012 * Math.sin(Math.PI * (t + fase - ay * Ts) / Ts), K.pinggulDiam - .025 - .012 * (.5 + .5 * Math.cos(2 * Math.PI * (t + fase - ay * Ts) / Ts)), c[1] + .03); } }; };
+  K.jalanRencana = (R0, { Ts, fase = 0, condong = .04, wl = .5, sesudah, meta = {} }) => K.jalan({ DUR: 2 * Ts, kaki: R0.kaki, meta: { jenis: 'siklus', laju: [0, 0, +(R0.v * 2 * Ts).toFixed(4)], ...meta }, geser: t => [0, R0.v * t],
+    pinggul: t => { const h = R0.pinggulDi(t); return [h.x, h.y, h.z, 0, condong]; },
+    atas: t => { const u = (t + fase) / Ts, k = Math.floor(u), s = ((k % 2) + 2) % 2 === 0 ? 'Right' : 'Left'; return { tau: K.tauWalk(s, u - k), w: .5, wl }; }, sesudah });
+
   // titik tengah kedua telapak (x, z), dirata-rata selebar satu langkah Ts: lintasan pinggul yang mulus untuk jalan berencana
   K.tengah = (kaki, Ts, maju = 0) => { const c = {}; return t => { const kn = Math.round(t * 60); if (c[kn]) return c[kn]; let x = 0, z = 0; const N = 12;
     for (let i = 0; i < N; i++) { const u = t + (i / (N - 1) - .5) * Ts, a = kaki.Left(u).p, b = kaki.Right(u).p; x += (a.x + b.x) / 2; z += (a.z + b.z) / 2; } return c[kn] = [x / N, z / N + maju]; }; };
@@ -147,13 +157,16 @@ window.__RK = (() => {
   K.panggang = (DUR, pose, meta = {}) => {
     const FPS = 30, NF = Math.round(DUR * FPS) + 1; __pilih('tripo:walk'); const nama = __K['tripo:walk'].tulang, tl = nama.map(x => B[YTGerakLapis.nm(x)]);
     const q = new Float32Array(nama.length * NF * 4), hp = new Float32Array(NF * 3), bd = []; let sisa = 0;
-    for (let i = 0; i < NF; i++) { let r = pose(i / FPS, i) || {}; if (typeof r === 'number') r = { sisa: r }; if (r.sisa) sisa = Math.max(sisa, r.sisa); if (r.benda) bd.push(r.benda.map(b => b.map(x => +x.toFixed(4))));
+    const tg = { Left: [], Right: [] }, ada = { Left: false, Right: false };   // meta.tangan: titik pergelangan per frame untuk tangan yang memegang benda (K.pg = {Right: w} di resep)
+    for (let i = 0; i < NF; i++) { K.pg = null; let r = pose(i / FPS, i) || {}; if (typeof r === 'number') r = { sisa: r }; if (r.sisa) sisa = Math.max(sisa, r.sisa); if (r.benda) bd.push(r.benda.map(b => b.map(x => +x.toFixed(4))));
+      for (const s of ['Left', 'Right']) { const w = K.pg && K.pg[s] || 0; if (w > 0) ada[s] = true; const h = K.P(s + 'Hand'), j = K.P(s + 'HandMiddle1').sub(h).normalize(), n = YTGerakLapis.normalTelapak(R, s); tg[s].push([h.x, h.y, h.z, j.x, j.y, j.z, n.x, n.y, n.z, w].map(x => +x.toFixed(4))); }
       tl.forEach((b, j) => { const o = (j * NF + i) * 4, x = b.quaternion; if (i) { const p = (j * NF + i - 1) * 4; if (q[p] * x.x + q[p + 1] * x.y + q[p + 2] * x.z + q[p + 3] * x.w < 0) { q.set([-x.x, -x.y, -x.z, -x.w], o); return; } } q.set([x.x, x.y, x.z, x.w], o); });
       hp.set([B.Hips.position.x, B.Hips.position.y, B.Hips.position.z], i * 3); }
     // jari kaki: laju putar dibatasi 10°/frame (maju lalu mundur) supaya jari yang dilepas dari lantai tidak meloncat
     for (const nmJ of ['LeftToeBase', 'RightToeBase']) { const j = tl.indexOf(B[nmJ]), MX = 10 * Math.PI / 180, ambilQ = i => new T.Quaternion().fromArray(q, (j * NF + i) * 4);
       for (const ar of [1, -1]) for (let i = ar > 0 ? 1 : NF - 2; ar > 0 ? i < NF : i >= 0; i += ar) { const a = ambilQ(i - ar), b = ambilQ(i); if (a.dot(b) < 0) b.set(-b.x, -b.y, -b.z, -b.w); a.rotateTowards(b, MX); a.toArray(q, (j * NF + i) * 4); } }
     const out = { n: NF, fps: FPS, tulang: nama, pinggul: nama[0], q: Array.from(q), h: Array.from(hp), dur: +DUR.toFixed(3), sisa: +(sisa * 100).toFixed(2), meta: { ...meta } };
+    if (ada.Left || ada.Right) out.meta.tangan = { ...(ada.Left ? { Left: tg.Left } : {}), ...(ada.Right ? { Right: tg.Right } : {}) };
     if (bd.length && meta.benda) out.meta.benda = meta.benda.map((b, j) => b.gerak ? { ...b, f: bd.map(x => x[j]) } : b);
     return out; };
   // titik kulit terendah (m) dari bagian badan yang tulangnya cocok dengan regex (mis. /Spine|Hips|Neck|Head/): untuk meletakkan badan di tanah
@@ -161,6 +174,10 @@ window.__RK = (() => {
     sm.skeleton.update(); const v = new T.Vector3(), w = new T.Vector3(); let mn = 9; for (const i of K._td[kn]) { sm.getVertexPosition(i, v); v.applyMatrix4(sm.matrixWorld); if (saring && !saring(w.copy(v).multiplyScalar(k))) continue; if (v.y < mn) mn = v.y; } return mn * k; };   // saring(P meter): hanya titik yang lolos
   // titik kulit tertinggi (m) dari tulang yang cocok re; saring(P meter) seperti K.terendah. Untuk tangan di bawah benda
   K.tertinggi = (re, saring) => { K.terendah(re, () => false); const sm = R.sm, v = new T.Vector3(), w = new T.Vector3(); let mx = -9; sm.skeleton.update(); for (const i of K._td[String(re)]) { sm.getVertexPosition(i, v); v.applyMatrix4(sm.matrixWorld); if (saring && !saring(w.copy(v).multiplyScalar(k))) continue; if (v.y > mx) mx = v.y; } return mx * k; };
+  // titik kulit terjauh ke arah 'arah' (vektor dunia) dari tulang yang cocok re, di SEMUA kulit tokoh (sarung tangan, mantel ikut); hasil: nilai v·arah (m) dan titiknya
+  K.terjauh = (re, arah, saring) => { const kn = 'J' + String(re); if (!K._tj) K._tj = {}; if (!K._tj[kn]) { const L = []; R.model.traverse(m => { if (!m.isSkinnedMesh) return; const g = m.geometry, nb = m.skeleton.bones.map(b => YTGerakLapis.nm(b.name)), ix = [];
+      for (let i = 0; i < g.attributes.position.count; i += 2) { let w = 0; for (let c = 0; c < 4; c++) if (re.test(nb[g.attributes.skinIndex.getComponent(i, c)])) w += g.attributes.skinWeight.getComponent(i, c); if (w > .5) ix.push(i); } if (ix.length) L.push([m, ix]); }); K._tj[kn] = L; }
+    const v = new T.Vector3(), u = arah.clone().normalize(); let mx = -9, P = null; for (const [m, ix] of K._tj[kn]) { m.skeleton.update(); for (const i of ix) { m.getVertexPosition(i, v); v.applyMatrix4(m.matrixWorld).multiplyScalar(k); if (saring && !saring(v)) continue; const d = v.dot(u); if (d > mx) { mx = d; P = v.clone(); } } } return { d: mx, P }; };
   // jejak satu titik (lutut, tangan): daftar pindah [{t0, t1, ke: V, tinggi}] dari awal; busur naik di tengah
   K.jejak = (awal, L) => t => { let cur = awal; for (const x of L) if (t >= x.t1) cur = x.ke; const x = L.find(x => t >= x.t0 && t < x.t1); if (!x) return { p: cur.clone(), u: -1 };
     const i = L.indexOf(x), P0 = i ? L[i - 1].ke : awal, u = (t - x.t0) / (x.t1 - x.t0), p = P0.clone().lerp(x.ke, sst(0, 1, u)); p.y += Math.sin(Math.PI * u) * (x.tinggi ?? .05); return { p, u }; };
