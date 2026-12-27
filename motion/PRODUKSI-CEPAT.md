@@ -21,6 +21,7 @@ Episode 056 ke atas: baca `motion/PESAN-SESI.md` utuh paling dulu (diperiksa `ce
 | **`motion/PENGGAMBARAN-ADEGAN.md`** + `qa/contoh-adegan/banding.jpg` | cara memilih yang dilihat kamera: lima hal per baris papan, uji berdampingan |
 | `docs/NASKAH-PERANG-042-048.md`: bagian episodenya + baris episodenya di "Slow motion" dan "Siapa sedang apa" | naskah, jam yang habis, catatan fakta |
 | `qa/eps<NNN>/ASET-<NNN>.md` + `lembar.jpg` | benda per adegan, titik ujung laras, tempat berdiri |
+| **`node katalog/katalog.cjs cari <kata>`** (daftar pusat: benda, tokoh, gerak, kit, suara, tekstur, resep kamera dan suasana; semua branch) | cari dulu sebelum membuat apa pun; resep kamera `motion/kit/resep-kamera.js`, resep suasana `motion/kit/resep-suasana.js` + `suasana.py`, lembarnya `motion/resep/*.jpg`. Diperiksa `cek-resep.py` (057 ke atas) |
 | **`motion/PUSTAKA-GERAK.md`** | 145 gerak siap pakai untuk `tentara.json` (bersenjata, kerja, emosi, jalan, jatuh, …). **Pilih dari sini dulu**; memutar tulang sendiri hanya kalau benar-benar tidak ada, lewat `motion/kit/raih.js` |
 | `motion/episodes/042-old-666/papan-claude.md` | bentuk papan |
 | kepala berkas `motion/kit/{drama,efek,laut,tentara,suara.py}` (dan `alam`, `medan` kalau di darat) | cara pakai rumus yang sudah ada |
@@ -66,6 +67,8 @@ Episode 047–059: tugas dan catatan khususnya ada di `motion/TUGAS-047-059.md`.
   - Dunia: laut, ombak, buih, asap, api `motion/kit/laut.js`; langit dan awan `langit.js`; tanah, rumput, pohon, sungai, jejak `alam.js`; medan tempur `medan.js`; daun `vegetasi.js`; air, es, medan prosedural `lingkungan.js`; ledakan dan tembakan `efek.js`; air di dalam ruang `genang.js`. Teksturnya di `assets/alam/` dan `assets/langit/`.
   - Orang: tentara stok (`tentara.json`, `engine/pasukan-perang.js`), 20 tokoh `engine/orang-tripo.js`, 62 tokoh `engine/orang-tambahan.js`, barang di tangan `engine/barang-tangan.js`. Yang tidak ada diracik dari komponen (`ragam-tripo.js`, laci `orang-tripo.js`); tokoh stok lama tidak diubah.
   - Gerak: `motion/PUSTAKA-GERAK.md` → `motion/kit/raih.js` → baru memutar tulang sendiri.
+  - Sudut kamera dan suasana: `node katalog/katalog.cjs cari --jenis kamera <kata>` / `--jenis suasana <kata>` → `RK.<nama>` dan `RS.pasang()` + `suasana.py latar()`. Semuanya sekaligus: `node katalog/katalog.cjs cari <kata>`.
+  - Selesai episode: `motion/tools/cek-panen.py <EP>`, salin yang layak ke `motion/kit/` (lihat `PESAN-SESI.md` no. 8).
 
 - Jebakan yang memakan waktu di 043:
   - Sesudah gerak lambat, jam dunia tertinggal dari narator. Semua kejadian di adegan sesudahnya memakai `JW(kt(…))` atau `JW(tl(…))`, kalau tidak ledakannya tidak muncul. Untuk `sfx.py` baliknya: cetak waktu dalam jam narator dari adegannya (`WAKTU()` di `scene.ed` 043, simpan jadi `waktu.json`), jangan disalin tangan.

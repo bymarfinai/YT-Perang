@@ -1,0 +1,5 @@
+kapal-perusak-biru-44 @1024
+pemburu-gemuk-punggung-pisau-43 @1024
+kokpit-pemburu-gemuk-43 @1024
+pengebom-benteng-43 @1024
+torpedo-berat-72 @512

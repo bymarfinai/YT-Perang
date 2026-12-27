@@ -15,9 +15,11 @@ Buat satu episode motion seri Opa Jenderal (`<NNN>-<kunci>`) **sekali jadi**. Ja
    - §3 urutan kerja 1–11.
 2. **Panggil skill motion-format lewat alat Skill**, lalu baca `references/gaya/sejarah-3d.md` di folder skill itu **utuh** dengan alat Read. Keduanya sebelum menulis rencana. Isi skill jangan dikutip ke repo.
 3. **Langkah persetujuan di alur skill dilewati.** Gaya, gambar uji, naskah, dan suara sudah diputuskan di repo, jadi jangan berhenti menunggu user di tengah jalan. Satu-satunya yang ditunjukkan ke user adalah pratinjau akhir.
-4. **Pakai yang sudah ada dulu, wajib.** Yang benar-benar tidak ada baru dibuat. Daftar yang dicek ada di `PRODUKSI-CEPAT.md` §4:
+4. **Pakai yang sudah ada dulu, wajib.** Yang benar-benar tidak ada baru dibuat. **Mulai dari katalog pusat**: `node katalog/katalog.cjs cari <kata>` (Indonesia atau Inggris, mis. `cari kapal selam`, `cari --jenis kamera kokpit`, `cari --jenis suasana malam`) sebelum membuat sudut kamera, suasana, gerak, atau benda. Pencarian tercatat di `dist/katalog/cari.log` dan diperiksa `cek-resep.py` (057 ke atas). Daftar yang dicek ada di `PRODUKSI-CEPAT.md` §4:
+   - **Sudut kamera:** `motion/kit/resep-kamera.js` (21 resep dari 039–053, `RK.<nama>({a, b, …})`, nilainya di katalog). Satu resep paling banyak 3 adegan per episode.
+   - **Suasana:** `motion/kit/resep-suasana.js` (25 resep: cahaya, cuaca, warna, kabut, `bunyi` untuk `suasana.py`). Efek layar tidak diubah.
    - **Benda:** `qa/eps<NNN>/ASET-<NNN>.md` dan `lembar.jpg` (disetujui user, jangan diubah) → `stok-cerita.mjs`, `stok-alutsista.mjs`, `stok-perang.mjs` → `ls assets/forma`. Aset baru mengikuti `tools/forma/PANDUAN-ASET.md`.
-   - **Dunia:** kit `laut`, `langit`, `alam`, `medan`, `vegetasi`, `lingkungan`, `efek`, `genang`.
+   - **Dunia:** kit `laut`, `langit`, `alam`, `medan`, `vegetasi`, `lingkungan`, `efek`, `genang`, `bawahlaut` (air dalam 046), `salju` (ladang salju 044).
    - **Orang:** tentara stok, `orang-tripo` (20), `orang-tambahan` (62), `barang-tangan`.
    - **Gerak:** `motion/PUSTAKA-GERAK.md` (145 gerak) → `motion/kit/raih.js` → memutar tulang sendiri hanya kalau tidak ada.
 5. **Bahan yang sudah jadi, jangan diubah tanpa izin user:**
@@ -40,7 +42,8 @@ Buat satu episode motion seri Opa Jenderal (`<NNN>-<kunci>`) **sekali jadi**. Ja
    - pratinjau artefak privat sampai ke user dan `motion/tools/simpan.sh <EP>`;
    - `AGENTS.md` §6 diperbarui: lama sesi berjalan, model yang dipakai, nilai juri;
    - commit dan push di branch sesi ini, tanpa merge ke `main` dan tanpa PR;
-   - lapor ke user: link pratinjau, durasi video, nilai juri, jumlah gerak pustaka yang dipakai.
+   - **panen (wajib)**: jalankan `python3 motion/tools/cek-panen.py <EP>` (juga ikut di `gerbang.sh`). Kode yang bisa dipakai ulang (benda dibangun di kode, shader, bunyi di `sfx.py`, gerak racikan, sudut atau suasana baru) **disalin** ke `motion/kit/` (catat asalnya di kepala berkas), resep baru ditambah di `resep-kamera.js` / `resep-suasana.js` dan dicatat di `motion/resep/asal.json`, lalu `node katalog/katalog.cjs` dijalankan. Kolom 'Resep kamera' dan 'Resep suasana' di `rencana.md` terisi (nama resep atau '-');
+   - lapor ke user: link pratinjau, durasi video, nilai juri, jumlah gerak pustaka dan resep yang dipakai, apa yang dipanen.
 
 ## Pelajaran terbaru (tambah di sini)
 

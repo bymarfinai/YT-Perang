@@ -1,0 +1,78 @@
+//@@JUDUL
+uji — Uji Resep (Sejarah 3D Sinematik)
+//@@GAYA
+.judul.kecil small{letter-spacing:.12em}
+//@@BODY
+//@@KEPALA
+document.querySelectorAll('.selubung').forEach(e => e.style.background = 'none');
+const KR = ['mataPilot', 'cerminKokpit', 'hidungKaca', 'atasEkor', 'lewatBidikan', 'ikutBelakang', 'depanMenoleh', 'tungganLaras', 'susurLaras', 'dalamTabung', 'lewatCelah', 'balikKaca', 'lensaTanah', 'bawahPerut', 'tegakLurus', 'naikLurus', 'turunMenembus', 'mundurUngkap', 'bendaKeLensa', 'mataPelaku', 'potongan'], SR = ['siang-laut', 'kelabu-laut', 'tabir-asap', 'geladak-terbakar', 'sore-emas', 'fajar-laut', 'pantai-tropis', 'malam-laut', 'malam-padang', 'kabut-hutan', 'padang-siang', 'padang-fajar', 'salju-siang', 'salju-senja', 'salju-terang', 'landasan', 'langit-tinggi', 'kokpit', 'kabin-pesawat', 'bawah-laut', 'ruang-kapal-selam', 'darurat-merah', 'ruang-banjir', 'ruang-batu', 'kantor-lampu'];
+const ADEGAN = [[0, 'k_mataPilot'], [2, 'k_cerminKokpit'], [4, 'k_hidungKaca'], [6, 'k_atasEkor'], [8, 'k_lewatBidikan'], [10, 'k_ikutBelakang'], [12, 'k_depanMenoleh'], [14, 'k_tungganLaras'], [16, 'k_susurLaras'], [18, 'k_dalamTabung'], [20, 'k_lewatCelah'], [22, 'k_balikKaca'], [24, 'k_lensaTanah'], [26, 'k_bawahPerut'], [28, 'k_tegakLurus'], [30, 'k_naikLurus'], [32, 'k_turunMenembus'], [34, 'k_mundurUngkap'], [36, 'k_bendaKeLensa'], [38, 'k_mataPelaku'], [40, 'k_potongan'], [42.0, 's_siang-laut'], [43.2, 's_kelabu-laut'], [44.4, 's_tabir-asap'], [45.6, 's_geladak-terbakar'], [46.8, 's_sore-emas'], [48.0, 's_fajar-laut'], [49.2, 's_pantai-tropis'], [50.4, 's_malam-laut'], [51.6, 's_malam-padang'], [52.8, 's_kabut-hutan'], [54.0, 's_padang-siang'], [55.2, 's_padang-fajar'], [56.4, 's_salju-siang'], [57.6, 's_salju-senja'], [58.8, 's_salju-terang'], [60.0, 's_landasan'], [61.2, 's_langit-tinggi'], [62.4, 's_kokpit'], [63.6, 's_kabin-pesawat'], [64.8, 's_bawah-laut'], [66.0, 's_ruang-kapal-selam'], [67.2, 's_darurat-merah'], [68.4, 's_ruang-banjir'], [69.6, 's_ruang-batu'], [70.8, 's_kantor-lampu']];
+const TOTAL = 72.0;
+const PAL = {zenit: '#2C6CA6', tengah: '#8DBAD6', cakrawala: '#DCE8EA', matahari: '#FFF0D2', kabut: '#A9C3CF', kabutMatahari: '#EADFC8', teks: '#F6F3EA', aksen: '#FFB02E', label: '#FFF4DA'};
+const FONT = {judul: 'Gloock', sub: 'Schibsted Grotesk'};
+//@@PALET
+  mendung: {zen: '#5E7488', mid: '#93A5AE', hor: '#D6D8CE', sun: '#FFE9C8', kb: '#A9B4B6', ks: '#DDD3BC', arah: [-.55, .42, .55], sI: 2.2, isi: .7, hem: .85, kd: .00035, kh: 900},
+//@@ISI
+THREE.ShaderChunk.color_fragment = THREE.ShaderChunk.color_fragment.replace(/(diffuseColor\.rgb)\s*\*=\s*vColor\s*;/g, '\n#ifdef STANDARD\n$1 *= clamp(vColor, vec3(0.), vec3(1.));\n#else\n$1 *= vColor;\n#endif\n');
+/*@KIT langit*/
+/*@KIT laut*/
+/*@KIT efek*/
+/*@KIT drama*/
+/*@KIT resep-kamera*/
+/*@KIT resep-suasana*/
+RS.pasang();
+let T_NOW = 0; TANAH = () => -500;
+/* panggung: kapal perusak berlayar, pemburu terbang rendah di sisinya, pengebom di atas, torpedo meluncur ke kapal */
+const KITA = formaAktor('kapal-perusak-biru-44', {induk: DUNIA, halus: 24, kotor: 0});
+const PSW = new THREE.Group(), LWN = new THREE.Group(), BOMB = new THREE.Group(); DUNIA.add(PSW, LWN, BOMB);
+formaAktor('pemburu-gemuk-punggung-pisau-43', {induk: PSW, halus: 28, kotor: 0}); formaAktor('kokpit-pemburu-gemuk-43', {induk: PSW, pos: [0, 1.62, -.43], halus: 32, kotor: 0});
+formaAktor('pemburu-gemuk-punggung-pisau-43', {induk: LWN, halus: 24, kotor: 0}); formaAktor('pengebom-benteng-43', {induk: BOMB, halus: 24, kotor: 0});
+const TORP = formaAktor('torpedo-berat-72', {induk: DUNIA, halus: 24, kotor: 0});
+const jPsw = w => { const u = w % 6; return [-90 + 30 * u, 22 + 2 * Math.sin(w * .7), 60 - 6 * u]; }, jTor = w => [70 - 9 * (w % 6), -.6, 20 - 4 * (w % 6)], jBom = w => [-60 + 25 * (w % 8), 60, -40];
+const hadap = (o, f, w) => { const a = f(w), b = f(w + .05); o.position.set(...a); o.lookAt(o.position.clone().add(V3(b[0] - a[0], b[1] - a[1], b[2] - a[2]))); };
+const L = (o, v) => () => o.localToWorld(V3(...v)).toArray();
+const KA = (a, b) => ({a, b});
+const RESEP = {
+  mataPilot: a => RK.mataPilot({...KA(a, a + 2), benda: () => PSW}),
+  cerminKokpit: a => RK.cerminKokpit({...KA(a, a + 2), benda: () => PSW}),
+  hidungKaca: a => RK.hidungKaca({...KA(a, a + 2), benda: () => BOMB, mata: [0, 2.3, 5.9], mata2: [0, 2.2, 6.2], lihat: [0, -4, 30], lihat2: [0, -7, 30], fov: [84, 78]}),
+  atasEkor: a => RK.atasEkor({...KA(a, a + 2), benda: () => PSW}),
+  lewatBidikan: a => RK.lewatBidikan({...KA(a, a + 2), penembak: () => LWN, sasaran: () => PSW.position}),
+  ikutBelakang: a => RK.ikutBelakang({...KA(a, a + 2), jalur: jTor, jarak: [3, 2.2]}),
+  depanMenoleh: a => RK.depanMenoleh({...KA(a, a + 2), jalur: jPsw, jarak: 9, belakang: 12, sisi: 2}),
+  tungganLaras: a => RK.tungganLaras({...KA(a, a + 2), benda: () => KITA, ujung: [0, 11.4, 46], awak: [0, 14, 25]}),
+  susurLaras: a => RK.susurLaras({...KA(a, a + 2), benda: () => KITA, moncong: [0, 11.5, 46], muka: [0, 12.2, 39]}),
+  dalamTabung: a => RK.dalamTabung({...KA(a, a + 2), mulut: L(KITA, [3, 10.5, -5]), arah: [1, 0, .2]}),
+  lewatCelah: a => RK.lewatCelah({...KA(a, a + 2), celah: L(KITA, [2.2, 10.4, 36]), lihat: L(KITA, [0, 12, 44])}),
+  balikKaca: a => RK.balikKaca({...KA(a, a + 2), kaca: L(KITA, [0, 15.2, 26]), muka: L(KITA, [0, 15.6, 23])}),
+  lensaTanah: a => RK.lensaTanah({...KA(a, a + 2), titik: L(KITA, [0, 7.4, -52]), lihat: () => PSW.position}),
+  bawahPerut: a => RK.bawahPerut({...KA(a, a + 2), titik: [-25, 1.5, 45], jalur: jPsw}),
+  tegakLurus: a => RK.tegakLurus({...KA(a, a + 2), pusat: () => KITA.position, tinggi: [140, 110]}),
+  naikLurus: a => RK.naikLurus({...KA(a, a + 2), dari: L(KITA, [0, 10, -30]), tinggi: [3, 60]}),
+  turunMenembus: a => RK.turunMenembus({...KA(a, a + 2), atas: L(KITA, [0, 35, -30]), bawah: L(KITA, [0, 10.4, -30])}),
+  mundurUngkap: a => RK.mundurUngkap({...KA(a, a + 2), detail: L(KITA, [0, 12.5, 41]), arah: [.6, .3, 1], jarak: [1.5, 90]}),
+  bendaKeLensa: a => RK.bendaKeLensa({...KA(a, a + 2), jalur: jTor, lewat: a + 1.4, jarak: 1.4, jam: t => t}),
+  mataPelaku: a => RK.mataPelaku({...KA(a, a + 2), kepala: L(KITA, [3, 11.3, -30]), lihat: () => PSW.position, langkah: .02}),
+  potongan: a => RK.potongan({...KA(a, a + 2), pusat: L(KITA, [0, 8, 0]), normal: [1, 0, 0], jarak: 75}),
+};
+const BIDIKAN = [...KR.map((k, i) => [i * 2, RESEP[k](i * 2)]), [42, rel([[42, [-30, 14, 110], [0, 10, 0], 48], [TOTAL, [30, 14, 110], [0, 10, 0], 48]])]];
+const _bd = bidikanDari(BIDIKAN);
+BIDIK = t => { taruh(t); return _bd(t); };
+function taruh(w) { KITA.position.set(0, -3.8 + .5 * ombakH(0, 0, w), 0); KITA.rotation.set(.012 * Math.sin(w * .8), 0, .03 * Math.sin(w * .6), 'YXZ');
+  hadap(PSW, jPsw, w); PSW.rotateZ(.25 * Math.sin(w * .9)); LWN.position.copy(PSW.localToWorld(V3(-3, 2.5, -26))); LWN.quaternion.copy(PSW.quaternion); hadap(BOMB, jBom, w); hadap(TORP, jTor, w); DUNIA.updateMatrixWorld(true); }
+const sNama = n => n && n.startsWith('s_') ? n.slice(2) : 'siang-laut';
+EP = {meja: new Set(), sambung: new Set(), pal: n => sNama(n), dekat: () => [.1, 20000], bayang: () => [0, 6, 20, 80, 260], pasca: () => ({ex: 1.0, hangat: .3}), subY: () => H * .735, mejaAdegan() {},
+  dunia(t, nama) { const w = t; PUF.awal(); API.awal(); EFEK.awal(w, cam); DRAMA.awal(); RS.dunia(sNama(nama), t);
+    LAUTU.uGeser.value.set(0, 14 * w);
+    taruh(t); }};
+window.KARAKTER = (t, nama) => { DRAMA.akhir(); EFEK.akhir(); PUF.akhir(cam); API.akhir(); };
+function hud(t) { const n = (ADEGAN.filter(a => a[0] <= t).pop() || [0, ''])[1]; HUD.tampil(n.replace(/^[ks]_/, ''), 1, 1); }
+seriSiap(Object.fromEntries(ADEGAN.map(a => [a[1], a[1].slice(2)])));
+const SCENE = {
+  dur: TOTAL,
+  sub: {gaya: 'polos', maks: 4, font: `800 60px '${FONT.sub}'`, warna: PAL.teks, aksen: PAL.aksen, kunci: [], y: () => ({x: W / 2, y: H * .735})},
+  audio: {vo: [], sfx: [], music: null},
+  muat: () => Promise.all([document.fonts.load(`400 100px '${FONT.judul}'`), document.fonts.load(`800 60px '${FONT.sub}'`), formaSiap()]),
+  build(tl) { grainOn(.06); },
+  frame(t) { T_NOW = t; gambar(t); hud(t); }
+};

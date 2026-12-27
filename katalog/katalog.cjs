@@ -1,0 +1,194 @@
+#!/usr/bin/env node
+/* Daftar pusat bahan seri Opa Jenderal (YT-Perang): benda 3D, tokoh, pasukan, barang di tangan, gerak, kit dunia dan efek, efek suara, tekstur, resep kamera dan suasana, alat.
+   Membaca main dan SEMUA cabang di GitHub, jadi bahan baru dari sesi mana pun ikut tercatat walau belum digabung ke main.
+   Hanya berkas yang baru atau berubah yang dibaca ulang; sisanya dari simpanan dist/katalog/simpan.json (tidak di-commit).
+     node katalog/katalog.cjs                     tulis katalog/KATALOG.md dan katalog/katalog.json
+     node katalog/katalog.cjs cari kapal selam    cari, boleh Indonesia atau Inggris: nama, letak berkas, cabang, nilai resep
+     node katalog/katalog.cjs cek                 usul perapihan (tidak mengubah apa pun): dobel, tanpa keterangan, nyangkut di cabang, resep tanpa nilai
+     node katalog/katalog.cjs mulai               untuk awal sesi (dipanggil .claude/hooks/session-start.sh): perbarui simpanan, satu baris ringkasan
+   Pilihan: --tanpa-ambil (tanpa git fetch) · --semua (cari: tampilkan semua hasil) · --jenis <jenis> (cari: hanya satu jenis, mis. kamera, suasana, gerak, benda)
+   Tiap `cari` dicatat ke dist/katalog/cari.log (dibaca motion/tools/cek-resep.py: sesi episode wajib mencari dulu).
+   Keterangan diambil dari berkasnya sendiri (nama di DATA kit aset, baris pertama komentar, tabel PUSTAKA-GERAK.md). Kata cari tambahan: katalog/kata.json. */
+const { execFileSync, spawnSync } = require('child_process'), fs = require('fs'), path = require('path');
+const AKAR = execFileSync('git', ['rev-parse', '--show-toplevel'], { encoding: 'utf8' }).trim(), git = (...a) => execFileSync('git', a, { cwd: AKAR, encoding: 'utf8', maxBuffer: 2 ** 30 });
+const arg = process.argv.slice(2), perintah = ['cari', 'cek', 'mulai', 'tulis'].includes(arg[0]) ? arg.shift() : 'tulis';
+const iJ = arg.indexOf('--jenis'), saringJenis = iJ >= 0 ? arg.splice(iJ, 2)[1] : '', bendera = new Set(arg.filter(a => a.startsWith('--'))), kataCari = arg.filter(a => !a.startsWith('--'));
+const KATA = JSON.parse(fs.readFileSync(path.join(AKAR, 'katalog/kata.json'), 'utf8')), SIMPAN = path.join(AKAR, 'dist/katalog/simpan.json');
+const versi = (s, i) => require('crypto').createHash('md5').update(String(s.f) + s.re).digest('hex').slice(0, 6) + i;
+
+/* ---------- cabang ---------- */
+function cabang() {
+  if (!bendera.has('--tanpa-ambil')) spawnSync('git', ['fetch', '-q', '--prune', 'origin'], { cwd: AKAR, timeout: 90000, stdio: 'ignore' });
+  const kini = git('rev-parse', '--abbrev-ref', 'HEAD').trim(), R = new Map();
+  for (const r of git('for-each-ref', '--format=%(refname:short)', 'refs/remotes/origin').split('\n').filter(Boolean)) { const n = r.replace(/^origin\//, ''); if (n !== 'HEAD' && n !== 'origin') R.set(n, r); }
+  if (kini !== 'HEAD') R.set(kini, 'HEAD');   // cabang sesi ini: yang lokal, bisa lebih baru dari GitHub
+  if (!R.has('main') && git('rev-parse', '--verify', '-q', 'main').trim()) R.set('main', 'main');
+  return [...R].map(([nama, ref]) => ({ nama, ref, sha: git('rev-parse', '--short', ref).trim(), tgl: git('log', '-1', '--format=%cs', ref).trim() })).sort((a, b) => (b.nama === 'main') - (a.nama === 'main') || a.nama.localeCompare(b.nama));
+}
+const pohon = ref => git('ls-tree', '-r', ref).split('\n').filter(Boolean).map(l => { const [a, p] = l.split('\t'), [, jenis, h] = a.split(' '); return jenis === 'blob' ? [p, h] : null; }).filter(Boolean);
+function bacaBanyak(hash) {   // satu proses git untuk semua isi berkas yang perlu dibaca
+  if (!hash.length) return {};
+  const r = spawnSync('git', ['cat-file', '--batch'], { cwd: AKAR, input: hash.join('\n') + '\n', maxBuffer: 2 ** 31 - 1 }), b = r.stdout, out = {}; let i = 0;
+  for (const h of hash) { const nl = b.indexOf(10, i), kp = b.toString('utf8', i, nl).split(' '), n = +kp[2]; out[h] = b.toString('utf8', nl + 1, nl + 1 + n); i = nl + 1 + n + 1; }
+  return out;
+}
+
+/* ---------- pembaca ---------- */
+const kata = s => s.replace(/([a-z])([A-Z])/g, '$1 $2').split(/[-_:/.\s]+/).filter(Boolean).map(x => x.toLowerCase());
+const judul = s => { const k = kata(s); return k.length ? k.map((w, i) => i ? w : w[0].toUpperCase() + w.slice(1)).join(' ') : s; };
+const json = t => { try { return JSON.parse(t); } catch { return null; } };
+const kepala = t => { const m = t.match(/^\s*(?:\/\*+([\s\S]*?)\*\/|((?:\s*\/\/[^\n]*\n?)+)|"""([\s\S]*?)"""|((?:#![^\n]*\n)?(?:\s*#[^\n]*\n?)+))/); if (!m) return ''; return (m[1] || m[3] || (m[2] || '').replace(/^\s*\/\/ ?/gm, '') || (m[4] || '').replace(/^#!.*\n/, '').replace(/^\s*# ?/gm, '')).trim(); };
+const bersih = s => s.replace(/^=+\s*\[kit\]\s*/i, '').replace(/\s*=+\s*$/, '').replace(/^\[[\w ]+\]\s*/, '');
+const kalimat1 = t => bersih(kepala(t).split('\n')[0].replace(/\s+/g, ' ').trim());
+const STATUS_ASET = p => /kit-alut-/.test(p) ? 'stok alutsista, disetujui user' : /kit-(argonne|malta)\.mjs/.test(p) ? 'aset 039/041, belum disetujui sebagai stok' : /kit-(old666|johnston|holtzwihr|stnazaire|venturer|raseiniai|wake|u559|tang|amiens|thunderbolt|midway|sundowner|benteng|crijnssen|peenemunde|aru|cabanatuan|peta-cerita)\.mjs/.test(p) ? 'aset cerita, disetujui user' : /kit-(kendaraan|medan|kamp)-perang/.test(p) ? 'stok perang, belum disetujui' : /kit-genggam/.test(p) ? 'barang genggam, disetujui user' : '';
+const SUMBER = [
+  // benda 3D: dari nama berkas, nama dan kelompok dicocokkan dari DATA generatornya (_nama)
+  { re: /^assets\/forma\/[^/]+\.glb$/, f: p => { const k = path.basename(p, '.glb'); if (/-(dalam|papan)$/.test(k)) return [{ j: '_sisi', k: k.replace(/-(dalam|papan)$/, ''), sisi: k.match(/-(dalam|papan)$/)[1] }]; const g = k.split('-')[0]; return [{ j: k.startsWith('isi-') ? 'komponen interior' : 'benda', k, n: judul(k), kel: KATA.kelompok[g] || judul(g) }]; } },
+  { re: /^assets\/tokoh\/[^/]+\.glb$/, f: p => [{ j: 'benda', k: path.basename(p, '.glb'), n: judul(path.basename(p, '.glb')) + ' (pahatan Tripo)', kel: 'Tokoh dan senapan pahatan' }] },
+  { re: /^tools\/forma\/kit-[\w-]+\.mjs$/, isi: true, f: (t, p) => { const out = [], lihat = new Set();
+      for (const m of t.matchAll(/'([a-z0-9][a-z0-9-]+)'\s*,\s*(?:\{\s*)?nama:\s*'([^']+)'(?:,\s*kelompok:\s*(?:'([^']+)'|\w+))?(?:,\s*acuan:\s*'([^']*)')?/g)) if (!lihat.has(m[1])) { lihat.add(m[1]); out.push({ j: '_nama', k: m[1], n: m[2], kel: m[3] || '', acuan: m[4] || '', kit: p }); }
+      for (const m of t.matchAll(/'([a-z0-9][a-z0-9-]+)'\s*,\s*\w{1,4}\('([^']+)',\s*'([^']*)'/g)) if (!lihat.has(m[1])) { lihat.add(m[1]); out.push({ j: '_nama', k: m[1], n: m[2], kel: '', acuan: m[3], kit: p }); }
+      return out; } },
+  // tokoh, pasukan, barang di tangan
+  { re: /^engine\/(orang-tripo|orang-tambahan)\.js$/, isi: true, f: (t, p) => [...t.matchAll(/^\s{4}(\w+): \{ nama: '([^']+)'/gm)].map(m => ({ j: 'tokoh', k: m[1], n: m[2], kel: p.includes('tambahan') ? '62 karakter tambahan (YTOrangTambahan)' : '20 tokoh siap pakai (YTOrangTripo)', ket: p.includes('tambahan') ? "YTOrangTambahan.TOKOH['" + m[1] + "']" : "YTOrangTripo tokoh '" + m[1] + "'" })) },
+  { re: /^engine\/pasukan-perang\.js$/, isi: true, f: t => [...t.matchAll(/^\s{4}(\w+): \{ nama: '([^']+)'(?:, zaman: '([^']+)')?/gm)].map(m => m[3] ? { j: 'pasukan', k: m[1], n: m[2] + ' (' + m[3] + ')', ket: "pasukanPerang('" + m[1] + "') merekrut tentara berbeda sebanyak yang dibutuhkan" } : { j: 'tokoh', k: 'peran-' + m[1], n: 'Peran pasukan: ' + m[2], kel: 'peran di pasukan perang' }) },
+  { re: /^engine\/barang-tangan\.js$/, isi: true, f: t => [...t.matchAll(/^\s{4}'?([\w-]+)'?: \{ nama: '([^']+)'(?:, jenis: '([^']+)')?/gm)].map(m => ({ j: 'barang di tangan', k: m[1], n: m[2], kel: m[3] || '', ket: "barang: [['" + m[1] + "']] (docs/GERAK-3D.md bagian Barang di tangan)" })) },
+  { re: /^motion\/episodes\/[^/]+\/tentara\.json$/, isi: true, f: (t, p) => { const d = json(t), ep = p.split('/')[2]; if (!d) return []; const out = [];
+      for (const [k, v] of Object.entries(d.orang || {})) if (v && typeof v === 'object') out.push({ j: 'tentara episode', k: ep.slice(0, 3) + ':' + k, n: (v.resep || v.pasukan || k) + ' ' + k + ' (' + ep + ')', kel: ep, ket: 'resep ' + (v.resep || '-') + (v.ubah ? ', diubah: ' + Object.keys(v.ubah).slice(0, 6).join(' ') : '') + ' · salin dari ' + p });
+      for (const [k, v] of Object.entries(d.klip || {})) if (Array.isArray(v) && v[5] && typeof v[5] === 'object') { const o = v[5], jn = Object.keys(o)[0], kerja = o[jn] && o[jn].kerja; out.push({ j: 'gerak', k: ep.slice(0, 3) + ':' + k, n: k + ' (' + v[0] + ' + ' + jn + (kerja ? ' ' + kerja : '') + ')', kel: 'racikan episode', ket: `["${v[0]}", ${v[1]}, ${v[2]}, "${v[3]}", ${v[4]}, {${jn}: …}] · salin dari ${p}` }); }
+      return out; } },
+  // gerak: tabel PUSTAKA-GERAK.md (dibuat motion/tools/pustaka-gerak.py)
+  { re: /^motion\/PUSTAKA-GERAK\.md$/, isi: true, f: t => { const out = []; let kel = ''; for (const l of t.split('\n')) { const h = l.match(/^## (.+)/); if (h) { kel = h[1].replace(/\s*\(`[^)]*\)/, '').trim(); continue; } const m = l.match(/^\| `([^`]+)` \| ([^|]*)\|\s*([^|]*)\|/); if (m && kel && !/^Cara/.test(kel)) out.push({ j: 'gerak', k: m[1], n: m[1], kel, ket: m[2].trim() + (m[3].trim() ? ' · dipakai ' + m[3].trim() : ''), pakai: +m[3] || 0 }); } return out; } },
+  // kit dunia dan efek, alat, resep: berkasnya + tiap cara pakai di kepala berkas
+  { re: /^motion\/kit\/[\w-]+\.(js|py)$/, isi: true, f: (t, p) => { const out = [{ j: /resep-/.test(p) ? 'alat' : 'kit', k: path.basename(p), n: kalimat1(t).slice(0, 160) || judul(path.basename(p)), kel: 'motion/kit', ket: '/*@KIT ' + path.basename(p).replace(/\.\w+$/, '') + '*/' }], lihat = new Set();
+      for (const l of kepala(t).split('\n')) { const m = l.match(/^\s{3,}(?:const \w+ = )?(?:await )?(?:[A-Z]\w*\.)?([a-z]\w*)\(([^)]{0,90})\)?\s{2,}(.{6,})$/); if (!m || lihat.has(m[1])) continue; lihat.add(m[1]); out.push({ j: 'kit', k: path.basename(p) + ':' + m[1], n: m[3].replace(/\s+/g, ' ').slice(0, 150), kel: path.basename(p), ket: m[1] + '(' + m[2].slice(0, 60) + ')' }); }
+      if (p.endsWith('suara.py')) for (const m of t.matchAll(/^def ([a-z]\w*)\(([^)]*)\):(?:.*?#\s*(.+))?$/gm)) if (!/^(saring|coklat|lambat|turun|tutup|norm|nada|reso|der|rg|kata|lambda_F)$/.test(m[1])) out.push({ j: 'suara', k: m[1], n: (m[3] || judul(m[1])).trim().slice(0, 140), kel: 'efek suara (motion/kit/suara.py)', ket: m[1] + '(' + m[2].slice(0, 50) + ')' });
+      return out; } },
+  { re: /^motion\/tools\/[\w-]+\.(py|cjs|mjs|sh)$/, isi: true, f: (t, p) => [{ j: 'alat', k: p, n: kalimat1(t).slice(0, 160) || judul(path.basename(p)), kel: 'motion/tools' }] },
+  { re: /^tools\/forma\/[\w-]+\.(py|mjs|cjs)$/, isi: true, f: (t, p) => /\/kit-/.test(p) ? [] : [{ j: 'alat', k: p, n: kalimat1(t).slice(0, 160) || judul(path.basename(p)), kel: 'tools/forma' }] },
+  // tekstur hasil hitungan sendiri
+  { re: /^assets\/(alam|langit)\/[\w-]+\.webp$/, f: p => /-n\.webp$/.test(p) ? [] : [{ j: 'tekstur', k: path.basename(p, '.webp'), n: 'Tekstur ' + judul(path.basename(p, '.webp')), kel: p.split('/')[1], ket: p.includes('alam') ? 'dipakai kit alam.js (motion/tools/panggang-alam.py)' : 'dipakai kit langit.js dan laut.js (motion/tools/panggang-langit.py)' }] },
+  // resep kamera dan suasana (motion/kit/resep-*.js)
+  { re: /^motion\/kit\/resep-kamera\.js$/, isi: true, f: t => [...t.matchAll(/^\s{4}(\w+): \{ nama: '([^']+)', ket: '([^']+)', asal: '([^']+)'/gm)].map(m => ({ j: 'kamera', k: m[1], n: m[2], ket: m[3] + " · RK." + m[1] + "({…})", asal: m[4] })) },
+  { re: /^motion\/kit\/resep-suasana\.js$/, isi: true, f: t => [...t.matchAll(/^\s{4}'?([\w-]+)'?: \{ nama: '([^']+)', ket: '([^']+)', asal: '([^']+)'/gm)].map(m => ({ j: 'suasana', k: m[1], n: m[2], ket: m[3] + " · RS.pakai('" + m[1] + "')", asal: m[4] })) },
+];
+
+/* ---------- nilai resep: asal.json (peta adegan → resep) + skor.json juri + penilaian user ---------- */
+function nilaiResep(ref) {
+  const baca = p => { const r = spawnSync('git', ['show', ref + ':' + p], { cwd: AKAR, encoding: 'utf8', maxBuffer: 2 ** 28 }); return r.status ? null : r.stdout; };
+  const asal = json(baca('motion/resep/asal.json') || 'null'); if (!asal) return {};
+  const U = asal._user || {}, N = {};
+  for (const [ep, L] of Object.entries(asal)) { if (ep.startsWith('_')) continue;
+    const dir = git('ls-tree', '--name-only', ref, 'motion/episodes/').split('\n').find(d => path.basename(d).startsWith(ep + '-')), skor = dir ? json(baca(dir + '/skor.json') || 'null') : null, suka = (U.suka || {})[ep] || [], contoh = (U.contoh || []).includes(ep);
+    for (const a of L) for (const [jenis, id] of [['kamera', a.kamera], ['suasana', a.suasana]]) { if (!id) continue; const n = N[jenis + '|' + id] = N[jenis + '|' + id] || { pakai: 0, S: [], E: [], user: [], ep: new Set() };
+      n.pakai++; n.ep.add(ep); const s = skor && skor.adegan && skor.adegan[a.no]; if (s) { n.S.push(s[5]); n.E.push(s[4]); }
+      n.user.push(contoh || suka.includes(a.no) ? 2 : (U.pilih || []).includes(ep) ? .5 : 1); } }   // 2 = dipilih user / episode contoh, .5 = episode yang adegan sukanya dipilih user tapi adegan ini tidak, 1 = episode disetujui
+  const rata = x => x.length ? x.reduce((a, b) => a + b, 0) / x.length : null;
+  for (const n of Object.values(N)) { n.rS = rata(n.S); n.rE = rata(n.E); n.rU = rata(n.user); n.ep = [...n.ep].sort();
+    n.gabung = n.rU === null ? n.rS : n.rS === null ? n.rU : (2 * n.rU + n.rS) / 3;   // penilaian user dua kali lebih berat dari juri AI
+    n.teks = `dipakai ${n.pakai} adegan (${n.ep.join(', ')})` + (n.rS !== null ? `, juri S ${f1(n.rS)} E ${f1(n.rE)}` : ', belum dinilai juri') + `, user ${f1(n.rU)}, gabungan ${f1(n.gabung)}`; }
+  return N;
+}
+const f1 = x => x === null || x === undefined ? '-' : x.toFixed(1).replace('.', ',');
+
+/* ---------- rakit daftar ---------- */
+function rakit() {
+  const C = cabang(), lama = fs.existsSync(SIMPAN) ? JSON.parse(fs.readFileSync(SIMPAN, 'utf8')) : {}, baru = {}, perlu = new Set(), tiap = [];
+  for (const c of C) { const L = []; for (const [p, h] of pohon(c.ref)) SUMBER.forEach((s, i) => { if (s.re.test(p)) { L.push([p, h, i]); if (s.isi && !lama[h + ':' + versi(s, i)]) perlu.add(h); } }); tiap.push([c, L]); }
+  const isi = bacaBanyak([...perlu]), M = new Map(), NAMA = {}, SISI = {};
+  for (const [c, L] of tiap) for (const [p, h, i] of L) {
+    const s = SUMBER[i], kunci = h + ':' + versi(s, i); let X;
+    if (s.isi) { X = lama[kunci] || s.f(isi[h], p); baru[kunci] = X; } else X = s.f(p);
+    for (const x of X) {
+      if (x.j === '_nama') { if (!NAMA[x.k] || c.nama === 'main') NAMA[x.k] = x; continue; } if (x.j === '_sisi') { (SISI[x.k] = SISI[x.k] || new Set()).add(x.sisi); continue; }
+      const id = x.j + '|' + (['gerak', 'suara', 'tekstur'].includes(x.j) ? x.kel + '|' : '') + x.k; let a = M.get(id);
+      if (!a) M.set(id, a = { ...x, letak: p, ada: [] }); else if (c.nama === 'main') Object.assign(a, x, { letak: p, ada: a.ada });
+      if (!a.ada.includes(c.nama)) a.ada.push(c.nama);
+    }
+  }
+  fs.mkdirSync(path.dirname(SIMPAN), { recursive: true }); fs.writeFileSync(SIMPAN, JSON.stringify(baru));
+  const NR = nilaiResep(C.find(c => c.nama === 'main') ? (C.some(c => c.ref === 'HEAD') ? 'HEAD' : 'main') : 'HEAD'), D = [...M.values()];
+  for (const a of D) {
+    if (a.j === 'benda' || a.j === 'komponen interior') { const d = NAMA[a.k]; if (d) { a.n = d.n; if (d.kel) a.kel = d.kel; a.ket = [d.acuan && 'mirip ' + d.acuan, SISI[a.k] && 'ada versi ' + [...SISI[a.k]].join(' + ')].filter(Boolean).join(' · '); a.status = STATUS_ASET(d.kit); a.kit = d.kit; } else if (SISI[a.k]) a.ket = 'ada versi ' + [...SISI[a.k]].join(' + '); }
+    if (a.j === 'kamera' || a.j === 'suasana') { const n = NR[a.j + '|' + a.k]; a.nilai = n ? { pakai: n.pakai, S: n.rS, E: n.rE, user: n.rU, gabung: n.gabung, ep: n.ep } : null; a.ket = (n ? n.teks : 'belum dipakai adegan mana pun') + ' · ' + a.ket; a.status = 'belum disetujui user'; }
+    a.ket = a.ket || KATA.ket[a.j + '|' + a.k] || '';
+    if (!a.status) a.status = a.ada.includes('main') ? ((KATA.status.find(([p]) => a.letak.startsWith(p)) || [])[1] || '') : 'belum di main';
+    if (!a.ada.includes('main')) a.status = 'belum di main';
+    a.cari = cariTeks(a);
+  }
+  return { C, D: D.sort((a, b) => a.j.localeCompare(b.j) || (a.kel || '').localeCompare(b.kel || '') || String(a.n).localeCompare(String(b.n))) };
+}
+
+/* ---------- cari ---------- */
+const norm = s => (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+function cariTeks(a) { const dasar = norm([a.j === 'kit' && a.k.includes(':') ? a.k.split(':')[1] : a.k, a.n, a.kel, a.j].join(' ')), tambah = [];
+  for (const w of new Set(dasar.split(' '))) if (KATA.kata[w]) tambah.push(...KATA.kata[w]);
+  return { dasar: ' ' + dasar + ' ', kuat: ' ' + norm(tambah.join(' ')) + ' ', lemah: ' ' + norm([a.ket, a.letak, a.asal].join(' ')) + ' ' }; }
+function cari(D, q) {   // kata di nama dan kunci paling berat, lalu kata cari tambahan (kata.json), lalu keterangan dan letak
+  const Q = norm(q), T = Q.split(' ').filter(Boolean), di = (x, t) => x.includes(' ' + t + ' ') ? 1 : t.length >= 3 && x.includes(' ' + t) ? .8 : 0;
+  return D.filter(a => !saringJenis || a.j.startsWith(saringJenis)).map(a => { const c = a.cari; let s = 0, kena = 0; for (const t of T) { const v = 3 * di(c.dasar, t) || 2 * di(c.kuat, t) || (di(c.lemah, t) ? 1 : 0); if (v) { s += v; kena++; } }
+    if (T.length > 1) s += c.dasar.includes(' ' + Q + ' ') ? 5 : c.kuat.includes(' ' + Q + ' ') ? 2 : 0; if (a.ada.includes('main')) s += 1; if (a.j === 'kamera' || a.j === 'suasana') s += 1.5 + (a.nilai ? a.nilai.gabung || 0 : 0) * .3; if (a.j === 'alat') s -= .5; return { a, s, kena }; })
+    .filter(x => x.kena === T.length || (T.length > 2 && x.kena >= T.length - 1)).sort((x, y) => y.s - x.s || String(x.a.n).localeCompare(String(y.a.n)));
+}
+const ada = a => a.ada.includes('main') ? 'main' + (a.ada.length > 1 ? ' +' + (a.ada.length - 1) + ' cabang' : '') : 'cabang ' + a.ada.join(', ');
+
+/* ---------- tulis ---------- */
+const sel = s => String(s || '').replace(/\|/g, '/').replace(/\n/g, ' ');
+const pendek = (s, n = 110) => (s = sel(s)).length > n ? s.slice(0, n - 1) + '…' : s;
+const URUT = ['kamera', 'suasana', 'benda', 'komponen interior', 'tokoh', 'pasukan', 'tentara episode', 'barang di tangan', 'gerak', 'kit', 'suara', 'tekstur', 'alat'];
+const JUDUL = { kamera: 'Resep kamera (sudut khas)', suasana: 'Resep suasana (cahaya, cuaca, warna, bunyi latar)', benda: 'Benda 3D (GLB)', 'komponen interior': 'Komponen interior (isi-*)', tokoh: 'Tokoh dan karakter stok', pasukan: 'Pasukan perang', 'tentara episode': 'Tentara racikan episode', 'barang di tangan': 'Barang di tangan', gerak: 'Gerak (PUSTAKA-GERAK.md)', kit: 'Kit dunia dan efek (motion/kit)', suara: 'Efek suara (suara.py)', tekstur: 'Tekstur hasil hitungan sendiri', alat: 'Alat' };
+const BESAR = new Set(['benda', 'komponen interior']);   // terlalu banyak untuk satu baris per aset: diringkas per kelompok
+function tulis({ C, D }) {
+  const hari = C.map(c => c.tgl).sort().pop(), J = j => D.filter(a => a.j === j), L = [];
+  L.push('# Daftar pusat bahan seri Opa Jenderal', '', `Dibuat otomatis oleh \`katalog/katalog.cjs\` (isi sampai ${hari}), dari ${C.length} cabang. **Jangan diedit tangan**; kalau bentrok saat digabung, jalankan ulang programnya.`, '',
+    '**Cari dulu sebelum membuat sudut kamera, suasana, gerak, atau benda** (Indonesia atau Inggris, ikut mencari di semua cabang):', '```', 'node katalog/katalog.cjs cari kapal selam', 'node katalog/katalog.cjs cari --jenis kamera torpedo', 'node katalog/katalog.cjs cari --jenis suasana malam laut', 'node katalog/katalog.cjs cek          # usul perapihan', '```', '',
+    'Nilai resep: dari `motion/resep/asal.json` (adegan 039–053 yang memakai resep itu) dan `skor.json` juri (S = sudut, E = baru, 0–2). Penilaian user (0–2: 2 = adegan yang dipilih user atau episode contoh 039/041/042) dihitung dua kali lebih berat: gabungan = (2 × user + S) / 3.', '',
+    '| Jenis | Di main | Hanya di cabang |', '|---|---|---|');
+  for (const j of URUT) { const x = J(j); if (x.length) L.push(`| [${JUDUL[j]}](#${norm(JUDUL[j]).replace(/ /g, '-')}) | ${x.filter(a => a.ada.includes('main')).length} | ${x.filter(a => !a.ada.includes('main')).length} |`); }
+  const belum = D.filter(a => !a.ada.includes('main') && !BESAR.has(a.j));
+  L.push('', '## Baru di cabang, belum di main', '', 'Sudah dibuat sesi lain tapi belum digabung. Pakai dari cabangnya (`git show origin/<cabang>:<letak>`), jangan dibuat ulang.', '');
+  if (belum.length) { L.push('| Jenis | Nama | Kunci | Letak | Cabang |', '|---|---|---|---|---|'); for (const a of belum.slice(0, 300)) L.push(`| ${a.j} | ${pendek(a.n, 80)} | \`${sel(a.k)}\` | \`${a.letak}\` | ${a.ada.join(', ')} |`); } else L.push('Tidak ada.');
+  const bb = D.filter(a => BESAR.has(a.j) && !a.ada.includes('main')); if (bb.length) L.push('', `Benda 3D yang hanya ada di cabang: ${bb.length} (${[...new Set(bb.flatMap(a => a.ada))].join(', ')}); lihat \`katalog.json\`.`);
+  for (const j of URUT) {
+    const x = J(j); if (!x.length) continue; L.push('', '## ' + JUDUL[j], '');
+    if (BESAR.has(j)) { const K = {}; for (const a of x) (K[a.kel || '-'] = K[a.kel || '-'] || []).push(a);
+      L.push(`${x.length} berkas di \`assets/forma/<kunci>.glb\`. Daftar lengkap per kunci (nama, mirip tipe nyata apa, status): \`katalog/katalog.json\`, atau \`node katalog/katalog.cjs cari <kata>\`.`, '', '| Kelompok | Jumlah | Contoh kunci |', '|---|---|---|');
+      for (const k of Object.keys(K).sort((a, b) => K[b].length - K[a].length || a.localeCompare(b))) L.push(`| ${sel(k)} | ${K[k].length} | ${K[k].slice(0, 4).map(a => '`' + a.k + '`').join(', ')} |`); continue; }
+    const pakaiKel = new Set(x.map(a => a.kel || '')).size > 1;
+    L.push(`| ${pakaiKel ? 'Kelompok | ' : ''}Nama | Kunci | Keterangan | Letak | Ada di |`, `|${pakaiKel ? '---|' : ''}---|---|---|---|---|`);
+    for (const a of x) L.push(`| ${pakaiKel ? sel(a.kel) + ' | ' : ''}${pendek(a.n, 90)} | \`${sel(a.k)}\` | ${pendek(a.ket, j === 'kamera' || j === 'suasana' ? 260 : 110)} | \`${a.letak}\` | ${ada(a)}${a.status && a.ada.includes('main') ? ' · ' + a.status : ''} |`);
+  }
+  fs.writeFileSync(path.join(AKAR, 'katalog/KATALOG.md'), L.join('\n') + '\n');
+  fs.writeFileSync(path.join(AKAR, 'katalog/katalog.json'), JSON.stringify({ dibuat: hari, cabang: C.map(({ ref, ...c }) => c), aset: D.map(({ cari, ada, ...a }) => Object.assign(a, ada.includes('main') ? { main: 1, cabang: ada.length - 1 } : { cabang: ada })) }, null, 0).replace(/\},\{"j"/g, '},\n{"j"') + '\n');
+}
+
+/* ---------- cek: usul perapihan, tidak mengubah apa pun ---------- */
+function cek({ C, D }) {
+  const out = [], tok = s => new Set(norm(s).split(' ').filter(w => w.length > 3));
+  const tanpaNama = D.filter(a => a.j === 'benda' && a.ada.includes('main') && !a.kit), KN = {}; for (const a of tanpaNama) KN[a.kel] = (KN[a.kel] || 0) + 1;
+  out.push(`Benda 3D tanpa nama di generatornya (kit-*.mjs): ${tanpaNama.length}` + (tanpaNama.length ? ' (' + Object.entries(KN).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([k, n]) => k + ' ' + n).join(', ') + ')' : ''));
+  const sama = {}; for (const a of D.filter(a => a.j === 'benda' && a.kit)) (sama[norm(a.n)] = sama[norm(a.n)] || []).push(a.k);
+  const dobel = Object.entries(sama).filter(([, k]) => k.length > 1); out.push('', `Benda bernama sama persis (mungkin dobel, cek dulu): ${dobel.length}`); for (const [n, k] of dobel.slice(0, 15)) out.push(`  - "${n}": ${k.join(', ')}`);
+  const g = D.filter(a => a.j === 'gerak' && !a.ket); out.push('', `Gerak tanpa keterangan: ${g.length}`);
+  const kit = D.filter(a => a.j === 'kit' && !a.k.includes(':')), kitT = kit.filter(a => !D.some(b => b.j === 'kit' && b.k.startsWith(a.k + ':'))); out.push('', `Kit tanpa daftar cara pakai di kepala berkas: ${kitT.length}` + (kitT.length ? ' (' + kitT.map(a => a.k).join(', ') + ')' : ''));
+  const r = D.filter(a => (a.j === 'kamera' || a.j === 'suasana') && !a.nilai); out.push('', `Resep yang belum punya nilai (belum dipakai adegan di asal.json): ${r.length}` + (r.length ? ' (' + r.map(a => a.k).join(', ') + ')' : ''));
+  const lemah = D.filter(a => a.nilai && a.nilai.gabung !== null && a.nilai.gabung < 1.2); out.push('', `Resep bernilai rendah (gabungan < 1,2: pakai hati-hati atau perbaiki): ${lemah.length}` + (lemah.length ? ' (' + lemah.map(a => a.k + ' ' + f1(a.nilai.gabung)).join(', ') + ')' : ''));
+  out.push('', 'Cabang yang punya bahan belum di main:');
+  for (const c of C) { if (c.nama === 'main') continue; const n = D.filter(a => !a.ada.includes('main') && a.ada.includes(c.nama)).length; if (n) out.push(`  - ${c.nama}: ${n} bahan, commit terakhir ${c.tgl}`); }
+  out.push('', 'Kode pakai-ulang yang masih tinggal di folder episode: jalankan `python3 motion/tools/cek-panen.py <EP>` (dipanggil juga oleh gerbang.sh).');
+  return out.join('\n');
+}
+
+/* ---------- jalan ---------- */
+const K = rakit();
+if (perintah === 'cari') {
+  if (!kataCari.length) { console.log('Pakai: node katalog/katalog.cjs cari [--jenis kamera|suasana|gerak|benda|…] <kata…>'); process.exit(1); }
+  const H = cari(K.D, kataCari.join(' ')), n = bendera.has('--semua') ? H.length : 12;
+  try { fs.appendFileSync(path.join(AKAR, 'dist/katalog/cari.log'), JSON.stringify({ t: new Date().toISOString(), cabang: git('rev-parse', '--abbrev-ref', 'HEAD').trim(), jenis: saringJenis, q: kataCari.join(' '), hasil: H.length }) + '\n'); } catch {}
+  if (!H.length) console.log('Tidak ketemu. Coba kata lain (Indonesia atau Inggris), atau lihat katalog/KATALOG.md.');
+  for (const { a } of H.slice(0, n)) console.log(`${a.j} · ${pendek(a.n, 70)}  [${a.k}]  ${a.letak}  (${ada(a)}${a.status ? ', ' + a.status : ''})${a.ket ? '\n    ' + pendek(a.ket, a.nilai ? 260 : 130) : ''}`);
+  if (H.length > n) console.log(`… ${H.length - n} lagi (--semua)`);
+} else if (perintah === 'cek') console.log(cek(K));
+else { if (perintah === 'tulis') tulis(K); const b = K.D.filter(a => !a.ada.includes('main')).length, J = {}; for (const a of K.D) J[a.j] = (J[a.j] || 0) + 1;
+  const r = `[YT-Perang] Daftar pusat bahan: ${K.D.length} dari ${K.C.length} cabang (${['benda', 'gerak', 'kamera', 'suasana', 'kit', 'suara'].map(j => (J[j] || 0) + ' ' + j).join(', ')}), ${b} belum di main. WAJIB sebelum membuat sudut kamera, suasana, gerak, atau benda: node katalog/katalog.cjs cari <kata>`;
+  console.log(r + (perintah === 'tulis' ? '\nDitulis: katalog/KATALOG.md, katalog/katalog.json' : '')); }

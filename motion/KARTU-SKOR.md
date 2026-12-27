@@ -105,11 +105,11 @@ Kerja paling mahal ada di antara gerbang 2 dan 3. Dengan rencana yang sudah 9, g
 ### Isi `rencana.md`
 Contoh jadinya: `qa/contoh-adegan/rencana-039.md` dan `rencana-041.md`. Di atas tabel, lima baris berawalan `- `: **benda pengikat** (muncul di adegan mana saja), **gambar pertama ↔ gambar terakhir**, **palet dan titik baliknya**, **angka yang habis**, **puncak dan gerak lambatnya**.
 
-| # | Kalimat | Jenis gambar | Yang dilihat (satu hal) | Awal → akhir (kata kerja) | Dtk | Kamera ada di mana | Tangan memegang apa |
-|---|---|---|---|---|---|---|---|
-| 7 | down to his last bird | benda tunggal | sangkar berisi di sebelah sangkar kosong | melewati yang kosong satu demi satu sampai satu-satunya yang berisi | 3,3 | setinggi sangkar, melihat lewat jeruji sangkar kosong | tidak ada tangan |
+| # | Kalimat | Jenis gambar | Yang dilihat (satu hal) | Awal → akhir (kata kerja) | Dtk | Kamera ada di mana | Tangan memegang apa | Resep kamera | Resep suasana |
+|---|---|---|---|---|---|---|---|---|---|
+| 7 | down to his last bird | benda tunggal | sangkar berisi di sebelah sangkar kosong | melewati yang kosong satu demi satu sampai satu-satunya yang berisi | 3,3 | setinggi sangkar, melihat lewat jeruji sangkar kosong | tidak ada tangan | lewatCelah | kabut-hutan |
 
-Kolom **kamera** menyebut tempat yang nyata ("menempel di laras", "dari celah palka"), bukan "close-up" atau "dinamis". Kolom **tangan** menyebut gagangnya; kalau bendanya tidak punya gagang, tulis apa yang ditambahkan. Susunan bidikan 039/041/042 di tabel bawah boleh jadi bahan, bukan untuk disalin.
+Kolom **kamera** menyebut tempat yang nyata ("menempel di laras", "dari celah palka"), bukan "close-up" atau "dinamis". Kolom **tangan** menyebut gagangnya; kalau bendanya tidak punya gagang, tulis apa yang ditambahkan. Kolom **resep kamera** dan **resep suasana** (wajib 057 ke atas, diperiksa `cek-resep.py`) berisi nama dari `node katalog/katalog.cjs cari --jenis kamera|suasana …`, atau `-` kalau sudutnya buatan sendiri; juri tidak membaca kedua kolom ini. Susunan bidikan 039/041/042 di tabel bawah boleh jadi bahan, bukan untuk disalin.
 
 ### Jenis gambar dan contohnya
 Minimal 7 jenis per episode, dan jenis yang sama tidak dua kali berturut-turut.

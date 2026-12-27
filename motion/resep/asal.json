@@ -1,0 +1,2091 @@
+{
+"_ket": "Peta adegan 039-053 ke resep kamera (motion/kit/resep-kamera.js) dan resep suasana (resep-suasana.js). Nomor = kunci skor.json (versi lengkap rencana). null = adegan itu tidak memakai resep (biasa, atau sudut khusus yang belum jadi resep). Dibuat 27 Des 2026 dari kode adegan; pemetaan kamera hasil penilaian, bukan otomatis.",
+"_user": {
+"contoh": [
+"039",
+"041",
+"042"
+],
+"suka": {
+"052": [
+1,
+2,
+3,
+4,
+5,
+6,
+8,
+9,
+13,
+14,
+15,
+18,
+19,
+20,
+23
+]
+},
+"pilih": [
+"052"
+],
+"ket": "Penilaian user lebih berat dari juri AI. 042: \"keren banget\". 055 dinilai user 4 tapi belum di main, jadi tidak dipetakan."
+},
+"039": [
+{
+"no": 1,
+"kamera": null,
+"suasana": "kabut-hutan",
+"pal": "tempur",
+"nama": "lubang"
+},
+{
+"no": 2,
+"kamera": "naikLurus",
+"suasana": null,
+"pal": "udara",
+"nama": "kepung"
+},
+{
+"no": 3,
+"kamera": null,
+"suasana": null,
+"pal": "dekat",
+"nama": "kandang"
+},
+{
+"no": 4,
+"kamera": null,
+"suasana": "kabut-hutan",
+"pal": "tempur",
+"nama": "peta"
+},
+{
+"no": 5,
+"kamera": null,
+"suasana": "kabut-hutan",
+"pal": "tempur",
+"nama": "baterai"
+},
+{
+"no": 6,
+"kamera": null,
+"suasana": "kabut-hutan",
+"pal": "tempur",
+"nama": "salah"
+},
+{
+"no": 7,
+"kamera": null,
+"suasana": null,
+"pal": "dekat",
+"nama": "bekal"
+},
+{
+"no": 8,
+"kamera": "mataPelaku",
+"suasana": null,
+"pal": "dekat",
+"nama": "tulis"
+},
+{
+"no": 9,
+"kamera": null,
+"suasana": "kabut-hutan",
+"pal": "tempur",
+"nama": "lepas"
+},
+{
+"no": 10,
+"kamera": "ikutBelakang",
+"suasana": "kabut-hutan",
+"pal": "tempur",
+"nama": "terbang"
+},
+{
+"no": 11,
+"kamera": null,
+"suasana": null,
+"pal": "emas",
+"nama": "emas"
+},
+{
+"no": 12,
+"kamera": null,
+"suasana": null,
+"pal": "senyap",
+"nama": "sunyi"
+},
+{
+"no": 13,
+"kamera": null,
+"suasana": null,
+"pal": "senyap",
+"nama": "mendarat"
+},
+{
+"no": 14,
+"kamera": null,
+"suasana": null,
+"pal": "hari",
+"nama": "tigahari"
+},
+{
+"no": 15,
+"kamera": null,
+"suasana": null,
+"pal": "pagi",
+"nama": "utusan"
+},
+{
+"no": 16,
+"kamera": "mataPelaku",
+"suasana": null,
+"pal": "dekat",
+"nama": "nota"
+},
+{
+"no": 17,
+"kamera": null,
+"suasana": null,
+"pal": "pagi",
+"nama": "tolak"
+},
+{
+"no": 18,
+"kamera": null,
+"suasana": null,
+"pal": "pagi",
+"nama": "keluar"
+},
+{
+"no": 19,
+"kamera": "mataPelaku",
+"suasana": null,
+"pal": "pagi",
+"nama": "tutup"
+}
+],
+"041": [
+{
+"no": 1,
+"kamera": null,
+"suasana": "siang-laut",
+"pal": "siang",
+"nama": "hook"
+},
+{
+"no": 2,
+"kamera": "turunMenembus",
+"suasana": null,
+"pal": "belah",
+"nama": "bawah"
+},
+{
+"no": 3,
+"kamera": null,
+"suasana": "siang-laut",
+"pal": "siang",
+"nama": "telepon"
+},
+{
+"no": 4,
+"kamera": "lewatCelah",
+"suasana": "siang-laut",
+"pal": "siang",
+"nama": "kapten"
+},
+{
+"no": 5,
+"kamera": null,
+"suasana": "siang-laut",
+"pal": "siang",
+"nama": "ohio"
+},
+{
+"no": 6,
+"kamera": null,
+"suasana": "siang-laut",
+"pal": "perang",
+"nama": "peta"
+},
+{
+"no": 7,
+"kamera": "ikutBelakang",
+"suasana": "siang-laut",
+"pal": "perang",
+"nama": "torpedo"
+},
+{
+"no": 8,
+"kamera": null,
+"suasana": "siang-laut",
+"pal": "perang",
+"nama": "api"
+},
+{
+"no": 9,
+"kamera": "bawahPerut",
+"suasana": "siang-laut",
+"pal": "perang",
+"nama": "tukik"
+},
+{
+"no": 10,
+"kamera": null,
+"suasana": "siang-laut",
+"pal": "perang",
+"nama": "angkat"
+},
+{
+"no": 11,
+"kamera": null,
+"suasana": "ruang-banjir",
+"pal": "dalam",
+"nama": "mesin"
+},
+{
+"no": 12,
+"kamera": null,
+"suasana": "siang-laut",
+"pal": "perang",
+"nama": "tarik"
+},
+{
+"no": 13,
+"kamera": "ikutBelakang",
+"suasana": "siang-laut",
+"pal": "perang",
+"nama": "patah"
+},
+{
+"no": 14,
+"kamera": null,
+"suasana": null,
+"pal": "masuk",
+"nama": "gandeng"
+},
+{
+"no": 15,
+"kamera": null,
+"suasana": null,
+"pal": "sorak",
+"nama": "sorak"
+},
+{
+"no": 16,
+"kamera": "potongan",
+"suasana": null,
+"pal": "pelabuhan",
+"nama": "pompa"
+},
+{
+"no": 17,
+"kamera": "mundurUngkap",
+"suasana": "sore-emas",
+"pal": "sore",
+"nama": "tutup"
+}
+],
+"042": [
+{
+"no": 1,
+"kamera": null,
+"suasana": "langit-tinggi",
+"pal": "tinggi",
+"nama": "hook"
+},
+{
+"no": 2,
+"kamera": "hidungKaca",
+"suasana": "kabin-pesawat",
+"pal": "kabin",
+"nama": "dalam"
+},
+{
+"no": 3,
+"kamera": null,
+"suasana": "landasan",
+"pal": "landas",
+"nama": "landas"
+},
+{
+"no": 4,
+"kamera": null,
+"suasana": "kabin-pesawat",
+"pal": "rusuk",
+"nama": "foto"
+},
+{
+"no": 5,
+"kamera": null,
+"suasana": "langit-tinggi",
+"pal": "tinggi",
+"nama": "lurus"
+},
+{
+"no": 6,
+"kamera": null,
+"suasana": "langit-tinggi",
+"pal": "tinggi",
+"nama": "sunyi"
+},
+{
+"no": 7,
+"kamera": null,
+"suasana": "langit-tinggi",
+"pal": "tinggi",
+"nama": "peta"
+},
+{
+"no": 8,
+"kamera": null,
+"suasana": "langit-tinggi",
+"pal": "tinggi",
+"nama": "naik"
+},
+{
+"no": 9,
+"kamera": null,
+"suasana": "kabin-pesawat",
+"pal": "rusuk",
+"nama": "lomba"
+},
+{
+"no": 10,
+"kamera": "hidungKaca",
+"suasana": "langit-tinggi",
+"pal": "serang",
+"nama": "serang"
+},
+{
+"no": 11,
+"kamera": "hidungKaca",
+"suasana": "langit-tinggi",
+"pal": "serang",
+"nama": "lempar"
+},
+{
+"no": 12,
+"kamera": "hidungKaca",
+"suasana": "langit-tinggi",
+"pal": "serang",
+"nama": "bangkit"
+},
+{
+"no": 13,
+"kamera": "mataPilot",
+"suasana": "langit-tinggi",
+"pal": "serang",
+"nama": "pilot"
+},
+{
+"no": 14,
+"kamera": "ikutBelakang",
+"suasana": "langit-tinggi",
+"pal": "laga",
+"nama": "tukik"
+},
+{
+"no": 15,
+"kamera": null,
+"suasana": "langit-tinggi",
+"pal": "laga",
+"nama": "putar"
+},
+{
+"no": 16,
+"kamera": null,
+"suasana": null,
+"pal": "pulang",
+"nama": "pulang"
+},
+{
+"no": 17,
+"kamera": null,
+"suasana": null,
+"pal": "darat",
+"nama": "darat"
+},
+{
+"no": 18,
+"kamera": null,
+"suasana": null,
+"pal": "darat",
+"nama": "lubang"
+},
+{
+"no": 19,
+"kamera": null,
+"suasana": null,
+"pal": "darat",
+"nama": "hening"
+},
+{
+"no": 20,
+"kamera": null,
+"suasana": "langit-tinggi",
+"pal": "tinggi",
+"nama": "hasil"
+},
+{
+"no": 21,
+"kamera": null,
+"suasana": null,
+"pal": "pantai",
+"nama": "pantai"
+},
+{
+"no": 22,
+"kamera": "hidungKaca",
+"suasana": null,
+"pal": "tutup",
+"nama": "kursi"
+}
+],
+"043": [
+{
+"no": 1,
+"kamera": null,
+"suasana": "kelabu-laut",
+"pal": "kelabu",
+"nama": "hook"
+},
+{
+"no": 2,
+"kamera": "tungganLaras",
+"suasana": "kelabu-laut",
+"pal": "kelabu",
+"nama": "tabung"
+},
+{
+"no": 3,
+"kamera": null,
+"suasana": null,
+"pal": "udara",
+"nama": null
+},
+{
+"no": 4,
+"kamera": "mataPelaku",
+"suasana": "kelabu-laut",
+"pal": "kelabu",
+"nama": "kapten"
+},
+{
+"no": 5,
+"kamera": null,
+"suasana": null,
+"pal": "udara",
+"nama": "balik"
+},
+{
+"no": 6,
+"kamera": null,
+"suasana": null,
+"pal": "pantai",
+"nama": "samar"
+},
+{
+"no": 7,
+"kamera": "tegakLurus",
+"suasana": "kelabu-laut",
+"pal": "kelabu",
+"nama": null
+},
+{
+"no": 8,
+"kamera": null,
+"suasana": null,
+"pal": "pantai",
+"nama": "induk"
+},
+{
+"no": 9,
+"kamera": null,
+"suasana": "kelabu-laut",
+"pal": "kelabu",
+"nama": "maju"
+},
+{
+"no": 10,
+"kamera": "tegakLurus",
+"suasana": null,
+"pal": "udara",
+"nama": "hujan"
+},
+{
+"no": 11,
+"kamera": "balikKaca",
+"suasana": "kelabu-laut",
+"pal": "kelabu",
+"nama": "dekat"
+},
+{
+"no": 12,
+"kamera": null,
+"suasana": "geladak-terbakar",
+"pal": "laga",
+"nama": "torpedo"
+},
+{
+"no": 13,
+"kamera": null,
+"suasana": "geladak-terbakar",
+"pal": "laga",
+"nama": "pecah"
+},
+{
+"no": 14,
+"kamera": "dalamTabung",
+"suasana": "geladak-terbakar",
+"pal": "laga",
+"nama": "habis"
+},
+{
+"no": 15,
+"kamera": null,
+"suasana": "geladak-terbakar",
+"pal": "laga",
+"nama": "kena"
+},
+{
+"no": 16,
+"kamera": null,
+"suasana": "geladak-terbakar",
+"pal": "laga",
+"nama": "gelap"
+},
+{
+"no": 17,
+"kamera": "mataPelaku",
+"suasana": "geladak-terbakar",
+"pal": "laga",
+"nama": null
+},
+{
+"no": 18,
+"kamera": null,
+"suasana": "geladak-terbakar",
+"pal": "laga",
+"nama": "lagi"
+},
+{
+"no": 19,
+"kamera": null,
+"suasana": "tabir-asap",
+"pal": "emas/kabut",
+"nama": "hantu"
+},
+{
+"no": 20,
+"kamera": null,
+"suasana": "sore-emas",
+"pal": "emas",
+"nama": "mundur"
+},
+{
+"no": 21,
+"kamera": null,
+"suasana": null,
+"pal": "sepi",
+"nama": null
+},
+{
+"no": 22,
+"kamera": null,
+"suasana": null,
+"pal": "akhir",
+"nama": null
+}
+],
+"044": [
+{
+"no": 1,
+"kamera": null,
+"suasana": "salju-siang",
+"pal": "salju",
+"nama": "hook"
+},
+{
+"no": 2,
+"kamera": "naikLurus",
+"suasana": "salju-siang",
+"pal": "salju",
+"nama": "sendiri"
+},
+{
+"no": 3,
+"kamera": "lensaTanah",
+"suasana": "salju-siang",
+"pal": "salju",
+"nama": "barisan"
+},
+{
+"no": 4,
+"kamera": "lewatCelah",
+"suasana": "salju-siang",
+"pal": "salju",
+"nama": "senapan"
+},
+{
+"no": 5,
+"kamera": null,
+"suasana": "salju-siang",
+"pal": "salju",
+"nama": "prancis"
+},
+{
+"no": 6,
+"kamera": "susurLaras",
+"suasana": "salju-siang",
+"pal": "salju",
+"nama": "murphy"
+},
+{
+"no": 7,
+"kamera": null,
+"suasana": "salju-siang",
+"pal": "salju",
+"nama": "hutan"
+},
+{
+"no": 8,
+"kamera": null,
+"suasana": "salju-siang",
+"pal": "salju",
+"nama": "telepon"
+},
+{
+"no": 9,
+"kamera": null,
+"suasana": "salju-siang",
+"pal": "salju",
+"nama": "api"
+},
+{
+"no": 10,
+"kamera": "tungganLaras",
+"suasana": "salju-siang",
+"pal": "salju",
+"nama": "jauh"
+},
+{
+"no": 11,
+"kamera": "lensaTanah",
+"suasana": "salju-siang",
+"pal": "salju",
+"nama": "tentara"
+},
+{
+"no": 12,
+"kamera": null,
+"suasana": "salju-siang",
+"pal": "salju",
+"nama": "kaki"
+},
+{
+"no": 13,
+"kamera": null,
+"suasana": "salju-siang",
+"pal": "salju/sore/senja",
+"nama": "jam"
+},
+{
+"no": 14,
+"kamera": null,
+"suasana": "salju-senja",
+"pal": "senja",
+"nama": "belum"
+},
+{
+"no": 15,
+"kamera": "mundurUngkap",
+"suasana": "salju-senja",
+"pal": "senja",
+"nama": "habis"
+},
+{
+"no": 16,
+"kamera": null,
+"suasana": "salju-senja",
+"pal": "senja",
+"nama": "turun"
+},
+{
+"no": 17,
+"kamera": null,
+"suasana": "salju-senja",
+"pal": "senja",
+"nama": "serbu"
+},
+{
+"no": 18,
+"kamera": "naikLurus",
+"suasana": "salju-senja",
+"pal": "senja",
+"nama": "mundur"
+},
+{
+"no": 19,
+"kamera": null,
+"suasana": null,
+"pal": "malam",
+"nama": null
+},
+{
+"no": 20,
+"kamera": null,
+"suasana": null,
+"pal": "set",
+"nama": null
+},
+{
+"no": 21,
+"kamera": "mundurUngkap",
+"suasana": null,
+"pal": "set",
+"nama": null
+}
+],
+"045": [
+{
+"no": 1,
+"kamera": "mundurUngkap",
+"suasana": "malam-laut",
+"pal": "malam",
+"nama": "hook"
+},
+{
+"no": 2,
+"kamera": null,
+"suasana": "malam-laut",
+"pal": "malam",
+"nama": "dek"
+},
+{
+"no": 3,
+"kamera": null,
+"suasana": "malam-laut",
+"pal": "gelapS",
+"nama": "sorot"
+},
+{
+"no": 4,
+"kamera": null,
+"suasana": null,
+"pal": "tepi",
+"nama": "isyarat"
+},
+{
+"no": 5,
+"kamera": null,
+"suasana": "malam-laut",
+"pal": "malam",
+"nama": "peta"
+},
+{
+"no": 6,
+"kamera": "tegakLurus",
+"suasana": "malam-laut",
+"pal": "dokM",
+"nama": "dok"
+},
+{
+"no": 7,
+"kamera": null,
+"suasana": null,
+"pal": "silau",
+"nama": "gempur"
+},
+{
+"no": 8,
+"kamera": null,
+"suasana": null,
+"pal": "dalam",
+"nama": "kemudi"
+},
+{
+"no": 9,
+"kamera": "lewatCelah",
+"suasana": "malam-laut",
+"pal": "dokM",
+"nama": "meter"
+},
+{
+"no": 10,
+"kamera": "lensaTanah",
+"suasana": "malam-laut",
+"pal": "dokM",
+"nama": "hantam"
+},
+{
+"no": 11,
+"kamera": "lensaTanah",
+"suasana": "malam-laut",
+"pal": "dokM",
+"nama": "turun"
+},
+{
+"no": 12,
+"kamera": null,
+"suasana": "malam-laut",
+"pal": "gelap",
+"nama": "timer"
+},
+{
+"no": 13,
+"kamera": null,
+"suasana": null,
+"pal": "pagi",
+"nama": "pagi"
+},
+{
+"no": 14,
+"kamera": null,
+"suasana": null,
+"pal": "siang",
+"nama": "ledak"
+},
+{
+"no": 15,
+"kamera": null,
+"suasana": null,
+"pal": "kelabu",
+"nama": "kosong"
+},
+{
+"no": 16,
+"kamera": "potongan",
+"suasana": "fajar-laut",
+"pal": "fajar",
+"nama": null
+}
+],
+"046": [
+{
+"no": 1,
+"kamera": "bawahPerut",
+"suasana": "ruang-kapal-selam",
+"pal": "kendali/air",
+"nama": "hook"
+},
+{
+"no": 2,
+"kamera": "balikKaca",
+"suasana": "ruang-kapal-selam",
+"pal": "kendali",
+"nama": "dalam"
+},
+{
+"no": 3,
+"kamera": "bawahPerut",
+"suasana": "bawah-laut",
+"pal": "air",
+"nama": "buru"
+},
+{
+"no": 4,
+"kamera": null,
+"suasana": null,
+"pal": "dingin",
+"nama": "norwegia"
+},
+{
+"no": 5,
+"kamera": "bawahPerut",
+"suasana": "ruang-kapal-selam",
+"pal": "kendali",
+"nama": "uboat"
+},
+{
+"no": 6,
+"kamera": "mataPelaku",
+"suasana": "ruang-kapal-selam",
+"pal": "kendali",
+"nama": "dengar"
+},
+{
+"no": 7,
+"kamera": "lewatCelah",
+"suasana": "ruang-kapal-selam",
+"pal": "kendali",
+"nama": "jam"
+},
+{
+"no": 8,
+"kamera": null,
+"suasana": "ruang-kapal-selam",
+"pal": "kendali",
+"nama": "peta"
+},
+{
+"no": 9,
+"kamera": "tegakLurus",
+"suasana": "ruang-kapal-selam",
+"pal": "kendali/air",
+"nama": "titik"
+},
+{
+"no": 10,
+"kamera": "tungganLaras",
+"suasana": "ruang-kapal-selam",
+"pal": "kendali",
+"nama": "putus"
+},
+{
+"no": 11,
+"kamera": "dalamTabung",
+"suasana": "bawah-laut",
+"pal": "gelapair",
+"nama": "luncur"
+},
+{
+"no": 12,
+"kamera": "ikutBelakang",
+"suasana": "ruang-kapal-selam",
+"pal": "kendali/gelapair",
+"nama": "hindar"
+},
+{
+"no": 13,
+"kamera": null,
+"suasana": "bawah-laut",
+"pal": "gelapair/kendali",
+"nama": "kena"
+},
+{
+"no": 14,
+"kamera": "bendaKeLensa",
+"suasana": "bawah-laut",
+"pal": "gelapair",
+"nama": "hilang"
+},
+{
+"no": 15,
+"kamera": null,
+"suasana": null,
+"pal": "fajar",
+"nama": null
+},
+{
+"no": 16,
+"kamera": null,
+"suasana": "ruang-kapal-selam",
+"pal": "kendali/gelapair",
+"nama": null
+}
+],
+"047": [
+{
+"no": 1,
+"kamera": null,
+"suasana": "padang-siang",
+"pal": "siang",
+"nama": "dalam"
+},
+{
+"no": 2,
+"kamera": "lewatCelah",
+"suasana": "padang-siang",
+"pal": "siang",
+"nama": "celah"
+},
+{
+"no": 3,
+"kamera": "susurLaras",
+"suasana": "padang-siang",
+"pal": "siang",
+"nama": "incar"
+},
+{
+"no": 4,
+"kamera": null,
+"suasana": "padang-siang",
+"pal": "siang",
+"nama": "hujan"
+},
+{
+"no": 5,
+"kamera": "potongan",
+"suasana": "padang-siang",
+"pal": "siang",
+"nama": "getar"
+},
+{
+"no": 6,
+"kamera": "lensaTanah",
+"suasana": "padang-siang",
+"pal": "siang",
+"nama": "besar"
+},
+{
+"no": 7,
+"kamera": "lensaTanah",
+"suasana": "padang-siang",
+"pal": "siang",
+"nama": "antre"
+},
+{
+"no": 8,
+"kamera": null,
+"suasana": "padang-siang",
+"pal": "siang",
+"nama": "kv"
+},
+{
+"no": 9,
+"kamera": "dalamTabung",
+"suasana": "padang-siang",
+"pal": "siang",
+"nama": "pak"
+},
+{
+"no": 10,
+"kamera": null,
+"suasana": "padang-siang",
+"pal": "siang",
+"nama": "kena"
+},
+{
+"no": 11,
+"kamera": null,
+"suasana": "padang-siang",
+"pal": "siang",
+"nama": "menara"
+},
+{
+"no": 12,
+"kamera": null,
+"suasana": "padang-siang",
+"pal": "siang",
+"nama": "balas"
+},
+{
+"no": 13,
+"kamera": null,
+"suasana": "padang-siang",
+"pal": "siang",
+"nama": "mundur"
+},
+{
+"no": 14,
+"kamera": null,
+"suasana": "padang-siang",
+"pal": "siang",
+"nama": "putar"
+},
+{
+"no": 15,
+"kamera": null,
+"suasana": "malam-padang",
+"pal": "malam",
+"nama": "malam"
+},
+{
+"no": 16,
+"kamera": null,
+"suasana": "malam-padang",
+"pal": "malam",
+"nama": "ledak"
+},
+{
+"no": 17,
+"kamera": null,
+"suasana": "padang-fajar",
+"pal": "pagi",
+"nama": "pagi"
+},
+{
+"no": 18,
+"kamera": null,
+"suasana": "padang-siang",
+"pal": "siang",
+"nama": "ringan"
+},
+{
+"no": 19,
+"kamera": null,
+"suasana": "padang-siang",
+"pal": "tembak",
+"nama": "siap"
+},
+{
+"no": 20,
+"kamera": "ikutBelakang",
+"suasana": "padang-siang",
+"pal": "tembak",
+"nama": "tembus"
+},
+{
+"no": 21,
+"kamera": null,
+"suasana": "padang-siang",
+"pal": "siang",
+"nama": "dekat"
+},
+{
+"no": 22,
+"kamera": "lewatCelah",
+"suasana": "padang-siang",
+"pal": "tembak",
+"nama": "granat"
+},
+{
+"no": 23,
+"kamera": null,
+"suasana": null,
+"pal": "sore",
+"nama": null
+}
+],
+"048": [
+{
+"no": 1,
+"kamera": null,
+"suasana": "pantai-tropis",
+"pal": "pantai",
+"nama": "hook"
+},
+{
+"no": 2,
+"kamera": "tungganLaras",
+"suasana": "pantai-tropis",
+"pal": "pantai",
+"nama": "tahan"
+},
+{
+"no": 3,
+"kamera": null,
+"suasana": "pantai-tropis",
+"pal": "pantai",
+"nama": "enam"
+},
+{
+"no": 4,
+"kamera": null,
+"suasana": "landasan",
+"pal": "landas",
+"nama": "empat"
+},
+{
+"no": 5,
+"kamera": null,
+"suasana": "siang-laut",
+"pal": "laut",
+"nama": "dini"
+},
+{
+"no": 6,
+"kamera": null,
+"suasana": "pantai-tropis",
+"pal": "pantai",
+"nama": "telat"
+},
+{
+"no": 7,
+"kamera": null,
+"suasana": "pantai-tropis",
+"pal": "pantai",
+"nama": "peta"
+},
+{
+"no": 8,
+"kamera": null,
+"suasana": "siang-laut",
+"pal": "laut",
+"nama": "atol"
+},
+{
+"no": 9,
+"kamera": null,
+"suasana": "landasan",
+"pal": "landas",
+"nama": "bom"
+},
+{
+"no": 10,
+"kamera": null,
+"suasana": "pantai-tropis",
+"pal": "pantai",
+"nama": "terima"
+},
+{
+"no": 11,
+"kamera": null,
+"suasana": "siang-laut",
+"pal": "laut",
+"nama": "belok"
+},
+{
+"no": 12,
+"kamera": null,
+"suasana": "pantai-tropis",
+"pal": "pantai",
+"nama": "dua"
+},
+{
+"no": 13,
+"kamera": "depanMenoleh",
+"suasana": "pantai-tropis",
+"pal": "pantai",
+"nama": "tembak"
+},
+{
+"no": 14,
+"kamera": null,
+"suasana": "siang-laut",
+"pal": "laut",
+"nama": "hayate"
+},
+{
+"no": 15,
+"kamera": null,
+"suasana": "siang-laut",
+"pal": "laut",
+"nama": "tenggelam"
+},
+{
+"no": 16,
+"kamera": null,
+"suasana": "siang-laut",
+"pal": "laut",
+"nama": "kejar"
+},
+{
+"no": 17,
+"kamera": "ikutBelakang",
+"suasana": "siang-laut",
+"pal": "laut",
+"nama": "kisaragi"
+},
+{
+"no": 18,
+"kamera": null,
+"suasana": "pantai-tropis",
+"pal": "pantai",
+"nama": "pergi"
+},
+{
+"no": 19,
+"kamera": "bawahPerut",
+"suasana": null,
+"pal": "muram",
+"nama": null
+},
+{
+"no": 20,
+"kamera": null,
+"suasana": null,
+"pal": "muram",
+"nama": null
+},
+{
+"no": 21,
+"kamera": "lewatCelah",
+"suasana": null,
+"pal": "muram",
+"nama": null
+},
+{
+"no": 22,
+"kamera": "tegakLurus",
+"suasana": null,
+"pal": "senja",
+"nama": null
+},
+{
+"no": 23,
+"kamera": null,
+"suasana": null,
+"pal": "senja",
+"nama": null
+}
+],
+"049": [
+{
+"no": 1,
+"kamera": "mataPelaku",
+"suasana": "ruang-banjir",
+"pal": "ruang",
+"nama": "hook"
+},
+{
+"no": 2,
+"kamera": null,
+"suasana": "malam-laut",
+"pal": "malam",
+"nama": "lompat"
+},
+{
+"no": 3,
+"kamera": "lewatCelah",
+"suasana": "ruang-banjir",
+"pal": "ruang",
+"nama": "naik"
+},
+{
+"no": 4,
+"kamera": null,
+"suasana": "malam-laut",
+"pal": "malam",
+"nama": "apung"
+},
+{
+"no": 5,
+"kamera": null,
+"suasana": null,
+"pal": "senja",
+"nama": "buru"
+},
+{
+"no": 6,
+"kamera": null,
+"suasana": "malam-laut",
+"pal": "malam",
+"nama": "muncul"
+},
+{
+"no": 7,
+"kamera": "lewatCelah",
+"suasana": "ruang-banjir",
+"pal": "ruang",
+"nama": "laci"
+},
+{
+"no": 8,
+"kamera": "mataPelaku",
+"suasana": "ruang-banjir",
+"pal": "ruang",
+"nama": "sandi"
+},
+{
+"no": 9,
+"kamera": null,
+"suasana": "ruang-banjir",
+"pal": "ruang",
+"nama": "ambil"
+},
+{
+"no": 10,
+"kamera": "lewatCelah",
+"suasana": "ruang-banjir",
+"pal": "ruang",
+"nama": "oper"
+},
+{
+"no": 11,
+"kamera": "lewatCelah",
+"suasana": "kantor-lampu",
+"pal": "kantor",
+"nama": "kantin"
+},
+{
+"no": 12,
+"kamera": null,
+"suasana": "ruang-banjir",
+"pal": "ruang",
+"nama": "trip1"
+},
+{
+"no": 13,
+"kamera": null,
+"suasana": "ruang-banjir",
+"pal": "ruang",
+"nama": "trip2"
+},
+{
+"no": 14,
+"kamera": null,
+"suasana": "ruang-banjir",
+"pal": "ruang",
+"nama": "trip3"
+},
+{
+"no": 15,
+"kamera": null,
+"suasana": "ruang-banjir",
+"pal": "ruang",
+"nama": "jatuh"
+},
+{
+"no": 16,
+"kamera": null,
+"suasana": "malam-laut",
+"pal": "malam",
+"nama": "tenggelam"
+},
+{
+"no": 17,
+"kamera": null,
+"suasana": "ruang-banjir",
+"pal": "bawah",
+"nama": "bawah"
+},
+{
+"no": 18,
+"kamera": null,
+"suasana": "malam-laut",
+"pal": "malam",
+"nama": "kepala"
+},
+{
+"no": 19,
+"kamera": null,
+"suasana": "malam-laut",
+"pal": "malam",
+"nama": "buku"
+},
+{
+"no": 20,
+"kamera": "tegakLurus",
+"suasana": "kantor-lampu",
+"pal": "kantor",
+"nama": "meja"
+},
+{
+"no": 21,
+"kamera": null,
+"suasana": null,
+"pal": "fajar",
+"nama": null
+}
+],
+"050": [
+{
+"no": 1,
+"kamera": "dalamTabung",
+"suasana": "bawah-laut",
+"pal": "dalamair/malam",
+"nama": "hook"
+},
+{
+"no": 2,
+"kamera": null,
+"suasana": "bawah-laut",
+"pal": "dalamair",
+"nama": "anjungan"
+},
+{
+"no": 3,
+"kamera": "tegakLurus",
+"suasana": "malam-laut",
+"pal": "malam",
+"nama": "atas"
+},
+{
+"no": 4,
+"kamera": null,
+"suasana": "malam-laut",
+"pal": "malam",
+"nama": "cina"
+},
+{
+"no": 5,
+"kamera": null,
+"suasana": "malam-laut",
+"pal": "malam",
+"nama": "tang"
+},
+{
+"no": 6,
+"kamera": null,
+"suasana": "malam-laut",
+"pal": "malam/dalamair",
+"nama": "mesin"
+},
+{
+"no": 7,
+"kamera": null,
+"suasana": "malam-laut",
+"pal": "malam",
+"nama": "ekor"
+},
+{
+"no": 8,
+"kamera": null,
+"suasana": "malam-laut",
+"pal": "malam/dalamair",
+"nama": "hitung"
+},
+{
+"no": 9,
+"kamera": null,
+"suasana": "malam-laut",
+"pal": "malam",
+"nama": "kena"
+},
+{
+"no": 10,
+"kamera": null,
+"suasana": "malam-laut",
+"pal": "malam",
+"nama": "air"
+},
+{
+"no": 11,
+"kamera": null,
+"suasana": "bawah-laut",
+"pal": "dalamair",
+"nama": "turun"
+},
+{
+"no": 12,
+"kamera": "potongan",
+"suasana": "bawah-laut",
+"pal": "dalamair",
+"nama": "ruang"
+},
+{
+"no": 13,
+"kamera": null,
+"suasana": "darurat-merah",
+"pal": "darurat",
+"nama": "api"
+},
+{
+"no": 14,
+"kamera": null,
+"suasana": "darurat-merah",
+"pal": "darurat",
+"nama": "alat"
+},
+{
+"no": 15,
+"kamera": null,
+"suasana": "ruang-kapal-selam",
+"pal": "ruang/dalamair",
+"nama": null
+},
+{
+"no": 16,
+"kamera": null,
+"suasana": "bawah-laut",
+"pal": "dalamair",
+"nama": null
+},
+{
+"no": 17,
+"kamera": "lewatCelah",
+"suasana": null,
+"pal": "pagi",
+"nama": null
+},
+{
+"no": 18,
+"kamera": null,
+"suasana": null,
+"pal": "pagi",
+"nama": null
+},
+{
+"no": 19,
+"kamera": null,
+"suasana": null,
+"pal": "sel",
+"nama": null
+},
+{
+"no": 20,
+"kamera": null,
+"suasana": "bawah-laut",
+"pal": "dalamair",
+"nama": null
+}
+],
+"051": [
+{
+"no": 1,
+"kamera": "lewatCelah",
+"suasana": "ruang-batu",
+"pal": "sel51",
+"nama": "jendela"
+},
+{
+"no": 2,
+"kamera": "mataPelaku",
+"suasana": "langit-tinggi",
+"pal": "terbang",
+"nama": "perintah"
+},
+{
+"no": 3,
+"kamera": null,
+"suasana": null,
+"pal": "muka",
+"nama": "tiang"
+},
+{
+"no": 4,
+"kamera": null,
+"suasana": "ruang-batu",
+"pal": "lorong",
+"nama": "jam"
+},
+{
+"no": 5,
+"kamera": null,
+"suasana": "salju-terang",
+"pal": "salju",
+"nama": "peta"
+},
+{
+"no": 6,
+"kamera": null,
+"suasana": "salju-terang",
+"pal": "salju/muka",
+"nama": "halaman"
+},
+{
+"no": 7,
+"kamera": "bawahPerut",
+"suasana": "salju-terang",
+"pal": "salju",
+"nama": "rendah"
+},
+{
+"no": 8,
+"kamera": "bendaKeLensa",
+"suasana": "salju-terang",
+"pal": "salju",
+"nama": "bom"
+},
+{
+"no": 9,
+"kamera": null,
+"suasana": "salju-terang",
+"pal": "salju",
+"nama": "asap"
+},
+{
+"no": 10,
+"kamera": "ikutBelakang",
+"suasana": "salju-terang",
+"pal": "salju",
+"nama": "gedung"
+},
+{
+"no": 11,
+"kamera": "lewatCelah",
+"suasana": "ruang-batu",
+"pal": "lorong2",
+"nama": "pintu"
+},
+{
+"no": 12,
+"kamera": "bawahPerut",
+"suasana": null,
+"pal": "muka",
+"nama": "palka"
+},
+{
+"no": 13,
+"kamera": "mataPilot",
+"suasana": "langit-tinggi",
+"pal": "terbang/tombol",
+"nama": "kokpit"
+},
+{
+"no": 14,
+"kamera": null,
+"suasana": "salju-terang",
+"pal": "salju",
+"nama": "lari"
+},
+{
+"no": 15,
+"kamera": "mataPilot",
+"suasana": null,
+"pal": "tombol",
+"nama": null
+},
+{
+"no": 16,
+"kamera": "lewatCelah",
+"suasana": "salju-terang",
+"pal": "salju",
+"nama": null
+},
+{
+"no": 17,
+"kamera": null,
+"suasana": "ruang-batu",
+"pal": "dinginb",
+"nama": null
+},
+{
+"no": 18,
+"kamera": null,
+"suasana": "ruang-batu",
+"pal": "dinginb",
+"nama": null
+},
+{
+"no": 19,
+"kamera": null,
+"suasana": "ruang-batu",
+"pal": "dinginb",
+"nama": null
+},
+{
+"no": 20,
+"kamera": null,
+"suasana": "ruang-batu",
+"pal": "dinginb",
+"nama": null
+}
+],
+"052": [
+{
+"no": 1,
+"kamera": "mataPilot",
+"suasana": "langit-tinggi",
+"pal": "udara",
+"nama": "hook"
+},
+{
+"no": 2,
+"kamera": "mataPilot",
+"suasana": "kokpit",
+"pal": "kokpit",
+"nama": "jebak"
+},
+{
+"no": 3,
+"kamera": "atasEkor",
+"suasana": "langit-tinggi",
+"pal": "udara",
+"nama": "belakang"
+},
+{
+"no": 4,
+"kamera": "cerminKokpit",
+"suasana": "kokpit",
+"pal": "kokpit",
+"nama": "cermin"
+},
+{
+"no": 5,
+"kamera": "lewatBidikan",
+"suasana": "langit-tinggi",
+"pal": "udara",
+"nama": "tak"
+},
+{
+"no": 6,
+"kamera": "lewatBidikan",
+"suasana": "kokpit",
+"pal": "laga",
+"nama": "harap"
+},
+{
+"no": 7,
+"kamera": null,
+"suasana": "langit-tinggi",
+"pal": "cerah",
+"nama": "kilas"
+},
+{
+"no": 8,
+"kamera": null,
+"suasana": null,
+"pal": "samping",
+"nama": "johnson"
+},
+{
+"no": 9,
+"kamera": null,
+"suasana": "langit-tinggi",
+"pal": "cerah",
+"nama": "kawal"
+},
+{
+"no": 10,
+"kamera": "ikutBelakang",
+"suasana": null,
+"pal": "silau",
+"nama": "enambelas"
+},
+{
+"no": 11,
+"kamera": null,
+"suasana": null,
+"pal": "samping",
+"nama": "macet"
+},
+{
+"no": 12,
+"kamera": null,
+"suasana": "langit-tinggi",
+"pal": "udara",
+"nama": "celah"
+},
+{
+"no": 13,
+"kamera": null,
+"suasana": "kokpit",
+"pal": "laga",
+"nama": "serbu1"
+},
+{
+"no": 14,
+"kamera": null,
+"suasana": "kokpit",
+"pal": "laga",
+"nama": "serbu2"
+},
+{
+"no": 15,
+"kamera": "mataPilot",
+"suasana": "kokpit",
+"pal": "laga",
+"nama": "serbu3"
+},
+{
+"no": 16,
+"kamera": null,
+"suasana": null,
+"pal": "sunyi",
+"nama": "sejajar"
+},
+{
+"no": 17,
+"kamera": null,
+"suasana": null,
+"pal": "sunyi",
+"nama": "lambai"
+},
+{
+"no": 18,
+"kamera": null,
+"suasana": "kokpit",
+"pal": "laga",
+"nama": "mundur"
+},
+{
+"no": 19,
+"kamera": "bendaKeLensa",
+"suasana": null,
+"pal": "sunyi",
+"nama": "habis"
+},
+{
+"no": 20,
+"kamera": "bawahPerut",
+"suasana": null,
+"pal": "sunyi",
+"nama": "kosong"
+},
+{
+"no": 21,
+"kamera": null,
+"suasana": null,
+"pal": "samping2",
+"nama": "salam"
+},
+{
+"no": 22,
+"kamera": null,
+"suasana": null,
+"pal": "surya",
+"nama": "pergi"
+},
+{
+"no": 23,
+"kamera": "mataPilot",
+"suasana": "siang-laut",
+"pal": "laut",
+"nama": "tebing"
+},
+{
+"no": 24,
+"kamera": null,
+"suasana": null,
+"pal": "papan",
+"nama": "empat"
+},
+{
+"no": 25,
+"kamera": null,
+"suasana": null,
+"pal": "sisi",
+"nama": "hitung"
+},
+{
+"no": 26,
+"kamera": "mundurUngkap",
+"suasana": null,
+"pal": "papan",
+"nama": "cahaya"
+},
+{
+"no": 27,
+"kamera": "bawahPerut",
+"suasana": "langit-tinggi",
+"pal": "udara",
+"nama": "lagi"
+}
+],
+"053": [
+{
+"no": 1,
+"kamera": null,
+"suasana": "kabin-pesawat",
+"pal": "kabin",
+"nama": "hook"
+},
+{
+"no": 2,
+"kamera": null,
+"suasana": "kabin-pesawat",
+"pal": "kabin",
+"nama": "jarum"
+},
+{
+"no": 3,
+"kamera": "mundurUngkap",
+"suasana": "kabin-pesawat",
+"pal": "kabin",
+"nama": "laut"
+},
+{
+"no": 4,
+"kamera": "lensaTanah",
+"suasana": "kelabu-laut",
+"pal": "kabut/mendung",
+"nama": "induk"
+},
+{
+"no": 5,
+"kamera": null,
+"suasana": "kelabu-laut",
+"pal": "mendung",
+"nama": "peta"
+},
+{
+"no": 6,
+"kamera": "balikKaca",
+"suasana": null,
+"pal": "radio",
+"nama": "radio"
+},
+{
+"no": 7,
+"kamera": "tegakLurus",
+"suasana": "kelabu-laut",
+"pal": "mendung",
+"nama": "putar"
+},
+{
+"no": 8,
+"kamera": "mataPelaku",
+"suasana": "kabin-pesawat",
+"pal": "kabin",
+"nama": "tulis"
+},
+{
+"no": 9,
+"kamera": "lensaTanah",
+"suasana": "kelabu-laut",
+"pal": "mendung",
+"nama": "lempar"
+},
+{
+"no": 10,
+"kamera": "mataPelaku",
+"suasana": "kelabu-laut",
+"pal": "mendung",
+"nama": "surat"
+},
+{
+"no": 11,
+"kamera": null,
+"suasana": "kelabu-laut",
+"pal": "anjungan",
+"nama": "bayang"
+},
+{
+"no": 12,
+"kamera": null,
+"suasana": "kabin-pesawat",
+"pal": "kabin",
+"nama": "wajah"
+},
+{
+"no": 13,
+"kamera": null,
+"suasana": "kelabu-laut",
+"pal": "mendung",
+"nama": "toa"
+},
+{
+"no": 14,
+"kamera": "bawahPerut",
+"suasana": "kelabu-laut",
+"pal": "mendung",
+"nama": "dorong"
+},
+{
+"no": 15,
+"kamera": null,
+"suasana": "kelabu-laut",
+"pal": "mendung",
+"nama": "jatuh"
+},
+{
+"no": 16,
+"kamera": null,
+"suasana": "kelabu-laut",
+"pal": "mendung",
+"nama": "belok"
+},
+{
+"no": 17,
+"kamera": "lensaTanah",
+"suasana": "kelabu-laut",
+"pal": "mendung",
+"nama": "kawat"
+},
+{
+"no": 18,
+"kamera": "lensaTanah",
+"suasana": "kelabu-laut",
+"pal": "mendung",
+"nama": "datang"
+},
+{
+"no": 19,
+"kamera": null,
+"suasana": null,
+"pal": "cerah0..12",
+"nama": "henti"
+},
+{
+"no": 20,
+"kamera": null,
+"suasana": "sore-emas",
+"pal": "emas",
+"nama": "sorak"
+},
+{
+"no": 21,
+"kamera": "mundurUngkap",
+"suasana": null,
+"pal": "emasdalam",
+"nama": "tujuh"
+},
+{
+"no": 22,
+"kamera": null,
+"suasana": null,
+"pal": "sidang",
+"nama": null
+},
+{
+"no": 23,
+"kamera": null,
+"suasana": "sore-emas",
+"pal": "emas",
+"nama": null
+}
+]
+}

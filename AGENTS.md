@@ -24,6 +24,7 @@ Kedua jalur memakai sumber yang sama:
 
 ## 3. Aset 3D
 
+- **Daftar pusat semua bahan (27 Des 2026): `node katalog/katalog.cjs cari <kata>`.** Isinya benda (`assets/forma`, stok-cerita/alutsista/perang, `motion/pustaka`), tokoh dan barang, gerak, kit, suara, tekstur, serta resep kamera dan suasana, dari semua branch (yang belum di `main` ditandai). Cari di sini dulu sebelum membuat apa pun. `node katalog/katalog.cjs` membuat `katalog/KATALOG.md` + `katalog.json`; `cek` mencari yang tanpa nama, kembar, atau tanpa nilai. Hook awal sesi menjalankan `mulai` (sekitar 3 detik, hanya membaca berkas yang berubah).
 - **Membuat atau merevisi aset: ikuti `tools/forma/PANDUAN-ASET.md` persis.** Berlaku untuk semua episode.
   - Generator: `tools/forma/kit-*.mjs`, satu fungsi per aset.
   - Hasil generator: `assets/forma/src/<kunci>.forma` (jangan diedit langsung).
@@ -111,6 +112,11 @@ Supaya semua sesi Claude memakai skill yang sama:
 | **Kartu skor (wajib, minimal 9, keputusan user 26 Des):** patokan 039 dan 041, dinilai juri tanpa konteks di tiga gerbang: rencana sebelum ada kode, bentuk kasar, versi jadi | `motion/KARTU-SKOR.md`; `motion/tools/lembar-juri.cjs <EP>` (tes bisu), `motion/tools/juri.py`; wujud nilai 9 di `qa/contoh-adegan/patokan-*.jpg` | Ya |
 | **Cek bidikan:** orang dekat, muka, kamera, dan jumlah bidikan dibanding 039/041/042; cara menggambarkan adegan di `motion/PENGGAMBARAN-ADEGAN.md` (wajib dibaca sebelum menulis papan) | `motion/tools/cek-bidikan.cjs <EP>` | Ya |
 | **Pesan pembuka sesi episode (056 ke atas, wajib dibaca utuh):** pengganti sesi pengawas; user cukup menulis "kerjakan 0NN, ikuti motion/PESAN-SESI.md"; pelajaran baru ditambahkan di bagian akhirnya | `motion/PESAN-SESI.md`, diperiksa `motion/tools/cek-resep.py` | Ya |
+| **Katalog pusat (wajib dicari sebelum membuat sudut, suasana, gerak, atau benda):** satu daftar untuk semua bahan dari semua branch, dengan nilai rata-rata per resep (penilaian user lebih berat dari juri) | `node katalog/katalog.cjs cari <kata>` (`--jenis kamera\|suasana\|gerak\|benda\|kit\|suara`), `cek`, `mulai`; dicek `cek-resep.py` untuk 057 ke atas | Ya |
+| **Resep kamera** (27 Des, **belum disetujui user**): 21 sudut khas 039–053 diambil dari kode adegannya, jadi fungsi `RK.<nama>({a, b, benda/jalur, …})`; satu resep paling banyak 3 adegan per episode | `motion/kit/resep-kamera.js` (`node … uji`), contoh kode asli `motion/resep/contoh-kamera.md`, lembar `motion/resep/kamera.jpg` (`motion/resep/pratinjau.sh`), asal per adegan `motion/resep/asal.json` | Ya |
+| **Resep suasana** (27 Des, **belum disetujui user**): 25 nama untuk cahaya, cuaca, warna, kabut, dan bunyi latar dari episode yang disetujui; efek layar tidak disentuh | `motion/kit/resep-suasana.js` (`RS.pasang()`, `RS.dunia()`), bunyi `motion/kit/suasana.py` (`latar(C, nama, …)` + bunyi hasil panen 043–053), lembar `motion/resep/suasana.jpg` | Ya |
+| **Kit hasil panen** (27 Des, disalin, episode asal tidak diubah): air dalam dengan sinar, salju laut, gelembung `motion/kit/bawahlaut.js` (dari 046); tanah bersalju, jejak, salju turun `motion/kit/salju.js` (dari 044) | penanda `/*@KIT bawahlaut*/`, `/*@KIT salju*/`, cara pakai di kepala berkas | Ya |
+| **Cek panen (wajib di akhir episode, ikut `gerbang.sh` sebagai peringatan):** kode di folder episode yang layak disalin ke kit | `motion/tools/cek-panen.py <EP>`; langkahnya di `motion/PESAN-SESI.md` no. 8 | Ya |
 | **Pustaka gerak (wajib dicek sebelum memutar tulang sendiri):** 145 gerak siap pakai untuk tentara stok; 039–053 baru memakai 57 | `motion/PUSTAKA-GERAK.md`, dibuat ulang dengan `motion/tools/pustaka-gerak.py` | Ya |
 | Hitung orang yang kelihatan per adegan (adegan jangan sepi) | `motion/tools/cek-orang.cjs <EP>`; aturan `motion/SERAH-TERIMA.md` §4d no. 15 | Ya |
 | **Cek titik rusak (wajib sebelum pratinjau motion):** penyebab kotak hitam di perangkat penonton yang tidak kelihatan di mesin kita | `motion/tools/cek-titik.cjs <EP>`, harus 0; aturan `motion/SERAH-TERIMA.md` §4d no. 7 | Ya |
@@ -212,6 +218,7 @@ Pelajaran dari perbandingan GPT vs Claude di 026: `motion/PANDUAN-PAPAN-CERITA.m
 | `motion/KARTU-SKOR.md` | standar nilai episode motion: minimal 9, dinilai sebelum dibangun |
 | `motion/SUDUT.md` | sudut kamera khas yang sudah dipakai tiap episode |
 | `motion/PRODUKSI-CEPAT.md` | cara membuat satu episode jalur B di sesi baru |
+| `katalog/KATALOG.md`, `motion/resep/README.md` | daftar pusat bahan; resep kamera dan suasana, asal dan nilainya |
 | `motion/README.md`, `motion/SERAH-TERIMA.md` | alur motion, aturan, pelajaran batch |
 | `docs/NASKAH-PERANG-042-048.md`, `qa/FAKTA-042-048.md` | naskah perang yang belum dibuat dan cek faktanya |
 | `motion/PANDUAN-PAPAN-CERITA.md` | papan cerita, naskah, aset, SFX (untuk semua asisten) |
