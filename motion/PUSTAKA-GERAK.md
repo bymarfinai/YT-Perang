@@ -2,7 +2,7 @@
 
 Dibuat otomatis oleh `motion/tools/pustaka-gerak.py`, jangan diedit tangan. **Pilih gerak dari sini dulu.** Memutar tulang sendiri hanya untuk yang benar-benar tidak ada, dan sebisa mungkin lewat `motion/kit/raih.js`.
 
-Ketemu 27 Des 2026: 039–053 hanya memakai 57 dari 145 gerak yang ada (`tripo:sit` saja 48 kali), lalu tiap episode masih memutar tulang sendiri sekitar 20 kali. Hasilnya gerak kaku dan mirip di semua episode.
+Ketemu 27 Des 2026: 039–053 hanya memakai 57 dari 225 gerak yang ada (`tripo:sit` saja 48 kali), lalu tiap episode masih memutar tulang sendiri sekitar 20 kali. Hasilnya gerak kaku dan mirip di semua episode.
 
 ## Cara memakai
 
@@ -108,6 +108,24 @@ Kaget sambil memegang senapan (`⚔tripo-kaget-*`, disetujui user): `docs/GERAK-
 | `tripo:swagger` | jalan petantang-petenteng |  | 0,5 / 0,4 / 0,5 / 1,8 |
 | `tripo:depressed` | jalan lesu | 10 | 0,9 / 0,5 / 0,5 / 1,8 |
 | `tripo:run_upstairs` | lari naik tangga |  | 0,4 / 0,2 / 0,3 / 1,8 |
+| `tripo:naik_tangga` | naik tangga (jalan) |  | 2,0 / 0,2 / 0,4 / 2,8 · berpindah 1,8 |
+| `tripo:turun_tangga` | turun tangga (jalan) |  | 2,0 / 0,2 / 0,4 / 2,8 · berpindah 1,8 |
+| `tripo:jalan_mundur` | jalan mundur |  | 0,5 / 0,2 / 0,4 / 1,7 |
+| `tripo:geser_kiri` | melangkah ke samping kiri |  | 0,2 / 0,2 / 0,4 / 1,7 |
+| `tripo:geser_kanan` | melangkah ke samping kanan |  | 0,2 / 0,2 / 0,4 / 1,7 |
+| `tripo:belok_kiri` | belok kiri 90° |  | 0,4 / 0,4 / 0,4 / 1,7 |
+| `tripo:belok_kanan` | belok kanan 90° |  | 0,4 / 0,3 / 0,4 / 1,7 |
+| `tripo:balik_badan` | balik badan 180° |  | 0,4 / 0,4 / 0,4 / 1,7 |
+| `tripo:mulai_jalan` | mulai jalan |  | 2,9 / 0,2 / 0,4 / 1,8 · berpindah 2,5 |
+| `tripo:berhenti_jalan` | berhenti jalan |  | 2,4 / 0,2 / 0,4 / 1,8 · berpindah 2,2 |
+| `tripo:jalan_terseok` | jalan terseok (kaki kanan sakit) |  | 0,4 / 0,3 / 0,4 / 1,7 |
+| `tripo:naik_lereng` | mendaki lereng |  | 3,0 / 0,2 / 0,4 / 2,2 · berpindah 2,8 |
+| `tripo:turun_lereng` | menuruni lereng |  | 3,1 / 0,2 / 0,4 / 2,7 · berpindah 2,9 |
+| `tripo:naik_tangga_tegak` | naik tangga tegak |  | 0,5 / 0,2 / 0,3 / 2,6 |
+| `tripo:turun_tangga_tegak` | turun tangga tegak |  | 0,5 / 0,2 / 0,3 / 2,6 |
+| `tripo:lompat_parit` | lompat parit |  | 3,9 / 0,2 / 0,5 / 1,8 · berpindah 3,5 |
+| `tripo:merangkak` | merangkak (tangan dan lutut) |  | 0,9 / 0,8 / 0,2 / 0,9 |
+| `tripo:merayap` | merayap tiarap (tanpa senjata) |  | 0,9 / 0,7 / 0,2 / 0,9 |
 | `tripo:turn` | berbalik |  | 0,6 / 0,9 / 0,7 / 1,7 · berpindah 0,5 |
 | `tripo:jump` | lompat | 1 | 0,4 / 0,3 / 0,4 / 2,1 |
 | `tripo:flip` | salto |  | 2,8 / 0,2 / 0,7 / 1,8 · berpindah 2,5 |
@@ -117,6 +135,13 @@ Kaget sambil memegang senapan (`⚔tripo-kaget-*`, disetujui user): `docs/GERAK-
 
 | Klip | Gerak | Dipakai | Ruang |
 |---|---|---|---|
+| `tripo:duduk_kursi` | duduk di kursi lalu berdiri |  | 0,4 / 0,3 / 0,4 / 1,8 · berpindah 0,3 |
+| `tripo:bersila` | duduk bersila lalu berdiri |  | 0,6 / 0,2 / 0,6 / 1,8 |
+| `tripo:berlutut` | berlutut satu kaki lalu berdiri |  | 0,3 / 0,5 / 0,5 / 1,8 |
+| `tripo:bangun_berbaring` | bangun dari berbaring |  | 0,9 / 1,0 / 0,5 / 1,8 · berpindah 0,4 |
+| `tripo:berbaring` | berbaring dari berdiri |  | 0,5 / 1,4 / 0,4 / 1,8 · berpindah 0,4 |
+| `tripo:tidur` | tidur miring |  | 0,5 / 0,2 / 1,0 / 0,5 |
+| `tripo:terbaring_luka` | terbaring luka |  | 0,8 / 1,0 / 0,4 / 0,7 |
 | `tripo:idle` | berdiri diam | 30 | 0,2 / 0,2 / 0,5 / 1,8 |
 | `tripo:wait` | menunggu | 2 | 0,3 / 0,2 / 0,4 / 1,8 |
 | `tripo:standing_relax` | berdiri santai | 4 | 0,2 / 0,2 / 0,5 / 1,8 |
@@ -153,6 +178,16 @@ Kaget sambil memegang senapan (`⚔tripo-kaget-*`, disetujui user): `docs/GERAK-
 
 | Klip | Gerak | Dipakai | Ruang |
 |---|---|---|---|
+| `tripo:salaman_a` | bersalaman (tokoh utama) |  | 0,5 / 0,2 / 0,4 / 1,8 |
+| `tripo:salaman_b` | bersalaman (pasangan) |  | 0,2 / 0,5 / 0,4 / 1,8 |
+| `tripo:serah_terima_a` | serah-terima (tokoh utama) |  | 0,5 / 0,2 / 0,4 / 1,8 |
+| `tripo:serah_terima_b` | serah-terima (pasangan) |  | 0,2 / 0,5 / 0,4 / 1,8 |
+| `tripo:menuntun_a` | menuntun (tokoh utama) |  | 0,4 / 0,4 / 0,4 / 1,7 |
+| `tripo:menuntun_b` | menuntun (pasangan) |  | 0,4 / 0,3 / 0,4 / 1,7 |
+| `tripo:memapah_a` | memapah (tokoh utama) |  | 0,4 / 0,3 / 0,6 / 1,7 |
+| `tripo:memapah_b` | memapah (yang dipapah) |  | 0,4 / 0,3 / 0,7 / 1,7 |
+| `tripo:bopong_a` | membopong teman luka (tokoh utama) |  | 0,5 / 0,2 / 0,4 / 1,7 |
+| `tripo:bopong_b` | dibopong (pasangan) |  | 0,2 / 0,7 / 0,9 / 1,4 |
 | `tripo:agree` | mengangguk setuju |  | 0,5 / 0,2 / 0,4 / 1,8 |
 | `tripo:bow` | membungkuk hormat |  | 0,9 / 0,2 / 0,4 / 1,8 |
 | `tripo:greet_01` | menyapa 1 (sambil jalan) | 11 | 0,6 / 0,3 / 0,4 / 1,8 |
@@ -169,14 +204,79 @@ Kaget sambil memegang senapan (`⚔tripo-kaget-*`, disetujui user): `docs/GERAK-
 | `tripo:play_video_game` | main gim (duduk) |  | 0,7 / 0,2 / 0,5 / 1,5 |
 | `tripo:cast_a_spell` | merapal mantra |  | 0,9 / 0,6 / 0,5 / 1,8 |
 
+### Pintu & benda
+
+| Klip | Gerak | Dipakai | Ruang |
+|---|---|---|---|
+| `tripo:ketuk_pintu` | mengetuk pintu |  | 0,4 / 0,2 / 0,4 / 1,8 |
+| `tripo:dorong_pintu` | mendorong pintu |  | 0,6 / 0,2 / 0,4 / 1,8 |
+| `tripo:tarik_pintu` | menarik pintu |  | 0,6 / 0,7 / 0,6 / 1,8 · berpindah 0,5 |
+| `tripo:ambil_lantai` | mengambil benda dari lantai |  | 0,7 / 0,2 / 0,4 / 1,8 |
+| `tripo:taruh_meja` | menaruh benda di meja |  | 0,6 / 0,2 / 0,4 / 1,8 |
+| `tripo:minum` | minum dari botol |  | 0,5 / 0,2 / 0,4 / 1,8 |
+| `tripo:makan` | makan dari mangkuk |  | 0,4 / 0,2 / 0,3 / 1,8 |
+| `tripo:baca_surat` | membaca surat |  | 0,4 / 0,2 / 0,3 / 1,8 |
+| `tripo:tunjuk_peta` | menunjuk peta di meja |  | 0,7 / 0,2 / 0,4 / 1,8 |
+| `tripo:dorong_gerobak` | mendorong gerobak |  | 0,6 / 0,3 / 0,3 / 1,6 |
+| `tripo:tarik_gerobak` | menarik gerobak |  | 0,4 / 0,3 / 0,5 / 1,7 |
+| `tripo:angkat_peti_a` | mengangkat peti berdua (tokoh utama) |  | 0,6 / 0,2 / 0,4 / 1,8 |
+| `tripo:angkat_peti_b` | mengangkat peti berdua (pasangan) |  | 0,2 / 0,6 / 0,4 / 1,8 |
+
+### Kendaraan & hewan
+
+| Klip | Gerak | Dipakai | Ruang |
+|---|---|---|---|
+| `tripo:naik_jip` | naik jip (sisi sopir) |  | 0,7 / 0,2 / 1,2 / 2,1 · berpindah 0,8 |
+| `tripo:turun_jip` | turun dari jip (sisi sopir) |  | 0,7 / 0,2 / 1,4 / 2,1 · berpindah 0,8 |
+| `tripo:menyetir` | menyetir jip |  | 0,7 / 0,2 / 0,4 / 1,8 |
+| `tripo:berkuda` | berkuda (jalan) |  | 0,4 / 0,2 / 0,4 / 2,9 |
+| `tripo:berunta` | naik unta (jalan) |  | 0,4 / 0,2 / 0,5 / 3,4 |
+| `tripo:mendayung` | mendayung sampan |  | 0,8 / 0,2 / 0,3 / 1,6 |
+
+### Ngobrol
+
+| Klip | Gerak | Dipakai | Ruang |
+|---|---|---|---|
+| `tripo:mengangguk` | mengangguk |  | 0,2 / 0,2 / 0,4 / 1,8 |
+| `tripo:menggeleng` | menggeleng |  | 0,2 / 0,2 / 0,4 / 1,8 |
+| `tripo:berpikir` | berpikir |  | 0,4 / 0,2 / 0,3 / 1,8 |
+| `tripo:berbisik` | berbisik |  | 0,6 / 0,2 / 0,4 / 1,8 |
+| `tripo:berdebat` | berdebat |  | 0,6 / 0,2 / 0,3 / 1,7 |
+| `tripo:menunjuk_arah` | menunjuk arah |  | 0,4 / 0,2 / 0,7 / 1,8 |
+| `tripo:bicara_tangan` | bicara sambil berisyarat |  | 0,6 / 0,2 / 0,3 / 1,8 |
+
 ### Kerja
 
 | Klip | Gerak | Dipakai | Ruang |
 |---|---|---|---|
+| `tripo:memalu` | memalu paku |  | 0,6 / 0,2 / 0,3 / 1,7 |
+| `tripo:menggergaji` | menggergaji |  | 0,6 / 0,2 / 0,4 / 1,7 |
+| `tripo:menimba` | menimba air |  | 0,6 / 0,2 / 0,2 / 1,7 |
+| `tripo:memancing` | memancing |  | 0,6 / 0,2 / 0,3 / 1,8 |
 | `tripo:shovel` | menyekop |  | 1,2 / 0,3 / 0,7 / 1,7 · berpindah 0,6 |
 | `tripo:dig` | menggali |  | 0,9 / 0,3 / 0,4 / 0,9 |
 | `tripo:chop` | membacok / menebang | 2 | 0,9 / 0,2 / 0,6 / 1,7 |
 | `tripo:lift_heavy` | angkat beban berat | 11 | 3,5 / 0,4 / 0,9 / 1,8 · berpindah 3,2 |
+
+### Gerak naskah 055–059
+
+| Klip | Gerak | Dipakai | Ruang |
+|---|---|---|---|
+| `tripo:gendong_a` | menggendong di punggung (tokoh utama) |  | 0,6 / 0,3 / 0,3 / 1,6 |
+| `tripo:gendong_b` | digendong (pasangan) |  | 0,7 / 0,2 / 0,4 / 2,0 |
+| `tripo:angkat_tangan` | berdiri mengangkat tangan |  | 0,4 / 0,2 / 0,4 / 1,8 |
+| `tripo:mengecat` | mengecat |  | 0,6 / 0,2 / 0,3 / 1,7 |
+| `tripo:menahan_dahan` | menahan dahan |  | 0,4 / 0,2 / 0,3 / 1,7 |
+| `tripo:bercukur` | bercukur |  | 0,4 / 0,2 / 0,4 / 1,8 |
+| `tripo:balut_a` | membalut luka (tokoh utama) |  | 0,7 / 0,2 / 0,3 / 1,4 |
+| `tripo:balut_b` | dibalut (pasangan) |  | 0,2 / 0,6 / 0,3 / 1,5 |
+| `tripo:ambang_a` | melangkahi ambang pintu lalu ditarik balik (tokoh utama) |  | 1,0 / 0,2 / 0,5 / 1,8 · berpindah 0,4 |
+| `tripo:ambang_b` | menarik balik (pasangan) |  | 0,7 / 0,3 / 0,4 / 1,8 |
+| `tripo:tarik_air_a` | menarik orang dari air (tokoh utama) |  | 0,8 / 0,2 / 0,4 / 2,5 |
+| `tripo:tarik_air_b` | ditarik dari air (pasangan) |  | 0,3 / 0,5 / 0,4 / 1,9 |
+| `tripo:kemudi_a` | menarik kemudi bersama (pilot) |  | 0,6 / 0,2 / 0,2 / 1,7 |
+| `tripo:kemudi_b` | ikut menarik kemudi (penolong kanan) |  | 0,5 / 0,2 / 0,4 / 1,7 |
+| `tripo:kemudi_c` | ikut menarik kemudi (penolong kiri) |  | 0,5 / 0,2 / 0,4 / 1,7 |
 
 ### Olahraga
 

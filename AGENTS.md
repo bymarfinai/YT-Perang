@@ -68,7 +68,7 @@ Kedua jalur memakai sumber yang sama:
   - `assets/alam/`: tanah, serasah, kerikil, kulit kayu, dan daun hasil hitungan sendiri (`motion/tools/panggang-alam.py`), dipakai `motion/kit/alam.js`.
   - `assets/gerak/`: data gerak, yaitu:
     - `*.json`: hasil panggang CozyClay, dipakai kedua jalur.
-    - `tripo/`: 101 gerak Tripo, dasar gerak untuk karakter ber-rig.
+    - `tripo/`: 101 gerak Tripo, dasar gerak untuk karakter ber-rig, plus 80 klip racikan kita (§5).
     - `v3/`: 17 klip dasar gerak bersenjata.
     - `arsip/mocap/`: 95 klip mocap CMU, diarsipkan atas permintaan user; tidak dibaca build.
   - `assets/kaki/`, `assets/tokoh/`: badan Blender untuk TOKOH_V3 (eksperimen), serta infantri dan senapan Tripo.
@@ -113,7 +113,7 @@ Aturan memakainya ada di `motion/PANDUAN.md`; di sini hanya alat dan letaknya. A
 | Syarat sesi (skill, panduan, pola, katalog sudah dibaca) | `cek-resep.py`, dipanggil otomatis |
 | Panen di akhir episode | `cek-panen.py` |
 | **Resep kamera** (21) dan **resep suasana** (25), disetujui user 27 Des | `resep-kamera.js` (`RK.…`), `resep-suasana.js` (`RS.…`), `suasana.py`; lembar dan asalnya di `motion/resep/` |
-| **Pustaka gerak** tentara stok (145) | `motion/PUSTAKA-GERAK.md`, dibuat ulang `pustaka-gerak.py` |
+| **Pustaka gerak** tentara stok (225) | `motion/PUSTAKA-GERAK.md`, dibuat ulang `ukur-gerak.cjs` lalu `pustaka-gerak.py` |
 | **Pustaka bunyi** (158, disetujui user 27 Des, jangan diubah tanpa izin) | `suara.py`, `suasana.py`, `racikan.py`, `bahan.py` + `assets/bunyi/orang.npz`; nilai `motion/resep/nilai-suara.json`; halaman dengar `motion/resep/pratinjau-suara.py` |
 | Kit dunia: `laut`, `langit`, `alam`, `efek`, `medan`, `vegetasi`, `lingkungan`, `genang`, `bawahlaut`, `salju` (`alam` dan `efek` disetujui user 26 Des: wajib untuk luar ruang dan ledakan) | `motion/kit/*.js`; contoh `motion/episodes/uji-alam` |
 | Kit lain: `drama` (gerak lambat, rel kamera, peluru), `raih` (tangan), `tentara`, `seri`, `forma`, `meja`, `tokoh` | `motion/kit/*.js`, cara pakai di kepala berkas |
@@ -157,6 +157,10 @@ Asisten di luar Claude Code (mis. ChatGPT) **tidak** memakai skill motion-format
   - Opa Jenderal versi ini juga dari cetakan yang sama: `engine/opa-tripo.js` (mantel dan syal ikut gerak). Masih pratinjau, belum disetujui untuk episode.
   - Jangan dipasang ke episode (termasuk tokoh stok) sebelum user menyetujui pratinjau adegannya. Aturan TOKOH_V2 di atas tetap berlaku.
   - Gerak kaget sambil pegang senapan (3 klip, 26 Des 2026) sudah jadi: `docs/GERAK-3D.md` bagian "Kaget sambil pegang senapan". **Disetujui user sebagai stok (26 Des 2026)**: pakai ini untuk tentara bersenjata yang kaget, jangan ubah geraknya tanpa izin user. Pratinjau adegannya tetap harus disetujui dulu.
+  - **Gerak racikan tanpa kredit** (27 Des 2026, di `main`): 80 klip baru `tripo:<nama>` diracik dari klip Tripo yang ada lewat `tools/tripo/racik-gerak.cjs` (resep `tools/tripo/racik/`). **Kelompok 1–8 disetujui user sebagai stok (27 Des 2026)**: pakai dulu sebelum membuat gerak baru, jangan ubah tanpa izin user; pratinjau adegannya tetap harus disetujui sebelum dipasang ke episode.
+    - Isinya: pindah tempat 18 (tangga, tangga tegak, mundur, geser, belok, lereng, lompat parit, merangkak), duduk dan bangun 7, dua orang 5 pasang `_a`/`_b`, pintu dan benda 12, kendaraan dan hewan 6, ngobrol 7, kerja 4, naskah 055–059 (membalut, menggendong, menarik dari air, kemudi bertiga, dll.). Daftar dengan ruangnya: `motion/PUSTAKA-GERAK.md`; cara pakai dan batasan: `docs/GERAK-3D.md` bagian "Gerak racikan".
+    - Sebelum memakai, baca bagian "Yang perlu dihindari kamera": `tunjuk_peta` dan `kemudi_b`/`_c` punya lengan yang masuk ke badan.
+    - Titik pegangan (`meta.tangan`, `YTGerakLapis.tanganKe`) belum dipanggil pemutar tentara jalur B. Kuda, unta, dan sampan masih bentuk sederhana.
   - Standar dan cara pakai: `docs/GERAK-3D.md`.
 - **TOKOH_V3** (Opa berbadan Blender ber-rig, `window.TOKOH_V3=1`) masih **eksperimen**, bawaan mati. Sedang diuji di `episodes/001`. Jangan dipakai di episode lain sebelum disetujui user.
 - Jalur A: tokoh sejarah bernama tampil sebagai pion di meja peta Opa. Orang biasa boleh tampil sebagai tokoh kartun yang melakukan kata kerja di naskah. Di jalur B muka tokoh bernama boleh tampil, seperti Audie Murphy di 044 (disetujui user).

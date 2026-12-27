@@ -39,6 +39,7 @@ if (process.argv[1] && import.meta.url === new URL('file://' + path.resolve(proc
   if (!dir) { console.error('pakai: node tools/tripo/padat.mjs <folder klip .glb>'); process.exit(1); }
   fs.mkdirSync(OUT, { recursive: true }); let n = 0;
   for (const [nama, p] of Object.entries(JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/tripo/preset.json'), 'utf8')).preset)) {
+    if (p.racik) continue;   // racikan: tools/tripo/racik-gerak.cjs
     const f = path.join(dir, nama + '.glb'); if (!fs.existsSync(f)) { console.warn('klip tidak ada:', nama); continue; }
     fs.writeFileSync(path.join(OUT, nama + '.json'), JSON.stringify(padatkan(f, p)) + '\n'); n++; }
   console.log(n + ' klip → assets/gerak/tripo');
