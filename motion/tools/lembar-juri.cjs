@@ -1,4 +1,4 @@
-/* Lembar untuk JURI (tes bisu, motion/KARTU-SKOR.md): tiap adegan 3 gambar (awal, tengah, akhir) TANPA subtitle, diberi nomor saja.
+/* Lembar untuk JURI (tes bisu, motion/PANDUAN.md §12): tiap adegan 3 gambar (awal, tengah, akhir) TANPA subtitle, diberi nomor saja.
      node motion/tools/lembar-juri.cjs <EP> [--par 2] [--adegan 3,7]
    Hasil di output/mf/<EP>/juri/: bisu-1.jpg, bisu-2.jpg … (12 adegan per lembar) resep.json (resep kamera yang dipanggil kode tiap adegan, untuk cek-alur.py), dan kalimat.md (kalimat narator per adegan; juri membukanya SESUDAH menebak). */
 const { chromium } = require('playwright'), path = require('path'), fs = require('fs'), { execFileSync } = require('child_process');

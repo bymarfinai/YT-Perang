@@ -3,7 +3,7 @@
    Tiap orang disembunyikan bergantian, lalu dihitung berapa titik gambar yang berubah. Tokoh = benda ber-rig (tentara() dan TOKOH_V2).
    Pakai (dari root repo, sesudah ep-rakit):  NODE_PATH=$(npm root -g) node motion/tools/cek-orang.cjs <EP> [--kerja 4]
    "dekat" = tinggi >= 20% layar, "sedang" 7-20%, "jauh" < 7%. Orang yang nyaris tidak kelihatan tidak dihitung.
-   SENDIRI / KOSONG bukan galat: cocokkan dengan kolom "siapa sedang apa" di papan cerita (SERAH-TERIMA §4d no. 15). */
+   SENDIRI / KOSONG bukan galat: cocokkan dengan kolom "siapa sedang apa" di papan cerita (motion/PANDUAN.md §7). */
 const {chromium} = require('playwright'), path = require('path');
 const A = process.argv.slice(2), EP = A[0], i = A.indexOf('--kerja'), KERJA = i < 0 ? 4 : +A[i + 1];
 (async () => {

@@ -1,3 +1,5 @@
+> **ARSIP (27 Des 2026), aturannya tidak berlaku lagi.** Yang berlaku: `motion/PANDUAN.md`. Disimpan sebagai jejak dan rujukan catatan episode lama.
+
 # Serah-terima: Opa Jenderal versi "Sejarah 3D Sinematik" (motion-format)
 
 **Mau membuat episode baru? Baca §4b (pelajaran 039) dan §4d (pelajaran 041 + daftar cek) lebih dulu.** Contoh yang disetujui user: 039, 041, dan 042.

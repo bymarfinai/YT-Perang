@@ -1,3 +1,5 @@
+> **ARSIP (27 Des 2026), aturannya tidak berlaku lagi.** Yang berlaku: `motion/PANDUAN.md`. Disimpan sebagai jejak dan rujukan catatan episode lama.
+
 # Cara menggambarkan adegan, supaya setara 039/041/042
 
 > **Penilaiannya sekarang di `motion/KARTU-SKOR.md` (minimal 9).** Kalau dokumen ini berbeda dengan kartu, kartunya yang benar. Angka `cek-bidikan.cjs` di bawah hanya petunjuk mencari masalah: mengejarnya membuat 043–052 dipotong tiap 2 detik dan cara berceritanya menjauh dari 039/041.

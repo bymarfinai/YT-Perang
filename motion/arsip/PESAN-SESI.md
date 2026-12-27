@@ -1,3 +1,5 @@
+> **ARSIP (27 Des 2026), aturannya tidak berlaku lagi.** Yang berlaku: `motion/PANDUAN.md`. Disimpan sebagai jejak dan rujukan catatan episode lama.
+
 # Pesan pembuka sesi episode motion (055 ke atas)
 
 Sesi yang membuat satu episode motion membaca berkas ini **utuh** sebelum mulai. Ini pesan yang dulu ditulis sesi induk untuk 054, ditambah koreksi user, supaya sesi baru tidak perlu sesi pengawas.

@@ -2,7 +2,7 @@
 # Gerbang sebelum pratinjau motion ditunjukkan ke user: titik rusak (kotak hitam), gerak, jumlah orang, dan halaman pratinjau.
 # Pakai (dari root repo, sesudah ep-rakit dan bangun-pub):  motion/tools/gerbang.sh <EP> <folder pub>
 # Gerbang AKHIR cukup teks (keputusan user 27 Des: tiap adegan sudah dicek dan dicentang waktu jadi, jadi gambarnya tidak dibuka ulang).
-# Gambar dilihat PER ADEGAN saat adegan itu jadi atau diubah: motion/PRODUKSI-CEPAT.md §3, aturan pengecekan no. 4.
+# Gambar dilihat PER ADEGAN saat adegan itu jadi atau diubah: motion/PANDUAN.md §13.
 set -uo pipefail
 EP="$1"; PUB="${2:-}"; export NODE_PATH="${NODE_PATH:-$(npm root -g)}"; cd "$(dirname "$0")/../.."; G=0
 echo "== 0. narator, subtitle, dan gambar mulai bersamaan"; python3 motion/tools/cek-vo.py "$EP" || G=1

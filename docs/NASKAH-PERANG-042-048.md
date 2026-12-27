@@ -4,7 +4,7 @@
 
 Gaya PULSE, sudut pandang "you", dibuka di tengah kejadian. Detik = perkiraan (2,73 kata/dtk, tanpa jeda). Produksi di jalur B (motion), **satu per satu dan hanya kalau user meminta**; contoh mutu: 039 dan 041. 040 (Hürtgen) **tidak diproduksi**, keputusan user.
 
-**Berlaku untuk semua:** ledakan berlapis dan yang terbesar di jeda kalimat; prajurit memakai tentara stok; tokoh bernama tidak direka mukanya (dari belakang atau siluet); luka tidak diperlihatkan; tanpa bendera dan lambang. Aturan di `motion/SERAH-TERIMA.md` §4d: ending no. 14, adegan jangan sepi no. 15, jam yang habis dan slow motion no. 19. "Siapa sedang apa" dan titik slow motion ada di bagian akhir. Cek fakta dan ukuran benda: `qa/FAKTA-042-048.md`.
+**Berlaku untuk semua:** ledakan berlapis dan yang terbesar di jeda kalimat; prajurit memakai tentara stok; tokoh bernama tidak direka mukanya (dari belakang atau siluet); luka tidak diperlihatkan; tanpa bendera dan lambang. Aturan di `motion/PANDUAN.md` (nomor lama): ending no. 14, adegan jangan sepi no. 15, jam yang habis dan slow motion no. 19. "Siapa sedang apa" dan titik slow motion ada di bagian akhir. Cek fakta dan ukuran benda: `qa/FAKTA-042-048.md`.
 
 | No | Judul | Kata | Detik | Yang habis |
 |---|---|---|---|---|
@@ -33,7 +33,7 @@ Gaya PULSE, sudut pandang "you", dibuka di tengah kejadian. Detik = perkiraan (2
 | 8 | S · 56–66 | Then they run low on fuel and go home. The bomber lands with no brakes and a hundred and eighty seven bullet holes. Zeamer makes it. Sarnoski doesn't. | 187 | Lawan berbelok pergi sampai keluar layar; pesawat berputar di ujung landasan, debu; lubang tembakan masih ada | decit, mesin mati satu-satu, hening |
 | 9 | E · 66–73 | But they got the pictures, and that November, the Marines landed on that coast. Would you have kept flying straight? | — | Pita foto di meja berubah jadi pantai aslinya, kapal pendarat merapat; kamera melambat dan berhenti di kursi penembak yang kosong | satu jepretan, ombak, memudar |
 
-**Ending** (`motion/SERAH-TERIMA.md` §4d no. 14):
+**Ending** (`motion/PANDUAN.md` §11):
 
 - Pertanyaan pembuka: fotonya selesai tidak sebelum mereka sampai, dan awaknya selamat tidak?
 - Jawabannya: "Not until the last picture", "Zeamer makes it. Sarnoski doesn't.", "But they got the pictures."
@@ -216,7 +216,7 @@ Sumber: https://en.wikipedia.org/wiki/Battle_of_Wake_Island · https://www.nps.g
 
 ## Slow motion (usulan, menunggu user melihat contohnya)
 
-Satu kali per episode, tepat waktu angkanya habis. Aturan teknisnya: `motion/SERAH-TERIMA.md` §4d no. 19. Gambarnya usulan arah, bukan fakta baru.
+Satu kali per episode, tepat waktu angkanya habis. Aturan teknisnya: `motion/PANDUAN.md` §9. Gambarnya usulan arah, bukan fakta baru.
 
 | Ep | Adegan | Yang terlihat |
 |---|---|---|
@@ -230,7 +230,7 @@ Satu kali per episode, tepat waktu angkanya habis. Aturan teknisnya: `motion/SER
 
 ## Siapa sedang apa (usulan untuk papan cerita)
 
-Permintaan user (26 Des): tokoh kita banyak, jadi adegan jangan sepi, dan tiap orang menggambarkan situasinya. Aturan dan patokan jumlah: `motion/SERAH-TERIMA.md` §4d no. 15. Ini usulan arah, bukan fakta baru: jumlah awak dan pos kerja yang jadi sorotan dicek ke sumber waktu papan dibuat.
+Permintaan user (26 Des): tokoh kita banyak, jadi adegan jangan sepi, dan tiap orang menggambarkan situasinya. Aturan dan patokan jumlah: `motion/PANDUAN.md` §7. Ini usulan arah, bukan fakta baru: jumlah awak dan pos kerja yang jadi sorotan dicek ke sumber waktu papan dibuat.
 
 | Ep | Yang mengisi adegan | Sengaja sepi |
 |---|---|---|

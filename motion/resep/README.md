@@ -14,7 +14,7 @@
 
 ## Aturan pakai
 - Cari dulu: `node katalog/katalog.cjs cari --jenis kamera <kata>` / `--jenis suasana <kata>`. Hasilnya menunjukkan dipakai di adegan mana, nilai juri S dan E, nilai user, dan nilai gabungan.
-- Satu resep kamera paling banyak **3 adegan per episode**; setengah adegan tetap harus S = 2 (`motion/KARTU-SKOR.md`). Resep memberi letak kamera; yang mengagetkan tetap benda ceritanya.
+- Satu resep kamera paling banyak **3 adegan per episode**; setengah adegan tetap harus S = 2 (`motion/PANDUAN.md §6`). Resep memberi letak kamera; yang mengagetkan tetap benda ceritanya.
 - Efek layar (bloom, grain, vignette, tilt-shift) tidak diatur resep dan tidak boleh diubah tanpa izin user.
 - Tulis nama resep di kolom "Resep kamera" dan "Resep suasana" `rencana.md` (`-` kalau buatan sendiri).
 - Sudut atau suasana baru yang bagus di episode baru: tambahkan sebagai resep, catat di `asal.json`, jalankan `node katalog/katalog.cjs`.

@@ -1,3 +1,5 @@
+> **ARSIP (27 Des 2026), aturannya tidak berlaku lagi.** Yang berlaku: `motion/PANDUAN.md`. Disimpan sebagai jejak dan rujukan catatan episode lama.
+
 # Kartu skor episode: minimal 9, dinilai sejak LEMBAR KASAR
 
 User, 26 Des 2026: *"gua mau semua 1:1 sprti 039 dan 041 skor 9"*, *"mestinya lu punya skor card dong supaya jadi standard"*, *"single shot sekali jadi langsung udh 9"*.

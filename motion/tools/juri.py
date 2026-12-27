@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Juri banding (motion/KARTU-SKOR.md): episode baru dinilai BERSAMA patokan 039 dan 041, tanpa juri tahu yang mana.
+"""Juri banding (motion/PANDUAN.md): episode baru dinilai BERSAMA patokan 039 dan 041, tanpa juri tahu yang mana.
 Alur sejak 27 Des 2026 (keputusan user): juri rencana tulisan DIHAPUS; lembar kasar paling banyak 2 putaran; juri penuh 1 kali + 1 revisi.
   juri.py siap <EP> --kasar     lembar kasar (semua adegan ada, belum ada gerak halus, efek, suara); juri diberi tahu itu, plus gambar kecil resep kamera
   juri.py siap <EP>             video jadi (juri penuh)
@@ -40,7 +40,7 @@ M = f'{tempfile.gettempdir()}/juri-' + hashlib.sha1((EP + JM).encode()).hexdiges
 BENTUK_USUL = '''"usul": {"16:C": {"jadi": 2, "ubah": "api mengecil sampai padam dalam satu bidikan"}, "J": {"jadi": 1, "ubah": "...", "adegan": [16, 17]}}'''
 TULIS_USUL = 'satu usul: "ubah" = perbaikan konkret, yaitu apa yang harus TERLIHAT di layar (bukan "perjelas" atau "lebih dramatis"), dan "jadi" = nilai yang jujur menurutmu tercapai kalau hanya itu yang dikerjakan (0, 1, atau 2; boleh sama dengan sekarang kalau tidak akan naik). Ragu = angka yang lebih rendah. Untuk F sampai J tulis juga "adegan": nomor adegan yang harus diubah'
 def baris(p): return [[x.strip() for x in l.strip().strip('|').split('|')] for l in open(p) if re.match(r'^\| *\d+ *\|', l)]
-def kartu(): return re.search(r'<!-- KARTU -->(.*?)<!-- /KARTU -->', open(f'{R}/motion/KARTU-SKOR.md').read(), re.S)[1].strip() + '\n'
+def kartu(): return re.search(r'<!-- KARTU -->(.*?)<!-- /KARTU -->', open(f'{R}/motion/PANDUAN.md').read(), re.S)[1].strip() + '\n'
 def kolom(p, nama):  # isi kolom bernama di tabel rencana.md, per nomor adegan
     if not os.path.exists(p): return {}
     L = [l for l in open(p) if l.startswith('|')]; hd = next(([x.strip().lower() for x in l.strip().strip('|').split('|')] for l in L if not re.match(r'^\| *\d', l) and nama in l.lower()), None)

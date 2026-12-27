@@ -26,7 +26,7 @@ Nilai resep: dari `motion/resep/asal.json` (adegan 039–053 yang memakai resep 
 | [Kit dunia dan efek (motion/kit)](#kit-dunia-dan-efek-motion-kit) | 66 | 7 |
 | [Efek suara (suara.py)](#efek-suara-suara-py) | 170 | 0 |
 | [Tekstur hasil hitungan sendiri](#tekstur-hasil-hitungan-sendiri) | 8 | 0 |
-| [Alat](#alat) | 77 | 3 |
+| [Alat](#alat) | 79 | 1 |
 
 ## Baru di cabang, belum di main
 
@@ -34,8 +34,6 @@ Sudah dibuat sesi lain tapi belum digabung. Pakai dari cabangnya (`git show orig
 
 | Jenis | Nama | Kunci | Letak | Cabang |
 |---|---|---|---|---|
-| alat | Titik mjs | `motion/tools/titik.mjs` | `motion/tools/titik.mjs` | claude/pustaka-bersama |
-| alat | Ukur gerak cjs | `motion/tools/ukur-gerak.cjs` | `motion/tools/ukur-gerak.cjs` | claude/pustaka-bersama |
 | alat | Bangkai pesawat untuk 041: aset stok dipotong jadi beberapa keping, tiap keping… | `tools/forma/bangkai-pesawat.py` | `tools/forma/bangkai-pesawat.py` | claude/perang-041-048 |
 | gerak | Berdiri memegang gagang setinggi pinggang | `055:pegang` | `motion/episodes/055-snuffy-smith/tentara.json` | claude/eps-055-alur-baru |
 | gerak | Berdiri memegang roda kemudi kapal | `054:kemudi` | `motion/episodes/054-lightoller-dunkirk/tentara.json` | claude/eps-054-lightoller-dunkirk |
@@ -932,151 +930,151 @@ Benda 3D yang hanya ada di cabang: 40 (claude/perang-041-048, claude/cool-newton
 
 | Kelompok | Nama | Kunci | Keterangan | Letak | Ada di |
 |---|---|---|---|---|---|
-| Gerak bersenjata | Baris-berbaris bersenjata | `⚔baris-sandang` | klip "⚔baris-sandang" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | Berbalik, laras ke bawah | `⚔tripo-balik-siaga` | klip "⚔tripo-balik-siaga" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | Berdiri diam, laras ke bawah | `⚔tripo-diam-siaga` | klip "⚔tripo-diam-siaga" · dipakai 1 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | Berdiri jaga, laras ke bawah | `⚔berdiri-siaga` | klip "⚔berdiri-siaga" · dipakai 3 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | Berdiri membidik | `⚔berdiri-bidik` | klip "⚔berdiri-bidik" · dipakai 6 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | Berdiri menembak satu-satu | `⚔berdiri-tembak` | klip "⚔berdiri-tembak" · dipakai 3 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | Berdiri, senapan menyilang di dada | `⚔berdiri-sandang` | klip "⚔berdiri-sandang" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | Celingak-celinguk, laras ke bawah | `⚔tripo-celingukan-siaga` | klip "⚔tripo-celingukan-siaga" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | Dari diam langsung lari, senapan diangkat ke dada | `⚔mulai-lari-sandang` | klip "⚔mulai-lari-sandang" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | Dari siaga: angkat, bidik, tembak, turun lagi | `⚔angkat-bidik-tembak` | klip "⚔angkat-bidik-tembak" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | Jalan patroli, laras ke bawah | `⚔patroli` | klip "⚔patroli" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | Jalan tegap, senapan di dada | `⚔jalan-sandang` | klip "⚔jalan-sandang" · dipakai 1 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | Jalan, laras ke bawah | `⚔tripo-patroli` | klip "⚔tripo-patroli" · dipakai 7 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | Jalan, senapan di dada | `⚔tripo-jalan-sandang` | klip "⚔tripo-jalan-sandang" · dipakai 3 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | Kaget, merunduk, membawa senapan | `⚔tripo-kaget-merunduk` | klip "⚔tripo-kaget-merunduk" · dipakai 3 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | Kaget, mundur selangkah, membawa senapan | `⚔tripo-kaget-mundur` | klip "⚔tripo-kaget-mundur" · dipakai 2 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | Ketakutan, senapan didekap | `⚔tripo-takut-sandang` | klip "⚔tripo-takut-sandang" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | Kuda-kuda tempur, membidik | `⚔kuda-kuda-bidik` | klip "⚔kuda-kuda-bidik" · dipakai 2 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | Kuda-kuda tempur, menembak | `⚔kuda-kuda-tembak` | klip "⚔kuda-kuda-tembak" · dipakai 1 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | Lari kecil, laras ke bawah | `⚔lari-siaga` | klip "⚔lari-siaga" · dipakai 5 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | Lari kecil, senapan di dada | `⚔lari-sandang` | klip "⚔lari-sandang" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | Lari kencang membawa senapan | `⚔sprint-sandang` | klip "⚔sprint-sandang" · dipakai 1 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | Lari, berhenti, langsung membidik | `⚔lari-berhenti-bidik` | klip "⚔lari-berhenti-bidik" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | Lari, senapan di dada | `⚔tripo-lari-sandang` | klip "⚔tripo-lari-sandang" · dipakai 1 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | Maju cepat menembak dari pinggul | `⚔serbu-tembak-pinggul` | klip "⚔serbu-tembak-pinggul" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | Maju pelan sambil membidik | `⚔patroli-bidik` | klip "⚔patroli-bidik" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | Maju ragu-ragu, senapan dipeluk | `⚔takut-siaga` | klip "⚔takut-siaga" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | Maju sambil menembak | `⚔maju-tembak` | klip "⚔maju-tembak" · dipakai 1 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | Melangkah ke samping sambil membidik | `⚔geser-bidik` | klip "⚔geser-bidik" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | Melompati rintangan sambil membawa senapan | `⚔lompat-rintangan-sandang` | klip "⚔lompat-rintangan-sandang" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | Menembak dari pinggul | `⚔tembak-pinggul` | klip "⚔tembak-pinggul" · dipakai 2 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | Mengendap merunduk, senapan siap | `⚔mengendap-siaga` | klip "⚔mengendap-siaga" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | Mengendap sambil membidik | `⚔mengendap-bidik` | klip "⚔mengendap-bidik" · dipakai 1 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | Menjatuhkan diri tiarap lalu membidik | `⚔tiarap-bidik` | klip "⚔tiarap-bidik" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | Menoleh waspada sambil siaga | `⚔awas-sekeliling` | klip "⚔awas-sekeliling" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | Menunggu, senapan di dada | `⚔tripo-menunggu-sandang` | klip "⚔tripo-menunggu-sandang" · dipakai 1 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | Merunduk berlindung, senapan siap | `⚔merunduk-siaga` | klip "⚔merunduk-siaga" · dipakai 6 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | Merunduk lalu membidik | `⚔merunduk-bidik` | klip "⚔merunduk-bidik" · dipakai 5 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | Mundur sambil menembak (tembakan perlindungan) | `⚔mundur-tembak` | klip "⚔mundur-tembak" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | Prajurit terluka tetap membawa senapan | `⚔pincang-siaga` | klip "⚔pincang-siaga" · dipakai 2 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | Tembakan beruntun cepat | `⚔tembak-cepat` | klip "⚔tembak-cepat" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | Tiarap lalu menembak | `⚔tiarap-tembak` | klip "⚔tiarap-tembak" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | Turun jongkok lalu membidik | `⚔jongkok-bidik` | klip "⚔jongkok-bidik" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak bersenjata | Turun jongkok lalu menembak | `⚔jongkok-tembak` | klip "⚔jongkok-tembak" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Angkat beban berat | `tripo:lift_heavy` | klip "tripo:lift_heavy" · dipakai 11 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Berbalik | `tripo:turn` | klip "tripo:turn" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Berdiri diam | `tripo:idle` | klip "tripo:idle" · dipakai 30 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Berdiri santai | `tripo:standing_relax` | klip "tripo:standing_relax" · dipakai 4 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Berenang | `tripo:swim` | klip "tripo:swim" · dipakai 3 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Berpelukan | `tripo:hug` | klip "tripo:hug" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Berselancar | `tripo:surf` | klip "tripo:surf" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Bersorak | `tripo:cheer` | klip "tripo:cheer" · dipakai 5 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Celingak-celinguk | `tripo:look_around` | klip "tripo:look_around" · dipakai 16 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Dadah 1 (duduk) | `tripo:wave_goodbye_01` | klip "tripo:wave_goodbye_01" · dipakai 1 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Dadah 2 | `tripo:wave_goodbye_02` | klip "tripo:wave_goodbye_02" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Duduk | `tripo:sit` | klip "tripo:sit" · dipakai 51 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Frustrasi 1 | `tripo:frustrated_01` | klip "tripo:frustrated_01" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Frustrasi 2 | `tripo:frustrated_02` | klip "tripo:frustrated_02" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Gemetar aneh | `tripo:freaky` | klip "tripo:freaky" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Giring silang basket | `tripo:crossover_dribble` | klip "tripo:crossover_dribble" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Golf | `tripo:golf` | klip "tripo:golf" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Jalan | `tripo:walk` | klip "tripo:walk" · dipakai 11 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Jalan lesu | `tripo:depressed` | klip "tripo:depressed" · dipakai 10 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Jalan petantang-petenteng | `tripo:swagger` | klip "tripo:swagger" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Jatuh roboh | `tripo:fall` | klip "tripo:fall" · dipakai 3 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Joget 1 | `tripo:dance_01` | klip "tripo:dance_01" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Joget 2 | `tripo:dance_02` | klip "tripo:dance_02" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Joget 3 | `tripo:dance_03` | klip "tripo:dance_03" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Joget 4 | `tripo:dance_04` | klip "tripo:dance_04" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Joget 5 | `tripo:dance_05` | klip "tripo:dance_05" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Joget 6 | `tripo:dance_06` | klip "tripo:dance_06" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Kabur 1 | `tripo:flee_01` | klip "tripo:flee_01" · dipakai 2 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Kabur 2 | `tripo:flee_02` | klip "tripo:flee_02" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Kaget ketakutan | `tripo:frightened` | klip "tripo:frightened" · dipakai 9 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Kalah 1 | `tripo:defeat_02` | klip "tripo:defeat_02" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Kalah 2 (ambruk) | `tripo:defeat_03` | klip "tripo:defeat_03" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Kena pukul badan 1 | `tripo:hit_to_body_01` | klip "tripo:hit_to_body_01" · dipakai 1 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Kena pukul badan 2 | `tripo:hit_to_body_02` | klip "tripo:hit_to_body_02" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Kena pukul kepala | `tripo:hit_to_head` | klip "tripo:hit_to_head" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Kena pukul perut | `tripo:hit_to_stomach` | klip "tripo:hit_to_stomach" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Kena pukul samping | `tripo:hit_to_side` | klip "tripo:hit_to_side" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Kesakitan (duduk di tanah) | `tripo:hurt` | klip "tripo:hurt" · dipakai 3 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Kiper menangkap bola | `tripo:football_catch` | klip "tripo:football_catch" · dipakai 1 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Kiper menyelamatkan bola | `tripo:football_save` | klip "tripo:football_save" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Lari | `tripo:run` | klip "tripo:run" · dipakai 11 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Lari naik tangga | `tripo:run_upstairs` | klip "tripo:run_upstairs" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Lempar bisbol | `tripo:pitch_baseball` | klip "tripo:pitch_baseball" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Lipat tangan | `tripo:fold_arms` | klip "tripo:fold_arms" · dipakai 4 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Lompat | `tripo:jump` | klip "tripo:jump" · dipakai 1 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Lompat tali 1 | `tripo:jump_rope_01` | klip "tripo:jump_rope_01" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Lompat tali 2 | `tripo:jump_rope_02` | klip "tripo:jump_rope_02" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Lompat turun | `tripo:jump_down` | klip "tripo:jump_down" · dipakai 1 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Main gim (duduk) | `tripo:play_video_game` | klip "tripo:play_video_game" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Main HP (duduk) | `tripo:play_mobile_game` | klip "tripo:play_mobile_game" · dipakai 2 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Maju lalu menembak jongkok | `tripo:shoot` | klip "tripo:shoot" · dipakai 8 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Marah 1 | `tripo:angry_01` | klip "tripo:angry_01" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Marah 2 (sambil jalan) | `tripo:angry_02` | klip "tripo:angry_02" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Marah 3 | `tripo:angry_03` | klip "tripo:angry_03" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Memanjat naik | `tripo:climb` | klip "tripo:climb" · dipakai 5 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Membacok / menebang | `tripo:chop` | klip "tripo:chop" · dipakai 2 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Membungkuk hormat | `tripo:bow` | klip "tripo:bow" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Menangis | `tripo:cry` | klip "tripo:cry" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Menebas | `tripo:slash` | klip "tripo:slash" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Menelepon 1 (duduk) | `tripo:make_a_call_01` | klip "tripo:make_a_call_01" · dipakai 2 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Menelepon 2 | `tripo:make_a_call_02` | klip "tripo:make_a_call_02" · dipakai 2 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Mengangguk setuju | `tripo:agree` | klip "tripo:agree" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Mengeluh 1 | `tripo:complain_01` | klip "tripo:complain_01" · dipakai 1 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Mengeluh 2 | `tripo:complain_02` | klip "tripo:complain_02" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Menggali | `tripo:dig` | klip "tripo:dig" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Menggiring bola basket | `tripo:dribble` | klip "tripo:dribble" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Menunggu | `tripo:wait` | klip "tripo:wait" · dipakai 2 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Menyanyi 1 | `tripo:sing_01` | klip "tripo:sing_01" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Menyanyi 2 | `tripo:sing_02` | klip "tripo:sing_02" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Menyanyi 3 | `tripo:sing_03` | klip "tripo:sing_03" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Menyanyi 4 | `tripo:sing_04` | klip "tripo:sing_04" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Menyapa 1 (sambil jalan) | `tripo:greet_01` | klip "tripo:greet_01" · dipakai 11 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Menyapa 2 | `tripo:greet_02` | klip "tripo:greet_02" · dipakai 3 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Menyapa 3 | `tripo:greet_03` | klip "tripo:greet_03" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Menyapa 4 (sambil jalan) | `tripo:greet_04` | klip "tripo:greet_04" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Menyekop | `tripo:shovel` | klip "tripo:shovel" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Merapal mantra | `tripo:cast_a_spell` | klip "tripo:cast_a_spell" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Ngeri 1 | `tripo:scared_01` | klip "tripo:scared_01" · dipakai 6 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Ngeri 2 | `tripo:scared_02` | klip "tripo:scared_02" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Pemanasan | `tripo:warm_up` | klip "tripo:warm_up" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Peregangan | `tripo:scratch` | klip "tripo:scratch" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Pose hati | `tripo:heart_pose` | klip "tripo:heart_pose" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Push-up | `tripo:press-up` | klip "tripo:press-up" · dipakai 1 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Rayakan menang | `tripo:victory_celebration` | klip "tripo:victory_celebration" · dipakai 3 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Salto | `tripo:flip` | klip "tripo:flip" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Sit-up silang | `tripo:cross_body_crunch` | klip "tripo:cross_body_crunch" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Takut | `tripo:afraid` | klip "tripo:afraid" · dipakai 10 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Tembak (diam) | `tripo:fire` | klip "tripo:fire" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Tembakan basket | `tripo:basketball_shot` | klip "tripo:basketball_shot" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Tendang depan 1 | `tripo:front_kick_01` | klip "tripo:front_kick_01" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Tendang depan 2 | `tripo:front_kick_02` | klip "tripo:front_kick_02" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Tepuk tangan | `tripo:clap` | klip "tripo:clap" · dipakai 4 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Terjun berguling | `tripo:dive` | klip "tripo:dive" · dipakai 2 | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Tersedu | `tripo:sob` | klip "tripo:sob" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Tertawa 1 | `tripo:laugh_01` | klip "tripo:laugh_01" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Tertawa 2 | `tripo:laugh_02` | klip "tripo:laugh_02" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Tinju 1 | `tripo:box_01` | klip "tripo:box_01" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Tinju 2 | `tripo:box_02` | klip "tripo:box_02" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Tinju 3 | `tripo:box_03` | klip "tripo:box_03" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Umpan bola | `tripo:football_pass` | klip "tripo:football_pass" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Voli | `tripo:volleyball` | klip "tripo:volleyball" | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Baris-berbaris bersenjata | `⚔baris-sandang` | klip "⚔baris-sandang" · ruang 0,8 / 0,4 / 0,9 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Berbalik, laras ke bawah | `⚔tripo-balik-siaga` | klip "⚔tripo-balik-siaga" · ruang 1,0 / 1,3 / 1,1 / 1,7 · berpindah 0,5 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Berdiri diam, laras ke bawah | `⚔tripo-diam-siaga` | klip "⚔tripo-diam-siaga" · dipakai 1 · ruang 1,1 / 0,2 / 0,4 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Berdiri jaga, laras ke bawah | `⚔berdiri-siaga` | klip "⚔berdiri-siaga" · dipakai 3 · ruang 1,1 / 0,2 / 1,0 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Berdiri membidik | `⚔berdiri-bidik` | klip "⚔berdiri-bidik" · dipakai 6 · ruang 1,4 / 0,2 / 1,1 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Berdiri menembak satu-satu | `⚔berdiri-tembak` | klip "⚔berdiri-tembak" · dipakai 3 · ruang 1,4 / 0,2 / 1,1 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Berdiri, senapan menyilang di dada | `⚔berdiri-sandang` | klip "⚔berdiri-sandang" · ruang 1,0 / 0,3 / 1,0 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Celingak-celinguk, laras ke bawah | `⚔tripo-celingukan-siaga` | klip "⚔tripo-celingukan-siaga" · ruang 1,1 / 0,2 / 0,7 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Dari diam langsung lari, senapan diangkat ke dada | `⚔mulai-lari-sandang` | klip "⚔mulai-lari-sandang" · ruang 3,8 / 0,2 / 0,7 / 1,8 · berpindah 3,0 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Dari siaga: angkat, bidik, tembak, turun lagi | `⚔angkat-bidik-tembak` | klip "⚔angkat-bidik-tembak" · ruang 1,4 / 0,2 / 1,1 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Jalan patroli, laras ke bawah | `⚔patroli` | klip "⚔patroli" · ruang 1,0 / 0,3 / 0,4 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Jalan tegap, senapan di dada | `⚔jalan-sandang` | klip "⚔jalan-sandang" · dipakai 1 · ruang 0,8 / 0,3 / 0,8 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Jalan, laras ke bawah | `⚔tripo-patroli` | klip "⚔tripo-patroli" · dipakai 7 · ruang 1,0 / 0,3 / 0,4 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Jalan, senapan di dada | `⚔tripo-jalan-sandang` | klip "⚔tripo-jalan-sandang" · dipakai 3 · ruang 0,8 / 0,3 / 0,8 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Kaget, merunduk, membawa senapan | `⚔tripo-kaget-merunduk` | klip "⚔tripo-kaget-merunduk" · dipakai 3 · ruang 1,2 / 0,2 / 0,6 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Kaget, mundur selangkah, membawa senapan | `⚔tripo-kaget-mundur` | klip "⚔tripo-kaget-mundur" · dipakai 2 · ruang 1,1 / 0,2 / 1,0 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Ketakutan, senapan didekap | `⚔tripo-takut-sandang` | klip "⚔tripo-takut-sandang" · ruang 0,8 / 0,2 / 0,9 / 1,7 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Kuda-kuda tempur, membidik | `⚔kuda-kuda-bidik` | klip "⚔kuda-kuda-bidik" · dipakai 2 · ruang 1,5 / 0,2 / 0,5 / 1,7 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Kuda-kuda tempur, menembak | `⚔kuda-kuda-tembak` | klip "⚔kuda-kuda-tembak" · dipakai 1 · ruang 1,5 / 0,2 / 0,5 / 1,7 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Lari kecil, laras ke bawah | `⚔lari-siaga` | klip "⚔lari-siaga" · dipakai 5 · ruang 1,1 / 0,4 / 0,4 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Lari kecil, senapan di dada | `⚔lari-sandang` | klip "⚔lari-sandang" · ruang 0,8 / 0,4 / 0,8 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Lari kencang membawa senapan | `⚔sprint-sandang` | klip "⚔sprint-sandang" · dipakai 1 · ruang 0,9 / 0,6 / 0,8 / 1,7 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Lari, berhenti, langsung membidik | `⚔lari-berhenti-bidik` | klip "⚔lari-berhenti-bidik" · ruang 4,0 / 0,4 / 2,8 / 1,8 · berpindah 3,5 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Lari, senapan di dada | `⚔tripo-lari-sandang` | klip "⚔tripo-lari-sandang" · dipakai 1 · ruang 0,9 / 0,6 / 0,9 / 1,5 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Maju cepat menembak dari pinggul | `⚔serbu-tembak-pinggul` | klip "⚔serbu-tembak-pinggul" · ruang 1,2 / 0,3 / 0,4 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Maju pelan sambil membidik | `⚔patroli-bidik` | klip "⚔patroli-bidik" · ruang 1,3 / 0,3 / 0,3 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Maju ragu-ragu, senapan dipeluk | `⚔takut-siaga` | klip "⚔takut-siaga" · ruang 1,1 / 0,3 / 0,5 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Maju sambil menembak | `⚔maju-tembak` | klip "⚔maju-tembak" · dipakai 1 · ruang 1,3 / 0,3 / 0,3 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Melangkah ke samping sambil membidik | `⚔geser-bidik` | klip "⚔geser-bidik" · ruang 1,4 / 0,2 / 0,3 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Melompati rintangan sambil membawa senapan | `⚔lompat-rintangan-sandang` | klip "⚔lompat-rintangan-sandang" · ruang 5,0 / 0,6 / 0,8 / 2,1 · berpindah 4,4 m (depan/belakang/samping/ting… | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Menembak dari pinggul | `⚔tembak-pinggul` | klip "⚔tembak-pinggul" · dipakai 2 · ruang 1,3 / 0,2 / 0,5 / 1,7 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Mengendap merunduk, senapan siap | `⚔mengendap-siaga` | klip "⚔mengendap-siaga" · ruang 1,2 / 0,3 / 0,5 / 1,7 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Mengendap sambil membidik | `⚔mengendap-bidik` | klip "⚔mengendap-bidik" · dipakai 1 · ruang 1,5 / 0,3 / 0,6 / 1,7 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Menjatuhkan diri tiarap lalu membidik | `⚔tiarap-bidik` | klip "⚔tiarap-bidik" · ruang TIDAK BISA DIPAKAI (klip dasarnya diarsipkan) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Menoleh waspada sambil siaga | `⚔awas-sekeliling` | klip "⚔awas-sekeliling" · ruang 1,2 / 0,2 / 0,5 / 1,7 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Menunggu, senapan di dada | `⚔tripo-menunggu-sandang` | klip "⚔tripo-menunggu-sandang" · dipakai 1 · ruang 0,8 / 0,2 / 0,8 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Merunduk berlindung, senapan siap | `⚔merunduk-siaga` | klip "⚔merunduk-siaga" · dipakai 6 · ruang 1,4 / 0,2 / 0,6 / 1,7 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Merunduk lalu membidik | `⚔merunduk-bidik` | klip "⚔merunduk-bidik" · dipakai 5 · ruang 1,6 / 0,2 / 0,6 / 1,7 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Mundur sambil menembak (tembakan perlindungan) | `⚔mundur-tembak` | klip "⚔mundur-tembak" · ruang 1,4 / 0,3 / 0,3 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Prajurit terluka tetap membawa senapan | `⚔pincang-siaga` | klip "⚔pincang-siaga" · dipakai 2 · ruang 1,3 / 0,2 / 0,5 / 1,5 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Tembakan beruntun cepat | `⚔tembak-cepat` | klip "⚔tembak-cepat" · ruang 1,5 / 0,2 / 0,5 / 1,7 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Tiarap lalu menembak | `⚔tiarap-tembak` | klip "⚔tiarap-tembak" · ruang TIDAK BISA DIPAKAI (klip dasarnya diarsipkan) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Turun jongkok lalu membidik | `⚔jongkok-bidik` | klip "⚔jongkok-bidik" · ruang TIDAK BISA DIPAKAI (klip dasarnya diarsipkan) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak bersenjata | Turun jongkok lalu menembak | `⚔jongkok-tembak` | klip "⚔jongkok-tembak" · ruang TIDAK BISA DIPAKAI (klip dasarnya diarsipkan) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Angkat beban berat | `tripo:lift_heavy` | klip "tripo:lift_heavy" · dipakai 11 · ruang 3,5 / 0,4 / 0,9 / 1,8 · berpindah 3,2 m (depan/belakang/samping/… | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Berbalik | `tripo:turn` | klip "tripo:turn" · ruang 0,6 / 0,9 / 0,7 / 1,7 · berpindah 0,5 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Berdiri diam | `tripo:idle` | klip "tripo:idle" · dipakai 30 · ruang 0,2 / 0,2 / 0,5 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Berdiri santai | `tripo:standing_relax` | klip "tripo:standing_relax" · dipakai 4 · ruang 0,2 / 0,2 / 0,5 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Berenang | `tripo:swim` | klip "tripo:swim" · dipakai 3 · ruang 1,0 / 0,8 / 0,7 / 0,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Berpelukan | `tripo:hug` | klip "tripo:hug" · ruang 0,5 / 0,5 / 1,2 / 1,8 · berpindah 0,6 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Berselancar | `tripo:surf` | klip "tripo:surf" · ruang 0,8 / 0,5 / 0,7 / 1,5 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Bersorak | `tripo:cheer` | klip "tripo:cheer" · dipakai 5 · ruang 0,6 / 0,3 / 0,7 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Celingak-celinguk | `tripo:look_around` | klip "tripo:look_around" · dipakai 16 · ruang 0,4 / 0,2 / 0,4 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Dadah 1 (duduk) | `tripo:wave_goodbye_01` | klip "tripo:wave_goodbye_01" · dipakai 1 · ruang 0,7 / 0,2 / 0,3 / 1,5 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Dadah 2 | `tripo:wave_goodbye_02` | klip "tripo:wave_goodbye_02" · ruang 1,9 / 0,3 / 0,8 / 1,8 · berpindah 1,7 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Duduk | `tripo:sit` | klip "tripo:sit" · dipakai 51 · ruang 0,8 / 0,2 / 0,3 / 1,5 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Frustrasi 1 | `tripo:frustrated_01` | klip "tripo:frustrated_01" · ruang 0,4 / 0,3 / 0,4 / 1,7 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Frustrasi 2 | `tripo:frustrated_02` | klip "tripo:frustrated_02" · ruang 0,5 / 0,4 / 0,7 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Gemetar aneh | `tripo:freaky` | klip "tripo:freaky" · ruang 0,7 / 0,2 / 0,4 / 1,5 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Giring silang basket | `tripo:crossover_dribble` | klip "tripo:crossover_dribble" · ruang 0,8 / 0,3 / 0,8 / 1,7 · berpindah 0,6 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Golf | `tripo:golf` | klip "tripo:golf" · ruang 0,5 / 0,5 / 0,6 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Jalan | `tripo:walk` | klip "tripo:walk" · dipakai 11 · ruang 0,5 / 0,3 / 0,3 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Jalan lesu | `tripo:depressed` | klip "tripo:depressed" · dipakai 10 · ruang 0,9 / 0,5 / 0,5 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Jalan petantang-petenteng | `tripo:swagger` | klip "tripo:swagger" · ruang 0,5 / 0,4 / 0,5 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Jatuh roboh | `tripo:fall` | klip "tripo:fall" · dipakai 3 · ruang 0,8 / 0,5 / 2,2 / 2,1 · berpindah 1,1 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Joget 1 | `tripo:dance_01` | klip "tripo:dance_01" · ruang 1,2 / 0,9 / 1,4 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Joget 2 | `tripo:dance_02` | klip "tripo:dance_02" · ruang 0,5 / 0,8 / 0,8 / 1,8 · berpindah 0,5 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Joget 3 | `tripo:dance_03` | klip "tripo:dance_03" · ruang 0,8 / 0,6 / 1,0 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Joget 4 | `tripo:dance_04` | klip "tripo:dance_04" · ruang 0,6 / 0,2 / 0,8 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Joget 5 | `tripo:dance_05` | klip "tripo:dance_05" · ruang 0,6 / 0,3 / 0,6 / 1,7 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Joget 6 | `tripo:dance_06` | klip "tripo:dance_06" · ruang 0,5 / 0,4 / 0,5 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Kabur 1 | `tripo:flee_01` | klip "tripo:flee_01" · dipakai 2 · ruang 1,6 / 1,4 / 0,7 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Kabur 2 | `tripo:flee_02` | klip "tripo:flee_02" · ruang 10,8 / 0,6 / 0,9 / 2,9 · berpindah 10,3 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Kaget ketakutan | `tripo:frightened` | klip "tripo:frightened" · dipakai 9 · ruang 0,6 / 0,4 / 0,8 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Kalah 1 | `tripo:defeat_02` | klip "tripo:defeat_02" · ruang 0,5 / 0,6 / 0,4 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Kalah 2 (ambruk) | `tripo:defeat_03` | klip "tripo:defeat_03" · ruang 1,2 / 1,1 / 1,8 / 2,0 · berpindah 0,7 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Kena pukul badan 1 | `tripo:hit_to_body_01` | klip "tripo:hit_to_body_01" · dipakai 1 · ruang 0,9 / 0,2 / 0,9 / 1,7 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Kena pukul badan 2 | `tripo:hit_to_body_02` | klip "tripo:hit_to_body_02" · ruang 0,9 / 0,2 / 0,8 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Kena pukul kepala | `tripo:hit_to_head` | klip "tripo:hit_to_head" · ruang 0,9 / 0,7 / 1,0 / 1,9 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Kena pukul perut | `tripo:hit_to_stomach` | klip "tripo:hit_to_stomach" · ruang 0,8 / 0,2 / 0,8 / 1,7 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Kena pukul samping | `tripo:hit_to_side` | klip "tripo:hit_to_side" · ruang 1,1 / 0,3 / 0,8 / 1,7 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Kesakitan (duduk di tanah) | `tripo:hurt` | klip "tripo:hurt" · dipakai 3 · ruang 0,7 / 0,4 / 0,6 / 1,2 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Kiper menangkap bola | `tripo:football_catch` | klip "tripo:football_catch" · dipakai 1 · ruang 0,8 / 0,2 / 0,8 / 2,1 · berpindah 0,6 m (depan/belakang/sampi… | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Kiper menyelamatkan bola | `tripo:football_save` | klip "tripo:football_save" · ruang 3,4 / 0,2 / 0,9 / 1,8 · berpindah 3,1 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Lari | `tripo:run` | klip "tripo:run" · dipakai 11 · ruang 0,8 / 0,6 / 0,5 / 1,5 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Lari naik tangga | `tripo:run_upstairs` | klip "tripo:run_upstairs" · ruang 0,4 / 0,2 / 0,3 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Lempar bisbol | `tripo:pitch_baseball` | klip "tripo:pitch_baseball" · ruang 1,1 / 0,6 / 0,6 / 1,8 · berpindah 0,4 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Lipat tangan | `tripo:fold_arms` | klip "tripo:fold_arms" · dipakai 4 · ruang 0,4 / 0,2 / 0,5 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Lompat | `tripo:jump` | klip "tripo:jump" · dipakai 1 · ruang 0,4 / 0,3 / 0,4 / 2,1 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Lompat tali 1 | `tripo:jump_rope_01` | klip "tripo:jump_rope_01" · ruang 0,5 / 0,5 / 1,0 / 1,9 · berpindah 0,4 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Lompat tali 2 | `tripo:jump_rope_02` | klip "tripo:jump_rope_02" · ruang 0,5 / 0,7 / 0,6 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Lompat turun | `tripo:jump_down` | klip "tripo:jump_down" · dipakai 1 · ruang 2,3 / 0,5 / 0,5 / 2,6 · berpindah 1,6 m (depan/belakang/samping/ti… | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Main gim (duduk) | `tripo:play_video_game` | klip "tripo:play_video_game" · ruang 0,7 / 0,2 / 0,5 / 1,5 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Main HP (duduk) | `tripo:play_mobile_game` | klip "tripo:play_mobile_game" · dipakai 2 · ruang 0,7 / 0,2 / 0,3 / 1,5 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Maju lalu menembak jongkok | `tripo:shoot` | klip "tripo:shoot" · dipakai 8 · ruang 5,0 / 0,5 / 1,0 / 1,6 · berpindah 3,7 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Marah 1 | `tripo:angry_01` | klip "tripo:angry_01" · ruang 0,7 / 0,4 / 0,7 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Marah 2 (sambil jalan) | `tripo:angry_02` | klip "tripo:angry_02" · ruang 0,7 / 0,6 / 0,4 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Marah 3 | `tripo:angry_03` | klip "tripo:angry_03" · ruang 0,9 / 0,2 / 0,5 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Memanjat naik | `tripo:climb` | klip "tripo:climb" · dipakai 5 · ruang 3,0 / 0,5 / 0,9 / 3,2 · berpindah 2,4 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Membacok / menebang | `tripo:chop` | klip "tripo:chop" · dipakai 2 · ruang 0,9 / 0,2 / 0,6 / 1,7 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Membungkuk hormat | `tripo:bow` | klip "tripo:bow" · ruang 0,9 / 0,2 / 0,4 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Menangis | `tripo:cry` | klip "tripo:cry" · ruang 0,4 / 0,3 / 0,4 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Menebas | `tripo:slash` | klip "tripo:slash" · ruang 0,9 / 0,2 / 1,1 / 1,7 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Menelepon 1 (duduk) | `tripo:make_a_call_01` | klip "tripo:make_a_call_01" · dipakai 2 · ruang 0,5 / 0,2 / 0,3 / 1,5 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Menelepon 2 | `tripo:make_a_call_02` | klip "tripo:make_a_call_02" · dipakai 2 · ruang 0,5 / 0,3 / 0,6 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Mengangguk setuju | `tripo:agree` | klip "tripo:agree" · ruang 0,5 / 0,2 / 0,4 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Mengeluh 1 | `tripo:complain_01` | klip "tripo:complain_01" · dipakai 1 · ruang 0,8 / 0,4 / 0,7 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Mengeluh 2 | `tripo:complain_02` | klip "tripo:complain_02" · ruang 0,7 / 0,5 / 0,7 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Menggali | `tripo:dig` | klip "tripo:dig" · ruang 0,9 / 0,3 / 0,4 / 0,9 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Menggiring bola basket | `tripo:dribble` | klip "tripo:dribble" · ruang 1,8 / 0,9 / 1,7 / 1,7 · berpindah 1,7 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Menunggu | `tripo:wait` | klip "tripo:wait" · dipakai 2 · ruang 0,3 / 0,2 / 0,4 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Menyanyi 1 | `tripo:sing_01` | klip "tripo:sing_01" · ruang 0,6 / 0,6 / 0,8 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Menyanyi 2 | `tripo:sing_02` | klip "tripo:sing_02" · ruang 1,1 / 0,6 / 1,0 / 1,8 · berpindah 0,9 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Menyanyi 3 | `tripo:sing_03` | klip "tripo:sing_03" · ruang 1,6 / 0,6 / 1,0 / 1,8 · berpindah 1,4 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Menyanyi 4 | `tripo:sing_04` | klip "tripo:sing_04" · ruang 0,7 / 0,3 / 0,7 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Menyapa 1 (sambil jalan) | `tripo:greet_01` | klip "tripo:greet_01" · dipakai 11 · ruang 0,6 / 0,3 / 0,4 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Menyapa 2 | `tripo:greet_02` | klip "tripo:greet_02" · dipakai 3 · ruang 0,6 / 0,2 / 0,5 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Menyapa 3 | `tripo:greet_03` | klip "tripo:greet_03" · ruang 0,7 / 0,2 / 0,5 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Menyapa 4 (sambil jalan) | `tripo:greet_04` | klip "tripo:greet_04" · ruang 0,6 / 0,3 / 0,7 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Menyekop | `tripo:shovel` | klip "tripo:shovel" · ruang 1,2 / 0,3 / 0,7 / 1,7 · berpindah 0,6 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Merapal mantra | `tripo:cast_a_spell` | klip "tripo:cast_a_spell" · ruang 0,9 / 0,6 / 0,5 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Ngeri 1 | `tripo:scared_01` | klip "tripo:scared_01" · dipakai 6 · ruang 0,4 / 0,3 / 0,4 / 1,7 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Ngeri 2 | `tripo:scared_02` | klip "tripo:scared_02" · ruang 0,4 / 0,2 / 0,3 / 1,7 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Pemanasan | `tripo:warm_up` | klip "tripo:warm_up" · ruang 0,9 / 0,6 / 0,9 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Peregangan | `tripo:scratch` | klip "tripo:scratch" · ruang 0,9 / 0,5 / 0,6 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Pose hati | `tripo:heart_pose` | klip "tripo:heart_pose" · ruang 0,5 / 0,2 / 0,9 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Push-up | `tripo:press-up` | klip "tripo:press-up" · dipakai 1 · ruang 1,0 / 0,8 / 0,4 / 0,9 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Rayakan menang | `tripo:victory_celebration` | klip "tripo:victory_celebration" · dipakai 3 · ruang 0,4 / 0,4 / 0,6 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Salto | `tripo:flip` | klip "tripo:flip" · ruang 2,8 / 0,2 / 0,7 / 1,8 · berpindah 2,5 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Sit-up silang | `tripo:cross_body_crunch` | klip "tripo:cross_body_crunch" · ruang 0,9 / 0,7 / 0,5 / 1,0 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Takut | `tripo:afraid` | klip "tripo:afraid" · dipakai 10 · ruang 0,5 / 0,2 / 0,4 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Tembak (diam) | `tripo:fire` | klip "tripo:fire" · ruang 1,3 / 0,2 / 0,3 / 1,7 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Tembakan basket | `tripo:basketball_shot` | klip "tripo:basketball_shot" · ruang 2,6 / 0,2 / 0,5 / 1,9 · berpindah 2,2 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Tendang depan 1 | `tripo:front_kick_01` | klip "tripo:front_kick_01" · ruang 0,5 / 0,6 / 1,6 / 1,9 · berpindah 0,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Tendang depan 2 | `tripo:front_kick_02` | klip "tripo:front_kick_02" · ruang 0,9 / 0,9 / 1,0 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Tepuk tangan | `tripo:clap` | klip "tripo:clap" · dipakai 4 · ruang 0,5 / 0,2 / 0,3 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Terjun berguling | `tripo:dive` | klip "tripo:dive" · dipakai 2 · ruang 4,8 / 0,3 / 1,1 / 1,5 · berpindah 4,1 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Tersedu | `tripo:sob` | klip "tripo:sob" · ruang 0,5 / 0,2 / 0,5 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Tertawa 1 | `tripo:laugh_01` | klip "tripo:laugh_01" · ruang 0,9 / 0,2 / 0,6 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Tertawa 2 | `tripo:laugh_02` | klip "tripo:laugh_02" · ruang 0,8 / 0,4 / 0,7 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Tinju 1 | `tripo:box_01` | klip "tripo:box_01" · ruang 1,0 / 0,6 / 0,4 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Tinju 2 | `tripo:box_02` | klip "tripo:box_02" · ruang 1,0 / 0,6 / 0,6 / 1,7 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Tinju 3 | `tripo:box_03` | klip "tripo:box_03" · ruang 0,8 / 0,5 / 0,5 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Umpan bola | `tripo:football_pass` | klip "tripo:football_pass" · ruang 0,9 / 0,2 / 1,9 / 1,8 · berpindah 1,3 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Voli | `tripo:volleyball` | klip "tripo:volleyball" · ruang 1,9 / 1,0 / 0,6 / 2,0 · berpindah 1,2 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +6 cabang · pustaka gerak tentara stok |
 | racikan episode | Anak duduk di pangkuan, ketakutan | `053:ka` | ["tripo:sit", 2, 6.8, "takut", 10, {duduk: …}] · salin dari motion/episodes/053-buang-ly/tentara.json | `motion/episodes/053-buang-ly/tentara.json` | main +9 cabang |
 | racikan episode | Anak duduk di pangkuan, senang | `053:kb` | ["tripo:sit", 2, 6.8, "happy", 10, {duduk: …}] · salin dari motion/episodes/053-buang-ly/tentara.json | `motion/episodes/053-buang-ly/tentara.json` | main +9 cabang |
 | racikan episode | Berdiri melambai, tangan di atas | `052:dadah` | ["tripo:idle", 0, 5, "neutral", 10, {pegang: …}] · salin dari motion/episodes/052-robert-johnson/tentara.json | `motion/episodes/052-robert-johnson/tentara.json` | main +17 cabang |
@@ -1446,7 +1444,7 @@ Benda 3D yang hanya ada di cabang: 40 (claude/perang-041-048, claude/cool-newton
 | motion/tools | Pasang pustaka gerak CozyClay (assets/gerak/*.json, data hasil panggang) ke folder kerja … | `motion/tools/gerak-lib.py` |  | `motion/tools/gerak-lib.py` | main +44 cabang |
 | motion/tools | Pasang semua kebutuhan jalur B di container baru (sekitar 1–2 menit), di luar repo. Aman … | `motion/tools/siap-alat.sh` |  | `motion/tools/siap-alat.sh` | main +20 cabang |
 | motion/tools | Pembungkus Chromium untuk container cloud Claude Code (tanpa GPU, root): dipakai mf.py po… | `motion/tools/chrome-cloud.sh` |  | `motion/tools/chrome-cloud.sh` | main +46 cabang |
-| motion/tools | Pola 9 py | `motion/tools/pola-9.py` |  | `motion/tools/pola-9.py` | main +1 cabang |
+| motion/tools | Pola 9 py | `motion/tools/pola-9.py` |  | `motion/tools/pola-9.py` | main +2 cabang |
 | motion/tools | Potret cepat beberapa detik sekaligus. Dipanggil intip.sh; argumen: <EP> <folder> <detik,… | `motion/tools/intip.cjs` |  | `motion/tools/intip.cjs` | main +20 cabang |
 | motion/tools | Pustaka gerak py | `motion/tools/pustaka-gerak.py` |  | `motion/tools/pustaka-gerak.py` | main +6 cabang |
 | motion/tools | Rakit adegan uji aset (SERAH-TERIMA §5 tahap A) dari adegan episode yang sudah disiapkan … | `motion/tools/uji-aset.sh` |  | `motion/tools/uji-aset.sh` | main +45 cabang |
@@ -1460,9 +1458,9 @@ Benda 3D yang hanya ada di cabang: 40 (claude/perang-041-048, claude/cool-newton
 | motion/tools | Sfx naik py | `motion/tools/sfx-naik.py` |  | `motion/tools/sfx-naik.py` | main +20 cabang |
 | motion/tools | Simpan hasil kerja satu episode dari output/mf/<EP> ke motion/episodes/<EP> (scene jadi r… | `motion/tools/simpan.sh` |  | `motion/tools/simpan.sh` | main +46 cabang |
 | motion/tools | Terapkan / buat resep perubahan (format `diff -e`) terhadap template resep skill motion-f… | `motion/tools/edpatch.py` |  | `motion/tools/edpatch.py` | main +46 cabang |
-| motion/tools | Titik mjs | `motion/tools/titik.mjs` |  | `motion/tools/titik.mjs` | cabang claude/pustaka-bersama |
+| motion/tools | Titik mjs | `motion/tools/titik.mjs` |  | `motion/tools/titik.mjs` | main +2 cabang |
 | motion/tools | Uji medan cjs | `motion/tools/uji-medan.cjs` |  | `motion/tools/uji-medan.cjs` | main +25 cabang |
-| motion/tools | Ukur gerak cjs | `motion/tools/ukur-gerak.cjs` |  | `motion/tools/ukur-gerak.cjs` | cabang claude/pustaka-bersama |
+| motion/tools | Ukur gerak cjs | `motion/tools/ukur-gerak.cjs` |  | `motion/tools/ukur-gerak.cjs` | main +2 cabang |
 | motion/tools | Vo gratis py | `motion/tools/vo-gratis.py` |  | `motion/tools/vo-gratis.py` | main +24 cabang |
 | motion/tools | words.json (VO asli ElevenLabs) → kata.js untuk subtitle motion-format. | `motion/tools/kata-ep.py` |  | `motion/tools/kata-ep.py` | main +44 cabang |
 | tools/forma | Alat bersama kit episode 042–059: penulis .forma dengan baris `# lukis:`, senapan mesin 1… | `tools/forma/alat-cerita.mjs` |  | `tools/forma/alat-cerita.mjs` | main +21 cabang |

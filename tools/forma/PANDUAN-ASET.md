@@ -164,7 +164,7 @@ bagian tidak lulus kelas ini, sebagus apa pun bentuknya.
   atap, senja (lampu nyala & padam kalau ada), plus 1–2 close-up. Kamera close-up diarahkan ke koordinat bagian yang
   dimaksud (hitung dari generator), bukan ditebak.
 - Lihat sendiri tiap potret: objek kepotong, bidang polos, silau, tulisan tak terbaca, melayang/tembus, kembar.
-- Baris di `motion/SERAH-TERIMA.md` §7, status "menunggu Gerbang 1".
+- Catatan di `qa/eps<NNN>/ASET-<NNN>.md`, status "menunggu Gerbang 1".
 - Semua catatan aset satu episode di **satu folder** `qa/eps<NNN>/` (lihat `qa/README.md`):
   `ASET-<NNN>.md` (referensi foto + inventaris), `QA-TEKNIS.md` (strict/loader), `PREVIEW.md` (gambar preview),
   `REVISI.md` (catatan review). Jangan menaruh catatan episode di `tools/forma/` atau langsung di `qa/`.

@@ -1,4 +1,4 @@
-/* ============ [kit] STUDIO UJI ASET (alur "aset dulu", SERAH-TERIMA §5 tahap A) ============
+/* ============ [kit] STUDIO UJI ASET (alur "aset dulu", motion/arsip/SERAH-TERIMA.md §5 tahap A) ============
    Disisipkan sesudah isi adegan episode (sebelum `const SCENE`), lalu `ujiPasang()` dipanggil sesudah SCENE.
    Tiap aset dipotret sendirian di lantai cyc netral (abu hangat), dengan cahaya resep (PALET episode)
    dan efek layar episode yang sama persis (bloom, sinar, tilt-shift, AKHIR) — nilai efek tidak diubah.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cek alur juri (keputusan user 27 Des 2026, motion/KARTU-SKOR.md), untuk episode 055 ke atas. Yang dicek alat, bukan juri:
+"""Cek alur juri (keputusan user 27 Des 2026, motion/PANDUAN.md §12), untuk episode 055 ke atas. Yang dicek alat, bukan juri:
 - nama di kolom 'Resep kamera' rencana.md memang ada, dan kode adegan itu benar-benar memanggilnya (output/mf/<EP>/juri/resep.json dari lembar-juri.cjs);
 - satu resep paling banyak 3 adegan; peringatan kalau resepnya juga dipakai episode sebelumnya atau nilai gabungannya di bawah 1,2;
 - 056 ke atas: kolom 'Yang berubah (keadaan)' dan 'Kejadian kunci di lembar kasar' terisi benar untuk tiap adegan (motion/POLA-9.md bagian 5);
@@ -55,7 +55,7 @@ if int(n[0]) >= 56 or kb is not None or kk is not None:   # periksa diri terhada
         if x.lower().startswith('senyap'): continue
         if not p or len(a) < 4 or len(z) < 4 or a == z: salah.append(f"adegan {k}: 'Yang berubah' harus berbentuk keadaan awal → keadaan akhir (atau diawali 'senyap' kalau memang disengaja), sekarang: '{x[:60]}'")
         elif re.match(r'(kamera|zoom|bidikan)\b', a) and re.match(r'(kamera|zoom|bidikan|dekat|jauh)\b', z): salah.append(f"adegan {k}: 'Yang berubah' hanya gerak kamera; tulis apa yang berubah pada orang, benda, atau pengetahuan kita")
-    if sum(v.lower().startswith('senyap') for v in (kb or {}).values()) > 2: salah.append("lebih dari dua adegan 'senyap' (KARTU-SKOR.md: paling banyak dua)")
+    if sum(v.lower().startswith('senyap') for v in (kb or {}).values()) > 2: salah.append("lebih dari dua adegan 'senyap' (PANDUAN.md §4: paling banyak dua)")
     for k, v in (kk or {}).items():
         if len(v) < 6 or re.search(r'\b(nanti|menyusul|belum ada)\b', v.lower()): salah.append(f"adegan {k}: 'Kejadian kunci' harus menyebut apa yang SUDAH terlihat di lembar kasar, sekarang: '{v[:60]}'")
     for K in (kb, kk):
@@ -71,7 +71,7 @@ def jarak():
         if b[0].lower() == 'orang': hd = [x.lower() for x in b]
         elif hd and not set(b[0]) <= set('-: '): T.append(dict(zip(hd, b)))
         elif hd and b[0] in ('-', '—'): T.append(dict(zip(hd, b)))
-    if not T: return ["rencana.md belum punya tabel 'Orang dan jarak' (bentuknya di motion/PRODUKSI-CEPAT.md §3b)"]
+    if not T: return ["rencana.md belum punya tabel 'Orang dan jarak' (bentuknya di motion/PANDUAN.md §4)"]
     RG = muat(f'{R}/motion/ruang-gerak.json', {}); KL = (muat(f'{ED}/tentara.json') or {}).get('klip', {}); S, titik = [], {}
     g = lambda b, n: next((v for k, v in b.items() if k.startswith(n)), '').replace('`', '').strip()
     aset = lambda t: re.findall(r'[a-z0-9]+(?:-[a-z0-9]+)+', t.split(':', 1)[1]) if ':' in t else []

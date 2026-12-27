@@ -1,3 +1,5 @@
+> **ARSIP (27 Des 2026), aturannya tidak berlaku lagi.** Yang berlaku: `motion/PANDUAN.md`. Disimpan sebagai jejak dan rujukan catatan episode lama.
+
 # Produksi satu episode jalur B, cepat, dengan mutu 042
 
 Dibuat 26 Des 2026 atas permintaan user: produksi terlalu lama dan sesi panjang terlalu mahal. **Satu episode = satu sesi baru.** Sesi dimulai dari sini, lalu berhenti sesudah pratinjaunya ditunjukkan.

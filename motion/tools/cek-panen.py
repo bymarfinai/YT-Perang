@@ -40,6 +40,6 @@ if os.path.exists(tj):
         if k: print(f'cek-panen: {len(k)} klip racikan di tentara.json (sudah masuk katalog sebagai gerak "racikan episode"): ' + ', '.join(k[:8]))
     except Exception: pass
 if not temu: print('cek-panen: tidak ada kode besar yang tertinggal di folder episode'); sys.exit(0)
-print(f'cek-panen: {len(temu)} calon panen (salin ke motion/kit, lalu node katalog/katalog.cjs; lihat motion/PESAN-SESI.md bagian Selesai):')
+print(f'cek-panen: {len(temu)} calon panen (salin ke motion/kit, lalu node katalog/katalog.cjs; lihat motion/PANDUAN.md §15):')
 for x in temu[:40]: print('  ' + x)
 sys.exit(1 if '--ketat' in sys.argv else 0)

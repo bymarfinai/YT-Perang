@@ -1,35 +1,27 @@
-# motion/ — versi "Sejarah 3D Sinematik" (skill motion-format)
+# motion/: versi "Sejarah 3D Sinematik"
 
-Proyek video gaya **Sejarah 3D Sinematik** untuk seri *Opa Jenderal*, dibuat dengan skill **motion-format** (berlisensi, dibeli).
-Repo ini publik, jadi **kode skill tidak disimpan di sini** — termasuk zip skill-nya (simpan zip milikmu sendiri, misalnya di Drive).
-Adegan disimpan sebagai *resep perubahan* (`scene.ed`, format `diff -e`) terhadap template resep skill: isinya hanya baris buatan kita
-dan nomor baris. `scene.html` dirakit ulang dari skill yang terpasang.
+Proyek video seri *Opa Jenderal* bergaya **Sejarah 3D Sinematik**, dibuat dengan skill **motion-format** (berlisensi, milik user).
+Repo ini publik, jadi **kode skill dan zip-nya tidak disimpan di sini**. Adegan disimpan sebagai *resep perubahan* (`scene.ed`, format `diff -e`) terhadap template skill, lalu dirakit ulang dari skill yang terpasang.
+
+**Membuat atau merevisi episode: baca [`PANDUAN.md`](PANDUAN.md), satu-satunya panduan.** Peta repo: [`AGENTS.md`](../AGENTS.md).
+
+| Berkas atau folder | Isi |
+|---|---|
+| `PANDUAN.md` | semua aturan: urutan kerja, adegan, sudut, orang, suara, ending, kartu skor, juri, pengecekan |
+| `STATUS-NILAI.md` | keadaan dan nilai semua episode (juri tidak boleh membukanya) |
+| `SUDUT.md` | sudut kamera khas yang sudah dipakai |
+| `POLA-9.md`, `PUSTAKA-GERAK.md` | dibuat otomatis oleh alat, jangan disunting |
+| `PANDUAN-PAPAN-CERITA.md` | untuk asisten lain (mis. ChatGPT) yang menyiapkan bahan episode |
+| `episodes/`, `kit/`, `resep/`, `pustaka/`, `tools/` | resep adegan, kit bersama, resep kamera dan suasana, daftar aset, alat |
+| `arsip/` | panduan lama sebelum disatukan 27 Des 2026; tidak berlaku, hanya rujukan catatan episode lama |
 
 ## Isi per episode (`episodes/NNN-nama/`)
 | File | Isi |
 |---|---|
-| `scene.ed` + `resep.txt` | adegan (resep perubahan) + nama template & sidik jari versinya |
-| `kata.js` | timing kata dari VO asli Tigor (`episodes/NNN/words.json`) |
-| `naskah.md`, `gaya.md` | tabel adegan & lembar gaya |
-| `sfx.mjs`, `assets/audio/sfx-NNN.mp3` | resep SFX dari synth seri (`engine/sfx.js`) + hasilnya |
+| `scene.ed` + `resep.txt` | adegan (resep perubahan) + nama template dan sidik jari versinya |
+| `rencana.md`, `papan-claude.md` | rencana adegan dan papan cerita |
+| `tentara.json`, `glb.txt` | orang dan geraknya; aset yang dipakai |
+| `sfx.py` (001–039: `sfx.mjs`) | resep efek suara |
+| `juri/`, `skor*.json`, `jalan.json`, `tembus.json` | catatan juri, nilai, rencana revisi, catatan tembus |
 
-VO tidak disalin: sumbernya tetap `episodes/NNN/voice.mp3`. Karakter seri diambil dari `engine/chars.js` + `engine/chars3d.js`.
-
-## Alur (dari root repo)
-```bash
-unzip -o motion-format-v3.0.0.zip -d ~/.claude/skills/          # sekali per container, zip milikmu
-motion/tools/siapkan.sh 007-pulau-run-manhattan                  # → output/mf/007-pulau-run-manhattan (dirakit)
-python3 ~/.claude/skills/motion-format/scripts/mf.py potret output/mf/007-pulau-run-manhattan --t 1,5,9
-python3 motion/tools/bangun-pub.py output/mf/007-pulau-run-manhattan output/pub/007.html   # pratinjau mandiri
-motion/tools/simpan.sh 007-pulau-run-manhattan                    # simpan balik ke motion/ sebelum commit
-```
-
-## Status
-Status semua episode: `AGENTS.md` §6 (001–023 juga di `SERAH-TERIMA.md` §3). Contoh episode perang yang disetujui user: 039 dan 041.
-
-**Sebelum pratinjau ditunjukkan ke user:** `motion/tools/gerbang.sh <EP> <folder pub>` dan daftar cek di `SERAH-TERIMA.md` §4d.
-
-**Asisten lain (mis. ChatGPT)** yang menyiapkan bahan episode: baca [`PANDUAN-PAPAN-CERITA.md`](PANDUAN-PAPAN-CERITA.md) (papan cerita, naskah, aset, SFX; perakitan & render tetap di sesi Claude).
-
-**Peta repo (branch, alat, status, karakter wajib TOKOH_V2): [`AGENTS.md`](../AGENTS.md) di root.** Lalu **mulai dari [`SERAH-TERIMA.md`](SERAH-TERIMA.md)**: aturan, pelajaran batch 1, alur kerja "aset dulu", pustaka aset, dan pekerjaan tertunda.
-Kit buatan kita (boleh di-commit): `motion/kit/` (meja, tokoh, vegetasi, kendaraan). Chromium cloud untuk `mf.py`: `motion/tools/chrome-cloud.sh`.
+Naskah, suara narator, dan waktu per kata ada di `episodes/NNN/` di akar repo; untuk 056–059 semuanya ditunjuk dari `LEMBAR.md` di folder itu.
