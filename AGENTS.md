@@ -268,6 +268,7 @@ Pelajaran dari perbandingan GPT vs Claude di 026: `motion/PANDUAN-PAPAN-CERITA.m
   - `claude/pustaka-bersama` digabung lagi 27 Des 2026 (kelima): 36 bunyi yang dinilai user kurang dibuat ulang (`motion/kit/bahan.py`, bank suara orang), semua 158 bunyi disetujui user, nilainya di `motion/resep/nilai-suara.json`.
   - `claude/pustaka-bersama` digabung lagi 27 Des 2026 (keenam): pola nilai 9 (`motion/POLA-9.md`, `pola-9.py`, catatan juri per putaran di `motion/episodes/<EP>/juri/`, dua kolom periksa diri di rencana untuk 056 ke atas).
   - `claude/pustaka-bersama` digabung lagi 27 Des 2026 (ketujuh): katalog dirapikan (nama Indonesia untuk semua gerak dan benda, pencarian kalimat biasa, `katalog/nama.json`, `nama-benda.mjs`).
+  - `claude/pustaka-bersama` digabung lagi 27 Des 2026 (kedelapan): cegah tembus (ruang tiap gerak, tabel "Orang dan jarak", cek tembus dengan tebal badan, `juri.py siap` menolak kalau masih tembus).
   - `chatgpt/eps026-pilot-paritas`.
 - Branch yang masih aktif dikerjakan sesudah tanggal itu: gabungkan `main` ke branch tersebut sebelum lanjut, supaya tidak tertinggal.
 - Pembagian kerja (24 Des 2026, permintaan user): karakter dan gerak **bola** dikerjakan di sesi sendiri, branch `claude/bola-karakter`, hanya di folder `bola/`. Branch `claude/gerak-mocap` khusus Opa Jenderal dan tentara.
