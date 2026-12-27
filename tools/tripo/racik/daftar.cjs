@@ -2,7 +2,7 @@
    nama klip: [berkas resep di racik/, fungsi di window.__racik, opsi, klip bahan tambahan selain walk + idle] */
 const r = (f, fn, o = {}, bahan = [], info) => [f, '__racik.' + fn, o, bahan, info];
 const Pk = (k, f) => (nama, catatan) => ({ k, nama, catatan: catatan + ' Racikan tanpa kredit (racik/' + f + '), belum disetujui user.' });
-const P = Pk('lokomosi', 'pindah.js'), PD = Pk('diam', 'duduk.js'), PS = Pk('sosial', 'dua.js'), PB = Pk('benda', 'benda.js');
+const P = Pk('lokomosi', 'pindah.js'), PD = Pk('diam', 'duduk.js'), PS = Pk('sosial', 'dua.js'), PB = Pk('benda', 'benda.js'), PK = Pk('kendaraan', 'kendaraan.js');
 module.exports = {
   jalan_mundur: r('pindah.js', 'mundur', {}, [], P('jalan mundur', 'Melangkah mundur 32 cm per langkah, bola kaki mendarat dulu, lengan berayun kecil. Berulang di tempat, laju di `laju`.')),
   geser_kiri: r('pindah.js', 'samping', { arah: 'kiri' }, [], P('melangkah ke samping kiri', 'Kaki kiri menjauh 28 cm, kaki kanan menyusul (1 dtk per langkah). Berulang di tempat, laju di `laju` (m per klip).')),
@@ -50,4 +50,10 @@ module.exports = {
   tarik_gerobak: r('benda.js', 'tarikGerobak', {}, [], PB('menarik gerobak', 'Berjalan di antara dua gagang, tangan memegang gagang di sisi pinggang, gerobak di belakang. Berulang 1,32 dtk, 0,45 m/dtk.')),
   angkat_peti_a: r('benda.js', 'angkatPeti', { peran: 'a' }, [], PB('mengangkat peti berdua (tokoh utama)', 'Jongkok, pegang tali di ujung peti besar, berdiri bersama pasangan sampai peti setinggi pinggang. Pasangannya angkat_peti_b, berhadapan 1,7 m.')),
   angkat_peti_b: r('benda.js', 'angkatPeti', { peran: 'b' }, [], PB('mengangkat peti berdua (pasangan)', 'Pasangan angkat_peti_a, di ujung peti yang lain (z 1,7 menghadap −z).')),
+  naik_jip: r('kendaraan.js', 'naikJip', {}, ['tripo:sit'], PK('naik jip (sisi sopir)', 'Tangan kanan memegang tiang kaca, kaki kanan masuk melewati ambang, kaki kiri menyusul, duduk di jok sopir, dua tangan ke setir. Jip = stok jip-40: pusatnya di x −1,15, z 0,1 dari titik awal tokoh, menghadap sama dengan tokoh (badan jip ada di klip).')),
+  turun_jip: r('kendaraan.js', 'naikJip', { arah: 'turun' }, ['tripo:sit'], PK('turun dari jip (sisi sopir)', 'Kebalikan naik_jip: dari duduk memegang setir sampai berdiri di samping jip. Tempat jip sama.')),
+  menyetir: r('kendaraan.js', 'menyetir', {}, ['tripo:sit'], PK('menyetir jip', 'Duduk di jok sopir jip-40, dua tangan di setir (posisi jam 10 dan 2), setir diputar ke kiri dan kanan, kepala melihat ke arah belokan. Berulang 4 dtk; setir ikut berputar di klip.')),
+  berkuda: r('kendaraan.js', 'berkuda', {}, ['tripo:sit'], PK('berkuda (jalan)', 'Duduk di pelana, kaki di sanggurdi, dua tangan memegang tali kekang; badan ikut naik-turun dan bergoyang mengikuti langkah kuda. Berulang 1,2 dtk, 1,6 m/dtk. Belum ada aset kuda di stok: badan kuda di klip berupa silinder (punggung 1,55 m), geraknya hanya naik-turun.')),
+  berunta: r('kendaraan.js', 'berunta', {}, ['tripo:sit'], PK('naik unta (jalan)', 'Duduk di pelana di atas punuk (2 m), kaki menggantung, tangan memegang tali; badan berayun lebar ke samping dan ke depan-belakang mengikuti langkah unta. Berulang 1,6 dtk, 1,3 m/dtk. Belum ada aset unta di stok: badan unta di klip berupa silinder dan bola.')),
+  mendayung: r('kendaraan.js', 'mendayung', {}, ['tripo:sit'], PK('mendayung sampan', 'Duduk di bangku sampan menghadap buritan, kaki bertumpu, dua dayung: condong ke depan, tarik sambil bersandar, bilah diangkat dan kembali. Berulang 2,4 dtk; sampan (3,6 m) dan dayung ada di klip, sampan melaju ke arah punggung tokoh.')),
 };

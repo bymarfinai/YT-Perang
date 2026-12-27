@@ -260,6 +260,24 @@ Resep `tools/tripo/racik/benda.js`. Benda diletakkan dulu (ada di `meta.benda` k
 - Batasan: pintu dan meja di klip berupa kotak; gagang `tarik_pintu` tegak. Tokoh 59 (berjanggut) minum dengan botol 2 cm dari janggut. Hasil panggang sedikit berbeda tiap kali dijalankan (bukan karena perubahan alat), jadi klip lama tidak dipanggang ulang tanpa perlu.
 - Galeri: kelompok `benda` ("Pintu & benda") ditambahkan di `tools/tripo/preset.json`; tanpa itu klipnya tidak muncul di pilihan dan uji gagal saat ganti tokoh.
 
+### Kelompok 5: kendaraan dan hewan (27 Des 2026, belum disetujui user)
+Resep `tools/tripo/racik/kendaraan.js`. Jip = stok `jip-40` (`tools/forma/kit-kendaraan-perang.mjs`), dibangun ulang sebagai kotak di `meta.benda` dengan ukuran yang sama: pusat jip di x −1,15, z 0,1 dari tokoh; lantai 51,5 cm; jok sopir 79 cm (sudut membulat r 7 cm, seperti kursi di kit); setir r 20 cm miring 48°, pusat (−0,79; 1,15; 0,31). Kuda, unta, dan sampan belum ada di stok: di klip berupa silinder dan kotak seukuran (kuda punggung 1,55 m, unta punuk 2 m, sampan 3,6 m).
+
+| Gerak | Isi |
+|---|---|
+| `naik_jip` (6,2 dtk) | dari sisi kiri jip: tangan kanan ke tiang kaca, kaki kanan naik lewat ambang, kaki kiri menyusul, turun duduk, kaki kanan ke pedal, tangan kiri bertumpu di paha lalu dua tangan ke setir |
+| `turun_jip` (6,2 dtk) | kebalikan `naik_jip` |
+| `menyetir` (siklus 4 dtk) | duduk di jok, tumit di lantai dan ujung kaki di pedal, dua tangan di pelek setir yang berputar ±0,5 rad, kepala ikut menoleh |
+| `berkuda` (siklus 1,2 dtk, 1,6 m/dtk) | duduk di pelana, kaki di sanggurdi, tangan memegang tali kekang; badan naik-turun dan bergoyang mengikuti langkah |
+| `berunta` (siklus 1,6 dtk, 1,3 m/dtk) | duduk di pelana di atas punuk, kaki menggantung; ayunan ke samping dan ke depan-belakang lebih lebar |
+| `mendayung` (siklus 2,4 dtk) | duduk di bangku sampan menghadap buritan, kaki bertumpu; condong ke depan, bilah masuk air, tarik sambil bersandar, bilah diangkat dan kembali. Sampan melaju ke arah punggung tokoh |
+
+- **Jok untuk tokoh tebal (alat baru).** `meta.jok = [x0, x1, z0, z1, y]` (meter): galeri mengangkat tokoh yang paha atau pantatnya lebih tebal dari cetakan sampai kulitnya di atas dudukan itu, paling tinggi 7 cm (`YTGerakLapis.siapkanAngkat(..., { kotak })`, kulit 12 cm di bawah dudukan, mis. betis, tidak dihitung). Cetakan tidak terangkat. Di adegan dengan jok sungguhan, pakai angka yang sama.
+- `uji-racik.cjs --rinci` sekarang juga menulis titik sol yang paling bergeser dan benda yang disentuhnya.
+- Uji 27 Des 2026: keenam klip lulus di cetakan, `pejuang`, `inggris`, `baret`, dan 74. Hewan dan sampan juga lulus di 66 dan 99; `menyetir` di 66 dan 99 lebih 0,1 cm dari batas (1,6 cm).
+- Batasan (belum lulus): tokoh 4 (barang gantung di pinggang) menembus jok dan bangku 2–5 cm; tokoh 59 (`raja`, mantel panjang) menembus pelana dan bangku 2–3 cm, dan lututnya kena dasbor jip; tokoh 99 lututnya kena dasbor saat `naik_jip`/`turun_jip` (6 cm); 66 dan 99 ambles 2 cm ke bangku sampan. Kabin jip-40 memang sempit: tokoh berbadan besar perlu jok dimundurkan di adegan. `duduk_kursi` di 59 juga sudah 2,2 cm sejak kelompok 2. Ujung sepatu kanan menyentuh dinding jip 0,9 cm saat naik.
+- Galeri: kelompok `kendaraan` ("Kendaraan & hewan") di `tools/tripo/preset.json`.
+
 ## Urutan per frame
 ```js
 const GL = YTGerakLapis, R = GL.rig(THREE, model);

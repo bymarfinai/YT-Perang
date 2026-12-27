@@ -43,13 +43,13 @@ const RINCI = process.argv.includes('--rinci');   // --rinci: tulis juga titik k
       for (let fr = 0; fr < N; fr++) { const t = Math.min(fr / 30, dur); __set(t); R.sm.skeleton.update(); const geser = laju ? laju.clone().multiplyScalar(t / dur) : null, K2 = M2 ? kaps() : null;
         const sentuh = { Left: [9, 9], Right: [9, 9] }, ttk = { Left: [null, null], Right: [null, null] };
         for (const q of titik) { q.m.getVertexPosition(q.i, v); v.applyMatrix4(q.m.matrixWorld).multiplyScalar(k); q.p = v.clone(); if (geser) q.p.add(geser); const [dd, dAll] = sdf(v, t, q.bag), d = -dd * 100;
-          if (q.sol) { const e = sentuh[q.sisi], c = q.depan ? 1 : 0; if (dAll < e[c]) { e[c] = dAll; ttk[q.sisi][c] = q; } if (d > r.sol) { r.sol = d; r.tSol = t; r.bagSol = q.bag; } }
+          if (q.sol) { const e = sentuh[q.sisi], c = q.depan ? 1 : 0; if (dAll < e[c]) { e[c] = dAll; ttk[q.sisi][c] = q; } if (d > r.sol) { r.sol = d; r.tSol = t; r.bagSol = q.bag + (RINCI ? '/' + kena + ' di ' + v.toArray().map(x => x.toFixed(3)) : ''); } }
           else if (d > r.badan) { r.badan = d; r.tBadan = t; r.bagBadan = q.bag + '/' + kena + (RINCI ? ' di ' + v.toArray().map(x => x.toFixed(3)) : ''); }
           if (K2 && !(reS && reS.test(q.bag))) for (const c of K2) { const x = -dKap(v, c) * 100; if (x > r.orang) { r.orang = x; r.tOrang = t; r.bagOrang = q.bag + '→' + c[3]; } } }
         for (const s of ['Left', 'Right']) { const L0 = lalu[s], hb = sentuh[s][1], ht = sentuh[s][0], qb = ttk[s][1], qt = ttk[s][0];
           if (L0) { if (hb < .008) r.napak++; const dist = q => q ? Math.abs(sdf(q.p.clone().sub(geser || new T.Vector3()), t, q.bag)[1]) : 9;
-            if (L0.hb < .004 && L0.qb && dist(L0.qb) < .004) { const d = Math.hypot(L0.qb.p.x - L0.bl.x, L0.qb.p.z - L0.bl.z) * 100; if (d > r.geserBola) { r.geserBola = d; r.tBola = t; r.sBola = s; } }
-            if (L0.ht < .004 && L0.qt && dist(L0.qt) < .004) { const d = Math.hypot(L0.qt.p.x - L0.tm.x, L0.qt.p.z - L0.tm.z) * 100; if (d > r.geserTumit) { r.geserTumit = d; r.tTumit = t; r.sTumit = s; } } }
+            if (L0.hb < .004 && L0.qb && dist(L0.qb) < .004) { const d = Math.hypot(L0.qb.p.x - L0.bl.x, L0.qb.p.z - L0.bl.z) * 100; if (d > r.geserBola) { r.geserBola = d; r.tBola = t; r.sBola = s + (RINCI ? '/' + kena + ' di ' + L0.qb.p.toArray().map(x => x.toFixed(3)) : ''); } }
+            if (L0.ht < .004 && L0.qt && dist(L0.qt) < .004) { const d = Math.hypot(L0.qt.p.x - L0.tm.x, L0.qt.p.z - L0.tm.z) * 100; if (d > r.geserTumit) { r.geserTumit = d; r.tTumit = t; r.sTumit = s + (RINCI ? '/' + kena + ' di ' + L0.qt.p.toArray().map(x => x.toFixed(3)) : ''); } } }
           lalu[s] = { bl: qb && qb.p.clone(), tm: qt && qt.p.clone(), hb, ht, qb, qt }; } }
       const tanpaPijak = KL.tanpaPijak;   // klip yang memang tidak menapak (berbaring, digendong, berkuda): syarat menapak tidak dipakai
       r.gagal = [r.sol > BATAS.sol && 'sol', r.badan > BATAS.badan && 'badan', r.orang > BATAS.orang && 'orang', (r.geserBola > BATAS.geser || r.geserTumit > BATAS.geser) && 'geser', !tanpaPijak && r.napak < N * .5 && 'tidak-menapak'].filter(Boolean);

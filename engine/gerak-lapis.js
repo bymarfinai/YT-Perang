@@ -369,11 +369,13 @@
     return kal;
   }
   // klip racikan rendah (merangkak, merayap): tokoh lain yang lebih tebal dari cetakan diangkat secukupnya supaya badannya tidak masuk tanah.
+  // Dipakai juga untuk duduk di jok/pelana (meta.jok): tokoh yang lebih tebal diangkat supaya pantat dan pahanya tidak ambles ke dudukan.
   // pasang(t) memasang pose klip; hasilnya fungsi t → tinggi angkat (satuan model), dilebarkan lalu dihaluskan seperti angkatSol.
   function siapkanAngkat(R, pasang, durasi, o = {}) {
     if (!R.badan) return () => 0; const SG = .05, fps = 30, siklus = !!o.siklus, N = Math.max(2, Math.round(durasi * fps) + (siklus ? 0 : 1)), x = q => siklus ? ((q % N) + N) % N : jepit(q, 0, N - 1), L = Math.ceil(2 * SG * fps), waktu = i => i * durasi / (siklus ? N : N - 1), d = [];
-    const { model, THREE } = R, v = new THREE.Vector3(), M = new THREE.Matrix4(), ms = []; model.traverse(m => { if (m.isMesh && m.visible) ms.push(m); });   // semua kulit yang kelihatan, termasuk jubah dan kain
-    const rendah = () => { model.updateMatrixWorld(true); const inv = model.matrixWorld.clone().invert(); let mn = Infinity; for (const m of ms) { if (m.isSkinnedMesh) m.skeleton.update(); M.copy(inv).multiply(m.matrixWorld); const n = m.geometry.attributes.position.count; for (let i = 0; i < n; i += 3) { m.isSkinnedMesh ? m.getVertexPosition(i, v) : v.fromBufferAttribute(m.geometry.attributes.position, i); mn = Math.min(mn, v.applyMatrix4(M).y); } } return mn - (R.sol ? R.sol.lantai : 0); };
+    // o.kotak = [x0, x1, z0, z1, y, bawah] (satuan dunia = meter / R.k, seperti benda klip); kulit di bawah 'bawah' (betis yang menggantung di tepi jok) tidak dihitung: hanya kulit di atas kotak itu yang diukur, terhadap tinggi y (jok, pelana, bangku), bukan lantai
+    const { model, THREE } = R, v = new THREE.Vector3(), M = new THREE.Matrix4(), ms = [], kt = o.kotak; model.traverse(m => { if (m.isMesh && m.visible) ms.push(m); });   // semua kulit yang kelihatan, termasuk jubah dan kain
+    const rendah = () => { model.updateMatrixWorld(true); const inv = model.matrixWorld.clone().invert(); let mn = Infinity; for (const m of ms) { if (m.isSkinnedMesh) m.skeleton.update(); kt ? M.copy(m.matrixWorld) : M.copy(inv).multiply(m.matrixWorld); const n = m.geometry.attributes.position.count; for (let i = 0; i < n; i += 3) { m.isSkinnedMesh ? m.getVertexPosition(i, v) : v.fromBufferAttribute(m.geometry.attributes.position, i); v.applyMatrix4(M); if (kt && (v.x < kt[0] || v.x > kt[1] || v.z < kt[2] || v.z > kt[3] || v.y < kt[5])) continue; mn = Math.min(mn, v.y); } } return mn - (kt ? kt[4] : R.sol ? R.sol.lantai : 0); };
     for (let i = 0; i < N; i++) { pasang(waktu(i)); d.push(Math.max(0, -rendah() + (o.sela || 0))); }
     if (Math.max(...d) <= 0) return () => 0;
     const lebar = d.map((_, i) => { let m = 0; for (let q = -L; q <= L; q++) m = Math.max(m, d[x(i + q)]); return m; });
