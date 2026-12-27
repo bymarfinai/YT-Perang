@@ -25,14 +25,16 @@ Dipisah dari `AGENTS.md` (26 Des 2026) karena berkas itu ikut terbaca juri, pada
 
 **054–059:** sesi 054–056 diarsipkan 26 Des atas permintaan user (belum ada isinya). Mulai lagi di sesi baru hanya kalau user meminta. Naskah, suara, dan aset yang disetujui tetap ada.
 
-## Uji ukur alur juri baru: episode 055 dibuat ulang (belum dikerjakan)
-Pertanyaannya: apakah nilai lembar kasar meramal nilai jadi, dan berapa ongkosnya. Diisi sesi 055 baru dari `juri.py banding <EP>` dan skill `/token`. Sebelum ada buktinya, juri penuh tetap ada.
+## Uji ukur alur juri baru: episode 055 dibuat ulang (27 Des, berhenti di lembar kasar)
+Pertanyaannya: apakah nilai lembar kasar meramal nilai jadi, dan berapa ongkosnya. Diisi sesi 055 (branch `claude/eps-055-alur-baru`, model Opus 5.5) dari `juri.py nilai --kasar` dan skill `/token` (angka token sesi kumulatif, termasuk agen juri; biaya = tarif API).
 
 | Tahap | Nilai | Sudut berani | Ongkos (token / biaya) | Catatan |
 |---|---|---|---|---|
-| Juri lembar kasar | – | – | – | – |
-| Revisi lembar kasar (0–2) | – | – | – | – |
-| Juri penuh | – | – | – | – |
+| Lembar kasar (rencana, tentara, 19 adegan) | – | – | 20,2 jt / $7,44 | dari 11,6 jt ($4,82) sampai 31,8 jt ($12,26) |
+| Juri lembar kasar 1 | 6,8 | 39% | 5,7 jt / $3,31 | sambil menulis `sfx.py`; wajib: adegan 2, 8, 15 tak terbaca, 9 rusak |
+| Revisi lembar kasar 1 + juri 2 | 8,1 | 58% | 8,6 + 3,0 jt / ±$7,6 | `jalan` 9,53; wajib tersisa: adegan 16 |
+| Revisi lembar kasar 2 + juri 3 | 8,1 | 42% | 6,6 + 5,3 jt / ±$4,8 | `jalan` 10,67; utas tangan → medali, api padam; sudut berani turun di bawah 50% |
+| Juri penuh | – | – | – | tidak dijalankan: lembar kasar belum 9 sesudah dua revisi, ditutup sesuai aturan, menunggu keputusan user |
 | Revisi jadi (0–1) | – | – | – | – |
 
-Beda per adegan dan korelasinya: belum ada.
+Total sampai berhenti: 64,4 jt token / $27,92 (sesi dimulai 11,6 jt / $4,82). Pelajaran: perkiraan `juri.py jalan` (9,5 dan 10,7) jauh di atas hasil (8,1 dua kali), karena ia menganggap tiap perbaikan menaikkan kedua juri ke 2; juri tetap menilai "kejadian kunci tak terlihat" (orang luka, kencing, api padam, patah dua, dapur) dan F–J di 1. Beda per adegan dan korelasinya dengan nilai jadi: belum ada (tidak sampai juri penuh).
