@@ -10,6 +10,7 @@
   "status": "script",
   "voice": "Kokoro am_michael (gratis), motion/tools/vo-gratis.py; jeda 2,2 dtk untuk gerak lambat",
   "vo_pending": false,
-  "note": "Naskah: docs/NASKAH-049-052.md atau docs/NASKAH-053-059.md. Diminta diproduksi user 26 Des 2026.",
-  "fix": {}
+  "note": "Uji 27 Des 2026: hanya 30 detik pertama. Versi penuh: voice-penuh.mp3, words-penuh.json, narasi-penuh.txt; kalau user mau lanjut, kembalikan tiga berkas itu dan hapus \"potongan\".",
+  "fix": {},
+  "potongan": 34
 }

@@ -29,7 +29,7 @@ Cara user memakainya: buka sesi baru, tulis "kerjakan 0NN, ikuti motion/PANDUAN.
 | berkas ini, utuh | semua aturan |
 | `qa/contoh-adegan/patokan-*.jpg` (empat gambar), `banding.jpg` | wujud nilai 9; yang disetujui lawan yang kurang |
 | skill motion-format: **panggil lewat alat Skill**, lalu baca `references/gaya/sejarah-3d.md` di folder skill-nya, utuh | rasa Sejarah 3D Sinematik. Kalau bertentangan dengan repo ini, repo yang menang |
-| `motion/POLA-9.md`, utuh (wajib 056 ke atas) | kesalahan yang berulang, perbaikan yang terbukti, contoh bernilai 2 |
+| `motion/POLA-9.md`, utuh (wajib 055 ke atas) | kesalahan yang berulang, perbaikan yang terbukti, contoh bernilai 2 |
 | `episodes/<EP>/LEMBAR.md` (056–059); episode lain: bagiannya di `docs/NASKAH-*.md` | naskah, jam yang habis, fakta, catatan khusus |
 | `qa/eps<NNN>/ASET-<NNN>.md` + `lembar.jpg` | benda per adegan, titik ujung laras, tempat berdiri |
 | `motion/SUDUT.md` | sudut khas yang sudah terpakai |
@@ -83,11 +83,11 @@ Contoh jadinya: `qa/contoh-adegan/rencana-039.md`, `rencana-041.md`. Di atas tab
 | 7 | down to his last bird | benda tunggal | sangkar berisi di sebelah sangkar kosong | melewati yang kosong satu demi satu sampai satu-satunya yang berisi | 3,3 | setinggi sangkar, melihat lewat jeruji sangkar kosong | tidak ada tangan | kita mengira masih banyak burung → tinggal satu | sangkar-sangkar kosong dan satu burung di sangkar terakhir | lewatCelah | kabut-hutan |
 
 - **Kamera** menyebut tempat yang nyata ("menempel di laras"), bukan "close-up" atau "dinamis". **Tangan** menyebut gagangnya; tidak ada gagang = tulis apa yang ditambahkan.
-- **Yang berubah**: `keadaan awal → keadaan akhir`, bukan gerak kamera, atau diawali `senyap` (paling banyak dua adegan). Wajib 056 ke atas, juga kolom **kejadian kunci**.
+- **Yang berubah**: `keadaan awal → keadaan akhir`, bukan gerak kamera, atau diawali `senyap` (paling banyak dua adegan). Wajib 055 ke atas, juga kolom **kejadian kunci**.
 - **Resep kamera / suasana**: nama dari katalog, atau `-` kalau buatan sendiri. Wajib 055 ke atas.
 - Rencanakan sudut berani jauh di atas 50%: 053 merencanakan 77%, jadinya 52%.
 
-**Tabel "Orang dan jarak"** (wajib 056 ke atas, dicek `cek-alur.py`): satu baris per orang per adegan, kolom pertama nama orang.
+**Tabel "Orang dan jarak"** (wajib 055 ke atas, dicek `cek-alur.py`): satu baris per orang per adegan, kolom pertama nama orang.
 
 | Orang | Adegan | Gerak | Tempat | Benda terdekat | Jarak (m) |
 |---|---|---|---|---|---|
@@ -311,6 +311,8 @@ python3 motion/tools/juri.py jalan <EP> [--kasar] --pilih "16:CS,18:E,8:A"
 - **MUNDUR** (butir yang dijaga lalu turun di kedua juri): kembalikan bagian itu saja, wajib dipilih di putaran berikutnya.
 
 **Jangan revisi tanpa akhir** (user). Begitu 9, atau user bilang cukup, episode ditutup dan temuan ringan dicatat saja.
+
+**Uji sebagian video**: `"potongan": <detik>` di `episodes/<EP>/meta.json` membuat juri melawankan bagian awal itu dengan bagian awal 039 dan 041 yang sama panjang. Hanya kalau user meminta.
 
 ## 13. Pengecekan
 

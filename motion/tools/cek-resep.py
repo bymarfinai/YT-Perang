@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Bukti sesi ini benar-benar memanggil skill motion-format dan membaca resep Sejarah 3D Sinematik.
-Yang dibaca catatan sesi (transkrip) di mesin ini, bukan pengakuan di rencana.md. Wajib untuk episode 054 ke atas (055 ke atas: juga motion/PANDUAN.md utuh; 056 ke atas: juga motion/POLA-9.md utuh):
+Yang dibaca catatan sesi (transkrip) di mesin ini, bukan pengakuan di rencana.md. Wajib untuk episode 054 ke atas (055 ke atas: juga motion/PANDUAN.md dan motion/POLA-9.md utuh):
 055 ke atas: juga sudah mencari di katalog pusat (node katalog/katalog.cjs cari …, tercatat di dist/katalog/cari.log),
 dan kalau rencana.md sudah ada, tabelnya punya kolom 'Resep kamera' dan 'Resep suasana'.
 dipanggil otomatis oleh mulai.sh, juri.py siap, dan gerbang.sh.   Pakai: cek-resep.py <EP>"""
@@ -8,7 +8,7 @@ import glob, json, os, re, sys
 EP = sys.argv[1] if len(sys.argv) > 1 else '999'
 n = re.match(r'\d+', EP)
 if not n or int(n[0]) < 54: sys.exit(0)
-skill = resep = False; pola = int(n[0]) < 56; pesan = int(n[0]) < 55   # 055 ke atas: motion/PANDUAN.md juga wajib dibaca utuh
+skill = resep = False; pola = int(n[0]) < 55; pesan = int(n[0]) < 55   # 055 ke atas: motion/PANDUAN.md dan POLA-9.md juga wajib dibaca utuh
 for f in glob.glob(os.path.expanduser('~/.claude/projects/**/*.jsonl'), recursive=True):
     for l in open(f, errors='ignore'):
         if 'motion-format' not in l and 'sejarah-3d' not in l and 'PANDUAN' not in l and 'POLA-9' not in l: continue

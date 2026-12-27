@@ -90,7 +90,25 @@ def tembus():  # 055 ke atas: orang tidak boleh menembus apa pun SEBELUM juri di
     if x['sidik'] != kini: return f'halaman berubah sesudah cek tembus terakhir, jalankan lagi: {cara}'
     if belum: return f'cek tembus baru sebagian (belum: {", ".join(belum)}), jalankan tanpa --adegan: {cara}'
     if kena: return f'masih ada yang tembus, harus NEMBUS 0 dulu: ' + '; '.join(f'{a}: {v[0]["apa"]}' + (f' (gerak {v[0]["gerak"]})' if v[0].get('gerak') else '') + (f' +{len(v) - 1} lagi' if len(v) > 1 else '') for a, v in kena.items())
+def patokan(pat, P):  # lembar dan kalimat patokan. Episode uji yang hanya bagian awal (meta.json "potongan": detik) dilawan bagian awal patokan yang sama panjang
+    F, T = sorted(glob.glob(f'{C}/patokan-{pat}-*.jpg')), f'{C}/patokan-{pat}.md'
+    if not P: return F, T
+    from PIL import Image
+    B = [l for l in open(T) if re.match(r'^\| *\d+ *\|', l)]; n, s = 0, 0
+    for l in B:
+        x = float(l.split('|')[3])
+        if s + x / 2 > P: break
+        n += 1; s += x
+    D = tempfile.mkdtemp(); out = []; w, h = 614, 370   # ukuran kotak lembar-juri.cjs, 12 kotak per lembar
+    for p, f in enumerate(F):
+        m = min(12, n - p * 12)
+        if m <= 0: break
+        L = Image.open(f); I = Image.new('RGB', (L.width, -(-m // 3) * h), (255, 255, 255))
+        for i in range(m): k = (i % 3 * w, i // 3 * h); I.paste(L.crop((*k, k[0] + w, k[1] + h)), k)
+        out.append(f'{D}/{p}.jpg'); I.save(out[-1], quality=92)
+    open(f'{D}/k.md', 'w').writelines(B[:n]); return out, f'{D}/k.md'
 def siap():
+    mt = f'{R}/episodes/{EP}/meta.json'; POT = json.load(open(mt)).get('potongan') if os.path.exists(mt) else None
     if BARU:
         if subprocess.call([sys.executable, f'{R}/motion/tools/cek-resep.py', EP]) or subprocess.call([sys.executable, f'{R}/motion/tools/cek-alur.py', EP]): sys.exit(1)
         lalu = json.load(open(SKOR)) if os.path.exists(SKOR) else {}; riw = lalu.get('riwayat', []); alasan = ''; pk = f'{ED}/skor-kasar.json'
@@ -109,7 +127,7 @@ def siap():
     for k, pat in enumerate(('039', '041'), 1):
         D = f'{M}/{k}'; os.makedirs(D); hrf = ['P', 'Q']; random.shuffle(hrf); K[str(k)] = {'patokan': pat, 'P' if hrf[0] == 'P' else 'Q': 'episode', 'Q' if hrf[0] == 'P' else 'P': 'patokan'}; ringkas = []; ada_resep = []
         for h, ep in ((hrf[0], True), (hrf[1], False)):
-            F = sorted(glob.glob(f'{O}/juri/bisu-*.jpg' if ep else f'{C}/patokan-{pat}-*.jpg')); T = f'{O}/juri/kalimat.md' if ep else f'{C}/patokan-{pat}.md'
+            F, T = (sorted(glob.glob(f'{O}/juri/bisu-*.jpg')), f'{O}/juri/kalimat.md') if ep else patokan(pat, POT)
             if not F: sys.exit('belum ada lembar: jalankan dulu  node motion/tools/lembar-juri.cjs ' + EP + (' --adegan ' + ','.join(ULANG) if ULANG else ''))
             for i, f in enumerate(F, 1): shutil.copy(f, f'{D}/{h}-bisu-{i}.jpg')
             B = baris(T); d = [float(b[2]) for b in B]; open(f'{D}/{h}-kalimat.md', 'w').write('| # | dtk | kalimat |\n|---|---|---|\n' + ''.join(f'| {b[0]} | {b[2]} | {b[3]} |\n' for b in B))
@@ -122,7 +140,7 @@ def siap():
         print(f'''\n===== PERINTAH JURI {k} (salin apa adanya ke alat Agent, general-purpose, tanpa konteks tambahan) =====
 Kamu juri video pendek sejarah (9:16, animasi 3D kartun). Ada dua video, P dan Q, dari pembuat berbeda. Kamu tidak tahu ceritanya. Folder: {D}{kasar}{ulang}
 (1) Buka HANYA semua P-bisu-*.jpg dan Q-bisu-*.jpg. Tiap kotak bernomor satu adegan: gambar awal, tengah, akhir. Tulis tebakan singkat untuk tiap nomor di P dan Q: siapa atau apa, sedang terjadi apa, apa yang berubah.
-(2) Baru sesudah semua tebakan tertulis, buka P-kalimat.md, Q-kalimat.md, kartu.md{" dan berkas -resep.jpg" if ada_resep else ""}. Nilai A sampai E dan S untuk tiap adegan dan F sampai J untuk tiap video, dengan ukuran yang persis sama untuk keduanya. A dinilai dari tebakanmu tadi, jangan diubah. Jangan membuka berkas lain, dan jangan menebak judul atau asal videonya.
+(2) Baru sesudah semua tebakan tertulis, buka P-kalimat.md, Q-kalimat.md, kartu.md{" dan berkas -resep.jpg" if ada_resep else ""}.{' Kedua video adalah bagian awal dari cerita yang lebih panjang: berhentinya belum ending, jadi G menilai utasnya sampai titik itu dan J menilai puncak yang ada di bagian ini.' if POT else ''} Nilai A sampai E dan S untuk tiap adegan dan F sampai J untuk tiap video, dengan ukuran yang persis sama untuk keduanya. A dinilai dari tebakanmu tadi, jangan diubah. Jangan membuka berkas lain, dan jangan menebak judul atau asal videonya.
 Irama: {"; ".join(sorted(ringkas))}.
 (3) Tulis {D}/skor-P.json dan {D}/skor-Q.json, bentuknya {{"adegan": {{"1": [A,B,C,D,E,S], ...}}, "episode": {{"F":0,"G":0,"H":0,"I":0,"J":0}}, "catatan": {{"nomor": "alasan singkat untuk angka di bawah 2"}}, {BENTUK_USUL}}}.
 Untuk SETIAP nilai di bawah 2 di kedua video, A sampai E, S, dan F sampai J, tulis {TULIS_USUL}.

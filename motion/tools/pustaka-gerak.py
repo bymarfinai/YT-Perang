@@ -33,7 +33,7 @@ L = ['# Pustaka gerak untuk tentara stok (jalur motion)', '',
      '- Melihat geraknya: `node tools/tripo/galeri-tripo.mjs --tambahan --perang` → `dist/gerak-tripo.html`. Aturan dan jebakan: `docs/GERAK-3D.md`.', '']
 L += ['## Ruang tiap gerak', '',
       'Kolom **Ruang** = titik terjauh badan, tangan, kaki, dan ujung laras dari pinggang di awal klip: **depan / belakang / samping / tinggi**, meter, untuk orang 1,76 m (kalikan kalau tokohnya lebih besar). "Berpindah" = badannya sendiri bergeser. Diukur sepanjang klip oleh `motion/tools/ukur-gerak.cjs` (`motion/ruang-gerak.json`), jadi bukan perkiraan.',
-      'Benda, dinding, atau orang lain harus lebih jauh dari angka itu, kecuali yang memang disentuh lewat `raih.js` atau opsi `{duduk}` / `{pegang}`. Ditulis di tabel "Orang dan jarak" di `rencana.md` dan dicek `cek-alur.py` (056 ke atas).', '']
+      'Benda, dinding, atau orang lain harus lebih jauh dari angka itu, kecuali yang memang disentuh lewat `raih.js` atau opsi `{duduk}` / `{pegang}`. Ditulis di tabel "Orang dan jarak" di `rencana.md` dan dicek `cek-alur.py` (055 ke atas).', '']
 L += ['## Gerak bersenjata (`⚔nama`)', '', 'Senapan sudah menempel di tangan, kaki menapak, anti-tembus sudah beres.', '', '| Klip | Keterangan | Dipakai | Ruang |', '|---|---|---|---|']
 for k, v in S.items():
     if k != '_': L.append('| `⚔%s` | %s | %s | %s |' % (k, sn(v).replace('|', '/')[:90], pakai.get('⚔' + k, ''), rg('⚔' + k)))

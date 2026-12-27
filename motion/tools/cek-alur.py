@@ -2,8 +2,8 @@
 """Cek alur juri (keputusan user 27 Des 2026, motion/PANDUAN.md §12), untuk episode 055 ke atas. Yang dicek alat, bukan juri:
 - nama di kolom 'Resep kamera' rencana.md memang ada, dan kode adegan itu benar-benar memanggilnya (output/mf/<EP>/juri/resep.json dari lembar-juri.cjs);
 - satu resep paling banyak 3 adegan; peringatan kalau resepnya juga dipakai episode sebelumnya atau nilai gabungannya di bawah 1,2;
-- 056 ke atas: kolom 'Yang berubah (keadaan)' dan 'Kejadian kunci di lembar kasar' terisi benar untuk tiap adegan (motion/POLA-9.md bagian 5);
-- 056 ke atas: tabel 'Orang dan jarak' (gerak, tempat, benda terdekat, jarak tiap orang) cocok dengan ruang geraknya (motion/ruang-gerak.json) dan ruang sempit memakai titik stok; untuk 055 hanya diingatkan;
+- kolom 'Yang berubah (keadaan)' dan 'Kejadian kunci di lembar kasar' terisi benar untuk tiap adegan (motion/POLA-9.md bagian 5);
+- tabel 'Orang dan jarak' (gerak, tempat, benda terdekat, jarak tiap orang) cocok dengan ruang geraknya (motion/ruang-gerak.json) dan ruang sempit memakai titik stok;
 - tiap revisi yang sudah dinilai punya rencana 'jalan ke 9' dengan perkiraan >= 9,3 (jalan.json), dan jumlah putarannya tidak lewat batas.
 Dipanggil juri.py siap dan gerbang.sh.   Pakai: cek-alur.py <EP> [--akhir]   (--akhir = gerbang akhir: lembar kasar juga harus sudah dinilai)"""
 import collections, glob, json, os, re, subprocess, sys
@@ -47,7 +47,7 @@ else:
     for a in L:
         if a.get('j') == 'kamera' and a.get('k') in pakai.values() and (a.get('nilai') or {}).get('gabung') is not None and a['nilai']['gabung'] < 1.2: ingat.append(f"resep {a['k']} bernilai rendah di episode lama (gabungan {a['nilai']['gabung']:.1f})")
 kb, kk = kolom('yang berubah'), kolom('kejadian kunci')
-if int(n[0]) >= 56 or kb is not None or kk is not None:   # periksa diri terhadap POLA-9.md
+if int(n[0]) >= 55 or kb is not None or kk is not None:   # periksa diri terhadap POLA-9.md
     for nm, K in (('Yang berubah (keadaan)', kb), ('Kejadian kunci di lembar kasar', kk)):
         if K is None: salah.append(f"rencana.md belum punya kolom '{nm}' (motion/POLA-9.md bagian 5)")
     for k, v in (kb or {}).items():
@@ -109,8 +109,7 @@ def jarak():
         if k not in ada: S.append(f"adegan {k} belum ada di tabel 'Orang dan jarak' (adegan tanpa orang: | - | {k} | - | - | - | - |)")
     return S
 Jr = jarak()
-if int(n[0]) >= 56: salah += Jr
-elif Jr: ingat.append(f"{len(Jr)} catatan 'Orang dan jarak' (wajib mulai 056): {Jr[0]}")
+salah += Jr
 JL = (muat(f'{ED}/jalan.json') or {}).get('putaran', [])
 for g, batas in (('kasar', 3), ('jadi', 2)):
     S = muat(f'{ED}/skor-kasar.json' if g == 'kasar' else f'{ED}/skor.json'); riw = (S or {}).get('riwayat', [])

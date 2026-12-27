@@ -15,7 +15,7 @@ Di `motion/episodes/<EP>/tentara.json`, bagian `klip`: `"namaku": ["<klip>", dar
 ## Ruang tiap gerak
 
 Kolom **Ruang** = titik terjauh badan, tangan, kaki, dan ujung laras dari pinggang di awal klip: **depan / belakang / samping / tinggi**, meter, untuk orang 1,76 m (kalikan kalau tokohnya lebih besar). "Berpindah" = badannya sendiri bergeser. Diukur sepanjang klip oleh `motion/tools/ukur-gerak.cjs` (`motion/ruang-gerak.json`), jadi bukan perkiraan.
-Benda, dinding, atau orang lain harus lebih jauh dari angka itu, kecuali yang memang disentuh lewat `raih.js` atau opsi `{duduk}` / `{pegang}`. Ditulis di tabel "Orang dan jarak" di `rencana.md` dan dicek `cek-alur.py` (056 ke atas).
+Benda, dinding, atau orang lain harus lebih jauh dari angka itu, kecuali yang memang disentuh lewat `raih.js` atau opsi `{duduk}` / `{pegang}`. Ditulis di tabel "Orang dan jarak" di `rencana.md` dan dicek `cek-alur.py` (055 ke atas).
 
 ## Gerak bersenjata (`⚔nama`)
 

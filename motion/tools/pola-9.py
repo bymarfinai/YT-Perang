@@ -18,7 +18,7 @@ SEBAB = {
  'S': [('dari belakang badan orang', r'dari belakang|belakang yang biasa'), ('rapi tapi biasa, setinggi mata; juri minta kamera menempel di benda, rebah di lantai, atau dari mata pelakunya', r'')]}
 def sebab(h, s): return SEBAB[h][-1][0] if h == 'S' and s.startswith('usul: ') else next((n for n, p in SEBAB[h] if not p or re.search(p, s, re.I)))
 def muat(p): return json.load(open(p))
-def ep3(p): return os.path.basename(p)[:3]
+def ep3(p): return os.path.basename(p)[:3] + (' lama' if '/motion/arsip/' in p else '')   # versi yang diulang dari nol: catatannya di motion/arsip/<EP>/juri, nomor adegannya bukan milik versi baru
 def pecah(cat, nilai):  # "A: …; C: …" → per huruf; tanpa huruf → tiap huruf bernilai < 2 yang polanya cocok
     x = dict(re.findall(r'(?:^|; ?)([ABCDES]): ?(.*?)(?=; ?[ABCDES]: |$)', cat))
     if x: return x
@@ -33,7 +33,7 @@ def rencana(d):  # nomor → baris rencana.md
         elif hd and re.match(r'^\d+', b[0]): out[re.match(r'\d+', b[0])[0]] = dict(zip(hd, b))
     return out
 def selang(K, m):  # m contoh, bergantian dari tiap episode, yang terbaru dulu
-    K = sorted(K, key=lambda k: -int(k[0])); u = collections.Counter(); r = {}
+    K = sorted(K, key=lambda k: -int(k[0][:3])); u = collections.Counter(); r = {}
     for k in K: r[k] = u[k[0]]; u[k[0]] += 1
     return sorted(K, key=lambda k: r[k])[:m]
 def kol(b, *n): return next((v for k, v in b.items() if any(k.startswith(x) for x in n)), '')
@@ -41,7 +41,7 @@ def ptg(s, n): s = re.sub(r'\s+', ' ', s).strip(); return s if len(s) <= n else 
 
 def lama():
     g = lambda *a: subprocess.run(['git', '-C', R, *a], capture_output=True, text=True).stdout
-    def tulis(ep, x): p = f"{E}/{ep}/juri/{x['gerbang']}-{x['ke']}.json"; os.makedirs(os.path.dirname(p), exist_ok=True); json.dump({'episode': ep, **x}, open(p, 'w'), ensure_ascii=False, indent=1); print(os.path.relpath(p, R))
+    def tulis(ep, x): p = f"{R + '/motion/arsip/055-alur-baru' if ep[:3] == '055' else E + '/' + ep}/juri/{x['gerbang']}-{x['ke']}.json"; os.makedirs(os.path.dirname(p), exist_ok=True); json.dump({'episode': ep, **x}, open(p, 'w'), ensure_ascii=False, indent=1); print(os.path.relpath(p, R))
     t = open(f'{E}/049-u559/papan-claude.md').read()   # 049: alasan 8 adegan terlemah per putaran, dua juri
     for ke, blok in enumerate(re.findall(r'```\n(049-u559 · gerbang jadi.*?)```', t, re.S), 1):
         J = [{'patokan': q, 'adegan': {}, 'catatan': {}, 'usul': {}} for q in ('039', '041')]
@@ -72,11 +72,11 @@ def potret(ep):  # kotak adegan terbaik dari lembar juri → qa/pola-9/
         I.save(f'{R}/qa/pola-9/{ep3(d)}-{int(no):02}.jpg', quality=82)
 
 def buat():
-    U = muat(f'{R}/motion/pola-user.json'); PJ = sorted(glob.glob(f'{E}/*/juri/*.json')); C = [(ep3(os.path.dirname(os.path.dirname(p))), muat(p)) for p in PJ]
+    U = muat(f'{R}/motion/pola-user.json'); PJ = sorted(glob.glob(f'{E}/*/juri/*.json') + glob.glob(f'{R}/motion/arsip/*/juri/*.json')); C = [(ep3(os.path.dirname(os.path.dirname(p))), muat(p)) for p in PJ]
     # nilai terakhir tiap episode (terendah dari dua juri)
     S = {ep3(os.path.dirname(p)): (os.path.dirname(p), muat(p)['adegan']) for p in sorted(glob.glob(f'{E}/*/skor-kasar.json')) + sorted(glob.glob(f'{E}/*/skor.json'))}
     for ep, x in sorted(C, key=lambda c: (c[0], c[1]['gerbang'] == 'jadi', c[1]['ke'])):
-        d = glob.glob(f'{E}/{ep}-*')[0]
+        d = glob.glob(f'{R}/motion/arsip/{ep[:3]}-*' if 'lama' in ep else f'{E}/{ep}-*')[0]
         if not any(os.path.exists(f'{d}/{f}') for f in ('skor.json', 'skor-kasar.json')): S[ep] = (d, {k: [min(j['adegan'][k][i] for j in x['juri']) for i in range(6)] for k in x['juri'][0]['adegan']})
     semua = [(ep, k, v) for ep, (_, a) in S.items() for k, v in a.items()]; n = len(semua); suka = {(s['ep'], str(a)) for s in U['suka'] for a in s['adegan']}
     o = ['# Pola nilai 9: apa yang membuat adegan bernilai 2, dan apa yang menjatuhkannya', '',
@@ -135,7 +135,7 @@ def buat():
             if len(out) == 5: break
         o += ['', f'**{h} {NAMA[h]}: {jud}**', ''] + out
     o += ['', '**Disukai user dan bernilai penuh di C, E, S:** ' + (', '.join(f'{ep} no. {k}' + (f' `{nama[ep, k]}`' if nama.get((ep, k)) else '') for ep, k, v in semua if (ep, k) in suka and v[2] == v[4] == v[5] == 2) or 'belum ada') + '.']
-    o += ['', '## 5. Periksa diri di `rencana.md` (dua kolom wajib, 056 ke atas)', '',
+    o += ['', '## 5. Periksa diri di `rencana.md` (dua kolom wajib, 055 ke atas)', '',
           'Dicek `cek-alur.py`. Tidak bisa diisi = adegannya belum siap dibuat.', '',
           '| Kolom | Isinya | Salah | Benar |', '|---|---|---|---|',
           '| **Yang berubah (keadaan)** | keadaan orang, benda, atau pengetahuan kita di awal → di akhir | "kamera mendekat", "ia berjalan" | "pintu berisi tiga awak → pintu kosong, ia sendirian" |',

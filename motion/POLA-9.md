@@ -1,7 +1,7 @@
 # Pola nilai 9: apa yang membuat adegan bernilai 2, dan apa yang menjatuhkannya
 
 **Dibuat otomatis oleh `motion/tools/pola-9.py`, jangan disunting langsung.** Dibaca sesi episode **sebelum** menulis `rencana.md`. **Juri tidak boleh membacanya.**
-Data: 270 adegan dari 13 episode (043, 044, 045, 046, 047, 048, 049, 050, 051, 052, 053, 054, 055); alasan tertulis juri dari 3 episode (049, 054, 055), selebihnya hanya angka. Penilaian user (`motion/pola-user.json`) selalu menang atas juri.
+Data: 270 adegan dari 13 episode (043, 044, 045, 046, 047, 048, 049, 050, 051, 052, 053, 054, 055 lama); alasan tertulis juri dari 3 episode (049, 054, 055 lama), selebihnya hanya angka. Penilaian user (`motion/pola-user.json`) selalu menang atas juri.
 
 ## 1. Kata user (paling berat)
 
@@ -21,14 +21,14 @@ Kolom "di bawah 2": bagian dari 270 adegan. Kolom sebab: jumlah adegan yang alas
 
 | Kriteria | Di bawah 2 | Nilai 0 | Sebabnya (jumlah adegan, contoh) |
 |---|---|---|---|
-| **D Bersih** | 63% | 9 | 14× tangan atau genggaman tidak meyakinkan (055 no. 8: "usul: Semburan keluar dari corong ke arah api di bawah, bukan …"; 054 no. 2: "tangan lepas dari kemudi")<br>11× cacat lain (ekspresi salah nada, tertutup, pose kaku) (055 no. 7: "usul: Dinding luar dibuka dengan tepi potongan rapi, api berdiri di …"; 054 no. 13: "tentara turun tangga tanpa pegangan")<br>9× melayang, menembus, atau menempel di tempat yang salah (055 no. 1: "usul: Hilangkan lidah api yang terpotong di tepi kiri dan benda …"; 049 no. 9: "tumpukan buku seperti melayang")<br>7× muka, kepala, atau benda terpotong tepi gambar (055 no. 3: "usul: Muka utuh di dalam bingkai (tidak terpotong tepi kanan), alis …"; 049 no. 1: "kepala terpotong dan tiga bidikan bersaing") |
-| **S Sudut** | 54% | 1 | 17× rapi tapi biasa, setinggi mata; juri minta kamera menempel di benda, rebah di lantai, atau dari mata pelakunya (055 no. 1: "usul: Kamera menempel di luar ambang pintu menghadap ke dalam: …"; 049 no. 11: "setinggi mata")<br>3× dari belakang badan orang (049 no. 21: "dari belakang, biasa"; 049 no. 15: "dari belakang, biasa") |
-| **C Kejadian** | 53% | 11 | 20× hanya bergerak, berdiri, atau berpindah; keadaan orang dan bendanya tetap (055 no. 1: "usul: Awalnya tiga awak berdiri di pintu, lalu tinggal dua, akhirnya …"; 054 no. 16: "ancaman tenggelam kurang terasa") |
-| **B Satu pusat** | 51% | 0 | 16× beberapa hal bersaing di layar; juri minta sisanya disingkirkan (055 no. 1: "usul: Pintu lompat yang terang di tengah layar dengan siluet …"; 049 no. 1: "kepala terpotong dan tiga bidikan bersaing")<br>14× pusatnya terlalu kecil, jauh, atau gelap (055 no. 6: "usul: Muka dan kedua tangan Smith keluar dari lubang palka di tengah …"; 054 no. 16: "kapalnya menyatu dengan perusak")<br>6× benda atau muka penting tertutup kepala atau badan orang lain (055 no. 17: "usul: Pesawat besar memenuhi lebar layar dan garis patahnya di …"; 049 no. 10: "belakang kepala menutup serah terima buku") |
-| **E Baru** | 29% | 2 | 15× mengulang jenis gambar atau benda dari adegan sebelumnya (055 no. 3: "usul: Ganti close-up muka dengan badan orang luka terbaring penuh di …"; 054 no. 18: "mirip adegan 7") |
-| **A Terbaca** | 17% | 1 | 19× kejadian yang disebut kalimatnya tidak kelihatan (luka, api padam, lompat, isi peti) (055 no. 1: "usul: Smith di depan dengan api di belakangnya, tiga awak melompat …"; 054 no. 8: "ucapannya tidak terbaca tanpa suara") |
+| **D Bersih** | 63% | 9 | 14× tangan atau genggaman tidak meyakinkan (055 lama no. 8: "usul: Semburan keluar dari corong ke arah api di bawah, bukan …"; 054 no. 2: "tangan lepas dari kemudi")<br>11× cacat lain (ekspresi salah nada, tertutup, pose kaku) (055 lama no. 7: "usul: Dinding luar dibuka dengan tepi potongan rapi, api berdiri di …"; 054 no. 13: "tentara turun tangga tanpa pegangan")<br>9× melayang, menembus, atau menempel di tempat yang salah (055 lama no. 1: "usul: Hilangkan lidah api yang terpotong di tepi kiri dan benda …"; 049 no. 9: "tumpukan buku seperti melayang")<br>7× muka, kepala, atau benda terpotong tepi gambar (055 lama no. 3: "usul: Muka utuh di dalam bingkai (tidak terpotong tepi kanan), alis …"; 049 no. 1: "kepala terpotong dan tiga bidikan bersaing") |
+| **S Sudut** | 54% | 1 | 17× rapi tapi biasa, setinggi mata; juri minta kamera menempel di benda, rebah di lantai, atau dari mata pelakunya (055 lama no. 1: "usul: Kamera menempel di luar ambang pintu menghadap ke dalam: …"; 049 no. 11: "setinggi mata")<br>3× dari belakang badan orang (049 no. 21: "dari belakang, biasa"; 049 no. 15: "dari belakang, biasa") |
+| **C Kejadian** | 53% | 11 | 20× hanya bergerak, berdiri, atau berpindah; keadaan orang dan bendanya tetap (055 lama no. 1: "usul: Awalnya tiga awak berdiri di pintu, lalu tinggal dua, akhirnya …"; 054 no. 16: "ancaman tenggelam kurang terasa") |
+| **B Satu pusat** | 51% | 0 | 16× beberapa hal bersaing di layar; juri minta sisanya disingkirkan (055 lama no. 1: "usul: Pintu lompat yang terang di tengah layar dengan siluet …"; 049 no. 1: "kepala terpotong dan tiga bidikan bersaing")<br>14× pusatnya terlalu kecil, jauh, atau gelap (055 lama no. 6: "usul: Muka dan kedua tangan Smith keluar dari lubang palka di tengah …"; 054 no. 16: "kapalnya menyatu dengan perusak")<br>6× benda atau muka penting tertutup kepala atau badan orang lain (055 lama no. 17: "usul: Pesawat besar memenuhi lebar layar dan garis patahnya di …"; 049 no. 10: "belakang kepala menutup serah terima buku") |
+| **E Baru** | 29% | 2 | 15× mengulang jenis gambar atau benda dari adegan sebelumnya (055 lama no. 3: "usul: Ganti close-up muka dengan badan orang luka terbaring penuh di …"; 054 no. 18: "mirip adegan 7") |
+| **A Terbaca** | 17% | 1 | 19× kejadian yang disebut kalimatnya tidak kelihatan (luka, api padam, lompat, isi peti) (055 lama no. 1: "usul: Smith di depan dengan api di belakangnya, tiga awak melompat …"; 054 no. 8: "ucapannya tidak terbaca tanpa suara") |
 
-Nilai seluruh video (F sampai J) yang tertahan di bawah 2 pada penilaian terakhir: 055: G Utas dan penutup 1/1, H Suasana 1/1, I Irama 1/2, J Puncak 1/1.
+Nilai seluruh video (F sampai J) yang tertahan di bawah 2 pada penilaian terakhir: 055 lama: G Utas dan penutup 1/1, H Suasana 1/1, I Irama 1/2, J Puncak 1/1.
 
 ### Yang menembus, dan sebabnya
 
@@ -51,22 +51,22 @@ Gerak yang paling sering tembus: `tripo:look_around` (1), `tripo:idle` (1), `⚔
 
 ## 3. Perbaikan yang terbukti menaikkan nilai, dan yang tidak
 
-Dari 30 perbaikan yang diusulkan juri, dikerjakan, lalu dinilai ulang juri baru (055). "Berhasil" = kedua juri memberi nilai yang dijanjikan.
+Dari 30 perbaikan yang diusulkan juri, dikerjakan, lalu dinilai ulang juri baru (055 lama). "Berhasil" = kedua juri memberi nilai yang dijanjikan.
 
 | Kriteria | Berhasil | Yang berhasil | Yang gagal walau dikerjakan |
 |---|---|---|---|
-| **A Terbaca** | 5 dari 5 | 055 no. 1: Smith di depan dengan api di belakangnya, tiga awak melompat satu per satu lewat pintu samping, parasut ketiganya terlihat di …<br>055 no. 16: Lidah api terakhir di papan hangus mengecil dan padam, tinggal asap tipis dan Smith terduduk di belakangnya | - |
-| **B Satu pusat** | 3 dari 6 | 055 no. 13: Smith berdiri di tengah layar di ketiga potongan dengan angka menit di atasnya; selongsong dekat lensa dikurangi<br>055 no. 15: Siluet punggung Smith di tengah dengan uap terang di depannya; peti abu-abu dan senapan disingkirkan | 055 no. 1: Pintu lompat yang terang di tengah layar dengan siluet pelompat; senapan dan peti dikeluarkan dari depan kamera<br>055 no. 17: Pesawat besar memenuhi lebar layar dan garis patahnya di tengah; asap tidak menutup patahan |
-| **C Kejadian** | 5 dari 6 | 055 no. 1: Awalnya tiga awak berdiri di pintu, lalu tinggal dua, akhirnya pintu kosong dan Smith sendirian<br>055 no. 13: Dari 30 ke 90 menit: muka makin hitam oleh jelaga, lengan baju sobek, bahu turun, dan tumpukan selongsong di lantai meninggi | 055 no. 2: Smith mencondongkan badan keluar pintu dan satu kakinya sudah di udara, lalu ia menoleh ke dalam, menarik kaki dan mundur dari … |
-| **D Bersih** | 1 dari 6 | 055 no. 15: Lingkaran putih pipih diganti uap lembut yang naik dari api, dan ubun-ubun Smith utuh di dalam bingkai | 055 no. 19: Medali digenggam tangan perwira, tidak melayang; tangan Smith memegang piring dengan benar dan ruangan cukup terang sampai akhir<br>055 no. 1: Hilangkan lidah api yang terpotong di tepi kiri dan benda melayang di atas; api utuh menyala di lantai belakang Smith |
-| **S Sudut** | 1 dari 4 | 055 no. 2: Dari mata Smith: ujung sepatunya di ambang pintu, laut jauh di bawah, tiga parasut kecil menjauh | 055 no. 1: Kamera menempel di luar ambang pintu menghadap ke dalam: pelompat melewati lensa, Smith dan api terlihat di belakangnya<br>055 no. 16: Kamera menempel di papan setinggi api terakhir, muka Smith yang berjelaga terlihat tepat di baliknya saat api padam |
+| **A Terbaca** | 5 dari 5 | 055 lama no. 1: Smith di depan dengan api di belakangnya, tiga awak melompat satu per satu lewat pintu samping, parasut ketiganya terlihat di …<br>055 lama no. 16: Lidah api terakhir di papan hangus mengecil dan padam, tinggal asap tipis dan Smith terduduk di belakangnya | - |
+| **B Satu pusat** | 3 dari 6 | 055 lama no. 13: Smith berdiri di tengah layar di ketiga potongan dengan angka menit di atasnya; selongsong dekat lensa dikurangi<br>055 lama no. 15: Siluet punggung Smith di tengah dengan uap terang di depannya; peti abu-abu dan senapan disingkirkan | 055 lama no. 1: Pintu lompat yang terang di tengah layar dengan siluet pelompat; senapan dan peti dikeluarkan dari depan kamera<br>055 lama no. 17: Pesawat besar memenuhi lebar layar dan garis patahnya di tengah; asap tidak menutup patahan |
+| **C Kejadian** | 5 dari 6 | 055 lama no. 1: Awalnya tiga awak berdiri di pintu, lalu tinggal dua, akhirnya pintu kosong dan Smith sendirian<br>055 lama no. 13: Dari 30 ke 90 menit: muka makin hitam oleh jelaga, lengan baju sobek, bahu turun, dan tumpukan selongsong di lantai meninggi | 055 lama no. 2: Smith mencondongkan badan keluar pintu dan satu kakinya sudah di udara, lalu ia menoleh ke dalam, menarik kaki dan mundur dari … |
+| **D Bersih** | 1 dari 6 | 055 lama no. 15: Lingkaran putih pipih diganti uap lembut yang naik dari api, dan ubun-ubun Smith utuh di dalam bingkai | 055 lama no. 19: Medali digenggam tangan perwira, tidak melayang; tangan Smith memegang piring dengan benar dan ruangan cukup terang sampai akhir<br>055 lama no. 1: Hilangkan lidah api yang terpotong di tepi kiri dan benda melayang di atas; api utuh menyala di lantai belakang Smith |
+| **S Sudut** | 1 dari 4 | 055 lama no. 2: Dari mata Smith: ujung sepatunya di ambang pintu, laut jauh di bawah, tiga parasut kecil menjauh | 055 lama no. 1: Kamera menempel di luar ambang pintu menghadap ke dalam: pelompat melewati lensa, Smith dan api terlihat di belakangnya<br>055 lama no. 16: Kamera menempel di papan setinggi api terakhir, muka Smith yang berjelaga terlihat tepat di baliknya saat api padam |
 | **F Pembuka** | 1 dari 1 | Di adegan 1 api besar menyala di belakang Smith yang mukanya terlihat ketakutan saat tiga awak melompat keluar satu per satu | - |
 | **H Suasana** | 0 dari 1 | - | Bagian dalam pesawat jingga pekat sampai adegan 15, lalu tepat saat api padam di 16 berubah biru dingin dan tetap tenang di 17 … |
 | **J Puncak** | 0 dari 1 | - | Pesawat patah dua memenuhi layar dalam satu bidikan, ekor jatuh terpisah, dan di adegan 18 awak keluar dari patahan yang sama |
 
 **A (Terbaca), C (Kejadian)** gampang diangkat lewat revisi. **D (Bersih), S (Sudut)** jarang berhasil diperbaiki belakangan: harus benar sejak rencana dan bidikan pertama. (Baru dari 1 episode: petunjuk, bukan hukum.)
 
-Perkiraan lawan hasil: 055 kasar ke-2: 9.53 → 8.15 (-1.38); 055 kasar ke-3: 10.67 → 8.12 (-2.55); 055 kasar ke-4: 9.45 → 8.36 (-1.09). Rata-rata meleset -1.67: jangan mengandalkan revisi untuk mengejar jarak jauh.
+Perkiraan lawan hasil: 055 lama kasar ke-2: 9.53 → 8.15 (-1.38); 055 lama kasar ke-3: 10.67 → 8.12 (-2.55); 055 lama kasar ke-4: 9.45 → 8.36 (-1.09). Rata-rata meleset -1.67: jangan mengandalkan revisi untuk mengejar jarak jauh.
 
 ## 4. Contoh adegan yang mendapat 2
 
@@ -106,7 +106,7 @@ Tiru cara berpikirnya, bukan gambarnya. Nomor = baris `rencana.md` episode itu (
 
 **Disukai user dan bernilai penuh di C, E, S:** 052 no. 19 `habis`.
 
-## 5. Periksa diri di `rencana.md` (dua kolom wajib, 056 ke atas)
+## 5. Periksa diri di `rencana.md` (dua kolom wajib, 055 ke atas)
 
 Dicek `cek-alur.py`. Tidak bisa diisi = adegannya belum siap dibuat.
 
