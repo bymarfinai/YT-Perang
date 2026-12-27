@@ -258,6 +258,7 @@ Pelajaran dari perbandingan GPT vs Claude di 026: `motion/PANDUAN-PAPAN-CERITA.m
   - `claude/optimistic-goodall-dkc4dl` digabung lagi 27 Des 2026 (ketujuh): pustaka gerak (`motion/PUSTAKA-GERAK.md`), aturan pakai yang sudah ada dulu, kit 039 dan 041 di stok cerita, catatan 055, dan pesan pembuka sesi `motion/PESAN-SESI.md` yang dicek `cek-resep.py`.
   - `claude/optimistic-goodall-dkc4dl` digabung lagi 27 Des 2026 (kedelapan): cek per adegan lalu dicentang, gerbang akhir cukup dibaca teksnya.
   - `claude/pustaka-bersama` digabung 27 Des 2026: katalog pusat (`katalog/katalog.cjs`, ikut hook awal sesi), resep kamera dan suasana (disetujui user), kit hasil panen `bawahlaut.js` dan `salju.js`, `suasana.py`, `cek-panen.py`, serta cek katalog dan kolom resep di `cek-resep.py` untuk 056 ke atas.
+  - `claude/pustaka-bersama` digabung lagi 27 Des 2026: alur juri baru (lembar kasar, juri penuh, "jalan ke 9"), `cek-alur.py`, dan muka tokoh bernama boleh tampil.
   - `chatgpt/eps026-pilot-paritas`.
 - Branch yang masih aktif dikerjakan sesudah tanggal itu: gabungkan `main` ke branch tersebut sebelum lanjut, supaya tidak tertinggal.
 - Pembagian kerja (24 Des 2026, permintaan user): karakter dan gerak **bola** dikerjakan di sesi sendiri, branch `claude/bola-karakter`, hanya di folder `bola/`. Branch `claude/gerak-mocap` khusus Opa Jenderal dan tentara.
