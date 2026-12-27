@@ -107,7 +107,8 @@ Aturan memakainya ada di `motion/PANDUAN.md`; di sini hanya alat dan letaknya. A
 | Mulai episode, potret, rakit suara, urai ulang | `siap-alat.sh`, `mulai.sh`, `intip.sh`, `suara.sh`, `ep-urai.py`, `siapkan.sh`, `simpan.sh` |
 | **Gerbang sebelum pratinjau** (narator sejajar, resep, titik rusak, gerak, tembus, halaman) | `gerbang.sh <EP> <folder pub>` |
 | Cek satu-satu | `cek-vo.py`, `cek-titik.cjs`, `cek-gerak.cjs`, `cek-tembus.cjs`, `cek-orang.cjs`, `cek-bidikan.cjs`, `cek-campur.py`, `cek-pub.cjs`; jaring terbalik: `tools/forma/cek-balik.py` |
-| Cegah tembus | `ukur-gerak.cjs` → `motion/ruang-gerak.json`; `titik.mjs <kunci>` |
+| **Ukur ruang** sebelum menulis adegan: titik berdiri, jangkauan tangan, satu ukuran badan | `ukur-ruang.cjs <EP>` (membaca `ruang.json` episodenya); `titik.mjs <kunci>`; ruang tiap gerak: `ukur-gerak.cjs` → `motion/ruang-gerak.json` |
+| **Lembar kit**, satu halaman cara pakai semua kit | `motion/LEMBAR-KIT.md` |
 | **Juri dan kartu skor** (minimal 9) | `lembar-juri.cjs`, `juri.py` (`siap`, `nilai`, `jalan`, `usul`, `banding`), `cek-alur.py`; pola: `pola-9.py` → `motion/POLA-9.md` |
 | Syarat sesi (skill, panduan, pola, katalog sudah dibaca) | `cek-resep.py`, dipanggil otomatis |
 | Panen di akhir episode | `cek-panen.py` |

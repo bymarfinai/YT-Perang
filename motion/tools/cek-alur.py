@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Cek alur juri (keputusan user 27 Des 2026, motion/PANDUAN.md §12), untuk episode 055 ke atas. Yang dicek alat, bukan juri:
 - nama di kolom 'Resep kamera' rencana.md memang ada, dan kode adegan itu benar-benar memanggilnya (output/mf/<EP>/juri/resep.json dari lembar-juri.cjs);
-- satu resep paling banyak 3 adegan; peringatan kalau resepnya juga dipakai episode sebelumnya atau nilai gabungannya di bawah 1,2;
+- satu resep paling banyak 3 adegan (056 ke atas 2, dan shot baru paling banyak 30% dengan alasan 'baru: …'); peringatan kalau resepnya juga dipakai episode sebelumnya atau nilai gabungannya di bawah 1,2;
 - 056 ke atas: kolom 'Yang berubah (keadaan)' dan 'Kejadian kunci di lembar kasar' terisi benar untuk tiap adegan (motion/POLA-9.md bagian 5);
-- 056 ke atas: tabel 'Orang dan jarak' (gerak, tempat, benda terdekat, jarak tiap orang) cocok dengan ruang geraknya (motion/ruang-gerak.json) dan ruang sempit memakai titik stok; untuk 055 hanya diingatkan;
+- 056 ke atas: tabel 'Orang dan tempat' lengkap, dan tiap orang di ruang sempit sudah diukur dan MUAT (ukur-ruang.cjs → motion/episodes/<EP>/ruang-hasil.json); 055 memakai tabel lama 'Orang dan jarak' dan hanya diingatkan;
 - tiap revisi yang sudah dinilai punya rencana 'jalan ke 9' dengan perkiraan >= 9,3 (jalan.json), dan jumlah putarannya tidak lewat batas.
 Dipanggil juri.py siap dan gerbang.sh.   Pakai: cek-alur.py <EP> [--akhir]   (--akhir = gerbang akhir: lembar kasar juga harus sudah dinilai)"""
-import collections, glob, json, os, re, subprocess, sys
+import collections, glob, hashlib, json, os, re, subprocess, sys
 R = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../..')); EP = sys.argv[1]; n = re.match(r'\d+', EP)
 if not n or int(n[0]) < 55: sys.exit(0)
 ED = (glob.glob(f'{R}/motion/episodes/{EP}') or glob.glob(f'{R}/motion/episodes/{EP[:3]}-*') or [f'{R}/motion/episodes/{EP}'])[0]
@@ -25,7 +25,12 @@ def kolom(nama):
 rk = kolom('resep kamera')
 if rk is None: salah.append("rencana.md belum ada atau belum punya kolom 'Resep kamera'")
 else:
-    kenal = re.findall(r"^\s{4}(\w+): \{ nama: '", open(f'{R}/motion/kit/resep-kamera.js').read(), re.M); pakai = {k: v for k, v in rk.items() if v not in ('', '-', '—')}
+    kenal = re.findall(r"^\s{4}(\w+): \{ nama: '", open(f'{R}/motion/kit/resep-kamera.js').read(), re.M); U56 = int(n[0]) >= 56; pakai = {k: v for k, v in rk.items() if v not in ('', '-', '—') and not v.lower().startswith('baru')}
+    if U56:
+        BR = [k for k in rk if k not in pakai]
+        for k in BR:
+            if len(re.sub(r'^baru\W*', '', rk[k].lower())) < 8: salah.append(f"adegan {k}: shot buatan sendiri harus ditulis 'baru: <alasannya>' (PANDUAN.md §4)")
+        if len(BR) > .3 * len(rk) + .5: salah.append(f'{len(BR)} dari {len(rk)} adegan memakai shot baru (paling banyak 3 dari 10). Ambil dari library: motion/LEMBAR-KIT.md')
     for k, v in pakai.items():
         if v not in kenal: salah.append(f"adegan {k}: resep '{v}' tidak ada di resep-kamera.js")
     J = f'{R}/output/mf/{EP}/juri/resep.json'; kode = muat(J)
@@ -36,9 +41,9 @@ else:
         for k, v in pakai.items():
             if v in kenal and v not in kode.get(k, []): salah.append(f"adegan {k}: rencana menulis resep {v}, kodenya memakai {', '.join(kode.get(k, [])) or 'tidak satu pun resep'}")
         for k, v in kode.items():
-            if rk.get(k, '-') in ('', '-', '—'): salah.append(f"adegan {k}: kode memakai resep {', '.join(v)}, tapi rencana.md menulis '-'")
+            if k in rk and k not in pakai or k not in rk: salah.append(f"adegan {k}: kode memakai resep {', '.join(v)}, tapi rencana.md tidak menulisnya")
     for v, c in collections.Counter(pakai.values()).items():
-        if c > 3: salah.append(f'resep {v} dipakai {c} adegan (paling banyak 3)')
+        if c > (2 if U56 else 3): salah.append(f'resep {v} dipakai {c} adegan (paling banyak {2 if U56 else 3})')
     asal = muat(f'{R}/motion/resep/asal.json', {}); lama = [e for e in asal if e.isdigit() and int(e) < int(n[0])]
     if lama:
         s = max(lama); sama = {x.get('kamera') for x in asal[s]} & set(pakai.values())
@@ -71,7 +76,7 @@ def jarak():
         if b[0].lower() == 'orang': hd = [x.lower() for x in b]
         elif hd and not set(b[0]) <= set('-: '): T.append(dict(zip(hd, b)))
         elif hd and b[0] in ('-', '—'): T.append(dict(zip(hd, b)))
-    if not T: return ["rencana.md belum punya tabel 'Orang dan jarak' (bentuknya di motion/PANDUAN.md §4)"]
+    if not T: return ["rencana.md belum punya tabel 'Orang dan tempat' (bentuknya di motion/PANDUAN.md §4)"]
     RG = muat(f'{R}/motion/ruang-gerak.json', {}); KL = (muat(f'{ED}/tentara.json') or {}).get('klip', {}); S, titik = [], {}
     g = lambda b, n: next((v for k, v in b.items() if k.startswith(n)), '').replace('`', '').strip()
     aset = lambda t: re.findall(r'[a-z0-9]+(?:-[a-z0-9]+)+', t.split(':', 1)[1]) if ':' in t else []
@@ -79,7 +84,7 @@ def jarak():
     if kunci:
         try: titik = json.loads(subprocess.run(['node', f'{R}/motion/tools/titik.mjs', '--json', *kunci], capture_output=True, text=True, timeout=90).stdout)
         except Exception as e: S.append(f'titik stok tidak terbaca ({e})')
-    ada = set()
+    ada = set(); PERLU = []
     for b in T:
         no, o, gr, tp, dk, jr = g(b, 'adegan'), g(b, 'orang'), g(b, 'gerak'), g(b, 'tempat'), g(b, 'benda'), g(b, 'jarak'); ada.update(re.findall(r'\d+', no)); W = f"adegan {no or '?'} ({o})"
         if o in ('-', '—', ''): continue   # adegan tanpa orang
@@ -97,6 +102,9 @@ def jarak():
                 if pn and not t: S.append(f"{W}: sebut titiknya, mis. '{next(iter(pn))}[0]' (node motion/tools/titik.mjs {A[0]})")
                 elif t and not (isinstance(P.get(t[1]), list) and int(t[2]) < len(P[t[1]])): S.append(f"{W}: {A[0]} tidak punya titik {t[0]}; yang ada: {', '.join(f'{x}[0..{n - 1}]' for x, n in pn.items()) or 'belum ada'}")
             elif 'tanpa titik' not in tp.lower(): S.append(f"{W}: benda di '{tp[:50]}' tidak ada di stok; tulis kuncinya yang benar, atau 'tanpa titik stok' kalau ruangnya dibangun sendiri")
+        if int(n[0]) >= 56:   # jarak tidak ditulis tangan lagi: diukur ukur-ruang.cjs
+            if sempit and 'tanpa titik' not in tp.lower(): PERLU.append((no, o))
+            continue
         if ikat: continue
         if not dk or dk in ('-', '—'): S.append(f"{W}: benda terdekat kosong (dinding, orang, dan perabot ikut dihitung)"); continue
         x = re.search(r'(\d+(?:[.,]\d+)?)', jr)
@@ -106,7 +114,16 @@ def jarak():
         if a == 'atas' and d < 1.2: q = max(0, q - 1.76)   # jarak di atas kepala, bukan tinggi langit-langit
         if d <= q: S.append(f"{W}: {nm} butuh {q:.2f} m{' ' + a if a else ''}, tapi {dk} cuma {d:.2f} m. Mundurkan orangnya, ganti gerak, atau sentuh dengan raih.js")
     for k in (kolom('kalimat') or rk or {}):
-        if k not in ada: S.append(f"adegan {k} belum ada di tabel 'Orang dan jarak' (adegan tanpa orang: | - | {k} | - | - | - | - |)")
+        if k not in ada: S.append(f"adegan {k} belum ada di tabel orang (adegan tanpa orang: | - | {k} | - | - | - |)")
+    HS = muat(f'{ED}/ruang-hasil.json'); RJ = f'{ED}/ruang.json'
+    if PERLU and not HS: S.append(f"{len(PERLU)} orang di ruang sempit belum diukur: isi ruang.json lalu node motion/tools/ukur-ruang.cjs {EP}")
+    elif HS:
+        if not os.path.exists(RJ) or hashlib.sha256(open(RJ, 'rb').read()).hexdigest() != HS['sidik']: S.append(f'ruang.json berubah sesudah diukur: node motion/tools/ukur-ruang.cjs {EP}')
+        H = [(set(re.findall(r'\d+', a['ad'])), a) for a in HS['adegan']]
+        for no, o in PERLU:
+            for q in re.findall(r'\d+', no):
+                if not any(q in x and a['orang'].lower() == o.lower() for x, a in H): S.append(f"adegan {q} ({o}): ruang sempit tapi belum ada di ruang.json (\"ad\": \"{q}\", \"orang\": \"{o}\")")
+        S += [f"adegan {a['ad']} ({a['orang']}): ukur-ruang bilang GANTI (tidak muat atau tangan tidak sampai)" for _, a in H if not a['ok'] and not a.get('tetap')]
     return S
 Jr = jarak()
 if int(n[0]) >= 56: salah += Jr
@@ -114,7 +131,7 @@ elif Jr: ingat.append(f"{len(Jr)} catatan 'Orang dan jarak' (wajib mulai 056): {
 JL = (muat(f'{ED}/jalan.json') or {}).get('putaran', [])
 for g, batas in (('kasar', 3), ('jadi', 2)):
     S = muat(f'{ED}/skor-kasar.json' if g == 'kasar' else f'{ED}/skor.json'); riw = (S or {}).get('riwayat', [])
-    if '--akhir' in sys.argv and g == 'kasar' and not riw: salah.append('lembar kasar belum dinilai juri (juri.py siap <EP> --kasar)')
+    if '--akhir' in sys.argv and g == 'kasar' and not riw and int(n[0]) < 56: salah.append('lembar kasar belum dinilai juri (juri.py siap <EP> --kasar)')
     if len(riw) > batas and not riw[-1].get('izin_user'): salah.append(f'{g}: {len(riw)} penilaian, batasnya {batas} (1 + {batas - 1} revisi)')
     for i in range(1, len(riw)):
         if not riw[i].get('izin_user') and not any(x['gerbang'] == g and x['dari_skor_riwayat'] == i and x['boleh'] for x in JL): salah.append(f"{g}: revisi ke-{i} tanpa rencana 'jalan ke 9' >= 9,3 (juri.py jalan)")

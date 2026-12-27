@@ -7,6 +7,7 @@
                        Kelima jari melingkar di gagangnya. Pakai ini untuk tuas, setir, gagang kanopi, pegangan senapan mesin, pistol, tali, pagar; bukan raih() dengan kepalan di dekatnya.
                        Lengan tokoh pendek: gagang di atas kepala paling tinggi sekitar setinggi mata, 0,3 m di depan. Kembalian > 0,03 = tangan TIDAK sampai: dekatkan orangnya atau gagangnya.
      rangkak(A, klip, {x, z, ry, d, fase, tanah})   merangkak dengan telapak dan lutut di tanah; klip = klip badan rebah (mis. 'tripo:swim' dibekukan). Jangan memutar klip renang di tanah.
+     turun(A, h)                         badan turun h meter, telapak tetap menapak, lutut menekuk. Dipanggil tepat sesudah A.pose(), sebelum tekuk/raih/pegang. Angkanya dari motion/tools/ukur-ruang.cjs
      pijak(A, 'Right' | 'Left', titik, {k, lutut})   telapak kaki di titik (anak tangga, bibir perahu)
    Kembalian raih/pijak = kurang jangkauan (meter); > 0,03 berarti orangnya perlu digeser. */
 const RAIH = (() => { const JR = ['Index', 'Middle', 'Pinky', 'Ring', 'Thumb'], HD = s => [s + 'Hand', ...JR.flatMap(j => [1, 2, 3, 4].map(i => s + 'Hand' + j + i))], q0 = new THREE.Quaternion(), m0 = new THREE.Matrix4(), m1 = new THREE.Matrix4();
@@ -41,6 +42,10 @@ const RAIH = (() => { const JR = ['Index', 'Middle', 'Pinky', 'Ring', 'Thumb'], 
     if (window.__KURANG && kr > .03 && (o.k ?? 1) >= 1) window.__KURANG.push([A.root, s, kr]);   /* dibaca cek-tembus.cjs: tangan tidak sampai ke gagangnya */
     jariKe(A, s, r, o.k ?? 1); return kr; }
   function pijak(A, s, titik, o = {}) { A.root.updateMatrixWorld(true); const B = tb(A), L = [s + 'UpLeg', s + 'Leg', s + 'Foot', s + 'ToeBase', s + 'Toe_End'], T = lok(A, titik); T.y += .09; if (o.k != null && o.k < 1) T.lerpVectors(B[s + 'Foot'].position, T, o.k); return dua(A, L, L, L.slice(1), T, o.lutut ? arah(A, o.lutut) : null); }
+  /* badan turun h meter (jongkok, membungkuk ke orang di lantai): telapak kaki tetap di tempatnya, lutut yang menekuk */
+  function turun(A, h, o = {}) { if (!(h > 0)) return 0; const B = tb(A); A.root.updateMatrixWorld(true); const K = ['Left', 'Right'].map(s => B[s + 'Foot'].getWorldPosition(new THREE.Vector3())); A.root.position.y -= h; A.root.updateMatrixWorld(true); let kr = 0;
+    ['Left', 'Right'].forEach((s, i) => { const L = [s + 'UpLeg', s + 'Leg', s + 'Foot', s + 'ToeBase', s + 'Toe_End'].filter(n => B[n]), ry = A.root.rotation.y, sg = s === 'Left' ? 1 : -1, q = B[s + 'Foot'].quaternion.clone(), pt = [s + 'ToeBase', s + 'Toe_End'].filter(n => B[n]).map(n => [n, B[n].position.clone().sub(B[s + 'Foot'].position), B[n].quaternion.clone()]);
+      kr = Math.max(kr, dua(A, [s + 'UpLeg', s + 'Leg', s + 'Foot'], L, L.slice(1), A.root.worldToLocal(K[i]), arah(A, o.lutut || [Math.sin(ry) + sg * .25 * Math.cos(ry), .1, Math.cos(ry) - sg * .25 * Math.sin(ry)]))); B[s + 'Foot'].quaternion.copy(q); pt.forEach(([n, p, r]) => { B[n].position.copy(B[s + 'Foot'].position).add(p); B[n].quaternion.copy(r); }); }); return kr; }
   const ATAS = A => Object.keys(tb(A)).filter(n => !/Hips|Leg|Foot|Toe/.test(n));
   function tekuk(A, maju = 0, miring = 0, puter = 0) { const L = ATAS(A), q = new THREE.Quaternion().setFromEuler(new THREE.Euler(maju / 3, puter / 3, miring / 3, 'YXZ')); ['Spine', 'Spine1', 'Spine2'].forEach((r, i) => putar(A, L.filter(n => !(i > 0 && n === 'Spine') && !(i > 1 && n === 'Spine1')), tb(A)[r].position, q)); }
   function nunduk(A, x = 0, y = 0) { putar(A, ['Head', 'HeadTop_End'], tb(A).Neck.position, new THREE.Quaternion().setFromEuler(new THREE.Euler(x, y, 0, 'YXZ'))); }
@@ -50,5 +55,5 @@ const RAIH = (() => { const JR = ['Index', 'Middle', 'Pinky', 'Ring', 'Thumb'], 
     A.pose(klip, 0, {x: X, z: Z, y: tanah(X, Z) + naik + .012 * Math.cos(c0 * 4 * PI), ry: ry + .05 * go, raut}); tekuk(A, tekan, 0, -.08 * go); nunduk(A, kepala - tekan + .04 * Math.cos(c0 * 4 * PI), .10 * Math.sin(c0 * 1.7 + fase * 9));
     const kaki = (ph, depan, samping) => { const c = d / langkah + fase + ph, n = Math.floor(c), u = c - n, v = u < .6 ? 0 : (u - .6) / .4, sv = v * v * (3 - 2 * v), q = (n - ph - fase + .3 + sv) * langkah + depan, px = x + f[0] * q + s[0] * samping, pz = z + f[1] * q + s[1] * samping; return [px, tanah(px, pz), pz, Math.sin(PI * v)]; };
     let kr = 0; for (const [n, ph, sg] of [['Left', 0, 1], ['Right', .5, -1]]) { const h = kaki(ph, .43, sg * .155); kr = Math.max(kr, raih(A, n, [h[0], h[1] + .022 + .075 * h[3], h[2]], {jari: [f[0], -.12 - .3 * h[3], f[1]], telapak: [0, -1, 0], siku: [s[0] * sg - f[0] * .5, .1, s[1] * sg - f[1] * .5]})); const l = kaki(ph + .5, -.36, sg * .10); pijak(A, n, [l[0], l[1] - .02 + .03 * l[3], l[2]], {lutut: [f[0] * .35, -1, f[1] * .35]}); } return kr; }
-  return {raih, pegang, jariKe, pijak, tekuk, nunduk, putar, tb, rangkak}; })();
-const {raih, pegang, pijak, tekuk, nunduk, rangkak} = RAIH;
+  return {raih, pegang, jariKe, pijak, turun, tekuk, nunduk, putar, tb, rangkak}; })();
+const {raih, pegang, pijak, turun, tekuk, nunduk, rangkak} = RAIH;

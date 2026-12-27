@@ -94,7 +94,7 @@ def siap():
     if BARU:
         if subprocess.call([sys.executable, f'{R}/motion/tools/cek-resep.py', EP]) or subprocess.call([sys.executable, f'{R}/motion/tools/cek-alur.py', EP]): sys.exit(1)
         lalu = json.load(open(SKOR)) if os.path.exists(SKOR) else {}; riw = lalu.get('riwayat', []); alasan = ''; pk = f'{ED}/skor-kasar.json'
-        if not KASAR and not (os.path.exists(pk) and json.load(open(pk)).get('lulus')): alasan = 'lembar kasar belum lulus (juri.py siap <EP> --kasar). Sudah habis 2 revisi: lapor ke user adegan mana dan kurang berapa'
+        if not KASAR and int(re.match(r'\d+', EP)[0]) < 56 and not (os.path.exists(pk) and json.load(open(pk)).get('lulus')): alasan = 'lembar kasar belum lulus (juri.py siap <EP> --kasar). Sudah habis 2 revisi: lapor ke user adegan mana dan kurang berapa'
         elif len(riw) >= BATAS: alasan = f'jatah juri {JENIS} habis ({len(riw)} penilaian = 1 + {BATAS - 1} revisi). Tutup, lalu lapor ke user adegan mana dan kurang berapa'
         elif riw and lalu.get('lulus'): alasan = f'{JENIS} sudah lulus, jangan dinilai lagi'
         elif riw and not boleh(len(riw)): alasan = f'revisi belum punya "jalan ke 9" yang boleh (perkiraan >= 9,3): juri.py jalan {EP}{" --kasar" if KASAR else ""} --pilih "..."'
