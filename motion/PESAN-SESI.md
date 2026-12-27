@@ -41,6 +41,7 @@ Buat satu episode motion seri Opa Jenderal (`<NNN>-<kunci>`) **sekali jadi**. Ja
    - tiap revisi didahului `juri.py jalan <EP> --pilih …` dengan perkiraan **≥ 9,3** dan **paling banyak 8 adegan**; perkiraannya memakai nilai yang dijanjikan juri di usulnya, jadi kerjakan persis yang diusulkan; yang besar dulu (adegan bernilai 0, sudut berani 50%, kejadian lemah, adegan mirip), bukan yang murah;
    - **muka tokoh bernama boleh tampil** di jalur B, juga dari depan, seperti Audie Murphy di 044 (disetujui user). Jangan disembunyikan: di 054 muka Lightoller disembunyikan dan kedua juri menurunkan nilainya. Catatan lama yang melarangnya sudah tidak berlaku;
    - tangan menggenggam lewat `pegang()`, `cek-tembus.cjs <EP> --tangan 48` tanpa NEMBUS;
+   - **cegah tembus sejak rencana (user, 27 Des 2026):** isi tabel "Orang dan jarak" di `rencana.md` (`PRODUKSI-CEPAT.md` §3b; wajib 056 ke atas): gerak, tempat, benda terdekat, jaraknya. Di ruang sempit pakai titik stok (`node motion/tools/titik.mjs <kunci>`) dengan gerak duduk atau pegang. Sebelum juri lembar kasar, `cek-tembus.cjs <EP> --potret 16` harus **NEMBUS 0** (055 ke atas; `juri.py siap` menolak kalau belum). Perban dan benda empuk ditandai `userData.empuk = true`, permukaan air dinamai `air…`; jangan menandai benda keras supaya lolos. `tembus.json` di folder episode ikut di-commit;
    - setengah adegan bersudut berani (`motion/SUDUT.md`);
    - SFX setara 041 dan 042;
    - aturan tetap `AGENTS.md` §10.

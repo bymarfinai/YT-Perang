@@ -72,6 +72,8 @@ Contoh: `qa/contoh-adegan/tangan-benar.jpg` lawan `tangan-salah.jpg` (kepalan me
 - Barang kecil yang dibawa (pistol, radio, teropong): `engine/barang-tangan.js` lewat `tentara.json`, jarinya sudah pas.
 - **Periksa**: `node motion/tools/cek-tembus.cjs <EP> --tangan 48`, lalu lihat **setiap** kotak di `output/mf/<EP>/tangan/lembar-*.jpg`. `KOSONG` = tidak ada benda dalam jangkauan telapak: boleh hanya kalau memang melambai, menunjuk, atau menggantung di samping badan. `sentuh` belum tentu menggenggam, tetap dilihat.
 - Alat yang sama sekarang juga mengukur bahu, batok kepala, dan lengan bawah terhadap dinding, pagar, dan **kaca** (kepala nongol dari kanopi, bahu masuk dinding kabin, lengan menembus tepi kapal). Baris `NEMBUS` harus 0. Kalau yakin salah lapor, lampirkan gambarnya (`--potret 16`).
+- **055 ke atas memakai cara ketat (27 Des 2026):** badan dihitung bersama tebalnya, orang dekat kamera dicek tiap 0,2 detik, barang di tangan dan badan orang lain ikut dicek. NEMBUS harus 0 **sebelum** juri lembar kasar dan sebelum juri penuh; `juri.py siap` menolak kalau belum, juga dengan `--izin-user`. Temuan besar di layar (tanda `!!`) tidak boleh dibiarkan; salah lapor yang kecil ditulis beserta alasannya di `tembus-wajar.json`.
+- Yang belum terlihat alat: baju tembus baju, kerumunan InstancedMesh, dan benda yang tidak dipegang siapa pun. Gambarnya tetap dilihat.
 - Pratinjau tidak boleh ditunjukkan ke user selama masih ada tangan yang salah atau yang tembus.
 
 ## Sudut kamera: berani, tapi bukan jiplakan
