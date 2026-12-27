@@ -163,7 +163,7 @@ Pengganti klip kaget tanpa senapan, supaya senapan tidak hilang sebentar saat di
 ## Gerak racikan (tanpa kredit Tripo)
 Gerak yang tidak ada di preset Tripo dibuat dari klip Tripo yang sudah ada: `node tools/tripo/racik-gerak.cjs [nama]`. Resepnya di `tools/tripo/racik/*.js`, dijalankan di halaman galeri, lalu dipanggang ke format `padat.mjs` (`assets/gerak/tripo/<nama>.json`). Jadi galeri, `uji-gerak.cjs`, dan `panggang-tokoh.cjs` langsung bisa membacanya (`tripo:<nama>`). Di `preset.json` entrinya ditandai `"racik"`, dan `padat.mjs` melewatinya.
 
-**Status: kelompok 1–7 disetujui user sebagai stok (27 Des 2026)**: pakai ini dulu sebelum membuat gerak baru, dan jangan ubah geraknya tanpa izin user. Pratinjau adegannya tetap harus disetujui sebelum dipasang ke episode. Kelompok sesudahnya belum disetujui sampai dinyatakan.
+**Status: kelompok 1–8 disetujui user sebagai stok (27 Des 2026)**: pakai ini dulu sebelum membuat gerak baru, dan jangan ubah geraknya tanpa izin user. Pratinjau adegannya tetap harus disetujui sebelum dipasang ke episode. Kelompok sesudahnya belum disetujui sampai dinyatakan.
 
 | Klip | Isi | Dari |
 |---|---|---|
@@ -310,7 +310,7 @@ Resep `tools/tripo/racik/kerja.js`. Benda dulu, tangan menyusul ke gagangnya (`g
 - Galeri: memakai kelompok `kerja` yang sudah ada di `tools/tripo/preset.json`.
 - Ketujuh kelompok selesai tanpa kredit Tripo: semua gerak punya dasar klip Tripo yang ada atau dibangun dari pose diam.
 
-### Kelompok 8: gerak naskah 055–059 (27 Des 2026, belum disetujui user)
+### Kelompok 8: gerak naskah 055–059 (27 Des 2026, disetujui user)
 Diminta user sesudah kelompok 1–7 disetujui. Resep `tools/tripo/racik/tolong.js`, kelompok galeri `naskah`. Gerak berpasangan memakai aturan kelompok 3: semua klip satu gerak punya titik asal yang sama, `_a` di asal menghadap +z.
 
 | Gerak | Naskah | Isi |
