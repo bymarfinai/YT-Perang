@@ -295,6 +295,21 @@ Resep `tools/tripo/racik/ngobrol.js`. Badan atas dari `tripo:idle`, telapak di t
 - Batasan: ekspresi muka tidak diubah (pakai `engine/muka-tripo.js` di adegan, mis. marah untuk `berdebat`). Ujung jari `berbisik` menyentuh janggut tokoh 59. Lawan bicara tidak ada di klip.
 - Galeri: kelompok `ngobrol` ("Ngobrol") di `tools/tripo/preset.json`.
 
+### Kelompok 7: kerja (27 Des 2026, belum disetujui user)
+Resep `tools/tripo/racik/kerja.js`. Benda dulu, tangan menyusul ke gagangnya (`genggam()`: batang di sisi telapak, jari tegak lurus batang); semua benda ada di `meta.benda` (meter).
+
+| Gerak | Isi |
+|---|---|
+| `memalu` (siklus 1 dtk) | condong di meja kerja 76 cm, palu 30 cm diangkat pelan lalu turun cepat ke paku, tangan kiri menahan papan |
+| `menggergaji` (siklus 1,2 dtk) | papan menjorok dari meja, gergaji 50 cm miring 40° didorong-tarik 26 cm, badan ikut maju-mundur, tangan kiri menahan papan |
+| `menimba` (5 dtk) | di depan sumur (bibir 70 cm, katrol 2 m): tali ditarik bergantian kanan-kiri empat kali, ember naik dari dalam sumur sampai di atas bibir, lalu ditahan. Tali dibuat dari potongan pendek supaya panjangnya bisa berubah |
+| `memancing` (siklus 4 dtk) | joran 2,4 m di dua tangan, ujung dihentak kecil dua kali lalu diangkat pelan; senar menerus ke bawah tanah, jadi di adegan sembunyikan di bawah permukaan air |
+
+- Uji 27 Des 2026: keempat klip lulus di cetakan, `pejuang`, `inggris`, `baret`, `opa`, 59, 66, 74, dan 99. Kaki depan meja `menggergaji` sengaja agak ke dalam (14 cm), kalau tidak tulang kering tokoh besar kena.
+- Batasan: benda masih kotak dan silinder (belum ada palu, gergaji, sumur, atau joran di stok aset; pakai aset seukuran di titik yang sama). Palu dan gergaji tidak diuji tabrakan dengan papan. Jempol kiri menempel ke papan tepat di batas uji (1,5 cm).
+- Galeri: memakai kelompok `kerja` yang sudah ada di `tools/tripo/preset.json`.
+- Ketujuh kelompok selesai tanpa kredit Tripo: semua gerak punya dasar klip Tripo yang ada atau dibangun dari pose diam.
+
 ## Urutan per frame
 ```js
 const GL = YTGerakLapis, R = GL.rig(THREE, model);

@@ -2,7 +2,7 @@
    nama klip: [berkas resep di racik/, fungsi di window.__racik, opsi, klip bahan tambahan selain walk + idle] */
 const r = (f, fn, o = {}, bahan = [], info) => [f, '__racik.' + fn, o, bahan, info];
 const Pk = (k, f) => (nama, catatan) => ({ k, nama, catatan: catatan + ' Racikan tanpa kredit (racik/' + f + '), belum disetujui user.' });
-const P = Pk('lokomosi', 'pindah.js'), PD = Pk('diam', 'duduk.js'), PS = Pk('sosial', 'dua.js'), PB = Pk('benda', 'benda.js'), PK = Pk('kendaraan', 'kendaraan.js'), PN = Pk('ngobrol', 'ngobrol.js');
+const P = Pk('lokomosi', 'pindah.js'), PD = Pk('diam', 'duduk.js'), PS = Pk('sosial', 'dua.js'), PB = Pk('benda', 'benda.js'), PK = Pk('kendaraan', 'kendaraan.js'), PN = Pk('ngobrol', 'ngobrol.js'), PJ = Pk('kerja', 'kerja.js');
 module.exports = {
   jalan_mundur: r('pindah.js', 'mundur', {}, [], P('jalan mundur', 'Melangkah mundur 32 cm per langkah, bola kaki mendarat dulu, lengan berayun kecil. Berulang di tempat, laju di `laju`.')),
   geser_kiri: r('pindah.js', 'samping', { arah: 'kiri' }, [], P('melangkah ke samping kiri', 'Kaki kiri menjauh 28 cm, kaki kanan menyusul (1 dtk per langkah). Berulang di tempat, laju di `laju` (m per klip).')),
@@ -63,4 +63,8 @@ module.exports = {
   berdebat: r('ngobrol.js', 'berdebat', {}, [], PN('berdebat', 'Condong maju, tangan kanan menebas ke bawah menekankan kata, tangan kiri terbuka menengadah, kepala menyentak. Berulang 3 dtk.')),
   menunjuk_arah: r('ngobrol.js', 'menunjukArah', {}, [], PN('menunjuk arah', 'Menoleh dan memutar badan ke kanan, lengan kanan lurus setinggi bahu dengan telunjuk menunjuk, ditahan dua detik, lalu turun. 4,6 dtk.')),
   bicara_tangan: r('ngobrol.js', 'bicaraTangan', {}, [], PN('bicara sambil berisyarat', 'Dua tangan bergantian membuka dan berputar di depan dada, telapak berganti menengadah, kepala mengangguk kecil dan menoleh. Berulang 4 dtk.')),
+  memalu: r('kerja.js', 'memalu', {}, [], PJ('memalu paku', 'Berdiri condong di meja kerja (76 cm), tangan kanan mengayun palu ke paku (naik pelan, turun cepat), tangan kiri menahan papan. Berulang 1 dtk; meja, papan, paku, dan palu ada di klip.')),
+  menggergaji: r('kerja.js', 'menggergaji', {}, [], PJ('menggergaji', 'Papan menjorok dari meja kerja, tangan kanan mendorong-menarik gergaji miring 40° di ujung papan, tangan kiri menahan papan, badan ikut maju-mundur. Berulang 1,2 dtk; meja, papan, dan gergaji ada di klip.')),
+  menimba: r('kerja.js', 'menimba', {}, [], PJ('menimba air', 'Di depan sumur (bibir 70 cm, katrol 2 m): tali ditarik bergantian tangan kanan dan kiri empat kali, ember naik dari dalam sumur sampai di atas bibir, lalu ditahan. 5 dtk; sumur, katrol, tali, dan ember ada di klip.')),
+  memancing: r('kerja.js', 'memancing', {}, [], PJ('memancing', 'Berdiri di tepi air, joran 2,4 m dipegang dua tangan, ujung dihentak kecil dua kali lalu diangkat pelan. Berulang 4 dtk; joran dan senar ada di klip (senar menerus ke bawah permukaan).')),
 };
