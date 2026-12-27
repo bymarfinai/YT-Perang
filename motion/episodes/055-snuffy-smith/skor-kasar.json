@@ -1,0 +1,546 @@
+{
+ "gerbang": "kasar",
+ "lulus": true,
+ "nilai": 9.5,
+ "total": 9.7,
+ "cerita": 9.5,
+ "sudut": 0.6,
+ "adegan": {
+  "1": [
+   2,
+   2,
+   1,
+   1,
+   2,
+   1
+  ],
+  "2": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "3": [
+   1,
+   1,
+   0,
+   1,
+   2,
+   2
+  ],
+  "4": [
+   2,
+   2,
+   1,
+   2,
+   2,
+   2
+  ],
+  "5": [
+   2,
+   1,
+   1,
+   1,
+   2,
+   1
+  ],
+  "6": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "7": [
+   2,
+   1,
+   2,
+   1,
+   2,
+   2
+  ],
+  "8": [
+   1,
+   2,
+   1,
+   1,
+   2,
+   1
+  ],
+  "9": [
+   2,
+   1,
+   2,
+   0,
+   2,
+   2
+  ],
+  "10": [
+   2,
+   2,
+   2,
+   1,
+   2,
+   1
+  ]
+ },
+ "riwayat": [
+  {
+   "nilai": 9.5,
+   "lulus": true,
+   "adegan_diulang": [],
+   "meja": "fdd4f881",
+   "waktu": "2026-12-27 08:15"
+  }
+ ],
+ "mentah": [
+  {
+   "patokan": "039",
+   "p": {
+    "n": 7.720776255707763,
+    "ad": 8.029680365296805,
+    "r": [
+     2.0,
+     1.5,
+     1.25,
+     1.5,
+     1.75,
+     1.25
+    ],
+    "e": {
+     "F": 2,
+     "G": 1,
+     "H": 1,
+     "I": 2,
+     "J": 1
+    }
+   },
+   "a": {
+    "1": [
+     2,
+     2,
+     1,
+     2,
+     2,
+     1
+    ],
+    "2": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "3": [
+     1,
+     1,
+     0,
+     1,
+     2,
+     2
+    ],
+    "4": [
+     2,
+     2,
+     1,
+     2,
+     2,
+     2
+    ],
+    "5": [
+     2,
+     1,
+     1,
+     1,
+     2,
+     1
+    ],
+    "6": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "7": [
+     2,
+     1,
+     2,
+     1,
+     2,
+     2
+    ],
+    "8": [
+     2,
+     2,
+     2,
+     1,
+     2,
+     1
+    ],
+    "9": [
+     2,
+     1,
+     2,
+     1,
+     2,
+     2
+    ],
+    "10": [
+     2,
+     2,
+     2,
+     1,
+     2,
+     1
+    ]
+   },
+   "e": {
+    "F": 2,
+    "G": 1,
+    "H": 1,
+    "I": 2,
+    "J": 1
+   },
+   "d": {
+    "1": 1.9,
+    "2": 5.2,
+    "3": 1.8,
+    "4": 3.1,
+    "5": 3.9,
+    "6": 3.4,
+    "7": 2.4,
+    "8": 3.3,
+    "9": 4.1,
+    "10": 5.1
+   },
+   "usul": {
+    "1:C": {
+     "jadi": 2,
+     "ubah": "Badan pesawat masih utuh di gambar awal, lalu api menjebol pintu sekat dan memenuhi ruang di belakangnya"
+    },
+    "1:S": {
+     "jadi": 2,
+     "ubah": "Lensa menempel di lantai di antara selongsong, sepatu awak menginjak tepat di depan lensa dan api memantul di kubah"
+    },
+    "3:A": {
+     "jadi": 2,
+     "ubah": "Noda darah gelap di baju dan lantai, ia memegang pinggang yang luka, badannya rebah bersandar ke dinding"
+    },
+    "3:B": {
+     "jadi": 2,
+     "ubah": "Kaki di depan digelapkan dan digeser ke tepi, orang yang luka mengisi celahnya dan kena cahaya paling terang"
+    },
+    "3:C": {
+     "jadi": 2,
+     "ubah": "Ia duduk memegang luka, lalu merosot jatuh ke lantai dan tangannya terkulai"
+    },
+    "3:D": {
+     "jadi": 2,
+     "ubah": "Ganti seringai dengan mulut terbuka kesakitan, alis naik, mata setengah tertutup"
+    },
+    "4:C": {
+     "jadi": 2,
+     "ubah": "Lidah api menyambar bibir peti sampai kayunya menyala dan ujung peluru terdepan memerah"
+    },
+    "5:B": {
+     "jadi": 2,
+     "ubah": "Asap ditarik ke belakang ekor sehingga siluet pesawat utuh lepas dari laut dan jadi satu-satunya benda besar"
+    },
+    "5:C": {
+     "jadi": 2,
+     "ubah": "Mesin sayap masih berputar, lalu api menjalar dan serpihan badan pesawat lepas jatuh ke laut"
+    },
+    "5:D": {
+     "jadi": 2,
+     "ubah": "Seluruh pesawat masuk bingkai, sayap tidak terpotong dan asap tidak menutup badan"
+    },
+    "5:S": {
+     "jadi": 2,
+     "ubah": "Kamera menempel di ujung sayap atau ekor, memandang sepanjang badan pesawat ke lubang api"
+    },
+    "7:B": {
+     "jadi": 2,
+     "ubah": "Potongan pesawat diperbesar sampai hanya ruang tengah yang terbakar dan awak di ambangnya yang terlihat"
+    },
+    "7:D": {
+     "jadi": 2,
+     "ubah": "Orang yang tergeletak dipindah ke sisi yang tidak terbakar dan tetap terlihat terang, tidak tertelan api"
+    },
+    "8:D": {
+     "jadi": 2,
+     "ubah": "Muka tegang: gigi terkatup, alis turun, mata menyipit karena panas, tanpa senyum"
+    },
+    "8:S": {
+     "jadi": 2,
+     "ubah": "Kamera menempel di corong pemadam menghadap api, tabung kosong jatuh dan menggelinding menabrak lensa"
+    },
+    "9:B": {
+     "jadi": 2,
+     "ubah": "Hanya tangan yang dibalut dan muka perawat yang terang, senapan dan api di belakang diburamkan"
+    },
+    "9:D": {
+     "jadi": 2,
+     "ubah": "Perban berupa lilitan rapi mengikuti lengan, ujungnya terikat, dipegang jari si perawat"
+    },
+    "10:D": {
+     "jadi": 2,
+     "ubah": "Pose akhir dibuat jelas: berlutut dengan kedua lengan melindungi kepala, diberi cahaya tepi dari api"
+    },
+    "10:S": {
+     "jadi": 2,
+     "ubah": "Kamera di dalam peti peluru, selongsong meletus melewati lensa dan awak terlihat di antaranya"
+    },
+    "G": {
+     "jadi": 2,
+     "ubah": "Orang yang luka dan tabung pemadam terlihat di tiap babak; bingkai akhir meniru adegan 1 tapi ia menghadap api, bukan mundur",
+     "adegan": [
+      1,
+      3,
+      9,
+      10
+     ]
+    },
+    "H": {
+     "jadi": 2,
+     "ubah": "Interior oranye berubah jadi merah gelap berasap tepat saat peluru meletus dan warnanya menetap",
+     "adegan": [
+      9,
+      10
+     ]
+    },
+    "J": {
+     "jadi": 2,
+     "ubah": "Letusan memenuhi layar, lalu dinding pesawat tampak berlubang-lubang dengan cahaya masuk dan ia masih merunduk",
+     "adegan": [
+      10
+     ]
+    }
+   }
+  },
+  {
+   "patokan": "041",
+   "p": {
+    "n": 7.158727810650888,
+    "ad": 7.655325443786983,
+    "r": [
+     2.0,
+     1.5555555555555556,
+     1.2222222222222223,
+     1.3333333333333333,
+     1.7777777777777777,
+     1.1111111111111112
+    ],
+    "e": {
+     "F": 2,
+     "G": 1,
+     "H": 1,
+     "I": 1,
+     "J": 1
+    }
+   },
+   "a": {
+    "1": [
+     2,
+     2,
+     1,
+     1,
+     2,
+     1
+    ],
+    "2": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "3": [
+     1,
+     1,
+     0,
+     1,
+     2,
+     2
+    ],
+    "4": [
+     2,
+     2,
+     1,
+     2,
+     2,
+     2
+    ],
+    "5": [
+     2,
+     2,
+     1,
+     2,
+     2,
+     1
+    ],
+    "6": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "7": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "8": [
+     1,
+     2,
+     1,
+     1,
+     2,
+     1
+    ],
+    "9": [
+     2,
+     1,
+     2,
+     0,
+     2,
+     2
+    ],
+    "10": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     1
+    ]
+   },
+   "e": {
+    "F": 2,
+    "G": 1,
+    "H": 1,
+    "I": 2,
+    "J": 1
+   },
+   "d": {
+    "1": 1.9,
+    "2": 5.2,
+    "3": 1.8,
+    "4": 3.1,
+    "5": 3.9,
+    "6": 3.4,
+    "7": 2.4,
+    "8": 3.3,
+    "9": 4.1,
+    "10": 5.1
+   },
+   "usul": {
+    "1:C": {
+     "jadi": 2,
+     "ubah": "mulai dengan lorong utuh tanpa api, lalu api menyembur dari pintu belakang dan menutup jalan di belakang awak"
+    },
+    "1:D": {
+     "jadi": 2,
+     "ubah": "turunkan kilat di gambar tengah supaya mata dan mulutnya tetap terlihat"
+    },
+    "1:S": {
+     "jadi": 2,
+     "ubah": "kamera di lantai menempel di balik selongsong yang bergulir, api dan sepatu bot memenuhi depan layar"
+    },
+    "3:A": {
+     "jadi": 2,
+     "ubah": "noda darah jelas di bahu atau perut, tangannya menekan luka, badannya merosot di dinding"
+    },
+    "3:B": {
+     "jadi": 2,
+     "ubah": "kaki di depan digeser ke tepi dan digelapkan, orang terluka mengisi setengah layar"
+    },
+    "3:C": {
+     "jadi": 2,
+     "ubah": "ia duduk bersandar, lalu merosot jatuh ke lantai dan noda darah melebar di bajunya"
+    },
+    "3:D": {
+     "jadi": 2,
+     "ubah": "mulut meringis tanpa gigi tersenyum, alis naik kesakitan, mata terpejam"
+    },
+    "4:C": {
+     "jadi": 2,
+     "ubah": "api menjilat tepi kotak sampai kayunya menghitam dan ujung peluru mulai membara merah"
+    },
+    "5:C": {
+     "jadi": 2,
+     "ubah": "badan pesawat masih utuh, lalu api menjebol dinding tengah dan kepingan kulit pesawat lepas"
+    },
+    "5:S": {
+     "jadi": 2,
+     "ubah": "kamera menempel di ujung sayap atau ekor, menghadap badan pesawat yang terbakar dengan laut miring di bawah"
+    },
+    "8:A": {
+     "jadi": 2,
+     "ubah": "ia menyemprot api, semprotan habis menetes, tabung dilempar ke lantai, lalu ia meraih tabung kedua dan menyemprot lagi, api ikut terlihat"
+    },
+    "8:C": {
+     "jadi": 2,
+     "ubah": "tabung pertama jatuh kosong dan menggelinding ke lensa, api di depannya mengecil oleh tabung kedua"
+    },
+    "8:D": {
+     "jadi": 2,
+     "ubah": "tabung selalu tergenggam sampai dilempar; tabung kedua terlihat diambil dari dinding, bukan muncul sendiri"
+    },
+    "8:S": {
+     "jadi": 2,
+     "ubah": "kamera di balik api setinggi lantai, busa menerpa lensa, tabung kosong menggelinding sampai memenuhi layar"
+    },
+    "9:B": {
+     "jadi": 2,
+     "ubah": "dekatkan ke satu lengan yang dibalut, wajah penolong di belakangnya agak kabur, api hanya cahaya"
+    },
+    "9:D": {
+     "jadi": 2,
+     "ubah": "perban utuh melingkar rapat di lengan tanpa tepi sobek, jari penolong memegang ujung gulungan"
+    },
+    "10:S": {
+     "jadi": 2,
+     "ubah": "kamera di dalam kotak peluru: selongsong meletus melewati lensa dan orangnya tampak di antara peluru"
+    },
+    "G": {
+     "jadi": 2,
+     "ubah": "gambar terakhir mengulang bidikan adegan 1, tapi kali ini ia maju ke api, bukan memegang kepala",
+     "adegan": [
+      1,
+      10
+     ]
+    },
+    "H": {
+     "jadi": 2,
+     "ubah": "adegan 2 biru dingin, lalu sejak ia memilih tinggal warnanya pindah tegas ke merah gelap berasap",
+     "adegan": [
+      2,
+      3,
+      6,
+      8,
+      10
+     ]
+    },
+    "J": {
+     "jadi": 2,
+     "ubah": "letusan peluru melubangi dinding dan lampu mati; lubang bercahaya dan asap tetap ada di gambar terakhir",
+     "adegan": [
+      10
+     ]
+    }
+   }
+  }
+ ]
+}

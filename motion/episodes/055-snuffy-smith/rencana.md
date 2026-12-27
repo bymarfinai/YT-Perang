@@ -19,6 +19,8 @@
 | 9 | He stops to patch up the wounded man, and he goes back to the fire. | tangan dan kertas dari mata pelakunya | lengan kita sendiri dibalut Smith | perban melingkar tiga kali sampai lengan tertutup; Smith menepuk, bangkit, dan masuk lagi ke arah api sampai tinggal siluet | 4,1 | di mata orang yang terluka, lengannya sendiri di depan | tangan kiri Smith menyangga lengan, tangan kanan menggenggam gulungan perban | lengan baju telanjang dan Smith di depan kita → lengan terbalut dan Smith jauh di depan api | perban terpasang di lengan, muka Smith dekat, lalu siluetnya di api | - | kabin-pesawat |
 | 10 | Then the bullets start going off. | besar melawan kecil | peti peluru meletus di antara kita dan Smith | satu letupan, Smith berbalik; dua, lima, lalu seluruh peti meledak, kayunya pecah, peluru melesat, dinding berlubang | 5,0 | di lantai tepat di belakang peti, arah yang sama dengan adegan 1 | dua lengan melindungi kepala | peti membara utuh dan dinding rapat → peti pecah dan dinding penuh lubang bersinar biru | peti meledak besar, Smith berwajah kaget di baliknya, lubang cahaya di dinding | - | kabin-pesawat |
 
+Sudah dilihat dan dicek per adegan (27 Des): 1 ✓ 2 ✓ 3 ✓ 4 ✓ 5 ✓ 6 ✓ 7 ✓ 8 ✓ 9 ✓ 10 ✓
+
 ## Orang dan jarak
 
 | Orang | Adegan | Gerak | Tempat | Benda terdekat | Jarak (m) |
