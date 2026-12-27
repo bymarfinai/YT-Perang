@@ -8,6 +8,9 @@ Alur sejak 27 Des 2026 (keputusan user): juri rencana tulisan DIHAPUS; lembar ka
   juri.py jalan <EP> [--kasar] [--pilih "16:C,18:B,J"]   "jalan ke 9": tiap kelemahan + usul juri + kenaikannya; --pilih menghitung perkiraan dan menulis jalan.json (revisi hanya boleh kalau >= 9,3 dan paling banyak 8 adegan)
      Perkiraan memakai angka "jadi" yang DITULIS JURI, bukan anggapan semua naik ke 2 (055: perkiraan 9,53 dan 10,67, hasilnya 8,1 dua kali). Juri berbeda = yang lebih rendah; tanpa usul = tidak naik.
      Di penilaian berikutnya, nilai yang didapat dibandingkan dengan janji itu dan selisihnya dicatat di jalan.json ("hasil").
+     KUNCI (user, 27 Des): adegan yang rata-rata dua jurinya >= 9 tidak boleh dipilih; di adegan yang direvisi, butir yang sudah 2 dari kedua juri dijaga ("jaga" di jalan.json).
+     Turun di kedua juri sesudah revisi = "mundur": wajib dipilih lagi di putaran berikutnya. Membuka kunci: --buka "11=tembus" (alasan: tembus, rusak, atau user kalau user sendiri yang meminta).
+     siap membandingkan gambar tiap adegan dengan putaran lalu: adegan terkunci yang gambarnya berubah = berhenti.
   juri.py usul <EP> [--kasar] [--ambil]   nilai lama yang belum punya usul (055): minta usul saja tanpa menilai ulang; --ambil memasukkannya. Tidak memakai jatah putaran
   juri.py banding <EP>          uji ukur: nilai lembar kasar lawan nilai jadi per adegan (055 ulang)
 Total = 9 + (angka episode - angka patokan); cerita = 9 + selisih A, C, E saja (skala 10); NILAI = yang terendah, dirata-rata dua juri.
@@ -20,7 +23,7 @@ R = os.path.abspath(os.path.join(os.path.dirname(__file__), '../..')); C = f'{R}
 
 def opsi(n):
     i = sys.argv.index(n) if n in sys.argv else -1; return sys.argv[i + 1] if 0 <= i < len(sys.argv) - 1 else ''
-A = [a for i, a in enumerate(sys.argv[1:], 1) if not a.startswith('--') and sys.argv[i - 1] not in ('--adegan', '--pilih')]
+A = [a for i, a in enumerate(sys.argv[1:], 1) if not a.startswith('--') and sys.argv[i - 1] not in ('--adegan', '--pilih', '--buka')]
 if len(A) < 2: sys.exit(__doc__)
 mode, EP = A[0], A[1]; SIMPAN, KASAR = '--simpan' in sys.argv, '--kasar' in sys.argv
 IZIN = '--izin-user' in sys.argv; BARU = (re.match(r'\d+', EP) or [0])[0]; BARU = int(BARU) >= 55
@@ -59,6 +62,25 @@ def lembar_resep(rs, tuju):  # gambar kecil resep dari motion/resep/kamera.jpg, 
     for n, (k, v) in enumerate(rs):
         i = KR.index(v); x, y = n % 6 * tw, n // 6 * th; I.paste(L.crop((i % 6 * w, i // 6 * h, i % 6 * w + w, i // 6 * h + h)).resize((tw, th)), (x, y)); d.rectangle([x, y + th - 28, x + 40, y + th], fill=(0, 0, 0)); d.text((x + 5, y + th - 26), k, fill=(255, 230, 0), font=F)
     I.save(tuju, quality=85); return True
+def entri(J, n):  # rencana 'jalan ke 9' yang berlaku untuk revisi ke-n: yang terbaru dan boleh, kalau tidak ada yang terbaru saja
+    return next((x for x in sorted(reversed(J.get('putaran', [])), key=lambda x: not x['boleh']) if x['gerbang'] == JENIS and x['dari_skor_riwayat'] == n), None)
+def terkunci(H):  # adegan yang sudah >= 9 menurut rata-rata kedua juri dan tidak dinilai tak terbaca / rusak oleh satu pun: jangan disentuh
+    return {k for k in H[0][1]['a'] if sum(sum(e['a'][k]) for _, e in H) / len(H) / 1.2 >= 9 and all(e['a'][k][0] and e['a'][k][3] for _, e in H)}
+def gambar_lalu(n): return f'{O}/juri-lalu/{JENIS}-{n}'   # 3 gambar tiap adegan yang dinilai di putaran ke-n (lokal, tidak di-commit)
+def berubah(n):  # adegan → bagian layar yang berubah dibanding putaran ke-n (0..1). Halaman dihitung dari waktu, jadi adegan yang tidak disentuh hasilnya sama
+    from PIL import Image, ImageChops
+    out = {}; kecil = lambda f: Image.open(f).convert('RGB').resize((68, 120))
+    for f in sorted(glob.glob(f'{O}/juri/a[0-9]*-[0-9].jpg')):
+        l = f'{gambar_lalu(n)}/{os.path.basename(f)}'
+        if os.path.exists(l): h = ImageChops.difference(kecil(f), kecil(l)).convert('L').histogram(); k = str(int(os.path.basename(f)[1:].split('-')[0])); out[k] = max(out.get(k, 0), sum(h[20:]) / sum(h))
+    return out
+def cek_kunci(n):  # sebelum juri ulang: yang dikunci harus masih sama, yang tidak dipilih diberi peringatan
+    P = f'{ED}/jalan.json'; x = entri(json.load(open(P)), n) if os.path.exists(P) else None
+    if not x or 'kunci' not in x: return
+    if not os.path.isdir(gambar_lalu(n)): print('  ingat: gambar putaran lalu tidak ada di mesin ini, jadi adegan terkunci (' + (', '.join(x['kunci']) or '-') + ') tidak bisa dibandingkan otomatis: pastikan sendiri tidak berubah'); return
+    B = {k: v for k, v in berubah(n).items() if v > .1 and k not in x['adegan'] and k not in x.get('buka', {})}; kena = [k for k in B if k in x['kunci']]; lain = [k for k in B if k not in x['kunci']]
+    if lain: print('  ingat: adegan ini berubah padahal tidak dipilih di jalan ke 9: ' + ', '.join(f'{k} ({B[k]:.0%} layar)' for k in lain))
+    if kena: sys.exit('BERHENTI: adegan yang sudah >= 9 dikunci, tapi gambarnya berubah: ' + ', '.join(f'{k} ({B[k]:.0%} layar)' for k in kena) + f'. Kembalikan ke versi putaran lalu (gambarnya: {os.path.relpath(gambar_lalu(n), R)}). Memang harus dibuka? ulangi jalan --pilih yang sama dengan --buka "<nomor>=tembus|rusak|user"')
 def boleh(n, tercatat=False):  # revisi ke-n sudah punya rencana 'jalan ke 9' yang memenuhi syarat?
     p = f'{ED}/jalan.json'; return os.path.exists(p) and any(x['gerbang'] == JENIS and x['dari_skor_riwayat'] == n and (x['boleh'] or tercatat) for x in json.load(open(p))['putaran'])
 def siap():
@@ -72,6 +94,7 @@ def siap():
         elif riw and not KASAR and not ULANG: alasan = 'revisi video jadi hanya menilai ulang adegan yang diubah: pakai --adegan <nomor,nomor>'
         if alasan and not IZIN: sys.exit('BERHENTI: ' + alasan)
         if IZIN and riw and not boleh(len(riw), True): sys.exit(f'BERHENTI: izin user melewati batas putaran dan syarat 9,3, tapi pilihannya tetap harus tercatat dulu supaya janjinya bisa dicek: juri.py jalan {EP}{" --kasar" if KASAR else ""} --pilih "..."')
+        if riw: cek_kunci(len(riw))
     shutil.rmtree(M, ignore_errors=True); K = {}
     if ULANG and not os.path.exists(SKOR): sys.exit(f'--adegan butuh nilai sebelumnya ({os.path.relpath(SKOR, R)}): nilai dulu seluruh video')
     for k, pat in enumerate(('039', '041'), 1):
@@ -143,6 +166,10 @@ def nilai():
         sebelum = [x for x in lalu.get('riwayat', []) if x.get('meja') != meja]; riw = sebelum + [{'nilai': round(N, 2), 'lulus': ok, 'adegan_diulang': ULANG, 'meja': meja, **({'izin_user': True} if IZIN else {}), 'waktu': __import__('time').strftime('%Y-%m-%d %H:%M')}]
         json.dump({'gerbang': JENIS, 'lulus': ok, 'nilai': round(N, 1), 'total': round(NT, 1), 'cerita': round(NC, 1), 'sudut': round(sud, 2), 'adegan': g, 'riwayat': riw,
                    'mentah': [{'patokan': K[k]['patokan'], 'p': {x: p[x] for x in ('n', 'ad', 'r', 'e')}, 'a': e['a'], 'e': e['e'], 'd': e['d'], 'usul': e['usul']} for (p, e), k in zip(H, K)]}, open(SKOR, 'w'), indent=1)
+        if glob.glob(f'{O}/juri/a[0-9]*-[0-9].jpg'):   # gambar yang barusan dinilai, pembanding untuk revisi berikutnya
+            G, L = gambar_lalu(len(riw)), gambar_lalu(len(sebelum)); shutil.rmtree(G, ignore_errors=True)
+            shutil.copytree(L, G) if os.path.isdir(L) else os.makedirs(G)
+            for f in glob.glob(f'{O}/juri/a[0-9]*-[0-9].jpg'): shutil.copy(f, G)
         print('  disimpan:', os.path.relpath(SKOR, R)); janji_lalu = cek_janji(H, N, len(sebelum)); KASAR or catat_resep(g)
         catat_juri({'episode': os.path.basename(ED), 'gerbang': JENIS, 'ke': len(riw), 'waktu': riw[-1]['waktu'], 'meja': meja, 'nilai': round(N, 2), 'total': round(NT, 2), 'cerita': round(NC, 2), 'sudut': round(sud, 2), 'lulus': ok, 'adegan_diulang': ULANG,
                     'juri': [{'patokan': K[k]['patokan'], 'adegan': e['a'], 'episode': e['e'], 'catatan': e['c'], 'usul': e['usul'], 'nilai_patokan': {'adegan': p.get('a'), 'episode': p['e']}} for (p, e), k in zip(H, K)], **({'janji': janji_lalu} if janji_lalu else {})})
@@ -151,13 +178,18 @@ def catat_juri(x):  # alasan, usul, dan janji lawan hasil tiap putaran: di-commi
     P = f"{ED}/juri/{x['gerbang']}-{x['ke']}.json"; os.makedirs(os.path.dirname(P), exist_ok=True); json.dump(x, open(P, 'w'), ensure_ascii=False, indent=1); print('  catatan juri:', os.path.relpath(P, R), '(ikut di-commit)')
     subprocess.call([sys.executable, f'{R}/motion/tools/pola-9.py', '--potret', EP] if x['gerbang'] == 'jadi' else [sys.executable, f'{R}/motion/tools/pola-9.py'])
 def cek_janji(H, N, n):  # nilai yang didapat lawan "jadi" yang dijanjikan juri sebelumnya untuk butir yang dipilih
-    P = f'{ED}/jalan.json'; J = json.load(open(P)) if os.path.exists(P) else {}; x = next((x for x in sorted(reversed(J.get('putaran', [])), key=lambda x: not x['boleh']) if x['gerbang'] == JENIS and x['dari_skor_riwayat'] == n), None)
+    P = f'{ED}/jalan.json'; J = json.load(open(P)) if os.path.exists(P) else {}; x = entri(J, n)
     if not n or not x: return
     B = {}
     for b, j in (x.get('janji') or {}).items():
         k, _, h = b.partition(':'); v = [e['a'][k][HE.index(h)] if h else e['e'][k] for _, e in H if h == '' or k in e['a']]
         if v: B[b] = {'janji': j['jadi'], 'dapat': v, 'selisih': round(sum(v) / len(v) - sum(j['jadi']) / len(j['jadi']), 2)}
     x['hasil'] = {'nilai': round(N, 2), 'selisih_nilai': round(N - x['perkiraan'], 2), 'butir': B, **({'tercapai': sum(b['selisih'] >= 0 for b in B.values()), 'dari': len(B), 'selisih_rata': round(sum(b['selisih'] for b in B.values()) / len(B), 2)} if B else {})}
+    M2 = {f'{k}:{h}': [e['a'][k][HE.index(h)] for _, e in H] for k, hh in (x.get('jaga') or {}).items() for h in hh if k in H[0][1]['a']}; turun = {b: v for b, v in M2.items() if all(z < 2 for z in v)}
+    if 'jaga' in x: x['hasil']['mundur'] = turun
+    if turun:
+        print('  MUNDUR: tadinya 2 dari kedua juri, sesudah direvisi turun di keduanya: ' + ', '.join(f'{b} (2/2 → {"/".join(map(str, v))})' for b, v in turun.items()))
+        print(f'    Bandingkan gambarnya ({os.path.relpath(gambar_lalu(n), R)} lawan {os.path.relpath(gambar_lalu(n + 1), R)}) dan kembalikan HANYA bagian itu' + (f' (versi lama: git show {x["versi"]})' if x.get('versi') else '') + '; perbaikan lainnya tetap. Kalau masih ada putaran, butir ini wajib dipilih lagi. Kalau sudah lulus atau jatah habis, laporkan ke user.')
     json.dump(J, open(P, 'w'), indent=1, ensure_ascii=False); print(f'  janji lawan hasil: perkiraan {x["perkiraan"]:.2f}, didapat {N:.2f} ({N - x["perkiraan"]:+.2f})' + (f'; {x["hasil"]["tercapai"]} dari {len(B)} butir tercapai. Meleset: ' + (', '.join(f'{b} {v["selisih"]:+.1f}' for b, v in sorted(B.items(), key=lambda t: t[1]['selisih']) if v['selisih'] < 0) or 'tidak ada') if B else ' (dibuat sebelum ada janji per butir)'))
     return {**{k: v for k, v in x['hasil'].items() if k != 'butir'}, 'perkiraan': x['perkiraan'], 'butir': {b: {**v, 'dari': (x.get('janji') or {})[b].get('dari'), 'ubah': (x.get('janji') or {})[b].get('ubah')} for b, v in B.items()}}
 def catat_resep(g):  # nilai per adegan otomatis tercatat ke resep yang dipakai (katalog membaca motion/resep/asal.json + skor.json)
@@ -192,19 +224,30 @@ def naik(H, ubah):  # ubah: {'16:C', 'J', …} → H baru dengan nilai yang dija
 def jalan():
     S, H = muat_H(); N0, _, _, sud0, nol, _, _ = ringkas(H); a = H[0][1]['a']; n = len(a); tb = ' --kasar' if KASAR else ''
     if not all(e['usul'] or not rendah(e['a'], e['e']) for _, e in H): sys.exit(f'nilai ini belum punya usul juri, jadi tidak ada dasar perkiraannya. Minta dulu (tanpa menilai ulang): juri.py usul {EP}{tb}')
+    nr = len(S.get('riwayat', [])); JP = f'{ED}/jalan.json'; lalu = json.load(open(JP)) if os.path.exists(JP) else {}; mundur = ((entri(lalu, nr - 1) or {}).get('hasil') or {}).get('mundur') or {}
+    for _, e in H:   # yang mundur sudah pernah 2 dari kedua juri: janjinya kembali ke situ
+        for b in mundur: e['usul'][b] = {'jadi': 2, 'ubah': 'KEMBALIKAN seperti putaran sebelumnya (dulu 2 dari kedua juri)'}
+    buka = {}
+    for x in filter(None, (x.strip() for x in opsi('--buka').split(','))):
+        k, _, al = x.partition('=')
+        if k not in a or al not in ('tembus', 'rusak', 'user'): sys.exit(f'--buka "{x}" tidak dikenal: bentuknya nomor=alasan, alasannya tembus, rusak, atau user (hanya kalau user sendiri yang meminta)')
+        buka[k] = al
+    semua_kunci = terkunci(H); kunci = semua_kunci - set(buka) - {b.split(':')[0] for b in mundur}
     print(f'{EP} · jalan ke 9 ({JENIS}) · nilai sekarang {N0:.2f}, sudut berani {sud0:.0%} · revisi boleh mulai kalau perkiraan >= 9,30 dan paling banyak {MAKS} adegan')
     lemah = list(dict.fromkeys(b for _, e in H for b in rendah(e['a'], e['e']))); gab = lambda X: sum(ringkas(naik(H, X))[1:3]) - sum(ringkas(H)[1:3]); per = {b: gab({b}) for b in lemah}
     wajib = [f'adegan {k}: {"tidak terbaca (A = 0)" if i == 0 else "rusak (D = 0)"}' for i in (0, 3) for k in nol[i]]
     perlu = max(0, -(-int(.5 * n * 100 - sud0 * n * 100) // 100)) if sud0 < .5 else 0
     if perlu: wajib.append(f'sudut berani {sud0:.0%} < 50%: naikkan S ke 2 di sekitar {perlu} adegan lagi (pilih dari usul S di bawah)')
+    wajib += [f'{b} mundur sesudah revisi lalu (dulu 2 dari kedua juri): kembalikan' for b in mundur]
+    if kunci: print('  DIKUNCI, sudah >= 9 dan tidak boleh disentuh: adegan ' + ', '.join(sorted(kunci, key=int)))
     print('  WAJIB dulu:' if wajib else '  tidak ada yang wajib (adegan 0 / syarat sudut sudah aman)'); [print('   -', w) for w in wajib]
     print('  kelemahan, nilai kedua juri → janji juri (yang terendah), dari kenaikan terbesar:')
     for b in sorted(lemah, key=lambda b: -per[b]):
         ub = ' | '.join(dict.fromkeys(str((e['usul'].get(b) or {}).get('ubah', '')).strip() for _, e in H if (e['usul'].get(b) or {}).get('ubah'))); st = ' (tidak dinilai ulang di tahap jadi, jadi tidak bisa dipilih)' if b in HP and not KASAR else ' (adegan ' + ', '.join(sorted(sentuh(H, b), key=int)) + ')' if b in HP else ''
-        print(f'   {b}{st} {"/".join(str(nilai_kini(e, b)) for _, e in H)}→{"/".join(map(str, janji(H, b)))}: +{ringkas(naik(H, {b}))[0] - N0:.2f}  {ub[:220]}')
+        print(f'   {b}{st} {"/".join(str(nilai_kini(e, b)) for _, e in H)}→{"/".join(map(str, janji(H, b)))}{" [DIKUNCI]" if sentuh(H, b) & kunci else ""}: +{ringkas(naik(H, {b}))[0] - N0:.2f}  {ub[:220]}')
     boleh_pilih = [b for b in lemah if KASAR or b not in HP]; ad, terbaik = [], N0   # batas atas yang jujur: adegan ditambah satu-satu, selalu yang paling menaikkan
     isi = lambda X: {b for b in boleh_pilih if sentuh(H, b) and sentuh(H, b) <= set(X)}
-    while len(ad) < min(MAKS, n): k = max((k for k in a if k not in ad), key=lambda k: gab(isi(ad + [k]))); ad.append(k)
+    while len(ad) < min(MAKS, n - len(kunci)): k = max((k for k in a if k not in ad and k not in kunci), key=lambda k: gab(isi(ad + [k]))); ad.append(k)
     terbaik = ringkas(naik(H, isi(ad)))[0]; print(f'  kalau semua usul di {len(ad)} adegan terkuat ({", ".join(sorted(ad, key=int))}) berhasil: sekitar {terbaik:.2f}' + ('' if terbaik >= 9.295 else ' → di bawah 9,30: satu putaran kemungkinan besar tidak sampai. Jangan dipaksakan, lapor ke user'))
     pil = opsi('--pilih')
     if not pil: print(f'  pilih perbaikan lalu hitung:  juri.py jalan {EP}{tb} --pilih "16:C,18:B,8:A{",J" if KASAR else ""}"'); return
@@ -217,13 +260,20 @@ def jalan():
         if k not in a or not hh or any(h not in HE for h in hh.upper()): sys.exit(f'--pilih "{x}" tidak dikenal: bentuknya nomor:huruf, mis. 16:C atau 16:CS')
         ubah |= {f'{k}:{h}' for h in hh.upper()}
     ubah = {b for b in ubah if b in per}; kena = set().union(*(sentuh(H, b) for b in ubah)) if ubah else set()
+    if kena & kunci: sys.exit(f'DITOLAK: adegan {", ".join(sorted(kena & kunci, key=int))} sudah >= 9 dan dikunci' + (' (ikut tersentuh oleh usul ' + ', '.join(sorted(b for b in ubah if b in HP and sentuh(H, b) & kunci)) + ')' if any(b in HP and sentuh(H, b) & kunci for b in ubah) else '') + '. Pilih adegan lain. Dibuka hanya kalau tembus, rusak, atau user yang meminta: --buka "<nomor>=tembus|rusak|user"')
     if len(kena) > MAKS: sys.exit(f'DITOLAK: pilihan ini menyentuh {len(kena)} adegan ({", ".join(sorted(kena, key=int))}), batasnya {MAKS} per putaran (F sampai J ikut menghitung adegan di usulnya). Pilih yang paling berpengaruh, kerjakan sampai benar-benar terlihat')
-    N1, _, _, sud1, nol1, _, _ = ringkas(naik(H, ubah)); kurang = ([f'sudut berani masih {sud1:.0%}'] if sud1 < .5 else []) + ([f'masih ada adegan bernilai 0: {", ".join(nol1[0] + nol1[3])}'] if nol1[0] or nol1[3] else []) + ([f'perkiraan {N1:.2f} < 9,30'] if N1 < 9.295 else [])
-    lalu = json.load(open(f'{ED}/jalan.json')) if os.path.exists(f'{ED}/jalan.json') else {}; putaran = [x for x in lalu.get('putaran', []) if x.get('gerbang') == JENIS]
+    N1, _, _, sud1, nol1, _, _ = ringkas(naik(H, ubah)); kurang = ([f'sudut berani masih {sud1:.0%}'] if sud1 < .5 else []) + ([f'masih ada adegan bernilai 0: {", ".join(nol1[0] + nol1[3])}'] if nol1[0] or nol1[3] else []) + ([f'perkiraan {N1:.2f} < 9,30'] if N1 < 9.295 else []) + ([f'yang mundur belum dipilih untuk dikembalikan: {", ".join(b for b in mundur if b not in ubah)}'] if set(mundur) - ubah else [])
+    jaga = {k: hh for k in sorted(kena | set(buka), key=int) if (hh := ''.join(h for i, h in enumerate(HE) if all(e['a'][k][i] == 2 for _, e in H)))}; versi = subprocess.run(['git', '-C', R, 'rev-parse', '--short', 'HEAD'], capture_output=True, text=True).stdout.strip()
+    kotor = [l[3:] for l in subprocess.run(['git', '-C', R, 'status', '--porcelain', '--', ED], capture_output=True, text=True).stdout.splitlines() if not l.endswith('jalan.json')]; sc, sd = f'{O}/scene.html', f'{ED}/scene.ed'
+    if kotor or (os.path.exists(sc) and os.path.exists(sd) and os.path.getmtime(sc) > os.path.getmtime(sd)): kurang.append(f'versi yang dinilai belum tersimpan, jadi tidak bisa dikembalikan: motion/tools/simpan.sh {EP}, commit, lalu ulangi')
+    putaran = [x for x in lalu.get('putaran', []) if x.get('gerbang') == JENIS]
     jj = {b: {'dari': [nilai_kini(e, b) for _, e in H], 'jadi': janji(H, b), 'ubah': [(e['usul'].get(b) or {}).get('ubah', '') for _, e in H]} for b in sorted(ubah, key=lambda b: (int(b.split(':')[0]) if ':' in b else 999, b))}
-    J = {'putaran': lalu.get('putaran', []) + [{'gerbang': JENIS, 'ke': len(putaran) + 1, 'dari_nilai': round(N0, 2), 'dari_skor_riwayat': len(S.get('riwayat', [])), 'pilih': pil, 'adegan': sorted(kena, key=int), 'janji': jj, 'perkiraan': round(N1, 2), 'sudut_perkiraan': round(sud1, 2), 'boleh': not kurang, 'waktu': __import__('time').strftime('%Y-%m-%d %H:%M')}]}
+    J = {'putaran': lalu.get('putaran', []) + [{'gerbang': JENIS, 'ke': len(putaran) + 1, 'dari_nilai': round(N0, 2), 'dari_skor_riwayat': len(S.get('riwayat', [])), 'pilih': pil, 'adegan': sorted(kena, key=int), 'kunci': sorted(kunci, key=int), **({'buka': buka} if buka else {}), 'jaga': jaga, 'versi': versi, 'janji': jj, 'perkiraan': round(N1, 2), 'sudut_perkiraan': round(sud1, 2), 'boleh': not kurang, 'waktu': __import__('time').strftime('%Y-%m-%d %H:%M')}]}
     json.dump(J, open(f'{ED}/jalan.json', 'w'), indent=1, ensure_ascii=False)
     print(f'  pilihan {pil} ({len(kena)} adegan): perkiraan {N1:.2f}, sudut {sud1:.0%} → ' + ('BOLEH revisi. Tercatat di ' if not kurang else 'BELUM BOLEH (' + '; '.join(kurang) + '). Tetap dicatat di ') + os.path.relpath(f'{ED}/jalan.json', R))
+    if jaga:
+        print('  JAGA waktu merevisi (sudah 2 dari kedua juri, jangan ikut berubah): ' + ' · '.join(f'adegan {k}: {" ".join(hh)}' for k, hh in jaga.items()))
+        if any('S' in hh for hh in jaga.values()): print('    S = sudut kameranya sudah bagus: jangan pindahkan kamera di adegan ' + ', '.join(k for k, hh in jaga.items() if 'S' in hh))
     sys.exit(0 if not kurang else 1)
 def usul():  # nilai lama tanpa usul: tiap juri baru hanya mengusulkan perbaikan untuk nilai yang sudah ada, nilainya tidak berubah
     S, H = muat_H(); U = f'{tempfile.gettempdir()}/juri-' + hashlib.sha1((EP + JENIS + 'usul').encode()).hexdigest()[:8]

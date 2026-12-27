@@ -122,6 +122,14 @@ python3 motion/tools/juri.py jalan <EP> [--kasar] --pilih "16:CS,18:E,8:A"  # pa
 - F sampai J hanya bisa dipilih di lembar kasar. Di tahap jadi juri cuma melihat adegan yang diubah, jadi kelemahan video utuh (pembuka, puncak, irama) harus beres di lembar kasar.
 - Kalau tidak ada pilihan masuk akal yang sampai 9,3: jangan revisi, lapor ke user.
 
+### Yang sudah bagus dikunci (user, 27 Des; dipaksa `juri.py`)
+Di putaran terakhir 055, adegan 10 dan 14 direvisi untuk kelemahan lain, tapi sudutnya yang sudah 2 dari kedua juri ikut terganti jadi 1. Nilainya naik ke 9,3, sudut berani turun dari 50% ke 37%, jadi tidak lulus.
+- **Adegan yang rata-rata dua jurinya ≥ 9 dikunci** (dan tidak ada juri yang memberi A atau D = 0): `jalan --pilih` menolaknya, termasuk kalau tersentuh lewat usul F sampai J. Dibuka hanya dengan `--buka "11=tembus"`; alasannya `tembus`, `rusak`, atau `user` (kalau user sendiri yang meminta).
+- **Di adegan yang direvisi, butir yang sudah 2 dari kedua juri dijaga.** `jalan` mencetak daftar **JAGA**. S ada di daftar = kameranya jangan dipindah; yang diubah hanya kelemahannya.
+- **Simpan dan commit dulu** versi yang dinilai (`simpan.sh`), kalau tidak revisi belum boleh mulai. Itu jalan pulangnya.
+- **Gambarnya dibandingkan:** sebelum juri ulang, `siap` mencocokkan tiap adegan dengan gambar putaran lalu. Adegan terkunci yang berubah = berhenti; adegan lain yang berubah tanpa dipilih = peringatan.
+- **Mundur:** butir yang dijaga lalu turun di **kedua** juri dicetak sesudah penilaian. Kembalikan hanya bagian itu; di putaran berikutnya wajib ikut dipilih. Turun di satu juri saja dianggap goyangan: jurinya baru tiap putaran, dan adegan yang tidak disentuh pun bisa bergeser sampai 0,9.
+
 ### Yang dicek alat, bukan juri
 `motion/tools/cek-alur.py <EP>`: resep di `rencana.md` = resep yang dipanggil kode adegan itu; satu resep paling banyak 3 adegan; peringatan kalau resepnya dipakai episode sebelumnya atau nilainya rendah di katalog. Juri **tidak** diberi tahu riwayat resep, supaya nilainya tidak ikut-ikutan. Sesudah juri penuh, resep tiap adegan otomatis tercatat di `motion/resep/asal.json`.
 
