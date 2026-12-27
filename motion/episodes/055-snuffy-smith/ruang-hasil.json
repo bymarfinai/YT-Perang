@@ -1,6 +1,6 @@
 {
  "skala": 1,
- "sidik": "e45607c107d0f02ebf8b9b88047d5c5c1acc30a77d196a63a3ee2344c41c97c2",
+ "sidik": "fefa0173307064840456c3177e941357ac910ce823334adcf0c504b34203d5d5",
  "adegan": [
   {
    "ad": "1 api",
@@ -188,6 +188,244 @@
    "tangan": {
     "kiri": 0
    }
+  },
+  {
+   "ad": "11 angkat",
+   "orang": "sm",
+   "gerak": "angkat",
+   "ok": true,
+   "x": 0.15,
+   "y": -0.03,
+   "z": -0.95,
+   "ry": 0,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {
+    "kanan": 0,
+    "kiri": 0
+   }
+  },
+  {
+   "ad": "11 angkat",
+   "orang": "lk",
+   "gerak": "dibalut",
+   "ok": true,
+   "x": -0.36,
+   "y": -0.001,
+   "z": -3.7,
+   "ry": 3.142,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {
+    "kiri": 0
+   }
+  },
+  {
+   "ad": "12 lempar",
+   "orang": "sm",
+   "gerak": "diam",
+   "ok": true,
+   "x": 0.35,
+   "y": 0.013,
+   "z": 1.18,
+   "ry": 1.571,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {
+    "kanan": 0,
+    "kiri": 0
+   }
+  },
+  {
+   "ad": "14 tembak",
+   "orang": "sm",
+   "gerak": "diam",
+   "ok": true,
+   "x": -0.12,
+   "y": 0.01,
+   "z": -2.45,
+   "ry": 1.571,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {
+    "kanan": 0,
+    "kiri": 0
+   }
+  },
+  {
+   "ad": "15 lari",
+   "orang": "sm",
+   "gerak": "lari",
+   "ok": true,
+   "x": 0,
+   "y": 0.01,
+   "z": -2.1,
+   "ry": 0,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {}
+  },
+  {
+   "ad": "16 ulang",
+   "orang": "sm",
+   "gerak": "lari",
+   "ok": true,
+   "x": -0.1,
+   "y": 0.01,
+   "z": -2.07,
+   "ry": 0,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {}
+  },
+  {
+   "ad": "16b senapan",
+   "orang": "sm",
+   "gerak": "diam",
+   "ok": true,
+   "x": -0.12,
+   "y": 0.01,
+   "z": -2.45,
+   "ry": 1.571,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {
+    "kanan": 0,
+    "kiri": 0
+   }
+  },
+  {
+   "ad": "17 habis",
+   "orang": "sj",
+   "gerak": "diam",
+   "ok": true,
+   "x": -0.12,
+   "y": 0.01,
+   "z": -2.45,
+   "ry": 1.571,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {
+    "kanan": 0,
+    "kiri": 0
+   }
+  },
+  {
+   "ad": "18 tangan",
+   "orang": "sj",
+   "gerak": "lutut",
+   "ok": true,
+   "x": 0,
+   "y": 0.001,
+   "z": -0.593,
+   "ry": 0,
+   "turun": 0,
+   "tekuk": 0.454,
+   "masuk": [],
+   "tangan": {
+    "kanan": 0.006475473770350959,
+    "kiri": 0.011518641573864563
+   }
+  },
+  {
+   "ad": "19 pipis",
+   "orang": "lk",
+   "gerak": "dibalut",
+   "ok": true,
+   "x": -0.36,
+   "y": -0.001,
+   "z": -3.7,
+   "ry": 3.142,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {
+    "kiri": 0
+   }
+  },
+  {
+   "ad": "19 pipis",
+   "orang": "sj",
+   "gerak": "diam",
+   "ok": true,
+   "x": 0.08,
+   "y": -0.03,
+   "z": -0.95,
+   "ry": 0,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {
+    "kanan": 0,
+    "kiri": 0
+   }
+  },
+  {
+   "ad": "20 padam",
+   "orang": "sj",
+   "gerak": "luka",
+   "ok": true,
+   "x": 0.05,
+   "y": 0.001,
+   "z": -0.55,
+   "ry": 0.698,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {}
+  },
+  {
+   "ad": "26 dapur",
+   "orang": "sk",
+   "gerak": "diam",
+   "ok": true,
+   "x": -0.36,
+   "y": 0,
+   "z": 1.07,
+   "ry": 0,
+   "turun": 0,
+   "tekuk": 0.125,
+   "masuk": [],
+   "tangan": {
+    "kanan": 0,
+    "kiri": 0.008769614126756253
+   }
+  },
+  {
+   "ad": "26 dapur",
+   "orang": "pw",
+   "gerak": "diam",
+   "ok": true,
+   "x": -1.8,
+   "y": 0,
+   "z": -0.85,
+   "ry": 0.873,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {}
+  },
+  {
+   "ad": "26 dapur",
+   "orang": "br",
+   "gerak": "diam",
+   "ok": true,
+   "x": 1.05,
+   "y": 0,
+   "z": -0.45,
+   "ry": 1.571,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {}
   }
  ]
 }

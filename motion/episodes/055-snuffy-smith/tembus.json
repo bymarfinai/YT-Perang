@@ -79,5 +79,59 @@
   "benda": "tanpa nama (CylinderGeometry #dccfb2, 288)",
   "gerak": "tripo:balut_a",
   "besar": false
+ },
+ {
+  "kunci": "angkat|paha|aset < kotak-peluru-terbakar-43|tripo:angkat_peti_a",
+  "no": 11,
+  "adegan": "angkat",
+  "bagian": "paha+betis",
+  "benda": "aset < kotak-peluru-terbakar-43",
+  "gerak": "tripo:angkat_peti_a",
+  "besar": true
+ },
+ {
+  "kunci": "lempar|lengan bawah|aset < kotak-peluru-terbakar-43|tripo:idle",
+  "no": 12,
+  "adegan": "lempar",
+  "bagian": "lengan bawah",
+  "benda": "aset < kotak-peluru-terbakar-43",
+  "gerak": "tripo:idle",
+  "besar": true
+ },
+ {
+  "kunci": "angkat|paha|skyglass < kotak-peluru-terbakar-43|tripo:angkat_peti_a",
+  "no": 11,
+  "adegan": "angkat",
+  "bagian": "paha+betis",
+  "benda": "skyglass < kotak-peluru-terbakar-43",
+  "gerak": "tripo:angkat_peti_a",
+  "besar": false
+ },
+ {
+  "kunci": "angkat|lengan bawah|aset < kotak-peluru-terbakar-43|tripo:angkat_peti_a",
+  "no": 11,
+  "adegan": "angkat",
+  "bagian": "lengan bawah",
+  "benda": "aset < kotak-peluru-terbakar-43",
+  "gerak": "tripo:angkat_peti_a",
+  "besar": true
+ },
+ {
+  "kunci": "selamat|dada|orang |tripo:memapah_a",
+  "no": 23,
+  "adegan": "selamat",
+  "bagian": "dada",
+  "benda": "badan orang lain",
+  "gerak": "tripo:memapah_a",
+  "besar": false
+ },
+ {
+  "kunci": "selamat|dada|aset < pengebom-benteng-patah-43|tripo:cheer",
+  "no": 23,
+  "adegan": "selamat",
+  "bagian": "dada+lengan atas+lengan bawah+siku",
+  "benda": "aset < pengebom-benteng-patah-43",
+  "gerak": "tripo:cheer",
+  "besar": false
  }
 ]

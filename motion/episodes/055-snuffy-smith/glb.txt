@@ -1,3 +1,9 @@
 lorong-pengebom-43
 kotak-peluru-terbakar-43 @1024
 pengebom-benteng-43 @1024
+pengebom-benteng-patah-43 @1024
+dapur-barak-43 @1024
+pemburu-mesin-bundar-42 @512
+hangar @512
+fasad-barak @512
+ambulans-lapangan @512

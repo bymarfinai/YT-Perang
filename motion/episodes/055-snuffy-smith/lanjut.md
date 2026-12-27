@@ -1,4 +1,41 @@
-# Lanjut 055 Snuffy Smith (34 dtk)
+# Lanjut 055 Snuffy Smith (penuh, 72,9 dtk)
+
+## KEADAAN SEKARANG: Tahap 1 untuk 37 detik sisanya selesai (27 Des), menunggu tanggapan user
+Branch `claude/eps-055-lanjutan`. Berikutnya Tahap 2 (PANDUAN §3 langkah 10 dan seterusnya) dari berkas ini dan `rencana.md`.
+
+**Sudah jadi**
+- Adegan 11–26 di `scene.ed`; narator penuh terpasang; kata kunci dan hitungan 0–90 MIN ada.
+- Adegan 1–10 dikunci: 16 potret dibandingkan dengan versi yang disetujui, sama (beda rata-rata paling besar 0,006 dari 255). Ekornya dipotong di 31,17 dtk.
+- `cek-tembus` seluruh episode: NEMBUS 0, TAKSAMPAI 0. `cek-alur`: cocok. Gerak lambat 32,9–35,0 dtk (peti dibopong).
+- Ukuran badan 100%: sm/sj/sk 1,62 m, lk 1,68 m, pw 1,76 m, br dan mk sekitar 1,70 m.
+- Putaran betulkan: 2 dari 2, ditambah 4 koreksi kecil (pegangan peti, papahan, muka di adegan 17, noda di laut adegan 24).
+- Beda dari `ruang.json` sesudah cek tembus: 11 Smith z −1,00 dan tangan 34 cm dari tengah peti; 15 berhenti di z −1,34; 23 lk 52 cm di samping Smith.
+
+**Belum**
+- Suara (`sfx.py`) baru sampai adegan 10. Detik kejadian baru sudah ada di `WAKTU()`: `lempar2`, `lewat2`, `boom`, `tembak2`, `pukul`, `sentuh`, `patah`, `henti`, `pintu`.
+- `gerbang.sh` dan pratinjau. Pratinjau 34 detik yang disetujui jangan ditimpa: buat artefak baru.
+
+**Yang lemah menurut gua sendiri**
+- 12: Smith hampir tertutup petinya waktu melempar.
+- 21: perut pesawat gelap sekitar setengah detik waktu lewat di atas kamera.
+- 25: `cek-tembus` memberi peringatan sebagian barisan diam dan mirip satu sama lain (bukan gagal).
+
+**Gerak yang kurang** (sudah dicari di katalog dan `PUSTAKA-GERAK.md`; adegannya tetap jalan dengan pengganti)
+
+| KURANG | Dipakai di | Badan | Tangan | Benda | Tempat |
+|---|---|---|---|---|---|
+| Menepuk api dengan dua telapak | 18 | berlutut, membungkuk ke depan | bergantian, dari setinggi dada ke setinggi lutut | tidak ada | lantai lorong pesawat |
+| Melempar peti berat dengan dua tangan | 12 | berdiri, ayun dari pinggul | dua tangan di sisi peti, lepas di depan | peti 28 × 56 cm | di depan lubang dinding |
+
+Penggantinya: 18 `tripo:berlutut` + `raih`; 12 `tripo:idle` + `pegang`.
+
+**Pelajaran teknis**
+- `LAUTU.uK1–uK3`, `uTorp`, `uSosok` bawaannya w = 1, jadi ada kotak buih dan noda di titik nol. Kalau laut dilihat dari atas, nolkan semuanya.
+- Pesawat patah: tampilkan `pengebom-benteng-43` utuh sampai detik patah, baru ganti ke versi patah, supaya retaknya tidak kelihatan duluan.
+- Smith berjelaga (`sj`): kulit jangan digelapkan, terbaca sebagai orang lain. Pakai `wajah.cekung/soket/kantung`.
+
+---
+# Catatan 34 detik pertama
 
 Branch `claude/eps-055-dua-tahap`. Kedua tahap selesai 27 Des 2026. Revisi cukup membaca `motion/PANDUAN.md`, berkas ini, dan `rencana.md`. Di container baru: PANDUAN §1, lalu `motion/tools/siapkan.sh 055-snuffy-smith`. 055 yang lama (branch lain) jangan dibuka atau disalin (permintaan user).
 
