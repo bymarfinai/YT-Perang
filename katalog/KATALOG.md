@@ -65,13 +65,14 @@ Sudah dibuat sesi lain tapi belum digabung. Pakai dari cabangnya (`git show orig
 | suara | deret balok kayu didorong di peta lalu berhenti (asal 044) | `geser_kayu` | `motion/kit/racikan.py` | claude/pustaka-bersama |
 | suara | deret peluru menyapu air (asal 054) | `ciprat_rentet` | `motion/kit/racikan.py` | claude/pustaka-bersama |
 | suara | dermaga tenang: riak, angin, camar (asal 054) | `dermaga` | `motion/kit/racikan.py` | claude/pustaka-bersama |
+| suara | desing peluru meriam mendekat, berhenti tepat saat kena (asal 043) | `peluru_datang` | `motion/kit/racikan.py` | claude/pustaka-bersama |
 | suara | detak jantung selama gerak lambat, makin keras (asal 042–053) | `jantung_lambat` | `motion/kit/racikan.py` | claude/pustaka-bersama |
 | suara | granat meledak di dalam tank, teredam baja (asal 047) | `meledak_dari_dalam` | `motion/kit/racikan.py` | claude/pustaka-bersama |
 | suara | gudang peledak atau dok meledak, ledakan terbesar di episode (asal 045) | `ledakan_raksasa` | `motion/kit/racikan.py` | claude/pustaka-bersama |
 | suara | halaman buku dibalik (asal 049) | `halaman` | `motion/kit/racikan.py` | claude/pustaka-bersama |
 | suara | haluan kapal putus lalu jatuh ke laut, ledakan susul-menyusul (asal 043) | `haluan_patah` | `motion/kit/racikan.py` | claude/pustaka-bersama |
 | suara | helikopter dibuang ke laut, menghantam air (asal 053) | `heli_jatuh` | `motion/kit/racikan.py` | claude/pustaka-bersama |
-| suara | jam berdetak dari a sampai z; v1 = keras di akhir, untuk hitung mundur (asal 05… | `detak` | `motion/kit/racikan.py` | claude/pustaka-bersama |
+| suara | jam berdetak; bisa makin keras untuk hitung mundur (asal 051) | `detak` | `motion/kit/racikan.py` | claude/pustaka-bersama |
 | suara | jangkrik malam (asal 047) | `jangkrik` | `motion/kit/racikan.py` | claude/pustaka-bersama |
 | suara | jari mengetuk kaca jarum bensin (asal 053) | `ketuk_kaca` | `motion/kit/racikan.py` | claude/pustaka-bersama |
 | suara | jeruji atau palang besi penjara beradu (asal 051) | `jeruji` | `motion/kit/racikan.py` | claude/pustaka-bersama |
@@ -108,12 +109,11 @@ Sudah dibuat sesi lain tapi belum digabung. Pakai dari cabangnya (`git show orig
 | suara | peluru kena, didengar dari dalam tank (asal 047) | `pantul_dari_dalam` | `motion/kit/racikan.py` | claude/pustaka-bersama |
 | suara | peluru mental dari baja tank: dentang, ledakan kecil, desing pantulan (asal 047) | `pantul_tank` | `motion/kit/racikan.py` | claude/pustaka-bersama |
 | suara | peluru meriam meleset, tiang air naik lalu jatuh (asal 043) | `tiang_air` | `motion/kit/racikan.py` | claude/pustaka-bersama |
-| suara | peluru meriam mendekat, tepat sebelum kena di t (asal 043) | `peluru_datang` | `motion/kit/racikan.py` | claude/pustaka-bersama |
 | suara | pemburu lawan menembak dari dekat, meriam dan senapan bersamaan (asal 052) | `pesawat_menembak` | `motion/kit/racikan.py` | claude/pustaka-bersama |
 | suara | pensil menggores kertas atau peta (asal 051) | `pensil` | `motion/kit/racikan.py` | claude/pustaka-bersama |
 | suara | periskop muncul, air menetes dari lensanya (asal 046) | `periskop` | `motion/kit/racikan.py` | claude/pustaka-bersama |
 | suara | pesawat kita ditembaki, pelatnya kena bertubi-tubi (asal 052) | `tertembak` | `motion/kit/racikan.py` | claude/pustaka-bersama |
-| suara | pesawat melintas, paling dekat di t (asal 048/051) | `pesawat_lewat` | `motion/kit/racikan.py` | claude/pustaka-bersama |
+| suara | pesawat melintas dekat, dari jauh lalu menjauh (asal 048/051) | `pesawat_lewat` | `motion/kit/racikan.py` | claude/pustaka-bersama |
 | suara | pesawat menukik, raungnya naik (asal 052) | `menukik` | `motion/kit/racikan.py` | claude/pustaka-bersama |
 | suara | pesawat rusak menyentuh landasan, ban berdecit, badan bergesek (asal 055) | `mendarat_darurat` | `motion/kit/racikan.py` | claude/pustaka-bersama |
 | suara | ping sonar pemburu kapal selam (asal 049) | `asdic` | `motion/kit/racikan.py` | claude/pustaka-bersama |
@@ -137,8 +137,8 @@ Sudah dibuat sesi lain tapi belum digabung. Pakai dari cabangnya (`git show orig
 | suara | tangan memukul kaca kanopi berulang (asal 052) | `pukul_kaca` | `motion/kit/racikan.py` | claude/pustaka-bersama |
 | suara | tangki bensin meletup, tutupnya terbang lalu jatuh di baja (asal 044) | `tutup_tangki` | `motion/kit/racikan.py` | claude/pustaka-bersama |
 | suara | tembakan meriam tank atau meriam antitank (asal 047) | `meriam_tank` | `motion/kit/racikan.py` | claude/pustaka-bersama |
-| suara | tong bom laut bergulir, masuk air, lalu meledak di bawah (t = ledakannya) (asal… | `bom_laut` | `motion/kit/racikan.py` | claude/pustaka-bersama |
-| suara | torpedo ditendang udara mampat dari tabung geladak; k < 1 = lambat (asal 043) | `torpedo_lepas` | `motion/kit/racikan.py` | claude/pustaka-bersama |
+| suara | tong bom laut bergulir, masuk air, lalu meledak di bawah (asal 049) | `bom_laut` | `motion/kit/racikan.py` | claude/pustaka-bersama |
+| suara | torpedo ditendang udara mampat dari tabung geladak (asal 043) | `torpedo_lepas` | `motion/kit/racikan.py` | claude/pustaka-bersama |
 | suara | torpedo menghantam lambung: dentuman, tiang air, pelat sobek, kapal mengerang (… | `torpedo_kena` | `motion/kit/racikan.py` | claude/pustaka-bersama |
 | suara | waktu kembali normal: sunyi sekejap lalu dentuman (asal 042–050) | `dentuman_puncak` | `motion/kit/racikan.py` | claude/pustaka-bersama |
 | tentara episode | anak w4 (041-tanker-ohio) | `041:w4` | `motion/episodes/041-tanker-ohio/tentara.json` | claude/perang-041-048 |
@@ -1383,13 +1383,14 @@ Benda 3D yang hanya ada di cabang: 40 (claude/perang-041-048, claude/cool-newton
 | racikan bunyi per kejadian (motion/kit/racikan.py) | deret balok kayu didorong di peta lalu berhenti (asal 044) | `geser_kayu` | geser_kayu(C, t, v=.5, b=1) | `motion/kit/racikan.py` | cabang claude/pustaka-bersama |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | deret peluru menyapu air (asal 054) | `ciprat_rentet` | ciprat_rentet(C, t, v=.5, p=0., b=1, n=20, jeda=.07) | `motion/kit/racikan.py` | cabang claude/pustaka-bersama |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | dermaga tenang: riak, angin, camar (asal 054) | `dermaga` | dermaga(C, a, z, v=1., b=1) | `motion/kit/racikan.py` | cabang claude/pustaka-bersama |
+| racikan bunyi per kejadian (motion/kit/racikan.py) | desing peluru meriam mendekat, berhenti tepat saat kena (asal 043) | `peluru_datang` | peluru_datang(C, t, v=.3, p=0., b=1, d=.75) | `motion/kit/racikan.py` | cabang claude/pustaka-bersama |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | detak jantung selama gerak lambat, makin keras (asal 042–053) | `jantung_lambat` | jantung_lambat(C, a, z, v=.66, b=1) | `motion/kit/racikan.py` | cabang claude/pustaka-bersama |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | granat meledak di dalam tank, teredam baja (asal 047) | `meledak_dari_dalam` | meledak_dari_dalam(C, t, v=1., b=1) | `motion/kit/racikan.py` | cabang claude/pustaka-bersama |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | gudang peledak atau dok meledak, ledakan terbesar di episode (asal 045) | `ledakan_raksasa` | ledakan_raksasa(C, t, v=1., b=1) | `motion/kit/racikan.py` | cabang claude/pustaka-bersama |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | halaman buku dibalik (asal 049) | `halaman` | halaman(C, t, v=.34, p=0., b=1) | `motion/kit/racikan.py` | cabang claude/pustaka-bersama |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | haluan kapal putus lalu jatuh ke laut, ledakan susul-menyusul (asal 043) | `haluan_patah` | haluan_patah(C, t, v=1., b=1) | `motion/kit/racikan.py` | cabang claude/pustaka-bersama |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | helikopter dibuang ke laut, menghantam air (asal 053) | `heli_jatuh` | heli_jatuh(C, t, v=1., b=1) | `motion/kit/racikan.py` | cabang claude/pustaka-bersama |
-| racikan bunyi per kejadian (motion/kit/racikan.py) | jam berdetak dari a sampai z; v1 = keras di akhir, untuk hitung mundur (asal 051) | `detak` | detak(C, a, z, v=.12, v1=None, dt=.5) | `motion/kit/racikan.py` | cabang claude/pustaka-bersama |
+| racikan bunyi per kejadian (motion/kit/racikan.py) | jam berdetak; bisa makin keras untuk hitung mundur (asal 051) | `detak` | detak(C, a, z, v=.12, v1=None, dt=.5) | `motion/kit/racikan.py` | cabang claude/pustaka-bersama |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | jangkrik malam (asal 047) | `jangkrik` | jangkrik(C, a, z, v=.045, p=.3) | `motion/kit/racikan.py` | cabang claude/pustaka-bersama |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | jari mengetuk kaca jarum bensin (asal 053) | `ketuk_kaca` | ketuk_kaca(C, t, v=.42, p=.1, b=1, n=4) | `motion/kit/racikan.py` | cabang claude/pustaka-bersama |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | jeruji atau palang besi penjara beradu (asal 051) | `jeruji` | jeruji(C, t, v=.5, p=-.1, b=1) | `motion/kit/racikan.py` | cabang claude/pustaka-bersama |
@@ -1426,12 +1427,11 @@ Benda 3D yang hanya ada di cabang: 40 (claude/perang-041-048, claude/cool-newton
 | racikan bunyi per kejadian (motion/kit/racikan.py) | peluru kena, didengar dari dalam tank (asal 047) | `pantul_dari_dalam` | pantul_dari_dalam(C, t, v=1., p=0., b=1) | `motion/kit/racikan.py` | cabang claude/pustaka-bersama |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | peluru mental dari baja tank: dentang, ledakan kecil, desing pantulan (asal 047) | `pantul_tank` | pantul_tank(C, t, v=1., p=0., b=1, f=1.) | `motion/kit/racikan.py` | cabang claude/pustaka-bersama |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | peluru meriam meleset, tiang air naik lalu jatuh (asal 043) | `tiang_air` | tiang_air(C, t, v=.9, p=0., b=1, besar=1.5) | `motion/kit/racikan.py` | cabang claude/pustaka-bersama |
-| racikan bunyi per kejadian (motion/kit/racikan.py) | peluru meriam mendekat, tepat sebelum kena di t (asal 043) | `peluru_datang` | peluru_datang(C, t, v=.3, p=0., b=1, d=.75) | `motion/kit/racikan.py` | cabang claude/pustaka-bersama |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | pemburu lawan menembak dari dekat, meriam dan senapan bersamaan (asal 052) | `pesawat_menembak` | pesawat_menembak(C, a, z, v=.7, b=1) | `motion/kit/racikan.py` | cabang claude/pustaka-bersama |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | pensil menggores kertas atau peta (asal 051) | `pensil` | pensil(C, a, z, v=.3, b=1, f=9) | `motion/kit/racikan.py` | cabang claude/pustaka-bersama |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | periskop muncul, air menetes dari lensanya (asal 046) | `periskop` | periskop(C, t, v=.8, p=.1, b=1) | `motion/kit/racikan.py` | cabang claude/pustaka-bersama |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | pesawat kita ditembaki, pelatnya kena bertubi-tubi (asal 052) | `tertembak` | tertembak(C, a, z, v=.7, b=1, n=8) | `motion/kit/racikan.py` | cabang claude/pustaka-bersama |
-| racikan bunyi per kejadian (motion/kit/racikan.py) | pesawat melintas, paling dekat di t (asal 048/051) | `pesawat_lewat` | pesawat_lewat(C, t, v=.8, p=0., b=1, lama=1.6, laju=150, f=104, dekat=8) | `motion/kit/racikan.py` | cabang claude/pustaka-bersama |
+| racikan bunyi per kejadian (motion/kit/racikan.py) | pesawat melintas dekat, dari jauh lalu menjauh (asal 048/051) | `pesawat_lewat` | pesawat_lewat(C, t, v=.8, p=0., b=1, lama=1.6, laju=150, f=104, dekat=8) | `motion/kit/racikan.py` | cabang claude/pustaka-bersama |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | pesawat menukik, raungnya naik (asal 052) | `menukik` | menukik(C, a, z, v=1.25, b=1) | `motion/kit/racikan.py` | cabang claude/pustaka-bersama |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | pesawat rusak menyentuh landasan, ban berdecit, badan bergesek (asal 055) | `mendarat_darurat` | mendarat_darurat(C, t, v=1., b=1) | `motion/kit/racikan.py` | cabang claude/pustaka-bersama |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | ping sonar pemburu kapal selam (asal 049) | `asdic` | asdic(C, t, v=.13, p=.4, b=1) | `motion/kit/racikan.py` | cabang claude/pustaka-bersama |
@@ -1455,8 +1455,8 @@ Benda 3D yang hanya ada di cabang: 40 (claude/perang-041-048, claude/cool-newton
 | racikan bunyi per kejadian (motion/kit/racikan.py) | tangan memukul kaca kanopi berulang (asal 052) | `pukul_kaca` | pukul_kaca(C, t, v=.75, b=1, n=5, jeda=.57) | `motion/kit/racikan.py` | cabang claude/pustaka-bersama |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | tangki bensin meletup, tutupnya terbang lalu jatuh di baja (asal 044) | `tutup_tangki` | tutup_tangki(C, t, v=1., p=.1, b=1) | `motion/kit/racikan.py` | cabang claude/pustaka-bersama |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | tembakan meriam tank atau meriam antitank (asal 047) | `meriam_tank` | meriam_tank(C, t, v=1., p=0., b=1, besar=1.4) | `motion/kit/racikan.py` | cabang claude/pustaka-bersama |
-| racikan bunyi per kejadian (motion/kit/racikan.py) | tong bom laut bergulir, masuk air, lalu meledak di bawah (t = ledakannya) (asal 049) | `bom_laut` | bom_laut(C, t, v=1., p=-.2, b=1) | `motion/kit/racikan.py` | cabang claude/pustaka-bersama |
-| racikan bunyi per kejadian (motion/kit/racikan.py) | torpedo ditendang udara mampat dari tabung geladak; k < 1 = lambat (asal 043) | `torpedo_lepas` | torpedo_lepas(C, t, v=1., p=0., b=1, k=1.) | `motion/kit/racikan.py` | cabang claude/pustaka-bersama |
+| racikan bunyi per kejadian (motion/kit/racikan.py) | tong bom laut bergulir, masuk air, lalu meledak di bawah (asal 049) | `bom_laut` | bom_laut(C, t, v=1., p=-.2, b=1) | `motion/kit/racikan.py` | cabang claude/pustaka-bersama |
+| racikan bunyi per kejadian (motion/kit/racikan.py) | torpedo ditendang udara mampat dari tabung geladak (asal 043) | `torpedo_lepas` | torpedo_lepas(C, t, v=1., p=0., b=1, k=1.) | `motion/kit/racikan.py` | cabang claude/pustaka-bersama |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | torpedo menghantam lambung: dentuman, tiang air, pelat sobek, kapal mengerang (asal 050) | `torpedo_kena` | torpedo_kena(C, t, v=1., b=1) | `motion/kit/racikan.py` | cabang claude/pustaka-bersama |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | waktu kembali normal: sunyi sekejap lalu dentuman (asal 042–050) | `dentuman_puncak` | dentuman_puncak(C, t, v=1., b=1) | `motion/kit/racikan.py` | cabang claude/pustaka-bersama |
 
