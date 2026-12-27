@@ -1,0 +1,321 @@
+{
+ "_": "055 Snuffy Smith (dibuat ulang 27 Des). sm = Smith (muka boleh tampil), lk = penembak ekor yang terluka, a1/a2 = awak lain, kd/kd2 = kru darat, pw = perwira pembawa medali, jm = juru masak. node tools/tripo/panggang-tokoh.cjs 055-snuffy-smith",
+ "raut": [
+  "neutral",
+  "worried",
+  "takut",
+  "shock",
+  "stern",
+  "sad",
+  "tegang",
+  "sakit",
+  "happy"
+ ],
+ "klip": {
+  "diam": [
+   "tripo:idle",
+   0,
+   5,
+   "tegang",
+   8
+  ],
+  "diamL": [
+   "tripo:idle",
+   0,
+   5,
+   "sad",
+   8
+  ],
+  "toleh": [
+   "tripo:look_around",
+   0,
+   7,
+   "takut",
+   8
+  ],
+  "takut": [
+   "tripo:afraid",
+   0,
+   2.6,
+   "takut"
+  ],
+  "panjat": [
+   "tripo:climb",
+   0,
+   0,
+   "tegang"
+  ],
+  "lari": [
+   "tripo:run",
+   0,
+   0,
+   "tegang"
+  ],
+  "angkat": [
+   "tripo:lift_heavy",
+   0,
+   4.5,
+   "tegang"
+  ],
+  "pegang": [
+   "tripo:idle",
+   0,
+   5,
+   "tegang",
+   8,
+   {
+    "pegang": {
+     "tangan": [
+      0.0,
+      1.05,
+      0.42
+     ]
+    }
+   }
+  ],
+  "semprot": [
+   "tripo:idle",
+   0,
+   5,
+   "tegang",
+   8,
+   {
+    "pegang": {
+     "tanganLeft": [
+      0.12,
+      1.0,
+      0.38
+     ],
+     "tanganRight": [
+      -0.08,
+      0.92,
+      0.3
+     ]
+    }
+   }
+  ],
+  "pukul": [
+   "tripo:chop",
+   0,
+   0,
+   "tegang"
+  ],
+  "lesu": [
+   "tripo:depressed",
+   0,
+   0,
+   "sad"
+  ],
+  "duduklelah": [
+   "tripo:hurt",
+   0,
+   0,
+   "sad"
+  ],
+  "sakit": [
+   "tripo:hurt",
+   0,
+   0,
+   "sakit"
+  ],
+  "palingkan": [
+   "tripo:hurt",
+   0,
+   0,
+   "shock"
+  ],
+  "pincang": [
+   "\u2694pincang-siaga",
+   0,
+   0,
+   "sakit"
+  ],
+  "jalan": [
+   "tripo:walk",
+   0,
+   0,
+   "neutral"
+  ],
+  "jalanS": [
+   "tripo:walk",
+   0,
+   0,
+   "stern"
+  ],
+  "tunjuk": [
+   "tripo:greet_02",
+   0,
+   0,
+   "happy"
+  ],
+  "lipat": [
+   "tripo:fold_arms",
+   0,
+   0,
+   "neutral"
+  ],
+  "gosok": [
+   "tripo:idle",
+   0,
+   5,
+   "neutral",
+   8,
+   {
+    "pegang": {
+     "tangan": [
+      0.0,
+      0.95,
+      0.38
+     ],
+     "kerja": "setir"
+    }
+   }
+  ],
+  "sorak": [
+   "tripo:cheer",
+   0,
+   0,
+   "happy"
+  ]
+ },
+ "orang": {
+  "sm": {
+   "resep": "penerbang",
+   "ubah": {
+    "kumis": null,
+    "kulit": "#efc3a0",
+    "rambut": "#5a3a22",
+    "baju": "#6e4a2c",
+    "warnaTopi": "#5b3a24",
+    "celana": "#7d7254",
+    "wajah": {
+     "iris": "#4a6a84",
+     "hidung": [
+      0.95,
+      1.0,
+      1.15
+     ]
+    }
+   },
+   "klip": [
+    "diam",
+    "toleh",
+    "takut",
+    "panjat",
+    "lari",
+    "angkat",
+    "pegang",
+    "semprot",
+    "pukul",
+    "duduklelah",
+    "lesu",
+    "gosok",
+    "jalan"
+   ]
+  },
+  "lk": {
+   "resep": "penerbang",
+   "ubah": {
+    "kumis": null,
+    "kulit": "#e2b08a",
+    "rambut": "#2f2018",
+    "baju": "#5c4a34",
+    "celana": "#6f6a4c",
+    "warnaTopi": "#463326"
+   },
+   "klip": [
+    "sakit",
+    "palingkan",
+    "pincang",
+    "diamL"
+   ]
+  },
+  "a1": {
+   "resep": "penerbang",
+   "ubah": {
+    "kumis": null,
+    "kulit": "#d9a07a",
+    "rambut": "#3a2a20",
+    "baju": "#6b5a3c",
+    "warnaTopi": "#7a5636"
+   },
+   "klip": [
+    "lesu",
+    "pincang",
+    "diamL"
+   ]
+  },
+  "a2": {
+   "resep": "penerbang",
+   "ubah": {
+    "kulit": "#f0c7a8",
+    "rambut": "#8a5a2a",
+    "baju": "#4f4130",
+    "warnaTopi": "#3f2c20",
+    "celana": "#857a58"
+   },
+   "klip": [
+    "lesu",
+    "diamL",
+    "jalan"
+   ]
+  },
+  "kd": {
+   "resep": "mekanik",
+   "ubah": {
+    "kulit": "#e2b08a",
+    "rambut": "#3a2a20",
+    "gaya": "cepak",
+    "topi": "petDatar",
+    "warnaTopi": "#4a4a40",
+    "baju": "#6b6a52",
+    "celana": "#55553f",
+    "anting": null,
+    "wajah": {
+     "bulu": 0,
+     "bibir": null
+    }
+   },
+   "klip": [
+    "lari",
+    "sorak",
+    "jalan"
+   ]
+  },
+  "kd2": {
+   "resep": "buruh",
+   "ubah": {
+    "baju": "#7a7660",
+    "celana": "#4f5a4a"
+   },
+   "klip": [
+    "lari",
+    "jalan",
+    "diam"
+   ]
+  },
+  "pw": {
+   "resep": "perwira",
+   "ubah": {},
+   "klip": [
+    "jalanS",
+    "diam"
+   ]
+  },
+  "jm": {
+   "resep": "buruh",
+   "ubah": {
+    "baju": "#e8e4d8",
+    "celana": "#d8d4c8",
+    "topi": null,
+    "atasan": "kemeja",
+    "warnaTopi": "#eeeeea"
+   },
+   "klip": [
+    "tunjuk",
+    "lipat",
+    "diam"
+   ]
+  }
+ }
+}
