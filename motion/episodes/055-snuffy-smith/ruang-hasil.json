@@ -1,6 +1,6 @@
 {
  "skala": 1,
- "sidik": "ac73f441e23d98cf942dc7dd83bc5db2479c359531af0cb4fb8988e3ab1f0aea",
+ "sidik": "e45607c107d0f02ebf8b9b88047d5c5c1acc30a77d196a63a3ee2344c41c97c2",
  "adegan": [
   {
    "ad": "1 api",
@@ -88,17 +88,17 @@
    "orang": "sm",
    "gerak": "diam",
    "ok": true,
-   "x": 0.091,
+   "x": 0.1,
    "y": 0.001,
    "z": -0.625,
    "ry": 0,
-   "turun": 0.205,
+   "turun": 0.308,
    "tekuk": 0,
    "masuk": [],
    "tangan": {
     "kaki": 0,
     "kanan": 0,
-    "kiri": 0.010302811785720789
+    "kiri": 0.01050031916110511
    }
   },
   {

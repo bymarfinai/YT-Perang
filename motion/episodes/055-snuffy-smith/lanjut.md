@@ -11,12 +11,8 @@ Branch `claude/eps-055-dua-tahap`. Tahap 1 selesai 27 Des 2026. Tahap 2 cukup me
 - Semua isi Tahap 2: suara dan efek bunyi, `gerbang.sh`, pratinjau HTML. User baru dikirimi lembar potret Tahap 1; belum ada jawaban.
 - Sisa `cek-tembus` di luar NEMBUS: MELAYANG di `menara` (kaki menggantung di dalam bola, jok bola disembunyikan karena dibelah), SILANG di `api` dan `meletus` (bawaan klip `scared_02`, lengan didekap), KAKU di `balut`.
 
-## Yang masih lemah di gambar (urut dari yang paling perlu)
-1. `menara` (21,2): api kurang mengisi ruang tengah, dan tiang gantungan bola menutup muka Smith di 16,4–18,6. Geser kamera sedikit ke depan (+z) atau besarkan api di z −0,3..0,6.
-2. `meletus`: letupannya kurang meledak di potret 31,2 dan 33,2; perbesar kilat dan garis peluru.
-3. `pemadam`: semprotan masih abu-abu, harusnya putih; tangan kanan menempel di dagu waktu menyemprot.
-4. `balut`: gulungan perban ketutup tangan; muka yang luka sudah masuk bingkai.
-5. `lompat`: parasut ketiga menutupi yang pertama di 4,6.
+## Yang lemah, sudah dibetulkan sebelum Tahap 2 (permintaan user, 27 Des)
+Parasut tidak bertumpuk, tiang bola disembunyikan dan api memenuhi ruang tengah, semprotan putih (`putih: 2.3` di PUF: di atas 1 = lebih terang), gulungan perban kelihatan, letupan peluru diberi kilat dan garis peluru. NEMBUS tetap 0.
 
 ## Gerak dari library yang dipakai (laporan "kurang" di awal sesi SALAH)
 Ketiga gerak yang gua laporkan kurang ternyata sudah ada; masuk `main` 9 menit sesudah branch ini dimulai. Tidak ada adegan yang menunggu gerak baru.

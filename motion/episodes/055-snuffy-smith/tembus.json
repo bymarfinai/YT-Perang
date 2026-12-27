@@ -70,5 +70,14 @@
   "benda": "tanpa nama (BoxGeometry #424638, 36)",
   "gerak": "tripo:naik_tangga_tegak",
   "besar": false
+ },
+ {
+  "kunci": "balut|lengan bawah|tanpa nama (CylinderGeometry #dccfb2, 288)|tripo:balut_a",
+  "no": 8,
+  "adegan": "balut",
+  "bagian": "lengan bawah",
+  "benda": "tanpa nama (CylinderGeometry #dccfb2, 288)",
+  "gerak": "tripo:balut_a",
+  "besar": false
  }
 ]
