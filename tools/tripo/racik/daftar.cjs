@@ -22,4 +22,9 @@ module.exports = {
   merayap: r('pindah.js', 'merayap', {}, [], P('merayap tiarap (tanpa senjata)', 'Tiarap merayap: siku kanan maju dan lutut kiri ditarik ke samping, badan didorong, lalu bergantian; 36 cm per putaran 2,4 dtk. Berulang di tempat.')),
   duduk_kursi: r('duduk.js', 'dudukKursi', {}, ['tripo:sit'], PD('duduk di kursi lalu berdiri', 'Berdiri di depan kursi (dudukan 45 cm, di belakang tokoh), duduk dengan tangan di paha, lalu berdiri lagi bertumpu di paha. Telapak tidak berpindah. Kursi digambar sebagai benda.')),
   bersila: r('duduk.js', 'bersila', {}, [], PD('duduk bersila lalu berdiri', 'Dari berdiri turun jongkok, tangan menumpu lantai di belakang, duduk bersila dengan tangan di lutut, lalu berdiri lagi.')),
+  berlutut: r('duduk.js', 'berlutut', {}, [], PD('berlutut satu kaki lalu berdiri', 'Kaki kanan mundur, lutut kanan turun ke lantai, tangan di paha dan lutut kiri; lalu berdiri lagi.')),
+  bangun_berbaring: r('duduk.js', 'bangunBerbaring', {}, [], PD('bangun dari berbaring', 'Telentang di lantai, duduk, telapak ditarik dan tangan menumpu di belakang, maju ke jongkok, lalu berdiri (berakhir 38 cm di depan titik awal pinggul).')),
+  berbaring: r('duduk.js', 'berbaring', {}, [], PD('berbaring dari berdiri', 'Kebalikan bangun_berbaring: jongkok, duduk, lalu rebah telentang.')),
+  tidur: r('duduk.js', 'tidur', {}, [], PD('tidur miring', 'Rebah di sisi kanan (kepala ke −x), lutut ditekuk, tangan kanan di bawah kepala; napas pelan. Berulang 4 dtk.')),
+  terbaring_luka: r('duduk.js', 'terbaringLuka', {}, [], PD('terbaring luka', 'Telentang, lutut kanan ditekuk dan bergoyang, tangan kanan menekan perut, tangan kiri mencengkeram tanah, kepala berpaling. Berulang 3,2 dtk.')),
 };

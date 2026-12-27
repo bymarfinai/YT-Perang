@@ -49,4 +49,70 @@ window.__racik = window.__racik || {};
         const lantai = K.V(sg * .3, .045, -.12), P = lt.clone().lerp(lantai, wt / Math.max(1e-3, wt + ws)), w = Math.max(wt, ws);
         if (w > 0) { K.tangan(sd, P, { w, siku: [sg * .8, -.2, -.5], q: K.arahTangan(sd, wt > ws ? K.V(sg * .3, 0, -1) : K.V(sg * .35, -.7, .6), [0, 1, 0]) }); K.genggam(sd, .2 * w, .1); } }
       return t > 2.6 && t < 6.2 ? 0 : s; }, { rendah: true }); };
+  // tubuh di lantai: pinggul [x,y,z] dan putaran (yaw, condong, guling) lalu tungkai dan lengan dipasang (atur()); pinggul dinaikkan sampai kulit terendah tepat di lantai.
+  // L(v) = titik "lokal badan" (meter, pinggul di 0, sumbu badan berdiri) ke dunia: untuk sasaran kaki/tangan yang ikut badan rebah.
+  // o.re: regex bagian yang ikut badan; tangan/kaki yang dipaku di dunia jangan ikut diukur
+  const rebah = (K, h, yaw, pit, rol, atur, o = {}) => { const qb = K.rotY(yaw).multiply(K.rotX(pit)).multiply(K.rotZ(rol)); let y = h[1];
+    for (let u = 0; u < (o.ulang ?? 4); u++) { const H = K.V(h[0], y, h[2]), L = v => (v.isVector3 ? v.clone() : K.V(...v)).applyQuaternion(qb).add(H);
+      K.terap(o.dasar || K.diam, n => K.ATAS.test(n)); K.pinggul(H, yaw, pit, rol); if (o.badan) o.badan(); atur(L, H);
+      if (o.bebas) break; const lo = K.terendah(o.re || /./); if (Math.abs(lo - .004) < .002) break; y += .004 - lo; }
+    return y; };
+
+  // berlutut satu kaki (lutut kanan di lantai) lalu berdiri lagi
+  RK.berlutut = o => { const K = __RK.siap(), DUR = 6.0, lb = K.lebarKaki * .95, hz0 = K.P('Hips').z, hy0 = K.pinggulDiam, zk = -.2;
+    const FL = K.tapak('Left', lb, .12), FR0 = K.tapak('Right', -lb, 0);
+    const H = jalur(K, [[0, 0, hy0, hz0, 0], [.5, 0, hy0 - .01, hz0, 0], [1.2, 0, hy0 - .06, hz0 - .08, .1], [2.1, 0, .5, zk - .02, .12], [2.4, 0, .48, zk - .02, .08],
+      [3.8, 0, .48, zk - .02, .08], [4.5, 0, .62, zk + .02, .25], [5.3, 0, hy0 - .02, hz0, .04], [DUR, 0, hy0, hz0, 0]]);
+    const lutut = t => K.sst(1.3, 2.3, t) * (1 - K.sst(3.9, 4.8, t)), mundur = t => K.sst(.5, 1.1, t) * (1 - K.sst(4.9, 5.45, t)), kiri = t => 0;
+    return K.rekam(DUR, (t, tr) => { const h = H(t), wk = lutut(t), wm = mundur(t); let s = 0, ang = 0;
+      for (let u = 0; u < 3; u++) { K.terap(K.siklus('tripo:idle', t), n => K.ATAS.test(n)); K.pinggul([h[0], h[1] - tr + ang, h[2]], 0, h[3]); tegakkan(K, h[3]);
+        const fl = K.tapak('Left', lb, .12 * kiri(t)); s = K.kaki('Left', fl.p, { yaw: 0, a: fl.a, lutut: [.15, .2, 1] });
+        // kaki kanan: mundur ke z −0,45 (busur), lalu telapak tegak di ujung jari dan lutut turun ke lantai
+        const zr = K.mix(0, -.42, wm), ang2 = Math.sin(Math.PI * K.sst(.4, 1.2, t)) * .06 + Math.sin(Math.PI * K.sst(4.8, 5.58, t)) * .06, aR = 1.1 * wk, T0 = K.V(-lb, K.a0s.Right + K.ujung.Right.y, zr + K.ujung.Right.z), Pr = T0.sub(K.ujung.Right.clone().applyQuaternion(K.rotX(aR))); Pr.y += ang2;   // telapak berputar di ujung jari
+        s = Math.max(s, K.kaki('Right', Pr, { yaw: 0, a: aR, j: -.05 * wk, lutut: K.V(-.05, -.6 * wk, 1) }));
+        if (wk < .5) break; const lo = K.terendah(/^Right(Leg|UpLeg)$/); if (lo >= .003) break; ang += .005 - lo; }
+      // tangan kanan bertumpu di paha kiri saat turun dan naik, tangan kiri di lutut kiri
+      for (const sd of ['Left', 'Right']) { const w = Math.min(1, wk * 1.3); if (w <= 0) continue; const g = diPaha(K, 'Left', sd === 'Left' ? .9 : .7, .085); if (sd === 'Right') g.p.x -= .07;
+        K.tangan(sd, g.p, { w, siku: [(sd === 'Left' ? 1 : -1) * .6, -.4, -.5], q: K.arahTangan(sd, g.arah, [0, 1, 0]) }); K.genggam(sd, .3 * w, .2); }
+      return t > 2.1 && t < 4.2 ? 0 : s; }, {}); };
+
+  // dari berbaring telentang: duduk, telapak ditarik, tangan menumpu di belakang, maju ke jongkok, lalu berdiri. 'berbaring' = kebalikannya
+  RK.bangunBerbaring = o => { const K = __RK.siap(), DUR = 6.0, lb = K.lebarKaki * .95, hy0 = K.pinggulDiam, zF = .38, hz0 = K.P('Hips').z;
+    // kunci: [t, x, y(perkiraan, rebah() menyesuaikan), z, condong]
+    const H = jalur(K, [[0, 0, .14, 0, -1.57], [.8, 0, .14, 0, -1.57], [1.9, 0, .2, 0, .1], [2.4, 0, .2, .02, .25], [3.3, 0, .42, zF - .12, .75], [3.7, 0, .45, zF - .08, .65], [4.9, 0, hy0 - .03, zF + hz0 - .02, .08], [DUR, 0, hy0, zF + hz0, 0]]);
+    const tarik = t => K.sst(1.2, 2.3, t), tumpu = t => K.sst(1.0, 1.6, t) * (1 - K.sst(2.9, 3.4, t)), dilantai = t => 1 - K.sst(3.0, 3.8, t);
+    const FL = K.tapak('Left', lb, zF), FR = K.tapak('Right', -lb, zF);
+    const r = K.rekam(DUR, (t, tr) => { const h = H(t), wt = tarik(t), wh = tumpu(t), wl = dilantai(t); let s = 0;
+      const atur = (L, Hp) => { for (const sd of ['Left', 'Right']) { const sg = sd === 'Left' ? 1 : -1, F = sd === 'Left' ? FL : FR;
+          const lurus = K.V(sg * .1, .09, Hp.z + .82), P = lurus.lerp(F.p, wt); s = Math.max(s, K.kaki(sd, P, { yaw: 0, a: K.mix(-1.35, F.a, wt), j: K.mix(-1.2, 0, wt), lutut: K.V(sg * .1, 1, .4) })); }
+        for (const sd of ['Left', 'Right']) { const sg = sd === 'Left' ? 1 : -1, P = K.V(sg * .27, .05, Hp.z - .2); const w = wh; if (w <= 0) continue;
+          K.tangan(sd, P, { w, siku: [sg * .6, .1, -1], q: K.arahTangan(sd, K.V(sg * .2, 0, -1), [0, 1, 0]) }); K.genggam(sd, .15 * w, .1); } };
+      if (wl > 0) { const y = rebah(K, [h[0], h[1], h[2]], 0, h[3], 0, atur, { badan: () => tegakkan(K, Math.max(0, h[3]), [.3, .2, .3]) }); if (wl < 1) { const y2 = h[1] - tr; K.pinggul([h[0], K.mix(y2, y, wl), h[2]], 0, h[3]); tegakkan(K, Math.max(0, h[3]), [.3, .2, .3]); atur(null, K.V(h[0], 0, h[2])); } }
+      else { K.terap(K.siklus('tripo:idle', t), n => K.ATAS.test(n)); K.pinggul([h[0], h[1] - tr, h[2]], 0, h[3]); tegakkan(K, h[3], [.3, .2, .3]); atur(null, K.V(h[0], 0, h[2])); }
+      return t < 3.6 ? 0 : s; }, { rendah: true });
+    return r; };
+  RK.berbaring = o => { const K = __RK.siap(); return K.balik(RK.bangunBerbaring(o)); };
+
+  // tidur miring di sisi kanan, lutut ditekuk, tangan kanan di bawah kepala; napas pelan (berulang 4 dtk)
+  RK.tidur = o => { const K = __RK.siap(), DUR = 4.0, ROL = Math.PI / 2;
+    return K.rekam(DUR, (t) => { const n = Math.sin(2 * Math.PI * t / DUR);
+      rebah(K, [0, .2, 0], 0, 0, ROL, (L, Hp) => {
+        K.kaki('Right', L([-.1, -.5, .2]), { qKaki: K.rotZ(ROL).multiply(K.rotX(.3)).multiply(K.qKaki.Right), lutut: K.V(0, 0, 1) });
+        K.kaki('Left', L([-.02, -.44, .3]), { qKaki: K.rotZ(ROL).multiply(K.rotX(.35)).multiply(K.qKaki.Left), lutut: K.V(0, 0, 1) });
+        K.tangan('Right', L([-.13, .62, .1]), { siku: L([-.2, .3, .4]).sub(Hp), q: K.arahTangan('Right', K.V(.2, 0, .8), K.V(0, -1, 0)) }); K.genggam('Right', .35, .2);
+        K.tangan('Left', L([.0, .28, .3]), { siku: K.V(0, .3, 1), q: K.arahTangan('Left', K.V(0, -.3, 1), K.V(0, 1, 0)) }); K.genggam('Left', .3, .2); },
+        { badan: () => { K.putar('Spine2', [1, 0, 0], .015 * n); K.putar('Spine1', [0, 0, 1], -.06); K.putar('Neck', [0, 0, 1], -.25); K.putar('Head', [0, 0, 1], -.15); } });
+      return 0; }, { jenis: 'siklus', tanpaPijak: true, rendah: true }, { putaran: 0 }); };
+
+  // terbaring telentang terluka: lutut kanan ditekuk dan bergoyang, tangan kanan menekan perut, tangan kiri mencengkeram, kepala berpaling pelan (berulang 3,2 dtk)
+  RK.terbaringLuka = o => { const K = __RK.siap(), DUR = 3.2;
+    return K.rekam(DUR, (t) => { const u = 2 * Math.PI * t / DUR, n = Math.sin(u), c = Math.cos(u);
+      rebah(K, [0, .14, 0], 0, -1.57, .04 * n, (L, Hp) => {
+        K.kaki('Right', K.V(-.13, K.a0s.Right, Hp.z + .5), { yaw: -.1, a: 0, lutut: K.V(-.35 + .25 * n, 1, .2) });
+        K.kaki('Left', K.V(.12, .09, Hp.z + .82), { yaw: .15, a: -1.3, j: -1.1, lutut: K.V(.2, 1, .2) });
+        const perut = K.P('Spine1').add(K.V(-.03, .14, .02)); K.tangan('Right', perut, { siku: K.V(-1, .3, 0), q: K.arahTangan('Right', K.V(.6, 0, .4), K.V(0, 1, 0)) }); K.genggam('Right', .45 + .15 * n, .3);
+        K.tangan('Left', K.V(.36, .05, Hp.z - .28 + .03 * c), { siku: K.V(1, .2, 0), q: K.arahTangan('Left', K.V(.5, 0, -.8), K.V(0, 1, 0)) }); K.genggam('Left', .55 + .3 * Math.max(0, n), .4); },
+        { re: /^(Hips|Spine|Spine1|Spine2|Neck|Head|LeftShoulder|RightShoulder|LeftArm|RightArm|LeftUpLeg|RightUpLeg)$/, badan: () => { K.putar('Spine2', [0, 0, 1], .05 * n); K.putar('Neck', [0, 0, 1], .3 * n); K.putar('Head', [1, 0, 0], .15); } });
+      return 0; }, { jenis: 'siklus', tanpaPijak: true, rendah: true }, { putaran: 0 }); };
+
 })();

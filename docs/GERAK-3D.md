@@ -201,6 +201,24 @@ Resep di `tools/tripo/racik/pindah.js`, daftarnya `tools/tripo/racik/daftar.cjs`
 - Uji 27 Des 2026 (`uji-racik`): semua 16 klip lulus di cetakan, `pejuang`, `inggris`, `baret`, `opa`, tokoh 66, dan merangkak/merayap juga di `raja` (59) dan tokoh tebal 99.
 - **Batasan**: tangga tegak di tokoh berbahu lebar (`raja`, 99): kelingking menyentuh tiang 1,8–1,9 cm, karena tangannya jatuh lebih ke luar. Tiangnya sudah dilebarkan ke ±0,37; untuk tokoh seperti ini pakai tangga lebih lebar atau bidikan yang tidak memperlihatkan tangan. Turun tangga biasa: batasan jubah `raja` di atas tetap berlaku.
 
+
+### Kelompok 2: duduk dan bangun (27 Des 2026, belum disetujui user)
+Resep `tools/tripo/racik/duduk.js`. Semua sekali main kecuali `tidur` dan `terbaring_luka` (berulang).
+
+| Klip | Isi |
+|---|---|
+| `tripo:duduk_kursi` (7,2 dtk) | berdiri di depan kursi, duduk dengan tangan di paha, lalu berdiri bertumpu di paha. Kursi: dudukan 45 cm, pusat z −0,32, sandaran di z −0,54 (ada di klip). Telapak tidak berpindah |
+| `tripo:bersila` (9 dtk) | jongkok, tangan menumpu lantai di belakang, bersila dengan tangan di lutut, lalu berdiri |
+| `tripo:berlutut` (6 dtk) | kaki kanan mundur, lutut kanan ke lantai (telapak berputar di ujung jari), tangan di paha kiri, lalu berdiri |
+| `tripo:bangun_berbaring` (6 dtk) | telentang → duduk → telapak ditarik, tangan menumpu → jongkok → berdiri; berakhir 38 cm di depan |
+| `tripo:berbaring` (6 dtk) | kebalikan `bangun_berbaring` |
+| `tripo:tidur` (siklus 4 dtk) | rebah di sisi kanan, kepala ke −x, lutut ditekuk, tangan kanan di bawah kepala, napas pelan |
+| `tripo:terbaring_luka` (siklus 3,2 dtk) | telentang, lutut kanan bergoyang, tangan kanan menekan perut, tangan kiri mencengkeram, kepala berpaling |
+
+- Uji 27 Des 2026: semua lulus di cetakan, `pejuang`, `inggris`, `baret`; `bersila`, `berlutut`, berbaring, `tidur`, dan `terbaring_luka` juga di `opa`, `raja`, 66, dan 99 (yang rebah lewat `siapkanAngkat`).
+- **Batasan**: `duduk_kursi` di tokoh tebal atau bermantel (`opa`, `raja`, 66, 99): paha atau mantel masuk dudukan 2,2 cm. Mengangkat badan membuat telapak melayang, jadi tidak dipakai. Untuk tokoh seperti ini pakai kursi lebih tinggi atau bidikan yang menutup dudukan.
+- Perbaikan 27 Des 2026 untuk semua racikan: tinggi sol kiri dan kanan dipisah (`K.a0s`). Sebelumnya telapak kiri melayang ±1 cm saat diam. Klip kelompok 1 sudah diracik ulang.
+
 ## Urutan per frame
 ```js
 const GL = YTGerakLapis, R = GL.rig(THREE, model);

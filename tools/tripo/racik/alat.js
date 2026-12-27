@@ -54,7 +54,7 @@ window.__RK = (() => {
       const a = K.P(s + 'UpLeg'), l = K.P(s + 'Leg'); panjang[s] = [a.distanceTo(l), l.distanceTo(f)];
       const ar = K.P(s + 'Arm'), fa = K.P(s + 'ForeArm'), h = K.P(s + 'Hand'); lengan[s] = [ar.distanceTo(fa), fa.distanceTo(h)];
     }
-    K.a0 = (tinggiSol.Left + tinggiSol.Right) / 2;             // tinggi pergelangan kaki di atas lantai saat telapak rata
+    K.a0 = (tinggiSol.Left + tinggiSol.Right) / 2; K.a0s = { ...tinggiSol };   // per kaki: sol kiri dan kanan tidak sama tebal di kulit             // tinggi pergelangan kaki di atas lantai saat telapak rata
     K.lebarKaki = Math.abs(K.P('LeftFoot').x - K.P('RightFoot').x) / 2;
     K.tanah = () => 0;                                          // resep boleh mengganti: tinggi tanah (m) di (x, z)
     return K;
@@ -64,7 +64,7 @@ window.__RK = (() => {
   K.tapak = (s, x, z, yaw = 0, y) => { const f = V(Math.sin(yaw), 0, Math.cos(yaw)), S = [], N = 7; for (let i = 0; i < N; i++) { const u = K.tumitZ + .01 + (K.ujungZ - K.tumitZ - .02) * i / (N - 1); S.push([u, K.tanah(x + f.x * u, z + f.z * u)]); }
     const mu = S.reduce((a, q) => a + q[0], 0) / N, mh = S.reduce((a, q) => a + q[1], 0) / N; const m = S.reduce((a, q) => a + (q[0] - mu) * (q[1] - mh), 0) / S.reduce((a, q) => a + (q[0] - mu) ** 2, 0);
     const c = Math.max(...S.map(q => q[1] - q[0] * m));
-    const mir = -Math.atan(m), yy = y != null ? y : c + K.a0 / Math.cos(mir); return { p: V(x, yy, z), yaw, a: mir }; };
+    const mir = -Math.atan(m), yy = y != null ? y : c + (K.a0s[s] ?? K.a0) / Math.cos(mir); return { p: V(x, yy, z), yaw, a: mir }; };
   // putar telapak di sendi bola kaki (tumit terangkat / mendarat dengan bola kaki): pergelangan P0 hadap yaw, tukik a
   K.putarBola = (s, P0, yaw, a, a0 = 0) => { const qb = rotY(yaw).multiply(rotX(a0)), C = P0.clone().add(V(0, K.ball[s].y, K.ball[s].z).applyQuaternion(qb)), q = rotY(yaw).multiply(rotX(a)).multiply(rotY(-yaw)); return C.clone().add(P0.clone().sub(C).applyQuaternion(q)); };
   K.putarTumit = (s, P0, yaw, a, a0 = 0) => { const C = P0.clone().add(V(0, -K.a0 + .02, K.tumitZ + .03).applyQuaternion(rotY(yaw).multiply(rotX(a0)))), q = rotY(yaw).multiply(rotX(a)).multiply(rotY(-yaw)); return C.clone().add(P0.clone().sub(C).applyQuaternion(q)); };
