@@ -58,7 +58,7 @@ def meriam(b=1, n=4, laju=.12):                          # rentetan meriam otoma
     return tutup(norm(x), .001, .3)
 def flak(b=1): d = 1.4; return tutup(norm(saring(np.tanh(3 * der(d, b) * turun(d, .05, .002)), 90, 900) + .8 * nada(95 * np.exp(-T(d) * 9) + 45) * turun(d, .12, .002) + .3 * coklat(d, b + 1, 300) * turun(d, .4, .03)), .001, .2)  # meriam antipesawat meletus di udara
 # ---------- benda lewat (nada + keras dari jarak) ----------
-def lewat(jarak, sumber, acuan=20.):                     # jarak: array meter per sampel; sumber(tau_detik) → sinyal pada waktu sumber
+def lewat(jarak, sumber, acuan=20.):                     # benda bergerak lewat (Doppler), dari jarak dan sumber bunyinya
     c = 343.; n = len(jarak); t = np.arange(n) / SR; ts = t - jarak / c; ts0 = ts[0]; s = sumber(ts[-1] - ts0 + .05); i = np.clip((ts - ts0) * SR, 0, len(s) - 2); j = i.astype(int); f = i - j
     return (s[j] * (1 - f) + s[j + 1] * f) * np.minimum(1.6, acuan / np.maximum(4, jarak)) ** .85
 def sirene(b=1, f0=520., f1=760.):                       # terompet Jericho + baling-baling mesin
@@ -135,7 +135,7 @@ def radial(d, b=1, f0=56., rpm=lambda u: 1. + 0 * u, kasar=.5):  # mesin bintang
         for h in range(1, 15): a += np.cos(TAU * h * ph + h * h * .7) / h ** (.55 + .3 * (1 - kasar))
         out = out + g * np.tanh(.8 * a) * (.75 + .25 * np.cos(TAU * ph / 3 + e))
     x = np.tanh(saring(out, 45, 2600, 1) + .30 * saring(der(d, b + 9), 200, 2600, 1) * (.6 + .4 * np.cos(TAU * np.cumsum(f0 * .5 * k) / SR))); return tutup(saring(x, None, 330) + .10 * x, .08, .15)
-def pemburu(b=1, f0=104.): return lambda d: radial(d, b, f0, kasar=.9) * 5 + .22 * saring(der(d, b + 3), 900, 5000, 1)   # sumber untuk lewat()
+def pemburu(b=1, f0=104.): return lambda d: radial(d, b, f0, kasar=.9) * 5 + .22 * saring(der(d, b + 3), 900, 5000, 1)   # mesin pesawat pemburu, sumber untuk lewat()
 def lintas(b=1, lama=1.6, dekat=9., v=130., f0=104., pas=.5):  # pesawat lewat; titik terdekat di pas*lama
     t = T(lama) - lama * pas; return tutup(lewat(np.sqrt((t * v) ** 2 + dekat ** 2), pemburu(b, f0), 20), .12, .2)
 def senapan(d, b=1, laju=12.5, berat=1.):                # senapan mesin berat 12,7 mm: ledakan pendek, tiap peluru sedikit beda, gema badan

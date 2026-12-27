@@ -55,7 +55,7 @@ def lambung_erang(C, a, z, v=1., b=1): C(a, coklat(z - a, b, 130) * .05, v); [C(
 def dingin(C, a, z, v=1., b=1, s=.35): C(a - .1, angin(z - a + .25, b, s), v, 0, .08)          # 044/051: angin musim dingin
 def ruang_batu(C, a, z, v=1., b=1): C(a - .1, saring(angin(z - a + .25, b, .1), None, 500), v, 0, .2)   # 051: gema ruang batu (penjara, lorong)
 def bakar(C, a, z, v=1., b=1, ramai=1.2): C(a - .1, api(z - a + .25, b, ramai), v, 0, .04)      # 044: api menyala terus
-def ladang_sunyi(C, a, z, v=1., b=1): C(a, senyap(z - a + .1, b), v)                              # 047
+def ladang_sunyi(C, a, z, v=1., b=1): C(a, senyap(z - a + .1, b), v)                              # 047: ladang sunyi sebelum tembakan, angin dan serangga
 def rantai_tank(C, a, z, v=1., b=1, pan=0., tutupi=900):                                           # 044: tank merayap, diesel berat + rantai berderak
     d = z - a + .2; x = saring(radial(d, b, 27, kasar=.9), None, tutupi) + .35 * saring(der(d, b + 1), 700, 2600, 1) * lambat(d, b + 2, 15, 0, 1) ** 3; C(a - .1, tutup(x, .15, .25), v, pan, .12, 'tank')
 def regu_jalan(C, a, z, v=1., b=1, laju=.27, pan=0., n=3):                                         # 044/051: langkah banyak orang
