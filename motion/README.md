@@ -7,7 +7,7 @@ Repo ini publik, jadi **kode skill dan zip-nya tidak disimpan di sini**. Adegan 
 
 | Berkas atau folder | Isi |
 |---|---|
-| `PANDUAN.md` | semua aturan: urutan kerja, adegan, sudut, orang, suara, ending, kartu skor, juri, pengecekan |
+| `PANDUAN.md` | semua aturan: urutan kerja, adegan, sudut, orang, suara, ending, gerbang, pengecekan |
 | `STATUS-NILAI.md` | keadaan dan nilai semua episode (juri tidak boleh membukanya) |
 | `SUDUT.md` | sudut kamera khas yang sudah dipakai |
 | `POLA-9.md`, `PUSTAKA-GERAK.md` | dibuat otomatis oleh alat, jangan disunting |

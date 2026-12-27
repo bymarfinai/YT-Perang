@@ -105,11 +105,11 @@ Aturan memakainya ada di `motion/PANDUAN.md`; di sini hanya alat dan letaknya. A
 | Skill **motion-format** (berlisensi, milik user, **tidak boleh di repo**, sebagian atau seluruhnya) | `~/.claude/skills/motion-format`; adegan disimpan sebagai `scene.ed` lewat `simpan.sh` |
 | **Katalog pusat** semua bahan, wajib dicari sebelum membuat apa pun | `node katalog/katalog.cjs cari <kata>` (`--jenis kamera\|suasana\|gerak\|benda\|kit\|suara`), `cek`, `mulai` |
 | Mulai episode, potret, rakit suara, urai ulang | `siap-alat.sh`, `mulai.sh`, `intip.sh`, `suara.sh`, `ep-urai.py`, `siapkan.sh`, `simpan.sh` |
-| **Gerbang sebelum pratinjau** (narator sejajar, resep, titik rusak, gerak, tembus, halaman) | `gerbang.sh <EP> <folder pub>` |
-| Cek satu-satu | `cek-vo.py`, `cek-titik.cjs`, `cek-gerak.cjs`, `cek-tembus.cjs`, `cek-orang.cjs`, `cek-bidikan.cjs`, `cek-campur.py`, `cek-pub.cjs`; jaring terbalik: `tools/forma/cek-balik.py` |
+| **Gerbang sebelum pratinjau**: dua daftar, GAGAL (wajib dibetulkan) dan LEMAH (user yang memutuskan) | `gerbang.sh <EP> <folder pub> [--adegan a,b]`; batasnya `motion/batas-lemah.json`, dari episode yang disetujui user (`batas-lemah.py`) |
+| Cek satu-satu | `cek-vo.py`, `cek-titik.cjs`, `cek-gerak.cjs`, `cek-tembus.cjs`, `cek-orang.cjs`, `cek-bidikan.cjs`, `cek-campur.py`, `cek-pub.cjs`, `cek-lemah.cjs`; jaring terbalik: `tools/forma/cek-balik.py` |
 | **Ukur ruang** sebelum menulis adegan: titik berdiri, jangkauan tangan, satu ukuran badan | `ukur-ruang.cjs <EP>` (membaca `ruang.json` episodenya); `titik.mjs <kunci>`; ruang tiap gerak: `ukur-gerak.cjs` → `motion/ruang-gerak.json` |
 | **Lembar kit**, satu halaman cara pakai semua kit | `motion/LEMBAR-KIT.md` |
-| **Juri dan kartu skor** (minimal 9) | `lembar-juri.cjs`, `juri.py` (`siap`, `nilai`, `jalan`, `usul`, `banding`), `cek-alur.py`; pola: `pola-9.py` → `motion/POLA-9.md` |
+| Juri AI: **dikeluarkan user dari alur (27 Des)**, hanya kalau user memintanya; aturannya di `motion/arsip/JURI-AI.md` | `lembar-juri.cjs`, `juri.py`; pola lama: `pola-9.py` → `motion/POLA-9.md` |
 | Syarat sesi (skill, panduan, pola, katalog sudah dibaca) | `cek-resep.py`, dipanggil otomatis |
 | Panen di akhir episode | `cek-panen.py` |
 | **Resep kamera** (21) dan **resep suasana** (25), disetujui user 27 Des | `resep-kamera.js` (`RK.…`), `resep-suasana.js` (`RS.…`), `suasana.py`; lembar dan asalnya di `motion/resep/` |
@@ -163,7 +163,7 @@ Asisten di luar Claude Code (mis. ChatGPT) **tidak** memakai skill motion-format
 
 ## 6. Status per episode
 
-Di `motion/STATUS-NILAI.md` (keadaan, durasi, nilai, dan catatan tiap episode). Dipisah supaya tidak terbaca juri dan tidak memenuhi tiap sesi. **Nilai episode jangan ditulis di berkas ini.**
+Di `motion/STATUS-NILAI.md` (keadaan, durasi, nilai, dan catatan tiap episode). Dipisah supaya tidak memenuhi tiap sesi. **Nilai episode jangan ditulis di berkas ini.**
 Contoh yang disetujui user: 039, 041, 042. Episode sebelum 053 sudah ditutup.
 
 ## 7. Susunan folder
@@ -186,7 +186,7 @@ Contoh yang disetujui user: 039, 041, 042. Episode sebelum 053 sudah ditutup.
 |---|---|
 | **`motion/PANDUAN.md`** | **semua aturan membuat episode motion** (disatukan 27 Des 2026) |
 | `episodes/<EP>/LEMBAR.md` | semua bahan satu episode: naskah, fakta, catatan khusus, letak aset |
-| `motion/STATUS-NILAI.md` | keadaan dan nilai semua episode; juri tidak boleh membukanya |
+| `motion/STATUS-NILAI.md` | keadaan dan nilai semua episode |
 | `motion/POLA-9.md`, `motion/PUSTAKA-GERAK.md`, `katalog/KATALOG.md` | dibuat otomatis oleh alat, jangan disunting: pola nilai 9, daftar gerak, daftar semua bahan |
 | `motion/SUDUT.md`, `motion/resep/README.md` | sudut kamera yang sudah dipakai; resep kamera dan suasana |
 | `motion/README.md` | susunan folder `motion/` dan perintah dasar |
@@ -222,7 +222,7 @@ Contoh yang disetujui user: 039, 041, 042. Episode sebelum 053 sudah ditutup.
 - Jangan ubah branch milik asisten lain; menyalin file darinya boleh.
 
 **Tampilan video**
-- Aturan episode motion (nilai minimal 9, sudut berani, tangan dan tembus, adegan tidak sepi, suara, ending, batas revisi) ada di `motion/PANDUAN.md`. Jangan menulis salinannya di sini: aturan kembar pernah saling bertentangan.
+- Aturan episode motion (gerbang, ukuran adegan bagus, sudut berani, tangan dan tembus, adegan tidak sepi, suara, ending, batas revisi) ada di `motion/PANDUAN.md`. Jangan menulis salinannya di sini: aturan kembar pernah saling bertentangan.
 - **Episode sebelum 053 sudah ditutup** (user, 26 Des): jangan diubah, termasuk narator 042, 045, 052 yang mendahului gambar 0,4 dtk, kecuali user meminta.
 - Jangan ubah efek layar (bloom, grain, vignette, tilt-shift) tanpa izin user.
 - Tanpa logo, simbol, atau lambang.

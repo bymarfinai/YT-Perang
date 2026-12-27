@@ -1,7 +1,7 @@
 # Panduan membuat episode motion (satu-satunya, baca utuh)
 
 Semua aturan membuat episode ada di sini (disatukan 27 Des 2026 dari enam berkas; aslinya di `motion/arsip/`, tidak berlaku lagi).
-**Kalau dokumen lain berbeda dengan ini, ini yang benar.** Pelajaran baru ditulis di bagian yang cocok di sini, bukan di berkas baru dan bukan di chat. **Berlaku untuk semua episode yang dikerjakan dari sekarang**, tanpa batas nomor; yang dikecualikan hanya episode lama di `motion/episode-lama.txt`. Diperiksa `motion/tools/cek-resep.py`: `mulai.sh`, `juri.py siap`, dan `gerbang.sh` berhenti kalau belum dibaca utuh.
+**Kalau dokumen lain berbeda dengan ini, ini yang benar.** Pelajaran baru ditulis di bagian yang cocok di sini, bukan di berkas baru dan bukan di chat. **Berlaku untuk semua episode yang dikerjakan dari sekarang**, tanpa batas nomor; yang dikecualikan hanya episode lama di `motion/episode-lama.txt`. Diperiksa `motion/tools/cek-resep.py`: `mulai.sh` dan `gerbang.sh` berhenti kalau belum dibaca utuh.
 Cara user memakainya: buka sesi baru, tulis "kerjakan 0NN, ikuti motion/PANDUAN.md". **Satu episode = satu sesi baru**, lalu berhenti sesudah pratinjaunya ditunjukkan.
 
 | § | Isi | § | Isi |
@@ -10,7 +10,7 @@ Cara user memakainya: buka sesi baru, tulis "kerjakan 0NN, ikuti motion/PANDUAN.
 | 2 | Aturan tetap | 9 | Jam yang habis dan gerak lambat |
 | 3 | Urutan kerja | 10 | Suara |
 | 4 | `rencana.md` | 11 | Ending |
-| 5 | Menggambarkan adegan | 12 | Kartu skor dan juri |
+| 5 | Menggambarkan adegan | 12 | Gerbang dan ukuran adegan bagus |
 | 6 | Sudut kamera | 13 | Pengecekan |
 | 7 | Orang, tangan, dan tembus | 14–15 | Jebakan; selesai dan revisi |
 
@@ -75,17 +75,20 @@ Dua tahap, dipisah satu kali potong memori (disepakati user, 27 Des 2026, sesuda
 
 ✂️ **Potong memori.** Berhenti di sini dan minta user mengetik `/compact`, atau membuka sesi baru dengan "lanjut 0NN dari lanjut.md". Tahap 2 cukup membaca berkas ini, `lanjut.md`, dan `rencana.md`; di sesi baru pun begitu, karena bacaan tahap 1 sudah tercatat di `bacaan.json` (ditulis alat, jangan dibuat tangan). Container baru tetap menjalankan §1 dan `siapkan.sh`.
 
-**Tahap 2: isi sampai pratinjau**
+**Tahap 2: detail sampai pratinjau** (disepakati user, 27 Des 2026)
 
-| # | Langkah | Perintah | Selesai kalau |
+| # | Langkah | Yang dikerjakan | Selesai kalau |
 |---|---|---|---|
-| 10 | **Isi**: tangan menggenggam, efek, orang tambahan, kerusakan yang menetap. 3–5 adegan sekaligus | `intip.sh`, cek per adegan (§13) | tiap adegan dilihat dan diberi ✓ di `rencana.md` |
-| 11 | **Adegan terlemah** diperbaiki satu putaran khusus | `intip.sh <EP> "…" --besar` | setara patokan |
-| 12 | **Suara** (§10) | `motion/episodes/<EP>/sfx.py`, `motion/tools/suara.sh <EP>` | median sekitar 14 dB, kata di bawah 0 dB paling banyak 1 dari 15, tidak pecah |
-| 13 | **Gerbang akhir**, cukup dibaca teksnya | `python3 motion/tools/bangun-pub.py output/mf/<EP> <pub>/index.html`, lalu `gerbang.sh <EP> <pub>` | narator sejajar, resep, titik rusak 0, halaman lulus, NEMBUS 0. Ada temuan = buka gambar adegan itu saja |
-| 14 | **Juri penuh**, satu kali (§12) | `lembar-juri.cjs`, `juri.py siap <EP>`, dua juri, `juri.py nilai <EP>` | **≥ 9.** Kalau belum: `jalan`, **satu revisi**, nilai ulang adegan yang diubah saja (`--adegan 3,7`). Masih kurang = tutup, lapor |
-| 15 | **Pratinjau** artefak privat; semua berkas di folder pub, di atas 64 MB kirim dua kali | `publish_files` | link sampai ke user |
-| 16 | **Selesai** (§15) | `simpan.sh <EP>`, status, panen, commit, push | tunggu jawaban user |
+| 10 | **Baca catatan** | berkas ini, `lanjut.md`, `rencana.md`. Yang lain tidak dibaca ulang | |
+| 11 | **Isi detail** semua adegan sekaligus | jari menggenggam, efek, asap, api, orang tambahan, kerusakan yang menetap, ekspresi, gerak lambat. Gerak baru dari user dipasang di sini kalau sudah jadi | semua adegan terisi |
+| 12 | **Potret detail**, sekali untuk semua adegan | `intip.sh <EP> "<awal dan akhir tiap adegan>" --besar` bersama `cek-tembus.cjs <EP> --tangan 48` (cara melihatnya §13). Semua temuan dibetulkan dalam **satu** kali tulis | tiap adegan dilihat dan diberi ✓ di `rencana.md` |
+| 13 | **Suara** (§10) | `motion/episodes/<EP>/sfx.py`, `motion/tools/suara.sh <EP>` | median sekitar 14 dB, kata di bawah 0 dB paling banyak 1 dari 15, tidak pecah |
+| 14 | **Gerbang** (§12) | `python3 motion/tools/bangun-pub.py output/mf/<EP> <pub>/index.html`, lalu `motion/tools/gerbang.sh <EP> <pub>` | keluar dua daftar: GAGAL dan LEMAH |
+| 15 | **Betulkan yang GAGAL** | semuanya sekali tulis, lalu `gerbang.sh <EP> <pub> --adegan a,b` untuk adegan itu saja. Paling banyak **2 kali**. Yang LEMAH **tidak** dibetulkan sendiri | GAGAL 0. Masih ada = berhenti, lapor ke user adegan mana dan kenapa |
+| 16 | **Pratinjau** artefak privat, dikirim bersama daftar LEMAH | `publish_files`, semua berkas di folder pub (di atas 64 MB kirim dua kali); isi `output/mf/<EP>/gerbang.md` ditulis di pesannya | link dan daftarnya sampai ke user |
+| 17 | **Simpan** (§15) | `simpan.sh <EP>`, status, panen, commit, push | tunggu jawaban user. Revisi hanya kalau user meminta |
+
+Tidak ada juri AI di alur ini: gerbang mencari yang salah dan yang lemah, user yang menilai.
 
 Commit dan push tiap tahap selesai, supaya sesi yang berhenti di tengah tidak kehilangan kerja. Jangan memoles adegan 1 sebelum semua adegan ada.
 
@@ -219,7 +222,7 @@ Yang **bukan** penyebabnya: potongan cepat, banyak muka dekat, kamera yang selal
 
 **Tidak ada yang tembus, syarat mutlak**
 - Dicegah di langkah ukur ruang, lalu dicek `cek-tembus.cjs` cara ketat (tebal badan, barang di tangan, orang lain, tiap 0,2 detik).
-- **NEMBUS 0 di akhir tahap 1 dan sebelum juri penuh**; `juri.py siap` menolak kalau belum, juga dengan `--izin-user`. Tanda `!!` tidak boleh dibiarkan; salah lapor kecil ditulis alasannya di `tembus-wajar.json`. `tembus.json` ikut di-commit.
+- **NEMBUS 0 di akhir tahap 1 dan sebelum pratinjau**; `gerbang.sh` menolak kalau belum. Tanda `!!` tidak boleh dibiarkan; salah lapor kecil ditulis alasannya di `tembus-wajar.json`. `tembus.json` ikut di-commit.
 - Perban dan benda empuk: `userData.empuk = true`; permukaan air dinamai `air…`. Jangan menandai benda keras supaya lolos.
 - `--tangan 48`: lihat **setiap** kotak di `output/mf/<EP>/tangan/`. `KOSONG` hanya boleh kalau memang melambai, menunjuk, atau menggantung; bisa salah untuk kertas dan palang. `SILANG` dan `KERUT` juga harus 0.
 - Yang tidak terlihat alat: baju tembus baju, kerumunan `InstancedMesh`, barang yang menempel di badan (helm, headphone), muka masuk lingkaran kemudi, benda lawan benda. Dilihat sendiri dalam gambar besar.
@@ -274,9 +277,20 @@ Yang **bukan** penyebabnya: potongan cepat, banyak muka dekat, kamera yang selal
 - Gambar terakhir memperlihatkan arti kalimat terakhir dan membalas pembuka. Kamera melambat, gerak selesai, tidak ada benda baru. Penutup diam boleh kalau bendanya sudah dikenal penonton.
 - Naskah terasa belum menjawab pembukanya: bilang ke user, jangan ditambah diam-diam.
 
-## 12. Kartu skor dan juri
+## 12. Gerbang dan ukuran adegan bagus
 
-**Minimal 9, setara 039 dan 041** (user, 26 Des).
+**Gerbang** (`gerbang.sh`) menjalankan semua cek sekaligus dan memisahkan hasilnya:
+
+| Daftar | Isinya | Yang dilakukan |
+|---|---|---|
+| **GAGAL** | tembus, tangan tidak sampai, narator tidak sejajar, kotak hitam, muka gelap, ukuran orang berubah, benda berhenti/hilang/meloncat, rencana tidak cocok dengan kode, halaman rusak, alat cek mati | wajib dibetulkan sebelum user melihat |
+| **LEMAH** | awal sama dengan akhir, cuma kamera yang gerak, gambar mirip adegan sebelumnya, orang terlalu kecil, gerak lambat tidak terasa, orang kaku atau kembar | dikirim ke user bersama pratinjau, user yang memutuskan |
+
+- Batas LEMAH dan muka gelap ada di `motion/batas-lemah.json`, dihitung dari 039 dan 041–053 (disetujui user): LEMAH = lebih buruk dari 9 di antara 10 adegan di sana. Jangan diubah supaya lolos.
+- Benda yang memang berhenti, atau muka yang memang siluet: tulis di `motion/episodes/<EP>/gerbang-wajar.json` `[{"ad", "jenis", "alasan"}]`. Alasannya ikut tampil di laporan ke user.
+- Alat tidak bisa menilai apakah ceritanya nyambung atau gambarnya menarik. Jangan bilang "sudah bagus" ke user karena gerbangnya lulus.
+
+**Ukuran adegan bagus: setara 039 dan 041** (user, 26 Des). Kartu ini dipakai waktu menyusun rencana (langkah 2), bukan untuk memberi nilai sesudah jadi.
 
 <!-- KARTU -->
 Tiap jawaban 0, 1, atau 2. Ragu = angka yang lebih rendah.
@@ -305,51 +319,25 @@ Senyap yang disengaja boleh C = 2 kalau kalimatnya memang tentang senyap atau it
 | J **Puncak** | momen terbesar jadi gambar terbesar dan akibatnya menetap sesudahnya | ada puncak, tapi kecil atau akibatnya hilang | tidak ada puncak |
 <!-- /KARTU -->
 
-**Hitungannya** (`juri.py`): 70% rata-rata adegan ditimbang durasi + 30% video. Juri selalu pelit (039 sendirian cuma 7,1), jadi episode dinilai **bersama patokannya** tanpa juri tahu yang mana: satu lawan 039, satu lawan 041. Nilai = 9 + selisih dari patokan, dirata-rata dua juri; diambil yang terendah dari **total** dan **cerita** (A, C, E saja).
+**Kejadian kunci wajib ada di lembar kasar.** Yang boleh menyusul hanya efek halus. Api mengecil sampai padam, perban terpasang, benda patah dua, orang roboh: sudah terlihat walau bentuknya kasar. Sebelum mengirim lembarnya, tutup kalimatnya dan sebutkan apa yang berubah di tiap adegan; tidak bisa disebut = belum siap. F sampai J (pembuka, puncak, irama) juga harus beres di sini.
 
-**Lulus** = 9,0 ke atas, dan: tidak ada adegan yang menurut kedua juri A = 0 atau D = 0; paling sedikit setengah adegan S = 2; syarat mutlak tangan dan tembus (§7) terpenuhi.
+**Revisi (hanya kalau user meminta)**
+- Hanya adegan yang disebut user. Yang sudah bagus dikunci: adegan lain, dan sudut kamera yang tidak dikeluhkan, tidak ikut berubah.
+- Yang besar dulu: kejadiannya dan sudutnya, bukan cacat kecil yang murah. Simpan dan commit versi sebelumnya dulu.
+- Sesudahnya `gerbang.sh <EP> <pub> --adegan a,b`, lalu pratinjau baru.
 
-**Menjalankan juri**
-```bash
-node motion/tools/lembar-juri.cjs <EP>             # sendirian, sekitar 2 menit; lihat bisu-*.jpg dulu, jangan sampai ada yang hitam
-python3 motion/tools/juri.py siap <EP>   # mencetak dua perintah juri, salin apa adanya
-python3 motion/tools/juri.py nilai <EP> --simpan
-```
-- Juri = dua agen baru tanpa konteks (alat Agent, `general-purpose`), sekaligus. Jangan memberi tahu mana patokannya, jangan menambah penjelasan. **Juri tidak pernah diberi** `POLA-9.md`, folder `juri/`, `pola-user.json`, `STATUS-NILAI.md`, atau riwayat resep.
-- Nilai pertama yang dipakai; ulang hanya sesudah adegannya berubah. `juri.py` menolak putaran di atas batas (§3). `--izin-user` hanya kalau user sendiri yang meminta lanjut.
-- Catatan juri tersimpan di `motion/episodes/<EP>/juri/` (di-commit) dan dirangkum ke `POLA-9.md`. Kata-kata user tentang sebuah episode ditambahkan di `motion/pola-user.json`, lalu `python3 motion/tools/pola-9.py`.
-
-**Lembar kasar tidak dinilai juri** (§3): lembarnya dikirim ke user, dan juri penuh tetap satu kali.
-
-**Kejadian kunci wajib ada di lembar kasar.** Yang boleh menyusul hanya efek halus. Api mengecil sampai padam, perban terpasang, benda patah dua, orang roboh: sudah terlihat walau bentuknya kasar. Sebelum mengirim lembarnya, tutup kalimatnya dan sebutkan apa yang berubah di tiap adegan; tidak bisa disebut = belum siap. F sampai J (pembuka, puncak, irama) juga harus beres di sini, karena di tahap jadi tidak bisa dipilih lagi.
-
-**Revisi bukan merombak dari awal.** Hanya adegan lemah yang dipilih yang diubah:
-```bash
-python3 motion/tools/juri.py jalan <EP>                          # semua kelemahan, dari kenaikan terbesar
-python3 motion/tools/juri.py jalan <EP> --pilih "16:CS,18:E,8:A"
-```
-- Revisi baru boleh mulai kalau perkiraannya **≥ 9,3** dan **paling banyak 8 adegan**. Perkiraannya dari usul juri (`ubah`, `jadi`), jadi kerjakan persis yang diusulkan, dan janjinya dicek di penilaian berikutnya.
-- Yang besar dulu: adegan bernilai 0, sudut berani 50%, kejadian lemah, adegan mirip. Bukan yang murah.
-- Tidak ada pilihan masuk akal yang sampai 9,3: jangan revisi, lapor ke user.
-
-**Yang sudah bagus dikunci** (user, 27 Des; dipaksa `juri.py`)
-- Adegan dengan rata-rata dua juri ≥ 9 tidak disentuh. Dibuka hanya dengan `--buka "11=tembus|rusak|user"`.
-- Di adegan yang direvisi, butir di daftar **JAGA** (sudah 2 dari kedua juri) tidak ikut berubah, terutama sudut kameranya.
-- Simpan dan commit versi yang dinilai sebelum merevisi. `siap` membandingkan gambarnya: adegan terkunci yang berubah = berhenti.
-- **MUNDUR** (butir yang dijaga lalu turun di kedua juri): kembalikan bagian itu saja, wajib dipilih di putaran berikutnya.
-
-**Jangan revisi tanpa akhir** (user). Begitu 9, atau user bilang cukup, episode ditutup dan temuan ringan dicatat saja.
+**Jangan revisi tanpa akhir** (user). Begitu user bilang cukup, episode ditutup dan temuan ringan dicatat saja.
 
 ## 13. Pengecekan
 
-1. **Cek per adegan, centang, jangan diulang** (user, 27 Des). Begitu satu adegan jadi atau diubah: `intip.sh <EP> "<detik>" --besar`, `cek-gerak.cjs <EP> --lembar <adegan>`, `cek-tembus.cjs <EP> --adegan <nama> --tangan 48`. Lihat gambarnya, beri ✓ di `rencana.md`. Yang sudah ✓ tidak dipotret lagi kecuali diubah atau kena no. 2.
+1. **Dilihat, dicentang, jangan diulang** (user, 27 Des). Semua adegan dipotret sekali jalan (langkah 7 dan 12): `intip.sh <EP> "<detik>" --besar`, `cek-gerak.cjs <EP> --lembar`, `cek-tembus.cjs <EP> --tangan 48`. Lihat gambarnya satu per satu, beri ✓ di `rencana.md`. Sesudah itu hanya adegan yang diubah atau kena no. 2 yang dipotret lagi (`--lembar <adegan>`, `--adegan <nama>`).
 2. **Benda yang dipakai bersama berubah** (kapal, tokoh, cahaya, fungsi kit) = potret satu detik dari setiap adegan yang memakainya.
 3. **Perbaikan kecil**: cek adegan itu, detik terakhir adegan sebelumnya, dan detik pertama adegan sesudahnya.
-4. **Gerbang lengkap** sekali di akhir, sekitar 5–6 menit. Tiap temuan geraknya (benda berhenti, hilang, meloncat) dibetulkan atau dijelaskan. Satu cek gagal = betulkan, ulangi cek itu dan `cek-pub.cjs` saja.
-5. Uji berdampingan sebelum pratinjau: satu gambar per adegan di sebelah `banding.jpg`, tanpa teks. Tiga yang terlemah dibuat ulang bidikannya, bukan dipoles.
+4. **Gerbang lengkap** sekali di akhir (§12). Sesudah membetulkan, hanya adegan yang GAGAL yang dicek ulang.
+5. Tiap adegan dibandingkan dengan `banding.jpg` waktu potret detail (langkah 12), bukan sesudah gerbang.
 6. Bilang jujur ke user apa yang belum dicek; kelancaran di perangkat user tidak bisa diukur dari sini.
 
-**Jangan kehabisan memori:** paling banyak dua cek berbasis browser sekaligus. `gerbang.sh`, `cek-gerak.cjs --lembar`, dan `lembar-juri.cjs` masing-masing sendirian; kalau tidak, sebagian mati diam-diam atau adegannya terpotret hitam.
+**Jangan kehabisan memori:** paling banyak dua cek berbasis browser sekaligus. `gerbang.sh` dan `cek-gerak.cjs --lembar` masing-masing sendirian; kalau tidak, sebagian mati diam-diam atau adegannya terpotret hitam.
 
 **Hemat token:** `intip.sh` banyak detik sekaligus; jangan mencetak berkas data atau `index.html` ke chat; dokumen lain dibaca sebagiannya saja.
 
@@ -369,10 +357,10 @@ python3 motion/tools/juri.py jalan <EP> --pilih "16:CS,18:E,8:A"
 
 **Selesai**
 - Pratinjau artefak privat sampai ke user, `motion/tools/simpan.sh <EP>`, commit, push.
-- `motion/STATUS-NILAI.md`: baris episodemu saja (keadaan, durasi, nilai juri, model, lama sesi). **Nilai tidak ditulis di `AGENTS.md`** karena berkas itu terbaca juri. 3–6 sudut khasnya dicatat di `motion/SUDUT.md`.
+- `motion/STATUS-NILAI.md`: baris episodemu saja (keadaan, durasi, kata user, jumlah GAGAL dan LEMAH, model, lama sesi, ongkos tiap tahap). 3–6 sudut khasnya dicatat di `motion/SUDUT.md`.
 - **Panen (wajib)**: `python3 motion/tools/cek-panen.py <EP>`. Kode yang bisa dipakai ulang (benda di kode, shader, bunyi, putaran tulang, sudut, suasana) disalin jadi fungsi bernama di `motion/kit/`: asalnya di kepala berkas, kalimat pertama komentar = keterangannya. Resep baru ke `resep-kamera.js` / `resep-suasana.js` dan `motion/resep/asal.json`.
 - **Beri nama (wajib)**: gerak racikan di `katalog/nama.json` bagian `racikan` (`"056:klip": ["Duduk memutar katup", "kata cari lain"]`); benda baru punya `nama`, `acuan`, `tahun` di `DATA` kit-nya. Lalu `node katalog/katalog.cjs` dan `… cek`.
-- Lapor ke user: link pratinjau, durasi, nilai juri, yang belum dicek, gerak dan resep yang dipakai, yang dipanen. Lalu berhenti.
+- Lapor ke user: link pratinjau, durasi, daftar LEMAH, yang belum dicek, gerak dan resep yang dipakai, yang dipanen. Lalu berhenti.
 
 **Merevisi di container baru**: `motion/tools/siapkan.sh <EP>`, `python3 motion/tools/ep-urai.py <EP>`, ubah, `intip.sh`, gerbang, `simpan.sh`. Hanya bagian yang diminta user. Episode sebelum 053 sudah ditutup user.
 **Render MP4** hanya kalau diminta: `render-mp4.py <EP> --pekerja 4`.
@@ -381,6 +369,6 @@ python3 motion/tools/juri.py jalan <EP> --pilih "16:CS,18:E,8:A"
 **Pelajaran yang membentuk aturan di atas**
 - 041–048 versi pertama dikebut dan ditolak user: potret diam tidak menangkap gerak. Kerja paralel bukan alasan melewatkan pemeriksaan.
 - 054: rencana tulisan lulus 9,3, videonya 8,0 lalu 8,2, karena revisinya membetulkan dua cacat kecil dan membiarkan kelemahan besarnya. Juri rencana dihapus.
-- 055 tanpa kartu skor dinilai user 4. Kartu skor dan juri jangan dilewati.
-- 055 alur baru: perkiraan alat meleset selama tidak memakai usul juri, dan sudut yang sudah bagus ikut terganti waktu direvisi. Karena itu ada batas 8 adegan dan kunci.
-- 053 sekali jadi dalam sekitar 2 jam karena rencananya lengkap dulu dan NEMBUS sudah 0 sebelum juri.
+- 055 yang dibuat tanpa kartu ukuran dinilai user 4. Kartunya dipakai waktu menyusun rencana; juri AI-nya dikeluarkan user dari alur (27 Des) karena mahal dan mengulang kerja gerbang.
+- 055 alur baru: perkiraan alat meleset selama tidak memakai usul juri, dan sudut yang sudah bagus ikut terganti waktu direvisi. Karena itu yang sudah bagus dikunci waktu revisi.
+- 053 sekali jadi dalam sekitar 2 jam karena rencananya lengkap dulu dan NEMBUS sudah 0 sebelum dinilai.

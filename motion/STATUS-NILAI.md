@@ -1,6 +1,6 @@
 # Status dan nilai semua episode
 
-Dipisah dari `AGENTS.md` (26 Des 2026) karena berkas itu ikut terbaca juri, padahal juri harus menilai tanpa tahu nilai lama. **Juri jangan membuka berkas ini.** Episode 039–053 (kecuali 040) sudah di `main`. **Semua episode sebelum 053 ditutup user (26 Des), jangan direvisi lagi.** Kartu: `motion/PANDUAN.md` §12.
+Dipisah dari `AGENTS.md` (26 Des 2026). **Juri AI dikeluarkan user dari alur (27 Des)**: episode baru tidak diberi nilai juri; tulis kata user, jumlah GAGAL dan LEMAH dari gerbang. Episode 039–053 (kecuali 040) sudah di `main`. **Semua episode sebelum 053 ditutup user (26 Des), jangan direvisi lagi.** Kartu: `motion/PANDUAN.md` §12.
 
 | Ep | Nilai juri | Status |
 |---|---|---|

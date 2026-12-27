@@ -4,10 +4,9 @@ Permintaan user (27 Des 2026): coba 30 detik pertama dulu dengan panduan baru, l
 
 ## Batas uji ini
 - **Panjang: sudah diputuskan**, tidak perlu ditanyakan. Hanya sampai "Then the bullets start going off." (kata terakhir di 30,5 detik), ditambah 3–3,5 detik gambar. Total sekitar 34 detik, **sekitar 8–9 adegan**, bukan 14–19.
-- Semua langkah PANDUAN §3 tetap dijalankan, termasuk suara, gerbang, dan juri. Batas putarannya juga sama.
+- Semua langkah PANDUAN §3 tetap dijalankan, termasuk suara dan gerbang. Batas putarannya juga sama.
 - **Gerak lambat tidak ada di potongan ini** (letaknya sesudah "So he picks up the boxes,"). Pesan `GERAK LAMBAT: TIDAK ADA` dari alat cek boleh diabaikan.
 - Gambar terakhirnya bahaya yang sedang memuncak (peluru mulai meletus di dekat Smith dan yang terluka), bukan penutup cerita.
-- Juri otomatis membandingkannya dengan bagian awal 039 dan 041 yang sama panjang (`"potongan"` di `meta.json`).
 - **Mulai dari nol.** Jangan membuka atau menyalin adegan dari branch 055 yang lama (`claude/eps-055-snuffy-smith`, `claude/eps-055-alur-baru`, `claude/eps-055-uji-30dtk`). Yang terakhir sudah jadi (dibuat sebelum alur dua tahap) dan dipakai user sebagai pembanding hasil dan ongkos. Pelajarannya sudah ada di `motion/POLA-9.md` (ditulis "055 lama").
 - Bangun supaya bisa disambung: kalau user suka, sisanya diteruskan dari sini.
 

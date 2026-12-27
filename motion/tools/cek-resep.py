@@ -3,7 +3,7 @@
 Yang dibaca catatan sesi (transkrip) di mesin ini, bukan pengakuan di rencana.md. Wajib untuk semua episode di luar motion/episode-lama.txt: skill, resep, motion/PANDUAN.md utuh, motion/POLA-9.md utuh,
 sudah mencari di katalog pusat (node katalog/katalog.cjs cari …, tercatat di dist/katalog/cari.log),
 dan kalau rencana.md sudah ada, tabelnya punya kolom 'Resep kamera' dan 'Resep suasana'.
-dipanggil otomatis oleh mulai.sh, juri.py siap, dan gerbang.sh.   Pakai: cek-resep.py <EP>"""
+dipanggil otomatis oleh mulai.sh dan gerbang.sh.   Pakai: cek-resep.py <EP>"""
 import glob, json, os, re, sys
 EP = sys.argv[1] if len(sys.argv) > 1 else '999'
 n = re.match(r'\d+', EP)

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Cek alur juri (keputusan user 27 Des 2026, motion/PANDUAN.md §12), untuk semua episode di luar motion/episode-lama.txt. Yang dicek alat, bukan juri:
-- nama di kolom 'Resep kamera' rencana.md memang ada, dan kode adegan itu benar-benar memanggilnya (output/mf/<EP>/juri/resep.json dari lembar-juri.cjs);
+"""Cek alur dan rencana (keputusan user 27 Des 2026, motion/PANDUAN.md §12), untuk semua episode di luar motion/episode-lama.txt. Yang dicek:
+- nama di kolom 'Resep kamera' rencana.md memang ada, dan kode adegan itu benar-benar memanggilnya (output/mf/<EP>/resep.json, ditulis cek-lemah.cjs waktu gerbang);
 - satu resep paling banyak 2 adegan, dan shot baru paling banyak 30% dengan alasan 'baru: …'; peringatan kalau resepnya juga dipakai episode sebelumnya atau nilai gabungannya di bawah 1,2;
 - kolom 'Yang berubah (keadaan)' dan 'Kejadian kunci di lembar kasar' terisi benar untuk tiap adegan (motion/POLA-9.md bagian 5);
 - tabel 'Orang dan tempat' lengkap, dan tiap orang di ruang sempit sudah diukur dan MUAT (ukur-ruang.cjs → motion/episodes/<EP>/ruang-hasil.json);
 - tiap revisi yang sudah dinilai punya rencana 'jalan ke 9' dengan perkiraan >= 9,3 (jalan.json), dan jumlah putarannya tidak lewat batas.
-Dipanggil ukur-ruang.cjs (sebelum adegan ditulis), intip.sh (peringatan), juri.py siap, dan gerbang.sh.   Pakai: cek-alur.py <EP>"""
+Dipanggil ukur-ruang.cjs (sebelum adegan ditulis), intip.sh (peringatan), juri.py siap (kalau dipakai), dan gerbang.sh.   Pakai: cek-alur.py <EP>"""
 import collections, glob, hashlib, json, os, re, subprocess, sys
 R = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../..')); EP = sys.argv[1]; n = re.match(r'\d+', EP)
 from aturan import lama
@@ -33,11 +33,11 @@ else:
     if len(BR) > .3 * len(rk) + .5: salah.append(f'{len(BR)} dari {len(rk)} adegan memakai shot baru (paling banyak 3 dari 10). Ambil dari library: motion/LEMBAR-KIT.md')
     for k, v in pakai.items():
         if v not in kenal: salah.append(f"adegan {k}: resep '{v}' tidak ada di resep-kamera.js")
-    J = f'{R}/output/mf/{EP}/juri/resep.json'; kode = muat(J)
-    if kode is None: ingat.append('belum ada resep.json (jalankan lembar-juri.cjs): rencana belum dicocokkan dengan kode')
+    J = max((f'{R}/output/mf/{EP}/{x}' for x in ('resep.json', 'juri/resep.json')), key=lambda x: os.path.getmtime(x) if os.path.exists(x) else 0); kode = muat(J)
+    if kode is None: ingat.append('belum ada resep.json (ditulis gerbang.sh): rencana belum dicocokkan dengan kode')
     else:
         H = f'{R}/output/mf/{EP}/index.html'
-        if os.path.exists(H) and os.path.getmtime(H) > os.path.getmtime(J): ingat.append('halaman episode lebih baru dari resep.json: jalankan lembar-juri.cjs lagi supaya cocoknya pasti')
+        if os.path.exists(H) and os.path.getmtime(H) > os.path.getmtime(J): ingat.append('halaman episode lebih baru dari resep.json: dicocokkan lagi waktu gerbang')
         for k, v in pakai.items():
             if v in kenal and v not in kode.get(k, []): salah.append(f"adegan {k}: rencana menulis resep {v}, kodenya memakai {', '.join(kode.get(k, [])) or 'tidak satu pun resep'}")
         for k, v in kode.items():
@@ -124,5 +124,5 @@ for g, batas in (('kasar', 3), ('jadi', 2)):
     for i in range(1, len(riw)):
         if not riw[i].get('izin_user') and not any(x['gerbang'] == g and x['dari_skor_riwayat'] == i and x['boleh'] for x in JL): salah.append(f"{g}: revisi ke-{i} tanpa rencana 'jalan ke 9' >= 9,3 (juri.py jalan)")
 for x in ingat: print('  ingat:', x)
-if salah: print('BERHENTI (alur juri):'); [print('  -', x) for x in salah]; sys.exit(1)
-print('alur juri: cocok (resep = kode, putaran dalam batas)')
+if salah: print('BERHENTI (alur):'); [print('  -', x) for x in salah]; sys.exit(1)
+print('alur: cocok (resep = kode, putaran dalam batas)')
