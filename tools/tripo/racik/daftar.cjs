@@ -2,7 +2,7 @@
    nama klip: [berkas resep di racik/, fungsi di window.__racik, opsi, klip bahan tambahan selain walk + idle] */
 const r = (f, fn, o = {}, bahan = [], info) => [f, '__racik.' + fn, o, bahan, info];
 const Pk = (k, f) => (nama, catatan) => ({ k, nama, catatan: catatan + ' Racikan tanpa kredit (racik/' + f + '), belum disetujui user.' });
-const P = Pk('lokomosi', 'pindah.js'), PD = Pk('diam', 'duduk.js'), PS = Pk('sosial', 'dua.js'), PB = Pk('benda', 'benda.js'), PK = Pk('kendaraan', 'kendaraan.js');
+const P = Pk('lokomosi', 'pindah.js'), PD = Pk('diam', 'duduk.js'), PS = Pk('sosial', 'dua.js'), PB = Pk('benda', 'benda.js'), PK = Pk('kendaraan', 'kendaraan.js'), PN = Pk('ngobrol', 'ngobrol.js');
 module.exports = {
   jalan_mundur: r('pindah.js', 'mundur', {}, [], P('jalan mundur', 'Melangkah mundur 32 cm per langkah, bola kaki mendarat dulu, lengan berayun kecil. Berulang di tempat, laju di `laju`.')),
   geser_kiri: r('pindah.js', 'samping', { arah: 'kiri' }, [], P('melangkah ke samping kiri', 'Kaki kiri menjauh 28 cm, kaki kanan menyusul (1 dtk per langkah). Berulang di tempat, laju di `laju` (m per klip).')),
@@ -56,4 +56,11 @@ module.exports = {
   berkuda: r('kendaraan.js', 'berkuda', {}, ['tripo:sit'], PK('berkuda (jalan)', 'Duduk di pelana, kaki di sanggurdi, dua tangan memegang tali kekang; badan ikut naik-turun dan bergoyang mengikuti langkah kuda. Berulang 1,2 dtk, 1,6 m/dtk. Belum ada aset kuda di stok: badan kuda di klip berupa silinder (punggung 1,55 m), geraknya hanya naik-turun.')),
   berunta: r('kendaraan.js', 'berunta', {}, ['tripo:sit'], PK('naik unta (jalan)', 'Duduk di pelana di atas punuk (2 m), kaki menggantung, tangan memegang tali; badan berayun lebar ke samping dan ke depan-belakang mengikuti langkah unta. Berulang 1,6 dtk, 1,3 m/dtk. Belum ada aset unta di stok: badan unta di klip berupa silinder dan bola.')),
   mendayung: r('kendaraan.js', 'mendayung', {}, ['tripo:sit'], PK('mendayung sampan', 'Duduk di bangku sampan menghadap buritan, kaki bertumpu, dua dayung: condong ke depan, tarik sambil bersandar, bilah diangkat dan kembali. Berulang 2,4 dtk; sampan (3,6 m) dan dayung ada di klip, sampan melaju ke arah punggung tokoh.')),
+  mengangguk: r('ngobrol.js', 'mengangguk', {}, [], PN('mengangguk', 'Tiga anggukan setuju, badan diam. Berulang 2,4 dtk.')),
+  menggeleng: r('ngobrol.js', 'menggeleng', {}, [], PN('menggeleng', 'Kepala menoleh kiri-kanan dua setengah kali, makin pelan, dada ikut sedikit. Berulang 2,4 dtk.')),
+  berpikir: r('ngobrol.js', 'berpikir', {}, [], PN('berpikir', 'Tangan kanan di dagu, tangan kiri menyangga siku kanan, kepala miring, mata ke atas-samping, telunjuk mengetuk dagu. Berulang 4 dtk.')),
+  berbisik: r('ngobrol.js', 'berbisik', {}, [], PN('berbisik', 'Condong dan menoleh ke kanan (lawan bicara di samping kanan), tangan kiri menutup sisi mulut, lalu kembali tegak. 5 dtk.')),
+  berdebat: r('ngobrol.js', 'berdebat', {}, [], PN('berdebat', 'Condong maju, tangan kanan menebas ke bawah menekankan kata, tangan kiri terbuka menengadah, kepala menyentak. Berulang 3 dtk.')),
+  menunjuk_arah: r('ngobrol.js', 'menunjukArah', {}, [], PN('menunjuk arah', 'Menoleh dan memutar badan ke kanan, lengan kanan lurus setinggi bahu dengan telunjuk menunjuk, ditahan dua detik, lalu turun. 4,6 dtk.')),
+  bicara_tangan: r('ngobrol.js', 'bicaraTangan', {}, [], PN('bicara sambil berisyarat', 'Dua tangan bergantian membuka dan berputar di depan dada, telapak berganti menengadah, kepala mengangguk kecil dan menoleh. Berulang 4 dtk.')),
 };

@@ -278,6 +278,23 @@ Resep `tools/tripo/racik/kendaraan.js`. Jip = stok `jip-40` (`tools/forma/kit-ke
 - Batasan (belum lulus): tokoh 4 (barang gantung di pinggang) menembus jok dan bangku 2–5 cm; tokoh 59 (`raja`, mantel panjang) menembus pelana dan bangku 2–3 cm, dan lututnya kena dasbor jip; tokoh 99 lututnya kena dasbor saat `naik_jip`/`turun_jip` (6 cm); 66 dan 99 ambles 2 cm ke bangku sampan. Kabin jip-40 memang sempit: tokoh berbadan besar perlu jok dimundurkan di adegan. `duduk_kursi` di 59 juga sudah 2,2 cm sejak kelompok 2. Ujung sepatu kanan menyentuh dinding jip 0,9 cm saat naik.
 - Galeri: kelompok `kendaraan` ("Kendaraan & hewan") di `tools/tripo/preset.json`.
 
+### Kelompok 6: ngobrol (27 Des 2026, belum disetujui user)
+Resep `tools/tripo/racik/ngobrol.js`. Badan atas dari `tripo:idle`, telapak di tempat; kepala dan tangan digerakkan di atasnya. Tangan yang dekat muka memakai titik dari kulit kepala tokoh sendiri (dagu = kulit kepala terendah di depan leher), dan membawa `meta.tangan` supaya penghindar tabrakan galeri tidak mendorongnya menjauh dari muka.
+
+| Gerak | Isi |
+|---|---|
+| `mengangguk` (siklus 2,4 dtk) | tiga anggukan setuju |
+| `menggeleng` (siklus 2,4 dtk) | menoleh kiri-kanan dua setengah kali, makin pelan, dada ikut sedikit |
+| `berpikir` (siklus 4 dtk) | kepalan kanan di bawah dagu, tangan kiri menyangga siku kanan, kepala miring dan melirik ke atas, telunjuk mengetuk dagu |
+| `berbisik` (5 dtk) | condong dan menoleh ke kanan (lawan bicara di samping kanan), tangan kiri menutup sisi mulut, lalu tegak lagi |
+| `berdebat` (siklus 3 dtk) | condong maju, tangan kanan menebas ke bawah tiga kali, tangan kiri terbuka menengadah, kepala menyentak |
+| `menunjuk_arah` (4,6 dtk) | menoleh dan memutar badan ke kanan, lengan kanan lurus setinggi bahu dengan telunjuk, ditahan, lalu turun |
+| `bicara_tangan` (siklus 4 dtk) | dua tangan bergantian membuka dan berputar di depan dada, telapak berganti menengadah, kepala mengangguk kecil |
+
+- Uji 27 Des 2026: ketujuh klip lulus di cetakan, `pejuang`, `inggris`, `baret`, `opa`, 59, 66, 74, dan 99.
+- Batasan: ekspresi muka tidak diubah (pakai `engine/muka-tripo.js` di adegan, mis. marah untuk `berdebat`). Ujung jari `berbisik` menyentuh janggut tokoh 59. Lawan bicara tidak ada di klip.
+- Galeri: kelompok `ngobrol` ("Ngobrol") di `tools/tripo/preset.json`.
+
 ## Urutan per frame
 ```js
 const GL = YTGerakLapis, R = GL.rig(THREE, model);
