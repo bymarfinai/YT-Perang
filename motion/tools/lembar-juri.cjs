@@ -1,6 +1,6 @@
-/* Lembar untuk JURI (tes bisu, motion/KARTU-SKOR.md): tiap adegan 3 gambar (awal, tengah, akhir) TANPA subtitle, diberi nomor saja.
+/* Lembar untuk JURI (tes bisu, motion/PANDUAN.md §12): tiap adegan 3 gambar (awal, tengah, akhir) TANPA subtitle, diberi nomor saja.
      node motion/tools/lembar-juri.cjs <EP> [--par 2] [--adegan 3,7]
-   Hasil di output/mf/<EP>/juri/: bisu-1.jpg, bisu-2.jpg … (12 adegan per lembar) dan kalimat.md (kalimat narator per adegan; juri membukanya SESUDAH menebak). */
+   Hasil di output/mf/<EP>/juri/: bisu-1.jpg, bisu-2.jpg … (12 adegan per lembar) resep.json (resep kamera yang dipanggil kode tiap adegan, untuk cek-alur.py), dan kalimat.md (kalimat narator per adegan; juri membukanya SESUDAH menebak). */
 const { chromium } = require('playwright'), path = require('path'), fs = require('fs'), { execFileSync } = require('child_process');
 const R = path.resolve(__dirname, '../..'), A = process.argv.slice(2), EP = A[0], ops = (n, d) => { const i = A.indexOf('--' + n); return i < 0 ? d : A[i + 1]; }, D = path.join(R, 'output/mf', EP, 'juri');
 (async () => {
@@ -8,7 +8,9 @@ const R = path.resolve(__dirname, '../..'), A = process.argv.slice(2), EP = A[0]
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--allow-file-access-from-files'] });
   const buka = async () => { const p = await b.newPage({ viewport: { width: 270, height: 480 } }); p.on('pageerror', e => console.log('GALAT', ('' + e).slice(0, 300))); await p.goto('file://' + path.join(R, 'output/mf', EP, 'index.html') + '?clean=1'); await p.waitForFunction(() => window.MF && window.MF.ready, null, { timeout: 120000 }); await p.addStyleTag({ content: '.bisu{display:none!important}' }); await p.evaluate(() => SUB.frasa.forEach(f => f.el.classList.add('bisu'))); return p; };
   const n = Math.max(1, +ops('par', 2)), H = [await buka()];
-  const info = await H[0].evaluate(() => ({ ad: ADEGAN.map((a, i) => [a[0], a[1], ADEGAN[i + 1] ? ADEGAN[i + 1][0] : TOTAL]), kata: (window.KATA || []).map(k => [k.t0, k.w]) }));
+  const info = await H[0].evaluate(() => ({ ad: ADEGAN.map((a, i) => [a[0], a[1], ADEGAN[i + 1] ? ADEGAN[i + 1][0] : TOTAL]), kata: (window.KATA || []).map(k => [k.t0, k.w]), resep: window.RK && RK.dipakai ? Object.values(RK.dipakai) : [] }));
+  const rs = {}; for (const [k, a, b] of info.resep) { const i = info.ad.findIndex(([x, , z]) => (a + b) / 2 >= x && (a + b) / 2 < z); if (i >= 0 && !(rs[i + 1] = rs[i + 1] || []).includes(k)) rs[i + 1].push(k); }
+  fs.writeFileSync(path.join(D, 'resep.json'), JSON.stringify(rs));   // adegan → resep kamera yang benar-benar dipanggil kodenya; dibaca cek-alur.py
   const pil = ops('adegan', '') && ops('adegan', '').split(',').map(Number); const L = [];
   let md = `# ${EP}: kalimat narator per adegan (buka SESUDAH menebak dari gambar)\n\n| # | adegan | dtk | kalimat |\n|---|---|---|---|\n`;
   info.ad.forEach(([a, nm, z], i) => { md += `| ${i + 1} | ${nm} | ${(z - a).toFixed(1)} | ${info.kata.filter(k => k[0] >= a - .15 && k[0] < z - .15).map(k => k[1]).join(' ')} |\n`; if (pil && !pil.includes(i + 1)) return; const d = Math.min(.35, (z - a) * .2); [a + d, (a + z) / 2, z - d].forEach((t, k) => L.push([t, `a${String(i + 1).padStart(2, '0')}-${k}.jpg`])); });

@@ -1,7 +1,7 @@
 # Panduan papan cerita episode (untuk asisten lain, mis. ChatGPT)
 
 Panduan ini untuk asisten yang **menyiapkan bahan episode** versi 3D seri *Opa Jenderal* (folder `motion/`).
-Baca juga `motion/SERAH-TERIMA.md` §2 (aturan tetap), §4 (pelajaran), §5 (alur "aset dulu") dan `tools/forma/PANDUAN-ASET.md` (cara bikin aset).
+Aturan episode perang (024 ke atas) ada di `motion/PANDUAN.md`; kalau berbeda dengan berkas ini, PANDUAN yang benar. Baca bagian §2, §5–§11, dan `tools/forma/PANDUAN-ASET.md` (cara bikin aset).
 
 ## 1. Pembagian kerja
 
@@ -70,7 +70,7 @@ Di akhir `papan.md` tambahkan:
 
 **Konsep Opa di meja perang**
 - Opa tampil kira-kira 15–35% durasi, selalu berjalan masuk dan keluar (tidak muncul tiba-tiba).
-- Tokoh sejarah **bernama** tampil sebagai pion di peta meja, tidak direka wajahnya. Orang generik (prajurit tanpa tanda, warga,
+- Episode Opa di meja peta: tokoh sejarah **bernama** tampil sebagai pion. Episode perang jalur B: mukanya boleh tampil (user, 27 Des 2026). Orang generik (prajurit tanpa tanda, warga,
   pejabat tanpa nama, delegasi) boleh dan sebaiknya tampil sebagai tokoh kartun seri yang melakukan aksi naskah.
 - Topik kelam (korban sipil, teror): tanpa Opa, tanpa reka adegan kekerasan.
 
@@ -85,12 +85,12 @@ Di akhir `papan.md` tambahkan:
 
 **Pertempuran dan pergerakan pasukan**
 - Jangan dihindari sampai adegannya kosong. Cara seri: pion dan panah di **peta meja Opa** (serbuan dari beberapa arah, mundur, kepung),
-  plus siluet jauh di dunia realistis. Yang dilarang hanya kekerasan grafis dan reka wajah tokoh sejarah.
+  plus siluet jauh di dunia realistis. Yang dilarang hanya kekerasan grafis.
 
 **Dunia, bukan lembar aset**
 - Tiap adegan luar ruang butuh lingkungan utuh: jalan, trotoar, pohon, bangunan latar, warga/siluet jauh, benda kecil di tanah.
   Satu gedung di lantai kosong terbaca sebagai foto katalog, bukan adegan.
-- Kabut tipis (lihat SERAH-TERIMA §4 butir 5); langit dan cahaya harus beda per waktu (fajar, siang, senja).
+- Kabut tipis; langit dan cahaya harus beda per waktu (fajar, siang, senja).
 - Variasikan bidikan: lebar, sedang, dekat, rendah, tinggi; satu aset jangan jadi pusat lebih dari dua adegan.
 - Judul besar di layar secukupnya (±5–7 per episode untuk momen kunci), bukan di setiap adegan.
 
@@ -125,8 +125,8 @@ contoh papan versi Claude: `motion/episodes/026-serangan-umum-1-maret/papan-clau
 - Tulis apa yang tertinggal: bangkai, lubang, dan kerusakan di satu adegan masih ada di adegan berikutnya.
 - Satu kalimat VO = satu kata kerja yang kelihatan dilakukan, dan penonton ada di tempat kejadian.
 - Tiap bunyi menempel ke kejadian yang terlihat: tulis benda apa yang berbunyi dan di kata mana.
-- **Ending tidak boleh gantung.** Di papan tulis: pertanyaan yang ditanam pembuka, kalimat yang menjawabnya, dan gambar terakhirnya. Kalau naskah tidak menjawabnya, tandai `GANTUNG` dan usulkan satu kalimat bersumber; jangan menambah naskah tanpa izin user. Aturan lengkap: `SERAH-TERIMA.md` §4d no. 14.
-- **Jangan sepi.** Tiap adegan punya baris "siapa sedang apa": jumlah orang, tugas masing-masing, dan apa yang digambarkannya. Tidak ada orang yang hanya berdiri. Kalau sengaja sepi, tulis alasannya. Patokan jumlah: `SERAH-TERIMA.md` §4d no. 15.
+- **Ending berhenti di kalimat puncak dan boleh sengaja menggantung** (user, 26 Des). Tulis di papan pertanyaan pembuka, kalimat puncaknya, dan gambar terakhirnya. Naskah terasa belum selesai: tandai `GANTUNG`, jangan menambah naskah tanpa izin user. Aturan lengkap: `motion/PANDUAN.md` §11.
+- **Jangan sepi.** Tiap adegan punya baris "siapa sedang apa": jumlah orang, tugas masing-masing, dan apa yang digambarkannya. Tidak ada orang yang hanya berdiri. Kalau sengaja sepi, tulis alasannya. Patokan jumlah: `motion/PANDUAN.md` §7.
 - Adegan luar ruang: tulis keadaan langit (cerah, berawan, senja) dan laut (tenang, berombak).
 
 **Jumlah**
@@ -160,6 +160,6 @@ Aset baru: ikuti `tools/forma/PANDUAN-ASET.md` (termasuk §3a kendaraan) dan cek
 - [ ] Opa 15–35% durasi, masuk dan keluar berjalan; tanpa Opa bila topik kelam
 - [ ] tanpa logo/bendera/lambang/nomor; angka di layar ada di naskah + sumber
 - [ ] tiap adegan punya "siapa sedang apa"; adegan sepi ada alasannya
-- [ ] ending tidak gantung: pertanyaan pembuka terjawab, gambar terakhir ditulis
+- [ ] ending berhenti di kalimat puncak, gambar terakhir ditulis
 - [ ] `sfx.mjs` lolos `node motion/tools/sfx.mjs`, mp3 tersimpan
 - [ ] tidak menyentuh `scene.ed`, `resep.txt`, `motion/kit/`, `motion/tools/`

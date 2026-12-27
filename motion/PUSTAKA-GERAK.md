@@ -12,56 +12,61 @@ Di `motion/episodes/<EP>/tentara.json`, bagian `klip`: `"namaku": ["<klip>", dar
 - Tangan menggenggam benda di adegan: `pegang()`; badan membungkuk `tekuk()`; kepala `nunduk()`; kaki di anak tangga `pijak()`; merangkak `rangkak()`. Semua di kepala `motion/kit/raih.js`.
 - Melihat geraknya: `node tools/tripo/galeri-tripo.mjs --tambahan --perang` → `dist/gerak-tripo.html`. Aturan dan jebakan: `docs/GERAK-3D.md`.
 
+## Ruang tiap gerak
+
+Kolom **Ruang** = titik terjauh badan, tangan, kaki, dan ujung laras dari pinggang di awal klip: **depan / belakang / samping / tinggi**, meter, untuk orang 1,76 m (kalikan kalau tokohnya lebih besar). "Berpindah" = badannya sendiri bergeser. Diukur sepanjang klip oleh `motion/tools/ukur-gerak.cjs` (`motion/ruang-gerak.json`), jadi bukan perkiraan.
+Benda, dinding, atau orang lain harus lebih jauh dari angka itu, kecuali yang memang disentuh lewat `raih.js` atau opsi `{duduk}` / `{pegang}`. Di ruang sempit tidak perlu dihitung sendiri: `motion/tools/ukur-ruang.cjs` yang mengukurnya.
+
 ## Gerak bersenjata (`⚔nama`)
 
 Senapan sudah menempel di tangan, kaki menapak, anti-tembus sudah beres.
 
-| Klip | Keterangan | Dipakai |
-|---|---|---|
-| `⚔berdiri-siaga` | Berdiri jaga, laras ke bawah. | 3 |
-| `⚔berdiri-sandang` | Berdiri, senapan menyilang di dada. |  |
-| `⚔berdiri-bidik` | Berdiri membidik. | 6 |
-| `⚔berdiri-tembak` | Berdiri menembak satu-satu. | 3 |
-| `⚔awas-sekeliling` | Menoleh waspada sambil siaga. |  |
-| `⚔angkat-bidik-tembak` | Dari siaga: angkat, bidik, tembak, turun lagi. |  |
-| `⚔kuda-kuda-bidik` | Kuda-kuda tempur, membidik. | 2 |
-| `⚔kuda-kuda-tembak` | Kuda-kuda tempur, menembak. | 1 |
-| `⚔tembak-cepat` | Tembakan beruntun cepat. |  |
-| `⚔tembak-pinggul` | Menembak dari pinggul. | 2 |
-| `⚔patroli` | Jalan patroli, laras ke bawah. |  |
-| `⚔patroli-bidik` | Maju pelan sambil membidik. |  |
-| `⚔maju-tembak` | Maju sambil menembak. | 1 |
-| `⚔serbu-tembak-pinggul` | Maju cepat menembak dari pinggul. |  |
-| `⚔jalan-sandang` | Jalan tegap, senapan di dada. | 1 |
-| `⚔baris-sandang` | Baris-berbaris bersenjata. |  |
-| `⚔mengendap-siaga` | Mengendap merunduk, senapan siap. |  |
-| `⚔mengendap-bidik` | Mengendap sambil membidik. | 1 |
-| `⚔mundur-tembak` | Mundur sambil menembak (tembakan perlindungan). |  |
-| `⚔geser-bidik` | Melangkah ke samping sambil membidik. |  |
-| `⚔takut-siaga` | Maju ragu-ragu, senapan dipeluk. |  |
-| `⚔pincang-siaga` | Prajurit terluka tetap membawa senapan. | 2 |
-| `⚔lari-sandang` | Lari kecil, senapan di dada. |  |
-| `⚔lari-siaga` | Lari kecil, laras ke bawah. | 5 |
-| `⚔sprint-sandang` | Lari kencang membawa senapan. | 1 |
-| `⚔mulai-lari-sandang` | Dari diam langsung lari, senapan diangkat ke dada. |  |
-| `⚔lari-berhenti-bidik` | Lari, berhenti, langsung membidik. |  |
-| `⚔lompat-rintangan-sandang` | Melompati rintangan sambil membawa senapan. |  |
-| `⚔merunduk-siaga` | Merunduk berlindung, senapan siap. | 6 |
-| `⚔merunduk-bidik` | Merunduk lalu membidik. | 5 |
-| `⚔jongkok-bidik` | Turun jongkok lalu membidik. |  |
-| `⚔jongkok-tembak` | Turun jongkok lalu menembak. |  |
-| `⚔tiarap-bidik` | Menjatuhkan diri tiarap lalu membidik. |  |
-| `⚔tiarap-tembak` | Tiarap lalu menembak. |  |
-| `⚔tripo-patroli` | walk · patroli | 7 |
-| `⚔tripo-jalan-sandang` | walk · jalan-sandang | 3 |
-| `⚔tripo-lari-sandang` | run · sprint-sandang | 1 |
-| `⚔tripo-diam-siaga` | idle · berdiri-siaga | 1 |
-| `⚔tripo-celingukan-siaga` | look_around · berdiri-siaga |  |
-| `⚔tripo-menunggu-sandang` | wait · berdiri-sandang | 1 |
-| `⚔tripo-balik-siaga` | turn · berdiri-siaga |  |
-| `⚔tripo-kaget-mundur` | frightened · {'nama': 'kaget, mundur selangkah', 'catatan': 'kaget (siaga, senapan ditarik | 2 |
-| `⚔tripo-kaget-merunduk` | afraid · {'nama': 'kaget, merunduk', 'catatan': 'kaget (siaga, senapan ditarik ke dada, si | 3 |
-| `⚔tripo-takut-sandang` | scared_01 · {'nama': 'ketakutan, senapan didekap', 'catatan': 'sandang', 'sikap': 'sandang |  |
+| Klip | Keterangan | Dipakai | Ruang |
+|---|---|---|---|
+| `⚔berdiri-siaga` | Berdiri jaga, laras ke bawah. | 3 | 1,1 / 0,2 / 1,0 / 1,8 |
+| `⚔berdiri-sandang` | Berdiri, senapan menyilang di dada. |  | 1,0 / 0,3 / 1,0 / 1,8 |
+| `⚔berdiri-bidik` | Berdiri membidik. | 6 | 1,4 / 0,2 / 1,1 / 1,8 |
+| `⚔berdiri-tembak` | Berdiri menembak satu-satu. | 3 | 1,4 / 0,2 / 1,1 / 1,8 |
+| `⚔awas-sekeliling` | Menoleh waspada sambil siaga. |  | 1,2 / 0,2 / 0,5 / 1,7 |
+| `⚔angkat-bidik-tembak` | Dari siaga: angkat, bidik, tembak, turun lagi. |  | 1,4 / 0,2 / 1,1 / 1,8 |
+| `⚔kuda-kuda-bidik` | Kuda-kuda tempur, membidik. | 2 | 1,5 / 0,2 / 0,5 / 1,7 |
+| `⚔kuda-kuda-tembak` | Kuda-kuda tempur, menembak. | 1 | 1,5 / 0,2 / 0,5 / 1,7 |
+| `⚔tembak-cepat` | Tembakan beruntun cepat. |  | 1,5 / 0,2 / 0,5 / 1,7 |
+| `⚔tembak-pinggul` | Menembak dari pinggul. | 2 | 1,3 / 0,2 / 0,5 / 1,7 |
+| `⚔patroli` | Jalan patroli, laras ke bawah. |  | 1,0 / 0,3 / 0,4 / 1,8 |
+| `⚔patroli-bidik` | Maju pelan sambil membidik. |  | 1,3 / 0,3 / 0,3 / 1,8 |
+| `⚔maju-tembak` | Maju sambil menembak. | 1 | 1,3 / 0,3 / 0,3 / 1,8 |
+| `⚔serbu-tembak-pinggul` | Maju cepat menembak dari pinggul. |  | 1,2 / 0,3 / 0,4 / 1,8 |
+| `⚔jalan-sandang` | Jalan tegap, senapan di dada. | 1 | 0,8 / 0,3 / 0,8 / 1,8 |
+| `⚔baris-sandang` | Baris-berbaris bersenjata. |  | 0,8 / 0,4 / 0,9 / 1,8 |
+| `⚔mengendap-siaga` | Mengendap merunduk, senapan siap. |  | 1,2 / 0,3 / 0,5 / 1,7 |
+| `⚔mengendap-bidik` | Mengendap sambil membidik. | 1 | 1,5 / 0,3 / 0,6 / 1,7 |
+| `⚔mundur-tembak` | Mundur sambil menembak (tembakan perlindungan). |  | 1,4 / 0,3 / 0,3 / 1,8 |
+| `⚔geser-bidik` | Melangkah ke samping sambil membidik. |  | 1,4 / 0,2 / 0,3 / 1,8 |
+| `⚔takut-siaga` | Maju ragu-ragu, senapan dipeluk. |  | 1,1 / 0,3 / 0,5 / 1,8 |
+| `⚔pincang-siaga` | Prajurit terluka tetap membawa senapan. | 2 | 1,3 / 0,2 / 0,5 / 1,5 |
+| `⚔lari-sandang` | Lari kecil, senapan di dada. |  | 0,8 / 0,4 / 0,8 / 1,8 |
+| `⚔lari-siaga` | Lari kecil, laras ke bawah. | 5 | 1,1 / 0,4 / 0,4 / 1,8 |
+| `⚔sprint-sandang` | Lari kencang membawa senapan. | 1 | 0,9 / 0,6 / 0,8 / 1,7 |
+| `⚔mulai-lari-sandang` | Dari diam langsung lari, senapan diangkat ke dada. |  | 3,8 / 0,2 / 0,7 / 1,8 · berpindah 3,0 |
+| `⚔lari-berhenti-bidik` | Lari, berhenti, langsung membidik. |  | 4,0 / 0,4 / 2,8 / 1,8 · berpindah 3,5 |
+| `⚔lompat-rintangan-sandang` | Melompati rintangan sambil membawa senapan. |  | 5,0 / 0,6 / 0,8 / 2,1 · berpindah 4,4 |
+| `⚔merunduk-siaga` | Merunduk berlindung, senapan siap. | 6 | 1,4 / 0,2 / 0,6 / 1,7 |
+| `⚔merunduk-bidik` | Merunduk lalu membidik. | 5 | 1,6 / 0,2 / 0,6 / 1,7 |
+| `⚔jongkok-bidik` | Turun jongkok lalu membidik. |  | TIDAK BISA DIPAKAI (klip dasarnya diarsipkan) |
+| `⚔jongkok-tembak` | Turun jongkok lalu menembak. |  | TIDAK BISA DIPAKAI (klip dasarnya diarsipkan) |
+| `⚔tiarap-bidik` | Menjatuhkan diri tiarap lalu membidik. |  | TIDAK BISA DIPAKAI (klip dasarnya diarsipkan) |
+| `⚔tiarap-tembak` | Tiarap lalu menembak. |  | TIDAK BISA DIPAKAI (klip dasarnya diarsipkan) |
+| `⚔tripo-patroli` | Jalan, laras ke bawah. | 7 | 1,0 / 0,3 / 0,4 / 1,8 |
+| `⚔tripo-jalan-sandang` | Jalan, senapan di dada. | 3 | 0,8 / 0,3 / 0,8 / 1,8 |
+| `⚔tripo-lari-sandang` | Lari, senapan di dada. | 1 | 0,9 / 0,6 / 0,9 / 1,5 |
+| `⚔tripo-diam-siaga` | Berdiri diam, laras ke bawah. | 1 | 1,1 / 0,2 / 0,4 / 1,8 |
+| `⚔tripo-celingukan-siaga` | Celingak-celinguk, laras ke bawah. |  | 1,1 / 0,2 / 0,7 / 1,8 |
+| `⚔tripo-menunggu-sandang` | Menunggu, senapan di dada. | 1 | 0,8 / 0,2 / 0,8 / 1,8 |
+| `⚔tripo-balik-siaga` | Berbalik, laras ke bawah. |  | 1,0 / 1,3 / 1,1 / 1,7 · berpindah 0,5 |
+| `⚔tripo-kaget-mundur` | Kaget, mundur selangkah, membawa senapan. | 2 | 1,1 / 0,2 / 1,0 / 1,8 |
+| `⚔tripo-kaget-merunduk` | Kaget, merunduk, membawa senapan. | 3 | 1,2 / 0,2 / 0,6 / 1,8 |
+| `⚔tripo-takut-sandang` | Ketakutan, senapan didekap. |  | 0,8 / 0,2 / 0,9 / 1,7 |
 
 Kaget sambil memegang senapan (`⚔tripo-kaget-*`, disetujui user): `docs/GERAK-3D.md` bagian "Kaget sambil pegang senapan".
 
@@ -69,143 +74,143 @@ Kaget sambil memegang senapan (`⚔tripo-kaget-*`, disetujui user): `docs/GERAK-
 
 ### Aksi & kena serang
 
-| Klip | Gerak | Dipakai |
-|---|---|---|
-| `tripo:fire` | tembak (diam) |  |
-| `tripo:shoot` | maju lalu menembak jongkok | 8 |
-| `tripo:dive` | terjun berguling | 2 |
-| `tripo:fall` | jatuh roboh | 3 |
-| `tripo:hurt` | kesakitan (duduk di tanah) | 3 |
-| `tripo:hit_to_head` | kena pukul kepala |  |
-| `tripo:hit_to_body_01` | kena pukul badan 1 | 1 |
-| `tripo:hit_to_body_02` | kena pukul badan 2 |  |
-| `tripo:hit_to_stomach` | kena pukul perut |  |
-| `tripo:hit_to_side` | kena pukul samping |  |
-| `tripo:slash` | menebas |  |
-| `tripo:box_01` | tinju 1 |  |
-| `tripo:box_02` | tinju 2 |  |
-| `tripo:box_03` | tinju 3 |  |
-| `tripo:front_kick_01` | tendang depan 1 |  |
-| `tripo:front_kick_02` | tendang depan 2 |  |
-| `tripo:flee_01` | kabur 1 | 2 |
-| `tripo:flee_02` | kabur 2 |  |
-| `tripo:climb` | memanjat naik | 5 |
-| `tripo:jump_down` | lompat turun | 1 |
-| `tripo:defeat_02` | kalah 1 |  |
-| `tripo:defeat_03` | kalah 2 (ambruk) |  |
+| Klip | Gerak | Dipakai | Ruang |
+|---|---|---|---|
+| `tripo:fire` | tembak (diam) |  | 1,3 / 0,2 / 0,3 / 1,7 |
+| `tripo:shoot` | maju lalu menembak jongkok | 8 | 5,0 / 0,5 / 1,0 / 1,6 · berpindah 3,7 |
+| `tripo:dive` | terjun berguling | 2 | 4,8 / 0,3 / 1,1 / 1,5 · berpindah 4,1 |
+| `tripo:fall` | jatuh roboh | 3 | 0,8 / 0,5 / 2,2 / 2,1 · berpindah 1,1 |
+| `tripo:hurt` | kesakitan (duduk di tanah) | 3 | 0,7 / 0,4 / 0,6 / 1,2 |
+| `tripo:hit_to_head` | kena pukul kepala |  | 0,9 / 0,7 / 1,0 / 1,9 |
+| `tripo:hit_to_body_01` | kena pukul badan 1 | 1 | 0,9 / 0,2 / 0,9 / 1,7 |
+| `tripo:hit_to_body_02` | kena pukul badan 2 |  | 0,9 / 0,2 / 0,8 / 1,8 |
+| `tripo:hit_to_stomach` | kena pukul perut |  | 0,8 / 0,2 / 0,8 / 1,7 |
+| `tripo:hit_to_side` | kena pukul samping |  | 1,1 / 0,3 / 0,8 / 1,7 |
+| `tripo:slash` | menebas |  | 0,9 / 0,2 / 1,1 / 1,7 |
+| `tripo:box_01` | tinju 1 |  | 1,0 / 0,6 / 0,4 / 1,8 |
+| `tripo:box_02` | tinju 2 |  | 1,0 / 0,6 / 0,6 / 1,7 |
+| `tripo:box_03` | tinju 3 |  | 0,8 / 0,5 / 0,5 / 1,8 |
+| `tripo:front_kick_01` | tendang depan 1 |  | 0,5 / 0,6 / 1,6 / 1,9 · berpindah 0,8 |
+| `tripo:front_kick_02` | tendang depan 2 |  | 0,9 / 0,9 / 1,0 / 1,8 |
+| `tripo:flee_01` | kabur 1 | 2 | 1,6 / 1,4 / 0,7 / 1,8 |
+| `tripo:flee_02` | kabur 2 |  | 10,8 / 0,6 / 0,9 / 2,9 · berpindah 10,3 |
+| `tripo:climb` | memanjat naik | 5 | 3,0 / 0,5 / 0,9 / 3,2 · berpindah 2,4 |
+| `tripo:jump_down` | lompat turun | 1 | 2,3 / 0,5 / 0,5 / 2,6 · berpindah 1,6 |
+| `tripo:defeat_02` | kalah 1 |  | 0,5 / 0,6 / 0,4 / 1,8 |
+| `tripo:defeat_03` | kalah 2 (ambruk) |  | 1,2 / 1,1 / 1,8 / 2,0 · berpindah 0,7 |
 
 ### Lokomosi
 
-| Klip | Gerak | Dipakai |
-|---|---|---|
-| `tripo:walk` | jalan | 11 |
-| `tripo:run` | lari | 11 |
-| `tripo:swagger` | jalan petantang-petenteng |  |
-| `tripo:depressed` | jalan lesu | 10 |
-| `tripo:run_upstairs` | lari naik tangga |  |
-| `tripo:turn` | berbalik |  |
-| `tripo:jump` | lompat | 1 |
-| `tripo:flip` | salto |  |
-| `tripo:swim` | berenang | 3 |
+| Klip | Gerak | Dipakai | Ruang |
+|---|---|---|---|
+| `tripo:walk` | jalan | 11 | 0,5 / 0,3 / 0,3 / 1,8 |
+| `tripo:run` | lari | 11 | 0,8 / 0,6 / 0,5 / 1,5 |
+| `tripo:swagger` | jalan petantang-petenteng |  | 0,5 / 0,4 / 0,5 / 1,8 |
+| `tripo:depressed` | jalan lesu | 10 | 0,9 / 0,5 / 0,5 / 1,8 |
+| `tripo:run_upstairs` | lari naik tangga |  | 0,4 / 0,2 / 0,3 / 1,8 |
+| `tripo:turn` | berbalik |  | 0,6 / 0,9 / 0,7 / 1,7 · berpindah 0,5 |
+| `tripo:jump` | lompat | 1 | 0,4 / 0,3 / 0,4 / 2,1 |
+| `tripo:flip` | salto |  | 2,8 / 0,2 / 0,7 / 1,8 · berpindah 2,5 |
+| `tripo:swim` | berenang | 3 | 1,0 / 0,8 / 0,7 / 0,8 |
 
 ### Diam
 
-| Klip | Gerak | Dipakai |
-|---|---|---|
-| `tripo:idle` | berdiri diam | 30 |
-| `tripo:wait` | menunggu | 2 |
-| `tripo:standing_relax` | berdiri santai | 4 |
-| `tripo:look_around` | celingak-celinguk | 16 |
-| `tripo:fold_arms` | lipat tangan | 4 |
-| `tripo:sit` | duduk | 51 |
-| `tripo:scratch` | peregangan |  |
+| Klip | Gerak | Dipakai | Ruang |
+|---|---|---|---|
+| `tripo:idle` | berdiri diam | 30 | 0,2 / 0,2 / 0,5 / 1,8 |
+| `tripo:wait` | menunggu | 2 | 0,3 / 0,2 / 0,4 / 1,8 |
+| `tripo:standing_relax` | berdiri santai | 4 | 0,2 / 0,2 / 0,5 / 1,8 |
+| `tripo:look_around` | celingak-celinguk | 16 | 0,4 / 0,2 / 0,4 / 1,8 |
+| `tripo:fold_arms` | lipat tangan | 4 | 0,4 / 0,2 / 0,5 / 1,8 |
+| `tripo:sit` | duduk | 51 | 0,8 / 0,2 / 0,3 / 1,5 |
+| `tripo:scratch` | peregangan |  | 0,9 / 0,5 / 0,6 / 1,8 |
 
 ### Emosi
 
-| Klip | Gerak | Dipakai |
-|---|---|---|
-| `tripo:angry_01` | marah 1 |  |
-| `tripo:angry_02` | marah 2 (sambil jalan) |  |
-| `tripo:angry_03` | marah 3 |  |
-| `tripo:frustrated_01` | frustrasi 1 |  |
-| `tripo:frustrated_02` | frustrasi 2 |  |
-| `tripo:complain_01` | mengeluh 1 | 1 |
-| `tripo:complain_02` | mengeluh 2 |  |
-| `tripo:afraid` | takut | 10 |
-| `tripo:scared_01` | ngeri 1 | 6 |
-| `tripo:scared_02` | ngeri 2 |  |
-| `tripo:frightened` | kaget ketakutan | 9 |
-| `tripo:freaky` | gemetar aneh |  |
-| `tripo:cry` | menangis |  |
-| `tripo:sob` | tersedu |  |
-| `tripo:laugh_01` | tertawa 1 |  |
-| `tripo:laugh_02` | tertawa 2 |  |
-| `tripo:cheer` | bersorak | 5 |
-| `tripo:victory_celebration` | rayakan menang | 3 |
-| `tripo:clap` | tepuk tangan | 4 |
+| Klip | Gerak | Dipakai | Ruang |
+|---|---|---|---|
+| `tripo:angry_01` | marah 1 |  | 0,7 / 0,4 / 0,7 / 1,8 |
+| `tripo:angry_02` | marah 2 (sambil jalan) |  | 0,7 / 0,6 / 0,4 / 1,8 |
+| `tripo:angry_03` | marah 3 |  | 0,9 / 0,2 / 0,5 / 1,8 |
+| `tripo:frustrated_01` | frustrasi 1 |  | 0,4 / 0,3 / 0,4 / 1,7 |
+| `tripo:frustrated_02` | frustrasi 2 |  | 0,5 / 0,4 / 0,7 / 1,8 |
+| `tripo:complain_01` | mengeluh 1 | 1 | 0,8 / 0,4 / 0,7 / 1,8 |
+| `tripo:complain_02` | mengeluh 2 |  | 0,7 / 0,5 / 0,7 / 1,8 |
+| `tripo:afraid` | takut | 10 | 0,5 / 0,2 / 0,4 / 1,8 |
+| `tripo:scared_01` | ngeri 1 | 6 | 0,4 / 0,3 / 0,4 / 1,7 |
+| `tripo:scared_02` | ngeri 2 |  | 0,4 / 0,2 / 0,3 / 1,7 |
+| `tripo:frightened` | kaget ketakutan | 9 | 0,6 / 0,4 / 0,8 / 1,8 |
+| `tripo:freaky` | gemetar aneh |  | 0,7 / 0,2 / 0,4 / 1,5 |
+| `tripo:cry` | menangis |  | 0,4 / 0,3 / 0,4 / 1,8 |
+| `tripo:sob` | tersedu |  | 0,5 / 0,2 / 0,5 / 1,8 |
+| `tripo:laugh_01` | tertawa 1 |  | 0,9 / 0,2 / 0,6 / 1,8 |
+| `tripo:laugh_02` | tertawa 2 |  | 0,8 / 0,4 / 0,7 / 1,8 |
+| `tripo:cheer` | bersorak | 5 | 0,6 / 0,3 / 0,7 / 1,8 |
+| `tripo:victory_celebration` | rayakan menang | 3 | 0,4 / 0,4 / 0,6 / 1,8 |
+| `tripo:clap` | tepuk tangan | 4 | 0,5 / 0,2 / 0,3 / 1,8 |
 
 ### Sosial
 
-| Klip | Gerak | Dipakai |
-|---|---|---|
-| `tripo:agree` | mengangguk setuju |  |
-| `tripo:bow` | membungkuk hormat |  |
-| `tripo:greet_01` | menyapa 1 (sambil jalan) | 11 |
-| `tripo:greet_02` | menyapa 2 | 3 |
-| `tripo:greet_03` | menyapa 3 |  |
-| `tripo:greet_04` | menyapa 4 (sambil jalan) |  |
-| `tripo:wave_goodbye_01` | dadah 1 (duduk) | 1 |
-| `tripo:wave_goodbye_02` | dadah 2 |  |
-| `tripo:hug` | berpelukan |  |
-| `tripo:heart_pose` | pose hati |  |
-| `tripo:make_a_call_01` | menelepon 1 (duduk) | 2 |
-| `tripo:make_a_call_02` | menelepon 2 | 2 |
-| `tripo:play_mobile_game` | main HP (duduk) | 2 |
-| `tripo:play_video_game` | main gim (duduk) |  |
-| `tripo:cast_a_spell` | merapal mantra |  |
+| Klip | Gerak | Dipakai | Ruang |
+|---|---|---|---|
+| `tripo:agree` | mengangguk setuju |  | 0,5 / 0,2 / 0,4 / 1,8 |
+| `tripo:bow` | membungkuk hormat |  | 0,9 / 0,2 / 0,4 / 1,8 |
+| `tripo:greet_01` | menyapa 1 (sambil jalan) | 11 | 0,6 / 0,3 / 0,4 / 1,8 |
+| `tripo:greet_02` | menyapa 2 | 3 | 0,6 / 0,2 / 0,5 / 1,8 |
+| `tripo:greet_03` | menyapa 3 |  | 0,7 / 0,2 / 0,5 / 1,8 |
+| `tripo:greet_04` | menyapa 4 (sambil jalan) |  | 0,6 / 0,3 / 0,7 / 1,8 |
+| `tripo:wave_goodbye_01` | dadah 1 (duduk) | 1 | 0,7 / 0,2 / 0,3 / 1,5 |
+| `tripo:wave_goodbye_02` | dadah 2 |  | 1,9 / 0,3 / 0,8 / 1,8 · berpindah 1,7 |
+| `tripo:hug` | berpelukan |  | 0,5 / 0,5 / 1,2 / 1,8 · berpindah 0,6 |
+| `tripo:heart_pose` | pose hati |  | 0,5 / 0,2 / 0,9 / 1,8 |
+| `tripo:make_a_call_01` | menelepon 1 (duduk) | 2 | 0,5 / 0,2 / 0,3 / 1,5 |
+| `tripo:make_a_call_02` | menelepon 2 | 2 | 0,5 / 0,3 / 0,6 / 1,8 |
+| `tripo:play_mobile_game` | main HP (duduk) | 2 | 0,7 / 0,2 / 0,3 / 1,5 |
+| `tripo:play_video_game` | main gim (duduk) |  | 0,7 / 0,2 / 0,5 / 1,5 |
+| `tripo:cast_a_spell` | merapal mantra |  | 0,9 / 0,6 / 0,5 / 1,8 |
 
 ### Kerja
 
-| Klip | Gerak | Dipakai |
-|---|---|---|
-| `tripo:shovel` | menyekop |  |
-| `tripo:dig` | menggali |  |
-| `tripo:chop` | membacok / menebang | 2 |
-| `tripo:lift_heavy` | angkat beban berat | 11 |
+| Klip | Gerak | Dipakai | Ruang |
+|---|---|---|---|
+| `tripo:shovel` | menyekop |  | 1,2 / 0,3 / 0,7 / 1,7 · berpindah 0,6 |
+| `tripo:dig` | menggali |  | 0,9 / 0,3 / 0,4 / 0,9 |
+| `tripo:chop` | membacok / menebang | 2 | 0,9 / 0,2 / 0,6 / 1,7 |
+| `tripo:lift_heavy` | angkat beban berat | 11 | 3,5 / 0,4 / 0,9 / 1,8 · berpindah 3,2 |
 
 ### Olahraga
 
-| Klip | Gerak | Dipakai |
-|---|---|---|
-| `tripo:warm_up` | pemanasan |  |
-| `tripo:press-up` | push-up | 1 |
-| `tripo:cross_body_crunch` | sit-up silang |  |
-| `tripo:jump_rope_01` | lompat tali 1 |  |
-| `tripo:jump_rope_02` | lompat tali 2 |  |
-| `tripo:football_pass` | umpan bola |  |
-| `tripo:football_save` | kiper menyelamatkan bola |  |
-| `tripo:football_catch` | kiper menangkap bola | 1 |
-| `tripo:dribble` | menggiring bola basket |  |
-| `tripo:crossover_dribble` | giring silang basket |  |
-| `tripo:basketball_shot` | tembakan basket |  |
-| `tripo:volleyball` | voli |  |
-| `tripo:pitch_baseball` | lempar bisbol |  |
-| `tripo:golf` | golf |  |
-| `tripo:surf` | berselancar |  |
+| Klip | Gerak | Dipakai | Ruang |
+|---|---|---|---|
+| `tripo:warm_up` | pemanasan |  | 0,9 / 0,6 / 0,9 / 1,8 |
+| `tripo:press-up` | push-up | 1 | 1,0 / 0,8 / 0,4 / 0,9 |
+| `tripo:cross_body_crunch` | sit-up silang |  | 0,9 / 0,7 / 0,5 / 1,0 |
+| `tripo:jump_rope_01` | lompat tali 1 |  | 0,5 / 0,5 / 1,0 / 1,9 · berpindah 0,4 |
+| `tripo:jump_rope_02` | lompat tali 2 |  | 0,5 / 0,7 / 0,6 / 1,8 |
+| `tripo:football_pass` | umpan bola |  | 0,9 / 0,2 / 1,9 / 1,8 · berpindah 1,3 |
+| `tripo:football_save` | kiper menyelamatkan bola |  | 3,4 / 0,2 / 0,9 / 1,8 · berpindah 3,1 |
+| `tripo:football_catch` | kiper menangkap bola | 1 | 0,8 / 0,2 / 0,8 / 2,1 · berpindah 0,6 |
+| `tripo:dribble` | menggiring bola basket |  | 1,8 / 0,9 / 1,7 / 1,7 · berpindah 1,7 |
+| `tripo:crossover_dribble` | giring silang basket |  | 0,8 / 0,3 / 0,8 / 1,7 · berpindah 0,6 |
+| `tripo:basketball_shot` | tembakan basket |  | 2,6 / 0,2 / 0,5 / 1,9 · berpindah 2,2 |
+| `tripo:volleyball` | voli |  | 1,9 / 1,0 / 0,6 / 2,0 · berpindah 1,2 |
+| `tripo:pitch_baseball` | lempar bisbol |  | 1,1 / 0,6 / 0,6 / 1,8 · berpindah 0,4 |
+| `tripo:golf` | golf |  | 0,5 / 0,5 / 0,6 / 1,8 |
+| `tripo:surf` | berselancar |  | 0,8 / 0,5 / 0,7 / 1,5 |
 
 ### Tari & nyanyi
 
-| Klip | Gerak | Dipakai |
-|---|---|---|
-| `tripo:dance_01` | joget 1 |  |
-| `tripo:dance_02` | joget 2 |  |
-| `tripo:dance_03` | joget 3 |  |
-| `tripo:dance_04` | joget 4 |  |
-| `tripo:dance_05` | joget 5 |  |
-| `tripo:dance_06` | joget 6 |  |
-| `tripo:sing_01` | menyanyi 1 |  |
-| `tripo:sing_02` | menyanyi 2 |  |
-| `tripo:sing_03` | menyanyi 3 |  |
-| `tripo:sing_04` | menyanyi 4 |  |
+| Klip | Gerak | Dipakai | Ruang |
+|---|---|---|---|
+| `tripo:dance_01` | joget 1 |  | 1,2 / 0,9 / 1,4 / 1,8 |
+| `tripo:dance_02` | joget 2 |  | 0,5 / 0,8 / 0,8 / 1,8 · berpindah 0,5 |
+| `tripo:dance_03` | joget 3 |  | 0,8 / 0,6 / 1,0 / 1,8 |
+| `tripo:dance_04` | joget 4 |  | 0,6 / 0,2 / 0,8 / 1,8 |
+| `tripo:dance_05` | joget 5 |  | 0,6 / 0,3 / 0,6 / 1,7 |
+| `tripo:dance_06` | joget 6 |  | 0,5 / 0,4 / 0,5 / 1,8 |
+| `tripo:sing_01` | menyanyi 1 |  | 0,6 / 0,6 / 0,8 / 1,8 |
+| `tripo:sing_02` | menyanyi 2 |  | 1,1 / 0,6 / 1,0 / 1,8 · berpindah 0,9 |
+| `tripo:sing_03` | menyanyi 3 |  | 1,6 / 0,6 / 1,0 / 1,8 · berpindah 1,4 |
+| `tripo:sing_04` | menyanyi 4 |  | 0,7 / 0,3 / 0,7 / 1,8 |
 
 Kolom "Dipakai" = berapa kali muncul di `tentara.json` semua episode. Yang kosong belum pernah dicoba: periksa dulu di galeri sebelum memutar tulang sendiri.

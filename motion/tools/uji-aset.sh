@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Rakit adegan uji aset (SERAH-TERIMA §5 tahap A) dari adegan episode yang sudah disiapkan (motion/tools/siapkan.sh <EP>).
+# Rakit adegan uji aset (motion/arsip/SERAH-TERIMA.md §5 tahap A) dari adegan episode yang sudah disiapkan (motion/tools/siapkan.sh <EP>).
 # Kit disisipkan sebelum `const SCENE`, lalu motion/episodes/<EP>/uji-aset.js sesudah blok SCENE (memanggil ujiPasang).
 # Pakai (dari root YT-Perang):  motion/tools/uji-aset.sh 002-ghost-army karet buldoser
 #   Aset Forma: GLB_UJI=motion/pustaka/glb-uji.txt UJI_JS=motion/pustaka/uji-aset.js motion/tools/uji-aset.sh 002-ghost-army forma

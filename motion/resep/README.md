@@ -6,6 +6,7 @@
 |---|---|
 | `motion/kit/resep-kamera.js` | 21 sudut khas dari BIDIKAN episode 039–053 yang disetujui, jadi fungsi `RK.<nama>({a, b, …})` yang mengembalikan `t → {p, s, fov, goyang, bebas, miring}` untuk `bidikanDari`. Cek angka: `node motion/kit/resep-kamera.js uji` |
 | `motion/kit/resep-suasana.js` | 25 suasana: baris PALET yang disalin dari episode asal, laut (tampak, tinggi ombak), kit yang perlu dipasang, salju/api/asap, dan `bunyi`. `RS.pasang()` lalu `EP.pal = n => 'malam-laut'` |
+| `motion/kit/racikan.py`, `pratinjau-suara.py` + `.html` | 89 bunyi per kejadian hasil panen 043–055 (`tembok_runtuh(C, t)`, `detak(C, a, z)`, …); halaman untuk mendengar dan menilai semua 158 bunyi |
 | `motion/kit/suasana.py` | bunyi latar per resep: `latar(C, 'malam-laut', a, z)`, plus bunyi hasil panen 043–053 (dengung torpedo, bilah heli, tank jalan, lonceng baja, …) |
 | `contoh-kamera.md` | kode BIDIKAN asli per resep (angka lokal, pembungkus koordinat episode), untuk menyalin rasa aslinya |
 | `asal.json` | tiap adegan 039–053 (nomor = kunci `skor.json`) → resep kamera dan suasana yang dipakai. Katalog memakainya untuk nilai rata-rata per resep |
@@ -13,7 +14,7 @@
 
 ## Aturan pakai
 - Cari dulu: `node katalog/katalog.cjs cari --jenis kamera <kata>` / `--jenis suasana <kata>`. Hasilnya menunjukkan dipakai di adegan mana, nilai juri S dan E, nilai user, dan nilai gabungan.
-- Satu resep kamera paling banyak **3 adegan per episode**; setengah adegan tetap harus S = 2 (`motion/KARTU-SKOR.md`). Resep memberi letak kamera; yang mengagetkan tetap benda ceritanya.
+- Satu resep kamera paling banyak **3 adegan per episode**; setengah adegan tetap harus S = 2 (`motion/PANDUAN.md §6`). Resep memberi letak kamera; yang mengagetkan tetap benda ceritanya.
 - Efek layar (bloom, grain, vignette, tilt-shift) tidak diatur resep dan tidak boleh diubah tanpa izin user.
 - Tulis nama resep di kolom "Resep kamera" dan "Resep suasana" `rencana.md` (`-` kalau buatan sendiri).
 - Sudut atau suasana baru yang bagus di episode baru: tambahkan sebagai resep, catat di `asal.json`, jalankan `node katalog/katalog.cjs`.

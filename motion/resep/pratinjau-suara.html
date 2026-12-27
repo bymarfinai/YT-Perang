@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>Pustaka bunyi perang</title>
+<meta name="claude:search" content="Halaman dengar untuk pustaka efek suara video sejarah perang: ledakan, senjata, kapal, pesawat, benda kecil, dan bunyi latar. Tiap bunyi bisa diputar, dicari, dan ditandai bagus atau kurang, lalu hasilnya disalin. Bidang kuning dengan gelombang suara besar di atas daftar. Nama lain: soundboard, SFX library.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Barlow:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#141414,#f2f2f0);--lain:light-dark(#5b5b58,#a9a9a4);--garis:light-dark(#dcdcd8,#333331);--k:#ffd21a;--kt:#141414;--main:light-dark(#fff3bd,#3a3210);--buruk:light-dark(#c01f1f,#ff7b70)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+header,.alat,main{padding-inline:max(16px,calc(50vw - 600px))}
+header{background:var(--k);color:var(--kt);padding-block:24px 18px}
+h1{font:600 clamp(34px,6vw,50px)/1.05 "Barlow Condensed",sans-serif;margin:0 0 6px}
+header p{margin:0;max-width:66ch}
+#besar{display:flex;align-items:center;gap:3px;height:clamp(90px,16vw,150px);margin:16px 0 8px}
+#besar i{flex:1;background:#14141440;min-height:3px;border-radius:2px}#besar i.on{background:var(--kt)}
+#kini{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;min-height:44px}#kini b{font-size:19px}
+button,input{font:inherit;color:inherit;min-height:44px}
+button{cursor:pointer;border:1.5px solid var(--garis);background:none;border-radius:6px;padding:0 14px}
+header button{border-color:var(--kt)}
+:focus-visible{outline:3px solid #2f6fed;outline-offset:2px}
+.alat{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--garis);padding-block:10px;z-index:2;display:grid;gap:8px}
+.baris{display:flex;gap:8px;align-items:center}.baris input{flex:1;border:1.5px solid var(--garis);border-radius:6px;padding:0 12px;background:var(--bg);font-size:16px}
+.scroll{overflow-x:auto;display:flex;gap:6px}.scroll button{flex:none;font-size:15px}
+[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+h2{font:600 26px/1.1 "Barlow Condensed",sans-serif;margin:28px 0 6px}h2::first-letter{text-transform:uppercase}
+ul{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:44px minmax(0,1fr) 150px auto;gap:4px 14px;align-items:center;border-top:1px solid var(--garis);padding:8px 0}
+li.on{background:var(--main)}
+.p{width:44px;padding:0;border-radius:50%;background:var(--k);color:var(--kt);border:0;display:grid;place-items:center}.p svg{width:18px;height:18px}
+li p{margin:0;line-height:1.35}li p::first-letter{text-transform:uppercase}li small{color:var(--lain);font-size:14px;overflow-wrap:anywhere}
+.o{display:block;font-size:14px;min-height:36px;margin-top:4px;padding:0 10px}
+.w{height:34px;width:100%}.w path{stroke:var(--lain);stroke-width:1.4}
+.n{display:flex;gap:6px}.n button{font-size:15px}.n .b[aria-pressed=true]{background:var(--k);color:var(--kt);border-color:var(--k)}.n .j[aria-pressed=true]{background:var(--buruk);color:var(--bg);border-color:var(--buruk)}
+#kosong{padding:32px 0}main{padding-bottom:60px}
+#salinan{width:100%;height:120px;font:14px/1.4 monospace;display:none;background:var(--bg);color:var(--ink)}
+@media(max-width:640px){li{grid-template-columns:44px minmax(0,1fr)}.w{display:none}.n{grid-column:2}}
+</style></head><body>
+<header><h1>Pustaka bunyi perang</h1><p>Putar, lalu tandai bagus atau kurang. Kerasnya sudah disamakan supaya gampang dibandingkan; di video diatur lagi per adegan.</p>
+<div id="besar" aria-hidden="true"></div><div id="kini"><b id="nama">Pilih satu bunyi</b><button id="terus" aria-pressed="false">Putar berurutan</button></div></header>
+<div class="alat"><div class="baris"><input id="cari" type="search" placeholder="Cari: ledakan, pintu, hujan…" aria-label="Cari bunyi"><button id="salin">Salin hasil</button></div><div class="scroll" id="kel"></div><textarea id="salinan" readonly aria-label="Hasil penilaian"></textarea></div>
+<main id="isi"></main>
+<script>{
+const D=/*@DATA*/[],$=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),KU='bunyi-perang-nilai';
+let nilai=/*@NILAI*/{};try{nilai={...nilai,...JSON.parse(localStorage.getItem(KU))}}catch{}
+let kel='semua',kini=null,terus=false;const au=new Audio(),G=[...new Set(D.map(a=>a.g))];
+const url={},muat=i=>muat[i]??=fetch('k'+i+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(L=>{for(const x of L)url[x.k]=URL.createObjectURL(new Blob([Uint8Array.from(atob(x.mp3),c=>c.charCodeAt(0))],{type:'audio/mpeg'}))}).catch(e=>{delete muat[i];throw e});
+const IK={p:'<svg viewBox="0 0 18 18"><path d="M4 2l12 7-12 7z" fill="currentColor"/></svg>',s:'<svg viewBox="0 0 18 18"><path d="M3 3h12v12H3z" fill="currentColor"/></svg>'};
+const tampil=()=>{const q=$('cari').value.toLowerCase().split(/\s+/).filter(Boolean);return D.filter(a=>(kel==='semua'||(kel==='belum'?!nilai[a.id]:a.g===kel))&&q.every(w=>(a.n+' '+a.k+' '+a.g+' '+a.asal).toLowerCase().includes(w)))};
+const gel=w=>'<svg class="w" viewBox="0 0 168 34" preserveAspectRatio="none" aria-hidden="true"><path d="'+w.map((v,i)=>{const h=1+v*.16;return`M${i*3+1.5} ${17-h}V${17+h}`}).join('')+'"/></svg>';
+const kelompok=()=>{const n=Object.keys(nilai).filter(k=>D.some(a=>a.id===k)).length;$('kel').innerHTML=[['semua','Semua '+D.length],['belum','Belum dinilai '+(D.length-n)],...G.map(g=>[g,g[0].toUpperCase()+g.slice(1)+' '+D.filter(a=>a.g===g).length])].map(([k,t])=>`<button data-g="${esc(k)}" aria-pressed="${k===kel}">${esc(t)}</button>`).join('')};
+const gambar=()=>{const L=tampil();$('isi').innerHTML=G.map(g=>{const X=L.filter(a=>a.g===g);return X.length?`<h2>${esc(g)}</h2><ul>`+X.map(a=>`<li data-k="${a.id}" class="${kini===a.id?'on':''}"><button class="p" aria-label="Putar ${esc(a.n)}">${kini===a.id&&!au.paused?IK.s:IK.p}</button><div><p>${esc(a.n)}</p><small>${a.k}${a.asal?' · asal '+esc(a.asal):''} · ${String(a.d).replace('.',',')} dtk</small>${a.lama?'<button class="o">Dengar yang lama</button>':''}</div>${gel(a.w)}<div class="n"><button class="b" aria-pressed="${nilai[a.id]==='bagus'}">Bagus</button><button class="j" aria-pressed="${nilai[a.id]==='kurang'}">Kurang</button></div></li>`).join('')+'</ul>':''}).join('')||'<p id="kosong">Tidak ada bunyi yang cocok. Coba kata lain atau pilih Semua.</p>'};
+const tombol=()=>document.querySelectorAll('li').forEach(l=>{const on=l.dataset.k===kini,o=l.querySelector('.o');if(o)o.textContent=kini===l.dataset.k+':lama'&&!au.paused?'Berhenti':'Dengar yang lama';l.classList.toggle('on',on);l.querySelector('.p').innerHTML=on&&!au.paused?IK.s:IK.p});
+const besar=a=>{$('besar').innerHTML=a.w.map(v=>`<i style="height:${Math.max(3,v)}%"></i>`).join('')};
+const putar=async k=>{const lama=k.endsWith(':lama'),a=D.find(x=>x.id===k.replace(':lama','')),jd=(lama?'Versi lama: ':'')+a.n[0].toUpperCase()+a.n.slice(1);if(kini===k&&!au.paused){au.pause();return}kini=k;$('nama').textContent=jd;besar(a);au.pause();try{if(!url[k]){$('nama').textContent='Memuat bunyi…';await muat(G.indexOf(a.g));if(kini!==k)return;$('nama').textContent=jd}au.src=url[k];await au.play()}catch(e){if(kini===k&&e?.name!=='AbortError')$('nama').textContent=e?.name==='NotAllowedError'?'Sudah siap. Tekan putar sekali lagi.':'Bunyi ini tidak bisa diputar. Coba muat ulang halaman.'}tombol()};
+let raf=0;const jalan=()=>{const B=$('besar').children,p=au.currentTime/(au.duration||1)*B.length;for(let i=0;i<B.length;i++)B[i].classList.toggle('on',i<p);if(!au.paused)raf=requestAnimationFrame(jalan)};
+au.onplay=()=>{tombol();cancelAnimationFrame(raf);jalan()};au.onpause=tombol;
+au.onended=()=>{tombol();if(terus){const L=G.flatMap(g=>tampil().filter(a=>a.g===g)),n=L[L.findIndex(a=>a.id===kini)+1];if(n){putar(n.id);document.querySelector(`li[data-k="${n.id}"]`)?.scrollIntoView({block:'center'})}}};
+$('isi').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.closest('li').dataset.k;if(b.classList.contains('p'))return putar(k);if(b.classList.contains('o'))return putar(k+':lama');const v=b.classList.contains('b')?'bagus':'kurang';if(nilai[k]===v)delete nilai[k];else nilai[k]=v;try{localStorage.setItem(KU,JSON.stringify(nilai))}catch{}b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',nilai[k]===(x.classList.contains('b')?'bagus':'kurang')));kelompok()};
+$('kel').onclick=e=>{const b=e.target.closest('button');if(b){kel=b.dataset.g;kelompok();gambar()}};$('cari').oninput=gambar;
+$('terus').onclick=()=>{terus=!terus;$('terus').setAttribute('aria-pressed',terus);if(terus&&au.paused){const L=G.flatMap(g=>tampil().filter(a=>a.g===g));if(L[0])putar(L[0].id)}};
+$('salin').onclick=async()=>{const A=v=>D.filter(a=>nilai[a.id]===v).map(a=>a.id),t=`Nilai bunyi\nBagus (${A('bagus').length}): ${A('bagus').join(', ')||'-'}\nKurang (${A('kurang').length}): ${A('kurang').join(', ')||'-'}`,s=$('salinan');s.value=t;let ok=true;try{await navigator.clipboard.writeText(t)}catch{ok=false;s.style.display='block';s.select()}$('salin').textContent=ok?'Tersalin':'Salin dari kotak';setTimeout(()=>$('salin').textContent='Salin hasil',2500)};
+besar(D[0]||{w:Array(56).fill(20)});kelompok();gambar();(async()=>{for(let i=0;i<G.length;i++)try{await muat(i)}catch{}})();
+}</script></body></html>

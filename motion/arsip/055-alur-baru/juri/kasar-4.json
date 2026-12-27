@@ -1,0 +1,1364 @@
+{
+ "episode": "055-snuffy-smith",
+ "gerbang": "kasar",
+ "ke": 4,
+ "waktu": "2026-12-27 05:34",
+ "nilai": 8.36,
+ "total": 8.4,
+ "cerita": 9.4,
+ "sudut": 0.5,
+ "lulus": false,
+ "juri": [
+  {
+   "patokan": "039",
+   "adegan": {
+    "1": [
+     2,
+     1,
+     2,
+     1,
+     2,
+     1
+    ],
+    "2": [
+     2,
+     2,
+     1,
+     2,
+     2,
+     2
+    ],
+    "3": [
+     1,
+     2,
+     0,
+     1,
+     1,
+     1
+    ],
+    "4": [
+     1,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "5": [
+     2,
+     2,
+     1,
+     1,
+     2,
+     1
+    ],
+    "6": [
+     2,
+     1,
+     2,
+     1,
+     2,
+     2
+    ],
+    "7": [
+     2,
+     1,
+     2,
+     1,
+     2,
+     2
+    ],
+    "8": [
+     1,
+     1,
+     1,
+     1,
+     2,
+     2
+    ],
+    "9": [
+     2,
+     1,
+     1,
+     1,
+     2,
+     1
+    ],
+    "10": [
+     2,
+     2,
+     2,
+     1,
+     1,
+     2
+    ],
+    "11": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "12": [
+     2,
+     1,
+     1,
+     1,
+     2,
+     2
+    ],
+    "13": [
+     2,
+     2,
+     2,
+     1,
+     2,
+     1
+    ],
+    "14": [
+     1,
+     1,
+     2,
+     1,
+     1,
+     2
+    ],
+    "15": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     1
+    ],
+    "16": [
+     2,
+     2,
+     2,
+     1,
+     1,
+     1
+    ],
+    "17": [
+     2,
+     1,
+     2,
+     1,
+     2,
+     1
+    ],
+    "18": [
+     2,
+     2,
+     2,
+     1,
+     2,
+     1
+    ],
+    "19": [
+     2,
+     1,
+     2,
+     0,
+     2,
+     1
+    ]
+   },
+   "episode": {
+    "F": 2,
+    "G": 1,
+    "H": 1,
+    "I": 1,
+    "J": 1
+   },
+   "catatan": {},
+   "usul": {
+    "1:B": {
+     "jadi": 2,
+     "ubah": "kamera lebih dekat ke pintu, pelompat sendirian di tengah, dua orang di belakangnya dihapus"
+    },
+    "1:D": {
+     "jadi": 2,
+     "ubah": "badan pelompat condong keluar dan jatuh melewati ambang pintu, bukan berdiri tegak di udara; parasut mulai jauh di bawah"
+    },
+    "1:S": {
+     "jadi": 2,
+     "ubah": "kamera menempel di ambang pintu, menghadap ke bawah saat pelompat jatuh melewati lensa"
+    },
+    "2:C": {
+     "jadi": 2,
+     "ubah": "satu sepatu tergelincir di tepi, lalu kedua kaki ditarik masuk dan tangan mencengkeram bingkai"
+    },
+    "3:A": {
+     "jadi": 2,
+     "ubah": "perban berdarah di dada atau kaki orang itu memenuhi bagian bawah gambar, tangannya menekan luka"
+    },
+    "3:C": {
+     "jadi": 2,
+     "ubah": "tangan yang menekan luka terangkat dan noda merah melebar di seragamnya"
+    },
+    "3:D": {
+     "jadi": 2,
+     "ubah": "muka utuh di dalam gambar, tidak terpotong tepi kanan"
+    },
+    "3:E": {
+     "jadi": 2,
+     "ubah": "yang terlihat pertama adalah lukanya, bukan muka cemas seperti adegan 1"
+    },
+    "3:S": {
+     "jadi": 2,
+     "ubah": "kamera setinggi lantai di samping badannya, luka di depan dan api di ujung lorong"
+    },
+    "4:A": {
+     "jadi": 2,
+     "ubah": "tutup peti sudah berlubang sejak awal sehingga deretan peluru kuningan terlihat jelas di dalamnya"
+    },
+    "5:C": {
+     "jadi": 2,
+     "ubah": "pemburu melintas dekat dan satu mesin pengebom mulai berasap"
+    },
+    "5:D": {
+     "jadi": 2,
+     "ubah": "roda pendarat dilipat dan bagian bawah diberi laut berombak, bukan bidang pucat"
+    },
+    "5:S": {
+     "jadi": 2,
+     "ubah": "kamera menempel di ujung sayap, menghadap badan pesawat yang berasap"
+    },
+    "6:B": {
+     "jadi": 2,
+     "ubah": "kepala keluar dari lubang tepat di tengah, api diredupkan di gambar pertama"
+    },
+    "6:D": {
+     "jadi": 2,
+     "ubah": "bahu dan tangan ikut keluar dari lubang, tangan memegang bibir kubah"
+    },
+    "7:B": {
+     "jadi": 2,
+     "ubah": "orangnya berdiri di celah kosong di antara dua api, siluetnya bersih"
+    },
+    "7:D": {
+     "jadi": 2,
+     "ubah": "lidah api digeser supaya tidak memotong badan orangnya"
+    },
+    "8:A": {
+     "jadi": 2,
+     "ubah": "api di depan corong mengecil kena semburan, tabung pertama jatuh kosong, lalu tangan mengambil tabung kedua"
+    },
+    "8:B": {
+     "jadi": 2,
+     "ubah": "tabung diturunkan ke pinggang supaya muka dan corong terlihat"
+    },
+    "8:C": {
+     "jadi": 2,
+     "ubah": "tabung kosong jatuh ke lantai dan tabung baru diangkat dalam bidikan yang sama"
+    },
+    "8:D": {
+     "jadi": 2,
+     "ubah": "tepi kerucut semburan dibuat kabur dan kedua tangan memegang tabung"
+    },
+    "9:B": {
+     "jadi": 2,
+     "ubah": "kepala orang terluka diturunkan ke bawah gambar supaya pusatnya tangan yang membalut"
+    },
+    "9:C": {
+     "jadi": 2,
+     "ubah": "perban putih dililit dua kali dan diikat, lalu ia berdiri dan pergi"
+    },
+    "9:D": {
+     "jadi": 2,
+     "ubah": "kedua tangan memegang gulungan perban di lengan atau dada, bukan menumpang di helm"
+    },
+    "9:S": {
+     "jadi": 2,
+     "ubah": "dari mata orang terluka: tangan membalut dadanya sendiri, api di belakang"
+    },
+    "10:D": {
+     "jadi": 2,
+     "ubah": "kedua tangan menggenggam pegangan peti dan kakinya tidak menembus tepi peti"
+    },
+    "10:E": {
+     "jadi": 2,
+     "ubah": "peluru melesat keluar dari peti dan melubangi dinding"
+    },
+    "12:B": {
+     "jadi": 2,
+     "ubah": "sesudah bidikan lawan, satu penembak saja di tengah, tirai dan peti disingkirkan"
+    },
+    "12:C": {
+     "jadi": 2,
+     "ubah": "pemburu di jendela terkena dan berasap, lalu ia berlari ke api yang membesar"
+    },
+    "12:D": {
+     "jadi": 2,
+     "ubah": "kedua tangan menggenggam gagang senapan dan selongsong jatuh dari sisi senapan"
+    },
+    "13:D": {
+     "jadi": 2,
+     "ubah": "kepala menunduk sedikit saja, leher tetap menyambung"
+    },
+    "13:S": {
+     "jadi": 2,
+     "ubah": "kamera di lantai di antara selongsong yang menimbun lensa"
+    },
+    "14:A": {
+     "jadi": 2,
+     "ubah": "dua telapak menepuk api berulang, tabung kosong tergeletak di samping"
+    },
+    "14:B": {
+     "jadi": 2,
+     "ubah": "sabuk peluru disingkirkan, tangan turun ke tengah api"
+    },
+    "14:D": {
+     "jadi": 2,
+     "ubah": "telapak menyentuh dasar api, garis bayangan ganda di sabuk peluru dibersihkan"
+    },
+    "14:E": {
+     "jadi": 2,
+     "ubah": "telapak menghitam dan lengan baju hangus sesudah tepukan"
+    },
+    "15:S": {
+     "jadi": 1,
+     "ubah": "kamera rendah di lantai dari balik api yang padam"
+    },
+    "16:D": {
+     "jadi": 2,
+     "ubah": "api keluar dari papan yang gosong dan tangan benar-benar menekannya"
+    },
+    "16:E": {
+     "jadi": 2,
+     "ubah": "seluruh lorong terlihat gelap dan berasap untuk pertama kali sesudah api terakhir mati"
+    },
+    "16:S": {
+     "jadi": 2,
+     "ubah": "kamera tepat di atas bara terakhir, telapak turun menutup lensa sampai gelap"
+    },
+    "17:B": {
+     "jadi": 2,
+     "ubah": "seluruh badan pesawat masuk gambar dan retakannya di tengah"
+    },
+    "17:D": {
+     "jadi": 2,
+     "ubah": "sayap dan ekor tidak terpotong tepi gambar saat patah"
+    },
+    "17:S": {
+     "jadi": 2,
+     "ubah": "kamera di landasan tepat di titik patah, badan pesawat retak di atas lensa"
+    },
+    "18:D": {
+     "jadi": 2,
+     "ubah": "parasut dibuat berkerut dan setengah tenggelam dengan tali terapung"
+    },
+    "18:S": {
+     "jadi": 2,
+     "ubah": "kamera di permukaan air, ombak menutup parasut terakhir"
+    },
+    "19:B": {
+     "jadi": 2,
+     "ubah": "perwira dan rekan dapur diburamkan, medali di tengah satu-satunya yang terang"
+    },
+    "19:D": {
+     "jadi": 2,
+     "ubah": "pita medali melingkar penuh di leher di atas celemek, tangan menggenggam piring di atas busa"
+    },
+    "19:S": {
+     "jadi": 2,
+     "ubah": "dari dalam bak cuci: piring terangkat dan medali terpantul di air"
+    },
+    "G": {
+     "jadi": 2,
+     "adegan": [
+      18,
+      19
+     ],
+     "ubah": "di dapur ia menepuk api kompor kecil dengan tangan yang diperban, membalas api di adegan 1"
+    },
+    "H": {
+     "jadi": 2,
+     "adegan": [
+      16,
+      17
+     ],
+     "ubah": "sesudah api padam seluruh warna jingga hilang jadi biru abu, baru cerah saat mendarat"
+    },
+    "I": {
+     "jadi": 2,
+     "adegan": [
+      14,
+      16
+     ],
+     "ubah": "padamnya api diberi 3 detik penuh, adegan 14 dipendekkan"
+    },
+    "J": {
+     "jadi": 2,
+     "adegan": [
+      16,
+      17
+     ],
+     "ubah": "pesawat patah memenuhi layar dan dua potongannya berpisah pelan"
+    }
+   }
+  },
+  {
+   "patokan": "041",
+   "adegan": {
+    "1": [
+     2,
+     1,
+     2,
+     1,
+     2,
+     1
+    ],
+    "2": [
+     2,
+     2,
+     1,
+     1,
+     2,
+     2
+    ],
+    "3": [
+     0,
+     2,
+     0,
+     1,
+     1,
+     1
+    ],
+    "4": [
+     1,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "5": [
+     2,
+     2,
+     1,
+     2,
+     2,
+     1
+    ],
+    "6": [
+     2,
+     1,
+     2,
+     1,
+     2,
+     2
+    ],
+    "7": [
+     2,
+     1,
+     2,
+     1,
+     2,
+     2
+    ],
+    "8": [
+     1,
+     1,
+     1,
+     1,
+     2,
+     1
+    ],
+    "9": [
+     2,
+     1,
+     1,
+     1,
+     2,
+     2
+    ],
+    "10": [
+     1,
+     2,
+     1,
+     1,
+     1,
+     2
+    ],
+    "11": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "12": [
+     2,
+     1,
+     1,
+     1,
+     2,
+     2
+    ],
+    "13": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     1
+    ],
+    "14": [
+     1,
+     1,
+     2,
+     1,
+     1,
+     2
+    ],
+    "15": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "16": [
+     2,
+     2,
+     2,
+     1,
+     1,
+     1
+    ],
+    "17": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     1
+    ],
+    "18": [
+     2,
+     1,
+     2,
+     1,
+     2,
+     1
+    ],
+    "19": [
+     2,
+     2,
+     2,
+     0,
+     2,
+     1
+    ]
+   },
+   "episode": {
+    "F": 2,
+    "G": 1,
+    "H": 1,
+    "I": 2,
+    "J": 1
+   },
+   "catatan": {},
+   "usul": {
+    "1:B": {
+     "jadi": 2,
+     "ubah": "satu pelompat besar di pintu, jendela kedua dan awak lain dikosongkan sampai ia lompat"
+    },
+    "1:D": {
+     "jadi": 2,
+     "ubah": "pelompat keluar dari dalam pintu dengan kaki di ambang, tidak menempel di muka badan pesawat"
+    },
+    "1:S": {
+     "jadi": 2,
+     "ubah": "kamera dari dalam badan pesawat di belakang bahu tokoh, orang ketiga hilang lewat pintu"
+    },
+    "2:C": {
+     "jadi": 2,
+     "ubah": "kaki maju ke tepi, berhenti, lalu tangan mencengkeram bingkai dan menarik badan masuk"
+    },
+    "2:D": {
+     "jadi": 2,
+     "ubah": "gambar akhir memperlihatkan lantai dan tepi pintu yang jelas, bukan bidang pucat kabur"
+    },
+    "3:A": {
+     "jadi": 2,
+     "ubah": "orang terbaring dengan noda di baju dan tangan menekan luka, tokoh menoleh ke arahnya"
+    },
+    "3:C": {
+     "jadi": 2,
+     "ubah": "tangan orang luka terangkat lalu jatuh lemas saat tokoh melihatnya"
+    },
+    "3:D": {
+     "jadi": 2,
+     "ubah": "wajah utuh di dalam bingkai, muka kedua yang terpotong di tepi dihapus"
+    },
+    "3:E": {
+     "jadi": 2,
+     "ubah": "bidikan ke orang luka di lantai dari mata tokoh, bukan wajah cemas lagi"
+    },
+    "3:S": {
+     "jadi": 2,
+     "ubah": "dari lantai, dari mata orang luka, tokoh terbalik di atasnya"
+    },
+    "4:A": {
+     "jadi": 2,
+     "ubah": "sisi peti terbakar tembus sehingga deretan peluru kuningan terlihat di balik api"
+    },
+    "5:C": {
+     "jadi": 2,
+     "ubah": "api menjebol sisi badan pesawat dan asap menebal selagi pemburu mendekat"
+    },
+    "5:S": {
+     "jadi": 2,
+     "ubah": "kamera menempel di ujung sayap menghadap badan pesawat yang berasap"
+    },
+    "6:B": {
+     "jadi": 2,
+     "ubah": "kepala dan bahu di lubang terang di tengah, sekeliling gelap"
+    },
+    "6:D": {
+     "jadi": 2,
+     "ubah": "cahaya api menerangi punggung dan rangka sehingga gambar akhir tidak hitam"
+    },
+    "7:B": {
+     "jadi": 2,
+     "ubah": "tokoh berdiri sendiri sebagai siluet di tengah dinding api, senapan dan peti disingkirkan"
+    },
+    "7:D": {
+     "jadi": 2,
+     "ubah": "tokoh terlihat utuh di antara dua api, tidak terpotong tepi pelat dan nyala"
+    },
+    "8:A": {
+     "jadi": 2,
+     "ubah": "semprotan mengenai api, tabung kosong menetes lalu jatuh, tangan meraih tabung kedua"
+    },
+    "8:B": {
+     "jadi": 2,
+     "ubah": "tabung merah dan api saja yang terang, langit-langit berlampu digelapkan"
+    },
+    "8:C": {
+     "jadi": 2,
+     "ubah": "api mengecil, semprotan habis, tabung kosong menggelinding dan tabung baru diangkat"
+    },
+    "8:D": {
+     "jadi": 2,
+     "ubah": "semprotan jadi awan serbuk bertepi lembut keluar dari corong, bukan kerucut putih keras"
+    },
+    "8:S": {
+     "jadi": 2,
+     "ubah": "kamera di lantai, tabung kosong jatuh menggelinding sampai menutup lensa"
+    },
+    "9:B": {
+     "jadi": 2,
+     "ubah": "lengan luka dan tangan tokoh di tengah, kepala besar orang luka keluar dari bingkai"
+    },
+    "9:C": {
+     "jadi": 2,
+     "ubah": "perban putih dililit di lengan sampai noda merah tertutup, lalu ia bangkit"
+    },
+    "9:D": {
+     "jadi": 2,
+     "ubah": "kepala orang luka diperkecil dan utuh, tangan tokoh jelas memegang perban"
+    },
+    "10:A": {
+     "jadi": 2,
+     "ubah": "peluru meletus melesat dari peti, lalu dua tangan mencengkeram peti dan mengangkatnya"
+    },
+    "10:C": {
+     "jadi": 2,
+     "ubah": "peti yang tadinya di lantai terangkat dari api, meninggalkan bekas hangus"
+    },
+    "10:D": {
+     "jadi": 2,
+     "ubah": "kaki besar yang terpotong diganti badan membungkuk dengan tangan di pegangan peti"
+    },
+    "10:E": {
+     "jadi": 2,
+     "ubah": "mulai dari satu peluru meletus menembus dinding, bukan peti terbakar yang sama dengan adegan 4"
+    },
+    "12:B": {
+     "jadi": 2,
+     "ubah": "satu benda per bidikan: pemburu dalam bidikan, lalu senapan saja, lalu api saja"
+    },
+    "12:C": {
+     "jadi": 2,
+     "ubah": "pemburu kena dan berasap menjauh, lalu api di belakang tokoh sudah membesar lagi"
+    },
+    "12:D": {
+     "jadi": 2,
+     "ubah": "kepala dan tangan penembak utuh di belakang senapan, selongsong keluar dari lubangnya"
+    },
+    "13:S": {
+     "jadi": 2,
+     "ubah": "kamera di lantai di antara selongsong yang menumpuk sampai menutup lensa"
+    },
+    "14:A": {
+     "jadi": 2,
+     "ubah": "dua telapak menghantam api berkali-kali, wajah meringis terlihat di belakangnya"
+    },
+    "14:B": {
+     "jadi": 2,
+     "ubah": "satu tangan mendarat tepat di api di tengah bingkai, sabuk peluru dihapus"
+    },
+    "14:D": {
+     "jadi": 2,
+     "ubah": "jari terpisah jelas dan telapak menyentuh lantai yang terbakar"
+    },
+    "14:E": {
+     "jadi": 2,
+     "ubah": "sarung tangan hangus berlubang dan jari menghitam, informasi yang belum ada"
+    },
+    "16:D": {
+     "jadi": 2,
+     "ubah": "mata dan mulut terang jelas, jari terbentuk, tangan tidak menggumpal"
+    },
+    "16:E": {
+     "jadi": 2,
+     "ubah": "bara terakhir padam lalu seluruh lorong gelap dan sunyi, bukan tangan di atas api lagi"
+    },
+    "16:S": {
+     "jadi": 2,
+     "ubah": "kamera sejajar lantai tepat di belakang bara terakhir, wajah kabur di baliknya"
+    },
+    "17:S": {
+     "jadi": 2,
+     "ubah": "kamera di dalam badan pesawat, lantai retak dan cahaya landasan masuk dari celah"
+    },
+    "18:B": {
+     "jadi": 2,
+     "ubah": "satu kelompok besar di depan, bangkai pesawat jadi siluet di belakang"
+    },
+    "18:D": {
+     "jadi": 2,
+     "ubah": "parasut di laut punya lipatan, tali, dan tepi basah, bukan gundukan putih polos"
+    },
+    "18:S": {
+     "jadi": 2,
+     "ubah": "kamera di permukaan air di samping satu parasut yang perlahan tenggelam"
+    },
+    "19:D": {
+     "jadi": 2,
+     "ubah": "pita medali melingkar utuh di leher dan medali menempel di dada, tangan menggenggam piring tanpa tembus"
+    },
+    "19:S": {
+     "jadi": 2,
+     "ubah": "dari dalam bak cuci, medali menjuntai di atas busa dan terpantul di piring"
+    },
+    "G": {
+     "jadi": 2,
+     "ubah": "tangan berbekas bakar dari adegan 16 terlihat lagi di air cucian, dan uapnya mengingatkan api adegan 1",
+     "adegan": [
+      1,
+      16,
+      19
+     ]
+    },
+    "H": {
+     "jadi": 2,
+     "ubah": "oranye berasap penuh sampai api padam, lalu mendadak biru dingin dan tetap terang bersih di darat",
+     "adegan": [
+      13,
+      15,
+      16,
+      17,
+      18
+     ]
+    },
+    "J": {
+     "jadi": 2,
+     "ubah": "api terakhir padam diberi 3 detik, lorong hangus terlihat utuh, dan bekasnya tampak saat pesawat patah",
+     "adegan": [
+      16,
+      17,
+      18
+     ]
+    }
+   }
+  }
+ ],
+ "janji": {
+  "perkiraan": 9.45,
+  "nilai": 8.36,
+  "selisih_nilai": -1.09,
+  "tercapai": 16,
+  "dari": 30,
+  "selisih_rata": -0.43,
+  "butir": {
+   "1:A": {
+    "janji": [
+     2,
+     2
+    ],
+    "dapat": [
+     2,
+     2
+    ],
+    "selisih": 0.0,
+    "dari": [
+     1,
+     1
+    ],
+    "ubah": [
+     "Smith di depan dengan api di belakangnya, tiga awak melompat satu per satu lewat pintu samping, parasut ketiganya terlihat di langit",
+     "Api memenuhi lorong di belakang Smith, dan tiga awak berparasut melompat satu per satu lewat pintu samping; Smith menoleh melihat mereka"
+    ]
+   },
+   "1:B": {
+    "janji": [
+     2,
+     2
+    ],
+    "dapat": [
+     1,
+     1
+    ],
+    "selisih": -1.0,
+    "dari": [
+     1,
+     1
+    ],
+    "ubah": [
+     "Pintu lompat yang terang di tengah layar dengan siluet pelompat; senapan dan peti dikeluarkan dari depan kamera",
+     "Pintu lompat jadi bidang langit terang di tengah layar, siluet awak yang melompat berdiri sendiri di dalamnya; senapan dan peti keluar dari bingkai"
+    ]
+   },
+   "1:C": {
+    "janji": [
+     2,
+     2
+    ],
+    "dapat": [
+     2,
+     2
+    ],
+    "selisih": 0.0,
+    "dari": [
+     0,
+     0
+    ],
+    "ubah": [
+     "Awalnya tiga awak berdiri di pintu, lalu tinggal dua, akhirnya pintu kosong dan Smith sendirian",
+     "Awal: tiga awak berdiri di pintu. Tengah: dua sudah jatuh. Akhir: pintu kosong, tiga parasut kecil mengembang di luar"
+    ]
+   },
+   "1:D": {
+    "janji": [
+     2,
+     2
+    ],
+    "dapat": [
+     1,
+     1
+    ],
+    "selisih": -1.0,
+    "dari": [
+     1,
+     2
+    ],
+    "ubah": [
+     "Hilangkan lidah api yang terpotong di tepi kiri dan benda melayang di atas; api utuh menyala di lantai belakang Smith",
+     ""
+    ]
+   },
+   "1:S": {
+    "janji": [
+     2,
+     2
+    ],
+    "dapat": [
+     1,
+     1
+    ],
+    "selisih": -1.0,
+    "dari": [
+     1,
+     1
+    ],
+    "ubah": [
+     "Kamera menempel di luar ambang pintu menghadap ke dalam: pelompat melewati lensa, Smith dan api terlihat di belakangnya",
+     "Kamera di luar badan pesawat, menempel di kusen pintu dan melihat ke dalam: awak melompat melewati lensa, api dan muka Smith di belakangnya"
+    ]
+   },
+   "2:C": {
+    "janji": [
+     2,
+     2
+    ],
+    "dapat": [
+     1,
+     1
+    ],
+    "selisih": -1.0,
+    "dari": [
+     0,
+     0
+    ],
+    "ubah": [
+     "Smith mencondongkan badan keluar pintu dan satu kakinya sudah di udara, lalu ia menoleh ke dalam, menarik kaki dan mundur dari ambang",
+     "Smith mencondongkan badan mau melompat, berhenti, menoleh ke dalam, lalu menarik kakinya masuk dan melepas pegangan pintu"
+    ]
+   },
+   "2:S": {
+    "janji": [
+     2,
+     2
+    ],
+    "dapat": [
+     2,
+     2
+    ],
+    "selisih": 0.0,
+    "dari": [
+     1,
+     1
+    ],
+    "ubah": [
+     "Dari mata Smith: ujung sepatunya di ambang pintu, laut jauh di bawah, tiga parasut kecil menjauh",
+     "Dari mata Smith: ujung sepatunya di bibir pintu, laut jauh di bawah, tiga parasut mengecil di antara kedua kakinya"
+    ]
+   },
+   "13:B": {
+    "janji": [
+     2,
+     2
+    ],
+    "dapat": [
+     2,
+     2
+    ],
+    "selisih": 0.0,
+    "dari": [
+     1,
+     1
+    ],
+    "ubah": [
+     "Smith berdiri di tengah layar di ketiga potongan dengan angka menit di atasnya; selongsong dekat lensa dikurangi",
+     "Smith selalu ada di tengah pada menit 30, 60, dan 90, dan selongsong terbang di depan badannya dihilangkan"
+    ]
+   },
+   "13:C": {
+    "janji": [
+     2,
+     2
+    ],
+    "dapat": [
+     2,
+     2
+    ],
+    "selisih": 0.0,
+    "dari": [
+     1,
+     1
+    ],
+    "ubah": [
+     "Dari 30 ke 90 menit: muka makin hitam oleh jelaga, lengan baju sobek, bahu turun, dan tumpukan selongsong di lantai meninggi",
+     "Kamera diam, keadaan menumpuk: menit 30 lantai bersih dan jaket utuh, 60 selongsong semata kaki dan muka berjelaga, 90 jaket hangus dan Smith nyaris roboh"
+    ]
+   },
+   "13:D": {
+    "janji": [
+     2,
+     2
+    ],
+    "dapat": [
+     1,
+     2
+    ],
+    "selisih": -0.5,
+    "dari": [
+     1,
+     1
+    ],
+    "ubah": [
+     "Seringai diganti muka lelah dan tegang, Smith tetap ada di potongan 60 menit, selongsong tidak menembus badannya",
+     "Seringai diganti muka lelah dengan mulut terbuka terengah, dan menit 60 tidak kosong tanpa orang"
+    ]
+   },
+   "15:B": {
+    "janji": [
+     2,
+     2
+    ],
+    "dapat": [
+     2,
+     2
+    ],
+    "selisih": 0.0,
+    "dari": [
+     1,
+     1
+    ],
+    "ubah": [
+     "Siluet punggung Smith di tengah dengan uap terang di depannya; peti abu-abu dan senapan disingkirkan",
+     "Punggung Smith jadi siluet di tengah dengan api kecil tepat di depannya; senapan, sabuk peluru, dan peti abu-abu disingkirkan"
+    ]
+   },
+   "15:D": {
+    "janji": [
+     2,
+     2
+    ],
+    "dapat": [
+     2,
+     2
+    ],
+    "selisih": 0.0,
+    "dari": [
+     2,
+     1
+    ],
+    "ubah": [
+     "",
+     "Lingkaran putih pipih diganti uap lembut yang naik dari api, dan ubun-ubun Smith utuh di dalam bingkai"
+    ]
+   },
+   "16:A": {
+    "janji": [
+     2,
+     2
+    ],
+    "dapat": [
+     2,
+     2
+    ],
+    "selisih": 0.0,
+    "dari": [
+     0,
+     1
+    ],
+    "ubah": [
+     "Lidah api terakhir di papan hangus mengecil dan padam, tinggal asap tipis dan Smith terduduk di belakangnya",
+     "Satu lidah api terakhir di papan hangus mengecil lalu padam, tersisa asap tipis, dan Smith terduduk lemas memandanginya"
+    ]
+   },
+   "16:B": {
+    "janji": [
+     2,
+     2
+    ],
+    "dapat": [
+     2,
+     2
+    ],
+    "selisih": 0.0,
+    "dari": [
+     1,
+     1
+    ],
+    "ubah": [
+     "Satu api kecil di tengah papan hangus memenuhi layar, sekitarnya gelap; peti dan sabuk peluru dibuang",
+     "Api terakhir berdiri sendiri di tengah papan hitam yang kosong; peti kayu bersih dan sabuk peluru keluar dari bingkai"
+    ]
+   },
+   "16:C": {
+    "janji": [
+     2,
+     2
+    ],
+    "dapat": [
+     2,
+     2
+    ],
+    "selisih": 0.0,
+    "dari": [
+     0,
+     1
+    ],
+    "ubah": [
+     "Api masih menyala di gambar pertama, tinggal bara di tengah, padam dan berasap di akhir dalam satu bidikan",
+     "Dalam satu bidikan api sebesar tangan mengecil, jadi bara merah, lalu gelap dengan asap; cahaya oranye di dinding ikut hilang"
+    ]
+   },
+   "16:S": {
+    "janji": [
+     2,
+     2
+    ],
+    "dapat": [
+     1,
+     1
+    ],
+    "selisih": -1.0,
+    "dari": [
+     1,
+     1
+    ],
+    "ubah": [
+     "Kamera menempel di papan setinggi api terakhir, muka Smith yang berjelaga terlihat tepat di baliknya saat api padam",
+     "Kamera sejajar lantai menempel di bara terakhir yang memenuhi layar, muka Smith yang hitam mendekat di belakangnya saat bara padam"
+    ]
+   },
+   "17:A": {
+    "janji": [
+     2,
+     2
+    ],
+    "dapat": [
+     2,
+     2
+    ],
+    "selisih": 0.0,
+    "dari": [
+     1,
+     1
+    ],
+    "ubah": [
+     "Roda menyentuh landasan, lalu badan pesawat patah di tengah dan kedua bagian terpisah dalam satu bidikan samping",
+     "Roda menyentuh landasan, lalu badan pesawat retak di tengah dan ekornya patah turun ke aspal, kelihatan utuh dari samping dalam satu bidikan"
+    ]
+   },
+   "17:B": {
+    "janji": [
+     2,
+     2
+    ],
+    "dapat": [
+     1,
+     2
+    ],
+    "selisih": -0.5,
+    "dari": [
+     1,
+     1
+    ],
+    "ubah": [
+     "Pesawat besar memenuhi lebar layar dan garis patahnya di tengah; asap tidak menutup patahan",
+     "Pesawat memenuhi lebar layar sejak awal dan celah patahan tepat di tengah; asap cokelat tidak menutupi patahannya"
+    ]
+   },
+   "17:D": {
+    "janji": [
+     2,
+     2
+    ],
+    "dapat": [
+     1,
+     2
+    ],
+    "selisih": -0.5,
+    "dari": [
+     1,
+     1
+    ],
+    "ubah": [
+     "Landasan diberi garis, rumput, dan bayangan supaya tidak putih pucat; roda menapak dan asap keluar dari patahan",
+     "Landasan abu-abu bertekstur dengan garis dan rumput menggantikan bidang putih pucat, asap dipindah ke belakang badan pesawat"
+    ]
+   },
+   "18:A": {
+    "janji": [
+     2,
+     2
+    ],
+    "dapat": [
+     2,
+     2
+    ],
+    "selisih": 0.0,
+    "dari": [
+     1,
+     2
+    ],
+    "ubah": [
+     "Awak yang selamat berjalan keluar dari patahan sambil memapah orang luka, lalu tiga parasut kosong di laut untuk yang hilang",
+     ""
+    ]
+   },
+   "18:C": {
+    "janji": [
+     2,
+     2
+    ],
+    "dapat": [
+     2,
+     2
+    ],
+    "selisih": 0.0,
+    "dari": [
+     1,
+     1
+    ],
+    "ubah": [
+     "Patahan kosong menjadi terisi awak yang keluar satu per satu, lalu berganti ke tiga parasut yang tenggelam",
+     "Awak keluar satu per satu dari patahan dan berdiri berjajar, lalu tiga tempat di barisan tetap kosong dengan tiga parasut kosong di tanah"
+    ]
+   },
+   "18:D": {
+    "janji": [
+     2,
+     2
+    ],
+    "dapat": [
+     1,
+     1
+    ],
+    "selisih": -1.0,
+    "dari": [
+     1,
+     1
+    ],
+    "ubah": [
+     "Pecahan yang melayang dibuang dan orang berdiri di tanah berwarna, bukan bintik bertumpuk di atas landasan putih",
+     "Landasan diberi warna aspal dan rumput, tidak putih; awak berdiri di tanah dekat patahan, bukan titik melayang di samping badan pesawat"
+    ]
+   },
+   "19:A": {
+    "janji": [
+     2,
+     2
+    ],
+    "dapat": [
+     2,
+     2
+    ],
+    "selisih": 0.0,
+    "dari": [
+     1,
+     1
+    ],
+    "ubah": [
+     "Tumpukan piring dan busa sabun jelas di depan Smith, perwira masuk membuka kotak medali dan menyodorkannya kepada Smith yang bercelemek",
+     "Smith bercelemek mengupas kentang di samping tumpukan piring kotor, perwira masuk membuka kotak medali bintang emas berpita biru; Smith menoleh bingung"
+    ]
+   },
+   "19:B": {
+    "janji": [
+     2,
+     2
+    ],
+    "dapat": [
+     1,
+     2
+    ],
+    "selisih": -0.5,
+    "dari": [
+     1,
+     1
+    ],
+    "ubah": [
+     "Medali terang di tengah layar di antara dua tangan, dengan Smith dan piring di belakangnya; topi perwira tidak memotong gambar",
+     "Medali terang di tengah bingkai di antara perwira dan Smith, latar dapur digelapkan; topi perwira yang memotong pojok kanan hilang"
+    ]
+   },
+   "19:C": {
+    "janji": [
+     2,
+     2
+    ],
+    "dapat": [
+     2,
+     2
+    ],
+    "selisih": 0.0,
+    "dari": [
+     1,
+     1
+    ],
+    "ubah": [
+     "Smith mencuci piring, berbalik, lalu medali terkalung di lehernya sementara tangannya masih memegang piring basah",
+     "Awal: tangan Smith basah di bak cuci. Akhir: medali tergantung di lehernya di atas celemek, dan ia kembali mencuci"
+    ]
+   },
+   "19:D": {
+    "janji": [
+     2,
+     2
+    ],
+    "dapat": [
+     0,
+     0
+    ],
+    "selisih": -2.0,
+    "dari": [
+     1,
+     1
+    ],
+    "ubah": [
+     "Medali digenggam tangan perwira, tidak melayang; tangan Smith memegang piring dengan benar dan ruangan cukup terang sampai akhir",
+     "Tangan perwira memegang pita medali dan medalinya utuh, tidak melayang; topi terbang penerbang diganti topi dapur, cahaya tidak meredup sampai gelap"
+    ]
+   },
+   "19:S": {
+    "janji": [
+     2,
+     2
+    ],
+    "dapat": [
+     1,
+     1
+    ],
+    "selisih": -1.0,
+    "dari": [
+     1,
+     1
+    ],
+    "ubah": [
+     "Kamera di dalam bak cuci melihat ke atas lewat busa dan piring ke muka Smith, medali turun masuk ke layar",
+     "Kamera dari dalam bak cuci: piring dan busa di depan lensa, Smith menunduk ke arah kita dan kotak medali terbuka di atas bahunya"
+    ]
+   },
+   "F": {
+    "janji": [
+     2,
+     2
+    ],
+    "dapat": [
+     2,
+     2
+    ],
+    "selisih": 0.0,
+    "dari": [
+     1,
+     1
+    ],
+    "ubah": [
+     "Di adegan 1 api besar menyala di belakang Smith yang mukanya terlihat ketakutan saat tiga awak melompat keluar satu per satu",
+     "Dalam satu bidikan: api besar di lorong, tiga awak melompat dari pintu, dan muka Smith yang ketakutan menoleh ke kamera"
+    ]
+   },
+   "H": {
+    "janji": [
+     2,
+     2
+    ],
+    "dapat": [
+     1,
+     1
+    ],
+    "selisih": -1.0,
+    "dari": [
+     1,
+     1
+    ],
+    "ubah": [
+     "Bagian dalam pesawat jingga pekat sampai adegan 15, lalu tepat saat api padam di 16 berubah biru dingin dan tetap tenang di 17 sampai 19; landasan tidak putih pucat",
+     "Oranye api dan hitam jelaga makin kuat sampai adegan 15, lalu begitu api padam di 16 seluruh warna pindah ke biru dingin, dan 17 sampai 18 siang lembut berwarna, bukan putih pucat"
+    ]
+   },
+   "J": {
+    "janji": [
+     2,
+     2
+    ],
+    "dapat": [
+     1,
+     1
+    ],
+    "selisih": -1.0,
+    "dari": [
+     1,
+     1
+    ],
+    "ubah": [
+     "Pesawat patah dua memenuhi layar dalam satu bidikan, ekor jatuh terpisah, dan di adegan 18 awak keluar dari patahan yang sama",
+     "Pesawat patah dua memenuhi layar dalam satu bidikan utuh, dan patahan yang sama tetap menganga di adegan 18 dengan awak keluar darinya"
+    ]
+   }
+  }
+ }
+}

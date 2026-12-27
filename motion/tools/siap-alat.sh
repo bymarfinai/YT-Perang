@@ -3,7 +3,7 @@
 # Pakai (dari root repo):  motion/tools/siap-alat.sh [--narator]     --narator: Kokoro, hanya untuk episode yang belum punya voice.mp3
 set -euo pipefail
 cd "$(dirname "$0")/../.."; A="$HOME/alat-opa"; mkdir -p "$A"; MF="$HOME/.claude/skills/motion-format"
-[ -d "$MF" ] || { echo "skill motion-format BELUM ada. Ambil dari titipan privat user dulu: motion/PRODUKSI-CEPAT.md §1"; exit 1; }
+[ -d "$MF" ] || { echo "skill motion-format BELUM ada. Ambil dari titipan privat user dulu: motion/PANDUAN.md §1"; exit 1; }
 [ -x "$A/v/bin/python" ] || python3 -m venv "$A/v"; "$A/v/bin/pip" install -q numpy scipy pocketsphinx & P1=$!
 python3 -c "import PIL" 2>/dev/null || pip install -q pillow 2>/dev/null || pip install -q --break-system-packages pillow
 [ ! -d node_modules/playwright ] || echo "PERHATIAN: ada node_modules/playwright di repo (dari npm install); versinya tidak cocok dengan Chromium di container, alat potret dan gerbang akan gagal. Pindahkan node_modules dulu."

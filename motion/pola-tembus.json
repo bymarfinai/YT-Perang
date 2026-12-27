@@ -1,0 +1,142 @@
+[
+ {
+  "ep": "055",
+  "kunci": "menara|perut|aset < lorong-pengebom-43|tripo:look_around",
+  "no": 6,
+  "adegan": "menara",
+  "bagian": "perut+lengan bawah+siku",
+  "benda": "aset < lorong-pengebom-43",
+  "gerak": "tripo:look_around",
+  "besar": true
+ },
+ {
+  "ep": "055",
+  "kunci": "pintu|batok kepala|aset < lorong-pengebom-43|tripo:idle",
+  "no": 1,
+  "adegan": "pintu",
+  "bagian": "batok kepala",
+  "benda": "aset < lorong-pengebom-43",
+  "gerak": "tripo:idle",
+  "besar": false
+ },
+ {
+  "ep": "055",
+  "kunci": "awak|dada|orang |⚔pincang-siaga",
+  "no": 18,
+  "adegan": "awak",
+  "bagian": "dada",
+  "benda": "badan orang lain",
+  "gerak": "⚔pincang-siaga",
+  "besar": false
+ },
+ {
+  "ep": "055",
+  "kunci": "selongsong|lengan bawah|lorong-pengebom-43|tripo:idle (pegang)",
+  "no": 13,
+  "adegan": "selongsong",
+  "bagian": "lengan bawah",
+  "benda": "lorong-pengebom-43",
+  "gerak": "tripo:idle (pegang)",
+  "besar": false
+ },
+ {
+  "ep": "055",
+  "kunci": "awak|dada|orang |tripo:walk",
+  "no": 18,
+  "adegan": "awak",
+  "bagian": "dada",
+  "benda": "badan orang lain",
+  "gerak": "tripo:walk",
+  "besar": false
+ },
+ {
+  "ep": "055",
+  "kunci": "kencing|lengan bawah|aset < lorong-pengebom-43|tripo:hurt",
+  "no": 15,
+  "adegan": "kencing",
+  "bagian": "lengan bawah",
+  "benda": "aset < lorong-pengebom-43",
+  "gerak": "tripo:hurt",
+  "besar": false
+ },
+ {
+  "ep": "053",
+  "kunci": "hook|betis|badan orang lain|",
+  "no": 1,
+  "adegan": "hook",
+  "bagian": "betis",
+  "benda": "badan orang lain",
+  "gerak": "",
+  "besar": false
+ },
+ {
+  "ep": "053",
+  "kunci": "hook|paha|aset < kokpit-pengamat-75|",
+  "no": 1,
+  "adegan": "hook",
+  "bagian": "paha",
+  "benda": "aset < kokpit-pengamat-75",
+  "gerak": "",
+  "besar": false
+ },
+ {
+  "ep": "053",
+  "kunci": "hook|sepatu|aset < kokpit-pengamat-75|",
+  "no": 1,
+  "adegan": "hook",
+  "bagian": "sepatu",
+  "benda": "aset < kokpit-pengamat-75",
+  "gerak": "",
+  "besar": false
+ },
+ {
+  "ep": "053",
+  "kunci": "lempar|sepatu|aset < geladak-induk-75|",
+  "no": 9,
+  "adegan": "lempar",
+  "bagian": "sepatu",
+  "benda": "aset < geladak-induk-75",
+  "gerak": "",
+  "besar": false
+ },
+ {
+  "ep": "053",
+  "kunci": "wajah|perut|badan orang lain|",
+  "no": 12,
+  "adegan": "wajah",
+  "bagian": "perut",
+  "benda": "badan orang lain",
+  "gerak": "",
+  "besar": true
+ },
+ {
+  "ep": "053",
+  "kunci": "wajah|lengan atas|badan orang lain|",
+  "no": 12,
+  "adegan": "wajah",
+  "bagian": "lengan atas",
+  "benda": "badan orang lain",
+  "gerak": "",
+  "besar": true
+ },
+ {
+  "ep": "053",
+  "kunci": "wajah|lengan bawah|badan orang lain|",
+  "no": 12,
+  "adegan": "wajah",
+  "bagian": "lengan bawah",
+  "benda": "badan orang lain",
+  "gerak": "",
+  "besar": true
+ },
+ {
+  "ep": "053",
+  "kunci": "tujuh|sepatu|aset < kokpit-pengamat-75|",
+  "no": 21,
+  "adegan": "tujuh",
+  "bagian": "sepatu",
+  "benda": "aset < kokpit-pengamat-75",
+  "gerak": "",
+  "besar": false
+ }
+]

@@ -1,0 +1,44 @@
+# Riwayat penggabungan ke `main`
+
+Dipindah dari `AGENTS.md` §9 (27 Des 2026). Tambah satu baris di bawah tiap kali ada yang digabung.
+
+- Digabung ke `main` (22 Des 2026):
+  - `claude/optimistic-goodall-dkc4dl`, yang sudah memuat semua branch `chatgpt/eps0NN-*-assets` 024–038 dan `chatgpt/eps026-motion`.
+  - `claude/gerak-mocap` (TOKOH_V2/V3, mocap). Lanjutannya (karakter dan gerak Tripo, peta skill) digabung 23 Des 2026; karakter stok, barang di tangan, dan folder `bola/` digabung 24 Des 2026. Stok 3.606 alutsista dan interiornya, aset perang, pasukan perang, dan medan tempur digabung 25 Des 2026.
+  - `claude/gerak-mocap` digabung lagi 26 Des 2026: tiga gerak kaget sambil pegang senapan (`docs/GERAK-3D.md`).
+  - `claude/optimistic-goodall-dkc4dl` digabung lagi 25 Des 2026: tekstur kelas A (barang genggam, aset perang, 2.156 alutsista), episode 039, narator, dan alat SFX.
+  - `claude/optimistic-goodall-dkc4dl` digabung lagi 26 Des 2026: episode 041 (disetujui user), kit laut dan langit, gerbang sebelum pratinjau, narator gratis, aturan ending, dan naskah baru 042–048.
+  - `claude/optimistic-goodall-dkc4dl` digabung lagi 26 Des 2026 (kedua): kit alam dan kit efek ledakan (disetujui user), adegan uji `uji-alam`, aturan adegan jangan sepi + `cek-orang.cjs`, dan SFX 041 sebagai patokan.
+  - `claude/tekstur-gelombang-2` digabung 26 Des 2026: tekstur 1.589 aset gelombang 2, empat temuan, kaca depan 59 truk, serta kaca bening dan kabin 61 kendaraan beroda; digabung lagi 26 Des 2026: kaca bening dan ruang berisi 31 kendaraan rudal, radar, dan meriam gerak.
+  - `claude/optimistic-goodall-dkc4dl` digabung lagi 26 Des 2026 (ketiga): episode 042 (disetujui user), suara udara di `suara.py`, `sfx-naik.py`, pohon papan, data aset gzip, dan `EP.sambung`.
+  - `claude/aset-042-048` digabung 26 Des 2026: 89 aset khusus cerita 042–048 (disetujui user), kit dan alat cerita, serta opsi `lepas` di `tanam-tekstur.py`.
+  - `claude/optimistic-goodall-dkc4dl` digabung lagi 26 Des 2026 (keempat): panduan `motion/PRODUKSI-CEPAT.md`, kit `drama.js`, alat `siap-alat`/`mulai`/`intip`/`suara`/`ep-urai`, dan suara narator 043–048.
+  - `claude/aset-049-059` digabung 26 Des 2026: 52 aset khusus cerita 049–059 (disetujui user), alat kokpit jarak dekat, dan `dariStok()` untuk versi rusak dari benda stok.
+  - `claude/eps-052-robert-johnson` digabung 26 Des 2026: episode 052 (user: "udh cukup"), beserta alat bersama yang dibawanya (kartu skor dan juri, `cek-tembus`, `cek-bidikan`, kit `raih.js` dan `genang.js`), panduan penggambaran adegan, tugas 047–059, dan suara narator 049–059.
+  - `claude/eps-046-venturer-u864` digabung 26 Des 2026: episode 046 (disetujui user, ending gantung di adegan 14 atas permintaan user).
+  - `claude/eps-048-pulau-wake` digabung 26 Des 2026: episode 048 (disetujui user, ending gantung di adegan 18 atas permintaan user), gerak tangan `engkol` di `panggang-tokoh.cjs`, dan `cek-vo.py` (narator harus sejajar dengan subtitle).
+  - `claude/eps-043-uss-johnston` digabung 26 Des 2026: episode 043 versi 8 (51 detik, ending gantung di adegan 17 atas permintaan user) dan `motion/tools/cek-vo.py`.
+  - `claude/eps-053-buang-ly` digabung 26 Des 2026: episode 053 versi 21 adegan (67 detik, berhenti di "all seven of them are safe" atas permintaan user).
+  - `claude/eps-044-audie-murphy` digabung 26 Des 2026: episode 044 (59,9 detik, berakhir di adegan 18 atas permintaan user).
+  - `claude/eps-050-uss-tang` digabung 26 Des 2026: episode 050 (54,5 detik, ending gantung di adegan 14 atas permintaan user).
+  - `claude/eps-049-u559` digabung 26 Des 2026: episode 049 (62,7 detik, berhenti di adegan 20 atas permintaan user).
+  - `claude/eps-051-penjara-amiens` digabung 26 Des 2026: episode 051 (52,7 detik, ending gantung di adegan 14 atas permintaan user) dan dua pohon papan bersalju.
+  - `claude/eps-045-st-nazaire` digabung 26 Des 2026: episode 045 (66,5 detik, berhenti di adegan 15 atas permintaan user).
+  - `claude/eps-047-kv-raseiniai` digabung 26 Des 2026: episode 047 (70,6 detik, berhenti di adegan 22 atas permintaan user), `rangkak()` di `raih.js`, dan cek tangan bersilang di `cek-tembus.cjs`.
+  - `claude/optimistic-goodall-dkc4dl` digabung lagi 26 Des 2026 (kelima): resep Sejarah 3D Sinematik wajib dan diperiksa `cek-resep.py`, aturan "jangan revisi tanpa akhir", `STATUS-NILAI.md`, dan kerangka episode tanpa kotak hitam.
+  - `claude/optimistic-goodall-dkc4dl` digabung lagi 27 Des 2026 (keenam): alat render MP4 (`render-mp4.py` dengan campuran suara sama dengan pratinjau dan penjaga pekerja beku, `data-ep.py`), serta catatan bahwa 039 dan 041–053 sudah dirender.
+  - `claude/optimistic-goodall-dkc4dl` digabung lagi 27 Des 2026 (ketujuh): pustaka gerak (`motion/PUSTAKA-GERAK.md`), aturan pakai yang sudah ada dulu, kit 039 dan 041 di stok cerita, catatan 055, dan pesan pembuka sesi `motion/PESAN-SESI.md` yang dicek `cek-resep.py`.
+  - `claude/optimistic-goodall-dkc4dl` digabung lagi 27 Des 2026 (kedelapan): cek per adegan lalu dicentang, gerbang akhir cukup dibaca teksnya.
+  - `claude/pustaka-bersama` digabung 27 Des 2026: katalog pusat (`katalog/katalog.cjs`, ikut hook awal sesi), resep kamera dan suasana (disetujui user), kit hasil panen `bawahlaut.js` dan `salju.js`, `suasana.py`, `cek-panen.py`, serta cek katalog dan kolom resep di `cek-resep.py` untuk 055 ke atas.
+  - `claude/pustaka-bersama` digabung lagi 27 Des 2026: alur juri baru (lembar kasar, juri penuh, "jalan ke 9"), `cek-alur.py`, dan muka tokoh bernama boleh tampil.
+  - `claude/pustaka-bersama` digabung lagi 27 Des 2026 (ketiga): pustaka bunyi lengkap (158 bunyi di katalog, `racikan.py` berisi 89 kejadian hasil panen 043–055, halaman dengar).
+  - `claude/pustaka-bersama` digabung lagi 27 Des 2026 (keempat): "jalan ke 9" memakai usul juri, paling banyak 8 adegan per putaran, janji dicek di penilaian berikutnya, dan kejadian kunci wajib di lembar kasar.
+  - `claude/pustaka-bersama` digabung lagi 27 Des 2026 (kelima): 36 bunyi yang dinilai user kurang dibuat ulang (`motion/kit/bahan.py`, bank suara orang), semua 158 bunyi disetujui user, nilainya di `motion/resep/nilai-suara.json`.
+  - `claude/pustaka-bersama` digabung lagi 27 Des 2026 (keenam): pola nilai 9 (`motion/POLA-9.md`, `pola-9.py`, catatan juri per putaran di `motion/episodes/<EP>/juri/`, dua kolom periksa diri di rencana untuk 056 ke atas).
+  - `claude/pustaka-bersama` digabung lagi 27 Des 2026 (ketujuh): katalog dirapikan (nama Indonesia untuk semua gerak dan benda, pencarian kalimat biasa, `katalog/nama.json`, `nama-benda.mjs`).
+  - `claude/pustaka-bersama` digabung lagi 27 Des 2026 (kedelapan): cegah tembus (ruang tiap gerak, tabel "Orang dan jarak", cek tembus dengan tebal badan, `juri.py siap` menolak kalau masih tembus).
+  - `claude/pustaka-bersama` digabung lagi 27 Des 2026 (kesembilan): alur dua tahap di `motion/PANDUAN.md` §3 (wajib 056 ke atas), alat ukur ruang `ukur-ruang.cjs`, `motion/LEMBAR-KIT.md`, ukuran tokoh dikunci di kit, saran geser di `cek-tembus.cjs` (saran itu belum teruji penuh; yang dipakai angka dari `ukur-ruang.cjs`).
+  - `chatgpt/eps026-pilot-paritas`.
+  - `claude/optimistic-goodall-dkc4dl` digabung lagi 27 Des 2026 (kesembilan): aturan kunci di `juri.py` (adegan ≥ 9 dan butir yang sudah bagus tidak ikut berubah), enam berkas aturan episode disatukan jadi `motion/PANDUAN.md` (yang lama di `motion/arsip/`), `LEMBAR.md` untuk 056–059, serta status dan riwayat gabung keluar dari `AGENTS.md`.
+  - `claude/analisa-langkah` digabung 27 Des 2026: aturan episode berlaku tanpa batas nomor (yang dikecualikan hanya `motion/episode-lama.txt`), rencana diperiksa `cek-alur.py` sebelum adegan ditulis, tahap 2 boleh di sesi baru (`bacaan.json`), juri lembar kasar dihapus, dan bahan 055 versi 34 detik.
+  - `claude/pustaka-bersama` digabung lagi 27 Des 2026 (kesepuluh): Tahap 2 baru di `motion/PANDUAN.md` §3 (detail, potret, suara, gerbang, betulkan yang GAGAL, pratinjau), `gerbang.sh` menghasilkan dua daftar GAGAL dan LEMAH (`gerbang.py`, `cek-lemah.cjs`, `motion/batas-lemah.json`), dan juri AI dikeluarkan dari alur (`motion/arsip/JURI-AI.md`).

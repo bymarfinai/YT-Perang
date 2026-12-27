@@ -5,7 +5,7 @@ Siapkan sekali, DI LUAR repo:
   unduh kokoro-v1.0.onnx dan voices-v1.0.bin (rilis "model-files-v1.0" di github.com/thewh1teagle/kokoro-onnx) ke ~/kokoro
 Pakai (dari root repo):  ~/kokoro/v/bin/python motion/tools/vo-gratis.py <EP> [--model ~/kokoro] [--suara am_michael] [--laju 1.03] [--jeda .35,.45,…] [--lambat 'all ten torpedoes,=2.2']
 Baca episodes/<EP>/narasi.txt (satu paragraf = satu tarikan, dipisah baris kosong), tulis episodes/<EP>/voice.mp3.
---lambat: jeda panjang sesudah potongan kalimat itu, tempat gerak lambat (SERAH-TERIMA §4d no. 19). Volume akhirnya disamakan dengan 042 (−19,7 LUFS, puncak −1,9 dB) supaya ledakan punya ruang.
+--lambat: jeda panjang sesudah potongan kalimat itu, tempat gerak lambat (motion/PANDUAN.md §9). Volume akhirnya disamakan dengan 042 (−19,7 LUFS, puncak −1,9 dB) supaya ledakan punya ruang.
 --ucap 'Nama=IPA': cara baca nama yang salah diucapkan (contoh 058: Matjan, Tutul, Yos). Subtitle tetap memakai ejaan naskah.
 Angka ditulis dengan huruf ("nineteen forty two"). Sesudahnya: sejajar-vo.py untuk waktu per kata."""
 import argparse, os, subprocess, tempfile

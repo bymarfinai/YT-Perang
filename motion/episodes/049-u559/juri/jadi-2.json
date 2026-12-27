@@ -1,0 +1,169 @@
+{
+ "episode": "049-u559",
+ "gerbang": "jadi",
+ "ke": 2,
+ "nilai": 9.3,
+ "ket": "hanya 8 adegan terlemah yang tersimpan (dari papan-claude.md)",
+ "juri": [
+  {
+   "patokan": "039",
+   "adegan": {
+    "1": [
+     2,
+     1,
+     2,
+     1,
+     2,
+     2
+    ],
+    "21": [
+     2,
+     2,
+     1,
+     2,
+     2,
+     1
+    ],
+    "11": [
+     2,
+     1,
+     1,
+     1,
+     2,
+     1
+    ],
+    "7": [
+     1,
+     1,
+     2,
+     1,
+     1,
+     2
+    ],
+    "16": [
+     2,
+     1,
+     2,
+     2,
+     2,
+     1
+    ],
+    "5": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     1
+    ],
+    "15": [
+     2,
+     1,
+     2,
+     1,
+     2,
+     1
+    ],
+    "12": [
+     2,
+     1,
+     2,
+     2,
+     1,
+     1
+    ]
+   },
+   "catatan": {
+    "1": "B: gambar awal terpotong badan dan lengan; D: genggaman di laci tidak meyakinkan",
+    "21": "C: orangnya hanya berdiri; S: dari belakang, biasa",
+    "11": "B: banyak muka bersaing; C: hanya bergerak; D: kepala depan terpotong; S: setinggi mata",
+    "7": "A: tangan dan buku merah terbaca, tapi membingungkan; B: bidang merah gelap terpotong; D: benda terpotong janggal; E: buku merah sudah di adegan 1",
+    "16": "B: kapal, sekoci, dan awak bersaing; S: biasa",
+    "5": "S: setinggi mata",
+    "15": "B: air dan dua kepala bersaing; D: kabut memucatkan orangnya; S: dari belakang, biasa",
+    "12": "B: buku kecil; E: mengulang operan; S: dari belakang, biasa"
+   },
+   "usul": {}
+  },
+  {
+   "patokan": "041",
+   "adegan": {
+    "1": [
+     1,
+     1,
+     2,
+     1,
+     2,
+     2
+    ],
+    "21": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     1
+    ],
+    "11": [
+     1,
+     1,
+     1,
+     1,
+     2,
+     1
+    ],
+    "7": [
+     2,
+     1,
+     2,
+     1,
+     2,
+     2
+    ],
+    "16": [
+     2,
+     1,
+     2,
+     2,
+     2,
+     1
+    ],
+    "5": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     1
+    ],
+    "15": [
+     2,
+     1,
+     1,
+     1,
+     2,
+     2
+    ],
+    "12": [
+     2,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "catatan": {
+    "1": "Kapal selam dan pelakunya tidak langsung terbaca; gambar tangga ruwet",
+    "21": "Sudut belakang yang biasa",
+    "11": "Tokoh utamanya bersaing dengan banyak muka terpotong; pekerjaannya tidak jelas",
+    "7": "Tangan jadi gumpalan besar, bukunya terpotong",
+    "16": "Perahu dan kapal selam bersaing",
+    "5": "Sudutnya rapi tapi biasa",
+    "15": "Kabut dan air pucat menutupi orang; keadaan hampir tetap",
+    "12": "Kepala menutupi, bundel kecil, mengulang operan"
+   },
+   "usul": {}
+  }
+ ]
+}

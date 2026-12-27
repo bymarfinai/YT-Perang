@@ -1,0 +1,3 @@
+# Episode yang dibuat sebelum aturan sekarang (motion/PANDUAN.md). HANYA yang ada di daftar ini yang dilewati pemeriksa otomatis; semua yang lain wajib ikut.
+# Dibaca motion/tools/aturan.py dan cek-tembus.cjs. Satu-satunya tempat nomor episode menentukan aturan: jangan menulis "wajib NNN ke atas" di panduan atau alat.
+001-054

@@ -1,0 +1,169 @@
+{
+ "episode": "049-u559",
+ "gerbang": "jadi",
+ "ke": 1,
+ "nilai": 9.2,
+ "ket": "hanya 8 adegan terlemah yang tersimpan (dari papan-claude.md); S belum dinilai",
+ "juri": [
+  {
+   "patokan": "039",
+   "adegan": {
+    "10": [
+     1,
+     0,
+     1,
+     1,
+     1,
+     null
+    ],
+    "1": [
+     2,
+     1,
+     2,
+     1,
+     2,
+     null
+    ],
+    "4": [
+     1,
+     1,
+     1,
+     2,
+     2,
+     null
+    ],
+    "7": [
+     2,
+     2,
+     1,
+     2,
+     0,
+     null
+    ],
+    "9": [
+     2,
+     1,
+     2,
+     2,
+     1,
+     null
+    ],
+    "20": [
+     2,
+     1,
+     2,
+     1,
+     2,
+     null
+    ],
+    "14": [
+     2,
+     1,
+     1,
+     2,
+     1,
+     null
+    ],
+    "2": [
+     1,
+     1,
+     1,
+     1,
+     2,
+     null
+    ]
+   },
+   "catatan": {
+    "10": "belakang kepala menutup serah terima buku",
+    "1": "kepala terpotong dan tiga bidikan bersaing",
+    "4": "sekoci merapat, waktu apung yang tak pasti tidak terbaca",
+    "7": "laci merah yang sama dengan no. 1",
+    "9": "dua orang dan tumpukan bersaing; ruang mirip",
+    "20": "kepala menutup kertas, pusat berpindah",
+    "14": "serah terima mirip no. 12-13, pusatnya tertutup kepala",
+    "2": "terbaca penyelamatan, bukan awak yang melompat; pose di jaring kaku"
+   },
+   "usul": {}
+  },
+  {
+   "patokan": "041",
+   "adegan": {
+    "10": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     null
+    ],
+    "1": [
+     2,
+     1,
+     2,
+     1,
+     2,
+     null
+    ],
+    "4": [
+     1,
+     1,
+     1,
+     2,
+     1,
+     null
+    ],
+    "7": [
+     2,
+     2,
+     1,
+     2,
+     0,
+     null
+    ],
+    "9": [
+     2,
+     2,
+     2,
+     1,
+     1,
+     null
+    ],
+    "20": [
+     2,
+     1,
+     2,
+     1,
+     2,
+     null
+    ],
+    "14": [
+     2,
+     2,
+     2,
+     1,
+     1,
+     null
+    ],
+    "2": [
+     1,
+     1,
+     1,
+     1,
+     2,
+     null
+    ]
+   },
+   "catatan": {
+    "10": "A: bukunya tidak terbaca; B: kepala depan menutupi; C: hanya naik; D: kepala menutup serah terima; E: tangga yang sama",
+    "1": "B: tiga bidikan bersaing; D: kepala terpotong",
+    "4": "A: terbaca sekoci mendekat, bukan waktu yang tak pasti; B: banyak awak kecil; C: hanya bergerak; E: informasinya tidak jelas",
+    "7": "C: laci sudah terbuka; E: mengulang laci adegan 1",
+    "9": "D: tumpukan buku seperti melayang; E: ruang dan buku yang sama",
+    "20": "B: kertas, pensil, jemuran bersaing; D: bahu depan menutupi",
+    "14": "D: kepala depan menutupi; E: bidikan sejenis",
+    "2": "A: terbaca sebagai penolongan, bukan awak yang sudah melompat; B: penolong dan perenang bersaing; C: hanya bergerak; D: pose di jaring kaku"
+   },
+   "usul": {}
+  }
+ ]
+}
