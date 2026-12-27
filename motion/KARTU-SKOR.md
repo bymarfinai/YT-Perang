@@ -97,19 +97,28 @@ Juri rencana tulisan **dihapus**. Buktinya 054: tulisannya lulus 9,3, videonya 8
 | Tahap | Juri | Revisi | Kalau tidak lulus |
 |---|---|---|---|
 | **Rencana** (`rencana.md`) | tidak ada. Tetap ditulis: kolomnya dipakai alat (`cek-resep.py`, `cek-alur.py`) | – | – |
-| **1. Lembar kasar**: semua adegan sudah ada (stok, posisi orang, kamera dari resep, waktu dari narator); belum ada gerak halus, efek, suara | dua juri tanpa konteks, `lembar-juri.cjs` + `juri.py siap <EP> --kasar`. Juri diberi tahu bahwa efek dan detail belum ada, dan mendapat gambar kecil resep kameranya | **paling banyak 2** | berhenti sebelum masuk tahap mahal, lapor ke user |
+| **1. Lembar kasar**: semua adegan sudah ada (stok, posisi orang, kamera dari resep, waktu dari narator); belum ada gerak halus, efek, suara. **Kejadian kuncinya sudah terlihat** (lihat bawah) | dua juri tanpa konteks, `lembar-juri.cjs` + `juri.py siap <EP> --kasar`. Juri diberi tahu bahwa efek dan detail belum ada tapi kejadiannya harus sudah terlihat, dan mendapat gambar kecil resep kameranya | **paling banyak 2** | berhenti sebelum masuk tahap mahal, lapor ke user |
 | **2. Jadi** (juri penuh) + gerbang teknis (`gerbang.sh`, `cek-tembus`) + suara | satu kali, `juri.py siap <EP>` | **1 kali**, yang dinilai ulang hanya adegan yang diubah (`--adegan 3,7`), digabung dengan nilai adegan lain | tutup, lapor ke user: adegan mana dan kurang berapa. User yang memutuskan |
 
-Lulus tetap **≥ 9** di kedua tahap. `juri.py` menolak putaran di atas batas; `--izin-user` hanya kalau user sendiri yang meminta lanjut.
+Lulus tetap **≥ 9** di kedua tahap. `juri.py` menolak putaran di atas batas; `--izin-user` hanya kalau user sendiri yang meminta lanjut, dan `jalan --pilih` tetap harus tercatat dulu.
+
+### Kejadian kunci wajib ada di lembar kasar
+Yang boleh belum ada hanya efek halus (asap, percikan, ledakan, cahaya akhir, gerak halus). **Kejadian yang disebut kalimatnya harus sudah terlihat berubah dari awal ke akhir adegan, walau bentuknya kasar:** api mengecil sampai padam, perban terpasang di luka, benda patah dua, pintu terbuka, orang roboh. Cukup benda stok yang diganti, dikecilkan, atau dipindah. Di 055 ketiga putaran jurinya mencatat "kejadian kunci tak terlihat" (luka, api padam, patah dua), dan F sampai J tertahan di 1.
+Cek sendiri sebelum memanggil juri: tutup kalimatnya, lihat gambar awal dan akhir tiap adegan, sebutkan apa yang berubah. Tidak bisa disebut = belum siap dinilai.
 
 ### Jalan ke 9 (wajib sebelum tiap revisi)
 ```bash
 python3 motion/tools/juri.py jalan <EP> [--kasar]                          # semua kelemahan, dari kenaikan terbesar
-python3 motion/tools/juri.py jalan <EP> [--kasar] --pilih "16:CS,18:E,8:A"  # hitung perkiraannya, tercatat di jalan.json
+python3 motion/tools/juri.py jalan <EP> [--kasar] --pilih "16:CS,18:E,8:A"  # paling banyak 8 adegan; perkiraan + janji per butir tercatat di jalan.json
 ```
 - Paling atas selalu yang wajib: adegan bernilai 0 dan syarat sudut berani 50%.
 - **Revisi baru boleh mulai kalau perkiraannya ≥ 9,3** (cadangan 0,3). Diperiksa `juri.py siap` dan `cek-alur.py` (ikut `gerbang.sh`).
-- Pilih yang memang akan dikerjakan, bukan yang membuat angkanya cukup. Perkiraan menganggap tiap perbaikan berhasil penuh (jadi 2 di kedua juri).
+- Pilih yang memang akan dikerjakan, bukan yang membuat angkanya cukup.
+- **Perkiraannya dari juri, bukan dari alat.** Untuk tiap nilai di bawah 2, juri menulis perbaikan konkret (`ubah`: apa yang harus terlihat) dan nilai yang tercapai sesudahnya (`jadi`). Kedua juri berbeda = yang lebih rendah; tanpa usul = tidak dihitung naik. Dulu alat menganggap semua pilihan jadi 2: di 055 perkiraannya 9,53 dan 10,67, hasilnya 8,1 dua kali.
+- **Paling banyak 8 adegan per putaran**, lebih dari itu ditolak. F sampai J ikut menghitung adegan yang disebut di usulnya. Sedikit tapi benar-benar terlihat, bukan semua disentuh sedikit.
+- `jalan` juga mencetak batas atasnya: kalau 8 adegan terkuat pun tidak sampai 9,3, berhenti dan lapor ke user.
+- **Janji dicek:** di penilaian berikutnya alat membandingkan nilai yang didapat dengan `jadi` tiap butir yang dipilih, selisihnya di `jalan.json` bagian `hasil`. Itu data uji ukur: sering meleset = juri terlalu optimistis atau perbaikannya belum terlihat.
+- Nilai lama tanpa usul (055): `juri.py usul <EP> --kasar`, dua juri, lalu `juri.py usul <EP> --kasar --ambil`. Nilainya tidak berubah dan jatah putaran tidak terpakai.
 - F sampai J hanya bisa dipilih di lembar kasar. Di tahap jadi juri cuma melihat adegan yang diubah, jadi kelemahan video utuh (pembuka, puncak, irama) harus beres di lembar kasar.
 - Kalau tidak ada pilihan masuk akal yang sampai 9,3: jangan revisi, lapor ke user.
 
