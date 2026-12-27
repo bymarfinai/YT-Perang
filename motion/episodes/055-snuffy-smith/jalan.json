@@ -1295,7 +1295,368 @@
    "perkiraan": 9.48,
    "sudut_perkiraan": 0.71,
    "boleh": true,
-   "waktu": "2026-12-27 05:36"
+   "waktu": "2026-12-27 05:36",
+   "hasil": {
+    "nilai": 9.28,
+    "selisih_nilai": -0.2,
+    "butir": {
+     "3:A": {
+      "janji": [
+       2,
+       2
+      ],
+      "dapat": [
+       2,
+       2
+      ],
+      "selisih": 0.0
+     },
+     "3:C": {
+      "janji": [
+       2,
+       2
+      ],
+      "dapat": [
+       1,
+       1
+      ],
+      "selisih": -1.0
+     },
+     "3:D": {
+      "janji": [
+       2,
+       2
+      ],
+      "dapat": [
+       1,
+       2
+      ],
+      "selisih": -0.5
+     },
+     "3:E": {
+      "janji": [
+       2,
+       2
+      ],
+      "dapat": [
+       2,
+       2
+      ],
+      "selisih": 0.0
+     },
+     "3:S": {
+      "janji": [
+       2,
+       2
+      ],
+      "dapat": [
+       1,
+       1
+      ],
+      "selisih": -1.0
+     },
+     "8:A": {
+      "janji": [
+       2,
+       2
+      ],
+      "dapat": [
+       2,
+       2
+      ],
+      "selisih": 0.0
+     },
+     "8:B": {
+      "janji": [
+       2,
+       2
+      ],
+      "dapat": [
+       2,
+       2
+      ],
+      "selisih": 0.0
+     },
+     "8:C": {
+      "janji": [
+       2,
+       2
+      ],
+      "dapat": [
+       2,
+       2
+      ],
+      "selisih": 0.0
+     },
+     "8:D": {
+      "janji": [
+       2,
+       2
+      ],
+      "dapat": [
+       1,
+       1
+      ],
+      "selisih": -1.0
+     },
+     "8:S": {
+      "janji": [
+       2,
+       2
+      ],
+      "dapat": [
+       1,
+       2
+      ],
+      "selisih": -0.5
+     },
+     "9:B": {
+      "janji": [
+       2,
+       2
+      ],
+      "dapat": [
+       2,
+       2
+      ],
+      "selisih": 0.0
+     },
+     "9:C": {
+      "janji": [
+       2,
+       2
+      ],
+      "dapat": [
+       2,
+       2
+      ],
+      "selisih": 0.0
+     },
+     "9:D": {
+      "janji": [
+       2,
+       2
+      ],
+      "dapat": [
+       1,
+       2
+      ],
+      "selisih": -0.5
+     },
+     "9:S": {
+      "janji": [
+       2,
+       2
+      ],
+      "dapat": [
+       1,
+       1
+      ],
+      "selisih": -1.0
+     },
+     "10:A": {
+      "janji": [
+       2,
+       2
+      ],
+      "dapat": [
+       2,
+       2
+      ],
+      "selisih": 0.0
+     },
+     "10:C": {
+      "janji": [
+       2,
+       2
+      ],
+      "dapat": [
+       2,
+       2
+      ],
+      "selisih": 0.0
+     },
+     "10:D": {
+      "janji": [
+       2,
+       2
+      ],
+      "dapat": [
+       1,
+       1
+      ],
+      "selisih": -1.0
+     },
+     "10:E": {
+      "janji": [
+       2,
+       2
+      ],
+      "dapat": [
+       1,
+       2
+      ],
+      "selisih": -0.5
+     },
+     "12:B": {
+      "janji": [
+       2,
+       2
+      ],
+      "dapat": [
+       2,
+       2
+      ],
+      "selisih": 0.0
+     },
+     "12:C": {
+      "janji": [
+       2,
+       2
+      ],
+      "dapat": [
+       2,
+       1
+      ],
+      "selisih": -0.5
+     },
+     "12:D": {
+      "janji": [
+       2,
+       2
+      ],
+      "dapat": [
+       1,
+       2
+      ],
+      "selisih": -0.5
+     },
+     "14:A": {
+      "janji": [
+       2,
+       2
+      ],
+      "dapat": [
+       2,
+       2
+      ],
+      "selisih": 0.0
+     },
+     "14:B": {
+      "janji": [
+       2,
+       2
+      ],
+      "dapat": [
+       2,
+       2
+      ],
+      "selisih": 0.0
+     },
+     "14:D": {
+      "janji": [
+       2,
+       2
+      ],
+      "dapat": [
+       1,
+       1
+      ],
+      "selisih": -1.0
+     },
+     "14:E": {
+      "janji": [
+       2,
+       2
+      ],
+      "dapat": [
+       2,
+       2
+      ],
+      "selisih": 0.0
+     },
+     "16:D": {
+      "janji": [
+       2,
+       2
+      ],
+      "dapat": [
+       2,
+       2
+      ],
+      "selisih": 0.0
+     },
+     "16:E": {
+      "janji": [
+       2,
+       2
+      ],
+      "dapat": [
+       1,
+       1
+      ],
+      "selisih": -1.0
+     },
+     "16:S": {
+      "janji": [
+       2,
+       2
+      ],
+      "dapat": [
+       1,
+       1
+      ],
+      "selisih": -1.0
+     },
+     "19:B": {
+      "janji": [
+       2,
+       2
+      ],
+      "dapat": [
+       2,
+       2
+      ],
+      "selisih": 0.0
+     },
+     "19:D": {
+      "janji": [
+       2,
+       2
+      ],
+      "dapat": [
+       1,
+       1
+      ],
+      "selisih": -1.0
+     },
+     "19:S": {
+      "janji": [
+       2,
+       2
+      ],
+      "dapat": [
+       1,
+       1
+      ],
+      "selisih": -1.0
+     },
+     "I": {
+      "janji": [
+       2,
+       2
+      ],
+      "dapat": [
+       2,
+       1
+      ],
+      "selisih": -0.5
+     }
+    },
+    "tercapai": 15,
+    "dari": 32,
+    "selisih_rata": -0.42
+   }
   }
  ]
 }
