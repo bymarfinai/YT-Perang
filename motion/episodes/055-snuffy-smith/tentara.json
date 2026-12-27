@@ -1,0 +1,362 @@
+{
+ "_": "055: Smith (sm, selalu dari belakang/siluet), yang terluka (lk), awak lain (a1,a2), orang darat (t1-t3), Smith di dapur (dp), juru masak (jm), barisan upacara (up).",
+ "raut": [
+  "neutral",
+  "worried",
+  "takut",
+  "shock",
+  "stern",
+  "tegang",
+  "happy",
+  "sad"
+ ],
+ "klip": {
+  "diam": [
+   "tripo:idle",
+   0,
+   5,
+   "worried",
+   8
+  ],
+  "diamt": [
+   "tripo:idle",
+   0,
+   5,
+   "tegang",
+   8
+  ],
+  "toleh": [
+   "tripo:look_around",
+   0,
+   7,
+   "worried",
+   8
+  ],
+  "lari": [
+   "tripo:run",
+   0,
+   0,
+   "tegang"
+  ],
+  "jalan": [
+   "tripo:walk",
+   0,
+   0,
+   "neutral"
+  ],
+  "lesu": [
+   "tripo:depressed",
+   0,
+   0,
+   "sad"
+  ],
+  "panjat": [
+   "tripo:climb",
+   0,
+   0,
+   "tegang"
+  ],
+  "angkat": [
+   "tripo:lift_heavy",
+   0,
+   4.5,
+   "tegang"
+  ],
+  "lempar": [
+   "tripo:pitch_baseball",
+   0,
+   0,
+   "tegang"
+  ],
+  "jongkok": [
+   "tripo:shoot",
+   0,
+   0,
+   "tegang"
+  ],
+  "pukul": [
+   "tripo:box_02",
+   0,
+   0,
+   "stern"
+  ],
+  "pukul2": [
+   "tripo:box_01",
+   0,
+   0,
+   "stern"
+  ],
+  "kaget": [
+   "tripo:frightened",
+   0,
+   3.3,
+   "shock"
+  ],
+  "sakit": [
+   "tripo:hurt",
+   0,
+   0,
+   "sad"
+  ],
+  "ngeri": [
+   "tripo:scared_01",
+   0,
+   3.3,
+   "shock"
+  ],
+  "tembak": [
+   "tripo:idle",
+   0,
+   5,
+   "stern",
+   8,
+   {
+    "pegang": {
+     "tangan": [
+      0.0,
+      1.1,
+      0.34
+     ]
+    }
+   }
+  ],
+  "semprot": [
+   "tripo:idle",
+   0,
+   5,
+   "tegang",
+   8,
+   {
+    "pegang": {
+     "tangan": [
+      0.0,
+      0.92,
+      0.32
+     ]
+    }
+   }
+  ],
+  "sorak": [
+   "tripo:cheer",
+   0,
+   0,
+   "happy"
+  ],
+  "peluk": [
+   "tripo:hug",
+   0,
+   0,
+   "happy"
+  ],
+  "lambai": [
+   "tripo:wave_goodbye_02",
+   0,
+   0,
+   "happy"
+  ],
+  "baris": [
+   "⚔berdiri-sandang",
+   0,
+   0,
+   "neutral"
+  ],
+  "gosok": [
+   "tripo:idle",
+   0,
+   5,
+   "sad",
+   8,
+   {
+    "pegang": {
+     "tangan": [
+      0.0,
+      0.98,
+      0.32
+     ],
+     "kerja": "tulis"
+    }
+   }
+  ],
+  "santai": [
+   "tripo:standing_relax",
+   0,
+   0,
+   "neutral"
+  ],
+  "lipat": [
+   "tripo:fold_arms",
+   0,
+   0,
+   "stern"
+  ]
+ },
+ "orang": {
+  "sm": {
+   "resep": "penerbang",
+   "ubah": {
+    "kumis": null,
+    "kulit": "#e6b896",
+    "rambut": "#5a3a22",
+    "baju": "#6b4a2c",
+    "warnaTopi": "#4a3322",
+    "celana": "#5e5a42"
+   },
+   "klip": [
+    "diam",
+    "diamt",
+    "toleh",
+    "lari",
+    "panjat",
+    "angkat",
+    "lempar",
+    "jongkok",
+    "pukul",
+    "pukul2",
+    "kaget",
+    "tembak",
+    "semprot",
+    "lesu",
+    "jalan"
+   ]
+  },
+  "lk": {
+   "resep": "penerbang",
+   "ubah": {
+    "kumis": null,
+    "kulit": "#d9a882",
+    "rambut": "#2a1e16",
+    "baju": "#5a4630",
+    "warnaTopi": "#4a3322",
+    "celana": "#5a5640"
+   },
+   "klip": [
+    "sakit",
+    "ngeri",
+    "toleh",
+    "diam",
+    "lesu",
+    "jalan",
+    "peluk"
+   ]
+  },
+  "a1": {
+   "resep": "penerbang",
+   "ubah": {
+    "kumis": null,
+    "kulit": "#edc0a0",
+    "rambut": "#7a5230",
+    "baju": "#6f5236",
+    "warnaTopi": "#4a3322",
+    "celana": "#615c44"
+   },
+   "klip": [
+    "lesu",
+    "jalan",
+    "peluk",
+    "toleh",
+    "diam"
+   ]
+  },
+  "a2": {
+   "resep": "penerbang",
+   "ubah": {
+    "kumis": null,
+    "kulit": "#c99272",
+    "rambut": "#17110f",
+    "baju": "#5f4a30",
+    "warnaTopi": "#4a3322",
+    "celana": "#5a5640"
+   },
+   "klip": [
+    "lesu",
+    "jalan",
+    "peluk",
+    "toleh"
+   ]
+  },
+  "t1": {
+   "resep": "teknisi",
+   "ubah": {
+    "headset": null
+   },
+   "klip": [
+    "lari",
+    "sorak",
+    "lambai",
+    "diam",
+    "toleh"
+   ]
+  },
+  "t2": {
+   "resep": "teknisi",
+   "ubah": {
+    "headset": null,
+    "kulit": "#8a5a3a",
+    "rambut": "#17110f",
+    "baju": "#6b7048",
+    "kacamata": null,
+    "gaya": "cepak"
+   },
+   "klip": [
+    "lari",
+    "sorak",
+    "lambai",
+    "diam"
+   ]
+  },
+  "t3": {
+   "resep": "amerika44-8",
+   "ubah": {
+    "topi": null
+   },
+   "klip": [
+    "lari",
+    "sorak",
+    "lambai",
+    "baris"
+   ]
+  },
+  "dp": {
+   "resep": "teknisi",
+   "ubah": {
+    "headset": null,
+    "kacamata": null,
+    "kulit": "#e6b896",
+    "rambut": "#5a3a22",
+    "baju": "#d8d2c0",
+    "celana": "#5e5a42",
+    "gaya": "cepak"
+   },
+   "klip": [
+    "gosok",
+    "diam",
+    "toleh"
+   ]
+  },
+  "jm": {
+   "resep": "teknisi",
+   "ubah": {
+    "headset": null,
+    "kacamata": null,
+    "kulit": "#c99272",
+    "rambut": "#17110f",
+    "baju": "#e8e4d8",
+    "celana": "#8a8470",
+    "gaya": "cepak"
+   },
+   "klip": [
+    "toleh",
+    "diam",
+    "lipat",
+    "santai"
+   ]
+  },
+  "up": {
+   "resep": "amerika44-8",
+   "ubah": {},
+   "klip": [
+    "baris"
+   ]
+  }
+ }
+}
