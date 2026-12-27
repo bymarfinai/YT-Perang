@@ -26,7 +26,7 @@ Dipisah dari `AGENTS.md` (26 Des 2026) karena berkas itu ikut terbaca juri, pada
 **054–059:** sesi 054–056 diarsipkan 26 Des atas permintaan user (belum ada isinya). Mulai lagi di sesi baru hanya kalau user meminta. Naskah, suara, dan aset yang disetujui tetap ada.
 
 ## Uji ukur alur juri baru: episode 055 dibuat ulang (27 Des, berhenti di lembar kasar)
-Pertanyaannya: apakah nilai lembar kasar meramal nilai jadi, dan berapa ongkosnya. Diisi sesi 055 (branch `claude/eps-055-alur-baru`, model Opus 5.5) dari `juri.py nilai --kasar` dan skill `/token` (angka token sesi kumulatif, termasuk agen juri; biaya = tarif API).
+Pertanyaannya: apakah nilai lembar kasar meramal nilai jadi, dan berapa ongkosnya. Diisi sesi 055 (branch `claude/eps-055-alur-baru`, model Opus 5.5, putaran 4 Opus 5.6) dari `juri.py nilai --kasar` dan skill `/token` (angka token sesi kumulatif, termasuk agen juri; biaya = tarif API).
 
 | Tahap | Nilai | Sudut berani | Ongkos (token / biaya) | Catatan |
 |---|---|---|---|---|
@@ -34,7 +34,8 @@ Pertanyaannya: apakah nilai lembar kasar meramal nilai jadi, dan berapa ongkosny
 | Juri lembar kasar 1 | 6,8 | 39% | 5,7 jt / $3,31 | sambil menulis `sfx.py`; wajib: adegan 2, 8, 15 tak terbaca, 9 rusak |
 | Revisi lembar kasar 1 + juri 2 | 8,1 | 58% | 8,6 + 3,0 jt / ±$7,6 | `jalan` 9,53; wajib tersisa: adegan 16 |
 | Revisi lembar kasar 2 + juri 3 | 8,1 | 42% | 6,6 + 5,3 jt / ±$4,8 | `jalan` 10,67; utas tangan → medali, api padam; sudut berani turun di bawah 50% |
+| Revisi lembar kasar 3 + juri 4 (izin user, Opus 5.6) | 8,4 | 50% | 9,2 jt / $8,45 | `jalan` dari usul juri 9,45; 16 dari 30 butir tercapai; 8 adegan. Cerita 9,4, total 8,4 |
 | Juri penuh | – | – | – | tidak dijalankan: lembar kasar belum 9 sesudah dua revisi, ditutup sesuai aturan, menunggu keputusan user |
 | Revisi jadi (0–1) | – | – | – | – |
 
-Total sampai berhenti: 64,4 jt token / $27,92 (sesi dimulai 11,6 jt / $4,82). Pelajaran: perkiraan `juri.py jalan` (9,5 dan 10,7) jauh di atas hasil (8,1 dua kali), karena ia menganggap tiap perbaikan menaikkan kedua juri ke 2; juri tetap menilai "kejadian kunci tak terlihat" (orang luka, kencing, api padam, patah dua, dapur) dan F–J di 1. Beda per adegan dan korelasinya dengan nilai jadi: belum ada (tidak sampai juri penuh).
+Total sampai berhenti: 64,4 jt token / $27,92 (sesi dimulai 11,6 jt / $4,82). Pelajaran: perkiraan `juri.py jalan` (9,5 dan 10,7) jauh di atas hasil (8,1 dua kali), karena ia menganggap tiap perbaikan menaikkan kedua juri ke 2; juri tetap menilai "kejadian kunci tak terlihat" (orang luka, kencing, api padam, patah dua, dapur) dan F–J di 1. Putaran keempat (usul juri, paling banyak 8 adegan) menaikkan F ke 2 dan membuat api padam, patah dua, kencing, serta 90 menit terbaca (A dan C 2 dari kedua juri), tapi perkiraannya masih 1,09 terlalu tinggi: yang meleset terutama D dan S di adegan 1, 16, 18, 19, serta H dan J. Medali adegan 19 (D 0) dibetulkan sesudah dinilai, jadi belum masuk angka itu. Total sampai sini 76,1 jt token / $39,31. Satu juri melapor konteksnya memuat AGENTS.md dan mengenali kedua video, jadi penilaiannya tidak sepenuhnya buta. Beda per adegan dan korelasinya dengan nilai jadi: belum ada (tidak sampai juri penuh).
