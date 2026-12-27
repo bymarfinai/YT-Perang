@@ -6,6 +6,7 @@
 |---|---|
 | `motion/kit/resep-kamera.js` | 21 sudut khas dari BIDIKAN episode 039–053 yang disetujui, jadi fungsi `RK.<nama>({a, b, …})` yang mengembalikan `t → {p, s, fov, goyang, bebas, miring}` untuk `bidikanDari`. Cek angka: `node motion/kit/resep-kamera.js uji` |
 | `motion/kit/resep-suasana.js` | 25 suasana: baris PALET yang disalin dari episode asal, laut (tampak, tinggi ombak), kit yang perlu dipasang, salju/api/asap, dan `bunyi`. `RS.pasang()` lalu `EP.pal = n => 'malam-laut'` |
+| `motion/kit/racikan.py`, `pratinjau-suara.py` + `.html` | 89 bunyi per kejadian hasil panen 043–055 (`tembok_runtuh(C, t)`, `detak(C, a, z)`, …); halaman untuk mendengar dan menilai semua 158 bunyi |
 | `motion/kit/suasana.py` | bunyi latar per resep: `latar(C, 'malam-laut', a, z)`, plus bunyi hasil panen 043–053 (dengung torpedo, bilah heli, tank jalan, lonceng baja, …) |
 | `contoh-kamera.md` | kode BIDIKAN asli per resep (angka lokal, pembungkus koordinat episode), untuk menyalin rasa aslinya |
 | `asal.json` | tiap adegan 039–053 (nomor = kunci `skor.json`) → resep kamera dan suasana yang dipakai. Katalog memakainya untuk nilai rata-rata per resep |

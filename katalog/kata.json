@@ -1,6 +1,7 @@
 {
   "_": "Kata cari tambahan untuk katalog/katalog.cjs. kata: kata di nama/kunci → kata lain yang juga boleh dipakai mencari (Indonesia ↔ Inggris). kelompok: awalan kunci GLB → nama kelompok kalau generatornya tidak menulis kelompok. ket: keterangan tambahan per 'jenis|kunci'. status: awalan letak berkas → status persetujuan.",
   "kata": {
+    "pintu": ["door"], "lonceng": ["bell"], "peluit": ["whistle", "horn"], "dentuman": ["boom", "impact"], "tembok": ["wall"], "runtuh": ["collapse"], "selongsong": ["shell casing", "casing"], "kokang": ["reload", "cock"], "pensil": ["pencil"], "burung": ["bird"], "alarm": ["alarm"], "napas": ["breath"], "tetes": ["drip"], "menukik": ["dive"], "mental": ["ricochet"], "memantul": ["ricochet"], "parasut": ["parachute"], "gelembung": ["bubble"], "rantai": ["chain"], "meledak": ["explosion"],
     "kapal": ["ship", "boat", "vessel", "kapal laut"], "selam": ["submarine", "sub", "u-boat", "kapal selam"], "perusak": ["destroyer"], "penjelajah": ["cruiser"], "fregat": ["frigate"], "induk": ["carrier", "kapal induk"], "sekoci": ["lifeboat", "boat"], "rakit": ["raft"],
     "tank": ["tanker", "panzer", "armor", "lapis baja"], "panser": ["apc", "armored car", "lapis baja"], "truk": ["truck", "lorry"], "jip": ["jeep"], "mobil": ["car"], "kendaraan": ["vehicle"],
     "pesawat": ["plane", "aircraft", "airplane"], "pengebom": ["bomber", "b-17", "b-25"], "pemburu": ["fighter", "pesawat tempur"], "jet": ["jet", "pesawat"], "heli": ["helicopter", "helikopter", "chopper"], "drone": ["uav", "pesawat nirawak"],

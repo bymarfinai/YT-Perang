@@ -18,6 +18,7 @@ Buat satu episode motion seri Opa Jenderal (`<NNN>-<kunci>`) **sekali jadi**. Ja
 4. **Pakai yang sudah ada dulu, wajib.** Yang benar-benar tidak ada baru dibuat. **Mulai dari katalog pusat**: `node katalog/katalog.cjs cari <kata>` (Indonesia atau Inggris, mis. `cari kapal selam`, `cari --jenis kamera kokpit`, `cari --jenis suasana malam`) sebelum membuat sudut kamera, suasana, gerak, atau benda. Pencarian tercatat di `dist/katalog/cari.log` dan diperiksa `cek-resep.py` (055 ke atas). Daftar yang dicek ada di `PRODUKSI-CEPAT.md` §4:
    - **Sudut kamera:** `motion/kit/resep-kamera.js` (21 resep dari 039–053, `RK.<nama>({a, b, …})`, nilainya di katalog). Satu resep paling banyak 3 adegan per episode.
    - **Suasana:** `motion/kit/resep-suasana.js` (25 resep: cahaya, cuaca, warna, kabut, `bunyi` untuk `suasana.py`). Efek layar tidak diubah.
+   - **Bunyi:** `node katalog/katalog.cjs cari --jenis suara <kata>` → `motion/kit/racikan.py` (89 kejadian berlapis: `tembok_runtuh(C, t)`, `pintu_jebol(C, t)`, `detak(C, a, z)`, …), `suasana.py` (latar), `suara.py` (bunyi tunggal). Racikan baru yang bisa dipakai lagi ditulis sebagai fungsi di `racikan.py`, bukan langsung di `sfx.py`.
    - **Benda:** `qa/eps<NNN>/ASET-<NNN>.md` dan `lembar.jpg` (disetujui user, jangan diubah) → `stok-cerita.mjs`, `stok-alutsista.mjs`, `stok-perang.mjs` → `ls assets/forma`. Aset baru mengikuti `tools/forma/PANDUAN-ASET.md`.
    - **Dunia:** kit `laut`, `langit`, `alam`, `medan`, `vegetasi`, `lingkungan`, `efek`, `genang`, `bawahlaut` (air dalam 046), `salju` (ladang salju 044).
    - **Orang:** tentara stok, `orang-tripo` (20), `orang-tambahan` (62), `barang-tangan`.
@@ -35,7 +36,8 @@ Buat satu episode motion seri Opa Jenderal (`<NNN>-<kunci>`) **sekali jadi**. Ja
    Kalimat naskah jangan dipotong atau ditulis ulang.
 6. **Mutu:**
    - kartu skor `motion/KARTU-SKOR.md` minimal 9. **Alur juri baru (user, 27 Des):** rencana tulisan tidak dinilai; lembar kasar dinilai juri dengan paling banyak 2 revisi; versi jadi dinilai penuh satu kali dengan 1 revisi (hanya adegan yang diubah). Masih di bawah 9 = tutup, lapor ke user adegan mana dan kurang berapa;
-   - tiap revisi didahului `juri.py jalan <EP> --pilih …` dengan perkiraan **≥ 9,3**; yang besar dulu (adegan bernilai 0, sudut berani 50%, kejadian lemah, adegan mirip), bukan yang murah;
+   - **kejadian kunci wajib sudah terlihat di lembar kasar**, walau bentuknya kasar: api mengecil sampai padam, perban terpasang, benda patah dua, orang roboh. Yang boleh menyusul hanya efek halus. Sebelum memanggil juri, sebutkan sendiri apa yang berubah dari gambar awal ke akhir tiap adegan; tidak bisa disebut = belum siap;
+   - tiap revisi didahului `juri.py jalan <EP> --pilih …` dengan perkiraan **≥ 9,3** dan **paling banyak 8 adegan**; perkiraannya memakai nilai yang dijanjikan juri di usulnya, jadi kerjakan persis yang diusulkan; yang besar dulu (adegan bernilai 0, sudut berani 50%, kejadian lemah, adegan mirip), bukan yang murah;
    - **muka tokoh bernama boleh tampil** di jalur B, juga dari depan, seperti Audie Murphy di 044 (disetujui user). Jangan disembunyikan: di 054 muka Lightoller disembunyikan dan kedua juri menurunkan nilainya. Catatan lama yang melarangnya sudah tidak berlaku;
    - tangan menggenggam lewat `pegang()`, `cek-tembus.cjs <EP> --tangan 48` tanpa NEMBUS;
    - setengah adegan bersudut berani (`motion/SUDUT.md`);
@@ -57,5 +59,6 @@ Buat satu episode motion seri Opa Jenderal (`<NNN>-<kunci>`) **sekali jadi**. Ja
 
 - 27 Des, 055: skill dan resep saja, tanpa kartu skor dan juri, dinilai user 4 (Opus 5.5, ±40 menit, 19 temuan tembus dibiarkan). Kartu skor dan juri jangan dilewati.
 - 27 Des, 054: rencana tulisan lulus 9,3, videonya 8,0 lalu 8,2. Revisinya cuma membetulkan tangan di adegan 2 dan 10, sedangkan kejadian adegan 16, kemiripan adegan 18 dengan 7, dan sudut berani 42% dibiarkan. Karena itu ada juri lembar kasar dan "jalan ke 9".
+- 27 Des, 055 alur baru: lembar kasar 6,8, lalu 8,1, lalu 8,1. Perkiraan `jalan` 9,53 dan 10,67 meleset karena menganggap semua pilihan jadi 2, dan putaran terakhir memilih hampir semua adegan. Juri tetap mencatat luka, api padam, dan patah dua tidak terlihat. Karena itu perkiraan sekarang dari usul juri, batasnya 8 adegan, dan kejadian kunci wajib ada di lembar kasar.
 - **055 (dibuat ulang) adalah uji ukur alur juri baru.** Catat `/token` di awal dan akhir tiap tahap (juri lembar kasar, juri penuh, revisi), jalankan `juri.py banding <EP>` sesudah juri penuh, lalu isi tabelnya di `motion/STATUS-NILAI.md`. Juri penuh jangan dikurangi sebelum ada buktinya.
 - 27 Des, 054: sesi memotong naskah sendiri dan membuat ulang narator (70 → 58,7 dtk). User membiarkannya untuk 054, tapi episode berikutnya jangan begitu (lihat no. 5).

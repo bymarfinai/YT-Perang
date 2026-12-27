@@ -3,9 +3,9 @@
 Dipanggil gerbang.sh (hanya peringatan). Pakai: motion/tools/cek-panen.py <EP> [--ketat]  (--ketat: keluar 1 kalau ada temuan)
 Yang dicari:
   - fungsi atau konstanta besar di scene.ed / ep.src (>= 600 huruf, atau >= 300 huruf dan memakai THREE/shader) yang namanya belum ada di motion/kit
-  - def di sfx.py yang belum ada di motion/kit/suara.py atau suasana.py
+  - def di sfx.py yang belum ada di motion/kit/suara.py, suasana.py, atau racikan.py; juga tumpukan 4 bunyi ke atas di detik yang sama yang belum jadi fungsi
   - klip racikan di tentara.json (opsi duduk/pegang) — sudah terbaca katalog, cukup diberi nama yang jelas
-Panen = SALIN ke motion/kit/<nama>.js atau suasana.py (penanda /*@KIT nama*/), catat asalnya di kepala berkas, lalu jalankan node katalog/katalog.cjs. Episode yang sudah ditutup tidak diubah."""
+Panen = SALIN ke motion/kit/<nama>.js (gambar), racikan.py atau suasana.py (bunyi) (penanda /*@KIT nama*/), catat asalnya di kepala berkas, lalu jalankan node katalog/katalog.cjs. Episode yang sudah ditutup tidak diubah."""
 import glob, json, os, re, sys
 R = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../..'))
 EP = sys.argv[1] if len(sys.argv) > 1 else ''
@@ -28,7 +28,11 @@ if src:
 sp = os.path.join(d, 'sfx.py')
 if os.path.exists(sp):
     for n in re.findall(r'^def\s+(\w+)', open(sp, errors='ignore').read(), re.M):
-        if n not in nama_kit and n not in ('main', 'tulis', 'jalan'): temu.append(f'suara {n:<22} (sfx.py) belum ada di suara.py / suasana.py')
+        if n not in nama_kit and n not in ('main', 'tulis', 'jalan'): temu.append(f'suara {n:<22} (sfx.py) belum ada di suara.py / suasana.py / racikan.py')
+    for l in open(sp, errors='ignore').read().split('\n'):   # satu kejadian berlapis yang ditulis langsung
+        if re.match(r'\s*(#|def )', l): continue
+        for w in set(re.findall(r'\bC\(([A-Za-z_]\w*)', l)):
+            if len(re.findall(r'\bC\(' + w + r'\b', l)) >= 4: nm = re.findall(r"'([^']{3,40})'\)", l); temu.append(f"suara lapis {w:<16} (sfx.py) {', '.join(nm[:3])}: kalau bisa dipakai lagi, jadikan fungsi di racikan.py")
 tj = os.path.join(d, 'tentara.json')
 if os.path.exists(tj):
     try:

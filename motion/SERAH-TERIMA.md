@@ -174,7 +174,7 @@ Versi pertama 041–048 (sesi lain) ditolak user: pesawat menembus kapal, pesawa
    - Wajib `node motion/tools/cek-titik.cjs <EP>` sampai 0 temuan. Alat ini meniru kartu grafis paling ketat dan menyebut bahan sumbernya.
    - Penyebab yang pernah terjadi: normal kosong (isi dengan (0, 1, 0)), dan `pow()` dari angka minus tipis di laut saat kamera melihat lurus ke bawah. Di shader, selalu `pow(max(x, 0.), …)`.
    - `seri.js` punya pengaman yang menahan titik rusak supaya tidak melebar. Sumbernya tetap harus dibetulkan.
-8. **Suara:** pakai `motion/kit/suara.py` (butuh venv numpy + scipy di luar repo), contoh `motion/episodes/041-tanker-ohio/sfx.py`. Tiap bunyi menempel ke kejadian yang terlihat, benda yang lewat pakai `lewat()`. Sesudahnya tetap `sfx-heboh.sh` lalu `cek-campur.py`.
+8. **Suara:** pakai `motion/kit/racikan.py` (kejadian berlapis siap pakai), `suasana.py`, dan `suara.py` (cari: `node katalog/katalog.cjs cari --jenis suara <kata>`; butuh venv numpy + scipy di luar repo), contoh `motion/episodes/041-tanker-ohio/sfx.py`. Tiap bunyi menempel ke kejadian yang terlihat, benda yang lewat pakai `lewat()`. Sesudahnya tetap `sfx-heboh.sh` lalu `cek-campur.py`.
 9. **Laut, asap, api, semburan air:** `motion/kit/laut.js`, jangan membuat lagi dari nol. Pasang `/*@KIT langit*/` tepat sebelum `/*@KIT laut*/`, karena laut memantulkan awannya.
    - Langit lain: `panggang-langit.py langit <nama> …` (awan-<nama>.webp), pilih dengan baris `// langit: <nama>` di ep.src. Arah, kepekatan, dan terangnya per adegan lewat `AWANU.uAwan`.
    - Benda tepat di bawah permukaan (torpedo): `LAUTU.uSosok`, bukan mesh yang ditenggelamkan. Ombak melengkung, jadi benda lurus akan timbul-tenggelam.
