@@ -219,6 +219,23 @@ Resep `tools/tripo/racik/duduk.js`. Semua sekali main kecuali `tidur` dan `terba
 - **Batasan**: `duduk_kursi` di tokoh tebal atau bermantel (`opa`, `raja`, 66, 99): paha atau mantel masuk dudukan 2,2 cm. Mengangkat badan membuat telapak melayang, jadi tidak dipakai. Untuk tokoh seperti ini pakai kursi lebih tinggi atau bidikan yang menutup dudukan.
 - Perbaikan 27 Des 2026 untuk semua racikan: tinggi sol kiri dan kanan dipisah (`K.a0s`). Sebelumnya telapak kiri melayang ±1 cm saat diam. Klip kelompok 1 sudah diracik ulang.
 
+
+### Kelompok 3: dua orang (27 Des 2026, belum disetujui user)
+Resep `tools/tripo/racik/dua.js`. Tiap gerak terdiri dari dua klip dengan titik asal yang sama: `<nama>_a` (tokoh utama, di asal, menghadap +z) dan `<nama>_b` (pasangan). Di adegan, pasang kedua tokoh di titik asal yang sama dan putar kedua klip bersamaan. Klip `_a` membawa `meta.pasangan` (galeri memutar keduanya) dan `meta.sentuh` (bagian yang memang bersentuhan, tidak dihitung tembus).
+
+| Gerak | Isi |
+|---|---|
+| `salaman` (4,2 dtk) | berhadapan 84 cm, tangan kanan saling genggam, digoyang tiga kali, dilepas |
+| `serah_terima` (4,4 dtk) | berhadapan 95 cm; peti kecil (26×14×30 cm, ada di klip) disodorkan dari bawah, dipegang berdua sebentar, lalu ditarik penerima ke dada |
+| `menuntun` (siklus 1,2 dtk, 0,5 m/dtk) | `_a` jalan di depan sambil menggandeng tangan kiri `_b` ke belakang dan menoleh; `_b` 45 cm di belakang, 46 cm di kanan |
+| `memapah` (siklus 1,4 dtk, 0,44 m/dtk) | `_b` jalan terseok (kaki kanan luka) di kanan `_a`, lengan kiri merangkul bahu, tangan kanan di perut; tangan kanan `_a` menahan pinggang belakang `_b` |
+| `bopong` (siklus 1,4 dtk, 0,31 m/dtk) | `_a` membopong `_b` di depan dada: lengan kanan di bawah lutut, lengan kiri di punggung; `_b` telentang miring, lengan kanan merangkul bahu, lengan kiri terkulai. `bopong_b` juga membawa `meta.pasangan`, jadi diuji timbal balik (ransel `_b` terhadap `_a`) |
+
+- Menggendong di punggung sudah dicoba dan **tidak dipakai**: ransel cetakan membuat yang digendong terlalu jauh di belakang, jadi kelihatan seperti berdiri. Diganti `bopong`.
+- Uji 27 Des 2026: semua lulus di cetakan, `pejuang`, `inggris`, `baret`, `raja` (59), dan 66. **Batasan**: `memapah` di `opa`, tanda pangkat di bahu kena lengan teman (4,5 cm); `bopong` di 99, kepala besar kena lengan teman (3,6 cm); `bopong_b` dengan `opa` sebagai yang dibopong, mantel kena lengan penopang (3 cm).
+- Tokoh pasangan di galeri tampil tanpa muka (tampilan galeri saja).
+- Perbaikan alat: galeri memasang tokoh pasangan berurutan (dulu dua panggilan bersamaan membuat dua tokoh pasangan dan uji membaca yang diam); `K.putarAsal(yaw, C)` memutar seluruh pose di sekitar titik C; `K.tertinggi()`.
+
 ## Urutan per frame
 ```js
 const GL = YTGerakLapis, R = GL.rig(THREE, model);

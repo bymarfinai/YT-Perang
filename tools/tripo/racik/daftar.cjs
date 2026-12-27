@@ -2,7 +2,7 @@
    nama klip: [berkas resep di racik/, fungsi di window.__racik, opsi, klip bahan tambahan selain walk + idle] */
 const r = (f, fn, o = {}, bahan = [], info) => [f, '__racik.' + fn, o, bahan, info];
 const Pk = (k, f) => (nama, catatan) => ({ k, nama, catatan: catatan + ' Racikan tanpa kredit (racik/' + f + '), belum disetujui user.' });
-const P = Pk('lokomosi', 'pindah.js'), PD = Pk('diam', 'duduk.js');
+const P = Pk('lokomosi', 'pindah.js'), PD = Pk('diam', 'duduk.js'), PS = Pk('sosial', 'dua.js');
 module.exports = {
   jalan_mundur: r('pindah.js', 'mundur', {}, [], P('jalan mundur', 'Melangkah mundur 32 cm per langkah, bola kaki mendarat dulu, lengan berayun kecil. Berulang di tempat, laju di `laju`.')),
   geser_kiri: r('pindah.js', 'samping', { arah: 'kiri' }, [], P('melangkah ke samping kiri', 'Kaki kiri menjauh 28 cm, kaki kanan menyusul (1 dtk per langkah). Berulang di tempat, laju di `laju` (m per klip).')),
@@ -27,4 +27,14 @@ module.exports = {
   berbaring: r('duduk.js', 'berbaring', {}, [], PD('berbaring dari berdiri', 'Kebalikan bangun_berbaring: jongkok, duduk, lalu rebah telentang.')),
   tidur: r('duduk.js', 'tidur', {}, [], PD('tidur miring', 'Rebah di sisi kanan (kepala ke −x), lutut ditekuk, tangan kanan di bawah kepala; napas pelan. Berulang 4 dtk.')),
   terbaring_luka: r('duduk.js', 'terbaringLuka', {}, [], PD('terbaring luka', 'Telentang, lutut kanan ditekuk dan bergoyang, tangan kanan menekan perut, tangan kiri mencengkeram tanah, kepala berpaling. Berulang 3,2 dtk.')),
+  salaman_a: r('dua.js', 'salaman', { peran: 'a' }, [], PS('bersalaman (tokoh utama)', 'Dua orang berhadapan 84 cm: tangan kanan bertemu di tengah, digoyang tiga kali, lalu dilepas. Pasangannya salaman_b di titik asal yang sama.')),
+  salaman_b: r('dua.js', 'salaman', { peran: 'b' }, [], PS('bersalaman (pasangan)', 'Pasangan salaman_a: berdiri di z 0,84 menghadap −z.')),
+  serah_terima_a: r('dua.js', 'serahTerima', { peran: 'a' }, [], PS('serah-terima (tokoh utama)', 'Menyodorkan peti kecil dengan dua tangan; pasangan menyambut, keduanya memegang sebentar, lalu dilepas. Peti ada di klip. Pasangannya serah_terima_b.')),
+  serah_terima_b: r('dua.js', 'serahTerima', { peran: 'b' }, [], PS('serah-terima (pasangan)', 'Pasangan serah_terima_a: menyambut peti dan menariknya ke dada.')),
+  menuntun_a: r('dua.js', 'menuntun', { peran: 'a' }, [], PS('menuntun (tokoh utama)', 'Berjalan di depan sambil menggandeng tangan pasangan dengan tangan kanan ke belakang, menoleh ke belakang. Berulang 1,2 dtk, 0,5 m/dtk. Pasangannya menuntun_b.')),
+  menuntun_b: r('dua.js', 'menuntun', { peran: 'b' }, [], PS('menuntun (pasangan)', 'Pasangan menuntun_a: mengikuti 45 cm di belakang dan 46 cm di kanan, tangan kiri digandeng.')),
+  memapah_a: r('dua.js', 'memapah', { peran: 'a' }, [], PS('memapah (tokoh utama)', 'Berjalan pelan memapah teman yang terluka di kanannya; tangan kanan menahan pinggang belakang teman. Berulang 1,4 dtk, 0,44 m/dtk. Pasangannya memapah_b.')),
+  memapah_b: r('dua.js', 'memapah', { peran: 'b' }, [], PS('memapah (yang dipapah)', 'Pasangan memapah_a: jalan terseok (kaki kanan luka) 44 cm di kanan, lengan kiri merangkul bahu, tangan kanan memegang perut.')),
+  bopong_a: r('dua.js', 'bopong', { peran: 'a' }, [], PS('membopong teman luka (tokoh utama)', 'Berjalan pelan membopong teman di depan dada: lengan kanan di bawah lutut, lengan kiri menahan punggung. Berulang 1,4 dtk, 0,31 m/dtk. Pasangannya bopong_b.')),
+  bopong_b: r('dua.js', 'bopong', { peran: 'b' }, [], PS('dibopong (pasangan)', 'Pasangan bopong_a: telentang miring di lengan, kepala di kiri yang membopong, lengan kanan merangkul leher, lengan kiri terkulai.')),
 };
