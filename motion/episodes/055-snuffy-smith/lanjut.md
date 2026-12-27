@@ -1,15 +1,14 @@
-# Lanjut 055 Snuffy Smith (34 dtk), dari Tahap 1 ke Tahap 2
+# Lanjut 055 Snuffy Smith (34 dtk)
 
-Branch `claude/eps-055-dua-tahap`. Tahap 1 selesai 27 Des 2026. Tahap 2 cukup membaca `motion/PANDUAN.md`, berkas ini, dan `rencana.md`. Di container baru: PANDUAN §1, lalu `motion/tools/siapkan.sh 055-snuffy-smith`. 055 yang lama (branch lain) jangan dibuka atau disalin (permintaan user).
+Branch `claude/eps-055-dua-tahap`. Kedua tahap selesai 27 Des 2026. Revisi cukup membaca `motion/PANDUAN.md`, berkas ini, dan `rencana.md`. Di container baru: PANDUAN §1, lalu `motion/tools/siapkan.sh 055-snuffy-smith`. 055 yang lama (branch lain) jangan dibuka atau disalin (permintaan user).
 
 ## Sudah jadi
 - 10 adegan di `scene.ed`, semua kejadian kunci kelihatan di lembar potret. Durasi 34,3 dtk, suara sudah digeser 0,4 dtk.
 - `cek-tembus`: NEMBUS 0, TAKSAMPAI 0. `ukur-ruang`: 12/12 muat, ukuran badan 100% (sm 1,62 m, lk 1,68 m). `cek-alur`: cocok.
 - Putaran betulkan Tahap 1: 2 dari 2 (habis), ditambah 3 koreksi kecil khusus nembus sebelum potret terakhir.
 
-## Belum
-- Semua isi Tahap 2: suara dan efek bunyi, `gerbang.sh`, pratinjau HTML. User baru dikirimi lembar potret Tahap 1; belum ada jawaban.
-- Sisa `cek-tembus` di luar NEMBUS: MELAYANG di `menara` (kaki menggantung di dalam bola, jok bola disembunyikan karena dibelah), SILANG di `api` dan `meletus` (bawaan klip `scared_02`, lengan didekap), KAKU di `balut`.
+## Tahap 2 selesai (27 Des), menunggu jawaban user
+Gerbang: GAGAL 0, LEMAH 4 (adegan 2: orang kecil dan isinya sedikit berubah; adegan 3: awal mirip akhir; adegan 7: berdiri lalu berhenti mendadak). Suara: median 12,5 dB, 4 dari 89 kata di bawah 0 dB, tidak pecah; dibuat dengan `PLAFON=.90 motion/tools/suara.sh 055-snuffy-smith`, waktunya dari `waktu.json`. Belum dicek: kelancaran di HP user.
 
 ## Yang lemah, sudah dibetulkan sebelum Tahap 2 (permintaan user, 27 Des)
 Parasut tidak bertumpuk, tiang bola disembunyikan dan api memenuhi ruang tengah, semprotan putih (`putih: 2.3` di PUF: di atas 1 = lebih terang), gulungan perban kelihatan, letupan peluru diberi kilat dan garis peluru. NEMBUS tetap 0.

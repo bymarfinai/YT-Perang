@@ -35,6 +35,7 @@ raih(SM, 'Left', titik, {jari, telapak, siku});     //    menyentuh atau menyang
 | `EFEK.guncang(t, [[detik, x, z, s]], cam)` | guncangan kamera |
 | `kenaMesin(d, titik, arah, {s})` · `lempar('kaca' \| 'selongsong', u, n, …)` · `rentetan(w, a, b, rps, …)` | benda kena tembak · pecahan melayang · senapan mesin |
 | `asapTerus(t, n, benih, sumber, o)` · `API.push(x, y, z, lebar, tinggi, benih, kuat)` · `semprotAir(…)` | asap · api · air dari selang |
+| `/*@KIT darurat*/` → `DARURAT.kepal(A)` · `.parasut()` + `.buka(g, u)` · `.semprot(t, asal, arah, k)` · `.perban().lilit(siku, tangan, k)` | ketakutan tanpa lengan menyilang · parasut mengembang · semburan pemadam · perban melilit (dari 055) |
 | `ombakH(x, z, t)` | tinggi air; kapal dan perahu ikut |
 | `alam(MD, {…})`, `AL.jejakLangkah`, `AL.kawah`, `AL.tanam` | tanah, jejak, kawah, pohon (kepala `alam.js` kalau adegannya di darat) |
 
