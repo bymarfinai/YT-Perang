@@ -32,6 +32,17 @@
    "sudut_perkiraan": 1.0,
    "boleh": true,
    "waktu": "2026-12-27 04:34"
+  },
+  {
+   "gerbang": "kasar",
+   "ke": 4,
+   "dari_nilai": 8.15,
+   "dari_skor_riwayat": 2,
+   "pilih": "F,G,H,J,16:ABCDES,19:ABCDES,18:ABCDE,9:ABCDES,15:ABCDES,1:ACS,2:CD,17:ACD,12:BC,11:D,10:BE,3:AC,6:AB,13:BCDE,8:CD,7:BS",
+   "perkiraan": 10.67,
+   "sudut_perkiraan": 0.79,
+   "boleh": true,
+   "waktu": "2026-12-27 04:43"
   }
  ]
 }
