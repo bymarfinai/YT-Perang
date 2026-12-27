@@ -136,6 +136,7 @@ const ASET = {
 };
 const OPSI = { 'merpati-pos': { px: 2048, uk: .3 }, 'merpati-pos-terbang': { px: 2048, uk: .4 }, 'keranjang-merpati': { px: 1536, uk: .4 }, 'rumah-merpati': { besar: true, px: 2048 } };
 export const ARGONNE = ASET;
+export const DATA = Object.fromEntries(Object.keys(ASET).map(k => [k, {}]));   // supaya terdaftar di stok-cerita.mjs (27 Des 2026)
 const utama = process.argv[1] && process.argv[1].endsWith('kit-argonne.mjs');
 if (utama) for (const k of process.argv.length > 2 ? process.argv.slice(2) : Object.keys(ASET)) {
   const L = ASET[k](), bagian = Object.fromEntries(L.filter(x => x[3]).map(x => [x[0], x[3]]));
