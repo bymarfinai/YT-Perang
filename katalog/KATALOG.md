@@ -14,6 +14,8 @@ Nilai resep: dari `motion/resep/asal.json` (adegan 039–053 yang memakai resep 
 
 | Jenis | Di main | Hanya di cabang |
 |---|---|---|
+| [Resep kamera (sudut khas)](#resep-kamera-sudut-khas) | 0 | 21 |
+| [Resep suasana (cahaya, cuaca, warna, bunyi latar)](#resep-suasana-cahaya-cuaca-warna-bunyi-latar) | 0 | 25 |
 | [Benda 3D (GLB)](#benda-3d-glb) | 4239 | 40 |
 | [Komponen interior (isi-*)](#komponen-interior-isi) | 105 | 0 |
 | [Tokoh dan karakter stok](#tokoh-dan-karakter-stok) | 51 | 0 |
@@ -21,10 +23,10 @@ Nilai resep: dari `motion/resep/asal.json` (adegan 039–053 yang memakai resep 
 | [Tentara racikan episode](#tentara-racikan-episode) | 185 | 75 |
 | [Barang di tangan](#barang-di-tangan) | 46 | 0 |
 | [Gerak (PUSTAKA-GERAK.md)](#gerak-pustaka-gerak-md) | 205 | 8 |
-| [Kit dunia dan efek (motion/kit)](#kit-dunia-dan-efek-motion-kit) | 53 | 7 |
+| [Kit dunia dan efek (motion/kit)](#kit-dunia-dan-efek-motion-kit) | 53 | 18 |
 | [Efek suara (suara.py)](#efek-suara-suara-py) | 24 | 0 |
 | [Tekstur hasil hitungan sendiri](#tekstur-hasil-hitungan-sendiri) | 8 | 0 |
-| [Alat](#alat) | 71 | 1 |
+| [Alat](#alat) | 71 | 4 |
 
 ## Baru di cabang, belum di main
 
@@ -32,6 +34,9 @@ Sudah dibuat sesi lain tapi belum digabung. Pakai dari cabangnya (`git show orig
 
 | Jenis | Nama | Kunci | Letak | Cabang |
 |---|---|---|---|---|
+| alat | RESEP KAMERA: sudut khas 039–053 jadi fungsi siap pakai (seri Opa Jenderal) | `resep-kamera.js` | `motion/kit/resep-kamera.js` | claude/pustaka-bersama |
+| alat | RESEP SUASANA: satu nama untuk cahaya, langit, kabut, laut, cuaca, dan bunyi la… | `resep-suasana.js` | `motion/kit/resep-suasana.js` | claude/pustaka-bersama |
+| alat | Cek panen py | `motion/tools/cek-panen.py` | `motion/tools/cek-panen.py` | claude/pustaka-bersama |
 | alat | Bangkai pesawat untuk 041: aset stok dipotong jadi beberapa keping, tiap keping… | `tools/forma/bangkai-pesawat.py` | `tools/forma/bangkai-pesawat.py` | claude/perang-041-048 |
 | gerak | duduk (tripo:sit + duduk) | `054:duduk` | `motion/episodes/054-lightoller-dunkirk/tentara.json` | claude/eps-054-lightoller-dunkirk |
 | gerak | dudukl (tripo:sit + duduk) | `054:dudukl` | `motion/episodes/054-lightoller-dunkirk/tentara.json` | claude/eps-054-lightoller-dunkirk |
@@ -41,13 +46,70 @@ Sudah dibuat sesi lain tapi belum digabung. Pakai dari cabangnya (`git show orig
 | gerak | semprot (tripo:idle + pegang) | `055:semprot` | `motion/episodes/055-snuffy-smith/tentara.json` | claude/eps-055-snuffy-smith |
 | gerak | tembak (tripo:idle + pegang) | `055:tembak` | `motion/episodes/055-snuffy-smith/tentara.json` | claude/eps-055-snuffy-smith |
 | gerak | turun (tripo:jump_down + tahan) | `054:turun` | `motion/episodes/054-lightoller-dunkirk/tentara.json` | claude/eps-054-lightoller-dunkirk |
+| kamera | Benda melayang lewat dekat lensa | `bendaKeLensa` | `motion/kit/resep-kamera.js` | claude/pustaka-bersama |
+| kamera | Dari atas ekor ke pengejar | `atasEkor` | `motion/kit/resep-kamera.js` | claude/pustaka-bersama |
+| kamera | Dari dalam tabung atau laras | `dalamTabung` | `motion/kit/resep-kamera.js` | claude/pustaka-bersama |
+| kamera | Dari hidung kaca pengebom | `hidungKaca` | `motion/kit/resep-kamera.js` | claude/pustaka-bersama |
+| kamera | Dari mata pelakunya | `mataPelaku` | `motion/kit/resep-kamera.js` | claude/pustaka-bersama |
+| kamera | Dari mata pilot | `mataPilot` | `motion/kit/resep-kamera.js` | claude/pustaka-bersama |
+| kamera | Di bawah perut yang menyapu lewat | `bawahPerut` | `motion/kit/resep-kamera.js` | claude/pustaka-bersama |
+| kamera | Di depan benda sambil menoleh ke belakang | `depanMenoleh` | `motion/kit/resep-kamera.js` | claude/pustaka-bersama |
+| kamera | Lawan di cermin kokpit | `cerminKokpit` | `motion/kit/resep-kamera.js` | claude/pustaka-bersama |
+| kamera | Lensa di tanah, benda lewat di atasnya | `lensaTanah` | `motion/kit/resep-kamera.js` | claude/pustaka-bersama |
+| kamera | Lewat celah atau lubang | `lewatCelah` | `motion/kit/resep-kamera.js` | claude/pustaka-bersama |
+| kamera | Lewat lingkaran bidikan lawan | `lewatBidikan` | `motion/kit/resep-kamera.js` | claude/pustaka-bersama |
+| kamera | Menempel di belakang benda yang melaju | `ikutBelakang` | `motion/kit/resep-kamera.js` | claude/pustaka-bersama |
+| kamera | Menunggang laras, melihat balik ke awak | `tungganLaras` | `motion/kit/resep-kamera.js` | claude/pustaka-bersama |
+| kamera | Menyusuri laras dari moncong ke muka penembak | `susurLaras` | `motion/kit/resep-kamera.js` | claude/pustaka-bersama |
+| kamera | Muka di balik kaca jarum | `balikKaca` | `motion/kit/resep-kamera.js` | claude/pustaka-bersama |
+| kamera | Mundur dari detail sampai semuanya terlihat | `mundurUngkap` | `motion/kit/resep-kamera.js` | claude/pustaka-bersama |
+| kamera | Naik lurus dari bawah | `naikLurus` | `motion/kit/resep-kamera.js` | claude/pustaka-bersama |
+| kamera | Potongan: dalam dan luar sekaligus | `potongan` | `motion/kit/resep-kamera.js` | claude/pustaka-bersama |
+| kamera | Tegak lurus dari atas | `tegakLurus` | `motion/kit/resep-kamera.js` | claude/pustaka-bersama |
+| kamera | Turun menembus geladak | `turunMenembus` | `motion/kit/resep-kamera.js` | claude/pustaka-bersama |
 | kit | // tiap frame; jarakTempuh (m) menentukan fase langkah, jadi telapak tidak seli… | `barisan.js:atur` | `motion/kit/barisan.js` | claude/perang-041-048 |
+| kit | jejak gelembung di belakang benda yang lewat (torpedo, baling-baling) | `bawahlaut.js:jejak` | `motion/kit/bawahlaut.js` | claude/pustaka-bersama |
+| kit | semburan gelembung sekali, u = detik sejak mulai (torpedo lepas, ledakan) | `bawahlaut.js:gelembungAwal` | `motion/kit/bawahlaut.js` | claude/pustaka-bersama |
 | kit | BARISAN JAUH: ratusan tentara stok yang berjalan, murah digambar | `barisan.js` | `motion/kit/barisan.js` | claude/perang-041-048 |
+| kit | BAWAH LAUT (dipanen dari 046 Venturer vs U-864, disetujui user 26 Des 2026) | `bawahlaut.js` | `motion/kit/bawahlaut.js` | claude/pustaka-bersama |
+| kit | Bunyi latar resep suasana (motion/kit/resep-suasana.js) + bunyi yang dulu ditul… | `suasana.py` | `motion/kit/suasana.py` | claude/pustaka-bersama |
+| kit | SALJU (dipanen dari 044 Audie Murphy, disetujui user 26 Des 2026) | `salju.js` | `motion/kit/salju.js` | claude/pustaka-bersama |
 | kit | SAMUDRA — laut lepas, tiang air, api & asap tebal, tali, jangkauan tangan (041,… | `samudra.js` | `motion/kit/samudra.js` | claude/perang-041-048 |
+| kit | → nama resep; RK.R[nama].nama / .ket / .asal keterangan. Lembar pratinjau: moti… | `resep-kamera.js:daftar` | `motion/kit/resep-kamera.js` | claude/pustaka-bersama |
+| kit | → {pal, laut, kit, bunyi, …}: pal = baris PALET; laut = {tampak, amp}; kit = ki… | `resep-suasana.js:pakai` | `motion/kit/resep-suasana.js` | claude/pustaka-bersama |
+| kit | semua resep masuk PALET dengan kuncinya sendiri ('malam-laut', 'kokpit', …), la… | `resep-suasana.js:pasang` | `motion/kit/resep-suasana.js` | claude/pustaka-bersama |
+| kit | tiap frame (opsional): LAUT.visible dan LAUTU.uAmp.value menurut resep; UK.uAir… | `resep-suasana.js:dunia` | `motion/kit/resep-suasana.js` | claude/pustaka-bersama |
+| kit | jejak satu orang berjalan lurus, sudah ada di belakang, bertambah di depan | `salju.js:jejakOrang` | `motion/kit/salju.js` | claude/pustaka-bersama |
+| kit | satu lubang kaki di salju (pakai AL dan TENTARA_LAJU dari episode) | `salju.js:lubangKaki` | `motion/kit/salju.js` | claude/pustaka-bersama |
 | kit | // lingkaran buih bekas bom | `samudra.js:jatuh` | `motion/kit/samudra.js` | claude/perang-041-048 |
 | kit | // opsional, maks 24 titik: jejak baling-baling yang MELENGKUNG; setengahLebar … | `samudra.js:atur` | `motion/kit/samudra.js` | claude/perang-041-048 |
 | kit | // tangan tentara stok ke titik tertentu (IK dua ruas) | `samudra.js:jangkau` | `motion/kit/samudra.js` | claude/perang-041-048 |
 | kit | LT.kapalMati(i) // buih di garis air + jejak di belakang; ukuran = SETENGAH pan… | `samudra.js:kapal` | `motion/kit/samudra.js` | claude/perang-041-048 |
+| suasana | Di bawah laut | `bawah-laut` | `motion/kit/resep-suasana.js` | claude/pustaka-bersama |
+| suasana | Di dalam badan pesawat | `kabin-pesawat` | `motion/kit/resep-suasana.js` | claude/pustaka-bersama |
+| suasana | Fajar di laut | `fajar-laut` | `motion/kit/resep-suasana.js` | claude/pustaka-bersama |
+| suasana | Fajar di padang | `padang-fajar` | `motion/kit/resep-suasana.js` | claude/pustaka-bersama |
+| suasana | Geladak terbakar | `geladak-terbakar` | `motion/kit/resep-suasana.js` | claude/pustaka-bersama |
+| suasana | Kabut hutan tempur | `kabut-hutan` | `motion/kit/resep-suasana.js` | claude/pustaka-bersama |
+| suasana | Kokpit di udara | `kokpit` | `motion/kit/resep-suasana.js` | claude/pustaka-bersama |
+| suasana | Lampu darurat merah | `darurat-merah` | `motion/kit/resep-suasana.js` | claude/pustaka-bersama |
+| suasana | Landasan siang | `landasan` | `motion/kit/resep-suasana.js` | claude/pustaka-bersama |
+| suasana | Langit tinggi | `langit-tinggi` | `motion/kit/resep-suasana.js` | claude/pustaka-bersama |
+| suasana | Laut kelabu, langit mendung | `kelabu-laut` | `motion/kit/resep-suasana.js` | claude/pustaka-bersama |
+| suasana | Lorong batu terang | `ruang-batu` | `motion/kit/resep-suasana.js` | claude/pustaka-bersama |
+| suasana | Malam di laut | `malam-laut` | `motion/kit/resep-suasana.js` | claude/pustaka-bersama |
+| suasana | Malam di padang | `malam-padang` | `motion/kit/resep-suasana.js` | claude/pustaka-bersama |
+| suasana | Padang siang terang | `padang-siang` | `motion/kit/resep-suasana.js` | claude/pustaka-bersama |
+| suasana | Pantai tropis siang | `pantai-tropis` | `motion/kit/resep-suasana.js` | claude/pustaka-bersama |
+| suasana | Ruang kantor lampu kuning | `kantor-lampu` | `motion/kit/resep-suasana.js` | claude/pustaka-bersama |
+| suasana | Ruang kapal kemasukan air | `ruang-banjir` | `motion/kit/resep-suasana.js` | claude/pustaka-bersama |
+| suasana | Ruang kendali kapal selam | `ruang-kapal-selam` | `motion/kit/resep-suasana.js` | claude/pustaka-bersama |
+| suasana | Salju siang kelabu | `salju-siang` | `motion/kit/resep-suasana.js` | claude/pustaka-bersama |
+| suasana | Salju terang tinggi | `salju-terang` | `motion/kit/resep-suasana.js` | claude/pustaka-bersama |
+| suasana | Senja di salju | `salju-senja` | `motion/kit/resep-suasana.js` | claude/pustaka-bersama |
+| suasana | Siang cerah di laut | `siang-laut` | `motion/kit/resep-suasana.js` | claude/pustaka-bersama |
+| suasana | Sore keemasan | `sore-emas` | `motion/kit/resep-suasana.js` | claude/pustaka-bersama |
+| suasana | Tabir asap keemasan | `tabir-asap` | `motion/kit/resep-suasana.js` | claude/pustaka-bersama |
 | tentara episode | anak w4 (041-tanker-ohio) | `041:w4` | `motion/episodes/041-tanker-ohio/tentara.json` | claude/perang-041-048 |
 | tentara episode | bapak w6 (041-tanker-ohio) | `041:w6` | `motion/episodes/041-tanker-ohio/tentara.json` | claude/perang-041-048 |
 | tentara episode | buruh w2 (041-tanker-ohio) | `041:w2` | `motion/episodes/041-tanker-ohio/tentara.json` | claude/perang-041-048 |
@@ -125,6 +187,62 @@ Sudah dibuat sesi lain tapi belum digabung. Pakai dari cabangnya (`git show orig
 | tentara episode | teknisi t2 (055-snuffy-smith) | `055:t2` | `motion/episodes/055-snuffy-smith/tentara.json` | claude/eps-055-snuffy-smith |
 
 Benda 3D yang hanya ada di cabang: 40 (claude/perang-041-048, claude/cool-newton-efx07v, claude/cozyclay-gerak); lihat `katalog.json`.
+
+## Resep kamera (sudut khas)
+
+| Nama | Kunci | Keterangan | Letak | Ada di |
+|---|---|---|---|---|
+| Benda melayang lewat dekat lensa | `bendaKeLensa` | dipakai 3 adegan (046, 051, 052), juri S 1,7 E 2,0, user 1,3, gabungan 1,4 · Kamera diam di samping lintasan; roda, bom, topi, atau selongsong terbang mendekat dan lewat persis di depan lensa · RK.bendaKeLensa({…}) | `motion/kit/resep-kamera.js` | cabang claude/pustaka-bersama |
+| Dari atas ekor ke pengejar | `atasEkor` | dipakai 1 adegan (052), juri S 2,0 E 2,0, user 2,0, gabungan 2,0 · Kamera di atas badan belakang menghadap ke belakang; ekor dan sirip di depan lensa, pengejar membesar di belakangnya · RK.atasEkor({…}) | `motion/kit/resep-kamera.js` | cabang claude/pustaka-bersama |
+| Dari dalam tabung atau laras | `dalamTabung` | dipakai 4 adegan (043, 046, 047, 050), juri S 2,0 E 2,0, user 1,0, gabungan 1,3 · Kamera di dalam tabung torpedo atau laras beralur, mulutnya bulat terang, lalu dunia di luar atau benda keluar lewat lensa · RK.dalamTabung({…}) | `motion/kit/resep-kamera.js` | cabang claude/pustaka-bersama |
+| Dari hidung kaca pengebom | `hidungKaca` | dipakai 5 adegan (042), belum dinilai juri, user 2,0, gabungan 2,0 · Kamera di dalam hidung kaca, rangka kaca membingkai layar, laut atau sasaran di bawah dan di depan · RK.hidungKaca({…}) | `motion/kit/resep-kamera.js` | cabang claude/pustaka-bersama |
+| Dari mata pelakunya | `mataPelaku` | dipakai 11 adegan (039, 043, 046, 049, 051, 053), juri S 1,9 E 1,8, user 1,3, gabungan 1,5 · Kamera di mata orang yang berbuat, tangannya sendiri masuk layar (menulis, turun tangga, memutar katup) · RK.mataPelaku({…}) | `motion/kit/resep-kamera.js` | cabang claude/pustaka-bersama |
+| Dari mata pilot | `mataPilot` | dipakai 7 adegan (042, 051, 052), juri S 1,8 E 1,3, user 1,7, gabungan 1,8 · Kamera di mata pilot menghadap kaca depan, panel dan bingkai kanopi di layar, cakrawala ikut miring saat pesawat berbelok · RK.mataPilot({…}) | `motion/kit/resep-kamera.js` | cabang claude/pustaka-bersama |
+| Di bawah perut yang menyapu lewat | `bawahPerut` | dipakai 10 adegan (041, 046, 048, 051, 052, 053), juri S 1,4 E 1,8, user 1,1, gabungan 1,2 · Kamera rendah di bawah jalur pesawat atau kapal; perut, roda, ruang bom menutup layar saat lewat di atas · RK.bawahPerut({…}) | `motion/kit/resep-kamera.js` | cabang claude/pustaka-bersama |
+| Di depan benda sambil menoleh ke belakang | `depanMenoleh` | dipakai 1 adegan (048), juri S 2,0 E 2,0, user 1,0, gabungan 1,3 · Kamera terbang di depan peluru atau pesawat, melihat ke belakang: benda itu dan penembaknya di belakang · RK.depanMenoleh({…}) | `motion/kit/resep-kamera.js` | cabang claude/pustaka-bersama |
+| Lawan di cermin kokpit | `cerminKokpit` | dipakai 1 adegan (052), juri S 2,0 E 1,0, user 2,0, gabungan 2,0 · Kamera dekat sekali ke cermin di bingkai kanopi; yang terlihat di cermin adalah pengejar di belakang. Cermin pantul dipasang di episode · RK.cerminKokpit({…}) | `motion/kit/resep-kamera.js` | cabang claude/pustaka-bersama |
+| Lensa di tanah, benda lewat di atasnya | `lensaTanah` | dipakai 10 adegan (044, 045, 047, 053), juri S 1,6 E 1,9, user 1,0, gabungan 1,2 · Kamera ditanam di tanah, salju, air, atau landasan, menengadah: rantai tank, kolong truk, sepatu bot, atau roda pesawat lewat di atas lensa · RK.lensaTanah({…}) | `motion/kit/resep-kamera.js` | cabang claude/pustaka-bersama |
+| Lewat celah atau lubang | `lewatCelah` | dipakai 15 adegan (041, 044, 045, 046, 047, 048, 049, 050, 051), juri S 1,8 E 1,8, user 1,1, gabungan 1,3 · Kamera tepat di balik celah intip, jari-jari roda, lubang pintu, palka, atau laci: bingkai gelap di tepi, yang dilihat di tengah · RK.lewatCelah({…}) | `motion/kit/resep-kamera.js` | cabang claude/pustaka-bersama |
+| Lewat lingkaran bidikan lawan | `lewatBidikan` | dipakai 2 adegan (052), juri S 2,0 E 1,5, user 2,0, gabungan 2,0 · Kamera di mata penembak lawan, sasaran bergoyang di dalam lingkaran bidik lalu masuk ke tengah. Cincin bidik dipasang di episode · RK.lewatBidikan({…}) | `motion/kit/resep-kamera.js` | cabang claude/pustaka-bersama |
+| Menempel di belakang benda yang melaju | `ikutBelakang` | dipakai 9 adegan (039, 041, 042, 046, 047, 048, 051, 052), juri S 1,4 E 1,4, user 1,4, gabungan 1,4 · Kamera menempel tepat di belakang torpedo, peluru, bom, atau burung; dunia lewat, benda itu tetap di tengah sampai kena · RK.ikutBelakang({…}) | `motion/kit/resep-kamera.js` | cabang claude/pustaka-bersama |
+| Menunggang laras, melihat balik ke awak | `tungganLaras` | dipakai 4 adegan (043, 044, 046, 048), juri S 2,0 E 1,8, user 1,0, gabungan 1,3 · Kamera di atas ujung laras atau ujung benda, menghadap ke belakang: laras memanjang ke awaknya yang membidik · RK.tungganLaras({…}) | `motion/kit/resep-kamera.js` | cabang claude/pustaka-bersama |
+| Menyusuri laras dari moncong ke muka penembak | `susurLaras` | dipakai 2 adegan (044, 047), juri S 1,0 E 1,5, user 1,0, gabungan 1,0 · Kamera mulai di depan moncong, bergeser menyusuri laras sampai muka penembak di ujungnya · RK.susurLaras({…}) | `motion/kit/resep-kamera.js` | cabang claude/pustaka-bersama |
+| Muka di balik kaca jarum | `balikKaca` | dipakai 3 adegan (043, 046, 053), juri S 2,0 E 2,0, user 1,0, gabungan 1,3 · Kamera di balik kaca alat ukur: jarum dan angka besar di depan, muka orang yang membacanya di belakang · RK.balikKaca({…}) | `motion/kit/resep-kamera.js` | cabang claude/pustaka-bersama |
+| Mundur dari detail sampai semuanya terlihat | `mundurUngkap` | dipakai 7 adegan (041, 044, 045, 052, 053), juri S 1,3 E 1,5, user 1,1, gabungan 1,2 · Mulai dari detail kecil memenuhi layar (kabel bom, muka di jendela), mundur terus sampai keadaan besarnya terungkap · RK.mundurUngkap({…}) | `motion/kit/resep-kamera.js` | cabang claude/pustaka-bersama |
+| Naik lurus dari bawah | `naikLurus` | dipakai 3 adegan (039, 044), juri S 1,5 E 2,0, user 1,3, gabungan 1,4 · Kamera naik tegak dari satu titik (lubang, menara), terus menatap titik itu sampai keadaan di sekelilingnya terlihat · RK.naikLurus({…}) | `motion/kit/resep-kamera.js` | cabang claude/pustaka-bersama |
+| Potongan: dalam dan luar sekaligus | `potongan` | dipakai 4 adegan (041, 045, 047, 050), juri S 1,7 E 1,7, user 1,3, gabungan 1,4 · Kamera tegak lurus ke bidang potong (dinding tank, tangki kapal): luar kena tembak, dalam orangnya selamat · RK.potongan({…}) | `motion/kit/resep-kamera.js` | cabang claude/pustaka-bersama |
+| Tegak lurus dari atas | `tegakLurus` | dipakai 8 adegan (043, 045, 046, 048, 049, 050, 053), juri S 1,3 E 1,8, user 1,0, gabungan 1,1 · Kamera tepat di atas, menghadap lurus ke bawah: bentuk dan bayangan benda masuk pas ke tempatnya (dok, geladak, lingkaran jejak) · RK.tegakLurus({…}) | `motion/kit/resep-kamera.js` | cabang claude/pustaka-bersama |
+| Turun menembus geladak | `turunMenembus` | dipakai 1 adegan (041), belum dinilai juri, user 2,0, gabungan 2,0 · Kamera turun lurus menembus geladak atau atap ke ruang di bawahnya (tangki, palka, ruang mesin), lalu mendatar · RK.turunMenembus({…}) | `motion/kit/resep-kamera.js` | cabang claude/pustaka-bersama |
+
+## Resep suasana (cahaya, cuaca, warna, bunyi latar)
+
+| Nama | Kunci | Keterangan | Letak | Ada di |
+|---|---|---|---|---|
+| Di bawah laut | `bawah-laut` | dipakai 10 adegan (046, 050), juri S 1,6 E 1,8, user 1,0, gabungan 1,2 · Biru hijau pekat, sinar dari permukaan, salju laut melayang. Kapal selam berburu, torpedo di air · RS.pakai('bawah-laut') | `motion/kit/resep-suasana.js` | cabang claude/pustaka-bersama |
+| Di dalam badan pesawat | `kabin-pesawat` | dipakai 8 adegan (042, 053), juri S 1,6 E 1,6, user 1,4, gabungan 1,4 · Ruang rusuk logam, sinar matahari masuk dari jendela samping. Penembak, juru foto, penumpang · RS.pakai('kabin-pesawat') | `motion/kit/resep-suasana.js` | cabang claude/pustaka-bersama |
+| Fajar di laut | `fajar-laut` | dipakai 1 adegan (045), juri S 2,0 E 1,0, user 1,0, gabungan 1,3 · Langit biru pucat ke jingga di cakrawala, cahaya rendah dari depan. Pagi sesudah malam yang panjang · RS.pakai('fajar-laut') | `motion/kit/resep-suasana.js` | cabang claude/pustaka-bersama |
+| Fajar di padang | `padang-fajar` | dipakai 1 adegan (047), juri S 1,0 E 2,0, user 1,0, gabungan 1,0 · Cakrawala jingga, kabut pagi tebal, matahari rendah di belakang benda. Sebelum serangan · RS.pakai('padang-fajar') | `motion/kit/resep-suasana.js` | cabang claude/pustaka-bersama |
+| Geladak terbakar | `geladak-terbakar` | dipakai 7 adegan (043), juri S 1,6 E 1,7, user 1,0, gabungan 1,2 · Siang kelabu tembaga, asap hitam mengepul, api di geladak. Kapal kena tembak · RS.pakai('geladak-terbakar') | `motion/kit/resep-suasana.js` | cabang claude/pustaka-bersama |
+| Kabut hutan tempur | `kabut-hutan` | dipakai 6 adegan (039), belum dinilai juri, user 2,0, gabungan 2,0 · Kelabu cokelat, kabut tebal rendah di antara pohon, matahari pucat. Hutan Argonne, terkepung · RS.pakai('kabut-hutan') | `motion/kit/resep-suasana.js` | cabang claude/pustaka-bersama |
+| Kokpit di udara | `kokpit` | dipakai 7 adegan (052), juri S 1,7 E 1,0, user 2,0, gabungan 1,9 · Langit tinggi, cahaya dari depan atas masuk kaca, isi lembut di panel. Mata pilot, cermin, bidikan · RS.pakai('kokpit') | `motion/kit/resep-suasana.js` | cabang claude/pustaka-bersama |
+| Lampu darurat merah | `darurat-merah` | dipakai 2 adegan (050), juri S 1,0 E 2,0, user 1,0, gabungan 1,0 · Hampir hitam, satu lampu merah redup, kabut tebal. Kapal selam karam, ruang gelap tanpa listrik · RS.pakai('darurat-merah') | `motion/kit/resep-suasana.js` | cabang claude/pustaka-bersama |
+| Landasan siang | `landasan` | dipakai 3 adegan (042, 048), juri S 1,0 E 2,0, user 1,3, gabungan 1,2 · Biru muda, cahaya keras, kabut tipis di landasan. Pesawat lepas landas, pangkalan pulau · RS.pakai('landasan') | `motion/kit/resep-suasana.js` | cabang claude/pustaka-bersama |
+| Langit tinggi | `langit-tinggi` | dipakai 21 adegan (042, 051, 052), juri S 1,7 E 1,8, user 1,7, gabungan 1,7 · Biru dalam di atas awan, cahaya keras, kabut nyaris tidak ada. Pesawat di ketinggian 7.000 m · RS.pakai('langit-tinggi') | `motion/kit/resep-suasana.js` | cabang claude/pustaka-bersama |
+| Laut kelabu, langit mendung | `kelabu-laut` | dipakai 18 adegan (043, 053), juri S 1,6 E 1,8, user 1,0, gabungan 1,2 · Awan rendah, cahaya datar dingin, laut gelap. Pertempuran laut yang berat, hujan badai · RS.pakai('kelabu-laut') | `motion/kit/resep-suasana.js` | cabang claude/pustaka-bersama |
+| Lorong batu terang | `ruang-batu` | dipakai 7 adegan (051), juri S 1,4 E 1,9, user 1,0, gabungan 1,1 · Dinding kelabu pucat, cahaya dari atas, kabut nyaris tidak ada. Penjara, lorong benteng · RS.pakai('ruang-batu') | `motion/kit/resep-suasana.js` | cabang claude/pustaka-bersama |
+| Malam di laut | `malam-laut` | dipakai 23 adegan (045, 049, 050), juri S 1,3 E 1,8, user 1,0, gabungan 1,1 · Hampir hitam biru, bulan dingin dari samping, laut memantul samar. Menyusup malam, kapal selam di permukaan · RS.pakai('malam-laut') | `motion/kit/resep-suasana.js` | cabang claude/pustaka-bersama |
+| Malam di padang | `malam-padang` | dipakai 2 adegan (047), juri S 1,5 E 2,0, user 1,0, gabungan 1,2 · Biru gelap, bulan pucat dari samping rendah. Zeni menyelinap, ledakan malam terlihat terang · RS.pakai('malam-padang') | `motion/kit/resep-suasana.js` | cabang claude/pustaka-bersama |
+| Padang siang terang | `padang-siang` | dipakai 19 adegan (047), juri S 1,5 E 1,7, user 1,0, gabungan 1,2 · Langit biru, ladang hijau, kabut tipis di kejauhan. Tank di jalan, pertempuran terbuka · RS.pakai('padang-siang') | `motion/kit/resep-suasana.js` | cabang claude/pustaka-bersama |
+| Pantai tropis siang | `pantai-tropis` | dipakai 9 adegan (048), juri S 1,3 E 1,8, user 1,0, gabungan 1,1 · Biru tajam, cakrawala putih, matahari tinggi. Pulau, pantai pendaratan · RS.pakai('pantai-tropis') | `motion/kit/resep-suasana.js` | cabang claude/pustaka-bersama |
+| Ruang kantor lampu kuning | `kantor-lampu` | dipakai 2 adegan (049), juri S 1,0 E 2,0, user 1,0, gabungan 1,0 · Cokelat gelap, lampu meja hangat, kabut tipis. Membaca dokumen, ruang komandan · RS.pakai('kantor-lampu') | `motion/kit/resep-suasana.js` | cabang claude/pustaka-bersama |
+| Ruang kapal kemasukan air | `ruang-banjir` | dipakai 12 adegan (041, 049), juri S 1,7 E 1,5, user 1,1, gabungan 1,3 · Gelap hijau kehitaman, senter dan cahaya dari palka, air naik. Mengambil buku sandi sebelum tenggelam · RS.pakai('ruang-banjir') | `motion/kit/resep-suasana.js` | cabang claude/pustaka-bersama |
+| Ruang kendali kapal selam | `ruang-kapal-selam` | dipakai 11 adegan (046, 050), juri S 1,5 E 1,5, user 1,0, gabungan 1,2 · Gelap kelabu dingin, cahaya putih dari lampu atas, kabut rapat. Periskop, jarum, juru torpedo · RS.pakai('ruang-kapal-selam') | `motion/kit/resep-suasana.js` | cabang claude/pustaka-bersama |
+| Salju siang kelabu | `salju-siang` | dipakai 13 adegan (044), juri S 1,5 E 1,8, user 1,0, gabungan 1,2 · Langit putih kelabu, salju turun, cahaya datar. Ladang salju, hutan cemara musim dingin · RS.pakai('salju-siang') | `motion/kit/resep-suasana.js` | cabang claude/pustaka-bersama |
+| Salju terang tinggi | `salju-terang` | dipakai 8 adegan (051), juri S 1,4 E 1,8, user 1,0, gabungan 1,1 · Biru jernih, salju berkilau, matahari rendah keemasan. Terbang rendah di atas desa salju · RS.pakai('salju-terang') | `motion/kit/resep-suasana.js` | cabang claude/pustaka-bersama |
+| Senja di salju | `salju-senja` | dipakai 5 adegan (044), juri S 1,4 E 1,6, user 1,0, gabungan 1,1 · Biru tua ke jingga merah di cakrawala, matahari hampir tenggelam. Pertahanan terakhir sebelum gelap · RS.pakai('salju-senja') | `motion/kit/resep-suasana.js` | cabang claude/pustaka-bersama |
+| Siang cerah di laut | `siang-laut` | dipakai 19 adegan (041, 048, 052), juri S 1,6 E 1,8, user 1,6, gabungan 1,6 · Langit biru tua, cakrawala terang, laut bergelombang. Konvoi, kapal berlayar, serangan udara siang · RS.pakai('siang-laut') | `motion/kit/resep-suasana.js` | cabang claude/pustaka-bersama |
+| Sore keemasan | `sore-emas` | dipakai 4 adegan (041, 043, 053), juri S 1,3 E 1,7, user 1,3, gabungan 1,3 · Matahari rendah jingga dari samping, bayangan panjang. Pulang, selamat, penutup yang lega · RS.pakai('sore-emas') | `motion/kit/resep-suasana.js` | cabang claude/pustaka-bersama |
+| Tabir asap keemasan | `tabir-asap` | dipakai 1 adegan (043), juri S 2,0 E 2,0, user 1,0, gabungan 1,3 · Kabut kuning kecokelatan menelan kapal, matahari tembus samar. Kapal bersembunyi di asap · RS.pakai('tabir-asap') | `motion/kit/resep-suasana.js` | cabang claude/pustaka-bersama |
 
 ## Benda 3D (GLB)
 
@@ -1072,6 +1190,8 @@ Benda 3D yang hanya ada di cabang: 40 (claude/perang-041-048, claude/cool-newton
 | alam.js | kawah bom yang baru ada sesudah detik itu (pasangan kit efek) · AL.siap() sekali, sesudah… | `alam.js:kawah` | kawah(x, z, jari, detik) | `motion/kit/alam.js` | main +22 cabang · disetujui user (26 Des) |
 | alam.js | tinggi tanah termasuk perbukitan di luar peta | `alam.js:tinggi` | tinggi(x, z) | `motion/kit/alam.js` | main +22 cabang · disetujui user (26 Des) |
 | barisan.js | // tiap frame; jarakTempuh (m) menentukan fase langkah, jadi telapak tidak selip; [] = se… | `barisan.js:atur` | atur([[x, y, z, ry, jarakTempuh, benih], …]) | `motion/kit/barisan.js` | cabang claude/perang-041-048 |
+| bawahlaut.js | jejak gelembung di belakang benda yang lewat (torpedo, baling-baling) | `bawahlaut.js:jejak` | jejak(w, tb => V3 / null, {laju, umur, benih}) | `motion/kit/bawahlaut.js` | cabang claude/pustaka-bersama |
+| bawahlaut.js | semburan gelembung sekali, u = detik sejak mulai (torpedo lepas, ledakan) | `bawahlaut.js:gelembungAwal` | gelembungAwal(x, y, z, u, n, benih, s) | `motion/kit/bawahlaut.js` | cabang claude/pustaka-bersama |
 | bongkar.js | bagian yang disentuh → {id, nama, info}; BK.sorot(id) menyalakannya, BK.sorot(null) memad… | `bongkar.js:kena` | kena(raycaster) | `motion/kit/bongkar.js` | main +23 cabang |
 | bongkar.js | kotak batas saat itu, untuk mengatur kamera | `bongkar.js:kotak` | kotak(t, k) | `motion/kit/bongkar.js` | main +23 cabang |
 | bongkar.js | sembunyikan separuh kiri yang sudah bergeser (potongan bersih dari samping) | `bongkar.js:kiri` | kiri(false) | `motion/kit/bongkar.js` | main +23 cabang |
@@ -1098,8 +1218,10 @@ Benda 3D yang hanya ada di cabang: 40 (claude/perang-041-048, claude/cool-newton
 | motion/kit | ALAM (seri Opa Jenderal) | `alam.js` | /*@KIT alam*/ | `motion/kit/alam.js` | main +22 cabang · disetujui user (26 Des) |
 | motion/kit | ALAT MEJA PERANG: gunting, pion bunker, peta kertas berlubang | `alat-meja.js` | /*@KIT alat-meja*/ | `motion/kit/alat-meja.js` | main +43 cabang |
 | motion/kit | BARISAN JAUH: ratusan tentara stok yang berjalan, murah digambar | `barisan.js` | /*@KIT barisan*/ | `motion/kit/barisan.js` | cabang claude/perang-041-048 |
+| motion/kit | BAWAH LAUT (dipanen dari 046 Venturer vs U-864, disetujui user 26 Des 2026) | `bawahlaut.js` | /*@KIT bawahlaut*/ | `motion/kit/bawahlaut.js` | cabang claude/pustaka-bersama |
 | motion/kit | BONGKAR (seri Opa Jenderal) | `bongkar.js` | /*@KIT bongkar*/ | `motion/kit/bongkar.js` | main +23 cabang |
 | motion/kit | BULDOSER RANTAI 1940-an (generik, baja dicat zaitun, tanpa lambang/nomor) | `buldoser.js` | /*@KIT buldoser*/ | `motion/kit/buldoser.js` | main +43 cabang |
+| motion/kit | Bunyi latar resep suasana (motion/kit/resep-suasana.js) + bunyi yang dulu ditulis ulang d… | `suasana.py` | /*@KIT suasana*/ | `motion/kit/suasana.py` | cabang claude/pustaka-bersama |
 | motion/kit | DEKOI KARET TIUP (seri Opa Jenderal; 002 Ghost Army) | `karet.js` | /*@KIT karet*/ | `motion/kit/karet.js` | main +43 cabang |
 | motion/kit | DRAMA (rumus 042 Old 666 yang disetujui user, 26 Des 2026) | `drama.js` | /*@KIT drama*/ | `motion/kit/drama.js` | main +18 cabang · rumus 042, disetujui user |
 | motion/kit | EFEK LEDAKAN & TEMBAKAN (seri Opa Jenderal) | `efek.js` | /*@KIT efek*/ | `motion/kit/efek.js` | main +22 cabang · disetujui user (26 Des) |
@@ -1112,6 +1234,7 @@ Benda 3D yang hanya ada di cabang: 40 (claude/perang-041-048, claude/cool-newton
 | motion/kit | LINGKUNGAN P7 (seri Opa Jenderal) | `lingkungan.js` | /*@KIT lingkungan*/ | `motion/kit/lingkungan.js` | main +43 cabang |
 | motion/kit | MEDAN TEMPUR (seri Opa Jenderal) | `medan.js` | /*@KIT medan*/ | `motion/kit/medan.js` | main +23 cabang |
 | motion/kit | RAIH: tangan dan badan tentara stok mengikuti benda (seri Opa Jenderal) | `raih.js` | /*@KIT raih*/ | `motion/kit/raih.js` | main +17 cabang |
+| motion/kit | SALJU (dipanen dari 044 Audie Murphy, disetujui user 26 Des 2026) | `salju.js` | /*@KIT salju*/ | `motion/kit/salju.js` | cabang claude/pustaka-bersama |
 | motion/kit | SAMUDRA — laut lepas, tiang air, api & asap tebal, tali, jangkauan tangan (041, dipakai j… | `samudra.js` | /*@KIT samudra*/ | `motion/kit/samudra.js` | cabang claude/perang-041-048 |
 | motion/kit | SERI — mesin episode Opa Jenderal (dari pola 003) | `seri.js` | /*@KIT seri*/ | `motion/kit/seri.js` | main +42 cabang |
 | motion/kit | STUDIO UJI ASET (alur "aset dulu", SERAH-TERIMA §5 tahap A) | `studio-uji.js` | /*@KIT studio-uji*/ | `motion/kit/studio-uji.js` | main +43 cabang |
@@ -1123,6 +1246,12 @@ Benda 3D yang hanya ada di cabang: 40 (claude/perang-041-048, claude/cool-newton
 | raih.js | merangkak dengan telapak dan lutut di tanah; klip = klip badan rebah (mis. 'tripo:swim' d… | `raih.js:rangkak` | rangkak(A, klip, {x, z, ry, d, fase, tanah}) | `motion/kit/raih.js` | main +9 cabang |
 | raih.js | telapak kaki di titik (anak tangga, bibir perahu) | `raih.js:pijak` | pijak(A, 'Right' / 'Left', titik, {k, lutut}) | `motion/kit/raih.js` | main +17 cabang |
 | raih.js | telapak tangan sampai di titik; k 0..1 campuran; siku = arah siku; jari = arah jari; tela… | `raih.js:raih` | raih(A, 'Right' / 'Left', titik, {k, siku, jari, telapak, genggam) | `motion/kit/raih.js` | main +17 cabang |
+| resep-kamera.js | → nama resep; RK.R[nama].nama / .ket / .asal keterangan. Lembar pratinjau: motion/resep/l… | `resep-kamera.js:daftar` | daftar() | `motion/kit/resep-kamera.js` | cabang claude/pustaka-bersama |
+| resep-suasana.js | → {pal, laut, kit, bunyi, …}: pal = baris PALET; laut = {tampak, amp}; kit = kit yang har… | `resep-suasana.js:pakai` | pakai(nama) | `motion/kit/resep-suasana.js` | cabang claude/pustaka-bersama |
+| resep-suasana.js | semua resep masuk PALET dengan kuncinya sendiri ('malam-laut', 'kokpit', …), lalu EP.pal … | `resep-suasana.js:pasang` | pasang() | `motion/kit/resep-suasana.js` | cabang claude/pustaka-bersama |
+| resep-suasana.js | tiap frame (opsional): LAUT.visible dan LAUTU.uAmp.value menurut resep; UK.uAir kalau kit… | `resep-suasana.js:dunia` | dunia(nama, t) | `motion/kit/resep-suasana.js` | cabang claude/pustaka-bersama |
+| salju.js | jejak satu orang berjalan lurus, sudah ada di belakang, bertambah di depan | `salju.js:jejakOrang` | jejakOrang(A, klip, x, z, ry, w0, w1, blk) | `motion/kit/salju.js` | cabang claude/pustaka-bersama |
+| salju.js | satu lubang kaki di salju (pakai AL dan TENTARA_LAJU dari episode) | `salju.js:lubangKaki` | lubangKaki(x, z, ry, w, kiri) | `motion/kit/salju.js` | cabang claude/pustaka-bersama |
 | samudra.js | // lingkaran buih bekas bom | `samudra.js:jatuh` | jatuh([{t, x, z, s}], t) | `motion/kit/samudra.js` | cabang claude/perang-041-048 |
 | samudra.js | // opsional, maks 24 titik: jejak baling-baling yang MELENGKUNG; setengahLebar 0 = putus … | `samudra.js:atur` | atur(t, {jejak: [[x, z, setengahLebar, kuat], …]}) | `motion/kit/samudra.js` | cabang claude/perang-041-048 |
 | samudra.js | // tangan tentara stok ke titik tertentu (IK dua ruas) | `samudra.js:jangkau` | jangkau(A, 'Left', titikDunia, {kutub}) | `motion/kit/samudra.js` | cabang claude/perang-041-048 |
@@ -1175,12 +1304,15 @@ Benda 3D yang hanya ada di cabang: 40 (claude/perang-041-048, claude/cool-newton
 
 | Kelompok | Nama | Kunci | Keterangan | Letak | Ada di |
 |---|---|---|---|---|---|
+| motion/kit | RESEP KAMERA: sudut khas 039–053 jadi fungsi siap pakai (seri Opa Jenderal) | `resep-kamera.js` | /*@KIT resep-kamera*/ | `motion/kit/resep-kamera.js` | cabang claude/pustaka-bersama |
+| motion/kit | RESEP SUASANA: satu nama untuk cahaya, langit, kabut, laut, cuaca, dan bunyi latar (seri … | `resep-suasana.js` | /*@KIT resep-suasana*/ | `motion/kit/resep-suasana.js` | cabang claude/pustaka-bersama |
 | motion/tools | Angkanya petunjuk mencari masalah, BUKAN target: yang menentukan motion/KARTU-SKOR.md. | `motion/tools/cek-bidikan.cjs` |  | `motion/tools/cek-bidikan.cjs` | main +17 cabang |
 | motion/tools | Bundel GLB Forma untuk satu folder kerja motion-format (badan statis aset seri, lihat mot… | `motion/tools/glb-data.py` |  | `motion/tools/glb-data.py` | main +43 cabang |
 | motion/tools | Cek campur py | `motion/tools/cek-campur.py` |  | `motion/tools/cek-campur.py` | main +23 cabang |
 | motion/tools | Cek GERAK satu episode motion (bukan potret diam): benda yang berhenti mendadak, muncul/h… | `motion/tools/cek-gerak.cjs` |  | `motion/tools/cek-gerak.cjs` | main +22 cabang |
 | motion/tools | Cek orang cjs | `motion/tools/cek-orang.cjs` |  | `motion/tools/cek-orang.cjs` | main +22 cabang |
 | motion/tools | Cek ORANG satu episode motion: badan nembus benda, dua orang bertumpuk, orang kaku sepert… | `motion/tools/cek-tembus.cjs` |  | `motion/tools/cek-tembus.cjs` | main +17 cabang |
+| motion/tools | Cek panen py | `motion/tools/cek-panen.py` |  | `motion/tools/cek-panen.py` | cabang claude/pustaka-bersama |
 | motion/tools | Cek pub cjs | `motion/tools/cek-pub.cjs` |  | `motion/tools/cek-pub.cjs` | main +22 cabang |
 | motion/tools | Cek resep py | `motion/tools/cek-resep.py` |  | `motion/tools/cek-resep.py` | main +6 cabang |
 | motion/tools | Cek titik cjs | `motion/tools/cek-titik.cjs` |  | `motion/tools/cek-titik.cjs` | main +22 cabang |
