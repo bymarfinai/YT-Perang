@@ -84,7 +84,7 @@ Dua tahap, dipisah satu kali potong memori (disepakati user, 27 Des 2026, sesuda
 | 12 | **Potret detail**, sekali untuk semua adegan | `intip.sh <EP> "<awal dan akhir tiap adegan>" --besar` bersama `cek-tembus.cjs <EP> --tangan 48` (cara melihatnya §13). Semua temuan dibetulkan dalam **satu** kali tulis | tiap adegan dilihat dan diberi ✓ di `rencana.md` |
 | 13 | **Suara** (§10) | `motion/episodes/<EP>/sfx.py`, `motion/tools/suara.sh <EP>` | median sekitar 14 dB, kata di bawah 0 dB paling banyak 1 dari 15, tidak pecah |
 | 14 | **Gerbang** (§12) | `python3 motion/tools/bangun-pub.py output/mf/<EP> <pub>/index.html`, lalu `motion/tools/gerbang.sh <EP> <pub>` | keluar dua daftar: GAGAL dan LEMAH |
-| 15 | **Betulkan yang GAGAL** | semuanya sekali tulis, lalu `gerbang.sh <EP> <pub> --adegan a,b` untuk adegan itu saja. Paling banyak **2 kali**. Yang LEMAH **tidak** dibetulkan sendiri | GAGAL 0. Masih ada = berhenti, lapor ke user adegan mana dan kenapa |
+| 15 | **Betulkan yang GAGAL** | semuanya sekali tulis, lalu `gerbang.sh <EP> <pub> --adegan a,b`; adegan lain yang ikut berubah dicek otomatis. Paling banyak **2 kali**, sesudah itu gerbang menolak jalan. Yang LEMAH **tidak** dibetulkan sendiri | GAGAL 0. Masih ada = berhenti, lapor ke user adegan mana dan kenapa |
 | 16 | **Pratinjau** artefak privat, dikirim bersama daftar LEMAH | `publish_files`, semua berkas di folder pub (di atas 64 MB kirim dua kali); isi `output/mf/<EP>/gerbang.md` ditulis di pesannya | link dan daftarnya sampai ke user |
 | 17 | **Simpan** (§15) | `simpan.sh <EP>`, status, panen, commit, push | tunggu jawaban user. Revisi hanya kalau user meminta |
 
@@ -283,11 +283,13 @@ Yang **bukan** penyebabnya: potongan cepat, banyak muka dekat, kamera yang selal
 
 | Daftar | Isinya | Yang dilakukan |
 |---|---|---|
-| **GAGAL** | tembus, tangan tidak sampai, narator tidak sejajar, kotak hitam, muka gelap, ukuran orang berubah, benda hilang/muncul/meloncat di dalam layar, rencana tidak cocok dengan kode, halaman rusak, alat cek mati | wajib dibetulkan sebelum user melihat |
-| **LEMAH** | awal sama dengan akhir, cuma kamera yang gerak, gambar mirip adegan sebelumnya, orang terlalu kecil, gerak lambat tidak terasa, benda berhenti mendadak, orang kaku atau kembar | dikirim ke user bersama pratinjau, user yang memutuskan |
+| **GAGAL** | tembus, tangan tidak sampai, narator tidak sejajar, kotak hitam, muka gelap, muka orang yang sama jauh berubah terangnya antar adegan, ukuran orang berubah, benda hilang/muncul/meloncat di dalam layar, rencana tidak cocok dengan kode, halaman rusak, alat cek mati | wajib dibetulkan sebelum user melihat |
+| **LEMAH** | awal sama dengan akhir, cuma kamera yang gerak, muka orang agak berubah terangnya antar adegan, gambar mirip adegan sebelumnya, orang terlalu kecil, gerak lambat tidak terasa, benda berhenti mendadak, orang kaku atau kembar | dikirim ke user bersama pratinjau, user yang memutuskan |
 
 - Batas LEMAH dan muka gelap ada di `motion/batas-lemah.json`, dihitung dari 039 dan 041–053 (disetujui user): LEMAH = lebih buruk dari 9 di antara 10 adegan di sana. Jangan diubah supaya lolos. "Gambar mirip" paling kasar (sering salah tuduh): lihat gambarnya dulu sebelum ditulis ke user.
 - Benda yang memang harus hilang atau berhenti, atau muka yang memang siluet: tulis di `motion/episodes/<EP>/gerbang-wajar.json` `[{"ad", "jenis", "alasan"}]`. Alasannya ikut tampil di laporan ke user.
+- **Muka tokoh yang sama harus terlihat sebagai orang yang sama di semua adegan**: warna kulit dan terangnya kira-kira tetap. Mau menonjolkan benda (perban, api)? Terangi bendanya, jangan meredupkan lampu yang mengenai muka. Di 055 lampunya diredupkan supaya perban menonjol, dan user melihat Smith seperti orang lain. Alat hanya mengukur terangnya; warnanya dilihat sendiri.
+- `--adegan` membandingkan gambar semua adegan dengan gerbang sebelumnya; yang ikut berubah (tokoh, lampu, kapal yang dipakai bersama) ikut dicek. Batas 2 kali dihitung dari halaman yang berubah, jadi menjalankan gerbang lengkap lagi tidak mengulang hitungannya. `--izin-user` hanya kalau user sendiri yang meminta lanjut.
 - Alat tidak bisa menilai apakah ceritanya nyambung atau gambarnya menarik. Jangan bilang "sudah bagus" ke user karena gerbangnya lulus.
 
 **Ukuran adegan bagus: setara 039 dan 041** (user, 26 Des). Kartu ini dipakai waktu menyusun rencana (langkah 2), bukan untuk memberi nilai sesudah jadi.
@@ -333,7 +335,7 @@ Senyap yang disengaja boleh C = 2 kalau kalimatnya memang tentang senyap atau it
 1. **Dilihat, dicentang, jangan diulang** (user, 27 Des). Semua adegan dipotret sekali jalan (langkah 7 dan 12): `intip.sh <EP> "<detik>" --besar`, `cek-gerak.cjs <EP> --lembar`, `cek-tembus.cjs <EP> --tangan 48`. Lihat gambarnya satu per satu, beri ✓ di `rencana.md`. Sesudah itu hanya adegan yang diubah atau kena no. 2 yang dipotret lagi (`--lembar <adegan>`, `--adegan <nama>`).
 2. **Benda yang dipakai bersama berubah** (kapal, tokoh, cahaya, fungsi kit) = potret satu detik dari setiap adegan yang memakainya.
 3. **Perbaikan kecil**: cek adegan itu, detik terakhir adegan sebelumnya, dan detik pertama adegan sesudahnya.
-4. **Gerbang lengkap** sekali di akhir (§12). Sesudah membetulkan, hanya adegan yang GAGAL yang dicek ulang.
+4. **Gerbang lengkap** sekali di akhir (§12). Sesudah membetulkan, yang dicek ulang adegan yang GAGAL dan adegan lain yang gambarnya ikut berubah.
 5. Tiap adegan dibandingkan dengan `banding.jpg` waktu potret detail (langkah 12), bukan sesudah gerbang.
 6. Bilang jujur ke user apa yang belum dicek; kelancaran di perangkat user tidak bisa diukur dari sini.
 

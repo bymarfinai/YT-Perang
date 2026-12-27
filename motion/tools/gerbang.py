@@ -3,12 +3,13 @@
   GAGAL = salah, wajib dibetulkan sebelum user melihat pratinjaunya.   LEMAH = boleh dibiarkan, user yang memutuskan; daftarnya dikirim bersama pratinjau.
 Pakai (dari root repo, sesudah ep-rakit dan bangun-pub):
   motion/tools/gerbang.sh <EP> <folder pub>                    → semua adegan
-  motion/tools/gerbang.sh <EP> <folder pub> --adegan a,b       → sesudah membetulkan: cek ulang adegan itu saja, sisanya diambil dari hasil sebelumnya
+  motion/tools/gerbang.sh <EP> <folder pub> --adegan a,b       → sesudah membetulkan: cek ulang adegan itu, DITAMBAH adegan lain yang gambarnya ternyata ikut berubah (tokoh, lampu, kapal yang dipakai bersama); sisanya diambil dari hasil sebelumnya
+Perbaikan paling banyak 2 kali, dihitung dari halaman yang berubah sejak GAGAL, juga kalau gerbang lengkap yang dijalankan. Sesudah itu menolak jalan; --izin-user hanya kalau user sendiri yang meminta lanjut.
 Hasil: output/mf/<EP>/gerbang.json dan gerbang.md (daftar untuk user).
-Temuan MUNCUL, HILANG, MELONCAT, BERHENTI, dan MUKA GELAP yang memang disengaja ditulis di motion/episodes/<EP>/gerbang-wajar.json: [{"ad", "jenis", "alasan"}]; alasannya ikut tampil di laporan. Tembus punya berkas sendiri (tembus-wajar.json)."""
-import json, os, re, subprocess, sys, threading, time
+Temuan MUNCUL, HILANG, MELONCAT, BERHENTI, MUKA GELAP, dan MUKA BERUBAH yang memang disengaja ditulis di motion/episodes/<EP>/gerbang-wajar.json: [{"ad", "jenis", "alasan"}]; alasannya ikut tampil di laporan. Tembus punya berkas sendiri (tembus-wajar.json)."""
+import hashlib, json, os, re, shutil, subprocess, sys, threading, time
 R = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../..')); os.chdir(R)
-A = sys.argv[1:]; PIL = None
+A = sys.argv[1:]; PIL = None; IZIN = '--izin-user' in A; A = [a for a in A if a != '--izin-user']
 if '--adegan' in A: i = A.index('--adegan'); PIL = A[i + 1].split(','); del A[i:i + 2]
 if not A: sys.exit(__doc__)
 EP = A[0]; PUB = A[1] if len(A) > 1 else ''; K = f'output/mf/{EP}'; T = 'motion/tools/'
@@ -18,6 +19,10 @@ muat = lambda p, d=None: json.load(open(p)) if os.path.exists(p) else d
 lama = muat(f'{K}/gerbang.json')
 if PIL and not lama: sys.exit('--adegan hanya sesudah gerbang lengkap pernah jalan')
 OUT, LAMA_DTK = {}, {}
+SHA = hashlib.sha256(open(f'{K}/index.html', 'rb').read()).hexdigest()[:16]
+gagal0 = lama and any(h['daftar'] == 'GAGAL' for h in lama['temuan'])
+ulang = 0 if IZIN or not gagal0 else lama.get('ulang', 0) + (SHA != lama.get('sha'))   # halaman sama = bukan perbaikan baru
+if ulang > 2: sys.exit('GERBANG: sudah 2 kali dibetulkan dan masih GAGAL. Berhenti, lapor ke user adegan mana dan kenapa (output/mf/%s/gerbang.md). --izin-user hanya kalau user sendiri yang meminta lanjut.' % EP)
 def jalan(nm, *c, batas=420):
     t = time.time()
     try: r = subprocess.run(c, capture_output=True, text=True, env=E, timeout=batas); OUT[nm] = (r.returncode, r.stdout + r.stderr)
@@ -31,8 +36,14 @@ def titik():
     for a, x, z in lama['adegan']:
         if a in PIL: jalan('titik', *N('cek-titik.cjs', '--langkah', '.4', '--kerja', '1', '--dari', str(x + .02), '--sampai', str(z))); h.append(OUT['titik'])
     OUT['titik'] = (max(x[0] for x in h), '\n'.join(x[1] for x in h)) if h else (0, '')
+PETAK, PETAK0 = f'{K}/cek-lemah-petak.json', f'{K}/gerbang-petak.json'
+def lemah(): jalan('lemah', *N('cek-lemah.cjs', '--json'))   # selalu semua adegan: muka orang dibandingkan antar adegan
+def ikut_berubah():
+    a, b = dict(muat(PETAK0, [])), dict(muat(PETAK, [])); beda = lambda p, q: len(p) != len(q) or max(abs(x - y) for f, g in zip(p, q) for x, y in zip(f, g)) > 12   # 12 dari 1000
+    return [n for n in b if n not in PIL and (n not in a or beda(a[n], b[n]))]
+IKUT = []
 # dua cek browser sekaligus, tidak lebih: tiap cek membuka 1-3 halaman (memori 16 GB pernah habis). Yang selesai dulu mengambil cek berikutnya.
-KJ = [lambda: jalan('tembus', *N('cek-tembus.cjs', '--baris', '0', *AD)), lambda: jalan('lemah', *N('cek-lemah.cjs', '--json', *AD)), titik, lambda: jalan('gerak', *N('cek-gerak.cjs'))]
+KJ = [lambda: jalan('tembus', *N('cek-tembus.cjs', '--baris', '0', *AD)), lemah, titik, lambda: jalan('gerak', *N('cek-gerak.cjs'))]
 if not PIL: KJ.insert(2, lambda: jalan('orang', *N('cek-orang.cjs', '--kerja', '2')))
 if PUB: KJ.append(lambda: jalan('pub', 'node', T + 'cek-pub.cjs', PUB))
 def jalur():
@@ -40,7 +51,12 @@ def jalur():
         try: f = KJ.pop(0)
         except IndexError: return
         f()
-t0 = time.time(); TH = [threading.Thread(target=jalur) for _ in range(2)]; [x.start() for x in TH]
+t0 = time.time()
+if PIL:   # gambar semua adegan dibandingkan dengan gerbang sebelumnya dulu, supaya perbaikan yang merusak adegan lain ikut dicek
+    KJ.remove(lemah); lemah()
+    if OUT['lemah'][0] == 0: IKUT = ikut_berubah(); PIL += IKUT; AD = ('--adegan', ','.join(PIL))
+    if IKUT: print('Ikut berubah, jadi ikut dicek:', ', '.join(IKUT))
+TH = [threading.Thread(target=jalur) for _ in range(2)]; [x.start() for x in TH]
 jalan('vo', 'python3', T + 'cek-vo.py', EP); jalan('resep', 'python3', T + 'cek-resep.py', EP); jalan('panen', 'python3', T + 'cek-panen.py', EP); [x.join() for x in TH]
 jalan('alur', 'python3', T + 'cek-alur.py', EP)   # terakhir: membaca resep.json yang baru ditulis cek-lemah
 H = []; WJ = muat(f'motion/episodes/{EP}/gerbang-wajar.json', [])
@@ -73,16 +89,17 @@ if OUT['gerak'][0] in (0, 1):
 m = re.search(r'^JSON (.*)$', OUT['lemah'][1], re.M)
 for x in json.loads(m[1]) if m else []: catat(x['daftar'], x['ad'], x['jenis'], x['apa'])
 for h in H:
-    w = next((w for w in WJ if w['ad'] == h['ad'] and h['jenis'].startswith(w['jenis']) and h['jenis'].startswith(('MUNCUL', 'HILANG', 'MELONCAT', 'BERHENTI', 'MUKA GELAP'))), None)
+    w = next((w for w in WJ if w['ad'] == h['ad'] and h['jenis'].startswith(w['jenis']) and h['jenis'].startswith(('MUNCUL', 'HILANG', 'MELONCAT', 'BERHENTI', 'MUKA'))), None)
     if w: h['daftar'] = 'WAJAR'; h['alasan'] = w['alasan']
 ADG = muat(f'{K}/cek-lemah.json', {}).get('waktu') or (lama or {}).get('adegan', [])
-if PIL: H += [h for h in lama['temuan'] if h['ad'] not in PIL and h['ad'] != '-' or h['ad'] == '-' and h['jenis'].startswith('GERAK LAMBAT')]
+DARI_LEMAH = ('MUKA', 'AWAL SAMA', 'CUMA KAMERA', 'GAMBAR MIRIP', 'ORANG TERLALU')   # cek-lemah selalu mengukur semua adegan, jadi yang lama tidak dibawa
+if PIL: H += [h for h in lama['temuan'] if not h['jenis'].startswith(DARI_LEMAH) and h['ad'] not in PIL and h['ad'] != '-' or h['ad'] == '-' and h['jenis'].startswith('GERAK LAMBAT')]
 # satu baris per adegan + jenis: temuan yang sama di detik berbeda digabung
 G, urut = {}, {a[0]: i for i, a in enumerate(ADG)}
 for h in H: G.setdefault((h['daftar'], h['ad'], h['jenis']), []).append(h)
 ringkas = sorted(G.items(), key=lambda x: (urut.get(x[0][1], -1), x[0][2]))
-ulang = (lama or {}).get('ulang', 0) + 1 if PIL else 0
-json.dump({'ep': EP, 'ulang': ulang, 'adegan': ADG, 'temuan': H}, open(f'{K}/gerbang.json', 'w'), indent=1, ensure_ascii=False)
+if OUT['lemah'][0] == 0: shutil.copy(PETAK, PETAK0)
+json.dump({'ep': EP, 'sha': SHA, 'ulang': ulang, 'adegan': ADG, 'temuan': H}, open(f'{K}/gerbang.json', 'w'), indent=1, ensure_ascii=False)
 def baris(d):
     for (q, ad, j), v in ringkas:
         if q != d: continue
