@@ -7,7 +7,8 @@ Branch `claude/eps-055-dua-tahap`. Kedua tahap selesai 27 Des 2026. Revisi cukup
 - `cek-tembus`: NEMBUS 0, TAKSAMPAI 0. `ukur-ruang`: 12/12 muat, ukuran badan 100% (sm 1,62 m, lk 1,68 m). `cek-alur`: cocok.
 - Putaran betulkan Tahap 1: 2 dari 2 (habis), ditambah 3 koreksi kecil khusus nembus sebelum potret terakhir.
 
-## Tahap 2 selesai (27 Des), menunggu jawaban user
+## Tahap 2 selesai, pratinjau disetujui user (27 Des)
+Sisa cerita: `episodes/055-snuffy-smith/LEMBAR-LANJUTAN.md`.
 Gerbang: GAGAL 0, LEMAH 4 (adegan 2: orang kecil dan isinya sedikit berubah; adegan 3: awal mirip akhir; adegan 7: berdiri lalu berhenti mendadak). Suara: median 12,5 dB, 4 dari 89 kata di bawah 0 dB, tidak pecah; dibuat dengan `PLAFON=.90 motion/tools/suara.sh 055-snuffy-smith`, waktunya dari `waktu.json`. Belum dicek: kelancaran di HP user.
 
 ## Yang lemah, sudah dibetulkan sebelum Tahap 2 (permintaan user, 27 Des)
