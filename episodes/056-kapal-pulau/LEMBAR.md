@@ -9,7 +9,7 @@ Semua bahan episode ini mulai dari sini. Aturannya di `motion/PANDUAN.md`.
 | Tempat kerja | `motion/episodes/056-kapal-pulau/`, dibuat `mulai.sh 056-kapal-pulau` |
 | Keadaan terakhir | `motion/STATUS-NILAI.md` |
 
-**Panjang:** 73 detik, lebih panjang dari episode yang disukai user (51–69 detik). Tanya user dulu mau dipotong atau tidak; sesi tidak memotong sendiri.
+**Panjang:** 73 detik, lebih panjang dari episode yang disukai user (51–69 detik). **Belum diputuskan:** tanya user mau berhenti di kalimat mana sebelum menulis rencana (PANDUAN §1); sesi tidak memotong sendiri.
 
 ## Catatan khusus
 - Jam: fajar yang datang sebelum pulau ditemukan. Gerak lambat sesudah "Where's the island?": garis fajar naik, siluet pulau muncul dari kabut.

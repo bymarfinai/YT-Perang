@@ -32,7 +32,7 @@ Nilai seluruh video (F sampai J) yang tertahan di bawah 2 pada penilaian terakhi
 
 ### Yang menembus, dan sebabnya
 
-14 temuan dari episode 053, 055. Dicatat otomatis oleh `cek-tembus.cjs` (termasuk yang akhirnya dibetulkan). **Hindari pasangan gerak dan tempat ini di tabel "Orang dan jarak".** Tembus = syarat mutlak: nilai 9 pun tidak lulus.
+14 temuan dari episode 053, 055. Dicatat otomatis oleh `cek-tembus.cjs` (termasuk yang akhirnya dibetulkan). **Hindari pasangan gerak dan tempat ini di tabel "Orang dan tempat".** Tembus = syarat mutlak: nilai 9 pun tidak lulus.
 
 | Bagian badan | Menembus | Berapa kali | Contoh (gerak dan benda) |
 |---|---|---|---|
@@ -106,7 +106,7 @@ Tiru cara berpikirnya, bukan gambarnya. Nomor = baris `rencana.md` episode itu (
 
 **Disukai user dan bernilai penuh di C, E, S:** 052 no. 19 `habis`.
 
-## 5. Periksa diri di `rencana.md` (dua kolom wajib, 055 ke atas)
+## 5. Periksa diri di `rencana.md` (dua kolom wajib)
 
 Dicek `cek-alur.py`. Tidak bisa diisi = adegannya belum siap dibuat.
 

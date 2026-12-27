@@ -89,7 +89,7 @@ Kedua jalur memakai sumber yang sama:
 | Membuat atau merevisi aset | tidak ada skill | Ikuti `tools/forma/PANDUAN-ASET.md` |
 
 Kalau isi skill bertentangan dengan file ini, ikuti file ini.
-Sesi episode motion wajib **memanggil** skill motion-format dan membaca resep `sejarah-3d`-nya sebelum menulis rencana, bukan hanya memasangnya (ketemu 26 Des: panduan lama tidak menyuruhnya). Diperiksa otomatis oleh `motion/tools/cek-resep.py` untuk episode 054 ke atas.
+Sesi episode motion wajib **memanggil** skill motion-format dan membaca resep `sejarah-3d`-nya sebelum menulis rencana, bukan hanya memasangnya (ketemu 26 Des: panduan lama tidak menyuruhnya). Diperiksa otomatis oleh `motion/tools/cek-resep.py` (kecuali episode lama di `motion/episode-lama.txt`).
 
 Supaya semua sesi Claude memakai skill yang sama:
 - Skill dipasang di **akun Claude user** (unggahan pribadi, bukan di repo), jadi ikut ke setiap sesi baru di akun itu. Empat skill di atas sudah begitu; **motion-format** juga harus diunggah user ke akunnya sendiri (pribadi, tidak dibagikan ke orang lain atau organisasi, sesuai lisensinya).
@@ -107,7 +107,8 @@ Aturan memakainya ada di `motion/PANDUAN.md`; di sini hanya alat dan letaknya. A
 | Mulai episode, potret, rakit suara, urai ulang | `siap-alat.sh`, `mulai.sh`, `intip.sh`, `suara.sh`, `ep-urai.py`, `siapkan.sh`, `simpan.sh` |
 | **Gerbang sebelum pratinjau** (narator sejajar, resep, titik rusak, gerak, tembus, halaman) | `gerbang.sh <EP> <folder pub>` |
 | Cek satu-satu | `cek-vo.py`, `cek-titik.cjs`, `cek-gerak.cjs`, `cek-tembus.cjs`, `cek-orang.cjs`, `cek-bidikan.cjs`, `cek-campur.py`, `cek-pub.cjs`; jaring terbalik: `tools/forma/cek-balik.py` |
-| Cegah tembus | `ukur-gerak.cjs` → `motion/ruang-gerak.json`; `titik.mjs <kunci>` |
+| **Ukur ruang** sebelum menulis adegan: titik berdiri, jangkauan tangan, satu ukuran badan | `ukur-ruang.cjs <EP>` (membaca `ruang.json` episodenya); `titik.mjs <kunci>`; ruang tiap gerak: `ukur-gerak.cjs` → `motion/ruang-gerak.json` |
+| **Lembar kit**, satu halaman cara pakai semua kit | `motion/LEMBAR-KIT.md` |
 | **Juri dan kartu skor** (minimal 9) | `lembar-juri.cjs`, `juri.py` (`siap`, `nilai`, `jalan`, `usul`, `banding`), `cek-alur.py`; pola: `pola-9.py` → `motion/POLA-9.md` |
 | Syarat sesi (skill, panduan, pola, katalog sudah dibaca) | `cek-resep.py`, dipanggil otomatis |
 | Panen di akhir episode | `cek-panen.py` |
@@ -184,7 +185,7 @@ Contoh yang disetujui user: 039, 041, 042. Episode sebelum 053 sudah ditutup.
 | Dokumen | Isi |
 |---|---|
 | **`motion/PANDUAN.md`** | **semua aturan membuat episode motion** (disatukan 27 Des 2026) |
-| `episodes/<EP>/LEMBAR.md` | semua bahan satu episode: naskah, fakta, catatan khusus, letak aset (056–059) |
+| `episodes/<EP>/LEMBAR.md` | semua bahan satu episode: naskah, fakta, catatan khusus, letak aset |
 | `motion/STATUS-NILAI.md` | keadaan dan nilai semua episode; juri tidak boleh membukanya |
 | `motion/POLA-9.md`, `motion/PUSTAKA-GERAK.md`, `katalog/KATALOG.md` | dibuat otomatis oleh alat, jangan disunting: pola nilai 9, daftar gerak, daftar semua bahan |
 | `motion/SUDUT.md`, `motion/resep/README.md` | sudut kamera yang sudah dipakai; resep kamera dan suasana |

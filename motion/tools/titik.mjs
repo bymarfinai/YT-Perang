@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Titik duduk, berdiri, dan kamera di dalam benda stok (kokpit, tank, parit, kapal selam): dipakai menaruh orang di ruang sempit supaya tidak menembus dinding. Dicek cek-alur.py (055 ke atas).
+// Titik duduk, berdiri, dan kamera di dalam benda stok (kokpit, tank, parit, kapal selam): dipakai menaruh orang di ruang sempit supaya tidak menembus dinding. Dicek cek-alur.py.
 //   node motion/tools/titik.mjs <kunci…> [--json]      koordinat = ruang engine benda itu (meter), [x, y, z, arah hadap, keterangan, gaya duduk]
 // Stok perang dan cerita dibaca dulu (cepat); stok alutsista (sekitar 13 detik) hanya kalau kuncinya belum ketemu.
 const A = process.argv.slice(2), J = A.includes('--json'), K = A.filter(a => !a.startsWith('--')), out = {}, log = console.log; console.log = console.warn = () => {};

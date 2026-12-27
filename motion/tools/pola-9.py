@@ -104,7 +104,7 @@ def buat():
     if TB:
         kl = collections.defaultdict(list); rapi = lambda s: 'bagian tempatnya (dinding, lantai, ambang)' if re.search(r'lorong|kokpit|kabin|geladak|parit|dinding|lantai|kapal|tank|badan-', s) and 'orang' not in s else 'badan orang lain' if 'orang' in s else 'barang yang sedang dipakai atau di dekatnya'
         for e, x in TB: kl['barang di tangan' if x['bagian'].startswith('barang') else x['bagian'].split('+')[0], rapi(x['benda'])].append((e, x))
-        o += ['', '### Yang menembus, dan sebabnya', '', f'{len(TB)} temuan dari episode {", ".join(sorted({e for e, _ in TB}))}. Dicatat otomatis oleh `cek-tembus.cjs` (termasuk yang akhirnya dibetulkan). **Hindari pasangan gerak dan tempat ini di tabel "Orang dan jarak".** Tembus = syarat mutlak: nilai 9 pun tidak lulus.', '', '| Bagian badan | Menembus | Berapa kali | Contoh (gerak dan benda) |', '|---|---|---|---|']
+        o += ['', '### Yang menembus, dan sebabnya', '', f'{len(TB)} temuan dari episode {", ".join(sorted({e for e, _ in TB}))}. Dicatat otomatis oleh `cek-tembus.cjs` (termasuk yang akhirnya dibetulkan). **Hindari pasangan gerak dan tempat ini di tabel "Orang dan tempat".** Tembus = syarat mutlak: nilai 9 pun tidak lulus.', '', '| Bagian badan | Menembus | Berapa kali | Contoh (gerak dan benda) |', '|---|---|---|---|']
         o += [f'| {b} | {k} | {len(v)} | ' + '; '.join(f'{e} no. {x["no"]}: {x["gerak"] or "gerak tidak tercatat"} lewat {x["benda"].split(" < ")[-1]}' for e, x in v[:3]) + ' |' for (b, k), v in sorted(kl.items(), key=lambda t: -len(t[1]))]
         gk = collections.Counter(x['gerak'] for _, x in TB if x['gerak']).most_common(5); o += ['', 'Gerak yang paling sering tembus: ' + ', '.join(f'`{g}` ({m})' for g, m in gk) + '. Ruang tiap gerak ada di `motion/PUSTAKA-GERAK.md`.'] if gk else []
     # 3. perbaikan yang terbukti
@@ -135,7 +135,7 @@ def buat():
             if len(out) == 5: break
         o += ['', f'**{h} {NAMA[h]}: {jud}**', ''] + out
     o += ['', '**Disukai user dan bernilai penuh di C, E, S:** ' + (', '.join(f'{ep} no. {k}' + (f' `{nama[ep, k]}`' if nama.get((ep, k)) else '') for ep, k, v in semua if (ep, k) in suka and v[2] == v[4] == v[5] == 2) or 'belum ada') + '.']
-    o += ['', '## 5. Periksa diri di `rencana.md` (dua kolom wajib, 055 ke atas)', '',
+    o += ['', '## 5. Periksa diri di `rencana.md` (dua kolom wajib)', '',
           'Dicek `cek-alur.py`. Tidak bisa diisi = adegannya belum siap dibuat.', '',
           '| Kolom | Isinya | Salah | Benar |', '|---|---|---|---|',
           '| **Yang berubah (keadaan)** | keadaan orang, benda, atau pengetahuan kita di awal → di akhir | "kamera mendekat", "ia berjalan" | "pintu berisi tiga awak → pintu kosong, ia sendirian" |',

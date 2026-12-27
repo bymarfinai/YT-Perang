@@ -9,7 +9,7 @@ Semua bahan episode ini mulai dari sini. Aturannya di `motion/PANDUAN.md`.
 | Tempat kerja | `motion/episodes/059-cabanatuan/`, dibuat `mulai.sh 059-cabanatuan` |
 | Keadaan terakhir | `motion/STATUS-NILAI.md` |
 
-**Panjang:** 72 detik, lebih panjang dari episode yang disukai user (51–69 detik). Tanya user dulu mau dipotong atau tidak; sesi tidak memotong sendiri.
+**Panjang:** 72 detik, lebih panjang dari episode yang disukai user (51–69 detik). **Belum diputuskan:** tanya user mau berhenti di kalimat mana sebelum menulis rencana (PANDUAN §1); sesi tidak memotong sendiri.
 
 ## Catatan khusus
 - Jam: matahari turun waktu merayap, lalu 30:00 mundur. Gerak lambat sesudah "It gets dark.": satu tarikan pelatuk, lalu semuanya menyala.

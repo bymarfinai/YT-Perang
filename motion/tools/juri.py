@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Juri banding (motion/PANDUAN.md): episode baru dinilai BERSAMA patokan 039 dan 041, tanpa juri tahu yang mana.
-Alur sejak 27 Des 2026 (keputusan user): juri rencana tulisan DIHAPUS; lembar kasar paling banyak 2 putaran; juri penuh 1 kali + 1 revisi.
-  juri.py siap <EP> --kasar     lembar kasar (semua adegan ada, belum ada gerak halus, efek, suara); juri diberi tahu itu, plus gambar kecil resep kamera
+Alur sejak 27 Des 2026 (keputusan user): juri rencana tulisan dan juri lembar kasar DIHAPUS; juri penuh 1 kali + 1 revisi.
+  --kasar (juri lembar kasar) tinggal untuk membaca catatan lama; siap --kasar ditolak kecuali user sendiri meminta (--izin-user)
   juri.py siap <EP>             video jadi (juri penuh)
   juri.py siap <EP> --adegan 3,7   nilai ulang hanya adegan yang diubah (lembar-juri.cjs <EP> --adegan 3,7 dulu); digabung dengan nilai adegan lain
   juri.py nilai <EP> [--kasar] [--adegan …] [--simpan]   hitung; --simpan menulis skor-kasar.json / skor.json + catatan juri tiap putaran di motion/episodes/<EP>/juri/ + catat ke motion/resep/asal.json, lalu memperbarui motion/POLA-9.md (pola-9.py). Keluar 0 kalau lulus (>= 9,0)
@@ -14,7 +14,7 @@ Alur sejak 27 Des 2026 (keputusan user): juri rencana tulisan DIHAPUS; lembar ka
   juri.py usul <EP> [--kasar] [--ambil]   nilai lama yang belum punya usul (055): minta usul saja tanpa menilai ulang; --ambil memasukkannya. Tidak memakai jatah putaran
   juri.py banding <EP>          uji ukur: nilai lembar kasar lawan nilai jadi per adegan (055 ulang)
 Total = 9 + (angka episode - angka patokan); cerita = 9 + selisih A, C, E saja (skala 10); NILAI = yang terendah, dirata-rata dua juri.
-Untuk 055 ke atas nilai SELALU disimpan, dan siap menolak: putaran di atas batas, revisi tanpa jalan.json yang boleh (>= 9,3), juri penuh tanpa lembar kasar yang lulus,
+Untuk semua episode di luar motion/episode-lama.txt nilai SELALU disimpan, dan siap menolak: putaran di atas batas, revisi tanpa jalan.json yang boleh (>= 9,3),
 serta resep yang tidak cocok dengan kode (cek-alur.py). --izin-user hanya kalau user sendiri yang meminta lanjut; tercatat di riwayat.
 Angka episode = 70% rata-rata adegan (ditimbang durasi, tiap adegan /12) + 30% F..J."""
 import glob, hashlib, json, os, random, re, shutil, signal, sys, tempfile, subprocess
@@ -26,11 +26,12 @@ def opsi(n):
 A = [a for i, a in enumerate(sys.argv[1:], 1) if not a.startswith('--') and sys.argv[i - 1] not in ('--adegan', '--pilih', '--buka')]
 if len(A) < 2: sys.exit(__doc__)
 mode, EP = A[0], A[1]; SIMPAN, KASAR = '--simpan' in sys.argv, '--kasar' in sys.argv
-IZIN = '--izin-user' in sys.argv; BARU = (re.match(r'\d+', EP) or [0])[0]; BARU = int(BARU) >= 55
+IZIN = '--izin-user' in sys.argv; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from aturan import lama; BARU = not lama(EP)
 if BARU and mode == 'nilai': SIMPAN = True
 BATAS = 3 if KASAR else 2   # penilaian: yang pertama + revisi (kasar 2, jadi 1)
 ULANG = [x.strip() for x in opsi('--adegan').split(',') if x.strip()]
-if '--rencana' in sys.argv: sys.exit('Juri rencana tulisan sudah DIHAPUS (keputusan user 27 Des 2026: 054 lulus 9,3 di tulisan lalu 8,0 di video). Pakai lembar kasar: lembar-juri.cjs <EP>, lalu juri.py siap <EP> --kasar')
+if '--rencana' in sys.argv: sys.exit('Juri rencana tulisan sudah DIHAPUS (keputusan user 27 Des 2026: 054 lulus 9,3 di tulisan lalu 8,0 di video). Pakai juri penuh: motion/PANDUAN.md §12')
+if KASAR and BARU and mode == 'siap' and not IZIN: sys.exit('Lembar kasar tidak dinilai juri lagi (keputusan user 27 Des 2026). Kirim lembar potretnya ke user, lalu lanjut: motion/PANDUAN.md §3')
 O = f'{R}/output/mf/{EP}'; JENIS = 'kasar' if KASAR else 'jadi'
 ED = (glob.glob(f'{R}/motion/episodes/{EP}') or glob.glob(f'{R}/motion/episodes/{EP[:3]}-*') or [f'{R}/motion/episodes/{EP}'])[0]
 SKOR = f'{ED}/skor-kasar.json' if KASAR else f'{ED}/skor.json'
@@ -83,7 +84,7 @@ def cek_kunci(n):  # sebelum juri ulang: yang dikunci harus masih sama, yang tid
     if kena: sys.exit('BERHENTI: adegan yang sudah >= 9 dikunci, tapi gambarnya berubah: ' + ', '.join(f'{k} ({B[k]:.0%} layar)' for k in kena) + f'. Kembalikan ke versi putaran lalu (gambarnya: {os.path.relpath(gambar_lalu(n), R)}). Memang harus dibuka? ulangi jalan --pilih yang sama dengan --buka "<nomor>=tembus|rusak|user"')
 def boleh(n, tercatat=False):  # revisi ke-n sudah punya rencana 'jalan ke 9' yang memenuhi syarat?
     p = f'{ED}/jalan.json'; return os.path.exists(p) and any(x['gerbang'] == JENIS and x['dari_skor_riwayat'] == n and (x['boleh'] or tercatat) for x in json.load(open(p))['putaran'])
-def tembus():  # 055 ke atas: orang tidak boleh menembus apa pun SEBELUM juri dipanggil (user, 27 Des 2026). Hasilnya dari cek-tembus.cjs cara ketat pada halaman yang sama persis
+def tembus():  # orang tidak boleh menembus apa pun SEBELUM juri dipanggil (user, 27 Des 2026). Hasilnya dari cek-tembus.cjs cara ketat pada halaman yang sama persis
     P, H = f'{O}/cek-tembus-ketat.json', f'{O}/index.html'; cara = f'node motion/tools/cek-tembus.cjs {EP} --potret 16'
     if not os.path.exists(P): return f'cek tembus belum dijalankan: {cara}'
     x = json.load(open(P)); kini = hashlib.sha1(b''.join(open(f, 'rb').read() for f in [H] + sorted(glob.glob(f'{O}/*.js')))).hexdigest() if os.path.exists(H) else ''; belum = [a for a in x['semua'] if a not in x['adegan']]; kena = {a: v for a, v in x['adegan'].items() if v}
@@ -111,9 +112,8 @@ def siap():
     mt = f'{R}/episodes/{EP}/meta.json'; POT = json.load(open(mt)).get('potongan') if os.path.exists(mt) else None
     if BARU:
         if subprocess.call([sys.executable, f'{R}/motion/tools/cek-resep.py', EP]) or subprocess.call([sys.executable, f'{R}/motion/tools/cek-alur.py', EP]): sys.exit(1)
-        lalu = json.load(open(SKOR)) if os.path.exists(SKOR) else {}; riw = lalu.get('riwayat', []); alasan = ''; pk = f'{ED}/skor-kasar.json'
-        if not KASAR and not (os.path.exists(pk) and json.load(open(pk)).get('lulus')): alasan = 'lembar kasar belum lulus (juri.py siap <EP> --kasar). Sudah habis 2 revisi: lapor ke user adegan mana dan kurang berapa'
-        elif len(riw) >= BATAS: alasan = f'jatah juri {JENIS} habis ({len(riw)} penilaian = 1 + {BATAS - 1} revisi). Tutup, lalu lapor ke user adegan mana dan kurang berapa'
+        lalu = json.load(open(SKOR)) if os.path.exists(SKOR) else {}; riw = lalu.get('riwayat', []); alasan = ''
+        if len(riw) >= BATAS: alasan = f'jatah juri {JENIS} habis ({len(riw)} penilaian = 1 + {BATAS - 1} revisi). Tutup, lalu lapor ke user adegan mana dan kurang berapa'
         elif riw and lalu.get('lulus'): alasan = f'{JENIS} sudah lulus, jangan dinilai lagi'
         elif riw and not boleh(len(riw)): alasan = f'revisi belum punya "jalan ke 9" yang boleh (perkiraan >= 9,3): juri.py jalan {EP}{" --kasar" if KASAR else ""} --pilih "..."'
         elif riw and not KASAR and not ULANG: alasan = 'revisi video jadi hanya menilai ulang adegan yang diubah: pakai --adegan <nomor,nomor>'

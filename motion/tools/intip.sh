@@ -7,6 +7,7 @@ EP="$1"; T="$2"; shift 2; PAR=3; LB=270; JS=''; R=1; cd "$(dirname "$0")/../..";
 while [ $# -gt 0 ]; do case "$1" in --besar) LB=720;; --js) JS="$2"; shift;; --par) PAR="$2"; shift;; --tanpa-rakit) R=0;; esac; shift; done
 D="output/mf/$EP/intip"; mkdir -p "$D"; rm -f "$D"/s*.jpg "$D/lembar.jpg"
 [ $R = 0 ] || python3 motion/tools/ep-rakit.py "$EP" > "$D/rakit.log" 2>&1 || { tail -5 "$D/rakit.log"; exit 1; }
+[ $R = 0 ] || [ ! -f "motion/episodes/$EP/rencana.md" ] || python3 motion/tools/cek-alur.py "$EP" > "$D/alur.log" 2>&1 || { echo "PERINGATAN: rencana.md belum lolos cek-alur, betulkan sebelum menulis adegan"; grep "^  - " "$D/alur.log" | head -4; }
 timeout 170 node motion/tools/intip.cjs "$EP" "$D" "$T" "$PAR" "$LB" "$JS"; G=$?
 python3 - "$D" <<'P'
 import glob, os, sys

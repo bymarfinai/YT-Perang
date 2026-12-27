@@ -24,4 +24,4 @@ Repo ini publik, jadi **kode skill dan zip-nya tidak disimpan di sini**. Adegan 
 | `sfx.py` (001–039: `sfx.mjs`) | resep efek suara |
 | `juri/`, `skor*.json`, `jalan.json`, `tembus.json` | catatan juri, nilai, rencana revisi, catatan tembus |
 
-Naskah, suara narator, dan waktu per kata ada di `episodes/NNN/` di akar repo; untuk 056–059 semuanya ditunjuk dari `LEMBAR.md` di folder itu.
+Naskah, suara narator, dan waktu per kata ada di `episodes/NNN/` di akar repo; kalau ada `LEMBAR.md`, semuanya ditunjuk dari `LEMBAR.md` di folder itu.

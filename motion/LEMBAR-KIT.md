@@ -1,0 +1,57 @@
+# Lembar kit (dibaca sekali, sebelum menulis semua adegan)
+
+Cukup ini. Isi berkas kit dan kode episode lama tidak dibuka; kalau satu fungsi butuh rincian, `grep` satu barisnya di `motion/kit/<nama>.js`.
+Kode ditulis di `output/mf/<EP>/ep.src` (dibuat `mulai.sh`). Kit dipasang dengan `/*@KIT nama*/`, urut: `langit, laut, medan, alam, efek, drama, tentara, raih, resep-kamera, resep-suasana` (yang dipakai saja). Semua dihitung dari `t`, tidak ada yang disimpan antar-frame.
+
+## Waktu dan adegan
+| Tulis | Artinya |
+|---|---|
+| `kt('=fire')`, `kt('=fire', 1)` | detik kata itu diucapkan (yang pertama, yang kedua). Jangan mengetik detik sendiri |
+| `ADEGAN = [[0, 'hook'], [T1, 'pintu']]` | detik mulai dan nama adegan |
+| `sst(a, b, t)` | 0 → 1 mulus antara detik a dan b · `pulsa(t - a, kuat)` hentakan sesaat |
+| `JW = jamLambat({a, b, v: .17})`, `w = JW(t)` | gerak lambat dari a, normal lagi tepat di b. Benda memakai `w`; kamera dan tulisan `t` |
+| `HUD.tampil(html, alfa, skala)` | angka besar di layar |
+
+## Orang (`tentara`, `raih`): urutan tiap frame selalu begini
+```js
+const SM = tentara('sm', {induk: DUNIA, tinggi: 1.62, senapan: false});   // tinggi = dari ukur-ruang, SAMA di semua adegan
+SM.pose('diam', t, {x, z, y: Y(…), ry, raut: 'takut', tengok: [kiri, bawah]});   // 1. angka x z y ry dari ukur-ruang.cjs
+turun(SM, .12);                                     // 2. badan turun, telapak tetap menapak (dari ukur-ruang)
+tekuk(SM, .20);                                     // 3. membungkuk (dari ukur-ruang)
+pegang(SM, 'Right', titik, sumbu, {tebal: .018});   // 4. menggenggam gagang; sumbu ke arah ibu jari
+raih(SM, 'Left', titik, {jari, telapak, siku});     //    menyentuh atau menyangga
+```
+- `pegang`/`raih` mengembalikan kekurangan jangkauan (meter). Di atas 0,03 = tidak sampai: ulangi `ukur-ruang`, jangan digeser dengan kira-kira.
+- `SM.jalan('jalan', t, {x, z, ry, mulai})` berjalan tanpa selip · `SM.maju('jalan', t)` jarak tempuh · `SM.sembunyi()` · `SM.tulang('RightHand')` letak tulang · `SM.kepala(false)` kamera dari matanya sendiri.
+- `nunduk(SM, angguk, geleng)` · `pijak(SM, 'Right', titik)` kaki di anak tangga · `rangkak(SM, klip, {x, z, ry, d})`.
+- Raut yang biasa dipakai: `tegang worried takut shock stern sad neutral sakit happy smirk`. `lirik: 1` = mulut bicara.
+
+## Benda dan ledakan
+| Tulis | Artinya |
+|---|---|
+| `formaAktor('kunci', {induk, pos, ry, s})` | benda stok (kuncinya juga di `glb.txt`) · bagian bergerak: `.userData.parts['pintu']` |
+| `PUF.awal(); API.awal(); EFEK.awal(w, cam); DRAMA.awal();` … `DRAMA.akhir(); EFEK.akhir(); PUF.akhir(cam); API.akhir();` | pembuka dan penutup tiap frame, sudah ada di kerangka |
+| `EFEK.bom(u, x, y, z, s)` · `EFEK.air(…)` · `EFEK.moncong(u, [x,y,z], arah, s)` | ledakan di tanah · di air · tembakan laras. `u` = detik sejak terjadi |
+| `EFEK.guncang(t, [[detik, x, z, s]], cam)` | guncangan kamera |
+| `kenaMesin(d, titik, arah, {s})` · `lempar('kaca' \| 'selongsong', u, n, …)` · `rentetan(w, a, b, rps, …)` | benda kena tembak · pecahan melayang · senapan mesin |
+| `asapTerus(t, n, benih, sumber, o)` · `API.push(x, y, z, lebar, tinggi, benih, kuat)` · `semprotAir(…)` | asap · api · air dari selang |
+| `ombakH(x, z, t)` | tinggi air; kapal dan perahu ikut |
+| `alam(MD, {…})`, `AL.jejakLangkah`, `AL.kawah`, `AL.tanam` | tanah, jejak, kawah, pohon (kepala `alam.js` kalau adegannya di darat) |
+
+## Suasana
+`RS.pasang()` sekali, lalu `EP.pal = n => 'malam-laut'`. Namanya: `siang-laut kelabu-laut tabir-asap geladak-terbakar sore-emas fajar-laut pantai-tropis malam-laut malam-padang kabut-hutan padang-siang padang-fajar salju-siang salju-senja salju-terang landasan langit-tinggi kokpit kabin-pesawat bawah-laut ruang-kapal-selam darurat-merah ruang-banjir ruang-batu kantor-lampu`.
+
+## Kamera: `[t0, RK.<nama>({a: t0, b: t1, …})]` di `BIDIKAN`
+| Nama | Yang dilihat | Yang diisi |
+|---|---|---|
+| `mataPilot` · `cerminKokpit` · `hidungKaca` | dari mata pilot · lawan di cermin · lewat hidung kaca | `benda`, `mata`, `lihat` (`cermin`) |
+| `atasEkor` · `lewatBidikan` | pengejar di belakang ekor · sasaran di lingkaran bidik | `benda`, `dari`, `lihat` · `penembak`, `sasaran` |
+| `ikutBelakang` · `depanMenoleh` | menempel di belakang · di depan benda yang melaju | `jalur`, `jam`, `jarak` |
+| `tungganLaras` · `susurLaras` · `dalamTabung` | di atas laras · dari moncong ke muka · dari dalam laras | `benda`, `ujung`, `awak` · `benda`, `moncong`, `muka` · `mulut`, `arah`, `dalam` |
+| `lewatCelah` · `balikKaca` | lewat celah atau lubang · muka di balik kaca jarum | `celah`, `lihat`, `mundur` · `kaca`, `muka`, `jarak` |
+| `lensaTanah` · `bawahPerut` | lensa di tanah · di bawah perut yang lewat | `titik`, `lihat`, `tinggi` · `titik`, `jalur`, `jam` |
+| `tegakLurus` · `naikLurus` · `turunMenembus` | dari atas · naik · turun menembus geladak | `pusat`, `tinggi` · `dari`, `tinggi` · `atas`, `bawah`, `arah` |
+| `mundurUngkap` · `bendaKeLensa` | mundur dari detail · benda lewat dekat lensa | `detail`, `arah`, `jarak` · `jalur`, `lewat`, `jam` |
+| `mataPelaku` · `potongan` | dari mata pelakunya · dalam dan luar sekaligus | `kepala`, `lihat` · `pusat`, `normal`, `jarak` |
+
+Shot baru: `rel([[t, [p], [s], fov], …])`. Lewat dekat kepala atau dinding = kamera di dalam benda: itu kesalahan nomor satu di 055.
