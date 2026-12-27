@@ -283,11 +283,11 @@ Yang **bukan** penyebabnya: potongan cepat, banyak muka dekat, kamera yang selal
 
 | Daftar | Isinya | Yang dilakukan |
 |---|---|---|
-| **GAGAL** | tembus, tangan tidak sampai, narator tidak sejajar, kotak hitam, muka gelap, ukuran orang berubah, benda berhenti/hilang/meloncat, rencana tidak cocok dengan kode, halaman rusak, alat cek mati | wajib dibetulkan sebelum user melihat |
-| **LEMAH** | awal sama dengan akhir, cuma kamera yang gerak, gambar mirip adegan sebelumnya, orang terlalu kecil, gerak lambat tidak terasa, orang kaku atau kembar | dikirim ke user bersama pratinjau, user yang memutuskan |
+| **GAGAL** | tembus, tangan tidak sampai, narator tidak sejajar, kotak hitam, muka gelap, ukuran orang berubah, benda hilang/muncul/meloncat di dalam layar, rencana tidak cocok dengan kode, halaman rusak, alat cek mati | wajib dibetulkan sebelum user melihat |
+| **LEMAH** | awal sama dengan akhir, cuma kamera yang gerak, gambar mirip adegan sebelumnya, orang terlalu kecil, gerak lambat tidak terasa, benda berhenti mendadak, orang kaku atau kembar | dikirim ke user bersama pratinjau, user yang memutuskan |
 
-- Batas LEMAH dan muka gelap ada di `motion/batas-lemah.json`, dihitung dari 039 dan 041–053 (disetujui user): LEMAH = lebih buruk dari 9 di antara 10 adegan di sana. Jangan diubah supaya lolos.
-- Benda yang memang berhenti, atau muka yang memang siluet: tulis di `motion/episodes/<EP>/gerbang-wajar.json` `[{"ad", "jenis", "alasan"}]`. Alasannya ikut tampil di laporan ke user.
+- Batas LEMAH dan muka gelap ada di `motion/batas-lemah.json`, dihitung dari 039 dan 041–053 (disetujui user): LEMAH = lebih buruk dari 9 di antara 10 adegan di sana. Jangan diubah supaya lolos. "Gambar mirip" paling kasar (sering salah tuduh): lihat gambarnya dulu sebelum ditulis ke user.
+- Benda yang memang harus hilang atau berhenti, atau muka yang memang siluet: tulis di `motion/episodes/<EP>/gerbang-wajar.json` `[{"ad", "jenis", "alasan"}]`. Alasannya ikut tampil di laporan ke user.
 - Alat tidak bisa menilai apakah ceritanya nyambung atau gambarnya menarik. Jangan bilang "sudah bagus" ke user karena gerbangnya lulus.
 
 **Ukuran adegan bagus: setara 039 dan 041** (user, 26 Des). Kartu ini dipakai waktu menyusun rencana (langkah 2), bukan untuk memberi nilai sesudah jadi.
