@@ -9,6 +9,12 @@ Branch `claude/eps-055-lanjutan`. Pratinjau privat: https://claude.ai/artifact/H
 - Belum dicek: kelancaran di HP user. Belum didengar manusia: campuran suara adegan 11–26.
 - `W['letup2']` untuk suara adegan 11: waktu layar letupan di gerak lambat dibalik lewat `JW` di `WAKTU()`.
 
+## Percobaan dibagi dua (permintaan user, 27 Des), menunggu tanggapan user
+Versi utuh TETAP yang utama dan tidak diubah. `python3 motion/tools/bagi-pub.py 055-snuffy-smith output/pub/055-bagian 38.11`
+- Bagian 1 (0–38,1 dtk, adegan 1–12): https://claude.ai/artifact/FCzKs73MswBK4SYuVxEG8t. Hanya 0,5 dtk sesudah kata terakhir (aturan ending 3–4 dtk).
+- Bagian 2 (38,1–72,9 dtk, adegan 13–26): https://claude.ai/artifact/ABySDf7piP4LdWepAKe6Ei. Belum punya pembuka yang mengenalkan Smith dan apinya.
+- User minta detik 37; digeser ke 38,11 karena detik 37 di tengah kata "the". `cek-pub.cjs` salah menghitung jeda di halaman bagian (memakai daftar kata penuh); shader baru 0, putar jalan, tanpa galat.
+
 ## Catatan Tahap 1 untuk 37 detik sisanya
 **Sudah jadi**
 - Adegan 11–26 di `scene.ed`; narator penuh terpasang; kata kunci dan hitungan 0–90 MIN ada.

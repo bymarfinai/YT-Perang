@@ -120,6 +120,7 @@ Aturan memakainya ada di `motion/PANDUAN.md`; di sini hanya alat dan letaknya. A
 | Tangan memegang, duduk di kemudi | `{duduk: …}` / `{pegang: …}` di `tentara.json`, dipanggang `tools/tripo/panggang-tokoh.cjs` |
 | Narator Inggris gratis (Kokoro) dan waktu per kata | `vo-gratis.py`, `sejajar-vo.py`; **model Kokoro di luar repo** |
 | **Render MP4** (20–40 menit, bisa dilanjutkan kalau terputus) | `siapkan.sh <EP>`, lalu `render-mp4.py <EP> --pekerja 4` → `output/mp4/`; **MP4 tidak di-commit** |
+| Bagi satu episode jadi beberapa pratinjau, versi utuhnya tidak berubah | `bagi-pub.py <EP> <folder keluaran> <detik potong>` |
 | Data aset motion | `glb-data.py` (gzip otomatis), `data-ep.py` |
 | Sculta/Forma | npm `sculta-3d`; **programnya tidak di repo**, generator, `.forma`, dan `.glb` ya |
 | Tanam tekstur (Blender `bpy`) | `tools/forma/tanam-tekstur.py`; **Blender di luar repo** |
