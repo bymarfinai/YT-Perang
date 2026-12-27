@@ -54,7 +54,11 @@ Episode 047–059: tugas dan catatan khususnya ada di `motion/TUGAS-047-059.md`.
 - Memoles adegan 1 sampai sempurna sebelum adegan lain ada.
 - Membaca seluruh dokumen, atau mencetak berkas data dan `index.html` ke chat.
 - Menjalankan gerbang lengkap tiap habis perbaikan kecil. Cukup sesudah semua adegan jadi, dan sekali lagi pada versi terakhir.
-- Membuat aset baru. Cek `qa/eps<NNN>/`, `stok-alutsista.mjs`, dan `stok-perang.mjs` dulu.
+- Membuat sesuatu yang sudah ada. **Aturan user (27 Des): pakai yang sudah ada dulu, wajib; yang benar-benar tidak ada baru dibuat.** Membuat baru boleh, asal sudah dicek:
+  - Benda: `qa/eps<NNN>/ASET-<NNN>.md` → `tools/forma/stok-cerita.mjs`, `stok-alutsista.mjs` (3.606), `stok-perang.mjs` → `ls assets/forma | grep <kata>` (pulau, pantai, dermaga, hutan, gurun, …). Aset baru ikut `tools/forma/PANDUAN-ASET.md`.
+  - Dunia: laut, ombak, buih, asap, api `motion/kit/laut.js`; langit dan awan `langit.js`; tanah, rumput, pohon, sungai, jejak `alam.js`; medan tempur `medan.js`; daun `vegetasi.js`; air, es, medan prosedural `lingkungan.js`; ledakan dan tembakan `efek.js`; air di dalam ruang `genang.js`. Teksturnya di `assets/alam/` dan `assets/langit/`.
+  - Orang: tentara stok (`tentara.json`, `engine/pasukan-perang.js`), 20 tokoh `engine/orang-tripo.js`, 62 tokoh `engine/orang-tambahan.js`, barang di tangan `engine/barang-tangan.js`. Yang tidak ada diracik dari komponen (`ragam-tripo.js`, laci `orang-tripo.js`); tokoh stok lama tidak diubah.
+  - Gerak: `motion/PUSTAKA-GERAK.md` → `motion/kit/raih.js` → baru memutar tulang sendiri.
 
 - Jebakan yang memakan waktu di 043:
   - Sesudah gerak lambat, jam dunia tertinggal dari narator. Semua kejadian di adegan sesudahnya memakai `JW(kt(…))` atau `JW(tl(…))`, kalau tidak ledakannya tidak muncul. Untuk `sfx.py` baliknya: cetak waktu dalam jam narator dari adegannya (`WAKTU()` di `scene.ed` 043, simpan jadi `waktu.json`), jangan disalin tangan.
