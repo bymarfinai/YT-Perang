@@ -25,3 +25,14 @@ Angka: api sejengkal dari kotak (4), lalu 30 / 60 / 90 MIN kecil di layar. Gerak
 | 19 dapur | perwira membawa kotak medali ke jendela; Smith menggosok baki; juru masak menunjuk | — | sikat, air, piring; musik barisan jauh di luar |
 
 Sepi yang disengaja: 4 (benda), 5 (pesawat di langit, ada pemburu), 7 (potongan, Smith kecil), 13 (lantai), 16 (sesudah padam, Smith sendiri: itu ceritanya). Lorong pesawat memang hanya berisi Smith dan yang terluka sesudah tiga orang melompat (naskah).
+
+## Efek, suara, pratinjau (27 Des, izin user walau sudut berani 37%)
+- SFX: waktunya disamakan lagi dengan adegan; narator di atas efek median ±12 dB, 6 dari 206 kata kalah, tidak pecah.
+- Dibetulkan sebelum pratinjau: palka menara (lubang dan tutup terbuka, Smith tidak lagi menembus lantai), pelompat tidak menembus ambang pintu, tangan di adegan 14 tidak menyilang, medali tidak lepas dari tangan sampai terkalung, awak di adegan 18 tidak kembar, tabung di adegan 13 tidak di depan mulut.
+- Adegan 11: kotak hilang dan layar kosong 1,5 detik (ledakannya di titik yang sudah ditinggal kamera). Sekarang kamera berhenti di titik ledak (`TLED`).
+- Titik rusak di adegan 1: `API.push` dengan kekuatan di atas ±1,06 membuat alfa lebih dari 1 dan warnanya minus. Batasi di 1,04.
+- Sisa temuan gerbang yang disengaja: HILANG/MUNCUL/BERHENTI/MELONCAT di 39,4; 41,5; 45,0; 45,7; 61,1 = ganti gambar di dalam adegan; 36,7 = kotak meledak; 57,3 = pesawat utuh diganti yang patah; 58,8 dan 59,4 = awak keluar dari celah. NEMBUS menara = badan lewat lubang palka; perban = memang melilit; dapur = lengan di depan celemek.
+- Sisa yang nyata tapi ringan: beberapa orang duduk masih agak diam (9, 15, 16), telapak kaki Smith 9 cm di atas lantai di adegan 9 (di luar gambar).
+- `gerbang.sh` masih keluar "gagal" karena dua NEMBUS berbobot di atas 3 (dapur dan menara) yang dijelaskan di atas; cek lain lulus, titik rusak juga 0 di 241 frame tambahan.
+- Pratinjau: https://claude.ai/artifact/4CTZniqEdCpkV75k4GoeiN (privat).
+- Belum: juri penuh, panen ke kit, MP4.
