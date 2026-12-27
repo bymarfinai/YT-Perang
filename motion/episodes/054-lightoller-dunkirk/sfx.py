@@ -16,7 +16,7 @@ def dermaga(a, z, v, b): C(a, laut(z - a, b, .5), .35 * v); C(a, angin(z - a, b 
 def gumam(a, z, v, b): C(a, saring(sorak(z - a, b, 40), 160, 1300), .22 * v, 0, .2)   # orang banyak, tanpa kata
 # 1 peluru menyisir lambung, pesawat lewat di atas
 perahu(0, roda, 1.1, 10); [ciprat(tSplash + .07 * i, 11 + i, .55, .6) for i in range(22)]; [ciprat(tSplash + .25 + .08 * i, 40 + i, .35, -.6) for i in range(16)]
-C(.2, senapan(.9, 60, 15, .8), .45, -.1, .15, 'tembakan'); C(0, lintas(61, 2.1, 7, 140, F0, .45), .85, 0, .12, 'PESAWAT LEWAT')
+C(.2, senapan(.9, 60, 15, .8), .45, -.1, .15, 'tembakan'); C(0, lintas(61, 2.1, 7, 140, F0, .45), .5, 0, .12, 'PESAWAT LEWAT')
 # 2 roda kemudi diputar, kayu berderit
 perahu(roda, pantai, 1.0, 70); C(roda + .1, erang(1.2, 71, 180, .6), .35, -.2, .05, 'roda berderit'); C(kt('little'), decit(.4, 72), .14, -.2); C(kt('twenty') - .1, gedebuk(73, 120, .05), .25, 0, .05)
 # 3 pantai: dentuman di pasir, ombak pecah, orang banyak

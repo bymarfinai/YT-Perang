@@ -30,9 +30,9 @@ function adeganBenda(t, w, nama, ada) {
   if (nama === 'hook') { deret(w, tSplash, [3.3, -26], [3.0, 16], 22, .07, {h: 2.2, r: .18}); deret(w, tSplash + .25, [-3.6, -20], [-3.1, 18], 16, .08, {h: 1.8, benih: 40});
     rentetan(w, tLewat - .6, tLewat + .2, 16, .9, (tb, i) => { const u = tb - tLewat; return [V3(-2 + 6 * u, 25.6 - 3 * u, -40 + 86 * u), V3(.5 * (hash(i) - .5), -14, 60)]; }, {pj: 6, w: .06, moncong: 1});
     armada(w, [[-38, 120, .1], [42, 160, -.2], [-80, 260, .3], [70, 300, 0]]); }
-  if (nama === 'roda') { roda(kemudiA(t) * 2.4); armada(w, [[-24, 80, .2], [30, 140, -.2], [-60, 200, .3]]); }
+  if (nama === 'roda') { roda(kemudiA(t) * .55); armada(w, [[-24, 80, .2], [30, 140, -.2], [-60, 200, .3]]); }
   if (nama === 'pantai' || nama === 'antre') { PRS.position.set(-40, PRS_Y, 210); PRS.rotation.y = PI / 2 + .2; armada(w, [[30, 190, .3], [-24, 150, -.6], [64, 240, .2], [-90, 220, 1], [12, 110, .4], [-40, 95, -.2], [70, 160, .6], [-8, 62, .2]]);
-    [[-9, 34, tl('pantai') + .5], [7.5, 27, kt('=enemy') - .1], [-4, 24, kt('=sea') - .1]].forEach(([x, z, a], i) => kolomAir(w - JW(a), x, 0, z, 9 + 2 * i, 1.7, {benih: i + 3, n: 200, laut: 0}));
+    if (nama === 'pantai') [[-2, 40, tl('pantai') + .5], [3, 33, kt('=enemy') - .1], [-5, 28, kt('=sea') - .1]].forEach(([x, z, a], i) => kolomAir(w - JW(a), x, 0, z, 9 + 2 * i, 1.7, {benih: i + 3, n: 200, laut: 0}));
     asapTerus(w, 260, 7, () => [-40 + 80 * hash(Math.floor(w * 3) * .1), 20, -140], {umur: 9, naik: 5, sebar: 30, w0: 12, w1: 40, alfa: .55, angin: [3, 0, 4], putih: 0});
     for (let i = 0; i < 9; i++) { const x = -120 + 30 * i + 8 * hash(i), z = -128 - 20 * hash(i * 2); API.push(x, 6 + 4 * hash(i * 3), z, 6 + 5 * hash(i), 9 + 6 * hash(i * 5), hash(i * 1.3), .85); } }
   if (nama === 'papan') { PAPAN.position.set(0, AL.tinggi(0, -22), -22); const d = w - JW(tLedak); PAPAN.rotation.set(0, .35, -1.1 * sst(.05, .5, d) - .2); EFEK.bom(d, 3.5, AL.tinggi(3.5, -25), -25, 2.2, {benih: 9, tanah: 1});
@@ -66,10 +66,10 @@ const GD = ['tunggu', 'lesu', 'toleh', 'santai', 'takut', 'diamt', 'siaga'], gd 
 /* tempat 40 orang di geladak penuh: [x, y, z, ry, duduk]. Duduk di tepi atap kabin, berdiri di gang samping dan buritan */
 const MUAT = []; [-1.7, -2.45, -3.2, -3.95, -4.7].forEach(z => { MUAT.push([1.08, 2.33, z, PI / 2, 1], [-1.08, 2.33, z, -PI / 2, 1]); }); [[0, 2.05, -6.0], [.72, 2.05, -6.1], [-.72, 2.05, -5.9], [.4, 2.05, -6.7], [-.45, 2.05, -6.8], [.05, 2.74, -1.9], [-.1, 2.74, -4.3], [1.52, 2.1, 1.7], [1.5, 2.08, .9], [1.5, 2.06, .1], [-1.52, 2.1, 1.7], [-1.5, 2.08, .9], [-1.5, 2.06, .1], [1.0, 2.05, -.8], [-1.1, 2.05, -.7]].forEach(([x, y, z], i) => MUAT.push([x, y, z, Math.sign(x) * PI / 2 + .3 * Math.sin(i * 2), 0])); [2.9, 3.6, 4.3, 5.0].forEach(z => { MUAT.push([.98, 2.48, z, PI / 2, 1], [-.98, 2.48, z, -PI / 2, 1]); }); [[.3, 2.36, 5.8], [-.35, 2.36, 5.9], [0, 2.42, 7.35]].forEach(([x, y, z], i) => MUAT.push([x, y, z, .4 * (i - 1), 0]));
 /* tempat di kabin: [x, z, ry, duduk] */
-const KBN_ = [[-.76, 1.7, PI / 2, 1], [.76, 1.65, -PI / 2, 1], [-.76, 1.05, PI / 2, 1], [.76, 1.0, -PI / 2, 1], [-.76, .4, PI / 2, 1], [.76, .35, -PI / 2, 1], [-.76, -.25, PI / 2, 1], [.76, -.3, -PI / 2, 1], [-.76, -.85, PI / 2, 1], [.76, -.8, -PI / 2, 1], [.3, .05, -.1, 0], [-.3, -.2, .2, 0], [.32, -.7, -.25, 0], [-.3, -1.0, .1, 0], [.36, -1.4, -.1, 0], [-.4, -1.65, .3, 0], [.02, -1.72, -.2, 0], [.3, -1.95, 0, 0]];
+const KBN_ = [[-.76, 1.7, PI / 2, 1], [.76, 1.65, -PI / 2, 1], [-.76, 1.05, PI / 2, 1], [.76, 1.0, -PI / 2, 1], [-.76, .4, PI / 2, 1], [.76, .35, -PI / 2, 1], [-.76, -.25, PI / 2, 1], [.76, -.3, -PI / 2, 1], [-.76, -.85, PI / 2, 1], [.76, -.8, -PI / 2, 1], [.3, .05, -.1, 0], [-.3, -.2, .2, 0], [.32, -.7, -.25, 0], [-.3, -1.0, .1, 0], [.36, -1.4, -.1, 0], [-.4, -1.65, .3, 0], [.02, -1.72, -.2, 0]];
 function orang(t, nama, w) { const ada = (...n) => n.includes(nama), O = ORG;
   if (nama === 'hook') { pemilik(t, 0, {tengok: [.4, .1]}); diKapal(SC, 'takut', t, .75, 2.2, -.75, PI / 2, {raut: 'takut'}); diKapal(RG, 'tegang', t, -1.4, 2.13, 1.0, -.3, {raut: 'tegang'}); }
-  if (nama === 'roda') pemilik(t, kemudiA(t) * 2.4, {tengok: [-.15, .2]});
+  if (nama === 'roda') pemilik(t, kemudiA(t) * .55, {tengok: [-.15, .2]});
   if (nama === 'pantai') { for (let i = 0; i < 34; i++) { const A = O[i], c = i % 2, z = 7.5 + i * .85 + .4 * hash(i), x = -.3 + c * .6 + .25 * Math.sin(i), y = Math.min(0, AL.tinggi(x, z)); const kg = [tl('pantai') + .5, kt('=enemy') - .1, kt('=sea') - .1].some(a => t > a + .05 * (i % 5) && t < a + 1.1); A.pose(kg ? pilih(A, ['takut']) : gd(A, i), tg_(t, i), {x, y, z, ry: .05 * Math.sin(i), raut: kg ? 'takut' : 'worried'}); }
     O[39].jalan('jalan', t, {x: .15, z: -6.6, ry: 0, mulai: MS('pantai') - 2}); }
   if (nama === 'antre') { for (let i = 0; i < 30; i++) { const A = O[i], p = KL(-2.9 - i * .85, 0, 7.0 + .3 * Math.sin(i * 1.7)), y = Math.min(0, AL.tinggi(p.x, p.z)); A.pose(gd(A, i), tg_(t, i), {x: p.x, y, z: p.z, ry: KITA.rotation.y + PI / 2, raut: 'worried', tengok: [0, -.2]}); }
@@ -80,7 +80,7 @@ function orang(t, nama, w) { const ada = (...n) => n.includes(nama), O = ORG;
   if (nama === 'owner') { const p = KL(-3.2, 2.42, 1.4); NV.pose('diam', t, {x: DX + 1.6, y: 1.15, z: 1.6, ry: PI / 2, raut: 'stern'}); pemilik(t * 1.3, .9 * sst(MS('owner') + .5, MS('owner') + 1.5, t) - .5 * sst(MS('owner') + 1.9, MS('owner') + 2.8, t), {tengok: [-.3 + .25 * Math.sin(t * 1.1), .05]}); diKapal(SC, 'toleh', t, .75, 2.2, -.75, 0, {}); }
   if (nama === 'lepas') { NV.pose('lipat', t, {x: DX + 1.6, y: 1.15, z: -12.5, ry: .6, raut: 'stern', tengok: [.3, -.05]}); BH.pose('diam', t, {x: DX + .7, y: 1.15, z: -10.2, ry: .3, raut: 'neutral'}); diKapal(RG, 'diamt', t * 1.4, -.28, 2.05, -6.75, PI, {raut: 'tegang'});  }
   if (nama === 'pesawat') { pemilik(t, 0, {tengok: [.2, .45]}); diKapal(SC, 'kaget', t, .75, 2.2, -.75, 0, {raut: 'shock'}); }
-  if (nama === 'mainan') { const p = MPSW.getWorldPosition(V3()); YP.pose('santai', t * .5, {x: -.62, y: 0, z: -.78, ry: .7, raut: 'happy', tengok: [.2, .35]}); raih(YP, 'Right', p.clone().add(V3(0, .025, 0)), {jari: [1, -.3, .5], genggam: .6}); }
+  if (nama === 'mainan') { const p = MPSW.getWorldPosition(V3()); YP.pose('santai', t * .5, {x: -.5, y: 0, z: -.72, ry: .55, raut: 'happy', tengok: [.2, .35]}); raih(YP, 'Left', p.clone().add(V3(0, .035, -.02)), {jari: [.2, -.7, .7], genggam: .7}); }
   if (nama === 'lambat') { pemilik(w, 0, {tengok: [0, .25]}); }
   if (nama === 'belok') { const a = -2.6 * sst(0, .6, w - JW(SL.b)); pemilik(w, a, {tengok: [-.3, .2]}); diKapal(SC, 'takut', w, .75, 2.2, -.75, 0, {raut: 'takut'}); }
   if (nama === 'perusak') { const u = t - MS('perusak'); for (let i = 0; i < 4; i++) { const A = O[i], s = u * .5 - i * .55 + .3, a = KL(-1.55, 2.15, 6.6), b = V3(-4.3, 3.1, a.z), k = clamp(s), l = sst(1, 1.5, s), p = b.clone().lerp(a, k); p.z -= .55 * i * l + .45 * i * (1 - sst(-.3, 0, s)); A.pose(s <= 0 ? 'tunggu' : s < 1 ? 'panjat' : l < 1 ? 'jalan' : 'diamt', s <= 0 ? t + i : s < 1 ? 2 - u * 1.1 : t, {x: p.x - .5 * (1 - sst(-.3, 0, s)) + (.5 + .12 * i) * l, y: p.y + .04 * Math.sin(k * PI), z: p.z, ry: s < 1 ? -PI / 2 : -PI / 2 + PI * l, raut: 'tegang'}); }
@@ -90,7 +90,7 @@ function orang(t, nama, w) { const ada = (...n) => n.includes(nama), O = ORG;
   if (nama === 'ombak') { const kg = sst(-3.4, -2.2, xGel(t)); MUAT.forEach(([x, y, z, ry, dd], i) => { const A = O[i]; diKapal(A, dd ? 'duduk' : kg > .05 ? pilih(A, ['takut', 'kagets']) : gd(A, i), tg_(t, i) * (1 + .3 * kg), x, y, z, dd ? ry : -PI / 2 + .35 * Math.sin(i * 1.7), {raut: kg > .3 ? (i % 2 ? 'takut' : 'shock') : 'worried', tengok: [.15 * Math.sin(i), .1]}); }); }
   if (nama === 'pulang') { const u = t - MS('pulang'); for (let i = 0; i < 14; i++) { const A = O[i], s = u - i * .55 + 4.4, dj = Math.max(0, s - 3.3) * 1.05; if (s < 0) continue; const k = clamp((s - .7) / 2.6), n0 = sst(0, .7, s), p = KL(-.3 - .4 * n0 - 2.8 * k, 2.13 - 1.9 * (1 - n0) + .5 * Math.sin(clamp((k - .26) / .28) * PI), .2 - .9 * k); A.pose(p.z - dj < -5.2 + .55 * (i % 3) ? gd(A, i) : 'jalan', t + i, {x: p.x - .28 * dj - .35 * (i % 2) * clamp(dj), y: Math.max(p.y, k > .55 ? 1.15 : p.y), z: Math.max(p.z - dj, -5.2 + .55 * (i % 3)), ry: k < 1 ? -PI / 2 - .3 : lerp(-PI / 2 - .3, -PI + .25, sst(0, .35, s - 3.3)), raut: i % 3 ? 'neutral' : 'happy'}); }
     IB.pose('diam', t, {x: DX - 1.0, y: 1.15, z: -5.7, ry: PI / 2, raut: 'happy'}); }
-  if (nama === 'titanic') SKC.forEach((A, i) => { const sd = i % 2 ? 1 : -1; A.pose(pilih(A, ['diam', 'santai']), t * .9 + i * 1.3, {x: -15.2 + sd * .55, y: ySK(t) - 1.95, z: 49.43 + (Math.floor(i / 2) - 2.5) * 1.05, ry: -PI / 2 + .5 * Math.sin(i * 2.1), raut: i % 3 ? 'worried' : 'sad'}); });
+  if (nama === 'titanic') SKC.forEach((A, i) => { const sd = i % 2 ? 1 : -1; A.pose(pilih(A, ['diam', 'santai']), t * .9 + i * 1.3, {x: -15.2 + sd * (i < 8 ? .52 : .3), y: ySK(t) - (i < 8 ? 1.7 : 1.4), z: [47.17, 48.53, 49.96, 51.3, 52.53, 46.14][Math.floor(i / 2)], ry: -PI / 2 + .5 * Math.sin(i * 2.1), raut: i % 3 ? 'worried' : 'sad'}); });
   if (nama === 'roda2') pemilik(t, .05 * Math.sin(t), {tengok: [.05, .1]});
 }
 AWANU.uAwan.value.set(.85, .95, 1.3);
@@ -204,7 +204,7 @@ const BIDIKAN = [
   /* 1 menempel pagar lambung dekat air, menghadap haluan: cipratan berderet di sepanjang lambung */
   [0, G_(dKP(rel([[0, [2.6, 1.95, -6.2], [1.5, 1.5, 9], 58], [tLewat, [2.65, 1.9, -5.6], [1.2, 1.9, 9], 60], [MS('roda'), [2.65, 1.88, -5.3], [1.0, 2.4, 9], 60]])), [[tSplash + .5, .03, 1.2], [tLewat, .06, 1.0]])],
   /* 2 dari mata juru mudi: tangan tua di roda, haluan membelok */
-  [MS('roda'), dKP(rel([[MS('roda'), [.05, 3.72, 1.3], [0, 2.75, 2.7], 58], [kt('=twenty') - .2, [.05, 3.72, 1.34], [-.05, 2.55, 4], 58], [Z('roda'), [.05, 3.70, 1.38], [-.2, 2.4, 5], 58]]))],
+  [MS('roda'), dKP(rel([[MS('roda'), [-.72, 3.22, 1.42], [.3, 3.05, 2.4], 60], [kt('=twenty') - .2, [-.76, 3.32, 1.5], [.3, 3.2, 2.4], 62], [Z('roda'), [-.78, 3.4, 1.55], [.25, 3.25, 2.6], 62]]))],
   /* 3 rendah di pasir di belakang satu tentara yang berjalan ke laut */
   [MS('pantai'), G_(rel([[MS('pantai'), [1.6, 1.25, -9.5], [-.2, 1.3, 6], 50], [Z('pantai'), [1.3, 1.1, -6.2], [-.3, 1.0, 14], 52]]), [[kt('=enemy') - .1, .05, 1.2]])],
   /* 4 rebah di papan geladak: geladak kosong, tangan meraih pagar, antrean tak berujung */
@@ -214,7 +214,7 @@ const BIDIKAN = [
   /* 6 rebah di papan geladak: sepatu perwira naik dari dermaga */
   [MS('navy'), dKP(rel([[MS('navy'), [1.3, 2.75, 9.6], [-.85, 3.0, 5.0], 50], [Z('navy'), [1.1, 2.8, 9.1], [-.6, 3.2, 6.2], 46]]))],
   /* 7 dari belakang pemilik: tambang jatuh, tangan menggenggam roda */
-  [MS('owner'), dKP(rel([[MS('owner'), [.75, 3.12, 3.0], [-.02, 2.82, 1.5], 44], [kt('=lightoller') + .2, [.4, 3.05, 2.92], [0, 2.84, 1.5], 42], [Z('owner'), [.1, 3.02, 2.86], [0, 2.86, 1.5], 40]]))],
+  [MS('owner'), dKP(rel([[MS('owner'), [-.8, 3.25, 1.5], [.1, 2.95, 1.95], 46], [MS('owner') + .75, [-.82, 3.3, 1.3], [.1, 3.0, 1.95], 48], [MS('owner') + 1.9, [-.72, 3.5, -.55], [.12, 3.62, 1.6], 50], [Z('owner'), [-.66, 3.5, -.85], [.1, 3.62, 1.6], 50]]))],
   /* 8 di buritan, menghadap dermaga yang menjauh */
   [MS('lepas'), dKP(rel([[MS('lepas'), [.15, 3.95, -4.9], [-2.5, 2.5, -12], 52], [Z('lepas'), [.1, 4.05, -4.7], [-1.9, 2.3, -13], 54]]))],
   /* 9 di atas kap mesin pesawat yang menukik */
@@ -222,7 +222,7 @@ const BIDIKAN = [
   /* 10 setinggi meja di belakang kapal mainan */
   [MS('mainan'), rel([[MS('mainan'), [.28, .9, .62], [-.12, .9, -.3], 46], [Z('mainan'), [.24, .88, .56], [-.06, .88, -.3], 44]])],
   /* 11 di ujung haluan menghadap pesawat, gerak lambat */
-  [MS('lambat'), dKP(t => { const u = t - MS('lambat'); return {p: [-.12, 3.95, 5.7 + .06 * u], s: [.5, -.5 + .3 * u, 40], fov: 58 - 2 * u}; })],
+  [MS('lambat'), dKP(t => { const u = t - MS('lambat'); return {p: [-.12, 3.95, 5.7 + .06 * u], s: [.5, .6 + 1.7 * u, 40], fov: 62 - 1.0 * u}; })],
   /* 12 setinggi ombak di jalur peluru: kapal dibanting miring, pesawat lewat di atas lensa */
   [MS('belok'), G_(t => { const u = t - MS('belok'); return {p: [4.0 - .4 * u, .45, 22 - 1.2 * u], s: [0 - 1.0 * u, 2.2, 4], fov: 62, bebas: 1}; }, [[tBelok + .3, .05, 1.0]])],
   /* 13 di geladak menengadah ke tangga: tentara turun ke lensa */
@@ -234,11 +234,11 @@ const BIDIKAN = [
   /* 16 di antara sepatu, lensa basah: ombak menyapu geladak */
   [MS('ombak'), G_(t => { const u = t - MS('ombak'); return {p: [8.6 - .35 * u, 1.9 + .1 * u, -7.2 + .9 * u], s: [-1.5, 2.1, 1.0 + .1 * u], fov: 50, bebas: 1}; }, [[kt('=passing') + .1, .09, 1.6], [kt('=sink') - .1, .06, 1.2]])],
   /* 17 dermaga senja: cangkir di meja depan lensa, tentara keluar dari kabin */
-  [MS('pulang'), rel([[MS('pulang'), [DX - 1.5, 2.5, -7.3], [DX + 3.2, 2.0, 1.6], 46], [Z('pulang'), [DX - 1.4, 2.46, -7.2], [DX + 2.7, 1.95, 2.2], 44]])],
+  [MS('pulang'), rel([[MS('pulang'), [DX - 1.2, 2.72, -7.4], [DX + 4.2, 1.8, -1.4], 46], [Z('pulang'), [DX - 1.1, 2.68, -7.3], [DX + 3.6, 1.75, -.8], 44]])],
   /* 18 pemilik dari belakang di roda, kamera turun ke air */
   [MS('roda2'), dKP(rel([[MS('roda2'), [1.0, 3.75, -1.3], [0, 3.15, 2.4], 46], [Z('roda2'), [.75, 3.8, -.9], [.1, 3.2, 2.4], 40]]))],
   /* 19 malam 1912 setinggi air: kapal berlampu menurunkan sekoci */
-  [MS('titanic'), rel([[MS('titanic'), [-27, 7.5, 66], [-14.2, 21.5, 48], 46], [TOTAL, [-25.5, 6.5, 63.5], [-14.4, 13.5, 48.5], 48]])]];
+  [MS('titanic'), rel([[MS('titanic'), [-24.5, 27.2, 59.5], [-14.9, 24.6, 49.2], 44], [TOTAL, [-24.0, 23.0, 58.5], [-15.0, 18.6, 49.4], 46]])]];
 const _bd = bidikanDari(BIDIKAN); BIDIK = t => { aturKapal(t, ADEGAN[adegan(t)][1]); return Object.assign({goyang: .006}, _bd(t)); };
 /* ============ [10] DUNIA ============ */
 const LAUTAN = ['hook', 'roda', 'pesawat', 'lambat', 'belok', 'perusak', 'penuh', 'ombak', 'roda2', 'titanic', 'antre', 'pantai', 'papan', 'navy', 'owner', 'lepas', 'pulang'];
@@ -247,7 +247,7 @@ const PANTAI = ['pantai', 'antre', 'papan'], DERMAGA = ['navy', 'owner', 'lepas'
 const PA = kt('=plane') - .2, pP = w => { const u = w - PA; return V3(-60 + 34 * u, 70 - 26 * u, 210 - 78 * u); };
 const PB = SL.a - .6, pQ = w => { const u = w - PB; return V3(-5 + 1.9 * u, 27 - 6.4 * u, 82 - 29.5 * u); };
 const zPRS = t => -8.5 + 3.1 * (t - MS('ombak'));   // perusak lewat pelan di samping kita
-const ySK = t => 25.5 - 2.35 * (t - MS('titanic')) + .05 * Math.sin(t * 5);   // sekoci diturunkan dengan katrol
+const ySK = t => 25.5 - 1.15 * (t - MS('titanic')) + .05 * Math.sin(t * 5);   // sekoci diturunkan dengan katrol
 const kemudiA = t => .7 * sst(kt('=and') - .1, kt('=little'), t) - .5 * sst(kt('=than'), Z('roda'), t);
 function aturKapal(t, n) { const w = JW(t); PSW.visible = false; KITA.visible = false;
   if (['hook', 'roda'].includes(n)) taruhKapal(w, {ry: .25 * sst(kt('=little'), Z('roda') + 1, t), ol: -.06 * sst(kt('=and'), kt('=twenty'), t)});
@@ -263,7 +263,7 @@ function aturKapal(t, n) { const w = JW(t); PSW.visible = false; KITA.visible = 
   if (n === 'pesawat') { const p = pP(w); pesawat(p, pP(w + .05), .15); }
   if (n === 'lambat') { const p = pQ(w); pesawat(p, pQ(w + .05), 0); }
   if (n === 'belok') { const p = pQ(w); pesawat(p, pQ(w + .05), .1); }
-  if (n === 'hook') { const f = u => V3(4.5 - 5 * u, 13 - 2.2 * u, -52 + 62 * u), u = w - .25; pesawat(f(u), f(u + .05), -.35); }
+  if (n === 'hook') { const f = u => V3(4.2 - 4.2 * u, 10.5 - 1.6 * u, -52 + 62 * u), u = w - .25; pesawat(f(u), f(u + .05), -.35); }
 .
 341,369c
   const Pp = new Float32Array(n * 3), N = new Float32Array(n * 3), K = new Float32Array(n * 3); let o = 0;
