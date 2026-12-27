@@ -1,0 +1,101 @@
+[
+ {
+  "kunci": "balut|lengan bawah|tanpa nama (CylinderGeometry #cfc1a0, 336)|tripo:sit (duduk)",
+  "no": 9,
+  "adegan": "balut",
+  "bagian": "lengan bawah",
+  "benda": "tanpa nama (CylinderGeometry #cfc1a0, 336)",
+  "gerak": "tripo:sit (duduk)",
+  "besar": false
+ },
+ {
+  "kunci": "iris|dada|aset < lorong-pengebom-43|tripo:afraid",
+  "no": 7,
+  "adegan": "iris",
+  "bagian": "dada+lengan atas",
+  "benda": "aset < lorong-pengebom-43",
+  "gerak": "tripo:afraid",
+  "besar": false
+ },
+ {
+  "kunci": "letus|betis|aset < lorong-pengebom-43|tripo:frightened",
+  "no": 10,
+  "adegan": "letus",
+  "bagian": "betis+sepatu",
+  "benda": "aset < lorong-pengebom-43",
+  "gerak": "tripo:frightened",
+  "besar": false
+ },
+ {
+  "kunci": "pintu|badan|tanpa nama (SphereGeometry f04, 2520)|tripo:idle",
+  "no": 2,
+  "adegan": "pintu",
+  "bagian": "badan+kepala",
+  "benda": "tanpa nama (SphereGeometry #250f04, 2520)",
+  "gerak": "tripo:idle",
+  "besar": false
+ },
+ {
+  "kunci": "iris|perut|aset < lorong-pengebom-43|tripo:idle",
+  "no": 7,
+  "adegan": "iris",
+  "bagian": "perut+dada+lengan atas",
+  "benda": "aset < lorong-pengebom-43",
+  "gerak": "tripo:idle",
+  "besar": false
+ },
+ {
+  "kunci": "balut|sepatu|aset < lorong-pengebom-43|tripo:idle",
+  "no": 9,
+  "adegan": "balut",
+  "bagian": "sepatu",
+  "benda": "aset < lorong-pengebom-43",
+  "gerak": "tripo:idle",
+  "besar": true
+ },
+ {
+  "kunci": "lari|betis|aset < lorong-pengebom-43|tripo:walk",
+  "no": 1,
+  "adegan": "lari",
+  "bagian": "betis+sepatu",
+  "benda": "aset < lorong-pengebom-43",
+  "gerak": "tripo:walk",
+  "besar": false
+ },
+ {
+  "kunci": "letus|sepatu|aset < lorong-pengebom-43|tripo:idle",
+  "no": 10,
+  "adegan": "letus",
+  "bagian": "sepatu",
+  "benda": "aset < lorong-pengebom-43",
+  "gerak": "tripo:idle",
+  "besar": true
+ },
+ {
+  "kunci": "iris|paha|aset < lorong-pengebom-43|tripo:idle",
+  "no": 7,
+  "adegan": "iris",
+  "bagian": "paha",
+  "benda": "aset < lorong-pengebom-43",
+  "gerak": "tripo:idle",
+  "besar": false
+ },
+ {
+  "kunci": "pintu|sepatu|aset < lorong-pengebom-43|tripo:idle",
+  "no": 2,
+  "adegan": "pintu",
+  "bagian": "sepatu",
+  "benda": "aset < lorong-pengebom-43",
+  "gerak": "tripo:idle",
+  "besar": true
+ },
+ {
+  "kunci": "letus|sepatu|aset < lorong-pengebom-43|tripo:frightened",
+  "no": 10,
+  "adegan": "letus",
+  "bagian": "sepatu",
+  "benda": "aset < lorong-pengebom-43",
+  "gerak": "tripo:frightened",
+  "besar": true
+ }
+]
