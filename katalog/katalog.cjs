@@ -62,7 +62,7 @@ const SUMBER = [
   // kit dunia dan efek, alat, resep: berkasnya + tiap cara pakai di kepala berkas
   { re: /^motion\/kit\/[\w-]+\.(js|py)$/, isi: true, f: (t, p) => { const out = [{ j: /resep-/.test(p) ? 'alat' : 'kit', k: path.basename(p), n: kalimat1(t).slice(0, 160) || judul(path.basename(p)), kel: 'motion/kit', ket: '/*@KIT ' + path.basename(p).replace(/\.\w+$/, '') + '*/' }], lihat = new Set();
       for (const l of kepala(t).split('\n')) { const m = l.match(/^\s{3,}(?:const \w+ = )?(?:await )?(?:[A-Z]\w*\.)?([a-z]\w*)\(([^)]{0,90})\)?\s{2,}(.{6,})$/); if (!m || lihat.has(m[1])) continue; lihat.add(m[1]); out.push({ j: 'kit', k: path.basename(p) + ':' + m[1], n: m[3].replace(/\s+/g, ' ').slice(0, 150), kel: path.basename(p), ket: m[1] + '(' + m[2].slice(0, 60) + ')' }); }
-      const SU = { 'suara.py': 'efek suara tunggal', 'suasana.py': 'bunyi latar dan bunyi panen', 'racikan.py': 'racikan bunyi per kejadian' }[path.basename(p)];
+      const SU = { 'suara.py': 'efek suara tunggal', 'suasana.py': 'bunyi latar dan bunyi panen', 'racikan.py': 'racikan bunyi per kejadian', 'bahan.py': 'bahan bunyi generasi kedua' }[path.basename(p)];
       if (SU) for (const m of t.matchAll(/^def ([a-z]\w*)\((.*?)\):(?=\s)(.*)$/gm)) { if (/^(saring|coklat|lambat|turun|tutup|norm|nada|reso|der|rg|kata|lambda_F|rms|resep|latar)$/.test(m[1])) continue; const c = m[3].match(/#\s*([^#]+)$/); out.push({ j: 'suara', k: m[1], n: (c ? c[1] : judul(m[1])).replace(/^(0\d\d[^:]*):\s*(.+)$/, '$2 (asal $1)').trim().slice(0, 150), kel: SU + ' (motion/kit/' + path.basename(p) + ')', ket: m[1] + '(' + m[2].slice(0, 70) + ')' }); }
       return out; } },
   { re: /^motion\/tools\/[\w-]+\.(py|cjs|mjs|sh)$/, isi: true, f: (t, p) => [{ j: 'alat', k: p, n: kalimat1(t).slice(0, 160) || judul(path.basename(p)), kel: 'motion/tools' }] },
@@ -108,9 +108,11 @@ function rakit() {
     }
   }
   fs.mkdirSync(path.dirname(SIMPAN), { recursive: true }); fs.writeFileSync(SIMPAN, JSON.stringify(baru));
+  const NS = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, '../motion/resep/nilai-suara.json'), 'utf8')); } catch { return { bagus: [], versi: {}, diganti: {} }; } })();
   const NR = nilaiResep(C.find(c => c.nama === 'main') ? (C.some(c => c.ref === 'HEAD') ? 'HEAD' : 'main') : 'HEAD'), D = [...M.values()];
   for (const a of D) {
     if (a.j === 'benda' || a.j === 'komponen interior') { const d = NAMA[a.k]; if (d) { a.n = d.n; if (d.kel) a.kel = d.kel; a.ket = [d.acuan && 'mirip ' + d.acuan, SISI[a.k] && 'ada versi ' + [...SISI[a.k]].join(' + ')].filter(Boolean).join(' · '); a.status = STATUS_ASET(d.kit); a.kit = d.kit; } else if (SISI[a.k]) a.ket = 'ada versi ' + [...SISI[a.k]].join(' + '); }
+    if (a.j === 'suara') { const g = NS.diganti[a.k], v = NS.versi[a.k]; a.status = g ? 'dinilai user kurang, pakai ' + g : NS.bagus.includes(a.k) ? 'disetujui user (27 Des)' : v && !NS.bagus.includes(a.k + '@' + v) ? 'dibuat ulang, versi ' + v + ' belum dinilai user' : v ? 'disetujui user' : 'belum dinilai user'; a.usang = !!g; }
     if (a.j === 'kamera' || a.j === 'suasana') { const n = NR[a.j + '|' + a.k]; a.nilai = n ? { pakai: n.pakai, S: n.rS, E: n.rE, user: n.rU, gabung: n.gabung, ep: n.ep } : null; a.ket = (n ? n.teks : 'belum dipakai adegan mana pun') + ' · ' + a.ket; a.status = 'disetujui user (27 Des)'; }
     a.ket = a.ket || KATA.ket[a.j + '|' + a.k] || '';
     if (!a.status) a.status = a.ada.includes('main') ? ((KATA.status.find(([p]) => a.letak.startsWith(p)) || [])[1] || '') : 'belum di main';
@@ -128,7 +130,7 @@ function cariTeks(a) { const dasar = norm([a.j === 'kit' && a.k.includes(':') ? 
 function cari(D, q) {   // kata di nama dan kunci paling berat, lalu kata cari tambahan (kata.json), lalu keterangan dan letak
   const Q = norm(q), T = Q.split(' ').filter(Boolean), di = (x, t) => x.includes(' ' + t + ' ') ? 1 : t.length >= 3 && x.includes(' ' + t) ? .8 : 0;
   return D.filter(a => !saringJenis || a.j.startsWith(saringJenis)).map(a => { const c = a.cari; let s = 0, kena = 0; for (const t of T) { const v = 3 * di(c.dasar, t) || 2 * di(c.kuat, t) || (di(c.lemah, t) ? 1 : 0); if (v) { s += v; kena++; } }
-    if (T.length > 1) s += c.dasar.includes(' ' + Q + ' ') ? 5 : c.kuat.includes(' ' + Q + ' ') ? 2 : 0; if (a.ada.includes('main')) s += 1; if (a.j === 'kamera' || a.j === 'suasana') s += 1.5 + (a.nilai ? a.nilai.gabung || 0 : 0) * .3; if (a.j === 'alat') s -= .5; return { a, s, kena }; })
+    if (T.length > 1) s += c.dasar.includes(' ' + Q + ' ') ? 5 : c.kuat.includes(' ' + Q + ' ') ? 2 : 0; if (a.ada.includes('main')) s += 1; if (a.j === 'kamera' || a.j === 'suasana') s += 1.5 + (a.nilai ? a.nilai.gabung || 0 : 0) * .3; if (a.j === 'alat') s -= .5; if (a.usang) s *= .5; return { a, s, kena }; })
     .filter(x => x.kena === T.length || (T.length > 2 && x.kena >= T.length - 1)).sort((x, y) => y.s - x.s || String(x.a.n).localeCompare(String(y.a.n)));
 }
 const ada = a => a.ada.includes('main') ? 'main' + (a.ada.length > 1 ? ' +' + (a.ada.length - 1) + ' cabang' : '') : 'cabang ' + a.ada.join(', ');

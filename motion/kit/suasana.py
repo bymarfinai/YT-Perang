@@ -4,10 +4,11 @@ Pakai di sfx.py episode, sesudah `from suara import *`:
   latar(C, 'kokpit', a, z, v=1., b=1)      # satu nama = bunyi latar yang cocok dengan cahayanya, dari detik a sampai z
   ruang_selam(C, a, z), kabin_pesawat(C, a, z, bolong=.5), mesin_kapal(C, a, z), alas_laut(C, a, z), dingin(C, a, z) ...
   python3 motion/kit/suasana.py           # daftar resep dan bunyinya
-Kode bunyinya disalin apa adanya dari episode yang disetujui (asalnya ditulis di tiap fungsi); hanya `C` (meja campur) jadi parameter, bukan variabel global.
+Kode bunyinya disalin apa adanya dari episode yang disetujui (asalnya ditulis di tiap fungsi); hanya `C` (meja campur) jadi parameter, bukan variabel global. Kecuali bisik, napas, tank_jalan, regu_jalan: dinilai user kurang, dibuat ulang dengan bahan.py.
 Isi resep (nama → bunyi) dibaca dari resep-suasana.js lewat node, jadi satu nama berlaku di gambar dan di suara."""
 import json, os, subprocess
 from suara import *
+from bahan import bisikan, tarik_napas, langkah_regu, derit_engsel, _bentur   # bahan generasi kedua (sesudah penilaian user 27 Des)
 
 _DI = os.path.dirname(os.path.abspath(__file__))
 
@@ -23,15 +24,19 @@ def baling_air(d, b, hz, f=170., batuk=0.):                                     
 def torpedo_lewat(b, lama, v, dekat, pas=.5):                                                       # 046: desis + siul baling-baling torpedo yang lewat; paling dekat di pas*lama
     t = T(lama) - lama * pas; j = np.sqrt((t * v) ** 2 + dekat ** 2)
     s = lambda d: .55 * saring(der(d, b), 900, 5200, 1) + .5 * saring(der(d, b + 1), 220, 900, 1) + .16 * (nada(410 * (1 + .01 * lambat(d, b, 30))) + .6 * nada(823, d)) * lambat(d, b + 2, 60, .4, 1); return tutup(lewat(j, s, 12), .15, .3)
-def bisik(d, b): t = T(d); e = np.clip(np.sin(TAU * 3.3 * t + 1.4 * np.sin(TAU * .8 * t + b)), 0, 1) ** .7; return tutup(rms(reso(der(d, b), [900, 1700, 2900], 5) * e, .05), .04, .12)   # 046: orang berbisik tanpa kata
+def bisik(d, b): return rms(bisikan(d, b), .05)   # 046: orang berbisik, katanya tidak jelas
 def embus(b, d=.9): t = T(d); return tutup(norm(saring(der(d, b), 160, 2600, 1) * np.minimum(1, t / .03) * np.exp(-t / .30) + .9 * nada(70 * np.exp(-t * 5) + 34) * turun(d, .22, .004)), .002, .2)   # 046: udara mampat menendang torpedo keluar tabung
 def dengung_torpedo(d, b, f=240., naik=0.):                                                         # 050: motor listrik torpedo: dengung bernada + desis baling-baling
     t = T(d); u = t / d; g = f * (1 + naik * u); return tutup(norm(sum(nada(g * k * (1 + .004 * lambat(d, b + k, 6))) / k for k in (1, 2, 3, 5)) * .5 + saring(der(d, b), 500, 2600, 1) * lambat(d, b + 9, 28, .3, 1) * .8), .1, .1)
 def gelembung(d, b, n=30): x = np.zeros(N(d)); q = rg(b); [x.__setitem__(slice(i, i + len(w)), x[i:i + len(w)] + w) for i, w in ((int(q.integers(0, max(1, N(d) - N(.12)))), nada(f * (1 + .5 * T(.1) / .1)) * turun(.1, .03) * q.uniform(.2, 1)) for f in q.uniform(260, 1100, int(n * d)))]; return tutup(norm(x), .03, .1)   # 050: gelembung naik di air
-def napas(b): d = 1.5; t = T(d); return norm(saring(der(d, b), 380, 2100, 1) * (np.exp(-((t - .35) / .20) ** 2) + .8 * np.exp(-((t - 1.05) / .22) ** 2)))   # 050: tarik dan buang napas
+def napas(b): return norm(tarik_napas(b, .35))   # 050: tarik dan buang napas
 def senyap(d, b=1): return tutup(angin(d, b, .15) * .5 + saring(der(d, b + 7), 3800, 5200, 1) * lambat(d, b + 8, 9, 0, 1) ** 3 * .25, .1, .2)   # 047: angin ladang + serangga, sunyi sebelum tembakan
 def lonceng_baja(b, f=1.): return denting(b, (240 * f, 610 * f, 1180 * f, 1990 * f, 3300 * f), .42)   # 047: peluru memantul dari baja tebal, badan tank berdengung
-def tank_jalan(d, b, v=1.): return tutup(norm(mesin(d, b) + .5 * saring(der(d, b + 1), 900, 4200, 1) * lambat(d, b + 2, 19, 0, 1) ** 2 * .6), .15, .2) * v   # 047: tank berjalan
+def tank_jalan(d, b, v=1.):  # 047: tank berjalan: mesin diesel menggeram, rantai berderak di roda gigi, sesekali mencicit
+    g = rg(b); f = 27 * lambat(d, b, 1.2, .94, 1.06); ph = np.cumsum(f) / SR; h = np.exp(-((ph * 2) % 1) * 4) * (.8 + .2 * np.cos(TAU * ph)); m = norm(np.tanh(2 * norm(saring(der(d, b + 1), 45, 420) * h + .5 * sum(nada(f * k, fase=k) / k ** .8 for k in range(1, 9)))))
+    x = np.zeros(N(d)); t = 0.
+    while t < d - .1: q = _bentur(int(b * 100 + t * 90), 230 + 160 * g.random(), 16, 20, .022, .7, .25); i = N(t); q = q[:len(x) - i]; x[i:i + len(q)] += q * (.4 + .6 * g.random()); t += .062 * (.85 + .3 * g.random())
+    return tutup(norm(m + .55 * norm(x) + .30 * derit_engsel(d, b + 3, 85) * lambat(d, b + 4, 1.4, 0, 1) ** 3), .15, .2) * .5 * v
 def bilah_heli(d, b, laju=11.):                                                                     # 053: baling-baling helikopter, tepukan rendah berulang
     t = T(d); return tutup(norm(coklat(d, b, 260) * (.12 + np.clip(np.sin(TAU * laju * t), 0, 1) ** 5)), .15, .2)
 def meriam_jauh(b, besar=1.): return saring(ledak(b, besar, .9), None, 900)                         # 043: meriam raksasa di cakrawala, gemuruh tanpa ketajaman
@@ -58,8 +63,8 @@ def bakar(C, a, z, v=1., b=1, ramai=1.2): C(a - .1, api(z - a + .25, b, ramai), 
 def ladang_sunyi(C, a, z, v=1., b=1): C(a, senyap(z - a + .1, b), v)                              # 047: ladang sunyi sebelum tembakan, angin dan serangga
 def rantai_tank(C, a, z, v=1., b=1, pan=0., tutupi=900):                                           # 044: tank merayap, diesel berat + rantai berderak
     d = z - a + .2; x = saring(radial(d, b, 27, kasar=.9), None, tutupi) + .35 * saring(der(d, b + 1), 700, 2600, 1) * lambat(d, b + 2, 15, 0, 1) ** 3; C(a - .1, tutup(x, .15, .25), v, pan, .12, 'tank')
-def regu_jalan(C, a, z, v=1., b=1, laju=.27, pan=0., n=3):                                         # 044/051: langkah banyak orang
-    for i in range(n): C(a + .07 * i, saring(langkah(max(2, int((z - a) / laju)), laju, b + i), 350, 5200), v, pan + (-.35, 0, .35)[i % 3], .05)
+def regu_jalan(C, a, z, v=1., b=1, laju=.27, pan=0., n=3):  # 044/051: langkah banyak orang di tanah
+    for i in range(n): C(a + .07 * i, langkah_regu(max(2, int((z - a) / (2 * laju))), 2 * laju, b + 40 * i, 4), .28 * v, pan + (-.35, 0, .35)[i % 3], .05)
 def dayung(C, a, z, v=1., b=1, jeda=1.0):                                                          # 049: dayung sekoci
     t = a
     while t < z - .25: C(t, saring(gemericik(.5, b, 60), 250, 4500), v, .3 if b % 2 else -.3, .1); C(t + .1, erang(.35, b + 1, 210, .8), v * .30, .1, .1); t += jeda; b += 3

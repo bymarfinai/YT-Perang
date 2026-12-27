@@ -87,7 +87,7 @@ def gemericik(d, b=1, laju=22):  # air mengalir, percikan, atau puing kecil jatu
     for _ in range(int(d * laju)): i = N(d * g.random()); L = .03 + .07 * g.random(); f = 260 + 900 * g.random(); q = nada(f * (1 + 1.2 * T(L) / L)) * turun(L, L * .35, .004); q = q[:len(x) - i]; x[i:i + len(q)] += q * g.random() * .5
     return tutup(x, .15, .3)
 # ---------- besi ----------
-def erang(d, b=1, f=70., kuat=1.):                       # lambung kapal mengerang (stick-slip lewat resonansi pelat)
+def erang(d, b=1, f=70., kuat=1.):                       # lambung kapal mengerang (stick-slip lewat resonansi pelat) (dinilai user kurang: episode baru pakai derit_baja, derit_engsel, atau derit_kayu di bahan.py)
     g = rg(b); t = T(d); fr = f * lambat(d, b, 3, .72, 1.35); s = np.sign(nada(fr)) * .6 + nada(fr * 2.01) * .4; s = s * lambat(d, b + 1, 7, .1, 1) ** 1.6 + .25 * der(d, b + 2) * lambat(d, b + 3, 11, 0, 1) ** 3
     F = np.array([128, 211, 342, 517, 806, 1240, 1710]) * (1 + .05 * g.standard_normal(7)); return tutup(norm(np.tanh(kuat * 1.4 * norm(reso(s, F, 16), 2))), .12, .5)
 def sobek(d, b=1):                                       # pelat besi sobek
@@ -105,7 +105,7 @@ def pompa(d, b=1, laju=2.2):  # pompa kapal bekerja berulang
     while t < d - .3: q = gedebuk(b + int(t * 100), 74, .06) * .8; i = N(t); q = q[:len(x) - i]; x[i:i + len(q)] += q; q = desis(.16, b + 7) * .30; i = N(t + .20); q = q[:max(0, len(x) - i)]; x[i:i + len(q)] += q; t += 1 / laju
     return tutup(x + .5 * gemericik(d, b + 3, 30), .1, .3)
 # ---------- orang & benda kecil ----------
-def sorak(d, b=1, n=54):  # banyak orang bersorak; n = jumlah orang
+def sorak(d, b=1, n=54):  # banyak orang bersorak; n = jumlah orang (dinilai user kurang: episode baru pakai sorai, teriakan, atau gumam_orang di bahan.py)
     g = rg(b); x = np.zeros(N(d))
     for i in range(n):
         L = .7 + 1.4 * g.random(); a = max(0, (d - L) * g.random() if i > n * .45 else .35 * g.random()); f = (118 + 95 * g.random()) if g.random() < .6 else (215 + 150 * g.random()); t = T(L); u = t / L
@@ -118,7 +118,7 @@ def sorak(d, b=1, n=54):  # banyak orang bersorak; n = jumlah orang
     return tutup(norm(norm(x) + .55 * norm(y)), .12, .7)
 PI_ = np.pi
 def dering(d, b=1): t = T(d); return tutup((nada(1330, d) + .7 * nada(1710, d) + .4 * nada(2890, d) + .3 * nada(4020, d)) * (.35 + .65 * np.abs(np.sin(TAU * 11 * t)) ** .6), .004, .18)  # alarm atau bel berdering
-def corong(d, b=1):                                      # suara orang di ujung telepon, tanpa kata
+def corong(d, b=1):                                      # suara orang di ujung telepon, tanpa kata (dinilai user kurang: episode baru pakai telepon di bahan.py)
     t = T(d); f = 150 * lambat(d, b, 4, .85, 1.35); s = sum(nada(f * k, fase=k) / k ** .6 for k in range(1, 18)); s = s * (np.sin(TAU * 3.6 * t + .8 * np.sin(TAU * .9 * t)) > -.3) * lambat(d, b + 1, 9, .2, 1); return tutup(np.tanh(2 * saring(reso(s, lambda_F(b), 5), 420, 2900, 2)), .02, .05)
 def lambda_F(b): return [620, 1250, 2100]
 def langkah(n, laju=.5, b=1):  # langkah sepatu; n = jumlah, laju = jeda
@@ -145,7 +145,7 @@ def senapan(d, b=1, laju=12.5, berat=1.):                # senapan mesin berat 1
         k = N(i / laju + .003 * g.random()); x[k:k + len(w)] += w * (.82 + .18 * g.random())
         s = N(i / laju + .038); c = reso(der(.05, b * 59 + i), [2300, 3900], 22) * turun(.05, .008); x[s:s + len(c)] += .6 * c
     return tutup(norm(np.tanh(1.2 * x)), .001, .3)
-def kena(b=1, n=6, laju=.055):                           # peluru menembus kulit aluminium: tok tajam + dengung pelat
+def kena(b=1, n=6, laju=.055):                           # peluru menembus kulit aluminium: tok tajam + dengung pelat (dinilai user kurang: episode baru pakai tembus_pelat di bahan.py)
     d = n * laju + .5; x = np.zeros(N(d)); g = rg(b)
     for i in range(n):
         q = .30; w = 1.2 * saring(der(q, b * 61 + i), 900, 6000) * turun(q, .008, .0003) + .8 * nada(190 + 90 * g.random(), q) * turun(q, .03, .001) + .5 * reso(der(q, b * 67 + i), [820 + 300 * g.random(), 2100 + 600 * g.random()], 18) * turun(q, .06)
