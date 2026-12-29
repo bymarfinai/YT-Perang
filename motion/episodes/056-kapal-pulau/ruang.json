@@ -1,0 +1,324 @@
+{
+ "orang": {
+  "p1": {
+   "tinggi": 1.72
+  },
+  "p2": {
+   "tinggi": 1.72
+  },
+  "p3": {
+   "tinggi": 1.72
+  },
+  "p4": {
+   "tinggi": 1.72
+  },
+  "p5": {
+   "tinggi": 1.72
+  },
+  "p6": {
+   "tinggi": 1.72
+  },
+  "p7": {
+   "tinggi": 1.72
+  },
+  "p8": {
+   "tinggi": 1.72
+  },
+  "p9": {
+   "tinggi": 1.72
+  }
+ },
+ "adegan": [
+  {
+   "ad": "3 menembus",
+   "orang": "p5",
+   "gerak": "dGeladak",
+   "tempat": "kapal-pulau-42",
+   "dekat": [
+    -1.4,
+    -3
+   ],
+   "hadap": 90,
+   "geser": 0.21,
+   "lantai": 4.139,
+   "putar": 20
+  },
+  {
+   "ad": "3 menembus",
+   "orang": "p9",
+   "gerak": "dGeladak",
+   "tempat": "kapal-pulau-42",
+   "dekat": [
+    1.5,
+    -5.33
+   ],
+   "hadap": -90,
+   "geser": 0.21,
+   "lantai": 4.147,
+   "putar": 20
+  },
+  {
+   "ad": "3 menembus",
+   "orang": "p8",
+   "gerak": "dGeladak",
+   "tempat": "kapal-pulau-42",
+   "dekat": [
+    -1.4,
+    -7.67
+   ],
+   "hadap": 90,
+   "geser": 0.21,
+   "lantai": 4.155,
+   "putar": 20
+  },
+  {
+   "ad": "3 menembus",
+   "orang": "p2",
+   "gerak": "dGeladak",
+   "tempat": "kapal-pulau-42",
+   "dekat": [
+    -1.4,
+    -12.33
+   ],
+   "hadap": 90,
+   "geser": 0.21,
+   "lantai": 4.171,
+   "putar": 20
+  },
+  {
+   "ad": "3 menembus",
+   "orang": "p6",
+   "gerak": "dGeladak",
+   "tempat": "kapal-pulau-42",
+   "dekat": [
+    1.5,
+    -14.67
+   ],
+   "hadap": -90,
+   "geser": 0.21,
+   "lantai": 4.18,
+   "putar": 20
+  },
+  {
+   "ad": "3 menembus",
+   "orang": "p4",
+   "gerak": "dGeladak",
+   "tempat": "kapal-pulau-42",
+   "dekat": [
+    -1.4,
+    -17
+   ],
+   "hadap": 90,
+   "geser": 0.21,
+   "lantai": 4.188,
+   "putar": 20
+  },
+  {
+   "ad": "3 menembus",
+   "orang": "p1",
+   "gerak": "dGeladak",
+   "tempat": "kapal-pulau-42",
+   "dekat": [
+    1.5,
+    -19.33
+   ],
+   "hadap": -90,
+   "geser": 0.21,
+   "lantai": 4.196,
+   "putar": 20,
+   "turun": 0
+  },
+  {
+   "ad": "3 menembus",
+   "orang": "p3",
+   "gerak": "dGeladak",
+   "tempat": "kapal-pulau-42",
+   "dekat": [
+    1.5,
+    -24
+   ],
+   "hadap": -90,
+   "geser": 0.21,
+   "lantai": 4.212,
+   "putar": 20
+  },
+  {
+   "ad": "4 muka",
+   "orang": "p4",
+   "gerak": "dGeladak",
+   "tempat": "kapal-pulau-42",
+   "dekat": [
+    -1.4,
+    -17
+   ],
+   "hadap": 90,
+   "geser": 0.21,
+   "lantai": 4.188,
+   "putar": 20
+  },
+  {
+   "ad": "2 ungkap",
+   "orang": "p1",
+   "gerak": "diam",
+   "tempat": "kapal-pulau-42",
+   "dekat": [
+    0.963,
+    18.485
+   ],
+   "hadap": -45,
+   "geser": 0.1,
+   "lantai": 5.986,
+   "turun": 0
+  },
+  {
+   "ad": "5 pilot",
+   "orang": "p1",
+   "gerak": "intip",
+   "tempat": "kapal-pulau-42",
+   "dekat": [
+    2.2,
+    -8
+   ],
+   "hadap": 90,
+   "geser": 0.35,
+   "lantai": 4.156
+  },
+  {
+   "ad": "5 pilot",
+   "orang": "p3",
+   "gerak": "dAtas",
+   "tempat": "kapal-pulau-42",
+   "dekat": [
+    1.5,
+    -10
+   ],
+   "hadap": 70,
+   "geser": 0.21,
+   "lantai": 4.163,
+   "putar": 20
+  },
+  {
+   "ad": "12 13 terang gelap",
+   "orang": "p9",
+   "gerak": "diam",
+   "tempat": "kapal-pulau-42",
+   "dekat": [
+    0,
+    20.45
+   ],
+   "hadap": 0,
+   "geser": 0.35,
+   "kanan": {
+    "titik": [
+     -0.17,
+     7.12,
+     20.95
+    ]
+   },
+   "kiri": {
+    "titik": [
+     0.17,
+     7.12,
+     20.95
+    ]
+   },
+   "lantai": 6.028
+  },
+  {
+   "ad": "12 13 terang gelap",
+   "orang": "p2",
+   "gerak": "jalan",
+   "tempat": "kapal-pulau-42",
+   "dekat": [
+    1.4,
+    18.0
+   ],
+   "hadap": 0,
+   "geser": 0.35,
+   "lantai": 5.98,
+   "turun": 0
+  },
+  {
+   "ad": "12 13 terang gelap",
+   "orang": "p7",
+   "gerak": "diam",
+   "tempat": "kapal-pulau-42",
+   "dekat": [
+    -1.35,
+    18.7
+   ],
+   "hadap": 10,
+   "geser": 0.35,
+   "lantai": 5.994,
+   "turun": 0
+  },
+  {
+   "ad": "15 16 langit mana",
+   "orang": "p1",
+   "gerak": "intip",
+   "tempat": "kapal-pulau-42",
+   "dekat": [
+    0.8,
+    22.0
+   ],
+   "hadap": 0,
+   "geser": 0.5,
+   "lantai": 6.145,
+   "tanpa": [
+    "r_samaran4"
+   ],
+   "turun": 0.05
+  },
+  {
+   "ad": "16 mana",
+   "orang": "p7",
+   "gerak": "diam",
+   "tempat": "kapal-pulau-42",
+   "dekat": [
+    -1.1,
+    20.5
+   ],
+   "hadap": 0,
+   "geser": 0.2,
+   "lantai": 6.019,
+   "turun": 0,
+   "tanpa": [
+    "r_samaran4"
+   ]
+  },
+  {
+   "ad": "16 mana",
+   "orang": "p9",
+   "gerak": "diam",
+   "tempat": "kapal-pulau-42",
+   "dekat": [
+    1.25,
+    20.2
+   ],
+   "hadap": 0,
+   "geser": 0.2,
+   "lantai": 6.025,
+   "turun": 0,
+   "tanpa": [
+    "r_samaran4"
+   ]
+  },
+  {
+   "ad": "16 mana",
+   "orang": "p2",
+   "gerak": "diam",
+   "tempat": "kapal-pulau-42",
+   "dekat": [
+    0.1,
+    18.4
+   ],
+   "hadap": 0,
+   "geser": 0.2,
+   "lantai": 5.988,
+   "turun": 0,
+   "tanpa": [
+    "r_samaran4"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+[
+ {
+  "kunci": "langit|perut|aset < genggam-teropong-dua|tripo:idle",
+  "no": 15,
+  "adegan": "langit",
+  "bagian": "perut+paha",
+  "benda": "aset < genggam-teropong-dua",
+  "gerak": "tripo:idle",
+  "besar": true
+ },
+ {
+  "kunci": "mana|perut|aset < genggam-teropong-dua|tripo:idle",
+  "no": 16,
+  "adegan": "mana",
+  "bagian": "perut+paha",
+  "benda": "aset < genggam-teropong-dua",
+  "gerak": "tripo:idle",
+  "besar": false
+ },
+ {
+  "kunci": "mana|paha|glass < genggam-teropong-dua|tripo:idle",
+  "no": 16,
+  "adegan": "mana",
+  "bagian": "paha",
+  "benda": "glass < genggam-teropong-dua",
+  "gerak": "tripo:idle",
+  "besar": false
+ },
+ {
+  "kunci": "langit|paha|glass < genggam-teropong-dua|tripo:idle",
+  "no": 15,
+  "adegan": "langit",
+  "bagian": "paha",
+  "benda": "glass < genggam-teropong-dua",
+  "gerak": "tripo:idle",
+  "besar": true
+ }
+]

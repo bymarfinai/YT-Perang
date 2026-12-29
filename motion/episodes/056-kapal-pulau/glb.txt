@@ -1,0 +1,18 @@
+kapal-pulau-42 @1024
+kapal-pulau-42-bersih @1024
+pengintai-cepat-dinah-41 @1024
+peta-jawa-australia-42 @1024
+pantai-wake @1024
+pohon-kelapa-pasifik @1024
+pohon-kelapa-pasifik-papan
+pohon-hutan-pasifik-papan
+semak-pasifik-papan
+dahan-potong-42 @512
+kaleng-cat-42 @512
+genggam-kuas-lukis @512
+genggam-teropong-dua @512
+genggam-cangkir @512
+parang @512
+gudang-dermaga-42 @1024
+derek-dermaga-42 @512
+kapal-tangki-konvoi-42 @1024
