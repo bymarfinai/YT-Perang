@@ -154,3 +154,12 @@ def sapuan_kuas(C, a, z, v=.48, b=1, jeda=.41): [C(a + .06 + jeda * i, tutup(sar
 
 RACIKAN = {k: v for k, v in globals().items() if callable(v) and getattr(v, '__module__', '') == __name__}
 if __name__ == '__main__': print(len(RACIKAN), 'racikan:', ', '.join(sorted(RACIKAN)))
+
+def api_sambar(b=1, d=.7): return norm(coklat(d, b, 700) * np.sin(PI_ * np.linspace(0, 1, N(d)) ** .6) ** 2)   # 055: api menyambar atau membesar tiba-tiba (gelombang, dipanggil lewat C)
+def semprot_pemadam(d, b=1): return tutup(norm(saring(der(d, b), 900, 9000, 1) + .7 * coklat(d, b + 1, 420) * lambat(d, b + 2, 16, .5, 1)), .03, .05)   # 055: serbuk tabung pemadam bertekanan (gelombang)
+def semprot_habis(d=.3, b=1): return norm(saring(der(d, b), 700, 5200, 1) * (np.sin(2 * PI_ * np.cumsum(np.linspace(17, 6, N(d))) / SR) > .1) * np.linspace(1, .05, N(d)) ** 1.4)   # 055: semprotan tersendat lalu habis (gelombang)
+def tabung_jatuh(C, t, v=.9, p=0., b=1, guling=.32):  # 055: tabung besi kosong jatuh ke lantai papan lalu menggelinding
+    C(t, gedebuk(b, 96, .12), v, p, .12, 'tabung jatuh'); C(t, denting(b + 1, (330, 830, 1720, 2900), .16), v, p, .16); C(t + guling, denting(b + 2, (350, 870, 1800), .10), .66 * v, p + .1, .12, 'menggelinding'); d = guling + .13; C(t + .12, saring(der(d, b + 3), 250, 1500, 1) * np.sin(2 * PI_ * 9 * np.arange(N(d)) / SR) ** 2, .44 * v, p)
+def tepuk_api(C, t, v=.95, p=0., b=1):  # 055: telapak tangan memukul api: tepukan tumpul, udara tersapu, desis pendek
+    C(t, gedebuk(b, 88, .09), v, p, .08, 'telapak memukul api'); C(t, saring(der(.12, b + 8), 500, 3800, 1) * turun(.12, .03), .63 * v, p); C(t + .03, desis(.24, b + 18), .23 * v)
+def sikat(C, t, v=.30, p=-.1, b=1): C(t, saring(der(.26, b), 900, 5200, 1) * np.sin(PI_ * np.linspace(0, 1, N(.26))) ** 2, v, p, .1, 'menyikat')   # 055: satu sapuan sikat di piring atau baki logam

@@ -1,0 +1,284 @@
+{
+ "_": "055 (27 Des 2026). sm = Maynard Smith, sj = Smith berjelaga, sk = Smith di dapur, lk = penembak ekor yang luka, pj = pelompat dan awak lain, pw = perwira, mk = regu darat, br = barisan. Semua dari resep stok, hanya warna dan topi yang diubah.",
+ "raut": [
+  "tegang",
+  "worried",
+  "takut",
+  "shock",
+  "stern",
+  "sad",
+  "sakit",
+  "neutral",
+  "grin",
+
+  "deadpan"
+ ],
+ "klip": {
+  "diam": [
+   "tripo:idle",
+   0,
+   5,
+   "tegang",
+   8
+  ],
+  "ngeri": [
+   "tripo:scared_02",
+   0,
+   3.2,
+   "takut",
+   10
+  ],
+  "jalan": [
+   "tripo:walk",
+   0,
+   0,
+   "tegang"
+  ],
+  "luka": [
+   "tripo:hurt",
+   0,
+   4,
+   "sakit",
+   8
+  ],
+  "balut": [
+   "tripo:balut_a",
+   0,
+   0,
+   "tegang",
+   12
+  ],
+  "dibalut": [
+   "tripo:balut_b",
+   0,
+   0,
+   "sakit",
+   8
+  ],
+  "ambil": [
+   "tripo:ambil_lantai",
+   0.8,
+   3.8,
+   "tegang",
+   12
+  ],
+  "keluar": [
+   "tripo:naik_tangga_tegak",
+   2.6,
+   6.2,
+   "tegang",
+   12
+  ],
+  "angkat": [
+   "tripo:angkat_peti_a",
+   0,
+   5,
+   "tegang",
+   12
+  ],
+  "lari": [
+   "tripo:run",
+   0,
+   0,
+   "tegang",
+   14
+  ],
+  "lutut": [
+   "tripo:berlutut",
+   0,
+   0,
+   "stern",
+   12,
+   {
+    "tahan": true
+   }
+  ],
+  "papah1": [
+   "tripo:memapah_a",
+   0,
+   0,
+   "tegang",
+   12
+  ],
+  "papah2": [
+   "tripo:memapah_b",
+   0,
+   0,
+   "sakit",
+   12
+  ],
+  "sorak": [
+   "tripo:cheer",
+   0,
+   0,
+   "grin",
+   10
+  ],
+  "lihat": [
+   "tripo:look_around",
+   0,
+   0,
+   "worried",
+   8
+  ]
+ },
+ "orang": {
+  "sm": {
+   "resep": "penerbang",
+   "ubah": {
+    "baju": "#8a5f38",
+    "celana": "#75704f",
+    "warnaTopi": "#5d3b24",
+    "kumis": null,
+    "wajah": {
+     "iris": "#4a7391",
+     "hidung": [
+      0.95,
+      1.1,
+      1.3
+     ]
+    }
+   },
+   "klip": [
+    "diam",
+    "ngeri",
+    "jalan",
+    "balut",
+    "ambil",
+    "keluar",
+    "angkat",
+    "lari"
+   ]
+  },
+  "lk": {
+   "resep": "penerbang",
+   "ubah": {
+    "kulit": "#e6b48e",
+    "rambut": "#2a1e18",
+    "baju": "#4c4a33",
+    "celana": "#4f4a38",
+    "warnaTopi": "#3f2c1f",
+    "kumis": null,
+    "wajah": {
+     "iris": "#5a4630",
+     "hidung": [
+      1.05,
+      1.0,
+      1.1
+     ]
+    }
+   },
+   "klip": [
+    "luka",
+    "dibalut",
+    "papah2"
+   ]
+  },
+  "pj": {
+   "resep": "penerbang",
+   "ubah": {
+    "baju": "#6b4a2c",
+    "celana": "#6f6a4c",
+    "kumis": null
+   },
+   "klip": [
+    "diam",
+    "sorak",
+    "lihat"
+   ]
+  },
+  "sj": {
+   "resep": "penerbang",
+   "ubah": {
+    "baju": "#4a3728",
+    "celana": "#45412f",
+    "warnaTopi": "#33231a",
+    "kumis": null,
+    "wajah": {
+     "cekung": 1.5, "soket": 0.9, "kantung": 0.8, "iris": "#4a7391",
+     "hidung": [
+      0.95,
+      1.1,
+      1.3
+     ]
+    },
+    "kulit": "#dba983",
+    "kaos": "#6d665a"
+   },
+   "klip": [
+    "diam",
+    "lutut",
+    "luka",
+    "papah1",
+    "ngeri"
+   ]
+  },
+  "sk": {
+   "resep": "penerbang",
+   "ubah": {
+    "baju": "#7b7f63",
+    "celana": "#6c6d55",
+    "kumis": null,
+    "wajah": {
+     "iris": "#4a7391",
+     "hidung": [
+      0.95,
+      1.1,
+      1.3
+     ]
+    },
+    "topi": null,
+    "kaos": "#ece4cf"
+   },
+   "klip": [
+    "diam"
+   ]
+  },
+  "pw": {
+   "resep": "perwira",
+   "klip": [
+    "diam",
+    "jalan"
+   ]
+  },
+  "mk": {
+   "resep": "penerbang",
+   "ubah": {
+    "topi": null,
+    "rambut": "#5a3b22",
+    "kulit": "#e8b996",
+    "baju": "#59684f",
+    "celana": "#4d5a46",
+    "kumis": null,
+    "wajah": {
+     "iris": "#5a4630",
+     "hidung": [
+      1.2,
+      1.0,
+      1.1
+     ]
+    }
+   },
+   "klip": [
+    "lari",
+    "lihat"
+   ]
+  },
+  "br": {
+   "resep": "infantri",
+   "ubah": {
+    "topi": "baret", "kulit": "#e6b592",
+    "warnaTopi": "#6b6a4a",
+    "baju": "#7a7752",
+    "celana": "#6f6b4a",
+    "tangan": null,
+    "ransel": false,
+    "kantong": false
+   },
+   "klip": [
+    "diam",
+    "lihat"
+   ]
+  }
+ }
+}

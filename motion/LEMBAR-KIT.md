@@ -29,12 +29,13 @@ raih(SM, 'Left', titik, {jari, telapak, siku});     //    menyentuh atau menyang
 ## Benda dan ledakan
 | Tulis | Artinya |
 |---|---|
-| `formaAktor('kunci', {induk, pos, ry, s})` | benda stok (kuncinya juga di `glb.txt`) · bagian bergerak: `.userData.parts['pintu']` |
+| `formaAktor('kunci', {induk, pos, ry, s})` | benda stok (kuncinya juga di `glb.txt`) · bagian bergerak: `.userData.parts['pintu']` · simpul tanpa `r_` yang mau disembunyikan sendiri: `pisah: {bola: /^bola_/}` → `parts.bola` |
 | `PUF.awal(); API.awal(); EFEK.awal(w, cam); DRAMA.awal();` … `DRAMA.akhir(); EFEK.akhir(); PUF.akhir(cam); API.akhir();` | pembuka dan penutup tiap frame, sudah ada di kerangka |
 | `EFEK.bom(u, x, y, z, s)` · `EFEK.air(…)` · `EFEK.moncong(u, [x,y,z], arah, s)` | ledakan di tanah · di air · tembakan laras. `u` = detik sejak terjadi |
 | `EFEK.guncang(t, [[detik, x, z, s]], cam)` | guncangan kamera |
 | `kenaMesin(d, titik, arah, {s})` · `lempar('kaca' \| 'selongsong', u, n, …)` · `rentetan(w, a, b, rps, …)` | benda kena tembak · pecahan melayang · senapan mesin |
 | `asapTerus(t, n, benih, sumber, o)` · `API.push(x, y, z, lebar, tinggi, benih, kuat)` · `semprotAir(…)` | asap · api · air dari selang |
+| `/*@KIT darurat*/` → `DARURAT.kepal(A)` · `.parasut()` + `.buka(g, u)` · `.semprot(t, asal, arah, k)` · `.perban().lilit(siku, tangan, k)` | ketakutan tanpa lengan menyilang · parasut mengembang · semburan pemadam · perban melilit (dari 055) |
 | `ombakH(x, z, t)` | tinggi air; kapal dan perahu ikut |
 | `alam(MD, {…})`, `AL.jejakLangkah`, `AL.kawah`, `AL.tanam` | tanah, jejak, kawah, pohon (kepala `alam.js` kalau adegannya di darat) |
 

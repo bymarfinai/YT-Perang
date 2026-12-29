@@ -1,5 +1,7 @@
 # 055 · "Snuffy" Smith: UJI 30 DETIK PERTAMA
 
+> 34 detik pertama selesai dan disetujui user (27 Des 2026). Lanjutannya: `LEMBAR-LANJUTAN.md`.
+
 Permintaan user (27 Des 2026): coba 30 detik pertama dulu dengan panduan baru, lihat hasilnya jadi atau tidak. Aturannya di `motion/PANDUAN.md`.
 
 ## Batas uji ini

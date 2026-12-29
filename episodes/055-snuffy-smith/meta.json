@@ -10,7 +10,6 @@
   "status": "script",
   "voice": "Kokoro am_michael (gratis), motion/tools/vo-gratis.py; jeda 2,2 dtk untuk gerak lambat",
   "vo_pending": false,
-  "note": "Uji 27 Des 2026: hanya 30 detik pertama. Versi penuh: voice-penuh.mp3, words-penuh.json, narasi-penuh.txt; kalau user mau lanjut, kembalikan tiga berkas itu dan hapus \"potongan\".",
-  "fix": {},
-  "potongan": 34
+  "note": "Versi penuh sekitar 73 detik sejak 27 Des 2026 (34 detik pertama disetujui user dan dikunci).",
+  "fix": {}
 }
