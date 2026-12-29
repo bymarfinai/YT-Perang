@@ -1,6 +1,6 @@
 # 056: keadaan sesudah Tahap 2 (29 Des 2026)
 
-Branch `claude/eps-056-dua-tahap`. Tahap 1 dan 2 selesai, **menunggu user menilai pratinjau**. Jangan mengubah apa pun sebelum user menjawab. Container baru: PANDUAN §1, `motion/tools/siapkan.sh 056-kapal-pulau`, `python3 motion/tools/ep-urai.py 056-kapal-pulau`.
+Branch `claude/eps-056-dua-tahap`. Tahap 1, 2, dan revisi 1 selesai, **digabung ke `main` atas permintaan user (29 Des 2026)**. Jangan diubah kecuali user meminta. Container baru: PANDUAN §1, `motion/tools/siapkan.sh 056-kapal-pulau`, `python3 motion/tools/ep-urai.py 056-kapal-pulau`.
 
 ## Sudah
 - Titik berhenti narator "Where's the island?" disetujui user (29 Des).
