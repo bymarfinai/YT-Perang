@@ -1,0 +1,65 @@
+[
+ {
+  "kunci": "gerbang|perut|orang |tripo:memapah_a",
+  "no": 15,
+  "adegan": "gerbang",
+  "bagian": "perut",
+  "benda": "badan orang lain",
+  "gerak": "tripo:memapah_a",
+  "besar": true
+ },
+ {
+  "kunci": "gerbang|perut|orang |tripo:menuntun_a",
+  "no": 15,
+  "adegan": "gerbang",
+  "bagian": "perut",
+  "benda": "badan orang lain",
+  "gerak": "tripo:menuntun_a",
+  "besar": false
+ },
+ {
+  "kunci": "gerbang|perut|orang |tripo:bopong_a",
+  "no": 15,
+  "adegan": "gerbang",
+  "bagian": "perut",
+  "benda": "badan orang lain",
+  "gerak": "tripo:bopong_a",
+  "besar": false
+ },
+ {
+  "kunci": "rayap|perut|orang |tripo:merayap",
+  "no": 7,
+  "adegan": "rayap",
+  "bagian": "perut",
+  "benda": "badan orang lain",
+  "gerak": "tripo:merayap",
+  "besar": false
+ },
+ {
+  "kunci": "gerbang|perut|orang |tripo:jalan_terseok",
+  "no": 15,
+  "adegan": "gerbang",
+  "bagian": "perut",
+  "benda": "badan orang lain",
+  "gerak": "tripo:jalan_terseok",
+  "besar": false
+ },
+ {
+  "kunci": "gerbang|dada|orang |tripo:bopong_a",
+  "no": 15,
+  "adegan": "gerbang",
+  "bagian": "dada",
+  "benda": "badan orang lain",
+  "gerak": "tripo:bopong_a",
+  "besar": false
+ },
+ {
+  "kunci": "gerbang|dada|orang |tripo:memapah_a",
+  "no": 15,
+  "adegan": "gerbang",
+  "bagian": "dada",
+  "benda": "badan orang lain",
+  "gerak": "tripo:memapah_a",
+  "besar": true
+ }
+]

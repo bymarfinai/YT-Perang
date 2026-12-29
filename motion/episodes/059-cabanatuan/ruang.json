@@ -1,0 +1,11 @@
+{"orang": {},
+ "adegan": [
+ {"ad": "6 barak", "orang": "t1", "gerak": "bangun", "tempat": "barak-bambu-45", "dekat": [-0.86, 1.67], "hadap": 90, "geser": 0.3, "putar": 15, "lantai": 0.47, "detik": [2.6, 4.2], "turun": 0},
+ {"ad": "6 barak", "orang": "t2", "gerak": "duduk", "tempat": "barak-bambu-45", "dekat": [-1.0, 0.8], "hadap": 90, "geser": 0.3, "putar": 20, "lantai": 0.47},
+ {"ad": "6 barak", "orang": "t3", "gerak": "duduk", "tempat": "barak-bambu-45", "dekat": [-1.0, -1.67], "hadap": 90, "geser": 0.3, "putar": 20, "lantai": 0.47},
+ {"ad": "8 matahari", "orang": "j2", "gerak": "jagaPagar", "tempat": "menara-jaga-kayu", "dekat": [0.72, 1.02], "hadap": 0, "geser": 0.25, "putar": 10, "kanan": {"titik": [0.52, 4.82, 1.40], "telapak": [0, -1, 0]}, "kiri": {"titik": [0.92, 4.82, 1.40], "telapak": [0, -1, 0]}, "lantai": 3.88, "turun": 0},
+ {"ad": "10 pilot", "orang": "p1", "gerak": "setir", "tempat": "pemburu-malam-janda-hitam-44", "dekat": [0, 2.1], "hadap": 0, "geser": 0.2, "putar": 0, "lantai": 1.93, "tanpa": ["r_kubah1"]},
+ {"ad": "14 curiga", "orang": "r4", "gerak": "ulur", "tempat": "barak-bambu-45", "dekat": [0.1, 4.4], "hadap": 180, "geser": 0.35, "putar": 20, "lantai": 0.47, "turun": 0},
+ {"ad": "14 curiga", "orang": "t3", "gerak": "duduk", "tempat": "barak-bambu-45", "dekat": [-1.0, 3.33], "hadap": 70, "geser": 0.3, "putar": 20, "lantai": 0.47},
+ {"ad": "14 curiga", "orang": "t4", "gerak": "duduk", "tempat": "barak-bambu-45", "dekat": [1.0, 2.2], "hadap": -80, "geser": 0.3, "putar": 20, "lantai": 0.47}
+ ]}

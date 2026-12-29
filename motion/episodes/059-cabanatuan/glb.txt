@@ -1,0 +1,10 @@
+gerbang-kamp-45 @1024
+barak-bambu-45 @1024
+menara-jaga-kayu @1024
+kawat-berduri-tiang @512
+jam-tangan-45 @1024
+pemburu-malam-janda-hitam-44 @1024
+lampu-sorot-lapangan @512
+barang-lentera @512
+pos-penjagaan-portal @512
+senapan-tripo @1024

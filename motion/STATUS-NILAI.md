@@ -15,7 +15,8 @@ Dipisah dari `AGENTS.md` (26 Des 2026). **Juri AI dikeluarkan user dari alur (27
 | 051 | 10,2 (versi 20 adegan) | user memilih versi 14 adegan (52,7 dtk), berakhir menggantung; narator sudah serempak; sudah di `main` |
 | 052 | 8,8 | user: "udh cukup sih", jangan direvisi lagi; sudah digabung ke `main` atas permintaan user |
 | 053 | 9,6 (versi 23 adegan, sudut 52%) | sekali jadi; dipotong sampai adegan 21 (67 dtk) dan digabung ke `main` atas permintaan user di sesinya |
-| 054–055, 057–059 | – | **ditahan user** (26 Des, "052-059 nnti dulu"); sesi 054–056 sempat dibuka, dihentikan di awal |
+| 059 | – | **Tahap 1 selesai, menunggu user melihat lembar potret (29 Des 2026).** Dari nol, branch `claude/eps-059-dua-tahap`: 51,5 dtk, 15 adegan, narator berhenti di "push them out the gate" (titik berhenti belum disetujui user). **NEMBUS masih 4** (pasangan papah dan bopong di adegan gerbang, menyerempet tipis), dua putaran betulkan sudah habis. Belum bersuara efek, belum lewat gerbang, belum dinilai. Rincian: `motion/episodes/059-cabanatuan/lanjut.md` |
+| 054–055, 057–058 | – | **ditahan user** (26 Des, "052-059 nnti dulu"); sesi 054–056 sempat dibuka, dihentikan di awal |
 | 056 | – | **Selesai dua tahap + revisi 1, digabung ke `main` atas permintaan user (29 Des 2026); belum diberi angka nilai.** Dari nol, branch `claude/eps-056-dua-tahap`: 54 dtk, 16 adegan, berakhir menggantung di "Where's the island?" (titik berhenti disetujui user: "sesuai rekomendasi lu aja"). Gerbang: GAGAL 0, LEMAH 4 (hook, peta, sendiri, cat); **revisi 1 atas permintaan user ("Betulkan yang LEMAH"): LEMAH 0**, plus dua kedipan satu frame yang tidak ditangkap gerbang. NEMBUS 0. Lama sesi: Tahap 1 sekitar 35 menit, Tahap 2 sekitar 19 menit; ongkosnya di tabel bawah |
 
 **Narator mendahului gambar 0,4 dtk** (ketemu 26 Des): 042, 043, 045, 048–053 memakai `at: 0`. 044, 046, dan 047 sudah benar. Pemeriksaannya `motion/tools/cek-vo.py`, sudah masuk `gerbang.sh`. 042, 045, dan 052 dibiarkan (ditutup user). 053 sudah benar.
@@ -46,6 +47,12 @@ Pertanyaannya: berapa ongkos tiap tahap alur `motion/PANDUAN.md` §3, dan apakah
 | 2: isi sampai pratinjau | sekitar 19 menit | 7.365.828 / $4,50 (selisih dari Tahap 1, sampai sebelum commit) | gerbang 1 kali penuh, 2 kali sebagian; gambar 5 | gerbang pertama 1 GAGAL (parang meloncat). Tiga putaran gambar habis di adegan cat: catnya ternyata tidak merambat, lalu sisi lambungnya terlalu gelap |
 | revisi 1: empat LEMAH | sekitar 38 menit | 7.856.526 / $2,95 | gambar 3, gerbang penuh 1 | sebagian besar waktunya untuk menyisir 1.625 frame, sesudah ketemu kedipan satu frame di 17,4 dtk |
 | **Jumlah** | **sekitar 92 menit** | **28.044.812 / $18,72** | | |
+
+**059 (51,5 detik, 15 adegan), diukur 29 Des 2026:**
+
+| Tahap | Waktu | Ongkos (token / biaya) | Putaran betulkan | Catatan |
+|---|---|---|---|---|
+| 1: rencana sampai bentuk kasar | sekitar 41 menit | 8.980.234 / $10,23 (tarif API, sampai sebelum commit) | 2 (batas panduan 2), NEMBUS masih 4 | satu sesi, memori diringkas sekali di tengah. Yang memakan putaran: klip pasangan dipanggang bertumpuk (kesalahan alat, sudah dibetulkan di `panggang-tokoh.cjs`), kamera jam salah arah, kamera penembak di bawah tanah |
 
 ## Keadaan per episode (dipindah dari `AGENTS.md`, 27 Des 2026)
 

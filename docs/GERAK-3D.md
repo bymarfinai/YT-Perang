@@ -243,6 +243,7 @@ Resep `tools/tripo/racik/dua.js`. Tiap gerak terdiri dari dua klip dengan titik 
 - Menggendong di punggung sudah dicoba dan **tidak dipakai**: ransel cetakan membuat yang digendong terlalu jauh di belakang, jadi kelihatan seperti berdiri. Diganti `bopong`.
 - Uji 27 Des 2026: semua lulus di cetakan, `pejuang`, `inggris`, `baret`, `raja` (59), dan 66. **Batasan**: `memapah` di `opa`, tanda pangkat di bahu kena lengan teman (4,5 cm); `bopong` di 99, kepala besar kena lengan teman (3,6 cm); `bopong_b` dengan `opa` sebagai yang dibopong, mantel kena lengan penopang (3 cm).
 - Tokoh pasangan di galeri tampil tanpa muka (tampilan galeri saja).
+- Dipanggang ke jalur B (`panggang-tokoh.cjs`): sejak 29 Des 2026 klip `_a`/`_b` yang berulang tidak lagi digeser ke tengah sendiri-sendiri. Sebelumnya jarak antar dua orang hilang dan mereka bertumpuk; `tentara-data.js` yang dipanggang sebelum itu perlu dipanggang ulang kalau memakai pasangan.
 - Perbaikan alat: galeri memasang tokoh pasangan berurutan (dulu dua panggilan bersamaan membuat dua tokoh pasangan dan uji membaca yang diam); `K.putarAsal(yaw, C)` memutar seluruh pose di sekitar titik C; `K.tertinggi()`.
 
 ### Kelompok 4: pintu dan benda (27 Des 2026, disetujui user)
