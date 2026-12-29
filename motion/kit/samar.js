@@ -1,7 +1,13 @@
 /* ============ [kit] SAMARAN HIDUP (seri Opa Jenderal; 056 kapal pulau) ============
    Daun, serpihan kayu, daun mengering, cat merambat, dan teropong dua tangan. Disalin dari 056 (29 Des 2026), belum dinilai user.
    Pakai: penanda KIT samar sesudah kit tentara dan raih. Semua gerak dihitung dari w (jam dunia), tanpa acak.
-   Butuh: THREE, C, V3, kabutkan, UK (bahan forma), RAIH (hanya untuk teropongDua). */
+   Butuh: THREE, C, V3, kabutkan, UK (bahan forma), RAIH (hanya untuk teropongDua).
+     daunBeterbangan(induk, maks).atur(w, jumlah, pusat, luas, laju, ukuran)   daun beterbangan ditiup angin di dalam kotak
+     serpihanKayu(induk).atur(w, [detik], [x, y, z])   serpihan kayu dari tebasan parang atau kapak
+     daunKering([bagian])(k)   daun segar mengering jadi cokelat, k 0..1
+     catMerambat(bagian, [z1, z2, z3], warnaDasar)(luas)   cat merambat di lambung kapal atau dinding dari titik kuas
+     teropongDua(A, T, ry, k, w)   teropong dua tangan di mata lalu diturunkan ke dada, tangan ikut bendanya
+     bahanTurunan(m, kunci, ubah)   salinan bahan forma dengan tambahan shader sendiri */
 const _smO = new THREE.Object3D(), _smH = n => { const s = Math.sin(n * 127.1) * 43758.5453; return s - Math.floor(s); }, _smM = (a, b) => ((a % b) + b) % b;
 /* bentuk satu daun melengkung, tinggi 1 satuan */
 function geoDaunSamar() { const s = new THREE.Shape(); s.moveTo(0, -.5); s.quadraticCurveTo(.30, -.12, .17, .2); s.quadraticCurveTo(.08, .4, 0, .5); s.quadraticCurveTo(-.08, .4, -.17, .2); s.quadraticCurveTo(-.30, -.12, 0, -.5); const g = new THREE.ShapeGeometry(s, 10), p = g.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, .16 * p.getY(i) ** 2 + .2 * Math.abs(p.getX(i)) ** 1.4); g.computeVertexNormals(); return g; }
