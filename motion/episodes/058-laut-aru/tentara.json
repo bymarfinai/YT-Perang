@@ -1,0 +1,413 @@
+{
+ "_": "058 Laut Aru. Awak kapal cepat: pelautIndonesia, hanya warna dan topi. Prajurit: tentara45 berseragam hijau 1962. Pelaut Belanda: pelautAsing. Tanpa lambang. ys = Yos Sudarso, hanya dari belakang.",
+ "raut": [
+  "neutral",
+  "worried",
+  "takut",
+  "shock",
+  "stern",
+  "sad",
+  "tegang"
+ ],
+ "klip": {
+  "diam": [
+   "tripo:idle",
+   0,
+   5,
+   "tegang",
+   8
+  ],
+  "toleh": [
+   "tripo:look_around",
+   0,
+   7,
+   "worried",
+   8
+  ],
+  "takut": [
+   "tripo:afraid",
+   0,
+   2.6,
+   "takut"
+  ],
+  "kaget": [
+   "tripo:frightened",
+   0,
+   3.3,
+   "shock"
+  ],
+  "kemudi": [
+   "tripo:idle",
+   0,
+   5,
+   "tegang",
+   10,
+   {
+    "pegang": {
+     "tangan": [
+      0.24,
+      1.0,
+      0.46
+     ],
+     "kerja": "setir"
+    }
+   }
+  ],
+  "gagang": [
+   "tripo:idle",
+   0,
+   5,
+   "tegang",
+   10,
+   {
+    "pegang": {
+     "tangan": [
+      0.2,
+      1.2,
+      0.42
+     ]
+    }
+   }
+  ],
+  "teropong": [
+   "tripo:idle",
+   0,
+   5,
+   "stern",
+   10,
+   {
+    "pegang": {
+     "tangan": [
+      0.085,
+      1.4,
+      0.27
+     ]
+    }
+   }
+  ],
+  "dGeladak": [
+   "tripo:sit",
+   1.9,
+   6.9,
+   "takut",
+   8,
+   {
+    "duduk": {
+     "lantai": 0.05,
+     "maju": 0.42,
+     "buka": 0.13,
+     "lutut": [
+      0.12,
+      1,
+      0.3
+     ],
+     "tangan": [
+      0.1,
+      0.36,
+      0.36
+     ]
+    }
+   }
+  ],
+  "dAtas": [
+   "tripo:sit",
+   1.9,
+   6.9,
+   "takut",
+   8,
+   {
+    "duduk": {
+     "lantai": 0.05,
+     "maju": 0.42,
+     "buka": 0.13,
+     "lutut": [
+      0.12,
+      1,
+      0.3
+     ],
+     "tangan": [
+      0.1,
+      0.36,
+      0.36
+     ],
+     "dongak": 0.35
+    }
+   }
+  ]
+ },
+ "orang": {
+  "sm": {
+   "resep": "pelautIndonesia-4",
+   "ubah": {
+    "baju": "#5d7488",
+    "kaos": "#5d7488",
+    "celana": "#2b3a4c",
+    "kulit": "#b87d52",
+    "pola": null,
+    "kerah": null,
+    "simpul": null,
+    "topi": null,
+    "gaya": "cepak",
+    "rambut": "#17110f",
+    "raut": "tegang"
+   },
+   "klip": [
+    "kemudi",
+    "diam",
+    "toleh"
+   ]
+  },
+  "km": {
+   "resep": "pelautIndonesia-3",
+   "ubah": {
+    "rambut": "#1a1412",
+    "kumis": null,
+    "baju": "#b9a987",
+    "celana": "#a89873",
+    "kaos": "#b9a987",
+    "warnaTopi": "#b0a07c",
+    "pitaTopi": "#3a2f22",
+    "kancing3d": null,
+    "pola": null,
+    "atasan": "kemeja",
+    "topi": "pet",
+    "kerah": null,
+    "simpul": null
+   },
+   "klip": [
+    "diam",
+    "toleh"
+   ]
+  },
+  "pg": {
+   "resep": "pelautIndonesia-2",
+   "ubah": {
+    "kaos": "#5f7a94",
+    "baju": "#5d7488",
+    "celana": "#2b3a4c",
+    "kulit": "#a8703f",
+    "warnaTopi": "#e9e6da"
+   },
+   "klip": [
+    "diam",
+    "toleh",
+    "kaget"
+   ]
+  },
+  "ys": {
+   "resep": "pelautIndonesia-3",
+   "ubah": {
+    "rambut": "#1a1412",
+    "kumis": null,
+    "baju": "#a3936c",
+    "celana": "#94855f",
+    "kaos": "#a3936c",
+    "warnaTopi": "#97875f",
+    "pitaTopi": "#2a2219",
+    "kancing3d": null,
+    "pola": null,
+    "atasan": "kemeja",
+    "topi": "pet",
+    "kerah": null,
+    "simpul": null
+   },
+   "klip": [
+    "diam"
+   ]
+  },
+  "gb": {
+   "resep": "pelautIndonesia",
+   "ubah": {
+    "kaos": "#5f7a94",
+    "baju": "#5d7488",
+    "celana": "#2b3a4c",
+    "kumis": null,
+    "topi": "helm",
+    "warnaHelm": "#5b6468",
+    "kulit": "#c08a5c"
+   },
+   "klip": [
+    "gagang",
+    "takut"
+   ]
+  },
+  "gd": {
+   "resep": "pelautIndonesia-2",
+   "ubah": {
+    "kaos": "#5f7a94",
+    "baju": "#5d7488",
+    "celana": "#2b3a4c",
+    "topi": "helm",
+    "warnaHelm": "#5b6468",
+    "kulit": "#a8703f"
+   },
+   "klip": [
+    "gagang"
+   ]
+  },
+  "bl": {
+   "resep": "pelautAsing-2",
+   "ubah": {
+    "baju": "#27303f",
+    "celana": "#232b38",
+    "kaos": "#e8e4d8",
+    "topi": "pet",
+    "warnaTopi": "#ece8da",
+    "pitaTopi": "#1b1f2a",
+    "kumis": null,
+    "janggut": null,
+    "gaya": "rapi"
+   },
+   "klip": [
+    "teropong",
+    "diam",
+    "kaget"
+   ]
+  },
+  "bb": {
+   "resep": "pelautAsing-3",
+   "ubah": {
+    "baju": "#2c3a5a",
+    "celana": "#26324c",
+    "kaos": "#e8e4d8"
+   },
+   "klip": [
+    "toleh",
+    "diam",
+    "kaget"
+   ]
+  },
+  "p1": {
+   "resep": "tentara45",
+   "ubah": {
+    "ransel": false,
+    "kantong": false,
+    "baju": "#5f6a45",
+    "celana": "#566141",
+    "kaos": "#4d5638",
+    "kanvas": "#6f6a48",
+    "sepatu": "#2b221b",
+    "kulit": "#a8703f",
+    "gaya": "cepak",
+    "topi": null,
+    "rambut": "#17110f",
+    "warnaHelm": "#4f5838",
+    "warnaTopi": "#566141"
+   },
+   "klip": [
+    "dGeladak",
+    "dAtas"
+   ]
+  },
+  "p2": {
+   "resep": "tentara45-2",
+   "ubah": {
+    "ransel": false,
+    "kantong": false,
+    "baju": "#5f6a45",
+    "celana": "#566141",
+    "kaos": "#4d5638",
+    "kanvas": "#6f6a48",
+    "sepatu": "#2b221b",
+    "kulit": "#b87d52",
+    "gaya": "fade",
+    "topi": "helm",
+    "rambut": "#17110f",
+    "warnaHelm": "#4f5838",
+    "warnaTopi": "#566141"
+   },
+   "klip": [
+    "dGeladak",
+    "dAtas"
+   ]
+  },
+  "p3": {
+   "resep": "tentara45-3",
+   "ubah": {
+    "ransel": false,
+    "kantong": false,
+    "baju": "#5f6a45",
+    "celana": "#566141",
+    "kaos": "#4d5638",
+    "kanvas": "#6f6a48",
+    "sepatu": "#2b221b",
+    "kulit": "#c08a5c",
+    "gaya": "acak",
+    "topi": null,
+    "rambut": "#17110f",
+    "warnaHelm": "#4f5838",
+    "warnaTopi": "#566141"
+   },
+   "klip": [
+    "dGeladak",
+    "dAtas"
+   ]
+  },
+  "p4": {
+   "resep": "tentara45-4",
+   "ubah": {
+    "ransel": false,
+    "kantong": false,
+    "baju": "#5f6a45",
+    "celana": "#566141",
+    "kaos": "#4d5638",
+    "kanvas": "#6f6a48",
+    "sepatu": "#2b221b",
+    "kulit": "#9c6a40",
+    "gaya": "cepak",
+    "topi": "helm",
+    "rambut": "#17110f",
+    "warnaHelm": "#4f5838",
+    "warnaTopi": "#566141"
+   },
+   "klip": [
+    "dGeladak",
+    "dAtas"
+   ]
+  },
+  "p5": {
+   "resep": "tentara45-5",
+   "ubah": {
+    "ransel": false,
+    "kantong": false,
+    "baju": "#5f6a45",
+    "celana": "#566141",
+    "kaos": "#4d5638",
+    "kanvas": "#6f6a48",
+    "sepatu": "#2b221b",
+    "kulit": "#c98f63",
+    "gaya": "rapi",
+    "topi": "petDatar",
+    "rambut": "#17110f",
+    "warnaHelm": "#4f5838",
+    "warnaTopi": "#566141"
+   },
+   "klip": [
+    "dGeladak",
+    "dAtas"
+   ]
+  },
+  "p6": {
+   "resep": "tentara45-6",
+   "ubah": {
+    "ransel": false,
+    "kantong": false,
+    "baju": "#5f6a45",
+    "celana": "#566141",
+    "kaos": "#4d5638",
+    "kanvas": "#6f6a48",
+    "sepatu": "#2b221b",
+    "kulit": "#b07a4c",
+    "gaya": "cepak",
+    "topi": "helm",
+    "rambut": "#17110f",
+    "warnaHelm": "#4f5838",
+    "warnaTopi": "#566141"
+   },
+   "klip": [
+    "dGeladak",
+    "dAtas"
+   ]
+  }
+ }
+}
