@@ -8,7 +8,7 @@ Dibuat dari nol; versi 059 lama tidak dibuka. Rencana per adegan, kamera, dan or
 - Gerak lambat satu kali: 38,8–40,9 detik, paling lambat 17%, normal lagi tepat di tembakan.
 
 ## Jebakan yang ketemu di sini
-- **Klip pasangan (`_a`/`_b`) yang berulang dulu dipanggang bertumpuk.** `panggang-tokoh.cjs` menggeser tiap klip berulang ke tengah pinggulnya sendiri, jadi jarak antar dua orang hilang. Sekarang klip berakhiran `_a`/`_b` tidak digeser. Kalau `tentara.json` memakai memapah, menuntun, atau bopong, panggang ulang.
+- **Klip pasangan (`_a`/`_b`) yang berulang dulu dipanggang bertumpuk.** `panggang-tokoh.cjs` menggeser tiap klip berulang ke tengah pinggulnya sendiri, jadi jarak antar dua orang hilang. Sekarang ada opsi `{"pasangan": true}` per klip di `tentara.json`. Tidak otomatis, karena 055 sudah menggeser pasangannya manual di adegan.
 - `bidik` jongkok: moncongnya cuma sekitar 7 cm di atas tanah. Kamera `susurLaras` tepat di moncong jatuh ke bawah tanah dan bagian bawah layar memutih. Titik `moncong` diberi tinggi .24.
 - Kaca kokpit P-61 memutihkan muka pilot dari dekat: kacanya disembunyikan khusus di adegan 10 (`KCP`).
 - Muka jam ada 9 cm di depan titik asalnya (skala 2). Kamera jam mengikuti arah muka jam yang sebenarnya (`JAM_N`), bukan arah tetap.

@@ -167,37 +167,61 @@
    "tripo:memapah_a",
    0,
    0,
-   "tegang"
+   "tegang",
+   12,
+   {
+    "pasangan": true
+   }
   ],
   "papahB": [
    "tripo:memapah_b",
    0,
    0,
-   "worried"
+   "worried",
+   12,
+   {
+    "pasangan": true
+   }
   ],
   "tuntunA": [
    "tripo:menuntun_a",
    0,
    0,
-   "tegang"
+   "tegang",
+   12,
+   {
+    "pasangan": true
+   }
   ],
   "tuntunB": [
    "tripo:menuntun_b",
    0,
    0,
-   "worried"
+   "worried",
+   12,
+   {
+    "pasangan": true
+   }
   ],
   "bopongA": [
    "tripo:bopong_a",
    0,
    0,
-   "tegang"
+   "tegang",
+   12,
+   {
+    "pasangan": true
+   }
   ],
   "bopongB": [
    "tripo:bopong_b",
    0,
    0,
-   "worried"
+   "worried",
+   12,
+   {
+    "pasangan": true
+   }
   ],
   "jagaPagar": [
    "tripo:idle",

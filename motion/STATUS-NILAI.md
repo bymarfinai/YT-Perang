@@ -52,7 +52,7 @@ Pertanyaannya: berapa ongkos tiap tahap alur `motion/PANDUAN.md` §3, dan apakah
 
 | Tahap | Waktu | Ongkos (token / biaya) | Putaran betulkan | Catatan |
 |---|---|---|---|---|
-| 1: rencana sampai bentuk kasar | sekitar 41 menit | 8.980.234 / $10,23 (tarif API, sampai sebelum commit) | 2 (batas panduan 2), NEMBUS masih 4 | satu sesi, memori diringkas sekali di tengah. Yang memakan putaran: klip pasangan dipanggang bertumpuk (kesalahan alat, sudah dibetulkan di `panggang-tokoh.cjs`), kamera jam salah arah, kamera penembak di bawah tanah |
+| 1: rencana sampai bentuk kasar | sekitar 41 menit | 8.980.234 / $10,23 (tarif API, sampai sebelum commit) | 2 (batas panduan 2), NEMBUS masih 4 | satu sesi, memori diringkas sekali di tengah. Yang memakan putaran: klip pasangan dipanggang bertumpuk (kesalahan alat, sekarang ada opsi `pasangan` di `panggang-tokoh.cjs`), kamera jam salah arah, kamera penembak di bawah tanah |
 
 ## Keadaan per episode (dipindah dari `AGENTS.md`, 27 Des 2026)
 
