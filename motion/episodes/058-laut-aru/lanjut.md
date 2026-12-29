@@ -12,3 +12,4 @@ Container baru: PANDUAN §1, `motion/tools/siapkan.sh 058-laut-aru`, `python3 mo
 ## Belum
 - MP4 belum dirender; menunggu pratinjau disetujui.
 - Gerak yang kurang, dipakai yang terdekat atas izin user: mengisi peluru 40 mm (adegan 5), berpegangan waktu kapal miring (adegan 13 dan 15). Tangan prajurit yang menutup dahi di `suar` dibuang; kagetnya lewat muka dan kepala.
+- Katalog sengaja tidak dibuat ulang di branch ini: container ini hanya punya 2 cabang, jadi 127 bahan dari cabang lain akan hilang dari daftar. Buat ulang (`node katalog/katalog.cjs`) sesudah digabung, di container yang semua cabangnya sudah diambil; `suar_menyala` baru masuk daftar saat itu.
