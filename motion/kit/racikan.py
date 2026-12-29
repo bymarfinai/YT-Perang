@@ -145,5 +145,12 @@ def waktu_melambat(C, t, v=1.1, b=1): C(t, gedebuk(b, 34, .7), v, 0, .4, 'waktu 
 def jantung_lambat(C, a, z, v=.66, b=1): [C(a + .22 + .62 * i, jantung(b), v + .06 * i, 0, .08, 'jantung') for i in range(max(1, int((z - a - .3) / .62)))]   # 042–053: detak jantung selama gerak lambat, makin keras
 def dentuman_puncak(C, t, v=1., b=1): C.redam(t - .16, .15, .15); C(t, ledak(b, 1.8), 1.5 * v, 0, .25, 'DENTUMAN'); C(t, gedebuk(b + 1, 36, .5), 1.1 * v)   # 042–050: waktu kembali normal: sunyi sekejap lalu dentuman
 
+# ---------- 056 kapal pulau (29 Des 2026, belum dinilai user) ----------
+def desir_daun(C, a, z, v=.4, b=1, hz=2.2): C(a, tutup(saring(der(z - a, b), 1800, 7200, 1) * lambat(z - a, b + 1, hz, .15, 1) ** 1.6, .06, .15), v, (b % 5 - 2) * .15, .04, 'desir daun')   # 056: daun lebat berdesir kena angin, alas adegan
+def gesek_daun(C, t, d=.5, v=.6, p=0., b=1): C(t, tutup(saring(der(d, b), 1200, 6500, 1) * np.sin(np.linspace(0, PI_, N(d))) ** .7, .01, .05), v, p, .05, 'daun digesek')   # 056: badan atau kamera menembus daun
+def tebasan(C, t, v=.95, p=0., b=1): C(t, gedebuk(b, 190, .045), v, p, .10, 'tebasan'); C(t, derit_kayu(.16, b + 1, 90), .5 * v, p, .1); C(t + .004, saring(der(.05, b + 2), 900, 5200, 1) * turun(.05, .014), .8 * v, p, .08)   # 056: parang atau kapak menghantam batang kayu
+def pohon_rebah(C, t, v=1., b=1, lama=1.32): C(t - .1, derit_kayu(.9, b, 34), 1.2 * v, 0, .15, 'batang retak'); C(t + .1, sobek(.5, b + 1), .6 * v, 0, .15); C(t + lama - .97, tutup(saring(der(.98, b + 2), 500, 5200, 1) * np.linspace(0, 1, N(.98)) ** 2, .02, .02), v, 0, .1, 'rebah'); C(t + lama, gedebuk(b + 3, 42, .38), 1.55 * v, 0, .2, 'pohon menghantam tanah'); C(t + lama, ledak(b + 4, .5), .5 * v, 0, .15); gesek_daun(C, t + lama - .02, .7, 1.1 * v, 0, b + 5)   # 056: pohon retak, rebah selama `lama` detik, lalu menghantam pasir
+def sapuan_kuas(C, a, z, v=.48, b=1, jeda=.41): [C(a + .06 + jeda * i, tutup(saring(der(.30, b + i), 700, 4200, 1) * np.sin(np.linspace(0, PI_, N(.30))), .02, .05), v, (-.3, .1, .35)[i % 3], .08, 'kuas') for i in range(int((z - a) / jeda))]   # 056: kuas cat menyapu pelat atau dinding, beberapa orang bergantian
+
 RACIKAN = {k: v for k, v in globals().items() if callable(v) and getattr(v, '__module__', '') == __name__}
 if __name__ == '__main__': print(len(RACIKAN), 'racikan:', ', '.join(sorted(RACIKAN)))

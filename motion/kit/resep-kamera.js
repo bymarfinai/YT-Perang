@@ -91,6 +91,10 @@
     mataPelaku: { nama: 'Dari mata pelakunya', ket: 'Kamera di mata orang yang berbuat, tangannya sendiri masuk layar (menulis, turun tangga, memutar katup)', asal: '039 menulis, 049 turun tangga',
       f: o => t => { const u = halus(uu(o, t)), k = nilai(o.kepala, t), l = nilai(o.lihat, t), bob = (o.langkah ?? 0) * Math.sin(t * PI * 2 * (o.hz ?? 1.8)), d = sat(kr(l, k));
         return jadi(tb(tb(k, kl(d, .09)), [0, bob, 0]), l, fovU(o.fov ?? [64, 60], u), Object.assign({goyang: .014}, o)); } },
+    punggungCakrawala: { nama: 'Dari belakang kepala ke cakrawala', ket: 'Kamera di belakang kepala orang yang mencari sesuatu, naik pelan sampai yang dicari muncul di cakrawala (belum dinilai user)', asal: '056 kapal mencari pulau',
+      f: o => t => { const u = halus(uu(o, t)), k = nilai(o.kepala, t), d = sat(nilai(o.arah ?? [0, 0, 1], t)); return jadi(tb(k, tb(kl(d, -(o.mundur ?? 1.6)), [0, (o.tinggi ?? .3) + (o.naik ?? .25) * u, 0])), tb(k, tb(kl(d, 20), [0, lerp(-.3, .5, u), 0])), fovU(o.fov ?? [64, 54], u), Object.assign({goyang: .008}, o)); } },
+    susurDinding: { nama: 'Menyusur dinding sampai ke orang yang bekerja', ket: 'Kamera rapat di lambung atau dinding panjang, maju pelan sejajar pekerjanya; dinding jadi garis yang menarik mata ke jauh (belum dinilai user)', asal: '056 mengecat lambung',
+      f: o => t => { const u = halus(uu(o, t)), a = nilai(o.dari, t), d = sat(nilai(o.arah ?? [0, 0, -1], t)), m = [0, (o.naik ?? -.5) * u, 0]; return jadi(tb(a, tb(kl(d, (o.maju ?? 1.6) * u), m)), nilai(o.lihat, t), fovU(o.fov ?? 50, u), Object.assign({goyang: .008}, o)); } },
     potongan: { nama: 'Potongan: dalam dan luar sekaligus', ket: 'Kamera tegak lurus ke bidang potong (dinding tank, tangki kapal): luar kena tembak, dalam orangnya selamat', asal: '047 dinding tank, 041 irisan tangki',
       f: o => t => { const u = halus(uu(o, t)), c = nilai(o.pusat, t), n = sat(nilai(o.normal ?? [1, 0, 0], t)), r = samping(kl(n, -1));
         return jadi(tb(tb(c, kl(n, o.jarak ?? 6)), tb([0, o.naik ?? .8, 0], kl(r, (o.geser ?? .6) * (u - .5)))), c, fovU(o.fov ?? [40, 36], u), Object.assign({goyang: .006}, o)); } },

@@ -2087,5 +2087,119 @@
 "pal": "emas",
 "nama": null
 }
+],
+"056": [
+{
+"no": 1,
+"kamera": "ikutBelakang",
+"suasana": "siang-laut",
+"pal": "siang-laut",
+"nama": "hook"
+},
+{
+"no": 2,
+"kamera": "mundurUngkap",
+"suasana": "siang-laut",
+"pal": "siang-laut",
+"nama": "ungkap"
+},
+{
+"no": 3,
+"kamera": "turunMenembus",
+"suasana": "siang-laut",
+"pal": "siang-laut",
+"nama": "turun"
+},
+{
+"no": 4,
+"kamera": null,
+"suasana": "siang-laut",
+"pal": "siang-laut",
+"nama": "muka"
+},
+{
+"no": 5,
+"kamera": "lewatCelah",
+"suasana": "siang-laut",
+"pal": "siang-laut",
+"nama": "pilot"
+},
+{
+"no": 6,
+"kamera": null,
+"suasana": null,
+"pal": null,
+"nama": "peta"
+},
+{
+"no": 7,
+"kamera": "naikLurus",
+"suasana": "geladak-terbakar",
+"pal": "geladak-terbakar",
+"nama": "pelabuhan"
+},
+{
+"no": 8,
+"kamera": "depanMenoleh",
+"suasana": "siang-laut",
+"pal": "siang-laut",
+"nama": "lambat"
+},
+{
+"no": 9,
+"kamera": "tegakLurus",
+"suasana": "sore-emas",
+"pal": "sore-emas",
+"nama": "sendiri"
+},
+{
+"no": 10,
+"kamera": "lensaTanah",
+"suasana": "pantai-tropis",
+"pal": "pantai-tropis",
+"nama": "tebang"
+},
+{
+"no": 11,
+"kamera": "susurDinding",
+"suasana": "pantai-tropis",
+"pal": "pantai-tropis",
+"nama": "cat"
+},
+{
+"no": 12,
+"kamera": "susurLaras",
+"suasana": "fajar-laut",
+"pal": "fajar-laut",
+"nama": "terang"
+},
+{
+"no": 13,
+"kamera": "tungganLaras",
+"suasana": "malam-laut",
+"pal": "malam-laut",
+"nama": "gelap"
+},
+{
+"no": 14,
+"kamera": "tegakLurus",
+"suasana": "malam-laut",
+"pal": "malam-laut",
+"nama": "pindah"
+},
+{
+"no": 15,
+"kamera": "mundurUngkap",
+"suasana": "fajar-laut",
+"pal": "fajar-laut",
+"nama": "langit"
+},
+{
+"no": 16,
+"kamera": "punggungCakrawala",
+"suasana": "fajar-laut",
+"pal": "fajar-laut",
+"nama": "mana"
+}
 ]
 }
