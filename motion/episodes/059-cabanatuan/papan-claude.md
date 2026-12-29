@@ -2,7 +2,7 @@
 
 Dibuat dari nol; versi 059 lama tidak dibuka. Rencana per adegan, kamera, dan orang: `rencana.md`. Lanjutannya: `lanjut.md`.
 
-- Permintaan user: "50 detik saja". Narator dipotong sesudah "…push them out the gate." (kata ke-127), suara 48,2 detik, video sekitar 51,5 detik termasuk ekor. **Titik berhentinya belum disetujui user.** Versi lengkap suara, kata, dan narasi ada di riwayat git sebelum commit Tahap 1.
+- Permintaan user: "50 detik saja". Narator dipotong sesudah "…push them out the gate." (kata ke-127), suara 48,2 detik, video sekitar 51,5 detik termasuk ekor. User melihat potret Tahap 1 lalu menyuruh lanjut ke Tahap 2 tanpa mengubah titik berhentinya. Versi lengkap suara, kata, dan narasi ada di riwayat git sebelum commit Tahap 1.
 - Benda pengikat: hitungan 30:00 yang mulai turun di tembakan pertama. Gambar pembuka (penjaga di depan gerbang tertutup) dibalas gambar penutup (gerbang yang sama terbuka, orang keluar).
 - Warna: sore emas = menunggu, senja = pengalih, malam = bergerak.
 - Gerak lambat satu kali: 38,8–40,9 detik, paling lambat 17%, normal lagi tepat di tembakan.
@@ -15,3 +15,12 @@ Dibuat dari nol; versi 059 lama tidak dibuka. Rencana per adegan, kamera, dan or
 - Klip `duduk_kursi`: berdiri di awal, sudah duduk sesudah detik 4,2. Untuk "mencoba bangun lalu jatuh" diputar mundur lalu maju.
 - `kt('=and', n)` menghitung semua kata yang sama persis sejak awal; "it's" tidak bisa dicari dengan `=it's` karena tanda petiknya dibuang.
 - `raut: 'tegang'` di tentara stok terbaca seperti menyeringai: dipakai `stern`, `neutral`, atau `worried`.
+
+## Tahap 2: jebakan yang ketemu
+- **Potret diam meloloskan empat cacat yang baru kelihatan di lembar gerak**: lentera menutup muka ranger (14), layar silau putih di "It gets dark" (12), serpihan gembok jadi lempengan putih besar (15), mulut komandan bergerigi (4).
+- Berpindah palet (`campurPal`) ikut memutar arah matahari. Kalau lintasannya lewat depan kamera, layarnya putih. Samakan arah kedua palet (`remang` → `malam-padang`).
+- Asap hitam: `putih` harus sekitar 0. Angka minus berarti warna tanah, jadi `-1.4` malah pucat.
+- `lempar('kaca')` mengabaikan `skala` kecil: serpihannya besar dari dekat. Untuk logam pakai percikan (`kecil.js:percikLogam`).
+- Bayangan pesawat berukuran asli lebih lebar daripada layar dan cuma terbaca sebagai gelap. Diperkecil jadi 46%.
+- Pesawat di adegan pilot diam di tempat: di luar kaca hanya ada langit, jadi lajunya tidak kelihatan.
+- Pasangan memapah digeser 11–15 cm ke samping, bopong 11–15 cm ke depan dengan tangan kanan orang yang dibopong disambung lagi ke bahu penolongnya.
