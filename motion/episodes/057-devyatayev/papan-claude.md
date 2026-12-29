@@ -2,7 +2,7 @@
 
 Dibuat dari nol; versi 057 lama tidak dibuka. Rencana per adegan, kamera, dan orang: `rencana.md`. Lanjutannya: `lanjut.md`.
 
-- Permintaan user: "50 detik saja". Berhenti di kalimat puncak "And she comes up." (kata terakhir selesai 49,3 dtk), video 52,4 dtk. Titik berhenti ini pilihan Claude, **belum disetujui user**.
+- Permintaan user: "50 detik saja". Berhenti di kalimat puncak "And she comes up." (kata terakhir selesai 49,3 dtk), video 52,4 dtk. **Titik berhentinya disetujui user (29 Des 2026).**
 - Benda pengikat: pesawat pengebom dan sekop tawanan. Jamnya: sup penjaga yang makin habis.
 - Pembuka dan penutup dari lubang galian yang sama: pesawat diam di belakang tawanan ↔ pesawat sudah di langit, sekopnya tertinggal.
 - Gerak lambat satu kali: 46,1–48,35 dtk (roda lepas dari salju), normal lagi tepat di "And she comes up".

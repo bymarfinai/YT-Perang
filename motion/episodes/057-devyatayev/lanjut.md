@@ -7,8 +7,10 @@ Branch `claude/eps-057-dua-tahap`, belum digabung ke `main`. Lanjut dari **Tahap
 - Ukuran badan: **1,68 m untuk semua orang (100%)**; `ukur-ruang` 11 dari 11 muat. NEMBUS 0 (`cek-tembus.cjs`).
 - Putaran betulkan: 2 dari 2 (gambar), ditambah 1 koreksi kecil khusus nembus.
 
+## Sudah diputuskan user
+- Titik berhenti "And she comes up." (49,3 dtk) **disetujui user (29 Des 2026)**. Sisa naskah (pelarian dan akhirnya) tidak dipakai.
+
 ## Menunggu keputusan user
-- Titik berhenti "And she comes up." (49,3 dtk). Sisa naskah (pelarian dan akhirnya) tidak dipakai.
 - Tiga gerak yang belum ada di library, sekarang memakai pengganti:
   | Gerak | Adegan | Pengganti sekarang |
   |---|---|---|
