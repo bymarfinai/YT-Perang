@@ -1,4 +1,4 @@
-# 058: papan versi Claude, 52 detik (Tahap 1, 29 Des 2026)
+# 058: papan versi Claude, 52 detik (Tahap 1 dan 2, 29 Des 2026)
 
 Dibuat dari nol; versi 058 lama tidak dibuka. Rencana per adegan, kamera, dan orang: `rencana.md`. Lanjutannya: `lanjut.md`.
 
@@ -12,3 +12,5 @@ Dibuat dari nol; versi 058 lama tidak dibuka. Rencana per adegan, kamera, dan or
 - `ruang.json` untuk orang di kapal wajib berisi `lantai`; tanpa itu `ukur-ruang` berjalan lebih dari 6 menit.
 - Pegangan penembak dibuat di kode (`PGG`), ikut bagian meriam yang mendongak; aset meriamnya sendiri tidak diubah.
 - Pita jejak melengkung (`EKR[i].userData.jalur`) mengikuti rumus lintasan apa pun: calon panen ke kit.
+- Gerak lambat dari haluan yang berputar: putarannya diperlambat menuju akhir (`YAW_P`), supaya lawan sudah masuk gambar di sepertiga pertama. Versi yang putarannya merata cuma memperlihatkan laut selama dua detik.
+- Badan kaku di kapal: `goyang()` memiringkan akar badan mengikuti kapal, arahnya dibatasi per tempat (`GOY`) supaya tidak masuk dinding dan tangan tetap sampai.

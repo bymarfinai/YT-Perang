@@ -1,24 +1,14 @@
-# 058: keadaan sesudah Tahap 1 (29 Des 2026)
+# 058: keadaan sesudah Tahap 2 (29 Des 2026)
 
-Branch `claude/eps-058-dua-tahap`. Tahap 1 (rencana sampai bentuk kasar) selesai; **menunggu user melihat lembar potret**. Belum ada pratinjau, efek suara, atau gerbang.
-Container baru: PANDUAN §1, `motion/tools/siapkan.sh 058-laut-aru`, `python3 motion/tools/ep-urai.py 058-laut-aru`, lalu lanjut di `output/mf/058-laut-aru/ep.src`.
+Branch `claude/eps-058-dua-tahap`. Tahap 1 dan 2 selesai; **menunggu penilaian user** atas pratinjau privat: https://claude.ai/artifact/Kn1JakJo5D49q3jh483GYn
+Container baru: PANDUAN §1, `motion/tools/siapkan.sh 058-laut-aru`, `python3 motion/tools/ep-urai.py 058-laut-aru`, lalu lanjut di `output/mf/058-laut-aru/ep.src`. Suara: `PLAFON=.90 motion/tools/suara.sh 058-laut-aru`.
 
-## Sudah
-- Titik berhenti "...aim everything at her" dipilih user. Narator dipotong di situ (132 kata, suara 48,55 dtk, video sekitar 52 dtk). Suara, kata, dan narasi lengkap ada di riwayat git `episodes/058-laut-aru/` sebelum commit Tahap 1.
-- 18 adegan berdiri; kamera, orang, kapal, dan cahayanya terpasang. Gerak lambat sekali: 43,3–45,3 dtk, paling lambat 17%.
-- Ukuran badan 100% (tinggi 1,70 m) untuk semua orang di semua adegan; `ukur-ruang` semua MUAT, `cek-tembus` NEMBUS 0, tidak ada kaki melayang.
-- 058 versi lama tidak dibuka.
+## Keadaan
+- 52,2 dtk, 18 adegan, narator berhenti di "...aim everything at her". Gerak lambat sekali: 43,3–45,3 dtk, paling lambat 17%.
+- Gerbang: GAGAL 0. LEMAH 3: orang terlalu kecil di `tiga` (6% tinggi layar), `bidik` (2%), `macan` (3%). Ketiganya gambar dari jauh yang memang direncanakan; user yang memutuskan.
+- Suara: narator di atas efek median 12,7 dB, 8 dari 132 kata di bawah 0 dB, tidak pecah. Yang paling pelan empat kata "you" (1,9 · 7,0 · 9,6 · 10,3 dtk), sekitar -10 dB: ucapannya sendiri sangat pelan, sudah dibantu, tetap perlu didengar user.
+- Dua temuan KAKU terakhir yang tercatat sebelum gerbang (peringatan saja): juru mudi di `hook` 6,9 cm dalam 2,4 dtk, prajurit di `siapa` 1,4 cm dalam 1,4 dtk.
 
-## Belum (Tahap 2)
-- **KAKU 9 temuan** (`cek-tembus`): juru mudi di hook dan akhir, prajurit di siapa, muatan, suar, penembak di tembak, Yos dan awak di yos, penembak depan di pelan. Perlu goyangan badan ikut kapal.
-- `suar`: muka prajurit terpotong tepi layar, dan dua di antaranya tertutup dinding bak meriam. Tangan yang menutup dahi tidak masuk layar.
-- `suar` dan `muatan`: raut `tegang` menampakkan gigi dan terbaca marah; ganti `worried` atau `takut`.
-- `pelan`: dua detik pertama cuma laut dan langit, perusak baru masuk di akhir; tangan dan percikan belum terasa.
-- `putar`: salah satu kapal keluar dari tepi gambar.
-- `kira`: pelaut kedua hampir di luar layar.
-- `siapa` dan `muatan`: tulisan menempel di tangan atau muka di frame pertama; periksa letak subtitle.
-- Efek suara, gerbang, dan pratinjau.
-
-## Gerak yang kurang (sudah dilaporkan ke user sekali, 29 Des)
-- Adegan 5: mengisi peluru ke meriam 40 mm. Sementara tidak digambar; hanya penembaknya (`gagang`).
-- Adegan 13 dan 15: berpegangan menahan badan waktu kapal miring. Sementara duduk dan berdiri biasa (`dGeladak`, `diam`).
+## Belum
+- MP4 belum dirender; menunggu pratinjau disetujui.
+- Gerak yang kurang, dipakai yang terdekat atas izin user: mengisi peluru 40 mm (adegan 5), berpegangan waktu kapal miring (adegan 13 dan 15). Tangan prajurit yang menutup dahi di `suar` dibuang; kagetnya lewat muka dan kepala.

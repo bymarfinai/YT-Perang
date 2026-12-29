@@ -63,3 +63,5 @@ Narator berhenti di "...aim everything at her" (dipilih user, 29 Des 2026): suar
 | sm | 18 | kemudi pegang | sempit: kapal-cepat-aru-62 berdiri[0] | roda kemudi |
 | km | 18 | diam pegang | sempit: kapal-cepat-aru-62 berdiri[1] | pinggir dinding |
 | pg | 18 | diam pegang | sempit: kapal-cepat-aru-62 berdiri[2] | pinggir dinding |
+
+Potret detail Tahap 2 (29 Des 2026): adegan 1–18 ✓. Beda dari tabel: di adegan 10 tangan tidak menutup dahi; badan semua orang ikut goyangan kapal.
