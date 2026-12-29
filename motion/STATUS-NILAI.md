@@ -54,8 +54,8 @@ Pertanyaannya: berapa ongkos tiap tahap alur `motion/PANDUAN.md` §3, dan apakah
 |---|---|---|---|---|
 | 1: rencana sampai bentuk kasar | sekitar 34 menit (13:02–13:36 UTC) | 10.633.417 / $8,82 (tarif API, 93,6% baca ulang, sampai sebelum commit) | gambar 2 (batas panduan 2), ditambah 1 koreksi kecil khusus nembus | satu sesi, memori diringkas sekali di tengah. Yang memakan putaran: pohon papan jadi kotak abu-abu, muka hilang di balik kaca, penjaga tertutup tirai jendela. Tiga gerak belum ada di library (lihat `lanjut.md`) |
 | 2: betulkan yang lemah, isi, suara, sampai pratinjau | sekitar 19 menit (14:16–14:35 UTC) | 12.597.773 / $5,85 (selisih dari Tahap 1, sampai sebelum commit) | gambar 4; gerbang 1 kali penuh, 1 kali sebagian | gerbang pertama 2 GAGAL (kaki orang di kokpit yang melaju dibaca meluncur): kokpitnya didiamkan, dunia luarnya yang digeser |
-| revisi 1: lima LEMAH | sekitar 20 menit (mulai 16:01 UTC) | 3.600.476 / $4,43 (sampai sesudah gerbang penuh) | gambar 5; gerbang penuh 1, sebagian 1 | adegan 11 sempat jadi KAKU sesudah tangannya didiamkan; adegan 15 perlu kamera didekatkan dua kali |
-| **Jumlah** | **sekitar 73 menit** | **26.831.666 / $19,10** | | |
+| revisi 1: lima LEMAH | sekitar 13 menit (16:01–16:14 UTC) | 3.600.476 / $4,43 (sampai sesudah gerbang penuh) | gambar 5; gerbang penuh 1, sebagian 1 | adegan 11 sempat jadi KAKU sesudah tangannya didiamkan; adegan 15 perlu kamera didekatkan dua kali |
+| **Jumlah** | **sekitar 66 menit** | **26.831.666 / $19,10** | | |
 
 ## Keadaan per episode (dipindah dari `AGENTS.md`, 27 Des 2026)
 
