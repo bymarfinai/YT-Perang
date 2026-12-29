@@ -4,14 +4,18 @@ Branch `claude/eps-059-dua-tahap`. **Pratinjau privat sudah jadi, menunggu penil
 Container baru: PANDUAN §1, `motion/tools/siapkan.sh 059-cabanatuan`, `python3 motion/tools/ep-urai.py 059-cabanatuan`.
 
 ## Hasil cek
-- Gerbang: GAGAL 0, LEMAH 5, NEMBUS 0, kotak hitam 0.
-- Suara: narator 12,5 dB di atas efek (median, patokan 14), 3 dari 127 kata di bawah efek ("The" 33,6; "the" 47,6; "The" 43,8), tidak ada yang pecah.
+- Gerbang: GAGAL 0, LEMAH 0, NEMBUS 0, kotak hitam 0 (revisi 5 LEMAH: gerbang sebagian di kelima adegan itu).
+- Suara: narator 12,6 dB di atas efek (median, patokan 14; dirakit dengan `PLAFON=.84`), 3 dari 127 kata di bawah efek ("The" 33,6; "the" 47,6; "The" 43,8), tidak ada yang pecah.
 - Cek orang tidak selesai dalam batas 420 detik gerbang karena orangnya 85. Dijalankan sendiri (`cek-orang.cjs 059-cabanatuan --kerja 4`, sekitar 6 menit) dan selesai: peta tanpa orang, pilot sendirian, keduanya memang begitu di rencana.
 
-## LEMAH (user yang memutuskan)
-- 1 hook dan 14 curiga: awal mirip dengan akhir (12% dan 11%, batas 13%)
-- 5 peta dan 6 barak: isi adegannya sedikit berubah, 6% (batas 7%)
-- 10 pilot: badannya kaku sejak 35,3
+## LEMAH yang sudah dibetulkan (user: "Betulkan 5 LEMAH")
+| Adegan | Dulu → sekarang (batas) | Yang diubah |
+|---|---|---|
+| 1 hook | 12% → 15% (13%) | penjaga berbelok lalu mendekat dan berhenti menatap; ranger menunduk |
+| 5 peta | 6% → 20% (7%) | garis depan tergambar, 14 penanda musuh berdatangan sebelum pion menyeberang |
+| 6 barak | 6% → 10% (7%) | mulai dari setengah berdiri yang gemetar, merosot di "walk", temannya memegang bahunya |
+| 10 pilot | kaku → bergerak terus | tangan bekerja, badan ikut goyang, lalu condong ke kaca sambil menyeringai |
+| 14 curiga | 11% → 18% (13%) | ranger berjalan mendekat dari pintu lalu mengulurkan tangan; lampunya ikut |
 
 ## Gerak yang kurang (adegan memakai gerak terdekat)
 | KURANG | Dipakai | Adegan |

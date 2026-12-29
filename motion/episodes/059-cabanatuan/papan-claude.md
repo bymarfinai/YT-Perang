@@ -24,3 +24,5 @@ Dibuat dari nol; versi 059 lama tidak dibuka. Rencana per adegan, kamera, dan or
 - Bayangan pesawat berukuran asli lebih lebar daripada layar dan cuma terbaca sebagai gelap. Diperkecil jadi 46%.
 - Pesawat di adegan pilot diam di tempat: di luar kaca hanya ada langit, jadi lajunya tidak kelihatan.
 - Pasangan memapah digeser 11–15 cm ke samping, bopong 11–15 cm ke depan dengan tangan kanan orang yang dibopong disambung lagi ke bahu penolongnya.
+- Tanda ✓ di `rencana.md` ditaruh sesudah kalimat, jangan di kolom nomor: `cek-alur.py` cuma mengenali nomor polos.
+- Gerbang dipanggil dengan folder pratinjau yang sudah dirakit ulang, sesudah suara. Tanpa itu yang dicek versi lama.

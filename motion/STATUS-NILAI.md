@@ -15,7 +15,7 @@ Dipisah dari `AGENTS.md` (26 Des 2026). **Juri AI dikeluarkan user dari alur (27
 | 051 | 10,2 (versi 20 adegan) | user memilih versi 14 adegan (52,7 dtk), berakhir menggantung; narator sudah serempak; sudah di `main` |
 | 052 | 8,8 | user: "udh cukup sih", jangan direvisi lagi; sudah digabung ke `main` atas permintaan user |
 | 053 | 9,6 (versi 23 adegan, sudut 52%) | sekali jadi; dipotong sampai adegan 21 (67 dtk) dan digabung ke `main` atas permintaan user di sesinya |
-| 059 | – | **Pratinjau privat jadi, menunggu penilaian user (29 Des 2026).** Dari nol, branch `claude/eps-059-dua-tahap`: 51,5 dtk, 15 adegan, narator berhenti di "push them out the gate" (user melihat potret Tahap 1 lalu menyuruh lanjut). Gerbang GAGAL 0, LEMAH 5, NEMBUS 0. Pratinjau: https://claude.ai/artifact/9MZGrNb6vBJy5A2uMrovEr. Daftar LEMAH dan sisanya: `motion/episodes/059-cabanatuan/lanjut.md` |
+| 059 | – | **Pratinjau privat jadi, menunggu penilaian user (29 Des 2026).** Dari nol, branch `claude/eps-059-dua-tahap`: 51,5 dtk, 15 adegan, narator berhenti di "push them out the gate" (user melihat potret Tahap 1 lalu menyuruh lanjut). Gerbang GAGAL 0, LEMAH 0 (lima yang tadinya lemah dibetulkan atas permintaan user), NEMBUS 0. Pratinjau: https://claude.ai/artifact/9MZGrNb6vBJy5A2uMrovEr. Rinciannya: `motion/episodes/059-cabanatuan/lanjut.md` |
 | 054–055, 057–058 | – | **ditahan user** (26 Des, "052-059 nnti dulu"); sesi 054–056 sempat dibuka, dihentikan di awal |
 | 056 | – | **Selesai dua tahap + revisi 1, digabung ke `main` atas permintaan user (29 Des 2026); belum diberi angka nilai.** Dari nol, branch `claude/eps-056-dua-tahap`: 54 dtk, 16 adegan, berakhir menggantung di "Where's the island?" (titik berhenti disetujui user: "sesuai rekomendasi lu aja"). Gerbang: GAGAL 0, LEMAH 4 (hook, peta, sendiri, cat); **revisi 1 atas permintaan user ("Betulkan yang LEMAH"): LEMAH 0**, plus dua kedipan satu frame yang tidak ditangkap gerbang. NEMBUS 0. Lama sesi: Tahap 1 sekitar 35 menit, Tahap 2 sekitar 19 menit; ongkosnya di tabel bawah |
 
@@ -54,7 +54,8 @@ Pertanyaannya: berapa ongkos tiap tahap alur `motion/PANDUAN.md` §3, dan apakah
 |---|---|---|---|---|
 | 1: rencana sampai bentuk kasar | sekitar 41 menit | 8.980.234 / $10,23 (tarif API, sampai sebelum commit) | 2 (batas panduan 2), NEMBUS masih 4 | satu sesi, memori diringkas sekali di tengah. Yang memakan putaran: klip pasangan dipanggang bertumpuk (kesalahan alat, sekarang ada opsi `pasangan` di `panggang-tokoh.cjs`), kamera jam salah arah, kamera penembak di bawah tanah |
 | 2: isi sampai pratinjau | sekitar 58 menit | 12.012.859 / $6,34 (selisih dari Tahap 1, sampai sebelum commit) | gerbang 1 kali penuh, 1 kali sebagian; gambar 8 | lebih banyak putaran dari patokan karena sekaligus membetulkan 10 kelemahan Tahap 1. Yang memakan waktu: lembar gerak menemukan 4 cacat yang lolos di potret diam, dan cek orang (85 orang) melewati batas 420 detik gerbang sehingga dijalankan sendiri |
-| **Jumlah** | **sekitar 99 menit** | **20.993.093 / $16,57** | | |
+| Revisi: 5 LEMAH | sekitar 24 menit | 4.870.049 / $3,03 (sampai sebelum commit) | gambar 5, gerbang sebagian 2 kali | satu GAGAL di gerbang pertama ternyata catatan: tanda ✓ di kolom nomor `rencana.md` membuat `cek-alur.py` tidak mengenali barisnya |
+| **Jumlah** | **sekitar 123 menit** | **25.863.142 / $19,60** | | |
 
 ## Keadaan per episode (dipindah dari `AGENTS.md`, 27 Des 2026)
 
