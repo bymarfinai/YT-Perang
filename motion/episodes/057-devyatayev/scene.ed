@@ -142,7 +142,7 @@ const BIDIKAN = [
   [T.pacu, RK.lensaTanah({...ab('pacu'), titik: [RW + .7, yRW, CAMZ], tinggi: .16, lihat: t => { const d = Math.max(7, CAMZ - zPacu(JW(t)) - 4); return [RW + .1, yRW + 1.2 + 14 / d, CAMZ - d]; }, fov: [62, 74], goyang: .03})],
   [T.macet, RK.tungganLaras({...ab('macet'), benda: () => { taruhKok(RW, yRW + 1.1, zMacet(JW(T_NOW))); return KOK; }, ujung: [.12, 1.16, 2.36], tinggi: .14, geser: .14, awak: [.22, 1.17, 1.1], fov: [56, 50]})],
   [T.ujung, RK.hidungKaca({...ab('ujung'), benda: () => { taruhKok(RX, YP + 1.2, zUjung(JW(T_NOW))); return KOK; }, mata: [-.22, 1.38, .62], mata2: [-.10, 1.30, 1.55], lihat: [0, .7, 30], lihat2: [0, -2.5, 30], miring: 0, fov: [66, 72]})],
-  [T.putar, RK.tegakLurus({...ab('putar'), pusat: [RX + 9.5, YP, 289.5], tinggi: [62, 66], putar: PI, putar2: .10, fov: 42})],
+  [T.putar, RK.tegakLurus({...ab('putar'), pusat: [RX + 9.0, YP, 290], tinggi: [55, 58], putar: PI, putar2: .10, fov: 42})],
   [T.dorong, RK.potongan({...ab('dorong'), pusat: () => { taruhKok(RW, yRW + 1.1, zDorong(JW(T_NOW))); return KK(.16, 1.06, 1.42); }, normal: [1, 0, .30], jarak: 2.3, naik: .30, geser: .5, fov: [46, 38]})],
   [T.angkat, t => { const w = JW(t), u = sst(T.angkat, T.naik, t), z = zAngkat(w), y = naikRoda(w); return {p: [RW - 2.75 + lerp(1.75, 1.45, u), yRW + lerp(.17, .13, u), z + lerp(1.55, 1.05, u)], s: [RW - 2.75, yRW + lerp(.34, .30, u) + y * .4, z], fov: lerp(46, 42, u), goyang: .012}; }],
   [T.naik, RK.bawahPerut({...ab('naik'), jam: JW, titik: [.12, bawahLB + .46, .72], jalur: pNaik, turun: 1.5, fov: [72, 60]})]];
