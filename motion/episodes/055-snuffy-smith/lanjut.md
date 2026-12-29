@@ -9,6 +9,11 @@ Branch `claude/eps-055-lanjutan`. Pratinjau privat: https://claude.ai/artifact/H
 - Belum dicek: kelancaran di HP user. Belum didengar manusia: campuran suara adegan 11–26.
 - `W['letup2']` untuk suara adegan 11: waktu layar letupan di gerak lambat dibalik lewat `JW` di `WAKTU()`.
 
+## Revisi user 29 Des: adegan 16 (adegan 4 di bagian 2), menunggu tanggapan user
+- Keluhan: pesawatnya bergoyang, bikin pusing; gerakan orangnya sudah ok. Kamera diganti dari `tegakLurus` ke atas belakang lorong (diam), kabel dan pipa langit-langit disembunyikan di adegan ini. Gerak Smith, suara, dan adegan lain tidak berubah. Gerbang tetap GAGAL 0, LEMAH 6.
+- Pratinjau: https://claude.ai/artifact/ErxZX5wsj5MLUim7YB7CoV (bagian 2). Pratinjau gabungan dan bagian 2 yang lama masih versi sebelum revisi; `scene.ed` sudah versi baru.
+- Pelajaran: `RK.tegakLurus` di jarak dekat (tinggi 5 m) berputar bolak-balik sampai 40°, karena goyang kameranya lebih besar daripada geseran 1 cm yang menentukan arah atas. Pakai hanya dari jauh (adegan 24, tinggi 24 m: aman).
+
 ## Percobaan dibagi dua (permintaan user, 27 Des), menunggu tanggapan user
 Versi utuh TETAP yang utama dan tidak diubah. `python3 motion/tools/bagi-pub.py 055-snuffy-smith output/pub/055-bagian 38.11`
 - Bagian 1 (0–38,1 dtk, adegan 1–12): https://claude.ai/artifact/FCzKs73MswBK4SYuVxEG8t. Hanya 0,5 dtk sesudah kata terakhir (aturan ending 3–4 dtk).
