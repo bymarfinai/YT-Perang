@@ -12,7 +12,7 @@
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | You're a prisoner, the guards are at lunch, | muka bereaksi | tawanan di bibir lubang, pesawat besar di belakangnya | menyekop salju ke arah lensa, berhenti, menoleh ke pesawat; penjaga terakhir berjalan pergi | 3,0 | di dasar lubang salju, menengadah | gagang sekop, dua tangan | penjaga masih di belakangnya → penjaga pergi, tawanan sendirian dengan pesawat | penjaga menjauh sampai keluar gambar, muka tawanan menoleh | lensaTanah | salju-siang |
 | 2 | and there's a bomber sitting right there with nobody in it. | benda tunggal | kursi pilot kosong | mundur dari setir yang tidak dipegang siapa pun sampai seluruh kabin kosong; tawanan kecil di luar kaca | 3,3 | di dalam kabin, mulai sejengkal dari setir | tidak ada tangan | kita cuma melihat setir → seluruh kabin ternyata kosong, orangnya di luar semua | kursi kosong, lorong kosong, tawanan di balik kaca | mundurUngkap | salju-siang |
-| 3 | You've got until they finish eating. | orang mengerjakan | piring sup di depan penjaga yang makan | sup di piring terdepan turun, jarum jam dinding jalan | 2,3 | di atas meja, setinggi bibir piring sup | sendok dan tepi meja | piring penuh → sup tinggal separuh | permukaan sup turun jelas, penjaga menyendok | baru: jam cerita ini piring sup, hanya kelihatan dari atas meja | kantor-lampu |
+| 3 | You've got until they finish eating. | orang mengerjakan | piring sup di depan penjaga yang makan | sup di piring terdepan turun, jarum jam dinding jalan | 2,3 | di atas meja, serong menyusuri tiga penjaga yang duduk berjejer | sendok dan tepi meja | piring penuh → sup tinggal separuh | permukaan sup turun jelas, penjaga menyendok | baru: jam cerita ini piring sup, dan tiga penjaganya harus kelihatan sekaligus | kantor-lampu |
 | 4 | You've never flown one of these, | muka bereaksi | muka Devyatayev di balik kaca hidung pesawat | tangannya mengelap salju dari kaca, mukanya muncul di antara jarum-jarum | 2,1 | di dalam kokpit, di balik panel jarum | kain lap di kaca | kaca putih tertutup salju → bersih, muka dan deretan jarum kelihatan | bidang salju di kaca hilang mengikuti tangan | balikKaca | salju-siang |
 | 5 | and nine other men are counting on you. | banyak orang | sembilan tawanan | satu demi satu berhenti menyekop dan menoleh ke kita | 2,5 | dari mata Devyatayev, dari atas peti di hidung pesawat | gagang sekop | sembilan orang menunduk bekerja → sembilan muka menatap kita | semua kepala terangkat berurutan | mataPelaku | salju-siang |
 | 6 | It's February nineteen forty five, on a German island where they test rockets. | besar melawan kecil | roket yang naik | roket meninggalkan menara, pulau mengecil sampai garis pantainya kelihatan semua | 5,5 | di depan ujung roket, menoleh ke bawah | tidak ada tangan | halaman uji dari dekat → ternyata pulau kecil di tengah laut | api di ekor roket, tepi pulau dan landasan kelihatan | depanMenoleh | langit-tinggi |
@@ -50,7 +50,7 @@
 | t2 | 7 | tripo:shovel | luas | sekop |
 | t3 | 7 | tripo:shovel | luas | sekop |
 | g1 | 8 | tripo:walk (bayangan) | luas | - |
-| t4 | 8 | tripo:chop (bayangan) | luas | sekop |
+| t4 | 8 | tripo:idle + pegang (bayangan) | luas | sekop |
 | t5s | 9 | tripo:idle + pegang | luas | tepi helm |
 | g3 | 10 | tripo:sit + duduk | sempit: ruang-makan-penjaga-45 duduk[6] | sendok |
 | md, t1–t3, t5s | 10 | tripo:walk | luas | sekop di bahu |
@@ -69,3 +69,5 @@
 | g2 | 18 | tripo:run | luas | - |
 
 `t5s` = tawanan t5 yang sudah memakai seragam penjaga.
+
+**Potret detail (Tahap 2, 29 Des 2026):** adegan 1–18 sudah dilihat satu per satu, awal sampai akhir: ✓ semua.
