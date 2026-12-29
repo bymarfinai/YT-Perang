@@ -23,7 +23,7 @@ Nilai resep: dari `motion/resep/asal.json` (adegan 039–053 yang memakai resep 
 | [Tentara racikan episode](#tentara-racikan-episode) | 185 | 9 |
 | [Barang di tangan](#barang-di-tangan) | 46 | 0 |
 | [Gerak (PUSTAKA-GERAK.md)](#gerak-pustaka-gerak-md) | 285 | 3 |
-| [Kit dunia dan efek (motion/kit)](#kit-dunia-dan-efek-motion-kit) | 67 | 1 |
+| [Kit dunia dan efek (motion/kit)](#kit-dunia-dan-efek-motion-kit) | 67 | 3 |
 | [Efek suara (suara.py)](#efek-suara-suara-py) | 170 | 5 |
 | [Tekstur hasil hitungan sendiri](#tekstur-hasil-hitungan-sendiri) | 8 | 0 |
 | [Alat](#alat) | 84 | 0 |
@@ -40,6 +40,8 @@ Sudah dibuat sesi lain tapi belum digabung. Pakai dari cabangnya (`git show orig
 | kamera | Dari belakang kepala ke cakrawala | `punggungCakrawala` | `motion/kit/resep-kamera.js` | claude/eps-056-dua-tahap |
 | kamera | Menyusur dinding sampai ke orang yang bekerja | `susurDinding` | `motion/kit/resep-kamera.js` | claude/eps-056-dua-tahap |
 | kit | SAMARAN HIDUP (seri Opa Jenderal; 056 kapal pulau) | `samar.js` | `motion/kit/samar.js` | claude/eps-056-dua-tahap |
+| kit | salinan bahan forma dengan tambahan shader sendiri | `samar.js:bahanTurunan` | `motion/kit/samar.js` | claude/eps-056-dua-tahap |
+| kit | teropong dua tangan di mata lalu diturunkan ke dada, tangan ikut bendanya | `samar.js:teropongDua` | `motion/kit/samar.js` | claude/eps-056-dua-tahap |
 | suara | badan atau kamera menembus daun (asal 056) | `gesek_daun` | `motion/kit/racikan.py` | claude/eps-056-dua-tahap |
 | suara | daun lebat berdesir kena angin, alas adegan (asal 056) | `desir_daun` | `motion/kit/racikan.py` | claude/eps-056-dua-tahap |
 | suara | kuas cat menyapu pelat atau dinding, beberapa orang bergantian (asal 056) | `sapuan_kuas` | `motion/kit/racikan.py` | claude/eps-056-dua-tahap |
@@ -1121,6 +1123,8 @@ Sudah dibuat sesi lain tapi belum digabung. Pakai dari cabangnya (`git show orig
 | resep-suasana.js | tiap frame (opsional): LAUT.visible dan LAUTU.uAmp.value menurut resep; UK.uAir kalau kit… | `resep-suasana.js:dunia` | dunia(nama, t) | `motion/kit/resep-suasana.js` | main +1 cabang |
 | salju.js | jejak satu orang berjalan lurus, sudah ada di belakang, bertambah di depan | `salju.js:jejakOrang` | jejakOrang(A, klip, x, z, ry, w0, w1, blk) | `motion/kit/salju.js` | main +1 cabang |
 | salju.js | satu lubang kaki di salju (pakai AL dan TENTARA_LAJU dari episode) | `salju.js:lubangKaki` | lubangKaki(x, z, ry, w, kiri) | `motion/kit/salju.js` | main +1 cabang |
+| samar.js | salinan bahan forma dengan tambahan shader sendiri | `samar.js:bahanTurunan` | bahanTurunan(m, kunci, ubah) | `motion/kit/samar.js` | cabang claude/eps-056-dua-tahap |
+| samar.js | teropong dua tangan di mata lalu diturunkan ke dada, tangan ikut bendanya | `samar.js:teropongDua` | teropongDua(A, T, ry, k, w) | `motion/kit/samar.js` | cabang claude/eps-056-dua-tahap |
 | tentara.js | → berjalan lurus dari (x, z), telapak tidak selip; A.maju('jalan', detik) → jarak tempuh … | `tentara.js:jalan` | jalan('jalan', detik, {x, z, ry, mulai: detikAwal}) | `motion/kit/tentara.js` | main +1 cabang |
 
 ## Efek suara (suara.py)
