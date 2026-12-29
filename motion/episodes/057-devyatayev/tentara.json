@@ -1,0 +1,458 @@
+{
+ "_": "057: tawanan memakai baju kerja lusuh (dasar buruh), penjaga dari stok 'penjaga' tanpa lambang. t5s = t5 memakai seragam penjaga, tanpa helm (helmnya benda sendiri).",
+ "raut": [
+  "neutral",
+  "worried",
+  "takut",
+  "shock",
+  "stern",
+  "sad",
+  "tegang"
+ ],
+ "klip": {
+  "sekop": [
+   "tripo:shovel",
+   0,
+   0,
+   "tegang",
+   12
+  ],
+  "toleh": [
+   "tripo:look_around",
+   0,
+   5,
+   "worried",
+   8
+  ],
+  "diam": [
+   "tripo:idle",
+   0,
+   5,
+   "worried",
+   8
+  ],
+  "sandar": [
+   "tripo:idle",
+   0,
+   5,
+   "tegang",
+   10,
+   {
+    "pegang": {
+     "tanganLeft": [
+      0.09,
+      1.18,
+      0.3
+     ],
+     "tanganRight": [
+      0.02,
+      0.92,
+      0.32
+     ]
+    }
+   }
+  ],
+  "pundak": [
+   "tripo:walk",
+   0,
+   0,
+   "stern"
+  ],
+  "jalan": [
+   "tripo:walk",
+   0,
+   0,
+   "stern"
+  ],
+  "lari": [
+   "tripo:run",
+   0,
+   0,
+   "shock"
+  ],
+  "lap": [
+   "tripo:mengecat",
+   0,
+   0,
+   "worried",
+   12
+  ],
+  "tebas": [
+   "tripo:chop",
+   0,
+   0,
+   "tegang",
+   14
+  ],
+  "helm": [
+   "tripo:idle",
+   0,
+   5,
+   "takut",
+   10,
+   {
+    "pegang": {
+     "tangan": [
+      0.16,
+      1.5,
+      0.14
+     ]
+    }
+   }
+  ],
+  "dudukMakan": [
+   "tripo:sit",
+   2.0,
+   6.8,
+   "neutral",
+   10,
+   {
+    "duduk": {
+     "maju": 0.36,
+     "tangan": [
+      0.13,
+      0.3,
+      0.36
+     ],
+     "kerja": "tulis",
+     "sikap": [
+      6.7,
+      0.08,
+      2.6
+     ]
+    }
+   }
+  ],
+  "setir": [
+   "tripo:sit",
+   2.0,
+   6.8,
+   "tegang",
+   10,
+   {
+    "duduk": {
+     "maju": 0.42,
+     "tangan": [
+      0.16,
+      0.25,
+      0.43
+     ],
+     "sikap": [
+      6.7,
+      0.05
+     ]
+    }
+   }
+  ],
+  "dorong": [
+   "tripo:idle",
+   0,
+   5,
+   "tegang",
+   10,
+   {
+    "pegang": {
+     "tangan": [
+      0.07,
+      0.72,
+      0.34
+     ]
+    }
+   }
+  ],
+  "ngeri": [
+   "tripo:scared_02",
+   0,
+   3.2,
+   "takut",
+   10
+  ]
+ },
+ "orang": {
+  "md": {
+   "resep": "buruh",
+   "ubah": {
+    "kantong": false,
+    "sabuk": false,
+    "celanaPanjang": true,
+    "kacamata": "",
+    "pola": "",
+    "rompi": null,
+    "dasi": null,
+    "headset": null,
+    "lengan": "",
+    "masuk": false,
+    "topi": "",
+    "atasan": "jas",
+    "kancing": "#3a332b",
+    "sepatu": "#2f2623",
+    "nama": "Pilot tawanan",
+    "kulit": "#edc3a2",
+    "rambut": "#3a2a1e",
+    "gaya": "cepak",
+    "baju": "#4f5a66",
+    "kaos": "#c9c3b2",
+    "celana": "#434a54",
+    "janggut": "pendek"
+   },
+   "klip": [
+    "sekop",
+    "toleh",
+    "sandar",
+    "pundak",
+    "lap",
+    "setir",
+    "diam"
+   ]
+  },
+  "t1": {
+   "resep": "buruh",
+   "ubah": {
+    "kantong": false,
+    "sabuk": false,
+    "celanaPanjang": true,
+    "kacamata": "",
+    "pola": "",
+    "rompi": null,
+    "dasi": null,
+    "headset": null,
+    "lengan": "",
+    "masuk": false,
+    "topi": "kupluk",
+    "atasan": "jas",
+    "kancing": "#3a332b",
+    "sepatu": "#2f2623",
+    "nama": "Tawanan kupluk",
+    "kulit": "#e4b48e",
+    "rambut": "#5a3a22",
+    "gaya": "cepak",
+    "warnaTopi": "#5c5a50",
+    "baju": "#6b6456",
+    "kaos": "#8b8676",
+    "celana": "#4a4640"
+   },
+   "klip": [
+    "sekop",
+    "diam",
+    "pundak",
+    "dorong",
+    "ngeri"
+   ]
+  },
+  "t2": {
+   "resep": "buruh",
+   "ubah": {
+    "kantong": false,
+    "sabuk": false,
+    "celanaPanjang": true,
+    "kacamata": "",
+    "pola": "",
+    "rompi": null,
+    "dasi": null,
+    "headset": null,
+    "lengan": "",
+    "masuk": false,
+    "topi": "",
+    "atasan": "jas",
+    "kancing": "#3a332b",
+    "sepatu": "#2f2623",
+    "nama": "Tawanan tua",
+    "kulit": "#efc7a8",
+    "rambut": "#9a948a",
+    "gaya": "cepak",
+    "baju": "#59606a",
+    "kaos": "#b9b2a0",
+    "celana": "#46424a",
+    "kumis": "#9a948a",
+    "bentukKumis": "tebal"
+   },
+   "klip": [
+    "sekop",
+    "diam",
+    "pundak"
+   ]
+  },
+  "t3": {
+   "resep": "buruh",
+   "ubah": {
+    "kantong": false,
+    "sabuk": false,
+    "celanaPanjang": true,
+    "kacamata": "",
+    "pola": "",
+    "rompi": null,
+    "dasi": null,
+    "headset": null,
+    "lengan": "",
+    "masuk": false,
+    "topi": "",
+    "atasan": "jas",
+    "kancing": "#3a332b",
+    "sepatu": "#2f2623",
+    "nama": "Tawanan muda",
+    "kulit": "#f0c8ac",
+    "rambut": "#a8763c",
+    "gaya": "acak",
+    "baju": "#7a6a52",
+    "kaos": "#cfc6b0",
+    "celana": "#4d5560"
+   },
+   "klip": [
+    "sekop",
+    "diam",
+    "pundak",
+    "dorong"
+   ]
+  },
+  "t4": {
+   "resep": "buruh",
+   "ubah": {
+    "kantong": false,
+    "sabuk": false,
+    "celanaPanjang": true,
+    "kacamata": "",
+    "pola": "",
+    "rompi": null,
+    "dasi": null,
+    "headset": null,
+    "lengan": "",
+    "masuk": false,
+    "topi": "petDatar",
+    "atasan": "jas",
+    "kancing": "#3a332b",
+    "sepatu": "#2f2623",
+    "nama": "Tawanan pet",
+    "kulit": "#dca67c",
+    "rambut": "#17110f",
+    "gaya": "cepak",
+    "warnaTopi": "#4a4a4e",
+    "baju": "#4b4f45",
+    "kaos": "#b9b2a0",
+    "celana": "#3d3a38"
+   },
+   "klip": [
+    "sekop",
+    "diam",
+    "tebas"
+   ]
+  },
+  "t5": {
+   "resep": "buruh",
+   "ubah": {
+    "kantong": false,
+    "sabuk": false,
+    "celanaPanjang": true,
+    "kacamata": "",
+    "pola": "",
+    "rompi": null,
+    "dasi": null,
+    "headset": null,
+    "lengan": "",
+    "masuk": false,
+    "topi": "",
+    "atasan": "jas",
+    "kancing": "#3a332b",
+    "sepatu": "#2f2623",
+    "nama": "Tawanan pirang",
+    "kulit": "#f3cdb4",
+    "rambut": "#c79a55",
+    "gaya": "cepak",
+    "baju": "#5b5247",
+    "kaos": "#cfc6b0",
+    "celana": "#55504a",
+    "janggut": "pendek"
+   },
+   "klip": [
+    "sekop",
+    "diam"
+   ]
+  },
+  "t6": {
+   "resep": "buruh",
+   "ubah": {
+    "kantong": false,
+    "sabuk": false,
+    "celanaPanjang": true,
+    "kacamata": "",
+    "pola": "",
+    "rompi": null,
+    "dasi": null,
+    "headset": null,
+    "lengan": "",
+    "masuk": false,
+    "topi": "kupluk",
+    "atasan": "jas",
+    "kancing": "#3a332b",
+    "sepatu": "#2f2623",
+    "nama": "Tawanan merah",
+    "kulit": "#f1c9ae",
+    "rambut": "#b5622c",
+    "gaya": "botak",
+    "warnaTopi": "#474c55",
+    "baju": "#66594a",
+    "kaos": "#9b9582",
+    "celana": "#46424a",
+    "kumis": "#b5622c",
+    "bentukKumis": "sikat"
+   },
+   "klip": [
+    "sekop",
+    "diam"
+   ]
+  },
+  "t5s": {
+   "resep": "penjaga",
+   "ubah": {
+    "nama": "Tawanan berseragam penjaga",
+    "kulit": "#f3cdb4",
+    "rambut": "#c79a55",
+    "gaya": "cepak",
+    "topi": null,
+    "janggut": "pendek"
+   },
+   "klip": [
+    "helm",
+    "jalan",
+    "diam"
+   ]
+  },
+  "g1": {
+   "resep": "penjaga",
+   "ubah": {},
+   "klip": [
+    "jalan",
+    "dudukMakan",
+    "lari"
+   ]
+  },
+  "g2": {
+   "resep": "penjaga",
+   "ubah": {
+    "nama": "Penjaga kumis",
+    "kulit": "#f2cdb4",
+    "rambut": "#8a5a34",
+    "topi": null,
+    "gaya": "rapi",
+    "kumis": "#8a5a34",
+    "bentukKumis": "sikat"
+   },
+   "klip": [
+    "dudukMakan",
+    "diam"
+   ]
+  },
+  "g3": {
+   "resep": "penjaga",
+   "ubah": {
+    "nama": "Penjaga muda",
+    "kulit": "#efc6a8",
+    "rambut": "#d2b27a",
+    "topi": null,
+    "gaya": "pinggir"
+   },
+   "klip": [
+    "dudukMakan"
+   ]
+  }
+ }
+}
