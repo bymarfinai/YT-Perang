@@ -15,6 +15,7 @@ dingin(C, 0, kosong, 1.0, 1); sekop_salju(C, .12, .9, 2); C(.72, tutup(saring(de
 regu_jalan(C, 1.4, kosong, .8, 13, .5, .3, 1); C(1.9, jantung(14), .6); C(2.5, jantung(14), .7)
 # 2 kabin kosong: angin di kaca, logam dingin berderit
 C(kosong, saring(angin(makan - kosong, 20, .7), None, 700), .9, 0, .15); C(kosong + .5, derit_baja(1.1, 21, 60, .5), .32, .2, .25, 'kabin berderit'); C(kosong + 2.1, derit_kayu(.6, 22, 70), .30, -.3, .2); [C(kosong + .8 + 1.0 * i, denting(23 + i, (1300, 2600), .05), .16, .3, .3) for i in range(2)]
+C(kosong, saring(langkah(4, .5, 25), None, 1500), .45, .2, .15, 'penjaga lewat di depan kaca')
 # 3 jam makan
 ruang(makan, kaca_, 1.0, 30); detak(C, makan, kaca_, .16, .24, .5); [sendok_piring(C, makan + d, .34, 34 + i, p) for i, (d, p) in enumerate(((.12, .3), (.72, -.2), (1.25, .4), (1.8, 0)))]; cangkir(C, makan + 1.0, .28, -.4, 39)
 # 4 salju dilap dari kaca
@@ -33,9 +34,10 @@ helm_kena(C, KENA, 1., 105)
 # 9 helm dipakai
 dingin(C, seragam, jauh, .7, 120); C(seragam + .15, seret(.35, 121, 'tanah', .6), .55, 0, .05, 'helm diangkat'); C(seragam + .45, tutup(saring(der(.8, 122), 500, 3800, 1) * lambat(.8, 123, 7, .1, 1), .05, .1), .45, 0, .05, 'kain seragam'); C(seragam + 1.28, gedebuk(124, 130, .06), .85, 0, .08, 'helm terpasang'); C(seragam + 1.30, denting(125, (640, 1500), .06), .28); C(seragam + 1.42, norm(tarik_napas(126, .6)), .4, 0, .05, 'napas')
 # 10 dari ruang makan: barisan lewat di luar
-ruang(jauh, mesin_, .9, 130); detak(C, jauh, mesin_, .16, .26, .5); C(jauh, saring(langkah(9, .33, 133), None, 700)[:N(mesin_ - jauh)], .55, .4, .2, 'langkah di luar'); sendok_piring(C, jauh + .2, .30, 134, -.5); C(jauh + .55, derit_kayu(.35, 135, 60), .45, -.5, .1, 'bangku'); C(jauh + 1.1, jantung(136), .75); C(jauh + 1.75, jantung(136), .8); sendok_piring(C, jauh + 2.6, .30, 137, -.5)
+ruang(jauh, mesin_, .9, 130); detak(C, jauh, mesin_, .16, .26, .5); C(jauh, saring(langkah(9, .33, 133), None, 700)[:N(mesin_ - jauh)], .55, .4, .2, 'langkah di luar'); sendok_piring(C, jauh + .2, .30, 134, -.5); C(jauh + .55, derit_kayu(.35, 135, 60), .45, -.5, .1, 'bangku'); C(jauh + .55, jantung(136), .75); C(jauh + 1.1, jantung(136), .8); C(jauh + 1.42, saring(langkah(3, .46, 138), None, 2600), .7, -.4, .12, 'penjaga pergi dari jendela'); sendok_piring(C, jauh + 2.6, .30, 137, -.5)
 # 11 mesin menyala, semua kepala terangkat
 C.redam(mesin_ - .02, .12, .2); [C(mesin_ + d, saring(ledak(140 + i, .8), None, 1500), .62, .1, .15, 'mesin menyala') for i, d in enumerate((.10, .30))]; d = pacu - mesin_ - .3; C(mesin_ + .3, saring(radial(d, 143, 56, rpm=lambda u: .5 + .7 * u, kasar=.9), None, 1300) * np.linspace(.5, 1.1, N(d)), 1.0, 0, .12, 'mesin dari luar kaca'); [C(mesin_ + .45 + .05 * i, denting(145 + i, (2400, 3900), .03), .20, (-.5, .4, 0, .2, -.2)[i % 5], .05, 'kaca bergetar') for i in range(14)]; C(mesin_ + .56, denting(160, (1900, 3300, 4700), .10), .5, .3, .12, 'sendok jatuh')
+C(mesin_ + .4, tutup(saring(der(pacu - mesin_ - .4, 161), 300, 3200, 1) * np.linspace(.2, 1, N(pacu - mesin_ - .4)), .05, .1), .5, 0, .1, 'salju tertiup di jendela')
 # 12 lewat di atas lensa
 d = macet - pacu; C(pacu, radial(d, 170, 66, rpm=lambda u: 1 + .25 * u, kasar=.9) * np.interp(T(d), [0, .8 * d, d], [.25, 1.2, 1.5]), 1.0, 0, .06, 'pesawat mendekat'); C(macet - .95, lintas(171, 1.0, 5, 46, 100, .7), 1.2, 0, .1, 'LEWAT DI ATAS LENSA'); C(pacu, saring(der(d, 172), 300, 3000, 1) * np.linspace(.1, 1, N(d)) ** 2, .45, 0, .04, 'roda di salju')
 # 13 setir macet

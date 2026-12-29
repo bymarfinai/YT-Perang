@@ -153,6 +153,20 @@
    }
   },
   {
+   "ad": "10 jauh",
+   "orang": "g2",
+   "gerak": "diam",
+   "tempat": "ruang-makan-penjaga-45",
+   "dekat": [
+    0.4,
+    1.98
+   ],
+   "hadap": 0,
+   "lantai": 0.02,
+   "geser": 0.14,
+   "putar": 5
+  },
+  {
    "ad": "11 mesin",
    "orang": "g1",
    "gerak": "dudukMakan",

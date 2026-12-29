@@ -1,6 +1,6 @@
 {
  "skala": 1,
- "sidik": "8364e5168b688fc69e89ef67f2facb0173ea3a0d5a16b1b00c6613c0af6bd369",
+ "sidik": "d0ab8a148bc610b1ce8621376bef22049869be67b68fdf9a8ca2a48fd824266e",
  "adegan": [
   {
    "ad": "3 makan",
@@ -69,6 +69,20 @@
     "kanan": 0,
     "kiri": 0
    }
+  },
+  {
+   "ad": "10 jauh",
+   "orang": "g2",
+   "gerak": "diam",
+   "ok": true,
+   "x": 0.4,
+   "y": 0.02,
+   "z": 1.98,
+   "ry": 0,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {}
   },
   {
    "ad": "11 mesin",
