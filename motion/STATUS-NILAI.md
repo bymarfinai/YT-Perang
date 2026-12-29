@@ -17,7 +17,7 @@ Dipisah dari `AGENTS.md` (26 Des 2026). **Juri AI dikeluarkan user dari alur (27
 | 053 | 9,6 (versi 23 adegan, sudut 52%) | sekali jadi; dipotong sampai adegan 21 (67 dtk) dan digabung ke `main` atas permintaan user di sesinya |
 | 054–055, 058–059 | – | **ditahan user** (26 Des, "052-059 nnti dulu"); sesi 054–056 sempat dibuka, dihentikan di awal |
 | 056 | – | **Selesai dua tahap + revisi 1, digabung ke `main` atas permintaan user (29 Des 2026); belum diberi angka nilai.** Dari nol, branch `claude/eps-056-dua-tahap`: 54 dtk, 16 adegan, berakhir menggantung di "Where's the island?" (titik berhenti disetujui user: "sesuai rekomendasi lu aja"). Gerbang: GAGAL 0, LEMAH 4 (hook, peta, sendiri, cat); **revisi 1 atas permintaan user ("Betulkan yang LEMAH"): LEMAH 0**, plus dua kedipan satu frame yang tidak ditangkap gerbang. NEMBUS 0. Lama sesi: Tahap 1 sekitar 35 menit, Tahap 2 sekitar 19 menit; ongkosnya di tabel bawah |
-| 057 | – | **Tahap 1 selesai (29 Des 2026), belum digabung, belum diberi nilai.** Dari nol atas permintaan user ("50 detik saja"), branch `claude/eps-057-dua-tahap`: 52,4 dtk, 18 adegan, berhenti di "And she comes up." (titik berhenti disetujui user). NEMBUS 0, ruang 11/11. Gerbang belum dijalankan; suara narator belum dipotong. Lanjutannya: `motion/episodes/057-devyatayev/lanjut.md` |
+| 057 | – | **Selesai dua tahap (29 Des 2026), pratinjau dikirim, belum digabung, belum diberi nilai.** Dari nol, branch `claude/eps-057-dua-tahap`: 52,4 dtk, 18 adegan, berhenti di "And she comes up." (disetujui user). Adegan lemah Tahap 1 dibetulkan atas permintaan user. Gerbang: GAGAL 0, LEMAH 5 (kosong, jauh, mesin, macet, putar). NEMBUS 0. Tiga gerak masih pengganti (memakai helm, mendorong setir bertiga, menyendok sup) |
 
 **Narator mendahului gambar 0,4 dtk** (ketemu 26 Des): 042, 043, 045, 048–053 memakai `at: 0`. 044, 046, dan 047 sudah benar. Pemeriksaannya `motion/tools/cek-vo.py`, sudah masuk `gerbang.sh`. 042, 045, dan 052 dibiarkan (ditutup user). 053 sudah benar.
 
@@ -53,6 +53,8 @@ Pertanyaannya: berapa ongkos tiap tahap alur `motion/PANDUAN.md` §3, dan apakah
 | Tahap | Waktu | Ongkos (token / biaya) | Putaran betulkan | Catatan |
 |---|---|---|---|---|
 | 1: rencana sampai bentuk kasar | sekitar 34 menit (13:02–13:36 UTC) | 10.633.417 / $8,82 (tarif API, 93,6% baca ulang, sampai sebelum commit) | gambar 2 (batas panduan 2), ditambah 1 koreksi kecil khusus nembus | satu sesi, memori diringkas sekali di tengah. Yang memakan putaran: pohon papan jadi kotak abu-abu, muka hilang di balik kaca, penjaga tertutup tirai jendela. Tiga gerak belum ada di library (lihat `lanjut.md`) |
+| 2: betulkan yang lemah, isi, suara, sampai pratinjau | sekitar 19 menit (14:16–14:35 UTC) | 12.597.773 / $5,85 (selisih dari Tahap 1, sampai sebelum commit) | gambar 4; gerbang 1 kali penuh, 1 kali sebagian | gerbang pertama 2 GAGAL (kaki orang di kokpit yang melaju dibaca meluncur): kokpitnya didiamkan, dunia luarnya yang digeser |
+| **Jumlah** | **sekitar 53 menit** | **23.231.190 / $14,67** | | |
 
 ## Keadaan per episode (dipindah dari `AGENTS.md`, 27 Des 2026)
 
