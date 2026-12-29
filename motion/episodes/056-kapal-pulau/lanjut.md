@@ -4,14 +4,16 @@ Branch `claude/eps-056-dua-tahap`. Tahap 1 dan 2 selesai, **menunggu user menila
 
 ## Sudah
 - Titik berhenti narator "Where's the island?" disetujui user (29 Des).
-- 16 adegan berisi detail, 208 bunyi (`sfx.py`), gerbang: GAGAL 0, LEMAH 4. NEMBUS 0.
+- 16 adegan berisi detail, 208 bunyi (`sfx.py`), gerbang: GAGAL 0, NEMBUS 0.
 - Narator di atas efek: median 12,9 dB, 7 dari 139 kata di bawah 0 dB. `suara.sh` dijalankan dengan `PLAFON=.90`; masih 1 sampel di atas batas dari 4,5 juta.
 
-## LEMAH, user yang memutuskan
-- 1 hook: 12% layar berubah dari awal ke akhir (batas 13%).
-- 6 peta: isi adegannya cuma berubah 5% (batas 7%).
-- 9 sendiri: 10% layar berubah (batas 13%).
-- 11 cat: 13% layar berubah, tepat di batas.
+## Revisi 1 (atas permintaan user: "Betulkan yang LEMAH")
+- hook: terbang datar melihat langit, lalu menukik sampai tiga pulau memenuhi depan hidung pesawat.
+- peta: tinta merah merembes dari utara, timur, dan barat; cuma laut selatan yang bersih.
+- sendiri: mulai rapat berempat, kamera naik, laut menggelap di bawah awan, tinggal satu kapal kecil.
+- cat: mulai dari lambung polos di kejauhan, menyusur maju sampai lambung bercat memenuhi layar; cat basahnya lebih pekat.
+- Dua kesalahan yang tidak ditangkap gerbang: kedipan di 17,400 dtk dan kamera yang memakai laut frame sebelumnya (lihat `papan-claude.md`). Sesudahnya: 1.625 frame disisir, 0 kedipan; lompat = putar berurutan di semua adegan.
+- Gerbang penuh: GAGAL 0, LEMAH 0. Pratinjaunya artefak terpisah ("revisi 1"); pratinjau pertama tidak ditimpa.
 
 ## Belum dicek
 - Belum didengar telinga manusia; yang diukur hanya angkanya.

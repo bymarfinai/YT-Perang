@@ -8,6 +8,8 @@ Dibuat dari nol; versi 056 lama tidak dibuka. Rencana per adegan, kamera, dan or
 - Gerak lambat satu kali: 50,9–53,1 detik, paling lambat 17%, sesudah kata terakhir.
 
 ## Jebakan yang ketemu di sini
+- **Kamera yang mengikuti orang di kapal wajib mengatur laut dulu.** `ombakH` membaca `uAmp` dan `uGeser`; keduanya tadinya baru diatur di `dunia()`, sesudah kamera dihitung. Akibatnya frame pertama sesudah pindah adegan, atau awal tiap potongan render MP4, kameranya meleset satu frame. Sekarang diatur di `siapKapal`.
+- **Kedipan satu frame** (17,400 dtk, frame ke-522): sudut lembar peta jatuh persis di bidang kamera, angkanya meluap di perender 1080x1920, lalu kertas dan kapalnya hilang satu frame. Gerbang tidak menangkapnya karena tidak memeriksa tiap frame. Dihindari dengan menggeser jalur kamera 2–3 mm; pada 540x960 tidak muncul.
 - Dua bahan turunan dari bahan yang sama wajib punya `customProgramCacheKey` berbeda. Tanpa itu three.js memakai program yang pertama: di sini cat tidak merambat dan belangnya sudah penuh sejak awal, tanpa pesan salah. Sekarang lewat `bahanTurunan()` di `motion/kit/samar.js`.
 - Lambung yang membelakangi matahari jadi abu-abu gelap dan catnya tidak terbaca: adegan cat memakai palet sendiri (`pantai-cat`, matahari di sisi lambung, terangnya dikurangi).
 - `ukur-ruang.cjs` mencari lantai dari ketinggian 0. Geladak kapal ada di 4–6 m, jadi `lantai` wajib diisi per orang di `ruang.json`; tanpa itu pencariannya berjalan lebih dari 4 menit tanpa hasil.
