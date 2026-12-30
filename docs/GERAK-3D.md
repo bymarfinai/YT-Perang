@@ -86,7 +86,7 @@ const R = GL.rig(THREE, M, { tinggi: V.tinggi }); V.pasang(R, peta);            
 - Bukti pilihan mati tidak mengubah apa pun: paket 039 sama persis kecuali klip `bendera` milik `u1`, yang memang berubah tiap kali dipanggang (kode lama pun begitu); gambar 039 di detik 1, 3, dan 5 sama per piksel.
 
 ## Muka hidup (`mukaHidup`)
-**Belum disetujui user (30 Des 2026), bawaan mati.** Tulis `"mukaHidup": true` di pangkal `motion/episodes/<EP>/tentara.json` (atau di satu orang). Gaya mata bulat, 14 ekspresi, dan warna tidak berubah.
+**Disetujui user sebagai stok (30 Des 2026), bawaan mati.** Untuk episode baru; pratinjau adegannya tetap harus disetujui dulu, dan jangan dinyalakan di episode lama. Tulis `"mukaHidup": true` di pangkal `motion/episodes/<EP>/tentara.json` (atau di satu orang). Gaya mata bulat, 14 ekspresi, dan warna tidak berubah.
 - Bedanya: muka dilukis langsung tiap frame (dulu lembar gambar yang ditukar), jadi ekspresi berpindah halus, kedip dan lirikan bertahap, garisnya lebih tajam. Rahang, pipi, dan alis kepala 3D-nya ikut bergerak; kulit, janggut, kacamata, dan tali helm memakai satu rumus supaya tidak saling tembus.
 - **Supaya berpindah halus, `raut` ditulis sebagai jadwal**: `raut: [[0, 'stern'], [3.2, 'shock']]` (detik = `T_NOW`). Cara lama `raut: t > 3.2 ? 'shock' : 'stern'` masih jalan tapi tetap melompat, karena pemutarnya hanya tahu detik sekarang. `campur` tanpa `raut` mencampur ekspresi dua klipnya.
 - `bicara: true` = mulut bergerak per suku kata (hitungan, bukan dari suara); `bicara: 0..1` = bukaan sendiri. `lirik: -1..1` = arah mata; kosong = mata bergerak sendiri. `lirik: 1` tetap berarti bicara seperti dulu, kecuali `bicara` ditulis.
