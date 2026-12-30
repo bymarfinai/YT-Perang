@@ -13,7 +13,7 @@ python3 "$YTP/motion/tools/edpatch.py" terapkan "$TPL" "$SRC/scene.ed" "$KERJA/s
 python3 "$YTP/motion/tools/kit-sisip.py" sisip "$KERJA/scene.html"   # penanda /*@KIT nama*/ → isi motion/kit/nama.js
 cp "$MF/assets/vendor/three.min.js" "$MF/assets/vendor/gsap.min.js" "$YTP/engine/chars.js" "$YTP/engine/chars3d.js" "$KERJA/"
 python3 "$YTP/motion/tools/gerak-lib.py" "$KERJA" >/dev/null   # pustaka gerak CozyClay (aktif hanya bila episode menyalakan GERAK_CC)
-[ -f "$YTP/episodes/$EP/voice.mp3" ] && cp "$YTP/episodes/$EP/voice.mp3" "$KERJA/assets/audio/vo.mp3"
+python3 "$YTP/motion/tools/vo-ep.py" "$EP"   # suara narator; dipotong kalau ada potong-vo.txt
 [ -f "$SRC/glb.txt" ] && python3 "$YTP/motion/tools/glb-data.py" "$KERJA" "$SRC/glb.txt"
 python3 "$YTP/motion/tools/data-ep.py" "$EP"   # gerak tentara, langit, alam
 python3 "$MF/scripts/mf.py" rakit "$KERJA"; echo "siap: $KERJA"

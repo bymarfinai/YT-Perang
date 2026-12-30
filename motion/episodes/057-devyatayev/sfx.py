@@ -1,13 +1,13 @@
-# 057 — Devyatayev: siang musim dingin (angin, sekop, sunyi) → mesin menyala → landasan → gerak lambat → naik. Waktunya sama dengan konstanta di scene (ADEGAN, T8H, SL).
+# 057 — Devyatayev: siang musim dingin (angin, sekop, sunyi) → mesin menyala → landasan → direm di tepi laut, tinggal angin (berhenti di adegan 14; bunyi adegan 15-18 ada di commit 790c281). Waktunya sama dengan konstanta di scene (ADEGAN, T8H, SL).
 # Pakai (root repo): <venv numpy+scipy>/python motion/episodes/057-devyatayev/sfx.py <keluar.wav>
 import sys, os; R = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../..')); sys.path.insert(0, R + '/motion/kit')
 from suara import *
 from racikan import *
 from suasana import dingin, luar_pesawat, kabin_pesawat, geletar, regu_jalan
 from bahan import teriakan, seret, derit_kayu, derit_baja, tarik_napas
-kt = kata(R + '/output/mf/057-devyatayev/kata.js'); TOTAL = kt('up') + .31 + 3.1; C = Campur(TOTAL)
+kt = kata(R + '/output/mf/057-devyatayev/kata.js'); RWY = kt('runway', 1); TOTAL = RWY + .55 + 3.15; C = Campur(TOTAL)
 kosong, makan, kaca_, sembilan, roket, amati, bayangan, seragam, jauh = kt('and') - .05, kt('youve') - .1, kt('youve', 1) - .1, kt('and', 1) - .08, kt('its') - .15, kt('mikhail') - .1, kt('one', 1) - .1, kt('another') - .1, kt('so') - .1
-mesin_, pacu, macet, ujung, putar, dorong, angkat, naik = kt('the', 2) - .1, kt('theyre') - .08, kt('and', 3) - .05, kt('its', 1) - .1, kt('so', 1) - .1, kt('this') - .1, kt('him') + .32, kt('and', 5)
+mesin_, pacu, macet, ujung = kt('the', 2) - .1, kt('theyre') - .08, kt('and', 3) - .05, kt('its', 1) - .1
 KENA = bayangan + 1.05
 def ruang(a, z, v, b): C(a, saring(angin(z - a, b, .1), None, 420), v, 0, .12); gumam(C, a, z, .22 * v, b + 1)
 # 1 di lubang galian: salju dilempar ke lensa
@@ -42,15 +42,12 @@ C(mesin_ + .4, tutup(saring(der(pacu - mesin_ - .4, 161), 300, 3200, 1) * np.lin
 d = macet - pacu; C(pacu, radial(d, 170, 66, rpm=lambda u: 1 + .25 * u, kasar=.9) * np.interp(T(d), [0, .8 * d, d], [.25, 1.2, 1.5]), 1.0, 0, .06, 'pesawat mendekat'); C(macet - .95, lintas(171, 1.0, 5, 46, 100, .7), 1.2, 0, .1, 'LEWAT DI ATAS LENSA'); C(pacu, saring(der(d, 172), 300, 3000, 1) * np.linspace(.1, 1, N(d)) ** 2, .45, 0, .04, 'roda di salju')
 # 13 setir macet
 kabin_pesawat(C, macet, ujung, 1.0, 180, 0, 62); geletar(C, macet, ujung, .4, 186); C(macet + .3, derit_baja(.9, 187, 90, .8), .75, .2, .1, 'setir macet'); C(macet + 1.05, derit_baja(.7, 188, 110, 1.), .8, .2, .1); [C(macet + d, denting(189 + i, (300, 700, 1300), .06), .5, .1, .06) for i, d in enumerate((.45, .95, 1.3))]
-# 14 landasan habis
-kabin_pesawat(C, ujung, putar, 1.05, 200, 0, 66); geletar(C, ujung, putar, .5, 206); [C(ujung + .25 + .25 * i, gedebuk(207 + i, 58, .07), .45 + .02 * i, (-.2, .2)[i % 2], .04, 'roda di sambungan landasan') for i in range(int((putar - ujung - .3) / .25))]; [C(putar - 2.2 + .5 * i, jantung(225), .6 + .08 * i) for i in range(4)]
-# 15 berputar di tepi laut
-C(putar, radial(dorong - putar, 230, 60, rpm=lambda u: .8 + .4 * u, kasar=.9), .75, 0, .1, 'mesin menderu'); C(putar + .35, seret(1.9, 231, 'tanah', .8) * np.sin(np.linspace(0, PI_, N(1.9))), 1.1, .1, .1, 'ekor menyapu salju'); C(putar + .9, decit(.7, 232), .16, -.1, .1); C(putar, laut(dorong - putar, 233, .9), .30)
-# 16 tangan-tangan masuk, setir bergerak
-kabin_pesawat(C, dorong, angkat, 1.05, 240, 0, 64); geletar(C, dorong, angkat, .45, 246); [C(t, gedebuk(247 + i, 120, .06), .85, .1, .06, 'tangan menggenggam setir') for i, t in enumerate((kt('others'), kt('push') + .1))]; C(kt('push') + .2, derit_baja(1.1, 250, 70, 1.3), .7, .1, .12, 'didorong bersama'); C(kt('him') + .12, gedebuk(251, 64, .16), .9, 0, .12, 'SETIR TERDORONG')
-# 17 gerak lambat: roda lepas dari salju
-C.redam(angkat - .04, .15, .15); waktu_melambat(C, angkat, 1.0, 260); d = naik - angkat; C(angkat, tutup(saring(radial(d, 262, 30, rpm=lambda u: .5 + 0 * u), None, 260), .05, .1), 1.1, 0, .1, 'mesin melambat'); jantung_lambat(C, angkat, naik, .75, 263); C(angkat, saring(seret(.95, 264, 'tanah', .6), None, 900) * np.linspace(1, .1, N(.95)), .8, 0, .15, 'roda menekan salju'); C(angkat + .95, saring(angin(d - .95, 265, .9), None, 1800) * np.linspace(.1, 1, N(d - .95)), .9, 0, .2, 'roda lepas')
-# 18 naik: ledakan suara mesin, lalu menjauh sampai tinggal angin
-C(naik - .02, ledak(270, .9), .7, 0, .2); C(naik - .10, lintas(271, TOTAL - naik + .1, 7, 38, 92, .10), 1.35, 0, .15, 'MESIN DI ATAS LUBANG'); d = TOTAL - naik; C(naik, radial(d, 272, 68, rpm=lambda u: 1.1 - .1 * u, kasar=.8) * np.exp(-T(d) * .75), 1.0, .1, .12); C(naik + .15, tutup(saring(der(1.1, 273), 300, 4200, 1) * turun(1.1, .4, .05), .02, .2), .7, 0, .08, 'salju tertiup'); dingin(C, naik + .8, TOTAL, .9, 274); C(naik + 2.0, saring(teriakan(1.5, 275, 3), 300, 1800), .22, -.5, .3, 'penjaga terlambat')
+# 14 landasan habis: roda di sambungan, direm (REM), merayap, berhenti di bibir pantai (DIAM), tinggal angin dan logam
+REM, DIAM = ujung + 2.6, ujung + 5.65
+kabin_pesawat(C, ujung, REM + .8, 1.05, 200, 0, 66); geletar(C, ujung, REM + 1.2, .5, 206); [C(ujung + .25 + .25 * i, gedebuk(207 + i, 58, .07), .45 + .02 * i, (-.2, .2)[i % 2], .04, 'roda di sambungan landasan') for i in range(int((REM - ujung - .1) / .25))]; [C(REM - 1.1 + .5 * i, jantung(225), .6 + .06 * i) for i in range(4)]
+d = TOTAL - REM - .5; C(REM + .5, radial(d, 230, 60, rpm=lambda u: .85 - .45 * np.clip(u * 1.5, 0, 1), kasar=.9) * np.interp(T(d), [0, 1.6, d], [.9, .42, .14]), .85, 0, .1, 'mesin turun')
+C(REM + .1, seret(2.5, 231, 'tanah', .8) * np.interp(T(2.5), [0, .15, 1.2, 2.5], [0, 1, .7, .05]), 1.05, .1, .1, 'roda terkunci di salju'); C(REM + .35, decit(1.3, 232), .13, .1, .15, 'rem berdecit'); C(REM + .2, derit_baja(1.2, 233, 95, .9), .6, -.2, .15)
+C(DIAM - .45, gedebuk(234, 62, .14), .95, 0, .15, 'hidung mengangguk'); C(DIAM - .35, derit_baja(1.3, 235, 70, .8), .6, .2, .25, 'badan pesawat berderit'); [C(DIAM - .3 + d, denting(236 + i, (900, 2100, 3400), .06), .16, .3 - .3 * i, .2) for i, d in enumerate((.0, .22, .55))]
+d = TOTAL - DIAM + .9; C(DIAM - .9, saring(angin(d, 240, .8), None, 1400) * np.linspace(.2, 1, N(d)), 1.0, 0, .15, 'angin di kaca'); C(DIAM - .7, saring(laut(d - .2, 241, .8), None, 1700) * np.linspace(.1, 1, N(d - .2)), .8, 0, .15, 'ombak di bawah hidung'); [C(DIAM - .1 + .62 * i, jantung(242), .7 - .15 * i) for i in range(2)]
 C.minggir(R + '/output/mf/057-devyatayev/kata.js', 13.)
 C.simpan(sys.argv[1])

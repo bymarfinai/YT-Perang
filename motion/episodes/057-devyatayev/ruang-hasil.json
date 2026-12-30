@@ -1,6 +1,6 @@
 {
  "skala": 1,
- "sidik": "d0ab8a148bc610b1ce8621376bef22049869be67b68fdf9a8ca2a48fd824266e",
+ "sidik": "e413e51e751490d6417ff62e4cdf5fb0765d662a51eb458019349f03384806ba",
  "adegan": [
   {
    "ad": "3 makan",
@@ -150,57 +150,6 @@
    "tangan": {
     "kanan": 0,
     "kiri": 0
-   }
-  },
-  {
-   "ad": "16 dorong",
-   "orang": "md",
-   "gerak": "setir",
-   "ok": true,
-   "x": 0.339,
-   "y": 0.27,
-   "z": 1.173,
-   "ry": 0,
-   "turun": 0,
-   "tekuk": 0,
-   "masuk": [],
-   "tangan": {
-    "kanan": 0,
-    "kiri": 0
-   }
-  },
-  {
-   "ad": "16 dorong",
-   "orang": "t1",
-   "gerak": "dorong",
-   "ok": true,
-   "x": -0.13,
-   "y": 0.33,
-   "z": 1.5,
-   "ry": 0.436,
-   "turun": 0.393,
-   "tekuk": 0,
-   "masuk": [],
-   "tangan": {
-    "kaki": 0,
-    "kanan": 0.010274476567091073,
-    "kiri": 0
-   }
-  },
-  {
-   "ad": "16 dorong",
-   "orang": "t3",
-   "gerak": "dorong",
-   "ok": true,
-   "x": -0.047,
-   "y": 0.33,
-   "z": 1.1,
-   "ry": 0.436,
-   "turun": 0,
-   "tekuk": 0.2,
-   "masuk": [],
-   "tangan": {
-    "kiri": 0.011242422123925788
    }
   }
  ]

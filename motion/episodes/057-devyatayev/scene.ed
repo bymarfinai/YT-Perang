@@ -1,6 +1,6 @@
 502,509c
   dur: TOTAL,
-  sub: {gaya: 'polos', maks: 4, font: `800 60px '${FONT.sub}'`, warna: PAL.teks, aksen: PAL.aksen, kunci: ['prisoner', 'bomber', 'nobody', 'eating', 'never', 'nine', 'rockets', 'guard', 'uniform', 'engines', 'runway', 'push', 'up'], y: () => ({x: W / 2, y: subY})},
+  sub: {gaya: 'polos', maks: 4, font: `800 60px '${FONT.sub}'`, warna: PAL.teks, aksen: PAL.aksen, kunci: ['prisoner', 'bomber', 'nobody', 'eating', 'never', 'nine', 'rockets', 'guard', 'uniform', 'engines', 'runway'], y: () => ({x: W / 2, y: subY})},
   audio: {vo: [{src: 'assets/audio/vo.mp3', at: .4, teks: ''}], sfx: [{src: 'assets/audio/sfx-057.mp3', at: 0, vol: 1}], music: null},
   muat: () => Promise.all([document.fonts.load(`400 100px '${FONT.judul}'`), document.fonts.load(`800 60px '${FONT.sub}'`), formaSiap()]),
   build(tl) { grainOn(.06); pasangJudul(tl); },
@@ -30,7 +30,7 @@ THREE.ShaderChunk.color_fragment = THREE.ShaderChunk.color_fragment.replace(/(di
 /*@KIT resep-kamera*/
 /*@KIT resep-suasana*/
 let T_NOW = 0; LAUT.visible = false;
-const JW = jamLambat(SL), W0 = Object.fromEntries(ADEGAN.map(([t, n]) => [n, JW(t)])), akhirAd = n => { const i = ADEGAN.findIndex(a => a[1] === n); return i + 1 < ADEGAN.length ? ADEGAN[i + 1][0] : TOTAL; };
+const JW = jamLambat(SL), W0 = Object.fromEntries(ALUR.map(([t, n]) => [n, JW(t)])), akhirAd = n => { const i = ADEGAN.findIndex(a => a[1] === n); return i + 1 < ADEGAN.length ? ADEGAN[i + 1][0] : TOTAL; };
 RS.pasang(); PALET['salju-dinding'] = Object.assign({}, PALET['salju-siang'], {arah: [.02, .15, .97], sI: 2.3, isi: .3, hem: .42});
 const DI_PULAU = new Set(['roket', 'ujung', 'putar']), DI_KOKPIT = new Set(['kosong', 'kaca', 'macet', 'ujung', 'dorong']), DI_RUANG = new Set(['makan', 'jauh', 'mesin']);
 
@@ -82,7 +82,7 @@ const baling = (sdt, kabur) => { const P = PSW.userData.parts; ['baling1', 'bali
 /* titik roda (0, 0, 1.9) ditaruh di p; hadap ry; dongak: + = hidung naik */
 const taruhPsw = (p, ry, dongak, guling = 0, jarak = 0) => { PSW.visible = true; PSW.rotation.set(-dongak, ry, guling, 'YXZ'); PSW.position.set(0, 0, 1.9).applyEuler(PSW.rotation).multiplyScalar(-1).add(V3(...p)); const P = PSW.userData.parts; ['fl', 'fr'].forEach(k => { if (P[k]) { P[k].visible = true; P[k].rotation.x = jarak / .55; } }); PSW.updateMatrixWorld(true); };
 const PK = {x: 1.5, z: -14, ry: 0, dongak: .150};
-const taruhKok = (x, y, z) => { KOK.visible = true; KOK.position.set(x, y, z); KOK.updateMatrixWorld(true); }, KK = (x, y, z) => [KOK.position.x + x, KOK.position.y + y, KOK.position.z + z];
+const taruhKok = (x, y, z, dongak = 0) => { KOK.visible = true; KOK.rotation.x = dongak; KOK.position.set(x, y, z); KOK.updateMatrixWorld(true); }, KK = (x, y, z) => [KOK.position.x + x, KOK.position.y + y, KOK.position.z + z];
 /* gagang setir di dunia, sesudah setir didorong/ditarik */
 const setir = (dorong, putar = 0) => { const P = KOK.userData.parts; if (P.setir) P.setir.rotation.x = dorong; if (P.setirroda) P.setirroda.rotation.z = putar; KOK.updateMatrixWorld(true); }, gagang = (dx, dy = 0) => { const P = KOK.userData.parts; return P.setirroda.localToWorld(V3(dx, dy, 0)); };
 
@@ -122,7 +122,8 @@ const T8H = T.bayangan + 1.05, zD = BR[1] + TB_, HLM0 = [BR[0] - 2.75, zD], hAk 
 const helmJ = w => { const u = w - T8H; if (u < .06) return [HLM0[0] - .22, TANAH(HLM0[0], zD + 1) + .95, zD + .1]; const k = clamp((u - .06) / 1.15), e = 1 - (1 - k) ** 1.6, y = u < .42 ? 1.9 - 1.9 * ((u - .06) / .36) ** 2 : .26 * Math.abs(Math.sin((u - .42) * 8)) * Math.exp(-(u - .42) * 4); const m = sst(.06, .2, u), x = lerp(HLM0[0] + .15, HLM0[0] - .1 + 1.25 * e, m), z = lerp(zD + .1, zD + .9 + 2.1 * e + .12 * Math.max(0, u - 1.1), m); return [x, TANAH(x, z) + .07 + y * m, z]; };
 const PH = [hAk[0] - .1, zD + 3.4], helmN = t => { const u = t - T.seragam, k = sst(.28, 1.30, u); return [PH[0] + .02 * Math.sin(k * 3.1), TANAH(...PH) + lerp(.12, 1.46, k), PH[1] + lerp(.46, .035, k) + 0.17 * Math.sin(k * PI)]; };     // 9
 const xz = (t, n) => (t - T[n]);
-const zUjung = w => { const u = w - W0.ujung; return ZU + 3 - 104 + 44 * u - 4.2 * u * u; };                                                             // 14
+const zUjung = w => { const u = w - W0.ujung, z = q => ZU + 3 - 104 + 44 * q - 4.2 * q * q, a = 2.6, D = 24.4, k = clamp((u - a) / 3.05); return u < a ? z(u) : z(a) + D * (1 - (1 - k) ** 3); };   // 14: direm sejak detik 2,6, merayap, berhenti dengan hidung di atas air
+const angkUjung = w => { const u = w - W0.ujung, b = u - 2.6; return .055 * sst(0, .5, b) * (1 - .55 * sst(1.4, 2.4, b)) + .012 * Math.sin(b * 9) * sst(.1, .5, b) * (1 - sst(1.2, 2.4, b)) + .075 * sst(2.35, 2.95, b) - .035 * sst(2.95, 3.5, b) + .010 * Math.sin((b - 2.9) * 5) * sst(2.9, 3.2, b); };   // hidung menukik waktu direm, lalu mengangguk di bibir pantai
 const zMacet = () => -84, zDorong = () => -96, luncur = (n, w) => n === 'macet' || n === 'dorong' ? 40 * (w - W0[n]) : 0;   // 13, 16: kokpit diam, dunia luarnya yang lewat ke belakang
 const MDX = [-.30, -1.62];   // Devyatayev di bibir lubang (1), sekop tertancap di sini (18)
 const ab = n => ({a: T[n], b: akhirAd(n)}), yP = TANAH(PK.x, PK.z), yM = RMK.position.y, rm = (x, y, z) => [RM0[0] + x, yM + y, RM0[1] + z];
@@ -141,11 +142,11 @@ const BIDIKAN = [
   [T.mesin, RK.balikKaca({...ab('mesin'), kaca: rm(0, 1.42, 2.66), muka: rm(0, 1.24, .1), jarak: 1.45, serong: .05, fokus: .9, fov: [60, 52]})],
   [T.pacu, RK.lensaTanah({...ab('pacu'), titik: [RW + .7, yRW, CAMZ], tinggi: .16, lihat: t => { const d = Math.max(7, CAMZ - zPacu(JW(t)) - 4); return [RW + .1, yRW + 1.2 + 14 / d, CAMZ - d]; }, fov: [62, 74], goyang: .03})],
   [T.macet, RK.tungganLaras({...ab('macet'), benda: () => { taruhKok(RW, yRW + 1.1, zMacet(JW(T_NOW))); return KOK; }, ujung: [.12, 1.16, 2.36], tinggi: .14, geser: .14, awak: [.22, 1.17, 1.1], fov: [56, 50]})],
-  [T.ujung, RK.hidungKaca({...ab('ujung'), benda: () => { taruhKok(RX, YP + 1.2, zUjung(JW(T_NOW))); return KOK; }, mata: [-.22, 1.38, .62], mata2: [-.10, 1.30, 1.55], lihat: [0, .7, 30], lihat2: [0, -2.5, 30], miring: 0, fov: [66, 72]})],
+  [T.ujung, (dasar => t => { const c = dasar(t), n = .36 * sst(T.ujung + 4.0, T.ujung + 5.3, t); return {...c, p: [c.p[0] + .22 * n, c.p[1] + n, c.p[2]], s: [c.s[0], c.s[1] + n, c.s[2]]}; })(RK.hidungKaca({...ab('ujung'), benda: () => { taruhKok(RX, YP + 1.2, zUjung(JW(T_NOW)), angkUjung(JW(T_NOW))); return KOK; }, mata: [-.22, 1.38, .62], mata2: [-.06, 1.24, 2.08], lihat: [0, .7, 30], lihat2: [0, -9.5, 30], miring: 0, fov: [66, 74]}))],
   [T.putar, RK.tegakLurus({...ab('putar'), pusat: [RX + 9.0, YP, 290], tinggi: [55, 58], putar: PI, putar2: .10, fov: 42})],
   [T.dorong, RK.potongan({...ab('dorong'), pusat: () => { taruhKok(RW, yRW + 1.1, zDorong(JW(T_NOW))); return KK(.16, 1.06, 1.42); }, normal: [1, 0, .30], jarak: 2.3, naik: .30, geser: .5, fov: [46, 38]})],
   [T.angkat, t => { const w = JW(t), u = sst(T.angkat, T.naik, t), z = zAngkat(w), y = naikRoda(w); return {p: [RW - 2.75 + lerp(1.75, 1.45, u), yRW + lerp(.17, .13, u), z + lerp(1.55, 1.05, u)], s: [RW - 2.75, yRW + lerp(.34, .30, u) + y * .4, z], fov: lerp(46, 42, u), goyang: .012}; }],
-  [T.naik, RK.bawahPerut({...ab('naik'), jam: JW, titik: [.12, bawahLB + .46, .72], jalur: pNaik, turun: 1.5, fov: [72, 60]})]];
+  [T.naik, RK.bawahPerut({...ab('naik'), jam: JW, titik: [.12, bawahLB + .46, .72], jalur: pNaik, turun: 1.5, fov: [72, 60]})]].filter(b => b[0] <= T[SAMPAI]);
 const _bd = bidikanDari(BIDIKAN);
 BIDIK = t => _bd(t);
 
@@ -175,7 +176,7 @@ EP = {meja: new Set(), sambung: new Set(ADEGAN.map(a => a[1]).filter(n => !['hoo
     const semburRoda = (x, y, z, ry, k, nn = 46, sk = 1) => { for (let s = 0; s < 3; s++) for (let i = 0; i < nn; i++) { const h = hash(i * 1.3 + s * 50), a = (w * (1.6 + .8 * h) + hash(i * 3.1 + s)) % 1, dx = [-2.75, 2.75, 0][s] + (h - .5) * (.4 + 2.2 * a) * sk, bz = -(s === 2 ? 10 : .3) - (4 + 9 * h) * a * sk, X = x + Math.cos(ry) * dx + Math.sin(ry) * bz, Z = z - Math.sin(ry) * dx + Math.cos(ry) * bz; PUF.push(X, y + (.15 + 1.5 * a * hash(i * 5.7)) * sk, Z, (.25 + 2.2 * a) * sk, (.2 + 1.5 * a) * sk, .5 * k * Math.sin(Math.min(1, a * 1.1) * PI), h, {putih: 1, halus: .7}); } };
     if (n === 'pacu') { const z = zPacu(w); taruhPsw([RW, yRW, z], 0, lerp(.09, .035, sst(0, 1.4, q)), 0, z); baling(w * 47, .8); semburRoda(RW, yRW, z, 0, 1); }
     if (n === 'macet' || n === 'dorong') { taruhKok(RW, yRW + 1.1 + .012 * Math.sin(w * 31), (n === 'macet' ? zMacet : zDorong)(w)); if (n === 'macet') setir(-.010 * Math.sin(t * 38) * sst(.3, 1, u), .02 * Math.sin(t * 27)); else setir(.02 * Math.sin(t * 40) * (1 - sst(1.5, 1.9, u)) + .27 * sst(kt('=controls', 1) - .15, kt('=him') + .25, t), 0); LAMPU.position.set(...(n === 'macet' ? KK(-.15, 1.45, 1.85) : KK(1.3, 1.9, 2.1))); LAMPU.color.set('#e6edf2'); LAMPU.intensity = n === 'macet' ? .9 : .7; }
-    if (n === 'ujung') { taruhKok(RX, YP + 1.2 + .015 * Math.sin(w * 29), zUjung(w)); setir(0); }
+    if (n === 'ujung') { { const b = u - 2.6, k = 1 - sst(1.2, 2.7, b), gr = sst(.05, .3, b) * (1 - sst(2.3, 3.4, b)); taruhKok(RX, YP + 1.2 + (.003 + .012 * k) * Math.sin(w * 29), zUjung(w), angkUjung(w)); setir(.02 * Math.sin(w * 23) * k); for (let i = 0; i < 120 * gr; i++) { const h = hash(i * 1.7 + 11), g = hash(i * 2.9 + 4), a = (t * (1.1 + .7 * h) + g) % 1; PUF.push(RX + (i % 2 ? 1 : -1) * (1.5 + 3.2 * h + 1.6 * a), YP + .4 + 5.2 * a * (1.2 - a), zUjung(w) + 1.2 + 6.5 * a, .22 + .75 * a, .16 + .5 * a, .5 * gr * Math.sin(a * PI), h, {putih: 1, halus: .8}); } } }
     if (n === 'putar') { const [x, z, a] = jalurPutar(q * 1.02); taruhPsw([x, YP + .05, z], a, .10, -.05 * Math.sin(clamp((q - .9) / 1.7) * PI), q * 17); baling(w * 47, .8); semburRoda(x, YP, z, a, .9, 40, 1.5); JEJAK.forEach(m => { m.visible = true; m.geometry.setDrawRange(0, 6 * Math.floor(clamp((q * 1.02 + 1.6) / 5.2) * 260)); }); } else JEJAK.forEach(m => { m.visible = false; });
     if (n === 'angkat') { const z = zAngkat(w); taruhPsw([RW, yRW + naikRoda(w), z], 0, .035 + .05 * sst(.1, .5, q), 0, wl(w)); baling(w * 47, .8); const k = Math.exp(-Math.max(0, q - .12) * 5); for (let i = 0; i < 90; i++) { const h = hash(i * 1.9), a = (w * 3.4 + hash(i * 3.7)) % 1, v = hash(i * 7.1); PUF.push(RW - 2.75 + (h - .5) * (.3 + 1.3 * a), yRW + .04 + a * v * .75, z - .25 - 2.4 * a, .07 + .42 * a, .06 + .34 * a, .62 * k * Math.sin(Math.min(1, a * 1.15) * PI), h, {putih: 1, halus: .5}); } }
     if (n === 'naik') { const p = V3(...pNaik(w)), g = V3(...pNaik(w + .05)); terbang(PSW, p, g, -.07 + .10 * sst(.5, 2.6, q), {w, rpm: 47, roda: true}); baling(w * 47, .85); ['fl', 'fr'].forEach(k => { const P = PSW.userData.parts[k]; if (P) { P.visible = true; P.rotation.x = -w * 9; } }); if (PSW.userData.parts.rc) PSW.userData.parts.rc.visible = true; const S = SKP[0]; S.visible = true; S.position.set(.02, TANAH(.02, MDX[1]) - .22, MDX[1]); S.rotation.set(-.10, .5, .16); const v = Math.exp(-u * 1.3); for (let i = 0; i < 70; i++) { const h = hash(i * 2.3), a = clamp(u * .9 + h * .3), an = i * 2.4; PUF.push(Math.cos(an) * (1.2 + 3 * a), .1 + 1.1 * a * hash(i), -1 + Math.sin(an) * (1.2 + 3 * a) - 4 * a, .3 + 1.2 * a, .2 + .8 * a, .30 * v, h, {putih: 1, halus: .8}); } } }};
@@ -357,13 +358,14 @@ REN.shadowMap.enabled = true; REN.shadowMap.type = THREE.PCFSoftShadowMap;
    HalfFloat (HDR linear) → bright-pass → blur bertingkat (bloom) → god-ray radial → komposit: ACES + split-tone + tilt-shift + vinyet. */
 .
 56,64c
-/* 057 Devyatayev, versi 50 detik (dibuat dari nol 29 Des 2026). Waktu dari kata naskah; adegan 1-18 sesuai rencana.md. */
+/* 057 Devyatayev, dibuat dari nol 29 Des 2026. Waktu dari kata naskah; adegan 1-14 sesuai rencana.md.
+   Berhenti di adegan 14 (user, 30 Des 2026). Kode adegan 15-18 masih ada tapi tidak tampil: ubah SAMPAI ke 'naik' dan TOTAL ke kt('=up') untuk versi 18 adegan (commit 790c281). */
 document.querySelectorAll('.selubung').forEach(e => e.style.background = 'radial-gradient(ellipse 50% 44% at 50% 50%,rgba(6,12,20,.42),rgba(6,12,20,0) 100%)');
-const ADEGAN = [[0, 'hook'], [kt('=and') - .05, 'kosong'], [kt('=youve') - .1, 'makan'], [kt('=youve', 1) - .1, 'kaca'], [kt('=and', 1) - .08, 'sembilan'], [kt('=its') - .15, 'roket'], [kt('=mikhail') - .1, 'amati'], [kt('=one', 1) - .1, 'bayangan'], [kt('=another') - .1, 'seragam'], [kt('=so') - .1, 'jauh'],
+const SAMPAI = 'ujung', ALUR = [[0, 'hook'], [kt('=and') - .05, 'kosong'], [kt('=youve') - .1, 'makan'], [kt('=youve', 1) - .1, 'kaca'], [kt('=and', 1) - .08, 'sembilan'], [kt('=its') - .15, 'roket'], [kt('=mikhail') - .1, 'amati'], [kt('=one', 1) - .1, 'bayangan'], [kt('=another') - .1, 'seragam'], [kt('=so') - .1, 'jauh'],
   [kt('=the', 2) - .1, 'mesin'], [kt('=theyre') - .08, 'pacu'], [kt('=and', 3) - .05, 'macet'], [kt('=its', 1) - .1, 'ujung'], [kt('=so', 1) - .1, 'putar'], [kt('=this') - .1, 'dorong'], [kt('=him') + .32, 'angkat'], [kt('=and', 5), 'naik']];
-const T = Object.fromEntries(ADEGAN.map(([t, n]) => [n, t]));
-const TOTAL = kt('=up') + .31 + 3.1;   // user: 50 detik; berhenti di kalimat puncak, gambarnya tinggal 3,1 dtk
-if (window.KATA) window.KATA = KT.filter(k => k.t0 < TOTAL - 3);   // naskah sesudah kalimat puncak tidak dipakai (keputusan user: 50 detik); suaranya dipotong di Tahap 2
+const ADEGAN = ALUR.slice(0, ALUR.findIndex(a => a[1] === SAMPAI) + 1), T = Object.fromEntries(ALUR.map(([t, n]) => [n, t]));
+const RWY = kt('=runway', 1), TOTAL = RWY + .55 + 3.15;   // berhenti menggantung di "They run out of runway."; gambarnya tinggal 3,1 dtk
+if (window.KATA) window.KATA = KT.filter(k => k.t0 <= RWY);   // naskah sesudahnya tidak dipakai; suaranya dipotong lewat potong-vo.txt
 const PAL = {zenit: '#8F9294', tengah: '#AEB2B4', cakrawala: '#D3D5D4', matahari: '#FFF1DE', kabut: '#B4BEC6', kabutMatahari: '#D4D3CC', teks: '#F6F3EA', aksen: '#FFB02E', label: '#FFF4DA'};
 const FONT = {judul: 'Gloock', sub: 'Schibsted Grotesk'};
 const SL = {a: T.angkat, b: T.naik, v: .17};

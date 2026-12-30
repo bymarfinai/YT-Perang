@@ -30,9 +30,7 @@ import shutil; MF = pathlib.Path.home() / '.claude/skills/motion-format'; (K / '
 for f in [MF / 'assets/vendor/three.min.js', MF / 'assets/vendor/gsap.min.js', YTP / 'engine/chars.js', YTP / 'engine/chars3d.js']:
     if not (K / f.name).exists() or f.parent.name == 'engine': shutil.copy(f, K / f.name)   # engine selalu disegarkan (chars3d berubah → klip gerak)
 subprocess.run(['python3', str(YTP / 'motion/tools/gerak-lib.py'), str(K)], check=True, stdout=subprocess.DEVNULL)
-vo = YTP / 'episodes' / EP / 'voice.mp3'
-vk = K / 'assets/audio/vo.mp3'
-if vo.exists() and not (vk.exists() and vk.read_bytes() == vo.read_bytes()): shutil.copy(vo, vk)  # VO baru menggantikan VO lama/hening
+subprocess.run(['python3', str(YTP / 'motion/tools/vo-ep.py'), EP], check=True)  # VO baru menggantikan VO lama/hening; dipotong kalau ada potong-vo.txt
 glb = YTP / 'motion/episodes' / EP / 'glb.txt'
 if glb.exists() and (not (K / 'glb-data.js').exists() or glb.stat().st_mtime > (K / 'glb-data.js').stat().st_mtime):
     subprocess.run(['python3', str(YTP / 'motion/tools/glb-data.py'), str(K), str(glb)], check=True)

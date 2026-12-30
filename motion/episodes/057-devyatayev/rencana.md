@@ -1,12 +1,12 @@
 # Rencana 057 Mencuri pesawat pengebom (dibuat dari nol, 29 Des 2026)
 
-**Panjang:** user: "50 detik saja". Berhenti di kalimat puncak "And she comes up." (kata terakhir 49,3 dtk) + 3,1 dtk gambar = 52,4 dtk. Sisa naskah tidak dipakai; suara dan naskahnya sendiri tidak diubah.
+**Panjang:** user (30 Des 2026): "sampai adegan 14 aja". Berhenti menggantung di "They run out of runway." (kata terakhir 40,3 dtk) + 3,1 dtk gambar = 43,4 dtk, 14 adegan. Versi 18 adegan (52,4 dtk, sampai "And she comes up.") ada di commit `790c281`. Suara dan naskah aslinya tidak diubah; potongannya di `potong-vo.txt`.
 
-- **Benda pengikat**: pesawat pengebom (1, 2, 4, 7, 12–18) dan sekop tawanan (1, 5, 7, 18). Piring sup penjaga jadi jamnya (3, 10, 11).
-- **Gambar pertama ↔ gambar terakhir**: dari lubang galian di salju, tawanan menyekop di depan pesawat yang diam ↔ lubang yang sama, sekopnya tertancap sendirian, pesawatnya lewat di atas dan naik.
-- **Palet dan titik baliknya**: salju kelabu dingin; ruang makan kuning hangat (milik penjaga); jadi emas terang tepat waktu roda lepas (17–18).
+- **Benda pengikat**: pesawat pengebom (1, 2, 4, 7, 12–14) dan sekop tawanan (1, 5, 7). Piring sup penjaga jadi jamnya (3, 10, 11).
+- **Gambar pertama ↔ gambar terakhir**: pesawat yang diam di salju, jauh di belakang tawanan ↔ dari dalam pesawat itu, berhenti di bibir pantai, tinggal laut di depan kaca.
+- **Palet dan titik baliknya**: salju kelabu dingin; ruang makan kuning hangat (milik penjaga); jadi biru laut di gambar terakhir (14).
 - **Angka yang habis**: waktu makan penjaga (sup penuh → separuh → ditinggal), lalu sisa landasan (panjang → ujung → laut).
-- **Puncak dan gerak lambatnya**: 17, roda lepas dari salju pelan sekali di jeda sesudah "with him."; normal lagi tepat di "And she comes up", pesawat menutup layar di atas lubang.
+- **Puncaknya**: 14, landasan habis; pesawat direm, merayap, dan berhenti dengan hidung di atas air. Tanpa gerak lambat.
 
 | # | Kalimat | Jenis gambar | Yang dilihat (satu hal) | Awal → akhir (kata kerja) | Dtk | Kamera ada di mana | Tangan memegang apa | Yang berubah (keadaan) | Kejadian kunci di lembar kasar | Resep kamera | Resep suasana |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -23,11 +23,7 @@
 | 11 | The engines start. | banyak orang | muka para penjaga di balik jendela | semua yang sedang makan mendadak mengangkat kepala ke arah kita | 1,4 | di luar jendela, melihat ke dalam | sendok berhenti di udara | semua menunduk makan → semua melotot ke luar, sup ditinggal | semua kepala terangkat serentak | balikKaca | salju-siang |
 | 12 | They're racing down the runway, | ikut benda yang bergerak | roda dan perut pesawat | pesawat datang dari jauh, membesar, lewat persis di atas lensa | 1,7 | ditanam di salju landasan | tidak ada tangan | titik di ujung landasan → menutup seluruh layar | pesawat lewat di atas lensa | lensaTanah | salju-siang |
 | 13 | and the controls won't move. | orang mengerjakan | Devyatayev menarik setir | lengannya menarik sekuat tenaga, setirnya tidak bergerak, giginya terkatup | 2,1 | di atas setir, menghadap ke pilotnya | dua gagang setir | yakin memegang setir → panik, badannya tertarik ke belakang, setirnya tetap di tempat | badan condong ke belakang, setir diam | tungganLaras | salju-siang |
-| 14 | It's not lifting off. They run out of runway. | besar melawan kecil | ujung landasan dan laut | landasan panjang di depan kaca habis dimakan sampai tinggal laut | 3,6 | di dalam hidung kaca pesawat | tidak ada tangan | landasan masih panjang → habis, tinggal laut di depan kaca | tiang ujung landasan lewat, laut memenuhi kaca | hidungKaca | salju-siang |
-| 15 | So he swings her around, and he tries again. | naik ke udara mengungkap | pesawat di ujung landasan, dari atas | berputar tajam di tepi laut, ekornya menyapu salju, jejak rodanya jadi lingkaran | 2,8 | tegak lurus di atas ujung landasan | tidak ada tangan | hidungnya menghadap laut → berbalik menghadap landasan lagi, jejak melingkar tertinggal | pesawat berputar setengah lingkaran, jejak di salju | tegakLurus | salju-siang |
-| 16 | This time the others push on the controls with him. | dibelah, yang tidak terlihat | tangan-tangan di setir | satu per satu tangan masuk dan mendorong, setirnya akhirnya bergerak | 3,0 | dari samping, dinding kokpit dibuka | gagang dan palang setir | satu orang, setir macet → empat orang, setir terdorong ke depan | tiga orang masuk ke setir, setirnya miring ke depan | potongan | salju-siang |
-| 17 | (jeda gerak lambat sesudah "with him.") | benda tunggal | roda pesawat | roda berputar melindas salju, lalu celah cahaya terbuka di bawahnya | 2,3 | sejengkal dari roda, ikut melaju | tidak ada tangan | roda menekan salju → lepas, ada cahaya di bawahnya | celah antara roda dan salju melebar | baru: gerak lambatnya butuh roda memenuhi layar supaya celahnya kelihatan | salju-terang |
-| 18 | And she comes up. | ikut benda yang bergerak | pesawat naik di atas lubang galian | perut pesawat menutup layar, lalu naik ke arah matahari; sekop tertancap sendirian, penjaga kecil berlari terlambat | 4,1 | di dasar lubang yang sama dengan adegan 1 | tidak ada tangan | pesawat di tanah → di langit, lubangnya kosong tinggal sekop | pesawat membesar di atas lalu mengecil di langit | bawahPerut | salju-terang |
+| 14 | It's not lifting off. They run out of runway. | besar melawan kecil | ujung landasan dan laut | landasan panjang di depan kaca habis dimakan; direm, merayap, berhenti di bibir pantai | 6,5 | di dalam hidung kaca pesawat | tidak ada tangan | landasan masih panjang → habis, tinggal laut di depan kaca | tiang ujung landasan lewat, laut memenuhi kaca | hidungKaca | salju-siang |
 
 ## Orang dan tempat
 
@@ -61,14 +57,7 @@
 | md | 13 | tripo:sit + duduk | sempit: kokpit-pengebom-hidung-kaca-45 duduk[0] | dua gagang setir |
 | t1 | 13 | tripo:idle + pegang | sempit: kokpit-pengebom-hidung-kaca-45 berdiri[3] | sandaran kursi pilot |
 | - | 14 | - | - | - |
-| - | 15 | - | - | - |
-| md | 16 | tripo:sit + duduk | sempit: kokpit-pengebom-hidung-kaca-45 duduk[0] | dua gagang setir |
-| t1 | 16 | tripo:idle | sempit: kokpit-pengebom-hidung-kaca-45 berdiri[0] | palang setir |
-| t3 | 16 | tripo:idle | sempit: kokpit-pengebom-hidung-kaca-45 berdiri[1] | palang setir |
-| - | 17 | - | - | - |
-| g1 | 18 | tripo:run | luas | - |
-| g2 | 18 | tripo:run | luas | - |
 
 `t5s` = tawanan t5 yang sudah memakai seragam penjaga.
 
-**Potret detail (Tahap 2, 29 Des 2026):** adegan 1–18 sudah dilihat satu per satu, awal sampai akhir: ✓ semua.
+**Potret detail (Tahap 2, 29 Des 2026):** adegan 1–14 sudah dilihat satu per satu, awal sampai akhir: ✓ semua.
