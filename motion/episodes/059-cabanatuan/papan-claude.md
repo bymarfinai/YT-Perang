@@ -26,3 +26,4 @@ Dibuat dari nol; versi 059 lama tidak dibuka. Rencana per adegan, kamera, dan or
 - Pasangan memapah digeser 11–15 cm ke samping, bopong 11–15 cm ke depan dengan tangan kanan orang yang dibopong disambung lagi ke bahu penolongnya.
 - Tanda ✓ di `rencana.md` ditaruh sesudah kalimat, jangan di kolom nomor: `cek-alur.py` cuma mengenali nomor polos.
 - Gerbang dipanggil dengan folder pratinjau yang sudah dirakit ulang, sesudah suara. Tanpa itu yang dicek versi lama.
+- `suara.sh` cuma membuat dan mengukur berkas efek, tidak memasangnya. Pasang sendiri di `SCENE.audio.sfx` (`{src: 'assets/audio/sfx-059.mp3', at: 0, vol: 1}`). Pratinjau 29 Des keluar tanpa efek karena ini.

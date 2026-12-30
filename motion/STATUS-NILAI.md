@@ -55,7 +55,8 @@ Pertanyaannya: berapa ongkos tiap tahap alur `motion/PANDUAN.md` §3, dan apakah
 | 1: rencana sampai bentuk kasar | sekitar 41 menit | 8.980.234 / $10,23 (tarif API, sampai sebelum commit) | 2 (batas panduan 2), NEMBUS masih 4 | satu sesi, memori diringkas sekali di tengah. Yang memakan putaran: klip pasangan dipanggang bertumpuk (kesalahan alat, sekarang ada opsi `pasangan` di `panggang-tokoh.cjs`), kamera jam salah arah, kamera penembak di bawah tanah |
 | 2: isi sampai pratinjau | sekitar 58 menit | 12.012.859 / $6,34 (selisih dari Tahap 1, sampai sebelum commit) | gerbang 1 kali penuh, 1 kali sebagian; gambar 8 | lebih banyak putaran dari patokan karena sekaligus membetulkan 10 kelemahan Tahap 1. Yang memakan waktu: lembar gerak menemukan 4 cacat yang lolos di potret diam, dan cek orang (85 orang) melewati batas 420 detik gerbang sehingga dijalankan sendiri |
 | Revisi: 5 LEMAH | sekitar 24 menit | 4.870.049 / $3,03 (sampai sebelum commit) | gambar 5, gerbang sebagian 2 kali | satu GAGAL di gerbang pertama ternyata catatan: tanda ✓ di kolom nomor `rencana.md` membuat `cek-alur.py` tidak mengenali barisnya |
-| **Jumlah** | **sekitar 123 menit** | **25.863.142 / $19,60** | | |
+| Revisi: efek suara | sekitar 5 menit | 1.598.745 / $1,89 (sampai sebelum commit) | 1 | user menemukan pratinjaunya tanpa efek: `sfx-059.mp3` sudah dirakit dan diukur, tapi `SCENE.audio.sfx` kosong. `cek-alur.py` sekarang menggagalkan gerbang kalau ini terjadi |
+| **Jumlah** | **sekitar 128 menit** | **27.461.887 / $21,49** | | |
 
 ## Keadaan per episode (dipindah dari `AGENTS.md`, 27 Des 2026)
 
