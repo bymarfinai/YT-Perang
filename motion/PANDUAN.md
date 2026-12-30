@@ -66,7 +66,7 @@ Dua tahap, dipisah satu kali potong memori (disepakati user, 27 Des 2026, sesuda
 | 1 | **Baca sekali** | daftar di §1. Kode kit dan kode episode lama **tidak dibuka** | semua terbaca, tidak diulang |
 | 2 | **Rencana** | `rencana.md` (§4): lima keputusan besar, bagi naskah jadi adegan (isinya tidak dipotong), kejadian awal → akhir, shot, orang dan geraknya, benda di tangan, suasana, periksa sendiri ke §4–§7 dan `POLA-9.md`. Angka letak dan jarak **tidak** ditulis di sini | tabelnya lengkap. Langsung lanjut, user tidak perlu melihatnya |
 | 3 | **Cek library** | tiap gerak, pegangan, dan benda dicari di katalog. Yang tidak ada dikumpulkan jadi **satu** laporan ke user (bentuknya di §7) | laporan terkirim; adegan lain jalan terus |
-| 4 | **Ukur ruang** | `mulai.sh <EP>`, `tentara.json`, `ep-rakit.py <EP>`, lalu `ruang.json` dan `node motion/tools/ukur-ruang.cjs <EP>` (§7). Alat itu sekaligus memeriksa `rencana.md` (`cek-alur.py`); tidak ada orang yang perlu diukur = jalankan `python3 motion/tools/cek-alur.py <EP>` sendiri | semua MUAT, satu ukuran badan untuk seluruh episode, dan rencana lolos. **Belum lolos = jangan menulis adegan** |
+| 4 | **Ukur ruang** | `mulai.sh <EP>`, `tentara.json` (tiga baris rupa tokoh langsung dinyalakan di sini, §7), `ep-rakit.py <EP>`, lalu `ruang.json` dan `node motion/tools/ukur-ruang.cjs <EP>` (§7). Alat itu sekaligus memeriksa `rencana.md` (`cek-alur.py`); tidak ada orang yang perlu diukur = jalankan `python3 motion/tools/cek-alur.py <EP>` sendiri | semua MUAT, satu ukuran badan untuk seluruh episode, dan rencana lolos. **Belum lolos = jangan menulis adegan** |
 | 5 | **Baca lembar kit** | `motion/LEMBAR-KIT.md`, satu halaman | |
 | 6 | **Tulis SEMUA adegan** | tempat, kamera, orang, waktu dari `kt()`, dan kejadian kunci tiap kalimat. Angka letak disalin dari langkah 4 | semua adegan ada |
 | 7 | **Potret dan cek tembus**, sekaligus, sekali untuk semua adegan | `intip.sh <EP> "<awal dan akhir tiap adegan>"` bersama `cek-tembus.cjs <EP>` | satu lembar + satu daftar temuan |
@@ -80,7 +80,7 @@ Dua tahap, dipisah satu kali potong memori (disepakati user, 27 Des 2026, sesuda
 | # | Langkah | Yang dikerjakan | Selesai kalau |
 |---|---|---|---|
 | 10 | **Baca catatan** | berkas ini, `lanjut.md`, `rencana.md`. Yang lain tidak dibaca ulang | |
-| 11 | **Isi detail** semua adegan sekaligus | jari menggenggam, efek, asap, api, orang tambahan, kerusakan yang menetap, ekspresi, gerak lambat. Gerak baru dari user dipasang di sini kalau sudah jadi | semua adegan terisi |
+| 11 | **Isi detail** semua adegan sekaligus | jari menggenggam, efek, asap, api, orang tambahan, kerusakan yang menetap, ekspresi (ditulis sebagai jadwal) dan warna lampu tepi di ruangan berlampu (§7), gerak lambat. Gerak baru dari user dipasang di sini kalau sudah jadi | semua adegan terisi |
 | 12 | **Potret detail**, sekali untuk semua adegan | `intip.sh <EP> "<awal dan akhir tiap adegan>" --besar` bersama `cek-tembus.cjs <EP> --tangan 48` (cara melihatnya §13). Semua temuan dibetulkan dalam **satu** kali tulis | tiap adegan dilihat dan diberi ✓ di `rencana.md` |
 | 13 | **Suara** (§10) | `motion/episodes/<EP>/sfx.py`, `motion/tools/suara.sh <EP>` | median sekitar 14 dB, kata di bawah 0 dB paling banyak 1 dari 15, tidak pecah |
 | 14 | **Gerbang** (§12) | `python3 motion/tools/bangun-pub.py output/mf/<EP> <pub>/index.html`, lalu `motion/tools/gerbang.sh <EP> <pub>` | keluar dua daftar: GAGAL dan LEMAH |
@@ -195,6 +195,14 @@ Yang **bukan** penyebabnya: potongan cepat, banyak muka dekat, kamera yang selal
 - Boleh sepi kalau sepinya itu ceritanya; alasannya ditulis di papan. Cek: `cek-orang.cjs <EP>`.
 - Hemat: satu resep orang sekitar 2,3 MB, salinannya (`tentara('a1', {benih: 2})`) gratis. 10–14 resep cukup. Klip atau detik awalnya dibedakan paling sedikit 0,7 detik supaya tidak kembar.
 - Pakai tentara stok (`tentara.json` + `motion/kit/tentara.js`), `orang-tripo` (20), `orang-tambahan` (62), `barang-tangan`. Yang tidak ada diracik dari komponen (`ragam-tripo.js`, laci `orang-tripo.js`); tokoh stok lama tidak diubah.
+
+**Rupa tokoh: tiga upgrade, bawaan untuk episode baru** (disetujui user, 30 Des). Di pangkal `tentara.json`, sejak pertama ditulis:
+`"kainRinci": true, "mukaHidup": true, "lampuTepi": true`
+- **Tahap 1, langkah 4**: cukup tiga baris itu, tanpa kerja lain. Dinyalakan belakangan = semua tentara dipanggang ulang. Episode yang tentaranya sudah dipanggang tanpa ini, dan semua episode lama, dibiarkan kecuali user meminta.
+- **Tahap 2, langkah 11**: ekspresi ditulis sebagai jadwal, `raut: [[0, 'stern'], [3.2, 'shock']]` (detik = `T_NOW`), supaya berpindah halus. `raut: t > 3.2 ? 'shock' : 'stern'` tetap melompat. Daftar `raut` di `tentara.json` tidak perlu.
+- **Ruangan berlampu di adegan malam**: lampu tepinya kebiruan karena ikut langit; ganti di `pose()`: `{tepi: {warna: '#ffb868'}}`. Dinding menghalangi cahaya: `tepi: 0`.
+- **Langkah 12**: dilihat di potret detail yang memang dibuat, tanpa potret tambahan. Pinggirannya terlalu terang: `{tepi: {kuat: .6}}` (biasanya 1). Kain atau sepatunya terlalu mengkilap: jangan diakali, laporkan ke user bersama pratinjau.
+- Rincian hanya kalau macet: `docs/GERAK-3D.md`, "Kain dan kilap", "Muka hidup", "Lampu tepi".
 
 **Gerak dan pegangan: ada di library = pakai, tidak ada = lapor** (user, 27 Des). Gerak tidak dikarang di sesi episode; user membuatkannya di sesi tersendiri supaya fokus dan masuk library.
 1. Cari di `PUSTAKA-GERAK.md` dan katalog (`cari --jenis gerak <kata>`).

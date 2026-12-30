@@ -24,6 +24,7 @@ raih(SM, 'Left', titik, {jari, telapak, siku});     //    menyentuh atau menyang
 - `pegang`/`raih` mengembalikan kekurangan jangkauan (meter). Di atas 0,03 = tidak sampai: ulangi `ukur-ruang`, jangan digeser dengan kira-kira.
 - `SM.jalan('jalan', t, {x, z, ry, mulai})` berjalan tanpa selip · `SM.maju('jalan', t)` jarak tempuh · `SM.sembunyi()` · `SM.tulang('RightHand')` letak tulang · `SM.kepala(false)` kamera dari matanya sendiri.
 - `nunduk(SM, angguk, geleng)` · `pijak(SM, 'Right', titik)` kaki di anak tangga · `rangkak(SM, klip, {x, z, ry, d})`.
+- Raut sebagai jadwal supaya berpindah halus: `raut: [[0, 'stern'], [3.2, 'shock']]` (detik = `T_NOW`). Lampu tepi di frame itu: `tepi: {warna, kuat}` atau `0`.
 - Raut yang biasa dipakai: `tegang worried takut shock stern sad neutral sakit happy smirk`. `lirik: 1` = mulut bicara.
 
 ## Benda dan ledakan
