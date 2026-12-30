@@ -20,7 +20,7 @@ Atas permintaan user, tujuh MP4 (1080×1920, 30 fps, sekitar −14 LUFS) dirende
 | 056 | 54,2 dtk | 233 MB | versi revisi 1, belum tercatat pernah ditonton user |
 | 055 Bagian 1 | 38,1 dtk | 149 MB | – |
 | 055 Bagian 2 | 34,8 dtk | 126 MB | sudut baru adegan 4 belum dijawab user |
-| 054 | 62,1 dtk | 246 MB | dirender dari `claude/eps-054-lightoller-dunkirk`, belum di `main` |
+| 054 | 62,1 dtk | 246 MB | digabung ke `main` 30 Des 2026 |
 
 Bagian "Siap render" dan "Menunggu user" di bawah adalah catatan sebelum render ini.
 

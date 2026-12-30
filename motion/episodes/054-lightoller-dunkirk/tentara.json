@@ -1,0 +1,656 @@
+{
+ "_": "054: pemilik kapal tua (hanya dari belakang, tidak pernah tampak muka), anaknya, pramuka laut remaja, perwira angkatan laut, pilot muda di kenangan (sebagian badan dan tangan), tentara Inggris 1940 basah (8 resep inggris16), pembagi teh dan petugas dermaga. Tanpa lambang. node tools/tripo/panggang-tokoh.cjs 054-lightoller-dunkirk",
+ "raut": [
+  "neutral",
+  "worried",
+  "takut",
+  "shock",
+  "stern",
+  "tegang",
+  "happy",
+  "sad"
+ ],
+ "klip": {
+  "diam": [
+   "tripo:idle",
+   0,
+   5,
+   "neutral",
+   8
+  ],
+  "diamt": [
+   "tripo:idle",
+   0,
+   5,
+   "worried",
+   8
+  ],
+  "tegang": [
+   "tripo:idle",
+   0,
+   5,
+   "tegang",
+   8
+  ],
+  "kemudi": [
+   "tripo:idle",
+   0,
+   5,
+   "stern",
+   8,
+   {
+    "pegang": {
+     "tangan": [
+      0.0,
+      1.05,
+      0.38
+     ],
+     "kerja": "setir",
+     "sikap": [
+      1.2,
+      0.04
+     ]
+    }
+   }
+  ],
+  "gulung": [
+   "tripo:idle",
+   0,
+   5,
+   "neutral",
+   8,
+   {
+    "pegang": {
+     "tangan": [
+      0.0,
+      1.0,
+      0.3
+     ],
+     "kerja": "putar",
+     "sikap": [
+      1.2,
+      0.04
+     ]
+    }
+   }
+  ],
+  "balik": [
+   "tripo:turn",
+   0,
+   0,
+   "stern"
+  ],
+  "toleh": [
+   "tripo:look_around",
+   0,
+   7,
+   "worried",
+   8
+  ],
+  "takut": [
+   "tripo:afraid",
+   0,
+   2.6,
+   "takut"
+  ],
+  "kaget": [
+   "tripo:frightened",
+   0,
+   3.3,
+   "shock"
+  ],
+  "ngeri": [
+   "tripo:scared_01",
+   0,
+   3.3,
+   "shock"
+  ],
+  "angguk": [
+   "tripo:agree",
+   0,
+   0,
+   "stern"
+  ],
+  "lambai": [
+   "tripo:greet_02",
+   0,
+   0,
+   "worried"
+  ],
+  "lambaih": [
+   "tripo:greet_02",
+   0,
+   0,
+   "happy"
+  ],
+  "jalan": [
+   "tripo:walk",
+   0,
+   0,
+   "neutral"
+  ],
+  "lesu": [
+   "tripo:depressed",
+   0,
+   0,
+   "sad"
+  ],
+  "panjat": [
+   "tripo:climb",
+   0,
+   0,
+   "tegang"
+  ],
+  "turun": [
+   "tripo:jump_down",
+   0,
+   0,
+   "tegang",
+   30,
+   {
+    "tahan": true
+   }
+  ],
+  "angkat": [
+   "tripo:lift_heavy",
+   0,
+   4.5,
+   "tegang"
+  ],
+  "duduk": [
+   "tripo:sit",
+   0,
+   1.9,
+   "worried",
+   10,
+   {
+    "duduk": {
+     "maju": 0.36,
+     "tangan": [
+      0.16,
+      0.06,
+      0.26
+     ]
+    }
+   }
+  ],
+  "dudukl": [
+   "tripo:sit",
+   0,
+   1.9,
+   "sad",
+   10,
+   {
+    "duduk": {
+     "maju": 0.36,
+     "tangan": [
+      0.14,
+      0.05,
+      0.24
+     ]
+    }
+   }
+  ],
+  "santai": [
+   "tripo:standing_relax",
+   0,
+   0,
+   "neutral"
+  ],
+  "lipat": [
+   "tripo:fold_arms",
+   0,
+   0,
+   "neutral"
+  ],
+  "tunggu": [
+   "tripo:wait",
+   0,
+   0,
+   "worried"
+  ],
+  "siaga": [
+   "⚔berdiri-siaga",
+   0,
+   0,
+   "tegang"
+  ],
+  "sandang": [
+   "⚔tripo-menunggu-sandang",
+   0,
+   0,
+   "worried"
+  ],
+  "jalans": [
+   "⚔tripo-jalan-sandang",
+   0,
+   0,
+   "sad"
+  ],
+  "kagets": [
+   "⚔tripo-kaget-merunduk",
+   0,
+   0,
+   "shock"
+  ],
+  "sorak": [
+   "tripo:cheer",
+   0,
+   0,
+   "happy"
+  ],
+  "tepuk": [
+   "tripo:clap",
+   0,
+   0,
+   "happy"
+  ]
+ },
+ "orang": {
+  "lt": {
+   "resep": "nelayan",
+   "ubah": {
+    "nama": "Pemilik kapal tua",
+    "janggut": "",
+    "kumis": null,
+    "pola": "",
+    "atasan": "jersey",
+    "topi": "pet",
+    "warnaTopi": "#1d2433",
+    "pitaTopi": "#141a26",
+    "celana": "#20263a",
+    "sepatu": "#17171a",
+    "kulit": "#e8c4a6",
+    "rambut": "#e6e1d6",
+    "alisWarna": "#d8d2c4",
+    "gaya": "rapi",
+    "baju": "#283247",
+    "kaos": "#283247"
+   },
+   "klip": [
+    "kemudi",
+    "gulung",
+    "balik",
+    "diam"
+   ]
+  },
+  "rg": {
+   "resep": "nelayan",
+   "ubah": {
+    "nama": "Anak pemilik",
+    "janggut": "",
+    "kumis": null,
+    "pola": "",
+    "atasan": "jersey",
+    "topi": "",
+    "celana": "#3b3a36",
+    "sepatu": "#1d1a18",
+    "kulit": "#e9bd99",
+    "rambut": "#5a3e28",
+    "gaya": "rapi",
+    "baju": "#8a7a62",
+    "kaos": "#8a7a62",
+    "wajah": {
+     "alis": 1.0,
+     "mata": 0.95
+    }
+   },
+   "klip": [
+    "takut",
+    "tegang",
+    "angkat",
+    "lambai",
+    "diamt",
+    "kaget"
+   ]
+  },
+  "sc": {
+   "resep": "nelayan",
+   "ubah": {
+    "nama": "Pramuka laut",
+    "janggut": "",
+    "kumis": null,
+    "pola": "",
+    "atasan": "kemeja",
+    "lengan": "gulung",
+    "topi": "kupluk",
+    "warnaTopi": "#1f2a44",
+    "pitaTopi": "#1a2238",
+    "celana": "#1f2a44",
+    "sepatu": "#1d1a18",
+    "kulit": "#f0c8a8",
+    "rambut": "#a5713f",
+    "gaya": "cepak",
+    "baju": "#3d4a66",
+    "kaos": "#3d4a66",
+    "skala": 0.9,
+    "wajah": {
+     "mata": 1.1,
+     "alis": 0.8,
+     "pipi": 0.5
+    }
+   },
+   "klip": [
+    "takut",
+    "kaget",
+    "ngeri",
+    "toleh",
+    "lambai",
+    "diamt"
+   ]
+  },
+  "nv": {
+   "resep": "laksamana",
+   "bawa": "papan-jepit",
+   "ubah": {
+    "nama": "Perwira angkatan laut",
+    "rambut": "#3a2e24",
+    "janggut": "",
+    "kumis": "#3a2e24",
+    "warnaTopi": "#ece8dc",
+    "pitaTopi": "#1a1d26",
+    "baju": "#1f2536",
+    "kancing": "#c9a64a",
+    "celana": "#1d2232"
+   },
+   "klip": [
+    "diam",
+    "jalan",
+    "angguk",
+    "lipat"
+   ]
+  },
+  "ib": {
+   "resep": "nenek",
+   "ubah": {
+    "nama": "Pembagi teh"
+   },
+   "klip": [
+    "diam",
+    "tepuk",
+    "lambaih"
+   ]
+  },
+  "bh": {
+   "resep": "buruh",
+   "ubah": {
+    "nama": "Petugas dermaga"
+   },
+   "klip": [
+    "diam",
+    "tepuk",
+    "lipat",
+    "lambaih"
+   ]
+  },
+  "t1": {
+   "resep": "inggris16-2",
+   "ubah": {
+    "kanvas": "#cfc8b2",
+    "kulitnya": "#d6cdb4",
+    "kaos": "#6d6444",
+    "sepatu": "#241c16",
+    "kantong": true,
+    "baju": "#5f5636",
+    "celana": "#565033",
+    "topi": "piring",
+    "warnaTopi": "#4d4f37"
+   },
+   "klip": [
+    "diamt",
+    "tunggu",
+    "lambai",
+    "panjat",
+    "turun",
+    "duduk",
+    "dudukl",
+    "santai",
+    "lesu",
+    "toleh",
+    "kaget",
+    "takut",
+    "jalan",
+    "siaga",
+    "kagets"
+   ]
+  },
+  "t2": {
+   "resep": "inggris16-3",
+   "ubah": {
+    "kanvas": "#cfc8b2",
+    "kulitnya": "#d6cdb4",
+    "kaos": "#6d6444",
+    "sepatu": "#241c16",
+    "kantong": true,
+    "baju": "#5f5636",
+    "celana": "#565033",
+    "topi": "piring",
+    "warnaTopi": "#4d4f37",
+    "ransel": true
+   },
+   "klip": [
+    "diamt",
+    "tunggu",
+    "lambai",
+    "panjat",
+    "turun",
+    "duduk",
+    "dudukl",
+    "santai",
+    "lesu",
+    "toleh",
+    "kaget",
+    "takut",
+    "jalan",
+    "siaga",
+    "kagets"
+   ]
+  },
+  "t3": {
+   "resep": "inggris16-4",
+   "ubah": {
+    "kanvas": "#cfc8b2",
+    "kulitnya": "#d6cdb4",
+    "kaos": "#6d6444",
+    "sepatu": "#241c16",
+    "kantong": true,
+    "baju": "#5f5636",
+    "celana": "#565033",
+    "topi": "piring",
+    "warnaTopi": "#4d4f37"
+   },
+   "klip": [
+    "diamt",
+    "tunggu",
+    "lambai",
+    "panjat",
+    "turun",
+    "duduk",
+    "dudukl",
+    "santai",
+    "lesu",
+    "toleh",
+    "kaget",
+    "takut",
+    "jalan",
+    "siaga",
+    "kagets"
+   ]
+  },
+  "t4": {
+   "resep": "inggris16-5",
+   "ubah": {
+    "kanvas": "#cfc8b2",
+    "kulitnya": "#d6cdb4",
+    "kaos": "#6d6444",
+    "sepatu": "#241c16",
+    "kantong": true,
+    "baju": "#5f5636",
+    "celana": "#565033",
+    "topi": "piring",
+    "warnaTopi": "#4d4f37"
+   },
+   "klip": [
+    "diamt",
+    "tunggu",
+    "lambai",
+    "panjat",
+    "turun",
+    "duduk",
+    "dudukl",
+    "santai",
+    "lesu",
+    "toleh",
+    "kaget",
+    "takut",
+    "jalan",
+    "sandang",
+    "jalans"
+   ]
+  },
+  "t5": {
+   "resep": "inggris16-6",
+   "ubah": {
+    "kanvas": "#cfc8b2",
+    "kulitnya": "#d6cdb4",
+    "kaos": "#6d6444",
+    "sepatu": "#241c16",
+    "kantong": true,
+    "baju": "#5f5636",
+    "celana": "#565033",
+    "topi": "piring",
+    "warnaTopi": "#4d4f37",
+    "ransel": true
+   },
+   "klip": [
+    "diamt",
+    "tunggu",
+    "lambai",
+    "panjat",
+    "turun",
+    "duduk",
+    "dudukl",
+    "santai",
+    "lesu",
+    "toleh",
+    "kaget",
+    "takut",
+    "jalan",
+    "sandang",
+    "jalans"
+   ]
+  },
+  "t6": {
+   "resep": "inggris16-7",
+   "ubah": {
+    "kanvas": "#cfc8b2",
+    "kulitnya": "#d6cdb4",
+    "kaos": "#6d6444",
+    "sepatu": "#241c16",
+    "kantong": true,
+    "baju": "#5f5636",
+    "celana": "#565033",
+    "topi": "piring",
+    "warnaTopi": "#4d4f37"
+   },
+   "klip": [
+    "diamt",
+    "tunggu",
+    "lambai",
+    "panjat",
+    "turun",
+    "duduk",
+    "dudukl",
+    "santai",
+    "lesu",
+    "toleh",
+    "kaget",
+    "takut",
+    "jalan",
+    "sandang",
+    "jalans"
+   ]
+  },
+  "t7": {
+   "resep": "inggris16-8",
+   "ubah": {
+    "kanvas": "#cfc8b2",
+    "kulitnya": "#d6cdb4",
+    "kaos": "#6d6444",
+    "sepatu": "#241c16",
+    "kantong": true,
+    "baju": "#5f5636",
+    "celana": "#565033",
+    "topi": "piring",
+    "warnaTopi": "#4d4f37"
+   },
+   "klip": [
+    "diamt",
+    "tunggu",
+    "lambai",
+    "panjat",
+    "turun",
+    "duduk",
+    "dudukl",
+    "santai",
+    "lesu",
+    "toleh",
+    "kaget",
+    "takut",
+    "jalan",
+    "sandang",
+    "jalans"
+   ]
+  },
+  "t8": {
+   "resep": "inggris16-9",
+   "ubah": {
+    "kanvas": "#cfc8b2",
+    "kulitnya": "#d6cdb4",
+    "kaos": "#6d6444",
+    "sepatu": "#241c16",
+    "kantong": true,
+    "baju": "#5f5636",
+    "celana": "#565033",
+    "topi": "piring",
+    "warnaTopi": "#4d4f37",
+    "ransel": true
+   },
+   "klip": [
+    "diamt",
+    "tunggu",
+    "lambai",
+    "panjat",
+    "turun",
+    "duduk",
+    "dudukl",
+    "santai",
+    "lesu",
+    "toleh",
+    "kaget",
+    "takut",
+    "jalan",
+    "sandang",
+    "jalans"
+   ]
+  },
+  "yp": {
+   "resep": "penerbang",
+   "ubah": {
+    "nama": "Pilot muda (kenangan)",
+    "kulit": "#ecc4a2",
+    "rambut": "#4a3424",
+    "topi": null,
+    "headset": null,
+    "gaya": "rapi",
+    "baju": "#6b4a30",
+    "celana": "#3c3f46",
+    "kaos": "#6b4a30"
+   },
+   "klip": [
+    "diam",
+    "santai"
+   ]
+  }
+ }
+}
