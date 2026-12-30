@@ -1,0 +1,20 @@
+[
+ {
+  "kunci": "muatan|sepatu|aset < kapal-cepat-aru-62|tripo:sit (duduk)",
+  "no": 9,
+  "adegan": "muatan",
+  "bagian": "sepatu",
+  "benda": "aset < kapal-cepat-aru-62",
+  "gerak": "tripo:sit (duduk)",
+  "besar": false
+ },
+ {
+  "kunci": "tembak|sepatu|aset < kapal-cepat-aru-62|tripo:sit (duduk)",
+  "no": 5,
+  "adegan": "tembak",
+  "bagian": "sepatu",
+  "benda": "aset < kapal-cepat-aru-62",
+  "gerak": "tripo:sit (duduk)",
+  "besar": false
+ }
+]
