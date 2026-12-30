@@ -9,8 +9,8 @@ kt = kata(R + '/output/mf/058-laut-aru/kata.js'); C = None
 k = lambda w, n=0, g=-.03: kt(w, n) + g
 tabung, tiga, bidik, tembak, siapa, malam, meja = k('your'), k('and'), k('theyve'), k('cant', 0, -.2), k('so'), k('its'), k('indonesia', 0, -.05)
 muatan, suar, yos, macan, balik, putar = k('three', 0, -.05), k('and', 5, -.05), k('man', 0, -.12), k('hes'), k('so', 1), k('but')
-SLa, SLb = kt('turning') + .52, kt('dutch', 1) - .14
-arah, akhir, TOTAL = k('so', 2), kt('her') + .40, kt('her') + 3.9; NYALA, HABIS = kt('lit') - .12, kt('all') - .25
+SLa, SLb = kt('turning') + .52, kt('turning') + 2.71
+TOTAL = kt('turning') + 4.12; NYALA, HABIS = kt('lit') - .12, kt('all') - .25
 C = Campur(TOTAL)
 def kc(a, z, v=1., b=1): mesin_kapal(C, a, z, v, b); C(a, belah(z - a, b + 7), .42 * v, .1)                  # kapal cepat melaju: mesin + air dibelah
 def meriam_dt(t, v=1., p=0., b=1): meriam_tank(C, t, v, p, b, 1.6); C(t + .08, gedebuk(b + 5, 38, .4), .7 * v, p)   # meriam kubah kapal perusak
@@ -51,13 +51,9 @@ C(balik + 1.2, meriam_jauh(153, 1.3), 1.0, .3, .35); C(balik + 2.2, meriam_jauh(
 kc(putar, SLa, .75, 160); C(putar, angin(SLa - putar, 163, .8), .5); [C(putar + .2 + .5 * i, denting(164, (520, 1040), .12), .22, 0, .3) for i in range(int((SLa - putar - .2) / .5))]
 # 15 gerak lambat: haluan menyapu ke arah dua perusak
 waktu_melambat(C, SLa, 1.1, 170); C(SLa, saring(mesin(SLb - SLa, 171, rpm=lambda u: .4 + .25 * np.exp(-u * 6)), None, 260), 1.2, 0, .12); C(SLa, saring(belah(SLb - SLa, 172), None, 700), .7, -.1, .2); jantung_lambat(C, SLa, SLb, .75, 173); C(SLa + .3, derit_baja(1.6, 174, 38), .4, 0, .2)
-# 16 perwira Belanda: normal lagi tepat di tembakan
-C.redam(SLb - .06, .08, .2); meriam_dt(SLb + .02, .55, -.3, 180); mesin_kapal(C, SLb, arah, .7, 184); C(SLb, angin(arah - SLb, 187, .4), .5); C(kt('shes'), gedebuk(188, 60, .2), .8, 0, .15, 'teropong turun'); C(kt('shes') + .05, tarik_napas(189, .7), .5, .1, .05)
-# 17 semua laras berputar
-mesin_kapal(C, arah, akhir, .7, 190); putar_menara(C, arah + .05, arah + 1.0, .75, 191); putar_menara(C, arah + .17, arah + 1.2, .6, 193); putar_menara(C, arah + .3, arah + 1.4, .5, 195)
-# 18 sendirian: mesinnya sendiri, dua kapal menghilang; tiga kilatan
-C(akhir, mesin(TOTAL - akhir, 200) * np.linspace(1, .25, N(TOTAL - akhir)), .95, 0, .08); C(akhir, laut(TOTAL - akhir, 201, 1.), .45); C(akhir, angin(TOTAL - akhir, 202, .6) * np.linspace(1, .4, N(TOTAL - akhir)), .55); C(akhir, saring(mesin(2.2, 203), None, 700) * np.linspace(.8, 0, N(2.2)), .5, .5, .3, 'dua kapal menjauh')
-[C(akhir + .5 + .62 * i, jantung(204), .7) for i in range(3)]; [meriam_dt(akhir + d, v, 0, 205 + 7 * i) for i, (d, v) in enumerate(((2.35, 1.1), (2.75, .9), (3.05, .6)))]
+# penutup: waktu normal lagi, haluan lurus ke dua perusak; dua-duanya menembak, lalu semuanya memudar
+d = TOTAL - SLb; redup = np.linspace(1.1, .15, N(d)); C.redam(SLb - .06, .08, .2); meriam_dt(SLb + .02, 1.05, .25, 180); meriam_dt(SLb + .22, .9, -.25, 187); meriam_dt(SLb + .55, .8, .25, 194)
+C(SLb, mesin(d, 184) * redup, 1.0, 0, .08); C(SLb, belah(d, 185) * redup, .75, .1); tiang_air(C, SLb + .30, .9, -.4, 200, 1.6); tiang_air(C, SLb + .72, .75, .4, 201, 1.6)
 [C.redam(t - .04, .34, .32) for t in (1.9, 7.0, 9.6, 10.3)]   # empat kata "you" yang pelan
 C.minggir(R + '/output/mf/058-laut-aru/kata.js', 13.)
 C.simpan(sys.argv[1])

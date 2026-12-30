@@ -1,5 +1,5 @@
 {
- "_": "058 Laut Aru. Awak kapal cepat: pelautIndonesia, hanya warna dan topi. Prajurit: tentara45 berseragam hijau 1962. Pelaut Belanda: pelautAsing. Tanpa lambang. ys = Yos Sudarso, hanya dari belakang.",
+ "_": "058 Laut Aru. Awak kapal cepat: pelautIndonesia, hanya warna dan topi. Prajurit: tentara45 berseragam hijau 1962. Tanpa lambang. ys = Yos Sudarso, hanya dari belakang.",
  "raut": [
   "neutral",
   "worried",
@@ -65,22 +65,6 @@
       0.2,
       1.2,
       0.42
-     ]
-    }
-   }
-  ],
-  "teropong": [
-   "tripo:idle",
-   0,
-   5,
-   "stern",
-   10,
-   {
-    "pegang": {
-     "tangan": [
-      0.085,
-      1.4,
-      0.27
      ]
     }
    }
@@ -243,38 +227,6 @@
    },
    "klip": [
     "gagang"
-   ]
-  },
-  "bl": {
-   "resep": "pelautAsing-2",
-   "ubah": {
-    "baju": "#27303f",
-    "celana": "#232b38",
-    "kaos": "#e8e4d8",
-    "topi": "pet",
-    "warnaTopi": "#ece8da",
-    "pitaTopi": "#1b1f2a",
-    "kumis": null,
-    "janggut": null,
-    "gaya": "rapi"
-   },
-   "klip": [
-    "teropong",
-    "diam",
-    "kaget"
-   ]
-  },
-  "bb": {
-   "resep": "pelautAsing-3",
-   "ubah": {
-    "baju": "#2c3a5a",
-    "celana": "#26324c",
-    "kaos": "#e8e4d8"
-   },
-   "klip": [
-    "toleh",
-    "diam",
-    "kaget"
    ]
   },
   "p1": {

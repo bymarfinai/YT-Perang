@@ -1,6 +1,6 @@
 {
  "skala": 1,
- "sidik": "bf6e7a4e769ec5eada8900f12a94736bbce71432f6b2ecfec4065177b86fc802",
+ "sidik": "6534afb21a28d063e90dcb7309946d63b637b270fe47be5179f039780e9b398a",
  "adegan": [
   {
    "ad": "1 hook",
@@ -418,58 +418,6 @@
    "tangan": {
     "kanan": 0,
     "kiri": 0
-   }
-  },
-  {
-   "ad": "18 akhir",
-   "orang": "sm",
-   "gerak": "kemudi",
-   "ok": true,
-   "tetap": true,
-   "x": -0.008,
-   "y": 6.55,
-   "z": 6.837,
-   "ry": 0,
-   "turun": 0,
-   "tekuk": 0,
-   "masuk": [],
-   "tangan": {
-    "kanan": 0.010075680998473155,
-    "kiri": 0.008372875662038357
-   }
-  },
-  {
-   "ad": "18 akhir",
-   "orang": "km",
-   "gerak": "diam",
-   "ok": true,
-   "tetap": true,
-   "x": -1.16,
-   "y": 6.55,
-   "z": 7.305,
-   "ry": 0.122,
-   "turun": 0,
-   "tekuk": 0.095,
-   "masuk": [],
-   "tangan": {
-    "kanan": 0.011188309956517817
-   }
-  },
-  {
-   "ad": "18 akhir",
-   "orang": "pg",
-   "gerak": "diam",
-   "ok": true,
-   "tetap": true,
-   "x": 1.182,
-   "y": 6.55,
-   "z": 6.2,
-   "ry": 0,
-   "turun": 0,
-   "tekuk": 0,
-   "masuk": [],
-   "tangan": {
-    "kiri": 0.006425978749394989
    }
   }
  ]

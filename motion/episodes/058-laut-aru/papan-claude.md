@@ -1,8 +1,8 @@
-# 058: papan versi Claude, 52 detik (Tahap 1 dan 2, 29 Des 2026)
+# 058: papan versi Claude, 47 detik (dipotong user sampai adegan 15, 30 Des 2026)
 
 Dibuat dari nol; versi 058 lama tidak dibuka. Rencana per adegan, kamera, dan orang: `rencana.md`. Lanjutannya: `lanjut.md`.
 
-- Gambar pembuka (juru mudi, dua perusak mendekat di belakangnya) dibalas gambar penutup (sudut yang sama, dua kapal teman menghilang).
+- Gambar pembuka (juru mudi, dua perusak mendekat di belakangnya) dibalas gambar penutup: dua perusak yang sama sekarang tepat di depan haluan.
 - Sebab Matjan Tutul terus berbelok masih diperdebatkan: gambar tidak memihak. Tidak ada tangan yang memutar kemudi dan tidak ada kemudi rusak.
 - Yos Sudarso hanya dari belakang; seragam polos tanpa tanda. Warna seragamnya perkiraan.
 

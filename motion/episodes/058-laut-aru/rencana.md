@@ -1,12 +1,12 @@
 # 058 · Three Boats at Arafura · rencana (versi 50 detik)
 
-Narator berhenti di "...aim everything at her" (dipilih user, 29 Des 2026): suara 48,2 dtk, video sekitar 52 dtk. Gambar tidak memihak soal sebab kapal terus berbelok: kemudi tidak pernah terlihat diputar atau rusak.
+Narator berhenti di "...just keeps on turning" (dipotong user 30 Des 2026, sebelumnya sampai adegan 18): suara 43,2 dtk, video sekitar 47 dtk. Gambar tidak memihak soal sebab kapal terus berbelok: kemudi tidak pernah terlihat diputar atau rusak.
 
 - Benda pengikat: lingkaran cahaya suar. Tiap kali dilihat artinya lain: menemukan kita, mengurung bertiga, ditinggalkan dua kapal, dimasuki lagi oleh satu kapal.
-- Gambar pertama ↔ terakhir: muka juru mudi dengan dua kapal perusak di belakangnya ↔ muka yang sama, sudut yang sama, di belakangnya kosong karena dua temannya sudah lolos dan bahayanya sekarang di depan.
+- Gambar pertama ↔ terakhir: dua kapal perusak mengejar di belakang juru mudi ↔ dua kapal perusak yang sama tepat di depan haluan; yang tadinya lari sekarang menghadap.
 - Palet dan titik balik: malam biru gelap (aman) ↔ kuning suar (ketahuan); titik balik di "lit them up".
 - Yang habis: cahaya di sekitar dua kapal yang lolos di adegan 14; Matjan Tutul tetap di dalam lingkaran. Angka jaraknya dibuang waktu merakit: itu cuma jarak di layar, bukan data sejarah.
-- Puncak dan gerak lambat: sesudah "keeps on turning" (43,1–45,4 dtk), haluan menyapu cakrawala sampai dua kapal perusak tepat di depannya.
+- Puncak dan gerak lambat: sesudah "keeps on turning" (43,1–45,3 dtk), haluan menyapu cakrawala sampai dua kapal perusak tepat di depannya; 1,4 dtk terakhir waktu normal, dua-duanya menembak, lalu gelap.
 
 | # | Kalimat | Jenis gambar | Yang dilihat (satu hal) | Awal → akhir (kata kerja) | Dtk | Kamera ada di mana | Tangan memegang apa | Yang berubah (keadaan) | Kejadian kunci di lembar kasar | Resep kamera | Resep suasana |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -24,10 +24,7 @@ Narator berhenti di "...aim everything at her" (dipilih user, 29 Des 2026): suar
 | 12 | He's on the Matjan Tutul. And the shells are already coming in. | besar melawan kecil | satu kapal diapit tiang air | melaju tenang → dikurung tembakan | 4,4 | tepat di atas kapal | - | kapal melaju di air mulus → tiang air naik di kiri, kanan, lalu persis di sampingnya | kapal dari atas, tiang-tiang air di sekelilingnya | tegakLurus | malam-laut |
 | 13 | So all three boats turn around. Two of them get away from the light. | ikut kapal yang lari | kapal yang tertinggal di dalam cahaya | berbalik bertiga → satu tertinggal di cahaya | 4,3 | di atas rumah geladak kapal kedua, melihat ke buritan | memeluk lutut | bertiga di dalam cahaya → kapal ini masuk gelap, kapal ketiga ikut, Matjan Tutul tinggal kecil di lingkaran terang | buritan dan jejaknya, satu kapal kecil di lingkaran cahaya | atasEkor | malam-laut |
 | 14 | But the Matjan Tutul just keeps on turning. | tulisan di laut | satu jejak buih yang melengkung | sejajar dengan yang lain → berbelok sendiri | 2,9 | tepat di atas laut | - | tiga jejak sejajar keluar dari cahaya → dua lurus, satu melingkar balik ke tengah cahaya | dua jejak lurus dan satu jejak melingkar | tegakLurus | malam-laut |
-| 15 | (gerak lambat sesudah turning) | dari mata pelakunya | haluan yang berputar sampai menghadap dua kapal perusak | laut kosong → dua kapal perusak tepat di depan haluan | 2,2 | di mata seorang awak anjungan | pinggir dinding anjungan | haluan menghadap laut gelap yang kosong → cakrawala menyapu, dua kapal perusak masuk tepat di depan haluan | haluan, percikan air tertahan, dua kapal perusak di depan | mataPelaku | malam-laut |
-| 16 | The Dutch think she's attacking, | muka bereaksi | muka perwira Belanda waktu teropongnya turun | tenang mengamati → terkejut | 1,7 | di luar dinding sayap anjungan kapal perusak, sejengkal dari teropong | teropong | mata tersembunyi di balik teropong → teropong turun, matanya terbelalak | perwira menurunkan teropong, pelaut di sebelahnya kaget | baru: muka di balik teropong dari luar dinding anjungan, library hanya punya muka di balik kaca jarum | malam-laut |
-| 17 | so they aim everything at her. | besar | semua laras berputar ke lensa | laras ke segala arah → semua lurus ke kita | 2,0 | di depan haluan kapal perusak, setinggi larasnya | - | meriam menghadap samping → semua laras di dua kapal lurus ke lensa | mulut-mulut laras mengarah ke lensa | baru: laras berputar sampai lurus ke lensa, resep laras yang ada selalu menempel di laras | malam-laut |
-| 18 | (gambar penutup) | senyap | muka juru mudi, tempat yang sama dengan pembuka | dikejar bertiga → sendirian | 3,5 | di depan kaca anjungan, sudut yang sama dengan adegan 1 | roda kemudi (di bawah bingkai) | di belakangnya masih ada dua jejak teman → jejaknya hilang ditelan gelap, mukanya makin putih oleh cahaya dari depan | muka juru mudi yang sama, laut di belakangnya kosong | depanMenoleh | malam-laut |
+| 15 | (gerak lambat sesudah turning) | dari mata pelakunya | haluan yang berputar sampai menghadap dua kapal perusak | laut kosong → dua kapal perusak tepat di depan haluan, menembak | 3,6 | di mata seorang awak anjungan | pinggir dinding anjungan | haluan menghadap laut gelap yang kosong → cakrawala menyapu, dua kapal perusak masuk tepat di depan haluan | haluan, percikan air tertahan, dua kapal perusak di depan | mataPelaku | malam-laut |
 
 | Orang | Adegan | Gerak | Tempat | Yang dipegang / di dekatnya |
 |---|---|---|---|---|
@@ -57,11 +54,5 @@ Narator berhenti di "...aim everything at her" (dipilih user, 29 Des 2026): suar
 | - | 14 | - | - | - |
 | km | 15 | diam pegang | sempit: kapal-cepat-aru-62 berdiri[1] | pinggir dinding |
 | gd | 15 | gagang pegang | sempit: kapal-cepat-aru-62 berdiri[4] | badan meriam |
-| bl | 16 | teropong pegang | luas sayap anjungan kapal perusak | teropong |
-| bb | 16 | toleh | luas sayap anjungan kapal perusak | - |
-| - | 17 | - | - | - |
-| sm | 18 | kemudi pegang | sempit: kapal-cepat-aru-62 berdiri[0] | roda kemudi |
-| km | 18 | diam pegang | sempit: kapal-cepat-aru-62 berdiri[1] | pinggir dinding |
-| pg | 18 | diam pegang | sempit: kapal-cepat-aru-62 berdiri[2] | pinggir dinding |
 
-Potret detail Tahap 2 (29 Des 2026): adegan 1–18 ✓. Beda dari tabel: di adegan 10 tangan tidak menutup dahi; badan semua orang ikut goyangan kapal.
+Potret detail Tahap 2 (29 Des 2026): adegan 1–15 ✓ (16–18 dibuang). Beda dari tabel: di adegan 10 tangan tidak menutup dahi; badan semua orang ikut goyangan kapal.
