@@ -1,0 +1,304 @@
+{
+ "orang": {
+  "md": {
+   "tinggi": 1.68
+  },
+  "t1": {
+   "tinggi": 1.68
+  },
+  "t3": {
+   "tinggi": 1.68
+  },
+  "g1": {
+   "tinggi": 1.68
+  },
+  "g2": {
+   "tinggi": 1.68
+  },
+  "g3": {
+   "tinggi": 1.68
+  }
+ },
+ "adegan": [
+  {
+   "ad": "3 makan",
+   "orang": "g3",
+   "gerak": "dudukMakan",
+   "tempat": "ruang-makan-penjaga-45",
+   "dekat": [
+    -1.6,
+    0.05
+   ],
+   "hadap": 0,
+   "lantai": 0.055,
+   "geser": 0.14,
+   "putar": 5,
+   "kanan": {
+    "titik": [
+     -1.73,
+     0.9,
+     0.4
+    ]
+   },
+   "kiri": {
+    "titik": [
+     -1.4,
+     0.81,
+     0.4
+    ],
+    "telapak": [
+     0,
+     -1,
+     0
+    ]
+   }
+  },
+  {
+   "ad": "3 makan",
+   "orang": "g1",
+   "gerak": "dudukMakan",
+   "tempat": "ruang-makan-penjaga-45",
+   "dekat": [
+    -0.9,
+    0.05
+   ],
+   "hadap": 0,
+   "lantai": 0.055,
+   "geser": 0.14,
+   "putar": 5,
+   "kanan": {
+    "titik": [
+     -1.03,
+     0.9,
+     0.4
+    ]
+   },
+   "kiri": {
+    "titik": [
+     -0.7,
+     0.81,
+     0.4
+    ],
+    "telapak": [
+     0,
+     -1,
+     0
+    ]
+   }
+  },
+  {
+   "ad": "3 makan",
+   "orang": "g2",
+   "gerak": "dudukMakan",
+   "tempat": "ruang-makan-penjaga-45",
+   "dekat": [
+    -2.3,
+    0.05
+   ],
+   "hadap": 0,
+   "lantai": 0.055,
+   "geser": 0.14,
+   "putar": 5,
+   "kanan": {
+    "titik": [
+     -2.43,
+     0.9,
+     0.4
+    ]
+   },
+   "kiri": {
+    "titik": [
+     -2.1,
+     0.81,
+     0.4
+    ],
+    "telapak": [
+     0,
+     -1,
+     0
+    ]
+   }
+  },
+  {
+   "ad": "10 jauh",
+   "orang": "g3",
+   "gerak": "dudukMakan",
+   "tempat": "ruang-makan-penjaga-45",
+   "dekat": [
+    0.9,
+    0.05
+   ],
+   "hadap": 0,
+   "lantai": 0.055,
+   "geser": 0.14,
+   "putar": 5,
+   "kanan": {
+    "titik": [
+     0.77,
+     0.9,
+     0.4
+    ]
+   },
+   "kiri": {
+    "titik": [
+     1.1,
+     0.81,
+     0.4
+    ],
+    "telapak": [
+     0,
+     -1,
+     0
+    ]
+   }
+  },
+  {
+   "ad": "10 jauh",
+   "orang": "g2",
+   "gerak": "diam",
+   "tempat": "ruang-makan-penjaga-45",
+   "dekat": [
+    0.4,
+    1.98
+   ],
+   "hadap": 0,
+   "lantai": 0.02,
+   "geser": 0.14,
+   "putar": 5
+  },
+  {
+   "ad": "11 mesin",
+   "orang": "g1",
+   "gerak": "dudukMakan",
+   "tempat": "ruang-makan-penjaga-45",
+   "dekat": [
+    -0.9,
+    0.05
+   ],
+   "hadap": 0,
+   "lantai": 0.055,
+   "geser": 0.14,
+   "putar": 5,
+   "kanan": {
+    "titik": [
+     -1.03,
+     0.9,
+     0.4
+    ]
+   },
+   "kiri": {
+    "titik": [
+     -0.7,
+     0.81,
+     0.4
+    ],
+    "telapak": [
+     0,
+     -1,
+     0
+    ]
+   }
+  },
+  {
+   "ad": "11 mesin",
+   "orang": "g2",
+   "gerak": "dudukMakan",
+   "tempat": "ruang-makan-penjaga-45",
+   "dekat": [
+    0.84,
+    0.05
+   ],
+   "hadap": 0,
+   "lantai": 0.095,
+   "geser": 0.14,
+   "putar": 5,
+   "kanan": {
+    "titik": [
+     0.77,
+     0.9,
+     0.4
+    ]
+   },
+   "kiri": {
+    "titik": [
+     1.1,
+     0.81,
+     0.4
+    ],
+    "telapak": [
+     0,
+     -1,
+     0
+    ]
+   }
+  },
+  {
+   "ad": "13 macet",
+   "orang": "md",
+   "gerak": "setir",
+   "tempat": "kokpit-pengebom-hidung-kaca-45",
+   "dekat": [
+    0.34,
+    1.05
+   ],
+   "hadap": 0,
+   "lantai": 0.27,
+   "geser": 0.14,
+   "putar": 5,
+   "kanan": {
+    "titik": [
+     0.14,
+     0.95,
+     1.48
+    ],
+    "sumbu": [
+     0,
+     1,
+     0
+    ],
+    "tebal": 0.016
+   },
+   "kiri": {
+    "titik": [
+     0.46,
+     0.95,
+     1.48
+    ],
+    "sumbu": [
+     0,
+     1,
+     0
+    ],
+    "tebal": 0.016
+   }
+  },
+  {
+   "ad": "13 macet",
+   "orang": "t1",
+   "gerak": "dorong",
+   "tempat": "kokpit-pengebom-hidung-kaca-45",
+   "dekat": [
+    0,
+    0.42
+   ],
+   "hadap": 0,
+   "lantai": 0.33,
+   "geser": 0.14,
+   "putar": 10,
+   "kiri": {
+    "titik": [
+     0.2,
+     1.375,
+     0.83
+    ]
+   },
+   "kanan": {
+    "titik": [
+     -0.1,
+     1.12,
+     0.64
+    ]
+   }
+  }
+ ]
+}

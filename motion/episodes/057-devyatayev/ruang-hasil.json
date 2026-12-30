@@ -1,0 +1,156 @@
+{
+ "skala": 1,
+ "sidik": "e413e51e751490d6417ff62e4cdf5fb0765d662a51eb458019349f03384806ba",
+ "adegan": [
+  {
+   "ad": "3 makan",
+   "orang": "g3",
+   "gerak": "dudukMakan",
+   "ok": true,
+   "x": -1.6,
+   "y": 0.055,
+   "z": 0.05,
+   "ry": 0,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {
+    "kanan": 0,
+    "kiri": 0
+   }
+  },
+  {
+   "ad": "3 makan",
+   "orang": "g1",
+   "gerak": "dudukMakan",
+   "ok": true,
+   "x": -0.9,
+   "y": 0.055,
+   "z": 0.05,
+   "ry": 0,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {
+    "kanan": 0,
+    "kiri": 0
+   }
+  },
+  {
+   "ad": "3 makan",
+   "orang": "g2",
+   "gerak": "dudukMakan",
+   "ok": true,
+   "x": -2.3,
+   "y": 0.055,
+   "z": 0.05,
+   "ry": 0,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {
+    "kanan": 0,
+    "kiri": 0
+   }
+  },
+  {
+   "ad": "10 jauh",
+   "orang": "g3",
+   "gerak": "dudukMakan",
+   "ok": true,
+   "x": 0.9,
+   "y": 0.055,
+   "z": 0.05,
+   "ry": 0,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {
+    "kanan": 0,
+    "kiri": 0
+   }
+  },
+  {
+   "ad": "10 jauh",
+   "orang": "g2",
+   "gerak": "diam",
+   "ok": true,
+   "x": 0.4,
+   "y": 0.02,
+   "z": 1.98,
+   "ry": 0,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {}
+  },
+  {
+   "ad": "11 mesin",
+   "orang": "g1",
+   "gerak": "dudukMakan",
+   "ok": true,
+   "x": -0.9,
+   "y": 0.055,
+   "z": 0.05,
+   "ry": 0,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {
+    "kanan": 0,
+    "kiri": 0
+   }
+  },
+  {
+   "ad": "11 mesin",
+   "orang": "g2",
+   "gerak": "dudukMakan",
+   "ok": true,
+   "x": 0.84,
+   "y": 0.095,
+   "z": 0.05,
+   "ry": 0,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {
+    "kanan": 0,
+    "kiri": 0
+   }
+  },
+  {
+   "ad": "13 macet",
+   "orang": "md",
+   "gerak": "setir",
+   "ok": true,
+   "x": 0.339,
+   "y": 0.27,
+   "z": 1.173,
+   "ry": 0,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {
+    "kanan": 0,
+    "kiri": 0
+   }
+  },
+  {
+   "ad": "13 macet",
+   "orang": "t1",
+   "gerak": "dorong",
+   "ok": true,
+   "x": 0,
+   "y": 0.33,
+   "z": 0.42,
+   "ry": 0,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {
+    "kanan": 0,
+    "kiri": 0
+   }
+  }
+ ]
+}
