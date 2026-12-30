@@ -56,5 +56,7 @@
     "barang-drum-olive": "assets/forma/barang-drum-olive.glb",
     "barang-palet": "assets/forma/barang-palet.glb",
     "barang-kardus": "assets/forma/barang-kardus.glb"
-  }
+  },
+  "hold": true,
+  "arsip": "Diarsipkan user 30 Des 2026: tidak dipakai lagi. Jangan dirender, direvisi, atau diunggah kecuali user meminta."
 }

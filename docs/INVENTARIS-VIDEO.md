@@ -6,9 +6,9 @@ Didata 30 Des 2026 dari `main` (`e79f312`), cabang episode, riwayat sesi cloud, 
 |---|---:|---|
 | Siap upload | 14 | 039, 041–053 |
 | Siap render | 4 | 056–059 |
-| Menunggu user | 24 | 054, 055, 001–014, 016–023 |
-| Belum selesai | 17 | 024–028, 030–038 (suara belum ada), 060–062 (baru naskah) |
-| Ditahan / disimpan | 3 | 015, 029, 040 |
+| Menunggu user | 2 | 054, 055 |
+| Belum selesai | 3 | 060–062 (baru naskah) |
+| Arsip | 39 | 001–038 dan 040, keputusan user 30 Des 2026: tidak dipakai lagi |
 | Sudah tayang | tidak ketahuan | tidak ada catatan upload di repo maupun di sesi yang terbaca |
 
 ## Batas pendataan
@@ -59,7 +59,10 @@ Sudah di `main` lengkap dengan suara, tidak ada kesalahan wajib di gerbang cek, 
 | 055 | Ninety Minutes of Fire | 38,1 + 34,8 dtk | Menunggu user | `af34b4b3`, sudah di `main` sebagai dua video ("merge ke main yg dipisah jadi 2 dongg", 29 Des). Sudut baru adegan 4 di Bagian 2 belum dijawab cocok atau tidak | [Bagian 1](https://claude.ai/artifact/FCzKs73MswBK4SYuVxEG8t) · [Bagian 2](https://claude.ai/artifact/ErxZX5wsj5MLUim7YB7CoV) | Jawab soal sudut itu, lalu render dua berkas. Bagian 1 berhenti 0,5 dtk sesudah kata terakhir; Bagian 2 mulai tanpa pengantar |
 | 054 | How Many Can You Fit? | 62,1 dtk | Menunggu user | User: "Tutup versi ini" (29 Des). Masih di cabang `claude/eps-054-lightoller-dunkirk`, belum di `main`. Nilai juri 8,2, di bawah target 9 | [buka](https://claude.ai/artifact/2PEkz4RR3wSd2HVpfLrUcq) | Putuskan digabung dan dirender, atau dibiarkan |
 
-### 001–014 dan 016–023
+### 001–014 dan 016–023: diarsipkan user 30 Des 2026
+
+Tidak dirender dan tidak diunggah. Isi di bawah ini catatan keadaan sebelum diarsipkan.
+
 Semua bersuara (Tigor) dan sudah di `main` dalam dua versi. Yang dipakai di sini versi motion, karena user memilih pindah ke gaya itu untuk 001–023. MP4 tidak ketemu, baik versi lama maupun motion.
 
 Tiga hal yang membuatnya belum masuk "siap render":
@@ -95,6 +98,9 @@ Langkah berikutnya sama untuk semua: user memutuskan dirender apa adanya, atau d
 | 023 | Project Stargate: Mata-Mata Paranormal Amerika | 75,2 dtk | Menunggu user | tidak ada catatan persetujuan | [buka](https://claude.ai/artifact/7ch6g33CyYb5uwAFsYvma3) |
 
 ## Belum selesai
+
+024–028 dan 030–038 di tabel ini sudah **diarsipkan** user 30 Des 2026; yang masih berjalan hanya 060–062.
+
 `voice.mp3` 024–038 semuanya hening (−91 dB), jadi durasinya masih perkiraan. Langkah berikutnya: putuskan masih mau dilanjutkan atau tidak, dengan suara siapa.
 
 | No | Judul | Durasi | Status | Bukti | Pratinjau |
@@ -117,7 +123,7 @@ Langkah berikutnya sama untuk semua: user memutuskan dirender apa adanya, atau d
 | 061 | Kapal nelayan Krait | ±68 dtk | Belum selesai | baru naskah, menunggu dibaca user (`docs/NASKAH-060-062.md` di `claude/cool-newton-efx07v`) | – |
 | 062 | Kapal selam Growler | ±75 dtk | Belum selesai | baru naskah, menunggu dibaca user (`docs/NASKAH-060-062.md` di `claude/cool-newton-efx07v`) | – |
 
-## Ditahan / disimpan
+## 015, 029, 040: diarsipkan user 30 Des 2026
 
 | No | Judul | Durasi | Status | Bukti | Pratinjau | Langkah berikutnya |
 |---|---|---:|---|---|---|---|

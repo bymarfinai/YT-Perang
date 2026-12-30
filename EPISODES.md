@@ -1,58 +1,69 @@
 # Daftar Episode
 
-Target: **360 episode** · dibuat: **47** · idea: 0 · script: 7 · voiced: 0 · built: 15 · ready: 23 · rendered: 0 · posted: 0 · ditahan: 2
+Target: **360 episode** · dibuat: **58** · idea: 0 · script: 18 · voiced: 0 · built: 15 · ready: 23 · rendered: 0 · posted: 0 · arsip: 38
 
 Status: `idea` → `script` → `voiced` → `built` → `ready` → `rendered` → `posted`
 
 | No | Episode | Judul | Status | Durasi | MP4 lokal |
 |---:|---|---|---|---:|:-:|
-| 001 | `001-czech-hedgehog` | Czech Hedgehog: senjata anti-tank yang nggak dipaku ke tanah | ready | 67.3 s |  |
-| 002 | `002-ghost-army` | Ghost Army: tank karet yang menipu musuh | ready | 70.7 s |  |
-| 003 | `003-great-panjandrum` | Great Panjandrum: roda roket yang lepas kendali | ready | 70.4 s |  |
-| 004 | `004-ghost-tape-no-10` | Ghost Tape No. 10: Tentara yang Menyerang Pakai Suara Hantu | ready |  |  |
-| 005 | `005-project-azorian` | Project Azorian: Kapal Tambang Palsu Pencuri Kapal Selam | ready |  |  |
-| 006 | `006-emu-war` | Emu War: Australia Perang Lawan Burung dan Kalah | ready |  |  |
-| 007 | `007-pulau-run-manhattan` | Pulau Run: Ditukar dengan Manhattan | ready |  |  |
-| 008 | `008-kryptos` | Kryptos: Kode CIA yang Jawabannya Ketemu di Arsip | ready |  |  |
-| 009 | `009-f-117-nighthawk` | F-117: Pesawat Siluman Kotak-Kotak | ready |  |  |
-| 010 | `010-bom-kelelawar` | Bom Kelelawar: Pangkalan Sendiri yang Terbakar | ready |  |  |
-| 011 | `011-u2-dan-ufo` | U-2: Pesawat Mata-Mata yang Dikira UFO | ready |  |  |
-| 012 | `012-operation-northwoods` | Operation Northwoods: Rencana Serangan Palsu 1962 | ready |  |  |
-| 013 | `013-peta-kabur-monopoly` | Monopoly: Peta Kabur untuk Tawanan Perang | ready |  |  |
-| 014 | `014-project-pigeon` | Project Pigeon: Rudal yang Dikemudikan Merpati | ready |  |  |
-| 015 | `015-wojtek-beruang-tentara` | Wojtek: Beruang yang Jadi Tentara | ⛔ DITAHAN · ready |  |  |
-| 016 | `016-chicken-tax` | Chicken Tax: Perang Ayam yang Bikin Pikap Mahal | ready |  |  |
-| 017 | `017-sr71-blackbird` | SR-71 Blackbird: Pesawat yang Sengaja Bocor | ready |  |  |
-| 018 | `018-project-habakkuk` | Project Habakkuk: Kapal Induk dari Es | ready |  |  |
-| 019 | `019-the-thing-great-seal` | The Thing: Hadiah Lambang Kayu yang Menyadap Dubes Amerika | ready |  |  |
-| 020 | `020-dazzle-camouflage` | Dazzle Camouflage: Kapal Perang Belang-Belang | ready |  |  |
-| 021 | `021-ekranoplan` | Ekranoplan: Monster Laut Kaspia | ready |  |  |
-| 022 | `022-terowongan-berlin` | Operation Gold: Terowongan Sadap yang Sudah Ketahuan dari Awal | ready | 77.5 s |  |
-| 023 | `023-project-stargate` | Project Stargate: Mata-Mata Paranormal Amerika | ready | 72.0 s |  |
-| 024 | `024-battle-of-los-angeles` | Battle of Los Angeles: Perang Lawan Musuh yang Tidak Ada | built · VO menyusul |  |  |
-| 025 | `025-cod-wars` | Cod Wars: Islandia Menang Lawan Angkatan Laut Inggris | built · VO menyusul |  |  |
-| 026 | `026-serangan-umum-1-maret` | Serangan Umum 1 Maret 1949: Enam Jam yang Membungkam Belanda | built · VO menyusul |  |  |
-| 027 | `027-meriam-gustav` | Schwerer Gustav: Meriam Raksasa yang Cuma Menembak Puluhan Kali | built · VO menyusul |  |  |
-| 028 | `028-kapal-selam-turtle` | Turtle 1775: Kapal Selam Pertama yang Digerakkan Engkol | built · VO menyusul |  |  |
-| 029 | `029-football-war` | Football War: Perang Seratus Jam Gara-gara Bola? | ⛔ DITAHAN · built |  |  |
-| 030 | `030-operation-paperclip` | Operation Paperclip: Roket ke Bulan dari Ilmuwan Musuh | built · VO menyusul |  |  |
-| 031 | `031-agen-garbo` | Agen Garbo: Mata-mata yang Dapat Medali dari Dua Pihak | built · VO menyusul |  |  |
-| 032 | `032-lowongan-sandi-tts` | Lowongan Pemecah Sandi Lewat TTS Koran | built · VO menyusul |  |  |
-| 033 | `033-kapal-vasa` | Kapal Vasa: Termegah, Tenggelam Sebelum Keluar Pelabuhan | built · VO menyusul |  |  |
-| 034 | `034-kapal-selam-whiskey` | 12 Kapal Selam Whiskey: Saat Indonesia Jadi Raja Bawah Laut | built · VO menyusul |  |  |
-| 035 | `035-perang-zanzibar` | Perang Zanzibar: 38 Menit, Tagihannya Datang Belakangan | built · VO menyusul |  |  |
-| 036 | `036-pesawat-colditz` | Pesawat Colditz: Kabur Lewat Atap Penjara | built · VO menyusul |  |  |
-| 037 | `037-operasi-woyla` | Operasi Woyla: Tiga Menit di Bangkok | built · VO menyusul |  |  |
-| 038 | `038-dead-hand` | Dead Hand: Sistem Kiamat yang Dirahasiakan | built · VO menyusul |  |  |
+| 001 | `001-czech-hedgehog` | Czech Hedgehog: senjata anti-tank yang nggak dipaku ke tanah | 📦 ARSIP · ready | 67.3 s |  |
+| 002 | `002-ghost-army` | Ghost Army: tank karet yang menipu musuh | 📦 ARSIP · ready | 70.7 s |  |
+| 003 | `003-great-panjandrum` | Great Panjandrum: roda roket yang lepas kendali | 📦 ARSIP · ready | 70.4 s |  |
+| 004 | `004-ghost-tape-no-10` | Ghost Tape No. 10: Tentara yang Menyerang Pakai Suara Hantu | 📦 ARSIP · ready |  |  |
+| 005 | `005-project-azorian` | Project Azorian: Kapal Tambang Palsu Pencuri Kapal Selam | 📦 ARSIP · ready |  |  |
+| 006 | `006-emu-war` | Emu War: Australia Perang Lawan Burung dan Kalah | 📦 ARSIP · ready |  |  |
+| 007 | `007-pulau-run-manhattan` | Pulau Run: Ditukar dengan Manhattan | 📦 ARSIP · ready |  |  |
+| 008 | `008-kryptos` | Kryptos: Kode CIA yang Jawabannya Ketemu di Arsip | 📦 ARSIP · ready |  |  |
+| 009 | `009-f-117-nighthawk` | F-117: Pesawat Siluman Kotak-Kotak | 📦 ARSIP · ready |  |  |
+| 010 | `010-bom-kelelawar` | Bom Kelelawar: Pangkalan Sendiri yang Terbakar | 📦 ARSIP · ready |  |  |
+| 011 | `011-u2-dan-ufo` | U-2: Pesawat Mata-Mata yang Dikira UFO | 📦 ARSIP · ready |  |  |
+| 012 | `012-operation-northwoods` | Operation Northwoods: Rencana Serangan Palsu 1962 | 📦 ARSIP · ready |  |  |
+| 013 | `013-peta-kabur-monopoly` | Monopoly: Peta Kabur untuk Tawanan Perang | 📦 ARSIP · ready |  |  |
+| 014 | `014-project-pigeon` | Project Pigeon: Rudal yang Dikemudikan Merpati | 📦 ARSIP · ready |  |  |
+| 015 | `015-wojtek-beruang-tentara` | Wojtek: Beruang yang Jadi Tentara | 📦 ARSIP · ready |  |  |
+| 016 | `016-chicken-tax` | Chicken Tax: Perang Ayam yang Bikin Pikap Mahal | 📦 ARSIP · ready |  |  |
+| 017 | `017-sr71-blackbird` | SR-71 Blackbird: Pesawat yang Sengaja Bocor | 📦 ARSIP · ready |  |  |
+| 018 | `018-project-habakkuk` | Project Habakkuk: Kapal Induk dari Es | 📦 ARSIP · ready |  |  |
+| 019 | `019-the-thing-great-seal` | The Thing: Hadiah Lambang Kayu yang Menyadap Dubes Amerika | 📦 ARSIP · ready |  |  |
+| 020 | `020-dazzle-camouflage` | Dazzle Camouflage: Kapal Perang Belang-Belang | 📦 ARSIP · ready |  |  |
+| 021 | `021-ekranoplan` | Ekranoplan: Monster Laut Kaspia | 📦 ARSIP · ready |  |  |
+| 022 | `022-terowongan-berlin` | Operation Gold: Terowongan Sadap yang Sudah Ketahuan dari Awal | 📦 ARSIP · ready | 77.5 s |  |
+| 023 | `023-project-stargate` | Project Stargate: Mata-Mata Paranormal Amerika | 📦 ARSIP · ready | 72.0 s |  |
+| 024 | `024-battle-of-los-angeles` | Battle of Los Angeles: Perang Lawan Musuh yang Tidak Ada | 📦 ARSIP · built |  |  |
+| 025 | `025-cod-wars` | Cod Wars: Islandia Menang Lawan Angkatan Laut Inggris | 📦 ARSIP · built |  |  |
+| 026 | `026-serangan-umum-1-maret` | Serangan Umum 1 Maret 1949: Enam Jam yang Membungkam Belanda | 📦 ARSIP · built |  |  |
+| 027 | `027-meriam-gustav` | Schwerer Gustav: Meriam Raksasa yang Cuma Menembak Puluhan Kali | 📦 ARSIP · built |  |  |
+| 028 | `028-kapal-selam-turtle` | Turtle 1775: Kapal Selam Pertama yang Digerakkan Engkol | 📦 ARSIP · built |  |  |
+| 029 | `029-football-war` | Football War: Perang Seratus Jam Gara-gara Bola? | 📦 ARSIP · built |  |  |
+| 030 | `030-operation-paperclip` | Operation Paperclip: Roket ke Bulan dari Ilmuwan Musuh | 📦 ARSIP · built |  |  |
+| 031 | `031-agen-garbo` | Agen Garbo: Mata-mata yang Dapat Medali dari Dua Pihak | 📦 ARSIP · built |  |  |
+| 032 | `032-lowongan-sandi-tts` | Lowongan Pemecah Sandi Lewat TTS Koran | 📦 ARSIP · built |  |  |
+| 033 | `033-kapal-vasa` | Kapal Vasa: Termegah, Tenggelam Sebelum Keluar Pelabuhan | 📦 ARSIP · built |  |  |
+| 034 | `034-kapal-selam-whiskey` | 12 Kapal Selam Whiskey: Saat Indonesia Jadi Raja Bawah Laut | 📦 ARSIP · built |  |  |
+| 035 | `035-perang-zanzibar` | Perang Zanzibar: 38 Menit, Tagihannya Datang Belakangan | 📦 ARSIP · built |  |  |
+| 036 | `036-pesawat-colditz` | Pesawat Colditz: Kabur Lewat Atap Penjara | 📦 ARSIP · built |  |  |
+| 037 | `037-operasi-woyla` | Operasi Woyla: Tiga Menit di Bangkok | 📦 ARSIP · built |  |  |
+| 038 | `038-dead-hand` | Dead Hand: Sistem Kiamat yang Dirahasiakan | 📦 ARSIP · built |  |  |
 | 039 | `039-lost-battalion` | The Lost Battalion: Shelled by Their Own Side | draft | 67.2 s |  |
 | 041 | `041-tanker-ohio` | The Tanker That Refused to Sink | draft | 65.0 s |  |
-| 042 | `042-old-666` | Old 666: The Bomber That Flew Straight | script · VO menyusul |  |  |
-| 043 | `043-uss-johnston` | USS Johnston vs the Biggest Battleship | script · VO menyusul |  |  |
-| 044 | `044-audie-murphy` | Audie Murphy on the Burning Tank Destroyer | script · VO menyusul |  |  |
-| 045 | `045-st-nazaire` | The Ship That Was a Bomb | script · VO menyusul |  |  |
-| 046 | `046-venturer-u864` | The Only Underwater Submarine Kill | script · VO menyusul |  |  |
-| 047 | `047-kv-raseiniai` | One Tank on the Road | script · VO menyusul |  |  |
-| 048 | `048-pulau-wake` | Wake Island: Hold Your Fire | script · VO menyusul |  |  |
+| 042 | `042-old-666` | Old 666: The Bomber That Flew Straight | script |  |  |
+| 043 | `043-uss-johnston` | USS Johnston vs the Biggest Battleship | script |  |  |
+| 044 | `044-audie-murphy` | Audie Murphy on the Burning Tank Destroyer | script |  |  |
+| 045 | `045-st-nazaire` | The Ship That Was a Bomb | script |  |  |
+| 046 | `046-venturer-u864` | The Only Underwater Submarine Kill | script |  |  |
+| 047 | `047-kv-raseiniai` | One Tank on the Road | script |  |  |
+| 048 | `048-pulau-wake` | Wake Island: Hold Your Fire | script |  |  |
+| 049 | `049-u559` | The Codebooks of U-559 | script |  |  |
+| 050 | `050-uss-tang` | The Torpedo That Came Back | script |  |  |
+| 051 | `051-penjara-amiens` | Bomb the Prison | script |  |  |
+| 052 | `052-robert-johnson` | He Ran Out of Bullets | script |  |  |
+| 053 | `053-buang-ly` | One Hour of Fuel | script |  |  |
+| 054 | `054-lightoller-dunkirk` | How Many Can You Fit? | script |  |  |
+| 055 | `055-snuffy-smith` | Ninety Minutes of Fire | script |  |  |
+| 056 | `056-kapal-pulau` | The Ship That Became an Island | script |  |  |
+| 057 | `057-devyatayev` | Stealing a Bomber | script |  |  |
+| 058 | `058-laut-aru` | Three Boats at Arafura | script |  |  |
+| 059 | `059-cabanatuan` | Thirty Minutes at Cabanatuan | script |  |  |
 
 ## Episode uji (800–999)
 

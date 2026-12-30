@@ -42,5 +42,7 @@
     "barang-drum-merah": "assets/forma/barang-drum-merah.glb",
     "barang-tali": "assets/forma/barang-tali.glb",
     "barang-peti-besar": "assets/forma/barang-peti-besar.glb"
-  }
+  },
+  "hold": true,
+  "arsip": "Diarsipkan user 30 Des 2026: tidak dipakai lagi. Jangan dirender, direvisi, atau diunggah kecuali user meminta."
 }

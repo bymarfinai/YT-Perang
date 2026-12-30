@@ -170,6 +170,7 @@ Asisten di luar Claude Code (mis. ChatGPT) **tidak** memakai skill motion-format
 
 Di `motion/STATUS-NILAI.md` (keadaan, durasi, nilai, dan catatan tiap episode). Dipisah supaya tidak memenuhi tiap sesi. **Nilai episode jangan ditulis di berkas ini.**
 Contoh yang disetujui user: 039, 041, 042. Episode sebelum 053 sudah ditutup.
+**001–038 dan 040 diarsipkan user (30 Des 2026): tidak dipakai lagi.** Jangan dirender, direvisi, atau diunggah kecuali user meminta. Foldernya tetap di tempat karena alat, katalog, dan contoh masih membacanya; tandanya `arsip` di `episodes/<EP>/meta.json`. Keadaan semua video: `docs/INVENTARIS-VIDEO.md`.
 
 ## 7. Susunan folder
 
