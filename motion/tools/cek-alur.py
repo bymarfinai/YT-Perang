@@ -23,6 +23,8 @@ def kolom(nama):
             if j is not None and len(b) > j: out[b[0]] = b[j].strip('`')
         elif any(nama in x.lower() for x in b): j = next(i for i, x in enumerate(b) if nama in x.lower())
     return out if j is not None else None
+_sf, _ix = f'{R}/output/mf/{EP}/assets/audio/sfx-{EP[:3]}.mp3', f'{R}/output/mf/{EP}/index.html'   # 059: efek sudah dirakit dan diukur, tapi SCENE.audio.sfx kosong, jadi pratinjaunya cuma narator
+if os.path.exists(_sf) and os.path.exists(_ix) and f"src: 'assets/audio/sfx-{EP[:3]}.mp3'" not in open(_ix).read(): salah.append(f"efek suara sfx-{EP[:3]}.mp3 ada tapi tidak dipasang di SCENE.audio.sfx: videonya cuma berisi narator")
 rk = kolom('resep kamera')
 if rk is None: salah.append("rencana.md belum ada atau belum punya kolom 'Resep kamera'")
 else:

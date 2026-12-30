@@ -15,7 +15,8 @@ Dipisah dari `AGENTS.md` (26 Des 2026). **Juri AI dikeluarkan user dari alur (27
 | 051 | 10,2 (versi 20 adegan) | user memilih versi 14 adegan (52,7 dtk), berakhir menggantung; narator sudah serempak; sudah di `main` |
 | 052 | 8,8 | user: "udh cukup sih", jangan direvisi lagi; sudah digabung ke `main` atas permintaan user |
 | 053 | 9,6 (versi 23 adegan, sudut 52%) | sekali jadi; dipotong sampai adegan 21 (67 dtk) dan digabung ke `main` atas permintaan user di sesinya |
-| 054–055, 059 | – | **ditahan user** (26 Des, "052-059 nnti dulu"); sesi 054–056 sempat dibuka, dihentikan di awal |
+| 059 | – | **Selesai, digabung ke `main` atas permintaan user (30 Des 2026: "udh ok sih masuk ke main aja"); belum diberi angka nilai.** Dari nol, branch `claude/eps-059-dua-tahap`: 51,5 dtk, 15 adegan, narator berhenti di "push them out the gate" (user melihat potret Tahap 1 lalu menyuruh lanjut). Gerbang GAGAL 0, LEMAH 0 (lima yang tadinya lemah dibetulkan atas permintaan user), NEMBUS 0. Revisi dari user: efek suara dipasang, penjaga tidak menatap ranger, dan ladang jadi padang rumput tinggi. Pratinjau: https://claude.ai/artifact/9MZGrNb6vBJy5A2uMrovEr. Rinciannya: `motion/episodes/059-cabanatuan/lanjut.md` |
+| 054–055 | – | **ditahan user** (26 Des, "052-059 nnti dulu"); sesi 054–056 sempat dibuka, dihentikan di awal |
 | 056 | – | **Selesai dua tahap + revisi 1, digabung ke `main` atas permintaan user (29 Des 2026); belum diberi angka nilai.** Dari nol, branch `claude/eps-056-dua-tahap`: 54 dtk, 16 adegan, berakhir menggantung di "Where's the island?" (titik berhenti disetujui user: "sesuai rekomendasi lu aja"). Gerbang: GAGAL 0, LEMAH 4 (hook, peta, sendiri, cat); **revisi 1 atas permintaan user ("Betulkan yang LEMAH"): LEMAH 0**, plus dua kedipan satu frame yang tidak ditangkap gerbang. NEMBUS 0. Lama sesi: Tahap 1 sekitar 35 menit, Tahap 2 sekitar 19 menit; ongkosnya di tabel bawah |
 | 057 | – | **Selesai, digabung ke `main` atas permintaan user (30 Des 2026: "ini sampai adegan 14 aja lalu simpen di main"); belum diberi angka nilai.** Dari nol, branch `claude/eps-057-dua-tahap`: **43,4 dtk, 14 adegan**, berakhir menggantung di "They run out of runway." Penutup adegan 14 dibuat baru (pesawat berhenti di bibir pantai), belum dilihat user. Gerbang: GAGAL 0, LEMAH 1 (tidak ada gerak lambat: gerak lambatnya dulu di adegan 17). NEMBUS 0. Versi 18 adegan (52,4 dtk): commit `790c281`. Dua gerak masih pengganti (memakai helm, menyendok sup) |
 | 058 | – | **Selesai, dipotong user sampai adegan 15 dan digabung ke `main` atas permintaan user (30 Des 2026); belum diberi angka nilai.** Dari nol, branch `claude/eps-058-dua-tahap`: 47 dtk, 15 adegan, berakhir menggantung di "…just keeps on turning". Gerbang GAGAL 0, LEMAH 3 (orang terlalu kecil di adegan 3, 4, 12). Pratinjau privat: https://claude.ai/artifact/Kn1JakJo5D49q3jh483GYn. Catatan: `motion/episodes/058-laut-aru/lanjut.md` |
@@ -67,6 +68,18 @@ Pertanyaannya: berapa ongkos tiap tahap alur `motion/PANDUAN.md` §3, dan apakah
 | 2: isi sampai pratinjau | sekitar 16 menit (14:17–14:33 UTC) | 5.977.068 / $3,69 (selisih dari Tahap 1, sampai sebelum commit) | gerbang 1 kali penuh, 1 kali sebagian; gambar 5 | gerbang pertama 2 GAGAL: parasut suar muncul mendadak, kapal teman hilang mendadak di penutup. Dua-duanya beres sekali betulkan |
 | potong sampai adegan 15 | sekitar 7 menit (05:53–06:00 UTC, 30 Des) | 3.957.100 / $3,01 (termasuk penutupan Tahap 2) | gambar 2, gerbang penuh 1 | GAGAL 0. Penutup baru: dua perusak menembak ke haluan, lalu gelap |
 | **Jumlah** | **sekitar 87 menit** | **23.475.836 / $17,98** | | |
+
+**059 (51,5 detik, 15 adegan), diukur 29 Des 2026:**
+
+| Tahap | Waktu | Ongkos (token / biaya) | Putaran betulkan | Catatan |
+|---|---|---|---|---|
+| 1: rencana sampai bentuk kasar | sekitar 41 menit | 8.980.234 / $10,23 (tarif API, sampai sebelum commit) | 2 (batas panduan 2), NEMBUS masih 4 | satu sesi, memori diringkas sekali di tengah. Yang memakan putaran: klip pasangan dipanggang bertumpuk (kesalahan alat, sekarang ada opsi `pasangan` di `panggang-tokoh.cjs`), kamera jam salah arah, kamera penembak di bawah tanah |
+| 2: isi sampai pratinjau | sekitar 58 menit | 12.012.859 / $6,34 (selisih dari Tahap 1, sampai sebelum commit) | gerbang 1 kali penuh, 1 kali sebagian; gambar 8 | lebih banyak putaran dari patokan karena sekaligus membetulkan 10 kelemahan Tahap 1. Yang memakan waktu: lembar gerak menemukan 4 cacat yang lolos di potret diam, dan cek orang (85 orang) melewati batas 420 detik gerbang sehingga dijalankan sendiri |
+| Revisi: 5 LEMAH | sekitar 24 menit | 4.870.049 / $3,03 (sampai sebelum commit) | gambar 5, gerbang sebagian 2 kali | satu GAGAL di gerbang pertama ternyata catatan: tanda ✓ di kolom nomor `rencana.md` membuat `cek-alur.py` tidak mengenali barisnya |
+| Revisi: efek suara | sekitar 5 menit | 1.598.745 / $1,89 (sampai sebelum commit) | 1 | user menemukan pratinjaunya tanpa efek: `sfx-059.mp3` sudah dirakit dan diukur, tapi `SCENE.audio.sfx` kosong. `cek-alur.py` sekarang menggagalkan gerbang kalau ini terjadi |
+| Revisi: adegan 1 dan 8 | sekitar 9 menit | 3.028.935 / $1,19 (sampai sebelum commit, termasuk tanya jawab) | gambar 4, gerbang sebagian 1 | user mengira ranger ketutupan rumput: penjaga di pembuka menatap langsung ke arah ranger, dan dari menara ranger terlalu jelas |
+| Revisi: rumput tinggi | sekitar 16 menit | 2.732.100 / $1,33 (sampai sebelum commit) | gambar 3, gerbang sebagian 1 (8 adegan) | user: ranger terlalu jelas kelihatan, rumput harus tinggi supaya terlihat ngumpet. Rumput lama 17 cm, padahal kepala orang tiarap setinggi hampir 1 m |
+| **Jumlah** | **sekitar 153 menit** | **33.222.922 / $24,01** | | |
 
 ## Keadaan per episode (dipindah dari `AGENTS.md`, 27 Des 2026)
 
