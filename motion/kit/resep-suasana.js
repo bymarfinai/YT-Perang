@@ -66,6 +66,17 @@
       pal: {zen: '#8FA0B0', mid: '#B4BEC6', hor: '#D9DCDA', sun: '#FFE9CC', kb: '#8b8f90', ks: '#b9b2a4', arah: [.30, .90, .22], sI: 2.2, isi: .30, hem: .42, kd: .0004, kh: 900}, laut: {tampak: 0}, kit: ['medan'], bunyi: [['ruang_batu', 1]] },
     'kantor-lampu': { nama: 'Ruang kantor lampu kuning', ket: 'Cokelat gelap, lampu meja hangat, kabut tipis. Membaca dokumen, ruang komandan', asal: '049 kantor',
       pal: {zen: '#14100C', mid: '#1C1712', hor: '#241C14', sun: '#FFDCA8', kb: '#1A140E', ks: '#2C2116', arah: [.35, .8, .45], sI: .10, isi: .22, hem: .42, kd: .006, kh: 60}, laut: {tampak: 0}, kit: [], bunyi: [['ruang_batu', .5]] },
+    // ---------- cuaca (30 Des 2026, dari uji-cuaca; belum dinilai user). Pakai bersama kit cuaca: tiap frame CUACA.atur(t, {...RS.pakai(nama).cuaca, …}); pal = langit sebelum cuaca ----------
+    'gerimis-pagi': { nama: 'Gerimis pagi di hutan', ket: 'Hujan tipis, cahaya lembut kelabu hijau, tanah basah, genangan bercincin. Patroli, menunggu, mundur diam-diam', asal: 'uji-cuaca gerimis',
+      pal: {zen: '#6F8798', mid: '#A9B9BE', hor: '#DDE0D6', sun: '#FFEBD0', kb: '#AEB8B4', ks: '#D8D6C4', arah: [-.55, .48, -.50], sI: 2.1, isi: .7, hem: .95, kd: .0045, kh: 26}, laut: {tampak: 0}, kit: ['medan', 'alam', 'cuaca'], cuaca: {hujan: .22, basah: .75}, bunyi: [['gerimis', 1]] },
+    'hujan-deras': { nama: 'Hujan deras di hutan', ket: 'Kelabu pekat, hujan miring, lumpur mengilap, pandangan pendek. Serbuan di lumpur, tank terjebak', asal: 'uji-cuaca deras',
+      pal: {zen: '#5C6E7A', mid: '#8FA0A6', hor: '#CDD2CC', sun: '#F6E8D2', kb: '#98A3A4', ks: '#C4C6BC', arah: [-.55, .48, -.50], sI: 2.0, isi: .8, hem: 1.05, kd: .0050, kh: 30}, laut: {tampak: 0}, kit: ['medan', 'alam', 'cuaca'], cuaca: {hujan: .85}, bunyi: [['hujan_deras', 1]] },
+    'badai-petir': { nama: 'Malam badai petir', ket: 'Hampir gelap, hujan deras, petir menerangi semuanya sekejap dengan bayangan tajam. Menyusup, penyergapan malam', asal: 'uji-cuaca petir',
+      pal: {zen: '#131E30', mid: '#263A52', hor: '#4A657F', sun: '#A9C4F0', kb: '#2A3C54', ks: '#384F6B', arah: [-.86, .46, .22], sI: 1.7, isi: .34, hem: .50, kd: .0050, kh: 22}, laut: {tampak: 0}, kit: ['medan', 'alam', 'cuaca'], cuaca: {hujan: .75, petir: [[.6, .6, .3]]}, bunyi: [['hujan_deras', .9], ['angin_badai', .5]] },
+    'badai-laut': { nama: 'Badai di laut', ket: 'Ombak setinggi rumah, buih tertiup angin, langit gelap, hujan mendatar. Konvoi dihantam badai, kapal tenggelam', asal: 'uji-cuaca lautbadai',
+      pal: {zen: '#4E5C68', mid: '#7D8B92', hor: '#C2C8C4', sun: '#F0E6D4', kb: '#8A979C', ks: '#B8B8AC', arah: [.62, .40, .52], sI: 1.9, isi: .8, hem: 1.0, kd: .0006, kh: 900}, laut: {tampak: 1, amp: 1.5}, kit: ['langit', 'laut', 'cuaca'], cuaca: {badai: 1, hujan: .6, angin: [13, 6]}, bunyi: [['badai_laut', 1]] },
+    'badai-pasir': { nama: 'Badai pasir gurun', ket: 'Udara cokelat jingga, pasir melesat mendatar, matahari nyaris hilang, pandangan puluhan meter. Tersesat, konvoi gurun', asal: 'uji-cuaca pasir',
+      pal: {zen: '#3F74A8', mid: '#A9C0C8', hor: '#EBDDC0', sun: '#FFE9C0', kb: '#CDBB9A', ks: '#EED9AE', arah: [.50, .52, -.55], sI: 2.7, isi: .6, hem: .80, kd: .0010, kh: 40}, laut: {tampak: 0}, kit: ['cuaca'], cuaca: {debu: .85, angin: [13, 3]}, bunyi: [['badai_pasir', 1]] },
   };
   const salin = x => JSON.parse(JSON.stringify(x));
   const RS = {

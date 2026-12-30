@@ -3,6 +3,7 @@
      LAUT           grup laut Gerstner (y = 0). LAUTU.uAmp tinggi ombak · uGeser laut yang bergerak (kapal diam di tempat, laut lewat: gerak maju murah)
                     · uK1/uK2 buih sekeliling lambung [x, z, yaw, setengah panjang] · uTorp jejak torpedo [x awal, x kepala, z, kuat] · uSosok benda di bawah permukaan [x, z, setengah panjang, kuat] · uPotong 1 = belahan: laut di x > 0 hilang
      Butuh kit langit (GLSL_AWAN, GLSL_DERAU, gambarData) dipasang lebih dulu: awan terpantul di laut, riak dan buih dari assets/langit/.
+     LAUTU.uBadai   0..1 ombak badai panjang (kapal yang memakai ombakH ikut naik turun); diatur kit cuaca
      ombakH(x, z, t)            tinggi air (sama dengan shader)
      PUF            satu sistem gumpalan untuk semrotan air, uap, asap, dan bola api. Tiap frame: PUF.awal(); PUF.push(...); …; PUF.akhir(cam);  (diurut dari jauh ke dekat)
      API            lidah api: API.awal(); API.push(x, y, z, lebar, tinggi, benih, kuat); API.akhir();
@@ -11,12 +12,14 @@
      asapTerus(t, n, benih, sumber(tb, i), o) asap mengepul terus   ·   semprotAir(t, dari, arah, laju, o) air dari selang, jatuh menurut gravitasi */
 const LAUT = new THREE.Group(); DUNIA.add(LAUT);
 const LAUTU = {uDeep: {value: C('#0B3F5C')}, uCrest: {value: C('#2C8FA6')}, uBuih: {value: C('#F2F6F4')}, uK1: {value: new THREE.Vector4()}, uK2: {value: new THREE.Vector4()}, uK3: {value: new THREE.Vector4()}, uTorp: {value: new THREE.Vector4()}, uSosok: {value: new THREE.Vector4()}, uEkor: {value: 0},
-  uAmp: {value: 1}, uGeser: {value: new THREE.Vector2()}, uPotong: {value: 0}};
+  uAmp: {value: 1}, uBadai: {value: 0}, uGeser: {value: new THREE.Vector2()}, uPotong: {value: 0}};
 /* lima ombak besar (gerak kapal ikut ini); riak kecilnya dari ubin gambar supaya halus di kejauhan dan ringan */
 const _OMB = [[.3, 1, .5, 62], [-.45, 1, .3, 31], [.8, .6, .16, 14], [-.7, .7, .08, 6.8], [.1, -1, .035, 3.2]].map(([a, b, A, L]) => { const n = Math.hypot(a, b); return [a / n, b / n, A, 2 * Math.PI / L]; }), _g = v => v.toFixed(5);
-const GLSL_OMBAK = `uniform float uAmp;uniform vec2 uGeser;
- float ombak(vec2 q,out vec2 g){vec2 p=q+uGeser;float h=0.,f;g=vec2(0.);${_OMB.map(([a, b, A, k]) => `f=dot(vec2(${_g(a)},${_g(b)}),p)*${_g(k)}-uT*${_g(Math.sqrt(9.8 * k))};h+=${_g(A)}*sin(f);g+=${_g(A * k)}*cos(f)*vec2(${_g(a)},${_g(b)});`).join('')}h*=uAmp;g*=uAmp;return h;}
- vec2 runcing(vec2 q){vec2 p=q+uGeser,d=vec2(0.);float f;${_OMB.map(([a, b, A, k]) => `f=dot(vec2(${_g(a)},${_g(b)}),p)*${_g(k)}-uT*${_g(Math.sqrt(9.8 * k))};d+=${_g(A * 1.1)}*cos(f)*vec2(${_g(a)},${_g(b)});`).join('')}return d*uAmp;}`;
+/* ombak badai: tiga ombak panjang, tinggi total ±5,6 m saat uBadai = 1; 0 (bawaan) = laut lama persis. Diatur kit cuaca */
+const _OMBB = [[.35, 1, 3.0, 150], [-.3, 1, 1.9, 88], [.9, .7, .7, 46]].map(([a, b, A, L]) => { const n = Math.hypot(a, b); return [a / n, b / n, A, 2 * Math.PI / L]; });
+const GLSL_OMBAK = `uniform float uAmp,uBadai;uniform vec2 uGeser;
+ float ombak(vec2 q,out vec2 g){vec2 p=q+uGeser;float h=0.,f;g=vec2(0.);${_OMB.map(([a, b, A, k]) => `f=dot(vec2(${_g(a)},${_g(b)}),p)*${_g(k)}-uT*${_g(Math.sqrt(9.8 * k))};h+=${_g(A)}*sin(f);g+=${_g(A * k)}*cos(f)*vec2(${_g(a)},${_g(b)});`).join('')}h*=uAmp;g*=uAmp;if(uBadai>0.){${_OMBB.map(([a, b, A, k]) => `f=dot(vec2(${_g(a)},${_g(b)}),p)*${_g(k)}-uT*${_g(Math.sqrt(9.8 * k))};h+=uBadai*${_g(A)}*sin(f);g+=uBadai*${_g(A * k)}*cos(f)*vec2(${_g(a)},${_g(b)});`).join('')}}return h;}
+ vec2 runcing(vec2 q){vec2 p=q+uGeser,d=vec2(0.);float f;${_OMB.map(([a, b, A, k]) => `f=dot(vec2(${_g(a)},${_g(b)}),p)*${_g(k)}-uT*${_g(Math.sqrt(9.8 * k))};d+=${_g(A * 1.1)}*cos(f)*vec2(${_g(a)},${_g(b)});`).join('')}d*=uAmp;if(uBadai>0.){${_OMBB.map(([a, b, A, k]) => `f=dot(vec2(${_g(a)},${_g(b)}),p)*${_g(k)}-uT*${_g(Math.sqrt(9.8 * k))};d+=uBadai*${_g(A * 1.1)}*cos(f)*vec2(${_g(a)},${_g(b)});`).join('')}}return d;}`;
 { /* jaring melingkar yang selalu berpusat di kamera: rapat di dekat, renggang di jauh */
   const RN = 190, SN = 300, P = new Float32Array((RN * SN + 1) * 3), I = []; for (let r = 0; r < RN; r++) { const R = .6 * Math.pow(9000 / .6, r / (RN - 1)); for (let s = 0; s < SN; s++) { const a = (s + (r % 2) * .5) / SN * 2 * Math.PI, i = (r * SN + s + 1) * 3; P[i] = Math.cos(a) * R; P[i + 2] = Math.sin(a) * R; } }
   for (let s = 0; s < SN; s++) I.push(0, 1 + (s + 1) % SN, 1 + s); for (let r = 0; r < RN - 1; r++) for (let s = 0; s < SN; s++) { const a = 1 + r * SN + s, b = 1 + r * SN + (s + 1) % SN, c = a + SN, d = b + SN; if (r % 2) I.push(a, b, d, a, d, c); else I.push(a, b, c, b, d, c); }
@@ -58,8 +61,8 @@ const GLSL_OMBAK = `uniform float uAmp;uniform vec2 uGeser;
   m.side = THREE.DoubleSide; const M = new THREE.Mesh(g, m); M.frustumCulled = false; M.renderOrder = 8;   /* digambar sesudah kapal: bagian yang tertutup tidak dihitung */
   LAUT.add(M); LAUT.userData.M = M; }
 /* tinggi air di titik dunia (x, z): ombaknya meruncing (bergeser mendatar), jadi titik asalnya dicari dulu */
-const ombakH = (x, z, t) => { const G = LAUTU.uGeser.value, A = LAUTU.uAmp.value; let u = x, v = z; for (let n = 0; n < 2; n++) { let dx = 0, dz = 0; for (const [a, b, h, k] of _OMB) { const c = Math.cos((a * (u + G.x) + b * (v + G.y)) * k - t * Math.sqrt(9.8 * k)) * h * 1.1 * A; dx += a * c; dz += b * c; } u = x - dx; v = z - dz; }
-  return A * _OMB.reduce((s, [a, b, h, k]) => s + h * Math.sin((a * (u + G.x) + b * (v + G.y)) * k - t * Math.sqrt(9.8 * k)), 0); };
+const ombakH = (x, z, t) => { const G = LAUTU.uGeser.value, A = LAUTU.uAmp.value, Bd = LAUTU.uBadai.value; let u = x, v = z; for (let n = 0; n < 2; n++) { let dx = 0, dz = 0; for (const [a, b, h, k] of _OMB) { const c = Math.cos((a * (u + G.x) + b * (v + G.y)) * k - t * Math.sqrt(9.8 * k)) * h * 1.1 * A; dx += a * c; dz += b * c; } if (Bd) for (const [a, b, h, k] of _OMBB) { const c = Math.cos((a * (u + G.x) + b * (v + G.y)) * k - t * Math.sqrt(9.8 * k)) * h * 1.1 * Bd; dx += a * c; dz += b * c; } u = x - dx; v = z - dz; }
+  return A * _OMB.reduce((s, [a, b, h, k]) => s + h * Math.sin((a * (u + G.x) + b * (v + G.y)) * k - t * Math.sqrt(9.8 * k)), 0) + (Bd ? Bd * _OMBB.reduce((s, [a, b, h, k]) => s + h * Math.sin((a * (u + G.x) + b * (v + G.y)) * k - t * Math.sqrt(9.8 * k)), 0) : 0); };
 
 /* ---------- gumpalan: air, uap, asap, bola api ---------- */
 const GLSL_BARA = `vec3 bara(float h){return h<=0.?vec3(0.):mix(mix(vec3(.42,.035,.004),vec3(1.5,.30,.025),smoothstep(.05,.5,h)),vec3(2.6,1.25,.30),smoothstep(.5,1.,h))*smoothstep(0.,.18,h);}`;

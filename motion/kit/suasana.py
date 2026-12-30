@@ -72,6 +72,8 @@ def laut_dalam(C, a, z, v=1., b=1): C(a, dalamair(z - a, b), v); C(a, gemericik(
 
 BUNYI = {k: v for k, v in globals().items() if callable(v) and not k.startswith('_') and getattr(v, '__module__', '') == __name__ and k not in ('resep', 'latar', 'rms')}
 
+import cuaca as _cuaca; BUNYI.update({k: getattr(_cuaca, k) for k in 'gerimis hujan_deras hujan_seng hujan_kaca angin_badai badai_laut angin_pasir badai_pasir'.split()})   # bunyi cuaca (cuaca.py), dipakai resep 'gerimis-pagi' dst.
+
 def resep(nama=None):
     if not hasattr(resep, 'R'): resep.R = json.loads(subprocess.run(['node', os.path.join(_DI, 'resep-suasana.js'), 'json'], capture_output=True, check=True, text=True).stdout)
     return resep.R if nama is None else resep.R[nama]

@@ -1,0 +1,84 @@
+//@@JUDUL
+uji — Uji Cuaca (Sejarah 3D Sinematik)
+//@@GAYA
+.judul.kecil small{letter-spacing:.12em}
+//@@BODY
+//@@KEPALA
+document.querySelectorAll('.selubung').forEach(e => e.style.background = 'none');
+const ADEGAN = [[0, 'gerimis'], [3, 'deras'], [6, 'petir'], [9, 'lautbadai'], [12, 'kokpit'], [15, 'debu'], [18, 'pasir'], [21, 'tembok'], [24, 'berubah']];
+const TOTAL = 30.0;
+const PAL = {zenit: '#2C6CA6', tengah: '#8DBAD6', cakrawala: '#DCE8EA', matahari: '#FFF0D2', kabut: '#A9C3CF', kabutMatahari: '#EADFC8', teks: '#F6F3EA', aksen: '#FFB02E', label: '#FFF4DA'};
+const FONT = {judul: 'Gloock', sub: 'Schibsted Grotesk'};
+//@@PALET
+  mendung: {zen: '#5E7488', mid: '#93A5AE', hor: '#D6D8CE', sun: '#FFE9C8', kb: '#A9B4B6', ks: '#DDD3BC', arah: [-.55, .42, .55], sI: 2.2, isi: .7, hem: .85, kd: .00035, kh: 900},
+//@@ISI
+/*@KIT langit*/
+/*@KIT laut*/
+/*@KIT medan*/
+/*@KIT efek*/
+/*@KIT alam*/
+/*@KIT tentara*/
+/*@KIT drama*/
+/*@KIT resep-kamera*/
+/*@KIT resep-suasana*/
+/*@KIT cuaca*/
+RS.pasang(); PALET.tembok = {...PALET['badai-pasir'], arah: [.55, .50, .62]};
+let T_NOW = 0;
+/* ---------- hutan becek ---------- */
+const JLN = [[3, 34], [1.5, 24], [-1.6, 15], [-.6, 6], [2.6, -2], [6.5, -8], [15, -13], [30, -15]], CK = [[-1.5, 11.5, 2.0, .20], [.3, 4.2, 1.5, .17], [-3.6, 21, 2.4, .22], [4.6, 13.2, 1.7, .2]];
+const MD = medanTempur({w: 72, d: 72, benih: 5, sel: .25, kawah: 0, gelombang: .42, kasar: .075, hias: false, jalan: JLN, lebarJalan: 3.6, ukir: (x, z, h) => { for (const [cx, cz, r, dl] of CK) h -= dl * Math.exp(-(((x - cx) ** 2 + (z - cz) ** 2) / (r * r)) * 1.6); return h; }});
+const AL = alam(MD, {becek: .8, hijau: .26, genangan: CK.map(([x, z, r]) => [x, z, r * 1.3, .10]), bukit: 7, areaJejak: [-8, -9, 11, 24], telitiJejak: .03}); DUNIA.add(AL.grup); CUACA.alam(AL);
+{ const r = rng(9), dj = (x, z) => { let m = 1e9; for (let i = 1; i < JLN.length; i++) { const [ax, az] = JLN[i - 1], [bx, bz] = JLN[i], u = clamp(((x - ax) * (bx - ax) + (z - az) * (bz - az)) / ((bx - ax) ** 2 + (bz - az) ** 2)); m = Math.min(m, Math.hypot(x - ax - u * (bx - ax), z - az - u * (bz - az))); } return m; };
+  const tebar = (n, a, b, jr, fs) => { const L = []; for (let k = 0; k < n * 40 && L.length < n; k++) { const x = (r() - .5) * 2 * b, z = (r() - .5) * 2 * b; if (Math.hypot(x, z) < a || dj(x, z) < jr || L.some(q => Math.hypot(q[0] - x, q[1] - z) < fs)) continue; L.push([x, z, .8 + r() * .5, r() * 6.28]); } return L; };
+  AL.tanam(pohonFraktal({jenis: 'lebar', benih: 3}), [[-9.5, -4.5, 1.05, .4], [-13, 3, 1.15, 2], [11, 3, 1, 4], [-9, 15, .95, 5], ...tebar(16, 14, 62, 6, 5)]); AL.tanam(pohonFraktal({jenis: 'cemara', benih: 2}), tebar(34, 22, 75, 6, 4)); AL.tanam(pohonFraktal({jenis: 'semak', benih: 5}), tebar(40, 7, 34, 3.4, 1.4)); }
+const TK = formaAktor('tank-sedang-44', {induk: DUNIA, jalan: true}), JP = formaAktor('jip-patroli-gurun-68', {induk: DUNIA, jalan: true}), TR = formaAktor('truk-jerman-40', {induk: DUNIA}), TR2 = formaAktor('truk-jerman-40', {induk: DUNIA});
+const PT = [1, 2, 3, 1, 2].map((k, i) => tentara('a' + k, {benih: i, senapan: 'senapan-tripo', tinggi: 1.72 + .03 * (i % 3)}));
+/* ---------- gurun ---------- */
+const GR = LING.gurun(); DUNIA.add(GR.grup);
+/* ---------- laut, pesawat ---------- */
+const KP = formaAktor('kapal-perusak-biru-44', {induk: DUNIA, halus: 24, kotor: 0}), PSW = new THREE.Group(); DUNIA.add(PSW); formaAktor('pemburu-gemuk-punggung-pisau-43', {induk: PSW, halus: 28, kotor: 0}); formaAktor('kokpit-pemburu-gemuk-43', {induk: PSW, pos: [0, 1.62, -.43], halus: 32, kotor: 0});
+const KC = CUACA.kaca({w: 1.5, h: .95, induk: PSW, pos: [0, 2.98, .62], rot: [.42, PI, 0], alir: [.12, 1]});
+const HUTAN = new Set(['gerimis', 'deras', 'petir', 'berubah']), GURUN = new Set(['debu', 'pasir', 'tembok']);
+TANAH = (x, z) => { const n = ADEGAN[adegan(T_NOW)][1]; return HUTAN.has(n) ? AL.tinggi(x, z) : GURUN.has(n) ? GR.h(x, z) : -500; };
+const pl = (a, b, u) => a.map((v, i) => lerp(v, b[i], u)), kr = (a, b, p0, p1, s0, s1, f) => t => { const u = clamp((t - a) / (b - a)); return {p: pl(p0, p1, u), s: pl(s0, s1, u), fov: f}; };
+const hP = (x, z, h) => AL.tinggi(x, z) + h, gP = (x, z, h) => GR.h(x, z) + h, LJB = 9;
+const BIDIKAN = [
+  [0, kr(0, 3, [-3.6, hP(-3.6, 14.6, .42), 14.8], [-3.2, hP(-3.2, 14.2, .55), 14.2], [-.6, .55, 7], [-.4, .6, 6.4], 46)],
+  [3, kr(3, 6, [2.3, hP(2.3, 13, .55), 13.4], [2.0, hP(2, 12.4, .7), 12.6], [-1.2, 1.15, 5.5], [-1.0, 1.15, 5], 52)],
+  [6, kr(6, 9, [-3.4, hP(-3.4, 13.8, 1.0), 13.8], [-3.0, hP(-3, 13.2, 1.1), 13.2], [1.2, 1.7, 1], [1.2, 1.9, 1], 56)],
+  [9, t => ({p: [26, 5.5 + ombakH(26, 96, t) * .75, 96], s: [2, 9, 20], fov: 50, bebas: 1, miring: .05 * Math.sin(t * 1.3)})],
+  [12, RK.mataPilot({a: 12, b: 15, benda: () => PSW})],
+  [15, kr(15, 18, [-7, gP(-7, 9, .7), 9], [-6.2, gP(-6, 8, .8), 8], [2, 1, -6], [2.6, 1, -7], 50)],
+  [18, kr(18, 21, [-4, gP(-4, 8, 1.2), 8], [-3.5, gP(-3.5, 7.4, 1.25), 7.2], [.6, 1.1, 0], [.6, 1.1, -.6], 50)],
+  [21, kr(21, 24, [-9, gP(-9, 16, 1.4), 16], [-8.6, gP(-8.6, 15, 1.7), 15], [-1, 7, -10], [-1, 9, -10], 62)],
+  [24, kr(24, 30, [2.6, hP(2.6, 14.5, .6), 14.6], [1.6, hP(1.6, 12.6, 1.0), 12.4], [-1.4, 1.3, 4], [-1.0, 1.6, 2], 54)]];
+const _bd = bidikanDari(BIDIKAN); BIDIK = t => { taruh(t); return _bd(t); };
+function taruh(t) { const w = t; LAUTU.uGeser.value.set(0, 16 * t); LAUTU.uBadai.value = 1; LAUTU.uAmp.value = 1.5; PSW.position.set(0, 300, 0); PSW.rotation.set(-.02 + .02 * Math.sin(w * 1.3), 0, .10 * Math.sin(w * .8), 'YXZ');
+  const h = z => ombakH(0, z, w); const a = (h(54) + h(36) + h(18)) / 3, b = (h(-54) + h(-36) + h(-18)) / 3; KP.position.set(0, (a + b) / 2 - 4.4, 0); KP.rotation.set(Math.atan2(b - a, 72) * .9, 0, .10 * Math.sin(w * .75) + .02 * (ombakH(6, 0, w) - ombakH(-6, 0, w)), 'YXZ'); DUNIA.updateMatrixWorld(true); }
+const RSN = {gerimis: 'gerimis-pagi', deras: 'hujan-deras', petir: 'badai-petir', lautbadai: 'badai-laut', kokpit: 'kokpit', debu: 'badai-pasir', pasir: 'badai-pasir', tembok: 'badai-pasir', berubah: 'padang-siang'};
+const PTR = {petir: [[6.35, .55, 2.7], [7.75, 1.4, 3.3]], lautbadai: [[10.6, 2.5, 3.6]], berubah: [[28.6, .8, 3.0]], kokpit: [[13.4, 3, .3]]};
+EP = {meja: new Set(), pal: n => n === 'tembok' ? n : RSN[n], dekat: n => n === 'kokpit' ? [.05, 9000] : [.05, 4000], bayang: (B, n) => n === 'lautbadai' ? [0, 6, 20, 80, 260] : GURUN.has(n) ? [0, 1, -2, 16, 80] : [-.5, .4, 7, 15, 70], pasca: () => ({ex: 1.04, hangat: .3}), subY: () => H * .735, mejaAdegan() {},
+  dunia(t, nama) { PUF.awal(); API.awal(); EFEK.awal(t, cam); DRAMA.awal(); const c = RS.pakai(RSN[nama]).cuaca || {}, P = {petir: PTR[nama]}; RS.dunia(RSN[nama], t); LAUTU.uGeser.value.set(0, nama === 'kokpit' ? 95 * t : 16 * t); LAUT.visible = nama === 'lautbadai' || nama === 'kokpit'; AL.grup.visible = HUTAN.has(nama); GR.grup.visible = GURUN.has(nama);
+    KP.visible = nama === 'lautbadai'; PSW.visible = nama === 'kokpit'; TK.visible = HUTAN.has(nama); JP.visible = nama === 'debu'; TR.visible = nama === 'pasir' || nama === 'tembok'; TR2.visible = nama === 'tembok'; PT.forEach(a => a.sembunyi());
+    const bt = {o: TK, kotak: [-1.2, 1.2, -2.6, 2.4], y: 1.95};
+    if (nama === 'berubah') { const u = clamp((t - 24.3) / 4.2); P.hujan = u * u * .95; P.basah = sst01((t - 25) / 2.5); P.angin = q => [1 + 5 * clamp((q - 25) / 3), .5 + 2 * clamp((q - 25) / 3)]; }
+    if (nama === 'kokpit') { P.hujan = .7; P.basah = 0; P.angin = [2, 0]; P.geser = [0, 0, -42]; P.atap = [{o: PSW, kotak: [-.62, .62, -1.6, .95], y: 3.35}]; P.pandang = 1400; }
+    if (nama === 'debu') { P.debu = .22; P.angin = [6, 1.5]; } if (nama === 'tembok') { P.debu = .10 + .35 * clamp((t - 22.6) / 1.4); P.pandang = lerp(900, 260, clamp((t - 22.6) / 1.4)); P.tembok = {arah: PI * .97, jarak: 170 - 40 * (t - 21), lebar: 330, tinggi: 62}; }
+    if (TK.visible) P.bidang = [bt]; if (KP.visible) P.bidang = [{o: KP, kotak: [-4, 4, 20, 50], y: 7}];
+    CUACA.atur(t, {...c, ...P});
+    if (KP.visible) for (const a of [9.15, 11.2]) CUACA.hempas(t - a, [0, 2 + ombakH(0, 54, a), 54], [0, 1], 9, {benih: a}); }};
+const jalanR = (L, t, fn) => L.forEach(([i, x, z, m, ry = PI]) => PT[i].jalan('jalan', t + m, {x, z, ry, mulai: 0, ...(fn ? fn(x, z) : {})}));
+window.KARAKTER = (t, nama) => { const u = t - ADEGAN[adegan(t)][0];
+  if (HUTAN.has(nama)) { AL.atur(t, {pusat: [-1, 8], cermin: true}); const z = nama === 'deras' ? 3.5 + u * .9 : nama === 'petir' ? 1 : 2; TK.position.set(nama === 'gerimis' ? 2.2 : .2, AL.tinggi(.2, z) - .03, z); TK.rotation.y = nama === 'gerimis' ? .5 : -.12; }
+  if (nama === 'gerimis') jalanR([[0, -1.3, 11.8, 0], [1, .5, 10.6, .4], [2, -1.6, 14.5, .9]], u);
+  if (nama === 'deras') { PT[0].jalan('jalan', u, {x: -2.6, z: 7.6, ry: .1, mulai: 0}); PT[1].jalan('jalan', u + .5, {x: 2.0, z: 5.8, ry: -.05, mulai: 0}); PT[2].pose('runduk', t, {x: -3.6, z: 9.6, ry: .3}); }
+  if (nama === 'petir') { PT[0].pose('runduk', t, {x: -2.2, z: 9.4, ry: 2.6}); PT[1].pose('runduk', t + 1, {x: -1.0, z: 7.6, ry: 2.4}); PT[2].pose('ngeri', t, {x: -3.9, z: 7.4, ry: .4}); }
+  if (nama === 'berubah') { PT[0].pose('diam', t, {x: -2.4, z: 7.8, ry: .5}); PT[1].pose('diam', t + 2, {x: -1.2, z: 6.4, ry: .2}); PT[3].pose('runduk', t, {x: 2.4, z: 8.4, ry: -.3}); }
+  if (nama === 'debu') { const z = -14 + 6.5 * u; JP.position.set(1.8, GR.h(1.8, z), z); JP.rotation.y = -.12; for (let i = 0; i < 46; i++) { const k = t * .7 + i / 46, q = k - Math.floor(k), a = q / .7, zb = z - 1.6 - 6.5 * a; if (u - a < -3) continue; PUF.push(1.8 + (hash(i) - .5) * (1 + 3 * q) + 2.5 * a, GR.h(1.8, zb) + .3 + 1.5 * q, zb, 1 + 5 * q, .8 + 3.6 * q, .5 * (1 - q) * clamp(q * 8), hash(i * 3), {putih: -1, halus: .1}); } PT[0].pose('diam', t, {x: -3.2, z: 1.5, y: GR.h(-3.2, 1.5), ry: 1.2}); }
+  if (nama === 'pasir') { TR.position.set(3.6, GR.h(3.6, -3), -3); TR.rotation.y = .5; [[0, -.9, 1.4, 0], [1, .8, -.4, .5], [2, -1.6, -3.2, 1], [3, .4, -6, .2]].forEach(([i, x, z, m]) => PT[i].jalan('jalan', u + m, {x, z, y: GR.h(x, z), ry: .15, mulai: 0})); }
+  if (nama === 'tembok') { TR.position.set(-2, GR.h(-2, 0), 0); TR.rotation.y = .35; TR2.position.set(8, GR.h(8, -9), -9); TR2.rotation.y = .3; PT[0].pose('diam', t, {x: -6.6, z: 8.4, y: GR.h(-6.6, 8.4), ry: 2.7}); PT[1].jalan('lari', u, {x: -2.2, z: 3.5, y: GR.h(-2.2, 3.5), ry: .1, mulai: 0}); }
+  DRAMA.akhir(); EFEK.akhir(); PUF.akhir(cam); API.akhir(); if (HUTAN.has(nama)) AL.pantul(cam); };
+seriSiap(Object.fromEntries(ADEGAN.map(a => [a[1], a[1]])));
+const SCENE = {dur: TOTAL, sub: {gaya: 'polos', maks: 4, font: `800 60px '${FONT.sub}'`, warna: PAL.teks, aksen: PAL.aksen, kunci: [], y: () => ({x: W / 2, y: H * .735})}, audio: {vo: [], sfx: [], music: null},
+  muat: () => Promise.all([document.fonts.load(`400 100px '${FONT.judul}'`), document.fonts.load(`800 60px '${FONT.sub}'`), formaSiap()]).then(() => AL.siap()),
+  build(tl) { grainOn(.06); }, frame(t) { T_NOW = t; gambar(t); }};

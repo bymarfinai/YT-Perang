@@ -8,16 +8,16 @@ import sys; sys.dont_write_bytecode = True
 import os, re, json, base64, inspect, subprocess, contextlib, io
 os.environ.setdefault('OMP_NUM_THREADS', '1')
 R = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../..')); KIT = os.path.join(R, 'motion/kit'); OUT = os.path.join(R, 'dist/suara'); sys.path.insert(0, KIT)
-import numpy as np, suara, suasana, racikan, bahan
+import numpy as np, suara, suasana, racikan, bahan, cuaca
 from multiprocessing import Pool
 N, T = suara.N, suara.T; NILAI = json.load(open(os.path.join(R, 'motion/resep/nilai-suara.json'))); GANTI = {b: a for a, b in NILAI['diganti'].items()}; PERBAIKAN = 'dibuat ulang'
-PEMBANTU = set('rg der saring coklat lambat turun tutup norm nada reso lambda_F kata rms resep latar'.split())
+PEMBANTU = set('rg der saring coklat lambat turun tutup norm nada reso lambda_F kata rms resep latar naik guntur'.split())
 PANJANG = dict(siul=.9, erang=2, sobek=1, decit=.9, corong=2, kertas=.28, embus=.9, sirene=2.5, bisik=3.0)
 T0 = dict(bom_laut=2.8, bom_jatuh=1.0, peluru_datang=1.0, pesawat_lewat=1.5, dentuman_puncak=.6, parasut=.6)
 
 def daftar():
     L = []
-    for f, mod in (('racikan.py', racikan), ('suasana.py', suasana), ('suara.py', suara), ('bahan.py', bahan)):
+    for f, mod in (('racikan.py', racikan), ('suasana.py', suasana), ('suara.py', suara), ('bahan.py', bahan), ('cuaca.py', cuaca)):
         kel = ''
         for l in open(os.path.join(KIT, f)).read().split('\n'):
             h = re.match(r'# -{5,} (.+?) -{5,}', l)
@@ -25,7 +25,7 @@ def daftar():
             m = re.match(r'def ([a-z]\w*)\((.*?)\):(?=\s)(.*)$', l)
             if not m or m[1] in PEMBANTU or m[1] in NILAI['diganti'] or (f == 'bahan.py' and m[1] not in GANTI): continue   # bahan lain terdengar lewat racikannya
             c = re.search(r'#\s*([^#]+)$', m[3]); ket = c[1].strip() if c else m[1].replace('_', ' '); a = re.match(r'(0\d\d[^:]*):\s*(.+)$', ket)
-            latar = f == 'suasana.py' and m[2].startswith('C,')
+            latar = f in ('suasana.py', 'cuaca.py') and m[2].startswith('C,')
             n = re.split(r'; (?:\w+ = |\w+\(u\)|hz |f0 |paling dekat di|titik terdekat)|, sumber untuk', a[2] if a else ket)[0]; L.append(dict(k=m[1], n=n, asal=a[1] if a else '', cara=f'{m[1]}({m[2]})', f=f, **ulang(m[1]), g=PERBAIKAN if ulang(m[1])['id'] != m[1] and ulang(m[1])['id'] not in NILAI['bagus'] else kel if f == 'racikan.py' else 'bunyi latar' if latar else 'bunyi tunggal'))
     return sorted(L, key=lambda a: a['g'] != PERBAIKAN)
 
@@ -33,7 +33,7 @@ def ulang(k):  # id untuk nilai + nama versi lamanya
     v = NILAI['versi'].get(k, 1); lama = GANTI.get(k) or (k if v > 1 else ''); return dict(id=f'{k}@{max(v, 2)}' if lama else k, lama=lama)
 
 def buat(e):
-    k = e['k']; mod = {'racikan.py': racikan, 'suasana.py': suasana, 'suara.py': suara, 'bahan.py': bahan}[e['f']]; fn = getattr(mod, k)
+    k = e['k']; mod = {'racikan.py': racikan, 'suasana.py': suasana, 'suara.py': suara, 'bahan.py': bahan, 'cuaca.py': cuaca}[e['f']]; fn = getattr(mod, k)
     p = list(inspect.signature(getattr(fn, '__wrapped__', fn)).parameters) if not e['cara'].startswith(k + '(d') else ['d']
     try:
         C = suara.Campur(9.0)

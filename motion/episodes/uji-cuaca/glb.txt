@@ -1,0 +1,7 @@
+tank-sedang-44 @1024
+jip-patroli-gurun-68 @1024
+truk-jerman-40 @1024
+senapan-tripo @1024
+kapal-perusak-biru-44 @1024
+pemburu-gemuk-punggung-pisau-43 @1024
+kokpit-pemburu-gemuk-43 @1024

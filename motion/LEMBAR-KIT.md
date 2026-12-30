@@ -42,6 +42,15 @@ raih(SM, 'Left', titik, {jari, telapak, siku});     //    menyentuh atau menyang
 ## Suasana
 `RS.pasang()` sekali, lalu `EP.pal = n => 'malam-laut'`. Namanya: `siang-laut kelabu-laut tabir-asap geladak-terbakar sore-emas fajar-laut pantai-tropis malam-laut malam-padang kabut-hutan padang-siang padang-fajar salju-siang salju-senja salju-terang landasan langit-tinggi kokpit kabin-pesawat bawah-laut ruang-kapal-selam darurat-merah ruang-banjir ruang-batu kantor-lampu`.
 
+### Cuaca (`/*@KIT cuaca*/`, sesudah `resep-suasana`; **belum dinilai user**)
+Resep jadi: `gerimis-pagi hujan-deras badai-petir badai-laut badai-pasir`. Satu angka 0..1 per cuaca, boleh berubah menurut t.
+```js
+CUACA.alam(AL);                                                        // sekali: tanah ikut basah
+PUF.awal(); … CUACA.atur(t, {...RS.pakai(nama).cuaca});               // TIAP frame, juga waktu cerah (isi {})
+CUACA.atur(t, {hujan: .8, petir: [[6.35, .55, 2.7]], angin: [5, 2]});  // petir = [detik, km, arah]
+```
+`badai` laut mengamuk · `debu` .2 tipis, 1 badai · `tembok` dinding pasir datang · `atap` daerah kering · `geser` hujan menyongsong kendaraan · `CUACA.kaca` tetes di kaca · `CUACA.hempas` ombak pecah di haluan. Bunyi: `from cuaca import *`, `petir(C, 6.35, .55)` dengan detik dan km yang sama. Contoh: `motion/resep/uji-cuaca.src`.
+
 ## Kamera: `[t0, RK.<nama>({a: t0, b: t1, …})]` di `BIDIKAN`
 | Nama | Yang dilihat | Yang diisi |
 |---|---|---|

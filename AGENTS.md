@@ -112,10 +112,11 @@ Aturan memakainya ada di `motion/PANDUAN.md`; di sini hanya alat dan letaknya. A
 | Juri AI: **dikeluarkan user dari alur (27 Des)**, hanya kalau user memintanya; aturannya di `motion/arsip/JURI-AI.md` | `lembar-juri.cjs`, `juri.py`; pola lama: `pola-9.py` → `motion/POLA-9.md` |
 | Syarat sesi (skill, panduan, pola, katalog sudah dibaca) | `cek-resep.py`, dipanggil otomatis |
 | Panen di akhir episode | `cek-panen.py` |
-| **Resep kamera** (21) dan **resep suasana** (25), disetujui user 27 Des | `resep-kamera.js` (`RK.…`), `resep-suasana.js` (`RS.…`), `suasana.py`; lembar dan asalnya di `motion/resep/` |
+| **Resep kamera** (21) dan **resep suasana** (25 disetujui user 27 Des, 5 cuaca belum dinilai) | `resep-kamera.js` (`RK.…`), `resep-suasana.js` (`RS.…`), `suasana.py`; lembar dan asalnya di `motion/resep/` |
 | **Pustaka gerak** tentara stok (225) | `motion/PUSTAKA-GERAK.md`, dibuat ulang `ukur-gerak.cjs` lalu `pustaka-gerak.py` |
 | **Pustaka bunyi** (158, disetujui user 27 Des, jangan diubah tanpa izin) | `suara.py`, `suasana.py`, `racikan.py`, `bahan.py` + `assets/bunyi/orang.npz`; nilai `motion/resep/nilai-suara.json`; halaman dengar `motion/resep/pratinjau-suara.py` |
 | Kit dunia: `laut`, `langit`, `alam`, `efek`, `medan`, `vegetasi`, `lingkungan`, `genang`, `bawahlaut`, `salju` (`alam` dan `efek` disetujui user 26 Des: wajib untuk luar ruang dan ledakan) | `motion/kit/*.js`; contoh `motion/episodes/uji-alam` |
+| Kit **cuaca** (30 Des 2026, **belum dinilai user**, jangan dipasang ke episode dulu): hujan, petir, badai laut, debu, badai pasir, permukaan basah, tetes di kaca; 5 resep suasana dan 11 bunyi | `motion/kit/cuaca.js`, `cuaca.py`; panggung uji `motion/resep/uji-cuaca.src` |
 | Kit lain: `drama` (gerak lambat, rel kamera, peluru), `raih` (tangan), `tentara`, `seri`, `forma`, `meja`, `tokoh` | `motion/kit/*.js`, cara pakai di kepala berkas |
 | Tangan memegang, duduk di kemudi | `{duduk: …}` / `{pegang: …}` di `tentara.json`, dipanggang `tools/tripo/panggang-tokoh.cjs` |
 | Narator Inggris gratis (Kokoro) dan waktu per kata | `vo-gratis.py`, `sejajar-vo.py`; **model Kokoro di luar repo** |

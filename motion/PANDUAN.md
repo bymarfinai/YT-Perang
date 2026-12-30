@@ -242,7 +242,7 @@ Yang **bukan** penyebabnya: potongan cepat, banyak muka dekat, kamera yang selal
 
 **Cari dulu di katalog, wajib** (dicek `cek-resep.py`): `node katalog/katalog.cjs cari <kata>`, bisa kalimat biasa, `--jenis kamera|suasana|gerak|benda|kit|suara`.
 - **Benda**: `ASET-<NNN>.md` → `tools/forma/stok-cerita.mjs`, `stok-alutsista.mjs`, `stok-perang.mjs` → `ls assets/forma`. Aset baru ikut `tools/forma/PANDUAN-ASET.md`. Yang tidak dekat kamera ditulis `kunci @1024` atau `@512` di `glb.txt` sejak awal.
-- **Suasana**: `RS.pasang()`, `RS.dunia()` di `motion/kit/resep-suasana.js` (25 resep), bunyi latarnya di `suasana.py`.
+- **Suasana**: `RS.pasang()`, `RS.dunia()` di `motion/kit/resep-suasana.js` (25 resep yang disetujui; 5 resep cuaca di sana belum dinilai user, jangan dipakai dulu), bunyi latarnya di `suasana.py`.
 - **Kit**: `laut` (ombak, buih, asap, api; `langit` dipasang tepat sebelumnya), `langit`, `alam` (tanah, rumput, pohon, sungai), `medan`, `vegetasi`, `lingkungan`, `efek` (ledakan, tembakan; sesudah `langit` dan `laut`), `drama` (gerak lambat, rel kamera, angka di layar, peluru), `genang` (air di dalam ruangan), `bawahlaut`, `salju`. Jangan membuat laut, tanah, pohon, atau ledakan sendiri lagi.
 - Alam secukupnya: tidak semua tanah becek. `AL.pantul(cam)` paling akhir; `cermin: true` hanya di adegan yang ada airnya; kendaraan di alur dalam memakai `AL.pijak()`.
 
