@@ -76,7 +76,7 @@ const R = GL.rig(THREE, M, { tinggi: V.tinggi }); V.pasang(R, peta);            
 - **Pemain bola**: data 549 pemain aktif dan jersey timnas/klub ada di folder terpisah `bola/` (sementara, nanti pindah ke repo sendiri); mesinnya (jersey, celana pendek, kaus kaki, nomor, rambut modern) ikut di `orang-tripo.js`, `ragam-tripo.js`, `muka-tripo.js`. Lihat `bola/README.md`.
 
 ## Kain dan kilap (`kainRinci`)
-**Belum disetujui user (30 Des 2026), bawaan mati.** Tulis `"kainRinci": true` di pangkal `motion/episodes/<EP>/tentara.json` (atau di satu orang), lalu panggang seperti biasa. Bentuk, warna, muka, dan gerak tidak berubah.
+**Disetujui user sebagai stok (30 Des 2026), bawaan mati.** Untuk episode baru; pratinjau adegannya tetap harus disetujui dulu, dan jangan dinyalakan di episode lama. Tulis `"kainRinci": true` di pangkal `motion/episodes/<EP>/tentara.json` (atau di satu orang), lalu panggang seperti biasa. Bentuk, warna, muka, dan gerak tidak berubah.
 - Isinya: lipatan kain di siku, ketiak, pinggang, lutut, dan atas sepatu; kilap per bahan (kain, kanvas, kulit samak, sepatu, logam, helm, kulit orang, rambut); anyaman kain dari dekat.
 - Kenapa dihitung sendiri: tekstur lipatan bawaan Tripo hampir rata, dan kilapnya ditimpa satu nilai saat seragam dicat ulang. Membawanya saja ke video tidak kelihatan bedanya.
 - Letak: `engine/kain-rinci.js` (peta lipatan 1024 + kilap 512, dihitung saat dipanggang), `sm.userData.bahan` di `ragam-tripo.js` (bahan tiap piksel), shader anyaman di `motion/kit/tentara.js` (`TENTARA_RINCI.anyam.value = 0` mematikannya).
