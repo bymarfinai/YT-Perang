@@ -1,6 +1,6 @@
 # Simpanan ide perang, batch 11
 
-30 Des 2026. **Belum dipilih user.** Rubrik sama dengan batch 6–10 (100 poin; 85 ke atas dibuat, 70–84 disimpan). Nilainya penilaian Claude; **kolom kebaruan hanya dugaan**, jumlah video di YouTube belum dicek.
+30 Des 2026. **Dipilih user 30 Des 2026: nomor 1 (Ben Salomon), 2 (Hudner dan Brown), 3 (Bat 21).** Sisanya cadangan. Arahan user: tidak wajib perang lama, perang baru juga boleh. Rubrik sama dengan batch 6–10 (100 poin; 85 ke atas dibuat, 70–84 disimpan). Nilainya penilaian Claude; **kolom kebaruan hanya dugaan**, jumlah video di YouTube belum dicek.
 
 | # | Cerita | Pembuka 25 | Jam 20 | Penutup 20 | Gambar 15 | Baru 10 | Fakta 10 | Total |
 |---|---|---|---|---|---|---|---|---|
