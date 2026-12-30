@@ -1,0 +1,127 @@
+{
+ "_": "Uji muka hidup (paket 2 upgrade karakter, 30 Des 2026): 1 = seperti sekarang, 2 = mukaHidup. Dua-duanya kainRinci. Bukan episode. Halaman bandingnya: node tools/tripo/banding-muka.mjs",
+ "kainRinci": true,
+ "raut": [
+  "neutral",
+  "smirk",
+  "grin",
+  "deadpan",
+  "shock",
+  "worried",
+  "stern",
+  "sad",
+  "tegang",
+  "teriak",
+  "tawa",
+  "tangis",
+  "sakit",
+  "takut"
+ ],
+ "klip": {
+  "diam": [
+   "tripo:idle",
+   0,
+   5,
+   "neutral",
+   10
+  ],
+  "jalan": [
+   "tripo:walk",
+   0,
+   0,
+   "neutral"
+  ]
+ },
+ "orang": {
+  "a1": {
+   "resep": "amerika18-2",
+   "klip": [
+    "diam",
+    "jalan"
+   ]
+  },
+  "a2": {
+   "resep": "amerika18-2",
+   "klip": [
+    "diam",
+    "jalan"
+   ],
+   "mukaHidup": true
+  },
+  "b1": {
+   "resep": "jerman18-1",
+   "klip": [
+    "diam",
+    "jalan"
+   ]
+  },
+  "b2": {
+   "resep": "jerman18-1",
+   "klip": [
+    "diam",
+    "jalan"
+   ],
+   "mukaHidup": true
+  },
+  "c1": {
+   "resep": "penerbang",
+   "klip": [
+    "diam",
+    "jalan"
+   ]
+  },
+  "c2": {
+   "resep": "penerbang",
+   "klip": [
+    "diam",
+    "jalan"
+   ],
+   "mukaHidup": true
+  },
+  "d1": {
+   "resep": "perwira",
+   "klip": [
+    "diam",
+    "jalan"
+   ]
+  },
+  "d2": {
+   "resep": "perwira",
+   "klip": [
+    "diam",
+    "jalan"
+   ],
+   "mukaHidup": true
+  },
+  "e1": {
+   "resep": "amerika18-4",
+   "klip": [
+    "diam",
+    "jalan"
+   ]
+  },
+  "e2": {
+   "resep": "amerika18-4",
+   "klip": [
+    "diam",
+    "jalan"
+   ],
+   "mukaHidup": true
+  },
+  "f1": {
+   "resep": "amerika18-7",
+   "klip": [
+    "diam",
+    "jalan"
+   ]
+  },
+  "f2": {
+   "resep": "amerika18-7",
+   "klip": [
+    "diam",
+    "jalan"
+   ],
+   "mukaHidup": true
+  }
+ }
+}

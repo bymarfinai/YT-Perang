@@ -20,53 +20,10 @@
     const baru = m.clone(); baru.map = tek(cv, m.map); baru.emissiveMap = tek(ce, m.map); baru.emissive = new THREE.Color('#ffffff'); baru.emissiveIntensity = CAHAYA; R.sm.material = baru;
     return (R._kulit = { warna: new THREE.Color(KREM).multiply(m.color), pijar: new THREE.Color(KREM) });
   }
-  function pasang(THREE, R, peta, o = {}) {
-    o = { alis: R.sm.userData.alis, ...o };
-    const YC = root.YTChars, MUKA = YC.MUKA, INK = YC.INK, gaya = o.gaya || 'bulat', benih = o.benih || 0, k = R.k * 100, wj = R.sm.userData.wajah || {}, hd = wj.hidung || [1, 1, 1], DX = DX0 + (wj.jarak || 0), NK = wj.naik || 0, TM = wj.mulutTurun || 0;   // wj = beda wajah per tokoh (engine/orang-tripo.js)
-    const { nx, ny, lx, y0, y1, z } = peta, G = new THREE.Group(), kulit = kulitCerah(THREE, R) || { warna: new THREE.Color(KREM), pijar: new THREE.Color(0) };
-    // ruang G = cm di pose istirahat model, ikut tulang Head
-    const h = R.rest.Head, qi = h.w.clone().invert(); G.name = 'muka'; G.quaternion.copy(qi); const sT = R.B.Head.getWorldScale(new THREE.Vector3()).x / R.model.getWorldScale(new THREE.Vector3()).x / (R.skalaKepala || 1); G.scale.setScalar(1 / k / sT); G.position.copy(h.pw).negate().applyQuaternion(qi).divideScalar(sT); R.B.Head.add(G);   // sT = skala tulang (tokoh yang lebih tinggi/pendek)
-    const Z = (i, j) => { const v = z[j * nx + i]; return v; };
-    const zPada = (x, y) => { const u = jepit((x + lx) / (2 * lx) * (nx - 1), 0, nx - 1.001), v = jepit((y - y0) / (y1 - y0) * (ny - 1), 0, ny - 1.001), i = Math.floor(u), j = Math.floor(v), a = u - i, b = v - j, q = [[i, j, (1 - a) * (1 - b)], [i + 1, j, a * (1 - b)], [i, j + 1, (1 - a) * b], [i + 1, j + 1, a * b]];
-      let s = 0, w = 0; for (const [m, n, c] of q) { const zz = Z(m, n); if (zz !== null) { s += zz * c; w += c; } } return w ? s / w : 0; };
-    const normal = (x, y) => new THREE.Vector3(-(zPada(x + .8, y) - zPada(x - .8, y)) / 1.6, -(zPada(x, y + .8) - zPada(x, y - .8)) / 1.6, 1).normalize();
-
-    // ---------- lembar gambar di permukaan kulit ----------
-    const SK = 4, cv = document.createElement('canvas'); cv.width = W * SK; cv.height = H * SK; const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8;
-    { const ps = [], uv = [], id = [], nr = [], peta2 = {}; let n = 0;
-      for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { if (Z(i, j) === null) continue; const x = -lx + 2 * lx * i / (nx - 1), y = y0 + (y1 - y0) * j / (ny - 1), m = normal(x, y);
-        ps.push(x + m.x * .16, y + m.y * .16, Z(i, j) + m.z * .16); nr.push(m.x, m.y, m.z); uv.push(.5 + x * PX / W, 1 - ((YM - y) * PX + 56) / H); peta2[j * nx + i] = n++; }
-      for (let j = 0; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++) { const a = peta2[j * nx + i], b = peta2[j * nx + i + 1], c = peta2[(j + 1) * nx + i], d = peta2[(j + 1) * nx + i + 1]; if (a !== undefined && b !== undefined && c !== undefined && d !== undefined) id.push(a, b, d, a, d, c); }
-      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(ps, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nr, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(id);
-      const m = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ map: tx, emissive: '#ffffff', emissiveMap: tx, emissiveIntensity: CAHAYA, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })); m.frustumCulled = false; m.renderOrder = 2; G.add(m); }
-    // hidung: tonjolan kecil warna kulit, supaya muka punya profil dari samping
-    const mKulit = new THREE.MeshStandardMaterial({ color: kulit.warna, emissive: kulit.pijar, emissiveIntensity: CAHAYA, roughness: .95 });
-    if (wj.hidungRinci) {   // hidung utuh: batang, ujung, dan cuping dalam satu permukaan yang menyatu dengan pipi
-      const NU = 28, NV = 34, [lb, tg, mj] = hd, B = wj.batang ?? .6, cp = wj.cuping ?? 1, uj = wj.ujung || 0, bk = wj.bengkok || 0, yA = 145.2 + NK, yB = 138.1 - .9 * (tg - 1) * 3 - .35 * uj, ps = [], id = [], bel = (x, c, w) => Math.exp(-(((x - c) / w) ** 2));
-      for (let j = 0; j <= NV; j++) for (let i = 0; i <= NU; i++) { const v = j / NV, u = i / NU * 2 - 1, a = Math.abs(u), W1 = (1.25 + 1.75 * hl((v - .3) / .5)) * (.55 + .45 * lb) * (1 + .12 * (cp - 1) * hl((v - .6) / .2)), x = u * W1, y = yA + (yB - yA) * v;
-        const batang = (.35 + .75 * B) * hl(v / .3) * (1 - a) ** .8 * (1 + a) ** .8, ujung = (1.9 * mj) * bel(v, .76 + .03 * uj, .17) * bel(u, 0, .42), sayap = .85 * cp * bel(v, .82, .09) * bel(a, .62, .17), punuk = .55 * bk * bel(v, .4, .16) * bel(u, 0, .4), tepi = hl((1 - a) / .3) * hl(v / .12) * hl((1 - v) / .16);
-        ps.push(x, y, zPada(x, y) - .12 + (batang + ujung + sayap + punuk + .1) * tepi); if (i < NU && j < NV) { const q = j * (NU + 1) + i; id.push(q, q + NU + 1, q + 1, q + 1, q + NU + 1, q + NU + 2); } }
-      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(ps, 3)); g.setIndex(id); g.computeVertexNormals(); const m = new THREE.Mesh(g, mKulit); m.frustumCulled = false; G.add(m);
-    } else { const y = 138.7, s = gaya === '3d' ? 1.25 : 1, m = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14), mKulit); m.scale.set(1.75 * s * hd[0], 1.6 * s * hd[1], 2 * s * hd[2]); m.position.set(0, y, zPada(0, y) + .2 * s); m.frustumCulled = false; G.add(m);
-      m.position.y -= .9 * (wj.ujung || 0);
-      if (wj.cuping) for (const s of [-1, 1]) { const c = new THREE.Mesh(new THREE.SphereGeometry(1, 14, 10), mKulit), x = s * (1.15 * hd[0] + .35); c.scale.set(.85 * wj.cuping, .95 * hd[1] ** .5, 1.15 * hd[2] ** .5); c.position.set(x, y - .25, zPada(x, y - .25) + .1); c.frustumCulled = false; G.add(c); }
-      if (wj.batang) { const b = new THREE.Mesh(new THREE.SphereGeometry(1, 18, 14), mKulit); b.scale.set(.95 * hd[0] ** .5, 3.6, 1.15 * wj.batang * hd[2] ** .5); b.position.set(0, y + 2.9, zPada(0, y + 2.9) + .1); b.rotation.x = -.12; b.frustumCulled = false; G.add(b); } }
-
-    // ---------- gaya 3d: bola mata, kelopak, alis ----------
-    const mata = [];
-    if (gaya === '3d') {
-      const RM = 3.7, putih = new THREE.MeshStandardMaterial({ color: '#fbfaf5', roughness: .25 }), tinta = new THREE.MeshStandardMaterial({ color: INK, roughness: .8 }), iris = new THREE.MeshStandardMaterial({ color: '#5a3a22', roughness: .3 }), pupil = new THREE.MeshStandardMaterial({ color: '#14100f', roughness: .2 }), kilap = new THREE.MeshBasicMaterial({ color: '#ffffff' });
-      for (const s of [-1, 1]) { const x = s * DX, m = normal(x, YM), E = new THREE.Group(); E.position.set(x, YM, zPada(x, YM)).addScaledVector(m, -RM * .5); E.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), m.clone().lerp(new THREE.Vector3(0, 0, 1), .45).normalize()); G.add(E);
-        E.add(new THREE.Mesh(new THREE.SphereGeometry(RM, 32, 24), putih));
-        const P = new THREE.Group(), cak = (r, zz, mt) => { const c = new THREE.Mesh(new THREE.SphereGeometry(RM * zz, 24, 12, 0, Math.PI * 2, 0, r), mt); c.rotation.x = Math.PI / 2; P.add(c); return c; };
-        cak(.5, 1.012, iris); cak(.31, 1.022, pupil); const kl = new THREE.Mesh(new THREE.SphereGeometry(.42, 10, 8), kilap); kl.position.set(-.8, 1.05, RM * .955); P.add(kl); E.add(P);
-        // kelopak: dua belahan bola yang berputar di sumbu samping mata, bertepi tinta
-        const lid = arah => { const L = new THREE.Group(), a = new THREE.Mesh(new THREE.SphereGeometry(RM * 1.07, 32, 14, 0, Math.PI * 2, 0, Math.PI / 2), mKulit), t = new THREE.Mesh(new THREE.TorusGeometry(RM * 1.07, arah > 0 ? .3 : .13, 8, 40), tinta); if (arah < 0) a.rotation.x = Math.PI; t.rotation.x = Math.PI / 2; L.add(a, t); E.add(L); return L; };
-        const a = lid(1), b = lid(-1), al = new THREE.Mesh(new THREE.CapsuleGeometry(.72, 5.2, 6, 14), tinta); al.scale.z = .75; G.add(al); mata.push({ s, E, P, atas: a, bawah: b, alis: al, m });
-      }
-      G.traverse(x => { if (x.isMesh) x.frustumCulled = false; });
-    }
-
+  /* Pelukis muka tanpa three: dipakai pasang() di bawah dan pemutar video (motion/kit/tentara.js, pilihan mukaHidup).
+     o = { cv: kanvas W×SK, wj: beda wajah, alis: warna, gaya, benih, hidup, sudah(), pose3D() } → { pose(t, st) } */
+  function pelukis(o) {
+    const YC = root.YTChars, MUKA = YC.MUKA, INK = YC.INK, { cv, wj = {}, gaya = 'bulat', benih = 0, hidup = false } = o, sudah = o.sudah || (() => {}), SK = cv.width / W, DX = DX0 + (wj.jarak || 0), NK = wj.naik || 0, TM = wj.mulutTurun || 0;
     // ---------- gambar ----------
     const PI2 = Math.PI / 2, TUA = a => 'rgba(' + (wj.bayang || '70,34,22') + ',' + a.toFixed(2) + ')';
     function kulitWajah(g) {   // di bawah mata & alis: rona pipi, bintik, kerut, luka
@@ -137,12 +94,81 @@
       if (gaya === 'seri' || (gaya === 'bulat' && pejam)) YC.wajah.eyesP(g, 0, 0, lebarK, st); else if (gaya === 'bulat') (wj.mataRinci ? mataRinci : mataBulat)(g, m2, look, 0); else if (M.air > .05) { g.save(); g.beginPath(); g.rect(-W, 23, 2 * W, H); g.clip(); YC.wajah.eyesP(g, 0, 12, lebarK, { ...st, muka: { ...MUKA.neutral, buka: 0, air: M.air } }); g.restore(); }   // air mata saja; matanya sudah 3D
       if (wj.alisRinci) alisRinci(g, M); else if (gaya !== '3d') { const yA = -(YA - YM) * PX + (gaya === 'bulat' ? -2 : 0); if (gaya === 'bulat') for (const s of [-1, 1]) { const x = s * DX * PX, ta = 9 + 8 * ((wj.alis || 1) - 1); g.beginPath(); const lk = 7 * (wj.alisLengkung || 0), pj = wj.alisPanjang || 1; g.moveTo(x - s * 19 * pj, yA + M.bi - 1 - ta * .3 + 2.7); g.quadraticCurveTo(x + s * lk * .6, yA + (M.bi + M.bo) / 2 - ta - lk, x + s * 23 * pj, yA + M.bo + 1); g.quadraticCurveTo(x + s * lk * .6, yA + (M.bi + M.bo) / 2 + 3 - lk, x - s * 19 * pj, yA + M.bi + 8); g.closePath(); g.lineJoin = 'round'; if (o.alis) { g.lineWidth = 6; g.strokeStyle = INK; g.stroke(); } g.fillStyle = o.alis || INK; g.fill(); if (!o.alis) { g.lineWidth = 3; g.strokeStyle = INK; g.stroke(); } } else YC.wajah.browsP(g, 0, yA, lebarK, st); }
       g.restore(); g.save(); g.translate(0, (YM - YL + TM) * PX + 5 * jepit(M.bulat)); g.scale(.94, .94); const tbB = wj.bibirTebal || 1; if (tbB !== 1) g.scale(1, 1 + (tbB - 1) * .45);
-      if (wj.mulutRinci && M.sudut > 0 && M.bulat < .5 && M.ombak < .5 && jepit(M.gigi) < .5) { mulutRinci(g, M, talk); g.restore(); tx.needsUpdate = true; return; }
+      if (wj.mulutRinci && M.sudut > 0 && M.bulat < .5 && M.ombak < .5 && jepit(M.gigi) < .5) { mulutRinci(g, M, talk); g.restore(); sudah(); return; }
       if (wj.bibir) { const mo = M.mo + talk * 16 * (1 - jepit(M.gigi)), sd = M.sudut, yE = -(sd > 0 ? 3 : 8) * sd, yC = (sd > 0 ? 9 : 6) * sd, w = M.mw; g.fillStyle = g.strokeStyle = wj.bibir; g.lineJoin = 'round';
         if (mo < 3) { if (M.ombak < .5) { const ym = (yE + yC) / 2, q = w * .74; g.beginPath(); g.moveTo(-q, ym + (yE - ym) * .5); g.quadraticCurveTo(-q * .5, ym - 9, -3, ym - 8); g.lineTo(0, ym - 6.4); g.lineTo(3, ym - 8); g.quadraticCurveTo(q * .5, ym - 9, q, ym + (yE - ym) * .5); g.quadraticCurveTo(0, ym + 21, -q, ym + (yE - ym) * .5); g.fill(); } }
         else { const yT = yE - 8 - M.bulat * 12 + Math.min(6, mo * .2) * (sd > 0 ? 1 : 0), dn = Math.min(40, mo * 1.25); g.beginPath(); g.moveTo(-w, yE - 6); g.quadraticCurveTo(1, yT, w + 2, yE - 8); g.bezierCurveTo(w + M.bulat * 4, yE + dn, -w + 2 - M.bulat * 4, yE + dn + 2, -w, yE - 6); g.closePath(); g.lineWidth = 15; g.stroke(); } }
-      YC.wajah.mouthP(g, 0, 0, st); g.restore(); tx.needsUpdate = true;
+      YC.wajah.mouthP(g, 0, 0, st); g.restore(); sudah();
     }
+    // ---------- waktu ----------
+    const acak = n => { const x = Math.sin(n * 127.1 + benih * 31.7) * 43758.5453; return x - Math.floor(x); };
+    const kedipPada = t => { const S = 3.4, i = Math.floor(t / S), t0 = i * S + .6 + acak(i) * 2.2, f = u => u < 0 || u > .2 ? 0 : u < .07 ? hl(u / .07) : 1 - hl((u - .07) / .13); return Math.max(f(t - t0), acak(i + 99) > .75 ? f(t - t0 - .28) : 0); };   // sesekali kedip dua kali
+    const lenting = u => { u = jepit(u) - 1; return 1 + 2.3 * u ** 3 + 1.3 * u * u; };   // lewat sedikit dari tujuan lalu kembali
+    function ekspresi(t, ex) {   // berpindah bertahap: mata dulu, alis menyusul, mulut terakhir
+      if (ex && ex.campur) { const [a, b, w] = ex.campur, A = ekspresi(t, a), B = ekspresi(t, b), o = {}; for (const q in A) o[q] = A[q] + (B[q] - A[q]) * w; return o; }
+      if (!Array.isArray(ex)) return { ...(MUKA[ex] || MUKA.neutral) };
+      let i = 0; while (i < ex.length - 1 && t >= ex[i + 1][0]) i++; const B = MUKA[ex[i][1]] || MUKA.neutral; if (!i) return { ...B }; const A = MUKA[ex[i - 1][1]] || MUKA.neutral, u = t - ex[i][0], o = {};
+      for (const q in B) { if (hidup && /sudut|mw|bulat|gigi|ombak/.test(q)) { o[q] = A[q] + (B[q] - A[q]) * hl((u - .03) / .1); continue; }   /* bentuk mulut siap dulu, baru terbuka: biasa ke kaget tidak lewat muka nyengir */
+        const tunda = /buka|lid|tilt|lengk|jepit|pusing/.test(q) ? 0 : /^b[io]$/.test(q) ? .04 : .08; o[q] = A[q] + (B[q] - A[q]) * (hidup && /^b[io]$|^mo$/.test(q) ? lenting((u - tunda) / .3) : hl((u - tunda) / .2)); } if (o.mo < 0) o.mo = 0; return o;
+    }
+    function pose(t, st = {}) {
+      const M = ekspresi(t, st.expr || 'neutral'), n1 = Math.sin(t * 1.7 + benih) * .5 + Math.sin(t * .63) * .5, kuat = Math.min(1, M.gigi + M.mo / 40), nf = Math.sin(t * 7.3) * .5 + Math.sin(t * 3.1) * .5;
+      M.bi += n1 * 1.1 + nf * 1.2 * kuat; M.bo += Math.sin(t * 1.1 + 2) * .9; M.mo *= 1 + .1 * nf * kuat;
+      if (wj.pelupuk && M.buka < 1.5) M.lid = jepit(M.lid + wj.pelupuk, 0, .7); M.tilt += wj.miring || 0; M.bi += 6 * (wj.alisMiring || 0) - 5 * (wj.alisTinggi || 0); M.bo += -5 * (wj.alisMiring || 0) - 5 * (wj.alisTinggi || 0); M.mw *= wj.mulut || 1; if (M.sudut > 0) M.sudut *= wj.senyum || 1;
+      const kd = M.buka > 1.4 || M.pusing > .5 || M.buka < .5 || M.jepit > .5 ? 0 : kedipPada(t), i = Math.floor(t / 2.3), a = (acak(i + 7) - .5) * 1.1, b = (acak(i + 6) - .5) * 1.1, look = st.look !== undefined ? st.look : b + (a - b) * hl((t / 2.3 - i) * 2.3 / .12);
+      const naik = (M.bi + M.bo) / 2; if (hidup) { M.bi = Math.max(M.bi, -11); M.bo = Math.max(M.bo, -10); }   // alis kaget tidak terpotong tepi kanvas; sisanya diangkat bentuk kepalanya
+      const bl = (x, s) => Math.round(x * s) / s; for (const q in M) M[q] = bl(M[q], 20);
+      gambar(M, bl(look, 20), bl(kd, 12), bl(st.talk || 0, 12)); if (o.pose3D) o.pose3D(M, look, kd); return { M, look, kedip: kd, talk: st.talk || 0, naik };
+    }
+    return { pose };
+  }
+  function pasang(THREE, R, peta, o = {}) {
+    o = { alis: R.sm.userData.alis, ...o };
+    const INK = root.YTChars.INK, gaya = o.gaya || 'bulat', benih = o.benih || 0, k = R.k * 100, wj = R.sm.userData.wajah || {}, hd = wj.hidung || [1, 1, 1], DX = DX0 + (wj.jarak || 0), NK = wj.naik || 0, TM = wj.mulutTurun || 0;   // wj = beda wajah per tokoh (engine/orang-tripo.js)
+    const { nx, ny, lx, y0, y1, z } = peta, G = new THREE.Group(), kulit = kulitCerah(THREE, R) || { warna: new THREE.Color(KREM), pijar: new THREE.Color(0) };
+    // ruang G = cm di pose istirahat model, ikut tulang Head
+    const h = R.rest.Head, qi = h.w.clone().invert(); G.name = 'muka'; G.quaternion.copy(qi); const sT = R.B.Head.getWorldScale(new THREE.Vector3()).x / R.model.getWorldScale(new THREE.Vector3()).x / (R.skalaKepala || 1); G.scale.setScalar(1 / k / sT); G.position.copy(h.pw).negate().applyQuaternion(qi).divideScalar(sT); R.B.Head.add(G);   // sT = skala tulang (tokoh yang lebih tinggi/pendek)
+    const Z = (i, j) => { const v = z[j * nx + i]; return v; };
+    const zPada = (x, y) => { const u = jepit((x + lx) / (2 * lx) * (nx - 1), 0, nx - 1.001), v = jepit((y - y0) / (y1 - y0) * (ny - 1), 0, ny - 1.001), i = Math.floor(u), j = Math.floor(v), a = u - i, b = v - j, q = [[i, j, (1 - a) * (1 - b)], [i + 1, j, a * (1 - b)], [i, j + 1, (1 - a) * b], [i + 1, j + 1, a * b]];
+      let s = 0, w = 0; for (const [m, n, c] of q) { const zz = Z(m, n); if (zz !== null) { s += zz * c; w += c; } } return w ? s / w : 0; };
+    const normal = (x, y) => new THREE.Vector3(-(zPada(x + .8, y) - zPada(x - .8, y)) / 1.6, -(zPada(x, y + .8) - zPada(x, y - .8)) / 1.6, 1).normalize();
+
+    // ---------- lembar gambar di permukaan kulit ----------
+    const SK = 4, cv = document.createElement('canvas'); cv.width = W * SK; cv.height = H * SK; const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8;
+    { const ps = [], uv = [], id = [], nr = [], peta2 = {}; let n = 0;
+      for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { if (Z(i, j) === null) continue; const x = -lx + 2 * lx * i / (nx - 1), y = y0 + (y1 - y0) * j / (ny - 1), m = normal(x, y);
+        ps.push(x + m.x * .16, y + m.y * .16, Z(i, j) + m.z * .16); nr.push(m.x, m.y, m.z); uv.push(.5 + x * PX / W, 1 - ((YM - y) * PX + 56) / H); peta2[j * nx + i] = n++; }
+      for (let j = 0; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++) { const a = peta2[j * nx + i], b = peta2[j * nx + i + 1], c = peta2[(j + 1) * nx + i], d = peta2[(j + 1) * nx + i + 1]; if (a !== undefined && b !== undefined && c !== undefined && d !== undefined) id.push(a, b, d, a, d, c); }
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(ps, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nr, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(id);
+      const m = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ map: tx, emissive: '#ffffff', emissiveMap: tx, emissiveIntensity: CAHAYA, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })); m.frustumCulled = false; m.renderOrder = 2; G.add(m); }
+    // hidung: tonjolan kecil warna kulit, supaya muka punya profil dari samping
+    const mKulit = new THREE.MeshStandardMaterial({ color: kulit.warna, emissive: kulit.pijar, emissiveIntensity: CAHAYA, roughness: .95 });
+    if (wj.hidungRinci) {   // hidung utuh: batang, ujung, dan cuping dalam satu permukaan yang menyatu dengan pipi
+      const NU = 28, NV = 34, [lb, tg, mj] = hd, B = wj.batang ?? .6, cp = wj.cuping ?? 1, uj = wj.ujung || 0, bk = wj.bengkok || 0, yA = 145.2 + NK, yB = 138.1 - .9 * (tg - 1) * 3 - .35 * uj, ps = [], id = [], bel = (x, c, w) => Math.exp(-(((x - c) / w) ** 2));
+      for (let j = 0; j <= NV; j++) for (let i = 0; i <= NU; i++) { const v = j / NV, u = i / NU * 2 - 1, a = Math.abs(u), W1 = (1.25 + 1.75 * hl((v - .3) / .5)) * (.55 + .45 * lb) * (1 + .12 * (cp - 1) * hl((v - .6) / .2)), x = u * W1, y = yA + (yB - yA) * v;
+        const batang = (.35 + .75 * B) * hl(v / .3) * (1 - a) ** .8 * (1 + a) ** .8, ujung = (1.9 * mj) * bel(v, .76 + .03 * uj, .17) * bel(u, 0, .42), sayap = .85 * cp * bel(v, .82, .09) * bel(a, .62, .17), punuk = .55 * bk * bel(v, .4, .16) * bel(u, 0, .4), tepi = hl((1 - a) / .3) * hl(v / .12) * hl((1 - v) / .16);
+        ps.push(x, y, zPada(x, y) - .12 + (batang + ujung + sayap + punuk + .1) * tepi); if (i < NU && j < NV) { const q = j * (NU + 1) + i; id.push(q, q + NU + 1, q + 1, q + 1, q + NU + 1, q + NU + 2); } }
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(ps, 3)); g.setIndex(id); g.computeVertexNormals(); const m = new THREE.Mesh(g, mKulit); m.frustumCulled = false; G.add(m);
+    } else { const y = 138.7, s = gaya === '3d' ? 1.25 : 1, m = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14), mKulit); m.scale.set(1.75 * s * hd[0], 1.6 * s * hd[1], 2 * s * hd[2]); m.position.set(0, y, zPada(0, y) + .2 * s); m.frustumCulled = false; G.add(m);
+      m.position.y -= .9 * (wj.ujung || 0);
+      if (wj.cuping) for (const s of [-1, 1]) { const c = new THREE.Mesh(new THREE.SphereGeometry(1, 14, 10), mKulit), x = s * (1.15 * hd[0] + .35); c.scale.set(.85 * wj.cuping, .95 * hd[1] ** .5, 1.15 * hd[2] ** .5); c.position.set(x, y - .25, zPada(x, y - .25) + .1); c.frustumCulled = false; G.add(c); }
+      if (wj.batang) { const b = new THREE.Mesh(new THREE.SphereGeometry(1, 18, 14), mKulit); b.scale.set(.95 * hd[0] ** .5, 3.6, 1.15 * wj.batang * hd[2] ** .5); b.position.set(0, y + 2.9, zPada(0, y + 2.9) + .1); b.rotation.x = -.12; b.frustumCulled = false; G.add(b); } }
+
+    // ---------- gaya 3d: bola mata, kelopak, alis ----------
+    const mata = [];
+    if (gaya === '3d') {
+      const RM = 3.7, putih = new THREE.MeshStandardMaterial({ color: '#fbfaf5', roughness: .25 }), tinta = new THREE.MeshStandardMaterial({ color: INK, roughness: .8 }), iris = new THREE.MeshStandardMaterial({ color: '#5a3a22', roughness: .3 }), pupil = new THREE.MeshStandardMaterial({ color: '#14100f', roughness: .2 }), kilap = new THREE.MeshBasicMaterial({ color: '#ffffff' });
+      for (const s of [-1, 1]) { const x = s * DX, m = normal(x, YM), E = new THREE.Group(); E.position.set(x, YM, zPada(x, YM)).addScaledVector(m, -RM * .5); E.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), m.clone().lerp(new THREE.Vector3(0, 0, 1), .45).normalize()); G.add(E);
+        E.add(new THREE.Mesh(new THREE.SphereGeometry(RM, 32, 24), putih));
+        const P = new THREE.Group(), cak = (r, zz, mt) => { const c = new THREE.Mesh(new THREE.SphereGeometry(RM * zz, 24, 12, 0, Math.PI * 2, 0, r), mt); c.rotation.x = Math.PI / 2; P.add(c); return c; };
+        cak(.5, 1.012, iris); cak(.31, 1.022, pupil); const kl = new THREE.Mesh(new THREE.SphereGeometry(.42, 10, 8), kilap); kl.position.set(-.8, 1.05, RM * .955); P.add(kl); E.add(P);
+        // kelopak: dua belahan bola yang berputar di sumbu samping mata, bertepi tinta
+        const lid = arah => { const L = new THREE.Group(), a = new THREE.Mesh(new THREE.SphereGeometry(RM * 1.07, 32, 14, 0, Math.PI * 2, 0, Math.PI / 2), mKulit), t = new THREE.Mesh(new THREE.TorusGeometry(RM * 1.07, arah > 0 ? .3 : .13, 8, 40), tinta); if (arah < 0) a.rotation.x = Math.PI; t.rotation.x = Math.PI / 2; L.add(a, t); E.add(L); return L; };
+        const a = lid(1), b = lid(-1), al = new THREE.Mesh(new THREE.CapsuleGeometry(.72, 5.2, 6, 14), tinta); al.scale.z = .75; G.add(al); mata.push({ s, E, P, atas: a, bawah: b, alis: al, m });
+      }
+      G.traverse(x => { if (x.isMesh) x.frustumCulled = false; });
+    }
+
     function pose3D(M, look, kedip) {
       for (const e of mata) { const buka = jepit(M.buka, 0, 2) * (1 - kedip) * (1 - jepit(M.jepit)), lebar = jepit(buka - 1), tutup = jepit(1 - buka), lid = M.lid + (1 - M.lid) * tutup;
         const at = -.95 + lid * 1.05 - lebar * .25 + tutup * .12, bw = .72 - tutup * .55 + lebar * .2 - .15 * jepit(M.jepit), temu = -.45 * M.lengk, wl = Math.abs(M.lengk) * tutup, ca = (a, b) => a + (b - a) * wl;   // terpejam: garis temu kelopak naik (tertawa ∩) atau turun (menangis ∪)
@@ -151,25 +177,12 @@
         const d = new THREE.Vector3(e.s * 5.6, bo - bi, zPada(x + e.s * 2.8, y) - zPada(x - e.s * 2.8, y)).normalize(); e.alis.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d); }
     }
 
-    // ---------- waktu ----------
-    const acak = n => { const x = Math.sin(n * 127.1 + benih * 31.7) * 43758.5453; return x - Math.floor(x); };
-    const kedipPada = t => { const S = 3.4, i = Math.floor(t / S), t0 = i * S + .6 + acak(i) * 2.2, f = u => u < 0 || u > .2 ? 0 : u < .07 ? hl(u / .07) : 1 - hl((u - .07) / .13); return Math.max(f(t - t0), acak(i + 99) > .75 ? f(t - t0 - .28) : 0); };   // sesekali kedip dua kali
-    function ekspresi(t, ex) {   // berpindah bertahap: mata dulu, alis menyusul, mulut terakhir
-      if (!Array.isArray(ex)) return { ...(MUKA[ex] || MUKA.neutral) };
-      let i = 0; while (i < ex.length - 1 && t >= ex[i + 1][0]) i++; const B = MUKA[ex[i][1]] || MUKA.neutral; if (!i) return { ...B }; const A = MUKA[ex[i - 1][1]] || MUKA.neutral, u = t - ex[i][0], o = {};
-      for (const q in B) { const tunda = /buka|lid|tilt|lengk|jepit|pusing/.test(q) ? 0 : /^b[io]$/.test(q) ? .04 : .08; o[q] = A[q] + (B[q] - A[q]) * hl((u - tunda) / .2); } return o;
-    }
-    function pose(t, st = {}) {
-      const M = ekspresi(t, st.expr || 'neutral'), n1 = Math.sin(t * 1.7 + benih) * .5 + Math.sin(t * .63) * .5, kuat = Math.min(1, M.gigi + M.mo / 40), nf = Math.sin(t * 7.3) * .5 + Math.sin(t * 3.1) * .5;
-      M.bi += n1 * 1.1 + nf * 1.2 * kuat; M.bo += Math.sin(t * 1.1 + 2) * .9; M.mo *= 1 + .1 * nf * kuat;
-      if (wj.pelupuk && M.buka < 1.5) M.lid = jepit(M.lid + wj.pelupuk, 0, .7); M.tilt += wj.miring || 0; M.bi += 6 * (wj.alisMiring || 0) - 5 * (wj.alisTinggi || 0); M.bo += -5 * (wj.alisMiring || 0) - 5 * (wj.alisTinggi || 0); M.mw *= wj.mulut || 1; if (M.sudut > 0) M.sudut *= wj.senyum || 1;
-      const kd = M.buka > 1.4 || M.pusing > .5 || M.buka < .5 || M.jepit > .5 ? 0 : kedipPada(t), i = Math.floor(t / 2.3), a = (acak(i + 7) - .5) * 1.1, b = (acak(i + 6) - .5) * 1.1, look = st.look !== undefined ? st.look : b + (a - b) * hl((t / 2.3 - i) * 2.3 / .12);
-      const bl = (x, s) => Math.round(x * s) / s; for (const q in M) M[q] = bl(M[q], 20);
-      gambar(M, bl(look, 20), bl(kd, 12), bl(st.talk || 0, 12)); if (gaya === '3d') pose3D(M, look, kd); return { M, look, kedip: kd };
-    }
+    const { pose } = pelukis({ cv, wj, gaya, benih, alis: o.alis, hidup: o.hidup, sudah: () => { tx.needsUpdate = true; }, pose3D: gaya === '3d' ? pose3D : null });
     { const bk = R.sm.userData.bentuk, q = new THREE.Vector3(); if (bk && gaya !== '3d') for (const m of G.children) if (m.isMesh) { m.updateMatrix(); m.geometry.applyMatrix4(m.matrix); m.position.set(0, 0, 0); m.scale.set(1, 1, 1); const a = m.geometry.attributes.position; for (let i = 0; i < a.count; i++) { bk(q.fromBufferAttribute(a, i)); a.setXYZ(i, q.x, q.y, q.z); } } }   // muka mengikuti bentuk kepala
     pose(0);
-    return { pose, gaya, G, lepas() { G.removeFromParent(); G.traverse(x => { if (x.isMesh) { x.geometry.dispose(); x.material.dispose(); } }); tx.dispose(); } };
+    /* titik muka (cm, ruang G) untuk bentuk kepala yang ikut ekspresi di video: ikut bentuk kepala tokohnya */
+    const titik = () => { const bk = R.sm.userData.bentuk, T = {}, isi = { mata: [DX, YM + NK], alis: [DX, YA + NK], pipi: [DX + 1.9, YM - 5.6 + NK * .5], mulut: [0, YL - TM], sudut: [4, YL - TM], dagu: [0, y0 + .5] }; for (const k in isi) { const [x, y] = isi[k], q = new THREE.Vector3(x, y, zPada(x, y)); if (bk) bk(q); T[k] = q; } return T; };
+    return { pose, gaya, G, titik, wj, alis: o.alis, lepas() { G.removeFromParent(); G.traverse(x => { if (x.isMesh) { x.geometry.dispose(); x.material.dispose(); } }); tx.dispose(); } };
   }
-  root.YTMukaTripo = { pasang, GAYA: { seri: 'Gaya seri', bulat: 'Mata bulat', '3d': 'Muka 3D' } };
+  root.YTMukaTripo = { pasang, pelukis, UKURAN: { W, H }, GAYA: { seri: 'Gaya seri', bulat: 'Mata bulat', '3d': 'Muka 3D' } };
 })(typeof window !== 'undefined' ? window : globalThis);
