@@ -11,14 +11,30 @@ function _paketTentara(id) { if (_TB[id]) return _TB[id]; const d = _TD[id]; if 
   const tek = (src, flip) => { const t = new THREE.Texture(); t.encoding = THREE.sRGBEncoding; t.flipY = flip; t.anisotropy = 4; FORMA_ANTRE.push(new Promise(ok => { const im = new Image(); im.onload = () => { t.image = im; t.needsUpdate = true; ok(); }; im.onerror = ok; im.src = src; })); return t; };
   const geo = q => { const g = new THREE.BufferGeometry(), P = _bk(q.p, Int16Array), F = new Float32Array(P.length); for (let i = 0; i < P.length; i++) F[i] = P[i] * 1e-4; g.setAttribute('position', new THREE.BufferAttribute(F, 3)); const NR = _bk(q.nr, Int8Array); for (let i = 0; i < NR.length; i += 3) if (!NR[i] && !NR[i + 1] && !NR[i + 2]) NR[i + 1] = 127;   /* normal kosong = NaN = kotak hitam di layar */ g.setAttribute('normal', new THREE.BufferAttribute(NR, 3, true)); g.setAttribute('uv', new THREE.BufferAttribute(_bk(q.uv, Uint16Array), 2, true));
     g.setAttribute('skinIndex', new THREE.BufferAttribute(_bk(q.j, Uint8Array), 4)); g.setAttribute('skinWeight', new THREE.BufferAttribute(_bk(q.b, Uint8Array), 4, true)); if (q.c) { const c = _bk(q.c, Uint8Array), f = new Float32Array(c.length), w = new THREE.Color(); for (let i = 0; i < c.length; i += 3) { w.setRGB(c[i] / 255, c[i + 1] / 255, c[i + 2] / 255).convertSRGBToLinear(); f.set([w.r, w.g, w.b], i); } g.setAttribute('color', new THREE.BufferAttribute(f, 3)); }
+    if (q.ks) g.setAttribute('aKas', new THREE.BufferAttribute(_bk(q.ks, Uint8Array), 1, true));
     g.setIndex(new THREE.BufferAttribute(_bk(q.i, q.i32 ? Uint32Array : Uint16Array), 1)); return g; };
-  const mat = o => { const m = new THREE.MeshStandardMaterial(Object.assign({roughness: .88, metalness: 0, skinning: true, side: THREE.DoubleSide}, o)); if (typeof kabutkan === 'function') kabutkan(m); return m; };
+  const rinci = !!d.badan.nor, tekL = src => { const t = tek(src, d.badan.flip); t.encoding = THREE.LinearEncoding; return t; };
+  const mat = o => { const m = new THREE.MeshStandardMaterial(Object.assign({roughness: .88, metalness: 0, skinning: true, side: THREE.DoubleSide}, o)); if (rinci) _rinci(m, !!o.vertexColors); if (typeof kabutkan === 'function') kabutkan(m); return m; };
   const inv = []; for (let i = 0; i < d.inv.length; i += 16) inv.push(new THREE.Matrix4().fromArray(d.inv, i));
   const klip = {}; for (const k in d.klip) klip[k] = Object.assign({}, d.klip[k], {p: _bk(d.klip[k].p, Int16Array), q: _bk(d.klip[k].q, Int16Array)});
-  return _TB[id] = {d, inv, klip, badan: geo(d.badan), polos: geo(d.polos), muka: geo(d.muka), mB: (() => { const t = tek(d.badan.map, d.badan.flip); return mat({map: t, emissiveMap: t, emissive: new THREE.Color(1, .80, .62), emissiveIntensity: .11}); })(), mP: mat({vertexColors: true}), tM: d.muka.map}; }
+  return _TB[id] = {d, inv, klip, badan: geo(d.badan), polos: geo(d.polos), muka: geo(d.muka), mB: (() => { const t = tek(d.badan.map, d.badan.flip); return mat(Object.assign({map: t, emissiveMap: t, emissive: new THREE.Color(1, .80, .62), emissiveIntensity: .11}, rinci ? {normalMap: tekL(d.badan.nor), roughnessMap: tekL(d.badan.kas), normalScale: new THREE.Vector2(1, -1)} : {})); })(), mP: mat({vertexColors: true}), tM: d.muka.map}; }
 /* Ukuran tulang DIKUNCI (user, 27 Des 2026: "ukuran tokoh yaa harusnya gak berubah"). Yang boleh hanya menyembunyikan (< .01, mis. kepala untuk bidikan dari mata pelakunya) dan kembali;
    nilai lain diabaikan dan selalu kembali ke ukuran aslinya. Asalnya: 055, kepala dan leher Smith menyusut ke 57% karena dikembalikan ke 1, padahal aslinya 1,75. */
 function _kunciUkuran(s, asli) { const pas = v => { const k = v < .01 ? v : asli; s.x = s.y = s.z = k; return s; }; s.setScalar = pas; s.set = x => pas(x); s.copy = q => pas(q.x); s.multiplyScalar = s.multiply = s.lerp = () => s; }
+/* Kain rinci (hanya kalau paketnya dipanggang dengan kainRinci): anyaman kain dihitung di sini dari letak titik di pose istirahat, jadi menempel di baju dan tidak menambah ukuran berkas.
+   Memudar sendiri kalau orangnya jauh. TENTARA_RINCI.anyam = kuatnya (0 = mati), .rapat = benang per meter. */
+const TENTARA_RINCI = {anyam: {value: 1}, rapat: {value: 440}};
+function _rinci(m, polos) { m.roughness = polos ? .88 : 1; m.onBeforeCompile = sh => { sh.uniforms.uAny = TENTARA_RINCI.anyam; sh.uniforms.uRpt = TENTARA_RINCI.rapat;
+    sh.vertexShader = (polos ? 'attribute float aKas;varying float vKas;' : '') + 'varying vec3 vIst;varying vec3 vIsN;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvIst=position;vIsN=normal;' + (polos ? 'vKas=aKas;' : ''));
+    sh.fragmentShader = (polos ? 'varying float vKas;' : '') + `varying vec3 vIst;varying vec3 vIsN;uniform float uAny,uRpt;
+vec2 anyam2(vec2 p){p*=uRpt*3.14159265;float a=cos(p.x+p.y)*.6,b=cos(p.x-p.y)*.4;return vec2(a+b,a-b);}
+vec3 anyam(vec3 p,vec3 n){vec3 w=pow(abs(n),vec3(4.));w/=w.x+w.y+w.z;vec2 a=anyam2(p.zy)*w.x,b=anyam2(p.xz)*w.y,c=anyam2(p.xy)*w.z;return vec3(b.x+c.x,a.y+c.y,a.x+b.y);}
+` + sh.fragmentShader.replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>' + (polos ? '\nroughnessFactor=vKas;' : ''))
+      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+{float kn=uAny*smoothstep(.84,.89,roughnessFactor),fw=max(length(dFdx(vIst)),length(dFdy(vIst)))*uRpt;kn*=1.-smoothstep(.25,.58,fw);
+ if(kn>.001){vec3 g=anyam(vIst,normalize(vIsN))*.13*kn,sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition),r1=cross(sy,normal),r2=cross(normal,sx);float dt=dot(sx,r1)*faceDirection;
+  normal=normalize(abs(dt)*normal-sign(dt)*(dot(g,dFdx(vIst))*r1+dot(g,dFdy(vIst))*r2));}}`); };
+  m.customProgramCacheKey = () => 'tentara-rinci-' + (polos ? 1 : 0); return m; }
 const _te = new THREE.Euler(), _tp = new THREE.Vector3(), _tq = new THREE.Quaternion(), _tr = new THREE.Quaternion(), _ts = new THREE.Vector3();
 function tentara(id, o = {}) { const K = _paketTentara(id), d = K.d, nt = d.tl.length, root = new THREE.Group(), tulang = d.tl.map((n, i) => { const b = new THREE.Bone(); b.name = n; b.scale.setScalar(d.skala[i]); _kunciUkuran(b.scale, d.skala[i]); root.add(b); return b; });
   root.scale.setScalar((o.tinggi || 1.76) / 1.76); root.visible = false; (o.induk || DUNIA).add(root); const sk = new THREE.Skeleton(tulang, K.inv);
