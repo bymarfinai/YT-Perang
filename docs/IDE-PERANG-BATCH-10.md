@@ -1,6 +1,6 @@
 # Simpanan ide perang, batch 10
 
-30 Des 2026. **Belum dipilih user.** Rubrik sama dengan batch 6–9 (100 poin; 85 ke atas dibuat, 70–84 disimpan). Nilainya penilaian Claude; **kolom kebaruan hanya dugaan**, jumlah video di YouTube belum dicek.
+30 Des 2026. **Dipilih user untuk disimpan: nomor 1, 3, dan 5** (30 Des 2026; naskahnya belum dibuat). Sisanya cadangan. Rubrik sama dengan batch 6–9 (100 poin; 85 ke atas dibuat, 70–84 disimpan). Nilainya penilaian Claude; **kolom kebaruan hanya dugaan**, jumlah video di YouTube belum dicek.
 
 | # | Cerita | Pembuka 25 | Jam 20 | Penutup 20 | Gambar 15 | Baru 10 | Fakta 10 | Total |
 |---|---|---|---|---|---|---|---|---|
