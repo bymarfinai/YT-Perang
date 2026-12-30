@@ -15,7 +15,7 @@ Nilai resep: dari `motion/resep/asal.json` (adegan 039–053 yang memakai resep 
 | Jenis | Di main | Hanya di cabang |
 |---|---|---|
 | [Resep kamera (sudut khas)](#resep-kamera-sudut-khas) | 23 | 0 |
-| [Resep suasana (cahaya, cuaca, warna, bunyi latar)](#resep-suasana-cahaya-cuaca-warna-bunyi-latar) | 25 | 0 |
+| [Resep suasana (cahaya, cuaca, warna, bunyi latar)](#resep-suasana-cahaya-cuaca-warna-bunyi-latar) | 25 | 5 |
 | [Benda 3D (GLB)](#benda-3d-glb) | 4239 | 40 |
 | [Komponen interior (isi-*)](#komponen-interior-isi) | 105 | 0 |
 | [Tokoh dan karakter stok](#tokoh-dan-karakter-stok) | 51 | 0 |
@@ -23,8 +23,8 @@ Nilai resep: dari `motion/resep/asal.json` (adegan 039–053 yang memakai resep 
 | [Tentara racikan episode](#tentara-racikan-episode) | 213 | 113 |
 | [Barang di tangan](#barang-di-tangan) | 46 | 0 |
 | [Gerak (PUSTAKA-GERAK.md)](#gerak-pustaka-gerak-md) | 294 | 24 |
-| [Kit dunia dan efek (motion/kit)](#kit-dunia-dan-efek-motion-kit) | 85 | 11 |
-| [Efek suara (suara.py)](#efek-suara-suara-py) | 185 | 6 |
+| [Kit dunia dan efek (motion/kit)](#kit-dunia-dan-efek-motion-kit) | 85 | 17 |
+| [Efek suara (suara.py)](#efek-suara-suara-py) | 185 | 19 |
 | [Tekstur hasil hitungan sendiri](#tekstur-hasil-hitungan-sendiri) | 8 | 0 |
 | [Alat](#alat) | 86 | 1 |
 
@@ -60,22 +60,46 @@ Sudah dibuat sesi lain tapi belum digabung. Pakai dari cabangnya (`git show orig
 | gerak | TuntunA (racikan tripo:menuntun_a, belum dinamai) | `059:tuntunA` | `motion/episodes/059-cabanatuan/tentara.json` | claude/eps-059-dua-tahap |
 | gerak | TuntunB (racikan tripo:menuntun_b, belum dinamai) | `059:tuntunB` | `motion/episodes/059-cabanatuan/tentara.json` | claude/eps-059-dua-tahap |
 | kit | // tiap frame; jarakTempuh (m) menentukan fase langkah, jadi telapak tidak seli… | `barisan.js:atur` | `motion/kit/barisan.js` | claude/perang-041-048 |
+| kit | 0..1 terang petir saat ini (untuk muka kaget, layar radar, dsb.) | `cuaca.js:kilat` | `motion/kit/cuaca.js` | claude/pustaka-bersama |
+| kit | kaca jendela atau kokpit yang kena hujan (tetes menempel, mengalir). KC.visible… | `cuaca.js:kaca` | `motion/kit/cuaca.js` | claude/pustaka-bersama |
+| kit | ombak pecah di haluan, u = detik sejak pecah, s = lebar (m) CUACA.tetes(t, [[x,… | `cuaca.js:hempas` | `motion/kit/cuaca.js` | claude/pustaka-bersama |
+| kit | sekali, sesudah alam(): tanah ikut basah, genangan bercincin kena tetes hujan. … | `cuaca.js:alam` | `motion/kit/cuaca.js` | claude/pustaka-bersama |
 | kit | gumpal api dan asap menyembur dari satu titik; u = detik sejak mulai. Di antara… | `kabin.js:sembur` | `motion/kit/kabin.js` | claude/eps-055-uji-30dtk |
 | kit | turunkan atau naikkan orang sampai telapak terendahnya pas di lantai setinggi A… | `kabin.js:tapak` | `motion/kit/kabin.js` | claude/eps-055-uji-30dtk |
 | kit | BARISAN JAUH: ratusan tentara stok yang berjalan, murah digambar | `barisan.js` | `motion/kit/barisan.js` | claude/perang-041-048 |
 | kit | Benda dan efek kecil yang dipanen dari 059 Cabanatuan (29 Des 2026, belum dinil… | `kecil.js` | `motion/kit/kecil.js` | claude/eps-059-dua-tahap |
+| kit | Bunyi cuaca, pasangan motion/kit/cuaca.js (30 Des 2026). Belum dinilai user. | `cuaca.py` | `motion/kit/cuaca.py` | claude/pustaka-bersama |
+| kit | CUACA (seri Opa Jenderal): hujan, petir, badai laut, debu dan badai pasir, perm… | `cuaca.js` | `motion/kit/cuaca.js` | claude/pustaka-bersama |
 | kit | KABIN: kebakaran dan orang di dalam badan pesawat, panenan 055 potongan 34 deti… | `kabin.js` | `motion/kit/kabin.js` | claude/eps-055-uji-30dtk |
 | kit | SAMUDRA — laut lepas, tiang air, api & asap tebal, tali, jangkauan tangan (041,… | `samudra.js` | `motion/kit/samudra.js` | claude/perang-041-048 |
 | kit | // lingkaran buih bekas bom | `samudra.js:jatuh` | `motion/kit/samudra.js` | claude/perang-041-048 |
 | kit | // opsional, maks 24 titik: jejak baling-baling yang MELENGKUNG; setengahLebar … | `samudra.js:atur` | `motion/kit/samudra.js` | claude/perang-041-048 |
 | kit | // tangan tentara stok ke titik tertentu (IK dua ruas) | `samudra.js:jangkau` | `motion/kit/samudra.js` | claude/perang-041-048 |
 | kit | LT.kapalMati(i) // buih di garis air + jejak di belakang; ukuran = SETENGAH pan… | `samudra.js:kapal` | `motion/kit/samudra.js` | claude/perang-041-048 |
+| suara | air menetes dari atap atau helm sesudah hujan | `tetes_air` | `motion/kit/cuaca.py` | claude/pustaka-bersama |
+| suara | angin badai: gemuruh yang datang bergelombang, melolong di puncaknya | `angin_badai` | `motion/kit/cuaca.py` | claude/pustaka-bersama |
+| suara | badai pasir: deru berat, pasir menggosok semuanya, butir menghantam kain dan lo… | `badai_pasir` | `motion/kit/cuaca.py` | claude/pustaka-bersama |
+| suara | bunyi latar yang membesar dari sunyi di detik a sampai penuh di detik z | `naik` | `motion/kit/cuaca.py` | claude/pustaka-bersama |
+| suara | debu tipis tertiup di gurun: desis pasir merayap dan angin kering | `angin_pasir` | `motion/kit/cuaca.py` | claude/pustaka-bersama |
+| suara | gerimis: butir jatuh satu-satu di daun dan genangan | `gerimis` | `motion/kit/cuaca.py` | claude/pustaka-bersama |
+| suara | hujan deras di tanah terbuka: desau tebal, butir besar, dan gemuruh rendah | `hujan_deras` | `motion/kit/cuaca.py` | claude/pustaka-bersama |
+| suara | hujan di atap seng, helm, atau badan kendaraan: pletak logam rapat | `hujan_seng` | `motion/kit/cuaca.py` | claude/pustaka-bersama |
+| suara | hujan menampar kaca kokpit atau kabin, teredam dari dalam | `hujan_kaca` | `motion/kit/cuaca.py` | claude/pustaka-bersama |
+| suara | kilat di detik t, guntur menyusul sesuai jaraknya | `petir` | `motion/kit/cuaca.py` | claude/pustaka-bersama |
+| suara | laut mengamuk: ombak besar bergulung, angin melolong, hujan mendatar | `badai_laut` | `motion/kit/cuaca.py` | claude/pustaka-bersama |
+| suara | ombak pecah di haluan: dentum lambung, air tersembur, lalu berjatuhan di geladak | `hempasan_ombak` | `motion/kit/cuaca.py` | claude/pustaka-bersama |
+| suara | satu guntur, tanpa jedanya: dekat = retakan lalu dentum, jauh = gemuruh panjang… | `guntur` | `motion/kit/cuaca.py` | claude/pustaka-bersama |
 | suara | di atas menara kayu, angin dan tiang yang berderit pelan (asal 059) | `menara_angin` | `motion/kit/racikan.py` | claude/eps-059-dua-tahap |
 | suara | pemadam api menyembur dari detik a sampai z lalu habis (asal 055) | `pemadam_api` | `motion/kit/racikan.py` | claude/eps-055-uji-30dtk |
 | suara | pintu kayu atau bambu didobrak dari luar, engselnya mencicit (asal 059) | `pintu_didobrak` | `motion/kit/racikan.py` | claude/eps-059-dua-tahap |
 | suara | satu tembakan senapan di tempat terbuka, letupan tajam lalu gema (asal 059) | `tembakan` | `motion/kit/racikan.py` | claude/eps-059-dua-tahap |
 | suara | seluruh barisan menembak bersamaan, senapan tunggal tidak beraturan ditambah du… | `baku_tembak` | `motion/kit/racikan.py` | claude/eps-059-dua-tahap |
 | suara | suar parasut menyala di atas laut: hening sekejap, sambaran, dentum, lalu mende… | `suar_menyala` | `motion/kit/racikan.py` | claude/eps-058-dua-tahap |
+| suasana | Badai di laut | `badai-laut` | `motion/kit/resep-suasana.js` | claude/pustaka-bersama |
+| suasana | Badai pasir gurun | `badai-pasir` | `motion/kit/resep-suasana.js` | claude/pustaka-bersama |
+| suasana | Gerimis pagi di hutan | `gerimis-pagi` | `motion/kit/resep-suasana.js` | claude/pustaka-bersama |
+| suasana | Hujan deras di hutan | `hujan-deras` | `motion/kit/resep-suasana.js` | claude/pustaka-bersama |
+| suasana | Malam badai petir | `badai-petir` | `motion/kit/resep-suasana.js` | claude/pustaka-bersama |
 | tentara episode | anak w4 (041-tanker-ohio) | `041:w4` | `motion/episodes/041-tanker-ohio/tentara.json` | claude/perang-041-048 |
 | tentara episode | bapak w6 (041-tanker-ohio) | `041:w6` | `motion/episodes/041-tanker-ohio/tentara.json` | claude/perang-041-048 |
 | tentara episode | buruh w2 (041-tanker-ohio) | `041:w2` | `motion/episodes/041-tanker-ohio/tentara.json` | claude/perang-041-048 |
@@ -224,11 +248,15 @@ Benda 3D yang hanya ada di cabang: 40 (claude/perang-041-048, claude/cool-newton
 
 | Nama | Kunci | Keterangan | Letak | Ada di |
 |---|---|---|---|---|
+| Badai di laut | `badai-laut` | belum dipakai adegan mana pun · Ombak setinggi rumah, buih tertiup angin, langit gelap, hujan mendatar. Konvoi dihantam badai, kapal tenggelam · RS.pakai('badai-laut') | `motion/kit/resep-suasana.js` | cabang claude/pustaka-bersama |
+| Badai pasir gurun | `badai-pasir` | belum dipakai adegan mana pun · Udara cokelat jingga, pasir melesat mendatar, matahari nyaris hilang, pandangan puluhan meter. Tersesat, konvoi gurun · RS.pakai('badai-pasir') | `motion/kit/resep-suasana.js` | cabang claude/pustaka-bersama |
 | Di bawah laut | `bawah-laut` | dipakai 10 adegan (046, 050), juri S 1,6 E 1,8, user 1,0, gabungan 1,2 · Biru hijau pekat, sinar dari permukaan, salju laut melayang. Kapal selam berburu, torpedo di air · RS.pakai('bawah-laut') | `motion/kit/resep-suasana.js` | main +13 cabang · disetujui user (27 Des) |
 | Di dalam badan pesawat | `kabin-pesawat` | dipakai 8 adegan (042, 053), juri S 1,6 E 1,6, user 1,4, gabungan 1,4 · Ruang rusuk logam, sinar matahari masuk dari jendela samping. Penembak, juru foto, penumpang · RS.pakai('kabin-pesawat') | `motion/kit/resep-suasana.js` | main +13 cabang · disetujui user (27 Des) |
 | Fajar di laut | `fajar-laut` | dipakai 4 adegan (045, 056), juri S 2,0 E 1,0, user 1,0, gabungan 1,3 · Langit biru pucat ke jingga di cakrawala, cahaya rendah dari depan. Pagi sesudah malam yang panjang · RS.pakai('fajar-laut') | `motion/kit/resep-suasana.js` | main +13 cabang · disetujui user (27 Des) |
 | Fajar di padang | `padang-fajar` | dipakai 1 adegan (047), juri S 1,0 E 2,0, user 1,0, gabungan 1,0 · Cakrawala jingga, kabut pagi tebal, matahari rendah di belakang benda. Sebelum serangan · RS.pakai('padang-fajar') | `motion/kit/resep-suasana.js` | main +13 cabang · disetujui user (27 Des) |
 | Geladak terbakar | `geladak-terbakar` | dipakai 8 adegan (043, 056), juri S 1,6 E 1,7, user 1,0, gabungan 1,2 · Siang kelabu tembaga, asap hitam mengepul, api di geladak. Kapal kena tembak · RS.pakai('geladak-terbakar') | `motion/kit/resep-suasana.js` | main +13 cabang · disetujui user (27 Des) |
+| Gerimis pagi di hutan | `gerimis-pagi` | belum dipakai adegan mana pun · Hujan tipis, cahaya lembut kelabu hijau, tanah basah, genangan bercincin. Patroli, menunggu, mundur diam-diam · RS.pakai('gerimis-pagi') | `motion/kit/resep-suasana.js` | cabang claude/pustaka-bersama |
+| Hujan deras di hutan | `hujan-deras` | belum dipakai adegan mana pun · Kelabu pekat, hujan miring, lumpur mengilap, pandangan pendek. Serbuan di lumpur, tank terjebak · RS.pakai('hujan-deras') | `motion/kit/resep-suasana.js` | cabang claude/pustaka-bersama |
 | Kabut hutan tempur | `kabut-hutan` | dipakai 6 adegan (039), belum dinilai juri, user 2,0, gabungan 2,0 · Kelabu cokelat, kabut tebal rendah di antara pohon, matahari pucat. Hutan Argonne, terkepung · RS.pakai('kabut-hutan') | `motion/kit/resep-suasana.js` | main +13 cabang · disetujui user (27 Des) |
 | Kokpit di udara | `kokpit` | dipakai 7 adegan (052), juri S 1,7 E 1,0, user 2,0, gabungan 1,9 · Langit tinggi, cahaya dari depan atas masuk kaca, isi lembut di panel. Mata pilot, cermin, bidikan · RS.pakai('kokpit') | `motion/kit/resep-suasana.js` | main +13 cabang · disetujui user (27 Des) |
 | Lampu darurat merah | `darurat-merah` | dipakai 2 adegan (050), juri S 1,0 E 2,0, user 1,0, gabungan 1,0 · Hampir hitam, satu lampu merah redup, kabut tebal. Kapal selam karam, ruang gelap tanpa listrik · RS.pakai('darurat-merah') | `motion/kit/resep-suasana.js` | main +13 cabang · disetujui user (27 Des) |
@@ -236,6 +264,7 @@ Benda 3D yang hanya ada di cabang: 40 (claude/perang-041-048, claude/cool-newton
 | Langit tinggi | `langit-tinggi` | dipakai 21 adegan (042, 051, 052), juri S 1,7 E 1,8, user 1,7, gabungan 1,7 · Biru dalam di atas awan, cahaya keras, kabut nyaris tidak ada. Pesawat di ketinggian 7.000 m · RS.pakai('langit-tinggi') | `motion/kit/resep-suasana.js` | main +13 cabang · disetujui user (27 Des) |
 | Laut kelabu, langit mendung | `kelabu-laut` | dipakai 18 adegan (043, 053), juri S 1,6 E 1,8, user 1,0, gabungan 1,2 · Awan rendah, cahaya datar dingin, laut gelap. Pertempuran laut yang berat, hujan badai · RS.pakai('kelabu-laut') | `motion/kit/resep-suasana.js` | main +13 cabang · disetujui user (27 Des) |
 | Lorong batu terang | `ruang-batu` | dipakai 7 adegan (051), juri S 1,4 E 1,9, user 1,0, gabungan 1,1 · Dinding kelabu pucat, cahaya dari atas, kabut nyaris tidak ada. Penjara, lorong benteng · RS.pakai('ruang-batu') | `motion/kit/resep-suasana.js` | main +13 cabang · disetujui user (27 Des) |
+| Malam badai petir | `badai-petir` | belum dipakai adegan mana pun · Hampir gelap, hujan deras, petir menerangi semuanya sekejap dengan bayangan tajam. Menyusup, penyergapan malam · RS.pakai('badai-petir') | `motion/kit/resep-suasana.js` | cabang claude/pustaka-bersama |
 | Malam di laut | `malam-laut` | dipakai 25 adegan (045, 049, 050, 056), juri S 1,3 E 1,8, user 1,0, gabungan 1,1 · Hampir hitam biru, bulan dingin dari samping, laut memantul samar. Menyusup malam, kapal selam di permukaan · RS.pakai('malam-laut') | `motion/kit/resep-suasana.js` | main +13 cabang · disetujui user (27 Des) |
 | Malam di padang | `malam-padang` | dipakai 2 adegan (047), juri S 1,5 E 2,0, user 1,0, gabungan 1,2 · Biru gelap, bulan pucat dari samping rendah. Zeni menyelinap, ledakan malam terlihat terang · RS.pakai('malam-padang') | `motion/kit/resep-suasana.js` | main +13 cabang · disetujui user (27 Des) |
 | Padang siang terang | `padang-siang` | dipakai 19 adegan (047), juri S 1,5 E 1,7, user 1,0, gabungan 1,2 · Langit biru, ladang hijau, kabut tipis di kejauhan. Tank di jalan, pertempuran terbuka · RS.pakai('padang-siang') | `motion/kit/resep-suasana.js` | main +13 cabang · disetujui user (27 Des) |
@@ -1371,6 +1400,10 @@ Benda 3D yang hanya ada di cabang: 40 (claude/perang-041-048, claude/cool-newton
 | bongkar.js | bagian yang disentuh → {id, nama, info}; BK.sorot(id) menyalakannya, BK.sorot(null) memad… | `bongkar.js:kena` | kena(raycaster) | `motion/kit/bongkar.js` | main +33 cabang |
 | bongkar.js | kotak batas saat itu, untuk mengatur kamera | `bongkar.js:kotak` | kotak(t, k) | `motion/kit/bongkar.js` | main +33 cabang |
 | bongkar.js | sembunyikan separuh kiri yang sudah bergeser (potongan bersih dari samping) | `bongkar.js:kiri` | kiri(false) | `motion/kit/bongkar.js` | main +33 cabang |
+| cuaca.js | 0..1 terang petir saat ini (untuk muka kaget, layar radar, dsb.) | `cuaca.js:kilat` | kilat(t) | `motion/kit/cuaca.js` | cabang claude/pustaka-bersama |
+| cuaca.js | kaca jendela atau kokpit yang kena hujan (tetes menempel, mengalir). KC.visible seperti b… | `cuaca.js:kaca` | kaca({w, h, induk, pos, rot}) | `motion/kit/cuaca.js` | cabang claude/pustaka-bersama |
+| cuaca.js | ombak pecah di haluan, u = detik sejak pecah, s = lebar (m) CUACA.tetes(t, [[x, y, z, jat… | `cuaca.js:hempas` | hempas(u, [x, y, z], [dx, dz], s) | `motion/kit/cuaca.js` | cabang claude/pustaka-bersama |
+| cuaca.js | sekali, sesudah alam(): tanah ikut basah, genangan bercincin kena tetes hujan. JANGAN ber… | `cuaca.js:alam` | alam(AL) | `motion/kit/cuaca.js` | cabang claude/pustaka-bersama |
 | darurat.js | dua kepalan rapat di bawah dagu tanpa lengan menyilang (klip ketakutan `scared_02` asliny… | `darurat.js:kepal` | kepal(A, k, depan, turun) | `motion/kit/darurat.js` | main +6 cabang |
 | darurat.js | kubah parasut bertali, jari-jari 3,7 m, orangnya di y −5,4; DARURAT.buka(g, u) = mengemba… | `darurat.js:parasut` | parasut({warna, sinar}) | `motion/kit/darurat.js` | main +6 cabang |
 | darurat.js | perban melilit lengan lapis demi lapis; .lilit(siku, pergelangan, k) tiap frame, k 0..1 | `darurat.js:perban` | perban({n, warna}) | `motion/kit/darurat.js` | main +6 cabang |
@@ -1410,7 +1443,9 @@ Benda 3D yang hanya ada di cabang: 40 (claude/perang-041-048, claude/cool-newton
 | motion/kit | Benda dan efek kecil yang dipanen dari 059 Cabanatuan (29 Des 2026, belum dinilai user). … | `kecil.js` | /*@KIT kecil*/ | `motion/kit/kecil.js` | cabang claude/eps-059-dua-tahap |
 | motion/kit | BONGKAR (seri Opa Jenderal) | `bongkar.js` | /*@KIT bongkar*/ | `motion/kit/bongkar.js` | main +33 cabang |
 | motion/kit | BULDOSER RANTAI 1940-an (generik, baja dicat zaitun, tanpa lambang/nomor) | `buldoser.js` | /*@KIT buldoser*/ | `motion/kit/buldoser.js` | main +53 cabang |
+| motion/kit | Bunyi cuaca, pasangan motion/kit/cuaca.js (30 Des 2026). Belum dinilai user. | `cuaca.py` | /*@KIT cuaca*/ | `motion/kit/cuaca.py` | cabang claude/pustaka-bersama |
 | motion/kit | Bunyi latar resep suasana (motion/kit/resep-suasana.js) + bunyi yang dulu ditulis ulang d… | `suasana.py` | /*@KIT suasana*/ | `motion/kit/suasana.py` | main +13 cabang |
+| motion/kit | CUACA (seri Opa Jenderal): hujan, petir, badai laut, debu dan badai pasir, permukaan basa… | `cuaca.js` | /*@KIT cuaca*/ | `motion/kit/cuaca.js` | cabang claude/pustaka-bersama |
 | motion/kit | DARURAT: benda dan gerak keadaan bahaya, dipanen dari 055 Snuffy Smith | `darurat.js` | /*@KIT darurat*/ | `motion/kit/darurat.js` | main +6 cabang |
 | motion/kit | DEKOI KARET TIUP (seri Opa Jenderal; 002 Ghost Army) | `karet.js` | /*@KIT karet*/ | `motion/kit/karet.js` | main +53 cabang |
 | motion/kit | DRAMA (rumus 042 Old 666 yang disetujui user, 26 Des 2026) | `drama.js` | /*@KIT drama*/ | `motion/kit/drama.js` | main +29 cabang · rumus 042, disetujui user |
@@ -1475,6 +1510,19 @@ Benda 3D yang hanya ada di cabang: 40 (claude/perang-041-048, claude/cool-newton
 | bahan bunyi generasi kedua (motion/kit/bahan.py) | peluru menembus kulit pesawat: letup tajam, pelat tipis bergetar, serpih kecil jatuh | `tembus_pelat` | tembus_pelat(b=1, n=6, laju=.075) | `motion/kit/bahan.py` | main +12 cabang · disetujui user (27 Des) |
 | bahan bunyi generasi kedua (motion/kit/bahan.py) | satu tarikan lalu hembusan napas lewat mulut; berat = terengah | `tarik_napas` | tarik_napas(b=1, berat=.5) | `motion/kit/bahan.py` | main +12 cabang · belum dinilai user |
 | bahan bunyi generasi kedua (motion/kit/bahan.py) | suara orang di ujung telepon atau radio, kata tidak jelas (pengganti corong) | `telepon` | telepon(d=2., b=1) | `motion/kit/bahan.py` | main +12 cabang · disetujui user (27 Des) |
+| bunyi cuaca (motion/kit/cuaca.py) | air menetes dari atap atau helm sesudah hujan | `tetes_air` | tetes_air(C, a, z, v=.5, p=0., b=1, jeda=.6) | `motion/kit/cuaca.py` | cabang claude/pustaka-bersama |
+| bunyi cuaca (motion/kit/cuaca.py) | angin badai: gemuruh yang datang bergelombang, melolong di puncaknya | `angin_badai` | angin_badai(C, a, z, v=1., b=1) | `motion/kit/cuaca.py` | cabang claude/pustaka-bersama |
+| bunyi cuaca (motion/kit/cuaca.py) | badai pasir: deru berat, pasir menggosok semuanya, butir menghantam kain dan logam | `badai_pasir` | badai_pasir(C, a, z, v=1., b=1) | `motion/kit/cuaca.py` | cabang claude/pustaka-bersama |
+| bunyi cuaca (motion/kit/cuaca.py) | bunyi latar yang membesar dari sunyi di detik a sampai penuh di detik z | `naik` | naik(C, fungsi, a, z, v=1., b=1, pangkat=1.6) | `motion/kit/cuaca.py` | cabang claude/pustaka-bersama |
+| bunyi cuaca (motion/kit/cuaca.py) | debu tipis tertiup di gurun: desis pasir merayap dan angin kering | `angin_pasir` | angin_pasir(C, a, z, v=1., b=1) | `motion/kit/cuaca.py` | cabang claude/pustaka-bersama |
+| bunyi cuaca (motion/kit/cuaca.py) | gerimis: butir jatuh satu-satu di daun dan genangan | `gerimis` | gerimis(C, a, z, v=1., b=1) | `motion/kit/cuaca.py` | cabang claude/pustaka-bersama |
+| bunyi cuaca (motion/kit/cuaca.py) | hujan deras di tanah terbuka: desau tebal, butir besar, dan gemuruh rendah | `hujan_deras` | hujan_deras(C, a, z, v=1., b=1) | `motion/kit/cuaca.py` | cabang claude/pustaka-bersama |
+| bunyi cuaca (motion/kit/cuaca.py) | hujan di atap seng, helm, atau badan kendaraan: pletak logam rapat | `hujan_seng` | hujan_seng(C, a, z, v=1., b=1) | `motion/kit/cuaca.py` | cabang claude/pustaka-bersama |
+| bunyi cuaca (motion/kit/cuaca.py) | hujan menampar kaca kokpit atau kabin, teredam dari dalam | `hujan_kaca` | hujan_kaca(C, a, z, v=1., b=1) | `motion/kit/cuaca.py` | cabang claude/pustaka-bersama |
+| bunyi cuaca (motion/kit/cuaca.py) | kilat di detik t, guntur menyusul sesuai jaraknya | `petir` | petir(C, t, km=1., v=1., p=0., b=1) | `motion/kit/cuaca.py` | cabang claude/pustaka-bersama |
+| bunyi cuaca (motion/kit/cuaca.py) | laut mengamuk: ombak besar bergulung, angin melolong, hujan mendatar | `badai_laut` | badai_laut(C, a, z, v=1., b=1) | `motion/kit/cuaca.py` | cabang claude/pustaka-bersama |
+| bunyi cuaca (motion/kit/cuaca.py) | ombak pecah di haluan: dentum lambung, air tersembur, lalu berjatuhan di geladak | `hempasan_ombak` | hempasan_ombak(C, t, v=1., p=0., b=1, besar=1.) | `motion/kit/cuaca.py` | cabang claude/pustaka-bersama |
+| bunyi cuaca (motion/kit/cuaca.py) | satu guntur, tanpa jedanya: dekat = retakan lalu dentum, jauh = gemuruh panjang berguling | `guntur` | guntur(b=1, km=1.) | `motion/kit/cuaca.py` | cabang claude/pustaka-bersama |
 | bunyi latar dan bunyi panen (motion/kit/suasana.py) | angin ladang + serangga, sunyi sebelum tembakan (asal 047) | `senyap` | senyap(d, b=1) | `motion/kit/suasana.py` | main +13 cabang · disetujui user (27 Des) |
 | bunyi latar dan bunyi panen (motion/kit/suasana.py) | angin musim dingin (asal 044/051) | `dingin` | dingin(C, a, z, v=1., b=1, s=.35) | `motion/kit/suasana.py` | main +13 cabang · disetujui user (27 Des) |
 | bunyi latar dan bunyi panen (motion/kit/suasana.py) | api menyala terus (asal 044) | `bakar` | bakar(C, a, z, v=1., b=1, ramai=1.2) | `motion/kit/suasana.py` | main +13 cabang · disetujui user (27 Des) |
