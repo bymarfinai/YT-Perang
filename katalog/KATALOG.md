@@ -20,11 +20,11 @@ Nilai resep: dari `motion/resep/asal.json` (adegan 039–053 yang memakai resep 
 | [Komponen interior (isi-*)](#komponen-interior-isi) | 105 | 0 |
 | [Tokoh dan karakter stok](#tokoh-dan-karakter-stok) | 51 | 0 |
 | [Pasukan perang](#pasukan-perang) | 28 | 0 |
-| [Tentara racikan episode](#tentara-racikan-episode) | 225 | 0 |
+| [Tentara racikan episode](#tentara-racikan-episode) | 242 | 0 |
 | [Barang di tangan](#barang-di-tangan) | 46 | 0 |
-| [Gerak (PUSTAKA-GERAK.md)](#gerak-pustaka-gerak-md) | 298 | 0 |
-| [Kit dunia dan efek (motion/kit)](#kit-dunia-dan-efek-motion-kit) | 85 | 0 |
-| [Efek suara (suara.py)](#efek-suara-suara-py) | 186 | 0 |
+| [Gerak (PUSTAKA-GERAK.md)](#gerak-pustaka-gerak-md) | 308 | 0 |
+| [Kit dunia dan efek (motion/kit)](#kit-dunia-dan-efek-motion-kit) | 86 | 0 |
+| [Efek suara (suara.py)](#efek-suara-suara-py) | 190 | 0 |
 | [Tekstur hasil hitungan sendiri](#tekstur-hasil-hitungan-sendiri) | 8 | 0 |
 | [Alat](#alat) | 86 | 0 |
 
@@ -712,6 +712,23 @@ Tidak ada.
 | 058-laut-aru | tentara45-4 p4 (058-laut-aru) | `058:p4` | resep tentara45-4, diubah: ransel kantong baju celana kaos kanvas · salin dari motion/episodes/058-laut-aru/t… | `motion/episodes/058-laut-aru/tentara.json` | main |
 | 058-laut-aru | tentara45-5 p5 (058-laut-aru) | `058:p5` | resep tentara45-5, diubah: ransel kantong baju celana kaos kanvas · salin dari motion/episodes/058-laut-aru/t… | `motion/episodes/058-laut-aru/tentara.json` | main |
 | 058-laut-aru | tentara45-6 p6 (058-laut-aru) | `058:p6` | resep tentara45-6, diubah: ransel kantong baju celana kaos kanvas · salin dari motion/episodes/058-laut-aru/t… | `motion/episodes/058-laut-aru/tentara.json` | main |
+| 059-cabanatuan | amerika44-10 r4 (059-cabanatuan) | `059:r4` | resep amerika44-10, diubah: ransel topi warnaTopi pitaTopi baju celana · salin dari motion/episodes/059-caban… | `motion/episodes/059-cabanatuan/tentara.json` | main |
+| 059-cabanatuan | amerika44-12 k1 (059-cabanatuan) | `059:k1` | resep amerika44-12, diubah: ransel topi warnaTopi pitaTopi baju celana · salin dari motion/episodes/059-caban… | `motion/episodes/059-cabanatuan/tentara.json` | main |
+| 059-cabanatuan | amerika44-13 t5 (059-cabanatuan) | `059:t5` | resep amerika44-13, diubah: ransel kantong topi baju celana kaos · salin dari motion/episodes/059-cabanatuan/… | `motion/episodes/059-cabanatuan/tentara.json` | main |
+| 059-cabanatuan | amerika44-15 t6 (059-cabanatuan) | `059:t6` | resep amerika44-15, diubah: ransel kantong topi baju celana kaos · salin dari motion/episodes/059-cabanatuan/… | `motion/episodes/059-cabanatuan/tentara.json` | main |
+| 059-cabanatuan | amerika44-16 r5 (059-cabanatuan) | `059:r5` | resep amerika44-16, diubah: ransel topi warnaTopi pitaTopi baju celana · salin dari motion/episodes/059-caban… | `motion/episodes/059-cabanatuan/tentara.json` | main |
+| 059-cabanatuan | amerika44-2 r1 (059-cabanatuan) | `059:r1` | resep amerika44-2, diubah: ransel topi warnaTopi pitaTopi baju celana · salin dari motion/episodes/059-cabana… | `motion/episodes/059-cabanatuan/tentara.json` | main |
+| 059-cabanatuan | amerika44-20 r6 (059-cabanatuan) | `059:r6` | resep amerika44-20, diubah: ransel topi warnaTopi pitaTopi baju celana · salin dari motion/episodes/059-caban… | `motion/episodes/059-cabanatuan/tentara.json` | main |
+| 059-cabanatuan | amerika44-3 t1 (059-cabanatuan) | `059:t1` | resep amerika44-3, diubah: ransel kantong topi baju celana kaos · salin dari motion/episodes/059-cabanatuan/t… | `motion/episodes/059-cabanatuan/tentara.json` | main |
+| 059-cabanatuan | amerika44-4 r2 (059-cabanatuan) | `059:r2` | resep amerika44-4, diubah: ransel topi warnaTopi pitaTopi baju celana · salin dari motion/episodes/059-cabana… | `motion/episodes/059-cabanatuan/tentara.json` | main |
+| 059-cabanatuan | amerika44-5 t2 (059-cabanatuan) | `059:t2` | resep amerika44-5, diubah: ransel kantong topi baju celana kaos · salin dari motion/episodes/059-cabanatuan/t… | `motion/episodes/059-cabanatuan/tentara.json` | main |
+| 059-cabanatuan | amerika44-7 t3 (059-cabanatuan) | `059:t3` | resep amerika44-7, diubah: ransel kantong topi baju celana kaos · salin dari motion/episodes/059-cabanatuan/t… | `motion/episodes/059-cabanatuan/tentara.json` | main |
+| 059-cabanatuan | amerika44-8 r3 (059-cabanatuan) | `059:r3` | resep amerika44-8, diubah: ransel topi warnaTopi pitaTopi baju celana · salin dari motion/episodes/059-cabana… | `motion/episodes/059-cabanatuan/tentara.json` | main |
+| 059-cabanatuan | amerika44-9 t4 (059-cabanatuan) | `059:t4` | resep amerika44-9, diubah: ransel kantong topi baju celana kaos · salin dari motion/episodes/059-cabanatuan/t… | `motion/episodes/059-cabanatuan/tentara.json` | main |
+| 059-cabanatuan | jepang42-1 j1 (059-cabanatuan) | `059:j1` | resep jepang42-1, diubah: ransel topi warnaTopi pitaTopi · salin dari motion/episodes/059-cabanatuan/tentara.… | `motion/episodes/059-cabanatuan/tentara.json` | main |
+| 059-cabanatuan | jepang42-2 j2 (059-cabanatuan) | `059:j2` | resep jepang42-2, diubah: ransel topi warnaTopi pitaTopi · salin dari motion/episodes/059-cabanatuan/tentara.… | `motion/episodes/059-cabanatuan/tentara.json` | main |
+| 059-cabanatuan | jepang42-3 j3 (059-cabanatuan) | `059:j3` | resep jepang42-3, diubah: ransel topi warnaTopi pitaTopi · salin dari motion/episodes/059-cabanatuan/tentara.… | `motion/episodes/059-cabanatuan/tentara.json` | main |
+| 059-cabanatuan | penerbang p1 (059-cabanatuan) | `059:p1` | resep penerbang, diubah:  · salin dari motion/episodes/059-cabanatuan/tentara.json | `motion/episodes/059-cabanatuan/tentara.json` | main |
 | uji-alam | amerika18-2 a1 (uji-alam) | `uji:a1` | resep amerika18-2 · salin dari motion/episodes/uji-alam/tentara.json | `motion/episodes/uji-alam/tentara.json` | main |
 | uji-alam | amerika18-3 a2 (uji-alam) | `uji:a2` | resep amerika18-3 · salin dari motion/episodes/uji-alam/tentara.json | `motion/episodes/uji-alam/tentara.json` | main |
 | uji-alam | amerika18-4 a3 (uji-alam) | `uji:a3` | resep amerika18-4 · salin dari motion/episodes/uji-alam/tentara.json | `motion/episodes/uji-alam/tentara.json` | main |
@@ -1026,6 +1043,7 @@ Tidak ada.
 | racikan episode | Duduk ketakutan di kokpit | `052:takut` | ["tripo:sit", 0, 1.9, "takut", 10, {duduk: …}] · salin dari motion/episodes/052-robert-johnson/tentara.json | `motion/episodes/052-robert-johnson/tentara.json` | main |
 | racikan episode | Duduk ketakutan di kokpit, tongkat ke samping | `052:takut2` | ["tripo:sit", 0, 1.9, "takut", 10, {duduk: …}] · salin dari motion/episodes/052-robert-johnson/tentara.json | `motion/episodes/052-robert-johnson/tentara.json` | main |
 | racikan episode | Duduk ketakutan, tangan didekap | `053:dudukt` | ["tripo:sit", 2, 6.8, "takut", 10, {duduk: …}] · salin dari motion/episodes/053-buang-ly/tentara.json | `motion/episodes/053-buang-ly/tentara.json` | main |
+| racikan episode | Duduk lesu di bale | `059:duduk` | ["tripo:sit", 0, 1.9, "sad", 10, {duduk: …}] · salin dari motion/episodes/059-cabanatuan/tentara.json | `motion/episodes/059-cabanatuan/tentara.json` | main |
 | racikan episode | Duduk lesu di rakit | `043:duduk` | ["tripo:sit", 1.9, 6.9, "sad", 8, {duduk: …}] · salin dari motion/episodes/043-uss-johnston/tentara.json | `motion/episodes/043-uss-johnston/tentara.json` | main |
 | racikan episode | Duduk lesu, tangan di pangkuan | `051:duduk` | ["tripo:sit", 2, 6.8, "sad", 8, {duduk: …}] · salin dari motion/episodes/051-penjara-amiens/tentara.json | `motion/episodes/051-penjara-amiens/tentara.json` | main |
 | racikan episode | Duduk melambai, tangan di atas | `052:lambaiA` | ["tripo:sit", 0, 1.9, "neutral", 10, {duduk: …}] · salin dari motion/episodes/052-robert-johnson/tentara.json | `motion/episodes/052-robert-johnson/tentara.json` | main |
@@ -1066,7 +1084,16 @@ Tidak ada.
 | racikan episode | Lutut (racikan tripo:berlutut, belum dinamai) | `055:lutut` | ["tripo:berlutut", 0, 0, "stern", 12, {tahan: …}] · salin dari motion/episodes/055-snuffy-smith/tentara.json | `motion/episodes/055-snuffy-smith/tentara.json` | main |
 | racikan episode | Melompat menerkam lalu diam | `053:terkam` | ["tripo:dive", 0, 0, "tegang", 30, {tahan: …}] · salin dari motion/episodes/053-buang-ly/tentara.json | `motion/episodes/053-buang-ly/tentara.json` | main |
 | racikan episode | Melompat tiarap lalu diam | `048:terjun` | ["tripo:dive", 0.2, 1.7, "shock", 16, {tahan: …}] · salin dari motion/episodes/048-pulau-wake/tentara.json | `motion/episodes/048-pulau-wake/tentara.json` | main |
+| racikan episode | Memapah teman berjalan, yang ditolong | `059:papahB` | ["tripo:memapah_b", 0, 0, "worried", 12, {pasangan: …}] · salin dari motion/episodes/059-cabanatuan/tentara.j… | `motion/episodes/059-cabanatuan/tentara.json` | main |
+| racikan episode | Memapah teman berjalan, yang menolong | `059:papahA` | ["tripo:memapah_a", 0, 0, "tegang", 12, {pasangan: …}] · salin dari motion/episodes/059-cabanatuan/tentara.js… | `motion/episodes/059-cabanatuan/tentara.json` | main |
+| racikan episode | Membopong orang sambil berjalan, yang dibopong | `059:bopongB` | ["tripo:bopong_b", 0, 0, "worried", 12, {pasangan: …}] · salin dari motion/episodes/059-cabanatuan/tentara.js… | `motion/episodes/059-cabanatuan/tentara.json` | main |
+| racikan episode | Membopong orang sambil berjalan, yang membopong | `059:bopongA` | ["tripo:bopong_a", 0, 0, "tegang", 12, {pasangan: …}] · salin dari motion/episodes/059-cabanatuan/tentara.json | `motion/episodes/059-cabanatuan/tentara.json` | main |
+| racikan episode | Mencoba bangun dari duduk lalu jatuh duduk lagi | `059:bangun` | ["tripo:duduk_kursi", 0, 7.2, "sad", 12, {tahan: …}] · salin dari motion/episodes/059-cabanatuan/tentara.json | `motion/episodes/059-cabanatuan/tentara.json` | main |
+| racikan episode | Menuntun orang berjalan, yang dituntun | `059:tuntunB` | ["tripo:menuntun_b", 0, 0, "worried", 12, {pasangan: …}] · salin dari motion/episodes/059-cabanatuan/tentara.… | `motion/episodes/059-cabanatuan/tentara.json` | main |
+| racikan episode | Menuntun orang berjalan, yang menuntun | `059:tuntunA` | ["tripo:menuntun_a", 0, 0, "tegang", 12, {pasangan: …}] · salin dari motion/episodes/059-cabanatuan/tentara.j… | `motion/episodes/059-cabanatuan/tentara.json` | main |
 | racikan episode | Meringkuk di lantai, tangan menutup kepala | `048:meringkuk` | ["tripo:sit", 1.9, 6.9, "takut", 8, {duduk: …}] · salin dari motion/episodes/048-pulau-wake/tentara.json | `motion/episodes/048-pulau-wake/tentara.json` | main |
+| racikan episode | Penjaga menara bersandar di pagar | `059:jagaPagar` | ["tripo:idle", 0, 5, "stern", 8, {pegang: …}] · salin dari motion/episodes/059-cabanatuan/tentara.json | `motion/episodes/059-cabanatuan/tentara.json` | main |
+| racikan episode | Pilot duduk memegang setir pesawat | `059:setir` | ["tripo:sit", 0, 1.9, "tegang", 10, {duduk: …}] · salin dari motion/episodes/059-cabanatuan/tentara.json | `motion/episodes/059-cabanatuan/tentara.json` | main |
 | racikan episode | Sandar (racikan berdiri, belum dinamai) | `057:sandar` | ["tripo:idle", 0, 5, "tegang", 10, {pegang: …}] · salin dari motion/episodes/057-devyatayev/tentara.json | `motion/episodes/057-devyatayev/tentara.json` | main |
 | racikan episode | Setir (racikan duduk, belum dinamai) | `057:setir` | ["tripo:sit", 2, 6.8, "tegang", 10, {duduk: …}] · salin dari motion/episodes/057-devyatayev/tentara.json | `motion/episodes/057-devyatayev/tentara.json` | main |
 
@@ -1115,6 +1142,7 @@ Tidak ada.
 | motion/kit | ALAT MEJA PERANG: gunting, pion bunker, peta kertas berlubang | `alat-meja.js` | /*@KIT alat-meja*/ | `motion/kit/alat-meja.js` | main |
 | motion/kit | Bahan bunyi generasi kedua (27 Des 2026): dibuat sesudah user menilai 36 dari 158 bunyi "… | `bahan.py` | /*@KIT bahan*/ | `motion/kit/bahan.py` | main |
 | motion/kit | BAWAH LAUT (dipanen dari 046 Venturer vs U-864, disetujui user 26 Des 2026) | `bawahlaut.js` | /*@KIT bawahlaut*/ | `motion/kit/bawahlaut.js` | main |
+| motion/kit | Benda dan efek kecil yang dipanen dari 059 Cabanatuan (29 Des 2026, belum dinilai user). … | `kecil.js` | /*@KIT kecil*/ | `motion/kit/kecil.js` | main |
 | motion/kit | BONGKAR (seri Opa Jenderal) | `bongkar.js` | /*@KIT bongkar*/ | `motion/kit/bongkar.js` | main |
 | motion/kit | BULDOSER RANTAI 1940-an (generik, baja dicat zaitun, tanpa lambang/nomor) | `buldoser.js` | /*@KIT buldoser*/ | `motion/kit/buldoser.js` | main |
 | motion/kit | Bunyi latar resep suasana (motion/kit/resep-suasana.js) + bunyi yang dulu ditulis ulang d… | `suasana.py` | /*@KIT suasana*/ | `motion/kit/suasana.py` | main |
@@ -1263,6 +1291,7 @@ Tidak ada.
 | racikan bunyi per kejadian (motion/kit/racikan.py) | dermaga tenang: riak, angin, camar (asal 054) | `dermaga` | dermaga(C, a, z, v=1., b=1) | `motion/kit/racikan.py` | main · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | desing peluru meriam mendekat, berhenti tepat saat kena (asal 043) | `peluru_datang` | peluru_datang(C, t, v=.3, p=0., b=1, d=.75) | `motion/kit/racikan.py` | main · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | detak jantung selama gerak lambat, makin keras (asal 042–053) | `jantung_lambat` | jantung_lambat(C, a, z, v=.66, b=1) | `motion/kit/racikan.py` | main · disetujui user (27 Des) |
+| racikan bunyi per kejadian (motion/kit/racikan.py) | di atas menara kayu, angin dan tiang yang berderit pelan (asal 059) | `menara_angin` | menara_angin(C, a, z, v=.75, b=1) | `motion/kit/racikan.py` | main · belum dinilai user |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | granat meledak di dalam tank, teredam baja (asal 047) | `meledak_dari_dalam` | meledak_dari_dalam(C, t, v=1., b=1) | `motion/kit/racikan.py` | main · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | gudang peledak atau dok meledak, ledakan terbesar di episode (asal 045) | `ledakan_raksasa` | ledakan_raksasa(C, t, v=1., b=1) | `motion/kit/racikan.py` | main · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | halaman buku dibalik: diangkat, menyapu udara, lalu jatuh (asal 049) | `halaman` | halaman(C, t, v=.34, p=0., b=1) | `motion/kit/racikan.py` | main · disetujui user (27 Des) |
@@ -1316,6 +1345,7 @@ Tidak ada.
 | racikan bunyi per kejadian (motion/kit/racikan.py) | pesawat rusak menyentuh landasan, ban berdecit, badan bergesek (asal 055) | `mendarat_darurat` | mendarat_darurat(C, t, v=1., b=1) | `motion/kit/racikan.py` | main · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | ping sonar pemburu kapal selam (asal 049) | `asdic` | asdic(C, t, v=.13, p=.4, b=1) | `motion/kit/racikan.py` | main · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | pintu baja jebol, engsel sobek, daun pintu jatuh (asal 051) | `pintu_jebol` | pintu_jebol(C, t, v=1., b=1) | `motion/kit/racikan.py` | main · disetujui user (27 Des) |
+| racikan bunyi per kejadian (motion/kit/racikan.py) | pintu kayu atau bambu didobrak dari luar, engselnya mencicit (asal 059) | `pintu_didobrak` | pintu_didobrak(C, t, v=1., b=1) | `motion/kit/racikan.py` | main · belum dinilai user |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | pintu palka bom terbuka, terkunci, angin masuk (asal 051) | `palka_bom` | palka_bom(C, t, v=.7, b=1) | `motion/kit/racikan.py` | main · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | pintu sekat atau palka baja ditutup lalu dikunci (asal 050) | `tutup_palka` | tutup_palka(C, t, v=.55, p=0., b=1) | `motion/kit/racikan.py` | main · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | pipa pecah lalu air menyembur di ruangan (asal 049) | `pipa_pecah` | pipa_pecah(C, a, z, v=.8, p=-.35, b=1) | `motion/kit/racikan.py` | main · disetujui user (27 Des) |
@@ -1331,9 +1361,11 @@ Tidak ada.
 | racikan bunyi per kejadian (motion/kit/racikan.py) | satu sapuan sikat di piring atau baki logam (asal 055) | `sikat` | sikat(C, t, v=.30, p=-.1, b=1) | `motion/kit/racikan.py` | main · belum dinilai user |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | satu sekop salju: daun masuk, lalu saljunya jatuh setengah detik kemudian (asal 057) | `sekop_salju` | sekop_salju(C, t, v=.9, b=1, p=0.) | `motion/kit/racikan.py` | main · belum dinilai user |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | satu selongsong meriam besar jatuh berdentang (asal 048) | `selongsong_meriam` | selongsong_meriam(C, t, v=.30, p=.2, b=1) | `motion/kit/racikan.py` | main · disetujui user (27 Des) |
+| racikan bunyi per kejadian (motion/kit/racikan.py) | satu tembakan senapan di tempat terbuka, letupan tajam lalu gema (asal 059) | `tembakan` | tembakan(C, t, v=1., p=0., b=1, jauh=0.) | `motion/kit/racikan.py` | main · belum dinilai user |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | sekat kapal jebol, baut putus satu-satu, lampu pecah (asal 049) | `sekat_jebol` | sekat_jebol(C, t, v=1., b=1) | `motion/kit/racikan.py` | main · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | sekop diayun lalu menghantam helm, helmnya jatuh dan memantul tiga kali di salju (asal 05… | `helm_kena` | helm_kena(C, t, v=1., b=1, p=0.) | `motion/kit/racikan.py` | main · belum dinilai user |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | selongsong kuningan berjatuhan dan memantul di geladak atau baja (asal 044) | `selongsong` | selongsong(C, t, v=.22, b=1, n=8, jeda=.12) | `motion/kit/racikan.py` | main · disetujui user (27 Des) |
+| racikan bunyi per kejadian (motion/kit/racikan.py) | seluruh barisan menembak bersamaan, senapan tunggal tidak beraturan ditambah dua senapan … | `baku_tembak` | baku_tembak(C, a, z, v=1., b=1) | `motion/kit/racikan.py` | main · belum dinilai user |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | semprotan tersendat lalu habis (gelombang) (asal 055) | `semprot_habis` | semprot_habis(d=.3, b=1) | `motion/kit/racikan.py` | main · belum dinilai user |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | senapan mesin di kejauhan, teredam (asal 045) | `senapan_jauh` | senapan_jauh(C, a, z, v=.4, p=0., b=1, laju=11, jauh=2200) | `motion/kit/racikan.py` | main · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | senapan mesin dikokang: baut ditarik, mentok, lalu menghantam maju (asal 044) | `kokang` | kokang(C, t, v=.55, p=.1, b=1) | `motion/kit/racikan.py` | main · disetujui user (27 Des) |
