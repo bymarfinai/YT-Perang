@@ -1,6 +1,6 @@
 # Cek fakta calon naskah 063–070
 
-30 Des 2026. Pembuka dan penutup di sini menggantikan versi di berkas batch 8, 9, dan 10. "(dibaca)" = halamannya dibuka langsung; "(kutipan pencarian)" = hanya ringkasan hasil pencarian, karena situsnya diblokir jaringan sesi ini.
+30 Des 2026. Pembuka dan penutup di sini menggantikan versi di berkas batch 8, 9, dan 10. "(dibaca)" = halamannya dibuka langsung; "(kutipan pencarian)" = hanya ringkasan hasil pencarian, karena situsnya diblokir jaringan sesi ini. **Naskahnya sudah ditulis: `docs/NASKAH-063-070.md`.**
 
 ## 063. Pardo's Push: ubah sedikit
 - Pembuka: Your friend's jet is almost out of fuel over enemy land, and you're about to push it home with yours.
