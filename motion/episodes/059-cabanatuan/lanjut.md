@@ -11,7 +11,7 @@ Container baru: PANDUAN §1, `motion/tools/siapkan.sh 059-cabanatuan`, `python3 
 ## LEMAH yang sudah dibetulkan (user: "Betulkan 5 LEMAH")
 | Adegan | Dulu → sekarang (batas) | Yang diubah |
 |---|---|---|
-| 1 hook | 12% → 15% (13%) | penjaga berbelok lalu mendekat dan berhenti menatap; ranger menunduk |
+| 1 hook | 12% → 13,2% (13%) | penjaga melintas, berhenti, matanya menyapu lewat atas kepala ranger; ranger menunduk (versi menatap langsung ditolak: terbaca seperti sudah ketahuan) |
 | 5 peta | 6% → 20% (7%) | garis depan tergambar, 14 penanda musuh berdatangan sebelum pion menyeberang |
 | 6 barak | 6% → 10% (7%) | mulai dari setengah berdiri yang gemetar, merosot di "walk", temannya memegang bahunya |
 | 10 pilot | kaku → bergerak terus | tangan bekerja, badan ikut goyang, lalu condong ke kaca sambil menyeringai |

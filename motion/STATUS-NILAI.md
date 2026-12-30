@@ -56,7 +56,8 @@ Pertanyaannya: berapa ongkos tiap tahap alur `motion/PANDUAN.md` §3, dan apakah
 | 2: isi sampai pratinjau | sekitar 58 menit | 12.012.859 / $6,34 (selisih dari Tahap 1, sampai sebelum commit) | gerbang 1 kali penuh, 1 kali sebagian; gambar 8 | lebih banyak putaran dari patokan karena sekaligus membetulkan 10 kelemahan Tahap 1. Yang memakan waktu: lembar gerak menemukan 4 cacat yang lolos di potret diam, dan cek orang (85 orang) melewati batas 420 detik gerbang sehingga dijalankan sendiri |
 | Revisi: 5 LEMAH | sekitar 24 menit | 4.870.049 / $3,03 (sampai sebelum commit) | gambar 5, gerbang sebagian 2 kali | satu GAGAL di gerbang pertama ternyata catatan: tanda ✓ di kolom nomor `rencana.md` membuat `cek-alur.py` tidak mengenali barisnya |
 | Revisi: efek suara | sekitar 5 menit | 1.598.745 / $1,89 (sampai sebelum commit) | 1 | user menemukan pratinjaunya tanpa efek: `sfx-059.mp3` sudah dirakit dan diukur, tapi `SCENE.audio.sfx` kosong. `cek-alur.py` sekarang menggagalkan gerbang kalau ini terjadi |
-| **Jumlah** | **sekitar 128 menit** | **27.461.887 / $21,49** | | |
+| Revisi: adegan 1 dan 8 | sekitar 9 menit | 3.028.935 / $1,19 (sampai sebelum commit, termasuk tanya jawab) | gambar 4, gerbang sebagian 1 | user mengira ranger ketutupan rumput: penjaga di pembuka menatap langsung ke arah ranger, dan dari menara ranger terlalu jelas |
+| **Jumlah** | **sekitar 137 menit** | **30.490.822 / $22,68** | | |
 
 ## Keadaan per episode (dipindah dari `AGENTS.md`, 27 Des 2026)
 

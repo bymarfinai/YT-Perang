@@ -27,3 +27,4 @@ Dibuat dari nol; versi 059 lama tidak dibuka. Rencana per adegan, kamera, dan or
 - Tanda ✓ di `rencana.md` ditaruh sesudah kalimat, jangan di kolom nomor: `cek-alur.py` cuma mengenali nomor polos.
 - Gerbang dipanggil dengan folder pratinjau yang sudah dirakit ulang, sesudah suara. Tanpa itu yang dicek versi lama.
 - `suara.sh` cuma membuat dan mengukur berkas efek, tidak memasangnya. Pasang sendiri di `SCENE.audio.sfx` (`{src: 'assets/audio/sfx-059.mp3', at: 0, vol: 1}`). Pratinjau 29 Des keluar tanpa efek karena ini.
+- **Penonton melihat ranger, penjaga tidak.** Penjaga yang satu gambar dengan ranger jangan menatap ke arahnya. Dari menara ranger cuma 7 orang (`SMR`), muka ke tanah, di rumpun rumput sendiri, makin rendah selama gelap. Topi gelap di ladang terang terbaca seperti bulatan hitam.
