@@ -1,0 +1,126 @@
+# Inventaris video perang (seri Opa Jenderal)
+
+Didata 30 Des 2026 dari `main` (`e79f312`), cabang episode, riwayat sesi cloud, dan daftar pratinjau. Ini foto keadaan hari itu, bukan catatan yang memperbarui diri. Tautan pratinjau semuanya privat (hanya pemilik akun yang bisa membuka).
+
+| Status | Jumlah | Episode |
+|---|---:|---|
+| Siap upload | 14 | 039, 041–053 |
+| Siap render | 4 | 056–059 |
+| Menunggu user | 24 | 054, 055, 001–014, 016–023 |
+| Belum selesai | 17 | 024–028, 030–038 (suara belum ada), 060–062 (baru naskah) |
+| Ditahan / disimpan | 3 | 015, 029, 040 |
+| Sudah tayang | tidak ketahuan | tidak ada catatan upload di repo maupun di sesi yang terbaca |
+
+## Batas pendataan
+- **MP4 039 dan 041–053 pernah dikirim ke chat**, tapi tidak ada di repo. Apakah berkasnya tersimpan di laptop: tidak ketahuan.
+- Tidak ada komentar user soal MP4-nya di bagian sesi yang terbaca (26 Des 15:35 sampai 27 Des 09:31 UTC, lalu 27 Des 11:21 sampai 30 Des). Persetujuan di bawah adalah untuk pratinjaunya.
+- Percakapan 10–22 Des hanya terbaca sebagian, jadi persetujuan 001–023, 026, dan 027 bisa saja ada tapi tidak ketemu.
+- Isi videonya tidak ditonton dan suaranya tidak didengar dalam pendataan ini.
+- `EPISODES.md` tertinggal (masih menulis 0 rendered); untuk 039 ke atas pakai `motion/STATUS-NILAI.md`.
+
+"Bukti lemah" = tidak ketemu kalimat setuju dari user untuk versi akhirnya, hanya tindakan (minta dipotong, digabung, dirender) atau catatan asisten.
+
+## Siap upload
+MP4 1080×1920, 30 fps, dirender dan dikirim lewat chat 26 Des 2026 (jam UTC). Tidak ada perubahan adegan sesudahnya. Langkah berikutnya sama untuk semua: tonton MP4-nya sekali, lalu upload; kalau berkasnya hilang, render ulang dari `main`.
+
+| No | Judul | Durasi | Status | MP4 dikirim | Persetujuan user | Pratinjau | Catatan |
+|---|---|---:|---|---|---|---|---|
+| 039 | The Lost Battalion: Shelled by Their Own Side | 70,7 dtk | Siap upload | 15:55 | "udh bagus" | [buka](https://claude.ai/artifact/DB9Apy2rZbB3GDM9QD9vZz) |  |
+| 041 | The Tanker That Refused to Sink | 67,9 dtk | Siap upload | sekitar 16:30 | "udh ok ini gausah pasang vincent" | [buka](https://claude.ai/artifact/UcMK8FtQSutdxHGNr1L32L) |  |
+| 042 | Old 666: The Bomber That Flew Straight | 76,8 dtk | Siap upload | sebelum 15:35 | "sumpah ini keren banget", "Volume sudah pas" | [buka](https://claude.ai/artifact/WW3gxNantsJxuYiR5bPvbi) | Terkirim dua kali: **pakai kiriman kedua**, volume yang pertama rata. Narator mendahului gambar 0,4 dtk |
+| 043 | USS Johnston vs the Biggest Battleship | 50,9 dtk | Siap upload | 18:43 | **Bukti lemah**: minta berhenti di adegan 17, lalu digabung | [buka](https://claude.ai/artifact/8Djk99NtztRKpLf63L8ks6) |  |
+| 044 | Audie Murphy on the Burning Tank Destroyer | 59,9 dtk | Siap upload | 19:29 | **Bukti lemah**: minta dipotong sampai adegan 18, lalu digabung | [buka](https://claude.ai/artifact/3VQdYHg3EXhFnJHXfVCpyj) |  |
+| 045 | The Ship That Was a Bomb | 66,5 dtk | Siap upload | 20:41 | "udh ok sih", lalu "biar gantung" | [buka](https://claude.ai/artifact/Fxw3HP3RwcKunzGBqYMHrt) | Narator mendahului gambar 0,4 dtk |
+| 046 | The Only Underwater Submarine Kill | 68,6 dtk | Siap upload | 19:28 | disetujui (catatan repo 26 Des) | [buka](https://claude.ai/artifact/VQJQipj5TeZjUvkiMyDCaf) |  |
+| 047 | One Tank on the Road | 70,6 dtk | Siap upload | 20:41 | **Bukti lemah**: minta selesai di adegan 22, "Gabung 045 dan 047" | [buka](https://claude.ai/artifact/SnRdSdm2DD3U3Y3GXzvZhX) |  |
+| 048 | Wake Island: Hold Your Fire | 56,9 dtk | Siap upload | 21:23 | disetujui (catatan repo 26 Des) | [buka](https://claude.ai/artifact/WpkkgSQCCDSoUoW9B4yErJ) |  |
+| 049 | The Codebooks of U-559 | 62,7 dtk | Siap upload | 21:23 | **Bukti lemah**: minta selesai di adegan 20, lalu digabung | [buka](https://claude.ai/artifact/XpXuBA25XUPqZJmWe5ms3R) |  |
+| 050 | The Torpedo That Came Back | 54,5 dtk | Siap upload | 22:01 | **Bukti lemah**: minta berhenti di adegan 14, lalu digabung | [buka](https://claude.ai/artifact/Ee3uU7m7XJH6MyRz2wqhr9) |  |
+| 051 | Bomb the Prison | 52,7 dtk | Siap upload | 22:01 | "sampai adegan 14 aja cukup biarin gantung" | [buka](https://claude.ai/artifact/QNSfuzZiC6785FcNV6LsTc) |  |
+| 052 | He Ran Out of Bullets | 75,2 dtk | Siap upload | 22:49 | "udh cukup sih" | [buka](https://claude.ai/artifact/Qt2vJyv28wtNSCcpxQc3Fd) | Narator mendahului gambar 0,4 dtk |
+| 053 | One Hour of Fuel | 67,0 dtk | Siap upload | 22:49 | **Bukti lemah**: minta dipotong sampai adegan 21, lalu digabung | [buka](https://claude.ai/artifact/CJqTj3EPwjLiH1scnu23vx) |  |
+
+Bukti kiriman: hasil alat kirim berkas di sesi "Lanjut Opa Jenderal motion-format", dan untuk 042 pernyataan sesi itu. Catatan repo: commit `e470575a`. Narator 042, 045, 052 dibiarkan atas pilihan user ("Biarkan saja").
+
+## Siap render
+Sudah di `main` lengkap dengan suara, tidak ada kesalahan wajib di gerbang cek, MP4 belum ada. Langkah berikutnya: render.
+
+| No | Judul | Durasi | Status | Bukti | Pratinjau | Perlu diingat |
+|---|---|---:|---|---|---|---|
+| 059 | Thirty Minutes at Cabanatuan | 51,5 dtk | Siap render | `53725ea`; user 30 Des: "udh ok sih masuk ke main aja" | [buka](https://claude.ai/artifact/9MZGrNb6vBJy5A2uMrovEr) |  |
+| 058 | Three Boats at Arafura | 46,8 dtk | Siap render | `64790a32`; user minta sampai adegan 15, membuka pratinjaunya, lalu "ya gabungin 058 ke main" (30 Des) | [buka](https://claude.ai/artifact/Kn1JakJo5D49q3jh483GYn) | Empat kata "you" pelan (detik 1,9 · 7,0 · 9,6 · 10,3); orang kecil di adegan 3, 4, 12 |
+| 057 | Stealing a Bomber | 43,4 dtk | Siap render | `1c2d0a0`; user: "ini sampai adegan 14 aja lalu simpen di main", lalu "okk merge ke main dong" sesudah pratinjaunya jadi (30 Des) | [buka](https://claude.ai/artifact/PcnGnHdmHknnRSDBxkfxXd) | Penutup adegan 14 dibuat baru; tidak ada komentar khusus soal itu |
+| 056 | The Ship That Became an Island | 54,2 dtk | Siap render | `8087e70`; **bukti lemah**: user "merge ke main" (29 Des), tapi pratinjau revisi 1 tidak tercatat pernah dibuka | [buka](https://claude.ai/artifact/1aZs8EXduG2Z2R7VBeXA25) | Tonton revisi 1 dulu; yang pernah dibuka itu versi sebelum revisi |
+
+## Menunggu user
+
+| No | Judul | Durasi | Status | Bukti | Pratinjau | Langkah berikutnya |
+|---|---|---:|---|---|---|---|
+| 055 | Ninety Minutes of Fire | 38,1 + 34,8 dtk | Menunggu user | `af34b4b3`, sudah di `main` sebagai dua video ("merge ke main yg dipisah jadi 2 dongg", 29 Des). Sudut baru adegan 4 di Bagian 2 belum dijawab cocok atau tidak | [Bagian 1](https://claude.ai/artifact/FCzKs73MswBK4SYuVxEG8t) · [Bagian 2](https://claude.ai/artifact/ErxZX5wsj5MLUim7YB7CoV) | Jawab soal sudut itu, lalu render dua berkas. Bagian 1 berhenti 0,5 dtk sesudah kata terakhir; Bagian 2 mulai tanpa pengantar |
+| 054 | How Many Can You Fit? | 62,1 dtk | Menunggu user | User: "Tutup versi ini" (29 Des). Masih di cabang `claude/eps-054-lightoller-dunkirk`, belum di `main`. Nilai juri 8,2, di bawah target 9 | [buka](https://claude.ai/artifact/2PEkz4RR3wSd2HVpfLrUcq) | Putuskan digabung dan dirender, atau dibiarkan |
+
+### 001–014 dan 016–023
+Semua bersuara (Tigor) dan sudah di `main` dalam dua versi. Yang dipakai di sini versi motion, karena user memilih pindah ke gaya itu untuk 001–023. MP4 tidak ketemu, baik versi lama maupun motion.
+
+Tiga hal yang membuatnya belum masuk "siap render":
+- Kalimat setuju dari user untuk versi akhir tidak ketemu (**semua bukti lemah**).
+- Semuanya masih memakai tokoh berkaki garis (`TOKOH_V2` belum dinyalakan), yang sudah dikeluhkan user terlihat seperti kerangka.
+- Selain 007, isi repo berubah sesudah pratinjau penuhnya dibuat, jadi tautannya bisa berbeda dari versi terakhir.
+
+Langkah berikutnya sama untuk semua: user memutuskan dirender apa adanya, atau diganti dulu tokohnya.
+
+| No | Judul | Durasi (kira-kira) | Status | Bukti khusus | Pratinjau |
+|---|---|---:|---|---|---|
+| 001 | Czech Hedgehog: senjata anti-tank yang nggak dipaku ke tanah | 68,5 dtk | Menunggu user | `2b9d2db1`; catatan repo: pratinjau disetujui (Des) | [buka](https://claude.ai/artifact/XGXmZSypg2eMx64rAeCZD1) |
+| 002 | Ghost Army: tank karet yang menipu musuh | 71,4 dtk | Menunggu user | `2b9d2db1`; catatan repo: pratinjau disetujui (Des) | [buka](https://claude.ai/artifact/2LcZF9hcHEMHmYTndCaVsn) |
+| 003 | Great Panjandrum: roda roket yang lepas kendali | 71,1 dtk | Menunggu user | catatan repo: aset dan papan cerita disetujui, animasi akhir belum | [buka](https://claude.ai/artifact/PXPoCmBypqQBaL9D8jAbsD) |
+| 004 | Ghost Tape No. 10: Tentara yang Menyerang Pakai Suara Hantu | 61,8 dtk | Menunggu user | tidak ada catatan persetujuan | [buka](https://claude.ai/artifact/KmRu2rqtgaUfpPbN9oWHUK) |
+| 005 | Project Azorian: Kapal Tambang Palsu Pencuri Kapal Selam | 76,0 dtk | Menunggu user | tidak ada catatan persetujuan | [buka](https://claude.ai/artifact/EycWxzpmfAHqg4bgjtrwJ3) |
+| 006 | Emu War: Australia Perang Lawan Burung dan Kalah | 66,5 dtk | Menunggu user | tidak ada catatan persetujuan | [buka](https://claude.ai/artifact/Ah7kzZAQWxK3dTaCSZU47m) |
+| 007 | Pulau Run: Ditukar dengan Manhattan | 70,8 dtk | Menunggu user | catatan repo: "kualitas acuan"; perbaikan SFX yang dijanjikan tidak dicek | [buka](https://claude.ai/artifact/5PDCiQcgroR6CMtUxP7VWd) |
+| 008 | Kryptos: Kode CIA yang Jawabannya Ketemu di Arsip | 72,9 dtk | Menunggu user | tidak ada catatan persetujuan | [buka](https://claude.ai/artifact/7zcpPejkrswcKcCVnYw4Mm) |
+| 009 | F-117: Pesawat Siluman Kotak-Kotak | 69,4 dtk | Menunggu user | satu revisi user sudah diterapkan | [buka](https://claude.ai/artifact/LQBztAmGzxkYpTvjhCDdWD) |
+| 010 | Bom Kelelawar: Pangkalan Sendiri yang Terbakar | 69,6 dtk | Menunggu user | tidak ada catatan persetujuan | [buka](https://claude.ai/artifact/1PmLD3q15aor6XhRsTAhJK) |
+| 011 | U-2: Pesawat Mata-Mata yang Dikira UFO | 74,4 dtk | Menunggu user | tidak ada catatan persetujuan | [buka](https://claude.ai/artifact/5XKY4hDYs9HnDnvdyeQfE2) |
+| 012 | Operation Northwoods: Rencana Serangan Palsu 1962 | 68,9 dtk | Menunggu user | tidak ada catatan persetujuan | [buka](https://claude.ai/artifact/RsrGDDvt5sKLbiPgt1tNJ5) |
+| 013 | Monopoly: Peta Kabur untuk Tawanan Perang | 63,4 dtk | Menunggu user | keluhan user soal tulisan tercatat sudah dibetulkan | [buka](https://claude.ai/artifact/L8TrTU6pqcmYH85vFog7Kz) |
+| 014 | Project Pigeon: Rudal yang Dikemudikan Merpati | 70,3 dtk | Menunggu user | tidak ada catatan persetujuan | [buka](https://claude.ai/artifact/FJ8cfLe9zjYNA1N76yBat1) |
+| 016 | Chicken Tax: Perang Ayam yang Bikin Pikap Mahal | 74,7 dtk | Menunggu user | satu revisi user sudah diterapkan | [buka](https://claude.ai/artifact/3xy8GGNwwUwyiRe7mPuyTy) |
+| 017 | SR-71 Blackbird: Pesawat yang Sengaja Bocor | 74,0 dtk | Menunggu user | tidak ada catatan persetujuan | [buka](https://claude.ai/artifact/QmJ7MQAipRSqFRBsJxGBHJ) |
+| 018 | Project Habakkuk: Kapal Induk dari Es | 74,7 dtk | Menunggu user | tidak ada catatan persetujuan | [buka](https://claude.ai/artifact/Jmra9ZgLTe7qx62WUnGXTX) |
+| 019 | The Thing: Hadiah Lambang Kayu yang Menyadap Dubes Amerika | 73,7 dtk | Menunggu user | tidak ada catatan persetujuan | [buka](https://claude.ai/artifact/LYPQYjnmFG3uaJWXEZfcXi) |
+| 020 | Dazzle Camouflage: Kapal Perang Belang-Belang | 64,4 dtk | Menunggu user | tidak ada catatan persetujuan | [buka](https://claude.ai/artifact/2czdgwp3F18WertMZaYrdi) |
+| 021 | Ekranoplan: Monster Laut Kaspia | 76,7 dtk | Menunggu user | tidak ada catatan persetujuan | [buka](https://claude.ai/artifact/RgfNHLpsoVTAk85xUTqphT) |
+| 022 | Operation Gold: Terowongan Sadap yang Sudah Ketahuan dari Awal | 81,0 dtk | Menunggu user | tidak ada catatan persetujuan | [buka](https://claude.ai/artifact/VrHpRfUphE5T8Tahfv39HQ) |
+| 023 | Project Stargate: Mata-Mata Paranormal Amerika | 75,2 dtk | Menunggu user | tidak ada catatan persetujuan | [buka](https://claude.ai/artifact/7ch6g33CyYb5uwAFsYvma3) |
+
+## Belum selesai
+`voice.mp3` 024–038 semuanya hening (−91 dB), jadi durasinya masih perkiraan. Langkah berikutnya: putuskan masih mau dilanjutkan atau tidak, dengan suara siapa.
+
+| No | Judul | Durasi | Status | Bukti | Pratinjau |
+|---|---|---:|---|---|---|
+| 024 | Battle of Los Angeles: Perang Lawan Musuh yang Tidak Ada | ±77 dtk | Belum selesai | hanya versi lama; versi motion belum dibuat | [kumpulan 001–038](https://claude.ai/artifact/NhFJ8nLrvKdcsmeuxRE7Ur) |
+| 025 | Cod Wars: Islandia Menang Lawan Angkatan Laut Inggris | ±76 dtk | Belum selesai | hanya versi lama; versi motion belum dibuat | [kumpulan 001–038](https://claude.ai/artifact/NhFJ8nLrvKdcsmeuxRE7Ur) |
+| 026 | Serangan Umum 1 Maret 1949: Enam Jam yang Membungkam Belanda | ±80 dtk | Belum selesai | versi motion ada; user mengeluh tokohnya "masih pakai kerangka2", lalu dibetulkan; persetujuan akhir tidak ketemu | [buka](https://claude.ai/artifact/RwCsHPgfdNHm7Bt46z4X41) |
+| 027 | Schwerer Gustav: Meriam Raksasa yang Cuma Menembak Puluhan Kali | ±78 dtk | Belum selesai | versi motion masih draf (`0879b3c2`) | [buka](https://claude.ai/artifact/3EomQYXn2YCDQdCxDxinEk) |
+| 028 | Turtle 1775: Kapal Selam Pertama yang Digerakkan Engkol | ±83 dtk | Belum selesai | hanya versi lama; versi motion belum dibuat | [kumpulan 001–038](https://claude.ai/artifact/NhFJ8nLrvKdcsmeuxRE7Ur) |
+| 030 | Operation Paperclip: Roket ke Bulan dari Ilmuwan Musuh | ±78 dtk | Belum selesai | hanya versi lama; versi motion belum dibuat | [kumpulan 001–038](https://claude.ai/artifact/NhFJ8nLrvKdcsmeuxRE7Ur) |
+| 031 | Agen Garbo: Mata-mata yang Dapat Medali dari Dua Pihak | ±78 dtk | Belum selesai | hanya versi lama; versi motion belum dibuat | [kumpulan 001–038](https://claude.ai/artifact/NhFJ8nLrvKdcsmeuxRE7Ur) |
+| 032 | Lowongan Pemecah Sandi Lewat TTS Koran | ±76 dtk | Belum selesai | hanya versi lama; versi motion belum dibuat | [kumpulan 001–038](https://claude.ai/artifact/NhFJ8nLrvKdcsmeuxRE7Ur) |
+| 033 | Kapal Vasa: Termegah, Tenggelam Sebelum Keluar Pelabuhan | ±76 dtk | Belum selesai | hanya versi lama; versi motion belum dibuat | [kumpulan 001–038](https://claude.ai/artifact/NhFJ8nLrvKdcsmeuxRE7Ur) |
+| 034 | 12 Kapal Selam Whiskey: Saat Indonesia Jadi Raja Bawah Laut | ±72 dtk | Belum selesai | hanya versi lama; versi motion belum dibuat | [kumpulan 001–038](https://claude.ai/artifact/NhFJ8nLrvKdcsmeuxRE7Ur) |
+| 035 | Perang Zanzibar: 38 Menit, Tagihannya Datang Belakangan | ±74 dtk | Belum selesai | hanya versi lama; versi motion belum dibuat | [kumpulan 001–038](https://claude.ai/artifact/NhFJ8nLrvKdcsmeuxRE7Ur) |
+| 036 | Pesawat Colditz: Kabur Lewat Atap Penjara | ±80 dtk | Belum selesai | hanya versi lama; versi motion belum dibuat | [kumpulan 001–038](https://claude.ai/artifact/NhFJ8nLrvKdcsmeuxRE7Ur) |
+| 037 | Operasi Woyla: Tiga Menit di Bangkok | ±80 dtk | Belum selesai | hanya versi lama; versi motion belum dibuat | [kumpulan 001–038](https://claude.ai/artifact/NhFJ8nLrvKdcsmeuxRE7Ur) |
+| 038 | Dead Hand: Sistem Kiamat yang Dirahasiakan | ±80 dtk | Belum selesai | hanya versi lama; versi motion belum dibuat | [kumpulan 001–038](https://claude.ai/artifact/NhFJ8nLrvKdcsmeuxRE7Ur) |
+| 060 | Selat Sunda | ±71 dtk | Belum selesai | baru naskah, menunggu dibaca user (`docs/NASKAH-060-062.md` di `claude/cool-newton-efx07v`) | – |
+| 061 | Kapal nelayan Krait | ±68 dtk | Belum selesai | baru naskah, menunggu dibaca user (`docs/NASKAH-060-062.md` di `claude/cool-newton-efx07v`) | – |
+| 062 | Kapal selam Growler | ±75 dtk | Belum selesai | baru naskah, menunggu dibaca user (`docs/NASKAH-060-062.md` di `claude/cool-newton-efx07v`) | – |
+
+## Ditahan / disimpan
+
+| No | Judul | Durasi | Status | Bukti | Pratinjau | Langkah berikutnya |
+|---|---|---:|---|---|---|---|
+| 015 | Wojtek: Beruang yang Jadi Tentara | 76,6 dtk | Ditahan | `meta.json`: ditahan user 5 Des, "kualitas kurang bagus"; versi motion dilewati | [kumpulan 001–038](https://claude.ai/artifact/NhFJ8nLrvKdcsmeuxRE7Ur) | Jangan diunggah sampai diperbaiki |
+| 029 | Football War: Perang Seratus Jam Gara-gara Bola? | ±78 dtk | Ditahan | `meta.json`: ditahan user 5 Des, "kualitas kurang bagus"; suaranya juga belum ada | [kumpulan 001–038](https://claude.ai/artifact/NhFJ8nLrvKdcsmeuxRE7Ur) | Jangan diunggah sampai diperbaiki |
+| 040 | Hürtgen | – | Disimpan | Keputusan user 26 Des: "trus yg 040 gausah di produksi" | – | Tidak ada |
