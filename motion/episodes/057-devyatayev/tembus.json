@@ -1,0 +1,38 @@
+[
+ {
+  "kunci": "dorong|lengan bawah|orang |tripo:sit (duduk)",
+  "no": 16,
+  "adegan": "dorong",
+  "bagian": "lengan bawah",
+  "benda": "badan orang lain",
+  "gerak": "tripo:sit (duduk)",
+  "besar": true
+ },
+ {
+  "kunci": "sembilan|lengan bawah|tanpa nama (CylinderGeometry a0b, 120)|tripo:shovel",
+  "no": 5,
+  "adegan": "sembilan",
+  "bagian": "lengan bawah",
+  "benda": "tanpa nama (CylinderGeometry #311a0b, 120)",
+  "gerak": "tripo:shovel",
+  "besar": false
+ },
+ {
+  "kunci": "seragam|lengan bawah|aset < helm-baja-45|tripo:idle",
+  "no": 9,
+  "adegan": "seragam",
+  "bagian": "lengan bawah",
+  "benda": "aset < helm-baja-45",
+  "gerak": "tripo:idle",
+  "besar": true
+ },
+ {
+  "kunci": "mesin|sepatu|aset < ruang-makan-penjaga-45|tripo:sit (duduk)",
+  "no": 11,
+  "adegan": "mesin",
+  "bagian": "sepatu",
+  "benda": "aset < ruang-makan-penjaga-45",
+  "gerak": "tripo:sit (duduk)",
+  "besar": false
+ }
+]

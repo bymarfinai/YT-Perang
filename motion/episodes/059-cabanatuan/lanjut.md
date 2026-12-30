@@ -1,6 +1,6 @@
-# 059: keadaan sesudah Tahap 2 (29 Des 2026)
+# 059: selesai, masuk `main` (30 Des 2026)
 
-Branch `claude/eps-059-dua-tahap`. **Pratinjau privat sudah jadi, menunggu penilaian user.** https://claude.ai/artifact/9MZGrNb6vBJy5A2uMrovEr
+Branch `claude/eps-059-dua-tahap`. **Disetujui user ("udh ok sih masuk ke main aja") dan digabung ke `main`.** Pratinjau privat: https://claude.ai/artifact/9MZGrNb6vBJy5A2uMrovEr
 Container baru: PANDUAN §1, `motion/tools/siapkan.sh 059-cabanatuan`, `python3 motion/tools/ep-urai.py 059-cabanatuan`.
 
 ## Hasil cek
@@ -27,4 +27,4 @@ Container baru: PANDUAN §1, `motion/tools/siapkan.sh 059-cabanatuan`, `python3 
 | mendorong orang keluar | memapah, menuntun, bopong | 15 |
 
 ## Belum
-- Dinilai user, digabung ke `main`, dan dirender MP4: hanya kalau diminta.
+- Angka nilai dari user dan render MP4: hanya kalau diminta.

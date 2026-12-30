@@ -1,0 +1,11 @@
+pengebom-hidung-kaca-40 @1024
+kokpit-pengebom-hidung-kaca-45 @1024
+ruang-makan-penjaga-45 @1024
+menara-uji-roket-45 @512
+roket-v2 @512
+helm-baja-45 @1024
+fasad-barak-kayu
+hangar
+cemara-salju-papan
+menara-jaga-kayu @512
+kawat-berduri-tiang
