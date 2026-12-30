@@ -1,0 +1,634 @@
+{
+ "orang": {
+  "sm": {
+   "tinggi": 1.7
+  },
+  "km": {
+   "tinggi": 1.7
+  },
+  "pg": {
+   "tinggi": 1.7
+  },
+  "ys": {
+   "tinggi": 1.7
+  },
+  "gb": {
+   "tinggi": 1.7
+  },
+  "gd": {
+   "tinggi": 1.7
+  },
+  "p1": {
+   "tinggi": 1.7
+  },
+  "p2": {
+   "tinggi": 1.7
+  },
+  "p3": {
+   "tinggi": 1.7
+  },
+  "p4": {
+   "tinggi": 1.7
+  },
+  "p5": {
+   "tinggi": 1.7
+  },
+  "p6": {
+   "tinggi": 1.7
+  }
+ },
+ "adegan": [
+  {
+   "ad": "1 hook",
+   "orang": "sm",
+   "gerak": "kemudi",
+   "tempat": "kapal-cepat-aru-62",
+   "dekat": [
+    0,
+    6.8
+   ],
+   "hadap": 0,
+   "geser": 0.15,
+   "putar": 8,
+   "turun": 0.12,
+   "kanan": {
+    "titik": [
+     -0.255,
+     7.5,
+     7.33
+    ],
+    "sumbu": [
+     0,
+     1,
+     0
+    ],
+    "tebal": 0.02
+   },
+   "kiri": {
+    "titik": [
+     0.255,
+     7.5,
+     7.33
+    ],
+    "sumbu": [
+     0,
+     1,
+     0
+    ],
+    "tebal": 0.02
+   },
+   "lantai": 6.55
+  },
+  {
+   "ad": "1 hook",
+   "orang": "km",
+   "gerak": "diam",
+   "tempat": "kapal-cepat-aru-62",
+   "dekat": [
+    -0.95,
+    7.2
+   ],
+   "hadap": 0,
+   "geser": 0.22,
+   "putar": 15,
+   "turun": 0.12,
+   "kanan": {
+    "titik": [
+     -1.735,
+     7.69,
+     7.45
+    ],
+    "telapak": [
+     0,
+     -1,
+     0
+    ]
+   },
+   "lantai": 6.55
+  },
+  {
+   "ad": "1 hook",
+   "orang": "pg",
+   "gerak": "diam",
+   "tempat": "kapal-cepat-aru-62",
+   "dekat": [
+    1.05,
+    6.2
+   ],
+   "hadap": 0,
+   "geser": 0.22,
+   "putar": 15,
+   "turun": 0.12,
+   "kiri": {
+    "titik": [
+     1.735,
+     7.69,
+     6.4
+    ],
+    "telapak": [
+     0,
+     -1,
+     0
+    ]
+   },
+   "lantai": 6.55
+  },
+  {
+   "ad": "5 tembak",
+   "orang": "gb",
+   "gerak": "gagang",
+   "tempat": "kapal-cepat-aru-62",
+   "dekat": [
+    0,
+    -11.98
+   ],
+   "hadap": 180,
+   "geser": 0.12,
+   "putar": 8,
+   "turun": 0.12,
+   "kanan": {
+    "titik": [
+     0.24,
+     5.38,
+     -12.4
+    ],
+    "sumbu": [
+     0,
+     1,
+     0
+    ],
+    "tebal": 0.02
+   },
+   "kiri": {
+    "titik": [
+     -0.24,
+     5.38,
+     -12.4
+    ],
+    "sumbu": [
+     0,
+     1,
+     0
+    ],
+    "tebal": 0.02
+   },
+   "lantai": 4.05
+  },
+  {
+   "ad": "6 siapa",
+   "orang": "p1",
+   "gerak": "dGeladak",
+   "tempat": "kapal-cepat-aru-62",
+   "dekat": [
+    -0.5,
+    -10.5
+   ],
+   "hadap": 180,
+   "geser": 0.18,
+   "putar": 12,
+   "turun": 0,
+   "lantai": 3.61
+  },
+  {
+   "ad": "9 muatan",
+   "orang": "p2",
+   "gerak": "dGeladak",
+   "tempat": "kapal-cepat-aru-62",
+   "dekat": [
+    -2.4,
+    -10.5
+   ],
+   "hadap": 180,
+   "geser": 0.18,
+   "putar": 12,
+   "turun": 0,
+   "lantai": 3.61
+  },
+  {
+   "ad": "9 muatan",
+   "orang": "p3",
+   "gerak": "dGeladak",
+   "tempat": "kapal-cepat-aru-62",
+   "dekat": [
+    -1.4,
+    -10.6
+   ],
+   "hadap": 180,
+   "geser": 0.18,
+   "putar": 12,
+   "turun": 0,
+   "lantai": 3.61
+  },
+  {
+   "ad": "9 muatan",
+   "orang": "p1",
+   "gerak": "dGeladak",
+   "tempat": "kapal-cepat-aru-62",
+   "dekat": [
+    -0.5,
+    -10.5
+   ],
+   "hadap": 180,
+   "geser": 0.18,
+   "putar": 12,
+   "turun": 0,
+   "lantai": 3.61
+  },
+  {
+   "ad": "9 muatan",
+   "orang": "p4",
+   "gerak": "dGeladak",
+   "tempat": "kapal-cepat-aru-62",
+   "dekat": [
+    0.5,
+    -10.5
+   ],
+   "hadap": 180,
+   "geser": 0.18,
+   "putar": 12,
+   "turun": 0,
+   "lantai": 3.61
+  },
+  {
+   "ad": "9 muatan",
+   "orang": "p5",
+   "gerak": "dGeladak",
+   "tempat": "kapal-cepat-aru-62",
+   "dekat": [
+    1.4,
+    -10.5
+   ],
+   "hadap": 180,
+   "geser": 0.18,
+   "putar": 12,
+   "turun": 0,
+   "lantai": 3.61
+  },
+  {
+   "ad": "9 muatan",
+   "orang": "p6",
+   "gerak": "dGeladak",
+   "tempat": "kapal-cepat-aru-62",
+   "dekat": [
+    2.4,
+    -10.5
+   ],
+   "hadap": 180,
+   "geser": 0.18,
+   "putar": 12,
+   "turun": 0,
+   "lantai": 3.61
+  },
+  {
+   "ad": "9 muatan",
+   "orang": "p2",
+   "gerak": "dGeladak",
+   "tempat": "kapal-cepat-aru-62",
+   "dekat": [
+    -2.55,
+    -9.4
+   ],
+   "hadap": 180,
+   "geser": 0.18,
+   "putar": 12,
+   "turun": 0,
+   "lantai": 3.61
+  },
+  {
+   "ad": "9 muatan",
+   "orang": "p3",
+   "gerak": "dGeladak",
+   "tempat": "kapal-cepat-aru-62",
+   "dekat": [
+    -1.0,
+    -9.75
+   ],
+   "hadap": 180,
+   "geser": 0.18,
+   "putar": 12,
+   "turun": 0,
+   "lantai": 3.61
+  },
+  {
+   "ad": "9 muatan",
+   "orang": "p5",
+   "gerak": "dGeladak",
+   "tempat": "kapal-cepat-aru-62",
+   "dekat": [
+    -0.3,
+    -9.45
+   ],
+   "hadap": 180,
+   "geser": 0.18,
+   "putar": 12,
+   "turun": 0,
+   "lantai": 3.61
+  },
+  {
+   "ad": "9 muatan",
+   "orang": "p6",
+   "gerak": "dGeladak",
+   "tempat": "kapal-cepat-aru-62",
+   "dekat": [
+    0.42,
+    -9.75
+   ],
+   "hadap": 180,
+   "geser": 0.18,
+   "putar": 12,
+   "turun": 0,
+   "lantai": 3.61
+  },
+  {
+   "ad": "9 muatan",
+   "orang": "p4",
+   "gerak": "dGeladak",
+   "tempat": "kapal-cepat-aru-62",
+   "dekat": [
+    1.2,
+    -9.75
+   ],
+   "hadap": 180,
+   "geser": 0.18,
+   "putar": 12,
+   "turun": 0,
+   "lantai": 3.61
+  },
+  {
+   "ad": "9 muatan",
+   "orang": "p2",
+   "gerak": "dGeladak",
+   "tempat": "kapal-cepat-aru-62",
+   "dekat": [
+    2.65,
+    -9.4
+   ],
+   "hadap": 180,
+   "geser": 0.18,
+   "putar": 12,
+   "turun": 0,
+   "lantai": 3.61
+  },
+  {
+   "ad": "9 muatan",
+   "orang": "p3",
+   "gerak": "dGeladak",
+   "tempat": "kapal-cepat-aru-62",
+   "dekat": [
+    -2.9,
+    -11.5
+   ],
+   "hadap": 180,
+   "geser": 0.18,
+   "putar": 12,
+   "turun": 0,
+   "lantai": 3.61
+  },
+  {
+   "ad": "9 muatan",
+   "orang": "p4",
+   "gerak": "dGeladak",
+   "tempat": "kapal-cepat-aru-62",
+   "dekat": [
+    -2.1,
+    -11.6
+   ],
+   "hadap": 180,
+   "geser": 0.18,
+   "putar": 12,
+   "turun": 0,
+   "lantai": 3.61
+  },
+  {
+   "ad": "9 muatan",
+   "orang": "p5",
+   "gerak": "dGeladak",
+   "tempat": "kapal-cepat-aru-62",
+   "dekat": [
+    2.1,
+    -11.6
+   ],
+   "hadap": 180,
+   "geser": 0.18,
+   "putar": 12,
+   "turun": 0,
+   "lantai": 3.61
+  },
+  {
+   "ad": "9 muatan",
+   "orang": "p6",
+   "gerak": "dGeladak",
+   "tempat": "kapal-cepat-aru-62",
+   "dekat": [
+    2.9,
+    -11.5
+   ],
+   "hadap": 180,
+   "geser": 0.18,
+   "putar": 12,
+   "turun": 0,
+   "lantai": 3.61
+  },
+  {
+   "ad": "10 suar",
+   "orang": "p1",
+   "gerak": "dAtas",
+   "tempat": "kapal-cepat-aru-62",
+   "dekat": [
+    -0.5,
+    -10.5
+   ],
+   "hadap": 180,
+   "geser": 0.18,
+   "putar": 12,
+   "turun": 0,
+   "lantai": 3.61
+  },
+  {
+   "ad": "10 suar",
+   "orang": "p4",
+   "gerak": "dAtas",
+   "tempat": "kapal-cepat-aru-62",
+   "dekat": [
+    0.5,
+    -10.5
+   ],
+   "hadap": 180,
+   "geser": 0.18,
+   "putar": 12,
+   "turun": 0,
+   "lantai": 3.61
+  },
+  {
+   "ad": "11 yos",
+   "orang": "sm",
+   "gerak": "kemudi",
+   "tempat": "kapal-cepat-aru-62",
+   "dekat": [
+    -0.008,
+    6.837
+   ],
+   "hadap": 0,
+   "geser": 0.15,
+   "putar": 8,
+   "turun": 0.12,
+   "kanan": {
+    "titik": [
+     -0.255,
+     7.5,
+     7.33
+    ],
+    "sumbu": [
+     0,
+     1,
+     0
+    ],
+    "tebal": 0.02
+   },
+   "kiri": {
+    "titik": [
+     0.255,
+     7.5,
+     7.33
+    ],
+    "sumbu": [
+     0,
+     1,
+     0
+    ],
+    "tebal": 0.02
+   },
+   "lantai": 6.55,
+   "tetap": true,
+   "tekuk": 0
+  },
+  {
+   "ad": "11 yos",
+   "orang": "ys",
+   "gerak": "diam",
+   "tempat": "kapal-cepat-aru-62",
+   "dekat": [
+    -1.16,
+    7.305
+   ],
+   "hadap": 7,
+   "geser": 0.22,
+   "putar": 15,
+   "turun": 0.12,
+   "kanan": {
+    "titik": [
+     -1.735,
+     7.69,
+     7.45
+    ],
+    "telapak": [
+     0,
+     -1,
+     0
+    ]
+   },
+   "lantai": 6.55,
+   "tetap": true,
+   "tekuk": 0.095
+  },
+  {
+   "ad": "11 yos",
+   "orang": "pg",
+   "gerak": "diam",
+   "tempat": "kapal-cepat-aru-62",
+   "dekat": [
+    1.182,
+    6.2
+   ],
+   "hadap": 0,
+   "geser": 0.22,
+   "putar": 15,
+   "turun": 0.12,
+   "kiri": {
+    "titik": [
+     1.735,
+     7.69,
+     6.4
+    ],
+    "telapak": [
+     0,
+     -1,
+     0
+    ]
+   },
+   "lantai": 6.55,
+   "tetap": true,
+   "tekuk": 0
+  },
+  {
+   "ad": "15 pelan",
+   "orang": "km",
+   "gerak": "diam",
+   "tempat": "kapal-cepat-aru-62",
+   "dekat": [
+    -1.16,
+    7.305
+   ],
+   "hadap": 7,
+   "geser": 0.22,
+   "putar": 15,
+   "turun": 0.12,
+   "kanan": {
+    "titik": [
+     -1.735,
+     7.69,
+     7.45
+    ],
+    "telapak": [
+     0,
+     -1,
+     0
+    ]
+   },
+   "lantai": 6.55,
+   "tetap": true,
+   "tekuk": 0.095
+  },
+  {
+   "ad": "15 pelan",
+   "orang": "gd",
+   "gerak": "gagang",
+   "tempat": "kapal-cepat-aru-62",
+   "dekat": [
+    0,
+    12.62
+   ],
+   "hadap": 0,
+   "geser": 0.12,
+   "putar": 8,
+   "turun": 0.12,
+   "kanan": {
+    "titik": [
+     -0.24,
+     6.25,
+     13.05
+    ],
+    "sumbu": [
+     0,
+     1,
+     0
+    ],
+    "tebal": 0.02
+   },
+   "kiri": {
+    "titik": [
+     0.24,
+     6.25,
+     13.05
+    ],
+    "sumbu": [
+     0,
+     1,
+     0
+    ],
+    "tebal": 0.02
+   },
+   "lantai": 4.95
+  }
+ ]
+}
