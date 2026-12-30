@@ -1,6 +1,6 @@
 # Daftar pusat bahan seri Opa Jenderal
 
-Dibuat otomatis oleh `katalog/katalog.cjs` (isi sampai 2026-12-29), dari 2 cabang. **Jangan diedit tangan**; kalau bentrok saat digabung, jalankan ulang programnya.
+Dibuat otomatis oleh `katalog/katalog.cjs` (isi sampai 2026-12-30), dari 2 cabang. **Jangan diedit tangan**; kalau bentrok saat digabung, jalankan ulang programnya.
 
 **Cari dulu sebelum membuat sudut kamera, suasana, gerak, atau benda** (Indonesia atau Inggris, ikut mencari di semua cabang):
 ```
@@ -20,13 +20,13 @@ Nilai resep: dari `motion/resep/asal.json` (adegan 039–053 yang memakai resep 
 | [Komponen interior (isi-*)](#komponen-interior-isi) | 105 | 0 |
 | [Tokoh dan karakter stok](#tokoh-dan-karakter-stok) | 51 | 0 |
 | [Pasukan perang](#pasukan-perang) | 28 | 0 |
-| [Tentara racikan episode](#tentara-racikan-episode) | 202 | 17 |
+| [Tentara racikan episode](#tentara-racikan-episode) | 213 | 17 |
 | [Barang di tangan](#barang-di-tangan) | 46 | 0 |
-| [Gerak (PUSTAKA-GERAK.md)](#gerak-pustaka-gerak-md) | 289 | 10 |
-| [Kit dunia dan efek (motion/kit)](#kit-dunia-dan-efek-motion-kit) | 79 | 1 |
-| [Efek suara (suara.py)](#efek-suara-suara-py) | 181 | 4 |
+| [Gerak (PUSTAKA-GERAK.md)](#gerak-pustaka-gerak-md) | 294 | 10 |
+| [Kit dunia dan efek (motion/kit)](#kit-dunia-dan-efek-motion-kit) | 85 | 1 |
+| [Efek suara (suara.py)](#efek-suara-suara-py) | 185 | 4 |
 | [Tekstur hasil hitungan sendiri](#tekstur-hasil-hitungan-sendiri) | 8 | 0 |
-| [Alat](#alat) | 85 | 0 |
+| [Alat](#alat) | 86 | 0 |
 
 ## Baru di cabang, belum di main
 
@@ -722,6 +722,17 @@ Sudah dibuat sesi lain tapi belum digabung. Pakai dari cabangnya (`git show orig
 | 056-kapal-pulau | pelautAsing p2 (056-kapal-pulau) | `056:p2` | resep pelautAsing, diubah: baju celana kaos kulit warnaKerahKain · salin dari motion/episodes/056-kapal-pulau… | `motion/episodes/056-kapal-pulau/tentara.json` | main +1 cabang |
 | 056-kapal-pulau | pelautAsing-2 p4 (056-kapal-pulau) | `056:p4` | resep pelautAsing-2, diubah: baju celana kaos topi rambut kulit · salin dari motion/episodes/056-kapal-pulau/… | `motion/episodes/056-kapal-pulau/tentara.json` | main +1 cabang |
 | 056-kapal-pulau | pelautAsing-3 p6 (056-kapal-pulau) | `056:p6` | resep pelautAsing-3, diubah: baju celana kaos kulit · salin dari motion/episodes/056-kapal-pulau/tentara.json | `motion/episodes/056-kapal-pulau/tentara.json` | main +1 cabang |
+| 057-devyatayev | buruh md (057-devyatayev) | `057:md` | resep buruh, diubah: kantong sabuk celanaPanjang kacamata pola rompi · salin dari motion/episodes/057-devyata… | `motion/episodes/057-devyatayev/tentara.json` | main |
+| 057-devyatayev | buruh t1 (057-devyatayev) | `057:t1` | resep buruh, diubah: kantong sabuk celanaPanjang kacamata pola rompi · salin dari motion/episodes/057-devyata… | `motion/episodes/057-devyatayev/tentara.json` | main |
+| 057-devyatayev | buruh t2 (057-devyatayev) | `057:t2` | resep buruh, diubah: kantong sabuk celanaPanjang kacamata pola rompi · salin dari motion/episodes/057-devyata… | `motion/episodes/057-devyatayev/tentara.json` | main |
+| 057-devyatayev | buruh t3 (057-devyatayev) | `057:t3` | resep buruh, diubah: kantong sabuk celanaPanjang kacamata pola rompi · salin dari motion/episodes/057-devyata… | `motion/episodes/057-devyatayev/tentara.json` | main |
+| 057-devyatayev | buruh t4 (057-devyatayev) | `057:t4` | resep buruh, diubah: kantong sabuk celanaPanjang kacamata pola rompi · salin dari motion/episodes/057-devyata… | `motion/episodes/057-devyatayev/tentara.json` | main |
+| 057-devyatayev | buruh t5 (057-devyatayev) | `057:t5` | resep buruh, diubah: kantong sabuk celanaPanjang kacamata pola rompi · salin dari motion/episodes/057-devyata… | `motion/episodes/057-devyatayev/tentara.json` | main |
+| 057-devyatayev | buruh t6 (057-devyatayev) | `057:t6` | resep buruh, diubah: kantong sabuk celanaPanjang kacamata pola rompi · salin dari motion/episodes/057-devyata… | `motion/episodes/057-devyatayev/tentara.json` | main |
+| 057-devyatayev | penjaga g1 (057-devyatayev) | `057:g1` | resep penjaga, diubah:  · salin dari motion/episodes/057-devyatayev/tentara.json | `motion/episodes/057-devyatayev/tentara.json` | main |
+| 057-devyatayev | penjaga g2 (057-devyatayev) | `057:g2` | resep penjaga, diubah: nama kulit rambut topi gaya kumis · salin dari motion/episodes/057-devyatayev/tentara.… | `motion/episodes/057-devyatayev/tentara.json` | main |
+| 057-devyatayev | penjaga g3 (057-devyatayev) | `057:g3` | resep penjaga, diubah: nama kulit rambut topi gaya · salin dari motion/episodes/057-devyatayev/tentara.json | `motion/episodes/057-devyatayev/tentara.json` | main |
+| 057-devyatayev | penjaga t5s (057-devyatayev) | `057:t5s` | resep penjaga, diubah: nama kulit rambut gaya topi janggut · salin dari motion/episodes/057-devyatayev/tentar… | `motion/episodes/057-devyatayev/tentara.json` | main |
 | 059-cabanatuan | amerika44-10 r4 (059-cabanatuan) | `059:r4` | resep amerika44-10, diubah: ransel topi warnaTopi pitaTopi baju celana · salin dari motion/episodes/059-caban… | `motion/episodes/059-cabanatuan/tentara.json` | cabang claude/eps-059-dua-tahap |
 | 059-cabanatuan | amerika44-12 k1 (059-cabanatuan) | `059:k1` | resep amerika44-12, diubah: ransel topi warnaTopi pitaTopi baju celana · salin dari motion/episodes/059-caban… | `motion/episodes/059-cabanatuan/tentara.json` | cabang claude/eps-059-dua-tahap |
 | 059-cabanatuan | amerika44-13 t5 (059-cabanatuan) | `059:t5` | resep amerika44-13, diubah: ransel kantong topi baju celana kaos · salin dari motion/episodes/059-cabanatuan/… | `motion/episodes/059-cabanatuan/tentara.json` | cabang claude/eps-059-dua-tahap |
@@ -1040,6 +1051,7 @@ Sudah dibuat sesi lain tapi belum digabung. Pakai dari cabangnya (`git show orig
 | racikan episode | Berdiri menunjuk ke depan, kaget | `043:tunjukL` | ["tripo:idle", 0, 5, "shock", 10, {pegang: …}] · salin dari motion/episodes/043-uss-johnston/tentara.json | `motion/episodes/043-uss-johnston/tentara.json` | main +1 cabang |
 | racikan episode | Berdiri meraba badan pesawat, cemas | `052:periksa2` | ["tripo:idle", 0, 5, "worried", 10, {pegang: …}] · salin dari motion/episodes/052-robert-johnson/tentara.json | `motion/episodes/052-robert-johnson/tentara.json` | main +1 cabang |
 | racikan episode | Berdiri meraba lubang peluru, kaget | `052:periksa` | ["tripo:idle", 0, 5, "shock", 10, {pegang: …}] · salin dari motion/episodes/052-robert-johnson/tentara.json | `motion/episodes/052-robert-johnson/tentara.json` | main +1 cabang |
+| racikan episode | Dorong (racikan berdiri, belum dinamai) | `057:dorong` | ["tripo:idle", 0, 5, "tegang", 10, {pegang: …}] · salin dari motion/episodes/057-devyatayev/tentara.json | `motion/episodes/057-devyatayev/tentara.json` | main |
 | racikan episode | Duduk bekerja di meja alat | `049:juru` | ["tripo:sit", 2, 6.8, "stern", 10, {duduk: …}] · salin dari motion/episodes/049-u559/tentara.json | `motion/episodes/049-u559/tentara.json` | main +1 cabang |
 | racikan episode | Duduk berpegangan tali di kiri kanan | `043:dTali` | ["tripo:sit", 1.9, 6.9, "worried", 8, {duduk: …}] · salin dari motion/episodes/043-uss-johnston/tentara.json | `motion/episodes/043-uss-johnston/tentara.json` | main +1 cabang |
 | racikan episode | Duduk cemas, tangan di pangkuan | `053:duduk` | ["tripo:sit", 2, 6.8, "worried", 10, {duduk: …}] · salin dari motion/episodes/053-buang-ly/tentara.json | `motion/episodes/053-buang-ly/tentara.json` | main +1 cabang |
@@ -1084,6 +1096,8 @@ Sudah dibuat sesi lain tapi belum digabung. Pakai dari cabangnya (`git show orig
 | racikan episode | Duduk menulis di meja | `046:tulis` | ["tripo:sit", 2, 6.8, "stern", 10, {duduk: …}] · salin dari motion/episodes/046-venturer-u864/tentara.json | `motion/episodes/046-venturer-u864/tentara.json` | main +1 cabang |
 | racikan episode | Duduk menulis di meja | `049:tulis` | ["tripo:sit", 2, 6.8, "stern", 10, {duduk: …}] · salin dari motion/episodes/049-u559/tentara.json | `motion/episodes/049-u559/tentara.json` | main +1 cabang |
 | racikan episode | Duduk sambil menunjuk | `043:dTunjuk` | ["tripo:sit", 1.9, 6.9, "worried", 8, {duduk: …}] · salin dari motion/episodes/043-uss-johnston/tentara.json | `motion/episodes/043-uss-johnston/tentara.json` | main +1 cabang |
+| racikan episode | DudukMakan (racikan duduk, tangan tulis, belum dinamai) | `057:dudukMakan` | ["tripo:sit", 2, 6.8, "neutral", 10, {duduk: …}] · salin dari motion/episodes/057-devyatayev/tentara.json | `motion/episodes/057-devyatayev/tentara.json` | main |
+| racikan episode | Helm (racikan berdiri, belum dinamai) | `057:helm` | ["tripo:idle", 0, 5, "takut", 10, {pegang: …}] · salin dari motion/episodes/057-devyatayev/tentara.json | `motion/episodes/057-devyatayev/tentara.json` | main |
 | racikan episode | Lutut (racikan tripo:berlutut, belum dinamai) | `055:lutut` | ["tripo:berlutut", 0, 0, "stern", 12, {tahan: …}] · salin dari motion/episodes/055-snuffy-smith/tentara.json | `motion/episodes/055-snuffy-smith/tentara.json` | main +1 cabang |
 | racikan episode | Melompat menerkam lalu diam | `053:terkam` | ["tripo:dive", 0, 0, "tegang", 30, {tahan: …}] · salin dari motion/episodes/053-buang-ly/tentara.json | `motion/episodes/053-buang-ly/tentara.json` | main +1 cabang |
 | racikan episode | Melompat tiarap lalu diam | `048:terjun` | ["tripo:dive", 0.2, 1.7, "shock", 16, {tahan: …}] · salin dari motion/episodes/048-pulau-wake/tentara.json | `motion/episodes/048-pulau-wake/tentara.json` | main +1 cabang |
@@ -1097,6 +1111,8 @@ Sudah dibuat sesi lain tapi belum digabung. Pakai dari cabangnya (`git show orig
 | racikan episode | Meringkuk di lantai, tangan menutup kepala | `048:meringkuk` | ["tripo:sit", 1.9, 6.9, "takut", 8, {duduk: …}] · salin dari motion/episodes/048-pulau-wake/tentara.json | `motion/episodes/048-pulau-wake/tentara.json` | main +1 cabang |
 | racikan episode | Penjaga menara bersandar di pagar | `059:jagaPagar` | ["tripo:idle", 0, 5, "stern", 8, {pegang: …}] · salin dari motion/episodes/059-cabanatuan/tentara.json | `motion/episodes/059-cabanatuan/tentara.json` | cabang claude/eps-059-dua-tahap |
 | racikan episode | Pilot duduk memegang setir pesawat | `059:setir` | ["tripo:sit", 0, 1.9, "tegang", 10, {duduk: …}] · salin dari motion/episodes/059-cabanatuan/tentara.json | `motion/episodes/059-cabanatuan/tentara.json` | cabang claude/eps-059-dua-tahap |
+| racikan episode | Sandar (racikan berdiri, belum dinamai) | `057:sandar` | ["tripo:idle", 0, 5, "tegang", 10, {pegang: …}] · salin dari motion/episodes/057-devyatayev/tentara.json | `motion/episodes/057-devyatayev/tentara.json` | main |
+| racikan episode | Setir (racikan duduk, belum dinamai) | `057:setir` | ["tripo:sit", 2, 6.8, "tegang", 10, {duduk: …}] · salin dari motion/episodes/057-devyatayev/tentara.json | `motion/episodes/057-devyatayev/tentara.json` | main |
 
 ## Kit dunia dan efek (motion/kit)
 
@@ -1127,6 +1143,11 @@ Sudah dibuat sesi lain tapi belum digabung. Pakai dari cabangnya (`git show orig
 | efek.js | roda/kaki menghantam genangan (tirai air; butirnya AL.percik) | `efek.js:ciprat` | ciprat(t, tb => [x, y, z, yaw, kuat], benih, s) | `motion/kit/efek.js` | main +1 cabang · disetujui user (26 Des) |
 | efek.js | satu peluru pelacak · EFEK.hujam(u, x, y, z, s, benih) peluru menghunjam tanah: semburan … | `efek.js:pelacak` | pelacak(u, dari, ke, laju) | `motion/kit/efek.js` | main +1 cabang · disetujui user (26 Des) |
 | efek.js | tembakan meriam/senapan: lidah api, asap ke depan, debu terangkat dari tanah di bawah lar… | `efek.js:moncong` | moncong(u, [x,y,z], [arah], s, {tanah}) | `motion/kit/efek.js` | main +1 cabang · disetujui user (26 Des) |
+| kerja-salju.js | dua tangan mengayun sekop di bidang hadapnya (+x): sudut 0 = tegak, minus = di belakang b… | `kerja-salju.js:ayunSekop` | ayunSekop(S, A, sudut, maju, tinggi, skala) | `motion/kit/kerja-salju.js` | main |
+| kerja-salju.js | sekop dipikul di bahu kanan, untuk klip jalan | `kerja-salju.js:pikulSekop` | pikulSekop(S, A, ry) | `motion/kit/kerja-salju.js` | main |
+| kerja-salju.js | sekop lapangan 1,3 m: ujung daun di (0, 0, 0), gagang ke +y | `kerja-salju.js:buatSekop` | buatSekop() | `motion/kit/kerja-salju.js` | main |
+| kerja-salju.js | sekop S mengikuti dua tangan A sesudah A.pose('sekop', …); jarinya menggenggam. Klip trip… | `kerja-salju.js:pegangSekop` | pegangSekop(S, A, {bawah, L, lepas}) | `motion/kit/kerja-salju.js` | main |
+| kerja-salju.js | sendok: pangkal gagang di (0, 0, 0), cekungnya di +y | `kerja-salju.js:buatSendok` | buatSendok() | `motion/kit/kerja-salju.js` | main |
 | laut.js | ledakan di darat/geladak: kilat, bola api, asap, pecahan | `laut.js:ledakan` | ledakan(u, x, y, z, s, o) | `motion/kit/laut.js` | main +1 cabang · dipakai 041 yang disetujui |
 | laut.js | semburan ledakan di air, u = detik sejak meledak | `laut.js:kolomAir` | kolomAir(u, x, y, z, tinggi, jari, o) | `motion/kit/laut.js` | main +1 cabang · dipakai 041 yang disetujui |
 | laut.js | tinggi air (sama dengan shader) | `laut.js:ombakH` | ombakH(x, z, t) | `motion/kit/laut.js` | main +1 cabang · dipakai 041 yang disetujui |
@@ -1149,6 +1170,7 @@ Sudah dibuat sesi lain tapi belum digabung. Pakai dari cabangnya (`git show orig
 | motion/kit | FORMA GLB (pustaka aset seri Opa Jenderal) | `forma.js` | /*@KIT forma*/ | `motion/kit/forma.js` | main +1 cabang |
 | motion/kit | GENANG: air yang naik di dalam ruangan tertutup, senter, dan cahaya darurat (seri Opa Jen… | `genang.js` | /*@KIT genang*/ | `motion/kit/genang.js` | main +1 cabang |
 | motion/kit | KENDARAAN HALUS (seri Opa Jenderal) | `kendaraan.js` | /*@KIT kendaraan*/ | `motion/kit/kendaraan.js` | main +1 cabang |
+| motion/kit | KERJA SALJU: sekop yang mengikuti dua tangan, sekop dipikul, sendok makan di kepalan, dan… | `kerja-salju.js` | /*@KIT kerja-salju*/ | `motion/kit/kerja-salju.js` | main |
 | motion/kit | Kit SUARA jalur B: efek berlapis buatan sendiri (tanpa rekaman, tanpa kredit). Butuh nump… | `suara.py` | /*@KIT suara*/ | `motion/kit/suara.py` | main +1 cabang |
 | motion/kit | LANGIT BERAWAN (seri Opa Jenderal) | `langit.js` | /*@KIT langit*/ | `motion/kit/langit.js` | main +1 cabang · dipakai 041 yang disetujui |
 | motion/kit | LAUT, AIR, API, ASAP (seri Opa Jenderal) | `laut.js` | /*@KIT laut*/ | `motion/kit/laut.js` | main +1 cabang · dipakai 041 yang disetujui |
@@ -1349,18 +1371,22 @@ Sudah dibuat sesi lain tapi belum digabung. Pakai dari cabangnya (`git show orig
 | racikan bunyi per kejadian (motion/kit/racikan.py) | radio berdesis lalu suara operator tanpa kata (asal 053) | `radio` | radio(C, a, z, v=.34, b=1) | `motion/kit/racikan.py` | main +1 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | roda katup diputar, berderit tiap putaran (asal 049) | `roda_katup` | roda_katup(C, t, v=.36, p=-.35, b=1, n=3) | `motion/kit/racikan.py` | main +1 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | roda pesawat menghantam geladak, ban berdecit, lalu memantul sekali (asal 053) | `roda_pantul` | roda_pantul(C, t, v=1., b=1) | `motion/kit/racikan.py` | main +1 cabang · disetujui user (27 Des) |
+| racikan bunyi per kejadian (motion/kit/racikan.py) | roket besar menyala lalu naik menjauh (asal 057) | `roket_naik` | roket_naik(C, a, z, v=1., b=1) | `motion/kit/racikan.py` | main · belum dinilai user |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | sakelar besar, lampu sorot menyala (asal 045) | `sakelar` | sakelar(C, t, v=.8, p=-.1, b=1) | `motion/kit/racikan.py` | main +1 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | satu dentang lonceng, panjang; untuk penutup atau kabar duka (asal 049) | `lonceng_kapal` | lonceng_kapal(C, t, v=.42, p=0., b=1) | `motion/kit/racikan.py` | main +1 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | satu peluru masuk air (asal 054) | `ciprat` | ciprat(C, t, v=.5, p=0., b=1) | `motion/kit/racikan.py` | main +1 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | satu sapuan sikat di piring atau baki logam (asal 055) | `sikat` | sikat(C, t, v=.30, p=-.1, b=1) | `motion/kit/racikan.py` | main +1 cabang · belum dinilai user |
+| racikan bunyi per kejadian (motion/kit/racikan.py) | satu sekop salju: daun masuk, lalu saljunya jatuh setengah detik kemudian (asal 057) | `sekop_salju` | sekop_salju(C, t, v=.9, b=1, p=0.) | `motion/kit/racikan.py` | main · belum dinilai user |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | satu selongsong meriam besar jatuh berdentang (asal 048) | `selongsong_meriam` | selongsong_meriam(C, t, v=.30, p=.2, b=1) | `motion/kit/racikan.py` | main +1 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | satu tembakan senapan di tempat terbuka, letupan tajam lalu gema (asal 059) | `tembakan` | tembakan(C, t, v=1., p=0., b=1, jauh=0.) | `motion/kit/racikan.py` | cabang claude/eps-059-dua-tahap |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | sekat kapal jebol, baut putus satu-satu, lampu pecah (asal 049) | `sekat_jebol` | sekat_jebol(C, t, v=1., b=1) | `motion/kit/racikan.py` | main +1 cabang · disetujui user (27 Des) |
+| racikan bunyi per kejadian (motion/kit/racikan.py) | sekop diayun lalu menghantam helm, helmnya jatuh dan memantul tiga kali di salju (asal 05… | `helm_kena` | helm_kena(C, t, v=1., b=1, p=0.) | `motion/kit/racikan.py` | main · belum dinilai user |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | selongsong kuningan berjatuhan dan memantul di geladak atau baja (asal 044) | `selongsong` | selongsong(C, t, v=.22, b=1, n=8, jeda=.12) | `motion/kit/racikan.py` | main +1 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | seluruh barisan menembak bersamaan, senapan tunggal tidak beraturan ditambah dua senapan … | `baku_tembak` | baku_tembak(C, a, z, v=1., b=1) | `motion/kit/racikan.py` | cabang claude/eps-059-dua-tahap |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | semprotan tersendat lalu habis (gelombang) (asal 055) | `semprot_habis` | semprot_habis(d=.3, b=1) | `motion/kit/racikan.py` | main +1 cabang · belum dinilai user |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | senapan mesin di kejauhan, teredam (asal 045) | `senapan_jauh` | senapan_jauh(C, a, z, v=.4, p=0., b=1, laju=11, jauh=2200) | `motion/kit/racikan.py` | main +1 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | senapan mesin dikokang: baut ditarik, mentok, lalu menghantam maju (asal 044) | `kokang` | kokang(C, t, v=.55, p=.1, b=1) | `motion/kit/racikan.py` | main +1 cabang · disetujui user (27 Des) |
+| racikan bunyi per kejadian (motion/kit/racikan.py) | sendok menyentuh piring, untuk ruang makan (asal 057) | `sendok_piring` | sendok_piring(C, t, v=.34, b=1, p=0.) | `motion/kit/racikan.py` | main · belum dinilai user |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | serbuk tabung pemadam bertekanan (gelombang) (asal 055) | `semprot_pemadam` | semprot_pemadam(d, b=1) | `motion/kit/racikan.py` | main +1 cabang · belum dinilai user |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | tabung besi kosong jatuh ke lantai papan lalu menggelinding (asal 055) | `tabung_jatuh` | tabung_jatuh(C, t, v=.9, p=0., b=1, guling=.32) | `motion/kit/racikan.py` | main +1 cabang · belum dinilai user |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | tanda masuk gerak lambat (asal 047/044) | `waktu_melambat` | waktu_melambat(C, t, v=1.1, b=1) | `motion/kit/racikan.py` | main +1 cabang · disetujui user (27 Des) |
@@ -1442,6 +1468,7 @@ Sudah dibuat sesi lain tapi belum digabung. Pakai dari cabangnya (`git show orig
 | motion/tools | Uji medan cjs | `motion/tools/uji-medan.cjs` |  | `motion/tools/uji-medan.cjs` | main +1 cabang |
 | motion/tools | Ukur gerak cjs | `motion/tools/ukur-gerak.cjs` |  | `motion/tools/ukur-gerak.cjs` | main +1 cabang |
 | motion/tools | Ukur ruang cjs | `motion/tools/ukur-ruang.cjs` |  | `motion/tools/ukur-ruang.cjs` | main +1 cabang |
+| motion/tools | Vo ep py | `motion/tools/vo-ep.py` |  | `motion/tools/vo-ep.py` | main |
 | motion/tools | Vo gratis py | `motion/tools/vo-gratis.py` |  | `motion/tools/vo-gratis.py` | main +1 cabang |
 | motion/tools | words.json (VO asli ElevenLabs) → kata.js untuk subtitle motion-format. | `motion/tools/kata-ep.py` |  | `motion/tools/kata-ep.py` | main +1 cabang |
 | tools/forma | Alat bersama kit episode 042–059: penulis .forma dengan baris `# lukis:`, senapan mesin 1… | `tools/forma/alat-cerita.mjs` |  | `tools/forma/alat-cerita.mjs` | main +1 cabang |

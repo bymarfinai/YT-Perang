@@ -41,6 +41,8 @@ raih(SM, 'Left', titik, {jari, telapak, siku});     //    menyentuh atau menyang
 
 `kecil.js` (dari 059, belum dinilai): `bayanganPesawat()` menyapu tanah · `percikLogam(q, x, y, z)` gembok ditembak · `campurPal(a, b, k)` suasana berpindah di dalam satu adegan. Belum dimuat otomatis: salin fungsinya ke adegan.
 
+Padang rumput tinggi tempat orang sembunyi: `AL.rumput({titik: [[x, z, tinggi, lebar 1..4], …]})` (contoh: `padang()` di 059). Orang tiarap butuh rumput sekitar 1 m.
+
 ## Suasana
 `RS.pasang()` sekali, lalu `EP.pal = n => 'malam-laut'`. Namanya: `siang-laut kelabu-laut tabir-asap geladak-terbakar sore-emas fajar-laut pantai-tropis malam-laut malam-padang kabut-hutan padang-siang padang-fajar salju-siang salju-senja salju-terang landasan langit-tinggi kokpit kabin-pesawat bawah-laut ruang-kapal-selam darurat-merah ruang-banjir ruang-batu kantor-lampu`.
 
