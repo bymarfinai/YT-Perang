@@ -75,6 +75,16 @@ const R = GL.rig(THREE, M, { tinggi: V.tinggi }); V.pasang(R, peta);            
   - Lihat geraknya: `node tools/tripo/galeri-tripo.mjs --tambahan` (tokoh baru di urutan paling bawah).
 - **Pemain bola**: data 549 pemain aktif dan jersey timnas/klub ada di folder terpisah `bola/` (sementara, nanti pindah ke repo sendiri); mesinnya (jersey, celana pendek, kaus kaki, nomor, rambut modern) ikut di `orang-tripo.js`, `ragam-tripo.js`, `muka-tripo.js`. Lihat `bola/README.md`.
 
+## Kain dan kilap (`kainRinci`)
+**Belum disetujui user (30 Des 2026), bawaan mati.** Tulis `"kainRinci": true` di pangkal `motion/episodes/<EP>/tentara.json` (atau di satu orang), lalu panggang seperti biasa. Bentuk, warna, muka, dan gerak tidak berubah.
+- Isinya: lipatan kain di siku, ketiak, pinggang, lutut, dan atas sepatu; kilap per bahan (kain, kanvas, kulit samak, sepatu, logam, helm, kulit orang, rambut); anyaman kain dari dekat.
+- Kenapa dihitung sendiri: tekstur lipatan bawaan Tripo hampir rata, dan kilapnya ditimpa satu nilai saat seragam dicat ulang. Membawanya saja ke video tidak kelihatan bedanya.
+- Letak: `engine/kain-rinci.js` (peta lipatan 1024 + kilap 512, dihitung saat dipanggang), `sm.userData.bahan` di `ragam-tripo.js` (bahan tiap piksel), shader anyaman di `motion/kit/tentara.js` (`TENTARA_RINCI.anyam.value = 0` mematikannya).
+- Ukuran: sekitar 240 KB per orang di paket (`tentara-data.js`).
+- Lipatannya diam di baju: tidak bertambah saat sendi menekuk.
+- Halaman banding dan cek (rangka segitiga, kotak UV, arah lipatan, kilap): `node tools/tripo/panggang-tokoh.cjs uji-kain && node tools/tripo/banding-kain.mjs` → `dist/banding-kain.html`.
+- Bukti pilihan mati tidak mengubah apa pun: paket 039 sama persis kecuali klip `bendera` milik `u1`, yang memang berubah tiap kali dipanggang (kode lama pun begitu); gambar 039 di detik 1, 3, dan 5 sama per piksel.
+
 ## Pasukan perang (tentara sebanyak yang dibutuhkan)
 Status: **belum disetujui user**. Pengecualian: `amerika18` dan `jerman18` di episode 039, tampilannya disetujui user (25 Des 2026).
 

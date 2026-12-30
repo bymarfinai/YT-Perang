@@ -56,6 +56,7 @@
     const TERANG = { hijau: 84, kanvas: 146, coklat: 82, hitam: 27 };
     const garisRambut = (y, z) => { const depan = 4.5 + Math.max(0, y - 150) * .5 - z, bawah = y - (z > -2 ? 144.5 : 144.5 - 4.5 * hl((-2 - z) / 9)), d = depan - bawah; return Math.min(depan, bawah) - .8 * Math.exp(-d * d / 6); };   // cm, >0 = rambut: cambang di depan telinga, turun ke tengkuk
     const SABUK = t.kulitnya || [97, 58, 34], campur = (a, b, k) => a.map((x, i) => x + (b[i] - x) * k);
+    const bhn = new Uint8Array(D * D);   // bahan tiap piksel, hanya dicatat untuk engine/kain-rinci.js (tidak mengubah gambar): 1 kulit orang, 2 rambut, 3 kain, 4 sepatu, 5 kanvas/tali, 6 kulit samak, 7 logam, 8 helm
     const skala = L / D; for (let y = 0; y < L; y++) for (let x = 0; x < L; x++) {
       const o = Math.min(D - 1, Math.floor(y / skala)) * D + Math.min(D - 1, Math.floor(x / skala)), b = bag[o]; if (!b) continue; const i = (y * L + x) * 4, a = W.a, R0 = a[i], G0 = a[i + 1], B0 = a[i + 2], hi = Math.max(R0, G0, B0), lo = Math.min(R0, G0, B0), lum = .3 * R0 + .59 * G0 + .11 * B0, px = let3[o * 3], py = let3[o * 3 + 1], pz = let3[o * 3 + 2];
       let w = null, kasar = 1, isKulit = 0, rata = 0; const cat = (c2, ref, kuat = 1) => { const f = 1 + (jepit(lum / ref, .45, 1.5) - 1) * kuat; w = [c2[0] * f, c2[1] * f, c2[2] * f]; };
@@ -71,12 +72,13 @@
       else if (b === 4 && t.warnaHelm) { if (bahan === 'hijau') cat(t.warnaHelm, TERANG.hijau, .85); }
       else if (b === 3) { if (r.tangan) cat(t.tangan, TERANG.hitam, .5); else { cat(kulit, TERANG.hitam, .12); isKulit = 1; } }
       else if (b === 7 && (Math.abs(px) > 4.6 || pz < 0) || b >= 5 && hijau) w = (t.kanvas || SABUK).map(q => q * jepit(lum / 90, .85, 1.05)); else if (b >= 5) { if (hi - lo < 28 && lum > 90) { /* gesper logam: biarkan */ } else if (bahan === 'kanvas' && t.kanvas) cat(t.kanvas, TERANG.kanvas, .85); else if (bahan === 'coklat' && t.kulitnya) cat(t.kulitnya, TERANG.coklat, .85); }
+      if (x % skala === 0 && y % skala === 0) bhn[o] = isKulit > .5 ? 1 : b === 1 && (py > 131 || kpl) ? 2 : b >= 5 && !hijau && hi - lo < 28 && lum > 90 ? 7 : b === 4 ? 8 : b === 2 && (bahan === 'hitam' || py < 12) ? 4 : b === 3 ? 6 : b >= 5 ? bahan === 'coklat' || b === 7 ? 6 : 5 : b === 1 && !(kt && kt.rata) && bahan === 'kanvas' && r.ransel ? 5 : 3;
       if (!w) continue; a[i] = w[0]; a[i + 1] = w[1]; a[i + 2] = w[2];
       if (x % skala === 0 && y % skala === 0) { const q = o * 4; RM.a[q + 1] = 235; RM.a[q + 2] = 0; if (kasar === 2 || rata || (!r.ransel && b === 1 && px > 4 && py > 97 && bahan !== 'hijau')) { NO.a[q] = NO.a[q + 1] = 128; NO.a[q + 2] = 255; } }
       if (isKulit) { const q = (Math.floor(y * 512 / L) * 512 + Math.floor(x * 512 / L)) * 4; for (let e = 0; e < 3; e++) E.a[q + e] = kulit[e] * isKulit; E.a[q + 3] = 255; } }
     for (let i = 3; i < E.a.length; i += 4) E.a[i] = 255;
     const tek = (k, asal, srgb) => { const x = new THREE.CanvasTexture(k.simpan()); if (srgb) x.colorSpace = THREE.SRGBColorSpace; x.flipY = asal.flipY; x.wrapS = asal.wrapS; x.wrapT = asal.wrapT; x.anisotropy = 4; return x; }, mt = m0.clone(), CAHAYA = .3;
-    mt.map = tek(W, m0.map, 1); mt.emissiveMap = tek(E, m0.map, 1); mt.emissive = new THREE.Color('#fff'); mt.emissiveIntensity = CAHAYA; if (m0.roughnessMap || m0.metalnessMap) mt.roughnessMap = mt.metalnessMap = tek(RM, m0.map); if (m0.normalMap) mt.normalMap = tek(NO, m0.map); sm.material = mt;
+    mt.map = tek(W, m0.map, 1); mt.emissiveMap = tek(E, m0.map, 1); mt.emissive = new THREE.Color('#fff'); mt.emissiveIntensity = CAHAYA; if (m0.roughnessMap || m0.metalnessMap) mt.roughnessMap = mt.metalnessMap = tek(RM, m0.map); if (m0.normalMap) mt.normalMap = tek(NO, m0.map); sm.material = mt; sm.userData.bahan = { D, bag, bhn, letak: let3, lengan: letL, bahu, kaki: tk0, resep: r };
     const wk = new THREE.Color(r.kulit || '#f4e9da'); if (r.alis) sm.userData.alis = r.alis; sm.userData.kulit = { warna: wk.clone().multiply(m0.color), pijar: wk };   // dibaca engine/muka-tripo.js
 
     // ---------- bagian yang dilepas ----------
