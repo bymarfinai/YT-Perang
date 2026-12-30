@@ -42,7 +42,7 @@
 - Pembuka: There's an invasion fleet in front of you, you're on a little steamboat, and you've got thirteen shells.
 - Nasibnya: Menabrak kapal angkut lalu tenggelam; 7 dari 84 selamat dan ditawan.
 - Kalimat terakhir: She wasn't even a warship. Before the war, she carried passengers up and down a river.
-- Harus dicek: Mirip 060. Masa lalunya sebagai kapal sungai di Tiongkok dari ingatan, belum dicek. Peluru dan urutannya dari piagam Victoria Cross.
+- Harus dicek: Mirip 060. Kapal penumpang Sungai Yangtze, dibuat sekitar 1938: sudah ada sumbernya. Peluru dan urutannya dari piagam Victoria Cross.
 - Sumber: https://en.wikipedia.org/wiki/HMS_Li_Wo · https://www.cwgc.org/find-war-dead/casualty/2499739/
 
 ## 5. Jembatan dari langit, Celah Funchilin, Korea, 7–11 Des 1950
@@ -58,7 +58,7 @@
 - Pembuka: You're an American soldier, you're defending a castle, and half the guys on your side are German.
 - Nasibnya: Kastel bertahan; satu gugur di pihak yang bertahan, bantuan datang sore hari.
 - Kalimat terakhir: And the guy who jumped the wall and ran for help? He was a prisoner there. He was also a Wimbledon champion.
-- Harus dicek: Amunisi menipis belum ketemu sumbernya. Gelar Wimbledon Jean Borotra dari ingatan, belum dicek. Tanpa lambang di seragam mana pun.
+- Harus dicek: Amunisi menipis belum ketemu sumbernya. Jean Borotra juara Wimbledon 1924 dan 1926: sudah ada sumbernya. Tanpa lambang di seragam mana pun.
 - Sumber: https://en.wikipedia.org/wiki/Battle_of_Castle_Itter
 
 ## 7. Henry Johnson, Prancis, Mei 1918
@@ -74,5 +74,5 @@
 - Pembuka: They just put you in a body bag, and you're not dead.
 - Nasibnya: Selamat, menerima medali tahun 1981.
 - Kalimat terakhir: He couldn't talk, and he couldn't move. So he spit at the doctor.
-- Harus dicek: Kantong jenazah dan meludah ke dokter belum ketemu sumbernya. Lukanya berat dan sulit digambarkan sesuai aturan kita.
+- Harus dicek: Kantong jenazah dan meludah ke dokter ada di banyak sumber; tempat dan jumlah dokternya berselisih. Lukanya berat dan sulit digambarkan sesuai aturan kita.
 - Sumber: https://en.wikipedia.org/wiki/Roy_Benavidez
