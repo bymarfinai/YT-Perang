@@ -97,6 +97,15 @@ const R = GL.rig(THREE, M, { tinggi: V.tinggi }); V.pasang(R, peta);            
 - Halaman banding: `node tools/tripo/panggang-tokoh.cjs uji-muka && node tools/tripo/banding-muka.mjs` → `dist/banding-muka.html`.
 - Bukti pilihan mati tidak mengubah apa pun: paket `uji-kain` sama persis, paket 039 sama kecuali klip `bendera` milik `u1` (memang goyang tiap kali dipanggang), dan gambar 039 di detik 1, 3, 5 sama per piksel.
 
+## Lampu tepi (`lampuTepi`)
+**Disetujui user sebagai stok (30 Des 2026), bawaan mati.** Untuk episode baru; pratinjau adegannya tetap harus disetujui dulu, dan jangan dinyalakan di episode lama. Tulis `"lampuTepi": true` di pangkal `motion/episodes/<EP>/tentara.json` (atau di satu orang), atau `tentara('sm', {tepi: true})` di kode adegan tanpa memanggang ulang. Hasilnya garis cahaya tipis di pinggir badan, topi, dan senapan, supaya tokoh lepas dari latar gelap.
+- Dihitung di bahan tokohnya (`_tepi` di `motion/kit/tentara.js`), bukan lampu adegan: tidak menyinari benda lain, tidak membuat bayangan, tidak mengubah efek layar, dan ikut tertutup kabut.
+- Warna otomatis dari cakrawala dan matahari PALET; sisinya di seberang matahari, atau di sisi matahari kalau matahari ada di belakang tokoh. Matahari tepat di depan atau atas = tipis di dua sisi. Malam lebih kuat daripada siang.
+- **Ruangan berlampu di adegan malam**: warnanya ikut langit malam, jadi kebiruan. Ganti di frame itu: `A.pose(…, {tepi: {warna: '#ffb868'}})`. Pilihan lain: `kuat` (0–2, 1 = biasa) dan `sisi` (−1 kiri, 1 kanan, 0 dua sisi, dilihat dari kamera). `tepi: 0` = mati di frame itu. `TENTARA_TEPI.kuat.value` = pengali semua orang.
+- Batasan: tidak tahu kalau ada dinding atau benda yang menghalangi cahaya. Barang yang dibuat terpisah di kode adegan (bukan bagian tokoh atau senapannya) tidak ikut. Opa dan tokoh pahatan belum memakainya.
+- Halaman banding: `node tools/tripo/panggang-tokoh.cjs uji-muka && node tools/tripo/banding-tepi.mjs` → `dist/banding-tepi.html`.
+- Bukti pilihan mati tidak mengubah apa pun: paket panggang sama persis, gambar 039 (5 titik) dan 047 (2 titik) sama per piksel.
+
 ## Pasukan perang (tentara sebanyak yang dibutuhkan)
 Status: **belum disetujui user**. Pengecualian: `amerika18` dan `jerman18` di episode 039, tampilannya disetujui user (25 Des 2026).
 
