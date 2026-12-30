@@ -25,6 +25,8 @@ Dipisah dari `AGENTS.md` (26 Des 2026). **Juri AI dikeluarkan user dari alur (27
 
 **Sudah dirender ke MP4 (27 Des WIB, atas permintaan user):** 039, 041–053, 1080×1920 30 fps, suara sekitar −14 LUFS. Berkasnya dikirim ke user lewat chat dan tidak di-commit; kalau perlu lagi, render ulang dengan `motion/tools/render-mp4.py`. Narator 042, 045, dan 052 tetap mendahului gambar 0,4 dtk: user memilih "Biarkan saja" (26 Des), jangan ditanyakan atau diubah lagi. Semua sesi 043–052 diarsipkan 26 Des atas permintaan user; render dari `main`.
 
+**Sudah dirender ke MP4 (30 Des 2026, atas permintaan user):** 054 (dari cabangnya, belum di `main`), 055 (dua video), 056–059. Dikirim lewat chat, tidak di-commit. Rincian: `docs/INVENTARIS-VIDEO.md`.
+
 **Skill:** 044, 047, 050, 052, dan 053 tidak pernah memanggil skill motion-format atau membaca resep `sejarah-3d.md`; panduan lama tidak menyuruhnya. Sesi pembuat 039, 041, dan 042 memanggil skill-nya dan memakai template adegannya, tapi `sejarah-3d.md` baru dibaca 26 Des, sesudah ketiganya jadi. Sejak 26 Des wajib dan diperiksa `motion/tools/cek-resep.py`.
 
 **054–059:** sesi 054–056 diarsipkan 26 Des atas permintaan user (belum ada isinya). Mulai lagi di sesi baru hanya kalau user meminta. Naskah, suara, dan aset yang disetujui tetap ada.

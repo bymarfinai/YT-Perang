@@ -4,12 +4,25 @@ Didata 30 Des 2026 dari `main` (`e79f312`), cabang episode, riwayat sesi cloud, 
 
 | Status | Jumlah | Episode |
 |---|---:|---|
-| Siap upload | 14 | 039, 041–053 |
-| Siap render | 4 | 056–059 |
-| Menunggu user | 2 | 054, 055 |
+| Siap upload | 20 | 039, 041–059 (055 jadi dua video, jadi 21 MP4) |
 | Belum selesai | 3 | 060–062 (baru naskah) |
 | Arsip | 39 | 001–038 dan 040, keputusan user 30 Des 2026: tidak dipakai lagi |
 | Sudah tayang | tidak ketahuan | tidak ada catatan upload di repo maupun di sesi yang terbaca |
+
+## Pembaruan 30 Des 2026: 054–059 sudah dirender
+Atas permintaan user, tujuh MP4 (1080×1920, 30 fps, sekitar −14 LUFS) dirender dan dikirim lewat chat sesi "Inventaris video perang". Tidak di-commit. Dicek: jumlah frame, volume, layar hitam atau macet, dan 20 gambar contoh; kecocokan narator dengan gambar tidak didengar.
+
+| No | Durasi | Ukuran | Tonton dulu sebelum upload |
+|---|---:|---:|---|
+| 059 | 51,5 dtk | 263 MB | – |
+| 058 | 46,7 dtk | 186 MB | empat kata "you" pelan |
+| 057 | 43,4 dtk | 149 MB | – |
+| 056 | 54,2 dtk | 233 MB | versi revisi 1, belum tercatat pernah ditonton user |
+| 055 Bagian 1 | 38,1 dtk | 149 MB | – |
+| 055 Bagian 2 | 34,8 dtk | 126 MB | sudut baru adegan 4 belum dijawab user |
+| 054 | 62,1 dtk | 246 MB | dirender dari `claude/eps-054-lightoller-dunkirk`, belum di `main` |
+
+Bagian "Siap render" dan "Menunggu user" di bawah adalah catatan sebelum render ini.
 
 ## Batas pendataan
 - **MP4 039 dan 041–053 pernah dikirim ke chat**, tapi tidak ada di repo. Apakah berkasnya tersimpan di laptop: tidak ketahuan.
