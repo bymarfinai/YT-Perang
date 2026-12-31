@@ -1,6 +1,6 @@
 # Simpanan ide perang, batch 12: perang modern (1988–2022)
 
-30 Des 2026. **Belum dipilih user.** Arahan user: tidak wajib perang lama. Rubrik sama dengan batch 6–11 (100 poin; 85 ke atas dibuat, 70–84 disimpan). Nilainya penilaian Claude; **kolom kebaruan hanya dugaan**, jumlah video di YouTube belum dicek.
+30 Des 2026. **Dipilih user 31 Des 2026: nomor 1 (Samuel B. Roberts), 2 (pesawat kargo Baghdad), 3 (Pos Keating), 4 (Scott O'Grady).** Sisanya cadangan. Arahan user: tidak wajib perang lama. Rubrik sama dengan batch 6–11 (100 poin; 85 ke atas dibuat, 70–84 disimpan). Nilainya penilaian Claude; **kolom kebaruan hanya dugaan**, jumlah video di YouTube belum dicek.
 
 | # | Cerita | Pembuka 25 | Jam 20 | Penutup 20 | Gambar 15 | Baru 10 | Fakta 10 | Total |
 |---|---|---|---|---|---|---|---|---|
