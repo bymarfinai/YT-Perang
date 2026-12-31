@@ -1,5 +1,5 @@
 # Aset 068: Saburō Sakai (31 Des 2026)
-Generator: `tools/forma/kit-zero.mjs`, alat bersama `alat-kokpit.mjs` dan `alat-bangkai.mjs`. Lembar gambar: `lembar.jpg`. **Menunggu persetujuan user (Gerbang 1).** Jangan dipasang ke adegan dulu.
+Generator: `tools/forma/kit-zero.mjs`, alat bersama `alat-kokpit.mjs` dan `alat-bangkai.mjs`. Lembar gambar: `lembar.jpg`. **Disetujui user sebagai stok (31 Des 2026)**; jangan ubah tampilannya tanpa izin user. Pratinjau adegannya tetap harus disetujui dulu sebelum dipasang ke episode.
 
 | Benda | Kunci | Bagian bergerak dan yang bisa disembunyikan |
 |---|---|---|

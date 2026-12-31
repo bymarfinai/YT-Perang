@@ -1,5 +1,5 @@
 # Aset 072: Hudner dan Brown (31 Des 2026)
-Generator: `tools/forma/kit-corsair.mjs`, alat bersama `alat-kokpit.mjs` dan `alat-bangkai.mjs`. Lembar gambar: `lembar.jpg` (Corsair patah), `lembar-2.jpg` (sisanya). Corsair patah **disetujui user (31 Des 2026)** sebagai patokan; sisanya **menunggu persetujuan**. Jangan dipasang ke adegan dulu.
+Generator: `tools/forma/kit-corsair.mjs`, alat bersama `alat-kokpit.mjs` dan `alat-bangkai.mjs`. Lembar gambar: `lembar.jpg` (Corsair patah), `lembar-2.jpg` (sisanya). **Disetujui user sebagai stok (31 Des 2026)**; jangan ubah tampilannya tanpa izin user. Pratinjau adegannya tetap harus disetujui dulu sebelum dipasang ke episode.
 
 | Benda | Kunci | Bagian bergerak dan yang bisa disembunyikan |
 |---|---|---|

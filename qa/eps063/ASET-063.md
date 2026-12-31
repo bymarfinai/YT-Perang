@@ -1,5 +1,5 @@
 # Aset 063: Pardo's Push (31 Des 2026)
-Generator: `tools/forma/kit-phantom.mjs`, alat bersama `alat-kokpit.mjs` dan `alat-bangkai.mjs`. Lembar gambar: `lembar.jpg` (kokpit), `lembar-2.jpg` (sisanya). Kokpit **disetujui user (31 Des 2026)** sebagai patokan; dua Phantom dan medali **menunggu persetujuan**. Jangan dipasang ke adegan dulu.
+Generator: `tools/forma/kit-phantom.mjs`, alat bersama `alat-kokpit.mjs` dan `alat-bangkai.mjs`. Lembar gambar: `lembar.jpg` (kokpit), `lembar-2.jpg` (sisanya). **Disetujui user sebagai stok (31 Des 2026)**; jangan ubah tampilannya tanpa izin user. Pratinjau adegannya tetap harus disetujui dulu sebelum dipasang ke episode.
 
 | Benda | Kunci | Bagian bergerak dan yang bisa disembunyikan |
 |---|---|---|

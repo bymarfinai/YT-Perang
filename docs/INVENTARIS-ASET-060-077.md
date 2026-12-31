@@ -129,8 +129,8 @@ Kapal lawan jangan digambar tenggelam.
 | Heli penolong | Siap | `heli-penyelamat-pipa-67` |
 | Pesawat tanker | Siap | `tanker-empat-jet-57` |
 | Parasut, map surat | Siap | kit `darurat.js:parasut`, `barang-map-dokumen-klasik` |
-| Dua Phantom | Siap | `jet-dua-awak-kait-ekor-67` (Aman), `jet-dua-awak-mesin-hangus-67` (Pardo); menunggu dinilai user |
-| Medali dalam kotak | Siap | `medali-kotak-beludru`, medalinya polos; menunggu dinilai user |
+| Dua Phantom | Siap | `jet-dua-awak-kait-ekor-67` (Aman), `jet-dua-awak-mesin-hangus-67` (Pardo); disetujui user |
+| Medali dalam kotak | Siap | `medali-kotak-beludru`, medalinya polos; disetujui user |
 | Kokpit Phantom dari dalam | Siap | `kokpit-jet-dua-awak-67`; disetujui user |
 | Penerbang jet | Belum ada | helm keras, masker, tali parasut; penerbang stok memakai topi kulit 1940-an |
 | Peta Vietnam Utara ke Laos | Belum ada | buat baru |
@@ -152,8 +152,8 @@ Kapal lawan jangan digambar tenggelam.
 |---|---|---|
 | Pesawat utuh | Siap | `pengebom-benteng-43` |
 | Kokpit dan lorong | Siap | `kokpit-pengebom-42`, `lorong-pengebom-43` |
-| Bagian yang saling menancap | Siap | `pengebom-tindih-atas-44`, `pengebom-tindih-bawah-44`, disusun dengan `TINDIH`; menunggu dinilai user |
-| Bangkai di ladang | Siap | `bangkai-pengebom-benteng-ladang-44`; menunggu dinilai user |
+| Bagian yang saling menancap | Siap | `pengebom-tindih-atas-44`, `pengebom-tindih-bawah-44`, disusun dengan `TINDIH`; disetujui user |
+| Bangkai di ladang | Siap | `bangkai-pengebom-benteng-ladang-44`; disetujui user |
 | Peta Laut Utara | Belum ada | buat baru |
 
 ### 066 · Lanzerath Ridge
@@ -196,9 +196,9 @@ Presiden cukup dari belakang.
 | Delapan pesawat lawan | Siap | `penukik-kapal-induk-42` |
 | Landasan pulau | Siap | `landasan-karang-pasifik` |
 | Dua kursi di teras | Siap | perabot stok; dua tokoh tua dari belakang (`bapak`, `profesor`) |
-| Kokpit Zero kaca pecah | Siap | `kokpit-pemburu-lincah-pecah-42`; kacanya bisa utuh atau pecah; menunggu dinilai user |
-| Gunung berapi | Siap | `gunung-berapi-udara-lancip`, `gunung-berapi-udara-lebar`, skala 1:100; menunggu dinilai user |
-| Helm penerbang robek | Siap | `helm-terbang-kulit-robek`; menunggu dinilai user |
+| Kokpit Zero kaca pecah | Siap | `kokpit-pemburu-lincah-pecah-42`; kacanya bisa utuh atau pecah; disetujui user |
+| Gunung berapi | Siap | `gunung-berapi-udara-lancip`, `gunung-berapi-udara-lebar`, skala 1:100; disetujui user |
+| Helm penerbang robek | Siap | `helm-terbang-kulit-robek`; disetujui user |
 | Peta Guadalcanal ke Rabaul | Belum ada | buat baru |
 
 ### 069 · Pengepungan Jadotville
@@ -260,9 +260,9 @@ Tanpa palang merah.
 | Heli penolong | Siap | `heli-penyelamat-46` |
 | Salju, pemadam | Siap | `cemara-salju`, `isi-pemadam` |
 | Corsair patah di salju | Siap | `pemburu-sayap-camar-patah-50`; asap dibuat di adegan; disetujui user |
-| Corsair mendarat perut | Siap | `pemburu-sayap-camar-perut-50`; menunggu dinilai user |
-| Kapak kecil | Siap | `kapak-kecil-darurat`; menunggu dinilai user |
-| Kokpit Corsair | Siap | `kokpit-pemburu-camar-50`; menunggu dinilai user |
+| Corsair mendarat perut | Siap | `pemburu-sayap-camar-perut-50`; disetujui user |
+| Kapak kecil | Siap | `kapak-kecil-darurat`; disetujui user |
+| Kokpit Corsair | Siap | `kokpit-pemburu-camar-50`; disetujui user |
 | Peta Korea | Belum ada | buat baru |
 
 ### 073 · Bat 21 dan kode golf
@@ -301,9 +301,9 @@ Tanpa palang merah.
 |---|---|---|
 | Rudal panggul | Siap | `rudal-antipesawat-panggul-68` |
 | Kawat berduri | Siap | `kawat-berduri-gulung`: naskah menulis kurang |
-| Pesawat kargo dua mesin | Siap | `pesawat-kargo-dua-mesin`, `pesawat-kargo-sayap-robek`; menunggu dinilai user |
+| Pesawat kargo dua mesin | Siap | `pesawat-kargo-dua-mesin`, `pesawat-kargo-sayap-robek`; disetujui user |
 | Tiga awak berkemeja | Perlu turunan | dari tokoh stok |
-| Kokpit tiga awak | Siap | `kokpit-kargo-tiga-awak-03`; menunggu dinilai user |
+| Kokpit tiga awak | Siap | `kokpit-kargo-tiga-awak-03`; disetujui user |
 | Peta Baghdad | Belum ada | buat baru |
 
 Badan pesawat polos.
@@ -332,10 +332,10 @@ Badan pesawat polos.
 | Peluncur rudal | Siap | `rudal-antiudara-tiga-rantai-67`: naskah menulis kurang |
 | Heli penolong | Siap | `heli-angkut-tujuh-bilah-81`: lebih cocok untuk 1995 daripada `heli-angkut-enam-bilah-66` |
 | Radio, semak, parasut | Siap | `genggam-radio-genggam`, `semak-pasifik`, kit `darurat.js:parasut` |
-| F-16 terbelah dua | Siap | `jet-ringan-terbelah-depan-95`, `jet-ringan-terbelah-belakang-95`; menunggu dinilai user |
-| Kokpit jet modern | Siap | `kokpit-jet-gelembung-95`; menunggu dinilai user |
+| F-16 terbelah dua | Siap | `jet-ringan-terbelah-depan-95`, `jet-ringan-terbelah-belakang-95`; disetujui user |
+| Kokpit jet modern | Siap | `kokpit-jet-gelembung-95`; disetujui user |
 | Penerbang jet | Belum ada | helm dan masker; dasar sama dengan 063 dan 073 |
-| Spons dan kantong plastik | Siap | `spons-kecil`, `kantong-plastik-bening`; menunggu dinilai user |
+| Spons dan kantong plastik | Siap | `spons-kecil`, `kantong-plastik-bening`; disetujui user |
 | Peta Bosnia | Belum ada | buat baru |
 
 ## 5. Gerak, suasana, dan suara
