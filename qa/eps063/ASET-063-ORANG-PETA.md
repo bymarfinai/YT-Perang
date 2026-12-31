@@ -12,7 +12,7 @@
 
 Kaca helm turun: `"ubah": {"visor": "turun"}`.
 
-**Cek:** uji gerak lulus 3/3 (jalan, duduk, menoleh), setara tokoh cetakan. Dilihat langsung dari depan, samping, dan belakang waktu diam, jalan, lari, duduk, menoleh, dan berbalik. Dicoba di pemutar video dengan kain rinci, muka hidup, dan lampu tepi menyala. Delapan tokoh stok dibandingkan sebelum dan sesudah: selisih 0 piksel.
+**Cek:** uji gerak lulus 3/3 (jalan, duduk, menoleh), setara tokoh cetakan. Dilihat langsung dari depan, samping, dan belakang waktu diam, jalan, lari, duduk, menoleh, dan berbalik. Dicoba di pemutar video dengan kain rinci, muka hidup, dan lampu tepi menyala. Enam tokoh stok (`dokterGigi`, `baret`, `astronot`, `awakTank`, `penerbang`, `nelayan`) dibandingkan sebelum dan sesudah: selisih 0 piksel.
 
 **Belum pasti:** bentuk helm, masker, dan tali dari ingatan, belum dibandingkan dengan foto. Waktu lari, selang masker terentang hampir datar. Jarak ke kokpit belum dicek karena kokpitnya dibuat batch lain.
 

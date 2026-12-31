@@ -13,7 +13,6 @@ W, H = .84, .56
 # Danau hanya digambar kalau diminta (danau=1): banyak danau di data ini waduk yang baru ada sesudah tahun ceritanya. hindari = jalur rute, tanpa tanda gunung di dekatnya.
 # id: (bujur tengah, lintang bawah, lintang atas, pilihan). Lebar bujur dihitung supaya bentuknya tidak gepeng di lintang itu.
 PETA = {
-    'singapura-australia': (111.5, -25.2, 3.6, dict(sungai=0, gunung=0, terkecil=1.2e-6)),
     'hanoi-laos': (104.3, 17.3, 23.3, dict(sungai=7, gunung=62, terkecil=3e-6, hindari=[(105.85, 21.55), (104.75, 20.85), (103.55, 20.1)])),
 }
 SITUS = 'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/'
