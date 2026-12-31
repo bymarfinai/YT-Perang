@@ -1,5 +1,5 @@
 # Aset 073: Bat 21 dan kode golf (31 Des 2026)
-Generator: `tools/forma/kit-darat-benda.mjs`. Lembar gambar: `lembar-darat-2.jpg`. **Menunggu persetujuan user (Gerbang 1).** Jangan dipasang ke adegan dulu.
+Generator: `tools/forma/kit-darat-benda.mjs`. Lembar gambar: `lembar-darat-2.jpg`. **Disetujui user sebagai stok (31 Des 2026).** Jangan ubah tampilannya tanpa izin user; pratinjau adegannya tetap harus disetujui dulu.
 
 | Baris naskah | Kunci | Bagian bergerak dan yang bisa disembunyikan |
 |---|---|---|
