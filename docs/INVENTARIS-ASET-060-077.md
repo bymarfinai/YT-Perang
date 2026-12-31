@@ -13,13 +13,13 @@ Ini daftar saja: belum ada aset yang dibuat atau diubah. Kalau sebuah aset sudah
 
 ## 1. Ringkasan
 
-154 kebutuhan: **68 siap**, **22 perlu turunan**, **11 mendekati**, **53 belum ada**. Satu baris bisa berisi beberapa benda, dan kebutuhan yang sama di dua episode dihitung dua kali.
+154 kebutuhan: **78 siap**, **19 perlu turunan**, **10 mendekati**, **47 belum ada**. Satu baris bisa berisi beberapa benda, dan kebutuhan yang sama di dua episode dihitung dua kali.
 
 | Episode | Siap | Turunan | Mendekati | Belum |
 |---|---|---|---|---|
 | 060 · Selat Sunda | 9 | 0 | 0 | 0 |
-| 061 · Kapal nelayan Krait | 1 | 2 | 0 | 5 |
-| 062 · Kapal selam Growler | 2 | 1 | 2 | 1 |
+| 061 · Kapal nelayan Krait | 8 | 0 | 0 | 0 |
+| 062 · Kapal selam Growler | 5 | 0 | 1 | 0 |
 | 063 · Pardo's Push | 3 | 1 | 1 | 3 |
 | 064 · Kapal selam Thrasher | 3 | 1 | 0 | 2 |
 | 065 · Dua B-17 yang menempel | 2 | 2 | 0 | 1 |
@@ -50,7 +50,7 @@ Diurutkan dari yang paling banyak dipakai.
 | Jarum bensin dan ketinggian dari dekat | 5: 063, 065, 068, 075, 077 | `isi-panel-alat` sebagai dasar; jarumnya harus bisa bergerak |
 | Penerbang jet: helm keras, masker, tali parasut | 3: 063, 073, 077 | satu tokoh, dua zaman helm |
 | Bangkai pesawat di darat | 2: 065, 072 | turunan pesawatnya masing-masing |
-| Baju nelayan Asia dan caping untuk laki-laki | 2: 061, 073 | satu dasar, dua warna |
+| Baju nelayan Asia dan caping untuk laki-laki | 2: 061, 073 | satu dasar, dua warna; dasarnya sudah dibuat di 061 (`nelayanSamaran`) |
 | Botol air | 2: 069, 073 | satu benda |
 
 ## 3. Yang khusus satu episode dan jadi pusat cerita
@@ -58,8 +58,8 @@ Diurutkan dari yang paling banyak dipakai.
 Tanpa benda ini episodenya sulit dibuat:
 
 - 060: Houston cat polos (sudah dibuat)
-- 061: kapal Krait, luar dan dalam
-- 062: Growler haluan bengkok
+- 061: kapal Krait, luar dan dalam (sudah dibuat)
+- 062: Growler haluan bengkok (sudah dibuat)
 - 063: Phantom dengan kait ekor
 - 064: geladak Thrasher dan celah di bawahnya
 - 065: dua B-17 yang saling menancap
@@ -99,13 +99,13 @@ Kapal miring atau tenggelam cukup diputar di adegan.
 | Kebutuhan | Keadaan | Aset atau catatan |
 |---|---|---|
 | Pelabuhan malam | Siap | `kapal-kargo-konvoi-42`, `kapal-kargo`, bagian dermaga dari stok |
-| Kayak lipat dua orang | Perlu turunan | dari `kayak-lipat-komando-54` (model 1954, bentuknya cukup dekat): warna gelap |
-| Kapal penjaga lawan | Perlu turunan | dari `penyapu-ranjau-kayu-kecil-40` (tipe Jerman): lepas cat belang |
-| Kapal nelayan kayu Krait | Belum ada | pusat cerita, luar dan geladak |
-| Ruang bawah geladak Krait | Belum ada | palka sempit tempat awak bersembunyi |
-| Peledak tempel lambung | Belum ada | buat baru |
-| Baju nelayan Asia Tenggara | Belum ada | untuk awak yang menyamar; tokoh `nelayan` bergaya Eropa |
-| Peta Singapura, Selat Lombok, Australia | Belum ada | `peta-jawa-australia-42` bisa jadi dasar |
+| Kayak lipat dua orang | Siap (31 Des 2026, menunggu dinilai user) | `kayak-lipat-gelap-43` |
+| Kapal penjaga lawan | Siap (31 Des 2026, menunggu dinilai user) | `penyapu-ranjau-polos-41`: abu polos, badan aslinya tipe Jerman |
+| Kapal nelayan kayu Krait | Siap (31 Des 2026, menunggu dinilai user) | `kapal-nelayan-kayu-34` |
+| Ruang bawah geladak Krait | Siap (31 Des 2026, menunggu dinilai user) | `palka-kapal-nelayan-34` |
+| Peledak tempel lambung | Siap (31 Des 2026, menunggu dinilai user) | `peledak-tempel-lambung-43`, tongkatnya `tongkat-tempel-lambung-43` |
+| Baju nelayan Asia Tenggara | Siap (31 Des 2026, menunggu dinilai user) | pasukan `nelayanSamaran` di `engine/pasukan-perang.js` |
+| Peta Singapura, Selat Lombok, Australia | Siap (31 Des 2026, menunggu dinilai user) | `peta-singapura-australia-43` |
 
 Kulit awak jangan digelapkan; penyamaran cukup dari pakaian.
 
@@ -115,10 +115,10 @@ Kulit awak jangan digelapkan; penyamaran cukup dari pakaian.
 |---|---|---|
 | Kapal selam utuh | Siap | `kapal-selam-armada-42` |
 | Anjungan dan palka | Siap | `anjungan-selam-armada-44` (palka dan kemudi bisa bergerak) |
-| Growler haluan bengkok | Perlu turunan | dari `kapal-selam-armada-42` |
+| Growler haluan bengkok | Siap (31 Des 2026, menunggu dinilai user) | `kapal-selam-armada-haluan-bengkok-43` |
 | Ruang kendali | Mendekati | `ruang-kapal-selam-kendali-41`: rapi, tapi tipe Jerman; cukup untuk bidikan gelap |
-| Kapal pemasok lawan Hayasaki | Mendekati | `kapal-kargo` atau `kapal-pemecah-ranjau-dagang-41`; perlu versi kecil bersenjata |
-| Ruang tepat di bawah palka | Belum ada | tangga, palka dilihat dari bawah, lampu merah |
+| Kapal pemasok lawan Hayasaki | Siap (31 Des 2026, menunggu dinilai user) | `kapal-pemasok-bersenjata-42` |
+| Ruang tepat di bawah palka | Siap (31 Des 2026, menunggu dinilai user) | `ruang-bawah-palka-selam-43` |
 
 Kapal lawan jangan digambar tenggelam.
 

@@ -17,6 +17,8 @@ const peta = (kunci, data, id, isi) => buat(kunci, { kelompok: data.eps, halus: 
   darat.forEach((p, i) => { K.add('darat', `extrude2d([${p.map(q => `(${q[0]},${q[1]})`).join(',')}], z0=${f(z)}, z1=${f(z + .0009)})`, DARAT); });
   const tepi = p => Math.abs(p[0]) > W / 2 - .0012 || Math.abs(p[1]) > H / 2 - .0012, R = []; darat.forEach(p => { let r = []; [...p, p[0]].forEach((q, i, A) => { if (i && tepi(q) && tepi(A[i - 1])) { if (r.length > 1) R.push(r); r = []; } if (!r.length || Math.hypot(q[0] - r.at(-1)[0], q[1] - r.at(-1)[1]) > .0012) r.push(q); }); if (r.length > 1) R.push(r); });
   R.forEach(r => r.slice(1).forEach((q, i) => { const p = r[i], l = Math.hypot(q[0] - p[0], q[1] - p[1]); K.garisPantai = K.garisPantai || []; K.garisPantai.push([l, (p[0] + q[0]) / 2, (p[1] + q[1]) / 2, Math.atan2(q[1] - p[1], q[0] - p[0]) * 57.29578]); }));
+  // ringkas: n = ruas pantai disatukan jadi n bagian (ruas yang berjauhan sekelompok), untuk peta berpantai sangat panjang; tanpa ini penanaman tekstur bisa belasan menit
+  if (data.ringkas) { const G = K.garisPantai || []; for (let i = 0; i < data.ringkas; i++) { const L = G.filter((_, j) => j % data.ringkas === i); if (L.length) K.add('pesisir_' + i, gab(L.map(g => kotak(+g[0] + .0009, .0011, .0006, g[1], g[2], z + .0011, 0, [0, 0, g[3]]))), PANTAI); } delete K.garisPantai; }
   { const G = K.garisPantai || [], kel = new Map(); G.forEach(g => { const l = Math.max(.0015, Math.round(g[0] / .0015) * .0015).toFixed(4); (kel.get(l) || kel.set(l, []).get(l)).push(g); }); for (const [l, L] of kel) K.ulang('pesisir' + Math.round(+l * 1e4) + 'g', kotak(+l + .0009, .0011, .0006, 0, 0, 0), L.map(g => [g[1], g[2], z + .0011]), PANTAI, L.map(g => [0, 0, g[3]])); delete K.garisPantai; }
   const st = [.1, .25, .5, 1, 2, 5, 10, 20].find(s => (x1 - x0) / s < 9), kisi = (a, b) => K.add('kisi', kotak(a ? .0007 : W, a ? H : .0007, .0003, a ? b : 0, a ? 0 : b, z + .0003), TIPIS);
   for (let v = Math.ceil(x0 / st) * st; v < x1; v += st) kisi(1, T(v, y0)[0]); for (let v = Math.ceil(y0 / st) * st; v < y1; v += st) kisi(0, T(x0, v)[1]);
@@ -52,5 +54,11 @@ peta('peta-teluk-banten-42', { nama: 'Peta Teluk Banten', eps: '060 Selat Sunda'
   const pulau = [[106.146, -5.981], [106.144, -5.997], [106.152, -6.004], [106.19, -6.018]]; kapal('lawan', L.filter(([x, y]) => pulau.every(([a, b]) => Math.hypot(x - a, y - b) > .0065)), .0165, MERAH, false);
   kapal('jaga', [[106.13, -5.862, 80], [106.185, -5.842, 100], [106.215, -5.905, 60], [106.105, -5.835, 95], [106.24, -5.868, 120]], .026, MERAH, true);
   rute('rute', [[106.29, -5.874], [106.215, -5.882], [106.15, -5.905], [106.118, -5.925]], 8, BIRU, .003); K.titik.kamera = [[.05, .55, .5, 0, 0, 0], [.3, .2, .12, -.05, .02, .02]];
+});
+peta('peta-singapura-australia-43', { nama: 'Peta Singapura, Selat Lombok, Australia', eps: '061 Selat Lombok', tahun: 1943, ringkas: 40, mawar: [-.32, -.18], acuan: 'Garis pantai GSHHG resolusi penuh (Wessel & Smith, LGPL); rute perkiraan' }, 'lombok', (K, { rute, pin, kapal, T }) => {
+  // r_rute1–14 = jalan pulang dari Singapura sampai Teluk Exmouth; r_perahu = kapal nelayan di Selat Lombok, r_jaga = kapal perang di sebelahnya. Letak diperjelas, bukan skala
+  rute('rute', [[104.6, .6], [106.2, -1.2], [108.6, -4.2], [111.5, -5.5], [114.6, -6.6], [115.75, -7.7], [115.75, -9.3], [115.3, -13], [114.5, -18], [114.25, -21.4]], 14, MERAH, .0034);
+  kapal('perahu', [[115.8, -8.62, 180]], .019, BIRU, false); kapal('jaga', [[116.35, -9.6, 180]], .026, HITAM, true); [['perahu', 115.8, -8.62], ['jaga', 116.35, -9.6]].forEach(([n, a, b]) => { const [x, y] = T(a, b); K.poros[n] = [+x.toFixed(4), z, +(-y).toFixed(4)]; });
+  pin('pinsingapura', 103.85, 1.32); pin('pinaustralia', 114.12, -22.1, BIRU); K.titik.kamera = [[.05, .55, .5, 0, 0, 0], [.12, .22, .2, .035, 0, -.04]];
 });
 if (import.meta.url === `file://${process.argv[1]}`) tulisCerita('kit-peta-cerita.mjs', ASET);

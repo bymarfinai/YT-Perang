@@ -122,7 +122,7 @@ const R = GL.rig(THREE, M, { tinggi: V.tinggi }); V.pasang(R, peta);            
 Status: **belum disetujui user**. Pengecualian: `amerika18` dan `jerman18` di episode 039, tampilannya disetujui user (25 Des 2026).
 
 - `engine/pasukan-perang.js`, dimuat **paling akhir** (sesudah `barang-tangan.js`).
-- 28 pasukan dari zaman kerajaan sampai modern (dua terakhir: `amerika18`, `jerman18` untuk episode 039). Seragam sama, orangnya diracik otomatis: muka, kulit, rambut, badan, dan tugas.
+- 29 pasukan dari zaman kerajaan sampai modern (`amerika18`, `jerman18` untuk episode 039; `nelayanSamaran` untuk 061, tanpa barang di tangan). Seragam sama, orangnya diracik otomatis: muka, kulit, rambut, badan, dan tugas.
   ```js
   YTPasukanPerang.rekrut('amerika44', 40);        // 40 id: 'amerika44-1' … 'amerika44-40'
   YTOrangTripo.barisan('laskar45', 24, { kolom: 6 }); // merekrut sendiri kalau kurang
