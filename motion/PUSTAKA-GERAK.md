@@ -2,7 +2,7 @@
 
 Dibuat otomatis oleh `motion/tools/pustaka-gerak.py`, jangan diedit tangan. **Pilih gerak dari sini dulu.** Memutar tulang sendiri hanya untuk yang benar-benar tidak ada, dan sebisa mungkin lewat `motion/kit/raih.js`.
 
-Ketemu 27 Des 2026: 039–053 hanya memakai 83 dari 258 gerak yang ada (`tripo:sit` saja 48 kali), lalu tiap episode masih memutar tulang sendiri sekitar 20 kali. Hasilnya gerak kaku dan mirip di semua episode.
+Ketemu 27 Des 2026: 039–053 hanya memakai 83 dari 262 gerak yang ada (`tripo:sit` saja 48 kali), lalu tiap episode masih memutar tulang sendiri sekitar 20 kali. Hasilnya gerak kaku dan mirip di semua episode.
 
 ## Cara memakai
 
@@ -307,7 +307,7 @@ Kaget sambil memegang senapan (`⚔tripo-kaget-*`, disetujui user): `docs/GERAK-
 | `tripo:jabat_duduk_a` | berjabat tangan sambil duduk |  | 0,6 / 0,2 / 0,4 / 1,6 |
 | `tripo:jabat_duduk_b` | berjabat tangan sambil duduk (pasangan) |  | 0,2 / 0,6 / 0,4 / 1,6 |
 
-### Tiarap dan ruang sempit (belum disetujui user)
+### Tiarap dan ruang sempit
 
 | Klip | Gerak | Dipakai | Ruang |
 |---|---|---|---|
@@ -320,6 +320,15 @@ Kaget sambil memegang senapan (`⚔tripo-kaget-*`, disetujui user): `docs/GERAK-
 | `tripo:sembunyi_bisik` | tiarap berbisik ke radio |  | 1,0 / 0,9 / 0,3 / 0,6 |
 | `tripo:sembunyi_turun` | radio dari mulut ke dada |  | 0,9 / 0,9 / 0,4 / 0,6 |
 | `tripo:bertahan_rel` | terluka, bertahan di rel |  | 0,9 / 0,5 / 0,4 / 1,1 |
+
+### Parasut (belum disetujui user)
+
+| Klip | Gerak | Dipakai | Ruang |
+|---|---|---|---|
+| `tripo:gantung_parasut` | tergantung di parasut |  | 0,4 / 0,2 / 0,6 / 2,4 |
+| `tripo:gantung_derek` | tergantung di tali derek helikopter |  | 0,5 / 0,2 / 0,3 / 2,4 |
+| `tripo:lompat_pintu` | melompat dari pintu pesawat |  | 2,8 / 0,2 / 0,5 / 1,4 · berpindah 1,9 |
+| `tripo:lepas_parasut` | melepas parasut lalu lari |  | 2,3 / 0,2 / 0,5 / 1,7 · berpindah 1,7 |
 
 ### Olahraga
 

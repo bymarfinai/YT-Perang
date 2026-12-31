@@ -478,6 +478,23 @@ Paket 2 dari `docs/GERAK-060-077.md`. Resep `tools/tripo/racik/rebah.js`, kelomp
 - `uji-gerak.cjs` di tokoh 1: 5 dari 9 lulus; empat yang ditandai (`tembak_tiarap_turun`, `sembunyi_angkat`, `_bisik`, `_turun`) karena tangan menyentuh muka, memang ceritanya (`sentuhDiri: ['kepala']`).
 - **Yang perlu dihindari kamera:** tangan kiri kurang sampai sekitar 4 cm ke mulut waktu berbisik, jadi dari kiri depan ada sela di antara dua tangan; paling rapat dari kanan depan. Dari depan lurus, papan `tembak_tiarap` menutupi muka.
 
+### Kelompok 11: parasut (31 Des 2026, **belum disetujui user**)
+Paket 3 dari `docs/GERAK-060-077.md`. Resep `tools/tripo/racik/parasut.js`, kelompok galeri `parasut`. Titik asal = lantai di bawah pinggul waktu diam, tokoh menghadap +z. Benda ada di `meta.benda`.
+
+| Gerak | Naskah | Isi |
+|---|---|---|
+| `gantung_parasut` (siklus 3 dtk) | 063, 073, 077 | badan menggantung dan berayun, dua tangan di tali bahu, kaki lepas |
+| `gantung_derek` (siklus 3 dtk) | 063 | dua tangan memeluk tali derek di depan dada, sabuk angkat di bawah ketiak |
+| `lompat_pintu` (2 dtk) | 065 | merunduk di ambang, tangan kanan di kusen, melangkah keluar (lepas dari lantai di 1,08 dtk), jatuh meringkuk |
+| `lepas_parasut` (2,8 dtk) → `tripo:run` | 077 | dua tangan di gesper dada, tali didorong lepas dari bahu (1,0–1,35 dtk), lalu mulai lari (dari 1,5 dtk) |
+
+- **Tinggi:** di dua klip menggantung, telapak sekitar 55 cm di atas titik asal. Adegan yang menurunkan atau menarik badannya.
+- **Tali parasut:** dua tali keluar dari bahu, di x ±16 cm dan 1,77 m di atas titik asal, tempat tali kit `DARURAT.parasut()` bertemu. Ayunannya berporos 5,8 m di atas titik asal; kubahnya harus ikut berayun di adegan.
+- **Pintu:** bukaannya 86 cm × 1,6 m, tepi lantai di z = 0,16 m. Badan jatuh bebas sekitar 4 m sampai akhir klip. Angin yang menyeret badan ke belakang pesawat ditambahkan di adegan.
+- `lepas_parasut`: yang jatuh cuma tali bahu; tali badan milik tokoh penerbang jet tetap terpasang. Kubah yang tergeletak dipasang di adegan.
+- Uji `uji-racik.cjs` di 9 tokoh: 35 dari 36 lulus. Yang gagal tokoh 74 (astronot) di `gantung_parasut`: tangan masuk helm 3,9 cm. Lima penerbang jet (`penerbangJet67`, `-2`, `-lepas`, `penerbangJet95`, `-lepas`), pemakai utamanya, lulus di keempat gerak.
+- `uji-gerak.cjs` di tokoh 1: 3 dari 4 lulus; `lompat_pintu` ditandai karena galeri itu menganggap lantai ada di mana-mana, sedangkan badannya jatuh ke bawah lantai.
+
 ## Urutan per frame
 ```js
 const GL = YTGerakLapis, R = GL.rig(THREE, model);

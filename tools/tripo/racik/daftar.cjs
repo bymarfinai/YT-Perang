@@ -2,7 +2,7 @@
    nama klip: [berkas resep di racik/, fungsi di window.__racik, opsi, klip bahan tambahan selain walk + idle] */
 const r = (f, fn, o = {}, bahan = [], info) => [f, '__racik.' + fn, o, bahan, info];
 const Pk = (k, f, ok = true) => (nama, catatan) => ({ k, nama, catatan: catatan + ' Racikan tanpa kredit (racik/' + f + '), ' + (ok ? 'disetujui user (' + (ok === true ? '27 Des 2026' : ok) + ').' : 'belum disetujui user.') });   // ok: kelompok 1–7 disetujui 27 Des 2026
-const P = Pk('lokomosi', 'pindah.js'), PD = Pk('diam', 'duduk.js'), PS = Pk('sosial', 'dua.js'), PB = Pk('benda', 'benda.js'), PK = Pk('kendaraan', 'kendaraan.js'), PN = Pk('ngobrol', 'ngobrol.js'), PJ = Pk('kerja', 'kerja.js'), P8 = Pk('naskah', 'tolong.js'), P9 = Pk('usung', 'usung.js', '31 Des 2026'), P10 = Pk('rebah', 'rebah.js', '31 Des 2026');
+const P = Pk('lokomosi', 'pindah.js'), PD = Pk('diam', 'duduk.js'), PS = Pk('sosial', 'dua.js'), PB = Pk('benda', 'benda.js'), PK = Pk('kendaraan', 'kendaraan.js'), PN = Pk('ngobrol', 'ngobrol.js'), PJ = Pk('kerja', 'kerja.js'), P8 = Pk('naskah', 'tolong.js'), P9 = Pk('usung', 'usung.js', '31 Des 2026'), P10 = Pk('rebah', 'rebah.js', '31 Des 2026'), P11 = Pk('parasut', 'parasut.js', false);
 module.exports = {
   jalan_mundur: r('pindah.js', 'mundur', {}, [], P('jalan mundur', 'Melangkah mundur 32 cm per langkah, bola kaki mendarat dulu, lengan berayun kecil. Berulang di tempat, laju di `laju`.')),
   geser_kiri: r('pindah.js', 'samping', { arah: 'kiri' }, [], P('melangkah ke samping kiri', 'Kaki kiri menjauh 28 cm, kaki kanan menyusul (1 dtk per langkah). Berulang di tempat, laju di `laju` (m per klip).')),
@@ -117,4 +117,9 @@ module.exports = {
   sembunyi_bisik: r('rebah.js', 'sembunyi', { mode: 'bisik' }, [], P10('tiarap berbisik ke radio', 'Tiarap bertumpu di siku, radio di depan mulut, tangan kiri menutupi mulut. Berulang 4 dtk.')),
   sembunyi_turun: r('rebah.js', 'sembunyiTurun', {}, [], P10('radio dari mulut ke dada', 'Peralihan sembunyi_bisik ke sembunyi_diam. 1,2 dtk.')),
   bertahan_rel: r('rebah.js', 'bertahanRel', {}, [], P10('terluka, bertahan di rel', 'Setengah rebah di geladak, tangan kiri memegang rel tengah (tinggi 52 cm), tangan kanan menekan perut; sesekali mengencang karena nyeri. Berulang 4 dtk.')),
+  // kelompok 11: parasut (paket 3 docs/GERAK-060-077.md)
+  gantung_parasut: r('parasut.js', 'gantung', { di: 'parasut' }, [], P11('tergantung di parasut', 'Badan menggantung dan berayun pelan, dua tangan di tali bahu, kaki lepas. Berulang 3 dtk; tali bahu ada di klip.')),
+  gantung_derek: r('parasut.js', 'gantung', { di: 'derek' }, [], P11('tergantung di tali derek helikopter', 'Dua tangan memeluk tali di depan dada, sabuk angkat di bawah ketiak, kaki lepas. Berulang 3 dtk; tali dan sabuk ada di klip.')),
+  lompat_pintu: r('parasut.js', 'lompatPintu', {}, [], P11('melompat dari pintu pesawat', 'Merunduk di ambang pintu dengan tangan kanan di kusen, melangkah keluar, lalu jatuh meringkuk. 2 dtk, jatuh sekitar 4 m; pintu ada di klip.')),
+  lepas_parasut: r('parasut.js', 'lepasParasut', {}, ['tripo:run'], P11('melepas parasut lalu lari', 'Dua tangan membuka gesper dada, mendorong tali lepas dari bahu, lalu mulai lari. 2,8 dtk; sambung dengan tripo:run.')),
 };
