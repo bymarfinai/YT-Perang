@@ -1,0 +1,29 @@
+[
+ {
+  "kunci": "setir|paha|aset < kokpit|tripo:sit (duduk)",
+  "no": 10,
+  "adegan": "setir",
+  "bagian": "paha",
+  "benda": "aset < kokpit",
+  "gerak": "tripo:sit (duduk)",
+  "besar": true
+ },
+ {
+  "kunci": "setir|barang di tangan (r_setirl)|aset < kokpit|tripo:sit (duduk)",
+  "no": 10,
+  "adegan": "setir",
+  "bagian": "barang di tangan (r_setirl)",
+  "benda": "aset < kokpit",
+  "gerak": "tripo:sit (duduk)",
+  "besar": false
+ },
+ {
+  "kunci": "setir|barang di tangan (r_setirr)|aset < kokpit|tripo:sit (duduk)",
+  "no": 10,
+  "adegan": "setir",
+  "bagian": "barang di tangan (r_setirr)",
+  "benda": "aset < kokpit",
+  "gerak": "tripo:sit (duduk)",
+  "besar": false
+ }
+]
