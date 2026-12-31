@@ -385,6 +385,28 @@ Diminta user sesudah kelompok 1–7 disetujui. Resep `tools/tripo/racik/tolong.j
 - Uji 27 Des 2026: 15 klip lulus di cetakan, `pejuang`, `inggris`, `baret`, 59, 66, 74, dan 99. Tokoh 4 (`opa`) masih kena di tiga klip: barang gantung di pinggangnya menembus peti `balut_b` (11 cm) dan kursi `kemudi_a` (4 cm), dan menyentuh tepi geladak di `tarik_air_b` (2 cm). Di adegan, pakai tokoh lain untuk peran itu atau sembunyikan barangnya. Kursi dan peti dibuat dangkal (30 cm) dan memakai `meta.jok` dengan `jokMaks: .14` (galeri boleh mengangkat tokoh tebal sampai 14 cm, bawaannya 7 cm), supaya paha dan betis tokoh tebal tidak ambles. Klip lama (`salaman_a`, `serah_terima_a`, `bopong_a`, `memapah_a`, `angkat_peti_a`, `naik_jip`, `berkuda`) diuji ulang sesudah galeri bisa memutar banyak pasangan, dan hasilnya sama seperti sebelumnya.
 - Batasan: benda masih kotak, silinder, dan bola (pintu, kuas, dahan, pisau cukur, roda kemudi; pakai aset seukuran di titik yang sama). Perban tidak ikut memanjang saat dililit, dan cat tidak menempel di dinding.
 
+### Kelompok 9: menolong dan mengusung (31 Des 2026, **belum disetujui user**)
+Paket 1 dari `docs/GERAK-060-077.md`. Resep `tools/tripo/racik/usung.js`, kelompok galeri `usung`. Aturan pasangan sama dengan kelompok 3 dan 8: semua klip satu gerak punya titik asal yang sama. Benda (tandu, rakit, perahu, palka, meja) ada di `meta.benda`; di adegan, pasang aset seukuran di titik yang sama.
+
+| Gerak | Naskah | Isi |
+|---|---|---|
+| `usung_tandu_a` / `_b` / `_c` (siklus 1,2 dtk, 0,6 m/dtk) | 066, 071 | dua orang jalan searah memegang gagang, langkah berlawanan; `_c` telentang di tandu, lutut ditekuk |
+| `tarik_rakit_a` / `_b` (3,8 dtk) → `bertahan_rakit_a` / `_b` (siklus 3 dtk) | 060 | `_a` duduk di rakit memegang kedua lengan `_b` lalu bersandar; `_b` naik dari air sampai dada menumpang di tepi |
+| `tarik_celah_a` / `_b` (siklus 3 dtk, mundur 14 cm per putaran) | 064 | `_a` tiarap menarik bahu `_b`; `_b` telentang memeluk bom, tumit mendorong. Tinggi celah 60 cm |
+| `tarik_kokpit_a` / `_b` (4 dtk) | 072 | `_a` berdiri di sayap, menarik ketiak dan bahu `_b` dua kali, gagal; `_b` jatuh lagi ke kursi |
+| `angkat_perahu_a` / `_b` / `_c` (5,2 dtk) → `tutup_bambu_a` / `_b` (3 dtk) | 073 | `_a` di bahu, `_b` di lutut, `_c` yang diangkat, lalu `_a` menaruh bambu di atasnya |
+| `tarik_palka_a` / `_b` (4 dtk) | 062 | `_a` di tangga menarik kedua lengan `_b`, turun sampai lantai; `_b` melorot dari tepi lubang |
+| `oper_peluru_a` / `_b`, `oper_botol_a` / `_b` (siklus 2 dtk) | 060, 069 | berantai dari kiri ke kanan. Rantai panjang: ulangi pasangan ini tiap 1,92 m (peluru) atau 1,84 m (botol) |
+| `jabat_duduk_a` / `_b` (4 dtk) | 068 | berjabat tangan di atas meja kecil sambil duduk |
+
+- **Orang yang telentang harus tanpa ransel** (`usung_tandu_c`, `tarik_celah_b`, `angkat_perahu_c`, `tutup_bambu_b`): punggungnya direbahkan di alas, jadi ransel masuk ke lantai sekitar 10 cm. Galeri menggambar pasangan dengan cetakan beransel, jadi di sana ranselnya terlihat amblas; ini bukan salah geraknya.
+- **Pilih tokoh berbadan biasa.** Hasil `uji-racik` 31 Des 2026, dari 24 klip: pejuang (1) 24, baret (3) 23, cetakan (0) 20, inggris (2) 20, tokoh 66: 20, tokoh 74: 19, tokoh 99: 16, 59: 15, Opa (4): 14. Yang tidak lulus di 0, 2, dan 74 sebagian besar ransel yang tertindih. Tokoh tebal atau berjubah (59, 99) dan Opa (4, barang di pinggang) kena di beberapa klip; lihat `uji-racik.cjs --tokoh` dulu sebelum memakainya.
+- `tarik_palka_a`: helm bertepi lebar atau topi besar (0, 74, 99) menyenggol paha `_b` 4–6 cm waktu turun, detik 2,3–2,4; pakai penutup kepala kecil.
+- `tutup_bambu`: bambu bertumpu di muka dan lutut; di tokoh lain bisa masuk muka sampai 2 cm (batas uji 1,5). Naikkan sedikit bambunya kalau diambil dekat.
+- Lengan pengangkat di `angkat_perahu` kurang sampai 10 cm waktu jongkok (detik 1,1–1,3), tertutup badan yang diangkat. Jangan ambil dekat ke tangan di detik itu.
+- `uji-gerak.cjs` menandai lengan menempel badan 6–10 cm di `oper_*`, `tarik_celah_a`, `tarik_kokpit_a`, dan `angkat_perahu_a`/`_b`. Frame terparahnya dilihat dari 3–4 sudut pada tokoh 1: tidak ada yang terlihat tembus. Tanda `sol` dan `badan` di klip lain karena galeri itu menganggap lantai di nol (orang di air atau telentang).
+- `uji-racik.cjs` sekarang melewati titik kulit yang tidak dipakai segitiga mana pun (ransel dan helm yang sudah dilepas dari tokoh, tidak terlihat). Batasnya tidak diubah; 78 klip racikan lama di tokoh 1 hasilnya sama sebelum dan sesudah.
+
 ## Urutan per frame
 ```js
 const GL = YTGerakLapis, R = GL.rig(THREE, model);
