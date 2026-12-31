@@ -179,3 +179,6 @@ def baku_tembak(C, a, z, v=1., b=1):  # 059: seluruh barisan menembak bersamaan,
 def pintu_didobrak(C, t, v=1., b=1): C(t, gedebuk(b, 88, .10), v, 0, .2, 'pintu didobrak'); C(t + .01, derit_engsel(.5, b + 1, 210), .6 * v, 0, .15)   # 059: pintu kayu atau bambu didobrak dari luar, engselnya mencicit
 def menara_angin(C, a, z, v=.75, b=1):  # 059: di atas menara kayu, angin dan tiang yang berderit pelan
     C(a, angin(z - a, b, .8), v, 0, .08, 'angin menara'); [C(a + .3 + 2. * i, derit_kayu(.7, b + 1 + i, 34 + 6 * (i % 2)), .85 * v, (-.2, .2)[i % 2], .2, 'menara berderit') for i in range(max(1, int((z - a) / 2.)))]
+def desing(C, t, v=.42, p=0., b=1): C(t, saring(lintas(b, .5, 5, 300, 170, .4), 300, 5200), v, p, .1, 'peluru lewat')   # 062: satu peluru mendesing lewat dekat telinga
+def besi(C, t, v=.6, p=0., b=1): C(t, tembus_pelat(b, 1), v, p, .12, 'kena besi'); C(t, denting(b + 1, (640 + 40 * (b % 5), 1500, 2700), .10), .5 * v, p, .15)   # 062: satu peluru kena besi kapal, pelatnya berdenting
+def topi_jatuh(C, t, v=.8, p=0., b=1): C(t, gedebuk(b, 105, .06), v, p, .15, 'topi jatuh'); C(t + .03, seret(.6, b + 1, 'kayu', .2), .44 * v, p, .1)   # 062: topi jatuh ke geladak kayu lalu meluncur sebentar

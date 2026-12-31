@@ -40,7 +40,7 @@ raih(SM, 'Left', titik, {jari, telapak, siku});     //    menyentuh atau menyang
 | `ombakH(x, z, t)` | tinggi air; kapal dan perahu ikut |
 | `alam(MD, {…})`, `AL.jejakLangkah`, `AL.kawah`, `AL.tanam` | tanah, jejak, kawah, pohon (kepala `alam.js` kalau adegannya di darat) |
 
-`kecil.js` (dari 059, belum dinilai): `bayanganPesawat()` menyapu tanah · `percikLogam(q, x, y, z)` gembok ditembak · `campurPal(a, b, k)` suasana berpindah di dalam satu adegan. Belum dimuat otomatis: salin fungsinya ke adegan.
+`kecil.js` (dari 059, belum dinilai): `bayanganPesawat()` menyapu tanah · `percikLogam(q, x, y, z)` gembok ditembak · `campurPal(a, b, k)` suasana berpindah di dalam satu adegan · `topiPelaut(jenis)` topi lepas (062) · `lipatBadan(obj, {z0, l, sudut})` badan kapal bengkok sedikit demi sedikit (062). Belum dimuat otomatis: salin fungsinya ke adegan.
 
 Padang rumput tinggi tempat orang sembunyi: `AL.rumput({titik: [[x, z, tinggi, lebar 1..4], …]})` (contoh: `padang()` di 059). Orang tiarap butuh rumput sekitar 1 m.
 

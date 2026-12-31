@@ -40,7 +40,7 @@
    "kiri": {
     "titik": [
      1.01,
-     0.5,
+     0.66,
      -3.8
     ],
     "sumbu": [
@@ -63,8 +63,8 @@
    "hadap": 90,
    "kanan": {
     "titik": [
-     1.03,
-     1.066,
+     1.09,
+     1.028,
      0.72
     ],
     "sumbu": [
@@ -191,13 +191,13 @@
    "gerak": "jalan",
    "tempat": "anjungan-selam-armada-44",
    "dekat": [
-    0.42,
+    0.62,
     0.8
    ],
    "hadap": 180,
    "ke": [
-    0.42,
-    0.2
+    0.62,
+    0.4
    ]
   },
   {
@@ -206,8 +206,8 @@
    "gerak": "lihat",
    "tempat": "anjungan-selam-armada-44",
    "dekat": [
-    -0.2,
-    -0.2
+    0.1,
+    0.5
    ],
    "hadap": 100
   },
@@ -231,7 +231,7 @@
    "tempat": "ruang-bawah-palka-selam-43",
    "dekat": [
     0,
-    1.75
+    1.48
    ],
    "hadap": 180
   },

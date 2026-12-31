@@ -1,4 +1,4 @@
-# 062: papan versi Claude, 50 detik (Tahap 1, 31 Des 2026)
+# 062: papan versi Claude, 50 detik (Tahap 2, 31 Des 2026)
 
 Dibuat dari nol; versi 062 lama tidak dicari dan tidak dibuka. Rencana per adegan, kamera, dan orang: `rencana.md`. Lanjutannya: `lanjut.md`.
 
