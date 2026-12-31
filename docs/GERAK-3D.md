@@ -106,6 +106,18 @@ const R = GL.rig(THREE, M, { tinggi: V.tinggi }); V.pasang(R, peta);            
 - Halaman banding: `node tools/tripo/panggang-tokoh.cjs uji-muka && node tools/tripo/banding-tepi.mjs` → `dist/banding-tepi.html`.
 - Bukti pilihan mati tidak mengubah apa pun: paket panggang sama persis, gambar 039 (5 titik) dan 047 (2 titik) sama per piksel.
 
+## Sendi halus
+
+`"sendiHalus": true` di `tentara.json` (pangkal, atau di satu orang). Bawaan mati. **Belum disetujui user (30 Des 2026)**: jangan dinyalakan di episode mana pun.
+
+- **Yang diperbaiki:** ketiak dan bahu sobek atau bergerigi, celana menyembul lewat jaket di pinggul, tali ransel terbang waktu tangan diangkat, ransel dan gulungan selimut peyot.
+- **Caranya** (`engine/sendi-halus.js`, dipanggil `panggang-tokoh.cjs`): bobot tulang tiap titik dirata-rata dengan permukaan sekitarnya yang menghadap arah serupa; celana di balik jaket ikut jaket; ransel kaku di punggung, talinya ikut jaket; gulungan selimut ikut leher 45% supaya tidak masuk kepala yang mendongak. Bagian tiap titik dibaca dari `sm.userData.bagian` (`engine/ragam-tripo.js`).
+- **Yang tidak berubah:** tulang, gerak, tangan, telapak, kepala, letak senapan, pemutar `motion/kit/tentara.js`, ukuran berkas, dan waktu render. Lutut dan siku hampir sama dengan sebelumnya, karena memang tidak penyok.
+- **Hasil uji:** 42 resep tokoh; sisi segitiga yang melar lebih dari 4 cm turun 74–93% di semua tokoh dewasa; tangan dan telapak bergeser 0 mm; pilihan mati = hasil panggang 039 dan 045 sama persis; `cek-tembus` di lima adegan 039: temuannya sama dengan sebelumnya.
+- **Sudah dicoba, jangan diulang:** memutar tiap titik mengelilingi pusatnya di pemutar (supaya sendi tetap tebal) malah membuat celana dan tali menyembul.
+- **Sisa:** rok dan celemek yang tertembus paha tidak ikut diperbaiki. Pengukur melar tidak berlaku untuk tokoh anak (tulangnya berskala lain); tokoh anak hanya diperiksa lewat gambar.
+- Halaman banding: `node tools/tripo/panggang-tokoh.cjs uji-sendi && node tools/tripo/banding-sendi.mjs`.
+
 ## Pasukan perang (tentara sebanyak yang dibutuhkan)
 Status: **belum disetujui user**. Pengecualian: `amerika18` dan `jerman18` di episode 039, tampilannya disetujui user (25 Des 2026).
 

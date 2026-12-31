@@ -1,0 +1,23 @@
+{
+ "_": "Uji tekukan sendi (paket 4 upgrade karakter, 30 Des 2026). Bukan episode. Halaman bandingnya: node tools/tripo/banding-sendi.mjs",
+ "kainRinci": true, "mukaHidup": true,
+ "klip": {
+  "duduk": ["tripo:duduk_kursi", 0, 0, "neutral", 10],
+  "berlutut": ["tripo:berlutut", 0, 0, "neutral", 10],
+  "merangkak": ["tripo:merangkak", 0, 0, "tegang", 12],
+  "lari": ["tripo:run", 0, 0, "tegang", 16],
+  "bidik": ["⚔merunduk-bidik", 0, 4, "stern", 8],
+  "angkat": ["tripo:angkat_tangan", 0, 0, "worried", 10],
+  "panjat": ["tripo:naik_tangga_tegak", 0, 0, "tegang", 12]
+ },
+ "orang": {
+  "a1": {"resep": "amerika18-2", "klip": ["duduk", "berlutut", "merangkak", "lari", "bidik", "angkat", "panjat"], "sendiHalus": false},
+  "a2": {"resep": "amerika18-2", "klip": ["duduk", "berlutut", "merangkak", "lari", "bidik", "angkat", "panjat"], "sendiHalus": true},
+  "b1": {"resep": "jerman18-1", "klip": ["duduk", "berlutut", "merangkak", "lari", "bidik", "angkat", "panjat"], "sendiHalus": false},
+  "b2": {"resep": "jerman18-1", "klip": ["duduk", "berlutut", "merangkak", "lari", "bidik", "angkat", "panjat"], "sendiHalus": true},
+  "c1": {"resep": "penerbang", "klip": ["duduk", "berlutut", "merangkak", "lari", "angkat", "panjat"], "sendiHalus": false},
+  "c2": {"resep": "penerbang", "klip": ["duduk", "berlutut", "merangkak", "lari", "angkat", "panjat"], "sendiHalus": true},
+  "d1": {"resep": "perwira", "klip": ["duduk", "berlutut", "merangkak", "lari", "angkat", "panjat"], "sendiHalus": false},
+  "d2": {"resep": "perwira", "klip": ["duduk", "berlutut", "merangkak", "lari", "angkat", "panjat"], "sendiHalus": true}
+ }
+}
