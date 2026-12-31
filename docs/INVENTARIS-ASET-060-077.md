@@ -13,7 +13,7 @@ Ini daftar saja: belum ada aset yang dibuat atau diubah. Kalau sebuah aset sudah
 
 ## 1. Ringkasan
 
-154 kebutuhan: **78 siap**, **19 perlu turunan**, **10 mendekati**, **47 belum ada**. Satu baris bisa berisi beberapa benda, dan kebutuhan yang sama di dua episode dihitung dua kali.
+154 kebutuhan: **80 siap**, **18 perlu turunan**, **10 mendekati**, **46 belum ada**. Satu baris bisa berisi beberapa benda, dan kebutuhan yang sama di dua episode dihitung dua kali.
 
 | Episode | Siap | Turunan | Mendekati | Belum |
 |---|---|---|---|---|
@@ -21,7 +21,7 @@ Ini daftar saja: belum ada aset yang dibuat atau diubah. Kalau sebuah aset sudah
 | 061 · Kapal nelayan Krait | 8 | 0 | 0 | 0 |
 | 062 · Kapal selam Growler | 5 | 0 | 1 | 0 |
 | 063 · Pardo's Push | 3 | 1 | 1 | 3 |
-| 064 · Kapal selam Thrasher | 3 | 1 | 0 | 2 |
+| 064 · Kapal selam Thrasher | 5 | 0 | 0 | 1 |
 | 065 · Dua B-17 yang menempel | 2 | 2 | 0 | 1 |
 | 066 · Lanzerath Ridge | 5 | 3 | 0 | 3 |
 | 067 · USS William D. Porter | 5 | 0 | 1 | 3 |
@@ -61,7 +61,7 @@ Tanpa benda ini episodenya sulit dibuat:
 - 061: kapal Krait, luar dan dalam (sudah dibuat)
 - 062: Growler haluan bengkok (sudah dibuat)
 - 063: Phantom dengan kait ekor
-- 064: geladak Thrasher dan celah di bawahnya
+- 064: geladak Thrasher dan celah di bawahnya (sudah dibuat)
 - 065: dua B-17 yang saling menancap
 - 066: lubang perlindungan bersalju dan penerjun Jerman
 - 067: kursi roda
@@ -87,10 +87,10 @@ Tanpa benda ini episodenya sulit dibuat:
 | Kapal perusak lawan | Siap | `perusak-kamikaze-41`, `perusak-mutsuki-41`. Jangan `kapal-perusak-suku-38`: itu tipe Inggris |
 | Armada angkut | Siap | `kapal-kargo-konvoi-42` dan `kapal-kargo`, digandakan |
 | Rakit, suar, lampu sorot | Siap | `rakit-penolong-44`, `suar-parasut-62`, `pistol-suar-30`, `lampu-sorot` |
-| Kapal Houston | Siap (31 Des 2026, menunggu dinilai user) | `penjelajah-berat-menara-lumpuh-42`; versi utuhnya `penjelajah-berat-polos-42` |
-| Rak peluru yang tinggal sedikit | Siap (menunggu dinilai user) | `kamar-peluru-meriam-besar-42` dengan `r_isi1`–`4` disembunyikan: tersisa enam peluru |
-| Kamar peluru besar | Siap (menunggu dinilai user) | `kamar-peluru-meriam-besar-42`; peluru lepasnya `peluru-meriam-203` dan `peluru-latihan-152` |
-| Peta Teluk Banten | Siap (menunggu dinilai user) | `peta-teluk-banten-42` |
+| Kapal Houston | Siap (31 Des 2026, disetujui user) | `penjelajah-berat-menara-lumpuh-42`; versi utuhnya `penjelajah-berat-polos-42` |
+| Rak peluru yang tinggal sedikit | Siap (disetujui user) | `kamar-peluru-meriam-besar-42` dengan `r_isi1`–`4` disembunyikan: tersisa enam peluru |
+| Kamar peluru besar | Siap (disetujui user) | `kamar-peluru-meriam-besar-42`; peluru lepasnya `peluru-meriam-203` dan `peluru-latihan-152` |
+| Peta Teluk Banten | Siap (disetujui user) | `peta-teluk-banten-42` |
 
 Kapal miring atau tenggelam cukup diputar di adegan.
 
@@ -99,13 +99,13 @@ Kapal miring atau tenggelam cukup diputar di adegan.
 | Kebutuhan | Keadaan | Aset atau catatan |
 |---|---|---|
 | Pelabuhan malam | Siap | `kapal-kargo-konvoi-42`, `kapal-kargo`, bagian dermaga dari stok |
-| Kayak lipat dua orang | Siap (31 Des 2026, menunggu dinilai user) | `kayak-lipat-gelap-43` |
-| Kapal penjaga lawan | Siap (31 Des 2026, menunggu dinilai user) | `penyapu-ranjau-polos-41`: abu polos, badan aslinya tipe Jerman |
-| Kapal nelayan kayu Krait | Siap (31 Des 2026, menunggu dinilai user) | `kapal-nelayan-kayu-34` |
-| Ruang bawah geladak Krait | Siap (31 Des 2026, menunggu dinilai user) | `palka-kapal-nelayan-34` |
-| Peledak tempel lambung | Siap (31 Des 2026, menunggu dinilai user) | `peledak-tempel-lambung-43`, tongkatnya `tongkat-tempel-lambung-43` |
-| Baju nelayan Asia Tenggara | Siap (31 Des 2026, menunggu dinilai user) | pasukan `nelayanSamaran` di `engine/pasukan-perang.js` |
-| Peta Singapura, Selat Lombok, Australia | Siap (31 Des 2026, menunggu dinilai user) | `peta-singapura-australia-43` |
+| Kayak lipat dua orang | Siap (31 Des 2026, disetujui user) | `kayak-lipat-gelap-43` |
+| Kapal penjaga lawan | Siap (31 Des 2026, disetujui user) | `penyapu-ranjau-polos-41`: abu polos, badan aslinya tipe Jerman |
+| Kapal nelayan kayu Krait | Siap (31 Des 2026, disetujui user) | `kapal-nelayan-kayu-34` |
+| Ruang bawah geladak Krait | Siap (31 Des 2026, disetujui user) | `palka-kapal-nelayan-34` |
+| Peledak tempel lambung | Siap (31 Des 2026, disetujui user) | `peledak-tempel-lambung-43`, tongkatnya `tongkat-tempel-lambung-43` |
+| Baju nelayan Asia Tenggara | Siap (31 Des 2026, disetujui user) | pasukan `nelayanSamaran` di `engine/pasukan-perang.js` |
+| Peta Singapura, Selat Lombok, Australia | Siap (31 Des 2026, disetujui user) | `peta-singapura-australia-43` |
 
 Kulit awak jangan digelapkan; penyamaran cukup dari pakaian.
 
@@ -115,10 +115,10 @@ Kulit awak jangan digelapkan; penyamaran cukup dari pakaian.
 |---|---|---|
 | Kapal selam utuh | Siap | `kapal-selam-armada-42` |
 | Anjungan dan palka | Siap | `anjungan-selam-armada-44` (palka dan kemudi bisa bergerak) |
-| Growler haluan bengkok | Siap (31 Des 2026, menunggu dinilai user) | `kapal-selam-armada-haluan-bengkok-43` |
+| Growler haluan bengkok | Siap (31 Des 2026, disetujui user) | `kapal-selam-armada-haluan-bengkok-43` |
 | Ruang kendali | Mendekati | `ruang-kapal-selam-kendali-41`: rapi, tapi tipe Jerman; cukup untuk bidikan gelap |
-| Kapal pemasok lawan Hayasaki | Siap (31 Des 2026, menunggu dinilai user) | `kapal-pemasok-bersenjata-42` |
-| Ruang tepat di bawah palka | Siap (31 Des 2026, menunggu dinilai user) | `ruang-bawah-palka-selam-43` |
+| Kapal pemasok lawan Hayasaki | Siap (31 Des 2026, disetujui user) | `kapal-pemasok-bersenjata-42` |
+| Ruang tepat di bawah palka | Siap (31 Des 2026, disetujui user) | `ruang-bawah-palka-selam-43` |
 
 Kapal lawan jangan digambar tenggelam.
 
@@ -142,8 +142,8 @@ Kapal lawan jangan digambar tenggelam.
 | Kapal selam | Siap | `kapal-selam-haluan-bengkak-40` |
 | Ruang kendali | Siap | `ruang-kendali-selam-inggris-43` |
 | Kapal pemasok lawan | Siap | `kapal-kargo` |
-| Dua bom kecil | Perlu turunan | dari `bom-kecil-gelang-60` atau `bom-100kg-indonesia-12`: tanpa ganjal kayu, bentuk 1940-an |
-| Geladak dan celah sempit di bawahnya | Belum ada | pusat cerita: potongan samping, tinggi celah sekitar 60 cm |
+| Dua bom kecil | Siap (31 Des 2026, menunggu dinilai user) | `bom-pesawat-kecil-41`, `bom-pesawat-kecil-penyok-41` |
+| Geladak dan celah sempit di bawahnya | Siap (31 Des 2026, menunggu dinilai user) | `geladak-selam-bercelah-41` |
 | Peta Kreta | Belum ada | buat baru |
 
 ### 065 · Dua B-17 yang menempel
