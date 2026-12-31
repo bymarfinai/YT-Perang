@@ -1,6 +1,8 @@
-/* YT-Perang · tokoh khusus cerita 061–077 di atas laci yang ada: penerbang jet. Muat PALING AKHIR, sesudah pasukan-perang.js. Tanpa Tripo.
+/* YT-Perang · tokoh khusus cerita 061–077 di atas laci yang ada: penerbang jet, penerjun Jerman, penjaga perdamaian, pelaut 1988, dokter lapangan, nelayan Vietnam, awak kargo. Muat PALING AKHIR, sesudah pasukan-perang.js. Tanpa Tripo.
    Berkas ini hanya menambah: topi, perlengkapan, dan tokoh bernama baru. Tokoh dan pasukan stok tidak berubah.
+   Pasukan baru (YTPasukanPerang.rekrut / YTOrangTripo.barisan, orangnya beda-beda): penerjunJerman44 | perdamaian61 | pelaut88
    Bidang resep yang ditambahkan:
+     topi: 'penerjun' = helm terjun tanpa bibir | 'pelindung' = topi lapangan berlidah melengkung
      topi: 'jet60' = helm keras berumah kaca (1960–1970-an) | 'jet90' = helm keras ringan tanpa rumah kaca (1980–1990-an)
      visor: 'naik' (bawaan) | 'turun' = kaca gelap menutup mata
      masker: warna masker oksigen (menutup hidung dan mulut); warnaSelang: warna selangnya. Tanpa masker = helm saja.
@@ -71,6 +73,21 @@
       const T = []; for (let i = 0; i <= 40; i++) { const q = (i / 20 - 1) * (LA - .05); T.push(diHelm(a, TB0, q, at(q) - .2, .5).toArray()); } sulur(T, () => .55, mt('#2b2d30', .6), 90, 8);
       for (const s of [-1, 1]) { const p = diHelm(a, TB0, s * 1.2, turun ? 153 : 161, .5); masuk(new THREE.CylinderGeometry(1.7, 1.9, 1.3, 26), mt('#3a3d40', .5), letak(p.x, p.y, p.z, 0, 0, -s * PI / 2)); }
       if (r.masker) masker(a);
+    } },
+    // helm terjun 1940-an: pendek, nyaris tanpa bibir, tali kulit bercabang di depan dan belakang telinga
+    penerjun: { l: 'Helm penerjun tanpa bibir', y: 157, buat({ THREE, r, putar, mt, taliDagu, sulur, titik, sudutY, masuk, letak }) {
+      const m = mt(r.warnaTopi || '#66705a', .75), k = mt('#3a2a1e', .8);
+      putar([[19.4, 154.6], [20.9, 153.4], [21.5, 153.7], [21.4, 155.6], [21, 159], [20.1, 163.6], [18.2, 168.6], [14.6, 172.6], [8.2, 175.4], [0, 176.2]], m, v => { const b = hl((160 - v.y) / 7); v.y += b * (2.6 * hl((v.z - 5) / 13) - 2.2 * hl((-v.z - 2) / 14)) + (v.z - 1) * .02; });
+      for (const a of [.62, -.62, 2.5, -2.5]) masuk(new THREE.SphereGeometry(.7, 14, 10), mt('#4b5145', .6), letak(Math.sin(a) * 20.7, 160, 1 + Math.cos(a) * 20.7, 0, a, 0, 1, 1, .5));
+      taliDagu(150, k, .5);
+      for (const s of [-1, 1]) sulur([[2.15, 151], [2.02, 145.4], [1.72, 140.6], [1.36, 138.4], [1.06, 138.5]].map(([a, y]) => { const q = titik(sudutY(s * a, y), s * a, .55); return [q.x, q.y, q.z]; }), () => .75, k, 24, 8, .5);
+    } },
+    // topi lapangan berlidah: enam panel, kancing kecil di puncak
+    pelindung: { l: 'Topi berlidah melengkung', y: 157, buat({ THREE, r, putar, mt, masuk, letak }) {
+      const m = mt(r.warnaTopi || '#27334d', .95), g2 = mt(new THREE.Color(r.warnaTopi || '#27334d').multiplyScalar(.8), .95);
+      putar([[18.8, 156.6], [19.5, 156.3], [19.8, 157.6], [19.9, 162], [18.8, 167.4], [15.4, 171.6], [8.6, 174], [0, 174.6]], m, v => { v.y += (v.z - 1) * .03 + .8 * hl((v.z - 8) / 9) * hl((v.y - 158) / 8); });
+      putar([[19.4, 157.6], [19.6, 156.6], [21, 156.5], [21.2, 157], [19.8, 158]], g2, v => { const a = Math.atan2(v.x, v.z - 1), q = Math.hypot(v.x, v.z - 1), k = hl((q - 19.7) / 1.3), d = hl((.86 - Math.abs(a)) / .5); if (q > 19.7) { const l = 19.7 + (q - 19.7) * (.15 + 7.2 * d); v.x = Math.sin(a) * l; v.z = 1 + Math.cos(a) * l; } v.y += (v.z - 1) * .03 - k * d * (1.4 + 3.4 * a * a); });
+      masuk(new THREE.SphereGeometry(1, 16, 10), g2, letak(0, 174.7, 1, 0, 0, 0, 1, .55, 1));
     } },
   };
   TB.haluskan(TOPI); for (const k in TOPI) OR.LACI.topi[k] = TOPI[k].l; Object.assign(OR.topiTambahan, TOPI);
@@ -152,14 +169,39 @@
   const J67 = { ...TERBANG, baju: '#6f7555', celana: '#6a7051', kaos: '#d9d4c2', sepatu: '#1f1c1b', tangan: '#8d8a72', topi: 'jet60', warnaTopi: '#ece9e0', pitaTopi: '#e2dfd5', masker: '#5c6a5e', warnaSelang: '#4d574f', perlengkapan: { tali: '#a39a74', kantong: '#5b6247', saku: '#5f6549' } };
   const J95 = { ...TERBANG, baju: '#66705a', celana: '#616b56', kaos: '#4b4f45', sepatu: '#1a1919', tangan: '#6f7763', topi: 'jet90', warnaTopi: '#b4b8b8', masker: '#6d7471', warnaSelang: '#3f4443', perlengkapan: { tali: '#7d8468', kantong: '#4c5546', saku: '#565f4c' } };
   const lepas = { topi: null, masker: null };
+  const NELAYAN = { sabuk: false, kantong: false, ransel: false, atasan: 'kemeja', lengan: 'gulung', celanaPendek: true, kausY: 2, nyeker: true, tangan: null };
+  const DOKTER = { kulit: '#f3d2ba', rambut: '#4a3222', gaya: 'cepak', atasan: 'kemeja', baju: '#7f8060', celana: '#737556', kaos: '#d9d4c0', kulitnya: '#6b5a38', kanvas: '#8c835c', kantong: false, ransel: false, sepatu: '#5a3f28', tangan: null, kacamata: 'bulat', warnaKacamata: '#3a3436', wajah: { hidung: [1.1, 1.1, 1.35], mata: .92, alis: 1.1 }, kepala: { lebar: 1.01, tinggi: 1.02 }, raut: 'worried', gemuk: .04, skala: .99 };
+  const KARGO = { atasan: 'kemeja', baju: '#f1efe8', kaos: '#f1efe8', dasi: '#262b3d', celana: '#2b3040', masuk: true, celanaPanjang: true, kulitnya: '#1d1a1a', kantong: false, ransel: false, sepatu: '#1a1819', tangan: null, headset: '#2b2d31' };
   const TOKOH = {
     penerbangJet67: { ...J67, nama: 'Penerbang jet 1967', kulit: '#f0c5a6', rambut: '#4a3222', gaya: 'cepak', wajah: wjh([1, 1, 1], { mata: .96, alis: 1.2 }), kepala: { rahang: .16 }, skala: 1.01 },
     'penerbangJet67-2': { ...J67, nama: 'Penerbang jet 1967 (2)', kulit: '#f4d3bc', rambut: '#b8862e', gaya: 'cepak', warnaTopi: '#d9d6cb', pitaTopi: '#69704f', wajah: wjh([1, 1, 1], { mata: 1.04, alisWarna: '#a3772a', iris: '#4a7391' }), kepala: { tinggi: 1.03, lebar: .97 }, raut: 'worried', gemuk: -.04, skala: .99 },
     'penerbangJet67-lepas': { ...J67, ...lepas, nama: 'Penerbang jet 1972, tanpa helm', kulit: '#ecc0a0', rambut: '#8d8780', gaya: 'cepak', tangan: null, wajah: wjh([1.25, 1.2, 1.4], { kerut: .8, cukur: .8, alisWarna: '#7d776e', mata: .9 }), kepala: { lebar: 1.02 }, raut: 'worried', gemuk: .04 },
     penerbangJet95: { ...J95, nama: 'Penerbang jet 1995', kulit: '#efc3a2', rambut: '#6b4526', gaya: 'cepak', wajah: wjh([1, 1, 1], { mata: 1, alis: 1.1, iris: '#4d7355' }), kepala: { rahang: .1 }, skala: 1 },
     'penerbangJet95-lepas': { ...J95, ...lepas, nama: 'Penerbang jet 1995, tanpa helm', kulit: '#efc3a2', rambut: '#6b4526', gaya: 'cepak', tangan: null, wajah: wjh([1.1, 1.1, 1.35], { mata: 1, cukur: .7, alis: 1.1, iris: '#4d7355', alisWarna: '#5a3a20' }), kepala: { rahang: .1 }, raut: 'worried', skala: 1 },
+    // 073: dua orang berbaju nelayan di sampan (satu Amerika, satu Vietnam)
+    'nelayanVietnam-1': { ...NELAYAN, nama: 'Penyamar nelayan Vietnam (1)', kulit: '#edc4a4', rambut: '#5a3a26', gaya: 'acak', baju: '#43454c', kaos: '#43454c', celana: '#34353a', topi: 'caping', warnaTopi: '#cdb27a', wajah: wjh([1, 1.05, 1.3], { mata: .95, cukur: .9, iris: '#4a7391' }), kepala: { rahang: .08, lebar: .97 }, raut: 'stern', gemuk: -.06, skala: .99 },
+    'nelayanVietnam-2': { ...NELAYAN, nama: 'Penyamar nelayan Vietnam (2)', kulit: '#dca878', rambut: '#1a1412', gaya: 'cepak', baju: '#5b4a3a', kaos: '#5b4a3a', celana: '#33302c', topi: 'caping', warnaTopi: '#c3a468', wajah: wjh([1.2, .85, .9], { mata: .93, mataY: .9 }), kepala: { tinggi: .97 }, raut: 'stern', gemuk: -.05, skala: .955 },
+    // 071: dokter gigi yang jadi dokter bedah lapangan
+    dokterLapangan44: { ...DOKTER, nama: 'Dokter lapangan 1944', lengan: 'gulung', topi: null },
+    'dokterLapangan44-helm': { ...DOKTER, nama: 'Dokter lapangan 1944, berhelm', topi: 'helm', warnaHelm: '#5b5f3e', raut: 'stern' },
+    // 075: tiga awak pesawat kargo
+    'awakKargo03-1': { ...KARGO, nama: 'Kapten kargo 2003', kulit: '#f0c8ac', rambut: '#4a3222', gaya: 'rapi', wajah: wjh([1.05, 1.1, 1.35], { mata: .96, alis: 1.2, cukur: .5, iris: '#4d7355' }), kepala: { rahang: .14 }, raut: 'stern', gemuk: .02, skala: 1.01 },
+    'awakKargo03-2': { ...KARGO, nama: 'Kopilot kargo 2003', kulit: '#f4d3bc', rambut: '#b8862e', gaya: 'cepak', lengan: 'gulung', wajah: wjh([.95, 1, 1.25], { mata: 1.03, alisWarna: '#a3772a', iris: '#4a7f96' }), kepala: { tinggi: 1.04, lebar: .96 }, raut: 'worried', gemuk: -.05, skala: 1.03 },
+    'awakKargo03-3': { ...KARGO, nama: 'Juru mesin kargo 2003', kulit: '#edc4a4', rambut: '#8d8780', gaya: 'pinggir', baju: '#dfe4e6', dasi: null, wajah: wjh([1.35, 1.2, 1.4], { mata: .9, kerut: .8, alisWarna: '#7d776e' }), kepala: { lebar: 1.05, rahang: .12 }, kumis: '#8d8780', bentukKumis: 'sikat', raut: 'worried', gemuk: .12, skala: .98 },
   };
   for (const k in TOKOH) if (RG.RESEP[k]) throw new Error('orang-cerita: nama sudah dipakai: ' + k);
   Object.assign(RG.RESEP, TOKOH);
-  root.YTOrangCerita = { TOKOH, TOPI };
+
+  // ---------- pasukan baru: orangnya diracik mesin pasukan, jadi tidak ada yang kembar ----------
+  const PP = root.YTPasukanPerang, JAKET = { bawah: 60, atas: 96, lebar: .07, belah: .8, tebal: 1 }, LORENG = { pola: 'kamuflase', warnaPola: '#5b6846', warnaPola2: '#7a6446' };
+  const PASUKAN = {
+    penerjunJerman44: { nama: 'Penerjun Jerman', zaman: '1944', asal: 'eropa', kumis: 0, janggut: 0, senjata: [['senapan'], ['karabin'], ['senapan']], seragam: { atasan: 'kemeja', baju: '#9a966e', celana: '#666d70', kaos: '#59615c', kulitnya: '#26201d', kanvas: '#7a7458', kantong: false, tangan: '#2a2624', sepatu: '#1f1b1b', topi: 'penerjun', warnaTopi: '#69715c' },
+      ubah: [{ ...LORENG, rok: { ...JAKET, ...LORENG, ulang: 18 } }, { baju: '#78826a', rok: JAKET, warnaTopi: '#5f675a' }, { ...LORENG, warnaTopi: '#7a7a5e', rok: { ...JAKET, ...LORENG, ulang: 18 } }], tugas: { 0: ['pemimpin', { ransel: false }], 5: ['medis', { ransel: false }], 8: ['pengintai'] } },
+    perdamaian61: { nama: 'Penjaga perdamaian', zaman: '1961', asal: 'eropa', kumis: 2, janggut: 0, senjata: [['senapan'], ['karabin'], ['senapan']], seragam: { atasan: 'kemeja', baju: '#c4ab7a', celana: '#b89e6c', kaos: '#d9cda8', kulitnya: '#6b5236', kanvas: '#a8925f', kantong: true, ransel: false, tangan: null, sepatu: '#2c2320', topi: 'baret', warnaTopi: '#86b4d6' },
+      ubah: [{}, { lengan: 'gulung', topi: 'helm', warnaHelm: '#8db8d6' }, { lengan: 'gulung' }, { topi: 'helm', warnaHelm: '#8db8d6' }, { lengan: 'pendek', celanaPendek: true, kausKaki: '#b8a678', solSepatu: '#1a1615' }], tugas: { 0: ['pemimpin'], 3: ['radio', { ransel: true }], 6: ['medis', { ransel: false }] } },
+    pelaut88: { nama: 'Pelaut Amerika', zaman: '1988', asal: 'campur', kumis: 2, janggut: 0, senjata: [], seragam: { atasan: 'kemeja', baju: '#8ea6bf', celana: '#2f3c55', kaos: '#eceae2', masuk: true, celanaPanjang: true, kulitnya: '#1f1d1f', kantong: false, ransel: false, tangan: null, sepatu: '#1a1819', topi: 'pelindung', warnaTopi: '#26324c' },
+      ubah: [{}, { lengan: 'gulung' }, { topi: 'helm', warnaHelm: '#8a9196' }, { topi: '', lengan: 'gulung' }, { topi: 'helm', warnaHelm: '#8a9196', lengan: 'gulung' }], tugas: { 7: ['radio', { ransel: false }] } },
+  };
+  for (const k in PASUKAN) { if (PP.PASUKAN[k]) throw new Error('orang-cerita: pasukan sudah ada: ' + k); PP.PASUKAN[k] = PASUKAN[k]; PP.rekrut(k, PP.ISI); }
+  root.YTOrangCerita = { TOKOH, TOPI, PASUKAN };
 })(typeof window !== 'undefined' ? window : globalThis);

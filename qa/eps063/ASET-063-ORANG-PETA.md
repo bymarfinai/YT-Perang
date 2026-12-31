@@ -1,5 +1,5 @@
 # Penerbang jet dan peta 063 (31 Des 2026)
-**Menunggu persetujuan user (Gerbang 1).** Jangan dipasang ke adegan dulu. Lembar: `penerbang-jet.jpg`, `peta.jpg`.
+**Disetujui user (31 Des 2026).** Pratinjau adegannya tetap harus disetujui dulu. Lembar: `penerbang-jet.jpg`, `peta.jpg`.
 
 ## Penerbang jet (063, 073, 077)
 `engine/orang-cerita.js`, dari cetakan infantri yang sama, jadi semua gerak dan barang di tangan bisa dipakai.

@@ -158,7 +158,7 @@
     for (const s of new Set(C.asal)) { C.kulit[s] = putar(ASAL[s].kulit); C.rambut[s] = putar(ASAL[s].rambut); } return kartu[kk] = C; }
 
   function orang(k, n) {   // n mulai 1
-    const p = P[k]; if (!p) throw new Error('pasukan-perang: pasukan tidak ada: ' + k); const g = Math.floor((n - 1) / 12), i = (n - 1) % 12, C = regu(k, g), a = pengacak((BASIS[k] ^ Math.imul(n, 2654435761)) >>> 0), pilih = L => L[Math.floor(a() * L.length)], antara = (x, y) => bulat2(x + (y - x) * a());
+    const p = P[k]; if (!p) throw new Error('pasukan-perang: pasukan tidak ada: ' + k); BASIS[k] ??= benihDari(k); const g = Math.floor((n - 1) / 12), i = (n - 1) % 12, C = regu(k, g), a = pengacak((BASIS[k] ^ Math.imul(n, 2654435761)) >>> 0), pilih = L => L[Math.floor(a() * L.length)], antara = (x, y) => bulat2(x + (y - x) * a());
     const as = C.asal[i], A = ASAL[as], rb = parseInt(C.kulit[as][i].slice(3, 5), 16) < 125 ? GELAP[(i + g) % 4] : C.rambut[as][i], [tg, ot] = (p.tugas || {})[i] || ['biasa'], T = TUGAS[tg], u = p.ubah[(i + g) % p.ubah.length], tua = T.tua || C.tua[i], uban = tua && a() < .75, warna = uban ? pilih(['#8d8780', '#a39c92', '#7d766e']) : rb[0], alisW = uban ? '#8d8780' : rb[1];
     const muda = !tua && C.badan[i] < 0 && a() < .5, w = { hidung: A.hidung[0].map((x, e) => antara(x, A.hidung[1][e])), alis: antara(muda ? .8 : 1, 1.6), mata: antara(.88, muda ? 1.06 : .98) };
     if (alisW) w.alisWarna = alisW; if (rb[2]) w.iris = rb[2]; if (rb[3] && as !== 'nusantara' && a() < .7) w.bintik = antara(.6, 1); if (muda) w.pipi = .5; if (tua) w.kerut = antara(.6, 1); if (A.sipit) w.mataY = antara(.86, .94); if (C.cukur[i] && !C.janggut[i]) w.cukur = antara(.6, 1); if (C.luka[i]) w.luka = 1;
