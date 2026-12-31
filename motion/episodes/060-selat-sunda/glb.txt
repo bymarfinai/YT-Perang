@@ -1,0 +1,12 @@
+penjelajah-berat-menara-lumpuh-42 @2048
+penjelajah-selat-sunda-39 @1024
+penjelajah-cerobong-gabung-condong-39 @512
+perusak-kamikaze-41 @512
+kamar-peluru-meriam-besar-42 @2048
+peluru-meriam-203 @512
+peluru-latihan-152 @512
+peta-teluk-banten-42 @2048
+suar-parasut-62 @512
+pistol-suar-30 @512
+genggam-teropong-dua @512
+torpedo @512

@@ -1,0 +1,16 @@
+{
+  "no": 60,
+  "slug": "060-selat-sunda",
+  "title": "The Last Shells of the Houston",
+  "lang": "en",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Battle_of_Sunda_Strait",
+    "https://en.wikipedia.org/wiki/HMAS_Perth_(D29)",
+    "https://en.wikipedia.org/wiki/USS_Houston_(CA-30)"
+  ],
+  "status": "script",
+  "voice": "Kokoro am_michael (gratis), motion/tools/vo-gratis.py; jeda 1,9 dtk untuk gerak lambat sesudah 'four torpedoes hit her,'",
+  "vo_pending": false,
+  "note": "Naskah: docs/NASKAH-060-062.md, dipotong sampai 'Flares.' karena user minta 50 detik saja (31 Des 2026).",
+  "fix": {}
+}
