@@ -1,4 +1,4 @@
-# 069: papan versi Claude, 50 detik (Tahap 1, 31 Des 2026)
+# 069: papan versi Claude, 50 detik (Tahap 1 dan 2, 31 Des 2026)
 
 Rencana per adegan, kamera, dan orang: `rencana.md`. Lanjutannya: `lanjut.md`.
 
@@ -14,3 +14,6 @@ Rencana per adegan, kamera, dan orang: `rencana.md`. Lanjutannya: `lanjut.md`.
 - `resep kamera` yang memakai `benda` membaca letak benda dari frame sebelumnya: benda diam harus diberi `pos` waktu dibuat.
 - `g0(...T1P)` ikut mengirim arah hadap sebagai tinggi: orang melayang 26 cm.
 - `campur` ke klip lain pada orang yang memakai `pegang` membuat lengannya mulur (KERUT).
+- `Campur.redam()` hanya menurunkan suara keringnya; gemanya tetap lewat. Kalau narator masih kalah: `C.g *= C.tekan` sebelum `simpan()` (naik dari 10,9 ke 12,3 dB).
+- Ganti klip saat berdiri ke `turun` membuat orang meloncat 0,68 m: campur dulu 0,4 detik (`campur: ['turun', 0, k]`) sambil tingginya ikut turun.
+- `cek-alur` tidak mengenali resep kamera yang dibungkus fungsi: tulis `RK.nama({...})` langsung di daftar kamera.

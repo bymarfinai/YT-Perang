@@ -52,5 +52,14 @@
   "benda": "tanpa nama (BoxGeometry #1d1108, 36)",
   "gerak": "⚔merunduk-siaga",
   "besar": false
+ },
+ {
+  "kunci": "radio|lengan bawah|aset < radio-lapangan|tripo:make_a_call_02",
+  "no": 15,
+  "adegan": "radio",
+  "bagian": "lengan bawah",
+  "benda": "aset < radio-lapangan",
+  "gerak": "tripo:make_a_call_02",
+  "besar": true
  }
 ]

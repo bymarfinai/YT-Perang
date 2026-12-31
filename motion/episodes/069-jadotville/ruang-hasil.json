@@ -1,6 +1,6 @@
 {
  "skala": 1,
- "sidik": "7662ef6abfbaead582aa0c1705236eb7edf56b06e6075d3f6cc045190a240319",
+ "sidik": "d26c39f3cc68e6cf6ef33ead2e8f2cb8e22660340e0b9fd6f16df4c253067c09",
  "adegan": [
   {
    "ad": "1 kepung",
@@ -176,6 +176,23 @@
    "tekuk": 0,
    "masuk": [],
    "tangan": {}
+  },
+  {
+   "ad": "11 tahan",
+   "orang": "a6",
+   "gerak": "diam",
+   "ok": true,
+   "x": 0.642,
+   "y": 0.07,
+   "z": 0.312,
+   "ry": -1.571,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {
+    "kanan": 0.009682688107656434,
+    "kiri": 0
+   }
   }
  ]
 }

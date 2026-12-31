@@ -177,6 +177,41 @@
      ]
     }
    }
+  ],
+  "topi2": [
+   "tripo:standing_relax",
+   0,
+   5,
+   "sad",
+   8,
+   {
+    "pegang": {
+     "tanganRight": [
+      -0.07,
+      1.2,
+      0.25
+     ],
+     "tanganLeft": [
+      0.06,
+      1.14,
+      0.25
+     ]
+    }
+   }
+  ],
+  "kagetb": [
+   "tripo:frightened",
+   0,
+   3,
+   "shock",
+   12
+  ],
+  "takutb": [
+   "tripo:afraid",
+   0,
+   3,
+   "takut",
+   12
   ]
  },
  "orang": {
@@ -301,7 +336,8 @@
    "klip": [
     "topi",
     "lari",
-    "toleh"
+    "toleh",
+    "kagetb"
    ]
   },
   "m2": {
@@ -311,8 +347,9 @@
     "ransel": false
    },
    "klip": [
-    "topi",
-    "lari"
+    "topi2",
+    "lari",
+    "takutb"
    ]
   },
   "m3": {
@@ -323,7 +360,8 @@
    },
    "klip": [
     "topi",
-    "lari"
+    "lari",
+    "takutb"
    ]
   },
   "m4": {
@@ -333,8 +371,9 @@
     "ransel": false
    },
    "klip": [
-    "topi",
-    "lari"
+    "topi2",
+    "lari",
+    "kagetb"
    ]
   }
  }

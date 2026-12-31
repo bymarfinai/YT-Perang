@@ -22,6 +22,8 @@ pegang(SM, 'Right', titik, sumbu, {tebal: .018});   // 4. menggenggam gagang; su
 raih(SM, 'Left', titik, {jari, telapak, siku});     //    menyentuh atau menyangga
 ```
 - `pegang`/`raih` mengembalikan kekurangan jangkauan (meter). Di atas 0,03 = tidak sampai: ulangi `ukur-ruang`, jangan digeser dengan kira-kira.
+- Gagang telepon radio: `RAIH.gagang(RADIO, bagianGagang, A, 'Right')` sesudah `A.pose()`; kembaliannya titik kabel.
+- Ribuan orang dari jauh atau dari atas: kit `pengepung`, `lautanOrang(3000, {baju}).susun(w, i => [x, y, z, hadap])`.
 - `SM.jalan('jalan', t, {x, z, ry, mulai})` berjalan tanpa selip · `SM.maju('jalan', t)` jarak tempuh · `SM.sembunyi()` · `SM.tulang('RightHand')` letak tulang · `SM.kepala(false)` kamera dari matanya sendiri.
 - `nunduk(SM, angguk, geleng)` · `pijak(SM, 'Right', titik)` kaki di anak tangga · `rangkak(SM, klip, {x, z, ry, d})`.
 - Raut sebagai jadwal supaya berpindah halus: `raut: [[0, 'stern'], [3.2, 'shock']]` (detik = `T_NOW`). Lampu tepi di frame itu: `tepi: {warna, kuat}` atau `0`.

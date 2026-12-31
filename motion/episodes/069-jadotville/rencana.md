@@ -16,11 +16,11 @@ Narator berhenti di "…until our last bullet is spent." (kata terakhir selesai 
 | 4 | and you're running out of water. So how long can you last? ✓ | detail | botol air yang sudah kosong | dioper bertiga → dibalik, cuma setetes | 3,6 | di tanah, menengadah ke orang terakhir | botol air | botol berpindah tangan → dibalik di atas lensa, setetes jatuh, muka kecewa | botol terbalik dengan satu tetes | lensaTanah | padang-siang |
 | 5 | It's September nineteen sixty one, in the Congo. ✓ | peta meja | satu pin kecil yang jauh dari pangkalan | seluruh Katanga → satu kota dikepung | 3,5 | rendah di atas peta | - | peta kosong → pin menancap, pion pengepung menutup sekelilingnya | pin di tengah lingkaran pion | baru: peta di meja, belum ada resepnya | - |
 | 6 | You're Irish soldiers, and the UN sent you to this little town to keep the peace. ✓ | dari dalam truk | kota tambang kecil yang tenang | bak truk penuh orang → satu-satu melompat, kota terbuka | 5,3 | di dalam bak, lewat pintu belakang | bak truk | punggung bak gelap berisi orang → bak kosong, kota kelihatan, mereka jalan ke sana | prajurit di udara, kota di belakangnya | lewatCelah | padang-siang |
-| 7 | They attack in the morning, while a lot of you are at church, ✓ | muka ke belakang | barisan yang berdoa sambil memegang baret | menunduk khusyuk → semua kepala tersentak menoleh | 3,3 | di belakang lilin di meja, sejengkal dari apinya | baret di dada | menunduk, lilin menyala → api lilin padam kena angin ledakan, semua menoleh, satu mulai lari | semua muka menoleh ke satu sisi | baru: lilin di depan lensa, barisan muka di belakangnya | padang-fajar |
+| 7 | They attack in the morning, while a lot of you are at church, ✓ | muka ke belakang | barisan yang berdoa sambil memegang baret | menunduk khusyuk → semua kepala tersentak menoleh | 3,3 | di belakang lilin di meja, sejengkal dari apinya | baret di dada | menunduk, lilin menyala → api lilin padam kena angin ledakan, semua tersentak dan baretnya jatuh | baret-baret jatuh dari tangan | baru: lilin di depan lensa, barisan muka di belakangnya | padang-fajar |
 | 8 | out in the open. ✓ | benda ke lensa | baret yang tertinggal di rumput | terinjak lari → tinggal baret dan debu | 1,5 | di rumput, di samping jalur lari | - | orang berlari ke arah kita → lewat di atas lensa, peluru meletupkan tanah di belakangnya | sepatu di atas lensa | bendaKeLensa | padang-fajar |
 | 9 | But your commander, Pat Quinlan, already made you dig trenches. ✓ | potongan | lubang yang makin dalam | selutut → lewat kepala | 4,1 | tegak lurus ke irisan tanah | sekop | parit selutut, Quinlan menunjuk dari atas → parit lebih dalam dari kepala mereka | orang di dalam tanah, Quinlan di atas | potongan | padang-siang |
 | 10 | So you jump in, ✓ | lensa tanah | orang melompati lensa masuk parit | langit kosong → parit terisi | 1,1 | di dasar parit, menengadah | senapan | parit kosong → dua orang mendarat di kiri kanan lensa | badan di udara di atas lensa | lensaTanah | padang-siang |
-| 11 | and you hold them off, day after day. ✓ | tunggang laras | penembak senapan mesin yang makin lelah | siang → malam → siang | 2,2 | di atas laras, melihat balik ke penembaknya | dua gagang senapan mesin | selongsong sedikit → selongsong menumpuk, langit berganti malam lalu siang lagi, mukanya makin lelah | kilat laras di langit malam | tungganLaras | padang-siang |
+| 11 | and you hold them off, day after day. ✓ | tunggang laras | penembak senapan mesin yang makin lelah | siang → malam → siang | 2,2 | di atas laras, melihat balik ke penembaknya | dua gagang senapan mesin | temannya terus memasukkan sabuk; selongsong sedikit → selongsong menumpuk, langit berganti malam lalu siang lagi, mukanya makin lelah | kilat laras di langit malam | tungganLaras | padang-siang |
 | 12 | Then a jet shows up, and it's theirs. ✓ | di dalam parit | jet yang menyapu tepat di atas parit | titik → memenuhi layar | 2,3 | di dasar parit, melihat memanjang | senapan | jet kecil di ujung parit, satu orang lari ke arah kita → perut jet menutup layar, tembakannya menyusuri bibir parit, mereka merunduk | jet besar tepat di atas dua helm | baru: menyusur parit, kamera mendongak mengikuti jet lalu turun lagi | padang-siang |
 | 13 | And it bombs your trucks. ✓ | benda melayang | truk yang terangkat ledakan | truk utuh → terangkat, terbakar | 3,5 | rendah di belakang truk, dekat roda | - | dua truk utuh → satu terangkat pelan, lalu yang kedua meledak | truk di udara di atas bola api | baru: rendah di samping truk yang terangkat, belum ada resepnya | padang-siang |
 | 14 | Help is on the way, but it gets stopped at a bridge. Twice. ✓ | dari atas | iringan truk bantuan di jembatan | maju → tertahan → mundur, dua kali | 3,7 | tegak lurus di atas jembatan | - | iringan masuk jembatan → ledakan di depannya, mundur; maju lagi, ledakan lagi, mundur lagi | truk pertama di jembatan, ledakan di depannya | tegakLurus | padang-siang |
@@ -43,9 +43,13 @@ Narator berhenti di "…until our last bullet is spent." (kata terakhir selesai 
 | a7 | 6 | turun | luas (melompat ke luar lewat belakang bak yang terbuka; berdirinya di bak diukur) | - |
 | a3 | 6 | turun | luas (melompat ke luar lewat belakang bak yang terbuka; berdirinya di bak diukur) | - |
 | m1 | 7 | topi | luas | baret |
-| m2 | 7 | topi | luas | baret |
+| m2 | 7 | topi2 | luas | baret |
 | m3 | 7 | topi | luas | baret |
-| m4 | 7 | topi | luas | baret |
+| m4 | 7 | topi2 | luas | baret |
+| m1 | 7 | kagetb | luas | - |
+| m2 | 7 | takutb | luas | - |
+| m3 | 7 | takutb | luas | - |
+| m4 | 7 | kagetb | luas | - |
 | m1 | 8 | lari | luas | - |
 | m2 | 8 | lari | luas | - |
 | k1 | 9 | tunjuk | luas | - |
@@ -55,6 +59,7 @@ Narator berhenti di "…until our last bullet is spent." (kata terakhir selesai 
 | a3 | 10 | lompat | luas | - |
 | a4 | 10 | lompat | luas | - |
 | a4 | 11 | mesin + pegang | sempit: pos-karung-pasir berdiri[0] | gagang senapan mesin |
+| a6 | 11 | diam + raih | sempit: pos-karung-pasir berdiri[0] | sabuk peluru |
 | a1 | 12 | siaga + pegang senapan | sempit: parit-lurus berdiri[0] | senapan |
 | a2 | 12 | siaga + pegang senapan | sempit: parit-lurus berdiri[0] | senapan |
 | a1 | 13 | kaget | luas | senapan |

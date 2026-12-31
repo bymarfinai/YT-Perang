@@ -1,15 +1,274 @@
-{"orang": {},
+{
+ "orang": {},
  "adegan": [
- {"ad": "1 kepung", "orang": "a1", "gerak": "tembak", "tempat": "parit-lurus", "dekat": [0, 0.46], "hadap": 0, "geser": 0.35, "putar": 15, "lantai": 0.60, "turun": 0},
- {"ad": "1 kepung", "orang": "a2", "gerak": "tembak", "tempat": "parit-lurus", "dekat": [1.4, 0.46], "hadap": 0, "geser": 0.35, "putar": 15, "lantai": 0.60, "turun": 0},
- {"ad": "3 peluru", "orang": "a3", "gerak": "ambil", "tempat": "peti-peluru", "dekat": [-0.1, 0.46], "hadap": 180, "geser": 0.3, "putar": 20, "lantai": -0.96, "turun": 0.15, "kanan": {"titik": [-0.1, 0.21, 0.08]}},
- {"ad": "3 peluru", "orang": "a4", "gerak": "ambil", "tempat": "peti-peluru", "dekat": [-0.3, -0.46], "hadap": 0, "geser": 0.3, "putar": 20, "lantai": -0.96, "turun": 0.15, "kanan": {"titik": [-0.3, 0.21, -0.09]}},
- {"ad": "6 truk", "orang": "a3", "gerak": "toleh", "tempat": "truk-angkut-50", "dekat": [0.35, -2.7], "hadap": 180, "geser": 0.3, "putar": 20, "lantai": 1.31, "turun": 0},
- {"ad": "6 truk", "orang": "a7", "gerak": "toleh", "tempat": "truk-angkut-50", "dekat": [-0.35, -2.2], "hadap": 180, "geser": 0.3, "putar": 20, "lantai": 1.31, "turun": 0},
- {"ad": "11 tahan", "orang": "a4", "gerak": "mesin", "tempat": [{"kunci": "pos-karung-pasir"}, {"kunci": "senapan-mesin-air-12", "x": 0, "y": 0.885, "z": 0.62}], "dekat": [0, -0.14], "hadap": 0, "geser": 0.2, "putar": 10, "lantai": 0.07, "turun": 0.1, "kanan": {"titik": [-0.045, 1.30, 0.19], "sumbu": [0, 1, 0], "tebal": 0.014}, "kiri": {"titik": [0.045, 1.30, 0.19], "sumbu": [0, 1, 0], "tebal": 0.014}},
- {"ad": "12 jet", "orang": "a1", "gerak": "siaga", "tempat": "parit-lurus", "dekat": [-0.9, 0.0], "hadap": 0, "geser": 0.3, "putar": 40, "lantai": 0.13, "turun": 0},
- {"ad": "12 jet", "orang": "a2", "gerak": "siaga", "tempat": "parit-lurus", "dekat": [0.9, 0.0], "hadap": 0, "geser": 0.3, "putar": 40, "lantai": 0.13, "turun": 0},
- {"ad": "15 radio", "orang": "k1", "gerak": "telpon", "tempat": "parit-lurus", "dekat": [0, 0.1], "hadap": 90, "geser": 0.3, "putar": 40, "lantai": 0.13, "turun": 0},
- {"ad": "16 tutup", "orang": "a1", "gerak": "bidik", "tempat": "parit-lurus", "dekat": [-1.2, 0.46], "hadap": 0, "geser": 0.35, "putar": 15, "lantai": 0.60, "turun": 0},
- {"ad": "16 tutup", "orang": "a2", "gerak": "bidik", "tempat": "parit-lurus", "dekat": [1.2, 0.46], "hadap": 0, "geser": 0.35, "putar": 15, "lantai": 0.60, "turun": 0}
- ]}
+  {
+   "ad": "1 kepung",
+   "orang": "a1",
+   "gerak": "tembak",
+   "tempat": "parit-lurus",
+   "dekat": [
+    0,
+    0.46
+   ],
+   "hadap": 0,
+   "geser": 0.35,
+   "putar": 15,
+   "lantai": 0.6,
+   "turun": 0
+  },
+  {
+   "ad": "1 kepung",
+   "orang": "a2",
+   "gerak": "tembak",
+   "tempat": "parit-lurus",
+   "dekat": [
+    1.4,
+    0.46
+   ],
+   "hadap": 0,
+   "geser": 0.35,
+   "putar": 15,
+   "lantai": 0.6,
+   "turun": 0
+  },
+  {
+   "ad": "3 peluru",
+   "orang": "a3",
+   "gerak": "ambil",
+   "tempat": "peti-peluru",
+   "dekat": [
+    -0.1,
+    0.46
+   ],
+   "hadap": 180,
+   "geser": 0.3,
+   "putar": 20,
+   "lantai": -0.96,
+   "turun": 0.15,
+   "kanan": {
+    "titik": [
+     -0.1,
+     0.21,
+     0.08
+    ]
+   }
+  },
+  {
+   "ad": "3 peluru",
+   "orang": "a4",
+   "gerak": "ambil",
+   "tempat": "peti-peluru",
+   "dekat": [
+    -0.3,
+    -0.46
+   ],
+   "hadap": 0,
+   "geser": 0.3,
+   "putar": 20,
+   "lantai": -0.96,
+   "turun": 0.15,
+   "kanan": {
+    "titik": [
+     -0.3,
+     0.21,
+     -0.09
+    ]
+   }
+  },
+  {
+   "ad": "6 truk",
+   "orang": "a3",
+   "gerak": "toleh",
+   "tempat": "truk-angkut-50",
+   "dekat": [
+    0.35,
+    -2.7
+   ],
+   "hadap": 180,
+   "geser": 0.3,
+   "putar": 20,
+   "lantai": 1.31,
+   "turun": 0
+  },
+  {
+   "ad": "6 truk",
+   "orang": "a7",
+   "gerak": "toleh",
+   "tempat": "truk-angkut-50",
+   "dekat": [
+    -0.35,
+    -2.2
+   ],
+   "hadap": 180,
+   "geser": 0.3,
+   "putar": 20,
+   "lantai": 1.31,
+   "turun": 0
+  },
+  {
+   "ad": "11 tahan",
+   "orang": "a4",
+   "gerak": "mesin",
+   "tempat": [
+    {
+     "kunci": "pos-karung-pasir"
+    },
+    {
+     "kunci": "senapan-mesin-air-12",
+     "x": 0,
+     "y": 0.885,
+     "z": 0.62
+    }
+   ],
+   "dekat": [
+    0,
+    -0.14
+   ],
+   "hadap": 0,
+   "geser": 0.2,
+   "putar": 10,
+   "lantai": 0.07,
+   "turun": 0.1,
+   "kanan": {
+    "titik": [
+     -0.045,
+     1.3,
+     0.19
+    ],
+    "sumbu": [
+     0,
+     1,
+     0
+    ],
+    "tebal": 0.014
+   },
+   "kiri": {
+    "titik": [
+     0.045,
+     1.3,
+     0.19
+    ],
+    "sumbu": [
+     0,
+     1,
+     0
+    ],
+    "tebal": 0.014
+   }
+  },
+  {
+   "ad": "12 jet",
+   "orang": "a1",
+   "gerak": "siaga",
+   "tempat": "parit-lurus",
+   "dekat": [
+    -0.9,
+    0.0
+   ],
+   "hadap": 0,
+   "geser": 0.3,
+   "putar": 40,
+   "lantai": 0.13,
+   "turun": 0
+  },
+  {
+   "ad": "12 jet",
+   "orang": "a2",
+   "gerak": "siaga",
+   "tempat": "parit-lurus",
+   "dekat": [
+    0.9,
+    0.0
+   ],
+   "hadap": 0,
+   "geser": 0.3,
+   "putar": 40,
+   "lantai": 0.13,
+   "turun": 0
+  },
+  {
+   "ad": "15 radio",
+   "orang": "k1",
+   "gerak": "telpon",
+   "tempat": "parit-lurus",
+   "dekat": [
+    0,
+    0.1
+   ],
+   "hadap": 90,
+   "geser": 0.3,
+   "putar": 40,
+   "lantai": 0.13,
+   "turun": 0
+  },
+  {
+   "ad": "16 tutup",
+   "orang": "a1",
+   "gerak": "bidik",
+   "tempat": "parit-lurus",
+   "dekat": [
+    -1.2,
+    0.46
+   ],
+   "hadap": 0,
+   "geser": 0.35,
+   "putar": 15,
+   "lantai": 0.6,
+   "turun": 0
+  },
+  {
+   "ad": "16 tutup",
+   "orang": "a2",
+   "gerak": "bidik",
+   "tempat": "parit-lurus",
+   "dekat": [
+    1.2,
+    0.46
+   ],
+   "hadap": 0,
+   "geser": 0.35,
+   "putar": 15,
+   "lantai": 0.6,
+   "turun": 0
+  },
+  {
+   "ad": "11 tahan",
+   "orang": "a6",
+   "gerak": "diam",
+   "tempat": [
+    {
+     "kunci": "pos-karung-pasir"
+    },
+    {
+     "kunci": "senapan-mesin-air-12",
+     "x": 0,
+     "y": 0.885,
+     "z": 0.62
+    }
+   ],
+   "dekat": [
+    0.72,
+    0.25
+   ],
+   "hadap": -90,
+   "geser": 0.3,
+   "putar": 35,
+   "lantai": 0.07,
+   "turun": 0.1,
+   "kanan": {
+    "titik": [
+     0.27,
+     1.22,
+     0.44
+    ]
+   },
+   "kiri": {
+    "titik": [
+     0.3,
+     1.14,
+     0.33
+    ]
+   }
+  }
+ ]
+}
