@@ -1,19 +1,18 @@
-# 070: Tahap 1 selesai (31 Des 2026), menunggu Tahap 2
+# 070: Tahap 2 selesai (31 Des 2026), menunggu nilai user
 
-Branch `claude/charming-darwin-1hrz96`, belum masuk `main`. Baca: `motion/PANDUAN.md`, berkas ini, `rencana.md`.
-Container baru: PANDUAN §1, `motion/tools/siapkan.sh 070-tujuh-provinsi`, `python3 motion/tools/ep-urai.py 070-tujuh-provinsi`.
+Branch `claude/charming-darwin-1hrz96`, belum masuk `main`. Pratinjau privat: https://claude.ai/artifact/BJx2fnmpEaG9EJpXgQkQ1P
+Baca: `motion/PANDUAN.md`, berkas ini, `rencana.md`. Container baru: PANDUAN §1, `motion/tools/siapkan.sh 070-tujuh-provinsi`, `python3 motion/tools/ep-urai.py 070-tujuh-provinsi`.
 
 ## Sudah
-- 16 adegan ditulis semua, 50,9 detik, narator Kokoro am_michael. Ukuran badan 100% (1,76 m) di semua adegan; ruang 16/16 MUAT.
-- Cek tembus: NEMBUS 0. Titik rusak 0 dari 204 frame. Tangan di tali, gelas, batang kapstan, dan roda kemudi sampai ke bendanya (sisa jarak paling besar 2,9 cm, gelas adegan 8). Tangan di kunci morse (10) dan kertas (14) belum diukur, hanya dilihat di potret.
-- Gerak lambat 16%.
+- 16 adegan, 50,9 detik, narator Kokoro am_michael, efek suara `sfx.py` terpasang.
+- Gerbang: GAGAL 0. NEMBUS 0. Tangan di kunci morse dan kertas pesan diukur: jarak paling jauh 0,1 cm.
+- Kelemahan Tahap 1 (adegan 1, 7, 10, 13, 14) dibetulkan.
 
-## Belum (Tahap 2)
-- Efek suara, gerbang penuh, lembar gerak, pratinjau.
-- Ucapan "Surabaya" di suara narator belum didengar orang.
-- KAKU: tokoh utama adegan 1 (badan cuma condong), dua teman di belakangnya. KERUT: satu teman di adegan 7 detik 20,4 (di tepi layar).
-- Dilihat di potret, belum dibetulkan: detik 41,5 pesawat terlalu dekat sampai bentuknya susah dibaca; adegan 10 kunci morse hampir tertutup tangan; adegan 7 detik 20,2 muka terpotong di kiri; adegan 13 kapal penghadang berjejer jadi satu garis.
-- Resep yang juga dipakai 056 dan yang bernilai rendah di episode lama: lihat keluaran `cek-alur.py`.
+## Belum
+- LEMAH, user yang memutuskan: 2 pesawat (7% layar berubah, batas 13%); 5 peta (1%, batas 7%); 10 morse (2%); 12 enam (5%).
+- Narator kalah dari efek di 8 dari 147 kata, paling jauh "You" detik 26,6 dan "the" detik 25,7.
+- Ucapan "Surabaya" (detik 32,4) belum didengar orang.
+- Adegan 13: tiga kapal sudah terpisah dan berasap, tapi masih kecil di cakrawala.
 
 ## Gerak yang kurang (sudah dilaporkan ke user, adegan memakai gerak terdekat)
 | KURANG | Dipakai | Badan | Tangan | Benda | Tempat |

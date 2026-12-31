@@ -179,3 +179,8 @@ def baku_tembak(C, a, z, v=1., b=1):  # 059: seluruh barisan menembak bersamaan,
 def pintu_didobrak(C, t, v=1., b=1): C(t, gedebuk(b, 88, .10), v, 0, .2, 'pintu didobrak'); C(t + .01, derit_engsel(.5, b + 1, 210), .6 * v, 0, .15)   # 059: pintu kayu atau bambu didobrak dari luar, engselnya mencicit
 def menara_angin(C, a, z, v=.75, b=1):  # 059: di atas menara kayu, angin dan tiang yang berderit pelan
     C(a, angin(z - a, b, .8), v, 0, .08, 'angin menara'); [C(a + .3 + 2. * i, derit_kayu(.7, b + 1 + i, 34 + 6 * (i % 2)), .85 * v, (-.2, .2)[i % 2], .2, 'menara berderit') for i in range(max(1, int((z - a) / 2.)))]
+def kapstan(C, a, z, v=1., b=1):  # 070: beberapa orang mendorong batang kapstan, gerigi berdetak, rantai jangkar terseret
+    L = z - a; C(a, derit_kayu(L, b, 38), v, 0, .12, 'batang kapstan'); C(a + .05, langkah_regu(max(2, int(L / .28)), .28, b + 1, 8), v, 0, .08); C(a + .15, seret(L * .8, b + 2, 'logam', .7), .55 * v, .3, .12, 'rantai jangkar')
+    [C(a + .2 + .21 * i, denting(b + 3 + i, (520, 1240, 1990), .09), .55 * v, .2, .12, 'gerigi') for i in range(int((L - .2) / .21))]
+def remas_kertas(C, t, v=1., p=0., b=1): C(t, kertas(b, .55), 1.3 * v, p, .04, 'kertas diremas'); C(t + .15, kertas(b + 1, .45), 1.1 * v, p, .04)   # 070
+def gelas_beradu(C, t, v=1., p=0., b=1): C(t, denting(b, (2350, 3900, 5200, 7100), .45), .85 * v, p, .2, 'gelas beradu'); C(t + .03, denting(b + 1, (2600, 4300, 6100), .4), .5 * v, p, .2)   # 070

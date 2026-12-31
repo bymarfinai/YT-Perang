@@ -41,6 +41,7 @@ raih(SM, 'Left', titik, {jari, telapak, siku});     //    menyentuh atau menyang
 | `alam(MD, {…})`, `AL.jejakLangkah`, `AL.kawah`, `AL.tanam` | tanah, jejak, kawah, pohon (kepala `alam.js` kalau adegannya di darat) |
 
 `kecil.js` (dari 059, belum dinilai): `bayanganPesawat()` menyapu tanah · `percikLogam(q, x, y, z)` gembok ditembak · `campurPal(a, b, k)` suasana berpindah di dalam satu adegan. Belum dimuat otomatis: salin fungsinya ke adegan.
+`kain.js` (dari 070, belum dinilai): `kain(G, k, w, rebah, arah)` kain digenggam, melayang, rebah di lantai · `remas(geo, asal, k)` kertas bertulisan diremas. Belum dimuat otomatis, salin ke adegan. Bunyinya di `racikan.py`: `kapstan`, `remas_kertas`, `gelas_beradu`.
 
 Padang rumput tinggi tempat orang sembunyi: `AL.rumput({titik: [[x, z, tinggi, lebar 1..4], …]})` (contoh: `padang()` di 059). Orang tiarap butuh rumput sekitar 1 m.
 
