@@ -13,7 +13,7 @@ Ini daftar saja: belum ada aset yang dibuat atau diubah. Kalau sebuah aset sudah
 
 ## 1. Ringkasan
 
-154 kebutuhan: **68 siap**, **22 perlu turunan**, **11 mendekati**, **53 belum ada**. Satu baris bisa berisi beberapa benda, dan kebutuhan yang sama di dua episode dihitung dua kali.
+154 kebutuhan: **69 siap**, **22 perlu turunan**, **11 mendekati**, **52 belum ada**. Satu baris bisa berisi beberapa benda, dan kebutuhan yang sama di dua episode dihitung dua kali.
 
 | Episode | Siap | Turunan | Mendekati | Belum |
 |---|---|---|---|---|
@@ -23,7 +23,7 @@ Ini daftar saja: belum ada aset yang dibuat atau diubah. Kalau sebuah aset sudah
 | 063 · Pardo's Push | 3 | 1 | 1 | 3 |
 | 064 · Kapal selam Thrasher | 3 | 1 | 0 | 2 |
 | 065 · Dua B-17 yang menempel | 2 | 2 | 0 | 1 |
-| 066 · Lanzerath Ridge | 5 | 3 | 0 | 3 |
+| 066 · Lanzerath Ridge | 6 | 3 | 0 | 2 |
 | 067 · USS William D. Porter | 5 | 0 | 1 | 3 |
 | 068 · Saburō Sakai | 4 | 0 | 0 | 4 |
 | 069 · Pengepungan Jadotville | 4 | 1 | 1 | 3 |
@@ -168,7 +168,7 @@ Kapal lawan jangan digambar tenggelam.
 | Kain putih | Perlu turunan | dari `genggam-bendera-polos`: sekarang bergaris kuning-putih |
 | Penerjun Jerman | Perlu turunan | dari `jerman44`: helm tanpa bibir dan baju lompat |
 | Pagar kawat ladang | Perlu turunan | dari `kawat-berduri-tiang`: sekarang bentuknya rintangan perang |
-| Lubang perlindungan bersalju | Belum ada | atap kayu gelondong, celah tembak |
+| Lubang perlindungan bersalju | Siap (31 Des 2026, menunggu dinilai user) | `lubang-perlindungan-salju-44`; atapnya bisa disembunyikan |
 | Peluit | Belum ada | benda kecil; suaranya sudah ada |
 | Peta Belgia | Belum ada | buat baru |
 
@@ -210,7 +210,7 @@ Presiden cukup dari belakang.
 | Parit, radio, truk | Siap | `parit-*`, `radio-lapangan`, `truk-angkut-50` |
 | Pesawat pulang | Siap | `angkut-dua-tingkat-52` |
 | Penjaga perdamaian 1961 | Perlu turunan | dari pasukan `baret`: baju khaki, topi biru muda polos |
-| Jet Fouga | Mendekati | `jet-latih-hidung-bulat-62`: ekornya biasa, bukan ekor V, dan catnya oranye |
+| Jet Fouga | Mendekati | `jet-latih-hidung-bulat-62`: ekornya biasa, bukan ekor V, dan catnya oranye. Cukup untuk 069: adegan 6 hanya memperlihatkan bayangannya, jadi Fouga tidak dibuat baru |
 | Bangunan kota tambang | Belum ada | buat baru |
 | Botol air | Belum ada | buat baru |
 | Peta Kongo | Belum ada | buat baru |
@@ -318,7 +318,7 @@ Badan pesawat polos.
 | Pasukan | Siap | `gurunModern`, `pejuangGunung` |
 | Karung pasir | Siap | `pos-karung-pasir`, `tembok-karung-lurus` |
 | Jip penuh lubang | Perlu turunan | dari `jip-lapis-baja-05` |
-| Bangunan pos batu dan kayu | Belum ada | versi utuh dan hangus |
+| Bangunan pos batu dan kayu | Belum lengkap: utuh sudah (31 Des 2026, menunggu dinilai user), hangus belum | `pos-batu-kayu-lembah`; pintu bergerak, atap bisa disembunyikan |
 | Lembah curam | Belum ada | buat baru |
 | Denah pos | Belum ada | bagian yang bisa menyala dan gelap satu-satu |
 | Helm modern lepas | Belum ada | delapan buah di atas karung |
