@@ -1,0 +1,16 @@
+{
+  "no": 68,
+  "slug": "068-saburo-sakai",
+  "title": "Six Hundred Miles Home",
+  "lang": "en",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Saburō_Sakai",
+    "https://pacificwrecks.com/people/veterans/jones/index.html",
+    "https://historynet.com/samurai-of-the-air/"
+  ],
+  "status": "script",
+  "voice": "Kokoro am_michael (gratis), motion/tools/vo-gratis.py; jeda 2,2 dtk untuk gerak lambat",
+  "vo_pending": false,
+  "note": "Naskah: docs/NASKAH-063-070.md. Dipotong sampai 'and you try.' atas permintaan user (31 Des 2026, 50 detik).",
+  "fix": {}
+}
