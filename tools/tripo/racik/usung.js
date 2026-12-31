@@ -226,5 +226,6 @@ window.__racik = window.__racik || {};
       { const [P, ar] = paha('Right'); pegang(K, 'Right', P, [0, -1, 0], ar, { siku: [-.6, -.4, -.6], kepal: .2, tebal: .02 }); }
       let kr = 0; if (w > 0) kr = pegang(K, 'Right', K.V(0, MT + .15 + gy, C.z), [1, 0, 0], [.12, .05, 1], { w, tebal: .022, mundur: .085, siku: [-.7, -1, -.2], kepal: .6 * K.sst(1.05, 1.3, t) * (1 - K.sst(2.7, 2.95, t)), busur: [-.06, .1, -.08] });
       if (b) K.putarAsal(PI, C); K.pg = { Right: w }; return { sisa: 0, kurang: kr }; }, meta, { putaran: 0 }); };
+  window.__RKtangan = { siap, pegang, kepal, kepala, atasDiam, kotak, silinder, qArah, QX, QZ, sg, SISI, vek, masukDiri, jauh };   // dipakai rebah.js
   for (const f of ['usung', 'rakit', 'celah', 'kokpit', 'perahu', 'palka', 'oper', 'jabatDuduk']) { const g = RK[f]; RK[f] = o => { jauh.Left = jauh.Right = 0; const r = g(o); r.catat = 'lengan kurang ' + SISI.map(s => (jauh[s] * 100).toFixed(1) + '@' + (jauh['t' + s] ?? 0).toFixed(1)).join('/') + ' cm'; return r; }; }
 })();

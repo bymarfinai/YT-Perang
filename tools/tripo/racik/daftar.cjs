@@ -2,7 +2,7 @@
    nama klip: [berkas resep di racik/, fungsi di window.__racik, opsi, klip bahan tambahan selain walk + idle] */
 const r = (f, fn, o = {}, bahan = [], info) => [f, '__racik.' + fn, o, bahan, info];
 const Pk = (k, f, ok = true) => (nama, catatan) => ({ k, nama, catatan: catatan + ' Racikan tanpa kredit (racik/' + f + '), ' + (ok ? 'disetujui user (' + (ok === true ? '27 Des 2026' : ok) + ').' : 'belum disetujui user.') });   // ok: kelompok 1–7 disetujui 27 Des 2026
-const P = Pk('lokomosi', 'pindah.js'), PD = Pk('diam', 'duduk.js'), PS = Pk('sosial', 'dua.js'), PB = Pk('benda', 'benda.js'), PK = Pk('kendaraan', 'kendaraan.js'), PN = Pk('ngobrol', 'ngobrol.js'), PJ = Pk('kerja', 'kerja.js'), P8 = Pk('naskah', 'tolong.js'), P9 = Pk('usung', 'usung.js', '31 Des 2026');
+const P = Pk('lokomosi', 'pindah.js'), PD = Pk('diam', 'duduk.js'), PS = Pk('sosial', 'dua.js'), PB = Pk('benda', 'benda.js'), PK = Pk('kendaraan', 'kendaraan.js'), PN = Pk('ngobrol', 'ngobrol.js'), PJ = Pk('kerja', 'kerja.js'), P8 = Pk('naskah', 'tolong.js'), P9 = Pk('usung', 'usung.js', '31 Des 2026'), P10 = Pk('rebah', 'rebah.js', false);
 module.exports = {
   jalan_mundur: r('pindah.js', 'mundur', {}, [], P('jalan mundur', 'Melangkah mundur 32 cm per langkah, bola kaki mendarat dulu, lengan berayun kecil. Berulang di tempat, laju di `laju`.')),
   geser_kiri: r('pindah.js', 'samping', { arah: 'kiri' }, [], P('melangkah ke samping kiri', 'Kaki kiri menjauh 28 cm, kaki kanan menyusul (1 dtk per langkah). Berulang di tempat, laju di `laju` (m per klip).')),
@@ -107,4 +107,14 @@ module.exports = {
   oper_botol_b: r('usung.js', 'oper', { peran: 'b', botol: true }, [], P9('mengoper botol (selang-seling)', 'Pasangan oper_botol_a, beda setengah putaran.')),
   jabat_duduk_a: r('usung.js', 'jabatDuduk', { peran: 'a' }, [], P9('berjabat tangan sambil duduk', 'Duduk berhadapan dengan meja kecil di antara, tangan kanan bertemu di atas meja, digoyang, dilepas. 4 dtk. Pasangannya jabat_duduk_b (naskah 068).')),
   jabat_duduk_b: r('usung.js', 'jabatDuduk', { peran: 'b' }, [], P9('berjabat tangan sambil duduk (pasangan)', 'Pasangan jabat_duduk_a, dari kursi seberang.')),
+  // kelompok 10: tiarap dan ruang sempit (paket 2 docs/GERAK-060-077.md)
+  tembak_tiarap: r('rebah.js', 'tembak', {}, [], P10('tiarap menembak senapan mesin ringan', 'Tiarap di belakang papan bercelah, dua tangan di senapan mesin ringan berkaki dua, dua rentetan. Berulang 2 dtk; senapan dan papan ada di klip.')),
+  tembak_tiarap_turun: r('rebah.js', 'tembak', { turun: true }, [], P10('berhenti menembak, kepala turun ke lengan', 'Lanjutan tembak_tiarap: tangan kiri melepas senapan, lengan dilipat di atas popor, dahi turun ke lengan. 2,4 dtk.')),
+  merayap_celah: r('rebah.js', 'merayapCelah', {}, [], P10('merayap di celah 60 cm', 'Merayap rata, siku dan lutut bergantian, badan dan kepala tetap di bawah langit-langit 60 cm. Berulang 1,5 dtk, 18 cm per putaran.')),
+  sembunyi_diam: r('rebah.js', 'sembunyi', { mode: 'diam' }, [], P10('tiarap bersembunyi, radio di dada', 'Tiarap, tangan kanan menekan radio ke dada, tangan kiri di tanah, kepala menunduk, napas pelan. Berulang 4 dtk.')),
+  sembunyi_menoleh: r('rebah.js', 'sembunyi', { mode: 'menoleh' }, [], P10('tiarap bersembunyi, menoleh', 'Dari sembunyi_diam: menoleh ke kiri, lalu ke kanan, lalu kembali. 3,4 dtk.')),
+  sembunyi_angkat: r('rebah.js', 'sembunyi', { mode: 'angkat' }, [], P10('radio dari dada ke mulut', 'Peralihan sembunyi_diam ke sembunyi_bisik. 1,2 dtk.')),
+  sembunyi_bisik: r('rebah.js', 'sembunyi', { mode: 'bisik' }, [], P10('tiarap berbisik ke radio', 'Tiarap bertumpu di siku, radio di depan mulut, tangan kiri menutupi mulut. Berulang 4 dtk.')),
+  sembunyi_turun: r('rebah.js', 'sembunyiTurun', {}, [], P10('radio dari mulut ke dada', 'Peralihan sembunyi_bisik ke sembunyi_diam. 1,2 dtk.')),
+  bertahan_rel: r('rebah.js', 'bertahanRel', {}, [], P10('terluka, bertahan di rel', 'Setengah rebah di geladak, tangan kiri memegang rel tengah (tinggi 52 cm), tangan kanan menekan perut; sesekali mengencang karena nyeri. Berulang 4 dtk.')),
 };
