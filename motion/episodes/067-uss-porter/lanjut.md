@@ -1,28 +1,23 @@
-# 067: berhenti di titik potong memori sesudah Tahap 1 (31 Des 2026)
+# 067: Tahap 2 selesai, menunggu user melihat pratinjau (31 Des 2026)
 
-Branch `claude/ecstatic-pascal-dsco6y`. Menunggu user melihat lembar potret. Belum ada pratinjau, efek suara, atau gerbang.
-Container baru: PANDUAN §1, `motion/tools/siapkan.sh 067-uss-porter`, `python3 motion/tools/ep-urai.py 067-uss-porter`, lalu Tahap 2 di PANDUAN §3.
+Branch `claude/ecstatic-pascal-dsco6y`. Pratinjau privat: https://claude.ai/artifact/Km2hPtVr4czBGZxerncr6T (perbarui di alamat yang sama, sesudah user setuju).
+Container baru: PANDUAN §1, `motion/tools/siapkan.sh 067-uss-porter`, `python3 motion/tools/ep-urai.py 067-uss-porter`.
 
-## Yang jadi
-- 17 adegan kasar, 51,2 dtk, semua kejadian kunci sudah kelihatan. Rencana cocok dengan kode (`cek-alur.py`).
-- `ukur-ruang.cjs`: 10/10 muat. **Ukuran badan 1,60 m untuk semua orang di semua adegan**, jangan diubah.
-- `cek-tembus.cjs`: NEMBUS 0, tangan tidak sampai 0.
-- Gerak yang kurang di library: tidak ada. Tidak ada adegan yang menunggu gerak.
+## Hasil cek
+- Gerbang: GAGAL 0. Sekali penuh, lalu sebagian untuk adegan yang diubah sesudahnya (6, 7, 8, 9, 11, 13, 14, 16). NEMBUS 0.
+- Suara (`PLAFON=.88 motion/tools/suara.sh 067-uss-porter`): narator di atas efek, median 13,5 dB; 5 dari 141 kata di bawah 0 dB; sampel pecah 0. Terlemah: "You" di 0,4 dtk (peluncuran torpedo).
+- Lembar gerak dilihat untuk semua adegan kecuali 5 (peta) dan 9 (bidik), yang baru dilihat di potret diam.
+- Ukuran badan 1,60 m untuk semua orang di semua adegan, jangan diubah.
 
-## Yang belum bagus (kerjakan di Tahap 2)
-| Adegan | Masalah |
+## LEMAH, menunggu keputusan user
+| Adegan | Temuan |
 |---|---|
-| 1 | lengan satu pelaut (klip `kaget`) menutup mukanya sendiri di akhir adegan |
-| 9 | kapal presiden di lingkaran bidik masih pucat, kontrasnya kurang |
-| 12 | juru radio tersenyum di awal (`neutral`), padahal suasananya tegang |
-| 13 | separuh muka juru lampu tertutup badan lampu; cahaya belum meledak ke lensa |
-| 14 | ujung pensil berjarak dari huruf yang sedang muncul |
-| 15 | kepalan menutup separuh muka tepat di "grab" |
-| 16 | mulut di awal terbaca seperti tersenyum |
-| 17 | jejak torpedo baru kelihatan sekitar satu detik terakhir dan masih tipis |
-| 1, 7, 8, 13, 16 | cek menandai KAKU (kepala dan tangan hampir diam). Di adegan 1 sengaja (membeku), sisanya perlu gerak kecil |
-| 7 | cek menandai telapak kaki presiden 14 cm di atas permukaan: belum diperiksa apakah pas di pijakan kursi rodanya |
+| 2, 3, 5, 9 | gambar awal dan akhirnya mirip (7%, 10%, 12%, 1% layar berubah; batas 13%) |
+| 6 | yang bergerak hampir hanya kamera; orang di geladak cuma 2% tinggi layar |
+| 11 | orang 6% tinggi layar, dilihat dari atas |
+
+Catatan lain: kaki presiden 14 cm di atas permukaan menurut cek (di pijakan kursi roda, dari belakang tidak kelihatan). Kepalan menutup sebagian muka sekitar setengah detik di adegan 15 sebelum gagang direbut.
 
 ## Belum
-- `sfx.py` dan suara, gerbang, lembar gerak, pratinjau.
-- Gerak per detik belum dilihat; yang dinilai baru potret diam.
+- Suara belum didengar telinga orang; baru diukur.
+- MP4 belum dirender (menunggu user setuju).

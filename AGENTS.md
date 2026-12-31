@@ -126,7 +126,7 @@ Aturan memakainya ada di `motion/PANDUAN.md`; di sini hanya alat dan letaknya. A
 | **Pustaka bunyi** (158, disetujui user 27 Des, jangan diubah tanpa izin) | `suara.py`, `suasana.py`, `racikan.py`, `bahan.py` + `assets/bunyi/orang.npz`; nilai `motion/resep/nilai-suara.json`; halaman dengar `motion/resep/pratinjau-suara.py` |
 | Kit dunia: `laut`, `langit`, `alam`, `efek`, `medan`, `vegetasi`, `lingkungan`, `genang`, `bawahlaut`, `salju` (`alam` dan `efek` disetujui user 26 Des: wajib untuk luar ruang dan ledakan) | `motion/kit/*.js`; contoh `motion/episodes/uji-alam` |
 | Kit **cuaca** (30 Des 2026, **belum dinilai user**, jangan dipasang ke episode dulu): hujan, petir, badai laut, debu, badai pasir, permukaan basah, tetes di kaca; 5 resep suasana dan 11 bunyi | `motion/kit/cuaca.js`, `cuaca.py`; panggung uji `motion/resep/uji-cuaca.src` |
-| Kit lain: `drama` (gerak lambat, rel kamera, peluru), `raih` (tangan), `tentara`, `seri`, `forma`, `meja`, `tokoh` | `motion/kit/*.js`, cara pakai di kepala berkas |
+| Kit lain: `drama` (gerak lambat, rel kamera, peluru), `raih` (tangan), `tentara`, `seri`, `forma`, `meja`, `tokoh`, `samar`, `isyarat` (kilau lampu sandi, lingkaran bidik, papan tulis dan pensil; dari 067) | `motion/kit/*.js`, cara pakai di kepala berkas |
 | Tangan memegang, duduk di kemudi | `{duduk: …}` / `{pegang: …}` di `tentara.json`, dipanggang `tools/tripo/panggang-tokoh.cjs` |
 | Narator Inggris gratis (Kokoro) dan waktu per kata | `vo-gratis.py`, `sejajar-vo.py`; **model Kokoro di luar repo** |
 | **Render MP4** (20–40 menit, bisa dilanjutkan kalau terputus) | `siapkan.sh <EP>`, lalu `render-mp4.py <EP> --pekerja 4` → `output/mp4/`; **MP4 tidak di-commit** |

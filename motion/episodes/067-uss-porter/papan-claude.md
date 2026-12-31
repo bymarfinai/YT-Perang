@@ -1,4 +1,4 @@
-# 067: papan versi Claude, 50 detik (Tahap 1, 31 Des 2026)
+# 067: papan versi Claude, 50 detik (31 Des 2026)
 
 Dibuat dari nol; versi 067 yang lama tidak dibuka. Rencana per adegan, kamera, dan orang: `rencana.md`. Lanjutannya: `lanjut.md`.
 
@@ -16,3 +16,8 @@ Dibuat dari nol; versi 067 yang lama tidak dibuka. Rencana per adegan, kamera, d
 - `isi-radio`: isinya ada di dalam simpul `Scene`, jadi menyembunyikan badan tanpa gagang harus per mesh (`RDI._sisa`).
 - `uTorp` hampir tidak kelihatan kalau kamera dekat air; di penutup ditambah gumpalan putih di sepanjang jejak.
 - `ukur-ruang.cjs` mogok (`YTMukaTripo is not defined`) kalau `mukaHidup` menyala; alatnya sudah dibetulkan.
+- Kaget: raut 'stern', 'teriak', dan 'sakit' dari dekat terbaca menyeringai; yang terbaca kaget cuma 'shock' sejak frame pertama.
+- Pensil: hitung dari ujung huruf dan posisi jari yang sebenarnya (`papanTulis` di `motion/kit/isyarat.js`), jangan ditempel ke tangan.
+- `EFEK.air` dilihat dari atas tampak seperti ledakan api dengan cincin; untuk kecipak torpedo dari atas pakai gumpalan putih sendiri.
+- Label yang masih menyala saat potong terbawa ke adegan berikutnya: matikan 0,5 dtk sebelum potong.
+- `cek-gerak.cjs --lembar` untuk semua adegan sekaligus kehabisan waktu: beri nama adegannya, pakai `--cepat --kerja 4`.
