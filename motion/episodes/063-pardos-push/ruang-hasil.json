@@ -1,9 +1,26 @@
 {
  "skala": 1,
- "sidik": "7389e63737748c9d5ce1a46e5d50bb4259d77114363252ee3e36152d2792021e",
+ "sidik": "0c0e2540beaa3de06c39447bbd620a85742243dfbceaa79258b9e813926cc80c",
  "adegan": [
   {
    "ad": "2 pilot",
+   "orang": "pd",
+   "gerak": "setir",
+   "ok": true,
+   "x": 0,
+   "y": 0.14,
+   "z": -0.042,
+   "ry": -0.008,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {
+    "kanan": 0,
+    "kiri": 0
+   }
+  },
+  {
+   "ad": "4 tanya",
    "orang": "pd",
    "gerak": "setir",
    "ok": true,

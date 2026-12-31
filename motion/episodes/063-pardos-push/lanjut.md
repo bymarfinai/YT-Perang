@@ -13,7 +13,7 @@ Container baru: PANDUAN §1, `motion/tools/siapkan.sh 063-pardos-push`, `python3
 - Kait menempel di kaca: jet Pardo di `TEMPEL` (0, −2,865, −13,50) dari jet Aman. Kalau angka ini diubah, kait lepas dari kaca.
 
 ## Tahap 2
-- Gerbang: GAGAL 0, LEMAH 5 (4 dan 5 orang kecil; 5 dan 8 awal sama dengan akhir; 16 kaku). Sengaja tidak dibetulkan sendiri, user yang memutuskan.
+- Pratinjau 1: GAGAL 0, LEMAH 5. **Revisi 1** (https://claude.ai/artifact/FDq8dEd7Sae6kofCy1365e) membetulkan kelimanya atas permintaan user: GAGAL 0, LEMAH 0. Rincian di `papan-claude.md`.
 - Lembar gerak dilihat untuk adegan 9, 12, 13, 14, 17, 18; yang lain dilihat lewat potret.
 - Belum: MP4 (hanya kalau diminta), didengar telinga manusia.
 

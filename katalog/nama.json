@@ -75,6 +75,7 @@
     "055:tembak": ["Berdiri menembakkan senapan mesin samping", "menembak pengebom"],
     "063:setir": ["Pilot jet duduk memegang tongkat kemudi", "kokpit terbang jet tempur"],
     "063:setir2": ["Pilot jet mendorong tuas gas", "kokpit gas maju jet"],
+    "063:lindung": ["Pilot jet mengangkat tangan kiri melindungi muka", "kokpit kaca pecah berlindung jet"],
     "063:takut": ["Pilot jet kaget sambil memegang tongkat", "kokpit takut kaget jet"],
     "063:jagaB": ["Orang kursi belakang jet berpegangan", "awak belakang radar navigator jet"],
     "059:bangun": ["Mencoba bangun dari duduk lalu jatuh duduk lagi", "lemah sakit tawanan kursi"],

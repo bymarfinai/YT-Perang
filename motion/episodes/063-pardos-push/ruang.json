@@ -67,6 +67,46 @@
    }
   },
   {
+   "ad": "4 tanya",
+   "orang": "pd",
+   "gerak": "setir",
+   "tempat": "kokpit-jet-dua-awak-67",
+   "dekat": [
+    0,
+    -0.06
+   ],
+   "hadap": 0,
+   "lantai": 0.14,
+   "geser": 0.14,
+   "putar": 5,
+   "kanan": {
+    "titik": [
+     0,
+     0.628,
+     0.24
+    ],
+    "sumbu": [
+     0,
+     1,
+     0
+    ],
+    "tebal": 0.018
+   },
+   "kiri": {
+    "titik": [
+     0.325,
+     0.895,
+     0.13
+    ],
+    "sumbu": [
+     1,
+     0,
+     0
+    ],
+    "tebal": 0.018
+   }
+  },
+  {
    "ad": "2 pilot",
    "orang": "wb",
    "gerak": "jagaB",

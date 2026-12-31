@@ -21,3 +21,10 @@ Dibuat dari nol; versi 063 lama tidak dibuka. Rencana per adegan, kamera, dan or
 - Cek KAKU menghitung kepala dan tangan relatif ke badan, jadi badan yang condong (`condong`) tidak terhitung. Di adegan 16 kepala Pardo mundur 17 cm tapi tetap tercatat 1,3 cm.
 - Kaca depan dari luar: kamera rendah menutup mata oleh rangka kaca, kamera samping penuh menutup kait. Yang dipakai: serong .55 dengan jarak .95.
 - Hutan, awan, ledakan antipesawat, jejak, dan nyala nosel dipanen ke `motion/kit/udara.js`.
+
+## Revisi 1 (31 Des 2026, user: "betulin yg lemah")
+- 4: kamera pindah dari mata pilot ke balik bahu Pardo; helmnya di layar, ekor jet Aman menggantung di atasnya.
+- 5: sesudah judul, kamera menukik sampai kanopi Pardo memenuhi layar. Jet hijau di atas hutan hijau dari jauh terbaca sama oleh alat dan mata.
+- 8: lingkaran jangkauan bensin. Awalnya menyentuh tanker, lalu menyusut dan berhenti tepat di silang. Jari-jari lingkaran ini gambaran, bukan angka dari sumber.
+- 16: tangan kiri Pardo terangkat melindungi muka (`lindung`), tetap berwaktu gerak lambat.
+- Suara tidak diubah.
