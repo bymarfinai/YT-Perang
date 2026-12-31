@@ -1,4 +1,4 @@
-# 068: papan versi Claude, sekitar 50 detik (Tahap 1, 31 Des 2026)
+# 068: papan versi Claude, sekitar 50 detik (31 Des 2026)
 
 Dibuat dari nol; versi 068 lama tidak dibuka. Rencana per adegan, kamera, dan orang: `rencana.md`. Lanjutannya: `lanjut.md`.
 
@@ -11,3 +11,5 @@ Dibuat dari nol; versi 068 lama tidak dibuka. Rencana per adegan, kamera, dan or
 - Senapan itu jangan didongakkan lebih dari sekitar 15 derajat: tangan penembak tidak sampai.
 - `ukur-ruang.cjs` dulu berhenti dengan galat kalau `mukaHidup` menyala; sudah dibetulkan di alatnya.
 - Adegan kokpit dari samping (`kaca`): kulit luar pesawat disembunyikan dan badan pesawat dipotong lewat jarak dekat kamera.
+- Pesawat yang mendekat dari jauh harus dijajarkan ke garis mata lewat kaca bidik, bukan ke sumbu pesawat; kalau tidak, semuanya di luar lingkaran bidik.
+- Sesudah kilat gerak lambat, langit adegan 12 terlalu putih kalau palet siang dipakai penuh; terangnya diturunkan 0,5 detik pertama.

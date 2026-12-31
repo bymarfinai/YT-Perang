@@ -1,22 +1,18 @@
-# 068: keadaan sesudah Tahap 1 (31 Des 2026)
+# 068: keadaan sesudah Tahap 2 (31 Des 2026)
 
-Branch `claude/intelligent-bell-2m8qoc`. Tahap 1 selesai, belum dilihat user, belum ada pratinjau, belum di `main`.
+Branch `claude/intelligent-bell-2m8qoc`. Pratinjau 1 sudah terkirim (artefak privat), menunggu nilai user. Belum di `main`, belum dirender MP4.
 Container baru: PANDUAN §1, `motion/tools/siapkan.sh 068-saburo-sakai`, `python3 motion/tools/ep-urai.py 068-saburo-sakai`, lalu lanjut di `output/mf/068-saburo-sakai/ep.src`.
 
 ## Sudah
-- 16 adegan, sekitar 50 dtk, narator gratis 46,7 dtk (135 kata), berhenti di "But you turn around, and you try."
-- Semua tempat orang diukur (12/12 muat). Tinggi badan: Sakai dan dua rekannya 1,60 m, dua penembak 1,70 m, ukuran 100%.
-- `cek-tembus`: NEMBUS 0, kurang jangkauan 0. Dua peringatan KAKU: `bensin` (4,9 cm dalam 4,2 dtk) dan `sakai` (3,7 cm dalam 2,7 dtk).
-- Gerak lambat sekali: 32,6–34,2 dtk, waktu peluru kena kaca.
+- 16 adegan, 50,3 dtk, narator gratis (135 kata), berhenti di "But you turn around, and you try."
+- Enam gambar lemah dari Tahap 1 dibetulkan: 1, 2/13, 5, 8, 9, 11.
+- Suara: narator di atas efek median 16,5 dB, tidak pecah. 5 dari 135 kata di bawah efek, yang terberat "You" di 0,4 dtk dan "you." di 31,8 dtk (katanya sendiri diucapkan pelan).
+- Gerbang: GAGAL 0, LEMAH 3. Tinggi badan: Sakai dan dua rekannya 1,60 m, dua penembak 1,70 m.
 - Gerak yang belum ada di library: tidak ada.
 
-## Belum (Tahap 2)
-- Efek suara, isi yang lebih kaya, lembar gerak, gerbang penuh, pratinjau.
-- Yang masih lemah di gambar:
-  1. `bensin`: jam bensin menutupi muka, dan orangnya hampir diam.
-  2. `delapan`: delapan pesawat kecil sekali dan langitnya pucat.
-  3. `kabur` dan `gelap`: gambarnya hampir kosong waktu kaburnya penuh; memang direncanakan, tapi perlu dicek saat bergerak.
-  4. `kaca`: separuh bawah gambar cuma lantai gelap, tangan Sakai kurang jelas.
-  5. `tembak`: lubang kaca hanya kelihatan di tepi atas.
-  6. `bomber`: di awal adegan laras menutupi sebagian muka penembak.
-- Resep `susurLaras` dan `mundurUngkap` bernilai rendah di episode lama; perhatikan di lembar gerak.
+## LEMAH, menunggu keputusan user (jangan dibetulkan sendiri)
+- 6 `peta` dan 10 `arah`: awal mirip akhir (10% dan 11%, batas 13%).
+- 14 `tarik`: orangnya cuma 4% tinggi layar (batas 6%).
+
+## Belum
+- Lembar gerak otomatis (`cek-gerak.cjs --lembar`) tidak selesai dalam batas waktu; diganti potret rapat adegan 1, 2, 4, 7, 10–14, 16.
