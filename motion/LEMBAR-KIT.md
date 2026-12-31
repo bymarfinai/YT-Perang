@@ -69,4 +69,6 @@ CUACA.atur(t, {hujan: .8, petir: [[6.35, .55, 2.7]], angin: [5, 2]});  // petir 
 | `mundurUngkap` · `bendaKeLensa` | mundur dari detail · benda lewat dekat lensa | `detail`, `arah`, `jarak` · `jalur`, `lewat`, `jam` |
 | `mataPelaku` · `potongan` | dari mata pelakunya · dalam dan luar sekaligus | `kepala`, `lihat` · `pusat`, `normal`, `jarak` |
 
+**Kaki tidak meluncur dan napas dingin** (`/*@KIT tapak*/`, sesudah `tentara` dan `efek`; asal 066): `jalanTapak(A, pasang, lama, {klip})` untuk gerak campuran (kaget lalu lari, berputar sambil jalan), dihitung sekali di `siapkan()`; `uap(A, w, benih, kuat)` = uap napas. Orang bersenapan yang membungkuk atau bergoyang: `RAIH.tekukSenapan`, bukan `tekuk` (tangannya terlepas).
+
 Shot baru: `rel([[t, [p], [s], fov], …])`. Lewat dekat kepala atau dinding = kamera di dalam benda: itu kesalahan nomor satu di 055.

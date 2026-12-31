@@ -179,3 +179,8 @@ def baku_tembak(C, a, z, v=1., b=1):  # 059: seluruh barisan menembak bersamaan,
 def pintu_didobrak(C, t, v=1., b=1): C(t, gedebuk(b, 88, .10), v, 0, .2, 'pintu didobrak'); C(t + .01, derit_engsel(.5, b + 1, 210), .6 * v, 0, .15)   # 059: pintu kayu atau bambu didobrak dari luar, engselnya mencicit
 def menara_angin(C, a, z, v=.75, b=1):  # 059: di atas menara kayu, angin dan tiang yang berderit pelan
     C(a, angin(z - a, b, .8), v, 0, .08, 'angin menara'); [C(a + .3 + 2. * i, derit_kayu(.7, b + 1 + i, 34 + 6 * (i % 2)), .85 * v, (-.2, .2)[i % 2], .2, 'menara berderit') for i in range(max(1, int((z - a) / 2.)))]
+def langkah_salju(C, a, z, v=.9, b=1, laju=.5, p=0.):      # 066: satu orang melangkah di salju, remukan pendek tiap tapak
+    t, i = a, 0
+    while t < z: C(t, tutup(saring(der(.17, b + i), 500, 5200, 1) * turun(.17, .05, .02), .012, .05), v, p + (-.12, .12)[i % 2], .03); C(t, gedebuk(b + 60 + i, 82, .05), .55 * v, p, .03); t += laju * (1 + .06 * np.sin(i * 2.1)); i += 1
+def senapan_berat(C, a, z, v=1., b=1, p=0.): C(a, senapan(z - a, b, 9., 1.25), v, p, .20, 'senapan mesin berat'); C(a, saring(senapan(z - a, b + 1, 9., 1.4), None, 260), .55 * v, p, .1); selongsong(C, a + .25, .20 * v, b + 2, int((z - a) * 6), .16)   # 066: senapan mesin berat dari sebelah penembaknya, dentum rendah dan selongsong jatuh
+def peluru_salju(C, t, v=.7, p=0., b=1): C(t, tutup(saring(der(.32, b), 300, 4200, 1) * turun(.32, .07, .003), .001, .1), v, p, .10); C(t, gedebuk(b + 1, 70, .07), .7 * v, p, .08)   # 066: satu peluru menghantam salju
