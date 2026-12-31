@@ -13,7 +13,7 @@ Ini daftar saja: belum ada aset yang dibuat atau diubah. Kalau sebuah aset sudah
 
 ## 1. Ringkasan
 
-153 kebutuhan: **64 siap**, **22 perlu turunan**, **12 mendekati**, **55 belum ada**. Satu baris bisa berisi beberapa benda, dan kebutuhan yang sama di dua episode dihitung dua kali.
+154 kebutuhan: **64 siap**, **23 perlu turunan**, **12 mendekati**, **55 belum ada**. Satu baris bisa berisi beberapa benda, dan kebutuhan yang sama di dua episode dihitung dua kali.
 
 | Episode | Siap | Turunan | Mendekati | Belum |
 |---|---|---|---|---|
@@ -23,7 +23,7 @@ Ini daftar saja: belum ada aset yang dibuat atau diubah. Kalau sebuah aset sudah
 | 063 · Pardo's Push | 3 | 1 | 1 | 3 |
 | 064 · Kapal selam Thrasher | 3 | 1 | 0 | 2 |
 | 065 · Dua B-17 yang menempel | 2 | 2 | 0 | 1 |
-| 066 · Lanzerath Ridge | 5 | 2 | 0 | 3 |
+| 066 · Lanzerath Ridge | 5 | 3 | 0 | 3 |
 | 067 · USS William D. Porter | 5 | 0 | 1 | 3 |
 | 068 · Saburō Sakai | 4 | 0 | 0 | 4 |
 | 069 · Pengepungan Jadotville | 4 | 1 | 1 | 3 |
@@ -164,7 +164,8 @@ Kapal lawan jangan digambar tenggelam.
 | Senapan mesin, peluru | Siap | `senapan-mesin-berat-33`, `sabuk-peluru-127`, `selongsong-senapan-berat-45` |
 | Pasukan Amerika | Siap | `amerika44` |
 | Hutan salju | Siap | `cemara-salju`, `pohon-gundul-salju` |
-| Tank, tandu, bendera putih | Siap | `tank-sedang-miring-43`, `tandu-lapangan`, `genggam-bendera-polos` |
+| Tank, tandu | Siap | `tank-sedang-miring-43`, `tandu-lapangan` |
+| Kain putih | Perlu turunan | dari `genggam-bendera-polos`: sekarang bergaris kuning-putih |
 | Penerjun Jerman | Perlu turunan | dari `jerman44`: helm tanpa bibir dan baju lompat |
 | Pagar kawat ladang | Perlu turunan | dari `kawat-berduri-tiang`: sekarang bentuknya rintangan perang |
 | Lubang perlindungan bersalju | Belum ada | atap kayu gelondong, celah tembak |
