@@ -2,7 +2,7 @@
 
 Dibuat otomatis oleh `motion/tools/pustaka-gerak.py`, jangan diedit tangan. **Pilih gerak dari sini dulu.** Memutar tulang sendiri hanya untuk yang benar-benar tidak ada, dan sebisa mungkin lewat `motion/kit/raih.js`.
 
-Ketemu 27 Des 2026: 039–053 hanya memakai 83 dari 249 gerak yang ada (`tripo:sit` saja 48 kali), lalu tiap episode masih memutar tulang sendiri sekitar 20 kali. Hasilnya gerak kaku dan mirip di semua episode.
+Ketemu 27 Des 2026: 039–053 hanya memakai 83 dari 253 gerak yang ada (`tripo:sit` saja 48 kali), lalu tiap episode masih memutar tulang sendiri sekitar 20 kali. Hasilnya gerak kaku dan mirip di semua episode.
 
 ## Cara memakai
 
@@ -95,7 +95,7 @@ Kaget sambil memegang senapan (`⚔tripo-kaget-*`, disetujui user): `docs/GERAK-
 | `tripo:flee_01` | kabur 1 | 2 | 1,6 / 1,4 / 0,7 / 1,8 |
 | `tripo:flee_02` | kabur 2 |  | 10,8 / 0,6 / 0,9 / 2,9 · berpindah 10,3 |
 | `tripo:climb` | memanjat naik | 6 | 3,0 / 0,5 / 0,9 / 3,2 · berpindah 2,4 |
-| `tripo:jump_down` | lompat turun | 2 | 2,3 / 0,5 / 0,5 / 2,6 · berpindah 1,6 |
+| `tripo:jump_down` | lompat turun | 3 | 2,3 / 0,5 / 0,5 / 2,6 · berpindah 1,6 |
 | `tripo:defeat_02` | kalah 1 |  | 0,5 / 0,6 / 0,4 / 1,8 |
 | `tripo:defeat_03` | kalah 2 (ambruk) |  | 1,2 / 1,1 / 1,8 / 2,0 · berpindah 0,7 |
 
@@ -142,12 +142,12 @@ Kaget sambil memegang senapan (`⚔tripo-kaget-*`, disetujui user): `docs/GERAK-
 | `tripo:berbaring` | berbaring dari berdiri |  | 0,5 / 1,4 / 0,4 / 1,8 · berpindah 0,4 |
 | `tripo:tidur` | tidur miring | 1 | 0,5 / 0,2 / 1,0 / 0,5 |
 | `tripo:terbaring_luka` | terbaring luka |  | 0,8 / 1,0 / 0,4 / 0,7 |
-| `tripo:idle` | berdiri diam | 51 | 0,2 / 0,2 / 0,5 / 1,8 |
+| `tripo:idle` | berdiri diam | 52 | 0,2 / 0,2 / 0,5 / 1,8 |
 | `tripo:wait` | menunggu | 3 | 0,3 / 0,2 / 0,4 / 1,8 |
 | `tripo:standing_relax` | berdiri santai | 5 | 0,2 / 0,2 / 0,5 / 1,8 |
-| `tripo:look_around` | celingak-celinguk | 23 | 0,4 / 0,2 / 0,4 / 1,8 |
+| `tripo:look_around` | celingak-celinguk | 24 | 0,4 / 0,2 / 0,4 / 1,8 |
 | `tripo:fold_arms` | lipat tangan | 5 | 0,4 / 0,2 / 0,5 / 1,8 |
-| `tripo:sit` | duduk | 63 | 0,8 / 0,2 / 0,3 / 1,5 |
+| `tripo:sit` | duduk | 64 | 0,8 / 0,2 / 0,3 / 1,5 |
 | `tripo:scratch` | peregangan |  | 0,9 / 0,5 / 0,6 / 1,8 |
 
 ### Emosi
@@ -163,7 +163,7 @@ Kaget sambil memegang senapan (`⚔tripo-kaget-*`, disetujui user): `docs/GERAK-
 | `tripo:complain_02` | mengeluh 2 |  | 0,7 / 0,5 / 0,7 / 1,8 |
 | `tripo:afraid` | takut | 14 | 0,5 / 0,2 / 0,4 / 1,8 |
 | `tripo:scared_01` | ngeri 1 | 8 | 0,4 / 0,3 / 0,4 / 1,7 |
-| `tripo:scared_02` | ngeri 2 | 2 | 0,4 / 0,2 / 0,3 / 1,7 |
+| `tripo:scared_02` | ngeri 2 | 3 | 0,4 / 0,2 / 0,3 / 1,7 |
 | `tripo:frightened` | kaget ketakutan | 11 | 0,6 / 0,4 / 0,8 / 1,8 |
 | `tripo:freaky` | gemetar aneh |  | 0,7 / 0,2 / 0,4 / 1,5 |
 | `tripo:cry` | menangis |  | 0,4 / 0,3 / 0,4 / 1,8 |
@@ -306,6 +306,15 @@ Kaget sambil memegang senapan (`⚔tripo-kaget-*`, disetujui user): `docs/GERAK-
 | `tripo:oper_botol_b` | mengoper botol (selang-seling) |  | 0,4 / 0,2 / 0,7 / 1,7 |
 | `tripo:jabat_duduk_a` | berjabat tangan sambil duduk |  | 0,6 / 0,2 / 0,4 / 1,6 |
 | `tripo:jabat_duduk_b` | berjabat tangan sambil duduk (pasangan) |  | 0,2 / 0,6 / 0,4 / 1,6 |
+
+### Terlempar dan melompat
+
+| Klip | Gerak | Dipakai | Ruang |
+|---|---|---|---|
+| `tripo:terangkat_berlutut` | terangkat dari lantai lalu jatuh berlutut |  | 0,8 / 0,4 / 0,6 / 2,0 |
+| `tripo:terhempas_samping` | terhempas ke dinding di samping |  | 0,6 / 0,2 / 0,7 / 1,8 · berpindah 0,4 |
+| `tripo:terhempas_belakang` | terhempas ke dinding di belakang |  | 0,4 / 0,8 / 0,7 / 1,8 · berpindah 0,5 |
+| `tripo:lompat_pintu` | melompat dari pintu pesawat |  | 2,2 / 0,2 / 0,5 / 1,5 · berpindah 1,4 |
 
 ### Olahraga
 

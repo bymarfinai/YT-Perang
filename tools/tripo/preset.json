@@ -12,6 +12,7 @@
   "kerja": "Kerja",
   "naskah": "Gerak naskah 055–059",
     "usung": "Menolong dan mengusung",
+    "hempas": "Terlempar dan melompat",
   "olahraga": "Olahraga",
   "hiburan": "Tari & nyanyi"
  },
@@ -147,6 +148,10 @@
     "oper_botol_b": { "k": "usung", "nama": "mengoper botol (selang-seling)", "racik": "usung.js", "catatan": "Pasangan oper_botol_a, beda setengah putaran. Racikan tanpa kredit (racik/usung.js), disetujui user (31 Des 2026)." },
     "jabat_duduk_a": { "k": "usung", "nama": "berjabat tangan sambil duduk", "racik": "usung.js", "catatan": "Duduk berhadapan dengan meja kecil di antara, tangan kanan bertemu di atas meja, digoyang, dilepas. 4 dtk. Pasangannya jabat_duduk_b (naskah 068). Racikan tanpa kredit (racik/usung.js), disetujui user (31 Des 2026)." },
     "jabat_duduk_b": { "k": "usung", "nama": "berjabat tangan sambil duduk (pasangan)", "racik": "usung.js", "catatan": "Pasangan jabat_duduk_a, dari kursi seberang. Racikan tanpa kredit (racik/usung.js), disetujui user (31 Des 2026)." },
+    "terangkat_berlutut": { "k": "hempas", "nama": "terangkat dari lantai lalu jatuh berlutut", "racik": "hempas.js", "catatan": "Lantai menghentak di detik 0,35: dua kaki lepas dari lantai, tangan terlempar, lalu jatuh di dua lutut dan dua tangan, kepala terangkat. 2,8 dtk, berakhir ditahan (naskah 062, 065, 074). Racikan tanpa kredit (racik/hempas.js), belum disetujui user." },
+    "terhempas_samping": { "k": "hempas", "nama": "terhempas ke dinding di samping", "racik": "hempas.js", "catatan": "Hentakan di detik 0,35, tersandung ke kiri, bahu kiri menghantam dinding di detik 0,74, lalu bersandar menahan diri. 2,4 dtk, berakhir ditahan; dinding di x 0,66 (naskah 062, 065, 074). Racikan tanpa kredit (racik/hempas.js), belum disetujui user." },
+    "terhempas_belakang": { "k": "hempas", "nama": "terhempas ke dinding di belakang", "racik": "hempas.js", "catatan": "Hentakan di detik 0,35, dua kaki terangkat, punggung menghantam dinding di detik 0,74, lalu melorot setengah jongkok dengan telapak di dinding. 2,4 dtk, berakhir ditahan; dinding di z −0,74 (naskah 062, 065, 074). Racikan tanpa kredit (racik/hempas.js), belum disetujui user." },
+    "lompat_pintu": { "k": "hempas", "nama": "melompat dari pintu pesawat", "racik": "hempas.js", "catatan": "Merunduk di ambang dengan tangan kanan di kusen, melangkah keluar di detik 1,45, meringkuk dengan dua tangan di dada, lalu terlentang. 3,2 dtk, berakhir ditahan; jalur jatuhnya ditulis di adegan (naskah 065). Racikan tanpa kredit (racik/hempas.js), belum disetujui user." },
   "turn": { "k": "lokomosi", "nama": "berbalik" },
   "jump": { "k": "lokomosi", "nama": "lompat" },
   "flip": { "k": "lokomosi", "nama": "salto" },

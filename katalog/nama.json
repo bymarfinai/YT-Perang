@@ -85,6 +85,10 @@
     "059:bopongB": ["Membopong orang sambil berjalan, yang dibopong", "gendong angkat luka pasangan"]
   },
   "gerakKata": {
+    "tripo:terangkat_berlutut": "terlempar terpental melayang jatuh lutut guncangan benturan pesawat kapal",
+    "tripo:terhempas_samping": "terlempar terpental bahu dinding guncangan benturan pesawat kapal",
+    "tripo:terhempas_belakang": "terlempar terpental punggung dinding guncangan benturan pesawat kapal",
+    "tripo:lompat_pintu": "terjun loncat keluar pesawat parasut bailout",
     "tripo:fire": "menembak tembak",
     "tripo:shoot": "menembak tembak jongkok",
     "tripo:dive": "tiarap melompat menghindar loncat terjun",
