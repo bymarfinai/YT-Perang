@@ -278,7 +278,7 @@ Kaget sambil memegang senapan (`⚔tripo-kaget-*`, disetujui user): `docs/GERAK-
 | `tripo:kemudi_b` | ikut menarik kemudi (penolong kanan) |  | 0,5 / 0,2 / 0,4 / 1,7 |
 | `tripo:kemudi_c` | ikut menarik kemudi (penolong kiri) |  | 0,5 / 0,2 / 0,4 / 1,7 |
 
-### Menolong dan mengusung (belum disetujui user)
+### Menolong dan mengusung
 
 | Klip | Gerak | Dipakai | Ruang |
 |---|---|---|---|

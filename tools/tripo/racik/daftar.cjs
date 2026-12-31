@@ -1,8 +1,8 @@
 /* Daftar resep gerak racikan (selain tangga biasa), dibaca tools/tripo/racik-gerak.cjs.
    nama klip: [berkas resep di racik/, fungsi di window.__racik, opsi, klip bahan tambahan selain walk + idle] */
 const r = (f, fn, o = {}, bahan = [], info) => [f, '__racik.' + fn, o, bahan, info];
-const Pk = (k, f, ok = true) => (nama, catatan) => ({ k, nama, catatan: catatan + ' Racikan tanpa kredit (racik/' + f + '), ' + (ok ? 'disetujui user (27 Des 2026).' : 'belum disetujui user.') });   // ok: kelompok 1–7 disetujui 27 Des 2026
-const P = Pk('lokomosi', 'pindah.js'), PD = Pk('diam', 'duduk.js'), PS = Pk('sosial', 'dua.js'), PB = Pk('benda', 'benda.js'), PK = Pk('kendaraan', 'kendaraan.js'), PN = Pk('ngobrol', 'ngobrol.js'), PJ = Pk('kerja', 'kerja.js'), P8 = Pk('naskah', 'tolong.js'), P9 = Pk('usung', 'usung.js', false);
+const Pk = (k, f, ok = true) => (nama, catatan) => ({ k, nama, catatan: catatan + ' Racikan tanpa kredit (racik/' + f + '), ' + (ok ? 'disetujui user (' + (ok === true ? '27 Des 2026' : ok) + ').' : 'belum disetujui user.') });   // ok: kelompok 1–7 disetujui 27 Des 2026
+const P = Pk('lokomosi', 'pindah.js'), PD = Pk('diam', 'duduk.js'), PS = Pk('sosial', 'dua.js'), PB = Pk('benda', 'benda.js'), PK = Pk('kendaraan', 'kendaraan.js'), PN = Pk('ngobrol', 'ngobrol.js'), PJ = Pk('kerja', 'kerja.js'), P8 = Pk('naskah', 'tolong.js'), P9 = Pk('usung', 'usung.js', '31 Des 2026');
 module.exports = {
   jalan_mundur: r('pindah.js', 'mundur', {}, [], P('jalan mundur', 'Melangkah mundur 32 cm per langkah, bola kaki mendarat dulu, lengan berayun kecil. Berulang di tempat, laju di `laju`.')),
   geser_kiri: r('pindah.js', 'samping', { arah: 'kiri' }, [], P('melangkah ke samping kiri', 'Kaki kiri menjauh 28 cm, kaki kanan menyusul (1 dtk per langkah). Berulang di tempat, laju di `laju` (m per klip).')),
@@ -95,13 +95,13 @@ module.exports = {
   tarik_kokpit_a: r('usung.js', 'kokpit', { peran: 'a' }, [], P9('menarik orang dari kokpit (gagal)', 'Berdiri di sayap di samping kokpit, tangan di bawah ketiak dan bahu orang yang terjepit, menarik dua kali lalu gagal. 4 dtk. Pasangannya tarik_kokpit_b (naskah 072).')),
   tarik_kokpit_b: r('usung.js', 'kokpit', { peran: 'b' }, [], P9('terjepit di kokpit', 'Pasangan tarik_kokpit_a: duduk menghadap +x, badan atas terangkat sedikit tiap tarikan lalu jatuh lagi.')),
   angkat_perahu_a: r('usung.js', 'perahu', { peran: 'a' }, [], P9('mengangkat orang ke perahu (bahu)', 'Jongkok mengangkat bahu dan punggung orang lemas, maju selangkah, menurunkannya ke perahu. 5,2 dtk. Pasangannya angkat_perahu_b (lutut) dan angkat_perahu_c (yang diangkat) (naskah 073).')),
-  angkat_perahu_b: r('usung.js', 'perahu', { peran: 'b' }, [], P9('mengangkat orang ke perahu (lutut)', 'Pasangan angkat_perahu_a: 70 cm di kirinya, mengangkat paha dan lutut.')),
+  angkat_perahu_b: r('usung.js', 'perahu', { peran: 'b' }, [], P9('mengangkat orang ke perahu (lutut)', 'Pasangan angkat_perahu_a: 73 cm di kirinya, mengangkat paha dan lutut.')),
   angkat_perahu_c: r('usung.js', 'perahu', { peran: 'c' }, [], P9('diangkat ke perahu', 'Pasangan angkat_perahu_a: lemas telentang, diangkat dari tanah dan diturunkan ke perahu. Pakai tokoh tanpa ransel.')),
   tutup_bambu_a: r('usung.js', 'perahu', { peran: 'a', tutup: true }, [], P9('menutup orang dengan bambu', 'Lanjutan angkat_perahu_a: menaruh seikat bambu di atas orang di perahu. 3 dtk. Pasangannya tutup_bambu_b (naskah 073).')),
   tutup_bambu_b: r('usung.js', 'perahu', { peran: 'c', tutup: true }, [], P9('berbaring di perahu', 'Pasangan tutup_bambu_a: berbaring diam di lantai perahu. Pakai tokoh tanpa ransel.')),
   tarik_palka_a: r('usung.js', 'palka', { peran: 'a' }, [], P9('menarik teman masuk palka', 'Di tangga sebatas dada di lubang palka, menarik kedua lengan teman, lalu turun sampai lantai. 4 dtk. Pasangannya tarik_palka_b (naskah 062).')),
   tarik_palka_b: r('usung.js', 'palka', { peran: 'b' }, [], P9('ditarik masuk palka', 'Pasangan tarik_palka_a: duduk di tepi lubang, ditarik, lalu melorot turun sambil menahan di tepi.')),
-  oper_peluru_a: r('usung.js', 'oper', { peran: 'a' }, [], P9('mengoper peluru meriam (berantai)', 'Berderet: menerima peluru dari kiri, memutar badan, memberi ke kanan, kembali. Berulang 2 dtk. oper_peluru_b berdiri 96 cm di kanannya (−x) dengan titik asal yang sama; rantai panjang: ulangi pasangan ini tiap 1,92 m (naskah 060).')),
+  oper_peluru_a: r('usung.js', 'oper', { peran: 'a' }, [], P9('mengoper peluru meriam (berantai)', 'Berderet: menerima peluru dari kiri, memutar badan, memberi ke kanan, kembali. Berulang 2 dtk. oper_peluru_b berdiri 96 cm di kanannya (−x) dengan titik asal yang sama; rantai panjang: ulangi pasangan ini tiap 1,60 m (naskah 060).')),
   oper_peluru_b: r('usung.js', 'oper', { peran: 'b' }, [], P9('mengoper peluru meriam (selang-seling)', 'Pasangan oper_peluru_a, beda setengah putaran.')),
   oper_botol_a: r('usung.js', 'oper', { peran: 'a', botol: true }, [], P9('mengoper botol (berantai)', 'Berderet: tangan kiri menerima botol dari kiri, pindah ke tangan kanan, diberikan ke kanan. Berulang 2 dtk, jarak 92 cm (rantai panjang: ulangi pasangan tiap 1,84 m). Pasangannya oper_botol_b (naskah 069).')),
   oper_botol_b: r('usung.js', 'oper', { peran: 'b', botol: true }, [], P9('mengoper botol (selang-seling)', 'Pasangan oper_botol_a, beda setengah putaran.')),

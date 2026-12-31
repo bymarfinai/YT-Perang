@@ -426,7 +426,7 @@ Diminta user sesudah kelompok 1–7 disetujui. Resep `tools/tripo/racik/tolong.j
 - Uji 27 Des 2026: 15 klip lulus di cetakan, `pejuang`, `inggris`, `baret`, 59, 66, 74, dan 99. Tokoh 4 (`opa`) masih kena di tiga klip: barang gantung di pinggangnya menembus peti `balut_b` (11 cm) dan kursi `kemudi_a` (4 cm), dan menyentuh tepi geladak di `tarik_air_b` (2 cm). Di adegan, pakai tokoh lain untuk peran itu atau sembunyikan barangnya. Kursi dan peti dibuat dangkal (30 cm) dan memakai `meta.jok` dengan `jokMaks: .14` (galeri boleh mengangkat tokoh tebal sampai 14 cm, bawaannya 7 cm), supaya paha dan betis tokoh tebal tidak ambles. Klip lama (`salaman_a`, `serah_terima_a`, `bopong_a`, `memapah_a`, `angkat_peti_a`, `naik_jip`, `berkuda`) diuji ulang sesudah galeri bisa memutar banyak pasangan, dan hasilnya sama seperti sebelumnya.
 - Batasan: benda masih kotak, silinder, dan bola (pintu, kuas, dahan, pisau cukur, roda kemudi; pakai aset seukuran di titik yang sama). Perban tidak ikut memanjang saat dililit, dan cat tidak menempel di dinding.
 
-### Kelompok 9: menolong dan mengusung (31 Des 2026, **belum disetujui user**)
+### Kelompok 9: menolong dan mengusung (31 Des 2026, **disetujui user sebagai stok**)
 Paket 1 dari `docs/GERAK-060-077.md`. Resep `tools/tripo/racik/usung.js`, kelompok galeri `usung`. Aturan pasangan sama dengan kelompok 3 dan 8: semua klip satu gerak punya titik asal yang sama. Benda (tandu, rakit, perahu, palka, meja) ada di `meta.benda`; di adegan, pasang aset seukuran di titik yang sama.
 
 | Gerak | Naskah | Isi |
