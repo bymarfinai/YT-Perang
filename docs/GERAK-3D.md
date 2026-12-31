@@ -210,8 +210,49 @@ Gerak yang tidak ada di preset Tripo dibuat dari klip Tripo yang sudah ada: `nod
 - **Batasan**: tokoh berjubah panjang (`raja`) waktu turun: ujung jubah belakang masuk anak tangga di atasnya 3,2 cm saat lutut menekuk. Jubahnya ikut paha (stok yang disetujui, tidak diubah). Untuk tokoh seperti itu, pakai bidikan yang tidak memperlihatkan ujung jubah, atau minta izin user untuk mengubah jubahnya.
 - Lembar kontak dan potret dekat: buat galeri dengan `--klip tripo:naik_tangga,tripo:turun_tangga`, lalu potret dari samping dan dari depan serong.
 
+### Standar gerak racikan (wajib untuk setiap gerak racikan baru, 31 Des 2026)
+Ditulis atas permintaan user dari cara kerja kelompok 1–8. Gerak yang belum memenuhi semua butir di bawah tidak boleh ditunjukkan ke user sebagai calon stok.
+
+**1. Sebelum membuat**
+- Cari dulu di katalog (`node katalog/katalog.cjs cari <kata> --jenis gerak`) dan di kelompok 1–8. Gerak yang sudah ada dipakai ulang (contoh: memapah di naskah 059 memakai `memapah_a`/`_b`).
+- Dasarnya klip Tripo yang sudah ada atau pose diam. **Kredit Tripo tidak dipakai tanpa izin user**, dan hanya ditanyakan untuk gerak yang sama sekali tidak punya dasar, sekaligus dalam satu pertanyaan.
+- Resep di `tools/tripo/racik/<kelompok>.js` dengan alat bersama `racik/alat.js`, terdaftar di `racik/daftar.cjs` dan `tools/tripo/preset.json` (kelompok galeri, keterangan "belum disetujui user").
+
+**2. Bentuk klip**
+- Tokoh utama di titik asal, menghadap +z (kiri = +x). Gerak beberapa orang: semua klipnya (`_a`, `_b`, `_c`) memakai titik asal yang sama, dan `meta.pasangan` di `_a` menyebut yang lain (satu nama atau daftar).
+- Benda yang disentuh ikut di klip (`meta.benda`: kotak, silinder, bola; `gerak: true` kalau bergerak), dengan ukuran dan letak yang akan dipakai di adegan. Tangan diletakkan di benda, bukan benda dikejar tangan.
+- Klip berulang: `jenis: 'siklus'` dan `laju` kalau berpindah tempat. Awal dan akhir harus menyambung tanpa loncatan.
+- Pengecualian ditulis di klip, tidak dengan melonggarkan batas: `benda.abaikan` (tulang yang memang memegang benda itu), `meta.sentuh` (tulang yang boleh menyentuh pasangan), `meta.sentuhDiri` (`'kepala'`, `'paha'`, `'diri'`: hanya kalau sentuhannya memang cerita, mis. bercukur atau makan), `meta.tanpaPijak` (tidak menapak: duduk, digendong, berbaring), `meta.jok` dan `jokMaks` (dudukan; tokoh tebal diangkat paling tinggi 7 cm, atau 14 cm kalau dudukannya dangkal), `meta.lubang` (lantai berlubang).
+
+**3. Uji angka: `node tools/tripo/uji-racik.cjs <galeri> <klip,…> --tokoh <tiga tokoh> --rinci`**
+| Ukuran | Batas |
+|---|---|
+| sol masuk lantai, tangga, atau benda | 1,5 cm |
+| badan masuk lantai atau benda | 1,5 cm |
+| masuk tokoh pasangan | 1,5 cm |
+| telapak yang menapak bergeser (kaki meluncur) | 0,6 cm per frame |
+| menapak (kecuali `tanpaPijak`) | minimal separuh klip |
+| lengan masuk badan sendiri | 1,5 cm |
+| tangan atau lengan bawah masuk kepala | 1,5 cm |
+| tangan masuk paha atau betis | 2,5 cm |
+
+- Diuji di **9 tokoh**: 0 (cetakan), 1 (`pejuang`), 2 (`inggris`), 3 (`baret`), 4 (`opa`), 59 (`raja`, mantel), 66, 74, dan 99 (tebal). Tiga tokoh per perintah, berurutan.
+- Kalau satu tokoh tetap gagal sesudah gerak dibetulkan (mis. barang gantung tokoh 4), catat di bagian Batasan kelompoknya beserta ukurannya dan cara menghindarinya di adegan. Batas tidak boleh dilonggarkan.
+- Sesudah mengubah galeri, uji-racik, atau alat bersama: uji ulang beberapa klip lama yang mirip (mis. `salaman_a`, `bopong_a`, `naik_jip`), hasilnya harus sama.
+- Klip stok yang disetujui sebelum cek badan sendiri ada di `tools/tripo/racik/pengecualian.json`: 29 klip, diukur di 9 tokoh (31 Des 2026), dengan ukuran terdalam dan tokoh yang kena. Yang `nyata` (kelihatan salah) sama dengan tabel di bawah; sisanya tangan menempel di muka, paha, atau dada. **Klip baru tidak boleh ditambahkan ke sana.**
+
+**4. Uji mata**
+- Lembar kontak tiap klip dari **minimal dua sudut** (depan serong dan samping), cukup lebar supaya pasangan dan benda kelihatan, ditambah potret dekat di momen rawan (tangan di benda, tangan dekat kepala, badan membungkuk, kaki di tepi benda). Sudut yang terhalang benda diganti.
+- Yang harus terbaca: geraknya bisa ditebak tanpa keterangan, tangan benar-benar di benda atau di badan pasangan, kaki tidak mengambang atau ambles.
+
+**5. Menyerahkan ke user**
+- Satu kelompok sekaligus: lembar gambar (`output/pratinjau/gerak-<kelompok>.jpg`) dan halaman galeri yang bisa diputar sebagai artifact ("dibuat" atau "diperbarui", bukan "diterbitkan").
+- Catat di bagian kelompoknya di berkas ini: tabel gerak, hasil uji per tokoh, dan batasan; di `AGENTS.md` §5 satu kalimat. Semua dalam commit yang sama dengan klipnya.
+- Status "belum disetujui user" sampai user menyetujui. Sesudah disetujui, ubah status di sini, di `AGENTS.md`, dan di `preset.json`/`daftar.cjs`, lalu jangan diubah lagi tanpa izin user.
+- Tanpa logo, lambang, atau simbol di benda. Tidak dipasang ke episode sebelum user menyetujui pratinjau adegannya.
+
 ### Yang perlu dihindari kamera (dicek waktu digabung ke `main`, 27 Des 2026)
-`uji-racik.cjs` memeriksa lantai, benda, dan pasangan, tapi **tidak** memeriksa lengan yang masuk ke badan sendiri. `uji-gerak.cjs` memeriksanya: 141 gerak lama lulus semua, 23 dari 80 klip racikan ditandai di cetakan. Sesudah dilihat dari lima sudut di frame terparahnya:
+Sampai 31 Des 2026 `uji-racik.cjs` belum memeriksa lengan yang masuk ke badan sendiri (sekarang sudah, lihat standar di atas). `uji-gerak.cjs` memeriksanya: 141 gerak lama lulus semua, 23 dari 80 klip racikan ditandai di cetakan. Sesudah dilihat dari lima sudut di frame terparahnya:
 | Klip | Yang terjadi | Cara pakai |
 |---|---|---|
 | `tunjuk_peta` | lengan kanan masuk ke badan (17 cm) waktu ditarik kembali, detik 4,46–5,00 | potong sebelum detik 4,4 |

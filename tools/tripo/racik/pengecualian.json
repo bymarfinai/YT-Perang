@@ -1,0 +1,715 @@
+{
+ "_": "Klip racikan stok yang disetujui user (27 Des 2026) sebelum uji-racik.cjs memeriksa badan sendiri (31 Des 2026). Tidak diubah tanpa izin user. 'nyata' = kelihatan salah di gambar, hindari di kamera (docs/GERAK-3D.md, 'Yang perlu dihindari kamera'); selain itu tangan hanya menempel di muka, paha, atau dada. Klip baru TIDAK boleh ditambahkan ke sini: pakai meta.sentuhDiri kalau sentuhannya memang cerita, atau betulkan geraknya.",
+ "ketuk_pintu": {
+  "boleh": [
+   "diri",
+   "kepala",
+   "paha"
+  ],
+  "ukur_cm": {
+   "diri": 7.6,
+   "paha": 4.1,
+   "kepala": 3.0
+  },
+  "tokoh": {
+   "diri": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "59",
+    "66",
+    "74",
+    "99"
+   ],
+   "paha": [
+    "59",
+    "99"
+   ],
+   "kepala": [
+    "74"
+   ]
+  }
+ },
+ "dorong_pintu": {
+  "boleh": [
+   "diri",
+   "paha"
+  ],
+  "ukur_cm": {
+   "paha": 9.6,
+   "diri": 2.6
+  },
+  "tokoh": {
+   "paha": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "59",
+    "66",
+    "74",
+    "99"
+   ],
+   "diri": [
+    "99"
+   ]
+  }
+ },
+ "tarik_pintu": {
+  "boleh": [
+   "diri",
+   "paha"
+  ],
+  "ukur_cm": {
+   "diri": 11.6,
+   "paha": 11.7
+  },
+  "nyata": "lengan kiri menyenggol perut 6 cm, detik 2,21-2,71: bidik dari sisi pintu",
+  "tokoh": {
+   "diri": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "59",
+    "66",
+    "74",
+    "99"
+   ],
+   "paha": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "59",
+    "66",
+    "74",
+    "99"
+   ]
+  }
+ },
+ "ambil_lantai": {
+  "boleh": [
+   "diri",
+   "paha"
+  ],
+  "ukur_cm": {
+   "diri": 8.0,
+   "paha": 7.0
+  },
+  "tokoh": {
+   "diri": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "59",
+    "66",
+    "74",
+    "99"
+   ],
+   "paha": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "59",
+    "66",
+    "74",
+    "99"
+   ]
+  }
+ },
+ "makan": {
+  "boleh": [
+   "diri",
+   "kepala"
+  ],
+  "ukur_cm": {
+   "kepala": 8.3,
+   "diri": 1.7
+  },
+  "tokoh": {
+   "kepala": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "59",
+    "66",
+    "74",
+    "99"
+   ],
+   "diri": [
+    "66",
+    "99"
+   ]
+  }
+ },
+ "tunjuk_peta": {
+  "boleh": [
+   "diri",
+   "paha"
+  ],
+  "ukur_cm": {
+   "diri": 20.0,
+   "paha": 11.7
+  },
+  "nyata": "lengan kanan masuk badan 17 cm, detik 4,46-5,00: potong sebelum detik 4,4",
+  "tokoh": {
+   "diri": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "59",
+    "66",
+    "74",
+    "99"
+   ],
+   "paha": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "59",
+    "66",
+    "74",
+    "99"
+   ]
+  }
+ },
+ "angkat_peti_a": {
+  "boleh": [
+   "diri",
+   "paha"
+  ],
+  "ukur_cm": {
+   "diri": 9.4,
+   "paha": 11.3
+  },
+  "tokoh": {
+   "diri": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "59",
+    "66",
+    "74",
+    "99"
+   ],
+   "paha": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "59",
+    "66",
+    "74",
+    "99"
+   ]
+  }
+ },
+ "angkat_peti_b": {
+  "boleh": [
+   "diri",
+   "paha"
+  ],
+  "ukur_cm": {
+   "diri": 8.7,
+   "paha": 11.7
+  },
+  "tokoh": {
+   "diri": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "59",
+    "66",
+    "74",
+    "99"
+   ],
+   "paha": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "59",
+    "66",
+    "74",
+    "99"
+   ]
+  }
+ },
+ "naik_jip": {
+  "boleh": [
+   "diri",
+   "paha"
+  ],
+  "ukur_cm": {
+   "diri": 7.6,
+   "paha": 10.6
+  },
+  "tokoh": {
+   "diri": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "59",
+    "66",
+    "74",
+    "99"
+   ],
+   "paha": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "59",
+    "66",
+    "74",
+    "99"
+   ]
+  }
+ },
+ "turun_jip": {
+  "boleh": [
+   "diri",
+   "paha"
+  ],
+  "ukur_cm": {
+   "diri": 7.5,
+   "paha": 10.8
+  },
+  "tokoh": {
+   "diri": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "59",
+    "66",
+    "74",
+    "99"
+   ],
+   "paha": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "59",
+    "66",
+    "74",
+    "99"
+   ]
+  }
+ },
+ "berkuda": {
+  "boleh": [
+   "diri"
+  ],
+  "ukur_cm": {
+   "diri": 8.1
+  },
+  "tokoh": {
+   "diri": [
+    "0",
+    "2",
+    "4",
+    "59",
+    "66",
+    "74",
+    "99"
+   ]
+  }
+ },
+ "berunta": {
+  "boleh": [
+   "diri"
+  ],
+  "ukur_cm": {
+   "diri": 8.1
+  },
+  "tokoh": {
+   "diri": [
+    "0",
+    "2",
+    "4",
+    "59",
+    "66",
+    "74",
+    "99"
+   ]
+  }
+ },
+ "berpikir": {
+  "boleh": [
+   "diri",
+   "kepala"
+  ],
+  "ukur_cm": {
+   "diri": 5.4,
+   "kepala": 3.0
+  },
+  "tokoh": {
+   "diri": [
+    "0",
+    "2",
+    "3",
+    "4",
+    "59",
+    "66",
+    "74",
+    "99"
+   ],
+   "kepala": [
+    "74"
+   ]
+  }
+ },
+ "berbisik": {
+  "boleh": [
+   "diri",
+   "kepala",
+   "paha"
+  ],
+  "ukur_cm": {
+   "diri": 9.5,
+   "kepala": 3.4,
+   "paha": 3.1
+  },
+  "tokoh": {
+   "diri": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "59",
+    "66",
+    "74",
+    "99"
+   ],
+   "kepala": [
+    "59",
+    "74"
+   ],
+   "paha": [
+    "99"
+   ]
+  }
+ },
+ "memalu": {
+  "boleh": [
+   "diri"
+  ],
+  "ukur_cm": {
+   "diri": 10.7
+  },
+  "tokoh": {
+   "diri": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "59",
+    "66",
+    "74",
+    "99"
+   ]
+  }
+ },
+ "angkat_tangan": {
+  "boleh": [
+   "diri",
+   "kepala",
+   "paha"
+  ],
+  "ukur_cm": {
+   "paha": 8.5,
+   "diri": 3.7,
+   "kepala": 4.5
+  },
+  "tokoh": {
+   "paha": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "59",
+    "66",
+    "74",
+    "99"
+   ],
+   "diri": [
+    "2",
+    "4",
+    "59",
+    "66",
+    "74",
+    "99"
+   ],
+   "kepala": [
+    "2",
+    "3",
+    "4",
+    "74"
+   ]
+  }
+ },
+ "menahan_dahan": {
+  "boleh": [
+   "kepala"
+  ],
+  "ukur_cm": {
+   "kepala": 12.4
+  },
+  "tokoh": {
+   "kepala": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "59",
+    "66",
+    "74",
+    "99"
+   ]
+  }
+ },
+ "bercukur": {
+  "boleh": [
+   "kepala"
+  ],
+  "ukur_cm": {
+   "kepala": 14.9
+  },
+  "tokoh": {
+   "kepala": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "59",
+    "66",
+    "74",
+    "99"
+   ]
+  }
+ },
+ "tarik_air_a": {
+  "boleh": [
+   "diri",
+   "paha"
+  ],
+  "ukur_cm": {
+   "paha": 10.9,
+   "diri": 3.3
+  },
+  "tokoh": {
+   "paha": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "59",
+    "66",
+    "74",
+    "99"
+   ],
+   "diri": [
+    "2",
+    "4",
+    "59",
+    "66",
+    "74",
+    "99"
+   ]
+  }
+ },
+ "kemudi_b": {
+  "boleh": [
+   "diri"
+  ],
+  "ukur_cm": {
+   "diri": 13.1
+  },
+  "nyata": "lengan yang jauh dari roda menembus dada 9-10 cm sepanjang klip: jangan dibidik dari depan penolong",
+  "tokoh": {
+   "diri": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "59",
+    "66",
+    "74",
+    "99"
+   ]
+  }
+ },
+ "kemudi_c": {
+  "boleh": [
+   "diri"
+  ],
+  "ukur_cm": {
+   "diri": 13.7
+  },
+  "nyata": "lengan yang jauh dari roda menembus dada 9-10 cm sepanjang klip: jangan dibidik dari depan penolong",
+  "tokoh": {
+   "diri": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "59",
+    "66",
+    "74",
+    "99"
+   ]
+  }
+ },
+ "mengecat": {
+  "boleh": [
+   "kepala"
+  ],
+  "ukur_cm": {
+   "kepala": 8.5
+  },
+  "tokoh": {
+   "kepala": [
+    "4",
+    "66",
+    "74"
+   ]
+  }
+ },
+ "mendayung": {
+  "boleh": [
+   "diri",
+   "paha"
+  ],
+  "ukur_cm": {
+   "diri": 4.9,
+   "paha": 8.1
+  },
+  "tokoh": {
+   "diri": [
+    "59",
+    "66",
+    "99"
+   ],
+   "paha": [
+    "59",
+    "66",
+    "99"
+   ]
+  }
+ },
+ "menimba": {
+  "boleh": [
+   "kepala"
+  ],
+  "ukur_cm": {
+   "kepala": 2.3
+  },
+  "tokoh": {
+   "kepala": [
+    "59"
+   ]
+  }
+ },
+ "menyetir": {
+  "boleh": [
+   "kepala"
+  ],
+  "ukur_cm": {
+   "kepala": 3.0
+  },
+  "tokoh": {
+   "kepala": [
+    "74"
+   ]
+  }
+ },
+ "ambang_a": {
+  "boleh": [
+   "kepala"
+  ],
+  "ukur_cm": {
+   "kepala": 4.2
+  },
+  "tokoh": {
+   "kepala": [
+    "74"
+   ]
+  }
+ },
+ "baca_surat": {
+  "boleh": [
+   "diri"
+  ],
+  "ukur_cm": {
+   "diri": 2.2
+  },
+  "tokoh": {
+   "diri": [
+    "99"
+   ]
+  }
+ },
+ "memancing": {
+  "boleh": [
+   "diri"
+  ],
+  "ukur_cm": {
+   "diri": 2.1
+  },
+  "tokoh": {
+   "diri": [
+    "99"
+   ]
+  }
+ },
+ "kemudi_a": {
+  "boleh": [
+   "diri"
+  ],
+  "ukur_cm": {
+   "diri": 2.6
+  },
+  "tokoh": {
+   "diri": [
+    "99"
+   ]
+  }
+ }
+}
