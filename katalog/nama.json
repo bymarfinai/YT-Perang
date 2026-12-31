@@ -82,7 +82,13 @@
     "059:tuntunA": ["Menuntun orang berjalan, yang menuntun", "bantu jalan pasangan"],
     "059:tuntunB": ["Menuntun orang berjalan, yang dituntun", "bantu jalan pasangan"],
     "059:bopongA": ["Membopong orang sambil berjalan, yang membopong", "gendong angkat luka pasangan"],
-    "059:bopongB": ["Membopong orang sambil berjalan, yang dibopong", "gendong angkat luka pasangan"]
+    "059:bopongB": ["Membopong orang sambil berjalan, yang dibopong", "gendong angkat luka pasangan"],
+    "066:gagang": ["Berdiri menembak, dua tangan di gagang senapan mesin", "tembak senapan mesin pegang"],
+    "066:teropong": ["Menurunkan teropong dari mata", "teropong lihat jauh"],
+    "066:peluit": ["Mengangkat peluit ke mulut", "peluit aba-aba"],
+    "066:naikTangan": ["Mengangkat tangan, menyerah", "menyerah tawanan angkat tangan"],
+    "066:balutA": ["Membalut lengan, yang membalut", "balut perban luka pasangan"],
+    "066:balutB": ["Membalut lengan, yang dibalut", "balut perban luka pasangan"]
   },
   "gerakKata": {
     "tripo:fire": "menembak tembak",

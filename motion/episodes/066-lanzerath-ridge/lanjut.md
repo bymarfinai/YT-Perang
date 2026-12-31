@@ -1,24 +1,31 @@
-# 066: Tahap 1 selesai, Tahap 2 belum (31 Des 2026)
+# 066: Tahap 2 selesai, menunggu nilai user (31 Des 2026)
 
-Branch `claude/magical-mendel-6n2sf0`. Dibuat dari nol; 066 lama tidak dibuka. 51,5 detik, 18 adegan, narator berhenti di "And it's empty." (pilihan user).
+Branch `claude/magical-mendel-6n2sf0`. Pratinjau privat: https://claude.ai/artifact/9rUs8H94PfowaHVyHcLs4R (slug `47b1b9d8-13ef-46ea-a754-7950f8c99bf6`). 51,5 detik, 18 adegan, narator berhenti di "And it's empty." (pilihan user).
 Container baru: PANDUAN §1, `motion/tools/siapkan.sh 066-lanzerath-ridge`, `python3 motion/tools/ep-urai.py 066-lanzerath-ridge`.
 
 ## Sudah
-- Narator, waktu kata, rencana, ukuran ruang (7/7 muat), 18 adegan dalam bentuk kasar, lembar potret awal dan akhir tiap adegan.
-- Ukuran badan 100% untuk semua orang (1,76 m).
-- Gerak lambat satu kali: 45,0–47,2 detik (adegan 17), paling lambat 17%.
+- Kelemahan Tahap 1: tidak ada lagi orang melayang (tadinya 6), kaku 17 → 6, kaki di adegan 9 dikunci dari telapaknya (sisa luncur paling besar 1,0 m/dtk), peluit kelihatan dan digenggam.
+- Efek suara: 416 bunyi, median narator 15,2 dB di atas efek, tidak pecah.
+- Gerbang: penuh satu kali (1 GAGAL di adegan 11), lalu sesudah dibetulkan diulang untuk adegan 11 saja: GAGAL 0.
+- Masuk kit: `tapak.js` (`jalanTapak`, `uap`), `RAIH.tekukSenapan`, `langkah_salju`, `senapan_berat`, `peluru_salju`.
 
-## Cek tembus: NEMBUS 0
-Empat temuan "dada lewat tanah-alam" dulu salah lapor alat; alatnya sudah dibetulkan atas izin user (31 Des): tinggi tanah dibaca dari rumusnya, bukan dari jaring datar. Diuji dengan tentara yang sengaja dibenamkan 60 cm di ladang: alat lama bilang bersih, alat baru menangkapnya.
+## LEMAH, menunggu keputusan user
+- 1 hook · KAKU · detik 1.9 · orang #1: kepala dan tangan cuma bergerak 6.1 cm selama 1.9 dtk
+- 2 baris · AWAL SAMA DENGAN AKHIR · cuma 1% layar yang berubah dari awal ke akhir (batas 13%)
+- 3 sabuk · KAKU · detik 5.8 · orang #1: kepala dan tangan cuma bergerak 6.8 cm selama 2.1 dtk
+- 5 peta · CUMA KAMERA YANG GERAK · isi adegannya cuma berubah 5% (batas 7%)
+- 7 jalan · AWAL SAMA DENGAN AKHIR · cuma 0% layar yang berubah dari awal ke akhir (batas 13%)
+- 12 habis · CUMA KAMERA YANG GERAK · isi adegannya cuma berubah 4% (batas 7%)
+- 15 satu · CUMA KAMERA YANG GERAK · isi adegannya cuma berubah 5% (batas 7%)
+- 17 pelatuk · KAKU · detik 47.1 · orang #23: kepala dan tangan cuma bergerak 0.7 cm selama 2.1 dtk
 
 ## Gerak yang kurang (adegan memakai gerak terdekat)
 | KURANG | Dipakai | Adegan |
 |---|---|---|
 | mengganti sabuk peluru dan menarik kokang | tangan diam di gagang, sabuknya saja yang berjalan | 3, 10, 12 |
-| mengangkat dan meniup peluit | `tripo:minum`; peluitnya hampir tidak kelihatan di kepalan | 13 |
+| mengangkat dan meniup peluit | `tripo:minum` ditambah tangan yang diarahkan ke peluit; ia mengangkatnya, tidak meniup | 13 |
 
-## Belum (Tahap 2)
-- Efek suara, musik, ekspresi dirapikan, lembar gerak, gambar dekat tangan (`--tangan 48`), gerbang, pratinjau.
-- Kelemahan yang sudah kelihatan: adegan 9 kaki yang lari meluncur dan melayang 13–14 cm; penjaga jauh di adegan 15 melayang 18 cm; tentara yang menodong Bouck (16 dan 18) melayang 13 cm, baru ketahuan sesudah alatnya betul (di `serahkan()`, tingginya masih memakai tinggi tanah di kaki Bouck, `gBK`); orang di 16–18 hampir diam (17 catatan KAKU di seluruh episode, sebagian memang sedang ditodong).
-- Cara baca "Bouck" oleh narator belum dipastikan.
-- Ukuran dan tampilan senapan mesin, peta, dan lubang belum dicocokkan ulang ke foto.
+## Belum pasti
+- Cara baca "Bouck" oleh narator: tidak ketemu sumber yang menyebut bunyinya.
+- Ukuran dan tampilan senapan mesin, peta, dan lubang belum dicocokkan ke foto.
+- Kelancaran di perangkat user belum dicek.
