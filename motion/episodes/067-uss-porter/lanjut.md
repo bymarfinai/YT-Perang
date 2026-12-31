@@ -1,22 +1,24 @@
-# 067: Tahap 2 selesai, menunggu user melihat pratinjau (31 Des 2026)
+# 067: revisi 1 selesai, menunggu user melihat pratinjau (31 Des 2026)
 
-Branch `claude/ecstatic-pascal-dsco6y`. Pratinjau privat: https://claude.ai/artifact/Km2hPtVr4czBGZxerncr6T (perbarui di alamat yang sama, sesudah user setuju).
+Branch `claude/ecstatic-pascal-dsco6y`. Pratinjau revisi 1: https://claude.ai/artifact/95vc2hfrr9s8ioCYVJWzAb. Pratinjau pertama (pembanding, jangan ditimpa): https://claude.ai/artifact/Km2hPtVr4czBGZxerncr6T.
 Container baru: PANDUAN §1, `motion/tools/siapkan.sh 067-uss-porter`, `python3 motion/tools/ep-urai.py 067-uss-porter`.
 
-## Hasil cek
-- Gerbang: GAGAL 0. Sekali penuh, lalu sebagian untuk adegan yang diubah sesudahnya (6, 7, 8, 9, 11, 13, 14, 16). NEMBUS 0.
-- Suara (`PLAFON=.88 motion/tools/suara.sh 067-uss-porter`): narator di atas efek, median 13,5 dB; 5 dari 141 kata di bawah 0 dB; sampel pecah 0. Terlemah: "You" di 0,4 dtk (peluncuran torpedo).
-- Lembar gerak dilihat untuk semua adegan kecuali 5 (peta) dan 9 (bidik), yang baru dilihat di potret diam.
-- Ukuran badan 1,60 m untuk semua orang di semua adegan, jangan diubah.
-
-## LEMAH, menunggu keputusan user
-| Adegan | Temuan |
+## Yang berubah di revisi 1 (permintaan user: betulkan yang lemah)
+| Adegan | Perubahan |
 |---|---|
-| 2, 3, 5, 9 | gambar awal dan akhirnya mirip (7%, 10%, 12%, 1% layar berubah; batas 13%) |
-| 6 | yang bergerak hampir hanya kamera; orang di geladak cuma 2% tinggi layar |
-| 11 | orang 6% tinggi layar, dilihat dari atas |
+| 1 | gema peluncuran torpedo dikecilkan, kata "You" naik dari -13 ke -4 dB |
+| 2 | kamera melewati gagang radio sampai ke muka takutnya. Awalnya tetap sama dengan adegan 15 |
+| 3 | mulai rapat di baling-baling, mundur dan naik sampai jarak ke kapal presiden kelihatan |
+| 5 | pion lebih besar dan berlayar lebih jauh, kamera turun sambil memutar |
+| 6 | mulai dari dua penjaga di anjungan, mundur naik, Iowa menyusul dari belakang; label kapal tidak lagi menimpa Iowa |
+| 9 | laut terbuka, lalu mata menempel ke bidikan; garis silangnya sekarang tergambar |
+| 11 | mulai rendah di atas awak tabung, lalu naik |
 
-Catatan lain: kaki presiden 14 cm di atas permukaan menurut cek (di pijakan kursi roda, dari belakang tidak kelihatan). Kepalan menutup sebagian muka sekitar setengah detik di adegan 15 sebelum gagang direbut.
+## Hasil cek
+- Gerbang: GAGAL 0, LEMAH 0. Penuh sekali, lalu sebagian untuk adegan 5 dan 6. NEMBUS 0.
+- Suara (`PLAFON=.88 motion/tools/suara.sh 067-uss-porter`): median 13,8 dB, 5 dari 141 kata di bawah 0 dB, pecah 0.
+- Lembar gerak keenam adegan yang berubah sudah dilihat.
+- Ukuran badan 1,60 m untuk semua orang di semua adegan, jangan diubah.
 
 ## Belum
 - Suara belum didengar telinga orang; baru diukur.

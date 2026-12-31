@@ -10,10 +10,9 @@ dilarang, kejar, sadar, peta, jaga, pres = k('and'), k('youve'), k('so'), k('its
 latihan, bidik, lupa, lepas, rahasia = k('it', 1), k('you', 2), k('but'), k('and', 3), k('this')
 lampu, salah, rebut, teriakk, belok = k('so', 2), k('and', 4), k('so', 3), k('and', 5), k('right')
 SLa, SLb = kt('now') + .55, kt('now') + 2.35
-def halus(a, z, u): x = np.clip((u - a) / (z - a), 0, 1); return x * x * (3 - 2 * x)
 def ombak(a, z, v, b): mesin_kapal(C, a, z, v, b); alas_laut(C, a, z, .5 * v, b + 3)
 # 1 hook: torpedo ditendang keluar tepat di depan lensa, masuk air, lalu semua orang diam
-ombak(0, dilarang, .9, 10); torpedo_lepas(C, .02, 1.25, .2, 11); C(.0, torpedo_lewat(14, 1.7, 14, 1.0, .5), 1.05, .1, .1, 'torpedo lewat lensa')
+ombak(0, dilarang, .9, 10); torpedo_lepas(C, .02, .85, .2, 11); C(.0, torpedo_lewat(14, 1.7, 14, 1.0, .5), 1.05, .1, .1, 'torpedo lewat lensa')
 masuk_air(C, 2.05, .75, -.3, 15); C(1.05, tarik_napas(16, .9), .8, .2, .1, 'napas tertahan'); C(1.5, desis(1.6, 17), .22, -.3, .1, 'uap tabung'); [C(2.55 + .62 * i, jantung(18 + i), .8, 0, .1) for i in range(2)]
 # 2 dilarang: ruang anjungan, tangan yang tidak jadi
 mesin_kapal(C, dilarang, kejar, .8, 20, 420); detak(C, dilarang + .2, kejar - .1, .22, .22, .5); C(dilarang + .1, saring(der(.7, 22), 900, 3800, 1) * np.hanning(N(.7)), .16, .1, .05, 'lengan baju'); C(kt('use') - .02, gedebuk(23, 90, .06), .5, .2, .08, 'tangan berhenti'); C(kt('radio') + .35, tarik_napas(24, .5), .5, 0, .08)
@@ -51,6 +50,7 @@ mesin_kapal(C, teriakk, belok, 1., 210, 700); C(teriakk, saring(der(belok - teri
 L = SLa - belok + .15; C(belok, mesin(L, 220), .55); C(belok, belah(L, 221) * np.linspace(.6, 1.5, N(L)), 1.1, 0, .12, 'haluan membelah'); C(belok, laut(TOTAL - belok, 222, 1.7), .6); peluit_kapal(C, belok + .02, .9, -.2, 1.1)
 waktu_melambat(C, SLa, 1.25, 223); D = SLb - SLa; C(SLa, saring(belah(D, 224), None, 700) * np.linspace(.6, 1.6, N(D)), 1.2, 0, .3, 'air pelan'); C(SLa + .15, derit_baja(D - .1, 225, 30, 1.5), .75, 0, .3, 'lambung mengerang'); jantung_lambat(C, SLa + .2, SLb - .1, 1., 226)
 C.redam(SLb - .10, .12, .25); C(SLb, plume(227, 1.1), 1.15, .1, .25, 'haluan lewat'); C(SLb, gedebuk(228, 36, .5), 1.2, 0, .25, 'WAKTU KEMBALI'); C(SLb, belah(TOTAL - SLb, 229) * np.linspace(1.4, .5, N(TOTAL - SLb)), 1., .3, .15); C(SLb - .05, dengung_torpedo(TOTAL - SLb, 230, 235, .25) * np.linspace(.4, 1.3, N(TOTAL - SLb)), 1.0, -.4, .1, 'torpedo mendekat'); [C(SLb + .30 + .38 * i, jantung(231 + i), 1.1 + .1 * i, 0, .12) for i in range(4)]
-for a, l, q in [(.20, .46, .06), (kt("it") - .06, .95, .32), (kt('him') - .05, .45, .45), (kt('youve') - .05, .3, .5), (kt('and', 5) - .06, .35, .30), (kt('with') - .04, .35, .55), (kt('three') - .04, .4, .6), (kt('secret') - .05, .4, .6)]: C.redam(a, l, q)   # kata yang kalah
+for a, l, q in [(.12, .62, .02), (kt("it") - .06, .95, .32), (kt('him') - .05, .45, .45), (kt('youve') - .05, .3, .5), (kt('and', 5) - .06, .35, .30), (kt('with') - .04, .35, .55), (kt('three') - .04, .4, .6), (kt('secret') - .05, .4, .6)]: C.redam(a, l, q)   # kata yang kalah
+C.g[:, :N(.35)] *= .12   # gema peluncuran tidak ikut ditekan redam: kecilkan sendiri supaya kata pertama terdengar
 C.minggir(KT, 14.)
 C.simpan(sys.argv[1])

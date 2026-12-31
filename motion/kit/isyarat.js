@@ -4,7 +4,7 @@
    Butuh: THREE, C, V3, cam, mkb (bahan berkabut), tambah, kanvas, tekstur, FONT.sub.
      kilauLampu(induk)   → {mesh, atur(titik, terang 0..1, ukuran)}: cahaya lampu isyarat yang menyilaukan lensa, dari dekat (ukuran 1) sampai kapal di cakrawala (80)
      kedipSandi(u, sandi, laju)   → 0..1: lampu berkedip menurut deret '1110100…', laju ketukan per detik
-     lingkaranBidik(induk, tebal)   → {grup, pasang(besar)}: lingkaran bidik dan garis silang di depan lensa, sekelilingnya hitam; besar .40 = lebar layar 9:16
+     lingkaranBidik(induk, tebal)   → {grup, pasang(besar)}: lingkaran bidik dan garis silang di depan lensa, sekelilingnya hitam; besar .40 = lebar layar 9:16, 1.22 = lingkarannya di luar layar (mulai dari sini untuk mata yang menempel ke bidikan)
      papanTulis(induk, baris)   → {papan, pensil, tulis(jumlah huruf), ujung(goresan 0..1, w), pasangPensil(ujung, genggaman)}: papan berjepit, kertas bergaris, huruf muncul satu-satu; baris [[teks, x, y, ukuran]] di kertas 512 × 640 */
 function kilauLampu(induk) {
   const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShaderMaterial({transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, vertexShader: 'varying vec2 vU;void main(){vU=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying vec2 vU;void main(){float r=length(vU),e=max(0.,1.-r);gl_FragColor=vec4(vec3(1.,.93,.78)*(pow(e,3.)*.9+2.4*smoothstep(.16,.04,r)),1.);}'}));
@@ -19,7 +19,7 @@ function lingkaranBidik(induk, tebal = 1) {
   T(new THREE.TorusGeometry(1, .04 * tebal, 8, 96), 0, 0); T(new THREE.BoxGeometry(2, .02 * tebal, .01), 0, 0); T(new THREE.BoxGeometry(.02 * tebal, 2, .01), 0, 0);
   for (let i = -8; i <= 8; i++) if (i) T(new THREE.BoxGeometry(.018 * tebal, i % 4 ? .07 : .15, .01), i * .11, 0);
   T(new THREE.RingGeometry(1, 6, 96), 0, 0); grup.name = 'bidik'; induk.add(grup);
-  return {grup, pasang(besar = .40) { grup.visible = true; cam.getWorldDirection(grup.position).add(cam.position); grup.quaternion.copy(cam.quaternion); grup.scale.setScalar(Math.tan(cam.fov * Math.PI / 360) * besar); }};
+  return {grup, pasang(besar = .40) { grup.visible = true; const d = Math.max(1, cam.near * 1.15); cam.getWorldDirection(grup.position).multiplyScalar(d).add(cam.position); grup.quaternion.copy(cam.quaternion); grup.scale.setScalar(Math.tan(cam.fov * Math.PI / 360) * besar * d); }};
 }
 function papanTulis(induk, baris) {
   const cv = kanvas(512, 640), x = cv.getContext('2d'), tx = tekstur(cv), papan = new THREE.Group(), awal = [140, 236]; let ada = -1, uj = awal;

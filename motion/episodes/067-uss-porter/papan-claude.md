@@ -21,3 +21,5 @@ Dibuat dari nol; versi 067 yang lama tidak dibuka. Rencana per adegan, kamera, d
 - `EFEK.air` dilihat dari atas tampak seperti ledakan api dengan cincin; untuk kecipak torpedo dari atas pakai gumpalan putih sendiri.
 - Label yang masih menyala saat potong terbawa ke adegan berikutnya: matikan 0,5 dtk sebelum potong.
 - `cek-gerak.cjs --lembar` untuk semua adegan sekaligus kehabisan waktu: beri nama adegannya, pakai `--cepat --kerja 4`.
+- `C.redam` di `sfx.py` tidak menekan gema (`C.g`). Kalau satu kata tetap kalah walau sudah diredam, kecilkan `C.g` di detik itu.
+- Benda di depan lensa pada jarak 1 hilang kalau `dekat` kameranya juga 1 (garis silang adegan 9). `pasang()` di `isyarat.js` sekarang ikut `cam.near`.
