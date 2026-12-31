@@ -1,12 +1,12 @@
 # 064: Tahap 2 selesai (31 Des 2026), menunggu jawaban user atas pratinjau
 
 Branch `claude/blissful-clarke-3121gb`. Belum di `main`; penggabungan hanya kalau user meminta.
-Pratinjau privat: https://claude.ai/artifact/DwRzvuBpRwBbcCBCun1G3H (slug 68c73bc9-add3-4a1b-b881-7103ea7a74b0). Jangan diterbitkan ulang sebelum user setuju.
+Pratinjau 2 (terbaru, privat): https://claude.ai/artifact/K6u9YgrT7qSqZWWUZqPJnV (slug 92975a07-76fb-4d1e-a48b-7d7b6fa6ce62). Pratinjau 1, sebelum enam LEMAH dibetulkan: https://claude.ai/artifact/DwRzvuBpRwBbcCBCun1G3H. Jangan diterbitkan ulang sebelum user setuju.
 Container baru: PANDUAN §1, `motion/tools/siapkan.sh 064-thrasher`, `python3 motion/tools/ep-urai.py 064-thrasher`.
 
 ## Keadaan
 - Gerbang: GAGAL 0. `cek-tembus` NEMBUS 0. `ruang.json` 32 dari 32 MUAT. Alasan yang wajar: `gerbang-wajar.json`.
-- Suara: `sfx.py`, 194 bunyi. Narator di atas efek median 12,4 dB (patokan sekitar 14), 7 dari 141 kata di bawah 0 dB; yang paling tertutup "you" di detik 24,0 dan 8,1.
+- Suara: `sfx.py`, 194 bunyi. Narator di atas efek median 12,5 dB (patokan sekitar 14), 4 dari 141 kata di bawah 0 dB, yang terendah −1 dB.
 - Belum: MP4, nilai user.
 
 ## Dibetulkan dari daftar lemah Tahap 1
@@ -20,11 +20,16 @@ Container baru: PANDUAN §1, `motion/tools/siapkan.sh 064-thrasher`, `python3 mo
 | 18 | muka Roberts penuh di layar, bukan terpotong di pinggir |
 | 19 | muka Gould dan ekor bom sama-sama kelihatan waktu bom berdenting |
 
-## LEMAH, user yang memutuskan
-- 2: orang kecil (5% layar): memang seluruh kapal yang diperlihatkan.
-- 4: bom berhenti mendadak di 9,9: tertahan tiang pagar.
-- 6, 8, 9: alat menilai gambar awal dan akhirnya mirip. 6 peta (bidak bergerak), 8 periskop (kapal kena torpedo), 9 kapal dibom.
-- 9: komposisinya mirip adegan sebelumnya menurut alat; gambarnya beda (periskop dan bawah air).
+## Enam LEMAH, dibetulkan atas permintaan user (LEMAH sekarang 0)
+| Adegan | Sekarang |
+|---|---|
+| 2 | kamera mundur sejajar geladak sampai awak di menara kelihatan (7,7% layar, tadinya 5%) |
+| 4 | bom menabrak tiang lalu terpental balik, tidak lagi berhenti mendadak |
+| 6 | kamera menempel di depan bidak kapal yang berjalan mengikuti rutenya, lalu naik sampai pantai Kreta dan tiga bidak lawan masuk |
+| 8 | periskop turun dari langit ke kapal, lalu diperbesar dua kali; apinya lebih besar |
+| 9 | kamera miring dan mendekat dari bawah, sampai badan kapal memenuhi layar |
+
+Suara: kata "you" di 8,1 dan 24,0 sekarang terdengar. Penyebabnya gema hantaman, yang tidak ikut turun oleh `redam`; dipakai `C.diam` (baru di `motion/kit/suara.py`).
 
 ## Gerak yang masih KURANG
 | KURANG | Adegan | Dipakai sekarang |

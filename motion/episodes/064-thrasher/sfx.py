@@ -57,6 +57,7 @@ d = TOTAL - dent; C(dent - .04, saring(laut(d + .04, 250, 1.), None, 500) * np.i
 [(kain(dent + a, .45, .6, -.1, 252 + 2 * i), C(dent + a + .06, seret(.35, 253 + 2 * i, 'logam', .5), .5, .2, .15)) for i, a in enumerate((.35, 1.55))]; tetes(C, dent + .9, .25, 258, 2, .7)
 bom_berdenting(C, TW, 1., .05, 260)
 [C(TW + .62 + .62 * i, jantung(263), v, 0, .08, 'jantung') for i, v in enumerate((.6, .38))]
-[C.redam(t - .03, z, m) for t, z, m in ((kt('sink') + .02, .30, .5), (24.0 - .10, .34, .22), (8.05, .30, .4), (25.25, .22, .45), (6.15, .3, .5), (30.15, .2, .5), (40.95, .2, .5), (24.78, .16, .5))]   # kata pelan di dekat ledakan (sink you, hit you, with, them, and)
+[C.redam(t - .03, z, m) for t, z, m in ((kt('sink') + .02, .30, .5), (23.97, .50, .03), (8.10, .42, .03), (25.25, .22, .45), (6.15, .3, .5), (30.15, .2, .5), (40.95, .2, .5), (24.78, .16, .5))]   # kata pelan di dekat ledakan (sink you, hit you, with, them, and)
+C.diam(8.08, .42, .05); C.diam(23.95, .46, .05); C.diam(25.24, .40, .3)   # sesudah hantaman dan waktu lampu mati semuanya diam: "hit you", "sink you", "with" terdengar
 C.minggir(K_, 16.)
 C.simpan(sys.argv[1])
