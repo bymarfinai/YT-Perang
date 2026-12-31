@@ -1,15 +1,14 @@
-# 070: Tahap 2 selesai (31 Des 2026), menunggu nilai user
+# 070: revisi 1 selesai (31 Des 2026), menunggu nilai user
 
-Branch `claude/charming-darwin-1hrz96`, belum masuk `main`. Pratinjau privat: https://claude.ai/artifact/BJx2fnmpEaG9EJpXgQkQ1P
+Branch `claude/charming-darwin-1hrz96`, belum masuk `main`. Pratinjau privat revisi 1: https://claude.ai/artifact/2WVx4fwFYUyvSboVQaTmJt (sebelum revisi: https://claude.ai/artifact/BJx2fnmpEaG9EJpXgQkQ1P)
 Baca: `motion/PANDUAN.md`, berkas ini, `rencana.md`. Container baru: PANDUAN §1, `motion/tools/siapkan.sh 070-tujuh-provinsi`, `python3 motion/tools/ep-urai.py 070-tujuh-provinsi`.
 
 ## Sudah
 - 16 adegan, 50,9 detik, narator Kokoro am_michael, efek suara `sfx.py` terpasang.
-- Gerbang: GAGAL 0. NEMBUS 0. Tangan di kunci morse dan kertas pesan diukur: jarak paling jauh 0,1 cm.
-- Kelemahan Tahap 1 (adegan 1, 7, 10, 13, 14) dibetulkan.
+- Gerbang: GAGAL 0, LEMAH 0. Tangan di kunci morse dan kertas pesan adegan 15 diukur: jarak paling jauh 0,1 cm.
+- Revisi 1: adegan 2 pesawat memburu sampai kapal membesar; adegan 5 mulai dekat di penanda lalu naik, warna jajahan merembes ke seluruh Sumatra (Semenanjung Malaya tidak ikut); adegan 10 kertas berisi kode morse NOBODY HURT digeser tangan kiri; adegan 12 jejak tinta di belakang kapal. Tinta petanya di `motion/kit/tinta-peta.js`.
 
 ## Belum
-- LEMAH, user yang memutuskan: 2 pesawat (7% layar berubah, batas 13%); 5 peta (1%, batas 7%); 10 morse (2%); 12 enam (5%).
 - Narator kalah dari efek di 8 dari 147 kata, paling jauh "You" detik 26,6 dan "the" detik 25,7.
 - Ucapan "Surabaya" (detik 32,4) belum didengar orang.
 - Adegan 13: tiga kapal sudah terpisah dan berasap, tapi masih kecil di cakrawala.

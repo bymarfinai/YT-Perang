@@ -22,9 +22,9 @@ Nilai resep: dari `motion/resep/asal.json` (adegan 039–053 yang memakai resep 
 | [Pasukan perang](#pasukan-perang) | 32 | 0 |
 | [Tentara racikan episode](#tentara-racikan-episode) | 267 | 164 |
 | [Barang di tangan](#barang-di-tangan) | 46 | 0 |
-| [Gerak (PUSTAKA-GERAK.md)](#gerak-pustaka-gerak-md) | 346 | 64 |
-| [Kit dunia dan efek (motion/kit)](#kit-dunia-dan-efek-motion-kit) | 92 | 10 |
-| [Efek suara (suara.py)](#efek-suara-suara-py) | 203 | 1 |
+| [Gerak (PUSTAKA-GERAK.md)](#gerak-pustaka-gerak-md) | 346 | 68 |
+| [Kit dunia dan efek (motion/kit)](#kit-dunia-dan-efek-motion-kit) | 92 | 32 |
+| [Efek suara (suara.py)](#efek-suara-suara-py) | 203 | 29 |
 | [Tekstur hasil hitungan sendiri](#tekstur-hasil-hitungan-sendiri) | 8 | 0 |
 | [Alat](#alat) | 87 | 1 |
 
@@ -42,8 +42,10 @@ Sudah dibuat sesi lain tapi belum digabung. Pakai dari cabangnya (`git show orig
 | gerak | Tergantung di tali derek helikopter | `tripo:gantung_derek` | `motion/PUSTAKA-GERAK.md` | claude/gerak-inventaris-060-077 |
 | gerak | Terhempas ke dinding di belakang | `tripo:terhempas_belakang` | `motion/PUSTAKA-GERAK.md` | claude/eloquent-mccarthy-bukbzu |
 | gerak | Terhempas ke dinding di samping | `tripo:terhempas_samping` | `motion/PUSTAKA-GERAK.md` | claude/eloquent-mccarthy-bukbzu |
+| gerak | Angkat (racikan tripo:terangkat_berlutut, belum dinamai) | `065:angkat` | `motion/episodes/065-dua-b17/tentara.json` | claude/eloquent-mccarthy-bukbzu |
 | gerak | BalutA (racikan tripo:balut_a, belum dinamai) | `066:balutA` | `motion/episodes/066-lanzerath-ridge/tentara.json` | claude/magical-mendel-6n2sf0 |
 | gerak | BalutB (racikan tripo:balut_b, belum dinamai) | `066:balutB` | `motion/episodes/066-lanzerath-ridge/tentara.json` | claude/magical-mendel-6n2sf0 |
+| gerak | Belakang (racikan tripo:terhempas_belakang, belum dinamai) | `065:belakang` | `motion/episodes/065-dua-b17/tentara.json` | claude/eloquent-mccarthy-bukbzu |
 | gerak | Berdiri memegang gagang setinggi pinggang | `055:pegang` | `motion/episodes/055-snuffy-smith/tentara.json` | claude/eps-055-alur-baru |
 | gerak | Berdiri memegang roda kemudi kapal | `070:kemudi` | `motion/episodes/070-tujuh-provinsi/tentara.json` | claude/charming-darwin-1hrz96 |
 | gerak | Berdiri memegang tali tiang, kain di tangan lain | `070:tali` | `motion/episodes/070-tujuh-provinsi/tentara.json` | claude/charming-darwin-1hrz96 |
@@ -71,8 +73,8 @@ Sudah dibuat sesi lain tapi belum digabung. Pakai dari cabangnya (`git show orig
 | gerak | Kemudi (racikan berdiri, tangan setir, belum dinamai) | `061:kemudi` | `motion/episodes/061-kapal-krait/tentara.json` | claude/eps-061-krait-50dtk |
 | gerak | Kemudi (racikan berdiri, tangan setir, belum dinamai) | `062:kemudi` | `motion/episodes/062-growler/tentara.json` | claude/sharp-sagan-vlnynf |
 | gerak | Kemudi (racikan duduk, tangan setir, belum dinamai) | `064:kemudi` | `motion/episodes/064-thrasher/tentara.json` | claude/blissful-clarke-3121gb |
-| gerak | Lompat (racikan tripo:jump_down, belum dinamai) | `065:lompat` | `motion/episodes/065-dua-b17/tentara.json` | claude/eloquent-mccarthy-bukbzu |
 | gerak | Lompat (racikan tripo:jump_down, belum dinamai) | `069:lompat` | `motion/episodes/069-jadotville/tentara.json` | claude/exciting-goldberg-mvaomm |
+| gerak | Lompat (racikan tripo:lompat_pintu, belum dinamai) | `065:lompat` | `motion/episodes/065-dua-b17/tentara.json` | claude/eloquent-mccarthy-bukbzu |
 | gerak | Lumpuh (racikan duduk, belum dinamai) | `068:lumpuh` | `motion/episodes/068-saburo-sakai/tentara.json` | claude/intelligent-bell-2m8qoc |
 | gerak | Memegang kertas pesan dengan dua tangan | `070:baca` | `motion/episodes/070-tujuh-provinsi/tentara.json` | claude/charming-darwin-1hrz96 |
 | gerak | Mengangkat gelas dan bersulang | `070:gelas` | `motion/episodes/070-tujuh-provinsi/tentara.json` | claude/charming-darwin-1hrz96 |
@@ -85,6 +87,7 @@ Sudah dibuat sesi lain tapi belum digabung. Pakai dari cabangnya (`git show orig
 | gerak | OperB (racikan tripo:oper_peluru_b, belum dinamai) | `060:operB` | `motion/episodes/060-selat-sunda/tentara.json` | claude/060-tahap1-50dtk |
 | gerak | Peluit (racikan tripo:minum, belum dinamai) | `066:peluit` | `motion/episodes/066-lanzerath-ridge/tentara.json` | claude/magical-mendel-6n2sf0 |
 | gerak | Radio (racikan duduk, tangan putar, belum dinamai) | `067:radio` | `motion/episodes/067-uss-porter/tentara.json` | claude/ecstatic-pascal-dsco6y |
+| gerak | Samping (racikan tripo:terhempas_samping, belum dinamai) | `065:samping` | `motion/episodes/065-dua-b17/tentara.json` | claude/eloquent-mccarthy-bukbzu |
 | gerak | Setir (racikan duduk, belum dinamai) | `065:setir` | `motion/episodes/065-dua-b17/tentara.json` | claude/eloquent-mccarthy-bukbzu |
 | gerak | Setir (racikan duduk, belum dinamai) | `068:setir` | `motion/episodes/068-saburo-sakai/tentara.json` | claude/intelligent-bell-2m8qoc |
 | gerak | Setir (racikan duduk, belum dinamai) | `063:setir` | `motion/episodes/063-pardos-push/tentara.json` | claude/zealous-ritchie-g0mdx5 |
@@ -98,18 +101,69 @@ Sudah dibuat sesi lain tapi belum digabung. Pakai dari cabangnya (`git show orig
 | gerak | Teropong (racikan berdiri, belum dinamai) | `066:teropong` | `motion/episodes/066-lanzerath-ridge/tentara.json` | claude/magical-mendel-6n2sf0 |
 | gerak | Tiarap (racikan tripo:tarik_celah_a, belum dinamai) | `061:tiarap` | `motion/episodes/061-kapal-krait/tentara.json` | claude/eps-061-krait-50dtk |
 | gerak | Topi (racikan berdiri, belum dinamai) | `069:topi` | `motion/episodes/069-jadotville/tentara.json` | claude/exciting-goldberg-mvaomm |
+| gerak | Topi2 (racikan tripo:standing_relax, belum dinamai) | `069:topi2` | `motion/episodes/069-jadotville/tentara.json` | claude/exciting-goldberg-mvaomm |
 | gerak | Turun (racikan tripo:jump_down, belum dinamai) | `069:turun` | `motion/episodes/069-jadotville/tentara.json` | claude/exciting-goldberg-mvaomm |
 | kit | // tiap frame; jarakTempuh (m) menentukan fase langkah, jadi telapak tidak seli… | `barisan.js:atur` | `motion/kit/barisan.js` | claude/perang-041-048 |
+| kit | → {grup, pasang(besar)}: lingkaran bidik dan garis silang di depan lensa, sekel… | `isyarat.js:lingkaranBidik` | `motion/kit/isyarat.js` | claude/ecstatic-pascal-dsco6y |
+| kit | → {mesh, atur(titik, terang 0..1, ukuran)}: cahaya lampu isyarat yang menyilauk… | `isyarat.js:kilauLampu` | `motion/kit/isyarat.js` | claude/ecstatic-pascal-dsco6y |
+| kit | → {papan, pensil, tulis(jumlah huruf), ujung(goresan 0..1, w), pasangPensil(uju… | `isyarat.js:papanTulis` | `motion/kit/isyarat.js` | claude/ecstatic-pascal-dsco6y |
+| kit | → 0..1: lampu berkedip menurut deret '1110100…', laju ketukan per detik | `isyarat.js:kedipSandi` | `motion/kit/isyarat.js` | claude/ecstatic-pascal-dsco6y |
 | kit | gumpal api dan asap menyembur dari satu titik; u = detik sejak mulai. Di antara… | `kabin.js:sembur` | `motion/kit/kabin.js` | claude/eps-055-uji-30dtk |
 | kit | turunkan atau naikkan orang sampai telapak terendahnya pas di lantai setinggi A… | `kabin.js:tapak` | `motion/kit/kabin.js` | claude/eps-055-uji-30dtk |
 | kit | BARISAN JAUH: ratusan tentara stok yang berjalan, murah digambar | `barisan.js` | `motion/kit/barisan.js` | claude/perang-041-048 |
+| kit | Benda dan efek pandangan orang pertama yang dipanen dari 068 Saburo Sakai (31 D… | `pandangan.js` | `motion/kit/pandangan.js` | claude/intelligent-bell-2m8qoc |
+| kit | ISYARAT DAN CATATAN (seri Opa Jenderal; 067 USS William D. Porter) | `isyarat.js` | `motion/kit/isyarat.js` | claude/ecstatic-pascal-dsco6y |
 | kit | KABIN: kebakaran dan orang di dalam badan pesawat, panenan 055 potongan 34 deti… | `kabin.js` | `motion/kit/kabin.js` | claude/eps-055-uji-30dtk |
+| kit | Kain digenggam lalu jatuh, dan kertas diremas. Dipanen dari 070 Tujuh Provinsi … | `kain.js` | `motion/kit/kain.js` | claude/charming-darwin-1hrz96 |
+| kit | Kapal malam: armada siluet dan lampu sorot, dipanen dari 060 Selat Sunda (31 De… | `kapal-malam.js` | `motion/kit/kapal-malam.js` | claude/060-tahap1-50dtk |
+| kit | PENGEPUNG: lautan orang kecil untuk dilihat dari jauh atau dari atas (asal: 069… | `pengepung.js` | `motion/kit/pengepung.js` | claude/exciting-goldberg-mvaomm |
 | kit | SAMUDRA — laut lepas, tiang air, api & asap tebal, tali, jangkauan tangan (041,… | `samudra.js` | `motion/kit/samudra.js` | claude/perang-041-048 |
+| kit | TAPAK: kaki tidak meluncur, dan uap napas di udara dingin (seri Opa Jenderal) | `tapak.js` | `motion/kit/tapak.js` | claude/magical-mendel-6n2sf0 |
+| kit | TERBANG DI ATAS HUTAN (seri Opa Jenderal; 063 dorongan jet) | `udara.js` | `motion/kit/udara.js` | claude/zealous-ritchie-g0mdx5 |
+| kit | tiap frame; null = orang itu tidak digambar; s = perbesaran (1,2-1,7 kalau kame… | `pengepung.js:susun` | `motion/kit/pengepung.js` | claude/exciting-goldberg-mvaomm |
+| kit | dipanggil sesudah pijak(): telapak rata di lantai, jari ke arah itu (061: orang… | `raih.js:tapakRata` | `motion/kit/raih.js` | claude/eps-061-krait-50dtk |
+| kit | gagang telepon radio di telapak, corong ke muka; kembalian = tempat kabel | `raih.js:gagang` | `motion/kit/raih.js` | claude/exciting-goldberg-mvaomm |
+| kit | sama dengan tekuk(), senapannya ikut tangan; WAJIB untuk orang yang memegang se… | `raih.js:tekukSenapan` | `motion/kit/raih.js` | claude/magical-mendel-6n2sf0 |
 | kit | // lingkaran buih bekas bom | `samudra.js:jatuh` | `motion/kit/samudra.js` | claude/perang-041-048 |
 | kit | // opsional, maks 24 titik: jejak baling-baling yang MELENGKUNG; setengahLebar … | `samudra.js:atur` | `motion/kit/samudra.js` | claude/perang-041-048 |
 | kit | // tangan tentara stok ke titik tertentu (IK dua ruas) | `samudra.js:jangkau` | `motion/kit/samudra.js` | claude/perang-041-048 |
 | kit | LT.kapalMati(i) // buih di garis air + jejak di belakang; ukuran = SETENGAH pan… | `samudra.js:kapal` | `motion/kit/samudra.js` | claude/perang-041-048 |
+| kit | dihitung SEKALI di siapkan(), tidak boleh di dalam frame. | `tapak.js:jalanTapak` | `motion/kit/tapak.js` | claude/magical-mendel-6n2sf0 |
+| kit | uap napas dari mulut, di antara PUF.awal() dan PUF.akhir(), sesudah A.pose(). | `tapak.js:uap` | `motion/kit/tapak.js` | claude/magical-mendel-6n2sf0 |
+| kit | {awan(w, n, m), serabut(w, n, k)}: awan di bawah dan di samping pesawat, lewat … | `udara.js:awanLaju` | `motion/kit/udara.js` | claude/zealous-ritchie-g0mdx5 |
+| kit | {grup, atur(w, laju), sungaiX}: hutan berbukit 26 x 30 km dengan sungai berkelo… | `udara.js:rimba` | `motion/kit/udara.js` | claude/zealous-ritchie-g0mdx5 |
+| kit | fungsi (i, kuat, w): nyala mesin jet per nosel | `udara.js:nyalaNosel` | `motion/kit/udara.js` | claude/zealous-ritchie-g0mdx5 |
+| kit | jejak di belakang satu titik pesawat: bensin, asap, atau api | `udara.js:jejak` | `motion/kit/udara.js` | claude/zealous-ritchie-g0mdx5 |
+| kit | ledakan antipesawat: kilat kecil lalu gumpalan hitam yang tertinggal di belakang | `udara.js:letusan` | `motion/kit/udara.js` | claude/zealous-ritchie-g0mdx5 |
+| suara | celah sempit di bawah geladak, laut teredam dan lambung mengerang (asal 064) | `bawah_geladak` | `motion/kit/suasana.py` | claude/blissful-clarke-3121gb |
+| suara | 070 | `remas_kertas` | `motion/kit/racikan.py` | claude/charming-darwin-1hrz96 |
+| suara | 070 | `gelas_beradu` | `motion/kit/racikan.py` | claude/charming-darwin-1hrz96 |
+| suara | air kecil menepuk lambung kayu, malam tenang (asal 061) | `riak_lambung` | `motion/kit/racikan.py` | claude/eps-061-krait-50dtk |
+| suara | beberapa orang mendorong batang kapstan, gerigi berdetak, rantai jangkar terser… | `kapstan` | `motion/kit/racikan.py` | claude/charming-darwin-1hrz96 |
+| suara | benda besi berat menghantam geladak baja, geladaknya berdengung (asal 064) | `besi_jatuh` | `motion/kit/racikan.py` | claude/blissful-clarke-3121gb |
+| suara | di dalam kokpit jet: gemuruh teredam, udara masker, panel bergetar (asal 063) | `kokpit_jet` | `motion/kit/racikan.py` | claude/zealous-ritchie-g0mdx5 |
+| suara | dua pesawat bertabrakan: suara lain disunyikan sesaat, hantaman berlapis, pelat… | `tabrakan_pesawat` | `motion/kit/racikan.py` | claude/eloquent-mccarthy-bukbzu |
+| suara | kaca kokpit pecah kena peluru waktu gerak lambat, serpihannya berdenting melaya… | `kaca_melayang` | `motion/kit/racikan.py` | claude/intelligent-bell-2m8qoc |
+| suara | kapal besar diam di dekat, mesinnya menggeram pelan (asal 061) | `mesin_lawan` | `motion/kit/racikan.py` | claude/eps-061-krait-50dtk |
+| suara | melompat masuk parit berlantai papan (asal 069) | `terjun_parit` | `motion/kit/racikan.py` | claude/exciting-goldberg-mvaomm |
+| suara | mesin jet dimatikan: gemuruhnya hilang dulu, lengkingnya turun pelan sampai dia… | `turbin_mati` | `motion/kit/racikan.py` | claude/zealous-ritchie-g0mdx5 |
+| suara | mesin jet: gemuruh semburan + lengking turbin; rpm(u) pengali nada dan tenaga (… | `jet` | `motion/kit/racikan.py` | claude/zealous-ritchie-g0mdx5 |
+| suara | pegas di dalam bom berdenting sesudah senyap (asal 064) | `bom_berdenting` | `motion/kit/racikan.py` | claude/blissful-clarke-3121gb |
+| suara | peluru meriam berat berpindah tangan (asal 060) | `oper_peluru` | `motion/kit/racikan.py` | claude/060-tahap1-50dtk |
 | suara | pemadam api menyembur dari detik a sampai z lalu habis (asal 055) | `pemadam_api` | `motion/kit/racikan.py` | claude/eps-055-uji-30dtk |
+| suara | pesawat berbaling-baling lewat tepat di atas kepala, rendah di atas laut, airny… | `lewat_atas_air` | `motion/kit/racikan.py` | claude/intelligent-bell-2m8qoc |
+| suara | pistol suar meletus lalu suarnya mendesing naik d detik (asal 060) | `pistol_suar` | `motion/kit/racikan.py` | claude/060-tahap1-50dtk |
+| suara | satu orang melangkah di salju, remukan pendek tiap tapak (asal 066) | `langkah_salju` | `motion/kit/racikan.py` | claude/magical-mendel-6n2sf0 |
+| suara | satu peluru kena besi kapal, pelatnya berdenting (asal 062) | `besi` | `motion/kit/racikan.py` | claude/sharp-sagan-vlnynf |
+| suara | satu peluru mendesing lewat dekat telinga (asal 062) | `desing` | `motion/kit/racikan.py` | claude/sharp-sagan-vlnynf |
+| suara | satu peluru menghantam salju (asal 066) | `peluru_salju` | `motion/kit/racikan.py` | claude/magical-mendel-6n2sf0 |
+| suara | senapan mesin berat dari sebelah penembaknya, dentum rendah dan selongsong jatu… | `senapan_berat` | `motion/kit/racikan.py` | claude/magical-mendel-6n2sf0 |
+| suara | siulan pendek, ledakan, lalu tanah berjatuhan (asal 069) | `mortir_jatuh` | `motion/kit/racikan.py` | claude/exciting-goldberg-mvaomm |
+| suara | tangan mengaduk peluru di peti; n=1 satu butir jatuh (asal 069) | `peluru_beradu` | `motion/kit/racikan.py` | claude/exciting-goldberg-mvaomm |
+| suara | tiga laras penjelajah berat menembak bersamaan, dada bergetar (asal 060) | `salvo_penjelajah` | `motion/kit/racikan.py` | claude/060-tahap1-50dtk |
+| suara | topi jatuh ke geladak kayu lalu meluncur sebentar (asal 062) | `topi_jatuh` | `motion/kit/racikan.py` | claude/sharp-sagan-vlnynf |
+| suara | truk berhenti dengan mesin menyala (asal 069) | `truk_langsam` | `motion/kit/racikan.py` | claude/exciting-goldberg-mvaomm |
+| suara | ujung besi berat mendarat di kaca depan: ketukan tumpul, kaca retak, besi berge… | `besi_ke_kaca` | `motion/kit/racikan.py` | claude/zealous-ritchie-g0mdx5 |
 | tentara episode | anak w4 (041-tanker-ohio) | `041:w4` | `motion/episodes/041-tanker-ohio/tentara.json` | claude/perang-041-048 |
 | tentara episode | bapak w6 (041-tanker-ohio) | `041:w6` | `motion/episodes/041-tanker-ohio/tentara.json` | claude/perang-041-048 |
 | tentara episode | buruh w2 (041-tanker-ohio) | `041:w2` | `motion/episodes/041-tanker-ohio/tentara.json` | claude/perang-041-048 |
@@ -1329,7 +1383,7 @@ Benda 3D yang hanya ada di cabang: 40 (claude/perang-041-048, claude/cool-newton
 | Gerak tanpa senjata | Berdiri santai | `tripo:standing_relax` | klip "tripo:standing_relax" · dipakai 5 · ruang 0,2 / 0,2 / 0,5 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +36 cabang · pustaka gerak tentara stok |
 | Gerak tanpa senjata | Berenang | `tripo:swim` | klip "tripo:swim" · dipakai 3 · ruang 1,0 / 0,8 / 0,7 / 0,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +36 cabang · pustaka gerak tentara stok |
 | Gerak tanpa senjata | Berhenti jalan | `tripo:berhenti_jalan` | klip "tripo:berhenti_jalan" · ruang 2,4 / 0,2 / 0,4 / 1,8 · berpindah 2,2 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +31 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Berhenti menembak, kepala turun ke lengan | `tripo:tembak_tiarap_turun` | klip "tripo:tembak_tiarap_turun" · ruang 1,0 / 0,9 / 0,3 / 0,6 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +1 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Berhenti menembak, kepala turun ke lengan | `tripo:tembak_tiarap_turun` | klip "tripo:tembak_tiarap_turun" · ruang 1,0 / 0,9 / 0,3 / 0,6 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +4 cabang · pustaka gerak tentara stok |
 | Gerak tanpa senjata | Berjabat tangan sambil duduk | `tripo:jabat_duduk_a` | klip "tripo:jabat_duduk_a" · ruang 0,6 / 0,2 / 0,4 / 1,6 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +12 cabang · pustaka gerak tentara stok |
 | Gerak tanpa senjata | Berjabat tangan sambil duduk (pasangan) | `tripo:jabat_duduk_b` | klip "tripo:jabat_duduk_b" · ruang 0,2 / 0,6 / 0,4 / 1,6 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +12 cabang · pustaka gerak tentara stok |
 | Gerak tanpa senjata | Berkuda (jalan) | `tripo:berkuda` | klip "tripo:berkuda" · ruang 0,4 / 0,2 / 0,4 / 2,9 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +31 cabang · pustaka gerak tentara stok |
@@ -1482,7 +1536,7 @@ Benda 3D yang hanya ada di cabang: 40 (claude/perang-041-048, claude/cool-newton
 | Gerak tanpa senjata | Menyetir jip | `tripo:menyetir` | klip "tripo:menyetir" · ruang 0,7 / 0,2 / 0,4 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +31 cabang · pustaka gerak tentara stok |
 | Gerak tanpa senjata | Merangkak (tangan dan lutut) | `tripo:merangkak` | klip "tripo:merangkak" · dipakai 1 · ruang 0,9 / 0,8 / 0,2 / 0,9 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +31 cabang · pustaka gerak tentara stok |
 | Gerak tanpa senjata | Merapal mantra | `tripo:cast_a_spell` | klip "tripo:cast_a_spell" · ruang 0,9 / 0,6 / 0,5 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +36 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Merayap di celah 60 cm | `tripo:merayap_celah` | klip "tripo:merayap_celah" · ruang 1,0 / 0,9 / 0,4 / 0,3 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +1 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Merayap di celah 60 cm | `tripo:merayap_celah` | klip "tripo:merayap_celah" · ruang 1,0 / 0,9 / 0,4 / 0,3 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +4 cabang · pustaka gerak tentara stok |
 | Gerak tanpa senjata | Merayap tiarap (tanpa senjata) | `tripo:merayap` | klip "tripo:merayap" · dipakai 1 · ruang 0,9 / 0,7 / 0,2 / 0,9 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +31 cabang · pustaka gerak tentara stok |
 | Gerak tanpa senjata | Minum dari botol | `tripo:minum` | klip "tripo:minum" · ruang 0,5 / 0,2 / 0,4 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +31 cabang · pustaka gerak tentara stok |
 | Gerak tanpa senjata | Mulai jalan | `tripo:mulai_jalan` | klip "tripo:mulai_jalan" · ruang 2,9 / 0,2 / 0,4 / 1,8 · berpindah 2,5 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +31 cabang · pustaka gerak tentara stok |
@@ -1496,8 +1550,8 @@ Benda 3D yang hanya ada di cabang: 40 (claude/perang-041-048, claude/cool-newton
 | Gerak tanpa senjata | Peregangan | `tripo:scratch` | klip "tripo:scratch" · ruang 0,9 / 0,5 / 0,6 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +36 cabang · pustaka gerak tentara stok |
 | Gerak tanpa senjata | Pose hati | `tripo:heart_pose` | klip "tripo:heart_pose" · ruang 0,5 / 0,2 / 0,9 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +36 cabang · pustaka gerak tentara stok |
 | Gerak tanpa senjata | Push-up | `tripo:press-up` | klip "tripo:press-up" · dipakai 1 · ruang 1,0 / 0,8 / 0,4 / 0,9 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +36 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Radio dari dada ke mulut | `tripo:sembunyi_angkat` | klip "tripo:sembunyi_angkat" · ruang 0,9 / 0,9 / 0,4 / 0,6 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +1 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Radio dari mulut ke dada | `tripo:sembunyi_turun` | klip "tripo:sembunyi_turun" · ruang 0,9 / 0,9 / 0,4 / 0,6 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +1 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Radio dari dada ke mulut | `tripo:sembunyi_angkat` | klip "tripo:sembunyi_angkat" · ruang 0,9 / 0,9 / 0,4 / 0,6 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +4 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Radio dari mulut ke dada | `tripo:sembunyi_turun` | klip "tripo:sembunyi_turun" · ruang 0,9 / 0,9 / 0,4 / 0,6 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +4 cabang · pustaka gerak tentara stok |
 | Gerak tanpa senjata | Rayakan menang | `tripo:victory_celebration` | klip "tripo:victory_celebration" · dipakai 3 · ruang 0,4 / 0,4 / 0,6 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +36 cabang · pustaka gerak tentara stok |
 | Gerak tanpa senjata | Salto | `tripo:flip` | klip "tripo:flip" · ruang 2,8 / 0,2 / 0,7 / 1,8 · berpindah 2,5 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +36 cabang · pustaka gerak tentara stok |
 | Gerak tanpa senjata | Serah-terima (pasangan) | `tripo:serah_terima_b` | klip "tripo:serah_terima_b" · ruang 0,2 / 0,5 / 0,4 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +31 cabang · pustaka gerak tentara stok |
@@ -1517,14 +1571,14 @@ Benda 3D yang hanya ada di cabang: 40 (claude/perang-041-048, claude/cool-newton
 | Gerak tanpa senjata | Terhempas ke dinding di samping | `tripo:terhempas_samping` | klip "tripo:terhempas_samping" · ruang 0,6 / 0,2 / 0,7 / 1,8 · berpindah 0,4 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | cabang claude/eloquent-mccarthy-bukbzu |
 | Gerak tanpa senjata | Terjepit di kokpit | `tripo:tarik_kokpit_b` | klip "tripo:tarik_kokpit_b" · ruang 0,5 / 0,5 / 0,6 / 1,7 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +12 cabang · pustaka gerak tentara stok |
 | Gerak tanpa senjata | Terjun berguling | `tripo:dive` | klip "tripo:dive" · dipakai 2 · ruang 4,8 / 0,3 / 1,1 / 1,5 · berpindah 4,1 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +36 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Terluka, bertahan di rel | `tripo:bertahan_rel` | klip "tripo:bertahan_rel" · ruang 0,9 / 0,5 / 0,4 / 1,1 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +1 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Terluka, bertahan di rel | `tripo:bertahan_rel` | klip "tripo:bertahan_rel" · ruang 0,9 / 0,5 / 0,4 / 1,1 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +4 cabang · pustaka gerak tentara stok |
 | Gerak tanpa senjata | Tersedu | `tripo:sob` | klip "tripo:sob" · ruang 0,5 / 0,2 / 0,5 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +36 cabang · pustaka gerak tentara stok |
 | Gerak tanpa senjata | Tertawa 1 | `tripo:laugh_01` | klip "tripo:laugh_01" · ruang 0,9 / 0,2 / 0,6 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +36 cabang · pustaka gerak tentara stok |
 | Gerak tanpa senjata | Tertawa 2 | `tripo:laugh_02` | klip "tripo:laugh_02" · ruang 0,8 / 0,4 / 0,7 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +36 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Tiarap berbisik ke radio | `tripo:sembunyi_bisik` | klip "tripo:sembunyi_bisik" · ruang 1,0 / 0,9 / 0,3 / 0,6 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +1 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Tiarap bersembunyi, menoleh | `tripo:sembunyi_menoleh` | klip "tripo:sembunyi_menoleh" · ruang 0,9 / 0,9 / 0,3 / 0,7 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +1 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Tiarap bersembunyi, radio di dada | `tripo:sembunyi_diam` | klip "tripo:sembunyi_diam" · ruang 0,9 / 0,9 / 0,3 / 0,7 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +1 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Tiarap menembak senapan mesin ringan | `tripo:tembak_tiarap` | klip "tripo:tembak_tiarap" · ruang 0,9 / 0,9 / 0,3 / 0,6 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +1 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Tiarap berbisik ke radio | `tripo:sembunyi_bisik` | klip "tripo:sembunyi_bisik" · ruang 1,0 / 0,9 / 0,3 / 0,6 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +4 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Tiarap bersembunyi, menoleh | `tripo:sembunyi_menoleh` | klip "tripo:sembunyi_menoleh" · ruang 0,9 / 0,9 / 0,3 / 0,7 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +4 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Tiarap bersembunyi, radio di dada | `tripo:sembunyi_diam` | klip "tripo:sembunyi_diam" · ruang 0,9 / 0,9 / 0,3 / 0,7 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +4 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Tiarap menembak senapan mesin ringan | `tripo:tembak_tiarap` | klip "tripo:tembak_tiarap" · ruang 0,9 / 0,9 / 0,3 / 0,6 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +4 cabang · pustaka gerak tentara stok |
 | Gerak tanpa senjata | Tidur miring | `tripo:tidur` | klip "tripo:tidur" · dipakai 1 · ruang 0,5 / 0,2 / 1,0 / 0,5 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +31 cabang · pustaka gerak tentara stok |
 | Gerak tanpa senjata | Tinju 1 | `tripo:box_01` | klip "tripo:box_01" · ruang 1,0 / 0,6 / 0,4 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +36 cabang · pustaka gerak tentara stok |
 | Gerak tanpa senjata | Tinju 2 | `tripo:box_02` | klip "tripo:box_02" · ruang 1,0 / 0,6 / 0,6 / 1,7 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +36 cabang · pustaka gerak tentara stok |
@@ -1536,8 +1590,10 @@ Benda 3D yang hanya ada di cabang: 40 (claude/perang-041-048, claude/cool-newton
 | Gerak tanpa senjata | Voli | `tripo:volleyball` | klip "tripo:volleyball" · ruang 1,9 / 1,0 / 0,6 / 2,0 · berpindah 1,2 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +36 cabang · pustaka gerak tentara stok |
 | racikan episode | Anak duduk di pangkuan, ketakutan | `053:ka` | ["tripo:sit", 2, 6.8, "takut", 10, {duduk: …}] · salin dari motion/episodes/053-buang-ly/tentara.json | `motion/episodes/053-buang-ly/tentara.json` | main +39 cabang |
 | racikan episode | Anak duduk di pangkuan, senang | `053:kb` | ["tripo:sit", 2, 6.8, "happy", 10, {duduk: …}] · salin dari motion/episodes/053-buang-ly/tentara.json | `motion/episodes/053-buang-ly/tentara.json` | main +39 cabang |
+| racikan episode | Angkat (racikan tripo:terangkat_berlutut, belum dinamai) | `065:angkat` | ["tripo:terangkat_berlutut", 0, 2.8, "takut", 20, {tahan: …}] · salin dari motion/episodes/065-dua-b17/tentar… | `motion/episodes/065-dua-b17/tentara.json` | cabang claude/eloquent-mccarthy-bukbzu |
 | racikan episode | BalutA (racikan tripo:balut_a, belum dinamai) | `066:balutA` | ["tripo:balut_a", 0, 0, "tegang", 12, {pasangan: …}] · salin dari motion/episodes/066-lanzerath-ridge/tentara… | `motion/episodes/066-lanzerath-ridge/tentara.json` | cabang claude/magical-mendel-6n2sf0 |
 | racikan episode | BalutB (racikan tripo:balut_b, belum dinamai) | `066:balutB` | ["tripo:balut_b", 0, 0, "sakit", 12, {pasangan: …}] · salin dari motion/episodes/066-lanzerath-ridge/tentara.… | `motion/episodes/066-lanzerath-ridge/tentara.json` | cabang claude/magical-mendel-6n2sf0 |
+| racikan episode | Belakang (racikan tripo:terhempas_belakang, belum dinamai) | `065:belakang` | ["tripo:terhempas_belakang", 0, 2.4, "shock", 20, {tahan: …}] · salin dari motion/episodes/065-dua-b17/tentar… | `motion/episodes/065-dua-b17/tentara.json` | cabang claude/eloquent-mccarthy-bukbzu |
 | racikan episode | Berdiri melambai, tangan di atas | `052:dadah` | ["tripo:idle", 0, 5, "neutral", 10, {pegang: …}] · salin dari motion/episodes/052-robert-johnson/tentara.json | `motion/episodes/052-robert-johnson/tentara.json` | main +47 cabang |
 | racikan episode | Berdiri melambai, tangan ke samping | `052:dadah2` | ["tripo:idle", 0, 5, "neutral", 10, {pegang: …}] · salin dari motion/episodes/052-robert-johnson/tentara.json | `motion/episodes/052-robert-johnson/tentara.json` | main +47 cabang |
 | racikan episode | Berdiri memegang gagang setinggi pinggang | `055:pegang` | ["tripo:idle", 0, 5, "tegang", 8, {pegang: …}] · salin dari motion/episodes/055-snuffy-smith/tentara.json | `motion/episodes/055-snuffy-smith/tentara.json` | cabang claude/eps-055-alur-baru |
@@ -1635,8 +1691,8 @@ Benda 3D yang hanya ada di cabang: 40 (claude/perang-041-048, claude/cool-newton
 | racikan episode | Kemudi (racikan berdiri, tangan setir, belum dinamai) | `061:kemudi` | ["tripo:idle", 0, 5, "tegang", 10, {pegang: …}] · salin dari motion/episodes/061-kapal-krait/tentara.json | `motion/episodes/061-kapal-krait/tentara.json` | cabang claude/eps-061-krait-50dtk |
 | racikan episode | Kemudi (racikan berdiri, tangan setir, belum dinamai) | `062:kemudi` | ["tripo:idle", 0, 5, "tegang", 10, {pegang: …}] · salin dari motion/episodes/062-growler/tentara.json | `motion/episodes/062-growler/tentara.json` | cabang claude/sharp-sagan-vlnynf |
 | racikan episode | Kemudi (racikan duduk, tangan setir, belum dinamai) | `064:kemudi` | ["tripo:sit", 2, 6.8, "stern", 10, {duduk: …}] · salin dari motion/episodes/064-thrasher/tentara.json | `motion/episodes/064-thrasher/tentara.json` | cabang claude/blissful-clarke-3121gb |
-| racikan episode | Lompat (racikan tripo:jump_down, belum dinamai) | `065:lompat` | ["tripo:jump_down", 0.6, 1.8, "tegang", 14, {tahan: …}] · salin dari motion/episodes/065-dua-b17/tentara.json | `motion/episodes/065-dua-b17/tentara.json` | cabang claude/eloquent-mccarthy-bukbzu |
 | racikan episode | Lompat (racikan tripo:jump_down, belum dinamai) | `069:lompat` | ["tripo:jump_down", 0, 2.7, "takut", 15, {tahan: …}] · salin dari motion/episodes/069-jadotville/tentara.json | `motion/episodes/069-jadotville/tentara.json` | cabang claude/exciting-goldberg-mvaomm |
+| racikan episode | Lompat (racikan tripo:lompat_pintu, belum dinamai) | `065:lompat` | ["tripo:lompat_pintu", 0, 3.2, "tegang", 16, {tahan: …}] · salin dari motion/episodes/065-dua-b17/tentara.json | `motion/episodes/065-dua-b17/tentara.json` | cabang claude/eloquent-mccarthy-bukbzu |
 | racikan episode | Lumpuh (racikan duduk, belum dinamai) | `068:lumpuh` | ["tripo:sit", 0, 1.9, "sakit", 10, {duduk: …}] · salin dari motion/episodes/068-saburo-sakai/tentara.json | `motion/episodes/068-saburo-sakai/tentara.json` | cabang claude/intelligent-bell-2m8qoc |
 | racikan episode | Lutut (racikan tripo:berlutut, belum dinamai) | `055:lutut` | ["tripo:berlutut", 0, 0, "stern", 12, {tahan: …}] · salin dari motion/episodes/055-snuffy-smith/tentara.json | `motion/episodes/055-snuffy-smith/tentara.json` | main +29 cabang |
 | racikan episode | Melompat menerkam lalu diam | `053:terkam` | ["tripo:dive", 0, 0, "tegang", 30, {tahan: …}] · salin dari motion/episodes/053-buang-ly/tentara.json | `motion/episodes/053-buang-ly/tentara.json` | main +39 cabang |
@@ -1663,6 +1719,7 @@ Benda 3D yang hanya ada di cabang: 40 (claude/perang-041-048, claude/cool-newton
 | racikan episode | Penjaga menara bersandar di pagar | `059:jagaPagar` | ["tripo:idle", 0, 5, "stern", 8, {pegang: …}] · salin dari motion/episodes/059-cabanatuan/tentara.json | `motion/episodes/059-cabanatuan/tentara.json` | main +26 cabang |
 | racikan episode | Pilot duduk memegang setir pesawat | `059:setir` | ["tripo:sit", 0, 1.9, "tegang", 10, {duduk: …}] · salin dari motion/episodes/059-cabanatuan/tentara.json | `motion/episodes/059-cabanatuan/tentara.json` | main +26 cabang |
 | racikan episode | Radio (racikan duduk, tangan putar, belum dinamai) | `067:radio` | ["tripo:sit", 0, 1.9, "worried", 10, {duduk: …}] · salin dari motion/episodes/067-uss-porter/tentara.json | `motion/episodes/067-uss-porter/tentara.json` | cabang claude/ecstatic-pascal-dsco6y |
+| racikan episode | Samping (racikan tripo:terhempas_samping, belum dinamai) | `065:samping` | ["tripo:terhempas_samping", 0, 2.4, "shock", 20, {tahan: …}] · salin dari motion/episodes/065-dua-b17/tentara… | `motion/episodes/065-dua-b17/tentara.json` | cabang claude/eloquent-mccarthy-bukbzu |
 | racikan episode | Sandar (racikan berdiri, belum dinamai) | `057:sandar` | ["tripo:idle", 0, 5, "tegang", 10, {pegang: …}] · salin dari motion/episodes/057-devyatayev/tentara.json | `motion/episodes/057-devyatayev/tentara.json` | main +28 cabang |
 | racikan episode | Setir (racikan duduk, belum dinamai) | `057:setir` | ["tripo:sit", 2, 6.8, "tegang", 10, {duduk: …}] · salin dari motion/episodes/057-devyatayev/tentara.json | `motion/episodes/057-devyatayev/tentara.json` | main +28 cabang |
 | racikan episode | Setir (racikan duduk, belum dinamai) | `065:setir` | ["tripo:sit", 0, 1.9, "stern", 10, {duduk: …}] · salin dari motion/episodes/065-dua-b17/tentara.json | `motion/episodes/065-dua-b17/tentara.json` | cabang claude/eloquent-mccarthy-bukbzu |
@@ -1678,6 +1735,7 @@ Benda 3D yang hanya ada di cabang: 40 (claude/perang-041-048, claude/cool-newton
 | racikan episode | Teropong (racikan berdiri, belum dinamai) | `066:teropong` | ["tripo:idle", 0, 5, "tegang", 8, {pegang: …}] · salin dari motion/episodes/066-lanzerath-ridge/tentara.json | `motion/episodes/066-lanzerath-ridge/tentara.json` | cabang claude/magical-mendel-6n2sf0 |
 | racikan episode | Tiarap (racikan tripo:tarik_celah_a, belum dinamai) | `061:tiarap` | ["tripo:tarik_celah_a", 0, 1.2, "tegang", 8, {pegang: …}] · salin dari motion/episodes/061-kapal-krait/tentar… | `motion/episodes/061-kapal-krait/tentara.json` | cabang claude/eps-061-krait-50dtk |
 | racikan episode | Topi (racikan berdiri, belum dinamai) | `069:topi` | ["tripo:idle", 0, 5, "sad", 8, {pegang: …}] · salin dari motion/episodes/069-jadotville/tentara.json | `motion/episodes/069-jadotville/tentara.json` | cabang claude/exciting-goldberg-mvaomm |
+| racikan episode | Topi2 (racikan tripo:standing_relax, belum dinamai) | `069:topi2` | ["tripo:standing_relax", 0, 5, "sad", 8, {pegang: …}] · salin dari motion/episodes/069-jadotville/tentara.json | `motion/episodes/069-jadotville/tentara.json` | cabang claude/exciting-goldberg-mvaomm |
 | racikan episode | Turun (racikan tripo:jump_down, belum dinamai) | `069:turun` | ["tripo:jump_down", 0, 2.7, "neutral", 15, {tahan: …}] · salin dari motion/episodes/069-jadotville/tentara.js… | `motion/episodes/069-jadotville/tentara.json` | cabang claude/exciting-goldberg-mvaomm |
 
 ## Kit dunia dan efek (motion/kit)
@@ -1714,6 +1772,10 @@ Benda 3D yang hanya ada di cabang: 40 (claude/perang-041-048, claude/cool-newton
 | efek.js | roda/kaki menghantam genangan (tirai air; butirnya AL.percik) | `efek.js:ciprat` | ciprat(t, tb => [x, y, z, yaw, kuat], benih, s) | `motion/kit/efek.js` | main +53 cabang · disetujui user (26 Des) |
 | efek.js | satu peluru pelacak · EFEK.hujam(u, x, y, z, s, benih) peluru menghunjam tanah: semburan … | `efek.js:pelacak` | pelacak(u, dari, ke, laju) | `motion/kit/efek.js` | main +53 cabang · disetujui user (26 Des) |
 | efek.js | tembakan meriam/senapan: lidah api, asap ke depan, debu terangkat dari tanah di bawah lar… | `efek.js:moncong` | moncong(u, [x,y,z], [arah], s, {tanah}) | `motion/kit/efek.js` | main +53 cabang · disetujui user (26 Des) |
+| isyarat.js | → {grup, pasang(besar)}: lingkaran bidik dan garis silang di depan lensa, sekelilingnya h… | `isyarat.js:lingkaranBidik` | lingkaranBidik(induk, tebal) | `motion/kit/isyarat.js` | cabang claude/ecstatic-pascal-dsco6y |
+| isyarat.js | → {mesh, atur(titik, terang 0..1, ukuran)}: cahaya lampu isyarat yang menyilaukan lensa, … | `isyarat.js:kilauLampu` | kilauLampu(induk) | `motion/kit/isyarat.js` | cabang claude/ecstatic-pascal-dsco6y |
+| isyarat.js | → {papan, pensil, tulis(jumlah huruf), ujung(goresan 0..1, w), pasangPensil(ujung, gengga… | `isyarat.js:papanTulis` | papanTulis(induk, baris) | `motion/kit/isyarat.js` | cabang claude/ecstatic-pascal-dsco6y |
+| isyarat.js | → 0..1: lampu berkedip menurut deret '1110100…', laju ketukan per detik | `isyarat.js:kedipSandi` | kedipSandi(u, sandi, laju) | `motion/kit/isyarat.js` | cabang claude/ecstatic-pascal-dsco6y |
 | kabin.js | gumpal api dan asap menyembur dari satu titik; u = detik sejak mulai. Di antara PUF.awal(… | `kabin.js:sembur` | sembur(u, [x,y,z], [vx,vy,vz], s, n, benih, lama) | `motion/kit/kabin.js` | cabang claude/eps-055-uji-30dtk |
 | kabin.js | turunkan atau naikkan orang sampai telapak terendahnya pas di lantai setinggi ALT + y; se… | `kabin.js:tapak` | tapak(A, ALT, y) | `motion/kit/kabin.js` | cabang claude/eps-055-uji-30dtk |
 | kerja-salju.js | dua tangan mengayun sekop di bidang hadapnya (+x): sudut 0 = tegak, minus = di belakang b… | `kerja-salju.js:ayunSekop` | ayunSekop(S, A, sudut, maju, tinggi, skala) | `motion/kit/kerja-salju.js` | main +28 cabang |
@@ -1734,6 +1796,7 @@ Benda 3D yang hanya ada di cabang: 40 (claude/perang-041-048, claude/cool-newton
 | motion/kit | BARISAN JAUH: ratusan tentara stok yang berjalan, murah digambar | `barisan.js` | /*@KIT barisan*/ | `motion/kit/barisan.js` | cabang claude/perang-041-048 |
 | motion/kit | BAWAH LAUT (dipanen dari 046 Venturer vs U-864, disetujui user 26 Des 2026) | `bawahlaut.js` | /*@KIT bawahlaut*/ | `motion/kit/bawahlaut.js` | main +34 cabang |
 | motion/kit | Benda dan efek kecil yang dipanen dari 059 Cabanatuan (29 Des 2026, belum dinilai user). … | `kecil.js` | /*@KIT kecil*/ | `motion/kit/kecil.js` | main +26 cabang |
+| motion/kit | Benda dan efek pandangan orang pertama yang dipanen dari 068 Saburo Sakai (31 Des 2026, b… | `pandangan.js` | /*@KIT pandangan*/ | `motion/kit/pandangan.js` | cabang claude/intelligent-bell-2m8qoc |
 | motion/kit | BONGKAR (seri Opa Jenderal) | `bongkar.js` | /*@KIT bongkar*/ | `motion/kit/bongkar.js` | main +54 cabang |
 | motion/kit | BULDOSER RANTAI 1940-an (generik, baja dicat zaitun, tanpa lambang/nomor) | `buldoser.js` | /*@KIT buldoser*/ | `motion/kit/buldoser.js` | main +74 cabang |
 | motion/kit | Bunyi cuaca, pasangan motion/kit/cuaca.js (30 Des 2026). Belum dinilai user. | `cuaca.py` | /*@KIT cuaca*/ | `motion/kit/cuaca.py` | main +22 cabang |
@@ -1745,7 +1808,10 @@ Benda 3D yang hanya ada di cabang: 40 (claude/perang-041-048, claude/cool-newton
 | motion/kit | EFEK LEDAKAN & TEMBAKAN (seri Opa Jenderal) | `efek.js` | /*@KIT efek*/ | `motion/kit/efek.js` | main +53 cabang · disetujui user (26 Des) |
 | motion/kit | FORMA GLB (pustaka aset seri Opa Jenderal) | `forma.js` | /*@KIT forma*/ | `motion/kit/forma.js` | main +74 cabang |
 | motion/kit | GENANG: air yang naik di dalam ruangan tertutup, senter, dan cahaya darurat (seri Opa Jen… | `genang.js` | /*@KIT genang*/ | `motion/kit/genang.js` | main +49 cabang |
+| motion/kit | ISYARAT DAN CATATAN (seri Opa Jenderal; 067 USS William D. Porter) | `isyarat.js` | /*@KIT isyarat*/ | `motion/kit/isyarat.js` | cabang claude/ecstatic-pascal-dsco6y |
 | motion/kit | KABIN: kebakaran dan orang di dalam badan pesawat, panenan 055 potongan 34 detik (27 Des … | `kabin.js` | /*@KIT kabin*/ | `motion/kit/kabin.js` | cabang claude/eps-055-uji-30dtk |
+| motion/kit | Kain digenggam lalu jatuh, dan kertas diremas. Dipanen dari 070 Tujuh Provinsi (31 Des 20… | `kain.js` | /*@KIT kain*/ | `motion/kit/kain.js` | cabang claude/charming-darwin-1hrz96 |
+| motion/kit | Kapal malam: armada siluet dan lampu sorot, dipanen dari 060 Selat Sunda (31 Des 2026, be… | `kapal-malam.js` | /*@KIT kapal-malam*/ | `motion/kit/kapal-malam.js` | cabang claude/060-tahap1-50dtk |
 | motion/kit | KENDARAAN HALUS (seri Opa Jenderal) | `kendaraan.js` | /*@KIT kendaraan*/ | `motion/kit/kendaraan.js` | main +75 cabang |
 | motion/kit | KERJA SALJU: sekop yang mengikuti dua tangan, sekop dipikul, sendok makan di kepalan, dan… | `kerja-salju.js` | /*@KIT kerja-salju*/ | `motion/kit/kerja-salju.js` | main +28 cabang |
 | motion/kit | Kit SUARA jalur B: efek berlapis buatan sendiri (tanpa rekaman, tanpa kredit). Butuh nump… | `suara.py` | /*@KIT suara*/ | `motion/kit/suara.py` | main +53 cabang |
@@ -1753,6 +1819,7 @@ Benda 3D yang hanya ada di cabang: 40 (claude/perang-041-048, claude/cool-newton
 | motion/kit | LAUT, AIR, API, ASAP (seri Opa Jenderal) | `laut.js` | /*@KIT laut*/ | `motion/kit/laut.js` | main +53 cabang · dipakai 041 yang disetujui |
 | motion/kit | LINGKUNGAN P7 (seri Opa Jenderal) | `lingkungan.js` | /*@KIT lingkungan*/ | `motion/kit/lingkungan.js` | main +74 cabang |
 | motion/kit | MEDAN TEMPUR (seri Opa Jenderal) | `medan.js` | /*@KIT medan*/ | `motion/kit/medan.js` | main +54 cabang |
+| motion/kit | PENGEPUNG: lautan orang kecil untuk dilihat dari jauh atau dari atas (asal: 069 lautan, j… | `pengepung.js` | /*@KIT pengepung*/ | `motion/kit/pengepung.js` | cabang claude/exciting-goldberg-mvaomm |
 | motion/kit | Racikan bunyi per KEJADIAN, dipanen 27 Des 2026 dari sfx.py episode 043–055 (dulu terting… | `racikan.py` | /*@KIT racikan*/ | `motion/kit/racikan.py` | main +34 cabang |
 | motion/kit | RAIH: tangan dan badan tentara stok mengikuti benda (seri Opa Jenderal) | `raih.js` | /*@KIT raih*/ | `motion/kit/raih.js` | main +49 cabang |
 | motion/kit | SALJU (dipanen dari 044 Audie Murphy, disetujui user 26 Des 2026) | `salju.js` | /*@KIT salju*/ | `motion/kit/salju.js` | main +34 cabang |
@@ -1760,13 +1827,19 @@ Benda 3D yang hanya ada di cabang: 40 (claude/perang-041-048, claude/cool-newton
 | motion/kit | SAMUDRA — laut lepas, tiang air, api & asap tebal, tali, jangkauan tangan (041, dipakai j… | `samudra.js` | /*@KIT samudra*/ | `motion/kit/samudra.js` | cabang claude/perang-041-048 |
 | motion/kit | SERI — mesin episode Opa Jenderal (dari pola 003) | `seri.js` | /*@KIT seri*/ | `motion/kit/seri.js` | main +73 cabang |
 | motion/kit | STUDIO UJI ASET (alur "aset dulu", motion/arsip/SERAH-TERIMA.md §5 tahap A) | `studio-uji.js` | /*@KIT studio-uji*/ | `motion/kit/studio-uji.js` | main +74 cabang |
+| motion/kit | TAPAK: kaki tidak meluncur, dan uap napas di udara dingin (seri Opa Jenderal) | `tapak.js` | /*@KIT tapak*/ | `motion/kit/tapak.js` | cabang claude/magical-mendel-6n2sf0 |
 | motion/kit | Tentara stok (Tripo, engine/pasukan-perang.js) di jalur motion. Paketnya dibuat tools/tri… | `tentara.js` | /*@KIT tentara*/ | `motion/kit/tentara.js` | main +54 cabang |
+| motion/kit | TERBANG DI ATAS HUTAN (seri Opa Jenderal; 063 dorongan jet) | `udara.js` | /*@KIT udara*/ | `motion/kit/udara.js` | cabang claude/zealous-ritchie-g0mdx5 |
 | motion/kit | VEGETASI HALUS (seri Opa Jenderal) | `vegetasi.js` | /*@KIT vegetasi*/ | `motion/kit/vegetasi.js` | main +75 cabang |
+| pengepung.js | tiap frame; null = orang itu tidak digambar; s = perbesaran (1,2-1,7 kalau kamera sangat … | `pengepung.js:susun` | susun(w, i => [x, y, z, hadap, miring] / null, {s, n}) | `motion/kit/pengepung.js` | cabang claude/exciting-goldberg-mvaomm |
 | raih.js | badan atas membungkuk (radian), dibagi ke tiga ruas punggung | `raih.js:tekuk` | tekuk(A, maju, miring, putar) | `motion/kit/raih.js` | main +49 cabang |
 | raih.js | badan turun h meter, telapak tetap menapak, lutut menekuk. Dipanggil tepat sesudah A.pose… | `raih.js:turun` | turun(A, h) | `motion/kit/raih.js` | main +32 cabang |
+| raih.js | dipanggil sesudah pijak(): telapak rata di lantai, jari ke arah itu (061: orang duduk di … | `raih.js:tapakRata` | tapakRata(A, 'Right' / 'Left', arah) | `motion/kit/raih.js` | cabang claude/eps-061-krait-50dtk |
+| raih.js | gagang telepon radio di telapak, corong ke muka; kembalian = tempat kabel | `raih.js:gagang` | gagang(wadah, g, A, 'Right' / 'Left', {maju, dekat, naik}) | `motion/kit/raih.js` | cabang claude/exciting-goldberg-mvaomm |
 | raih.js | kepala | `raih.js:nunduk` | nunduk(A, angguk, geleng) | `motion/kit/raih.js` | main +49 cabang |
 | raih.js | MENGGENGGAM gagang: titik = tengah gagang, sumbu = arah gagang ke sisi IBU JARI, tebal = … | `raih.js:pegang` | pegang(A, 'Right' / 'Left', titik, sumbu, {tebal, jari, siku, k, ge) | `motion/kit/raih.js` | main +49 cabang |
 | raih.js | merangkak dengan telapak dan lutut di tanah; klip = klip badan rebah (mis. 'tripo:swim' d… | `raih.js:rangkak` | rangkak(A, klip, {x, z, ry, d, fase, tanah}) | `motion/kit/raih.js` | main +41 cabang |
+| raih.js | sama dengan tekuk(), senapannya ikut tangan; WAJIB untuk orang yang memegang senapan | `raih.js:tekukSenapan` | tekukSenapan(A, maju, miring, putar) | `motion/kit/raih.js` | cabang claude/magical-mendel-6n2sf0 |
 | raih.js | telapak kaki di titik (anak tangga, bibir perahu) | `raih.js:pijak` | pijak(A, 'Right' / 'Left', titik, {k, lutut}) | `motion/kit/raih.js` | main +49 cabang |
 | raih.js | telapak tangan sampai di titik; k 0..1 campuran; siku = arah siku; jari = arah jari; tela… | `raih.js:raih` | raih(A, 'Right' / 'Left', titik, {k, siku, jari, telapak, genggam) | `motion/kit/raih.js` | main +49 cabang |
 | resep-kamera.js | → nama resep; RK.R[nama].nama / .ket / .asal keterangan. Lembar pratinjau: motion/resep/l… | `resep-kamera.js:daftar` | daftar() | `motion/kit/resep-kamera.js` | main +34 cabang |
@@ -1785,7 +1858,14 @@ Benda 3D yang hanya ada di cabang: 40 (claude/perang-041-048, claude/cool-newton
 | samudra.js | // opsional, maks 24 titik: jejak baling-baling yang MELENGKUNG; setengahLebar 0 = putus … | `samudra.js:atur` | atur(t, {jejak: [[x, z, setengahLebar, kuat], …]}) | `motion/kit/samudra.js` | cabang claude/perang-041-048 |
 | samudra.js | // tangan tentara stok ke titik tertentu (IK dua ruas) | `samudra.js:jangkau` | jangkau(A, 'Left', titikDunia, {kutub}) | `motion/kit/samudra.js` | cabang claude/perang-041-048 |
 | samudra.js | LT.kapalMati(i) // buih di garis air + jejak di belakang; ukuran = SETENGAH panjang & leb… | `samudra.js:kapal` | kapal(i, {x, z, ry, pj, lb, laju}) | `motion/kit/samudra.js` | cabang claude/perang-041-048 |
+| tapak.js | dihitung SEKALI di siapkan(), tidak boleh di dalam frame. | `tapak.js:jalanTapak` | jalanTapak(A, pasang, lama, {klip}) | `motion/kit/tapak.js` | cabang claude/magical-mendel-6n2sf0 |
+| tapak.js | uap napas dari mulut, di antara PUF.awal() dan PUF.akhir(), sesudah A.pose(). | `tapak.js:uap` | uap(A, w, benih, kuat) | `motion/kit/tapak.js` | cabang claude/magical-mendel-6n2sf0 |
 | tentara.js | → berjalan lurus dari (x, z), telapak tidak selip; A.maju('jalan', detik) → jarak tempuh … | `tentara.js:jalan` | jalan('jalan', detik, {x, z, ry, mulai: detikAwal}) | `motion/kit/tentara.js` | main +54 cabang |
+| udara.js | {awan(w, n, m), serabut(w, n, k)}: awan di bawah dan di samping pesawat, lewat secepat la… | `udara.js:awanLaju` | awanLaju({laju, alt}) | `motion/kit/udara.js` | cabang claude/zealous-ritchie-g0mdx5 |
+| udara.js | {grup, atur(w, laju), sungaiX}: hutan berbukit 26 x 30 km dengan sungai berkelok, berulan… | `udara.js:rimba` | rimba({ptk}) | `motion/kit/udara.js` | cabang claude/zealous-ritchie-g0mdx5 |
+| udara.js | fungsi (i, kuat, w): nyala mesin jet per nosel | `udara.js:nyalaNosel` | nyalaNosel([[induk, x, y, z], ...]) | `motion/kit/udara.js` | cabang claude/zealous-ritchie-g0mdx5 |
+| udara.js | jejak di belakang satu titik pesawat: bensin, asap, atau api | `udara.js:jejak` | jejak(G, p, w, {n, panjang, laju, sebar, w0, w1, alfa, k, putih, p) | `motion/kit/udara.js` | cabang claude/zealous-ritchie-g0mdx5 |
+| udara.js | ledakan antipesawat: kilat kecil lalu gumpalan hitam yang tertinggal di belakang | `udara.js:letusan` | letusan(u, p, s, benih, geser) | `motion/kit/udara.js` | cabang claude/zealous-ritchie-g0mdx5 |
 
 ## Efek suara (suara.py)
 
@@ -1821,6 +1901,7 @@ Benda 3D yang hanya ada di cabang: 40 (claude/perang-041-048, claude/cool-newton
 | bunyi latar dan bunyi panen (motion/kit/suasana.py) | api menyala terus (asal 044) | `bakar` | bakar(C, a, z, v=1., b=1, ramai=1.2) | `motion/kit/suasana.py` | main +34 cabang · disetujui user (27 Des) |
 | bunyi latar dan bunyi panen (motion/kit/suasana.py) | baling-baling di dalam air, syuh-syuh-syuh; hz boleh fungsi u 0..1 (asal 046) | `baling_air` | baling_air(d, b, hz, f=170., batuk=0.) | `motion/kit/suasana.py` | main +34 cabang · disetujui user (27 Des) |
 | bunyi latar dan bunyi panen (motion/kit/suasana.py) | baling-baling helikopter, tepukan rendah berulang (asal 053) | `bilah_heli` | bilah_heli(d, b, laju=11.) | `motion/kit/suasana.py` | main +34 cabang · disetujui user (27 Des) |
+| bunyi latar dan bunyi panen (motion/kit/suasana.py) | celah sempit di bawah geladak, laut teredam dan lambung mengerang (asal 064) | `bawah_geladak` | bawah_geladak(C, a, z, v=1., b=1) | `motion/kit/suasana.py` | cabang claude/blissful-clarke-3121gb |
 | bunyi latar dan bunyi panen (motion/kit/suasana.py) | dayung sekoci (asal 049) | `dayung` | dayung(C, a, z, v=1., b=1, jeda=1.0) | `motion/kit/suasana.py` | main +34 cabang · disetujui user (27 Des) |
 | bunyi latar dan bunyi panen (motion/kit/suasana.py) | desis + siul baling-baling torpedo yang lewat; paling dekat di pas*lama (asal 046) | `torpedo_lewat` | torpedo_lewat(b, lama, v, dekat, pas=.5) | `motion/kit/suasana.py` | main +34 cabang · disetujui user (27 Des) |
 | bunyi latar dan bunyi panen (motion/kit/suasana.py) | di dalam kapal selam yang kemasukan air: air tercurah, lambung mengerang, tetesan (asal 0… | `ruang_banjir` | ruang_banjir(C, a, z, v=1., b=1, deras=.5) | `motion/kit/suasana.py` | main +34 cabang · disetujui user (27 Des) |
@@ -1885,6 +1966,9 @@ Benda 3D yang hanya ada di cabang: 40 (claude/perang-041-048, claude/cool-newton
 | efek suara tunggal (motion/kit/suara.py) | suara orang di ujung telepon, tanpa kata (dinilai user kurang: episode baru pakai telepon… | `corong` | corong(d, b=1) | `motion/kit/suara.py` | main +53 cabang · dinilai user kurang, pakai telepon |
 | efek suara tunggal (motion/kit/suara.py) | terompet Jericho + baling-baling mesin | `sirene` | sirene(b=1, f0=520., f1=760.) | `motion/kit/suara.py` | main +53 cabang · disetujui user (27 Des) |
 | efek suara tunggal (motion/kit/suara.py) | uap atau udara bocor mendesis | `desis` | desis(d, b=1) | `motion/kit/suara.py` | main +53 cabang · disetujui user (27 Des) |
+| racikan bunyi per kejadian (motion/kit/racikan.py) | 070 | `remas_kertas` | remas_kertas(C, t, v=1., p=0., b=1) | `motion/kit/racikan.py` | cabang claude/charming-darwin-1hrz96 |
+| racikan bunyi per kejadian (motion/kit/racikan.py) | 070 | `gelas_beradu` | gelas_beradu(C, t, v=1., p=0., b=1) | `motion/kit/racikan.py` | cabang claude/charming-darwin-1hrz96 |
+| racikan bunyi per kejadian (motion/kit/racikan.py) | air kecil menepuk lambung kayu, malam tenang (asal 061) | `riak_lambung` | riak_lambung(C, a, z, v=.75, b=1, jeda=.78) | `motion/kit/racikan.py` | cabang claude/eps-061-krait-50dtk |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | air menetes di ruang besi (asal 050) | `tetes` | tetes(C, t, v=.3, b=1, n=6, jeda=.62) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | api menyambar atau membesar tiba-tiba (gelombang, dipanggil lewat C) (asal 055) | `api_sambar` | api_sambar(b=1, d=.7) | `motion/kit/racikan.py` | main +30 cabang · belum dinilai user |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | badan atau kamera menembus daun (asal 056) | `gesek_daun` | gesek_daun(C, t, d=.5, v=.6, p=0., b=1) | `motion/kit/racikan.py` | main +29 cabang · belum dinilai user |
@@ -1892,7 +1976,9 @@ Benda 3D yang hanya ada di cabang: 40 (claude/perang-041-048, claude/cool-newton
 | racikan bunyi per kejadian (motion/kit/racikan.py) | banyak orang mendorong benda besi berat sambil berteriak (asal 053) | `seret_besi` | seret_besi(C, a, z, v=.62, b=1) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | bata atau batu berjatuhan (asal 051) | `bata_jatuh` | bata_jatuh(C, t, v=.4, b=1, n=14) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | beberapa orang berteriak, katanya tidak jelas (asal 051) | `teriak` | teriak(C, t, v=.28, p=0., b=1, d=1.8) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
+| racikan bunyi per kejadian (motion/kit/racikan.py) | beberapa orang mendorong batang kapstan, gerigi berdetak, rantai jangkar terseret (asal 0… | `kapstan` | kapstan(C, a, z, v=1., b=1) | `motion/kit/racikan.py` | cabang claude/charming-darwin-1hrz96 |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | beberapa orang mendorong meriam atau benda beroda berat (asal 047) | `dorong_meriam` | dorong_meriam(C, a, z, v=.42, p=-.2, b=1) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
+| racikan bunyi per kejadian (motion/kit/racikan.py) | benda besi berat menghantam geladak baja, geladaknya berdengung (asal 064) | `besi_jatuh` | besi_jatuh(C, t, v=1., p=0., b=1, f=46) | `motion/kit/racikan.py` | cabang claude/blissful-clarke-3121gb |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | berjalan di ruangan yang tergenang (asal 049) | `langkah_air` | langkah_air(C, t, v=.55, p=-.2, b=1, n=4, jeda=.9) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | bom atau peluru meriam jatuh: siulan, ledakan, puing berjatuhan (asal 048) | `bom_jatuh` | bom_jatuh(C, t, v=1., p=0., b=1, besar=1.3) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | bom kena tembok: dentuman, bata berjatuhan satu-satu, debu puing (asal 051) | `tembok_runtuh` | tembok_runtuh(C, t, v=1., b=1) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
@@ -1904,6 +1990,8 @@ Benda 3D yang hanya ada di cabang: 40 (claude/perang-041-048, claude/cool-newton
 | racikan bunyi per kejadian (motion/kit/racikan.py) | desing peluru meriam mendekat, berhenti tepat saat kena (asal 043) | `peluru_datang` | peluru_datang(C, t, v=.3, p=0., b=1, d=.75) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | detak jantung selama gerak lambat, makin keras (asal 042–053) | `jantung_lambat` | jantung_lambat(C, a, z, v=.66, b=1) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | di atas menara kayu, angin dan tiang yang berderit pelan (asal 059) | `menara_angin` | menara_angin(C, a, z, v=.75, b=1) | `motion/kit/racikan.py` | main +26 cabang · belum dinilai user |
+| racikan bunyi per kejadian (motion/kit/racikan.py) | di dalam kokpit jet: gemuruh teredam, udara masker, panel bergetar (asal 063) | `kokpit_jet` | kokpit_jet(C, a, z, v=1., b=1, rpm=lambda u: 1. + 0 * u) | `motion/kit/racikan.py` | cabang claude/zealous-ritchie-g0mdx5 |
+| racikan bunyi per kejadian (motion/kit/racikan.py) | dua pesawat bertabrakan: suara lain disunyikan sesaat, hantaman berlapis, pelat sobek, ka… | `tabrakan_pesawat` | tabrakan_pesawat(C, t, v=1., b=30) | `motion/kit/racikan.py` | cabang claude/eloquent-mccarthy-bukbzu |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | granat meledak di dalam tank, teredam baja (asal 047) | `meledak_dari_dalam` | meledak_dari_dalam(C, t, v=1., b=1) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | gudang peledak atau dok meledak, ledakan terbesar di episode (asal 045) | `ledakan_raksasa` | ledakan_raksasa(C, t, v=1., b=1) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | halaman buku dibalik: diangkat, menyapu udara, lalu jatuh (asal 049) | `halaman` | halaman(C, t, v=.34, p=0., b=1) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
@@ -1914,8 +2002,10 @@ Benda 3D yang hanya ada di cabang: 40 (claude/perang-041-048, claude/cool-newton
 | racikan bunyi per kejadian (motion/kit/racikan.py) | jari mengetuk kaca jarum bensin (asal 053) | `ketuk_kaca` | ketuk_kaca(C, t, v=.42, p=.1, b=1, n=4) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | jeruji atau palang besi penjara beradu (asal 051) | `jeruji` | jeruji(C, t, v=.5, p=-.1, b=1) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | kabel baja atau rantai diseret di geladak (asal 053) | `kabel_seret` | kabel_seret(C, t, v=.55, p=.3, b=1) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
+| racikan bunyi per kejadian (motion/kit/racikan.py) | kaca kokpit pecah kena peluru waktu gerak lambat, serpihannya berdenting melayang (asal 0… | `kaca_melayang` | kaca_melayang(C, t, v=1., b=1) | `motion/kit/racikan.py` | cabang claude/intelligent-bell-2m8qoc |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | kain parasut keluar berkibar, mengembang dengan hentakan, lalu talinya menegang (asal 055) | `parasut` | parasut(C, t, v=.5, p=-.4, b=1) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | kanopi pesawat ditarik paksa lalu tangannya terlepas (asal 052) | `kanopi_macet` | kanopi_macet(C, t, v=.7, b=1) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
+| racikan bunyi per kejadian (motion/kit/racikan.py) | kapal besar diam di dekat, mesinnya menggeram pelan (asal 061) | `mesin_lawan` | mesin_lawan(C, a, z, v=.6, b=1, p=0., f=420) | `motion/kit/racikan.py` | cabang claude/eps-061-krait-50dtk |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | kapal kecil berjalan: mesin, haluan membelah air, laut (asal 054) | `perahu` | perahu(C, a, z, v=1., b=1, rpm=lambda u: 1. + 0 * u) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | kapal menabrak gerbang baja: dentuman, gerbang berdentang, haluan remuk, air tersibak (as… | `benturan_baja` | benturan_baja(C, t, v=1., b=1) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | kapur mencoret papan tulis (asal 052) | `kapur` | kapur(C, t, v=.22, b=1, n=4) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
@@ -1926,10 +2016,13 @@ Benda 3D yang hanya ada di cabang: 40 (claude/perang-041-048, claude/cool-newton
 | racikan bunyi per kejadian (motion/kit/racikan.py) | lampu putus satu-satu, dengung listrik turun lalu mati (asal 043) | `lampu_padam` | lampu_padam(C, t, v=.4, b=1) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | ledakan di dalam air, didengar dari kapal selam lain (asal 046) | `dentuman_bawah_air` | dentuman_bawah_air(C, t, v=1., b=1) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | lonceng tanda menyelam atau bahaya, cepat (asal 050) | `lonceng_selam` | lonceng_selam(C, t, v=.5, p=.2, b=1, n=4) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
+| racikan bunyi per kejadian (motion/kit/racikan.py) | melompat masuk parit berlantai papan (asal 069) | `terjun_parit` | terjun_parit(C, t, v=1., p=0., b=1) | `motion/kit/racikan.py` | cabang claude/exciting-goldberg-mvaomm |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | menara atau tabung berputar lalu terkunci (asal 047/043) | `putar_menara` | putar_menara(C, a, z, v=.55, b=1) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | menara rusak dipaksa berputar, cincinnya menggesek (asal 047) | `menara_macet` | menara_macet(C, a, z, v=.9, b=1) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | meniup kantong udara, makin kencang tiap tiupan (asal 050) | `kantong_napas` | kantong_napas(C, t, v=.75, b=1, n=4) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | mesin dimatikan, baling-baling melambat lalu berhenti (asal 053) | `mesin_mati` | mesin_mati(C, a, z, v=1.35, b=1, f=56) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
+| racikan bunyi per kejadian (motion/kit/racikan.py) | mesin jet dimatikan: gemuruhnya hilang dulu, lengkingnya turun pelan sampai diam (asal 06… | `turbin_mati` | turbin_mati(C, t, v=1., b=1, d=1.9) | `motion/kit/racikan.py` | cabang claude/zealous-ritchie-g0mdx5 |
+| racikan bunyi per kejadian (motion/kit/racikan.py) | mesin jet: gemuruh semburan + lengking turbin; rpm(u) pengali nada dan tenaga (asal 063) | `jet` | jet(d, b=1, f=1650., rpm=lambda u: 1. + 0 * u, lengking=.3) | `motion/kit/racikan.py` | cabang claude/zealous-ritchie-g0mdx5 |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | mesin kapal didengar dari ruang dalam (asal 045) | `mesin_dari_dalam` | mesin_dari_dalam(C, a, z, v=1., b=1) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | mesin pesawat meletup-letup lalu lemah (asal 052) | `mesin_batuk` | mesin_batuk(C, t, v=.28, p=.2, b=1) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | motor listrik melambat lalu mati, baterai habis (asal 046) | `motor_padam` | motor_padam(C, t, v=.8, d=2.1) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
@@ -1939,6 +2032,7 @@ Benda 3D yang hanya ada di cabang: 40 (claude/perang-041-048, claude/cool-newton
 | racikan bunyi per kejadian (motion/kit/racikan.py) | orang terjun ke air (asal 049) | `masuk_air` | masuk_air(C, t, v=.95, p=0., b=1) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | papan kapal atau roda kemudi kayu berderit (asal 054) | `kayu_derit` | kayu_derit(C, t, v=.7, p=0., b=1) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | parang atau kapak menghantam batang kayu (asal 056) | `tebasan` | tebasan(C, t, v=.95, p=0., b=1) | `motion/kit/racikan.py` | main +29 cabang · belum dinilai user |
+| racikan bunyi per kejadian (motion/kit/racikan.py) | pegas di dalam bom berdenting sesudah senyap (asal 064) | `bom_berdenting` | bom_berdenting(C, t, v=1., p=.05, b=1) | `motion/kit/racikan.py` | cabang claude/blissful-clarke-3121gb |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | pelatuk ditarik, pelurunya habis (asal 044) | `klik_kosong` | klik_kosong(C, t, v=1., p=.05, b=1) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | peluit atau klakson kapal di kejauhan (asal 053) | `peluit_kapal` | peluit_kapal(C, t, v=.35, p=.1, d=1.3) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | peluit penjaga atau perwira (asal 051) | `peluit` | peluit(C, t, v=.10, p=.3) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
@@ -1947,11 +2041,13 @@ Benda 3D yang hanya ada di cabang: 40 (claude/perang-041-048, claude/cool-newton
 | racikan bunyi per kejadian (motion/kit/racikan.py) | peluru didorong masuk laras, lalu kuncinya menutup (asal 047) | `isi_meriam` | isi_meriam(C, t, v=.5, p=.2, b=1) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | peluru kena, didengar dari dalam tank (asal 047) | `pantul_dari_dalam` | pantul_dari_dalam(C, t, v=1., p=0., b=1) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | peluru mental dari baja tank: dentang, ledakan kecil, desing pantulan (asal 047) | `pantul_tank` | pantul_tank(C, t, v=1., p=0., b=1, f=1.) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
+| racikan bunyi per kejadian (motion/kit/racikan.py) | peluru meriam berat berpindah tangan (asal 060) | `oper_peluru` | oper_peluru(C, t, v=.5, p=0., b=1) | `motion/kit/racikan.py` | cabang claude/060-tahap1-50dtk |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | peluru meriam meleset, tiang air naik lalu jatuh (asal 043) | `tiang_air` | tiang_air(C, t, v=.9, p=0., b=1, besar=1.5) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | pemadam api menyembur dari detik a sampai z lalu habis (asal 055) | `pemadam_api` | pemadam_api(C, a, z, v=1., p=-.2, b=1) | `motion/kit/racikan.py` | cabang claude/eps-055-uji-30dtk |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | pemburu lawan menembak dari dekat, meriam dan senapan bersamaan (asal 052) | `pesawat_menembak` | pesawat_menembak(C, a, z, v=.7, b=1) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | pensil menggores kertas atau peta, goresan demi goresan; f = goresan per 2 detik (asal 05… | `pensil` | pensil(C, a, z, v=.3, b=1, f=9) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | periskop muncul, air menetes dari lensanya (asal 046) | `periskop` | periskop(C, t, v=.8, p=.1, b=1) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
+| racikan bunyi per kejadian (motion/kit/racikan.py) | pesawat berbaling-baling lewat tepat di atas kepala, rendah di atas laut, airnya tersibak… | `lewat_atas_air` | lewat_atas_air(C, t, v=1., b=1) | `motion/kit/racikan.py` | cabang claude/intelligent-bell-2m8qoc |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | pesawat kita ditembaki, pelatnya kena bertubi-tubi (asal 052) | `tertembak` | tertembak(C, a, z, v=.7, b=1, n=8) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | pesawat melintas dekat, dari jauh lalu menjauh (asal 048/051) | `pesawat_lewat` | pesawat_lewat(C, t, v=.8, p=0., b=1, lama=1.6, laju=150, f=104, dekat=8) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | pesawat menukik, raungnya naik (asal 052) | `menukik` | menukik(C, a, z, v=1.25, b=1) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
@@ -1962,6 +2058,7 @@ Benda 3D yang hanya ada di cabang: 40 (claude/perang-041-048, claude/cool-newton
 | racikan bunyi per kejadian (motion/kit/racikan.py) | pintu palka bom terbuka, terkunci, angin masuk (asal 051) | `palka_bom` | palka_bom(C, t, v=.7, b=1) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | pintu sekat atau palka baja ditutup lalu dikunci (asal 050) | `tutup_palka` | tutup_palka(C, t, v=.55, p=0., b=1) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | pipa pecah lalu air menyembur di ruangan (asal 049) | `pipa_pecah` | pipa_pecah(C, a, z, v=.8, p=-.35, b=1) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
+| racikan bunyi per kejadian (motion/kit/racikan.py) | pistol suar meletus lalu suarnya mendesing naik d detik (asal 060) | `pistol_suar` | pistol_suar(C, t, d=1.7, v=1., b=1) | `motion/kit/racikan.py` | cabang claude/060-tahap1-50dtk |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | pita peluru ditarik dari peti lalu dipasang (asal 044) | `pita_peluru` | pita_peluru(C, t, v=.5, p=.1, b=1, n=16) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | pohon retak, rebah selama `lama` detik, lalu menghantam pasir (asal 056) | `pohon_rebah` | pohon_rebah(C, t, v=1., b=1, lama=1.32) | `motion/kit/racikan.py` | main +29 cabang · belum dinilai user |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | radio berdesis lalu suara operator tanpa kata (asal 053) | `radio` | radio(C, a, z, v=.34, b=1) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
@@ -1970,7 +2067,11 @@ Benda 3D yang hanya ada di cabang: 40 (claude/perang-041-048, claude/cool-newton
 | racikan bunyi per kejadian (motion/kit/racikan.py) | roket besar menyala lalu naik menjauh (asal 057) | `roket_naik` | roket_naik(C, a, z, v=1., b=1) | `motion/kit/racikan.py` | main +28 cabang · belum dinilai user |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | sakelar besar, lampu sorot menyala (asal 045) | `sakelar` | sakelar(C, t, v=.8, p=-.1, b=1) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | satu dentang lonceng, panjang; untuk penutup atau kabar duka (asal 049) | `lonceng_kapal` | lonceng_kapal(C, t, v=.42, p=0., b=1) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
+| racikan bunyi per kejadian (motion/kit/racikan.py) | satu orang melangkah di salju, remukan pendek tiap tapak (asal 066) | `langkah_salju` | langkah_salju(C, a, z, v=.9, b=1, laju=.5, p=0.) | `motion/kit/racikan.py` | cabang claude/magical-mendel-6n2sf0 |
+| racikan bunyi per kejadian (motion/kit/racikan.py) | satu peluru kena besi kapal, pelatnya berdenting (asal 062) | `besi` | besi(C, t, v=.6, p=0., b=1) | `motion/kit/racikan.py` | cabang claude/sharp-sagan-vlnynf |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | satu peluru masuk air (asal 054) | `ciprat` | ciprat(C, t, v=.5, p=0., b=1) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
+| racikan bunyi per kejadian (motion/kit/racikan.py) | satu peluru mendesing lewat dekat telinga (asal 062) | `desing` | desing(C, t, v=.42, p=0., b=1) | `motion/kit/racikan.py` | cabang claude/sharp-sagan-vlnynf |
+| racikan bunyi per kejadian (motion/kit/racikan.py) | satu peluru menghantam salju (asal 066) | `peluru_salju` | peluru_salju(C, t, v=.7, p=0., b=1) | `motion/kit/racikan.py` | cabang claude/magical-mendel-6n2sf0 |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | satu sapuan sikat di piring atau baki logam (asal 055) | `sikat` | sikat(C, t, v=.30, p=-.1, b=1) | `motion/kit/racikan.py` | main +29 cabang · belum dinilai user |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | satu sekop salju: daun masuk, lalu saljunya jatuh setengah detik kemudian (asal 057) | `sekop_salju` | sekop_salju(C, t, v=.9, b=1, p=0.) | `motion/kit/racikan.py` | main +28 cabang · belum dinilai user |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | satu selongsong meriam besar jatuh berdentang (asal 048) | `selongsong_meriam` | selongsong_meriam(C, t, v=.30, p=.2, b=1) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
@@ -1980,20 +2081,27 @@ Benda 3D yang hanya ada di cabang: 40 (claude/perang-041-048, claude/cool-newton
 | racikan bunyi per kejadian (motion/kit/racikan.py) | selongsong kuningan berjatuhan dan memantul di geladak atau baja (asal 044) | `selongsong` | selongsong(C, t, v=.22, b=1, n=8, jeda=.12) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | seluruh barisan menembak bersamaan, senapan tunggal tidak beraturan ditambah dua senapan … | `baku_tembak` | baku_tembak(C, a, z, v=1., b=1) | `motion/kit/racikan.py` | main +26 cabang · belum dinilai user |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | semprotan tersendat lalu habis (gelombang) (asal 055) | `semprot_habis` | semprot_habis(d=.3, b=1) | `motion/kit/racikan.py` | main +30 cabang · belum dinilai user |
+| racikan bunyi per kejadian (motion/kit/racikan.py) | senapan mesin berat dari sebelah penembaknya, dentum rendah dan selongsong jatuh (asal 06… | `senapan_berat` | senapan_berat(C, a, z, v=1., b=1, p=0.) | `motion/kit/racikan.py` | cabang claude/magical-mendel-6n2sf0 |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | senapan mesin di kejauhan, teredam (asal 045) | `senapan_jauh` | senapan_jauh(C, a, z, v=.4, p=0., b=1, laju=11, jauh=2200) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | senapan mesin dikokang: baut ditarik, mentok, lalu menghantam maju (asal 044) | `kokang` | kokang(C, t, v=.55, p=.1, b=1) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | sendok menyentuh piring, untuk ruang makan (asal 057) | `sendok_piring` | sendok_piring(C, t, v=.34, b=1, p=0.) | `motion/kit/racikan.py` | main +28 cabang · belum dinilai user |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | serbuk tabung pemadam bertekanan (gelombang) (asal 055) | `semprot_pemadam` | semprot_pemadam(d, b=1) | `motion/kit/racikan.py` | main +30 cabang · belum dinilai user |
+| racikan bunyi per kejadian (motion/kit/racikan.py) | siulan pendek, ledakan, lalu tanah berjatuhan (asal 069) | `mortir_jatuh` | mortir_jatuh(C, t, v=1., p=0., b=1, besar=1.5) | `motion/kit/racikan.py` | cabang claude/exciting-goldberg-mvaomm |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | suar parasut menyala di atas laut: hening sekejap, sambaran, dentum, lalu mendesis (asal … | `suar_menyala` | suar_menyala(C, t, v=1., p=0., b=1, lama=1.2) | `motion/kit/racikan.py` | main +27 cabang · belum dinilai user |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | tabung besi kosong jatuh ke lantai papan lalu menggelinding (asal 055) | `tabung_jatuh` | tabung_jatuh(C, t, v=.9, p=0., b=1, guling=.32) | `motion/kit/racikan.py` | main +31 cabang · belum dinilai user |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | tanda masuk gerak lambat (asal 047/044) | `waktu_melambat` | waktu_melambat(C, t, v=1.1, b=1) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | tangan memukul kaca kanopi berulang (asal 052) | `pukul_kaca` | pukul_kaca(C, t, v=.75, b=1, n=5, jeda=.57) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
+| racikan bunyi per kejadian (motion/kit/racikan.py) | tangan mengaduk peluru di peti; n=1 satu butir jatuh (asal 069) | `peluru_beradu` | peluru_beradu(C, t, v=.3, p=0., b=1, n=1, jeda=.075) | `motion/kit/racikan.py` | cabang claude/exciting-goldberg-mvaomm |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | tangki bensin meletup, tutupnya terbang lalu jatuh di baja (asal 044) | `tutup_tangki` | tutup_tangki(C, t, v=1., p=.1, b=1) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | telapak tangan memukul api: tepukan tumpul, udara tersapu, desis pendek (asal 055) | `tepuk_api` | tepuk_api(C, t, v=.95, p=0., b=1) | `motion/kit/racikan.py` | main +29 cabang · belum dinilai user |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | tembakan meriam tank atau meriam antitank (asal 047) | `meriam_tank` | meriam_tank(C, t, v=1., p=0., b=1, besar=1.4) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
+| racikan bunyi per kejadian (motion/kit/racikan.py) | tiga laras penjelajah berat menembak bersamaan, dada bergetar (asal 060) | `salvo_penjelajah` | salvo_penjelajah(C, t, v=1., p=0., b=1) | `motion/kit/racikan.py` | cabang claude/060-tahap1-50dtk |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | tong bom laut bergulir, masuk air, lalu meledak di bawah (asal 049) | `bom_laut` | bom_laut(C, t, v=1., p=-.2, b=1) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
+| racikan bunyi per kejadian (motion/kit/racikan.py) | topi jatuh ke geladak kayu lalu meluncur sebentar (asal 062) | `topi_jatuh` | topi_jatuh(C, t, v=.8, p=0., b=1) | `motion/kit/racikan.py` | cabang claude/sharp-sagan-vlnynf |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | torpedo ditendang udara mampat dari tabung geladak (asal 043) | `torpedo_lepas` | torpedo_lepas(C, t, v=1., p=0., b=1, k=1.) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | torpedo menghantam lambung: dentuman, tiang air, pelat sobek, kapal mengerang (asal 050) | `torpedo_kena` | torpedo_kena(C, t, v=1., b=1) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
+| racikan bunyi per kejadian (motion/kit/racikan.py) | truk berhenti dengan mesin menyala (asal 069) | `truk_langsam` | truk_langsam(C, a, z, v=.5, p=0., b=1) | `motion/kit/racikan.py` | cabang claude/exciting-goldberg-mvaomm |
+| racikan bunyi per kejadian (motion/kit/racikan.py) | ujung besi berat mendarat di kaca depan: ketukan tumpul, kaca retak, besi bergeser (asal … | `besi_ke_kaca` | besi_ke_kaca(C, t, v=1., p=0., b=1, pecah=.6) | `motion/kit/racikan.py` | cabang claude/zealous-ritchie-g0mdx5 |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | waktu kembali normal: sunyi sekejap lalu dentuman (asal 042–050) | `dentuman_puncak` | dentuman_puncak(C, t, v=1., b=1) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
 
 ## Tekstur hasil hitungan sendiri

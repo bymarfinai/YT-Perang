@@ -24,6 +24,7 @@ geladak(tiang, tanya, .8, 30); C(tiang + .03, seret(.35, 31, 'tanah', .3), 1.0, 
 geladak(tanya, peta, .5, 40); C.redam(tanya - .05, .2, .5); [C(tanya + .15 + .62 * i, jantung(41 + i), 1.05) for i in range(2)]; detik(tanya, peta, .42); C(tanya + .45, tarik_napas(44, .7), .7, 0, .05)
 # 5 peta: kertas, kapal digeser, penanda jatuh
 C(peta, kertas(50, .5), .85, 0, .06); C(peta + .02, gedebuk(51, 62, .22), .8, 0, .2); C(peta, saring(der(kapal - peta, 52), 120, 900, 1), .09); C(kt('thirty') + .45, gedebuk(53, 120, .06), 1.2, 0, .1, 'penanda jatuh'); C(kt('thirty') + .46, denting(54, (900, 2100, 3300), .06), .4, 0, .08); C(peta + 1.2, seret(3.0, 55, 'kayu', .4), .42, -.2, .06, 'kapal digeser'); C(peta + .2, saring(laut(kapal - peta - .2, 56, .5), None, 900), .35)
+C(kt('still') - .05, saring(der(1.8, 57), 160, 1500, 1) * np.linspace(.15, 1, N(1.8)) ** 1.5, .30, 0, .1, 'tinta merembes'); C(kt('still') - .05, tutup(np.sin(2 * np.pi * 55 * T(1.9)), .9, .5), .35, 0, .2, 'warna kekuasaan')
 # 6 kapal keluar dari kabut
 C(kapal, laut(kertas_ - kapal, 60, 1.1), .9, 0, .1); mesin_kapal(C, kapal, kertas_, 1.0, 61); C(kapal + .12, saring(corong(1.7, 62), None, 1500), .75, .1, .4, 'peluit kapal dalam'); C(kapal + .7, belah(1.7, 63), .8, .1, .1, 'haluan membelah air'); C(kapal, tutup(angin(kertas_ - kapal, 64, .5), .2, .2), .5)
 # 7 kertas: potong gaji
@@ -37,6 +38,7 @@ ruang_batu(C, morse, kemudi, .6, 110); C(morse, saring(der(kemudi - morse, 111),
 def tut(t, d, v=.30): C(t, tutup(np.sin(2 * np.pi * 690 * T(d)), .004, .006), v, .05, .06, 'morse'); C(t, gedebuk(int(t * 100), 260, .018), .42, .1, .03)
 t = morse + .25; g = np.random.default_rng(70)
 while t < kemudi - .25: d = float(g.choice([.055, .055, .165])); tut(t, d, .22); t += d + float(g.choice([.06, .06, .06, .17]))
+C(kt('message') + .05, kertas(112, .5), .8, -.3, .04, 'kertas pesan digeser'); C(kt('message') + .1, seret(.6, 113, 'kayu', .3), .45, -.3, .05)
 # 11 kemudi
 mesin_kapal(C, kemudi, enam, .7, 120); C(kemudi, laut(enam - kemudi, 121, .6), .4); C(kemudi + .5, derit_kayu(1.6, 122, 52), .85, 0, .1, 'roda kemudi'); [C(kemudi + .7 + .30 * i, denting(123 + i, (780, 1650), .05), .30, -.2, .08) for i in range(6)]; C(kemudi + .05, langkah_regu(3, .33, 130, 2), .8, -.3, .08, 'teman mendekat'); C(kt('sailing') - .1, sorai(1.7, 131, 5), .34, 0, .15, 'lega'); C(kemudi + 1.4, camar(132), .35, .5, .3)
 # 12 enam hari
