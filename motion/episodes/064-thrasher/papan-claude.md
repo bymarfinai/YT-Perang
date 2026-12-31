@@ -1,4 +1,4 @@
-# 064: papan versi Claude, 50 detik (Tahap 1, 31 Des 2026)
+# 064: papan versi Claude, 50 detik (31 Des 2026)
 
 Dibuat dari nol; versi 064 lama tidak dibuka. Rencana per adegan, kamera, dan orang: `rencana.md`. Lanjutannya: `lanjut.md`.
 
@@ -15,3 +15,7 @@ Dibuat dari nol; versi 064 lama tidak dibuka. Rencana per adegan, kamera, dan or
 - `raut: 'tegang'` dan `'sakit'` terbaca seperti menyeringai: dipakai `stern`, `worried`, `shock`.
 - Senter digenggam dengan `pegang(…)` di tengah gagangnya, bukan `raih` di titik senter: lengan jadi tidak menembusnya.
 - Tiang pagar geladak persis di depan muka kalau orang berdiri di z 0,9–1,6. Digeser ke antara dua tiang (z −0,1 dan 0,5).
+- Roda selam: tangan digenggamkan ke lingkarannya (bidang x 1,50, jari-jari 0,236 m dari pusat roda), bukan ke pusatnya.
+- Lensa senter tidak bisa disembunyikan lewat nama bagian (`lensa` sudah menyatu); yang diredupkan bahannya, mesh `skyglass`.
+- Bom yang masuk air tetap digambar 0,5 dtk sesudah menyentuh permukaan. Kalau dihilangkan tepat di situ, ekornya lenyap sebelum semburannya menutupi.
+- `tungganLaras` untuk muka orang di sebelah benda: geser `awak` ke arah mukanya, bukan ke tengah benda.

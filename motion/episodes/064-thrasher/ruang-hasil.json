@@ -1,6 +1,6 @@
 {
  "skala": 1,
- "sidik": "a446a70a55902845d8498c5605af84e01872e29efd4b46c77cae9dd2fcf59870",
+ "sidik": "582c575b09874848ed80487895f19189f29d4d417792a08a0c253950d9eaea32",
  "adegan": [
   {
    "ad": "1 hook",
@@ -174,7 +174,10 @@
    "turun": 0,
    "tekuk": 0,
    "masuk": [],
-   "tangan": {}
+   "tangan": {
+    "kanan": 0,
+    "kiri": 0.00018185035432816132
+   }
   },
   {
    "ad": "7 gould",
@@ -188,7 +191,44 @@
    "turun": 0,
    "tekuk": 0,
    "masuk": [],
-   "tangan": {}
+   "tangan": {
+    "kanan": 0,
+    "kiri": 0.00018185035432832786
+   }
+  },
+  {
+   "ad": "7 gould",
+   "orang": "kp",
+   "gerak": "gagang",
+   "ok": true,
+   "x": 0,
+   "y": 0,
+   "z": -0.45,
+   "ry": 0.015,
+   "turun": 0,
+   "tekuk": 0.02,
+   "masuk": [],
+   "tangan": {
+    "kanan": 0.011182956675365271,
+    "kiri": 0.006188167322695767
+   }
+  },
+  {
+   "ad": "7 gould",
+   "orang": "c3",
+   "gerak": "gagang",
+   "ok": true,
+   "x": -1.323,
+   "y": 0,
+   "z": -1.655,
+   "ry": -1.571,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {
+    "kanan": 0,
+    "kiri": 0.00898082037283042
+   }
   },
   {
    "ad": "10 goncang",
@@ -202,7 +242,10 @@
    "turun": 0,
    "tekuk": 0,
    "masuk": [],
-   "tangan": {}
+   "tangan": {
+    "kanan": 0,
+    "kiri": 0.00018185035432816132
+   }
   },
   {
    "ad": "10 goncang",
@@ -216,7 +259,10 @@
    "turun": 0,
    "tekuk": 0,
    "masuk": [],
-   "tangan": {}
+   "tangan": {
+    "kanan": 0,
+    "kiri": 0.00018185035432832786
+   }
   },
   {
    "ad": "10 goncang",
@@ -323,11 +369,11 @@
   {
    "ad": "15 celah",
    "orang": "gd",
-   "gerak": "tiarap",
+   "gerak": "rayap",
    "ok": true,
    "x": 0.02,
    "y": 0,
-   "z": 2,
+   "z": 1.89,
    "ry": 0,
    "turun": 0,
    "tekuk": 0,
@@ -337,11 +383,11 @@
   {
    "ad": "15 celah",
    "orang": "rb",
-   "gerak": "tiarap",
+   "gerak": "rayap",
    "ok": true,
    "x": -0.1,
    "y": 0,
-   "z": 0.55,
+   "z": 0.34,
    "ry": 0,
    "turun": 0,
    "tekuk": 0,
@@ -351,11 +397,11 @@
   {
    "ad": "16 gelap",
    "orang": "gd",
-   "gerak": "tiarap",
+   "gerak": "rayap",
    "ok": true,
    "x": 0.02,
    "y": 0,
-   "z": 2,
+   "z": 1.89,
    "ry": 0,
    "turun": 0,
    "tekuk": 0,
@@ -365,11 +411,11 @@
   {
    "ad": "16 gelap",
    "orang": "rb",
-   "gerak": "tiarap",
+   "gerak": "rayap",
    "ok": true,
    "x": -0.1,
    "y": 0,
-   "z": 0.55,
+   "z": 0.34,
    "ry": 0,
    "turun": 0,
    "tekuk": 0,

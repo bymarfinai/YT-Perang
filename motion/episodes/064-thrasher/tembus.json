@@ -16,5 +16,14 @@
   "benda": "aset < senter-42",
   "gerak": "tripo:berlutut",
   "besar": true
+ },
+ {
+  "kunci": "goncang|paha|aset < ruang-kendali-selam-inggris-43|tripo:sit (duduk)",
+  "no": 10,
+  "adegan": "goncang",
+  "bagian": "paha",
+  "benda": "aset < ruang-kendali-selam-inggris-43",
+  "gerak": "tripo:sit (duduk)",
+  "besar": false
  }
 ]

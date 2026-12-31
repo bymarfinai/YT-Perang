@@ -47,13 +47,6 @@
    "tegang",
    12
   ],
-  "tiarap": [
-   "tripo:tarik_celah_a",
-   0,
-   0.15,
-   "tegang",
-   12
-  ],
   "celahA": [
    "tripo:tarik_celah_a",
    0,
@@ -119,6 +112,13 @@
    0.35,
    "tegang",
    12
+  ],
+  "rayap": [
+   "tripo:merayap_celah",
+   0,
+   0,
+   "stern",
+   12
   ]
  },
  "orang": {
@@ -145,7 +145,7 @@
     "diam",
     "jongkok",
     "rangkak",
-    "tiarap",
+    "rayap",
     "celahB",
     "kemudi",
     "dorong"
@@ -175,7 +175,7 @@
     "jongkok2",
     "jongkok",
     "rangkak",
-    "tiarap",
+    "rayap",
     "celahA",
     "dorong"
    ]
