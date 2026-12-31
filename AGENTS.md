@@ -202,6 +202,7 @@ Contoh yang disetujui user: 039, 041, 042. Episode sebelum 053 sudah ditutup.
 | `motion/SUDUT.md`, `motion/resep/README.md` | sudut kamera yang sudah dipakai; resep kamera dan suasana |
 | `motion/README.md` | susunan folder `motion/` dan perintah dasar |
 | `docs/NASKAH-PERANG-042-048.md`, `docs/NASKAH-049-052.md`, `docs/NASKAH-053-059.md`, `qa/FAKTA-042-048.md` | naskah perang dan cek faktanya |
+| `docs/GERAK-060-077.md` | gerak orang yang dibutuhkan episode 060–077: yang sudah ada, dan yang harus dibuat per paket |
 | `docs/RIWAYAT-GABUNG.md` | apa yang sudah digabung ke `main` dan kapan |
 | `motion/arsip/` | panduan lama sebelum disatukan; **tidak berlaku** |
 | `motion/PANDUAN-PAPAN-CERITA.md` | papan cerita, naskah, aset, SFX (untuk semua asisten) |
