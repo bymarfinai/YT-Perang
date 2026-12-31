@@ -25,7 +25,7 @@ waktu_melambat(C, SL['a'], .95, 40); C(J['melayang'], saring(radial(2.2, 41, 26)
 # 8 dilihat dari atas: dua jadi satu
 C(J['satu'], angin(2.1, 60, .5), .40); C(J['satu'], saring(radial(2.1, 61, 50), None, 900), .50, 0, .1); C(23.95, gedebuk(62, 48, .22), .55, 0, .15, 'terkunci'); C(23.98, derit_baja(1.1, 63, 36, 1.6), .40, .2, .25)
 # 9 laras menancap dan ditarik sia-sia
-kabin_pesawat(C, J['tancap'], J['setir'], .58, 70, .55); geletar(C, J['tancap'], J['setir'], .16, 71); [C(a, derit_baja(.6, 72 + i, 52 + 6 * i, 1.), .32, .2, .15, '' if i else 'laras ditarik') for i, a in enumerate((25.9, 27.55, 28.9))]; C(27.3, lonceng_baja(76, 1.5), .22, .2, .15); selongsong(C, 26.6, .10, 77, 4, .3)
+kabin_pesawat(C, J['tancap'], J['setir'], .58, 70, .55); geletar(C, J['tancap'], J['setir'], .16, 71); [C(a, derit_baja(.6, 72 + i, 52 + 6 * i, 1.), .32, .2, .15, '' if i else 'laras ditarik') for i, a in enumerate((25.9, 27.55, 28.9))]; C(27.3, lonceng_baja(76, 1.5), .22, .2, .15); selongsong(C, 26.6, .10, 77, 4, .3); C(26.7, api(3.2, 78, 1.5)[:N(3.1)] * np.linspace(.05, 1, N(3.1)), .42, -.3, .05, 'api merambat')
 # 10-11 setir berat, lalu mesin dimatikan satu per satu
 kokpit_rusak(C, J['setir'], W['skl'][0] + .1, .60, 80); C(30.14, derit_baja(.55, 81, 60, .8), .34, -.2, .1, 'setir ditarik'); C(31.17, derit_baja(.55, 82, 54, .8), .34, .2, .1); [C(a, gedebuk(83 + i, 90, .05), .30, 0, .08) for i, a in enumerate((30.62, 31.62, 32.0))]
 for i, a in enumerate(W['skl']): sakelar(C, a, .62, .1, 90 + i)
@@ -33,7 +33,7 @@ mesin_mati(C, W['skl'][0], J['baling'] + .25, .55, 95, 52); C(33.2, saring(angin
 # 12 baling-baling berhenti, tinggal angin dan mesin pesawat bawah
 mesin_mati(C, J['baling'], J['baling'] + 2.9, .62, 100, 44); C(J['baling'], angin(5.9, 101, .7), .42); C(J['baling'], saring(radial(5.9, 102, 52), None, 800) * np.linspace(.35, 1, N(5.9)), .60, .3, .1, 'mesin pesawat bawah'); bakar(C, 37.4, J['peluru'], .40, 103, 1.5); C(38.55, derit_baja(1.0, 104, 34, 1.5), .30, -.3, .25)
 # 13 peluru di sabuk meletus sendiri
-kabin_pesawat(C, J['peluru'], J['teriak'], .42, 110, .5); bakar(C, J['peluru'], J['teriak'], .50, 111, 1.8)
+kabin_pesawat(C, J['peluru'], J['teriak'], .42, 110, .5); C(J['peluru'], api(2.7, 109, 1.8)[:N(2.6)] * np.linspace(.25, 1, N(2.6)), .52, 0, .04, 'api membesar'); bakar(C, J['lubang'], J['teriak'], .42, 111, 1.8)
 for i, d in enumerate(W['letus']): C(J['peluru'] + d, flak(112 + i)[:N(.5)] * turun(.5, .07, .001), .62, (-.4, .3, 0, .5, -.2)[i % 5], .12, 'peluru meletus' if not i else ''); selongsong(C, J['peluru'] + d + .2, .10, 130 + i, 2, .1) if i % 3 == 0 else None
 C(J['peluru'] + W['lepas'], siul(.4, 126, 3000, 1100), .22, 0, .1, 'peluru lepas')
 # 14 lantai berlubang

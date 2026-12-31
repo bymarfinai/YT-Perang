@@ -569,6 +569,27 @@
    ]
   },
   {
+   "ad": "9b takut",
+   "orang": "a3",
+   "gerak": "ngeri",
+   "tempat": "lorong-pengebom-43",
+   "dekat": [
+    0,
+    -4.0
+   ],
+   "hadap": 0,
+   "geser": 0.07,
+   "putar": 0,
+   "lantai": 0,
+   "tanpa": [
+    "r_pintuawak",
+    "bola_",
+    "r_palkabola",
+    "gelap",
+    "r_hangus"
+   ]
+  },
+  {
    "ad": "7 melayang",
    "orang": "a1",
    "gerak": "diam",

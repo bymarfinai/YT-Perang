@@ -1,6 +1,6 @@
 {
  "skala": 1,
- "sidik": "46dfeeaaf1b5c9f00ba9ae105723f2915f77a16aca2b66cc4be511b7ab0a9c8e",
+ "sidik": "8047698abe552d025586fe6d71beda78e25cf2626ea4a9efb8ac63b5586e4b98",
  "adegan": [
   {
    "ad": "1 hook",
@@ -224,6 +224,20 @@
    "ad": "9 tancap",
    "orang": "a3",
    "gerak": "lihat",
+   "ok": true,
+   "x": 0,
+   "y": 0,
+   "z": -4,
+   "ry": 0,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {}
+  },
+  {
+   "ad": "9b takut",
+   "orang": "a3",
+   "gerak": "ngeri",
    "ok": true,
    "x": 0,
    "y": 0,
