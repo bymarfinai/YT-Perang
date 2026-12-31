@@ -1,0 +1,12 @@
+kapal-pesiar-kayu-40
+kabin-kapal-pesiar-40 @1024
+perusak-satu-cerobong-armada-39 @1024
+dermaga-kayu @1024
+meja-teh-dermaga-40 @1024
+kapal-penumpang-12 @1024
+pemburu-ujung-kotak-40 @1024
+kapal-tunda-43 @512
+kapal-nelayan-milisi-17 @512
+sekoci-kapal-perusak-42 @512
+barang-tangga @512
+tangan-pegang

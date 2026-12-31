@@ -112,6 +112,7 @@ def roda_pantul(C, t, v=1., b=1):  # 053: roda pesawat menghantam geladak, ban b
 def parasut(C, t, v=.5, p=-.4, b=1):  # 055: kain parasut keluar berkibar, mengembang dengan hentakan, lalu talinya menegang
     d = .55; e = np.abs(np.sin(PI_ * np.cumsum(np.linspace(34, 15, N(d))) / SR)) ** 2.5 * np.linspace(.25, 1, N(d)); C(t - .38, tutup(norm(saring(der(d, b), 350, 5000, 1) * e), .05, .02), .5 * v, p, .06, 'kain berkibar')
     q = .7; C(t + .12, norm(1.2 * saring(der(q, b + 1), 90, 520) * turun(q, .10, .006) + .6 * saring(der(q, b + 2), 500, 3600, 1) * turun(q, .035, .003)), 1.3 * v, p, .14, 'parasut mengembang'); C(t + .15, _pantul(b + 4, lambda s: _KAIN(s), 4, .07, .9, .7), .5 * v, p, .1); C(t + .2, saring(der(1.2, b + 3), 260, 1500, 1) * lambat(1.2, b + 5, 13, .1, 1) ** 2 * turun(1.2, .5, .1), .16 * v, p, .1)
+def suar_menyala(C, t, v=1., p=0., b=1, lama=1.2): C.redam(t - .10, .10, .15); C(t, api_sambar(b, .8), 1.2 * v, p, .3, 'SUAR MENYALA'); C(t, gedebuk(b + 1, 44, .4), 1.1 * v, p, .25); C(t + .05, desis(lama, b + 2), .5 * v, p + .1, .2)   # 058: suar parasut menyala di atas laut: hening sekejap, sambaran, dentum, lalu mendesis
 # ---------- orang dan benda kecil ----------
 def detak(C, a, z, v=.12, v1=None, dt=.5): n = int((z - a) / dt); v1 = v if v1 is None else v1; [C(a + i * dt, denting(700 + i % 2, ((2600, 4300), (2200, 3700))[i % 2], .014), v + (v1 - v) * i / max(1, n), .15, .05, 'detik') for i in range(n)]   # 051: jam berdetak; bisa makin keras untuk hitung mundur
 def pensil(C, a, z, v=.3, b=1, f=9):  # 051: pensil menggores kertas atau peta, goresan demi goresan; f = goresan per 2 detik
@@ -169,3 +170,12 @@ def helm_kena(C, t, v=1., b=1, p=0.):  # 057: sekop diayun lalu menghantam helm,
     C(t - .24, tutup(saring(der(.24, b), 300, 2600, 1) * np.linspace(0, 1, N(.24)) ** 2, .01, .01), .8 * v, p - .2, .04, 'sekop diayun'); C(t, denting(b + 1, (420, 910, 1650, 2800), .32), .95 * v, p, .25, 'KENA HELM'); C(t, gedebuk(b + 2, 74, .14), 1.35 * v, p, .12)
     [C(t + d, denting(b + 3 + i, (520, 1240, 2300), .10), k * v, p + .2, .12, 'helm memantul') for i, (d, k) in enumerate(((.42, .55), (.70, .34), (.90, .2)))]; C(t + .42, seret(.45, b + 7, 'tanah', .6), .45 * v, p + .2)
 def roket_naik(C, a, z, v=1., b=1): d = z - a; C(a, ledak(b, 2.0), 1.35 * v, 0, .3, 'ROKET MENYALA'); C(a, tutup((coklat(d, b + 1, 420) * .30 + .55 * saring(der(d, b + 2), 90, 2400, 1) * lambat(d, b + 3, 18, .55, 1)) * np.interp(T(d), [0, .4, 2.0, max(2.1, d)], [.7, 1, .8, .30]), .02, .3), .85 * v, 0, .1, 'semburan roket'); C(a, coklat(d, b + 4, 70) * np.linspace(.4, .12, N(d)), .9 * v)   # 057: roket besar menyala lalu naik menjauh
+# ---------- 059 Cabanatuan (29 Des 2026, belum dinilai user) ----------
+def tembakan(C, t, v=1., p=0., b=1, jauh=0.): y = ledak(b, .32, jauh)[:N(.9)]; C(t, tutup(y * turun(len(y) / SR, .11), .0005, .1), v, p, .30, 'tembakan'); C(t, saring(der(.05, b + 1), 1400, 8000, 1) * turun(.05, .010), .9 * v, p, .22)   # 059: satu tembakan senapan di tempat terbuka, letupan tajam lalu gema
+def baku_tembak(C, a, z, v=1., b=1):  # 059: seluruh barisan menembak bersamaan, senapan tunggal tidak beraturan ditambah dua senapan mesin
+    g = np.random.default_rng(b); t = a; i = 0
+    while t < z: tembakan(C, t, v * float(g.uniform(.45, 1.05)), float(g.uniform(-.8, .8)), b + 2 * i, float(g.uniform(0, .45))); t += float(g.uniform(.035, .115)); i += 1
+    C(a + .1, senapan(max(.3, z - a - .1), b + 300, 9.5, 1.), .80 * v, -.4, .15, 'senapan mesin'); C(a + .3, senapan(max(.3, z - a - .3), b + 301, 11.5, .8), .55 * v, .5, .15)
+def pintu_didobrak(C, t, v=1., b=1): C(t, gedebuk(b, 88, .10), v, 0, .2, 'pintu didobrak'); C(t + .01, derit_engsel(.5, b + 1, 210), .6 * v, 0, .15)   # 059: pintu kayu atau bambu didobrak dari luar, engselnya mencicit
+def menara_angin(C, a, z, v=.75, b=1):  # 059: di atas menara kayu, angin dan tiang yang berderit pelan
+    C(a, angin(z - a, b, .8), v, 0, .08, 'angin menara'); [C(a + .3 + 2. * i, derit_kayu(.7, b + 1 + i, 34 + 6 * (i % 2)), .85 * v, (-.2, .2)[i % 2], .2, 'menara berderit') for i in range(max(1, int((z - a) / 2.)))]

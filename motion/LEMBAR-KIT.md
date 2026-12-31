@@ -24,6 +24,7 @@ raih(SM, 'Left', titik, {jari, telapak, siku});     //    menyentuh atau menyang
 - `pegang`/`raih` mengembalikan kekurangan jangkauan (meter). Di atas 0,03 = tidak sampai: ulangi `ukur-ruang`, jangan digeser dengan kira-kira.
 - `SM.jalan('jalan', t, {x, z, ry, mulai})` berjalan tanpa selip · `SM.maju('jalan', t)` jarak tempuh · `SM.sembunyi()` · `SM.tulang('RightHand')` letak tulang · `SM.kepala(false)` kamera dari matanya sendiri.
 - `nunduk(SM, angguk, geleng)` · `pijak(SM, 'Right', titik)` kaki di anak tangga · `rangkak(SM, klip, {x, z, ry, d})`.
+- Raut sebagai jadwal supaya berpindah halus: `raut: [[0, 'stern'], [3.2, 'shock']]` (detik = `T_NOW`). Lampu tepi di frame itu: `tepi: {warna, kuat}` atau `0`.
 - Raut yang biasa dipakai: `tegang worried takut shock stern sad neutral sakit happy smirk`. `lirik: 1` = mulut bicara.
 
 ## Benda dan ledakan
@@ -38,6 +39,10 @@ raih(SM, 'Left', titik, {jari, telapak, siku});     //    menyentuh atau menyang
 | `/*@KIT darurat*/` → `DARURAT.kepal(A)` · `.parasut()` + `.buka(g, u)` · `.semprot(t, asal, arah, k)` · `.perban().lilit(siku, tangan, k)` | ketakutan tanpa lengan menyilang · parasut mengembang · semburan pemadam · perban melilit (dari 055) |
 | `ombakH(x, z, t)` | tinggi air; kapal dan perahu ikut |
 | `alam(MD, {…})`, `AL.jejakLangkah`, `AL.kawah`, `AL.tanam` | tanah, jejak, kawah, pohon (kepala `alam.js` kalau adegannya di darat) |
+
+`kecil.js` (dari 059, belum dinilai): `bayanganPesawat()` menyapu tanah · `percikLogam(q, x, y, z)` gembok ditembak · `campurPal(a, b, k)` suasana berpindah di dalam satu adegan. Belum dimuat otomatis: salin fungsinya ke adegan.
+
+Padang rumput tinggi tempat orang sembunyi: `AL.rumput({titik: [[x, z, tinggi, lebar 1..4], …]})` (contoh: `padang()` di 059). Orang tiarap butuh rumput sekitar 1 m.
 
 ## Suasana
 `RS.pasang()` sekali, lalu `EP.pal = n => 'malam-laut'`. Namanya: `siang-laut kelabu-laut tabir-asap geladak-terbakar sore-emas fajar-laut pantai-tropis malam-laut malam-padang kabut-hutan padang-siang padang-fajar salju-siang salju-senja salju-terang landasan langit-tinggi kokpit kabin-pesawat bawah-laut ruang-kapal-selam darurat-merah ruang-banjir ruang-batu kantor-lampu`.

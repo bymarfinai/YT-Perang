@@ -75,6 +75,37 @@ const R = GL.rig(THREE, M, { tinggi: V.tinggi }); V.pasang(R, peta);            
   - Lihat geraknya: `node tools/tripo/galeri-tripo.mjs --tambahan` (tokoh baru di urutan paling bawah).
 - **Pemain bola**: data 549 pemain aktif dan jersey timnas/klub ada di folder terpisah `bola/` (sementara, nanti pindah ke repo sendiri); mesinnya (jersey, celana pendek, kaus kaki, nomor, rambut modern) ikut di `orang-tripo.js`, `ragam-tripo.js`, `muka-tripo.js`. Lihat `bola/README.md`.
 
+## Kain dan kilap (`kainRinci`)
+**Disetujui user sebagai stok (30 Des 2026), bawaan mati.** Untuk episode baru; pratinjau adegannya tetap harus disetujui dulu, dan jangan dinyalakan di episode lama. Tulis `"kainRinci": true` di pangkal `motion/episodes/<EP>/tentara.json` (atau di satu orang), lalu panggang seperti biasa. Bentuk, warna, muka, dan gerak tidak berubah.
+- Isinya: lipatan kain di siku, ketiak, pinggang, lutut, dan atas sepatu; kilap per bahan (kain, kanvas, kulit samak, sepatu, logam, helm, kulit orang, rambut); anyaman kain dari dekat.
+- Kenapa dihitung sendiri: tekstur lipatan bawaan Tripo hampir rata, dan kilapnya ditimpa satu nilai saat seragam dicat ulang. Membawanya saja ke video tidak kelihatan bedanya.
+- Letak: `engine/kain-rinci.js` (peta lipatan 1024 + kilap 512, dihitung saat dipanggang), `sm.userData.bahan` di `ragam-tripo.js` (bahan tiap piksel), shader anyaman di `motion/kit/tentara.js` (`TENTARA_RINCI.anyam.value = 0` mematikannya).
+- Ukuran: sekitar 240 KB per orang di paket (`tentara-data.js`).
+- Lipatannya diam di baju: tidak bertambah saat sendi menekuk.
+- Halaman banding dan cek (rangka segitiga, kotak UV, arah lipatan, kilap): `node tools/tripo/panggang-tokoh.cjs uji-kain && node tools/tripo/banding-kain.mjs` → `dist/banding-kain.html`.
+- Bukti pilihan mati tidak mengubah apa pun: paket 039 sama persis kecuali klip `bendera` milik `u1`, yang memang berubah tiap kali dipanggang (kode lama pun begitu); gambar 039 di detik 1, 3, dan 5 sama per piksel.
+
+## Muka hidup (`mukaHidup`)
+**Disetujui user sebagai stok (30 Des 2026), bawaan mati.** Untuk episode baru; pratinjau adegannya tetap harus disetujui dulu, dan jangan dinyalakan di episode lama. Tulis `"mukaHidup": true` di pangkal `motion/episodes/<EP>/tentara.json` (atau di satu orang). Gaya mata bulat, 14 ekspresi, dan warna tidak berubah.
+- Bedanya: muka dilukis langsung tiap frame (dulu lembar gambar yang ditukar), jadi ekspresi berpindah halus, kedip dan lirikan bertahap, garisnya lebih tajam. Rahang, pipi, dan alis kepala 3D-nya ikut bergerak; kulit, janggut, kacamata, dan tali helm memakai satu rumus supaya tidak saling tembus.
+- **Supaya berpindah halus, `raut` ditulis sebagai jadwal**: `raut: [[0, 'stern'], [3.2, 'shock']]` (detik = `T_NOW`). Cara lama `raut: t > 3.2 ? 'shock' : 'stern'` masih jalan tapi tetap melompat, karena pemutarnya hanya tahu detik sekarang. `campur` tanpa `raut` mencampur ekspresi dua klipnya.
+- `bicara: true` = mulut bergerak per suku kata (hitungan, bukan dari suara); `bicara: 0..1` = bukaan sendiri. `lirik: -1..1` = arah mata; kosong = mata bergerak sendiri. `lirik: 1` tetap berarti bicara seperti dulu, kecuali `bicara` ditulis.
+- Semua 14 ekspresi selalu tersedia, jadi daftar `raut` di `tentara.json` tidak perlu.
+- Letak: `YTMukaTripo.pelukis` di `engine/muka-tripo.js` (ikut disalin ke `tentara-data.js`; butuh `chars.js`, yang sudah ada di setiap adegan), titik muka dari `titik()` saat dipanggang, dan `_lentur` di `motion/kit/tentara.js`.
+- Ongkos: paket sekitar 0,4 MB lebih kecil per orang kalau sebelumnya membawa 14 ekspresi; bersama `kainRinci`, render 039 sekitar 5% lebih lama (12 frame).
+- Batasan: bayangan kepala dihitung dari bentuk yang belum melentur. Kumis sangat tebal (nelayan, profesor) masih menyisakan titik kecil di sudut mulut saat tertawa, sama seperti tampilan lama. Opa dan tokoh pahatan belum memakainya.
+- Halaman banding: `node tools/tripo/panggang-tokoh.cjs uji-muka && node tools/tripo/banding-muka.mjs` → `dist/banding-muka.html`.
+- Bukti pilihan mati tidak mengubah apa pun: paket `uji-kain` sama persis, paket 039 sama kecuali klip `bendera` milik `u1` (memang goyang tiap kali dipanggang), dan gambar 039 di detik 1, 3, 5 sama per piksel.
+
+## Lampu tepi (`lampuTepi`)
+**Disetujui user sebagai stok (30 Des 2026), bawaan mati.** Untuk episode baru; pratinjau adegannya tetap harus disetujui dulu, dan jangan dinyalakan di episode lama. Tulis `"lampuTepi": true` di pangkal `motion/episodes/<EP>/tentara.json` (atau di satu orang), atau `tentara('sm', {tepi: true})` di kode adegan tanpa memanggang ulang. Hasilnya garis cahaya tipis di pinggir badan, topi, dan senapan, supaya tokoh lepas dari latar gelap.
+- Dihitung di bahan tokohnya (`_tepi` di `motion/kit/tentara.js`), bukan lampu adegan: tidak menyinari benda lain, tidak membuat bayangan, tidak mengubah efek layar, dan ikut tertutup kabut.
+- Warna otomatis dari cakrawala dan matahari PALET; sisinya di seberang matahari, atau di sisi matahari kalau matahari ada di belakang tokoh. Matahari tepat di depan atau atas = tipis di dua sisi. Malam lebih kuat daripada siang.
+- **Ruangan berlampu di adegan malam**: warnanya ikut langit malam, jadi kebiruan. Ganti di frame itu: `A.pose(…, {tepi: {warna: '#ffb868'}})`. Pilihan lain: `kuat` (0–2, 1 = biasa) dan `sisi` (−1 kiri, 1 kanan, 0 dua sisi, dilihat dari kamera). `tepi: 0` = mati di frame itu. `TENTARA_TEPI.kuat.value` = pengali semua orang.
+- Batasan: tidak tahu kalau ada dinding atau benda yang menghalangi cahaya. Barang yang dibuat terpisah di kode adegan (bukan bagian tokoh atau senapannya) tidak ikut. Opa dan tokoh pahatan belum memakainya.
+- Halaman banding: `node tools/tripo/panggang-tokoh.cjs uji-muka && node tools/tripo/banding-tepi.mjs` → `dist/banding-tepi.html`.
+- Bukti pilihan mati tidak mengubah apa pun: paket panggang sama persis, gambar 039 (5 titik) dan 047 (2 titik) sama per piksel.
+
 ## Pasukan perang (tentara sebanyak yang dibutuhkan)
 Status: **belum disetujui user**. Pengecualian: `amerika18` dan `jerman18` di episode 039, tampilannya disetujui user (25 Des 2026).
 
@@ -243,6 +274,7 @@ Resep `tools/tripo/racik/dua.js`. Tiap gerak terdiri dari dua klip dengan titik 
 - Menggendong di punggung sudah dicoba dan **tidak dipakai**: ransel cetakan membuat yang digendong terlalu jauh di belakang, jadi kelihatan seperti berdiri. Diganti `bopong`.
 - Uji 27 Des 2026: semua lulus di cetakan, `pejuang`, `inggris`, `baret`, `raja` (59), dan 66. **Batasan**: `memapah` di `opa`, tanda pangkat di bahu kena lengan teman (4,5 cm); `bopong` di 99, kepala besar kena lengan teman (3,6 cm); `bopong_b` dengan `opa` sebagai yang dibopong, mantel kena lengan penopang (3 cm).
 - Tokoh pasangan di galeri tampil tanpa muka (tampilan galeri saja).
+- Dipanggang ke jalur B (`panggang-tokoh.cjs`): klip pasangan yang berulang wajib diberi opsi `{"pasangan": true}` di `tentara.json` (sejak 29 Des 2026, contoh: 059). Tanpa itu tiap klip digeser ke tengah sendiri-sendiri, jarak antar dua orang hilang, dan mereka bertumpuk. 055 tidak memakainya karena jaraknya sudah digeser manual di adegan.
 - Perbaikan alat: galeri memasang tokoh pasangan berurutan (dulu dua panggilan bersamaan membuat dua tokoh pasangan dan uji membaca yang diam); `K.putarAsal(yaw, C)` memutar seluruh pose di sekitar titik C; `K.tertinggi()`.
 
 ### Kelompok 4: pintu dan benda (27 Des 2026, disetujui user)

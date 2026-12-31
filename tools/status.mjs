@@ -10,15 +10,15 @@ const TARGET = 360;
 const all = listEpisodes().map(s => ({ ...readMeta(s), slug: s, mp4: fs.existsSync(path.join(OUT_DIR, s + '.mp4')) }));
 const rows = all.filter(r => !isTestEpisode(r.slug)), tests = all.filter(r => isTestEpisode(r.slug));
 const count = Object.fromEntries(STATUSES.map(k => [k, rows.filter(r => r.status === k).length]));
-const held = rows.filter(r => r.hold).length;
-const statusCell = r => `${r.hold ? '⛔ DITAHAN · ' : ''}${r.status}${r.vo_pending && !r.hold ? ' · VO menyusul' : ''}`;
+const held = rows.filter(r => r.hold && !r.arsip).length, arsip = rows.filter(r => r.arsip).length;
+const statusCell = r => `${r.arsip ? '📦 ARSIP · ' : r.hold ? '⛔ DITAHAN · ' : ''}${r.status}${r.vo_pending && !r.hold ? ' · VO menyusul' : ''}`;
 const line = (r, no) => `| ${no} | \`${r.slug}\` | ${r.title || ''} | ${statusCell(r)} | ${r.duration ? r.duration.toFixed(1) + ' s' : ''} | ${r.mp4 ? '✅' : ''} |`;
 // nomor episode produksi yang disalin: meta.no kalau < 800, kalau tidak dari nomor folder (902 → 002, 819 → 019)
 const asal = r => (r.no != null && r.no < TEST_FROM) ? r.no : +r.slug.slice(0, 3) % 100;
 const head = '| No | Episode | Judul | Status | Durasi | MP4 lokal |\n|---:|---|---|---|---:|:-:|';
 const md = `# Daftar Episode
 
-Target: **${TARGET} episode** · dibuat: **${rows.length}** · ${STATUSES.map(k => `${k}: ${count[k]}`).join(' · ')}${held ? ` · ditahan: ${held}` : ''}
+Target: **${TARGET} episode** · dibuat: **${rows.length}** · ${STATUSES.map(k => `${k}: ${count[k]}`).join(' · ')}${held ? ` · ditahan: ${held}` : ''}${arsip ? ` · arsip: ${arsip}` : ''}
 
 Status: \`idea\` → \`script\` → \`voiced\` → \`built\` → \`ready\` → \`rendered\` → \`posted\`
 

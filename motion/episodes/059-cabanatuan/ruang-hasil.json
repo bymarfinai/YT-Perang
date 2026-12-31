@@ -1,0 +1,121 @@
+{
+ "skala": 1,
+ "sidik": "a892bd88c3366d6ee85dcbba5e1a85c82ffa188a288f4812f5114c1937541185",
+ "adegan": [
+  {
+   "ad": "6 barak",
+   "orang": "t1",
+   "gerak": "bangun",
+   "ok": true,
+   "x": -0.79,
+   "y": 0.47,
+   "z": 1.67,
+   "ry": 1.571,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {}
+  },
+  {
+   "ad": "6 barak",
+   "orang": "t2",
+   "gerak": "duduk",
+   "ok": true,
+   "x": -0.965,
+   "y": 0.47,
+   "z": 0.8,
+   "ry": 1.571,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {}
+  },
+  {
+   "ad": "6 barak",
+   "orang": "t3",
+   "gerak": "duduk",
+   "ok": true,
+   "x": -0.965,
+   "y": 0.47,
+   "z": -1.67,
+   "ry": 1.571,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {}
+  },
+  {
+   "ad": "8 matahari",
+   "orang": "j2",
+   "gerak": "jagaPagar",
+   "ok": true,
+   "x": 0.72,
+   "y": 3.88,
+   "z": 1.02,
+   "ry": 0,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {
+    "kanan": 0,
+    "kiri": 0
+   }
+  },
+  {
+   "ad": "10 pilot",
+   "orang": "p1",
+   "gerak": "setir",
+   "ok": true,
+   "x": 0,
+   "y": 1.93,
+   "z": 2.1,
+   "ry": 0,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {}
+  },
+  {
+   "ad": "14 curiga",
+   "orang": "r4",
+   "gerak": "ulur",
+   "ok": true,
+   "x": 0.1,
+   "y": 0.47,
+   "z": 4.4,
+   "ry": 3.142,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {}
+  },
+  {
+   "ad": "14 curiga",
+   "orang": "t3",
+   "gerak": "duduk",
+   "ok": true,
+   "x": -0.938,
+   "y": 0.47,
+   "z": 3.33,
+   "ry": 1.222,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {}
+  },
+  {
+   "ad": "14 curiga",
+   "orang": "t4",
+   "gerak": "duduk",
+   "ok": true,
+   "x": 0.955,
+   "y": 0.47,
+   "z": 2.236,
+   "ry": -1.396,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {}
+  }
+ ]
+}

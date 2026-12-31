@@ -1,0 +1,108 @@
+{
+ "_": "Uji kain dan kilap (paket 1 upgrade karakter, 30 Des 2026): 1 = seperti sekarang, 2 = kainRinci. Bukan episode. Halaman bandingnya: node tools/tripo/banding-kain.mjs",
+ "raut": [
+  "neutral"
+ ],
+ "klip": {
+  "jalan": [
+   "tripo:walk",
+   0,
+   0,
+   "neutral"
+  ],
+  "duduk": [
+   "tripo:sit",
+   1.9,
+   6.9,
+   "neutral",
+   8
+  ],
+  "diam": [
+   "tripo:idle",
+   0,
+   5,
+   "neutral",
+   10
+  ]
+ },
+ "orang": {
+  "a1": {
+   "resep": "amerika18-2",
+   "klip": [
+    "jalan",
+    "duduk",
+    "diam"
+   ],
+   "kainRinci": false
+  },
+  "a2": {
+   "resep": "amerika18-2",
+   "klip": [
+    "jalan",
+    "duduk",
+    "diam"
+   ],
+   "kainRinci": true
+  },
+  "b1": {
+   "resep": "jerman18-1",
+   "klip": [
+    "diam",
+    "jalan",
+    "duduk"
+   ],
+   "kainRinci": false
+  },
+  "b2": {
+   "resep": "jerman18-1",
+   "klip": [
+    "diam",
+    "jalan",
+    "duduk"
+   ],
+   "kainRinci": true
+  },
+  "c1": {
+   "resep": "penerbang",
+   "ubah": {
+    "kumis": null
+   },
+   "klip": [
+    "diam",
+    "jalan",
+    "duduk"
+   ],
+   "kainRinci": false
+  },
+  "c2": {
+   "resep": "penerbang",
+   "ubah": {
+    "kumis": null
+   },
+   "klip": [
+    "diam",
+    "jalan",
+    "duduk"
+   ],
+   "kainRinci": true
+  },
+  "d1": {
+   "resep": "perwira",
+   "klip": [
+    "diam",
+    "jalan",
+    "duduk"
+   ],
+   "kainRinci": false
+  },
+  "d2": {
+   "resep": "perwira",
+   "klip": [
+    "diam",
+    "jalan",
+    "duduk"
+   ],
+   "kainRinci": true
+  }
+ }
+}
