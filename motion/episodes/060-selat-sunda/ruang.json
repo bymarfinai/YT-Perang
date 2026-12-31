@@ -353,6 +353,90 @@
     "bukaa"
    ],
    "geser": 0.3
+  },
+  {
+   "ad": "2 armada",
+   "orang": "kp",
+   "gerak": "diam",
+   "tempat": "penjelajah-berat-menara-lumpuh-42",
+   "dekat": [
+    0.62,
+    29.45
+   ],
+   "hadap": 0,
+   "lantai": 19.7,
+   "geser": 0.25,
+   "putar": 20
+  },
+  {
+   "ad": "17 suar",
+   "orang": "d2",
+   "gerak": "diam",
+   "tempat": "penjelajah-berat-menara-lumpuh-42",
+   "dekat": [
+    7.9,
+    26
+   ],
+   "hadap": 0,
+   "lantai": 11.83,
+   "geser": 0.25,
+   "putar": 20
+  },
+  {
+   "ad": "17 suar",
+   "orang": "d1",
+   "gerak": "diam",
+   "tempat": "penjelajah-berat-menara-lumpuh-42",
+   "dekat": [
+    7.15,
+    24.6
+   ],
+   "hadap": 8.6,
+   "lantai": 11.83,
+   "geser": 0.25,
+   "putar": 20
+  },
+  {
+   "ad": "17 suar",
+   "orang": "d1",
+   "gerak": "diam",
+   "tempat": "penjelajah-berat-menara-lumpuh-42",
+   "dekat": [
+    8.35,
+    24.1
+   ],
+   "hadap": -7,
+   "lantai": 11.83,
+   "geser": 0.25,
+   "putar": 20
+  },
+  {
+   "ad": "17 suar",
+   "orang": "d2",
+   "gerak": "diam",
+   "tempat": "penjelajah-berat-menara-lumpuh-42",
+   "dekat": [
+    7.25,
+    22.9
+   ],
+   "hadap": 11,
+   "lantai": 11.83,
+   "geser": 0.25,
+   "putar": 20
+  },
+  {
+   "ad": "17 suar",
+   "orang": "pi",
+   "gerak": "diam",
+   "tempat": "penjelajah-berat-menara-lumpuh-42",
+   "dekat": [
+    8.1,
+    22.2
+   ],
+   "hadap": 0,
+   "lantai": 11.83,
+   "geser": 0.25,
+   "putar": 20
   }
  ]
 }

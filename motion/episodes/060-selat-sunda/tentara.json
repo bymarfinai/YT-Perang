@@ -342,7 +342,8 @@
     "barang": null
    },
    "klip": [
-    "diam"
+    "diam",
+    "toleh"
    ]
   },
   "d2": {
@@ -369,7 +370,8 @@
     "barang": null
    },
    "klip": [
-    "diam"
+    "diam",
+    "toleh"
    ]
   }
  }

@@ -57,4 +57,6 @@ Narator berhenti di "Flares." (user meminta 50 detik; dua paragraf terakhir nask
 | r2 | 16 | diam | sempit: kamar-peluru-meriam-besar-42 berdiri[4] | tangan kosong |
 | d2 | 17 | diam | luas geladak samping kanan | pistol suar |
 | d1 | 17 | diam | luas geladak samping kanan | tangan kosong |
+| pi | 17 | diam | luas geladak samping kanan | tangan kosong |
+| kp | 2 | diam | luas anjungan terbuka 8 × 2 m, sudah diukur MUAT | dinding anjungan di belakangnya |
 | - | 18 | - | - | - |
