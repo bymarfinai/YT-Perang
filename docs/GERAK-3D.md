@@ -460,7 +460,7 @@ Paket 1 dari `docs/GERAK-060-077.md`. Resep `tools/tripo/racik/usung.js`, kelomp
 - `uji-gerak.cjs` di tokoh 1: 21 dari 24 lulus. Tiga yang ditandai (`tarik_rakit_b`, `tarik_celah_b`, `angkat_perahu_c`) karena galeri itu menganggap lantai di nol, sedangkan orangnya di air atau telentang.
 - `uji-racik.cjs` sekarang melewati titik kulit yang tidak dipakai segitiga mana pun (ransel dan helm yang sudah dilepas dari tokoh, tidak terlihat). Batasnya tidak diubah; 78 klip racikan lama di tokoh 1 hasilnya sama sebelum dan sesudah.
 
-### Kelompok 10: tiarap dan ruang sempit (31 Des 2026, **belum disetujui user**)
+### Kelompok 10: tiarap dan ruang sempit (31 Des 2026, **disetujui user sebagai stok**)
 Paket 2 dari `docs/GERAK-060-077.md`. Resep `tools/tripo/racik/rebah.js`, kelompok galeri `rebah`. Satu orang per klip, pinggul di titik asal, kepala ke +z. Benda ada di `meta.benda`; di adegan, pasang aset seukuran di titik yang sama.
 
 | Gerak | Naskah | Isi |
