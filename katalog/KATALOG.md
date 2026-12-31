@@ -16,7 +16,7 @@ Nilai resep: dari `motion/resep/asal.json` (adegan 039–053 yang memakai resep 
 |---|---|---|
 | [Resep kamera (sudut khas)](#resep-kamera-sudut-khas) | 23 | 0 |
 | [Resep suasana (cahaya, cuaca, warna, bunyi latar)](#resep-suasana-cahaya-cuaca-warna-bunyi-latar) | 30 | 0 |
-| [Benda 3D (GLB)](#benda-3d-glb) | 4313 | 56 |
+| [Benda 3D (GLB)](#benda-3d-glb) | 4329 | 40 |
 | [Komponen interior (isi-*)](#komponen-interior-isi) | 105 | 0 |
 | [Tokoh dan karakter stok](#tokoh-dan-karakter-stok) | 63 | 0 |
 | [Pasukan perang](#pasukan-perang) | 32 | 0 |
@@ -145,7 +145,7 @@ Sudah dibuat sesi lain tapi belum digabung. Pakai dari cabangnya (`git show orig
 | tentara episode | teknisi t1 (055-snuffy-smith) | `055:t1` | `motion/episodes/055-snuffy-smith/tentara.json` | claude/eps-055-snuffy-smith |
 | tentara episode | teknisi t2 (055-snuffy-smith) | `055:t2` | `motion/episodes/055-snuffy-smith/tentara.json` | claude/eps-055-snuffy-smith |
 
-Benda 3D yang hanya ada di cabang: 56 (claude/aset-060-077, claude/perang-041-048, claude/cool-newton-efx07v, claude/cozyclay-gerak); lihat `katalog.json`.
+Benda 3D yang hanya ada di cabang: 40 (claude/perang-041-048, claude/cool-newton-efx07v, claude/cozyclay-gerak); lihat `katalog.json`.
 
 ## Resep kamera (sudut khas)
 
@@ -1779,7 +1779,7 @@ Benda 3D yang hanya ada di cabang: 56 (claude/aset-060-077, claude/perang-041-04
 | tools/forma | Alat bersama semua kit alutsista (udara, laut, lapis baja, artileri, senjata, helikopter)… | `tools/forma/alat-perang.mjs` |  | `tools/forma/alat-perang.mjs` | main +43 cabang |
 | tools/forma | Alat kokpit jarak dekat untuk kit episode 051, 052, 053, 057: kulit kabin, kaca berbingka… | `tools/forma/alat-kokpit.mjs` |  | `tools/forma/alat-kokpit.mjs` | main +39 cabang |
 | tools/forma | Alat pesawat patah untuk kit udara 063–077: membagi pesawat stok jadi beberapa keping, la… | `tools/forma/alat-bangkai.mjs` |  | `tools/forma/alat-bangkai.mjs` | main +2 cabang |
-| tools/forma | Aset khusus cerita 039, 041–060, 063, 065, 068, 072, 075, 077 (bukan stok alutsista): gab… | `tools/forma/stok-cerita.mjs` |  | `tools/forma/stok-cerita.mjs` | main +40 cabang |
+| tools/forma | Aset khusus cerita 039, 041–077 (bukan stok alutsista): gabungan DATA dari kit per episod… | `tools/forma/stok-cerita.mjs` |  | `tools/forma/stok-cerita.mjs` | main +40 cabang |
 | tools/forma | Bangkai pesawat untuk 041: aset stok dipotong jadi beberapa keping, tiap keping dimiringk… | `tools/forma/bangkai-pesawat.py` |  | `tools/forma/bangkai-pesawat.py` | cabang claude/perang-041-048 |
 | tools/forma | Cek awak: apakah kepala (dan helm) tentara di titik duduk/berdiri menembus atap, tiang, a… | `tools/forma/cek-awak.mjs` |  | `tools/forma/cek-awak.mjs` | main +43 cabang |
 | tools/forma | Cek balik py | `tools/forma/cek-balik.py` |  | `tools/forma/cek-balik.py` | main +43 cabang |
