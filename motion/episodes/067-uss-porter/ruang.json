@@ -1,0 +1,381 @@
+{
+ "orang": {
+  "km": {
+   "tinggi": 1.7
+  },
+  "t1": {
+   "tinggi": 1.7
+  },
+  "t2": {
+   "tinggi": 1.7
+  },
+  "t3": {
+   "tinggi": 1.7
+  },
+  "t4": {
+   "tinggi": 1.7
+  },
+  "pw": {
+   "tinggi": 1.7
+  },
+  "op": {
+   "tinggi": 1.7
+  },
+  "js": {
+   "tinggi": 1.7
+  },
+  "ji": {
+   "tinggi": 1.7
+  },
+  "jm": {
+   "tinggi": 1.7
+  },
+  "kp": {
+   "tinggi": 1.7
+  },
+  "pd": {
+   "tinggi": 1.7
+  },
+  "kl": {
+   "tinggi": 1.7
+  },
+  "pr": {
+   "tinggi": 1.7
+  }
+ },
+ "adegan": [
+  {
+   "ad": "2 dilarang",
+   "orang": "km",
+   "gerak": "diam",
+   "tempat": [
+    {
+     "kunci": "ruang-kapal-anjungan-42"
+    },
+    {
+     "kunci": "isi-radio",
+     "x": 3.72,
+     "y": 1.08,
+     "z": -0.35,
+     "ry": -90
+    }
+   ],
+   "tanpa": [
+    "radio_gagang",
+    "radio_kabel"
+   ],
+   "dekat": [
+    2.98,
+    -0.9
+   ],
+   "hadap": 90,
+   "geser": 0.2,
+   "putar": 15,
+   "turun": 0.1,
+   "lantai": 0
+  },
+  {
+   "ad": "15 rebut",
+   "orang": "km",
+   "gerak": "diam",
+   "tempat": [
+    {
+     "kunci": "ruang-kapal-anjungan-42"
+    },
+    {
+     "kunci": "isi-radio",
+     "x": 3.72,
+     "y": 1.08,
+     "z": -0.35,
+     "ry": -90
+    }
+   ],
+   "tanpa": [
+    "radio_gagang",
+    "radio_kabel"
+   ],
+   "dekat": [
+    2.98,
+    -0.9
+   ],
+   "hadap": 90,
+   "geser": 0.2,
+   "putar": 15,
+   "turun": 0.1,
+   "lantai": 0,
+   "kanan": {
+    "titik": [
+     3.545,
+     1.3,
+     -0.71
+    ],
+    "sumbu": [
+     0,
+     1,
+     0
+    ],
+    "tebal": 0.02
+   }
+  },
+  {
+   "ad": "16 teriak",
+   "orang": "km",
+   "gerak": "diam",
+   "tempat": [
+    {
+     "kunci": "ruang-kapal-anjungan-42"
+    },
+    {
+     "kunci": "isi-radio",
+     "x": 3.72,
+     "y": 1.08,
+     "z": -0.35,
+     "ry": -90
+    }
+   ],
+   "tanpa": [
+    "radio_gagang",
+    "radio_kabel"
+   ],
+   "dekat": [
+    2.98,
+    -0.9
+   ],
+   "hadap": 190,
+   "geser": 0.2,
+   "putar": 15,
+   "turun": 0.1,
+   "lantai": 0
+  },
+  {
+   "ad": "16 teriak",
+   "orang": "jm",
+   "gerak": "kemudi",
+   "tempat": "ruang-kapal-anjungan-42",
+   "dekat": [
+    0,
+    -0.3
+   ],
+   "hadap": 0,
+   "geser": 0.25,
+   "putar": 8,
+   "turun": 0.12,
+   "lantai": 0.07,
+   "kanan": {
+    "titik": [
+     -0.36,
+     1.33,
+     0.32
+    ],
+    "sumbu": [
+     -0.6,
+     0.7,
+     0
+    ],
+    "tebal": 0.018
+   },
+   "kiri": {
+    "titik": [
+     0.36,
+     1.33,
+     0.32
+    ],
+    "sumbu": [
+     0.6,
+     0.7,
+     0
+    ],
+    "tebal": 0.018
+   }
+  },
+  {
+   "ad": "16 teriak",
+   "orang": "kp",
+   "gerak": "diam",
+   "tempat": "ruang-kapal-anjungan-42",
+   "dekat": [
+    -1.6,
+    0.1
+   ],
+   "hadap": 60,
+   "geser": 0.25,
+   "putar": 20,
+   "turun": 0.05,
+   "lantai": 0
+  },
+  {
+   "ad": "7 presiden",
+   "orang": "pr",
+   "gerak": "duduk",
+   "tempat": "kursi-roda-kayu-41",
+   "dekat": [
+    0,
+    0.02
+   ],
+   "hadap": 0,
+   "geser": 0.12,
+   "putar": 4,
+   "turun": 0,
+   "lantai": 0.085
+  },
+  {
+   "ad": "10 lupa",
+   "orang": "t1",
+   "gerak": "diam",
+   "tempat": "bilik-pendorong-torpedo-42",
+   "tanpa": [
+    "r_tutup"
+   ],
+   "dekat": [
+    0,
+    -1.0
+   ],
+   "hadap": 0,
+   "geser": 0.25,
+   "putar": 12,
+   "turun": 0.15,
+   "lantai": 0,
+   "kanan": {
+    "titik": [
+     [
+      -0.26,
+      0.82,
+      -0.57
+     ],
+     [
+      0.0,
+      0.82,
+      -0.63
+     ],
+     [
+      0.165,
+      0.82,
+      -0.42
+     ]
+    ],
+    "sumbu": [
+     0,
+     1,
+     0
+    ],
+    "tebal": 0.018
+   }
+  },
+  {
+   "ad": "13 lampu",
+   "orang": "js",
+   "gerak": "diam",
+   "tempat": "lampu-isyarat-42",
+   "dekat": [
+    0.06,
+    -0.55
+   ],
+   "hadap": 0,
+   "geser": 0.2,
+   "putar": 10,
+   "turun": 0.12,
+   "lantai": 0,
+   "kiri": {
+    "titik": [
+     0.2,
+     1.39,
+     -0.25
+    ],
+    "sumbu": [
+     -1,
+     0,
+     0
+    ],
+    "tebal": 0.018
+   }
+  },
+  {
+   "ad": "8 latihan",
+   "orang": "t1",
+   "gerak": "setir",
+   "tempat": "tabung-torpedo-lima-42",
+   "tanpa": [
+    "r_torpedo"
+   ],
+   "dekat": [
+    -0.42,
+    -1.12
+   ],
+   "hadap": 0,
+   "geser": 0.15,
+   "putar": 4,
+   "turun": 0,
+   "lantai": 1.91,
+   "kanan": {
+    "titik": [
+     -0.59,
+     2.42,
+     -0.7
+    ],
+    "sumbu": [
+     0,
+     1,
+     0
+    ],
+    "tebal": 0.016
+   },
+   "kiri": {
+    "titik": [
+     -0.24999999999999997,
+     2.42,
+     -0.7
+    ],
+    "sumbu": [
+     0,
+     1,
+     0
+    ],
+    "tebal": 0.016
+   }
+  },
+  {
+   "ad": "8 latihan",
+   "orang": "t2",
+   "gerak": "setir",
+   "tempat": "tabung-torpedo-lima-42",
+   "tanpa": [
+    "r_torpedo"
+   ],
+   "dekat": [
+    0.42,
+    -1.12
+   ],
+   "hadap": 0,
+   "geser": 0.15,
+   "putar": 4,
+   "turun": 0,
+   "lantai": 1.91,
+   "kanan": {
+    "titik": [
+     0.24999999999999997,
+     2.42,
+     -0.7
+    ],
+    "sumbu": [
+     0,
+     1,
+     0
+    ],
+    "tebal": 0.016
+   },
+   "kiri": {
+    "titik": [
+     0.59,
+     2.42,
+     -0.7
+    ],
+    "sumbu": [
+     0,
+     1,
+     0
+    ],
+    "tebal": 0.016
+   }
+  }
+ ]
+}

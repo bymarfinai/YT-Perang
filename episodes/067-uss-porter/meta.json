@@ -1,0 +1,16 @@
+{
+  "no": 67,
+  "slug": "067-uss-porter",
+  "title": "The Torpedo Fired at the President",
+  "lang": "en",
+  "sources": [
+    "https://en.wikipedia.org/wiki/USS_William_D._Porter_(DD-579)",
+    "https://www.usni.org/magazines/proceedings/1970/august/torpedo-starboard-beam",
+    "https://usni.org/magazines/naval-history-magazine/2021/june/fact-or-fiction"
+  ],
+  "status": "script",
+  "voice": "Kokoro am_michael (gratis), motion/tools/vo-gratis.py",
+  "vo_pending": false,
+  "note": "Naskah: docs/NASKAH-063-070.md. User minta 50 detik (31 Des 2026): berhenti di 'right now', kalimat 7-9 belum dipakai.",
+  "fix": {}
+}
