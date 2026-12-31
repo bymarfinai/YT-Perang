@@ -293,15 +293,15 @@ Kaget sambil memegang senapan (`⚔tripo-kaget-*`, disetujui user): `docs/GERAK-
 | `tripo:tarik_celah_b` | ditarik di celah sempit sambil memeluk bom |  | 0,8 / 1,0 / 0,3 / 0,6 |
 | `tripo:tarik_kokpit_a` | menarik orang dari kokpit (gagal) |  | 0,5 / 0,2 / 0,4 / 1,7 |
 | `tripo:tarik_kokpit_b` | terjepit di kokpit |  | 0,5 / 0,5 / 0,6 / 1,7 |
-| `tripo:angkat_perahu_a` | mengangkat orang ke perahu (bahu) |  | 1,0 / 0,2 / 0,6 / 1,7 · berpindah 0,4 |
-| `tripo:angkat_perahu_b` | mengangkat orang ke perahu (lutut) |  | 0,9 / 0,2 / 0,6 / 1,7 · berpindah 0,4 |
-| `tripo:angkat_perahu_c` | diangkat ke perahu |  | 0,8 / 0,3 / 1,0 / 1,3 · berpindah 0,4 |
+| `tripo:angkat_perahu_a` | mengangkat orang ke perahu (bahu) |  | 0,9 / 0,2 / 0,4 / 1,7 · berpindah 0,4 |
+| `tripo:angkat_perahu_b` | mengangkat orang ke perahu (lutut) |  | 0,9 / 0,2 / 0,5 / 1,7 · berpindah 0,4 |
+| `tripo:angkat_perahu_c` | diangkat ke perahu |  | 0,8 / 0,3 / 1,0 / 1,4 · berpindah 0,4 |
 | `tripo:tutup_bambu_a` | menutup orang dengan bambu |  | 0,6 / 0,2 / 0,5 / 1,7 |
 | `tripo:tutup_bambu_b` | berbaring di perahu |  | 0,4 / 0,3 / 1,0 / 0,9 |
 | `tripo:tarik_palka_a` | menarik teman masuk palka |  | 0,4 / 0,2 / 0,5 / 2,6 |
 | `tripo:tarik_palka_b` | ditarik masuk palka |  | 0,2 / 0,9 / 0,6 / 2,9 · berpindah 0,4 |
-| `tripo:oper_peluru_a` | mengoper peluru meriam (berantai) |  | 0,5 / 0,2 / 0,6 / 1,7 |
-| `tripo:oper_peluru_b` | mengoper peluru meriam (selang-seling) |  | 0,5 / 0,2 / 0,6 / 1,7 |
+| `tripo:oper_peluru_a` | mengoper peluru meriam (berantai) |  | 0,5 / 0,2 / 0,5 / 1,7 |
+| `tripo:oper_peluru_b` | mengoper peluru meriam (selang-seling) |  | 0,5 / 0,2 / 0,5 / 1,7 |
 | `tripo:oper_botol_a` | mengoper botol (berantai) |  | 0,4 / 0,2 / 0,7 / 1,7 |
 | `tripo:oper_botol_b` | mengoper botol (selang-seling) |  | 0,4 / 0,2 / 0,7 / 1,7 |
 | `tripo:jabat_duduk_a` | berjabat tangan sambil duduk |  | 0,6 / 0,2 / 0,4 / 1,6 |

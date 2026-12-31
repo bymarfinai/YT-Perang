@@ -4,7 +4,24 @@
 window.__racik = window.__racik || {};
 (() => {
   const RK = window.__racik, T3 = THREE, PI = Math.PI;
-  const siap = () => { const K = __RK.siap(); K._hz0 = K.P('Hips').z; if (!K._rk) { K._rk = K.rekam; K.rekam = (D, f, ...x) => K._rk(D, (t, a) => { K._t = t; return f(t, a); }, ...x); } return K; };
+  /* Siku bebas (K.sikuBebas = true di resep): siku diputar mengelilingi garis bahu–tangan sampai lengan keluar dari badan sendiri (cekBadan, sama dengan uji-racik 'diri');
+     tangan tetap di bendanya. Putaran terkecil per frame dicari dulu untuk kedua arah, satu arah dipilih untuk seluruh klip, lalu dihaluskan di waktu supaya siku tidak meloncat. */
+  const SB = { mode: 0, data: {}, pakai: {}, i: 0, n: {} }, AMAN = .004, LEGA = .04;   // LEGA: ruang tambahan (m) di luar badan cetakan, supaya tokoh yang lebih tebal ikut bebas
+  const siapkanSiku = (K, D, f, sik) => { const NF = Math.round(D * 30) + 1, ix = i => sik ? ((i % (NF - 1)) + NF - 1) % (NF - 1) : Math.min(NF - 1, Math.max(0, i)); SB.data = {}; SB.pakai = {}; SB.mode = 1;
+    for (let i = 0; i < NF; i++) { SB.i = i; SB.n = {}; K._t = i / 30; f(i / 30, 0); }
+    for (const k in SB.data) { const nilai = q => { let b = 0; for (const v of Object.values(SB.data[k])) b = Math.max(b, v[q][0] + v[q][1] * 40); return b; }, q = nilai(0) <= nilai(1) ? 0 : 1, L = 7, a = Array.from({ length: NF }, (_, i) => (SB.data[k][i] || [[0], [0]])[q][0]);
+      const mx = a.map((_, i) => { let v = 0; for (let j = -L; j <= L; j++) v = Math.max(v, a[ix(i + j)]); return v; });
+      SB.pakai[k] = mx.map((_, i) => { let u = 0, w = 0; for (let j = -L; j <= L; j++) { const g = Math.exp(-(j * j) / 18); u += g * mx[ix(i + j)]; w += g; } return (q ? -1 : 1) * u / w; }); }
+    SB.mode = 2; };
+  const siap = () => { const K = __RK.siap(); K._hz0 = K.P('Hips').z; K.sikuBebas = false; if (!K._rk) { K._rk = K.rekam; K.rekam = (D, f, m = {}, ...x) => { SB.mode = 0; if (K.sikuBebas) siapkanSiku(K, D, f, m.jenis === 'siklus');
+    const h = K._rk(D, (t, a) => { K._t = t; SB.i = Math.round(t * 30); SB.n = {}; return f(t, a); }, m, ...x); SB.mode = 0; return h; }; } return K; };
+  const masukDiri = (K, sd) => { const A = YTGerakLapis, R = K.R, M = A.keIstirahat(R), P = n => R.A.P(K.B[sd + n]), E = P('ForeArm'), W = P('Hand'), H = P('HandMiddle1'), r = (.042 + LEGA) / R.k; let d = 0; for (const [q, x] of [[E, r], [E.clone().lerp(W, .5), r * .9], [W, r * .9], [W.clone().lerp(H, .6), r * .9]]) { const c = A.cekBadan(R, q, x, M); if (c) d = Math.max(d, c.dalam * R.k); } return d; };
+  // K.tangan dengan putaran siku otomatis (kalau K.sikuBebas)
+  const tanganS = (K, sd, X, o) => { if (!SB.mode) return K.tangan(sd, X, o); const n = SB.n[sd] = (SB.n[sd] || 0) + 1, k = sd + n, S = K.P(sd + 'Arm'), dn = X.clone().sub(S).normalize(), h0 = vek(K, o.siku), BN = ['Arm', 'ForeArm', 'Hand'].map(x => K.B[sd + x]), awal = BN.map(b => b.quaternion.clone());
+    const coba = a => { BN.forEach((b, i) => b.quaternion.copy(awal[i])); K.segar(); return K.tangan(sd, X, { ...o, siku: h0.clone().applyAxisAngle(dn, a) }); };
+    if (SB.mode === 2) return coba((SB.pakai[k] || [])[SB.i] || 0);
+    const cari = q => { const H = []; for (let a = 0; a <= 1.4; a += .07) { coba(q * a); const d = Math.max(0, masukDiri(K, sd) - AMAN); H.push([a, d]); if (d <= 0) break; } const m = Math.min(...H.map(x => x[1])); return H.find(x => x[1] <= m + .003); };   // tidak ada yang bebas penuh: putaran terkecil yang hampir sebaik yang terbaik
+    (SB.data[k] ??= {})[SB.i] = [cari(1), cari(-1)]; return coba(0); };
   const kotak = (u, p, w, nama, o = {}) => ({ bentuk: 'kotak', u, p, w, nama, ...o }), silinder = (r, l, w, nama, o = {}) => ({ bentuk: 'silinder', u: [r, l], w, nama, ...o });
   const Y = new T3.Vector3(0, 1, 0), qArah = d => { const Q = new T3.Quaternion().setFromUnitVectors(Y, d.clone().normalize()); return [Q.x, Q.y, Q.z, Q.w]; };
   const QX = qArah(new T3.Vector3(1, 0, 0)), QZ = qArah(new T3.Vector3(0, 0, 1)), sg = sd => sd === 'Left' ? 1 : -1, SISI = ['Left', 'Right'];
@@ -15,9 +32,9 @@ window.__racik = window.__racik || {};
   // pegang: titik C (sumbu batang jari-jari r, atau titik di permukaan dengan r = 0) ada di telapak; n = arah telapak, jari = arah jari. Hasil: kekurangan jangkauan (m)
   const jauh = { Left: 0, Right: 0 };   // kekurangan jangkauan lengan terbesar (m), dicatat di keluaran racik
   const pegang = (K, sd, C, n, jari, o = {}) => { const N = vek(K, n).normalize(), J = vek(K, jari); J.addScaledVector(N, -J.dot(N)).normalize();
-    const P = C.clone().addScaledVector(N, -((o.r || 0) + (o.tebal ?? .03))).addScaledVector(J, -(o.mundur ?? .075)), w = o.w == null ? 1 : o.w; if (w <= 0) return 0;
-    const X = w < 1 && !o.lurus ? K.P(sd + 'Hand').lerp(P, K.sst(0, 1, w)) : P; if (o.busur && w < 1) X.add(vek(K, o.busur).multiplyScalar(Math.sin(PI * K.sst(0, 1, w))));
-    const s = K.tangan(sd, X, { w: Math.min(1, w * 3), siku: o.siku || [sg(sd) * .8, -1, -.3], q: K.arahTangan(sd, J, N.clone().negate()) }); kepal(K, sd, J, N, (o.kepal ?? .6) * w, o.ibu ?? .4); if (w >= 1 && s > jauh[sd]) { jauh[sd] = s; jauh['t' + sd] = K._t; } return w >= 1 ? s : 0; };
+    const P = C.clone().addScaledVector(N, -((o.r || 0) + (o.tebal ?? .03))).addScaledVector(J, -(o.mundur ?? .075)), w = o.w == null ? 1 : o.w; if (w <= 0 && !o.awal) return 0;   // awal: letak tangan sebelum memegang = tangan diam + geseran ini (menjauh dari paha atau badan)
+    const X = w < 1 && !o.lurus ? K.P(sd + 'Hand').add(o.awal ? vek(K, o.awal) : K.V(0, 0, 0)).lerp(P, K.sst(0, 1, w)) : P; const q0 = K.R.A.wq(K.B[sd + 'Hand']).clone(); if (o.busur && w < 1) X.add(vek(K, o.busur).multiplyScalar(Math.sin(PI * K.sst(0, 1, w))));
+    const s = tanganS(K, sd, X, { w: o.awal ? 1 : Math.min(1, w * 3), siku: o.siku || [sg(sd) * .8, -1, -.3], q: o.awal ? q0.slerp(K.arahTangan(sd, J, N.clone().negate()), K.sst(0, 1, w)) : K.arahTangan(sd, J, N.clone().negate()) }); kepal(K, sd, J, N, (o.kepal ?? .6) * w, o.ibu ?? .4); if (w >= 1 && s > jauh[sd]) { jauh[sd] = s; jauh['t' + sd] = K._t; } return w >= 1 ? s : 0; };
   const kepala = (K, p = 0, y = 0, r = 0) => { K.putar('Neck', [1, 0, 0], p * .4); K.putar('Head', [1, 0, 0], p * .6); if (y) { K.putar('Neck', [0, 1, 0], y * .45); K.putar('Head', [0, 1, 0], y * .55); } if (r) K.putar('Head', [0, 0, 1], r); };
   const atasDiam = (K, t, T) => { K.terap(K.diam, n => K.ATAS.test(n)); if (T) { const n = Math.sin(2 * PI * t / T); K.putar('Spine2', [1, 0, 0], .012 * n); } };   // badan atas diam + napas, untuk klip berulang
   // titik ransel di kulit cetakan (komponen mesh terpisah di punggung, cara memilahnya sama dengan engine/ragam-tripo.js)
@@ -37,7 +54,7 @@ window.__racik = window.__racik || {};
   const tapakJalan = (K, sd, x, z, y = 0, yaw = 0) => { const F = K.tapak(sd, x, z, yaw); F.p.y += y; return F; };
 
   // ---------- 1. mengusung tandu: _a depan, _b belakang (2,5 m, langkah berlawanan), _c orang di tandu. Berulang 1,2 dtk ----------
-  const TD = { XP: .252, YP: .7, L: 2.95, ZB: -2.5, YK: .67, ZC: -1.16 }, oyong = (t, Ts) => .006 * Math.sin(2 * PI * t / Ts);
+  const TD = { XP: .27, YP: .7, L: 2.95, ZB: -2.5, YK: .67, ZC: -1.16 }, oyong = (t, Ts) => .006 * Math.sin(2 * PI * t / Ts);
   RK.usung = o => { const K = siap(), pr = o.peran, Ts = .6, d = .36, b = pr === 'b';
     const batang = silinder(.018, TD.L, '#6b4a2c', 'gagang tandu', { gerak: true, abaikan: '(Left|Right)(Hand|ForeArm)' }), kain = kotak([.47, .012, 1.72], null, '#8b8560', 'kain tandu', { gerak: true });
     const bendaDi = t => { const y = TD.YP + oyong(t, Ts), zc = TD.ZB / 2 + .02; return [[TD.XP, y, zc, ...QZ], [-TD.XP, y, zc, ...QZ], [0, y - .036, -1.27, 0, 0, 0, 1]]; };
@@ -57,14 +74,14 @@ window.__racik = window.__racik || {};
       benda: t => bendaDi(t) }); };
 
   // ---------- 2. saling menarik ke rakit: _a duduk bersandar di rakit, _b di air. tahan = klip berulang sesudahnya ----------
-  RK.rakit = o => { const K = siap(), b = o.peran === 'b', tahan = !!o.tahan, DUR = tahan ? 3 : 3.8, DH = 1.0, ZE = .1, ZB = +(o.zb ?? .37), C = K.V(0, 0, ZB / 2), TH = 3;
+  RK.rakit = o => { const K = siap(), _s = K.sikuBebas = o.peran === 'a', b = o.peran === 'b', tahan = !!o.tahan, DUR = tahan ? 3 : 3.8, DH = 1.0, ZE = .1, ZB = +(o.zb ?? .37), C = K.V(0, 0, ZB / 2), TH = 3;
     const B = [kotak([2, .12, 1.7], [0, DH - .06, ZE - .85], '#7a6a45', 'rakit'), kotak([3, .02, 1.7], [0, DH - .1, ZE + .87], '#3d5a6c', 'permukaan air', { uji: false })];
     const toL = V => K.V(2 * C.x - V.x, V.y, 2 * C.z - V.z), dirL = V => K.V(-V.x, V.y, -V.z);
     const u = t => tahan ? 1 : K.sst(.9, 2.7, t), hent = t => tahan ? 0 : .5 * Math.sin(PI * K.sst(.9, 1.5, t)), n = t => tahan ? Math.sin(2 * PI * t / TH) : 0;
     const G = (t, s) => K.V(s * .19, DH + K.mix(.2, .13, u(t)) + .006 * n(t), K.mix(-.03, -.2, u(t)));   // titik genggam (s = sisi dunia +1/−1)
     const meta = { benda: B, tanpaPijak: true, lubang: [[-3, 3, -3, 3]], pasangan: 'tripo:' + (tahan ? 'bertahan' : 'tarik') + '_rakit_' + (b ? 'a' : 'b'), sentuh: 'Hand|ForeArm', ...(b ? {} : { jok: [-.35, .35, -.95, -.2, DH], jokMaks: .14 }), ...(tahan ? { jenis: 'siklus' } : {}) }, raih = t => tahan ? 1 : K.sst(0, .75, t);
     if (!b) { let ys = DH + .14; const pose = (t, y) => { const U = u(t); atasDiam(K, t); K.pinggul([0, y, -.46 - .02 * U], 0, K.mix(.4, -.32, U) - .12 * hent(t) + .012 * n(t)); K.putar('Spine1', [1, 0, 0], .12);
-        for (const sd of SISI) { const s = sg(sd), F = tapakJalan(K, sd, s * .33, -.13, DH, s * .22); K.kaki(sd, F.p, { yaw: s * .22, a: F.a, lutut: [s * .55, 1, .1] }); } };
+        for (const sd of SISI) { const s = sg(sd), F = tapakJalan(K, sd, s * .355, -.13, DH, s * .22); K.kaki(sd, F.p, { yaw: s * .22, a: F.a, lutut: [s * .55, 1, .1] }); } };
       for (let i = 0; i < 4; i++) { pose(0, ys); ys += DH + .003 - K.terendah(/^(Hips|LeftUpLeg|RightUpLeg)$/); }
       const PT = /^(Hips|LeftUpLeg|RightUpLeg)$/;
       return K.rekam(DUR, t => { let y = ys; for (let i = 0; i < 3; i++) { pose(t, y); y += DH + .003 - K.terendah(PT); } pose(t, y); kepala(K, K.mix(.05, .5, u(t)));
@@ -77,7 +94,7 @@ window.__racik = window.__racik || {};
       K.putarAsal(PI, C); return 0; }, meta, { putaran: 0 }); };
 
   // ---------- 3. menarik bahu orang telentang yang memeluk bom di celah rendah: berulang 3 dtk, maju 14 cm (ke −z) lalu diam ----------
-  RK.celah = o => { const K = siap(), b = o.peran === 'b', T = 3, D = .14, v = D / T, XB = .56, ZS = +(o.zs ?? .12), B3 = K.B, A = K.R.A;   // XB: letak badan _b di kiri _a; ZS: letak bahu _b
+  RK.celah = o => { const K = siap(), _s = K.sikuBebas = o.peran === 'a', b = o.peran === 'b', T = 3, D = .14, v = D / T, XB = .56, ZS = +(o.zs ?? .12), B3 = K.B, A = K.R.A;   // XB: letak badan _b di kiri _a; ZS: letak bahu _b
     const seret = t => D * K.sst(.25, 1.0, t), susul = t => D * K.sst(1.9, 2.6, t);   // _b terseret dulu, _a beringsut mundur belakangan, di antaranya diam
     const bom = silinder(.085, .46, '#4d5548', 'bom', { gerak: true, abaikan: '(Left|Right)(Hand|ForeArm|Arm)' }), sirip = kotak([.15, .15, .07], null, '#4d5548', 'sirip bom', { gerak: true, uji: false });
     const langit = kotak([1.9, .03, 3.4], [.25, .615, .1], '#6d7276', 'langit-langit celah (60 cm)');
@@ -97,11 +114,13 @@ window.__racik = window.__racik || {};
           A.setW(B3[sd + 'Foot'], K.rotY(-s * .5 * w).multiply(K.rotX(PI - .12)).multiply(K.qKaki[sd])); A.setW(B3[sd + 'ToeBase'], K.rotY(-s * .5 * w).multiply(K.rotX(PI - .12)).multiply(K.qJari[sd])); K.segar(); }
         hy += .02 - K.terendah(/^(Hips|Spine|Spine1|Spine2|Neck|Head|LeftUpLeg|RightUpLeg|LeftLeg|RightLeg|LeftFoot|RightFoot|LeftToeBase|RightToeBase)$/); }
       const zb = ZS - seret(t) + g;   // bahu _b
-      const s1 = pegang(K, 'Left', K.V(XB - .1, .25, zb - .01), [0, -1, .15], [.35, 0, 1], { siku: [.6, .5, -.6], kepal: .5 }), s2 = pegang(K, 'Right', K.V(XB - .235, .17, zb + .02), [1, 0, .1], [.1, 0, 1], { siku: [-1, .2, -.2], kepal: .55 });
+      const s1 = pegang(K, 'Left', K.V(XB - .1, .25, zb - .01), [0, -1, .15], [.35, 0, 1], { siku: [.6, .5, -.6], kepal: .5 }), gs = K.sst(1.2, 1.65, t),
+        // tangan kanan menumpu di lantai di samping kepala: diam di lantai selagi badan didorong mundur, lalu dipindah mundur
+        s2 = pegang(K, 'Right', K.V(-.37, .058 + .05 * Math.sin(PI * gs), +(o.zt ?? .16) + g - D * gs), [0, -1, 0], [.25, 0, 1], { siku: [-1, .35, -.3], kepal: 0, ibu: 0, tebal: .035 });
       K.pg = { Left: 1, Right: 1 }; return { sisa: 0, kurang: Math.max(s1, s2), benda: bendaDi(t) }; }, meta, { putaran: 0 }); };
 
   // ---------- 4. menarik bahu orang yang terjepit di kokpit: _a berdiri di sayap, _b duduk menghadap +x. Dua tarikan, lalu gagal. 4 dtk ----------
-  RK.kokpit = o => { const K = siap(), b = o.peran === 'b', DUR = 4, XB = +(o.xb ?? .36), ZB = +(o.zb ?? .5), SH = .5;
+  RK.kokpit = o => { const K = siap(), _s = K.sikuBebas = o.peran === 'a', b = o.peran === 'b', DUR = 4, XB = +(o.xb ?? .36), ZB = +(o.zb ?? .5), SH = .5;
     const W = '#4b5a6b', B = [kotak([1.5, .78, .03], [.55, .39, ZB - .27], W, 'dinding kokpit dekat'), kotak([1.5, .78, .03], [.55, .39, ZB + .27], W, 'dinding kokpit jauh'), kotak([.3, .06, .46], [XB - .02, SH - .03, ZB], '#3f3f3a', 'dudukan'), kotak([.05, .4, .46], [XB - .27, SH + .14, ZB], '#3f3f3a', 'sandaran', { abaikan: 'Shoulder|Arm' }), kotak([.05, .3, .5], [XB + .5, .63, ZB], '#2f3236', 'papan alat', { abaikan: 'Leg|Foot|Toe' })];
     const tarik = t => K.sst(.75, 1.15, t) * (1 - K.sst(1.35, 1.75, t)) + 1.25 * K.sst(1.95, 2.4, t) * (1 - K.sst(2.95, 3.4, t)), getar = t => .004 * Math.sin(2 * PI * 7 * t) * K.sst(2.2, 2.4, t) * (1 - K.sst(2.9, 3.0, t));
     const angkat = t => .045 * tarik(t) + getar(t), meta = { benda: B, pasangan: b ? 'tripo:tarik_kokpit_a' : 'tripo:tarik_kokpit_b', sentuh: b ? 'Left(Arm|Shoulder|ForeArm)|Spine|Neck' : 'Hand|ForeArm' };
@@ -115,15 +134,15 @@ window.__racik = window.__racik || {};
     const lb = K.lebarKaki; return K.rekam(DUR, (t, tr) => { const a = tarik(t), w = K.sst(.05, .65, t), lelah = K.sst(3.1, 3.7, t);
       atasDiam(K, t); K.pinggul([-.03 - .03 * a, K.pinggulDiam - .07 + .035 * a - tr, K._hz0 + .0 - .05 * a], .3, .3 * w - .22 * a + .03 * lelah, 0); K.putar('Spine2', [0, 1, 0], .15 * w); kepala(K, -.12 * w - .2 * a, .1, .12 * w);
       let s = 0; for (const [sd, x, z, y] of [['Left', lb + .09, -.04, .1], ['Right', -lb - .1, -.2, -.25]]) { const F = K.tapak(sd, x, z, y); s = Math.max(s, K.kaki(sd, F.p, { yaw: y, a: F.a })); }
-      const S = bahuB(t); const s1 = pegang(K, 'Left', S.clone().add(K.V(-.03, -.07, -.05)), [-.2, 1, .35], [.1, .1, 1], { w, siku: [.8, -1, -.2], kepal: .5, busur: [0, .1, 0], tebal: .02 }), s2 = pegang(K, 'Right', S.clone().add(K.V(-.15, .02, -.05)), [.9, 0, .3], [0, .15, 1], { w, siku: [-.9, -.7, -.2], kepal: .5, busur: [0, .15, 0], tebal: .02 });
+      const S = bahuB(t); const s1 = pegang(K, 'Left', S.clone().add(K.V(-.03, -.07, -.05)), [-.2, 1, .35], [.1, .1, 1], { w, siku: [.8, -1, -.2], kepal: .5, busur: [.04, .1, 0], tebal: .02, awal: [.07, .03, -.02] }), s2 = pegang(K, 'Right', S.clone().add(K.V(-.15, .02, -.05)), [.9, 0, .3], [0, .15, 1], { w, siku: [-.9, -.7, -.2], kepal: .5, busur: [-.08, .06, .1], tebal: .02, awal: [-.06, .02, 0] });
       K.pg = { Left: 1, Right: 1 }; return { sisa: s, kurang: Math.max(s1, s2) }; }, meta); };
 
   // ---------- 5. mengangkat orang lemas ke perahu: _a di bahu, _b di lutut (70 cm di kiri _a), _c yang diangkat. 5,2 dtk; tutup = menutup dengan bambu, 3 dtk ----------
-  const PR = { XB: .7, ZC0: .455, DZ: .4, YL: .38, YG: .5 };
+  const PR = { XA: .015, XB: .745, YN: .84, ZC0: .455, DZ: .4, YL: .38, YG: .5 };
   const perahu = [kotak([2.6, .03, .62], [.25, PR.YL - .015, PR.ZC0 + PR.DZ + .13], '#6d5433', 'lantai perahu'), kotak([2.6, .26, .03], [.25, PR.YG - .13, PR.ZC0 + PR.DZ - .185], '#5b4529', 'lambung dekat'), kotak([2.6, .26, .03], [.25, PR.YG - .13, PR.ZC0 + PR.DZ + .45], '#5b4529', 'lambung jauh')];
-  RK.perahu = o => { const K = siap(), pr = o.peran, tutup = !!o.tutup, DUR = tutup ? 3 : 5.2, X = pr === 'b' ? PR.XB : 0, lb = K.lebarKaki + .035;
+  RK.perahu = o => { const K = siap(), _s = K.sikuBebas = o.peran !== 'c', pr = o.peran, tutup = !!o.tutup, DUR = tutup ? 3 : 5.2, X = tutup ? 0 : pr === 'b' ? PR.XB : PR.XA, lb = K.lebarKaki + .035;
     const naik = t => K.sst(1.0, 2.1, t), maju = t => K.sst(2.1, 3.1, t), turun = t => K.sst(3.1, 4.1, t);
-    const yC = t => tutup ? PR.YL : K.mix(.74 * naik(t), PR.YL, turun(t)), zC = t => PR.ZC0 + (tutup ? 1 : maju(t)) * PR.DZ;   // alas punggung _c
+    const yC = t => tutup ? PR.YL : K.mix(PR.YN * naik(t), PR.YL, turun(t)), zC = t => PR.ZC0 + (tutup ? 1 : maju(t)) * PR.DZ;   // alas punggung _c
     const na = tutup ? ['tutup_bambu_a', 'tutup_bambu_b'] : ['angkat_perahu_a', 'angkat_perahu_b', 'angkat_perahu_c'], aku = tutup ? (pr === 'c' ? na[1] : na[0]) : 'angkat_perahu_' + pr;
     const bambu = [-.12, 0, .12, .06, -.06].map((z, i) => silinder(.022, 1.55 - .1 * (i % 3), i % 2 ? '#8f9a4e' : '#a3a65a', 'bambu', { gerak: true, abaikan: '(Left|Right)(Hand|ForeArm)', _z: z, _y: i > 2 ? .038 : 0 }));
     const letak = t => { const u = K.sst(.5, 1.5, t); return K.V(-.02 + .22 * u, K.mix(.86, PR.YG + .43, u) + .05 * Math.sin(PI * u), K.mix(.42 + .35, PR.ZC0 + PR.DZ + .06, u)); };
@@ -139,14 +158,14 @@ window.__racik = window.__racik || {};
     return K.rekam(DUR, (t, tr) => { let s = 0; const m = tutup ? 1 : maju(t), z = PR.DZ * m;
       if (tutup) { const u = K.sst(.5, 1.5, t) * (1 - K.sst(2.0, 2.8, t)); atasDiam(K, t); K.pinggul([X, K.pinggulDiam - .03 - .06 * u - tr, z + K._hz0 - .06 * u], 0, .04 + .4 * u); kepala(K, .12 + .1 * u);
         for (const sd of SISI) { const F = K.tapak(sd, X + sg(sd) * lb, z); s = Math.max(s, K.kaki(sd, F.p, { yaw: 0, a: F.a })); }
-        const w = 1 - K.sst(1.65, 2.3, t); for (const sd of SISI) { const P = letak(t).add(K.V(0, 0, -.12)); P.x = K.mix(P.x, 0, 1) + sg(sd) * .17; pegang(K, sd, P, [0, .5, .85], [0, .85, -.5], { r: .022, w, siku: [sg(sd), -.8, -.2], kepal: .5, busur: [0, 0, -.08] }); }
+        const w = 1 - K.sst(1.65, 2.3, t); for (const sd of SISI) { const P = letak(t).add(K.V(0, 0, -.12)); P.x = K.mix(P.x, 0, 1) + sg(sd) * .25; pegang(K, sd, P, [0, .5, .85], [0, .85, -.5], { r: .022, w, siku: [sg(sd), -.2, -.2], kepal: .5, busur: [sg(sd) * .1, .06, .04] }); }
         K.pg = { Left: w, Right: w }; return { sisa: s, benda: bendaDi(t) }; }
       const jk = K.sst(.1, .8, t) * (1 - naik(t)), bk = K.sst(3.1, 4.0, t) * (1 - K.sst(4.35, 5.1, t)), g = K.sst(.9, 1.1, t) * (1 - K.sst(4.1, 4.3, t));   // jongkok mengambil, membungkuk menaruh
-      atasDiam(K, t); K.pinggul([X, K.pinggulDiam - .02 - .49 * jk - .27 * bk - tr, z + K._hz0 - (pr === 'b' ? .07 : .155) * jk - (pr === 'b' ? .13 : .15) * bk], 0, .1 + (pr === 'b' ? .78 : .9) * jk + (pr === 'b' ? .58 : .62) * bk); kepala(K, .1 - .5 * jk - .42 * bk);
-      for (const [sd, f] of [['Left', kr(t)], ['Right', kn(t)]]) { const F = { ...f, p: f.p }; s = Math.max(s, K.kaki(sd, F.p, { yaw: F.yaw + sg(sd) * 0, a: F.a, j: F.j, lutut: [sg(sd) * (.25 + .3 * jk + .1 * bk), .1, 1] })); }
-      const w = Math.min(K.sst(.3, .95, t), 1 - K.sst(4.15, 4.8, t)); let kr2 = 0;
-      for (const sd of SISI) { const px = pr === 'a' ? (sd === 'Left' ? .2 : -.06) : (sd === 'Left' ? .7 : .5), kaki = pr === 'b', yy = yC(t) + (kaki ? K.mix(.08, .06, g) : .0), P = K.V(px, Math.max(.035 + (t > 3 ? 0 : 0), yy - .005), zC(t) - .18);
-        kr2 = Math.max(kr2, pegang(K, sd, P, [0, 1, 0], [-sg(sd) * .1, .05, 1], { w, siku: [sg(sd) * .8, -.6, -.5], kepal: .3 * g, busur: [0, .06, -.12], tebal: .02 })); }
+      atasDiam(K, t); K.pinggul([X, K.pinggulDiam - .02 - .49 * jk - .27 * bk - tr, z + K._hz0 - (pr === 'b' ? .15 : .175) * jk - (pr === 'b' ? .15 : .17) * bk - .06 * Math.sin(PI * K.sst(1.15, 1.95, t))], 0, .1 + (pr === 'b' ? .85 : .9) * jk + (pr === 'b' ? .58 : .59) * bk); kepala(K, .1 - .5 * jk - .74 * bk);
+      for (const [sd, f] of [['Left', kr(t)], ['Right', kn(t)]]) { const F = { ...f, p: f.p }; s = Math.max(s, K.kaki(sd, F.p, { yaw: F.yaw + sg(sd) * 0, a: F.a, j: F.j, lutut: [sg(sd) * (.25 + .2 * jk + .22 * bk), .1, 1] })); }
+      const w = Math.min(K.sst(.62, 1.05, t), 1 - K.sst(4.15, 4.8, t)); let kr2 = 0;
+      for (const sd of SISI) { const px = pr === 'a' ? (sd === 'Left' ? .2 : -.085) : (sd === "Left" ? .8 : .58), kaki = pr === 'b', yy = yC(t) + (kaki ? K.mix(.08, .06, g) : .0), P = K.V(px, Math.max(.035 + (t > 3 ? 0 : 0), yy - .005), zC(t) - .18);
+        kr2 = Math.max(kr2, pegang(K, sd, P, [0, 1, 0], [-sg(sd) * .1, .05, 1], { w, siku: [sg(sd) * .8, -.6, -.5], kepal: .3 * g, busur: [0, .15, .1], tebal: .02, awal: [(pr === 'b') === (sd === 'Right') ? 0 : sg(sd) * .04, .15 * Math.max(jk, bk), .29 * Math.max(jk, bk)] })); }
       K.pg = { Left: w, Right: w }; return { sisa: s, kurang: kr2, benda: bendaDi(t) }; }, meta); };
 
   // ---------- 6. menarik teman masuk lubang palka: _a di tangga sebatas dada, _b duduk di tepi lubang lalu melorot turun. 4 dtk ----------
@@ -173,28 +192,29 @@ window.__racik = window.__racik || {};
       K.putarAsal(PI, C); return 0; }, meta, { putaran: 0 }); };
 
   // ---------- 7. mengoper benda berantai. Orang berderet ke −x berjarak J, bergantian klip _a dan _b (beda setengah putaran); benda masuk dari kiri, keluar ke kanan. 2 dtk ----------
-  RK.oper = o => { const K = siap(), b = o.peran === 'b', botol = !!o.botol, T = 2, J = botol ? .92 : .96, lb = K.lebarKaki + .07, na = botol ? 'oper_botol_' : 'oper_peluru_';
+  RK.oper = o => { const K = siap(), _s = K.sikuBebas = true, b = o.peran === 'b', botol = !!o.botol, T = 2, J = botol ? .92 : .8, TW = botol ? 1 : 1.3, lb = K.lebarKaki + .07, na = botol ? 'oper_botol_' : 'oper_peluru_';
     const lk = t => { const u = ((t / T) % 1 + 1) % 1; return u; };   // 0 = menerima di kiri, .5 = memberi di kanan
     const xs = u => u < .5 ? Math.cos(PI * K.sst(.07, .43, u)) : -Math.cos(PI * K.sst(.57, .93, u));   // sisi badan: +1 kiri .. −1 kanan
-    const pos = u => { const x = xs(u); return K.V(x * J / 2, (botol ? 1.02 : .93) + .03 * (1 - x * x), K.mix(.36, botol ? .22 : .2, Math.abs(x) ** 2)); };
+    const pos = u => { const x = xs(u); return K.V(x * J / 2, (botol ? 1.02 : .93) + .03 * (1 - x * x), K.mix(botol ? .36 : .39, botol ? .22 : .3, Math.abs(x) ** (botol ? 2 : 3))); };
     const BD = botol ? [silinder(.034, .19, '#4f6b4a', 'botol', { gerak: true, abaikan: '(Left|Right)(Hand|ForeArm)' }), silinder(.014, .07, '#4f6b4a', 'leher botol', { gerak: true, uji: false })] : [silinder(.052, .36, '#a5813c', 'peluru meriam', { gerak: true, abaikan: '(Left|Right)(Hand|ForeArm)' }), silinder(.045, .1, '#6a6f66', 'kepala peluru', { gerak: true, uji: false })];
     // benda milik _a selama u < 0,5, lalu dibawa tetangga kanannya (_b): di klip _a digambar keduanya supaya berulang mulus
     const bendaDi = t => { const u = lk(t), P = u < .5 ? pos(u) : pos(u - .5).add(K.V(-J, 0, 0)); return botol ? [[P.x, P.y, P.z, 0, 0, 0, 1], [P.x, P.y + .13, P.z, 0, 0, 0, 1]] : [[P.x, P.y, P.z, ...QX], [P.x - .23, P.y, P.z, ...QX]]; };
     const meta = { jenis: 'siklus', benda: BD, pasangan: 'tripo:' + na + (b ? 'a' : 'b'), sentuh: 'Hand|ForeArm' };
     return K.rekam(T, (t, tr) => { const u = lk(t + (b ? T / 2 : 0)), x = xs(u), pegangi = u < .5, P = pos(u < .5 ? u : 1 - u); atasDiam(K, t, T);
-      K.pinggul([.055 * x, K.pinggulDiam - .035 - tr, K._hz0], .22 * x, .06, -.03 * x); K.putar('Spine1', [0, 1, 0], .28 * x); K.putar('Spine2', [0, 1, 0], .28 * x); kepala(K, .15, .12 * x);
+      K.pinggul([.055 * x, K.pinggulDiam - .035 - tr, K._hz0], .22 * TW * x, .06, -.03 * x); K.putar('Spine1', [0, 1, 0], .28 * TW * x); K.putar('Spine2', [0, 1, 0], .28 * TW * x); kepala(K, .15, .12 * (2 - TW) * x);
       let s = 0; for (const sd of SISI) { const F = K.tapak(sd, sg(sd) * lb, 0, sg(sd) * .2); s = Math.max(s, K.kaki(sd, F.p, { yaw: sg(sd) * .2, a: F.a })); }
       let kr = 0; const lepas = pegangi ? 0 : Math.min(K.sst(.5, .58, u), 1 - K.sst(.92, 1, u));   // tangan kosong kembali ke kiri lewat jalur sedikit lebih rendah dan dekat badan
       if (!botol) { for (const sd of SISI) { const s2 = sg(sd), C = P.clone().add(K.V(-x * .085 + s2 * .075, -.052 - .05 * lepas, -.02 - .05 * lepas)); kr = Math.max(kr, pegang(K, sd, C, [0, 1, .15], [-s2 * .15 + x * .35, .1, 1], { siku: [s2 * .9, -1, -.3], kepal: .45 * (1 - lepas), tebal: .02 })); } }
       else { // tangan kiri menerima (di bagian atas botol), pindah ke tangan kanan di tengah (bagian bawah), tangan kanan memberi
-        const diam = s2 => K.V(s2 * .2, .93, .2), wl = pegangi ? 1 - K.sst(.27, .36, u) : K.sst(.72, .95, u), wr = pegangi ? K.sst(.12, .22, u) : 1 - K.sst(.55, .78, u), Pk = pegangi ? P : pos(1 - u), kiri = pos(0), kanan = pos(.5);
-        const hd = (sd, w, Q, dy) => { const s2 = sg(sd), n = K.V(-s2, 0, .25).normalize(), G = Q.clone().add(K.V(0, dy, 0)).addScaledVector(n, -.034 - .05 * (1 - w)), X = diam(s2).lerp(G, w); return pegang(K, sd, X, n, [s2 * .1 + .5 * x, .15, 1], { siku: [s2 * .9, -1, -.3], kepal: .15 + .45 * w }); };
+        const diam = s2 => K.V(s2 * .2, .93, .2), wl = pegangi ? 1 - K.sst(.27, .42, u) : K.sst(.72, .95, u), wr = pegangi ? K.sst(.06, .22, u) : 1 - K.sst(.55, .78, u), Pk = pegangi ? P : pos(1 - u), kiri = pos(0), kanan = pos(.5);
+        const hd = (sd, w, Q, dy) => { const s2 = sg(sd), n = K.V(-s2, 0, .25).normalize(), G = Q.clone().add(K.V(0, dy, 0)).addScaledVector(n, -.034 - .05 * (1 - w)), X = diam(s2).lerp(G, w).add(K.V(0, 0, .11 * Math.sin(PI * w)));   // lewat depan perut, tidak memotong badan
+          return pegang(K, sd, X, n, [s2 * .1 + .5 * x, .15, 1], { siku: [s2 * .9, -1, -.3], kepal: .15 + .45 * w }); };
         kr = Math.max(hd('Left', wl, pegangi ? P : kiri, .045), hd('Right', wr, pegangi ? P : kanan, -.045)); }
       if (b) { const H = K.P('Hips'); H.x -= J; K.B.Hips.position.copy(K.B.Hips.parent.worldToLocal(K.dunia(H))); K.segar(); }   // _b berdiri J di kanan _a, titik asal klip sama
       K.pg = { Left: 1, Right: 1 }; return { sisa: s, kurang: kr, benda: bendaDi(t) }; }, meta); };
 
   // ---------- 8. berjabat tangan sambil duduk berhadapan, meja kecil di antara. 4 dtk; _b = resep yang sama dari seberang ----------
-  RK.jabatDuduk = o => { const K = siap(), b = o.peran === 'b', DUR = 4, J = .92, SH = .45, C = K.V(0, 0, J / 2), MT = .68;
+  RK.jabatDuduk = o => { const K = siap(), _s = K.sikuBebas = true, b = o.peran === 'b', DUR = 4, J = .92, SH = .45, C = K.V(0, 0, J / 2), MT = .68;
     const kursi = z => [kotak([.44, .045, .36], [0, SH - .0225, z], '#6b4a2b', 'kursi'), ...[-.19, .19].flatMap(x => [-.15, .15].map(q => kotak([.035, SH - .045, .035], [x, (SH - .045) / 2, z + q], '#5a3d22', 'kaki kursi')))], B = [...kursi(-.07), ...kursi(J + .07), kotak([.62, .025, .3], [0, MT, C.z], '#8a6a45', 'meja kecil'), kotak([.05, MT - .02, .05], [0, (MT - .02) / 2, C.z], '#6b4a2b', 'kaki meja')];
     const lb = K.lebarKaki; let ys = SH + .1; const pose = (t, y, w) => { atasDiam(K, t + (b ? 1 : 0), 2); K.pinggul([0, y, 0], 0, .03 + .13 * w); K.putar('Spine2', [0, 1, 0], .3 * w); K.putar('Head', [0, 1, 0], -.22 * w); K.putar('Head', [1, 0, 0], -.08 * w);
       for (const sd of SISI) { const s = sg(sd), F = K.tapak(sd, s * (lb + .03), .2, s * .12); K.kaki(sd, F.p, { yaw: s * .12, a: F.a, lutut: [s * .2, .3, 1] }); } }, PT = /^(Hips|Spine|LeftUpLeg|RightUpLeg)$/;
