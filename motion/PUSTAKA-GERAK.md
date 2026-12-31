@@ -321,7 +321,7 @@ Kaget sambil memegang senapan (`⚔tripo-kaget-*`, disetujui user): `docs/GERAK-
 | `tripo:sembunyi_turun` | radio dari mulut ke dada |  | 0,9 / 0,9 / 0,4 / 0,6 |
 | `tripo:bertahan_rel` | terluka, bertahan di rel |  | 0,9 / 0,5 / 0,4 / 1,1 |
 
-### Parasut (belum disetujui user)
+### Parasut
 
 | Klip | Gerak | Dipakai | Ruang |
 |---|---|---|---|
