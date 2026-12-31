@@ -144,6 +144,13 @@
      ]
     }
    }
+  ],
+  "jalan": [
+   "tripo:walk",
+   0,
+   null,
+   "stern",
+   12
   ]
  },
  "orang": {
@@ -245,7 +252,8 @@
     "kanvas": null
    },
    "klip": [
-    "diam"
+    "diam",
+    "jalan"
    ]
   },
   "h1": {

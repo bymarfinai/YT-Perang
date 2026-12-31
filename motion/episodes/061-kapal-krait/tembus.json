@@ -25,5 +25,50 @@
   "benda": "aset < tongkat-tempel-lambung-43",
   "gerak": "tripo:sit (duduk)",
   "besar": false
+ },
+ {
+  "kunci": "napas|paha|aset < palka-kapal-nelayan-34|tripo:sit (duduk)",
+  "no": 13,
+  "adegan": "napas",
+  "bagian": "paha",
+  "benda": "aset < palka-kapal-nelayan-34",
+  "gerak": "tripo:sit (duduk)",
+  "besar": true
+ },
+ {
+  "kunci": "palka|paha|aset < palka-kapal-nelayan-34|tripo:sit (duduk)",
+  "no": 3,
+  "adegan": "palka",
+  "bagian": "paha+betis+sepatu",
+  "benda": "aset < palka-kapal-nelayan-34",
+  "gerak": "tripo:sit (duduk)",
+  "besar": false
+ },
+ {
+  "kunci": "palka|betis|aset < palka-kapal-nelayan-34|tripo:sit (duduk)",
+  "no": 3,
+  "adegan": "palka",
+  "bagian": "betis",
+  "benda": "aset < palka-kapal-nelayan-34",
+  "gerak": "tripo:sit (duduk)",
+  "besar": false
+ },
+ {
+  "kunci": "menit|betis|aset < kapal-nelayan-kayu-34|tripo:sit (duduk)",
+  "no": 11,
+  "adegan": "menit",
+  "bagian": "betis",
+  "benda": "aset < kapal-nelayan-kayu-34",
+  "gerak": "tripo:sit (duduk)",
+  "besar": true
+ },
+ {
+  "kunci": "intai|betis|aset < kapal-nelayan-kayu-34|tripo:sit (duduk)",
+  "no": 4,
+  "adegan": "intai",
+  "bagian": "betis+sepatu",
+  "benda": "aset < kapal-nelayan-kayu-34",
+  "gerak": "tripo:sit (duduk)",
+  "besar": false
  }
 ]

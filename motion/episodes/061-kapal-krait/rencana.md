@@ -49,6 +49,7 @@ Narator berhenti di "…the warship just turns away." (kata terakhir selesai 48,
 | e | 6 | dKano | sempit: kayak-lipat-gelap-43 duduk[1] | dayung |
 | f | 6 | dKano | sempit: kayak-lipat-gelap-43 duduk[0] | dayung |
 | g | 6 | dKano | sempit: kayak-lipat-gelap-43 duduk[1] | dayung |
+| m2 | 6 | jalan | luas pagar kapal-kargo-konvoi-42 di atas kano (diukur) | - |
 | b | 7 | dKano | sempit: kayak-lipat-gelap-43 duduk[0] | tongkat peledak |
 | d | 7 | dKano | sempit: kayak-lipat-gelap-43 duduk[1] | dayung |
 | - | 8 | - | - | - |
@@ -69,3 +70,7 @@ Narator berhenti di "…the warship just turns away." (kata terakhir selesai 48,
 | k | 14 | kemudi | sempit: kapal-nelayan-kayu-34 berdiri[0] | roda kemudi |
 
 Salinan orang (benih lain): bangku palka diisi 10 orang dari tujuh orang di atas, pagar kapal musuh 7 orang dari m1 dan m2. Tumpukan jala dan atap blok depan: titik yang diukur sendiri di ruang.json.
+
+## Dilihat besar satu-satu di Tahap 2 (31 Des 2026)
+
+hook ✓ · kapal ✓ · palka ✓ · intai ✓ · peta ✓ · kano ✓ · tempel ✓ · ledak ✓ · tiarap ✓ · tabrak ✓ · menit ✓ · tatap ✓ · napas ✓ · pergi ✓ (awal dan akhir tiap adegan, plus lembar tangan)
