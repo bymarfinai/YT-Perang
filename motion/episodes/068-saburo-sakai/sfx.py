@@ -42,7 +42,7 @@ dentuman_puncak(C, balik, .95, 140); C(balik + .06, kaca(141, 1.), .7, .2, .15);
 C(gelap, saring(radial(tarik - gelap, 150, 84, rpm=lambda u: 1 + .35 * u, kasar=.8), None, 380), 1.3, 0, .1); C(gelap, saring(angin(tarik - gelap, 151, 1.), None, 700), 1.0); [C(gelap + .12 + .56 * i, jantung(152), .85) for i in range(4)]; napas_(kt('anything') + .35, .75, 153, 1.)
 t = kt('tears'); C(t + .05, gemericik(1.1, 154, 16), .40, -.3, .15, 'air mata'); d = tarik - kt('eyes') + .3; C(kt('eyes') - .3, angin(d, 155, 1.3) * np.linspace(.2, 1.3, N(d)), 1.0, 0, .1, 'jernih lagi'); C(kt('eyes') - .3, radial(d, 156, 96, rpm=lambda u: 1 + .15 * u, kasar=.9) * np.linspace(.2, 1.1, N(d)), .85, 0, .1); C(kt('eyes') + .05, gedebuk(157, 50, .3), .9, 0, .2, 'LAUT')
 # 14 mendatar tepat di atas air
-C(tarik, radial(ragu - tarik + .3, 160, 92, rpm=lambda u: 1.15 - .35 * u, kasar=.9), 1.1, 0, .1); lewat_atas_air(C, tarik, 1., 161); alas_laut(C, tarik, ragu, .7, 163); C(tarik + .5, derit_baja(.7, 164, 44), .5, -.2, .15)
+C(tarik, radial(ragu - tarik + .3, 160, 92, rpm=lambda u: 1.15 - .35 * u, kasar=.9), 1.1, 0, .1); lewat_atas_air(C, tarik + .16, .9, 161); alas_laut(C, tarik, ragu, .7, 163); C(tarik + .5, derit_baja(.7, 164, 44), .5, -.2, .15)
 # 15 sunyi di kokpit
 kokpit_rusak(C, ragu, pulang, .6, 170); napas_(ragu + .1, .7, 171, .4); [C(ragu + .35 + .8 * i, jantung(172), .55) for i in range(2)]
 # 16 berbelok pulang
