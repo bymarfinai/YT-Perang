@@ -1,0 +1,46 @@
+/* Sendi halus: menghaluskan pembagian tarikan tulang (skin weight) badan supaya ketiak, pinggul, siku, dan lutut tidak sobek atau bergerigi waktu ditekuk.
+   Dipakai tools/tripo/panggang-tokoh.cjs kalau "sendiHalus": true. Bentuk tokoh saat berdiri diam di pose cetakan, tulang, tangan, telapak, dan kepala tidak berubah.
+   Bobot tiap titik dirata-rata dengan permukaan di sekitarnya yang menghadap arah serupa, menembus batas potongan mesh: jaket dan celana, atau lengan baju dan badan, jadi bergerak sama. */
+(function (G) {
+  /* b = { p: Float32Array xyz (tinggi tokoh = 1), j: Uint8Array ×4, b: Uint8Array ×4 (jumlah 255), i: indeks }; tl = nama tulang; polos = benda di badan (kancing, kerah), boleh kosong;
+     bagian = nama bagian tiap titik (sm.userData.bagian dari engine/ragam-tripo.js) */
+  function halus(b, tl, polos, bagian, o) {
+    const { jari: r, ulang } = Object.assign({ jari: .028, ulang: 4 }, o), n = b.p.length / 3, nt = tl.length, H = 2.2 * r, kunci = new Map(), ix = new Uint32Array(n), X = [], ct = [], hl = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }, KULIT = { badan: 1, kaki: 1, tangan: 1 };
+    for (let i = 0; i < n; i++) { const k = [0, 1, 2].map(c => Math.round(b.p[i * 3 + c] / 2e-4)).join(); let m = kunci.get(k); if (m === undefined) { kunci.set(k, m = ct.length); ct.push(0); X.push(b.p[i * 3], b.p[i * 3 + 1], b.p[i * 3 + 2]); } ix[i] = m; ct[m]++; }
+    const m = ct.length, D = new Float32Array(m * nt), N = new Float32Array(m * 3), L = new Float32Array(m);
+    for (let i = 0; i < n; i++) for (let q = 0; q < 4; q++) D[ix[i] * nt + b.j[i * 4 + q]] += b.b[i * 4 + q] / 255 / ct[ix[i]];
+    for (let i = 0; i < b.i.length; i += 3) { const t = [ix[b.i[i]], ix[b.i[i + 1]], ix[b.i[i + 2]]], [A, B, C] = t.map(x => x * 3), ux = X[B] - X[A], uy = X[B + 1] - X[A + 1], uz = X[B + 2] - X[A + 2], vx = X[C] - X[A], vy = X[C + 1] - X[A + 1], vz = X[C + 2] - X[A + 2], a = uy * vz - uz * vy, c = uz * vx - ux * vz, d = ux * vy - uy * vx, l = Math.hypot(a, c, d); for (const q of t) { N[q * 3] += a; N[q * 3 + 1] += c; N[q * 3 + 2] += d; L[q] += l / 3; } }
+    for (let i = 0; i < m; i++) { const l = Math.hypot(N[i * 3], N[i * 3 + 1], N[i * 3 + 2]) || 1; for (let c = 0; c < 3; c++) N[i * 3 + c] /= l; }
+    const barang = new Uint8Array(m); for (let i = 0; i < n; i++) if (bagian && !KULIT[bagian[i]]) barang[ix[i]] = 1;   // ransel, tali, sabuk, kantong, helm: bukan permukaan badan
+    const tepi = Array.from({ length: m }, () => new Set()); for (let i = 0; i < b.i.length; i += 3) for (let q = 0; q < 3; q++) { const x = ix[b.i[i + q]], y = ix[b.i[i + (q + 1) % 3]]; tepi[x].add(y); tepi[y].add(x); }
+    const kisi = new Map(), sel = (x, y, z) => (Math.floor(x / H) + 512) * 1048576 + (Math.floor(y / H) + 512) * 1024 + Math.floor(z / H) + 512;
+    for (let i = 0; i < m; i++) { if (barang[i]) continue; const k = sel(X[i * 3], X[i * 3 + 1], X[i * 3 + 2]); (kisi.get(k) || kisi.set(k, []).get(k)).push(i); }
+    const sekitar = (x, y, z, f) => { for (let a = -1; a < 2; a++) for (let c = -1; c < 2; c++) for (let d = -1; d < 2; d++) { const s = kisi.get(sel(x + a * H, y + c * H, z + d * H)); if (s) for (const i of s) { const e = (X[i * 3] - x) ** 2 + (X[i * 3 + 1] - y) ** 2 + (X[i * 3 + 2] - z) ** 2; if (e < H * H) f(i, e); } } };
+    const kaku = tl.map(t => /Hand|Foot|Toe|Head/.test(t)), K = new Float32Array(m), mulai = new Uint32Array(m + 1), T = [], W = [];
+    for (let i = 0; i < m; i++) { let s = 0; for (let t = 0; t < nt; t++) if (kaku[t] && !(tl[t].startsWith('Head') && X[i * 3 + 1] < .71)) s += D[i * nt + t]; const y = X[i * 3 + 1]; K[i] = barang[i] ? 0 : Math.max(0, 1 - 3 * s) * hl((Math.abs(y - .515) - .03) / .045);   /* di balik sabuk dibiarkan: sabuknya kencang */
+      if (K[i]) { const a = T.length; let j = 0; sekitar(X[i * 3], X[i * 3 + 1], X[i * 3 + 2], (q, e) => { const h = N[i * 3] * N[q * 3] + N[i * 3 + 1] * N[q * 3 + 1] + N[i * 3 + 2] * N[q * 3 + 2], w = q === i ? L[i] + 1e-12 : L[q] * Math.exp(-e / (r * r)) * (tepi[i].has(q) ? 1 : Math.max(0, Math.min(1, (h - .1) / .6))); if (w > 0) { T.push(q); W.push(w); j += w; } }); for (let q = a; q < W.length; q++) W[q] /= j; }
+      mulai[i + 1] = T.length; }
+    let S = D.slice(), dlm = []; for (let u = 0; u < ulang; u++) { const Z = new Float32Array(m * nt); for (let i = 0; i < m; i++) { const k = K[i]; for (let t = 0; t < nt; t++) Z[i * nt + t] = D[i * nt + t] * (1 - k); for (let q = mulai[i]; q < mulai[i + 1]; q++) { const w = W[q] * k, s = T[q] * nt; for (let t = 0; t < nt; t++) if (S[s + t]) Z[i * nt + t] += w * S[s + t]; } } S = Z; }
+    /* celana yang tertutup jaket mengikuti jaket di atasnya, jadi tidak menyembul di pinggul */
+    if (bagian) { const jaket = new Uint8Array(m), cln = new Uint8Array(m); for (let i = 0; i < n; i++) { if (bagian[i] === 'badan') jaket[ix[i]] = 1; else if (bagian[i] === 'kaki') cln[ix[i]] = 1; } const Z = S.slice();
+      for (let i = 0; i < m; i++) { const f = cln[i] && !jaket[i] ? hl((X[i * 3 + 1] - .415) / .025) : 0; if (!f) continue; const V = new Float32Array(nt); let j = 0; sekitar(X[i * 3], X[i * 3 + 1], X[i * 3 + 2], (q, e) => { if (!jaket[q]) return; const w = 1 / (e + 2e-5) ** 2; j += w; for (let t = 0; t < nt; t++) V[t] += w * S[q * nt + t]; }); if (!j) continue; dlm[i] = 1; for (let t = 0; t < nt; t++) Z[i * nt + t] = S[i * nt + t] * (1 - f) + V[t] / j * f; } S = Z; }
+    /* titik yang berimpit (lipatan jahitan) harus bergerak bersama, ke mana pun menghadapnya: tanpa ini muncul serpihan tajam di bahu */
+    const r2 = .011; for (let u = 0; u < 3; u++) { const Z = S.slice(); for (let i = 0; i < m; i++) { if (!K[i] && !dlm[i]) continue; const k = dlm[i] ? 1 : K[i], a = i * nt; let j = 0; const V = new Float32Array(nt); sekitar(X[i * 3], X[i * 3 + 1], X[i * 3 + 2], (q, e) => { const w = Math.exp(-e / (r2 * r2)); if (w < .02) return; j += w; for (let t = 0; t < nt; t++) V[t] += w * S[q * nt + t]; }); for (let t = 0; t < nt; t++) Z[a + t] = S[a + t] * (1 - k) + V[t] / j * k; } S = Z; }
+    const tulis = (o, i, V, a) => { const u = []; let s = 0; for (let t = 0; t < nt; t++) if (V[a + t] > 1e-4) u.push([t, V[a + t]]); u.sort((x, y) => y[1] - x[1]); u.length = Math.min(4, u.length); for (const x of u) s += x[1]; const q = u.map(x => Math.round(x[1] / s * 255)); q[0] += 255 - q.reduce((x, y) => x + y, 0); for (let c = 0; c < 4; c++) { o.j[i * 4 + c] = u[c] ? u[c][0] : 0; o.b[i * 4 + c] = q[c] || 0; } };
+    for (let i = 0; i < n; i++) if (K[ix[i]] || dlm[ix[i]]) tulis(b, i, S, ix[i] * nt);
+    if (bagian) barangBadan();
+    /* ransel menempel kaku di punggung atas; talinya mengikuti jaket di bawahnya; di bawah ketiak tali tidak ikut lengan (dulu ujungnya terbang waktu tangan diangkat) */
+    function barangBadan() {
+      const u = Int32Array.from({ length: m }, (_, i) => i), akar = x => { while (u[x] !== x) x = u[x] = u[u[x]]; return x; }, zz = {}; for (let i = 0; i < m; i++) if (barang[i]) for (const q of tepi[i]) if (barang[q]) u[akar(i)] = akar(q);
+      for (let i = 0; i < m; i++) if (barang[i]) { const z = zz[akar(i)] = zz[akar(i)] || [0, 0]; z[0] += X[i * 3 + 2]; z[1]++; }
+      const PG = new Float32Array(nt), pg = y => { const l = .45 * hl((y - .612) / .026); PG[tl.indexOf('Spine1')] = .6 * (1 - l); PG[tl.indexOf('Spine2')] = .4 * (1 - l); PG[tl.indexOf('Neck')] = l; };   /* gulungan selimut di atas ransel ikut leher sebagian: kepala yang mendongak mendorongnya, tidak menembusnya */
+      const lengan = tl.map((t, i) => /Arm$/.test(t) ? tl.indexOf(t.startsWith('Left') ? 'LeftShoulder' : 'RightShoulder') : -1), S1 = tl.indexOf('Spine1'), V = new Float32Array(nt), jadi = new Map();
+      for (let i = 0; i < n; i++) { if (bagian[i] !== 'ransel') continue; const a = ix[i]; let q = jadi.get(a); if (!q) { const x = X[a * 3], y = X[a * 3 + 1], z = X[a * 3 + 2], c = zz[akar(a)], kk = c && c[0] / c[1] < -.08 && c[1] > 60 ? 1 : hl((-z - .055) / .03); V.fill(0); pg(y); let j = 0; sekitar(x, y, z, (p, e) => { const w = 1 / (e + 2e-5) ** 2; j += w; for (let t = 0; t < nt; t++) V[t] += w * S[p * nt + t]; });
+            const ik = hl((y - .6) / .06); q = new Float32Array(nt); for (let t = 0; t < nt; t++) { let v = j ? V[t] / j : PG[t]; if (lengan[t] >= 0) { q[S1] += v * (1 - ik) * (1 - kk); v *= ik; } q[t] += v * (1 - kk) + PG[t] * kk; } jadi.set(a, q); }
+        tulis(b, i, q, 0); } }
+    if (polos) { const V = new Float32Array(nt); for (let i = 0; i < polos.p.length / 3; i++) {   /* yang lentur ikut perubahan badan di bawahnya; yang kaku (kancing, kantong) tetap di tulangnya */
+        let lentur = true, s = 0; V.fill(0); for (let q = 0; q < 4; q++) { const w = polos.b[i * 4 + q]; if (w > 254) lentur = false; V[polos.j[i * 4 + q]] += w / 255; if (kaku[polos.j[i * 4 + q]]) s += w / 255; } if (!lentur || s > .3) continue;
+        let j = 0; const dV = new Float32Array(nt); sekitar(polos.p[i * 3], polos.p[i * 3 + 1], polos.p[i * 3 + 2], (q, e) => { const w = 1 / (e + 1e-5) ** 2; j += w; for (let t = 0; t < nt; t++) dV[t] += w * (S[q * nt + t] - D[q * nt + t]); }); if (!j) continue; for (let t = 0; t < nt; t++) V[t] = Math.max(0, V[t] + dV[t] / j); tulis(polos, i, V, 0); } }
+  }
+  G.YTSendiHalus = { halus };
+})(typeof window !== 'undefined' ? window : globalThis);

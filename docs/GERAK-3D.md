@@ -106,11 +106,23 @@ const R = GL.rig(THREE, M, { tinggi: V.tinggi }); V.pasang(R, peta);            
 - Halaman banding: `node tools/tripo/panggang-tokoh.cjs uji-muka && node tools/tripo/banding-tepi.mjs` → `dist/banding-tepi.html`.
 - Bukti pilihan mati tidak mengubah apa pun: paket panggang sama persis, gambar 039 (5 titik) dan 047 (2 titik) sama per piksel.
 
+## Sendi halus
+
+`"sendiHalus": true` di `tentara.json` (pangkal, atau di satu orang). Bawaan mati. **Belum disetujui user (30 Des 2026)**: jangan dinyalakan di episode mana pun.
+
+- **Yang diperbaiki:** ketiak dan bahu sobek atau bergerigi, celana menyembul lewat jaket di pinggul, tali ransel terbang waktu tangan diangkat, ransel dan gulungan selimut peyot.
+- **Caranya** (`engine/sendi-halus.js`, dipanggil `panggang-tokoh.cjs`): bobot tulang tiap titik dirata-rata dengan permukaan sekitarnya yang menghadap arah serupa; celana di balik jaket ikut jaket; ransel kaku di punggung, talinya ikut jaket; gulungan selimut ikut leher 45% supaya tidak masuk kepala yang mendongak. Bagian tiap titik dibaca dari `sm.userData.bagian` (`engine/ragam-tripo.js`).
+- **Yang tidak berubah:** tulang, gerak, tangan, telapak, kepala, letak senapan, pemutar `motion/kit/tentara.js`, ukuran berkas, dan waktu render. Lutut dan siku hampir sama dengan sebelumnya, karena memang tidak penyok.
+- **Hasil uji:** 42 resep tokoh; sisi segitiga yang melar lebih dari 4 cm turun 74–93% di semua tokoh dewasa; tangan dan telapak bergeser 0 mm; pilihan mati = hasil panggang 039 dan 045 sama persis; `cek-tembus` di lima adegan 039: temuannya sama dengan sebelumnya.
+- **Sudah dicoba, jangan diulang:** memutar tiap titik mengelilingi pusatnya di pemutar (supaya sendi tetap tebal) malah membuat celana dan tali menyembul.
+- **Sisa:** rok dan celemek yang tertembus paha tidak ikut diperbaiki. Pengukur melar tidak berlaku untuk tokoh anak (tulangnya berskala lain); tokoh anak hanya diperiksa lewat gambar.
+- Halaman banding: `node tools/tripo/panggang-tokoh.cjs uji-sendi && node tools/tripo/banding-sendi.mjs`.
+
 ## Pasukan perang (tentara sebanyak yang dibutuhkan)
 Status: **belum disetujui user**. Pengecualian: `amerika18` dan `jerman18` di episode 039, tampilannya disetujui user (25 Des 2026).
 
 - `engine/pasukan-perang.js`, dimuat **paling akhir** (sesudah `barang-tangan.js`).
-- 28 pasukan dari zaman kerajaan sampai modern (dua terakhir: `amerika18`, `jerman18` untuk episode 039). Seragam sama, orangnya diracik otomatis: muka, kulit, rambut, badan, dan tugas.
+- 29 pasukan dari zaman kerajaan sampai modern (`amerika18`, `jerman18` untuk episode 039; `nelayanSamaran` untuk 061, tanpa barang di tangan). Seragam sama, orangnya diracik otomatis: muka, kulit, rambut, badan, dan tugas.
   ```js
   YTPasukanPerang.rekrut('amerika44', 40);        // 40 id: 'amerika44-1' … 'amerika44-40'
   YTOrangTripo.barisan('laskar45', 24, { kolom: 6 }); // merekrut sendiri kalau kurang
@@ -118,6 +130,16 @@ Status: **belum disetujui user**. Pengecualian: `amerika18` dan `jerman18` di ep
 - Nomor yang sama selalu orang yang sama, jadi satu tentara bisa muncul lagi di adegan lain.
 - Tiap 12 orang satu regu: ada pemimpin, radio, medis (ban putih, tanpa palang), pengintai, pengangkut, dan yang terluka.
 - Daftar pasukan: `Object.keys(YTPasukanPerang.PASUKAN)`. Uji 12 orang pertama tiap pasukan; nomor di atas itu memakai laci yang sama tapi belum dipotret.
+
+## Tokoh cerita 061–077
+Status: **semua disetujui user sebagai stok** (31 Des 2026). Pratinjau adegannya tetap harus disetujui dulu.
+
+- `engine/orang-cerita.js`, dimuat sesudah `pasukan-perang.js`. Isinya hanya tambahan bernama baru; tokoh dan pasukan stok tidak berubah. Galeri dan `panggang-tokoh.cjs` memuatnya lewat `--perang`.
+- Penerbang jet: `penerbangJet67`, `penerbangJet67-2`, `penerbangJet67-lepas` (tanpa helm, untuk 1972), `penerbangJet95`, `penerbangJet95-lepas`. Kaca helm turun: `"ubah": {"visor": "turun"}`.
+- Isian resep `perlengkapan` (tali parasut, rompi, saku paha) dan topi `jet60` / `jet90` ikut tulang badan, jadi aman saat duduk, lari, dan menoleh.
+- Pasukan baru, orangnya beda-beda: `penerjunJerman44` (066), `perdamaian61` (069), `pelaut88` (074). Pakai `YTPasukanPerang.rekrut(nama, n)` atau `YTOrangTripo.barisan()`; 12 orang pertama sudah terdaftar (`pelaut88-1` … `-12`).
+- Orang satu-satu: `dokterLapangan44` dan `dokterLapangan44-helm` (071), `nelayanVietnam-1` dan `-2` (073), `awakKargo03-1` sampai `-3` (075).
+- Topi baru: `penerjun` (helm terjun tanpa bibir) dan `pelindung` (topi berlidah).
 
 ## Barang di tangan
 `engine/barang-tangan.js` (`YTBarangTangan`, muat sesudah `gerak-lapis.js`) memasang barang ke tangan 82 tokoh stok. **Stok, disetujui user 24 Des 2026.** Barangnya terpisah dari tokoh, jadi siapa pun bisa memegang apa pun. Buatan sendiri, tanpa kredit Tripo; senapan panjang tetap `assets/tokoh/senapan-tripo.glb`.
