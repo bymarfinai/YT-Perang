@@ -13,11 +13,11 @@ Ini daftar saja: belum ada aset yang dibuat atau diubah. Kalau sebuah aset sudah
 
 ## 1. Ringkasan
 
-154 kebutuhan: **64 siap**, **23 perlu turunan**, **12 mendekati**, **55 belum ada**. Satu baris bisa berisi beberapa benda, dan kebutuhan yang sama di dua episode dihitung dua kali.
+154 kebutuhan: **68 siap**, **22 perlu turunan**, **11 mendekati**, **53 belum ada**. Satu baris bisa berisi beberapa benda, dan kebutuhan yang sama di dua episode dihitung dua kali.
 
 | Episode | Siap | Turunan | Mendekati | Belum |
 |---|---|---|---|---|
-| 060 · Selat Sunda | 5 | 1 | 1 | 2 |
+| 060 · Selat Sunda | 9 | 0 | 0 | 0 |
 | 061 · Kapal nelayan Krait | 1 | 2 | 0 | 5 |
 | 062 · Kapal selam Growler | 2 | 1 | 2 | 1 |
 | 063 · Pardo's Push | 3 | 1 | 1 | 3 |
@@ -57,7 +57,7 @@ Diurutkan dari yang paling banyak dipakai.
 
 Tanpa benda ini episodenya sulit dibuat:
 
-- 060: Houston cat polos
+- 060: Houston cat polos (sudah dibuat)
 - 061: kapal Krait, luar dan dalam
 - 062: Growler haluan bengkok
 - 063: Phantom dengan kait ekor
@@ -87,10 +87,10 @@ Tanpa benda ini episodenya sulit dibuat:
 | Kapal perusak lawan | Siap | `perusak-kamikaze-41`, `perusak-mutsuki-41`. Jangan `kapal-perusak-suku-38`: itu tipe Inggris |
 | Armada angkut | Siap | `kapal-kargo-konvoi-42` dan `kapal-kargo`, digandakan |
 | Rakit, suar, lampu sorot | Siap | `rakit-penolong-44`, `suar-parasut-62`, `pistol-suar-30`, `lampu-sorot` |
-| Kapal Houston | Perlu turunan | dari `penjelajah-berat-32` (dua cerobong, tiga menara laras tiga): cat polos, menara belakang rusak. Lebih mirip daripada `penjelajah-berat-belang-tajam-43` yang diusulkan naskah |
-| Rak peluru yang tinggal sedikit | Mendekati | `isi-rak-peluru`: pelurunya terlalu kecil untuk meriam 8 inci |
-| Kamar peluru besar | Belum ada | ruang dalam menara dengan peluru 8 inci |
-| Peta Teluk Banten | Belum ada | buat baru |
+| Kapal Houston | Siap (31 Des 2026, menunggu dinilai user) | `penjelajah-berat-menara-lumpuh-42`; versi utuhnya `penjelajah-berat-polos-42` |
+| Rak peluru yang tinggal sedikit | Siap (menunggu dinilai user) | `kamar-peluru-meriam-besar-42` dengan `r_isi1`–`4` disembunyikan: tersisa enam peluru |
+| Kamar peluru besar | Siap (menunggu dinilai user) | `kamar-peluru-meriam-besar-42`; peluru lepasnya `peluru-meriam-203` dan `peluru-latihan-152` |
+| Peta Teluk Banten | Siap (menunggu dinilai user) | `peta-teluk-banten-42` |
 
 Kapal miring atau tenggelam cukup diputar di adegan.
 

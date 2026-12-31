@@ -51,6 +51,7 @@ Kedua jalur memakai sumber yang sama:
   - Kokpit dari dekat: alat bersama `tools/forma/alat-kokpit.mjs` (rangka kaca, panel jam, kursi, tuas, pedal). Kulit luarnya bagian terpisah `r_luar`, disembunyikan kalau kamera di dalam.
   - Versi rusak atau berubah dari pesawat dan kapal stok: `dariStok()` di `alat-cerita.mjs`, dengan kunci baru; stoknya sendiri tidak diubah.
   - Benda berukuran sekitar 3 cm (jam tangan) dibangun 10 kali lebih besar lalu diperkecil di akhir; kalau tidak, bentuknya jadi bersudut.
+- **Aset 060** (31 Des 2026, **belum disetujui user**): `kit-selat-sunda` (penjelajah berat cat polos dan versi menara lumpuh, kamar peluru, dua peluru lepas) dan `peta-teluk-banten-42` di `kit-peta-cerita`. Mulai 060 kunci dinamai menurut bendanya, bukan episodenya, karena semuanya jadi stok bersama. Catatan: `qa/eps060/ASET-060.md`.
 - Khusus satu episode motion, tekstur aset bisa dikecilkan tanpa mengubah aslinya: tulis `kunci @1024` di `glb.txt`.
 - **Pohon papan untuk adegan motion** (26 Des 2026): `node tools/forma/papan-pohon.mjs <kunci…>` membuat `<kunci>-papan.glb`, versi ringan dari pohon yang ada (dua papan bersilang) untuk hutan jauh; pohon di dekat kamera tetap pakai aslinya.
 - **Cek tekstur melar**: `python tools/forma/cek-melar.py <kunci…>` sesudah tanam tekstur, wajib di bawah 1%.
