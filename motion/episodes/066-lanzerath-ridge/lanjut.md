@@ -8,9 +8,8 @@ Container baru: PANDUAN §1, `motion/tools/siapkan.sh 066-lanzerath-ridge`, `pyt
 - Ukuran badan 100% untuk semua orang (1,76 m).
 - Gerak lambat satu kali: 45,0–47,2 detik (adegan 17), paling lambat 17%.
 
-## Cek tembus: 4 temuan tersisa, semuanya salah lapor alat (perlu keputusan user)
-Adegan 1, 3, dan 14 (dua orang): "dada lewat tanah-alam". Jaring `tanah-alam` datar di y = 0 dan baru dibentuk di kartu grafis, sedangkan orang di lubang berdiri di y = -1,08. Tinggi tanah yang sebenarnya di titik itu -2,00 m (`TANAH(0, .2)`), jadi tidak ada salju di badan mereka. Dua di antaranya besar di layar, jadi menurut aturan butuh izin user.
-Usul: `cek-tembus.cjs` mengukur `tanah-alam` dari `TANAH(x, z)`, seperti yang sudah dilakukannya untuk telapak kaki. Alatnya BELUM diubah.
+## Cek tembus: NEMBUS 0
+Empat temuan "dada lewat tanah-alam" dulu salah lapor alat; alatnya sudah dibetulkan atas izin user (31 Des): tinggi tanah dibaca dari rumusnya, bukan dari jaring datar. Diuji dengan tentara yang sengaja dibenamkan 60 cm di ladang: alat lama bilang bersih, alat baru menangkapnya.
 
 ## Gerak yang kurang (adegan memakai gerak terdekat)
 | KURANG | Dipakai | Adegan |
@@ -20,6 +19,6 @@ Usul: `cek-tembus.cjs` mengukur `tanah-alam` dari `TANAH(x, z)`, seperti yang su
 
 ## Belum (Tahap 2)
 - Efek suara, musik, ekspresi dirapikan, lembar gerak, gambar dekat tangan (`--tangan 48`), gerbang, pratinjau.
-- Kelemahan yang sudah kelihatan: adegan 9 kaki yang lari meluncur dan melayang 13–14 cm; penjaga jauh di adegan 15 melayang 18 cm; orang di 16–18 hampir diam (17 catatan KAKU di seluruh episode, sebagian memang sedang ditodong).
+- Kelemahan yang sudah kelihatan: adegan 9 kaki yang lari meluncur dan melayang 13–14 cm; penjaga jauh di adegan 15 melayang 18 cm; tentara yang menodong Bouck (16 dan 18) melayang 13 cm, baru ketahuan sesudah alatnya betul (di `serahkan()`, tingginya masih memakai tinggi tanah di kaki Bouck, `gBK`); orang di 16–18 hampir diam (17 catatan KAKU di seluruh episode, sebagian memang sedang ditodong).
 - Cara baca "Bouck" oleh narator belum dipastikan.
 - Ukuran dan tampilan senapan mesin, peta, dan lubang belum dicocokkan ulang ke foto.
