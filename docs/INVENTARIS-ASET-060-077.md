@@ -13,14 +13,14 @@ Ini daftar saja: belum ada aset yang dibuat atau diubah. Kalau sebuah aset sudah
 
 ## 1. Ringkasan
 
-154 kebutuhan: **68 siap**, **22 perlu turunan**, **11 mendekati**, **53 belum ada**. Satu baris bisa berisi beberapa benda, dan kebutuhan yang sama di dua episode dihitung dua kali.
+154 kebutuhan: **70 siap**, **21 perlu turunan**, **11 mendekati**, **52 belum ada**. Satu baris bisa berisi beberapa benda, dan kebutuhan yang sama di dua episode dihitung dua kali.
 
 | Episode | Siap | Turunan | Mendekati | Belum |
 |---|---|---|---|---|
 | 060 · Selat Sunda | 9 | 0 | 0 | 0 |
 | 061 · Kapal nelayan Krait | 1 | 2 | 0 | 5 |
 | 062 · Kapal selam Growler | 2 | 1 | 2 | 1 |
-| 063 · Pardo's Push | 3 | 1 | 1 | 3 |
+| 063 · Pardo's Push | 4 | 1 | 1 | 2 |
 | 064 · Kapal selam Thrasher | 3 | 1 | 0 | 2 |
 | 065 · Dua B-17 yang menempel | 2 | 2 | 0 | 1 |
 | 066 · Lanzerath Ridge | 5 | 3 | 0 | 3 |
@@ -29,7 +29,7 @@ Ini daftar saja: belum ada aset yang dibuat atau diubah. Kalau sebuah aset sudah
 | 069 · Pengepungan Jadotville | 4 | 1 | 1 | 3 |
 | 070 · Kapal Tujuh Provinsi | 5 | 1 | 4 | 2 |
 | 071 · Dokter gigi Ben Salomon | 6 | 2 | 0 | 1 |
-| 072 · Hudner dan Brown | 3 | 2 | 2 | 1 |
+| 072 · Hudner dan Brown | 4 | 1 | 2 | 1 |
 | 073 · Bat 21 dan kode golf | 3 | 0 | 0 | 9 |
 | 074 · USS Samuel B. Roberts | 2 | 2 | 0 | 4 |
 | 075 · Pesawat kargo di Baghdad | 2 | 2 | 0 | 2 |
@@ -67,7 +67,7 @@ Tanpa benda ini episodenya sulit dibuat:
 - 067: kursi roda
 - 069: penjaga perdamaian 1961
 - 071: isi tenda bedah
-- 072: Corsair patah
+- 072: Corsair patah (sudah dibuat)
 - 073: sampan
 - 074: dinding retak dan kabel baja
 - 075: pesawat kargo sayap robek
@@ -131,7 +131,7 @@ Kapal lawan jangan digambar tenggelam.
 | Parasut, map surat | Siap | kit `darurat.js:parasut`, `barang-map-dokumen-klasik` |
 | Dua Phantom | Perlu turunan | dari `jet-serbaguna-dua-awak-67`: kait ekor turun, lubang, bensin bocor. Kait ekornya sekarang tidak bisa bergerak |
 | Medali dalam kotak | Mendekati | `barang-medali-perak-pajangan`; kotaknya belum ada |
-| Kokpit Phantom dari dalam | Belum ada | buat baru |
+| Kokpit Phantom dari dalam | Siap | `kokpit-jet-dua-awak-67`; menunggu dinilai user |
 | Penerbang jet | Belum ada | helm keras, masker, tali parasut; penerbang stok memakai topi kulit 1940-an |
 | Peta Vietnam Utara ke Laos | Belum ada | buat baru |
 
@@ -259,7 +259,7 @@ Tanpa palang merah.
 | Corsair | Siap | `pemburu-sayap-camar-43` |
 | Heli penolong | Siap | `heli-penyelamat-46` |
 | Salju, pemadam | Siap | `cemara-salju`, `isi-pemadam` |
-| Corsair patah di salju | Perlu turunan | hidung patah dan berasap |
+| Corsair patah di salju | Siap | `pemburu-sayap-camar-patah-50`; asap dibuat di adegan; menunggu dinilai user |
 | Corsair mendarat perut | Perlu turunan | roda terlipat, baling bengkok |
 | Kapak kecil | Mendekati | `kapak-perang-berjanggut`: kapak abad pertengahan, tidak cocok dari dekat |
 | Kokpit Corsair | Mendekati | `kokpit-pemburu-gemuk-43`: jenis pesawatnya lain |
