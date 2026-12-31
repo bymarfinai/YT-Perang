@@ -1,0 +1,12 @@
+kapal-nelayan-kayu-34
+palka-kapal-nelayan-34
+penyapu-ranjau-polos-41 @1024
+kayak-lipat-gelap-43 @1024
+peledak-tempel-lambung-43 @512
+tongkat-tempel-lambung-43 @512
+kapal-kargo-konvoi-42 @1024
+peta-singapura-australia-43 @2048
+jam-tangan-45 @1024
+senapan-mesin-magasin-atas-38 @1024
+genggam-teropong-dua @512
+peti-peluru @512

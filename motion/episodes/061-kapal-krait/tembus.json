@@ -1,0 +1,29 @@
+[
+ {
+  "kunci": "kano|sepatu|aset < kayak-lipat-gelap-43|tripo:sit (duduk)",
+  "no": 6,
+  "adegan": "kano",
+  "bagian": "sepatu",
+  "benda": "aset < kayak-lipat-gelap-43",
+  "gerak": "tripo:sit (duduk)",
+  "besar": false
+ },
+ {
+  "kunci": "tatap|lengan atas|aset < penyapu-ranjau-polos-41|tripo:idle",
+  "no": 12,
+  "adegan": "tatap",
+  "bagian": "lengan atas+lengan bawah",
+  "benda": "aset < penyapu-ranjau-polos-41",
+  "gerak": "tripo:idle",
+  "besar": false
+ },
+ {
+  "kunci": "tempel|dada|aset < tongkat-tempel-lambung-43|tripo:sit (duduk)",
+  "no": 7,
+  "adegan": "tempel",
+  "bagian": "dada",
+  "benda": "aset < tongkat-tempel-lambung-43",
+  "gerak": "tripo:sit (duduk)",
+  "besar": false
+ }
+]
