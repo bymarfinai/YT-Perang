@@ -104,7 +104,7 @@ buat('bengkel-tambang-cerobong', { nama: 'Bengkel tambang dan cerobong bata', ke
   K.titik.berdiri = [[.2, 0, 7.5, 0, 'depan pintu bengkel, di samping rel']]; K.titik.kamera = [[13, 1.7, 19, 1, 5, 0], [-14, 9, 20, 1, 4, 0]];
 });
 // Botol lapangan 1 liter dengan sarung kanvas; dipakai 069 dan 073. Berdiri di z = 0, muka cembung ke −y. r_tutup = tutup ulir (rantainya ikut badan).
-buat('botol-air-lapangan', { nama: 'Botol air lapangan bersarung kanvas', kelompok: '069 dan 073', acuan: 'Botol air prajurit pertengahan abad ke-20 (± 19 × 13 × 7 cm)', tahun: 1961, ukuran: [.14, .09, .21], halus: 40, longgar: true, kelas: Kapal, lukis: { px: 2048, besar: true, lumpur: .1, lepas: 'tutup', bagian: { sarung: { pola: 'kain' }, sabuk: { pola: 'kain' } } } }, K => {
+buat('botol-air-lapangan', { nama: 'Botol air lapangan bersarung kanvas', kelompok: '069 dan 073', acuan: 'Botol air prajurit pertengahan abad ke-20 (± 19 × 13 × 7 cm)', tahun: 1961, ukuran: [.14, .09, .21], halus: 40, longgar: true, kelas: Kapal, lukis: { px: 2048, besar: true, lumpur: .1, lepas: 'tutup', bagian: { 'sarung|sabuk': { pola: 'kain', benang: .0017 } } } }, K => {
   const A = kecil(K), ALM = CAT('#8f948d', .42, .6), KNV = M('canvas', hex('#757049'), .95), KNV2 = M('canvas', hex('#5f5b3b'), .95);
   // penampang ginjal: cembung depan, cekung belakang
   const g = (k, d = 0) => P2(lingkar(44, 1, (c, s) => { const x = (.64 * k + d) * Math.sign(c) * Math.abs(c) ** .85, b = s > 0 ? .3 - .17 * (1 - (x / (.64 * k + d)) ** 2) : .36; return [x, s * (b * k + d) + .1 * (x / .64) ** 2 * k]; })), badanB = d => `loft([${[[.02, .82], [.06, .94], [.16, 1], [1.2, 1], [1.4, .93], [1.55, .74], [1.63, .5]].map(([z, k]) => `(${f(z + (z < .05 ? -d : 0))},${g(k, d)})`).join(',')}])`;
@@ -250,7 +250,7 @@ buat('denah-pos-lembah', { nama: 'Denah pos dengan bagian menyala', kelompok: '0
   K.titik.kamera = [[0, 2.9, .9, 0, 0, 0], [-1.1, 1.2, 1.6, 0, 0, 0]];
 });
 // Helm tempur modern bersarung kain, tergeletak tegak di z = 0; muka ke −y.
-buat('helm-tempur-modern', { nama: 'Helm tempur modern bersarung kain', kelompok: '076 Pos Keating', acuan: 'Helm komposit 2000-an (± 28 × 25 × 18 cm)', tahun: 2009, ukuran: [.26, .3, .19], halus: 40, longgar: true, kelas: Kapal, lukis: { px: 2048, besar: true, lumpur: .3, bagian: { 'sarung|pita|tali': { pola: 'kain' }, bantalan: { pola: 'kain' } } } }, K => {
+buat('helm-tempur-modern', { nama: 'Helm tempur modern bersarung kain', kelompok: '076 Pos Keating', acuan: 'Helm komposit 2000-an (± 28 × 25 × 18 cm)', tahun: 2009, ukuran: [.26, .3, .19], halus: 40, longgar: true, kelas: Kapal, lukis: { px: 2048, besar: true, lumpur: .3, bagian: { 'sarung|pita|tali|bantalan': { pola: 'kain', benang: .0017 } } } }, K => {
   const A = kecil(K), KN = M('canvas', hex('#a3946e'), .95), KN2 = M('canvas', hex('#8b7d5b'), .95), HT = CAT('#3a3a34', .6), Q = { rx: 1.2, ry: 1.38, h: 1.12, e: .68, n: 2.12, tepi: a => { const c = Math.cos(a); return .5 * mulus(.35, .85, c) + .06 * mulus(-.2, -.9, c) + .3 * Math.exp(-(((Math.abs(Math.sin(a)) - 1) / .16) ** 2)) * mulus(-.4, .0, c) + .05; } };
   const kerut = q => q.replace(/, t=/, ', t='); A('sarung', kerut(kubah(Q, 0, .035)), KN); A('puncak', bola(.05, .05, .012, 0, 0, 1.8, 16), KN); A('bibir', pipaH(tepiHelm(Q, .004), .026, 8), KN2); A('cangkang_dalam', kubah({ ...Q, tepi: a => Q.tepi(a) + .03 }, .07, .03, 61, 20), HT);
   // pita karet keliling, jahitan, tatakan depan, lipatan sarung

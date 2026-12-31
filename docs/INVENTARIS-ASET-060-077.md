@@ -13,7 +13,7 @@ Ini daftar saja: belum ada aset yang dibuat atau diubah. Kalau sebuah aset sudah
 
 ## 1. Ringkasan
 
-154 kebutuhan: **69 siap**, **22 perlu turunan**, **11 mendekati**, **52 belum ada**. Satu baris bisa berisi beberapa benda, dan kebutuhan yang sama di dua episode dihitung dua kali.
+154 kebutuhan: **87 siap**, **18 perlu turunan**, **11 mendekati**, **38 belum ada**. Satu baris bisa berisi beberapa benda, dan kebutuhan yang sama di dua episode dihitung dua kali.
 
 | Episode | Siap | Turunan | Mendekati | Belum |
 |---|---|---|---|---|
@@ -23,17 +23,17 @@ Ini daftar saja: belum ada aset yang dibuat atau diubah. Kalau sebuah aset sudah
 | 063 · Pardo's Push | 3 | 1 | 1 | 3 |
 | 064 · Kapal selam Thrasher | 3 | 1 | 0 | 2 |
 | 065 · Dua B-17 yang menempel | 2 | 2 | 0 | 1 |
-| 066 · Lanzerath Ridge | 6 | 3 | 0 | 2 |
+| 066 · Lanzerath Ridge | 9 | 1 | 0 | 1 |
 | 067 · USS William D. Porter | 5 | 0 | 1 | 3 |
 | 068 · Saburō Sakai | 4 | 0 | 0 | 4 |
-| 069 · Pengepungan Jadotville | 4 | 1 | 1 | 3 |
+| 069 · Pengepungan Jadotville | 6 | 1 | 1 | 1 |
 | 070 · Kapal Tujuh Provinsi | 5 | 1 | 4 | 2 |
-| 071 · Dokter gigi Ben Salomon | 6 | 2 | 0 | 1 |
+| 071 · Dokter gigi Ben Salomon | 8 | 1 | 0 | 0 |
 | 072 · Hudner dan Brown | 3 | 2 | 2 | 1 |
-| 073 · Bat 21 dan kode golf | 3 | 0 | 0 | 9 |
+| 073 · Bat 21 dan kode golf | 9 | 0 | 0 | 3 |
 | 074 · USS Samuel B. Roberts | 2 | 2 | 0 | 4 |
 | 075 · Pesawat kargo di Baghdad | 2 | 2 | 0 | 2 |
-| 076 · Pos Keating | 5 | 1 | 0 | 5 |
+| 076 · Pos Keating | 10 | 0 | 0 | 1 |
 | 077 · Scott O'Grady | 4 | 1 | 0 | 4 |
 
 **Ditulis kurang di naskah, ternyata sudah ada:** kapal Perth (060), kayak lipat (061), jip (066), lampu isyarat (067), ranjau bertanduk (074), kawat berduri (075), Apache (076), peluncur rudal rantai (077).
@@ -51,7 +51,7 @@ Diurutkan dari yang paling banyak dipakai.
 | Penerbang jet: helm keras, masker, tali parasut | 3: 063, 073, 077 | satu tokoh, dua zaman helm |
 | Bangkai pesawat di darat | 2: 065, 072 | turunan pesawatnya masing-masing |
 | Baju nelayan Asia dan caping untuk laki-laki | 2: 061, 073 | satu dasar, dua warna |
-| Botol air | 2: 069, 073 | satu benda |
+| Botol air | 2: 069, 073 | satu benda, sudah dibuat |
 
 ## 3. Yang khusus satu episode dan jadi pusat cerita
 
@@ -63,15 +63,15 @@ Tanpa benda ini episodenya sulit dibuat:
 - 063: Phantom dengan kait ekor
 - 064: geladak Thrasher dan celah di bawahnya
 - 065: dua B-17 yang saling menancap
-- 066: lubang perlindungan bersalju dan penerjun Jerman
+- 066: lubang perlindungan bersalju (sudah dibuat) dan penerjun Jerman
 - 067: kursi roda
 - 069: penjaga perdamaian 1961
-- 071: isi tenda bedah
+- 071: isi tenda bedah (sudah dibuat)
 - 072: Corsair patah
-- 073: sampan
+- 073: sampan (sudah dibuat)
 - 074: dinding retak dan kabel baja
 - 075: pesawat kargo sayap robek
-- 076: bangunan pos, lembah, dan denah pos
+- 076: bangunan pos, lembah, dan denah pos (sudah dibuat)
 - 077: F-16 terbelah
 
 068 bergantung pada kokpitnya (lihat bagian 2); 070 bisa jalan dengan aset yang ada, kecuali Dornier Wal dan ruang awak kapal.
@@ -165,11 +165,11 @@ Kapal lawan jangan digambar tenggelam.
 | Pasukan Amerika | Siap | `amerika44` |
 | Hutan salju | Siap | `cemara-salju`, `pohon-gundul-salju` |
 | Tank, tandu | Siap | `tank-sedang-miring-43`, `tandu-lapangan` |
-| Kain putih | Perlu turunan | dari `genggam-bendera-polos`: sekarang bergaris kuning-putih |
+| Kain putih | Siap (31 Des 2026, menunggu dinilai user) | `kain-putih-tongkat`: sprei robek diikat di dahan, titik nol di genggaman |
 | Penerjun Jerman | Perlu turunan | dari `jerman44`: helm tanpa bibir dan baju lompat |
-| Pagar kawat ladang | Perlu turunan | dari `kawat-berduri-tiang`: sekarang bentuknya rintangan perang |
+| Pagar kawat ladang | Siap (31 Des 2026, menunggu dinilai user) | `pagar-kawat-ladang`: 8 m, bisa disambung; saljunya bisa disembunyikan |
 | Lubang perlindungan bersalju | Siap (31 Des 2026, menunggu dinilai user) | `lubang-perlindungan-salju-44`; atapnya bisa disembunyikan |
-| Peluit | Belum ada | benda kecil; suaranya sudah ada |
+| Peluit | Siap (31 Des 2026, menunggu dinilai user) | `peluit-kuningan` |
 | Peta Belgia | Belum ada | buat baru |
 
 ### 067 · USS William D. Porter
@@ -211,8 +211,8 @@ Presiden cukup dari belakang.
 | Pesawat pulang | Siap | `angkut-dua-tingkat-52` |
 | Penjaga perdamaian 1961 | Perlu turunan | dari pasukan `baret`: baju khaki, topi biru muda polos |
 | Jet Fouga | Mendekati | `jet-latih-hidung-bulat-62`: ekornya biasa, bukan ekor V, dan catnya oranye. Cukup untuk 069: adegan 6 hanya memperlihatkan bayangannya, jadi Fouga tidak dibuat baru |
-| Bangunan kota tambang | Belum ada | buat baru |
-| Botol air | Belum ada | buat baru |
+| Bangunan kota tambang | Siap (31 Des 2026, menunggu dinilai user) | `rumah-tambang-atap-seng`, `bengkel-tambang-cerobong` |
+| Botol air | Siap (31 Des 2026, menunggu dinilai user) | `botol-air-lapangan`, dipakai juga di 073 |
 | Peta Kongo | Belum ada | buat baru |
 
 Pihak Katanga digambar jauh dan netral.
@@ -246,8 +246,8 @@ Tanpa bendera Belanda.
 | Pasukan, hutan | Siap | `amerika44`, `jepang42`, `pohon-hutan-pasifik` |
 | Karung pasir | Siap | `tembok-karung-lurus`: lebih rapi daripada `barang-karung-pasir` |
 | Peta Pasifik | Siap | `peta-pasifik-41`; titik Saipan perlu dicek waktu dipakai |
-| Kacamata bulat lepas | Belum ada | tergeletak di karung pasir pada gambar terakhir |
-| Isi tenda bedah | Perlu turunan | dari `tenda-komando-dalam`: meja peta diganti meja bedah dan barisan tandu |
+| Kacamata bulat lepas | Siap (31 Des 2026, menunggu dinilai user) | `kacamata-bulat` |
+| Isi tenda bedah | Siap (31 Des 2026, menunggu dinilai user) | `tenda-bedah-dalam`, pasangan `tenda-komando`; delapan tandu bagian sendiri-sendiri |
 | Dokter gigi | Perlu turunan | dari tokoh `dokterGigi`: seragam lapangan, kacamata bulat |
 
 Tanpa palang merah.
@@ -272,14 +272,14 @@ Tanpa palang merah.
 | Pesawat pengintai dan heli | Siap | `pengebom-taktis-dua-mesin-56`, `serang-dua-ekor-68`, `heli-angkut-68`, `heli-penyelamat-raksasa-68` |
 | Radio, hutan | Siap | `genggam-radio-genggam`, `pohon-hutan-pasifik`, `semak-pasifik` |
 | Pasukan lawan | Siap | `vietnam` atau `gerilyaRimba`; `rimbaModern` di naskah dari zaman lain |
-| Sampan | Belum ada | kecil, cukup tiga orang |
+| Sampan | Siap (31 Des 2026, menunggu dinilai user) | `sampan-kayu-kecil` |
 | Dua orang berbaju nelayan Vietnam | Belum ada | bercaping |
 | Penerbang jet | Belum ada | sama dengan 063 |
-| Botol air | Belum ada | sama dengan 069 |
-| Helm awak heli | Belum ada | terapung di sungai pada gambar terakhir |
-| Gubuk desa | Belum ada | cukup dari atas |
-| Bambu penutup orang di perahu | Belum ada | buat baru |
-| Lapangan golf bayangan | Belum ada | cukup garis di atas peta |
+| Botol air | Siap (31 Des 2026, menunggu dinilai user) | `botol-air-lapangan`, sama dengan 069 |
+| Helm awak heli | Siap (31 Des 2026, menunggu dinilai user) | `helm-awak-heli-68`, garis air di titik nol |
+| Gubuk desa | Siap (31 Des 2026, menunggu dinilai user) | `gubuk-desa-daun` |
+| Bambu penutup orang di perahu | Siap (31 Des 2026, menunggu dinilai user) | `bambu-penutup-perahu`, tiga lapis yang ditutupkan satu-satu; titik nolnya sama dengan sampan |
+| Lapangan golf bayangan | Siap (31 Des 2026, menunggu dinilai user) | `garis-lapangan-golf`, skala 1:100, bentuk umum |
 | Peta Vietnam garis batas | Belum ada | buat baru |
 
 ### 074 · USS Samuel B. Roberts
@@ -317,11 +317,11 @@ Badan pesawat polos.
 | Senjata | Siap | `karabin-serbu-94`, `senapan-mesin-regu-74`, `mortir` |
 | Pasukan | Siap | `gurunModern`, `pejuangGunung` |
 | Karung pasir | Siap | `pos-karung-pasir`, `tembok-karung-lurus` |
-| Jip penuh lubang | Perlu turunan | dari `jip-lapis-baja-05` |
-| Bangunan pos batu dan kayu | Belum lengkap: utuh sudah (31 Des 2026, menunggu dinilai user), hangus belum | `pos-batu-kayu-lembah`; pintu bergerak, atap bisa disembunyikan |
-| Lembah curam | Belum ada | buat baru |
-| Denah pos | Belum ada | bagian yang bisa menyala dan gelap satu-satu |
-| Helm modern lepas | Belum ada | delapan buah di atas karung |
+| Jip penuh lubang | Siap (31 Des 2026, menunggu dinilai user) | `jip-lapis-baja-berlubang` |
+| Bangunan pos batu dan kayu | Siap (31 Des 2026, menunggu dinilai user) | `pos-batu-kayu-lembah` (utuh) dan `pos-batu-kayu-hangus`, bisa ditukar di tempat |
+| Lembah curam | Siap (31 Des 2026, menunggu dinilai user) | `lembah-curam-pegunungan`, 560 × 640 m, untuk bidikan jauh |
+| Denah pos | Siap (31 Des 2026, menunggu dinilai user) | `denah-pos-lembah`, 12 bagian menyala; susunannya karangan |
+| Helm modern lepas | Siap (31 Des 2026, menunggu dinilai user) | `helm-tempur-modern`; letak delapan buah di atas karung ada di `qa/eps076/ASET-076.md` |
 | Peta Afganistan | Belum ada | buat baru |
 
 ### 077 · Scott O'Grady
