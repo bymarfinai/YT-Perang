@@ -13,28 +13,28 @@ Ini daftar saja: belum ada aset yang dibuat atau diubah. Kalau sebuah aset sudah
 
 ## 1. Ringkasan
 
-154 kebutuhan: **70 siap**, **21 perlu turunan**, **11 mendekati**, **52 belum ada**. Satu baris bisa berisi beberapa benda, dan kebutuhan yang sama di dua episode dihitung dua kali.
+154 kebutuhan: **85 siap**, **15 perlu turunan**, **8 mendekati**, **46 belum ada**. Satu baris bisa berisi beberapa benda, dan kebutuhan yang sama di dua episode dihitung dua kali.
 
 | Episode | Siap | Turunan | Mendekati | Belum |
 |---|---|---|---|---|
 | 060 · Selat Sunda | 9 | 0 | 0 | 0 |
 | 061 · Kapal nelayan Krait | 1 | 2 | 0 | 5 |
 | 062 · Kapal selam Growler | 2 | 1 | 2 | 1 |
-| 063 · Pardo's Push | 4 | 1 | 1 | 2 |
+| 063 · Pardo's Push | 6 | 0 | 0 | 2 |
 | 064 · Kapal selam Thrasher | 3 | 1 | 0 | 2 |
-| 065 · Dua B-17 yang menempel | 2 | 2 | 0 | 1 |
+| 065 · Dua B-17 yang menempel | 4 | 0 | 0 | 1 |
 | 066 · Lanzerath Ridge | 5 | 3 | 0 | 3 |
 | 067 · USS William D. Porter | 5 | 0 | 1 | 3 |
-| 068 · Saburō Sakai | 4 | 0 | 0 | 4 |
+| 068 · Saburō Sakai | 7 | 0 | 0 | 1 |
 | 069 · Pengepungan Jadotville | 4 | 1 | 1 | 3 |
 | 070 · Kapal Tujuh Provinsi | 5 | 1 | 4 | 2 |
 | 071 · Dokter gigi Ben Salomon | 6 | 2 | 0 | 1 |
-| 072 · Hudner dan Brown | 4 | 1 | 2 | 1 |
+| 072 · Hudner dan Brown | 7 | 0 | 0 | 1 |
 | 073 · Bat 21 dan kode golf | 3 | 0 | 0 | 9 |
 | 074 · USS Samuel B. Roberts | 2 | 2 | 0 | 4 |
-| 075 · Pesawat kargo di Baghdad | 2 | 2 | 0 | 2 |
+| 075 · Pesawat kargo di Baghdad | 4 | 1 | 0 | 1 |
 | 076 · Pos Keating | 5 | 1 | 0 | 5 |
-| 077 · Scott O'Grady | 4 | 1 | 0 | 4 |
+| 077 · Scott O'Grady | 7 | 0 | 0 | 2 |
 
 **Ditulis kurang di naskah, ternyata sudah ada:** kapal Perth (060), kayak lipat (061), jip (066), lampu isyarat (067), ranjau bertanduk (074), kawat berduri (075), Apache (076), peluncur rudal rantai (077).
 
@@ -45,9 +45,9 @@ Diurutkan dari yang paling banyak dipakai.
 | Kebutuhan | Dipakai di | Cara |
 |---|---|---|
 | Peta kertas | 16 episode: semua kecuali 062 (tanpa peta) dan 071 (sudah ada) | satu pola di `kit-peta-cerita`, beda garis pantai dan titik |
-| Kokpit dari dalam | 5: 063, 068, 072, 075, 077 | lima kokpit berbeda, alatnya sama (`alat-kokpit.mjs`) |
+| Kokpit dari dalam | 5: 063, 068, 072, 075, 077 | sudah dibuat, kelimanya memakai `alat-kokpit.mjs` |
 | Ruang sempit di kapal | 5: 061, 062, 064, 070, 074 | lima ruang berbeda; pipa, tangga, palka, dan pintu kedap dibuat sekali |
-| Jarum bensin dan ketinggian dari dekat | 5: 063, 065, 068, 075, 077 | `isi-panel-alat` sebagai dasar; jarumnya harus bisa bergerak |
+| Jarum bensin dan ketinggian dari dekat | 5: 063, 065, 068, 075, 077 | sudah dibuat: `jam-panel-bensin`, `jam-panel-ketinggian`; kelima kokpit juga punya jarum yang bergerak |
 | Penerbang jet: helm keras, masker, tali parasut | 3: 063, 073, 077 | satu tokoh, dua zaman helm |
 | Bangkai pesawat di darat | 2: 065, 072 | turunan pesawatnya masing-masing |
 | Baju nelayan Asia dan caping untuk laki-laki | 2: 061, 073 | satu dasar, dua warna |
@@ -60,9 +60,9 @@ Tanpa benda ini episodenya sulit dibuat:
 - 060: Houston cat polos (sudah dibuat)
 - 061: kapal Krait, luar dan dalam
 - 062: Growler haluan bengkok
-- 063: Phantom dengan kait ekor
+- 063: Phantom dengan kait ekor (sudah dibuat)
 - 064: geladak Thrasher dan celah di bawahnya
-- 065: dua B-17 yang saling menancap
+- 065: dua B-17 yang saling menancap (sudah dibuat)
 - 066: lubang perlindungan bersalju dan penerjun Jerman
 - 067: kursi roda
 - 069: penjaga perdamaian 1961
@@ -70,9 +70,9 @@ Tanpa benda ini episodenya sulit dibuat:
 - 072: Corsair patah (sudah dibuat)
 - 073: sampan
 - 074: dinding retak dan kabel baja
-- 075: pesawat kargo sayap robek
+- 075: pesawat kargo sayap robek (sudah dibuat)
 - 076: bangunan pos, lembah, dan denah pos
-- 077: F-16 terbelah
+- 077: F-16 terbelah (sudah dibuat)
 
 068 bergantung pada kokpitnya (lihat bagian 2); 070 bisa jalan dengan aset yang ada, kecuali Dornier Wal dan ruang awak kapal.
 
@@ -129,9 +129,9 @@ Kapal lawan jangan digambar tenggelam.
 | Heli penolong | Siap | `heli-penyelamat-pipa-67` |
 | Pesawat tanker | Siap | `tanker-empat-jet-57` |
 | Parasut, map surat | Siap | kit `darurat.js:parasut`, `barang-map-dokumen-klasik` |
-| Dua Phantom | Perlu turunan | dari `jet-serbaguna-dua-awak-67`: kait ekor turun, lubang, bensin bocor. Kait ekornya sekarang tidak bisa bergerak |
-| Medali dalam kotak | Mendekati | `barang-medali-perak-pajangan`; kotaknya belum ada |
-| Kokpit Phantom dari dalam | Siap | `kokpit-jet-dua-awak-67`; menunggu dinilai user |
+| Dua Phantom | Siap | `jet-dua-awak-kait-ekor-67` (Aman), `jet-dua-awak-mesin-hangus-67` (Pardo); menunggu dinilai user |
+| Medali dalam kotak | Siap | `medali-kotak-beludru`, medalinya polos; menunggu dinilai user |
+| Kokpit Phantom dari dalam | Siap | `kokpit-jet-dua-awak-67`; disetujui user |
 | Penerbang jet | Belum ada | helm keras, masker, tali parasut; penerbang stok memakai topi kulit 1940-an |
 | Peta Vietnam Utara ke Laos | Belum ada | buat baru |
 
@@ -152,8 +152,8 @@ Kapal lawan jangan digambar tenggelam.
 |---|---|---|
 | Pesawat utuh | Siap | `pengebom-benteng-43` |
 | Kokpit dan lorong | Siap | `kokpit-pengebom-42`, `lorong-pengebom-43` |
-| Bagian yang saling menancap | Perlu turunan | perut dan punggung penyok, dari `pengebom-benteng-43` |
-| Bangkai di ladang | Perlu turunan | dari `pengebom-benteng-43`; `bangkai-pengebom-41` ada di branch lain, bentuknya belum dilihat |
+| Bagian yang saling menancap | Siap | `pengebom-tindih-atas-44`, `pengebom-tindih-bawah-44`, disusun dengan `TINDIH`; menunggu dinilai user |
+| Bangkai di ladang | Siap | `bangkai-pengebom-benteng-ladang-44`; menunggu dinilai user |
 | Peta Laut Utara | Belum ada | buat baru |
 
 ### 066 · Lanzerath Ridge
@@ -196,9 +196,9 @@ Presiden cukup dari belakang.
 | Delapan pesawat lawan | Siap | `penukik-kapal-induk-42` |
 | Landasan pulau | Siap | `landasan-karang-pasifik` |
 | Dua kursi di teras | Siap | perabot stok; dua tokoh tua dari belakang (`bapak`, `profesor`) |
-| Kokpit Zero kaca pecah | Belum ada | buat baru |
-| Gunung berapi | Belum ada | puncak dari udara |
-| Helm penerbang robek | Belum ada | benda di atas meja |
+| Kokpit Zero kaca pecah | Siap | `kokpit-pemburu-lincah-pecah-42`; kacanya bisa utuh atau pecah; menunggu dinilai user |
+| Gunung berapi | Siap | `gunung-berapi-udara-lancip`, `gunung-berapi-udara-lebar`, skala 1:100; menunggu dinilai user |
+| Helm penerbang robek | Siap | `helm-terbang-kulit-robek`; menunggu dinilai user |
 | Peta Guadalcanal ke Rabaul | Belum ada | buat baru |
 
 ### 069 · Pengepungan Jadotville
@@ -259,10 +259,10 @@ Tanpa palang merah.
 | Corsair | Siap | `pemburu-sayap-camar-43` |
 | Heli penolong | Siap | `heli-penyelamat-46` |
 | Salju, pemadam | Siap | `cemara-salju`, `isi-pemadam` |
-| Corsair patah di salju | Siap | `pemburu-sayap-camar-patah-50`; asap dibuat di adegan; menunggu dinilai user |
-| Corsair mendarat perut | Perlu turunan | roda terlipat, baling bengkok |
-| Kapak kecil | Mendekati | `kapak-perang-berjanggut`: kapak abad pertengahan, tidak cocok dari dekat |
-| Kokpit Corsair | Mendekati | `kokpit-pemburu-gemuk-43`: jenis pesawatnya lain |
+| Corsair patah di salju | Siap | `pemburu-sayap-camar-patah-50`; asap dibuat di adegan; disetujui user |
+| Corsair mendarat perut | Siap | `pemburu-sayap-camar-perut-50`; menunggu dinilai user |
+| Kapak kecil | Siap | `kapak-kecil-darurat`; menunggu dinilai user |
+| Kokpit Corsair | Siap | `kokpit-pemburu-camar-50`; menunggu dinilai user |
 | Peta Korea | Belum ada | buat baru |
 
 ### 073 · Bat 21 dan kode golf
@@ -301,9 +301,9 @@ Tanpa palang merah.
 |---|---|---|
 | Rudal panggul | Siap | `rudal-antipesawat-panggul-68` |
 | Kawat berduri | Siap | `kawat-berduri-gulung`: naskah menulis kurang |
-| Pesawat kargo dua mesin | Perlu turunan | dari `tanker-dua-jet-11` (badan lebar, polos): lepas pipa bensin, sayap kiri robek. `barang-miniatur-jet-sipil` cuma pajangan |
+| Pesawat kargo dua mesin | Siap | `pesawat-kargo-dua-mesin`, `pesawat-kargo-sayap-robek`; menunggu dinilai user |
 | Tiga awak berkemeja | Perlu turunan | dari tokoh stok |
-| Kokpit tiga awak | Belum ada | dengan dua tuas mesin |
+| Kokpit tiga awak | Siap | `kokpit-kargo-tiga-awak-03`; menunggu dinilai user |
 | Peta Baghdad | Belum ada | buat baru |
 
 Badan pesawat polos.
@@ -332,10 +332,10 @@ Badan pesawat polos.
 | Peluncur rudal | Siap | `rudal-antiudara-tiga-rantai-67`: naskah menulis kurang |
 | Heli penolong | Siap | `heli-angkut-tujuh-bilah-81`: lebih cocok untuk 1995 daripada `heli-angkut-enam-bilah-66` |
 | Radio, semak, parasut | Siap | `genggam-radio-genggam`, `semak-pasifik`, kit `darurat.js:parasut` |
-| F-16 terbelah dua | Perlu turunan | dari `jet-tempur-ringan-78` |
-| Kokpit jet modern | Belum ada | buat baru |
+| F-16 terbelah dua | Siap | `jet-ringan-terbelah-depan-95`, `jet-ringan-terbelah-belakang-95`; menunggu dinilai user |
+| Kokpit jet modern | Siap | `kokpit-jet-gelembung-95`; menunggu dinilai user |
 | Penerbang jet | Belum ada | helm dan masker; dasar sama dengan 063 dan 073 |
-| Spons dan kantong plastik | Belum ada | untuk adegan air hujan |
+| Spons dan kantong plastik | Siap | `spons-kecil`, `kantong-plastik-bening`; menunggu dinilai user |
 | Peta Bosnia | Belum ada | buat baru |
 
 ## 5. Gerak, suasana, dan suara

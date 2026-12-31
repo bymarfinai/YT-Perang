@@ -1,8 +1,10 @@
 #!/usr/bin/env node
-// Kit episode 063 (Pardo's Push, 10 Maret 1967): kokpit jet dua awak dari dalam.
+// Kit episode 063 (Pardo's Push, 10 Maret 1967): kokpit jet dua awak dari dalam, dua jet yang rusak (bentuk dari stok jet-serbaguna-dua-awak-67), dan medali dalam kotak.
 // Pakai: node tools/forma/kit-phantom.mjs [kunci…]. Hidung −y, z atas, lantai z = 0, meter. Kiri pilot = x positif. Tanpa lambang, nomor, atau tulisan selain angka jam.
-import { pabrikCerita, tulisCerita, gab, acak, kotak, silinder, bola, pipa, deret, CAT, M, hex, HITAM, KROM, BESI, f } from './alat-cerita.mjs';
-import { kabin, kacaCincin, titikCincin, kulitCincin, panel, tongkat, pedal, radio, bidikPantul, jamGerak, lampuPeringatan, tuasMesin, sakelarBesar, kursiLontar, kacaDepan, loreng, kump, badan, luwes, pipaH, KUSUT, BENING, ALU, KARET } from './alat-kokpit.mjs';
+import { pabrikCerita, tulisCerita, hancur, lubangPeluru, titikDiStok, gab, acak, kotak, silinder, bola, pipa, deret, CAT, M, hex, HITAM, KROM, BESI, f } from './alat-cerita.mjs';
+import { kabin, kacaCincin, titikCincin, kulitCincin, panel, tongkat, pedal, radio, bidikPantul, jamGerak, lampuPeringatan, tuasMesin, sakelarBesar, kursiLontar, kacaDepan, loreng, bantal, kump, badan, luwes, pipaH, KUSUT, BENING, ALU, KARET } from './alat-kokpit.mjs';
+import { DATA as JET2 } from './kit-alut-jet-2.mjs';
+import { bacaStok } from './alat-bangkai.mjs';
 export const DATA = {}, ASET = {};
 const buat = pabrikCerita(ASET, DATA), KEL = '063 Pardo';
 const PAPAN = CAT('#34393b', .72), ABU = CAT('#7b8284', .7), ABU_TUA = CAT('#4c5254', .7), LORENG_HIJAU = CAT('#4a5538', .75), LORENG_COKLAT = CAT('#8d7a58', .75);
@@ -92,5 +94,56 @@ buat('kokpit-jet-dua-awak-67', { nama: 'Kokpit jet dua awak', kelompok: KEL, acu
   K.isi.forEach(q => { if (/^panel.*_tepi$/.test(q.nama || '')) q.bahan = ABU_TUA; });
   K.titik.duduk = [[0, .54, -.06, Math.PI, 'pilot'], [0, .58, -1.7, Math.PI, 'awak belakang']];
   K.titik.kamera = [[0, 1.27, -.28, 0, .98, 1.2], [.26, 1.34, -.35, -.15, .85, .7], [0, 1.3, .52, 0, 1.15, -.8], [.05, 1.02, .25, -.28, .87, .62]];
+});
+/* ================= 2–3. DUA JET YANG RUSAK ================= */
+// Dari stok seri E; pesawat aslinya seri C, jadi wadah meriam di bawah hidung dibuang. Sikap terbang: roda, tangki, dan bom dibuang. Letak semua kerusakan perkiraan.
+const STOK = 'jet-serbaguna-dua-awak-67', JELAGA = CAT('#1b1a19', .95), BASAH = CAT('#4b4f49', .3);
+const jetRusak = (K, benih, kiri) => {
+  bacaStok(K, STOK, { buang: /^(r_kaki|wadah_gatling|moncong_gatling|r_bom|rakbom|tiangbom|r_tangki|tiangtangki)/, data: JET2[STOK] });
+  for (const o of ['poros', 'gerak', 'anak']) for (const k of Object.keys(K[o])) if (/^(kaki|bom|tangki)/.test(k)) delete K[o][k];
+  K.titik = { duduk: K.titik.duduk };
+  // ujung saluran mesin berjari-jari sama dengan nosel: dipotong supaya tidak saling menembus
+  K.temp('ujung_saluran', kotak(4, 1, 2, 0, 5.97, 1.8)); K.isi.unshift(...K.isi.splice(-1)); K.isi.forEach(q => { if (/^mulut[lr](_k\d)?$/.test(q.nama || '')) q.bentuk = `(${q.bentuk}) | cut(_ujung_saluran)`; });
+  // lubang serpihan di perut dan sayap bawah
+  const T = titikDiStok(STOK, 16, { benih, saring: ([x, y], n, d) => d[2] < -.6 && /^(badan1_b|sayap[lr]_b)$/.test(n) && x * kiri > -1.2 && Math.abs(x) < 3.6 && y > -1 && y < 5 }); const R = acak(benih);
+  lubangPeluru(K, 'serpihan', T.map(([p, d]) => [p, d, [.022, .035, .05][Math.floor(R() * 3)]]));
+};
+// Pesawat Earl Aman: tangki bocor, kait ekor bisa turun (kait: 0 = terlipat, −0,85 = turun), tutup ruang parasut rem di ujung ekor (parasutrem: 0 = tertutup, 1,7 = terbuka).
+buat('jet-dua-awak-kait-ekor-67', { nama: 'Jet dua awak bocor dengan kait ekor', kelompok: KEL, acuan: 'F-4C Phantom II Earl Aman, 10 Maret 1967 (dari stok jet-serbaguna-dua-awak-67; letak lubang perkiraan)', tahun: 1967, halus: 28, lukis: { keluarga: 'udara', px: 2048, lepas: 'kait|parasutrem', bagian: { kait: { pola: 'polos' }, basah: { pola: 'polos' }, parasut: { pola: 'polos' } } } }, K => {
+  jetRusak(K, 631, 1);
+  // ruang parasut rem: ujung ekor dibuka, isinya kain terlipat
+  const yp = 8.72, zp = 2.545; K.temp('ujung_ekor', kotak(1, 1.6, 1, 0, yp + .8, zp)); K.temp('lubang_ekor', silinder(.1, 1.1, 0, yp - .4, zp, 'y', 28)); K.isi.unshift(...K.isi.splice(-2));
+  const e = K.isi.find(q => q.nama === 'badan2'); K.add('r_parasutrem_tutup', `(${e.bentuk}) | intersect(_ujung_ekor)`, e.bahan); e.bentuk = `(${e.bentuk}) | cut(_ujung_ekor) | cut(_lubang_ekor)`; K.isi = K.isi.filter(q => q.nama !== 'lampu_ekor');
+  K.poros.parasutrem = [0, zp + .17, -yp]; K.gerak.parasutrem = ['x', 0, 1.7];
+  K.add('parasut_dinding', silinder(.099, .02, 0, yp - .6, zp, 'y', 28), HITAM); K.add('parasut_kain', `icosphere(.088,subdiv=3) | deform("noise",amount=.02,scale=22,octaves=2,seed=4) | scale(1,2.2,1) | move(0,${yp - .32},${zp})`, M('canvas', hex('#b9b7a2'), .95));
+  // kait ekor: batang lurus loreng, engsel di antara dua nosel, ujung melengkung
+  const a = [0, 5.95, 2.0], b = [0, 8.3, 2.17], di = t => a.map((v, i) => v + (b[i] - v) * t);
+  K.add('kait_dudukan', gab([kotak(.15, .34, .16, 0, 5.9, 2.06, .03), silinder(.05, .19, 0, a[1], a[2], 'x', 18)]), CAT('#3b3e3c', .6, .3));
+  [0, 1].forEach(w => K.add(`r_kait_batang${w}`, kump(deret(0, 1, 11).slice(1).map((t, i) => [i, pipaH([di(t - .1), di(t)], .036, 14)]).filter(([i]) => i % 2 === w).map(q => q[1])), w ? M('paint', hex('#dcdccf'), .55) : CAT('#26282a', .55)));
+  K.add('r_kait_kepala', gab([`${kotak(.075, .2, .06, 0, 0, 0, .014)} | move(${di(1.03).map(f).join(',')})`, pipaH([di(1.05), [0, 8.5, 2.15], [0, 8.545, 2.09], [0, 8.52, 2.02], [0, 8.46, 2.0]], .03, 14)]), CAT('#8d9294', .4, .7));
+  K.poros.kait = [a[0], a[2], -a[1]]; K.gerak.kait = ['x', -.85, 0];
+  // tangki pecah di perut + noda bensin basah ke belakang
+  hancur(K, { kena: /^badan1_b$/, pusat: [.12, 2.0, 1.67], r: .21, g: [1, 1.35, .8], hangus: 1.35, benih: 21, arah: [0, 0, -1], sobek: 11, warna: '#5d625c', pelat: '#a5aaa6' });
+  K.titik.bocor = [[.12, 1.6, -2.05, 'semburan utama, ke belakang'], [-1.6, 1.52, -2.6, 'tetes sayap'], [1.9, 1.52, -3.0, 'tetes sayap']]; K.titik.kait = [[0, 2.02, -8.5, 'ujung kait terlipat'], [0, .33, -7.45, 'ujung kait turun −0,85']]; K.titik.parasut = [[0, +zp.toFixed(2), -yp]];
+});
+// Pesawat Bob Pardo: mesin kirinya terbakar lalu mati. titik.api di nosel kiri; kait bersandar di titik.kaca.
+buat('jet-dua-awak-mesin-hangus-67', { nama: 'Jet dua awak bermesin hangus', kelompok: KEL, acuan: 'F-4C Phantom II Bob Pardo, 10 Maret 1967 (dari stok jet-serbaguna-dua-awak-67; letak kerusakan perkiraan)', tahun: 1967, halus: 28, lukis: { keluarga: 'udara', px: 2048 } }, K => {
+  jetRusak(K, 637, 1);
+  hancur(K, { kena: /^(mulutr|mulutr_k0|mulutr_k1)$/, pusat: [1.27, 4.25, 1.95], r: .24, g: [.8, 1.5, 1], hangus: 2.1, benih: 33, arah: [1, 0, -.1], sobek: 12, warna: '#201e1c', pelat: '#8b8f8c' });
+  K.isi.forEach(q => { if (/^noselr(_celah|_inti)?$/.test(q.nama)) q.bahan = JELAGA; });
+  K.titik.api = [[.6, 1.78, -6.65, 'nosel kiri'], [1.35, 1.95, -4.2, 'lubang di sisi mesin']]; K.titik.kaca = [[0, 2.9, 5.8, 'tempat kait bersandar']];
+});
+
+/* ================= 4. MEDALI DALAM KOTAK ================= */
+// 16 × 22 cm; medali bundar polos (tanpa bintang, tulisan, atau lambang). r_tutup: 0 = terbuka tegak, 1,87 = tertutup.
+buat('medali-kotak-beludru', { nama: 'Medali polos dalam kotak beludru', kelompok: KEL, acuan: 'Kotak penyimpan medali umum, bentuk umum', tahun: 1989, halus: 40, lukis: { px: 1024, lepas: 'tutup' } }, K => {
+  const S = 10, KULIT_BIRU = M('leather', hex('#20283a'), .55), BELUDRU = M('canvas', hex('#3a1420'), .98), SATIN = M('canvas', hex('#d9d3c2'), .7), PERAK = M('chrome', hex('#b9bcbe'), .3, .85), k = b => `(${b}) | scale(${1 / S})`, T = (n, b, m) => K.add(n, k(b), m);
+  T('dasar', `${kotak(1.6, 2.2, .32, 0, 0, .16, .05)} | cut(${kotak(1.46, 2.06, .4, 0, 0, .28, .03)})`, KULIT_BIRU); T('alas', `${bantal(1.45, 2.05, .2, 0, 0, .15, 0, .06)} | cut(${silinder(.43, .1, 0, -.42, .26, 'z', 48)})`, BELUDRU); T('pita_tepi', `${kotak(1.52, 2.12, .02, 0, 0, .315, .01)} | cut(${kotak(1.44, 2.04, .1, 0, 0, .3)})`, M('brass', hex('#b8954c'), .35, .7));
+  T('medali', gab([`revolve([(0,0),(.4,0),(.415,.012),(.415,.045),(.395,.058),(.36,.046),(.33,.04),(.3,.052),(0,.062)], segs=64) | move(0,-.42,.225)`, silinder(.035, .05, 0, .01, .25, 'z', 18)]), PERAK); T('medali_cincin', `torus(.075,.013,segs=32,rings=10) | move(0,.06,.262)`, PERAK);
+  T('pita', `sheet([${[[.06, .11], [.16, .19], [.34, .3], [.78, .3]].map(([y, w]) => `[(${-w},${y},.268),(0,${y},.276),(${w},${y},.268)]`).join(',')}], t=.018)`, M('canvas', hex('#8f8a78'), .85)); [-1, 1].forEach(s => T('pita_strip', `sheet([${[[.34, .3], [.78, .3]].map(([y, w]) => `[(${s * w * .55 - .035},${y},.284),(${s * w * .55 + .035},${y},.284)]`).join(',')}], t=.008)`, M('canvas', hex('#e4e0d2'), .85))); T('peniti', gab([kotak(.64, .06, .03, 0, .8, .275, .01), pipa([[-.28, .8, .3], [.28, .8, .3]], .012)]), PERAK);
+  // tutup digambar tegak, engsel di sisi belakang (y = +1,1)
+  const mir = ` | rot(-107,0,0) | move(0,1.12,.34)`; T('r_tutup_kulit', `${kotak(1.6, 2.2, .26, 0, -1.1, .13, .05)} | cut(${kotak(1.46, 2.06, .3, 0, -1.1, .06, .03)})${mir}`, KULIT_BIRU); T('r_tutup_satin', `${bantal(1.45, 2.05, .1, 0, -1.1, .15, 0, .06)}${mir}`, SATIN);
+  T('engsel', gab([-.45, .45].map(x => silinder(.03, .24, x, 1.12, .33, 'x', 16))), PERAK); T('kancing', kotak(.16, .04, .08, 0, -1.11, .25, .01), PERAK);
+  K.poros.tutup = [0, .034, -.112]; K.gerak.tutup = ['x', 0, 1.87];
 });
 if (import.meta.url === `file://${process.argv[1]}`) tulisCerita('kit-phantom.mjs', ASET);

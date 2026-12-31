@@ -134,5 +134,24 @@ export function kacaDepan(K, nama, { A, B, busur, a0 = 2, a1 = 70, r = .014, war
   K.add(nama + '_busur', pipaH(deret(a0, 180 - a0, 27).map(busur), r * 1.35, 10), warna);
   K.add(nama + '_atap', `sheet([${[0, 1].map(u => `[${deret(0, 1, 9).map(t => { const b = busur(a1 + (180 - 2 * a1) * t), a = [B[0] * (1 - 2 * t), B[1], B[2]]; return t3(a.map((v, i) => v * (1 - u) + b[i] * u)); }).join(',')}]`).join(',')}], t=.009)`, warna);
   /** titik di kaca tengah: u −1..1, v 0 bawah..1 atas, d = jarak ke arah pilot */
-  return (u, v, d = 0) => { const q = L(v), n = [0, A[2] - B[2], B[1] - A[1]], p = Math.hypot(...n); return [u * q[0], q[1] - n[1] / p * d, q[2] - n[2] / p * d]; };
+  const di = (u, v, d = 0) => { const q = L(v), n = [0, A[2] - B[2], B[1] - A[1]], p = Math.hypot(...n); return [u * q[0], q[1] - n[1] / p * d, q[2] - n[2] / p * d]; };
+  /** titik di kaca samping: s sisi ±1, u 0 tepi kaca tengah..1 busur, v 0 bawah..1 atas */ di.sisi = sisi; return di;
+}
+/** dasar kokpit pemburu satu awak bermesin bundar: kulit, lantai, kaca depan, kanopi geser, punggung, kursi, tongkat, pedal, konsol, tudung, hidung, sayap dekat. Papan jam ditambah kit masing-masing.
+    st = penampang kabin; depan = { A, B, y, w, h } (lihat kacaDepan; busur di y); kanopi = penampang; hidung = penampang badan(); sayap = stasiun sayapDekat. → { kaca, busur, zs } */
+export function dasarPemburu(K, { zs = 1.0, st, dalam, tua, luar, gading, depan: D, kanopi, punggung, hidung, sayap: S, rel = [2, 48, 90, 132, 178], rk = .013, kursi: ks = [0, .2, .52], lebarKursi = .42, yPedal = -.62, konsol = .405, buka = -.75 }) {
+  const w0 = st[1][1]; kabin(K, { st, dalam, luar, gading });
+  K.add('lantai', gab([...[-1, 1].map(s => kotak(.17, 1.1, .02, s * .13, -.2, .14, .004)), kotak(.56, .5, .015, 0, .35, .13, .004)]), ALU); K.add('ambang', gab([-1, 1].map(s => pipaH(st.map(q => [s * q[1], q[0], zs]), .019, 8))), tua);
+  const busur = a => titikCincin([D.y, D.w, D.h, zs + .01, .82], a), kaca = kacaDepan(K, 'depan', { A: D.A, B: D.B, busur, warna: tua, r: .013 });
+  K.add('dek_depan', `sheet([${[st[0][0] - .06, st[0][0] + .12, st[0][0] + .26, -.56].map(y => `[${deret(-1, 1, 13).map(k => `(${f(k * (w0 + .015))},${f(y)},${f(zs + .005 + .06 * (1 - k * k))})`).join(',')}]`).join(',')}], t=.012)`, luar);
+  K.add('tudung', `sheet([${[-.8, -.68, -.55].map((y, i) => `[${deret(-1, 1, 13).map(k => `(${f(k * (w0 - .035))},${y},${f(zs - .018 + .05 * (1 - k * k) - .002 * i)})`).join(',')}]`).join(',')}], t=.012)`, KUSUT); K.add('tudung_tepi', pipaH(deret(-1, 1, 13).map(k => [k * (w0 - .035), -.55, zs - .022 + .05 * (1 - k * k)]), .009, 8), KARET);
+  kacaCincin(K, 'r_kanopi', { st: kanopi, a0: 2, a1: 178, rel, r: rk, warna: tua }); const k0 = kanopi[0], zp = zs + .01 + k0[2]; K.add('r_kanopi_pegangan', gab([pipaH([[-.1, k0[0] + .02, zp - .03], [-.1, k0[0] + .05, zp - .07], [.1, k0[0] + .05, zp - .07], [.1, k0[0] + .02, zp - .03]], .009, 8), ...[-1, 1].map(s => kotak(.02, .09, .035, s * (k0[1] - .015), k0[0] + .1, zs + .05, .006))]), CAT('#8b2f27', .55)); K.poros.kanopi = [0, 0, 0]; K.gerak.kanopi = ['pz', buka, 0];
+  K.add('rel_kanopi', gab([-1, 1].map(s => kotak(.018, 1.7, .02, s * (w0 - .02), .45, zs + .008, .004))), ALU);
+  if (punggung) { K.add('punggung', kulitCincin(punggung.map(([y, w, h]) => [y, w, h, zs, .84]), 0, 180, .014, 21), luar); const [y, w, h] = punggung[0]; K.add('sekat_atas', `extrude2d(${P2(deret(0, 180, 21).map(a => { const [x, , z] = titikCincin([0, w - .004, h - .004, zs, .84], a); return [x, z]; }))}, z0=${f(-y - .03)}, z1=${f(-y - .01)}) | rot(90,0,0)`, dalam); }
+  K.add('sandar_kepala', bantal(.19, .15, .08, 0, ks[1] + .33, 1.31, 84), CAT('#4a3a2c', .8)); kursi(K, 'pilot', ks, { w: lebarKursi, sandar: .68, warna: dalam }); tongkat(K, 'tongkat', [0, -.18, .14], .56); pedal(K, '', 0, yPedal, .1, .15);
+  K.add('konsol', gab([-1, 1].map(s => kotak(.115, .95, .28, s * konsol, -.02, .65, .02))), dalam); K.add('konsol_atas', gab([-1, 1].map(s => kotak(.095, .42, .012, s * konsol, .17, .797, .003))), KUSUT); K.add('konsol_kenop', gab([-1, 1].flatMap(s => deret(.02, .32, 5).map(y => silinder(.013, .02, s * konsol, y, .81, 'z', 16)))), HITAM);
+  K.add('selang_oksigen', luwes([[-konsol, .3, .7], [-.33, .34, .82], [-.25, .3, .78], [-.2, .32, .66]], .014, .03), KARET); K.add('pipa_dinding', gab([[1, .84, .008], [1, .5, .011], [-1, .5, .01], [-1, .42, .008]].map(([s, z, r]) => pipaH(st.map(q => { const c = Math.sqrt(Math.max(.1, 1 - ((zs - z) / q[2]) ** 2)); return [s * q[1] * Math.min(.97, c ** (q[4] ?? 1) * .97), q[0] + (q === st[0] ? .03 : q === st.at(-1) ? -.03 : 0), z]; }), r, 6))), ALU);
+  K.add('hidung', badan(hidung, { n: 2, seg: 44 }), luar); sayapDekat(K, S, luar);
+  K.titik.duduk = [[0, +(ks[2] + .04).toFixed(2), +(.03 - ks[1]).toFixed(2), Math.PI, 'pilot']]; K.titik.kamera = [[0, 1.26, -.28, 0, .98, 1], [.3, 1.35, -.38, -.1, .9, .8], [0, 1.3, .3, 0, 1.2, -.6]];
+  return { kaca, busur, zs };
 }

@@ -1,5 +1,6 @@
 // Alat pesawat patah untuk kit udara 063–077: membagi pesawat stok jadi beberapa keping, lalu tiap keping dipindah dan dimiringkan sendiri.
 // Stoknya digambar ulang lewat ASET[kunci].buat(K) supaya tiap bagian masih bisa dipotong; berkas stok tidak disentuh.
+import fs from 'node:fs';
 import { gab, acak, pipa, deret, f, P } from './alat-cerita.mjs';
 import { kump } from './alat-kokpit.mjs';
 const RD = Math.PI / 180;
@@ -8,6 +9,19 @@ export const gerakan = (p, [rx = 0, ry = 0, rz = 0] = [], d = [0, 0, 0]) => ({
   op: `move${P(...p.map(v => -v))} | rot${P(rx, ry, rz)} | move${P(...p.map((v, i) => v + d[i]))}`,
   titik: q => { let [x, y, z] = q.map((v, i) => v - p[i]); const u = (a, b, w) => [a * Math.cos(w * RD) - b * Math.sin(w * RD), a * Math.sin(w * RD) + b * Math.cos(w * RD)]; [y, z] = u(y, z, rx); [z, x] = u(z, x, ry); [x, y] = u(x, y, rz); return [x, y, z].map((v, i) => v + p[i] + d[i]); },
 });
+/** baca .forma aset stok jadi isi K yang masih bisa dipotong (untuk stok yang tidak punya ASET[kunci].buat). buang = regex nama yang dilewati; data = DATA kunci itu */
+export function bacaStok(K, kunci, { buang = /^$/, data } = {}) {
+  const tiga = t => [...t.matchAll(/\(([^)]*)\)/g)].map(m => m[1].split(',').map(Number));
+  fs.readFileSync(new URL(`../../assets/forma/src/${kunci}.forma`, import.meta.url), 'utf8').split('\n').forEach(b => {
+    const m = b.match(/^([a-zA-Z_0-9]+) = (.*)$/); if (!m) return; const [, nama, isi] = m;
+    if (nama[0] === '_') return K.isi.push({ temp: b }); if (buang.test(nama)) return;
+    const i = isi.lastIndexOf(' | mat('), ulang = isi.startsWith('inst('); if (i < 0) throw new Error('tanpa mat: ' + nama);
+    if (!ulang) return K.isi.push({ nama: K.unik(nama), bentuk: isi.slice(0, i), bahan: isi.slice(i + 3) });
+    const e = isi.slice(i).match(/^ \| (mat\(.*?metallic=[\d.]+[^)]*\)), at=\[(.*?)\](?:, rot=\[(.*?)\])?, name=/); if (!e) throw new Error('inst aneh: ' + nama);
+    const titik = tiga(e[2]), r = e[3] && tiga(e[3]); K.isi.push({ nama: K.unik(nama), bentuk: isi.slice(5, i), bahan: e[1], titik, putar: r && titik.map((_, k) => r[k % r.length]) });
+  });
+  if (data) for (const q of ['poros', 'gerak', 'anak', 'titik']) K[q] = { ...K[q], ...structuredClone(data[q] || {}) };
+}
 /** rentang angka penampang loft (untuk tahu bagian itu sampai mana) */
 export const rentangLoft = b => { const L = [...b.matchAll(/\((-?[\d.]+),\[\(/g)].map(m => +m[1]); return [Math.min(...L), Math.max(...L)]; };
 /** bidang robek bergerigi: badan padat di sisi `arah` dari letak `di` pada sumbu 'x' atau 'y'. Dipakai cut() untuk satu keping dan intersect() untuk keping lain */

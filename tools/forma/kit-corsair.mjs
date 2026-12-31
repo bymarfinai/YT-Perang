@@ -1,10 +1,10 @@
 #!/usr/bin/env node
-// Kit episode 072 (Hudner dan Brown, Korea Utara, 4 Desember 1950): pesawat bersayap camar yang patah di salju.
+// Kit episode 072 (Hudner dan Brown, Korea Utara, 4 Desember 1950): pesawat bersayap camar yang patah di salju, yang mendarat perut, kokpitnya, dan kapak kecil.
 // Bentuk dari stok pemburu-sayap-camar-43 (stoknya tidak diubah). Pakai: node tools/forma/kit-corsair.mjs [kunci…]
 // Hidung −y, z atas, meter; permukaan salju di z = 0. Tanpa lambang, nomor, atau tulisan.
 import { pabrikCerita, tulisCerita, hancur, acak, gunung, lembar, kotak, silinder, bola, pipa, deret, CAT, M, hex, HITAM, BESI, f } from './alat-cerita.mjs';
 import { ASET as BALING2 } from './kit-alut-baling-2.mjs';
-import { badan, luwes, pipaH, kump } from './alat-kokpit.mjs';
+import { badan, luwes, pipaH, kump, gab, dasarPemburu, panel, jamGerak, kotakGas, rodaTrim, radio, bidikPantul, KUSUT } from './alat-kokpit.mjs';
 import { gerakan, bidangRobek, pecahKeping, pelatRobek, selubungKusut, rentangLoft } from './alat-bangkai.mjs';
 export const DATA = {}, ASET = {};
 const buat = pabrikCerita(ASET, DATA), KEL = '072 Hudner dan Brown', STOK = 'pemburu-sayap-camar-43';
@@ -14,6 +14,8 @@ const Z = 2.42, SALJU = M('plaster', hex('#eef2f5'), .95), PRIMER = CAT('#6d7650
 const BADAN = [[-2.2, .63, .63, .65, Z], [-1.2, .62, .62, .68, Z], [.2, .56, .58, .66, Z], [1.4, .48, .6, .6, Z], [2.3, .42, .62, .54, Z], [3.6, .29, .44, .38, Z + .04], [5.1, .12, .24, .18, Z + .1]];
 const cincin = (y, d = 0) => { const i = Math.max(0, BADAN.findIndex((q, k) => k < BADAN.length - 1 && y <= BADAN[k + 1][0])), a = BADAN[i], b = BADAN[i + 1], q = a.map((v, k) => v + (b[k] - v) * (y - a[0]) / (b[0] - a[0])); return s => { const c = Math.cos(s * Math.PI / 180), t = Math.sin(s * Math.PI / 180); return [(q[1] + d) * c, y, q[4] + ((t > 0 ? q[2] : q[3]) + d) * t]; }; };
 
+/** bilah baling-baling tertekuk: sudut a, panjang pj, tekuk ke belakang, puntir */
+export const bilah = (a, pj, tekuk, puntir, kp) => { const c = Math.cos(a * Math.PI / 180), s = Math.sin(a * Math.PI / 180); return deret(0, 1, 13).map(t => { const r = .15 + (pj - .15) * t, w = [.09, .17, .185, .18, .15, .07][Math.min(5, Math.floor(t * 5.99))] * (t > .93 ? .75 : 1), pi = (62 - 46 * t + puntir * t * t) * Math.PI / 180, y = -3.44 + tekuk * t ** 2.4, rr = r - Math.abs(tekuk) * .35 * t ** 3; return [-1, 0, 1].map(k => { const u = k * w * Math.cos(pi), v = -k * w * Math.sin(pi); return [s * rr + c * u, y + v, Z + c * rr - s * u]; }); }); };
 /* ================= 1. PATAH DI SALJU ================= */
 // Pesawat Jesse Brown: jatuh roda terlipat di lereng. Mesin lepas dan melintir ke samping, badan penyok di kokpit (kakinya terjepit di situ), ekor tertekuk, ujung sayap kiri lepas.
 // Yang pasti: hidung patah, berasap, badan penyok di dekat papan alat. Letak tepat patahan ekor dan sayap perkiraan.
@@ -40,7 +42,6 @@ buat('pemburu-sayap-camar-patah-50', { nama: 'Pesawat sayap camar patah di salju
   tambah('mesin', 'pipa_buang', kump(deret(200, 340, 6).map(a => { const c = Math.cos(a / 57.3), s = Math.sin(a / 57.3); return pipaH([[c * .3, -2.5, Z + s * .3], [c * .47, -2.25, Z + s * .47], [c * .5, -1.95, Z + s * .5]], .036, 12); })), CAT('#6b4a38', .7, .4));
   tambah('mesin', 'pelat_robek_mesin', pelatRobek(cincin(-1.7), [0, 1, 0], [0, -1.7, Z], { n: 17, panjang: .24, buka: .7, benih: 9, boleh: .8 }), PELAT);
   // baling-baling: tiga bilah tertekuk ke belakang, satu ujungnya patah
-  const bilah = (a, pj, tekuk, puntir, kp) => { const c = Math.cos(a * Math.PI / 180), s = Math.sin(a * Math.PI / 180); return deret(0, 1, 13).map(t => { const r = .15 + (pj - .15) * t, w = [.09, .17, .185, .18, .15, .07][Math.min(5, Math.floor(t * 5.99))] * (t > .93 ? .75 : 1), pi = (62 - 46 * t + puntir * t * t) * Math.PI / 180, y = -3.44 + tekuk * t ** 2.4, rr = r - Math.abs(tekuk) * .35 * t ** 3; return [-1, 0, 1].map(k => { const u = k * w * Math.cos(pi), v = -k * w * Math.sin(pi); return [s * rr + c * u, y + v, Z + c * rr - s * u]; }); }); };
   const BL = [[28, 2.0, 1.15, 30], [148, 2.0, .95, -20], [268, 1.35, .35, 15]]; BL.forEach(([a, p, t, u], i) => { const B = bilah(a, p, t, u); tambah('mesin', 'bilah', `sheet([${B.map(b => `[${b.map(q => `(${q.map(f).join(',')})`).join(',')}]`).join(',')}], t=.034)`, CAT('#1f2123', .55, .3)); if (i < 2) tambah('mesin', 'bilah_ujung', `sheet([${B.slice(-2).map(b => `[${b.map(q => `(${q.map(f).join(',')})`).join(',')}]`).join(',')}], t=.038)`, CAT('#d8b12f', .6)); }); 
   // bekas patah sayap kiri: tiang penyangga, rusuk, pelat robek di kedua sisi
   const sy = [-.98, 1.35], zs = 1.6, sayapC = (x, lebar) => a => { const c = Math.cos(a / 57.3), s = Math.sin(a / 57.3), y = sy[0] + (sy[1] - sy[0]) * (.5 + .5 * c); return [x, y, zs + s * .14 * lebar * Math.sqrt(Math.max(.08, 1 - ((y - .0) / 1.45) ** 2))]; };
@@ -76,5 +77,49 @@ const NOL = T([0, -1.62, Z + .45]), hangus = (kena, k, benih, warna) => hancur(K
   // titik adegan
   const e = p => { const [x, y, z] = T(p); return [x, z, -y].map(v => +v.toFixed(2)); }; K.poros = Object.fromEntries(Object.entries(K.poros).filter(([k]) => /^(kanopi|salju)$/.test(k))); K.gerak = { kanopi: K.gerak.kanopi }; K.anak = {};
   K.titik = { duduk: (K.titik.duduk || []).slice(0, 1).map(([x, y, z, ...s]) => [...e([x, -z, y]), ...s]), asap: [e([0, -1.6, Z + .5])], api: [e([.1, -1.5, Z + .2])], berdiri: [[1.35, .1, -.55, -1.57, 'penolong di sisi kanan kokpit'], [1.5, .2, 1.1, -1.9, 'penolong kedua']] };
+});
+/* ================= 2. MENDARAT PERUT DI SALJU ================= */
+// Pesawat Tom Hudner: sengaja didaratkan dengan perut, roda terlipat. Utuh, tapi semua bilah tertekuk ke belakang dan perut mesin penyok.
+// Part: r_kanopi (pz 0..−0,55 = terbuka), r_salju (gundukan; sembunyikan kalau medan adegan sudah punya).
+buat('pemburu-sayap-camar-perut-50', { nama: 'Pesawat sayap camar mendarat perut', kelompok: KEL, acuan: 'F4U-4 Corsair Tom Hudner, Chosin 1950 (dari pesawat stok F4U-1A)', tahun: 1950, halus: 30, lukis: { keluarga: 'udara', px: 2048, bagian: { salju: { pola: 'polos' }, bilah: { pola: 'polos' }, badan_garis: { pola: 'polos' }, badan_panel: { pola: 'polos' }, kanopi: { aus: -2 } } } }, K => {
+  BALING2[STOK].buat(K); K.isi = K.isi.filter(q => q.temp || !/^(kaki_|r_f[lr]_|r_rc_|sumur|kait|r_baling_bilah|r_baling_ujung|mesin_sirip)/.test(q.nama));
+  [[12, 2.02, .8, 24], [132, 2.02, 1.02, -16], [252, 1.92, .9, 20]].forEach(([a, p, t, u]) => { const B = bilah(a, p, t, u), b2 = L => `[${L.map(b => `[${b.map(q => `(${q.map(f).join(',')})`).join(',')}]`).join(',')}]`; K.add('bilah', `sheet(${b2(B)}, t=.034)`, CAT('#1f2123', .55, .3)); K.add('bilah_ujung', `sheet(${b2(B.slice(-2))}, t=.038)`, CAT('#d8b12f', .6)); });
+  hancur(K, { kena: /^mesin_(cowling|badan|kulit)/, pusat: [.1, -2.95, Z - .69], r: .2, g: [1.9, 1.3, .6], hangus: 1.25, benih: 24, arah: [0, 0, -1], sobek: 9, isi: false, warna: '#2b3440', pelat: '#8d9294' });
+  const G = gerakan([0, 0, Z], [2.2, 0, 0], [0, 0, -1.5]); pecahKeping(K, { u: { gerak: G, pilih: () => true } }, { tetap: /^r_kanopi_/ });
+  K.isi.forEach(q => { if (q.nama) q.nama = q.nama.replace(/_u$/, ''); });
+  // salju: alur seret panjang di belakang, gundukan di depan hidung dan siku sayap
+  const tinggi = (x, y) => { const tepi = Math.max(0, 1 - Math.max(0, Math.hypot(x / 7.4, (y - 1.4) / 8.4) - .74) / .26), siku = Math.exp(-(((Math.abs(x) - 2.1) / .75) ** 2)) * Math.exp(-(((y + 1.45) / .5) ** 2)) * .34, hid = .42 * Math.exp(-((x / 1.05) ** 2) - (((y + 3.95) / .6) ** 2)), alur = (y > 1.2 ? 1 : 0) * (-.14 * Math.exp(-((x / .6) ** 2)) + .16 * (Math.exp(-(((x - .95) / .28) ** 2)) + Math.exp(-(((x + .95) / .28) ** 2))) - .1 * Math.exp(-(((Math.abs(x) - 2.1) / .4) ** 2)) + .08 * Math.exp(-(((Math.abs(x) - 2.75) / .22) ** 2))); return tepi * (.1 + siku + hid + alur + .07 * gunung(x * .8 + 3, y * .8, 4, 81) + .035 * gunung(x * 2.7, y * 2.7, 3, 9)) - .16 * (1 - tepi); };
+  K.add('r_salju_gundukan', lembar(76, 84, (u, v) => { const a = 2 * u - 1, b = 2 * v - 1, x = 7.3 * a * Math.sqrt(1 - b * b / 2), y = 1.4 + 8.3 * b * Math.sqrt(1 - a * a / 2); return [x, y, tinggi(x, y)]; }, .05), SALJU); K.poros.salju = [0, 0, 0];
+  const Q = acak(74), GP = deret(0, 1, 40).map((_, i) => { const x = i % 2 ? (Q() - .5) * 2.6 : (Q() > .5 ? 1 : -1) * (2.1 + (Q() - .5) * 1.4), y = i % 2 ? -3.4 - 1.1 * Q() : -1.3 - .9 * Q(); return [x, y, tinggi(x, y) + .03]; }); [0, 1, 2].forEach(k => K.ulang('r_salju_bongkah', `icosphere(${[.07, .11, .17][k]},subdiv=2) | deform("noise",amount=${[.03, .05, .07][k]},scale=${[14, 9, 6][k]},octaves=2,seed=${k + 3}) | scale(1,1,.75)`, GP.filter((_, i) => i % 3 === k), SALJU));
+  const e = p => { const [x, y, z] = G.titik(p); return [x, z, -y].map(v => +v.toFixed(2)); }; K.poros = Object.fromEntries(Object.entries(K.poros).filter(([k]) => /^(kanopi|salju)$/.test(k))); K.gerak = { kanopi: K.gerak.kanopi }; K.anak = {};
+  K.titik = { duduk: (K.titik.duduk || []).slice(0, 1).map(([x, y, z, ...s]) => [...e([x, -z, y]), ...s]), berdiri: [[1.4, .1, -1.6, -1.57, 'turun dari kokpit']] };
+});
+
+/* ================= 3. KOKPIT ================= */
+// Hidung panjang menutup pandangan ke depan; sayap menekuk ke bawah di kiri kanan. Jarum ketinggian dan bensin bisa digerakkan.
+buat('kokpit-pemburu-camar-50', { nama: 'Kokpit pemburu sayap camar', kelompok: KEL, acuan: 'Kokpit F4U-4 Corsair (letak jam perkiraan)', tahun: 1950, halus: 32, buka: ['luar'], lukis: { keluarga: 'udara', px: 2048, lepas: 'kanopi|tongkat|pedal|bensin|tinggi|gas', bagian: { tudung: { aus: -2 }, ...Object.fromEntries('panel panel_tepi panel_bawah panel_bawah_tepi panel_sakelar panel_bawah_sakelar bidik gas1_gagang gas2_gagang gas3_gagang gas_kotak tudung_tepi konsol_atas konsol_kenop radio_a'.split(' ').map(k => [k, { pola: 'polos' }])) } } }, K => {
+  const BIRU = CAT('#26303e', .62), DLM = CAT('#5c6852', .72), TUA = CAT('#2e3a36', .7);
+  dasarPemburu(K, { st: [[-.95, .48, .82, 1, .75], [-.5, .485, .86, 1, .75], [.1, .485, .88, 1, .75], [.65, .465, .86, 1, .75], [1.0, .44, .84, 1, .78]], dalam: DLM, tua: TUA, luar: BIRU, gading: [-.7, -.3, .1, .5, .85],
+    depan: { A: [.17, -.9, 1.05], B: [.13, -.42, 1.47], y: -.36, w: .455, h: .49 }, kanopi: [[-.345, .455, .488, 1.01, .82], [0, .465, .535, 1.01, .82], [.4, .46, .53, 1.01, .82], [.72, .44, .47, 1.01, .84]], rel: [2, 60, 120, 178],
+    punggung: [[.75, .44, .47], [1.2, .4, .45], [1.9, .31, .36], [2.8, .2, .24], [3.4, .12, .16]], hidung: [[-4.62, .5, .5, .5, .48], [-4.5, .63, .63, .63, .48], [-3.6, .66, .66, .66, .48], [-2.5, .62, .62, .68, .48], [-1.6, .58, .6, .68, .47], [-.94, .5, .56, .68, .47]], sayap: [[.4, -2.5, 2.72, .3, .17], [1.2, -2.47, 2.68, -.05, .17], [2.1, -2.41, 2.6, -.37, .16], [2.6, -2.36, 2.48, -.32, .155], [4.6, -2.1, 1.95, .02, .12]] });
+  K.add('sayap_garis', gab([-1, 1].map(s => pipaH([[s * 2.62, -2.33, -.12], [s * 2.62, -1.6, -.07], [s * 2.62, -.6, -.2], [s * 2.62, .05, -.31]], .006, 5))), KUSUT);
+  const y = -.62; panel(K, 'panel', { y, tepi: [[-.38, .5], [.38, .5], [.44, .62], [.44, .86], [.29, .975], [-.29, .975], [-.44, .86], [-.44, .62]], jam: [[.12, .88, .052, -40], [0, .885, .056, 0], [-.12, .88, .052, 95], [.12, .755, .052, 10], [0, .755, .056, -95], [-.12, .755, .052, 45], [-.36, .72, .04, 60], [.36, .72, .04, 15], [.36, .82, .042, -70], [-.27, .69, .042, 120], [.07, .635, .04, 80], [-.04, .635, .04, 5], [-.15, .635, .04, -60], [.18, .635, .04, 33], [.29, .635, .038, -20], [-.36, .63, .036, 30]], sakelar: deret(-.3, .3, 11).map(x => [x, .54]) });
+  jamGerak(K, 'tinggi', [.25, y + .006, .845], .057, { jenis: 'tinggi' }); jamGerak(K, 'bensin', [-.26, y + .006, .845], .057, { jenis: 'bensin' });
+  panel(K, 'panel_bawah', { y: -.57, tepi: [[-.15, .3], [.15, .3], [.15, .48], [-.15, .48]], jam: [[-.08, .42, .034, 20], [0, .42, .034, -20], [.08, .42, .034, 70]], sakelar: deret(-.12, .12, 7).map(x => [x, .34]) });
+  bidikPantul(K, [0, -.68, 1.085]); kotakGas(K, 'gas', [.39, -.2, .82], { l: .26 }); rodaTrim(K, 'trim', [.335, .1, .72], .07); rodaTrim(K, 'trim2', [.335, .28, .72], .055); radio(K, 'a', [-.39, .15, .85], [.1, .24, .1], '1');
+});
+
+/* ================= 4. KAPAK KECIL ================= */
+// 38 cm, titik asal di genggaman (13 cm dari ujung gagang); kepala ke z atas, mata ke −y.
+buat('kapak-kecil-darurat', { nama: 'Kapak kecil darurat', kelompok: KEL, acuan: 'Kapak darurat kabin, bentuk umum', tahun: 1945, halus: 40, lukis: { px: 1024 } }, K => {
+  const S = 10, k = b => `(${b}) | scale(${1 / S})`, KAYU = M('wood', hex('#a5794a'), .6), BAJA = CAT('#5a5f61', .45, .7);
+  const st = [[-1.3, .12, .2, -.13], [-1.24, .15, .25, -.13], [-1.05, .14, .23, -.08], [-.75, .118, .17, .02], [-.2, .115, .16, .09], [.45, .11, .152, .08], [1.1, .108, .152, .03], [1.7, .105, .16, .02], [2.45, .1, .17, .02]];
+  K.add('gagang', k(`loft([${st.map(([z, a, b, y]) => `(${z},[${deret(0, 345, 24).map(q => `(${f(a * Math.cos(q / 57.2958))},${f(y + b * Math.sin(q / 57.2958))})`).join(',')}])`).join(',')}])`), KAYU);
+  // kepala: penampang samping di bidang (y, z), ditebalkan di x lalu dipipihkan ke arah mata
+  const sisi = [[.34, 1.93, 2.33, .15], [.12, 1.9, 2.36, .17], [-.2, 1.9, 2.36, .165], [-.5, 1.84, 2.38, .115], [-.85, 1.72, 2.44, .065], [-1.12, 1.6, 2.5, .012]];
+  K.add('kepala', k(`loft([${sisi.map(([y, a, b, t]) => `(${f(-y)},[(${t},${a}),(${t},${b}),(${-t},${b}),(${-t},${a})])`).sort((a, b) => parseFloat(a.slice(1)) - parseFloat(b.slice(1))).join(',')}]) | rot(90,0,0) | cut(loft([(1.5,[${deret(0, 345, 24).map(q => `(${f(.1 * Math.cos(q / 57.2958))},${f(.02 + .15 * Math.sin(q / 57.2958))})`).join(',')}]),(2.7,[${deret(0, 345, 24).map(q => `(${f(.1 * Math.cos(q / 57.2958))},${f(.02 + .15 * Math.sin(q / 57.2958))})`).join(',')}])]))`), BAJA);
+  const mata = [[-.86, 1.717, 2.443, .066], [-1.122, 1.597, 2.503, .014]]; K.add('mata', k(`loft([${mata.map(([y, a, b, t]) => `(${f(-y)},[(${t},${a}),(${t},${b}),(${-t},${b}),(${-t},${a})])`).join(',')}]) | rot(90,0,0)`), CAT('#aeb3b4', .28, .8));
+  K.add('punggung_palu', k(kotak(.3, .16, .4, 0, .41, 2.13, .05)), BAJA); K.add('baji', k(kotak(.03, .22, .03, 0, .02, 2.45)), CAT('#7d8283', .4, .7));
+  K.titik.pegang = [[0, 0, 0]];
 });
 if (import.meta.url === `file://${process.argv[1]}`) tulisCerita('kit-corsair.mjs', ASET);
