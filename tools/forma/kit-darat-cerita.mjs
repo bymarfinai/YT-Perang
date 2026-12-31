@@ -1,19 +1,19 @@
 #!/usr/bin/env node
-// Kit batch DARAT episode 066–076: lubang perlindungan bersalju, bangunan pos lembah. Kunci dinamai menurut bendanya, dipakai bersama.
+// Kit batch DARAT episode 066–076: lubang perlindungan bersalju, bangunan pos lembah (utuh dan hangus), lembah curam. Benda lainnya: kit-darat-benda.mjs. Kunci dinamai menurut bendanya, dipakai bersama.
 // Alat: alat-cerita.mjs + kelas Kapal (bisa menyalin dengan skala). Pakai: node tools/forma/kit-darat-cerita.mjs [kunci…]
 // Depan −y, tanah z = 0, meter ukuran asli. Tanpa tulisan, lambang, angka, atau bendera.
 import { pabrikCerita, tulisCerita, gab, pipaH, luwes, acak, gunung, lembar, kotak, silinder, bola, pipa, deret, lingkar, CAT, M, hex, HITAM, BESI, f, P } from './alat-cerita.mjs';
 import { Kapal } from './kit-alut-laut.mjs';
 export const DATA = {}, ASET = {};
 const buat = pabrikCerita(ASET, DATA);
-const P2 = L => `[${L.map(([a, b]) => `(${f(a)},${f(b)})`).join(',')}]`;
-const kelompok = L => `[${L.join(',')}]`;                       // banyak keping jadi satu bagian, tanpa digabung
-const jepit = (x, a, b) => Math.min(b, Math.max(a, x));
-const mulus = (a, b, x) => { const t = jepit((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+export const P2 = L => `[${L.map(([a, b]) => `(${f(a)},${f(b)})`).join(',')}]`;
+export const kelompok = L => `[${L.join(',')}]`;                       // banyak keping jadi satu bagian, tanpa digabung
+export const jepit = (x, a, b) => Math.min(b, Math.max(a, x));
+export const mulus = (a, b, x) => { const t = jepit((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 
 /* ================= ALAT BERSAMA ================= */
 /** kayu gelondong sepanjang L di sumbu z (tengah di 0): sedikit bengkok, meruncing, permukaan tidak bulat sempurna */
-const gelondong = (L, r, benih = 1, { tirus = .14, seg = 18, n = 6 } = {}) => {
+export const gelondong = (L, r, benih = 1, { tirus = .14, seg = 18, n = 6 } = {}) => {
   const R = acak(benih * 57), bx = (R() - .5) * .05 * L, by = (R() - .5) * .05 * L, a0 = R() * 6;
   return `loft([${deret(0, 1, n).map(t => {
     const q = r * (1 + tirus * (.5 - t)), k = 4 * t * (1 - t);
@@ -21,12 +21,12 @@ const gelondong = (L, r, benih = 1, { tirus = .14, seg = 18, n = 6 } = {}) => {
   }).join(',')}])`;
 };
 /** potongan kayu terang di kedua ujung gelondong */
-const ujungKayu = (L, r, tirus = .14) => gab([-1, 1].map(s => silinder(r * (1 - s * tirus / 2) * .9, .02, 0, 0, s * L / 2, 'z', 18)));
+export const ujungKayu = (L, r, tirus = .14) => gab([-1, 1].map(s => silinder(r * (1 - s * tirus / 2) * .9, .02, 0, 0, s * L / 2, 'z', 18)));
 /** karung pasir terisi, terletak di z = 0, panjang di x */
-const karungPasir = (p = .62, l = .36, t = .17) => `${bola(p * .57, l * .66, t * .78, 0, 0, t / 2)} | intersect(${kotak(p * .96, l, t, 0, 0, t / 2, .05)}) | add(${bola(.04, .075, .04, p * .5, 0, t * .5)})`;
-const KARUNG = M('sack', hex('#a3916b'), .96), KARUNG_TUA = M('sack', hex('#8a7a5a'), .96);
+export const karungPasir = (p = .62, l = .36, t = .17) => `${bola(p * .57, l * .66, t * .78, 0, 0, t / 2)} | intersect(${kotak(p * .96, l, t, 0, 0, t / 2, .05)}) | add(${bola(.04, .075, .04, p * .5, 0, t * .5)})`;
+export const KARUNG = M('sack', hex('#a3916b'), .96), KARUNG_TUA = M('sack', hex('#8a7a5a'), .96);
 /** susun karung di sepanjang garis (x0,y0)→(x1,y1), n lapis mulai z; → [titik, putar] */
-const susunKarung = ([x0, y0], [x1, y1], z, lapis, R, { jarak = .56, tebal = .155 } = {}) => {
+export const susunKarung = ([x0, y0], [x1, y1], z, lapis, R, { jarak = .56, tebal = .155 } = {}) => {
   const L = Math.hypot(x1 - x0, y1 - y0), a = Math.atan2(y1 - y0, x1 - x0) * 180 / Math.PI, T = [], S = [];
   for (let i = 0; i < lapis; i++) {
     const n = Math.max(1, Math.round(L / jarak) - (i % 2)), mulai = (L - (n - 1) * L / Math.max(1, Math.round(L / jarak))) / 2;
@@ -38,7 +38,7 @@ const susunKarung = ([x0, y0], [x1, y1], z, lapis, R, { jarak = .56, tebal = .15
 /* ================= 1. LUBANG PERLINDUNGAN BERSALJU (066) ================= */
 // Lubang 2,4 × 1,75 m, dalam 1,15 m. Atap gelondong menutup dua pertiga depan; celah tembak 2,2 × 0,4 m di −y; bagian belakang terbuka untuk masuk dan mengangkat tangan.
 // r_atap = atap + ranting + salju di atasnya (sembunyikan untuk kamera dari atas). Tanah adegan perlu berlubang di kotak 2,9 × 2,3 m; salju asetnya menyambung sampai jari-jari ±3,7 m.
-const SALJU = M('plaster', hex('#e9edf1'), .92), TANAH_BEKU = M('soil', hex('#4a3c2e'), .96), KULIT_POHON = M('wood', hex('#5b4a3a'), .95), KULIT_TUA = M('wood', hex('#4a3c30'), .95), POTONGAN = M('wood', hex('#b9935f'), .85), JARUM = M('leather', hex('#35482f'), .92), JARUM_KERING = M('leather', hex('#6a5a38'), .92);
+export const SALJU = M('plaster', hex('#e9edf1'), .92), TANAH_BEKU = M('soil', hex('#4a3c2e'), .96), KULIT_POHON = M('wood', hex('#5b4a3a'), .95), KULIT_TUA = M('wood', hex('#4a3c30'), .95), POTONGAN = M('wood', hex('#b9935f'), .85), JARUM = M('leather', hex('#35482f'), .92), JARUM_KERING = M('leather', hex('#6a5a38'), .92);
 const LB = { hx: 1.2, hy: .875, dasar: -1.15 };
 /** titik di tepi persegi bersudut bulat, jarak keluar d dari dinding lubang */
 const tepiLubang = (u, d) => {
@@ -54,7 +54,7 @@ const tinggiSalju = (x, y) => {
   return (Math.max(gunduk, sisi) + .07 * gunung(x * .8, y * .8, 3, 4) + .025 * gunung(x * 3.4, y * 3.4, 2, 9)) * pudar - .05 * mulus(2.0, 2.5, d);
 };
 /** satu ranting cemara 1 m ke +x: tulang + jumbai menyirip */
-const rantingCemara = (w = .24, dz = 0) => `sheet([${deret(0, 1, 21).map((u, i) => { const b = w * (i === 0 ? .2 : (1 - u) ** .7 * .9 + .05) * (i % 2 ? 1 : .32), z = dz - .14 * u * u; return `[${[[u, -b, z - b * .3], [u + .03, 0, z + .014], [u, b, z - b * .3]].map(q => P(...q)).join(',')}]`; }).join(',')}], t=.014)`;
+export const rantingCemara = (w = .24, dz = 0) => `sheet([${deret(0, 1, 21).map((u, i) => { const b = w * (i === 0 ? .2 : (1 - u) ** .7 * .9 + .05) * (i % 2 ? 1 : .32), z = dz - .14 * u * u; return `[${[[u, -b, z - b * .3], [u + .03, 0, z + .014], [u, b, z - b * .3]].map(q => P(...q)).join(',')}]`; }).join(',')}], t=.014)`;
 buat('lubang-perlindungan-salju-44', { nama: 'Lubang perlindungan bersalju beratap gelondong', kelompok: '066 Lanzerath Ridge', acuan: 'Lubang perlindungan peleton pengintai di tepi hutan, Belgia, Desember 1944 (bentuk umum)', tahun: 1944, ukuran: [7.4, 6.8, 2.5], halus: 24, kelas: Kapal, longgar: true, buka: ['atap'], lukis: { besar: true, px: 2048, lumpur: 0, lepas: 'atap', bagian: {
   salju: { pola: 'medan', skala: 1.4, warna2: '#cfd9e2' }, r_atap_salju: { pola: 'medan', skala: .7, warna2: '#d3dce4' }, salju_celah: { pola: 'medan', skala: .4, warna2: '#d3dce4' }, jejak_sepatu: { pola: 'medan', skala: .35, warna2: '#9fadba' }, r_atap_ranting: { pola: 'tajuk', skala: .16, warna2: '#54694a' }, alas_ranting: { pola: 'tajuk', skala: .16, warna2: '#6d6a40' } } } }, K => {
   const R = acak(66), dMax = 2.5;
@@ -126,7 +126,7 @@ buat('lubang-perlindungan-salju-44', { nama: 'Lubang perlindungan bersalju berat
 /* ================= 2. BANGUNAN POS LEMBAH (076) ================= */
 // Dinding batu kali tanpa plester, diikat balok kayu mendatar setiap ±0,9 m, atap rata dari tanah di atas gelagar kayu (cara bangun khas lembah itu), lalu tambalan tentara:
 // karung pasir di atap dan jendela, pintu tripleks, serambi beratap papan, cerobong, antena. 9 × 6 m, tinggi atap 2,95 m.
-const BATU = ['#8d8778', '#7b766b', '#9a917d', '#6e6a62'].map(w => M('stone', hex(w), .95)), LUMPUR = M('plaster', hex('#8f7c60'), .96), KAYU_TUA = M('wood', hex('#6d543a'), .92), KAYU_LAPUK = M('planks', hex('#8b7a62'), .92), TRIPLEKS = M('oak', hex('#b48d5a'), .8), TANAH_ATAP = M('soil', hex('#8a775a'), .97), GELAP = M('black', hex('#15130f'), .95);
+export const BATU = ['#8d8778', '#7b766b', '#9a917d', '#6e6a62'].map(w => M('stone', hex(w), .95)), LUMPUR = M('plaster', hex('#8f7c60'), .96), KAYU_TUA = M('wood', hex('#6d543a'), .92), KAYU_LAPUK = M('planks', hex('#8b7a62'), .92), TRIPLEKS = M('oak', hex('#b48d5a'), .8), TANAH_ATAP = M('soil', hex('#8a775a'), .97), GELAP = M('black', hex('#15130f'), .95);
 /** batu kali pipih di bidang tegak (u, z): w × h, keluar t; sudut acak */
 const batuKali = (u, z, w, h, t, R) => {
   const a = w / 2 - .008, b = h / 2 - .008, j = () => .72 + .28 * R(), p = [[a, -b * .45 * j()], [a * .97 * j() ** .3, b * .5 * j()], [a * .6 * j(), b], [-a * .55 * j(), b * (.93 + .07 * R())], [-a, b * .5 * j()], [-a * .98, -b * .45 * j()], [-a * .6 * j(), -b], [a * .62 * j(), -b * (.93 + .07 * R())]];
@@ -141,31 +141,31 @@ const DINDING = [
   ['belakang', 9, 180, 0, 3, [[2.6, .9, 0, 1.95, 'pintu'], [-1.4, .7, .94, 1.72, 'jendela']]],
   ['kiri', 6, -90, -4.5, 0, [[1.3, .7, .94, 1.72, 'karung']]],
 ];
-buat('pos-batu-kayu-lembah', { nama: 'Bangunan pos dari batu dan kayu', kelompok: '076 Pos Keating', acuan: 'Rumah batu berikat balok kayu di lembah Kamdesh yang dipakai sebagai pos, 2009 (bentuk dan ukuran perkiraan)', tahun: 2009, ukuran: [10.6, 9.4, 6.6], halus: 24, kelas: Kapal, longgar: true, buka: ['bukaa'], lukis: { besar: true, px: 2048, lumpur: .5, lepas: 'pintu', bagian: { r_bukaa_tanah: { pola: 'medan', skala: 1.6, warna2: '#6f5f47' }, lantai: { pola: 'medan', skala: 1.2, warna2: '#5f513e' }, r_bukaa_terpal: { pola: 'kain' }, kaca: { pola: 'polos' } } } }, K => {
-  const R = acak(76), { W, D, T, H } = POS;
+const gambarPos = (HG = null) => K => {
+  const R = acak(76), { W, D, T, H } = POS, tinggiDi = HG ? HG.tinggi : () => 9, hitam = HG ? HG.hitam : () => false;
   const keDunia = (rz, cx, cy) => ` | rot(90,0,0) | rot(0,0,${rz}) | move(${f(cx)},${f(cy)},0)`, titikDi = (rz, cx, cy, u, keluar, z) => { const a = rz * Math.PI / 180; return [cx + Math.cos(a) * u + Math.sin(a) * keluar, cy + Math.sin(a) * u - Math.cos(a) * keluar, z]; };
   // inti dinding (adukan tanah) dengan bukaan tembus
   const lubang = DINDING.flatMap(([, , rz, cx, cy, B]) => B.map(([u, w, z0, z1]) => { const [x, y] = titikDi(rz, cx, cy, u, -T / 2, 0); return `cut(${kotak(w, T * 3, z1 - z0 + (z0 ? 0 : .1), 0, 0, (z0 + z1) / 2 - (z0 ? 0 : .05))} | rot(0,0,${rz}) | move(${f(x)},${f(y)},0))`; }));
-  K.add('dinding_inti', `${kotak(W, D, H, 0, 0, H / 2)} | cut(${kotak(W - 2 * T, D - 2 * T, H + 1, 0, 0, H / 2 + .2)}) | ${lubang.join(' | ')}`, LUMPUR);
+  K.add('dinding_inti', `${kotak(W, D, H, 0, 0, H / 2)} | cut(${kotak(W - 2 * T, D - 2 * T, H + 1, 0, 0, H / 2 + .2)}) | ${lubang.join(' | ')}${HG ? HG.potong : ''}`, LUMPUR);
   K.add('lantai', kotak(W - 2 * T + .1, D - 2 * T + .1, .08, 0, 0, .02), TANAH_ATAP);
   // batu disusun per lapis di antara balok pengikat, melewati bukaan dan ambang atasnya
   const lapis = [[0, .84, 4], [.94, 1.72, 4], [1.84, 2.56, 4]].flatMap(([a, b, n]) => deret(0, 1, n).map((_, i) => [a + (b - a) * i / n, a + (b - a) * (i + 1) / n]));
   DINDING.forEach(([nama, L, rz, cx, cy, B]) => {
-    const warna = BATU.map(() => []), tepi = L / 2 + .05;
+    const warna = [...BATU, ...(HG ? HG.batu : [])].map(() => []), tepi = L / 2 + .05, pasang = (u, z, zb, i, b) => { if (zb < tinggiDi(nama, u)) warna[hitam(nama, u, z, B) ? 4 + i % 2 : i].push(b); };
     lapis.forEach(([z0, z1]) => {
       const sela = B.map(([u, w, a, b]) => (z0 < b + (a ? 0 : .1) && z1 > a ? [u - w / 2 - .09, u + w / 2 + .09] : null)).filter(Boolean).sort((p, q) => p[0] - q[0]);
       let x = -tepi; const ruas = []; sela.forEach(([p, q]) => { ruas.push([x, p]); x = q; }); ruas.push([x, tepi]);
-      ruas.forEach(([a, b]) => { let p = a; while (b - p > .06) { let w = .24 + .34 * R(); if (b - p - w < .2) w = b - p > .62 ? (b - p) / 2 : b - p; const h = z1 - z0; if (w > .3 && R() < .18) { const k = .45 + .1 * R(); [[z0, h * k], [z0 + h * k, h * (1 - k)]].forEach(([z, hh]) => warna[Math.floor(R() * 4)].push(batuKali(p + w / 2, z + hh / 2, w, hh, .045 + .035 * R(), R))); } else warna[Math.floor(R() * 4)].push(batuKali(p + w / 2, (z0 + z1) / 2, w, h, .045 + .045 * R(), R)); p += w; } });
+      ruas.forEach(([a, b]) => { let p = a; while (b - p > .06) { let w = .24 + .34 * R(); if (b - p - w < .2) w = b - p > .62 ? (b - p) / 2 : b - p; const h = z1 - z0; if (w > .3 && R() < .18) { const k = .45 + .1 * R(); [[z0, h * k], [z0 + h * k, h * (1 - k)]].forEach(([z, hh]) => pasang(p + w / 2, z + hh / 2, z, Math.floor(R() * 4), batuKali(p + w / 2, z + hh / 2, w, hh, .045 + .035 * R(), R))); } else pasang(p + w / 2, (z0 + z1) / 2, z0, Math.floor(R() * 4), batuKali(p + w / 2, (z0 + z1) / 2, w, h, .045 + .045 * R(), R)); p += w; } });
     });
-    warna.forEach((A, i) => K.add(`batu_${nama}${i}`, `${kelompok(A)}${keDunia(rz, cx, cy)}`, BATU[i]));
+    warna.forEach((A, i) => A.length && K.add(`batu_${nama}${i}`, `${kelompok(A)}${keDunia(rz, cx, cy)}`, BATU[i] ?? HG.batu[i - 4]));
   });
   // balok pengikat mendatar, ujungnya bersilang di sudut; ujung balok lintang menembus dinding
   const balokDi = (nama, rz, cx, cy, u, w, z, t = .1, l = .13, keluar = .02, bahan = KAYU_TUA) => { const [x, y] = titikDi(rz, cx, cy, u, keluar - l / 2 + .05, 0); K.add(nama, `${kotak(w, l, t, 0, 0, 0, .012)} | rot(0,0,${rz}) | move(${f(x)},${f(y)},${f(z)})`, bahan); };
-  DINDING.forEach(([, L, rz, cx, cy, B], d) => {
+  DINDING.forEach(([nama, L, rz, cx, cy, B], d) => {
     POS.balok.forEach((z, i) => {
       const sela = B.filter(([, , a, b]) => z > a && z < b + .02).map(([u, w]) => [u - w / 2 - .06, u + w / 2 + .06]).sort((p, q) => p[0] - q[0]); let x = -L / 2 - .28; const ruas = []; sela.forEach(([p, q]) => { ruas.push([x, p]); x = q; }); ruas.push([x, L / 2 + .28]);
-      ruas.forEach(([a, b]) => balokDi('balok_ikat', rz, cx, cy, (a + b) / 2, b - a, z + (d % 2 ? .05 : 0), .1, .15, .07));
-      const nk = Math.round(L / 1.15), U = deret(-L / 2 + .55, L / 2 - .55, nk).filter(u => !B.some(([bu, w, , b]) => Math.abs(u - bu) < w / 2 + .15 && z < b + .15));
+      ruas.map(([a, b]) => { while (b - a > .2 && z > tinggiDi(nama, a)) a += .1; while (b - a > .2 && z > tinggiDi(nama, b)) b -= .1; return [a, b]; }).filter(([a, b]) => b - a > .25 || !HG).forEach(([a, b]) => balokDi('balok_ikat', rz, cx, cy, (a + b) / 2, b - a, z + (d % 2 ? .05 : 0), .1, .15, .07));
+      const nk = Math.round(L / 1.15), U = deret(-L / 2 + .55, L / 2 - .55, nk).filter(u => z < tinggiDi(nama, u) && !B.some(([bu, w, , b]) => Math.abs(u - bu) < w / 2 + .15 && z < b + .15));
       if (i < 2) K.ulang('balok_lintang', kotak(.1, .34, .1, 0, 0, 0, .012), U.map(u => titikDi(rz, cx, cy, u + (R() - .5) * .1, .06, z + (d % 2 ? .05 : 0) - .1)), KAYU_LAPUK, U.map(() => [0, 0, rz]));
     });
     // kusen, ambang atas dan bawah
@@ -232,5 +232,79 @@ buat('pos-batu-kayu-lembah', { nama: 'Bangunan pos dari batu dan kayu', kelompok
   K.add('isi_meja', gab([kotak(1.5, .7, .04, -3.0, -1.9, .76, .004), ...[-.68, .68].flatMap(a => [-.3, .3].map(b => kotak(.05, .05, .74, -3.0 + a, -1.9 + b, .37)))]), TRIPLEKS);
   K.titik.berdiri = [[-1.1, 0, 3.75, 0, 'di undakan pintu depan'], [-1.1, .06, 2.1, 0, 'menengok dari dalam pintu'], [3, 3.1, 1.6, 0, 'penjaga di atap'], [-3.2, 0, 4.3, 0, 'berlindung di serambi']];
   K.titik.kamera = [[6.5, 1.7, 9, -.6, 1.6, 0], [-1.2, 1.5, -1.6, -1.1, 1.3, 8], [-8, 7, 9, 0, 1.6, 0]];
+};
+buat('pos-batu-kayu-lembah', { nama: 'Bangunan pos dari batu dan kayu', kelompok: '076 Pos Keating', acuan: 'Rumah batu berikat balok kayu di lembah Kamdesh yang dipakai sebagai pos, 2009 (bentuk dan ukuran perkiraan)', tahun: 2009, ukuran: [10.6, 9.4, 6.6], halus: 24, kelas: Kapal, longgar: true, buka: ['bukaa'], lukis: { besar: true, px: 2048, lumpur: .5, lepas: 'pintu', bagian: { r_bukaa_tanah: { pola: 'medan', skala: 1.6, warna2: '#6f5f47' }, lantai: { pola: 'medan', skala: 1.2, warna2: '#5f513e' }, r_bukaa_terpal: { pola: 'kain' }, kaca: { pola: 'polos' } } } }, gambarPos());
+/* ================= 3. BANGUNAN POS, SESUDAH TERBAKAR (076) ================= */
+// Bangunan yang sama: atap ambruk ke dalam, sudut belakang kanan runtuh, kayu jadi arang, jelaga di atas bukaan. Letak dan ukuran dinding persis sama, jadi bisa ditukar di tempat.
+const ARANG = M('wood', hex('#1f1b18'), .97), ARANG_ABU = M('wood', hex('#3a3531'), .97), ABU = M('soil', hex('#57524c'), .98), JELAGA = ['#2f2b27', '#3d3833'].map(w => M('stone', hex(w), .97)), KARUNG_GOSONG = M('sack', hex('#4d4436'), .97), BESI_GOSONG = M('rust', hex('#5d3c2b'), .9);
+const RUNTUH = { kanan: u => 2.75 - 1.75 * mulus(.5, 2.7, u) - .15 * Math.sin(u * 5), belakang: u => 2.75 - 1.75 * mulus(-2.1, -4.2, u) - .15 * Math.sin(u * 4) };
+buat('pos-batu-kayu-hangus', { nama: 'Bangunan pos batu dan kayu, sesudah terbakar', kelompok: '076 Pos Keating', acuan: 'Turunan dari pos-batu-kayu-lembah', tahun: 2009, ukuran: [10.6, 9.4, 3.6], halus: 24, kelas: Kapal, longgar: true, lukis: { besar: true, px: 2048, lumpur: .3, bagian: { lantai: { pola: 'medan', skala: 1.2, warna2: '#2c2825' }, puing_abu: { pola: 'medan', skala: .8, warna2: '#26221f' }, puing_tanah: { pola: 'medan', skala: .9, warna2: '#40382f' }, kain_sisa: { pola: 'kain' } } } }, K => {
+  gambarPos({
+    tinggi: (nama, u) => RUNTUH[nama]?.(u) ?? 9, batu: JELAGA,
+    // jelaga naik dari tiap bukaan, melebar ke atas; sebagian tepi atas dinding juga hitam
+    hitam: (nama, u, z, B) => B.some(([bu, w, , b]) => z > b - .5 && Math.abs(u - bu + .12 * Math.sin(z * 7 + bu)) < w / 2 + .1 + .28 * Math.max(0, z - b + .5)) || z > 2.3 + .3 * Math.sin(u * 2.3 + 1),
+    potong: [[4.6, 3.1, 2.2, 3.4, 3.1], [4.6, 1.75, 2.8, 1.6, 1.7], [2.9, 3.1, 2.8, 1.7, 1.7]].map(([x, y, z, w, d], i) => ` | cut(${kotak(w, d, 2.4, x, y, z, .1)} | deform("noise",amount=.12,scale=2.2,octaves=2,seed=${i + 3}))`).join(''),
+  })(K);
+  const buang = /^(r_bukaa_|r_pintu_|pintu_belakang|kaca|jendela_kisi|papan_tutup|gelap_jendela|serambi_|isi_|bangku|tangga_atap|kayu_bakar|karung_serambi)/;
+  K.isi = K.isi.filter(q => q.temp || !buang.test(q.nama)); K.poros = {}; K.gerak = {}; K.isi.filter(q => q.nama === 'tong').forEach(q => (q.bentuk += ' | rot(0,0,0) | move(.85,-1.9,0)'));
+  const kayu = [KAYU_TUA, KAYU_LAPUK, TRIPLEKS]; K.isi.forEach((q, i) => { if (q.temp) return; if (kayu.includes(q.bahan)) q.bahan = i % 4 ? ARANG : ARANG_ABU; else if (q.bahan === KARUNG || q.bahan === KARUNG_TUA) q.bahan = KARUNG_GOSONG; else if (q.nama === 'lantai') q.bahan = ABU; else if (/^(tong|jeriken)/.test(q.nama)) q.bahan = BESI_GOSONG; else if (/^dinding_inti/.test(q.nama)) q.bahan = M('plaster', hex('#5d5144'), .97); });
+  const R = acak(760), log = (nama, a, b, r, benih, m = ARANG) => { const d = b.map((v, i) => v - a[i]), L = Math.hypot(...d), c = a.map((v, i) => (v + b[i]) / 2), ry = Math.acos(d[2] / L) * 57.2958, rz = Math.atan2(d[1], d[0]) * 57.2958; K.add(nama, `${gelondong(L, r, benih, { seg: 10, n: 5, tirus: .3 })} | deform("noise",amount=${f(r * .3)},scale=${f(1.2 / r)},octaves=2,seed=${benih}) | rot(0,${f(ry)},${f(rz)}) | move${P(...c)}`, m); };
+  // gelagar: beberapa masih melintang, sisanya patah dan jatuh ke dalam
+  [[-4.0, 3.35, 0], [-3.4, 3.3, 0], [-1.1, 3.4, 0], [1.55, 2.9, 0]].forEach(([x, y], i) => log('gelagar_sisa', [x, -3.3, 2.78], [x + .1, y - .2, 2.76], .08, 200 + i, i % 2 ? ARANG_ABU : ARANG));
+  [[-2.7, 2.7, 2.72, -2.2, -1.2, .35], [-1.9, -2.7, 2.75, -1.2, .9, .3], [-.3, -2.75, 2.74, -.6, 1.3, .32], [.5, 2.75, 2.7, .8, -1.5, .3], [2.2, -2.7, 2.72, 1.6, 1.2, .34], [2.9, -2.72, 2.75, 3.3, 1.0, .3], [3.6, -2.7, 2.7, 2.6, .4, .4], [-3.6, .4, .5, -.8, -.3, .75], [.2, .9, .62, 3.4, 2.1, .45]].forEach((q, i) => log('gelagar_jatuh', q.slice(0, 3), q.slice(3), .075, 220 + i, i % 3 ? ARANG : ARANG_ABU));
+  log('tiang_sisa', [-1.5, 0, 0], [-1.42, .05, 1.75], .1, 240); log('tiang_sisa', [1.5, 0, 0], [1.9, .5, 1.15], .1, 241);
+  // timbunan tanah atap, abu, dan ranting arang di dalam
+  const tinggiPuing = (x, y) => .12 + .62 * Math.exp(-(((x - 1.2) / 2.2) ** 2 + ((y - .3) / 1.6) ** 2)) + .4 * Math.exp(-(((x + 2.6) / 1.2) ** 2 + ((y - 1.1) / 1.1) ** 2)) + .13 * gunung(x * 1.1, y * 1.1, 4, 5);
+  K.add('puing_tanah', lembar(62, 42, (u, v) => { const x = (u - .5) * 7.95, y = (v - .5) * 4.95; return [x, y, Math.max(.075, tinggiPuing(x, y))]; }, .05), M('soil', hex('#6e604c'), .98));
+  K.add('puing_abu', kelompok([[-1.1, -1.6, 1.5, .8], [-3.2, -1.4, .7, .8], [2.9, -1.5, 1.0, .7], [-.4, 1.5, 1.2, .7]].map(([x, y, a, b], i) => `icosphere(1,subdiv=3) | deform("noise",amount=.2,scale=1.6,octaves=3,seed=${i + 11}) | scale(${a},${b},.16) | move(${x},${y},${f(tinggiPuing(x, y) + .02)})`)), ABU);
+  const ar = deret(0, 1, 150).map(() => { const x = (R() - .5) * 7.4, y = (R() - .5) * 4.5; return [x, y, tinggiPuing(x, y) + .05 + .05 * R()]; }); K.ulangSkala('arang_ranting', pipaH([[-.45, 0, 0], [0, .03, .02], [.45, 0, 0]], .02, 5), ar, ARANG, ar.map(() => [0, (R() - .5) * 40, R() * 360]), ar.map(() => { const q = .5 + .9 * R(); return [q, 1, 1]; }));
+  const kerangka = [[3.0, 1.35, .55, 9], [-3.2, -.2, .5, -14]]; kerangka.forEach(([x, y, z, a], i) => K.add('kerangka_ranjang', `${gab([...[-.34, .34].map(s => pipaH([[-.95, s, 0], [0, s, -.05], [.95, s, .03]], .017, 8)), ...[-.9, -.3, .3, .9].map(q => silinder(.012, .68, q, 0, -.01, 'y', 8))])} | rot(${i ? 8 : -10},${i ? -9 : 7},${a}) | move(${x},${y},${f(z + .25)})`, BESI_GOSONG));
+  // runtuhan batu di sudut belakang kanan, tumpah ke luar
+  const rb = deret(0, 1, 330).map(() => { const a = R() * 6.28, d = R() ** .8 * 2.3, x = 4.75 + Math.cos(a) * d * .85, y = 2.95 + Math.sin(a) * d * .8; return [x, y, Math.max(.05, .62 * (1 - d / 2.3) * (.5 + .5 * R()))]; });
+  JELAGA.concat(BATU[0], BATU[1]).forEach((m, i) => { const I = rb.filter((_, k) => k % 4 === i); K.ulangSkala('runtuhan' + i, `icosphere(.17,subdiv=1) | deform("noise",amount=.07,scale=5,octaves=2,seed=${i + 8}) | scale(1.25,1,.7)`, I, m, I.map(() => [R() * 50, R() * 50, R() * 360]), I.map(() => { const q = .55 + .85 * R(); return [q, q, q]; })); });
+  K.add('runtuhan_tanah', `icosphere(1,subdiv=4) | deform("noise",amount=.16,scale=1.7,octaves=3,seed=21) | scale(1.45,1.3,.34) | move(4.85,3.0,-.04)`, M('soil', hex('#5b5043'), .98));
+  // serambi: dua tiang arang, satu rebah, balok menggantung; karung hangus tersisa
+  log('serambi_arang', [-4.35, -5, 0], [-4.32, -5.02, 2.3], .066, 251); log('serambi_arang', [-2.1, -5, 0], [-2.02, -4.95, 1.35], .066, 252); log('serambi_arang', [-4.25, -5.02, 2.32], [-1.75, -4.75, .12], .07, 253, ARANG_ABU); log('serambi_arang', [-.6, -5.3, .07], [1.6, -4.55, .08], .066, 254);
+  const ks = [susunKarung([-4.35, -4.95], [-2.9, -4.95], 0, 3, R), susunKarung([-4.4, -4.55], [-4.4, -3.4], 0, 4, R)]; K.ulang('karung_gosong', karungPasir(), ks.flatMap(q => q[0]), KARUNG_GOSONG, ks.flatMap(q => q[1]));
+  // pintu depan arang rebah di undakan, cerobong seng jatuh keluar
+  K.add('pintu_arang', `${gab([kotak(.92, .03, 1.7), ...[-.6, .1, .7].map(z => kotak(.92, .05, .09, 0, -.03, z, .004))])} | cut(icosphere(.5,subdiv=2) | deform("noise",amount=.2,scale=3,octaves=2,seed=4) | move(.45,0,.95)) | rot(-82,0,24) | move(-1.0,-4.25,.2)`, ARANG);
+  K.add('cerobong_rebah', `${silinder(.075, 1.1, 0, 0, 0, 'x', 18)} | cut(${silinder(.066, 1.3, 0, 0, 0, 'x', 18)}) | deform("noise",amount=.012,scale=5,octaves=2,seed=2) | rot(0,4,-32) | move(-5.35,-1.6,.1)`, BESI_GOSONG);
+  // tanah hangus di sekeliling
+  K.add('puing_abu_luar', kelompok([[-1.1, -3.9, 1.3, .6], [.9, -4.2, .8, .4], [-2.6, 3.9, .9, .5], [-5.2, .4, .5, 1.3]].map(([x, y, a, b], i) => `icosphere(1,subdiv=3) | deform("noise",amount=.25,scale=1.5,octaves=3,seed=${i + 31}) | scale(${a},${b},.05) | move(${x},${y},.005)`)), ABU);
+  K.titik.berdiri = [[-1.1, 0, 5.4, Math.PI, 'menghadap bangunan yang hangus']]; K.titik.kamera = [[6.5, 1.7, 9, -.6, 1.4, 0], [-7.5, 6, 8, 0, .8, 0], [8, 4, -7, 1, .8, 0]]; K.titik.api = [[-1.1, 2.1, 3.1, 0, 'api atau asap pintu depan'], [1.2, .8, -.3, 0, 'asap dari tengah'], [4.7, .8, -2.9, 0, 'asap dari sudut runtuh']];
+});
+
+/* ================= 4. LEMBAH CURAM (076) ================= */
+// 560 × 640 m, dasar sempit di z ±0, lereng ±220 m. Pelataran pos rata di (18, 0) seluas 84 × 100 m, setinggi 2,0 m; sungai di sisi kiri. Medan jauh: jangan dipakai sebagai tanah di bawah sepatu.
+const LM = { X: 280, Y: 320 }, tengahLembah = y => 108 * Math.sign(y) * mulus(55, 330, Math.abs(y)), tengahSungai = y => tengahLembah(y) - 42 + 7 * Math.sin(y / 31) + 4 * Math.sin(y / 13);
+const punggung = (x, y, o = 4, s = 0) => 1 - 2 * Math.abs(gunung(x, y, o, s));
+export const tinggiLembah = (x, y) => {
+  const q = x - tengahLembah(y), d = Math.max(0, Math.abs(q) - 56 + 10 * gunung(y / 45, q > 0 ? 3 : 8, 2, 5)), sisi = q > 0 ? 1 : 2, t = mulus(0, 90, d);
+  const naik = 212 * (1 - Math.exp(-((d / 128) ** 1.22))) * (1 + .22 * gunung(y / 150, sisi * 5, 2, 9));
+  const alur = 30 * t * (punggung(y / 62 + .25 * gunung(x / 40, y / 40, 2, 3), x / 210 + sisi * 4, 3, 11) - .45), tebing = 15 * t * punggung(x / 38, y / 30, 4, 17), kecil = (.5 + 3.2 * t) * gunung(x / 11, y / 11, 3, 23);
+  const ds = Math.abs(x - tengahSungai(y)), sungai = -3.2 * (1 - mulus(4.5, 12, ds));
+  let z = 2 + naik + alur + tebing + kecil * .8 + sungai;
+  const p = Math.max(Math.abs(x - 18) - 38, Math.abs(y) - 46); z = 2 + (z - 2) * mulus(-2, 14, p);   // pelataran pos
+  return ds < 14 ? Math.min(z, 2 + sungai + (ds > 6 ? (ds - 6) * .5 : 0) + .4 * gunung(x / 5, y / 5, 2, 2)) : z;
+};
+buat('lembah-curam-pegunungan', { nama: 'Lembah curam pegunungan kering', kelompok: '076 Pos Keating', acuan: 'Lembah Kamdesh, Nuristan (bentuk umum: dasar sempit, sungai, lereng curam berhutan jarang)', tahun: 2009, ukuran: [560, 640, 260], halus: 40, kelas: Kapal, longgar: true, lukis: { besar: true, px: 2048, lumpur: 0, lepas: 'sungai|pohon', bagian: { lereng: { pola: 'medan', skala: 30, warna2: '#5f5a48' }, dasar: { pola: 'medan', skala: 20, warna2: '#6f7048' }, jalan: { pola: 'medan', skala: 9, warna2: '#a08f72' }, r_sungai_air: { pola: 'medan', skala: 7, warna2: '#7fa3a0' }, r_pohon_daun: { pola: 'polos' } } } }, K => {
+  const R = acak(2009), { X, Y } = LM, nv = 129, tepi = 74;
+  // tiga lembar bersambung di x = tengah lembah ± 74 m; titik tepinya sama persis
+  const lbr = (nama, a, b, nu, m, e = 1) => K.add(nama, lembar(nu, nv, (u, v) => { const y = (v - .5) * 2 * Y, c = tengahLembah(y), p = u ** e, x = a === null ? -X + (c - tepi + X) * (1 - (1 - u) ** e) : b === null ? c + tepi + (X - c - tepi) * p : c + a + (b - a) * u; return [x, y, tinggiLembah(x, y)]; }, 1.2), m);
+  lbr('lereng_kiri', null, -tepi, 62, M('soil', hex('#7d725f'), .97), 1.15); lbr('lereng_kanan', tepi, null, 62, M('soil', hex('#7f735e'), .97), 1.15); lbr('dasar', -tepi, tepi, 64, M('soil', hex('#8a7f64'), .97));
+  // sungai dangkal dan jalan tanah
+  K.add('r_sungai_air', lembar(5, 161, (u, v) => { const y = (v - .5) * 2 * Y * .998; return [tengahSungai(y) + (u - .5) * 15, y, .05]; }, .2), M('plaster', hex('#5f8c8e'), .25));
+  K.add('jalan', lembar(4, 161, (u, v) => { const y = (v - .5) * 2 * Y * .998, x = tengahSungai(y) + 19 + (u - .5) * 5 + 3 * Math.sin(y / 23); return [x, y, Math.max(...[-2.5, 0, 2.5].map(q => tinggiLembah(x + q, y))) + .55]; }, .3), M('soil', hex('#b9a582'), .97));
+  // batu besar dan cemara jarang di lereng
+  const naikAcak = (n, a, b) => { const T = []; for (let i = 0; i < n * 40 && T.length < n; i++) { const x = (R() - .5) * 2 * (X - 6), y = (R() - .5) * 2 * (Y - 6), z = tinggiLembah(x, y), m = Math.hypot(tinggiLembah(x + 3, y) - z, tinggiLembah(x, y + 3) - z) / 3; if (z > a && z < b && m < 1.25 && Math.abs(x - tengahSungai(y)) > 11 && Math.abs(x - tengahSungai(y) - 19) > 7 && !(Math.abs(x - 18) < 46 && Math.abs(y) < 54) && R() < .35 + .65 * mulus(-.15, .35, gunung(x / 70, y / 70, 2, 31))) T.push([x, y, z]); } return T; };
+  const b = naikAcak(260, 1, 260); K.ulangSkala('batu_lereng', `icosphere(1.5,subdiv=1) | deform("noise",amount=.6,scale=.7,octaves=2,seed=5) | scale(1.2,1,.8)`, b, M('stone', hex('#847b6c'), .95), b.map(() => [R() * 40, R() * 40, R() * 360]), b.map(() => { const q = .5 + 1.9 * R() ** 3; return [q, q, q]; }));
+  // singkapan batu besar di lereng dan semak kering
+  const o = naikAcak(150, 14, 250); K.ulangSkala('batu_singkapan', `icosphere(1,subdiv=2) | deform("noise",amount=.42,scale=1.5,octaves=3,seed=9) | scale(4.6,3.2,3.6)`, o.map(([x, y, z]) => [x, y, z - .8]), M('stone', hex('#75695a'), .95), o.map(() => [(R() - .5) * 30, (R() - .5) * 30, R() * 360]), o.map(() => { const q = .5 + 1.3 * R() ** 2; return [q, q, q * (.8 + .7 * R())]; }));
+  const sm = naikAcak(700, 1, 230); K.ulangSkala('semak_kering', `icosphere(1,subdiv=0) | rot(20,10,0) | scale(1.1,1,.65)`, sm, M('leather', hex('#5d6040'), .95), sm.map(() => [0, 0, R() * 360]), sm.map(() => { const q = .5 + .9 * R(); return [q, q, q]; }));
+  const c = naikAcak(720, 5, 240), S = c.map(() => { const q = .7 + .6 * R(); return [q, q, q * (.9 + .3 * R())]; }), pt = c.map(() => [0, 0, R() * 360]);
+  K.ulangSkala('r_pohon_daun', kelompok([[2.3, 4.2, 3.4], [1.7, 3.6, 6], [1.0, 3.2, 8.4]].map(([r, h, z], i) => `cone(${r},.05,${h},segs=6) | rot(0,0,${i * 23}) | move(${f(.1 * i)},0,${z})`)), c, M('leather', hex('#3d4c30'), .92), pt, S); K.ulangSkala('r_pohon_batang', 'cyl(.22,3,segs=5) | move(0,0,.6)', c, M('wood', hex('#57483a'), .95), pt, S);
+  const h = (x, z) => +tinggiLembah(x, -z).toFixed(1);
+  K.titik.pos = [[18, 2, 0, 0, 'tengah pelataran pos, 84 × 100 m']]; K.titik.berdiri = [[175, h(175, 40), 40, -1.6, 'penembak di lereng kanan'], [-205, h(-205, -30), -30, 1.6, 'penembak di lereng kiri']];
+  K.titik.kamera = [[190, h(190, 70) + 9, 70, 18, 2, 0], [-215, h(-215, 60) + 9, 60, 18, 2, 0], [40, 26, 150, 10, 16, -60]];
 });
 if (import.meta.url === `file://${process.argv[1]}`) tulisCerita('kit-darat-cerita.mjs', ASET);
