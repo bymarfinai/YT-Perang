@@ -13,7 +13,7 @@ Ini daftar saja: belum ada aset yang dibuat atau diubah. Kalau sebuah aset sudah
 
 ## 1. Ringkasan
 
-154 kebutuhan: **89 siap**, **17 perlu turunan**, **5 mendekati**, **43 belum ada**. Satu baris bisa berisi beberapa benda, dan kebutuhan yang sama di dua episode dihitung dua kali.
+154 kebutuhan: **93 siap**, **15 perlu turunan**, **5 mendekati**, **41 belum ada**. Satu baris bisa berisi beberapa benda, dan kebutuhan yang sama di dua episode dihitung dua kali.
 
 | Episode | Siap | Turunan | Mendekati | Belum |
 |---|---|---|---|---|
@@ -31,7 +31,7 @@ Ini daftar saja: belum ada aset yang dibuat atau diubah. Kalau sebuah aset sudah
 | 071 · Dokter gigi Ben Salomon | 6 | 2 | 0 | 1 |
 | 072 · Hudner dan Brown | 3 | 2 | 2 | 1 |
 | 073 · Bat 21 dan kode golf | 3 | 0 | 0 | 9 |
-| 074 · USS Samuel B. Roberts | 2 | 2 | 0 | 4 |
+| 074 · USS Samuel B. Roberts | 6 | 0 | 0 | 2 |
 | 075 · Pesawat kargo di Baghdad | 2 | 2 | 0 | 2 |
 | 076 · Pos Keating | 5 | 1 | 0 | 5 |
 | 077 · Scott O'Grady | 4 | 1 | 0 | 4 |
@@ -69,7 +69,7 @@ Tanpa benda ini episodenya sulit dibuat:
 - 071: isi tenda bedah
 - 072: Corsair patah
 - 073: sampan
-- 074: dinding retak dan kabel baja
+- 074: dinding retak dan kabel baja (sudah dibuat)
 - 075: pesawat kargo sayap robek
 - 076: bangunan pos, lembah, dan denah pos
 - 077: F-16 terbelah
@@ -288,10 +288,10 @@ Tanpa palang merah.
 |---|---|---|
 | Fregat | Siap | `fregat-kotak-panjang-77` |
 | Selang air | Siap | `nosel-selang-api` |
-| Ranjau laut | Perlu turunan | dari `ranjau-laut-tanduk-08`: lepas kereta jangkarnya. Naskah menulis kurang |
-| Fregat retak | Perlu turunan | bangunan atas retak, lambung miring |
-| Dinding retak dan kabel baja | Belum ada | pusat cerita: kabel dengan pengencang |
-| Ruang mesin banjir | Belum ada | dengan pintu kedap air |
+| Ranjau laut | Siap | `ranjau-laut-melayang-08`, dengan rantai |
+| Fregat retak | Siap | `fregat-kotak-panjang-77-retak`; miringnya diatur di adegan |
+| Dinding retak dan kabel baja | Siap | `dinding-retak-kabel-88` |
+| Ruang mesin banjir | Siap | `ruang-mesin-fregat-88`, dengan pintu kedap air |
 | Pelaut Amerika 1988 | Belum ada | baju kerja biru; tokoh stok lebih tua zamannya |
 | Peta Teluk Persia | Belum ada | buat baru |
 

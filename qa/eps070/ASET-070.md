@@ -1,5 +1,5 @@
 # Aset 070: Kapal Tujuh Provinsi (31 Des 2026)
-Generator: `tools/forma/kit-tujuh-provinsi.mjs`. Lembar gambar: `lembar.jpg`. **Menunggu persetujuan user (Gerbang 1).** Jangan dipasang ke adegan dulu.
+Generator: `tools/forma/kit-tujuh-provinsi.mjs`. Lembar gambar: `lembar.jpg`. **Disetujui user sebagai stok (31 Des 2026).** Pratinjau adegannya tetap harus disetujui dulu.
 
 | Benda | Kunci | Bagian bergerak dan yang bisa disembunyikan |
 |---|---|---|
