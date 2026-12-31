@@ -12,11 +12,11 @@ Container baru: PANDUAN §1, `motion/tools/siapkan.sh 069-jadotville`, `python3 
 - Suara: `sfx.py`, dirakit dengan `PLAFON=.78 motion/tools/suara.sh 069-jadotville`. Narator 12,4 dB di atas efek (median, patokan 14), 6 dari 148 kata di bawah 0, tidak ada yang pecah.
 - Gerbang lulus: GAGAL 0. Dua temuan bom yang disengaja dijelaskan di `gerbang-wajar.json`.
 
-## LEMAH, user yang memutuskan
-- 5 peta: isi adegannya cuma berubah 2%, yang bergerak hampir hanya kamera.
-- 8 lari: gambarnya mirip adegan 7 (54%, batas 47%).
-- 14 jembatan: awal dan akhirnya mirip (12%, batas 13%); truk berhenti mendadak di 40,4 dan 42,0.
-- Kaki agak meluncur waktu lari (sekitar 1 m/dtk, adegan 8) dan waktu mendarat dari truk (adegan 6); telapak melayang sesaat di 6, 10, 12.
+## Revisi 1 (31 Des 2026, "betulin yg lemah"): LEMAH 4 → 0
+- 5 peta: peta mulai tertutup lembar kertas, lembarnya dibalik ke belakang, lalu dua pin menancap. Lingkaran merah menyatu dengan petanya, jadi tidak bisa digerakkan sendiri.
+- 8 lari: kamera pindah ke atas depan pelari (`depanMenoleh`), tanpa langit, supaya beda dari misa.
+- 14 jembatan: truk mengerem 1,2 dtk; truk belakang membanting ke luar jalan; truk depan maju lagi lalu kena; asap hitam tinggal sampai akhir.
+- "Kaki meluncur" di truk (6) yang ditulis `cek-tembus` itu saat orangnya sedang melayang melompat; sesudah mendarat telapaknya diam (diukur per 0,1 dtk).
 
 ## Belum
 - MP4 belum dirender, belum digabung ke `main`.
