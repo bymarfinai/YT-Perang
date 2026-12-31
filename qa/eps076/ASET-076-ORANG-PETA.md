@@ -1,5 +1,5 @@
 # 076: Peta Afganistan timur (31 Des 2026)
-**Menunggu persetujuan user (Gerbang 1).** Jangan dipasang ke adegan dulu. Lembar: `peta.jpg`.
+**Disetujui user sebagai stok (31 Des 2026).** Pratinjau adegannya tetap harus disetujui dulu. Lembar: `peta.jpg`.
 
 ## Peta
 Kunci `peta-nuristan-09`. Bagian bergerak: `pin` pos di dasar lembah, `kepung1`–`12` di lereng, `heli1`–`9` dari `pinheli` Jalalabad, `pinkota` Kabul.

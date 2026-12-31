@@ -1,5 +1,5 @@
 # 070: Peta Sumatra (31 Des 2026)
-**Menunggu persetujuan user (Gerbang 1).** Jangan dipasang ke adegan dulu. Lembar: `peta.jpg`.
+**Disetujui user sebagai stok (31 Des 2026).** Pratinjau adegannya tetap harus disetujui dulu. Lembar: `peta.jpg`.
 
 ## Peta
 Kunci `peta-sumatra-33`. Bagian bergerak: `pinawal` Kutaraja, `rute1`–`13` menyusuri pantai barat, `kapal`, `terbang1`–`3`, `pin` tempat dibom dekat Selat Sunda.

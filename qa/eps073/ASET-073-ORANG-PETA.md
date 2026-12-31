@@ -1,5 +1,5 @@
 # 073: Dua orang berbaju nelayan Vietnam dan Peta garis batas Vietnam (31 Des 2026)
-**Menunggu persetujuan user (Gerbang 1).** Jangan dipasang ke adegan dulu. Lembar: `orang.jpg`, `peta.jpg`.
+**Disetujui user sebagai stok (31 Des 2026).** Pratinjau adegannya tetap harus disetujui dulu. Lembar: `orang.jpg`, `peta.jpg`.
 
 ## Dua orang berbaju nelayan Vietnam
 Resep: `nelayanVietnam-1` (Amerika), `nelayanVietnam-2` (Vietnam), di `engine/orang-cerita.js`. Baju gelap, celana pendek, kaki telanjang, caping. Resepnya mengikuti pasukan `nelayanSamaran` dengan warna lain.

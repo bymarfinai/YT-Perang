@@ -1,5 +1,5 @@
 # 072: Peta Korea (31 Des 2026)
-**Menunggu persetujuan user (Gerbang 1).** Jangan dipasang ke adegan dulu. Lembar: `peta.jpg`.
+**Disetujui user sebagai stok (31 Des 2026).** Pratinjau adegannya tetap harus disetujui dulu. Lembar: `peta.jpg`.
 
 ## Peta
 Kunci `peta-korea-50`. Bagian bergerak: `kapal` = kapal induk, `rute1`–`4`, `tempur1`–`2` terbang berdampingan, `pin` di barat waduk Chosin.

@@ -132,7 +132,7 @@ Status: **belum disetujui user**. Pengecualian: `amerika18` dan `jerman18` di ep
 - Daftar pasukan: `Object.keys(YTPasukanPerang.PASUKAN)`. Uji 12 orang pertama tiap pasukan; nomor di atas itu memakai laci yang sama tapi belum dipotret.
 
 ## Tokoh cerita 061–077
-Status: penerbang jet **disetujui user** (31 Des 2026). Tokoh lain di bagian ini **belum disetujui**.
+Status: **semua disetujui user sebagai stok** (31 Des 2026). Pratinjau adegannya tetap harus disetujui dulu.
 
 - `engine/orang-cerita.js`, dimuat sesudah `pasukan-perang.js`. Isinya hanya tambahan bernama baru; tokoh dan pasukan stok tidak berubah. Galeri dan `panggang-tokoh.cjs` memuatnya lewat `--perang`.
 - Penerbang jet: `penerbangJet67`, `penerbangJet67-2`, `penerbangJet67-lepas` (tanpa helm, untuk 1972), `penerbangJet95`, `penerbangJet95-lepas`. Kaca helm turun: `"ubah": {"visor": "turun"}`.

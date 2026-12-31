@@ -1,5 +1,5 @@
 # 064: Peta Kreta (31 Des 2026)
-**Menunggu persetujuan user (Gerbang 1).** Jangan dipasang ke adegan dulu. Lembar: `peta.jpg`.
+**Disetujui user sebagai stok (31 Des 2026).** Pratinjau adegannya tetap harus disetujui dulu. Lembar: `peta.jpg`.
 
 ## Peta
 Kunci `peta-kreta-42`. Bagian bergerak: `rute1`–`6` lalu `selam` (kapal selam) di utara pulau; `lawan1` kapal pemasok, `lawan2`–`3` pengawalnya; `pin` Teluk Suda.

@@ -1,5 +1,5 @@
 # 068: Peta Guadalcanal ke Rabaul (31 Des 2026)
-**Menunggu persetujuan user (Gerbang 1).** Jangan dipasang ke adegan dulu. Lembar: `peta.jpg`.
+**Disetujui user sebagai stok (31 Des 2026).** Pratinjau adegannya tetap harus disetujui dulu. Lembar: `peta.jpg`.
 
 ## Peta
 Kunci `peta-guadalcanal-rabaul-42`. Bagian bergerak: `pin` Guadalcanal, `pinpulang` Rabaul, `rute1`–`14` jalan pulang lurus, `tempur` = pesawatnya.

@@ -1,5 +1,5 @@
 # 071: Dokter gigi (31 Des 2026)
-**Menunggu persetujuan user (Gerbang 1).** Jangan dipasang ke adegan dulu. Lembar: `orang.jpg`.
+**Disetujui user sebagai stok (31 Des 2026).** Pratinjau adegannya tetap harus disetujui dulu. Lembar: `orang.jpg`.
 
 ## Dokter gigi
 Resep: `dokterLapangan44`, berhelm `dokterLapangan44-helm`, di `engine/orang-cerita.js`. Seragam lapangan hijau, lengan digulung, kacamata bulat. Rambut dan muka sengaja umum, tidak meniru orang aslinya. Tokoh stok `dokterGigi` tidak berubah.

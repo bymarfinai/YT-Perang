@@ -1,5 +1,5 @@
 # 075: Tiga awak kargo dan Peta Baghdad (31 Des 2026)
-**Menunggu persetujuan user (Gerbang 1).** Jangan dipasang ke adegan dulu. Lembar: `orang.jpg`, `peta.jpg`.
+**Disetujui user sebagai stok (31 Des 2026).** Pratinjau adegannya tetap harus disetujui dulu. Lembar: `orang.jpg`, `peta.jpg`.
 
 ## Tiga awak kargo
 Resep: `awakKargo03-1` kapten, `-2` kopilot, `-3` juru mesin, di `engine/orang-cerita.js`. Kemeja putih atau abu muda, dasi, headset. Muka umum, bukan tiruan orang aslinya.

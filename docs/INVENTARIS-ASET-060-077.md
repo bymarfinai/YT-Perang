@@ -105,7 +105,7 @@ Kapal miring atau tenggelam cukup diputar di adegan.
 | Ruang bawah geladak Krait | Siap (31 Des 2026, menunggu dinilai user) | `palka-kapal-nelayan-34` |
 | Peledak tempel lambung | Siap (31 Des 2026, menunggu dinilai user) | `peledak-tempel-lambung-43`, tongkatnya `tongkat-tempel-lambung-43` |
 | Baju nelayan Asia Tenggara | Siap (31 Des 2026, menunggu dinilai user) | pasukan `nelayanSamaran` di `engine/pasukan-perang.js` |
-| Peta Singapura, Selat Lombok, Australia | Siap (31 Des 2026, menunggu dinilai user) | `peta-singapura-australia-43` |
+| Peta Singapura, Selat Lombok, Australia | Siap (disetujui user 31 Des 2026) | `peta-singapura-australia-43` |
 
 Kulit awak jangan digelapkan; penyamaran cukup dari pakaian.
 
@@ -144,7 +144,7 @@ Kapal lawan jangan digambar tenggelam.
 | Kapal pemasok lawan | Siap | `kapal-kargo` |
 | Dua bom kecil | Perlu turunan | dari `bom-kecil-gelang-60` atau `bom-100kg-indonesia-12`: tanpa ganjal kayu, bentuk 1940-an |
 | Geladak dan celah sempit di bawahnya | Belum ada | pusat cerita: potongan samping, tinggi celah sekitar 60 cm |
-| Peta Kreta | Siap (31 Des 2026, menunggu dinilai user) | `peta-kreta-42` |
+| Peta Kreta | Siap (disetujui user 31 Des 2026) | `peta-kreta-42` |
 
 ### 065 · Dua B-17 yang menempel
 
@@ -154,7 +154,7 @@ Kapal lawan jangan digambar tenggelam.
 | Kokpit dan lorong | Siap | `kokpit-pengebom-42`, `lorong-pengebom-43` |
 | Bagian yang saling menancap | Perlu turunan | perut dan punggung penyok, dari `pengebom-benteng-43` |
 | Bangkai di ladang | Perlu turunan | dari `pengebom-benteng-43`; `bangkai-pengebom-41` ada di branch lain, bentuknya belum dilihat |
-| Peta Laut Utara | Siap (31 Des 2026, menunggu dinilai user) | `peta-laut-utara-44` |
+| Peta Laut Utara | Siap (disetujui user 31 Des 2026) | `peta-laut-utara-44` |
 
 ### 066 · Lanzerath Ridge
 
@@ -166,11 +166,11 @@ Kapal lawan jangan digambar tenggelam.
 | Hutan salju | Siap | `cemara-salju`, `pohon-gundul-salju` |
 | Tank, tandu | Siap | `tank-sedang-miring-43`, `tandu-lapangan` |
 | Kain putih | Perlu turunan | dari `genggam-bendera-polos`: sekarang bergaris kuning-putih |
-| Penerjun Jerman | Siap (31 Des 2026, menunggu dinilai user) | pasukan `penerjunJerman44` di `engine/orang-cerita.js` |
+| Penerjun Jerman | Siap (disetujui user 31 Des 2026) | pasukan `penerjunJerman44` di `engine/orang-cerita.js` |
 | Pagar kawat ladang | Perlu turunan | dari `kawat-berduri-tiang`: sekarang bentuknya rintangan perang |
 | Lubang perlindungan bersalju | Belum ada | atap kayu gelondong, celah tembak |
 | Peluit | Belum ada | benda kecil; suaranya sudah ada |
-| Peta Belgia | Siap (31 Des 2026, menunggu dinilai user) | `peta-belgia-44` |
+| Peta Belgia | Siap (disetujui user 31 Des 2026) | `peta-belgia-44` |
 
 ### 067 · USS William D. Porter
 
@@ -184,7 +184,7 @@ Kapal lawan jangan digambar tenggelam.
 | Geladak Iowa dari dekat | Mendekati | `geladak-perusak-42`; perlu versi lebih lebar dengan pagar |
 | Kursi roda | Belum ada | buat baru |
 | Pemicu torpedo | Belum ada | benda kecil yang lupa dilepas |
-| Peta Atlantik | Siap (31 Des 2026, menunggu dinilai user) | `peta-atlantik-43` |
+| Peta Atlantik | Siap (disetujui user 31 Des 2026) | `peta-atlantik-43` |
 
 Presiden cukup dari belakang.
 
@@ -199,7 +199,7 @@ Presiden cukup dari belakang.
 | Kokpit Zero kaca pecah | Belum ada | buat baru |
 | Gunung berapi | Belum ada | puncak dari udara |
 | Helm penerbang robek | Belum ada | benda di atas meja |
-| Peta Guadalcanal ke Rabaul | Siap (31 Des 2026, menunggu dinilai user) | `peta-guadalcanal-rabaul-42` |
+| Peta Guadalcanal ke Rabaul | Siap (disetujui user 31 Des 2026) | `peta-guadalcanal-rabaul-42` |
 
 ### 069 · Pengepungan Jadotville
 
@@ -209,11 +209,11 @@ Presiden cukup dari belakang.
 | Senapan | Siap | `senapan-tempur-panjang-53`, `senapan-mesin-magasin-atas-38`, `senapan-kokang-inggris-41` |
 | Parit, radio, truk | Siap | `parit-*`, `radio-lapangan`, `truk-angkut-50` |
 | Pesawat pulang | Siap | `angkut-dua-tingkat-52` |
-| Penjaga perdamaian 1961 | Siap (31 Des 2026, menunggu dinilai user) | pasukan `perdamaian61` di `engine/orang-cerita.js` |
+| Penjaga perdamaian 1961 | Siap (disetujui user 31 Des 2026) | pasukan `perdamaian61` di `engine/orang-cerita.js` |
 | Jet Fouga | Mendekati | `jet-latih-hidung-bulat-62`: ekornya biasa, bukan ekor V, dan catnya oranye |
 | Bangunan kota tambang | Belum ada | buat baru |
 | Botol air | Belum ada | buat baru |
-| Peta Kongo | Siap (31 Des 2026, menunggu dinilai user) | `peta-katanga-61` (Kongo selatan, supaya jarak kedua kota terbaca) |
+| Peta Kongo | Siap (disetujui user 31 Des 2026) | `peta-katanga-61` (Kongo selatan, supaya jarak kedua kota terbaca) |
 
 Pihak Katanga digambar jauh dan netral.
 
@@ -232,7 +232,7 @@ Pihak Katanga digambar jauh dan netral.
 | Tiang bendera kapal | Mendekati | `tiang-bendera`: berdiri di beton dan tanpa tali; perlu versi kapal |
 | Penarik jangkar | Mendekati | `barang-winch-kapal` atau `isi-winci`; bentuk tegaknya belum ada |
 | Ruang awak kapal | Belum ada | dinding dengan kertas pengumuman |
-| Peta Sumatra | Siap (31 Des 2026, menunggu dinilai user) | `peta-sumatra-33` |
+| Peta Sumatra | Siap (disetujui user 31 Des 2026) | `peta-sumatra-33` |
 
 Tanpa bendera Belanda.
 
@@ -248,7 +248,7 @@ Tanpa bendera Belanda.
 | Peta Pasifik | Siap | `peta-pasifik-41`; titik Saipan perlu dicek waktu dipakai |
 | Kacamata bulat lepas | Belum ada | tergeletak di karung pasir pada gambar terakhir |
 | Isi tenda bedah | Perlu turunan | dari `tenda-komando-dalam`: meja peta diganti meja bedah dan barisan tandu |
-| Dokter gigi | Siap (31 Des 2026, menunggu dinilai user) | `dokterLapangan44`, berhelm `dokterLapangan44-helm` |
+| Dokter gigi | Siap (disetujui user 31 Des 2026) | `dokterLapangan44`, berhelm `dokterLapangan44-helm` |
 
 Tanpa palang merah.
 
@@ -263,7 +263,7 @@ Tanpa palang merah.
 | Corsair mendarat perut | Perlu turunan | roda terlipat, baling bengkok |
 | Kapak kecil | Mendekati | `kapak-perang-berjanggut`: kapak abad pertengahan, tidak cocok dari dekat |
 | Kokpit Corsair | Mendekati | `kokpit-pemburu-gemuk-43`: jenis pesawatnya lain |
-| Peta Korea | Siap (31 Des 2026, menunggu dinilai user) | `peta-korea-50` |
+| Peta Korea | Siap (disetujui user 31 Des 2026) | `peta-korea-50` |
 
 ### 073 · Bat 21 dan kode golf
 
@@ -273,14 +273,14 @@ Tanpa palang merah.
 | Radio, hutan | Siap | `genggam-radio-genggam`, `pohon-hutan-pasifik`, `semak-pasifik` |
 | Pasukan lawan | Siap | `vietnam` atau `gerilyaRimba`; `rimbaModern` di naskah dari zaman lain |
 | Sampan | Belum ada | kecil, cukup tiga orang |
-| Dua orang berbaju nelayan Vietnam | Siap (31 Des 2026, menunggu dinilai user) | `nelayanVietnam-1`, `nelayanVietnam-2` |
+| Dua orang berbaju nelayan Vietnam | Siap (disetujui user 31 Des 2026) | `nelayanVietnam-1`, `nelayanVietnam-2` |
 | Penerbang jet | Siap (disetujui user 31 Des 2026) | `penerbangJet67`; tanpa helm `penerbangJet67-lepas` |
 | Botol air | Belum ada | sama dengan 069 |
 | Helm awak heli | Belum ada | terapung di sungai pada gambar terakhir |
 | Gubuk desa | Belum ada | cukup dari atas |
 | Bambu penutup orang di perahu | Belum ada | buat baru |
-| Lapangan golf bayangan | Siap (31 Des 2026, menunggu dinilai user) | `golf1`–`golf9` di `peta-garis-batas-72` |
-| Peta Vietnam garis batas | Siap (31 Des 2026, menunggu dinilai user) | `peta-garis-batas-72` |
+| Lapangan golf bayangan | Siap (disetujui user 31 Des 2026) | `golf1`–`golf9` di `peta-garis-batas-72` |
+| Peta Vietnam garis batas | Siap (disetujui user 31 Des 2026) | `peta-garis-batas-72` |
 
 ### 074 · USS Samuel B. Roberts
 
@@ -292,8 +292,8 @@ Tanpa palang merah.
 | Fregat retak | Perlu turunan | bangunan atas retak, lambung miring |
 | Dinding retak dan kabel baja | Belum ada | pusat cerita: kabel dengan pengencang |
 | Ruang mesin banjir | Belum ada | dengan pintu kedap air |
-| Pelaut Amerika 1988 | Siap (31 Des 2026, menunggu dinilai user) | pasukan `pelaut88` di `engine/orang-cerita.js` |
-| Peta Teluk Persia | Siap (31 Des 2026, menunggu dinilai user) | `peta-teluk-persia-88` |
+| Pelaut Amerika 1988 | Siap (disetujui user 31 Des 2026) | pasukan `pelaut88` di `engine/orang-cerita.js` |
+| Peta Teluk Persia | Siap (disetujui user 31 Des 2026) | `peta-teluk-persia-88` |
 
 ### 075 · Pesawat kargo di Baghdad
 
@@ -302,9 +302,9 @@ Tanpa palang merah.
 | Rudal panggul | Siap | `rudal-antipesawat-panggul-68` |
 | Kawat berduri | Siap | `kawat-berduri-gulung`: naskah menulis kurang |
 | Pesawat kargo dua mesin | Perlu turunan | dari `tanker-dua-jet-11` (badan lebar, polos): lepas pipa bensin, sayap kiri robek. `barang-miniatur-jet-sipil` cuma pajangan |
-| Tiga awak berkemeja | Siap (31 Des 2026, menunggu dinilai user) | `awakKargo03-1` sampai `-3` |
+| Tiga awak berkemeja | Siap (disetujui user 31 Des 2026) | `awakKargo03-1` sampai `-3` |
 | Kokpit tiga awak | Belum ada | dengan dua tuas mesin |
-| Peta Baghdad | Siap (31 Des 2026, menunggu dinilai user) | `peta-baghdad-03` |
+| Peta Baghdad | Siap (disetujui user 31 Des 2026) | `peta-baghdad-03` |
 
 Badan pesawat polos.
 
@@ -322,7 +322,7 @@ Badan pesawat polos.
 | Lembah curam | Belum ada | buat baru |
 | Denah pos | Belum ada | bagian yang bisa menyala dan gelap satu-satu |
 | Helm modern lepas | Belum ada | delapan buah di atas karung |
-| Peta Afganistan | Siap (31 Des 2026, menunggu dinilai user) | `peta-nuristan-09` (Afganistan timur) |
+| Peta Afganistan | Siap (disetujui user 31 Des 2026) | `peta-nuristan-09` (Afganistan timur) |
 
 ### 077 · Scott O'Grady
 
@@ -336,7 +336,7 @@ Badan pesawat polos.
 | Kokpit jet modern | Belum ada | buat baru |
 | Penerbang jet | Siap (disetujui user 31 Des 2026) | `penerbangJet95`; tanpa helm `penerbangJet95-lepas` |
 | Spons dan kantong plastik | Belum ada | untuk adegan air hujan |
-| Peta Bosnia | Siap (31 Des 2026, menunggu dinilai user) | `peta-bosnia-95` |
+| Peta Bosnia | Siap (disetujui user 31 Des 2026) | `peta-bosnia-95` |
 
 ## 5. Gerak, suasana, dan suara
 

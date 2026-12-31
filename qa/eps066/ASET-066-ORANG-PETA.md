@@ -1,5 +1,5 @@
 # 066: Penerjun Jerman dan Peta Belgia (31 Des 2026)
-**Menunggu persetujuan user (Gerbang 1).** Jangan dipasang ke adegan dulu. Lembar: `orang.jpg`, `peta.jpg`.
+**Disetujui user sebagai stok (31 Des 2026).** Pratinjau adegannya tetap harus disetujui dulu. Lembar: `orang.jpg`, `peta.jpg`.
 
 ## Penerjun Jerman
 Resep: pasukan `penerjunJerman44` (`rekrut('penerjunJerman44', n)`, orangnya beda-beda), di `engine/orang-cerita.js`. Helm tanpa bibir bertali cabang dan jaket lompat sepaha, loreng atau polos.

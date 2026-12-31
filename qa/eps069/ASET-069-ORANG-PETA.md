@@ -1,5 +1,5 @@
 # 069: Penjaga perdamaian 1961 dan Peta Kongo selatan (31 Des 2026)
-**Menunggu persetujuan user (Gerbang 1).** Jangan dipasang ke adegan dulu. Lembar: `orang.jpg`, `peta.jpg`.
+**Disetujui user sebagai stok (31 Des 2026).** Pratinjau adegannya tetap harus disetujui dulu. Lembar: `orang.jpg`, `peta.jpg`.
 
 ## Penjaga perdamaian 1961
 Resep: pasukan `perdamaian61`, di `engine/orang-cerita.js`. Seragam khaki; baret atau helm biru muda polos, sebagian lengan digulung atau bercelana pendek.

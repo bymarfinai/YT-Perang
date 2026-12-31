@@ -1,5 +1,5 @@
 # 065: Peta Laut Utara (31 Des 2026)
-**Menunggu persetujuan user (Gerbang 1).** Jangan dipasang ke adegan dulu. Lembar: `peta.jpg`.
+**Disetujui user sebagai stok (31 Des 2026).** Pratinjau adegannya tetap harus disetujui dulu. Lembar: `peta.jpg`.
 
 ## Peta
 Kunci `peta-laut-utara-44`. Bagian bergerak: `rute1`–`5` dari Hamburg ke laut; `atas` dan `bawah` = dua pengebom yang bertemu; `putar1`–`4` berbelok ke darat; `pulang1`–`9` = jalan pulang ke Inggris; `pin` Hamburg, `pinpangkalan` pangkalan.

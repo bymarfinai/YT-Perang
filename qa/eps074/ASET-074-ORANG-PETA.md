@@ -1,5 +1,5 @@
 # 074: Pelaut Amerika 1988 dan Peta Teluk Persia (31 Des 2026)
-**Menunggu persetujuan user (Gerbang 1).** Jangan dipasang ke adegan dulu. Lembar: `orang.jpg`, `peta.jpg`.
+**Disetujui user sebagai stok (31 Des 2026).** Pratinjau adegannya tetap harus disetujui dulu. Lembar: `orang.jpg`, `peta.jpg`.
 
 ## Pelaut Amerika 1988
 Resep: pasukan `pelaut88`, di `engine/orang-cerita.js`. Kemeja kerja biru muda, celana biru tua, topi berlidah atau helm kelabu polos.
