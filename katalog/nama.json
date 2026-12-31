@@ -158,6 +158,7 @@
     "⚔maju-tembak": "menyerbu serangan"
   },
   "benda": {
+    "tenda-komando": ["Tenda komando atau tenda bedah", "Isi bawaan tenda-komando-dalam; isi tenda bedah tenda-bedah-dalam", "tenda bedah operasi rumah sakit lapangan medis"],
     "mr-019-0": ["Ruang kerja duta besar", "Ruangan jadi (dinding, lantai, lampu) dari episode 019", "ruangan kamar interior"],
     "mr-020-0": ["Ruang kerja 12 × 10 m", "Ruangan jadi (dinding, lantai, lampu) dari episode 020", "ruangan kamar interior"],
     "mr-021-0": ["Ruang kerja 12 × 10 m, lampu kuning muda", "Ruangan jadi (dinding, lantai, lampu) dari episode 021", "ruangan kamar interior"],
