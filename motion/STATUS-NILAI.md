@@ -21,6 +21,7 @@ Dipisah dari `AGENTS.md` (26 Des 2026). **Juri AI dikeluarkan user dari alur (27
 | 056 | – | **Selesai dua tahap + revisi 1, digabung ke `main` atas permintaan user (29 Des 2026); belum diberi angka nilai.** Dari nol, branch `claude/eps-056-dua-tahap`: 54 dtk, 16 adegan, berakhir menggantung di "Where's the island?" (titik berhenti disetujui user: "sesuai rekomendasi lu aja"). Gerbang: GAGAL 0, LEMAH 4 (hook, peta, sendiri, cat); **revisi 1 atas permintaan user ("Betulkan yang LEMAH"): LEMAH 0**, plus dua kedipan satu frame yang tidak ditangkap gerbang. NEMBUS 0. Lama sesi: Tahap 1 sekitar 35 menit, Tahap 2 sekitar 19 menit; ongkosnya di tabel bawah |
 | 057 | – | **Selesai, digabung ke `main` atas permintaan user (30 Des 2026: "ini sampai adegan 14 aja lalu simpen di main"); belum diberi angka nilai.** Dari nol, branch `claude/eps-057-dua-tahap`: **43,4 dtk, 14 adegan**, berakhir menggantung di "They run out of runway." Penutup adegan 14 dibuat baru (pesawat berhenti di bibir pantai), belum dilihat user. Gerbang: GAGAL 0, LEMAH 1 (tidak ada gerak lambat: gerak lambatnya dulu di adegan 17). NEMBUS 0. Versi 18 adegan (52,4 dtk): commit `790c281`. Dua gerak masih pengganti (memakai helm, menyendok sup) |
 | 058 | – | **Selesai, dipotong user sampai adegan 15 dan digabung ke `main` atas permintaan user (30 Des 2026); belum diberi angka nilai.** Dari nol, branch `claude/eps-058-dua-tahap`: 47 dtk, 15 adegan, berakhir menggantung di "…just keeps on turning". Gerbang GAGAL 0, LEMAH 3 (orang terlalu kecil di adegan 3, 4, 12). Pratinjau privat: https://claude.ai/artifact/Kn1JakJo5D49q3jh483GYn. Catatan: `motion/episodes/058-laut-aru/lanjut.md` |
+| 070 | – | **Tahap 1 selesai (31 Des 2026), menunggu user melihat lembar potret.** Dari nol, branch `claude/charming-darwin-1hrz96`: 50,9 dtk, 16 adegan, narator berhenti di "And you don't put it up." NEMBUS 0. Gerbang dan efek suara belum. Rinciannya: `motion/episodes/070-tujuh-provinsi/lanjut.md` |
 
 **Narator mendahului gambar 0,4 dtk** (ketemu 26 Des): 042, 043, 045, 048–053 memakai `at: 0`. 044, 046, dan 047 sudah benar. Pemeriksaannya `motion/tools/cek-vo.py`, sudah masuk `gerbang.sh`. 042, 045, dan 052 dibiarkan (ditutup user). 053 sudah benar.
 
@@ -83,6 +84,12 @@ Pertanyaannya: berapa ongkos tiap tahap alur `motion/PANDUAN.md` §3, dan apakah
 | Revisi: adegan 1 dan 8 | sekitar 9 menit | 3.028.935 / $1,19 (sampai sebelum commit, termasuk tanya jawab) | gambar 4, gerbang sebagian 1 | user mengira ranger ketutupan rumput: penjaga di pembuka menatap langsung ke arah ranger, dan dari menara ranger terlalu jelas |
 | Revisi: rumput tinggi | sekitar 16 menit | 2.732.100 / $1,33 (sampai sebelum commit) | gambar 3, gerbang sebagian 1 (8 adegan) | user: ranger terlalu jelas kelihatan, rumput harus tinggi supaya terlihat ngumpet. Rumput lama 17 cm, padahal kepala orang tiarap setinggi hampir 1 m |
 | **Jumlah** | **sekitar 153 menit** | **33.222.922 / $24,01** | | |
+
+**070 (50,9 detik, 16 adegan), diukur 31 Des 2026:**
+
+| Tahap | Waktu | Ongkos (token / biaya) | Putaran betulkan | Catatan |
+|---|---|---|---|---|
+| 1: rencana sampai bentuk kasar | sekitar 45 menit (07:03–07:48 UTC) | 12.117.584 / $10,63 (tarif API, sampai sebelum commit) | 3 sesudah cek tembus (batas panduan 2; NEMBUS sudah 0 sejak putaran pertama, dua sisanya untuk orang yang kaku), gambar 6 | satu sesi, memori diringkas sekali di tengah. Yang memakan waktu: `ukur-ruang.cjs` gagal kalau `mukaHidup` menyala (sudah dibetulkan), pencarian kata bertanda petik, dan kamera adegan 4 yang terhalang tiang |
 
 ## Keadaan per episode (dipindah dari `AGENTS.md`, 27 Des 2026)
 
