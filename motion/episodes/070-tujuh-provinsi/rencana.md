@@ -45,7 +45,7 @@ Narator berhenti di "And you don't put it up." (kata terakhir selesai 47,6 dtk v
 | sm | 11 | kemudi | luas ruang: ruang-kapal-anjungan-42 berdiri[0] | roda kemudi |
 | b1 b2 | 11 | diam | luas ruang: ruang-kapal-anjungan-42 berdiri[1] | - |
 | - | 12 | - | - | - |
-| b1 | 13 | teropong | luas geladak haluan | teropong |
+| tr | 13 | teropong | luas geladak haluan | teropong |
 | - | 14 | - | - | - |
 | sm | 15 | baca | luas geladak haluan | kertas pesan |
 | sm | 16 | tali | luas geladak: tiang-bendera-kapal-33 | tali tiang, kain |

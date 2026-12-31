@@ -5,7 +5,7 @@ Container baru: PANDUAN §1, `motion/tools/siapkan.sh 070-tujuh-provinsi`, `pyth
 
 ## Sudah
 - 16 adegan ditulis semua, 50,9 detik, narator Kokoro am_michael. Ukuran badan 100% (1,76 m) di semua adegan; ruang 16/16 MUAT.
-- Cek tembus: NEMBUS 0. Titik rusak 0 dari 204 frame. Semua tangan yang memegang sampai ke bendanya (sisa jarak paling besar 2,9 cm, gelas adegan 8).
+- Cek tembus: NEMBUS 0. Titik rusak 0 dari 204 frame. Tangan di tali, gelas, batang kapstan, dan roda kemudi sampai ke bendanya (sisa jarak paling besar 2,9 cm, gelas adegan 8). Tangan di kunci morse (10) dan kertas (14) belum diukur, hanya dilihat di potret.
 - Gerak lambat 16%.
 
 ## Belum (Tahap 2)
