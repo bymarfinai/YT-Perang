@@ -13,7 +13,7 @@ Ini daftar saja: belum ada aset yang dibuat atau diubah. Kalau sebuah aset sudah
 
 ## 1. Ringkasan
 
-154 kebutuhan: **83 siap**, **18 perlu turunan**, **9 mendekati**, **44 belum ada**. Satu baris bisa berisi beberapa benda, dan kebutuhan yang sama di dua episode dihitung dua kali.
+154 kebutuhan: **89 siap**, **17 perlu turunan**, **5 mendekati**, **43 belum ada**. Satu baris bisa berisi beberapa benda, dan kebutuhan yang sama di dua episode dihitung dua kali.
 
 | Episode | Siap | Turunan | Mendekati | Belum |
 |---|---|---|---|---|
@@ -27,7 +27,7 @@ Ini daftar saja: belum ada aset yang dibuat atau diubah. Kalau sebuah aset sudah
 | 067 · USS William D. Porter | 8 | 0 | 0 | 1 |
 | 068 · Saburō Sakai | 4 | 0 | 0 | 4 |
 | 069 · Pengepungan Jadotville | 4 | 1 | 1 | 3 |
-| 070 · Kapal Tujuh Provinsi | 5 | 1 | 4 | 2 |
+| 070 · Kapal Tujuh Provinsi | 11 | 0 | 0 | 1 |
 | 071 · Dokter gigi Ben Salomon | 6 | 2 | 0 | 1 |
 | 072 · Hudner dan Brown | 3 | 2 | 2 | 1 |
 | 073 · Bat 21 dan kode golf | 3 | 0 | 0 | 9 |
@@ -74,7 +74,7 @@ Tanpa benda ini episodenya sulit dibuat:
 - 076: bangunan pos, lembah, dan denah pos
 - 077: F-16 terbelah
 
-068 bergantung pada kokpitnya (lihat bagian 2); 070 bisa jalan dengan aset yang ada, kecuali Dornier Wal dan ruang awak kapal.
+068 bergantung pada kokpitnya (lihat bagian 2); aset 070 sudah lengkap kecuali peta Sumatra.
 
 ## 4. Rincian per episode
 
@@ -181,9 +181,9 @@ Kapal lawan jangan digambar tenggelam.
 | Torpedo | Siap | `tabung-torpedo-lima-42`, `torpedo-perusak-amerika-38` |
 | Lampu isyarat | Siap | `lampu-isyarat-42`: naskah menulis kurang |
 | Geladak, anjungan, telepon | Siap | `geladak-perusak-42`, `ruang-kapal-anjungan-42`, `gagang-telepon-kapal` |
-| Geladak Iowa dari dekat | Siap (31 Des 2026, menunggu dinilai user) | `geladak-tempur-pagar-43` |
-| Kursi roda | Siap (31 Des 2026, menunggu dinilai user) | `kursi-roda-kayu-41` |
-| Pemicu torpedo | Siap (31 Des 2026, menunggu dinilai user) | `isian-pendorong-torpedo-42`, `bilik-pendorong-torpedo-42` |
+| Geladak Iowa dari dekat | Siap (31 Des 2026, disetujui user) | `geladak-tempur-pagar-43` |
+| Kursi roda | Siap (31 Des 2026, disetujui user) | `kursi-roda-kayu-41` |
+| Pemicu torpedo | Siap (31 Des 2026, disetujui user) | `isian-pendorong-torpedo-42`, `bilik-pendorong-torpedo-42` |
 | Peta Atlantik | Belum ada | buat baru |
 
 Presiden cukup dari belakang.
@@ -226,12 +226,12 @@ Pihak Katanga digambar jauh dan netral.
 | Kapal selam pengejar | Siap | `kapal-selam-hindia-belanda-33` |
 | Kunci morse | Siap | `barang-kunci-morse` |
 | Awak Indonesia | Siap | tokoh `pelautIndonesia` |
-| Anjungan kena bom | Perlu turunan | dari `kapal-lapis-baja-pantai-10` |
-| Pesawat pengebom Dornier Wal | Mendekati | `perahu-terbang-hindia-37`: tiga mesin; aslinya dua mesin depan-belakang di satu tiang |
-| Kapal perusak pengejar | Mendekati | perusak tua dari stok, mis. `kapal-perusak-42`; tipe Hindia Belanda tidak ditemukan |
-| Tiang bendera kapal | Mendekati | `tiang-bendera`: berdiri di beton dan tanpa tali; perlu versi kapal |
-| Penarik jangkar | Mendekati | `barang-winch-kapal` atau `isi-winci`; bentuk tegaknya belum ada |
-| Ruang awak kapal | Belum ada | dinding dengan kertas pengumuman |
+| Anjungan kena bom | Siap (31 Des 2026, menunggu dinilai user) | `kapal-lapis-baja-pantai-10-rusak` |
+| Pesawat pengebom Dornier Wal | Siap (31 Des 2026, menunggu dinilai user) | `perahu-terbang-tandem-26` |
+| Kapal perusak pengejar | Siap | `perusak-hindia-pesawat-apung-28` (terlewat waktu inventaris) |
+| Tiang bendera kapal | Siap (31 Des 2026, menunggu dinilai user) | `tiang-bendera-kapal-33` |
+| Penarik jangkar | Siap (31 Des 2026, menunggu dinilai user) | `kapstan-jangkar-10` |
+| Ruang awak kapal | Siap (31 Des 2026, menunggu dinilai user) | `ruang-awak-kapal-10` |
 | Peta Sumatra | Belum ada | buat baru |
 
 Tanpa bendera Belanda.
