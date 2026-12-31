@@ -1,5 +1,5 @@
 # Aset 074: USS Samuel B. Roberts (31 Des 2026)
-Generator: `tools/forma/kit-roberts.mjs`. Lembar gambar: `lembar.jpg`. **Belum disetujui user.** Jangan dipasang ke adegan sebelum disetujui.
+Generator: `tools/forma/kit-roberts.mjs`. Lembar gambar: `lembar.jpg`. **Disetujui user sebagai stok (31 Des 2026).** Pratinjau adegannya tetap harus disetujui dulu.
 
 | Benda | Kunci | Bagian bergerak dan yang bisa disembunyikan |
 |---|---|---|
