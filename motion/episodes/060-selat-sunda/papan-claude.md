@@ -16,3 +16,5 @@ Dibuat dari nol; versi 060 lama tidak dibuka. Rencana per adegan, kamera, dan or
 - Semburan torpedo dilihat dari depan haluan bertumpuk jadi satu. Dari samping depan baru terhitung empat.
 - Efek sinar layar menyala kalau kamera menghadap searah bulan, lalu benda terang kecil (suar) meninggalkan garis titik-titik. Bukan bendanya yang salah: arah bulan di adegan itu digeser (`cahaya(..., paksa)`).
 - Klip `oper_peluru_a`/`_b` itu rantai berjarak 1,6 m: satu peluru harus diteruskan lewat semua orang, bukan diulang dari orang pertama.
+- Tangan berhenti beberapa cm sebelum bendanya padahal `raih` mengembalikan 0: ukur letak telapak di koordinat bendanya lewat `intip.sh --js`, dekatkan orangnya, lalu geser titiknya.
+- Sesudah `ruang.json` berubah, `ukur-ruang.cjs` harus dijalankan UTUH (bukan `--adegan`), kalau tidak gerbang GAGAL.

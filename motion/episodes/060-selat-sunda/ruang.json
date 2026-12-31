@@ -262,18 +262,18 @@
    "gerak": "diam",
    "tempat": "kamar-peluru-meriam-besar-42",
    "dekat": [
-    -1.25,
-    -1.3
+    -0.8,
+    -0.37
    ],
-   "hadap": 25,
+   "hadap": 13,
    "lantai": 0,
    "tanpa": [
     "r_isi",
     "r_muatan",
     "bukaa"
    ],
-   "geser": 0.3,
-   "putar": 20
+   "geser": 0.1,
+   "putar": 10
   },
   {
    "ad": "16 kering",

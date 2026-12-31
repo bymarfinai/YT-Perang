@@ -20,7 +20,7 @@ kapal(armada, limapuluh, .9, 20); C(armada, coklat(limapuluh - armada, 22, 90) *
 # 3 lima puluh kapal dari atas
 malam_laut(C, limapuluh, rak, .9, 30); C(limapuluh, saring(mesin(rak - limapuluh, 31), None, 300), .6); C(kt('fifty'), gedebuk(32, 48, .35), .95, 0, .25, '50+')
 # 4 kamar peluru: peluru dioper, raknya kosong
-C(rak, saring(mesin(peta - rak + .1, 40), None, 260), .8, 0, .15); [(C(rak + d, denting(41 + i, (260, 640, 1200), .12), .42, p, .2, 'peluru dioper'), C(rak + d, gedebuk(43 + i, 96, .07), .6, p, .1)) for i, (d, p) in enumerate(((.45, -.3), (1.05, .2), (1.55, -.2)))]; C(rak + .1, seret(.6, 45, 'logam', .3), .35, .2, .2); C(kt('do') + .1, derit_baja(.6, 46, 52), .4, 0, .3, 'kapal mengerang')
+C(rak, saring(mesin(peta - rak + .1, 40), None, 260), .8, 0, .15); [(C(rak + d, denting(41 + i, (260, 640, 1200), .12), .42, p, .2, 'peluru dioper'), C(rak + d, gedebuk(43 + i, 96, .07), .6, p, .1)) for i, (d, p) in enumerate(((.55, -.3), (1.10, .2), (1.66, -.2)))]; lampu_padam(C, rak + 2.05, .35, 48); C(rak + .1, seret(.6, 45, 'logam', .3), .35, .2, .2); C(kt('do') + .1, derit_baja(.6, 46, 52), .4, 0, .3, 'kapal mengerang')
 # 5 peta
 C.redam(peta - .06, .14, .25); C(peta, kertas(50, .45), .55, 0, .05, 'peta'); C(peta, coklat(perth - peta, 51, 140) * .05, .8); merayap(C, peta + .5, perth - .2, .30, .1, 52); [C(kt('indonesia') - .1 + .16 * i, gedebuk(53 + i, 118, .05), .55, -.3 + .2 * i, .08, 'penanda') for i in range(4)]
 # 6 dari belakang Perth: dua kapal beriringan
@@ -36,7 +36,7 @@ C(torpedo, belah(luput - torpedo, 100) * np.linspace(.4, 1.2, N(luput - torpedo)
 # 11 lewat di bawah pagar
 dek_terbuka(C, luput, latihan, .9, 110); C(luput, belah(latihan - luput, 111) * np.interp(np.linspace(0, 1, N(latihan - luput)), [0, .45, 1], [.3, 1.5, .3]), 1.0, 0, .1, 'torpedo lewat'); C(luput + .25, gedebuk(112, 110, .06), .5, 0, .05, 'pegang pagar'); C(luput + .85, tarik_napas(113, .8), .5, 0, .05)
 # 12 peluru latihan
-C(latihan, saring(mesin(kena_ - latihan + .1, 120), None, 260), .75, 0, .15); C(latihan + .15, denting(121, (240, 600, 1150), .16), .4, 0, .25, 'peluru dipeluk'); C(kt('practice') - .02, denting(122, (190, 470, 900), .35), .5, .1, .3, 'peluru latihan'); [C(latihan + d, meriam_jauh(123 + i, 1.3), .9, p, .3) for i, (d, p) in enumerate(((.45, -.4), (2.2, .4), (3.3, -.3)))]; C(latihan + 1.7, derit_baja(1.0, 126, 48), .4, .2, .25)
+C(latihan, saring(mesin(kena_ - latihan + .1, 120), None, 260), .75, 0, .15); C(latihan + .15, denting(121, (240, 600, 1150), .16), .4, 0, .25, 'peluru dipeluk'); C(kt('practice') - .02, denting(122, (190, 470, 900), .35), .5, .1, .3, 'peluru latihan'); [C(latihan + d, meriam_jauh(123 + i, 1.3), .9, p, .3) for i, (d, p) in enumerate(((.45, -.4), (2.2, .4), (3.3, -.3)))]; S12 = kt('practice') - .42; C(S12 + .45, denting(127, (240, 600, 1150), .14), .4, -.1, .2, 'peluru diserahkan'); C(S12 + .5, gedebuk(128, 96, .07), .55, -.1, .1); C(latihan + 1.7, derit_baja(1.0, 126, 48), .4, .2, .25)
 # 13 empat torpedo mengenai Perth; yang keempat masuk gerak lambat
 malam_laut(C, kena_, SLa, .7, 130); [torpedo_kena(C, t, (.80, .72, .38)[i], 131 + 4 * i) for i, t in enumerate(KENA[:3])]
 C.redam(KENA[3] - .10, .10, .2); dentuman_bawah_air(C, KENA[3], 1.0, 145); waktu_melambat(C, SLa, 1.1, 146); C(SLa, saring(der(SLb - SLa, 147), None, 260) * np.linspace(1, .5, N(SLb - SLa)), .6, 0, .2); jantung_lambat(C, SLa, SLb, .75, 148); C(SLa + .25, derit_baja(1.5, 149, 30), .6, 0, .3, 'lambung retak')
