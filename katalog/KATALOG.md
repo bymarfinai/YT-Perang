@@ -23,8 +23,8 @@ Nilai resep: dari `motion/resep/asal.json` (adegan 039–053 yang memakai resep 
 | [Tentara racikan episode](#tentara-racikan-episode) | 267 | 10 |
 | [Barang di tangan](#barang-di-tangan) | 46 | 0 |
 | [Gerak (PUSTAKA-GERAK.md)](#gerak-pustaka-gerak-md) | 346 | 4 |
-| [Kit dunia dan efek (motion/kit)](#kit-dunia-dan-efek-motion-kit) | 92 | 0 |
-| [Efek suara (suara.py)](#efek-suara-suara-py) | 203 | 0 |
+| [Kit dunia dan efek (motion/kit)](#kit-dunia-dan-efek-motion-kit) | 92 | 1 |
+| [Efek suara (suara.py)](#efek-suara-suara-py) | 203 | 3 |
 | [Tekstur hasil hitungan sendiri](#tekstur-hasil-hitungan-sendiri) | 8 | 0 |
 | [Alat](#alat) | 87 | 0 |
 
@@ -38,6 +38,10 @@ Sudah dibuat sesi lain tapi belum digabung. Pakai dari cabangnya (`git show orig
 | gerak | OperB (racikan tripo:oper_peluru_b, belum dinamai) | `060:operB` | `motion/episodes/060-selat-sunda/tentara.json` | claude/060-tahap1-50dtk |
 | gerak | Silau (racikan berdiri, belum dinamai) | `060:silau` | `motion/episodes/060-selat-sunda/tentara.json` | claude/060-tahap1-50dtk |
 | gerak | Teropong (racikan berdiri, belum dinamai) | `060:teropong` | `motion/episodes/060-selat-sunda/tentara.json` | claude/060-tahap1-50dtk |
+| kit | Kapal malam: armada siluet dan lampu sorot, dipanen dari 060 Selat Sunda (31 De… | `kapal-malam.js` | `motion/kit/kapal-malam.js` | claude/060-tahap1-50dtk |
+| suara | peluru meriam berat berpindah tangan (asal 060) | `oper_peluru` | `motion/kit/racikan.py` | claude/060-tahap1-50dtk |
+| suara | pistol suar meletus lalu suarnya mendesing naik d detik (asal 060) | `pistol_suar` | `motion/kit/racikan.py` | claude/060-tahap1-50dtk |
+| suara | tiga laras penjelajah berat menembak bersamaan, dada bergetar (asal 060) | `salvo_penjelajah` | `motion/kit/racikan.py` | claude/060-tahap1-50dtk |
 | tentara episode | amerika44-1 pi (060-selat-sunda) | `060:pi` | `motion/episodes/060-selat-sunda/tentara.json` | claude/060-tahap1-50dtk |
 | tentara episode | amerika44-2 r1 (060-selat-sunda) | `060:r1` | `motion/episodes/060-selat-sunda/tentara.json` | claude/060-tahap1-50dtk |
 | tentara episode | amerika44-3 d2 (060-selat-sunda) | `060:d2` | `motion/episodes/060-selat-sunda/tentara.json` | claude/060-tahap1-50dtk |
@@ -1292,6 +1296,7 @@ Sudah dibuat sesi lain tapi belum digabung. Pakai dari cabangnya (`git show orig
 | motion/kit | EFEK LEDAKAN & TEMBAKAN (seri Opa Jenderal) | `efek.js` | /*@KIT efek*/ | `motion/kit/efek.js` | main +1 cabang · disetujui user (26 Des) |
 | motion/kit | FORMA GLB (pustaka aset seri Opa Jenderal) | `forma.js` | /*@KIT forma*/ | `motion/kit/forma.js` | main +1 cabang |
 | motion/kit | GENANG: air yang naik di dalam ruangan tertutup, senter, dan cahaya darurat (seri Opa Jen… | `genang.js` | /*@KIT genang*/ | `motion/kit/genang.js` | main +1 cabang |
+| motion/kit | Kapal malam: armada siluet dan lampu sorot, dipanen dari 060 Selat Sunda (31 Des 2026, be… | `kapal-malam.js` | /*@KIT kapal-malam*/ | `motion/kit/kapal-malam.js` | cabang claude/060-tahap1-50dtk |
 | motion/kit | KENDARAAN HALUS (seri Opa Jenderal) | `kendaraan.js` | /*@KIT kendaraan*/ | `motion/kit/kendaraan.js` | main +1 cabang |
 | motion/kit | KERJA SALJU: sekop yang mengikuti dua tangan, sekop dipikul, sendok makan di kepalan, dan… | `kerja-salju.js` | /*@KIT kerja-salju*/ | `motion/kit/kerja-salju.js` | main +1 cabang |
 | motion/kit | Kit SUARA jalur B: efek berlapis buatan sendiri (tanpa rekaman, tanpa kredit). Butuh nump… | `suara.py` | /*@KIT suara*/ | `motion/kit/suara.py` | main +1 cabang |
@@ -1488,6 +1493,7 @@ Sudah dibuat sesi lain tapi belum digabung. Pakai dari cabangnya (`git show orig
 | racikan bunyi per kejadian (motion/kit/racikan.py) | peluru didorong masuk laras, lalu kuncinya menutup (asal 047) | `isi_meriam` | isi_meriam(C, t, v=.5, p=.2, b=1) | `motion/kit/racikan.py` | main +1 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | peluru kena, didengar dari dalam tank (asal 047) | `pantul_dari_dalam` | pantul_dari_dalam(C, t, v=1., p=0., b=1) | `motion/kit/racikan.py` | main +1 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | peluru mental dari baja tank: dentang, ledakan kecil, desing pantulan (asal 047) | `pantul_tank` | pantul_tank(C, t, v=1., p=0., b=1, f=1.) | `motion/kit/racikan.py` | main +1 cabang · disetujui user (27 Des) |
+| racikan bunyi per kejadian (motion/kit/racikan.py) | peluru meriam berat berpindah tangan (asal 060) | `oper_peluru` | oper_peluru(C, t, v=.5, p=0., b=1) | `motion/kit/racikan.py` | cabang claude/060-tahap1-50dtk |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | peluru meriam meleset, tiang air naik lalu jatuh (asal 043) | `tiang_air` | tiang_air(C, t, v=.9, p=0., b=1, besar=1.5) | `motion/kit/racikan.py` | main +1 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | pemburu lawan menembak dari dekat, meriam dan senapan bersamaan (asal 052) | `pesawat_menembak` | pesawat_menembak(C, a, z, v=.7, b=1) | `motion/kit/racikan.py` | main +1 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | pensil menggores kertas atau peta, goresan demi goresan; f = goresan per 2 detik (asal 05… | `pensil` | pensil(C, a, z, v=.3, b=1, f=9) | `motion/kit/racikan.py` | main +1 cabang · disetujui user (27 Des) |
@@ -1502,6 +1508,7 @@ Sudah dibuat sesi lain tapi belum digabung. Pakai dari cabangnya (`git show orig
 | racikan bunyi per kejadian (motion/kit/racikan.py) | pintu palka bom terbuka, terkunci, angin masuk (asal 051) | `palka_bom` | palka_bom(C, t, v=.7, b=1) | `motion/kit/racikan.py` | main +1 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | pintu sekat atau palka baja ditutup lalu dikunci (asal 050) | `tutup_palka` | tutup_palka(C, t, v=.55, p=0., b=1) | `motion/kit/racikan.py` | main +1 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | pipa pecah lalu air menyembur di ruangan (asal 049) | `pipa_pecah` | pipa_pecah(C, a, z, v=.8, p=-.35, b=1) | `motion/kit/racikan.py` | main +1 cabang · disetujui user (27 Des) |
+| racikan bunyi per kejadian (motion/kit/racikan.py) | pistol suar meletus lalu suarnya mendesing naik d detik (asal 060) | `pistol_suar` | pistol_suar(C, t, d=1.7, v=1., b=1) | `motion/kit/racikan.py` | cabang claude/060-tahap1-50dtk |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | pita peluru ditarik dari peti lalu dipasang (asal 044) | `pita_peluru` | pita_peluru(C, t, v=.5, p=.1, b=1, n=16) | `motion/kit/racikan.py` | main +1 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | pohon retak, rebah selama `lama` detik, lalu menghantam pasir (asal 056) | `pohon_rebah` | pohon_rebah(C, t, v=1., b=1, lama=1.32) | `motion/kit/racikan.py` | main +1 cabang · belum dinilai user |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | radio berdesis lalu suara operator tanpa kata (asal 053) | `radio` | radio(C, a, z, v=.34, b=1) | `motion/kit/racikan.py` | main +1 cabang · disetujui user (27 Des) |
@@ -1531,6 +1538,7 @@ Sudah dibuat sesi lain tapi belum digabung. Pakai dari cabangnya (`git show orig
 | racikan bunyi per kejadian (motion/kit/racikan.py) | tangki bensin meletup, tutupnya terbang lalu jatuh di baja (asal 044) | `tutup_tangki` | tutup_tangki(C, t, v=1., p=.1, b=1) | `motion/kit/racikan.py` | main +1 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | telapak tangan memukul api: tepukan tumpul, udara tersapu, desis pendek (asal 055) | `tepuk_api` | tepuk_api(C, t, v=.95, p=0., b=1) | `motion/kit/racikan.py` | main +1 cabang · belum dinilai user |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | tembakan meriam tank atau meriam antitank (asal 047) | `meriam_tank` | meriam_tank(C, t, v=1., p=0., b=1, besar=1.4) | `motion/kit/racikan.py` | main +1 cabang · disetujui user (27 Des) |
+| racikan bunyi per kejadian (motion/kit/racikan.py) | tiga laras penjelajah berat menembak bersamaan, dada bergetar (asal 060) | `salvo_penjelajah` | salvo_penjelajah(C, t, v=1., p=0., b=1) | `motion/kit/racikan.py` | cabang claude/060-tahap1-50dtk |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | tong bom laut bergulir, masuk air, lalu meledak di bawah (asal 049) | `bom_laut` | bom_laut(C, t, v=1., p=-.2, b=1) | `motion/kit/racikan.py` | main +1 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | torpedo ditendang udara mampat dari tabung geladak (asal 043) | `torpedo_lepas` | torpedo_lepas(C, t, v=1., p=0., b=1, k=1.) | `motion/kit/racikan.py` | main +1 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | torpedo menghantam lambung: dentuman, tiang air, pelat sobek, kapal mengerang (asal 050) | `torpedo_kena` | torpedo_kena(C, t, v=1., b=1) | `motion/kit/racikan.py` | main +1 cabang · disetujui user (27 Des) |
