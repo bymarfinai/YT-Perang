@@ -201,6 +201,8 @@ Contoh yang disetujui user: 039, 041, 042. Episode sebelum 053 sudah ditutup.
 | `motion/SUDUT.md`, `motion/resep/README.md` | sudut kamera yang sudah dipakai; resep kamera dan suasana |
 | `motion/README.md` | susunan folder `motion/` dan perintah dasar |
 | `docs/NASKAH-PERANG-042-048.md`, `docs/NASKAH-049-052.md`, `docs/NASKAH-053-059.md`, `qa/FAKTA-042-048.md` | naskah perang dan cek faktanya |
+| `docs/NASKAH-060-062.md`, `docs/NASKAH-063-070.md`, `docs/NASKAH-071-077.md` | naskah 060–077 |
+| `docs/INVENTARIS-ASET-060-077.md` | kebutuhan aset 060–077: yang siap, perlu turunan, dan belum ada. Cek sebelum membuat aset untuk episode itu, perbarui sesudahnya |
 | `docs/RIWAYAT-GABUNG.md` | apa yang sudah digabung ke `main` dan kapan |
 | `motion/arsip/` | panduan lama sebelum disatukan; **tidak berlaku** |
 | `motion/PANDUAN-PAPAN-CERITA.md` | papan cerita, naskah, aset, SFX (untuk semua asisten) |
