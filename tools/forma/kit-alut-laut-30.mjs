@@ -6,7 +6,7 @@ export const DATA = {}, ASET = {};
 
 /* ================= PERAKIT RINGKAS =================
    Metode tambahan pada K (dipasang oleh `galangan`): letak u = 0 haluan … 1 buritan, z meter dari lunas, arah derajat (0 = haluan). */
-const ringkas = {
+export const ringkas = {
   siap(c, o = {}) { this.warna = { lam: c, atas: c, dek: JATI, bawah: MERAH_LUNAS, garis: GELAP, ...o }; return c; },
   no(id) { this.hitung ||= {}; return id + (this.hitung[id] = (this.hitung[id] || 0) + 1); },
   /** kubah utama segaris: [[u, arah, tinggi barbet, x, z],…] → part m1, m2, … */

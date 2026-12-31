@@ -1,0 +1,7 @@
+# Kit cerita YT-Perang — "peluru-latihan-152" (dibuat oleh tools/forma/kit-selat-sunda.mjs; edit generatornya, bukan file ini)
+# lukis: {"awalan":1,"keluarga":"laut","px":1024}
+badan = revolve([(0,0),(0.064,0),(0.0686,0.0093),(0.0739,0.0558),(0.0762,0.062),(0.0762,0.3224),(0.0751,0.3286),(0.0724,0.3844),(0.061,0.465),(0,0.465)], segs=48) | mat("paint", color=(0.5608,0.6392,0.6784), roughness=0.7, metallic=0.1)
+hidung = revolve([(0,0.4619),(0.0615,0.4619),(0.0611,0.4866),(0.0596,0.5108),(0.0567,0.5337),(0.0522,0.5548),(0.0462,0.5737),(0.0388,0.5898),(0.0302,0.6028),(0.0207,0.6123),(0.0105,0.6181),(0,0.62)], segs=48) | mat("paint", color=(0.4353,0.498,0.5333), roughness=0.7, metallic=0.1)
+cincin = revolve([(0.0686,0.0713),(0.0779,0.0725),(0.0785,0.0837),(0.0779,0.093),(0.0785,0.1023),(0.0779,0.1128),(0.0686,0.1141)], segs=48) | mat("brass", color=(0.5608,0.3843,0.251), roughness=0.4, metallic=0.65)
+gelang = torus(0.0758,0.0015,segs=48,rings=8) | move(0,0,0.31) | mat("iron", color=(0.3333,0.3333,0.3098), roughness=0.55, metallic=0.45)
+alas_sumbat = cyl(0.0305,.006,segs=24) | move(0,0,-.001) | add(box(0.0381,0.0076,0.008) | move(0,0,-0.002)) | mat("brass", color=(0.7255,0.5608,0.2706), roughness=0.34, metallic=0.75)
