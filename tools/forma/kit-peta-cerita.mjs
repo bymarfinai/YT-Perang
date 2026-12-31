@@ -1,25 +1,33 @@
 #!/usr/bin/env node
-// Peta kertas untuk episode 042, 043, 045, 047, 048, 056, 058, 060. Pakai: node tools/forma/kit-peta-cerita.mjs [kunci…]
-// Garis pantai asli dari Natural Earth 1:10 juta (domain publik), sudah dipotong di gambar/peta-cerita.json (banten: GSHHG resolusi penuh, LGPL). Tanpa batas negara, nama, atau lambang.
-// Lembar 0,9 × 0,62 m di atas papan. Bagian bergerak: r_rute1…n (ruas garis, munculkan satu per satu), r_pin (paku penanda), r_kita / r_lawan / r_utama (kapal penanda).
+// Peta kertas untuk episode 042, 043, 045, 047, 048, 056, 058, 060, 061, 063. Pakai: node tools/forma/kit-peta-cerita.mjs [kunci…]
+// Garis pantai asli dari Natural Earth 1:10 juta (domain publik), sudah dipotong di gambar/peta-cerita.json (banten: GSHHG resolusi penuh, LGPL; mulai 061 lewat gambar/potong-peta.py, boleh berisi danau, sungai, dan gunung). Tanpa batas negara, nama, atau lambang.
+// Lembar 0,9 × 0,62 m di atas papan. Bagian bergerak: r_rute1…n (ruas garis, munculkan satu per satu), r_pin (paku penanda), r_kita / r_lawan / r_utama (kapal penanda), r_<nama> dari pesawat().
 import fs from 'node:fs';
 import { pabrikCerita, tulisCerita, gab, acak, gunung, kotak, silinder, bola, pipa, deret, CAT, M, hex, HITAM, KROM, f } from './alat-cerita.mjs';
 import { bubut } from './kit-alut-laut.mjs';
 export const DATA = {}, ASET = {};
 const buat = pabrikCerita(ASET, DATA), D = JSON.parse(fs.readFileSync(new URL('./gambar/peta-cerita.json', import.meta.url)));
-const W = .84, H = .56, z = .02, KERTAS = M('paper', hex('#dfe3d6'), .95), TEPI = M('paper', hex('#e9e1c9'), .95), DARAT = M('paper', hex('#c9b27c'), .95), PANTAI = CAT('#4c4433', .9), TIPIS = CAT('#a9b3a8', .95), MERAH = CAT('#b2362a', .6), BIRU = CAT('#2f4f74', .6), KAYU = M('wood', hex('#6e472a'), .7), KAYU_MUDA = M('wood', hex('#c29a62'), .6);
+const W = .84, H = .56, z = .02, KERTAS = M('paper', hex('#dfe3d6'), .95), TEPI = M('paper', hex('#e9e1c9'), .95), DARAT = M('paper', hex('#c9b27c'), .95), PANTAI = CAT('#4c4433', .9), TIPIS = CAT('#a9b3a8', .95), MERAH = CAT('#b2362a', .6), SUNGAI = CAT('#4d7f9c', .85), BUKIT = CAT('#6d5531', .9), BIRU = CAT('#2f4f74', .6), KAYU = M('wood', hex('#6e472a'), .7), KAYU_MUDA = M('wood', hex('#c29a62'), .6);
+/** penanda pesawat kayu bersayap sayung (hidung +y), panjang p; gemuk = pesawat angkut atau tanker */
+const pesawatKayu = (p, gemuk) => { const b = p * (gemuk ? .062 : .055), L = gemuk ? [[0, .5], [.055, .42], [.062, .16], [.47, -.13], [.47, -.21], [.062, -.06], [.05, -.33], [.19, -.44], [.19, -.5], [0, -.46]] : [[0, .5], [.05, .3], [.075, .1], [.34, -.2], [.34, -.29], [.085, -.24], [.075, -.33], [.2, -.45], [.2, -.5], [0, -.46]];
+  return gab([`extrude2d([${[...L, ...L.slice(1, -1).reverse().map(([a, c]) => [-a, c])].map(([a, c]) => `(${f(a * p)},${f(c * p)})`).join(',')}], z0=0, z1=${f(p * .055)})`, kotak(b * 1.5, p * .74, p * .07, 0, -.04 * p, p * .085, p * .012), kotak(p * .018, p * .16, p * .15, 0, -.4 * p, p * .14, p * .005)]); };
 /** penanda kapal kayu (haluan −y), panjang p */
 const kapalKayu = (p, besar) => { const l = p * .16; return gab([`extrude2d([${[[0, -.5], [l / p, -.24], [l / p, .4], [l / p * .7, .5], [-l / p * .7, .5], [-l / p, .4], [-l / p, -.24]].map(([a, b]) => `(${f(a * p)},${f(b * p)})`).join(',')}], z0=0, z1=${f(p * .1)})`, kotak(l * 1.1, p * .3, p * .1, 0, -.02 * p, p * .145, p * .01), ...(besar ? [kotak(l * .7, p * .12, p * .16, 0, -.08 * p, p * .26, p * .01), silinder(p * .03, p * .12, 0, .08 * p, p * .24, 'z', 12), kotak(l * .8, p * .1, p * .05, 0, -.28 * p, p * .12), kotak(l * .8, p * .1, p * .05, 0, .3 * p, p * .12)] : [silinder(p * .035, p * .12, 0, .05 * p, p * .24, 'z', 10)])]); };
-const peta = (kunci, data, id, isi) => buat(kunci, { kelompok: data.eps, halus: 24, buka: [], acuan: 'Garis pantai Natural Earth 1:10 juta (domain publik)', tahun: 1943, lukis: { px: 2048, lepas: 1 }, ...data }, K => {
-  const { kotak: [x0, y0, x1, y1], darat } = D[id], T = (lon, lat) => [((lon - x0) / (x1 - x0) - .5) * W, ((lat - y0) / (y1 - y0) - .5) * H];
+const peta = (kunci, data, id, isi) => buat(kunci, { kelompok: data.eps, halus: 24, buka: [], acuan: 'Garis pantai Natural Earth 1:10 juta (domain publik)', tahun: 1943, lukis: { px: 2048, lepas: 1, bagian: D[id].kisi && { sungai: { pola: 'polos' }, bukit0: { pola: 'polos' }, bukit1: { pola: 'polos' }, bukit2: { pola: 'polos' } } }, ...data }, K => {
+  const { kotak: [x0, y0, x1, y1], darat, danau = [], sungai = [], gunung: bukit = [], kisi: garisLaut } = D[id], T = (lon, lat) => [((lon - x0) / (x1 - x0) - .5) * W, ((lat - y0) / (y1 - y0) - .5) * H];
   K.add('papan', kotak(.98, .7, .018, 0, 0, .009, .004), KAYU); K.add('lembar', kotak(.91, .63, .0012, 0, 0, z - .0014, .0003), TEPI); K.add('laut', kotak(W, H, .0012, 0, 0, z - .0004, 0), KERTAS);
   // tiap daratan: kepingan tipis + garis pantai
   darat.forEach((p, i) => { K.add('darat', `extrude2d([${p.map(q => `(${q[0]},${q[1]})`).join(',')}], z0=${f(z)}, z1=${f(z + .0009)})`, DARAT); });
   const tepi = p => Math.abs(p[0]) > W / 2 - .0012 || Math.abs(p[1]) > H / 2 - .0012, R = []; darat.forEach(p => { let r = []; [...p, p[0]].forEach((q, i, A) => { if (i && tepi(q) && tepi(A[i - 1])) { if (r.length > 1) R.push(r); r = []; } if (!r.length || Math.hypot(q[0] - r.at(-1)[0], q[1] - r.at(-1)[1]) > .0012) r.push(q); }); if (r.length > 1) R.push(r); });
   R.forEach(r => r.slice(1).forEach((q, i) => { const p = r[i], l = Math.hypot(q[0] - p[0], q[1] - p[1]); K.garisPantai = K.garisPantai || []; K.garisPantai.push([l, (p[0] + q[0]) / 2, (p[1] + q[1]) / 2, Math.atan2(q[1] - p[1], q[0] - p[0]) * 57.29578]); }));
   { const G = K.garisPantai || [], kel = new Map(); G.forEach(g => { const l = Math.max(.0015, Math.round(g[0] / .0015) * .0015).toFixed(4); (kel.get(l) || kel.set(l, []).get(l)).push(g); }); for (const [l, L] of kel) K.ulang('pesisir' + Math.round(+l * 1e4) + 'g', kotak(+l + .0009, .0011, .0006, 0, 0, 0), L.map(g => [g[1], g[2], z + .0011]), PANTAI, L.map(g => [0, 0, g[3]])); delete K.garisPantai; }
+  // isi daratan (peta pedalaman): danau, sungai, tanda gunung
+  if (danau.length) K.add('danau', gab(danau.map(p => `extrude2d([${p.map(q => `(${q[0]},${q[1]})`).join(',')}], z0=${f(z + .0004)}, z1=${f(z + .0013)})`)), KERTAS);
+  if (sungai.length) K.add('sungai', gab(sungai.map(p => `extrude2d([${p.map(q => `(${q[0]},${q[1]})`).join(',')}], z0=${f(z + .0007)}, z1=${f(z + .0014)})`)), SUNGAI);
+  [.65, .8, 1].forEach((b, i) => { const L = bukit.filter(q => q[2] <= b && q[2] > (i ? [.65, .8][i - 1] : 0)), t = .011 * b; if (L.length) K.ulang('bukit' + i, gab([`extrude2d([(${f(-t)},${f(-t * .5)}),(0,${f(t * .8)}),(${f(t)},${f(-t * .5)}),(${f(t * .8)},${f(-t * .5)}),(0,${f(t * .5)}),(${f(-t * .8)},${f(-t * .5)})], z0=0, z1=.0006)`, `extrude2d([(${f(t * .1)},${f(t * .32)}),(${f(t * .62)},${f(-t * .5)}),(${f(t * .22)},${f(-t * .5)})], z0=0, z1=.0006)`]), L.map(q => [q[0], q[1], z + .0008]), BUKIT); });
   const st = [.1, .25, .5, 1, 2, 5, 10, 20].find(s => (x1 - x0) / s < 9), kisi = (a, b) => K.add('kisi', kotak(a ? .0007 : W, a ? H : .0007, .0003, a ? b : 0, a ? 0 : b, z + .0003), TIPIS);
-  for (let v = Math.ceil(x0 / st) * st; v < x1; v += st) kisi(1, T(v, y0)[0]); for (let v = Math.ceil(y0 / st) * st; v < y1; v += st) kisi(0, T(x0, v)[1]);
+  if (garisLaut) garisLaut.forEach(([x, y, l, tegak]) => K.add('kisi', kotak(tegak ? .0007 : l, tegak ? l : .0007, .0003, x, y, z + .0003), TIPIS)); else {
+  for (let v = Math.ceil(x0 / st) * st; v < x1; v += st) kisi(1, T(v, y0)[0]); for (let v = Math.ceil(y0 / st) * st; v < y1; v += st) kisi(0, T(x0, v)[1]); }
   K.add('bingkai', gab([[0, H / 2, W, .0016], [0, -H / 2, W, .0016], [W / 2, 0, .0016, H], [-W / 2, 0, .0016, H]].map(([x, y, a, b]) => kotak(a + .0016, b + .0016, .0008, x, y, z + .0006))), PANTAI);
   const [mx, my] = data.mawar || [-.34, .2]; K.add('mawar', gab([.036, .031].map(r => `torus(${r},.0006,segs=48,rings=6) | move(${mx},${my},${z + .0008})`).concat(deret(0, 337.5, 16).map((a, i) => `extrude2d([(-.0022,0),(0,-.0022),(.0022,0),(0,${i % 4 ? i % 2 ? .014 : .021 : .03})], z0=0, z1=.0006) | rot(0,0,${a}) | move(${mx},${my},${z + .0006})`))), BIRU);
   K.ulang('paku_sudut', bubut([[0, 0], [.0055, 0], [.006, .0015], [.004, .004], [0, .0045]], 20), [[-.445, .305], [.445, .305], [-.445, -.305], [.445, -.305]].map(([x, y]) => [x, y, z - .001]), KROM);
@@ -28,7 +36,9 @@ const peta = (kunci, data, id, isi) => buat(kunci, { kelompok: data.eps, halus: 
     deret(0, n - 1, n).forEach(i => { const a = di((i + .08) / n), b = di((i + .78) / n), g = Math.atan2(b[1] - a[1], b[0] - a[0]) * 57.29578; K.add(`r_${nama}${i + 1}_garis`, kotak(Math.hypot(b[0] - a[0], b[1] - a[1]), w, .001, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, z + .0022, 0, [0, 0, g]), bahan); if (panah && i === n - 1) K.add(`r_${nama}${i + 1}_panah`, `extrude2d([(0,${f(-w * 2.2)}),(${f(w * 4.4)},0),(0,${f(w * 2.2)})], z0=0, z1=.001) | rot(0,0,${f(g)}) | move(${f(b[0])},${f(b[1])},${f(z + .0017)})`, bahan); K.poros[nama + (i + 1)] = [a[0], z, -a[1]]; }); };
   const pin = (nama, lon, lat, bahan = MERAH) => { const [x, y] = T(lon, lat); K.add(`r_${nama}_jarum`, `cyl(.0009,.03,segs=10) | move(0,0,.015) | rot(8,-6,0) | move(${f(x)},${f(y)},${f(z)})`, KROM); K.add(`r_${nama}_kepala`, `${bola(.0062, .0062, .0062, 0, 0, .033, 22)} | rot(8,-6,0) | move(${f(x)},${f(y)},${f(z)})`, bahan); K.poros[nama] = [x, z, -y]; K.gerak[nama] = ['py', 0, .2]; };
   const kapal = (nama, L, p, bahan, besar) => { K.ulang(`r_${nama}_kapal${Math.round(p * 1000)}`, kapalKayu(p, besar), L.map(([lon, lat]) => [...T(lon, lat), z + .001]), bahan, L.map(q => [0, 0, q[2] || 0])); K.poros[nama] = K.poros[nama] || [0, z, 0]; };
-  isi(K, { T, rute, pin, kapal });
+  /** pesawat kayu: nama part, [bujur, lintang, arah (derajat, 0 = utara, berlawanan jarum jam)], panjang */
+  const pesawat = (nama, [lon, lat, g], p, bahan, gemuk) => { const [x, y] = T(lon, lat); K.ulang(`r_${nama}_pesawat`, pesawatKayu(p, gemuk), [[x, y, z + .004]], bahan, [[0, 0, g]]); K.poros[nama] = [+x.toFixed(4), z, +(-y).toFixed(4)]; K.gerak[nama] = ['px', -.4, .4]; };
+  isi(K, { T, rute, pin, kapal, pesawat });
 });
 peta('peta-bougainville-43', { nama: 'Peta garis foto di pesisir', eps: '042 Old 666', mawar: [.33, .17] }, 'bougainville', (K, { rute, pin }) => { rute('rute', [[154.42, -5.42], [154.72, -5.95], [155.05, -6.55]], 11); pin('pin', 154.67, -5.42); K.titik.kamera = [[.05, .55, .5, 0, 0, 0]]; });
 peta('peta-samar-44', { nama: 'Peta laut Samar', eps: '043 Johnston', tahun: 1944, mawar: [.34, -.2] }, 'samar', (K, { kapal, rute, T }) => {
@@ -52,5 +62,17 @@ peta('peta-teluk-banten-42', { nama: 'Peta Teluk Banten', eps: '060 Selat Sunda'
   const pulau = [[106.146, -5.981], [106.144, -5.997], [106.152, -6.004], [106.19, -6.018]]; kapal('lawan', L.filter(([x, y]) => pulau.every(([a, b]) => Math.hypot(x - a, y - b) > .0065)), .0165, MERAH, false);
   kapal('jaga', [[106.13, -5.862, 80], [106.185, -5.842, 100], [106.215, -5.905, 60], [106.105, -5.835, 95], [106.24, -5.868, 120]], .026, MERAH, true);
   rute('rute', [[106.29, -5.874], [106.215, -5.882], [106.15, -5.905], [106.118, -5.925]], 8, BIRU, .003); K.titik.kamera = [[.05, .55, .5, 0, 0, 0], [.3, .2, .12, -.05, .02, .02]];
+});
+peta('peta-singapura-australia-43', { nama: 'Peta Singapura ke Australia', eps: '061 Krait', mawar: [-.33, -.19] }, 'singapura-australia', (K, { rute, pin, kapal, T }) => {
+  // pulang: keluar lewat sisi barat daya Kalimantan dan Selat Lombok; r_utama = kapal nelayan di Selat Lombok. Jalur disederhanakan
+  rute('rute', [[104.45, .85], [105.9, .45], [107.75, -.4], [108.75, -2.2], [109.4, -3.8], [112.6, -5.35], [115.35, -7.6], [115.76, -8.3]], 11); rute('lanjut', [[115.68, -10.1], [115.3, -13], [114.55, -18], [114.3, -21.3]], 9);
+  pin('pin', 103.85, 1.32); pin('pintiba', 114.14, -21.95, BIRU); kapal('utama', [[115.74, -9.05, 172]], .04, BIRU, true); const [x, y] = T(115.74, -9.05); K.poros.utama = [+x.toFixed(4), z, +(-y).toFixed(4)]; K.gerak.utama = ['px', -.4, .4];
+  K.titik.kamera = [[.05, .55, .5, 0, 0, 0], [.2, .2, .3, .08, .02, .02]];
+});
+peta('peta-hanoi-laos-67', { nama: 'Peta Hanoi ke Laos', eps: '063 Pardo', tahun: 1967, mawar: [.33, -.18], acuan: 'Garis pantai dan sungai Natural Earth 1:10 juta (domain publik); gunung dari Terrain Tiles (SRTM)' }, 'hanoi-laos', (K, { rute, pin, pesawat }) => {
+  // r_pinhanoi biru = Hanoi, r_pin merah = sasaran di utaranya; r_jet1 depan (Aman), r_jet2 belakang (Pardo); r_tanker jauh di barat daya
+  rute('rute', [[105.72, 21.44], [104.75, 20.85], [103.95, 20.35]], 9); pin('pin', 105.86, 21.56); pin('pinhanoi', 105.85, 21.03, BIRU);
+  pesawat('jet1', [103.62, 20.42, 122], .036, BIRU); pesawat('jet2', [103.98, 20.06, 122], .036, BIRU); pesawat('tanker', [101.35, 18.35, 80], .062, KAYU, true);
+  K.titik.kamera = [[.05, .55, .5, 0, 0, 0], [.1, .22, .3, -.02, .02, 0]];
 });
 if (import.meta.url === `file://${process.argv[1]}`) tulisCerita('kit-peta-cerita.mjs', ASET);

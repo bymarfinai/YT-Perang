@@ -105,7 +105,7 @@ Kapal miring atau tenggelam cukup diputar di adegan.
 | Ruang bawah geladak Krait | Belum ada | palka sempit tempat awak bersembunyi |
 | Peledak tempel lambung | Belum ada | buat baru |
 | Baju nelayan Asia Tenggara | Belum ada | untuk awak yang menyamar; tokoh `nelayan` bergaya Eropa |
-| Peta Singapura, Selat Lombok, Australia | Belum ada | `peta-jawa-australia-42` bisa jadi dasar |
+| Peta Singapura, Selat Lombok, Australia | Sedang dibuat (bentuk jadi, tekstur belum) | `peta-singapura-australia-43` |
 
 Kulit awak jangan digelapkan; penyamaran cukup dari pakaian.
 
@@ -132,8 +132,8 @@ Kapal lawan jangan digambar tenggelam.
 | Dua Phantom | Perlu turunan | dari `jet-serbaguna-dua-awak-67`: kait ekor turun, lubang, bensin bocor. Kait ekornya sekarang tidak bisa bergerak |
 | Medali dalam kotak | Mendekati | `barang-medali-perak-pajangan`; kotaknya belum ada |
 | Kokpit Phantom dari dalam | Belum ada | buat baru |
-| Penerbang jet | Belum ada | helm keras, masker, tali parasut; penerbang stok memakai topi kulit 1940-an |
-| Peta Vietnam Utara ke Laos | Belum ada | buat baru |
+| Penerbang jet | Siap (31 Des 2026, menunggu dinilai user) | `penerbangJet67`, `penerbangJet67-2` di `engine/orang-cerita.js` |
+| Peta Vietnam Utara ke Laos | Siap (menunggu dinilai user) | `peta-hanoi-laos-67` |
 
 ### 064 · Kapal selam Thrasher
 
@@ -274,7 +274,7 @@ Tanpa palang merah.
 | Pasukan lawan | Siap | `vietnam` atau `gerilyaRimba`; `rimbaModern` di naskah dari zaman lain |
 | Sampan | Belum ada | kecil, cukup tiga orang |
 | Dua orang berbaju nelayan Vietnam | Belum ada | bercaping |
-| Penerbang jet | Belum ada | sama dengan 063 |
+| Penerbang jet | Siap (menunggu dinilai user) | `penerbangJet67`; tanpa helm `penerbangJet67-lepas` |
 | Botol air | Belum ada | sama dengan 069 |
 | Helm awak heli | Belum ada | terapung di sungai pada gambar terakhir |
 | Gubuk desa | Belum ada | cukup dari atas |
@@ -334,7 +334,7 @@ Badan pesawat polos.
 | Radio, semak, parasut | Siap | `genggam-radio-genggam`, `semak-pasifik`, kit `darurat.js:parasut` |
 | F-16 terbelah dua | Perlu turunan | dari `jet-tempur-ringan-78` |
 | Kokpit jet modern | Belum ada | buat baru |
-| Penerbang jet | Belum ada | helm dan masker; dasar sama dengan 063 dan 073 |
+| Penerbang jet | Siap (menunggu dinilai user) | `penerbangJet95`; tanpa helm `penerbangJet95-lepas` |
 | Spons dan kantong plastik | Belum ada | untuk adegan air hujan |
 | Peta Bosnia | Belum ada | buat baru |
 

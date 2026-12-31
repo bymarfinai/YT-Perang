@@ -58,7 +58,7 @@
 
   // ---------- kain & benda di badan ----------
   function badan(THREE, R, r) {
-    if (!r.rok && !r.kerah && !r.kancing3d && !r.kamera && !r.skalaKepala) return null;
+    if (!r.rok && !r.kerah && !r.kancing3d && !r.kamera && !r.skalaKepala && !r.perlengkapan) return null;
     const { sm, model } = R, C = R.k * 100, g = sm.geometry, si = g.attributes.skinIndex, sw = g.attributes.skinWeight, ix = g.index, TL = sm.skeleton.bones.map(b => b.name.replace(/^.*mixamorig:?/i, '')), V3 = (x, y, z) => new THREE.Vector3(x, y, z), hasil = {};
     model.updateMatrixWorld(true); sm.skeleton.update(); const ke = new THREE.Matrix4().copy(model.matrixWorld).invert().multiply(sm.matrixWorld), v = V3(), n = g.attributes.position.count, P = new Float32Array(n * 3), pakai = new Set(ix.array), LG = /^(Left|Right)(Shoulder|Arm|ForeArm|Hand)/, iT = q => TL.indexOf(q), arm = new Float32Array(n), kpl = new Float32Array(n);
     for (const i of pakai) { sm.getVertexPosition(i, v); v.applyMatrix4(ke).multiplyScalar(C).toArray(P, i * 3); for (let k = 0; k < 4; k++) { const t = TL[si.getComponent(i, k)], w = sw.getComponent(i, k); if (/^(Left|Right)(Arm|ForeArm|Hand)/.test(t)) arm[i] += w; if (/^Head/.test(t)) kpl[i] += w; } }
@@ -116,6 +116,7 @@
     if (r.kamera) { const y = 106, z = depan(0, y) + 2.6, m = mt('#26262a', .6), pr = mt('#b9bfc4', .3), dd = [0, y, z - 3], par = [], tb = (g, q) => par.push(jahit(g, q, { satu: dd, nama: 'kamera' })); const kt = (w, h, d, x, yy, zz) => { const b = new THREE.BoxGeometry(w, h, d, 2, 2, 2); b.translate(x, yy, zz); return b; }; tb(kt(13.5, 7.4, 4.2, 0, y, z), m); tb(kt(13.7, 1.8, 4.4, 0, y + 3.4, z), pr); tb(kt(4.6, 2.2, 3.6, 0, y + 5, z), pr); const l = new THREE.CylinderGeometry(3, 3.2, 3.6, 30); l.rotateX(PI / 2); l.translate(0, y - .3, z + 3.4); tb(l, m); const k = new THREE.SphereGeometry(2.4, 24, 14); k.scale(1, 1, .3); k.translate(0, y - .3, z + 5.1); tb(k, mt('#5f8fb0', .1));
       for (const s of [-1, 1]) { const T = [[s * 6.8, y + 3, z]]; for (const [x, yy] of [[8, 113], [8.4, 118], [8, 121.6]]) T.push([s * x, yy, depan(s * x, yy) + .5]); T.push([s * 8, 124.6, -1], [s * 6, 122.6, -8.6], [0, 121, -11.4]); const q = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(T.map(p => V3(...p))), 40, .55, 8); par.push(jahit(q, mt('#4a3020', .85), { dekat: 2, nama: 'tali', saring: (x, y2) => y2 > 98 })); } hasil.kamera = par; }
 
+    if (r.perlengkapan && OR.perlengkapan) hasil.perlengkapan = OR.perlengkapan({ THREE, R, r, P, B0, V3, kena, depan, jahit, mt, kisi, TL });   // tali dan kantong di badan: engine/orang-cerita.js
     if (r.skalaKepala) { R.B.Head.scale.multiplyScalar(r.skalaKepala); R.skalaKepala = r.skalaKepala; }
     gA.dispose(); return hasil;
   }

@@ -119,6 +119,13 @@ Status: **belum disetujui user**. Pengecualian: `amerika18` dan `jerman18` di ep
 - Tiap 12 orang satu regu: ada pemimpin, radio, medis (ban putih, tanpa palang), pengintai, pengangkut, dan yang terluka.
 - Daftar pasukan: `Object.keys(YTPasukanPerang.PASUKAN)`. Uji 12 orang pertama tiap pasukan; nomor di atas itu memakai laci yang sama tapi belum dipotret.
 
+## Tokoh cerita 061–077
+Status: **belum disetujui user** (31 Des 2026).
+
+- `engine/orang-cerita.js`, dimuat sesudah `pasukan-perang.js`. Isinya hanya tambahan bernama baru; tokoh dan pasukan stok tidak berubah. Galeri dan `panggang-tokoh.cjs` memuatnya lewat `--perang`.
+- Penerbang jet: `penerbangJet67`, `penerbangJet67-2`, `penerbangJet67-lepas` (tanpa helm, untuk 1972), `penerbangJet95`, `penerbangJet95-lepas`. Kaca helm turun: `"ubah": {"visor": "turun"}`.
+- Isian resep `perlengkapan` (tali parasut, rompi, saku paha) dan topi `jet60` / `jet90` ikut tulang badan, jadi aman saat duduk, lari, dan menoleh.
+
 ## Barang di tangan
 `engine/barang-tangan.js` (`YTBarangTangan`, muat sesudah `gerak-lapis.js`) memasang barang ke tangan 82 tokoh stok. **Stok, disetujui user 24 Des 2026.** Barangnya terpisah dari tokoh, jadi siapa pun bisa memegang apa pun. Buatan sendiri, tanpa kredit Tripo; senapan panjang tetap `assets/tokoh/senapan-tripo.glb`.
 ```js
