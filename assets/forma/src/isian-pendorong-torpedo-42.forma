@@ -1,0 +1,7 @@
+# Kit cerita YT-Perang — "isian-pendorong-torpedo-42" (dibuat oleh tools/forma/kit-porter.mjs; edit generatornya, bukan file ini)
+# lukis: {"awalan":1,"px":1024,"uk":0.1}
+selongsong = (cyl(0.36,1.5,segs=56,axis=y) | move(0,0.03,0.43) | add(torus(0.36,0.012,segs=56,rings=12) | rot(90,0,0) | move(0,-0.57,0.43))) | scale(.1,.1,.1) | mat("brass", color=(0.7255,0.5608,0.2706), roughness=0.34, metallic=0.75)
+bibir = (cyl(0.43,0.08,segs=56,axis=y) | move(0,0.79,0.43)) | scale(.1,.1,.1) | mat("brass", color=(0.7255,0.5608,0.2706), roughness=0.34, metallic=0.75)
+penyala = (cyl(0.13,0.04,segs=32,axis=y) | move(0,0.84,0.43)) | scale(.1,.1,.1) | mat("paint", color=(0.6431,0.3137,0.1843), roughness=0.35, metallic=0.8)
+sumbat = (cyl(0.33,0.04,segs=48,axis=y) | move(0,-0.725,0.43)) | scale(.1,.1,.1) | mat("paint", color=(0.8118,0.7686,0.6353), roughness=0.9, metallic=0.1)
+pita = ((cyl(0.372,0.22,segs=56,axis=y) | move(0,0.33,0.43)) | cut(cyl(0.355,0.5,segs=56,axis=y) | move(0,0.33,0.43))) | scale(.1,.1,.1) | mat("paint", color=(0.702,0.2118,0.1647), roughness=0.6, metallic=0.1)

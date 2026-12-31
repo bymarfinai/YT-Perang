@@ -13,7 +13,7 @@ Ini daftar saja: belum ada aset yang dibuat atau diubah. Kalau sebuah aset sudah
 
 ## 1. Ringkasan
 
-154 kebutuhan: **80 siap**, **18 perlu turunan**, **10 mendekati**, **46 belum ada**. Satu baris bisa berisi beberapa benda, dan kebutuhan yang sama di dua episode dihitung dua kali.
+154 kebutuhan: **83 siap**, **18 perlu turunan**, **9 mendekati**, **44 belum ada**. Satu baris bisa berisi beberapa benda, dan kebutuhan yang sama di dua episode dihitung dua kali.
 
 | Episode | Siap | Turunan | Mendekati | Belum |
 |---|---|---|---|---|
@@ -24,7 +24,7 @@ Ini daftar saja: belum ada aset yang dibuat atau diubah. Kalau sebuah aset sudah
 | 064 · Kapal selam Thrasher | 5 | 0 | 0 | 1 |
 | 065 · Dua B-17 yang menempel | 2 | 2 | 0 | 1 |
 | 066 · Lanzerath Ridge | 5 | 3 | 0 | 3 |
-| 067 · USS William D. Porter | 5 | 0 | 1 | 3 |
+| 067 · USS William D. Porter | 8 | 0 | 0 | 1 |
 | 068 · Saburō Sakai | 4 | 0 | 0 | 4 |
 | 069 · Pengepungan Jadotville | 4 | 1 | 1 | 3 |
 | 070 · Kapal Tujuh Provinsi | 5 | 1 | 4 | 2 |
@@ -64,7 +64,7 @@ Tanpa benda ini episodenya sulit dibuat:
 - 064: geladak Thrasher dan celah di bawahnya (sudah dibuat)
 - 065: dua B-17 yang saling menancap
 - 066: lubang perlindungan bersalju dan penerjun Jerman
-- 067: kursi roda
+- 067: kursi roda (sudah dibuat)
 - 069: penjaga perdamaian 1961
 - 071: isi tenda bedah
 - 072: Corsair patah
@@ -142,8 +142,8 @@ Kapal lawan jangan digambar tenggelam.
 | Kapal selam | Siap | `kapal-selam-haluan-bengkak-40` |
 | Ruang kendali | Siap | `ruang-kendali-selam-inggris-43` |
 | Kapal pemasok lawan | Siap | `kapal-kargo` |
-| Dua bom kecil | Siap (31 Des 2026, menunggu dinilai user) | `bom-pesawat-kecil-41`, `bom-pesawat-kecil-penyok-41` |
-| Geladak dan celah sempit di bawahnya | Siap (31 Des 2026, menunggu dinilai user) | `geladak-selam-bercelah-41` |
+| Dua bom kecil | Siap (31 Des 2026, disetujui user) | `bom-pesawat-kecil-41`, `bom-pesawat-kecil-penyok-41` |
+| Geladak dan celah sempit di bawahnya | Siap (31 Des 2026, disetujui user) | `geladak-selam-bercelah-41` |
 | Peta Kreta | Belum ada | buat baru |
 
 ### 065 · Dua B-17 yang menempel
@@ -181,9 +181,9 @@ Kapal lawan jangan digambar tenggelam.
 | Torpedo | Siap | `tabung-torpedo-lima-42`, `torpedo-perusak-amerika-38` |
 | Lampu isyarat | Siap | `lampu-isyarat-42`: naskah menulis kurang |
 | Geladak, anjungan, telepon | Siap | `geladak-perusak-42`, `ruang-kapal-anjungan-42`, `gagang-telepon-kapal` |
-| Geladak Iowa dari dekat | Mendekati | `geladak-perusak-42`; perlu versi lebih lebar dengan pagar |
-| Kursi roda | Belum ada | buat baru |
-| Pemicu torpedo | Belum ada | benda kecil yang lupa dilepas |
+| Geladak Iowa dari dekat | Siap (31 Des 2026, menunggu dinilai user) | `geladak-tempur-pagar-43` |
+| Kursi roda | Siap (31 Des 2026, menunggu dinilai user) | `kursi-roda-kayu-41` |
+| Pemicu torpedo | Siap (31 Des 2026, menunggu dinilai user) | `isian-pendorong-torpedo-42`, `bilik-pendorong-torpedo-42` |
 | Peta Atlantik | Belum ada | buat baru |
 
 Presiden cukup dari belakang.
