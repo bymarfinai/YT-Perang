@@ -1,0 +1,56 @@
+[
+ {
+  "kunci": "bubar|betis|aset < kapal-selam-armada-haluan-bengkok-43|tripo:walk",
+  "no": 13,
+  "adegan": "bubar",
+  "bagian": "betis",
+  "benda": "aset < kapal-selam-armada-haluan-bengkok-43",
+  "gerak": "tripo:walk",
+  "besar": false
+ },
+ {
+  "kunci": "topi|betis|aset < kapal-selam-armada-haluan-bengkok-43|tripo:terbaring_luka",
+  "no": 12,
+  "adegan": "topi",
+  "bagian": "betis",
+  "benda": "aset < kapal-selam-armada-haluan-bengkok-43",
+  "gerak": "tripo:terbaring_luka",
+  "besar": false
+ },
+ {
+  "kunci": "terbuka|perut|aset < kapal-selam-armada-haluan-bengkok-43|tripo:terbaring_luka",
+  "no": 17,
+  "adegan": "terbuka",
+  "bagian": "perut+dada+paha+betis+lengan atas",
+  "benda": "aset < kapal-selam-armada-haluan-bengkok-43",
+  "gerak": "tripo:terbaring_luka",
+  "besar": false
+ },
+ {
+  "kunci": "topi|betis|anjungan-selam-armada-44|tripo:terbaring_luka",
+  "no": 12,
+  "adegan": "topi",
+  "bagian": "betis",
+  "benda": "anjungan-selam-armada-44",
+  "gerak": "tripo:terbaring_luka",
+  "besar": false
+ },
+ {
+  "kunci": "rebah|perut|aset < kapal-selam-armada-haluan-bengkok-43|tripo:terbaring_luka",
+  "no": 1,
+  "adegan": "rebah",
+  "bagian": "perut+dada+betis+lengan atas",
+  "benda": "aset < kapal-selam-armada-haluan-bengkok-43",
+  "gerak": "tripo:terbaring_luka",
+  "besar": false
+ },
+ {
+  "kunci": "bubar|betis|aset < anjungan-selam-armada-44|tripo:walk",
+  "no": 13,
+  "adegan": "bubar",
+  "bagian": "betis+sepatu",
+  "benda": "aset < anjungan-selam-armada-44",
+  "gerak": "tripo:walk",
+  "besar": false
+ }
+]

@@ -15,6 +15,7 @@ Dipisah dari `AGENTS.md` (26 Des 2026). **Juri AI dikeluarkan user dari alur (27
 | 051 | 10,2 (versi 20 adegan) | user memilih versi 14 adegan (52,7 dtk), berakhir menggantung; narator sudah serempak; sudah di `main` |
 | 052 | 8,8 | user: "udh cukup sih", jangan direvisi lagi; sudah digabung ke `main` atas permintaan user |
 | 053 | 9,6 (versi 23 adegan, sudut 52%) | sekali jadi; dipotong sampai adegan 21 (67 dtk) dan digabung ke `main` atas permintaan user di sesinya |
+| 062 | – | **Tahap 1 selesai (31 Des 2026), menunggu user melihat potretnya.** Dari nol, branch `claude/sharp-sagan-vlnynf`: 54 dtk, 17 adegan, narator berhenti di "nobody can dive" (dipilih user). NEMBUS 0. Dua gerak belum ada di library: P2.4 dan P4.1. Lanjutannya: `motion/episodes/062-growler/lanjut.md` |
 | 059 | – | **Selesai, digabung ke `main` atas permintaan user (30 Des 2026: "udh ok sih masuk ke main aja"); belum diberi angka nilai.** Dari nol, branch `claude/eps-059-dua-tahap`: 51,5 dtk, 15 adegan, narator berhenti di "push them out the gate" (user melihat potret Tahap 1 lalu menyuruh lanjut). Gerbang GAGAL 0, LEMAH 0 (lima yang tadinya lemah dibetulkan atas permintaan user), NEMBUS 0. Revisi dari user: efek suara dipasang, penjaga tidak menatap ranger, dan ladang jadi padang rumput tinggi. Pratinjau: https://claude.ai/artifact/9MZGrNb6vBJy5A2uMrovEr. Rinciannya: `motion/episodes/059-cabanatuan/lanjut.md` |
 | 054 | 8,2 (putaran 1: 8,0; sudut 42%) | **belum lulus** sesudah dua putaran juri; tangan di adegan 2 dan 10 dibetulkan sesudah dinilai; ditutup user di versi ini (29 Des), jangan direvisi tanpa permintaan user; digabung ke `main` atas permintaan user (30 Des 2026) |
 | 055 | – | sudah di `main` sebagai dua video (29 Des 2026); rincian di tabel paling bawah |
@@ -83,6 +84,12 @@ Pertanyaannya: berapa ongkos tiap tahap alur `motion/PANDUAN.md` §3, dan apakah
 | Revisi: adegan 1 dan 8 | sekitar 9 menit | 3.028.935 / $1,19 (sampai sebelum commit, termasuk tanya jawab) | gambar 4, gerbang sebagian 1 | user mengira ranger ketutupan rumput: penjaga di pembuka menatap langsung ke arah ranger, dan dari menara ranger terlalu jelas |
 | Revisi: rumput tinggi | sekitar 16 menit | 2.732.100 / $1,33 (sampai sebelum commit) | gambar 3, gerbang sebagian 1 (8 adegan) | user: ranger terlalu jelas kelihatan, rumput harus tinggi supaya terlihat ngumpet. Rumput lama 17 cm, padahal kepala orang tiarap setinggi hampir 1 m |
 | **Jumlah** | **sekitar 153 menit** | **33.222.922 / $24,01** | | |
+
+**062 (54 detik, 17 adegan), diukur 31 Des 2026:**
+
+| Tahap | Waktu | Ongkos (token / biaya) | Putaran betulkan | Catatan |
+|---|---|---|---|---|
+| 1: rencana sampai bentuk kasar | sekitar 44 menit (07:03–07:47 UTC) | 11.599.438 / $9,01 (tarif API, 93,8% baca ulang, sampai sebelum commit) | 3 (batas panduan 2; yang ketiga hanya satu kaki di adegan 13), NEMBUS 0 | satu sesi, memori diringkas sekali di tengah. Yang memakan putaran: kapten rebah di sisi yang palkanya tertutup tiang periskop, dan lantai anjungan tertutup pelat kapal 18 cm. `ukur-ruang.cjs` macet kalau `mukaHidup` menyala, sudah dibetulkan |
 
 ## Keadaan per episode (dipindah dari `AGENTS.md`, 27 Des 2026)
 

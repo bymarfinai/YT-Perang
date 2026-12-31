@@ -1,0 +1,250 @@
+{
+ "orang": {
+  "kp": {
+   "tinggi": 1.68
+  },
+  "xo": {
+   "tinggi": 1.68
+  },
+  "a1": {
+   "tinggi": 1.68
+  },
+  "a2": {
+   "tinggi": 1.68
+  },
+  "a3": {
+   "tinggi": 1.68
+  },
+  "b1": {
+   "tinggi": 1.68
+  },
+  "b2": {
+   "tinggi": 1.68
+  }
+ },
+ "adegan": [
+  {
+   "ad": "1 rebah, 3, 12, 13, 17",
+   "orang": "kp",
+   "gerak": "rebah",
+   "tempat": "anjungan-selam-armada-44",
+   "dekat": [
+    0.622,
+    -3.35
+   ],
+   "hadap": 0,
+   "detik": [
+    0,
+    2
+   ],
+   "kiri": {
+    "titik": [
+     1.01,
+     0.5,
+     -3.8
+    ],
+    "sumbu": [
+     0,
+     1,
+     0
+    ],
+    "tebal": 0.02
+   }
+  },
+  {
+   "ad": "2 tuas",
+   "orang": "b1",
+   "gerak": "diam",
+   "tempat": "ruang-bawah-palka-selam-43",
+   "dekat": [
+    0.6,
+    0.72
+   ],
+   "hadap": 90,
+   "kanan": {
+    "titik": [
+     1.03,
+     1.066,
+     0.72
+    ],
+    "sumbu": [
+     -0.84,
+     0.54,
+     0
+    ],
+    "tebal": 0.016
+   }
+  },
+  {
+   "ad": "4 bawah lubang, 15, 16",
+   "orang": "xo",
+   "gerak": "diam",
+   "tempat": "ruang-bawah-palka-selam-43",
+   "dekat": [
+    0,
+    1.0
+   ],
+   "hadap": 180,
+   "kanan": {
+    "titik": [
+     0.2,
+     1.3,
+     0.55
+    ],
+    "sumbu": [
+     0,
+     1,
+     0
+    ],
+    "tebal": 0.02
+   },
+   "kiri": {
+    "titik": [
+     -0.2,
+     1.2,
+     0.55
+    ],
+    "sumbu": [
+     0,
+     1,
+     0
+    ],
+    "tebal": 0.02
+   }
+  },
+  {
+   "ad": "6 kapten",
+   "orang": "kp",
+   "gerak": "diam",
+   "tempat": "anjungan-selam-armada-44",
+   "dekat": [
+    0,
+    0.45
+   ],
+   "hadap": 0
+  },
+  {
+   "ad": "6 panggung kiri, 8",
+   "orang": "a1",
+   "gerak": "lihat",
+   "tempat": "anjungan-selam-armada-44",
+   "dekat": [
+    -0.62,
+    -1.85
+   ],
+   "hadap": -15,
+   "lantai": 2.17
+  },
+  {
+   "ad": "6 panggung kanan",
+   "orang": "a2",
+   "gerak": "lihat",
+   "tempat": "anjungan-selam-armada-44",
+   "dekat": [
+    0.62,
+    -1.85
+   ],
+   "hadap": 20,
+   "lantai": 2.17
+  },
+  {
+   "ad": "8 pagar",
+   "orang": "kp",
+   "gerak": "diam",
+   "tempat": "anjungan-selam-armada-44",
+   "dekat": [
+    -0.4,
+    0.72
+   ],
+   "hadap": 0
+  },
+  {
+   "ad": "8 tunjuk",
+   "orang": "a1",
+   "gerak": "tunjuk",
+   "tempat": "anjungan-selam-armada-44",
+   "dekat": [
+    -0.62,
+    -1.85
+   ],
+   "hadap": 0,
+   "lantai": 2.17
+  },
+  {
+   "ad": "10 terhempas",
+   "orang": "b1",
+   "gerak": "hempas",
+   "tempat": "ruang-bawah-palka-selam-43",
+   "dekat": [
+    -0.35,
+    1.4
+   ],
+   "hadap": 90,
+   "detik": [
+    0,
+    1.2
+   ]
+  },
+  {
+   "ad": "13 ke palka",
+   "orang": "a2",
+   "gerak": "jalan",
+   "tempat": "anjungan-selam-armada-44",
+   "dekat": [
+    0.42,
+    0.8
+   ],
+   "hadap": 180,
+   "ke": [
+    0.42,
+    0.2
+   ]
+  },
+  {
+   "ad": "13 dekat palka",
+   "orang": "a3",
+   "gerak": "lihat",
+   "tempat": "anjungan-selam-armada-44",
+   "dekat": [
+    -0.2,
+    -0.2
+   ],
+   "hadap": 100
+  },
+  {
+   "ad": "14 tangga",
+   "orang": "a2",
+   "gerak": "turun",
+   "tempat": "ruang-bawah-palka-selam-43",
+   "dekat": [
+    0,
+    0.93
+   ],
+   "hadap": 180,
+   "lantai": 0,
+   "tetap": true
+  },
+  {
+   "ad": "14 kaki tangga",
+   "orang": "xo",
+   "gerak": "diam",
+   "tempat": "ruang-bawah-palka-selam-43",
+   "dekat": [
+    0,
+    1.75
+   ],
+   "hadap": 180
+  },
+  {
+   "ad": "15 belakang",
+   "orang": "b2",
+   "gerak": "diam",
+   "tempat": "ruang-bawah-palka-selam-43",
+   "dekat": [
+    0.45,
+    1.75
+   ],
+   "hadap": 190
+  }
+ ]
+}
