@@ -1,6 +1,6 @@
 # Cek fakta 071–077
 
-31 Des 2026. Tujuh cerita pilihan user dari batch 11 (nomor 1–3) dan batch 12 (nomor 1–4). **Pembuka dan penutup di sini menggantikan yang ada di berkas batch.** Tanda (dibaca) berarti artikelnya dibuka; (kutipan pencarian) berarti hanya ringkasannya yang terbaca.
+31 Des 2026. Tujuh cerita pilihan user dari batch 11 (nomor 1–3) dan batch 12 (nomor 1–4). **Pembuka dan penutup di sini menggantikan yang ada di berkas batch.** Naskahnya: `docs/NASKAH-071-077.md`. Tanda (dibaca) berarti artikelnya dibuka; (kutipan pencarian) berarti hanya ringkasannya yang terbaca.
 
 | Eps | Cerita | Hasil |
 |---|---|---|
@@ -27,7 +27,7 @@
 - Kalimat terakhir: Before he passed out, Jesse Brown only had one message. Tell Daisy I love her.
 - Kakinya terjepit; kapak dan pemadam api dicoba 45 menit; suhu 15°F (sekitar minus 9°C); 15 mil di belakang garis musuh; helikopter tidak bisa terbang malam.
 - Kata terakhir ada dua versi: "Tell Daisy I love her" dan "Just tell Daisy how much I love her". Daisy istrinya.
-- Bahan tambahan: Hudner bilang "we'll be back", lalu pada 2013 ia kembali ke Korea Utara mencari jenazah Brown dan tidak menemukannya (kutipan pencarian).
+- Bahan tambahan: Hudner bilang "we'll be back", (kutipan pencarian). Juli 2013 ia terbang ke Pyongyang untuk mencari jenazah Brown, tetapi diminta kembali lain waktu (dibaca).
 - Brown penerbang Afrika-Amerika pertama yang lulus pendidikan dasar terbang Angkatan Laut AS. Pemboman napalm atas lokasi jatuhnya tidak perlu dipakai.
 - Sumber: https://en.wikipedia.org/wiki/Thomas_J._Hudner_Jr. (dibaca) · https://en.wikipedia.org/wiki/Jesse_L._Brown (dibaca)
 
