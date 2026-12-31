@@ -1,31 +1,26 @@
-# 060: Tahap 1 berhenti di batas, NEMBUS masih 2 (31 Des 2026)
+# 060: Tahap 2 selesai, menunggu user menilai (31 Des 2026)
 
-Branch `claude/060-tahap1-50dtk`. Belum ada pratinjau, belum disetujui user. Container baru: PANDUAN §1, `motion/tools/siapkan.sh 060-selat-sunda`, `python3 motion/tools/ep-urai.py 060-selat-sunda`.
+Branch `claude/060-tahap1-50dtk`. Pratinjau privat: https://claude.ai/artifact/2Vp2ft87GymfPwgLwHbhUu. Belum disetujui user.
+Container baru: PANDUAN §1, `motion/tools/siapkan.sh 060-selat-sunda`, `python3 motion/tools/ep-urai.py 060-selat-sunda`, lalu lanjut di `output/mf/060-selat-sunda/ep.src`. Suara: `PLAFON=.90 motion/tools/suara.sh 060-selat-sunda`.
 
-## Yang sudah jadi
-- Suara dan waktu kata (140/140 cocok), rencana 18 adegan (`cek-alur` lolos), ruang 15/15 MUAT, ukuran badan 100% (tinggi 1,62).
-- Semua 18 adegan tertulis dan sudah dipotret. Dibetulkan 2 kali (batasnya 2).
+## Keadaan
+- 51 dtk, 18 adegan. Gerak lambat sekali: 35,0–36,7 dtk, paling lambat 17%.
+- Gerbang: GAGAL 0. NEMBUS 0, ruang 21/21 MUAT, temuan gerak 0.
+- Suara: narator di atas efek median 15,7 dB, 1 dari 140 kata di bawah 0 dB ("her" di 34,5 dtk, -6 dB, tepat di hantaman torpedo), tidak pecah.
 
-## Menunggu keputusan user: NEMBUS 2, dua-duanya adegan 4
-Peluru yang dioper masuk ke lengan bawah dan siku dua pengoper (`operA`, `operB`). Peluru ditaruh di tengah kedua tangan, padahal lengannya melintang di bawahnya. Sudah turun dari 4 sesudah pelurunya diturunkan 3 cm. Usul: majukan peluru sekitar 4–6 cm dari badan dan naikkan lagi supaya duduk di telapak, lalu `cek-tembus.cjs` untuk adegan `rak`.
-
-## Kelemahan yang sudah kelihatan (belum dibetulkan)
-| Adegan | Yang kurang |
+## LEMAH 6 (user yang memutuskan)
+| Adegan | Kata alat |
 |---|---|
-| 1, 11, 12 | orangnya kaku menurut `cek-tembus` (tangan dan kepala cuma bergerak 0,7–4,3 cm) |
-| 3, 18 | beberapa kapal pengangkut saling bersentuhan (`ARMADA`, jarak acaknya kurang) |
-| 4 | dua pengoper bergerak persis sama; muka `tegang` seperti menyeringai |
-| 11, 12 | titik berdiri di kode beda 1,7 cm dan 2,7 cm dari `ruang-hasil.json`: salin ulang (`d1` x 8,545; `p1` z −0,473) |
-| 12 | tangan awak belum meyakinkan memeluk peluru latihan |
-| 14 | satu sorot masih jadi pita putih mendatar di belakang kapal |
-| 16, 17 | muka `tegang` seperti menyeringai: ganti `stern` atau `worried` |
-| 17 | ada garis titik-titik miring di langit; asalnya belum dicari |
-| 2, 17 | `kp` (2) dan `d1`, `d2` (17) belum diukur di `ruang.json` |
+| 3 lima puluh kapal | cuma kamera yang gerak (isi berubah 5%, batas 7%) |
+| 4 kamar peluru | cuma kamera yang gerak (3%) |
+| 5 peta | awal mirip akhir (9% layar berubah, batas 13%) |
+| 12 peluru latihan | cuma kamera yang gerak (5%); orang belakang kaku (6,6 cm selama 3,9 dtk) |
+| 17 pistol suar | cuma kamera yang gerak (1%) |
 
 ## Gerak yang kurang (sudah dilaporkan ke user, sekali)
-| KURANG | Dipakai | Adegan |
-|---|---|---|
-| memasukkan tabung suar ke meriam (P5.1): dua lengan mendekap tabung, melangkah, mendorong ke lubang setinggi dada, 2,5 dtk | pistol suar yang diangkat | 17 |
+Memasukkan tabung suar ke meriam (P5.1), adegan 17: diganti pistol suar yang diangkat.
 
-## Belum (Tahap 2)
-Efek suara, lembar gerak, `gerbang.sh`, pratinjau.
+## Belum
+- MP4 belum dirender; menunggu pratinjau disetujui.
+- Suara dan kelancaran di HP belum bisa dinilai dari sini.
+- `motion/kit/kapal-malam.js` dan 3 bunyi baru di `racikan.py` hasil panen, belum dinilai user. Adegan 060 sendiri masih memakai kode di `scene.ed`.

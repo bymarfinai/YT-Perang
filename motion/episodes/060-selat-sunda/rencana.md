@@ -60,3 +60,5 @@ Narator berhenti di "Flares." (user meminta 50 detik; dua paragraf terakhir nask
 | pi | 17 | diam | luas geladak samping kanan | tangan kosong |
 | kp | 2 | diam | luas anjungan terbuka 8 × 2 m, sudah diukur MUAT | dinding anjungan di belakangnya |
 | - | 18 | - | - | - |
+
+Potret detail Tahap 2 (31 Des 2026): adegan 1–18 ✓, dilihat di potret besar dan lembar gerak.
