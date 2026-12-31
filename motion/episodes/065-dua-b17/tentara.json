@@ -5,12 +5,15 @@
   "diam": ["tripo:idle", 0, 5, "worried", 8],
   "ngeri": ["tripo:scared_02", 0, 3.2, "takut", 10],
   "lihat": ["tripo:look_around", 0, 0, "worried", 8],
-  "lompat": ["tripo:jump_down", 0.6, 1.8, "tegang", 14, {"tahan": true}]
+  "lompat": ["tripo:lompat_pintu", 0, 3.2, "tegang", 16, {"tahan": true}],
+  "belakang": ["tripo:terhempas_belakang", 0, 2.4, "shock", 20, {"tahan": true}],
+  "samping": ["tripo:terhempas_samping", 0, 2.4, "shock", 20, {"tahan": true}],
+  "angkat": ["tripo:terangkat_berlutut", 0, 2.8, "takut", 20, {"tahan": true}]
  },
  "orang": {
   "rj": {"resep": "penerbang", "ubah": {"kumis": null, "baju": "#7a5232", "celana": "#75704f", "warnaTopi": "#5a3a25", "wajah": {"iris": "#4a7391", "hidung": [0.95, 1.05, 1.15]}}, "klip": ["setir"]},
   "kp": {"resep": "penerbang", "ubah": {"kumis": null, "kulit": "#e2b08a", "rambut": "#2a1e18", "baju": "#5f5a3c", "celana": "#6f6a4c", "warnaTopi": "#3f2c20", "wajah": {"iris": "#5a4630", "hidung": [1.1, 0.95, 1.0]}}, "klip": ["setir"]},
-  "a1": {"resep": "penerbang", "ubah": {"kumis": null, "kulit": "#edc0a0", "rambut": "#b5622c", "baju": "#8a6540", "celana": "#6a6746", "warnaTopi": "#6a4a30", "wajah": {"iris": "#4f7a52", "hidung": [1.0, 1.0, 1.2]}}, "klip": ["diam", "ngeri", "lompat"]},
-  "a2": {"resep": "penerbang", "ubah": {"kulit": "#d9a07a", "rambut": "#3a2a20", "baju": "#54503a", "celana": "#4f4a38", "warnaTopi": "#4a3322"}, "klip": ["diam", "ngeri", "lompat"]},
-  "a3": {"resep": "penerbang", "ubah": {"kumis": null, "kulit": "#f0c7a8", "rambut": "#6b4526", "baju": "#74532f", "celana": "#857a58", "warnaTopi": "#7a5636", "wajah": {"iris": "#3f5f7a", "hidung": [1.2, 1.0, 1.0]}}, "klip": ["lihat", "ngeri", "lompat"]}
+  "a1": {"resep": "penerbang", "ubah": {"kumis": null, "kulit": "#edc0a0", "rambut": "#b5622c", "baju": "#8a6540", "celana": "#6a6746", "warnaTopi": "#6a4a30", "wajah": {"iris": "#4f7a52", "hidung": [1.0, 1.0, 1.2]}}, "klip": ["diam", "ngeri", "lompat", "belakang"]},
+  "a2": {"resep": "penerbang", "ubah": {"kulit": "#d9a07a", "rambut": "#3a2a20", "baju": "#54503a", "celana": "#4f4a38", "warnaTopi": "#4a3322"}, "klip": ["diam", "ngeri", "lompat", "angkat"]},
+  "a3": {"resep": "penerbang", "ubah": {"kumis": null, "kulit": "#f0c7a8", "rambut": "#6b4526", "baju": "#74532f", "celana": "#857a58", "warnaTopi": "#7a5636", "wajah": {"iris": "#3f5f7a", "hidung": [1.2, 1.0, 1.0]}}, "klip": ["lihat", "ngeri", "lompat", "samping"]}
  }}

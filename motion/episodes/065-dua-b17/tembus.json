@@ -25,5 +25,77 @@
   "benda": "aset < kokpit",
   "gerak": "tripo:sit (duduk)",
   "besar": false
+ },
+ {
+  "kunci": "melayang|batok kepala|aset < lorong|tripo:terhempas_samping",
+  "no": 7,
+  "adegan": "melayang",
+  "bagian": "batok kepala",
+  "benda": "aset < lorong",
+  "gerak": "tripo:terhempas_samping",
+  "besar": false
+ },
+ {
+  "kunci": "lompat|dada|pintu-gelap < pasangan|tripo:lompat_pintu",
+  "no": 16,
+  "adegan": "lompat",
+  "bagian": "dada+paha+betis+lengan atas",
+  "benda": "pintu-gelap < pasangan",
+  "gerak": "tripo:lompat_pintu",
+  "besar": true
+ },
+ {
+  "kunci": "lubang|lengan bawah|aset < lorong|tripo:scared_02",
+  "no": 14,
+  "adegan": "lubang",
+  "bagian": "lengan bawah",
+  "benda": "aset < lorong",
+  "gerak": "tripo:scared_02",
+  "besar": true
+ },
+ {
+  "kunci": "lompat|perut|aset < pasangan|tripo:lompat_pintu",
+  "no": 16,
+  "adegan": "lompat",
+  "bagian": "perut+paha+betis",
+  "benda": "aset < pasangan",
+  "gerak": "tripo:lompat_pintu",
+  "besar": true
+ },
+ {
+  "kunci": "melayang|betis|aset < lorong|tripo:terhempas_belakang",
+  "no": 7,
+  "adegan": "melayang",
+  "bagian": "betis",
+  "benda": "aset < lorong",
+  "gerak": "tripo:terhempas_belakang",
+  "besar": false
+ },
+ {
+  "kunci": "lompat|betis|aset < pasangan|tripo:lompat_pintu",
+  "no": 16,
+  "adegan": "lompat",
+  "bagian": "betis",
+  "benda": "aset < pasangan",
+  "gerak": "tripo:lompat_pintu",
+  "besar": false
+ },
+ {
+  "kunci": "lompat|badan|pintu-gelap < pasangan|tripo:lompat_pintu",
+  "no": 16,
+  "adegan": "lompat",
+  "bagian": "badan+paha+betis",
+  "benda": "pintu-gelap < pasangan",
+  "gerak": "tripo:lompat_pintu",
+  "besar": false
+ },
+ {
+  "kunci": "melayang|lengan bawah|aset < lorong|tripo:terhempas_belakang",
+  "no": 7,
+  "adegan": "melayang",
+  "bagian": "lengan bawah",
+  "benda": "aset < lorong",
+  "gerak": "tripo:terhempas_belakang",
+  "besar": false
  }
 ]
