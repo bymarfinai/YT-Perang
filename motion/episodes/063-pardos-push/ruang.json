@@ -1,0 +1,378 @@
+{
+ "orang": {
+  "pd": {
+   "tinggi": 1.68
+  },
+  "am": {
+   "tinggi": 1.68
+  },
+  "wb": {
+   "tinggi": 1.68
+  },
+  "wa": {
+   "tinggi": 1.68
+  },
+  "v1": {
+   "tinggi": 1.68
+  },
+  "v2": {
+   "tinggi": 1.68
+  },
+  "v3": {
+   "tinggi": 1.68
+  },
+  "v4": {
+   "tinggi": 1.68
+  }
+ },
+ "adegan": [
+  {
+   "ad": "2 pilot",
+   "orang": "pd",
+   "gerak": "setir",
+   "tempat": "kokpit-jet-dua-awak-67",
+   "dekat": [
+    0,
+    -0.06
+   ],
+   "hadap": 0,
+   "lantai": 0.14,
+   "geser": 0.14,
+   "putar": 5,
+   "kanan": {
+    "titik": [
+     0,
+     0.628,
+     0.24
+    ],
+    "sumbu": [
+     0,
+     1,
+     0
+    ],
+    "tebal": 0.018
+   },
+   "kiri": {
+    "titik": [
+     0.325,
+     0.895,
+     0.13
+    ],
+    "sumbu": [
+     1,
+     0,
+     0
+    ],
+    "tebal": 0.018
+   }
+  },
+  {
+   "ad": "2 pilot",
+   "orang": "wb",
+   "gerak": "jagaB",
+   "tempat": "kokpit-jet-dua-awak-67",
+   "dekat": [
+    0,
+    -1.7
+   ],
+   "hadap": 0,
+   "lantai": 0.18,
+   "geser": 0.14,
+   "putar": 5
+  },
+  {
+   "ad": "7 bensin",
+   "orang": "am",
+   "gerak": "setir",
+   "tempat": "kokpit-jet-dua-awak-67",
+   "dekat": [
+    0,
+    -0.06
+   ],
+   "hadap": 0,
+   "lantai": 0.14,
+   "geser": 0.14,
+   "putar": 5,
+   "kanan": {
+    "titik": [
+     0,
+     0.628,
+     0.24
+    ],
+    "sumbu": [
+     0,
+     1,
+     0
+    ],
+    "tebal": 0.018
+   },
+   "kiri": {
+    "titik": [
+     0.325,
+     0.895,
+     0.13
+    ],
+    "sumbu": [
+     1,
+     0,
+     0
+    ],
+    "tebal": 0.018
+   }
+  },
+  {
+   "ad": "15 lepas",
+   "orang": "pd",
+   "gerak": "setir",
+   "tempat": "kokpit-jet-dua-awak-67",
+   "dekat": [
+    0,
+    -0.06
+   ],
+   "hadap": 0,
+   "lantai": 0.14,
+   "geser": 0.14,
+   "putar": 5,
+   "kanan": {
+    "titik": [
+     0,
+     0.628,
+     0.24
+    ],
+    "sumbu": [
+     0,
+     1,
+     0
+    ],
+    "tebal": 0.018
+   },
+   "kiri": {
+    "titik": [
+     0.325,
+     0.895,
+     0.13
+    ],
+    "sumbu": [
+     1,
+     0,
+     0
+    ],
+    "tebal": 0.018
+   }
+  },
+  {
+   "ad": "1 luar",
+   "orang": "pd",
+   "gerak": "setir",
+   "tempat": "jet-dua-awak-mesin-hangus-67",
+   "dekat": [
+    0,
+    4.55
+   ],
+   "hadap": 0,
+   "lantai": 1.75,
+   "geser": 0.2,
+   "putar": 5,
+   "tanpa": [
+    "konsol",
+    "kursi_tuas",
+    "kursi_bak"
+   ]
+  },
+  {
+   "ad": "5 luar",
+   "orang": "pd",
+   "gerak": "setir",
+   "tempat": "jet-dua-awak-mesin-hangus-67",
+   "dekat": [
+    0,
+    4.55
+   ],
+   "hadap": 0,
+   "lantai": 1.75,
+   "geser": 0.2,
+   "putar": 5,
+   "tanpa": [
+    "konsol",
+    "kursi_tuas",
+    "kursi_bak"
+   ]
+  },
+  {
+   "ad": "6 luar",
+   "orang": "pd",
+   "gerak": "setir",
+   "tempat": "jet-dua-awak-mesin-hangus-67",
+   "dekat": [
+    0,
+    4.55
+   ],
+   "hadap": 0,
+   "lantai": 1.75,
+   "geser": 0.2,
+   "putar": 5,
+   "tanpa": [
+    "konsol",
+    "kursi_tuas",
+    "kursi_bak"
+   ]
+  },
+  {
+   "ad": "9 luar",
+   "orang": "pd",
+   "gerak": "setir",
+   "tempat": "jet-dua-awak-mesin-hangus-67",
+   "dekat": [
+    0,
+    4.55
+   ],
+   "hadap": 0,
+   "lantai": 1.75,
+   "geser": 0.2,
+   "putar": 5,
+   "tanpa": [
+    "konsol",
+    "kursi_tuas",
+    "kursi_bak"
+   ]
+  },
+  {
+   "ad": "12 luar",
+   "orang": "pd",
+   "gerak": "setir",
+   "tempat": "jet-dua-awak-mesin-hangus-67",
+   "dekat": [
+    0,
+    4.55
+   ],
+   "hadap": 0,
+   "lantai": 1.75,
+   "geser": 0.2,
+   "putar": 5,
+   "tanpa": [
+    "konsol",
+    "kursi_tuas",
+    "kursi_bak"
+   ]
+  },
+  {
+   "ad": "13 luar",
+   "orang": "pd",
+   "gerak": "setir",
+   "tempat": "jet-dua-awak-mesin-hangus-67",
+   "dekat": [
+    0,
+    4.55
+   ],
+   "hadap": 0,
+   "lantai": 1.75,
+   "geser": 0.2,
+   "putar": 5,
+   "tanpa": [
+    "konsol",
+    "kursi_tuas",
+    "kursi_bak"
+   ]
+  },
+  {
+   "ad": "16 luar",
+   "orang": "pd",
+   "gerak": "setir",
+   "tempat": "jet-dua-awak-mesin-hangus-67",
+   "dekat": [
+    0,
+    4.55
+   ],
+   "hadap": 0,
+   "lantai": 1.75,
+   "geser": 0.2,
+   "putar": 5,
+   "tanpa": [
+    "konsol",
+    "kursi_tuas",
+    "kursi_bak"
+   ]
+  },
+  {
+   "ad": "18 luar",
+   "orang": "pd",
+   "gerak": "setir",
+   "tempat": "jet-dua-awak-mesin-hangus-67",
+   "dekat": [
+    0,
+    4.55
+   ],
+   "hadap": 0,
+   "lantai": 1.75,
+   "geser": 0.2,
+   "putar": 5,
+   "tanpa": [
+    "konsol",
+    "kursi_tuas",
+    "kursi_bak"
+   ]
+  },
+  {
+   "ad": "5 luar",
+   "orang": "am",
+   "gerak": "setir",
+   "tempat": [
+    {
+     "kunci": "jet-dua-awak-kait-ekor-67",
+     "x": 20
+    }
+   ],
+   "dekat": [
+    20,
+    4.55
+   ],
+   "hadap": 0,
+   "lantai": 1.75,
+   "geser": 0.2,
+   "putar": 5,
+   "tanpa": [
+    "konsol",
+    "kursi_tuas",
+    "kursi_bak"
+   ]
+  },
+  {
+   "ad": "14 luar",
+   "orang": "am",
+   "gerak": "setir",
+   "tempat": "jet-dua-awak-kait-ekor-67",
+   "dekat": [
+    0,
+    4.55
+   ],
+   "hadap": 0,
+   "lantai": 1.75,
+   "geser": 0.2,
+   "putar": 5,
+   "tanpa": [
+    "konsol",
+    "kursi_tuas",
+    "kursi_bak"
+   ]
+  },
+  {
+   "ad": "14 luar",
+   "orang": "wa",
+   "gerak": "jagaB",
+   "tempat": "jet-dua-awak-kait-ekor-67",
+   "dekat": [
+    0,
+    2.88
+   ],
+   "hadap": 0,
+   "lantai": 1.79,
+   "geser": 0.2,
+   "putar": 5,
+   "tanpa": [
+    "konsol",
+    "kursi_tuas",
+    "kursi_bak"
+   ]
+  }
+ ]
+}

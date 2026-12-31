@@ -1,0 +1,16 @@
+# 063: papan versi Claude, 50 detik (Tahap 1, 31 Des 2026)
+
+Dibuat dari nol; versi 063 lama tidak dibuka. Rencana per adegan, kamera, dan orang: `rencana.md`. Lanjutannya: `lanjut.md`.
+
+- Permintaan user: "50 detik saja". Narator berhenti di "Then one of your engines catches fire." (kata ke-131), menggantung. Titik berhenti ini pilihan Claude, belum disetujui user. Naskah lengkap: `docs/NASKAH-063-070.md`.
+- Benda pengikat: pengukur "HIS FUEL" yang menyusut sampai kosong tepat di "engines". Tanpa angka, karena tidak ada di naskah.
+- Pembuka (bensin menyembur dari perut jet Aman, jet Pardo mendekat dari belakang) dibalas penutup dari tempat yang sama: kait tersambung, mesin Pardo terbakar.
+- Warna: biru siang = masih terbang, sore emas = mesin mati dan didorong.
+
+## Jebakan yang ketemu di sini
+- Titik kamera `rel()` di jalur udara adalah titik dunia. Kalau maksudnya ruang jet, bungkus dengan `L(AMN, …)`; tanpa itu kamera jatuh ke tanah.
+- Benda yang dipindah induk (kokpit dipakai Pardo lalu Aman) harus dipindah di `BIDIK`, bukan di `dunia`: resep kamera membaca letaknya lebih dulu.
+- `lempar('kaca', …)`: ukuran serpihan diatur `s`, bukan `skala` (itu untuk selongsong). Dekat kamera pakai sekitar .012.
+- Senapan pasukan stok perlu `senapan-tripo` di `glb.txt`; tanpa itu tangannya kosong dan hanya muncul peringatan.
+- `kt('=do')` menangkap "do" yang pertama; kata yang berulang wajib diberi nomor.
+- `ukur-ruang.cjs` dulu gagal untuk episode ber-`mukaHidup`; sudah dibetulkan di alatnya.

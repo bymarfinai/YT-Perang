@@ -1,0 +1,5 @@
+kokpit-jet-dua-awak-67 @1024
+jet-dua-awak-kait-ekor-67 @1024
+jet-dua-awak-mesin-hangus-67 @1024
+peta-hanoi-laos-67 @1024
+senapan-tripo @1024
