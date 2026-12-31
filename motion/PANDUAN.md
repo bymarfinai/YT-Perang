@@ -356,7 +356,7 @@ Senyap yang disengaja boleh C = 2 kalau kalimatnya memang tentang senyap atau it
 - Benda yang dipotong `discard` perlu `customDepthMaterial` dengan potongan yang sama.
 - Benda tepat di bawah permukaan air: `LAUTU.uSosok`. Kapal dibelah sedikit di belakang isi tangkinya. Buih haluan kapal ramping: kecilkan setengah panjang di `LAUTU.uK1`.
 - Baling-baling diberi `poros` di `formaAktor`, kalau tidak bergoyang.
-- `kt('=kata')` tanpa nomor mengambil kemunculan pertama. `adegan(t)` mengembalikan nomor; namanya `ADEGAN[adegan(t)][1]`.
+- `kt('=kata')` tanpa nomor mengambil kemunculan pertama. **Kata yang tidak ada di naskah jadi detik 0 tanpa galat**: kunci kamera sesudahnya terlewat dan kameranya diam (061, peta). Cek semua patokan kata sebelum potret pertama. `adegan(t)` mengembalikan nomor; namanya `ADEGAN[adegan(t)][1]`.
 - Orang yang "hilang" di kapal oleng biasanya cuma keluar bingkai. `updateMatrixWorld` dipanggil sebelum `localToWorld`.
 - Data aset di atas 30 MB dipecah otomatis (`glb-data-2.js`); terbitkan semua berkas di folder pub.
 - Sesudah `git pull` atau pindah commit: `ep-urai.py <EP> --timpa`, kalau tidak yang dirakit masih versi lama.

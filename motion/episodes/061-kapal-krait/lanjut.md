@@ -1,6 +1,6 @@
-# 061: lanjut dari sini (Tahap 2 berhenti di gerbang, 31 Des 2026)
+# 061: lanjut dari sini (Tahap 2 selesai, pratinjau menunggu user, 31 Des 2026)
 
-Branch `claude/eps-061-krait-50dtk`. Belum ada pratinjau. Gerbang GAGAL 2 sesudah 2 kali dibetulkan; menunggu izin user untuk pembetulan ketiga. User menyetujui gerak pengganti ("pakai gerak pengganti dulu").
+Branch `claude/eps-061-krait-50dtk`. Pratinjau privat: https://claude.ai/artifact/5Lz3dc3G1o99hiMrEpSjdQ (perbarui artefak yang sama, slug 232ed77b-4285-4236-9ca4-b298afb89a5f). User menyetujui gerak pengganti ("pakai gerak pengganti dulu").
 Container baru: PANDUAN §1, `motion/tools/siapkan.sh 061-kapal-krait`, `python3 motion/tools/ep-urai.py 061-kapal-krait`.
 
 ## Yang sudah jadi
@@ -20,11 +20,15 @@ Container baru: PANDUAN §1, `motion/tools/siapkan.sh 061-kapal-krait`, `python3
 - 8 ledak: enam kapal didekatkan, bola api besar, gerak lambat jatuh tepat di apinya. 6 kano: lambung kapal barang dekat, lampu dan pantulannya, penjaga berjalan di pagar. 11 menit: kaca bening, jarum dan garis terbaca. 10 tabrak: tangan di setir sejak awal, kamera ke peti lebih pelan. 3 dan 13 palka: semua duduk dengan telapak di lantai.
 - Efek suara: `sfx.py`, narator median 15,6 dB di atas efek, 7 dari 139 kata di bawah 0 dB, tidak pecah.
 
-## Yang menahan (GAGAL 2)
-- 4 intai dan 11 menit, orang b (fungsi `duduk` di `scene.ed`): betis kirinya di x -0,21 (koordinat kapal), tepi tumpukan jala setinggi betis di z -0,87 sampai x -0,24. Di hook dan kapal posisi yang sama tidak kena.
-- Pembetulan yang diusulkan: badan dan kedua telapak maju 6 cm ke +x (pose x -0,51 → -0,45, titik pijak -0,21 → -0,15), lalu `cek-tembus` empat adegan b (hook, kapal, intai, menit) sampai bersih, BARU `gerbang.sh --adegan intai,menit`.
+## Gerbang: lulus (GAGAL 0, LEMAH 1)
+- LEMAH: peta, cuma kamera yang bergerak (isi berubah 1%, batas 7%). User yang memutuskan.
+- Sudah dibetulkan: kaki nelayan (melayang, lalu kena jala), kamera peta yang diam, nelayan dan penembak yang kaku.
 
-## Sesudah lolos
-- Pratinjau artefak privat bersama daftar LEMAH di `output/mf/061-kapal-krait/gerbang.md`: hook KAKU, peta awal mirip akhir (10%, batas 13%), pergi KAKU.
-- Panen: `tapakRata` (telapak rata sesudah `pijak()`) ke `motion/kit/raih.js`; pantulan lampu di air (`PNT`); suara `lawan` (kapal menggeram di dekat) dan napas tercekat ke `racikan.py`; `cek-panen.py`, `asal.json`, `katalog/nama.json`.
-- Catatan alat: `MELAYANG ... telapak N cm` di `cek-tembus` artinya telapak KAKI. Jangan dianggap tangan di lutut.
+## Sudah dipanen
+- `tapakRata` di `motion/kit/raih.js`; `mesin_lawan` dan `riak_lambung` di `motion/kit/racikan.py`; 9 nama gerak di `katalog/nama.json`. Pantulan lampu di air (adegan kano) belum dijadikan kit.
+- Catatan alat: `MELAYANG ... telapak N cm` di `cek-tembus` artinya telapak KAKI, bukan tangan di lutut.
+
+## Menunggu user
+- Lihat pratinjau, beri nilai atau revisi. MP4 belum dirender.
+- Gerak tiarap di senapan sudah ada di `main` sejak 31 Des 08:35 UTC (`tripo:tembak_tiarap`, `tripo:tembak_tiarap_turun`, kelompok 10, disetujui user); branch ini belum memuatnya. Kalau user mau: ambil dari `main`, ganti klip `tiarap` di adegan 9, 12, 14.
+- `katalog/KATALOG.md` dan `katalog.json` belum dibuat ulang: di container ini 126 bahan dari cabang lain tidak terbaca.

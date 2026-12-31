@@ -1,6 +1,15 @@
 {
   "_": "Nama yang ditulis tangan untuk katalog.cjs. racikan: '<episode>:<klip>' di tentara.json → [nama, kata cari]. gerakKata: klip pustaka → kata cari tambahan (namanya dari PUSTAKA-GERAK.md). benda: kunci → [nama, keterangan, kata cari]. Yang belum bernama ditunjukkan `katalog.cjs cek`.",
   "racikan": {
+    "061:diam": ["Berdiri tegang di geladak", "nelayan awak kapal diam menunggu"],
+    "061:toleh": ["Berdiri menoleh cemas", "nelayan lihat sekeliling"],
+    "061:kemudi": ["Memegang kemudi kapal", "juru mudi setir nelayan"],
+    "061:teropong": ["Perwira meneropong dari anjungan", "pelaut teropong mengintai"],
+    "061:dJala": ["Duduk di tumpukan jala", "nelayan menyamar duduk"],
+    "061:dBangku": ["Duduk berjejer di bangku palka", "sembunyi menahan napas ruang bawah"],
+    "061:dKano": ["Mendayung kano duduk", "dayung kayak malam"],
+    "061:tiarap": ["Tiarap di geladak membidik lewat celah", "senapan rebah celah papan"],
+    "061:jalan": ["Penjaga berjalan di pagar kapal", "ronda patroli geladak"],
     "056:dGeladak": ["Duduk memeluk lutut di geladak, takut", "sembunyi diam pelaut bawah daun"],
     "056:dAtas": ["Duduk memeluk lutut sambil mendongak", "sembunyi pengintai melihat langit pesawat"],
     "056:intip": ["Berdiri mengintip dengan teropong", "pengintai mengawasi dua tangan"],

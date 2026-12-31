@@ -11,8 +11,8 @@ tempel, ledk, tiarap, tabrak, menit = kt('and', 4) - .05, kt('by') - .08, kt('so
 tatap, napass, pergi = kt('theyre') - .06, kt('then', 1) - .06, kt('warship', 1) - .22
 SLa, KLIK = kt('damaged') + .02, kt('stuck') + 1.02; KENA = [ledk + x for x in (.10, .36, .62, .88, 1.14)] + [SLa - .15]
 def kayu(t, v, b, p=0., f=40, d=.9): C(t, derit_kayu(d, b, f), v, p, .12, 'papan berderit')
-def tepuk_air(a, z, v, b, jeda=.78): [C(a + .2 + jeda * i, saring(gemericik(.5, b + i, 46), 220, 3200), v * (.7 + .3 * (i % 2)), (-.35, .3)[i % 2], .06, 'riak di lambung') for i in range(int((z - a - .3) / jeda))]
-def lawan(a, z, v, b, p=0., f=420): d = z - a; C(a - .05, saring(mesin(d + .1, b), None, f) , v, p, .1, 'mesin kapal lawan'); C(a, saring(coklat(d, b + 1, 95), 28) * .05, 1.1 * v, p, .1)
+tepuk_air = lambda a, z, v, b, jeda=.78: riak_lambung(C, a, z, v, b, jeda)
+lawan = lambda a, z, v, b, p=0., f=420: mesin_lawan(C, a, z, v, b, p, f)
 # 1 hook: moncong di bawah jala, lalu muka nelayan; dentang pertama = logam dingin
 malam_laut(C, 0, palka, .85, 10); C(.02, gedebuk(11, 46, .35), 1.05, 0, .3, 'pukulan pembuka'); C(.04, denting(12, (420, 980, 1710), .30), .42, .1, .35, 'baja senapan'); kayu(.35, .75, 13, -.3, 38); tepuk_air(0, kapal, .75, 14)
 [C(.55 + .62 * i, jantung(20 + i), .55 + .1 * i) for i in range(4)]; C(1.72, tarik_napas(24, .6), .85, .1, .06, 'napas tertahan')

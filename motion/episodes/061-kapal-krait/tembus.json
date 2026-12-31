@@ -70,5 +70,14 @@
   "benda": "aset < kapal-nelayan-kayu-34",
   "gerak": "tripo:sit (duduk)",
   "besar": false
+ },
+ {
+  "kunci": "pergi|lengan bawah|aset < kapal-nelayan-kayu-34|tripo:tarik_celah_a (pegang)",
+  "no": 14,
+  "adegan": "pergi",
+  "bagian": "lengan bawah",
+  "benda": "aset < kapal-nelayan-kayu-34",
+  "gerak": "tripo:tarik_celah_a (pegang)",
+  "besar": true
  }
 ]
