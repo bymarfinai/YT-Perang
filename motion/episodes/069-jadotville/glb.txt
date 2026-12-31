@@ -1,0 +1,18 @@
+parit-lurus @1024
+pos-karung-pasir @512
+senapan-mesin-air-12 @1024
+peti-peluru @1024
+botol-air-lapangan @512
+peta-katanga-61
+truk-angkut-50 @1024
+truk-bangkai @1024
+radio-lapangan @1024
+jet-latih-hidung-bulat-62 @1024
+bom-250kg-39 @512
+rumah-tambang-atap-seng @512
+bengkel-tambang-cerobong @512
+jembatan-kayu-darurat @1024
+jembatan-hancur @512
+barang-peti @512
+barang-lilin-penghormatan @512
+senapan-tripo @1024

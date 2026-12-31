@@ -1,0 +1,181 @@
+{
+ "skala": 1,
+ "sidik": "7662ef6abfbaead582aa0c1705236eb7edf56b06e6075d3f6cc045190a240319",
+ "adegan": [
+  {
+   "ad": "1 kepung",
+   "orang": "a1",
+   "gerak": "tembak",
+   "ok": true,
+   "x": 0,
+   "y": 0.6,
+   "z": 0.441,
+   "ry": 0,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {}
+  },
+  {
+   "ad": "1 kepung",
+   "orang": "a2",
+   "gerak": "tembak",
+   "ok": true,
+   "x": 1.373,
+   "y": 0.6,
+   "z": 0.39,
+   "ry": -0.131,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {}
+  },
+  {
+   "ad": "3 peluru",
+   "orang": "a3",
+   "gerak": "ambil",
+   "ok": true,
+   "x": -0.188,
+   "y": -0.96,
+   "z": 0.53,
+   "ry": 3.176,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {
+    "kanan": 0.00956721400643834
+   }
+  },
+  {
+   "ad": "3 peluru",
+   "orang": "a4",
+   "gerak": "ambil",
+   "ok": true,
+   "x": -0.212,
+   "y": -0.96,
+   "z": -0.53,
+   "ry": 0,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {
+    "kanan": 0.004393460548006711
+   }
+  },
+  {
+   "ad": "6 truk",
+   "orang": "a3",
+   "gerak": "toleh",
+   "ok": true,
+   "x": 0.35,
+   "y": 1.31,
+   "z": -2.7,
+   "ry": 3.142,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {}
+  },
+  {
+   "ad": "6 truk",
+   "orang": "a7",
+   "gerak": "toleh",
+   "ok": true,
+   "x": -0.315,
+   "y": 1.31,
+   "z": -2.2,
+   "ry": 3.142,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {}
+  },
+  {
+   "ad": "11 tahan",
+   "orang": "a4",
+   "gerak": "mesin",
+   "ok": true,
+   "x": 0,
+   "y": 0.07,
+   "z": -0.14,
+   "ry": 0,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {
+    "kanan": 0,
+    "kiri": 0
+   }
+  },
+  {
+   "ad": "12 jet",
+   "orang": "a1",
+   "gerak": "siaga",
+   "ok": true,
+   "x": -0.9,
+   "y": 0.13,
+   "z": 0,
+   "ry": 0,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {}
+  },
+  {
+   "ad": "12 jet",
+   "orang": "a2",
+   "gerak": "siaga",
+   "ok": true,
+   "x": 0.9,
+   "y": 0.13,
+   "z": 0,
+   "ry": 0,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {}
+  },
+  {
+   "ad": "15 radio",
+   "orang": "k1",
+   "gerak": "telpon",
+   "ok": true,
+   "x": 0,
+   "y": 0.13,
+   "z": 0.1,
+   "ry": 1.571,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {}
+  },
+  {
+   "ad": "16 tutup",
+   "orang": "a1",
+   "gerak": "bidik",
+   "ok": true,
+   "x": -1.2,
+   "y": 0.6,
+   "z": 0.425,
+   "ry": 0,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {}
+  },
+  {
+   "ad": "16 tutup",
+   "orang": "a2",
+   "gerak": "bidik",
+   "ok": true,
+   "x": 1.2,
+   "y": 0.6,
+   "z": 0.442,
+   "ry": 0,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {}
+  }
+ ]
+}

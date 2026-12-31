@@ -15,6 +15,7 @@ Dipisah dari `AGENTS.md` (26 Des 2026). **Juri AI dikeluarkan user dari alur (27
 | 051 | 10,2 (versi 20 adegan) | user memilih versi 14 adegan (52,7 dtk), berakhir menggantung; narator sudah serempak; sudah di `main` |
 | 052 | 8,8 | user: "udh cukup sih", jangan direvisi lagi; sudah digabung ke `main` atas permintaan user |
 | 053 | 9,6 (versi 23 adegan, sudut 52%) | sekali jadi; dipotong sampai adegan 21 (67 dtk) dan digabung ke `main` atas permintaan user di sesinya |
+| 069 | – | **Tahap 1 selesai (31 Des 2026), menunggu user melihat potret.** Dari nol, branch `claude/exciting-goldberg-mvaomm`: 51,1 dtk, 16 adegan, narator berhenti di "until our last bullet is spent". NEMBUS 0; belum ada suara efek, gerbang, dan pratinjau. Kelemahan dan empat gerak yang kurang: `motion/episodes/069-jadotville/lanjut.md` |
 | 059 | – | **Selesai, digabung ke `main` atas permintaan user (30 Des 2026: "udh ok sih masuk ke main aja"); belum diberi angka nilai.** Dari nol, branch `claude/eps-059-dua-tahap`: 51,5 dtk, 15 adegan, narator berhenti di "push them out the gate" (user melihat potret Tahap 1 lalu menyuruh lanjut). Gerbang GAGAL 0, LEMAH 0 (lima yang tadinya lemah dibetulkan atas permintaan user), NEMBUS 0. Revisi dari user: efek suara dipasang, penjaga tidak menatap ranger, dan ladang jadi padang rumput tinggi. Pratinjau: https://claude.ai/artifact/9MZGrNb6vBJy5A2uMrovEr. Rinciannya: `motion/episodes/059-cabanatuan/lanjut.md` |
 | 054 | 8,2 (putaran 1: 8,0; sudut 42%) | **belum lulus** sesudah dua putaran juri; tangan di adegan 2 dan 10 dibetulkan sesudah dinilai; ditutup user di versi ini (29 Des), jangan direvisi tanpa permintaan user; digabung ke `main` atas permintaan user (30 Des 2026) |
 | 055 | – | sudah di `main` sebagai dua video (29 Des 2026); rincian di tabel paling bawah |
@@ -115,3 +116,9 @@ Perbarui baris episodemu saja.
 | 026 Serangan Umum 1 Maret | ada, VO menyusul | **pilot**, versi Claude: TOKOH_V2, aset dan adegan sudah diperbaiki. Papan GPT: `papan.md`; papan Claude: `papan-claude.md`. Timing kata GPT disimpan di `kata-gpt.js` | selesai |
 
 Pelajaran dari perbandingan GPT vs Claude di 026: `motion/PANDUAN-PAPAN-CERITA.md`, bagian "Pelajaran dari banding 026".
+
+**069 (51,1 detik, 16 adegan), diukur 31 Des 2026:**
+
+| Tahap | Waktu | Ongkos (token / biaya) | Putaran betulkan | Catatan |
+|---|---|---|---|---|
+| 1: rencana sampai bentuk kasar | sekitar 37 menit (07:03–07:40 UTC) | 13.093.309 / $11,06 (tarif API, 93,3% baca ulang, sampai sebelum commit) | gambar 2 (batas panduan 2), NEMBUS 0 | satu sesi, memori diringkas sekali di tengah. Yang memakan putaran: kamera senapan mesin membaca letak benda yang belum dipasang, peti stok tidak bisa kosong, pengepung tidak kelihatan dari ketinggian. `ukur-ruang.cjs` dibetulkan untuk muka hidup |
