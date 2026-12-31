@@ -36,6 +36,7 @@ malam_laut(C, tunggu, SLb, .9, 140); L = SLa - tunggu; mesin_kapal(C, tunggu, SL
 waktu_melambat(C, SLa, 1.1, 144); jantung_lambat(C, SLa + .1, SLb - .2, .95, 145); C(SLa + .2, saring(gemericik(SLb - SLa - .3, 146, 26), 300, 2600), .55, 0, .3, 'air menggantung'); C(SLb - .75, tutup(coklat(.75, 147, 240) * np.linspace(0, 1, N(.75)) ** 3, .01, .01), .8, 0, .15)
 # 10 tabrak: puncaknya
 C.redam(SLb - .10, .10, .1); C(SLb, ledak(150, 2.0), 1.75, 0, .28, 'TABRAKAN'); benturan_baja(C, SLb, 1.35, 151); C(SLb, gedebuk(155, 32, .7), 1.4, 0, .2); C(SLb + .05, sobek(1.0, 156), .95, .2, .2); tiang_air(C, SLb + .12, .7, -.3, 157, 1.6)
+C.redam(kt('hit') - .15, .26, .28)   # kata "You" tidak tenggelam di dentum
 malam_laut(C, SLb, laras, .8, 160); C(SLb + .3, derit_baja(1.2, 161, 30, 1.4), 1.1, -.1, .2)
 C(D0, gedebuk(162, 58, .3), 1.3, .1, .25, 'awak terhempas'); C(D0 + .1, teriakan(1.0, 163, 2), .55, .2, .15); [C(D0 + .15 + .16 * k, denting(164 + k, (520, 1240, 2300), .09), .5, (-.4, .4)[k % 2], .15, 'barang jatuh') for k in range(5)]; lampu_padam(C, D0 + .25, .4, 170)
 C(D1, derit_baja(laras - D1, 171, 24, 1.8) * np.linspace(.7, 1.3, N(laras - D1)), 1.5, 0, .22, 'haluan melipat'); C(kt('front') - .1, sobek(1.2, 172), 1.05, .2, .2); C(kt('bends') - .05, ledak(173, .9, .4), .9, 0, .25); C(kt('bends') + .15, derit_baja(.9, 174, 20, 1.5), 1.2, .1, .25); [C(D1 + .3 + .31 * k, gemericik(.5, 175 + k, 50), .4, (-.4, .3)[k % 2], .1) for k in range(8)]
