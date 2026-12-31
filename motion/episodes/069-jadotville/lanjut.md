@@ -14,7 +14,7 @@ Container baru: PANDUAN §1, `motion/tools/siapkan.sh 069-jadotville`, `python3 
   | Adegan | Yang lemah |
   |---|---|
   | 2 lautan | dari ketinggian, pasukan pengepung masih bisa dikira pohon karena bayangannya panjang |
-  | 7 misa | orangnya terlalu diam (KAKU 5, KEMBAR 14): klip `topi` hampir tidak bergerak |
+  | 7 misa | orangnya terlalu diam (KAKU 6, KEMBAR 14): klip `topi` hampir tidak bergerak |
   | 11 tahan | penembak terlalu diam (KAKU): cuma tangan ikut laras |
   | 8 lari, 6 truk, 12 jet | kaki agak meluncur (SELIP) sekitar 1–2 m/dtk |
   | 10 terjun, 12 jet, 6 truk | telapak melayang 15–22 cm sesaat (di 10 dan 6 memang sedang melompat) |
