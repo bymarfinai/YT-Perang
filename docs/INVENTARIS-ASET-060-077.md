@@ -1,7 +1,7 @@
 # Inventaris aset 060–077
 
 Disusun 31 Des 2026 dari tabel adegan di `docs/NASKAH-060-062.md`, `docs/NASKAH-063-070.md`, dan `docs/NASKAH-071-077.md`.
-Ini daftar saja: belum ada aset yang dibuat atau diubah. Kalau sebuah aset sudah jadi, ubah keadaannya di sini di commit yang sama.
+**Semua aset 060–077 selesai dan disetujui user (31 Des 2026).** Dua yang masih "Mendekati" sengaja tidak dibuat baru. Kalau sebuah aset sudah jadi, ubah keadaannya di sini di commit yang sama.
 
 **Arti keadaan**
 - **Siap**: bentuknya cocok, bisa langsung dipakai.
@@ -13,7 +13,7 @@ Ini daftar saja: belum ada aset yang dibuat atau diubah. Kalau sebuah aset sudah
 
 ## 1. Ringkasan
 
-154 kebutuhan: **137 siap**, **4 perlu turunan**, **7 mendekati**, **6 belum ada**. Satu baris bisa berisi beberapa benda, dan kebutuhan yang sama di dua episode dihitung dua kali.
+154 kebutuhan: **152 siap**, **0 perlu turunan**, **2 mendekati**, **0 belum ada**. Satu baris bisa berisi beberapa benda, dan kebutuhan yang sama di dua episode dihitung dua kali.
 
 | Episode | Siap | Turunan | Mendekati | Belum |
 |---|---|---|---|---|
@@ -21,17 +21,17 @@ Ini daftar saja: belum ada aset yang dibuat atau diubah. Kalau sebuah aset sudah
 | 061 · Kapal nelayan Krait | 8 | 0 | 0 | 0 |
 | 062 · Kapal selam Growler | 5 | 0 | 1 | 0 |
 | 063 · Pardo's Push | 8 | 0 | 0 | 0 |
-| 064 · Kapal selam Thrasher | 4 | 1 | 0 | 1 |
+| 064 · Kapal selam Thrasher | 6 | 0 | 0 | 0 |
 | 065 · Dua B-17 yang menempel | 5 | 0 | 0 | 0 |
 | 066 · Lanzerath Ridge | 11 | 0 | 0 | 0 |
-| 067 · USS William D. Porter | 6 | 0 | 1 | 2 |
+| 067 · USS William D. Porter | 9 | 0 | 0 | 0 |
 | 068 · Saburō Sakai | 8 | 0 | 0 | 0 |
 | 069 · Pengepungan Jadotville | 8 | 0 | 1 | 0 |
-| 070 · Kapal Tujuh Provinsi | 6 | 1 | 4 | 1 |
+| 070 · Kapal Tujuh Provinsi | 12 | 0 | 0 | 0 |
 | 071 · Dokter gigi Ben Salomon | 9 | 0 | 0 | 0 |
 | 072 · Hudner dan Brown | 8 | 0 | 0 | 0 |
 | 073 · Bat 21 dan kode golf | 12 | 0 | 0 | 0 |
-| 074 · USS Samuel B. Roberts | 4 | 2 | 0 | 2 |
+| 074 · USS Samuel B. Roberts | 8 | 0 | 0 | 0 |
 | 075 · Pesawat kargo di Baghdad | 6 | 0 | 0 | 0 |
 | 076 · Pos Keating | 11 | 0 | 0 | 0 |
 | 077 · Scott O'Grady | 9 | 0 | 0 | 0 |
@@ -61,20 +61,20 @@ Tanpa benda ini episodenya sulit dibuat:
 - 061: kapal Krait, luar dan dalam (sudah dibuat)
 - 062: Growler haluan bengkok (sudah dibuat)
 - 063: Phantom dengan kait ekor (sudah dibuat)
-- 064: geladak Thrasher dan celah di bawahnya
+- 064: geladak Thrasher dan celah di bawahnya (sudah dibuat)
 - 065: dua B-17 yang saling menancap (sudah dibuat)
 - 066: lubang perlindungan bersalju (sudah dibuat) dan penerjun Jerman
-- 067: kursi roda
+- 067: kursi roda (sudah dibuat)
 - 069: penjaga perdamaian 1961
 - 071: isi tenda bedah (sudah dibuat)
 - 072: Corsair patah (sudah dibuat)
 - 073: sampan (sudah dibuat)
-- 074: dinding retak dan kabel baja
+- 074: dinding retak dan kabel baja (sudah dibuat)
 - 075: pesawat kargo sayap robek (sudah dibuat)
 - 076: bangunan pos, lembah, dan denah pos (sudah dibuat)
 - 077: F-16 terbelah (sudah dibuat)
 
-068 bergantung pada kokpitnya (lihat bagian 2); 070 bisa jalan dengan aset yang ada, kecuali Dornier Wal dan ruang awak kapal.
+068 bergantung pada kokpitnya (lihat bagian 2); aset 070 sudah lengkap.
 
 ## 4. Rincian per episode
 
@@ -87,10 +87,10 @@ Tanpa benda ini episodenya sulit dibuat:
 | Kapal perusak lawan | Siap | `perusak-kamikaze-41`, `perusak-mutsuki-41`. Jangan `kapal-perusak-suku-38`: itu tipe Inggris |
 | Armada angkut | Siap | `kapal-kargo-konvoi-42` dan `kapal-kargo`, digandakan |
 | Rakit, suar, lampu sorot | Siap | `rakit-penolong-44`, `suar-parasut-62`, `pistol-suar-30`, `lampu-sorot` |
-| Kapal Houston | Siap (31 Des 2026, menunggu dinilai user) | `penjelajah-berat-menara-lumpuh-42`; versi utuhnya `penjelajah-berat-polos-42` |
-| Rak peluru yang tinggal sedikit | Siap (menunggu dinilai user) | `kamar-peluru-meriam-besar-42` dengan `r_isi1`–`4` disembunyikan: tersisa enam peluru |
-| Kamar peluru besar | Siap (menunggu dinilai user) | `kamar-peluru-meriam-besar-42`; peluru lepasnya `peluru-meriam-203` dan `peluru-latihan-152` |
-| Peta Teluk Banten | Siap (menunggu dinilai user) | `peta-teluk-banten-42` |
+| Kapal Houston | Siap (31 Des 2026, disetujui user) | `penjelajah-berat-menara-lumpuh-42`; versi utuhnya `penjelajah-berat-polos-42` |
+| Rak peluru yang tinggal sedikit | Siap (disetujui user) | `kamar-peluru-meriam-besar-42` dengan `r_isi1`–`4` disembunyikan: tersisa enam peluru |
+| Kamar peluru besar | Siap (disetujui user) | `kamar-peluru-meriam-besar-42`; peluru lepasnya `peluru-meriam-203` dan `peluru-latihan-152` |
+| Peta Teluk Banten | Siap (disetujui user) | `peta-teluk-banten-42` |
 
 Kapal miring atau tenggelam cukup diputar di adegan.
 
@@ -99,12 +99,12 @@ Kapal miring atau tenggelam cukup diputar di adegan.
 | Kebutuhan | Keadaan | Aset atau catatan |
 |---|---|---|
 | Pelabuhan malam | Siap | `kapal-kargo-konvoi-42`, `kapal-kargo`, bagian dermaga dari stok |
-| Kayak lipat dua orang | Siap (31 Des 2026, menunggu dinilai user) | `kayak-lipat-gelap-43` |
-| Kapal penjaga lawan | Siap (31 Des 2026, menunggu dinilai user) | `penyapu-ranjau-polos-41`: abu polos, badan aslinya tipe Jerman |
-| Kapal nelayan kayu Krait | Siap (31 Des 2026, menunggu dinilai user) | `kapal-nelayan-kayu-34` |
-| Ruang bawah geladak Krait | Siap (31 Des 2026, menunggu dinilai user) | `palka-kapal-nelayan-34` |
-| Peledak tempel lambung | Siap (31 Des 2026, menunggu dinilai user) | `peledak-tempel-lambung-43`, tongkatnya `tongkat-tempel-lambung-43` |
-| Baju nelayan Asia Tenggara | Siap (31 Des 2026, menunggu dinilai user) | pasukan `nelayanSamaran` di `engine/pasukan-perang.js` |
+| Kayak lipat dua orang | Siap (31 Des 2026, disetujui user) | `kayak-lipat-gelap-43` |
+| Kapal penjaga lawan | Siap (31 Des 2026, disetujui user) | `penyapu-ranjau-polos-41`: abu polos, badan aslinya tipe Jerman |
+| Kapal nelayan kayu Krait | Siap (31 Des 2026, disetujui user) | `kapal-nelayan-kayu-34` |
+| Ruang bawah geladak Krait | Siap (31 Des 2026, disetujui user) | `palka-kapal-nelayan-34` |
+| Peledak tempel lambung | Siap (31 Des 2026, disetujui user) | `peledak-tempel-lambung-43`, tongkatnya `tongkat-tempel-lambung-43` |
+| Baju nelayan Asia Tenggara | Siap (31 Des 2026, disetujui user) | pasukan `nelayanSamaran` di `engine/pasukan-perang.js` |
 | Peta Singapura, Selat Lombok, Australia | Siap (disetujui user 31 Des 2026) | `peta-singapura-australia-43` |
 
 Kulit awak jangan digelapkan; penyamaran cukup dari pakaian.
@@ -115,10 +115,10 @@ Kulit awak jangan digelapkan; penyamaran cukup dari pakaian.
 |---|---|---|
 | Kapal selam utuh | Siap | `kapal-selam-armada-42` |
 | Anjungan dan palka | Siap | `anjungan-selam-armada-44` (palka dan kemudi bisa bergerak) |
-| Growler haluan bengkok | Siap (31 Des 2026, menunggu dinilai user) | `kapal-selam-armada-haluan-bengkok-43` |
+| Growler haluan bengkok | Siap (31 Des 2026, disetujui user) | `kapal-selam-armada-haluan-bengkok-43` |
 | Ruang kendali | Mendekati | `ruang-kapal-selam-kendali-41`: rapi, tapi tipe Jerman; cukup untuk bidikan gelap |
-| Kapal pemasok lawan Hayasaki | Siap (31 Des 2026, menunggu dinilai user) | `kapal-pemasok-bersenjata-42` |
-| Ruang tepat di bawah palka | Siap (31 Des 2026, menunggu dinilai user) | `ruang-bawah-palka-selam-43` |
+| Kapal pemasok lawan Hayasaki | Siap (31 Des 2026, disetujui user) | `kapal-pemasok-bersenjata-42` |
+| Ruang tepat di bawah palka | Siap (31 Des 2026, disetujui user) | `ruang-bawah-palka-selam-43` |
 
 Kapal lawan jangan digambar tenggelam.
 
@@ -142,8 +142,8 @@ Kapal lawan jangan digambar tenggelam.
 | Kapal selam | Siap | `kapal-selam-haluan-bengkak-40` |
 | Ruang kendali | Siap | `ruang-kendali-selam-inggris-43` |
 | Kapal pemasok lawan | Siap | `kapal-kargo` |
-| Dua bom kecil | Perlu turunan | dari `bom-kecil-gelang-60` atau `bom-100kg-indonesia-12`: tanpa ganjal kayu, bentuk 1940-an |
-| Geladak dan celah sempit di bawahnya | Belum ada | pusat cerita: potongan samping, tinggi celah sekitar 60 cm |
+| Dua bom kecil | Siap (31 Des 2026, disetujui user) | `bom-pesawat-kecil-41`, `bom-pesawat-kecil-penyok-41` |
+| Geladak dan celah sempit di bawahnya | Siap (31 Des 2026, disetujui user) | `geladak-selam-bercelah-41` |
 | Peta Kreta | Siap (disetujui user 31 Des 2026) | `peta-kreta-42` |
 
 ### 065 · Dua B-17 yang menempel
@@ -181,9 +181,9 @@ Kapal lawan jangan digambar tenggelam.
 | Torpedo | Siap | `tabung-torpedo-lima-42`, `torpedo-perusak-amerika-38` |
 | Lampu isyarat | Siap | `lampu-isyarat-42`: naskah menulis kurang |
 | Geladak, anjungan, telepon | Siap | `geladak-perusak-42`, `ruang-kapal-anjungan-42`, `gagang-telepon-kapal` |
-| Geladak Iowa dari dekat | Mendekati | `geladak-perusak-42`; perlu versi lebih lebar dengan pagar |
-| Kursi roda | Belum ada | buat baru |
-| Pemicu torpedo | Belum ada | benda kecil yang lupa dilepas |
+| Geladak Iowa dari dekat | Siap (31 Des 2026, disetujui user) | `geladak-tempur-pagar-43` |
+| Kursi roda | Siap (31 Des 2026, disetujui user) | `kursi-roda-kayu-41` |
+| Pemicu torpedo | Siap (31 Des 2026, disetujui user) | `isian-pendorong-torpedo-42`, `bilik-pendorong-torpedo-42` |
 | Peta Atlantik | Siap (disetujui user 31 Des 2026) | `peta-atlantik-43` |
 
 Presiden cukup dari belakang.
@@ -226,12 +226,12 @@ Pihak Katanga digambar jauh dan netral.
 | Kapal selam pengejar | Siap | `kapal-selam-hindia-belanda-33` |
 | Kunci morse | Siap | `barang-kunci-morse` |
 | Awak Indonesia | Siap | tokoh `pelautIndonesia` |
-| Anjungan kena bom | Perlu turunan | dari `kapal-lapis-baja-pantai-10` |
-| Pesawat pengebom Dornier Wal | Mendekati | `perahu-terbang-hindia-37`: tiga mesin; aslinya dua mesin depan-belakang di satu tiang |
-| Kapal perusak pengejar | Mendekati | perusak tua dari stok, mis. `kapal-perusak-42`; tipe Hindia Belanda tidak ditemukan |
-| Tiang bendera kapal | Mendekati | `tiang-bendera`: berdiri di beton dan tanpa tali; perlu versi kapal |
-| Penarik jangkar | Mendekati | `barang-winch-kapal` atau `isi-winci`; bentuk tegaknya belum ada |
-| Ruang awak kapal | Belum ada | dinding dengan kertas pengumuman |
+| Anjungan kena bom | Siap (31 Des 2026, disetujui user) | `kapal-lapis-baja-pantai-10-rusak` |
+| Pesawat pengebom Dornier Wal | Siap (31 Des 2026, disetujui user) | `perahu-terbang-tandem-26` |
+| Kapal perusak pengejar | Siap | `perusak-hindia-pesawat-apung-28` (terlewat waktu inventaris) |
+| Tiang bendera kapal | Siap (31 Des 2026, disetujui user) | `tiang-bendera-kapal-33` |
+| Penarik jangkar | Siap (31 Des 2026, disetujui user) | `kapstan-jangkar-10` |
+| Ruang awak kapal | Siap (31 Des 2026, disetujui user) | `ruang-awak-kapal-10` |
 | Peta Sumatra | Siap (disetujui user 31 Des 2026) | `peta-sumatra-33` |
 
 Tanpa bendera Belanda.
@@ -288,10 +288,10 @@ Tanpa palang merah.
 |---|---|---|
 | Fregat | Siap | `fregat-kotak-panjang-77` |
 | Selang air | Siap | `nosel-selang-api` |
-| Ranjau laut | Perlu turunan | dari `ranjau-laut-tanduk-08`: lepas kereta jangkarnya. Naskah menulis kurang |
-| Fregat retak | Perlu turunan | bangunan atas retak, lambung miring |
-| Dinding retak dan kabel baja | Belum ada | pusat cerita: kabel dengan pengencang |
-| Ruang mesin banjir | Belum ada | dengan pintu kedap air |
+| Ranjau laut | Siap | `ranjau-laut-melayang-08`, dengan rantai |
+| Fregat retak | Siap | `fregat-kotak-panjang-77-retak`; miringnya diatur di adegan |
+| Dinding retak dan kabel baja | Siap | `dinding-retak-kabel-88` |
+| Ruang mesin banjir | Siap | `ruang-mesin-fregat-88`, dengan pintu kedap air |
 | Pelaut Amerika 1988 | Siap (disetujui user 31 Des 2026) | pasukan `pelaut88` di `engine/orang-cerita.js` |
 | Peta Teluk Persia | Siap (disetujui user 31 Des 2026) | `peta-teluk-persia-88` |
 

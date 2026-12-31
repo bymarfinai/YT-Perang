@@ -1,5 +1,5 @@
 # Aset 060: Selat Sunda (31 Des 2026)
-Generator: `tools/forma/kit-selat-sunda.mjs`, peta `tools/forma/kit-peta-cerita.mjs`. Lembar gambar: `lembar.jpg`. **Menunggu persetujuan user (Gerbang 1).** Jangan dipasang ke adegan dulu.
+Generator: `tools/forma/kit-selat-sunda.mjs`, peta `tools/forma/kit-peta-cerita.mjs`. Lembar gambar: `lembar.jpg`. **Disetujui user sebagai stok (31 Des 2026).** Pratinjau adegannya tetap harus disetujui dulu.
 
 | Baris naskah | Kunci | Bagian bergerak dan yang bisa disembunyikan |
 |---|---|---|

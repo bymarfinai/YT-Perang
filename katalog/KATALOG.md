@@ -16,7 +16,7 @@ Nilai resep: dari `motion/resep/asal.json` (adegan 039–053 yang memakai resep 
 |---|---|---|
 | [Resep kamera (sudut khas)](#resep-kamera-sudut-khas) | 23 | 0 |
 | [Resep suasana (cahaya, cuaca, warna, bunyi latar)](#resep-suasana-cahaya-cuaca-warna-bunyi-latar) | 30 | 0 |
-| [Benda 3D (GLB)](#benda-3d-glb) | 4313 | 52 |
+| [Benda 3D (GLB)](#benda-3d-glb) | 4313 | 56 |
 | [Komponen interior (isi-*)](#komponen-interior-isi) | 105 | 0 |
 | [Tokoh dan karakter stok](#tokoh-dan-karakter-stok) | 63 | 0 |
 | [Pasukan perang](#pasukan-perang) | 32 | 0 |
@@ -145,7 +145,7 @@ Sudah dibuat sesi lain tapi belum digabung. Pakai dari cabangnya (`git show orig
 | tentara episode | teknisi t1 (055-snuffy-smith) | `055:t1` | `motion/episodes/055-snuffy-smith/tentara.json` | claude/eps-055-snuffy-smith |
 | tentara episode | teknisi t2 (055-snuffy-smith) | `055:t2` | `motion/episodes/055-snuffy-smith/tentara.json` | claude/eps-055-snuffy-smith |
 
-Benda 3D yang hanya ada di cabang: 52 (claude/perang-041-048, claude/aset-060-077, claude/cool-newton-efx07v, claude/cozyclay-gerak); lihat `katalog.json`.
+Benda 3D yang hanya ada di cabang: 56 (claude/aset-060-077, claude/perang-041-048, claude/cool-newton-efx07v, claude/cozyclay-gerak); lihat `katalog.json`.
 
 ## Resep kamera (sudut khas)
 
@@ -212,7 +212,7 @@ Benda 3D yang hanya ada di cabang: 52 (claude/perang-041-048, claude/aset-060-07
 
 ## Benda 3D (GLB)
 
-4365 berkas di `assets/forma/<kunci>.glb`. Daftar lengkap per kunci (nama, mirip tipe nyata apa, status): `katalog/katalog.json`, atau `node katalog/katalog.cjs cari <kata>`.
+4369 berkas di `assets/forma/<kunci>.glb`. Daftar lengkap per kunci (nama, mirip tipe nyata apa, status): `katalog/katalog.json`, atau `node katalog/katalog.cjs cari <kata>`.
 
 | Kelompok | Jumlah | Contoh kunci |
 |---|---|---|
@@ -250,8 +250,8 @@ Benda 3D yang hanya ada di cabang: 52 (claude/perang-041-048, claude/aset-060-07
 | Rudal jelajah dan pantai | 33 | `bom-terbang-rel-44`, `rudal-pantai-nirawak-22`, `rudal-pantai-gudang-kembar-78`, `rudal-pantai-rantai-empat-tabung-17` |
 | Fasad | 32 | `fasad-adobe`, `fasad-adobe2`, `fasad-amerika50`, `fasad-amerika50b` |
 | Jet perintis 1942–1955 | 32 | `jet-ekor-ganda-45`, `jet-batang-ekor-tangki-54`, `jet-punggung-45`, `jet-hidung-bolong-53` |
+| Ruang | 32 | `ruang-kapal-anjungan-42`, `ruang-kapal-anjungan-modern-15`, `ruang-kapal-geladak-meriam-05`, `ruang-kapal-hanggar-43` |
 | Jet tempur modern | 31 | `jet-delta-kapal-induk-04`, `jet-delta-dagu-03`, `jet-delta-mungil-15`, `jet-delta-ringan-19` |
-| Ruang | 31 | `ruang-kapal-anjungan-42`, `ruang-kapal-anjungan-modern-15`, `ruang-kapal-geladak-meriam-05`, `ruang-kapal-hanggar-43` |
 | Penjelajah dan perusak Perang Dingin | 30 | `fregat-tiang-cerobong-kotak-74`, `fregat-hanggar-ganda-79`, `fregat-kubah-putih-dua-cerobong-75`, `fregat-kubah-raksasa-67` |
 | Jet supersonik 1955–1965 | 29 | `jet-harimau-aerobatik-57`, `jet-delta-61`, `jet-delta-ganda-60`, `jet-delta-serang-67` |
 | Jet serang | 28 | `jet-tegak-85`, `jet-tegak-laut-76`, `jet-penyerang-sirip-raksasa-79`, `jet-serang-pipa-sayap-ayun-80` |
@@ -259,16 +259,16 @@ Benda 3D yang hanya ada di cabang: 52 (claude/perang-041-048, claude/aset-060-07
 | Peluru | 27 | `peluru-kaliber-kecil`, `peluru-mortir`, `klip-peluru-40`, `peluru-meriam-57` |
 | Pengebom Perang Dunia II | 27 | `patroli-momok-atlantik-40`, `patroli-sirip-tinggi-44`, `pengebom-nasel-penembak-41`, `pengebom-mesin-gandeng-42` |
 | Pesawat angkut | 27 | `angkut-cerutu-turboprop-57`, `angkut-paus-roda-ekor-44`, `angkut-mesin-atas-sayap-76`, `angkut-telinga-gajah-77` |
+| Ranjau | 27 | `ranjau-antitank-amerika-53`, `ranjau-antitank-ring-jepang-33`, `ranjau-antitank-soviet-46`, `ranjau-tongkat-miring-60` |
 | Kapal selam lama | 26 | `kapal-selam-armada-42`, `kapal-selam-armada-dua-meriam-45`, `kapal-selam-belang-hijau-40`, `kapal-selam-minyak-10` |
 | Pelontar | 26 | `pelontar-tabung-tanam-inggris-17`, `pelontar-pemberat-raksasa`, `pelontar-batu-romawi`, `pelontar-granat-bawah-laras-78` |
-| Ranjau | 26 | `ranjau-antitank-amerika-53`, `ranjau-antitank-ring-jepang-33`, `ranjau-antitank-soviet-46`, `ranjau-tongkat-miring-60` |
 | Rudal antiudara | 26 | `rudal-antiudara-kereta-kabin-98`, `rudal-pencegat-dua-belas-17`, `rudal-pencegat-antariksa-17`, `rudal-antiudara-empat-kotak-84` |
+| Fregat | 25 | `fregat-kotak-panjang-77`, `fregat-kotak-panjang-77-retak`, `fregat-bola-08`, `fregat-haluan-ganda-22` |
 | Granat & pelontar granat | 25 | `botol-bakar-39`, `granat-antitank-50`, `granat-asap-42`, `granat-asap-putih-59` |
 | Pengangkut | 25 | `pengangkut-amfibi-72`, `pengangkut-berat-menara-anjing-90`, `pengangkut-kotak-perisai-66`, `pengangkut-menara-geser-66` |
 | Pengintai ringan dan latih | 25 | `intai-apung-sayap-ganda-41`, `pengamat-tarik-dorong-67`, `pengamat-anjing-burung-50`, `intai-apung-ketapel-40` |
 | Peta | 25 | `peta-nuristan-09`, `peta-baghdad-03`, `peta-belgia-44`, `peta-bosnia-95` |
 | Angkut | 24 | `angkut-baling-pedang-13`, `angkut-baling-raksasa-67`, `angkut-dua-baling-67`, `angkut-dua-baling-88` |
-| Fregat | 24 | `fregat-kotak-panjang-77`, `fregat-bola-08`, `fregat-haluan-ganda-22`, `fregat-panel-26` |
 | Penghancur | 24 | `penghancur-tank-terjun-05`, `penghancur-tank-baji-65`, `penghancur-tank-terbuka-43`, `penghancur-tank-terbuka-gurun-42` |
 | Jip | 22 | `jip-amerika-60`, `jip-timur-65`, `jip-prancis-81`, `jip-kabin-maju-swedia-63` |
 | Fregat modern | 21 | `fregat-blok-menara-panel-02`, `fregat-cerobong-v-97`, `fregat-cerobong-serong-papan-hitam-04`, `fregat-cerobong-tepi-13` |
@@ -287,11 +287,11 @@ Benda 3D yang hanya ada di cabang: 52 (claude/perang-041-048, claude/aset-060-07
 | Kamp | 15 | `api-unggun-kamp`, `dapur-lapangan`, `jaring-kamuflase`, `jemuran-seragam` |
 | Kapal patroli dan pembantu modern | 15 | `kapal-jaga-nasional-putih-08`, `kapal-jaga-nusantara-putih-18`, `kapal-jaga-pantai-putih-12`, `kapal-jaga-samudra-putih-67` |
 | Pesawat patroli laut | 15 | `amfibi-penolong-53`, `pemburu-selam-jet-74`, `pemburu-selam-kapal-induk-62`, `perahu-terbang-penolong-07` |
-| Perahu | 14 | `perahu-cepat-roket-84`, `perahu-karet-serbu-85`, `perahu-karet-tempur-98`, `perahu-kora-kora-maluku-00` |
 | Pesawat serang dan torpedo | 14 | `serang-pembuka-kaleng-43`, `serang-kunang-laut-44`, `pemburu-selam-gannet-58`, `torpedo-apung-hindia-36` |
 | Helikopter serang | 13 | `heli-serang-pemburu-tank-84`, `heli-serang-berundak-14`, `heli-serang-gurun-99`, `heli-serang-paruh-12` |
 | Meriam & senjata | 13 | `bola-meriam-tumpuk`, `howitzer-berat`, `meriam-antitank`, `meriam-benteng-kuno` |
 | Parit & rintangan | 13 | `bunker-beton-kecil`, `gigi-naga`, `kawah-ledakan`, `kawat-berduri-gulung` |
+| Perahu | 13 | `perahu-cepat-roket-84`, `perahu-karet-serbu-85`, `perahu-karet-tempur-98`, `perahu-kora-kora-maluku-00` |
 | Perusak | 13 | `perusak-penarik-39`, `perusak-pengapit-40`, `perusak-satu-cerobong-armada-39`, `perusak-kubah-haluan-berat-42` |
 | Kapal selam modern | 12 | `kapal-selam-badan-berlian-29`, `kapal-selam-balistik-empat-tutup-16`, `kapal-selam-diesel-ekor-lebar-23`, `kapal-selam-diesel-ekor-x-singa-23` |
 | Kapal tempur dan penjelajah | 12 | `kapal-tempur-belang-42`, `kapal-tempur-besar-40`, `kapal-tempur-cepat-43`, `kapal-tempur-jelajah-20` |
@@ -415,6 +415,7 @@ Benda 3D yang hanya ada di cabang: 52 (claude/perang-041-048, claude/aset-060-07
 | Tiang | 2 | `tiang-bendera`, `tiang-bendera-kapal-33` |
 | 043 USS Johnston | 1 | `rakit-penolong-44` |
 | 069 dan 073 | 1 | `botol-air-lapangan` |
+| 070 Tujuh Provinsi | 1 | `perahu-terbang-tandem-26` |
 | 071 Ben Salomon | 1 | `kacamata-bulat` |
 | Amfibi | 1 | `amfibi-penyelamat-17` |
 | Amunisi | 1 | `amunisi-cerdas-drone-15` |
@@ -435,6 +436,7 @@ Benda 3D yang hanya ada di cabang: 52 (claude/perang-041-048, claude/aset-060-07
 | Dapur | 1 | `dapur-barak-43` |
 | Deretan | 1 | `deretan-magasin-senapan` |
 | Detektor | 1 | `detektor-ranjau` |
+| Dinding | 1 | `dinding-retak-kabel-88` |
 | Dok | 1 | `dok-kering-raksasa` |
 | Drone multirotor dan heli | 1 | `drone-heli-kapal-25` |
 | Ekranoplan | 1 | `ekranoplan` |
@@ -596,18 +598,18 @@ Benda 3D yang hanya ada di cabang: 52 (claude/perang-041-048, claude/aset-060-07
 | peran di pasukan perang | Peran pasukan: penjaga malam | `peran-lentera` |  | `engine/pasukan-perang.js` | main +43 cabang · belum disetujui user |
 | peran di pasukan perang | Peran pasukan: petugas medis | `peran-medis` |  | `engine/pasukan-perang.js` | main +43 cabang · belum disetujui user |
 | peran di pasukan perang | Peran pasukan: terluka | `peran-terluka` |  | `engine/pasukan-perang.js` | main +43 cabang · belum disetujui user |
-| tokoh cerita 061–077 (YTOrangCerita), disetujui user | Dokter lapangan 1944 | `dokterLapangan44` | YTOrangCerita.TOKOH['dokterLapangan44'] | `engine/orang-cerita.js` | main +3 cabang |
-| tokoh cerita 061–077 (YTOrangCerita), disetujui user | Dokter lapangan 1944, berhelm | `dokterLapangan44-helm` | YTOrangCerita.TOKOH['dokterLapangan44-helm'] | `engine/orang-cerita.js` | main +3 cabang |
-| tokoh cerita 061–077 (YTOrangCerita), disetujui user | Juru mesin kargo 2003 | `awakKargo03-3` | YTOrangCerita.TOKOH['awakKargo03-3'] | `engine/orang-cerita.js` | main +3 cabang |
-| tokoh cerita 061–077 (YTOrangCerita), disetujui user | Kapten kargo 2003 | `awakKargo03-1` | YTOrangCerita.TOKOH['awakKargo03-1'] | `engine/orang-cerita.js` | main +3 cabang |
-| tokoh cerita 061–077 (YTOrangCerita), disetujui user | Kopilot kargo 2003 | `awakKargo03-2` | YTOrangCerita.TOKOH['awakKargo03-2'] | `engine/orang-cerita.js` | main +3 cabang |
-| tokoh cerita 061–077 (YTOrangCerita), disetujui user | Penerbang jet 1967 | `penerbangJet67` | YTOrangCerita.TOKOH['penerbangJet67'] | `engine/orang-cerita.js` | main +3 cabang |
-| tokoh cerita 061–077 (YTOrangCerita), disetujui user | Penerbang jet 1967 (2) | `penerbangJet67-2` | YTOrangCerita.TOKOH['penerbangJet67-2'] | `engine/orang-cerita.js` | main +3 cabang |
-| tokoh cerita 061–077 (YTOrangCerita), disetujui user | Penerbang jet 1972, tanpa helm | `penerbangJet67-lepas` | YTOrangCerita.TOKOH['penerbangJet67-lepas'] | `engine/orang-cerita.js` | main +3 cabang |
-| tokoh cerita 061–077 (YTOrangCerita), disetujui user | Penerbang jet 1995 | `penerbangJet95` | YTOrangCerita.TOKOH['penerbangJet95'] | `engine/orang-cerita.js` | main +3 cabang |
-| tokoh cerita 061–077 (YTOrangCerita), disetujui user | Penerbang jet 1995, tanpa helm | `penerbangJet95-lepas` | YTOrangCerita.TOKOH['penerbangJet95-lepas'] | `engine/orang-cerita.js` | main +3 cabang |
-| tokoh cerita 061–077 (YTOrangCerita), disetujui user | Penyamar nelayan Vietnam (1) | `nelayanVietnam-1` | YTOrangCerita.TOKOH['nelayanVietnam-1'] | `engine/orang-cerita.js` | main +3 cabang |
-| tokoh cerita 061–077 (YTOrangCerita), disetujui user | Penyamar nelayan Vietnam (2) | `nelayanVietnam-2` | YTOrangCerita.TOKOH['nelayanVietnam-2'] | `engine/orang-cerita.js` | main +3 cabang |
+| tokoh cerita 061–077 (YTOrangCerita), disetujui user | Dokter lapangan 1944 | `dokterLapangan44` | YTOrangCerita.TOKOH['dokterLapangan44'] | `engine/orang-cerita.js` | main +4 cabang |
+| tokoh cerita 061–077 (YTOrangCerita), disetujui user | Dokter lapangan 1944, berhelm | `dokterLapangan44-helm` | YTOrangCerita.TOKOH['dokterLapangan44-helm'] | `engine/orang-cerita.js` | main +4 cabang |
+| tokoh cerita 061–077 (YTOrangCerita), disetujui user | Juru mesin kargo 2003 | `awakKargo03-3` | YTOrangCerita.TOKOH['awakKargo03-3'] | `engine/orang-cerita.js` | main +4 cabang |
+| tokoh cerita 061–077 (YTOrangCerita), disetujui user | Kapten kargo 2003 | `awakKargo03-1` | YTOrangCerita.TOKOH['awakKargo03-1'] | `engine/orang-cerita.js` | main +4 cabang |
+| tokoh cerita 061–077 (YTOrangCerita), disetujui user | Kopilot kargo 2003 | `awakKargo03-2` | YTOrangCerita.TOKOH['awakKargo03-2'] | `engine/orang-cerita.js` | main +4 cabang |
+| tokoh cerita 061–077 (YTOrangCerita), disetujui user | Penerbang jet 1967 | `penerbangJet67` | YTOrangCerita.TOKOH['penerbangJet67'] | `engine/orang-cerita.js` | main +4 cabang |
+| tokoh cerita 061–077 (YTOrangCerita), disetujui user | Penerbang jet 1967 (2) | `penerbangJet67-2` | YTOrangCerita.TOKOH['penerbangJet67-2'] | `engine/orang-cerita.js` | main +4 cabang |
+| tokoh cerita 061–077 (YTOrangCerita), disetujui user | Penerbang jet 1972, tanpa helm | `penerbangJet67-lepas` | YTOrangCerita.TOKOH['penerbangJet67-lepas'] | `engine/orang-cerita.js` | main +4 cabang |
+| tokoh cerita 061–077 (YTOrangCerita), disetujui user | Penerbang jet 1995 | `penerbangJet95` | YTOrangCerita.TOKOH['penerbangJet95'] | `engine/orang-cerita.js` | main +4 cabang |
+| tokoh cerita 061–077 (YTOrangCerita), disetujui user | Penerbang jet 1995, tanpa helm | `penerbangJet95-lepas` | YTOrangCerita.TOKOH['penerbangJet95-lepas'] | `engine/orang-cerita.js` | main +4 cabang |
+| tokoh cerita 061–077 (YTOrangCerita), disetujui user | Penyamar nelayan Vietnam (1) | `nelayanVietnam-1` | YTOrangCerita.TOKOH['nelayanVietnam-1'] | `engine/orang-cerita.js` | main +4 cabang |
+| tokoh cerita 061–077 (YTOrangCerita), disetujui user | Penyamar nelayan Vietnam (2) | `nelayanVietnam-2` | YTOrangCerita.TOKOH['nelayanVietnam-2'] | `engine/orang-cerita.js` | main +4 cabang |
 
 ## Pasukan perang
 
@@ -625,7 +627,7 @@ Benda 3D yang hanya ada di cabang: 52 (claude/perang-041-048, claude/aset-060-07
 |  | Infanteri Jerman (1944) | `jerman44` | pasukanPerang('jerman44') merekrut tentara berbeda sebanyak yang dibutuhkan | `engine/pasukan-perang.js` | main +43 cabang · belum disetujui user |
 |  | Infanteri mantel biru (1916) | `prancis16` | pasukanPerang('prancis16') merekrut tentara berbeda sebanyak yang dibutuhkan | `engine/pasukan-perang.js` | main +43 cabang · belum disetujui user |
 |  | Infanteri topi tabung (1812) | `grenadier` | pasukanPerang('grenadier') merekrut tentara berbeda sebanyak yang dibutuhkan | `engine/pasukan-perang.js` | main +43 cabang · belum disetujui user |
-|  | Komando samaran nelayan (1943) | `nelayanSamaran` | pasukanPerang('nelayanSamaran') merekrut tentara berbeda sebanyak yang dibutuhkan | `engine/pasukan-perang.js` | main +4 cabang · belum disetujui user |
+|  | Komando samaran nelayan (1943) | `nelayanSamaran` | pasukanPerang('nelayanSamaran') merekrut tentara berbeda sebanyak yang dibutuhkan | `engine/pasukan-perang.js` | main +5 cabang · belum disetujui user |
 |  | Laskar Nusantara (abad ke-19) | `laskarNusantara` | pasukanPerang('laskarNusantara') merekrut tentara berbeda sebanyak yang dibutuhkan | `engine/pasukan-perang.js` | main +43 cabang · belum disetujui user |
 |  | Laskar rakyat (1945–1949) | `laskar45` | pasukanPerang('laskar45') merekrut tentara berbeda sebanyak yang dibutuhkan | `engine/pasukan-perang.js` | main +43 cabang · belum disetujui user |
 |  | Pasukan musim dingin (1942) | `sovietDingin` | pasukanPerang('sovietDingin') merekrut tentara berbeda sebanyak yang dibutuhkan | `engine/pasukan-perang.js` | main +43 cabang · belum disetujui user |
@@ -642,9 +644,9 @@ Benda 3D yang hanya ada di cabang: 52 (claude/perang-041-048, claude/aset-060-07
 |  | Tentara jas biru (1776) | `kontinental` | pasukanPerang('kontinental') merekrut tentara berbeda sebanyak yang dibutuhkan | `engine/pasukan-perang.js` | main +43 cabang · belum disetujui user |
 |  | Tentara Merah (1943) | `soviet43` | pasukanPerang('soviet43') merekrut tentara berbeda sebanyak yang dibutuhkan | `engine/pasukan-perang.js` | main +43 cabang · belum disetujui user |
 |  | Tentara republik (1947–1949) | `tentara45` | pasukanPerang('tentara45') merekrut tentara berbeda sebanyak yang dibutuhkan | `engine/pasukan-perang.js` | main +43 cabang · belum disetujui user |
-| pasukan cerita 061–077, disetujui user | Pelaut Amerika (1988) | `pelaut88` | YTPasukanPerang.rekrut('pelaut88', n) merekrut orang berbeda sebanyak yang dibutuhkan | `engine/orang-cerita.js` | main +3 cabang |
-| pasukan cerita 061–077, disetujui user | Penerjun Jerman (1944) | `penerjunJerman44` | YTPasukanPerang.rekrut('penerjunJerman44', n) merekrut orang berbeda sebanyak yang dibutuhkan | `engine/orang-cerita.js` | main +3 cabang |
-| pasukan cerita 061–077, disetujui user | Penjaga perdamaian (1961) | `perdamaian61` | YTPasukanPerang.rekrut('perdamaian61', n) merekrut orang berbeda sebanyak yang dibutuhkan | `engine/orang-cerita.js` | main +3 cabang |
+| pasukan cerita 061–077, disetujui user | Pelaut Amerika (1988) | `pelaut88` | YTPasukanPerang.rekrut('pelaut88', n) merekrut orang berbeda sebanyak yang dibutuhkan | `engine/orang-cerita.js` | main +4 cabang |
+| pasukan cerita 061–077, disetujui user | Penerjun Jerman (1944) | `penerjunJerman44` | YTPasukanPerang.rekrut('penerjunJerman44', n) merekrut orang berbeda sebanyak yang dibutuhkan | `engine/orang-cerita.js` | main +4 cabang |
+| pasukan cerita 061–077, disetujui user | Penjaga perdamaian (1961) | `perdamaian61` | YTPasukanPerang.rekrut('perdamaian61', n) merekrut orang berbeda sebanyak yang dibutuhkan | `engine/orang-cerita.js` | main +4 cabang |
 
 ## Tentara racikan episode
 
@@ -1118,7 +1120,7 @@ Benda 3D yang hanya ada di cabang: 52 (claude/perang-041-048, claude/aset-060-07
 | Gerak tanpa senjata | Celingak-celinguk | `tripo:look_around` | klip "tripo:look_around" · dipakai 16 · ruang 0,4 / 0,2 / 0,4 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +25 cabang · pustaka gerak tentara stok |
 | Gerak tanpa senjata | Dadah 1 (duduk) | `tripo:wave_goodbye_01` | klip "tripo:wave_goodbye_01" · dipakai 1 · ruang 0,7 / 0,2 / 0,3 / 1,5 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +25 cabang · pustaka gerak tentara stok |
 | Gerak tanpa senjata | Dadah 2 | `tripo:wave_goodbye_02` | klip "tripo:wave_goodbye_02" · ruang 1,9 / 0,3 / 0,8 / 1,8 · berpindah 1,7 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +25 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Diangkat ke perahu | `tripo:angkat_perahu_c` | klip "tripo:angkat_perahu_c" · ruang 0,8 / 0,3 / 1,0 / 1,3 · berpindah 0,4 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | cabang claude/gerak-inventaris-060-077 |
+| Gerak tanpa senjata | Diangkat ke perahu | `tripo:angkat_perahu_c` | klip "tripo:angkat_perahu_c" · ruang 0,8 / 0,3 / 1,0 / 1,4 · berpindah 0,4 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | cabang claude/gerak-inventaris-060-077 |
 | Gerak tanpa senjata | Dibalut (pasangan) | `tripo:balut_b` | klip "tripo:balut_b" · ruang 0,2 / 0,6 / 0,3 / 1,5 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +20 cabang · pustaka gerak tentara stok |
 | Gerak tanpa senjata | Dibopong (pasangan) | `tripo:bopong_b` | klip "tripo:bopong_b" · ruang 0,2 / 0,7 / 0,9 / 1,4 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +20 cabang · pustaka gerak tentara stok |
 | Gerak tanpa senjata | Digendong (pasangan) | `tripo:gendong_b` | klip "tripo:gendong_b" · ruang 0,7 / 0,2 / 0,4 / 2,0 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +20 cabang · pustaka gerak tentara stok |
@@ -1213,8 +1215,8 @@ Benda 3D yang hanya ada di cabang: 52 (claude/perang-041-048, claude/aset-060-07
 | Gerak tanpa senjata | Mengambil benda dari lantai | `tripo:ambil_lantai` | klip "tripo:ambil_lantai" · ruang 0,7 / 0,2 / 0,4 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +20 cabang · pustaka gerak tentara stok |
 | Gerak tanpa senjata | Mengangguk | `tripo:mengangguk` | klip "tripo:mengangguk" · ruang 0,2 / 0,2 / 0,4 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +20 cabang · pustaka gerak tentara stok |
 | Gerak tanpa senjata | Mengangguk setuju | `tripo:agree` | klip "tripo:agree" · ruang 0,5 / 0,2 / 0,4 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +25 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Mengangkat orang ke perahu (bahu) | `tripo:angkat_perahu_a` | klip "tripo:angkat_perahu_a" · ruang 1,0 / 0,2 / 0,6 / 1,7 · berpindah 0,4 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | cabang claude/gerak-inventaris-060-077 |
-| Gerak tanpa senjata | Mengangkat orang ke perahu (lutut) | `tripo:angkat_perahu_b` | klip "tripo:angkat_perahu_b" · ruang 0,9 / 0,2 / 0,6 / 1,7 · berpindah 0,4 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | cabang claude/gerak-inventaris-060-077 |
+| Gerak tanpa senjata | Mengangkat orang ke perahu (bahu) | `tripo:angkat_perahu_a` | klip "tripo:angkat_perahu_a" · ruang 0,9 / 0,2 / 0,4 / 1,7 · berpindah 0,4 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | cabang claude/gerak-inventaris-060-077 |
+| Gerak tanpa senjata | Mengangkat orang ke perahu (lutut) | `tripo:angkat_perahu_b` | klip "tripo:angkat_perahu_b" · ruang 0,9 / 0,2 / 0,5 / 1,7 · berpindah 0,4 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | cabang claude/gerak-inventaris-060-077 |
 | Gerak tanpa senjata | Mengangkat peti berdua (pasangan) | `tripo:angkat_peti_b` | klip "tripo:angkat_peti_b" · ruang 0,2 / 0,6 / 0,4 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +20 cabang · pustaka gerak tentara stok |
 | Gerak tanpa senjata | Mengangkat peti berdua (tokoh utama) | `tripo:angkat_peti_a` | klip "tripo:angkat_peti_a" · ruang 0,6 / 0,2 / 0,4 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +20 cabang · pustaka gerak tentara stok |
 | Gerak tanpa senjata | Mengecat | `tripo:mengecat` | klip "tripo:mengecat" · ruang 0,6 / 0,2 / 0,3 / 1,7 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +20 cabang · pustaka gerak tentara stok |
@@ -1228,8 +1230,8 @@ Benda 3D yang hanya ada di cabang: 52 (claude/perang-041-048, claude/aset-060-07
 | Gerak tanpa senjata | Menggiring bola basket | `tripo:dribble` | klip "tripo:dribble" · ruang 1,8 / 0,9 / 1,7 / 1,7 · berpindah 1,7 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +25 cabang · pustaka gerak tentara stok |
 | Gerak tanpa senjata | Mengoper botol (berantai) | `tripo:oper_botol_a` | klip "tripo:oper_botol_a" · ruang 0,4 / 0,2 / 0,7 / 1,7 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | cabang claude/gerak-inventaris-060-077 |
 | Gerak tanpa senjata | Mengoper botol (selang-seling) | `tripo:oper_botol_b` | klip "tripo:oper_botol_b" · ruang 0,4 / 0,2 / 0,7 / 1,7 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | cabang claude/gerak-inventaris-060-077 |
-| Gerak tanpa senjata | Mengoper peluru meriam (berantai) | `tripo:oper_peluru_a` | klip "tripo:oper_peluru_a" · ruang 0,5 / 0,2 / 0,6 / 1,7 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | cabang claude/gerak-inventaris-060-077 |
-| Gerak tanpa senjata | Mengoper peluru meriam (selang-seling) | `tripo:oper_peluru_b` | klip "tripo:oper_peluru_b" · ruang 0,5 / 0,2 / 0,6 / 1,7 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | cabang claude/gerak-inventaris-060-077 |
+| Gerak tanpa senjata | Mengoper peluru meriam (berantai) | `tripo:oper_peluru_a` | klip "tripo:oper_peluru_a" · ruang 0,5 / 0,2 / 0,5 / 1,7 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | cabang claude/gerak-inventaris-060-077 |
+| Gerak tanpa senjata | Mengoper peluru meriam (selang-seling) | `tripo:oper_peluru_b` | klip "tripo:oper_peluru_b" · ruang 0,5 / 0,2 / 0,5 / 1,7 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | cabang claude/gerak-inventaris-060-077 |
 | Gerak tanpa senjata | Mengusung tandu (belakang) | `tripo:usung_tandu_b` | klip "tripo:usung_tandu_b" · ruang 0,4 / 0,3 / 0,4 / 1,7 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | cabang claude/gerak-inventaris-060-077 |
 | Gerak tanpa senjata | Mengusung tandu (depan) | `tripo:usung_tandu_a` | klip "tripo:usung_tandu_a" · ruang 0,4 / 0,3 / 0,4 / 1,7 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | cabang claude/gerak-inventaris-060-077 |
 | Gerak tanpa senjata | Menimba air | `tripo:menimba` | klip "tripo:menimba" · ruang 0,6 / 0,2 / 0,2 / 1,7 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +20 cabang · pustaka gerak tentara stok |
@@ -1776,7 +1778,7 @@ Benda 3D yang hanya ada di cabang: 52 (claude/perang-041-048, claude/aset-060-07
 | tools/forma | Alat bersama kit episode 042–059: penulis .forma dengan baris `# lukis:`, senapan mesin 1… | `tools/forma/alat-cerita.mjs` |  | `tools/forma/alat-cerita.mjs` | main +40 cabang |
 | tools/forma | Alat bersama semua kit alutsista (udara, laut, lapis baja, artileri, senjata, helikopter)… | `tools/forma/alat-perang.mjs` |  | `tools/forma/alat-perang.mjs` | main +43 cabang |
 | tools/forma | Alat kokpit jarak dekat untuk kit episode 051, 052, 053, 057: kulit kabin, kaca berbingka… | `tools/forma/alat-kokpit.mjs` |  | `tools/forma/alat-kokpit.mjs` | main +39 cabang |
-| tools/forma | Alat pesawat patah untuk kit udara 063–077: membagi pesawat stok jadi beberapa keping, la… | `tools/forma/alat-bangkai.mjs` |  | `tools/forma/alat-bangkai.mjs` | main +1 cabang |
+| tools/forma | Alat pesawat patah untuk kit udara 063–077: membagi pesawat stok jadi beberapa keping, la… | `tools/forma/alat-bangkai.mjs` |  | `tools/forma/alat-bangkai.mjs` | main +2 cabang |
 | tools/forma | Aset khusus cerita 039, 041–060, 063, 065, 068, 072, 075, 077 (bukan stok alutsista): gab… | `tools/forma/stok-cerita.mjs` |  | `tools/forma/stok-cerita.mjs` | main +40 cabang |
 | tools/forma | Bangkai pesawat untuk 041: aset stok dipotong jadi beberapa keping, tiap keping dimiringk… | `tools/forma/bangkai-pesawat.py` |  | `tools/forma/bangkai-pesawat.py` | cabang claude/perang-041-048 |
 | tools/forma | Cek awak: apakah kepala (dan helm) tentara di titik duduk/berdiri menembus atap, tiang, a… | `tools/forma/cek-awak.mjs` |  | `tools/forma/cek-awak.mjs` | main +43 cabang |
