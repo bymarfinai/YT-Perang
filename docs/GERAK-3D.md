@@ -108,7 +108,7 @@ const R = GL.rig(THREE, M, { tinggi: V.tinggi }); V.pasang(R, peta);            
 
 ## Sendi halus
 
-`"sendiHalus": true` di `tentara.json` (pangkal, atau di satu orang). Bawaan mati. **Belum disetujui user (30 Des 2026)**: jangan dinyalakan di episode mana pun.
+`"sendiHalus": true` di `tentara.json` (pangkal, atau di satu orang). Bawaan mati. Disetujui user sebagai bagian dari sendi bantu (1 Jan 2027): cukup tulis `sendiBantu`, jangan dinyalakan sendiri.
 
 - **Yang diperbaiki:** ketiak dan bahu sobek atau bergerigi, celana menyembul lewat jaket di pinggul, tali ransel terbang waktu tangan diangkat, ransel dan gulungan selimut peyot.
 - **Caranya** (`engine/sendi-halus.js`, dipanggil `panggang-tokoh.cjs`): bobot tulang tiap titik dirata-rata dengan permukaan sekitarnya yang menghadap arah serupa; celana di balik jaket ikut jaket; ransel kaku di punggung, talinya ikut jaket; gulungan selimut ikut leher 45% supaya tidak masuk kepala yang mendongak. Bagian tiap titik dibaca dari `sm.userData.bagian` (`engine/ragam-tripo.js`).
@@ -117,6 +117,15 @@ const R = GL.rig(THREE, M, { tinggi: V.tinggi }); V.pasang(R, peta);            
 - **Sudah dicoba, jangan diulang:** memutar tiap titik mengelilingi pusatnya di pemutar (supaya sendi tetap tebal) malah membuat celana dan tali menyembul.
 - **Sisa:** rok dan celemek yang tertembus paha tidak ikut diperbaiki. Pengukur melar tidak berlaku untuk tokoh anak (tulangnya berskala lain); tokoh anak hanya diperiksa lewat gambar.
 - Halaman banding: `node tools/tripo/panggang-tokoh.cjs uji-sendi && node tools/tripo/banding-sendi.mjs`.
+
+## Sendi bantu: twist dan corrective (`sendiBantu`)
+
+`"sendiBantu": true` di `tentara.json` (pangkal). Bawaan mati. **Disetujui user sebagai stok (1 Jan 2027)**: dinyalakan di semua episode baru (`motion/PANDUAN.md` §3), jangan ubah tampilannya tanpa izin user; pratinjau adegannya tetap harus disetujui dulu. Jangan dinyalakan di episode yang tentaranya sudah dipanggang tanpa ini (sampai 070). Ikut menyalakan sendi halus. Di galeri gerak selalu menyala.
+
+- **Twist** (`engine/sendi-bantu.js`): putaran telapak dibagi bertahap sepanjang lengan bawah; lengan atas, paha, dan betis juga. Tanpa ini pergelangan terperas seperti bungkus permen.
+- **Corrective**: satu tulang koreksi di bahu, siku, pergelangan, pinggul, lutut, dan mata kaki, supaya sendi tetap tebal waktu ditekuk dalam.
+- Berlaku untuk semua tokoh dari cetakan Tripo, karena dihitung dari 65 tulang aslinya. Klip, letak tangan, telapak, dan benda di tangan tidak berubah. Pilihan mati = hasil panggang sama persis dengan sebelumnya.
+- Halaman banding: `node tools/tripo/panggang-tokoh.cjs uji-sendi-bantu && node tools/tripo/banding-sendi.mjs --ep uji-sendi-bantu`.
 
 ## Pasukan perang (tentara sebanyak yang dibutuhkan)
 Status: **belum disetujui user**. Pengecualian: `amerika18` dan `jerman18` di episode 039, tampilannya disetujui user (25 Des 2026).
@@ -262,6 +271,12 @@ Ditulis atas permintaan user dari cara kerja kelompok 1–8. Gerak yang belum me
 - Kalau satu tokoh tetap gagal sesudah gerak dibetulkan (mis. barang gantung tokoh 4), catat di bagian Batasan kelompoknya beserta ukurannya dan cara menghindarinya di adegan. Batas tidak boleh dilonggarkan.
 - Sesudah mengubah galeri, uji-racik, atau alat bersama: uji ulang beberapa klip lama yang mirip (mis. `salaman_a`, `bopong_a`, `naik_jip`), hasilnya harus sama.
 - Klip stok yang disetujui sebelum cek badan sendiri ada di `tools/tripo/racik/pengecualian.json`: 29 klip, diukur di 9 tokoh (31 Des 2026), dengan ukuran terdalam dan tokoh yang kena. Yang `nyata` (kelihatan salah) sama dengan tabel di bawah; sisanya tangan menempel di muka, paha, atau dada. **Klip baru tidak boleh ditambahkan ke sana.**
+
+**3b. Uji sendi manusia (wajib, 1 Jan 2027, permintaan user: "jangan sampai orang beneran gabisa ngelakuin itu")**
+- `node tools/tripo/cek-manusia.cjs <galeri> <klip,…> --tokoh 1 --lapis 1`. Batas tiap sendi ada di `tools/tripo/manusia.js` (rentang gerak orang sehat + 10° untuk badan kartun). Hasil wajib "sendi aman"; kedutan paling besar 18 (gerak Tripo asli 15,6).
+- Kalau ada sendi yang lewat, betulkan **dari pinggul ke luar**: letak dan condong pinggul dulu, lalu punggung, paha, lutut, kaki, baru bahu, siku, dan tangan. Jangan menahan sendi ujungnya saja.
+- `racik-gerak.cjs` sudah membetulkan sisa kecil sendiri (`racik/manusiakan.js`). Tulisan `SENDI` di keluarannya memakai batas tanpa kelonggaran; yang menentukan `cek-manusia.cjs`.
+- **Duduk:** `uji-racik` tidak menangkap badan yang melayang. Jalankan `tools/tripo/cek-duduk.cjs`, dan lihat dari samping persis: paha rebah, lutut menekuk, pantat di dudukan. Telapak diletakkan di bawah lutut, bukan dijulurkan. Cacat ini ketemu di `kemudi_a` (4,7 cm), `bersila` (8 cm), dan dua gerak kursi baru, sudah dibetulkan.
 
 **4. Uji mata**
 - Lembar kontak tiap klip dari **minimal dua sudut** (depan serong dan samping), cukup lebar supaya pasangan dan benda kelihatan, ditambah potret dekat di momen rawan (tangan di benda, tangan dekat kepala, badan membungkuk, kaki di tepi benda). Sudut yang terhalang benda diganti.
@@ -491,7 +506,7 @@ Paket 3 dari `docs/GERAK-060-077.md`. Resep `tools/tripo/racik/parasut.js`, kelo
 - **Tinggi:** di dua klip menggantung, telapak sekitar 55 cm di atas titik asal. Adegan yang menurunkan atau menarik badannya.
 - **Tali parasut:** dua tali keluar dari bahu, di x ±16 cm dan 1,77 m di atas titik asal, tempat tali kit `DARURAT.parasut()` bertemu. Ayunannya berporos 5,8 m di atas titik asal; kubahnya harus ikut berayun di adegan.
 - **Pintu:** bukaannya 86 cm × 1,6 m, tepi lantai di z = 0,16 m. Badan jatuh bebas sekitar 4 m sampai akhir klip. Angin yang menyeret badan ke belakang pesawat ditambahkan di adegan.
-- **Racik ulang:** hasilnya sedikit terpengaruh klip lain di perintah yang sama (sampai 0,8 cm). Supaya persis sama dengan versi yang disetujui: `gantung_parasut` dan `gantung_derek` sendiri-sendiri, lalu `lompat_pintu,lepas_parasut` dalam satu perintah.
+- **Racik ulang:** sejak 1 Jan 2027 tiap klip diracik di halaman sendiri, jadi hasilnya tidak lagi terpengaruh klip lain di perintah yang sama.
 - `lepas_parasut`: yang jatuh cuma tali bahu; tali badan milik tokoh penerbang jet tetap terpasang. Kubah yang tergeletak dipasang di adegan.
 - Uji `uji-racik.cjs` di 9 tokoh: 35 dari 36 lulus. Yang gagal tokoh 74 (astronot) di `gantung_parasut`: tangan masuk helm 3,9 cm. Lima penerbang jet (`penerbangJet67`, `-2`, `-lepas`, `penerbangJet95`, `-lepas`), pemakai utamanya, lulus di keempat gerak.
 - `uji-gerak.cjs` di tokoh 1: 3 dari 4 lulus; `lompat_pintu` ditandai karena galeri itu menganggap lantai ada di mana-mana, sedangkan badannya jatuh ke bawah lantai.
@@ -512,6 +527,30 @@ Paket 4 (P4.1) dan P3.2 dari `docs/GERAK-060-077.md`, diracik di sesi 065 atas p
 - **Uji** (`uji-racik.cjs`, tokoh 0, 1, 2, 3, 4, 16, 59, 66, 74, 99, 467): `terhempas_belakang` lulus 11 dari 11; `lompat_ambang` 10; `terangkat_berlutut` 9; `terhempas_samping` 8. Penerbang (16) lulus keempatnya.
 - **Batasan**: Raja Swedia (59) betis lebarnya masuk lantai 4,0 cm di `terangkat_berlutut` dan 2,3 cm di `lompat_ambang`; penjaga penjara 3 (99) 3,4 cm di `terangkat_berlutut`. Di `terhempas_samping` mantel Opa (4) masuk dinding 2,6 cm, helm penerbang jet 1967 (467) 3,7 cm, helm astronot (74) lebih dari 5 cm. Untuk tokoh itu pakai `terhempas_belakang`.
 - Uji tanpa `--barang`: tokoh yang memegang barang di galeri lengannya diatur barang itu, bukan klip, dan hasil ujinya salah (ketemu 31 Des: penerbang dengan peta).
+
+### Kelompok 13: hentakan (1 Jan 2027, **disetujui user sebagai stok**)
+Paket 4 dari `docs/GERAK-060-077.md`. Resep `tools/tripo/racik/hentak.js`, kelompok galeri `hentak`. Jangan ubah tanpa izin user; pratinjau adegannya tetap harus disetujui dulu.
+
+Tiga gerak dinding dan lantainya sejalan dengan kelompok 12, tetapi memenuhi batas sendi manusia. Kelompok 12 dibuat sebelum batas itu ada. Diukur 1 Jan 2027 di tokoh 1: betis terpuntir 150° dan kedutan 114 di `terangkat_berlutut`, lengan bawah 152° dan kedutan 159 di `terhempas_samping`, lengan atas 137° di `terhempas_belakang`, lengan atas 152° dan pergelangan 69° ke samping di `lompat_ambang` (yang aman: `lompat_pintu`). Kelompok 12 tetap ada dan tidak diubah; untuk adegan baru dahulukan kelompok 13.
+
+| Gerak | Naskah | Isi |
+|---|---|---|
+| `hempas_samping` (2,4 dtk) | 062, 065 | terlempar ke kiri, telapak kiri lalu bahu menahan dinding |
+| `hempas_belakang` | 062, 065 | terlempar ke belakang, ransel kena dinding, dua telapak menahan di belakang |
+| `hempas_angkat` | 065, 075 | kaki lepas dari lantai, jatuh berlutut, dua telapak menahan di lantai |
+| `sentak_kursi` (2 dtk) | 072, 075 | duduk bersabuk, badan atas terlempar ke depan lalu balik ke sandaran |
+| `angkat_kursi` (2,4 dtk) | 075 | terangkat dari dudukan tertahan sabuk, lalu terbanting duduk lagi |
+
+- Kursi: dudukan 45 cm, z −0,28 sampai 0,02 m; sandaran lengan (`sentak_kursi`) 72,5 cm, x ±28,5 cm.
+- **Ransel menembus sandaran** di dua gerak kursi: pakai penerbang atau tokoh tanpa ransel di adegan.
+- Uji tokoh 1: 5 dari 5 lulus, sendi aman, kedutan paling besar 10,5. Di 9 tokoh, `hempas_samping` gagal di tokoh 2 (1,6 cm), `hempas_angkat` di 59 dan 99 (betis masuk lantai 2,7–3,3 cm), `hempas_belakang` di 2, 4, 66, 74 (1,6–2,0 cm). Dua gerak kursi gagal di tokoh beransel (0, 2, 74: ransel kena sandaran) dan tokoh tebal (4, 59, 66, 99: tangan menekan paha atau badan sampai 6 cm).
+
+### Perbaikan sendi semua gerak racikan (1 Jan 2027, **disetujui user sebagai stok**)
+117 klip kelompok 1–11 diperiksa sendi demi sendi lalu diracik ulang: batas sendi manusia, kedutan, dan kaki geser. Ceritanya sama, posenya yang dibetulkan.
+- Episode yang dibuat sebelum 1 Jan 2027 dan memakai gerak racikan (055, 056, 057, 059, 060, 061, 062, 064, 066, 069, 070) tetap memakai gerak lama: `"gerakLama": true` di `tentara.json`-nya, berkasnya di `assets/gerak/arsip/racik-sebelum-sendi/`. Jangan dihapus, supaya videonya tidak berubah kalau dipanggang ulang.
+- **Hasil di tokoh 1:** gerak yang punya sendi di luar batas manusia 88 dari 117 menjadi 0; kedutan di atas 18: 50 gerak menjadi 0 (terbesar 236 menjadi 16,5); `uji-racik` 117 dari 117 lulus, kaki geser di bawah 0,6 cm per frame.
+- **Gerak Tripo asli tidak diubah.** Diukur 1 Jan 2027 di tokoh 1: 79 dari 101 melewati batas sendi, 37 di antaranya lebih dari 20°, paling sering pergelangan tangan (`frustrated_02`, `shoot`, `angry_01`, `sob`, `cheer`).
+- **Harganya di tokoh lain:** gagal `uji-racik` di 8 tokoh lain naik dari 120 (dari 897 uji) menjadi 212 (dari 936 uji). Kebanyakan lengan menekan jaket tebal 1,6–3 cm, karena siku tidak lagi dipaksa menghindar ke arah yang mustahil. Yang terdalam tokoh 99 dan 4 (sampai 8 cm di `bertahan_rakit_a`, `tarik_rakit_a`, `duduk_kursi`): untuk adegan dekat pakai tokoh berbadan biasa.
 
 ## Urutan per frame
 ```js

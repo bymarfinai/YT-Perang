@@ -10,7 +10,7 @@
   "tegang",
   "happy"
  ],
- "klip": {
+ "gerakLama": true, "klip": {
   "rayap": [
    "tripo:merayap",
    0,

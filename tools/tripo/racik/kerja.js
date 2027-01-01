@@ -14,21 +14,21 @@ window.__racik = window.__racik || {};
   const qArah = d => { const v = d.clone().normalize(); return q(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), v)); };
   // menggenggam batang (sumbu 'ax', titik C di sumbu, jari-jari r): batang di sisi 'n' pergelangan, jari ke 'jari' (tegak lurus sumbu)
   const genggam = (K, sd, C, n, jari, r, w = 1, siku) => { const P = C.clone().addScaledVector(n, -(r + .028)).addScaledVector(jari, -.035);
-    K.tangan(sd, P, { w, siku: siku || [sd === 'Left' ? .8 : -.8, -1, -.25], q: K.arahTangan(sd, jari, n) }); K.genggam(sd, .85 * w, .55); };
+    K.tangan(sd, P, { w, siku: siku || [sd === 'Left' ? .8 : -.8, -1, -.25], q: K.arahTangan(sd, jari, n.clone().negate()) }); K.genggam(sd, .85 * w, .55); };
   const MEJA = (z = .5, kz = .22) => [kotak([1.1, .05, .55], [0, .735, z], '#7a5f43', { nama: 'meja kerja' }), ...[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([sx, sz]) => kotak([.06, .71, .06], [sx * .5, .355, z + sz * kz], '#6a5139', { nama: 'kaki meja' }))];
 
   // memalu paku di meja kerja: tangan kanan mengayun palu (naik pelan, turun cepat), tangan kiri menahan papan. Berulang 1 dtk
-  RK.memalu = o => { const K = siap(), T = 1, N = K.V(-.06, .79, .42), papan = kotak([.5, .025, .18], [.02, .7725, .42], '#a8865c', { nama: 'papan' }), paku = { bentuk: 'silinder', u: [.004, .03], p: [N.x, N.y + .012, N.z], w: '#888', nama: 'paku', uji: false };
+  RK.memalu = o => { const K = siap(), T = 1, N = K.V(-.1, .79, .52), papan = kotak([.5, .025, .18], [-.02, .7725, .52], '#a8865c', { nama: 'papan' }), paku = { bentuk: 'silinder', u: [.004, .03], p: [N.x, N.y + .012, N.z], w: '#888', nama: 'paku', uji: false };
     const gagang = { bentuk: 'silinder', u: [.014, .3], w: '#6b4a2c', gerak: true, nama: 'gagang palu', abaikan: 'Right(Hand|ForeArm)' }, kepala = { bentuk: 'kotak', u: [.035, .035, .11], w: '#555', gerak: true, nama: 'kepala palu', uji: false };
-    const B = [...MEJA(), papan, paku, gagang, kepala];
+    const B = [...MEJA(.58), papan, paku, gagang, kepala];
     return K.rekam(T, (t, tr) => { const u = (t % T) / T, s01 = u < .5 ? 1 - K.sst(0, .5, u) : K.sst(.5, .68, u), ayun = Math.sin(Math.PI * Math.max(0, Math.min(1, (u - .5) / .18)));   // 1 = palu di paku
       const s = berdiri(K, t, { turun: tr + .03, condong: .2 + .04 * s01 });
       K.putar('Head', [1, 0, 0], .35); K.putar('Spine2', [0, 1, 0], .06 * ayun);
       const th = K.mix(1.45, -.22, s01), d = K.V(0, Math.sin(th), Math.cos(th));   // d = gagang dari kepalan ke kepala palu; saat kena, kepala sedikit lebih rendah dari kepalan
       const d1 = K.V(0, Math.sin(-.22), Math.cos(-.22)), G1 = N.clone().add(K.V(0, .025, 0)).addScaledVector(d1, -.26), G = G1.clone().add(K.V(.03, .19, -.03).multiplyScalar(1 - s01));   // kepalan naik saat palu diangkat
       const jr = K.V(0, -d.z, d.y);   // jari tegak lurus gagang
-      genggam(K, 'Right', G, K.V(1, 0, 0), jr, .014, 1, [-.7, -1, -.4]);
-      const pk = K.V(.2, .8, .4); K.tangan('Left', pk.clone().add(K.V(.0, .065, -.06)), { siku: [.8, -1, -.2], q: K.arahTangan('Left', K.V(-.3, 0, 1), K.V(0, 1, 0)) }); K.genggam('Left', .2, .1);
+      genggam(K, 'Right', G, K.V(1, 0, 0), jr.clone().addScaledVector(d, 1.1).normalize(), .014, 1, [-.7, -1, -.4]);
+      const pk = K.V(.17, .8, .5); K.tangan('Left', pk.clone().add(K.V(.0, .065, -.06)), { siku: [.8, -1, -.2], q: K.arahTangan('Left', K.V(-.3, 0, 1), K.V(0, 1, 0)) }); K.genggam('Left', .2, .1);
       K.pg = { Left: 1, Right: 1 };
       const pg = G.clone().addScaledVector(d, .11), kp = G.clone().addScaledVector(d, .26);
       return { sisa: s, benda: [...B.slice(0, 7).map(() => []), [pg.x, pg.y, pg.z, ...qArah(d)], [kp.x, kp.y, kp.z, ...qArah(d)]] }; }, { benda: B, jenis: 'siklus' }); };
@@ -62,7 +62,7 @@ window.__racik = window.__racik || {};
       // tangan aktif (kanan di tarikan genap) dari 1,42 ke 1,0 m mengikuti tali; tangan lain lepas, naik di sisi badan, lalu menggenggam di atas
       const aktif = k % 2 ? 'Left' : 'Right', pasif = aktif === 'Left' ? 'Right' : 'Left', yA = K.mix(1.42, 1.0, e), selesai = t >= NSTR * TS;
       const yP = selesai ? 1.22 : uu < .7 ? K.mix(1.0, 1.44, K.sst(.15, .7, uu)) : 1.42, lepas = selesai ? 0 : Math.sin(Math.PI * K.sst(.1, .75, uu)) * .07;
-      const hold = (sd, y, off) => { const sg = sd === 'Left' ? 1 : -1, C = ttk(y).add(K.V(0, 0, -off)); genggam(K, sd, C, K.V(0, 0, 1), K.V(sg, 0, 0).applyAxisAngle(K.V(1, 0, 0), 0), .008, 1, [sg * .7, -1, -.4]); };
+      const hold = (sd, y, off) => { const sg = sd === 'Left' ? 1 : -1, C = ttk(y).add(K.V(0, 0, -off)); genggam(K, sd, C, K.V(-sg * .8, 0, .6), K.V(sg * .6, 0, .8), .008, 1, [sg * .7, -1, -.4]); };
       hold(aktif, selesai ? 1.02 : yA, 0); hold(pasif, yP, lepas);
       K.pg = { Left: 1, Right: 1 };
       const yb = -1.1 + NAIK * jalan, atasE = yb + .26, Lb = P0.y - .04 - atasE, out = sumur.map(() => []);
@@ -80,8 +80,8 @@ window.__racik = window.__racik || {};
       K.putar('Head', [1, 0, 0], -.1 - .2 * angkat); K.putar('Spine2', [0, 1, 0], -.05);
       const al = .55 + hentak + angkat, R = K.V(-.08, Math.sin(al), Math.cos(al)).normalize(), Bp = B0.clone().add(K.V(0, hentak * .3 + angkat * .3, 0));
       const up = K.V(0, 1, 0).addScaledVector(R, -R.y).normalize();
-      genggam(K, 'Right', Bp.clone().addScaledVector(R, .08), up.clone().negate(), K.V(1, 0, 0).cross(R).negate().cross(R).normalize().multiplyScalar(-1), .012, 1, [-.8, -1, -.3]);
-      genggam(K, 'Left', Bp.clone().addScaledVector(R, .5), up.clone().negate(), K.V(-1, 0, 0), .012, 1, [.8, -1, -.3]);
+      genggam(K, 'Right', Bp.clone().addScaledVector(R, .08), K.V(.9, -.3, .1).normalize(), R.clone().multiplyScalar(.75).addScaledVector(up, -.65).normalize(), .012, 1, [-.8, -1, -.3]);
+      genggam(K, 'Left', Bp.clone().addScaledVector(R, .44), up.clone().addScaledVector(K.V(1, 0, 0), -.5).normalize(), K.V(-.6, 0, 0).addScaledVector(R, .75).normalize(), .012, 1, [.8, -1, -.3]);
       K.pg = { Left: 1, Right: 1 };
       const c = Bp.clone().addScaledVector(R, 1.2), tip = Bp.clone().addScaledVector(R, 2.4), g = Bp.clone().addScaledVector(R, .2).addScaledVector(up, -.05);
       return { sisa: s, benda: [[c.x, c.y, c.z, ...qArah(R)], [g.x, g.y, g.z, 0, 0, Math.SQRT1_2, Math.SQRT1_2], [tip.x, tip.y - 2, tip.z, 0, 0, 0, 1]] }; }, { benda: B, jenis: 'siklus', catat: 'senar menerus ke bawah tanah (air): sembunyikan di bawah permukaan air adegan' }); };

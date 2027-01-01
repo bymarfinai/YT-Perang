@@ -117,7 +117,10 @@ window.__RK = (() => {
     for (let i = 0; i < N; i++) { K.terap(K.pose('tripo:walk', i / 30)); for (const s of ['Left', 'Right']) y[s].push(K.P(s + 'Foot').y); }
     for (const s of ['Left', 'Right']) { const mn = Math.min(...y[s]); for (let i = 0; i < N; i++) if (y[s][i] < mn + .02 && y[s][(i + 1) % N] >= mn + .02) { o[s] = (i + 1) / 30; break; } } return K._lw = o; };
   // waktu walk yang sepadan dengan langkah: kaki s mulai terayun di t0, satu langkah Ts detik (balik = ayunan lengan dibalik, untuk jalan mundur)
-  K.tauWalk = (s, u, balik) => { const w = K.lepasWalk(), h = w.dur / 2; return balik ? ((w[s] + h - u * h) % w.dur + w.dur) % w.dur : ((w[s] + u * h) % w.dur + w.dur) % w.dur; };
+  // (klip tripo:walk berisi dua siklus = empat langkah; yang dipakai satu siklus mulai kaki kanan terangkat, jadi satu langkah = seperempat klip)
+  K.tauWalk = (s, u, balik) => { const w = K.lepasWalk(), h = w.dur / 4, a = w.Right + (s === 'Right' ? 0 : h); return (((balik ? a + h - u * h : a + u * h) % w.dur) + w.dur) % w.dur; };
+  // pose lari: f = fase siklus (0 = kaki kanan terangkat, 0,5 = kaki kiri). tripo:run berisi dua siklus dan ujungnya tidak bertemu: dipakai satu siklus saja
+  K.lari = f => { const d = K.dur('tripo:run') / 2; return K.pose('tripo:run', .1 + ((((f + .25) % 1) + 1) % 1) * d); };
   // jalan umum: c = {DUR, meta, kaki: {Left: f(t), Right: f(t)} (dari K.langkah), pinggul: t → [x, y, z, yaw, pitch, roll], atas: t → {klip, tau, w, wl}, geser: t → [x, z] (dibuang, untuk klip berulang di tempat), sesudah(t)}
   K.jalan = c => K.rekam(c.DUR, (t, turun) => { const g = c.geser ? c.geser(t) : [0, 0], G = V(g[0], 0, g[1]), a = c.atas(t), P = K.siklus(a.klip || 'tripo:walk', a.tau);
     K.terap(K.campur(K.diam, P, n => K.LENGAN.test(n) ? a.w * (a.wl ?? .75) : a.w, n => K.ATAS.test(n)));
@@ -155,11 +158,11 @@ window.__RK = (() => {
     const r = K.panggang(DUR, (t, i) => { const x = f(t, turun[i]); return x && typeof x === 'object' ? x : { sisa: x }; }, meta); r.turunMaks = +(Math.max(...turun) * 100).toFixed(1); r.diag = diag; return r; };
   // panggang: fungsi pose(t, i) dipanggil per frame (30/dtk). Mengembalikan data klip (semua tulang klip walk) + benda (opsional: pose() boleh mengembalikan {benda: [[x,y,z,qx,qy,qz,qw], ...]})
   K.panggang = (DUR, pose, meta = {}) => {
-    const FPS = 30, NF = Math.round(DUR * FPS) + 1; __pilih('tripo:walk'); const nama = __K['tripo:walk'].tulang, tl = nama.map(x => B[YTGerakLapis.nm(x)]);
+    const FPS = 30, NF = Math.round(DUR * FPS) + 1; if (K._kl !== 'tripo:walk') { __pilih('tripo:walk'); K._kl = 'tripo:walk'; } const nama = __K['tripo:walk'].tulang, tl = nama.map(x => B[YTGerakLapis.nm(x)]);
     const q = new Float32Array(nama.length * NF * 4), hp = new Float32Array(NF * 3), bd = []; let sisa = 0;
-    const tg = { Left: [], Right: [] }, ada = { Left: false, Right: false };   // meta.tangan: titik pergelangan per frame untuk tangan yang memegang benda (K.pg = {Right: w} di resep)
-    for (let i = 0; i < NF; i++) { K.pg = null; let r = pose(i / FPS, i) || {}; if (typeof r === 'number') r = { sisa: r }; if (r.sisa) sisa = Math.max(sisa, r.sisa); if (r.benda) bd.push(r.benda.map(b => b.map(x => +x.toFixed(4))));
-      for (const s of ['Left', 'Right']) { const w = K.pg && K.pg[s] || 0; if (w > 0) ada[s] = true; const h = K.P(s + 'Hand'), j = K.P(s + 'HandMiddle1').sub(h).normalize(), n = YTGerakLapis.normalTelapak(R, s); tg[s].push([h.x, h.y, h.z, j.x, j.y, j.z, n.x, n.y, n.z, w].map(x => +x.toFixed(4))); }
+    const erat = window.__erat = { Left: [], Right: [] }, tg = { Left: [], Right: [] }, ada = { Left: false, Right: false };   // meta.tangan: titik pergelangan per frame untuk tangan yang memegang benda (K.pg = {Right: w} di resep)
+    for (let i = 0; i < NF; i++) { K.pg = K.erat = null; let r = pose(i / FPS, i) || {}; if (typeof r === 'number') r = { sisa: r }; if (r.sisa) sisa = Math.max(sisa, r.sisa); if (r.benda) bd.push(r.benda.map(b => b.map(x => +x.toFixed(4))));
+      for (const s of ['Left', 'Right']) { const w = K.pg && K.pg[s] || 0; if (w > 0) ada[s] = true; erat[s].push(Math.min(w, K.erat && K.erat[s] != null ? K.erat[s] : 1)); const h = K.P(s + 'Hand'), j = K.P(s + 'HandMiddle1').sub(h).normalize(), n = YTGerakLapis.normalTelapak(R, s); tg[s].push([h.x, h.y, h.z, j.x, j.y, j.z, n.x, n.y, n.z, w].map(x => +x.toFixed(4))); }
       tl.forEach((b, j) => { const o = (j * NF + i) * 4, x = b.quaternion; if (i) { const p = (j * NF + i - 1) * 4; if (q[p] * x.x + q[p + 1] * x.y + q[p + 2] * x.z + q[p + 3] * x.w < 0) { q.set([-x.x, -x.y, -x.z, -x.w], o); return; } } q.set([x.x, x.y, x.z, x.w], o); });
       hp.set([B.Hips.position.x, B.Hips.position.y, B.Hips.position.z], i * 3); }
     // jari kaki: laju putar dibatasi 10°/frame (maju lalu mundur) supaya jari yang dilepas dari lantai tidak meloncat
@@ -184,7 +187,7 @@ window.__RK = (() => {
   // pindah asal: seluruh pose diputar yaw (radian) mengelilingi titik C (meter, di lantai) — untuk tokoh pasangan yang memakai resep yang sama dari sisi seberang
   K.putarAsal = (yaw, C) => { const q = rotY(yaw), P = K.P('Hips').sub(C).applyQuaternion(q).add(C); B.Hips.position.copy(B.Hips.parent.worldToLocal(dunia(P))); A.setW(B.Hips, q.multiply(A.wq(B.Hips))); K.segar(); };
   // balik waktu hasil panggang (mis. turun tangga tegak = naik diputar mundur)
-  K.balik = r => { const N = r.n, nb = r.tulang.length, q = r.q.slice(), h = r.h.slice(); for (let b = 0; b < nb; b++) for (let i = 0; i < N; i++) for (let c = 0; c < 4; c++) q[(b * N + i) * 4 + c] = r.q[(b * N + N - 1 - i) * 4 + c];
-    for (let i = 0; i < N; i++) for (let c = 0; c < 3; c++) h[i * 3 + c] = r.h[(N - 1 - i) * 3 + c]; const o = { ...r, q, h, meta: { ...r.meta } }; if (o.meta.benda) o.meta.benda = o.meta.benda.map(b => b.f ? { ...b, f: b.f.slice().reverse() } : b); return o; };
+  K.balik = r => { if (window.__erat) for (const s in __erat) __erat[s].reverse(); const N = r.n, nb = r.tulang.length, q = r.q.slice(), h = r.h.slice(); for (let b = 0; b < nb; b++) for (let i = 0; i < N; i++) for (let c = 0; c < 4; c++) q[(b * N + i) * 4 + c] = r.q[(b * N + N - 1 - i) * 4 + c];
+    for (let i = 0; i < N; i++) for (let c = 0; c < 3; c++) h[i * 3 + c] = r.h[(N - 1 - i) * 3 + c]; const o = { ...r, q, h, meta: { ...r.meta } }; if (o.meta.tangan) { o.meta.tangan = { ...o.meta.tangan }; for (const s in o.meta.tangan) o.meta.tangan[s] = o.meta.tangan[s].slice().reverse(); } if (o.meta.benda) o.meta.benda = o.meta.benda.map(b => b.f ? { ...b, f: b.f.slice().reverse() } : b); return o; };
   return K;
 })();

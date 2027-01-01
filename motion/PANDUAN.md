@@ -196,14 +196,14 @@ Yang **bukan** penyebabnya: potongan cepat, banyak muka dekat, kamera yang selal
 - Hemat: satu resep orang sekitar 2,3 MB, salinannya (`tentara('a1', {benih: 2})`) gratis. 10–14 resep cukup. Klip atau detik awalnya dibedakan paling sedikit 0,7 detik supaya tidak kembar.
 - Pakai tentara stok (`tentara.json` + `motion/kit/tentara.js`), `orang-tripo` (20), `orang-tambahan` (62), `barang-tangan`. Yang tidak ada diracik dari komponen (`ragam-tripo.js`, laci `orang-tripo.js`); tokoh stok lama tidak diubah.
 
-**Rupa tokoh: tiga upgrade, bawaan untuk episode baru** (disetujui user, 30 Des). Di pangkal `tentara.json`, sejak pertama ditulis:
-`"kainRinci": true, "mukaHidup": true, "lampuTepi": true`
-- **Tahap 1, langkah 4**: cukup tiga baris itu, tanpa kerja lain. Dinyalakan belakangan = semua tentara dipanggang ulang. Episode yang tentaranya sudah dipanggang tanpa ini, dan semua episode lama, dibiarkan kecuali user meminta.
+**Rupa tokoh: empat upgrade, bawaan untuk episode baru** (disetujui user, 30 Des dan 1 Jan). Di pangkal `tentara.json`, sejak pertama ditulis:
+`"kainRinci": true, "mukaHidup": true, "lampuTepi": true, "sendiBantu": true`
+- **Tahap 1, langkah 4**: cukup empat baris itu, tanpa kerja lain. Dinyalakan belakangan = semua tentara dipanggang ulang. Episode yang tentaranya sudah dipanggang tanpa ini, dan semua episode lama, dibiarkan kecuali user meminta.
 - **Tahap 2, langkah 11**: ekspresi ditulis sebagai jadwal, `raut: [[0, 'stern'], [3.2, 'shock']]` (detik = `T_NOW`), supaya berpindah halus. `raut: t > 3.2 ? 'shock' : 'stern'` tetap melompat. Daftar `raut` di `tentara.json` tidak perlu.
 - **Tokoh berjaket panjang, rok, atau mantel**: tulis `"warnaTitik": "motif"` (loreng) atau `true` (polos) di orangnya. Tanpa itu kainnya jadi putih (066). Alat panggang mencetak PERINGATAN kalau lupa.
 - **Ruangan berlampu di adegan malam**: lampu tepinya kebiruan karena ikut langit; ganti di `pose()`: `{tepi: {warna: '#ffb868'}}`. Dinding menghalangi cahaya: `tepi: 0`.
 - **Langkah 12**: dilihat di potret detail yang memang dibuat, tanpa potret tambahan. Pinggirannya terlalu terang: `{tepi: {kuat: .6}}` (biasanya 1). Kain atau sepatunya terlalu mengkilap: jangan diakali, laporkan ke user bersama pratinjau.
-- Rincian hanya kalau macet: `docs/GERAK-3D.md`, "Kain dan kilap", "Muka hidup", "Lampu tepi".
+- Rincian hanya kalau macet: `docs/GERAK-3D.md`, "Kain dan kilap", "Muka hidup", "Lampu tepi", "Sendi bantu".
 
 **Gerak dan pegangan: ada di library = pakai, tidak ada = lapor** (user, 27 Des). Gerak tidak dikarang di sesi episode; user membuatkannya di sesi tersendiri supaya fokus dan masuk library.
 1. Cari di `PUSTAKA-GERAK.md` dan katalog (`cari --jenis gerak <kata>`).

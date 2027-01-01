@@ -93,17 +93,17 @@ window.__racik = window.__racik || {};
     r.catat = 'tangan akhir di anak 7–8, kaki di anak 3–4'; if (o.arah === 'turun') r = K.balik(r); return r; };
   // lompat parit selebar 80 cm (z 0 … 0,8): ancang-ancang 3 langkah lari kecil, tolakan kaki kanan, mendarat kaki kiri, lalu berhenti
   RK.lompatParit = o => { const K = __RK.siap(), lb = K.lebarKaki * .95, P = (s, z) => ({ x: (s === 'Left' ? 1 : -1) * lb, z, yaw: 0 }), Z0 = -1.95;
-    const L = { Right: [{ t0: .35, t1: .7, ke: P('Right', -1.6), tinggi: .08 }, { t0: 1.05, t1: 1.38, ke: P('Right', -.27), tinggi: .12, dorong: .2 }, { t0: 1.5, t1: 2.42, ke: P('Right', 1.55), tinggi: .38, dorong: .3, pra: .12 }],
-      Left: [{ t0: .7, t1: 1.05, ke: P('Left', -.95), tinggi: .12 }, { t0: 1.3, t1: 2.08, ke: P('Left', 1.08), tinggi: .3, dorong: .28, tumit: .3 }, { t0: 2.72, t1: 3.05, ke: P('Left', 1.55), tinggi: .05 }] };
+    const L = { Right: [{ t0: .35, t1: .7, ke: P('Right', -1.6), tinggi: .08 }, { t0: .92, t1: 1.4, ke: P('Right', -.27), tinggi: .12, dorong: .2 }, { t0: 1.5, t1: 2.42, ke: P('Right', 1.55), tinggi: .38, dorong: .3, pra: .12 }],
+      Left: [{ t0: .62, t1: 1.02, ke: P('Left', -.95), tinggi: .12 }, { t0: 1.18, t1: 2.08, ke: P('Left', 1.08), tinggi: .2, dorong: .28, tumit: .3 }, { t0: 2.72, t1: 3.05, ke: P('Left', 1.55), tinggi: .05 }] };
     const kaki = { Left: K.langkah('Left', P('Left', Z0), L.Left), Right: K.langkah('Right', P('Right', Z0), L.Right) }, DUR = 3.7;
     const ky = [[0, 0], [.5, -.02], [1.0, -.05], [1.42, -.07], [1.58, -.02], [1.83, .17], [2.08, -.06], [2.22, -.11], [2.5, -.07], [3.0, -.04], [3.7, 0]];
     const kz = [[0, Z0], [.7, -1.73], [1.05, -1.22], [1.38, -.6], [1.56, -.2], [2.08, .98], [2.42, 1.33], [3.0, 1.52], [3.7, 1.55]];
-    const lari = t => K.sst(.2, .8, t) * (1 - K.sst(2.4, 3.4, t)), dRun = K.dur('tripo:run');
-    return K.rekam(DUR, (t, turun) => { const w = lari(t), P2 = K.siklus('tripo:run', t * dRun / .7);
+    const lari = t => K.sst(.2, .8, t) * (1 - K.sst(2.4, 3.4, t));
+    return K.rekam(DUR, (t, turun) => { const w = lari(t), P2 = K.lari((t - .35) / .7);
       K.terap(K.campur(K.diam, P2, n => K.LENGAN.test(n) ? w * .7 : w * .5, n => K.ATAS.test(n)));
       K.pinggul([0, K.pinggulDiam + K.hermite(ky, 1, t) - turun, K.hermite(kz, 1, t)], 0, .08 + .14 * w + .1 * K.sst(1.3, 1.5, t) * (1 - K.sst(1.9, 2.4, t)));
       K.putar('Head', [1, 0, 0], -.1 * w); let s = 0; for (const sd of ['Left', 'Right']) s = Math.max(s, K.pijak(sd, kaki[sd](t)));
-      const melayang = t > 1.52 && t < 2.08; return melayang ? 0 : s; }, { benda: [{ bentuk: 'kotak', u: [2.4, .004, .8], p: [0, .002, .4], w: '#3a2e22', uji: false }, { bentuk: 'kotak', u: [2.4, .06, .18], p: [0, .03, -.1], w: '#7d6a4c', uji: false }, { bentuk: 'kotak', u: [2.4, .06, .18], p: [0, .03, .9], w: '#7d6a4c', uji: false }], lubang: [[-1.2, 1.2, 0, .8]], parit: { z0: 0, z1: .8 } }, { putaran: 2 }); };
+      const melayang = t > 1.52 && t < 2.08; return melayang ? 0 : s; }, { benda: [{ bentuk: 'kotak', u: [2.4, .004, .8], p: [0, .002, .4], w: '#3a2e22', uji: false }, { bentuk: 'kotak', u: [2.4, .06, .18], p: [0, .03, -.1], w: '#7d6a4c', uji: false }, { bentuk: 'kotak', u: [2.4, .06, .18], p: [0, .03, .9], w: '#7d6a4c', uji: false }], lubang: [[-1.2, 1.2, 0, .8]], parit: { z0: 0, z1: .8 }, manusia: { bebas: true } }, { putaran: 2 }); };
 
   // merangkak (tangan dan lutut): urutan menyamping lutut kiri, tangan kiri, lutut kanan, tangan kanan; 26 cm per putaran 1,6 dtk
   RK.merangkak = o => { const K = __RK.siap(), DUR = 1.6, D = .26, v = D / DUR, B = K.B, RL = .055, panjangBadan = .58;
@@ -122,7 +122,7 @@ window.__racik = window.__racik || {};
       for (const [sd, hp] of [['Left', lh], ['Right', rh]]) { const H = hp.clone().sub(K.V(0, 0, g)); K.tangan(sd, H, { siku: [(sd === 'Left' ? 1 : -1) * .35, 0, -1] }); K.tangan(sd, H, { siku: [(sd === 'Left' ? 1 : -1) * .35, 0, -1], q: K.arahTangan(sd, [(sd === 'Left' ? .15 : -.15), 0, 1], [0, 1, 0]) }); K.genggam(sd, .05, -1.2); for (let u = 0; u < 4; u++) { const lo = K.terendah(new RegExp('^' + sd + 'Hand')); if (lo >= .006) break; H.y += .008 - lo; K.tangan(sd, H, { siku: [(sd === 'Left' ? 1 : -1) * .35, 0, -1], q: K.arahTangan(sd, [(sd === 'Left' ? .15 : -.15), 0, 1], [0, 1, 0]) }); K.genggam(sd, .05, -1.2); } }
       return 0; }, { jenis: 'siklus', laju: [0, 0, D], tanpaPijak: true, rendah: true }, { putaran: 0 }); };
   // merayap tiarap tanpa senjata: siku kanan maju + lutut kiri ditarik ke samping, lalu badan didorong; bergantian. 36 cm per putaran 2,4 dtk
-  RK.merayap = o => { const K = __RK.siap(), DUR = 2.4, D = .36, v = D / DUR, B = K.B, A = K.R.A, YT = .022;
+  RK.merayap = o => { const K = __RK.siap(), DUR = 2.4, D = .33, v = D / DUR, B = K.B, A = K.R.A, YT = .022;
     const fase = (t, sd) => { const u = (((t / DUR) % 1) + 1) % 1, f0 = sd === 'Right' ? 0 : .5; return (((u - f0) % 1) + 1) % 1; };   // 0..1, 0–0,25 = meraih / menarik
     const siku = sd => { const L = [], f0 = sd === 'Right' ? 0 : .5; for (let n = -2; n <= 3; n++) L.push({ t0: (n + f0) * DUR, t1: (n + f0 + .25) * DUR, ke: K.V((sd === 'Left' ? 1 : -1) * .25, .05, .42 + (n + 1) * D - f0 * D), tinggi: .06 }); return K.jejak(K.V((sd === 'Left' ? 1 : -1) * .25, .05, .42 - 2 * D - f0 * D), L); };
     const SK = { Left: siku('Left'), Right: siku('Right') }, tarik = (t, sd) => { const u = fase(t, sd === 'Left' ? 'Right' : 'Left'); return u < .25 ? K.sst(0, .25, u) : 1 - K.sst(.25, .85, u); };   // lutut ditarik saat siku seberang meraih
