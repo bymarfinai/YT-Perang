@@ -181,6 +181,19 @@ def menara_angin(C, a, z, v=.75, b=1):  # 059: di atas menara kayu, angin dan ti
     C(a, angin(z - a, b, .8), v, 0, .08, 'angin menara'); [C(a + .3 + 2. * i, derit_kayu(.7, b + 1 + i, 34 + 6 * (i % 2)), .85 * v, (-.2, .2)[i % 2], .2, 'menara berderit') for i in range(max(1, int((z - a) / 2.)))]
 def besi_jatuh(C, t, v=1., p=0., b=1, f=46): C(t, gedebuk(b, f, .24), v, p, .12, 'besi berat jatuh'); C(t, denting(b + 1, (168, 427, 826, 1393, 2310), .42), .42 * v, p, .3)   # 064: benda besi berat menghantam geladak baja, geladaknya berdengung
 def bom_berdenting(C, t, v=1., p=.05, b=1): C.redam(t - .22, .22, .12); C(t, denting(b, (196, 392, 587, 1175, 1760), .75), 1.15 * v, p, .45, 'bom berdenting'); C(t, gedebuk(b + 1, 48, .3), .8 * v, 0, .3); C(t + .02, denting(b + 2, (988, 1480), .5), .35 * v, .2, .4)   # 064: pegas di dalam bom berdenting sesudah senyap
+
+# ---------- 063 jet tempur (31 Des 2026, belum dinilai user) ----------
+def jet(d, b=1, f=1650., rpm=lambda u: 1. + 0 * u, lengking=.3):  # 063: mesin jet: gemuruh semburan + lengking turbin; rpm(u) pengali nada dan tenaga
+    u = T(d) / d; r = np.clip(rpm(u) + 0 * u, .02, 2); fase = 2 * PI_ * np.cumsum(f * r) / SR; w = sum(np.sin(fase * k + k) / k for k in (1, 1.337, 2.02)) * lambat(d, b + 3, 7, .7, 1)
+    x = coklat(d, b, 240) * .55 + norm(saring(der(d, b + 1), 220, 2600, 1)) * lambat(d, b + 2, 22, .6, 1) * .9 + norm(np.tanh(4 * saring(der(d, b + 4), 60, 420))) * lambat(d, b + 5, 30, .2, 1) * .5
+    return tutup(np.tanh(.8 * x) * r ** 1.4 * .5 + lengking * .22 * w * r, .05, .08)
+def kokpit_jet(C, a, z, v=1., b=1, rpm=lambda u: 1. + 0 * u):  # 063: di dalam kokpit jet: gemuruh teredam, udara masker, panel bergetar
+    d = z - a; C(a - .04, saring(jet(d + .12, b, 1250., rpm, .16), None, 900), .8 * v, 0, .04, 'kokpit jet'); C(a, saring(der(d, b + 8), 1200, 5200, 1) * lambat(d, b + 9, 3, .4, 1), .07 * v, 0, .03); C(a, saring(der(d, b + 10), 1500, 5000, 1) * lambat(d, b + 11, 38, 0, 1) ** 5, .22 * v, .3)
+def turbin_mati(C, t, v=1., b=1, d=1.9):  # 063: mesin jet dimatikan: gemuruhnya hilang dulu, lengkingnya turun pelan sampai diam
+    C(t, jet(d, b, 1500., lambda u: np.maximum(.03, (1 - u) ** 1.7), .75), v, 0, .12, 'turbin mati'); C(t + .1, gedebuk(b + 1, 48, .3), .7 * v, 0, .2)
+def besi_ke_kaca(C, t, v=1., p=0., b=1, pecah=.6):  # 063: ujung besi berat mendarat di kaca depan: ketukan tumpul, kaca retak, besi bergeser
+    C(t, _bentur(b, 210, 20, 30, .05, 1., .9), 1.1 * v, p, .1, 'besi ke kaca'); C(t, gedebuk(b + 1, 74, .10), v, p, .08); C(t + .01, kaca(b + 2, .6), pecah * v, p, .1); C(t + .08, derit_baja(.5, b + 3, 62, .4), .55 * v, p, .1)
+
 def salvo_penjelajah(C, t, v=1., p=0., b=1): meriam_tank(C, t, v, p, b, 1.7); C(t + .05, gedebuk(b + 5, 36, .5), .8 * v, p, .2); C(t + .1, saring(ledak(b + 6, 1.8, .4), None, 700), .5 * v, p, .35)   # 060: tiga laras penjelajah berat menembak bersamaan, dada bergetar
 def oper_peluru(C, t, v=.5, p=0., b=1): C(t, denting(b, (260, 640, 1200), .12), .84 * v, p, .2, 'peluru dioper'); C(t, gedebuk(b + 2, 96, .07), 1.2 * v, p, .1)   # 060: peluru meriam berat berpindah tangan
 def pistol_suar(C, t, d=1.7, v=1., b=1): C(t, ledak(b, .55), v, 0, .25, 'PISTOL SUAR'); C(t + .02, api_sambar(b + 1, .6), .7 * v, 0, .25); C(t + .05, siul(d, b + 2, 520, 1250) * np.linspace(1, .25, N(d)), .30 * v, .1, .3, 'suar naik')   # 060: pistol suar meletus lalu suarnya mendesing naik d detik

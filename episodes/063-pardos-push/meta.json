@@ -1,0 +1,15 @@
+{
+  "no": 63,
+  "slug": "063-pardos-push",
+  "title": "Pardo's Push",
+  "lang": "en",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Pardo%27s_Push",
+    "https://theaviationist.com/2016/02/08/pardos-push-how-a-u-s-f-4-pushed-another-phantom-outside-north-vietnams-skies/"
+  ],
+  "status": "script",
+  "voice": "Kokoro am_michael (gratis), motion/tools/vo-gratis.py; jeda 2,1 dtk untuk gerak lambat",
+  "vo_pending": false,
+  "note": "Naskah: docs/NASKAH-063-070.md. Versi 50 detik (permintaan user 31 Des 2026): narator berhenti di 'Then one of your engines catches fire.'",
+  "fix": {}
+}

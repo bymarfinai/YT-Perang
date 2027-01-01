@@ -39,6 +39,7 @@ raih(SM, 'Left', titik, {jari, telapak, siku});     //    menyentuh atau menyang
 | `kenaMesin(d, titik, arah, {s})` · `lempar('kaca' \| 'selongsong', u, n, …)` · `rentetan(w, a, b, rps, …)` | benda kena tembak · pecahan melayang · senapan mesin |
 | `asapTerus(t, n, benih, sumber, o)` · `API.push(x, y, z, lebar, tinggi, benih, kuat)` · `semprotAir(…)` | asap · api · air dari selang |
 | `/*@KIT darurat*/` → `DARURAT.kepal(A)` · `.parasut()` + `.buka(g, u)` · `.semprot(t, asal, arah, k)` · `.perban().lilit(siku, tangan, k)` | ketakutan tanpa lengan menyilang · parasut mengembang · semburan pemadam · perban melilit (dari 055) |
+| `/*@KIT udara*/` → `UDARA.rimba()` + `.atur(w, laju)` · `.awanLaju({laju, alt})` · `.letusan(u, p, s, benih)` · `.jejak(G, p, w, {…})` · `.nyalaNosel([[induk, x, y, z]])` · `.jangkauan(induk, [x,y,z])` → `(jari, k, alfa)` | hutan dan sungai dari udara, awan lewat cepat, ledakan antipesawat, jejak bensin/asap/api, nyala jet, lingkaran jangkauan bensin di peta (dari 063, belum dinilai user) |
 | `ombakH(x, z, t)` | tinggi air; kapal dan perahu ikut |
 | `alam(MD, {…})`, `AL.jejakLangkah`, `AL.kawah`, `AL.tanam` | tanah, jejak, kawah, pohon (kepala `alam.js` kalau adegannya di darat) |
 
