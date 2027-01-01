@@ -13,7 +13,7 @@ Didata 30 Des 2026 dari `main` (`e79f312`), cabang episode, riwayat sesi cloud, 
 ## Pembaruan 1 Jan 2027: 060–070
 Dicek sekitar 10:10 UTC dari `main` (`5d1fe2f2`), cabang, dan chat tiap episode. Semuanya GAGAL 0 menurut catatan gerbangnya, MP4 belum ada.
 
-- **Siap render (8):** 060, 063, 064, 065, 067, 068, 069, 070. Sudah di `main`; user: "udh gua cek semua itu gua yg suruh ke main". 068 sekarang 48,4 dtk, 15 adegan, LEMAH 1. Enam yang dicoba (060, 063, 064, 065, 067, 068) bisa dirakit dari `main`; 069 dan 070 belum dicoba.
+- **Siap render (11, sesudah 061, 062, dan 066 ikut digabung):** yang lebih dulu di `main`: 060, 063, 064, 065, 067, 068, 069, 070. Sudah di `main`; user: "udh gua cek semua itu gua yg suruh ke main". 068 sekarang 48,4 dtk, 15 adegan, LEMAH 1. Enam yang dicoba (060, 063, 064, 065, 067, 068) bisa dirakit dari `main`; 069 dan 070 belum dicoba.
 - **061 dan 062:** digabung ke `main` 1 Jan 2027 atas permintaan user, jadi ikut siap render. Keduanya bisa dirakit dari hasil gabungan, 8 gambar contoh per episode utuh.
 - **066:** revisi 2 selesai, digabung ke `main` 1 Jan 2027 atas permintaan user (48,3 detik, 17 adegan).
 
@@ -27,7 +27,7 @@ Tabel di bawah ini keadaan sebelum penggabungan (31 Des 2026).
 | 063 | Pardo's Push | 50 dtk | 0 | ya | [buka](https://claude.ai/artifact/FDq8dEd7Sae6kofCy1365e) | `claude/zealous-ritchie-g0mdx5` | setujui |
 | 064 | Two Bombs on the Thrasher | 50 dtk | 0 | ya | [buka](https://claude.ai/artifact/K6u9YgrT7qSqZWWUZqPJnV) | `claude/blissful-clarke-3121gb` | setujui; bentrok dengan `main` di data gerak waktu digabung |
 | 065 | Two Bombers, One Landing | 51,2 dtk | 0 | ya | [buka](https://claude.ai/artifact/FRA9zq5koE819rJxqyuaUo) | `claude/eloquent-mccarthy-bukbzu` | setujui videonya dan empat gerak barunya; bentrok dengan `main`, termasuk `lompat_pintu` |
-| 066 | Eighteen Against Five Hundred | 51,5 dtk | 8 | ya | [buka](https://claude.ai/artifact/9rUs8H94PfowaHVyHcLs4R) | `claude/magical-mendel-6n2sf0` | putuskan: betulkan LEMAH (adegan 2, 7, 12, 15) atau biarkan |
+| 066 | Eighteen Against Five Hundred | 48,3 dtk | 1 | ya | [buka](https://claude.ai/artifact/9rUs8H94PfowaHVyHcLs4R) | `claude/magical-mendel-6n2sf0` | digabung ke `main` 1 Jan 2027 |
 | 067 | The Torpedo Fired at the President | 51,2 dtk | 0 | ya | [buka](https://claude.ai/artifact/95vc2hfrr9s8ioCYVJWzAb) | `claude/ecstatic-pascal-dsco6y` | setujui |
 | 068 | Six Hundred Miles Home | 50,3 dtk | 0 | ya | [buka](https://claude.ai/artifact/VUzxQ7n71g87WHmwUpdQ42) | `claude/intelligent-bell-2m8qoc` | setujui; dengar "You" di 0,4, 31,8, dan 43,3 dtk |
 | 069 | The Siege of Jadotville | 51,1 dtk | 0 | ya | [buka](https://claude.ai/artifact/HCTKgRd6KmhU6fYCrWXZBB) | `claude/exciting-goldberg-mvaomm` | setujui |
