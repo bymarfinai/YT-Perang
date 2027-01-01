@@ -5,8 +5,7 @@ Didata 30 Des 2026 dari `main` (`e79f312`), cabang episode, riwayat sesi cloud, 
 | Status | Jumlah | Episode |
 |---|---:|---|
 | Siap upload | 20 | 039, 041–059 (055 jadi dua video, jadi 21 MP4) |
-| Siap render | 10 | 060–065, 067–070: di `main` (1 Jan 2027); render ditunda user sampai 066 selesai |
-| Masih dikerjakan | 1 | 066 |
+| Siap render | 11 | 060–070: semuanya di `main` (1 Jan 2027), sedang dirender |
 | Baru naskah | 7 | 071–077 |
 | Arsip | 39 | 001–038 dan 040, keputusan user 30 Des 2026: tidak dipakai lagi |
 | Sudah tayang | tidak ketahuan | tidak ada catatan upload di repo maupun di sesi yang terbaca |
@@ -16,7 +15,7 @@ Dicek sekitar 10:10 UTC dari `main` (`5d1fe2f2`), cabang, dan chat tiap episode.
 
 - **Siap render (8):** 060, 063, 064, 065, 067, 068, 069, 070. Sudah di `main`; user: "udh gua cek semua itu gua yg suruh ke main". 068 sekarang 48,4 dtk, 15 adegan, LEMAH 1. Enam yang dicoba (060, 063, 064, 065, 067, 068) bisa dirakit dari `main`; 069 dan 070 belum dicoba.
 - **061 dan 062:** digabung ke `main` 1 Jan 2027 atas permintaan user, jadi ikut siap render. Keduanya bisa dirakit dari hasil gabungan, 8 gambar contoh per episode utuh.
-- **066:** masih dikerjakan di chatnya, belum siap. User minta render menunggu episode ini.
+- **066:** revisi 2 selesai, digabung ke `main` 1 Jan 2027 atas permintaan user (48,3 detik, 17 adegan).
 
 Tabel di bawah ini keadaan sebelum penggabungan (31 Des 2026).
 
