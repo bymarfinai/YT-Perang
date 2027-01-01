@@ -22,6 +22,8 @@ pegang(SM, 'Right', titik, sumbu, {tebal: .018});   // 4. menggenggam gagang; su
 raih(SM, 'Left', titik, {jari, telapak, siku});     //    menyentuh atau menyangga
 ```
 - `pegang`/`raih` mengembalikan kekurangan jangkauan (meter). Di atas 0,03 = tidak sampai: ulangi `ukur-ruang`, jangan digeser dengan kira-kira.
+- Gagang telepon radio: `RAIH.gagang(RADIO, bagianGagang, A, 'Right')` sesudah `A.pose()`; kembaliannya titik kabel.
+- Ribuan orang dari jauh atau dari atas: kit `pengepung`, `lautanOrang(3000, {baju}).susun(w, i => [x, y, z, hadap])`.
 - `SM.jalan('jalan', t, {x, z, ry, mulai})` berjalan tanpa selip · `SM.maju('jalan', t)` jarak tempuh · `SM.sembunyi()` · `SM.tulang('RightHand')` letak tulang · `SM.kepala(false)` kamera dari matanya sendiri.
 - `nunduk(SM, angguk, geleng)` · `pijak(SM, 'Right', titik)` kaki di anak tangga · `rangkak(SM, klip, {x, z, ry, d})`.
 - Raut sebagai jadwal supaya berpindah halus: `raut: [[0, 'stern'], [3.2, 'shock']]` (detik = `T_NOW`). Lampu tepi di frame itu: `tepi: {warna, kuat}` atau `0`.
@@ -37,10 +39,15 @@ raih(SM, 'Left', titik, {jari, telapak, siku});     //    menyentuh atau menyang
 | `kenaMesin(d, titik, arah, {s})` · `lempar('kaca' \| 'selongsong', u, n, …)` · `rentetan(w, a, b, rps, …)` | benda kena tembak · pecahan melayang · senapan mesin |
 | `asapTerus(t, n, benih, sumber, o)` · `API.push(x, y, z, lebar, tinggi, benih, kuat)` · `semprotAir(…)` | asap · api · air dari selang |
 | `/*@KIT darurat*/` → `DARURAT.kepal(A)` · `.parasut()` + `.buka(g, u)` · `.semprot(t, asal, arah, k)` · `.perban().lilit(siku, tangan, k)` | ketakutan tanpa lengan menyilang · parasut mengembang · semburan pemadam · perban melilit (dari 055) |
+| `/*@KIT udara*/` → `UDARA.rimba()` + `.atur(w, laju)` · `.awanLaju({laju, alt})` · `.letusan(u, p, s, benih)` · `.jejak(G, p, w, {…})` · `.nyalaNosel([[induk, x, y, z]])` · `.jangkauan(induk, [x,y,z])` → `(jari, k, alfa)` | hutan dan sungai dari udara, awan lewat cepat, ledakan antipesawat, jejak bensin/asap/api, nyala jet, lingkaran jangkauan bensin di peta (dari 063, belum dinilai user) |
 | `ombakH(x, z, t)` | tinggi air; kapal dan perahu ikut |
 | `alam(MD, {…})`, `AL.jejakLangkah`, `AL.kawah`, `AL.tanam` | tanah, jejak, kawah, pohon (kepala `alam.js` kalau adegannya di darat) |
 
 `kecil.js` (dari 059, belum dinilai): `bayanganPesawat()` menyapu tanah · `percikLogam(q, x, y, z)` gembok ditembak · `campurPal(a, b, k)` suasana berpindah di dalam satu adegan. Belum dimuat otomatis: salin fungsinya ke adegan.
+`kapal-malam.js` (dari 060, belum dinilai): `armadaSiluet({benih, n, pesan, kosong})` puluhan kapal pengangkut dari jauh, tidak ada yang bersentuhan · `berkas(dari, ke, lebar, terang, lampu)` lampu sorot di udara malam.
+`pandangan.js` (dari 068, belum dinilai): `kacaBerlubang(l, t, benih)` lubang peluru bergerigi di kaca · `selaputMata()` pandangan kabur, kelopak mata, tersapu air mata (`U.uK`, `U.uL`, `U.uB`) · `jamBensinBening()` jam bensin tembus pandang, `isi(0..1)` · `lingkaranBidik()` cincin bidik di kaca kokpit
+`kain.js` (dari 070, belum dinilai): `kain(G, k, w, rebah, arah)` kain digenggam, melayang, rebah di lantai · `remas(geo, asal, k)` kertas bertulisan diremas. Belum dimuat otomatis, salin ke adegan. Bunyinya di `racikan.py`: `kapstan`, `remas_kertas`, `gelas_beradu`.
+`tinta-peta.js` (dari 070, belum dinilai): warna merembes dari satu titik ke seluruh daratan di peta meja, dan jejak tinta di belakang kapal (`UT.uTr`, `UT.uJk`). Belum dimuat otomatis, salin dan sesuaikan ke petanya.
 
 Padang rumput tinggi tempat orang sembunyi: `AL.rumput({titik: [[x, z, tinggi, lebar 1..4], …]})` (contoh: `padang()` di 059). Orang tiarap butuh rumput sekitar 1 m.
 

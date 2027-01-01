@@ -1,0 +1,15 @@
+kapal-lapis-baja-pantai-10
+tiang-bendera-kapal-33
+perahu-terbang-tandem-26
+kapstan-jangkar-10
+ruang-awak-kapal-10
+ruang-kapal-anjungan-42
+peta-sumatra-33
+barang-kunci-morse
+barang-lentera
+isi-radio
+perabot-meja-tes-1940
+penjelajah-hindia-meriam-tunggal-25 @1024
+perusak-hindia-pesawat-apung-28 @1024
+kapal-selam-hindia-belanda-33 @1024
+pohon-kelapa-pasifik @1024
