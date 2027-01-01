@@ -314,7 +314,7 @@ Kaget sambil memegang senapan (`⚔tripo-kaget-*`, disetujui user): `docs/GERAK-
 | `tripo:terangkat_berlutut` | terangkat dari lantai lalu jatuh berlutut |  | 0,8 / 0,4 / 0,6 / 2,0 |
 | `tripo:terhempas_samping` | terhempas ke dinding di samping |  | 0,6 / 0,2 / 0,7 / 1,8 · berpindah 0,4 |
 | `tripo:terhempas_belakang` | terhempas ke dinding di belakang |  | 0,4 / 0,8 / 0,7 / 1,8 · berpindah 0,5 |
-| `tripo:lompat_pintu` | melompat dari pintu pesawat |  | 2,2 / 0,2 / 0,5 / 1,5 · berpindah 1,4 |
+| `tripo:lompat_ambang` | melompat dari pintu pesawat |  | 2,2 / 0,2 / 0,5 / 1,5 · berpindah 1,4 |
 
 ### Olahraga
 

@@ -15,7 +15,7 @@ Container baru: PANDUAN §1, `motion/tools/siapkan.sh 065-dua-b17`, `python3 mot
 | 13 peluru | 10% → 92% (13%) | api kecil di belakang membesar sampai menelan sabuk; kilat letusan tidak terpotong lantai lagi |
 
 ## Yang perlu diketahui
-- Empat gerak kelompok 11 belum disetujui user sebagai stok.
+- Empat gerak kelompok 12 belum disetujui user sebagai stok.
 - 14 lubang: awak kedua sering tertutup awak pertama.
-- 16 lompat: pintu awak pesawatnya lebih rendah dari orangnya. Awak kedua dan ketiga sengaja keluar meringkuk; jangan dikembalikan ke `lompat_pintu` dari awal, kepalanya menembus atap.
+- 16 lompat: pintu awak pesawatnya lebih rendah dari orangnya. Awak kedua dan ketiga sengaja keluar meringkuk; jangan dikembalikan ke `lompat_ambang` dari awal, kepalanya menembus atap.
 - `waktu.json` dicetak dari adegan. Kalau waktu adegan berubah, cetak ulang sebelum `suara.sh`.

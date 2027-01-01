@@ -91,7 +91,7 @@ function pilotKok(A, sx, t, o = {}) { o = GOY(o, sx, t); A.pose('setir', t, Obje
 const W0 = JW(T.melayang) + .10;                                   // lantai terhentak (jam dunia)
 const terbangY = u => u < 0 ? 0 : Math.max(0, 2.35 * u - 4.9 * u * u);   // awak terangkat lalu jatuh lagi
 const dekatLagi = t => sst(T.satu, kt('=one', 1) - .05, t);         // dua pesawat yang masih renggang mengunci jadi satu
-const PINTU = () => W3(ATS, [-.92, 2.62, -7.6]), JKL = (t, d) => t - T.lompat + 1.18 - d;   // jam klip lompat_pintu: kaki lepas dari ambang di 1,45
+const PINTU = () => W3(ATS, [-.92, 2.62, -7.6]), JKL = (t, d) => t - T.lompat + 1.18 - d;   // jam klip lompat_ambang: kaki lepas dari ambang di 1,45
 const JTH = (t, d = 0) => { const v = Math.max(0, JKL(t, d) - 1.46), v1 = Math.min(v, .95), l = v - v1, D = PINTU(); return [D.x - 2.0 * v, D.y - 4.7 * v1 * v1 - 5.2 * l, D.z - 2.5 * v - 2.4 * v * v]; };
 const LETUS = [.30, .52, .66, .92, 1.10, 1.22, 1.45, 1.62, 1.74, 1.86, 2.02, 2.2, 2.34], LEPAS = JW(T.lubang) - .43, SBP = i => { const x = -.27 + .55 * ((i * 5 + 2) % 13) / 13; return [x, .035, -.05 * Math.sin(x * 9)]; };
 let _rmb = null; const RMB = () => _rmb || (PETA.userData.parts.atas ? _rmb = [[.030, .030, .52], [.034, -.034, .50], [.056, .012, .54], [.058, .050, .48], [.062, -.022, .52], [.066, -.058, .46], [.086, .034, .50], [.090, -.006, .52], [.094, -.042, .48], [.114, .016, .46], [.118, -.026, .46]].map(q => { const a = PETA.userData.parts.atas; const G = a.clone(true); G.name = 'rombongan'; G.scale.multiplyScalar(q[2]); a.parent.add(G); return {G, q}; }) : []);   // aset dimuat belakangan, jadi disalin waktu pertama dipakai

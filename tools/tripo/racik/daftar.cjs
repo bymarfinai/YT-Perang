@@ -108,9 +108,9 @@ module.exports = {
   oper_botol_b: r('usung.js', 'oper', { peran: 'b', botol: true }, [], P9('mengoper botol (selang-seling)', 'Pasangan oper_botol_a, beda setengah putaran.')),
   jabat_duduk_a: r('usung.js', 'jabatDuduk', { peran: 'a' }, [], P9('berjabat tangan sambil duduk', 'Duduk berhadapan dengan meja kecil di antara, tangan kanan bertemu di atas meja, digoyang, dilepas. 4 dtk. Pasangannya jabat_duduk_b (naskah 068).')),
   jabat_duduk_b: r('usung.js', 'jabatDuduk', { peran: 'b' }, [], P9('berjabat tangan sambil duduk (pasangan)', 'Pasangan jabat_duduk_a, dari kursi seberang.')),
-  // kelompok 11: terlempar dan melompat (P4.1 dan P3.2 docs/GERAK-060-077.md, dibuat untuk 065)
+  // kelompok 12: terlempar dan melompat (P4.1 dan P3.2 docs/GERAK-060-077.md, dibuat untuk 065)
   terangkat_berlutut: r('hempas.js', 'terangkat', {}, [], PH('terangkat dari lantai lalu jatuh berlutut', 'Lantai menghentak di detik 0,35: dua kaki lepas dari lantai, tangan terlempar, lalu jatuh di dua lutut dan dua tangan, kepala terangkat. 2,8 dtk, berakhir ditahan (naskah 062, 065, 074).')),
   terhempas_samping: r('hempas.js', 'hempasSamping', {}, [], PH('terhempas ke dinding di samping', 'Hentakan di detik 0,35, tersandung ke kiri, bahu kiri menghantam dinding di detik 0,74, lalu bersandar menahan diri. 2,4 dtk, berakhir ditahan; dinding di x 0,66 (naskah 062, 065, 074).')),
   terhempas_belakang: r('hempas.js', 'hempasBelakang', {}, [], PH('terhempas ke dinding di belakang', 'Hentakan di detik 0,35, dua kaki terangkat, punggung menghantam dinding di detik 0,74, lalu melorot setengah jongkok dengan telapak di dinding. 2,4 dtk, berakhir ditahan; dinding di z −0,74 (naskah 062, 065, 074).')),
-  lompat_pintu: r('hempas.js', 'lompatPintu', {}, [], PH('melompat dari pintu pesawat', 'Merunduk di ambang dengan tangan kanan di kusen, melangkah keluar di detik 1,45, meringkuk dengan dua tangan di dada, lalu terlentang. 3,2 dtk, berakhir ditahan; jalur jatuhnya ditulis di adegan (naskah 065).')),
+  lompat_ambang: r('hempas.js', 'lompatPintu', {}, [], PH('melompat dari pintu pesawat', 'Merunduk di ambang dengan tangan kanan di kusen, melangkah keluar di detik 1,45, meringkuk dengan dua tangan di dada, lalu terlentang. 3,2 dtk, berakhir ditahan; jalur jatuhnya ditulis di adegan (naskah 065).')),
 };

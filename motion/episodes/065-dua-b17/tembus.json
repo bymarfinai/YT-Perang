@@ -36,12 +36,12 @@
   "besar": false
  },
  {
-  "kunci": "lompat|dada|pintu-gelap < pasangan|tripo:lompat_pintu",
+  "kunci": "lompat|dada|pintu-gelap < pasangan|tripo:lompat_ambang",
   "no": 16,
   "adegan": "lompat",
   "bagian": "dada+paha+betis+lengan atas",
   "benda": "pintu-gelap < pasangan",
-  "gerak": "tripo:lompat_pintu",
+  "gerak": "tripo:lompat_ambang",
   "besar": true
  },
  {
@@ -54,12 +54,12 @@
   "besar": true
  },
  {
-  "kunci": "lompat|perut|aset < pasangan|tripo:lompat_pintu",
+  "kunci": "lompat|perut|aset < pasangan|tripo:lompat_ambang",
   "no": 16,
   "adegan": "lompat",
   "bagian": "perut+paha+betis",
   "benda": "aset < pasangan",
-  "gerak": "tripo:lompat_pintu",
+  "gerak": "tripo:lompat_ambang",
   "besar": true
  },
  {
@@ -72,21 +72,21 @@
   "besar": false
  },
  {
-  "kunci": "lompat|betis|aset < pasangan|tripo:lompat_pintu",
+  "kunci": "lompat|betis|aset < pasangan|tripo:lompat_ambang",
   "no": 16,
   "adegan": "lompat",
   "bagian": "betis",
   "benda": "aset < pasangan",
-  "gerak": "tripo:lompat_pintu",
+  "gerak": "tripo:lompat_ambang",
   "besar": false
  },
  {
-  "kunci": "lompat|badan|pintu-gelap < pasangan|tripo:lompat_pintu",
+  "kunci": "lompat|badan|pintu-gelap < pasangan|tripo:lompat_ambang",
   "no": 16,
   "adegan": "lompat",
   "bagian": "badan+paha+betis",
   "benda": "pintu-gelap < pasangan",
-  "gerak": "tripo:lompat_pintu",
+  "gerak": "tripo:lompat_ambang",
   "besar": false
  },
  {

@@ -53,13 +53,13 @@
 | a1 | 14 | ngeri | sempit: lorong-pengebom-43 berdiri[2] | dinding |
 | a2 | 14 | ngeri | sempit: lorong-pengebom-43 berdiri[3] | dinding |
 | rj | 15 | setir | sempit: kokpit-pengebom-42 duduk[1] | setir |
-| a1 | 16 | lompat (tripo:lompat_pintu) | luas | tali parasut |
-| a2 | 16 | lompat (tripo:lompat_pintu) | luas | tali parasut |
-| a3 | 16 | lompat (tripo:lompat_pintu) | luas | tali parasut |
+| a1 | 16 | lompat (tripo:lompat_ambang) | luas | tali parasut |
+| a2 | 16 | lompat (tripo:lompat_ambang) | luas | tali parasut |
+| a3 | 16 | lompat (tripo:lompat_ambang) | luas | tali parasut |
 | rj | 17 | setir | sempit: pengebom-tindih-atas-44 duduk[1] | setir |
 | kp | 17 | setir | sempit: pengebom-tindih-atas-44 duduk[0] | setir |
 
-## Gerak yang kurang (dilaporkan sekali; SUDAH dibuat 31 Des 2026: `terangkat_berlutut`, `terhempas_samping`, `terhempas_belakang`, `lompat_pintu`)
+## Gerak yang kurang (dilaporkan sekali; SUDAH dibuat 31 Des 2026: `terangkat_berlutut`, `terhempas_samping`, `terhempas_belakang`, `lompat_ambang`)
 
 | KURANG | Dipakai | Badan | Tangan | Benda | Tempat |
 |---|---|---|---|---|---|
