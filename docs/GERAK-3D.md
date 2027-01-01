@@ -496,7 +496,7 @@ Paket 3 dari `docs/GERAK-060-077.md`. Resep `tools/tripo/racik/parasut.js`, kelo
 - Uji `uji-racik.cjs` di 9 tokoh: 35 dari 36 lulus. Yang gagal tokoh 74 (astronot) di `gantung_parasut`: tangan masuk helm 3,9 cm. Lima penerbang jet (`penerbangJet67`, `-2`, `-lepas`, `penerbangJet95`, `-lepas`), pemakai utamanya, lulus di keempat gerak.
 - `uji-gerak.cjs` di tokoh 1: 3 dari 4 lulus; `lompat_pintu` ditandai karena galeri itu menganggap lantai ada di mana-mana, sedangkan badannya jatuh ke bawah lantai.
 
-### Kelompok 12: terlempar dan melompat (31 Des 2026, **belum disetujui user**)
+### Kelompok 12: terlempar dan melompat (31 Des 2026, **disetujui user sebagai stok 1 Jan 2027**)
 Paket 4 (P4.1) dan P3.2 dari `docs/GERAK-060-077.md`, diracik di sesi 065 atas permintaan user. Resep `tools/tripo/racik/hempas.js`, lembar gambar `output/pratinjau/gerak-hempas.jpg` (dibuat ulang dari galeri). Nomor 10 sudah dipakai "tiarap dan ruang sempit" di branch `claude/gerak-inventaris-060-077`.
 
 | Klip | Isi | Ruang | Naskah |
