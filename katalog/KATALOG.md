@@ -20,11 +20,11 @@ Nilai resep: dari `motion/resep/asal.json` (adegan 039–053 yang memakai resep 
 | [Komponen interior (isi-*)](#komponen-interior-isi) | 105 | 0 |
 | [Tokoh dan karakter stok](#tokoh-dan-karakter-stok) | 63 | 0 |
 | [Pasukan perang](#pasukan-perang) | 32 | 0 |
-| [Tentara racikan episode](#tentara-racikan-episode) | 323 | 108 |
+| [Tentara racikan episode](#tentara-racikan-episode) | 329 | 102 |
 | [Barang di tangan](#barang-di-tangan) | 46 | 0 |
-| [Gerak (PUSTAKA-GERAK.md)](#gerak-pustaka-gerak-md) | 382 | 32 |
+| [Gerak (PUSTAKA-GERAK.md)](#gerak-pustaka-gerak-md) | 389 | 25 |
 | [Kit dunia dan efek (motion/kit)](#kit-dunia-dan-efek-motion-kit) | 111 | 15 |
-| [Efek suara (suara.py)](#efek-suara-suara-py) | 219 | 13 |
+| [Efek suara (suara.py)](#efek-suara-suara-py) | 222 | 10 |
 | [Tekstur hasil hitungan sendiri](#tekstur-hasil-hitungan-sendiri) | 8 | 0 |
 | [Alat](#alat) | 87 | 1 |
 
@@ -42,29 +42,22 @@ Sudah dibuat sesi lain tapi belum digabung. Pakai dari cabangnya (`git show orig
 | gerak | BalutA (racikan tripo:balut_a, belum dinamai) | `066:balutA` | `motion/episodes/066-lanzerath-ridge/tentara.json` | claude/magical-mendel-6n2sf0 |
 | gerak | BalutB (racikan tripo:balut_b, belum dinamai) | `066:balutB` | `motion/episodes/066-lanzerath-ridge/tentara.json` | claude/magical-mendel-6n2sf0 |
 | gerak | Belakang (racikan tripo:terhempas_belakang, belum dinamai) | `065:belakang` | `motion/episodes/065-dua-b17/tentara.json` | claude/eloquent-mccarthy-bukbzu |
-| gerak | Berdiri berpegangan dua tangan di gagang periskop atau roda katup | `064:gagang` | `motion/episodes/064-thrasher/tentara.json` | claude/blissful-clarke-3121gb |
 | gerak | Berdiri memegang gagang setinggi pinggang | `055:pegang` | `motion/episodes/055-snuffy-smith/tentara.json` | claude/eps-055-alur-baru |
 | gerak | Berdiri menembakkan senapan mesin samping | `055:tembak` | `motion/episodes/055-snuffy-smith/tentara.json` | claude/eps-055-snuffy-smith |
 | gerak | Berdiri menggosok atau mengelap | `055:gosok` | `motion/episodes/055-snuffy-smith/tentara.json` | claude/eps-055-alur-baru, claude/eps-055-snuffy-smith |
 | gerak | Berdiri menyemprotkan pemadam api | `055:semprot` | `motion/episodes/055-snuffy-smith/tentara.json` | claude/eps-055-alur-baru, claude/eps-055-snuffy-smith, claude/eps-055-uji-30dtk |
-| gerak | Berdiri, dua tangan di bibir menara | `064:diam` | `motion/episodes/064-thrasher/tentara.json` | claude/blissful-clarke-3121gb |
-| gerak | Berlutut satu kaki, ditahan | `064:jongkok` | `motion/episodes/064-thrasher/tentara.json` | claude/blissful-clarke-3121gb |
-| gerak | Berlutut satu kaki, ditahan (pasangan) | `064:jongkok2` | `motion/episodes/064-thrasher/tentara.json` | claude/blissful-clarke-3121gb |
 | gerak | DBangku (racikan duduk, belum dinamai) | `061:dBangku` | `motion/episodes/061-kapal-krait/tentara.json` | claude/eps-061-krait-50dtk |
 | gerak | DJala (racikan duduk, belum dinamai) | `061:dJala` | `motion/episodes/061-kapal-krait/tentara.json` | claude/eps-061-krait-50dtk |
 | gerak | DKano (racikan duduk, belum dinamai) | `061:dKano` | `motion/episodes/061-kapal-krait/tentara.json` | claude/eps-061-krait-50dtk |
 | gerak | Duduk (racikan duduk, belum dinamai) | `055:duduk` | `motion/episodes/055-snuffy-smith/tentara.json` | claude/eps-055-uji-30dtk |
-| gerak | Duduk memutar roda kemudi selam | `064:kemudi` | `motion/episodes/064-thrasher/tentara.json` | claude/blissful-clarke-3121gb |
 | gerak | Gagang (racikan berdiri, belum dinamai) | `066:gagang` | `motion/episodes/066-lanzerath-ridge/tentara.json` | claude/magical-mendel-6n2sf0 |
 | gerak | Kemudi (racikan berdiri, tangan setir, belum dinamai) | `061:kemudi` | `motion/episodes/061-kapal-krait/tentara.json` | claude/eps-061-krait-50dtk |
 | gerak | Kemudi (racikan berdiri, tangan setir, belum dinamai) | `062:kemudi` | `motion/episodes/062-growler/tentara.json` | claude/sharp-sagan-vlnynf |
 | gerak | Lompat (racikan tripo:lompat_pintu, belum dinamai) | `065:lompat` | `motion/episodes/065-dua-b17/tentara.json` | claude/eloquent-mccarthy-bukbzu |
-| gerak | Menarik orang di celah sempit | `064:celahA` | `motion/episodes/064-thrasher/tentara.json` | claude/blissful-clarke-3121gb |
 | gerak | NaikTangan (racikan tripo:angkat_tangan, belum dinamai) | `066:naikTangan` | `motion/episodes/066-lanzerath-ridge/tentara.json` | claude/magical-mendel-6n2sf0 |
 | gerak | Peluit (racikan tripo:minum, belum dinamai) | `066:peluit` | `motion/episodes/066-lanzerath-ridge/tentara.json` | claude/magical-mendel-6n2sf0 |
 | gerak | Samping (racikan tripo:terhempas_samping, belum dinamai) | `065:samping` | `motion/episodes/065-dua-b17/tentara.json` | claude/eloquent-mccarthy-bukbzu |
 | gerak | Setir (racikan duduk, belum dinamai) | `065:setir` | `motion/episodes/065-dua-b17/tentara.json` | claude/eloquent-mccarthy-bukbzu |
-| gerak | Telentang memeluk bom, ditarik di celah sempit | `064:celahB` | `motion/episodes/064-thrasher/tentara.json` | claude/blissful-clarke-3121gb |
 | gerak | Teropong (racikan berdiri, belum dinamai) | `061:teropong` | `motion/episodes/061-kapal-krait/tentara.json` | claude/eps-061-krait-50dtk |
 | gerak | Teropong (racikan berdiri, belum dinamai) | `066:teropong` | `motion/episodes/066-lanzerath-ridge/tentara.json` | claude/magical-mendel-6n2sf0 |
 | kit | // tiap frame; jarakTempuh (m) menentukan fase langkah, jadi telapak tidak seli… | `barisan.js:atur` | `motion/kit/barisan.js` | claude/perang-041-048 |
@@ -82,12 +75,9 @@ Sudah dibuat sesi lain tapi belum digabung. Pakai dari cabangnya (`git show orig
 | kit | LT.kapalMati(i) // buih di garis air + jejak di belakang; ukuran = SETENGAH pan… | `samudra.js:kapal` | `motion/kit/samudra.js` | claude/perang-041-048 |
 | kit | dihitung SEKALI di siapkan(), tidak boleh di dalam frame. | `tapak.js:jalanTapak` | `motion/kit/tapak.js` | claude/magical-mendel-6n2sf0 |
 | kit | uap napas dari mulut, di antara PUF.awal() dan PUF.akhir(), sesudah A.pose(). | `tapak.js:uap` | `motion/kit/tapak.js` | claude/magical-mendel-6n2sf0 |
-| suara | celah sempit di bawah geladak, laut teredam dan lambung mengerang (asal 064) | `bawah_geladak` | `motion/kit/suasana.py` | claude/blissful-clarke-3121gb |
 | suara | air kecil menepuk lambung kayu, malam tenang (asal 061) | `riak_lambung` | `motion/kit/racikan.py` | claude/eps-061-krait-50dtk |
-| suara | benda besi berat menghantam geladak baja, geladaknya berdengung (asal 064) | `besi_jatuh` | `motion/kit/racikan.py` | claude/blissful-clarke-3121gb |
 | suara | dua pesawat bertabrakan: suara lain disunyikan sesaat, hantaman berlapis, pelat… | `tabrakan_pesawat` | `motion/kit/racikan.py` | claude/eloquent-mccarthy-bukbzu |
 | suara | kapal besar diam di dekat, mesinnya menggeram pelan (asal 061) | `mesin_lawan` | `motion/kit/racikan.py` | claude/eps-061-krait-50dtk |
-| suara | pegas di dalam bom berdenting sesudah senyap (asal 064) | `bom_berdenting` | `motion/kit/racikan.py` | claude/blissful-clarke-3121gb |
 | suara | pemadam api menyembur dari detik a sampai z lalu habis (asal 055) | `pemadam_api` | `motion/kit/racikan.py` | claude/eps-055-uji-30dtk |
 | suara | satu orang melangkah di salju, remukan pendek tiap tapak (asal 066) | `langkah_salju` | `motion/kit/racikan.py` | claude/magical-mendel-6n2sf0 |
 | suara | satu peluru kena besi kapal, pelatnya berdenting (asal 062) | `besi` | `motion/kit/racikan.py` | claude/sharp-sagan-vlnynf |
@@ -184,12 +174,6 @@ Sudah dibuat sesi lain tapi belum digabung. Pakai dari cabangnya (`git show orig
 | tentara episode | nelayan b2 (062-growler) | `062:b2` | `motion/episodes/062-growler/tentara.json` | claude/sharp-sagan-vlnynf |
 | tentara episode | nelayan kp (062-growler) | `062:kp` | `motion/episodes/062-growler/tentara.json` | claude/sharp-sagan-vlnynf |
 | tentara episode | nelayan xo (062-growler) | `062:xo` | `motion/episodes/062-growler/tentara.json` | claude/sharp-sagan-vlnynf |
-| tentara episode | nelayan c1 (064-thrasher) | `064:c1` | `motion/episodes/064-thrasher/tentara.json` | claude/blissful-clarke-3121gb |
-| tentara episode | nelayan c2 (064-thrasher) | `064:c2` | `motion/episodes/064-thrasher/tentara.json` | claude/blissful-clarke-3121gb |
-| tentara episode | nelayan c3 (064-thrasher) | `064:c3` | `motion/episodes/064-thrasher/tentara.json` | claude/blissful-clarke-3121gb |
-| tentara episode | nelayan gd (064-thrasher) | `064:gd` | `motion/episodes/064-thrasher/tentara.json` | claude/blissful-clarke-3121gb |
-| tentara episode | nelayan kp (064-thrasher) | `064:kp` | `motion/episodes/064-thrasher/tentara.json` | claude/blissful-clarke-3121gb |
-| tentara episode | nelayan rb (064-thrasher) | `064:rb` | `motion/episodes/064-thrasher/tentara.json` | claude/blissful-clarke-3121gb |
 | tentara episode | penerbang a1 (065-dua-b17) | `065:a1` | `motion/episodes/065-dua-b17/tentara.json` | claude/eloquent-mccarthy-bukbzu |
 | tentara episode | penerbang a2 (065-dua-b17) | `065:a2` | `motion/episodes/065-dua-b17/tentara.json` | claude/eloquent-mccarthy-bukbzu |
 | tentara episode | penerbang a3 (065-dua-b17) | `065:a3` | `motion/episodes/065-dua-b17/tentara.json` | claude/eloquent-mccarthy-bukbzu |
@@ -1072,12 +1056,12 @@ Benda 3D yang hanya ada di cabang: 40 (claude/perang-041-048, claude/cool-newton
 | 063-pardos-push | vietnam-2 v2 (063-pardos-push) | `063:v2` | resep vietnam-2 · salin dari motion/episodes/063-pardos-push/tentara.json | `motion/episodes/063-pardos-push/tentara.json` | main +3 cabang |
 | 063-pardos-push | vietnam-3 v3 (063-pardos-push) | `063:v3` | resep vietnam-3 · salin dari motion/episodes/063-pardos-push/tentara.json | `motion/episodes/063-pardos-push/tentara.json` | main +3 cabang |
 | 063-pardos-push | vietnam-4 v4 (063-pardos-push) | `063:v4` | resep vietnam-4 · salin dari motion/episodes/063-pardos-push/tentara.json | `motion/episodes/063-pardos-push/tentara.json` | main +3 cabang |
-| 064-thrasher | nelayan c1 (064-thrasher) | `064:c1` | resep nelayan, diubah: janggut kumis pola atasan sepatu sabuk · salin dari motion/episodes/064-thrasher/tenta… | `motion/episodes/064-thrasher/tentara.json` | cabang claude/blissful-clarke-3121gb |
-| 064-thrasher | nelayan c2 (064-thrasher) | `064:c2` | resep nelayan, diubah: janggut kumis pola atasan sepatu sabuk · salin dari motion/episodes/064-thrasher/tenta… | `motion/episodes/064-thrasher/tentara.json` | cabang claude/blissful-clarke-3121gb |
-| 064-thrasher | nelayan c3 (064-thrasher) | `064:c3` | resep nelayan, diubah: janggut kumis pola atasan sepatu sabuk · salin dari motion/episodes/064-thrasher/tenta… | `motion/episodes/064-thrasher/tentara.json` | cabang claude/blissful-clarke-3121gb |
-| 064-thrasher | nelayan gd (064-thrasher) | `064:gd` | resep nelayan, diubah: janggut kumis pola atasan sepatu sabuk · salin dari motion/episodes/064-thrasher/tenta… | `motion/episodes/064-thrasher/tentara.json` | cabang claude/blissful-clarke-3121gb |
-| 064-thrasher | nelayan kp (064-thrasher) | `064:kp` | resep nelayan, diubah: janggut kumis pola atasan sepatu sabuk · salin dari motion/episodes/064-thrasher/tenta… | `motion/episodes/064-thrasher/tentara.json` | cabang claude/blissful-clarke-3121gb |
-| 064-thrasher | nelayan rb (064-thrasher) | `064:rb` | resep nelayan, diubah: janggut kumis pola atasan sepatu sabuk · salin dari motion/episodes/064-thrasher/tenta… | `motion/episodes/064-thrasher/tentara.json` | cabang claude/blissful-clarke-3121gb |
+| 064-thrasher | nelayan c1 (064-thrasher) | `064:c1` | resep nelayan, diubah: janggut kumis pola atasan sepatu sabuk · salin dari motion/episodes/064-thrasher/tenta… | `motion/episodes/064-thrasher/tentara.json` | main +1 cabang |
+| 064-thrasher | nelayan c2 (064-thrasher) | `064:c2` | resep nelayan, diubah: janggut kumis pola atasan sepatu sabuk · salin dari motion/episodes/064-thrasher/tenta… | `motion/episodes/064-thrasher/tentara.json` | main +1 cabang |
+| 064-thrasher | nelayan c3 (064-thrasher) | `064:c3` | resep nelayan, diubah: janggut kumis pola atasan sepatu sabuk · salin dari motion/episodes/064-thrasher/tenta… | `motion/episodes/064-thrasher/tentara.json` | main +1 cabang |
+| 064-thrasher | nelayan gd (064-thrasher) | `064:gd` | resep nelayan, diubah: janggut kumis pola atasan sepatu sabuk · salin dari motion/episodes/064-thrasher/tenta… | `motion/episodes/064-thrasher/tentara.json` | main +1 cabang |
+| 064-thrasher | nelayan kp (064-thrasher) | `064:kp` | resep nelayan, diubah: janggut kumis pola atasan sepatu sabuk · salin dari motion/episodes/064-thrasher/tenta… | `motion/episodes/064-thrasher/tentara.json` | main +1 cabang |
+| 064-thrasher | nelayan rb (064-thrasher) | `064:rb` | resep nelayan, diubah: janggut kumis pola atasan sepatu sabuk · salin dari motion/episodes/064-thrasher/tenta… | `motion/episodes/064-thrasher/tentara.json` | main +1 cabang |
 | 065-dua-b17 | penerbang a1 (065-dua-b17) | `065:a1` | resep penerbang, diubah: kumis kulit rambut baju celana warnaTopi · salin dari motion/episodes/065-dua-b17/te… | `motion/episodes/065-dua-b17/tentara.json` | cabang claude/eloquent-mccarthy-bukbzu |
 | 065-dua-b17 | penerbang a2 (065-dua-b17) | `065:a2` | resep penerbang, diubah: kulit rambut baju celana warnaTopi · salin dari motion/episodes/065-dua-b17/tentara.… | `motion/episodes/065-dua-b17/tentara.json` | cabang claude/eloquent-mccarthy-bukbzu |
 | 065-dua-b17 | penerbang a3 (065-dua-b17) | `065:a3` | resep penerbang, diubah: kumis kulit rambut baju celana warnaTopi · salin dari motion/episodes/065-dua-b17/te… | `motion/episodes/065-dua-b17/tentara.json` | cabang claude/eloquent-mccarthy-bukbzu |
@@ -1471,7 +1455,7 @@ Benda 3D yang hanya ada di cabang: 40 (claude/perang-041-048, claude/cool-newton
 | racikan episode | Belakang (racikan tripo:terhempas_belakang, belum dinamai) | `065:belakang` | ["tripo:terhempas_belakang", 0, 2.4, "shock", 20, {tahan: …}] · salin dari motion/episodes/065-dua-b17/tentar… | `motion/episodes/065-dua-b17/tentara.json` | cabang claude/eloquent-mccarthy-bukbzu |
 | racikan episode | Berdiri berdoa memegang baret di dada | `069:topi` | ["tripo:idle", 0, 5, "sad", 8, {pegang: …}] · salin dari motion/episodes/069-jadotville/tentara.json | `motion/episodes/069-jadotville/tentara.json` | main +7 cabang |
 | racikan episode | Berdiri berdoa memegang baret, badan lebih santai | `069:topi2` | ["tripo:standing_relax", 0, 5, "sad", 8, {pegang: …}] · salin dari motion/episodes/069-jadotville/tentara.json | `motion/episodes/069-jadotville/tentara.json` | main +7 cabang |
-| racikan episode | Berdiri berpegangan dua tangan di gagang periskop atau roda katup | `064:gagang` | ["tripo:idle", 0, 5, "tegang", 10, {pegang: …}] · salin dari motion/episodes/064-thrasher/tentara.json | `motion/episodes/064-thrasher/tentara.json` | cabang claude/blissful-clarke-3121gb |
+| racikan episode | Berdiri berpegangan dua tangan di gagang periskop atau roda katup | `064:gagang` | ["tripo:idle", 0, 5, "tegang", 10, {pegang: …}] · salin dari motion/episodes/064-thrasher/tentara.json | `motion/episodes/064-thrasher/tentara.json` | main +1 cabang |
 | racikan episode | Berdiri melambai, tangan di atas | `052:dadah` | ["tripo:idle", 0, 5, "neutral", 10, {pegang: …}] · salin dari motion/episodes/052-robert-johnson/tentara.json | `motion/episodes/052-robert-johnson/tentara.json` | main +47 cabang |
 | racikan episode | Berdiri melambai, tangan ke samping | `052:dadah2` | ["tripo:idle", 0, 5, "neutral", 10, {pegang: …}] · salin dari motion/episodes/052-robert-johnson/tentara.json | `motion/episodes/052-robert-johnson/tentara.json` | main +47 cabang |
 | racikan episode | Berdiri memegang dua gagang senapan mesin | `069:mesin` | ["tripo:idle", 0, 5, "stern", 8, {pegang: …}] · salin dari motion/episodes/069-jadotville/tentara.json | `motion/episodes/069-jadotville/tentara.json` | main +7 cabang |
@@ -1497,9 +1481,9 @@ Benda 3D yang hanya ada di cabang: 40 (claude/perang-041-048, claude/cool-newton
 | racikan episode | Berdiri menyemprotkan pemadam api | `055:semprot` | ["tripo:idle", 0, 5, "tegang", 8, {pegang: …}] · salin dari motion/episodes/055-snuffy-smith/tentara.json | `motion/episodes/055-snuffy-smith/tentara.json` | cabang claude/eps-055-alur-baru, claude/eps-055-snuffy-smith, claude/eps-055-uji-30dtk |
 | racikan episode | Berdiri meraba badan pesawat, cemas | `052:periksa2` | ["tripo:idle", 0, 5, "worried", 10, {pegang: …}] · salin dari motion/episodes/052-robert-johnson/tentara.json | `motion/episodes/052-robert-johnson/tentara.json` | main +47 cabang |
 | racikan episode | Berdiri meraba lubang peluru, kaget | `052:periksa` | ["tripo:idle", 0, 5, "shock", 10, {pegang: …}] · salin dari motion/episodes/052-robert-johnson/tentara.json | `motion/episodes/052-robert-johnson/tentara.json` | main +47 cabang |
-| racikan episode | Berdiri, dua tangan di bibir menara | `064:diam` | ["tripo:idle", 0, 5, "tegang", 8, {pegang: …}] · salin dari motion/episodes/064-thrasher/tentara.json | `motion/episodes/064-thrasher/tentara.json` | cabang claude/blissful-clarke-3121gb |
-| racikan episode | Berlutut satu kaki, ditahan | `064:jongkok` | ["tripo:berlutut", 2.6, 4.3, "tegang", 10, {tahan: …}] · salin dari motion/episodes/064-thrasher/tentara.json | `motion/episodes/064-thrasher/tentara.json` | cabang claude/blissful-clarke-3121gb |
-| racikan episode | Berlutut satu kaki, ditahan (pasangan) | `064:jongkok2` | ["tripo:berlutut", 2.4, 4.1, "tegang", 10, {tahan: …}] · salin dari motion/episodes/064-thrasher/tentara.json | `motion/episodes/064-thrasher/tentara.json` | cabang claude/blissful-clarke-3121gb |
+| racikan episode | Berdiri, dua tangan di bibir menara | `064:diam` | ["tripo:idle", 0, 5, "tegang", 8, {pegang: …}] · salin dari motion/episodes/064-thrasher/tentara.json | `motion/episodes/064-thrasher/tentara.json` | main +1 cabang |
+| racikan episode | Berlutut satu kaki, ditahan | `064:jongkok` | ["tripo:berlutut", 2.6, 4.3, "tegang", 10, {tahan: …}] · salin dari motion/episodes/064-thrasher/tentara.json | `motion/episodes/064-thrasher/tentara.json` | main +1 cabang |
+| racikan episode | Berlutut satu kaki, ditahan (pasangan) | `064:jongkok2` | ["tripo:berlutut", 2.4, 4.1, "tegang", 10, {tahan: …}] · salin dari motion/episodes/064-thrasher/tentara.json | `motion/episodes/064-thrasher/tentara.json` | main +1 cabang |
 | racikan episode | DAtas (racikan duduk, belum dinamai) | `058:dAtas` | ["tripo:sit", 1.9, 6.9, "takut", 8, {duduk: …}] · salin dari motion/episodes/058-laut-aru/tentara.json | `motion/episodes/058-laut-aru/tentara.json` | main +27 cabang |
 | racikan episode | DBangku (racikan duduk, belum dinamai) | `061:dBangku` | ["tripo:sit", 1.9, 6.9, "tegang", 8, {duduk: …}] · salin dari motion/episodes/061-kapal-krait/tentara.json | `motion/episodes/061-kapal-krait/tentara.json` | cabang claude/eps-061-krait-50dtk |
 | racikan episode | DGeladak (racikan duduk, belum dinamai) | `058:dGeladak` | ["tripo:sit", 1.9, 6.9, "takut", 8, {duduk: …}] · salin dari motion/episodes/058-laut-aru/tentara.json | `motion/episodes/058-laut-aru/tentara.json` | main +27 cabang |
@@ -1539,7 +1523,7 @@ Benda 3D yang hanya ada di cabang: 40 (claude/perang-041-048, claude/cool-newton
 | racikan episode | Duduk memutar engkol meriam, tangan kanan | `048:arah` | ["tripo:sit", 2, 6.8, "tegang", 10, {duduk: …}] · salin dari motion/episodes/048-pulau-wake/tentara.json | `motion/episodes/048-pulau-wake/tentara.json` | main +44 cabang |
 | racikan episode | Duduk memutar engkol meriam, tangan kiri | `048:bidik` | ["tripo:sit", 2, 6.8, "tegang", 10, {duduk: …}] · salin dari motion/episodes/048-pulau-wake/tentara.json | `motion/episodes/048-pulau-wake/tentara.json` | main +44 cabang |
 | racikan episode | Duduk memutar kenop radio | `067:radio` | ["tripo:sit", 0, 1.9, "worried", 10, {duduk: …}] · salin dari motion/episodes/067-uss-porter/tentara.json | `motion/episodes/067-uss-porter/tentara.json` | main +2 cabang |
-| racikan episode | Duduk memutar roda kemudi selam | `064:kemudi` | ["tripo:sit", 2, 6.8, "stern", 10, {duduk: …}] · salin dari motion/episodes/064-thrasher/tentara.json | `motion/episodes/064-thrasher/tentara.json` | cabang claude/blissful-clarke-3121gb |
+| racikan episode | Duduk memutar roda kemudi selam | `064:kemudi` | ["tripo:sit", 2, 6.8, "stern", 10, {duduk: …}] · salin dari motion/episodes/064-thrasher/tentara.json | `motion/episodes/064-thrasher/tentara.json` | main +1 cabang |
 | racikan episode | Duduk memutar roda meriam | `043:setir2` | ["tripo:sit", 2, 6.8, "tegang", 10, {duduk: …}] · salin dari motion/episodes/043-uss-johnston/tentara.json | `motion/episodes/043-uss-johnston/tentara.json` | main +45 cabang |
 | racikan episode | Duduk memutar roda pengarah tabung torpedo | `067:setir` | ["tripo:sit", 0, 1.9, "tegang", 10, {duduk: …}] · salin dari motion/episodes/067-uss-porter/tentara.json | `motion/episodes/067-uss-porter/tentara.json` | main +2 cabang |
 | racikan episode | Duduk memutar tombol radio | `053:radio` | ["tripo:sit", 2, 6.8, "worried", 10, {duduk: …}] · salin dari motion/episodes/053-buang-ly/tentara.json | `motion/episodes/053-buang-ly/tentara.json` | main +39 cabang |
@@ -1582,7 +1566,7 @@ Benda 3D yang hanya ada di cabang: 40 (claude/perang-041-048, claude/cool-newton
 | racikan episode | Memegang helm sendiri karena kaget | `067:helm` | ["tripo:idle", 0, 5, "shock", 10, {pegang: …}] · salin dari motion/episodes/067-uss-porter/tentara.json | `motion/episodes/067-uss-porter/tentara.json` | main +2 cabang |
 | racikan episode | Memegang kertas pesan dengan dua tangan | `070:baca` | ["tripo:idle", 0, 5, "tegang", 10, {pegang: …}] · salin dari motion/episodes/070-tujuh-provinsi/tentara.json | `motion/episodes/070-tujuh-provinsi/tentara.json` | main +5 cabang |
 | racikan episode | Memegang teropong di depan mata | `067:teropong` | ["tripo:idle", 0, 5, "stern", 10, {pegang: …}] · salin dari motion/episodes/067-uss-porter/tentara.json | `motion/episodes/067-uss-porter/tentara.json` | main +2 cabang |
-| racikan episode | Menarik orang di celah sempit | `064:celahA` | ["tripo:tarik_celah_a", 0, 0, "tegang", 12, {pasangan: …}] · salin dari motion/episodes/064-thrasher/tentara.… | `motion/episodes/064-thrasher/tentara.json` | cabang claude/blissful-clarke-3121gb |
+| racikan episode | Menarik orang di celah sempit | `064:celahA` | ["tripo:tarik_celah_a", 0, 0, "tegang", 12, {pasangan: …}] · salin dari motion/episodes/064-thrasher/tentara.… | `motion/episodes/064-thrasher/tentara.json` | main +1 cabang |
 | racikan episode | Mencoba bangun dari duduk lalu jatuh duduk lagi | `059:bangun` | ["tripo:duduk_kursi", 0, 7.2, "sad", 12, {tahan: …}] · salin dari motion/episodes/059-cabanatuan/tentara.json | `motion/episodes/059-cabanatuan/tentara.json` | main +26 cabang |
 | racikan episode | Menerima botol air dari teman | `069:operB` | ["tripo:oper_botol_b", 0, 0, "worried", 12, {pasangan: …}] · salin dari motion/episodes/069-jadotville/tentar… | `motion/episodes/069-jadotville/tentara.json` | main +7 cabang |
 | racikan episode | Mengangkat gelas dan bersulang | `070:gelas` | ["tripo:idle", 0, 5, "happy", 10, {pegang: …}] · salin dari motion/episodes/070-tujuh-provinsi/tentara.json | `motion/episodes/070-tujuh-provinsi/tentara.json` | main +5 cabang |
@@ -1608,7 +1592,7 @@ Benda 3D yang hanya ada di cabang: 40 (claude/perang-041-048, claude/cool-newton
 | racikan episode | Setir (racikan duduk, belum dinamai) | `068:setir` | ["tripo:sit", 0, 1.9, "stern", 10, {duduk: …}] · salin dari motion/episodes/068-saburo-sakai/tentara.json | `motion/episodes/068-saburo-sakai/tentara.json` | main +6 cabang |
 | racikan episode | Setir (racikan duduk, belum dinamai) | `065:setir` | ["tripo:sit", 0, 1.9, "stern", 10, {duduk: …}] · salin dari motion/episodes/065-dua-b17/tentara.json | `motion/episodes/065-dua-b17/tentara.json` | cabang claude/eloquent-mccarthy-bukbzu |
 | racikan episode | Silau (racikan berdiri, belum dinamai) | `060:silau` | ["tripo:idle", 0, 5, "shock", 10, {pegang: …}] · salin dari motion/episodes/060-selat-sunda/tentara.json | `motion/episodes/060-selat-sunda/tentara.json` | main +4 cabang |
-| racikan episode | Telentang memeluk bom, ditarik di celah sempit | `064:celahB` | ["tripo:tarik_celah_b", 0, 0, "tegang", 12, {pasangan: …}] · salin dari motion/episodes/064-thrasher/tentara.… | `motion/episodes/064-thrasher/tentara.json` | cabang claude/blissful-clarke-3121gb |
+| racikan episode | Telentang memeluk bom, ditarik di celah sempit | `064:celahB` | ["tripo:tarik_celah_b", 0, 0, "tegang", 12, {pasangan: …}] · salin dari motion/episodes/064-thrasher/tentara.… | `motion/episodes/064-thrasher/tentara.json` | main +1 cabang |
 | racikan episode | Teropong (racikan berdiri, belum dinamai) | `060:teropong` | ["tripo:idle", 0, 5, "stern", 10, {pegang: …}] · salin dari motion/episodes/060-selat-sunda/tentara.json | `motion/episodes/060-selat-sunda/tentara.json` | main +4 cabang |
 | racikan episode | Teropong (racikan berdiri, belum dinamai) | `061:teropong` | ["tripo:idle", 0, 5, "stern", 10, {pegang: …}] · salin dari motion/episodes/061-kapal-krait/tentara.json | `motion/episodes/061-kapal-krait/tentara.json` | cabang claude/eps-061-krait-50dtk |
 | racikan episode | Teropong (racikan berdiri, belum dinamai) | `066:teropong` | ["tripo:idle", 0, 5, "tegang", 8, {pegang: …}] · salin dari motion/episodes/066-lanzerath-ridge/tentara.json | `motion/episodes/066-lanzerath-ridge/tentara.json` | cabang claude/magical-mendel-6n2sf0 |
@@ -1778,7 +1762,7 @@ Benda 3D yang hanya ada di cabang: 40 (claude/perang-041-048, claude/cool-newton
 | bunyi latar dan bunyi panen (motion/kit/suasana.py) | api menyala terus (asal 044) | `bakar` | bakar(C, a, z, v=1., b=1, ramai=1.2) | `motion/kit/suasana.py` | main +34 cabang · disetujui user (27 Des) |
 | bunyi latar dan bunyi panen (motion/kit/suasana.py) | baling-baling di dalam air, syuh-syuh-syuh; hz boleh fungsi u 0..1 (asal 046) | `baling_air` | baling_air(d, b, hz, f=170., batuk=0.) | `motion/kit/suasana.py` | main +34 cabang · disetujui user (27 Des) |
 | bunyi latar dan bunyi panen (motion/kit/suasana.py) | baling-baling helikopter, tepukan rendah berulang (asal 053) | `bilah_heli` | bilah_heli(d, b, laju=11.) | `motion/kit/suasana.py` | main +34 cabang · disetujui user (27 Des) |
-| bunyi latar dan bunyi panen (motion/kit/suasana.py) | celah sempit di bawah geladak, laut teredam dan lambung mengerang (asal 064) | `bawah_geladak` | bawah_geladak(C, a, z, v=1., b=1) | `motion/kit/suasana.py` | cabang claude/blissful-clarke-3121gb |
+| bunyi latar dan bunyi panen (motion/kit/suasana.py) | celah sempit di bawah geladak, laut teredam dan lambung mengerang (asal 064) | `bawah_geladak` | bawah_geladak(C, a, z, v=1., b=1) | `motion/kit/suasana.py` | main +1 cabang · belum dinilai user |
 | bunyi latar dan bunyi panen (motion/kit/suasana.py) | dayung sekoci (asal 049) | `dayung` | dayung(C, a, z, v=1., b=1, jeda=1.0) | `motion/kit/suasana.py` | main +34 cabang · disetujui user (27 Des) |
 | bunyi latar dan bunyi panen (motion/kit/suasana.py) | desis + siul baling-baling torpedo yang lewat; paling dekat di pas*lama (asal 046) | `torpedo_lewat` | torpedo_lewat(b, lama, v, dekat, pas=.5) | `motion/kit/suasana.py` | main +34 cabang · disetujui user (27 Des) |
 | bunyi latar dan bunyi panen (motion/kit/suasana.py) | di dalam kapal selam yang kemasukan air: air tercurah, lambung mengerang, tetesan (asal 0… | `ruang_banjir` | ruang_banjir(C, a, z, v=1., b=1, deras=.5) | `motion/kit/suasana.py` | main +34 cabang · disetujui user (27 Des) |
@@ -1855,7 +1839,7 @@ Benda 3D yang hanya ada di cabang: 40 (claude/perang-041-048, claude/cool-newton
 | racikan bunyi per kejadian (motion/kit/racikan.py) | beberapa orang berteriak, katanya tidak jelas (asal 051) | `teriak` | teriak(C, t, v=.28, p=0., b=1, d=1.8) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | beberapa orang mendorong batang kapstan, gerigi berdetak, rantai jangkar terseret (asal 0… | `kapstan` | kapstan(C, a, z, v=1., b=1) | `motion/kit/racikan.py` | main +5 cabang · belum dinilai user |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | beberapa orang mendorong meriam atau benda beroda berat (asal 047) | `dorong_meriam` | dorong_meriam(C, a, z, v=.42, p=-.2, b=1) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
-| racikan bunyi per kejadian (motion/kit/racikan.py) | benda besi berat menghantam geladak baja, geladaknya berdengung (asal 064) | `besi_jatuh` | besi_jatuh(C, t, v=1., p=0., b=1, f=46) | `motion/kit/racikan.py` | cabang claude/blissful-clarke-3121gb |
+| racikan bunyi per kejadian (motion/kit/racikan.py) | benda besi berat menghantam geladak baja, geladaknya berdengung (asal 064) | `besi_jatuh` | besi_jatuh(C, t, v=1., p=0., b=1, f=46) | `motion/kit/racikan.py` | main +1 cabang · belum dinilai user |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | berjalan di ruangan yang tergenang (asal 049) | `langkah_air` | langkah_air(C, t, v=.55, p=-.2, b=1, n=4, jeda=.9) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | bom atau peluru meriam jatuh: siulan, ledakan, puing berjatuhan (asal 048) | `bom_jatuh` | bom_jatuh(C, t, v=1., p=0., b=1, besar=1.3) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | bom kena tembok: dentuman, bata berjatuhan satu-satu, debu puing (asal 051) | `tembok_runtuh` | tembok_runtuh(C, t, v=1., b=1) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
@@ -1909,7 +1893,7 @@ Benda 3D yang hanya ada di cabang: 40 (claude/perang-041-048, claude/cool-newton
 | racikan bunyi per kejadian (motion/kit/racikan.py) | orang terjun ke air (asal 049) | `masuk_air` | masuk_air(C, t, v=.95, p=0., b=1) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | papan kapal atau roda kemudi kayu berderit (asal 054) | `kayu_derit` | kayu_derit(C, t, v=.7, p=0., b=1) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | parang atau kapak menghantam batang kayu (asal 056) | `tebasan` | tebasan(C, t, v=.95, p=0., b=1) | `motion/kit/racikan.py` | main +29 cabang · belum dinilai user |
-| racikan bunyi per kejadian (motion/kit/racikan.py) | pegas di dalam bom berdenting sesudah senyap (asal 064) | `bom_berdenting` | bom_berdenting(C, t, v=1., p=.05, b=1) | `motion/kit/racikan.py` | cabang claude/blissful-clarke-3121gb |
+| racikan bunyi per kejadian (motion/kit/racikan.py) | pegas di dalam bom berdenting sesudah senyap (asal 064) | `bom_berdenting` | bom_berdenting(C, t, v=1., p=.05, b=1) | `motion/kit/racikan.py` | main +1 cabang · belum dinilai user |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | pelatuk ditarik, pelurunya habis (asal 044) | `klik_kosong` | klik_kosong(C, t, v=1., p=.05, b=1) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | peluit atau klakson kapal di kejauhan (asal 053) | `peluit_kapal` | peluit_kapal(C, t, v=.35, p=.1, d=1.3) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | peluit penjaga atau perwira (asal 051) | `peluit` | peluit(C, t, v=.10, p=.3) | `motion/kit/racikan.py` | main +34 cabang · disetujui user (27 Des) |
