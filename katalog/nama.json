@@ -94,7 +94,13 @@
     "059:tuntunA": ["Menuntun orang berjalan, yang menuntun", "bantu jalan pasangan"],
     "059:tuntunB": ["Menuntun orang berjalan, yang dituntun", "bantu jalan pasangan"],
     "059:bopongA": ["Membopong orang sambil berjalan, yang membopong", "gendong angkat luka pasangan"],
-    "059:bopongB": ["Membopong orang sambil berjalan, yang dibopong", "gendong angkat luka pasangan"]
+    "059:bopongB": ["Membopong orang sambil berjalan, yang dibopong", "gendong angkat luka pasangan"],
+    "070:tali": ["Berdiri memegang tali tiang, kain di tangan lain", "tali tiang bendera pegang kapal"],
+    "070:gelas": ["Mengangkat gelas dan bersulang", "minum pesta gelas sulang"],
+    "070:morse": ["Duduk mengetuk kunci morse", "telegraf radio kirim pesan ketuk"],
+    "070:kemudi": ["Berdiri memegang roda kemudi kapal", "kemudi kapal anjungan setir"],
+    "070:baca": ["Memegang kertas pesan dengan dua tangan", "baca kertas surat pesan"],
+    "070:teropong": ["Berdiri meneropong ke cakrawala", "teropong intai lihat jauh"]
   },
   "gerakKata": {
     "tripo:fire": "menembak tembak",
