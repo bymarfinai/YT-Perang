@@ -374,7 +374,7 @@
   function siapkanAngkat(R, pasang, durasi, o = {}) {
     if (!R.badan) return () => 0; const SG = .05, fps = 30, siklus = !!o.siklus, N = Math.max(2, Math.round(durasi * fps) + (siklus ? 0 : 1)), x = q => siklus ? ((q % N) + N) % N : jepit(q, 0, N - 1), L = Math.ceil(2 * SG * fps), waktu = i => i * durasi / (siklus ? N : N - 1), d = [];
     // o.kotak = [x0, x1, z0, z1, y, bawah] (satuan dunia = meter / R.k, seperti benda klip); kulit di bawah 'bawah' (betis yang menggantung di tepi jok) tidak dihitung: hanya kulit di atas kotak itu yang diukur, terhadap tinggi y (jok, pelana, bangku), bukan lantai
-    const { model, THREE } = R, v = new THREE.Vector3(), M = new THREE.Matrix4(), ms = [], kt = o.kotak; model.traverse(m => { if (m.isMesh && m.visible) ms.push(m); });   // semua kulit yang kelihatan, termasuk jubah dan kain
+    const { model, THREE } = R, v = new THREE.Vector3(), M = new THREE.Matrix4(), ms = [], kt = o.kotak; model.traverse(m => { if (m.isMesh && m.visible && !m.userData.asal) ms.push(m); });   // semua kulit yang kelihatan, termasuk jubah dan kain
     const rendah = () => { model.updateMatrixWorld(true); const inv = model.matrixWorld.clone().invert(); let mn = Infinity; for (const m of ms) { if (m.isSkinnedMesh) m.skeleton.update(); kt ? M.copy(m.matrixWorld) : M.copy(inv).multiply(m.matrixWorld); const n = m.geometry.attributes.position.count; for (let i = 0; i < n; i += 3) { m.isSkinnedMesh ? m.getVertexPosition(i, v) : v.fromBufferAttribute(m.geometry.attributes.position, i); v.applyMatrix4(M); if (kt && (v.x < kt[0] || v.x > kt[1] || v.z < kt[2] || v.z > kt[3] || v.y < kt[5])) continue; mn = Math.min(mn, v.y); } } return mn - (kt ? kt[4] : R.sol ? R.sol.lantai : 0); };
     for (let i = 0; i < N; i++) { pasang(waktu(i)); d.push(Math.max(0, -rendah() + (o.sela || 0))); }
     if (Math.max(...d) <= 0) return () => 0;
@@ -463,11 +463,21 @@
      Klip racikan yang memegang benda membawa meta.tangan = { Left|Right: per frame (30/dtk) [x, y, z, jx, jy, jz, nx, ny, nz, w] }: pergelangan (meter, bingkai
      yang sama dengan meta.benda), arah jari dan arah telapak (vektor satuan), bobot. Klip menyimpan putaran tulang cetakan, jadi tokoh yang lengannya lebih
      panjang menekan benda lebih dalam; di sini tiap tokoh meraih titik pergelangan yang sama dengan IK lengannya sendiri, lalu tangan diarahkan lagi. */
-  function tanganKe(R, T, t) {
+  // o.ingat: arah siku dari klip disimpan (ruang dada); o.jepit: sesudah lapisan lain mendorong lengan, siku tidak boleh menyimpang lebih dari sudut ini (radian) dari arah klipnya, supaya lengan tidak menekuk terbalik
+  function tanganKe(R, T, t, o = {}) {
     const { THREE, A, B, model } = R; if (!T) return; model.updateMatrixWorld(true); const pa = model.parent, V3 = (x, y, z) => new THREE.Vector3(x, y, z);
     for (const s of ['Left', 'Right']) { const L = T[s]; if (!L || !L.length || !B[s + 'Hand']) continue; const f = L[Math.min(L.length - 1, Math.max(0, Math.round(t * 30)))], w = f[9]; if (!(w > 0)) continue;
       const tg = V3(f[0], f[1], f[2]).divideScalar(R.k), dj = V3(f[3], f[4], f[5]), dn = V3(f[6], f[7], f[8]); if (pa) { pa.localToWorld(tg); dj.transformDirection(pa.matrixWorld); dn.transformDirection(pa.matrixWorld); }
-      const h = A.P(B[s + 'Hand']), a = A.P(B[s + 'Arm']), e = A.P(B[s + 'ForeArm']), tuju = h.clone().lerp(tg, w), kutub = e.clone().sub(a.clone().add(tuju).multiplyScalar(.5));
+      const h = A.P(B[s + 'Hand']), a = A.P(B[s + 'Arm']), e = A.P(B[s + 'ForeArm']), tuju = h.clone().lerp(tg, w), kutub = e.clone().sub(a.clone().add(tuju).multiplyScalar(.5)), qd = A.wq(R.dada), dn2 = tuju.clone().sub(a).normalize(), pol = R._arahSiku || (R._arahSiku = {});
+      if (o.ingat) pol[s] = e.clone().sub(a).addScaledVector(h.clone().sub(a).normalize(), -e.clone().sub(a).dot(h.clone().sub(a).normalize())).normalize().applyQuaternion(qd.clone().invert());
+      if (o.jepit && pol[s]) { const p0 = pol[s].clone().applyQuaternion(qd), p1 = kutub.clone(); for (const p of [p0, p1]) p.addScaledVector(dn2, -p.dot(dn2)).normalize(); const b = Math.min(o.jepit, p0.angleTo(p1)) * (p0.clone().cross(p1).dot(dn2) < 0 ? -1 : 1);
+        // badan lebih besar daripada cetakan: siku boleh keluar lebih jauh, tapi hanya secukupnya sampai tidak masuk badan (sisa 1,35 cm), paling jauh o.maks (radian)
+        const l1 = a.distanceTo(e), l2 = e.distanceTo(h), dd = Math.min(tuju.distanceTo(a), (l1 + l2) * .999), g1 = (l1 * l1 - l2 * l2 + dd * dd) / (2 * dd), hh = Math.sqrt(Math.max(0, l1 * l1 - g1 * g1)), M = keIstirahat(R), rr = .042 / R.k, W = a.clone().addScaledVector(dn2, dd), bt = .0135 / R.k, mx = o.maks || .35;
+        const arah = x => p0.clone().applyAxisAngle(dn2, x), E = x => a.clone().addScaledVector(dn2, g1).addScaledVector(arah(x), hh), dalam = x => { const q = E(x), c = cekBadan(R, q, rr, M), c2 = cekBadan(R, q.lerp(W, .5), rr * .9, M); return Math.max(c ? c.dalam : 0, c2 ? c2.dalam : 0); };
+        let x = b; if (R.torso && dalam(b) > bt) { const ar = dalam(b + .06) < dalam(b - .06) ? 1 : -1; let m = dalam(b), lo = b, hi = null; for (let i = 1; i <= 15; i++) { const y = b + ar * mx * i / 15, q = dalam(y); if (q <= bt) { hi = y; break; } if (q < m) { m = q; x = y; } lo = y; } if (hi !== null) { for (let i = 0; i < 8; i++) { const y = (lo + hi) / 2; if (dalam(y) > bt) lo = y; else hi = y; } x = hi; } }
+        kutub.copy(arah(x)); const longgar = 1 - (f[10] ?? w) / w;   // tangan yang tidak memegang erat ikut keluar sebesar sisa yang masih masuk badan
+        if (longgar > .01 && R.torso) { const q = E(x), c = cekBadan(R, q, rr, M), q2 = q.clone().lerp(W, .5), c2 = cekBadan(R, q2, rr * .9, M), c3 = cekBadan(R, W, rr * .9, M); let D0 = null, d0 = bt; for (const [C, P0] of [[c, q], [c2, q2], [c3, W]]) if (C && C.dalam > d0) { d0 = C.dalam; D0 = C.keluar.clone().sub(P0); }
+          if (D0) tuju.addScaledVector(D0, longgar * 1.3 * (1 - bt / d0)); } }
       const j0 = A.P(B[s + 'HandMiddle1']).sub(h).normalize(), n0 = normalTelapak(R, s);
       ik(R, s, tuju, kutub); model.updateMatrixWorld(true);
       arahTangan(R, s, j0.lerp(dj, w).normalize(), n0.lerp(dn, w).normalize()); model.updateMatrixWorld(true); }
@@ -751,7 +761,7 @@
     const K = ukurKepala(R), M = keIstirahat(R, R.B.Head), { sm, THREE, A, B, k } = R, v = new THREE.Vector3(); let d0 = 0, dorong = null; const cek = (p, r) => { const q = p.clone().applyMatrix4(M.keRest), c = cekKepala(K, q, bentuk), d = c.d - r; if (d < d0) { d0 = d; const h = new THREE.Vector3(c.x, c.y, c.z), n = h.clone().sub(q).multiplyScalar(c.d < 0 ? 1 : -1).normalize(); dorong = h.addScaledVector(n, r).applyMatrix4(M.keDunia).sub(p); } };
     for (const p of TT) cek(p, sela); const E = A.P(B[s + 'ForeArm']), W = A.P(B[s + 'Hand']); for (const u of [.55, .85]) cek(E.clone().lerp(W, u), .03 / k + sela); return { dalam: -d0, dorong };
   }
-  function geserTangan(R, s, dunia) { const { A, B, model } = R, h = B[s + 'Hand'], q = A.wq(h), sik = A.P(B[s + 'ForeArm']), bahu = A.P(B[s + 'Arm']); ik(R, s, A.P(h).add(dunia), sik.sub(bahu)); h.quaternion.copy(A.wq(h.parent).invert().multiply(q)); h.updateMatrixWorld(true); }   // arah telapak dunia dipertahankan
+  function geserTangan(R, s, dunia) { const { A, B, model } = R, h = B[s + 'Hand'], q = A.wq(h), sik = A.P(B[s + 'ForeArm']), bahu = A.P(B[s + 'Arm']); ik(R, s, A.P(h).add(dunia), sik.sub(bahu)); if (!R.tanganIkut) h.quaternion.copy(A.wq(h.parent).invert().multiply(q)); h.updateMatrixWorld(true); }   // arah telapak dunia dipertahankan; R.tanganIkut (klip yang sudah lewat batas sendi manusia): telapak ikut lengan bawah, pergelangannya tidak patah
   function putarSiku(R, s) {   // siku yang masuk badan diputar keluar pada sumbu bahu-pergelangan; tangan & arah telapak tetap di tempat
     const { A, B, k } = R, h = B[s + 'Hand'], rr = .042 / k; for (let it = 0; it < 4; it++) { const c = cekBadan(R, A.P(B[s + 'ForeArm']), rr, keIstirahat(R)); if (!c || c.dalam < .002 / k) return; const q = A.wq(h), E = A.P(B[s + 'ForeArm']); ik(R, s, A.P(h), c.keluar.clone().add(c.keluar.clone().sub(E).multiplyScalar(.5)).sub(A.P(B[s + 'Arm']))); h.quaternion.copy(A.wq(h.parent).invert().multiply(q)); h.updateMatrixWorld(true); } }
   // siku yang masih masuk badan sesudah senapan dipegang: diputar keluar sebesar kelebihannya di atas 8 mm (mulai dari nol, jadi tidak menyentak); tangan tetap di gagang
@@ -831,5 +841,5 @@
     return out;
   }
 
-  return { tokoh, rig, sumber, alihkan, pemindah, tanah, pijak, turunkan, telapak, siapkanKlip, terapKlip, siapkanAngkat, siapkanSenjata, kalibrasiTelapak, terapKalibrasi, uraiTelapak, normalTelapak, senjata, jadwal, tabrak, siapkanKepala, ukur, ik, tanganKe, pijakMedan, duduk, pegang, DUDUK, bingkai, bingkaiDada, cekBadan, keIstirahat, SIKAP, SENAPAN, nm };
+  return { tokoh, rig, sumber, alihkan, pemindah, tanah, pijak, turunkan, telapak, siapkanKlip, terapKlip, siapkanAngkat, siapkanSenjata, kalibrasiTelapak, terapKalibrasi, uraiTelapak, normalTelapak, senjata, jadwal, tabrak, siapkanKepala, ukur, ik, tanganKe, pijakMedan, duduk, pegang, DUDUK, bingkai, bingkaiDada, cekBadan, masukKaki, keIstirahat, SIKAP, SENAPAN, nm };
 });

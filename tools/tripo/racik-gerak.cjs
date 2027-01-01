@@ -6,7 +6,7 @@
    Klip racikan yang kakinya sudah diletakkan sendiri (tangga) membawa "kakiTetap": lapisan kaki galeri (lantai datar) tidak dipasang lagi,
    dan "tangga": {arah, n, h, d} = ukuran tangga yang dipakai (meter): galeri menggambarnya, adegan harus memakai tangga seukuran itu. */
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), zlib = require('zlib'), { execFileSync } = require('child_process');
-const ROOT = path.resolve(__dirname, '../..'), OUT = path.join(ROOT, 'assets/gerak/tripo'), LUNCUR = fs.existsSync('/opt/pw-browsers/chromium') ? { executablePath: '/opt/pw-browsers/chromium' } : {};
+const ROOT = path.resolve(__dirname, '../..'), OUT = process.env.YT_GERAK ? path.resolve(process.env.YT_GERAK) : path.join(ROOT, 'assets/gerak/tripo'), LUNCUR = fs.existsSync('/opt/pw-browsers/chromium') ? { executablePath: '/opt/pw-browsers/chromium' } : {};
 // nama: [berkas resep, fungsi, opsi]
 // nama: [berkas resep, fungsi, opsi, klip bahan tambahan]. Resep baru memakai alat bersama racik/alat.js (window.__RK), dimuat lebih dulu.
 const RESEP = {
@@ -27,18 +27,20 @@ function padatkan(r) {   // sama dengan padat.mjs: rotasi int16 selisih antar-fr
 }
 
 (async () => {
-  const pilih = process.argv[2] ? process.argv[2].split(',') : Object.keys(RESEP), tmp = path.join(ROOT, 'output/racik'); fs.mkdirSync(tmp, { recursive: true });
+  const pilih = process.argv[2] ? process.argv[2].split(',') : Object.keys(RESEP), tmp = path.join(ROOT, process.env.YT_TMP || 'output/racik'); fs.mkdirSync(tmp, { recursive: true });
   const G = path.join(tmp, 'galeri-bahan.html');
   const bahan = new Set(BAHAN); for (const n of pilih) for (const x of RESEP[n][3] || []) bahan.add(x);
   execFileSync('node', [path.join(ROOT, 'tools/tripo/galeri-tripo.mjs'), '--klip', ['⚔angkat-bidik-tembak', ...bahan].join(','), '--out', G], { stdio: 'ignore' });
-  const b = await chromium.launch(LUNCUR), p = await b.newPage(); p.on('pageerror', e => console.log('ERR', e.message)); if (process.env.LOG) p.on('console', m => console.log('LOG', m.text()));
+  const b = await chromium.launch(LUNCUR), BUTUH = { 'rebah.js': ['usung.js'], 'parasut.js': ['usung.js'] };   // resep yang memakai alat tangan (pegang, siku bebas) dari usung.js
+  const buka = async n => { const p = await b.newPage(); p.on('pageerror', e => console.log('ERR', e.message)); if (process.env.LOG) p.on('console', m => console.log('LOG', m.text()));
   await p.goto('file://' + G); await p.waitForFunction(() => window.__siap, null, { timeout: 120000 });
   await p.addScriptTag({ content: fs.readFileSync(path.join(__dirname, 'racik/alat.js'), 'utf8') });
-  const BUTUH = { 'rebah.js': ['usung.js'], 'parasut.js': ['usung.js'] };   // resep yang memakai alat tangan (pegang, siku bebas) dari usung.js
-  for (const f of new Set(pilih.flatMap(n => [...(BUTUH[RESEP[n][0]] || []), RESEP[n][0]]))) await p.addScriptTag({ content: fs.readFileSync(path.join(__dirname, 'racik', f), 'utf8') });
-  for (const n of pilih) { const [, fn, opsi] = RESEP[n]; const r = await p.evaluate(([fn, o]) => fn.split('.').reduce((a, x) => a[x], window)(o), [fn, opsi]);
+  for (const f of [...(BUTUH[RESEP[n][0]] || []), RESEP[n][0]]) await p.addScriptTag({ content: fs.readFileSync(path.join(__dirname, 'racik', f), 'utf8') });
+  for (const f of ['../manusia.js', 'manusiakan.js']) await p.addScriptTag({ content: fs.readFileSync(path.join(__dirname, 'racik', f), 'utf8') });
+  return p; };   // satu halaman baru tiap klip: hasilnya tidak tergantung klip yang diracik sebelumnya
+  for (const n of pilih) { const [, fn, opsi] = RESEP[n], p = await buka(n); const r = await p.evaluate(([fn, o, mn]) => { const r = fn.split('.').reduce((a, x) => a[x], window)(o); return mn ? __manusiakan(r) : r; }, [fn, opsi, !process.env.TANPA_MANUSIA]);
     fs.writeFileSync(path.join(OUT, n + '.json'), JSON.stringify(padatkan(r)) + '\n');
-    console.log(n.padEnd(16), r.n + ' frame', r.dur + ' dtk', 'tungkai kurang ' + r.sisa + ' cm', r.turunMaks != null ? 'pinggul diturunkan maks ' + r.turunMaks + ' cm' : '', r.catat || ''); if (process.env.DIAG && r.diag && !r.kunci) console.log(JSON.stringify(r.diag)); if (process.env.DIAG && r.kunci) console.log(JSON.stringify(r.diag), JSON.stringify(r.langkah), JSON.stringify(r.kunci.map(x=>x.map(v=>+v.toFixed(2))))); }
+    console.log(n.padEnd(16), r.n + ' frame', r.dur + ' dtk', 'tungkai kurang ' + r.sisa + ' cm', r.turunMaks != null ? 'pinggul diturunkan maks ' + r.turunMaks + ' cm' : '', r.catat || '', r.manusia || '', r.sisaSendi ? '| SENDI ' + r.sisaSendi : ''); if (process.env.DIAG && r.diag && !r.kunci) console.log(JSON.stringify(r.diag)); if (process.env.DIAG && r.kunci) console.log(JSON.stringify(r.diag), JSON.stringify(r.langkah), JSON.stringify(r.kunci.map(x=>x.map(v=>+v.toFixed(2))))); await p.close(); }
   await b.close();
   // label galeri: resep dengan info {k, nama, catatan} dicatat di preset.json (bagian preset, dengan "racik")
   // satu baris per preset (format berkas dipertahankan): ganti baris lama, atau sisipkan sesudah klip racikan terakhir

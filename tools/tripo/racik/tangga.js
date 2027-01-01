@@ -32,7 +32,7 @@ window.__racikTangga = function (o) {
   __pilih('tripo:walk'); const durW = __dur(), lepas = {};
   { const N = Math.round(durW * FPS), y = { Left: [], Right: [] }; for (let i = 0; i < N; i++) { __set(i / FPS); for (const s of ['Left', 'Right']) y[s].push(m(A.P(B[s + 'Foot'])).y); }
     for (const s of ['Left', 'Right']) { const mn = Math.min(...y[s]); for (let i = 0; i < N; i++) if (y[s][i] < mn + .02 && y[s][(i + 1) % N] >= mn + .02) { lepas[s] = (i + 1) / FPS; break; } } }
-  const setengah = durW / 2;
+  lepas.Left = lepas.Right + durW / 4; const setengah = durW / 4;   // tripo:walk berisi dua siklus (empat langkah)
   // ---- tangga dan pijakan
   const tinggiAnak = j => naik ? j * h : (n - j) * h;   // permukaan anak ke-j (j = 0 lantai awal, n = lantai akhir)
   const zAnak = j => (j - 1) * d;                       // tepi depan anak ke-j (naik: muka anak tangga; turun: bibir anak di atasnya)

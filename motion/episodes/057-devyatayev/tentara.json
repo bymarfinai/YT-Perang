@@ -9,7 +9,7 @@
   "sad",
   "tegang"
  ],
- "klip": {
+ "gerakLama": true, "klip": {
   "sekop": [
    "tripo:shovel",
    0,

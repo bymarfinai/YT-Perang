@@ -10,7 +10,7 @@
   "tegang",
   "happy"
  ],
- "klip": {
+ "gerakLama": true, "klip": {
   "diam": [
    "tripo:idle",
    0,

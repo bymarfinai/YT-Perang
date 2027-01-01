@@ -42,8 +42,8 @@ window.__racik = window.__racik || {};
   // titik pegang di pelek setir: sudut b dari puncak (+ = ke kiri tokoh), setir diputar a
   const pegangSetir = (K, sd, b, a = 0) => { const V = K.V, c = V(...SC), n = V(...SN), e2 = V(...SE2), e1 = V(1, 0, 0), g = b + a, sg = sd === 'Left' ? 1 : -1;
     const rad = e1.clone().multiplyScalar(Math.sin(g)).add(e2.clone().multiplyScalar(Math.cos(g))), tg = e1.clone().multiplyScalar(Math.cos(g)).add(e2.clone().multiplyScalar(-Math.sin(g)));
-    const P = c.clone().addScaledVector(rad, .2).addScaledVector(n, .035).addScaledVector(rad, .02), jari = rad.clone().multiplyScalar(-.55).add(n.clone().multiplyScalar(-.75)).addScaledVector(tg, sg * .2);
-    return { P: P.addScaledVector(jari.clone().normalize(), -.065), o: { siku: [sg * .6, -1, -.3], q: K.arahTangan(sd, jari, n.clone().addScaledVector(rad, .4)) } }; };
+    const P = c.clone().addScaledVector(rad, .2).addScaledVector(n, .02).addScaledVector(rad, .032), jari = rad.clone().multiplyScalar(-.25).add(n.clone().multiplyScalar(-.9)).addScaledVector(tg, sg * .2);
+    return { P: P.addScaledVector(jari.clone().normalize(), -.065), o: { siku: [sg * .6, -1, -.3], q: K.arahTangan(sd, jari, rad.clone().addScaledVector(n, .5)) } }; };
   // tinggi pinggul duduk di jok sopir: pantat dan paha tepat di atas jok (0,79 m)
   const JOK = .79, XS = .36 + JX, ZS = -.17 + JZ;
   const JOKK = [JX + .36 - .16, JX + .36 + .16, JZ - .12 - .15, JZ - .12 + .1, JOK];   // kotak jok sopir untuk pengangkat tokoh tebal (meta.jok)
@@ -55,7 +55,7 @@ window.__racik = window.__racik || {};
   const siapJip = () => { const K = __RK.siap(); K.tanah = (x, z) => x < -.42 && x > -1.88 && z > -1.42 && z < 1 ? FL : 0; return K; };
   const tinggiDuduk = (K, F) => { let ys = JOK + .1; K.terap(K.pose('tripo:sit', 0), n => K.ATAS.test(n));
     for (let u = 0; u < 4; u++) { K.pinggul([XS, ys, ZS], 0, .26); for (const s of ['Left', 'Right']) K.kaki(s, F[s].p, { yaw: F[s].yaw || 0, a: F[s].a, lutut: [s === 'Left' ? .6 : -.55, .3, 1] });
-      ys += JOK + .004 - K.terendah(/^(Hips|LeftUpLeg|RightUpLeg)$/, pantatDiJok); } return ys; };
+      ys += JOK + .01 - K.terendah(/^(Hips|LeftUpLeg|RightUpLeg)$/, pantatDiJok); } return ys; };
   // jalur telapak: bezier kubik A → B lewat titik kendali c1, c2 ([x, y, z] pergelangan, m); tanpa kendali = angkat lurus setinggi h
   const bez = (K, A, B, c1, c2, u) => { const V = K.V, P1 = Array.isArray(c1) ? V(...c1) : A.clone().add(V(0, c1, 0)), P2 = Array.isArray(c2) ? V(...c2) : B.clone().add(V(0, c2, 0)), w = 1 - u;
     return A.clone().multiplyScalar(w * w * w).addScaledVector(P1, 3 * w * w * u).addScaledVector(P2, 3 * w * u * u).addScaledVector(B, u * u * u); };
@@ -65,24 +65,24 @@ window.__racik = window.__racik || {};
     const F0 = { Left: K.tapak('Left', lb, 0), Right: K.tapak('Right', -lb, 0) }, FD = kakiSopir(K);
     const F1 = kakiSopir(K, MASUK);   // pijakan pertama di lantai jip
     const ys = tinggiDuduk(K, FD);
-    const H = t => K.kunci([[0, 0, hy0, hz0, 0], [.8, 0, hy0, hz0, 0], [1.4, -.07, hy0 - .03, hz0, .06], [1.95, -.17, hy0 - .06, hz0 + .02, .12], [2.9, -.40, hy0 + .14, ZS + .08, .14],
+    const H = t => K.kunci([[0, 0, hy0, hz0, 0], [.8, 0, hy0, hz0, 0], [1.4, -.07, hy0 - .01, hz0 - .09, -.2], [1.8, -.225, hy0 - .01, hz0 - .07, -.12], [2.0, -.255, hy0, hz0 - .06, -.04], [2.45, -.31, hy0 + .11, hz0 - .07, .02], [2.9, -.40, hy0 + .15, ZS + .06, .1],
       [3.55, -.60, ys + .24, ZS + .02, .12], [3.875, (XS - .6) / 2, ys + .12, ZS + .01, .15], [4.15, XS, ys + .09, ZS + .01, .18], [4.65, XS, ys, ZS, .26], [DUR, XS, ys, ZS, .26]], t);
     // telapak: [t0, t1, dari, ke, angkat dari, angkat ke]
-    const jalurKaki = { Right: [[1.0, 1.9, F0.Right, F1.Right, [-.14, .9, .1], [-.5, .85, .19]], [3.6, 4.15, F1.Right, FD.Right, [-.62, .69, .245], [-1.03, .69, .245]]], Left: [[2.05, 2.95, F0.Left, F1.Left, [.04, .9, .0], [-.5, .86, .02]], [4.75, 5.25, F1.Left, FD.Left, .08, .08]] };
+    const jalurKaki = { Right: [[1.0, 1.9, F0.Right, F1.Right, [-.14, .71, .08], [-.5, .8, .19]], [3.6, 4.15, F1.Right, FD.Right, [-.62, .74, .24], [-1.05, .78, .265]]], Left: [[2.05, 2.95, F0.Left, F1.Left, [.04, .7, .0], [-.5, .83, .02]], [4.75, 5.25, F1.Left, FD.Left, .035, .035]] };
     const kakiDi = (sd, t) => { let F = F0[sd]; for (const [t0, t1, A, B, h1, h2] of jalurKaki[sd]) { if (t >= t1) { F = B; continue; } if (t > t0) { const u = K.sst(t0, t1, t); return { p: bez(K, A.p, B.p, h1, h2, u), a: K.mix(A.a || 0, B.a || 0, u), yaw: K.mix(A.yaw || 0, B.yaw || 0, K.sst(0, .55, u)), udara: true }; } break; } return { p: F.p, a: F.a, yaw: F.yaw || 0 }; };
     const duduk = t => K.sst(3.2, 4.65, t);
-    const tiang = V(.73 + JX - .05, 1.22, .42 + JZ - .06);   // tangan kanan di tiang kaca depan (sisi dalam)
+    const tiang = V(.73 + JX - .075, 1.18, .42 + JZ - .12);   // tangan kanan di tiang kaca depan (sisi dalam)
     const r = K.rekam(DUR, (T, turun) => { const t = balik ? DUR - T : T, h = H(t), wd = duduk(t);
       K.terap(K.campur(K.siklus('tripo:idle', t), K.pose('tripo:sit', 0), n => K.LENGAN.test(n) ? 0 : wd * .4, n => K.ATAS.test(n)));
-      let s = 0, ang = 0; for (let u = 0; u < 3; u++) { K.pinggul([h[0], h[1] - turun * (1 - wd) + ang, h[2]], 0, h[3]); tegakkan(K, h[3] * .6 * (1 - wd)); K.putar('Head', [1, 0, 0], -.15 * wd);
-        s = 0; for (const sd of ['Left', 'Right']) { const f = kakiDi(sd, t); const x = K.kaki(sd, f.p, { yaw: f.yaw, a: f.a, lutut: [(sd === 'Left' ? 1 : -1) * (sd === 'Left' ? .1 + .5 * wd : -.4 + .95 * K.sst(3.75, 4.15, t)), .3, 1] }); if (!f.udara) s = Math.max(s, x); }
-        if (h[0] > XS + .3) break; const lo = K.terendah(/^(Hips|LeftUpLeg|RightUpLeg)$/, pantatDiJok); if (lo >= JOK + .002) break; ang += JOK + .004 - lo; }
+      let s = 0, ang = 0; const s0 = K.ambil(); for (let u = 0; u < 3; u++) { K.terap(s0, n => K.ATAS.test(n)); K.pinggul([h[0], h[1] - turun * (1 - wd) + ang, h[2]], 0, h[3]); tegakkan(K, h[3] * .6 * (1 - wd)); K.putar('Head', [1, 0, 0], -.15 * wd);
+        s = 0; for (const sd of ['Left', 'Right']) { const f = kakiDi(sd, t); const x = K.kaki(sd, f.p, { yaw: f.yaw, a: f.a, lutut: [(sd === 'Left' ? 1 : -1) * (sd === 'Left' ? .1 + .5 * wd : -.3 - .3 * K.sst(1.5, 1.85, t) + 1.3 * K.sst(3.75, 4.15, t)), .3, 1] }); if (!f.udara) s = Math.max(s, x); }
+        if (h[0] > XS + .3) break; const lo = K.terendah(/^(Hips|LeftUpLeg|RightUpLeg)$/, pantatDiJok); if (lo >= JOK + .008) break; ang += JOK + .01 - lo; }
       K.putar('Head', [0, 1, 0], -.25 * K.sst(.6, 1.3, t) * (1 - K.sst(3.4, 4.2, t)));
       // tangan kanan: tiang kaca 0,5–3,5 dtk, lalu ke setir; tangan kiri ke setir sesudah duduk
-      const pgR = Math.min(K.sst(.45, 1.15, t), 1 - K.sst(3.3, 3.75, t)), wsR = K.sst(3.55, 4.3, t), wsL = K.sst(4.4, 5.2, t), pg = { Left: 0, Right: 0 };
-      if (pgR > 0) { const oT = { siku: [-.5, -1, -.4], q: K.arahTangan('Right', V(0, 1, .15), V(1, 0, -.3)) }, A = K.P('RightHand'); K.tangan('Right', A.lerp(tiang, K.sst(0, 1, pgR)), { ...oT, w: K.sst(0, .3, pgR) }); K.genggam('Right', .9 * pgR, .5); pg.Right = pgR; }
-      const wpL = K.sst(2.3, 3.0, t); if (wpL > 0) { const a = K.P('LeftUpLeg'), l = K.P('LeftLeg'), P = a.clone().lerp(l, .6).add(V(.02, .095, 0)), A = K.P('LeftHand');   // tangan kiri bertumpu di paha
-        K.tangan('Left', A.lerp(P, K.sst(0, 1, wpL)), { w: K.sst(0, .3, wpL), siku: [.8, -.3, -.5], q: K.arahTangan('Left', l.clone().sub(a), V(0, 1, 0)) }); pg.Left = wpL; }
+      const pgR = Math.min(K.sst(.45, 1.15, t), 1 - K.sst(3.3, 3.75, t)), wsR = K.sst(3.55, 4.3, t), wsL = K.sst(4.4, 5.2, t), pg = { Left: 1, Right: 0 };
+      if (pgR > 0) { const oT = { siku: [-.5, -1, -.4], q: K.arahTangan('Right', V(0, .3, 1), V(-1, 0, .3)) }, A = K.P('RightHand'); K.tangan('Right', A.lerp(tiang, K.sst(0, 1, pgR)), { ...oT, w: K.sst(0, .3, pgR) }); K.genggam('Right', .9 * pgR, .5); pg.Right = pgR; }
+      const wpL = K.sst(1.85, 2.7, t); if (wpL > 0) { const a = K.P('LeftUpLeg'), l = K.P('LeftLeg'), P = a.clone().lerp(l, .6).add(V(.02, .105, 0)).add(V(.07, .1, .05).multiplyScalar(Math.sin(Math.PI * K.sst(0, 1, wpL)))), A = K.P('LeftHand');   // tangan kiri bertumpu di paha
+        K.tangan('Left', A.lerp(P, K.sst(0, 1, wpL)), { w: K.sst(0, .3, wpL), siku: [.8, -.3, -.5], q: K.arahTangan('Left', l.clone().sub(a), V(0, 1, 0)) }); }
       for (const [sd, w, b] of [['Right', wsR, -1.05], ['Left', wsL, 1.05]]) if (w > 0) { const g = pegangSetir(K, sd, b), A = K.P(sd + 'Hand'), Pm = g.P.clone().add(V(0, .04, -.15));   // lewat atas-belakang pelek: tidak menyapu dasbor
         K.tangan(sd, A.lerp(Pm, K.sst(0, .6, w)).lerp(g.P, K.sst(.45, 1, w)), { ...g.o, w: K.sst(0, .3, w) }); K.genggam(sd, .85 * w, .5); pg[sd] = Math.max(pg[sd], w); }
       K.pg = pg;
