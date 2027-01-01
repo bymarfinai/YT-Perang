@@ -1,0 +1,272 @@
+{
+ "_": "061 Kapal Krait. Komando samaran nelayan (pakaian dan topi, kulit tidak digelapkan); pengawas kapal musuh seragam putih polos tanpa lambang.",
+ "kainRinci": true,
+ "mukaHidup": true,
+ "lampuTepi": true,
+ "raut": [
+  "neutral",
+  "worried",
+  "takut",
+  "shock",
+  "stern",
+  "sad",
+  "tegang"
+ ],
+ "klip": {
+  "diam": [
+   "tripo:idle",
+   0,
+   5,
+   "tegang",
+   8
+  ],
+  "toleh": [
+   "tripo:look_around",
+   0,
+   7,
+   "worried",
+   8
+  ],
+  "kemudi": [
+   "tripo:idle",
+   0,
+   5,
+   "tegang",
+   10,
+   {
+    "pegang": {
+     "tangan": [
+      0.24,
+      1.0,
+      0.46
+     ],
+     "kerja": "setir"
+    }
+   }
+  ],
+  "teropong": [
+   "tripo:idle",
+   0,
+   5,
+   "stern",
+   10,
+   {
+    "pegang": {
+     "tangan": [
+      0.085,
+      1.4,
+      0.27
+     ]
+    }
+   }
+  ],
+  "dJala": [
+   "tripo:sit",
+   1.9,
+   6.9,
+   "tegang",
+   8,
+   {
+    "duduk": {
+     "lantai": 0.0,
+     "maju": 0.42,
+     "buka": 0.13,
+     "tangan": [
+      0.12,
+      0.44,
+      0.34
+     ],
+     "sikap": [
+      1.2,
+      0.05
+     ]
+    }
+   }
+  ],
+  "dBangku": [
+   "tripo:sit",
+   1.9,
+   6.9,
+   "tegang",
+   8,
+   {
+    "duduk": {
+     "lantai": -0.115,
+     "maju": 0.38,
+     "buka": 0.08,
+     "tangan": [
+      0.1,
+      0.44,
+      0.32
+     ],
+     "sikap": [
+      1.2,
+      0.05
+     ]
+    }
+   }
+  ],
+  "dKano": [
+   "tripo:sit",
+   2.0,
+   6.8,
+   "tegang",
+   10,
+   {
+    "duduk": {
+     "lantai": 0.33,
+     "maju": 0.33,
+     "buka": 0.0,
+     "tangan": [
+      0.13,
+      0.44,
+      0.4
+     ],
+     "sikap": [
+      6.7,
+      0.05
+     ]
+    }
+   }
+  ],
+  "tiarap": [
+   "tripo:tembak_tiarap_turun",
+   0,
+   2.4,
+   "tegang",
+   12
+  ],
+  "jalan": [
+   "tripo:walk",
+   0,
+   null,
+   "stern",
+   12
+  ]
+ },
+ "orang": {
+  "b": {
+   "resep": "nelayanSamaran-2",
+   "ubah": {},
+   "klip": [
+    "dJala",
+    "dKano",
+    "tiarap",
+    "dBangku"
+   ]
+  },
+  "k": {
+   "resep": "nelayanSamaran-4",
+   "ubah": {},
+   "klip": [
+    "kemudi",
+    "diam"
+   ]
+  },
+  "c": {
+   "resep": "nelayanSamaran-3",
+   "ubah": {},
+   "klip": [
+    "diam",
+    "dKano",
+    "dBangku"
+   ]
+  },
+  "d": {
+   "resep": "nelayanSamaran-5",
+   "ubah": {},
+   "klip": [
+    "diam",
+    "toleh",
+    "dKano",
+    "dBangku"
+   ]
+  },
+  "e": {
+   "resep": "nelayanSamaran-6",
+   "ubah": {},
+   "klip": [
+    "dBangku",
+    "dKano"
+   ]
+  },
+  "f": {
+   "resep": "nelayanSamaran-7",
+   "ubah": {},
+   "klip": [
+    "dBangku",
+    "dKano"
+   ]
+  },
+  "g": {
+   "resep": "nelayanSamaran-8",
+   "ubah": {},
+   "klip": [
+    "dBangku",
+    "dKano"
+   ]
+  },
+  "j": {
+   "resep": "nelayanSamaran-1",
+   "ubah": {},
+   "klip": [
+    "dBangku"
+   ]
+  },
+  "m1": {
+   "resep": "jepang42-3",
+   "ubah": {
+    "baju": "#c4c1b2",
+    "celana": "#bdb9a8",
+    "kaos": "#c4c1b2",
+    "topi": "pet",
+    "warnaTopi": "#cfccbf",
+    "pitaTopi": "#2b2f38",
+    "ransel": null,
+    "kanvas": null
+   },
+   "klip": [
+    "teropong",
+    "diam"
+   ]
+  },
+  "m2": {
+   "resep": "jepang42-6",
+   "ubah": {
+    "baju": "#c4c1b2",
+    "celana": "#bdb9a8",
+    "kaos": "#c4c1b2",
+    "topi": "pet",
+    "warnaTopi": "#cfccbf",
+    "pitaTopi": "#2b2f38",
+    "ransel": null,
+    "kanvas": null
+   },
+   "klip": [
+    "diam",
+    "jalan"
+   ]
+  },
+  "h1": {
+   "resep": "nelayanSamaran-9",
+   "ubah": {},
+   "klip": [
+    "dBangku"
+   ]
+  },
+  "h2": {
+   "resep": "nelayanSamaran-10",
+   "ubah": {},
+   "klip": [
+    "dBangku"
+   ]
+  },
+  "h3": {
+   "resep": "nelayanSamaran-11",
+   "ubah": {},
+   "klip": [
+    "dBangku"
+   ]
+  }
+ }
+}

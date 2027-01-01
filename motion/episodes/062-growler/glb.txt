@@ -1,0 +1,6 @@
+kapal-selam-armada-42 @1024
+kapal-selam-armada-haluan-bengkok-43 @1024
+anjungan-selam-armada-44 @1024
+ruang-bawah-palka-selam-43 @1024
+kapal-pemasok-bersenjata-42 @1024
+genggam-teropong-dua @512

@@ -43,7 +43,7 @@ raih(SM, 'Left', titik, {jari, telapak, siku});     //    menyentuh atau menyang
 | `ombakH(x, z, t)` | tinggi air; kapal dan perahu ikut |
 | `alam(MD, {…})`, `AL.jejakLangkah`, `AL.kawah`, `AL.tanam` | tanah, jejak, kawah, pohon (kepala `alam.js` kalau adegannya di darat) |
 
-`kecil.js` (dari 059, belum dinilai): `bayanganPesawat()` menyapu tanah · `percikLogam(q, x, y, z)` gembok ditembak · `campurPal(a, b, k)` suasana berpindah di dalam satu adegan. Belum dimuat otomatis: salin fungsinya ke adegan.
+`kecil.js` (dari 059, belum dinilai): `bayanganPesawat()` menyapu tanah · `percikLogam(q, x, y, z)` gembok ditembak · `campurPal(a, b, k)` suasana berpindah di dalam satu adegan · `topiPelaut(jenis)` topi lepas (062) · `lipatBadan(obj, {z0, l, sudut})` badan kapal bengkok sedikit demi sedikit (062). Belum dimuat otomatis: salin fungsinya ke adegan.
 `kapal-malam.js` (dari 060, belum dinilai): `armadaSiluet({benih, n, pesan, kosong})` puluhan kapal pengangkut dari jauh, tidak ada yang bersentuhan · `berkas(dari, ke, lebar, terang, lampu)` lampu sorot di udara malam.
 `pandangan.js` (dari 068, belum dinilai): `kacaBerlubang(l, t, benih)` lubang peluru bergerigi di kaca · `selaputMata()` pandangan kabur, kelopak mata, tersapu air mata (`U.uK`, `U.uL`, `U.uB`) · `jamBensinBening()` jam bensin tembus pandang, `isi(0..1)` · `lingkaranBidik()` cincin bidik di kaca kokpit
 `kain.js` (dari 070, belum dinilai): `kain(G, k, w, rebah, arah)` kain digenggam, melayang, rebah di lantai · `remas(geo, asal, k)` kertas bertulisan diremas. Belum dimuat otomatis, salin ke adegan. Bunyinya di `racikan.py`: `kapstan`, `remas_kertas`, `gelas_beradu`.

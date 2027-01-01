@@ -63,6 +63,8 @@ def sakelar(C, t, v=.8, p=-.1, b=1): C(t, _bentur(b, 340, 18, 26, .018, 1., .5),
 def lampu_padam(C, t, v=.4, b=1): [C(t + .10 * i + .02, denting(b + i, (1500, 3300, 5200), .02), .85 * v, (0, -.3, .3)[i], .05, 'lampu padam') for i in range(3)]; C(t, nada(np.linspace(180, 38, N(.9))) * turun(.9, .45, .005), v, 0, .1, 'dengung turun')   # 043: lampu putus satu-satu, dengung listrik turun lalu mati
 # ---------- kapal dan laut ----------
 def perahu(C, a, z, v=1., b=1, rpm=lambda u: 1. + 0 * u): C(a - .05, mesin(z - a + .1, b, rpm), .55 * v, 0, .06); C(a, belah(z - a, b + 1), .55 * v, .1); C(a, laut(z - a, b + 2, 1.), .45 * v)   # 054: kapal kecil berjalan: mesin, haluan membelah air, laut
+def mesin_lawan(C, a, z, v=.6, b=1, p=0., f=420): d = z - a; C(a - .05, saring(mesin(d + .1, b), None, f), v, p, .1, 'mesin kapal lawan'); C(a, saring(coklat(d, b + 1, 95), 28) * .05, 1.1 * v, p, .1)   # 061: kapal besar diam di dekat, mesinnya menggeram pelan
+def riak_lambung(C, a, z, v=.75, b=1, jeda=.78): [C(a + .2 + jeda * i, saring(gemericik(.5, b + i, 46), 220, 3200), v * (.7 + .3 * (i % 2)), (-.35, .3)[i % 2], .06, 'riak di lambung') for i in range(int((z - a - .3) / jeda))]   # 061: air kecil menepuk lambung kayu, malam tenang
 def mesin_dari_dalam(C, a, z, v=1., b=1): C(a, saring(mesin(z - a + .1, b), None, 330), v, 0, .06)  # 045: mesin kapal didengar dari ruang dalam
 def dermaga(C, a, z, v=1., b=1): C(a, laut(z - a, b, .5), .35 * v); C(a, angin(z - a, b + 1, .2), .3 * v); [C(a + .8 + 1.7 * i, camar(b + 2 + i), .12 * v, (-1) ** i * .5, .3, 'camar') for i in range(int(max(0, z - a - .8) / 1.7) + 1)]   # 054: dermaga tenang: riak, angin, camar
 def torpedo_lepas(C, t, v=1., p=0., b=1, k=1.):  # 043: torpedo ditendang udara mampat dari tabung geladak
@@ -214,3 +216,6 @@ def gelas_beradu(C, t, v=1., p=0., b=1): C(t, denting(b, (2350, 3900, 5200, 7100
 def tabrakan_pesawat(C, t, v=1., b=30):  # 065: dua pesawat bertabrakan: suara lain disunyikan sesaat, hantaman berlapis, pelat sobek, kaca pecah
     C.redam(t - .16, .16, .35); C(t - .12, saring(der(.14, b), 300, 3000, 1) * np.linspace(0, 1, N(.14)) ** 2, .25 * v); C(t, ledak(b + 1, 1.35), 1.0 * v, 0, .22, 'tabrakan'); C(t, gedebuk(b + 2, 38, .38), .85 * v, 0, .1)
     C(t + .03, sobek(.8, b + 3), .55 * v, .3, .18, 'pelat sobek'); C(t + .05, kaca(b + 4, 1.2), .42 * v, -.3, .15, 'kaca pecah'); C(t + .10, tembus_pelat(b + 5, 9, .05), .42 * v, .2, .12)
+def desing(C, t, v=.42, p=0., b=1): C(t, saring(lintas(b, .5, 5, 300, 170, .4), 300, 5200), v, p, .1, 'peluru lewat')   # 062: satu peluru mendesing lewat dekat telinga
+def besi(C, t, v=.6, p=0., b=1): C(t, tembus_pelat(b, 1), v, p, .12, 'kena besi'); C(t, denting(b + 1, (640 + 40 * (b % 5), 1500, 2700), .10), .5 * v, p, .15)   # 062: satu peluru kena besi kapal, pelatnya berdenting
+def topi_jatuh(C, t, v=.8, p=0., b=1): C(t, gedebuk(b, 105, .06), v, p, .15, 'topi jatuh'); C(t + .03, seret(.6, b + 1, 'kayu', .2), .44 * v, p, .1)   # 062: topi jatuh ke geladak kayu lalu meluncur sebentar
