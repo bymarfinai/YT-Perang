@@ -1,0 +1,201 @@
+{
+ "skala": 1,
+ "sidik": "e634e79ccbdd1ec5fac54d28e969ca84c4523eec6a26159197d94bec9fa12454",
+ "adegan": [
+  {
+   "ad": "1 tembak",
+   "orang": "sk",
+   "gerak": "setir",
+   "ok": true,
+   "x": -0.018,
+   "y": 0.15,
+   "z": -0.133,
+   "ry": 0,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {
+    "kanan": 0,
+    "kiri": 0
+   }
+  },
+  {
+   "ad": "2 kabur",
+   "orang": "sk",
+   "gerak": "setir",
+   "ok": true,
+   "x": -0.027,
+   "y": 0.15,
+   "z": -0.03,
+   "ry": 0,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {
+    "kanan": 0.01076012440735219,
+    "kiri": 0
+   }
+  },
+  {
+   "ad": "4 lumpuh",
+   "orang": "sk",
+   "gerak": "setir",
+   "ok": true,
+   "x": -0.018,
+   "y": 0.15,
+   "z": -0.133,
+   "ry": 0,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {
+    "kanan": 0,
+    "kiri": 0
+   }
+  },
+  {
+   "ad": "5 bensin",
+   "orang": "sk",
+   "gerak": "lumpuh",
+   "ok": true,
+   "x": 0,
+   "y": 0.15,
+   "z": -0.082,
+   "ry": 0,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {
+    "kanan": 0
+   }
+  },
+  {
+   "ad": "7 sakai",
+   "orang": "sk",
+   "gerak": "setir",
+   "ok": true,
+   "x": -0.018,
+   "y": 1.33,
+   "z": -0.497,
+   "ry": 0,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {}
+  },
+  {
+   "ad": "7 sakai",
+   "orang": "wm",
+   "gerak": "setir",
+   "ok": true,
+   "x": 19.982,
+   "y": 1.33,
+   "z": -0.497,
+   "ry": 0,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {}
+  },
+  {
+   "ad": "9 bomber",
+   "orang": "ga",
+   "gerak": "mg",
+   "ok": true,
+   "x": 0,
+   "y": 1.86,
+   "z": -1.387,
+   "ry": 3.142,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {
+    "kanan": 0,
+    "kiri": 0
+   }
+  },
+  {
+   "ad": "10 arah",
+   "orang": "ga",
+   "gerak": "mg",
+   "ok": true,
+   "x": 0,
+   "y": 1.86,
+   "z": -1.387,
+   "ry": 3.142,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {
+    "kanan": 0,
+    "kiri": 0
+   }
+  },
+  {
+   "ad": "10 arah",
+   "orang": "gb",
+   "gerak": "mg",
+   "ok": true,
+   "x": 20,
+   "y": 1.86,
+   "z": -1.387,
+   "ry": 3.142,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {
+    "kanan": 0,
+    "kiri": 0
+   }
+  },
+  {
+   "ad": "11 kaca",
+   "orang": "sk",
+   "gerak": "setir",
+   "ok": true,
+   "x": 0,
+   "y": 0.15,
+   "z": -0.134,
+   "ry": 0,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {
+    "kanan": 0,
+    "kiri": 0
+   }
+  },
+  {
+   "ad": "13 gelap",
+   "orang": "sk",
+   "gerak": "lumpuh",
+   "ok": true,
+   "x": 0,
+   "y": 0.15,
+   "z": -0.082,
+   "ry": 0,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {
+    "kanan": 0
+   }
+  },
+  {
+   "ad": "15 ragu",
+   "orang": "sk",
+   "gerak": "lumpuh",
+   "ok": true,
+   "x": 0,
+   "y": 0.15,
+   "z": -0.082,
+   "ry": 0,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {
+    "kanan": 0
+   }
+  }
+ ]
+}

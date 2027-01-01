@@ -1,0 +1,13 @@
+/* ============ [kit] PENGEPUNG: lautan orang kecil untuk dilihat dari jauh atau dari atas (asal: 069 lautan, jembatan, tutup) ============
+   Satu InstancedMesh = satu kali gambar, jadi 3.000 orang tetap ringan. Bentuknya kasar: jangan dekat kamera (di bawah sekitar 15 m pakai tentara stok).
+     const K = lautanOrang(3000, {baju, celana, topi, kulit}); DUNIA.add(K.mesh);
+     K.susun(w, i => [x, y, z, hadap, miring] | null, {s, n})     tiap frame; null = orang itu tidak digambar; s = perbesaran (1,2-1,7 kalau kamera sangat tinggi)
+   Supaya tidak dikira pohon dari atas: matahari tinggi (bayangan pendek), warna baju beda dari tanah, regu 12 orang berbaris, kamera miring sekitar 20 derajat dari tegak lurus. */
+function lautanOrang(N, {baju = '#8a5a3c', celana = '#54402e', topi = '#4a3a28', kulit = '#7a5a44', senapan = '#3a2c20'} = {}) {
+  const kot = (w, h, d, x, y, z, rx = 0) => { const g = new THREE.BoxGeometry(w, h, d); g.rotateX(rx); g.translate(x, y, z); return g; }, bl = new THREE.SphereGeometry(.13, 8, 6), hl = new THREE.SphereGeometry(.165, 9, 4, 0, 6.3, 0, 1.6), bd = new THREE.CylinderGeometry(.20, .16, .62, 7); bl.translate(0, 1.55, 0); hl.translate(0, 1.58, 0); bd.translate(0, 1.10, 0);
+  const L = [[kot(.15, .80, .17, -.10, .40, .14, -.3), celana], [kot(.15, .80, .17, .10, .40, -.12, .3), celana], [bd, baju], [kot(.11, .11, .5, -.17, 1.18, .24), baju], [kot(.11, .11, .4, .17, 1.12, .2), baju], [kot(.04, .06, .95, 0, 1.17, .5), senapan], [bl, kulit], [hl, topi]], P = [], M = [], W = [], I = []; let a = 0;
+  L.forEach(([g, c]) => { const p = g.attributes.position, n = g.attributes.normal, q = C(c); for (let i = 0; i < p.count; i++) { P.push(p.getX(i), p.getY(i), p.getZ(i)); M.push(n.getX(i), n.getY(i), n.getZ(i)); W.push(q.r, q.g, q.b); } for (let i = 0; i < g.index.count; i++) I.push(g.index.getX(i) + a); a += p.count; });
+  const G = new THREE.BufferGeometry(); G.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); G.setAttribute('normal', new THREE.Float32BufferAttribute(M, 3)); G.setAttribute('color', new THREE.Float32BufferAttribute(W, 3)); G.setIndex(I);
+  const mesh = new THREE.InstancedMesh(G, new THREE.MeshStandardMaterial({vertexColors: true, roughness: .9}), N), o = new THREE.Object3D(); mesh.frustumCulled = false; mesh.castShadow = mesh.receiveShadow = true;
+  return {mesh, susun(w, f, {s = 1, n = N} = {}) { let k = 0; for (let i = 0; i < n; i++) { const p = f(i); if (!p) continue; o.position.set(p[0], p[1], p[2]); o.rotation.set(p[4] || 0, p[3] || 0, 0); o.scale.setScalar(s); o.updateMatrix(); mesh.setMatrixAt(k++, o.matrix); } mesh.count = k; mesh.visible = k > 0; mesh.instanceMatrix.needsUpdate = true; }};
+}

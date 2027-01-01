@@ -460,6 +460,42 @@ Paket 1 dari `docs/GERAK-060-077.md`. Resep `tools/tripo/racik/usung.js`, kelomp
 - `uji-gerak.cjs` di tokoh 1: 21 dari 24 lulus. Tiga yang ditandai (`tarik_rakit_b`, `tarik_celah_b`, `angkat_perahu_c`) karena galeri itu menganggap lantai di nol, sedangkan orangnya di air atau telentang.
 - `uji-racik.cjs` sekarang melewati titik kulit yang tidak dipakai segitiga mana pun (ransel dan helm yang sudah dilepas dari tokoh, tidak terlihat). Batasnya tidak diubah; 78 klip racikan lama di tokoh 1 hasilnya sama sebelum dan sesudah.
 
+### Kelompok 10: tiarap dan ruang sempit (31 Des 2026, **disetujui user sebagai stok**)
+Paket 2 dari `docs/GERAK-060-077.md`. Resep `tools/tripo/racik/rebah.js`, kelompok galeri `rebah`. Satu orang per klip, pinggul di titik asal, kepala ke +z. Benda ada di `meta.benda`; di adegan, pasang aset seukuran di titik yang sama.
+
+| Gerak | Naskah | Isi |
+|---|---|---|
+| `tembak_tiarap` (siklus 2 dtk) → `tembak_tiarap_turun` (2,4 dtk) | 061 | dua rentetan senapan mesin ringan berkaki dua lewat celah papan; lalu popor turun, lengan kiri dilipat di atasnya, dahi turun ke lengan |
+| `merayap_celah` (siklus 1,5 dtk, 18 cm per putaran) | 064 | merayap rata, siku dan lutut bergantian, seluruh badan di bawah 60 cm |
+| `sembunyi_diam` (siklus 4 dtk), `sembunyi_menoleh` (3,4 dtk) | 073, 077 | tiarap, radio ditekan ke dada, tangan kiri di tanah; menoleh ke kiri lalu kanan |
+| `sembunyi_angkat` (1,2 dtk) → `sembunyi_bisik` (siklus 4 dtk) → `sembunyi_turun` (1,2 dtk) | 073, 077 | radio dibawa ke mulut, tangan kiri menutupi mulut, berbisik, lalu kembali ke dada. Awal dan akhirnya sama dengan `sembunyi_diam` |
+| `bertahan_rel` (siklus 4 dtk) | 062 | setengah rebah, tangan kiri memegang rel, tangan kanan menekan perut, sesekali mengencang |
+
+- **Celah papan** di `tembak_tiarap`: tinggi 12–30 cm dari lantai, di z = 1,24 m. Laras 21 cm di atas lantai.
+- **Rel** di `bertahan_rel`: yang dipegang rel tengah (tinggi 52 cm, 40 cm di kiri badan), bukan rel atas setinggi pinggang (95 cm), karena lengan tokoh cuma 40 cm. Lengannya memegang, tidak melingkar.
+- Muka diatur lewat `raut`: mata terpejam (073-4), dahi berkerut (073-6), dan mulut berbisik tidak ada di klipnya.
+- Uji `uji-racik.cjs` di 9 tokoh (0, 1, 2, 3, 4, 59, 66, 74, 99): semua lulus kecuali tokoh 74 (astronot, helm besar), 5 dari 9: `tembak_tiarap_turun` 1,7 cm dan `sembunyi_angkat`/`_bisik`/`_turun` 1,6–1,9 cm, benda masuk helm. Jangan pakai tokoh berhelm tertutup untuk berbisik.
+- `uji-gerak.cjs` di tokoh 1: 5 dari 9 lulus; empat yang ditandai (`tembak_tiarap_turun`, `sembunyi_angkat`, `_bisik`, `_turun`) karena tangan menyentuh muka, memang ceritanya (`sentuhDiri: ['kepala']`).
+- **Yang perlu dihindari kamera:** tangan kiri kurang sampai sekitar 4 cm ke mulut waktu berbisik, jadi dari kiri depan ada sela di antara dua tangan; paling rapat dari kanan depan. Dari depan lurus, papan `tembak_tiarap` menutupi muka.
+
+### Kelompok 11: parasut (31 Des 2026, **disetujui user sebagai stok**)
+Paket 3 dari `docs/GERAK-060-077.md`. Resep `tools/tripo/racik/parasut.js`, kelompok galeri `parasut`. Titik asal = lantai di bawah pinggul waktu diam, tokoh menghadap +z. Benda ada di `meta.benda`.
+
+| Gerak | Naskah | Isi |
+|---|---|---|
+| `gantung_parasut` (siklus 3 dtk) | 063, 073, 077 | badan menggantung dan berayun, dua tangan di tali bahu, kaki lepas |
+| `gantung_derek` (siklus 3 dtk) | 063 | dua tangan memeluk tali derek di depan dada, sabuk angkat di bawah ketiak |
+| `lompat_pintu` (2 dtk) | 065 | merunduk di ambang, tangan kanan di kusen, melangkah keluar (lepas dari lantai di 1,08 dtk), jatuh meringkuk |
+| `lepas_parasut` (2,8 dtk) → `tripo:run` | 077 | dua tangan di gesper dada, tali didorong lepas dari bahu (1,0–1,35 dtk), lalu mulai lari (dari 1,5 dtk) |
+
+- **Tinggi:** di dua klip menggantung, telapak sekitar 55 cm di atas titik asal. Adegan yang menurunkan atau menarik badannya.
+- **Tali parasut:** dua tali keluar dari bahu, di x ±16 cm dan 1,77 m di atas titik asal, tempat tali kit `DARURAT.parasut()` bertemu. Ayunannya berporos 5,8 m di atas titik asal; kubahnya harus ikut berayun di adegan.
+- **Pintu:** bukaannya 86 cm × 1,6 m, tepi lantai di z = 0,16 m. Badan jatuh bebas sekitar 4 m sampai akhir klip. Angin yang menyeret badan ke belakang pesawat ditambahkan di adegan.
+- **Racik ulang:** hasilnya sedikit terpengaruh klip lain di perintah yang sama (sampai 0,8 cm). Supaya persis sama dengan versi yang disetujui: `gantung_parasut` dan `gantung_derek` sendiri-sendiri, lalu `lompat_pintu,lepas_parasut` dalam satu perintah.
+- `lepas_parasut`: yang jatuh cuma tali bahu; tali badan milik tokoh penerbang jet tetap terpasang. Kubah yang tergeletak dipasang di adegan.
+- Uji `uji-racik.cjs` di 9 tokoh: 35 dari 36 lulus. Yang gagal tokoh 74 (astronot) di `gantung_parasut`: tangan masuk helm 3,9 cm. Lima penerbang jet (`penerbangJet67`, `-2`, `-lepas`, `penerbangJet95`, `-lepas`), pemakai utamanya, lulus di keempat gerak.
+- `uji-gerak.cjs` di tokoh 1: 3 dari 4 lulus; `lompat_pintu` ditandai karena galeri itu menganggap lantai ada di mana-mana, sedangkan badannya jatuh ke bawah lantai.
+
 ## Urutan per frame
 ```js
 const GL = YTGerakLapis, R = GL.rig(THREE, model);
