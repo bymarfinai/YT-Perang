@@ -1,6 +1,6 @@
-# 070: revisi 1 selesai (31 Des 2026), menunggu nilai user
+# 070: digabung ke `main` (1 Jan 2027, permintaan user), belum diberi nilai
 
-Branch `claude/charming-darwin-1hrz96`, belum masuk `main`. Pratinjau privat revisi 1: https://claude.ai/artifact/2WVx4fwFYUyvSboVQaTmJt (sebelum revisi: https://claude.ai/artifact/BJx2fnmpEaG9EJpXgQkQ1P)
+Branch `claude/charming-darwin-1hrz96`, sudah di `main`. Pratinjau privat revisi 1: https://claude.ai/artifact/2WVx4fwFYUyvSboVQaTmJt (sebelum revisi: https://claude.ai/artifact/BJx2fnmpEaG9EJpXgQkQ1P)
 Baca: `motion/PANDUAN.md`, berkas ini, `rencana.md`. Container baru: PANDUAN §1, `motion/tools/siapkan.sh 070-tujuh-provinsi`, `python3 motion/tools/ep-urai.py 070-tujuh-provinsi`.
 
 ## Sudah
