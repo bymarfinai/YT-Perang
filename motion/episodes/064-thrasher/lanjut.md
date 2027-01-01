@@ -1,6 +1,6 @@
-# 064: Tahap 2 selesai (31 Des 2026), menunggu jawaban user atas pratinjau
+# 064: digabung ke `main` (1 Jan 2027, atas permintaan user), belum diberi nilai
 
-Branch `claude/blissful-clarke-3121gb`. Belum di `main`; penggabungan hanya kalau user meminta.
+Dikerjakan di branch `claude/blissful-clarke-3121gb`, sekarang sudah di `main`.
 Pratinjau 2 (terbaru, privat): https://claude.ai/artifact/K6u9YgrT7qSqZWWUZqPJnV (slug 92975a07-76fb-4d1e-a48b-7d7b6fa6ce62). Pratinjau 1, sebelum enam LEMAH dibetulkan: https://claude.ai/artifact/DwRzvuBpRwBbcCBCun1G3H. Jangan diterbitkan ulang sebelum user setuju.
 Container baru: PANDUAN §1, `motion/tools/siapkan.sh 064-thrasher`, `python3 motion/tools/ep-urai.py 064-thrasher`.
 

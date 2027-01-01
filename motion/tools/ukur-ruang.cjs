@@ -19,7 +19,7 @@ const K = path.join(R, 'output/mf', EP), RJ = path.join(R, 'motion/episodes', EP
 const mulai = Date.now(), J = JSON.parse(fs.readFileSync(RJ)), THREE = (() => { const m = { exports: {} }; new Function('module', 'exports', fs.readFileSync(path.join(K, 'three.min.js'), 'utf8'))(m, m.exports); return m.exports; })();
 /* kit yang sama dengan videonya, tanpa layar */
 const kit = f => fs.readFileSync(path.join(R, 'motion/kit', f), 'utf8'), DUNIA = new THREE.Group(), KT = new Function('THREE', 'window', 'DUNIA', `"use strict"; const FORMA_ANTRE = [], TANAH = () => 0, T_NOW = 0, PI = Math.PI, clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), lerp = (a, b, k) => a + (b - a) * k, hash = n => { const s = Math.sin(n * 127.1) * 43758.5453; return s - Math.floor(s); }, V3 = (...a) => new THREE.Vector3(...a), formaAktor = () => new THREE.Group(); class Image {}\n${kit('tentara.js')}\n${kit('raih.js')}\nreturn {tentara, RAIH, paket: _paketTentara};`);
-const W = {}; new Function('window', fs.readFileSync(path.join(K, 'tentara-data.js'), 'utf8'))(W); for (const d of Object.values(W.__TENTARA || {})) if (d.muka) d.muka.hidup = 0;   /* muka hidup butuh kanvas; ukuran badannya sama */
+const W = {}; new Function('window', fs.readFileSync(path.join(K, 'tentara-data.js'), 'utf8'))(W); for (const d of Object.values(W.__TENTARA || {})) { if (d.muka) delete d.muka.hidup; delete d.tepi; }   /* muka hidup dan lampu tepi butuh layar (YTMukaTripo, kanvas); ukuran badan tidak terpengaruh */
 const { tentara, RAIH, paket } = KT(THREE, W, DUNIA);
 const v3 = a => new THREE.Vector3(...a), RAD = Math.PI / 180;
 /* ---- tebal daging tiap ruas, dari jaring orangnya sendiri (cara yang sama dengan cek-tembus.cjs) ---- */

@@ -1,0 +1,18 @@
+{"adegan": [
+ {"ad": "3 tiang", "orang": "sm", "gerak": "tali", "tempat": "tiang-bendera-kapal-33", "tanpa": ["r_kain"], "dekat": [0.74, 0.14], "hadap": -78, "geser": 0.25, "putar": 12, "kanan": {"titik": [0.348, 1.4, 0.042], "sumbu": [0.1, 1, 0], "tebal": 0.012}},
+ {"ad": "4 tanya", "orang": "sm", "gerak": "tali", "tempat": "tiang-bendera-kapal-33", "tanpa": ["r_kain"], "dekat": [0.74, 0.14], "hadap": -78, "geser": 0.25, "putar": 12, "kanan": {"titik": [0.348, 1.4, 0.042], "sumbu": [0.1, 1, 0], "tebal": 0.012}},
+ {"ad": "4 tanya", "orang": "b1", "gerak": "diam", "tempat": "tiang-bendera-kapal-33", "tanpa": ["r_kain"], "dekat": [1.65, 0.75], "hadap": -120, "geser": 0.4},
+ {"ad": "4 tanya", "orang": "b2", "gerak": "diam", "tempat": "tiang-bendera-kapal-33", "tanpa": ["r_kain"], "dekat": [1.6, -0.6], "hadap": -70, "geser": 0.4},
+ {"ad": "7 kertas", "orang": "sm", "gerak": "diam", "tempat": "ruang-awak-kapal-10", "dekat": [0.1, 2.72], "hadap": 0, "geser": 0.2},
+ {"ad": "7 kertas", "orang": "b1", "gerak": "diam", "tempat": "ruang-awak-kapal-10", "dekat": [-0.55, 2.55], "hadap": 8, "geser": 0.3},
+ {"ad": "7 kertas", "orang": "b2", "gerak": "diam", "tempat": "ruang-awak-kapal-10", "dekat": [0.75, 2.5], "hadap": -10, "geser": 0.3},
+ {"ad": "7 kertas", "orang": "b3", "gerak": "diam", "tempat": "ruang-awak-kapal-10", "dekat": [-0.22, 1.95], "hadap": 0, "geser": 0.3},
+ {"ad": "7 kertas", "orang": "b4", "gerak": "diam", "tempat": "ruang-awak-kapal-10", "dekat": [0.48, 1.9], "hadap": -5, "geser": 0.3},
+ {"ad": "9 kapstan", "orang": "sm", "gerak": "dorong", "tempat": "kapstan-jangkar-10", "dekat": [1.5, 0.45], "hadap": 180, "geser": 0.35, "putar": 30, "kanan": {"titik": [1.75, 1.01, 0], "sumbu": [-1, 0, 0], "tebal": 0.035}, "kiri": {"titik": [1.25, 1.01, 0], "sumbu": [1, 0, 0], "tebal": 0.035}},
+ {"ad": "9 kapstan", "orang": "b1", "gerak": "dorong", "tempat": "kapstan-jangkar-10", "dekat": [-1.5, -0.45], "hadap": 0, "geser": 0.35, "putar": 30, "kanan": {"titik": [-1.75, 1.01, 0], "sumbu": [1, 0, 0], "tebal": 0.035}, "kiri": {"titik": [-1.25, 1.01, 0], "sumbu": [-1, 0, 0], "tebal": 0.035}},
+ {"ad": "10 morse", "orang": "sm", "gerak": "morse", "tempat": [{"kunci": "perabot-meja-tes-1940", "ry": 180}, {"kunci": "barang-kunci-morse", "x": -0.12, "y": 0.755, "z": 0.12, "ry": 180}], "dekat": [0, -0.5], "hadap": 0, "lantai": 0, "geser": 0.25, "kanan": {"titik": [-0.12, 0.85, 0.05], "telapak": [0, -1, 0], "jari": [0, 0, 1]}},
+ {"ad": "11 kemudi", "orang": "sm", "gerak": "kemudi", "tempat": "ruang-kapal-anjungan-42", "tanpa": ["r_bukab"], "dekat": [0, -0.2], "hadap": 0, "geser": 0.3, "kanan": {"titik": [-0.36, 1.2, 0.35], "sumbu": [0.45, 0.89, 0], "tebal": 0.022}, "kiri": {"titik": [0.36, 1.2, 0.35], "sumbu": [-0.45, 0.89, 0], "tebal": 0.022}},
+ {"ad": "11 kemudi", "orang": "b1", "gerak": "diam", "tempat": "ruang-kapal-anjungan-42", "tanpa": ["r_bukab"], "dekat": [-0.85, -0.85], "hadap": 25, "geser": 0.4},
+ {"ad": "11 kemudi", "orang": "b2", "gerak": "diam", "tempat": "ruang-kapal-anjungan-42", "tanpa": ["r_bukab"], "dekat": [0.85, -0.95], "hadap": -20, "geser": 0.4},
+ {"ad": "16 akhir", "orang": "sm", "gerak": "tali", "tempat": "tiang-bendera-kapal-33", "tanpa": ["r_kain"], "dekat": [0.74, 0.14], "hadap": -78, "geser": 0.25, "putar": 12, "kanan": {"titik": [0.348, 1.4, 0.042], "sumbu": [0.1, 1, 0], "tebal": 0.012}}
+]}
