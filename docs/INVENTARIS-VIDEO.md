@@ -4,14 +4,15 @@ Didata 30 Des 2026 dari `main` (`e79f312`), cabang episode, riwayat sesi cloud, 
 
 | Status | Jumlah | Episode |
 |---|---:|---|
-| Siap upload | 20 | 039, 041–059 (055 jadi dua video, jadi 21 MP4) |
-| MP4 jadi, 060–070 | 11 | dirender dari `main` dan lolos cek teknis 1 Jan 2027, dikirim ke user di chat inventaris; belum ditonton dan belum dinilai |
+| Siap upload | 31 | 039, 041–070 (055 jadi dua video, jadi 32 MP4). MP4 semuanya sudah dirender. 060–070 sudah diunduh user, menurut keterangannya di chat inventaris |
 | Baru naskah | 7 | 071–077 |
 | Arsip | 39 | 001–038 dan 040, keputusan user 30 Des 2026: tidak dipakai lagi |
 | Sudah tayang | tidak ketahuan | tidak ada catatan upload di repo maupun di sesi yang terbaca |
 
 ## Pembaruan 1 Jan 2027: 060–070
-Dicek sekitar 10:10 UTC dari `main` (`5d1fe2f2`), cabang, dan chat tiap episode. Semuanya GAGAL 0 menurut catatan gerbangnya, MP4 belum ada.
+Dicek sekitar 10:10 UTC dari `main` (`5d1fe2f2`), cabang, dan chat tiap episode. Semuanya GAGAL 0 menurut catatan gerbangnya; waktu itu MP4 belum ada.
+
+- **Dirender dan diunduh:** 11 MP4 dirender dari `main` pada 1 Jan 2027 (1080×1920, lolos cek teknis), dikirim di chat inventaris, lalu diunduh user. Puncak suara 070 diturunkan sesudah render (tadinya +0,7 dBFS), gambarnya sama. Nilai angka belum ada. Render ulang 070 harus mengulang penurunan suara itu.
 
 - **Siap render (11, sesudah 061, 062, dan 066 ikut digabung):** yang lebih dulu di `main`: 060, 063, 064, 065, 067, 068, 069, 070. Sudah di `main`; user: "udh gua cek semua itu gua yg suruh ke main". 068 sekarang 48,4 dtk, 15 adegan, LEMAH 1. Enam yang dicoba (060, 063, 064, 065, 067, 068) bisa dirakit dari `main`; 069 dan 070 belum dicoba.
 - **061 dan 062:** digabung ke `main` 1 Jan 2027 atas permintaan user, jadi ikut siap render. Keduanya bisa dirakit dari hasil gabungan, 8 gambar contoh per episode utuh.
