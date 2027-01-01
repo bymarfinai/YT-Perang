@@ -2,8 +2,8 @@
 
 Dibuat dari nol; versi 066 lama tidak dibuka. Rencana per adegan, kamera, dan orang: `rencana.md`. Lanjutannya: `lanjut.md`.
 
-- Narator dipotong sesudah "And it's empty." (pilihan user): bendera putih dan epilog dilepas, ending menggantung.
-- Benda pengikat: peluru. Barisan 10 peluru di atas layar turun 10 → 6 → 3 → 0, lalu senapan musuh ternyata juga kosong.
+- Narator dipotong sesudah "he pulls the trigger." (user, 1 Jan 2027: "sampai adegan 17 aja"): bendera putih dan epilog dilepas. Ending menggantung di jari yang menekan pelatuk, tanpa bunyi klik.
+- Benda pengikat: peluru. Barisan 10 peluru di atas layar turun 10 → 6 → 3 → 0, lalu senapan musuh yang isinya tidak diketahui.
 - Warna: siang salju pucat = bertahan, senja = kalah. Perpindahannya terjadi di dalam adegan 11.
 - Gerak lambat satu kali: pelatuk (adegan 17).
 

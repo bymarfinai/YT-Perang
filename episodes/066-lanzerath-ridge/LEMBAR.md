@@ -10,7 +10,7 @@ Semua bahan episode ini mulai dari sini. Aturannya di `motion/PANDUAN.md`.
 | Naskah penuh dan papan awal | `docs/NASKAH-063-070.md` bagian 066 |
 | Cek fakta | bagian "Catatan fakta" di bawah |
 
-**Panjang (sudah diputuskan user, 31 Des 2026):** sekitar 50 detik, berhenti menggantung di "And it's empty.". Bagian bendera putih dan epilog dilepas. Suara 48,1 detik, video sekitar 51,5 detik.
+**Panjang (diputuskan user, 1 Jan 2027: "sampai adegan 17 aja"):** berhenti menggantung di "he pulls the trigger.". Kalimat "And it's empty.", bendera putih, dan epilog dilepas. Suara 45 detik, video 48,3 detik.
 
 ## Catatan khusus
 - Jam yang habis: peluru, dari subuh sampai senja. Gerak lambat satu kali, di jeda sesudah "he pulls the trigger."

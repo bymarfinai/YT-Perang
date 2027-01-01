@@ -223,7 +223,8 @@
     "lari",
     "endap",
     "bidik"
-   ]
+   ],
+   "warnaTitik": "motif"
   },
   "g2": {
    "resep": "penerjunJerman44-2",
@@ -236,7 +237,8 @@
     "lari",
     "endap",
     "bidik"
-   ]
+   ],
+   "warnaTitik": "motif"
   },
   "g3": {
    "resep": "penerjunJerman44-4",
@@ -249,7 +251,8 @@
     "lari",
     "endap",
     "bidik"
-   ]
+   ],
+   "warnaTitik": "motif"
   }
  }
 }
