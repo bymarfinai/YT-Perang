@@ -1,0 +1,13 @@
+kapal-perusak-biru-44
+kapal-tempur-cepat-43
+tabung-torpedo-lima-42
+torpedo-perusak-amerika-38
+bilik-pendorong-torpedo-42
+lampu-isyarat-42
+ruang-kapal-anjungan-42
+isi-radio @512
+genggam-teropong-dua @512
+geladak-tempur-pagar-43
+kursi-roda-kayu-41 @512
+peta-atlantik-43
+perabot-kursi @512
