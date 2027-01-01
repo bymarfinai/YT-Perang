@@ -1,0 +1,191 @@
+{
+ "_": "sk = Saburo Sakai (penerbang, tanpa lambang), wm = kawan terbangnya, ga dan gb = penembak belakang pengebom. node tools/tripo/panggang-tokoh.cjs 068-saburo-sakai",
+ "kainRinci": true,
+ "mukaHidup": true,
+ "lampuTepi": true,
+ "raut": [
+  "neutral",
+  "worried",
+  "takut",
+  "shock",
+  "stern",
+  "sad",
+  "tegang",
+  "sakit"
+ ],
+ "klip": {
+  "setir": [
+   "tripo:sit",
+   0,
+   1.9,
+   "stern",
+   10,
+   {
+    "duduk": {
+     "lantai": 0.41,
+     "maju": 0.48,
+     "tangan": [
+      0.05,
+      0.1,
+      0.36
+     ],
+     "tanganLeft": [
+      0.34,
+      0.41,
+      0.37
+     ],
+     "tanganRight": [
+      0.035,
+      0.1,
+      0.35
+     ]
+    }
+   }
+  ],
+  "lumpuh": [
+   "tripo:sit",
+   0,
+   1.9,
+   "sakit",
+   10,
+   {
+    "duduk": {
+     "lantai": 0.41,
+     "maju": 0.48,
+     "tangan": [
+      0.05,
+      0.1,
+      0.36
+     ],
+     "tanganLeft": [
+      0.15,
+      0.1,
+      0.2
+     ],
+     "tanganRight": [
+      0.035,
+      0.1,
+      0.35
+     ]
+    }
+   }
+  ],
+  "mg": [
+   "tripo:sit",
+   0,
+   1.9,
+   "stern",
+   10,
+   {
+    "duduk": {
+     "lantai": 0.4,
+     "maju": 0.3,
+     "tangan": [
+      0.07,
+      0.6,
+      0.4
+     ]
+    }
+   }
+  ]
+ },
+ "orang": {
+  "sk": {
+   "resep": "penerbang",
+   "ubah": {
+    "kumis": null,
+    "kacamata": null,
+    "kulit": "#e6bd94",
+    "rambut": "#17120f",
+    "baju": "#6a4a2c",
+    "warnaTopi": "#5b3a22",
+    "celana": "#6b5a3a",
+    "wajah": {
+     "iris": "#3a2415",
+     "hidung": [
+      1,
+      1,
+      1
+     ],
+     "luka": 0
+    }
+   },
+   "klip": [
+    "setir",
+    "lumpuh"
+   ]
+  },
+  "wm": {
+   "resep": "penerbang",
+   "ubah": {
+    "kumis": null,
+    "kacamata": null,
+    "kulit": "#dcae82",
+    "rambut": "#1a1512",
+    "baju": "#5a4028",
+    "warnaTopi": "#4a3020",
+    "celana": "#5f5138",
+    "wajah": {
+     "iris": "#3a2415",
+     "hidung": [
+      1,
+      1,
+      1
+     ],
+     "luka": 0
+    }
+   },
+   "klip": [
+    "setir"
+   ]
+  },
+  "ga": {
+   "resep": "penerbang",
+   "ubah": {
+    "kumis": null,
+    "kulit": "#edc0a0",
+    "rambut": "#8a5a34",
+    "baju": "#8a7a52",
+    "warnaTopi": "#c8b48a",
+    "celana": "#7d7350",
+    "kacamata": null,
+    "wajah": {
+     "iris": "#4a7391",
+     "hidung": [
+      1,
+      1,
+      1
+     ],
+     "luka": 0
+    }
+   },
+   "klip": [
+    "mg"
+   ]
+  },
+  "gb": {
+   "resep": "penerbang",
+   "ubah": {
+    "kumis": null,
+    "kulit": "#c98f63",
+    "rambut": "#2a1c14",
+    "baju": "#7a6c46",
+    "warnaTopi": "#a8926a",
+    "celana": "#7d7350",
+    "kacamata": null,
+    "wajah": {
+     "iris": "#4a3222",
+     "hidung": [
+      1,
+      1,
+      1
+     ],
+     "luka": 0
+    }
+   },
+   "klip": [
+    "mg"
+   ]
+  }
+ }
+}

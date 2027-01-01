@@ -1,4 +1,4 @@
-# 063 Pardo's Push: Tahap 2 selesai (31 Des 2026), menunggu penilaian user
+# 063 Pardo's Push: selesai dengan revisi 1, digabung ke `main` (1 Jan 2027, permintaan user)
 
 Branch `claude/zealous-ritchie-g0mdx5`. 50 detik, 18 adegan. Pratinjau 1 (privat): https://claude.ai/artifact/DP1Zm3qqvuVoUaN5YsmXWj. Revisi hanya kalau user meminta.
 Container baru: PANDUAN §1, `motion/tools/siapkan.sh 063-pardos-push`, `python3 motion/tools/ep-urai.py 063-pardos-push`.
