@@ -82,7 +82,7 @@ window.__racik = window.__racik || {};
   const dudukPeti = (K, SH, zs) => { const lb = K.lebarKaki * .95, F = { Left: K.tapak('Left', lb + .02, .05), Right: K.tapak('Right', -lb - .02, .05) }; let ys = SH + .1;
     const pose = t => { K.terap(K.campur(K.siklus('tripo:idle', t), K.pose('tripo:sit', 0), n => K.LENGAN.test(n) ? 0 : .4, n => K.ATAS.test(n))); K.pinggul([0, ys, zs], 0, .05); tegakkan(K, .05);
       for (const sd of ['Left', 'Right']) K.kaki(sd, F[sd].p, { yaw: 0, a: F[sd].a, lutut: [(sd === 'Left' ? 1 : -1) * .1, .3, 1] }); };
-    for (let u = 0; u < 4; u++) { pose(0); ys += SH + .004 - K.terendah(/^(Hips|Spine|LeftUpLeg|RightUpLeg|LeftLeg|RightLeg)$/, P => P.z < zs + .15 && P.z > zs - .25 && Math.abs(P.x) < .23); }
+    for (let u = 0; u < 4; u++) { pose(0); ys += SH + .004 - K.terendah(/^(Hips|Spine|LeftUpLeg|RightUpLeg|LeftLeg|RightLeg)$/, P => P.z < zs + .05 && P.z > zs - .25 && Math.abs(P.x) < .23); }
     return pose; };
   // berlutut satu kaki (lutut kanan di lantai, telapak kiri di depan), seperti tahap diam tripo:berlutut; dz menggeser maju, c = condong
   const berlutut1 = (K, t, { dz = 0, c = .1, x = 0, y0 = 0, kz = 0, dua = false } = {}) => { const lb = K.lebarKaki * .95; let ang = 0;   // y0: tinggi lantai (mis. di atas geladak)

@@ -34,11 +34,11 @@ window.__racik = window.__racik || {};
     const F0 = { Left: K.tapak('Left', lb, 0), Right: K.tapak('Right', -lb, 0) };
     // tinggi pinggul saat bersila: pantat di lantai
     const pose = (s, w) => { const sg = s === 'Left' ? 1 : -1;   // w: 0 = jongkok (telapak di lantai), 1 = bersila (pergelangan di bawah lutut seberang)
-      const jongkok = K.V(sg * .17, K.a0, .2), sila = K.V(-sg * .07, .07, .25 + (s === 'Left' ? .06 : 0));
+      const jongkok = K.V(sg * .17, K.a0, .2), sila = K.V(-sg * .07, 0.11, .25 + (s === 'Left' ? .06 : 0));
       return { p: jongkok.clone().lerp(sila, w), yaw: sg * 1.25 * w, a: 0, g: -sg * 1.1 * w, lutut: K.V(sg * (.4 + 1.1 * w), 1 - .75 * w, .7 - .3 * w) }; };
-    let yb = .2; { K.terap(K.diam); for (let u = 0; u < 3; u++) { K.pinggul([0, yb, -.02], 0, .12); for (const s of ['Left', 'Right']) { const q = pose(s, 1); K.kaki(s, q.p, q); } yb += .004 - K.terendah(/^(Hips|LeftUpLeg|RightUpLeg)$/); } }
-    const H = jalur(K, [[0, 0, hy0, hz0, 0], [.6, 0, hy0 - .01, hz0, .02], [1.6, 0, .55, .02, .55], [2.4, 0, .42, -.02, .35], [3.1, 0, yb + .07, -.02, .2], [3.8, 0, yb, -.02, .02],
-      [5.4, 0, yb, -.02, .02], [6.0, 0, yb + .03, -.03, .08], [6.6, 0, .42, .02, .45], [7.5, 0, .62, .02, .55], [8.4, 0, hy0 - .02, hz0, .05], [DUR, 0, hy0, hz0, 0]]);
+    let yb = .2; { K.terap(K.diam); for (let u = 0; u < 3; u++) { K.pinggul([0, yb, -.02], 0, -0.2); for (const s of ['Left', 'Right']) { const q = pose(s, 1); K.kaki(s, q.p, q); } yb += .004 - K.terendah(/^(Hips|LeftUpLeg|RightUpLeg)$/); } }
+    const H = jalur(K, [[0, 0, hy0, hz0, 0], [.6, 0, hy0 - .01, hz0, .02], [1.6, 0, .55, .02, .55], [2.4, 0, .42, -.02, .35], [3.1, 0, yb + .07, -.02, .0], [3.8, 0, yb, -.02, -0.2],
+      [5.4, 0, yb, -.02, -0.2], [6.0, 0, yb + .03, -.03, .0], [6.6, 0, .42, .02, .45], [7.5, 0, .62, .02, .55], [8.4, 0, hy0 - .02, hz0, .05], [DUR, 0, hy0, hz0, 0]]);
     const sila = t => K.sst(1.7, 2.7, t) * (1 - K.sst(6.2, 7.1, t)), turun = t => K.sst(.6, 1.6, t) * (1 - K.sst(7.6, 8.4, t)), tumpu = t => K.sst(2.3, 2.9, t) * (1 - K.sst(3.3, 3.8, t)) + K.sst(5.5, 6.0, t) * (1 - K.sst(6.3, 6.8, t));
     return K.rekam(DUR, (t, tr) => { const h = H(t), ws = sila(t), wt = tumpu(t);
       K.terap(K.siklus('tripo:idle', t), n => K.ATAS.test(n)); K.pinggul([h[0], h[1] - tr, h[2]], 0, h[3]); tegakkan(K, h[3], [.3, .2, .3]); K.putar('Spine', [1, 0, 0], .35 * K.sst(5.4, 6, t) * (1 - K.sst(6.1, 7, t)));
