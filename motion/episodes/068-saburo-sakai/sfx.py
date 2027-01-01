@@ -5,10 +5,10 @@ from suara import *
 from racikan import *
 from suasana import alas_laut, kabin_pesawat, kokpit_rusak, geletar
 from bahan import tarik_napas, derit_baja, seret
-KT = R + '/output/mf/068-saburo-sakai/kata.js'; kt = kata(KT); TOTAL = kt('try', 1) + 4.0; C = Campur(TOTAL)
+KT = R + '/output/mf/068-saburo-sakai/kata.js'; kt = kata(KT); TOTAL = kt('home', 1) + 4.15; C = Campur(TOTAL)
 kabur, jauh, lumpuh, bensin, peta = kt('barely') - .36, kt('home') - .20, kt('cant') - .27, kt('know') - .48, kt('august') - .23
 sakai, delapan, bomber, arah, kaca_ = kt('saburo') - .22, kt('saw') - .27, kt('bombers') - .51, kt('all') - .52, kt('pointing') + 1.05
-balik, gelap, tarik, ragu, pulang = kt('plane', 1) - .31, kt('see', 1) - .54, kt('pull') - .25, kt('think') - .33, kt('turn') - .21
+balik, gelap, tarik, ragu = kt('plane', 1) - .31, kt('see', 1) - .54, kt('pull') - .25, kt('think') - .33
 PECAH, SLa, SLb, TEMBAK = kaca_ + .55, kaca_ + .30, balik, kt('pointing') + .32
 def napas_(t, v, b, berat=.7): C(t, tarik_napas(b, berat), v, .05, .05, 'napas')
 # 1 baru saja tertembak: pecahan masih jatuh, mesin tersendat, angin masuk lubang
@@ -43,9 +43,10 @@ C(gelap, saring(radial(tarik - gelap, 150, 84, rpm=lambda u: 1 + .35 * u, kasar=
 t = kt('tears'); C(t + .05, gemericik(1.1, 154, 16), .40, -.3, .15, 'air mata'); d = tarik - kt('eyes') + .3; C(kt('eyes') - .3, angin(d, 155, 1.3) * np.linspace(.2, 1.3, N(d)), 1.0, 0, .1, 'jernih lagi'); C(kt('eyes') - .3, radial(d, 156, 96, rpm=lambda u: 1 + .15 * u, kasar=.9) * np.linspace(.2, 1.1, N(d)), .85, 0, .1); C(kt('eyes') + .05, gedebuk(157, 50, .3), .9, 0, .2, 'LAUT')
 # 14 mendatar tepat di atas air
 C(tarik, radial(ragu - tarik + .3, 160, 92, rpm=lambda u: 1.15 - .35 * u, kasar=.9), 1.1, 0, .1); lewat_atas_air(C, tarik + .16, .9, 161); alas_laut(C, tarik, ragu, .7, 163); C(tarik + .5, derit_baja(.7, 164, 44), .5, -.2, .15)
-# 15 sunyi di kokpit
-kokpit_rusak(C, ragu, pulang, .6, 170); napas_(ragu + .1, .7, 171, .4); [C(ragu + .35 + .8 * i, jantung(172), .55) for i in range(2)]
-# 16 berbelok pulang
-d = TOTAL - pulang; C(pulang, radial(d, 180, 60, rpm=lambda u: 1 + .10 * np.sin(PI_ * np.clip(u / .4, 0, 1)), kasar=.6) * np.interp(np.linspace(0, 1, N(d)), [0, .35, .8, 1], [1.1, .9, .35, 0]), 1.0, 0, .15, 'mesin tua pulang'); C(pulang, angin(d, 181, .6) * np.interp(np.linspace(0, 1, N(d)), [0, .8, 1], [1, .6, 0]), .65, 0, .2); alas_laut(C, pulang, TOTAL, .40, 182); mesin_batuk(C, kt('try') + .5, .30, .1, 183); C(kt('try') + .50, gedebuk(184, 44, .5), .85, 0, .3, '640'); C(kt('try') + .55, tutup(nada(np.full(N(2.9), 146.8)) + .7 * nada(np.full(N(2.9), 220.)) + .4 * nada(np.full(N(2.9), 293.7)), .8, 1.6), .13, 0, .5, 'penutup')
+# 15 sunyi di kokpit, lalu penutup: kepala jatuh, mesin dan angin menjauh, satu tarikan napas waktu matanya naik lagi
+h = kt('home', 1); kokpit_rusak(C, ragu, TOTAL, .6, 170); napas_(ragu + .1, .7, 171, .4); [C(ragu + .35 + .8 * i, jantung(172), .55) for i in range(2)]; [C(h + .75 + .95 * i, jantung(172), .62 - .08 * i) for i in range(4)]
+mesin_batuk(C, h + 1.05, .35, .1, 183); C(h + .62, gedebuk(184, 44, .5), .85, 0, .3, '640'); napas_(h + 1.9, .65, 185, .5)
+C(h + .65, tutup(nada(np.full(N(3.3), 146.8)) + .7 * nada(np.full(N(3.3), 220.)) + .4 * nada(np.full(N(3.3), 293.7)), .8, 1.8), .13, 0, .5, 'penutup')
+C.tekan[N(h + 1.4):N(TOTAL)] *= np.linspace(1, .12, N(TOTAL) - N(h + 1.4))
 C.minggir(KT, 11.)
 C.simpan(sys.argv[1])

@@ -1,0 +1,2 @@
+# potong suara narator (dibaca siapkan.sh): mulai memudar, lama memudar, akhir (detik di voice.mp3). Aslinya di episodes/ tidak diubah
+44.40 0.15 44.60

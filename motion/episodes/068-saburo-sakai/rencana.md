@@ -1,9 +1,9 @@
-# Rencana 068 Saburō Sakai (50 detik, sampai "and you try.")
+# Rencana 068 Saburō Sakai (48 detik, 15 adegan, sampai "you'll make it home.")
 
 - **Benda pengikat**: kaca depan kokpit. Bolong di 1, 2, 5, 13, 15; masih utuh di 7 dan 8; pecah di 11; lewat lubang yang sama kita melihat mukanya lagi di 15. Jarum bensin ikut di 2, 4, 5.
-- **Gambar pertama ↔ gambar terakhir**: muka Sakai yang tertunduk lemas di balik lubang kaca ↔ muka yang sama terangkat, lalu pesawatnya berbelok pulang ke arah matahari dan gunung berapi pertama.
+- **Gambar pertama ↔ gambar terakhir**: muka Sakai yang tertunduk lemas di balik lubang kaca ↔ muka yang sama di balik lubang yang sama: tertunduk, lalu matanya naik menatap lurus ke depan.
 - **Palet dan titik baliknya**: sesudah tertembak biru pucat berasap; mundur ke pagi hari biru jernih; kembali pucat sesudah kaca pecah; berubah keemasan tepat di "But you turn around".
-- **Angka yang habis**: bensin (jarum turun di 5) dan ketinggian (12 sampai 14, jarum yang berputar turun). 640 mil muncul di 3 dan kembali di 16.
+- **Angka yang habis**: bensin (jarum turun di 5) dan ketinggian (12 sampai 14, jarum yang berputar turun). 640 mil muncul di 3 dan kembali di 15 (penutup).
 - **Puncak dan gerak lambatnya**: 11, kaca depan pecah kena peluru, gerak lambat di jeda sesudah "pointing at you."; normal lagi tepat waktu pesawat terbalik di 12.
 
 | # | Kalimat | Jenis gambar | Yang dilihat (satu hal) | Awal → akhir (kata kerja) | Dtk | Kamera ada di mana | Tangan memegang apa | Yang berubah (keadaan) | Kejadian kunci di lembar kasar | Resep kamera | Resep suasana |
@@ -22,8 +22,7 @@
 | 12 | Your plane flips over, and it drops toward the ocean. | ikut benda yang bergerak | pesawat yang terbalik lalu menukik | dunia berputar, laut pindah ke atas, hidung jatuh menghadap laut | 3,5 | menempel di ujung sayap menghadap kokpit dan laut | tidak ada tangan | terbang rata → terbalik dan jatuh ke laut | pesawat terbalik, laut di atas, asap, laut membesar | baru: menempel di ujung sayap supaya dunianya yang berputar, bukan pesawatnya | siang-laut |
 | 13 | You can't see anything. Then your own tears wash out one of your eyes, | tangan dan kertas dari mata pelakunya | pandangan yang jernih di satu sisi | gelap keruh, lalu air mata mengalir dan separuh layar bersih: laut sudah dekat | 4,3 | di mata pilot, kepala tertunduk ke kaca | kanan menggenggam tongkat | tidak kelihatan apa-apa → satu mata melihat laut di depan hidung | keruh penuh, tetesan turun, separuh jernih, laut | mataPilot | siang-laut |
 | 14 | and you pull up. | besar melawan kecil | hidung pesawat menerjang lensa di atas air | menukik dari langit, mendatar persis di atas ombak, menerjang ke lensa sampai Sakai kelihatan di kokpit | 1,4 | di permukaan air menengadah, lalu naik setinggi kokpit | tidak ada tangan | jatuh lurus → naik lagi, semburan air di belakangnya | pesawat besar lewat, garis air, semburan | lensaTanah | siang-laut |
-| 15 | You don't think you'll make it home. | muka bereaksi | muka yang sama di balik lubang yang sama | satu mata terbuka, kepalanya perlahan turun lagi | 1,9 | di luar kaca depan, tepat di depan lubangnya | kanan di tongkat, kiri terkulai | menatap ke depan → menyerah, kepala tertunduk | lubang kaca, kepala turun, laut kosong di belakang | lewatCelah | kokpit |
-| 16 | But you turn around, and you try. | naik ke udara mengungkap keadaan | Zero berbelok ke matahari | sayap miring, berbelok, lalu mengecil menuju gunung berapi pertama | 5,2 | menempel di belakang ekor, makin ketinggalan | tidak ada tangan | menjauh dari rumah → menghadap rumah, 640 mil di depan | belokan penuh, gunung berapi, matahari rendah | ikutBelakang | sore-emas |
+| 15 | You don't think you'll make it home. | muka bereaksi | muka yang sama di balik lubang yang sama | kepalanya jatuh di kata home, diam, 640 MILES muncul, lalu matanya naik lagi ke lensa | 5,2 | di luar kaca depan, tepat di depan lubangnya | kanan di tongkat, kiri terkulai | takut → tertunduk, lalu menatap lurus, belum menyerah | lubang kaca, kepala turun, laut kosong di belakang | lewatCelah | kokpit |
 
 ## Orang dan tempat
 
@@ -46,13 +45,13 @@
 | sk | 13 | tripo:sit + duduk (setir) | sempit: kokpit-pemburu-lincah-pecah-42 duduk[0] | tongkat |
 | - | 14 | - | - | - |
 | sk | 15 | tripo:sit + duduk (setir) | sempit: kokpit-pemburu-lincah-pecah-42 duduk[0] | tongkat |
-| - | 16 | - | - | - |
 
 ## Periksa sendiri
 
-- Sudut berani: 1, 2, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15 (13 dari 16).
+- Sudut berani: 1, 2, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15 (13 dari 15).
 - Muka jelas: 1, 5, 7, 9, 11, 15. Yang memenuhi layar: 1 dan 15.
 - Luka tidak diperlihatkan: hanya muka tegang dan kaca yang pecah. Tanpa bulatan merah di sayap dan tanpa lambang di pesawat mana pun.
-- Pilot kecil tetap dipasang di pesawat jauh (3, 12, 14, 16) supaya kokpitnya tidak kosong.
+- Pilot kecil tetap dipasang di pesawat jauh (3, 12, 14) supaya kokpitnya tidak kosong.
 - Ketinggian di 12 sampai 14 hanya jarum dan rasa jatuh, tanpa angka karangan (naskah tidak menyebut angka).
 - Potret detail 31 Des 2026: ke-16 adegan dilihat, awal dan akhir (1–16 ✓). Enam adegan lemah dari Tahap 1 dibetulkan atas permintaan user: 1 dan 15 (kaca berlubang bergerigi), 2 dan 13 (kelopak mata), 5, 8, 9, 11.
+- 31 Des 2026: adegan 16 ("But you turn around, and you try.") dibuang atas permintaan user; 15 jadi penutup.

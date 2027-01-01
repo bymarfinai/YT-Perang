@@ -11,6 +11,6 @@
   "status": "script",
   "voice": "Kokoro am_michael (gratis), motion/tools/vo-gratis.py; jeda 2,2 dtk untuk gerak lambat",
   "vo_pending": false,
-  "note": "Naskah: docs/NASKAH-063-070.md. Dipotong sampai 'and you try.' atas permintaan user (31 Des 2026, 50 detik).",
+  "note": "Naskah: docs/NASKAH-063-070.md. Videonya berhenti di 'You don't think you'll make it home.' atas permintaan user (31 Des 2026, 48 detik); potongan suaranya di motion/episodes/068-saburo-sakai/potong-vo.txt, voice.mp3 tetap utuh.",
   "fix": {}
 }

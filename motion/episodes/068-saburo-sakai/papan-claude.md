@@ -1,8 +1,8 @@
-# 068: papan versi Claude, sekitar 50 detik (31 Des 2026)
+# 068: papan versi Claude, 48 detik, 15 adegan (31 Des 2026)
 
 Dibuat dari nol; versi 068 lama tidak dibuka. Rencana per adegan, kamera, dan orang: `rencana.md`. Lanjutannya: `lanjut.md`.
 
-- Angka 640 MILES muncul di adegan 3 dan dibalas di gambar penutup, waktu pesawatnya kecil menuju gunung api.
+- Angka 640 MILES muncul di adegan 3 dan dibalas di gambar penutup, waktu Sakai tertunduk di balik lubang kaca.
 - Kaca kabur (selubung putih di depan kamera) = mata Sakai. Muncul di adegan 2, gelap di adegan 13, lalu tersapu air mata.
 - Pesawat tanpa bulatan merah atau tanda lain. Luka tidak diperlihatkan: hanya kaca pecah, muka, dan tangan kiri yang terkulai.
 

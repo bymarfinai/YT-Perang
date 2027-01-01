@@ -1,6 +1,4 @@
 kokpit-pemburu-lincah-pecah-42
 pemburu-lincah-induk-40
 penukik-kapal-induk-42
-gunung-berapi-udara-lancip @1024
-gunung-berapi-udara-lebar @1024
 peta-guadalcanal-rabaul-42
