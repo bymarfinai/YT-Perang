@@ -190,3 +190,8 @@ def mortir_jatuh(C, t, v=1., p=0., b=1, besar=1.5): C(t - .34, siul(.34, b, 1900
 def peluru_beradu(C, t, v=.3, p=0., b=1, n=1, jeda=.075): [C(t + jeda * i, denting(b + i, (1400 + 90 * (i % 5), 2300 + 70 * (i % 3), 3500), .10), v * (1 - .035 * min(i, 20)), p + (-.3, .3)[i % 2] * (n > 1), .08, 'peluru beradu') for i in range(n)]   # 069: tangan mengaduk peluru di peti; n=1 satu butir jatuh
 def truk_langsam(C, a, z, v=.5, p=0., b=1): C(a, saring(der(z - a, b), 60, 260, 1) * (1 + .3 * np.sin(np.arange(N(z - a)) / SR * 2 * np.pi * 11)), v, p, .05, 'mesin truk langsam')   # 069: truk berhenti dengan mesin menyala
 def terjun_parit(C, t, v=1., p=0., b=1): C(t - .5, saring(der(.5, b), 250, 2500, 1) * np.linspace(.2, 1, N(.5)) ** 2, .8 * v, p, .05, 'melompat'); C(t, gedebuk(b + 1, 52, .22), 1.5 * v, p, .15, 'mendarat di papan'); C(t + .03, derit_kayu(.4, b + 2, 40), .6 * v, p, .1)   # 069: melompat masuk parit berlantai papan
+def kapstan(C, a, z, v=1., b=1):  # 070: beberapa orang mendorong batang kapstan, gerigi berdetak, rantai jangkar terseret
+    L = z - a; C(a, derit_kayu(L, b, 38), v, 0, .12, 'batang kapstan'); C(a + .05, langkah_regu(max(2, int(L / .28)), .28, b + 1, 8), v, 0, .08); C(a + .15, seret(L * .8, b + 2, 'logam', .7), .55 * v, .3, .12, 'rantai jangkar')
+    [C(a + .2 + .21 * i, denting(b + 3 + i, (520, 1240, 1990), .09), .55 * v, .2, .12, 'gerigi') for i in range(int((L - .2) / .21))]
+def remas_kertas(C, t, v=1., p=0., b=1): C(t, kertas(b, .55), 1.3 * v, p, .04, 'kertas diremas'); C(t + .15, kertas(b + 1, .45), 1.1 * v, p, .04)   # 070
+def gelas_beradu(C, t, v=1., p=0., b=1): C(t, denting(b, (2350, 3900, 5200, 7100), .45), .85 * v, p, .2, 'gelas beradu'); C(t + .03, denting(b + 1, (2600, 4300, 6100), .4), .5 * v, p, .2)   # 070
