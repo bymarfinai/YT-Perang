@@ -1,0 +1,16 @@
+{
+  "no": 61,
+  "slug": "061-kapal-krait",
+  "title": "Fifteen Minutes in Lombok Strait",
+  "lang": "en",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Operation_Jaywick",
+    "https://www.awm.gov.au/articles/blog/moss-berryman-and-operation-jaywick",
+    "https://seapower.navy.gov.au/people-and-culture/biographies/able-seaman-mostyn-moss-berryman"
+  ],
+  "status": "script",
+  "voice": "Kokoro am_michael (gratis), motion/tools/vo-gratis.py --laju 1.1; jeda 1,4 dtk untuk gerak lambat",
+  "vo_pending": false,
+  "note": "Naskah: docs/NASKAH-060-062.md. User minta 50 detik (31 Des 2026): berhenti di 'the warship just turns away.'",
+  "fix": {}
+}

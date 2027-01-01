@@ -1,0 +1,14 @@
+{
+  "no": 66,
+  "slug": "066-lanzerath-ridge",
+  "title": "Eighteen Against Five Hundred",
+  "lang": "en",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Battle_of_Lanzerath_Ridge"
+  ],
+  "status": "script",
+  "voice": "Kokoro am_michael (gratis), motion/tools/vo-gratis.py --laju 1.06; jeda 2,1 dtk untuk gerak lambat",
+  "vo_pending": false,
+  "note": "Naskah: docs/NASKAH-063-070.md. Versi 50 detik atas permintaan user 31 Des 2026: berhenti di 'And it's empty.'",
+  "fix": {}
+}

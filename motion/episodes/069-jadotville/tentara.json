@@ -1,0 +1,381 @@
+{
+ "gerakLama": true,
+ "_": "Prajurit: pasukan stok perdamaian61 (khaki, baret/helm biru muda polos). k1 = Quinlan (baret). m1-m4 = tanpa topi, baretnya dipegang.",
+ "kainRinci": true,
+ "mukaHidup": true,
+ "lampuTepi": true,
+ "klip": {
+  "bidik": [
+   "⚔berdiri-bidik",
+   0,
+   3,
+   "stern"
+  ],
+  "tembak": [
+   "⚔berdiri-tembak",
+   0,
+   2,
+   "stern"
+  ],
+  "siaga": [
+   "⚔tripo-diam-siaga",
+   0,
+   5,
+   "tegang",
+   8
+  ],
+  "runduk": [
+   "⚔merunduk-siaga",
+   0,
+   0,
+   "takut"
+  ],
+  "kaget": [
+   "⚔tripo-kaget-mundur",
+   0,
+   3,
+   "shock"
+  ],
+  "larib": [
+   "⚔lari-siaga",
+   0,
+   0,
+   "tegang"
+  ],
+  "diam": [
+   "tripo:idle",
+   0,
+   5,
+   "worried",
+   8
+  ],
+  "ambil": [
+   "tripo:idle",
+   0,
+   5,
+   "tegang",
+   8
+  ],
+  "toleh": [
+   "tripo:look_around",
+   0,
+   7,
+   "worried",
+   8
+  ],
+  "operA": [
+   "tripo:oper_botol_a",
+   0,
+   0,
+   "worried",
+   12,
+   {
+    "pasangan": true
+   }
+  ],
+  "operB": [
+   "tripo:oper_botol_b",
+   0,
+   0,
+   "worried",
+   12,
+   {
+    "pasangan": true
+   }
+  ],
+  "turun": [
+   "tripo:jump_down",
+   0,
+   2.7,
+   "neutral",
+   15,
+   {
+    "tahan": true
+   }
+  ],
+  "lompat": [
+   "tripo:jump_down",
+   0,
+   2.7,
+   "takut",
+   15,
+   {
+    "tahan": true
+   }
+  ],
+  "jalan": [
+   "tripo:walk",
+   0,
+   0,
+   "neutral"
+  ],
+  "lari": [
+   "tripo:run",
+   0,
+   0,
+   "takut",
+   15
+  ],
+  "topi": [
+   "tripo:idle",
+   0,
+   5,
+   "sad",
+   8,
+   {
+    "pegang": {
+     "tanganRight": [
+      -0.07,
+      1.2,
+      0.25
+     ],
+     "tanganLeft": [
+      0.06,
+      1.14,
+      0.25
+     ]
+    }
+   }
+  ],
+  "tunjuk": [
+   "tripo:menunjuk_arah",
+   0,
+   4,
+   "stern",
+   12
+  ],
+  "gali": [
+   "tripo:dig",
+   0,
+   0,
+   "tegang",
+   12
+  ],
+  "telpon": [
+   "tripo:make_a_call_02",
+   4.9,
+   12.3,
+   "stern",
+   10
+  ],
+  "mesin": [
+   "tripo:idle",
+   0,
+   5,
+   "stern",
+   8,
+   {
+    "pegang": {
+     "tanganRight": [
+      -0.05,
+      1.27,
+      0.42
+     ],
+     "tanganLeft": [
+      0.05,
+      1.27,
+      0.42
+     ]
+    }
+   }
+  ],
+  "topi2": [
+   "tripo:standing_relax",
+   0,
+   5,
+   "sad",
+   8,
+   {
+    "pegang": {
+     "tanganRight": [
+      -0.07,
+      1.2,
+      0.25
+     ],
+     "tanganLeft": [
+      0.06,
+      1.14,
+      0.25
+     ]
+    }
+   }
+  ],
+  "kagetb": [
+   "tripo:frightened",
+   0,
+   3,
+   "shock",
+   12
+  ],
+  "takutb": [
+   "tripo:afraid",
+   0,
+   3,
+   "takut",
+   12
+  ]
+ },
+ "orang": {
+  "k1": {
+   "resep": "perdamaian61-1",
+   "ubah": {
+    "topi": "baret",
+    "ransel": false
+   },
+   "klip": [
+    "tunjuk",
+    "telpon",
+    "diam"
+   ]
+  },
+  "a1": {
+   "resep": "perdamaian61-2",
+   "ubah": {
+    "topi": "helm",
+    "warnaHelm": "#8db8d6",
+    "ransel": false
+   },
+   "klip": [
+    "bidik",
+    "tembak",
+    "siaga",
+    "runduk",
+    "kaget",
+    "larib"
+   ]
+  },
+  "a2": {
+   "resep": "perdamaian61-3",
+   "ubah": {
+    "topi": "helm",
+    "warnaHelm": "#8db8d6",
+    "ransel": false
+   },
+   "klip": [
+    "bidik",
+    "tembak",
+    "siaga",
+    "runduk",
+    "kaget",
+    "larib"
+   ]
+  },
+  "a3": {
+   "resep": "perdamaian61-5",
+   "ubah": {
+    "topi": "helm",
+    "warnaHelm": "#8db8d6",
+    "ransel": false
+   },
+   "klip": [
+    "ambil",
+    "turun",
+    "jalan",
+    "toleh",
+    "lompat"
+   ]
+  },
+  "a4": {
+   "resep": "perdamaian61-6",
+   "ubah": {
+    "topi": "helm",
+    "warnaHelm": "#8db8d6",
+    "ransel": false
+   },
+   "klip": [
+    "ambil",
+    "mesin",
+    "lari",
+    "lompat"
+   ]
+  },
+  "a5": {
+   "resep": "perdamaian61-7",
+   "ubah": {
+    "topi": "helm",
+    "warnaHelm": "#8db8d6",
+    "ransel": false
+   },
+   "klip": [
+    "operA",
+    "gali",
+    "diam",
+    "jalan"
+   ]
+  },
+  "a6": {
+   "resep": "perdamaian61-8",
+   "ubah": {
+    "topi": "baret",
+    "ransel": false
+   },
+   "klip": [
+    "operB",
+    "gali",
+    "diam"
+   ]
+  },
+  "a7": {
+   "resep": "perdamaian61-4",
+   "ubah": {
+    "topi": "baret",
+    "ransel": false
+   },
+   "klip": [
+    "turun",
+    "jalan",
+    "gali",
+    "toleh"
+   ]
+  },
+  "m1": {
+   "resep": "perdamaian61-2",
+   "ubah": {
+    "topi": null,
+    "ransel": false
+   },
+   "klip": [
+    "topi",
+    "lari",
+    "toleh",
+    "kagetb"
+   ]
+  },
+  "m2": {
+   "resep": "perdamaian61-5",
+   "ubah": {
+    "topi": null,
+    "ransel": false
+   },
+   "klip": [
+    "topi2",
+    "lari",
+    "takutb"
+   ]
+  },
+  "m3": {
+   "resep": "perdamaian61-7",
+   "ubah": {
+    "topi": null,
+    "ransel": false
+   },
+   "klip": [
+    "topi",
+    "lari",
+    "takutb"
+   ]
+  },
+  "m4": {
+   "resep": "perdamaian61-8",
+   "ubah": {
+    "topi": null,
+    "ransel": false
+   },
+   "klip": [
+    "topi2",
+    "lari",
+    "kagetb"
+   ]
+  }
+ }
+}

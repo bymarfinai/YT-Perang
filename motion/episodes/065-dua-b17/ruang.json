@@ -1,0 +1,836 @@
+{
+ "orang": {},
+ "adegan": [
+  {
+   "ad": "1 hook",
+   "orang": "rj",
+   "gerak": "setir",
+   "tempat": "pengebom-tindih-atas-44",
+   "dekat": [
+    0.42,
+    3.622
+   ],
+   "hadap": 0,
+   "geser": 0.02,
+   "putar": 0,
+   "lantai": 2.685,
+   "tanpa": [
+    "setir"
+   ],
+   "kanan": {
+    "titik": [
+     0.255,
+     3.28,
+     4.02
+    ],
+    "sumbu": [
+     0,
+     1,
+     0
+    ],
+    "tebal": 0.016
+   },
+   "kiri": {
+    "titik": [
+     0.585,
+     3.28,
+     4.02
+    ],
+    "sumbu": [
+     0,
+     1,
+     0
+    ],
+    "tebal": 0.016
+   }
+  },
+  {
+   "ad": "1 hook",
+   "orang": "kp",
+   "gerak": "setir",
+   "tempat": "pengebom-tindih-atas-44",
+   "dekat": [
+    -0.42,
+    3.622
+   ],
+   "hadap": 0,
+   "geser": 0.02,
+   "putar": 0,
+   "lantai": 2.685,
+   "tanpa": [
+    "setir"
+   ],
+   "kanan": {
+    "titik": [
+     -0.585,
+     3.28,
+     4.02
+    ],
+    "sumbu": [
+     0,
+     1,
+     0
+    ],
+    "tebal": 0.016
+   },
+   "kiri": {
+    "titik": [
+     -0.255,
+     3.28,
+     4.02
+    ],
+    "sumbu": [
+     0,
+     1,
+     0
+    ],
+    "tebal": 0.016
+   }
+  },
+  {
+   "ad": "5 pulang",
+   "orang": "rj",
+   "gerak": "setir",
+   "tempat": "pengebom-tindih-atas-44",
+   "dekat": [
+    0.42,
+    3.622
+   ],
+   "hadap": 0,
+   "geser": 0.02,
+   "putar": 0,
+   "lantai": 2.685,
+   "tanpa": [
+    "setir"
+   ],
+   "kanan": {
+    "titik": [
+     0.255,
+     3.28,
+     4.02
+    ],
+    "sumbu": [
+     0,
+     1,
+     0
+    ],
+    "tebal": 0.016
+   },
+   "kiri": {
+    "titik": [
+     0.585,
+     3.28,
+     4.02
+    ],
+    "sumbu": [
+     0,
+     1,
+     0
+    ],
+    "tebal": 0.016
+   }
+  },
+  {
+   "ad": "5 pulang",
+   "orang": "kp",
+   "gerak": "setir",
+   "tempat": "pengebom-tindih-atas-44",
+   "dekat": [
+    -0.42,
+    3.622
+   ],
+   "hadap": 0,
+   "geser": 0.02,
+   "putar": 0,
+   "lantai": 2.685,
+   "tanpa": [
+    "setir"
+   ],
+   "kanan": {
+    "titik": [
+     -0.585,
+     3.28,
+     4.02
+    ],
+    "sumbu": [
+     0,
+     1,
+     0
+    ],
+    "tebal": 0.016
+   },
+   "kiri": {
+    "titik": [
+     -0.255,
+     3.28,
+     4.02
+    ],
+    "sumbu": [
+     0,
+     1,
+     0
+    ],
+    "tebal": 0.016
+   }
+  },
+  {
+   "ad": "17 tinggal",
+   "orang": "rj",
+   "gerak": "setir",
+   "tempat": "pengebom-tindih-atas-44",
+   "dekat": [
+    0.42,
+    3.622
+   ],
+   "hadap": 0,
+   "geser": 0.02,
+   "putar": 0,
+   "lantai": 2.685,
+   "tanpa": [
+    "setir"
+   ],
+   "kanan": {
+    "titik": [
+     0.255,
+     3.28,
+     4.02
+    ],
+    "sumbu": [
+     0,
+     1,
+     0
+    ],
+    "tebal": 0.016
+   },
+   "kiri": {
+    "titik": [
+     0.585,
+     3.28,
+     4.02
+    ],
+    "sumbu": [
+     0,
+     1,
+     0
+    ],
+    "tebal": 0.016
+   }
+  },
+  {
+   "ad": "17 tinggal",
+   "orang": "kp",
+   "gerak": "setir",
+   "tempat": "pengebom-tindih-atas-44",
+   "dekat": [
+    -0.42,
+    3.622
+   ],
+   "hadap": 0,
+   "geser": 0.02,
+   "putar": 0,
+   "lantai": 2.685,
+   "tanpa": [
+    "setir"
+   ],
+   "kanan": {
+    "titik": [
+     -0.585,
+     3.28,
+     4.02
+    ],
+    "sumbu": [
+     0,
+     1,
+     0
+    ],
+    "tebal": 0.016
+   },
+   "kiri": {
+    "titik": [
+     -0.255,
+     3.28,
+     4.02
+    ],
+    "sumbu": [
+     0,
+     1,
+     0
+    ],
+    "tebal": 0.016
+   }
+  },
+  {
+   "ad": "3 jarum",
+   "orang": "rj",
+   "gerak": "setir",
+   "tempat": "kokpit-pengebom-42",
+   "dekat": [
+    0.43,
+    3.487
+   ],
+   "hadap": 0,
+   "geser": 0.01,
+   "putar": 0,
+   "lantai": 2.69,
+   "tanpa": [
+    "r_setir",
+    "r_kolom"
+   ],
+   "kanan": {
+    "titik": [
+     0.265,
+     3.22,
+     3.88
+    ],
+    "sumbu": [
+     0,
+     1,
+     0
+    ],
+    "tebal": 0.016
+   },
+   "kiri": {
+    "titik": [
+     0.595,
+     3.22,
+     3.88
+    ],
+    "sumbu": [
+     0,
+     1,
+     0
+    ],
+    "tebal": 0.016
+   }
+  },
+  {
+   "ad": "10 setir",
+   "orang": "rj",
+   "gerak": "setir",
+   "tempat": "kokpit-pengebom-42",
+   "dekat": [
+    0.43,
+    3.487
+   ],
+   "hadap": 0,
+   "geser": 0.01,
+   "putar": 0,
+   "lantai": 2.69,
+   "tanpa": [
+    "r_setir",
+    "r_kolom"
+   ],
+   "kanan": {
+    "titik": [
+     0.265,
+     3.22,
+     3.88
+    ],
+    "sumbu": [
+     0,
+     1,
+     0
+    ],
+    "tebal": 0.016
+   },
+   "kiri": {
+    "titik": [
+     0.595,
+     3.22,
+     3.88
+    ],
+    "sumbu": [
+     0,
+     1,
+     0
+    ],
+    "tebal": 0.016
+   }
+  },
+  {
+   "ad": "10 setir",
+   "orang": "kp",
+   "gerak": "setir",
+   "tempat": "kokpit-pengebom-42",
+   "dekat": [
+    -0.43,
+    3.487
+   ],
+   "hadap": 0,
+   "geser": 0.01,
+   "putar": 0,
+   "lantai": 2.69,
+   "tanpa": [
+    "r_setir",
+    "r_kolom"
+   ],
+   "kanan": {
+    "titik": [
+     -0.595,
+     3.22,
+     3.88
+    ],
+    "sumbu": [
+     0,
+     1,
+     0
+    ],
+    "tebal": 0.016
+   },
+   "kiri": {
+    "titik": [
+     -0.265,
+     3.22,
+     3.88
+    ],
+    "sumbu": [
+     0,
+     1,
+     0
+    ],
+    "tebal": 0.016
+   }
+  },
+  {
+   "ad": "15 teriak",
+   "orang": "rj",
+   "gerak": "setir",
+   "tempat": "kokpit-pengebom-42",
+   "dekat": [
+    0.43,
+    3.487
+   ],
+   "hadap": 0,
+   "geser": 0.01,
+   "putar": 0,
+   "lantai": 2.69,
+   "tanpa": [
+    "r_setir",
+    "r_kolom"
+   ],
+   "kanan": {
+    "titik": [
+     0.265,
+     3.22,
+     3.88
+    ],
+    "sumbu": [
+     0,
+     1,
+     0
+    ],
+    "tebal": 0.016
+   },
+   "kiri": {
+    "titik": [
+     0.595,
+     3.22,
+     3.88
+    ],
+    "sumbu": [
+     0,
+     1,
+     0
+    ],
+    "tebal": 0.016
+   }
+  },
+  {
+   "ad": "15 teriak",
+   "orang": "kp",
+   "gerak": "setir",
+   "tempat": "kokpit-pengebom-42",
+   "dekat": [
+    -0.43,
+    3.487
+   ],
+   "hadap": 0,
+   "geser": 0.01,
+   "putar": 0,
+   "lantai": 2.69,
+   "tanpa": [
+    "r_setir",
+    "r_kolom"
+   ],
+   "kanan": {
+    "titik": [
+     -0.595,
+     3.22,
+     3.88
+    ],
+    "sumbu": [
+     0,
+     1,
+     0
+    ],
+    "tebal": 0.016
+   },
+   "kiri": {
+    "titik": [
+     -0.265,
+     3.22,
+     3.88
+    ],
+    "sumbu": [
+     0,
+     1,
+     0
+    ],
+    "tebal": 0.016
+   }
+  },
+  {
+   "ad": "9 tancap",
+   "orang": "a1",
+   "gerak": "diam",
+   "tempat": "lorong-pengebom-43",
+   "dekat": [
+    0,
+    -2.368
+   ],
+   "hadap": 0,
+   "geser": 0.07,
+   "putar": 0,
+   "lantai": 0,
+   "tanpa": [
+    "r_pintuawak",
+    "bola_",
+    "r_palkabola",
+    "gelap",
+    "r_hangus"
+   ],
+   "kanan": {
+    "titik": [
+     -0.28,
+     0.93,
+     -1.96
+    ],
+    "sumbu": [
+     0,
+     0.63,
+     -0.78
+    ],
+    "tebal": 0.03
+   },
+   "kiri": {
+    "titik": [
+     0.28,
+     0.93,
+     -1.96
+    ],
+    "sumbu": [
+     0,
+     0.63,
+     -0.78
+    ],
+    "tebal": 0.03
+   }
+  },
+  {
+   "ad": "9 tancap",
+   "orang": "a2",
+   "gerak": "ngeri",
+   "tempat": "lorong-pengebom-43",
+   "dekat": [
+    0.05,
+    -0.45
+   ],
+   "hadap": 180,
+   "geser": 0.07,
+   "putar": 0,
+   "lantai": 0,
+   "tanpa": [
+    "r_pintuawak",
+    "bola_",
+    "r_palkabola",
+    "gelap",
+    "r_hangus"
+   ]
+  },
+  {
+   "ad": "9 tancap",
+   "orang": "a3",
+   "gerak": "lihat",
+   "tempat": "lorong-pengebom-43",
+   "dekat": [
+    0,
+    -4.0
+   ],
+   "hadap": 0,
+   "geser": 0.07,
+   "putar": 0,
+   "lantai": 0,
+   "tanpa": [
+    "r_pintuawak",
+    "bola_",
+    "r_palkabola",
+    "gelap",
+    "r_hangus"
+   ]
+  },
+  {
+   "ad": "9b takut",
+   "orang": "a3",
+   "gerak": "ngeri",
+   "tempat": "lorong-pengebom-43",
+   "dekat": [
+    0,
+    -4.0
+   ],
+   "hadap": 0,
+   "geser": 0.07,
+   "putar": 0,
+   "lantai": 0,
+   "tanpa": [
+    "r_pintuawak",
+    "bola_",
+    "r_palkabola",
+    "gelap",
+    "r_hangus"
+   ]
+  },
+  {
+   "ad": "7 melayang",
+   "orang": "a1",
+   "gerak": "diam",
+   "tempat": "lorong-pengebom-43",
+   "dekat": [
+    -0.12,
+    -2.45
+   ],
+   "hadap": 90,
+   "geser": 0.14,
+   "putar": 0,
+   "lantai": 0,
+   "turun": 0,
+   "tanpa": [
+    "r_pintuawak",
+    "bola_",
+    "r_palkabola",
+    "gelap",
+    "r_hangus"
+   ],
+   "kanan": {
+    "titik": [
+     0.23,
+     1.105,
+     -2.51
+    ],
+    "sumbu": [
+     0,
+     1,
+     0
+    ],
+    "tebal": 0.018
+   },
+   "kiri": {
+    "titik": [
+     0.23,
+     1.105,
+     -2.39
+    ],
+    "sumbu": [
+     0,
+     1,
+     0
+    ],
+    "tebal": 0.018
+   }
+  },
+  {
+   "ad": "7 melayang",
+   "orang": "a2",
+   "gerak": "diam",
+   "tempat": "lorong-pengebom-43",
+   "dekat": [
+    0.12,
+    -3.15
+   ],
+   "hadap": -90,
+   "geser": 0.14,
+   "putar": 0,
+   "lantai": 0,
+   "turun": 0,
+   "tanpa": [
+    "r_pintuawak",
+    "bola_",
+    "r_palkabola",
+    "gelap",
+    "r_hangus"
+   ],
+   "kanan": {
+    "titik": [
+     -0.23,
+     1.105,
+     -3.09
+    ],
+    "sumbu": [
+     0,
+     1,
+     0
+    ],
+    "tebal": 0.018
+   },
+   "kiri": {
+    "titik": [
+     -0.23,
+     1.105,
+     -3.21
+    ],
+    "sumbu": [
+     0,
+     1,
+     0
+    ],
+    "tebal": 0.018
+   }
+  },
+  {
+   "ad": "7 melayang",
+   "orang": "a3",
+   "gerak": "ngeri",
+   "tempat": "lorong-pengebom-43",
+   "dekat": [
+    0.1,
+    -4.1
+   ],
+   "hadap": 0,
+   "geser": 0.14,
+   "putar": 0,
+   "lantai": 0,
+   "turun": 0,
+   "tanpa": [
+    "r_pintuawak",
+    "bola_",
+    "r_palkabola",
+    "gelap",
+    "r_hangus"
+   ]
+  },
+  {
+   "ad": "14 lubang",
+   "orang": "a1",
+   "gerak": "ngeri",
+   "tempat": "lorong-pengebom-43",
+   "dekat": [
+    0.06,
+    -2.9
+   ],
+   "hadap": 20,
+   "geser": 0.05,
+   "putar": 0,
+   "lantai": 0,
+   "turun": 0,
+   "tanpa": [
+    "r_pintuawak",
+    "bola_",
+    "r_palkabola",
+    "gelap",
+    "r_hangus"
+   ]
+  },
+  {
+   "ad": "14 lubang",
+   "orang": "a2",
+   "gerak": "ngeri",
+   "tempat": "lorong-pengebom-43",
+   "dekat": [
+    0.15,
+    -4.1
+   ],
+   "hadap": 0,
+   "geser": 0.08,
+   "putar": 0,
+   "lantai": 0,
+   "turun": 0,
+   "tanpa": [
+    "r_pintuawak",
+    "bola_",
+    "r_palkabola",
+    "gelap",
+    "r_hangus"
+   ]
+  },
+  {
+   "ad": "7b hempas",
+   "orang": "a1",
+   "gerak": "belakang",
+   "tempat": "lorong-pengebom-43",
+   "dekat": [
+    -0.01,
+    -2.81
+   ],
+   "hadap": 90,
+   "geser": 0.1,
+   "putar": 0,
+   "lantai": 0,
+   "turun": 0,
+   "detik": [
+    0.35,
+    0.6,
+    0.85
+   ],
+   "tanpa": [
+    "r_pintuawak",
+    "bola_",
+    "r_palkabola",
+    "gelap",
+    "r_hangus"
+   ]
+  },
+  {
+   "ad": "7b hempas",
+   "orang": "a2",
+   "gerak": "angkat",
+   "tempat": "lorong-pengebom-43",
+   "dekat": [
+    0.12,
+    -3.29
+   ],
+   "hadap": -90,
+   "geser": 0.1,
+   "putar": 0,
+   "lantai": 0,
+   "turun": 0,
+   "detik": [
+    0.35,
+    0.6,
+    0.85
+   ],
+   "tanpa": [
+    "r_pintuawak",
+    "bola_",
+    "r_palkabola",
+    "gelap",
+    "r_hangus"
+   ]
+  },
+  {
+   "ad": "7b hempas",
+   "orang": "a3",
+   "gerak": "samping",
+   "tempat": "lorong-pengebom-43",
+   "dekat": [
+    0.27,
+    -4.06
+   ],
+   "hadap": 0,
+   "geser": 0.1,
+   "putar": 0,
+   "lantai": 0,
+   "turun": 0,
+   "detik": [
+    0.35,
+    0.6,
+    0.85
+   ],
+   "tanpa": [
+    "r_pintuawak",
+    "bola_",
+    "r_palkabola",
+    "gelap",
+    "r_hangus"
+   ]
+  }
+ ]
+}

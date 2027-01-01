@@ -1,0 +1,14 @@
+{
+  "no": 70,
+  "slug": "070-tujuh-provinsi",
+  "title": "Ten Minutes on the Seven Provinces",
+  "lang": "en",
+  "sources": [
+    "https://en.wikipedia.org/wiki/HNLMS_De_Zeven_Provinciën_(1909)"
+  ],
+  "status": "script",
+  "voice": "Kokoro am_michael (gratis), motion/tools/vo-gratis.py, laju 1.12, jeda 0,3-0,4",
+  "vo_pending": false,
+  "note": "Naskah: docs/NASKAH-063-070.md. Panjang 50 detik, permintaan user 31 Des 2026: berhenti di 'And you don't put it up.' (kalimat 1-7, tidak ada kalimat yang diubah).",
+  "fix": {}
+}

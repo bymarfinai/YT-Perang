@@ -1,0 +1,948 @@
+{
+ "orang": {
+  "gd": {
+   "tinggi": 1.62
+  },
+  "rb": {
+   "tinggi": 1.62
+  },
+  "kp": {
+   "tinggi": 1.62
+  },
+  "c1": {
+   "tinggi": 1.62
+  },
+  "c2": {
+   "tinggi": 1.62
+  },
+  "c3": {
+   "tinggi": 1.62
+  }
+ },
+ "adegan": [
+  {
+   "ad": "1 hook",
+   "orang": "gd",
+   "gerak": "jongkok",
+   "tempat": "geladak-selam-bercelah-41",
+   "dekat": [
+    -0.36,
+    0.3
+   ],
+   "hadap": 15,
+   "geser": 0.2,
+   "putar": 15,
+   "turun": 0,
+   "lantai": 0.66
+  },
+  {
+   "ad": "1 hook",
+   "orang": "rb",
+   "gerak": "jongkok2",
+   "tempat": "geladak-selam-bercelah-41",
+   "dekat": [
+    0.35,
+    -0.45
+   ],
+   "hadap": -5,
+   "geser": 0.2,
+   "putar": 15,
+   "turun": 0,
+   "lantai": 0.66
+  },
+  {
+   "ad": "2 jauh",
+   "orang": "gd",
+   "gerak": "diam",
+   "tempat": "kapal-selam-haluan-bengkak-40",
+   "dekat": [
+    0.45,
+    5.1
+   ],
+   "hadap": 0,
+   "geser": 0.16,
+   "putar": 15,
+   "turun": 0.12,
+   "lantai": 10.2,
+   "kiri": {
+    "titik": [
+     0.62,
+     11.32,
+     5.62
+    ],
+    "telapak": [
+     0,
+     -1,
+     0
+    ]
+   },
+   "kanan": {
+    "titik": [
+     0.26,
+     11.32,
+     5.76
+    ],
+    "telapak": [
+     0,
+     -1,
+     0
+    ]
+   }
+  },
+  {
+   "ad": "2 jauh",
+   "orang": "kp",
+   "gerak": "diam",
+   "tempat": "kapal-selam-haluan-bengkak-40",
+   "dekat": [
+    -0.45,
+    5.1
+   ],
+   "hadap": 0,
+   "geser": 0.16,
+   "putar": 15,
+   "turun": 0.12,
+   "lantai": 10.2,
+   "kiri": {
+    "titik": [
+     -0.26,
+     11.32,
+     5.76
+    ],
+    "telapak": [
+     0,
+     -1,
+     0
+    ]
+   },
+   "kanan": {
+    "titik": [
+     -0.62,
+     11.32,
+     5.62
+    ],
+    "telapak": [
+     0,
+     -1,
+     0
+    ]
+   }
+  },
+  {
+   "ad": "2 jauh",
+   "orang": "c1",
+   "gerak": "diam",
+   "tempat": "kapal-selam-haluan-bengkak-40",
+   "dekat": [
+    0.72,
+    4.35
+   ],
+   "hadap": 0,
+   "geser": 0.16,
+   "putar": 15,
+   "turun": 0.12,
+   "lantai": 10.2,
+   "kiri": {
+    "titik": [
+     1.12,
+     11.32,
+     4.72
+    ],
+    "telapak": [
+     0,
+     -1,
+     0
+    ]
+   }
+  },
+  {
+   "ad": "2 jauh",
+   "orang": "rb",
+   "gerak": "diam",
+   "tempat": "kapal-selam-haluan-bengkak-40",
+   "dekat": [
+    -0.72,
+    4.35
+   ],
+   "hadap": 0,
+   "geser": 0.16,
+   "putar": 15,
+   "turun": 0.12,
+   "lantai": 10.2,
+   "kanan": {
+    "titik": [
+     -1.12,
+     11.32,
+     4.72
+    ],
+    "telapak": [
+     0,
+     -1,
+     0
+    ]
+   }
+  },
+  {
+   "ad": "5 siapa",
+   "orang": "gd",
+   "gerak": "diam",
+   "tempat": "kapal-selam-haluan-bengkak-40",
+   "dekat": [
+    0.45,
+    5.1
+   ],
+   "hadap": 0,
+   "geser": 0.16,
+   "putar": 15,
+   "turun": 0.12,
+   "lantai": 10.2,
+   "kiri": {
+    "titik": [
+     0.62,
+     11.32,
+     5.62
+    ],
+    "telapak": [
+     0,
+     -1,
+     0
+    ]
+   },
+   "kanan": {
+    "titik": [
+     0.26,
+     11.32,
+     5.76
+    ],
+    "telapak": [
+     0,
+     -1,
+     0
+    ]
+   }
+  },
+  {
+   "ad": "5 siapa",
+   "orang": "kp",
+   "gerak": "diam",
+   "tempat": "kapal-selam-haluan-bengkak-40",
+   "dekat": [
+    -0.45,
+    5.1
+   ],
+   "hadap": 0,
+   "geser": 0.16,
+   "putar": 15,
+   "turun": 0.12,
+   "lantai": 10.2,
+   "kiri": {
+    "titik": [
+     -0.26,
+     11.32,
+     5.76
+    ],
+    "telapak": [
+     0,
+     -1,
+     0
+    ]
+   },
+   "kanan": {
+    "titik": [
+     -0.62,
+     11.32,
+     5.62
+    ],
+    "telapak": [
+     0,
+     -1,
+     0
+    ]
+   }
+  },
+  {
+   "ad": "5 siapa",
+   "orang": "c1",
+   "gerak": "diam",
+   "tempat": "kapal-selam-haluan-bengkak-40",
+   "dekat": [
+    0.72,
+    4.35
+   ],
+   "hadap": 0,
+   "geser": 0.16,
+   "putar": 15,
+   "turun": 0.12,
+   "lantai": 10.2,
+   "kiri": {
+    "titik": [
+     1.12,
+     11.32,
+     4.72
+    ],
+    "telapak": [
+     0,
+     -1,
+     0
+    ]
+   }
+  },
+  {
+   "ad": "5 siapa",
+   "orang": "rb",
+   "gerak": "diam",
+   "tempat": "kapal-selam-haluan-bengkak-40",
+   "dekat": [
+    -0.72,
+    4.35
+   ],
+   "hadap": 0,
+   "geser": 0.16,
+   "putar": 15,
+   "turun": 0.12,
+   "lantai": 10.2,
+   "kanan": {
+    "titik": [
+     -1.12,
+     11.32,
+     4.72
+    ],
+    "telapak": [
+     0,
+     -1,
+     0
+    ]
+   }
+  },
+  {
+   "ad": "7 gould",
+   "orang": "gd",
+   "gerak": "kemudi",
+   "tempat": "ruang-kendali-selam-inggris-43",
+   "dekat": [
+    1.06,
+    0.95
+   ],
+   "hadap": 90,
+   "geser": 0.12,
+   "putar": 8,
+   "lantai": 0.06,
+   "kanan": {
+    "titik": [
+     1.5,
+     1.046,
+     1.165
+    ],
+    "sumbu": [
+     0,
+     0.913,
+     -0.408
+    ],
+    "tebal": 0.016
+   },
+   "kiri": {
+    "titik": [
+     1.5,
+     1.046,
+     0.735
+    ],
+    "sumbu": [
+     0,
+     0.913,
+     0.408
+    ],
+    "tebal": 0.016
+   }
+  },
+  {
+   "ad": "7 gould",
+   "orang": "c2",
+   "gerak": "kemudi",
+   "tempat": "ruang-kendali-selam-inggris-43",
+   "dekat": [
+    1.06,
+    -0.15
+   ],
+   "hadap": 90,
+   "geser": 0.12,
+   "putar": 8,
+   "lantai": 0.06,
+   "kanan": {
+    "titik": [
+     1.5,
+     1.046,
+     0.065
+    ],
+    "sumbu": [
+     0,
+     0.913,
+     -0.408
+    ],
+    "tebal": 0.016
+   },
+   "kiri": {
+    "titik": [
+     1.5,
+     1.046,
+     -0.365
+    ],
+    "sumbu": [
+     0,
+     0.913,
+     0.408
+    ],
+    "tebal": 0.016
+   }
+  },
+  {
+   "ad": "7 gould",
+   "orang": "kp",
+   "gerak": "gagang",
+   "tempat": "ruang-kendali-selam-inggris-43",
+   "dekat": [
+    0,
+    -0.45
+   ],
+   "hadap": 0,
+   "geser": 0.14,
+   "putar": 10,
+   "turun": 0.12,
+   "lantai": 0.0,
+   "kanan": {
+    "titik": [
+     -0.33,
+     1.16,
+     0
+    ],
+    "sumbu": [
+     1,
+     0,
+     0
+    ],
+    "tebal": 0.02
+   },
+   "kiri": {
+    "titik": [
+     0.33,
+     1.16,
+     0
+    ],
+    "sumbu": [
+     -1,
+     0,
+     0
+    ],
+    "tebal": 0.02
+   },
+   "tanpa": [
+    "r_periskop"
+   ]
+  },
+  {
+   "ad": "7 gould",
+   "orang": "c3",
+   "gerak": "gagang",
+   "tempat": "ruang-kendali-selam-inggris-43",
+   "dekat": [
+    -1.2,
+    -1.62
+   ],
+   "hadap": -90,
+   "geser": 0.16,
+   "putar": 10,
+   "turun": 0.12,
+   "lantai": 0.0,
+   "kanan": {
+    "titik": [
+     -1.7,
+     1.22,
+     -1.52
+    ],
+    "sumbu": [
+     0,
+     0,
+     1
+    ],
+    "tebal": 0.016
+   },
+   "kiri": {
+    "titik": [
+     -1.7,
+     1.22,
+     -1.78
+    ],
+    "sumbu": [
+     0,
+     0,
+     -1
+    ],
+    "tebal": 0.016
+   }
+  },
+  {
+   "ad": "10 goncang",
+   "orang": "gd",
+   "gerak": "kemudi",
+   "tempat": "ruang-kendali-selam-inggris-43",
+   "dekat": [
+    1.06,
+    0.95
+   ],
+   "hadap": 90,
+   "geser": 0.12,
+   "putar": 8,
+   "lantai": 0.06,
+   "kanan": {
+    "titik": [
+     1.5,
+     1.046,
+     1.165
+    ],
+    "sumbu": [
+     0,
+     0.913,
+     -0.408
+    ],
+    "tebal": 0.016
+   },
+   "kiri": {
+    "titik": [
+     1.5,
+     1.046,
+     0.735
+    ],
+    "sumbu": [
+     0,
+     0.913,
+     0.408
+    ],
+    "tebal": 0.016
+   }
+  },
+  {
+   "ad": "10 goncang",
+   "orang": "c2",
+   "gerak": "kemudi",
+   "tempat": "ruang-kendali-selam-inggris-43",
+   "dekat": [
+    1.06,
+    -0.15
+   ],
+   "hadap": 90,
+   "geser": 0.12,
+   "putar": 8,
+   "lantai": 0.06,
+   "kanan": {
+    "titik": [
+     1.5,
+     1.046,
+     0.065
+    ],
+    "sumbu": [
+     0,
+     0.913,
+     -0.408
+    ],
+    "tebal": 0.016
+   },
+   "kiri": {
+    "titik": [
+     1.5,
+     1.046,
+     -0.365
+    ],
+    "sumbu": [
+     0,
+     0.913,
+     0.408
+    ],
+    "tebal": 0.016
+   }
+  },
+  {
+   "ad": "10 goncang",
+   "orang": "kp",
+   "gerak": "gagang",
+   "tempat": "ruang-kendali-selam-inggris-43",
+   "dekat": [
+    0,
+    -0.45
+   ],
+   "hadap": 0,
+   "geser": 0.14,
+   "putar": 10,
+   "turun": 0.12,
+   "lantai": 0.0,
+   "kanan": {
+    "titik": [
+     -0.33,
+     1.16,
+     0
+    ],
+    "sumbu": [
+     1,
+     0,
+     0
+    ],
+    "tebal": 0.02
+   },
+   "kiri": {
+    "titik": [
+     0.33,
+     1.16,
+     0
+    ],
+    "sumbu": [
+     -1,
+     0,
+     0
+    ],
+    "tebal": 0.02
+   },
+   "tanpa": [
+    "r_periskop"
+   ]
+  },
+  {
+   "ad": "10 goncang",
+   "orang": "c3",
+   "gerak": "gagang",
+   "tempat": "ruang-kendali-selam-inggris-43",
+   "dekat": [
+    -1.2,
+    -1.62
+   ],
+   "hadap": -90,
+   "geser": 0.16,
+   "putar": 10,
+   "turun": 0.12,
+   "lantai": 0.0,
+   "kanan": {
+    "titik": [
+     -1.7,
+     1.22,
+     -1.52
+    ],
+    "sumbu": [
+     0,
+     0,
+     1
+    ],
+    "tebal": 0.016
+   },
+   "kiri": {
+    "titik": [
+     -1.7,
+     1.22,
+     -1.78
+    ],
+    "sumbu": [
+     0,
+     0,
+     -1
+    ],
+    "tebal": 0.016
+   }
+  },
+  {
+   "ad": "12 dorong",
+   "orang": "gd",
+   "gerak": "dorong",
+   "tempat": "geladak-selam-bercelah-41",
+   "dekat": [
+    -0.42,
+    -0.12
+   ],
+   "hadap": -90,
+   "geser": 0.12,
+   "putar": 10,
+   "turun": 0,
+   "lantai": 0.66,
+   "kanan": {
+    "titik": [
+     -0.93,
+     0.8,
+     -0.25
+    ],
+    "telapak": [
+     -1,
+     -0.3,
+     0
+    ]
+   },
+   "kiri": {
+    "titik": [
+     -0.93,
+     0.8,
+     0.01
+    ],
+    "telapak": [
+     -1,
+     -0.3,
+     0
+    ]
+   }
+  },
+  {
+   "ad": "13 lepas",
+   "orang": "gd",
+   "gerak": "dorong",
+   "tempat": "geladak-selam-bercelah-41",
+   "dekat": [
+    -0.42,
+    -0.12
+   ],
+   "hadap": -90,
+   "geser": 0.12,
+   "putar": 10,
+   "turun": 0,
+   "lantai": 0.66,
+   "kanan": {
+    "titik": [
+     -1.0,
+     0.68,
+     -0.25
+    ],
+    "telapak": [
+     0,
+     -1,
+     0
+    ]
+   },
+   "kiri": {
+    "titik": [
+     -1.0,
+     0.68,
+     0.01
+    ],
+    "telapak": [
+     0,
+     -1,
+     0
+    ]
+   }
+  },
+  {
+   "ad": "12 dorong",
+   "orang": "rb",
+   "gerak": "dorong",
+   "tempat": "geladak-selam-bercelah-41",
+   "dekat": [
+    -0.42,
+    0.53
+   ],
+   "hadap": -90,
+   "geser": 0.12,
+   "putar": 10,
+   "turun": 0,
+   "lantai": 0.66,
+   "kanan": {
+    "titik": [
+     -0.93,
+     0.8,
+     0.4
+    ],
+    "telapak": [
+     -1,
+     -0.3,
+     0
+    ]
+   },
+   "kiri": {
+    "titik": [
+     -0.93,
+     0.8,
+     0.66
+    ],
+    "telapak": [
+     -1,
+     -0.3,
+     0
+    ]
+   }
+  },
+  {
+   "ad": "13 lepas",
+   "orang": "rb",
+   "gerak": "dorong",
+   "tempat": "geladak-selam-bercelah-41",
+   "dekat": [
+    -0.42,
+    0.53
+   ],
+   "hadap": -90,
+   "geser": 0.12,
+   "putar": 10,
+   "turun": 0,
+   "lantai": 0.66,
+   "kanan": {
+    "titik": [
+     -1.0,
+     0.68,
+     0.4
+    ],
+    "telapak": [
+     0,
+     -1,
+     0
+    ]
+   },
+   "kiri": {
+    "titik": [
+     -1.0,
+     0.68,
+     0.66
+    ],
+    "telapak": [
+     0,
+     -1,
+     0
+    ]
+   }
+  },
+  {
+   "ad": "15 celah",
+   "orang": "gd",
+   "gerak": "rayap",
+   "tempat": "geladak-selam-bercelah-41",
+   "dekat": [
+    0.02,
+    1.89
+   ],
+   "hadap": 0,
+   "geser": 0.12,
+   "putar": 8,
+   "turun": 0,
+   "lantai": 0.0
+  },
+  {
+   "ad": "15 celah",
+   "orang": "rb",
+   "gerak": "rayap",
+   "tempat": "geladak-selam-bercelah-41",
+   "dekat": [
+    -0.1,
+    0.34
+   ],
+   "hadap": 0,
+   "geser": 0.12,
+   "putar": 8,
+   "turun": 0,
+   "lantai": 0.0
+  },
+  {
+   "ad": "16 gelap",
+   "orang": "gd",
+   "gerak": "rayap",
+   "tempat": "geladak-selam-bercelah-41",
+   "dekat": [
+    0.02,
+    1.89
+   ],
+   "hadap": 0,
+   "geser": 0.12,
+   "putar": 8,
+   "turun": 0,
+   "lantai": 0.0
+  },
+  {
+   "ad": "16 gelap",
+   "orang": "rb",
+   "gerak": "rayap",
+   "tempat": "geladak-selam-bercelah-41",
+   "dekat": [
+    -0.1,
+    0.34
+   ],
+   "hadap": 0,
+   "geser": 0.12,
+   "putar": 8,
+   "turun": 0,
+   "lantai": 0.0
+  },
+  {
+   "ad": "17 peluk",
+   "orang": "gd",
+   "gerak": "celahB",
+   "tempat": "geladak-selam-bercelah-41",
+   "dekat": [
+    -0.26,
+    1.75
+   ],
+   "hadap": 0,
+   "tetap": true,
+   "turun": 0,
+   "lantai": 0
+  },
+  {
+   "ad": "17 peluk",
+   "orang": "rb",
+   "gerak": "celahA",
+   "tempat": "geladak-selam-bercelah-41",
+   "dekat": [
+    -0.26,
+    1.75
+   ],
+   "hadap": 0,
+   "tetap": true,
+   "turun": 0,
+   "lantai": 0
+  },
+  {
+   "ad": "18 tarik",
+   "orang": "gd",
+   "gerak": "celahB",
+   "tempat": "geladak-selam-bercelah-41",
+   "dekat": [
+    -0.26,
+    0.2
+   ],
+   "hadap": 0,
+   "tetap": true,
+   "turun": 0,
+   "lantai": 0
+  },
+  {
+   "ad": "18 tarik",
+   "orang": "rb",
+   "gerak": "celahA",
+   "tempat": "geladak-selam-bercelah-41",
+   "dekat": [
+    -0.26,
+    0.2
+   ],
+   "hadap": 0,
+   "tetap": true,
+   "turun": 0,
+   "lantai": 0
+  },
+  {
+   "ad": "19 denting",
+   "orang": "gd",
+   "gerak": "celahB",
+   "tempat": "geladak-selam-bercelah-41",
+   "dekat": [
+    -0.26,
+    -0.4
+   ],
+   "hadap": 0,
+   "tetap": true,
+   "turun": 0,
+   "lantai": 0
+  },
+  {
+   "ad": "19 denting",
+   "orang": "rb",
+   "gerak": "celahA",
+   "tempat": "geladak-selam-bercelah-41",
+   "dekat": [
+    -0.26,
+    -0.4
+   ],
+   "hadap": 0,
+   "tetap": true,
+   "turun": 0,
+   "lantai": 0
+  }
+ ]
+}

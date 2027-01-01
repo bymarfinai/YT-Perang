@@ -1,0 +1,13 @@
+lubang-perlindungan-salju-44
+senapan-mesin-berat-33
+pagar-kawat-ladang @1024
+peta-belgia-44
+peluit-kuningan
+genggam-teropong-dua
+selongsong-senapan-berat-45
+ladang-salju-tepi-hutan @1024
+cemara-salju @1024
+cemara-salju-papan
+pohon-gundul-salju @1024
+pohon-gundul-salju-papan
+senapan-tripo

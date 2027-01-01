@@ -1,0 +1,8 @@
+pengebom-tindih-atas-44
+pengebom-tindih-bawah-44
+pengebom-benteng-43 @512
+kokpit-pengebom-42 @1024
+lorong-pengebom-43 @1024
+jam-panel-ketinggian
+peta-laut-utara-44
+sabuk-peluru-127 @1024

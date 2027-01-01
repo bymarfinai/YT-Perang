@@ -1,0 +1,1045 @@
+{
+ "orang": {
+  "b": {
+   "tinggi": 1.7
+  },
+  "c": {
+   "tinggi": 1.7
+  },
+  "d": {
+   "tinggi": 1.7
+  },
+  "e": {
+   "tinggi": 1.7
+  },
+  "f": {
+   "tinggi": 1.7
+  },
+  "g": {
+   "tinggi": 1.7
+  },
+  "h1": {
+   "tinggi": 1.7
+  },
+  "h2": {
+   "tinggi": 1.7
+  },
+  "h3": {
+   "tinggi": 1.7
+  },
+  "j": {
+   "tinggi": 1.7
+  },
+  "k": {
+   "tinggi": 1.7
+  },
+  "m1": {
+   "tinggi": 1.7
+  },
+  "m2": {
+   "tinggi": 1.7
+  }
+ },
+ "adegan": [
+  {
+   "ad": "1 hook",
+   "orang": "b",
+   "gerak": "dJala",
+   "tempat": "kapal-nelayan-kayu-34",
+   "dekat": [
+    -0.55,
+    -0.75
+   ],
+   "hadap": 90,
+   "lantai": 2.185,
+   "geser": 0.18,
+   "putar": 8,
+   "turun": 0,
+   "tanpa": [
+    "jala"
+   ]
+  },
+  {
+   "ad": "2 kapal",
+   "orang": "b",
+   "gerak": "dJala",
+   "tempat": "kapal-nelayan-kayu-34",
+   "dekat": [
+    -0.55,
+    -0.75
+   ],
+   "hadap": 90,
+   "lantai": 2.185,
+   "geser": 0.18,
+   "putar": 8,
+   "turun": 0,
+   "tanpa": [
+    "jala"
+   ]
+  },
+  {
+   "ad": "2 kapal",
+   "orang": "d",
+   "gerak": "diam",
+   "tempat": "kapal-nelayan-kayu-34",
+   "dekat": [
+    0.95,
+    0.64
+   ],
+   "hadap": 80,
+   "lantai": 2.153,
+   "geser": 0.18,
+   "putar": 8,
+   "turun": 0
+  },
+  {
+   "ad": "2 kapal",
+   "orang": "k",
+   "gerak": "kemudi",
+   "tempat": "kapal-nelayan-kayu-34",
+   "dekat": [
+    0,
+    -2.88
+   ],
+   "hadap": 0,
+   "lantai": 2.182,
+   "geser": 0.12,
+   "putar": 8,
+   "turun": 0.12,
+   "kanan": {
+    "titik": [
+     -0.3,
+     3.2,
+     -2.396
+    ],
+    "sumbu": [
+     0,
+     1,
+     0
+    ],
+    "tebal": 0.02
+   },
+   "kiri": {
+    "titik": [
+     0.3,
+     3.2,
+     -2.396
+    ],
+    "sumbu": [
+     0,
+     1,
+     0
+    ],
+    "tebal": 0.02
+   }
+  },
+  {
+   "ad": "3 palka",
+   "orang": "c",
+   "gerak": "diam",
+   "tempat": "palka-kapal-nelayan-34",
+   "dekat": [
+    -0.22,
+    1.0
+   ],
+   "hadap": 180,
+   "lantai": 0,
+   "geser": 0.2,
+   "putar": 20,
+   "turun": 0.45,
+   "kanan": {
+    "titik": [
+     0.03,
+     1.33,
+     0.86
+    ],
+    "telapak": [
+     -1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "ad": "3 palka",
+   "orang": "e",
+   "gerak": "dBangku",
+   "tempat": "palka-kapal-nelayan-34",
+   "dekat": [
+    0.93,
+    2.2
+   ],
+   "hadap": -90,
+   "lantai": 0.115,
+   "geser": 0.12,
+   "putar": 8,
+   "turun": 0
+  },
+  {
+   "ad": "3 palka",
+   "orang": "f",
+   "gerak": "dBangku",
+   "tempat": "palka-kapal-nelayan-34",
+   "dekat": [
+    0.93,
+    1.475
+   ],
+   "hadap": -90,
+   "lantai": 0.115,
+   "geser": 0.12,
+   "putar": 8,
+   "turun": 0
+  },
+  {
+   "ad": "3 palka",
+   "orang": "g",
+   "gerak": "dBangku",
+   "tempat": "palka-kapal-nelayan-34",
+   "dekat": [
+    0.93,
+    0.75
+   ],
+   "hadap": -90,
+   "lantai": 0.115,
+   "geser": 0.12,
+   "putar": 8,
+   "turun": 0
+  },
+  {
+   "ad": "3 palka",
+   "orang": "j",
+   "gerak": "dBangku",
+   "tempat": "palka-kapal-nelayan-34",
+   "dekat": [
+    0.93,
+    0.025
+   ],
+   "hadap": -90,
+   "lantai": 0.115,
+   "geser": 0.12,
+   "putar": 8,
+   "turun": 0
+  },
+  {
+   "ad": "3 palka",
+   "orang": "h1",
+   "gerak": "dBangku",
+   "tempat": "palka-kapal-nelayan-34",
+   "dekat": [
+    -0.93,
+    0.025
+   ],
+   "hadap": 90,
+   "lantai": 0.115,
+   "geser": 0.12,
+   "putar": 8,
+   "turun": 0
+  },
+  {
+   "ad": "3 palka",
+   "orang": "h2",
+   "gerak": "dBangku",
+   "tempat": "palka-kapal-nelayan-34",
+   "dekat": [
+    -0.93,
+    1.475
+   ],
+   "hadap": 90,
+   "lantai": 0.115,
+   "geser": 0.12,
+   "putar": 8,
+   "turun": 0
+  },
+  {
+   "ad": "3 palka",
+   "orang": "h3",
+   "gerak": "dBangku",
+   "tempat": "palka-kapal-nelayan-34",
+   "dekat": [
+    -0.93,
+    0.75
+   ],
+   "hadap": 90,
+   "lantai": 0.115,
+   "geser": 0.12,
+   "putar": 8,
+   "turun": 0
+  },
+  {
+   "ad": "13 napas",
+   "orang": "e",
+   "gerak": "dBangku",
+   "tempat": "palka-kapal-nelayan-34",
+   "dekat": [
+    0.93,
+    2.2
+   ],
+   "hadap": -90,
+   "lantai": 0.115,
+   "geser": 0.12,
+   "putar": 8,
+   "turun": 0
+  },
+  {
+   "ad": "13 napas",
+   "orang": "f",
+   "gerak": "dBangku",
+   "tempat": "palka-kapal-nelayan-34",
+   "dekat": [
+    0.93,
+    1.475
+   ],
+   "hadap": -90,
+   "lantai": 0.115,
+   "geser": 0.12,
+   "putar": 8,
+   "turun": 0
+  },
+  {
+   "ad": "13 napas",
+   "orang": "g",
+   "gerak": "dBangku",
+   "tempat": "palka-kapal-nelayan-34",
+   "dekat": [
+    0.93,
+    0.75
+   ],
+   "hadap": -90,
+   "lantai": 0.115,
+   "geser": 0.12,
+   "putar": 8,
+   "turun": 0
+  },
+  {
+   "ad": "13 napas",
+   "orang": "j",
+   "gerak": "dBangku",
+   "tempat": "palka-kapal-nelayan-34",
+   "dekat": [
+    0.93,
+    0.025
+   ],
+   "hadap": -90,
+   "lantai": 0.115,
+   "geser": 0.12,
+   "putar": 8,
+   "turun": 0
+  },
+  {
+   "ad": "13 napas",
+   "orang": "h1",
+   "gerak": "dBangku",
+   "tempat": "palka-kapal-nelayan-34",
+   "dekat": [
+    -0.93,
+    0.025
+   ],
+   "hadap": 90,
+   "lantai": 0.115,
+   "geser": 0.12,
+   "putar": 8,
+   "turun": 0
+  },
+  {
+   "ad": "13 napas",
+   "orang": "h2",
+   "gerak": "dBangku",
+   "tempat": "palka-kapal-nelayan-34",
+   "dekat": [
+    -0.93,
+    1.475
+   ],
+   "hadap": 90,
+   "lantai": 0.115,
+   "geser": 0.12,
+   "putar": 8,
+   "turun": 0
+  },
+  {
+   "ad": "13 napas",
+   "orang": "h3",
+   "gerak": "dBangku",
+   "tempat": "palka-kapal-nelayan-34",
+   "dekat": [
+    -0.93,
+    0.75
+   ],
+   "hadap": 90,
+   "lantai": 0.115,
+   "geser": 0.12,
+   "putar": 8,
+   "turun": 0
+  },
+  {
+   "ad": "4 intai",
+   "orang": "m1",
+   "gerak": "teropong",
+   "tempat": "penyapu-ranjau-polos-41",
+   "dekat": [
+    -1.2,
+    4.95
+   ],
+   "hadap": -90,
+   "lantai": 6.14,
+   "geser": 0.18,
+   "putar": 8,
+   "turun": 0
+  },
+  {
+   "ad": "4 intai",
+   "orang": "b",
+   "gerak": "dJala",
+   "tempat": "kapal-nelayan-kayu-34",
+   "dekat": [
+    -0.55,
+    -0.75
+   ],
+   "hadap": 90,
+   "lantai": 2.185,
+   "geser": 0.18,
+   "putar": 8,
+   "turun": 0,
+   "tanpa": [
+    "jala"
+   ]
+  },
+  {
+   "ad": "4 intai",
+   "orang": "k",
+   "gerak": "kemudi",
+   "tempat": "kapal-nelayan-kayu-34",
+   "dekat": [
+    0,
+    -2.88
+   ],
+   "hadap": 0,
+   "lantai": 2.182,
+   "geser": 0.12,
+   "putar": 8,
+   "turun": 0.12,
+   "kanan": {
+    "titik": [
+     -0.3,
+     3.2,
+     -2.396
+    ],
+    "sumbu": [
+     0,
+     1,
+     0
+    ],
+    "tebal": 0.02
+   },
+   "kiri": {
+    "titik": [
+     0.3,
+     3.2,
+     -2.396
+    ],
+    "sumbu": [
+     0,
+     1,
+     0
+    ],
+    "tebal": 0.02
+   }
+  },
+  {
+   "ad": "6 kano",
+   "orang": "b",
+   "gerak": "dKano",
+   "tempat": "kayak-lipat-gelap-43",
+   "dekat": [
+    0,
+    0.38
+   ],
+   "hadap": 0,
+   "lantai": -0.12,
+   "geser": 0.08,
+   "putar": 3,
+   "turun": 0,
+   "tanpa": [
+    "dayung"
+   ],
+   "kanan": {
+    "titik": [
+     -0.27,
+     0.74,
+     0.8
+    ],
+    "sumbu": [
+     1,
+     0,
+     0
+    ],
+    "tebal": 0.018
+   },
+   "kiri": {
+    "titik": [
+     0.27,
+     0.74,
+     0.8
+    ],
+    "sumbu": [
+     -1,
+     0,
+     0
+    ],
+    "tebal": 0.018
+   }
+  },
+  {
+   "ad": "6 kano",
+   "orang": "d",
+   "gerak": "dKano",
+   "tempat": "kayak-lipat-gelap-43",
+   "dekat": [
+    0,
+    -0.72
+   ],
+   "hadap": 0,
+   "lantai": -0.12,
+   "geser": 0.08,
+   "putar": 3,
+   "turun": 0,
+   "tanpa": [
+    "dayung"
+   ],
+   "kanan": {
+    "titik": [
+     -0.27,
+     0.74,
+     -0.3
+    ],
+    "sumbu": [
+     1,
+     0,
+     0
+    ],
+    "tebal": 0.018
+   },
+   "kiri": {
+    "titik": [
+     0.27,
+     0.74,
+     -0.3
+    ],
+    "sumbu": [
+     -1,
+     0,
+     0
+    ],
+    "tebal": 0.018
+   }
+  },
+  {
+   "ad": "6 kano",
+   "orang": "c",
+   "gerak": "dKano",
+   "tempat": [
+    {
+     "kunci": "kayak-lipat-gelap-43",
+     "x": 6
+    }
+   ],
+   "dekat": [
+    6,
+    0.38
+   ],
+   "hadap": 0,
+   "lantai": -0.12,
+   "geser": 0.08,
+   "putar": 3,
+   "turun": 0,
+   "tanpa": [
+    "dayung"
+   ],
+   "kanan": {
+    "titik": [
+     5.73,
+     0.74,
+     0.8
+    ],
+    "sumbu": [
+     1,
+     0,
+     0
+    ],
+    "tebal": 0.018
+   },
+   "kiri": {
+    "titik": [
+     6.27,
+     0.74,
+     0.8
+    ],
+    "sumbu": [
+     -1,
+     0,
+     0
+    ],
+    "tebal": 0.018
+   }
+  },
+  {
+   "ad": "6 kano",
+   "orang": "e",
+   "gerak": "dKano",
+   "tempat": [
+    {
+     "kunci": "kayak-lipat-gelap-43",
+     "x": 6
+    }
+   ],
+   "dekat": [
+    6,
+    -0.72
+   ],
+   "hadap": 0,
+   "lantai": -0.12,
+   "geser": 0.08,
+   "putar": 3,
+   "turun": 0,
+   "tanpa": [
+    "dayung"
+   ],
+   "kanan": {
+    "titik": [
+     5.73,
+     0.74,
+     -0.3
+    ],
+    "sumbu": [
+     1,
+     0,
+     0
+    ],
+    "tebal": 0.018
+   },
+   "kiri": {
+    "titik": [
+     6.27,
+     0.74,
+     -0.3
+    ],
+    "sumbu": [
+     -1,
+     0,
+     0
+    ],
+    "tebal": 0.018
+   }
+  },
+  {
+   "ad": "6 kano",
+   "orang": "f",
+   "gerak": "dKano",
+   "tempat": [
+    {
+     "kunci": "kayak-lipat-gelap-43",
+     "x": -6
+    }
+   ],
+   "dekat": [
+    -6,
+    0.38
+   ],
+   "hadap": 0,
+   "lantai": -0.12,
+   "geser": 0.08,
+   "putar": 3,
+   "turun": 0,
+   "tanpa": [
+    "dayung"
+   ],
+   "kanan": {
+    "titik": [
+     -6.27,
+     0.74,
+     0.8
+    ],
+    "sumbu": [
+     1,
+     0,
+     0
+    ],
+    "tebal": 0.018
+   },
+   "kiri": {
+    "titik": [
+     -5.73,
+     0.74,
+     0.8
+    ],
+    "sumbu": [
+     -1,
+     0,
+     0
+    ],
+    "tebal": 0.018
+   }
+  },
+  {
+   "ad": "6 kano",
+   "orang": "g",
+   "gerak": "dKano",
+   "tempat": [
+    {
+     "kunci": "kayak-lipat-gelap-43",
+     "x": -6
+    }
+   ],
+   "dekat": [
+    -6,
+    -0.72
+   ],
+   "hadap": 0,
+   "lantai": -0.12,
+   "geser": 0.08,
+   "putar": 3,
+   "turun": 0,
+   "tanpa": [
+    "dayung"
+   ],
+   "kanan": {
+    "titik": [
+     -6.27,
+     0.74,
+     -0.3
+    ],
+    "sumbu": [
+     1,
+     0,
+     0
+    ],
+    "tebal": 0.018
+   },
+   "kiri": {
+    "titik": [
+     -5.73,
+     0.74,
+     -0.3
+    ],
+    "sumbu": [
+     -1,
+     0,
+     0
+    ],
+    "tebal": 0.018
+   }
+  },
+  {
+   "ad": "7 tempel",
+   "orang": "b",
+   "gerak": "dKano",
+   "tempat": "kayak-lipat-gelap-43",
+   "dekat": [
+    0,
+    0.38
+   ],
+   "hadap": 0,
+   "lantai": -0.12,
+   "geser": 0.08,
+   "putar": 3,
+   "turun": 0,
+   "tanpa": [
+    "dayung"
+   ],
+   "kanan": {
+    "titik": [
+     0.04,
+     0.7,
+     0.74
+    ],
+    "sumbu": [
+     0.601,
+     -0.231,
+     0.766
+    ],
+    "tebal": 0.018
+   },
+   "kiri": {
+    "titik": [
+     0.202,
+     0.638,
+     0.947
+    ],
+    "sumbu": [
+     0.601,
+     -0.231,
+     0.766
+    ],
+    "tebal": 0.018
+   }
+  },
+  {
+   "ad": "7 tempel",
+   "orang": "d",
+   "gerak": "dKano",
+   "tempat": "kayak-lipat-gelap-43",
+   "dekat": [
+    0,
+    -0.72
+   ],
+   "hadap": 0,
+   "lantai": -0.12,
+   "geser": 0.08,
+   "putar": 3,
+   "turun": 0,
+   "tanpa": [
+    "dayung"
+   ],
+   "kanan": {
+    "titik": [
+     -0.27,
+     0.74,
+     -0.3
+    ],
+    "sumbu": [
+     1,
+     0,
+     0
+    ],
+    "tebal": 0.018
+   },
+   "kiri": {
+    "titik": [
+     0.27,
+     0.74,
+     -0.3
+    ],
+    "sumbu": [
+     -1,
+     0,
+     0
+    ],
+    "tebal": 0.018
+   }
+  },
+  {
+   "ad": "9 tiarap",
+   "orang": "b",
+   "gerak": "tiarap",
+   "tempat": "kapal-nelayan-kayu-34",
+   "dekat": [
+    0.45,
+    1.581
+   ],
+   "hadap": 90,
+   "lantai": 2.226,
+   "geser": 0.25,
+   "putar": 8,
+   "turun": 0,
+   "kanan": {
+    "titik": [
+     1.07,
+     2.334,
+     1.671
+    ],
+    "sumbu": [
+     0.25,
+     1,
+     0
+    ],
+    "tebal": 0.02
+   },
+   "kiri": {
+    "titik": [
+     1.205,
+     2.357,
+     1.659
+    ],
+    "telapak": [
+     0,
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "ad": "14 pergi",
+   "orang": "b",
+   "gerak": "tiarap",
+   "tempat": "kapal-nelayan-kayu-34",
+   "dekat": [
+    0.45,
+    1.581
+   ],
+   "hadap": 90,
+   "lantai": 2.226,
+   "geser": 0.25,
+   "putar": 8,
+   "turun": 0,
+   "kanan": {
+    "titik": [
+     1.07,
+     2.334,
+     1.671
+    ],
+    "sumbu": [
+     0.25,
+     1,
+     0
+    ],
+    "tebal": 0.02
+   },
+   "kiri": {
+    "titik": [
+     1.205,
+     2.357,
+     1.659
+    ],
+    "telapak": [
+     0,
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "ad": "10 tabrak",
+   "orang": "k",
+   "gerak": "kemudi",
+   "tempat": "kapal-nelayan-kayu-34",
+   "dekat": [
+    0,
+    -2.88
+   ],
+   "hadap": 0,
+   "lantai": 2.182,
+   "geser": 0.12,
+   "putar": 8,
+   "turun": 0.12,
+   "kanan": {
+    "titik": [
+     -0.3,
+     3.2,
+     -2.396
+    ],
+    "sumbu": [
+     0,
+     1,
+     0
+    ],
+    "tebal": 0.02
+   },
+   "kiri": {
+    "titik": [
+     0.3,
+     3.2,
+     -2.396
+    ],
+    "sumbu": [
+     0,
+     1,
+     0
+    ],
+    "tebal": 0.02
+   }
+  },
+  {
+   "ad": "11 menit",
+   "orang": "b",
+   "gerak": "dJala",
+   "tempat": "kapal-nelayan-kayu-34",
+   "dekat": [
+    -0.55,
+    -0.75
+   ],
+   "hadap": 90,
+   "lantai": 2.185,
+   "geser": 0.18,
+   "putar": 8,
+   "turun": 0,
+   "tanpa": [
+    "jala"
+   ]
+  },
+  {
+   "ad": "12 tatap",
+   "orang": "m1",
+   "gerak": "diam",
+   "tempat": "penyapu-ranjau-polos-41",
+   "dekat": [
+    -1.99,
+    1.2
+   ],
+   "hadap": -90,
+   "lantai": 3.77,
+   "geser": 0.12,
+   "putar": 8,
+   "turun": 0
+  },
+  {
+   "ad": "12 tatap",
+   "orang": "m2",
+   "gerak": "diam",
+   "tempat": "penyapu-ranjau-polos-41",
+   "dekat": [
+    -1.9,
+    2
+   ],
+   "hadap": -90,
+   "lantai": 3.77,
+   "geser": 0.1,
+   "putar": 8,
+   "turun": 0
+  },
+  {
+   "ad": "14 pergi",
+   "orang": "d",
+   "gerak": "diam",
+   "tempat": "kapal-nelayan-kayu-34",
+   "dekat": [
+    0.95,
+    0.64
+   ],
+   "hadap": 80,
+   "lantai": 2.153,
+   "geser": 0.18,
+   "putar": 8,
+   "turun": 0
+  },
+  {
+   "ad": "14 pergi",
+   "orang": "k",
+   "gerak": "kemudi",
+   "tempat": "kapal-nelayan-kayu-34",
+   "dekat": [
+    0,
+    -2.88
+   ],
+   "hadap": 0,
+   "lantai": 2.182,
+   "geser": 0.12,
+   "putar": 8,
+   "turun": 0.12,
+   "kanan": {
+    "titik": [
+     -0.3,
+     3.2,
+     -2.396
+    ],
+    "sumbu": [
+     0,
+     1,
+     0
+    ],
+    "tebal": 0.02
+   },
+   "kiri": {
+    "titik": [
+     0.3,
+     3.2,
+     -2.396
+    ],
+    "sumbu": [
+     0,
+     1,
+     0
+    ],
+    "tebal": 0.02
+   }
+  }
+ ]
+}

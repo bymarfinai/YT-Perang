@@ -1,0 +1,242 @@
+{
+ "gerakLama": true,
+ "_": "Awak kapal selam Amerika 1943 dari komponen stok (kemeja khaki / biru, tanpa lambang).",
+ "kainRinci": true,
+ "mukaHidup": true,
+ "lampuTepi": true,
+ "klip": {
+  "diam": [
+   "tripo:idle",
+   0,
+   5,
+   "tegang",
+   8
+  ],
+  "lihat": [
+   "tripo:look_around",
+   0,
+   7,
+   "worried",
+   8
+  ],
+  "tunjuk": [
+   "tripo:menunjuk_arah",
+   0,
+   0,
+   "shock"
+  ],
+  "rebah": [
+   "tripo:bertahan_rel",
+   0,
+   0,
+   "tegang",
+   8
+  ],
+  "kemudi": [
+   "tripo:idle",
+   0,
+   5,
+   "tegang",
+   10,
+   {
+    "pegang": {
+     "tangan": [
+      0.24,
+      1.0,
+      0.46
+     ],
+     "kerja": "setir"
+    }
+   }
+  ],
+  "hempas": [
+   "tripo:hit_to_side",
+   0,
+   0,
+   "shock"
+  ],
+  "turun": [
+   "tripo:turun_tangga_tegak",
+   0,
+   0,
+   "takut"
+  ],
+  "jalan": [
+   "tripo:walk",
+   0,
+   0,
+   "shock"
+  ]
+ },
+ "orang": {
+  "kp": {
+   "resep": "nelayan",
+   "ubah": {
+    "nama": "Kapten",
+    "kulit": "#eebd98",
+    "rambut": "#3a2a20",
+    "gaya": "cepak",
+    "topi": "pet",
+    "janggut": "",
+    "kumis": null,
+    "pola": "",
+    "atasan": "kemeja",
+    "baju": "#a89668",
+    "kaos": "#a89668",
+    "lengan": "",
+    "celana": "#a08e62",
+    "sepatu": "#1f1b1b",
+    "warnaTopi": "#a89668",
+    "pitaTopi": "#5a4a30"
+   },
+   "klip": [
+    "diam",
+    "rebah"
+   ]
+  },
+  "xo": {
+   "resep": "nelayan",
+   "ubah": {
+    "nama": "Wakil kapten",
+    "kulit": "#e2ac86",
+    "rambut": "#2a1e18",
+    "gaya": "rapi",
+    "topi": "",
+    "janggut": "",
+    "kumis": null,
+    "pola": "",
+    "atasan": "kemeja",
+    "baju": "#a89668",
+    "kaos": "#a89668",
+    "lengan": "",
+    "celana": "#a08e62",
+    "sepatu": "#1f1b1b",
+    "warnaTopi": "#a89668",
+    "pitaTopi": "#5a4a30"
+   },
+   "klip": [
+    "diam"
+   ]
+  },
+  "a1": {
+   "resep": "nelayan",
+   "ubah": {
+    "nama": "Pengawas 1",
+    "kulit": "#f0c7a8",
+    "rambut": "#8a5a2e",
+    "gaya": "cepak",
+    "topi": "pelaut",
+    "janggut": "",
+    "kumis": null,
+    "pola": "",
+    "atasan": "kemeja",
+    "baju": "#7f98b4",
+    "kaos": "#7f98b4",
+    "lengan": "gulung",
+    "celana": "#2c3850",
+    "sepatu": "#1f1b1b",
+    "warnaTopi": "#a9a79f"
+   },
+   "klip": [
+    "lihat",
+    "tunjuk"
+   ]
+  },
+  "a2": {
+   "resep": "nelayan",
+   "ubah": {
+    "nama": "Pengawas 2",
+    "kulit": "#8a5a3a",
+    "rambut": "#17110f",
+    "gaya": "cepak",
+    "topi": "kupluk",
+    "janggut": "",
+    "kumis": null,
+    "pola": "",
+    "atasan": "kemeja",
+    "baju": "#39435c",
+    "kaos": "#39435c",
+    "lengan": "",
+    "celana": "#2c3850",
+    "sepatu": "#1f1b1b",
+    "warnaTopi": "#28304a",
+    "pitaTopi": "#222a40"
+   },
+   "klip": [
+    "lihat",
+    "kemudi",
+    "turun",
+    "jalan"
+   ]
+  },
+  "a3": {
+   "resep": "nelayan",
+   "ubah": {
+    "nama": "Pengawas 3",
+    "kulit": "#f3cdb4",
+    "rambut": "#b5622c",
+    "gaya": "acak",
+    "topi": "",
+    "janggut": "",
+    "kumis": null,
+    "pola": "",
+    "atasan": "kemeja",
+    "baju": "#6d87a4",
+    "kaos": "#6d87a4",
+    "lengan": "gulung",
+    "celana": "#2c3850",
+    "sepatu": "#1f1b1b"
+   },
+   "klip": [
+    "lihat",
+    "jalan"
+   ]
+  },
+  "b1": {
+   "resep": "nelayan",
+   "ubah": {
+    "nama": "Awak 1",
+    "kulit": "#efc3a2",
+    "rambut": "#6b4526",
+    "gaya": "cepak",
+    "topi": "",
+    "janggut": "",
+    "kumis": null,
+    "pola": "",
+    "atasan": "kemeja",
+    "baju": "#8fa6be",
+    "kaos": "#8fa6be",
+    "lengan": "gulung",
+    "celana": "#2c3850",
+    "sepatu": "#1f1b1b"
+   },
+   "klip": [
+    "diam",
+    "hempas"
+   ]
+  },
+  "b2": {
+   "resep": "nelayan",
+   "ubah": {
+    "nama": "Awak 2",
+    "kulit": "#d9a07a",
+    "rambut": "#2a1e18",
+    "gaya": "cepak",
+    "topi": "",
+    "janggut": "pendek",
+    "kumis": null,
+    "pola": "",
+    "atasan": "jersey",
+    "baju": "#e6e0d0",
+    "kaos": "#e6e0d0",
+    "lengan": "pendek",
+    "celana": "#2c3850",
+    "sepatu": "#1f1b1b"
+   },
+   "klip": [
+    "diam",
+    "hempas"
+   ]
+  }
+ }
+}

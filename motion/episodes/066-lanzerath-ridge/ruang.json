@@ -1,0 +1,381 @@
+{
+ "orang": {},
+ "adegan": [
+  {
+   "ad": "1 celah",
+   "orang": "a1",
+   "gerak": "gagang",
+   "tempat": [
+    {
+     "kunci": "lubang-perlindungan-salju-44"
+    },
+    {
+     "kunci": "senapan-mesin-berat-33",
+     "x": 0,
+     "y": 0.02,
+     "z": 1.15
+    }
+   ],
+   "tanpa": [
+    "kaki2",
+    "kaki_ruas2",
+    "kaki_tapak2",
+    "kotak_peluru",
+    "r_laras_sabuk"
+   ],
+   "dekat": [
+    0,
+    0.12
+   ],
+   "hadap": 0,
+   "geser": 0.35,
+   "putar": 10,
+   "lantai": -1.08,
+   "turun": 0.25,
+   "kanan": {
+    "titik": [
+     -0.058,
+     0.415,
+     0.594
+    ],
+    "sumbu": [
+     0,
+     1,
+     0
+    ],
+    "tebal": 0.014
+   },
+   "kiri": {
+    "titik": [
+     0.058,
+     0.415,
+     0.594
+    ],
+    "sumbu": [
+     0,
+     1,
+     0
+    ],
+    "tebal": 0.014
+   }
+  },
+  {
+   "ad": "1 celah",
+   "orang": "a2",
+   "gerak": "gagang",
+   "tempat": "lubang-perlindungan-salju-44",
+   "dekat": [
+    -0.68,
+    0.3
+   ],
+   "hadap": 8,
+   "geser": 0.3,
+   "putar": 15,
+   "lantai": -1.08,
+   "turun": 0.25,
+   "kanan": {
+    "titik": [
+     -0.86,
+     0.24,
+     0.8
+    ],
+    "telapak": [
+     0,
+     -1,
+     0
+    ]
+   },
+   "kiri": {
+    "titik": [
+     -0.52,
+     0.24,
+     0.8
+    ],
+    "telapak": [
+     0,
+     -1,
+     0
+    ]
+   }
+  },
+  {
+   "ad": "1 celah",
+   "orang": "a3",
+   "gerak": "gagang",
+   "tempat": "lubang-perlindungan-salju-44",
+   "dekat": [
+    0.7,
+    0.3
+   ],
+   "hadap": -8,
+   "geser": 0.3,
+   "putar": 15,
+   "lantai": -1.08,
+   "turun": 0.25,
+   "kanan": {
+    "titik": [
+     0.52,
+     0.24,
+     0.8
+    ],
+    "telapak": [
+     0,
+     -1,
+     0
+    ]
+   },
+   "kiri": {
+    "titik": [
+     0.86,
+     0.24,
+     0.8
+    ],
+    "telapak": [
+     0,
+     -1,
+     0
+    ]
+   }
+  },
+  {
+   "ad": "3 sabuk",
+   "orang": "a1",
+   "gerak": "gagang",
+   "tempat": [
+    {
+     "kunci": "lubang-perlindungan-salju-44"
+    },
+    {
+     "kunci": "senapan-mesin-berat-33",
+     "x": 0,
+     "y": 0.02,
+     "z": 1.15
+    }
+   ],
+   "tanpa": [
+    "kaki2",
+    "kaki_ruas2",
+    "kaki_tapak2",
+    "kotak_peluru",
+    "r_laras_sabuk"
+   ],
+   "dekat": [
+    0,
+    0.208
+   ],
+   "hadap": 0,
+   "geser": 0.35,
+   "putar": 10,
+   "lantai": -1.08,
+   "turun": 0.25,
+   "kanan": {
+    "titik": [
+     -0.058,
+     0.415,
+     0.594
+    ],
+    "sumbu": [
+     0,
+     1,
+     0
+    ],
+    "tebal": 0.014
+   },
+   "kiri": {
+    "titik": [
+     0.058,
+     0.415,
+     0.594
+    ],
+    "sumbu": [
+     0,
+     1,
+     0
+    ],
+    "tebal": 0.014
+   },
+   "tetap": true,
+   "tekuk": 0.02
+  },
+  {
+   "ad": "10 laras",
+   "orang": "a1",
+   "gerak": "gagang",
+   "tempat": [
+    {
+     "kunci": "lubang-perlindungan-salju-44"
+    },
+    {
+     "kunci": "senapan-mesin-berat-33",
+     "x": 0,
+     "y": 0.02,
+     "z": 1.15
+    }
+   ],
+   "tanpa": [
+    "kaki2",
+    "kaki_ruas2",
+    "kaki_tapak2",
+    "kotak_peluru",
+    "r_laras_sabuk"
+   ],
+   "dekat": [
+    0,
+    0.208
+   ],
+   "hadap": 0,
+   "geser": 0.35,
+   "putar": 10,
+   "lantai": -1.08,
+   "turun": 0.25,
+   "kanan": {
+    "titik": [
+     -0.058,
+     0.415,
+     0.594
+    ],
+    "sumbu": [
+     0,
+     1,
+     0
+    ],
+    "tebal": 0.014
+   },
+   "kiri": {
+    "titik": [
+     0.058,
+     0.415,
+     0.594
+    ],
+    "sumbu": [
+     0,
+     1,
+     0
+    ],
+    "tebal": 0.014
+   },
+   "tetap": true,
+   "tekuk": 0.02
+  },
+  {
+   "ad": "11 senja",
+   "orang": "a1",
+   "gerak": "gagang",
+   "tempat": [
+    {
+     "kunci": "lubang-perlindungan-salju-44"
+    },
+    {
+     "kunci": "senapan-mesin-berat-33",
+     "x": 0,
+     "y": 0.02,
+     "z": 1.15
+    }
+   ],
+   "tanpa": [
+    "kaki2",
+    "kaki_ruas2",
+    "kaki_tapak2",
+    "kotak_peluru",
+    "r_laras_sabuk"
+   ],
+   "dekat": [
+    0,
+    0.208
+   ],
+   "hadap": 0,
+   "geser": 0.35,
+   "putar": 10,
+   "lantai": -1.08,
+   "turun": 0.25,
+   "kanan": {
+    "titik": [
+     -0.058,
+     0.415,
+     0.594
+    ],
+    "sumbu": [
+     0,
+     1,
+     0
+    ],
+    "tebal": 0.014
+   },
+   "kiri": {
+    "titik": [
+     0.058,
+     0.415,
+     0.594
+    ],
+    "sumbu": [
+     0,
+     1,
+     0
+    ],
+    "tebal": 0.014
+   },
+   "tetap": true,
+   "tekuk": 0.02
+  },
+  {
+   "ad": "12 habis",
+   "orang": "a1",
+   "gerak": "gagang",
+   "tempat": [
+    {
+     "kunci": "lubang-perlindungan-salju-44"
+    },
+    {
+     "kunci": "senapan-mesin-berat-33",
+     "x": 0,
+     "y": 0.02,
+     "z": 1.15
+    }
+   ],
+   "tanpa": [
+    "kaki2",
+    "kaki_ruas2",
+    "kaki_tapak2",
+    "kotak_peluru",
+    "r_laras_sabuk"
+   ],
+   "dekat": [
+    0,
+    0.208
+   ],
+   "hadap": 0,
+   "geser": 0.35,
+   "putar": 10,
+   "lantai": -1.08,
+   "turun": 0.25,
+   "kanan": {
+    "titik": [
+     -0.058,
+     0.415,
+     0.594
+    ],
+    "sumbu": [
+     0,
+     1,
+     0
+    ],
+    "tebal": 0.014
+   },
+   "kiri": {
+    "titik": [
+     0.058,
+     0.415,
+     0.594
+    ],
+    "sumbu": [
+     0,
+     1,
+     0
+    ],
+    "tebal": 0.014
+   },
+   "tetap": true,
+   "tekuk": 0.02
+  }
+ ]
+}

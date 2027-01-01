@@ -511,12 +511,31 @@ Paket 3 dari `docs/GERAK-060-077.md`. Resep `tools/tripo/racik/parasut.js`, kelo
 - Uji `uji-racik.cjs` di 9 tokoh: 35 dari 36 lulus. Yang gagal tokoh 74 (astronot) di `gantung_parasut`: tangan masuk helm 3,9 cm. Lima penerbang jet (`penerbangJet67`, `-2`, `-lepas`, `penerbangJet95`, `-lepas`), pemakai utamanya, lulus di keempat gerak.
 - `uji-gerak.cjs` di tokoh 1: 3 dari 4 lulus; `lompat_pintu` ditandai karena galeri itu menganggap lantai ada di mana-mana, sedangkan badannya jatuh ke bawah lantai.
 
-### Kelompok 12: hentakan (1 Jan 2027, **belum disetujui user**)
+### Kelompok 12: terlempar dan melompat (31 Des 2026, **disetujui user sebagai stok 1 Jan 2027**)
+Paket 4 (P4.1) dan P3.2 dari `docs/GERAK-060-077.md`, diracik di sesi 065 atas permintaan user. Resep `tools/tripo/racik/hempas.js`, lembar gambar `output/pratinjau/gerak-hempas.jpg` (dibuat ulang dari galeri). Nomor 10 sudah dipakai "tiarap dan ruang sempit" di branch `claude/gerak-inventaris-060-077`.
+
+| Klip | Isi | Ruang | Naskah |
+|---|---|---|---|
+| `tripo:terangkat_berlutut` 2,8 dtk | dua kaki lepas dari lantai (17 cm), tangan terlempar, jatuh ke dua lutut dan dua tangan, kepala terangkat; berakhir ditahan | bebas 0,9 m di depan | 062-5, 065-3, 074-4 |
+| `tripo:terhempas_samping` 2,4 dtk | tersandung ke kiri, bahu kiri kena dinding, lalu bersandar; berakhir ditahan | dinding di x +0,66 dari titik berdiri | sama |
+| `tripo:terhempas_belakang` 2,4 dtk | dua kaki terangkat, punggung kena dinding, melorot setengah jongkok, telapak di dinding; berakhir ditahan | dinding di z −0,74 | sama |
+| `tripo:lompat_ambang` 3,2 dtk | merunduk di ambang (tangan kanan di kusen), melangkah keluar di detik 1,45, meringkuk memegang tali di dada, lalu terlentang | pintu selebar 0,84 m, tinggi 1,64 m, ambang di z +0,36 | 065-6 |
+
+- **Hentakannya selalu di detik 0,35**, dindingnya kena di detik 0,74: samakan detik 0,35 dengan benturan di adegan. Untuk gerak lambat, isi waktu klip dengan `JW(t)`.
+- Dinding miring atau lebih dekat: geser titik berdiri orangnya, jangan klipnya.
+- `lompat_ambang`: sesudah detik 1,45 pinggul di klip hanya turun 90 cm. Jalur jatuh yang sebenarnya ditambahkan di adegan lewat `x`, `y`, `z`.
+- **Uji** (`uji-racik.cjs`, tokoh 0, 1, 2, 3, 4, 16, 59, 66, 74, 99, 467): `terhempas_belakang` lulus 11 dari 11; `lompat_ambang` 10; `terangkat_berlutut` 9; `terhempas_samping` 8. Penerbang (16) lulus keempatnya.
+- **Batasan**: Raja Swedia (59) betis lebarnya masuk lantai 4,0 cm di `terangkat_berlutut` dan 2,3 cm di `lompat_ambang`; penjaga penjara 3 (99) 3,4 cm di `terangkat_berlutut`. Di `terhempas_samping` mantel Opa (4) masuk dinding 2,6 cm, helm penerbang jet 1967 (467) 3,7 cm, helm astronot (74) lebih dari 5 cm. Untuk tokoh itu pakai `terhempas_belakang`.
+- Uji tanpa `--barang`: tokoh yang memegang barang di galeri lengannya diatur barang itu, bukan klip, dan hasil ujinya salah (ketemu 31 Des: penerbang dengan peta).
+
+### Kelompok 13: hentakan (1 Jan 2027, **belum disetujui user**)
 Paket 4 dari `docs/GERAK-060-077.md`. Resep `tools/tripo/racik/hentak.js`, kelompok galeri `hentak`. Jangan dipasang ke episode dulu.
+
+Tiga gerak dinding dan lantainya sejalan dengan kelompok 12, tetapi memenuhi batas sendi manusia. Kelompok 12 dibuat sebelum batas itu ada. Diukur 1 Jan 2027 di tokoh 1: betis terpuntir 150° dan kedutan 114 di `terangkat_berlutut`, lengan bawah 152° dan kedutan 159 di `terhempas_samping`, lengan atas 137° di `terhempas_belakang`, lengan atas 152° dan pergelangan 69° ke samping di `lompat_ambang` (yang aman: `lompat_pintu`). Kelompok 12 tidak diubah; menunggu keputusan user.
 
 | Gerak | Naskah | Isi |
 |---|---|---|
-| `hempas_samping` | 062, 065 | terlempar ke kiri, telapak kiri lalu bahu menahan dinding |
+| `hempas_samping` (2,4 dtk) | 062, 065 | terlempar ke kiri, telapak kiri lalu bahu menahan dinding |
 | `hempas_belakang` | 062, 065 | terlempar ke belakang, ransel kena dinding, dua telapak menahan di belakang |
 | `hempas_angkat` | 065, 075 | kaki lepas dari lantai, jatuh berlutut, dua telapak menahan di lantai |
 | `sentak_kursi` (2 dtk) | 072, 075 | duduk bersabuk, badan atas terlempar ke depan lalu balik ke sandaran |
@@ -524,12 +543,13 @@ Paket 4 dari `docs/GERAK-060-077.md`. Resep `tools/tripo/racik/hentak.js`, kelom
 
 - Kursi: dudukan 45 cm, z −0,28 sampai 0,02 m; sandaran lengan (`sentak_kursi`) 72,5 cm, x ±28,5 cm.
 - **Ransel menembus sandaran** di dua gerak kursi: pakai penerbang atau tokoh tanpa ransel di adegan.
-@@UJI12@@
+- Uji tokoh 1: 5 dari 5 lulus, sendi aman, kedutan paling besar 10,5. Di 9 tokoh, `hempas_samping` gagal di tokoh 2 (1,6 cm), `hempas_angkat` di 59 dan 99 (betis masuk lantai 2,7–3,3 cm), `hempas_belakang` di 2, 4, 66, 74 (1,6–2,0 cm). Dua gerak kursi gagal di tokoh beransel (0, 2, 74: ransel kena sandaran) dan tokoh tebal (4, 59, 66, 99: tangan menekan paha atau badan sampai 6 cm).
 
 ### Perbaikan sendi semua gerak racikan (1 Jan 2027, **menunggu persetujuan user**)
 117 klip kelompok 1–11 diperiksa sendi demi sendi lalu diracik ulang: batas sendi manusia, kedutan, dan kaki geser. Ceritanya sama, posenya yang dibetulkan.
-- Episode 055, 056, 057, 059 tetap memakai gerak lama: `"gerakLama": true` di `tentara.json`-nya, berkasnya di `assets/gerak/arsip/racik-sebelum-sendi/`. Jangan dihapus, supaya videonya tidak berubah kalau dipanggang ulang.
-@@UJI117@@
+- Episode yang dibuat sebelum 1 Jan 2027 dan memakai gerak racikan (055, 056, 057, 059, 060, 061, 062, 064, 066, 069, 070) tetap memakai gerak lama: `"gerakLama": true` di `tentara.json`-nya, berkasnya di `assets/gerak/arsip/racik-sebelum-sendi/`. Jangan dihapus, supaya videonya tidak berubah kalau dipanggang ulang.
+- **Hasil di tokoh 1:** gerak yang punya sendi di luar batas manusia 88 dari 117 menjadi 0; kedutan di atas 18: 50 gerak menjadi 0 (terbesar 236 menjadi 16,5); `uji-racik` 117 dari 117 lulus, kaki geser di bawah 0,6 cm per frame.
+- **Harganya di tokoh lain:** gagal `uji-racik` di 8 tokoh lain naik dari 120 (dari 897 uji) menjadi 212 (dari 936 uji). Kebanyakan lengan menekan jaket tebal 1,6–3 cm, karena siku tidak lagi dipaksa menghindar ke arah yang mustahil. Yang terdalam tokoh 99 dan 4 (sampai 8 cm di `bertahan_rakit_a`, `tarik_rakit_a`, `duduk_kursi`): untuk adegan dekat pakai tokoh berbadan biasa.
 
 ## Urutan per frame
 ```js
@@ -583,6 +603,7 @@ GL.duduk(R, 'selonjor', yJok);   // nama di GL.DUDUK: kursi, rendah, lesehan, se
 Getar moncong ikut dicetak tetapi belum menjadi syarat lulus. Hasil: 138/138 untuk cetakan, `pejuang`, `inggris`, `baret`, dan `opa`. Hasilnya harus sama dalam urutan pemutaran apa pun. Jangan melonggarkan batas supaya lulus.
 
 ## Jebakan
+- **Jaket, rok, atau mantel jadi putih di video** (ketemu user di 066, 1 Jan 2027: "kok pake rok putih"): warnanya ada di titik dan motifnya di gambar, dan panggangan `tentara.json` membuang keduanya kalau tidak diminta. Tulis di orang itu, sejajar dengan `"resep"`: `"warnaTitik": "motif"` (kain bermotif, mis. loreng `penerjunJerman44`) atau `"warnaTitik": true` (kain polos). Alat panggang sekarang mencetak `PERINGATAN` kalau lupa.
 - `AnimationMixer` hanya menulis tulang yang nilainya berubah. Kembalikan tulang ke pose klip sebelum `setTime`, kalau tidak koreksi menumpuk dan kaki terpuntir.
 - Saat ganti klip, kembalikan semua tulang ke pose istirahat dulu. Klip acuan (`walk`) harus diukur sepanjang durasinya sendiri, bukan durasi klip yang sedang diputar.
 - Klip sumber bisa rusak: `dive` meloncat 1,7 m di 2 frame terakhir. Periksa lompatan pinggul di awal dan akhir klip.

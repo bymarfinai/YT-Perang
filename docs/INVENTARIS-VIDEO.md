@@ -5,9 +5,33 @@ Didata 30 Des 2026 dari `main` (`e79f312`), cabang episode, riwayat sesi cloud, 
 | Status | Jumlah | Episode |
 |---|---:|---|
 | Siap upload | 20 | 039, 041–059 (055 jadi dua video, jadi 21 MP4) |
-| Belum selesai | 3 | 060–062 (baru naskah) |
+| Siap render | 11 | 060–070: semuanya di `main` (1 Jan 2027), sedang dirender |
+| Baru naskah | 7 | 071–077 |
 | Arsip | 39 | 001–038 dan 040, keputusan user 30 Des 2026: tidak dipakai lagi |
 | Sudah tayang | tidak ketahuan | tidak ada catatan upload di repo maupun di sesi yang terbaca |
+
+## Pembaruan 1 Jan 2027: 060–070
+Dicek sekitar 10:10 UTC dari `main` (`5d1fe2f2`), cabang, dan chat tiap episode. Semuanya GAGAL 0 menurut catatan gerbangnya, MP4 belum ada.
+
+- **Siap render (11, sesudah 061, 062, dan 066 ikut digabung):** yang lebih dulu di `main`: 060, 063, 064, 065, 067, 068, 069, 070. Sudah di `main`; user: "udh gua cek semua itu gua yg suruh ke main". 068 sekarang 48,4 dtk, 15 adegan, LEMAH 1. Enam yang dicoba (060, 063, 064, 065, 067, 068) bisa dirakit dari `main`; 069 dan 070 belum dicoba.
+- **061 dan 062:** digabung ke `main` 1 Jan 2027 atas permintaan user, jadi ikut siap render. Keduanya bisa dirakit dari hasil gabungan, 8 gambar contoh per episode utuh.
+- **066:** revisi 2 selesai, digabung ke `main` 1 Jan 2027 atas permintaan user (48,3 detik, 17 adegan).
+
+Tabel di bawah ini keadaan sebelum penggabungan (31 Des 2026).
+
+| No | Judul | Durasi | LEMAH | Dibuka | Pratinjau | Cabang | Langkah berikutnya |
+|---|---|---:|---:|---|---|---|---|
+| 060 | The Last Shells of the Houston | 51,0 dtk | 0 | belum | [buka](https://claude.ai/artifact/RXTrL6aQhzCEfoenLLiFQG) | `claude/060-tahap1-50dtk` | tonton revisinya |
+| 061 | Fifteen Minutes in Lombok Strait | 51,3 dtk | 1 | ya | [buka](https://claude.ai/artifact/5Lz3dc3G1o99hiMrEpSjdQ) | `claude/eps-061-krait-50dtk` | putuskan: pasang gerak tiarap yang asli (adegan 9, 12, 14) atau biarkan; tiga gerak masih pengganti |
+| 062 | The Open Hatch | 54 dtk | 0 | ya | [buka](https://claude.ai/artifact/7XHqHJ458ZZvPZghrTcdfj) | `claude/sharp-sagan-vlnynf` | putuskan: pasang gerak kapten yang baru (5 adegan) atau biarkan; dua gerak masih pengganti |
+| 063 | Pardo's Push | 50 dtk | 0 | ya | [buka](https://claude.ai/artifact/FDq8dEd7Sae6kofCy1365e) | `claude/zealous-ritchie-g0mdx5` | setujui |
+| 064 | Two Bombs on the Thrasher | 50 dtk | 0 | ya | [buka](https://claude.ai/artifact/K6u9YgrT7qSqZWWUZqPJnV) | `claude/blissful-clarke-3121gb` | setujui; bentrok dengan `main` di data gerak waktu digabung |
+| 065 | Two Bombers, One Landing | 51,2 dtk | 0 | ya | [buka](https://claude.ai/artifact/FRA9zq5koE819rJxqyuaUo) | `claude/eloquent-mccarthy-bukbzu` | setujui videonya dan empat gerak barunya; bentrok dengan `main`, termasuk `lompat_pintu` |
+| 066 | Eighteen Against Five Hundred | 48,3 dtk | 1 | ya | [buka](https://claude.ai/artifact/9rUs8H94PfowaHVyHcLs4R) | `claude/magical-mendel-6n2sf0` | digabung ke `main` 1 Jan 2027 |
+| 067 | The Torpedo Fired at the President | 51,2 dtk | 0 | ya | [buka](https://claude.ai/artifact/95vc2hfrr9s8ioCYVJWzAb) | `claude/ecstatic-pascal-dsco6y` | setujui |
+| 068 | Six Hundred Miles Home | 50,3 dtk | 0 | ya | [buka](https://claude.ai/artifact/VUzxQ7n71g87WHmwUpdQ42) | `claude/intelligent-bell-2m8qoc` | setujui; dengar "You" di 0,4, 31,8, dan 43,3 dtk |
+| 069 | The Siege of Jadotville | 51,1 dtk | 0 | ya | [buka](https://claude.ai/artifact/HCTKgRd6KmhU6fYCrWXZBB) | `claude/exciting-goldberg-mvaomm` | setujui |
+| 070 | Ten Minutes on the Seven Provinces | 50,9 dtk | 0 | belum (baru versi sebelum revisi) | [buka](https://claude.ai/artifact/2WVx4fwFYUyvSboVQaTmJt) | `claude/charming-darwin-1hrz96` | tonton revisinya; dengar "Surabaya" di 32,4 dtk |
 
 ## Pembaruan 30 Des 2026: 054–059 sudah dirender
 Atas permintaan user, tujuh MP4 (1080×1920, 30 fps, sekitar −14 LUFS) dirender dan dikirim lewat chat sesi "Inventaris video perang". Tidak di-commit. Dicek: jumlah frame, volume, layar hitam atau macet, dan 20 gambar contoh; kecocokan narator dengan gambar tidak didengar.

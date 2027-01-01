@@ -1,0 +1,284 @@
+{
+ "gerakLama": true,
+ "_": "064 Thrasher. Awak kapal selam Inggris 1942, tanpa lambang. gd = Thomas Gould, sweter krem, rambut cokelat tua. rb = Peter Roberts, sweter biru tua, pirang. Badan biasa, tanpa ransel (syarat klip telentang).",
+ "kainRinci": true,
+ "mukaHidup": true,
+ "lampuTepi": true,
+ "klip": {
+  "diam": [
+   "tripo:idle",
+   0,
+   5,
+   "tegang",
+   8,
+   {
+    "pegang": {
+     "tangan": [
+      0.24,
+      1.12,
+      0.36
+     ]
+    }
+   }
+  ],
+  "jongkok": [
+   "tripo:berlutut",
+   2.6,
+   4.3,
+   "tegang",
+   10,
+   {
+    "tahan": true
+   }
+  ],
+  "jongkok2": [
+   "tripo:berlutut",
+   2.4,
+   4.1,
+   "tegang",
+   10,
+   {
+    "tahan": true
+   }
+  ],
+  "rangkak": [
+   "tripo:merangkak",
+   0,
+   0,
+   "tegang",
+   12
+  ],
+  "celahA": [
+   "tripo:tarik_celah_a",
+   0,
+   0,
+   "tegang",
+   12,
+   {
+    "pasangan": true
+   }
+  ],
+  "celahB": [
+   "tripo:tarik_celah_b",
+   0,
+   0,
+   "tegang",
+   12,
+   {
+    "pasangan": true
+   }
+  ],
+  "kemudi": [
+   "tripo:sit",
+   2.0,
+   6.8,
+   "stern",
+   10,
+   {
+    "duduk": {
+     "maju": 0.46,
+     "tangan": [
+      0.18,
+      0.44,
+      0.42
+     ],
+     "kerja": "setir",
+     "sikap": [
+      6.7,
+      0.06,
+      2.9
+     ]
+    }
+   }
+  ],
+  "gagang": [
+   "tripo:idle",
+   0,
+   5,
+   "tegang",
+   10,
+   {
+    "pegang": {
+     "tangan": [
+      0.2,
+      1.2,
+      0.42
+     ]
+    }
+   }
+  ],
+  "dorong": [
+   "tripo:merangkak",
+   0,
+   0.35,
+   "tegang",
+   12
+  ],
+  "rayap": [
+   "tripo:merayap_celah",
+   0,
+   0,
+   "stern",
+   12
+  ]
+ },
+ "orang": {
+  "gd": {
+   "resep": "nelayan",
+   "ubah": {
+    "janggut": "",
+    "kumis": null,
+    "pola": "",
+    "atasan": "jersey",
+    "sepatu": "#1a1a1e",
+    "sabuk": false,
+    "nama": "Thomas Gould",
+    "kulit": "#eebd98",
+    "rambut": "#2f2119",
+    "gaya": "cepak",
+    "topi": "",
+    "baju": "#dcd3bb",
+    "kaos": "#dcd3bb",
+    "celana": "#2a3145",
+    "kerah": null
+   },
+   "klip": [
+    "diam",
+    "jongkok",
+    "rangkak",
+    "rayap",
+    "celahB",
+    "kemudi",
+    "dorong"
+   ]
+  },
+  "rb": {
+   "resep": "nelayan",
+   "ubah": {
+    "janggut": "",
+    "kumis": null,
+    "pola": "",
+    "atasan": "jersey",
+    "sepatu": "#1a1a1e",
+    "sabuk": false,
+    "nama": "Peter Roberts",
+    "kulit": "#f1cdb2",
+    "rambut": "#c89a50",
+    "gaya": "rapi",
+    "topi": "",
+    "baju": "#2c3f63",
+    "kaos": "#2c3f63",
+    "celana": "#232838",
+    "kerah": null
+   },
+   "klip": [
+    "diam",
+    "jongkok2",
+    "jongkok",
+    "rangkak",
+    "rayap",
+    "celahA",
+    "dorong"
+   ]
+  },
+  "kp": {
+   "resep": "nelayan",
+   "ubah": {
+    "janggut": "",
+    "kumis": null,
+    "pola": "",
+    "atasan": "jersey",
+    "sepatu": "#1a1a1e",
+    "sabuk": false,
+    "nama": "Kapten",
+    "kulit": "#eebd98",
+    "rambut": "#5a4030",
+    "gaya": "rapi",
+    "topi": "pet",
+    "warnaTopi": "#e9e6da",
+    "pitaTopi": "#1a1d26",
+    "baju": "#232b42",
+    "kaos": "#e9e6da",
+    "celana": "#232838",
+    "kerah": null
+   },
+   "klip": [
+    "diam",
+    "gagang"
+   ]
+  },
+  "c1": {
+   "resep": "nelayan",
+   "ubah": {
+    "janggut": "",
+    "kumis": null,
+    "pola": "",
+    "atasan": "jersey",
+    "sepatu": "#1a1a1e",
+    "sabuk": false,
+    "nama": "Pengintai",
+    "kulit": "#d9a27a",
+    "rambut": "#7a4a26",
+    "gaya": "cepak",
+    "topi": "kupluk",
+    "warnaTopi": "#2b2f38",
+    "pitaTopi": "#23262e",
+    "baju": "#5a6472",
+    "kaos": "#5a6472",
+    "celana": "#2a3145",
+    "kerah": null
+   },
+   "klip": [
+    "diam"
+   ]
+  },
+  "c2": {
+   "resep": "nelayan",
+   "ubah": {
+    "janggut": "",
+    "kumis": null,
+    "pola": "",
+    "atasan": "jersey",
+    "sepatu": "#1a1a1e",
+    "sabuk": false,
+    "nama": "Kemudi selam",
+    "kulit": "#e8b48f",
+    "rambut": "#8a5a2e",
+    "gaya": "cepak",
+    "topi": "",
+    "baju": "#6f86a0",
+    "kaos": "#6f86a0",
+    "celana": "#2a3145",
+    "kerah": null
+   },
+   "klip": [
+    "kemudi"
+   ]
+  },
+  "c3": {
+   "resep": "nelayan",
+   "ubah": {
+    "janggut": "",
+    "kumis": null,
+    "pola": "",
+    "atasan": "jersey",
+    "sepatu": "#1a1a1e",
+    "sabuk": false,
+    "nama": "Juru katup",
+    "kulit": "#f0c7a8",
+    "rambut": "#17110f",
+    "gaya": "cepak",
+    "topi": "kupluk",
+    "warnaTopi": "#6b2f2a",
+    "pitaTopi": "#5a2723",
+    "baju": "#d8cfb6",
+    "kaos": "#d8cfb6",
+    "celana": "#2a3145",
+    "kerah": null
+   },
+   "klip": [
+    "gagang"
+   ]
+  }
+ }
+}

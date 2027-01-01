@@ -1,0 +1,15 @@
+{
+  "no": 64,
+  "slug": "064-thrasher",
+  "title": "Two Bombs on the Thrasher",
+  "lang": "en",
+  "sources": [
+    "https://en.wikipedia.org/wiki/HMS_Thrasher_(N37)",
+    "https://en.wikipedia.org/wiki/Thomas_William_Gould"
+  ],
+  "status": "script",
+  "voice": "Kokoro am_michael (gratis), motion/tools/vo-gratis.py; jeda 2 dtk untuk gerak lambat",
+  "vo_pending": false,
+  "note": "Naskah: docs/NASKAH-063-070.md, dipotong sampai 'a little bit at a time' (user: 50 detik saja, 31 Des 2026).",
+  "fix": {}
+}

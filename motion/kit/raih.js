@@ -1,6 +1,7 @@
 /* ============ [kit] RAIH: tangan dan badan tentara stok mengikuti benda (seri Opa Jenderal) ============
    Dipasang sesudah kit tentara. Dipanggil SESUDAH A.pose(), tiap frame. Semua titik dan arah dalam koordinat DUNIA, x kiri badan = +x kalau orang menghadap +z.
      tekuk(A, maju, miring, putar)       badan atas membungkuk (radian), dibagi ke tiga ruas punggung
+     tekukSenapan(A, maju, miring, putar)  sama dengan tekuk(), senapannya ikut tangan; WAJIB untuk orang yang memegang senapan
      nunduk(A, angguk, geleng)           kepala
      raih(A, 'Right' | 'Left', titik, {k, siku, jari, telapak, genggam})   telapak tangan sampai di titik; k 0..1 campuran; siku = arah siku; jari = arah jari; telapak = arah muka telapak; genggam 0..1
      pegang(A, 'Right' | 'Left', titik, sumbu, {tebal, jari, siku, k, geser})   MENGGENGGAM gagang: titik = tengah gagang, sumbu = arah gagang ke sisi IBU JARI, tebal = jari-jari gagang (meter, bawaan .018).
@@ -8,7 +9,9 @@
                        Lengan tokoh pendek: gagang di atas kepala paling tinggi sekitar setinggi mata, 0,3 m di depan. Kembalian > 0,03 = tangan TIDAK sampai: dekatkan orangnya atau gagangnya.
      rangkak(A, klip, {x, z, ry, d, fase, tanah})   merangkak dengan telapak dan lutut di tanah; klip = klip badan rebah (mis. 'tripo:swim' dibekukan). Jangan memutar klip renang di tanah.
      turun(A, h)                         badan turun h meter, telapak tetap menapak, lutut menekuk. Dipanggil tepat sesudah A.pose(), sebelum tekuk/raih/pegang. Angkanya dari motion/tools/ukur-ruang.cjs
+     RAIH.gagang(wadah, g, A, 'Right' | 'Left', {maju, dekat, naik})   gagang telepon radio di telapak, corong ke muka; kembalian = tempat kabel
      pijak(A, 'Right' | 'Left', titik, {k, lutut})   telapak kaki di titik (anak tangga, bibir perahu)
+     tapakRata(A, 'Right' | 'Left', arah)   dipanggil sesudah pijak(): telapak rata di lantai, jari ke arah itu (061: orang duduk di bangku, kakinya menggantung miring)
    Kembalian raih/pijak = kurang jangkauan (meter); > 0,03 berarti orangnya perlu digeser. */
 const RAIH = (() => { const JR = ['Index', 'Middle', 'Pinky', 'Ring', 'Thumb'], HD = s => [s + 'Hand', ...JR.flatMap(j => [1, 2, 3, 4].map(i => s + 'Hand' + j + i))], q0 = new THREE.Quaternion(), m0 = new THREE.Matrix4(), m1 = new THREE.Matrix4();
   const tb = A => A._tb || (A._tb = Object.fromEntries(A.root.children.filter(b => b.isBone).map(b => [b.name, b]))), v = a => Array.isArray(a) ? V3(...a) : a.clone();
@@ -48,6 +51,8 @@ const RAIH = (() => { const JR = ['Index', 'Middle', 'Pinky', 'Ring', 'Thumb'], 
       kr = Math.max(kr, dua(A, [s + 'UpLeg', s + 'Leg', s + 'Foot'], L, L.slice(1), A.root.worldToLocal(K[i]), arah(A, o.lutut || [Math.sin(ry) + sg * .25 * Math.cos(ry), .1, Math.cos(ry) - sg * .25 * Math.sin(ry)]))); B[s + 'Foot'].quaternion.copy(q); pt.forEach(([n, p, r]) => { B[n].position.copy(B[s + 'Foot'].position).add(p); B[n].quaternion.copy(r); }); }); return kr; }
   const ATAS = A => Object.keys(tb(A)).filter(n => !/Hips|Leg|Foot|Toe/.test(n));
   function tekuk(A, maju = 0, miring = 0, puter = 0) { const L = ATAS(A), q = new THREE.Quaternion().setFromEuler(new THREE.Euler(maju / 3, puter / 3, miring / 3, 'YXZ')); ['Spine', 'Spine1', 'Spine2'].forEach((r, i) => putar(A, L.filter(n => !(i > 0 && n === 'Spine') && !(i > 1 && n === 'Spine1')), tb(A)[r].position, q)); }
+  /* badan membungkuk atau bergoyang BERSAMA senapannya: tekuk() biasa hanya memutar tulang, senapannya tertinggal dan tangan terlepas (asal: 066) */
+  function tekukSenapan(A, maju = 0, miring = 0, puter = 0) { const n = A.senapan, h = tb(A).RightHand; if (!n || !n.visible || !h) return tekuk(A, maju, miring, puter); const q = h.quaternion.clone().invert(), p = n.position.clone().sub(h.position).applyQuaternion(q), r = q.multiply(n.quaternion); tekuk(A, maju, miring, puter); n.position.copy(p.applyQuaternion(h.quaternion).add(h.position)); n.quaternion.copy(h.quaternion).multiply(r); }
   function nunduk(A, x = 0, y = 0) { putar(A, ['Head', 'HeadTop_End'], tb(A).Neck.position, new THREE.Quaternion().setFromEuler(new THREE.Euler(x, y, 0, 'YXZ'))); }
   /* merangkak: telapak dan lutut bergantian menapak (tangan kiri bareng lutut kanan), titik tapaknya diam di tanah. d = jarak yang sudah ditempuh dari (x, z) ke arah ry */
   function rangkak(A, klip, {x, z, ry = 0, d = 0, fase = 0, langkah = .44, tanah = () => 0, kepala = -.35, tekan = .26, naik = .055, raut}) {
@@ -55,5 +60,13 @@ const RAIH = (() => { const JR = ['Index', 'Middle', 'Pinky', 'Ring', 'Thumb'], 
     A.pose(klip, 0, {x: X, z: Z, y: tanah(X, Z) + naik + .012 * Math.cos(c0 * 4 * PI), ry: ry + .05 * go, raut}); tekuk(A, tekan, 0, -.08 * go); nunduk(A, kepala - tekan + .04 * Math.cos(c0 * 4 * PI), .10 * Math.sin(c0 * 1.7 + fase * 9));
     const kaki = (ph, depan, samping) => { const c = d / langkah + fase + ph, n = Math.floor(c), u = c - n, v = u < .6 ? 0 : (u - .6) / .4, sv = v * v * (3 - 2 * v), q = (n - ph - fase + .3 + sv) * langkah + depan, px = x + f[0] * q + s[0] * samping, pz = z + f[1] * q + s[1] * samping; return [px, tanah(px, pz), pz, Math.sin(PI * v)]; };
     let kr = 0; for (const [n, ph, sg] of [['Left', 0, 1], ['Right', .5, -1]]) { const h = kaki(ph, .43, sg * .155); kr = Math.max(kr, raih(A, n, [h[0], h[1] + .022 + .075 * h[3], h[2]], {jari: [f[0], -.12 - .3 * h[3], f[1]], telapak: [0, -1, 0], siku: [s[0] * sg - f[0] * .5, .1, s[1] * sg - f[1] * .5]})); const l = kaki(ph + .5, -.36, sg * .10); pijak(A, n, [l[0], l[1] - .02 + .03 * l[3], l[2]], {lutut: [f[0] * .35, -1, f[1] * .35]}); } return kr; }
-  return {raih, pegang, jariKe, pijak, turun, tekuk, nunduk, putar, tb, rangkak}; })();
+  /* gagang telepon di telapak: badannya tegak lurus lengan, corongnya menghadap muka (asal: 069 radio). wadah = benda yang memuat g; g = bagian gagang (panjang = z, corong = -y, mis. radio-lapangan `gagang`).
+     Dipanggil sesudah A.pose() klip menelepon. Kembalian = ujung bawah gagang (dunia), tempat kabel. */
+  const gagang = (wadah, g, A, sisi, {maju = .085, dekat = .045, naik = .06} = {}) => { const V = () => new THREE.Vector3(), Q = () => new THREE.Quaternion(); wadah.updateMatrixWorld(true);
+    if (!g.userData.tengah) { const bx = new THREE.Box3(), q = V(), iv = g.matrixWorld.clone().invert(); g.traverse(m => { if (m.isMesh) { const p = m.geometry.attributes.position, T = iv.clone().multiply(m.matrixWorld); for (let i = 0; i < p.count; i++) bx.expandByPoint(q.fromBufferAttribute(p, i).applyMatrix4(T)); } }); g.userData.tengah = bx.getCenter(V()); g.userData.separuh = (bx.max.z - bx.min.z) / 2; }
+    const t = A.tulang(sisi + 'Hand', V()), d = t.clone().sub(A.tulang(sisi + 'ForeArm', V())).normalize(), n = A.tulang('Head', V()); n.y += .10; n.sub(t); n.addScaledVector(d, -n.dot(d)).normalize(); const z = d.clone().cross(n).normalize(); if (z.y < 0) z.negate(); const y = n.clone().negate(), x = y.clone().cross(z), pg = g.parent;
+    g.quaternion.copy(pg.getWorldQuaternion(Q()).invert().multiply(Q().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z)))); const c = t.addScaledVector(d, maju).addScaledVector(n, dekat).addScaledVector(z, naik); g.position.copy(pg.worldToLocal(c.clone())).sub(g.userData.tengah.clone().applyQuaternion(g.quaternion)); return c.addScaledVector(z, -g.userData.separuh * pg.getWorldScale(V()).x); };
+  function tapakRata(A, s, dep) { const B = tb(A), T = n => B[s + n], F = T('Foot'), J = T('ToeBase'), U = T('Toe_End'), d = dep.clone().applyQuaternion(A.root.getWorldQuaternion(new THREE.Quaternion()).invert()).setY(0).normalize(), pt = (L, pv, dari, ke) => { const q = new THREE.Quaternion().setFromUnitVectors(dari.normalize(), ke.normalize()), p = pv.clone(); L.forEach(b => { if (b) { b.position.sub(p).applyQuaternion(q).add(p); b.quaternion.premultiply(q); } }); }; if (!J) return;
+  const v = J.position.clone().sub(F.position), L = v.length(), h = Math.min(.065, L * .8); pt([F, J, U], F.position, v, d.clone().multiplyScalar(Math.sqrt(L * L - h * h)).add(V3(0, -h, 0))); if (U) pt([J, U], J.position, U.position.clone().sub(J.position), d.clone()); }
+  return {raih, pegang, jariKe, pijak, tapakRata, turun, tekuk, tekukSenapan, nunduk, putar, tb, rangkak, gagang}; })();
 const {raih, pegang, pijak, turun, tekuk, nunduk, rangkak} = RAIH;
