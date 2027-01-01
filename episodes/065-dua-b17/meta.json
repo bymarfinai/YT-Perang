@@ -1,0 +1,15 @@
+{
+  "no": 65,
+  "slug": "065-dua-b17",
+  "title": "Two Bombers, One Landing",
+  "lang": "en",
+  "sources": [
+    "https://historynet.com/bizarre-b-17-collision-over-the-north-sea-during-world-war-ii/",
+    "https://100thbg.com/mission/?mission_id=272"
+  ],
+  "status": "script",
+  "voice": "Kokoro am_michael (gratis), motion/tools/vo-gratis.py; jeda 2,0 dtk untuk gerak lambat sesudah 'Then there's a crash,'",
+  "vo_pending": false,
+  "note": "Naskah: docs/NASKAH-063-070.md. 50 detik atas permintaan user (31 Des 2026): enam paragraf pertama, berhenti di 'So you tell your crew to jump.'",
+  "fix": {}
+}

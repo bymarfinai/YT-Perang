@@ -58,6 +58,7 @@ def ruang_banjir(C, a, z, v=1., b=1, deras=.5):                                 
     v *= .58; d = z - a + .08; C(a - .04, selang(d, b), v * (.45 + .75 * deras), .25, .22); C(a, saring(selang(d, b + 1), None, 700), v * (.6 + deras), -.2, .15); C(a, gemericik(d, b + 2, 26 + 40 * deras), v * .55, -.35, .3); C(a, coklat(d, b + 3, 120), v * .16)
 def lambung_erang(C, a, z, v=1., b=1): C(a, coklat(z - a, b, 130) * .05, v); [C(a + .4 + 1.35 * i, erang(1.3, b + 3 + i, 55 + 13 * (i % 3), 1.2), .40 * v, (-1) ** i * .4, .25, 'lambung') for i in range(max(0, int((z - a - .4) / 1.35)))]   # 050: kapal selam karam, lambung mengerang dalam gelap
 def dingin(C, a, z, v=1., b=1, s=.35): C(a - .1, angin(z - a + .25, b, s), v, 0, .08)          # 044/051: angin musim dingin
+def bawah_geladak(C, a, z, v=1., b=1): C(a - .04, saring(laut(z - a + .08, b, 1.), None, 520), .85 * v, 0, .2); C(a, saring(motor_listrik(z - a, b + 1, 48), None, 200), .5 * v); lambung_erang(C, a, z, .45 * v, b + 2)   # 064: celah sempit di bawah geladak, laut teredam dan lambung mengerang
 def ruang_batu(C, a, z, v=1., b=1): C(a - .1, saring(angin(z - a + .25, b, .1), None, 500), v, 0, .2)   # 051: gema ruang batu (penjara, lorong)
 def bakar(C, a, z, v=1., b=1, ramai=1.2): C(a - .1, api(z - a + .25, b, ramai), v, 0, .04)      # 044: api menyala terus
 def ladang_sunyi(C, a, z, v=1., b=1): C(a, senyap(z - a + .1, b), v)                              # 047: ladang sunyi sebelum tembakan, angin dan serangga

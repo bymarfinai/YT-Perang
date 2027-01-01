@@ -496,6 +496,23 @@ Paket 3 dari `docs/GERAK-060-077.md`. Resep `tools/tripo/racik/parasut.js`, kelo
 - Uji `uji-racik.cjs` di 9 tokoh: 35 dari 36 lulus. Yang gagal tokoh 74 (astronot) di `gantung_parasut`: tangan masuk helm 3,9 cm. Lima penerbang jet (`penerbangJet67`, `-2`, `-lepas`, `penerbangJet95`, `-lepas`), pemakai utamanya, lulus di keempat gerak.
 - `uji-gerak.cjs` di tokoh 1: 3 dari 4 lulus; `lompat_pintu` ditandai karena galeri itu menganggap lantai ada di mana-mana, sedangkan badannya jatuh ke bawah lantai.
 
+### Kelompok 12: terlempar dan melompat (31 Des 2026, **belum disetujui user**)
+Paket 4 (P4.1) dan P3.2 dari `docs/GERAK-060-077.md`, diracik di sesi 065 atas permintaan user. Resep `tools/tripo/racik/hempas.js`, lembar gambar `output/pratinjau/gerak-hempas.jpg` (dibuat ulang dari galeri). Nomor 10 sudah dipakai "tiarap dan ruang sempit" di branch `claude/gerak-inventaris-060-077`.
+
+| Klip | Isi | Ruang | Naskah |
+|---|---|---|---|
+| `tripo:terangkat_berlutut` 2,8 dtk | dua kaki lepas dari lantai (17 cm), tangan terlempar, jatuh ke dua lutut dan dua tangan, kepala terangkat; berakhir ditahan | bebas 0,9 m di depan | 062-5, 065-3, 074-4 |
+| `tripo:terhempas_samping` 2,4 dtk | tersandung ke kiri, bahu kiri kena dinding, lalu bersandar; berakhir ditahan | dinding di x +0,66 dari titik berdiri | sama |
+| `tripo:terhempas_belakang` 2,4 dtk | dua kaki terangkat, punggung kena dinding, melorot setengah jongkok, telapak di dinding; berakhir ditahan | dinding di z −0,74 | sama |
+| `tripo:lompat_ambang` 3,2 dtk | merunduk di ambang (tangan kanan di kusen), melangkah keluar di detik 1,45, meringkuk memegang tali di dada, lalu terlentang | pintu selebar 0,84 m, tinggi 1,64 m, ambang di z +0,36 | 065-6 |
+
+- **Hentakannya selalu di detik 0,35**, dindingnya kena di detik 0,74: samakan detik 0,35 dengan benturan di adegan. Untuk gerak lambat, isi waktu klip dengan `JW(t)`.
+- Dinding miring atau lebih dekat: geser titik berdiri orangnya, jangan klipnya.
+- `lompat_ambang`: sesudah detik 1,45 pinggul di klip hanya turun 90 cm. Jalur jatuh yang sebenarnya ditambahkan di adegan lewat `x`, `y`, `z`.
+- **Uji** (`uji-racik.cjs`, tokoh 0, 1, 2, 3, 4, 16, 59, 66, 74, 99, 467): `terhempas_belakang` lulus 11 dari 11; `lompat_ambang` 10; `terangkat_berlutut` 9; `terhempas_samping` 8. Penerbang (16) lulus keempatnya.
+- **Batasan**: Raja Swedia (59) betis lebarnya masuk lantai 4,0 cm di `terangkat_berlutut` dan 2,3 cm di `lompat_ambang`; penjaga penjara 3 (99) 3,4 cm di `terangkat_berlutut`. Di `terhempas_samping` mantel Opa (4) masuk dinding 2,6 cm, helm penerbang jet 1967 (467) 3,7 cm, helm astronot (74) lebih dari 5 cm. Untuk tokoh itu pakai `terhempas_belakang`.
+- Uji tanpa `--barang`: tokoh yang memegang barang di galeri lengannya diatur barang itu, bukan klip, dan hasil ujinya salah (ketemu 31 Des: penerbang dengan peta).
+
 ## Urutan per frame
 ```js
 const GL = YTGerakLapis, R = GL.rig(THREE, model);

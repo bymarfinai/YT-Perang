@@ -1,0 +1,20 @@
+[
+ {
+  "kunci": "latihan|paha|aset < tabung-torpedo-lima-42|tripo:sit (duduk)",
+  "no": 8,
+  "adegan": "latihan",
+  "bagian": "paha",
+  "benda": "aset < tabung-torpedo-lima-42",
+  "gerak": "tripo:sit (duduk)",
+  "besar": true
+ },
+ {
+  "kunci": "lupa|barang di tangan (r_tutup)|aset < bilik-pendorong-torpedo-42|tripo:idle",
+  "no": 10,
+  "adegan": "lupa",
+  "bagian": "barang di tangan (r_tutup)",
+  "benda": "aset < bilik-pendorong-torpedo-42",
+  "gerak": "tripo:idle",
+  "besar": false
+ }
+]

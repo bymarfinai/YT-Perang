@@ -179,3 +179,38 @@ def baku_tembak(C, a, z, v=1., b=1):  # 059: seluruh barisan menembak bersamaan,
 def pintu_didobrak(C, t, v=1., b=1): C(t, gedebuk(b, 88, .10), v, 0, .2, 'pintu didobrak'); C(t + .01, derit_engsel(.5, b + 1, 210), .6 * v, 0, .15)   # 059: pintu kayu atau bambu didobrak dari luar, engselnya mencicit
 def menara_angin(C, a, z, v=.75, b=1):  # 059: di atas menara kayu, angin dan tiang yang berderit pelan
     C(a, angin(z - a, b, .8), v, 0, .08, 'angin menara'); [C(a + .3 + 2. * i, derit_kayu(.7, b + 1 + i, 34 + 6 * (i % 2)), .85 * v, (-.2, .2)[i % 2], .2, 'menara berderit') for i in range(max(1, int((z - a) / 2.)))]
+def besi_jatuh(C, t, v=1., p=0., b=1, f=46): C(t, gedebuk(b, f, .24), v, p, .12, 'besi berat jatuh'); C(t, denting(b + 1, (168, 427, 826, 1393, 2310), .42), .42 * v, p, .3)   # 064: benda besi berat menghantam geladak baja, geladaknya berdengung
+def bom_berdenting(C, t, v=1., p=.05, b=1): C.redam(t - .22, .22, .12); C(t, denting(b, (196, 392, 587, 1175, 1760), .75), 1.15 * v, p, .45, 'bom berdenting'); C(t, gedebuk(b + 1, 48, .3), .8 * v, 0, .3); C(t + .02, denting(b + 2, (988, 1480), .5), .35 * v, .2, .4)   # 064: pegas di dalam bom berdenting sesudah senyap
+
+# ---------- 063 jet tempur (31 Des 2026, belum dinilai user) ----------
+def jet(d, b=1, f=1650., rpm=lambda u: 1. + 0 * u, lengking=.3):  # 063: mesin jet: gemuruh semburan + lengking turbin; rpm(u) pengali nada dan tenaga
+    u = T(d) / d; r = np.clip(rpm(u) + 0 * u, .02, 2); fase = 2 * PI_ * np.cumsum(f * r) / SR; w = sum(np.sin(fase * k + k) / k for k in (1, 1.337, 2.02)) * lambat(d, b + 3, 7, .7, 1)
+    x = coklat(d, b, 240) * .55 + norm(saring(der(d, b + 1), 220, 2600, 1)) * lambat(d, b + 2, 22, .6, 1) * .9 + norm(np.tanh(4 * saring(der(d, b + 4), 60, 420))) * lambat(d, b + 5, 30, .2, 1) * .5
+    return tutup(np.tanh(.8 * x) * r ** 1.4 * .5 + lengking * .22 * w * r, .05, .08)
+def kokpit_jet(C, a, z, v=1., b=1, rpm=lambda u: 1. + 0 * u):  # 063: di dalam kokpit jet: gemuruh teredam, udara masker, panel bergetar
+    d = z - a; C(a - .04, saring(jet(d + .12, b, 1250., rpm, .16), None, 900), .8 * v, 0, .04, 'kokpit jet'); C(a, saring(der(d, b + 8), 1200, 5200, 1) * lambat(d, b + 9, 3, .4, 1), .07 * v, 0, .03); C(a, saring(der(d, b + 10), 1500, 5000, 1) * lambat(d, b + 11, 38, 0, 1) ** 5, .22 * v, .3)
+def turbin_mati(C, t, v=1., b=1, d=1.9):  # 063: mesin jet dimatikan: gemuruhnya hilang dulu, lengkingnya turun pelan sampai diam
+    C(t, jet(d, b, 1500., lambda u: np.maximum(.03, (1 - u) ** 1.7), .75), v, 0, .12, 'turbin mati'); C(t + .1, gedebuk(b + 1, 48, .3), .7 * v, 0, .2)
+def besi_ke_kaca(C, t, v=1., p=0., b=1, pecah=.6):  # 063: ujung besi berat mendarat di kaca depan: ketukan tumpul, kaca retak, besi bergeser
+    C(t, _bentur(b, 210, 20, 30, .05, 1., .9), 1.1 * v, p, .1, 'besi ke kaca'); C(t, gedebuk(b + 1, 74, .10), v, p, .08); C(t + .01, kaca(b + 2, .6), pecah * v, p, .1); C(t + .08, derit_baja(.5, b + 3, 62, .4), .55 * v, p, .1)
+
+def salvo_penjelajah(C, t, v=1., p=0., b=1): meriam_tank(C, t, v, p, b, 1.7); C(t + .05, gedebuk(b + 5, 36, .5), .8 * v, p, .2); C(t + .1, saring(ledak(b + 6, 1.8, .4), None, 700), .5 * v, p, .35)   # 060: tiga laras penjelajah berat menembak bersamaan, dada bergetar
+def oper_peluru(C, t, v=.5, p=0., b=1): C(t, denting(b, (260, 640, 1200), .12), .84 * v, p, .2, 'peluru dioper'); C(t, gedebuk(b + 2, 96, .07), 1.2 * v, p, .1)   # 060: peluru meriam berat berpindah tangan
+def pistol_suar(C, t, d=1.7, v=1., b=1): C(t, ledak(b, .55), v, 0, .25, 'PISTOL SUAR'); C(t + .02, api_sambar(b + 1, .6), .7 * v, 0, .25); C(t + .05, siul(d, b + 2, 520, 1250) * np.linspace(1, .25, N(d)), .30 * v, .1, .3, 'suar naik')   # 060: pistol suar meletus lalu suarnya mendesing naik d detik
+# ---------- 068 Saburo Sakai (31 Des 2026, belum dinilai user) ----------
+def kaca_melayang(C, t, v=1., b=1): C(t, kaca(b, 1.8), 1.6 * v, 0, .35, 'KACA PECAH'); C(t, ledak(b + 1, 1.1), 1.2 * v, 0, .3); C(t, gedebuk(b + 2, 40, .5), 1.2 * v, 0, .3); [C(t + .28 + .13 * i, denting(b + 3 + i, (1700 + 230 * (i * 5 % 7), 3900 + 310 * (i * 3 % 5)), .16), .34 * v, (-.5, .4, -.1, .6, .1)[i % 5], .4, 'serpihan melayang') for i in range(9)]   # 068: kaca kokpit pecah kena peluru waktu gerak lambat, serpihannya berdenting melayang
+def lewat_atas_air(C, t, v=1., b=1): C(t - .05, lintas(b, 1.9, 5, 95, 92, .54), 1.35 * v, .1, .1, 'LEWAT DI ATAS KEPALA'); C(t + .75, plume(b + 1, .7), .85 * v, .1, .2, 'air tersibak')   # 068: pesawat berbaling-baling lewat tepat di atas kepala, rendah di atas laut, airnya tersibak
+# ---------- 069 Jadotville (1 Jan 2027, belum dinilai user) ----------
+def mortir_jatuh(C, t, v=1., p=0., b=1, besar=1.5): C(t - .34, siul(.34, b, 1900, 900), .28 * v, p, .1); C(t, ledak(b + 1, besar), 1.5 * v, p, .25, 'mortir jatuh'); C(t, gedebuk(b + 2, 42, .32), v, p, .2); C(t + .25, gemericik(1.1, b + 3, 26), .55 * v, p, .1, 'tanah berjatuhan')   # 069: siulan pendek, ledakan, lalu tanah berjatuhan
+def peluru_beradu(C, t, v=.3, p=0., b=1, n=1, jeda=.075): [C(t + jeda * i, denting(b + i, (1400 + 90 * (i % 5), 2300 + 70 * (i % 3), 3500), .10), v * (1 - .035 * min(i, 20)), p + (-.3, .3)[i % 2] * (n > 1), .08, 'peluru beradu') for i in range(n)]   # 069: tangan mengaduk peluru di peti; n=1 satu butir jatuh
+def truk_langsam(C, a, z, v=.5, p=0., b=1): C(a, saring(der(z - a, b), 60, 260, 1) * (1 + .3 * np.sin(np.arange(N(z - a)) / SR * 2 * np.pi * 11)), v, p, .05, 'mesin truk langsam')   # 069: truk berhenti dengan mesin menyala
+def terjun_parit(C, t, v=1., p=0., b=1): C(t - .5, saring(der(.5, b), 250, 2500, 1) * np.linspace(.2, 1, N(.5)) ** 2, .8 * v, p, .05, 'melompat'); C(t, gedebuk(b + 1, 52, .22), 1.5 * v, p, .15, 'mendarat di papan'); C(t + .03, derit_kayu(.4, b + 2, 40), .6 * v, p, .1)   # 069: melompat masuk parit berlantai papan
+def kapstan(C, a, z, v=1., b=1):  # 070: beberapa orang mendorong batang kapstan, gerigi berdetak, rantai jangkar terseret
+    L = z - a; C(a, derit_kayu(L, b, 38), v, 0, .12, 'batang kapstan'); C(a + .05, langkah_regu(max(2, int(L / .28)), .28, b + 1, 8), v, 0, .08); C(a + .15, seret(L * .8, b + 2, 'logam', .7), .55 * v, .3, .12, 'rantai jangkar')
+    [C(a + .2 + .21 * i, denting(b + 3 + i, (520, 1240, 1990), .09), .55 * v, .2, .12, 'gerigi') for i in range(int((L - .2) / .21))]
+def remas_kertas(C, t, v=1., p=0., b=1): C(t, kertas(b, .55), 1.3 * v, p, .04, 'kertas diremas'); C(t + .15, kertas(b + 1, .45), 1.1 * v, p, .04)   # 070
+def gelas_beradu(C, t, v=1., p=0., b=1): C(t, denting(b, (2350, 3900, 5200, 7100), .45), .85 * v, p, .2, 'gelas beradu'); C(t + .03, denting(b + 1, (2600, 4300, 6100), .4), .5 * v, p, .2)   # 070
+
+def tabrakan_pesawat(C, t, v=1., b=30):  # 065: dua pesawat bertabrakan: suara lain disunyikan sesaat, hantaman berlapis, pelat sobek, kaca pecah
+    C.redam(t - .16, .16, .35); C(t - .12, saring(der(.14, b), 300, 3000, 1) * np.linspace(0, 1, N(.14)) ** 2, .25 * v); C(t, ledak(b + 1, 1.35), 1.0 * v, 0, .22, 'tabrakan'); C(t, gedebuk(b + 2, 38, .38), .85 * v, 0, .1)
+    C(t + .03, sobek(.8, b + 3), .55 * v, .3, .18, 'pelat sobek'); C(t + .05, kaca(b + 4, 1.2), .42 * v, -.3, .15, 'kaca pecah'); C(t + .10, tembus_pelat(b + 5, 9, .05), .42 * v, .2, .12)

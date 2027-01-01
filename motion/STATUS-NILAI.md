@@ -15,12 +15,20 @@ Dipisah dari `AGENTS.md` (26 Des 2026). **Juri AI dikeluarkan user dari alur (27
 | 051 | 10,2 (versi 20 adegan) | user memilih versi 14 adegan (52,7 dtk), berakhir menggantung; narator sudah serempak; sudah di `main` |
 | 052 | 8,8 | user: "udh cukup sih", jangan direvisi lagi; sudah digabung ke `main` atas permintaan user |
 | 053 | 9,6 (versi 23 adegan, sudut 52%) | sekali jadi; dipotong sampai adegan 21 (67 dtk) dan digabung ke `main` atas permintaan user di sesinya |
+| 060 | – | **Tahap 2 selesai, menunggu user menilai pratinjaunya (31 Des 2026); belum diberi angka nilai, MP4 belum dirender.** Dari nol, branch `claude/060-tahap1-50dtk`, **digabung ke `main` 1 Jan 2027 atas permintaan user**: 51 dtk, 18 adegan, narator berhenti di "Flares." (user: "50 detik saja"). Gerbang: **GAGAL 0, LEMAH 0** (tadinya 6, dibetulkan atas permintaan user), NEMBUS 0, ruang 21/21 MUAT. Pratinjau privat: https://claude.ai/artifact/RXTrL6aQhzCEfoenLLiFQG. Rincian: `motion/episodes/060-selat-sunda/lanjut.md` |
+| 069 | – | **Tahap 2 + revisi 1 selesai (31 Des 2026), pratinjau HTML privat sudah diperbarui, menunggu nilai user.** Dari nol, branch `claude/exciting-goldberg-mvaomm`: 51,1 dtk, 16 adegan, narator berhenti di "until our last bullet is spent". Gerbang lulus: GAGAL 0, LEMAH 4 (peta, lari, jembatan 2); **revisi 1 atas permintaan user ("betulin yg lemah"): LEMAH 0**. NEMBUS 0. Suara: narator 12,5 dB di atas efek, 6 dari 148 kata kalah. Digabung ke `main` atas permintaan user (1 Jan 2027); belum diberi angka nilai, MP4 belum dirender. Lanjutannya: `motion/episodes/069-jadotville/lanjut.md` |
 | 059 | – | **Selesai, digabung ke `main` atas permintaan user (30 Des 2026: "udh ok sih masuk ke main aja"); belum diberi angka nilai.** Dari nol, branch `claude/eps-059-dua-tahap`: 51,5 dtk, 15 adegan, narator berhenti di "push them out the gate" (user melihat potret Tahap 1 lalu menyuruh lanjut). Gerbang GAGAL 0, LEMAH 0 (lima yang tadinya lemah dibetulkan atas permintaan user), NEMBUS 0. Revisi dari user: efek suara dipasang, penjaga tidak menatap ranger, dan ladang jadi padang rumput tinggi. Pratinjau: https://claude.ai/artifact/9MZGrNb6vBJy5A2uMrovEr. Rinciannya: `motion/episodes/059-cabanatuan/lanjut.md` |
+| 063 | – | **Selesai dengan revisi 1, digabung ke `main` atas permintaan user (1 Jan 2027); belum diberi angka nilai.** Dari nol, branch `claude/zealous-ritchie-g0mdx5`: 50 dtk, 18 adegan, berakhir menggantung di "Then one of your engines catches fire.". Lima LEMAH di pratinjau 1 dibetulkan atas permintaan user ("betulin yg lemah"): adegan 4, 5, 8, 16. Gerbang penuh GAGAL 0, LEMAH 0. Revisi 1 (privat): https://claude.ai/artifact/FDq8dEd7Sae6kofCy1365e; pratinjau 1: https://claude.ai/artifact/DP1Zm3qqvuVoUaN5YsmXWj. Catatan: `motion/episodes/063-pardos-push/lanjut.md` |
+| 065 | – | **Selesai dengan revisi 1, digabung ke `main` atas permintaan user (1 Jan 2027); belum diberi angka nilai.** Dari nol, branch `claude/eloquent-mccarthy-bukbzu`: 51,2 dtk, 17 adegan, narator berhenti di "So you tell your crew to jump.", gerak lambat satu kali di adegan 7. Gerbang: GAGAL 0, LEMAH 0, NEMBUS 0. Empat gerak baru (kelompok 12) ikut dipakai dan belum disetujui user. Pratinjau HTML privat. Lanjutannya: `motion/episodes/065-dua-b17/lanjut.md` |
 | 054 | 8,2 (putaran 1: 8,0; sudut 42%) | **belum lulus** sesudah dua putaran juri; tangan di adegan 2 dan 10 dibetulkan sesudah dinilai; ditutup user di versi ini (29 Des), jangan direvisi tanpa permintaan user; digabung ke `main` atas permintaan user (30 Des 2026) |
 | 055 | – | sudah di `main` sebagai dua video (29 Des 2026); rincian di tabel paling bawah |
 | 056 | – | **Selesai dua tahap + revisi 1, digabung ke `main` atas permintaan user (29 Des 2026); belum diberi angka nilai.** Dari nol, branch `claude/eps-056-dua-tahap`: 54 dtk, 16 adegan, berakhir menggantung di "Where's the island?" (titik berhenti disetujui user: "sesuai rekomendasi lu aja"). Gerbang: GAGAL 0, LEMAH 4 (hook, peta, sendiri, cat); **revisi 1 atas permintaan user ("Betulkan yang LEMAH"): LEMAH 0**, plus dua kedipan satu frame yang tidak ditangkap gerbang. NEMBUS 0. Lama sesi: Tahap 1 sekitar 35 menit, Tahap 2 sekitar 19 menit; ongkosnya di tabel bawah |
 | 057 | – | **Selesai, digabung ke `main` atas permintaan user (30 Des 2026: "ini sampai adegan 14 aja lalu simpen di main"); belum diberi angka nilai.** Dari nol, branch `claude/eps-057-dua-tahap`: **43,4 dtk, 14 adegan**, berakhir menggantung di "They run out of runway." Penutup adegan 14 dibuat baru (pesawat berhenti di bibir pantai), belum dilihat user. Gerbang: GAGAL 0, LEMAH 1 (tidak ada gerak lambat: gerak lambatnya dulu di adegan 17). NEMBUS 0. Versi 18 adegan (52,4 dtk): commit `790c281`. Dua gerak masih pengganti (memakai helm, menyendok sup) |
 | 058 | – | **Selesai, dipotong user sampai adegan 15 dan digabung ke `main` atas permintaan user (30 Des 2026); belum diberi angka nilai.** Dari nol, branch `claude/eps-058-dua-tahap`: 47 dtk, 15 adegan, berakhir menggantung di "…just keeps on turning". Gerbang GAGAL 0, LEMAH 3 (orang terlalu kecil di adegan 3, 4, 12). Pratinjau privat: https://claude.ai/artifact/Kn1JakJo5D49q3jh483GYn. Catatan: `motion/episodes/058-laut-aru/lanjut.md` |
+| 064 | – | **Digabung ke `main` 1 Jan 2027 atas permintaan user**, belum diberi nilai. Dari nol, branch `claude/blissful-clarke-3121gb`: 50 dtk, 19 adegan, narator berhenti di "a little bit at a time", penutupnya bom berdenting. Gerbang GAGAL 0, LEMAH 0 (enam yang tadinya lemah dibetulkan atas permintaan user). Pratinjau 2 terkirim, belum dirender. Catatan: `motion/episodes/064-thrasher/lanjut.md` |
+| 067 | – | **Digabung ke `main` 1 Jan 2027 atas permintaan user**, belum diberi nilai, belum dirender. Dari nol, branch `claude/ecstatic-pascal-dsco6y`: 51,2 dtk, 17 adegan, berakhir menggantung di "tell them to turn, right now." (titik henti disetujui user). Atas permintaan user tujuh temuan LEMAH dibetulkan. Gerbang: GAGAL 0, LEMAH 0. Narator Kokoro. Pratinjau revisi 1: https://claude.ai/artifact/95vc2hfrr9s8ioCYVJWzAb; sebelumnya: https://claude.ai/artifact/Km2hPtVr4czBGZxerncr6T. Lanjutan: `motion/episodes/067-uss-porter/lanjut.md` |
+| 068 | – | **Digabung ke `main` 1 Jan 2027 atas permintaan user**, belum diberi nilai. Dari nol: 48,4 dtk, 15 adegan, narator berhenti di "You don't think you'll make it home." (user memotong adegan 16). Gerbang penuh GAGAL 0, LEMAH 1 (7 mirip adegan 6, 53%). Pratinjau 3 terkirim, belum dirender. Lanjutannya: `motion/episodes/068-saburo-sakai/lanjut.md` |
+| 070 | – | **Digabung ke `main` 1 Jan 2027 atas permintaan user**, belum diberi nilai. Dari nol, branch `claude/charming-darwin-1hrz96`: 50,9 dtk, 16 adegan, narator berhenti di "And you don't put it up." Empat LEMAH (2, 5, 10, 12) dibetulkan atas permintaan user: gerbang GAGAL 0, LEMAH 0. Belum dirender. Lanjutannya: `motion/episodes/070-tujuh-provinsi/lanjut.md` |
 
 **Narator mendahului gambar 0,4 dtk** (ketemu 26 Des): 042, 043, 045, 048–053 memakai `at: 0`. 044, 046, dan 047 sudah benar. Pemeriksaannya `motion/tools/cek-vo.py`, sudah masuk `gerbang.sh`. 042, 045, dan 052 dibiarkan (ditutup user). 053 sudah benar.
 
@@ -84,6 +92,70 @@ Pertanyaannya: berapa ongkos tiap tahap alur `motion/PANDUAN.md` §3, dan apakah
 | Revisi: rumput tinggi | sekitar 16 menit | 2.732.100 / $1,33 (sampai sebelum commit) | gambar 3, gerbang sebagian 1 (8 adegan) | user: ranger terlalu jelas kelihatan, rumput harus tinggi supaya terlihat ngumpet. Rumput lama 17 cm, padahal kepala orang tiarap setinggi hampir 1 m |
 | **Jumlah** | **sekitar 153 menit** | **33.222.922 / $24,01** | | |
 
+**067 (51,2 detik, 17 adegan), diukur 31 Des 2026:**
+
+| Tahap | Waktu | Ongkos (token / biaya) | Putaran betulkan | Catatan |
+|---|---|---|---|---|
+| 1: rencana sampai bentuk kasar | sekitar 38 menit (07:03–07:41 UTC) | 14.824.096 / $12,15 (tarif API, 93,3% baca ulang, sampai sebelum commit) | potret 7 kali (batas panduan 2 kali betulkan), NEMBUS 0 | satu sesi, memori diringkas sekali di tengah. Yang memakan putaran: urutan kata salah hitung sehingga adegan 7–11 tertukar, muka awak tertutup perisai tabung, dan tangan menutup muka juru lampu. `ukur-ruang.cjs` mogok karena `mukaHidup`, sudah dibetulkan |
+| 2: betulkan yang lemah, isi, suara, sampai pratinjau | sekitar 33 menit (08:37–09:10 UTC) | 9.333.930 / $6,06 (selisih dari Tahap 1, sampai sebelum commit) | potret 9 kali; gerbang 1 kali penuh, 2 kali sebagian | gerbang langsung 0 GAGAL. Yang memakan waktu: `cek-gerak --lembar` semua adegan sekaligus terputus di 6 menit 40 detik tanpa hasil; per kelompok adegan dengan `--cepat` selesai di bawah 2 menit |
+| revisi 1: tujuh LEMAH | sekitar 17 menit (09:16–09:33 UTC) | 4.858.063 / $2,21 (termasuk penutupan Tahap 2, sampai sebelum commit) | potret 7 kali; gerbang penuh 1, sebagian 1 | enam adegan diberi awal dan akhir yang berbeda. Ketemu dua cacat lama: garis silang bidikan tidak pernah tergambar (terpotong batas dekat kamera), dan gema peluncuran torpedo menutup kata pertama |
+| **Jumlah** | **sekitar 88 menit** | **29.016.089 / $20,42** | | |
+
+**063 (50 detik, 18 adegan), diukur 31 Des 2026:**
+
+| Tahap | Waktu | Ongkos (token / biaya) | Putaran betulkan | Catatan |
+|---|---|---|---|---|
+| 1: rencana sampai bentuk kasar | sekitar 27 menit (07:03–07:30 UTC) | 9.053.084 / $9,37 (tarif API, 90,9% baca ulang, sampai sebelum commit) | gambar 7 (batas panduan 2), tembus 0 | satu sesi, memori diringkas sekali di tengah. Yang memakan putaran: kamera pembuka memakai titik dunia, letak kait di kaca, serpihan kaca kebesaran, arah kamera adegan hidung |
+| 2: betulkan yang lemah, detail, suara, gerbang, pratinjau, panen | sekitar 26 menit (08:36–09:02 UTC) | 5.979.954 / $4,06 (sampai sebelum commit) | gerbang penuh 1, sebagian 1, GAGAL 0 dari awal | memori diringkas sekali. Yang memakan putaran: kamera kaca depan dan volume efek suara |
+| Revisi 1: lima yang lemah | sekitar 17 menit (09:16–09:33 UTC) | 2.813.892 / $1,59 (sampai sebelum commit) | gambar 5, gerbang sebagian 1, penuh 1 | user: "betulin yg lemah". Yang memakan putaran: letak tangan di depan muka, warna lingkaran di peta |
+| **Jumlah** | **sekitar 70 menit** | **17.846.930 / $15,02** | | di luar tabel: sekitar 1,83 juta token / $2,10 di antara tahap (commit, lapor, awal sesi lanjutan) |
+
+**060 (51 detik, 18 adegan), diukur 31 Des 2026:**
+
+| Tahap | Waktu | Ongkos (token / biaya) | Putaran betulkan | Catatan |
+|---|---|---|---|---|
+| 1: rencana sampai bentuk kasar | sekitar 33 menit (06:57–07:30 UTC) | 8.871.055 / $9,89 (tarif API, sampai sebelum commit) | 2 (batas panduan 2), NEMBUS masih 2 | satu sesi, memori diringkas sekali di tengah. Yang memakan putaran: nomor kata salah tunjuk karena kalimat di rencana ditulis dari ingatan (adegan peta hilang, gerak lambat salah tempat), dan `ukur-ruang.cjs` belum mengenal `mukaHidup` (sudah dibetulkan) |
+| 2: isi sampai pratinjau | sekitar 25 menit (08:35–09:00 UTC) | 9.804.266 / $7,39 (selisih dari Tahap 1, sampai sebelum commit) | gerbang 1 kali penuh, langsung GAGAL 0; gambar 7, suara 4 | termasuk membetulkan adegan 4 (NEMBUS 2 → 0) dan 10 kelemahan Tahap 1. Lembar gerak menemukan 2 cacat yang lolos di potret diam (peluru meloncat balik, torpedo tenggelam). Yang memakan waktu: `cek-gerak.cjs --lembar` tanpa `--cepat` lebih dari 8 menit |
+| Revisi: 6 LEMAH dibetulkan | sekitar 15 menit (09:15–09:30 UTC) | 4.310.861 / $2,94 (termasuk penutup Tahap 2, sampai sebelum commit) | gerbang 2 kali penuh (yang pertama: `ruang.json` berubah belum diukur ulang utuh); gambar 4, suara 1 | adegan 3, 4, 5, 12, 17 |
+| **Jumlah** | **sekitar 73 menit** | **22.986.182 / $20,22** | | |
+
+**064 (50 detik, 19 adegan), diukur 31 Des 2026:**
+
+| Tahap | Waktu | Ongkos (token / biaya) | Putaran betulkan | Catatan |
+|---|---|---|---|---|
+| 1: rencana sampai bentuk kasar | sekitar 40 menit (07:03–07:43 UTC) | 14.569.831 / $11,59 (tarif API, 93,7% baca ulang, sampai sebelum commit) | gambar 5 (batas panduan 2), NEMBUS 0 | satu sesi, memori diringkas sekali di tengah. Yang memakan putaran: sudut kamera yang terhalang di adegan 5, 7, 10, 18, 19, muka orang tiarap yang menghadap samping, dan lengan yang memotong bom di adegan 17 (tiga kali) |
+| 2: betulkan yang lemah, isi, suara, gerbang, pratinjau | sekitar 28 menit (08:38–09:06 UTC) | 11.783.548 / $6,18 (selisih dari 15.368.423 / $11,82, sampai sebelum commit) | gambar 7 (batas panduan 1), gerbang 1 kali penuh, 1 kali sebagian | tujuh adegan yang lemah dibetulkan sekaligus. Yang memakan waktu: lembar gerak ke-19 adegan (sekitar 7 menit, selama itu suara dikerjakan), dan pembingkaian adegan 19 (3 kali) |
+| 3: enam LEMAH dan kata "you" (permintaan user) | sekitar 20 menit (09:16–09:36 UTC) | 4.108.307 / $2,87 | gambar 8, gerbang 1 kali sebagian, 1 kali penuh | yang lama: adegan 8, karena alat mengukur gambar tanpa bingkai periskop |
+| **Jumlah** | **sekitar 88 menit** | **30.461.686 / $20,64** | | belum termasuk membaca panduan lagi di awal Tahap 2 dan commit |
+
+**068 (sekitar 50 detik, 16 adegan), diukur 31 Des 2026:**
+
+| Tahap | Waktu | Ongkos (token / biaya) | Putaran betulkan | Catatan |
+|---|---|---|---|---|
+| 1: rencana sampai bentuk kasar | sekitar 27 menit (07:06–07:33 UTC) | 11.739.627 / $9,95 (tarif API, 92,9% baca ulang, sampai sebelum commit) | gambar 2 (batas panduan 2), ditambah 3 koreksi kecil khusus tangan penembak; NEMBUS 0 | satu sesi, memori diringkas sekali di tengah. Yang memakan putaran: poros senapan belakang salah tempat sehingga tangan penembak kurang 16 cm, dan `ukur-ruang.cjs` berhenti dengan galat kalau `mukaHidup` menyala (sudah dibetulkan) |
+| 2: betulkan 6 gambar lemah sampai pratinjau | sekitar 26 menit (08:36–09:02 UTC) | 5.625.479 / $5,46 (selisih dari Tahap 1, sampai sebelum commit) | gerbang 1 kali penuh, 1 kali sebagian; gambar 4 | gerbang langsung 0 GAGAL. `cek-gerak.cjs --lembar` tidak selesai dalam 4 menit 40 detik dan dihentikan batas waktu; geraknya dilihat lewat potret rapat `intip.sh`. Dari situ ketemu dua hal: awal adegan 12 terlalu putih, tangan kiri di adegan 11 menekuk aneh |
+| Revisi: tiga LEMAH (6, 10, 14) | sekitar 8 menit (09:15–09:23 UTC) | 3.175.947 / $1,40 (termasuk penutup Tahap 2, sampai sebelum commit) | gambar 3, gerbang sebagian 2 | user: "betulin yg lemah". Kamera `peta` naik, Zero di `arah` mendekat sampai 17 m, `tarik` menerjang lensa. Gerbang sempat 1 GAGAL karena resep dibungkus fungsi sehingga tidak dikenali `cek-alur` |
+| Potong sampai adegan 15, gabung ke `main` | sekitar 8 menit (1 Jan 2027, mulai 09:40 UTC) | 2.952.491 / $2,85 (sampai sebelum commit) | gambar 1, gerbang penuh 1 | user: "ini sampai adegan 15 aja trus gabung ke main". Adegan 15 dipanjangkan jadi penutup: kepala jatuh, 640 MILES, lalu matanya naik lagi |
+| **Jumlah** | **sekitar 69 menit** | **23.493.544 / $19,66** | | |
+
+**070 (50,9 detik, 16 adegan), diukur 31 Des 2026:**
+
+| Tahap | Waktu | Ongkos (token / biaya) | Putaran betulkan | Catatan |
+|---|---|---|---|---|
+| 1: rencana sampai bentuk kasar | sekitar 45 menit (07:03–07:48 UTC) | 12.117.584 / $10,63 (tarif API, sampai sebelum commit) | 3 sesudah cek tembus (batas panduan 2; NEMBUS sudah 0 sejak putaran pertama, dua sisanya untuk orang yang kaku), gambar 6 | satu sesi, memori diringkas sekali di tengah. Yang memakan waktu: `ukur-ruang.cjs` gagal kalau `mukaHidup` menyala (sudah dibetulkan), pencarian kata bertanda petik, dan kamera adegan 4 yang terhalang tiang |
+| 2: betulkan yang lemah, isi, suara, sampai pratinjau | sekitar 18 menit (08:38–08:56 UTC) | 5.871.920 / $3,90 (selisih dari Tahap 1, sampai sebelum commit) | gambar 4; gerbang 1 kali penuh | gerbang pertama langsung GAGAL 0. Lembar gerak penuh lewat 115 detik lalu terpotong; dipecah tiga dengan `--cepat`, masing-masing sekitar 70 detik |
+| revisi 1: empat LEMAH | sekitar 17 menit (09:15–09:32 UTC) | 6.851.620 / $2,71 (sampai sebelum commit) | gambar 7; gerbang penuh 1, sebagian 1 | adegan 5 dan 12 makan 5 dari 7 gambar: bahan peta baru terpasang sesudah GLB selesai dimuat, dan ambang warna daratannya sempat ditebak dua kali sebelum diukur |
+| **Jumlah** | **sekitar 80 menit** | **24.841.124 / $17,24** | | |
+
+**065 (51,2 detik, 17 adegan), diukur 31 Des 2026:**
+
+| Tahap | Waktu | Ongkos (token / biaya) | Putaran betulkan | Catatan |
+|---|---|---|---|---|
+| 1: rencana sampai bentuk kasar | sekitar 37 menit (07:03–07:40 UTC) | 11.936.342 / $10,77 (tarif API, 92,5% baca ulang, sampai sebelum commit) | 2 (batas panduan 2), NEMBUS masih 2 | satu sesi, memori diringkas sekali di tengah. Yang memakan putaran: hamparan awan menelan bayangan pesawat, kaca kokpit memutihkan muka, kamera dua setir tertutup badan kokpit. `ukur-ruang.cjs` macet karena muka hidup, dibetulkan di alatnya. Dua gerak belum ada di library (lihat `lanjut.md`) |
+| 2: empat gerak baru, betulkan yang lemah, detail, suara, gerbang | sekitar 47 menit (08:37–09:24 UTC) | 15.420.399 / $10,09 (sampai sebelum commit) | gerbang penuh 2, gerbang sebagian 1 | satu sesi dengan Tahap 1, memori diringkas sekali di tengah. Termasuk membuat empat gerak. Yang memakan putaran: satu kurung hilang tertelan komentar, dan awak yang keluar dari pintu pesawat kepalanya menembus atap (pintunya lebih rendah dari orangnya, jadi keluar sambil meringkuk) |
+| Revisi 1: tiga yang LEMAH | sekitar 11 menit (09:27–09:38 UTC) | 3.492.056 / $1,39 (sampai sebelum commit, termasuk penutup Tahap 2) | gambar 4, gerbang penuh 2 | adegan 4: rombongan pengebom ikut terbang di peta; adegan 9: api pesawat bawah merambat dan cahayanya masuk kabin; adegan 13: api mulai kecil lalu menelan sabuk peluru |
+| **Jumlah** | **sekitar 95 menit** | **30.848.797 / $22,25** | | |
+
 ## Keadaan per episode (dipindah dari `AGENTS.md`, 27 Des 2026)
 
 Perbarui baris episodemu saja.
@@ -115,3 +187,12 @@ Perbarui baris episodemu saja.
 | 026 Serangan Umum 1 Maret | ada, VO menyusul | **pilot**, versi Claude: TOKOH_V2, aset dan adegan sudah diperbaiki. Papan GPT: `papan.md`; papan Claude: `papan-claude.md`. Timing kata GPT disimpan di `kata-gpt.js` | selesai |
 
 Pelajaran dari perbandingan GPT vs Claude di 026: `motion/PANDUAN-PAPAN-CERITA.md`, bagian "Pelajaran dari banding 026".
+
+**069 (51,1 detik, 16 adegan), diukur 31 Des 2026:**
+
+| Tahap | Waktu | Ongkos (token / biaya) | Putaran betulkan | Catatan |
+|---|---|---|---|---|
+| 1: rencana sampai bentuk kasar | sekitar 37 menit (07:03–07:40 UTC) | 13.093.309 / $11,06 (tarif API, 93,3% baca ulang, sampai sebelum commit) | gambar 2 (batas panduan 2), NEMBUS 0 | satu sesi, memori diringkas sekali di tengah. Yang memakan putaran: kamera senapan mesin membaca letak benda yang belum dipasang, peti stok tidak bisa kosong, pengepung tidak kelihatan dari ketinggian. `ukur-ruang.cjs` dibetulkan untuk muka hidup |
+| 2: betulkan yang lemah, detail, suara, gerbang, pratinjau | sekitar 22 menit (08:37–08:59 UTC) | 6.585.082 / $4,52 (selisih dari awal tahap, sampai sebelum commit) | gerbang 1 dari batas 2 (GAGAL 4 → 0) | sesi yang sama, memori diringkas sekali lagi di tengah. Yang memakan putaran: gagang radio menembus lengan, volume efek (gema tidak ikut turun oleh `redam()`), orang meloncat waktu ganti klip di truk |
+| Revisi 1 (4 LEMAH) | sekitar 15 menit (09:15–09:30 UTC, 31 Des) | 3.147.199 / $2,46 | gambar 3, gerbang 2 (sebagian) | LEMAH 4 → 0 |
+| Jumlah | sekitar 74 menit | 25.413.598 / $19,19 (seluruh sesi, termasuk jeda antar tahap) | – | – |

@@ -1,0 +1,20 @@
+[
+ {
+  "kunci": "hook|sepatu|aset < tiang-bendera-kapal-33|tripo:look_around",
+  "no": 1,
+  "adegan": "hook",
+  "bagian": "sepatu",
+  "benda": "aset < tiang-bendera-kapal-33",
+  "gerak": "tripo:look_around",
+  "besar": false
+ },
+ {
+  "kunci": "hook|sepatu|aset < tiang-bendera-kapal-33|tripo:idle",
+  "no": 1,
+  "adegan": "hook",
+  "bagian": "sepatu",
+  "benda": "aset < tiang-bendera-kapal-33",
+  "gerak": "tripo:idle",
+  "besar": false
+ }
+]

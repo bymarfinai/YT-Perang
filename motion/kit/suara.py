@@ -178,6 +178,9 @@ class Campur:
         s.x[0, i:i + len(y)] += y * v * L; s.x[1, i:i + len(y)] += y * v * R; s.g[0, i:i + len(y)] += y * v * gema * L; s.g[1, i:i + len(y)] += y * v * gema * R; s.log.append((t, nama, v))
     def redam(s, t, lama=.9, ke=.35):                    # sunyikan semua yang sudah ditaruh sesaat (sebelum ledakan, atau sesudahnya)
         i, n = N(t), N(lama); s.tekan[i:i + n] = np.minimum(s.tekan[i:i + n], np.interp(np.arange(n), [0, n * .12, n * .6, n], [1, ke, ke, 1]))
+    def diam(s, t, lama=.4, ke=.05):                      # sunyi sungguhan: gemanya ikut diam (redam hanya menekan bunyinya, ekor gema hantaman tetap menutupi kata). Untuk kata pelan tepat sesudah ledakan
+        if not hasattr(s, 'sunyi'): s.sunyi = np.ones(s.x.shape[1])
+        i, n = N(t), N(lama); s.sunyi[i:i + n] = np.minimum(s.sunyi[i:i + n], np.interp(np.arange(n), [0, n * .12, n * .7, n], [1, ke, ke, 1]))
     def minggir(s, f, dB=8., bebas=()):                  # selama kata diucapkan, nada 350 Hz ke atas turun dB; dentum rendah tetap. bebas: [(a, z)] detik yang tidak disentuh
         e = np.zeros(s.x.shape[1])
         for k in json.loads(open(f).read().split('window.KATA=')[1].rstrip().rstrip(';')):
@@ -188,7 +191,7 @@ class Campur:
         if hasattr(s, 'sisih'):
             for q in (s.x, s.g): lo = np.stack([saring(c, None, 350, 2) for c in q]); q[:] = lo + (q - lo) * s.sisih
         g = rg(5); n = N(2.0); ir = np.stack([saring(g.standard_normal(n), 120, 3400, 1) * np.exp(-T(2.0) / .5) for _ in range(2)]); ir /= np.sqrt((ir ** 2).sum(1, keepdims=True))
-        y = s.x + np.stack([fftconvolve(s.g[c], ir[c])[:s.x.shape[1]] for c in (0, 1)]) * 2.2; y = y[:, :N(s.dur)]; y[:, -N(.8):] *= np.linspace(1, 0, N(.8)); y = np.tanh(y * .9) ; y *= puncak / np.abs(y).max()
+        y = s.x + np.stack([fftconvolve(s.g[c], ir[c])[:s.x.shape[1]] for c in (0, 1)]) * 2.2; y = y * s.sunyi[:y.shape[1]] if hasattr(s, 'sunyi') else y; y = y[:, :N(s.dur)]; y[:, -N(.8):] *= np.linspace(1, 0, N(.8)); y = np.tanh(y * .9) ; y *= puncak / np.abs(y).max()
         import wave; w = wave.open(f, 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((y.T * 32767).astype('<i2').tobytes()); w.close(); print(f'{f}: {s.dur:.2f} dtk, {len(s.log)} bunyi')
 def kata(f):
     W = json.loads(open(f).read().split('window.KATA=')[1].rstrip().rstrip(';'))

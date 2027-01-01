@@ -1,0 +1,29 @@
+[
+ {
+  "kunci": "peluk|lengan bawah|aset < bom-pesawat-kecil-penyok-41|tripo:tarik_celah_b",
+  "no": 17,
+  "adegan": "peluk",
+  "bagian": "lengan bawah",
+  "benda": "aset < bom-pesawat-kecil-penyok-41",
+  "gerak": "tripo:tarik_celah_b",
+  "besar": true
+ },
+ {
+  "kunci": "hook|lengan bawah|aset < senter-42|tripo:berlutut",
+  "no": 1,
+  "adegan": "hook",
+  "bagian": "lengan bawah",
+  "benda": "aset < senter-42",
+  "gerak": "tripo:berlutut",
+  "besar": true
+ },
+ {
+  "kunci": "goncang|paha|aset < ruang-kendali-selam-inggris-43|tripo:sit (duduk)",
+  "no": 10,
+  "adegan": "goncang",
+  "bagian": "paha",
+  "benda": "aset < ruang-kendali-selam-inggris-43",
+  "gerak": "tripo:sit (duduk)",
+  "besar": false
+ }
+]

@@ -1,0 +1,56 @@
+[
+ {
+  "kunci": "perth|lengan atas|aset < peluru-meriam-203|tripo:oper_peluru_b",
+  "no": 6,
+  "adegan": "perth",
+  "bagian": "lengan atas+lengan bawah+siku",
+  "benda": "aset < peluru-meriam-203",
+  "gerak": "tripo:oper_peluru_b",
+  "besar": true
+ },
+ {
+  "kunci": "perth|lengan atas|aset < peluru-meriam-203|tripo:oper_peluru_a",
+  "no": 6,
+  "adegan": "perth",
+  "bagian": "lengan atas+lengan bawah+siku",
+  "benda": "aset < peluru-meriam-203",
+  "gerak": "tripo:oper_peluru_a",
+  "besar": false
+ },
+ {
+  "kunci": "rak|lengan atas|aset < peluru-meriam-203|tripo:oper_peluru_b",
+  "no": 4,
+  "adegan": "rak",
+  "bagian": "lengan atas+lengan bawah",
+  "benda": "aset < peluru-meriam-203",
+  "gerak": "tripo:oper_peluru_b",
+  "besar": true
+ },
+ {
+  "kunci": "rak|lengan atas|aset < peluru-meriam-203|tripo:oper_peluru_a",
+  "no": 4,
+  "adegan": "rak",
+  "bagian": "lengan atas+lengan bawah",
+  "benda": "aset < peluru-meriam-203",
+  "gerak": "tripo:oper_peluru_a",
+  "besar": false
+ },
+ {
+  "kunci": "rak|lengan bawah|aset < peluru-meriam-203|tripo:oper_peluru_b",
+  "no": 4,
+  "adegan": "rak",
+  "bagian": "lengan bawah+siku",
+  "benda": "aset < peluru-meriam-203",
+  "gerak": "tripo:oper_peluru_b",
+  "besar": true
+ },
+ {
+  "kunci": "rak|lengan bawah|aset < peluru-meriam-203|tripo:oper_peluru_a",
+  "no": 4,
+  "adegan": "rak",
+  "bagian": "lengan bawah+siku",
+  "benda": "aset < peluru-meriam-203",
+  "gerak": "tripo:oper_peluru_a",
+  "besar": false
+ }
+]

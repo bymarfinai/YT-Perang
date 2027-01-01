@@ -1,0 +1,162 @@
+{
+ "skala": 0.94,
+ "sidik": "3f4c039d65d78c80fc59146daad904e16d8187f31ccd1cf29ee444283ac5398f",
+ "adegan": [
+  {
+   "ad": "2 dilarang",
+   "orang": "km",
+   "gerak": "diam",
+   "ok": true,
+   "x": 2.98,
+   "y": 0,
+   "z": -0.9,
+   "ry": 1.571,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {}
+  },
+  {
+   "ad": "15 rebut",
+   "orang": "km",
+   "gerak": "diam",
+   "ok": true,
+   "x": 3.12,
+   "y": 0,
+   "z": -0.873,
+   "ry": 1.702,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {
+    "kanan": 0.011777455427244385
+   }
+  },
+  {
+   "ad": "16 teriak",
+   "orang": "km",
+   "gerak": "diam",
+   "ok": true,
+   "x": 2.98,
+   "y": 0,
+   "z": -0.9,
+   "ry": 3.316,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {}
+  },
+  {
+   "ad": "16 teriak",
+   "orang": "jm",
+   "gerak": "kemudi",
+   "ok": true,
+   "x": 0,
+   "y": 0.07,
+   "z": -0.09,
+   "ry": 0,
+   "turun": 0,
+   "tekuk": 0.349,
+   "masuk": [],
+   "tangan": {
+    "kanan": 0.010527059980636175,
+    "kiri": 0
+   }
+  },
+  {
+   "ad": "16 teriak",
+   "orang": "kp",
+   "gerak": "diam",
+   "ok": true,
+   "x": -1.6,
+   "y": 0,
+   "z": 0.1,
+   "ry": 1.047,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {}
+  },
+  {
+   "ad": "7 presiden",
+   "orang": "pr",
+   "gerak": "duduk",
+   "ok": true,
+   "x": 0,
+   "y": 0.085,
+   "z": 0.134,
+   "ry": 0,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {}
+  },
+  {
+   "ad": "10 lupa",
+   "orang": "t1",
+   "gerak": "diam",
+   "ok": true,
+   "x": 0.035,
+   "y": 0,
+   "z": -0.825,
+   "ry": 0,
+   "turun": 0.035,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {
+    "kaki": 0,
+    "kanan": 0.009734275728837102
+   }
+  },
+  {
+   "ad": "13 lampu",
+   "orang": "js",
+   "gerak": "diam",
+   "ok": true,
+   "x": 0.06,
+   "y": 0,
+   "z": -0.55,
+   "ry": 0,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {
+    "kiri": 0
+   }
+  },
+  {
+   "ad": "8 latihan",
+   "orang": "t1",
+   "gerak": "setir",
+   "ok": true,
+   "x": -0.42,
+   "y": 1.91,
+   "z": -1.05,
+   "ry": 0,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {
+    "kanan": 0,
+    "kiri": 0
+   }
+  },
+  {
+   "ad": "8 latihan",
+   "orang": "t2",
+   "gerak": "setir",
+   "ok": true,
+   "x": 0.42,
+   "y": 1.91,
+   "z": -1.05,
+   "ry": 0,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {
+    "kanan": 0,
+    "kiri": 0
+   }
+  }
+ ]
+}
