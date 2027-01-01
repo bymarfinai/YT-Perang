@@ -79,5 +79,23 @@
   "benda": "aset < kapal-nelayan-kayu-34",
   "gerak": "tripo:tarik_celah_a (pegang)",
   "besar": true
+ },
+ {
+  "kunci": "pergi|dada|aset < kapal-nelayan-kayu-34|tripo:tembak_tiarap_turun",
+  "no": 14,
+  "adegan": "pergi",
+  "bagian": "dada",
+  "benda": "aset < kapal-nelayan-kayu-34",
+  "gerak": "tripo:tembak_tiarap_turun",
+  "besar": true
+ },
+ {
+  "kunci": "tiarap|dada|aset < kapal-nelayan-kayu-34|tripo:tembak_tiarap_turun",
+  "no": 9,
+  "adegan": "tiarap",
+  "bagian": "dada",
+  "benda": "aset < kapal-nelayan-kayu-34",
+  "gerak": "tripo:tembak_tiarap_turun",
+  "besar": false
  }
 ]

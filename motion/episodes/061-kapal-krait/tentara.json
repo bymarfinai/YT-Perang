@@ -130,20 +130,11 @@
    }
   ],
   "tiarap": [
-   "tripo:tarik_celah_a",
+   "tripo:tembak_tiarap_turun",
    0,
-   1.2,
+   2.4,
    "tegang",
-   8,
-   {
-    "pegang": {
-     "tangan": [
-      0.07,
-      0.17,
-      0.6
-     ]
-    }
-   }
+   12
   ],
   "jalan": [
    "tripo:walk",

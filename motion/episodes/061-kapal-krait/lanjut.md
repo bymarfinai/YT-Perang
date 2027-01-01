@@ -12,7 +12,6 @@ Container baru: PANDUAN §1, `motion/tools/siapkan.sh 061-kapal-krait`, `python3
 ## Gerak yang kurang (adegan memakai gerak terdekat)
 | KURANG | Dipakai | Adegan |
 |---|---|---|
-| tiarap di belakang senapan mesin, lalu kepala turun ke lengan | `tarik_celah_a` ditahan, tangan ke senapan, kepala ditegakkan kode | 9 tiarap, 12 tatap, 14 pergi |
 | mendayung kano duduk menghadap depan, dayung berdaun dua | `sit` ditahan, tangan ikut dayung | 6 kano |
 | menahan kano dan menempelkan peledak dengan tongkat, berdua | `sit` ditahan, tangan di tongkat dan dayung | 7 tempel |
 
@@ -24,11 +23,14 @@ Container baru: PANDUAN §1, `motion/tools/siapkan.sh 061-kapal-krait`, `python3
 - LEMAH: peta, cuma kamera yang bergerak (isi berubah 1%, batas 7%). User yang memutuskan.
 - Sudah dibetulkan: kaki nelayan (melayang, lalu kena jala), kamera peta yang diam, nelayan dan penembak yang kaku.
 
+## Gerak tiarap (1 Jan 2027)
+- Klip `tiarap` = `tripo:tembak_tiarap_turun`: ditahan di 0,15 dtk (membidik, tanpa hentakan) di adegan 9 dan 12; adegan 14 diputar sesudah kata "away". `TURUN`, `LEGA`, `GUN_X` mengatur badan dan senapan bersama: popor turun berputar di kaki dua.
+
 ## Sudah dipanen
 - `tapakRata` di `motion/kit/raih.js`; `mesin_lawan` dan `riak_lambung` di `motion/kit/racikan.py`; 9 nama gerak di `katalog/nama.json`. Pantulan lampu di air (adegan kano) belum dijadikan kit.
 - Catatan alat: `MELAYANG ... telapak N cm` di `cek-tembus` artinya telapak KAKI, bukan tangan di lutut.
 
 ## Menunggu user
 - Lihat pratinjau, beri nilai atau revisi. MP4 belum dirender.
-- Gerak tiarap di senapan sudah ada di `main` sejak 31 Des 08:35 UTC (`tripo:tembak_tiarap`, `tripo:tembak_tiarap_turun`, kelompok 10, disetujui user); branch ini belum memuatnya. Kalau user mau: ambil dari `main`, ganti klip `tiarap` di adegan 9, 12, 14.
+- Dua gerak pengganti tersisa: mendayung kano (P5.6) dan menempelkan peledak (P5.7), lihat `docs/GERAK-060-077.md`.
 - `katalog/KATALOG.md` dan `katalog.json` belum dibuat ulang: di container ini 126 bahan dari cabang lain tidak terbaca.

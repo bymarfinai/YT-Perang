@@ -53,7 +53,7 @@ Narator berhenti di "…the warship just turns away." (kata terakhir selesai 48,
 | b | 7 | dKano | sempit: kayak-lipat-gelap-43 duduk[0] | tongkat peledak |
 | d | 7 | dKano | sempit: kayak-lipat-gelap-43 duduk[1] | dayung |
 | - | 8 | - | - | - |
-| b | 9 | tiarap | sempit: kapal-nelayan-kayu-34 berdiri[3] | senapan mesin |
+| b | 9 | tiarap | luas geladak terbuka di belakang papan celah (diukur) | senapan mesin |
 | k | 10 | kemudi | sempit: kapal-nelayan-kayu-34 berdiri[0] | roda kemudi |
 | b | 11 | dJala | luas tumpukan jala di geladak terbuka (diukur) | jam di pergelangan |
 | m1 | 12 | diam | sempit: penyapu-ranjau-polos-41 berdiri[1] | pagar kapal |
@@ -65,7 +65,7 @@ Narator berhenti di "…the warship just turns away." (kata terakhir selesai 48,
 | h1 | 13 | dBangku | sempit: palka-kapal-nelayan-34 duduk[8] | bangku |
 | h2 | 13 | dBangku | sempit: palka-kapal-nelayan-34 duduk[6] | bangku |
 | h3 | 13 | dBangku | sempit: palka-kapal-nelayan-34 duduk[7] | bangku |
-| b | 14 | tiarap | sempit: kapal-nelayan-kayu-34 berdiri[3] | senapan mesin |
+| b | 14 | tiarap | luas geladak terbuka di belakang papan celah (diukur) | senapan mesin |
 | d | 14 | diam | sempit: kapal-nelayan-kayu-34 berdiri[1] | pagar kapal |
 | k | 14 | kemudi | sempit: kapal-nelayan-kayu-34 berdiri[0] | roda kemudi |
 
