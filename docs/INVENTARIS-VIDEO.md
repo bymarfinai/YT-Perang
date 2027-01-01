@@ -5,8 +5,8 @@ Didata 30 Des 2026 dari `main` (`e79f312`), cabang episode, riwayat sesi cloud, 
 | Status | Jumlah | Episode |
 |---|---:|---|
 | Siap upload | 20 | 039, 041–059 (055 jadi dua video, jadi 21 MP4) |
-| Siap render | 8 | 060, 063, 064, 065, 067–070: di `main`, sudah dicek user (1 Jan 2027) |
-| Menunggu user | 3 | 061, 062, 066: masih di cabang |
+| Siap render | 10 | 060–065, 067–070: di `main` (1 Jan 2027); render ditunda user sampai 066 selesai |
+| Masih dikerjakan | 1 | 066 |
 | Baru naskah | 7 | 071–077 |
 | Arsip | 39 | 001–038 dan 040, keputusan user 30 Des 2026: tidak dipakai lagi |
 | Sudah tayang | tidak ketahuan | tidak ada catatan upload di repo maupun di sesi yang terbaca |
@@ -15,9 +15,8 @@ Didata 30 Des 2026 dari `main` (`e79f312`), cabang episode, riwayat sesi cloud, 
 Dicek sekitar 10:10 UTC dari `main` (`5d1fe2f2`), cabang, dan chat tiap episode. Semuanya GAGAL 0 menurut catatan gerbangnya, MP4 belum ada.
 
 - **Siap render (8):** 060, 063, 064, 065, 067, 068, 069, 070. Sudah di `main`; user: "udh gua cek semua itu gua yg suruh ke main". 068 sekarang 48,4 dtk, 15 adegan, LEMAH 1. Enam yang dicoba (060, 063, 064, 065, 067, 068) bisa dirakit dari `main`; 069 dan 070 belum dicoba.
-- **061:** gerak tiarap asli sudah terpasang, LEMAH 1, belum di `main`.
-- **062:** revisi 2 (gerak kapten baru), LEMAH 0, [pratinjau](https://claude.ai/artifact/SC2khWSy5vZ7CbnfSXrJ8S), belum di `main`.
-- **066:** masih dikerjakan di chatnya, belum siap.
+- **061 dan 062:** digabung ke `main` 1 Jan 2027 atas permintaan user, jadi ikut siap render. Keduanya bisa dirakit dari hasil gabungan, 8 gambar contoh per episode utuh.
+- **066:** masih dikerjakan di chatnya, belum siap. User minta render menunggu episode ini.
 
 Tabel di bawah ini keadaan sebelum penggabungan (31 Des 2026).
 
