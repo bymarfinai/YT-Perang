@@ -76,6 +76,13 @@
     "059:bangun": ["Mencoba bangun dari duduk lalu jatuh duduk lagi", "lemah sakit tawanan kursi"],
     "059:duduk": ["Duduk lesu di bale", "tawanan lelah menunggu"],
     "059:setir": ["Pilot duduk memegang setir pesawat", "kemudi kokpit terbang"],
+    "069:operA": ["Mengoper botol air ke teman", "memberi benda berdua"],
+    "069:operB": ["Menerima botol air dari teman", "terima benda berdua"],
+    "069:turun": ["Melompat turun dari bak truk", "kendaraan mendarat"],
+    "069:lompat": ["Melompat masuk ke parit", "terjun lubang perlindungan"],
+    "069:topi": ["Berdiri berdoa memegang baret di dada", "misa ibadah hormat menunduk"],
+    "069:topi2": ["Berdiri berdoa memegang baret, badan lebih santai", "misa ibadah hormat menunduk"],
+    "069:mesin": ["Berdiri memegang dua gagang senapan mesin", "penembak senapan mesin tripod"],
     "059:jagaPagar": ["Penjaga menara bersandar di pagar", "mengawasi berdiri tangan di pagar"],
     "059:papahA": ["Memapah teman berjalan, yang menolong", "bantu jalan luka pasangan"],
     "059:papahB": ["Memapah teman berjalan, yang ditolong", "bantu jalan luka pasangan"],
@@ -88,7 +95,13 @@
     "066:peluit": ["Mengangkat peluit ke mulut", "peluit aba-aba"],
     "066:naikTangan": ["Mengangkat tangan, menyerah", "menyerah tawanan angkat tangan"],
     "066:balutA": ["Membalut lengan, yang membalut", "balut perban luka pasangan"],
-    "066:balutB": ["Membalut lengan, yang dibalut", "balut perban luka pasangan"]
+    "066:balutB": ["Membalut lengan, yang dibalut", "balut perban luka pasangan"],
+    "070:tali": ["Berdiri memegang tali tiang, kain di tangan lain", "tali tiang bendera pegang kapal"],
+    "070:gelas": ["Mengangkat gelas dan bersulang", "minum pesta gelas sulang"],
+    "070:morse": ["Duduk mengetuk kunci morse", "telegraf radio kirim pesan ketuk"],
+    "070:kemudi": ["Berdiri memegang roda kemudi kapal", "kemudi kapal anjungan setir"],
+    "070:baca": ["Memegang kertas pesan dengan dua tangan", "baca kertas surat pesan"],
+    "070:teropong": ["Berdiri meneropong ke cakrawala", "teropong intai lihat jauh"]
   },
   "gerakKata": {
     "tripo:fire": "menembak tembak",
