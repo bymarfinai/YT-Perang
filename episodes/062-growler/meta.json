@@ -1,0 +1,15 @@
+{
+  "no": 62,
+  "slug": "062-growler",
+  "title": "The Open Hatch",
+  "lang": "en",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Howard_W._Gilmore",
+    "https://en.wikipedia.org/wiki/USS_Growler_(SS-215)"
+  ],
+  "status": "script",
+  "voice": "Kokoro am_michael (gratis), motion/tools/vo-gratis.py; jeda 2 dtk untuk gerak lambat sebelum tabrakan",
+  "vo_pending": false,
+  "note": "Naskah: docs/NASKAH-060-062.md, berhenti di 'nobody can dive' atas pilihan user (31 Des 2026). Versi utuh: narasi-penuh.txt.",
+  "fix": {}
+}
