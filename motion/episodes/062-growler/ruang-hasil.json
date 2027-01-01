@@ -1,14 +1,14 @@
 {
  "skala": 1,
- "sidik": "d2bd578ac27d339f41fa1889ad28a1bda7f675916b3e199aefc7eb6583f1641a",
+ "sidik": "65140550bd3a2bfc69cc6b68e9290e9cb29945ed53f6b7ef0c0db78ae8e9fb90",
  "adegan": [
   {
    "ad": "1 rebah, 3, 12, 13, 17",
    "orang": "kp",
    "gerak": "rebah",
    "ok": true,
-   "x": 0.622,
-   "y": 0.02,
+   "x": 0.609,
+   "y": 0.052,
    "z": -3.35,
    "ry": 0,
    "turun": 0,

@@ -29,7 +29,7 @@
    "gerak": "rebah",
    "tempat": "anjungan-selam-armada-44",
    "dekat": [
-    0.622,
+    0.61,
     -3.35
    ],
    "hadap": 0,
@@ -40,15 +40,15 @@
    "kiri": {
     "titik": [
      1.01,
-     0.66,
-     -3.8
+     0.5,
+     -3.48
     ],
     "sumbu": [
      0,
-     1,
-     0
+     0,
+     1
     ],
-    "tebal": 0.02
+    "tebal": 0.018
    }
   },
   {
