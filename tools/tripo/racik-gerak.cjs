@@ -34,7 +34,8 @@ function padatkan(r) {   // sama dengan padat.mjs: rotasi int16 selisih antar-fr
   const b = await chromium.launch(LUNCUR), p = await b.newPage(); p.on('pageerror', e => console.log('ERR', e.message)); if (process.env.LOG) p.on('console', m => console.log('LOG', m.text()));
   await p.goto('file://' + G); await p.waitForFunction(() => window.__siap, null, { timeout: 120000 });
   await p.addScriptTag({ content: fs.readFileSync(path.join(__dirname, 'racik/alat.js'), 'utf8') });
-  for (const f of new Set(pilih.map(n => RESEP[n][0]))) await p.addScriptTag({ content: fs.readFileSync(path.join(__dirname, 'racik', f), 'utf8') });
+  const BUTUH = { 'rebah.js': ['usung.js'], 'parasut.js': ['usung.js'] };   // resep yang memakai alat tangan (pegang, siku bebas) dari usung.js
+  for (const f of new Set(pilih.flatMap(n => [...(BUTUH[RESEP[n][0]] || []), RESEP[n][0]]))) await p.addScriptTag({ content: fs.readFileSync(path.join(__dirname, 'racik', f), 'utf8') });
   for (const n of pilih) { const [, fn, opsi] = RESEP[n]; const r = await p.evaluate(([fn, o]) => fn.split('.').reduce((a, x) => a[x], window)(o), [fn, opsi]);
     fs.writeFileSync(path.join(OUT, n + '.json'), JSON.stringify(padatkan(r)) + '\n');
     console.log(n.padEnd(16), r.n + ' frame', r.dur + ' dtk', 'tungkai kurang ' + r.sisa + ' cm', r.turunMaks != null ? 'pinggul diturunkan maks ' + r.turunMaks + ' cm' : '', r.catat || ''); if (process.env.DIAG && r.diag && !r.kunci) console.log(JSON.stringify(r.diag)); if (process.env.DIAG && r.kunci) console.log(JSON.stringify(r.diag), JSON.stringify(r.langkah), JSON.stringify(r.kunci.map(x=>x.map(v=>+v.toFixed(2))))); }
