@@ -54,4 +54,4 @@
 - Pilot kecil tetap dipasang di pesawat jauh (3, 12, 14) supaya kokpitnya tidak kosong.
 - Ketinggian di 12 sampai 14 hanya jarum dan rasa jatuh, tanpa angka karangan (naskah tidak menyebut angka).
 - Potret detail 31 Des 2026: ke-16 adegan dilihat, awal dan akhir (1–16 ✓). Enam adegan lemah dari Tahap 1 dibetulkan atas permintaan user: 1 dan 15 (kaca berlubang bergerigi), 2 dan 13 (kelopak mata), 5, 8, 9, 11.
-- 31 Des 2026: adegan 16 ("But you turn around, and you try.") dibuang atas permintaan user; 15 jadi penutup.
+- 1 Jan 2027: adegan 16 ("But you turn around, and you try.") dibuang atas permintaan user; 15 jadi penutup.
