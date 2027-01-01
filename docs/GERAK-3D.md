@@ -108,7 +108,7 @@ const R = GL.rig(THREE, M, { tinggi: V.tinggi }); V.pasang(R, peta);            
 
 ## Sendi halus
 
-`"sendiHalus": true` di `tentara.json` (pangkal, atau di satu orang). Bawaan mati. **Belum disetujui user (30 Des 2026)**: jangan dinyalakan di episode mana pun.
+`"sendiHalus": true` di `tentara.json` (pangkal, atau di satu orang). Bawaan mati. Disetujui user sebagai bagian dari sendi bantu (1 Jan 2027): cukup tulis `sendiBantu`, jangan dinyalakan sendiri.
 
 - **Yang diperbaiki:** ketiak dan bahu sobek atau bergerigi, celana menyembul lewat jaket di pinggul, tali ransel terbang waktu tangan diangkat, ransel dan gulungan selimut peyot.
 - **Caranya** (`engine/sendi-halus.js`, dipanggil `panggang-tokoh.cjs`): bobot tulang tiap titik dirata-rata dengan permukaan sekitarnya yang menghadap arah serupa; celana di balik jaket ikut jaket; ransel kaku di punggung, talinya ikut jaket; gulungan selimut ikut leher 45% supaya tidak masuk kepala yang mendongak. Bagian tiap titik dibaca dari `sm.userData.bagian` (`engine/ragam-tripo.js`).
@@ -120,7 +120,7 @@ const R = GL.rig(THREE, M, { tinggi: V.tinggi }); V.pasang(R, peta);            
 
 ## Sendi bantu: twist dan corrective (`sendiBantu`)
 
-`"sendiBantu": true` di `tentara.json` (pangkal). Bawaan mati. **Belum disetujui user (1 Jan 2027)**: jangan dinyalakan di episode mana pun. Di galeri gerak selalu menyala.
+`"sendiBantu": true` di `tentara.json` (pangkal). Bawaan mati. **Disetujui user sebagai stok (1 Jan 2027)**: dinyalakan di semua episode baru (`motion/PANDUAN.md` §3), jangan ubah tampilannya tanpa izin user; pratinjau adegannya tetap harus disetujui dulu. Jangan dinyalakan di episode yang tentaranya sudah dipanggang tanpa ini (sampai 070). Ikut menyalakan sendi halus. Di galeri gerak selalu menyala.
 
 - **Twist** (`engine/sendi-bantu.js`): putaran telapak dibagi bertahap sepanjang lengan bawah; lengan atas, paha, dan betis juga. Tanpa ini pergelangan terperas seperti bungkus permen.
 - **Corrective**: satu tulang koreksi di bahu, siku, pergelangan, pinggul, lutut, dan mata kaki, supaya sendi tetap tebal waktu ditekuk dalam.
@@ -528,10 +528,10 @@ Paket 4 (P4.1) dan P3.2 dari `docs/GERAK-060-077.md`, diracik di sesi 065 atas p
 - **Batasan**: Raja Swedia (59) betis lebarnya masuk lantai 4,0 cm di `terangkat_berlutut` dan 2,3 cm di `lompat_ambang`; penjaga penjara 3 (99) 3,4 cm di `terangkat_berlutut`. Di `terhempas_samping` mantel Opa (4) masuk dinding 2,6 cm, helm penerbang jet 1967 (467) 3,7 cm, helm astronot (74) lebih dari 5 cm. Untuk tokoh itu pakai `terhempas_belakang`.
 - Uji tanpa `--barang`: tokoh yang memegang barang di galeri lengannya diatur barang itu, bukan klip, dan hasil ujinya salah (ketemu 31 Des: penerbang dengan peta).
 
-### Kelompok 13: hentakan (1 Jan 2027, **belum disetujui user**)
-Paket 4 dari `docs/GERAK-060-077.md`. Resep `tools/tripo/racik/hentak.js`, kelompok galeri `hentak`. Jangan dipasang ke episode dulu.
+### Kelompok 13: hentakan (1 Jan 2027, **disetujui user sebagai stok**)
+Paket 4 dari `docs/GERAK-060-077.md`. Resep `tools/tripo/racik/hentak.js`, kelompok galeri `hentak`. Jangan ubah tanpa izin user; pratinjau adegannya tetap harus disetujui dulu.
 
-Tiga gerak dinding dan lantainya sejalan dengan kelompok 12, tetapi memenuhi batas sendi manusia. Kelompok 12 dibuat sebelum batas itu ada. Diukur 1 Jan 2027 di tokoh 1: betis terpuntir 150° dan kedutan 114 di `terangkat_berlutut`, lengan bawah 152° dan kedutan 159 di `terhempas_samping`, lengan atas 137° di `terhempas_belakang`, lengan atas 152° dan pergelangan 69° ke samping di `lompat_ambang` (yang aman: `lompat_pintu`). Kelompok 12 tidak diubah; menunggu keputusan user.
+Tiga gerak dinding dan lantainya sejalan dengan kelompok 12, tetapi memenuhi batas sendi manusia. Kelompok 12 dibuat sebelum batas itu ada. Diukur 1 Jan 2027 di tokoh 1: betis terpuntir 150° dan kedutan 114 di `terangkat_berlutut`, lengan bawah 152° dan kedutan 159 di `terhempas_samping`, lengan atas 137° di `terhempas_belakang`, lengan atas 152° dan pergelangan 69° ke samping di `lompat_ambang` (yang aman: `lompat_pintu`). Kelompok 12 tetap ada dan tidak diubah; untuk adegan baru dahulukan kelompok 13.
 
 | Gerak | Naskah | Isi |
 |---|---|---|
@@ -545,7 +545,7 @@ Tiga gerak dinding dan lantainya sejalan dengan kelompok 12, tetapi memenuhi bat
 - **Ransel menembus sandaran** di dua gerak kursi: pakai penerbang atau tokoh tanpa ransel di adegan.
 - Uji tokoh 1: 5 dari 5 lulus, sendi aman, kedutan paling besar 10,5. Di 9 tokoh, `hempas_samping` gagal di tokoh 2 (1,6 cm), `hempas_angkat` di 59 dan 99 (betis masuk lantai 2,7–3,3 cm), `hempas_belakang` di 2, 4, 66, 74 (1,6–2,0 cm). Dua gerak kursi gagal di tokoh beransel (0, 2, 74: ransel kena sandaran) dan tokoh tebal (4, 59, 66, 99: tangan menekan paha atau badan sampai 6 cm).
 
-### Perbaikan sendi semua gerak racikan (1 Jan 2027, **menunggu persetujuan user**)
+### Perbaikan sendi semua gerak racikan (1 Jan 2027, **disetujui user sebagai stok**)
 117 klip kelompok 1–11 diperiksa sendi demi sendi lalu diracik ulang: batas sendi manusia, kedutan, dan kaki geser. Ceritanya sama, posenya yang dibetulkan.
 - Episode yang dibuat sebelum 1 Jan 2027 dan memakai gerak racikan (055, 056, 057, 059, 060, 061, 062, 064, 066, 069, 070) tetap memakai gerak lama: `"gerakLama": true` di `tentara.json`-nya, berkasnya di `assets/gerak/arsip/racik-sebelum-sendi/`. Jangan dihapus, supaya videonya tidak berubah kalau dipanggang ulang.
 - **Hasil di tokoh 1:** gerak yang punya sendi di luar batas manusia 88 dari 117 menjadi 0; kedutan di atas 18: 50 gerak menjadi 0 (terbesar 236 menjadi 16,5); `uji-racik` 117 dari 117 lulus, kaki geser di bawah 0,6 cm per frame.
