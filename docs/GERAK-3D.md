@@ -549,6 +549,7 @@ Tiga gerak dinding dan lantainya sejalan dengan kelompok 12, tetapi memenuhi bat
 117 klip kelompok 1–11 diperiksa sendi demi sendi lalu diracik ulang: batas sendi manusia, kedutan, dan kaki geser. Ceritanya sama, posenya yang dibetulkan.
 - Episode yang dibuat sebelum 1 Jan 2027 dan memakai gerak racikan (055, 056, 057, 059, 060, 061, 062, 064, 066, 069, 070) tetap memakai gerak lama: `"gerakLama": true` di `tentara.json`-nya, berkasnya di `assets/gerak/arsip/racik-sebelum-sendi/`. Jangan dihapus, supaya videonya tidak berubah kalau dipanggang ulang.
 - **Hasil di tokoh 1:** gerak yang punya sendi di luar batas manusia 88 dari 117 menjadi 0; kedutan di atas 18: 50 gerak menjadi 0 (terbesar 236 menjadi 16,5); `uji-racik` 117 dari 117 lulus, kaki geser di bawah 0,6 cm per frame.
+- **Gerak Tripo asli tidak diubah.** Diukur 1 Jan 2027 di tokoh 1: 79 dari 101 melewati batas sendi, 37 di antaranya lebih dari 20°, paling sering pergelangan tangan (`frustrated_02`, `shoot`, `angry_01`, `sob`, `cheer`).
 - **Harganya di tokoh lain:** gagal `uji-racik` di 8 tokoh lain naik dari 120 (dari 897 uji) menjadi 212 (dari 936 uji). Kebanyakan lengan menekan jaket tebal 1,6–3 cm, karena siku tidak lagi dipaksa menghindar ke arah yang mustahil. Yang terdalam tokoh 99 dan 4 (sampai 8 cm di `bertahan_rakit_a`, `tarik_rakit_a`, `duduk_kursi`): untuk adegan dekat pakai tokoh berbadan biasa.
 
 ## Urutan per frame
