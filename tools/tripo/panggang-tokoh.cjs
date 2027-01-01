@@ -22,6 +22,9 @@ async function panggang([RP, KLIP, FPS0, RAUT]) {   // jalan di halaman galeri
   const T = THREE, k = __R.k, sm = __R.sm, TL = sm.skeleton.bones, no = new Map(TL.map((b, i) => [b, i])), sleep = ms => new Promise(r => setTimeout(r, ms));
   const b64 = a => { const u = new Uint8Array(a.buffer, a.byteOffset, a.byteLength); let s = ''; for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode.apply(null, u.subarray(i, i + 32768)); return btoa(s); };
   if (RP.bawa) { const id = 'dibawa'; YTBarangTangan.MILIK[id] = [[RP.bawa]]; const s = document.getElementById('bg'); s.add(new Option(id, id + '#0')); await __barang(id + '#0'); }
+  /* Galeri memutar klip awalnya sendiri (requestAnimationFrame, waktu nyata) sampai baris ini, dan letak senapan terakhirnya ikut terekam di klip tanpa senjata
+     (sn 0, senapannya tidak tampil). Dulu hasil panggang jadi berbeda-beda menurut kesibukan mesin. Waktunya dikunci di 0,2 dtk: keadaan yang dulu paling sering muncul, jadi md5 paket lama tetap sama. */
+  __set(.2);
   const nama1 = KLIP[RP.klip[0]][0]; __pilih(nama1); __set(0);
   // ---- bentuk: semua mesh jadi satu ruang ikat (inv tulang di bawah); mesh kaku menempel 100% di tulang induknya
   const K0 = new T.Matrix4().makeScale(k, k, k), inv = sm.skeleton.boneInverses.map(m => m.clone()), induk = o => { while (o && !no.has(o)) o = o.parent; return o; }, terlihat = o => { while (o && o !== __M) { if (!o.visible) return false; o = o.parent; } return true; };
