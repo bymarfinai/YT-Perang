@@ -19,7 +19,7 @@ Container baru: PANDUAN §1, `motion/tools/siapkan.sh 069-jadotville`, `python3 
 - "Kaki meluncur" di truk (6) yang ditulis `cek-tembus` itu saat orangnya sedang melayang melompat; sesudah mendarat telapaknya diam (diukur per 0,1 dtk).
 
 ## Belum
-- MP4 belum dirender, belum digabung ke `main`.
+- MP4 belum dirender, belum diberi angka nilai. Sudah digabung ke `main` (1 Jan 2027).
 
 ## Gerak yang kurang (adegan memakai gerak terdekat)
 | KURANG | Dipakai | Badan | Tangan | Benda | Tempat |
