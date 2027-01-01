@@ -5,13 +5,21 @@ Didata 30 Des 2026 dari `main` (`e79f312`), cabang episode, riwayat sesi cloud, 
 | Status | Jumlah | Episode |
 |---|---:|---|
 | Siap upload | 20 | 039, 041–059 (055 jadi dua video, jadi 21 MP4) |
-| Menunggu user | 11 | 060–070: pratinjau jadi, belum di `main`, belum dirender (pembaruan 1 Jan 2027) |
+| Siap render | 8 | 060, 063, 064, 065, 067–070: di `main`, sudah dicek user (1 Jan 2027) |
+| Menunggu user | 3 | 061, 062, 066: masih di cabang |
 | Baru naskah | 7 | 071–077 |
 | Arsip | 39 | 001–038 dan 040, keputusan user 30 Des 2026: tidak dipakai lagi |
 | Sudah tayang | tidak ketahuan | tidak ada catatan upload di repo maupun di sesi yang terbaca |
 
 ## Pembaruan 1 Jan 2027: 060–070
-Dicek dari cabang tiap episode, `main` (`a12e3f12`), dan chatnya. Semua sudah bersuara dan GAGAL 0 menurut catatan gerbang di cabangnya (tidak dijalankan ulang di sini). Tidak satu pun tercatat disetujui user untuk dirender, dan belum ada di `main`. "Dibuka" hanya berarti pratinjau terbarunya pernah dibuka sesudah terbit, bukan disetujui. Suaranya baru diukur alat.
+Dicek sekitar 10:10 UTC dari `main` (`5d1fe2f2`), cabang, dan chat tiap episode. Semuanya GAGAL 0 menurut catatan gerbangnya, MP4 belum ada.
+
+- **Siap render (8):** 060, 063, 064, 065, 067, 068, 069, 070. Sudah di `main`; user: "udh gua cek semua itu gua yg suruh ke main". 068 sekarang 48,4 dtk, 15 adegan, LEMAH 1. Enam yang dicoba (060, 063, 064, 065, 067, 068) bisa dirakit dari `main`; 069 dan 070 belum dicoba.
+- **061:** gerak tiarap asli sudah terpasang, LEMAH 1, belum di `main`.
+- **062:** revisi 2 (gerak kapten baru), LEMAH 0, [pratinjau](https://claude.ai/artifact/SC2khWSy5vZ7CbnfSXrJ8S), belum di `main`.
+- **066:** masih dikerjakan di chatnya, belum siap.
+
+Tabel di bawah ini keadaan sebelum penggabungan (31 Des 2026).
 
 | No | Judul | Durasi | LEMAH | Dibuka | Pratinjau | Cabang | Langkah berikutnya |
 |---|---|---:|---:|---|---|---|---|
