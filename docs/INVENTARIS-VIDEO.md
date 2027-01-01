@@ -5,7 +5,7 @@ Didata 30 Des 2026 dari `main` (`e79f312`), cabang episode, riwayat sesi cloud, 
 | Status | Jumlah | Episode |
 |---|---:|---|
 | Siap upload | 20 | 039, 041–059 (055 jadi dua video, jadi 21 MP4) |
-| Siap render | 11 | 060–070: semuanya di `main` (1 Jan 2027), sedang dirender |
+| MP4 jadi, 060–070 | 11 | dirender dari `main` dan lolos cek teknis 1 Jan 2027, dikirim ke user di chat inventaris; belum ditonton dan belum dinilai |
 | Baru naskah | 7 | 071–077 |
 | Arsip | 39 | 001–038 dan 040, keputusan user 30 Des 2026: tidak dipakai lagi |
 | Sudah tayang | tidak ketahuan | tidak ada catatan upload di repo maupun di sesi yang terbaca |
