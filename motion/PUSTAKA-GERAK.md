@@ -2,7 +2,7 @@
 
 Dibuat otomatis oleh `motion/tools/pustaka-gerak.py`, jangan diedit tangan. **Pilih gerak dari sini dulu.** Memutar tulang sendiri hanya untuk yang benar-benar tidak ada, dan sebisa mungkin lewat `motion/kit/raih.js`.
 
-Ketemu 27 Des 2026: 039–053 hanya memakai 110 dari 271 gerak yang ada (`tripo:sit` saja 48 kali), lalu tiap episode masih memutar tulang sendiri sekitar 20 kali. Hasilnya gerak kaku dan mirip di semua episode.
+Ketemu 27 Des 2026: 039–053 hanya memakai 110 dari 289 gerak yang ada (`tripo:sit` saja 48 kali), lalu tiap episode masih memutar tulang sendiri sekitar 20 kali. Hasilnya gerak kaku dan mirip di semua episode.
 
 ## Cara memakai
 
@@ -339,6 +339,34 @@ Kaget sambil memegang senapan (`⚔tripo-kaget-*`, disetujui user): `docs/GERAK-
 | `tripo:hempas_angkat` | terangkat dari lantai lalu jatuh berlutut |  | 1,4 / 0,3 / 0,7 / 1,9 · berpindah 0,4 |
 | `tripo:sentak_kursi` | tersentak ke depan di kursi bersabuk |  | 0,8 / 0,2 / 0,4 / 1,6 |
 | `tripo:angkat_kursi` | terangkat dari kursi lalu terbanting duduk |  | 0,5 / 0,2 / 0,4 / 1,7 |
+
+### Kerja di kapal
+
+| Klip | Gerak | Dipakai | Ruang |
+|---|---|---|---|
+| `tripo:isi_laras` | mengisi laras meriam |  | 0,8 / 0,2 / 0,4 / 1,7 · berpindah 0,4 |
+| `tripo:turunkan_bom_a` | menurunkan bom dengan tali (orang kanan) |  | 0,5 / 0,2 / 0,3 / 1,6 |
+| `tripo:turunkan_bom_b` | menurunkan bom dengan tali (orang kiri) |  | 0,5 / 0,2 / 0,3 / 1,6 |
+| `tripo:tarik_kabel_kanan` | menarik kabel bersama (kabel di kanan badan) |  | 0,5 / 0,2 / 0,4 / 1,7 |
+| `tripo:tarik_kabel_kiri` | menarik kabel bersama (kabel di kiri badan) |  | 0,5 / 0,2 / 0,4 / 1,7 |
+| `tripo:tahan_pintu_bahu` | menahan pintu kedap dengan bahu |  | 0,4 / 0,4 / 0,5 / 1,6 |
+| `tripo:tutup_palka` | menutup palka dari tangga lalu memutar rodanya |  | 0,5 / 0,3 / 0,3 / 2,5 |
+| `tripo:dayung_kayak` | mendayung kayak menghadap depan |  | 0,7 / 0,2 / 0,4 / 1,3 |
+| `tripo:dayung_sampan` | mendayung sampan menghadap depan |  | 0,7 / 0,2 / 0,3 / 1,4 |
+| `tripo:tempel_peledak_a` | menahan kayak ke lambung kapal |  | 0,7 / 0,2 / 0,6 / 1,8 |
+| `tripo:tempel_peledak_b` | menempelkan peledak dari kayak |  | 0,7 / 0,2 / 0,5 / 1,8 |
+| `tripo:putar_kapstan` | memutar kapstan sambil berjalan melingkar |  | 1,8 / 1,8 / 1,8 / 1,6 |
+| `tripo:lempar_tali` | melempar gulungan tali |  | 0,8 / 0,4 / 0,5 / 1,8 |
+
+### Senjata dan salju
+
+| Klip | Gerak | Dipakai | Ruang |
+|---|---|---|---|
+| `tripo:ganti_sabuk` | mengganti sabuk peluru lalu mengokang |  | 0,6 / 0,3 / 0,4 / 1,4 |
+| `tripo:isi_magasin` | memasukkan magasin senapan |  | 0,6 / 0,2 / 0,3 / 1,7 |
+| `tripo:raih_senapan` | meraih senapan dari tanah lalu siap tembak |  | 1,0 / 0,2 / 0,4 / 1,8 |
+| `tripo:taruh_senapan` | meletakkan senapan di tanah |  | 1,0 / 0,2 / 0,4 / 1,8 |
+| `tripo:timbun_salju` | menimbun salju dengan dua tangan |  | 0,8 / 0,3 / 0,3 / 1,1 |
 
 ### Terlempar dan melompat
 

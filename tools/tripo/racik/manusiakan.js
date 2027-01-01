@@ -2,7 +2,8 @@
    Lengan: titik telapak (bukan pergelangan) tetap di bendanya; yang dicari arah siku dan arah telapak yang masih bisa dilakukan, satu jalur mulus untuk seluruh klip
    (Viterbi: 36 arah siku × 2 arah puntir per rekaman), jadi siku tidak meloncat. Putaran lengan atas dipasang menurut engsel siku, jadi puntiran telapak ditanggung lengan bawah.
    Tungkai: pergelangan kaki tetap; yang dicari arah lutut. Telapak yang menapak tidak diubah, yang di udara dijepit ke batasnya.
-   meta.manusia: {tangan: 0} mematikan satu bagian, {bobotTangan: n} menaikkan kesetiaan arah telapak. */
+   meta.manusia: {tangan: 0} mematikan satu bagian, {bobotTangan: n} menaikkan kesetiaan arah telapak,
+   {tebal: m} menambah jarak siku dan lengan bawah ke badan untuk tokoh yang lebih gemuk dari cetakan. */
 window.__manusiakan = r => {
   const T = THREE, RK = __RK, R = __R, A = R.A, B = R.B, M = YTManusia, S0 = M.siapkan(R), k = R.k, D = 180 / Math.PI, V = (x, y, z) => new T.Vector3(x, y, z), BT = M.BATAS, KL = r.meta || {}, O = KL.manusia || {}, L = 2;
   const nama = r.tulang.map(YTGerakLapis.nm), NF = r.n, sik = (KL.jenis || '') === 'siklus', Q = Float64Array.from(r.q), jep = (x, a) => Math.min(a[1] + L, Math.max(a[0] - L, x)), lb = (x, a) => Math.max(0, a[0] - L - x, x - a[1] - L);
@@ -81,7 +82,7 @@ window.__manusiakan = r => {
     let n = nAsli, tg = F.map(f => f.qh); const keluar = (f, v) => cer(v).applyQuaternion(f.q);
     for (let putar = 0, beda = 1; putar < 6 && (putar < 3 || beda > .004 / k); putar++) {
       for (const f of F) { f.g = duaRuas(f.S, f.W, l1, l2); f.jjD = f.ke(f.jj); f.jtD = f.ke(f.jt); }
-      const H = F.map((f, i) => { const [a, b] = acu(f.g.d), o = []; for (let s2 = 0; s2 < NS; s2++) { const w = s2 * 2 * Math.PI / NS, x = hitung(f, a.clone().multiplyScalar(Math.cos(w)).addScaledVector(b, Math.sin(w)), [1, -1]); let dl = 0; if (!bolehDiri) for (const [u, rj] of [[0, rr], [.5, rr * .9]]) { const c = YTGerakLapis.cekBadan(R, x.E.clone().lerp(f.W, u), rj * 1.3, f.MD); if (c) dl = Math.max(dl, c.dalam * k * 100); } x.c += 200 * dl * dl + .03 * sudut(x.n, tegak(nAsli[i], f.g.d)) ** 2 + (x.E.y * k < .05 ? 4e3 : 0); o.push(x); } return o; });
+      const H = F.map((f, i) => { const [a, b] = acu(f.g.d), o = []; for (let s2 = 0; s2 < NS; s2++) { const w = s2 * 2 * Math.PI / NS, x = hitung(f, a.clone().multiplyScalar(Math.cos(w)).addScaledVector(b, Math.sin(w)), [1, -1]); let dl = 0; if (!bolehDiri) for (const [u, rj] of [[0, rr], [.5, rr * .9]]) { const c = YTGerakLapis.cekBadan(R, x.E.clone().lerp(f.W, u), rj * 1.3 + (O.tebal || 0) / k, f.MD); if (c) dl = Math.max(dl, c.dalam * k * 100); } x.c += 200 * dl * dl + .03 * sudut(x.n, tegak(nAsli[i], f.g.d)) ** 2 + (x.E.y * k < .05 ? 4e3 : 0); o.push(x); } return o; });
       const C = H.map((h, i) => h.flatMap(x => x.T.map(t => x.c + .8 * wT * F[i].gw * (t.a < 60 ? t.a * t.a : 120 * t.a - 3600)))), p = jalur(C, (a, b) => { const X = H[a], Y = H[b], hh = (F[a].g.h + F[b].g.h) / 2 / l1 + .35, W = new Float64Array(NS * NS), G = new Float64Array(4 * NS * NS);
         for (let x = 0; x < NS; x++) for (let y = 0; y < NS; y++) { const d = Math.acos(Math.min(1, Math.max(-1, X[x].n.dot(Y[y].n)))) * D; W[x * NS + y] = loncat(d * hh); for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) { const t0 = X[x].T[i], t1 = Y[y].T[j]; G[(x * NS + y) * 4 + i * 2 + j] = 4 * loncat(D * 2 * Math.asin(Math.min(1, Math.max(t0.jt.distanceTo(t1.jt), t0.jj.distanceTo(t1.jj)) / 2))); } }
         return (t, s2) => { const x = t >> 1, y = s2 >> 1, q = x * NS + y; return W[q] + G[q * 4 + (t & 1) * 2 + (s2 & 1)]; }; });

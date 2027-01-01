@@ -545,6 +545,50 @@ Tiga gerak dinding dan lantainya sejalan dengan kelompok 12, tetapi memenuhi bat
 - **Ransel menembus sandaran** di dua gerak kursi: pakai penerbang atau tokoh tanpa ransel di adegan.
 - Uji tokoh 1: 5 dari 5 lulus, sendi aman, kedutan paling besar 10,5. Di 9 tokoh, `hempas_samping` gagal di tokoh 2 (1,6 cm), `hempas_angkat` di 59 dan 99 (betis masuk lantai 2,7–3,3 cm), `hempas_belakang` di 2, 4, 66, 74 (1,6–2,0 cm). Dua gerak kursi gagal di tokoh beransel (0, 2, 74: ransel kena sandaran) dan tokoh tebal (4, 59, 66, 99: tangan menekan paha atau badan sampai 6 cm).
 
+### Kelompok 14: kerja di kapal (1 Jan 2027, **belum disetujui user**)
+Paket 5 dari `docs/GERAK-060-077.md`. Resep `tools/tripo/racik/kapal.js`, kelompok galeri `kapal`. Jangan dipasang ke episode dulu.
+
+| Gerak | Naskah | Isi |
+|---|---|---|
+| `isi_laras` (2,8 dtk) | 060 | tabung dipeluk, maju selangkah, didorong masuk ke laras setinggi 98 cm |
+| `turunkan_bom_a`/`_b` (5,4 dtk) | 064 | berdampingan di tepi geladak, tangan bergantian mengulur tali (0–4 dtk, berulang tiap 2 dtk), lalu tali dilepas |
+| `tarik_kabel_kanan`/`_kiri` (siklus 2 dtk) | 074 | badan condong ke belakang, dua tangan di kabel setinggi 93 cm; nama = sisi badan tempat kabelnya |
+| `tahan_pintu_bahu` (siklus 2 dtk) | 074 | bahu kiri di pintu, kaki mendorong di belakang, tangan kanan di tuas; pintu tersentak lalu didorong balik |
+| `tutup_palka` (4,6 dtk) | 062 | dua tangan di roda palka, turun satu anak tangga sambil menutupnya, lalu memutar roda dua tarikan |
+| `dayung_kayak` (siklus 2 dtk) | 061 | menghadap haluan, dayung dua daun, kiri dan kanan bergantian |
+| `dayung_sampan` (siklus 2 dtk) | 073 | menghadap haluan, dayung satu daun di sisi kanan |
+| `tempel_peledak_a`/`_b` (3,6 dtk) | 061 | yang depan menahan kayak ke lambung, yang belakang (1,1 m) menurunkan peledak dengan tongkat lalu menempelkannya |
+| `putar_kapstan` (siklus 11,2 dtk) | 070 | berjalan melingkar mendorong batang setinggi 1,01 m |
+| `lempar_tali` (2,4 dtk) | 061 | gulungan diayun ke belakang lalu ke depan, lepas di detik 1,16 |
+
+- **Titik asal `putar_kapstan` = sumbu kapstan**, bukan orangnya. Orang lain memakai klip yang sama, diputar tiap 60° mengelilingi sumbu. Satu klip = satu putaran penuh, jadi kapstannya harus berputar 2π dalam 11,16 dtk.
+- Enam orang penarik kabel: berselang-seling di dua sisi, jarak 80 cm, mulai hampir bersamaan (beda paling banyak 0,1 dtk) supaya kelihatan serempak.
+- Dudukan: kayak 10 cm dan sampan 21 cm di atas lantai perahu. Di kayak, samakan lantai klip (y 0,05 m; `tempel_peledak` 0,60 m) dengan lantai perahunya.
+- Bom dan talinya turun ke bawah y 0, jadi di galeri tertutup tanah; di adegan tokohnya berdiri di geladak.
+- Benda di klip (laras, palka, kapstan, kayak, pintu) hanya bentuk sederhana untuk letak tangan; di adegan diganti aset.
+
+### Kelompok 15: senjata dan salju (1 Jan 2027, **belum disetujui user**)
+Paket 6. Resep `tools/tripo/racik/senjata.js`, kelompok galeri `senjata`. Jangan dipasang ke episode dulu.
+
+| Gerak | Naskah | Isi |
+|---|---|---|
+| `ganti_sabuk` (5 dtk) | 066, 069 | berlutut di belakang senapan mesin (sumbu laras 56 cm): buka tutup, ambil sabuk dari peti, taruh, tutup, tarik kokang |
+| `isi_magasin` (3 dtk) | 076 | tangan kiri ke kantong pinggang, magasin masuk dari bawah, ditepuk, senapan siap lagi |
+| `raih_senapan` (2,8 dtk) | 071 | jongkok, dua tangan mengambil senapan, tegak, laras langsung naik |
+| `taruh_senapan` (3,6 dtk) | 069 | jongkok pelan, meletakkan senapan, tegak dengan tangan kosong |
+| `timbun_salju` (siklus 2 dtk) | 072 | berlutut, mengeruk salju lalu menekannya ke hidung pesawat |
+
+- Senapannya ada di klip (benda `badan senapan` dan kawan-kawannya). Di adegan, pasang aset senapan mengikuti benda itu dan sembunyikan senapan bawaan tokoh.
+
+**Hasil uji kelompok 14 dan 15:** tokoh 1: 18 dari 18 lulus `uji-racik`, sendi aman semua, kedutan paling besar 16,1 (`putar_kapstan`), duduk menempel (1–3 cm di atas dudukan). Di 9 tokoh uji:
+- 130 dari 162 pasangan klip dan tokoh lulus. Lulus di semua 9 tokoh: `turunkan_bom_b`, dua `tarik_kabel`, `tahan_pintu_bahu`, `putar_kapstan`.
+- Badan biasa (0, 1, 2, 3) lulus semua, kecuali `dayung_sampan` di tokoh 0: tangan menyentuh kepala 2,2 cm.
+- Topi atau helm besar (74): tangan masuk kepala di `dayung_kayak` 4,8 cm, `dayung_sampan` 3,7 cm, `ganti_sabuk` 1,9 cm.
+- Tokoh tebal (59, 66, 99): paha masuk dudukan 2,3–3,8 cm di empat gerak duduk, lutut masuk lantai 3,8–4,9 cm di `ganti_sabuk` dan `timbun_salju` (59, 99); tokoh 99 juga gagal di 7 gerak lain, 1,6–3,5 cm.
+- Mantel (4): jangan dipakai untuk gerak duduk (mantel masuk perahu sampai 10,4 cm).
+- Lutut dan paha tokoh tebal masuk 2–5 cm karena tulang koreksi `sendiBantu` menggembungkan lipatan, sedangkan pengangkat tokoh tebal (`siapkanAngkat`) mengukur tanpa tulang itu. Gerak berlutut dan duduk yang sudah jadi stok juga begitu (mis. `terangkat_berlutut` 8,6 cm di tokoh 59). Pakai tokoh berbadan biasa untuk duduk dan berlutut.
+- `__manusiakan` punya pilihan baru `meta.manusia.tebal` (meter): menjauhkan siku dan lengan bawah dari badan untuk tokoh gemuk. Bawaan 0, jadi klip lama tidak berubah; kelompok 14 dan 15 memakai 3 cm.
+
 ### Perbaikan sendi semua gerak racikan (1 Jan 2027, **disetujui user sebagai stok**)
 117 klip kelompok 1–11 diperiksa sendi demi sendi lalu diracik ulang: batas sendi manusia, kedutan, dan kaki geser. Ceritanya sama, posenya yang dibetulkan.
 - Episode yang dibuat sebelum 1 Jan 2027 dan memakai gerak racikan (055, 056, 057, 059, 060, 061, 062, 064, 066, 069, 070) tetap memakai gerak lama: `"gerakLama": true` di `tentara.json`-nya, berkasnya di `assets/gerak/arsip/racik-sebelum-sendi/`. Jangan dihapus, supaya videonya tidak berubah kalau dipanggang ulang.
