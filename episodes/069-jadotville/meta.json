@@ -1,0 +1,14 @@
+{
+  "no": 69,
+  "slug": "069-jadotville",
+  "title": "The Siege of Jadotville",
+  "lang": "en",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Siege_of_Jadotville"
+  ],
+  "status": "script",
+  "voice": "Kokoro am_michael (gratis), motion/tools/vo-gratis.py; jeda 2 dtk untuk gerak lambat sesudah 'bombs your trucks.'",
+  "vo_pending": false,
+  "note": "Naskah: docs/NASKAH-063-070.md. Versi 50 detik atas permintaan user (31 Des 2026): berhenti di 'until our last bullet is spent.'",
+  "fix": {}
+}
