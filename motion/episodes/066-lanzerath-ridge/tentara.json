@@ -1,0 +1,258 @@
+{
+ "_": "Peleton Amerika dan penerjun Jerman dari pasukan stok, tanpa lambang. Bouck muda, tanpa janggut.",
+ "kainRinci": true,
+ "mukaHidup": true,
+ "lampuTepi": true,
+ "klip": {
+  "gagang": [
+   "tripo:idle",
+   0,
+   5,
+   "tegang",
+   8,
+   {
+    "pegang": {
+     "tangan": [
+      0.08,
+      1.4,
+      0.42
+     ]
+    }
+   }
+  ],
+  "siaga": [
+   "⚔berdiri-siaga",
+   0,
+   3,
+   "stern"
+  ],
+  "celinguk": [
+   "⚔tripo-celingukan-siaga",
+   0,
+   5,
+   "stern"
+  ],
+  "runduk": [
+   "⚔merunduk-bidik",
+   0,
+   2.75,
+   "stern"
+  ],
+  "patroli": [
+   "⚔patroli",
+   0,
+   0,
+   "stern"
+  ],
+  "lari": [
+   "⚔lari-siaga",
+   0,
+   0,
+   "takut"
+  ],
+  "kaget": [
+   "⚔tripo-kaget-mundur",
+   0,
+   3,
+   "shock"
+  ],
+  "endap": [
+   "⚔mengendap-siaga",
+   0,
+   0,
+   "stern"
+  ],
+  "bidik": [
+   "⚔berdiri-bidik",
+   0,
+   3,
+   "stern"
+  ],
+  "teropong": [
+   "tripo:idle",
+   0,
+   5,
+   "tegang",
+   8,
+   {
+    "pegang": {
+     "tangan": [
+      0.075,
+      1.06,
+      0.37
+     ]
+    }
+   }
+  ],
+  "peluit": [
+   "tripo:minum",
+   0,
+   0,
+   "tegang",
+   12,
+   {
+    "tahan": true
+   }
+  ],
+  "angkat": [
+   "tripo:angkat_tangan",
+   1.1,
+   4.0,
+   "takut",
+   12
+  ],
+  "naikTangan": [
+   "tripo:angkat_tangan",
+   0,
+   2.2,
+   "takut",
+   12,
+   {
+    "tahan": true
+   }
+  ],
+  "luka": [
+   "tripo:hurt",
+   0,
+   0,
+   "sakit",
+   10
+  ],
+  "baring": [
+   "tripo:terbaring_luka",
+   0,
+   0,
+   "sakit",
+   8
+  ],
+  "balutA": [
+   "tripo:balut_a",
+   0,
+   0,
+   "tegang",
+   12,
+   {
+    "pasangan": true
+   }
+  ],
+  "balutB": [
+   "tripo:balut_b",
+   0,
+   0,
+   "sakit",
+   12,
+   {
+    "pasangan": true
+   }
+  ]
+ },
+ "orang": {
+  "bk": {
+   "resep": "amerika44-1",
+   "ubah": {
+    "ransel": false,
+    "rambut": "#7a4a2a",
+    "kulit": "#e2ad85",
+    "gaya": "cepak"
+   },
+   "klip": [
+    "siaga",
+    "teropong",
+    "peluit",
+    "angkat",
+    "naikTangan"
+   ]
+  },
+  "a1": {
+   "resep": "amerika44-2",
+   "ubah": {
+    "ransel": false
+   },
+   "klip": [
+    "gagang",
+    "naikTangan",
+    "siaga"
+   ]
+  },
+  "a2": {
+   "resep": "amerika44-4",
+   "ubah": {
+    "ransel": false
+   },
+   "klip": [
+    "gagang",
+    "siaga",
+    "luka",
+    "naikTangan",
+    "celinguk"
+   ]
+  },
+  "a3": {
+   "resep": "amerika44-7",
+   "ubah": {
+    "ransel": false
+   },
+   "klip": [
+    "gagang",
+    "siaga",
+    "balutA",
+    "naikTangan",
+    "celinguk"
+   ]
+  },
+  "a4": {
+   "resep": "amerika44-9",
+   "ubah": {
+    "ransel": false
+   },
+   "klip": [
+    "siaga",
+    "balutB",
+    "baring",
+    "naikTangan"
+   ]
+  },
+  "g1": {
+   "resep": "penerjunJerman44-1",
+   "ubah": {
+    "ransel": false
+   },
+   "klip": [
+    "patroli",
+    "kaget",
+    "lari",
+    "endap",
+    "bidik"
+   ],
+   "warnaTitik": "motif"
+  },
+  "g2": {
+   "resep": "penerjunJerman44-2",
+   "ubah": {
+    "ransel": false
+   },
+   "klip": [
+    "patroli",
+    "kaget",
+    "lari",
+    "endap",
+    "bidik"
+   ],
+   "warnaTitik": "motif"
+  },
+  "g3": {
+   "resep": "penerjunJerman44-4",
+   "ubah": {
+    "ransel": false
+   },
+   "klip": [
+    "patroli",
+    "kaget",
+    "lari",
+    "endap",
+    "bidik"
+   ],
+   "warnaTitik": "motif"
+  }
+ }
+}
