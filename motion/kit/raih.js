@@ -1,6 +1,7 @@
 /* ============ [kit] RAIH: tangan dan badan tentara stok mengikuti benda (seri Opa Jenderal) ============
    Dipasang sesudah kit tentara. Dipanggil SESUDAH A.pose(), tiap frame. Semua titik dan arah dalam koordinat DUNIA, x kiri badan = +x kalau orang menghadap +z.
      tekuk(A, maju, miring, putar)       badan atas membungkuk (radian), dibagi ke tiga ruas punggung
+     tekukSenapan(A, maju, miring, putar)  sama dengan tekuk(), senapannya ikut tangan; WAJIB untuk orang yang memegang senapan
      nunduk(A, angguk, geleng)           kepala
      raih(A, 'Right' | 'Left', titik, {k, siku, jari, telapak, genggam})   telapak tangan sampai di titik; k 0..1 campuran; siku = arah siku; jari = arah jari; telapak = arah muka telapak; genggam 0..1
      pegang(A, 'Right' | 'Left', titik, sumbu, {tebal, jari, siku, k, geser})   MENGGENGGAM gagang: titik = tengah gagang, sumbu = arah gagang ke sisi IBU JARI, tebal = jari-jari gagang (meter, bawaan .018).
@@ -50,6 +51,8 @@ const RAIH = (() => { const JR = ['Index', 'Middle', 'Pinky', 'Ring', 'Thumb'], 
       kr = Math.max(kr, dua(A, [s + 'UpLeg', s + 'Leg', s + 'Foot'], L, L.slice(1), A.root.worldToLocal(K[i]), arah(A, o.lutut || [Math.sin(ry) + sg * .25 * Math.cos(ry), .1, Math.cos(ry) - sg * .25 * Math.sin(ry)]))); B[s + 'Foot'].quaternion.copy(q); pt.forEach(([n, p, r]) => { B[n].position.copy(B[s + 'Foot'].position).add(p); B[n].quaternion.copy(r); }); }); return kr; }
   const ATAS = A => Object.keys(tb(A)).filter(n => !/Hips|Leg|Foot|Toe/.test(n));
   function tekuk(A, maju = 0, miring = 0, puter = 0) { const L = ATAS(A), q = new THREE.Quaternion().setFromEuler(new THREE.Euler(maju / 3, puter / 3, miring / 3, 'YXZ')); ['Spine', 'Spine1', 'Spine2'].forEach((r, i) => putar(A, L.filter(n => !(i > 0 && n === 'Spine') && !(i > 1 && n === 'Spine1')), tb(A)[r].position, q)); }
+  /* badan membungkuk atau bergoyang BERSAMA senapannya: tekuk() biasa hanya memutar tulang, senapannya tertinggal dan tangan terlepas (asal: 066) */
+  function tekukSenapan(A, maju = 0, miring = 0, puter = 0) { const n = A.senapan, h = tb(A).RightHand; if (!n || !n.visible || !h) return tekuk(A, maju, miring, puter); const q = h.quaternion.clone().invert(), p = n.position.clone().sub(h.position).applyQuaternion(q), r = q.multiply(n.quaternion); tekuk(A, maju, miring, puter); n.position.copy(p.applyQuaternion(h.quaternion).add(h.position)); n.quaternion.copy(h.quaternion).multiply(r); }
   function nunduk(A, x = 0, y = 0) { putar(A, ['Head', 'HeadTop_End'], tb(A).Neck.position, new THREE.Quaternion().setFromEuler(new THREE.Euler(x, y, 0, 'YXZ'))); }
   /* merangkak: telapak dan lutut bergantian menapak (tangan kiri bareng lutut kanan), titik tapaknya diam di tanah. d = jarak yang sudah ditempuh dari (x, z) ke arah ry */
   function rangkak(A, klip, {x, z, ry = 0, d = 0, fase = 0, langkah = .44, tanah = () => 0, kepala = -.35, tekan = .26, naik = .055, raut}) {
@@ -65,5 +68,5 @@ const RAIH = (() => { const JR = ['Index', 'Middle', 'Pinky', 'Ring', 'Thumb'], 
     g.quaternion.copy(pg.getWorldQuaternion(Q()).invert().multiply(Q().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z)))); const c = t.addScaledVector(d, maju).addScaledVector(n, dekat).addScaledVector(z, naik); g.position.copy(pg.worldToLocal(c.clone())).sub(g.userData.tengah.clone().applyQuaternion(g.quaternion)); return c.addScaledVector(z, -g.userData.separuh * pg.getWorldScale(V()).x); };
   function tapakRata(A, s, dep) { const B = tb(A), T = n => B[s + n], F = T('Foot'), J = T('ToeBase'), U = T('Toe_End'), d = dep.clone().applyQuaternion(A.root.getWorldQuaternion(new THREE.Quaternion()).invert()).setY(0).normalize(), pt = (L, pv, dari, ke) => { const q = new THREE.Quaternion().setFromUnitVectors(dari.normalize(), ke.normalize()), p = pv.clone(); L.forEach(b => { if (b) { b.position.sub(p).applyQuaternion(q).add(p); b.quaternion.premultiply(q); } }); }; if (!J) return;
   const v = J.position.clone().sub(F.position), L = v.length(), h = Math.min(.065, L * .8); pt([F, J, U], F.position, v, d.clone().multiplyScalar(Math.sqrt(L * L - h * h)).add(V3(0, -h, 0))); if (U) pt([J, U], J.position, U.position.clone().sub(J.position), d.clone()); }
-  return {raih, pegang, jariKe, pijak, tapakRata, turun, tekuk, nunduk, putar, tb, rangkak, gagang}; })();
+  return {raih, pegang, jariKe, pijak, tapakRata, turun, tekuk, tekukSenapan, nunduk, putar, tb, rangkak, gagang}; })();
 const {raih, pegang, pijak, turun, tekuk, nunduk, rangkak} = RAIH;

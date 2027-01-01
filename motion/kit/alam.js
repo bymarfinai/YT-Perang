@@ -108,7 +108,7 @@ function alam(MD, o = {}) {
           float s=pow(max(dot(normalize(Rf),uSun),0.),900.);gPantul=(pt*fr+uSunC*s*2.2*fr)*gAir*(1.-buih*.8);al=mix(al*(1.-fr*gAir),vec3(.72,.72,.66),clamp(buih,0.,1.)*gAir);gN=normalize(mix(gN,Nw,gAir));gKasar=mix(gKasar,.75,gAir);}
         diffuseColor.rgb=al;`)
        .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=gKasar;').replace('#include <normal_fragment_maps>', 'normal=normalize((viewMatrix*vec4(gN,0.)).xyz);').replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance+=gPantul;'); }, 'tanah');
-    const t = new THREE.Mesh(g, m); t.frustumCulled = false; t.receiveShadow = true; t.name = 'tanah-alam'; grup.add(t); }
+    const t = new THREE.Mesh(g, m); t.frustumCulled = false; t.receiveShadow = true; t.name = 'tanah-alam'; t.userData.tinggi = (x, z) => tinggi(x, z);   /* jaringnya datar, dibentuk shader: alat cek membaca tinggi aslinya dari sini */ grup.add(t); }
 
   /* ---------- rumput: tiap rumpun 7 helai melengkung, digoyang angin, rebah kalau terlindas ---------- */
   const bolehRumput = (x, z) => { const i = Math.round((x + w / 2) / sel), j = Math.round((z + d / 2) / sel); if (i < 0 || j < 0 || i > nx || j > nz) return 0; const q = j * L1 + i; return H[q] < AIR[q] + .03 ? 0 : RUM[q]; };

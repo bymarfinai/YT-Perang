@@ -1,0 +1,47 @@
+[
+ {
+  "kunci": "sabuk|dada|tanah-alam < alam|tripo:idle (pegang)",
+  "no": 3,
+  "adegan": "sabuk",
+  "bagian": "dada",
+  "benda": "tanah-alam < alam",
+  "gerak": "tripo:idle (pegang)",
+  "besar": true
+ },
+ {
+  "kunci": "hutan|dada|tanah-alam < alam|tripo:idle (pegang)",
+  "no": 14,
+  "adegan": "hutan",
+  "bagian": "dada",
+  "benda": "tanah-alam < alam",
+  "gerak": "tripo:idle (pegang)",
+  "besar": false
+ },
+ {
+  "kunci": "siap|perut|aset < cemara-salju|⚔mengendap-siaga",
+  "no": 13,
+  "adegan": "siap",
+  "bagian": "perut+dada+paha+lengan atas+siku",
+  "benda": "aset < cemara-salju",
+  "gerak": "⚔mengendap-siaga",
+  "besar": false
+ },
+ {
+  "kunci": "hook|dada|tanah-alam < alam|tripo:idle (pegang)",
+  "no": 1,
+  "adegan": "hook",
+  "bagian": "dada",
+  "benda": "tanah-alam < alam",
+  "gerak": "tripo:idle (pegang)",
+  "besar": true
+ },
+ {
+  "kunci": "siap|barang di tangan (tripo < senapan-tripo)|aset < cemara-salju|⚔mengendap-siaga",
+  "no": 13,
+  "adegan": "siap",
+  "bagian": "barang di tangan (tripo < senapan-tripo)",
+  "benda": "aset < cemara-salju",
+  "gerak": "⚔mengendap-siaga",
+  "besar": false
+ }
+]

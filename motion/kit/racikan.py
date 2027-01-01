@@ -196,6 +196,11 @@ def turbin_mati(C, t, v=1., b=1, d=1.9):  # 063: mesin jet dimatikan: gemuruhnya
 def besi_ke_kaca(C, t, v=1., p=0., b=1, pecah=.6):  # 063: ujung besi berat mendarat di kaca depan: ketukan tumpul, kaca retak, besi bergeser
     C(t, _bentur(b, 210, 20, 30, .05, 1., .9), 1.1 * v, p, .1, 'besi ke kaca'); C(t, gedebuk(b + 1, 74, .10), v, p, .08); C(t + .01, kaca(b + 2, .6), pecah * v, p, .1); C(t + .08, derit_baja(.5, b + 3, 62, .4), .55 * v, p, .1)
 
+def langkah_salju(C, a, z, v=.9, b=1, laju=.5, p=0.):      # 066: satu orang melangkah di salju, remukan pendek tiap tapak
+    t, i = a, 0
+    while t < z: C(t, tutup(saring(der(.17, b + i), 500, 5200, 1) * turun(.17, .05, .02), .012, .05), v, p + (-.12, .12)[i % 2], .03); C(t, gedebuk(b + 60 + i, 82, .05), .55 * v, p, .03); t += laju * (1 + .06 * np.sin(i * 2.1)); i += 1
+def senapan_berat(C, a, z, v=1., b=1, p=0.): C(a, senapan(z - a, b, 9., 1.25), v, p, .20, 'senapan mesin berat'); C(a, saring(senapan(z - a, b + 1, 9., 1.4), None, 260), .55 * v, p, .1); selongsong(C, a + .25, .20 * v, b + 2, int((z - a) * 6), .16)   # 066: senapan mesin berat dari sebelah penembaknya, dentum rendah dan selongsong jatuh
+def peluru_salju(C, t, v=.7, p=0., b=1): C(t, tutup(saring(der(.32, b), 300, 4200, 1) * turun(.32, .07, .003), .001, .1), v, p, .10); C(t, gedebuk(b + 1, 70, .07), .7 * v, p, .08)   # 066: satu peluru menghantam salju
 def salvo_penjelajah(C, t, v=1., p=0., b=1): meriam_tank(C, t, v, p, b, 1.7); C(t + .05, gedebuk(b + 5, 36, .5), .8 * v, p, .2); C(t + .1, saring(ledak(b + 6, 1.8, .4), None, 700), .5 * v, p, .35)   # 060: tiga laras penjelajah berat menembak bersamaan, dada bergetar
 def oper_peluru(C, t, v=.5, p=0., b=1): C(t, denting(b, (260, 640, 1200), .12), .84 * v, p, .2, 'peluru dioper'); C(t, gedebuk(b + 2, 96, .07), 1.2 * v, p, .1)   # 060: peluru meriam berat berpindah tangan
 def pistol_suar(C, t, d=1.7, v=1., b=1): C(t, ledak(b, .55), v, 0, .25, 'PISTOL SUAR'); C(t + .02, api_sambar(b + 1, .6), .7 * v, 0, .25); C(t + .05, siul(d, b + 2, 520, 1250) * np.linspace(1, .25, N(d)), .30 * v, .1, .3, 'suar naik')   # 060: pistol suar meletus lalu suarnya mendesing naik d detik

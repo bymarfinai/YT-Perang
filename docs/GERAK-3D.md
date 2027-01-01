@@ -565,6 +565,7 @@ GL.duduk(R, 'selonjor', yJok);   // nama di GL.DUDUK: kursi, rendah, lesehan, se
 Getar moncong ikut dicetak tetapi belum menjadi syarat lulus. Hasil: 138/138 untuk cetakan, `pejuang`, `inggris`, `baret`, dan `opa`. Hasilnya harus sama dalam urutan pemutaran apa pun. Jangan melonggarkan batas supaya lulus.
 
 ## Jebakan
+- **Jaket, rok, atau mantel jadi putih di video** (ketemu user di 066, 1 Jan 2027: "kok pake rok putih"): warnanya ada di titik dan motifnya di gambar, dan panggangan `tentara.json` membuang keduanya kalau tidak diminta. Tulis di orang itu, sejajar dengan `"resep"`: `"warnaTitik": "motif"` (kain bermotif, mis. loreng `penerjunJerman44`) atau `"warnaTitik": true` (kain polos). Alat panggang sekarang mencetak `PERINGATAN` kalau lupa.
 - `AnimationMixer` hanya menulis tulang yang nilainya berubah. Kembalikan tulang ke pose klip sebelum `setTime`, kalau tidak koreksi menumpuk dan kaki terpuntir.
 - Saat ganti klip, kembalikan semua tulang ke pose istirahat dulu. Klip acuan (`walk`) harus diukur sepanjang durasinya sendiri, bukan durasi klip yang sedang diputar.
 - Klip sumber bisa rusak: `dive` meloncat 1,7 m di 2 frame terakhir. Periksa lompatan pinggul di awal dan akhir klip.

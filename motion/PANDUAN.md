@@ -200,6 +200,7 @@ Yang **bukan** penyebabnya: potongan cepat, banyak muka dekat, kamera yang selal
 `"kainRinci": true, "mukaHidup": true, "lampuTepi": true`
 - **Tahap 1, langkah 4**: cukup tiga baris itu, tanpa kerja lain. Dinyalakan belakangan = semua tentara dipanggang ulang. Episode yang tentaranya sudah dipanggang tanpa ini, dan semua episode lama, dibiarkan kecuali user meminta.
 - **Tahap 2, langkah 11**: ekspresi ditulis sebagai jadwal, `raut: [[0, 'stern'], [3.2, 'shock']]` (detik = `T_NOW`), supaya berpindah halus. `raut: t > 3.2 ? 'shock' : 'stern'` tetap melompat. Daftar `raut` di `tentara.json` tidak perlu.
+- **Tokoh berjaket panjang, rok, atau mantel**: tulis `"warnaTitik": "motif"` (loreng) atau `true` (polos) di orangnya. Tanpa itu kainnya jadi putih (066). Alat panggang mencetak PERINGATAN kalau lupa.
 - **Ruangan berlampu di adegan malam**: lampu tepinya kebiruan karena ikut langit; ganti di `pose()`: `{tepi: {warna: '#ffb868'}}`. Dinding menghalangi cahaya: `tepi: 0`.
 - **Langkah 12**: dilihat di potret detail yang memang dibuat, tanpa potret tambahan. Pinggirannya terlalu terang: `{tepi: {kuat: .6}}` (biasanya 1). Kain atau sepatunya terlalu mengkilap: jangan diakali, laporkan ke user bersama pratinjau.
 - Rincian hanya kalau macet: `docs/GERAK-3D.md`, "Kain dan kilap", "Muka hidup", "Lampu tepi".

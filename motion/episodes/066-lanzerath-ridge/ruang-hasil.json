@@ -1,0 +1,129 @@
+{
+ "skala": 1,
+ "sidik": "d5e6215400888969fd588802eff39d3071ae12c43d02a02e9d337e66bb9e82a5",
+ "adegan": [
+  {
+   "ad": "1 celah",
+   "orang": "a1",
+   "gerak": "gagang",
+   "ok": true,
+   "x": 0,
+   "y": -1.08,
+   "z": 0.208,
+   "ry": 0,
+   "turun": 0,
+   "tekuk": 0.02,
+   "masuk": [],
+   "tangan": {
+    "kanan": 0.0009576015614071592,
+    "kiri": 0.01137741517263939
+   }
+  },
+  {
+   "ad": "1 celah",
+   "orang": "a2",
+   "gerak": "gagang",
+   "ok": true,
+   "x": -0.68,
+   "y": -1.08,
+   "z": 0.415,
+   "ry": 0.14,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {
+    "kanan": 0,
+    "kiri": 0.0048919963115595655
+   }
+  },
+  {
+   "ad": "1 celah",
+   "orang": "a3",
+   "gerak": "gagang",
+   "ok": true,
+   "x": 0.7,
+   "y": -1.08,
+   "z": 0.362,
+   "ry": -0.14,
+   "turun": 0,
+   "tekuk": 0.2,
+   "masuk": [],
+   "tangan": {
+    "kanan": 0.010874422507696435,
+    "kiri": 0
+   }
+  },
+  {
+   "ad": "3 sabuk",
+   "orang": "a1",
+   "gerak": "gagang",
+   "ok": true,
+   "tetap": true,
+   "x": 0,
+   "y": -1.08,
+   "z": 0.208,
+   "ry": 0,
+   "turun": 0,
+   "tekuk": 0.02,
+   "masuk": [],
+   "tangan": {
+    "kanan": 0.0009576015614073258,
+    "kiri": 0.011377415172639613
+   }
+  },
+  {
+   "ad": "10 laras",
+   "orang": "a1",
+   "gerak": "gagang",
+   "ok": true,
+   "tetap": true,
+   "x": 0,
+   "y": -1.08,
+   "z": 0.208,
+   "ry": 0,
+   "turun": 0,
+   "tekuk": 0.02,
+   "masuk": [],
+   "tangan": {
+    "kanan": 0.0009576015614073258,
+    "kiri": 0.011377415172639613
+   }
+  },
+  {
+   "ad": "11 senja",
+   "orang": "a1",
+   "gerak": "gagang",
+   "ok": true,
+   "tetap": true,
+   "x": 0,
+   "y": -1.08,
+   "z": 0.208,
+   "ry": 0,
+   "turun": 0,
+   "tekuk": 0.02,
+   "masuk": [],
+   "tangan": {
+    "kanan": 0.0009576015614073258,
+    "kiri": 0.011377415172639613
+   }
+  },
+  {
+   "ad": "12 habis",
+   "orang": "a1",
+   "gerak": "gagang",
+   "ok": true,
+   "tetap": true,
+   "x": 0,
+   "y": -1.08,
+   "z": 0.208,
+   "ry": 0,
+   "turun": 0,
+   "tekuk": 0.02,
+   "masuk": [],
+   "tangan": {
+    "kanan": 0.0009576015614073258,
+    "kiri": 0.011377415172639613
+   }
+  }
+ ]
+}

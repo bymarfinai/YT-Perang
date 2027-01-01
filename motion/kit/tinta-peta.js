@@ -1,6 +1,7 @@
 /* Tinta di peta meja, dipanen dari 070 Tujuh Provinsi (31 Des 2026, belum dinilai user): warna merembes dari satu titik ke seluruh daratan, dan jejak kapal di laut. Contoh pakai, salin lalu sesuaikan.
    Butuh dari kerangka adegan: THREE, V3, PT (formaAktor peta), KRV (CatmullRomCurve3 rute kapal), FORMA_ANTRE, GLB_SIAP. Bahan peta baru ada sesudah GLB_SIAP, jadi pasangnya harus lewat FORMA_ANTRE.
    Tiap frame: UT.uTr.value = jari-jari rembesan dalam meter (0 = belum, .95 = seluruh Sumatra), UT.uJk.value = panjang jejak kapal 0..1. uTa = titik awal rembesan.
+   Varian lain: garis depan yang maju dari satu sisi dan berhenti di depan satu pin (066 adegan `peta`, `UD`/`peta-desak-066` di scene.ed): tidak perlu mengukur warna daratan, cukup letak pin dan batas pinggir kertas.
    Yang khusus peta-sumatra-33: ambang warna daratan (.545), batas pinggir kertas, dan garis Selat Malaka di msk. Untuk peta lain ukur dulu kejenuhan warna daratan dan kertasnya. */
 /*@KIT tinta-peta*/
 /* tinta kekuasaan: merembes dari penanda ke seluruh daratan jajahan (Semenanjung Malaya tidak ikut), dan jejak kapal di laut; dihitung di shader bahan peta */

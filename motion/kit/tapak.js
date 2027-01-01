@@ -1,0 +1,13 @@
+/* ============ [kit] TAPAK: kaki tidak meluncur, dan uap napas di udara dingin (seri Opa Jenderal) ============
+   Asal: 066 adegan 9 (tentara kaget, berputar, lalu lari). Dipasang sesudah kit tentara dan efek.
+     const J = jalanTapak(A, pasang, lama, {klip})   dihitung SEKALI di siapkan(), tidak boleh di dalam frame.
+         pasang(e) = memasang pose detik ke-e di titik nol: A.pose(..., {x: 0, z: 0, y: 0, ry: arah(e)}). klip = klip berjalan orang itu, untuk mengukur tinggi telapak waktu menapak.
+         J(e) → [dx, dz, dy]: tambahkan ke posisi awalnya, dy ke tinggi tanah. Pakai untuk gerak campuran (kaget lalu lari, berputar sambil jalan); jalan lurus satu klip cukup x = kecepatan * waktu.
+     uap(A, w, benih, kuat)   uap napas dari mulut, di antara PUF.awal() dan PUF.akhir(), sesudah A.pose().
+   Butuh: V3, clamp, lerp, mod, hash, PUF. */
+/* telapak terkunci: badan dipindahkan sejauh telapak yang menapak mundur, jadi kaki tidak meluncur dan tidak melayang */
+function jalanTapak(A, pasang, lama, {klip = 'patroli', langkah = 1 / 30} = {}) { const N = ['LeftFoot', 'LeftToeBase', 'RightFoot', 'RightToeBase'], baca = () => { A.root.updateMatrixWorld(true); return N.map(n => A.tulang(n, V3())); }, rh = [9, 9, 9, 9]; for (let i = 0; i < 16; i++) { A.pose(klip, i * .146, {x: 0, z: 0, y: 0, ry: 0}); baca().forEach((q, j) => { rh[j] = Math.min(rh[j], q.y); }); }
+  const T = [[0, 0, 0]]; let l = null, vx = 0, vz = 0; for (let e = 0, i = 0; e <= lama; e += langkah, i++) { pasang(e); const q = baca(), h = q.map((v, j) => v.y - rh[j]), r = Math.min(...h); if (l) { const j = h.indexOf(r); if (r < .07) { vx = l[j].x - q[j].x; vz = l[j].z - q[j].z; } const a = T[i - 1]; T.push([a[0] + vx, a[1] + vz, -r]); } else T[0][2] = -r; l = q; }
+  const D = T.map((_, i) => { let n = 0, y = 0; for (let j = -3; j <= 3; j++) if (T[i + j]) { y += T[i + j][2]; n++; } return clamp(y / n, -.22, .06); }); return e => { const u = clamp(e / langkah, 0, T.length - 1.001), i = Math.floor(u), k = u - i; return [0, 1].map(c => lerp(T[i][c], T[i + 1][c], k)).concat(lerp(D[i], D[i + 1], k)); }; }
+/* uap napas dari mulut di udara beku */
+function uap(A, w, b, k = 1) { const ry = A.root.rotation.y, f = V3(Math.sin(ry), 0, Math.cos(ry)), m = A.tulang('Head', V3()).addScaledVector(f, .27); for (let n = 0; n < 2; n++) { const q = mod(w * .40 + hash(b * 3.7) + n * .5, 1) / .6; if (q > 1) continue; PUF.push(m.x + f.x * (.04 + .30 * q) + .05 * q, m.y - .07 + .10 * q, m.z + f.z * (.04 + .30 * q), .07 + .30 * q, .06 + .24 * q, .30 * k * Math.sin(PI * q), hash(b + n), {putih: 1, halus: .8, putar: b + q}); } }
