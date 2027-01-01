@@ -4,7 +4,7 @@
    Butuh: THREE, C, V3, cam, mkb (bahan berkabut), tambah, kanvas, tekstur, FONT.sub.
      kilauLampu(induk)   → {mesh, atur(titik, terang 0..1, ukuran)}: cahaya lampu isyarat yang menyilaukan lensa, dari dekat (ukuran 1) sampai kapal di cakrawala (80)
      kedipSandi(u, sandi, laju)   → 0..1: lampu berkedip menurut deret '1110100…', laju ketukan per detik
-     lingkaranBidik(induk, tebal)   → {grup, pasang(besar)}: lingkaran bidik dan garis silang di depan lensa, sekelilingnya hitam; besar .40 = lebar layar 9:16, 1.22 = lingkarannya di luar layar (mulai dari sini untuk mata yang menempel ke bidikan)
+     bidikSilang(induk, tebal)   → {grup, pasang(besar)}: lingkaran bidik dan garis silang di depan lensa, sekelilingnya hitam; besar .40 = lebar layar 9:16, 1.22 = lingkarannya di luar layar (mulai dari sini untuk mata yang menempel ke bidikan)
      papanTulis(induk, baris)   → {papan, pensil, tulis(jumlah huruf), ujung(goresan 0..1, w), pasangPensil(ujung, genggaman)}: papan berjepit, kertas bergaris, huruf muncul satu-satu; baris [[teks, x, y, ukuran]] di kertas 512 × 640 */
 function kilauLampu(induk) {
   const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShaderMaterial({transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, vertexShader: 'varying vec2 vU;void main(){vU=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying vec2 vU;void main(){float r=length(vU),e=max(0.,1.-r);gl_FragColor=vec4(vec3(1.,.93,.78)*(pow(e,3.)*.9+2.4*smoothstep(.16,.04,r)),1.);}'}));
@@ -14,7 +14,7 @@ function kilauLampu(induk) {
 function kedipSandi(u, sandi = '1110100011101011100010100011101110100010', laju = 9) {
   const n = sandi.length, i = Math.floor(u * laju), h = j => +sandi[((j % n) + n) % n], k = Math.max(0, Math.min(1, (u * laju - i) * 4)); return h(i - 1) + (h(i) - h(i - 1)) * k;
 }
-function lingkaranBidik(induk, tebal = 1) {
+function bidikSilang(induk, tebal = 1) {
   const grup = new THREE.Group(), m = new THREE.MeshBasicMaterial({color: C('#0B0E10'), fog: false, depthTest: false, transparent: true}), T = (g, x, y) => { const q = new THREE.Mesh(g, m); q.position.set(x, y, 0); q.renderOrder = 60; grup.add(q); };
   T(new THREE.TorusGeometry(1, .04 * tebal, 8, 96), 0, 0); T(new THREE.BoxGeometry(2, .02 * tebal, .01), 0, 0); T(new THREE.BoxGeometry(.02 * tebal, 2, .01), 0, 0);
   for (let i = -8; i <= 8; i++) if (i) T(new THREE.BoxGeometry(.018 * tebal, i % 4 ? .07 : .15, .01), i * .11, 0);

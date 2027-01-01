@@ -1,4 +1,4 @@
-# 067: revisi 1 selesai, menunggu user melihat pratinjau (31 Des 2026)
+# 067: revisi 1 selesai, digabung ke `main` atas permintaan user (1 Jan 2027)
 
 Branch `claude/ecstatic-pascal-dsco6y`. Pratinjau revisi 1: https://claude.ai/artifact/95vc2hfrr9s8ioCYVJWzAb. Pratinjau pertama (pembanding, jangan ditimpa): https://claude.ai/artifact/Km2hPtVr4czBGZxerncr6T.
 Container baru: PANDUAN §1, `motion/tools/siapkan.sh 067-uss-porter`, `python3 motion/tools/ep-urai.py 067-uss-porter`.

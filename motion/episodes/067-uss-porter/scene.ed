@@ -132,7 +132,7 @@ const LKL = new THREE.PointLight(C('#FFF0CF'), 0, 6, 1.6); KPL.add(LKL); LKL.pos
 const kedipL = u => kedipSandi(u);
 
 /* lingkaran bidik di depan lensa */
-const _BD = lingkaranBidik(DUNIA), BDK = _BD.grup;
+const _BD = bidikSilang(DUNIA), BDK = _BD.grup;
 
 /* papan tulis juru isyarat */
 const PT = papanTulis(PAG, [['WE ARE', 62, 170, 92], ['BACKING', 62, 280, 92], ['UP', 62, 390, 92]]), PPN = PT.papan, PSL = PT.pensil;

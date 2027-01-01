@@ -1,0 +1,65 @@
+[
+ {
+  "kunci": "gali|perut|tanpa nama (SphereGeometry f210b, 1794)|tripo:menunjuk_arah",
+  "no": 9,
+  "adegan": "gali",
+  "bagian": "perut+paha+lengan atas+lengan bawah",
+  "benda": "tanpa nama (SphereGeometry #5f210b, 1794)",
+  "gerak": "tripo:menunjuk_arah",
+  "besar": false
+ },
+ {
+  "kunci": "tutup|barang di tangan (tripo < senapan-tripo)|aset < parit-lurus|⚔berdiri-bidik",
+  "no": 16,
+  "adegan": "tutup",
+  "bagian": "barang di tangan (tripo < senapan-tripo)",
+  "benda": "aset < parit-lurus",
+  "gerak": "⚔berdiri-bidik",
+  "besar": false
+ },
+ {
+  "kunci": "jet|barang di tangan (tripo < senapan-tripo)|tanpa nama (BoxGeometry d1108, 36)|⚔tripo-diam-siaga",
+  "no": 12,
+  "adegan": "jet",
+  "bagian": "barang di tangan (tripo < senapan-tripo)",
+  "benda": "tanpa nama (BoxGeometry #1d1108, 36)",
+  "gerak": "⚔tripo-diam-siaga",
+  "besar": false
+ },
+ {
+  "kunci": "misa|lengan bawah|tanpa nama (SphereGeometry c74ab, 1584)|tripo:idle (pegang)",
+  "no": 7,
+  "adegan": "misa",
+  "bagian": "lengan bawah",
+  "benda": "tanpa nama (SphereGeometry #3c74ab, 1584)",
+  "gerak": "tripo:idle (pegang)",
+  "besar": true
+ },
+ {
+  "kunci": "misa|lengan bawah|tanpa nama (CylinderGeometry d27, 144)|tripo:idle (pegang)",
+  "no": 7,
+  "adegan": "misa",
+  "bagian": "lengan bawah",
+  "benda": "tanpa nama (CylinderGeometry #121d27, 144)",
+  "gerak": "tripo:idle (pegang)",
+  "besar": false
+ },
+ {
+  "kunci": "jet|lengan atas|tanpa nama (BoxGeometry d1108, 36)|⚔merunduk-siaga",
+  "no": 12,
+  "adegan": "jet",
+  "bagian": "lengan atas+lengan bawah",
+  "benda": "tanpa nama (BoxGeometry #1d1108, 36)",
+  "gerak": "⚔merunduk-siaga",
+  "besar": false
+ },
+ {
+  "kunci": "radio|lengan bawah|aset < radio-lapangan|tripo:make_a_call_02",
+  "no": 15,
+  "adegan": "radio",
+  "bagian": "lengan bawah",
+  "benda": "aset < radio-lapangan",
+  "gerak": "tripo:make_a_call_02",
+  "besar": true
+ }
+]
