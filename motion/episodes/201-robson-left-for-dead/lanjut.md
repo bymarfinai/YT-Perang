@@ -14,7 +14,12 @@ Container baru: PANDUAN §1, `motion/tools/siapkan.sh 201-robson-left-for-dead`,
 - Efek suara lengkap (`sfx.py`): narator di atas efek median 13,1 dB.
 - Gerbang: GAGAL 0. Daftar LEMAH ada di `motion/STATUS-NILAI.md` baris 201.
 
+## Varian untuk dibandingkan (permintaan user, 2 Jan 2027)
+`varian-dalam/` = versi lama (Tahap 2, 75 detik, kamera di dalam tank, jalan hanya lewat layar) ditambah kabin hancur dan awak kotor dari Revisi 2. Gerbang: GAGAL 0, LEMAH 4 (KAKU di 1 dan 3, adegan 10 mirip sebelumnya, adegan 14 cuma kamera yang gerak). Pratinjau: https://claude.ai/artifact/Xsbba62J6cdxfy7AV7x9f8 (privat).
+Kalau user memilih ini: salin isi `varian-dalam/` ke folder episode, lalu ambil suara tanpa jeda dari commit `d602c40f` (`episodes/201-robson-left-for-dead/`, tiga berkas: `voice.mp3`, `words.json`, `meta.json`), lalu `siapkan.sh` dan `suara.sh`.
+
 ## Belum
+- User memilih versi: yang keluar tank (utama) atau `varian-dalam/`.
 - Penilaian user. Revisi hanya kalau diminta.
 - MP4 belum dirender (hanya kalau diminta).
 - Part 2 belum ada naskahnya.
