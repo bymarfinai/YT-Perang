@@ -1,4 +1,4 @@
-# 201: papan versi Claude (Revisi 2, 2 Jan 2027)
+# 201: papan versi Claude (versi gabungan, 2 Jan 2027)
 
 Rencana per adegan, kamera, dan orang: `rencana.md`. Lanjutannya: `lanjut.md`. Segmen fiksi *The Robson Files*, di luar seri history.
 
@@ -6,6 +6,7 @@ Rencana per adegan, kamera, dan orang: `rencana.md`. Lanjutannya: `lanjut.md`. S
 - Yang dibangun di kode adegan: layar penembak tegak 30 × 44 cm (retak, garis bidik, gangguan gambar), balok dan pelat yang menjepit kaki, pelat roboh di kursi kanan, tombol merah bertutup, lampu radio, pelat langit-langit.
 
 ## Jebakan yang ketemu di sini
+- Kepala tokoh terlalu besar untuk bidikan dari balik bahu di kabin ini: layarnya tertutup. Pakai layar penuh, atau dari lantai dekat radio.
 - Guncangan kamera ledakan hanya boleh ke bawah dan ke dalam kabin: ke atas 9 cm saja kameranya menembus atap, 2–3 frame kosong biru.
 - Lapisan dinding belakang kabin sampai z 1,44. Benda yang ditempel di situ taruh di z 1,50 ke atas, kalau tidak tertutup.
 - Yang kelihatan di belakang kepala kebanyakan cuma dinding antara dua kursi (x .1–.5): kerusakan penting taruh di sana.

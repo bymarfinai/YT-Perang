@@ -12,9 +12,9 @@ _a = lambda n: kt('and', n)
 hantam, guncang, kaki, nyala, radio, jari = kt('youre', 1) - .22, kt('so', 0) - .28, kt('he', 0) - .15, kt('then', 0) - .12, kt('radios') - .28, kt('but', 0) - .15
 perintah, dengar, panggul, macet, tombol, besi, pilih = kt('then', 1) - .15, kt('sir') - .2, kt('so', 2) - .2, kt('gun') - .25, kt('so', 3) - .15, kt('or', 0) - .15, _a(11) - .15
 # detik yang sama dengan scene: jet mulai, rudal lepas, rudal dari dekat, kena dari luar, dentum dari dalam
-JT, LPS, KNA, BUL, BUM = hantam + 1.0, kt('ago') + .42, kt('something') - .1, kt('hit') + .05, guncang - 1.95; RDL = LPS + .72; DLB = BUM - .06; SLz = guncang - .25; tarik_ = _a(2) - .05; tb = kt('but', 2) - .15
+JT, LPS, KNA, BUL, BUM = hantam + 1.0, kt('ago') + .42, kt('something') - .1, kt('hit') + .05, guncang - 1.95; RDL = LPS + .72; DLB = BUM - .06; SLz = guncang - .25; tarik_ = _a(2) - .05; tb = kt('but', 3) - .15
 KEL, COL, JWB, LWT, DOI, AKR, TLT, MUK = _a(3) - .1, kt('robson', 1) - .2, kt('im', 0) - .12, kt('alive', 0) + .28, kt('do', 0) - .18, kt('so', 4) - .35, _a(10) - .1, _a(8) - .15
-LUR = [(_a(0) - .1, hantam), (JT, DLB), (KEL, radio), (COL, JWB), (perintah, DOI), (panggul, macet), (_a(7) - .05, tombol), (MUK, besi), (TLT, AKR)]   # bidikan di luar tank
+LUR = [(_a(0) - .1, hantam), (JT, DLB), (KEL, radio), (COL, JWB), (perintah, DOI), (panggul, macet), (pilih, AKR)]   # bidikan di luar tank
 def _potong(a, z):   # bagi a..z jadi potongan (awal, akhir, di luar?)
     T = sorted({a, z} | {x for q in LUR for x in q if a < x < z}); return [(x, y, any(p - .01 <= x and y <= q + .01 for p, q in LUR)) for x, y in zip(T, T[1:]) if y - x > .05]
 def dalam(a, z, v=1., b=1):   # hujan di baja waktu di dalam, hujan terbuka waktu kameranya di jalan
@@ -72,6 +72,6 @@ for a, b in LUR[:1] + LUR[2:]: api(a, min(b, TOTAL), .18, int(a * 3) + 300)
 _g = lambda t: t + 2.6 * (t > 8.33) + 1.1 * (t > 44.0) + 1.5 * (t > 69.55)   # detik sebelum tiga jeda disisipkan
 for a, l, k in [(41.0, .35, .35), (47.85, .5, .45), (15.85, .3, .5), (48.75, .25, .6), (17.15, .2, .6)]: C.redam(_g(a), l, k)   # kata pendek yang kalah dari efek
 for a, l, k in [(BUL + .16, .5, .28), (40.05, .45, .5), (53.75, .25, .5), (51.55, .6, .5), (52.45, .3, .5), (45.10, .3, .5), (69.65, .5, .6), (18.45, .3, .6), (40.65, .6, .6)]: C.redam(a, l, k)
-C.diam(43.66, .42, .12); C.diam(BUL + .17, .42, .2); C.diam(51.5, .7, .45); C.diam(40.05, .5, .4); C.diam(52.45, .35, .4); C.diam(45.05, .4, .5)
+C.diam(43.66, .42, .12); C.diam(BUL + .17, .42, .2); C.diam(51.5, .7, .45); C.diam(40.05, .5, .4); C.diam(52.45, .35, .4); C.diam(45.05, .4, .5); C.diam(69.58, .36, .35)
 C.minggir(K, 22.)
 C.simpan(sys.argv[1])
