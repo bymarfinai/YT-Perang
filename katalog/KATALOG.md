@@ -22,7 +22,7 @@ Nilai resep: dari `motion/resep/asal.json` (adegan 039–053 yang memakai resep 
 | [Pasukan perang](#pasukan-perang) | 32 | 0 |
 | [Tentara racikan episode](#tentara-racikan-episode) | 362 | 73 |
 | [Barang di tangan](#barang-di-tangan) | 46 | 0 |
-| [Gerak (PUSTAKA-GERAK.md)](#gerak-pustaka-gerak-md) | 433 | 18 |
+| [Gerak (PUSTAKA-GERAK.md)](#gerak-pustaka-gerak-md) | 443 | 8 |
 | [Kit dunia dan efek (motion/kit)](#kit-dunia-dan-efek-motion-kit) | 116 | 10 |
 | [Efek suara (suara.py)](#efek-suara-suara-py) | 231 | 1 |
 | [Tekstur hasil hitungan sendiri](#tekstur-hasil-hitungan-sendiri) | 8 | 0 |
@@ -35,16 +35,6 @@ Sudah dibuat sesi lain tapi belum digabung. Pakai dari cabangnya (`git show orig
 | Jenis | Nama | Kunci | Letak | Cabang |
 |---|---|---|---|---|
 | alat | Bangkai pesawat untuk 041: aset stok dipotong jadi beberapa keping, tiap keping… | `tools/forma/bangkai-pesawat.py` | `tools/forma/bangkai-pesawat.py` | claude/perang-041-048 |
-| gerak | Duduk condong meraih benda di lantai, tidak sampai | `tripo:raih_lantai_duduk` | `motion/PUSTAKA-GERAK.md` | claude/gerak-inventaris-060-077 |
-| gerak | Duduk lalu jatuh pingsan | `tripo:jatuh_pingsan` | `motion/PUSTAKA-GERAK.md` | claude/gerak-inventaris-060-077 |
-| gerak | Duduk menarik kaki kanan yang terjepit | `tripo:tarik_kaki_jepit` | `motion/PUSTAKA-GERAK.md` | claude/gerak-inventaris-060-077 |
-| gerak | Duduk terkulai pingsan, ikut terguncang | `tripo:duduk_pingsan` | `motion/PUSTAKA-GERAK.md` | claude/gerak-inventaris-060-077 |
-| gerak | Memaksa kendali meriam yang macet | `tripo:kendali_macet` | `motion/PUSTAKA-GERAK.md` | claude/gerak-inventaris-060-077 |
-| gerak | Membidik dengan peluncur roket di bahu | `tripo:bidik_peluncur` | `motion/PUSTAKA-GERAK.md` | claude/gerak-inventaris-060-077 |
-| gerak | Mengangkat peluncur roket dari tanah ke bahu | `tripo:angkat_peluncur` | `motion/PUSTAKA-GERAK.md` | claude/gerak-inventaris-060-077 |
-| gerak | Mengguncang bahu teman di kursi sebelah | `tripo:guncang_bahu_a` | `motion/PUSTAKA-GERAK.md` | claude/gerak-inventaris-060-077 |
-| gerak | Merunduk kaget tanpa senapan | `tripo:runduk_kaget` | `motion/PUSTAKA-GERAK.md` | claude/gerak-inventaris-060-077 |
-| gerak | Pingsan di kursi, bahunya diguncang teman | `tripo:guncang_bahu_b` | `motion/PUSTAKA-GERAK.md` | claude/gerak-inventaris-060-077 |
 | gerak | Berdiri memegang gagang setinggi pinggang | `055:pegang` | `motion/episodes/055-snuffy-smith/tentara.json` | claude/eps-055-alur-baru |
 | gerak | Berdiri menembakkan senapan mesin samping | `055:tembak` | `motion/episodes/055-snuffy-smith/tentara.json` | claude/eps-055-snuffy-smith |
 | gerak | Berdiri menggosok atau mengelap | `055:gosok` | `motion/episodes/055-snuffy-smith/tentara.json` | claude/eps-055-alur-baru, claude/eps-055-snuffy-smith |
@@ -1224,11 +1214,11 @@ Benda 3D yang hanya ada di cabang: 40 (claude/perang-041-048, claude/cool-newton
 | Gerak tanpa senjata | Diusung di tandu | `tripo:usung_tandu_c` | klip "tripo:usung_tandu_c" · ruang 0,7 / 1,0 / 0,3 / 1,2 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +17 cabang · pustaka gerak tentara stok |
 | Gerak tanpa senjata | Duduk | `tripo:sit` | klip "tripo:sit" · dipakai 80 · ruang 0,8 / 0,2 / 0,3 / 1,5 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +39 cabang · pustaka gerak tentara stok |
 | Gerak tanpa senjata | Duduk bersila lalu berdiri | `tripo:bersila` | klip "tripo:bersila" · ruang 0,5 / 0,2 / 0,5 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +34 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Duduk condong meraih benda di lantai, tidak sampai | `tripo:raih_lantai_duduk` | klip "tripo:raih_lantai_duduk" · ruang 0,8 / 0,2 / 0,5 / 1,2 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | cabang claude/gerak-inventaris-060-077 |
+| Gerak tanpa senjata | Duduk condong meraih benda di lantai, tidak sampai | `tripo:raih_lantai_duduk` | klip "tripo:raih_lantai_duduk" · ruang 0,8 / 0,2 / 0,5 / 1,2 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +1 cabang · pustaka gerak tentara stok |
 | Gerak tanpa senjata | Duduk di kursi lalu berdiri | `tripo:duduk_kursi` | klip "tripo:duduk_kursi" · dipakai 3 · ruang 0,4 / 0,2 / 0,4 / 1,8 · berpindah 0,3 m (depan/belakang/samping/… | `motion/PUSTAKA-GERAK.md` | main +34 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Duduk lalu jatuh pingsan | `tripo:jatuh_pingsan` | klip "tripo:jatuh_pingsan" · ruang 0,8 / 0,2 / 0,4 / 1,2 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | cabang claude/gerak-inventaris-060-077 |
-| Gerak tanpa senjata | Duduk menarik kaki kanan yang terjepit | `tripo:tarik_kaki_jepit` | klip "tripo:tarik_kaki_jepit" · ruang 0,8 / 0,2 / 0,4 / 1,2 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | cabang claude/gerak-inventaris-060-077 |
-| Gerak tanpa senjata | Duduk terkulai pingsan, ikut terguncang | `tripo:duduk_pingsan` | klip "tripo:duduk_pingsan" · ruang 0,8 / 0,2 / 0,3 / 1,1 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | cabang claude/gerak-inventaris-060-077 |
+| Gerak tanpa senjata | Duduk lalu jatuh pingsan | `tripo:jatuh_pingsan` | klip "tripo:jatuh_pingsan" · ruang 0,8 / 0,2 / 0,4 / 1,2 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +1 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Duduk menarik kaki kanan yang terjepit | `tripo:tarik_kaki_jepit` | klip "tripo:tarik_kaki_jepit" · ruang 0,8 / 0,2 / 0,4 / 1,2 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +1 cabang · pustaka gerak tentara stok |
+| Gerak tanpa senjata | Duduk terkulai pingsan, ikut terguncang | `tripo:duduk_pingsan` | klip "tripo:duduk_pingsan" · ruang 0,8 / 0,2 / 0,3 / 1,1 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +1 cabang · pustaka gerak tentara stok |
 | Gerak tanpa senjata | Frustrasi 1 | `tripo:frustrated_01` | klip "tripo:frustrated_01" · ruang 0,4 / 0,3 / 0,4 / 1,7 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +39 cabang · pustaka gerak tentara stok |
 | Gerak tanpa senjata | Frustrasi 2 | `tripo:frustrated_02` | klip "tripo:frustrated_02" · ruang 0,5 / 0,4 / 0,7 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +39 cabang · pustaka gerak tentara stok |
 | Gerak tanpa senjata | Gemetar aneh | `tripo:freaky` | klip "tripo:freaky" · ruang 0,7 / 0,2 / 0,4 / 1,5 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +39 cabang · pustaka gerak tentara stok |
@@ -1285,7 +1275,7 @@ Benda 3D yang hanya ada di cabang: 40 (claude/perang-041-048, claude/cool-newton
 | Gerak tanpa senjata | Meletakkan senapan di tanah | `tripo:taruh_senapan` | klip "tripo:taruh_senapan" · ruang 1,0 / 0,2 / 0,4 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +4 cabang · pustaka gerak tentara stok |
 | Gerak tanpa senjata | Melompat dari pintu pesawat | `tripo:lompat_pintu` | klip "tripo:lompat_pintu" · ruang 2,8 / 0,2 / 0,6 / 1,4 · berpindah 1,9 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +17 cabang · pustaka gerak tentara stok |
 | Gerak tanpa senjata | Melompat dari pintu pesawat | `tripo:lompat_ambang` | klip "tripo:lompat_ambang" · dipakai 1 · ruang 2,2 / 0,2 / 0,5 / 1,5 · berpindah 1,4 m (depan/belakang/sampin… | `motion/PUSTAKA-GERAK.md` | main +7 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Memaksa kendali meriam yang macet | `tripo:kendali_macet` | klip "tripo:kendali_macet" · ruang 0,8 / 0,2 / 0,2 / 1,1 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | cabang claude/gerak-inventaris-060-077 |
+| Gerak tanpa senjata | Memaksa kendali meriam yang macet | `tripo:kendali_macet` | klip "tripo:kendali_macet" · ruang 0,8 / 0,2 / 0,2 / 1,1 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +1 cabang · pustaka gerak tentara stok |
 | Gerak tanpa senjata | Memalu paku | `tripo:memalu` | klip "tripo:memalu" · ruang 0,6 / 0,2 / 0,3 / 1,7 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +34 cabang · pustaka gerak tentara stok |
 | Gerak tanpa senjata | Memancing | `tripo:memancing` | klip "tripo:memancing" · ruang 0,5 / 0,2 / 0,3 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +34 cabang · pustaka gerak tentara stok |
 | Gerak tanpa senjata | Memanjat naik | `tripo:climb` | klip "tripo:climb" · dipakai 6 · ruang 3,0 / 0,5 / 0,9 / 3,2 · berpindah 2,4 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +39 cabang · pustaka gerak tentara stok |
@@ -1295,7 +1285,7 @@ Benda 3D yang hanya ada di cabang: 40 (claude/perang-041-048, claude/cool-newton
 | Gerak tanpa senjata | Membaca surat | `tripo:baca_surat` | klip "tripo:baca_surat" · ruang 0,4 / 0,2 / 0,3 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +34 cabang · pustaka gerak tentara stok |
 | Gerak tanpa senjata | Membacok / menebang | `tripo:chop` | klip "tripo:chop" · dipakai 4 · ruang 0,9 / 0,2 / 0,6 / 1,7 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +39 cabang · pustaka gerak tentara stok |
 | Gerak tanpa senjata | Membalut luka (tokoh utama) | `tripo:balut_a` | klip "tripo:balut_a" · dipakai 2 · ruang 0,7 / 0,2 / 0,2 / 1,4 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +34 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Membidik dengan peluncur roket di bahu | `tripo:bidik_peluncur` | klip "tripo:bidik_peluncur" · ruang 0,4 / 0,3 / 0,3 / 1,7 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | cabang claude/gerak-inventaris-060-077 |
+| Gerak tanpa senjata | Membidik dengan peluncur roket di bahu | `tripo:bidik_peluncur` | klip "tripo:bidik_peluncur" · ruang 0,4 / 0,3 / 0,3 / 1,7 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +1 cabang · pustaka gerak tentara stok |
 | Gerak tanpa senjata | Membopong teman luka (tokoh utama) | `tripo:bopong_a` | klip "tripo:bopong_a" · dipakai 1 · ruang 0,5 / 0,2 / 0,4 / 1,7 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +34 cabang · pustaka gerak tentara stok |
 | Gerak tanpa senjata | Membungkuk hormat | `tripo:bow` | klip "tripo:bow" · ruang 0,9 / 0,2 / 0,4 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +39 cabang · pustaka gerak tentara stok |
 | Gerak tanpa senjata | Memutar kapstan sambil berjalan melingkar | `tripo:putar_kapstan` | klip "tripo:putar_kapstan" · ruang 1,8 / 1,8 / 1,8 / 1,6 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +4 cabang · pustaka gerak tentara stok |
@@ -1330,7 +1320,7 @@ Benda 3D yang hanya ada di cabang: 40 (claude/perang-041-048, claude/cool-newton
 | Gerak tanpa senjata | Mengangguk setuju | `tripo:agree` | klip "tripo:agree" · dipakai 1 · ruang 0,5 / 0,2 / 0,4 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +39 cabang · pustaka gerak tentara stok |
 | Gerak tanpa senjata | Mengangkat orang ke perahu (bahu) | `tripo:angkat_perahu_a` | klip "tripo:angkat_perahu_a" · ruang 0,9 / 0,2 / 0,4 / 1,7 · berpindah 0,4 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +17 cabang · pustaka gerak tentara stok |
 | Gerak tanpa senjata | Mengangkat orang ke perahu (lutut) | `tripo:angkat_perahu_b` | klip "tripo:angkat_perahu_b" · ruang 0,9 / 0,2 / 0,4 / 1,7 · berpindah 0,4 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +17 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Mengangkat peluncur roket dari tanah ke bahu | `tripo:angkat_peluncur` | klip "tripo:angkat_peluncur" · ruang 0,9 / 0,2 / 0,4 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | cabang claude/gerak-inventaris-060-077 |
+| Gerak tanpa senjata | Mengangkat peluncur roket dari tanah ke bahu | `tripo:angkat_peluncur` | klip "tripo:angkat_peluncur" · ruang 0,9 / 0,2 / 0,4 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +1 cabang · pustaka gerak tentara stok |
 | Gerak tanpa senjata | Mengangkat peti berdua (pasangan) | `tripo:angkat_peti_b` | klip "tripo:angkat_peti_b" · ruang 0,2 / 0,6 / 0,4 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +34 cabang · pustaka gerak tentara stok |
 | Gerak tanpa senjata | Mengangkat peti berdua (tokoh utama) | `tripo:angkat_peti_a` | klip "tripo:angkat_peti_a" · dipakai 1 · ruang 0,6 / 0,2 / 0,4 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +34 cabang · pustaka gerak tentara stok |
 | Gerak tanpa senjata | Mengecat | `tripo:mengecat` | klip "tripo:mengecat" · dipakai 2 · ruang 0,6 / 0,2 / 0,3 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +34 cabang · pustaka gerak tentara stok |
@@ -1343,7 +1333,7 @@ Benda 3D yang hanya ada di cabang: 40 (claude/perang-041-048, claude/cool-newton
 | Gerak tanpa senjata | Menggendong di punggung (tokoh utama) | `tripo:gendong_a` | klip "tripo:gendong_a" · ruang 0,6 / 0,2 / 0,4 / 1,6 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +34 cabang · pustaka gerak tentara stok |
 | Gerak tanpa senjata | Menggergaji | `tripo:menggergaji` | klip "tripo:menggergaji" · ruang 0,6 / 0,2 / 0,4 / 1,7 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +34 cabang · pustaka gerak tentara stok |
 | Gerak tanpa senjata | Menggiring bola basket | `tripo:dribble` | klip "tripo:dribble" · ruang 1,8 / 0,9 / 1,7 / 1,7 · berpindah 1,7 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +39 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Mengguncang bahu teman di kursi sebelah | `tripo:guncang_bahu_a` | klip "tripo:guncang_bahu_a" · ruang 0,8 / 0,2 / 0,5 / 1,2 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | cabang claude/gerak-inventaris-060-077 |
+| Gerak tanpa senjata | Mengguncang bahu teman di kursi sebelah | `tripo:guncang_bahu_a` | klip "tripo:guncang_bahu_a" · ruang 0,8 / 0,2 / 0,5 / 1,2 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +1 cabang · pustaka gerak tentara stok |
 | Gerak tanpa senjata | Mengisi laras meriam | `tripo:isi_laras` | klip "tripo:isi_laras" · ruang 0,8 / 0,2 / 0,4 / 1,7 · berpindah 0,4 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +4 cabang · pustaka gerak tentara stok |
 | Gerak tanpa senjata | Mengoper botol (berantai) | `tripo:oper_botol_a` | klip "tripo:oper_botol_a" · dipakai 1 · ruang 0,4 / 0,2 / 0,7 / 1,7 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +17 cabang · pustaka gerak tentara stok |
 | Gerak tanpa senjata | Mengoper botol (selang-seling) | `tripo:oper_botol_b` | klip "tripo:oper_botol_b" · dipakai 1 · ruang 0,4 / 0,2 / 0,7 / 1,7 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +17 cabang · pustaka gerak tentara stok |
@@ -1378,7 +1368,7 @@ Benda 3D yang hanya ada di cabang: 40 (claude/perang-041-048, claude/cool-newton
 | Gerak tanpa senjata | Merapal mantra | `tripo:cast_a_spell` | klip "tripo:cast_a_spell" · ruang 0,9 / 0,6 / 0,5 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +39 cabang · pustaka gerak tentara stok |
 | Gerak tanpa senjata | Merayap di celah 60 cm | `tripo:merayap_celah` | klip "tripo:merayap_celah" · dipakai 1 · ruang 1,0 / 0,9 / 0,4 / 0,4 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +17 cabang · pustaka gerak tentara stok |
 | Gerak tanpa senjata | Merayap tiarap (tanpa senjata) | `tripo:merayap` | klip "tripo:merayap" · dipakai 1 · ruang 0,9 / 0,7 / 0,3 / 0,9 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +34 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Merunduk kaget tanpa senapan | `tripo:runduk_kaget` | klip "tripo:runduk_kaget" · ruang 0,6 / 0,2 / 0,5 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | cabang claude/gerak-inventaris-060-077 |
+| Gerak tanpa senjata | Merunduk kaget tanpa senapan | `tripo:runduk_kaget` | klip "tripo:runduk_kaget" · ruang 0,6 / 0,2 / 0,5 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +1 cabang · pustaka gerak tentara stok |
 | Gerak tanpa senjata | Minum dari botol | `tripo:minum` | klip "tripo:minum" · dipakai 1 · ruang 0,5 / 0,2 / 0,4 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +34 cabang · pustaka gerak tentara stok |
 | Gerak tanpa senjata | Mulai jalan | `tripo:mulai_jalan` | klip "tripo:mulai_jalan" · ruang 2,9 / 0,2 / 0,5 / 1,8 · berpindah 2,5 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +34 cabang · pustaka gerak tentara stok |
 | Gerak tanpa senjata | Naik jip (sisi sopir) | `tripo:naik_jip` | klip "tripo:naik_jip" · dipakai 1 · ruang 0,6 / 0,2 / 1,2 / 2,1 · berpindah 0,8 m (depan/belakang/samping/tin… | `motion/PUSTAKA-GERAK.md` | main +34 cabang · pustaka gerak tentara stok |
@@ -1389,7 +1379,7 @@ Benda 3D yang hanya ada di cabang: 40 (claude/perang-041-048, claude/cool-newton
 | Gerak tanpa senjata | Ngeri 2 | `tripo:scared_02` | klip "tripo:scared_02" · dipakai 3 · ruang 0,4 / 0,2 / 0,3 / 1,7 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +39 cabang · pustaka gerak tentara stok |
 | Gerak tanpa senjata | Pemanasan | `tripo:warm_up` | klip "tripo:warm_up" · ruang 0,9 / 0,6 / 0,9 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +39 cabang · pustaka gerak tentara stok |
 | Gerak tanpa senjata | Peregangan | `tripo:scratch` | klip "tripo:scratch" · ruang 0,9 / 0,5 / 0,6 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +39 cabang · pustaka gerak tentara stok |
-| Gerak tanpa senjata | Pingsan di kursi, bahunya diguncang teman | `tripo:guncang_bahu_b` | klip "tripo:guncang_bahu_b" · ruang 0,8 / 0,2 / 0,3 / 1,1 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | cabang claude/gerak-inventaris-060-077 |
+| Gerak tanpa senjata | Pingsan di kursi, bahunya diguncang teman | `tripo:guncang_bahu_b` | klip "tripo:guncang_bahu_b" · ruang 0,8 / 0,2 / 0,3 / 1,1 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +1 cabang · pustaka gerak tentara stok |
 | Gerak tanpa senjata | Pose hati | `tripo:heart_pose` | klip "tripo:heart_pose" · ruang 0,5 / 0,2 / 0,9 / 1,8 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +39 cabang · pustaka gerak tentara stok |
 | Gerak tanpa senjata | Push-up | `tripo:press-up` | klip "tripo:press-up" · dipakai 1 · ruang 1,0 / 0,8 / 0,4 / 0,9 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +39 cabang · pustaka gerak tentara stok |
 | Gerak tanpa senjata | Radio dari dada ke mulut | `tripo:sembunyi_angkat` | klip "tripo:sembunyi_angkat" · ruang 0,9 / 0,9 / 0,3 / 0,6 m (depan/belakang/samping/tinggi) | `motion/PUSTAKA-GERAK.md` | main +17 cabang · pustaka gerak tentara stok |
