@@ -224,3 +224,15 @@ def tabrakan_pesawat(C, t, v=1., b=30):  # 065: dua pesawat bertabrakan: suara l
 def desing(C, t, v=.42, p=0., b=1): C(t, saring(lintas(b, .5, 5, 300, 170, .4), 300, 5200), v, p, .1, 'peluru lewat')   # 062: satu peluru mendesing lewat dekat telinga
 def besi(C, t, v=.6, p=0., b=1): C(t, tembus_pelat(b, 1), v, p, .12, 'kena besi'); C(t, denting(b + 1, (640 + 40 * (b % 5), 1500, 2700), .10), .5 * v, p, .15)   # 062: satu peluru kena besi kapal, pelatnya berdenting
 def topi_jatuh(C, t, v=.8, p=0., b=1): C(t, gedebuk(b, 105, .06), v, p, .15, 'topi jatuh'); C(t + .03, seret(.6, b + 1, 'kayu', .2), .44 * v, p, .1)   # 062: topi jatuh ke geladak kayu lalu meluncur sebentar
+def guntur_teredam(C, t, km=.5, v=1., p=0., b=1, f=1500):  # 201: guntur terdengar dari dalam ruang baja; f = batas nada atas; jeda kilat ke guntur dipadatkan supaya terbaca satu
+    from cuaca import guntur
+    C(t + min(.35, km * .45), saring(guntur(b, km), None, f), v, p, .2, 'guntur')
+def besi_diangkat(C, t, v=1., b=1, p=-.15): C(t, derit_baja(.55, b, 46), .95 * v, p, .2, 'besi terangkat'); C(t + .5, gedebuk(b + 1, 58, .18), 1.15 * v, p, .2, 'besi jatuh lagi'); C(t + .5, denting(b + 2, (230, 610, 1400), .16), .5 * v, p, .2)   # 201: besi berat terangkat sebentar lalu jatuh lagi
+def jantung_makin_rapat(C, a, z, j0=.98, j1=.40, v0=.55, v1=1.15, b=300):  # 201: detak jantung makin rapat dan keras dari a ke z; j = jeda awal dan akhir
+    t, i = a, 0
+    while t < z: u = (t - a) / (z - a); C(t, jantung(b + i % 3), v0 + (v1 - v0) * u, 0, .06, 'jantung'); t += j0 + (j1 - j0) * u; i += 1
+def layar_badai(C, a, z, v=1., b=1):  # 201: suara luar lewat layar pengintai: hujan, angin, dan desis gambar
+    from cuaca import hujan_deras, angin_badai
+    hujan_deras(C, a, z, .42 * v, b); angin_badai(C, a, z, .40 * v, b + 1); C(a, saring(der(z - a, b + 2), 1400, 4200, 1) * .035 * v, 1., 0, 0, 'desis layar')
+def hantaman_kabin(C, t, v=1., b=25):  # 201: kendaraan lapis baja kena telak, didengar dari dalam: sunyi sesaat, ledakan, baja berdentang, kaca layar pecah, pelat sobek
+    C.redam(t - .22, .22, .12); C(t, ledak(b, 2.3), 2.2 * v, -.2, .3, 'HANTAMAN'); C(t, gedebuk(b + 1, 30, .7), 1.9 * v, 0, .35); pantul_dari_dalam(C, t + .03, 1.2 * v, -.3, b + 2); C(t + .05, kaca(b + 3, 1.2), .9 * v, .1, .2, 'kaca layar pecah'); C(t + .25, sobek(.8, b + 4), .7 * v, -.3, .2, 'pelat sobek')

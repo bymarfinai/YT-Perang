@@ -1,6 +1,6 @@
 {
  "skala": 1,
- "sidik": "9f4ff743facc2ea27fccfae47e47c88c5b8da0af50a2ae747f8df7e2157ffc3b",
+ "sidik": "70b41703782058605ee1c96415e25a90002872d3ca172bcf290a1213811a5f46",
  "adegan": [
   {
    "ad": "2 hantam",
@@ -39,11 +39,11 @@
   {
    "ad": "3 guncang",
    "orang": "ml",
-   "gerak": "lemas",
+   "gerak": "guncangB",
    "ok": true,
-   "x": 0.62,
-   "y": 0.15,
-   "z": 1.962,
+   "x": 0,
+   "y": 0.51,
+   "z": 1.95,
    "ry": 0,
    "turun": 0,
    "tekuk": 0,
@@ -53,18 +53,16 @@
   {
    "ad": "3 guncang",
    "orang": "rb",
-   "gerak": "duduk",
+   "gerak": "guncangA",
    "ok": true,
-   "x": 0,
-   "y": 0.15,
-   "z": 1.962,
+   "x": -0.017,
+   "y": 0.51,
+   "z": 1.95,
    "ry": 0,
    "turun": 0,
    "tekuk": 0,
    "masuk": [],
-   "tangan": {
-    "kiri": 0
-   }
+   "tangan": {}
   },
   {
    "ad": "1 mata",
@@ -83,11 +81,11 @@
   {
    "ad": "4 kaki",
    "orang": "rb",
-   "gerak": "duduk",
+   "gerak": "tarik",
    "ok": true,
-   "x": 0,
-   "y": 0.15,
-   "z": 1.962,
+   "x": -0.039,
+   "y": 0.51,
+   "z": 1.888,
    "ry": 0,
    "turun": 0,
    "tekuk": 0,
@@ -97,11 +95,11 @@
   {
    "ad": "6 radio",
    "orang": "rb",
-   "gerak": "duduk",
+   "gerak": "raih",
    "ok": true,
    "x": 0,
-   "y": 0.15,
-   "z": 1.962,
+   "y": 0.51,
+   "z": 1.95,
    "ry": 0,
    "turun": 0,
    "tekuk": 0,
@@ -111,11 +109,11 @@
   {
    "ad": "7 jari",
    "orang": "rb",
-   "gerak": "duduk",
+   "gerak": "raih",
    "ok": true,
    "x": 0,
-   "y": 0.15,
-   "z": 1.962,
+   "y": 0.51,
+   "z": 1.95,
    "ry": 0,
    "turun": 0,
    "tekuk": 0,
@@ -153,11 +151,11 @@
   {
    "ad": "13 besi",
    "orang": "rb",
-   "gerak": "duduk",
+   "gerak": "tarik",
    "ok": true,
-   "x": 0,
-   "y": 0.15,
-   "z": 1.962,
+   "x": -0.039,
+   "y": 0.51,
+   "z": 1.888,
    "ry": 0,
    "turun": 0,
    "tekuk": 0,
@@ -181,11 +179,11 @@
   {
    "ad": "4 kaki",
    "orang": "ml",
-   "gerak": "lemas",
+   "gerak": "pingsan",
    "ok": true,
    "x": 0.62,
-   "y": 0.15,
-   "z": 1.962,
+   "y": 0.51,
+   "z": 1.95,
    "ry": 0,
    "turun": 0,
    "tekuk": 0,
@@ -195,11 +193,11 @@
   {
    "ad": "7 jari",
    "orang": "ml",
-   "gerak": "lemas",
+   "gerak": "pingsan",
    "ok": true,
    "x": 0.62,
-   "y": 0.15,
-   "z": 1.962,
+   "y": 0.51,
+   "z": 1.95,
    "ry": 0,
    "turun": 0,
    "tekuk": 0,
@@ -209,19 +207,16 @@
   {
    "ad": "11 macet",
    "orang": "rb",
-   "gerak": "kerja",
+   "gerak": "macet",
    "ok": true,
    "x": 0,
-   "y": 0.15,
-   "z": 1.962,
+   "y": 0.51,
+   "z": 1.95,
    "ry": 0,
    "turun": 0,
    "tekuk": 0,
    "masuk": [],
-   "tangan": {
-    "kanan": 0,
-    "kiri": 0.0011579681762690086
-   }
+   "tangan": {}
   },
   {
    "ad": "12 tombol",

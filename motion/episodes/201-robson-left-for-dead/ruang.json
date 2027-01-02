@@ -96,27 +96,7 @@
   {
    "ad": "3 guncang",
    "orang": "ml",
-   "gerak": "lemas",
-   "tempat": "tank-menara-tanpa-awak-25-dalam",
-   "tanpa": [
-    "layar1_",
-    "layar_sisi10_",
-    "layar_sisi11_"
-   ],
-   "dekat": [
-    0.62,
-    1.98
-   ],
-   "hadap": 0,
-   "geser": 0.14,
-   "putar": 6,
-   "lantai": 0.15,
-   "turun": 0
-  },
-  {
-   "ad": "3 guncang",
-   "orang": "rb",
-   "gerak": "duduk",
+   "gerak": "guncangB",
    "tempat": "tank-menara-tanpa-awak-25-dalam",
    "tanpa": [
     "layar1_",
@@ -125,20 +105,33 @@
    ],
    "dekat": [
     0,
-    1.98
+    1.95
    ],
    "hadap": 0,
-   "geser": 0.14,
-   "putar": 20,
-   "lantai": 0.15,
-   "turun": 0,
-   "kiri": {
-    "titik": [
-     0.44,
-     1.08,
-     1.98
-    ]
-   }
+   "geser": 0,
+   "putar": 0,
+   "lantai": 0.51,
+   "turun": 0
+  },
+  {
+   "ad": "3 guncang",
+   "orang": "rb",
+   "gerak": "guncangA",
+   "tempat": "tank-menara-tanpa-awak-25-dalam",
+   "tanpa": [
+    "layar1_",
+    "layar_sisi10_",
+    "layar_sisi11_"
+   ],
+   "dekat": [
+    0,
+    1.95
+   ],
+   "hadap": 0,
+   "geser": 0,
+   "putar": 0,
+   "lantai": 0.51,
+   "turun": 0
   },
   {
    "ad": "1 mata",
@@ -163,7 +156,7 @@
   {
    "ad": "4 kaki",
    "orang": "rb",
-   "gerak": "duduk",
+   "gerak": "tarik",
    "tempat": "tank-menara-tanpa-awak-25-dalam",
    "tanpa": [
     "layar1_",
@@ -171,19 +164,19 @@
     "layar_sisi11_"
    ],
    "dekat": [
-    0,
-    1.98
+    -0.04,
+    1.88
    ],
    "hadap": 0,
-   "geser": 0.14,
-   "putar": 6,
-   "lantai": 0.15,
+   "geser": 0,
+   "putar": 0,
+   "lantai": 0.51,
    "turun": 0
   },
   {
    "ad": "6 radio",
    "orang": "rb",
-   "gerak": "duduk",
+   "gerak": "raih",
    "tempat": "tank-menara-tanpa-awak-25-dalam",
    "tanpa": [
     "layar1_",
@@ -192,18 +185,18 @@
    ],
    "dekat": [
     0,
-    1.98
+    1.95
    ],
    "hadap": 0,
-   "geser": 0.14,
-   "putar": 6,
-   "lantai": 0.15,
+   "geser": 0,
+   "putar": 0,
+   "lantai": 0.51,
    "turun": 0
   },
   {
    "ad": "7 jari",
    "orang": "rb",
-   "gerak": "duduk",
+   "gerak": "raih",
    "tempat": "tank-menara-tanpa-awak-25-dalam",
    "tanpa": [
     "layar1_",
@@ -212,12 +205,12 @@
    ],
    "dekat": [
     0,
-    1.98
+    1.95
    ],
    "hadap": 0,
-   "geser": 0.14,
-   "putar": 6,
-   "lantai": 0.15,
+   "geser": 0,
+   "putar": 0,
+   "lantai": 0.51,
    "turun": 0
   },
   {
@@ -263,7 +256,7 @@
   {
    "ad": "13 besi",
    "orang": "rb",
-   "gerak": "duduk",
+   "gerak": "tarik",
    "tempat": "tank-menara-tanpa-awak-25-dalam",
    "tanpa": [
     "layar1_",
@@ -271,13 +264,13 @@
     "layar_sisi11_"
    ],
    "dekat": [
-    0,
-    1.98
+    -0.04,
+    1.88
    ],
    "hadap": 0,
-   "geser": 0.14,
-   "putar": 6,
-   "lantai": 0.15,
+   "geser": 0,
+   "putar": 0,
+   "lantai": 0.51,
    "turun": 0
   },
   {
@@ -303,7 +296,7 @@
   {
    "ad": "4 kaki",
    "orang": "ml",
-   "gerak": "lemas",
+   "gerak": "pingsan",
    "tempat": "tank-menara-tanpa-awak-25-dalam",
    "tanpa": [
     "layar1_",
@@ -312,18 +305,18 @@
    ],
    "dekat": [
     0.62,
-    1.98
+    1.95
    ],
    "hadap": 0,
-   "geser": 0.14,
-   "putar": 6,
-   "lantai": 0.15,
+   "geser": 0,
+   "putar": 0,
+   "lantai": 0.51,
    "turun": 0
   },
   {
    "ad": "7 jari",
    "orang": "ml",
-   "gerak": "lemas",
+   "gerak": "pingsan",
    "tempat": "tank-menara-tanpa-awak-25-dalam",
    "tanpa": [
     "layar1_",
@@ -332,18 +325,18 @@
    ],
    "dekat": [
     0.62,
-    1.98
+    1.95
    ],
    "hadap": 0,
-   "geser": 0.14,
-   "putar": 6,
-   "lantai": 0.15,
+   "geser": 0,
+   "putar": 0,
+   "lantai": 0.51,
    "turun": 0
   },
   {
    "ad": "11 macet",
    "orang": "rb",
-   "gerak": "kerja",
+   "gerak": "macet",
    "tempat": "tank-menara-tanpa-awak-25-dalam",
    "tanpa": [
     "layar1_",
@@ -352,39 +345,13 @@
    ],
    "dekat": [
     0,
-    1.98
+    1.95
    ],
    "hadap": 0,
-   "geser": 0.14,
-   "putar": 6,
-   "lantai": 0.15,
-   "turun": 0,
-   "kanan": {
-    "titik": [
-     -0.115,
-     0.94,
-     2.49
-    ],
-    "sumbu": [
-     0,
-     1,
-     0
-    ],
-    "tebal": 0.015
-   },
-   "kiri": {
-    "titik": [
-     0.115,
-     0.94,
-     2.49
-    ],
-    "sumbu": [
-     0,
-     1,
-     0
-    ],
-    "tebal": 0.015
-   }
+   "geser": 0,
+   "putar": 0,
+   "lantai": 0.51,
+   "turun": 0
   },
   {
    "ad": "12 tombol",

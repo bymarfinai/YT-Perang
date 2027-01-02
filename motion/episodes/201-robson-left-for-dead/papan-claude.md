@@ -1,4 +1,4 @@
-# 201: papan versi Claude (Tahap 1, 2 Jan 2027)
+# 201: papan versi Claude (Tahap 2, 2 Jan 2027)
 
 Rencana per adegan, kamera, dan orang: `rencana.md`. Lanjutannya: `lanjut.md`. Segmen fiksi *The Robson Files*, di luar seri history.
 
@@ -12,3 +12,7 @@ Rencana per adegan, kamera, dan orang: `rencana.md`. Lanjutannya: `lanjut.md`. S
 - Kaca tembus pandang harus digambar terakhir (`renderOrder` 30, `depthWrite` mati), kalau tidak mata dan alis tokoh di belakangnya hilang.
 - Kamera `tegakLurus` gampang terpelintir oleh goyangan kecil: goyangnya dimatikan di adegan 7.
 - Kursi tank ini cuma 12 cm di atas lantai; titik berdirinya dinaikkan 3 cm dari hasil ukur (y .182) supaya sol sepatu tidak masuk lantai.
+- Kit `cuaca` menaruh hujan di sekitar `cam`. Untuk layar yang dirender dari kamera lain, `cam` dipinjam sebentar (posisi 6,5 m di depan lensa layar) lalu dikembalikan. Di dalam ruang panggil lagi `CUACA.atur(t, {})`, kalau tidak hujannya ikut masuk.
+- `RB.kepala(false)` bertahan sampai dipanggil lagi: tulis keadaannya di awal setiap frame, bukan hanya di adegannya. Kalau tidak, melompat dari adegan 13 ke 14 membuat Robson tanpa kepala.
+- Raut `sakit` memperlihatkan gigi dan terbaca seperti senyum. Untuk pingsan dibuat raut sendiri, `pejam` (mata tertutup tenang).
+- Gerak duduk kelompok 16 diturunkan 2 cm untuk `tarik` dan `raih`, supaya telapaknya tidak melayang.

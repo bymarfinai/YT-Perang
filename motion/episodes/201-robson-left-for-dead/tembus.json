@@ -34,5 +34,23 @@
   "benda": "aset < tank-menara-tanpa-awak-25-dalam",
   "gerak": "tripo:sit (duduk)",
   "besar": false
+ },
+ {
+  "kunci": "besi|betis|tanpa nama (BoxGeometry b1a15, 36)|tripo:tarik_kaki_jepit",
+  "no": 13,
+  "adegan": "besi",
+  "bagian": "betis+sepatu",
+  "benda": "tanpa nama (BoxGeometry #1b1a15, 36)",
+  "gerak": "tripo:tarik_kaki_jepit",
+  "besar": true
+ },
+ {
+  "kunci": "kaki|betis|tanpa nama (BoxGeometry b1a15, 36)|tripo:tarik_kaki_jepit",
+  "no": 4,
+  "adegan": "kaki",
+  "bagian": "betis+sepatu",
+  "benda": "tanpa nama (BoxGeometry #1b1a15, 36)",
+  "gerak": "tripo:tarik_kaki_jepit",
+  "besar": true
  }
 ]

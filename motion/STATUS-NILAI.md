@@ -4,7 +4,7 @@ Dipisah dari `AGENTS.md` (26 Des 2026). **Juri AI dikeluarkan user dari alur (27
 
 | Ep | Nilai juri | Status |
 |---|---|---|
-| 201 | – | **Tahap 1 selesai (2 Jan 2027), menunggu user melihat lembar potretnya.** Segmen fiksi *The Robson Files* Part 1, di luar seri history. Dari nol, branch `claude/confident-brahmagupta-rjra4f`: 74 dtk, 14 adegan, kamera tidak pernah keluar dari tank, penonton memilih 1 atau 2 di akhir. Suara narator dan tokoh ElevenLabs (izin user khusus segmen ini). NEMBUS 0, ruang 16/16 MUAT; gerbang belum dijalankan. Lanjutannya: `motion/episodes/201-robson-left-for-dead/lanjut.md` |
+| 201 | – | **Tahap 2 selesai (2 Jan 2027), menunggu user menilai pratinjau.** Segmen fiksi *The Robson Files* Part 1, di luar seri history. Branch `claude/confident-brahmagupta-rjra4f`: 74 dtk, 14 adegan, kamera tidak pernah keluar dari tank, penonton memilih 1 atau 2 di akhir. Badai dan petir sepanjang cerita (kit `cuaca` yang belum dinilai, atas permintaan user). Suara ElevenLabs (izin user khusus segmen ini). Gerak kelompok 16. Gerbang: GAGAL 0, LEMAH 3 (KAKU di adegan 1 dan 3, adegan 14 cuma kamera yang gerak). Pratinjau: https://claude.ai/artifact/C38ydiLwdphKAxDaFZtR4v (privat). Lanjutannya: `motion/episodes/201-robson-left-for-dead/lanjut.md` |
 | 043 | 9,5 (versi 1:15) | dipotong user sampai adegan 17 (51 dtk), berakhir menggantung; narator sudah serempak; sudah digabung ke `main` |
 | 044 | 9,3 (versi 21 adegan) | dipotong user sampai adegan 18 (59,9 dtk); lengan di adegan hutan sudah dibetulkan; sudah di `main` atas permintaan user |
 | 045 | 9,2 (versi 16 adegan) | dipotong user sampai adegan 15 (66,5 dtk), berakhir menggantung; narator mendahului 0,4 dtk (dibiarkan user); sudah di `main` |
@@ -235,3 +235,5 @@ Pelajaran dari perbandingan GPT vs Claude di 026: `motion/PANDUAN-PAPAN-CERITA.m
 | Tahap | Waktu | Ongkos (token / biaya) | Putaran betulkan | Catatan |
 |---|---|---|---|---|
 | 1: rencana sampai bentuk kasar | sekitar 29 menit (02:57–03:26 UTC) | 8.818.587 / $9,52 (tarif API, 90,4% baca ulang, sampai sebelum commit) + ElevenLabs 1.344 kredit (sekitar $0,27) | gambar 2 (batas panduan 2) + 1 koreksi kecil, NEMBUS 5 → 0 | satu sesi, memori diringkas sekali di tengah. Yang memakan putaran: kamera muka terlalu dekat karena layar cuma 40 cm dari kepala, kaca tembus pandang menghapus mata, sol sepatu masuk lantai 3 cm |
+| 2: isi, badai, suara, gerbang, pratinjau | sekitar 44 menit (04:23–05:07 UTC) | 11.879.382 / $8,73 (selisih dari Tahap 1, sampai sebelum commit) | gambar 5, gerbang 2 kali penuh + 1 sebagian (GAGAL 3 → 0) | sesi yang sama, memori diringkas sekali lagi. Yang memakan putaran: kamera di ruang sempit tertutup layar dan palka, raut `sakit` terbaca seperti senyum, titik rusak dari shader petir di kit `cuaca` (dibetulkan di kit-nya), kepala Robson hilang kalau waktu dilompati |
+| Jumlah | sekitar 73 menit | 20.697.969 / $18,25 + ElevenLabs 1.344 kredit | – | – |
