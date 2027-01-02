@@ -23,7 +23,7 @@ window.__racik = window.__racik || {};
     const C = a.clone().lerp(l, u).addScaledVector(sp, s * .055).addScaledVector(at, .03); return pegang(K, sd, C, sp.clone().multiplyScalar(-s).addScaledVector(at, -.35), at.clone().multiplyScalar(-1).addScaledVector(d, .35), { tebal: .06, mundur: .05, kepal: .5, ibu: .3, siku: [s * 1.4, -.1, -.2], ...o }); };
   const zLepas = (K, sd) => K.P(sd + 'Arm').z + .07;
   // tangan lunglai: jatuh di lantai di samping jok, telapak setengah ke atas
-  const lunglai = (K, sd, x0, n = 0) => { const s = sg(sd); return pegang(K, sd, K.V(x0 + s * .25, .065, zLepas(K, sd) + .006 * n), [-s * .55, -.8, 0], [s * .12, -.1, 1], { tebal: .035, kepal: .3, ibu: .2, siku: [s * 1, .25, -.6] }); };
+  const lunglai = (K, sd, x0, n = 0) => { const s = sg(sd); return pegang(K, sd, K.V(x0 + s * .265, .065, zLepas(K, sd) + .006 * n), [-s * .55, -.8, 0], [s * .12, -.1, 1], { tebal: .035, kepal: .3, ibu: .2, siku: [s * 1, .25, -.6] }); };
 
   // ---------- 1. pingsan di kursi: punggung merosot, kepala jatuh ke dada lalu miring ----------
   // k 0 = duduk biasa, 1 = lunglai penuh; g = guncangan (-1..1, + = terdorong ke kirinya), gk = guncangan kepala (menyusul), n = napas
@@ -34,7 +34,7 @@ window.__racik = window.__racik || {};
   RK.jatuhPingsan = o => { const K = siap(), T = 2.4, pas = duduk(K); K.sikuBebas = true;
     return K.rekam(T, t => { const k = K.hermite([[0, 0], [.2, 0], [.95, 1.06], [1.3, .97], [T, 1]], 1, t), dd = K.hermite([[0, 0], [.1, 0], [.72, 1.12], [1.0, .9], [1.35, 1]], 1, t), mr = K.sst(.75, 1.7, t), w = 1 - K.sst(.25, .62, t), l = K.sst(.3, 1.1, t); sikapPingsan(K, pas, t, { k, dada: dd, miring: mr, tangan: false }); let kr = 0;
       for (const sd of SISI) { const s = sg(sd); diPaha(K, sd); const C0 = (() => { const a = K.P(sd + 'UpLeg'), b = K.P(sd + 'Leg'), d = b.clone().sub(a).normalize(), at = K.V(0, 1, 0); at.addScaledVector(d, -at.dot(d)).normalize(); return { C: a.clone().lerp(b, .7).addScaledVector(at, .085).add(K.V(s * .015, 0, 0)), n: at.negate(), j: d.add(K.V(-s * .25, 0, 0)) }; })();
-        const C = C0.C.lerp(K.V(s * .25, .065, zLepas(K, sd)), l).add(K.V(s * .1, .05, 0).multiplyScalar(Math.sin(PI * l))), n = C0.n.lerp(K.V(-s * .55, -.8, 0), l), j = C0.j.normalize().lerp(K.V(s * .12, -.1, 1), l); kr = Math.max(kr, pegang(K, sd, C, n, j, { tebal: .035, kepal: .2 + .1 * l, ibu: .15, mundur: K.mix(.06, .075, l), siku: [s * 1.2, K.mix(-.3, .25, l), K.mix(-.3, -.6, l)] })); }
+        const C = C0.C.lerp(K.V(s * .265, .065, zLepas(K, sd)), l).add(K.V(s * .1, .05, 0).multiplyScalar(Math.sin(PI * l))), n = C0.n.lerp(K.V(-s * .55, -.8, 0), l), j = C0.j.normalize().lerp(K.V(s * .12, -.1, 1), l); kr = Math.max(kr, pegang(K, sd, C, n, j, { tebal: .035, kepal: .2 + .1 * l, ibu: .15, mundur: K.mix(.06, .075, l), siku: [s * 1.2, K.mix(-.3, .25, l), K.mix(-.3, -.6, l)] })); }
       return { sisa: 0, kurang: kr }; }, { benda: kursi(), ...JOK() }, { putaran: 0 }); };
 
   // ---------- 2. mengguncang bahu teman di kursi sebelah: _a yang mengguncang, _b yang pingsan (62 cm di kirinya). Titik asal sama. 3,2 dtk ----------
