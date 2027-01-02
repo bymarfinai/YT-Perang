@@ -6,3 +6,6 @@ rumah-hancur-eropa @1024
 tembok-roboh-bata @512
 puing-tumpuk @512
 senapan-tripo @512
+tank-menara-tanpa-awak-25 @1024
+jet-serang-tank-terbang-81 @1024
+rudal-lepas-kamera-80 @512

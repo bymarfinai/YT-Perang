@@ -4,7 +4,7 @@
 
 **Jamnya:** waktu sampai tanknya dihancurkan. Di layar tidak ada angka; yang makin cepat detak jantungnya.
 
-**Aturan gambar:** kamera tidak pernah keluar dari tank. Orang luar hanya terlihat di layar dan terdengar lewat radio.
+**Aturan gambar (diubah atas permintaan user, 2 Jan 2027):** sejak layar menyala, kamera boleh keluar ke tempat Cole dan sersan; jet, rudal, dan hantamannya juga diperlihatkan. Robson sendiri tetap hanya melihat lewat layar dan mendengar lewat radio. Tabel adegan di bawah adalah rancangan awal; gambar yang dipakai ada di `motion/episodes/201-robson-left-for-dead/rencana.md`.
 
 ## Naskah
 

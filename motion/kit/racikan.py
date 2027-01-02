@@ -234,5 +234,7 @@ def jantung_makin_rapat(C, a, z, j0=.98, j1=.40, v0=.55, v1=1.15, b=300):  # 201
 def layar_badai(C, a, z, v=1., b=1):  # 201: suara luar lewat layar pengintai: hujan, angin, dan desis gambar
     from cuaca import hujan_deras, angin_badai
     hujan_deras(C, a, z, .42 * v, b); angin_badai(C, a, z, .40 * v, b + 1); C(a, saring(der(z - a, b + 2), 1400, 4200, 1) * .035 * v, 1., 0, 0, 'desis layar')
+def rudal_kena(C, t, serpih=.9, b=210):  # 201: rudal menghantam kendaraan lapis baja, didengar dari luar: ledakan, baja berdentang, dentum tanah, serpihan jatuh selama `serpih` detik
+    C(t, ledak(b, 2.4), .85, -.1, .3, 'RUDAL KENA TANK'); C(t, lonceng_baja(b + 1, 1.1), .7, -.1, .25); C(t, gedebuk(b + 2, 32, .8), .9); C(t + .25, gemericik(serpih, b + 3, 30), .45, .2, .2, 'serpihan jatuh')
 def hantaman_kabin(C, t, v=1., b=25):  # 201: kendaraan lapis baja kena telak, didengar dari dalam: sunyi sesaat, ledakan, baja berdentang, kaca layar pecah, pelat sobek
     C.redam(t - .22, .22, .12); C(t, ledak(b, 2.3), 2.2 * v, -.2, .3, 'HANTAMAN'); C(t, gedebuk(b + 1, 30, .7), 1.9 * v, 0, .35); pantul_dari_dalam(C, t + .03, 1.2 * v, -.3, b + 2); C(t + .05, kaca(b + 3, 1.2), .9 * v, .1, .2, 'kaca layar pecah'); C(t + .25, sobek(.8, b + 4), .7 * v, -.3, .2, 'pelat sobek')

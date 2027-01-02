@@ -1,11 +1,15 @@
-# 201: papan versi Claude (Tahap 2, 2 Jan 2027)
+# 201: papan versi Claude (Revisi 1, 2 Jan 2027)
 
 Rencana per adegan, kamera, dan orang: `rencana.md`. Lanjutannya: `lanjut.md`. Segmen fiksi *The Robson Files*, di luar seri history.
 
-- Aturan naskah: kamera tidak pernah keluar dari tank. Jalan di luar adalah set sendiri (`LUAR`, x 500) yang dirender ke tekstur (`RL`), lalu ditempel di layar penembak. Membesarkan Cole = mempersempit kamera layarnya (`sasaran(t)`), bukan memindahkan kamera utama.
+- Jalan di luar adalah set sendiri (`LUAR`, x 500). Sejak Revisi 1 dipakai dua cara: dirender ke tekstur (`RL`) untuk layar penembak, dan didatangi langsung oleh kamera utama (`LUR` = daftar bidikan luar, `diLuar(t)`, `WL(t)` = jam luar dengan gerak lambatnya). Membesarkan Cole = mempersempit kamera layarnya (`sasaran(t)`), bukan memindahkan kamera utama.
 - Yang dibangun di kode adegan: layar penembak tegak 30 × 44 cm (retak, garis bidik, gangguan gambar), balok dan pelat yang menjepit kaki, pelat roboh di kursi kanan, tombol merah bertutup, lampu radio, pelat langit-langit.
 
 ## Jebakan yang ketemu di sini
+- Aspal basah memantulkan cahaya ledakan jadi garis putih tegak: turunkan `basah` ke .22 di bidikan yang ada ledakannya.
+- Model `rudal-lepas-kamera-80` membawa dudukannya (`r_dudukan*`) dan jetnya membawa roda (`kaki`): sembunyikan dulu.
+- Rudal yang kena jangan langsung dihilangkan (gerbang menghitungnya hilang di dalam layar): teruskan masuk ke badan tank sambil mengecil, di balik bola api.
+- `ikutPeluncur` memotong lengan atas di detik 1,9–2,2 gerak angkat: di sini peluncurnya digeser 10 cm ke atas dan 5 cm ke depan sebentar.
 - Kepala tokoh sekitar 56 cm, sedangkan layar hanya 40 cm di depan mukanya: kamera muka harus dari samping layar (x .30–.38, z 2.8–2.9), bukan dari tempat layarnya.
 - `tekuk(A, maju, miring, puter)`: miring minus = condong ke kiri orangnya (+x).
 - `kt("=you're")` tidak pernah cocok karena tanda petiknya dibuang: tulis `kt('=youre')`.

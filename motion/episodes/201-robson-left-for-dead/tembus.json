@@ -52,5 +52,32 @@
   "benda": "tanpa nama (BoxGeometry #1b1a15, 36)",
   "gerak": "tripo:tarik_kaki_jepit",
   "besar": true
+ },
+ {
+  "kunci": "panggul|lengan atas|aset < meriam-panggul-64|tripo:angkat_peluncur",
+  "no": 10,
+  "adegan": "panggul",
+  "bagian": "lengan atas",
+  "benda": "aset < meriam-panggul-64",
+  "gerak": "tripo:angkat_peluncur",
+  "besar": true
+ },
+ {
+  "kunci": "nyala|lengan bawah|aset < genggam-radio-genggam|tripo:make_a_call_02",
+  "no": 5,
+  "adegan": "nyala",
+  "bagian": "lengan bawah",
+  "benda": "aset < genggam-radio-genggam",
+  "gerak": "tripo:make_a_call_02",
+  "besar": true
+ },
+ {
+  "kunci": "panggul|lengan bawah|aset < meriam-panggul-64|tripo:angkat_peluncur",
+  "no": 10,
+  "adegan": "panggul",
+  "bagian": "lengan bawah",
+  "benda": "aset < meriam-panggul-64",
+  "gerak": "tripo:angkat_peluncur",
+  "besar": true
  }
 ]

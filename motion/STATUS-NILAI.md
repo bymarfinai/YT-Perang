@@ -4,7 +4,7 @@ Dipisah dari `AGENTS.md` (26 Des 2026). **Juri AI dikeluarkan user dari alur (27
 
 | Ep | Nilai juri | Status |
 |---|---|---|
-| 201 | – | **Tahap 2 selesai (2 Jan 2027), menunggu user menilai pratinjau.** Segmen fiksi *The Robson Files* Part 1, di luar seri history. Branch `claude/confident-brahmagupta-rjra4f`: 74 dtk, 14 adegan, kamera tidak pernah keluar dari tank, penonton memilih 1 atau 2 di akhir. Badai dan petir sepanjang cerita (kit `cuaca` yang belum dinilai, atas permintaan user). Suara ElevenLabs (izin user khusus segmen ini). Gerak kelompok 16. Gerbang: GAGAL 0, LEMAH 3 (KAKU di adegan 1 dan 3, adegan 14 cuma kamera yang gerak). Pratinjau: https://claude.ai/artifact/C38ydiLwdphKAxDaFZtR4v (privat). Lanjutannya: `motion/episodes/201-robson-left-for-dead/lanjut.md` |
+| 201 | – | **Revisi 1 selesai (2 Jan 2027), menunggu user menilai pratinjau.** Segmen fiksi *The Robson Files* Part 1, di luar seri history. Branch `claude/confident-brahmagupta-rjra4f`: 79 dtk, 14 adegan, penonton memilih 1 atau 2 di akhir. Revisi atas permintaan user: kamera keluar ke tempat Cole dan sersan, jet dan rudalnya kelihatan, gerak lambat. Badai dan petir sepanjang cerita (kit `cuaca` yang belum dinilai, atas permintaan user). Suara ElevenLabs (izin user khusus segmen ini). Gerbang: GAGAL 0, LEMAH 7 (gerak lambat di kabin cuma 1,1 dtk; tank berhenti mendadak waktu kena; KAKU di 1, 3, 11, 12, 14). Belum ditonton berjalan. Pratinjau: https://claude.ai/artifact/C38ydiLwdphKAxDaFZtR4v (privat). Lanjutannya: `motion/episodes/201-robson-left-for-dead/lanjut.md` |
 | 043 | 9,5 (versi 1:15) | dipotong user sampai adegan 17 (51 dtk), berakhir menggantung; narator sudah serempak; sudah digabung ke `main` |
 | 044 | 9,3 (versi 21 adegan) | dipotong user sampai adegan 18 (59,9 dtk); lengan di adegan hutan sudah dibetulkan; sudah di `main` atas permintaan user |
 | 045 | 9,2 (versi 16 adegan) | dipotong user sampai adegan 15 (66,5 dtk), berakhir menggantung; narator mendahului 0,4 dtk (dibiarkan user); sudah di `main` |
@@ -230,10 +230,11 @@ Pelajaran dari perbandingan GPT vs Claude di 026: `motion/PANDUAN-PAPAN-CERITA.m
 | Revisi 1 (4 LEMAH) | sekitar 15 menit (09:15–09:30 UTC, 31 Des) | 3.147.199 / $2,46 | gambar 3, gerbang 2 (sebagian) | LEMAH 4 → 0 |
 | Jumlah | sekitar 74 menit | 25.413.598 / $19,19 (seluruh sesi, termasuk jeda antar tahap) | – | – |
 
-**201 (74 detik, 14 adegan), diukur 2 Jan 2027:**
+**201 (79 detik sesudah Revisi 1, 14 adegan), diukur 2 Jan 2027:**
 
 | Tahap | Waktu | Ongkos (token / biaya) | Putaran betulkan | Catatan |
 |---|---|---|---|---|
 | 1: rencana sampai bentuk kasar | sekitar 29 menit (02:57–03:26 UTC) | 8.818.587 / $9,52 (tarif API, 90,4% baca ulang, sampai sebelum commit) + ElevenLabs 1.344 kredit (sekitar $0,27) | gambar 2 (batas panduan 2) + 1 koreksi kecil, NEMBUS 5 → 0 | satu sesi, memori diringkas sekali di tengah. Yang memakan putaran: kamera muka terlalu dekat karena layar cuma 40 cm dari kepala, kaca tembus pandang menghapus mata, sol sepatu masuk lantai 3 cm |
 | 2: isi, badai, suara, gerbang, pratinjau | sekitar 44 menit (04:23–05:07 UTC) | 11.879.382 / $8,73 (selisih dari Tahap 1, sampai sebelum commit) | gambar 5, gerbang 2 kali penuh + 1 sebagian (GAGAL 3 → 0) | sesi yang sama, memori diringkas sekali lagi. Yang memakan putaran: kamera di ruang sempit tertutup layar dan palka, raut `sakit` terbaca seperti senyum, titik rusak dari shader petir di kit `cuaca` (dibetulkan di kit-nya), kepala Robson hilang kalau waktu dilompati |
-| Jumlah | sekitar 73 menit | 20.697.969 / $18,25 + ElevenLabs 1.344 kredit | – | – |
+| Revisi 1: kamera keluar, jet, rudal, gerak lambat | sekitar 45 menit (05:10–05:55 UTC) | 11.308.894 / $7,46 (termasuk penutup Tahap 2, sampai sebelum commit) | gerbang 1 penuh (GAGAL 3), 1 sebagian (GAGAL 0) | sesi yang sama, memori diringkas lagi. Yang memakan putaran: pantulan ledakan di aspal basah, kamera akhir kehilangan Cole, kata tertutup suara ledakan dan jet, peluncur memotong lengan |
+| Jumlah | sekitar 118 menit | 32.006.863 / $25,71 + ElevenLabs 1.344 kredit | – | – |
