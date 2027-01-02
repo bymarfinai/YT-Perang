@@ -181,7 +181,7 @@ kain(t, SN || null);                                                            
 - Uji: `TOKOH=4 node tools/tripo/uji-kain.cjs <galeri>` di samping `uji-gerak.cjs`. Di dalam/luar mantel dihitung dari sudut ruang permukaan mantel tertutup, jadi tahan terhadap badan yang duduk atau menekuk. Angka tangan masih ikut naik saat tangan menekan kain (berkacak pinggang), jadi lihat juga gambarnya.
 
 ## Muka
-`engine/muka-tripo.js` (`YTMukaTripo`) menempelkan muka di tulang Head: 14 ekspresi seri (`YTChars.MUKA`), kedip, lirikan, dan mulut bicara. **Gaya yang dipakai: `bulat`** (pilihan user 23 Des 2026, bawaan modul); `seri` dan `3d` hanya cadangan. Tokoh ber-rig berikutnya memakai gaya yang sama.
+`engine/muka-tripo.js` (`YTMukaTripo`) menempelkan muka di tulang Head: 15 ekspresi seri (`YTChars.MUKA`, termasuk `bidik`), kedip, lirikan, dan mulut bicara. **Gaya yang dipakai: `bulat`** (pilihan user 23 Des 2026, bawaan modul); `seri` dan `3d` hanya cadangan. Tokoh ber-rig berikutnya memakai gaya yang sama.
 1. Sekali per tokoh: `node tools/tripo/peta-muka.cjs <tokoh.glb> assets/tokoh/<tokoh>.muka.json` (kulit muka harus polos dan terang).
 2. `const F = YTMukaTripo.pasang(THREE, R, peta)`, lalu tiap frame `F.pose(t, { expr, talk, look })`. `expr` boleh berupa jadwal: `[[0,'neutral'],[1.2,'shock']]`.
 3. Ekspresi bawaan tiap gerak: bagian `muka` di `tools/tripo/preset.json`.
@@ -588,6 +588,37 @@ Paket 6. Resep `tools/tripo/racik/senjata.js`, kelompok galeri `senjata`. Jangan
 - Mantel (4): jangan dipakai untuk gerak duduk (mantel masuk perahu sampai 10,4 cm).
 - Lutut dan paha tokoh tebal masuk 2–5 cm karena tulang koreksi `sendiBantu` menggembungkan lipatan, sedangkan pengangkat tokoh tebal (`siapkanAngkat`) mengukur tanpa tulang itu. Gerak berlutut dan duduk yang sudah jadi stok juga begitu (mis. `terangkat_berlutut` 8,6 cm di tokoh 59). Pakai tokoh berbadan biasa untuk duduk dan berlutut.
 - `__manusiakan` punya pilihan baru `meta.manusia.tebal` (meter): menjauhkan siku dan lengan bawah dari badan untuk tokoh gemuk. Bawaan 0, jadi klip lama tidak berubah; kelompok 14 dan 15 memakai 3 cm.
+
+### Kelompok 16: awak tank dan peluncur (2 Jan 2027, **disetujui user sebagai stok**)
+Diminta episode 201 (*The Robson Files*), boleh dipakai episode lain. Jangan ubah gerak dan raut `bidik` tanpa izin user; pratinjau adegannya tetap harus disetujui sebelum dipasang ke episode. Resep `tools/tripo/racik/tank.js`, kelompok galeri `tank`.
+
+| Gerak | Adegan 201 | Isi |
+|---|---|---|
+| `guncang_bahu_a` / `_b` (3,2 dtk) | 3 | _a mencengkeram bahu kanan teman di kirinya, empat guncangan (0,75–2,6); _b pingsan, kepalanya menyusul guncangan |
+| `duduk_pingsan` (siklus 4 dtk) | 3, 4, 6, 7 dan seterusnya | punggung merosot, kepala di dada miring ke kanan, dua tangan lepas |
+| `jatuh_pingsan` (2,4 dtk) | 2–3 | kepala jatuh ke dada lalu ke samping; akhirnya pose `duduk_pingsan` |
+| `tarik_kaki_jepit` (4,2 dtk) | 4, 13 | dua tangan mencengkeram paha kanan, tarikan di 0,8 / 1,6 / 2,5, menyerah mulai 3,0; telapak kanan diam |
+| `raih_lantai_duduk` (3,8 dtk) | 6, 7 | miring ke kiri, tangan kiri terentang, paling dekat di 2,4–2,9, lalu turun; tangan kanan menahan di paha |
+| `kendali_macet` (4 dtk) | 11 | memutar, tersangkut di 1,4, disentak tiga kali, didorong dengan bahu 3,0–3,6 |
+| `runduk_kaget` (2,4 dtk) | 9 | lutut menekuk, muka menengadah, tangan kanan melindungi kepala; tanpa senapan |
+| `angkat_peluncur` (3,4 dtk) | 10 | membungkuk, memegang dua gagang (0,95), berdiri, peluncur sampai di bahu kanan di 2,45 |
+| `bidik_peluncur` (siklus 4 dtk) | 1, 10, 11, 12, 14 | kuda-kuda membidik; awalnya sama dengan akhir `angkat_peluncur` |
+
+**Letak di `tank-menara-tanpa-awak-25-dalam`** (meter, y ikut lantai ruang awak):
+- Semua klip duduk: titik asal `[0, 0.51, 1.95]`, menghadap +z. `guncang_bahu_b` memakai titik asal yang sama dengan _a (sudah 62 cm di kirinya); klip sendirian untuk orang kedua: `[0.62, 0.51, 1.95]`. Kaki dan tinggi jok sudah benar di klip, jadi jangan ditambah opsi `duduk`.
+- Radio di lantai: pusatnya di `[0.40, 0.54, 2.59]`. Letak lama (z 2,335) terlalu dekat: tangan akan sampai.
+- Kendali: pusat putar `[0, 0.92, 2.49]`, gagang ±11,5 cm. Putaran z-nya mengikuti klip (lihat di bawah).
+- Peluncur `meriam-panggul-64`: letak dan putaran GLB = benda pertama (`titik asal peluncur`). Selama `bidik_peluncur` = tulang `RightArm` + (−0,035; −0,13; +0,135) dalam arah hadap badan.
+- Benda yang bergerak ada di berkas klipnya: `assets/gerak/tripo/<klip>.json`, `benda[i].f` (cari lewat `nama`), 30 per detik, `[x, y, z, qx, qy, qz, qw]` dari titik asal tokoh. Pemutar `motion/kit/tentara.js` belum memasangnya sendiri, jadi salin jalurnya ke adegan.
+
+**Raut `bidik`** (baru, tambahan): mata kiri terpejam, mata kanan di teropong. Raut `wink` lama di tokoh Tripo ternyata tidak menutup mata (dua mata terbuka, setengah tersenyum); jangan dipakai untuk membidik. Muka lama tidak berubah: 320 gambar lama dan baru sama persis.
+
+**Hasil uji:** tokoh 1 dan 3: 10 dari 10 lulus `uji-racik`; sendi aman semua, kedutan paling besar 13,3 (`runduk_kaget`); pantat 1–3 cm di atas jok. Tokoh episode 201 diuji langsung: `awakTank` (63) lulus 7 dari 7 gerak duduk, `gurunModern-1` dan `-4` (443, 446) lulus 3 dari 3 gerak berdiri. Di 9 tokoh uji 39 dari 90 pasangan lulus; yang gagal:
+- **Tokoh beransel** (0, 2, 74): ransel masuk sandaran jok 2,5 cm di hampir semua gerak duduk. Joknya sempit seperti aslinya, jadi awak harus tanpa ransel.
+- **Mantel** (4): mantel masuk jok 3 cm dan kena peluncur 6 cm. Hanya `runduk_kaget` yang aman.
+- **Badan tebal** (59, 66, 99): paha masuk jok 3 cm dan tangan masuk paha 4–7 cm di gerak duduk.
+- `bidik_peluncur` gagal di tokoh 59 dan 74 (muka atau topi kena tabung), `angkat_peluncur` di 59, 74, dan 99.
+- Teropong di `meriam-panggul-64` ada di sisi kanan tabung, padahal kepala penembak di sisi kirinya. Asetnya stok yang sudah disetujui, jadi tidak diubah; hindari sudut dekat yang memperlihatkan mata menempel di teropong.
 
 ### Perbaikan sendi semua gerak racikan (1 Jan 2027, **disetujui user sebagai stok**)
 117 klip kelompok 1–11 diperiksa sendi demi sendi lalu diracik ulang: batas sendi manusia, kedutan, dan kaki geser. Ceritanya sama, posenya yang dibetulkan.

@@ -2,7 +2,7 @@
 
 Dibuat otomatis oleh `motion/tools/pustaka-gerak.py`, jangan diedit tangan. **Pilih gerak dari sini dulu.** Memutar tulang sendiri hanya untuk yang benar-benar tidak ada, dan sebisa mungkin lewat `motion/kit/raih.js`.
 
-Ketemu 27 Des 2026: 039–053 hanya memakai 110 dari 289 gerak yang ada (`tripo:sit` saja 48 kali), lalu tiap episode masih memutar tulang sendiri sekitar 20 kali. Hasilnya gerak kaku dan mirip di semua episode.
+Ketemu 27 Des 2026: 039–053 hanya memakai 110 dari 299 gerak yang ada (`tripo:sit` saja 48 kali), lalu tiap episode masih memutar tulang sendiri sekitar 20 kali. Hasilnya gerak kaku dan mirip di semua episode.
 
 ## Cara memakai
 
@@ -367,6 +367,21 @@ Kaget sambil memegang senapan (`⚔tripo-kaget-*`, disetujui user): `docs/GERAK-
 | `tripo:raih_senapan` | meraih senapan dari tanah lalu siap tembak |  | 1,0 / 0,2 / 0,4 / 1,8 |
 | `tripo:taruh_senapan` | meletakkan senapan di tanah |  | 1,0 / 0,2 / 0,4 / 1,8 |
 | `tripo:timbun_salju` | menimbun salju dengan dua tangan |  | 0,8 / 0,3 / 0,3 / 1,1 |
+
+### Awak tank dan peluncur
+
+| Klip | Gerak | Dipakai | Ruang |
+|---|---|---|---|
+| `tripo:jatuh_pingsan` | duduk lalu jatuh pingsan |  | 0,8 / 0,2 / 0,4 / 1,2 |
+| `tripo:runduk_kaget` | merunduk kaget tanpa senapan |  | 0,6 / 0,2 / 0,5 / 1,8 |
+| `tripo:duduk_pingsan` | duduk terkulai pingsan, ikut terguncang |  | 0,8 / 0,2 / 0,3 / 1,1 |
+| `tripo:kendali_macet` | memaksa kendali meriam yang macet |  | 0,8 / 0,2 / 0,2 / 1,1 |
+| `tripo:guncang_bahu_b` | pingsan di kursi, bahunya diguncang teman |  | 0,8 / 0,2 / 0,3 / 1,1 |
+| `tripo:raih_lantai_duduk` | duduk condong meraih benda di lantai, tidak sampai |  | 0,8 / 0,2 / 0,5 / 1,2 |
+| `tripo:bidik_peluncur` | membidik dengan peluncur roket di bahu |  | 0,4 / 0,3 / 0,3 / 1,7 |
+| `tripo:guncang_bahu_a` | mengguncang bahu teman di kursi sebelah |  | 0,8 / 0,2 / 0,5 / 1,2 |
+| `tripo:tarik_kaki_jepit` | duduk menarik kaki kanan yang terjepit |  | 0,8 / 0,2 / 0,4 / 1,2 |
+| `tripo:angkat_peluncur` | mengangkat peluncur roket dari tanah ke bahu |  | 0,9 / 0,2 / 0,4 / 1,8 |
 
 ### Terlempar dan melompat
 

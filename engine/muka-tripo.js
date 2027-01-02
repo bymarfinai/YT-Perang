@@ -46,7 +46,8 @@
       if (wj.luka) { g.save(); g.lineCap = 'round'; g.lineWidth = 2.6; g.strokeStyle = 'rgba(150,60,50,.75)'; g.beginPath(); g.moveTo(48, 20); g.lineTo(60, 42); g.stroke(); g.restore(); }
     }
     function mataBulat(g, M, look, kedip) {
-      for (const s of [-1, 1]) { const x = s * DX * PX, buka = kedip ? Math.min(M.buka, 1 - kedip) : M.buka, tutup = jepit(1 - buka), lebar = jepit(buka - 1), mt = wj.mata || 1, rx = (19 + 2 * lebar) * mt * (wj.mataX || 1), ry = (23 + 4 * lebar) * mt * (wj.mataY || 1);
+      for (const s of [-1, 1]) { const x = s * DX * PX, buka = (kedip ? Math.min(M.buka, 1 - kedip) : M.buka) * (s > 0 ? 1 - jepit(M.sebelah || 0) : 1), tutup = jepit(1 - buka), lebar = jepit(buka - 1), mt = wj.mata || 1, rx = (19 + 2 * lebar) * mt * (wj.mataX || 1), ry = (23 + 4 * lebar) * mt * (wj.mataY || 1);
+        if (s > 0 && M.sebelah > .5 && tutup > .75 && M.buka * (1 - kedip) > .25) { const r = jepit((tutup - .75) / .25); g.save(); g.lineCap = 'round'; g.lineWidth = 7; g.strokeStyle = INK; g.beginPath(); g.moveTo(x - 19, 5); g.quadraticCurveTo(x, 5 + 7 * r, x + 20, 1); g.stroke(); g.lineWidth = 3; g.globalAlpha = .55 * r; g.beginPath(); g.moveTo(x + 24, -7); g.lineTo(x + 31, -11); g.moveTo(x + 25, 2); g.lineTo(x + 33, 3); g.stroke(); g.restore(); continue; }   // membidik: mata kiri terpejam, kerut kecil di ujungnya
         if (tutup > .75 || M.jepit > .5 || M.pusing > .5) continue;
         const lid = M.lid * .8 + (1 - M.lid * .8) * tutup / .8, y = -ry + lid * ry * 2, el = () => { g.beginPath(); g.ellipse(x, 0, rx, ry, 0, 0, 7); }, garis = () => { g.moveTo(x - rx - 6, y - s * M.tilt * .7); g.quadraticCurveTo(x, y - 6 * (1 - tutup), x + rx + 6, y + s * M.tilt * .7); };
         g.save(); el(); g.clip(); g.beginPath(); garis(); g.lineTo(x + rx + 8, ry + 9); g.lineTo(x - rx - 8, ry + 9); g.closePath(); g.clip();
@@ -109,7 +110,7 @@
       if (!Array.isArray(ex)) return { ...(MUKA[ex] || MUKA.neutral) };
       let i = 0; while (i < ex.length - 1 && t >= ex[i + 1][0]) i++; const B = MUKA[ex[i][1]] || MUKA.neutral; if (!i) return { ...B }; const A = MUKA[ex[i - 1][1]] || MUKA.neutral, u = t - ex[i][0], o = {};
       for (const q in B) { if (hidup && /sudut|mw|bulat|gigi|ombak/.test(q)) { o[q] = A[q] + (B[q] - A[q]) * hl((u - .03) / .1); continue; }   /* bentuk mulut siap dulu, baru terbuka: biasa ke kaget tidak lewat muka nyengir */
-        const tunda = /buka|lid|tilt|lengk|jepit|pusing/.test(q) ? 0 : /^b[io]$/.test(q) ? .04 : .08; o[q] = A[q] + (B[q] - A[q]) * (hidup && /^b[io]$|^mo$/.test(q) ? lenting((u - tunda) / .3) : hl((u - tunda) / .2)); } if (o.mo < 0) o.mo = 0; return o;
+        const tunda = /buka|lid|tilt|lengk|jepit|pusing|sebelah/.test(q) ? 0 : /^b[io]$/.test(q) ? .04 : .08; o[q] = A[q] + (B[q] - A[q]) * (hidup && /^b[io]$|^mo$/.test(q) ? lenting((u - tunda) / .3) : hl((u - tunda) / .2)); } if (o.mo < 0) o.mo = 0; return o;
     }
     function pose(t, st = {}) {
       const M = ekspresi(t, st.expr || 'neutral'), n1 = Math.sin(t * 1.7 + benih) * .5 + Math.sin(t * .63) * .5, kuat = Math.min(1, M.gigi + M.mo / 40), nf = Math.sin(t * 7.3) * .5 + Math.sin(t * 3.1) * .5;
@@ -170,7 +171,7 @@
     }
 
     function pose3D(M, look, kedip) {
-      for (const e of mata) { const buka = jepit(M.buka, 0, 2) * (1 - kedip) * (1 - jepit(M.jepit)), lebar = jepit(buka - 1), tutup = jepit(1 - buka), lid = M.lid + (1 - M.lid) * tutup;
+      for (const e of mata) { const buka = jepit(M.buka, 0, 2) * (e.s > 0 ? 1 - jepit(M.sebelah || 0) : 1) * (1 - kedip) * (1 - jepit(M.jepit)), lebar = jepit(buka - 1), tutup = jepit(1 - buka), lid = M.lid + (1 - M.lid) * tutup;
         const at = -.95 + lid * 1.05 - lebar * .25 + tutup * .12, bw = .72 - tutup * .55 + lebar * .2 - .15 * jepit(M.jepit), temu = -.45 * M.lengk, wl = Math.abs(M.lengk) * tutup, ca = (a, b) => a + (b - a) * wl;   // terpejam: garis temu kelopak naik (tertawa ∩) atau turun (menangis ∪)
         e.atas.rotation.set(ca(at, temu + .02), 0, -e.s * M.tilt * .042); e.bawah.rotation.set(ca(bw, temu), 0, e.s * M.tilt * .012); e.P.rotation.set(.04, look * .42 - e.s * .1, 0); e.P.scale.setScalar(1);
         const bi = -M.bi / PX, bo = -M.bo / PX, y = YA + .1 + (bi + bo) / 2 + lebar * .4, x = e.s * (DX + .2), n = normal(x, Math.min(y, y1 - 1)); e.alis.position.set(x, y, zPada(x, Math.min(y, y1 - 1))).addScaledVector(n, .75);
