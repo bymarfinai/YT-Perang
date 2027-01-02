@@ -196,7 +196,7 @@ const lc = (a, b, k) => a.map((x, i) => lerp(x, b[i], k));
 const lr = K => rel(K.map(([t, p, q, f]) => [t, [p[0] + OX, p[1], p[2]], [q[0] + OX, q[1], q[2]], f]));
 const BIDIKAN = [
   [0, rel([[0, [.26, 1.30, 2.86], [.02, 1.26, 2.06], 46], [1.95, [.33, 1.33, 2.90], [.01, 1.27, 2.06], 50]])],
-  [LUR[0][0], lr([[LUR[0][0], [.30, 1.98, 13.3], [-.16, 1.38, 4], 50], [LUR[0][0] + 1.6, [.42, 1.84, 12.7], [-.14, 1.36, 3], 47], [T.hantam, [.84, 1.52, 9.6], [-.10, 1.34, 2], 42]])],
+  [kt('=and', 0) - .1, RK.mataPelaku({a: 1.9, b: T.hantam, kepala: [.02, 1.28, 2.20], lihat: LYc, fov: [56, 48]})],
   [T.hantam, rel([[T.hantam, [.34, 1.36, 3.12], [.27, 1.20, 2.0], 78], [JT, [.33, 1.35, 3.04], [.26, 1.19, 2.0], 76]])],
   [JT, t => { const J = jetDi(t), k = sst(JT, RDL, t), m = sst(LPS + .1, RDL, t), fi = lerp(.55, 2.75, k), rr = lerp(27, 21, k), P = J.clone().add(V3(rr * Math.sin(fi), lerp(-2.5, 6.5, k), -rr * Math.cos(fi))), Q = J.clone().add(V3(0, 1.6, 0)).lerp(rudDi(t).lerp(SKN, .45), m * .75); return {p: P.toArray(), s: Q.toArray(), fov: lerp(58, 54, k)}; }],
   [RDL, t => { const u = E.io(seg(t, RDL - .25, KNA + .1)), a = lerp(-.35, 2.72, u), R = rudDi(t), sm = V3(0, 1, 0).cross(ARR).normalize(), up = ARR.clone().cross(sm), r = 5.2 + 2.6 * Math.sin(PI * clamp(u * 1.1)), P = R.clone().addScaledVector(ARR, Math.cos(a) * r).addScaledVector(sm, -Math.sin(a) * r * .62).addScaledVector(up, lerp(.35, 1.15, u)); return {p: P.toArray(), s: R.clone().addScaledVector(ARR, lerp(-.3, 7, sst(.55, 1, u))).toArray(), fov: lerp(46, 56, u)}; }],
@@ -435,7 +435,7 @@ const FONT = {judul: 'Gloock', sub: 'Schibsted Grotesk'};
 const BUL = kt('=hit') + .05, BUM = T.guncang - 1.95, SL = {a: BUM + .32, b: T.guncang - .25, v: .17};   // BUL: rudal kena, dilihat dari luar, tepat di kata "hit"; BUM: saat yang sama dari dalam, sesudah "hard."
 const JT = T.hantam + 1.0, LPS = kt('=ago') + .42, RDL = LPS + .72, KNA = kt('=something') - .1, DLB = BUM - .06, KEL = kt('=and', 3) - .1, COL = kt('=robson', 1) - .2, JWB = kt('=im', 0) - .12, TNJ = kt('=blow', 1) - .12, LWT = kt('=alive', 0) + .28, DOI = kt('=do', 0) - .18, HDP = kt('=launcher') + .75, MUK = kt('=and', 8) - .15, TLT = kt('=and', 10) - .1, AKR = kt('=so', 4) - .35;
 /* bidikan di luar tank: [mulai, selesai, nama] */
-const LUR = [[kt('=and', 0) - .1, T.hantam, 'depan'], [JT, RDL, 'jet'], [RDL, KNA, 'rudal'], [KNA, DLB, 'kena'], [KEL, T.radio, 'mereka'], [COL, JWB, 'cole'], [T.perintah, TNJ, 'sersan'], [TNJ, T.dengar, 'tunjuk'], [T.dengar, LWT, 'bantah'], [LWT, DOI, 'lewat'], [T.panggul, HDP, 'angkat'], [HDP, T.macet, 'hadap'], [T.pilih, AKR, 'bidik']];   // sesudah kendali macet kamera terkunci di dalam; keluar sekali saja, waktu Cole membidik
+const LUR = [[JT, RDL, 'jet'], [RDL, KNA, 'rudal'], [KNA, DLB, 'kena'], [KEL, T.radio, 'mereka'], [COL, JWB, 'cole'], [T.perintah, TNJ, 'sersan'], [TNJ, T.dengar, 'tunjuk'], [T.dengar, LWT, 'bantah'], [LWT, DOI, 'lewat'], [T.panggul, HDP, 'angkat'], [HDP, T.macet, 'hadap'], [T.pilih, AKR, 'bidik']];   // sesudah kendali macet kamera terkunci di dalam; keluar sekali saja, waktu Cole membidik
 const diLuar = t => { for (const [a, b, n] of LUR) if (t >= a && t < b) return n; return null; };
 const KIL = kt('=but', 2) - .10, TK = kt('=and', 2) - .05, TB = kt('=but', 3) - .15, TS = kt('=and', 7) - .05;   // kaki ditarik; radio di genangan; layar dengan garis bidik
 /* petir: [detik, km, arah]. Satu jadwal untuk jalan di luar, celah di atap, dan guntur di sfx.py */

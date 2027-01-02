@@ -14,7 +14,7 @@ perintah, dengar, panggul, macet, tombol, besi, pilih = kt('then', 1) - .15, kt(
 # detik yang sama dengan scene: jet mulai, rudal lepas, rudal dari dekat, kena dari luar, dentum dari dalam
 JT, LPS, KNA, BUL, BUM = hantam + 1.0, kt('ago') + .42, kt('something') - .1, kt('hit') + .05, guncang - 1.95; RDL = LPS + .72; DLB = BUM - .06; SLz = guncang - .25; tarik_ = _a(2) - .05; tb = kt('but', 3) - .15
 KEL, COL, JWB, LWT, DOI, AKR, TLT, MUK = _a(3) - .1, kt('robson', 1) - .2, kt('im', 0) - .12, kt('alive', 0) + .28, kt('do', 0) - .18, kt('so', 4) - .35, _a(10) - .1, _a(8) - .15
-LUR = [(_a(0) - .1, hantam), (JT, DLB), (KEL, radio), (COL, JWB), (perintah, DOI), (panggul, macet), (pilih, AKR)]   # bidikan di luar tank
+LUR = [(JT, DLB), (KEL, radio), (COL, JWB), (perintah, DOI), (panggul, macet), (pilih, AKR)]   # bidikan di luar tank
 def _potong(a, z):   # bagi a..z jadi potongan (awal, akhir, di luar?)
     T = sorted({a, z} | {x for q in LUR for x in q if a < x < z}); return [(x, y, any(p - .01 <= x and y <= q + .01 for p, q in LUR)) for x, y in zip(T, T[1:]) if y - x > .05]
 def dalam(a, z, v=1., b=1):   # hujan di baja waktu di dalam, hujan terbuka waktu kameranya di jalan
@@ -25,7 +25,7 @@ def api(a, z, v=1., b=1): C(a, tutup(saring(coklat(z - a, b, 900) * lambat(z - a
 # 1 mata: sunyi yang mendengung, tarikan napas, lalu orang membidik
 dalam(0, hantam, .8, 10); C(0, gedebuk(11, 40, .5), 1.2, 0, .3, 'pembuka'); C(0, tutup(saring(nada(2900, 2.2), 2000, 4000) * np.linspace(1, 0, N(2.2)) ** 2, .05, .4), .05, 0, 0, 'telinga berdenging'); tetes_air(C, .1, 3.3, .5, .2, 12, .55); guntur_teredam(C, .42, .5, .95, .2, 13)
 C(.44, tarik_napas(14, .9), 1.0, 0, .05, 'terkejut'); [C(1.0 + .78 * i, jantung(15 + i), .9) for i in range(3)]
-C(3.3, saring(der(.35, 16), 900, 6000, 1) * turun(.35, .16), .22, 0, .05, 'layar berkedip'); layar_badai(C, 3.3, hantam, .7, 17); guntur_teredam(C, kt('blow') + .08, .28, 1.4, .1, 18, 2600); guntur_teredam(C, kt('it'), .3, 1.1, -.2, 19, 2200)
+C(_a(0) - .08, saring(der(.35, 16), 900, 6000, 1) * turun(.35, .16), .22, 0, .05, 'layar berkedip'); layar_badai(C, _a(0) + .1, hantam, .7, 17); guntur_teredam(C, kt('blow') + .08, .28, 1.4, .1, 18, 2600); guntur_teredam(C, kt('it'), .3, 1.1, -.2, 19, 2200)
 # 2 hantam: kabin tenang dan terang, lalu BUM
 C(hantam, mesin(JT - hantam, 20), .30, 0, .1, 'mesin tank'); C(hantam, saring(der(JT - hantam, 21), 400, 2400, 1), .035); C(hantam + .9, derit_engsel(.4, 22, 150), .35, .1, .1, 'kendali'); [sakelar(C, hantam + 1.3 + .8 * i, .35, -.2, 23 + i) for i in range(2)]
 # jet menukik, rudalnya lepas dan menyala, terbang dalam gerak lambat, lalu kena
@@ -63,12 +63,12 @@ waktu_melambat(C, kt('now') - .5, .9, 220)
 AK = kt('do', 2) + 1.45; layar_badai(C, AKR, TOTAL - 1.0, .7, 160); dalam(pilih, TOTAL - 1.0, .8, 161); guntur_teredam(C, kt('aiming') + .25, .35, 1.3, .2, 162, 2600); C(pilih, tutup(nada(46, AK - pilih) * np.linspace(.1, 1, N(AK - pilih)) ** 2, .3, .05), .55, 0, .2, 'tegang'); detak(C, kt('do', 2) + .1, AK, .35)
 guntur_teredam(C, AK, .22, 1.9, 0, 163, 4000); C(AK + .9, tarik_napas(164, .7), .9, 0, .05, 'napas terakhir'); C(AK + 1.35, denting(165, (1500, 2600), .03), .7, 0, .1, 'klik')
 # kabin yang terbakar dan hancur: api di balik sobekan dinding, kabel korslet, puing rontok (detik yang sama dengan GTR dan percikan di scene)
-for a, b, l in _potong(guncang, TOTAL - 1.0) + [(0, _a(0) - .1, False)]:
+for a, b, l in _potong(guncang, TOTAL - 1.0) + [(0, hantam, False)]:
     if not l and b - a > .5: C(a, tutup(saring(_suara.api(b - a, int(a * 7) + 400, .7), 150, 3800), .15, .15), .20, .2, .12, 'api di dalam kabin')
 for i, x in enumerate((.5, 1.5, guncang + .5, guncang + 2.4, kaki + .9, radio + 1, besi + 2.6)):
     if not any(p <= x < q for p, q in LUR): korsleting(C, x, .34, -.3, 420 + 5 * i)
 debu_rontok(C, guncang + .55, .4, .1, 460); debu_rontok(C, DOI + .1, .6, 0, 463); debu_rontok(C, besi + 2.75, .35, -.1, 466)
-for a, b in LUR[:1] + LUR[2:]: api(a, min(b, TOTAL), .18, int(a * 3) + 300)
+for a, b in LUR[1:]: api(a, min(b, TOTAL), .18, int(a * 3) + 300)
 _g = lambda t: t + 2.6 * (t > 8.33) + 1.1 * (t > 44.0) + 1.5 * (t > 69.55)   # detik sebelum tiga jeda disisipkan
 for a, l, k in [(41.0, .35, .35), (47.85, .5, .45), (15.85, .3, .5), (48.75, .25, .6), (17.15, .2, .6)]: C.redam(_g(a), l, k)   # kata pendek yang kalah dari efek
 for a, l, k in [(BUL + .16, .5, .28), (40.05, .45, .5), (53.75, .25, .5), (51.55, .6, .5), (52.45, .3, .5), (45.10, .3, .5), (69.65, .5, .6), (18.45, .3, .6), (40.65, .6, .6)]: C.redam(a, l, k)
