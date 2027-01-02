@@ -4,7 +4,7 @@ const r = (f, fn, o = {}, bahan = [], info) => [f, '__racik.' + fn, o, bahan, in
 const Pk = (k, f, ok = true) => (nama, catatan) => ({ k, nama, catatan: catatan + ' Racikan tanpa kredit (racik/' + f + '), ' + (ok ? 'disetujui user (' + (ok === true ? '27 Des 2026' : ok) + ').' : 'belum disetujui user.') });   // ok: kelompok 1–7 disetujui 27 Des 2026
 const P = Pk('lokomosi', 'pindah.js'), PD = Pk('diam', 'duduk.js'), PS = Pk('sosial', 'dua.js'), PB = Pk('benda', 'benda.js'), PK = Pk('kendaraan', 'kendaraan.js'), PN = Pk('ngobrol', 'ngobrol.js'), PJ = Pk('kerja', 'kerja.js'), P8 = Pk('naskah', 'tolong.js'), P9 = Pk('usung', 'usung.js', '31 Des 2026'), P10 = Pk('rebah', 'rebah.js', '31 Des 2026'), P11 = Pk('parasut', 'parasut.js', '31 Des 2026');
 const PH = Pk('hempas', 'hempas.js', false);
-const P14 = Pk('kapal', 'kapal.js', '1 Jan 2027'), P15 = Pk('senjata', 'senjata.js', '1 Jan 2027'), P16 = Pk('tank', 'tank.js', false);
+const P14 = Pk('kapal', 'kapal.js', '1 Jan 2027'), P15 = Pk('senjata', 'senjata.js', '1 Jan 2027'), P16 = Pk('tank', 'tank.js', '2 Jan 2027');
 module.exports = {
   jalan_mundur: r('pindah.js', 'mundur', {}, [], P('jalan mundur', 'Melangkah mundur 32 cm per langkah, bola kaki mendarat dulu, lengan berayun kecil. Berulang di tempat, laju di `laju`.')),
   geser_kiri: r('pindah.js', 'samping', { arah: 'kiri' }, [], P('melangkah ke samping kiri', 'Kaki kiri menjauh 28 cm, kaki kanan menyusul (1 dtk per langkah). Berulang di tempat, laju di `laju` (m per klip).')),

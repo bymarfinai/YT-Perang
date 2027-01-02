@@ -589,8 +589,8 @@ Paket 6. Resep `tools/tripo/racik/senjata.js`, kelompok galeri `senjata`. Jangan
 - Lutut dan paha tokoh tebal masuk 2–5 cm karena tulang koreksi `sendiBantu` menggembungkan lipatan, sedangkan pengangkat tokoh tebal (`siapkanAngkat`) mengukur tanpa tulang itu. Gerak berlutut dan duduk yang sudah jadi stok juga begitu (mis. `terangkat_berlutut` 8,6 cm di tokoh 59). Pakai tokoh berbadan biasa untuk duduk dan berlutut.
 - `__manusiakan` punya pilihan baru `meta.manusia.tebal` (meter): menjauhkan siku dan lengan bawah dari badan untuk tokoh gemuk. Bawaan 0, jadi klip lama tidak berubah; kelompok 14 dan 15 memakai 3 cm.
 
-### Kelompok 16: awak tank dan peluncur (2 Jan 2027, belum disetujui user)
-Diminta episode 201 (*The Robson Files*), dipakai bebas di episode lain sesudah disetujui. Resep `tools/tripo/racik/tank.js`, kelompok galeri `tank`.
+### Kelompok 16: awak tank dan peluncur (2 Jan 2027, **disetujui user sebagai stok**)
+Diminta episode 201 (*The Robson Files*), boleh dipakai episode lain. Jangan ubah gerak dan raut `bidik` tanpa izin user; pratinjau adegannya tetap harus disetujui sebelum dipasang ke episode. Resep `tools/tripo/racik/tank.js`, kelompok galeri `tank`.
 
 | Gerak | Adegan 201 | Isi |
 |---|---|---|
