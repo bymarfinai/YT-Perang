@@ -216,9 +216,10 @@
   //   bi, bo   alis: turun-naik ujung dalam / luar (px)          buka   mata: 0 terpejam · 1 biasa · 2 terbelalak
   //   lid,tilt kelopak atas: turun 0..1, miring                  lengk  lengkung mata terpejam: +1 ∩ (tertawa) · 0 kedip · −1 sedih
   //   jepit    0..1 mata meringis (> <)                          pusing 0..1 spiral · air 0..1 air mata
+  //   sebelah  0..1 mata kirinya saja yang terpejam (membidik)
   //   mw       setengah lebar mulut · sudut: + senyum, − cemberut · mo bukaan (px) · gigi 0..1 gigi terkatup · ombak 0..1 · bulat 0..1
   const MUKA = {
-    neutral: { bi: 0, bo: 0, buka: 1, lid: .25, tilt: 0, lengk: 0, jepit: 0, pusing: 0, air: 0, mw: 22, sudut: .8, mo: 0, gigi: 0, ombak: 0, bulat: 0 },
+    neutral: { bi: 0, bo: 0, buka: 1, lid: .25, tilt: 0, lengk: 0, jepit: 0, pusing: 0, air: 0, mw: 22, sudut: .8, mo: 0, gigi: 0, ombak: 0, bulat: 0, sebelah: 0 },
     smirk: { bi: 4, bo: -6, lid: .5, tilt: -3, mw: 26, sudut: 1.1, mo: 9 }, grin: { bi: -4, bo: -6, lid: .3, mw: 34, sudut: 1.2, mo: 24 },
     deadpan: { bi: 3, bo: 3, lid: .62, sudut: 0 }, shock: { bi: -16, bo: -12, buka: 2, lid: 0, mw: 12, sudut: 0, mo: 30, bulat: 1 },
     worried: { bi: -12, bo: 4, lid: .2, tilt: 7, sudut: 0, ombak: 1 }, stern: { bi: 10, bo: -6, lid: .45, tilt: -8, sudut: -.55 },
@@ -226,14 +227,15 @@
     dizzy: { bi: -6, bo: -6, buka: 1, pusing: 1, sudut: 0, ombak: 1 },
     tegang: { bi: 11, bo: -5, lid: .5, tilt: -9, mw: 27, sudut: -.15, mo: 17, gigi: 1 }, teriak: { bi: 13, bo: -8, lid: .42, tilt: -10, mw: 28, sudut: -.3, mo: 30 },
     tawa: { bi: -6, bo: -10, buka: 0, lengk: 1, mw: 36, sudut: 1.2, mo: 32 }, tangis: { bi: -13, bo: 7, buka: 0, lengk: -1, air: 1, mw: 26, sudut: -1.5, mo: 15 },
-    sakit: { bi: 10, bo: -1, buka: 0, jepit: 1, mw: 27, sudut: -.15, mo: 17, gigi: 1 }, takut: { bi: -15, bo: 3, buka: 1.85, lid: 0, sudut: 0, ombak: 1 } };
+    sakit: { bi: 10, bo: -1, buka: 0, jepit: 1, mw: 27, sudut: -.15, mo: 17, gigi: 1 }, takut: { bi: -15, bo: 3, buka: 1.85, lid: 0, sudut: 0, ombak: 1 },
+    bidik: { bi: 7, bo: -2, lid: .34, tilt: -5, mw: 21, sudut: -.35, sebelah: 1 } };   // membidik: mata kirinya terpejam, mata kanan di teropong
   for (const k in MUKA) MUKA[k] = { ...MUKA.neutral, ...MUKA[k] };
   // campur dua ekspresi (k: 0 = a, 1 = b); tambahan: talk (bukaan mulut bicara)
   function mukaMix(a, b, k) { const A = MUKA[a] || MUKA.neutral, B = MUKA[b] || MUKA.neutral, o = {}; for (const q in A) o[q] = A[q] + (B[q] - A[q]) * k; return o; }
   function eyesP(g, cx, ey, w, s) {
     const M = s.muka, dx = .2 * w, lk = (s.look || 0) * 5, cl01 = x => Math.max(0, Math.min(1, x));
-    const buka = s.blink && M.buka < 1.5 ? 0 : M.buka, lebar = cl01(buka - 1), tutup = cl01(1 - buka);
-    [-1, 1].forEach(k => { const ex = cx + k * dx; g.lineCap = 'round'; g.lineJoin = 'round';
+    const buka0 = s.blink && M.buka < 1.5 ? 0 : M.buka;
+    [-1, 1].forEach(k => { const buka = k > 0 ? buka0 * (1 - cl01(M.sebelah || 0)) : buka0, lebar = cl01(buka - 1), tutup = cl01(1 - buka), ex = cx + k * dx; g.lineCap = 'round'; g.lineJoin = 'round';
       const aSp = cl01(M.pusing), aJp = cl01(M.jepit) * (s.blink ? 0 : 1), aMata = (1 - aSp) * (1 - aJp);
       if (aMata > .02) { g.save(); g.globalAlpha = aMata;
         if (tutup < .6) {

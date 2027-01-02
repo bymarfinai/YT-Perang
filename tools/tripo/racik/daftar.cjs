@@ -4,7 +4,7 @@ const r = (f, fn, o = {}, bahan = [], info) => [f, '__racik.' + fn, o, bahan, in
 const Pk = (k, f, ok = true) => (nama, catatan) => ({ k, nama, catatan: catatan + ' Racikan tanpa kredit (racik/' + f + '), ' + (ok ? 'disetujui user (' + (ok === true ? '27 Des 2026' : ok) + ').' : 'belum disetujui user.') });   // ok: kelompok 1–7 disetujui 27 Des 2026
 const P = Pk('lokomosi', 'pindah.js'), PD = Pk('diam', 'duduk.js'), PS = Pk('sosial', 'dua.js'), PB = Pk('benda', 'benda.js'), PK = Pk('kendaraan', 'kendaraan.js'), PN = Pk('ngobrol', 'ngobrol.js'), PJ = Pk('kerja', 'kerja.js'), P8 = Pk('naskah', 'tolong.js'), P9 = Pk('usung', 'usung.js', '31 Des 2026'), P10 = Pk('rebah', 'rebah.js', '31 Des 2026'), P11 = Pk('parasut', 'parasut.js', '31 Des 2026');
 const PH = Pk('hempas', 'hempas.js', false);
-const P14 = Pk('kapal', 'kapal.js', '1 Jan 2027'), P15 = Pk('senjata', 'senjata.js', '1 Jan 2027');
+const P14 = Pk('kapal', 'kapal.js', '1 Jan 2027'), P15 = Pk('senjata', 'senjata.js', '1 Jan 2027'), P16 = Pk('tank', 'tank.js', false);
 module.exports = {
   jalan_mundur: r('pindah.js', 'mundur', {}, [], P('jalan mundur', 'Melangkah mundur 32 cm per langkah, bola kaki mendarat dulu, lengan berayun kecil. Berulang di tempat, laju di `laju`.')),
   geser_kiri: r('pindah.js', 'samping', { arah: 'kiri' }, [], P('melangkah ke samping kiri', 'Kaki kiri menjauh 28 cm, kaki kanan menyusul (1 dtk per langkah). Berulang di tempat, laju di `laju` (m per klip).')),
@@ -155,4 +155,15 @@ module.exports = {
   raih_senapan: r('senjata.js', 'raihSenapan', {}, [], P15('meraih senapan dari tanah lalu siap tembak', 'Jongkok, dua tangan mengambil senapan, tegak, laras langsung naik. 2,8 dtk; senapan ada di klip.')),
   taruh_senapan: r('senjata.js', 'taruhSenapan', {}, [], P15('meletakkan senapan di tanah', 'Jongkok pelan, dua tangan meletakkan senapan, tegak dengan tangan kosong. 3,6 dtk; senapan ada di klip.')),
   timbun_salju: r('senjata.js', 'timbunSalju', {}, [], P15('menimbun salju dengan dua tangan', 'Berlutut, dua tangan mengeruk salju lalu menekannya ke hidung pesawat. Berulang 2 dtk.')),
+  // kelompok 16: awak tank dan peluncur (diminta episode 201)
+  guncang_bahu_a: r('tank.js', 'guncangBahu', { peran: 'a' }, [], P16('mengguncang bahu teman di kursi sebelah', 'Duduk rendah, tangan kiri mencengkeram bahu teman di kirinya, empat guncangan. 3,2 dtk; pasangan guncang_bahu_b.')),
+  guncang_bahu_b: r('tank.js', 'guncangBahu', { peran: 'b' }, [], P16('pingsan di kursi, bahunya diguncang teman', 'Pasangan guncang_bahu_a, 62 cm di kirinya; kepala menyusul guncangan. 3,2 dtk, awal dan akhirnya pose duduk_pingsan.')),
+  duduk_pingsan: r('tank.js', 'dudukPingsan', {}, [], P16('duduk terkulai pingsan, ikut terguncang', 'Punggung merosot, kepala di dada miring ke samping, dua tangan lepas. Berulang 4 dtk.')),
+  jatuh_pingsan: r('tank.js', 'jatuhPingsan', {}, [], P16('duduk lalu jatuh pingsan', 'Kepala jatuh ke dada lalu ke samping, tangan merosot dari paha. 2,4 dtk, akhirnya pose duduk_pingsan.')),
+  tarik_kaki_jepit: r('tank.js', 'tarikKakiJepit', {}, [], P16('duduk menarik kaki kanan yang terjepit', 'Dua tangan mencengkeram paha kanan, tiga tarikan ke belakang, lalu menyerah. 4,2 dtk; telapak kanan tidak bergerak.')),
+  raih_lantai_duduk: r('tank.js', 'raihLantaiDuduk', {}, [], P16('duduk condong meraih benda di lantai, tidak sampai', 'Badan miring ke kiri, tangan kiri terentang penuh, tangan kanan menahan kursi. 3,8 dtk; radio ada di klip.')),
+  kendali_macet: r('tank.js', 'kendaliMacet', {}, [], P16('memaksa kendali meriam yang macet', 'Dua tangan memutar kendali, tersangkut, disentak, lalu didorong dengan bahu. 4 dtk; kendali ada di klip.')),
+  runduk_kaget: r('tank.js', 'rundukKaget', {}, [], P16('merunduk kaget tanpa senapan', 'Lutut menekuk, muka menengadah, tangan kanan melindungi kepala. 2,4 dtk.')),
+  angkat_peluncur: r('tank.js', 'angkatPeluncur', {}, [], P16('mengangkat peluncur roket dari tanah ke bahu', 'Membungkuk, memegang dua gagangnya, berdiri, lalu peluncur naik ke bahu kanan. 3,4 dtk, akhirnya pose bidik_peluncur; peluncur ada di klip.')),
+  bidik_peluncur: r('tank.js', 'bidikPeluncur', {}, [], P16('membidik dengan peluncur roket di bahu', 'Kuda-kuda, badan menyerong, kepala menghadap sasaran. Berulang 4 dtk; peluncur ada di klip.')),
 };
