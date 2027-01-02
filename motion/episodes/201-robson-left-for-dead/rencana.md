@@ -1,6 +1,6 @@
 # 201 · The Robson Files, Part 1: Left for Dead · rencana
 
-Naskah: `docs/segmen-baru/ROBSON-01.md` (fiksi). Suara ElevenLabs 75,6 detik (tiga jeda hening disisipkan 2 Jan 2027, suaranya tetap); video 79 detik. **Revisi 1 (permintaan user, 2 Jan 2027): kamera boleh keluar dari tank.** Sekitar separuh video sekarang di luar: jet, rudal, hantamannya, Cole, dan sersan kelihatan langsung, bukan hanya lewat layar.
+Naskah: `docs/segmen-baru/ROBSON-01.md` (fiksi). Suara ElevenLabs 75,6 detik (tiga jeda hening disisipkan 2 Jan 2027, suaranya tetap); video 79 detik. **Revisi 1 (permintaan user, 2 Jan 2027): kamera boleh keluar dari tank.** Sekitar separuh video sekarang di luar: jet, rudal, hantamannya, Cole, dan sersan kelihatan langsung, bukan hanya lewat layar. **Revisi 2 (permintaan user, hari yang sama): sesudah rudal kena, kabinnya hancur dan hangus, awaknya kotor dan bajunya sobek; sebelum kena tetap bersih.**
 
 - **benda pengikat**: layar penembak yang retak, berpasangan dengan lampu radio. Layar berkedip di adegan 1, mati kena hantaman (2), menyala lagi (5), isinya makin dekat ke Cole (8–12), penuh Cole yang membidik di 14. Lampu radio ada di 6, 7, 13, 14.
 - **gambar pertama ↔ gambar terakhir**: mata Robson terbuka lalu Cole membidik tanknya dari belakang bahu ↔ Cole dari sudut bahu yang sama dalam gerak lambat, lalu muka Robson di balik kaca layar.

@@ -62,7 +62,7 @@ PUF.awal(); … CUACA.atur(t, {...RS.pakai(nama).cuaca});               // TIAP 
 CUACA.atur(t, {hujan: .8, petir: [[6.35, .55, 2.7]], angin: [5, 2]});  // petir = [detik, km, arah]
 ```
 `badai` laut mengamuk · `debu` .2 tipis, 1 badai · `tembok` dinding pasir datang · `atap` daerah kering · `geser` hujan menyongsong kendaraan · `CUACA.kaca` tetes di kaca · `CUACA.hempas` ombak pecah di haluan. Bunyi: `from cuaca import *`, `petir(C, 6.35, .55)` dengan detik dan km yang sama. Contoh: `motion/resep/uji-cuaca.src`.
-Air masuk ruang: kit `bocor` (`genangan(induk)`, `atapBocor(induk, {celah, atap, lantai, titik}).atur(w, {deras, y})`). Peluncur roket dan kendali macet: kit `peluncur` (`ikutPeluncur(PLC, A, u, ry)`, `sudutKendali(u)`). Asal 201, belum dinilai user.
+Air masuk ruang: kit `bocor` (`genangan(induk)`, `atapBocor(induk, {celah, atap, lantai, titik}).atur(w, {deras, y})`). Peluncur roket dan kendali macet: kit `peluncur` (`ikutPeluncur(PLC, A, u, ry)`, `sudutKendali(u)`). Ruang dan orang sesudah ledakan: kit `rusak` (`jelagaRuang(grup, {pusat, atap, lantai})`, `kotorBadan(A, {benih, kaos, kulit})`, `kabelPutus`, `lubangBara`; `.k.value` 0 = bersih, 1 = hancur). Asal 201, belum dinilai user.
 
 ## Kamera: `[t0, RK.<nama>({a: t0, b: t1, …})]` di `BIDIKAN`
 | Nama | Yang dilihat | Yang diisi |

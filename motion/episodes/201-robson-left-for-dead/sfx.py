@@ -3,6 +3,7 @@
 import sys, os; R = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../..')); sys.path.insert(0, R + '/motion/kit')
 from suara import *
 from racikan import *
+import suara as _suara
 from suasana import senyap, ruang_batu, lonceng_baja
 from bahan import derit_baja, derit_engsel, seret, telepon, tarik_napas
 from cuaca import hujan_deras, hujan_seng, angin_badai, guntur, tetes_air
@@ -61,6 +62,12 @@ dalam(besi, pilih, .85, 140); [besi_diangkat(C, besi + x, .85 + .2 * i) for i, x
 waktu_melambat(C, kt('now') - .5, .9, 220)
 AK = kt('do', 2) + 1.45; layar_badai(C, AKR, TOTAL - 1.0, .7, 160); dalam(pilih, TOTAL - 1.0, .8, 161); guntur_teredam(C, kt('aiming') + .25, .35, 1.3, .2, 162, 2600); C(pilih, tutup(nada(46, AK - pilih) * np.linspace(.1, 1, N(AK - pilih)) ** 2, .3, .05), .55, 0, .2, 'tegang'); detak(C, kt('do', 2) + .1, AK, .35)
 guntur_teredam(C, AK, .22, 1.9, 0, 163, 4000); C(AK + .9, tarik_napas(164, .7), .9, 0, .05, 'napas terakhir'); C(AK + 1.35, denting(165, (1500, 2600), .03), .7, 0, .1, 'klik')
+# kabin yang terbakar dan hancur: api di balik sobekan dinding, kabel korslet, puing rontok (detik yang sama dengan GTR dan percikan di scene)
+for a, b, l in _potong(guncang, TOTAL - 1.0) + [(0, _a(0) - .1, False)]:
+    if not l and b - a > .5: C(a, tutup(saring(_suara.api(b - a, int(a * 7) + 400, .7), 150, 3800), .15, .15), .20, .2, .12, 'api di dalam kabin')
+for i, x in enumerate((.5, 1.5, guncang + .5, guncang + 2.4, kaki + .9, radio + 1, besi + 2.6)):
+    if not any(p <= x < q for p, q in LUR): korsleting(C, x, .34, -.3, 420 + 5 * i)
+debu_rontok(C, guncang + .55, .4, .1, 460); debu_rontok(C, DOI + .1, .6, 0, 463); debu_rontok(C, besi + 2.75, .35, -.1, 466)
 for a, b in LUR[:1] + LUR[2:]: api(a, min(b, TOTAL), .18, int(a * 3) + 300)
 _g = lambda t: t + 2.6 * (t > 8.33) + 1.1 * (t > 44.0) + 1.5 * (t > 69.55)   # detik sebelum tiga jeda disisipkan
 for a, l, k in [(41.0, .35, .35), (47.85, .5, .45), (15.85, .3, .5), (48.75, .25, .6), (17.15, .2, .6)]: C.redam(_g(a), l, k)   # kata pendek yang kalah dari efek

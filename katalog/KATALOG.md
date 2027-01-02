@@ -24,7 +24,7 @@ Nilai resep: dari `motion/resep/asal.json` (adegan 039–053 yang memakai resep 
 | [Barang di tangan](#barang-di-tangan) | 46 | 0 |
 | [Gerak (PUSTAKA-GERAK.md)](#gerak-pustaka-gerak-md) | 443 | 7 |
 | [Kit dunia dan efek (motion/kit)](#kit-dunia-dan-efek-motion-kit) | 116 | 17 |
-| [Efek suara (suara.py)](#efek-suara-suara-py) | 231 | 6 |
+| [Efek suara (suara.py)](#efek-suara-suara-py) | 231 | 7 |
 | [Tekstur hasil hitungan sendiri](#tekstur-hasil-hitungan-sendiri) | 8 | 0 |
 | [Alat](#alat) | 87 | 1 |
 
@@ -63,6 +63,7 @@ Sudah dibuat sesi lain tapi belum digabung. Pakai dari cabangnya (`git show orig
 | suara | 201: detak jantung makin rapat dan keras dari a ke z; j = jeda awal dan akhir | `jantung_makin_rapat` | `motion/kit/racikan.py` | claude/confident-brahmagupta-rjra4f |
 | suara | 201: guntur terdengar dari dalam ruang baja; f = batas nada atas; jeda kilat ke… | `guntur_teredam` | `motion/kit/racikan.py` | claude/confident-brahmagupta-rjra4f |
 | suara | 201: kendaraan lapis baja kena telak, didengar dari dalam: sunyi sesaat, ledaka… | `hantaman_kabin` | `motion/kit/racikan.py` | claude/confident-brahmagupta-rjra4f |
+| suara | 201: rudal menghantam kendaraan lapis baja, didengar dari luar: ledakan, baja b… | `rudal_kena` | `motion/kit/racikan.py` | claude/confident-brahmagupta-rjra4f |
 | suara | 201: suara luar lewat layar pengintai: hujan, angin, dan desis gambar | `layar_badai` | `motion/kit/racikan.py` | claude/confident-brahmagupta-rjra4f |
 | suara | pemadam api menyembur dari detik a sampai z lalu habis (asal 055) | `pemadam_api` | `motion/kit/racikan.py` | claude/eps-055-uji-30dtk |
 | tentara episode | anak w4 (041-tanker-ohio) | `041:w4` | `motion/episodes/041-tanker-ohio/tentara.json` | claude/perang-041-048 |
@@ -1831,6 +1832,7 @@ Benda 3D yang hanya ada di cabang: 40 (claude/perang-041-048, claude/cool-newton
 | racikan bunyi per kejadian (motion/kit/racikan.py) | 201: detak jantung makin rapat dan keras dari a ke z; j = jeda awal dan akhir | `jantung_makin_rapat` | jantung_makin_rapat(C, a, z, j0=.98, j1=.40, v0=.55, v1=1.15, b=300) | `motion/kit/racikan.py` | cabang claude/confident-brahmagupta-rjra4f |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | 201: guntur terdengar dari dalam ruang baja; f = batas nada atas; jeda kilat ke guntur di… | `guntur_teredam` | guntur_teredam(C, t, km=.5, v=1., p=0., b=1, f=1500) | `motion/kit/racikan.py` | cabang claude/confident-brahmagupta-rjra4f |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | 201: kendaraan lapis baja kena telak, didengar dari dalam: sunyi sesaat, ledakan, baja be… | `hantaman_kabin` | hantaman_kabin(C, t, v=1., b=25) | `motion/kit/racikan.py` | cabang claude/confident-brahmagupta-rjra4f |
+| racikan bunyi per kejadian (motion/kit/racikan.py) | 201: rudal menghantam kendaraan lapis baja, didengar dari luar: ledakan, baja berdentang,… | `rudal_kena` | rudal_kena(C, t, serpih=.9, b=210) | `motion/kit/racikan.py` | cabang claude/confident-brahmagupta-rjra4f |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | 201: suara luar lewat layar pengintai: hujan, angin, dan desis gambar | `layar_badai` | layar_badai(C, a, z, v=1., b=1) | `motion/kit/racikan.py` | cabang claude/confident-brahmagupta-rjra4f |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | air kecil menepuk lambung kayu, malam tenang (asal 061) | `riak_lambung` | riak_lambung(C, a, z, v=.75, b=1, jeda=.78) | `motion/kit/racikan.py` | main +7 cabang · belum dinilai user |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | air menetes di ruang besi (asal 050) | `tetes` | tetes(C, t, v=.3, b=1, n=6, jeda=.62) | `motion/kit/racikan.py` | main +37 cabang · disetujui user (27 Des) |

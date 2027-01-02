@@ -236,5 +236,9 @@ def layar_badai(C, a, z, v=1., b=1):  # 201: suara luar lewat layar pengintai: h
     hujan_deras(C, a, z, .42 * v, b); angin_badai(C, a, z, .40 * v, b + 1); C(a, saring(der(z - a, b + 2), 1400, 4200, 1) * .035 * v, 1., 0, 0, 'desis layar')
 def rudal_kena(C, t, serpih=.9, b=210):  # 201: rudal menghantam kendaraan lapis baja, didengar dari luar: ledakan, baja berdentang, dentum tanah, serpihan jatuh selama `serpih` detik
     C(t, ledak(b, 2.4), .85, -.1, .3, 'RUDAL KENA TANK'); C(t, lonceng_baja(b + 1, 1.1), .7, -.1, .25); C(t, gedebuk(b + 2, 32, .8), .9); C(t + .25, gemericik(serpih, b + 3, 30), .45, .2, .2, 'serpihan jatuh')
+def korsleting(C, t, v=.5, p=-.3, b=1, n=3):  # 201: kabel putus memercik: beberapa letikan listrik pendek berdengung 100 Hz
+    g = rg(b); x = t
+    for i in range(n): d = .035 + .07 * g.random(); C(x, saring(der(d, b + i), 1400, 8500, 1) * (.35 + .65 * np.abs(np.sin(np.pi * 100 * np.arange(N(d)) / N(1)))) * turun(d, d * .5, .002), v * (1 - .2 * i), p, .12, 'kabel korslet'); x += d + .03 + .09 * g.random()
+def debu_rontok(C, t, v=.6, p=0., b=1, d=1.5): C(t, derit_baja(.5, b, 44), .5 * v, p, .25, 'langit-langit bergetar'); C(t + .15, saring(gemericik(d, b + 1, 26), 300, 5200) * np.linspace(1, .15, N(d)), .8 * v, p, .15, 'puing kecil rontok')   # 201: bom di dekat, kotoran jatuh dari atap kabin
 def hantaman_kabin(C, t, v=1., b=25):  # 201: kendaraan lapis baja kena telak, didengar dari dalam: sunyi sesaat, ledakan, baja berdentang, kaca layar pecah, pelat sobek
     C.redam(t - .22, .22, .12); C(t, ledak(b, 2.3), 2.2 * v, -.2, .3, 'HANTAMAN'); C(t, gedebuk(b + 1, 30, .7), 1.9 * v, 0, .35); pantul_dari_dalam(C, t + .03, 1.2 * v, -.3, b + 2); C(t + .05, kaca(b + 3, 1.2), .9 * v, .1, .2, 'kaca layar pecah'); C(t + .25, sobek(.8, b + 4), .7 * v, -.3, .2, 'pelat sobek')
