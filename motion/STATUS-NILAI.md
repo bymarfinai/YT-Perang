@@ -4,6 +4,7 @@ Dipisah dari `AGENTS.md` (26 Des 2026). **Juri AI dikeluarkan user dari alur (27
 
 | Ep | Nilai juri | Status |
 |---|---|---|
+| 201 | – | **Tahap 1 selesai (2 Jan 2027), menunggu user melihat lembar potretnya.** Segmen fiksi *The Robson Files* Part 1, di luar seri history. Dari nol, branch `claude/confident-brahmagupta-rjra4f`: 74 dtk, 14 adegan, kamera tidak pernah keluar dari tank, penonton memilih 1 atau 2 di akhir. Suara narator dan tokoh ElevenLabs (izin user khusus segmen ini). NEMBUS 0, ruang 16/16 MUAT; gerbang belum dijalankan. Lanjutannya: `motion/episodes/201-robson-left-for-dead/lanjut.md` |
 | 043 | 9,5 (versi 1:15) | dipotong user sampai adegan 17 (51 dtk), berakhir menggantung; narator sudah serempak; sudah digabung ke `main` |
 | 044 | 9,3 (versi 21 adegan) | dipotong user sampai adegan 18 (59,9 dtk); lengan di adegan hutan sudah dibetulkan; sudah di `main` atas permintaan user |
 | 045 | 9,2 (versi 16 adegan) | dipotong user sampai adegan 15 (66,5 dtk), berakhir menggantung; narator mendahului 0,4 dtk (dibiarkan user); sudah di `main` |
@@ -228,3 +229,9 @@ Pelajaran dari perbandingan GPT vs Claude di 026: `motion/PANDUAN-PAPAN-CERITA.m
 | 2: betulkan yang lemah, detail, suara, gerbang, pratinjau | sekitar 22 menit (08:37–08:59 UTC) | 6.585.082 / $4,52 (selisih dari awal tahap, sampai sebelum commit) | gerbang 1 dari batas 2 (GAGAL 4 → 0) | sesi yang sama, memori diringkas sekali lagi di tengah. Yang memakan putaran: gagang radio menembus lengan, volume efek (gema tidak ikut turun oleh `redam()`), orang meloncat waktu ganti klip di truk |
 | Revisi 1 (4 LEMAH) | sekitar 15 menit (09:15–09:30 UTC, 31 Des) | 3.147.199 / $2,46 | gambar 3, gerbang 2 (sebagian) | LEMAH 4 → 0 |
 | Jumlah | sekitar 74 menit | 25.413.598 / $19,19 (seluruh sesi, termasuk jeda antar tahap) | – | – |
+
+**201 (74 detik, 14 adegan), diukur 2 Jan 2027:**
+
+| Tahap | Waktu | Ongkos (token / biaya) | Putaran betulkan | Catatan |
+|---|---|---|---|---|
+| 1: rencana sampai bentuk kasar | sekitar 29 menit (02:57–03:26 UTC) | 8.818.587 / $9,52 (tarif API, 90,4% baca ulang, sampai sebelum commit) + ElevenLabs 1.344 kredit (sekitar $0,27) | gambar 2 (batas panduan 2) + 1 koreksi kecil, NEMBUS 5 → 0 | satu sesi, memori diringkas sekali di tengah. Yang memakan putaran: kamera muka terlalu dekat karena layar cuma 40 cm dari kepala, kaca tembus pandang menghapus mata, sol sepatu masuk lantai 3 cm |

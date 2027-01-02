@@ -1,0 +1,38 @@
+[
+ {
+  "kunci": "jari|sepatu|aset < tank-menara-tanpa-awak-25-dalam|tripo:sit (duduk)",
+  "no": 7,
+  "adegan": "jari",
+  "bagian": "sepatu",
+  "benda": "aset < tank-menara-tanpa-awak-25-dalam",
+  "gerak": "tripo:sit (duduk)",
+  "besar": true
+ },
+ {
+  "kunci": "kaki|sepatu|aset < tank-menara-tanpa-awak-25-dalam|tripo:sit (duduk)",
+  "no": 4,
+  "adegan": "kaki",
+  "bagian": "sepatu",
+  "benda": "aset < tank-menara-tanpa-awak-25-dalam",
+  "gerak": "tripo:sit (duduk)",
+  "besar": true
+ },
+ {
+  "kunci": "besi|sepatu|aset < tank-menara-tanpa-awak-25-dalam|tripo:sit (duduk)",
+  "no": 13,
+  "adegan": "besi",
+  "bagian": "sepatu",
+  "benda": "aset < tank-menara-tanpa-awak-25-dalam",
+  "gerak": "tripo:sit (duduk)",
+  "besar": true
+ },
+ {
+  "kunci": "hantam|sepatu|aset < tank-menara-tanpa-awak-25-dalam|tripo:sit (duduk)",
+  "no": 2,
+  "adegan": "hantam",
+  "bagian": "sepatu",
+  "benda": "aset < tank-menara-tanpa-awak-25-dalam",
+  "gerak": "tripo:sit (duduk)",
+  "besar": false
+ }
+]

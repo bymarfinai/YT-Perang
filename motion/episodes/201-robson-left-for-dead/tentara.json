@@ -1,0 +1,20 @@
+{"kainRinci": true, "mukaHidup": true, "lampuTepi": true, "sendiBantu": true,
+ "klip": {
+  "duduk": ["tripo:sit", 0, 1.9, "tegang", 10, {"duduk": {"lantai": 0.12, "maju": 0.5}}],
+  "kerja": ["tripo:sit", 0, 1.9, "stern", 10, {"duduk": {"lantai": 0.12, "maju": 0.5, "tangan": [0.13, 0.33, 0.42]}}],
+  "lemas": ["tripo:sit", 0.4, 0.8, "sad", 10, {"duduk": {"lantai": 0.12, "maju": 0.5}}],
+  "radio": ["tripo:make_a_call_02", 0, 4, "worried", 10],
+  "debat": ["tripo:berdebat", 0, 3.5, "worried", 12],
+  "bicara": ["tripo:bicara_tangan", 0, 4, "stern", 12],
+  "tunjuk": ["tripo:menunjuk_arah", 0, 3, "stern", 12],
+  "siaga": ["⚔berdiri-siaga", 0, 4, "stern", 10],
+  "runduk": ["⚔tripo-kaget-merunduk", 0, 0, "shock", 15],
+  "angkat": ["tripo:ambil_lantai", 0, 0, "worried", 12],
+  "panggul": ["⚔berdiri-bidik", 0, 4, "stern", 10]
+ },
+ "orang": {
+  "rb": {"resep": "awakTank", "ubah": {"topi": "", "gaya": "cepak", "rambut": "#4a3222", "baju": "#7d7150", "celana": "#736848", "kaos": "#9a8c66"}, "klip": ["duduk", "kerja"]},
+  "ml": {"resep": "awakTank", "ubah": {"kulit": "#a96f47", "rambut": "#1f1a19", "baju": "#857856", "celana": "#736848", "warnaTopi": "#5b5138", "pitaTopi": "#3c3525"}, "klip": ["kerja", "lemas"]},
+  "cl": {"resep": "gurunModern-1", "klip": ["radio", "debat", "runduk", "angkat", "panggul"]},
+  "sg": {"resep": "gurunModern-4", "klip": ["siaga", "bicara", "tunjuk", "runduk"]}
+ }}

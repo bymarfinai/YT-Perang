@@ -1,0 +1,113 @@
+{
+ "no": 201,
+ "slug": "201-robson-left-for-dead",
+ "title": "Left for Dead",
+ "lang": "en",
+ "status": "script",
+ "voice": "ElevenLabs eleven_v4: narator Vincent (qFd2mgmhi6tfhHlbdHsN), Robson Harry (SOYHLrjzK2X1ezoPC6cr), Cole Liam (TX3LPaxmHKxFdv7VOQHJ), sersan George (GLSWsaquVBsIPLPPRi2s); Cole dan sersan lewat saringan radio",
+ "vo_pending": false,
+ "blok": [
+  [
+   "N",
+   0,
+   5.49
+  ],
+  [
+   "N",
+   5.87,
+   9.72
+  ],
+  [
+   "N",
+   11.67,
+   13.23
+  ],
+  [
+   "R",
+   13.55,
+   15.06
+  ],
+  [
+   "N",
+   15.48,
+   19.38
+  ],
+  [
+   "N",
+   19.83,
+   23.7
+  ],
+  [
+   "N",
+   24.08,
+   25.47
+  ],
+  [
+   "C",
+   25.75,
+   28.6
+  ],
+  [
+   "R",
+   28.9,
+   29.94
+  ],
+  [
+   "N",
+   30.32,
+   35.12
+  ],
+  [
+   "N",
+   35.54,
+   36.8
+  ],
+  [
+   "S",
+   37.08,
+   40.98
+  ],
+  [
+   "C",
+   41.26,
+   43.53
+  ],
+  [
+   "S",
+   43.75,
+   45.54
+  ],
+  [
+   "N",
+   46.04,
+   50.69
+  ],
+  [
+   "N",
+   51.11,
+   54.98
+  ],
+  [
+   "N",
+   55.4,
+   59.93
+  ],
+  [
+   "N",
+   60.35,
+   66.87
+  ],
+  [
+   "N",
+   67.32,
+   68.95
+  ],
+  [
+   "N",
+   69.33,
+   70.4
+  ]
+ ],
+ "note": "Segmen The Robson Files Part 1 (fiksi, bukan seri history). Naskah: docs/segmen-baru/ROBSON-01.md. Nomor 201 dipakai karena alat membutuhkan angka di depan. blok = siapa bicara kapan (N narator, R Robson, C Cole, S sersan), detik di voice.mp3.",
+ "fix": {}
+}
